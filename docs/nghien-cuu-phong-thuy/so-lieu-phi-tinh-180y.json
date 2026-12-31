@@ -1,0 +1,280 @@
+{
+  "dot": 164,
+  "monograph": 2,
+  "experiments": [
+    "PT4",
+    "PT5"
+  ],
+  "zero_pii": true,
+  "zero_llm": true,
+  "cycle_years": [
+    1864,
+    2043
+  ],
+  "total_years": 180,
+  "total_charts": 2160,
+  "total_outer_cells": 17280,
+  "lo_shu_invariants": {
+    "row_sums": [
+      15,
+      15,
+      15
+    ],
+    "col_sums": [
+      15,
+      15,
+      15
+    ],
+    "diag_sums": [
+      15,
+      15
+    ],
+    "magic_constant": 15,
+    "all_equal_15": true,
+    "determinant": 360
+  },
+  "bat_trach_z2_cubed": {
+    "pairs_checked": 64,
+    "symmetry_errors": 0,
+    "all_quai_have_4_cat_4_hung": true,
+    "cat_counts_by_quai": {
+      "Càn": 4,
+      "Khôn": 4,
+      "Khảm": 4,
+      "Ly": 4,
+      "Chấn": 4,
+      "Tốn": 4,
+      "Cấn": 4,
+      "Đoài": 4
+    },
+    "base_rate_cat": 0.5
+  },
+  "pt4_flag_base_rates": {
+    "by_flag": {
+      "Tam Sát": {
+        "count": 2160,
+        "pct": 12.5
+      },
+      "Thái Tuế": {
+        "count": 2160,
+        "pct": 12.5
+      },
+      "Tuế Phá": {
+        "count": 2160,
+        "pct": 12.5
+      },
+      "Ngũ Hoàng năm": {
+        "count": 1920,
+        "pct": 11.11
+      },
+      "Nhị Hắc năm": {
+        "count": 1920,
+        "pct": 11.11
+      },
+      "Sao đương vận": {
+        "count": 1908,
+        "pct": 11.04
+      },
+      "Nhị Ngũ giao gia": {
+        "count": 420,
+        "pct": 2.43
+      }
+    },
+    "dirty_outer_palaces_per_chart": {
+      "3": {
+        "count": 900,
+        "pct": 41.67
+      },
+      "4": {
+        "count": 840,
+        "pct": 38.89
+      },
+      "5": {
+        "count": 420,
+        "pct": 19.44
+      }
+    },
+    "charts_with_nhi_ngu": {
+      "count": 420,
+      "pct": 19.44
+    },
+    "nhi_ngu_events_per_year": {
+      "1": {
+        "years": 40,
+        "pct": 22.22
+      },
+      "2": {
+        "years": 40,
+        "pct": 22.22
+      },
+      "3": {
+        "years": 100,
+        "pct": 55.56
+      }
+    },
+    "ngu_hoang_center_year_count": 20,
+    "combos": {
+      "Ngũ Hoàng + Nhị Ngũ": 200,
+      "Ngũ Hoàng + Tam Sát": 240,
+      "Ngũ Hoàng + Thái Tuế": 300,
+      "Ngũ Hoàng + Tuế Phá": 300,
+      "Nhị Hắc + Nhị Ngũ": 220,
+      "Đương vận trùng 2/5": 432
+    },
+    "duong_van_overlap_2_5_pct": 22.64
+  },
+  "pt5_palace_asymmetry_and_2027": {
+    "by_palace": {
+      "1": {
+        "quai": "Khảm",
+        "phuong_vi": "Bắc",
+        "dirty_charts": 1080,
+        "dirty_pct": 50.0,
+        "overlap_25_vs_tt_tp_ts": 120,
+        "flags": {
+          "Ngũ Hoàng năm": 240,
+          "Nhị Hắc năm": 240,
+          "Nhị Ngũ giao gia": 40,
+          "Sao đương vận": 216,
+          "Tam Sát": 540,
+          "Thái Tuế": 180,
+          "Tuế Phá": 180
+        }
+      },
+      "2": {
+        "quai": "Khôn",
+        "phuong_vi": "Tây Nam",
+        "dirty_charts": 960,
+        "dirty_pct": 44.44,
+        "overlap_25_vs_tt_tp_ts": 240,
+        "flags": {
+          "Ngũ Hoàng năm": 240,
+          "Nhị Hắc năm": 240,
+          "Nhị Ngũ giao gia": 40,
+          "Sao đương vận": 252,
+          "Thái Tuế": 360,
+          "Tuế Phá": 360
+        }
+      },
+      "3": {
+        "quai": "Chấn",
+        "phuong_vi": "Đông",
+        "dirty_charts": 960,
+        "dirty_pct": 44.44,
+        "overlap_25_vs_tt_tp_ts": 240,
+        "flags": {
+          "Ngũ Hoàng năm": 240,
+          "Nhị Hắc năm": 240,
+          "Nhị Ngũ giao gia": 60,
+          "Sao đương vận": 252,
+          "Tam Sát": 540,
+          "Thái Tuế": 180,
+          "Tuế Phá": 180
+        }
+      },
+      "4": {
+        "quai": "Tốn",
+        "phuong_vi": "Đông Nam",
+        "dirty_charts": 960,
+        "dirty_pct": 44.44,
+        "overlap_25_vs_tt_tp_ts": 240,
+        "flags": {
+          "Ngũ Hoàng năm": 240,
+          "Nhị Hắc năm": 240,
+          "Nhị Ngũ giao gia": 60,
+          "Sao đương vận": 216,
+          "Thái Tuế": 360,
+          "Tuế Phá": 360
+        }
+      },
+      "6": {
+        "quai": "Càn",
+        "phuong_vi": "Tây Bắc",
+        "dirty_charts": 1200,
+        "dirty_pct": 55.56,
+        "overlap_25_vs_tt_tp_ts": 0,
+        "flags": {
+          "Ngũ Hoàng năm": 240,
+          "Nhị Hắc năm": 240,
+          "Nhị Ngũ giao gia": 40,
+          "Sao đương vận": 252,
+          "Thái Tuế": 360,
+          "Tuế Phá": 360
+        }
+      },
+      "7": {
+        "quai": "Đoài",
+        "phuong_vi": "Tây",
+        "dirty_charts": 1080,
+        "dirty_pct": 50.0,
+        "overlap_25_vs_tt_tp_ts": 120,
+        "flags": {
+          "Ngũ Hoàng năm": 240,
+          "Nhị Hắc năm": 240,
+          "Nhị Ngũ giao gia": 60,
+          "Sao đương vận": 216,
+          "Tam Sát": 540,
+          "Thái Tuế": 180,
+          "Tuế Phá": 180
+        }
+      },
+      "8": {
+        "quai": "Cấn",
+        "phuong_vi": "Đông Bắc",
+        "dirty_charts": 960,
+        "dirty_pct": 44.44,
+        "overlap_25_vs_tt_tp_ts": 240,
+        "flags": {
+          "Ngũ Hoàng năm": 240,
+          "Nhị Hắc năm": 240,
+          "Nhị Ngũ giao gia": 60,
+          "Sao đương vận": 252,
+          "Thái Tuế": 360,
+          "Tuế Phá": 360
+        }
+      },
+      "9": {
+        "quai": "Ly",
+        "phuong_vi": "Nam",
+        "dirty_charts": 960,
+        "dirty_pct": 44.44,
+        "overlap_25_vs_tt_tp_ts": 240,
+        "flags": {
+          "Ngũ Hoàng năm": 240,
+          "Nhị Hắc năm": 240,
+          "Nhị Ngũ giao gia": 60,
+          "Sao đương vận": 252,
+          "Tam Sát": 540,
+          "Thái Tuế": 180,
+          "Tuế Phá": 180
+        }
+      }
+    },
+    "year_2027_nhi_ngu_events": [
+      {
+        "solar_month_index": 3,
+        "palace": 7,
+        "quai": "Đoài",
+        "phuong_vi": "Tây",
+        "year_star": 2,
+        "month_star": 5
+      },
+      {
+        "solar_month_index": 9,
+        "palace": 1,
+        "quai": "Khảm",
+        "phuong_vi": "Bắc",
+        "year_star": 5,
+        "month_star": 2
+      },
+      {
+        "solar_month_index": 12,
+        "palace": 7,
+        "quai": "Đoài",
+        "phuong_vi": "Tây",
+        "year_star": 2,
+        "month_star": 5
+      }
+    ]
+  }
+}

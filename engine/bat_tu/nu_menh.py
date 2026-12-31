@@ -15,7 +15,7 @@ Khác mệnh nam (Quan = sự nghiệp, Tài = vợ, Thực Thương = con + sá
    - Nhật vượng + có Tài + Ấn → nhiều con
    - Nhật nhược + Ấn (không Thực Thương) → nhiều con
    - Nhật nhược + Thực Thương vượng + không Ấn → không con
-3. **Dâm Tà** — Thực Thương vượng + Tỉ Kiếp + Tài → phong lưu
+3. **Dâm Tà** — Thực Thương vượng + Tỷ Kiếp + Tài → phong lưu
 4. **Tính cách Nữ** — Quan ổn định + Ấn = đoan chính; xung khắc nhiều = ngổn ngang
 
 ⚠️ Iron Rule #4+6:
@@ -96,7 +96,7 @@ def analyze_nu_menh(state: dict, gender: str = "nu") -> dict | None:
             "narrative": (
                 f"**Quan Sát quá vượng ({quan_sat:.1f}) + thân nhược + thiếu Ấn**. "
                 "Khí phu áp đảo khí bản thân — dễ gặp cảm giác bị đối tác áp đặt. "
-                "Hóa giải: bù Ấn (học vấn) + Tỉ Kiếp (bạn bè đồng vai)."
+                "Hóa giải: bù Ấn (học vấn) + Tỷ Kiếp (bạn bè đồng vai)."
             ),
         })
 
@@ -150,7 +150,7 @@ def analyze_nu_menh(state: dict, gender: str = "nu") -> dict | None:
             "type": "thuc_thuong_ti_kiep_tai",
             "severity": "neutral",
             "narrative": (
-                "**Cấu trúc Thực Thương vượng + Tỉ Kiếp + Tài**. "
+                "**Cấu trúc Thực Thương vượng + Tỷ Kiếp + Tài**. "
                 "Quan niệm cổ trong Trích Thiên Tủy gọi là 'dâm tà' — NHƯNG đây là góc nhìn "
                 "phong kiến. Theo góc nhìn hiện đại: cấu trúc này = tính cách THOÁNG, "
                 "giao tiếp rộng, độc lập tài chính, sáng tạo. KHÔNG phải xấu. "

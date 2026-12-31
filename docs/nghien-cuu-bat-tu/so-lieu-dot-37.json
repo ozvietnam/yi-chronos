@@ -26,8 +26,8 @@
           "pct": 7.56
         },
         "NHƯỢC_TÀI_TRÙNG_ĐIỆP_ẤN_BỊ_KHẮC": {
-          "count": 61649,
-          "pct": 11.89
+          "count": 26987,
+          "pct": 5.21
         },
         "NHƯỢC_TÀI_NHIỀU_NHƯNG_ẤN_CÒN_GỐC": {
           "count": 13993,
@@ -52,31 +52,38 @@
         "TRUNG_HÒA_LƯU_THÔNG": {
           "count": 239574,
           "pct": 46.21
+        },
+        "NHƯỢC_THIẾU_TRỢ_CHUNG": {
+          "count": 34662,
+          "pct": 6.69
         }
       },
-      "fallback_nhuoc_tai_khac_an_when_tai_le_2": {
+      "fallback_nhuoc_thieu_tro": {
         "count": 34662,
         "pct_of_all": 6.69,
         "tai_exactly_zero_count": 3211,
-        "tai_exactly_zero_pct_of_all": 0.62
+        "tai_exactly_zero_pct_of_all": 0.62,
+        "note": "Đã tách sang PATH_NHUOC_THIEU_TRO từ #917 (không còn gán nhầm vào NHƯỢC_TÀI_TRÙNG_ĐIỆP_ẤN_BỊ_KHẮC)."
       },
       "duplicate_elements_bug": {
         "dung_than_has_dup": {
-          "count": 114858,
-          "pct": 22.16
+          "count": 0,
+          "pct": 0.0
         },
         "ky_than_has_dup": {
           "count": 0,
           "pct": 0.0
-        }
+        },
+        "note": "Đã khử trùng từ #917 và dùng chung resolve_thap_than_element() từ #922."
       },
-      "n_paths_defined": 8
+      "n_paths_defined": 8,
+      "n_paths_routed": 9
     },
     "nguyen_luu_trace": {
       "score_distribution": {
         "8.5": {
-          "count": 49264,
-          "pct": 9.5
+          "count": 49049,
+          "pct": 9.46
         },
         "7.0": {
           "count": 111636,
@@ -87,8 +94,8 @@
           "pct": 24.69
         },
         "4.0": {
-          "count": 229520,
-          "pct": 44.27
+          "count": 229735,
+          "pct": 44.32
         }
       },
       "chain_length": {
@@ -115,8 +122,8 @@
       },
       "blocked_count": 359932,
       "blocked_pct": 69.43,
-      "diem_dich_la_hi_than_count": 49264,
-      "diem_dich_la_hi_than_pct": 9.5,
+      "diem_dich_la_hi_than_count": 49049,
+      "diem_dich_la_hi_than_pct": 9.46,
       "diem_dich_la_dm_count": 129541,
       "diem_dich_la_dm_pct": 24.99,
       "top_patterns": [
@@ -151,7 +158,7 @@
           "pct": 4.41
         }
       ],
-      "docstring_hygiene_note": "Chú thích đầu nguyen_luu_trace.py còn ghi 4 trụ ví dụ cá nhân (nên thay bằng ví dụ cổ thư công cộng ở PR dọn vệ sinh riêng)."
+      "docstring_hygiene_note": "Đã dọn ví dụ cá nhân trong chú thích đầu nguyen_luu_trace.py từ #917 (chỉ còn ví dụ giả lập tổng quát)."
     },
     "parity_checked_charts": 200
   },
@@ -160,24 +167,24 @@
       "label": "all_386",
       "n_rows": 386,
       "phu_uc_dung_hit": {
-        "fav_1": 49,
-        "n_1": 88,
-        "pct_1": 55.68,
-        "fav_0": 151,
-        "n_0": 298,
-        "pct_0": 50.67,
-        "diff_pp": 5.01,
-        "fisher_p": 0.466626
+        "fav_1": 48,
+        "n_1": 81,
+        "pct_1": 59.26,
+        "fav_0": 152,
+        "n_0": 305,
+        "pct_0": 49.84,
+        "diff_pp": 9.42,
+        "fisher_p": 0.135757
       },
       "phu_uc_ky_hit": {
-        "fav_1": 28,
-        "n_1": 54,
-        "pct_1": 51.85,
-        "fav_0": 172,
-        "n_0": 332,
-        "pct_0": 51.81,
-        "diff_pp": 0.04,
-        "fisher_p": 1.0
+        "fav_1": 26,
+        "n_1": 63,
+        "pct_1": 41.27,
+        "fav_0": 174,
+        "n_0": 323,
+        "pct_0": 53.87,
+        "diff_pp": -12.6,
+        "fisher_p": 0.074004
       },
       "nguyen_luu_85_vs_rest": {
         "fav_1": 41,
@@ -231,23 +238,23 @@
       "n_rows": 219,
       "phu_uc_dung_hit": {
         "fav_1": 33,
-        "n_1": 49,
-        "pct_1": 67.35,
+        "n_1": 48,
+        "pct_1": 68.75,
         "fav_0": 98,
-        "n_0": 170,
-        "pct_0": 57.65,
-        "diff_pp": 9.7,
-        "fisher_p": 0.249837
+        "n_0": 171,
+        "pct_0": 57.31,
+        "diff_pp": 11.44,
+        "fisher_p": 0.183547
       },
       "phu_uc_ky_hit": {
         "fav_1": 16,
-        "n_1": 26,
-        "pct_1": 61.54,
+        "n_1": 30,
+        "pct_1": 53.33,
         "fav_0": 115,
-        "n_0": 193,
-        "pct_0": 59.59,
-        "diff_pp": 1.95,
-        "fisher_p": 1.0
+        "n_0": 189,
+        "pct_0": 60.85,
+        "diff_pp": -7.51,
+        "fisher_p": 0.432072
       },
       "nguyen_luu_85_vs_rest": {
         "fav_1": 27,
@@ -302,8 +309,8 @@
       "pu_strength_exact": "26/50",
       "pu_strength_exact_pct": 52.0,
       "pu_strength_trung_hoa_count": 23,
-      "pu_dung_any_hit": 24,
-      "pu_dung_any_hit_pct": 39.34,
+      "pu_dung_any_hit": 23,
+      "pu_dung_any_hit_pct": 37.7,
       "pu_dung_hits_sach_ky": 1,
       "pu_dung_hits_sach_ky_pct": 1.64,
       "pu_ky_hits_sach_dung": 3,

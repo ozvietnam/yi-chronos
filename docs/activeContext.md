@@ -2,26 +2,22 @@
 
 > Bàn giao ca ngắn gọn (`<= 60` dòng / `<= 6 KB`). Lịch sử chi tiết lưu tại [activeContext-den-2026-12-28.md](lich-su/activeContext-den-2026-12-28.md).
 
-**Cập nhật:** 2026-12-31 (`origin/main` @ `b23024dc7`) · **Live `https://kinhdich.online`:** **ĐẠT ĐÓNG `Ca 304–304f`** (`index-4fJdZUh6.js`, `0 P0/P1/P2/P3`; `73/73` PD, `0` non-PD lộ, `12-mon 10/10`, `24-tab 24/24` Desktop & Mobile, `144/144` ma trận).
+**Cập nhật:** 2026-12-31 (`origin/main` @ `cd68e7465`) · **Live `https://kinhdich.online`:** **`65be296b5`** (`deploy.yml 52936608750`, `index-DFoqw4zR.js`, `index-D8JrPM86.css`, 5/5 container healthy + warm cache `200`).
 
-## Số đo chuẩn tại `origin/main` (`b23024dc7`)
-- `119` sách (`74` `PUBLIC-DOMAIN`, `45` non-PD) · `59` PDF PD (`55/55` nhúng tường minh zero-glob trong `Dockerfile`, `0` non-PD).
-- `tests/gate_files.txt = 319` · Bát Tự: `32` chuyên khảo (`01..32`) · Nhân Tướng: `27` báo cáo (`01..27`) · Tử Vi: `79` chuyên khảo (`01..79`).
+## Số đo chuẩn tại `origin/main` (`cd68e7465`)
+- `119` sách `content.md` · `82` tệp PDF trong `data/published` · **`62/62` PDF** nhúng tường minh trong `Dockerfile` (`#913`).
+- `tests/gate_files.txt = 320` · Chuyên khảo đánh số: Tử Vi `84` · Bát Tự `40` · Nhân Tướng `30`.
 
-## Vừa hoàn tất
-- **Vách bản quyền & Docker:** `#801`, `#807`, `#811`, `#833` (fail-closed + `Vary`/`private, no-store`), `#814` & `#867` (`55/55` PDF tường minh).
-- **Vá P1 `/ToUnicode` Pinyin & Học thuật:** `#832` (Hồng Phạm), `#854` (Ngọc Hạp Ký `118.491 B`), `#859` (Thương Hàn Luận `110.776 B`), `#816`, `#825`, `#835`, `#848`, `#850`, `#868` (Ch. `31`), `#871` (Lục Nhâm Q.3–4, hậu kiểm `ĐẠT`).
-- **Kiểm toán `v11.0.pdf` (`#863`):** `2.725.976 B`, `94` trang, `tu_bad=[]`, `fffd=0`, `0` dấu `*`.
+## Vừa hoàn tất & đã lên live (`65be296b5`)
+- **Bảo mật & Auth `Ca 306–306b`:** `#894` (`P2-01`: `13/13` GET `/api/yi-publishing/*` → `401`), `#909` (`P1-03`: `8/8` GPS/feedback/lục-hào → `401`), `#908` (`P1-02`/`P2-02`: `dev_leaks=0`, vá crash `others.map(kemMui)`), `#933` (`P2-05`: `GieoDuyenPanel` đủ `_authHeaders`/`credentials:"include"` & chặn khách 4 nút `require_caller`).
+- **Tương phản & UX `Ca 306`:** `#925` (`P2-03`: `.hc-sel >= 120px`, `--hanh-tho` paper `#7a4c0f`, `PersonalQuaiPanel` `color-mix`), `#928` (`P2-04`: Kỳ Môn `.km-insight-num` & `.km-cell-num` `#fff`, `.km-row-lbl` `--read-text-soft`).
+- **Lõi Bát Tự & `dot 37`:** `#912` (`'Tỷ Kiên'`), `#916` (vá `#907`+`#910`), `#922` (vá đảo ngũ hành `17.465+3.723` bộ ở `phu_uc_route` & `tong_cach_route`), `#932` (đồng bộ `dot 37` dùng `resolve_thap_than_element()`, sửa `30` lỗi ruff, `test_dot_37` xanh).
+- Đã gửi thư `[NO-ACK]` đo thật sang `oz/oz-kiem-dinh` mời tái kiểm live `65be296b5` đóng trọn `Ca 306–306b`.
 
-## Cần xử lý ngay
-- **PR vá `/ToUnicode` Pinyin hậu gộp** cho **`#851`** (*Linh Khu*) & **`#855`** (*Tiềm Hư Luận*): đang chờ CI xanh để gộp.
-- **PR `#872` (*Lục Nhâm Q.5–6*):** đã `oz-pr-auditor ĐẠT`, chờ CI `COMPLETED/SUCCESS` để gộp.
-- **Cảnh báo hậu gộp `#873` (`b23024dc7`, *Ngũ Vận Lục Khí*):** đã bị gộp dù `CHƯA ĐẠT` (lỗi `岐伯 → Khổng Tử ×5`, trùng heading, nhãn bản nháp `"chưa hoàn thiện"`, `17/17` hộp cắt cứng 478 ký tự, `13` CJK ngoài hộp trên `p03`) → **giữ ngoài `Dockerfile` tới khi sửa `content.md`**.
-- **Chặn gộp (`CHƯA ĐẠT`):** `#779`, `#791`, `#792`, `#820`, `#828`, `#837`, `#846`, `#870`.
-- **Đang kiểm toán:** `#874` (*Lục Nhâm Q.1–2*), `#875` (Bát Tự Ch. `33`), `#876` (Tổng Mục Lục Mục 11).
+## Cần theo dõi tiếp
+- **PR còn mở của các làn song song:** Wave 20–37 (`#779`, `#791`, `#792`, `#820`, `#828`, `#837`, `#846`, `#880`, `#889`, `#898`, `#914`, `#923`, `#930`, `#934`, `#942`, `#945`), Nhân Tướng (`#941`, `#943`), Bát Tự `v15.0` (`#944`).
+- **Lưu ý kỹ thuật nhỏ:** `scripts/publish_bat_tu_thuc_chung_pdf.py:73` còn `Times-New-Roman` trong chuỗi fallback font; `ALL_PATHS` trong `phu_uc_route.py` chưa liệt kê `PATH_NHUOC_THIEU_TRO` (đã định tuyến đủ `9` lộ trình).
 
 ## Bước tiếp theo
-1. Gộp PR vá `#851`/`#855` và `#872` khi CI xanh.
-2. Mở PR `Dockerfile`/`.dockerignore` tường minh **`55 → 58+`** (`#861`, `#865`, `#871`, `#872`, loại trừ `#873`).
-3. Kéo GHCR mới (`>= 73ce1d5a1`) lên live `https://kinhdich.online`, xác nhận `ngoc-hap-ky` (`118.491 B`) & `thuong-han-luan` (`110.776 B`).
-4. Mở PR vá `test_dot215_index_209.py` (`366` vs `363` do `#856`) và sửa `content.md` P1 của `#873`.
+1. Nhận kết quả tái kiểm `Ca 306–306b` từ `oz-kiem-dinh` trên `index-DFoqw4zR.js`.
+2. Kiểm toán/vá `#944` (`v15.0`), `#941/#943` và các PR Wave còn chặn trước khi gộp.

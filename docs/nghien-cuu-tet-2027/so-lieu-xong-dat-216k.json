@@ -1,0 +1,510 @@
+{
+  "campaign": "dot182_xong_dat_216k",
+  "license_scope": "PUBLIC-DOMAIN",
+  "target_year": 2027,
+  "target_can_chi": "Đinh Mùi",
+  "universe_60x60x60": {
+    "total_triples": 216000,
+    "unique_no_clash_per_year": [
+      3025
+    ],
+    "total_no_clash": 181500,
+    "total_no_clash_pct": 84.03,
+    "total_uu_tien_cao": 31888,
+    "total_uu_tien_cao_pct": 14.76,
+    "total_kha_hoa": 86768,
+    "total_kha_hoa_pct": 40.17,
+    "total_trung_binh": 62844,
+    "total_trung_binh_pct": 29.09,
+    "total_clash": 34500,
+    "total_clash_pct": 15.97,
+    "uu_tien_per_year_min": 482,
+    "uu_tien_per_year_max": 568,
+    "uu_tien_per_year_dist": {
+      "482": 4,
+      "502": 2,
+      "511": 2,
+      "519": 4,
+      "520": 2,
+      "522": 4,
+      "523": 2,
+      "525": 2,
+      "528": 2,
+      "532": 6,
+      "533": 4,
+      "534": 4,
+      "536": 2,
+      "541": 2,
+      "542": 4,
+      "546": 2,
+      "547": 2,
+      "548": 2,
+      "558": 2,
+      "563": 2,
+      "568": 4
+    },
+    "min_uu_tien_year_example": {
+      "year": 2004,
+      "can_chi": "Giáp Thân",
+      "element": "Thủy",
+      "count": 482
+    },
+    "max_uu_tien_year_example": {
+      "year": 1986,
+      "can_chi": "Bính Dần",
+      "element": "Hỏa",
+      "count": 568
+    },
+    "score_min": -12,
+    "score_max": 14,
+    "by_year_element": {
+      "Hỏa": {
+        "years": 12,
+        "min": 502,
+        "max": 568,
+        "mean": 535.33
+      },
+      "Kim": {
+        "years": 12,
+        "min": 519,
+        "max": 546,
+        "mean": 530.33
+      },
+      "Mộc": {
+        "years": 12,
+        "min": 511,
+        "max": 547,
+        "mean": 534.83
+      },
+      "Thổ": {
+        "years": 12,
+        "min": 482,
+        "max": 563,
+        "mean": 527.33
+      },
+      "Thủy": {
+        "years": 12,
+        "min": 482,
+        "max": 568,
+        "mean": 529.5
+      }
+    }
+  },
+  "year_2027_dinh_mui": {
+    "total_pairs": 3600,
+    "band_counts": {
+      "kha_hoa": 1417,
+      "nen_tranh_xung": 575,
+      "trung_binh_hoac_luu_y": 1060,
+      "uu_tien_cao": 548
+    },
+    "score_min": -12,
+    "score_max": 12,
+    "score_histogram": {
+      "-12": 1,
+      "-11": 2,
+      "-10": 2,
+      "-9": 7,
+      "-8": 24,
+      "-7": 40,
+      "-6": 41,
+      "-5": 90,
+      "-4": 160,
+      "-3": 207,
+      "-2": 246,
+      "-1": 358,
+      "0": 408,
+      "1": 330,
+      "2": 490,
+      "3": 352,
+      "4": 294,
+      "5": 253,
+      "6": 120,
+      "7": 92,
+      "8": 55,
+      "9": 18,
+      "10": 8,
+      "11": 1,
+      "12": 1
+    },
+    "component_breakdown": {
+      "chi": {
+        "sum": 600,
+        "mean": 0.1667,
+        "abs_sum": 6500,
+        "abs_share_pct": 46.47,
+        "nonzero_pairs": 2275,
+        "nonzero_pct": 63.19
+      },
+      "nap_am": {
+        "sum": 1440,
+        "mean": 0.4,
+        "abs_sum": 6048,
+        "abs_share_pct": 43.24,
+        "nonzero_pairs": 2736,
+        "nonzero_pct": 76.0
+      },
+      "can": {
+        "sum": 1440,
+        "mean": 0.4,
+        "abs_sum": 1440,
+        "abs_share_pct": 10.29,
+        "nonzero_pairs": 684,
+        "nonzero_pct": 19.0
+      }
+    },
+    "clash_decomposition": {
+      "chi_xung_chu": 275,
+      "chi_xung_nam_suu": 275,
+      "tkdx_chu_hoac_nam": 236,
+      "xung_kep_ca_chu_va_nam": 25
+    },
+    "uu_tien_cao_hidden_flags": {
+      "chu_khong_duong_nhung_nam_keo_len": 18,
+      "khach_pham_truc_thai_tue_mui": 21,
+      "khach_suu_hoac_tuat": 38,
+      "khach_tuat_hinh_mui": 38,
+      "luc_hai_chu": 6,
+      "luc_hai_nam": 8,
+      "nam_khong_duong_nhung_chu_keo_len": 8,
+      "tam_hinh_du_3_suu_mui_tuat": 3,
+      "trung_can_chi_chu": 7,
+      "trung_can_chi_nam": 5
+    },
+    "symmetry_host_guest_1770_unordered_pairs": {
+      "unordered_pairs": 1770,
+      "asymmetric_pairs": 1440,
+      "asymmetric_pct": 81.36,
+      "diff_eq_1": 1440,
+      "diff_gt_1": 0,
+      "pure_nap_am_direction_reason": 1440
+    },
+    "host_by_branch": {
+      "Tý": {
+        "hosts": 5,
+        "no_clash_per_host": [
+          50
+        ],
+        "uu_tien_min": 5,
+        "uu_tien_max": 8,
+        "uu_tien_mean": 6.2
+      },
+      "Sửu": {
+        "hosts": 5,
+        "no_clash_per_host": [
+          50
+        ],
+        "uu_tien_min": 6,
+        "uu_tien_max": 12,
+        "uu_tien_mean": 8.0
+      },
+      "Dần": {
+        "hosts": 5,
+        "no_clash_per_host": [
+          50
+        ],
+        "uu_tien_min": 9,
+        "uu_tien_max": 12,
+        "uu_tien_mean": 10.8
+      },
+      "Mão": {
+        "hosts": 5,
+        "no_clash_per_host": [
+          50
+        ],
+        "uu_tien_min": 8,
+        "uu_tien_max": 13,
+        "uu_tien_mean": 10.6
+      },
+      "Thìn": {
+        "hosts": 5,
+        "no_clash_per_host": [
+          50
+        ],
+        "uu_tien_min": 6,
+        "uu_tien_max": 9,
+        "uu_tien_mean": 8.0
+      },
+      "Tỵ": {
+        "hosts": 5,
+        "no_clash_per_host": [
+          50
+        ],
+        "uu_tien_min": 5,
+        "uu_tien_max": 10,
+        "uu_tien_mean": 7.2
+      },
+      "Ngọ": {
+        "hosts": 5,
+        "no_clash_per_host": [
+          50
+        ],
+        "uu_tien_min": 8,
+        "uu_tien_max": 14,
+        "uu_tien_mean": 10.0
+      },
+      "Mùi": {
+        "hosts": 5,
+        "no_clash_per_host": [
+          55
+        ],
+        "uu_tien_min": 9,
+        "uu_tien_max": 13,
+        "uu_tien_mean": 11.0
+      },
+      "Thân": {
+        "hosts": 5,
+        "no_clash_per_host": [
+          50
+        ],
+        "uu_tien_min": 7,
+        "uu_tien_max": 10,
+        "uu_tien_mean": 8.6
+      },
+      "Dậu": {
+        "hosts": 5,
+        "no_clash_per_host": [
+          50
+        ],
+        "uu_tien_min": 6,
+        "uu_tien_max": 10,
+        "uu_tien_mean": 8.4
+      },
+      "Tuất": {
+        "hosts": 5,
+        "no_clash_per_host": [
+          50
+        ],
+        "uu_tien_min": 10,
+        "uu_tien_max": 12,
+        "uu_tien_mean": 11.4
+      },
+      "Hợi": {
+        "hosts": 5,
+        "no_clash_per_host": [
+          50
+        ],
+        "uu_tien_min": 7,
+        "uu_tien_max": 12,
+        "uu_tien_mean": 9.4
+      }
+    },
+    "hardest_5_hosts": [
+      {
+        "host_year_ref": 1972,
+        "can_chi": "Nhâm Tý",
+        "branch": "Tý",
+        "element": "Mộc",
+        "no_clash": 50,
+        "uu_tien_cao": 5,
+        "kha_hoa": 25,
+        "trung_binh": 20,
+        "nen_tranh_xung": 10,
+        "max_score_no_clash": 7,
+        "sample_top_guest": "Nhâm Thìn",
+        "mean_score_all_60": 0.967
+      },
+      {
+        "host_year_ref": 1965,
+        "can_chi": "Ất Tỵ",
+        "branch": "Tỵ",
+        "element": "Hỏa",
+        "no_clash": 50,
+        "uu_tien_cao": 5,
+        "kha_hoa": 28,
+        "trung_binh": 17,
+        "nen_tranh_xung": 10,
+        "max_score_no_clash": 8,
+        "sample_top_guest": "Canh Thân",
+        "mean_score_all_60": 0.967
+      },
+      {
+        "host_year_ref": 1976,
+        "can_chi": "Bính Thìn",
+        "branch": "Thìn",
+        "element": "Thổ",
+        "no_clash": 50,
+        "uu_tien_cao": 6,
+        "kha_hoa": 30,
+        "trung_binh": 14,
+        "nen_tranh_xung": 10,
+        "max_score_no_clash": 7,
+        "sample_top_guest": "Tân Hợi",
+        "mean_score_all_60": 0.967
+      },
+      {
+        "host_year_ref": 2020,
+        "can_chi": "Canh Tý",
+        "branch": "Tý",
+        "element": "Thổ",
+        "no_clash": 50,
+        "uu_tien_cao": 6,
+        "kha_hoa": 26,
+        "trung_binh": 18,
+        "nen_tranh_xung": 10,
+        "max_score_no_clash": 7,
+        "sample_top_guest": "Nhâm Thân",
+        "mean_score_all_60": 0.967
+      },
+      {
+        "host_year_ref": 1984,
+        "can_chi": "Giáp Tý",
+        "branch": "Tý",
+        "element": "Kim",
+        "no_clash": 50,
+        "uu_tien_cao": 6,
+        "kha_hoa": 22,
+        "trung_binh": 22,
+        "nen_tranh_xung": 10,
+        "max_score_no_clash": 7,
+        "sample_top_guest": "Nhâm Thân",
+        "mean_score_all_60": 0.967
+      }
+    ],
+    "easiest_5_hosts": [
+      {
+        "host_year_ref": 1966,
+        "can_chi": "Bính Ngọ",
+        "branch": "Ngọ",
+        "element": "Thủy",
+        "no_clash": 50,
+        "uu_tien_cao": 14,
+        "kha_hoa": 19,
+        "trung_binh": 17,
+        "nen_tranh_xung": 10,
+        "max_score_no_clash": 8,
+        "sample_top_guest": "Tân Hợi",
+        "mean_score_all_60": 0.967
+      },
+      {
+        "host_year_ref": 1967,
+        "can_chi": "Đinh Mùi",
+        "branch": "Mùi",
+        "element": "Thủy",
+        "no_clash": 55,
+        "uu_tien_cao": 13,
+        "kha_hoa": 22,
+        "trung_binh": 20,
+        "nen_tranh_xung": 5,
+        "max_score_no_clash": 12,
+        "sample_top_guest": "Nhâm Ngọ",
+        "mean_score_all_60": 0.967
+      },
+      {
+        "host_year_ref": 1975,
+        "can_chi": "Ất Mão",
+        "branch": "Mão",
+        "element": "Thủy",
+        "no_clash": 50,
+        "uu_tien_cao": 13,
+        "kha_hoa": 19,
+        "trung_binh": 18,
+        "nen_tranh_xung": 10,
+        "max_score_no_clash": 9,
+        "sample_top_guest": "Canh Tuất",
+        "mean_score_all_60": 0.967
+      },
+      {
+        "host_year_ref": 2015,
+        "can_chi": "Ất Mùi",
+        "branch": "Mùi",
+        "element": "Kim",
+        "no_clash": 55,
+        "uu_tien_cao": 12,
+        "kha_hoa": 19,
+        "trung_binh": 24,
+        "nen_tranh_xung": 5,
+        "max_score_no_clash": 9,
+        "sample_top_guest": "Giáp Ngọ",
+        "mean_score_all_60": 0.967
+      },
+      {
+        "host_year_ref": 2006,
+        "can_chi": "Bính Tuất",
+        "branch": "Tuất",
+        "element": "Thổ",
+        "no_clash": 50,
+        "uu_tien_cao": 12,
+        "kha_hoa": 20,
+        "trung_binh": 18,
+        "nen_tranh_xung": 10,
+        "max_score_no_clash": 8,
+        "sample_top_guest": "Giáp Ngọ",
+        "mean_score_all_60": 0.967
+      }
+    ],
+    "top_10_guests_by_host_coverage": [
+      {
+        "can_chi": "Nhâm Ngọ",
+        "hosts_uu_tien_cao": 48,
+        "pct_of_60": 80.0
+      },
+      {
+        "can_chi": "Giáp Ngọ",
+        "hosts_uu_tien_cao": 39,
+        "pct_of_60": 65.0
+      },
+      {
+        "can_chi": "Nhâm Thân",
+        "hosts_uu_tien_cao": 37,
+        "pct_of_60": 61.67
+      },
+      {
+        "can_chi": "Nhâm Dần",
+        "hosts_uu_tien_cao": 37,
+        "pct_of_60": 61.67
+      },
+      {
+        "can_chi": "Quý Mão",
+        "hosts_uu_tien_cao": 36,
+        "pct_of_60": 60.0
+      },
+      {
+        "can_chi": "Bính Ngọ",
+        "hosts_uu_tien_cao": 34,
+        "pct_of_60": 56.67
+      },
+      {
+        "can_chi": "Tân Hợi",
+        "hosts_uu_tien_cao": 34,
+        "pct_of_60": 56.67
+      },
+      {
+        "can_chi": "Nhâm Tuất",
+        "hosts_uu_tien_cao": 20,
+        "pct_of_60": 33.33
+      },
+      {
+        "can_chi": "Tân Mão",
+        "hosts_uu_tien_cao": 20,
+        "pct_of_60": 33.33
+      },
+      {
+        "can_chi": "Nhâm Thìn",
+        "hosts_uu_tien_cao": 20,
+        "pct_of_60": 33.33
+      }
+    ],
+    "zero_uu_tien_guests_count": 18,
+    "zero_uu_tien_guests_sample": [
+      "Bính Dần",
+      "Bính Thân",
+      "Bính Thìn",
+      "Bính Tuất",
+      "Bính Tý",
+      "Canh Tý",
+      "Kỷ Dậu",
+      "Kỷ Mùi",
+      "Kỷ Sửu",
+      "Mậu Dần",
+      "Mậu Thân",
+      "Mậu Tý",
+      "Quý Sửu",
+      "Tân Mùi",
+      "Tân Sửu",
+      "Đinh Dậu",
+      "Đinh Sửu",
+      "Ất Sửu"
+    ]
+  }
+}
