@@ -4617,19 +4617,12 @@ def yi_lexicon_current_week() -> dict:
 # ─── Restored Books Library — phục chế sách Việt qua OCR/MarkItDown ───
 # Anh đọc trực tiếp trên live — content.md đã embedded vào image
 
-def _is_owner_request(request: Request) -> bool:
-    from api.auth import get_current_user
-
-    user = get_current_user(request)
-    return bool(user and user.get("role") == "owner")
-
-
 @app.get("/api/library/restored-books/list")
 def yi_library_restored_books_list(request: Request, response: Response) -> dict:
     """List restored books (khách chỉ thấy PUBLIC-DOMAIN; chủ trang thấy toàn kho)."""
     from engine.yi_library.restored_books import list_books
 
-    is_owner = _is_owner_request(request)
+    is_owner = _is_owner_safe(request)
     books = list_books(public_only=not is_owner)
     # Group by category
     by_category: dict[str, list] = {}
@@ -4637,7 +4630,7 @@ def yi_library_restored_books_list(request: Request, response: Response) -> dict
         by_category.setdefault(b["category"], []).append(b)
     total_chars = sum(b["chars"] for b in books)
     total_pages = sum(b["total_pages"] for b in books)
-    response.headers["Vary"] = "Cookie, Authorization, X-Session-Token"
+    response.headers["Vary"] = _PRIVATE_VARY_HEADERS["Vary"]
     response.headers["Cache-Control"] = "private, no-store" if is_owner else "public, max-age=300, stale-while-revalidate=600"
     return {
         "status": "ok",
@@ -4650,15 +4643,22 @@ def yi_library_restored_books_list(request: Request, response: Response) -> dict
 
 
 @app.get("/api/library/restored-books/{book_id}/content")
-def yi_library_restored_book_content(book_id: str, request: Request, page: int | None = None) -> dict:
+def yi_library_restored_book_content(
+    book_id: str,
+    request: Request,
+    response: Response,
+    page: int | None = None,
+) -> dict:
     """Get full markdown content of a restored book (403 nếu non-PD với khách)."""
     from engine.yi_library.restored_books import get_book_content
 
-    is_owner = _is_owner_request(request)
+    is_owner = _is_owner_safe(request)
+    response.headers["Vary"] = _PRIVATE_VARY_HEADERS["Vary"]
+    response.headers["Cache-Control"] = "private, no-store" if is_owner else "public, max-age=300, stale-while-revalidate=600"
     try:
         return get_book_content(book_id, page=page, public_only=not is_owner)
     except PermissionError as exc:
-        raise HTTPException(status_code=403, detail=str(exc)) from exc
+        raise HTTPException(status_code=403, detail=str(exc), headers=_PRIVATE_VARY_HEADERS) from exc
 
 
 @app.get("/api/library/restored-books/{book_id}/export-pdf")
@@ -4687,11 +4687,18 @@ def yi_library_restored_book_export_pdf(book_id: str):
 
 
 @app.get("/api/library/restored-books/search")
-def yi_library_restored_books_search(q: str, request: Request, max_results: int = 30) -> dict:
+def yi_library_restored_books_search(
+    q: str,
+    request: Request,
+    response: Response,
+    max_results: int = 30,
+) -> dict:
     """Full-text search across restored books (khách chỉ tìm trong kho PUBLIC-DOMAIN)."""
     from engine.yi_library.restored_books import search_books
 
-    is_owner = _is_owner_request(request)
+    is_owner = _is_owner_safe(request)
+    response.headers["Vary"] = _PRIVATE_VARY_HEADERS["Vary"]
+    response.headers["Cache-Control"] = "private, no-store" if is_owner else "public, max-age=300, stale-while-revalidate=600"
     hits = search_books(q, max_results=max_results, public_only=not is_owner)
     return {
         "status": "ok",
@@ -5704,14 +5711,8 @@ def yi_wiki_search(q: str, request: Request, response: Response, limit: int = 20
     restricted strictly to `role == "owner"` (fail-closed) while glossary concepts
     remain publicly searchable.
     """
-    response.headers["Vary"] = "Cookie, Authorization, X-Session-Token"
-    is_owner = False
-    try:
-        from api.auth import get_current_user
-        user = get_current_user(request)
-        is_owner = isinstance(user, dict) and user.get("role") == "owner"
-    except Exception:  # noqa: BLE001
-        is_owner = False
+    response.headers["Vary"] = _PRIVATE_VARY_HEADERS["Vary"]
+    is_owner = _is_owner_safe(request)
     if is_owner:
         response.headers["Cache-Control"] = "private, no-store"
 

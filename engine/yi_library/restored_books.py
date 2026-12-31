@@ -232,7 +232,7 @@ BOOK_TITLES = {
     "nhan-tuong-linh-khu-ngu-sac-pd": "Linh Khu — Ngũ Quan, Khí Sắc & Quân Bình (Hoàng Đế Nội Kinh · Wikisource)",
     "nhan-tuong-william-james-1890-pd": "Cảm xúc & Cơ thể — William James (1890 · Gutenberg #57634)",
     # Tổng tập thực chứng tự chủ (PUBLIC-DOMAIN, 100% nghiên cứu YI-Chronos — 6/6 PDF)
-    "bat-tu-thuc-chung-tong-hop": "Bát Tự Thực Chứng — Tổng Tập 24 Chuyên Khảo (v9.0)",
+    "bat-tu-thuc-chung-tong-hop": "Bát Tự Thực Chứng — Tổng Tập 27 Chuyên Khảo (v10.0)",
     "trach-nhat-xong-dat-tet-2027": "Trạch Nhật, Xuất Hành & Xông Đất Tết Đinh Mùi 2027 (Thực Chứng)",
     "tu-vi-thuc-chung-tong-hop": "Tử Vi Thực Chứng — Tổng Tập 79 Chuyên Khảo (v2.0)",
     "chieu-dom-nhap-cot-q4": "Chiếu Đởm Kinh & Nhập Cốt Tiên Kinh — Khảo Lục Quyển 4 (v1.0)",
@@ -694,6 +694,12 @@ def _is_md_table_sep(line: str) -> bool:
     return bool(_re.fullmatch(_TABLE_SEP_RE, line.strip()))
 
 
+def _is_md_hr(line: str) -> bool:
+    """Nhận diện đường kẻ ngang Markdown (`---`, `***`, `___`, `- - -`) tuyến tính O(n)."""
+    compact = line.replace(" ", "").replace("\t", "").replace("\r", "")
+    return len(compact) >= 3 and compact[0] in "-*_" and len(set(compact)) == 1
+
+
 def _strip_html_comments(text: str) -> str:
     """Loại bỏ chú thích HTML <!-- ... --> theo vòng lặp tuyến tính O(n)."""
     out: list[str] = []
@@ -730,6 +736,10 @@ def _markdown_to_safe_pdf_html(title: str, subtitle: str, md_text: str) -> str:
     while i < len(lines):
         line = lines[i].rstrip()
         if not line.strip():
+            i += 1
+            continue
+        if _is_md_hr(line):
+            blocks.append("<hr />")
             i += 1
             continue
         if line.startswith("# "):
@@ -772,7 +782,12 @@ def _markdown_to_safe_pdf_html(title: str, subtitle: str, md_text: str) -> str:
             continue
         para_lines = [line.strip()]
         i += 1
-        while i < len(lines) and lines[i].strip() and not lines[i].strip().startswith(("#", ">", "|", "- ", "* ")):
+        while (
+            i < len(lines)
+            and lines[i].strip()
+            and not lines[i].strip().startswith(("#", ">", "|", "- ", "* "))
+            and not _is_md_hr(lines[i])
+        ):
             para_lines.append(lines[i].strip())
             i += 1
         blocks.append(f"<p>{_escape_inline_md(' '.join(para_lines))}</p>")
@@ -803,6 +818,7 @@ th {{ background: #f3e8cf; color: #634614; }}
 ul {{ padding-left: 16pt; margin: 4pt 0; }}
 li {{ margin: 2pt 0; }}
 code {{ background: #f3ece0; padding: 0.5pt 2pt; font-size: 8.5pt; }}
+hr {{ border: none; border-top: 0.8px solid #d9c08a; margin: 10pt 0; }}
 a {{ color: #7a581c; text-decoration: none; }}
 </style>
 </head>

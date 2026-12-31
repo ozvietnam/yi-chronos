@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Khóa nhúng đủ 41 ấn phẩm PDF công cộng (13 Nhân Tướng + 28 PDF tên tường minh) vào Docker."""
+"""Khóa nhúng đủ 47 ấn phẩm PDF công cộng (13 Nhân Tướng + 34 PDF tên tường minh) vào Docker."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -24,7 +24,7 @@ _EXPECTED_PDFS = (
     "nhan-tuong-thiet-quan-dao-hua-phu-v1.0.pdf",
     "nhan-tuong-william-james-1890-v1.0.pdf",
     "balliett-philosophy-of-numbers-v2.0.pdf",
-    "bat-tu-thuc-chung-tong-hop-v9.0.pdf",
+    "bat-tu-thuc-chung-tong-hop-v10.0.pdf",
     "cach-cuc-toan-thu-q1-v1.0.pdf",
     "chieu-dom-nhap-cot-q4-v1.0.pdf",
     "chu-dich-luoc-le-vuong-bat-v1.0.pdf",
@@ -34,14 +34,20 @@ _EXPECTED_PDFS = (
     "hoang-cuc-kinh-the-quan-vat-v1.0.pdf",
     "hoang-de-81-nan-kinh-v1.0.pdf",
     "hoang-de-trach-kinh-v1.0.pdf",
+    "hong-pham-hoang-cuc-noi-thien-v1.0.pdf",
     "kinh-dich-kinh-truyen-thich-tu-v1.0.pdf",
     "kinh-dich-thuyet-van-giai-tu-v1.0.pdf",
     "kinh-thi-dich-truyen-bat-cung-v1.0.pdf",
+    "ky-mon-don-giap-dien-nghia-v1.0.pdf",
     "linh-ky-kinh-125-que-v1.0.pdf",
     "luc-nham-chi-nam-dai-toan-v1.0.pdf",
+    "nghi-long-kinh-thap-van-v1.0.pdf",
     "so-tay-phep-an-tu-vi-v1.0.pdf",
     "thai-at-kim-kinh-thuc-kinh-v1.0.pdf",
     "thai-huyen-kinh-81-thu-v1.0.pdf",
+    "thanh-nang-tang-thu-v1.0.pdf",
+    "thanh-nang-tu-ao-ngu-to-thu-v1.0.pdf",
+    "thien-ngoc-kinh-tu-kho-v1.0.pdf",
     "tiem-hu-phat-vi-luan-v1.0.pdf",
     "tieu-thi-dich-lam-v1.0.pdf",
     "toan-thu-q4-phu-thi-v1.0.pdf",
@@ -54,11 +60,11 @@ _EXPECTED_PDFS = (
 )
 
 
-def test_forty_one_pd_pdfs_listed_in_dockerignore_and_dockerfile() -> None:
+def test_forty_seven_pd_pdfs_listed_in_dockerignore_and_dockerfile() -> None:
     dockerignore = (_ROOT / ".dockerignore").read_text(encoding="utf-8")
     dockerfile = (_ROOT / "Dockerfile").read_text(encoding="utf-8")
     deploy_yml = (_ROOT / ".github/workflows/deploy.yml").read_text(encoding="utf-8")
-    assert len(_EXPECTED_PDFS) == 41
+    assert len(_EXPECTED_PDFS) == 47
     for name in _EXPECTED_PDFS:
         pdf_path = _ROOT / "data/published" / name
         assert pdf_path.is_file(), name

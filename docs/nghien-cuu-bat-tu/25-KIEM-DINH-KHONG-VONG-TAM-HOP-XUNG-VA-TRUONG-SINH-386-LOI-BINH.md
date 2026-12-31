@@ -45,18 +45,18 @@ Tác giả cổ điển ưu tiên tuyển chọn những lá số có cấu trú
 
 | Phép thử | Nhóm có dấu hiệu | Nhóm không có | Chênh lệch | `MC p` | `p_Bonf` |
 |---|---:|---:|---:|---:|---:|
-| `natal_tam_hop_full3` | `15/30` (`50,00%`) | `185/356` (`51,97%`) | `−1,97` điểm `%` | `0,8211` | `1,0000` |
-| `natal_tam_hoi_full3` | `16/38` (`42,11%`) | `184/348` (`52,87%`) | `−10,77` điểm `%` | `0,1891` | `1,0000` |
-| `natal_clean_no_xung_hai` | `101/175` (`57,71%`) | `99/211` (`46,92%`) | `+10,79` điểm `%` | `0,0217` | `0,3472` |
-| `natal_thuan_cuc` | `42/67` (`62,69%`) | `158/319` (`49,53%`) | `+13,16` điểm `%` | `0,0245` | `0,3920` |
-| `van_completes_tam_hop` | `16/29` (`55,17%`) | `170/324` (`52,47%`) | `+2,70` điểm `%` | `0,8485` | `1,0000` |
-| `van_completes_tam_hoi` | `5/11` (`45,45%`) | `181/342` (`52,92%`) | `−7,47` điểm `%` | `0,7578` | `1,0000` |
-| `van_hop_natal` | `62/109` (`56,88%`) | `124/244` (`50,82%`) | `+6,06` điểm `%` | `0,3016` | `1,0000` |
-| **`van_xung_natal` (DUY NHẤT ĐẠT)** | **`50/123` (`40,65%`)** | **`136/230` (`59,13%`)** | **`−18,48` điểm `%`** | **`0,001600`** | **`0,025599`** |
+| Bản mệnh *Tam Hợp* đủ `3` | `15/30` (`50,00%`) | `185/356` (`51,97%`) | `−1,97` điểm `%` | `0,8211` | `1,0000` |
+| Bản mệnh *Tam Hội* đủ `3` | `16/38` (`42,11%`) | `184/348` (`52,87%`) | `−10,77` điểm `%` | `0,1891` | `1,0000` |
+| Bản mệnh sạch *Xung và Hại* | `101/175` (`57,71%`) | `99/211` (`46,92%`) | `+10,79` điểm `%` | `0,0217` | `0,3472` |
+| Bản mệnh *Thuần Dương / Âm* | `42/67` (`62,69%`) | `158/319` (`49,53%`) | `+13,16` điểm `%` | `0,0245` | `0,3920` |
+| *Đại Vận* ghép đủ *Tam Hợp* | `16/29` (`55,17%`) | `170/324` (`52,47%`) | `+2,70` điểm `%` | `0,8485` | `1,0000` |
+| *Đại Vận* ghép đủ *Tam Hội* | `5/11` (`45,45%`) | `181/342` (`52,92%`) | `−7,47` điểm `%` | `0,7578` | `1,0000` |
+| *Đại Vận Lục Hợp* bản mệnh | `62/109` (`56,88%`) | `124/244` (`50,82%`) | `+6,06` điểm `%` | `0,3016` | `1,0000` |
+| ***Đại Vận Lục Xung* bản mệnh (DUY NHẤT ĐẠT)** | **`50/123` (`40,65%`)** | **`136/230` (`59,13%`)** | **`−18,48` điểm `%`** | **`0,001600`** | **`0,025599`** |
 
-### 3.3. Kiểm tra độ nhạy hậu nghiệm cho **`van_xung_natal`** (khử biến nhiễu văn bản & ghép vận)
+### 3.3. Kiểm tra độ nhạy hậu nghiệm cho ***Đại Vận Lục Xung* bản mệnh** (khử biến nhiễu văn bản & ghép vận)
 
-- **Vận đơn chi (`n_van_branches = 1`, `283` dòng):** ***Lục Xung*** tụt còn **`24/88 = 27,27%`** so với **`110/195 = 56,41%`** (**`−29,14` điểm `%`**, `Fisher p = 0,000006`!). Ngược lại, trong cùng tập `283` dòng, *Lục Hợp* (`+6,31` điểm `%`, `p = 0,3557`) và *Lục Hại* (`+2,26` điểm `%`, `p = 0,7984`) **đều vô hiệu**.
+- **Vận đơn chi (`283` dòng):** ***Lục Xung*** tụt còn **`24/88 = 27,27%`** so với **`110/195 = 56,41%`** (**`−29,14` điểm `%`**, `Fisher p = 0,000006`!). Ngược lại, trong cùng tập `283` dòng, *Lục Hợp* (`+6,31` điểm `%`, `p = 0,3557`) và *Lục Hại* (`+2,26` điểm `%`, `p = 0,7984`) **đều vô hiệu**.
 - **Vì sao gộp toàn bộ `353` dòng chỉ còn `−18,48` điểm `%`?** Nhóm vận ghép `2` chi (`67` dòng) thường gộp khen cả đoạn `20` năm tốt (`23/32 = 71,88%` vs `26/35 = 74,29%`, `p = 1,0000`), và `3/3` dòng ghép `3` chi đều thuận — làm loãng tín hiệu đơn chi.
 - **Loại sạch chữ Hán `"冲"` trong lời bình** (kiểm tra chống vòng lặp đọc văn bản): còn **`20/65 = 30,77%`** vs **`110/189 = 58,20%`** (**`−27,43` điểm `%`**, `p = 0,000165`)! (*Chữ `"冲"` xuất hiện ở `23` dòng có xung và `6` dòng không xung.*)
 - **Loại sạch các từ tang sự (`亡 / 死 / 卒 / 不禄`)** trên vận đơn chi: **`24/46 = 52,17%`** vs **`109/154 = 70,78%`** (**`−18,61` điểm `%`**, `p = 0,021729`).
@@ -86,6 +86,6 @@ Tác giả cổ điển ưu tiên tuyển chọn những lá số có cấu trú
 
 | Đã chứng minh chắc chắn | Giả thuyết mở / việc tiếp theo | Mê lầm / điểm cần tránh |
 |---|---|---|
-| Trong *Trích Thiên Tủy Xiển Vi*, **`van_xung_natal` là tín hiệu duy nhất qua `Bonferroni m = 16`** (`40,65%` vs `59,13%`, **`−18,48` điểm `%`**, `p_Bonf = 0,025599`); tách vận đơn chi còn **`−29,14` điểm `%`** (`p = 0,000006`), trụ vững sau khi bỏ chữ `"冲"` (`−27,43` điểm `%`), bỏ từ tang sự (`−18,61` điểm `%`) và so cặp ngay trong cùng lá (`31` vs `9`, `p = 0,000680`) | Kiểm chứng độc lập quy luật *Đại Vận Lục Xung* trên tập tiểu sử lịch sử ngoài sách (*`N >= 300`*, kiểm mù hoàn toàn) để phân biệt quy ước bình chú của Nhậm Thiết Tiều với tương quan thực tế | Áp máy móc *"vận xung chắc chắn xấu"* lên đời thực — đây mới là phát hiện trên **văn bản cổ điển**, chưa phải bằng chứng nhân quả đời sống |
+| Trong *Trích Thiên Tủy Xiển Vi*, ***Đại Vận Lục Xung* bản mệnh là tín hiệu duy nhất qua `Bonferroni m = 16`** (`40,65%` vs `59,13%`, **`−18,48` điểm `%`**, `p_Bonf = 0,025599`); tách vận đơn chi còn **`−29,14` điểm `%`** (`p = 0,000006`), trụ vững sau khi bỏ chữ `"冲"` (`−27,43` điểm `%`), bỏ từ tang sự (`−18,61` điểm `%`) và so cặp ngay trong cùng lá (`31` vs `9`, `p = 0,000680`) | Kiểm chứng độc lập quy luật *Đại Vận Lục Xung* trên tập tiểu sử lịch sử ngoài sách (*`N >= 300`*, kiểm mù hoàn toàn) để phân biệt quy ước bình chú của Nhậm Thiết Tiều với tương quan thực tế | Áp máy móc *"vận xung chắc chắn xấu"* lên đời thực — đây mới là phát hiện trên **văn bản cổ điển**, chưa phải bằng chứng nhân quả đời sống |
 | Bộ `219` lá sách cổ có **lệch chọn mẫu thật**: *Thuần Dương/Âm* (`20,09%` vs `12,50%`, `p = 0,001421`), *Tự Hình* (`22,37%` vs `14,70%`, `p = 0,002185`), *Tam Hội đủ `3`* (`9,59%` vs `4,86%`, `p = 0,003881`) | Cập nhật tỷ lệ nền `Xung/Hợp/Hại` (`40,34%`), `Tam Hợp/Hội` (`4,86%`) và lưu ý độ lệch mẫu cổ thư khi dựng ấn bản `v10.0` | Coi `219` lá *Trích Thiên Tủy* là mẫu đại diện ngẫu nhiên cho dân số |
 | *Tuần Không Vong* (`p_Bonf = 1,00`), *Tam Hợp / Tam Hội* (`p_Bonf = 1,00`), *Vòng Trường Sinh* toàn bộ (`p_Bonf = 1,00`), và đổi *Hỏa–Thổ ↔ Thủy–Thổ* (`p = 0,8830`) **đều vô hiệu** trên `386` lời bình | Giữ nguyên quy ước hiển thị cổ điển của *Vòng Trường Sinh* (chỉ ghi chú tương quan *Tàng Can* thấp cho *Ất/Đinh/Quý*) | Sửa mã *Vòng Trường Sinh* sang bỏ nghịch hành Âm Can chỉ dựa trên tương quan tĩnh với *Tàng Can* — thực nghiệm bác bỏ giả thuyết đó (`27` vs `23`, `p = 0,6718`) |
