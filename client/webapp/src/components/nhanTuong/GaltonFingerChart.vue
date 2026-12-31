@@ -65,11 +65,12 @@ const focusSummary = computed(() => {
   const list = GALTON_TABLE_I[activeHand.value];
   const sum = list.reduce((acc, row) => acc + row[key], 0);
   const avg = (sum / list.length).toFixed(1).replace(".", ",");
-  const sorted = [...list].sort((a, b) => b[key] - a[key]);
-  const hi = sorted[0];
-  const lo = sorted[sorted.length - 1];
+  const maxVal = Math.max(...list.map((r) => r[key]));
+  const minVal = Math.min(...list.map((r) => r[key]));
+  const hiNames = list.filter((r) => r[key] === maxVal).map((r) => r.label).join(", ");
+  const loNames = list.filter((r) => r[key] === minVal).map((r) => r.label).join(", ");
   const handName = activeHand.value === "right" ? "Tay Phải" : "Tay Trái";
-  return `${handName} · ${PATTERN_META[key].name}: trung bình ${avg}% · cao nhất ${hi.label} (${hi[key]}%) · thấp nhất ${lo.label} (${lo[key]}%).`;
+  return `${handName} · ${PATTERN_META[key].name}: trung bình ${avg}% · cao nhất ${hiNames} (${maxVal}%) · thấp nhất ${loNames} (${minVal}%).`;
 });
 </script>
 

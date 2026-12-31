@@ -47,6 +47,12 @@ describe("GaltonFingerChart — Bảng I gốc (1892, N=5.000 ngón tay)", () =>
     expect(filters[0].getAttribute("aria-pressed")).toBe("true");
     expect(host.querySelector(".gf-summary")).toBeNull();
 
+    // Bấm Móc (67,5%) trên Tay Phải: hiển thị đủ 3 ngón đồng hạng thấp nhất 53%
+    filters[2].click();
+    await nextTick();
+    expect(host.querySelector(".gf-summary")?.textContent).toContain("Tay Phải · Móc: trung bình 64,6%");
+    expect(host.querySelector(".gf-summary")?.textContent).toContain("thấp nhất Ngón Cái, Ngón Trỏ, Ngón Áp út (53%)");
+
     // Bấm Núi (6,5%) trên Tay Phải
     filters[1].click();
     await nextTick();
