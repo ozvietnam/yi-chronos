@@ -123,7 +123,9 @@ export function buildAuspiciousDayIcs(day, tuoi = null, nowDate = new Date()) {
   const stamp = formatUtcStamp(safeStampDate(nowDate));
   const lunar = formatLunarShort(day.am_lich);
   const dayCc = `${day.can || ""} ${day.chi || ""}`.trim();
-  const thanText = day.than?.ten ? `${day.than.ten} (${day.than.loai || ""})` : "";
+  const thanText = day.than?.ten
+    ? `${day.than.ten}${day.than.loai ? ` (${day.than.loai})` : ""}`
+    : "";
   const kyNotice = buildDayNotice(day, tuoi);
   const quote = day.than?.cau ? `Lời sách về ${day.than.ten}: «${day.than.cau}» (tr. ${day.than.trang || "?"})` : "";
 
@@ -198,11 +200,14 @@ export function buildAuspiciousMonthIcs(days, tuoi = null, label = "Lịch ngày
     const kyTag = d.ky_tuoi
       ? (tuoi?.can && tuoi?.chi ? ` [kỵ ${tuoi.can} ${tuoi.chi}]` : " [kỵ tuổi]")
       : "";
-    const summary = `${thanName ? `${thanName} (${thanType})` : "Lịch ngày"} · ${dayCc}${lunar ? ` · ÂL ${lunar}` : ""}${kyTag}`;
+    const thanLabel = thanName
+      ? `${thanName}${thanType ? ` (${thanType})` : ""}`
+      : "";
+    const summary = `${thanLabel || "Lịch ngày"} · ${dayCc}${lunar ? ` · ÂL ${lunar}` : ""}${kyTag}`;
     const descLines = [
       `Dương lịch ${d.date}${d.thu ? ` (${d.thu})` : ""}${lunar ? ` · Âm lịch ${lunar}` : ""}`,
       dayCc ? `Can chi ngày: ${dayCc}` : "",
-      thanName ? `Thần của ngày: ${thanName} (${thanType})` : "",
+      thanLabel ? `Thần của ngày: ${thanLabel}` : "",
       d.than?.cau ? `Lời sách: «${d.than.cau}» (tr. ${d.than.trang || "?"})` : "",
       gioList ? `Giờ hoàng đạo: ${gioList}` : "",
       buildDayNotice(d, tuoi),

@@ -98,10 +98,9 @@ describe("MaiHoaCastPanel", () => {
         value: { writeText: vi.fn(async (t) => { copied.push(t); }) },
       });
       const oHoi = host.querySelector("textarea, input[type='text']");
-      if (oHoi) {
-        oHoi.value = "Câu hỏi riêng tư không được lộ";
-        oHoi.dispatchEvent(new Event("input"));
-      }
+      expect(oHoi).toBeTruthy();
+      oHoi.value = "Câu hỏi riêng tư không được lộ";
+      oHoi.dispatchEvent(new Event("input"));
       nut("Gieo quẻ").click(); await cho();
 
       const btn = host.querySelector('[data-test="mh-copy-btn"]');

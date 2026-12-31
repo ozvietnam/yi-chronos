@@ -362,3 +362,33 @@ it("sao chép tóm tắt Bản Mệnh Thiết Bản không kèm ngày/giờ sinh
     Object.defineProperty(navigator, "clipboard", { configurable: true, value: origClip });
   }
 });
+
+it("ẩn nút sao chép khi ban_menh rỗng và báo lỗi thân thiện khi từ chối clipboard", async () => {
+  const origClip = navigator.clipboard;
+  try {
+    vi.stubGlobal("fetch", vi.fn(async (url) => {
+      if (String(url) === "/api/thiet-ban/lap-so") return tra({ ban_menh: {} });
+      return tra({});
+    }));
+    await mountPanel();
+    host.querySelector("button.tb-run-btn")?.click();
+    await cho();
+    expect(host.querySelector('[data-test="tb-copy-btn"]')).toBeNull();
+
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText: vi.fn(async () => { throw new Error("denied"); }) },
+    });
+    vi.stubGlobal("fetch", vi.fn(async (url) => {
+      if (String(url) === "/api/thiet-ban/lap-so") return tra({ ban_menh: { ban_menh_so: 5678 } });
+      return tra({});
+    }));
+    host.querySelector("button.tb-run-btn")?.click();
+    await cho();
+    host.querySelector('[data-test="tb-copy-btn"]').click();
+    await cho();
+    expect(host.querySelector('[data-test="tb-copy-status"]')?.textContent).toContain("chưa cho phép sao chép");
+  } finally {
+    Object.defineProperty(navigator, "clipboard", { configurable: true, value: origClip });
+  }
+});
