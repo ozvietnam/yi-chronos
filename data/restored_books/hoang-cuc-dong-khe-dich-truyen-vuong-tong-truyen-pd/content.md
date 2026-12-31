@@ -114,7 +114,7 @@
 # Bốn điểm nút tư tưởng cần nhớ khi đọc trọn 30 quyển Đồng Khê Dịch Truyện
 - **Điểm 1 — Khởi nguồn từ câu hỏi gốc (Q.1 Phát đề, 3.984 chữ):** Bằng việc đặt câu *sinh sinh chi vị Dịch* lên trên hết, *Vương Tông Truyền* ngăn người đọc biến kinh điển thành cuốn bói toán vụn vặt; mọi lời hào đều phải quay về quy luật sinh hóa và đạo làm người.
 - **Điểm 2 — Tinh thần độc lập trước lời tiền nhân (Nguyên tự d.13–20):** Việc ông dám phản bác thẳng danh nhân *Đào Ẩn Cư* (*ngộ nhân tâm còn đáng sợ hơn ngộ nhân mệnh*) cho thấy bản lĩnh của một học giả trẻ không chịu nép bóng uy tín cũ.
-- **Điểm 3 — Đính chính dòng thời gian sáng tác (Q.27 d.2–7):** Chi tiết *tuế tại Mậu Tuất 1178* nằm ngay trong chính văn nhắc chúng ta rằng quá trình viết 30 quyển diễn ra theo hai đợt (*phần 64 quẻ xong trước 1181, bài tự tựa *Tục truyện* đề ngày 24 tháng 10 âm lịch năm *1181* đối chiếu với hồi ức khoảng *1186* của *Lâm Đôn**).
+- **Điểm 3 — Đính chính dòng thời gian sáng tác (Q.27 d.2–7):** Chi tiết *tuế tại Mậu Tuất 1178* nằm ngay trong chính văn nhắc chúng ta rằng quá trình viết 30 quyển diễn ra theo hai đợt (phần 64 quẻ xong trước 1181, bài tự tựa *Tục truyện* đề ngày 24 tháng 10 âm lịch năm 1181, đối chiếu với hồi ức khoảng 1186 của *Lâm Đôn*).
 - **Điểm 4 — Mạng lưới nối kết trực tiếp với 3 bộ sách lớn khác trên kệ:** Đọc *Đồng Khê Dịch Truyện* cạnh *Chứng Loại Bản Thảo* (*Đào Ẩn Cư 645 lượt*), *Chu Dịch Khuy Dư* (*tựa Phan Quế tán thưởng Đào Ẩn Cư*) và *Dịch Biến Thể Nghĩa* (*dẫn Lão Trang nhiều hơn*) giúp độc giả nhìn thấy một **cuộc tranh luận sống động kéo dài suốt 600 năm giữa hai thế kỷ 6 và 12**.
 
 # Kiểm chứng hai tên sách quan trọng nhắc trong Đề yếu
