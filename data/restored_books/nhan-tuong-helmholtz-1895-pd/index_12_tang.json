@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-helmholtz-1895-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi của Hermann von Helmholtz (bản dịch Ellis 1895) về âm thuần–tạp âm, cao độ–âm sắc, cộng hưởng khoang miệng, hơi nền, nguyên nhân sinh lý khàn giọng và hòa thanh.",
+  "monographs": [
+    {
+      "slug": "helmholtz-01-tone-vs-noise",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Thanh trong và tạp âm hỗn loạn",
+      "title_zh": "Part I · Musical Tone and Noise",
+      "primary_source_url": "https://archive.org/details/onsensationston00elligoog",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "A musical tone strikes the ear as a perfectly undisturbed, uniform sound which remains unaltered as long as it exists, and it presents no alternation of various kinds of constituents.",
+      "summary_vi": "Helmholtz mở đầu bằng ranh giới vật lý rất rõ: âm thanh trong sáng (giống giọng nói vững hơi) đến tai như một dòng đều đặn, không bị vỡ nhịp; còn tạp âm là dao động rối loạn, không chu kỳ. Khi soi chiếu với Nhạc Ký (ấn phẩm #17) và Băng Giám ch.6, độ “trong” của Thanh chính là tính đều đặn ổn định của luồng hơi — thứ hoàn toàn rèn được.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu âm học – sinh lý thính giác lịch sử phạm vi công cộng (Hermann von Helmholtz, bản dịch Ellis 1895, Internet Archive). Chỉ dùng để hiểu nguyên lý hơi thở, cộng hưởng khoang miệng và nguyên nhân sinh lý của khàn giọng — không thay thế chẩn đoán tai mũi họng, không phán định mệnh và không lưu bản ghi âm cá nhân. Giọng nói đều hay run lúc thuyết trình phụ thuộc trực tiếp vào nhịp thở và sự thư giãn cơ cổ, không liên quan vận số.",
+      "author_context": {
+        "era_vi": "Thế kỷ XIX (ấn bản tiếng Anh lần 3, London 1895 · Internet Archive)",
+        "authors_vi": "Hermann von Helmholtz (1821–1894), dịch & chú giải: Alexander J. Ellis (1814–1890)",
+        "foundational_axioms_vi": "Âm sắc, độ vang và độ êm của giọng nói đều bắt nguồn từ quy luật dao động điều hòa, cộng hưởng khoang miệng và trạng thái sinh lý thanh quản — hoàn toàn quan sát và rèn luyện được.",
+        "polemical_target_vi": "Cách gán nhãn thần bí hoặc phán định mệnh từ giọng trầm, giọng cao hay một hôm khàn tiếng, bỏ qua nguyên nhân cơ học – sức khỏe tạm thời."
+      }
+    },
+    {
+      "slug": "helmholtz-02-pitch-frequency",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Độ cao giọng chỉ là nhịp dao động",
+      "title_zh": "Part I · Pitch and Vibration Rate",
+      "primary_source_url": "https://archive.org/details/onsensationston00elligoog",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "The pitch of a tone depends only on the number of puffs or swings, and not on their form, force, or method of production.",
+      "summary_vi": "Một khẳng định giải tỏa định kiến rất sâu sắc: trầm hay bổng chỉ là số lần dây thanh rung trong mỗi giây, độc lập với sức mạnh hay vẻ đẹp của âm sắc. Vì thế giọng trầm tự nhiên không sang hơn giọng cao, và giọng cao không kém vững hơn giọng trầm — chất lượng thật nằm ở sự rõ chữ và hơi thở liền mạch.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu âm học – sinh lý thính giác lịch sử phạm vi công cộng (Hermann von Helmholtz, bản dịch Ellis 1895, Internet Archive). Chỉ dùng để hiểu nguyên lý hơi thở, cộng hưởng khoang miệng và nguyên nhân sinh lý của khàn giọng — không thay thế chẩn đoán tai mũi họng, không phán định mệnh và không lưu bản ghi âm cá nhân. Đừng so sánh cao độ bẩm sinh với người khác; hai người khác âm vực vẫn có thể truyền đạt rõ ràng, ấm áp như nhau.",
+      "author_context": {
+        "era_vi": "Thế kỷ XIX (ấn bản tiếng Anh lần 3, London 1895 · Internet Archive)",
+        "authors_vi": "Hermann von Helmholtz (1821–1894), dịch & chú giải: Alexander J. Ellis (1814–1890)",
+        "foundational_axioms_vi": "Âm sắc, độ vang và độ êm của giọng nói đều bắt nguồn từ quy luật dao động điều hòa, cộng hưởng khoang miệng và trạng thái sinh lý thanh quản — hoàn toàn quan sát và rèn luyện được.",
+        "polemical_target_vi": "Cách gán nhãn thần bí hoặc phán định mệnh từ giọng trầm, giọng cao hay một hôm khàn tiếng, bỏ qua nguyên nhân cơ học – sức khỏe tạm thời."
+      }
+    },
+    {
+      "slug": "helmholtz-03-mouth-resonance",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Khoang miệng tạo nên âm sắc và độ tròn chữ",
+      "title_zh": "Part I · Vowel Cavity Resonance",
+      "primary_source_url": "https://archive.org/details/onsensationston00elligoog",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "All those partial tones are reinforced which coincide with a proper tone of the cavity of the mouth, or have a pitch sufficiently near to that of such a tone, while the other partial tones will be more or less damped.",
+      "summary_vi": "Khoang miệng, vòm họng và môi đóng vai trò như một hộp cộng hưởng tự nhiên: mở hàm thoải mái và phát âm rõ nguyên âm sẽ khuếch đại đúng các hài âm ấm áp, đồng thời giảm bớt phần âm chói gắt. Ngược lại, nghiến hàm hay khép họng khi căng thẳng sẽ làm âm bị bí và mệt cổ.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu âm học – sinh lý thính giác lịch sử phạm vi công cộng (Hermann von Helmholtz, bản dịch Ellis 1895, Internet Archive). Chỉ dùng để hiểu nguyên lý hơi thở, cộng hưởng khoang miệng và nguyên nhân sinh lý của khàn giọng — không thay thế chẩn đoán tai mũi họng, không phán định mệnh và không lưu bản ghi âm cá nhân. Thử nghiệm đơn giản: thả lỏng hàm dưới và giữ khoảng trống nhẹ trong khoang miệng khi đọc to một đoạn ngắn — giọng ấm hơn ngay mà không cần gồng.",
+      "author_context": {
+        "era_vi": "Thế kỷ XIX (ấn bản tiếng Anh lần 3, London 1895 · Internet Archive)",
+        "authors_vi": "Hermann von Helmholtz (1821–1894), dịch & chú giải: Alexander J. Ellis (1814–1890)",
+        "foundational_axioms_vi": "Âm sắc, độ vang và độ êm của giọng nói đều bắt nguồn từ quy luật dao động điều hòa, cộng hưởng khoang miệng và trạng thái sinh lý thanh quản — hoàn toàn quan sát và rèn luyện được.",
+        "polemical_target_vi": "Cách gán nhãn thần bí hoặc phán định mệnh từ giọng trầm, giọng cao hay một hôm khàn tiếng, bỏ qua nguyên nhân cơ học – sức khỏe tạm thời."
+      }
+    },
+    {
+      "slug": "helmholtz-04-prime-breath",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Cộng hưởng hơi nền giữ giọng vang mà không tốn sức",
+      "title_zh": "Part I · Reinforcement of the Prime",
+      "primary_source_url": "https://archive.org/details/onsensationston00elligoog",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "And as it is especially the vibrations of the prime, which by their reaction on the vocal chords retain these in regular vibratory motion, the voice speaks much more powerfully, when the prime itself receives such a reinforcement.",
+      "summary_vi": "Phát hiện thực nghiệm kỳ diệu của Helmholtz: khi âm nền được nâng đỡ bằng hơi thở đều và cộng hưởng tự nhiên, chính sóng âm ấy phản hồi giúp dây thanh rung ổn định hơn — giọng tự vang mà cổ họng không cần ép. Đây chính là lời giải thích vật lý cho khái niệm cổ truyền “khí vững thì thanh trong, dư âm thu gọn”.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu âm học – sinh lý thính giác lịch sử phạm vi công cộng (Hermann von Helmholtz, bản dịch Ellis 1895, Internet Archive). Chỉ dùng để hiểu nguyên lý hơi thở, cộng hưởng khoang miệng và nguyên nhân sinh lý của khàn giọng — không thay thế chẩn đoán tai mũi họng, không phán định mệnh và không lưu bản ghi âm cá nhân. Hét to bằng cổ họng gây mệt và khàn nhanh; hít thở sâu bằng cơ hoành giúp giọng đi xa tự nhiên và bền sức hơn.",
+      "author_context": {
+        "era_vi": "Thế kỷ XIX (ấn bản tiếng Anh lần 3, London 1895 · Internet Archive)",
+        "authors_vi": "Hermann von Helmholtz (1821–1894), dịch & chú giải: Alexander J. Ellis (1814–1890)",
+        "foundational_axioms_vi": "Âm sắc, độ vang và độ êm của giọng nói đều bắt nguồn từ quy luật dao động điều hòa, cộng hưởng khoang miệng và trạng thái sinh lý thanh quản — hoàn toàn quan sát và rèn luyện được.",
+        "polemical_target_vi": "Cách gán nhãn thần bí hoặc phán định mệnh từ giọng trầm, giọng cao hay một hôm khàn tiếng, bỏ qua nguyên nhân cơ học – sức khỏe tạm thời."
+      }
+    },
+    {
+      "slug": "helmholtz-05-hoarseness-physiology",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Khàn giọng do sinh lý tạm thời",
+      "title_zh": "Part I · Larynx and Hoarseness",
+      "primary_source_url": "https://archive.org/details/onsensationston00elligoog",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "When the mucous membrane of the larynx is affected with catarrh, the laryngoscope sometimes shows little flakes of mucus in the glottis. When these are too great they disturb the motion of the vibrating chords and make them irregular, causing the tone to become unequal, jarring, or hoarse.",
+      "summary_vi": "Bằng chứng phản biện định mệnh thẳng thắn nhất thế kỷ XIX: giọng khàn, đứt quãng hay thô ráp thường chỉ do niêm mạc thanh quản khô, viêm nhẹ, thiếu ngủ hoặc nói nhiều — làm rung động dây thanh mất đều tạm thời. Nếu ai nghe tiếng khàn rồi phán vận hạn xấu thì hoàn toàn trái cả khoa học lẫn tinh thần Nhạc Ký — cũng như Khí sắc (氣色), thanh âm biến đổi theo thể trạng từng ngày.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu âm học – sinh lý thính giác lịch sử phạm vi công cộng (Hermann von Helmholtz, bản dịch Ellis 1895, Internet Archive). Chỉ dùng để hiểu nguyên lý hơi thở, cộng hưởng khoang miệng và nguyên nhân sinh lý của khàn giọng — không thay thế chẩn đoán tai mũi họng, không phán định mệnh và không lưu bản ghi âm cá nhân. Nếu giọng khàn kéo dài trên 2 tuần không rõ lý do, hãy đi khám bác sĩ tai mũi họng thay vì tự lo lắng hay tra cứu tướng số.",
+      "author_context": {
+        "era_vi": "Thế kỷ XIX (ấn bản tiếng Anh lần 3, London 1895 · Internet Archive)",
+        "authors_vi": "Hermann von Helmholtz (1821–1894), dịch & chú giải: Alexander J. Ellis (1814–1890)",
+        "foundational_axioms_vi": "Âm sắc, độ vang và độ êm của giọng nói đều bắt nguồn từ quy luật dao động điều hòa, cộng hưởng khoang miệng và trạng thái sinh lý thanh quản — hoàn toàn quan sát và rèn luyện được.",
+        "polemical_target_vi": "Cách gán nhãn thần bí hoặc phán định mệnh từ giọng trầm, giọng cao hay một hôm khàn tiếng, bỏ qua nguyên nhân cơ học – sức khỏe tạm thời."
+      }
+    },
+    {
+      "slug": "helmholtz-06-consonance-harmony",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Hòa thanh êm dịu và xung đột gắt nhịp",
+      "title_zh": "Part II · Consonance and Dissonance",
+      "primary_source_url": "https://archive.org/details/onsensationston00elligoog",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Consonance is a continuous, dissonance an intermittent sensation of tone. Two consonant tones flow on quietly side by side in an undisturbed stream; dissonant tones cut one another up into separate pulses of tone.",
+      "summary_vi": "Đoạn văn nối liền Đông và Tây đẹp nhất trong cả kệ 18 cuốn: hòa thanh là hai dòng âm trôi êm cạnh nhau, không va chạm; nghịch thanh là các xung âm cắt nhau thành nhịp gắt. Đặt cạnh Nhạc Ký (“hòa dĩ nhu” so với “thô dĩ lệ”), việc nói chậm lại, lắng nghe nhịp người đối diện giúp cuộc trò chuyện trở nên êm dịu, sáng rõ.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu âm học – sinh lý thính giác lịch sử phạm vi công cộng (Hermann von Helmholtz, bản dịch Ellis 1895, Internet Archive). Chỉ dùng để hiểu nguyên lý hơi thở, cộng hưởng khoang miệng và nguyên nhân sinh lý của khàn giọng — không thay thế chẩn đoán tai mũi họng, không phán định mệnh và không lưu bản ghi âm cá nhân. Thực hành 7 ngày: trong mỗi cuộc trò chuyện dễ căng thẳng, tạm dừng 2 giây trước khi đáp và hạ nhẹ tốc độ nói — xung nhịp gắt sẽ dịu ngay.",
+      "author_context": {
+        "era_vi": "Thế kỷ XIX (ấn bản tiếng Anh lần 3, London 1895 · Internet Archive)",
+        "authors_vi": "Hermann von Helmholtz (1821–1894), dịch & chú giải: Alexander J. Ellis (1814–1890)",
+        "foundational_axioms_vi": "Âm sắc, độ vang và độ êm của giọng nói đều bắt nguồn từ quy luật dao động điều hòa, cộng hưởng khoang miệng và trạng thái sinh lý thanh quản — hoàn toàn quan sát và rèn luyện được.",
+        "polemical_target_vi": "Cách gán nhãn thần bí hoặc phán định mệnh từ giọng trầm, giọng cao hay một hôm khàn tiếng, bỏ qua nguyên nhân cơ học – sức khỏe tạm thời."
+      }
+    }
+  ]
+}

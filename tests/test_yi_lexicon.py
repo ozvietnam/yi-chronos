@@ -231,13 +231,14 @@ def test_resolve_distill_rejects_invalid_status():
 # ─── API integration ─────────────────────────────────────────────────────────
 
 
-def test_api_lexicon_stats():
+def test_api_lexicon_stats(as_owner):
     from fastapi.testclient import TestClient
     from api.main import app
 
     client = TestClient(app)
     r = client.get("/api/yi-lexicon/stats")
     assert r.status_code == 200
+    assert r.headers.get("cache-control") == "private, no-store"
     assert "concepts" in r.json()["stats"]
 
 

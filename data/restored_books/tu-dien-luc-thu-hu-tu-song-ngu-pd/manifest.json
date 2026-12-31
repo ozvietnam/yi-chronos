@@ -1,0 +1,22 @@
+{
+  "book_id": "tu-dien-luc-thu-hu-tu-song-ngu-pd",
+  "title_vi": "Từ Điển Lục Thư & 36 Hư Tự Cổ Thư (Song Ngữ Hán–Việt)",
+  "title_orig": "說文解字 · 經傳釋詞 · 康熙字典",
+  "author": "Hứa Thận (Đông Hán) · Vương Dẫn Chi (1798) · Khang Hi Tự Điển (1716)",
+  "subject_id": "tu_dien",
+  "school": "chu_dich",
+  "language_orig": "zh",
+  "extractor": "pack_tu_dien_luc_thu_hu_tu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/tu-dien-luc-thu-hu-tu-song-ngu-v1.0.pdf",
+  "sources_http_200": [
+    "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97",
+    "https://zh.wikisource.org/wiki/%E7%B6%93%E5%82%B3%E9%87%8B%E8%A9%9E",
+    "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8"
+  ],
+  "total_pages": 138,
+  "pdf_pages": 138,
+  "pdf_bytes": 5038744,
+  "notes_vi": "Ấn bản song ngữ Hán–Việt tổng hợp 2.948 chữ Hán cổ (248 gốc Thuyết Văn quyển 01–14, 2.700 mục Khang Hi) và 36 hư tự Kinh Truyện Thích Từ, đối chiếu 16 trường phái."
+}

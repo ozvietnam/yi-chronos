@@ -763,6 +763,9 @@ const doiGio1943Note = computed(() => {
             </ul>
             <p class="ts-nguon">{{ batTuData.extreme_pattern.notes }}</p>
           </details>
+          <p class="dv-note" data-test="special-pattern-base-rate-note">
+            <em>Lưu ý thực chứng (518.400 bộ hợp lệ): hai cách nhận diện «cách đặc biệt» giữa Thiệu Vĩ Hoa (7,87%) và Trích Thiên Tủy (1,73%) gần như không trùng nhau (chỉ khớp 2.296 / 47.490 bộ = 4,83%); nên đọc rõ tên trường phái khi đối chiếu.</em>
+          </p>
         </article>
         <article class="cach-cuc-card" :data-polarity="cachCucPolarityClass(batTuData.cach_cuc.polarity)">
           <header>
@@ -774,6 +777,11 @@ const doiGio1943Note = computed(() => {
             <span class="cc-polarity" v-else-if="batTuData.cach_cuc.thau === false">sách để ngỏ, máy chọn</span>
           </header>
           <p class="cc-essence">{{ batTuData.cach_cuc.essence }}</p>
+          <p class="dv-note"
+            v-if="batTuData.cach_cuc.thau === false || (batTuData.cach_cuc.cung_lo && batTuData.cach_cuc.cung_lo.length)"
+            data-test="cach-cuc-open-choice-note">
+            <em>Lưu ý thực chứng (518.400 bộ hợp lệ): 46,97% lá số chạm chỗ sách để ngỏ (40,83% không thấu can và 6,14% nhiều nhân nguyên cùng lộ), nên tên cách này phụ thuộc quy ước phụ của máy.</em>
+          </p>
           <details class="ts-sach" v-if="batTuData.cach_cuc.tot">
             <summary>Sách đánh giá cách này thế nào · tr. {{ batTuData.cach_cuc.trang_danh_gia }}</summary>
             <p class="ts-cach-tra">Sách ghi là tốt:</p>
@@ -890,17 +898,17 @@ const doiGio1943Note = computed(() => {
         <p class="dv-note" v-if="batTuData.dung_than.dieu_hau" data-test="dieu-hau-base-rate-note">
           <template v-if="Number(batTuData.ngu_hanh?.day_master_assessment?.ty_le_phe_minh ?? 0) >= 80">
             <strong>Lưu ý lá cực vượng (phe mình {{ Number(batTuData.ngu_hanh.day_master_assessment.ty_le_phe_minh).toFixed(1).replace('.', ',') }}%, từ 80% trở lên):</strong>
-            trên 36 lá cực vượng cổ thư Trích Thiên Tủy, 30/36 (83,33%) có bảng Điều hầu ngược phe mình; nên thận trọng khi áp cứng bảng này.
+            trên 36 lá cực vượng cổ thư Trích Thiên Tủy, 30/36 (83,33%) có bảng Điều hầu ngược phe mình (mức nền ngẫu nhiên là 60,00%; toàn tập 219 lá là 69,41%); nên thận trọng khi áp cứng bảng này.
           </template>
           <template v-if="[4, 5, 6].includes(batTuData.dung_than.dieu_hau.thang)">
-            <strong>Lưu ý mùa Hạ:</strong>
-            chọn một địa chi thuộc hành Điều hầu chính tự đẩy xác suất xung ít nhất 1 trong 4 trụ lên 43,51% (so với 29,39% ngẫu nhiên, +14,12 điểm %) và xung chi tháng lên 26,67% (gấp 3,20 lần).
+            <strong>Lưu ý mùa Hạ (can đầu bảng Thiệu Vĩ Hoa):</strong>
+            chọn một địa chi thuộc hành Điều hầu chính tự đẩy xác suất xung ít nhất 1 trong 4 trụ lên 43,51% (so với 29,39% ngẫu nhiên, +14,12 điểm %) và xung chi tháng lên 26,67% (gấp 3,20 lần mức 8,33% ngẫu nhiên).
           </template>
           <template v-else-if="[10, 11, 12].includes(batTuData.dung_than.dieu_hau.thang)">
-            <strong>Lưu ý mùa Đông:</strong>
-            chọn một địa chi thuộc hành Điều hầu chính tự đẩy xác suất xung ít nhất 1 trong 4 trụ lên 35,81% (so với 29,39% ngẫu nhiên, +6,42 điểm %) và xung chi tháng lên 16,67% (gấp 2,00 lần).
+            <strong>Lưu ý mùa Đông (can đầu bảng Thiệu Vĩ Hoa):</strong>
+            chọn một địa chi thuộc hành Điều hầu chính tự đẩy xác suất xung ít nhất 1 trong 4 trụ lên 35,81% (so với 29,39% ngẫu nhiên, +6,42 điểm %) và xung chi tháng lên 16,67% (gấp 2,00 lần mức 8,33% ngẫu nhiên).
           </template>
-          <em>Thực chứng trên 518.400 bộ hợp lệ &amp; 120 ô bảng cổ (khớp 98,02% ít nhất một can với 101 ô Cùng Thông Bảo Giám): chọn địa chi thuộc hành Điều hầu chính đẩy xác suất xung ít nhất 1 trụ lên 33,89% (Mùa Hạ 43,51%, Mùa Đông 35,81% so với 29,39% ngẫu nhiên). Khi bỏ nhóm cực vượng (từ 80%) và tách riêng yếu tố Lục Xung trên cổ thư Trích Thiên Tủy, hiệu ứng Điều hầu bằng trung tính (tỷ số chênh 0,97, p = 0,91) — không phải cứ làm ngược bảng là tốt. Trên 40 lá mẫu Thiệu Vĩ Hoa, 15/40 (37,50%) có hành Điều hầu chính ngược phe Phù ức.</em>
+          <em>Ghi chú đối chiếu (quy ước văn bản cổ, chưa phải bằng chứng nhân quả đời thực): số 33,89% / 43,51% / 35,81% (so với 29,39% ngẫu nhiên) đo trên can đầu tiên của 120 ô bảng Thiệu Vĩ Hoa (518.400 bộ hợp lệ). Bản máy trích 101 ô Cùng Thông Bảo Giám chỉ khớp 56/101 (55,45%) ở can đầu (98,02% nếu tính trùng bất kỳ can nào) và trên 436.320 bộ hợp lệ chỉ chênh +0,62 điểm % (mùa Hạ +0,67 điểm %). Trên 40 lá mẫu Thiệu Vĩ Hoa, 15/40 (37,50%) ngược phe theo phép tính điểm máy (so với nhãn chữ của chính sách trên 29 lá có nhãn là 5/29, tức 17,24%).</em>
         </p>
       </div>
 
