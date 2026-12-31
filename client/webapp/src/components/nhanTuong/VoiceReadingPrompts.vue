@@ -1,7 +1,7 @@
 <script setup>
 import { computed, ref } from "vue";
 
-// Chín câu đọc gợi ý dài khoảng 5 giây để người dùng thoải mái khi bấm đo nhịp giọng.
+// Mười một câu đọc gợi ý dài khoảng 5 giây để người dùng thoải mái khi bấm đo nhịp giọng.
 // Thuần giao diện tạm trong bộ nhớ: không ghi âm, không lưu trữ, không gửi máy chủ.
 const PROMPTS = [
   {
@@ -75,6 +75,22 @@ const PROMPTS = [
     tip: "Gợi ý theo Luận Ngữ · Hương Đảng Đệ Thập (điều tiết nhịp nói linh hoạt theo người nghe).",
     pace: "Nối tròn hơi giữa hai vế · Giữ âm lượng vừa đủ · Hạ nhẹ",
     wave: [0.3, 0.58, 0.62, 0.22, 0.64, 0.54, 0.26],
+  },
+  {
+    id: "tri-y",
+    label: "Tri Y tín ngôn",
+    text: "Tâm yên lòng thuận thì thân tự an; lời nói có thực chất thì việc làm bền vững.",
+    tip: "Gợi ý theo Lễ Ký · Tri Y (tâm–thân nương tựa hai chiều, chỉ hứa điều làm được).",
+    pace: "Đọc chắc nhịp ở từng vế · Ngắt êm giữa câu · Thu gọn cuối hơi",
+    wave: [0.28, 0.56, 0.62, 0.24, 0.62, 0.6, 0.28],
+  },
+  {
+    id: "seneca",
+    label: "Seneca chậm nhịp",
+    text: "Chậm lại hai nhịp trước khi đáp lời; giữ nét mặt êm thì lòng sẽ bình an hơn.",
+    tip: "Gợi ý theo Seneca · Tâm An (1889 — trì hoãn phản ứng lúc nóng giận).",
+    pace: "Hít sâu chậm 1 nhịp · Phát âm dịu đều · Thả lỏng vai cuối câu",
+    wave: [0.26, 0.52, 0.58, 0.22, 0.56, 0.52, 0.24],
   },
 ];
 
