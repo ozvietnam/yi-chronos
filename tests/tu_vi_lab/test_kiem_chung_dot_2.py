@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+pytest.importorskip("scipy")
 from engine.tu_vi import an_sao  # noqa: E402
 from scripts.tu_vi_lab import kiem_chung_dot_2 as lab2  # noqa: E402
 
