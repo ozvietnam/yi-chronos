@@ -121,7 +121,7 @@ Từ **Quyển 7 đến Quyển 11**, Liêu Trung tổng hợp toàn bộ cơ ch
 | Tên Thần Cát / Quý | Công Thức Tìm Theo Mùa Hoặc Tam Hợp | Ý Nghĩa Luận Mệnh Cổ Truyền (Quyển 13) |
 | :--- | :--- | :--- |
 | **Tuế Đức (4 phương Tam Hợp)** | Dần Ngọ Tuất ở Tỵ · Tỵ Dậu Sửu ở Thân · Thân Tý Thìn ở Hợi · Hợi Mão Mùi ở Dần | *Tập Chính Lịch:* trăm việc đại cát, vạn họa lùi xa |
-| **Nguyệt Can Đức & Nguyệt Không** | Tháng 1–5–9 Bính · 2–6–10 Giáp · 3–7–11 Nhâm · 4–8–12 Canh; hợp Can là Nguyệt Hợp; Can đối xung là Nguyệt Không | Lý Cửu Vạn chú nam mệnh gặp Thiên Nguyệt Đức gặp nguy có cứu *(nữ mệnh không cùng luận)* |
+| **Nguyệt Đức & Nguyệt Không** | Tháng 1–5–9 Bính · 2–6–10 Giáp · 3–7–11 Nhâm · 4–8–12 Canh; hợp Can là Nguyệt Hợp; Can đối xung là Nguyệt Không | Lý Cửu Vạn chú nam mệnh gặp Thiên Nguyệt Đức gặp nguy có cứu *(nữ mệnh không cùng luận)* |
 | **Thiên Xá Nhật (Xá Tội Trời)** | Xuân **Mậu Dần** · Hạ **Giáp Ngọ** · Thu **Mậu Thân** · Đông **Giáp Tý** | *Tập Chính Lịch:* Dương Can Giáp Mậu phối Tý Ngọ (thành) & Dần Thân (lập) để trời xá tội lỗi |
 | **Tinh Đức & Tinh Việt** | Tinh Đức theo mùa Bính/Canh/Nhâm/Giáp; Tinh Việt tại Dần Tỵ Thân Hợi tương ứng | *Thần Bạch Kinh:* một thần chủ Tinh Đức năm đời chẳng nghèo; thêm Tinh Việt 10 người thì 9 người quý! |
 | **Tam Công Sát & Thanh Long Sát** | Tam Công: Hỏa thấy Nhâm Tý · Kim Bính Ngọ · Thủy Kỷ Mão · Mộc Tân Dậu; Thanh Long: Bính Dần · Tân Tỵ · Nhâm Thân · Ất Hợi | Tam Công là khí tể phụ nhưng thứ dân phạm phải dễ họa hình ngục; Thanh Long *(Lão Nhân Tinh)* chủ quyền bính và trường thọ |
@@ -159,7 +159,7 @@ Bốn quyển **Quyển 19 đến Quyển 22** hệ thống hóa **cách cục t
 - **Hoa Cái (Mộ Sát của Tam Hợp):** *Dần Ngọ Tuất → Tuất · Tỵ Dậu Sửu → Sửu · Thân Tý Thìn → Thìn · Hợi Mão Mùi → Mùi*. *Chúc Thần Kinh* gọi là *Tý Ấm chi Thanh Thần* *(thanh cao chuộng tiên đạo kỹ nghệ, nhưng ngày phạm khắc vợ, giờ phạm khắc con)*; kết hợp **Trùng Kim Trùng Cái** tăng tước vị; kết hợp Ấn Mộ thành Tam Công.
 - **Kim Dư:** Luôn nằm **trước Lộc 2 cung · trước Mệnh 2 cung · trước Mã 2 cung** (thần cờ tiết việt, nam chuộng hiền thê đa thê thiếp, nữ chẳng giàu cũng quý).
 - **Cách Văn Tài Học Đường (Diêm Đông Tẩu · Quỷ Cốc · Ngọc Tiêu):** *Thanh Xích Vi Văn (Mộc Hỏa Giáp Ất Bính Đinh nối liền)* · *Từ Lâm Tú Dĩnh (Mộc Kim Hỏa trường sinh)* · *Học Hải Ba Thâm (Thân Tý Thìn toàn thấy Bính)* · *Văn Tinh Ất Hợi · Đinh Tỵ* cười Ban Cố Tư Mã Thiên không bằng, trái lại *Bính Tý · Đinh Sửu* lại tuyệt Chu Tước khó lập văn danh!
-- **Quyển 21–22 (Luận Quý Cục Thượng & Hạ):** Liệt kê **hệ thống Quý Cục đầy đủ nhất của Lý Hư Trung và Diêm Đông Tẩu**: từ *Ngũ Hành Túc · Tứ Mạnh Sinh Khí Toàn · Tứ Vị Tập Phúc Ư Đế Tòa · Đế Tòa Phát Phúc Ư Tứ Vị · Quân Thần Khánh Hội* tới *Tam Kỳ (Ất Bính Đinh Thiên Kỳ [Nhật · Nguyệt · Tinh] · Giáp Mậu Canh Địa Kỳ)*, *Nhật Đức · Quý Nhân Tương Hoàn · Củng Lộc · Giáp Lộc · Phượng Hoàng Trì*!
+- **Quyển 21–22 (Luận Quý Cục Thượng & Hạ):** Liệt kê **hệ thống Quý Cục đầy đủ nhất của Lý Hư Trung và Diêm Đông Tẩu**: từ *Ngũ Hành Túc · Tứ Mạnh Sinh Khí Toàn · Tứ Vị Tập Phúc Ư Đế Tòa · Đế Tòa Phát Phúc Ư Tứ Vị · Quân Thần Khánh Hội* tới *Tam Kỳ (Ất Bính Đinh Thiên Kỳ [Nhật · Nguyệt · Tinh] · Giáp Mậu Canh Địa Kỳ)*, *Thiên Địa Đức Hợp · Nhất Thiết Phúc Thần Tương Hoàn · Củng Lộc · Giáp Lộc · Liên Châu Phượng Hoàng*!
 
 ---
 
