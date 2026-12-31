@@ -133,11 +133,13 @@ COPY \
     data/published/hoai-nam-tu-tu-thien-v1.0.pdf \
     data/published/hoang-cuc-kinh-the-quan-vat-v1.0.pdf \
     data/published/hoang-de-81-nan-kinh-v1.0.pdf \
+    data/published/hoang-de-am-phu-kinh-giang-nghia-v1.0.pdf \
     data/published/hoang-de-noi-kinh-linh-khu-v1.0.pdf \
     data/published/hoang-de-noi-kinh-ngu-van-luc-khi-v1.0.pdf \
     data/published/hoang-de-trach-kinh-v1.0.pdf \
     data/published/hong-pham-hoang-cuc-noi-thien-v1.0.pdf \
     data/published/hua-chan-quan-ngoc-hap-ky-v1.0.pdf \
+    data/published/huyen-vi-con-so-westcott-1911-v1.0.pdf \
     data/published/kinh-dich-kinh-truyen-thich-tu-v1.0.pdf \
     data/published/kinh-dich-thuyet-van-giai-tu-v1.0.pdf \
     ./embedded_data/published/
