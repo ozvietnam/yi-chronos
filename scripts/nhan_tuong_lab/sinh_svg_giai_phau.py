@@ -284,7 +284,7 @@ def generate_all(out_dir: Path = OUT_DIR) -> list[Path]:
             if bad in low:
                 raise ValueError(f"{name} contains forbidden purple {bad}")
         for tok in FORBIDDEN_TOKENS:
-            if tok in content:
+            if tok.lower() in low:
                 raise ValueError(f"{name} contains forbidden token {tok}")
         path = out_dir / name
         path.write_text(content, encoding="utf-8")
