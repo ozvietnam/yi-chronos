@@ -263,6 +263,7 @@ function isSelected(id) {
             class="nn-node nn-zone-group"
             role="button"
             tabindex="0"
+            :aria-pressed="isSelected(z.id)"
             :aria-label="z.peak"
             @click="selectNode(z.id)"
             @keydown.enter.prevent="selectNode(z.id)"
@@ -277,8 +278,8 @@ function isSelected(id) {
               :class="['nn-zone-band', { 'is-selected': isSelected(z.id) }]"
             />
             <text
-              x="30"
-              :y="z.y + 14"
+              x="28"
+              :y="z.y + 11"
               :class="['nn-zone-txt', { 'is-selected': isSelected(z.id) }]"
             >{{ z.label }}</text>
           </g>
