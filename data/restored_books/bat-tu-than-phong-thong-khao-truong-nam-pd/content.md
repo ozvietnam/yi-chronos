@@ -191,7 +191,7 @@ Cuối phần Cách Cục chính luận, Trương Nam hệ thống **Thần Thú
 - **Mục 2 · Thuộc Tượng:** Thiên Can Giáp Ất hội đủ Địa Chi Hợi Mão Mùi thành Mộc cục.
 - **Mục 3 · Tòng Tượng:** Nhật chủ vô căn hoàn toàn, địa chi thuần một khí Kim/Thổ/Thủy/Mộc theo về khí đó.
 - **Mục 4 · Hóa Tượng:** Hai can tương hợp đúng nguyệt lệnh vượng mà không bị tranh hợp hay đố hợp.
-- **Mục 5 · Chiếu Tượng:** Tam hợp một hành tại Năm Tháng Ngày, đến trụ Giờ hoặc Năm lộ đúng Ấn tinh chiếu sáng (như Hỏa cục Tỵ Ngọ Mùi chiếu Mão Mộc gọi *Hỏa Mộc tương chiếu*, Thủy cục Thân Tý Thìn chiếu Kim gọi *Kim Thủy tương chiếu*).
+- **Mục 5 · Chiếu Tượng:** Tam Hội hoặc Tam Hợp một hành tại Năm Tháng Ngày, đến trụ Giờ hoặc Năm lộ đúng Ấn tinh chiếu sáng (như Hỏa cục Tỵ Ngọ Mùi chiếu Mão Mộc gọi *Hỏa Mộc tương chiếu*, Thủy cục Thân Tý Thìn chiếu Kim gọi *Kim Thủy tương chiếu*).
 - **Mục 6 · Phản Tượng:** Dụng thần Nguyệt Lệnh chạy về trụ Giờ rơi đúng đất Tuyệt (*dụng nhi bất dụng*).
 - **Mục 7 · Quỷ Tượng:** Giáp Ất sinh mùa Thu địa chi thuần Kim, phải hành vận Sát vượng mới quý, kỵ về đất tử tuyệt hoặc gặp thân vượng đánh nhau.
 - **Mục 8 · Phục Tượng:** Như Dần Ngọ Tuất toàn Hỏa tháng 5, Nhật chủ Nhâm thủy vô căn và Can không lộ Đinh nên dùng Đinh ẩn trong Ngọ để ám hợp phục chế, kỵ vận Thủy vượng.
@@ -227,7 +227,7 @@ Hai thiên khẩu quyết thực chiến lớn ở quyển giữa gồm **Kim B�
 Phần hậu tập của *Thần Phong Thông Khảo* bảo tồn khối lượng phú kinh điển đồ sộ để người học tra cứu đối chiếu mọi trường phái Tiền Tống — Minh:
 
 - **Hệ thống ca quyết lấy cách và hành vận:** *Thập Can Tòng Hóa Định Quyết*, *Thập Đoạn Cẩm* (luận kỹ từng Can Giáp đến Quý qua 10 tình huống), *Khán Mệnh Tiệp Ca* (lập trục nam lấy Tài làm thê · Quan làm tử, nữ lấy Quan làm phu · Thương Thực làm tử), *Nhận Cách Cục Sinh Tử Chi Ca*, *Luận Chư Cách Hữu Cứu*, *Tam Kỳ Cách Ca* (**Thiên Thượng Tam Kỳ Giáp Mậu Canh · Địa Hạ Tam Kỳ Ất Bính Đinh**), *Vạn Thượng Thư Quỳnh Cơ Tam Bàn Phú*, *Nham Tuyền Nam/Nữ Mệnh Phú*, *Hỷ Kỵ Thiên*, *Kế Thiện Thiên*, *Vị Kinh Luận*, *Ngũ Hành Nguyên Lý Tiêu Tức Phú*, *Nhất Hành Thiền Sư Thiên Nguyên Phú*.
-- **Hệ thống phú đoán tâm tính & biến cố thực tế:** *Tướng Tâm Phú*, *Nhân Giám Luận*, *Uyên Nguyên Tập Thuyết*, *Yêu Tường Phú*, *U Vi Thiên Can Phú*, *Nhân Nguyên Tiêu Tức Phú* (nêu phép phân biệt hình dáng mặt mũi: Kim Mộc đa thanh bạch, Nhâm Quý đa hắc, Thủy đắc khí thì béo còn Quý thất thời thì gầy), và *Địa Chi Phú* (chia ba bậc Thượng Trung Hạ cho từng cặp hóa khí *Giáp Kỷ · Ất Canh · Bính Tân · Đinh Nhâm · Mậu Quý*).
+- **Hệ thống phú đoán tâm tính & biến cố thực tế:** *Tướng Tâm Phú*, *Nhân Giám Luận*, *Uyên Nguyên Tập Thuyết*, *Yêu Tường Phú*, *U Vi Thiên Can Phú*, *Nhân Nguyên Tiêu Tức Phú* (nêu phép phân biệt hình dáng mặt mũi: Kim Mộc đa thanh bạch, Nhâm Quý đa hắc, Thủy đắc khí thì béo còn Quý thất thời thì gầy), và *Địa Chi Phú* (câu chia ba bậc Thượng Trung Hạ trong bản lưu liệt kê bốn cặp *Giáp Kỷ · Ất Canh · Bính Tân · Mậu Quý*, khuyết *Đinh Nhâm* ở đoạn phân bậc, rồi kế tiếp liệt kê đủ năm cặp địa chi hóa khí gồm cả *Đinh Nhâm hóa Mộc*).
 
 ### Bệnh Nguyên Phú · Chiếu Ngũ Hành Tứ Trụ Sang Ngũ Tạng Cơ Thể
 
