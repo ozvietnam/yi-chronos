@@ -28,7 +28,12 @@
     <path d="M 28 170 Q 107 158 186 172" fill="none" stroke="#1f1b16" stroke-width="1.8"/>
     <circle cx="114" cy="126" r="5" fill="#c94633"/>
     <polygon points="56,144 49,156 63,156" fill="#2f6f68"/>
-    <text x="107" y="192" text-anchor="middle" font-family="sans-serif" font-size="10.8" fill="#574a3c">1 Core (●) · 1 Delta (▲)</text>
+    <g transform="translate(38, 181)">
+      <circle cx="6" cy="7" r="4" fill="#c94633"/>
+      <text x="16" y="11" font-family="sans-serif" font-size="10.8" fill="#574a3c">1 Core</text>
+      <polygon points="82,2.5 77,11 87,11" fill="#2f6f68"/>
+      <text x="93" y="11" font-family="sans-serif" font-size="10.8" fill="#574a3c">1 Delta</text>
+    </g>
     <text x="107" y="210" text-anchor="middle" font-family="sans-serif" font-size="10.8" fill="#574a3c">Poincaré: +180° / −180°</text>
   </g>
 
