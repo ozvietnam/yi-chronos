@@ -11,6 +11,8 @@ Paradigm:
 
 from __future__ import annotations
 
+import unicodedata
+
 # Quan hệ Thể-Dụng theo Ngũ Hành
 NGU_HANH_SINH = {"Mộc": "Hỏa", "Hỏa": "Thổ", "Thổ": "Kim", "Kim": "Thủy", "Thủy": "Mộc"}
 NGU_HANH_KHAC = {"Mộc": "Thổ", "Thổ": "Thủy", "Thủy": "Hỏa", "Hỏa": "Kim", "Kim": "Mộc"}
@@ -99,9 +101,40 @@ def thoi_gian_ung_nghiem_theo_dong_tinh(trang_thai: str, so_que: int) -> float:
     return so_que
 
 
+def _chuan_hoa_ten_que(ten: str) -> str:
+    """Chuẩn hóa NFC, bỏ khoảng trắng thừa, bỏ tiền tố 'quẻ ' và chuyển chữ thường."""
+    s = unicodedata.normalize("NFC", ten).strip().casefold()
+    if s.startswith("quẻ "):
+        s = s[4:].strip()
+    return s
+
+
+# Tập bí danh chuẩn hóa cho đúng 14 quẻ Thể-Dụng ngang nhau (khớp tên ngắn core.hexagram & tên đầy đủ)
+_QUE_NGANG_NHAU_CHUAN = frozenset(
+    _chuan_hoa_ten_que(name)
+    for name in (
+        *QUE_NGANG_NHAU,
+        # 8 quẻ thuần (dạng ngắn, biến thể Kiền/Tập Khảm, Thuần ...)
+        "Càn", "Kiền", "Kiền vi Thiên", "Thuần Càn", "Thuần Kiền",
+        "Khảm", "Tập Khảm", "Thuần Khảm",
+        "Cấn", "Thuần Cấn",
+        "Chấn", "Thuần Chấn",
+        "Tốn", "Thuần Tốn",
+        "Ly", "Thuần Ly",
+        "Khôn", "Thuần Khôn",
+        "Đoài", "Thuần Đoài",
+        # 6 quẻ khác tượng cùng ngũ hành (tên đầy đủ truyền thống)
+        "Thiên Trạch Lý", "Trạch Thiên Quải", "Địa Sơn Khiêm",
+        "Sơn Địa Bác", "Lôi Phong Hằng", "Phong Lôi Ích",
+    )
+)
+
+
 def la_que_ngang_nhau(que_kep_name: str) -> bool:
-    """Check quẻ kép có thuộc 14 quẻ Thể-Dụng NGANG NHAU."""
-    return any(name in que_kep_name for name in QUE_NGANG_NHAU)
+    """Kiểm tra quẻ kép có thuộc 14 quẻ Thể-Dụng ngang nhau (so khớp chuẩn hóa NFC, không dính chuỗi con)."""
+    if not que_kep_name:
+        return False
+    return _chuan_hoa_ten_que(que_kep_name) in _QUE_NGANG_NHAU_CHUAN
 
 
 __all__ = [

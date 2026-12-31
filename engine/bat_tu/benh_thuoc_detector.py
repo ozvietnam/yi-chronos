@@ -216,7 +216,7 @@ def detect_benh_thuoc(tu_tru: dict) -> BenhThuocResult:
                     f"Dòng chảy chỉ đi {len(nl.luu_chain)} bước (từ {nl.nguyen_element.title()}). "
                     f"Mạch đứt tại {nl.chan_tro_element.title()} ({nl.chan_tro_position})."
                 ),
-                thuoc_thần=f"Element dẫn mạch: {nl.chan_tro_element.title()}",
+                thuoc_thần=f"Hành dẫn mạch: {nl.chan_tro_element.title()}",
                 thuoc_element=nl.chan_tro_element,
                 thuoc_present=thuoc_present,
                 thuoc_position=("tàng căn ẩn dẫn mạch" if thuoc_present else "cần vận bù"),

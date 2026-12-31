@@ -40,7 +40,7 @@ def isolated_db():
         pass
 
 
-@pytest.fixture
+@pytest.fixture(scope="module")
 def make_gps():
     """Factory that returns a GPSDay for a given offset of days from today."""
     from engine.gps_engine import compute_gps_day
@@ -48,9 +48,21 @@ def make_gps():
 
     natal = compute_natal_hexagram("1985-07-20T03:30:00", "Asia/Ho_Chi_Minh")
 
-    def _factory(days_offset: int = 3):
+    used_dates: set[str] = set()
+
+    def _factory(days_offset: int = 3, min_score: int = 70, *, unique: bool = True):
+        for bump in range(60):
+            target = date.today() + timedelta(days=days_offset + bump)
+            key = target.isoformat()
+            if unique and key in used_dates:
+                continue
+            gps = compute_gps_day(natal, target, "Asia/Ho_Chi_Minh", min_score_for_trigger=min_score)
+            if gps.triggers:
+                if unique:
+                    used_dates.add(key)
+                return natal, gps
         target = date.today() + timedelta(days=days_offset)
-        return natal, compute_gps_day(natal, target, "Asia/Ho_Chi_Minh", min_score_for_trigger=70)
+        return natal, compute_gps_day(natal, target, "Asia/Ho_Chi_Minh", min_score_for_trigger=min_score)
     return _factory
 
 
