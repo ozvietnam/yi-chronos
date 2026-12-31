@@ -1,5 +1,5 @@
 <script setup>
-import { ref, onMounted, watch } from "vue";
+import { ref, computed, onMounted, watch } from "vue";
 import { activePerson, activeBirthDatetime } from "../stores/userDataStore.js";
 import ActivePersonBar from "./ActivePersonBar.vue";
 import { muiDangNhap } from "../lib/dongHo.js";
@@ -144,6 +144,8 @@ async function copyBanMenh() {
     copyStatus.value = "Trình duyệt chưa cho phép sao chép tự động.";
   }
 }
+
+const hasBanMenhCopyText = computed(() => Boolean(buildThietBanShareText(lapSo.value)));
 
 onMounted(async () => {
   try {
@@ -405,7 +407,7 @@ async function runSearch() {
           Khảo khắc: <strong>{{ formatHanGloss(lapSo.ban_menh.khao_khac, KHAO_KHAC_VI) }}</strong>
         </span>
       </div>
-      <div v-if="lapSo.ban_menh" class="tb-copy-row">
+      <div v-if="hasBanMenhCopyText" class="tb-copy-row">
         <button type="button" class="tb-copy-btn" data-test="tb-copy-btn" @click="copyBanMenh">
           Sao chép tóm tắt Bản Mệnh
         </button>

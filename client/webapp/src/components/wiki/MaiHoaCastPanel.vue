@@ -59,7 +59,9 @@ function buildMaiHoaShareText(baiDoc) {
   ];
   const td = baiDoc?.the_dung;
   if (td?.the && td?.dung) {
-    lines.push(`Thể: ${td.the} (${td.the_hanh || ""}) · Dụng: ${td.dung} (${td.dung_hanh || ""})`.replace(/\(\)/g, "").replace(/\s+\)/g, ")"));
+    const thePart = td.the_hanh ? `${td.the} (${td.the_hanh})` : td.the;
+    const dungPart = td.dung_hanh ? `${td.dung} (${td.dung_hanh})` : td.dung;
+    lines.push(`Thể: ${thePart} · Dụng: ${dungPart}`);
   }
   lines.push("Tra cứu tại kinhdich.online — quẻ là tấm gương soi lại việc, không kèm câu hỏi hay giờ gieo cá nhân.");
   return lines.filter(Boolean).join("\n");
@@ -110,11 +112,11 @@ async function gieo(ghiSo = false) {
 // Đổi loại việc, điều nghe thấy hay dáng người sau khi gieo: quẻ giữ nguyên, chỉ đọc lại.
 watch([viec, ung, tuThe], async () => {
   if (!kq.value || loading.value) return;
+  copyStatus.value = "";
   try {
     const moi = await gui("/api/yi-wiki/interpret", { ...goi(), luc: kq.value.cast.inputs.luc || luc.value });
     kq.value = moi;
     bai.value = "";
-    copyStatus.value = "";
   } catch (e) {
     error.value = e instanceof TypeError ? loiDeHieu(0) : e.message;
   }

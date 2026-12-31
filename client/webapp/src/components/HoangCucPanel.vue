@@ -37,12 +37,13 @@ const copyStatus = ref("");
 
 function buildHoangCucShareText(vt, nq) {
   if (!vt?.year) return "";
+  const span = (o) => (o?.start != null && o?.end != null ? ` (${o.start} → ${o.end})` : "");
   const lines = [
     `Vị trí Hoàng Cực Kinh Thế · Năm ${vt.year}${vt.can_chi ? ` (${vt.can_chi})` : ""}`,
-    vt.nguyen?.label ? `Nguyên: ${vt.nguyen.label}${vt.nguyen.start != null ? ` (${vt.nguyen.start} → ${vt.nguyen.end})` : ""}` : "",
+    vt.nguyen?.label ? `Nguyên: ${vt.nguyen.label}${span(vt.nguyen)}` : "",
     vt.hoi?.label ? `Hội: ${vt.hoi.label}` : "",
-    vt.van?.label ? `Vận: ${vt.van.label}${vt.van.start != null ? ` (${vt.van.start} → ${vt.van.end})` : ""}` : "",
-    vt.the?.label ? `Thế: ${vt.the.label}${vt.the.start != null ? ` (${vt.the.start} → ${vt.the.end})` : ""}${vt.the.nam_trong_the != null ? ` — năm thứ ${vt.the.nam_trong_the}/30` : ""}` : "",
+    vt.van?.label ? `Vận: ${vt.van.label}${span(vt.van)}` : "",
+    vt.the?.label ? `Thế: ${vt.the.label}${span(vt.the)}${vt.the.nam_trong_the != null ? ` — năm thứ ${vt.the.nam_trong_the}/30` : ""}` : "",
     nq?.viet ? `Năm-quẻ: ${[nq.han, nq.viet].filter(Boolean).join(" ")}${nq.the_que ? ` (thế-quẻ ${nq.the_que})` : ""}` : "",
     "Tra cứu tại kinhdich.online — tham khảo cổ thư Hoàng Cực Kinh Thế, không kèm năm sinh hay tuổi cá nhân.",
   ].filter(Boolean);
