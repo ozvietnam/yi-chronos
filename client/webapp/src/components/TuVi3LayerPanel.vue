@@ -356,7 +356,7 @@ import { ref, computed, onMounted, watch } from 'vue'
 import { renderMarkdown, escapeHtml } from '../utils/tuviMarkdown.js'  // XSS-safe (escape-first)
 import MuoiHaiCung from './MuoiHaiCung.vue'
 import { kemTuHoaPhai, phaiTuHoa, tenPhaiDangChon } from '../composables/useTuHoaPhai.js'
-import { kemMui } from '../lib/dongHo.js'
+import { kemMui, muiCua } from '../lib/dongHo.js'
 
 const props = defineProps({
   // "1990-05-15T10:30"; bỏ trống thì báo chưa có ngày giờ sinh
@@ -430,10 +430,10 @@ const traiNghiem = ref('')
 let luot = 0
 
 function _birthBody(extra) {
-  return JSON.stringify(kemTuHoaPhai({
+  return JSON.stringify(kemTuHoaPhai(kemMui({
     birth_datetime_local: props.birthDatetimeLocal,
     timezone: props.timezone, gender: props.gender, ...extra,
-  }))
+  })))
 }
 
 async function loadChuDeSau(slug) {
@@ -759,7 +759,7 @@ async function load() {
 }
 
 onMounted(() => { loadGlossary(); loadChuDeList(); load(); })
-watch([() => props.birthDatetimeLocal, () => props.gender, () => props.timezone, phaiTuHoa], load)
+watch([() => props.birthDatetimeLocal, () => props.gender, () => props.timezone, () => muiCua(props.birthDatetimeLocal), phaiTuHoa], load)
 </script>
 
 <style scoped>
