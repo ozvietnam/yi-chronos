@@ -58,7 +58,7 @@ def luan_giai_thoi_que_sau(
     else:
         case_lines = []
         for k, v in thoi.items():
-            if k.startswith("case_study") or k.startswith("key_rule") or k.startswith("key_paradigm"):
+            if k.startswith("case_study") or k.startswith("key_rule") or k.startswith("key_paradigm") or k.startswith("goc_nhin"):
                 case_lines.append(f"- **{_format_key(k)}**: {v}")
         cases_md = "\n".join(case_lines) if case_lines else ""
 
@@ -159,13 +159,20 @@ def luan_giai_thoi_que_sau(
 
 
 def _format_key(k: str) -> str:
-    """Convert snake_case key → human title."""
+    """Convert snake_case key → human title (sạch từ khóa kỹ thuật tiếng Anh)."""
+    if k in ("key_rule_TAM_GUONG_PARADIGM", "key_rule_TAM_GUONG_SOI_CHIEU"):
+        return "Nguyên tắc: Tấm Gương Soi Chiếu"
+    if k in ("key_paradigm", "goc_nhin"):
+        return "Góc nhìn"
     return (
         k.replace("key_rule_", "Nguyên tắc: ")
         .replace("key_paradigm_", "Góc nhìn: ")
+        .replace("goc_nhin_", "Góc nhìn: ")
         .replace("case_study_", "Dẫn chứng: ")
         .replace("case_study", "Dẫn chứng")
         .replace("cross_link_", "Liên hệ: ")
+        .replace("PARADIGM", "nguyên lý")
+        .replace("paradigm", "nguyên lý")
         .replace("_", " ")
     )
 
