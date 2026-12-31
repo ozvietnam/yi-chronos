@@ -312,3 +312,53 @@ it("hiển thị lưu ý tỷ lệ nền thực chứng cho Lập Số và Khả
   expect(kkNote.textContent).toContain("15,97%");
   expect(kkNote.textContent).toContain("6,25%");
 });
+
+it("sao chép tóm tắt Bản Mệnh Thiết Bản không kèm ngày/giờ sinh cá nhân và có aria-live", async () => {
+  const origClip = navigator.clipboard;
+  const copied = [];
+  try {
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText: vi.fn(async (t) => { copied.push(t); }) },
+    });
+    vi.stubGlobal("fetch", vi.fn(async (url) => {
+      if (String(url) === "/api/thiet-ban/lap-so") {
+        return tra({
+          ban_menh: {
+            tien_thien_menh_so: 1234,
+            ngu_am: "宫",
+            ban_menh_so: 5678,
+            thap_nhi_tich_quai: "復",
+            khao_khac: "正一刻",
+          },
+        });
+      }
+      return tra({});
+    }));
+
+    await mountPanel();
+    host.querySelector("button.tb-run-btn")?.click();
+    await cho();
+
+    const btn = host.querySelector('[data-test="tb-copy-btn"]');
+    expect(btn).toBeTruthy();
+    btn.click();
+    await cho();
+
+    expect(copied.length).toBe(1);
+    expect(copied[0]).toContain("Tiên thiên: 1234");
+    expect(copied[0]).toContain("Bản mệnh số: 5678");
+    expect(copied[0]).toContain("kinhdich.online");
+    expect(copied[0]).not.toMatch(/\d{4}-\d{2}-\d{2}|birth|person_key|Asia\/Ho_Chi_Minh|gender/i);
+
+    const status = host.querySelector('[data-test="tb-copy-status"]');
+    expect(status?.getAttribute("role")).toBe("status");
+    expect(status?.getAttribute("aria-live")).toBe("polite");
+
+    host.querySelectorAll(".tb-tabs button")[1].click();
+    await cho();
+    expect(host.querySelector('[data-test="tb-copy-status"]')).toBeNull();
+  } finally {
+    Object.defineProperty(navigator, "clipboard", { configurable: true, value: origClip });
+  }
+});
