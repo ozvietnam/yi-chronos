@@ -103,13 +103,14 @@ def phong_thuy_la_ban(
 
 @router.get("/phi-tinh")
 def phong_thuy_phi_tinh(
-    year: int = Query(2026, ge=1864, le=2100),
+    year: Optional[int] = Query(None, ge=1864, le=2100),
     solar_month: int = Query(1, ge=1, le=12),
 ) -> dict[str, object]:
     """Bàn Cửu Cung Phi Tinh theo năm & tháng tiết khí trên ma phương Lạc Thư 3×3."""
     from engine.phong_thuy import phi_tinh_chart
 
-    return {"status": "ok", **phi_tinh_chart(year, solar_month)}
+    target_year = max(2026, datetime.now(ZoneInfo("Asia/Ho_Chi_Minh")).year) if year is None else year
+    return {"status": "ok", **phi_tinh_chart(target_year, solar_month)}
 
 
 @router.post("/duong-trach")
