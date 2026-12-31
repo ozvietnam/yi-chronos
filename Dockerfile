@@ -141,7 +141,7 @@ COPY \
     data/published/kinh-dich-kinh-truyen-thich-tu-v1.0.pdf \
     data/published/kinh-dich-thuyet-van-giai-tu-v1.0.pdf \
     ./embedded_data/published/
-# Nhóm PDF tường minh 2/3 (20 tệp, 0 glob)
+# Nhóm PDF tường minh 2/3 (25 tệp, 0 glob)
 COPY \
     data/published/kinh-thi-dich-truyen-bat-cung-v1.0.pdf \
     data/published/ky-mon-don-giap-dien-nghia-v1.0.pdf \
@@ -169,7 +169,7 @@ COPY \
     data/published/nhan-tuong-nguyet-ba-dong-trung-ky-v1.0.pdf \
     data/published/nhan-tuong-ribot-1897-v1.0.pdf \
     ./embedded_data/published/
-# Nhóm PDF tường minh 3/3 (22 tệp, 0 glob)
+# Nhóm PDF tường minh 3/3 (28 tệp, 0 glob)
 COPY \
     data/published/nhan-tuong-nhan-luan-dai-thong-phu-v1.0.pdf \
     data/published/nhan-tuong-nhan-vat-chi-v1.0.pdf \

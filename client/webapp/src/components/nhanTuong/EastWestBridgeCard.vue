@@ -116,6 +116,17 @@ const BRIDGES = [
     westView: "Tâm lý học hành vi thế kỷ XIX xác nhận cảm xúc có thể không lộ hết trên gương mặt tĩnh, và khí chất đổi rõ rệt khi rèn thói quen mỗi ngày.",
     action: "Chọn một lời hứa rất nhỏ sáng nay và giữ trọn đến tối — đó là nền tảng thật nhất của Tâm chuyển Tướng.",
   },
+  {
+    id: "inner-unity",
+    short: "Nội tâm & Đồng cảm",
+    eastSource: "Trang Tử · Đức Sung Phù (~TK IV TCN)",
+    eastQuote: "“Khi đức hạnh lớn mạnh, hình hài bên ngoài tự nhiên lùi lại; không ai soi mình trên dòng nước chảy.”",
+    eastView: "Vượt qua định kiến ngoại hình bằng sự điềm tĩnh nội tâm, coi phẩm chất sống và lòng tôn trọng con người là giá trị cao quý hơn hình thể bẩm sinh.",
+    westSource: "Théodule Ribot (1897)",
+    westQuote: "“Nhân cách thật có hai dấu hiệu: tính thống nhất và sự bền vững qua thời gian — không nằm ở một cơ mặt đơn lẻ.”",
+    westView: "Khâu nối Lavater, Bell, Duchenne, Darwin và Bain: nhấn mạnh cái nhìn tổng thể gắn con người thật cùng năng lực đồng cảm giữa hai người.",
+    action: "Trước khi phản xét ai qua vẻ ngoài, dừng ba nhịp thở để lắng nghe điều họ thực sự làm và giữ lời theo thời gian.",
+  },
 ];
 
 const selectedId = ref("fold");
