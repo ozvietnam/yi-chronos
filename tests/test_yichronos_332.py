@@ -9,6 +9,7 @@
 from __future__ import annotations
 
 import re
+import shutil
 import subprocess
 import tempfile
 import time
@@ -97,12 +98,13 @@ def test_bao_menh_pdf_html_and_rendered_pdf_clean() -> None:
     c = TestClient(app)
     r = c.post("/api/bat-tu/bao-menh-pdf", json={**_SAMPLES[0], "current_age": 36})
     assert r.status_code == 200 and r.content[:4] == b"%PDF"
-    with tempfile.TemporaryDirectory() as td:
-        pf = Path(td) / "bm.pdf"
-        pf.write_bytes(r.content)
-        pt = subprocess.check_output(["pdftotext", str(pf), "-"], text=True)
-    pdf_hits = sorted(set(m.group(0) for m in _BAD_RE.finditer(pt)))
-    assert not pdf_hits, f"bao_menh PDF còn rò: {pdf_hits[:10]}"
+    if shutil.which("pdftotext") is not None:
+        with tempfile.TemporaryDirectory() as td:
+            pf = Path(td) / "bm.pdf"
+            pf.write_bytes(r.content)
+            pt = subprocess.check_output(["pdftotext", str(pf), "-"], text=True)
+        pdf_hits = sorted(set(m.group(0) for m in _BAD_RE.finditer(pt)))
+        assert not pdf_hits, f"bao_menh PDF còn rò: {pdf_hits[:10]}"
 
 
 def test_public_sanitize_edge_cases_and_linear_time() -> None:
