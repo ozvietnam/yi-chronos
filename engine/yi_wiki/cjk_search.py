@@ -58,19 +58,10 @@ def _table_columns(conn: sqlite3.Connection, table_name: str) -> set[str]:
     return {str(r[1]) for r in rows}
 
 
-_COMMENTATOR_PARADIGM_RE = re.compile(
-    r"([—–-]\s*(?:Trình Di|Chu Hy|Vương Bật|Thiệu Ung)(?:\s*\+\s*(?:Trình Di|Chu Hy|Vương Bật|Thiệu Ung))?)\s+paradigms?\b",
-    re.IGNORECASE,
-)
-
-
 def _clean_passage_excerpt(text: Any) -> str:
-    from engine.yi_wiki.store import clean_public_concept_note
+    from engine.yi_wiki.store import clean_public_passage_text
 
-    raw = str(text or "").strip()
-    if not raw:
-        return ""
-    return clean_public_concept_note(_COMMENTATOR_PARADIGM_RE.sub(r"\1", raw))
+    return clean_public_passage_text(str(text or "").strip())
 
 
 def _is_blocked_campbell(*values: Any) -> bool:

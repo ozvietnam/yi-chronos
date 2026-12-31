@@ -229,6 +229,10 @@ _STRICT_DEV_TRIGGERS = (
     "engine v1",
     "engine v2",
     "engine v3",
+    "engine sage",
+    "safety_check.py",
+    "ho_warning",
+    "yi_lexicon",
     "qwen-vl",
     "ocr-nghi",
     "nhập liệu/ocr",
@@ -237,14 +241,15 @@ _STRICT_DEV_TRIGGERS = (
     "project lexicon",
     "paradigm",
 )
-_PAREN_IRON_RULE_RE = re.compile(r"\s*\(\s*Iron\s+Rule[^()]*\)", re.IGNORECASE)
+_PAREN_IRON_RULE_RE = re.compile(r"\(\s*Iron\s+Rule[^()]*\)", re.IGNORECASE)
+_CROSS_REF_LABEL_RE = re.compile(r"\bCross-ref\b", re.IGNORECASE)
+_SPACE_BEFORE_PUNCT_RE = re.compile(r"[ \t]+([.,!?;:])")
 _PAREN_KEY_DOC_BANG_RE = re.compile(r"\s*\(\s*key\s+đọc\s+bảng\s*\)", re.IGNORECASE)
 _COMMENTATOR_PARADIGM_RE = re.compile(
     r"([—–-]\s*(?:Trình Di|Chu Hy|Vương Bật|Thiệu Ung)(?:\s*\+\s*(?:Trình Di|Chu Hy|Vương Bật|Thiệu Ung))?)\s+paradigms?\b",
     re.IGNORECASE,
 )
 _SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?])\s+")
-_SEMICOLON_SPLIT_RE = re.compile(r"\s*;\s*")
 _TRAILING_DANGLING_WORDS = frozenset({"theo", "của", "cho", "với", "tại", "như", "và", "hoặc", "("})
 _TRAILING_SEPS = " \t,:;—–-"
 
@@ -312,7 +317,7 @@ def _clean_mutated_line(line: str) -> str:
                 kept_sents.append(sent)
                 continue
             if ";" in sent:
-                kept_parts = [p for p in _SEMICOLON_SPLIT_RE.split(sent) if p.strip() and not _has_dev_trigger(p)]
+                kept_parts = [p.strip() for p in sent.split(";") if p.strip() and not _has_dev_trigger(p)]
                 if kept_parts:
                     joined = "; ".join(kept_parts)
                     if not joined.endswith((".", "!", "?")):
@@ -333,6 +338,7 @@ def _clean_mutated_line(line: str) -> str:
             if idx != -1:
                 s = (s[:idx] + s[idx + 1 :]).strip()
     s = re.sub(r"[ \t]{2,}", " ", s)
+    s = _SPACE_BEFORE_PUNCT_RE.sub(r"\1", s)
     return s.strip()
 
 
@@ -341,6 +347,11 @@ def clean_public_concept_note(note: str | None) -> str:
     if not note:
         return ""
     raw = str(note)
+    if _CROSS_REF_LABEL_RE.search(raw):
+        raw = _CROSS_REF_LABEL_RE.sub(
+            lambda m: "Tham chiếu" if m.group(0)[0].isupper() else "tham chiếu",
+            raw,
+        )
     if not _has_dev_trigger(raw):
         return raw
     kept_lines: list[str] = []
