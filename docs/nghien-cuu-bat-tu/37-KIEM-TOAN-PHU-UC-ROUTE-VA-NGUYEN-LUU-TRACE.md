@@ -23,7 +23,7 @@
 | *Nhược — Tài nhiều nhưng Ấn còn gốc* | `13.993` | `2,70%` |
 
 - **Đã khử lỗi 1 — Trùng lặp hành trong `dung_than_elements`:** giảm từ `114.858 / 518.400` (`22,16%`) xuống **`0 / 518.400` (`0,0%`)** ở cả `dung_than_elements` và `ky_than_elements` sau `#917` (khử trùng) và `#922` (dùng chung `resolve_thap_than_element()`).
-- **Đã khử lỗi 2 — Nhánh mặc định gán nhãn sai:** **`34.662 / 518.400` (`6,69%`)** bộ *nhược* có `tài <= 2,0` (trong đó **`3.211` bộ `0,62%` có `tài = 0,0`**) đã được tách sang `NHƯỢC_THIẾU_TRỢ_CHUNG` (`PATH_NHUOC_THIEU_TRO`), thay vì gán nhầm vào `NHƯỢC_TÀI_TRÙNG_ĐIỆP_ẤN_BỊ_KHẮC` (giảm từ `61.649` xuống `26.987` bộ). *(Lưu ý: hằng `ALL_PATHS` trong `phu_uc_route.py` hiện vẫn liệt kê `8` lộ trình chính, chưa kèm `PATH_NHUOC_THIEU_TRO`.)*
+- **Đã khử lỗi 2 — Nhánh mặc định gán nhãn sai:** **`34.662 / 518.400` (`6,69%`)** bộ *nhược* có `tài <= 2,0` (trong đó **`3.211` bộ `0,62%` có `tài = 0,0`**) đã được tách sang `NHƯỢC_THIẾU_TRỢ_CHUNG` (`PATH_NHUOC_THIEU_TRO`), thay vì gán nhầm vào `NHƯỢC_TÀI_TRÙNG_ĐIỆP_ẤN_BỊ_KHẮC` (giảm từ `61.649` xuống `26.987` bộ). *(Lưu ý: hằng `ALL_PATHS` trong bộ định tuyến Phù ức hiện vẫn liệt kê `8` lộ trình chính, chưa kèm `PATH_NHUOC_THIEU_TRO`.)*
 
 ### 1.2. Phân bố `nguyen_luu_trace` & định lý hợp nhất với Chuyên khảo 22 (`69,43%`)
 
@@ -38,7 +38,7 @@
 | Độ dài chuỗi `1 / 2 / 3 / 4` | `106.900 / 92.068 / 88.578 / 72.386` | `20,62% / 17,76% / 17,09% / 13,96%` | — |
 | Đích là *Nhật chủ* (cả trùng/không trùng *Hỉ*) | `129.541` | `24,99%` | Gần đúng `1/4` không gian |
 
-- **Vệ sinh mã nguồn (đã xong từ `#917`):** chú thích đầu tệp `nguyen_luu_trace.py` đã thay ví dụ cá nhân bằng ví dụ giả lập tổng quát.
+- **Vệ sinh mã nguồn (đã xong từ `#917`):** chú thích đầu tệp bộ dò Nguyên lưu đã thay ví dụ cá nhân bằng ví dụ giả lập tổng quát.
 
 ---
 
@@ -72,4 +72,4 @@ Sau khi `#922` sửa lỗi đảo ngũ hành do khớp chuỗi con, tín hiệu 
 | Đã chứng minh chắc chắn | Giả thuyết mở / việc tiếp theo | Mê lầm / điểm cần tránh |
 |---|---|---|
 | Định lý hợp nhất: **«tắc mạch Nguyên Lưu»** trên `518.400` bộ xảy ra đúng **`359.932` lần (`69,43%`)**, trùng khít `100%` tập bộ thiếu `>= 1` hành trên `8` chữ bề mặt ở Chuyên khảo 22; lưu thông kín `5` hành đúng **`158.468` (`30,57%`)** | Theo dõi kiểm định thêm nếu gộp `PATH_NHUOC_THIEU_TRO` vào `ALL_PATHS` và khi xuất bản tổng tập `v14.0` sau khi vá các lỗi P1 còn lại | Tin vào con số điểm **`8,5 / 4,0`** của `nguyen_luu_trace` để phán cát hung — thực chứng trên *Trích Thiên Tủy* cho **`Spearman r = −0,0170` (`386` dòng) và `r = −0,0009` (`219` câu đầu, `p = 0,989771`)** |
-| `#917` + `#922` đã khử trọn **`114.858`** bộ trùng hành (`→ 0`), tách **`34.662`** bộ `tài <= 2,0` sang `NHƯỢC_THIẾU_TRỢ_CHUNG`, dọn ví dụ chú thích `nguyen_luu_trace.py`, và đưa `ky_than` *TTT* đổi chiều từ `+0,04` sang **`−12,60` điểm `%`** (`p = 0,074004`) | Thử kiểm chứng ngoài mẫu lớn hơn cho `phu_uc_route` để xem mức `−12,60` điểm `%` có vượt ngưỡng `p < 0,05` | Coi nhãn *«tắc mạch Nguyên Lưu»* (`69,43%`) là bất lợi hiếm, hoặc coi *dụng/kỵ* của `phu_uc_route` đã đạt chuẩn thống kê `p < 0,05` (`p = 0,135757 / 0,074004` trên `386` dòng *TTT*) |
+| `#917` + `#922` đã khử trọn **`114.858`** bộ trùng hành (`→ 0`), tách **`34.662`** bộ `tài <= 2,0` sang `NHƯỢC_THIẾU_TRỢ_CHUNG`, dọn ví dụ chú thích bộ dò Nguyên lưu, và đưa `ky_than` *TTT* đổi chiều từ `+0,04` sang **`−12,60` điểm `%`** (`p = 0,074004`) | Thử kiểm chứng ngoài mẫu lớn hơn cho `phu_uc_route` để xem mức `−12,60` điểm `%` có vượt ngưỡng `p < 0,05` | Coi nhãn *«tắc mạch Nguyên Lưu»* (`69,43%`) là bất lợi hiếm, hoặc coi *dụng/kỵ* của `phu_uc_route` đã đạt chuẩn thống kê `p < 0,05` (`p = 0,135757 / 0,074004` trên `386` dòng *TTT*) |

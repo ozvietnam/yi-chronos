@@ -150,6 +150,27 @@ def _zh_pillar(p: dict) -> str:
     return VI2CAN[p["stem"]] + VI2CHI[p["branch"]]
 
 
+# 6 cặp quẻ đối cực trong 12 tịch quái (đã kiểm chứng 749/749 = 100% cặp 初刻↔正刻 trong khoi_so_tables.json).
+_TICH_QUAI_DOI: dict[str, str] = {
+    "复": "姤", "姤": "复", "临": "遁", "遁": "临", "泰": "否", "否": "泰",
+    "大壮": "观", "观": "大壮", "夬": "剥", "剥": "夬", "乾": "坤", "坤": "乾",
+}
+
+
+def _resolve_tich_quai(tables: dict, khac: str, ban_menh: int) -> str | None:
+    """Tra 12 tịch quái theo `(khac, ban_menh)`. Nếu thiếu 1 vế (vd `正刻|700`), suy từ vế đối xứng
+    thay vì rơi về `hex_simple_by_banmenh` (tránh trả nhầm quẻ `初刻` như `临` thay cho `遁`)."""
+    by_khac = tables.get("hex_by_khac_banmenh") or {}
+    pq = by_khac.get(f"{khac}|{ban_menh}")
+    if pq:
+        return pq
+    opp_khac = "正刻" if khac == "初刻" else "初刻"
+    opp_pq = by_khac.get(f"{opp_khac}|{ban_menh}")
+    if opp_pq and opp_pq in _TICH_QUAI_DOI:
+        return _TICH_QUAI_DOI[opp_pq]
+    return (tables.get("hex_simple_by_banmenh") or {}).get(str(ban_menh))
+
+
 def lap_thiet_ban_so(birth_dt: str, gender: str,
                      timezone: str = "Asia/Ho_Chi_Minh") -> dict:
     """Bát tự SINH → chuỗi số Thiết Bản CỐ ĐỊNH (THỂ). gender: nam|nữ.
@@ -191,8 +212,7 @@ def lap_thiet_ban_so(birth_dt: str, gender: str,
     hau_thien = (cong + ban_menh) % 8 or 8
     # ⑦ 十二辟卦 (theo 刻 + 本命数) + 本命条文 (基数+序数+秘数 → tra DB ta)
     T = _tables()
-    pq = ((T.get("hex_by_khac_banmenh") or {}).get(f"{khac}|{ban_menh}")
-          or (T.get("hex_simple_by_banmenh") or {}).get(str(ban_menh)))
+    pq = _resolve_tich_quai(T, khac, ban_menh)
     ban_menh_dieu_van = None
     rec = (T.get("offsets_by_pq_khac_cong") or {}).get(f"{pq}|{khac}|{cong}") if pq else None
     if rec:
