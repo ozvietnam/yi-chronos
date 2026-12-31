@@ -33,6 +33,8 @@ Convention âm-dương ĐẢO của Chiếu Đởm Kinh (Q4 p0273): Giáp Bính 
 """
 from __future__ import annotations
 
+import unicodedata
+
 
 BRANCHES = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"]
 
@@ -152,6 +154,15 @@ def an_menh_chieu_dom(truong_branch: str, hour_branch: str) -> str:
     return _add_branches(truong_branch, hour_idx, "thuận")
 
 
+def _norm_gender_cdk(gender: str) -> str:
+    g = unicodedata.normalize("NFC", str(gender or "")).strip().lower()
+    if g in ("nữ", "nu", "female", "f"):
+        return "nữ"
+    if g in ("nam", "male", "m"):
+        return "nam"
+    raise ValueError(f"gender must be 'nam' or 'nữ', got {gender!r}")
+
+
 def an_dai_han_cdk(menh_branch: str, year_stem: str, gender: str) -> list[dict]:
     """An Đại Hạn CDK — 10 năm/cung.
 
@@ -167,8 +178,9 @@ def an_dai_han_cdk(menh_branch: str, year_stem: str, gender: str) -> list[dict]:
     cung nghịch sổ" — khởi từ cung Thân, không phải Mệnh. Engine hiện luôn khởi từ
     menh_branch (đơn giản hóa). Chiều đã đúng gốc; điểm khởi Mệnh/Thân cần bổ sung sau.
     """
+    gender_norm = _norm_gender_cdk(gender)
     polarity = STEM_POLARITY_CDK.get(year_stem, "âm")
-    is_thuan = (polarity == "dương" and gender == "nam") or (polarity == "âm" and gender == "nữ")
+    is_thuan = (polarity == "dương" and gender_norm == "nam") or (polarity == "âm" and gender_norm == "nữ")
 
     cycles = []
     for i in range(8):  # 8 cycles × 10 năm = 80 năm
@@ -219,8 +231,9 @@ def cast_chieu_dom_kinh(
     # Step 6: An Mệnh từ Trượng + giờ sinh
     menh = an_menh_chieu_dom(group_b["Trượng"], hour_branch)
 
+    gender_norm = _norm_gender_cdk(gender)
     # Step 7: An Đại Hạn
-    dai_han = an_dai_han_cdk(menh, year_stem, gender)
+    dai_han = an_dai_han_cdk(menh, year_stem, gender_norm)
 
     # Gộp đủ 19 sao: 12 nhóm A (gồm Tử) + 4 nhóm B + Hình, Khốc, Diêu
     all_stars = {**group_a, **group_b, "Hình": hinh, "Khốc": khoc, "Diêu": dieu}
@@ -233,7 +246,7 @@ def cast_chieu_dom_kinh(
         "year_branch": year_branch,
         "lunar_month": lunar_month,
         "hour_branch": hour_branch,
-        "gender": gender,
+        "gender": gender_norm,
         "source_refs": [
             "Q4 p0272 r017 — Khởi Tử Vi lệ",
             "Q4 p0272 r019 — Khởi Thiên Trượng lệ",
