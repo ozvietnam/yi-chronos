@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Xuất bản Tổng Tập Nghiên Cứu Bát Tự Thực Chứng v10.0 -> PDF (WeasyPrint, A4 chuẩn rộng).
+"""Xuất bản Tổng Tập Nghiên Cứu Bát Tự Thực Chứng v11.0 -> PDF (WeasyPrint, A4 chuẩn rộng).
 
 Nguồn duy nhất: 100% nghiên cứu thực chứng tự chủ của YI-Chronos tại `docs/nghien-cuu-bat-tu/`
 (tuyệt đối không nhúng bản dịch tiếng Việt hiện đại có bản quyền).
@@ -21,7 +21,7 @@ if str(ROOT) not in sys.path:
 
 from scripts.build_pd_research_library_editions import _clean_md_for_reader  # noqa: E402
 SRC_DIR = ROOT / "docs/nghien-cuu-bat-tu"
-OUT_PDF = ROOT / "data/published/bat-tu-thuc-chung-tong-hop-v10.0.pdf"
+OUT_PDF = ROOT / "data/published/bat-tu-thuc-chung-tong-hop-v11.0.pdf"
 EDITION_DATE = "12/2026"
 
 CHAPTERS: tuple[tuple[str, str], ...] = (
@@ -53,6 +53,9 @@ CHAPTERS: tuple[tuple[str, str], ...] = (
     ("25-KIEM-DINH-KHONG-VONG-TAM-HOP-XUNG-VA-TRUONG-SINH-386-LOI-BINH.md", "Chương 25 — Kiểm Định Không Vong, Tam Hợp, Lục Xung & Trường Sinh"),
     ("26-GIAI-PHAU-CO-CHE-LUC-XUNG-DAI-VAN-VA-LOOCV-353-DONG.md", "Chương 26 — Giải Phẫu Cơ Chế Lục Xung Đại Vận & Kiểm Chứng Ngoài Mẫu"),
     ("27-KIEM-DINH-THIEN-KHAC-DIA-XUNG-PHUC-NGAM-VA-THAI-TUE-2027.md", "Chương 27 — Kiểm Định TKĐX, Phục Ngâm & Nền Thái Tuế Đinh Mùi 2027"),
+    ("28-KIEM-DINH-8-SAO-THAN-SAT-VA-THONG-CAN-518400-BO.md", "Chương 28 — Kiểm Định 8 Sao Thần Sát & Thông Căn Trên 518.400 Bộ"),
+    ("29-KIEM-TOAN-249-LUAT-SO-DOI-SONG-VA-BO-NGAY-29-31.md", "Chương 29 — Kiểm Toán 249 Luật Sổ Đời Sống & Lỗi Bỏ Ngày 29–31"),
+    ("30-KIEM-DINH-36-SAO-THAN-SAT-VA-NAP-AM-518400-BO.md", "Chương 30 — Khép Kín 36/36 Sao Thần Sát & Kiểm Định Nạp Âm"),
 )
 
 CSS = """
@@ -101,8 +104,8 @@ hr { border:none; border-top:1px solid #e0d4b8; margin:.9em 0; }
 """
 
 COVER = """---
-title: "BÁT TỰ THỰC CHỨNG — TỔNG TẬP NGHIÊN CỨU v10.0"
-subtitle: "27 Chuyên Khảo Đo Đạc JPL DE440s, Tỷ Lệ Nền 518.400 Bộ, Kiểm Định Trích Thiên Tủy & Thái Tuế Đinh Mùi 2027"
+title: "BÁT TỰ THỰC CHỨNG — TỔNG TẬP NGHIÊN CỨU v11.0"
+subtitle: "30 Chuyên Khảo Đo Đạc JPL DE440s, Tỷ Lệ Nền 518.400 Bộ, Kiểm Định Trích Thiên Tủy, 36 Sao Thần Sát & Nạp Âm"
 author: "Viện Bát Tự Thực Chứng · YI-CHRONOS"
 date: "{date}"
 lang: vi

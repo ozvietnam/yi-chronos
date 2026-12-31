@@ -16,7 +16,7 @@
 | `1%–9,9%` | `121` | `49,59%` | — |
 | **`< 1%`** (luật hiếm) | `16` | `6,56%` | *Viêm Thượng* (`0,31%`), *Thương Quan không Tài Quan* (`0,07%`) |
 
-*(Riêng `5` câu chia nhóm nhiều vế hiển thị tỷ lệ từng vế thay vì tổng gộp: chẳng hạn câu phân loại *Chi ngày nam* chia đều `33,13% / 33,16% / 33,71%`, không phải `100%` đại trà cho một nhãn duy nhất.)*
+*(Riêng `5` câu chia nhóm nhiều vế hiển thị tỷ lệ từng vế thay vì tổng gộp: chẳng hạn câu phân loại «Chi ngày nam» chia đều `33,13% / 33,16% / 33,71%`, không phải `100%` đại trà cho một nhãn duy nhất.)*
 
 ### 1.2. Độ lệch hiệu chuẩn giữa mẫu cũ (`N = 3.000`) và mẫu toàn lịch (`N = 10.000`)
 
