@@ -51,15 +51,15 @@ const selectedMilestone = ref(null);
 const filterImportance = ref("all");
 
 const SVG_WIDTH = 700;
-const SVG_HEIGHT = 220;
+const SVG_HEIGHT = 248;
 const PAD_LEFT = 36;
 const PAD_RIGHT = 24;
-const PAD_TOP = 32;
-const PAD_BOTTOM = 56;
+const PAD_TOP = 56;
+const PAD_BOTTOM = 48;
 
 const innerW = SVG_WIDTH - PAD_LEFT - PAD_RIGHT;
 const innerH = SVG_HEIGHT - PAD_TOP - PAD_BOTTOM;
-const trackY = PAD_TOP + innerH / 2;
+const trackY = PAD_TOP + innerH / 2 + 12;
 
 const ageScale = computed(() => {
   const span = data.value?.span_years || inputSpan.value || 90;
@@ -81,15 +81,45 @@ const filteredMilestones = computed(() => {
   return data.value.milestones.filter((m) => m.importance === filterImportance.value);
 });
 
-const milestoneMarkers = computed(() =>
-  filteredMilestones.value.map((m) => ({
-    ...m,
-    x: ageScale.value(m.age_years),
-    y: trackY,
-    color: BODY_COLOR[m.transit_body] || "#888",
-    radius: m.importance === "major" ? 8 : m.importance === "medium" ? 5.5 : 3.5
-  }))
-);
+// Rải lệch tầng Y cho các biểu tượng sát nhau trên trục ngang (tránh chồng khít ♄/♅/♇/♆).
+const GLYPH_MIN_DX = 15;
+const GLYPH_LANE_STEP = 14;
+const GLYPH_BASE_GAP = 16;
+
+const milestoneMarkers = computed(() => {
+  const base = filteredMilestones.value
+    .map((m) => ({
+      ...m,
+      x: ageScale.value(m.age_years),
+      y: trackY,
+      color: BODY_COLOR[m.transit_body] || "#888",
+      radius: m.importance === "major" ? 8 : m.importance === "medium" ? 5.5 : 3.5,
+      glyphLane: 0,
+    }))
+    .sort((a, b) => a.x - b.x || b.radius - a.radius);
+  const laneLastX = [];
+  for (const item of base) {
+    let lane = laneLastX.findIndex((lx) => item.x - lx >= GLYPH_MIN_DX);
+    if (lane === -1) {
+      if (laneLastX.length < 4) {
+        lane = laneLastX.length;
+        laneLastX.push(item.x);
+      } else {
+        // Khi cụm quá dày (>4 mốc trong 15px), chọn tầng có khoảng cách ngang thoáng nhất.
+        lane = 0;
+        for (let i = 1; i < laneLastX.length; i++) {
+          if (laneLastX[i] < laneLastX[lane]) lane = i;
+        }
+        laneLastX[lane] = item.x;
+      }
+    } else {
+      laneLastX[lane] = item.x;
+    }
+    item.glyphLane = lane;
+    item.glyphY = trackY - item.radius - GLYPH_BASE_GAP - lane * GLYPH_LANE_STEP;
+  }
+  return base;
+});
 
 const todayMarker = computed(() => {
   if (!data.value) return null;
@@ -216,7 +246,7 @@ function fmtAge(age) {
 
           <g v-for="(m, idx) in milestoneMarkers" :key="`m-${idx}`" class="marker"
             :class="{ selected: selectedMilestone === m }" @click="selectMilestone(m)">
-            <line :x1="m.x" :y1="trackY - m.radius" :x2="m.x" :y2="trackY - m.radius - 14"
+            <line :x1="m.x" :y1="trackY - m.radius" :x2="m.x" :y2="m.glyphY + 5"
               :stroke="m.color" stroke-width="0.7" stroke-opacity="0.6" />
 
             <template v-if="m.aspect_type === 'return'">
@@ -230,7 +260,7 @@ function fmtAge(age) {
                 :fill="m.color" stroke="#fff" stroke-opacity="0.3" />
             </template>
 
-            <text :x="m.x" :y="trackY - m.radius - 18" text-anchor="middle" class="marker-glyph"
+            <text :x="m.x" :y="m.glyphY" text-anchor="middle" class="marker-glyph"
               :fill="m.color">{{ BODY_GLYPH[m.transit_body] }}</text>
 
             <title>{{ BODY_VI[m.transit_body] }} {{ ASPECT_VI[m.aspect_type] }} · {{ fmtAge(m.age_years) }} · {{ fmtDate(m.date_utc) }}</title>

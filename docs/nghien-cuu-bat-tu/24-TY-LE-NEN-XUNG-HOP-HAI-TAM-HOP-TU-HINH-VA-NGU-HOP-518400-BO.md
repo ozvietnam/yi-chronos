@@ -1,6 +1,6 @@
 # Chuyên khảo 24 — Tỷ Lệ Nền Chính Xác Xung · Hợp · Hại · Tam Hợp · Tự Hình & Ngũ Hợp Trên 518.400 Bộ
 
-> **Đợt 125 (`TN54–TN55`)** · Đếm tổ hợp chính xác tuyệt đối (`0` sai số lấy mẫu) **0 dữ liệu cá nhân** · **0 mô hình ngôn ngữ trả phí** · Tái lập tất định 100% trên đủ `12⁴ = 20.736` bộ `4` Địa chi (nhân `25` = `518.400` lá) và `518.400` tổ hợp `4` Thiên can.
+> **Đợt 125 (`TN54–TN55`)** · Đếm tổ hợp chính xác tuyệt đối (`0` sai số lấy mẫu) · **0 dữ liệu cá nhân** · **0 mô hình ngôn ngữ trả phí** · Tái lập tất định 100% trên đủ `12⁴ = 20.736` bộ `4` Địa chi (nhân `25` = `518.400` lá) và `518.400` tổ hợp `4` Thiên can.
 
 ---
 
@@ -9,7 +9,7 @@
 Hai kiểm chứng tỷ lệ nền trực diện chống ảo giác *"cấu trúc hiếm"* khi luận `4` trụ:
 
 1. **(`TN54`) Bao nhiêu phần trăm lá số tự nhiên mang *Lục Xung*, *Lục Hợp*, *Lục Hại*, *Tam Hợp đủ 3*, *Tam Hội đủ 3* hoặc *Tự Hình*?** Vì cả `518.400` bộ chiếu đều lên `20.736` bộ `4` Địa chi (đúng `25` lá/bộ), quét vét cạn `20.736` bộ cho kết quả chính xác tuyệt đối.
-2. **(`TN55`) Ràng buộc *Ngũ Hổ Độn* và *Ngũ Thử Độn* có làm lệch tỷ lệ *Ngũ Hợp Thiên Can* khỏi công thức độc lập `1 − 0,9⁶ = 46,86%`, và tỷ lệ *Thuần Dương / Thuần Âm* (`4` trụ cùng cực) khỏi `12,50%` hay không?**
+2. **(`TN55`) Ràng buộc *Ngũ Hổ Độn* và *Ngũ Thử Độn* có làm lệch tỷ lệ *Ngũ Hợp Thiên Can* khỏi nền `4` Thiên can độc lập đều (`4.630/10.000 = 46,30%`), và tỷ lệ *Thuần Dương / Thuần Âm* (`4` trụ cùng cực) khỏi `12,50%` hay không?** *(Lưu ý: xấp xỉ `1 − 0,9⁶ = 46,86%` không chính xác vì `6` cặp `C(4,2)` có chung đỉnh trên `K₄` nên không độc lập lẫn nhau.)*
 
 ---
 
@@ -38,13 +38,13 @@ Hai kiểm chứng tỷ lệ nền trực diện chống ảo giác *"cấu trú
 
 | Chỉ số Thiên can trên `518.400` lá | Số lá | Tỷ lệ chính xác | Kỳ vọng độc lập |
 |---|---:|---:|---:|
-| *Ngũ Hợp* (bất kỳ cặp nào trong `6` cặp) | `239.976` | **`46,29%`** | `46,86%` (`−0,57` điểm) |
-| *Ngũ Hợp* (chỉ cặp liền kề) | `140.472` | `27,10%` | — |
+| *Ngũ Hợp* (bất kỳ cặp nào trong `6` cặp) | `239.976` | **`46,29%`** | `46,30%` (`−0,01` điểm) |
+| *Ngũ Hợp* (chỉ cặp liền kề) | `140.472` | `27,10%` | `27,10%` |
 | *Thuần Dương* (`4` trụ cùng Dương) | `32.400` | `6,25%` | `6,25%` |
 | *Thuần Âm* (`4` trụ cùng Âm) | `32.400` | `6,25%` | `6,25%` |
 | **Gộp *Thuần Dương* hoặc *Thuần Âm*** | **`64.800`** | **`12,50%`** | `12,50%` |
 
-*(Nhờ ràng buộc cặp cùng âm/dương của *Ngũ Hổ Độn* và *Ngũ Thử Độn*, xác suất gặp *Ngũ Hợp* giảm nhẹ `0,57` điểm `%` so với phép nhân độc lập `1 − 0,9⁶`; riêng cực tính âm/dương vẫn hoàn toàn độc lập `1/8 = 12,50%`.)*
+*(So với nền chính xác `4` Thiên can độc lập đều `4.630/10.000 = 46,3000%`, ràng buộc *Ngũ Hổ Độn × Ngũ Thử Độn* chỉ tạo mức lệch cực nhỏ **`−0,0083` điểm `%` (`−0,01` điểm `%`)** — không phải `−0,56` điểm `%` như khi dùng xấp xỉ sai `1 − 0,9⁶ = 46,8559%` vốn bỏ qua tương quan chung đỉnh. Cả hai quy tắc giữ nguyên tỷ lệ cùng cực `50%` và ánh xạ các cặp Ngũ Hợp khác cực lên cùng chu kỳ `12` can; riêng cực tính âm/dương của `4` trụ vẫn độc lập `1/8 = 12,50%`.)*
 
 ---
 
@@ -52,6 +52,6 @@ Hai kiểm chứng tỷ lệ nền trực diện chống ảo giác *"cấu trú
 
 | Đã chứng minh chắc chắn | Giả thuyết mở / việc tiếp theo | Mê lầm / điểm cần tránh |
 |---|---|---|
-| Mỗi quan hệ *Lục Xung*, *Lục Hợp*, *Lục Hại* xuất hiện ở **`40,34%`** lá (`209.100/518.400`, liền kề **`22,97%`**); **`64,35%`** lá có ít nhất `1` *Xung* hoặc *Hại*; *Ngũ Hợp* đạt **`46,29%`** | Gắn tỷ lệ nền **`40,34%` / `4,86%` / `12,50%`** vào bảng tổng hợp đối chiếu trong ấn bản `v9.0` | Dọa người xem khi lá số có *Lục Xung*, *Lục Hại* hoặc *Ngũ Hợp* — gần một nửa dân số đều mang sẵn |
+| Mỗi quan hệ *Lục Xung*, *Lục Hợp*, *Lục Hại* xuất hiện ở **`40,34%`** lá (`209.100/518.400`, liền kề **`22,97%`**); **`64,35%`** lá có ít nhất `1` *Xung* hoặc *Hại*; *Ngũ Hợp* đạt **`46,29%`** | Gắn tỷ lệ nền **`40,34%` / `4,86%` / `12,50%`** vào bảng tổng hợp đối chiếu trong ấn bản `v9.0` | Dọa người xem khi lá số có *Lục Xung*, *Lục Hại* hoặc *Ngũ Hợp* — `~4–5/10` tổ hợp hợp lệ (không gian đều `518.400` bộ) đều mang sẵn |
 | Chỉ *Tam Hợp đủ `3`* và *Tam Hội đủ `3`* (**`4,86%`** mỗi loại) cùng *đồng thời `4` chi giống hệt* (**`0,06%`**) mới thực sự hiếm | Kiểm chứng trên `386` lời bình vận cổ điển xem *Tam Hợp / Tam Hội đủ `3`* có tỷ lệ ứng nghiệm cao hơn tỷ lệ nền `4,86%` hay không | Xem *Thuần Dương / Thuần Âm* (**`12,50%`**, cứ `8` lá có `1` lá) hay *Tự Hình* (**`14,70%`**) như trường hợp đặc biệt cực hiếm |
-| Ràng buộc *Ngũ Hổ Độn / Ngũ Thử Độn* làm giảm nhẹ *Ngũ Hợp* từ `46,86%` xuống **`46,29%`** (`−0,57` điểm `%`) nhưng giữ nguyên `12,50%` *Thuần Dương / Âm* | — | Áp xấp xỉ độc lập `1 − 0,9⁶` như con số tuyệt đối khi tính không gian `518.400` bộ |
+| So với nền `4` can độc lập đều chính xác **`46,30%`** (`4.630/10.000`), *Ngũ Hổ Độn × Ngũ Thử Độn* chỉ làm lệch **`−0,01` điểm `%`** (`46,29%`, chính xác `−0,0083` điểm `%`) và giữ nguyên **`12,50%`** *Thuần Dương / Âm* | — | Dùng xấp xỉ sai `1 − 0,9⁶ = 46,86%` (bỏ qua tương quan chung đỉnh giữa `6` cặp) rồi quy mức chênh `−0,56` điểm `%` cho *Ngũ Hổ Độn / Ngũ Thử Độn* |

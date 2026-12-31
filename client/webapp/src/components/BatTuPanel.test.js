@@ -564,8 +564,17 @@ describe("BatTuPanel: năm mục đời sống", () => {
     expect(note).toContain("18,71%");
     expect(note).toContain("81,29%");
     expect(note).toContain("73,05%");
+    expect(note).toContain("đã đủ cả 5 hành");
     expect(note).toContain("0,44%");
     expect(note).toContain("42,13%");
+    const xhNote = host.querySelector('[data-test="xung-hop-base-rate-note"]')?.textContent || "";
+    expect(xhNote).toContain("40,34%");
+    expect(xhNote).toContain("22,97%");
+    expect(xhNote).toContain("64,35%");
+    expect(xhNote).toContain("46,29%");
+    expect(xhNote).toContain("12,50%");
+    expect(xhNote).toContain("4,86%");
+    expect(xhNote).toContain("29,14 điểm %");
     expect(canhBao, canhBao.join("\n")).toEqual([]);
   });
 });

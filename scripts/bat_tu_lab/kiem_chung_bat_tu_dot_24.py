@@ -160,11 +160,22 @@ def _tn55_stem_hop_and_polarity() -> dict[str, Any]:
             if any(frozenset((stems[i], stems[j])) in _NGU_HOP for i, j in _PAIRS_4):
                 cnt_ngu_hop += w
 
+    iid_ngu_hop = sum(
+        1
+        for s0 in range(10)
+        for s1 in range(10)
+        for s2 in range(10)
+        for s3 in range(10)
+        if any(frozenset((stems_tuple[i], stems_tuple[j])) in _NGU_HOP for stems_tuple in ((HEAVENLY_STEMS[s0], HEAVENLY_STEMS[s1], HEAVENLY_STEMS[s2], HEAVENLY_STEMS[s3]),) for i, j in _PAIRS_4)
+    )
     return {
         "total_charts": total,
         "ngu_hop_any": {"charts": cnt_ngu_hop, "pct": _pct(cnt_ngu_hop, total)},
         "ngu_hop_adjacent": {"charts": cnt_ngu_hop_adj, "pct": _pct(cnt_ngu_hop_adj, total)},
-        "naive_uniform_ngu_hop_pct": round(100.0 * (1.0 - (0.9 ** 6)), 2),
+        "iid_uniform_4_stems_count": iid_ngu_hop,
+        "iid_uniform_4_stems_pct": _pct(iid_ngu_hop, 10000),
+        "pair_independence_approx_pct": round(100.0 * (1.0 - (0.9 ** 6)), 2),
+        "shift_vs_iid_pp": round(_pct(cnt_ngu_hop, total) - _pct(iid_ngu_hop, 10000), 2),
         "thuan_duong_4_stems": {"charts": cnt_thuan_duong, "pct": _pct(cnt_thuan_duong, total)},
         "thuan_am_4_stems": {"charts": cnt_thuan_am, "pct": _pct(cnt_thuan_am, total)},
         "thuan_cuc_combined": {
