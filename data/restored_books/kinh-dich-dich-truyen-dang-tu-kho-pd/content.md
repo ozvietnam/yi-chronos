@@ -17,14 +17,14 @@ Mở đầu quyển 1, Từ Tổng Cán đặt **5 thiên tổng luận** nhằm
 
 Trong thiên *Dịch vi thánh nhân minh thiên mệnh chi thư*, tác giả cho rằng sự hưng suy trị loạn của quốc gia và tiêu trưởng của quân tử – tiểu nhân đều gắn liền với thiên mệnh; Khổng Tử nói *gia ngã sổ niên, ngũ thập dĩ học Dịch* là lúc gần năm mươi tuổi thấu suốt thiên mệnh nên học Dịch hòa làm một với Dịch. Tiếp nối là thiên *Tam đại chế độ* — phần được *Tứ Khố Đề Yếu* tán thưởng đặc biệt vì tính thực chứng lễ chế:
 
-* **Quẻ Tỷ hào Cửu Ngũ** chép *vương dụng tam khu* phản ánh lễ đi săn của thiên tử cổ: **không vây kín bốn mặt** mà chỉ vây ba mặt để chừa đường sống cho muông thú.
-* **Quẻ Đồng Nhân hào Cửu Tam** chép *phục nhung vu mãng* ghi lại chế độ phục binh cổ.
-* **Quẻ Cấu hào Cửu Tam** (hay liên hệ tục bao cá *bao hữu ngư*) gợi lễ *bao thư* (gói cá kính biếu).
-* **Quẻ Tốn hào Cửu Nhị** chép *dụng sử vu phân nhược cát* chứng minh thời cổ có đủ chế độ **thái sử, nam vu và nữ vu**.
-* **Quẻ Tốn hào Lục Tứ** chép *điền hoạch tam phẩm* gắn với ba bậc lễ: tế tự, tân khách và bếp vua (*quân bào*).
-* **Quẻ Ký Tế** có *phụ tang kỳ phất* (lễ xe của phụ nữ ra ngoài), *sát ngưu dược tế* (phân biệt đại lễ và tiểu lễ tế tự) và tích lịch sử *Cao Tông phạt Quỷ Phương*.
-* **Quẻ Tỉnh** chép *cải ấp bất cải tỉnh* phản ánh chế độ tỉnh điền cổ đại.
-* **Quẻ Thái** và **Quy Muội** có *Đế Ất quy muội*; **Tùy** có *Tây Sơn*, **Thăng** có *Kỳ Sơn*, **Minh Di** có *Cơ Tử chi minh di*.
+- **Quẻ Tỷ hào Cửu Ngũ** chép *vương dụng tam khu* phản ánh lễ đi săn của thiên tử cổ: **không vây kín bốn mặt** mà chỉ vây ba mặt để chừa đường sống cho muông thú.
+- **Quẻ Đồng Nhân hào Cửu Tam** chép *phục nhung vu mãng* ghi lại chế độ phục binh cổ.
+- **Quẻ Cấu hào Cửu Tam** (hay liên hệ tục bao cá *bao hữu ngư*) gợi lễ *bao thư* (gói cá kính biếu).
+- **Quẻ Tốn hào Cửu Nhị** chép *dụng sử vu phân nhược cát* chứng minh thời cổ có đủ chế độ **thái sử, nam vu và nữ vu**.
+- **Quẻ Tốn hào Lục Tứ** chép *điền hoạch tam phẩm* gắn với ba bậc lễ: tế tự, tân khách và bếp vua (*quân bào*).
+- **Quẻ Ký Tế** có *phụ tang kỳ phất* (lễ xe của phụ nữ ra ngoài), *sát ngưu dược tế* (phân biệt đại lễ và tiểu lễ tế tự) và tích lịch sử *Cao Tông phạt Quỷ Phương*.
+- **Quẻ Tỉnh** chép *cải ấp bất cải tỉnh* phản ánh chế độ tỉnh điền cổ đại.
+- **Quẻ Thái** và **Quy Muội** có *Đế Ất quy muội*; **Tùy** có *Tây Sơn*, **Thăng** có *Kỳ Sơn*, **Minh Di** có *Cơ Tử chi minh di*.
 
 Ở thiên **Hậu học sai ngộ**, Từ Tổng Cán tỏ ra rất thẳng thắn khi phê phán cả giới Hán Nho lẫn Tống Nho đương thời. Ông bác bỏ thói đọc *Tụng* thuần túy là kiện tụng (cho rằng đó là quẻ quần cương bức quân), đọc *Tỷ* thuần túy là kết bè đảng (cho rằng đó là quần nhu lập quân). Ông cũng phê bình **Chu Chấn** (*Hán Thượng Dịch Truyện*) giải hào *Cửu Tam* quẻ Ký Tế (*Cao Tông phạt Quỷ Phương*) là lấy Khôn làm Quỷ Phương, Khôn là quỷ, Khảm là mệt mỏi (*bại*), Thượng Lục sang Tam là tiểu nhân — quá rườm rà và gượng ép (*chi ly khiên hợp*). Tác giả bác bỏ việc giải *Tốn Cửu Nhị* hay *Truân Sơ Cửu* bằng *hào ứng* hay *quẻ hỗ*, đòi trở về nghĩa trực tiếp của quái tượng và thời thế.
 
@@ -36,19 +36,19 @@ Cuối phần tổng luận quyển 1, tác giả trình bày **Tiên Thiên Bá
 
 Điểm sáng độc đáo nhất làm nên tên tuổi của *Dịch Truyền Đăng* là hệ thống **16 thiên Bát quái tổng luận**, lần lượt đặt từng quẻ đơn làm **thượng thể** (8 quẻ) rồi làm **hạ thể** (8 quẻ) để so sánh chéo toàn bộ **64 quẻ** theo phương pháp loại lệ (*quẻ pháp*). Quyển 1 bao trọn **8 thiên đầu** (thuộc 4 quẻ Càn, Khôn, Chấn, Tốn):
 
-* **Càn thượng bát quái:** *Càn, Cấu, Tụng, Độn, Bĩ, Vô Vọng, Đồng Nhân, Lý*.
-* **Càn hạ bát quái:** *Đại Tráng, Đại Hữu, Quải, Càn, Tiểu Súc, Nhu, Đại Súc, Thái*.
-* **Khôn thượng bát quái:** *Khôn, Phục, Minh Di, Lâm, Thái, Thăng, Sư, Khiêm*.
-* **Khôn hạ bát quái:** *Bĩ, Tụy, Tấn, Dự, Quan, Tỷ, Bác, Khôn*.
-* **Chấn thượng bát quái:** *Đại Tráng, Hằng, Giải, Tiểu Quá, Dự, Chấn, Phong, Quy Muội*.
-* **Chấn hạ bát quái:** *Vô Vọng, Tùy, Phệ Hạp, Chấn, Ích, Truân, Di, Phục*.
-* **Tốn thượng bát quái:** *Quan, Ích, Gia Nhân, Trung Phu, Tiểu Súc, Tốn, Hoán, Tiệm*.
-* **Tốn hạ bát quái:** *Cấu, Đại Quá, Đỉnh, Hằng, Tốn, Tỉnh, Cổ, Thăng*.
+- **Càn thượng bát quái:** *Càn, Cấu, Tụng, Độn, Bĩ, Vô Vọng, Đồng Nhân, Lý*.
+- **Càn hạ bát quái:** *Đại Tráng, Đại Hữu, Quải, Càn, Tiểu Súc, Nhu, Đại Súc, Thái*.
+- **Khôn thượng bát quái:** *Khôn, Phục, Minh Di, Lâm, Thái, Thăng, Sư, Khiêm*.
+- **Khôn hạ bát quái:** *Bĩ, Tụy, Tấn, Dự, Quan, Tỷ, Bác, Khôn*.
+- **Chấn thượng bát quái:** *Đại Tráng, Hằng, Giải, Tiểu Quá, Dự, Chấn, Phong, Quy Muội*.
+- **Chấn hạ bát quái:** *Vô Vọng, Tùy, Phệ Hạp, Chấn, Ích, Truân, Di, Phục*.
+- **Tốn thượng bát quái:** *Quan, Ích, Gia Nhân, Trung Phu, Tiểu Súc, Tốn, Hoán, Tiệm*.
+- **Tốn hạ bát quái:** *Cấu, Đại Quá, Đỉnh, Hằng, Tốn, Tỉnh, Cổ, Thăng*.
 
 Thí dụ tiêu biểu nhất được *Tứ Khố Đề Yếu* trích dẫn trực tiếp làm mẫu mực nằm ở thiên **Càn hạ bát quái** (*hào Cửu Tam*). Từ Tổng Cán chia 8 quẻ có nội quái Càn thành đúng **2 nhóm 4 quẻ** cực kỳ mạch lạc:
 
-* **Nhóm 1 — Càn nằm dưới Càn, Đoài, Ly, Chấn (gồm Đại Tráng, Đại Hữu, Quải, Càn):** cả 4 hào Cửu Tam đều đội trên đầu một hào **Dương (Cửu Tứ)** nên rơi vào thế *trọng cương* (cứng chồng cứng). Vì thế cả 4 hào đều nói đến chuyện **quân tử hay tiểu nhân**: hào Cửu Tam quẻ *Càn* chỉ nêu quân tử (ngầm phân biệt tiểu nhân); *Quải* Cửu Tam nói quân tử nhưng đặt câu *tráng vu cừu hữu hung* trước để chỉ tiểu nhân; *Đại Hữu* Cửu Tam nói *tiểu nhân phất khắc* nhưng đặt câu *công dụng hưởng vu thiên tử* trước để chỉ quân tử; *Đại Tráng* Cửu Tam nói cả hai (*tiểu nhân dụng tráng, quân tử dụng võng*). Kết luận rõ: trong thế trọng cương, **quân tử thì cát mà tiểu nhân thì hung**.
-* **Nhóm 2 — Càn nằm dưới Tốn, Khảm, Cấn, Khôn (gồm Tiểu Súc, Nhu, Đại Súc, Thái):** cả 4 hào Cửu Tam đều đội trên đầu một hào **Âm** nên đều mang ý nghĩa **cẩn trọng, dè dặt** (*úy cẩn*). Gặp **Thái** thì *gian trinh vô cữu* (không vội tiến); gặp **Đại Súc** thì *lợi gian trinh* (không tùy tiện chạy theo); gặp **Nhu** thì *kính thận bất bại* (không khinh suất xông vào hiểm nạn). Riêng quẻ **Tiểu Súc** trên là Tốn lực yếu không cản nổi nên mới sinh chuyện *thoát bức phản mục* (bật trục xe, quay mặt bất hòa — đúng với nghĩa *mật vân bất vũ*).
+- **Nhóm 1 — Càn nằm dưới Càn, Đoài, Ly, Chấn (gồm Đại Tráng, Đại Hữu, Quải, Càn):** cả 4 hào Cửu Tam đều đội trên đầu một hào **Dương (Cửu Tứ)** nên rơi vào thế *trọng cương* (cứng chồng cứng). Vì thế cả 4 hào đều nói đến chuyện **quân tử hay tiểu nhân**: hào Cửu Tam quẻ *Càn* chỉ nêu quân tử (ngầm phân biệt tiểu nhân); *Quải* Cửu Tam nói quân tử nhưng đặt câu *tráng vu cừu hữu hung* trước để chỉ tiểu nhân; *Đại Hữu* Cửu Tam nói *tiểu nhân phất khắc* nhưng đặt câu *công dụng hưởng vu thiên tử* trước để chỉ quân tử; *Đại Tráng* Cửu Tam nói cả hai (*tiểu nhân dụng tráng, quân tử dụng võng*). Kết luận rõ: trong thế trọng cương, **quân tử thì cát mà tiểu nhân thì hung**.
+- **Nhóm 2 — Càn nằm dưới Tốn, Khảm, Cấn, Khôn (gồm Tiểu Súc, Nhu, Đại Súc, Thái):** cả 4 hào Cửu Tam đều đội trên đầu một hào **Âm** nên đều mang ý nghĩa **cẩn trọng, dè dặt** (*úy cẩn*). Gặp **Thái** thì *gian trinh vô cữu* (không vội tiến); gặp **Đại Súc** thì *lợi gian trinh* (không tùy tiện chạy theo); gặp **Nhu** thì *kính thận bất bại* (không khinh suất xông vào hiểm nạn). Riêng quẻ **Tiểu Súc** trên là Tốn lực yếu không cản nổi nên mới sinh chuyện *thoát bức phản mục* (bật trục xe, quay mặt bất hòa — đúng với nghĩa *mật vân bất vũ*).
 
 Phương pháp đặt 8 quẻ cùng hạ thể hay cùng thượng thể song song nhau như vậy giúp người đọc thấy ngay quy luật ẩn dưới mặt chữ Kinh Dịch mà không cần gượng ép bất kỳ hào biến hay quẻ hỗ nào.
 
@@ -58,27 +58,27 @@ Phương pháp đặt 8 quẻ cùng hạ thể hay cùng thượng thể song so
 
 Ở quyển 2, tác giả mở đầu bằng **8 thiên Bát quái tổng luận còn lại** (thuộc 4 quẻ Khảm, Ly, Cấn, Đoài), hoàn thiện bản đồ so sánh đủ **64 × 2 = 128 lượt** thượng hạ thể:
 
-* **Khảm thượng bát quái:** *Tỷ, Truân, Ký Tế, Tiết, Nhu, Tỉnh, Khảm, Kiển*.
-* **Khảm hạ bát quái:** *Tụng, Khốn, Vị Tế, Giải, Hoán, Tập Khảm, Mông, Sư*.
-* **Ly thượng bát quái:** *Đại Hữu, Đỉnh, Vị Tế, Lữ, Tấn, Phệ Hạp, Ly, Khuê*.
-* **Ly hạ bát quái:** *Đồng Nhân, Cách, Ly, Phong, Gia Nhân, Ký Tế, Bí, Minh Di*.
-* **Cấn thượng bát quái:** *Bác, Di, Bí, Tổn, Đại Súc, Cổ, Mông, Cấn*.
-* **Cấn hạ bát quái:** *Độn, Hàm, Lữ, Tiểu Quá, Tiệm, Kiển, Cấn, Khiêm*.
-* **Đoài thượng bát quái:** *Quải, Đại Quá, Khốn, Hàm, Tụy, Tùy, Cách, Đoài*.
-* **Đoài hạ bát quái:** *Lý, Đoài, Khuê, Quy Muội, Trung Phu, Tiết, Tổn, Lâm*.
+- **Khảm thượng bát quái:** *Tỷ, Truân, Ký Tế, Tiết, Nhu, Tỉnh, Khảm, Kiển*.
+- **Khảm hạ bát quái:** *Tụng, Khốn, Vị Tế, Giải, Hoán, Tập Khảm, Mông, Sư*.
+- **Ly thượng bát quái:** *Đại Hữu, Đỉnh, Vị Tế, Lữ, Tấn, Phệ Hạp, Ly, Khuê*.
+- **Ly hạ bát quái:** *Đồng Nhân, Cách, Ly, Phong, Gia Nhân, Ký Tế, Bí, Minh Di*.
+- **Cấn thượng bát quái:** *Bác, Di, Bí, Tổn, Đại Súc, Cổ, Mông, Cấn*.
+- **Cấn hạ bát quái:** *Độn, Hàm, Lữ, Tiểu Quá, Tiệm, Kiển, Cấn, Khiêm*.
+- **Đoài thượng bát quái:** *Quải, Đại Quá, Khốn, Hàm, Tụy, Tùy, Cách, Đoài*.
+- **Đoài hạ bát quái:** *Lý, Đoài, Khuê, Quy Muội, Trung Phu, Tiết, Tổn, Lâm*.
 
 Ngay đầu thiên **Khảm thượng bát quái**, Từ Tổng Cán giải thích quẻ **Tỷ** (*Khảm trên Khôn dưới*): các hào âm phía dưới đều quy thuận đẩy **một hào Dương Cửu Ngũ** lên ngôi, không ai dám đi sau nên gọi là Tỷ (*thân phụ*), ví như cửa ngõ của Dịch ở trong lòng Khôn. Khi Khảm tiến lên trên Chấn, Ly, Đoài, Càn tạo thành *Truân, Ký Tế, Tiết, Nhu* (bốn quẻ Dương tiến); trong đó quẻ *Truân* có Lục Tứ và Thượng Lục quấn lấy Cửu Ngũ làm *cao trạch bất lưu* (ân trạch không tuôn chảy), còn Sơ Cửu chấn động bên dưới lại đắc chính được lòng dân.
 
 Phần thứ hai của quyển 2 là một **từ điển quy lệ từ ngữ Kinh Dịch** vô cùng thiết thực cho người tự học tra cứu ý nghĩa thống nhất của những cụm chữ lặp đi lặp lại trong quái hào từ:
 
-* **Thượng hạ nhị thể** (vai trò đối lập giữa nội quái và ngoại quái, phê bình thói nói bừa âm trạch của Vương Bật).
-* **Nguyên Hanh Lợi Trinh** và **Trinh giả sự chi cán** (tách rõ nghĩa gốc đạo đức và nghĩa chiêm đoán việc làm).
-* **Kỳ huyết huyền hoàng** (màu máu giao tranh của âm dương cực độ).
-* **Thập niên, tam niên, tam tuế, thất nhật** (quy ước thời gian chu kỳ chứ không phải đếm lịch máy móc — chống suy diễn tư ý).
-* **Lợi thiệp đại xuyên** (băng qua hiểm nạn lớn khi có đủ đức trung thực và công cụ thuyền gỗ).
-* **Giáp Canh tiên hậu** (*tiên giáp tam nhật hậu giáp tam nhật* ở Cổ; *tiên canh tam nhật hậu canh tam nhật* ở Tốn — lấy mệnh lệnh trước sau làm mốc).
-* **Lâm bát nguyệt tiêu** (cảnh báo quẻ Lâm nhìn sang Quán ở tháng 8 âm lịch khi âm khí trưởng thành).
-* **Phu phụ lão thiếu**, **Tư phủ** (tài sản và búa phòng thân trong Lữ, Tốn) và các sắc thái khác nhau của **Vô cữu** (*không lỗi* do tự sửa mình khác hẳn *không lỗi* do hợp thời thế).
+- **Thượng hạ nhị thể** (vai trò đối lập giữa nội quái và ngoại quái, phê bình thói nói bừa âm trạch của Vương Bật).
+- **Nguyên Hanh Lợi Trinh** và **Trinh giả sự chi cán** (tách rõ nghĩa gốc đạo đức và nghĩa chiêm đoán việc làm).
+- **Kỳ huyết huyền hoàng** (màu máu giao tranh của âm dương cực độ).
+- **Thập niên, tam niên, tam tuế, thất nhật** (quy ước thời gian chu kỳ chứ không phải đếm lịch máy móc — chống suy diễn tư ý).
+- **Lợi thiệp đại xuyên** (băng qua hiểm nạn lớn khi có đủ đức trung thực và công cụ thuyền gỗ).
+- **Giáp Canh tiên hậu** (*tiên giáp tam nhật hậu giáp tam nhật* ở Cổ; *tiên canh tam nhật hậu canh tam nhật* ở Tốn — lấy mệnh lệnh trước sau làm mốc).
+- **Lâm bát nguyệt tiêu** (cảnh báo quẻ Lâm nhìn sang Quán ở tháng 8 âm lịch khi âm khí trưởng thành).
+- **Phu phụ lão thiếu**, **Tư phủ** (tài sản và búa phòng thân trong Lữ, Tốn) và các sắc thái khác nhau của **Vô cữu** (*không lỗi* do tự sửa mình khác hẳn *không lỗi* do hợp thời thế).
 
 ---
 <!-- page 5 -->
@@ -106,8 +106,8 @@ Thiên **Hà Đồ Lạc Thư** chính là nơi *Tứ Khố Đề Yếu* và *Ng
 
 Ở chiều ngược lại, thiên **Cửu quái chi đức** là một kiệt tác tu thân thực tiễn khi phân tích trọn bộ **9 quẻ rèn đức trong cảnh khó** (*Lý, Khiêm, Phục, Hằng, Tổn, Ích, Khốn, Tỉnh, Tốn*). Từ Tổng Cán khéo chia 9 quẻ làm hai tầng thời thế:
 
-* **6 quẻ đầu** (*thời khả vi* — còn có thể làm được): **Lý** (*cơ sở của đức*, hòa mà đến để hòa hành); **Khiêm** (*cán của đức*, tôn mà sáng để chế lễ); **Phục** (*gốc của đức*, nhỏ mà biện vật để tự tri); **Hằng** (*bền của đức*, tạp mà không chán để nhất đức); **Tổn** (*tu sửa đức*, trước khó sau dễ để viễn hại); **Ích** (*dồi dào đức*, dài rộng không bày đặt để hưng lợi).
-* **3 quẻ sau** (*thời nan xử* — gặp cảnh nan giải): **Khốn** (*biện bạch đức*, cùng mà thông để ít oán); **Tỉnh** (*nền đất của đức*, ở chỗ mình mà dời đi để biện nghĩa); **Tốn** (*tiết chế đức*, cân nhắc mà ẩn kín để hành quyền).
+- **6 quẻ đầu** (*thời khả vi* — còn có thể làm được): **Lý** (*cơ sở của đức*, hòa mà đến để hòa hành); **Khiêm** (*cán của đức*, tôn mà sáng để chế lễ); **Phục** (*gốc của đức*, nhỏ mà biện vật để tự tri); **Hằng** (*bền của đức*, tạp mà không chán để nhất đức); **Tổn** (*tu sửa đức*, trước khó sau dễ để viễn hại); **Ích** (*dồi dào đức*, dài rộng không bày đặt để hưng lợi).
+- **3 quẻ sau** (*thời nan xử* — gặp cảnh nan giải): **Khốn** (*biện bạch đức*, cùng mà thông để ít oán); **Tỉnh** (*nền đất của đức*, ở chỗ mình mà dời đi để biện nghĩa); **Tốn** (*tiết chế đức*, cân nhắc mà ẩn kín để hành quyền).
 
 Mọi phân tích đều bám sát từng hào cụ thể (như *Lý sơ cửu tố lý*, *Khốn cửu nhị tửu thực tự dưỡng*, *Tỉnh lục tứ tỉnh trứu*, *Tốn cửu nhị phân nhược miễn cữu* so với *cửu tam chí cùng trí lận*), tuyệt không nói suông đạo lý.
 
@@ -119,23 +119,23 @@ Thiên khép lại toàn bộ *Dịch Truyền Đăng* — **Tự quái phản �
 
 Từ Tổng Cán giải thích quy luật **đảo ngược** (*phản đối*) ngay trong thứ tự 64 quẻ do Văn Vương sắp xếp. Bốn quẻ đối xứng không đổi khi lật ngược là **Càn, Khôn, Khảm, Ly**; bốn quẻ còn lại khi lật ngược sẽ hóa thành nhau từng cặp: **Chấn** thành **Cấn**, **Cấn** thành **Chấn**, **Tốn** thành **Đoài**, **Đoài** thành **Tốn**. Áp dụng quy tắc ấy lên 2 quẻ chồng nhau:
 
-* *Truân* (Khảm trên Chấn dưới) lật lại thành *Mông* (Cấn trên Khảm dưới).
-* *Nhu* (Khảm trên Càn dưới) lật lại thành *Tụng* (Càn trên Khảm dưới).
-* *Sư* (Khôn trên Khảm dưới) lật lại thành *Tỷ* (Khảm trên Khôn dưới).
-* *Tiểu Súc* (Tốn trên Càn dưới) lật lại thành *Lý* (Càn trên Đoài dưới).
+- *Truân* (Khảm trên Chấn dưới) lật lại thành *Mông* (Cấn trên Khảm dưới).
+- *Nhu* (Khảm trên Càn dưới) lật lại thành *Tụng* (Càn trên Khảm dưới).
+- *Sư* (Khôn trên Khảm dưới) lật lại thành *Tỷ* (Khảm trên Khôn dưới).
+- *Tiểu Súc* (Tốn trên Càn dưới) lật lại thành *Lý* (Càn trên Đoài dưới).
 
 Táo bạo hơn nữa, tác giả lập **bảng đối xứng Thượng kinh đối chiếu Hạ kinh** để chứng minh hai thiên nối nhau như bóng với hình qua chu kỳ lịch sử:
 
-* *Truân – Mông* (Thượng) ứng với *Cách – Đỉnh* (Hạ): khởi đầu khó khăn và giáo hóa ứng với cải cách và lập nền mới.
-* *Nhu – Tụng* (Thượng) ứng với *Tấn – Minh Di* (Hạ): chờ đợi tranh chấp ứng với tiến lên và ánh sáng bị che.
-* *Sư – Tỷ – Tiểu Súc – Lý* ứng với *Đồng Nhân – Đại Hữu – Khiêm – Dự*.
-* *Thái – Bĩ – Tùy – Cổ* ứng với *Hàm – Hằng – Tổn – Ích*.
-* *Lâm – Quán* ứng với *Độn – Đại Tráng*.
-* *Phệ Hạp – Bí* ứng với *Khốn – Tỉnh*.
-* *Bác – Phục – Vô Vọng – Đại Súc* ứng với *Quải – Cấu – Tụy – Thăng*.
-* *Chấn – Cấn – Phong – Lữ* ứng với *Tốn – Đoài – Hoán – Tiết*.
-* *Gia Nhân – Khuê* ứng với *Kiển – Giải*.
-* *Di – Đại Quá – Khảm – Ly* ứng với *Trung Phu – Tiểu Quá – Ký Tế – Vị Tế*.
+- *Truân – Mông* (Thượng) ứng với *Cách – Đỉnh* (Hạ): khởi đầu khó khăn và giáo hóa ứng với cải cách và lập nền mới.
+- *Nhu – Tụng* (Thượng) ứng với *Tấn – Minh Di* (Hạ): chờ đợi tranh chấp ứng với tiến lên và ánh sáng bị che.
+- *Sư – Tỷ – Tiểu Súc – Lý* ứng với *Đồng Nhân – Đại Hữu – Khiêm – Dự*.
+- *Thái – Bĩ – Tùy – Cổ* ứng với *Hàm – Hằng – Tổn – Ích*.
+- *Lâm – Quán* ứng với *Độn – Đại Tráng*.
+- *Phệ Hạp – Bí* ứng với *Khốn – Tỉnh*.
+- *Bác – Phục – Vô Vọng – Đại Súc* ứng với *Quải – Cấu – Tụy – Thăng*.
+- *Chấn – Cấn – Phong – Lữ* ứng với *Tốn – Đoài – Hoán – Tiết*.
+- *Gia Nhân – Khuê* ứng với *Kiển – Giải*.
+- *Di – Đại Quá – Khảm – Ly* ứng với *Trung Phu – Tiểu Quá – Ký Tế – Vị Tế*.
 
 *(Lưu ý đối chiếu cẩn trọng: trong bản chép Tứ Khố, cặp Phong–Lữ vốn thuộc Hạ kinh được tác giả ghép chéo đối xứng cùng Chấn–Cấn với Tốn–Đoài và Hoán–Tiết; mục đích của Từ Tổng Cán là lập bảng đối ứng theo cấu trúc quẻ đơn và vận thế thay vì liệt kê rập khuôn số thứ tự 1–30 và 31–64).*
 
@@ -147,15 +147,15 @@ Vì *Dịch Truyền Đăng* là một tác phẩm *thuần bác tham bán* (tro
 
 **Ba đóng góp học thuật sáng giá nhất:**
 
-* **Phương pháp 16 thiên Bát quái tổng luận:** Đây là bài học mẫu mực về *đọc quẻ theo cấu trúc ma trận* (8 × 8 thượng/hạ thể). Thay vì bình giải từng quẻ rời rạc, Từ Tổng Cán chứng minh bằng bằng chứng chữ nghĩa thật rằng mọi hào cùng vị trí trong một nhóm hạ thể (như 4 hào Cửu Tam của nhóm *Càn dưới Càn–Đoài–Ly–Chấn* so với 4 hào Cửu Tam của nhóm *Càn dưới Tốn–Khảm–Cấn–Khôn*) đều chia sẻ chung một cấu trúc răn bảo đạo đức rõ rệt.
-* **Khảo chứng chế độ tam đại gắn với tượng quẻ:** Các ví dụ đi săn ba mặt (*tam khu*), *tử tế* – *sử vu* (*sử, nam vu, nữ vu*), lễ *tam phẩm*, phép *tỉnh điền* nối Kinh Dịch trực tiếp với *Lễ Ký*, *Chu Lễ*, *Xuân Thu*, ngăn ngừa xu hướng biến quái tượng thành mật mã bí hiểm tách rời lịch sử.
-* **Đọc Cửu quái chi đức và Tự quái phản đối cho người thực hành:** Tách rõ *6 quẻ thời khả vi* với *3 quẻ thời nan xử* biến triết lý Dịch thành cẩm nang rèn nhân cách và ứng phó biến động quốc gia – tổ chức.
+- **Phương pháp 16 thiên Bát quái tổng luận:** Đây là bài học mẫu mực về *đọc quẻ theo cấu trúc ma trận* (8 × 8 thượng/hạ thể). Thay vì bình giải từng quẻ rời rạc, Từ Tổng Cán chứng minh bằng bằng chứng chữ nghĩa thật rằng mọi hào cùng vị trí trong một nhóm hạ thể (như 4 hào Cửu Tam của nhóm *Càn dưới Càn–Đoài–Ly–Chấn* so với 4 hào Cửu Tam của nhóm *Càn dưới Tốn–Khảm–Cấn–Khôn*) đều chia sẻ chung một cấu trúc răn bảo đạo đức rõ rệt.
+- **Khảo chứng chế độ tam đại gắn với tượng quẻ:** Các ví dụ đi săn ba mặt (*tam khu*), *tử tế* – *sử vu* (*sử, nam vu, nữ vu*), lễ *tam phẩm*, phép *tỉnh điền* nối Kinh Dịch trực tiếp với *Lễ Ký*, *Chu Lễ*, *Xuân Thu*, ngăn ngừa xu hướng biến quái tượng thành mật mã bí hiểm tách rời lịch sử.
+- **Đọc Cửu quái chi đức và Tự quái phản đối cho người thực hành:** Tách rõ *6 quẻ thời khả vi* với *3 quẻ thời nan xử* biến triết lý Dịch thành cẩm nang rèn nhân cách và ứng phó biến động quốc gia – tổ chức.
 
 **Ba điểm sai lệch cần lọc bỏ khi sử dụng:**
 
-* **Lẫn khái niệm tôn giáo vào kinh giải:** Việc mượn cụm từ *Truyền Đăng* (vốn là tên sách truyền pháp Thiền tông *Cảnh Đức Truyền Đăng Lục*) đặt tiêu đề giải Kinh Dịch bị vua Càn Long và các quan Tứ Khố nhắc nhở thẳng là *quái thích* (lệch chuẩn đặt tên).
-* **Gán Cửu Cung sắc màu Ngũ hành vào Hà Đồ:** Lấy sắc **trắng–tía là cát, vàng–đen là hung** và nối tên sao *Tham–Cự–Văn–Vũ* vào Kinh Dịch thực chất là chen lẫn ngôn ngữ phương thuật chiêm bốc vào lời kinh, không có cơ sở trong nguyên văn Thập Dực.
-* **Nghi cổ quá mức với Ba chương Hệ Từ Hạ:** Theo dấu Âu Dương Tu coi chương *Dịch chi vi thư* và *kiêm tam vi lưỡng* là văn giả của Hán Nho Dịch Vĩ đi quá xa chứng cứ văn bản học; tuy vậy, câu phản vấn của tác giả về Càn Cửu Nhị và Khôn Lục Ngũ vẫn có ích để nhắc người học không máy móc trói buộc hào vị âm dương.
+- **Lẫn khái niệm tôn giáo vào kinh giải:** Việc mượn cụm từ *Truyền Đăng* (vốn là tên sách truyền pháp Thiền tông *Cảnh Đức Truyền Đăng Lục*) đặt tiêu đề giải Kinh Dịch bị vua Càn Long và các quan Tứ Khố nhắc nhở thẳng là *quái thích* (lệch chuẩn đặt tên).
+- **Gán Cửu Cung sắc màu Ngũ hành vào Hà Đồ:** Lấy sắc **trắng–tía là cát, vàng–đen là hung** và nối tên sao *Tham–Cự–Văn–Vũ* vào Kinh Dịch thực chất là chen lẫn ngôn ngữ phương thuật chiêm bốc vào lời kinh, không có cơ sở trong nguyên văn Thập Dực.
+- **Nghi cổ quá mức với Ba chương Hệ Từ Hạ:** Theo dấu Âu Dương Tu coi chương *Dịch chi vi thư* và *kiêm tam vi lưỡng* là văn giả của Hán Nho Dịch Vĩ đi quá xa chứng cứ văn bản học; tuy vậy, câu phản vấn của tác giả về Càn Cửu Nhị và Khôn Lục Ngũ vẫn có ích để nhắc người học không máy móc trói buộc hào vị âm dương.
 
 ---
 <!-- page 9 -->
@@ -184,10 +184,10 @@ Vì *Dịch Truyền Đăng* là một tác phẩm *thuần bác tham bán* (tro
 
 Toàn bộ cấu trúc **Dịch Truyền Đăng** (bản Tứ Khố Toàn Thư khôi phục từ *Vĩnh Lạc Đại Điển*) gồm **phần đầu sách** và đúng **4 quyển** cân đối:
 
-* **Phần đầu sách:** *Ngự Đề Dịch Truyền Đăng* (bài tựa và thơ phê bình *hà du bất yểm* của Càn Long), *Tứ Khố Đề Yếu* (tháng 9 năm Càn Long thứ 46, 1781) khảo chứng ẩn danh Từ Tổng Cán, và *Nguyên Tự* của người con út **Từ Tử Đông** (tháng hai năm Bảo Hựu Đinh Tỵ, 1257).
-* **Quyển 1 — Tổng luận gốc Dịch & 8 thiên Bát quái đầu:** Mở đầu bằng các thiên *Dịch vi thánh nhân minh thiên mệnh chi thư*, *Dịch ngôn nhân sự*, *Tam đại chế độ*, *Hậu học sai ngộ*, *Tiên Thiên Bát Quái*, *Hậu Thiên Bát Quái*, *Kinh quái biệt quái*; tiếp theo là **8 thiên Bát quái tổng luận** cho 4 quẻ *Càn (thượng/hạ), Khôn (thượng/hạ), Chấn (thượng/hạ), Tốn (thượng/hạ)*.
-* **Quyển 2 — 8 thiên Bát quái sau & Từ điển lệ thức:** Gồm **8 thiên Bát quái tổng luận** cho 4 quẻ *Khảm (thượng/hạ), Ly (thượng/hạ), Cấn (thượng/hạ), Đoài (thượng/hạ)*, nối tiếp bằng loạt mục từ lệ thức (*Thượng hạ nhị thể*, *Nguyên Hanh Lợi Trinh*, *Kỳ huyết huyền hoàng*, *Thập niên tam niên tam tuế thất nhật*, *Lợi thiệp đại xuyên*, *Giáp Canh tiên hậu*, *Lâm bát nguyệt tiêu*, *Phu phụ lão thiếu*, *Tư phủ*, *Vô cữu*).
-* **Quyển 3 — Hệ Từ Thượng Truyện (12 thiên):** *Lục vị quý tiện*, *Thiết quái quan tượng*, *Tiểu đại hiểm dị*, *Cực số tri lai*, *Đại Diễn ngũ thập*, *Tái lặc hậu quải*, *Cửu lục thất bát*, *Động hào chi quái*, *Cực nghi tượng quái*, *Dịch hữu tứ tượng*, *Hà Đồ Lạc Thư*, *Càn Khôn thành liệt*.
-* **Quyển 4 — Hệ Từ Hạ, Thuyết Quái & Tự Quái (14 thiên):** *Bát quái thành liệt*, *Bát quái trùng quái*, *Cương nhu tương thôi*, *Kỳ ngẫu quân dân*, *Càn Khôn dịch môn*, *Cửu quái chi đức*, *Sơ thượng trung hào*, *Kiêm tam vi lưỡng*, *Càn Khôn hiểm trở*, *Bách vật*, *Thi số quái hào*, *Vãng lai nghịch thuận*, *Bát quái danh nghĩa*, *Tự quái phản đối*.
+- **Phần đầu sách:** *Ngự Đề Dịch Truyền Đăng* (bài tựa và thơ phê bình *hà du bất yểm* của Càn Long), *Tứ Khố Đề Yếu* (tháng 9 năm Càn Long thứ 46, 1781) khảo chứng ẩn danh Từ Tổng Cán, và *Nguyên Tự* của người con út **Từ Tử Đông** (tháng hai năm Bảo Hựu Đinh Tỵ, 1257).
+- **Quyển 1 — Tổng luận gốc Dịch & 8 thiên Bát quái đầu:** Mở đầu bằng các thiên *Dịch vi thánh nhân minh thiên mệnh chi thư*, *Dịch ngôn nhân sự*, *Tam đại chế độ*, *Hậu học sai ngộ*, *Tiên Thiên Bát Quái*, *Hậu Thiên Bát Quái*, *Kinh quái biệt quái*; tiếp theo là **8 thiên Bát quái tổng luận** cho 4 quẻ *Càn (thượng/hạ), Khôn (thượng/hạ), Chấn (thượng/hạ), Tốn (thượng/hạ)*.
+- **Quyển 2 — 8 thiên Bát quái sau & Từ điển lệ thức:** Gồm **8 thiên Bát quái tổng luận** cho 4 quẻ *Khảm (thượng/hạ), Ly (thượng/hạ), Cấn (thượng/hạ), Đoài (thượng/hạ)*, nối tiếp bằng loạt mục từ lệ thức (*Thượng hạ nhị thể*, *Nguyên Hanh Lợi Trinh*, *Kỳ huyết huyền hoàng*, *Thập niên tam niên tam tuế thất nhật*, *Lợi thiệp đại xuyên*, *Giáp Canh tiên hậu*, *Lâm bát nguyệt tiêu*, *Phu phụ lão thiếu*, *Tư phủ*, *Vô cữu*).
+- **Quyển 3 — Hệ Từ Thượng Truyện (12 thiên):** *Lục vị quý tiện*, *Thiết quái quan tượng*, *Tiểu đại hiểm dị*, *Cực số tri lai*, *Đại Diễn ngũ thập*, *Tái lặc hậu quải*, *Cửu lục thất bát*, *Động hào chi quái*, *Cực nghi tượng quái*, *Dịch hữu tứ tượng*, *Hà Đồ Lạc Thư*, *Càn Khôn thành liệt*.
+- **Quyển 4 — Hệ Từ Hạ, Thuyết Quái & Tự Quái (14 thiên):** *Bát quái thành liệt*, *Bát quái trùng quái*, *Cương nhu tương thôi*, *Kỳ ngẫu quân dân*, *Càn Khôn dịch môn*, *Cửu quái chi đức*, *Sơ thượng trung hào*, *Kiêm tam vi lưỡng*, *Càn Khôn hiểm trở*, *Bách vật*, *Thi số quái hào*, *Vãng lai nghịch thuận*, *Bát quái danh nghĩa*, *Tự quái phản đối*.
 
 Đặt cạnh những tác phẩm cùng dòng Nam Tống như *Độc Dịch Đại Chỉ*, *Hán Thượng Dịch Truyện* hay *Dịch Tượng Nghĩa*, **Dịch Truyền Đăng** giữ một vị thế rất riêng: dù không sạch hết màu sắc phương thuật thời Tống và còn vướng nghi án Âu Dương Tu, lối phân loại **16 thiên Bát quái tổng luận**, tinh thần gắn tượng quẻ với **chế độ tam đại** và bài học **9 quẻ rèn đức trong cảnh khó** vẫn là công cụ tra cứu và đối chiếu cực kỳ giàu giá trị cho người nghiên cứu Kinh Dịch.

@@ -21,11 +21,11 @@ Thiên *Nhật chí chi cảnh* xác lập ngày Hạ Chí là ngày bóng cọc
 
 Điểm sáng toán học lớn nhất của quyển 1 nằm ở thiên **Nhuận định tứ thời** với phép tính **Nhật pháp 940** (*cửu bách tứ thập phân*) cực kỳ chuẩn xác:
 
-* Chu kỳ 19 năm có đúng **235 tháng sóc** (*19 niên 7 nhuận*). Vì một năm có dư **1/4 ngày**, muốn chia hết vừa đúng 235 tháng vừa đúng phần tư ngày thì lấy **4 × 235 = 940** phần làm một ngày (*nhật pháp*).
-* Độ dài một năm mặt trời (*tuế thực*): **365 ngày + 235/940 ngày** = 343.335 phần.
-* Độ dài một tháng âm lịch (*sóc thực*): **29 ngày + 499/940 ngày** = 27.759 phần.
-* Chia năm thành 24 khí tiết, mỗi khí là **15 ngày 205 phần 62,5 giây** (lấy 1 phần chia 100 giây). Hai khí hợp thành 1 tiết khí dài **30 ngày 411 phần 25 giây**. So với 30 ngày tròn, phần dư **411 phần 25 giây** gọi là **khí doanh**; so với 30 ngày tròn, tháng sóc thiếu **441 phần** (tức 940 trừ 499) gọi là **sóc hư**.
-* Cộng hai khoản **khí doanh + sóc hư = 411,25 + 441 = 852 phần 25 giây** tạo thành **số nhuận một tháng**. Một năm 12 tháng tích được **10.227 phần**; tích đủ 19 năm được **194.313 phần**. Đem chia đúng cho 1 tháng sóc **27.759 phần** cho kết quả chính xác **7 tháng nhuận không dư** (*194.313 / 27.759 = 7*).
+- Chu kỳ 19 năm có đúng **235 tháng sóc** (*19 niên 7 nhuận*). Vì một năm có dư **1/4 ngày**, muốn chia hết vừa đúng 235 tháng vừa đúng phần tư ngày thì lấy **4 × 235 = 940** phần làm một ngày (*nhật pháp*).
+- Độ dài một năm mặt trời (*tuế thực*): **365 ngày + 235/940 ngày** = 343.335 phần.
+- Độ dài một tháng âm lịch (*sóc thực*): **29 ngày + 499/940 ngày** = 27.759 phần.
+- Chia năm thành 24 khí tiết, mỗi khí là **15 ngày 205 phần 62,5 giây** (lấy 1 phần chia 100 giây). Hai khí hợp thành 1 tiết khí dài **30 ngày 411 phần 25 giây**. So với 30 ngày tròn, phần dư **411 phần 25 giây** gọi là **khí doanh**; so với 30 ngày tròn, tháng sóc thiếu **441 phần** (tức 940 trừ 499) gọi là **sóc hư**.
+- Cộng hai khoản **khí doanh + sóc hư = 411,25 + 441 = 852 phần 25 giây** tạo thành **số nhuận một tháng**. Một năm 12 tháng tích được **10.227 phần**; tích đủ 19 năm được **194.313 phần**. Đem chia đúng cho 1 tháng sóc **27.759 phần** cho kết quả chính xác **7 tháng nhuận không dư** (*194.313 / 27.759 = 7*).
 
 Về quy tắc lập lịch tháng đủ và tháng thiếu, tác giả nêu ngưỡng phân định rạch ròi: nếu thời điểm sóc rơi vào **trước 440 phần** trong ngày thì ngày thứ 30 đã sang sóc mới nên tháng đó là **tháng thiếu (29 ngày)**; nếu rơi từ **441 phần trở về sau** thì sang ngày thứ 31 mới gặp sóc mới nên tháng đó là **tháng đủ (30 ngày)**. Trong 19 năm có đúng **228 trung khí**; tháng âm lịch nào không chứa trung khí chính là tháng nhuận.
 
@@ -43,10 +43,10 @@ Khi bàn về **28 tú** (*nhị thập bát tú*), Triệu Hữu Khâm giải t
 
 Bằng phép so sánh này, Triệu Hữu Khâm thống kê tiến trình đo **tuế sai** từ Hán đến Nguyên:
 
-* Thời Hán Vũ Đế lập lịch *Thái Sơ*, điểm Đông Chí nằm ở đầu chòm **Khiên Ngưu**. Đến thời Nguyên lập lịch **Thụ Thời** (Chí Nguyên năm 1281), điểm Đông Chí đã lùi về chòm **Cơ 9 độ 22 phân 18 giây**. So với thời Đế Nghiêu đã lệch chừng một hai mươi độ.
-* Đường Đô và Lạc Hạ Hoành mới phỏng đoán ước chừng **800 năm sai 1 độ**.
-* Ngu Hỷ đời Tấn tách rời *thiên chu* (365 độ 26 phân) với *tuế sách* (365 ngày 24 phân), mỗi năm lệch 2 phân nên định **50 năm sai 1 độ**.
-* Hà Thừa Thiên đời Tống thấy quá nhanh nên chỉnh thành **100 năm sai 1 độ**.
+- Thời Hán Vũ Đế lập lịch *Thái Sơ*, điểm Đông Chí nằm ở đầu chòm **Khiên Ngưu**. Đến thời Nguyên lập lịch **Thụ Thời** (Chí Nguyên năm 1281), điểm Đông Chí đã lùi về chòm **Cơ 9 độ 22 phân 18 giây**. So với thời Đế Nghiêu đã lệch chừng một hai mươi độ.
+- Đường Đô và Lạc Hạ Hoành mới phỏng đoán ước chừng **800 năm sai 1 độ**.
+- Ngu Hỷ đời Tấn tách rời *thiên chu* (365 độ 26 phân) với *tuế sách* (365 ngày 24 phân), mỗi năm lệch 2 phân nên định **50 năm sai 1 độ**.
+- Hà Thừa Thiên đời Tống thấy quá nhanh nên chỉnh thành **100 năm sai 1 độ**.
 
 Lời án Tứ Khố ghi nhận Triệu Hữu Khâm nắm được lịch sử tuế sai nhưng nhắc thêm ranh giới kỹ thuật quan trọng: *tuế sai* do hằng tinh dịch về phía Đông (hoặc điểm phân chí lùi về phía Tây) là một việc, còn *tuế thực tiêu trưởng* và sai biệt giữa *hằng khí* với *định khí* trong lịch *Thụ Thời* lại là một việc khác không nên gộp làm một.
 
@@ -84,8 +84,8 @@ Thiên *Mục luân phân thị* bàn về ảo giác thị giác của mắt ng
 
 Trong thiên *Cái thiên suy lý*, Triệu Hữu Khâm trình bày rõ hai mô hình vũ trụ lớn nhất thời cổ:
 
-* **Hỗn Thiên:** ví trời như vỏ trứng gà, đất như lòng đỏ nằm trọn bên trong; hai cực Bắc–Nam tựa trục cửa quay không rời chỗ cũ; mặt trời mọc khỏi mặt đất là sáng, lặn xuống dưới mặt đất là tối.
-* **Cái Thiên:** ví trời như chiếc lọng dù che phẳng, đỉnh lọng là cực Bắc, mép lọng là ngoài bốn biển; trời quay ngang không có Nam Cực và không có bầu trời dưới đất, mặt trời chẳng hề lặn mà chỉ đi xa tới mức mắt không nhìn thấy.
+- **Hỗn Thiên:** ví trời như vỏ trứng gà, đất như lòng đỏ nằm trọn bên trong; hai cực Bắc–Nam tựa trục cửa quay không rời chỗ cũ; mặt trời mọc khỏi mặt đất là sáng, lặn xuống dưới mặt đất là tối.
+- **Cái Thiên:** ví trời như chiếc lọng dù che phẳng, đỉnh lọng là cực Bắc, mép lọng là ngoài bốn biển; trời quay ngang không có Nam Cực và không có bầu trời dưới đất, mặt trời chẳng hề lặn mà chỉ đi xa tới mức mắt không nhìn thấy.
 
 Bằng lập luận hình học trực quan, Triệu Hữu Khâm bác bỏ cái lý vô lý (*suy lý*) của Cái Thiên. Nếu mặt trời luôn lơ lửng trên mặt phẳng mà không xuống dưới đất, nó phải luôn nhỏ dần như ngọn đèn kéo xa trên đường ngang trước khi mờ tắt, chứ không thể chìm khuất đột ngột nguyên kích thước đĩa tròn xuống đường chân trời, và cũng không thể giải thích sao các chòm sao quay ngang phía Nam luôn giữ đều khoảng cách.
 
@@ -103,13 +103,13 @@ Mở đầu *Tiểu khổng quang ảnh*, Triệu Hữu Khâm nêu một nghịc
 
 Không dừng ở suy đoán suông, Triệu Hữu Khâm thiết kế một **thí nghiệm quang học có kiểm chứng đối chứng đẳng cấp thế giới** dưới hai gian lầu:
 
-* Đào **hai hố tròn** giữa sàn, mỗi hố đường kính hơn **4 thước** (*4 xích*). Hố phải sâu **4 thước**; hố trái sâu **8 thước** nhưng đặt bên trong một bàn cao **4 thước** (ban đầu để hai nguồn sáng ngang độ sâu nhằm đối chứng công bằng).
-* Đóng hai tấm ván tròn đường kính **4 thước**, cắm dày đặc **hơn 1.000 ngọn nến** (*chúc thiên dư chi*) đặt vào hai hố để mô phỏng mặt trời, mặt trăng.
-* Đậy miệng hai hố trên sàn bằng hai tấm ván tròn đường kính **5 thước**, giữa tâm khoét **lỗ vuông** (cố ý làm vuông để chứng minh ảnh chiếu vẫn tròn!): lỗ trái rộng khoảng **1 tấc** (*thốn hứa*), lỗ phải rộng **1,5 tấc** (*thốn bán hứa*).
-* Quan sát lên trần ván tầng lầu thấy **hai ảnh tròn** gần bằng đường kính nhau, song ảnh của lỗ rộng (1,5 tấc) **đậm sáng** còn ảnh lỗ hẹp (1 tấc) **nhạt sáng**. Nguyên nhân là mỗi ngọn nến đều xuyên qua lỗ thành một ảnh vuông riêng; ánh thẳng phía rìa bị chắn, chỉ chùm tia chéo xuyên qua lỗ chồng xếp hơn 1.000 ảnh vuông xen kẽ nhau tạo thành một vòng tròn tổng hợp.
-* Kiểm chứng **nhật thực mô phỏng**: tắt đúng **500 ngọn nến phía Đông** ở hố phải, lập tức ảnh tròn trên trần **khuyết mất đúng một nửa phía Tây** (*đảo ảnh*).
-* Kiểm chứng **rời rạc ánh sáng**: tắt gần hết hố trái chỉ chừa **20–30 ngọn nến** thưa nhau thì hiện thành từng chấm vuông rời rạc không dính; chừa duy nhất **1 ngọn nến** thì chỉ còn **một ảnh vuông duy nhất** theo hình lỗ.
-* Kiểm chứng **khoảng cách ngoài lỗ và trong lỗ**: đưa tấm chắn hạ thấp xuống gần lỗ thì ảnh **thu hẹp và đậm hơn**; hạ bàn khỏi hố trái để nguồn nến tụt xuống đáy sâu **8 thước** (tăng khoảng cách nguồn tới lỗ) thì tia sáng bớt xiên nên ảnh **nhỏ hẹp lại và nhạt hơn** vì quang năng từ xa suy giảm.
+- Đào **hai hố tròn** giữa sàn, mỗi hố đường kính hơn **4 thước** (*4 xích*). Hố phải sâu **4 thước**; hố trái sâu **8 thước** nhưng đặt bên trong một bàn cao **4 thước** (ban đầu để hai nguồn sáng ngang độ sâu nhằm đối chứng công bằng).
+- Đóng hai tấm ván tròn đường kính **4 thước**, cắm dày đặc **hơn 1.000 ngọn nến** (*chúc thiên dư chi*) đặt vào hai hố để mô phỏng mặt trời, mặt trăng.
+- Đậy miệng hai hố trên sàn bằng hai tấm ván tròn đường kính **5 thước**, giữa tâm khoét **lỗ vuông** (cố ý làm vuông để chứng minh ảnh chiếu vẫn tròn!): lỗ trái rộng khoảng **1 tấc** (*thốn hứa*), lỗ phải rộng **1,5 tấc** (*thốn bán hứa*).
+- Quan sát lên trần ván tầng lầu thấy **hai ảnh tròn** gần bằng đường kính nhau, song ảnh của lỗ rộng (1,5 tấc) **đậm sáng** còn ảnh lỗ hẹp (1 tấc) **nhạt sáng**. Nguyên nhân là mỗi ngọn nến đều xuyên qua lỗ thành một ảnh vuông riêng; ánh thẳng phía rìa bị chắn, chỉ chùm tia chéo xuyên qua lỗ chồng xếp hơn 1.000 ảnh vuông xen kẽ nhau tạo thành một vòng tròn tổng hợp.
+- Kiểm chứng **nhật thực mô phỏng**: tắt đúng **500 ngọn nến phía Đông** ở hố phải, lập tức ảnh tròn trên trần **khuyết mất đúng một nửa phía Tây** (*đảo ảnh*).
+- Kiểm chứng **rời rạc ánh sáng**: tắt gần hết hố trái chỉ chừa **20–30 ngọn nến** thưa nhau thì hiện thành từng chấm vuông rời rạc không dính; chừa duy nhất **1 ngọn nến** thì chỉ còn **một ảnh vuông duy nhất** theo hình lỗ.
+- Kiểm chứng **khoảng cách ngoài lỗ và trong lỗ**: đưa tấm chắn hạ thấp xuống gần lỗ thì ảnh **thu hẹp và đậm hơn**; hạ bàn khỏi hố trái để nguồn nến tụt xuống đáy sâu **8 thước** (tăng khoảng cách nguồn tới lỗ) thì tia sáng bớt xiên nên ảnh **nhỏ hẹp lại và nhạt hơn** vì quang năng từ xa suy giảm.
 
 Ở thiên *Câu cổ trắc thiên*, Triệu Hữu Khâm giải thích phép đo **hai tiêu biểu** để tìm chiều cao và khoảng cách tòa tháp mà không cần tới chân tháp. Giả sử tháp cao **10 trượng** (*chưa biết*), đứng phía Đông dựng tiêu biểu trước cao **2 trượng** (tính từ tầm mắt người nằm đo), cách chân tháp **5 trượng**, mắt cách tiêu biểu trước **1 trượng 2 thước 5 tấc** (*tiền cảnh*). Dựng tiếp tiêu biểu sau cao **2 trượng** cách tiêu biểu trước **3 trượng** (*biểu gian*), mắt cách tiêu biểu sau **2 trượng** (*hậu cảnh*). Ta có hiệu bóng (*cảnh sai*) là **2 trượng trừ 1,25 trượng = 7 thước 5 tấc**. Cứ lùi tiêu biểu **1 trượng** thì bóng tăng **2 thước 5 tấc** (*0,75 / 3 = 0,25*). Muốn thu bóng trước về 0 phải dịch sang Tây 5 trượng (đúng tâm tháp!). Cộng lại: **đại câu** tới mắt sau là **5 + 3 + 2 = 10 trượng**; vì *tiểu câu* (2 trượng) bằng *tiểu cổ* (2 trượng) nên **đại cổ (chiều cao tháp) đúng bằng 10 trượng**. Tương tự dùng tiêu biểu trước: tỷ lệ *tiểu cổ / tiểu câu = 2 / 1,25 = 1,6*, nhân với *đại câu = 5 + 1,25 = 6,25 trượng* cũng ra đúng **10 trượng**!
 
@@ -123,19 +123,19 @@ Triệu Hữu Khâm đặt đường kính hình tròn (*đại huyền*) bằng
 
 Sau đó, ông định nghĩa chu trình lặp chuẩn gồm **6 phép toán** cho mỗi lần nhân đôi số cạnh (*từ n cạnh lên 2n cạnh*):
 
-* **Bước 1:** Lấy *tiểu huyền mịch* của bước trước làm *đại câu mịch* mới (*trường hợp lần đầu từ hình vuông 4 cạnh, đặt đại câu mịch là 500.000*).
-* **Bước 2:** Tính *đại cổ mịch = đại huyền mịch − đại câu mịch*, rồi khai căn ra *đại cổ* (tức cạnh tương ứng với đường kính).
-* **Bước 3:** Lấy *đại huyền* trừ *đại cổ* được *giáo* (tức *đệ k giáo*).
-* **Bước 4:** Chia đôi *giáo* được *tiểu câu* (chính là phần khoảng cách xa nhất giữa cạnh đa giác cũ và cung tròn, tức mũi tên cung *thỉ*!). Tự nhân *tiểu câu* được *tiểu câu mịch*.
-* **Bước 5:** Chia đôi hai lần (*lưỡng chiết*, tức chia 4) *đại câu mịch* được *tiểu cổ mịch*. Cộng *tiểu cổ mịch + tiểu câu mịch = tiểu huyền mịch*.
-* **Bước 6:** Khai căn *tiểu huyền mịch* được *tiểu huyền* — chính là độ dài **1 cạnh của đa giác mới có số cạnh gấp đôi**.
+- **Bước 1:** Lấy *tiểu huyền mịch* của bước trước làm *đại câu mịch* mới (*trường hợp lần đầu từ hình vuông 4 cạnh, đặt đại câu mịch là 500.000*).
+- **Bước 2:** Tính *đại cổ mịch = đại huyền mịch − đại câu mịch*, rồi khai căn ra *đại cổ* (tức cạnh tương ứng với đường kính).
+- **Bước 3:** Lấy *đại huyền* trừ *đại cổ* được *giáo* (tức *đệ k giáo*).
+- **Bước 4:** Chia đôi *giáo* được *tiểu câu* (chính là phần khoảng cách xa nhất giữa cạnh đa giác cũ và cung tròn, tức mũi tên cung *thỉ*!). Tự nhân *tiểu câu* được *tiểu câu mịch*.
+- **Bước 5:** Chia đôi hai lần (*lưỡng chiết*, tức chia 4) *đại câu mịch* được *tiểu cổ mịch*. Cộng *tiểu cổ mịch + tiểu câu mịch = tiểu huyền mịch*.
+- **Bước 6:** Khai căn *tiểu huyền mịch* được *tiểu huyền* — chính là độ dài **1 cạnh của đa giác mới có số cạnh gấp đôi**.
 
 Sách tính mẫu từng con số (trước khi phóng đại lên 1.000 tấc, tác giả thử với đường kính **10 tấc**): sau **lần 1** ra hình **8 cạnh** (*bát khúc*), mỗi cạnh khoảng **3,8268 tấc**, chu vi **30,61 tấc** (đối chiếu tính toán chính xác: 3,826834 × 8 = 30,61467 tấc). Sau **lần 2** ra hình **16 cạnh** (*thập lục khúc*), cạnh khoảng 1,95090 tấc, chu vi 31,21445 tấc. Cứ thế phóng lớn đường kính thành **1.000 tấc** và lặp liền **12 lần**:
 
-* Số cạnh đạt đúng **4 × 2 lũy thừa 12 = 16.384 cạnh** (*nhất vạn lục thiên tam bách bát thập tứ khúc*).
-* Chiều dài cạnh lần 12 là khoảng 0,191748 tấc, nhân **16.384** ra chu vi **3.141,5926 tấc có dư** (nguyên văn sách ghi *3.141 tấc 5 phân 9 ly 2 hào có dư*).
-* Hạ quy đổi xuống đơn vị đường kính 1 thước được **3 thước 1 tấc 4 phân 1 ly 5 hào 9 ty 2 hốt có dư**, tức **π xấp xỉ 3,141592**.
-* Nhân với **113**, kết quả xấp xỉ **354,9999, gần bằng 355 thước** (*dĩ nhất bách thập tam thừa chi, quả đắc tam bách ngũ thập ngũ xích*). Tác giả đúc kết đầy chất triết lý: *vuông là khởi đầu của số, tròn là cùng tận của số; tròn khởi từ vuông, vuông chung ở tròn*.
+- Số cạnh đạt đúng **4 × 2 lũy thừa 12 = 16.384 cạnh** (*nhất vạn lục thiên tam bách bát thập tứ khúc*).
+- Chiều dài cạnh lần 12 là khoảng 0,191748 tấc, nhân **16.384** ra chu vi **3.141,5926 tấc có dư** (nguyên văn sách ghi *3.141 tấc 5 phân 9 ly 2 hào có dư*).
+- Hạ quy đổi xuống đơn vị đường kính 1 thước được **3 thước 1 tấc 4 phân 1 ly 5 hào 9 ty 2 hốt có dư**, tức **π xấp xỉ 3,141592**.
+- Nhân với **113**, kết quả xấp xỉ **354,9999, gần bằng 355 thước** (*dĩ nhất bách thập tam thừa chi, quả đắc tam bách ngũ thập ngũ xích*). Tác giả đúc kết đầy chất triết lý: *vuông là khởi đầu của số, tròn là cùng tận của số; tròn khởi từ vuông, vuông chung ở tròn*.
 
 ---
 <!-- page 9 -->
@@ -164,11 +164,11 @@ Sách tính mẫu từng con số (trước khi phóng đại lên 1.000 tấc, 
 
 Toàn bộ cấu trúc **Cách Tượng Tân Thư** (bản Tứ Khố Toàn Thư, đối chiếu bản Vương Y với *Vĩnh Lạc Đại Điển*) được tổ chức thành **5 quyển** và **32 thiên** nối tiếp mạch lạc từ quan sát bầu trời xuống thực nghiệm quang học và giải tích hình học:
 
-* **Phần đầu sách:** *Tứ Khố Đề Yếu* (tháng 9 năm Càn Long thứ 46, 1781) do Kỷ Quân, Lục Tích Hùng, Tôn Sĩ Nghị khảo đính, giữ cân bằng giữa việc khen ngợi năng lực đo đạc của Triệu Hữu Khâm và lời án bác bỏ các luận điểm cũ theo thiên văn cận đại.
-* **Quyển 1 — Nền tảng thiên văn và phép định năm tháng (9 thiên):** *Thiên đạo tả huyền*, *Nhật chí chi cảnh*, *Tuế tự chung thủy*, *Nhuận định tứ thời*, *Thiên chu tuế chung*, *Lịch pháp cải cách*, *Tinh phân kỳ bố*, *Nhật đạo tuế sai*, *Hoàng đạo tổn ích*. Trọng tâm là hình học 2 cực, Nhật pháp 940 và lịch sử đo tuế sai.
-* **Quyển 2 — Hệ thống lịch pháp và phản biện số học vũ trụ (10 thiên):** *Tích niên nhật pháp*, *Nguyên hội vận thế*, *Khí sóc diệt một*, *Nhật nguyệt doanh súc*, *Nguyệt hữu cửu hành*, *Thời phân bách khắc*, *Trú dạ đoản trường*, *Khí tích hàn thử*, *Thiên địa chính trung*, *Địa vực viễn cận*. Trọng tâm là ủng hộ phép *tiệt nguyên* của lịch *Thụ Thời* (1281) và phản biện chu kỳ 129.600 năm của *Hoàng Cực Kinh Thế*.
-* **Quyển 3 — Ánh sáng, pha trăng và nhật nguyệt thực (4 thiên):** *Nguyệt thể bán minh*, *Nhật nguyệt bạc thực*, *Mục luân phân thị*, *Ngũ vĩ cự hợp*. Trọng tâm là mô hình cầu sơn đen chiếu sáng và phân biệt hai vòng Hoàng đạo.
-* **Quyển 4 — Vũ trụ quan và khí cụ trắc tinh (6 thiên):** *Cái thiên suy lý*, *Hỗn nghi chế độ*, *Kinh tinh định triền*, *Hoành độ khứ cực*, *Chiêm cảnh tri giao*, *Thiên viễn chuẩn tắc*. Trọng tâm là bác bỏ thuyết Cái Thiên và kỹ thuật đo tọa độ xích kinh bằng Hỗn Nghi.
-* **Quyển 5 — Thực nghiệm quang học và hình học giải tích (3 thiên):** *Tiểu khổng quang ảnh*, *Câu cổ trắc thiên*, *Càn tượng Chu Bễ*. Trọng tâm là thí nghiệm 2 hố nến mô phỏng buồng tối lỗ kim, phép đo câu cổ hai tiêu biểu 10 trượng và thuật cắt vòng 16.384 cạnh chứng minh mật suất 355/113.
+- **Phần đầu sách:** *Tứ Khố Đề Yếu* (tháng 9 năm Càn Long thứ 46, 1781) do Kỷ Quân, Lục Tích Hùng, Tôn Sĩ Nghị khảo đính, giữ cân bằng giữa việc khen ngợi năng lực đo đạc của Triệu Hữu Khâm và lời án bác bỏ các luận điểm cũ theo thiên văn cận đại.
+- **Quyển 1 — Nền tảng thiên văn và phép định năm tháng (9 thiên):** *Thiên đạo tả huyền*, *Nhật chí chi cảnh*, *Tuế tự chung thủy*, *Nhuận định tứ thời*, *Thiên chu tuế chung*, *Lịch pháp cải cách*, *Tinh phân kỳ bố*, *Nhật đạo tuế sai*, *Hoàng đạo tổn ích*. Trọng tâm là hình học 2 cực, Nhật pháp 940 và lịch sử đo tuế sai.
+- **Quyển 2 — Hệ thống lịch pháp và phản biện số học vũ trụ (10 thiên):** *Tích niên nhật pháp*, *Nguyên hội vận thế*, *Khí sóc diệt một*, *Nhật nguyệt doanh súc*, *Nguyệt hữu cửu hành*, *Thời phân bách khắc*, *Trú dạ đoản trường*, *Khí tích hàn thử*, *Thiên địa chính trung*, *Địa vực viễn cận*. Trọng tâm là ủng hộ phép *tiệt nguyên* của lịch *Thụ Thời* (1281) và phản biện chu kỳ 129.600 năm của *Hoàng Cực Kinh Thế*.
+- **Quyển 3 — Ánh sáng, pha trăng và nhật nguyệt thực (4 thiên):** *Nguyệt thể bán minh*, *Nhật nguyệt bạc thực*, *Mục luân phân thị*, *Ngũ vĩ cự hợp*. Trọng tâm là mô hình cầu sơn đen chiếu sáng và phân biệt hai vòng Hoàng đạo.
+- **Quyển 4 — Vũ trụ quan và khí cụ trắc tinh (6 thiên):** *Cái thiên suy lý*, *Hỗn nghi chế độ*, *Kinh tinh định triền*, *Hoành độ khứ cực*, *Chiêm cảnh tri giao*, *Thiên viễn chuẩn tắc*. Trọng tâm là bác bỏ thuyết Cái Thiên và kỹ thuật đo tọa độ xích kinh bằng Hỗn Nghi.
+- **Quyển 5 — Thực nghiệm quang học và hình học giải tích (3 thiên):** *Tiểu khổng quang ảnh*, *Câu cổ trắc thiên*, *Càn tượng Chu Bễ*. Trọng tâm là thí nghiệm 2 hố nến mô phỏng buồng tối lỗ kim, phép đo câu cổ hai tiêu biểu 10 trượng và thuật cắt vòng 16.384 cạnh chứng minh mật suất 355/113.
 
 Giá trị trường tồn của *Cách Tượng Tân Thư* không chỉ nằm ở những con số tuyệt đẹp mà ở **dũng khí khoa học**: dám nghi ngờ mốc tích niên cổ truyền, dám kiểm tra lại học thuyết của Thiệu Khang Tiết bằng thực trắc, dám tự tay đào hai hố dưới sàn lầu đốt hơn nghìn ngọn nến để chứng minh quy luật tạo ảnh qua lỗ vuông. Đọc cuốn sách này bên cạnh *Chu Bễ Toán Kinh*, *Cửu Chương Toán Thuật* và lịch *Thụ Thời*, người học Dịch – Số – Lịch thời hiện đại thấy rõ ranh giới lành mạnh giữa **số học tượng trưng** và **thực nghiệm thiên văn toán học**, giữ cho cả hai mảng học thuật đều trong sáng và đáng tin cậy.
