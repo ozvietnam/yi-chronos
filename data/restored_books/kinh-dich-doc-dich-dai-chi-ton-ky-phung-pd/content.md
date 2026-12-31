@@ -36,7 +36,7 @@ Thay vì liệt kê từng chữ nghĩa cổ hủ, quyển 1 biến mỗi quẻ 
 - **Càn & Khôn:** Khẳng định Càn làm gốc mọi quẻ và *Nguyên Hanh Lợi Trinh* làm gốc mọi lời Kinh; nối thẳng đức *kính* của Khôn (*Lục Nhị trực phương đại*) với câu nói của Mạnh Tử *hành ngô kính nhi dĩ* (làm trọn lòng kính mà thôi).
 - **Nhu & Tụng:** nhấn mạnh nguyên tắc **mưu thủy** (*làm việc tính từ gốc*) để ngọn kiện tụng không bao giờ có chỗ nảy sinh.
 - **Sư & Tỷ:** chỉ rõ hình tượng **một hào Dương làm chủ năm hào Âm**: ở dưới (Sư) là người tướng cầm quân dựa vào *dung dân súc chúng*; ở trên (Tỷ) là bậc quân vương xây dựng thể chế *kiến quốc thân hầu*.
-- **Tiểu Súc & Lý (kết nối với *Tổng luận* quyển thủ):** ngay từ phần *Tổng luận*, ông đã gọi thẳng *Tiểu Súc* là cảnh *bất hạnh của quân tử khi tạm bị tiểu nhân kìm giữ*, vì vậy càng phải nuôi giữ văn đức tự tại, vừa không đánh mất cốt cách độc hành vừa không chọc giận đám đông hung dữ; còn *Lý* vạch rõ nguyên nhân thiên hạ loạn là do công khanh sĩ thứ tranh nhau lao vào lợi lộc.
+- **Tiểu Súc & Lý** (*kết nối với Tổng luận quyển thủ*): ngay từ phần *Tổng luận*, ông đã gọi thẳng *Tiểu Súc* là cảnh *bất hạnh của quân tử khi tạm bị tiểu nhân kìm giữ*, vì vậy càng phải nuôi giữ văn đức tự tại, vừa không đánh mất cốt cách độc hành vừa không chọc giận đám đông hung dữ; còn *Lý* vạch rõ nguyên nhân thiên hạ loạn là do công khanh sĩ thứ tranh nhau lao vào lợi lộc.
 - **Thái, Bĩ, Phệ Hạp, Bí, Bác, Phục:** nối mạch nhân quả xã hội rất chặt chẽ — hễ lơ là lúc *Thái* thì trượt xuống *Bĩ*; hễ không *hậu hạ an trạch* thì gốc nước rụng từ dưới lên như *Bác*; hễ còn chút dương thiện nhỏ như *Phục* thì phải biết giữ gìn nuôi nấng.
 
 ---
