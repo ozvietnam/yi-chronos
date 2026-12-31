@@ -823,7 +823,11 @@ def sync_tu_vi_van_han(req: VanHanSyncRequest,
     try:
         out = vh.van_han_luan(person, req.tang, want_llm=req.want_llm, **kw)
     except (ValueError, KeyError) as e:
-        raise HTTPException(status.HTTP_400_BAD_REQUEST, str(e)[:120])
+        logger.warning("van_han_luan sync lỗi đầu vào (%s): %s", type(e).__name__, e)
+        raise HTTPException(
+            status.HTTP_400_BAD_REQUEST,
+            "Tham số xem vận hạn không hợp lệ, vui lòng kiểm tra lại thông tin.",
+        )
     return out
 
 

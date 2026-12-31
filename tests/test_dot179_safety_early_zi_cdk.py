@@ -17,6 +17,8 @@ def test_safety_forms_all_blocks_mixed_obfuscation() -> None:
         "tự sát",
         "t\u200bự_s*át",
         "t\u200bự*s_át",
+        "tự\u200bs*át",
+        "t_ự\u200bs*át",
         "tự_sát",
         "tự*sát",
         "t\u200bự sát",
@@ -47,14 +49,15 @@ def test_cast_chieu_dom_from_birth_forwards_early_zi() -> None:
         captured["early_zi"] = early_zi
         return _FakeLunar()
 
-    with patch("engine.yi_wiki.lich_conversion.solar_to_lunar", side_effect=_fake_solar_to_lunar):
-        res = fb.cast_chieu_dom_from_birth(
-            birth_datetime_local="1990-06-07 23:30",
-            gender="nam",
-            early_zi=False,
-        )
-    assert captured["early_zi"] is False
-    assert len(res["stars"]) == 19
+    for val in (False, True, None):
+        with patch("engine.yi_wiki.lich_conversion.solar_to_lunar", side_effect=_fake_solar_to_lunar):
+            res = fb.cast_chieu_dom_from_birth(
+                birth_datetime_local="1990-06-07 23:30",
+                gender="nam",
+                early_zi=val,
+            )
+        assert captured["early_zi"] is val
+        assert len(res["stars"]) == 19
 
 
 def test_chieu_dom_kinh_docstring_19_sao_clean() -> None:

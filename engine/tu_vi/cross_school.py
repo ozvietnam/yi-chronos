@@ -345,21 +345,30 @@ _ZW_RE = re.compile(r"[\u200b\u200c\u200d\u00ad]")
 
 
 def _safety_forms_all(chu: str) -> tuple[str, ...]:
-    """Các dạng chuẩn hóa chống lách kết hợp đồng thời ký tự ẩn (`ZW`/`SHY`) và dấu `_`/`*`."""
+    """Các dạng chuẩn hóa chống lách: quét trọn 8 tổ hợp gán `{ZW/SHY, *, _} -> {xóa, khoảng trắng}`."""
     raw = unicodedata.normalize("NFC", chu or "")
     de_zw = _ZW_RE.sub("", raw)
+    zw_space = _ZW_RE.sub(" ", raw)
     candidates = (
-        de_zw.replace("*", "").replace("_", ""),
-        re.sub(r"[\u200b\u200c\u200d\u00ad*_\s]+", " ", raw),
-        re.sub(r"[\s_]+", " ", de_zw.replace("*", "")),
-        re.sub(r"[\s*]+", " ", de_zw.replace("_", "")),
+        de_zw.replace("*", "").replace("_", ""),                              # (del, del, del)
+        re.sub(r"[\u200b\u200c\u200d\u00ad*_\s]+", " ", raw),                 # (sp,  sp,  sp)
+        re.sub(r"[\s_]+", " ", de_zw.replace("*", "")),                       # (del, del, sp)
+        re.sub(r"[\s*]+", " ", de_zw.replace("_", "")),                       # (del, sp,  del)
+        re.sub(r"\s+", " ", zw_space.replace("*", "").replace("_", "")),      # (sp,  del, del)
+        re.sub(r"[\s*_]+", " ", de_zw),                                       # (del, sp,  sp)
+        re.sub(r"[\s_]+", " ", zw_space.replace("*", "")),                    # (sp,  del, sp)
+        re.sub(r"[\s*]+", " ", zw_space.replace("_", "")),                    # (sp,  sp,  del)
     )
-    return tuple(_TU_TU_CON_NUOI_RE.sub(" ", c) for c in candidates)
+    cleaned = [_TU_TU_CON_NUOI_RE.sub(" ", c) for c in candidates]
+    return tuple(dict.fromkeys(cleaned))
 
 
 def _safety_forms(chu: str) -> tuple[str, str]:
-    forms = _safety_forms_all(chu)
-    return forms[0], forms[1]
+    raw = unicodedata.normalize("NFC", chu or "")
+    de_zw = _ZW_RE.sub("", raw)
+    joined = _TU_TU_CON_NUOI_RE.sub(" ", de_zw.replace("*", "").replace("_", ""))
+    spaced = _TU_TU_CON_NUOI_RE.sub(" ", re.sub(r"[\u200b\u200c\u200d\u00ad*_\s]+", " ", raw))
+    return joined, spaced
 
 
 def _norm_safety_text(chu: str) -> str:

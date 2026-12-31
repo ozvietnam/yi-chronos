@@ -416,7 +416,8 @@ def admin_create_promo(req: AdminPromoCreateRequest, request: Request) -> dict:
             max_total=req.max_total, expires_at=req.expires_at, note=req.note,
             created_by=actor["user_id"])
     except ValueError as e:
-        raise HTTPException(400, str(e))
+        logger.warning("admin_create_promo lỗi đầu vào: %s", e)
+        raise HTTPException(400, "Thông tin mã ưu đãi không hợp lệ, vui lòng kiểm tra lại.")
     _record_audit("admin_create_promo", actor_user_id=actor["user_id"], request=request,
                   details={"code": code["code"], "xu": code["xu"], "campaign": code["campaign"]})
     return {"status": "ok", "code": code}

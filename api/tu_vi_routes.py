@@ -674,8 +674,9 @@ def yi_tuvi_analyze(kind: str, req: _AnalyzeRequest, request: Request) -> dict:
             raise HTTPException(400, f"Unknown analysis kind: {kind}")
     except HTTPException:
         raise
-    except Exception as e:
-        return {"status": "error", "kind": kind, "message": str(e)}
+    except Exception:
+        logger.exception("yi_tuvi_analyze lỗi cho kind=%s", kind)
+        return {"status": "error", "kind": kind, "message": "Chưa phân tích được lúc này, vui lòng thử lại sau."}
 
 
 @router.get("/analyze/{person_key}/{kind}")

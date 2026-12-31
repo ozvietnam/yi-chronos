@@ -45,22 +45,50 @@ def _bucket_brightness(label: str) -> str:
 
 def audit_cau_sach() -> dict:
     # Lưu ý: hàm _trai_do_sang gốc kiểm `any(m in muc for m in ("miếu", "vượng", "đắc"))`
-    # nhưng với Toàn Thư cần tách "bất đắc" khỏi "đắc" để không đếm nhầm "bất đắc" là sáng.
-    diffs = 0
-    inversions: list[dict] = []
+    # trên các câu từ _tu_cung() → render_3_layer() (đa sách). Khi đối chiếu riêng với bảng
+    # Toàn Thư cần: (a) tách riêng 7 ô None trên hình vẽ thay vì gộp vào "bình/khác", và
+    # (b) dùng mvh.nhom_sang(..., "toan_thu") khi cần bản đủ 168 ô có bù `loi_quyen_2.bu`.
+    none_cells: list[dict] = []
+    diffs_161 = 0
+    inversions_161: list[dict] = []
+    diffs_168_bu = 0
+    inversions_168_bu: list[dict] = []
     substring_bug_note = 0
     for s in cs._CHINH_TINH_VN:
         for b in CHI:
             tb = (mvh.level_at(s, b) or "").lower()
-            tt = (mvh.muc_theo_sach(s, b, "toan_thu") or "").lower()
-            if "bất đắc" in tt:
-                substring_bug_note += 1
-            b_tb = _bucket_brightness(tb)
-            b_tt = _bucket_brightness(tt)
-            if b_tb != b_tt:
-                diffs += 1
-                if {b_tb, b_tt} == {"sang", "ham_hoac_bat_dac"}:
-                    inversions.append({"sao": s, "chi": b, "tan_bien": tb, "toan_thu": tt})
+            tt_raw = mvh.muc_theo_sach(s, b, "toan_thu")
+            tt_nhom = mvh.nhom_sang(s, b, "toan_thu")
+            tb_nhom = mvh.nhom_sang(s, b, "tan_bien")
+            if tt_raw is None:
+                none_cells.append({
+                    "sao": s,
+                    "chi": b,
+                    "tan_bien": tb,
+                    "toan_thu_hinh": None,
+                    "toan_thu_nhom_bu": tt_nhom,
+                })
+            else:
+                tt = tt_raw.lower()
+                if "bất đắc" in tt:
+                    substring_bug_note += 1
+                b_tb = _bucket_brightness(tb)
+                b_tt = _bucket_brightness(tt)
+                if b_tb != b_tt:
+                    diffs_161 += 1
+                    if {b_tb, b_tt} == {"sang", "ham_hoac_bat_dac"}:
+                        inversions_161.append({"sao": s, "chi": b, "tan_bien": tb, "toan_thu": tt})
+
+            if tb_nhom != tt_nhom:
+                diffs_168_bu += 1
+                if {tb_nhom, tt_nhom} == {"sang", "toi"}:
+                    inversions_168_bu.append({
+                        "sao": s,
+                        "chi": b,
+                        "tan_bien": tb,
+                        "toan_thu_hinh": tt_raw.lower() if tt_raw is not None else None,
+                        "toan_thu_nhom_bu": tt_nhom,
+                    })
 
     probes = {
         "plain_tu_sat": cs.co_nang("tự sát"),
@@ -74,11 +102,18 @@ def audit_cau_sach() -> dict:
         "co_dinh_keys": list(cs.CO_DINH.keys()),
         "bo_cuc_totals": {k: sum(n for lst in v.values() for _, n in lst) for k, v in cs.BO_CUC.items()},
         "brightness_cells_checked": 14 * 12,
-        "tan_bien_vs_toan_thu_bucket_diffs": diffs,
-        "tan_bien_vs_toan_thu_bucket_diff_pct": round(100.0 * diffs / 168, 4),
+        "toan_thu_none_cells_count": len(none_cells),
+        "toan_thu_none_cells": none_cells,
+        "comparable_cells_161": 168 - len(none_cells),
+        "tan_bien_vs_toan_thu_bucket_diffs_161": diffs_161,
+        "tan_bien_vs_toan_thu_bucket_diff_pct_161": round(100.0 * diffs_161 / (168 - len(none_cells)), 4),
+        "sang_vs_ham_or_bat_dac_inversions_161_count": len(inversions_161),
+        "sang_vs_ham_or_bat_dac_inversions_161": inversions_161,
+        "tan_bien_vs_toan_thu_nhom_diffs_168_bu": diffs_168_bu,
+        "tan_bien_vs_toan_thu_nhom_diff_pct_168_bu": round(100.0 * diffs_168_bu / 168, 4),
+        "sang_vs_toi_inversions_168_bu_count": len(inversions_168_bu),
+        "sang_vs_toi_inversions_168_bu": inversions_168_bu,
         "toan_thu_bat_dac_cells_count": substring_bug_note,
-        "sang_vs_ham_or_bat_dac_inversions_count": len(inversions),
-        "sang_vs_ham_or_bat_dac_inversions": inversions,
         "co_nang_probes": probes,
         "docstring_has_adr_token": bool(re.search(r"ADR-\d+", cs.__doc__ or "")),
     }
