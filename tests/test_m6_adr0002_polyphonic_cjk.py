@@ -304,6 +304,26 @@ def test_api_routes_m6_and_m7_preflight(tmp_path: Path, monkeypatch):
     assert r_guard.status_code == 200
     assert r_guard.json()["benh_nang_count"] == 103
 
+    import re as _re
+    import time as _time
+
+    from api.wiki_strata12 import _clean_public_overview_text
+
+    r_ov = client.get("/api/wiki-12-tang/overview")
+    assert r_ov.status_code == 200
+    for mono in r_ov.json().get("monographs", []):
+        sv = str(mono.get("summary_vi") or "")
+        assert "``" not in sv and "PUBLIC-DOMAIN" not in sv, (mono.get("slug"), sv)
+        assert not _re.search(r"(?<![.\d])\.\.(?![.\d])", sv), (mono.get("slug"), sv)
+
+    assert _clean_public_overview_text("Quy tắc (ADR-0002) mới (PR #12) .") == "Quy tắc mới."
+    assert _clean_public_overview_text("Thử. (Kế thừa nguyên văn abc).") == "Thử."
+    assert _clean_public_overview_text("Dải 1..8 và dấu...") == "Dải 1..8 và dấu..."
+    for _payload in (" " * 40000 + "(Kế thừa nguyên văn abc", "a" + " " * 40000 + "b", "(Kế thừa nguyên văn " * 10000):
+        _t0 = _time.perf_counter()
+        _clean_public_overview_text(_payload)
+        assert (_time.perf_counter() - _t0) < 0.1, f"ReDoS regression len={len(_payload)}"
+
     # Khách ẩn danh, user thường, hoặc lỗi xác thực đều fail-closed (0 passages / 0 tabular_verses).
     from unittest.mock import patch
 

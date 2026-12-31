@@ -77,9 +77,13 @@ const DOMAIN_LABEL = {
 
 const TIER_LABEL = {
   TIER_A: "Bằng chứng thực đo",
+  TIER_A_DERIVABLE: "Suy diễn toán học tất định",
   TIER_B: "Cổ thư đồng thuận",
+  TIER_B_MEASURED_CORPUS: "Đo kiểm trên kho cổ thư",
   TIER_C: "Quy ước truyền thống",
+  TIER_C_HERITAGE_CONSENSUS: "Đồng thuận cổ thư truyền thống",
   TIER_D: "Tham khảo gợi mở",
+  TIER_D_AXIOM_UNPROVEN: "Tiên đề học thuật chưa kiểm chứng",
 };
 
 const ziConvention = ref("auto");
@@ -230,7 +234,10 @@ function schoolAxis(id) {
 }
 
 function tierText(tier) {
-  return TIER_LABEL[tier] || tier || "";
+  if (!tier) return "";
+  if (TIER_LABEL[tier]) return TIER_LABEL[tier];
+  const prefix = String(tier).split("_").slice(0, 2).join("_");
+  return TIER_LABEL[prefix] || "";
 }
 
 function toggleCitations(domainId) {
@@ -734,7 +741,7 @@ onBeforeUnmount(() => {
                   <p v-if="c.statement_vi" class="ht-cite-vi">{{ cleanNote(c.statement_vi) }}</p>
                   <footer class="ht-cite-src">
                     <span>{{ schoolLabel(c.school) }}</span>
-                    <span v-if="c.epistemic_tier"> · {{ tierText(c.epistemic_tier) }}</span>
+                    <span v-if="tierText(c.epistemic_tier)"> · {{ tierText(c.epistemic_tier) }}</span>
                     <span v-if="c.is_reversed"> · góc đảo chiều</span>
                     <span v-if="c.cts_urn"> · {{ c.cts_urn }}</span>
                   </footer>

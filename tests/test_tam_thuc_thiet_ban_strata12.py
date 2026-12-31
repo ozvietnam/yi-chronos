@@ -72,6 +72,7 @@ def test_thai_at_360_cycle_va_nam_2026():
     assert y2026["cuc_72"] == 55
     assert y2026["thai_at"]["cung"] == 3
     assert "chỉ số đại số rút gọn" in y2026["toan_so"]["ghi_chu_phap"]
+    assert "Vô Thiên / Vô Địa / Vô Nhân" in y2026["toan_so"]["ghi_chu_phap"]
     assert y2026["source"]["license_spdx"] == "PUBLIC-DOMAIN"
     assert tinh_thai_at_nien_gia(1864)["cuc_72"] == 37
     assert tinh_thai_at_nien_gia(2044)["cuc_72"] == 1

@@ -43,7 +43,7 @@ const MOCK_REPORT = {
           card_id: "BT-01",
           school: "bat_tu",
           cts_urn: "urn:yi:bat-tu:01",
-          epistemic_tier: "TIER_B",
+          epistemic_tier: "TIER_B_MEASURED_CORPUS",
           statement_vi: "Giữ gốc vững trước khi phát.",
           is_reversed: false,
         },
@@ -185,6 +185,8 @@ it("dựng đủ 5 khối đúng schema v2.0.0: 3 trục SVG, 5 mặt, trích c�
   host.querySelector(".ht-cite-toggle").click();
   await flush();
   expect(host.textContent).toContain("Giữ gốc vững trước khi phát.");
+  expect(host.textContent).toContain("Đo kiểm trên kho cổ thư");
+  expect(host.textContent).not.toContain("TIER_B_MEASURED_CORPUS");
 
   host.querySelector(".ht-inline-jump").click();
   await flush();

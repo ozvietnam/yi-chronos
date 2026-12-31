@@ -146,7 +146,7 @@ def tinh_thai_at_nien_gia(year_ce: int) -> dict[str, Any]:
             "khach_loai": khach_loai,
             "dinh_toan": dinh_toan,
             "tuong_quan": "Chủ > Khách" if chu_toan > khach_toan else ("Khách > Chủ" if khach_toan > chu_toan else "Chủ = Khách (hòa)"),
-            "ghi_chu_phap": "chỉ số đại số rút gọn (chưa phải trọng số cổ điển 無天/無地/無人)",
+            "ghi_chu_phap": "chỉ số đại số rút gọn (chưa phải trọng số cổ điển Vô Thiên / Vô Địa / Vô Nhân — 無天/無地/無人)",
         },
         "source": THAI_AT_SOURCE,
     }
