@@ -1167,7 +1167,7 @@ def van_trong_van_with_family(payload: dict) -> dict[str, object]:
     birth_local = payload.get("birth_datetime_local")
     timezone = _normalize_timezone(payload.get("timezone"))
     if not birth_local:
-        return {"status": "error", "message": "birth_datetime_local required"}
+        raise HTTPException(status_code=422, detail="Thiếu ngày giờ sinh (birth_datetime_local).")
     span_days = _strict_int_in_range(payload.get("span_days"), 30, 1, 366, "span_days")
 
     start_dt = _parse_optional_start_dt(payload.get("start_date"), timezone)
@@ -1195,7 +1195,7 @@ def gps_day_with_family(payload: dict) -> dict[str, object]:
     target_date = payload.get("target_date")
     timezone = _normalize_timezone(payload.get("timezone"))
     if not birth_local or not target_date:
-        return {"status": "error", "message": "birth_datetime_local + target_date required"}
+        raise HTTPException(status_code=422, detail="Thiếu ngày giờ sinh (birth_datetime_local) hoặc ngày mục tiêu (target_date).")
     min_score = _strict_int_in_range(payload.get("min_score"), 55, 0, 100, "min_score")
     family = _parse_family_members(payload.get("members"))
     try:
@@ -1220,7 +1220,7 @@ def gps_pre_register_with_family(payload: dict, caller: dict = Depends(require_c
     target_date = payload.get("target_date")
     timezone = _normalize_timezone(payload.get("timezone"))
     if not birth_local or not target_date:
-        return {"status": "error", "message": "birth_datetime_local + target_date required"}
+        raise HTTPException(status_code=422, detail="Thiếu ngày giờ sinh (birth_datetime_local) hoặc ngày mục tiêu (target_date).")
     min_score = _strict_int_in_range(payload.get("min_score"), 70, 0, 100, "min_score")
     family = _parse_family_members(payload.get("members"))
     try:
@@ -1269,26 +1269,33 @@ def family_resonance(payload: dict) -> dict[str, object]:
         "wedding_timezone": "Asia/Ho_Chi_Minh" (optional)
       }
     """
-    raw_members = payload.get("members") or []
-    if not raw_members:
-        return {"status": "error", "message": "members must not be empty"}
-    members = [
-        FamilyMember(
-            role=m.get("role", "self"),
-            name=m.get("name", ""),
-            birth_year=int(m["birth_year"]),
-            birth_datetime_local=m.get("birth_datetime_local"),
-            timezone=m.get("timezone", "Asia/Ho_Chi_Minh"),
-        )
-        for m in raw_members
-    ]
+    raw_members = payload.get("members")
+    if not raw_members or not isinstance(raw_members, list):
+        raise HTTPException(status_code=422, detail="Danh sách thành viên gia đình không được để trống.")
+    members = _parse_family_members(raw_members)
     wedding_local = payload.get("wedding_datetime_local")
-    wedding_tz = payload.get("wedding_timezone", "Asia/Ho_Chi_Minh")
-    result = compute_family_resonance(
-        members,
-        wedding_datetime_local=wedding_local,
-        wedding_timezone=wedding_tz,
-    )
+    wedding_tz = _normalize_timezone(payload.get("wedding_timezone"))
+    try:
+        ZoneInfo(doi_gio.mui_hien_tai(wedding_tz))
+    except (ZoneInfoNotFoundError, KeyError, ValueError) as exc:
+        raise HTTPException(status_code=422, detail="Múi giờ cưới không hợp lệ.") from exc
+    if wedding_local is not None:
+        if not isinstance(wedding_local, str):
+            raise HTTPException(status_code=422, detail="wedding_datetime_local phải là chuỗi ngày giờ hợp lệ.")
+        wedding_local = wedding_local.strip() or None
+        if wedding_local:
+            try:
+                datetime.fromisoformat(wedding_local)
+            except ValueError as exc:
+                raise HTTPException(status_code=422, detail="Ngày giờ cưới không hợp lệ.") from exc
+    try:
+        result = compute_family_resonance(
+            members,
+            wedding_datetime_local=wedding_local,
+            wedding_timezone=wedding_tz,
+        )
+    except (TypeError, ValueError, KeyError, OverflowError, ZoneInfoNotFoundError) as exc:
+        raise HTTPException(status_code=422, detail="Thông tin thành viên hoặc ngày cưới không hợp lệ.") from exc
     return {"status": "ok", **result.to_dict()}
 
 
@@ -2166,7 +2173,29 @@ def bat_tu_compat_batch(request: CompatBatchRequest) -> dict[str, object]:
     from engine.algo_version import algo_version
     from engine.bat_tu.gieo_duyen import PARADIGM_GUARD, compat_batch
 
-    scores = compat_batch(request.anchor, request.candidates)
+    def _check_key(item: object, label: str) -> None:
+        if (
+            not isinstance(item, dict)
+            or not isinstance(item.get("year_branch"), str)
+            or not item["year_branch"].strip()
+            or not isinstance(item.get("nap_am_element"), str)
+            or not item["nap_am_element"].strip()
+        ):
+            raise HTTPException(
+                status_code=422,
+                detail=f"{label} thiếu khóa tương hợp hợp lệ (cần year_branch và nap_am_element).",
+            )
+
+    _check_key(request.anchor, "anchor")
+    for idx, cand in enumerate(request.candidates):
+        _check_key(cand, f"candidates[{idx}]")
+    try:
+        scores = compat_batch(request.anchor, request.candidates)
+    except (KeyError, TypeError, ValueError) as exc:
+        raise HTTPException(
+            status_code=422,
+            detail="Dữ liệu khóa tương hợp (anchor/candidates) không hợp lệ.",
+        ) from exc
     return {
         "algo_version": algo_version("couple_match"),
         "paradigm_guard": PARADIGM_GUARD,
@@ -2402,19 +2431,24 @@ class BatTuAIChatRequest(BaseModel):
     _norm_gender = field_validator("gender", mode="before")(normalize_gender_nfc)
 
 
-@app.post("/api/bat-tu/ai-chat")
+@app.post("/api/bat-tu/ai-chat", dependencies=[Depends(require_caller)])
 def bat_tu_ai_chat(request: BatTuAIChatRequest) -> dict[str, object]:
-    """AI Chat về lá số Bát Tự — Q&A với LLM, context = full luận giải.
+    """AI Chat về lá số Bát Tự — Q&A với mô hình ngôn ngữ (cần đăng nhập), context = full luận giải.
 
     Paradigm: LLM bị strict guard không được predict, chỉ đọc cấu hình khí.
     """
     from engine.bat_tu import cast_bat_tu, chat_about_chart, compose_luan_giai
 
-    state = cast_bat_tu(
-        birth_datetime_local=request.birth_datetime_local,
-        timezone=request.timezone,
-        gender=request.gender,
-    )
+    try:
+        state = cast_bat_tu(
+            birth_datetime_local=request.birth_datetime_local,
+            timezone=request.timezone,
+            gender=request.gender,
+        )
+    except (ValueError, KeyError, OverflowError, ZoneInfoNotFoundError) as exc:
+        if _is_gender_error(exc):
+            raise HTTPException(status_code=422, detail="Giới tính chỉ nhận 'nam' hoặc 'nữ'.") from exc
+        raise HTTPException(status_code=422, detail="Ngày giờ sinh hoặc múi giờ không hợp lệ.") from exc
     luan = compose_luan_giai(state)
     result = chat_about_chart(
         state,
