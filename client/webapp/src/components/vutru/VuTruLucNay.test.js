@@ -12,6 +12,8 @@ vi.mock("../../stores/userDataStore.js", () => ({
   get activePerson() {
     return nguoi;
   },
+  persons: ref([]),
+  updateMyPerson: vi.fn(),
 }));
 vi.mock("../../lib/api", () => ({ chupLuc: (...a) => chupLuc(...a) }));
 
