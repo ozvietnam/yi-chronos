@@ -61,6 +61,7 @@ data/
 !data/restored_books/nhan-tuong-wundt-1902-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-le-ky-dai-hoc-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-le-ky-khuc-le-pd/index_12_tang.json
+!data/restored_books/nhan-tuong-montaigne-1877-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-jastrow-1900-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-mengzi-duong-khi-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-hippocrates-1849-pd/index_12_tang.json
@@ -226,6 +227,7 @@ data/published/*
 !data/published/nhan-tuong-ma-y-thai-thanh-v1.0.pdf
 !data/published/nhan-tuong-manh-tu-ly-lau-thuong-v1.0.pdf
 !data/published/nhan-tuong-mantegazza-1890-v1.0.pdf
+!data/published/nhan-tuong-montaigne-1877-v1.0.pdf
 !data/published/nhan-tuong-mengzi-duong-khi-v1.0.pdf
 !data/published/nhan-tuong-mosso-1896-v1.0.pdf
 !data/published/nhan-tuong-ngoc-quan-chieu-than-cuc-v1.0.pdf
