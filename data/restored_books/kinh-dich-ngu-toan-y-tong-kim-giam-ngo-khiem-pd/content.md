@@ -1,11 +1,11 @@
 <!-- page 1 -->
 # Ngự Toản Y Tông Kim Giám — Ngạc Nhĩ Thái, Ngô Khiêm (90 Quyển, Tứ Khố)
 
-Ngự Toản Y Tông Kim Giám là **bộ đại điển y học quan phương toàn diện nhất lịch sử Đông Á**, do triều đình nhà Thanh sắc lệnh biên soạn dưới sự giám lý của **Hòa Thạc Hòa Thân Vương Hoằng Trú**, tổng quản **Ngạc Nhĩ Thái**, hai tổng tu **Ngô Khiêm** và **Lưu Dụ Đạc** cùng tập thể ngự y *Thái Y Viện* (*mở đầu công việc ngày 17 tháng 11 năm Càn Long thứ 4 — 1739, dâng biểu hoàn thành ngày 15 tháng 12 năm Càn Long thứ 7 — 1742*). Thu lục trong *Khâm Định Tứ Khố Toàn Thư*, Tử bộ 5, Y gia loại (*bản Văn Uyên Các*), gồm **97 tệp số hóa toàn bích** (*Đề yếu, 5 tệp Thủ quyển, Phàm lệ Quyển 1* và trọn **90 quyển chính văn**), đạt **855.309 chữ Hán thuộc dải chuẩn (kể cả chữ Hán mở rộng)** (**61.754 dòng** theo bộ lọc đồng nhất trên cả 97 tệp: bỏ ký tự khoảng trắng ẩn, dòng tiêu đề trang, mũi tên điều hướng, dòng số trang, thông báo bản quyền cuối trang và ký hiệu chỉnh sửa, giữ tiêu đề chạy Tứ Khố đầu/cuối mỗi quyển).
+Ngự Toản Y Tông Kim Giám là **bộ đại điển y học quan phương toàn diện nhất lịch sử Đông Á**, do triều đình nhà Thanh sắc lệnh biên soạn dưới sự giám lý của **Hòa Thạc Hòa Thân Vương Hoằng Trú**, tổng quản **Ngạc Nhĩ Thái**, hai tổng tu **Ngô Khiêm** và **Lưu Dụ Đạc** cùng tập thể ngự y *Thái Y Viện* (*mở đầu công việc ngày 17 tháng 11 năm Càn Long thứ 4 âm lịch — 1739, dâng biểu hoàn thành ngày 15 tháng 12 năm Càn Long thứ 7 âm lịch — 1742*). Thu lục trong *Khâm Định Tứ Khố Toàn Thư*, Tử bộ 5, Y gia loại (*bản Văn Uyên Các*), gồm **97 tệp số hóa toàn bích** (*Đề yếu, 5 tệp Thủ quyển, Phàm lệ Quyển 1* và trọn **90 quyển chính văn**), đạt **855.309 chữ Hán thuộc dải chuẩn (kể cả chữ Hán mở rộng)** (**61.754 dòng** theo bộ lọc đồng nhất trên cả 97 tệp: bỏ ký tự khoảng trắng ẩn, dòng tiêu đề trang, mũi tên điều hướng, dòng số trang, thông báo bản quyền cuối trang và ký hiệu chỉnh sửa, giữ tiêu đề chạy Tứ Khố đầu/cuối mỗi quyển).
 
 # Phát hiện hai sai lệch niên đại và số quyển ngay trong Đề yếu Tứ Khố
 
-- **Sai lệch 10 năm về lệnh sắc soạn (Đề yếu d.5 so với Thủ quyển Tấu sớ d.6):** *Đề yếu* (*tháng 5 năm Càn Long thứ 43 — 1778*) chép bộ sách **vâng lệnh soạn năm Càn Long thứ 14 (1749)**. Nhưng kiểm chứng trực tiếp **Tấu sớ** (*d.6*) ghi rõ **ngày 17 tháng 11 năm Càn Long thứ 4 (1739)** vua ban thượng dụ cho *Vương Bính* và *Ngô Khiêm*, và **Biểu tiến thư** (*d.58*) đề **ngày 15 tháng 12 năm Càn Long thứ 7 (1742)**! Chữ *tứ* (4) bị *Tứ Khố* chép thừa chữ *thập* thành *thập tứ* (14).
+- **Sai lệch 10 năm về lệnh sắc soạn (Đề yếu d.5 so với Thủ quyển Tấu sớ d.6):** *Đề yếu* (*tháng 5 năm Càn Long thứ 43 âm lịch — 1778*) chép bộ sách **vâng lệnh soạn năm Càn Long thứ 14 (1749)**. Nhưng kiểm chứng trực tiếp **Tấu sớ** (*d.6*) ghi rõ **ngày 17 tháng 11 năm Càn Long thứ 4 âm lịch (1739)** vua ban thượng dụ cho *Vương Bính* và *Ngô Khiêm*, và **Biểu tiến thư** (*d.58*) đề **ngày 15 tháng 12 năm Càn Long thứ 7 âm lịch (1742 — đầu năm 1743 dương lịch)**! Chữ *tứ* (4) bị *Tứ Khố* chép thừa chữ *thập* thành *thập tứ* (14).
 - **Chênh số quyển Chư khoa tâm pháp (Đề yếu d.27–28 so với Thủ quyển Tổng mục):** *Đề yếu* cộng tổng *17 + 8 + 8 + 1 + 1 + 54 + 5 = 94* (*vượt chính xác số 90 quyển!*), vì mục **Chư khoa tâm pháp yếu quyết** thực tế chạy từ **Quyển 36 đến Quyển 86** là đúng **51 quyển** (*17 + 8 + 8 + 1 + 1 + 51 + 4 = 90 quyển*; riêng *Chính cốt* ở *Q.87–90* là **4 quyển**, không phải 5!).
 - **Tôn chỉ vàng của y học cung đình (Đề yếu d.31–39):** Khác *Thánh Tế Tổng Lục* (quá rộng khó nắm) hay *Hòa Tễ Cục Phương* (lệch về thuốc nóng thơm, bị *Chu Đan Khê* phê phán), bộ *Kim Giám* **tôn trọng gốc cổ mà linh hoạt theo chứng, không thiên lệch hàn nhiệt hay công bổ**, lại kèm **hình vẽ, lời giải và ca quyết dễ thuộc**.
 
@@ -15,8 +15,8 @@ Ngự Toản Y Tông Kim Giám là **bộ đại điển y học quan phương t
 # Tuyên ngôn cải cách y giáo trong Tấu sớ, Biểu tiến thư và Phàm lệ
 
 - **Chẩn đoán căn bệnh sách y rối loạn (Thủ quyển Tấu sớ d.16–35):** Các quan *Tiền Đẩu Bảo, Trần Chỉ Kính, Ngô Khiêm, Lưu Dụ Đạc* viết thẳng rằng sau *Linh Khu, Tố Vấn, Nạn Kinh*, đến *Trương Trọng Cảnh* sách vở bắt đầu **sai thứ tự, truyền chép lỗi chữ**, lại thêm nhiều phái đời sau tự lập thuyết mâu thuẫn khiến người học hoang mang. Vua *Càn Long* ban lệnh chỉnh đốn từ gốc sách *Trương Trọng Cảnh* trước tiên.
-- **Triết lý phương là pháp cố định, pháp là phương linh hoạt (Thủ quyển Phàm lệ d.9–14):** Câu châm ngôn nổi tiếng nhất trong *Phàm lệ* nhấn mạnh rằng mỗi phương thuốc cổ đều gói ghém một *tinh ý lập pháp*; **chỉ bám chặt phương mà mờ tinh ý thì gọi là chấp phương mê pháp**.
-- **Chức trách rõ ràng trong Chư thần chức danh (1.038 chữ / 93 dòng):** Đứng đầu là *Hòa Thân Vương Hoằng Trú*, tổng quản đại học sĩ *Ngạc Nhĩ Thái*, *Đề điệu* có *Tiền Đẩu Bảo* và *Trần Chỉ Kính*, hai *Tổng tu* là **Ngô Khiêm** và **Lưu Dụ Đạc**, cùng hàng chục ngự y *Thái Y Viện*, bác sĩ *Khâm Thiên Giám* (*Lưu Dụ Tích*) và thợ vẽ hình.
+- **Triết lý phương là pháp cố định, pháp là phương linh hoạt (Thủ quyển Phàm lệ d.9–14):** Câu châm ngôn nổi tiếng nhất trong *Phàm lệ* nhấn mạnh rằng mỗi phương thuốc cổ đều gói ghém một *tinh ý lập pháp*; **chỉ bám chặt phương mà mờ tinh ý thì gọi là chấp phương muội pháp**.
+- **Chức trách rõ ràng trong Chư thần chức danh (1.038 chữ / 93 dòng):** Đứng đầu là *Hòa Thân Vương Hoằng Trú*, tổng quản đại học sĩ *Ngạc Nhĩ Thái*, *Đề điệu* có *Tiền Đẩu Bảo* và *Trần Chỉ Kính*, hai *Tổng tu* là **Ngô Khiêm** và **Lưu Dụ Đạc**, cùng hàng chục ngự y *Thái Y Viện*, bác sĩ *Khâm Thiên Giám* (*Lưu Dụ Tích*), *lại mục, y sĩ, sinh viên đằng lục và giám tạo Vũ Anh Điện*.
 
 ---
 
@@ -34,7 +34,7 @@ Ngự Toản Y Tông Kim Giám là **bộ đại điển y học quan phương t
 # Tứ Chẩn và Vận Khí yếu quyết: Trục nối Thiên Văn — Y Học (Q.34–35)
 
 - **Quyển 34 — Tứ chẩn yếu quyết (19.754 chữ / 1.151 dòng, 2,3%):** Lấy *Tứ ngôn mạch quyết* của đạo sĩ đời Tống **Thôi Gia Ngạn** (*hiệu Tử Hư*, tác phẩm từng được *Lý Thời Trân* đặt đầu *Tần Hồ mạch học*) phối hợp cùng pháp **vọng — văn — vấn — thiết** trong *Linh Khu, Tố Vấn*.
-- **Quyển 35 — Vận khí yếu quyết (15.026 chữ / 877 dòng, 1,8%):** **Mảnh ghép vàng cho kệ Đông Y & Vận Khí của kinhdich.online!** *Phàm lệ* (*d.15–19*) khẳng định thầy thuốc không rõ *ngũ vận lục khí* thì không hiểu cơ chế *cương hại thừa chế, dâm thắng uất phục*, chưa thể gọi là lương y. *Quyển 35* quy tụ thành hệ thống **hình vẽ cùng bài ca dễ nhớ**:
+- **Quyển 35 — Vận khí yếu quyết (15.026 chữ / 877 dòng, 1,8%):** **Mảnh ghép vàng cho kệ Đông Y & Vận Khí của kinhdich.online!** *Phàm lệ* (*d.15–19*) khẳng định thầy thuốc không rõ *ngũ vận lục khí* thì không hiểu cơ chế *kháng hại thừa chế, dâm thắng uất phục*, chưa thể gọi là lương y. *Quyển 35* quy tụ thành hệ thống **hình vẽ cùng bài ca dễ nhớ**:
 - **Sơ đồ vũ trụ và khí hóa:** *Thái hư đồ, Âm dương đồ, Ngũ hành sinh khắc chế hóa đồ*.
 - **Trục chủ — khách vận khí:** *Ngũ vận, Lục khí hợp tạng phủ kinh lạc*, *Chủ vận — Khách vận*, *Chủ khí — Khách khí tư thiên tại tuyền gián khí*.
 - **Chu kỳ 60 năm và năm loại năm đặc biệt:** *Lục thập niên vận khí thượng hạ tương lâm*, *Chỉ chưởng đồ*, **Thiên phù, Tuế hội, Thái ất thiên phù, Đồng thiên phù, Đồng tuế hội**.
@@ -48,8 +48,8 @@ Ngự Toản Y Tông Kim Giám là **bộ đại điển y học quan phương t
 - **Bao quát trọn chín đại chuyên khoa thực hành (48,8% toàn thư):** Mọi bài đều trình bày thành **đồ hình — bình chú — ca quyết vần điệu** giúp học trò dễ tụng, dễ nhớ, dễ đối chiếu lâm sàng.
 - **Thương hàn và Tạp bệnh (Q.36–43, 8 quyển):** *Thương hàn tâm pháp* (**Q.36–38**: 27.298 chữ) và *Tạp bệnh tâm pháp* (**Q.39–43**: 42.142 chữ).
 - **Phụ khoa và Ấu khoa (Q.44–55, 12 quyển):** *Phụ khoa* (**Q.44–49**: 39.188 chữ — *kinh, đái, băng, lậu, thai sản, trưng hà*) và *Ấu khoa* (**Q.50–55**: 49.759 chữ — *khí huyết non yếu, kinh phong, cam tích, thổ tả*).
-- **Ngoại khoa tâm pháp (Q.61–76, 16 quyển — 149.218 chữ / 11.759 dòng, 17,4%):** Chuyên khoa lớn nhất trong 9 nhánh tâm pháp! Phân tách tỷ mỉ hàng trăm chứng ung thư, sang dương, mụn nhọt theo hình thái, kinh lạc và điều trị trong – ngoài.
-- **Nhãn khoa và Thích cứu (Q.77–86, 10 quyển):** *Nhãn khoa* (**Q.77–78**: 20.164 chữ — tôn trọng thuyết *ngũ luân* từ *Linh Khu* nhưng **phản biện thuyết bát khuếch suy đoán** trong *Phàm lệ d.50–52*!) và *Thích cứu* (**Q.79–86**: 51.545 chữ — chuẩn hóa đường kinh lạc, huyệt *tỉnh, vinh, du, kinh, hợp, nguyên* và *thiên tinh kỳ huyệt*).
+- **Ngoại khoa tâm pháp (Q.61–76, 16 quyển — 149.218 chữ / 11.759 dòng, 17,4%):** Chuyên khoa lớn nhất trong 9 nhánh tâm pháp! Phân tách tỷ mỉ hàng trăm chứng *ung thư* (*ung nhọt và áp xe sâu, khác với khái niệm ung thư hiện đại*), sang dương, mụn nhọt theo hình thái, kinh lạc và điều trị trong – ngoài.
+- **Nhãn khoa và Thích cứu (Q.77–86, 10 quyển):** *Nhãn khoa* (**Q.77–78**: 20.164 chữ — tôn trọng thuyết *ngũ luân* từ *Linh Khu* nhưng **phản biện thuyết bát khuếch suy đoán** trong *Phàm lệ d.50–52*!) và *Thích cứu* (**Q.79–86**: 51.545 chữ — chuẩn hóa đường kinh lạc, huyệt *tỉnh, huỳnh, du, kinh, hợp, nguyên* và *thiên tinh kỳ huyệt*).
 
 ---
 
@@ -73,7 +73,7 @@ Ngự Toản Y Tông Kim Giám là **bộ đại điển y học quan phương t
 <!-- page 8 -->
 # Từ điển thuật ngữ Y học — Vận khí (Ngự Toản Y Tông Kim Giám)
 
-- **Chấp phương mê pháp:** Câu phê bình nổi tiếng trong *Phàm lệ* (*d.9–11*): chỉ giữ công thức thuốc mà không hiểu tinh ý lập pháp đằng sau phương thuốc cổ.
+- **Chấp phương muội pháp:** Câu phê bình nổi tiếng trong *Phàm lệ* (*d.9–11*): chỉ giữ công thức thuốc mà không hiểu tinh ý lập pháp đằng sau phương thuốc cổ.
 - **Vận khí yếu quyết:** Tên *Quyển 35* (*15.026 chữ*), đúc kết lý luận *ngũ vận lục khí* từ *Tố Vấn* thành đồ hình và bài ca lục thập hoa giáp.
 - **Thiên phù — Tuế hội — Thái ất thiên phù:** Ba nhóm năm giao hội đặc biệt giữa *khí trung vận* và *khí tư thiên / chi năm* (*Q.35 d.33–36*).
 - **Nam chính — Bắc chính mạch bất ứng:** Quy luật bắt mạch *thốn — quan — xích* biến đổi theo hai năm chính Nam (*Giáp, Kỷ*) hoặc chính Bắc (*Ất, Canh, Bính, Tân, Đinh, Nhâm, Mậu, Quý*) trong thuyết vận khí. (*Q.35 d.38–40*)
@@ -125,24 +125,25 @@ Ngự Toản Y Tông Kim Giám là **bộ đại điển y học quan phương t
 | Tệp nguồn | Chữ Hán | Dòng sạch | Nội dung chính |
 | --- | --- | --- | --- |
 | *Đề yếu* | 660 | 43 | *Tháng 5/1778, hai lỗi ghi năm và tổng quyển* |
-| *Thủ quyển Tấu sớ* | 2.199 | 145 | *Thượng dụ ngày 17/11/1739 (Càn Long thứ 4)* |
-| *Thủ quyển Biểu* | 692 | 58 | *Biểu tiến thư ngày 15/12/1742 (Càn Long thứ 7)* |
+| *Thủ quyển Tấu sớ* | 2.199 | 145 | *Thượng dụ ngày 17/11/1739 âm lịch (Càn Long thứ 4)* |
+| *Thủ quyển Biểu* | 692 | 58 | *Biểu tiến thư ngày 15/12/1742 âm lịch (Càn Long thứ 7)* |
 | *Chư thần chức danh* | 1.038 | 93 | *Hoằng Trú, Ngạc Nhĩ Thái, Ngô Khiêm, Lưu Dụ Đạc* |
 | *Thủ quyển Tổng mục* | 2.072 | 398 | *Danh mục đủ 90 quyển và 15 chuyên mục* |
-| *Thủ quyển Phàm lệ* | 1.363 | 81 | *Triết lý chấp phương mê pháp và tôn chỉ 9 khoa* |
+| *Thủ quyển Phàm lệ* | 1.363 | 81 | *Triết lý chấp phương muội pháp và tôn chỉ 9 khoa* |
 | *Phàm lệ Quyển 1* | 914 | 55 | *Quy ước hiệu đính riêng cho Thương Hàn luận* |
 
 
-# Chi tiết hai mốc tiến trình và ba bản tấu sớ khởi thảo (Thủ quyển Tấu sớ d.6–142)
+# Chi tiết tiến trình ba bản tấu sớ và một đạo thượng dụ (Thủ quyển Tấu sớ d.6–145)
 
-- **Tháng 11 năm Càn Long thứ 4 (1739) — Lệnh khởi thảo (d.6–53):** Ngày 17/11/1739, vua ban thượng dụ cho *Vương Bính* và *Ngô Khiêm* chỉnh đốn y thư; tới **ngày 02/12/1739**, viện sứ *Tiền Đẩu Bảo*, tả viện phán *Trần Chỉ Kính*, *Ngô Khiêm* và *Lưu Dụ Đạc* cùng dâng sớ cảm tạ và trình phương án hiệu đính từ sách *Trương Trọng Cảnh* trước tiên.
-- **Tháng 2 năm Càn Long thứ 5 (1740) — Mở rộng thu thập y thư (d.98–142):** Bản tấu thứ hai (*12/12/1739*) và thứ ba (*07/02/1740*) giải quyết việc huy động nguồn sách và nhân sự sao lục để không phải gửi công văn lấy sách tràn lan khắp các tỉnh.
-- **Tháng 12 năm Càn Long thứ 7 (1742) — Hoàn tất 90 quyển (Biểu d.58):** Trong vòng đúng **3 năm 1 tháng**, ban biên soạn hoàn thành trọn bộ 90 quyển chia 11 khoa lớn theo biểu tiến thư (*Tổng mục* tách rõ 15 đầu mục chi tiết), tạo nên kỳ tích biên tập y học nhanh và chuẩn xác bậc nhất thời phong kiến.
+- **Tháng 11 năm Càn Long thứ 4 âm lịch (1739) — Lệnh khởi thảo (d.6–53):** Ngày 17/11/1739 âm lịch, vua ban thượng dụ cho *Vương Bính* và *Ngô Khiêm* chỉnh đốn y thư; tới **ngày 02/12/1739 âm lịch**, viện sứ *Tiền Đẩu Bảo*, tả viện phán *Trần Chỉ Kính*, *Ngô Khiêm* và *Lưu Dụ Đạc* cùng dâng sớ cảm tạ và trình phương án hiệu đính từ sách *Trương Trọng Cảnh* trước tiên.
+- **Tháng 12 năm Càn Long thứ 4 âm lịch (1739) — Bản tấu thứ hai của Ngạc Nhĩ Thái (d.95–98):** Ngày **12/12/1739 âm lịch**, *Ngạc Nhĩ Thái* định biên chế, kinh phí và **tán thành gửi công văn các tỉnh thu thập y thư**.
+- **Tháng 2 năm Càn Long thứ 5 âm lịch (1740) — Thượng dụ và bản tấu thứ ba của Hoằng Trú (d.102–145):** Theo **thượng dụ ngày 07/02/1740 âm lịch** (*d.104*), *Hòa Thân Vương Hoằng Trú* kiểm tra tiến độ, thấy *Ngô Khiêm* đã tự biên chỉnh xong khoảng tám chín phần sách (*d.133*) nên ngày **16/02/1740 âm lịch** (*d.142–143*) dâng sớ kiến nghị **kết hợp sách Đại Nội với bản thảo Ngô Khiêm, không cần phát công văn lấy sách tràn lan khắp các tỉnh** (*vua chuẩn y tại d.145*).
+- **Tháng 12 năm Càn Long thứ 7 âm lịch (1742) — Hoàn tất 90 quyển (Biểu d.58):** Trong vòng đúng **3 năm 1 tháng âm lịch**, ban biên soạn hoàn thành trọn bộ 90 quyển chia 11 khoa lớn theo biểu tiến thư (*Tổng mục* tách rõ 15 đầu mục chi tiết), tạo nên kỳ tích biên tập y học nhanh và chuẩn xác bậc nhất thời phong kiến.
 
-# Hệ thống bài ca Vận Khí (Q.35 d.41–56) và Khí cụ Chính Cốt (Q.87 d.4–40)
+# Hệ thống bài ca Vận Khí (Q.35 d.6, d.41–56) và Khí cụ Chính Cốt (Q.87 d.4–40)
 
-- **Sức nén tri thức trong Quyển 35 — Vận khí yếu quyết (877 dòng):** Mở đầu bằng tuyên ngôn từ *Hoàng Đế Nội Kinh* (*d.61–64*: *không hiểu sự gia lâm của năm và thịnh suy hư thực của khí thì chưa thể làm thợ giỏi*), rồi hệ thống hóa liền mạch qua các bài ca then chốt: *Thái hư lý khí thiên địa âm dương ca*, *Ngũ vận khí lệnh vi thậm ca*, *Ngũ vận bình khí thái quá bất cập ca*, *Vận khí sở chí tiên hậu thời ca*, *Vận khí cương hại thừa chế ca*, *Lục khí thắng phục ca*, *Ngũ hành uất cực nãi phát ca*, *Ngũ tinh sở kiến thái quá bất cập ca*, *Ngũ vận khách vận thái quá vi bệnh ca*, *Lục khí khách khí chủ bệnh ca*, *Vận khí đương thẩm thường biến ca*, khép lại bằng đồ hình *Xung dương chư mạch huyệt đồ* (*d.56*).
-- **Tám khí cụ và bộ đồ giải phẫu xương khớp trong Quyển 87 — Chính cốt tâm pháp:** Phần *Ngoại trị pháp* mở màn bằng *Thủ pháp tổng luận* (*d.5–6*), *Khí cụ tổng luận* (*d.7*), rồi mô tả chi tiết từng dụng cụ cổ: **khăn quấn** (*quả liêm*, d.8), **chày nắn** (*chấn đĩnh*, d.9), **đai khoác vai** (*phi kiên*, d.11), **dây leo và gạch chồng** (*phan sách điệp chuyên*, d.13), **gỗ thông lưng** (*thông mộc*, d.15), **trụ eo** (*yêu trụ*, d.19), **rèm tre và vách gỗ sam** (*trúc liêm sam ly*, d.22), **vòng ôm gối** (*bão tất*, d.25) — kèm cả bộ **đồ hình toàn thân chính diện, mặt lưng và đo kích thước xương cốt** (*cốt độ*, d.33–40)!
+- **Sức nén tri thức trong Quyển 35 — Vận khí yếu quyết (877 dòng):** Mở đầu bằng tuyên ngôn từ *Hoàng Đế Nội Kinh* (*d.61–64*: *không hiểu sự gia lâm của năm và thịnh suy hư thực của khí thì chưa thể làm thợ giỏi*), rồi hệ thống hóa liền mạch qua các bài ca then chốt: *Thái hư lý khí thiên địa âm dương ca* (*d.6*), *Ngũ vận khí lệnh vi thậm ca*, *Ngũ vận bình khí thái quá bất cập ca*, *Vận khí sở chí tiên hậu thời ca*, *Vận khí kháng hại thừa chế ca*, *Lục khí thắng phục ca*, *Ngũ hành uất cực nãi phát ca*, *Ngũ tinh sở kiến thái quá bất cập ca*, *Ngũ vận khách vận thái quá vi bệnh ca*, *Lục khí khách khí chủ bệnh ca*, *Vận khí đương thẩm thường biến ca*, khép lại bằng đồ hình *Xung dương chư mạch huyệt đồ* (*d.56*).
+- **Tám khí cụ và bộ đồ giải phẫu xương khớp trong Quyển 87 — Chính cốt tâm pháp:** Phần *Ngoại trị pháp* mở màn bằng *Thủ pháp tổng luận* (*d.5–6*), *Khí cụ tổng luận* (*d.7*), rồi mô tả chi tiết từng dụng cụ cổ: **khăn quấn** (*khỏa liêm*, d.8), **chày nắn** (*chấn đĩnh*, d.9), **đai khoác vai** (*phi kiên*, d.11), **dây leo và gạch chồng** (*phan sách điệp chuyên*, d.13), **gỗ thông lưng** (*thông mộc*, d.15), **trụ eo** (*yêu trụ*, d.19), **rèm tre và vách gỗ sam** (*trúc liêm sam ly*, d.22), **vòng ôm gối** (*bão tất*, d.25) — kèm cả bộ **đồ hình toàn thân chính diện, mặt lưng và đo kích thước xương cốt** (*cốt độ*, d.33–40)!
 
 # Tám bộ cổ điển tạo thành Tứ Trụ trên kệ Đông Y & Vận Khí
 

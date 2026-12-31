@@ -203,7 +203,7 @@ def test_w101_domain_accuracy_and_scholarly_notes() -> None:
         "Vận khí yếu quyết",
         "Chủng đậu",
         "Chính cốt",
-        "chấp phương mê pháp",
+        "chấp phương muội pháp",
         "51 quyển",
     ):
         assert req in yz, f"Missing marker in Yizong Jinjian: {req}"
