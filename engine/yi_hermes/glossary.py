@@ -199,6 +199,50 @@ class GlossaryStore:
         return {r[0]: r[1] for r in rows}
 
 
+_PUBLIC_GLOSSARY_REPLACEMENTS: tuple[tuple[str, str], ...] = (
+    ("Pattern / khuôn cách của lá số", "Khuôn cách của lá số"),
+    ("Pattern lá số", "Khuôn cách lá số"),
+    (" (còn gọi Day Master)", ""),
+    ("Day Master ", "Nhật chủ "),
+    ("đỉnh phase / điểm uốn", "giai đoạn then chốt / điểm uốn"),
+    ("Một đơn vị phase trong chuỗi Liên Hoa", "Một đơn vị chặng thời gian trong chuỗi Liên Hoa"),
+    ("là 1 phase,", "là 1 chặng,"),
+    ("6 đơn quái tagged lục thân", "6 đơn quái gắn nhãn lục thân"),
+    ("framework Tượng-Số-Lý-Chiêm", "khung Tượng–Số–Lý–Chiêm"),
+    ("là layer 'bản chất tinh thần'", "là tầng 'bản chất tinh thần'"),
+    ("overlay lên natal chart", "chồng lên lá số gốc"),
+    ("vào natal chart", "vào lá số gốc"),
+    ("transit (real-time astronomy)", "hành tinh quá cảnh (thiên văn thời gian thực)"),
+    (
+        "Transit từ Saturn/Uranus/Neptune/Pluto là 'major life events'",
+        "Hành tinh quá cảnh từ Thổ/Thiên Vương/Hải Vương/Diêm Vương thường gắn với những bước ngoặt lớn",
+    ),
+    ("(real-time)", "(thời gian thực)"),
+    ("tạo aspect với vị trí natal", "tạo góc chiếu với vị trí gốc"),
+    ("tác động lên natal", "tác động lên lá số gốc"),
+    ("5 aspect chính:", "5 góc chiếu chính:"),
+    ("Aspects định tâm lý", "Các góc chiếu phác họa tâm lý"),
+)
+
+
+def _clean_public_glossary_text(text: str) -> str:
+    out = text
+    for old, new in _PUBLIC_GLOSSARY_REPLACEMENTS:
+        if old in out:
+            out = out.replace(old, new)
+    return out
+
+
+def clean_public_glossary_dict(entry: dict) -> dict:
+    """Làm sạch thuật ngữ tiếng Anh kỹ thuật ở bản đọc công khai (không sửa DB gốc)."""
+    cleaned = dict(entry)
+    for field in ("short_def", "long_def", "example"):
+        val = cleaned.get(field)
+        if isinstance(val, str):
+            cleaned[field] = _clean_public_glossary_text(val)
+    return cleaned
+
+
 _store: GlossaryStore | None = None
 
 
