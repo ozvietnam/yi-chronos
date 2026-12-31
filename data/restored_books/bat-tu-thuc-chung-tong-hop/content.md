@@ -1,6 +1,6 @@
-# Bát Tự Thực Chứng — Tổng Tập 12 Chuyên Khảo (v4.0)
+# Bát Tự Thực Chứng — Tổng Tập 13 Chuyên Khảo (v5.0)
 
-> **Viện Bát Tự Thực Chứng · YI-Chronos** · Ấn bản thực chứng tự chủ (phạm vi công cộng, YI-Chronos, 12/2026). Tổng hợp 12 chuyên khảo đo đạc không gian 518.400 bộ, khí hậu, độ mỏng manh Barnum, kiểm mù giờ sinh, Bát Tự Hà Lạc, giờ Dạ Tý, Kỳ Môn hai phái, Thần Số 1900–2050, Lập Xuân vs Tết, Bát Trạch và Phi Tinh Đinh Mùi 2027.
+> **Viện Bát Tự Thực Chứng · YI-Chronos** · Ấn bản thực chứng tự chủ (phạm vi công cộng, YI-Chronos, 12/2026). Tổng hợp 13 chuyên khảo đo đạc không gian 518.400 bộ, khí hậu, độ mỏng manh Barnum, kiểm mù giờ sinh, Bát Tự Hà Lạc, giờ Dạ Tý, Kỳ Môn hai phái, Thần Số 1900–2050, Bát Trạch, Phi Tinh và trọn năm âm lịch Đinh Mùi 2027 (354 ngày & 3.600 cặp xông đất).
 
 ## Tổng Quan Phương Pháp Luận
 
@@ -19,7 +19,7 @@
 
 ---
 
-### 2. Danh mục trọn bộ 12 Đợt (`TN1–TN31`, `48` tạo phẩm + mục lục này)
+### 2. Danh mục trọn bộ 13 Đợt (`TN1–TN33`, `52` tạo phẩm + mục lục này)
 
 | Đợt | Thí nghiệm | Báo cáo | Số liệu JSON | Kịch bản tái lập | Kiểm thử (`bộ kiểm thử`) |
 |:--- |:--- |:--- |:--- |:--- |:--- |
@@ -35,10 +35,11 @@
 | **Đợt 10** | `TN24–TN26`: Thần Số `2027` (`11/2`, `36.524` ngày), Lập Xuân vs Tết `2020–2030` & `10` Nhật Chủ × `30` ngày Giêng | 10-NAM-2027-THAN-SO-11-LAP-XUAN-VA-10-NHAT-CHU.md | bộ số liệu thực chứng | kịch bản đo thực chứng | bộ kiểm thử tự động |
 | **Đợt 11** | `TN27–TN29`: Bát Trạch Cung Phi (`1900–2050`), Phi Tinh `2027` (`Cửu Tử` nhập Trung Cung) & tỷ lệ nền `8` hướng chu kỳ `36` năm | 11-BAT-TRACH-PHI-TINH-2027-VA-TY-LE-NEN-8-HUONG.md | bộ số liệu thực chứng | kịch bản đo thực chứng | bộ kiểm thử tự động |
 | **Đợt 12** | `TN30–TN31`: Đối sánh `3` công thức Đường Đời (`mod 9` bất biến) & phân bố nền Thần Số `1900–2050` (`55.152` ngày) | 12-THAN-SO-3-CONG-THUC-VA-TY-LE-NEN-1900-2050.md | bộ số liệu thực chứng | kịch bản đo thực chứng | bộ kiểm thử tự động |
+| **Đợt 13** | `TN32–TN33`: Toàn cảnh `354` ngày năm âm lịch Đinh Mùi `2027` (`107` Hoàng Đạo sạch) & đối xứng `3.600` cặp xông đất | 13-TOAN-CANH-NAM-DINH-MUI-2027-354-NGAY-VA-3600-CAP-XONG-DAT.md | bộ số liệu thực chứng | kịch bản đo thực chứng | bộ kiểm thử tự động |
 
 ---
 
-### 3. Bảng tổng kết 3 cột toàn chuỗi `TN1–TN31` (chuẩn học thuật trích dẫn minh bạch)
+### 3. Bảng tổng kết 3 cột toàn chuỗi `TN1–TN33` (chuẩn học thuật trích dẫn minh bạch)
 
 | 🟢 1. Đã chứng minh chắc chắn | 🟡 2. Giả thuyết mở (cần mẫu lớn hơn) | 🔴 3. Bị bác bỏ / Lỗi mã / Ảo giác tỷ lệ nền (`Barnum`) |
 |:--- |:--- |:--- |
@@ -54,6 +55,7 @@
 | **Ma trận 2027 (Đợt 10):** `5/11` năm (`2020–2030`) Lập Xuân trước Tết (2027: `04/02 08:46` VN, sớm `+2` ngày); `30` ngày Giêng đối xứng `3` ngày/Thập Thần, độc lập với Hoàng Đạo (`χ² = 1,875`, `p = 0,7587`) | Chú thích Số Chủ `11/2`, `22/4`, `33/6` tùy chọn trên ô Năm Cá Nhân `2027` (`38/366 = 10,38%` bị ẩn về số đơn) | Tin rằng «sinh năm 2027 trước Mùng 1 Tết đều là Bính Ngọ trong Bát Tự» (sai ở `04–05/02/2027` sau `08:46` sáng VN) |
 | **Bát Trạch × Phi Tinh 2027 (Đợt 11):** `8` ma phương `3×3`, nhóm `Z₂³` (`0` lỗi / `64` cặp); quy ước Trung Cung `5` khóa cứng **`5/9 = 55,56%`** Tây Tứ (`1900–2050`: nam `55,63%`, nữ `56,29%`); năm `2027` (`Cửu Tử`) Đông Tứ còn `12/16` hướng *Cát* sạch vs Tây Tứ `4/16`, `3` lần *Nhị Ngũ giao gia* | Gắn tỷ lệ nền **`47,22%`** (`3–5/8` hướng luôn có cờ trong chu kỳ `36` năm) cạnh bảng Phi Tinh trên web | Tưởng rằng «Tây/Đông Tứ chia `50/50`» hoặc «có năm sạch cả `8/8` hướng» (chu kỳ `lcm(9,12)=36` năm luôn có `3–5/8` hướng gắn cờ, trung bình **`3,7778/8 = 47,22%`**) |
 | **Thần Số `1900–2050` (Đợt 12, `55.152` ngày):** `0/55.152` lệch số đơn `1..9` (`mod 9` bất biến); `20,90%` lệch ít nhất `1` cách tắt đều do Số Chủ `11/22/33`; `33` *Decoz A* chiếm `0,61%` (`339` ngày); `C3 = 1` tới `25,95%` vs `C3 = 8` chỉ `0,62%` | Hiển thị nền **`25,20%`** cạnh nhãn *Bài học kèm* (`13/14/16/19`) và nền `C3` trên báo cáo web | Tưởng «*Bài học kèm* là hiếm» (`25,20%` dân số!) hoặc «cộng ngang 8 chữ số cho đúng số `33`» (`1.708` vs `110` ngày, lệch `15,5×`) |
+| **Toàn cảnh Đinh Mùi `2027` (Đợt 13):** `354` ngày (`6` đủ / `6` thiếu, `0` nhuận, kết `29` Chạp `2028-01-25`), `107/354 = 30,23%` Hoàng Đạo sạch cờ (`7–11`/tháng); mọi `12/12` con giáp có điểm xông đất TB bằng nhau **`0,967`**, tuổi *Mùi* sạch xung `91,67%` | Bổ sung lịch `12` ngày sạch nổi bật theo tháng âm lịch `2027` lên trang Trạch Nhật | Nghĩ «khó chọn ngày lành» (`30,23%` Hoàng Đạo sạch!) hoặc «có tuổi ít khách xông đất hợp» (`10,33%–19,00%` *Ưu tiên cao* ở mọi chi) |
 
 ---
 
@@ -424,7 +426,7 @@ Hệ quả phương pháp luận: tuyệt đối cấm gán bừa `1` ngày Dư�
 ### Tóm tắt Điều hành (`≤ 30 giây`)
 
 - **Không gian & cấu trúc toán học thật:** Bát Tự chứa đúng `518.400` bộ 8 chữ (`18,9837` bit lý thuyết; `18,6912` bit thực tế trên `657.444` canh giờ `1900–2049`). **Nạp Âm 60 Hoa Giáp** khớp 100% (`60/60`, `0` lỗi) một công thức modulo đóng và **song ánh 1-1** với `Ngũ Hành Cục` của Tử Vi. `Thai Nguyên` và `Cung Mệnh` có đúng **`0,0` bit** thông tin mới (thuần hàm xác định từ 4 trụ).
-- **Nén thông tin & ảo giác cá nhân hóa:** Đi từ 4 trụ gốc (`18,6912` bit) xuống `Dụng thần` 5 hành (`2,3169` bit) làm **bốc hơi `87,604%` thông tin** (so mẫu `20.000` lá: `83,762%`). Trên cầu nối **Bát Tự Hà Lạc** (`1.500` lá), **`93,067%`** có ít nhất 1 trong 3 nhãn khen (`Hóa Công` / `Thiên Nguyên Khí` / `Địa Nguyên Khí`). Bộ ghép đôi bộ tính tương hợp (`10.000` cặp) chấm **`55,93%`** là `"rất thuận"` / `"thuận"` so với chỉ **`7,44%`** `"thử thách"`, và lệch giờ nam `+2` tiếng làm lật nhãn **`17,7%`** cặp đôi.
+- **Nén thông tin & ảo giác cá nhân hóa:** Đi từ 4 trụ gốc (`18,6912` bit) xuống `Dụng thần` 5 hành (`2,3169` bit) làm **bốc hơi `87,604%` thông tin** (so mẫu `20.000` lá: `83,762%`). Trên cầu nối **Bát Tự Hà Lạc** (`1.500` lá), **`93,067%`** có ít nhất 1 trong 3 nhãn khen (`Hóa Công` / `Thiên Nguyên Khí` / `Địa Nguyên Khí`). Bộ ghép đôi tương hợp (`10.000` cặp) chấm **`55,93%`** là `"rất thuận"` / `"thuận"` so với chỉ **`7,44%`** `"thử thách"`, và lệch giờ nam `+2` tiếng làm lật nhãn **`17,7%`** cặp đôi.
 - **Kẻ sống sót duy nhất của Đợt 2 đã bị giải phẫu:** `Nguyệt lệnh × Xung` từng sống sót ở nhóm đơn chi (`6/33 = 18,18%` tốt so với `128/250 = 51,2%`, `Fisher p = 0,000331`). Khi soi sang nhóm đa chi (`n = 70`), tỷ lệ đảo chiều hẳn sang **`12/15 = 80,0%`** tốt so với `40/55 = 72,73%` (`p = 0,743811`); khi gộp cả `353` dòng còn `18/48 = 37,5%` vs `168/305 = 55,08%` (`p = 0,029052`), trong khi tỷ lệ tốt tổng thể giữa đơn chi và đa chi chênh tới **`47,35%` vs `74,286%`** (`Fisher p = 0,000052`). Đây là **tạo tác phân đoạn câu chuyện** (tác giả kể từng vận khi gặp biến cố, gộp nhiều vận khi đời yên ổn), **không phải** quy luật nhân quả.
 - **Phán quyết kiểm mù đôi `100` danh nhân lịch sử (`TN11`, `50` văn nghệ / `50` quân chính-khoa học, mất `≤ 2014`):** **`0/6` phép thử vượt `Bonferroni` (`α = 0,001667`)** — toàn bộ **`BÁC BỎ`**. Kể cả `M3` (`Nguyệt lệnh × Xung` ngoài đời thật: `Δ_ĐạiVận = +0,005`, `Δ_LưuNiên = 0,0`, `p_Bonf_6 = 1,0`) và mô hình máy học **`M6 Ridge Hat Matrix LOOCV` 25 chiều** (`AUROC = 0,6212`, `p_raw = 0,022799`, `p_Bonf_6 = 0,136793`).
 - **Kết luận toàn sứ mệnh `TN1–TN11`:** Bát Tự là **một cấu trúc lịch pháp – khí hậu – văn học triết lý cổ đáng tôn trọng** (`0` bằng chứng dự báo tương lai hay phân biệt năng khiếu trên `100` cuộc đời thật đã khép lại).
@@ -508,7 +510,7 @@ Hệ quả phương pháp luận: tuyệt đối cấm gán bừa `1` ngày Dư�
 | 3 sắc thái (`khen/dan/ta`) — nguyên văn (`622` từ) | `40,161%` | **`70,683%`** | `0,69422` | `33,803%` | `0,0001` |
 | 3 sắc thái (`khen/dan/ta`) — che từ khóa (`597` từ) | `40,161%` | **`65,462%`** | `0,64355` | `33,741%` | `0,0001` |
 
-### 2.3 `TN9c` — Kiểm toán mô-đun ghép đôi bộ tính tương hợp (`10.000` cặp nam–nữ ngẫu nhiên, `1943–2025`)
+### 2.3 `TN9c` — Kiểm toán bộ ghép đôi tương hợp (`10.000` cặp nam–nữ ngẫu nhiên, `1943–2025`)
 - **Phân phối điểm:** trung bình **`+1,9385`**, độ lệch chuẩn `2,4512`, `min = -6`, `median = 2,0`, `max = 11` (sai số phân rã tuyến tính tối đa = **`0,0`**).
 - **Lệch ngọt (`Positivity Bias`):** `"rất thuận"` **`26,0%`** + `"thuận"` **`29,93%`** = **`55,93%`** cặp ngẫu nhiên được khen thuận, `"trung bình"` **`36,63%`**, và chỉ **`7,44%`** rơi vào `"thử thách"`.
 - **Phân rã phương sai chính xác (`exact_cov_share_pct`, tổng = `100%`):** `Cung Phối` (**`35,384%`**) · `Nạp Âm` (**`30,297%`**) · `Day Master` (**`19,884%`**) · `Spouse Check` (`7,977%`) · `Ngũ Hành Dynamics` (`6,457%`).
@@ -569,7 +571,7 @@ Mở rộng nguyên vẹn **`40` danh nhân Đợt 2** (giữ nguyên byte-for-b
 | **`TN2`:** `Tàng Can` khớp `12/12` Tam Mệnh; `Phù ức` vs `Điều hầu` chỉ đồng thuận `26,45%` (`κ=0,0805`). | **`TN10 H7` (`Sức Dụng thần`):** `r = +0,2552`, `p_raw = 0,00215`, `p_Bonf_5 = 0,010749` (sát ngưỡng `0,01`, mới trên 1 tác giả TTT — cần mẫu độc lập khác để kiểm chứng lại nếu muốn). | **`TN10 P1`:** Kẻ sống sót duy nhất Đợt 2 (`Nguyệt lệnh × Xung` đơn chi `18,18%`) **đảo chiều sang `80,0%` tốt** ở đa chi; gộp `353` dòng trượt `Bonferroni`; tỷ lệ tốt đơn chi `47,35%` vs đa chi `74,286%` (`p=0,000052`) ⇒ **tạo tác phân đoạn câu chuyện**. |
 | **`TN4` & `TN8c`:** Độ mong manh khổng lồ — lệch `+2h` lật `49,0%` Dụng thần và `17,7%` nhãn ghép đôi; lật 6 dị biệt sách làm đảo `18,99%` dấu Trường Sinh và `63,7%` hành sao chồng. | **`TN11 M6` (`Ridge 25D`):** `AUROC = 0,6212` (`p_raw = 0,0228`, `p_Bonf_6 = 0,1368`) — trượt `Bonferroni` nhưng đáng lưu ý kiểm soát **nhiễu thế kỷ sinh** nếu nghiên cứu lịch sử xã hội học sau này. | **`TN10 H5/H6`:** Cái đầu/Tiết cuốc (`p_Bonf_5 = 0,19574`) và Chữ bị chặn (`p_Bonf_5 = 0,464727`, ngược chiều) — **`BÁC BỎ`**. |
 | **`TN5`:** `SVD Rank-1` bảng Điều hầu đạt `70,56%` (trục nhiệt Thủy `-0,71 ↔ Hỏa +0,65`); *Đạo Tạng 1445* có `9/20` thuật ngữ Bát Tự (`36` lần). | **Dữ liệu giờ sinh chính xác ngoài đời:** Bộ `100` danh nhân dùng trung bình `12` canh giờ vì giờ sinh lịch sử hiếm ghi chính xác đến phút (làm giảm nhẹ lực thống kê trụ Giờ, nhưng **không** cứu được trụ Năm–Tháng–Ngày). | **`TN7` (`n=40`) & `TN11` (`n=100`):** **`0/6`** và **`0/6`** phép thử vượt `Bonferroni` trên đời thật (`M1–M6` đều `BÁC BỎ`, kể cả `M3 Nguyệt lệnh × Xung Δ_ĐV=+0,005, Δ_LN=0,0, p_Bonf_6=1,0`). |
-| **`TN8a/b`:** Nạp Âm `60/60` công thức đóng song ánh Cục Tử Vi; `Thai Nguyên`/`Cung Mệnh` = `0,0` bit mới; `40` lỗi in/sách lệch + `9` sao gỡ bỏ; `11` lỗi lá thật ở SVH & `8` lỗi ở TTT; `3/3` danh sĩ Hà Lạc khớp. | — | **Ảo giác `Barnum` & lệch ngọt:** `17/39` Thần sát `≥ 30%`, `93,067%` Hà Lạc có nhãn khen, `55,93%` cặp bộ tính tương hợp được khen thuận vs `7,44%` thử thách. |
+| **`TN8a/b`:** Nạp Âm `60/60` công thức đóng song ánh Cục Tử Vi; `Thai Nguyên`/`Cung Mệnh` = `0,0` bit mới; `40` lỗi in/sách lệch + `9` sao gỡ bỏ; `11` lỗi lá thật ở SVH & `8` lỗi ở TTT; `3/3` danh sĩ Hà Lạc khớp. | — | **Ảo giác `Barnum` & lệch ngọt:** `17/39` Thần sát `≥ 30%`, `93,067%` Hà Lạc có nhãn khen, `55,93%` cặp hàm tương hợp được khen thuận vs `7,44%` thử thách. |
 | **`TN9a/b`:** Thác `Shannon` mất **`87,604%`** bit từ `L0 → L4`; `39` Thần sát / `Sổ Đời Sống` tạo chữ ký gần duy nhất (`11,55` bit); `TF-IDF` phân biệt chủ đề `Sổ Đời Sống` rõ (`72,69%` raw / `59,04%` masked). | — | — |
 
 ### Khuyến nghị thực dụng cho `YI-Chronos` (`kinhdich.online`)
@@ -774,7 +776,7 @@ Kiểm định `Monte Carlo = 20_000` hoán vị, hiệu chỉnh **`Bonferroni M
 | `nguyen_hien_le` | `1984` | `Quán` | `4` | `Thái` | `2` | `khong_hop_cach` |
 | `to_hoai` | `2014` | `Đại Quá` | `6` | `Tiểu Súc` | `1` | `khong_hop_cach` |
 
-> **Tổng kết thực chứng:** Trong `N = 100` danh nhân thế giới & Việt Nam, có đúng **`70` người bị xếp `"khong_hop_cach"`**, `29` người `"trung_binh"`, chỉ `1` người `"phu_quy"` và `0` người `"khanh_tuong"`. Mô-đun bộ xét hợp cách Hà Lạc cần được sửa ngay `TC7`, `TC9`, `TC10`, `HAO_DANG_VI`, phủ seed `TC3` và gắn cảnh báo tỷ lệ nền trước khi bày điểm số ra trước người dùng!
+> **Tổng kết thực chứng:** Trong `N = 100` danh nhân thế giới & Việt Nam, có đúng **`70` người bị xếp `"khong_hop_cach"`**, `29` người `"trung_binh"`, chỉ `1` người `"phu_quy"` và `0` người `"khanh_tuong"`. Bộ xét hợp cách Hà Lạc cần được sửa ngay `TC7`, `TC9`, `TC10`, `HAO_DANG_VI`, phủ seed `TC3` và gắn cảnh báo tỷ lệ nền trước khi bày điểm số ra trước người dùng!
 
 ## Chuyên khảo 6 — Thống Kê N=300, Bệnh–Thuốc & 12 Mô-đun
 
@@ -1271,3 +1273,69 @@ Do `lcm(9, 12) = 36`, toàn bộ tổ hợp *(Niên tinh × Địa chi năm)* l�
 |:--- |:--- |:--- |
 | **`0/55.152`** ngày lệch số đơn `1..9` giữa 3 cách cộng Đường Đời (`mod 9` bất biến); toàn bộ **`20,90%`** khác biệt chỉ đến từ Số Chủ `11/22/33` | Có thể gắn dòng tỷ lệ nền ngắn cho nhãn *Bài học kèm* (`25,20%` dân số) và *Thách Thức Chính `C3 = 1`* (`25,95%`) ngay trên báo cáo web | Cho rằng «mang Bài học kèm `13/14/16/19` là nghiệp hiếm» (thực tế **`1/4`** dân số đều có) hoặc coi `Thách Thức 1` là dấu hiệu đặc biệt (`25,95%` gặp!) |
 | *Đường Đời `33`* thực sự hiếm (**`0,61%`**) theo chuẩn *Decoz A*; cách cộng ngang 8 chữ số thổi phồng mạnh `33` (lệch `1.708` vs `110` ngày) | Luôn ghi rõ **chuẩn Decoz A** cạnh mỗi báo cáo để người đọc tự đối chiếu khi thấy khác các công cụ cộng ngang | Hoảng hốt hoặc thấy «bài viết sai hết» khi hai trang cho khác nhau giữa `33` và `6`, hoặc `11` và `2` — đó là hệ quả quy ước cộng chứ không phải lỗi số học đơn |
+
+## Chuyên khảo 13 — Toàn Cảnh 354 Ngày Đinh Mùi 2027 & 3.600 Cặp Xông Đất
+
+> **Số liệu gốc:** bộ số liệu thực chứng (`8.502 B`, SHA-256 `a5be0a434da291c05366ecc98d32b811f4dd6f09909eb1481ce41fbb6846ac34`)
+> **Kỷ luật dữ liệu:** `100%` tất định từ lịch thiên văn chuẩn (múi giờ Việt Nam, UTC+7) và bảng cổ điển phạm vi công cộng. Không chứa dữ liệu cá nhân, không gọi mô hình ngôn ngữ trả phí.
+
+---
+
+### 1. Tóm tắt điều hành (3 phát hiện chính)
+
+1. **`TN32` — Cấu trúc trọn năm âm lịch Đinh Mùi `2027` (`2027-02-06` → `2028-01-25`):** Đúng **`354` ngày**, **`6` tháng đủ (`30` ngày)**, **`6` tháng thiếu (`29` ngày)** và **`0` tháng nhuận** (Tết Mậu Thân `2028` rơi vào **`2028-01-26`**; tháng Chạp `2027` cũng là tháng thiếu `29` ngày).
+2. **`TN32` — Tỷ lệ nền Hoàng Đạo và cờ kỵ cả năm:** Toàn năm có **`179/354` (`50,56%`)** ngày *Hoàng Đạo*, **`133/354` (`37,57%`)** ngày mang ít nhất `1` cờ kỵ dân gian (*Tam Nương* `72`, *Nguyệt Kỵ* `36`, *Nguyệt Phá* `29`, *Dương Công Kỵ Nhật* `13`), và **`107/354` (`30,23%`)** ngày **Hoàng Đạo sạch cờ** (cứ `~3,3` ngày lại có `1` ngày, trong đó `79` ngày có điểm tổng dương).
+3. **`TN33` — Đối xứng tuyệt đối `12` Địa chi gia chủ trên `60×60 = 3.600` cặp xông đất `2027`:** Điểm trung bình của **mọi `12/12` con giáp gia chủ đều bằng đúng `0,967`** (`min = max = 0,967`). Riêng tuổi **Mùi** (trùng địa chi năm `2027`) có **`275/300` (`91,67%`)** khách sạch xung (chỉ tránh `1` chi *Sửu*), trong khi `11` tuổi còn lại đều có đúng **`250/300` (`83,33%`)** — cộng tổng chính xác **`3.025/3.600` (`84,03%`)**.
+
+---
+
+### 2. Kết quả chi tiết `TN32` — Toàn bộ `12` tháng âm lịch năm Đinh Mùi `2027`
+
+| Tháng ÂL | Loại | Số ngày | Dương lịch | Hoàng Đạo | Có cờ kỵ | Hoàng Đạo sạch cờ | Ngày sạch nổi bật (điểm) |
+|:---: |:---: |:---: |:---: |:---: |:---: |:---: |:---: |
+| **`1`** | đủ | `30` | `2027-02-06` → `2027-03-07` | `16` | `11` | `11` | `2027-02-24` (`3`) |
+| **`2`** | đủ | `30` | `2027-03-08` → `2027-04-06` | `14` | `12` | `7` | `2027-03-17` (`3`) |
+| **`3`** | thiếu | `29` | `2027-04-07` → `2027-05-05` | `15` | `11` | `10` | `2027-04-08` (`3`) |
+| **`4`** | đủ | `30` | `2027-05-06` → `2027-06-04` | `15` | `10` | `8` | `2027-05-15` (`3`) |
+| **`5`** | thiếu | `29` | `2027-06-05` → `2027-07-03` | `13` | `10` | `7` | `2027-06-29` (`3`) |
+| **`6`** | thiếu | `29` | `2027-07-04` → `2027-08-01` | `15` | `10` | `11` | `2027-07-07` (`3`) |
+| **`7`** | đủ | `30` | `2027-08-02` → `2027-08-31` | `15` | `12` | `9` | `2027-08-11` (`3`) |
+| **`8`** | thiếu | `29` | `2027-09-01` → `2027-09-29` | `15` | `11` | `9` | `2027-09-04` (`3`) |
+| **`9`** | thiếu | `29` | `2027-09-30` → `2027-10-28` | `16` | `13` | `8` | `2027-10-07` (`3`) |
+| **`10`** | đủ | `30` | `2027-10-29` → `2027-11-27` | `14` | `10` | `9` | `2027-11-01` (`3`) |
+| **`11`** | đủ | `30` | `2027-11-28` → `2027-12-27` | `16` | `11` | `10` | `2027-12-06` (`3`) |
+| **`12`** | thiếu | `29` | `2027-12-28` → `2028-01-25` | `15` | `12` | `8` | `2028-01-05` (`3`) |
+| **Tổng** | `6` đủ / `6` thiếu | **`354`** | `2027-02-06` → `2028-01-25` | **`179` (`50,56%`)** | **`133` (`37,57%`)** | **`107` (`30,23%`)** | `79` ngày điểm dương |
+
+- **Phân rã lượt cờ kỵ (một ngày có thể trùng nhiều cờ):** *Tam Nương* **`72`** · *Nguyệt Kỵ* **`36`** · *Nguyệt Phá* **`29`** · *Dương Công Kỵ Nhật* **`13`**.
+- **Phân bố `12` Kiến Trừ:** đều từ `28` đến `31` ngày (*Chấp/Khai/Định*: `31`; *Bình/Thành*: `30`; *Bế/Mãn/Nguy/Phá/Trừ*: `29`; *Kiến/Thu*: `28`).
+
+---
+
+### 3. Kết quả chi tiết `TN33` — Đối xứng `3.600` cặp Hoa Giáp xông đất năm `2027`
+
+- **Phân tầng tổng thể (`3.600` cặp):** *Không xung* **`3.025` (`84,03%`)** · *Ưu tiên cao* (`>= 5` điểm, sạch xung) **`548` (`15,22%`)** · *Khá hòa* **`1.417` (`39,36%`)** · *Trung bình / lưu ý* **`1.060` (`29,44%`)** · *Nên tránh xung* **`575` (`15,97%`)**.
+
+| Chi gia chủ | Số cặp | Sạch xung / `300` | Tỷ lệ sạch xung | `Ưu tiên cao` (`>= 5` đ) | Điểm TB |
+|:---: |:---: |:---: |:---: |:---: |:---: |
+| **Tý** | `300` | `250` | `83,33%` | `31` (`10,33%`) | `0,967` |
+| **Sửu** | `300` | `250` | `83,33%` | `40` (`13,33%`) | `0,967` |
+| **Dần** | `300` | `250` | `83,33%` | `54` (`18,00%`) | `0,967` |
+| **Mão** | `300` | `250` | `83,33%` | `53` (`17,67%`) | `0,967` |
+| **Thìn** | `300` | `250` | `83,33%` | `40` (`13,33%`) | `0,967` |
+| **Tỵ** | `300` | `250` | `83,33%` | `36` (`12,00%`) | `0,967` |
+| **Ngọ** | `300` | `250` | `83,33%` | `50` (`16,67%`) | `0,967` |
+| **Mùi** | `300` | **`275`** | **`91,67%`** | `55` (`18,33%`) | `0,967` |
+| **Thân** | `300` | `250` | `83,33%` | `43` (`14,33%`) | `0,967` |
+| **Dậu** | `300` | `250` | `83,33%` | `42` (`14,00%`) | `0,967` |
+| **Tuất** | `300` | `250` | `83,33%` | `57` (`19,00%`) | `0,967` |
+| **Hợi** | `300` | `250` | `83,33%` | `47` (`15,67%`) | `0,967` |
+
+---
+
+### 4. Bảng phân loại 3 cột cho người đọc năm `2027`
+
+| 🟢 1. Đã chứng minh chắc chắn | 🟡 2. Gợi ý ứng dụng tiếp theo | 🔴 3. Ngộ nhận cần bỏ |
+|:--- |:--- |:--- |
+| Năm Đinh Mùi `2027` có **`354` ngày** (`6` đủ / `6` thiếu, `0` nhuận, kết thúc `29` Chạp ngày `2028-01-25`) và **`107` ngày Hoàng Đạo sạch cờ (`30,23%`)** | Có thể bổ sung lịch tóm tắt `12` ngày nổi bật nhất theo từng tháng âm lịch `2027` lên trang Trạch Nhật | Nghĩ rằng «cả năm khó tìm ngày lành» (thực tế mỗi tháng đều có **`7–11`** ngày Hoàng Đạo sạch cờ!) |
+| Mọi `12/12` con giáp gia chủ có **điểm xông đất trung bình bằng hệt nhau (`0,967`)**; tuổi *Mùi* có **`91,67%`** khách sạch xung nhờ trùng chi năm | Dùng bảng đối xứng khi tư vấn gia đình có nhiều thế hệ tránh hiểu nhầm có tuổi «khắc cả làng» | Tưởng rằng «năm `2027` chỉ một vài tuổi có khách xông đất đẹp» (tỷ lệ *Ưu tiên cao* đạt `10,33%–19,00%` ở mọi chi!) |

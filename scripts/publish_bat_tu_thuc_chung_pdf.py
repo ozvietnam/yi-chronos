@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Xuất bản Tổng Tập Nghiên Cứu Bát Tự Thực Chứng v4.0 -> PDF (WeasyPrint, A4 chuẩn rộng).
+"""Xuất bản Tổng Tập Nghiên Cứu Bát Tự Thực Chứng v5.0 -> PDF (WeasyPrint, A4 chuẩn rộng).
 
 Nguồn duy nhất: 100% nghiên cứu thực chứng tự chủ của YI-Chronos tại `docs/nghien-cuu-bat-tu/`
 (tuyệt đối không nhúng bản dịch tiếng Việt hiện đại có bản quyền).
@@ -21,7 +21,7 @@ if str(ROOT) not in sys.path:
 
 from scripts.build_pd_research_library_editions import _clean_md_for_reader  # noqa: E402
 SRC_DIR = ROOT / "docs/nghien-cuu-bat-tu"
-OUT_PDF = ROOT / "data/published/bat-tu-thuc-chung-tong-hop-v4.0.pdf"
+OUT_PDF = ROOT / "data/published/bat-tu-thuc-chung-tong-hop-v5.0.pdf"
 EDITION_DATE = "12/2026"
 
 CHAPTERS: tuple[tuple[str, str], ...] = (
@@ -38,6 +38,7 @@ CHAPTERS: tuple[tuple[str, str], ...] = (
     ("10-NAM-2027-THAN-SO-11-LAP-XUAN-VA-10-NHAT-CHU.md", "Chương 10 — Năm 2027: Thần Số 11/2, Lập Xuân vs Tết & 10 Nhật Chủ"),
     ("11-BAT-TRACH-PHI-TINH-2027-VA-TY-LE-NEN-8-HUONG.md", "Chương 11 — Bát Trạch Cung Phi, Phi Tinh 2027 & Tỷ Lệ Nền 8 Hướng"),
     ("12-THAN-SO-3-CONG-THUC-VA-TY-LE-NEN-1900-2050.md", "Chương 12 — Thần Số Học 1900–2050: 3 Công Thức & Phân Bố Nền"),
+    ("13-TOAN-CANH-NAM-DINH-MUI-2027-354-NGAY-VA-3600-CAP-XONG-DAT.md", "Chương 13 — Toàn Cảnh 354 Ngày Đinh Mùi 2027 & 3.600 Cặp Xông Đất"),
 )
 
 CSS = """
@@ -86,8 +87,8 @@ hr { border:none; border-top:1px solid #e0d4b8; margin:.9em 0; }
 """
 
 COVER = """---
-title: "BÁT TỰ THỰC CHỨNG — TỔNG TẬP NGHIÊN CỨU v4.0"
-subtitle: "12 Chuyên Khảo Đo Đạc Thiên Văn JPL DE440s, Bát Trạch, Phi Tinh, Thần Số 1900–2050 & Tết 2027"
+title: "BÁT TỰ THỰC CHỨNG — TỔNG TẬP NGHIÊN CỨU v5.0"
+subtitle: "13 Chuyên Khảo Đo Đạc JPL DE440s, Bát Trạch, Phi Tinh, Thần Số 1900–2050 & Trọn Năm Đinh Mùi 2027"
 author: "Viện Bát Tự Thực Chứng · YI-CHRONOS"
 date: "{date}"
 lang: vi
@@ -174,7 +175,7 @@ def _build_markdown() -> str:
     parts: list[str] = [COVER.format(date=EDITION_DATE)]
     parts.append(
         "> **Phạm vi bản quyền & phương pháp:** Toàn bộ nội dung trong ấn bản này là **báo cáo nghiên cứu "
-        "thực chứng tự chủ** của YI-Chronos (tái lập 100% từ mã nguồn kiểm chứng & dữ liệu `so-lieu-dot-*.json`, "
+        "thực chứng tự chủ** của YI-Chronos (tái lập 100% từ mã nguồn kiểm chứng và bộ số liệu thực chứng, "
         "dựa trên lịch thiên văn `JPL DE440s`/`sxtwl` và quy tắc cổ điển thuộc phạm vi công cộng; "
         "không trích dẫn hay phát hành lại bản dịch tiếng Việt hiện đại có bản quyền).\n"
     )

@@ -7293,7 +7293,7 @@ def yi_publishing_extracted_image(book_id: str, filename: str):
     if not info:
         return {"status": "error", "message": "Book not found"}
     img_path = _safe_child_path(info["ocr_dir"] / "images", filename)
-    if img_path is None or not img_path.is_file():
+    if img_path is None or _is_within(img_path, info["book_dir"]) is None or not img_path.is_file():
         return {"status": "error", "message": "Image not found"}
     return FileResponse(img_path, media_type="image/jpeg", headers={"X-Content-Type-Options": "nosniff"})
 
@@ -7773,8 +7773,8 @@ def yi_publishing_auto_translate_page(
         )
     except Exception as e:  # noqa: BLE001
         logger.exception("yi_publishing_auto_translate failed for book_id=%s page=%s", book_id, page_num)
-        err_text = str(e)
-        is_rate_limit = "429" in err_text or "rate" in err_text.lower()
+        err_low = str(e).lower()
+        is_rate_limit = any(k in err_low for k in ("429", "rate limit", "rate_limit", "too many requests"))
         return {
             "status": "error",
             "book_id": book_id,
@@ -7953,8 +7953,8 @@ def yi_publishing_auto_batch(book_id: str, req: AutoBatchRequest, request: Reque
                     continue
                 break
             except Exception as e:  # noqa: BLE001
-                err_text = str(e)
-                is_rate_limit = "429" in err_text or "rate" in err_text.lower()
+                err_low = str(e).lower()
+                is_rate_limit = any(k in err_low for k in ("429", "rate limit", "rate_limit", "too many requests"))
                 logger.exception("yi_publishing_auto_batch failed for book_id=%s page=%s", book_id, page_num)
                 last_err = "Translation rate limited (429)" if is_rate_limit else "Translation batch failed"
                 if attempt < req.retry_on_429 and is_rate_limit:
@@ -8434,9 +8434,9 @@ def yi_publishing_recompute_progress(book_id: str, request: Request) -> dict:
         raise HTTPException(status_code=404, detail=f"Book {book_id} not found")
     try:
         updated = store.recompute_progress(book_id)
-    except Exception:  # noqa: BLE001
-        logger.exception("yi_publishing_recompute_progress failed for book_id=%s", book_id)
-        raise HTTPException(status_code=500, detail="Recompute failed")
+    except Exception:
+        logger.exception("Lỗi tính lại tiến độ sách book_id=%s", book_id)
+        raise HTTPException(status_code=500, detail="Không thể cập nhật tiến độ sách lúc này.")
     return {"status": "ok", "book": updated}
 
 
@@ -8709,20 +8709,25 @@ def yi_user_publication_file(pub_id: int, fmt: str, request: Request):
     formats = pub.get("formats", {})
     if fmt not in formats:
         raise HTTPException(404, f"Format '{fmt}' not available. Available: {list(formats.keys())}")
-    file_path = PROJECT_ROOT / pub["file_dir"] / formats[fmt]
-    if not file_path.exists():
-        raise HTTPException(404, "File missing on disk")
     mime_map = {
         "pdf": "application/pdf",
         "docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
         "md": "text/markdown; charset=utf-8",
         "json": "application/json",
     }
+    if fmt not in mime_map:
+        raise HTTPException(400, f"Unsupported format: {fmt}")
+    root_resolved = PROJECT_ROOT.resolve()
+    file_path = (root_resolved / pub["file_dir"] / formats[fmt]).resolve()
+    if not file_path.is_relative_to(root_resolved):
+        raise HTTPException(403, "Invalid file path")
+    if not file_path.exists():
+        raise HTTPException(404, "File missing on disk")
     import re as _re
     safe_title = _re.sub(r"[^A-Za-z0-9._-]+", "_", (pub.get("title") or "publication").replace("—", "-")).strip("._-")[:64] or "publication"
     return FileResponse(
         str(file_path),
-        media_type=mime_map.get(fmt, "application/octet-stream"),
+        media_type=mime_map[fmt],
         filename=f"{safe_title}.{fmt}",
         headers={"X-Content-Type-Options": "nosniff"},
     )
@@ -8805,12 +8810,15 @@ def yi_share_resolve(token: str):
     fmt = "pdf" if "pdf" in formats else ("docx" if "docx" in formats else None)
     if not fmt:
         return JSONResponse({"status": "error", "message": "Publication không có file"}, status_code=404)
-    file_path = PROJECT_ROOT / info["file_dir"] / formats[fmt]
+    root_resolved = PROJECT_ROOT.resolve()
+    file_path = (root_resolved / info["file_dir"] / formats[fmt]).resolve()
+    if not file_path.is_relative_to(root_resolved):
+        return JSONResponse({"status": "error", "message": "Đường dẫn tệp không hợp lệ"}, status_code=403)
     if not file_path.exists():
         return JSONResponse({"status": "error", "message": "File không tồn tại"}, status_code=404)
     mime_map = {"pdf": "application/pdf", "docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"}
     import re as _re
-    safe_title = _re.sub(r"[^A-Za-z0-9._-]+", "_", (info["title"] or "shared").replace("—", "-")).strip("._-")[:64] or "shared"
+    safe_title = _re.sub(r"[^A-Za-z0-9._-]+", "_", (info.get("title") or "shared").replace("—", "-")).strip("._-")[:64] or "shared"
     return FileResponse(
         str(file_path),
         media_type=mime_map[fmt],

@@ -116,6 +116,11 @@ _INLINE_CLEAN_RULES: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"chuẩn\s+chuẩn học thuật trích dẫn minh bạch"), "chuẩn học thuật trích dẫn minh bạch"),
     (re.compile(r"Viện Bát Tự Thực Chứng\s*·\s*Viện Bát Tự Thực Chứng"), "Viện Bát Tự Thực Chứng"),
     (re.compile(r"(\*\*|\|\s*)bộ đối chiếu giờ sinh\b"), r"\1Bộ đối chiếu giờ sinh"),
+    (re.compile(r"Bộ ghép đôi bộ tính tương hợp"), "Bộ ghép đôi tương hợp"),
+    (re.compile(r"mô-đun ghép đôi bộ tính tương hợp"), "bộ ghép đôi tương hợp"),
+    (re.compile(r"cặp bộ tính tương hợp"), "cặp hàm tương hợp"),
+    (re.compile(r"Mô-đun bộ xét hợp cách Hà Lạc"), "Bộ xét hợp cách Hà Lạc"),
+    (re.compile(r"so-lieu-dot-\*\.json"), "bộ số liệu thực chứng"),
     (re.compile(r"hệ\s+mô-đun kiểm chứng Bát Tự"), "mô-đun kiểm chứng Bát Tự"),
     (re.compile(r"bộ dữ liệu kiểm chứng\s*(?:→|->)\s*bộ dữ liệu kiểm chứng"), "bộ số liệu thực chứng"),
     (re.compile(r"hệ hệ thống đối soát"), "bộ kiểm chứng"),
@@ -280,11 +285,11 @@ def main(*, only_book_ids: set[str] | None = None) -> int:
     if only_book_ids is None or "bat-tu-thuc-chung-tong-hop" in only_book_ids:
         _build_edition(
             book_id="bat-tu-thuc-chung-tong-hop",
-            title_vi="Bát Tự Thực Chứng — Tổng Tập 12 Chuyên Khảo (v4.0)",
+            title_vi="Bát Tự Thực Chứng — Tổng Tập 13 Chuyên Khảo (v5.0)",
             author="Viện Bát Tự Thực Chứng · YI-Chronos",
             school="bat_tu",
-            description="Tổng hợp 12 chuyên khảo đo đạc không gian 518.400 bộ, khí hậu, độ mỏng manh Barnum, kiểm mù giờ sinh, Bát Tự Hà Lạc, giờ Dạ Tý, Kỳ Môn hai phái, Thần Số 1900–2050, Lập Xuân vs Tết, Bát Trạch và Phi Tinh Đinh Mùi 2027.",
-            published_pdf="data/published/bat-tu-thuc-chung-tong-hop-v4.0.pdf",
+            description="Tổng hợp 13 chuyên khảo đo đạc không gian 518.400 bộ, khí hậu, độ mỏng manh Barnum, kiểm mù giờ sinh, Bát Tự Hà Lạc, giờ Dạ Tý, Kỳ Môn hai phái, Thần Số 1900–2050, Bát Trạch, Phi Tinh và trọn năm âm lịch Đinh Mùi 2027 (354 ngày & 3.600 cặp xông đất).",
+            published_pdf="data/published/bat-tu-thuc-chung-tong-hop-v5.0.pdf",
             sources=[
                 ("docs/nghien-cuu-bat-tu/README.md", "Tổng Quan Phương Pháp Luận"),
                 ("docs/nghien-cuu-bat-tu/01-GIAI-PHAU-TOAN-HOC-KHI-HAU-VA-3-PHEP-THU-BAC-BO.md", "Chuyên khảo 1 — Toán Học, Khí Hậu & 3 Phép Thử Bác Bỏ"),
@@ -299,6 +304,7 @@ def main(*, only_book_ids: set[str] | None = None) -> int:
                 ("docs/nghien-cuu-bat-tu/10-NAM-2027-THAN-SO-11-LAP-XUAN-VA-10-NHAT-CHU.md", "Chuyên khảo 10 — Năm 2027: Thần Số 11/2, Lập Xuân vs Tết & 10 Nhật Chủ"),
                 ("docs/nghien-cuu-bat-tu/11-BAT-TRACH-PHI-TINH-2027-VA-TY-LE-NEN-8-HUONG.md", "Chuyên khảo 11 — Bát Trạch Cung Phi, Phi Tinh 2027 & Tỷ Lệ Nền 8 Hướng"),
                 ("docs/nghien-cuu-bat-tu/12-THAN-SO-3-CONG-THUC-VA-TY-LE-NEN-1900-2050.md", "Chuyên khảo 12 — Thần Số Học 1900–2050: 3 Công Thức & Phân Bố Nền"),
+                ("docs/nghien-cuu-bat-tu/13-TOAN-CANH-NAM-DINH-MUI-2027-354-NGAY-VA-3600-CAP-XONG-DAT.md", "Chuyên khảo 13 — Toàn Cảnh 354 Ngày Đinh Mùi 2027 & 3.600 Cặp Xông Đất"),
             ],
         )
     if only_book_ids is None or "trach-nhat-xong-dat-tet-2027" in only_book_ids:

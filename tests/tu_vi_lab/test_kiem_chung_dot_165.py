@@ -26,24 +26,27 @@ def test_snapshot_khong_ro_duong_dan_hay_dau_vet_noi_bo() -> None:
 
 
 def test_do_nam_svg_nham_khoa_song_va_5_phai() -> None:
-    live = k165.audit_do_nam_svg()
     snap = _snap()["do_nam_svg"]
-    assert live == snap
+    # Ảnh chụp lịch sử Đợt 165 ghi nhận lỗi trước khi vá ở Đợt 169
+    assert snap["missing_from_cast_la_so"] == ["Tả Phụ"]
+    assert snap["affected_years_2020_2029"] == [2022]
+
+    # Sau Đợt 169 (đồng bộ từ an_sao.TU_HOA_TABLE): không còn rơi Khoa năm Nhâm
+    live = k165.audit_do_nam_svg()
     assert live["svg_unique_stars"] == 15
-    assert live["missing_from_cast_la_so"] == ["Tả Phụ"]
+    assert live["missing_from_cast_la_so"] == []
     assert live["has_ta_phu_sac_in_chart"] is True
-    assert live["has_ta_phu_nang_in_chart"] is False
-    assert live["affected_years_2020_2029"] == [2022]
-    assert live["ten_year_scan_2020_2029"]["2022"]["missing_grid_badges"] == ["Khoa"]
-    assert live["ten_year_scan_2020_2029"]["2022"]["has_center_question_mark"] is True
-    # Khác biệt theo 5 phái Tứ Hóa
+    assert live["affected_years_2020_2029"] == []
+    assert live["ten_year_scan_2020_2029"]["2022"]["missing_grid_badges"] == []
+    assert live["ten_year_scan_2020_2029"]["2022"]["has_center_question_mark"] is False
+    assert live["docstring_mentions_iron_rule"] is False
     diffs = {k: v["diff_stem_count"] for k, v in live["vs_tu_hoa_phai"].items()}
     assert diffs == {
-        "mac_dinh": 1,
+        "mac_dinh": 0,
         "toan_thu_gian_the": 2,
         "toan_thu_ban_dich": 1,
         "trung_chau": 3,
-        "thien_luong": 2,
+        "thien_luong": 1,
     }
 
 
