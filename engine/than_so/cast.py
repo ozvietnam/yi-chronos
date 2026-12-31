@@ -78,7 +78,6 @@ def cast_than_so(
         "method_id": METHOD_ID,
         "source_ref": SOURCE_REF,
         "schema_version": "v2",
-        "spec": "data/than_so/master/pythagorean_spec.json",
         "input": {
             "name_raw": name,
             "name_normalized": normalized,

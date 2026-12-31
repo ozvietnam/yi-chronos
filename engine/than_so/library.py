@@ -145,8 +145,6 @@ def balliett_provenance_note() -> dict:
         "name_vi": "Balliett — provenance Pythagoras hiện đại",
         "provenance": "balliett-philosophy-of-numbers",
         "deep_read_status": "B1+B2+B3",
-        "data_file": "balliett_tone_color.json",
-        "journal": "docs/design/than-so-balliett-tham-nhuan-vong-B1.md",
         "note": (
             "Bảng A=1…I=9, nguyên âm = linh hồn, master 11/22: gốc Balliett (~1908, PD). "
             "Tone/color + Life Song keynote + Spiritual Birthday days (B1–B3). "

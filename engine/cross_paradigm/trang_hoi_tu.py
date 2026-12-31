@@ -285,10 +285,12 @@ def _pull_citations(
     )
     out: list[dict[str, Any]] = []
     for c in ranked[:limit]:
+        raw_urn = c.get("cts_urn")
+        public_urn = None if (isinstance(raw_urn, str) and raw_urn.startswith("urn:yi:repo:")) else raw_urn
         out.append({
             "card_id": c.get("card_id"),
             "school": school,
-            "cts_urn": c.get("cts_urn"),
+            "cts_urn": public_urn,
             "epistemic_tier": c.get("epistemic_tier"),
             "statement_vi": c.get("active_statement_vi"),
             "is_reversed": bool(c.get("is_reversed")),
