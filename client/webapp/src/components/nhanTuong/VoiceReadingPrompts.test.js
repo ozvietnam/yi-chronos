@@ -63,6 +63,8 @@ describe("VoiceReadingPrompts", () => {
       resolve(__dirname, "VoiceReadingPrompts.vue"),
       "utf-8",
     );
+    expect(src).toContain("fill-opacity: 0.85");
+    expect(src).not.toContain("fill-opacity: 0.7");
     for (const bad of [
       "#6366f1",
       "#8b5cf6",
