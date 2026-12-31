@@ -262,6 +262,12 @@ describe("ClassicalMonographShelf — tra cứu chuyên khảo cổ tịch", () 
     expect(src).toMatch(/\.cm-chip\s*\{[^}]*min-height:\s*44px;/);
     expect(src).toMatch(/\.cm-search\s*\{[^}]*min-height:\s*44px;/);
 
+    const coreInput = host.querySelector("input.cm-search");
+    coreInput.value = "bang giam";
+    coreInput.dispatchEvent(new Event("input"));
+    await nextTick();
+    expect(host.textContent).toContain("Băng Giám");
+
     app.unmount();
     host.remove();
   });

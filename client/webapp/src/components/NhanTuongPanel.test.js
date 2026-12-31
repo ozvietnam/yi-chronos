@@ -543,6 +543,12 @@ describe("NhanTuongPanel", () => {
     searchInput.dispatchEvent(new Event("input"));
     await nextTick();
     expect(host.querySelectorAll(".nt-pdf-quicklinks a").length).toBe(1);
+    filterChips[0].click();
+    searchInput.value = "tuan tu";
+    searchInput.dispatchEvent(new Event("input"));
+    await nextTick();
+    expect(host.querySelectorAll(".nt-pdf-quicklinks a").length).toBeGreaterThanOrEqual(1);
+    expect(host.querySelector(".nt-pdf-quicklinks")?.textContent).toContain("Tuân Tử");
     searchInput.value = "khong-ton-tai-xyz";
     searchInput.dispatchEvent(new Event("input"));
     await nextTick();

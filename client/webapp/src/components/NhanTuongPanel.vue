@@ -32,6 +32,7 @@ import FingerRatioExplorer from "./nhanTuong/FingerRatioExplorer.vue";
 import WhorlOddsExplorer from "./nhanTuong/WhorlOddsExplorer.vue";
 import ThanhAmQuadrant from "./nhanTuong/ThanhAmQuadrant.vue";
 import { PDF_CATALOG } from "./nhanTuong/pdfCatalog.js";
+import { foldVi } from "./nhanTuong/foldVi.js";
 
 const props = defineProps({
   apiBase: { type: String, default: "/api/nhan-tuong" },
@@ -49,11 +50,11 @@ const pdfQuery = ref("");
 const pdfEastCount = computed(() => PDF_CATALOG.filter((b) => b.tradition === "dong").length);
 const pdfWestCount = computed(() => PDF_CATALOG.filter((b) => b.tradition === "tay").length);
 const filteredPdfCatalog = computed(() => {
-  const q = pdfQuery.value.trim().toLowerCase();
+  const q = foldVi(pdfQuery.value);
   return PDF_CATALOG.filter((b) => {
     if (pdfTradition.value !== "all" && b.tradition !== pdfTradition.value) return false;
     if (!q) return true;
-    return `${b.title} ${b.sub}`.toLowerCase().includes(q);
+    return foldVi(`${b.title} ${b.sub}`).includes(q);
   });
 });
 const copyStatus = ref("");

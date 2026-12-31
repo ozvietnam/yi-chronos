@@ -561,7 +561,7 @@ def test_render_monograph_pdf_disk_cache_hit_invalidation_security_va_eviction(
     # Khóa _PDF_TEMPLATE_VERSION phải nằm trong hash tên tệp cache
     with monkeypatch.context() as mp:
         key_v1 = R._pdf_cache_filename(slug, sig_v1)
-        mp.setattr(R, "_PDF_TEMPLATE_VERSION", "v2")
+        mp.setattr(R, "_PDF_TEMPLATE_VERSION", "v3")
         key_v2 = R._pdf_cache_filename(slug, sig_v1)
     assert key_v1 != key_v2
 

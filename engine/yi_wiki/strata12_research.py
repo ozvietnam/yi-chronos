@@ -40,7 +40,7 @@ MAX_LIMIT = 100
 MIN_LIMIT = 1
 MAX_DISK_CACHE_FILES = 200
 MAX_DISK_CACHE_BYTES = 160 * 1024 * 1024
-_PDF_TEMPLATE_VERSION = "v1"
+_PDF_TEMPLATE_VERSION = "v2"
 _SAFE_SLUG_RE = re.compile(r"^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$")
 _CJK_RE = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]")
 _CSS_URL_RE = re.compile(r"url\s*\(([^)]*)\)", re.IGNORECASE)
@@ -982,12 +982,34 @@ def _build_monograph_html(mono: Mapping[str, Any], debate: Mapping[str, Any]) ->
     summary_vi = _esc(mono.get("summary_vi"))
     school_label = _esc(mono.get("school_label_vi") or _school_label_vi(str(mono.get("school") or "")))
     school_label_css = _css_str(mono.get("school_label_vi") or _school_label_vi(str(mono.get("school") or "")))
-    epistemic_tier = _esc(mono.get("epistemic_tier"))
-    license_spdx = _esc(mono.get("source_license_spdx"))
-    cts_urn = _esc(mono.get("cts_urn"))
-    source_quote_zh = _esc(mono.get("source_quote_zh"))
+    _TIER_LABELS_VI = {
+        "TIER_A_DERIVABLE": "Suy diễn toán học kiểm chứng được",
+        "TIER_B_MEASURED_CORPUS": "Đối chiếu kho cổ thư",
+        "TIER_C_HERITAGE_CONSENSUS": "Đồng thuận truyền thừa cổ điển",
+        "TIER_C_HEURISTIC": "Kinh nghiệm truyền thừa",
+    }
+    _LICENSE_LABELS_VI = {
+        "PUBLIC-DOMAIN": "Tư liệu công cộng",
+    }
+    raw_tier = str(mono.get("epistemic_tier") or "")
+    raw_lic = str(mono.get("source_license_spdx") or "")
+    epistemic_tier = _esc(_TIER_LABELS_VI.get(raw_tier, raw_tier))
+    license_spdx = _esc(_LICENSE_LABELS_VI.get(raw_lic.upper(), raw_lic))
+    raw_urn = str(mono.get("cts_urn") or "")
+    cts_urn = "" if raw_urn.startswith("urn:yi:repo:") else _esc(raw_urn)
+    raw_quote = str(mono.get("source_quote_zh") or "")
+    if ".json" in raw_quote or ".py" in raw_quote or ".md" in raw_quote or "urn:yi:repo:" in raw_quote:
+        from api.wiki_strata12 import _clean_public_overview_text
+        raw_quote = _clean_public_overview_text(raw_quote)
+    source_quote_zh = _esc(raw_quote)
     source_note_vi = _esc(mono.get("source_note_vi"))
-    source_url = _esc(_safe_http_url_text(mono.get("primary_source_url")))
+    raw_source_url = _safe_http_url_text(mono.get("primary_source_url"))
+    if (
+        "github.com/ozvietnam/yi-chronos" in raw_source_url.lower()
+        or raw_source_url.lower().endswith((".py", ".md", ".json"))
+    ):
+        raw_source_url = ""
+    source_url = _esc(raw_source_url)
     stop_boundary = _esc(mono.get("epistemic_stop_boundary_vi"))
 
     author = debate.get("author_node") if isinstance(debate.get("author_node"), Mapping) else {}
@@ -1101,6 +1123,7 @@ def _build_monograph_html(mono: Mapping[str, Any], debate: Mapping[str, Any]) ->
             f"{edges_table}</section>"
         )
 
+    urn_line = f'<div><strong>CTS URN:</strong> {cts_urn}</div>' if cts_urn else ""
     url_line = f'<div><strong>Liên kết gốc:</strong> {source_url}</div>' if source_url else ""
     note_line = f'<div><strong>Ghi chú nguồn:</strong> {source_note_vi}</div>' if source_note_vi else ""
     stop_html = f'<p>{stop_boundary}</p>' if stop_boundary else ""
@@ -1129,7 +1152,7 @@ def _build_monograph_html(mono: Mapping[str, Any], debate: Mapping[str, Any]) ->
       color: #5C4A3D;
     }}
     @bottom-left {{
-      content: "PUBLIC-DOMAIN · Dữ liệu kinh nghiệm xác suất";
+      content: "Tư liệu công cộng · Dữ liệu kinh nghiệm xác suất";
       font-family: {_FONT_SANS_STACK};
       font-size: 7.5pt;
       color: #6B584A;
@@ -1317,7 +1340,7 @@ def _build_monograph_html(mono: Mapping[str, Any], debate: Mapping[str, Any]) ->
     <div class="quote-box">
       <div class="han-quote">{source_quote_zh}</div>
       <div class="meta-line">
-        <div><strong>CTS URN:</strong> {cts_urn}</div>
+        {urn_line}
         {url_line}
         {note_line}
       </div>
@@ -1621,6 +1644,49 @@ def _write_pdf_supports_font_config(write_pdf_fn: Any) -> bool:
     )
 
 
+def _sanitize_monograph_pair_for_pdf(
+    mono: Mapping[str, Any],
+    debate: Mapping[str, Any],
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Làm sạch `mono` và `debate` dùng chung cho xuất PDF và kiểm thử (tái dùng bộ lọc PR #1192)."""
+    from api.wiki_strata12 import _clean_public_obj, _clean_public_overview_text
+
+    mono_pub = _clean_public_obj(mono)
+    debate_pub = _clean_public_obj(debate)
+
+    def _clean_quote(rq: str) -> str:
+        out = rq
+        if ".json" in out or ".py" in out or ".md" in out or "urn:yi:repo:" in out:
+            out = _clean_public_overview_text(out)
+        if "hien=48, phuc_than=12, missing=0" in out:
+            out = out.replace("hien=48, phuc_than=12, missing=0", "48 hiện, 12 phục thần, 0 thiếu")
+        return out
+
+    for container in (mono_pub, debate_pub):
+        if not isinstance(container, dict):
+            continue
+        if isinstance(container.get("source_quote_zh"), str):
+            container["source_quote_zh"] = _clean_quote(container["source_quote_zh"])
+        if isinstance(container.get("source_note_vi"), str):
+            sn = _clean_quote(container["source_note_vi"])
+            sn = sn.replace("Số liệu tái lập từ (`48 hiện, 12 phục thần, 0 thiếu`)", "Số liệu tái lập (48 hiện, 12 phục thần, 0 thiếu)")
+            container["source_note_vi"] = sn
+        for key in ("discourse_claims", "claims", "citations"):
+            items = container.get(key)
+            if not isinstance(items, list):
+                continue
+            for row in items:
+                if not isinstance(row, dict):
+                    continue
+                if isinstance(row.get("source_quote_zh"), str):
+                    row["source_quote_zh"] = _clean_quote(row["source_quote_zh"])
+                if isinstance(row.get("source_note_vi"), str):
+                    sn = _clean_quote(row["source_note_vi"])
+                    sn = sn.replace("Số liệu tái lập từ (`48 hiện, 12 phục thần, 0 thiếu`)", "Số liệu tái lập (48 hiện, 12 phục thần, 0 thiếu)")
+                    row["source_note_vi"] = sn
+    return mono_pub, debate_pub
+
+
 @lru_cache(maxsize=160)
 def _cached_render_pdf(
     slug: str,
@@ -1640,7 +1706,8 @@ def _cached_render_pdf(
         return cached_pdf, f"yi-chronos-{slug}.pdf"
 
     debate = _build_debate_graph_from_mono(mono)
-    html_doc = _build_monograph_html(mono, debate)
+    mono_pub, debate_pub = _sanitize_monograph_pair_for_pdf(mono, debate)
+    html_doc = _build_monograph_html(mono_pub, debate_pub)
 
     try:
         import weasyprint  # import lười: không chặn khởi động API khi thiếu Pango/Cairo
