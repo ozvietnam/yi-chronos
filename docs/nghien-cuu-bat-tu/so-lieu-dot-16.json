@@ -1,0 +1,154 @@
+{
+  "dot": 16,
+  "scope": "Tỷ lệ nền Trạch Nhật Hiệp Kỷ trên 151 năm (1900–2050, 55.152 ngày) & kiểm định độc lập",
+  "zero_pii": true,
+  "zero_llm": true,
+  "tn38_base_rates_151y": {
+    "range": "1900-01-01..2050-12-31",
+    "n_days": 55152,
+    "hoang_dao_total": 27579,
+    "hoang_dao_pct": 50.01,
+    "flagged_any_total": 20993,
+    "flagged_any_pct": 38.06,
+    "clean_hoang_dao_total": 17085,
+    "clean_hoang_dao_pct": 30.98,
+    "clean_hoang_dao_score_pos": 13296,
+    "clean_hoang_dao_score_pos_pct": 24.11,
+    "flag_counts": {
+      "Dương Công Kỵ Nhật": 2024,
+      "Nguyệt Kỵ": 5603,
+      "Nguyệt Phá": 4589,
+      "Tam Nương": 11206
+    },
+    "truc_counts": {
+      "Bình": 4591,
+      "Bế": 4596,
+      "Chấp": 4599,
+      "Khai": 4601,
+      "Kiến": 4595,
+      "Mãn": 4597,
+      "Nguy": 4599,
+      "Phá": 4589,
+      "Thu": 4591,
+      "Thành": 4598,
+      "Trừ": 4595,
+      "Định": 4601
+    },
+    "tu_loai_counts": {
+      "cat": 27576,
+      "luu_y": 27576
+    },
+    "summary_score_min": -6,
+    "summary_score_max": 3,
+    "summary_score_mean": -0.1744,
+    "summary_score_pos_pct": 38.62,
+    "summary_score_zero_pct": 18.95,
+    "summary_score_neg_pct": 42.43,
+    "summary_label_counts": {
+      "Bình hòa": 27208,
+      "Nên cân nhắc / ưu tiên việc gọn nhẹ": 20993,
+      "Thuận lợi (tham khảo)": 6951
+    },
+    "compare_2027_vs_151y": {
+      "n_days_2027": 354,
+      "hoang_dao_2027_pct": 50.56,
+      "hoang_dao_z": 0.211,
+      "flagged_2027_pct": 37.57,
+      "flagged_z": -0.191,
+      "clean_hd_2027_pct": 30.23,
+      "clean_hd_z": -0.306
+    }
+  },
+  "tn39_independence_tests": {
+    "n_days": 55152,
+    "hoang_dao_vs_flagged_ky": {
+      "table_hac_clean_hac_flag_hd_clean_hd_flag": [
+        17074,
+        10499,
+        17085,
+        10494
+      ],
+      "flagged_rate_on_hoang_dao_pct": 38.05,
+      "flagged_rate_on_hac_dao_pct": 38.08,
+      "chi2_df1": 0.004,
+      "phi": -0.0003
+    },
+    "hoang_dao_vs_28tu_cat": {
+      "table_hac_noncat_hac_cat_hd_noncat_hd_cat": [
+        13787,
+        13786,
+        13789,
+        13790
+      ],
+      "tu_cat_rate_on_hoang_dao_pct": 50.0,
+      "tu_cat_rate_on_hac_dao_pct": 50.0,
+      "chi2_df1": 0.0,
+      "phi": 0.0
+    },
+    "hoang_dao_vs_12_truc": {
+      "chi2_df11": 0.21,
+      "by_truc": {
+        "Bình": {
+          "total": 4591,
+          "hoang_dao": 2299,
+          "hoang_dao_pct": 50.08
+        },
+        "Bế": {
+          "total": 4596,
+          "hoang_dao": 2291,
+          "hoang_dao_pct": 49.85
+        },
+        "Chấp": {
+          "total": 4599,
+          "hoang_dao": 2306,
+          "hoang_dao_pct": 50.14
+        },
+        "Khai": {
+          "total": 4601,
+          "hoang_dao": 2295,
+          "hoang_dao_pct": 49.88
+        },
+        "Kiến": {
+          "total": 4595,
+          "hoang_dao": 2292,
+          "hoang_dao_pct": 49.88
+        },
+        "Mãn": {
+          "total": 4597,
+          "hoang_dao": 2299,
+          "hoang_dao_pct": 50.01
+        },
+        "Nguy": {
+          "total": 4599,
+          "hoang_dao": 2304,
+          "hoang_dao_pct": 50.1
+        },
+        "Phá": {
+          "total": 4589,
+          "hoang_dao": 2300,
+          "hoang_dao_pct": 50.12
+        },
+        "Thu": {
+          "total": 4591,
+          "hoang_dao": 2294,
+          "hoang_dao_pct": 49.97
+        },
+        "Thành": {
+          "total": 4598,
+          "hoang_dao": 2300,
+          "hoang_dao_pct": 50.02
+        },
+        "Trừ": {
+          "total": 4595,
+          "hoang_dao": 2295,
+          "hoang_dao_pct": 49.95
+        },
+        "Định": {
+          "total": 4601,
+          "hoang_dao": 2304,
+          "hoang_dao_pct": 50.08
+        }
+      }
+    }
+  }
+}
