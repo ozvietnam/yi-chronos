@@ -25,7 +25,9 @@ from engine.bat_tu.luu_nien import analyze_luu_nien
 from engine.bat_tu.phu_uc_route import route_phu_uc
 from engine.bat_tu.tong_cach_route import route_tong_cach
 from engine.bat_tu.vi_du_khoi_van import KET_QUA_KHOI_VAN
-from scripts.bat_tu_lab.kiem_chung_bat_tu_dot_2 import (
+pytest.importorskip("scipy")
+
+from scripts.bat_tu_lab.kiem_chung_bat_tu_dot_2 import (  # noqa: E402
     HISTORICAL_COHORT_40,
     _year_summary_fast,
 )

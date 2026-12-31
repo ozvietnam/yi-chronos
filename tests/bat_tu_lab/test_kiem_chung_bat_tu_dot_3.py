@@ -12,8 +12,10 @@ import pytest
 from engine.bat_tu.compatibility import NAP_AM_MAP
 from engine.bat_tu.constants import EARTHLY_BRANCHES, HEAVENLY_STEMS
 from engine.bat_tu.lay_cung import nap_am
-from scripts.bat_tu_lab.kiem_chung_bat_tu_dot_2 import HISTORICAL_COHORT_40, _auroc
-from scripts.bat_tu_lab.kiem_chung_bat_tu_dot_3 import (
+pytest.importorskip("scipy")
+
+from scripts.bat_tu_lab.kiem_chung_bat_tu_dot_2 import HISTORICAL_COHORT_40, _auroc  # noqa: E402
+from scripts.bat_tu_lab.kiem_chung_bat_tu_dot_3 import (  # noqa: E402
     ADDITIONAL_COHORT_60,
     NAP_AM_RING,
     TUVI_CUC_MAP,
