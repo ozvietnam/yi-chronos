@@ -11,7 +11,7 @@ _ROOT = Path(__file__).resolve().parents[1]
 
 _EXPECTED_PDFS = (
     "balliett-philosophy-of-numbers-v2.0.pdf",
-    "bat-tu-thuc-chung-tong-hop-v14.0.pdf",
+    "bat-tu-thuc-chung-tong-hop-v15.0.pdf",
     "cach-cuc-toan-thu-q1-v1.0.pdf",
     "chieu-dom-nhap-cot-q4-v1.0.pdf",
     "chu-dich-luoc-le-vuong-bat-v1.0.pdf",

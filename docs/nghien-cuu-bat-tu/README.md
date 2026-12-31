@@ -1,4 +1,4 @@
-# 🔥 Viện Bát Tự Thực Chứng (`yi-bat-tu`) — Tổng Hợp 37 Đợt Nghiên Cứu (`TN1–TN82`)
+# 🔥 Viện Bát Tự Thực Chứng (`yi-bat-tu`) — Tổng Hợp 40 Đợt Nghiên Cứu (`TN1–TN88`)
 
 > **Mục tiêu:** Áp dụng phương pháp khoa học thực chứng vào toàn bộ hệ thống **Bát Tự (Tứ Trụ)**, **Bát Tự Hà Lạc**, **Tìm Giờ Sinh (`tim_gio.py`)**, và các mô-đun đời sống liên quan để tách rạch ròi giữa **quy luật toán học/thiên văn có thật**, **giả thuyết mở chưa đủ dữ liệu**, và **lỗi mã nguồn / ảo giác tỷ lệ nền (`Barnum` — hiệu ứng thấy câu mô tả chung chung cũng tưởng đúng riêng mình)**.
 >
@@ -16,7 +16,7 @@
 
 ---
 
-## 2. Danh mục trọn bộ 37 Đợt (`TN1–TN82`, `148` tạo phẩm + mục lục này)
+## 2. Danh mục trọn bộ 40 Đợt (`TN1–TN88`, `160` tạo phẩm + mục lục này)
 
 | Đợt | Thí nghiệm | Báo cáo | Số liệu JSON | Kịch bản tái lập | Kiểm thử (`pytest`) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -57,10 +57,13 @@
 | **Đợt 35** | `TN77–TN78`: Đối sánh bản gốc *Cùng Thông Bảo Giám* (`101` ô), định lý va chạm `4` trụ trên `518.400` bộ & đấu trường `5-fold GroupKFold` | [35-DOI-SANH-CUNG-THONG-BAO-GIAM-VA-DINH-LY-518400-BO.md](35-DOI-SANH-CUNG-THONG-BAO-GIAM-VA-DINH-LY-518400-BO.md) | [so-lieu-dot-35.json](so-lieu-dot-35.json) | [kiem_chung_bat_tu_dot_35.py](../../scripts/bat_tu_lab/kiem_chung_bat_tu_dot_35.py) | [test_kiem_chung_bat_tu_dot_35.py](../../tests/bat_tu_lab/test_kiem_chung_bat_tu_dot_35.py) |
 | **Đợt 36** | `TN79–TN80`: Kiểm toán `3` mô-đun sống trên `518.400` bộ (`tong_cach_route`, `vuong_suy_dao_nghich`, `nu_menh`), lỗi `"Tỉ Kiên"` & đối chiếu trọn `61` lá *Thiệu Vĩ Hoa* | [36-KIEM-TOAN-3-MO-DUN-SONG-VA-61-LA-THIEU-VI-HOA.md](36-KIEM-TOAN-3-MO-DUN-SONG-VA-61-LA-THIEU-VI-HOA.md) | [so-lieu-dot-36.json](so-lieu-dot-36.json) | [kiem_chung_bat_tu_dot_36.py](../../scripts/bat_tu_lab/kiem_chung_bat_tu_dot_36.py) | [test_kiem_chung_bat_tu_dot_36.py](../../tests/bat_tu_lab/test_kiem_chung_bat_tu_dot_36.py) |
 | **Đợt 37** | `TN81–TN82`: Kiểm toán `phu_uc_route` (`8` lộ trình) & `nguyen_luu_trace` trên `518.400` bộ, *Trích Thiên Tủy* (`386/219`) và `61` lá *Thiệu Vĩ Hoa* | [37-KIEM-TOAN-PHU-UC-ROUTE-VA-NGUYEN-LUU-TRACE.md](37-KIEM-TOAN-PHU-UC-ROUTE-VA-NGUYEN-LUU-TRACE.md) | [so-lieu-dot-37.json](so-lieu-dot-37.json) | [kiem_chung_bat_tu_dot_37.py](../../scripts/bat_tu_lab/kiem_chung_bat_tu_dot_37.py) | [test_kiem_chung_bat_tu_dot_37.py](../../tests/bat_tu_lab/test_kiem_chung_bat_tu_dot_37.py) |
+| **Đợt 38** | `TN83–TN84`: Kiểm định *Cái đầu / Tiết cước* (`60` Hoa Giáp, `269` dòng), `tqgq` / `qsht` (`518.400` bộ) & `suc_dung_than` | [38-KIEM-DINH-CAI-DAU-TIET-CUOC-TQGQ-QSHT-VA-SUC-DUNG-THAN.md](38-KIEM-DINH-CAI-DAU-TIET-CUOC-TQGQ-QSHT-VA-SUC-DUNG-THAN.md) | [so-lieu-dot-38.json](so-lieu-dot-38.json) | [kiem_chung_bat_tu_dot_38.py](../../scripts/bat_tu_lab/kiem_chung_bat_tu_dot_38.py) | [test_kiem_chung_bat_tu_dot_38.py](../../tests/bat_tu_lab/test_kiem_chung_bat_tu_dot_38.py) |
+| **Đợt 39** | `TN85–TN86`: Kiểm toán *Cách cục* (`Jaccard = 0,0483` vs *Tòng Cách*), *Thai nguyên* & *Cung mệnh* trên `518.400` bộ | [39-KIEM-TOAN-CACH-CUC-LAY-CUNG-VA-DOI-CHIEU-TONG-CACH.md](39-KIEM-TOAN-CACH-CUC-LAY-CUNG-VA-DOI-CHIEU-TONG-CACH.md) | [so-lieu-dot-39.json](so-lieu-dot-39.json) | [kiem_chung_bat_tu_dot_39.py](../../scripts/bat_tu_lab/kiem_chung_bat_tu_dot_39.py) | [test_kiem_chung_bat_tu_dot_39.py](../../tests/bat_tu_lab/test_kiem_chung_bat_tu_dot_39.py) |
+| **Đợt 40** | `TN87–TN88`: Kiểm toán *Bệnh–Thuốc* (`518.400` bộ, `386/219` *TTT*) & giải tích `3` tầng tĩnh *Hợp Hôn* (`3.600 / 100 / 144`) | [40-KIEM-TOAN-BENH-THUOC-VA-GIAI-TICH-HOP-HON.md](40-KIEM-TOAN-BENH-THUOC-VA-GIAI-TICH-HOP-HON.md) | [so-lieu-dot-40.json](so-lieu-dot-40.json) | [kiem_chung_bat_tu_dot_40.py](../../scripts/bat_tu_lab/kiem_chung_bat_tu_dot_40.py) | [test_kiem_chung_bat_tu_dot_40.py](../../tests/bat_tu_lab/test_kiem_chung_bat_tu_dot_40.py) |
 
 ---
 
-## 3. Bảng tổng kết 3 cột toàn chuỗi `TN1–TN82` (`ADR-0002 (chỉ đạo 28/12 — Viện Nghiên Cứu)`)
+## 3. Bảng tổng kết 3 cột toàn chuỗi `TN1–TN88` (`ADR-0002 (chỉ đạo 28/12 — Viện Nghiên Cứu)`)
 
 | 🟢 1. Đã chứng minh chắc chắn | 🟡 2. Giả thuyết mở (cần mẫu lớn hơn) | 🔴 3. Bị bác bỏ / Lỗi mã / Ảo giác tỷ lệ nền (`Barnum`) |
 | :--- | :--- | :--- |
@@ -101,6 +104,9 @@
 | ***Cùng Thông Bảo Giám* gốc & định lý `518.400` bộ (Đợt 35):** trùng `98,02%` ít nhất `1` can (`55,45%` can đầu) và lặp lại y hệt nghịch lý (`44,39% vs 60,81%`; `40%–80%` phẳng `56,31% vs 57,89%`; `>= 80%` sụt **`−41,82` điểm `%`**). Toán tổ hợp **`518.400` bộ**: chọn chi thuộc hành *Điều hầu* chính đẩy xung `>= 1` trụ từ `29,39% →` **`33,89%`** (Hạ **`43,51%`**, `+14,12` điểm `%`; Đông **`35,81%`**, `+6,42` điểm `%`). `5-fold GroupKFold` `202` câu đầu chỉ đạt **`AUROC = 0,5506–0,5767`** | Cần thêm tập kiểm chứng ngoài *Trích Thiên Tủy* trước khi thay đổi thứ tự ưu tiên trường phái; giữ giới hạn `AUROC ~0,55–0,58` công khai | Đổ lỗi nghịch lý cho lỗi in bảng Thiệu Vĩ Hoa hoặc kỳ vọng quy tắc cổ đơn giản dự báo `> 70%–80%` ngoài mẫu |
 | **Kiểm toán `3` mô-đun sống & `61` lá *SVH* (Đợt 36):** trên `518.400` bộ, `tong_cach_route` **`1,73%`**, `vuong_suy_dao_nghich` **`9,00%`** (lệch `3` bộ ngưỡng, đã đồng bộ); lỗi sai dấu `"Tỉ Kiên"` bỏ sót **`36.111/50.009` (`72,21%`)** ca `phong_luu` (mẫu `2.000` lá: `48 → 201 = 10,05%` sau sửa). Trọn `61` lá *SVH*: *CTBG* gốc lấy can đầu chỉ **`18/54` (`33,33%`)**, dính kỵ **`20,37%`** (gấp `4,14×` bảng `BANG_DIEU_HAU` `4,92%`) | Kiểm *Tòng cách* & *Vượng–Suy Điên Đảo* ngoài Chương 17 *Trích Thiên Tủy* trước khi coi là quy luật phổ quát (`219` câu đầu *Vượng–Suy*: `p = 0,138850`) | Dùng độ khớp trong mẫu `75%–85%` của *Tòng cách* / *Vượng–Suy* trên *TTT* làm bằng chứng ngoài mẫu, hoặc coi *Quan–Ấn cân bằng* (`34,34%`) là hiếm |
 | **Kiểm toán `phu_uc_route` & `nguyen_luu_trace` (Đợt 37):** định lý hợp nhất **`359.932/518.400` (`69,43%`)** tắc mạch ≡ thiếu `>= 1` hành bề mặt (Ch. 22); `phu_uc_route` lặp hành **`22,16%`** (`114.858`) & fallback *Tài* sai **`6,69%`** (`34.662`, `3.211` bộ `tài = 0` — đã vá) | Kiểm thêm trên cổ thư ngoài *Trích Thiên Tủy* trước khi dùng *Phù ức* / *Nguyên Lưu* như tín hiệu dự báo độc lập | Tin điểm `8,5 / 4,0` của *Nguyên Lưu* (`Spearman r = −0,0170` trên `386` dòng, **`r = −0,0009, p = 0,989771`** trên `219` câu đầu *TTT*) |
+| **Kiểm định *Cái đầu / Tiết cước*, `tqgq`, `qsht` & `suc_dung_than` (Đợt 38):** `60` Hoa Giáp đều `12/60 = 20,00%`; tính cả *Tàng Can* làm `tqgq` phình **`9,78×`** (`5,40% → 52,86%`) và `qsht` phình **`9,60×`** (`5,42% → 52,00%`); **`0/16`** phép `TN84` đạt `p < 0,05` | Giữ *Tỷ hòa* (`50/73 = 68,49%`, `p thô = 0,008936`) và khắc nội bộ đại vận (`173` câu đầu: `p thô = 0,047077`) ở nhóm giả thuyết mở chờ tập ngoài *TTT* | Phán *«Cái đầu / Tiết cước chắc xấu»* (`p_Bonf = 0,909754 / 0,097696`) hoặc dọa người xem trước `tqgq` / `qsht` tính cả *Tàng Can* (`> 52%` toàn bộ lá số!) |
+| **Kiểm toán *Cách cục* & *Thai nguyên · Cung mệnh* (Đợt 39):** hai bộ nhận diện cách đặc biệt chỉ trùng **`Jaccard = 0,0483`** (`2.296 / 47.490`, *SVH* `61`: `0/8`); **`46,97%`** chạm chỗ sách để ngỏ (`40,83%` không thấu + `6,14%` cùng lộ); `tn_quy_nhan` đúng nghĩa thiếu `4` trụ chỉ **`9,77%`** (`50.672/518.400`, vs `30,00%` gộp); `720` cặp `154/144/134/144/144`; `12` cung mệnh đều `43.200` | Đã vá hằng `TY_LE_PHAN_TRAM` sang `518.400` bộ chính xác & ghi chú UI `4,83%` / `46,97%` | Coi *«cách đặc biệt»* là khái niệm thống nhất giữa các sách (`7,87%` vs `1,73%`) hoặc đọc `29,8%` như tỷ lệ thiếu quý nhân trong bốn trụ |
+| **Kiểm toán *Bệnh–Thuốc* & giải tích *Hợp Hôn* (Đợt 40):** `69,04%` (`357.902/518.400`) rơi vào *khó đoán*, `22,66%` *quý*, `8,12%` *rất hung*, `0,18%` *trung bình*; `3` tầng tĩnh *Hợp Hôn* có kỳ vọng **`+0,80`** (`+0,40` + `+0,40` + `0,00`) chưa kể dải động `[0,+4]` *(nam–nữ)* / `[0,+2]` *(cùng giới)* | Giữ công khai tỷ lệ nền cạnh kết quả *Hợp Hôn* và *Bệnh–Thuốc* | Coi nhãn *«quý»* (`22,66%`) bảo đảm vận tốt (trên `219` câu đầu *TTT*: *quý* **`50,98%`** vs *rất hung* **`72,22%`**, `χ² p = 0,310667`, `0/10` bệnh đạt `p < 0,05`) |
 
 ---
 
@@ -108,7 +114,7 @@
 
 ```bash
 PYTHONPATH=. .venv/bin/python3 -m pytest tests/bat_tu_lab/ -q
-# Kết quả chuẩn sau Đợt 37: 84 passed (EXIT=0)
+# Kết quả chuẩn sau Đợt 40: 87 passed (EXIT=0)
 ```
 
 > Lưu ý: Bộ tệp này thuần nghiên cứu thực chứng (nằm hoàn toàn trong `docs/nghien-cuu-bat-tu/`, `scripts/bat_tu_lab/`, `tests/bat_tu_lab/`), **không chỉnh sửa** bất kỳ mã nguồn chạy sản phẩm (`engine/`, `core/`, `api/`, `client/`) nào. Danh sách vá lỗi mã thật sẽ được tách thành Pull Request (yêu cầu gộp mã) kỹ thuật riêng.
