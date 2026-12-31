@@ -1,6 +1,7 @@
 <script setup>
 import { computed, ref } from "vue";
 import { castLienHoa } from "../lib/api";
+import { loiDeHieu } from "../lib/loiDeHieu";
 import LienHoaOnboardingDrawer from "./LienHoaOnboardingDrawer.vue";
 import HexagramImage from "./HexagramImage.vue";
 import HexagramDetailModal from "./HexagramDetailModal.vue";
@@ -81,7 +82,12 @@ async function gieo() {
     data.value = result.lien_hoa_state;
     expandedIdx.value = 0;
   } catch (err) {
-    errorMsg.value = err?.message || String(err);
+    const status = err?.status ?? Number(String(err?.message || "").match(/^HTTP (\d{3}):/)?.[1] || 0);
+    if (status === 429 || status === 401 || status === 402 || status === 403 || status >= 500) {
+      errorMsg.value = loiDeHieu(status);
+    } else {
+      errorMsg.value = err?.message || loiDeHieu(status);
+    }
   } finally {
     loading.value = false;
   }

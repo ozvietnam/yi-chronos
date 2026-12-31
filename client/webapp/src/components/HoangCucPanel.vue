@@ -374,7 +374,7 @@ watch(activePerson, () => { syncBirthFromPerson(); syncTbBirthFromPerson(); loca
             </div>
           </template>
         </div>
-        <p class="hc-tb-dao">{{ tbLap.ban_menh.paradigm }}</p>
+        <p class="hc-tb-dao">{{ tbLap.ban_menh.nguyen_tac || tbLap.ban_menh.paradigm }}</p>
       </div>
     </div>
 

@@ -133,7 +133,8 @@ def test_thiet_ban_kao_khac_60_of_60_with_phuc_than():
         res = kao_khac.kao_khac_cha_me(can, chi)
         assert res["phu_mau_chi"] in van_nien.CHI12
         assert res["nguon_phu_mau"] in ("hien", "phuc_than")
-        assert "ADR-0002" in res["adr_0002_note"]
+        assert "ADR-0002" not in res["adr_0002_note"]
+        assert "Lưu ý học thuật" in res["adr_0002_note"]
         sources[res["nguon_phu_mau"]] += 1
 
     assert sum(sources.values()) == 60
@@ -242,3 +243,34 @@ def test_menh_hop_cach_bang_16_locked():
     for mang, table in menh_hop_cach.MANG_VS_TRIGRAM.items():
         assert set(table) == expected_tri, f"Thiếu quái ở mạng {mang}"
         assert set(table.values()) <= {"tốt", "tb", "xấu"}
+
+
+def test_ca304d_thiet_ban_stats_and_phap_sanitized(monkeypatch):
+    from api import thiet_ban as tb_api
+    from engine.thiet_ban import bat_quai_gia_tac as bq
+
+    res_kk = kao_khac.kao_khac_cha_me("Giáp", "Tý")
+    assert "ADR-0002" not in res_kk["adr_0002_note"]
+    assert "pattern" not in res_kk["_phap"].lower()
+    assert "scan" not in res_kk["_phap"].lower()
+
+    res_bq = bq.bat_quai_gia_tac("1988-06-05T23:30")
+    assert "validate" not in res_bq["_phap"].lower()
+
+    monkeypatch.setattr(tb_api.V, "stats", lambda: {
+        "total": 100,
+        "with_vi": 50,
+        "seq_range": [1, 100],
+        "by_confidence": {"mineru-only": 60, "uncertain-qwen": 40},
+        "by_volume": {},
+        "volumes": [],
+    })
+    out = tb_api.thiet_ban_stats()
+    assert "mineru-only" not in out["by_confidence"]
+    assert "uncertain-qwen" not in out["by_confidence"]
+    assert out["by_confidence"] == {"ban_quet_don": 60, "can_doi_chieu_them": 40}
+
+
+def test_ca304c_trang_hoi_tu_no_duplicate_cuc_word():
+    src = open("engine/cross_paradigm/trang_hoi_tu.py", encoding="utf-8").read()
+    assert "f\"{bc.get('duong_am', '?')} cục {bc.get('cuc_so', '?')}" not in src
