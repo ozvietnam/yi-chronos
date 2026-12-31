@@ -1,0 +1,39 @@
+# Viện Nhân Tướng Thực Chứng — Tổng Mục Lục Tri Thức & Ấn Phẩm
+
+> **Nguyên tắc nền tảng:** **`Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành`**. Toàn bộ ấn phẩm là tư liệu văn hóa và khoa học phạm vi công cộng trước năm 1912 (`decisions/0049`, `decisions/0051`), xử lý ảnh/âm thanh tạm trong RAM rồi xóa sạch ngay, tuyệt đối không lưu dữ liệu sinh trắc cá nhân hay phán định mệnh/y khoa.
+
+## 1. Bộ 8 ấn phẩm PDF A5 nhúng sẵn (`255` trang · `7.325.542 B` · `97` chuyên khảo)
+
+| # | Ấn phẩm (`data/published/`) | Nguồn gốc trước 1912 | Trang A5 | Byte | Gói `index_12_tang.json` | Mục |
+|---:|---|---|---:|---:|---|---:|
+| 1 | `nhan-tuong-bang-giam-co-dien-v1.0.pdf` | *Băng Giám · Tâm Tướng · Tuân Tử* | 34 | 1.454.874 | `nhan-tuong-bang-giam-tam-tuong-tuan-tu` | 10 |
+| 2 | `nhan-tuong-ma-y-thai-thanh-v1.0.pdf` | *Ma Y · Toàn Biên · Thái Thanh · Thủy Kính* | 78 | 1.479.716 | `nhan-tuong-ma-y-toan-bien-thai-thanh` | 7 |
+| 3 | `nhan-tuong-ngoc-quan-chieu-than-cuc-v1.0.pdf` | *Ngọc Quản Chiếu Thần Cục* (Tứ Khố) | 27 | 1.359.830 | `nhan-tuong-ngoc-quan-chieu-than-cuc-pd` | 12 |
+| 4 | `nhan-tuong-nguyet-ba-dong-trung-ky-v1.0.pdf` | *Nguyệt Ba Đỗng Trung Ký* (Tứ Khố) | 13 | 795.116 | `nhan-tuong-nguyet-ba-dong-trung-ky-pd` | 10 |
+| 5 | `nhan-tuong-nhan-luan-dai-thong-phu-v1.0.pdf` | *Nhân Luân Đại Thống Phú* (Tứ Khố) | 34 | 472.755 | `nhan-tuong-nhan-luan-dai-thong-phu-pd` | 10 |
+| 6 | `nhan-tuong-thiet-quan-dao-hua-phu-v1.0.pdf` | *Thiết Quan Đao & Hứa Phụ* | 28 | 1.083.396 | `nhan-tuong-than-tuong-thiet-quan-dao-hua-phu` | 20 |
+| 7 | `nhan-tuong-cheiro-galton-thuc-chung-v1.0.pdf` | *Cheiro (1900) & Galton (1892)* | 28 | 255.927 | `nhan-tuong-tay-phuong-cheiro-galton` | 18 |
+| 8 | `nhan-tuong-darwin-bieu-cam-1872-v1.0.pdf` | *Charles Darwin (1872 / 1899 · Gutenberg #1227)* | 13 | 423.928 | `nhan-tuong-darwin-bieu-cam-1872-pd` | 10 |
+
+## 2. Giao diện tương tác (`client/webapp/src/components/nhanTuong/`)
+
+- **Diện tướng & Khí sắc:** `FourLayerBalanceSvg.vue`, `NguNhacTuDocGuide.vue`, `TietKhiCompass.vue`, `FourCycleKhiSac.vue`.
+- **Chỉ tay & Vân tay:** `CheiroPalmGuide.vue`, `GaltonFingerChart.vue`.
+- **Thanh âm & Thở:** `VoiceReadingPrompts.vue` (3 câu đọc mẫu 5 giây), `VoiceBreathGuide.vue`.
+- **Đối chiếu & Cổ tịch:** `EastWestBridgeCard.vue` (4 cặp Đông–Tây), `ClassicalMonographShelf.vue`, `MythCheckQuiz.vue`.
+
+## 3. Bốn sơ đồ giải phẫu chuẩn (`docs/nghien-cuu-nhan-tuong/hinh/`)
+
+- [thap-hinh-khi-than-tam.svg](./hinh/thap-hinh-khi-than-tam.svg) — Tháp 4 bậc `Hình < Khí < Thần < Tâm`.
+- [tam-dinh-ngu-quan.svg](./hinh/tam-dinh-ngu-quan.svg) — Tam Đình, Ngũ Quan & cảnh báo méo góc chụp gần.
+- [long-ban-tay-cheiro.svg](./hinh/long-ban-tay-cheiro.svg) — Dáng bàn tay & 3 đường chính Tâm–Trí–Sinh đạo.
+- [ba-ho-van-tay-galton.svg](./hinh/ba-ho-van-tay-galton.svg) — Phân bố 3 họ vân Núi / Móc / Xoáy (Galton 1892).
+
+Sinh lại đồng bộ qua `scripts/nhan_tuong_lab/sinh_svg_giai_phau.py`.
+
+## 4. Chuỗi báo cáo nghiên cứu & nghiệm thu (`01` → `21`)
+
+- **Nền tảng & thiết kế:** [01](./01-TONG-QUAN-12-TANG-VA-NGUON-PUBLIC-DOMAIN.md) · [02](./02-KIEM-DINH-KHOA-HOC-VA-BAO-MAT-ZERO-STORAGE.md) · [03](./03-NGUON-MO-RONG-VA-CHUAN-THI-GIAC-LA-HAN.md) · [04](./04-KE-HOACH-SAN-PHAM-HOAN-THIEN-CAO.md) · [KE-HOACH-TU-HANH-DON-TET.md](./KE-HOACH-TU-HANH-DON-TET.md)
+- **Thực chứng & quyết định:** [05](./05-BAO-CAO-NGHIEM-THU-5-DOT-DON-TET.md) · [06](./06-NGHIEM-THU-QUYET-DINH-0050.md) · [07](./07-KE-HOACH-CHU-SAN-PHAM-0051.md) · [08](./08-DOT6-BAT-BIEN-ANH-SANG-CU-LY.md) · [09](./09-DOT7-MA-TRAN-24-TIET-KHI-KHI-SAC.md) · [10](./10-DOT8-DANH-GIA-N12-TRANG-HOI-TU.md) · [11](./11-KE-HOACH-DOT9-10-11.md)
+- **Nghiệm thu các mốc sản phẩm:** [12](./12-NGHIEM-THU-QUYET-DINH-0051.md) · [13](./13-NGHIEM-THU-DOT21-26-SONG-NGU.md) · [14](./14-NGHIEM-THU-DOT27-31-HOAN-THIEN-4-TRU-COT.md) · [15](./15-NGHIEM-THU-LIVE-4-TRU-COT.md) · [16](./16-KIEM-TOAN-4-AN-PHAM-VA-CA-302.md) · [17](./17-NGHIEM-THU-MOC-40-PR.md) · [18](./18-NGHIEM-THU-MOC-47-PR-VA-5-AN-PHAM.md) · [19](./19-NGHIEM-THU-5-PDF-NHUNG-VA-4-SVG.md) · [20](./20-NGHIEM-THU-6-AN-PHAM-VOICE-IOS-VA-SACH-JARGON.md)
+- **Mốc 8 ấn phẩm & cầu nối Đông–Tây:** báo cáo `21-NGHIEM-THU-8-AN-PHAM-DARWIN-VA-DONG-TAY.md` (gắn kèm PR `#732` đang chờ kiểm tra tự động).
