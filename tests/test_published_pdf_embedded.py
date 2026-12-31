@@ -11,7 +11,7 @@ _ROOT = Path(__file__).resolve().parents[1]
 
 _EXPECTED_PDFS = (
     "balliett-philosophy-of-numbers-v2.0.pdf",
-    "bat-tu-thuc-chung-tong-hop-v11.0.pdf",
+    "bat-tu-thuc-chung-tong-hop-v12.0.pdf",
     "cach-cuc-toan-thu-q1-v1.0.pdf",
     "chieu-dom-nhap-cot-q4-v1.0.pdf",
     "chu-dich-luoc-le-vuong-bat-v1.0.pdf",
@@ -74,13 +74,31 @@ _EXPECTED_PDFS = (
 )
 
 
+def _normalize_docker_dest(dest: str) -> str:
+    """Chuẩn hóa đích COPY trong Dockerfile (bỏ './' đầu và '/' thừa)."""
+    cleaned = dest.strip()
+    while cleaned.startswith("./"):
+        cleaned = cleaned[2:]
+    while "//" in cleaned:
+        cleaned = cleaned.replace("//", "/")
+    return cleaned.rstrip("/")
+
+
 def _extract_embedded_pdf_copies(dockerfile: str) -> list[str]:
-    """Đọc mọi tệp PDF trong các lệnh COPY đích ./embedded_data/published/ (hỗ trợ đa dòng \\)."""
+    """Đọc mọi tệp PDF từ lệnh COPY vào embedded_data/published (hỗ trợ đa dòng \\).
+
+    Gia cố theo kiểm toán #901:
+    - Bỏ qua dòng comment ``#`` ngay cả khi nằm giữa khối ``COPY \\``.
+    - Không phân biệt hoa/thường với từ khoá ``COPY``.
+    - Chuẩn hóa đường dẫn đích (bỏ ``./`` đầu và ``/`` thừa).
+    - Hỗ trợ cả cú pháp JSON exec ``COPY [...]`` nếu chạm ``data/published/``.
+    - Chặn ký tự đại diện (``*``, ``?``, ``[``) trên mọi nguồn ``data/published/``.
+    """
     logical_lines: list[str] = []
     buf = ""
     for raw in dockerfile.splitlines():
         stripped = raw.strip()
-        if not buf and (not stripped or stripped.startswith("#")):
+        if not stripped or stripped.startswith("#"):
             continue
         if stripped.endswith("\\"):
             buf += stripped[:-1] + " "
@@ -93,16 +111,29 @@ def _extract_embedded_pdf_copies(dockerfile: str) -> list[str]:
 
     found: list[str] = []
     for line in logical_lines:
-        if not line.startswith("COPY "):
+        parts = line.split(None, 1)
+        if len(parts) < 2 or parts[0].upper() != "COPY":
             continue
-        tokens = line.split()[1:]
-        if len(tokens) < 2 or tokens[-1] != "./embedded_data/published/":
+        rest = parts[1].strip()
+        # Bỏ các cờ tùy chọn --chown=..., --from=..., --chmod=...
+        tokens: list[str]
+        if rest.startswith("["):
+            parsed = json.loads(rest)
+            assert isinstance(parsed, list) and len(parsed) >= 2, line
+            tokens = [str(x) for x in parsed]
+        else:
+            raw_tokens = rest.split()
+            tokens = [t for t in raw_tokens if not t.startswith("--")]
+        if len(tokens) < 2:
             continue
         sources = tokens[:-1]
+        dest_norm = _normalize_docker_dest(tokens[-1])
         for src in sources:
-            assert "*" not in src and "?" not in src and "[" not in src, src
-            if src.startswith("data/published/"):
-                found.append(src.removeprefix("data/published/"))
+            src_norm = _normalize_docker_dest(src)
+            if src_norm.startswith("data/published"):
+                assert "*" not in src and "?" not in src and "[" not in src, src
+                if dest_norm == "embedded_data/published":
+                    found.append(src_norm.removeprefix("data/published/"))
     return found
 
 
@@ -111,11 +142,37 @@ def _count_stage2_layers(dockerfile: str) -> int:
     layers = 0
     for raw in dockerfile.splitlines():
         stripped = raw.strip()
-        if stripped.startswith("FROM "):
+        if not stripped or stripped.startswith("#"):
+            continue
+        kw = stripped.split(None, 1)[0].upper()
+        if kw == "FROM":
             stage += 1
-        elif stage >= 2 and stripped.startswith(("COPY ", "RUN ", "ADD ")):
+        elif stage >= 2 and kw in {"COPY", "RUN", "ADD"}:
             layers += 1
     return layers
+
+
+def test_extract_embedded_pdf_copies_edge_cases() -> None:
+    sample = "\n".join(
+        [
+            "FROM node:20-alpine AS builder",
+            "RUN echo build",
+            "FROM python:3.14-slim AS runtime",
+            "copy \\",
+            "  # comment xen giữa dòng",
+            "  data/published/a.pdf \\",
+            "  ./data/published/b.pdf \\",
+            "  embedded_data/published//",
+            'COPY ["data/published/c.pdf", "./embedded_data/published"]',
+            "COPY data/published/d.pdf ./embedded_data/other/",
+        ]
+    )
+    assert _extract_embedded_pdf_copies(sample) == ["a.pdf", "b.pdf", "c.pdf"]
+    assert _count_stage2_layers(sample) == 3
+    with pytest.raises(AssertionError):
+        _extract_embedded_pdf_copies("COPY data/published/*.pdf ./embedded_data/published/")
+    with pytest.raises(AssertionError):
+        _extract_embedded_pdf_copies("COPY data/published/*.pdf ./embedded_data/other/")
 
 
 def test_all_explicit_pd_pdfs_listed_in_dockerignore_and_dockerfile() -> None:

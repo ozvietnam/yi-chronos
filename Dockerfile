@@ -112,8 +112,8 @@ RUN mkdir -p ./embedded_data/du-lieu-thi-diem
 COPY docs/nghien-cuu/du-lieu-thi-diem/*.json ./embedded_data/du-lieu-thi-diem/
 
 # Ma trận 24 tiết khí Khí Sắc, 4 sơ đồ SVG & 61 ấn phẩm PDF công cộng (~26,59 MiB / 27.884.147 B; tránh ổ gắn ngoài data/ che mất)
-# Nhúng tường minh 61 PDF công cộng (0 glob) gom thành 4 khối COPY đa tệp để giữ Stage 2 xa trần 127 layer Docker.
-# Riêng nhan-tuong-linh-khu-ngu-sac-v1.0.pdf giữ dòng COPY đơn để tương thích test_nhan_tuong_tiet_khi_khi_sac.py.
+# Nhúng tường minh 61 PDF công cộng (0 glob): 1 lệnh COPY đơn + 3 khối COPY đa tệp (4 lệnh COPY tổng) giữ Stage 2 xa trần 127 layer Docker.
+# Riêng nhan-tuong-linh-khu-ngu-sac-v1.0.pdf giữ dòng COPY đơn để tương thích tests/test_nhan_tuong_tiet_khi_khi_sac.py.
 RUN mkdir -p ./embedded_data/nhan_tuong ./embedded_data/nhan_tuong_svg ./embedded_data/published
 COPY data/nhan_tuong/dot7_24_tiet_khi_khi_sac.json ./embedded_data/nhan_tuong/
 COPY docs/nghien-cuu-nhan-tuong/hinh/*.svg ./embedded_data/nhan_tuong_svg/
@@ -121,7 +121,7 @@ COPY data/published/nhan-tuong-linh-khu-ngu-sac-v1.0.pdf ./embedded_data/publish
 # Nhóm PDF tường minh 1/3 (20 tệp, 0 glob)
 COPY \
     data/published/balliett-philosophy-of-numbers-v2.0.pdf \
-    data/published/bat-tu-thuc-chung-tong-hop-v11.0.pdf \
+    data/published/bat-tu-thuc-chung-tong-hop-v12.0.pdf \
     data/published/cach-cuc-toan-thu-q1-v1.0.pdf \
     data/published/chieu-dom-nhap-cot-q4-v1.0.pdf \
     data/published/chu-dich-luoc-le-vuong-bat-v1.0.pdf \
