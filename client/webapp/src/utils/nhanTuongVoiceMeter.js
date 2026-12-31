@@ -295,13 +295,7 @@ export async function measureMicrophone5s({ durationMs = 5000, signal = null } =
   // để tránh lỗi iOS Safari / WebView giữ trạng thái "suspended" vĩnh viễn.
   let ctx = new AudioCtx();
   let resumeErr = null;
-  const resumePromise =
-    ctx.state === "suspended" && typeof ctx.resume === "function"
-      ? Promise.resolve(ctx.resume()).catch((err) => {
-          resumeErr = err;
-        })
-      : null;
-
+  let resumePromise = null;
   let stream = null;
   let source = null;
   let processor = null;
@@ -312,6 +306,11 @@ export async function measureMicrophone5s({ durationMs = 5000, signal = null } =
   let timer = null;
 
   try {
+    if (ctx.state === "suspended" && typeof ctx.resume === "function") {
+      resumePromise = Promise.resolve(ctx.resume()).catch((err) => {
+        resumeErr = err;
+      });
+    }
     stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
     if (signal?.aborted) {
       throw new DOMException("Đã hủy đo nhịp giọng.", "AbortError");
