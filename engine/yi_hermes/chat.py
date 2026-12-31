@@ -132,12 +132,18 @@ def _try_glossary_lookup(text: str) -> str | None:
     3. Try exact match on shortened forms (drop suffix words).
     4. Try fuzzy search; accept top hit if reasonable confidence.
     """
+    from .glossary import expand_public_glossary_queries, public_term_label, resolve_public_glossary_key
+
     store = get_glossary_store()
 
     cleaned = text.replace("?", "").replace(",", "").replace(".", "").strip()
 
-    # Try exact match first
+    # Try exact match first (raw key or translated Vietnamese display label)
     direct = store.get(cleaned)
+    if direct is None:
+        raw_key = resolve_public_glossary_key(cleaned)
+        if raw_key != cleaned:
+            direct = store.get(raw_key)
     if direct:
         return _format_term(direct)
 
@@ -157,20 +163,30 @@ def _try_glossary_lookup(text: str) -> str | None:
     for suffix in suffix_patterns:
         if candidate.endswith(suffix):
             stripped = cleaned[:-len(suffix)].strip()
-            # Try exact match on stripped form (case-insensitive)
+            stripped_cf = stripped.casefold()
+            # Try exact match on stripped form (case-insensitive, raw or public label)
             for t in store.list_all():
-                if t.term_vi.lower() == stripped.lower():
+                if (
+                    t.term_vi.casefold() == stripped_cf
+                    or public_term_label(t.term_vi).casefold() == stripped_cf
+                ):
                     return _format_term(t)
             # Update candidate for fuzzy search
             cleaned = stripped
             break
 
-    # Fuzzy search on cleaned text
-    matches = store.search(cleaned, limit=5)
+    # Fuzzy search on cleaned text + reverse-mapped raw keys for Vietnamese labels
+    seen: set[str] = set()
+    matches = []
+    for cand in expand_public_glossary_queries(cleaned):
+        for term in store.search(cand, limit=5):
+            if term.term_vi not in seen:
+                seen.add(term.term_vi)
+                matches.append(term)
     if matches:
         top = matches[0]
         # Accept if top match is reasonably close in length
-        if len(top.term_vi) <= len(cleaned) + 8:
+        if len(public_term_label(top.term_vi)) <= len(cleaned) + 8:
             response = _format_term(top)
             if len(matches) > 1:
                 response += "\n\n" + _format_related(matches[1:3])

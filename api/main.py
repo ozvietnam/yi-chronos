@@ -4030,11 +4030,22 @@ def yi_hermes_glossary_list(module: str | None = None) -> dict:
 def yi_hermes_glossary_search(q: str, limit: int = 30) -> dict:
     """Fuzzy search glossary."""
     from engine.yi_hermes import get_glossary_store
-    from engine.yi_hermes.glossary import clean_public_glossary_dict
+    from engine.yi_hermes.glossary import clean_public_glossary_dict, expand_public_glossary_queries
 
     if not q.strip():
         return {"status": "error", "message": "Query empty"}
-    results = get_glossary_store().search(q, limit=limit)
+    store = get_glossary_store()
+    seen: set[str] = set()
+    results = []
+    for cand in expand_public_glossary_queries(q):
+        for term in store.search(cand, limit=limit):
+            if term.term_vi not in seen:
+                seen.add(term.term_vi)
+                results.append(term)
+                if len(results) >= limit:
+                    break
+        if len(results) >= limit:
+            break
     return {
         "status": "ok",
         "query": q,

@@ -224,7 +224,7 @@ _PUBLIC_GLOSSARY_REPLACEMENTS: tuple[tuple[str, str], ...] = (
     ("Aspects định tâm lý", "Các góc chiếu phác họa tâm lý"),
     ("Day stem", "Can ngày"),
     ("Secondary progressions:", "Tiến vận thứ cấp:"),
-    (", progressions là ", ", tiến vận là "),
+    ("progressions là ", "tiến vận là "),
     ("Conjunction (0°", "Hội hợp (0°"),
     ("Sextile (60°", "Lục hợp (60°"),
     ("Square (90°", "Vuông góc (90°"),
@@ -243,7 +243,7 @@ _PUBLIC_TERM_LABELS_VI: dict[str, str] = {
     "Solar return": "Hồi quy Mặt Trời",
 }
 _PUBLIC_TERM_LABELS_RAW: dict[str, str] = {
-    vi: raw for raw, vi in _PUBLIC_TERM_LABELS_VI.items()
+    vi.casefold(): raw for raw, vi in _PUBLIC_TERM_LABELS_VI.items()
 }
 
 
@@ -253,8 +253,21 @@ def public_term_label(term_vi: str) -> str:
 
 
 def resolve_public_glossary_key(term_vi: str) -> str:
-    """Ánh xạ ngược nhãn tiếng Việt công khai về khóa gốc trong SQLite."""
-    return _PUBLIC_TERM_LABELS_RAW.get(term_vi, term_vi)
+    """Ánh xạ ngược nhãn tiếng Việt công khai (không phân biệt hoa/thường) về khóa gốc trong SQLite."""
+    return _PUBLIC_TERM_LABELS_RAW.get(term_vi.strip().casefold(), term_vi)
+
+
+def expand_public_glossary_queries(query: str) -> list[str]:
+    """Trả danh sách truy vấn gồm `query` gốc và các khóa gốc SQLite có nhãn Việt khớp chuỗi con."""
+    q_clean = query.strip()
+    if not q_clean:
+        return []
+    q_cf = q_clean.casefold()
+    out = [q_clean]
+    for raw, vi in _PUBLIC_TERM_LABELS_VI.items():
+        if q_cf in vi.casefold() and raw not in out:
+            out.append(raw)
+    return out
 
 
 def _clean_public_glossary_text(text: str) -> str:
