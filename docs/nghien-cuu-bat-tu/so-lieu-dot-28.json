@@ -1,0 +1,283 @@
+{
+  "dot": 28,
+  "scope": "Kiểm định 8 sao Thần Sát (MC 20.000, Bonferroni m=8) & Thông Căn (Lộc/Trường Sinh/Kho Mộ) trên 518.400 bộ hợp lệ cùng 386 lời bình Trích Thiên Tủy Xiển Vi",
+  "zero_pii": true,
+  "zero_llm": true,
+  "seed": 20261231,
+  "mc_perms": 20000,
+  "tn63_than_sat_8_stars": {
+    "n_charts": 219,
+    "n_rows": 386,
+    "bonferroni_m": 8,
+    "alpha_bonf": 0.00625,
+    "sig_raw_005": 1,
+    "sig_bonf_005": 1,
+    "stars_8": {
+      "thien_at": {
+        "n_charts_with": 135,
+        "pct_charts_with": 61.64,
+        "fav_1": 121,
+        "n_1": 232,
+        "pct_1": 52.16,
+        "fav_0": 79,
+        "n_0": 154,
+        "pct_0": 51.3,
+        "diff_pp": 0.86,
+        "fisher_p_two_sided": 0.917256,
+        "mc_p_two_sided": 0.855857,
+        "bonf_p": 1.0,
+        "significant_bonf_005": false
+      },
+      "thien_duc": {
+        "n_charts_with": 42,
+        "pct_charts_with": 19.18,
+        "fav_1": 32,
+        "n_1": 69,
+        "pct_1": 46.38,
+        "fav_0": 168,
+        "n_0": 317,
+        "pct_0": 53.0,
+        "diff_pp": -6.62,
+        "fisher_p_two_sided": 0.353147,
+        "mc_p_two_sided": 0.262587,
+        "bonf_p": 1.0,
+        "significant_bonf_005": false
+      },
+      "van_xuong": {
+        "n_charts_with": 96,
+        "pct_charts_with": 43.84,
+        "fav_1": 91,
+        "n_1": 167,
+        "pct_1": 54.49,
+        "fav_0": 109,
+        "n_0": 219,
+        "pct_0": 49.77,
+        "diff_pp": 4.72,
+        "fisher_p_two_sided": 0.410889,
+        "mc_p_two_sided": 0.321934,
+        "bonf_p": 1.0,
+        "significant_bonf_005": false
+      },
+      "loc_than": {
+        "n_charts_with": 86,
+        "pct_charts_with": 39.27,
+        "fav_1": 73,
+        "n_1": 151,
+        "pct_1": 48.34,
+        "fav_0": 127,
+        "n_0": 235,
+        "pct_0": 54.04,
+        "diff_pp": -5.7,
+        "fisher_p_two_sided": 0.297342,
+        "mc_p_two_sided": 0.235588,
+        "bonf_p": 1.0,
+        "significant_bonf_005": false
+      },
+      "kinh_duong": {
+        "n_charts_with": 85,
+        "pct_charts_with": 38.81,
+        "fav_1": 86,
+        "n_1": 167,
+        "pct_1": 51.5,
+        "fav_0": 114,
+        "n_0": 219,
+        "pct_0": 52.05,
+        "diff_pp": -0.56,
+        "fisher_p_two_sided": 0.918518,
+        "mc_p_two_sided": 0.912254,
+        "bonf_p": 1.0,
+        "significant_bonf_005": false
+      },
+      "kiep_sat": {
+        "n_charts_with": 59,
+        "pct_charts_with": 26.94,
+        "fav_1": 69,
+        "n_1": 111,
+        "pct_1": 62.16,
+        "fav_0": 131,
+        "n_0": 275,
+        "pct_0": 47.64,
+        "diff_pp": 14.53,
+        "fisher_p_two_sided": 0.013109,
+        "mc_p_two_sided": 0.0061,
+        "bonf_p": 0.048798,
+        "significant_bonf_005": true
+      },
+      "dao_hoa": {
+        "n_charts_with": 87,
+        "pct_charts_with": 39.73,
+        "fav_1": 84,
+        "n_1": 169,
+        "pct_1": 49.7,
+        "fav_0": 116,
+        "n_0": 217,
+        "pct_0": 53.46,
+        "diff_pp": -3.75,
+        "fisher_p_two_sided": 0.47417,
+        "mc_p_two_sided": 0.434028,
+        "bonf_p": 1.0,
+        "significant_bonf_005": false
+      },
+      "co_than": {
+        "n_charts_with": 36,
+        "pct_charts_with": 16.44,
+        "fav_1": 31,
+        "n_1": 64,
+        "pct_1": 48.44,
+        "fav_0": 169,
+        "n_0": 322,
+        "pct_0": 52.48,
+        "diff_pp": -4.05,
+        "fisher_p_two_sided": 0.585589,
+        "mc_p_two_sided": 0.533923,
+        "bonf_p": 1.0,
+        "significant_bonf_005": false
+      }
+    },
+    "mean_cat_stars_fav_vs_unfav": {
+      "fav_mean": 6.285,
+      "unfav_mean": 6.403,
+      "mwu_p_two_sided": 0.625725
+    },
+    "mean_hung_stars_fav_vs_unfav": {
+      "fav_mean": 1.85,
+      "unfav_mean": 1.742,
+      "mwu_p_two_sided": 0.325177
+    }
+  },
+  "tn64_thong_can": {
+    "exact_518400_base_rate": {
+      "total_charts": 518400,
+      "has_loc": {
+        "charts": 145720,
+        "pct": 28.11
+      },
+      "has_truong_sinh": {
+        "charts": 159030,
+        "pct": 30.68
+      },
+      "has_kho_mo": {
+        "charts": 152375,
+        "pct": 29.39
+      },
+      "has_any_root": {
+        "charts": 354375,
+        "pct": 68.36
+      },
+      "vo_can_no_root": {
+        "charts": 164025,
+        "pct": 31.64
+      },
+      "has_all_3_roots": {
+        "charts": 6300,
+        "pct": 1.22
+      },
+      "expected_uniform_1_of_12_pct": 29.39,
+      "expected_uniform_3_of_12_pct": 68.36,
+      "by_day_master": {
+        "Giáp": {
+          "has_any_root_pct": 64.84,
+          "vo_can_pct": 35.16,
+          "has_loc_pct": 35.81
+        },
+        "Ất": {
+          "has_any_root_pct": 71.88,
+          "vo_can_pct": 28.12,
+          "has_loc_pct": 35.81
+        },
+        "Bính": {
+          "has_any_root_pct": 71.88,
+          "vo_can_pct": 28.12,
+          "has_loc_pct": 22.97
+        },
+        "Đinh": {
+          "has_any_root_pct": 64.84,
+          "vo_can_pct": 35.16,
+          "has_loc_pct": 22.97
+        },
+        "Mậu": {
+          "has_any_root_pct": 71.88,
+          "vo_can_pct": 28.12,
+          "has_loc_pct": 22.97
+        },
+        "Kỷ": {
+          "has_any_root_pct": 64.84,
+          "vo_can_pct": 35.16,
+          "has_loc_pct": 22.97
+        },
+        "Canh": {
+          "has_any_root_pct": 64.84,
+          "vo_can_pct": 35.16,
+          "has_loc_pct": 35.81
+        },
+        "Tân": {
+          "has_any_root_pct": 71.88,
+          "vo_can_pct": 28.12,
+          "has_loc_pct": 35.81
+        },
+        "Nhâm": {
+          "has_any_root_pct": 71.88,
+          "vo_can_pct": 28.12,
+          "has_loc_pct": 22.97
+        },
+        "Quý": {
+          "has_any_root_pct": 64.84,
+          "vo_can_pct": 35.16,
+          "has_loc_pct": 22.97
+        }
+      }
+    },
+    "ttt_empirical_tests": {
+      "natal_has_any_root": {
+        "n_charts_with": 160,
+        "pct_charts_with": 73.06,
+        "fav_1": 134,
+        "n_1": 273,
+        "pct_1": 49.08,
+        "fav_0": 66,
+        "n_0": 113,
+        "pct_0": 58.41,
+        "diff_pp": -9.32,
+        "fisher_p_two_sided": 0.116913,
+        "mc_p_two_sided": 0.080696,
+        "bonf_p": 0.161392,
+        "significant_bonf_005": false
+      },
+      "natal_has_loc": {
+        "n_charts_with": 86,
+        "pct_charts_with": 39.27,
+        "fav_1": 73,
+        "n_1": 151,
+        "pct_1": 48.34,
+        "fav_0": 127,
+        "n_0": 235,
+        "pct_0": 54.04,
+        "diff_pp": -5.7,
+        "fisher_p_two_sided": 0.297342,
+        "mc_p_two_sided": 0.234938,
+        "bonf_p": 0.469877,
+        "significant_bonf_005": false
+      },
+      "single_decade_xung_hits_root_vs_other": {
+        "fav_1": 6,
+        "n_1": 22,
+        "pct_1": 27.27,
+        "fav_0": 18,
+        "n_0": 66,
+        "pct_0": 27.27,
+        "diff_pp": 0.0,
+        "fisher_p_two_sided": 1.0
+      },
+      "single_decade_xung_hits_loc_vs_other": {
+        "fav_1": 2,
+        "n_1": 12,
+        "pct_1": 16.67,
+        "fav_0": 22,
+        "n_0": 76,
+        "pct_0": 28.95,
+        "diff_pp": -12.28,
+        "fisher_p_two_sided": 0.499568
+      }
+    }
+  }
+}

@@ -1,10 +1,21 @@
 // Composable cho YI-Lexicon API
 // Gọi backend: /api/yi-lexicon/...
 
+import { sessionToken } from "../stores/authStore.js";
+
 const API_BASE = (import.meta.env.VITE_API_BASE || "").trim().replace(/\/+$/, "");
 
+function _authHeaders(extra = {}) {
+  const h = { Accept: "application/json", ...extra };
+  if (sessionToken.value) h["X-Session-Token"] = sessionToken.value;
+  return h;
+}
+
 async function jget(path) {
-  const r = await fetch(`${API_BASE}${path}`, { headers: { Accept: "application/json" } });
+  const r = await fetch(`${API_BASE}${path}`, {
+    headers: _authHeaders(),
+    credentials: "include",
+  });
   if (!r.ok) throw new Error(`HTTP ${r.status}: ${path}`);
   return r.json();
 }
@@ -12,7 +23,8 @@ async function jget(path) {
 async function jpost(path, body = {}) {
   const r = await fetch(`${API_BASE}${path}`, {
     method: "POST",
-    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    headers: _authHeaders({ "Content-Type": "application/json" }),
+    credentials: "include",
     body: JSON.stringify(body)
   });
   if (!r.ok) {
@@ -80,7 +92,8 @@ export async function getCurrentReadingWeek() {
 async function jpatch(path, body = {}) {
   const r = await fetch(`${API_BASE}${path}`, {
     method: "PATCH",
-    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    headers: _authHeaders({ "Content-Type": "application/json" }),
+    credentials: "include",
     body: JSON.stringify(body)
   });
   if (!r.ok) {
@@ -163,7 +176,8 @@ export async function getRestoredFigures(corpusId, { status = null } = {}) {
 async function jpatch2(path, body = {}) {
   const r = await fetch(`${API_BASE}${path}`, {
     method: "PATCH",
-    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    headers: _authHeaders({ "Content-Type": "application/json" }),
+    credentials: "include",
     body: JSON.stringify(body)
   });
   if (!r.ok) throw new Error(`HTTP ${r.status}: ${path}`);

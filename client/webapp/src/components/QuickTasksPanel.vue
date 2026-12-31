@@ -104,9 +104,20 @@ function openTask(task, san = null) {
 function closeTask() {
   activeTask.value = null;
 }
+function onEscapeKey(e) {
+  if (e.key === "Escape" && activeTask.value !== null) {
+    closeTask();
+  }
+}
 // Bấm "＋ Hồ sơ" trong hộp thì trang đã sang mục khác: đóng hộp để không che mục ấy.
-onMounted(() => window.addEventListener("yi-nav-tab", closeTask));
-onBeforeUnmount(() => window.removeEventListener("yi-nav-tab", closeTask));
+onMounted(() => {
+  window.addEventListener("yi-nav-tab", closeTask);
+  window.addEventListener("keydown", onEscapeKey);
+});
+onBeforeUnmount(() => {
+  window.removeEventListener("yi-nav-tab", closeTask);
+  window.removeEventListener("keydown", onEscapeKey);
+});
 defineExpose({ openTask });
 </script>
 
@@ -198,7 +209,7 @@ defineExpose({ openTask });
     </div>
     </template>
 
-    <div v-if="activeTask === 'auspicious'" class="qt-modal" @click.self="closeTask">
+    <div v-if="activeTask === 'auspicious'" class="qt-modal" role="dialog" aria-modal="true" @click.self="closeTask">
       <div class="qt-modal-content qt-modal-wide">
         <button class="qt-close" @click="closeTask" aria-label="Đóng">✕</button>
         <AuspiciousDayPanel />
@@ -209,7 +220,7 @@ defineExpose({ openTask });
     <LifeOverviewModal v-if="activeTask === 'life'" @close="closeTask" />
 
     <!-- ─── Hộp: Tìm lại giờ sinh. Chọn xong một giờ thì trang đầu nhận (lib/gioSinhChon.js) và hộp tự đóng. ──── -->
-    <div v-if="activeTask === 'quiz'" class="qt-modal" @click.self="closeTask">
+    <div v-if="activeTask === 'quiz'" class="qt-modal" role="dialog" aria-modal="true" @click.self="closeTask">
       <div class="qt-modal-content qt-modal-wide qt-modal-doc">
         <button class="qt-close" aria-label="Đóng" @click="closeTask">✕</button>
         <TimGioSinh :ngay="quizSan.ngay" :gioi="quizSan.gioi" @chon="closeTask" />
@@ -217,7 +228,7 @@ defineExpose({ openTask });
     </div>
 
     <!-- ─── Modal: Marriage Compat ────────────────────── -->
-    <div v-if="activeTask === 'marriage'" class="qt-modal" @click.self="closeTask">
+    <div v-if="activeTask === 'marriage'" class="qt-modal" role="dialog" aria-modal="true" @click.self="closeTask">
       <div class="qt-modal-content">
         <button class="qt-close" @click="closeTask">✕</button>
         <h2>Hợp tuổi hôn nhân</h2>

@@ -522,9 +522,9 @@ describe("NhanTuongPanel", () => {
     expect(sent.face.thieu_ngu).toBe(true);
     expect(sent.face.mode).toBe("svg");
 
-    // Đủ 10 liên kết tải PDF công cộng trong phần tài liệu, có mô tả ngắn sạch mã máy
+    // Đủ 14 liên kết tải PDF công cộng trong phần tài liệu, có mô tả ngắn sạch mã máy
     const pdfLinks = [...host.querySelectorAll(".nt-pdf-quicklinks a")];
-    expect(pdfLinks.length).toBe(10);
+    expect(pdfLinks.length).toBe(14);
     for (const a of pdfLinks) {
       expect(a.querySelector(".nt-pdf-title")?.textContent.trim().length).toBeGreaterThan(5);
       expect(a.querySelector(".nt-pdf-sub")?.textContent.trim().length).toBeGreaterThan(10);
@@ -841,5 +841,27 @@ describe("NhanTuongPanel", () => {
     expect(host.querySelector(".nt-plan-progress-txt").textContent).toContain(
       `${habitSteps.length - 1}/${habitSteps.length}`,
     );
+  });
+
+  it("gắn ngăn SelfieDistanceLens mặc định đóng và giữ nhãn nút chính gọn 4 tầng", async () => {
+    await mountPanel();
+    const drawer = host.querySelector(".nt-selfie-drawer");
+    expect(drawer).not.toBeNull();
+    expect(drawer.open).toBe(false);
+    expect(drawer.textContent).toContain("Vì sao ảnh chụp gần làm lệch tỷ lệ mũi?");
+    const fingerDrawer = host.querySelector(".nt-finger-ratio-drawer");
+    expect(fingerDrawer).not.toBeNull();
+    expect(fingerDrawer.open).toBe(false);
+    expect(fingerDrawer.textContent).toContain("84,15%");
+    const whorlDrawer = host.querySelector(".nt-whorl-odds-drawer");
+    expect(whorlDrawer).not.toBeNull();
+    expect(whorlDrawer.open).toBe(false);
+    expect(whorlDrawer.textContent).toContain("27,35%");
+    const thanhAmDrawer = host.querySelector(".nt-thanh-am-drawer");
+    expect(thanhAmDrawer).not.toBeNull();
+    expect(thanhAmDrawer.open).toBe(false);
+    expect(thanhAmDrawer.textContent).toContain("Bản đồ Thanh × Âm");
+    const submitBtn = host.querySelector('button[type="submit"].nt-btn-primary');
+    expect(submitBtn.textContent.trim()).toBe("Phân tích: Hình < Khí < Thần < Tâm");
   });
 });

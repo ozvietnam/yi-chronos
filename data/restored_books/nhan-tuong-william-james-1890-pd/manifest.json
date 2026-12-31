@@ -1,0 +1,22 @@
+{
+  "book_id": "nhan-tuong-william-james-1890-pd",
+  "title_vi": "Cảm xúc & Cơ thể (William James, 1890)",
+  "title_orig": "The Principles of Psychology, Vol. II, Ch. XXV: The Emotions (1890)",
+  "author": "William James (1842–1910) · Project Gutenberg #57634",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "en",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-william-james-1890-v1.0.pdf",
+  "sources_http_200": [
+    "https://www.gutenberg.org/ebooks/57634",
+    "https://www.gutenberg.org/cache/epub/57634/pg57634.txt"
+  ],
+  "monograph_count": 6,
+  "total_pages": 9,
+  "pdf_pages": 9,
+  "pdf_bytes": 296893,
+  "chars": 8839
+}

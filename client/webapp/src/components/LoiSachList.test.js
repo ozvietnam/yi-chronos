@@ -62,4 +62,22 @@ describe("LoiSachList", () => {
     expect(host.textContent).toContain("Không có câu nào trong sổ khớp với lá này");
     expect(host.querySelectorAll("article.sg-cau").length).toBe(0);
   });
+
+  it("giữ 2 chữ số thập phân khi dưới 1% và gắn nhãn cùng điều kiện gốc khi trùng", async () => {
+    await dung({
+      loi_sach: [
+        CAU("hiem", "khen", 0.31),
+        CAU("sieu_hiem", "ta", 0.05, { cung_dieu_kien_voi: ["b", "c"] }),
+        CAU("don", "ta", 8.9, { cung_dieu_kien_voi: [] }),
+      ],
+      loi_sach_rong: [],
+      tom_dem: { narrative: "Lá này khớp 3 câu (3 câu trên tương ứng 2 điều kiện gốc khác nhau)." },
+    });
+    expect(host.textContent).toContain("Khoảng 0,31% lá số cũng có dấu hiệu này.");
+    expect(host.textContent).toContain("Khoảng 0,05% lá số cũng có dấu hiệu này.");
+    expect(host.textContent).toContain("Khoảng 8,9% lá số cũng có dấu hiệu này.");
+    const notes = host.querySelectorAll('[data-test="cung-dieu-kien-note"]');
+    expect(notes.length).toBe(1);
+    expect(notes[0].textContent).toContain("Cùng điều kiện gốc với 2 câu khác trong mục này");
+  });
 });
