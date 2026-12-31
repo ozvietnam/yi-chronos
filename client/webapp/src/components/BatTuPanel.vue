@@ -727,7 +727,7 @@ const doiGio1943Note = computed(() => {
         </div>
       </div>
       <p class="dv-note" data-test="ngu-hanh-base-rate-note">
-        <em>Tỷ lệ nền trên 518.400 lá Bát Tự (8 chữ gốc): 69,43% lá tự nhiên thiếu ít nhất 1 hành (chỉ 30,57% đủ cả 5 hành). Khuyết Kim/Mộc 20,37%, Thủy 19,75%, Hỏa 19,14%, riêng khuyết Thổ chỉ 7,72% (do 4/12 địa chi mang hành Thổ). Thiếu hành ở 8 chữ gốc rất thường gặp — bảng trên tính theo số độ có cộng Tàng Can để đọc sát hơn.</em>
+        <em>Tỷ lệ nền trên 518.400 lá Bát Tự (8 chữ gốc): 69,43% lá tự nhiên thiếu ít nhất 1 hành (chỉ 30,57% đủ cả 5 hành); Kim/Mộc 20,37%, Thủy 19,75%, Hỏa 19,14%, riêng Thổ 7,72%. Khi tính đủ Tàng Can 30°, tỷ lệ thực sự thiếu rơi xuống 18,71% (81,29% đủ cả 5 hành — tức 73,05% ca tưởng khuyết bề mặt đã có hành ẩn; riêng Thổ chỉ 0,44%). Ngoài ra, 42,13% lá tự nhiên có ít nhất 1 trụ (Năm/Tháng/Giờ) phạm Tuần Không Vong (16,67%/trụ).</em>
       </p>
 
       <!-- ── Cách Cục ────────────────────────────────────────────── -->
