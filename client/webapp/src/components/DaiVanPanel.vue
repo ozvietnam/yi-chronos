@@ -87,7 +87,7 @@ onMounted(loadOverview);
     </header>
 
     <div v-if="loading" class="dv-loading">Đang tải…</div>
-    <div v-if="error" class="dv-error"><p>{{ error }}</p></div>
+    <div v-if="error" class="dv-error" role="alert"><p>{{ error }}</p></div>
 
     <p v-if="tenPhaiDangChon">Tứ Hóa theo bảng: <b>{{ tenPhaiDangChon }}</b></p>
 
@@ -114,7 +114,7 @@ onMounted(loadOverview);
 
         <div v-if="busy[c.cycle_index]" class="dv-body"><p class="dv-loading">Đang tra nguồn…</p></div>
         <div v-else-if="expanded[c.cycle_index]" class="dv-body">
-          <p v-if="expanded[c.cycle_index].error" class="dv-error">{{ expanded[c.cycle_index].error }}</p>
+          <p v-if="expanded[c.cycle_index].error" class="dv-error" role="alert">{{ expanded[c.cycle_index].error }}</p>
           <template v-else>
             <p class="dv-thedung">{{ expanded[c.cycle_index].dien_giai_the_dung }}</p>
             <div v-if="litHoa(expanded[c.cycle_index]).length" class="dv-hoa-grid">

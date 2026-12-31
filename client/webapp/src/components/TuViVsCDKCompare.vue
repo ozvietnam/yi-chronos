@@ -201,7 +201,7 @@ const compareRows = computed(() => {
     </header>
 
     <p v-if="loading" class="cmp-loading">Đang tải dữ liệu 2 hệ quy chiếu…</p>
-    <p v-if="error" class="cmp-error">⚠ {{ error }}</p>
+    <p v-if="error" class="cmp-error" role="alert">⚠ {{ error }}</p>
 
     <div v-if="compareRows.length" class="cmp-table">
       <div class="cmp-row cmp-header">

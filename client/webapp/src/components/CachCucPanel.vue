@@ -84,7 +84,7 @@ onMounted(load);
     </div>
 
     <div v-if="loading" class="ccp-loading">Đang đối chiếu với sách...</div>
-    <div v-if="error" class="ccp-error"><p>{{ error }}</p></div>
+    <div v-if="error" class="ccp-error" role="alert"><p>{{ error }}</p></div>
 
     <!-- TAB 1: Cách cục -->
     <div v-if="activeTab === 'cach_cuc' && data" class="ccp-cach-cucs">

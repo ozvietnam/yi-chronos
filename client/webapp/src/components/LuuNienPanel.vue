@@ -114,7 +114,7 @@ onMounted(init);
       <button class="ln-refresh" @click="init" :disabled="loading">{{ loading ? "⏳" : "🔄" }}</button>
     </header>
 
-    <p v-if="error" class="ln-error">{{ error }}</p>
+    <p v-if="error" class="ln-error" role="alert">{{ error }}</p>
     <p v-if="tenPhaiDangChon">Tứ Hóa theo bảng: <b>{{ tenPhaiDangChon }}</b></p>
 
     <!-- Đẩu Quân banner (tất định) -->

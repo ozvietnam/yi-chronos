@@ -234,7 +234,7 @@ function mieuHamLine(reading) {
     <div v-if="loading" class="loading">
       Đang xem lá số của bạn...
     </div>
-    <div v-if="error" class="error">
+    <div v-if="error" class="error" role="alert">
       ⚠ {{ error }}
     </div>
 
