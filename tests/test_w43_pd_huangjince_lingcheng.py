@@ -172,9 +172,15 @@ def test_w43_domain_accuracy_and_scholarly_notes() -> None:
         "Thuyền Gia Trạch Chương",
         "Hà Tri Chương",
         "Huynh Đệ động hóa Quan Quỷ",
+        "vô Quan vô Quỷ",
+        "Ngũ–Nhị",
+        "Xướng Gia",
+        "Hồ Thuế",
         "Từ Điển 4 Cột",
     ):
         assert req in hj, f"Missing marker in Huangjince: {req}"
+    for bad_hj in ("Độc tĩnh", "Tứ–Nhị", "Ca Quán", "Xương Gia", "hay sinh cho nhau"):
+        assert bad_hj not in hj, f"Stale regression in Huangjince: {bad_hj}"
 
     lc = (_ROOT / "data" / "restored_books" / "phong-thuy-linh-thanh-tinh-nghia-skqs-pd" / "content.md").read_text(
         encoding="utf-8"
@@ -187,6 +193,15 @@ def test_w43_domain_accuracy_and_scholarly_notes() -> None:
         "540 năm",
         "Tụ Giảng",
         "Đô Quyền",
+        "Ngũ Thế",
+        "Tam Đình",
+        "Tý Long tác Ngọ hướng",
+        "3 Quẻ Âm Quí",
+        "Thái Cực Khuyên",
+        "Thai Tức tinh",
+        "cung Cửu Ngũ",
+        "một rãnh sâu",
+        "Tăng Văn Thuyên",
         "Ô nguyệt trầm giang",
         "Ma Trá",
         "Bình Phân 60 Long",
@@ -197,3 +212,5 @@ def test_w43_domain_accuracy_and_scholarly_notes() -> None:
         "Từ Điển 4 Cột",
     ):
         assert req in lc, f"Missing marker in Lingcheng: {req}"
+    for bad_lc in ("Tử Long", "Cửu Điệu", "Thái Cực Quyền", "Càn Ngũ", "Tăng Văn Suy", "Tam Đình (Hình · Khí · Ảnh)"):
+        assert bad_lc not in lc, f"Stale regression in Lingcheng: {bad_lc}"

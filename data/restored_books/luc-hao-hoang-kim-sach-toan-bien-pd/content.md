@@ -1,7 +1,7 @@
 <!-- page 1 -->
 # Hoàng Kim Sách Toàn Biên — Tổng Đoán Thiên Kim Phú & 33 Tiêu Mục Lục Hào (Bốc Phệ Chính Tông)
 
-Nguyên bản công cộng hiệu khảo theo *Bốc Phệ Chính Tông* (*trước đề minh Lưu Cơ — Lưu Bá Ôn*): toàn tập **Hoàng Kim Sách Toàn Biên** gồm **Tổng Đoán Thiên Kim Phú**, **30 chuyên đề chiêm đoán thực hành** *(từ Thiên Thời tới Ca Quán)* kèm **Phụ 1: Thuyền Gia Trạch Chương** và **Phụ 2: Hà Tri Chương** — bộ kinh điển tập đại thành của phép bói **Hỏa Châu Lâm · Nạp Giáp Lục Hào** lưu truyền xuyên suốt *Bốc Phệ Toàn Thư · Tăng San Bốc Dịch · Bốc Phệ Chính Tông*.
+Nguyên bản công cộng hiệu khảo theo *Bốc Phệ Chính Tông* (*trước đề minh Lưu Cơ — Lưu Bá Ôn*): toàn tập **Hoàng Kim Sách Toàn Biên** gồm **Tổng Đoán Thiên Kim Phú**, **30 chuyên đề chiêm đoán thực hành** *(từ Thiên Thời tới Xướng Gia)* kèm **Phụ 1: Thuyền Gia Trạch Chương** và **Phụ 2: Hà Tri Chương** — bộ kinh điển tập đại thành của phép bói **Hỏa Châu Lâm · Nạp Giáp Lục Hào** lưu truyền xuyên suốt *Bốc Phệ Toàn Thư · Tăng San Bốc Dịch · Bốc Phệ Chính Tông*.
 
 ## 1. Khảo Đính Bản Văn & Cương Lĩnh «Tổng Đoán Thiên Kim Phú» (Phần 1 · Quái Thân & Sinh Khắc)
 - **Vị trí lịch sử & cấu trúc 33 tiêu mục:** Được giới Lục Hào Minh–Thanh tôn làm khuôn vàng thước ngọc (*Bốc Phệ Toàn Thư · Bốc Phệ Chính Tông* thu nguyên văn; *Tăng San Bốc Dịch* dùng riêng thiên *Thiên Thời* thử nghiệm suốt 40 năm và bổ sung nhiều lời đính chính chú thích thực chiến). Toàn biên mở đầu bằng **Tổng Đoán Thiên Kim Phú** (định nghĩa mọi quy luật Sinh–Khắc–Chế–Hóa căn bản), triển khai thành **30 chuyên đề nhân sự – tự nhiên**, rồi khép lại bằng **Thuyền Gia Trạch Chương** (xem nhà thuyền trên sông nước) và **Hà Tri Chương** (bộ câu đối đáp nhanh).
@@ -18,7 +18,7 @@ Nguyên bản công cộng hiệu khảo theo *Bốc Phệ Chính Tông* (*trư�
 ## 2. «Tổng Đoán Thiên Kim Phú» (Phần 2) — Phi Phục · 13 Lệ Ứng Kỳ · Hồi Đầu Khắc & Lục Thú
 
 ### Quy Luật Phi Phục · Lục Thân & 13 Mốc Thời Gian Ứng Nghiệm Chính Xác
-- **Phi – Phục & Cách Đoán Lệch Nhật:** *Phục Thần thiếu đề bạt chung quy vô ích, Phi Thần không bị đẩy mở cũng luống công.* Dưới Phi Thần gặp **Tuần Không**, Phục Thần dễ xuất hiện (**Không hạ Phục Thần dị ư dẫn bạt**); Nhật–Hào hại nhau hay sinh cho nhau đều phân rõ hai chiều **Quân hại Thần** (tai họa thật) và **Thần khắc Quân** (chỉ mang tiếng xấu).
+- **Phi – Phục & Cách Đoán Lệch Nhật:** *Phục Thần thiếu đề bạt chung quy vô ích, Phi Thần không bị đẩy mở cũng luống công.* Dưới Phi Thần gặp **Tuần Không**, Phục Thần dễ xuất hiện (**Không hạ Phục Thần dị ư dẫn bạt**); Nhật–Hào hại nhau phân rõ hai chiều **Quân hại Thần** (tai họa thật) và **Thần khắc Quân** (chỉ mang tiếng xấu — *Nhật thương hào chân ly kỳ họa · Hào thương Nhật đồ thụ kỳ danh*).
 - **13 Phép Định Ứng Kỳ Trong Chú Thích Nguyên Bản:** *(Chú Thích Chính Văn Tổng Đoán Thiên Kim Phú)*
 
 | Trạng thái Hào Dụng / Hào Thế | Thời điểm ứng nghiệm sự việc | Ghi chú thực hành |
@@ -62,7 +62,7 @@ Nguyên bản công cộng hiệu khảo theo *Bốc Phệ Chính Tông* (*trư�
 - **Lời đính chính bất hủ của nguyên bản ở cuối Mục 7:** *Chương này vốn chỉ bàn việc trai xem cưới vợ (lấy Tài), gái xem lấy chồng (lấy Quan). Thầy bói đời sau không phân biệt rõ, hễ gặp người hỏi kén rể, cưới dâu, gả em gái, cưới chị dâu đều một mực lấy Quan làm chồng và Tài làm vợ thì sai lầm vô cùng — bằng chứng là câu Chị em dâu bất hòa do Quan động, Bố mẹ chồng – nàng dâu bất mục do Thê giao trùng! Người học bắt buộc phải lấy đúng Dụng Thần từng ngôi mà đoán chứ không thể đóng khung Quan–Tài!*
 
 ### Mục 8 · Sản Dục & Mục 9 · Tiến Nhân Khẩu
-- **Sản Dục (Mục 8):** Lấy **Tử Tôn** làm chủ xem trai hay gái (*Dương là con trai, Âm là con gái*, kèm chú thích nguyên bản *thiếu một đoạn giải thích Hồ Thuệ ngay đầu chương*); **Thanh Long gặp Thai động** ngày sinh cận kề, **Bạch Hổ gặp Tử giao trùng** báo thai đã tổn; phân biệt rõ **Bà Đỡ (xem ở 2 Gian Hào)** với **Vú Nuôi (xem riêng ở 1 hào Thê Tài — Huynh động tay chân kém dễ trộm đồ, Phụ hưng ít sữa sợ hại thai)**.
+- **Sản Dục (Mục 8):** Lấy **Tử Tôn** làm chủ xem trai hay gái (*Dương là con trai, Âm là con gái*, kèm chú thích nguyên bản *thiếu một đoạn giải thích Hồ Thuế ngay đầu chương*); **Thanh Long gặp Thai động** ngày sinh cận kề, **Bạch Hổ gặp Tử giao trùng** báo thai đã tổn; phân biệt rõ **Bà Đỡ (bản chính văn chép Hưu tương lưỡng gian nhi thôi — dị bản là Tu tương gian hợp gian sinh)** với **Vú Nuôi (xem riêng ở 1 hào Thê Tài — Huynh động tay chân kém dễ trộm đồ, Phụ hưng ít sữa sợ hại thai)**.
 - **Tiến Nhân Khẩu (Mục 9):** Gia nhân hay con nuôi lấy **Dụng Hào tĩnh hợp sinh Thế** làm tốt (*động tất khó giữ, thương ắt non yểu*); **Hào Gian** là người môi giới (nha nhân), kỵ Huynh Quỷ cùng động sợ bị lừa mất tiền mà không có người.
 
 ---
@@ -106,11 +106,11 @@ Nguyên bản công cộng hiệu khảo theo *Bốc Phệ Chính Tông* (*trư�
 
 | Hào vị | Bộ vị trong nhà & sân vườn | Dấu hiệu cát hung tiêu biểu |
 | :--- | :--- | :--- |
-| **Hào Sơ (1)** | Nền móng · Giếng nước · Gà vịt (*Dậu Kim*) · Mồ cạnh nhà (*Quỷ Mộ*) | Phi Thủy đừng bàn giếng; lâm Bạch Hổ gãy cầu; Dần Mộc mèo lành hết chuột; Độc tĩnh vô Quỷ trẻ nhỏ an hòa |
-| **Hào Nhị (2)** | Chính đường · Bếp nấu (*Táo*) · Xà ngang · Nồi chảo · Nhà vệ sinh | Hỏa Quan chu tước dễ hỏa hoạn; Mộc bị Kim xung vỡ nồi; Tuất Thổ chó sủa; Thổ xung nhà xí sụp hỏng |
+| **Hào Sơ (1)** | Nền móng · Giếng nước · Gà vịt (*Dậu Kim*) · Mồ cạnh nhà (*Quỷ Mộ*) | Hào Sơ không phải Thủy đừng bàn giếng (*phi Thủy hưu ngôn tỉnh*); lâm Bạch Hổ gãy cầu; Dần Mộc mèo lành hết chuột; vô Quan vô Quỷ trẻ nhỏ an hòa |
+| **Hào Nhị (2)** | Chính đường · Bếp nấu (*Táo*) · Xà ngang · Nồi chảo · Nhà vệ sinh | Hỏa Quan chu tước dễ hỏa hoạn; Mộc bị Kim xung vỡ nồi; Tuất Thổ chủ chuyện chó (*dĩ khuyển ngôn*); Thổ xung nhà xí sụp hỏng |
 | **Hào Tam (3)** | Cổng phòng · Giường chiếu (*Mão Mộc*) · Chuồng heo (*Hợi Thủy*) · Bàn thờ gia thần | Kim Quan làm vỡ lư hương; Mộc Quỷ Thanh Long làm mới bài vị; Hào Tứ xung Tam thành cửa đối cửa xuyên tâm |
 | **Hào Tứ (4)** | Cửa chính (*Hợp Hào 2*) · Chuồng dê (*Mùi*) · Nhà xí hàng xóm (*Huynh Đằng Xà*) | Tuần Không Nguyệt Phá không phải không có cửa mà là cửa hư hỏng; Huyền Vũ Quan cửa dột nát |
-| **Hào Ngũ (5)** | Chủ nhân · Nhân khẩu · Con cái · Đường xá (*Sửu Thổ = Trâu*) | Thế lâm Âm vị nữ làm chủ, Tài trì Thế rể ở rể; Tứ–Nhị tương xung vợ chồng ít ân tình |
+| **Hào Ngũ (5)** | Chủ nhân · Nhân khẩu · Con cái · Đường xá (*Sửu Thổ = Trâu*) | Thế lâm Âm vị nữ làm chủ, Tài trì Thế rể ở rể; Hào Ngũ chủ gia · nếu bị Hào Nhị xung khắc phá (**Ngũ–Nhị**) thì vợ chồng đương gia ít ân tình |
 | **Hào Lục (6)** | Đòn nóc (*Dương Mộc*) · Cột nhà (*Âm Mộc*) · Tường vách (*Thổ*) · Tổ phụ · Nô đinh | Hào 6 Quan Khố lấn là mồ xưa; Thân–Thế tại Lục tất rời tổ lập nghiệp; Dậu bị xung coi chừng vỡ nồi |
 
 ### Mục 21 · Phần Mộ · Mục 22–23 · Cầu Sư Học Quán & Mục 24 · Từ Tụng
@@ -127,11 +127,11 @@ Nguyên bản công cộng hiệu khảo theo *Bốc Phệ Chính Tông* (*trư�
 - **Tị Loạn & Đào Vong (Mục 25–26):** Khi loạn lạc tránh phương **Quan Quỷ (Hào Ngọ hướng Nam)**, tìm đến phương **Tử Tôn (Hào Tý hướng Bắc)**; **Tử Tôn trì Thế** dù đối mặt giặc cũng không gặp; người bỏ trốn ở **Mộc Chấn = kinh đô**, **Kim Đoài = chùa miếu**, **Quỷ Mộ = am miếu**, **Mộc hưng Thủy = đi thuyền**; **Quy Hồn quẻ** Dụng sinh hợp không bắt cũng tự về, **Du Hồn** trốn lánh cực kỹ.
 - **Thất Thoát (Mục 27) + Tân Tăng Đậu Chẩn:** Lấy **Thê Tài** làm đồ mất; xét sáu hào tìm vị trí: **Sơ = giếng · Nhị = bếp · Tam = phòng kín · Tứ = cửa · Ngũ = đường · Lục = đòn nóc**; phân định **Nội Quái = người nhà**, **Tha Quái = trộm ngoài** (*Càn Quỷ Đằng Xà = gã đàn ông gầy cao Tây Bắc; Tốn Quan Bạch Hổ = bà đàn bà mập Đông Nam*); **Thanh Long / Bạch Hổ** luận luôn trong phần phụ **Tân Tăng Đậu Chẩn** (*nốt đậu mùa chuộng Quan an Dụng vượng, Tử Tôn phát hiện không thuốc tự khỏi, Bạch Hổ + Kỵ Sát nặng nguy*).
 
-### Xuất Hành (Mục 28) · Hành Nhân (Mục 29) · Chu Thuyền (Mục 30) · Ca Quán (Mục 31) & Phụ 1 · Thuyền Gia Trạch Chương
+### Xuất Hành (Mục 28) · Hành Nhân (Mục 29) · Chu Thuyền (Mục 30) · Xướng Gia (Mục 31) & Phụ 1 · Thuyền Gia Trạch Chương
 - **Xuất Hành & Hành Nhân (Mục 28–29):** **Phụ = Hành Lý · Tài = Lộ Phí · Gian Hào = Bạn Đồng Hành**; **Thổ ngộ Phúc** tiện đường bộ, **Thế Tuần Không** lợi cho thầy Cửu Lưu đi xa; **Dụng Hào (Hành Nhân) động** thì đã khởi hành, **Tĩnh** chưa muốn về, **Động hóa Thoái Thần** đi rồi lại quay về, **Phục dưới Tài ở Ứng** tất đi ở rể nhà khác!
-- **Chu Thuyền (Mục 30) · Ca Quán (Mục 31) & Thuyền Gia Trạch Chương (Phụ 1):**
+- **Chu Thuyền (Mục 30) · Xướng Gia (Mục 31) & Thuyền Gia Trạch Chương (Phụ 1):**
 - Chiêm mua thuyền hay ở trên thuyền xem **Mục 30** và **Phụ 1**: *Thanh Long Phụ Mẫu · Bạch Hổ Thê Tài làm thuyền hộ*; **Hào Sơ** là mũi thuyền (**Thanh Long · Tử Tôn** vượng), **Hào Nhị** là ván liệp mộc (*kỵ Đằng Xà Chu Tước*), **Hào Tam** là miệng khoang, **Hào Tứ** là cột buồm, **Hào Ngũ** là dây buồm (*Mao Lãm*), **Hào Lục** là bánh lái / cổng lái (**Phúc Đức** giao trùng)!
-- **Mục 31** (*Ca Quán / Xướng Gia*) lấy Tài & Quan không thể thiếu một, kỵ Lục Xung, chuộng Lục Hợp, kết bằng lời bình: *Năng tương huyền lý dĩ thôi tường, chân nãi hoàng kim nhi bất dịch* (*câu kết trọn toàn thiên Hoàng Kim Sách trước hai Phụ Chương*).
+- **Mục 31** (*Xướng Gia*) lấy Tài & Quan không thể thiếu một, kỵ Lục Xung, chuộng Lục Hợp, kết bằng lời bình: *Năng tương huyền lý dĩ thôi tường, chân nãi hoàng kim nhi bất dịch* (*câu kết trọn toàn thiên Hoàng Kim Sách trước hai Phụ Chương*).
 
 ---
 
@@ -140,9 +140,9 @@ Nguyên bản công cộng hiệu khảo theo *Bốc Phệ Chính Tông* (*trư�
 
 ### Tinh Hoa Phản Xạ Nhanh Trong «Hà Tri Chương» (~48 Câu Vấn Đáp Trực Giác)
 - **Gia đạo & Con cái:** *Cha mẹ đau bệnh:* Bạch Hổ lâm hào kiêm Hình Khắc; *Không con nối dõi:* 6 hào vắng bóng Phúc Thần; *Vợ có thai:* Thanh Long Tài lâm Thiên Hỷ; *Tăng nhân khẩu:* Thanh Long đắc vị giữ Tài; *Giàu có lớn:* Tài vượng cư Khố; *Ruộng đất tăng:* Câu Trần nhập địa gặp Tử Tôn!
-- **Nhà cửa & Phong thủy Âm Trạch:** *Nhà mới:* Phụ nhập Thanh Long vượng tướng; *Nhà nát:* Phụ nhập Bạch Hổ hưu tù; *Bếp nứt/Nồi thủng:* Huyền Vũ nhập Thủy gặp Quỷ; *Mộ bị gió thổi:* Bạch Hổ Không Vong ở Tốn–Tỵ; *Mộ bị nước ngập:* Bạch Hổ Không Vong gặp Hợi–Tý; *Mất hương hỏa:* 6 hào không Hỏa; *Mất phong thủy:* 6 hào không Thủy!
+- **Nhà cửa & Phong thủy Âm Trạch:** *Nhà mới:* Phụ nhập Thanh Long vượng tướng; *Nhà nát:* Phụ nhập Bạch Hổ hưu tù; *Bếp nứt/Nồi thủng:* Huyền Vũ nhập Thủy gặp Quỷ; *Mộ bị gió thổi:* Bạch Hổ Không Vong ở Tốn–Tỵ; *Mộ bị nước ngập:* Bạch Hổ Không Vong gặp Hợi–Tý; *Mất hương hỏa:* 6 hào không Hỏa (*bản in lưu truyền chép nhầm chữ Hữu thành Không ở vế trước Không Thủy*); *Mất phong thủy:* 6 hào không Thủy!
 - **Kiện tụng, Trộm cắp & Gia súc:** *Trộm từ ngoài đến:* Huyền Vũ lâm Tài Quỷ vượng phù; *Mất trâu:* Hào Ngũ Sửu Quỷ rơi Không; *Mất gà:* Hào Sơ đới Quỷ Huyền Vũ; *Không trâu heo / không chó gà:* Sửu–Hợi / Dậu–Tuất đôi ngôi cùng Không!
-- **Tai họa & Lời kết răn thầy bói:** Từ chuyện gà gáy lạ (Đằng Xà vào Dậu), chó sủa ma (Đằng Xà vào Tuất + Quỷ) tới **tai nạn sông nước** (*Huyền Vũ nhập Thủy Sát lâm Quỷ*), tác giả khép trọn bộ bằng hai câu tự trào cảnh tỉnh: *Tiên nhân tạo xuất Hà Tri Chương, lưu dữ hậu nhân tác phạn nang* (Tiền nhân viết ra *Hà Tri Chương* làm túi cơm cho hậu bối, nên hễ thầy bói cầm sách đoán cát hung phải xét tường tận từng câu chứ đừng buông lời phỏng chừng!).
+- **Tai họa & Lời kết răn thầy bói:** Từ chuyện gà gáy lạ (Đằng Xà vào Dậu), chó sủa ma (Đằng Xà vào Tuất + Quỷ) tới **tai nạn sông nước** (*Huyền Vũ nhập Thủy Sát lâm Quỷ*), tác giả khép trọn bộ bằng hai câu tự trào cảnh tỉnh: *Tiên nhân tạo xuất Hà Tri Chương, lưu dữ hậu nhân tác phạn nang* (Bậc tiên nhân viết ra *Hà Tri Chương* làm túi cơm cho hậu bối, nên hễ thầy bói cầm sách đoán cát hung phải xét tường tận từng câu chứ đừng buông lời phỏng chừng!).
 
 ### Đặt «Hoàng Kim Sách Toàn Biên» Vào Dòng Chảy Thực Chứng Của Lục Hào Hỏa Châu Lâm
 | Tiêu chí đối chiếu | Hỏa Châu Lâm *(Ma Y · Tống)* | Hoàng Kim Sách Toàn Biên *(Bốc Phệ Chính Tông)* | Tăng San Bốc Dịch *(Dã Hạc · Thanh)* |
@@ -166,5 +166,5 @@ Nguyên bản công cộng hiệu khảo theo *Bốc Phệ Chính Tông* (*trư�
 | **Thuyền Gia Trạch & Hà Tri Chương** | Hai phụ chương xem nhà thuyền và bảng đoán nhanh | Phối 6 hào thành mũi thuyền, ván mạn, khoang, cột buồm, dây lái và ~48 cặp câu hỏi nhanh **Hà Tri Nhân Gia** | Mở rộng phép Lục Hào sang đời sống sông nước và phản xạ tra nhanh hàng ngày |
 
 ### Chuẩn Bảo Toàn Nguyên Bản «Bốc Phệ Chính Tông»
-- **Đầy đủ trọn 33 tiêu mục từ chữ đầu tới câu kết:** Ấn bản bao quát toàn bộ **Tổng Đoán Thiên Kim Phú** (kèm đoạn chú 13 lệ hạn ứng), trọn **30 chuyên đề từ Thiên Thời tới Xương Gia** (kèm *Tân Tăng Gia Trạch Sưu Tinh*, *Tân Tăng Đậu Chẩn*), và hai phụ lục **Thuyền Gia Trạch Chương** & **Hà Tri Chương**; bảo lưu minh bạch cả 4 chú thích đính chính/khuyết văn trong nguyên bản (*câu mất chữ ở Sản Dục và Phần Mộ, lời răn Dụng Thần Hôn Nhân Chương 7, phân biệt Huynh khắc Thế Chương 19*).
+- **Đầy đủ trọn 33 tiêu mục từ chữ đầu tới câu kết:** Ấn bản bao quát toàn bộ **Tổng Đoán Thiên Kim Phú** (kèm đoạn chú 13 lệ hạn ứng), trọn **30 chuyên đề từ Thiên Thời tới Xướng Gia** (kèm *Tân Tăng Gia Trạch Sưu Tinh*, *Tân Tăng Đậu Chẩn*), và hai phụ lục **Thuyền Gia Trạch Chương** & **Hà Tri Chương**; bảo lưu minh bạch cả 4 chú thích đính chính/khuyết văn trong nguyên bản (*câu mất chữ ở Sản Dục và Phần Mộ, lời răn Dụng Thần Hôn Nhân Chương 7, phân biệt Huynh khắc Thế Chương 19*).
 - **Kết nối khép kín bộ Tứ Đại Kinh Điển Lục Hào trong Thư viện Cổ tịch:** Đặt *Hoàng Kim Sách Toàn Biên* cạnh *Kinh Thị Dịch Truyện (Hán)*, *Hỏa Châu Lâm (Tống)* và *Tăng San Bốc Dịch (Thanh)* tạo trọn vẹn mạch truyền thừa 2.000 năm của Dịch bốc học Nạp Giáp!
