@@ -56,6 +56,21 @@ def test_linh_ky_kinh_pdf_clean_full_width_and_125_hexagrams() -> None:
     for pat in (r"\bADR-\d+", r"founder", r"iron[\s_]rule", r"/Users/", r"\.py\b|\.vue\b|\.json\b", r"`", r"<!--", r"\*", r"==", r":\s*-\s+", r"<->", r"file://"):
         assert not re.search(pat, full_txt, re.I), f"Rò mẫu {pat}"
     # Khóa chống WeasyPrint bỏ qua <ol start="N"> lặp "1. 017 ·" ... "1. 113 ·"
+    # (fitz tách marker thành dòng riêng "1.", nên phải kiểm cả dòng marker độc lập lẫn ghép dòng)
+    assert not re.search(r"^\s*\d+\.\s*$", full_txt, re.M), "PDF còn dòng đánh số <ol> độc lập (ví dụ '1.')"
     assert not re.search(r"(?:^|\n)\s*1\.\s+0\d\d\s*·|(?:^|\n)\s*1\.\s+1\d\d\s*·", full_txt), "Lặp đánh số 1. trước mã quẻ"
     assert not any("Menlo" in str(f[3]) for pg in doc for f in pg.get_fonts()), "PDF dùng Menlo"
-    assert b"beginbfchar\nendbfchar" not in _PDF_PATH.read_bytes(), "PDF chứa /ToUnicode <> rỗng"
+    # Giải nén từng stream /ToUnicode thật (không quét byte nén FlateDecode)
+    tounicode_xrefs = {
+        int(m.group(1))
+        for pg in doc
+        for f in pg.get_fonts()
+        for m in [re.search(r"/ToUnicode\s+(\d+)\s+0\s+R", doc.xref_object(f[0]))]
+        if m
+    }
+    assert tounicode_xrefs, "PDF thiếu bảng /ToUnicode"
+    for xref in sorted(tounicode_xrefs):
+        stream = doc.xref_stream(xref) or b""
+        assert stream, f"/ToUnicode xref {xref} rỗng"
+        assert b"beginbfchar\nendbfchar" not in stream, f"/ToUnicode xref {xref} chứa cặp bfchar rỗng"
+        assert not re.search(rb"\b0\s+beginbfchar\b", stream), f"/ToUnicode xref {xref} có 0 bfchar"
