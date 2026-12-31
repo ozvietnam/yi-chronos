@@ -162,3 +162,76 @@ def test_clean_search_snippet_handles_arrows_tables_quotes_and_linear_time():
     restored_books._clean_search_snippet("---\n" * 4000)
     assert (time.perf_counter() - t0) < 0.05
 
+
+def test_restored_books_and_wiki_search_fail_closed_and_set_vary_headers(library, monkeypatch):
+    import api.auth as api_auth
+    import api.main as api_main
+
+    _book(
+        library,
+        "sach-pd",
+        {"title_vi": "Sách PD", "pages": 1, "public_domain": True, "source_license_spdx": "PUBLIC-DOMAIN"},
+    )
+    (library / "sach-pd" / "content.md").write_text("Nội dung công cộng Thái Ất.", encoding="utf-8")
+    _book(
+        library,
+        "sach-noi-bo",
+        {"title_vi": "Sách Nội Bộ", "pages": 1, "public_domain": False, "source_license_spdx": "UNKNOWN"},
+    )
+    (library / "sach-noi-bo" / "content.md").write_text("Nội dung mật chỉ owner.", encoding="utf-8")
+
+    assert not hasattr(api_main, "_is_owner_request")
+    client = TestClient(app)
+    expected_vary = {"cookie", "authorization", "x-session-token"}
+
+    def _vary_tokens(resp) -> set[str]:
+        return {part.strip().lower() for part in resp.headers.get("vary", "").split(",") if part.strip()}
+
+    # 1. Auth lỗi -> fail-closed như khách, không HTTP 500
+    def _boom(_request):
+        raise RuntimeError("auth store unavailable")
+
+    monkeypatch.setattr(api_auth, "get_current_user", _boom)
+
+    r_list = client.get("/api/library/restored-books/list")
+    assert r_list.status_code == 200
+    assert [b["book_id"] for b in r_list.json()["books"]] == ["sach-pd"]
+    assert expected_vary <= _vary_tokens(r_list)
+    assert "public" in r_list.headers["cache-control"]
+
+    r_403 = client.get("/api/library/restored-books/sach-noi-bo/content")
+    assert r_403.status_code == 403
+    assert expected_vary <= _vary_tokens(r_403)
+    assert r_403.headers["cache-control"] == "private, no-store"
+
+    r_pd = client.get("/api/library/restored-books/sach-pd/content")
+    assert r_pd.status_code == 200
+    assert expected_vary <= _vary_tokens(r_pd)
+    assert "public" in r_pd.headers["cache-control"]
+
+    r_search = client.get("/api/library/restored-books/search?q=Nội%20dung")
+    assert r_search.status_code == 200
+    assert [h["book_id"] for h in r_search.json()["hits"]] == ["sach-pd"]
+    assert expected_vary <= _vary_tokens(r_search)
+    assert "public" in r_search.headers["cache-control"]
+
+    r_wiki = client.get("/api/yi-wiki/search?q=Thái%20Ất")
+    assert r_wiki.status_code == 200
+    assert r_wiki.json()["passages"] == []
+    assert expected_vary <= _vary_tokens(r_wiki)
+    assert "private" not in r_wiki.headers.get("cache-control", "")
+
+    # 2. Owner -> thấy non-PD và luôn gắn private, no-store + Vary
+    monkeypatch.setattr(api_auth, "get_current_user", lambda _req: {"role": "owner", "email": "owner@local"})
+
+    r_owner_content = client.get("/api/library/restored-books/sach-noi-bo/content")
+    assert r_owner_content.status_code == 200
+    assert expected_vary <= _vary_tokens(r_owner_content)
+    assert r_owner_content.headers["cache-control"] == "private, no-store"
+
+    r_owner_search = client.get("/api/library/restored-books/search?q=Nội%20dung")
+    assert r_owner_search.status_code == 200
+    assert {h["book_id"] for h in r_owner_search.json()["hits"]} == {"sach-pd", "sach-noi-bo"}
+    assert expected_vary <= _vary_tokens(r_owner_search)
+    assert r_owner_search.headers["cache-control"] == "private, no-store"
+
