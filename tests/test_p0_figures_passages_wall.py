@@ -22,20 +22,37 @@ def test_figures_route_blocks_traversal_non_images_and_non_public_corpora(tmp_pa
     priv_dir.mkdir(parents=True)
     (pub_dir / "ha_do.png").write_bytes(b"\x89PNG\r\n\x1a\n")
     (pub_dir / "secret.md").write_text("INTERNAL_MD", encoding="utf-8")
+    (pub_dir / "ok.svg").write_text("<svg><script>alert(1)</script></svg>", encoding="utf-8")
+    (pub_dir / ".hidden.png").write_bytes(b"\x89PNG\r\n\x1a\n")
     (priv_dir / "fig1.png").write_bytes(b"\x89PNG\r\n\x1a\n")
+    (priv_dir / "raw.txt").write_text("RAW_OCR_SECRET", encoding="utf-8")
     (tmp_path / "outside.png").write_bytes(b"\x89PNG\r\n\x1a\n")
     (pub_dir / "sym.png").symlink_to(tmp_path / "outside.png")
+    (pub_dir / "cross_corpus.png").symlink_to(priv_dir / "fig1.png")
+    (pub_dir / "to_txt.png").symlink_to(priv_dir / "raw.txt")
 
     with patch.object(main_mod, "_YI_ROOT", tmp_path), patch.object(main_mod, "_FIGURES_ROOT", root):
         with patch("api.auth.get_current_user", return_value=None):
             assert client.get("/figures/thieu-khang-tiet-tq/figures/ha_do.png").status_code == 200
             assert client.get("/figures/thieu-khang-tiet-tq/figures/ha_do.png").headers.get("x-content-type-options") == "nosniff"
             assert client.get("/figures/thieu-khang-tiet-tq/figures/secret.md").status_code == 404
+            assert client.get("/figures/thieu-khang-tiet-tq/figures/ok.svg").status_code == 404
+            assert client.get("/figures/thieu-khang-tiet-tq/figures/.hidden.png").status_code == 404
             assert client.get("/figures/thieu-khang-tiet-tq/figures/sym.png").status_code == 404
+            assert client.get("/figures/thieu-khang-tiet-tq/figures/cross_corpus.png").status_code == 404
+            assert client.get("/figures/thieu-khang-tiet-tq/figures/to_txt.png").status_code == 404
             assert client.get("/figures/thieu-khang-tiet-tq/figures/..%2F..%2Foutside.png").status_code == 404
-            assert client.get("/figures/internal-book/figures/fig1.png").status_code == 403
-            assert client.get("/api/yi-wiki/figures?corpus_id=thieu-khang-tiet-tq").status_code == 200
-            assert client.get("/api/yi-wiki/figures?corpus_id=internal-book").status_code == 403
+            r_403_fig = client.get("/figures/internal-book/figures/fig1.png")
+            assert r_403_fig.status_code == 403
+            assert "Cookie" in r_403_fig.headers.get("vary", "")
+            assert r_403_fig.headers.get("cache-control") == "private, no-store"
+            r_pub_list = client.get("/api/yi-wiki/figures?corpus_id=thieu-khang-tiet-tq")
+            assert r_pub_list.status_code == 200
+            assert [x["filename"] for x in r_pub_list.json()["figures"]] == ["ha_do.png"]
+            r_403_list = client.get("/api/yi-wiki/figures?corpus_id=internal-book")
+            assert r_403_list.status_code == 403
+            assert "Cookie" in r_403_list.headers.get("vary", "")
+            assert r_403_list.headers.get("cache-control") == "private, no-store"
             assert client.get("/api/yi-wiki/figures?corpus_id=bad..id").status_code == 400
 
         with patch("api.auth.get_current_user", return_value={"user_id": 2, "role": "user"}):
