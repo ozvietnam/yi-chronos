@@ -21,7 +21,7 @@ if str(ROOT) not in sys.path:
 
 from scripts.build_pd_research_library_editions import _clean_md_for_reader  # noqa: E402
 SRC_DIR = ROOT / "docs/nghien-cuu-bat-tu"
-OUT_PDF = ROOT / "data/published/bat-tu-thuc-chung-tong-hop-v11.0.pdf"
+OUT_PDF = ROOT / "data/published/bat-tu-thuc-chung-tong-hop-v12.0.pdf"
 EDITION_DATE = "12/2026"
 
 CHAPTERS: tuple[tuple[str, str], ...] = (
@@ -56,6 +56,9 @@ CHAPTERS: tuple[tuple[str, str], ...] = (
     ("28-KIEM-DINH-8-SAO-THAN-SAT-VA-THONG-CAN-518400-BO.md", "Chương 28 — Kiểm Định 8 Sao Thần Sát & Thông Căn Trên 518.400 Bộ"),
     ("29-KIEM-TOAN-249-LUAT-SO-DOI-SONG-VA-BO-NGAY-29-31.md", "Chương 29 — Kiểm Toán 249 Luật Sổ Đời Sống & Lỗi Bỏ Ngày 29–31"),
     ("30-KIEM-DINH-36-SAO-THAN-SAT-VA-NAP-AM-518400-BO.md", "Chương 30 — Khép Kín 36/36 Sao Thần Sát & Kiểm Định Nạp Âm"),
+    ("31-KIEM-DINH-CUM-LA-NAP-AM-NAM-DAI-VAN-VA-LUC-XUNG.md", "Chương 31 — Kiểm Định Cụm Lá Nạp Âm Năm–Đại Vận vs Lục Xung"),
+    ("32-THIEN-LECH-DO-DAI-GHI-CHEP-VA-THU-TU-LOI-BINH-386-DONG.md", "Chương 32 — Thiên Lệch Độ Dài Ghi Chép & Thứ Tự Lời Bình"),
+    ("33-DAU-TRUONG-4-QUY-TAC-SACH-CUM-VA-THU-TU-TIEU-SU.md", "Chương 33 — Đấu Trường 4 Quy Tắc Sạch Cụm & Thứ Tự Tiểu Sử"),
 )
 
 CSS = """
@@ -104,8 +107,8 @@ hr { border:none; border-top:1px solid #e0d4b8; margin:.9em 0; }
 """
 
 COVER = """---
-title: "BÁT TỰ THỰC CHỨNG — TỔNG TẬP NGHIÊN CỨU v11.0"
-subtitle: "30 Chuyên Khảo Đo Đạc JPL DE440s, Tỷ Lệ Nền 518.400 Bộ, Kiểm Định Trích Thiên Tủy, 36 Sao Thần Sát & Nạp Âm"
+title: "BÁT TỰ THỰC CHỨNG — TỔNG TẬP NGHIÊN CỨU v12.0"
+subtitle: "33 Chuyên Khảo Đo Đạc JPL DE440s, Tỷ Lệ Nền 518.400 Bộ, Kiểm Định Trích Thiên Tủy, 36 Sao Thần Sát, Nạp Âm & Đấu Trường 4 Quy Tắc"
 author: "Viện Bát Tự Thực Chứng · YI-CHRONOS"
 date: "{date}"
 lang: vi
