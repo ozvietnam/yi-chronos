@@ -1,7 +1,7 @@
 <script setup>
 import { computed, ref } from "vue";
 
-// Mười một câu đọc gợi ý dài khoảng 5 giây để người dùng thoải mái khi bấm đo nhịp giọng.
+// Mười bốn câu đọc gợi ý dài khoảng 5 giây để người dùng thoải mái khi bấm đo nhịp giọng.
 // Thuần giao diện tạm trong bộ nhớ: không ghi âm, không lưu trữ, không gửi máy chủ.
 const PROMPTS = [
   {
@@ -91,6 +91,30 @@ const PROMPTS = [
     tip: "Gợi ý theo Seneca · Tâm An (1889 — trì hoãn phản ứng lúc nóng giận).",
     pace: "Hít sâu chậm 1 nhịp · Phát âm dịu đều · Thả lỏng vai cuối câu",
     wave: [0.26, 0.52, 0.58, 0.22, 0.56, 0.52, 0.24],
+  },
+  {
+    id: "hoc-ky",
+    label: "Học Ký hỏi rõ",
+    text: "Chậm rãi nghe hết ý người nói rồi mới hỏi lại cho rõ và êm dịu.",
+    tip: "Gợi ý theo Lễ Ký · Học Ký (lắng nghe đủ trước khi đặt câu hỏi).",
+    pace: "Nghe trọn câu trước khi đáp · Giữ âm lượng đều · Thu hơi êm",
+    wave: [0.28, 0.58, 0.62, 0.26, 0.6, 0.54, 0.26],
+  },
+  {
+    id: "cicero",
+    label: "Cicero giọng ấm",
+    text: "Giọng nói rõ mà không gấp gáp; biết lắng nghe người đối diện nói trọn câu.",
+    tip: "Gợi ý theo Cicero · Phong Thái (1892 — giọng trò chuyện sáng rõ, không chen lời).",
+    pace: "Giữ giọng trầm vừa · Ngắt gọn sau dấu chấm phẩy · Đáp thong thả",
+    wave: [0.3, 0.62, 0.6, 0.24, 0.64, 0.56, 0.28],
+  },
+  {
+    id: "quintilian",
+    label: "Quintilian nghỉ nhịp",
+    text: "Dừng nhẹ giữa hai vế câu để hơi thở thư thả và từng chữ tròn sáng.",
+    tip: "Gợi ý theo Quintilian · Cử Chỉ (1903 — nhịp nghỉ tự nhiên nuôi âm sắc rõ ràng).",
+    pace: "Thả lỏng cổ họng · Nghỉ đúng 1 nhịp giữa câu · Kết tròn chữ",
+    wave: [0.28, 0.6, 0.66, 0.2, 0.62, 0.6, 0.28],
   },
 ];
 

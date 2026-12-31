@@ -5,7 +5,7 @@ import { resolve } from "node:path";
 import VoiceReadingPrompts from "./VoiceReadingPrompts.vue";
 
 describe("VoiceReadingPrompts", () => {
-  it("hiện sẵn 11 gợi ý câu đọc 5 giây kèm sơ đồ nhịp SVG và đổi nội dung khi chọn", async () => {
+  it("hiện sẵn 14 gợi ý câu đọc 5 giây kèm sơ đồ nhịp SVG và đổi nội dung khi chọn", async () => {
     const host = document.createElement("div");
     document.body.appendChild(host);
     const app = createApp(VoiceReadingPrompts);
@@ -13,7 +13,7 @@ describe("VoiceReadingPrompts", () => {
     await nextTick();
 
     const buttons = [...host.querySelectorAll("button.vrp-chip")];
-    expect(buttons).toHaveLength(11);
+    expect(buttons).toHaveLength(14);
     expect(host.querySelectorAll("svg.vrp-svg rect.vrp-bar")).toHaveLength(7);
     expect(buttons[0].getAttribute("aria-pressed")).toBe("true");
     expect(host.querySelector(".vrp-quote")?.textContent).toContain("tâm tôi bình tĩnh");
@@ -77,6 +77,24 @@ describe("VoiceReadingPrompts", () => {
     expect(buttons[10].getAttribute("aria-pressed")).toBe("true");
     expect(host.querySelector(".vrp-quote")?.textContent).toContain("Chậm lại hai nhịp");
     expect(host.querySelector(".vrp-tip")?.textContent).toContain("Seneca");
+
+    buttons[11].click();
+    await nextTick();
+    expect(buttons[11].getAttribute("aria-pressed")).toBe("true");
+    expect(host.querySelector(".vrp-quote")?.textContent).toContain("hỏi lại cho rõ");
+    expect(host.querySelector(".vrp-tip")?.textContent).toContain("Học Ký");
+
+    buttons[12].click();
+    await nextTick();
+    expect(buttons[12].getAttribute("aria-pressed")).toBe("true");
+    expect(host.querySelector(".vrp-quote")?.textContent).toContain("không gấp gáp");
+    expect(host.querySelector(".vrp-tip")?.textContent).toContain("Cicero");
+
+    buttons[13].click();
+    await nextTick();
+    expect(buttons[13].getAttribute("aria-pressed")).toBe("true");
+    expect(host.querySelector(".vrp-quote")?.textContent).toContain("hơi thở thư thả");
+    expect(host.querySelector(".vrp-tip")?.textContent).toContain("Quintilian");
 
     app.unmount();
     host.remove();
