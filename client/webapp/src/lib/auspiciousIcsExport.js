@@ -87,7 +87,7 @@ function safeStampDate(nowDate) {
   return nowDate instanceof Date && !Number.isNaN(nowDate.getTime()) ? nowDate : new Date();
 }
 
-const TET_2027_MILESTONE =
+export const TET_2027_MILESTONE =
   "Mốc thiên văn Đinh Mùi 2027: Lập Xuân 04/02/2027 08:45:59 · 29 Chạp là 05/02/2027 (không có đêm 30) · Mùng 1 Tết 06/02/2027.";
 
 function tet2027MilestoneNote(isoDate) {
