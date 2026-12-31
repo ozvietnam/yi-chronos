@@ -152,7 +152,7 @@ def _build_cached_overview() -> dict[str, Any]:
 _STATIC_CATALOG_CACHE_CONTROL = "public, max-age=300, stale-while-revalidate=600"
 
 
-_ETAG_TOKEN_RE = re.compile(r'W/"(?:\\.|[^"\\])*"|"(?:\\.|[^"\\])*"')
+_MAX_IF_NONE_MATCH_LEN = 8192
 
 
 @lru_cache(maxsize=1)
@@ -168,16 +168,53 @@ def _build_cached_overview_bytes() -> tuple[bytes, str]:
 
 
 def _etag_matches(if_none_match: str | None, etag: str) -> bool:
-    """So khớp yếu theo RFC 9110 §13.1.2 (bỏ qua dấu phẩy nằm trong ngoặc kép)."""
+    """So khớp yếu theo RFC 9110 §13.1.2, quét tuyến tính O(n) chống ReDoS."""
     if not if_none_match:
         return False
     raw = if_none_match.strip()
+    if not raw or len(raw) > _MAX_IF_NONE_MATCH_LEN:
+        return False
     if raw == "*":
         return True
     target = etag.removeprefix("W/")
-    for match in _ETAG_TOKEN_RE.finditer(raw):
-        tok = match.group(0)
-        if tok.removeprefix("W/") == target:
+    i = 0
+    n = len(raw)
+    while i < n:
+        while i < n and raw[i] in " \t,":
+            i += 1
+        if i >= n:
+            break
+        start = i
+        if raw.startswith('W/"', i):
+            i += 3
+        elif raw[i] == '"':
+            i += 1
+        else:
+            nxt = raw.find(",", i)
+            if nxt == -1:
+                break
+            i = nxt + 1
+            continue
+        closed = False
+        while i < n:
+            ch = raw[i]
+            if ch == "\\" and i + 1 < n:
+                i += 2
+                continue
+            if ch == '"':
+                i += 1
+                closed = True
+                break
+            i += 1
+        if not closed:
+            break
+        if i < n and raw[i] not in " \t,":
+            nxt = raw.find(",", i)
+            if nxt == -1:
+                break
+            i = nxt + 1
+            continue
+        if raw[start:i].removeprefix("W/") == target:
             return True
     return False
 
