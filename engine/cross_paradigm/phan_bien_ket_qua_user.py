@@ -330,7 +330,8 @@ def critique_layer_1_math(record: Mapping[str, Any]) -> dict[str, Any]:
 
         dk = DuKien(ls=dict(tu_vi))
         for path, text in _extract_readable_segments(payload):
-            if path == "paradigm_guard":
+            if path == "paradigm_guard" or path.startswith(("school_details.phong_thuy.", "domains.thoi_diem_phuong_vi.")):
+                # Bát Trạch Phong Thủy dùng tên du-niên trùng tên sao Tử Vi (vd. "Thiên Y"), không soát theo cung Tử Vi
                 continue
             # Che đúng cụm từ hợp lệ "kho hiện hành" trước khi quét (tránh né lọc câu chứa cả cụm hợp lệ lẫn "kho hiện tại")
             masked_text = _KHO_HIEN_HANH_RE.sub(" ", text)
