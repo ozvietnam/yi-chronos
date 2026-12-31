@@ -30,6 +30,7 @@ Cả **`4/4` mùa** và **`5/5` hành trội** (*Mộc* `−1,40`, *Thổ* `−5
   - `MC` hoán vị `20.000` lần: **`p = 0,000050`**.
   - Khi **loại sạch *Lục Xung*** (`46` dòng): vẫn sụt **`2/15` (`13,33%`) vs `22/31` (`70,97%`)**, chênh **`−57,63` điểm `%`**, `Fisher p = 0,000370`.
   - Khi chỉ giữ **câu đầu tiên mỗi lá** (`36` dòng, `0` tương quan cụm): **`3/11` (`27,27%`) vs `17/25` (`68,00%`)**, chênh `−40,73` điểm `%`, `Fisher p = 0,033512`.
+  - **Đối chiếu sạch cụm `202` câu đầu theo `3` dải độ vượng** *(trước khi kiểm soát Lục Xung)*: dưới `40%` là `17/34` (`50,00%`) vs `23/34` (`67,65%`, `−17,65` điểm `%`, `p = 0,217680`); `40%–80%` là `29/50` (`58,00%`) vs `35/50` (`70,00%`, `−12,00` điểm `%`, `p = 0,297560`); `>= 80%` là `3/9` (`33,33%`) vs `17/25` (`68,00%`, `−34,67` điểm `%`, `p = 0,115709`).
   - *(Cần lưu ý: dải `>= 80%` là `76` dòng / `36` lá trong sách cổ Nhậm Thiết Tiều — phản ánh triết lý «thuận thế không nghịch thế» của riêng tác giả, không phải bằng chứng nhân quả đời thực.)*
 
 ### 1.3. Nguyên nhân 2 — Khớp *Điều hầu* tự kéo tỷ lệ *Lục Xung* tăng vọt **`+14,96` điểm `%`**!
@@ -41,7 +42,7 @@ Cả **`4/4` mùa** và **`5/5` hành trội** (*Mộc* `−1,40`, *Thổ* `−5
 - **Phép kiểm quyết định (`CMH` loại nhóm `>= 80%`, phân tầng theo *Lục Xung*):**
   - Khi **bỏ `phe >= 80%` và kiểm soát *Lục Xung***: **`χ² = 0,0131`**, **`OR = 0,9726`**, **`p = 0,909033`**!
   - Tức là toàn bộ hiệu ứng *"ngược dấu"* của *Điều hầu* trên lá thường **tan biến sạch về đúng `OR = 0,9726` (trung tính tuyệt đối)**.
-  - *(Đối chiếu thêm: `CMH` toàn bộ `353` dòng phân tầng theo *Lục Xung* còn `OR = 0,6793, p = 0,078331`; phân tầng kép `phe × xung` còn `OR = 0,6590, p = 0,054049`; riêng `CMH` phân tầng theo `phe` `386` dòng đạt `p = 0,001857` vì chưa tách *Lục Xung*.)*
+  - *(Đối chiếu thêm: `CMH` toàn bộ `353` dòng phân tầng theo «Lục Xung» còn `OR = 0,6793, p = 0,078331`; phân tầng kép `phe × xung` còn `OR = 0,6590, p = 0,054049`; riêng `CMH` phân tầng theo `phe` `386` dòng đạt `p = 0,001857` vì chưa tách «Lục Xung».)*
 
 ---
 
@@ -49,7 +50,7 @@ Cả **`4/4` mùa** và **`5/5` hành trội** (*Mộc* `−1,40`, *Thổ* `−5
 
 | Phép đo cấu trúc (thuần toán học, không phụ thuộc sách *TTT*) | Giá trị đo được | Kỳ vọng ngẫu nhiên | Ghi chú |
 |---|---:|---:|---|
-| Xác suất chi thuộc hành *Điều hầu* chính xung **chi Tháng** (`120` ô) | **`14,17%`** | `8,33%` | Gấp **`1,70×`** mức ngẫu nhiên |
+| Xác suất chọn đều `1` chi thuộc hành *Điều hầu* chính xung **chi Tháng** (`120` ô) | **`14,17%`** | `8,33%` | Gấp **`1,70×`** mức ngẫu nhiên |
 | Riêng **Mùa Hạ** (`30` ô) | **`26,67%`** | `8,33%` | Gấp **`3,20×`**! (*Thủy* xung *Ngọ / Tỵ*) |
 | Riêng **Mùa Đông** (`30` ô) | **`16,67%`** | `8,33%` | Gấp **`2,00×`**! (*Hỏa* xung *Tý / Hợi*) |
 | Riêng **Mùa Xuân** (`30` ô) | `8,33%` | `8,33%` | Đúng bằng mức ngẫu nhiên |
