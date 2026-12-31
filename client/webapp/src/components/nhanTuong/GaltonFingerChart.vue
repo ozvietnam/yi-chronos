@@ -165,7 +165,10 @@ const focusSummary = computed(() => {
 }
 .gf-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
 .gf-tab {
-  padding: 5px 9px;
+  min-height: 44px;
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
   border-radius: 7px;
   border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
   background: var(--read-surface, #1c1611);
@@ -188,7 +191,8 @@ const focusSummary = computed(() => {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 3px 8px;
+  min-height: 44px;
+  padding: 0 12px;
   border-radius: 999px;
   border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
   background: var(--read-surface, #1c1611);
