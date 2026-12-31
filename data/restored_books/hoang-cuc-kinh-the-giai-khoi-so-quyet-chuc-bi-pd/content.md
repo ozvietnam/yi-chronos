@@ -18,7 +18,7 @@ Bài **Thanh âm vận phổ tự** ở đầu sách ghi rõ thời điểm hoà
 Mở đầu bài tựa năm **1241**, Chúc Bí xây dựng cầu nối triết học giữa **âm nhạc – thanh vận** và **số học Trời Đất**:
 - **Ngũ âm phối Thiên ngũ (dương trung):** chia *thái – thiếu* thành **10**, tương ứng **10 Thiên can**.
 - **Lục luật phối Địa lục (âm trung):** hợp âm lữ thành **12**, tương ứng **12 Địa chi**.
-- **Biến thể thanh nhạc:** ngoài Ngũ âm có thêm *Thiếu cung* và *Thiếu chùy*; ngoài Thập nhị luật có thêm **Tứ thanh thanh** (bằng nửa độ dài chính luật), khiến biến hóa thanh âm trở nên tròn đầy. Đúng như lời tựa nhấn mạnh: *thánh nhân nhân âm để chế nhạc, phân luật để hòa thanh*, không phải tự ý chia đặt mà phát ra từ tiếng người tự nhiên tham dự vào lẽ tạo hóa.
+- **Biến thể thanh nhạc:** ngoài Ngũ âm có thêm *Thiếu cung* và *Thiếu chủy*; ngoài Thập nhị luật có thêm **Tứ thanh thanh** (bằng nửa độ dài chính luật), khiến biến hóa thanh âm trở nên tròn đầy. Đúng như lời tựa nhấn mạnh: *thánh nhân nhân âm để chế nhạc, phân luật để hòa thanh*, không phải tự ý chia đặt mà phát ra từ tiếng người tự nhiên tham dự vào lẽ tạo hóa.
 
 Điểm sáng triết học nổi bật của bài tựa là việc dẫn con số vũ trụ học kinh điển của Thiệu Ung: **mắt với sắc, tai với thanh, mũi với mùi, miệng với vị đều có 17.024 sai biệt** (*nhất vạn thất thiên nhị thập tứ chi biệt*). Trong bốn giác quan, **thanh âm** là thứ rõ rệt nhất và thông trực tiếp với chính trị – giáo hóa. Dù ngôn ngữ năm phương khác nhau (*Ngô Sở nhẹ nông, Yên Triệu nặng đục, Tần Lũng coi khứ làm nhập, Lương Ích đọc bình giống khứ*), quy luật **lấy lời viết thanh, lấy vần hiệp âm** (*phiên thiết*) vẫn nhất quán khắp nơi bất kể Hoa Di.
 
@@ -37,7 +37,7 @@ Nhờ vậy Chúc Bí nhấn mạnh rằng nhạc cổ tuy thất truyền, như
 Tuy nhiên, Chúc Bí chỉ thẳng **ba chỗ chưa tròn đầy** của bảng 36 tự mẫu Liễu Nghĩa khi đối chiếu với nguyên tắc **có Âm có Dương, có Thanh có Trọc, có Khinh có Trọng**:
 - Âm môi (*thần*) đã biết phân nặng nhẹ; âm răng (*xỉ*) đã biết phân thanh trọc.
 - Nhưng âm lưỡi (*thiệt*) lại chưa thấy rõ **thiệt đầu là trọng âm, thiệt thượng là khinh âm**.
-- Hai nhóm **nha âm** (*âm răng hàm*) và **hầu âm** (*âm họng*) chưa tách khinh – trọng, còn **bán cung – bán chùy** chỉ có hai chữ nên **thiếu một chữ**.
+- Hai nhóm **nha âm** (*âm răng hàm*) và **hầu âm** (*âm họng*) chưa tách khinh – trọng, còn **bán cung – bán chủy** chỉ có hai chữ nên **thiếu một chữ**.
 
 Vì thấy bảng 36 chữ tuy tiện dùng nhưng còn hở sườn đối xứng Âm – Dương, Chúc Bí mới dựa vào khung Hoàng Cực để mở rộng bảng phụ âm đầu lên **48 âm**.
 
@@ -73,7 +73,7 @@ Quyển Thượng (**1.734 chữ Hán**) mở đầu bằng hai danh mục **112
 
 | Nhóm Nội chuyển (8 chuyển) | Nhóm vận mục nguyên bản | Nhóm Ngoại chuyển (8 chuyển) | Nhóm vận mục nguyên bản |
 | --- | --- | --- | --- |
-| Nội nhất | Đông, Chung, Chi, Vi | Ngoại nhất | Giang, Giai, Giai (*khác âm*), Khôi |
+| Nội nhất | Đông, Chung, Chi, Vi | Ngoại nhất | Giang, Giai, Giai (*khác âm*), Hôi |
 | Nội nhị | Chi, Chi (*khác âm*) | Ngoại nhị | Tề, Hai |
 | Nội tam | Ngư, Mô, Ngu | Ngoại tam | Chân, Ân, Hồn, Trăn, Truân, Văn, Ngân |
 | Nội tứ | Ca, Qua, Dương, Đường | Ngoại tứ | Nguyên, Hoan, Sơn, Tiên, Tiên (*khác âm*), Hàn |
