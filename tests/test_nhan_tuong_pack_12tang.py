@@ -245,6 +245,46 @@ def test_hai_bo_sach_phuc_dung_day_du():
     assert b10_pdf.is_file() and b10_pdf.read_bytes()[:5] == b"%PDF-"
     assert len(b10_pdf.read_bytes()) == b10_man["pdf_bytes"]
 
+    # Kiểm riêng ấn phẩm khoa học thứ 11 (Paolo Mantegazza 1890 / Internet Archive)
+    b11 = BOOKS_ROOT / "nhan-tuong-mantegazza-1890-pd"
+    b11_man = json.loads((b11 / "manifest.json").read_text(encoding="utf-8"))
+    b11_idx = json.loads((b11 / "index_12_tang.json").read_text(encoding="utf-8"))
+    b11_md = (b11 / "content.md").read_text(encoding="utf-8")
+    assert b11_man["public_domain"] is True
+    assert b11_man["source_license_spdx"] == "PUBLIC-DOMAIN"
+    assert b11_man["language_orig"] == "en"
+    assert b11_idx["schema"] == "strata12-v1"
+    assert b11_idx["monograph_count"] == 8
+    assert len(b11_idx["monographs"]) == 8
+    assert len({m["slug"] for m in b11_idx["monographs"]}) == 8
+    for bad in ("negro", "kafir", "kaffir", "hindoo", "savage", "primitive", "lunatic", "idiot", "hottentot"):
+        assert bad not in b11_md.lower(), f"b11 còn sót {bad!r}"
+        assert bad not in json.dumps(b11_idx, ensure_ascii=False).lower(), f"b11_idx còn sót {bad!r}"
+    assert b11_md.count("**Dẫn đọc & Dịch ý tiếng Việt:**") == 8
+    _walk(b11_idx, path="nhan-tuong-mantegazza-1890-pd")
+    b11_pdf = ROOT / b11_man["published_pdf"]
+    assert b11_pdf.is_file() and b11_pdf.read_bytes()[:5] == b"%PDF-"
+    assert len(b11_pdf.read_bytes()) == b11_man["pdf_bytes"]
+
+    # Kiểm riêng ấn phẩm cổ học thứ 12 (Hoàng Đế Nội Kinh — Linh Khu / Wikisource)
+    b12 = BOOKS_ROOT / "nhan-tuong-linh-khu-ngu-sac-pd"
+    b12_man = json.loads((b12 / "manifest.json").read_text(encoding="utf-8"))
+    b12_idx = json.loads((b12 / "index_12_tang.json").read_text(encoding="utf-8"))
+    b12_md = (b12 / "content.md").read_text(encoding="utf-8")
+    assert b12_man["public_domain"] is True
+    assert b12_man["source_license_spdx"] == "PUBLIC-DOMAIN"
+    assert b12_man["language_orig"] == "zh"
+    assert b12_idx["schema"] == "strata12-v1"
+    assert b12_idx["monograph_count"] == 6
+    assert len(b12_idx["monographs"]) == 6
+    assert len({m["slug"] for m in b12_idx["monographs"]}) == 6
+    assert "không thay thế xét nghiệm" in b12_md.lower()
+    assert b12_md.count("**Dẫn đọc & Dịch ý tiếng Việt:**") == 6
+    _walk(b12_idx, path="nhan-tuong-linh-khu-ngu-sac-pd")
+    b12_pdf = ROOT / b12_man["published_pdf"]
+    assert b12_pdf.is_file() and b12_pdf.read_bytes()[:5] == b"%PDF-"
+    assert len(b12_pdf.read_bytes()) == b12_man["pdf_bytes"]
+
 
 def test_bon_svg_giai_phau_hop_le_va_sach_tim_ai():
     expected = (
