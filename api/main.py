@@ -3628,7 +3628,8 @@ def chan_dung_get(http_request: Request, person_key: str = "self", tu_hoa_phai: 
     try:
         phai = chuan_phai(tu_hoa_phai)
     except ValueError as e:
-        raise HTTPException(status_code=422, detail=str(e))
+        logger.warning("Phái Tứ Hóa không hợp lệ (chan-dung): %r (%s)", str(tu_hoa_phai)[:200], e)
+        raise HTTPException(status_code=422, detail="Phái Tứ Hóa không hợp lệ.")
     return build_chan_dung(person, phai)
 
 

@@ -214,9 +214,9 @@ BOOK_TITLES = {
     "tu-vi-dau-so-toan-thu-viet": "Tử Vi Đẩu Số Toàn Thư (bản Việt)",
     "tu-vi-nghiem-ly-cu-thien-luong": "Tử Vi Nghiệm Lý — Cụ Thiên Lương",
     "tu-vi-nghiem-ly-tinh-dien": "Tử Vi Nghiệm Lý Tinh Điển",
-    "balliett-philosophy-of-numbers": "Philosophy of Numbers — Balliett (EN)",
-    "campbell-your-days-are-numbered": "Your Days Are Numbered — Campbell (EN)",
-    "cheiro-book-of-numbers": "Book of Numbers — Cheiro (EN)",
+    "balliett-philosophy-of-numbers": "Triết Lý Các Con Số — Balliett (nguyên tác tiếng Anh)",
+    "campbell-your-days-are-numbered": "Những Ngày Được Đánh Số — Campbell (nguyên tác tiếng Anh)",
+    "cheiro-book-of-numbers": "Sách Về Các Con Số — Cheiro (nguyên tác tiếng Anh)",
     # Nhân Tướng Học — tuyển tập PUBLIC-DOMAIN (decisions/0049)
     "nhan-tuong-bang-giam-tam-tuong-tuan-tu": "Nhân Tướng Cổ Điển — Băng Giám · Tâm Tướng · Tuân Tử · Nhân Luân",
     "nhan-tuong-tay-phuong-cheiro-galton": "Nhân Tướng Thực Chứng Phương Tây — Cheiro (1900) & Galton (1892)",
