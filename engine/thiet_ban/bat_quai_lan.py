@@ -125,7 +125,7 @@ def roll_bat_quai_lan(birth_dt: str, gender: str = "nam",
     r = roll_8(base["binary"], base["base_seq"], nam_so)
     return {"base": base, "birth_year_lap_xuan": year, "nguyen": nguyen_cua_nam(year), "nam_so": nam_so, **r,
             "_thieu_dieu_van": "48 điều văn cần bảng 序/先天/后天数 từng quẻ (密码本) + "
-                               "kho 条文 SẠCH (DB ta lệch số vài 集). Hình học 8 quẻ ĐÃ validate."}
+                               "kho 条文 SẠCH (DB ta lệch số vài 集). Hình học 8 quẻ đã kiểm chứng."}
 
 
 # ════════ 八卦基本配数表 (图解 tr.96) — bảng 数序 đã có! ════════
@@ -211,5 +211,5 @@ def quai_trung_thu_so(birth_dt: str, timezone: str = "Asia/Ho_Chi_Minh") -> list
 NOT_IMPLEMENTED = (
     "八卦滚 → 48 điều văn: hình học 8 quẻ ĐÚNG + 八卦基本配数表 ĐÃ có (so_tu_co_ban). "
     "CÒN: base quẻ 八卦滚 dùng 后天 odd/even (khác base_que hiện theo 先天 月/年) — cần sửa + "
-    "validate full vs ví dụ 图解 (地天泰→雷泽归妹). 卦中取数法 thì ĐÃ validate (cặp kiểm 7198...)."
+    "đối chiếu đầy đủ với ví dụ 图解 (地天泰→雷泽归妹). 卦中取数法 đã kiểm chứng (cặp kiểm 7198...)."
 )

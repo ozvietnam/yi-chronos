@@ -152,7 +152,7 @@ def thiet_ban_truoc_sau(req: BirthOnlyRequest) -> dict:
 @router.post("/tien-hau-thien")
 def thiet_ban_tien_hau_thien(req: LapSoRequest) -> dict:
     """先后天卦八卦加则法: 先天卦/后天卦 (河洛真数) → 八卦加则 → 先天+96×4, 后天−96×4 = 8 điều.
-    Cơ chế ±96 validate cặp kiểm sách; quẻ tiên/hậu thiên từ engine ha_lac."""
+    Cơ chế ±96 đối chiếu cặp kiểm sách; quẻ tiên/hậu thiên từ Hà Lạc."""
     from engine.thiet_ban.bat_quai_gia_tac import tien_hau_thien_gia_tac
     r = _run_thiet_ban("Tiên hậu thiên gia tắc", lambda: tien_hau_thien_gia_tac(req.birth_datetime_local, req.gender, req.timezone))
     return {"status": "ok", "method": "先后天卦八卦加则法", "source": SOURCE_REF, **r}

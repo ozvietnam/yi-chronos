@@ -187,7 +187,7 @@ def _Q13_dia_khong_at_phuc_or_phu_or_tu(la_so: dict) -> dict[str, Any]:
         "where": where,
         "paradigm": (
             f"⚠ Địa Không tại {', '.join(where)} → "
-            f"sách: đả kích tinh thần, ảnh hưởng cross Phu Thê"
+            f"sách: đả kích tinh thần, ảnh hưởng liên cung Phu Thê"
             if detected
             else "Địa Không không nằm ở các cung tinh thần (Phúc/Phu/Tử)"
         ),
@@ -209,7 +209,7 @@ _PHUC_DUC_COMBO_WARN = {
     ),
     frozenset({"Thiên Cơ", "Cự Môn"}): (
         "⚠ Phúc Đức = Cơ-Cự → suy nghĩ nhiều + tiếng thị phi → "
-        "ảnh hưởng hoà thuận vợ chồng cross-Phu Thê"
+        "ảnh hưởng hoà thuận vợ chồng liên cung Phu Thê"
     ),
     frozenset({"Vũ Khúc", "Phá Quân"}): (
         "⚠ Phúc Đức = Vũ-Phá → cô độc + thay đổi → "
@@ -232,7 +232,7 @@ def _Q14_phuc_duc_combo_canh_bao(la_so: dict) -> dict[str, Any]:
             }
     return {
         "detected": False,
-        "paradigm": "Phúc Đức không thuộc combo cảnh báo (Liêm-Thất / Tử-Phá / Cơ-Cự / Vũ-Phá)",
+        "paradigm": "Phúc Đức không thuộc tổ hợp lưu ý (Liêm-Thất / Tử-Phá / Cơ-Cự / Vũ-Phá)",
     }
 
 
@@ -2007,9 +2007,9 @@ def luat_lien_cung(la_so: dict) -> dict[str, Any]:
         "canh_bao_cross": canh_bao,
         "diem_cat_cross": diem_cat,
         "summary": (
-            f"{len(diem_cat)} điểm cát + {len(canh_bao)} cảnh báo cross-bind"
+            f"{len(diem_cat)} điểm cát + {len(canh_bao)} lưu ý liên cung"
             if (diem_cat or canh_bao)
-            else "Phúc Đức + Mệnh không có dấu hiệu cross-bind đặc biệt cho Phu Thê"
+            else "Phúc Đức + Mệnh không có dấu hiệu liên cung đặc biệt cho Phu Thê"
         ),
     }
 

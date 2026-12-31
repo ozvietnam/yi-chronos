@@ -36,10 +36,10 @@ _HOA_KEYS = ["Lộc", "Quyền", "Khoa", "Kỵ"]
 _MENH_CHU_PARADIGM = {
     "Tham Lang": "đào hoa + ham muốn — cần đối tác có chí + tiết chế",
     "Cự Môn": "khẩu thiệt — vợ chồng dễ tranh cãi, cần ĐỐI THOẠI rõ",
-    "Lộc Tồn": "ích kỷ + thu nhập cố định — vợ chồng cần chia sẻ tài chính",
+    "Lộc Tồn": "coi trọng giữ riêng + thu nhập cố định — vợ chồng cần chia sẻ tài chính",
     "Văn Khúc": "đa tài đa cảm — cần đối tác hiểu sâu",
-    "Liêm Trinh": "máu lửa + tình cảm — dễ rối ren tình ái",
-    "Vũ Khúc": "cứng rắn, cô độc, HÌNH KHẮC — cần vợ MỀM để cân bằng",
+    "Liêm Trinh": "máu lửa + tình cảm — dễ nhiều rung động tình ái",
+    "Vũ Khúc": "cứng rắn, độc lập, dễ va chạm — cần bạn đời mềm dẻo để cân bằng",
     "Phá Quân": "phá cũ lập mới — vợ chồng chia sẻ tinh thần đột phá",
 }
 
@@ -96,7 +96,7 @@ def _detect_dao_hoa_pham_chu(stars_in_palace: dict[str, list[str]]) -> dict[str,
         "is_tu_tham": True,
         "sao_dao_hoa_kem": sorted(dao_hoa_in),
         "paradigm": (
-            f"⚠ ĐÀO HOA PHẠM CHỦ — phóng đãng, tửu sắc "
+            f"⚠ ĐÀO HOA PHẠM CHỦ — đào hoa vượng, dễ phân tâm tình cảm "
             f"(có {', '.join(sorted(dao_hoa_in))} đồng cung)"
             if dao_hoa_in
             else "KHÔNG đào hoa phạm chủ → cách cục đặc thù: đa tài đa nghệ, giỏi giao tế, có chủ kiến"
@@ -266,7 +266,7 @@ def _detect_thai_duong_thai_am_for_phu_the(la_so: dict, gender: str) -> dict[str
         )
     elif level in ("lạc", "hãm"):
         verdict = "hung" if hoa == "Kỵ" else "trung"
-        warn = " ⚠ Hóa Kỵ + lạc hãm = đại hung" if hoa == "Kỵ" else ""
+        warn = " ⚠ Hóa Kỵ + lạc hãm = cần rất thận trọng, chủ động hóa giải" if hoa == "Kỵ" else ""
         paradigm = (
             f"{key_star} tại {branch} = {level} (tối) → "
             f"{'vợ' if gender.startswith('nam') else 'chồng'} có khuynh hướng "
