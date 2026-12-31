@@ -161,6 +161,9 @@ describe("tetIcsExport (RFC 5545)", () => {
     expect(text).toContain(TET_2027_MILESTONE);
     expect(text).toContain("Mùng 1 Tết 06/02/2027");
     expect(text).not.toContain("1992-08-15");
+    expect(
+      buildTetScanShareText([{ date: "2027-02-08", directions: { hac_than: { in_heaven: false } } }]),
+    ).not.toContain("undefined");
     expect(buildTetScanShareText([])).toBe("");
     const dayIcs = buildTetDayIcs(day1).replace(/\r\n[ \t]/g, "");
     expect(dayIcs).toContain(TET_2027_MILESTONE);

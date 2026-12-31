@@ -84,6 +84,7 @@ watch(
 
 watch(activeTab, () => {
   xdCopyStatus.value = "";
+  tetScanCopyStatus.value = "";
 });
 
 const TET_2027_DATES = Array.from({ length: 10 }, (_, idx) => {
@@ -95,7 +96,7 @@ watch(
   () => [tetForm.value.purpose, tetForm.value.birth_year],
   () => {
     tetScanItems.value = [];
-  tetScanCopyStatus.value = "";
+    tetScanCopyStatus.value = "";
     tetResult.value = null;
   },
 );
