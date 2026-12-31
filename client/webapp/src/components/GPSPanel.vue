@@ -5,6 +5,7 @@ import {
   getGpsDay,
   getGpsPredictions,
   gpsPreRegister,
+  isAuthError,
   postGpsDayWithFamily,
   postGpsPreRegisterWithFamily,
   submitGpsPredictionFeedback,
@@ -37,11 +38,6 @@ const DOMAIN_LABEL_VI = {
 function runtimeModeLabel(mode) {
   if (mode === "PRODUCTION") return "Chính thức";
   return "Thử nghiệm";
-}
-
-function isAuthError(err) {
-  const msg = err instanceof Error ? err.message : String(err || "");
-  return err?.status === 401 || /\bHTTP 401\b/i.test(msg) || /Authentication required/i.test(msg);
 }
 
 const inputBirth = ref("");
@@ -420,8 +416,6 @@ h5 {
 .t-domain { font-weight: 600; flex: 1; }
 .t-score { font-weight: 700; color: var(--read-han); font-size: 1rem; }
 .t-action { font-size: 0.82rem; color: var(--read-text-soft); margin-top: 3px; line-height: 1.4; }
-.t-rule { font-size: 0.7rem; color: var(--read-text-faint); margin-top: 2px; }
-.t-rule code { background: var(--read-overlay-subtle); padding: 1px 4px; border-radius: 3px; }
 
 .accuracy-block {
   font-size: 0.78rem; color: var(--read-text-soft);

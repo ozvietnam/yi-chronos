@@ -1,63 +1,174 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { describe, expect, it } from "vitest";
-import { lucHaoFailureHint } from "../lib/api.js";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { createApp } from "vue";
+import {
+  getApiBaseDisplay,
+  isAuthError,
+  lucHaoFailureHint,
+  portMismatchSetupHint,
+} from "../lib/api.js";
 
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const read = (rel) => fs.readFileSync(path.join(DIR, rel), "utf8");
 
+afterEach(() => {
+  vi.unstubAllEnvs();
+  vi.unstubAllGlobals();
+  vi.resetModules();
+});
+
 describe("Ca 306b — UX Lục Hào, Gieo Duyên, Nhịp giờ & điều hướng di động", () => {
-  it("lucHaoFailureHint trả lời mời đăng nhập sạch trên 401 và không rò lệnh dev ở production", () => {
+  it("isAuthError nhận diện đúng 401 theo status, HTTP 401 và thông điệp xác thực", () => {
+    const e1 = new Error("unauthorized");
+    e1.status = 401;
+    expect(isAuthError(e1)).toBe(true);
+    expect(isAuthError(new Error("HTTP 401: denied"))).toBe(true);
+    expect(isAuthError(new Error("Authentication required"))).toBe(true);
+    expect(isAuthError(new Error("HTTP 500: boom"))).toBe(false);
+  });
+
+  it("chế độ production (DEV=false) loại bỏ toàn bộ lệnh dev khỏi helper API", async () => {
+    vi.stubEnv("DEV", false);
+    vi.resetModules();
+    const api = await import("../lib/api.js");
+    expect(api.portMismatchSetupHint()).toBe("");
+    expect(api.getApiBaseDisplay()).toBe("");
+
     const err401 = new Error('HTTP 401: {"detail":"Authentication required (web session hoặc X-API-Key + X-User-Id)"}');
     err401.status = 401;
-    const msg401 = lucHaoFailureHint(err401, false);
+    const msg401 = api.lucHaoFailureHint(err401);
     expect(msg401).toContain("đăng nhập");
     for (const leak of ["HTTP 401", "X-API-Key", "lsof", "uvicorn", ".env", "backend"]) {
       expect(msg401).not.toContain(leak);
     }
 
-    const msgProd = lucHaoFailureHint(new Error("HTTP 500: boom"), false);
+    const msgNet = api.lucHaoFailureHint(new Error("Failed to fetch"));
+    expect(msgNet).toContain("kiểm tra mạng");
     for (const leak of ["lsof", "uvicorn", "VITE_DEV_PROXY_TARGET", ".env", "backend"]) {
-      expect(msgProd).not.toContain(leak);
+      expect(msgNet).not.toContain(leak);
+    }
+
+    const msg500 = api.lucHaoFailureHint(new Error("HTTP 500: boom"));
+    for (const leak of ["lsof", "uvicorn", "VITE_DEV_PROXY_TARGET", ".env", "backend"]) {
+      expect(msg500).not.toContain(leak);
     }
   });
 
-  it("api.js chặn portMismatchSetupHint và thông báo uvicorn khi không ở chế độ dev", () => {
-    const src = read("../lib/api.js");
-    expect(src).toMatch(/export function portMismatchSetupHint\(\)[\s\S]{0,60}if \(!import\.meta\.env\.DEV\) return "";/);
-    expect(src).toMatch(/export function getApiBaseDisplay\(\)[\s\S]{0,60}if \(!import\.meta\.env\.DEV\) return "";/);
+  it("chế độ dev vẫn giữ gợi ý cổng để kỹ thuật viên sửa lỗi cục bộ", () => {
+    expect(import.meta.env.DEV).toBe(true);
+    expect(portMismatchSetupHint()).toContain("uvicorn");
+    expect(getApiBaseDisplay()).toContain("VITE_API_BASE");
+    expect(lucHaoFailureHint(new Error("HTTP 404: missing"))).toContain("uvicorn");
   });
 
-  it("MaiHoaClock3D chỉ chạy probe backend ở dev và mời khách đăng nhập trước khi giữ ô gieo", () => {
-    const src = read("MaiHoaClock3D.vue");
-    expect(src).toContain("IS_DEV && backendProbe.loading");
-    expect(src).toContain("if (!IS_DEV) return false;");
-    expect(src).toContain("if (!isAuthenticated.value)");
+  it("GieoDuyenPanel trả lời mời đăng nhập tiếng Việt ở cả runDuyenTho và runSoSanh khi HTTP 401", async () => {
+    const fetchMock = vi.fn(async () => ({
+      ok: false,
+      status: 401,
+      json: async () => ({ detail: "Authentication required" }),
+    }));
+    vi.stubGlobal("fetch", fetchMock);
+
+    const mod = await import("./GieoDuyenPanel.vue");
+    const host = document.createElement("div");
+    document.body.appendChild(host);
+    const app = createApp(mod.default);
+    const vm = app.mount(host);
+    try {
+      vm.$.setupState.db = "1990-05-15T08:30";
+      await vm.$.setupState.runDuyenTho();
+      expect(vm.$.setupState.dtho).toContain("đăng nhập");
+      expect(vm.$.setupState.dtho).not.toContain("Lỗi: thử lại");
+
+      vm.$.setupState.soMe = { ten: "An", birth: "1990-05-15T08:30", gender: "nam" };
+      vm.$.setupState.soOthers = [{ ten: "Bình", birth: "1992-07-01T10:00", gender: "nữ" }];
+      await vm.$.setupState.runSoSanh();
+      expect(vm.$.setupState.soErr).toContain("đăng nhập");
+      expect(vm.$.setupState.soRes).toBeNull();
+    } finally {
+      app.unmount();
+      host.remove();
+    }
   });
 
-  it("GieoDuyenPanel và LucHaoResultPage xử lý HTTP 401 bằng thông điệp tiếng Việt gọn", () => {
-    const gd = read("GieoDuyenPanel.vue");
-    expect(gd).toContain("if (r.status === 401)");
-    expect(gd).not.toContain('("Lỗi: " + (d.error || "thử lại"))');
+  it("GPSPanel ẩn rule_id, Việt hóa chế độ/mảng đời sống và bắt HTTP 401 thật", async () => {
+    const fetchMock = vi.fn(async (url) => {
+      if (String(url).includes("/api/gps-day")) {
+        return {
+          ok: true,
+          status: 200,
+          text: async () => JSON.stringify({
+            date_local: "2027-01-01",
+            day_quai: "Càn",
+            day_quai_king_wen: 1,
+            day_pillar: "Giáp Tý",
+            solar_term: "Đông chí",
+            composed_summary: "Tóm tắt thử nghiệm",
+            runtime_mode: { mode: "EXPERIMENTAL", message: "Chế độ thử nghiệm cá nhân." },
+            triggers: [
+              {
+                hour_branch: "Ngọ",
+                hour_midpoint: 12,
+                domain: "decision",
+                domain_vi: "Quyết định",
+                score: 90,
+                action_text: "Chốt việc nhỏ",
+                rule_id: "gps:decision:high:Ngọ",
+              },
+            ],
+          }),
+        };
+      }
+      return {
+        ok: false,
+        status: 401,
+        text: async () => JSON.stringify({ detail: "Authentication required" }),
+      };
+    });
+    vi.stubGlobal("fetch", fetchMock);
 
-    const lh = read("LucHaoResultPage.vue");
-    expect(lh).toContain("Bạn cần đăng nhập để lưu hồ sơ nghiệm.");
-    expect(lh).not.toContain("Kiểm tra backend rồi thử lại.");
+    const mod = await import("./GPSPanel.vue");
+    const host = document.createElement("div");
+    document.body.appendChild(host);
+    const app = createApp(mod.default);
+    const vm = app.mount(host);
+    try {
+      vm.$.setupState.inputBirth = "1990-05-15T08:30";
+      vm.$.setupState.inputTargetDate = "2027-01-01";
+      await vm.$.setupState.computePreview();
+      expect(host.textContent).toContain("Thử nghiệm:");
+      expect(host.textContent).not.toContain("EXPERIMENTAL:");
+      expect(host.textContent).not.toContain("gps:decision:high:Ngọ");
+      expect(host.querySelector(".t-rule")).toBeNull();
+
+      await vm.$.setupState.preRegister();
+      expect(vm.$.setupState.errorMsg).toContain("đăng nhập");
+      expect(vm.$.setupState.errorMsg).not.toContain("HTTP 401");
+    } finally {
+      app.unmount();
+      host.remove();
+    }
   });
 
-  it("GPSPanel ẩn mã rule_id, Việt hóa nhãn chế độ/mảng đời sống và bắt 401", () => {
-    const src = read("GPSPanel.vue");
-    expect(src).not.toContain("t.rule_id");
-    expect(src).toContain("runtimeModeLabel(");
-    expect(src).toContain("DOMAIN_LABEL_VI[p.domain]");
-    expect(src).toContain("isAuthError(err)");
-  });
-
-  it("main.css cho phép .main-tabs xuống dòng trên màn <= 640px để không khuất nút Khám phá thêm", () => {
+  it("main.css đặt @media (max-width: 640px) sau @media (max-width: 980px) để giữ padding đáy", () => {
     const css = read("../styles/main.css");
-    expect(css).toMatch(
-      /@media \(max-width: 640px\)\s*\{\s*\.workspace-editorial \.main-tabs\s*\{[^}]*flex-wrap:\s*wrap;[^}]*overflow-x:\s*visible;/
-    );
+    const idx980 = css.lastIndexOf("@media (max-width: 980px)");
+    const idx640 = css.lastIndexOf("@media (max-width: 640px)");
+    expect(idx980).toBeGreaterThan(-1);
+    expect(idx640).toBeGreaterThan(idx980);
+    const tail = css.slice(idx640);
+    expect(tail).toMatch(/flex-wrap:\s*wrap/);
+    expect(tail).toMatch(/overflow-x:\s*visible/);
+    expect(tail).toMatch(/padding:\s*4px 10px 6px/);
+  });
+
+  it("MaiHoaClock3D giữ guard authReady && !isAuthenticated và import.meta.env.DEV trực tiếp", () => {
+    const src = read("MaiHoaClock3D.vue");
+    expect(src).toContain("authReady && !isAuthenticated");
+    expect(src).toContain("if (!import.meta.env.DEV) return false;");
+    expect(src).not.toContain("const IS_DEV =");
+    expect(src).toContain(".cast-login-note {");
   });
 });

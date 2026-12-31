@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref, watch } from "vue";
-import { getHexagramInterpretationV2, saveLucHaoCase, submitLucHaoFeedback } from "../lib/api";
+import { getHexagramInterpretationV2, isAuthError, saveLucHaoCase, submitLucHaoFeedback } from "../lib/api";
 
 const props = defineProps({
   result: {
@@ -100,8 +100,7 @@ async function onSaveCase() {
     savedCaseId.value = response.case_id;
     saveStatus.value = `Đã lưu hồ sơ: ${response.case_id}`;
   } catch (error) {
-    const msg = error instanceof Error ? error.message : String(error || "");
-    saveError.value = error?.status === 401 || /\bHTTP 401\b/i.test(msg)
+    saveError.value = isAuthError(error)
       ? "Bạn cần đăng nhập để lưu hồ sơ nghiệm."
       : "Không lưu được hồ sơ nghiệm. Vui lòng thử lại sau.";
   }
@@ -129,8 +128,7 @@ async function onSubmitFeedback() {
     const response = await submitLucHaoFeedback(payload);
     feedbackStatus.value = `Đã lưu phản hồi: ${response.feedback_id}`;
   } catch (error) {
-    const msg = error instanceof Error ? error.message : String(error || "");
-    feedbackError.value = error?.status === 401 || /\bHTTP 401\b/i.test(msg)
+    feedbackError.value = isAuthError(error)
       ? "Bạn cần đăng nhập để gửi phản hồi hậu nghiệm."
       : "Không lưu được phản hồi hậu nghiệm.";
   }

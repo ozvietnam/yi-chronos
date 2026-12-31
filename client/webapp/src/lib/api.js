@@ -438,13 +438,18 @@ export async function castLucHao(payload) {
   }
 }
 
-/** Gợi ý tiếng Việt khi gọi Lục Hào thất bại (tuyệt đối không lộ lệnh dev/header trên bản chạy thật). */
-export function lucHaoFailureHint(originalError, isDev = import.meta.env.DEV) {
+export function isAuthError(err) {
+  const msg = err instanceof Error ? err.message : String(err || "");
+  return err?.status === 401 || /\bHTTP 401\b/i.test(msg) || /Authentication required/i.test(msg);
+}
+
+/** Gợi ý tiếng Việt khi gọi Lục Hào thất bại (nhánh dev được Rollup loại sạch khỏi bản production). */
+export function lucHaoFailureHint(originalError) {
   const msg = originalError instanceof Error ? originalError.message : String(originalError || "");
-  if (originalError?.status === 401 || /\bHTTP 401\b/i.test(msg) || /Authentication required/i.test(msg)) {
+  if (isAuthError(originalError)) {
     return "Bạn cần đăng nhập để gieo quẻ Lục Hào và lưu hồ sơ.";
   }
-  if (!isDev) {
+  if (!import.meta.env.DEV) {
     if (/Failed to fetch|Load failed|NetworkError|ECONNREFUSED|Network request failed/i.test(msg)) {
       return "Hiện chưa kết nối được để luận quẻ Lục Hào. Vui lòng kiểm tra mạng và thử lại sau.";
     }

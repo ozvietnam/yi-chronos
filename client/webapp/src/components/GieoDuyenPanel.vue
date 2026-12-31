@@ -942,9 +942,17 @@ async function runSoSanh() {
   try {
     const r = await fetch("/api/tu-vi/so-sanh-duyen", {
       method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(kemTuHoaPhai({ me: kemMui(soMe.value), others: others.map(kemMui) })),
+      body: JSON.stringify(kemTuHoaPhai({ me: kemMui(soMe.value), others: others.map((o) => kemMui(o)) })),
     });
-    const d = await r.json();
+    if (r.status === 401) {
+      soErr.value = "Bạn cần đăng nhập để so sánh duyên nhiều người.";
+      return;
+    }
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) {
+      soErr.value = d.error || "Hiện chưa so sánh được duyên. Vui lòng thử lại sau ít phút.";
+      return;
+    }
     if (d.error) soErr.value = d.error; else soRes.value = d;
   } catch (e) { soErr.value = "Lỗi kết nối."; } finally { soLoading.value = false; }
 }

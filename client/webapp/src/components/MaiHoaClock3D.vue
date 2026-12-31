@@ -19,9 +19,7 @@ import {
   zonedDateParts,
 } from "../utils/maiHoaTime.js";
 import { computeCastEnergy } from "../utils/castEnergy.js";
-import { isAuthenticated } from "../stores/authStore.js";
-
-const IS_DEV = Boolean(import.meta.env.DEV);
+import { authReady, isAuthenticated } from "../stores/authStore.js";
 
 const props = defineProps({
   now: {
@@ -81,7 +79,7 @@ const selectedQuestionTopic = ref("none");
 const lucHaoLoading = ref(false);
 const lucHaoError = ref("");
 const lucHaoState = ref(null);
-const backendProbe = ref({ loading: IS_DEV, result: null });
+const backendProbe = ref({ loading: import.meta.env.DEV, result: null });
 const questionTopics = [
   { id: "family", label: "Gia đình", prompt: "Gia đình đang vận động theo hướng nào trong thời gian gần?" },
   { id: "health", label: "Sức khỏe", prompt: "Tình trạng sức khỏe hiện tại và hướng cân bằng sắp tới ra sao?" },
@@ -484,7 +482,7 @@ function beginCastGesture(event) {
   if (lucHaoLoading.value) return;
   if (event.pointerType === "mouse" && event.button !== 0) return;
   if (isCasting.value) return;
-  if (!isAuthenticated.value) {
+  if (authReady.value && !isAuthenticated.value) {
     lucHaoError.value = "Bạn cần đăng nhập để gieo quẻ Lục Hào và lưu hồ sơ.";
     castStatus.value = "Vui lòng đăng nhập trước khi gieo quẻ.";
     return;
@@ -603,14 +601,19 @@ async function submitLucHaoCast() {
   }
 }
 
+const showBackendProbeLoading = computed(() => {
+  if (!import.meta.env.DEV) return false;
+  return Boolean(backendProbe.value.loading && !backendProbe.value.result);
+});
+
 const showBackendMismatch = computed(() => {
-  if (!IS_DEV) return false;
+  if (!import.meta.env.DEV) return false;
   const r = backendProbe.value.result;
   return Boolean(r && !r.ok);
 });
 
 const backendMismatchBody = computed(() => {
-  if (!IS_DEV) return "";
+  if (!import.meta.env.DEV) return "";
   const r = backendProbe.value.result;
   if (!r || r.ok) return "";
   const lines = [];
@@ -626,7 +629,7 @@ const backendMismatchBody = computed(() => {
 });
 
 async function recheckBackend() {
-  if (!IS_DEV) return;
+  if (!import.meta.env.DEV) return;
   backendProbe.value = { loading: true, result: backendProbe.value.result };
   const result = await probeYiChronosBackend();
   backendProbe.value = { loading: false, result };
@@ -635,7 +638,7 @@ async function recheckBackend() {
 onMounted(() => {
   initScene();
   window.addEventListener("blur", onWindowBlurUnsetCast);
-  if (IS_DEV) {
+  if (import.meta.env.DEV) {
     void (async () => {
       const result = await probeYiChronosBackend();
       backendProbe.value = { loading: false, result };
@@ -688,10 +691,10 @@ watch(
           Hệ này chạy ngầm theo thời gian thực. Mỗi khi vào giờ địa chi mới (mỗi 2 giờ),
           quẻ có thể chuyển trạng thái.
         </p>
-        <div v-if="IS_DEV && backendProbe.loading && !backendProbe.result" class="backend-probe-loading">
+        <div v-if="showBackendProbeLoading" class="backend-probe-loading">
           Đang kiểm tra backend YI-CHRONOS…
         </div>
-        <p v-if="!isAuthenticated" class="cast-login-note" role="note">
+        <p v-if="authReady && !isAuthenticated" class="cast-login-note" role="note">
           Bạn cần đăng nhập để gieo quẻ Lục Hào và lưu hồ sơ nghiệm.
         </p>
         <div v-if="showBackendMismatch" class="backend-mismatch-banner" role="alert">
@@ -1189,6 +1192,17 @@ h3 {
 .result-grid strong {
   color: var(--read-heading);
   font-size: 13px;
+}
+
+.cast-login-note {
+  margin: 0 0 10px;
+  padding: 8px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--read-border);
+  background: var(--read-cite-bg);
+  color: var(--read-text-soft);
+  font-size: 0.84rem;
+  line-height: 1.45;
 }
 
 .open-result-btn {
