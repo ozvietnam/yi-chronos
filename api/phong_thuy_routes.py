@@ -31,7 +31,8 @@ def _validate_tz(timezone: str) -> ZoneInfo:
 
 
 def _validate_gender(gender: str) -> str:
-    norm = str(gender).strip().lower()
+    import unicodedata
+    norm = unicodedata.normalize("NFC", str(gender or "")).strip().lower()
     if norm not in _VALID_GENDERS:
         raise HTTPException(status_code=422, detail=f"Giới tính không hợp lệ: {gender!r}")
     return norm

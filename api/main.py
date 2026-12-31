@@ -12,9 +12,10 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from fastapi import FastAPI, Request, Response, HTTPException, Depends, Query
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 from api.schemas import (
+    normalize_gender_nfc,
     CalculateRequest,
     CalendarConvertRequest,
     CompareBasicRequest,
@@ -1464,7 +1465,9 @@ def _parse_required_local_datetime(value: str | None, tz_name: str) -> datetime:
 
 
 def _chuan_hoa_gioi_tinh_ha_lac(raw: str | None) -> str:
-    val = str(raw or "").strip().lower()
+    import unicodedata
+
+    val = unicodedata.normalize("NFC", str(raw or "")).strip().lower()
     if val == "nam":
         return "nam"
     if val in ("nữ", "nu"):
@@ -1953,6 +1956,8 @@ class BatTuLuanGiaiRequest(BaseModel):
     birth_province: str | None = None
     birth_longitude: float | None = None
 
+    _norm_gender = field_validator("gender", mode="before")(normalize_gender_nfc)
+
 
 class BatTuLuuNienRequest(BaseModel):
     birth_datetime_local: str
@@ -1965,6 +1970,8 @@ class BatTuLuuNienRequest(BaseModel):
     birth_province: str | None = None
     birth_longitude: float | None = None
 
+    _norm_gender = field_validator("gender", mode="before")(normalize_gender_nfc)
+
 
 class BatTuLifeDomainRequest(BaseModel):
     """Generic request for Hôn nhân / Sự nghiệp endpoints."""
@@ -1974,6 +1981,8 @@ class BatTuLifeDomainRequest(BaseModel):
     # Nơi sinh (tuỳ chọn): có thì trụ giờ tính theo giờ mặt trời thật, như cổng /api/bat-tu/cast.
     birth_province: str | None = None
     birth_longitude: float | None = None
+
+    _norm_gender = field_validator("gender", mode="before")(normalize_gender_nfc)
 
 
 def _lap_la_bat_tu(request) -> dict:
@@ -2065,12 +2074,16 @@ class GieoDuyenProfileRequest(BaseModel):
     birth_year: int
     gender: str = "nam"
 
+    _norm_gender = field_validator("gender", mode="before")(normalize_gender_nfc)
+
 
 class CompatibleYearsRequest(BaseModel):
     birth_year: int
     gender: Optional[str] = None
     span: int = 10
     top: int = 6
+
+    _norm_gender = field_validator("gender", mode="before")(normalize_gender_nfc)
 
 
 class MarriageYearsRequest(BaseModel):
@@ -2080,6 +2093,8 @@ class MarriageYearsRequest(BaseModel):
     from_year: Optional[int] = None
     count: int = 3
     scan: int = 6
+
+    _norm_gender = field_validator("gender", mode="before")(normalize_gender_nfc)
 
 
 class CompatBatchRequest(BaseModel):
@@ -2210,6 +2225,8 @@ class BatTuCompatibilityRequest(BaseModel):
     person_b_timezone: str | None = None
     relationship_type: str = "spouse"
 
+    _norm_gender = field_validator("person_a_gender", "person_b_gender", mode="before")(normalize_gender_nfc)
+
 
 @app.post("/api/bat-tu/compatibility")
 def bat_tu_compatibility(request: BatTuCompatibilityRequest, caller: dict = Depends(require_caller)) -> dict[str, object]:
@@ -2299,6 +2316,8 @@ class BatTuBaoMenhPDFRequest(BaseModel):
     gender: str = "nam"
     current_age: int | None = None
 
+    _norm_gender = field_validator("gender", mode="before")(normalize_gender_nfc)
+
 
 @app.post("/api/bat-tu/bao-menh-pdf")
 def bat_tu_bao_menh_pdf(request: BatTuBaoMenhPDFRequest):
@@ -2369,6 +2388,8 @@ class BatTuAIChatRequest(BaseModel):
     history: list[dict] | None = None
     provider_preferred: list[str] | None = None
 
+    _norm_gender = field_validator("gender", mode="before")(normalize_gender_nfc)
+
 
 @app.post("/api/bat-tu/ai-chat")
 def bat_tu_ai_chat(request: BatTuAIChatRequest) -> dict[str, object]:
@@ -2402,6 +2423,8 @@ class HaLacLuanGiaiRequest(BaseModel):
     timezone: str = "Asia/Ho_Chi_Minh"
     gender: str = "nam"
     current_age: int | None = None
+
+    _norm_gender = field_validator("gender", mode="before")(normalize_gender_nfc)
 
 
 @app.post("/api/ha-lac/luan-giai")
@@ -2553,12 +2576,16 @@ class DongYRequest(BaseModel):
     gender: str = "nam"
     chan_thuong: str = ""
 
+    _norm_gender = field_validator("gender", mode="before")(normalize_gender_nfc)
+
 
 class MonthlyHealthRequest(BaseModel):
     birth_datetime_local: str
     timezone: str = "Asia/Ho_Chi_Minh"
     gender: str = "nam"
     year: int = 2026
+
+    _norm_gender = field_validator("gender", mode="before")(normalize_gender_nfc)
 
 
 @app.post("/api/dong-y/cau-noi-suc-khoe")
@@ -2599,6 +2626,8 @@ class WeeklyPlanRequest(BaseModel):
     timezone: str = "Asia/Ho_Chi_Minh"
     gender: str = "nam"
     start_date: str | None = None
+
+    _norm_gender = field_validator("gender", mode="before")(normalize_gender_nfc)
 
 
 @app.post("/api/dong-y/ha-lac-tat-ach")
@@ -2848,6 +2877,8 @@ class SucKhoeSauRequest(BaseModel):
     gender: str = "nam"
     chan_thuong: str = ""
     current_age: int | None = None
+
+    _norm_gender = field_validator("gender", mode="before")(normalize_gender_nfc)
 
 
 @app.post("/api/bat-tu/suc-khoe-sau")
@@ -3221,7 +3252,19 @@ def email_resend_status(http_request: Request) -> dict:
     return {"status": "ok", "configured": is_configured()}
 
 
-@app.post("/api/email/resend/key")
+def _dep_require_owner(request: Request) -> dict:
+    # Import cục bộ module để monkeypatch api.auth.require_owner (vd fixture as_owner) có hiệu lực.
+    import api.auth
+    return api.auth.require_owner(request)
+
+
+def _dep_require_user(request: Request) -> dict:
+    # Import cục bộ module để monkeypatch api.auth.require_user có hiệu lực trước kiểm tra Pydantic.
+    import api.auth
+    return api.auth.require_user(request)
+
+
+@app.post("/api/email/resend/key", dependencies=[Depends(_dep_require_owner)])
 def email_resend_set_key(req: AiProviderKeyRequest, http_request: Request) -> dict:
     """Lưu Resend API key (data/service_keys.json, gitignored, chmod 600). Owner-only."""
     from api.auth import require_owner
@@ -3782,7 +3825,7 @@ class PromoRedeemRequest(BaseModel):
     code: str
 
 
-@app.post("/api/wallet/redeem")
+@app.post("/api/wallet/redeem", dependencies=[Depends(_dep_require_user)])
 def wallet_redeem(req: PromoRedeemRequest, http_request: Request) -> dict:
     """User nhập MÃ QUÀ → cộng xu qua ví trung tâm (AppChat đọc số dư chung → tự đồng bộ).
     Login required. 1 lần/user theo cấu hình mã."""
@@ -3822,18 +3865,6 @@ class _EvolveReviewReq(BaseModel):
 
 class _CommanderReq(BaseModel):
     question: str
-
-
-def _dep_require_owner(request: Request) -> dict:
-    # Import cục bộ module để monkeypatch api.auth.require_owner (vd fixture as_owner) có hiệu lực.
-    import api.auth
-    return api.auth.require_owner(request)
-
-
-def _dep_require_user(request: Request) -> dict:
-    # Import cục bộ module để monkeypatch api.auth.require_user có hiệu lực trước kiểm tra Pydantic.
-    import api.auth
-    return api.auth.require_user(request)
 
 
 @app.get("/api/admin/hermes/roster")
@@ -4093,7 +4124,7 @@ def yi_hermes_memory_list_facts(user_id: str, request: Request, category: str | 
     }
 
 
-@app.post("/api/yi-hermes/memory/{user_id}/facts")
+@app.post("/api/yi-hermes/memory/{user_id}/facts", dependencies=[Depends(_dep_require_user)])
 def yi_hermes_memory_add_fact(user_id: str, req: YiHermesFactAddRequest, request: Request) -> dict:
     """Add a fact about user. Self-or-owner only."""
     from engine.yi_hermes import add_fact
@@ -4134,7 +4165,7 @@ def yi_hermes_memory_list_summaries(user_id: str, request: Request, limit: int =
     }
 
 
-@app.post("/api/yi-hermes/memory/{user_id}/summaries")
+@app.post("/api/yi-hermes/memory/{user_id}/summaries", dependencies=[Depends(_dep_require_user)])
 def yi_hermes_memory_add_summary(user_id: str, req: YiHermesSummaryAddRequest, request: Request) -> dict:
     from engine.yi_hermes import add_summary
 
@@ -4315,7 +4346,7 @@ def yi_hermes_context_summary_for(soul_key: str, http_request: Request) -> dict:
 # users (each end-user has their own `user_persons` namespace via /api/auth/my).
 
 
-@app.post("/api/yi-hermes/persons")
+@app.post("/api/yi-hermes/persons", dependencies=[Depends(_dep_require_owner)])
 def yi_hermes_create_person(req: PersonCreateRequest, request: Request) -> dict:
     """Create a new Person profile (owner-only — anh's social graph)."""
     from api.auth import require_owner
@@ -4369,7 +4400,7 @@ def yi_hermes_update_person(person_id: str, req: PersonUpdateRequest, request: R
     return {"status": "ok", "person": p.to_dict()}
 
 
-@app.post("/api/yi-hermes/persons/{person_id}/layer")
+@app.post("/api/yi-hermes/persons/{person_id}/layer", dependencies=[Depends(_dep_require_owner)])
 def yi_hermes_update_layer(person_id: str, req: PersonLayerUpdateRequest, request: Request) -> dict:
     """Merge `patch` into the named layer of person (career/health/physiognomy/...). Owner-only."""
     from api.auth import require_owner
@@ -4382,7 +4413,7 @@ def yi_hermes_update_layer(person_id: str, req: PersonLayerUpdateRequest, reques
     return {"status": "ok", "person": p.to_dict()}
 
 
-@app.post("/api/yi-hermes/persons/{person_id}/notes")
+@app.post("/api/yi-hermes/persons/{person_id}/notes", dependencies=[Depends(_dep_require_owner)])
 def yi_hermes_add_person_note(person_id: str, req: PersonNoteRequest, request: Request) -> dict:
     from api.auth import require_owner
     from engine.yi_hermes.persons import add_note
@@ -4434,7 +4465,7 @@ def yi_hermes_delete_person(person_id: str, request: Request) -> dict:
 # ─── Relationships ────────────────────────────────────────────────────────
 
 
-@app.post("/api/yi-hermes/relationships")
+@app.post("/api/yi-hermes/relationships", dependencies=[Depends(_dep_require_owner)])
 def yi_hermes_add_relationship(req: RelationshipCreateRequest, request: Request) -> dict:
     """Owner-only: relationships are anh's personal social graph."""
     from api.auth import require_owner
@@ -5688,7 +5719,7 @@ def yi_research_apply_catalog(job_id: str, request: Request) -> dict:
 from pathlib import Path  # ensure Path import (used in get_report)
 
 
-@app.post("/api/yi-hermes/dyad/analyze")
+@app.post("/api/yi-hermes/dyad/analyze", dependencies=[Depends(_dep_require_user)])
 def yi_hermes_dyad_analyze(req: DyadAnalysisRequest, http_request: Request) -> dict:
     """Compute cosmology compatibility between 2 persons. Login required.
 
@@ -6243,6 +6274,8 @@ class LifeOverviewRequest(BaseModel):
     timezone: str = "Asia/Ho_Chi_Minh"
     spouse_timezone: str | None = None
 
+    _norm_gender = field_validator("gender", mode="before")(normalize_gender_nfc)
+
 
 @app.post("/api/yi-wiki/life-overview")
 def yi_wiki_life_overview(req: LifeOverviewRequest) -> dict:
@@ -6536,7 +6569,7 @@ def yi_wiki_luu_van_snapshot(req: LuuVanSnapshotRequest, request: Request) -> di
     Authentication-aware: nếu `auto_load_user=True` + user đăng nhập → tự load
     birth từ profile DB. Guest user phải cấp `birth_solar`.
     """
-    from engine.yi_wiki.luu_van import BirthInfo, quan_sat_luu_van
+    from engine.yi_wiki.luu_van import BirthInfo, chuan_hoa_birth_now, quan_sat_luu_van
 
     # Cấp 1: auto-load birth từ user profile (nếu logged in)
     birth: BirthInfo | None = None
@@ -6578,6 +6611,13 @@ def yi_wiki_luu_van_snapshot(req: LuuVanSnapshotRequest, request: Request) -> di
     # Now: từ solar string (override) hoặc server time
     now, now_lunar_info = _now_solar_to_nowinfo(req.now_solar)
 
+    try:
+        birth, now = chuan_hoa_birth_now(birth, now)
+    except ValueError as exc:
+        raise HTTPException(
+            status_code=422,
+            detail="Địa chi hoặc thông tin ngày giờ không hợp lệ.",
+        ) from exc
     snapshot = quan_sat_luu_van(birth, now)
 
     # Thêm thông tin lịch song song (âm + dương)
@@ -6800,7 +6840,7 @@ def yi_wiki_luu_van_llm_tong_doc(req: LuuVanLLMRequest, request: Request, caller
     Output: narrative ~1500 chars, paradigm Iron Rule #4 (đọc đồng dạng).
     """
     from engine.yi_wiki.luu_van import (
-        BirthInfo, NowInfo, quan_sat_luu_van,
+        BirthInfo, NowInfo, chuan_hoa_birth_now, quan_sat_luu_van,
     )
     from engine.yi_wiki.lich_conversion import parse_solar_string, solar_to_lunar
     from engine.yi_wiki.luan_sau_kinhdich import call_llm_luan_sau
@@ -6827,6 +6867,13 @@ def yi_wiki_luu_van_llm_tong_doc(req: LuuVanLLMRequest, request: Request, caller
     now = NowInfo(year_chi=nl.year_chi, lunar_month=nl.lunar_month,
                  lunar_day=nl.lunar_day, hour_chi=nl.hour_chi)
 
+    try:
+        birth, now = chuan_hoa_birth_now(birth, now)
+    except ValueError as exc:
+        raise HTTPException(
+            status_code=422,
+            detail="Địa chi hoặc thông tin ngày giờ không hợp lệ.",
+        ) from exc
     snapshot = quan_sat_luu_van(birth, now)
 
     # Build prompt — đầy đủ paradigm + cá nhân hóa
@@ -9057,7 +9104,7 @@ class _ShareCreateRequest(BaseModel):
     note: Optional[str] = None
 
 
-@app.post("/api/user/publications/share")
+@app.post("/api/user/publications/share", dependencies=[Depends(_dep_require_user)])
 def yi_user_publication_share(req: _ShareCreateRequest, request: Request) -> dict:
     """Tạo share token cho publication."""
     from api.auth import get_current_user

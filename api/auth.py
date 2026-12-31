@@ -993,8 +993,11 @@ def setup_profile(req: SetupProfileRequest, request: Request) -> dict:
     user đang đăng nhập. Sau này login lại không phải nhập lại birth_datetime.
     """
     user = require_user(request)
-    if req.gender not in ("nam", "nữ"):
+    import unicodedata
+    gender_norm = unicodedata.normalize("NFC", str(req.gender or "")).strip().lower()
+    if gender_norm not in ("nam", "nữ"):
         raise HTTPException(400, "gender phải là 'nam' hoặc 'nữ'")
+    req = req.model_copy(update={"gender": gender_norm})
     if not req.birth_datetime_local or len(req.birth_datetime_local) < 10:
         raise HTTPException(400, "birth_datetime_local required (ISO format)")
 

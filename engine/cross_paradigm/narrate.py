@@ -200,7 +200,8 @@ def _build_system_prompt(person: dict, td: dict) -> str:
     stage = td.get("stage") or {}
     gender = ((td.get("input") or {}).get("gender")
               or (person or {}).get("gender") or "nữ")
-    is_male = str(gender).strip().lower() in ("nam", "male", "m", "trai", "boy")
+    import unicodedata
+    is_male = unicodedata.normalize("NFC", str(gender or "")).strip().lower() in ("nam", "male", "m", "trai", "boy")
     label = "vợ" if is_male else "chồng"
     gioi_label = "NAM MỆNH" if is_male else "NỮ MỆNH"
     sao_pn = "财 (Chính Tài/Thiên Tài)" if is_male else "官杀 (Chính Quan/Thất Sát)"
