@@ -236,14 +236,12 @@ def nhan_tuong_sach_12_tang(
                     continue
                 seen_slugs.add(slug)
                 projected = {k: m.get(k, "") for k in _PUBLIC_MONO_FIELDS}
-                for text_key in ("title_vi", "summary_vi"):
+                for text_key in ("title_vi", "summary_vi", "source_quote_zh"):
                     if isinstance(projected.get(text_key), str):
-                        val = _clean_reader_vi(projected[text_key])
-                        val = val.replace("A/L/W", "Núi / Móc / Xoáy").replace(
-                            "Arch (6,5%), Loop (67,5%), Whorl (26,0%)",
-                            "Núi (6,5%), Móc (67,5%), Xoáy (26,0%)",
-                        )
-                        projected[text_key] = val
+                        if text_key == "source_quote_zh":
+                            projected[text_key] = _clean_reader_quote(projected[text_key], max_len=2000)
+                        else:
+                            projected[text_key] = _clean_reader_vi(projected[text_key])
                 monos.append(projected)
         cards: list[dict[str, Any]] = []
         pack_id = "nhan-tuong-36-all"
@@ -402,6 +400,7 @@ _SKIP_SANITIZE_KEYS: frozenset[str] = frozenset({
     "monograph_slug",
     "card_id",
     "cts_urn",
+    "source_urn",
     "primary_source_url",
     "source_url",
     "id",
@@ -416,6 +415,8 @@ _SKIP_SANITIZE_KEYS: frozenset[str] = frozenset({
 def _clean_reader_vi(val: Any) -> str:
     text = str(val or "")
     for pat, repl in (
+        (r"Arch\s*\(6,5%\),\s*Loop\s*\(67,5%\),\s*Whorl\s*\(26,0%\)", "Núi (6,5%), Móc (67,5%), Xoáy (26,0%)"),
+        (r"\bA/L/W\b", "Núi / Móc / Xoáy"),
         (r"\s*\(FACS trung tính\)", " (ít biến đổi cơ mặt)"),
         (r"\bFACS trung tính\b", "ít biến đổi cơ mặt"),
         (r"\s*\(FACS\)", ""),
@@ -445,7 +446,15 @@ def _sanitize_reader_obj(val: Any) -> Any:
         return [_sanitize_reader_obj(item) for item in val]
     if isinstance(val, dict):
         return {
-            k: (v if k in _SKIP_SANITIZE_KEYS else _sanitize_reader_obj(v))
+            k: (
+                v
+                if k in _SKIP_SANITIZE_KEYS
+                else (
+                    _clean_reader_quote(v, max_len=2000)
+                    if k == "source_quote_zh" and isinstance(v, str)
+                    else _sanitize_reader_obj(v)
+                )
+            )
             for k, v in val.items()
         }
     return val
