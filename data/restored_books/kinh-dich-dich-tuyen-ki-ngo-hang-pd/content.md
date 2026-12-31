@@ -25,7 +25,7 @@ Ba thiên mở đầu dựng chuẩn mực vĩ mô cho toàn bộ Kinh Dịch: l
 ## Pháp Thiên (Thiên 1) & Thông Lục Tử (Thiên 2)
 
 - **Pháp Thiên — Chuẩn mực Quân Thần:** Đạo không gì lớn bằng Trời (Càn kiện vận hành không nghỉ dẫn tới Quân đạo), Đức không gì dày bằng Đất (Khôn vuông chứa chở không cùng dẫn tới Thần đạo). Nhật Nguyệt sáng không tư vị, Tinh Thần ngôi vị chẳng dời, Lôi Đình răn phạt kẻ ác, Tứ Thời tuần tự thành công.
-- **Thông Lục Tử — Sáu quẻ con biến thông không cố định:** Chấn, Khảm, Cấn, Tốn, Ly, Đoài chỉ dùng chữ *Thông* làm quý. Cùng quẻ **Ly**, bay lên trời thì thành **Hỏa Thiên Đại Hữu** sáng rực, chui xuống đất thì hóa **Địa Hỏa Minh Di** thương tổn; cùng một quẻ **Chấn**, hào *Sơ Cửu* động bên trong thì đắc vị đáng kính (*Lai hích hích*), lên tới *Cửu Tứ* động bên ngoài lại thất vị thành *Vị quang* vì không giữ được chính vị.
+- **Thông Lục Tử — Sáu quẻ con biến thông không cố định:** Chấn, Khảm, Cấn, Tốn, Ly, Đoài chỉ dùng chữ *Thông* làm quý. Cùng quẻ **Ly**, mọc lên khỏi đất thì thành **Hỏa Địa Tấn** sáng tỏ, chui xuống đất thì hóa **Địa Hỏa Minh Di** thương tổn; cùng một quẻ **Chấn**, hào *Sơ Cửu* động bên trong thì đắc vị đáng kính (*Lai hích hích*), lên tới *Cửu Tứ* động bên ngoài lại thất vị thành *Vị quang* vì không giữ được chính vị.
 
 ## Quý Trung (Thiên 3) — Bảng Kiểm Kê 55/64 Quẻ
 
@@ -39,7 +39,7 @@ Ngô Hàng phát hiện sự khác biệt tuyệt đối giữa chữ **Chính**
 | Chỉ nói trong *Thoán Từ* | **14 quẻ** | Mông, Quán, Phệ Hạp, Vô Vọng, Đại Quá, Khuê, Ích, Thăng, Tiệm, Lữ, Đoài, Hoán, Trung Phu, Tiểu Quá |
 | Thoán và Hào 2 đều nói | **9 quẻ** | Tiểu Súc, Lý, Đại Hữu, Ly, Giải, Tụy, Trung Phu, Ký Tế, Vị Tế |
 | Thoán và Hào 5 đều nói | **9 quẻ** | Tụng, Tỷ, Đồng Nhân, Lâm, Kiển, Cấu, Tỉnh, Đỉnh, Tiết |
-| Thoán cùng cả Hào 2 và 5 đều nói | **5 quẻ** | Nhu, Sư, Khảm, Khốn, Tốn (cộng năm nhóm đạt 55 lần ghi, trong đó bản Tứ Khố ghi *Trung Phu* ở cả nhóm Thoán đơn và Thoán-Hào 2) |
+| Thoán cùng cả Hào 2 và 5 đều nói | **5 quẻ** | Nhu, Sư, Khảm, Khốn, Tốn (cộng đủ 7 nhóm đạt 55 lần ghi; lưu ý bản Tứ Khố viết chữ *Tốn* ra ngoài ngoặc nhóm cuối và chép *Trung Phu* ở cả hai nhóm nên danh sách liệt kê khuyết mất quẻ *Phong*) |
 | **9 quẻ không chép chữ Trung ở Thoán** | **9 quẻ** | Bĩ, Bác, Truân, Di, Hàm, Cách, Bí, Độn, Minh Di (dù Bĩ 9/5 và Bác 6/5 ở Hào vẫn đắc Trung cát) |
 
 ---
@@ -77,7 +77,7 @@ Ngô Hàng sắp bốn phép biến thành bốn tầng phân minh theo nguyên 
 | **1. Quái Biến** | Bản tại Trời (Động chu lưu) | Càn gặp Khảm thành **Nhu**; Khôn gặp Khảm thành **Tỷ** | Giữ phần *Thể*; cùng cực ở **8 quẻ** |
 | **2. Hào Biến** | Bản tại Đất (Thủ nhất cung) | Một Âm sinh thành **Cấu**; một Dương sinh thành **Phục** | Giữ phần *Dụng*; cùng cực ở **6 hào** |
 | **3. Đảo Quái & Phản Loại** | Tượng Ngày Đêm (Sáng — Tối) | Đảo **Thái** thành **Bĩ**; đổi toàn hào **Khảm** thành **Ly** | Giữ trật tự *Tự Quái*; đảo hết khi gặp quẻ bất đảo thì dùng Phản Loại |
-| **4. Hỗ Thể** | Tượng Bốn Mùa (Giao hòa) | Bỏ Sơ quẻ **Bí** ra **Khảm** (*Hào 3 Như Nhu*); bỏ Hào 2 ra **Chấn** (*Hào 4 Thừa Mã*) | Gợi ý ngữ cảnh cho *Từ*; có khi sinh tượng nhưng nghĩa không dùng tới |
+| **4. Hỗ Thể** | Tượng Bốn Mùa (Giao hòa) | Bỏ Sơ quẻ **Bí** ra **Khảm** (*Hào 3 Nhu Như*); bỏ Hào 2 ra **Chấn** (*Hào 4 Thừa Mã*) | Gợi ý ngữ cảnh cho *Từ*; có khi sinh tượng nhưng nghĩa không dùng tới |
 
 ## Hữu Tượng (Thiên 8) & Cầu Thoán (Thiên 9)
 
@@ -173,7 +173,7 @@ Năm thiên đầu Quyển Hạ lập thành bộ luật **Ngũ Thông** của N
 ## Thông Hào (Thiên 3), Thông Từ (Thiên 4) & Thông Chứng (Thiên 5)
 
 - **Quy luật Một làm Chủ Năm (Thông Hào):** Trong quẻ có **1 Dương chủ 5 Âm** (*Tỷ, Sư, Khiêm, Dự, Phục*), dù đứng ngôi nào từ Sơ tới 5 cũng đều thuận hanh; ngược lại **1 Âm chủ 5 Dương** chỉ đắc vị đắc trung ở *Đại Hữu (6/5)* và *Đồng Nhân (6/2)* mới điều khiển nổi đàn Dương, còn lệch vị ở *Lý (6/3)* bị cắn, ở *Tiểu Súc (6/4)* chẳng mưa, ở *Cấu (Sơ 6)* lồng lộn.
-- **Đảo quẻ mà cùng Lời (Thông Từ):** Chỉ ra loạt cặp quẻ đảo ngược chiều nhau nên dùng lại nguyên văn hào từ cho hào tương ứng: *Bĩ — Thái* hào Sơ cùng nói *Bạt mao như*; *Tổn 5 — Ích 2* đảo vị cùng nói *Thập bằng chi quy*; *Ký Tế 3 — Vị Tế 4* cùng nói *Cao Tông phạt Quỷ Phương tam niên khắc chi*.
+- **Đảo quẻ mà cùng Lời (Thông Từ):** Chỉ ra loạt cặp quẻ đảo ngược chiều nhau nên dùng lại ý từ tương ứng ở hào đối xứng: *Bĩ — Thái* hào Sơ cùng nói *Bạt mao như*; *Tổn 5 — Ích 2* đảo vị cùng nói *Thập bằng chi quy*; *Ký Tế 3* (*Cao Tông phạt Quỷ Phương*) và *Vị Tế 4* (*Chấn dụng phạt Quỷ Phương*) cùng nói *ba năm thắng giặc*.
 - **Bảng Thông Chứng (Thiên 5) — Từ Khóa Cố Định Quẻ Và Vị Trí:**
 
 | Từ khóa trong Kinh Từ | Vị trí / Quẻ bắt buộc theo Ngô Hàng | Trường hợp ngoại lệ / Giải thích đặc biệt |
@@ -183,7 +183,7 @@ Năm thiên đầu Quyển Hạ lập thành bộ luật **Ngũ Thông** của N
 | **Trĩ · Hồ (Chim trĩ · Cáo)** | **Trĩ** tất có **Ly** (*Lữ 6/5, Đỉnh 9/3*); **Hồ** tất có **Khảm** (*Giải 9/2, Vị Tế*) | Chim đẹp thuộc Hỏa văn minh; Cáo đa nghi thuộc Thủy hiểm |
 | **Kim (Vàng / Kim khí)** | Tất thuộc **Hào Dương Cương** (*Phệ Hạp 9/4, Mông 6/3 chỉ Thượng 9, Cấu chỉ 9/4*) | Riêng *Đỉnh 6/5 & Phệ Hạp 6/5* tuy Hào Âm nhưng đắc ngôi Dương (Ngũ) |
 | **Huyết · Hoàng (Máu · Màu vàng)** | **Huyết** tất thuộc **Hào Âm**; **Hoàng** tất đắc **Trung (Hào 2 hoặc 5)** | Duy *Hoán Thượng 9* nói huyết nhưng trỏ sang ứng *6/3* |
-| **Lợi Kiến Đại Nhân · Đại Xuyên** | *Đại Nhân* tất có **9/5** (trừ *Thăng*); *Đại Xuyên* tất có **Tốn** (trừ *Di Thượng 9*) | Tổng kết định luật tra cứu tượng từ cực kỳ chính xác |
+| **Lợi Kiến Đại Nhân · Đại Xuyên** | *Đại Nhân* tất có **9/5** (trừ *Thăng*); *Đại Xuyên* tất có **Càn hoặc Tốn** (trừ *Di Thượng 9*) | Tổng kết định luật tra cứu tượng từ cực kỳ chính xác |
 
 ---
 
@@ -207,7 +207,7 @@ Thuyết cũ chia làm ba phe: *Phục Hy, Thần Nông, Hạ Vũ* hay *Văn Vư
 ## Tồn Hỗ Thể (Thiên 8) & Quảng Diễn (Thiên 9)
 
 - **Tồn Hỗ Thể:** Dù từng bị hậu nho mạt sát là *quái đản hiểm quỷ*, nếu vứt bỏ Hỗ Thể thì hàng loạt hào từ mất sạch căn cứ tượng học: quẻ **Bí** (bỏ Sơ ra Khảm xe dẫn tới *Xá xa nhi đồ*; từ 3 đến Thượng ra Di cằm dẫn tới *Bí kỳ tu*; Hào 3 ở Khảm dẫn tới *Bí như nhu như*; 3–5 có Chấn ngựa dẫn tới *Bạch mã hàn như*; 4–Thượng có Cấn núi dẫn tới *Bí vu khâu viên*), **Khốn 9/2 Chu Phất — 9/5 Xích Phất** đều nhờ giữa 2–5 có hỗ **Ly**; **Khuê 6/3 Kiến Dư — Thượng 9 Tái Quỷ Nhất Xa** đều nhờ giữa 3–Thượng có hỗ **Khảm**; **Ký Tế Sơ & Vị Tế Hào 2** cùng có câu *Duệ kỳ luân* vì hỗ Khảm ở 2–4 và 3–5; **Hoán Sơ & Minh Di 2** cùng nói *Dụng chửng mã tráng cát* vì cùng có hỗ **Chấn**!
-- **Quảng Diễn (Thiên 9):** Tổng hợp toàn bộ đạo trị quốc, tu thân và đối sách giữa 64 quẻ qua 30 cặp châm ngôn súc tích (*Khiêm an mà Lý nguy*, *Đại Súc lấy Dương ngăn Dương mà Tiểu Súc lấy Nhu chế Cương*, *Tỉnh mừng sửa mà Đỉnh sợ lật*, *Cách và Ký Tế tương tự mà khác bản chất*, *Khuê và Vị Tế giống nhau mà mang nghi ngờ*).
+- **Quảng Diễn (Thiên 9):** Tổng hợp toàn bộ đạo trị quốc, tu thân và đối sách giữa 64 quẻ qua 55 mệnh đề châm ngôn súc tích (*Khiêm an mà Lý nguy*, *Đại Súc lấy Dương ngăn Dương mà Tiểu Súc lấy Nhu chế Cương*, *Tỉnh mừng sửa mà Đỉnh sợ lật*, *Cách và Ký Tế tương tự mà khác bản chất*, *Khuê và Vị Tế giống nhau mà mang nghi ngờ*).
 
 ---
 

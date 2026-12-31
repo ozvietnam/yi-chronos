@@ -18,7 +18,7 @@ _CAMPBELL_RE = re.compile(r"campbell|your[-_ ]days[-_ ]are[-_ ]numbered", re.IGN
 _DEV_LEAK_RE = re.compile(
     r"```|agy/|origin/main|\bPR\s*#?\d+|(?:engine|scripts|tests|docs|data|core|api|client)/"
     r"|ADR-\d+|Zero-PII|0-LLM|Zero-Storage|TIER_C|Iron Rule|t_now|PUBLIC-DOMAIN|\bPII\b|EXIT=0"
-    r"|\bpytest\b|<think>|</think>|SKchar|MediaWiki|\bOCR\b|wikisource|pageid",
+    r"|\bpytest\b|<think>|</think>|SKchar|MediaWiki|\bOCR\b|wikisource|pageid|yishi_\d+|yitu_\d+|yxj_\d+",
     re.IGNORECASE,
 )
 _MEDIAWIKI_RE = re.compile(r"\{\||\|\}|\|-|\|\||\{\{|\}\}")
@@ -162,27 +162,41 @@ def test_w46_domain_accuracy_and_scholarly_notes() -> None:
     )
     for req in (
         "Lôi Tư Tề",
+        "Bạch Vân Tễ",
+        "Yết Hề Tư (năm Chí Thuận 3 [1332]",
         "Viên Bố Hà Đồ",
         "Thực thể 40 số",
         "Hư dụng 15 số",
+        "đối xứng **Tốn (4)**",
+        "đối xứng **Khảm (1)**",
         "Cấn (8)",
         "Cửu Hư Lục Thực",
+        "quẻ kép sáu hào",
+        "Truân chi Tỷ",
+        "Khôn chi Tỷ",
+        "Trinh Truân Hối Dự",
         "Cấn chi Bát",
         "48 cọng",
         "Du Hồn và Quy Hồn",
+        "Sáu Hào Hai Nửa (72 Doanh)",
         "72 doanh",
         "Dịch bất khả dĩ chiêm hiểm",
         "Từ Điển 4 Cột",
     ):
         assert req in lt, f"Missing marker in Yitu/Yishi: {req}"
+    for bad in ("yishi_02", "1333", "Truân chi Bỉ", "Khôn chi Bỉ", "Khôn chi Bĩ", "Tám Hào Hai Nửa", "Bạch Vân Kế"):
+        assert bad not in lt, f"Found banned W46 V1 string in Yitu/Yishi: {bad}"
 
     xj = (_ROOT / "data" / "restored_books" / "kinh-dich-dich-tuyen-ki-ngo-hang-pd" / "content.md").read_text(
         encoding="utf-8"
     )
     for req in (
         "Ngô Hàng",
+        "Hỏa Địa Tấn",
         "Xử Tuyền Ki",
         "55 quẻ",
+        "7 nhóm",
+        "Nhu Như",
         "640 chữ",
         "Tiệm",
         "Ký Tế",
@@ -191,7 +205,11 @@ def test_w46_domain_accuracy_and_scholarly_notes() -> None:
         "cạo râu trọc tóc",
         "Đông Lân",
         "Tây Lân",
+        "Càn hoặc Tốn",
+        "55 mệnh đề",
         "Tồn Hỗ Thể",
         "Từ Điển 4 Cột",
     ):
         assert req in xj, f"Missing marker in Yixuanji: {req}"
+    for bad in ("Hỏa Thiên Đại Hữu", "Như Nhu", "30 cặp", "năm nhóm"):
+        assert bad not in xj, f"Found banned W46 V1 string in Yixuanji: {bad}"

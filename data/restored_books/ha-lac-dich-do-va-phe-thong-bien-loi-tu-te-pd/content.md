@@ -4,8 +4,8 @@
 
 **Nguyên tác:** *Dịch Đồ Thông Biến* (5 quyển) và *Dịch Phệ Thông Biến* (3 quyển · 5 thiên) — Văn Uyên Các Tứ Khố Toàn Thư · Kinh Bộ · Dịch Loại.
 **Tác giả:** Lôi Tư Tề (tự Tề Hiền, hiệu Không Sơn tiên sinh, người Lâm Xuyên phủ Phủ Châu; thời Tống mất, bỏ áo nho sĩ khoác áo đạo sĩ cư ngụ tại Ô Thạch Quán rồi viên tịch ở Quảng Tín).
-**Chứng cứ lịch sử & văn hiến:** Mộ chí do Hàn lâm thị giảng học sĩ Viên Giác soạn; trước tác khác gồm *Lão Tử Bản Nghĩa*, *Trang Tử Chỉ Nghĩa* hàng chục quyển, *Hòa Đào Thi* 3 quyển, *Văn Tập* 20 quyển nay đều thất truyền, chỉ còn hai bộ *Thông Biến* này được Bạch Vân Kế xếp trong *Đạo Tạng Mục Lục* (bộ Thái Nguyên, chữ Nhược) và Tứ Khố Toàn Thư hiệu khảo dâng trình tháng 12 năm Càn Long 46 (1781) bởi Kỷ Quân, Lục Tích Hùng và Tôn Sĩ Nghị.
-**Ba bài Tựa truyền thế:** Tự của Tự Thiên Sư Giản Trai Trương Tông Diễn (niên hiệu Chí Nguyên Bính Thìn, khen ông dung hợp điểm tương đồng Nho — Lão), tự của Yết Hề Tư (năm Chí Thuận 3 [1333], thuật lại đệ tử Phó Tính Chân và Chu Duy Hòa đưa di thư lên kinh sư, khen văn chương khí phách Đỗ — Hàn cùng tình bằng hữu với Ngô Trừng và Tằng Tử Lương), và tự của Ngô Toàn Tiết (tháng 6 năm Chí Thuận Nhâm Thân [1332], nhớ ơn thụ giáo lúc thiếu thời và nhắc lời Hoàng Chấn từng đề tựa). Tự viết cuối của chính Lôi Tư Tề đề tháng 9 năm Đại Đức Canh Tý (1300).
+**Chứng cứ lịch sử & văn hiến:** Mộ chí do Hàn lâm thị giảng học sĩ Viên Giác soạn; trước tác khác gồm *Lão Tử Bản Nghĩa*, *Trang Tử Chỉ Nghĩa* hàng chục quyển, *Hòa Đào Thi* 3 quyển, *Văn Tập* 20 quyển nay đều thất truyền, chỉ còn hai bộ *Thông Biến* này được Bạch Vân Tễ xếp trong *Đạo Tạng Mục Lục* (bộ Thái Nguyên, chữ Nhược) và Tứ Khố Toàn Thư hiệu khảo dâng trình tháng 12 năm Càn Long 46 (1781) bởi Kỷ Quân, Lục Tích Hùng và Tôn Sĩ Nghị.
+**Ba bài Tựa truyền thế:** Tự của Tự Thiên Sư Giản Trai Trương Tông Diễn (niên hiệu Chí Nguyên Bính Thìn, khen ông dung hợp điểm tương đồng Nho — Lão), tự của Yết Hề Tư (năm Chí Thuận 3 [1332], thuật lại đệ tử Phó Tính Chân và Chu Duy Hòa đưa di thư lên kinh sư, khen văn chương khí phách Đỗ — Hàn cùng tình bằng hữu với Ngô Trừng và Tằng Tử Lương), và tự của Ngô Toàn Tiết (tháng 6 năm Chí Thuận Nhâm Thân [1332], nhớ ơn thụ giáo lúc thiếu thời và nhắc lời Hoàng Chấn từng đề tựa). Tự viết cuối của chính Lôi Tư Tề đề tháng 9 năm Đại Đức Canh Tý (1300).
 
 ## Tuyên Ngôn Mở Sách — Bốn Mươi Thực Số Và Mười Lăm Hư Dụng
 
@@ -40,10 +40,10 @@ Vận dụng định lý *Viên Bố 40*, Quyển Thượng xác lập phép ph�
 | Địa 2 | Âm thổ (Sinh) | **Khôn** (Tây Nam) | Tiếp nối 1 theo cặp phân — hợp |
 | Thiên 3 | Dương mộc (Sinh) | **Chấn** (Đông — Xuất) | Khởi động sinh khí, *Đế xuất hồ Chấn* |
 | Địa 4 | Âm phong (Sinh) | **Tốn** (Đông Nam — Tề) | Tiếp Chấn mà tề chỉnh tại Tốn |
-| Địa 6 | Âm kim (Thành) | **Càn** (Tây Bắc — Chiến) | Do 1 hợp Thiên 5 thành 6, đối Khảm mà thực thể |
+| Địa 6 | Âm kim (Thành) | **Càn** (Tây Bắc — Chiến) | Do 1 hợp Thiên 5 thành 6, đóng trước Khảm 1 và đối xứng **Tốn (4)** (Tốn 4 — Càn 6 hợp 10) |
 | Thiên 7 | Dương trạch (Thành) | **Đoài** (Tây) | Do 2 hợp Thiên 5 thành 7, đối Chấn |
 | Địa 8 | Âm sơn (Thành) | **Cấn** (Đông Bắc) | Do 3 hợp Thiên 5 thành 8, khởi đầu phép Tham Thiên |
-| Thiên 9 | Dương hỏa (Thành) | **Ly** (Nam) | Do 4 hợp Thiên 5 thành 9, 9 hư 6 thực đối Khảm |
+| Thiên 9 | Dương hỏa (Thành) | **Ly** (Nam) | Do 4 hợp Thiên 5 thành 9, đối xứng **Khảm (1)** (Khảm 1 — Ly 9 hợp 10) |
 | Thiên 5 & Địa 10 | Trung cung (Hư dụng) | Không lập quẻ riêng | Hợp 15 lưu thông giữa 4 phương 4 ngung |
 
 ## Cơ Chế Tham Ngũ Dĩ Biến Và Phân Tách 40 — 20
@@ -128,7 +128,7 @@ Phần *Dịch Phệ Thông Biến* (3 quyển · 5 thiên: *Bốc Phệ*, *Lậ
 
 Mặc dù *Thượng Thư* (Hồng Phạm kê nghi, Đại Cáo đại bảo quy, Kim Đằng *Tam Quy nhất tập cát*) và *Lễ Ký* (Nguyệt Lệnh tế quy sách) thường nhắc sóng đôi *Bốc* và *Phệ*, Lôi Tư Tề xét kỹ chứng cứ thực chiến trong *Tả Truyện* và khẳng định:
 - **Bốc không mượn Dịch:** Người bói mai rùa thời cổ chỉ xem đường nứt triệu tượng chứ chưa từng dẫn lời hào *Chu Dịch*.
-- **Phệ quy về 64 quẻ · 384 hào:** *Chu Dịch* thuần túy vận hành qua **64 quẻ · 384 hào** bằng cỏ thi (*lưu ý bản khắc Tứ Khố ở Quyển Thượng câu 140 từng chép nhầm mặt chữ thành 364, nhưng toàn mạch sách từ Quyển Hạ đều tính đủ 64 × 6 = 384 hào*). Phê phán học giả chỉ biết chép lời chú thích kinh văn mà mù tịt phép gieo biến (*duy biến sở thích*).
+- **Phệ quy về 64 quẻ · 384 hào:** *Chu Dịch* thuần túy vận hành qua **64 quẻ · 384 hào** bằng cỏ thi (*lưu ý bản khắc Tứ Khố ở đầu Quyển Thượng thiên Bốc Phệ từng chép nhầm một chữ thành 364, nhưng chính bản văn đã khôi phục đủ 64 × 6 = 384 hào ngay cuối Quyển Thượng thiên Chi Quái*). Phê phán học giả chỉ biết chép lời chú thích kinh văn mà mù tịt phép gieo biến (*duy biến sở thích*).
 
 ## Hai — Phép Chi Quái Trong Tả Truyện
 
@@ -140,8 +140,8 @@ Chữ **Chi** trong *Quán chi Bĩ* hay *Đại Hữu chi Khuê* không chỉ n�
 | **Tấn Văn Công:** Đại Hữu chi Khuê | Hào 3 Đại Hữu sang Khuê (*Công dụng hưởng vu thiên tử*) | Bốc Yển giải ngay chiến thắng nạp vương dù chữ Hưởng viết đồng âm với Hanh |
 | **Tề Thôi Trữ:** Khốn chi Đại Quá | Hào 3 Khốn sang Đại Quá (*Khốn vu thạch, cứ vu tật lê, bất kiến kỳ thê*) | Trần Văn Tử căn cứ hào 3 chỉ thẳng hiểm họa lấy vợ mất nhà, quả ứng nghiệm |
 | **Thúc Tôn Mục Tử:** Minh Di chi Khiêm | Hào Sơ Minh Di sang Khiêm (*Minh di vu phi, thùy kỳ dực, tam nhật bất thực*) | Bốc Sở Khâu đoán tượng chim hạ cánh và lời dèm Thụ Ngưu hoàn toàn chuẩn xác |
-| **Khổng Thành Tử (Vệ):** Truân chi Bỉ | Hào Sơ Truân sang Bỉ rồi gặp lại Truân (*Lợi kiến hầu*) | Sử Triều và Khổng Thành Tử hợp mộng chọn Lập Nguyên |
-| **Nam Khoái làm phản:** Khôn chi Bĩ | Hào 5 Khôn sang Bĩ (*Hoàng thường nguyên cát*) | Tử Phục Huệ Bá răn thẳng: trung tín mới cát, **Dịch bất khả dĩ chiêm hiểm** (không đoán việc tà mưu) |
+| **Khổng Thành Tử (Vệ):** Truân chi Tỷ | Hào Sơ Truân sang Tỷ rồi gặp lại Truân (*Lợi kiến hầu*) | Sử Triều và Khổng Thành Tử hợp mộng lập công tử Nguyên |
+| **Nam Khoái làm phản:** Khôn chi Tỷ | Hào 5 Khôn sang Tỷ (*Hoàng thường nguyên cát*) | Tử Phục Huệ Bá răn thẳng: trung tín mới cát, **Dịch bất khả dĩ chiêm hiểm** (không đoán việc tà mưu) |
 
 ---
 
@@ -149,7 +149,7 @@ Chữ **Chi** trong *Quán chi Bĩ* hay *Đại Hữu chi Khuê* không chỉ n�
 
 # Quyển Trung — Cửu Lục: Phá Án Bát Quẻ Của Tả Truyện & Quốc Ngữ
 
-Điểm đỉnh học thuật ở Quyển Trung giải quyết nghi án kéo dài hàng nghìn năm về các câu *Gặp Cấn chi Bát* (Mục Khương nước Lỗ) và *Đắc Trinh Đồn Hối Dự giai Bát* (Công tử Trùng Nhĩ nước Tấn).
+Điểm đỉnh học thuật ở Quyển Trung giải quyết nghi án kéo dài hàng nghìn năm về các câu *Gặp Cấn chi Bát* (Mục Khương nước Lỗ) và *Đắc Trinh Truân Hối Dự giai Bát* (Công tử Trùng Nhĩ nước Tấn).
 
 ## Phê Phán Thuyết Cũ Về Liên Sơn – Quy Tàng
 
@@ -160,7 +160,7 @@ Các nhà chú giải *Tả Truyện* và *Quốc Ngữ* trước đây không h
 
 ## Bảng Tổng Hợp Nguồn Gốc Bốn Số Trong Quyển Trung
 
-Kế thừa phép phối *Tham Ngũ* từ Hà Đồ, Lôi Tư Tề trình bày công thức cộng thẳng từ Thiên 5 (*yishi_02*):
+Kế thừa phép phối *Tham Ngũ* từ Hà Đồ, tại thiên *Cửu Lục* (Quyển Trung), Lôi Tư Tề trình bày công thức cộng thẳng từ Thiên 5:
 - 1 + 5 = 6 dẫn tới **Lão Âm (6)** (Quẻ tĩnh 8 động thành 6)
 - 2 + 5 = 7 dẫn tới **Thiếu Dương (7)** (Định họa vạch Dương)
 - 3 + 5 = 8 dẫn tới **Thiếu Âm (8)** (Định họa vạch Âm)
@@ -211,7 +211,7 @@ Thiên *Mệnh Thi* chốt lại quy trình gieo quẻ thực địa từ đầu
 - Doanh 2: **Quải Nhất** (dùng cọng ký biến đứng giữa tượng Tam Tài).
 - Doanh 3: **Điệp Tứ** (đếm từng bó bốn cọng tượng Bốn Mùa).
 - Doanh 4: **Quy Kỳ ư Lặc** (đưa phần dư kẹp kẽ ngón tay tượng tháng Nhuận, rồi **Tái lặc nhi hậu quải** — gom phần kẹp riêng lại chuẩn bị biến sau).
-- **Tám Hào Hai Nửa (72 Doanh):** Ba biến thành 1 hào (3 × 4 = 12 doanh); **9 biến đầu = 36 doanh** hoàn thành **Nội Quái (3 hào dưới)**; **9 biến sau = 36 doanh** hoàn thành **Ngoại Quái (3 hào trên)**. Tổng cộng 18 biến × 4 doanh = 72 doanh.
+- **Sáu Hào Hai Nửa (72 Doanh):** Ba biến thành 1 hào (3 × 4 = 12 doanh); **9 biến đầu = 36 doanh** hoàn thành **Nội Quái (3 hào dưới)**; **9 biến sau = 36 doanh** hoàn thành **Ngoại Quái (3 hào trên)**. Tổng cộng 18 biến × 4 doanh = 72 doanh.
 
 ## Bảng Tổng Kết Số Dư Ba Biến Và Thứ Tự Tam Tài
 
@@ -247,7 +247,7 @@ Trong lịch sử Tượng Số thời Tống — Nguyên, cặp tác phẩm *D�
 | **Bát Quái Vô Thập** | *Bát Quái Vô Thập* | Các số Thành 6, 7, 8, 9 cùng đối xứng hợp thành 8 quẻ, không có 10 | Khẳng định số 10 thuộc hư dụng chứ không đứng làm một quẻ riêng |
 | **Tham Ngũ Dĩ Biến** | *Tham Ngũ Dĩ Biến* | Cộng cặp 1–4 và 2–3 được hai lần 5, ghép thêm Thiên Ngũ thành Ba lần Năm | Phục nguyên nét chữ *Ngũ* cổ có hai nét chéo giữa giao thông |
 | **Khảm Nhất Vô Dụng** | *Khảm chi lập cực vu Nhất* | Thiên 1 ứng Khảm giữ yên làm cực gốc, nhường Tham Thiên khởi ở **Cấn 8** | Không lấy Khảm làm điểm bắt đầu đếm xuôi mà lấy làm trục tĩnh |
-| **Cửu Hư Lục Thực** | *Cửu Hư Lục Thực* | Quẻ thành 6 vạch nên số 9 rút vào hư dụng, số 6 hiện ở thực thể hào | Lý do quẻ đơn bát quái dùng số 6 (lục vị) mà vẫn hàm 9 |
+| **Cửu Hư Lục Thực** | *Cửu Hư Lục Thực* | Quẻ thành 6 vạch nên số 9 rút vào hư dụng, số 6 hiện ở thực thể hào | Lý do quẻ kép sáu hào dùng số 6 (lục vị) làm thể thực mà vẫn hàm số 9 hư dụng |
 | **Chi Quái Tả Truyện** | *Chi Quái chi nghĩa* | Đối chiếu hào biến cùng vị trí từ *Bản Quái* sang *Chi Quái* (như Quán sang Bĩ) | Nhấn mạnh nguyên tắc đạo đức: *Dịch bất khả dĩ chiêm hiểm* |
 | **Định Họa 7·8 — Động 9·6** | *Thất Bát vi thể · Cửu Lục vi dụng* | 7 (Dương) và 8 (Âm) là vạch tĩnh bất biến; chỉ 9 và 6 mới biến | Giải mã trọn vẹn *Cấn chi Bát* (Mục Khương) và *Trùng Nhĩ* không mâu thuẫn |
 | **Quải Nhất Ký Biến** | *Quải Nhất dĩ kỷ thập bát biến* | 1 cọng tách ra đánh dấu tiến độ 18 biến; **48 cọng** thực sự chia Điệp Tứ | Khác hẳn phép Tăng Nhất Hạnh vốn gộp cọng Quải Nhất vào biến 1 |
