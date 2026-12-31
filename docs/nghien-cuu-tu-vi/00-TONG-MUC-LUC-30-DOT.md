@@ -163,18 +163,42 @@ Giữ nguyên các mục `1–4` của mốc `100` PR ở trên để tương th
 
 ## 7. Mốc `151` PR & `65` Chuyên Khảo Đã Gộp (bổ sung `#596..#612`, đúng `+6` PR sau mốc `145`)
 
-> **Quy ước kiểm đếm:** `145` (Mục 6) `+ 6` PR chuỗi chuyên đề đã gộp (`#596, #599, #603, #604, #608, #612`) `= 151` PR đã gộp; **`65`** chuyên khảo (`01..65`). Ghi chú nhánh anh em ngoài bộ đếm: `#602` (`04ef45e8`, vá giới hạn năm `1850–2149` & `3-layer/from-birth` trả `422` hậu `#591`).
+> **Quy ước kiểm đếm:** `145` (Mục 6) `+ 6` PR chuỗi chuyên đề đã gộp (`#596, #599, #603, #604, #608, #612`) `= 151` PR đã gộp; **`65`** chuyên khảo (`01..65`). Ghi chú nhánh anh em ngoài bộ đếm cùng cửa sổ: `#600` (`d6f03b2f`), `#602` (`04ef45e8`, vá giới hạn năm `1850–2149` & `3-layer/from-birth` trả `422` hậu `#591`), `#606` (`dee3397a`, `engine/tinh_duyen`), `#607` (`2de9c8ec`).
 
 ### 7.1. `2` chuyên khảo mới đã gộp (`64..65`)
 
 | STT | Tệp báo cáo | Chủ đề & phát hiện cốt lõi | PR |
 | ---: | --- | --- | --- |
-| 64 | `64-KIEM-TOAN-INTERPRETATION-CUNG-READING-VA-DEEP-CUNG.md` | Quét vét cạn `518.400` lá ở `interpretation.py`: trước `#599` nhánh `challenging <= -5` chết (`0%`, `min = -3, max = 49, mean = +23,3933`) và rơi `Tứ Hóa` phụ tinh ở `259.200/518.400 (50,0%)` lá; `cung_reading.py` Q3 `2/2` khớp nhầm chữ `"Thân"` (*tâm thân*) | `#596` (`d4a68186`) |
+| 64 | `64-KIEM-TOAN-INTERPRETATION-CUNG-READING-VA-DEEP-CUNG.md` | Quét vét cạn `518.400` lá ở `interpretation.py`: trước `#599` nhánh `challenging <= -5` chết (`0%`, `min = -3, max = 49, mean = +23,3933`) và rơi `Tứ Hóa` phụ tinh ở `259.200/518.400 (50,0%)` lá; `cung_reading.py` ở mức chuỗi thô Q3 `2/2` khớp nhầm chữ `"Thân"` (*tâm thân*, `_scan_q3_for_palace()` bỏ qua do không kèm chính tinh) | `#596` (`d4a68186`) |
 | 65 | `65-DAI-SO-DUYEN-DAO-HOA-VAN-VA-6-CUC-THAI-DO-SO-PHAN.md` | Quét vét cạn `518.400` lá: `thai_do_so_phan.py` có `4/6` cực thống trị chết (`0%`, `noi_ngoai > 0 = 100,0%`); `duyen.py` `muộn/kén chọn = 59,2917%`, `dao_hoa_ge_1 = 52,5463%`, `dao_hoa_van` cố định `4/12` năm trên `12/12` Mệnh, phát hiện khóa chết `'dao_hoa'` | `#612` (`6d35fdcf`) |
 
 ### 7.2. `4` bản vá & mục lục đã gộp (`#599, #603, #604, #608`)
 
 - `#599` (Đợt 149, `c24e0815`): chuẩn hóa ngưỡng `verdict` của `interpretation.py` (`<= 13 / 14..34 / >= 35` = `14,67% / 60,67% / 24,67%`), giữ đủ `4/4` `Tứ Hóa` (gồm phụ tinh `dict.fromkeys`), đồng bộ `Luan12Cung.vue:31-32`.
 - `#603` (Đợt 150, `eac84b4c`): dọn `P2` từ `#590/#591/#594` — bỏ `*` thô & làm mềm câu `cung_lien_quan.py`/`lien_cung.py`, siết chặt `cung_sao_mapping.py` với `Path.resolve().as_uri() + "?mode=ro"`, chặn `<details>` rỗng ở `GhiChuLaSo.vue`.
-- `#604` (Đợt 151, `5c684847`): làm sạch `cung_sau.py` (`Tứ Sát → Lục Sát`, bỏ cụm hạ thấp cổ & thẻ nội bộ), bỏ giới hạn `cung == "tat_ach"` ở `chu_de.py:90,190` (chặn `3` atom tự hại ngoài `tat_ach`), siết `cross_school._BENH_NANG_RE` (`0/19` chặn oan).
+- `#604` (Đợt 151, `5c684847`): làm sạch `cung_sau.py` (`Tứ Sát → Lục Sát`, bỏ cụm hạ thấp cổ & thẻ nội bộ), bỏ giới hạn `cung == "tat_ach"` ở `chu_de.py:90,190` (khóa hồi quy giả lập `"chán sống"` ngoài `tat_ach`), siết `cross_school._BENH_NANG_RE` (`0/10` chuỗi lành tính trong bộ test bị chặn oan).
 - `#608` (Đợt 142, `125dd45c`): cập nhật Tổng Mục Lục mốc `145` PR & `63` chuyên khảo.
+
+---
+
+## 8. Mốc `161` PR & `69` Chuyên Khảo Đã Gộp (bổ sung `#614..#633`, đúng `+10` PR sau mốc `151`)
+
+> **Quy ước kiểm đếm:** `151` (Mục 7) `+ 10` PR chuỗi chuyên đề đã gộp (`#614, #616, #617, #619, #620, #623, #625, #628, #629, #633`) `= 161` PR đã gộp; **`69`** chuyên khảo (`01..69`). Ghi chú nhánh anh em ngoài bộ đếm cùng cửa sổ: `#624` (`15b8f35f`, làm sạch `/api/yi-wiki/search`).
+
+### 8.1. `4` chuyên khảo mới đã gộp (`66..69`)
+
+| STT | Tệp báo cáo | Chủ đề & phát hiện cốt lõi | PR |
+| ---: | --- | --- | --- |
+| 66 | `66-DAI-SO-SONG-HANH-LUU-TRU-VA-DO-PHU-DOC-TIEN-TRINH.md` | Song ánh `Lộc Tồn ↔ Lưu Văn Xương (+3) ↔ Lưu Văn Khúc (2−x)` (`100/100` cặp Can, `1.368/3.600 = 38,00%`), `song_ky = 10% / 12%`, `76` sao bỏ sót ở `per_cung_reading.py`, độ phủ thực `doc_tien_trinh` (gồm `ma_dong()`): `def 97,09%`, `cung 39,79%`, `165/168` chính tinh | `#616` (`e7688fa0`) |
+| 67 | `67-DAI-SO-DAU-QUAN-THIEN-LECH-VONG-DOI-GIA-DAO-VA-THAN-CU.md` | Đẳng thức Đẩu Quân `(ln + 2 − Mệnh) mod 12` (`1.728/1.728`); `vong_doi.py` có `luu_y` không kèm tích cực Nam `30,56%` / Nữ `54,63%`; `gia_dao.py` `4/12` năm & `51,47%` cặp có `≥ 1` `"cân"`; `than_cu.py` `6/6` cung (`4/6` mới có `1` nguồn) | `#619` (`223db47f`) |
+| 68 | `68-DAI-SO-DV-PHU-THE-NIEN-GIAI-CHET-VA-THIEN-QUAN-36.md` | Nhánh chết chẵn–lẻ `Niên Giải` (`0/240`) trong `dai_van_luu_nien_phu_the.py`, `470.304/518.400 (90,7222%)` lá dính `≥ 1` ĐV `canh_bao` Phu Thê; `thien_quan_typology.py` `24/36` chưa định danh & `36/36` `khac_phu_mau` thô; `cdk_noi_tam.py` `19/19`; `so_sanh_6_phai` `0/240` rơi ô | `#623` (`1863995f`) |
+| 69 | `69-KIEM-TOAN-SOAT-BAI-NGU-HANH-NEN-VA-BIEN-TAP.md` | `soat_bai.py` vùng mù `22/61` sao (`vi_tri()` chỉ phủ `39/61`), va chạm `'quan phu'`, `'Tam hợp Thổ'` hoa/thường (`L248`); `ngu_hanh_nen.py` `25/25`, `5/5`, `45/168` ô lệch độ sáng; `bien_tap.NANG_LOI` `4/6` chặn oan vs `1/6` | `#633` (`98e02864`) |
+
+### 8.2. `6` bản vá an toàn, bảo mật & mục lục đã gộp (`#614, #617, #620, #625, #628, #629`)
+
+- `#614` (Đợt 154, `009b6727`): làm mềm cổ văn `cung_sau.py`, bỏ khóa chết `'dao_hoa'` ở `duyen.py` và chú thích nhịp `4/12` năm.
+- `#617` (Đợt 156, `805a89bb`): mở `sqlite3` `?mode=ro` ở `doc_tien_trinh.py`, `try/finally` ở `hoa_dieu.py`, bỏ `'dao_hoa'` ở `tu_tuc_reader.py`, dọn `lien_cung.py`.
+- `#620` (Đợt 152, `053d31de`): cập nhật Tổng Mục Lục mốc `151` PR & `65` chuyên khảo, đính chính `#556` (`691 → 0`).
+- `#625` (Đợt 159, `a61f3ce1`): **đóng `[QA Ca 303g]` (`P0/P1`)** — thêm `_SAFETY_REPLACEMENTS` trong `ngu_uan.py:sanitize_public_text()`, bọc `co_ban` và gỡ `27` khóa `founder_verified` trên `/api/tu-vi/star-profiles` (`33 → 0` vết tự hại, bảo toàn `'Tự tử (con nuôi)'`).
+- `#628` (Đợt 160, `1b78825c`): làm sạch hiển thị `get_archetype()` của `thien_quan_typology.py` (giữ nguyên JSON thô và khóa `iron_rule_note`/`paradigm_note`) & ghi chú chẵn–lẻ `0/240` `Niên Giải`.
+- `#629` (Đợt 161, `df6e5a05`): chặn `'gieo mình xuống sông'` (`linh_xuong_da_vu`) và `'thắt cổ'` (`cu_hoa_kinh`, bảo toàn `'thắt cổ chai'`) qua `sanitize_public_text()` ở `cach_cuc_sach.loi_doc()`, `analyzer.py`, `cach_cuc_named.py`.
