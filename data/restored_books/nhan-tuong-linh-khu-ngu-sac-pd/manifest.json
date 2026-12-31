@@ -1,0 +1,23 @@
+{
+  "book_id": "nhan-tuong-linh-khu-ngu-sac-pd",
+  "title_vi": "Linh Khu — Ngũ Quan, Khí Sắc & Quân Bình",
+  "title_orig": "黃帝內經·靈樞（五閱五使・五色・天年・陰陽二十五人・通天）",
+  "author": "Hoàng Đế Nội Kinh (tiền Hán / Hán triều) · Wikisource",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "zh",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-linh-khu-ngu-sac-v1.0.pdf",
+  "sources_http_200": [
+    "https://zh.wikisource.org/w/index.php?oldid=1529474",
+    "https://zh.wikisource.org/w/index.php?oldid=1529476",
+    "https://zh.wikisource.org/w/index.php?oldid=1529477",
+    "https://zh.wikisource.org/w/index.php?oldid=1529478"
+  ],
+  "monograph_count": 6,
+  "total_pages": 9,
+  "pdf_bytes": 432303,
+  "chars": 7803
+}
