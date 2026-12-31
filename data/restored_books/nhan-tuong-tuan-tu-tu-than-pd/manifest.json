@@ -1,0 +1,21 @@
+{
+  "book_id": "nhan-tuong-tuan-tu-tu-than-pd",
+  "title_vi": "Tuân Tử · Tu Thân",
+  "title_orig": "荀子·修身篇 (Xunzi — Xiu Shen)",
+  "author": "Tuân Tử (Thời Chiến Quốc · Song ngữ Hán–Việt)",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "zh",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-tuan-tu-tu-than-v1.0.pdf",
+  "sources_http_200": [
+    "https://zh.wikisource.org/w/index.php?oldid=1761058"
+  ],
+  "monograph_count": 6,
+  "total_pages": 8,
+  "pdf_pages": 8,
+  "pdf_bytes": 336567,
+  "chars": 5612
+}
