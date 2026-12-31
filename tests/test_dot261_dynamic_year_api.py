@@ -2,6 +2,7 @@
 """API tests cho Đợt 261: mặc định năm động (VN) trên Hoàng Cực & Phong Thủy Phi Tinh."""
 from __future__ import annotations
 
+from datetime import datetime as _RealDatetime
 from unittest.mock import patch
 
 from fastapi import FastAPI
@@ -55,8 +56,20 @@ def test_hoang_cuc_and_phi_tinh_default_year_dynamic() -> None:
         assert captured["phi_tinh_year"] == 2026
         assert _client.get("/api/phong-thuy/phi-tinh", params={"year": 1800}).status_code == 422
 
-    # Khi không truyền year, Phi Tinh lấy năm VN động (không gán cứng 2026 nếu hệ thống >= 2027)
-    r5 = _client.get("/api/phong-thuy/phi-tinh", params={"solar_month": 1})
-    assert r5.status_code == 200
-    assert r5.json()["status"] == "ok"
-    assert r5.json()["year"] >= 2026
+        # Ràng buộc biên ge/le trên Hoàng Cực SVG
+        assert _client.get("/api/hoang-cuc/nam-que-strip.svg", params={"birth": 1990, "now": 1800}).status_code == 422
+        assert _client.get("/api/hoang-cuc/nam-que-strip.svg", params={"birth": 1990, "now": 2201}).status_code == 422
+        assert _client.get("/api/hoang-cuc/do-nam.svg", params={"birth": "1990-05-10 08:30", "year": 1800}).status_code == 422
+        assert _client.get("/api/hoang-cuc/do-nam.svg", params={"birth": "1990-05-10 08:30", "year": 2200}).status_code == 422
+
+    # Khi không truyền year, Phi Tinh lấy năm VN động đúng 2027 khi giả lập đồng hồ sang 2027
+    class _FakeDatetime2027(_RealDatetime):
+        @classmethod
+        def now(cls, tz=None):
+            return _RealDatetime(2027, 2, 6, 3, 0, tzinfo=tz)
+
+    with patch.object(phong_thuy_routes, "datetime", _FakeDatetime2027):
+        r5 = _client.get("/api/phong-thuy/phi-tinh", params={"solar_month": 1})
+        assert r5.status_code == 200
+        assert r5.json()["status"] == "ok"
+        assert r5.json()["year"] == 2027
