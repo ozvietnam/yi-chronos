@@ -8,7 +8,7 @@ from contextlib import asynccontextmanager
 from datetime import datetime, timedelta, timezone
 from typing import Optional
 from uuid import uuid4
-from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError, available_timezones
 
 from fastapi import FastAPI, Request, Response, HTTPException, Depends, Query
 from fastapi.middleware.cors import CORSMiddleware
@@ -2606,7 +2606,8 @@ def dong_y_cau_noi_suc_khoe(request: MonthlyHealthRequest) -> dict[str, object]:
     from engine.dong_y.cau_noi_suc_khoe import cau_noi_suc_khoe
     try:
         tz = _normalize_timezone(request.timezone)
-        ZoneInfo(tz)
+        if tz not in available_timezones():
+            raise ZoneInfoNotFoundError(tz)
         return cau_noi_suc_khoe(
             birth_datetime_local=request.birth_datetime_local, gender=request.gender,
             timezone=tz, year=request.year)
