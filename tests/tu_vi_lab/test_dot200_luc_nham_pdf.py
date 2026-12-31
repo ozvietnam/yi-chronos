@@ -64,3 +64,8 @@ def test_luc_nham_chi_nam_pdf_clean_full_width_and_ext_cjk() -> None:
         assert not re.search(pat, full_txt, re.I), f"Rò mẫu {pat}"
     # Khóa chống dẹt danh sách `**Điểm cốt lõi:**` -> `- ...`
     assert "Điểm cốt lõi: -" not in full_txt, "Danh sách Điểm cốt lõi bị dẹt thành đoạn văn"
+    # Khóa vá lỗi #754: nhãn trích đoạn 20/36, Ngũ Hợp chuẩn & sạch từ sót tiếng Anh/dịch máy
+    assert "20/36" in full_txt, "Thiếu nhãn trích đoạn 20/36 trên PDF"
+    assert "Giáp–Kỷ" in full_txt and "Ất–Canh" in full_txt and "Mậu–Quý" in full_txt, "Thiếu bảng Ngũ Hợp chuẩn"
+    for bad in ("Palm", "Tháng Will", "Thần Will", "thần Will", "Nhị Fan", "Chính Fan", "Thiên Fan", "Địa Fan", "Dan She", "Cấp Khom", "Lục Nhị", "Đại Lục Nhân", "Trung Chính (Giáp Ất)"):
+        assert bad not in full_txt, f"Còn sót lỗi dịch máy {bad!r} trong PDF"

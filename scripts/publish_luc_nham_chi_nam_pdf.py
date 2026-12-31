@@ -102,22 +102,26 @@ def main() -> int:
     title = manifest["title_vi"].replace('"', "'")
     title_orig = manifest.get("title_orig", "").replace('"', "'")
     author = manifest.get("author", "Trần Công Hiến · Quách Tái Lai (Minh–Thanh)").replace('"', "'")
+    pages_n = int(manifest.get("pages") or 20)
+    total_chunks = int(manifest.get("total_chunks_source") or 36)
+    excerpt_label = f"Tuyển tập khởi đầu liên tục {pages_n}/{total_chunks} phần đầu nguyên tác"
     cover = (
         "---\n"
         f'title: "{title}"\n'
-        f'subtitle: "{title_orig} — Cổ Tịch Tam Thức & Cửu Tông Môn (Phạm Vi Công Cộng)"\n'
+        f'subtitle: "{title_orig} — {excerpt_label}"\n'
         f'author: "{author}"\n'
         'date: "12/2026"\n'
         "lang: vi\n"
         'toc-title: "Mục lục"\n'
         "---\n\n"
-        "> **Ghi chú biên tập & tôn trọng cổ nhân:** Ấn bản song ngữ Hán–Việt phục dựng từ *Lục Nhâm Chỉ Nam & Đại Toàn* "
-        "thuộc **phạm vi công cộng** (`PUBLIC-DOMAIN`, Minh–Thanh). Phép Tứ Khóa, Tam Truyền và Cửu Tông Môn được giữ "
+        f"> **Ghi chú biên tập & tôn trọng cổ nhân:** **{excerpt_label}** của *Lục Nhâm Chỉ Nam & Đại Toàn* "
+        "(Minh–Thanh, phạm vi công cộng). Phép Tứ Khóa, Tam Truyền và Cửu Tông Môn được giữ "
         "trung thực như di sản mô hình hóa cổ điển trong Tam Thức phục vụ nghiên cứu đối chiếu học thuật.\n\n"
     )
     body = _clean_md((book_dir / "content.md").read_text(encoding="utf-8"))
     colophon = (
-        '\n\n<div class="colophon">Ấn bản PDF song ngữ Hán–Việt phạm vi công cộng — '
+        f'\n\n<div class="colophon">Ấn bản PDF song ngữ Hán–Việt phạm vi công cộng ({excerpt_label}; '
+        "đoạn cuối nguyên văn dừng ở câu chuyển mục «...凶中和合凡») — "
         "Tủ sách Cổ Tịch Tam Thức & Thực Chứng · YI-Chronos (12/2026).</div>\n"
     )
     full_md = cover + body + colophon

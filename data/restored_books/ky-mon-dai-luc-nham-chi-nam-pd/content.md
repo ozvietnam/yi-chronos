@@ -6,13 +6,13 @@ _六壬指南 · 六壬大全 — Trần Công Hiến · Quách Tái Lai (Minh�
 
 <!-- page 1 -->
 
-### Nhập Môn Đại Lục Nhân: Căn Bản Ngày Giờ và Lập Cục
+### Nhập Môn Đại Lục Nhâm: Căn Bản Ngày Giờ và Lập Cục
 
-Đại Lục Nhân tựa như bước vào một thế giới huyền bí, trước hết phải làm rõ ngày giờ. Trong vận thế của Đại Lục Nhân, ngày và giờ là gốc rễ; vì ngày được tôn trọng nên gọi là Thiên Can (gốc dương), còn giờ thấp hèn hơn nên gọi là Địa Chi (căn âm). Mười hai cung địa bàn tương ứng với phương vị: Hợi, Tý, Sửu thuộc phương Bắc; Dần, Mão, Thìn thuộc phương Đông; Tỵ, Ngọ, Mùi thuộc phương Nam; Thân, Dậu, Tuất thuộc phương Tây. Thiên Can phân bố theo ngũ hành: Giáp, Ất là Mộc ở phương Đông; Bính, Đinh là Hỏa ở phương Nam; Mậu, Kỷ là Thổ ở trung tâm; Canh, Tân là Kim ở phương Tây; Nhâm, Quý là Thủy ở phương Bắc.
+Đại Lục Nhâm tựa như bước vào một thế giới huyền bí, trước hết phải làm rõ ngày giờ. Trong vận thế của Đại Lục Nhâm, ngày và giờ là gốc rễ; vì ngày được tôn trọng nên gọi là Thiên Can (gốc dương), còn giờ thấp hèn hơn nên gọi là Địa Chi (căn âm). Mười hai cung địa bàn tương ứng với phương vị: Hợi, Tý, Sửu thuộc phương Bắc; Dần, Mão, Thìn thuộc phương Đông; Tỵ, Ngọ, Mùi thuộc phương Nam; Thân, Dậu, Tuất thuộc phương Tây. Thiên Can phân bố theo ngũ hành: Giáp, Ất là Mộc ở phương Đông; Bính, Đinh là Hỏa ở phương Nam; Mậu, Kỷ là Thổ ở trung tâm; Canh, Tân là Kim ở phương Tây; Nhâm, Quý là Thủy ở phương Bắc.
 
 Phương pháp đặt cục (nhập thức): Ngày Giáp thì đặt tại Dần, ngày Ất tại Thìn; ngày Bính và Mậu tại Tỵ; ngày Đinh và Kỷ tại Mùi; ngày Canh tại Thân; ngày Tân tại Tuất; ngày Nhâm tại Hợi; ngày Quý tại Sửu. Các can dương không đứng ở Mão, Ngọ, Dậu, Tý vì những vị trí này là chính vị của âm hoặc dương thuần túy, không dám khiêu danh. Do đó, các can dương thường cư ngụ tại nơi có Lộc Thần (thần lộc), còn các can âm thì cư ngụ ngay trước một vị trí của Lộc Thần.
 
-Việc đặt tháng sẽ (Tháng Will) lên trên giờ đoán tạo nên Thiên Bàn: Tháng sẽ chính là nhật tượng (mặt trời) trong ngày tiết. Ví dụ, tháng Giêng sau tiết Vũ Thủy, mặt trời đến cung Hợi gọi là Đăng Minh; tháng Hai sau tiết Xuân Phân, mặt trời đến cung Tuất gọi là Hà Quái; tháng Ba sau tiết Cốc Vũ, mặt trời đến cung Dậu gọi là Từ Khôi... cứ thế cho đến tháng Chạp sau tiết Đại Hanh, mặt trời đến cung Tý gọi là Thần Hậu. Lấy tháng sẽ này đặt lên giờ đoán của người hỏi, rồi thuận chiều bố trí mười hai cung, chính là Thiên Bàn.
+Việc đặt Nguyệt Tướng (Tháng Tướng) lên trên giờ đoán tạo nên Thiên Bàn: Nguyệt Tướng chính là nhật tượng (mặt trời) trong ngày tiết. Ví dụ, tháng Giêng sau tiết Vũ Thủy, mặt trời đến cung Hợi gọi là Đăng Minh; tháng Hai sau tiết Xuân Phân, mặt trời đến cung Tuất gọi là Hà Quái; tháng Ba sau tiết Cốc Vũ, mặt trời đến cung Dậu gọi là Từ Khôi... cứ thế cho đến tháng Chạp sau tiết Đại Hanh, mặt trời đến cung Tý gọi là Thần Hậu. Lấy Nguyệt Tướng này đặt lên giờ đoán của người hỏi, rồi thuận chiều bố trí mười hai cung, chính là Thiên Bàn.
 
 Từ đó phân chia Âm Dương để lập Tứ Cục: Trên Can (dương) lấy được thần dương gọi là khóa thứ nhất (bài học đầu), tức dương trong dương; trên Chi (âm) lấy được thần dương gọi là bài học ba (bài học ba), tức dương trong âm. Ngược lại, trên Can lấy được thần âm là bài học hai (bài học hai), tức âm trong dương; trên Chi lấy được thần âm là bài học tư (bài học tư), tức âm trong âm. Việc đặt tháng sẽ lên giờ tạo ra cực vô cực sinh ra Thái Cực; khi có Thiên Bàn động thì sinh ra Dương, Địa bàn tĩnh thì sinh ra Âm, chính là Thái Cực sinh lưỡng nghi. Khi phân chia Can Chi và bố trí Tứ Cục, chẳng phải là lưỡng nghi sinh tứ tượng sao?
 
@@ -29,7 +29,7 @@ Từ đó phân chia Âm Dương để lập Tứ Cục: Trên Can (dương) l�
 
 ### Tứ Khóa và Lục Dụng: Giải Mã Hệ Thống Dự Đoán Số Mệnh
 
-Khi bốn khóa (tứ khóa) trên dưới hoàn toàn không có sự khắc chế lẫn nhau, ta lấy Nhật Can làm chủ thể để so sánh với các thần trên ba khóa thứ hai, ba và bốn. Nếu có một thần ở trên khắc Nhật Can, ta chọn đó làm Dụng Thần, gọi là "Khóa Cao Mũi" (Hao Thi), vì đối phương có thể gây thương tổn từ xa, tựa như mũi tên bắn tới. Tại sao lại đặt tên là Cao Mũi? Bởi lẽ khi trên dưới tương khắc thì lực lượng dũng mãnh, được gọi là "trộm khắc"; còn ở đây lực lượng từ xa thì mỏng manh, dù khắc nhưng cũng chỉ như cỏ cao (hào) vậy. Nếu không có thần nào khắc Nhật Can, thì xem xét Nhật Can khắc các thần trên ba khóa kia. Nếu có một thần bị Nhật Can khắc, ta chọn đó làm Dụng Thần, gọi là "Khóa Nảy Súng" (Dan She), vì tôi có thể gây thương tổn từ xa đối với họ, tựa như bắn nỏ. Tại sao lại gọi là Nảy? Cũng do lực lượng bắn xa thì mỏng, lấy tượng trưng cho viên đạn. Nếu có hai thần khắc hoặc khắc lẫn nhau, cũng áp dụng pháp so sánh Dụng Thần. Ba truyền tương thừa cũng giống như pháp trộm khắc. Sao Mão (Mao Tinh) khi cúi xuống hay ngẩng lên đều nằm trên Dậu.
+Khi bốn khóa (tứ khóa) trên dưới hoàn toàn không có sự khắc chế lẫn nhau, ta lấy Nhật Can làm chủ thể để so sánh với các thần trên ba khóa thứ hai, ba và bốn. Nếu có một thần ở trên khắc Nhật Can, ta chọn đó làm Dụng Thần, gọi là "Khóa Cao Mũi" (Hao Thi), vì đối phương có thể gây thương tổn từ xa, tựa như mũi tên bắn tới. Tại sao lại đặt tên là Cao Mũi? Bởi lẽ khi trên dưới tương khắc thì lực lượng dũng mãnh, được gọi là "trộm khắc"; còn ở đây lực lượng từ xa thì mỏng manh, dù khắc nhưng cũng chỉ như cỏ cao (hào) vậy. Nếu không có thần nào khắc Nhật Can, thì xem xét Nhật Can khắc các thần trên ba khóa kia. Nếu có một thần bị Nhật Can khắc, ta chọn đó làm Dụng Thần, gọi là "Khóa Đạn Xạ" (彈射), vì tôi có thể gây thương tổn từ xa đối với họ, tựa như bắn nỏ. Tại sao lại gọi là Đạn? Cũng do lực lượng bắn xa thì mỏng, lấy tượng trưng cho viên đạn. Nếu có hai thần khắc hoặc khắc lẫn nhau, cũng áp dụng pháp so sánh Dụng Thần. Ba truyền tương thừa cũng giống như pháp trộm khắc. Sao Mão (Mao Tinh) khi cúi xuống hay ngẩng lên đều nằm trên Dậu.
 
 Nếu bốn khóa đã không có khắc lại thêm không có từ xa, thì gọi là "Sao Mão" (Mao Tinh). Bởi lẽ lực lượng từ xa nhẹ nhàng, lấy tượng cho cỏ cao hoặc viên đạn; huống hồ không có khắc từ xa mà chỉ dùng Kim thuộc Dậu trong Địa Thiên Bàn làm dụng, lực lượng càng nhẹ đến mức cực điểm, nên ứng sự thì ánh sáng cũng mờ nhạt. Do đó đặt tên là Sao Mão trong Dậu, nói về sự mờ nhạt của ánh sáng, dù bảy ngôi sao tụ lại nhưng mắt thường không thể phân biệt rõ được. Ngày dương lấy thần nhận được trên Dậu làm phát dụng, có nghĩa mặt trời sắp mọc gà gáy ngẩng đầu; ngày âm lấy thần nhận được dưới Dậu làm phát dụng, có nghĩa mặt trời sắp lặn hổ nhìn cúi đầu. Ngày âm thì Nhật làm trung truyền, Thìn làm hậu truyền; ngày dương thì Thìn làm trung truyền, Nhật làm hậu truyền. Không chỉ âm dương luân chuyển mà cuối cùng còn có tượng trở về bản nguyên. Nếu lấy Biệt Trách thì chọn thần hợp của Can Chi.
 
@@ -47,7 +47,7 @@ Thiên Ất là quý nhân, thần này cư ngụ tại cửa cung Tử Vi, gi�
 
 <!-- page 3 -->
 
-### Thần Tượng Phong Thủy Và Số Mệnh Trong Lục Nhị Thuần Kinh
+### Thần Tượng Phong Thủy Và Số Mệnh Trong Lục Nhâm Thuần Kinh
 
 Khi sinh khí ở góc (Tý) mà lộ răng (Dậu), vận mệnh chia làm hai đường: tai họa hay phúc lành;
 Khi cưỡi sương (Tỵ) bay lên không trung (Ngọ), điềm lành xấu khó phân biệt.
@@ -98,7 +98,7 @@ Chìm nước (Tý) thư từ không đến, đốt thân (Ngọ) tai họa ngư
 Đến cửa (Mao Dậu) thì thương tổn gãy người miệng, ở đồng ruộng (Dần Mùi) thì hư hại.
 
 **Điểm cốt lõi:**
-- Đoạn văn này là một phần của bộ sách "Lục Nhị Thuần Kinh" (Kinh Lục Nhị Thần Sát), sử dụng hệ thống 12 con giáp và các thần sao để luận đoán vận mệnh, sự kiện trong đời sống như hôn nhân, công danh, tài lộc, bệnh tật.
+- Đoạn văn này là một phần của bộ sách "Lục Nhâm Thuần Kinh" (Kinh Lục Nhâm Thần Sát), sử dụng hệ thống 12 con giáp và các thần sao để luận đoán vận mệnh, sự kiện trong đời sống như hôn nhân, công danh, tài lộc, bệnh tật.
 - Mỗi cung hoàng đạo được gán một hành động hoặc trạng thái cụ thể, từ đó suy ra kết quả tốt xấu (phúc/họa) dựa trên nguyên lý tương sinh tương khắc và ý nghĩa biểu tượng của từng con vật.
 - Người đọc cần lưu ý rằng đây là văn bản mang tính chất chiêm bói cổ điển, phản ánh tư duy tư duy huyền học thời phong kiến, nơi mọi biến cố đều được quy về các hình tượng thiên nhiên và động vật để luận giải vận mệnh.
 Điểm cốt lõi:
@@ -175,7 +175,7 @@ Không lộc danh nghĩa là trên kiêu ngạo dưới yếu ớt:không có b�
 
 <!-- page 5 -->
 
-### Bản Dịch Luận Giải Tam Truyền và Lục Nhị Thần
+### Bản Dịch Luận Giải Tam Truyền và Lục Nhâm Thần
 
 **Đoạn dịch nghĩa:**
 
@@ -314,7 +314,7 @@ Hơn nữa nên xem xét qua dụng thần và truyền cuối, ngược lại c
 
 Hơn nữa nếu biết thông biến, cử nhất góc nhi bất phục tam ưy!
 
-### Đại Lục Nhâm Cửu Thiên Huyền Nữ Chỉ Palm Phép: Tổng Luận Cơ Chế Vạn Biến
+### Đại Lục Nhâm Cửu Thiên Huyền Nữ Chỉ Chưởng Phú: Tổng Luận Cơ Chế Vạn Biến
 
 Đại Lục Nhâm thông suốt cơ chế vạn biến, lớn là quốc gia nhỏ là gia đình. Nhật can định vị tĩnh động, nhật là người mà chi thần là sự việc. Biến tức là tìm tòi biến hóa, thông suốt lâu dài cơ chế biến hóa, là nơi khởi phát của mọi hành động. Quốc gia gia đạo đều phải xem từ địa bàn phân vùng đất (vùng đất). Nếu chỉ luận về nhà cửa thì chỉ cần xem ở chi thần cũng được.
 
@@ -326,7 +326,7 @@ Nguyệt tướng gia thời, cục đồ thuận tiết, nhật nhị khóa nhi
 
 <!-- page 7 -->
 
-### Luận về Lục Nhị và Ứng Dụng Thời Cơ trong Dịch Số
+### Luận về Lục Nhâm và Ứng Dụng Thời Cơ trong Dịch Số
 
 Khi có hai hoặc ba vị thần khắc chế được kẻ địch, ta cần xem xét việc khắc đó mang lại lợi ích hay bất lợi cho bản thân để quyết định phước họa sẽ đến. Phương pháp của Mông gọi là "thấy cơ", tức là phải nhân thời thế mà tìm ra điều thích hợp; phương pháp của Trọng và Quý gọi là "sáng sáng suốt vi tế", tức là dự liệu trước khi sự việc chưa kịp nảy mầm.
 
@@ -402,8 +402,8 @@ Ba truyền bốn mông danh gọi Huyền Thai, không phải mang thai thì c�
 Bốn mông ngũ hành đất sinh nên gọi là thai; Huyền, nước màu đen, nói phương thai trong lòng, nam nữ chưa phân, không thể thấy được, chủ sự có gốc rễ, ngày càng tiến bộ ý nghĩa; như nhập thai tại mẹ bụng, đúc thành ngũ quan của tượng,nên nói rằng di cũ.
 Ba truyền bốn trung gọi là Tam Giao, thêm ngày giờ thì chủ ẩn nấp tội nhân danh.
 Đại thể Trung (Trung) ngày bốn trung cộng thêm một giao, có khắc phát dụng hai giao, khóa truyền lại thấy âm hợp Đinh giao quẻ cũng vậy. Tử Ngọ Mão Dậu sở tàng là Ất Đinh Kỷ Tân Quý ngũ âm can, âm là hình thiên âm là dương, nên Thái Công lập khóa sẽ ngũ âm can di vào tứ Quý (tứ mùa), chính gọi là vậy. Vả bốn trung đương âm can chi vượng, như Ất lộc đáo Mão,Đinh Tỵ lộc cư Ngọ, thì cực khí thịnh rồi. Mà ngũ dương can sinh tại bốn mông, lấy bốn trung là tuyền bại địa, là trung vị hình vượng mà đức suy. Nếu khóa truyền năm mệnh toàn gặp (gặp) như vậy, chư sự bất cát, nên Võ hầu nói: Đức khí trong nội, hình khí trong ngoại, thế này không thể xuất binh.
-Bốn trung cũng danh Nhị Fan, chủ sát thương mà lại gặp hình tụng.
-Đại thể Thái Dương gia Trung, đấu hệ Sửu Mùi là Thiên Fan; Thái Âm gia Trung, đấu hệ Sửu Mùi là Địa Fan. Là thiên địa đại tiểu cát khí cùng bị Thiên Cang thương hại, mà Thái Dương gia Trung là đức bị hình. Nguyệt Túc gia trung hình khí đại vượng, nên chủ sát thương ngục tụng của tượng. Như đấu Cang hệ Sửu Mùi danh Du Truyền, đức trong nội hình trong ngoại, đại thể chiêm lợi tĩnh bất lợi động.
+Bốn trung cũng danh Nhị Phiền, chủ sát thương mà lại gặp hình tụng.
+Đại thể Thái Dương gia Trung, đấu hệ Sửu Mùi là Thiên Phiền; Thái Âm gia Trung, đấu hệ Sửu Mùi là Địa Phiền. Là thiên địa đại tiểu cát khí cùng bị Thiên Cang thương hại, mà Thái Dương gia Trung là đức bị hình. Nguyệt Túc gia trung hình khí đại vượng, nên chủ sát thương ngục tụng của tượng. Như đấu Cang hệ Sửu Mùi danh Du Truyền, đức trong nội hình trong ngoại, đại thể chiêm lợi tĩnh bất lợi động.
 Tứ mùa danh gọi Du Tử, cưỡi Thiên Mã mà sẽ muốn xa hành.
 Bốn thổ là du hành chi địa, Thiên Mã là du hành chi tượng, nên gọi. Tại khóa không chỉ xa hành,Phàm sự chủ du di bất định, dấu vết vô Bằng.
 Dụng Thiên Mã mà trung Mão mạt Tử danh Cao Cái, chủ công khanh tước vị.
@@ -477,7 +477,7 @@ Nếu cộng theo chiều ngược lại thì thế cục trở nên nghịch l�
 
 "Cộng ngược" là lấy Hợi cộng vào Thân để tính toán, Lục Hợp và Lục Hại xuất hiện tại chỗ cộng thêm thấy Dần thịnh vượng vào mùa xuân, Tỵ đã được nuôi dưỡng rồi. Lại gặp Hợi sinh thì sự nuôi dưỡng quá mức, nên gọi là "Kháng Dục"; hơn nữa Hợi cộng vào Dần là khí hưu đang làm việc, nên nói là "bắt đầu cần mẫn nhưng cuối cùng lười biếng". Dần cộng vào Tỵ, Mộc và Hỏa thông minh sáng láng, gọi là "Hồng Quân"; Tỵ cộng vào Thân, đúng lúc Hỏa thịnh vào mùa hè, hội tụ của sự hưng thịnh tốt đẹp, gọi là "cân bằng chính giữa", vốn dĩ nên Thân Kim chế ước theo nghĩa lý. Tỵ cộng vào Thân là Kim sinh ra ở Tỵ, hàm ý "không Trung sinh (sinh) có", nên gọi là "vô trung sinh hữu". Thân cộng vào Hợi, Thiên Ất sinh Thủy, được ánh sáng của Thân Kim cùng nhau tuôn chảy tương sinh là sắp sáng tỏ; từ đây mà xuân đến hạ đến thu, mọi lễ hội sinh trưởng vạn vật đều là sự chờ đợi.
 
-Tứ trọng truyền ngược theo Tý, Dậu, Ngọ, Mão: Mùa xuân quẻ "Giếng Trũng" như chim bị nhốt vào lồng; mùa hè quẻ "Chính Fan" (hoặc Nhị Fan) nếu lấy tinh tú Nhật và Nguyệt cộng vào tứ trọng thì gọi là "nhận đao", tức là khí sinh đã hết; Kim và Thổ sát Dậu cộng vào Tý là xả khí sát, khí đã suy nên gọi là "mất bạn". Dậu và Mùi là thần ly biệt, cộng vào nơi một đường dương đầu tiên sinh ra, là âm tĩnh mà dương phục, nên có tượng ở ly rồi lại hợp.
+Tứ trọng truyền ngược theo Tý, Dậu, Ngọ, Mão: Mùa xuân quẻ "Giếng Trũng" như chim bị nhốt vào lồng; mùa hè quẻ "Chính Phiền" (hoặc Nhị Phiền) nếu lấy tinh tú Nhật và Nguyệt cộng vào tứ trọng thì gọi là "nhận đao", tức là khí sinh đã hết; Kim và Thổ sát Dậu cộng vào Tý là xả khí sát, khí đã suy nên gọi là "mất bạn". Dậu và Mùi là thần ly biệt, cộng vào nơi một đường dương đầu tiên sinh ra, là âm tĩnh mà dương phục, nên có tượng ở ly rồi lại hợp.
 
 Truyền ngược theo bốn mùa Sửu, Tuất, Mùi, Thìn: Mùa xuân quẻ "Vượt Kho", tán tài không đúng đạo; mùa hè gọi là "Chuyển Quái", ủy thác không cho người đúng; mùa thu "Sát Mộ" thế lực sắp hưng khởi và sẽ nổi lên; mùa đông "Phú Âm Cơ" dần thu lại và ẩn giấu.
 
@@ -591,7 +591,7 @@ Hợi-Tý-Sửu đều ở phương ban đêm, hoàn toàn không có dương kh
 
 <!-- page 13 -->
 
-### Dịch nghĩa: Luận về Vận Mệnh và Khí Số trong Lục Nhị Thập Tứ Cục
+### Dịch nghĩa: Luận về Vận Mệnh và Khí Số trong Lục Nhâm Thập Tứ Cục
 
 Nếu tính ngược theo chuỗi liên tục từ vị trí Hợi, ta sẽ thấy:
 Hợi, Tuất, Dậu mang ý nghĩa "Quay về âm thầm", nơi lòng người chứa đựng những tư tâm tối tăm khó lường.
@@ -631,7 +631,7 @@ Tý, Ngọ, Mão, Dậu thường là nơi ngũ âm trú ngụ, nhưng nói đ�
 
 <!-- page 14 -->
 
-### Luận về Dụng Thần, Hình Tượng và Thần Will trong Lục Nhị
+### Luận về Dụng Thần, Hình Tượng và Thần Tướng trong Lục Nhâm
 
 **Dịch nghĩa:**
 
@@ -689,7 +689,7 @@ Trời Không nô bộc hoang hoang đường, Thái Âm âm u không rõ.
 
 **Điểm cốt lõi:**
 - Luận giải nguyên lý "sinh hóa" và "vô sinh", nhấn mạnh việc phân biệt giữa hình thức bề ngoài (như chim yến ở nhà, gai góc làm tổ) và bản chất thực tế trong bói toán Dịch Lý.
-- Phân tích chi tiết tác động của các thế "Giao xe" (hai đường giao nhau) vào vị trí Sinh trưởng hay Hình hại, cùng với ý nghĩa của các thần Will như Quý Nhân, Bạch Hổ, Long Khổng trong việc định đoạt hung cát.
+- Phân tích chi tiết tác động của các thế "Giao xe" (hai đường giao nhau) vào vị trí Sinh trưởng hay Hình hại, cùng với ý nghĩa của các thần Tướng như Quý Nhân, Bạch Hổ, Long Khổng trong việc định đoạt hung cát.
 - Giải thích sâu về khái niệm "Cửu Xấu" và "Nhị Nan", chỉ ra cách kết hợp giữa can chi, thời tiết và vị trí sao để luận đoán chính xác về hôn nhân, tai ương và vận mệnh con người.
 
 > **Nguyên văn đối chiếu:** 见生不生不若无生，鸟兔尽而藏弓烹犬， 见救不救灾须自受，当如燕雀处堂； 见盗不盗本根无耗，须识荆棘巢凤。 凡见克神要细他立处，若是生地，它自恋生不来克我；若是他之克处，他自受克不能克我矣。下三句俱如此看，如人之临于危崖尚可收缰危而不危也。鸟兔尽言人之施恩于我者，今已尽矣。燕雀处堂而不知危机将至，救神无力也。荆棘解盗字，巢凤则盗而不盗之意。 合中带煞蜜里藏砒， 煞遇空亡饥食甘李。 交车入长生之位，苦尽甘来； 交车坐刑害之宫，幸中不幸。 吉中凶凶中吉须详之干支门路，止在上下照射处，故曰交车。此处刑冲克害极有关系，盖交车二句似指交车立地盘长生刑害也，玩位字宫字自见，不然与下节重复矣。 先生后克乐极生悲，劫煞入辰萧墙祸起。 乐极生悲即《毕法》乐里悲意，劫煞如亥卯未在申，其应极速，萧墙应辰之一字。 日辰神将交会龙虎聚良明之会， 日辰神将交克猿鹤争风月之巢。 龙虎是合气的状，猿鹤是不合气的状，交生交克可谓极切。 交车入墓喑哑双盲， 交车冲刑风瘫痴隔。 喑盲俱切墓字，风瘫切刑冲字，可见凡断当各从其类。
@@ -746,7 +746,7 @@ Tị nhập cung Dậu là phạm hình xa ghép đôi; hội Thái Âm...
 
 <!-- page 16 -->
 
-### Giải Mã Ẩn Nghĩa Trong Lục Nhị Thập Tứ Cục: Từ Thiên Can Đến Nhân Tình
+### Giải Mã Ẩn Nghĩa Trong Lục Nhâm Thập Tứ Cục: Từ Thiên Can Đến Nhân Tình
 
 Thiên can chủ động, Cẩu Trần thuộc Thìn mang hình tượng ruộng đất và mồ mả; nếu lại gặp Bạch Hổ là thần hung tang, thì việc hỏi đoán chắc chắn liên quan đến ruộng vườn hoặc mộ phần. Thổ Sửu chủ tĩnh, gặp Cẩu Hổ các thần hung nhất định báo hiệu sự hư hỏng của mồ mả hoặc ruộng đồng. Thái Thường là tượng của vị quan văn, khi so sánh với Thanh Long (văn) và Thái Thường (võ), nếu thấy gần Thái Tuế thì không phải là hỏi về chức vụ sao? Tử cung là Hậu Thiên, Long chủ ân sủng, Nữ hợp là sự kết hợp của rồng, tự nhiên là hình tượng lãnh nhận ân huệ từ hoàng gia. Dần Mão chính là Thanh Long và thần hỷ, Lục Hợp đại diện cho con cháu, những gì nó chủ quản nhất định là chuyện vui mừng lễ hội. Nhị bát ám chỉ Mão Dậu; nếu cưỡi Thái Âm hay Huyền Vũ che giấu âm tư, thì nhà cửa ắt bị ô uế và đồi bại. Tỵ là song nữ, cũng là song ngư, đều mang hình tượng dâm loạn. Tử chủ phụ nữ, gặp thần âm tư Lục Hợp, tự nhiên chủ về sự phóng phóng đãng (dâm đãng). Hợi là trẻ nhỏ, cưỡi thần Lục Hợp con cháu, ắt không nghi ngờ gì nữa là chuyện của trẻ em. Không Khổng chính là Tuất đại diện cho chân, khi thêm vào Sửu, chân bị hình phạt nên không thể lớn được, do đó gọi là người lùn. Không Khổng cũng có nghĩa là tăng ni; Thân giải làm thân, thân gặp không thì thân nhập môn không (làm tu sĩ). Dần chủ sách vở văn chương, Mão chủ đất,Chu Tước (Thất Xích) tượng trưng cho văn minh; cục tượng gặp điều này tự nhiên là danh tiếng của người văn nhân. Dần chủ đạo sĩ, Huyền Vũ là thần bất chính, tức là kẻ trộm cắp tài vật. Tỵ chủ đỉnh lò nấu (lò nấu), hai bên gặp nhau chính là luyện đan. Một thuyết khác: Dần thuộc Cấn, thành lời nói về Cấn, đạo Cấn nằm ở đây. Trên Huyền Vũ dưới Hỏa Tỵ, nước trên lửa dưới, đúng như kinh điển Đan Đạo nói "lấy vị trung tâm của Khảm (Càn) thực chất, điểm hóa phần rỗng trong bụng Thương (Ly)". Thân là thân thể; thân được khắc gỗ làm thợ thủ công, lại Mão thêm Thân khắc thành đồ vật. Canh thành Hổ khí sát quá thịnh, nên gọi là giết người. Dậu chủ sát, là quan hình của trời đất; Tỵ nhập từ Tốn (Tốn) vào Đoài (Đoài) tương khắc, phạm nghĩa hình phạt; lại Tỵ thêm Dậu là phối ngẫu, kẻ bị hình phạt nhất định thuộc về hôn nhân xa cách. Tỵ song nữ gặp Thái Âm che giấu âm tư, chủ nhất định là chuyện tà dâm. Ngọ chính dương có tượng nhà cửa; Từ Khôi (Tùng Quý) là tỳ nữ, thêm vào Ngọ là lên sân khấu; nếu thấy Lục Hợp và âm tư, sự ô uế rõ ràng. Thổ sinh Kim, Kim vượng tại Dậu, Thổ bại tại Dậu; lấy khí bại sinh khí vượng của Kim, như con đã trưởng thành mà mẹ lại sinh ra, nên gọi là mẹ kế. Thân là thân thể; thân nhập vào Lục Hợp thuốc men, chẳng phải là dòng chảy y dược sao? Tuất chính là Tuất (thành trì), Không Khổng là vị bản nguyên của Tuất, nên gọi là quân nô. Huyền Vũ thoát hao, Hợi là Thiên Môn, nên nói là kẻ ăn xin và quỷ thần.
 
@@ -1004,14 +1004,14 @@ Hợp là thần chủ về sự hòa thuận. Khi gặp ngày nhập vào truy�
 * **Nhất Chi Hợp (Lục Hợp):** Tý với Sửu, Dần với Hợi, Mão với Tuất, Thìn với Dậu,Tỵ với Thân, Ngọ với Mùi.
 
 Về ý nghĩa chi tiết:
-Tam hợp nhập truyền chủ sự việc liên quan đến nhiều người, nhất thiết phải vượt qua tháng mới xong, đồng thời báo hiệu có nhiều bạn bè, người quen. Nếu thiếu một thần trong tam hợp gọi là "Cấp Khom" (hoặc "Hư Nhất Đợi Dụng"), sự việc phải đợi ngày giá trị của thần thiếu đi thì mới thành công. Nếu thiếu nhưng ngày giờ đủ bù đắp gọi là "Tụ Hợp", chủ có chuyện bất ngờ hòa hợp, quyết định bởi thần đang cưỡi.
+Tam hợp nhập truyền chủ sự việc liên quan đến nhiều người, nhất thiết phải vượt qua tháng mới xong, đồng thời báo hiệu có nhiều bạn bè, người quen. Nếu thiếu một thần trong tam hợp gọi là "Chiết Yêu Cách" (折腰格, hoặc "Hư Nhất Đợi Dụng"), sự việc phải đợi ngày giá trị của thần thiếu đi thì mới thành công. Nếu thiếu nhưng ngày giờ đủ bù đắp gọi là "Tụ Hợp", chủ có chuyện bất ngờ hòa hợp, quyết định bởi thần đang cưỡi.
 
 Ngũ hợp:
-* **Trung Chính (Giáp Ất):** Cưỡi quý nhân chủ thành tựu nhờ quý nhân, gặp đức giải trừ mọi hung; nếu cưỡi Âm Hậu Huyền Lục tại Mão/Tuất chủ quý nhân làm điều tà ác.
-* **Nhân Nghĩa (Bính Đinh):** Cưỡi cát thần chủ hòa hợp trong nội ngoại, sự việc nghiêm túc; cưỡi hung thần chủ giả danh nhân nghĩa để hành động tà ác.
-* **Uy Quyền (Mậu Kỷ):** Cưỡi cát thần chủ ban bố uy quyền, ra lệnh, phô trương quân lực; cưỡi hung thần chủ dùng mệnh lệnh áp bức kẻ dưới, người trẻ phải chịu đựng gượng ép.
-* **Dâm Dật (Canh Tân):** Cưỡi cát thần chủ âm mưu thành sự; cưỡi hung thần chủ phụ nữ dâm loạn, gây xấu hổ cho gia đình.
-* **Vô Tình (Nhâm Quý):** Cưỡi cát thần chủ sự việc nửa thật nửa giả; cưỡi hung thần chủ ngoài hợp trong ly, mọi sự tuân phục đều là giả ý.
+* **Trung Chính (Giáp–Kỷ):** *(nguyên bản chép `甲巳`, dị/nhầm tự của `甲己`)* Cưỡi quý nhân chủ thành tựu nhờ quý nhân, gặp đức giải trừ mọi hung; nếu cưỡi Âm Hậu Huyền Lục tại Mão/Dậu chủ quý nhân làm điều tà ác.
+* **Nhân Nghĩa (Ất–Canh):** Cưỡi cát thần chủ hòa hợp trong nội ngoại, sự việc nghiêm túc; cưỡi hung thần chủ giả danh nhân nghĩa để hành động tà ác.
+* **Uy Quyền (Bính–Tân):** Cưỡi cát thần chủ ban bố uy quyền, ra lệnh, phô trương quân lực; cưỡi hung thần chủ dùng mệnh lệnh áp bức kẻ dưới, người trẻ phải chịu đựng gượng ép.
+* **Dâm Dật (Đinh–Nhâm):** Cưỡi cát thần chủ âm mưu thành sự; cưỡi hung thần chủ phụ nữ dâm loạn, gây xấu hổ cho gia đình.
+* **Vô Tình (Mậu–Quý):** Cưỡi cát thần chủ sự việc nửa thật nửa giả; cưỡi hung thần chủ ngoài hợp trong ly, mọi sự tuân phục đều là giả ý.
 
 Lục hợp: Nếu hợp cùng Đức thần nhập truyền thì Bất sự giai cát (mọi việc đều tốt), dù gặp hung thần cũng chủ hung nhẹ. Hợp nhập truyền xem xét tiến thoái: truyền tiến thì lợi cho tiến, truyền lùi thì lợi cho lùi, mọi sự như ý.
 * Dần hợp Hợi là "Phá Hợp", Tỵ hợp Thân là "Xung Hợp": Chủ mưu sự hợp mà không thành, hoặc hợp rồi lại không thành; nếu có Quý, Thanh, Đức, Lộc cưỡi lên vẫn chủ thuận lợi.
