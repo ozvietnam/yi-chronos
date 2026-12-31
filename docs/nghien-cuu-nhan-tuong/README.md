@@ -26,7 +26,7 @@
 - **Diện tướng & Khí sắc:** `FourLayerBalanceSvg.vue`, `SelfieDistanceLens.vue` (mô phỏng méo góc chụp 30–200 cm theo Ward 2018), `NguNhacTuDocGuide.vue`, `TietKhiCompass.vue`, `FourCycleKhiSac.vue`.
 - **Chỉ tay & Vân tay:** `CheiroPalmGuide.vue`, `FingerRatioExplorer.vue` (chồng lấp lý thuyết 2D:4D & suy giảm tự đo), `GaltonFingerChart.vue`, `WhorlOddsExplorer.vue` (giải mã xác suất 0–10 hoa tay theo Galton 1892).
 - **Thanh âm & Thở:** `VoiceReadingPrompts.vue` (3 câu đọc mẫu 5 giây), `VoiceBreathGuide.vue`, `ThanhAmQuadrant.vue` (bản đồ 2 chiều *Thanh × Âm* theo *Băng Giám* ch. 6).
-- **Đối chiếu & Cổ tịch:** `EastWestBridgeCard.vue` (4 cặp Đông–Tây), `ClassicalMonographShelf.vue` (2 thẻ: 36 chuyên khảo chọn lọc & mục lục 14 bộ sách Đông–Tây · 137 chương), `MythCheckQuiz.vue`.
+- **Đối chiếu & Cổ tịch:** `EastWestBridgeCard.vue` (7 cặp Đông–Tây phủ kín 14 bộ sách cổ), `ClassicalMonographShelf.vue` (2 thẻ: 36 chuyên khảo chọn lọc & mục lục 14 bộ sách Đông–Tây · 137 chương), `MythCheckQuiz.vue` (6 hiểu lầm thường gặp).
 
 ## 3. Bốn sơ đồ giải phẫu chuẩn (`docs/nghien-cuu-nhan-tuong/hinh/`)
 
