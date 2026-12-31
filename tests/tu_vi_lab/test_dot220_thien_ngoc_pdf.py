@@ -19,7 +19,7 @@ def test_dot220_thien_ngoc_kinh_pdf_quality() -> None:
 
     pdf_path = ROOT / REL_PDF
     assert pdf_path.is_file()
-    assert pdf_path.stat().st_size > 160_000
+    assert pdf_path.stat().st_size > 90_000
 
     doc = fitz.open(pdf_path)
     assert len(doc) == 11

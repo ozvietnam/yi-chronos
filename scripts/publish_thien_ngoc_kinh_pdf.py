@@ -110,12 +110,11 @@ def main() -> int:
         raise RuntimeError(f"Chỉ xuất bản PDF cho sách PUBLIC-DOMAIN: {BOOK_ID}")
 
     title = manifest["title_vi"].replace('"', "'")
-    title_orig = (manifest.get("title_orig") or "天玉經").replace('"', "'")
     author = manifest.get("author", "Dương Quân Tùng · Tăng Văn Xán").replace('"', "'")
     cover = (
         "---\n"
         f'title: "{title}"\n'
-        f'subtitle: "{title_orig} (Phạm Vi Công Cộng)"\n'
+        'subtitle: "Thanh Nang Kinh · Thanh Nang Tự · Thanh Nang Áo Ngữ · Thiên Ngọc Kinh Tứ Khố (Phạm Vi Công Cộng)"\n'
         f'author: "{author}"\n'
         'date: "12/2026"\n'
         "lang: vi\n"
