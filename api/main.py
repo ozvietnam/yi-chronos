@@ -3198,8 +3198,6 @@ def ky_mon_combo_patterns() -> dict[str, object]:
 
     return {"status": "ok", "patterns": sanitize_ky_mon_public(list_combo_patterns())}
 
-    return {"status": "ok", "patterns": list_combo_patterns()}
-
 
 class KyMonCellDeepRequest(BaseModel):
     """Luận sâu 1 cell trong bàn KMDG."""

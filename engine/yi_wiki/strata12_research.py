@@ -985,6 +985,7 @@ def _build_monograph_html(mono: Mapping[str, Any], debate: Mapping[str, Any]) ->
     _TIER_LABELS_VI = {
         "TIER_A_DERIVABLE": "Suy diễn toán học kiểm chứng được",
         "TIER_B_MEASURED_CORPUS": "Đối chiếu kho cổ thư",
+        "TIER_C_HERITAGE_CONSENSUS": "Đồng thuận truyền thừa cổ điển",
         "TIER_C_HEURISTIC": "Kinh nghiệm truyền thừa",
     }
     _LICENSE_LABELS_VI = {
@@ -1151,7 +1152,7 @@ def _build_monograph_html(mono: Mapping[str, Any], debate: Mapping[str, Any]) ->
       color: #5C4A3D;
     }}
     @bottom-left {{
-      content: "PUBLIC-DOMAIN · Dữ liệu kinh nghiệm xác suất";
+      content: "Tư liệu công cộng · Dữ liệu kinh nghiệm xác suất";
       font-family: {_FONT_SANS_STACK};
       font-size: 7.5pt;
       color: #6B584A;
@@ -1643,6 +1644,49 @@ def _write_pdf_supports_font_config(write_pdf_fn: Any) -> bool:
     )
 
 
+def _sanitize_monograph_pair_for_pdf(
+    mono: Mapping[str, Any],
+    debate: Mapping[str, Any],
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Làm sạch `mono` và `debate` dùng chung cho xuất PDF và kiểm thử (tái dùng bộ lọc PR #1192)."""
+    from api.wiki_strata12 import _clean_public_obj, _clean_public_overview_text
+
+    mono_pub = _clean_public_obj(mono)
+    debate_pub = _clean_public_obj(debate)
+
+    def _clean_quote(rq: str) -> str:
+        out = rq
+        if ".json" in out or ".py" in out or ".md" in out or "urn:yi:repo:" in out:
+            out = _clean_public_overview_text(out)
+        if "hien=48, phuc_than=12, missing=0" in out:
+            out = out.replace("hien=48, phuc_than=12, missing=0", "48 hiện, 12 phục thần, 0 thiếu")
+        return out
+
+    for container in (mono_pub, debate_pub):
+        if not isinstance(container, dict):
+            continue
+        if isinstance(container.get("source_quote_zh"), str):
+            container["source_quote_zh"] = _clean_quote(container["source_quote_zh"])
+        if isinstance(container.get("source_note_vi"), str):
+            sn = _clean_quote(container["source_note_vi"])
+            sn = sn.replace("Số liệu tái lập từ (`48 hiện, 12 phục thần, 0 thiếu`)", "Số liệu tái lập (48 hiện, 12 phục thần, 0 thiếu)")
+            container["source_note_vi"] = sn
+        for key in ("discourse_claims", "claims", "citations"):
+            items = container.get(key)
+            if not isinstance(items, list):
+                continue
+            for row in items:
+                if not isinstance(row, dict):
+                    continue
+                if isinstance(row.get("source_quote_zh"), str):
+                    row["source_quote_zh"] = _clean_quote(row["source_quote_zh"])
+                if isinstance(row.get("source_note_vi"), str):
+                    sn = _clean_quote(row["source_note_vi"])
+                    sn = sn.replace("Số liệu tái lập từ (`48 hiện, 12 phục thần, 0 thiếu`)", "Số liệu tái lập (48 hiện, 12 phục thần, 0 thiếu)")
+                    row["source_note_vi"] = sn
+    return mono_pub, debate_pub
+
+
 @lru_cache(maxsize=160)
 def _cached_render_pdf(
     slug: str,
@@ -1662,23 +1706,7 @@ def _cached_render_pdf(
         return cached_pdf, f"yi-chronos-{slug}.pdf"
 
     debate = _build_debate_graph_from_mono(mono)
-    from api.wiki_strata12 import _clean_public_obj, _clean_public_overview_text
-
-    mono_pub = _clean_public_obj(mono)
-    debate_pub = _clean_public_obj(debate)
-    # Một số mục `source_quote_zh` trong dữ liệu nguồn chứa ghi chú kỹ thuật (.json/.py/.md) thay vì Hán văn thuần.
-    for container in (mono_pub, debate_pub):
-        if not isinstance(container, dict):
-            continue
-        for key in ("discourse_claims", "claims", "citations"):
-            items = container.get(key)
-            if not isinstance(items, list):
-                continue
-            for row in items:
-                if isinstance(row, dict) and isinstance(row.get("source_quote_zh"), str):
-                    rq = row["source_quote_zh"]
-                    if ".json" in rq or ".py" in rq or ".md" in rq or "urn:yi:repo:" in rq:
-                        row["source_quote_zh"] = _clean_public_overview_text(rq)
+    mono_pub, debate_pub = _sanitize_monograph_pair_for_pdf(mono, debate)
     html_doc = _build_monograph_html(mono_pub, debate_pub)
 
     try:
