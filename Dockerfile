@@ -118,7 +118,7 @@ RUN mkdir -p ./embedded_data/nhan_tuong ./embedded_data/nhan_tuong_svg ./embedde
 COPY data/nhan_tuong/dot7_24_tiet_khi_khi_sac.json ./embedded_data/nhan_tuong/
 COPY docs/nghien-cuu-nhan-tuong/hinh/*.svg ./embedded_data/nhan_tuong_svg/
 COPY data/published/nhan-tuong-linh-khu-ngu-sac-v1.0.pdf ./embedded_data/published/
-# Nhóm PDF tường minh 1/3 (20 tệp, 0 glob)
+# Nhóm PDF tường minh 1/3 (23 tệp, 0 glob)
 COPY \
     data/published/balliett-philosophy-of-numbers-v2.0.pdf \
     data/published/bat-tu-thuc-chung-tong-hop-v15.0.pdf \
@@ -144,7 +144,7 @@ COPY \
     data/published/kinh-dich-kinh-truyen-thich-tu-v1.0.pdf \
     data/published/kinh-dich-thuyet-van-giai-tu-v1.0.pdf \
     ./embedded_data/published/
-# Nhóm PDF tường minh 2/3 (25 tệp, 0 glob)
+# Nhóm PDF tường minh 2/3 (28 tệp, 0 glob)
 COPY \
     data/published/kinh-thi-dich-truyen-bat-cung-v1.0.pdf \
     data/published/ky-mon-don-giap-dien-nghia-v1.0.pdf \
@@ -175,7 +175,7 @@ COPY \
     data/published/nhan-tuong-nguyet-ba-dong-trung-ky-v1.0.pdf \
     data/published/nhan-tuong-ribot-1897-v1.0.pdf \
     ./embedded_data/published/
-# Nhóm PDF tường minh 3/3 (28 tệp, 0 glob)
+# Nhóm PDF tường minh 3/3 (29 tệp, 0 glob)
 COPY \
     data/published/nhan-tuong-nhan-luan-dai-thong-phu-v1.0.pdf \
     data/published/nhan-tuong-nhan-vat-chi-v1.0.pdf \

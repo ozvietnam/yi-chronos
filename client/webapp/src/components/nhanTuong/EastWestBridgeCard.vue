@@ -127,6 +127,17 @@ const BRIDGES = [
     westView: "Khâu nối Lavater, Bell, Duchenne, Darwin và Bain: nhấn mạnh cái nhìn tổng thể gắn con người thật cùng năng lực đồng cảm giữa hai người.",
     action: "Trước khi phản xét ai qua vẻ ngoài, dừng ba nhịp thở để lắng nghe điều họ thực sự làm và giữ lời theo thời gian.",
   },
+  {
+    id: "smile-sincerity",
+    short: "Ánh mắt & Tiếng cười",
+    eastSource: "Mạnh Tử · Ly Lâu Thượng (~TK IV TCN)",
+    eastQuote: "“Sự tôn trọng và khiêm nhường chân thật đâu thể làm giả chỉ bằng giọng nói êm tai hay nụ cười xã giao.”",
+    eastView: "Nhìn ánh mắt kết hợp lắng nghe lời nói, ưu tiên tự soi lại chính mình và giữ sự linh hoạt nhân văn theo hoàn cảnh.",
+    westSource: "James Sully (London, 1902)",
+    westQuote: "“Không phải tiếng cười nào cũng là niềm vui — căng thẳng cao độ cũng bật ra tiếng cười thần kinh để giải tỏa.”",
+    westView: "Giải thích cơ chế ánh mắt sáng khi cười qua cơ quanh mắt và tuần hoàn, vai trò phổi–cơ hoành và bản chất xã hội của nụ cười.",
+    action: "Tối nay ngủ sớm hơn 20 phút và sáng mai lắng nghe cảm xúc thật sau mỗi nụ cười — bắt đầu từ sự chân thành với chính mình.",
+  },
 ];
 
 const selectedId = ref("fold");
