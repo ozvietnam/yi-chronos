@@ -168,18 +168,21 @@ COPY \
     data/published/nhan-tuong-mantegazza-1890-v1.0.pdf \
     data/published/nhan-tuong-ngoc-quan-chieu-than-cuc-v1.0.pdf \
     data/published/nhan-tuong-nguyet-ba-dong-trung-ky-v1.0.pdf \
+    data/published/nhan-tuong-ribot-1897-v1.0.pdf \
     ./embedded_data/published/
-# Nhóm PDF tường minh 3/3 (21 tệp, 0 glob)
+# Nhóm PDF tường minh 3/3 (22 tệp, 0 glob)
 COPY \
     data/published/nhan-tuong-nhan-luan-dai-thong-phu-v1.0.pdf \
     data/published/nhan-tuong-nhan-vat-chi-v1.0.pdf \
     data/published/nhan-tuong-thiet-quan-dao-hua-phu-v1.0.pdf \
+    data/published/nhan-tuong-trang-tu-duc-sung-phu-v1.0.pdf \
     data/published/nhan-tuong-van-vuong-quan-nhan-v1.0.pdf \
     data/published/nhan-tuong-william-james-1890-v1.0.pdf \
     data/published/phong-thuy-thoi-quan-thien-v1.0.pdf \
     data/published/phong-thuy-thuc-chung-tong-hop-v1.0.pdf \
     data/published/quy-coc-tu-toan-ban-v1.0.pdf \
     data/published/so-tay-phep-an-tu-vi-v1.0.pdf \
+    data/published/tam-thuc-thuc-chung-tong-hop-v1.0.pdf \
     data/published/thai-at-kim-kinh-thuc-kinh-v1.0.pdf \
     data/published/thai-huyen-kinh-81-thu-v1.0.pdf \
     data/published/than-so-thuc-chung-tong-hop-v1.0.pdf \

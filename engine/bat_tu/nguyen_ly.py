@@ -10,6 +10,8 @@ Tài liệu đầy đủ: docs/design/NGUYEN-LY-GOC-vong-8-tu-tru.md.
 """
 from __future__ import annotations
 
+import unicodedata
+
 from .constants import (EARTHLY_BRANCHES, ELEMENT_CONTROLS, ELEMENT_GENERATES, HEAVENLY_STEMS, STEM_ELEMENT)
 from .dieu_hau_bang import BANG_DIEU_HAU
 from .do_vuong import CAC_TRU, TEN_TRU
@@ -68,8 +70,22 @@ _THO = {
 }
 
 
+_CAN_NORM_MAP: dict[str, str] = {unicodedata.normalize("NFC", c).casefold(): c for c in HEAVENLY_STEMS}
+_CHI_NORM_MAP: dict[str, str] = {unicodedata.normalize("NFC", z).casefold(): z for z in EARTHLY_BRANCHES}
+_CHI_NORM_MAP["tị"] = "Tỵ"
+
+
+def _norm_can(raw: str) -> str:
+    return _CAN_NORM_MAP.get(unicodedata.normalize("NFC", raw).strip().casefold(), raw) if isinstance(raw, str) else raw
+
+
+def _norm_chi(raw: str) -> str:
+    return _CHI_NORM_MAP.get(unicodedata.normalize("NFC", raw).strip().casefold(), raw) if isinstance(raw, str) else raw
+
+
 def goc_can_tang(chi: str) -> list[dict]:
     """Sinh lại các can ẩn trong một chi, kèm lý do. Không đọc bảng can tàng; bài kiểm so với bảng."""
+    chi = _norm_chi(chi)
     ra = []
     for hanh, cap in CAN_DUONG_AM.items():
         buoc = _BUOC.get(phase_of_branch(cap[0], chi))
@@ -82,12 +98,14 @@ def goc_can_tang(chi: str) -> list[dict]:
 
 def can_thang_tu_nam(can_nam: str, chi_thang: str) -> str:
     """Ngũ hổ độn: tháng Dần của năm Giáp là Bính Dần; mỗi năm tiến hai can, mỗi tháng tiến một can."""
+    can_nam, chi_thang = _norm_can(can_nam), _norm_chi(chi_thang)
     i = (EARTHLY_BRANCHES.index(chi_thang) - 2) % 12
     return HEAVENLY_STEMS[(2 * HEAVENLY_STEMS.index(can_nam) + 2 + i) % 10]
 
 
 def can_gio_tu_ngay(can_ngay: str, chi_gio: str) -> str:
     """Ngũ thử độn: giờ Tý của ngày Giáp là Giáp Tý; mỗi ngày tiến hai can, mỗi giờ tiến một can."""
+    can_ngay, chi_gio = _norm_can(can_ngay), _norm_chi(chi_gio)
     return HEAVENLY_STEMS[(2 * HEAVENLY_STEMS.index(can_ngay) + EARTHLY_BRANCHES.index(chi_gio)) % 10]
 
 

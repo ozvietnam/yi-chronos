@@ -8,6 +8,8 @@ Máy không tự viết lời luận. Câu nào để lại thì kê ở `CAU_DE
 """
 from __future__ import annotations
 
+import unicodedata
+
 from .constants import EARTHLY_BRANCHES as CHI
 from .constants import ELEMENT_CONTROLS, ELEMENT_GENERATES
 from .constants import HEAVENLY_STEMS as CAN
@@ -36,8 +38,22 @@ LOI_MENH_NAM = "Người sinh năm kim là mệnh kim, sinh năm hoả là mện
 TRANG_MENH_NAM = 260
 
 
+_CAN_NORM_MAP: dict[str, str] = {unicodedata.normalize("NFC", c).casefold(): c for c in CAN}
+_CHI_NORM_MAP: dict[str, str] = {unicodedata.normalize("NFC", z).casefold(): z for z in CHI}
+_CHI_NORM_MAP["tị"] = "Tỵ"
+
+
+def _norm_can(raw: str) -> str:
+    return _CAN_NORM_MAP.get(unicodedata.normalize("NFC", raw).strip().casefold(), raw) if isinstance(raw, str) else raw
+
+
+def _norm_chi(raw: str) -> str:
+    return _CHI_NORM_MAP.get(unicodedata.normalize("NFC", raw).strip().casefold(), raw) if isinstance(raw, str) else raw
+
+
 def so_hoa_giap(can: str, chi: str) -> int:
     """Thứ tự của cặp can chi trong sáu mươi hoa giáp, Giáp Tý là 0."""
+    can, chi = _norm_can(can), _norm_chi(chi)
     c, z = CAN.index(can), CHI.index(chi)
     if (c - z) % 2:
         raise ValueError(f"{can} {chi} không phải một cặp trong sáu mươi hoa giáp")
@@ -45,6 +61,7 @@ def so_hoa_giap(can: str, chi: str) -> int:
 
 
 def nap_am(can: str, chi: str) -> dict:
+    can, chi = _norm_can(can), _norm_chi(chi)
     hanh, ten = NAP_AM_SACH[so_hoa_giap(can, chi) // 2]
     return {"can": can, "chi": chi, "hanh": hanh, "ten": ten}
 
@@ -57,6 +74,7 @@ LOI_LAY_THAI_NGUYEN = ("lấy thiên can của tháng liền sau tháng sinh (c�
 
 def thai_nguyen(can_thang: str, chi_thang: str) -> tuple[str, str]:
     """Can đi tới một bậc, chi đi tới ba bậc. Sách: tháng Canh Tý ra Tân Mão."""
+    can_thang, chi_thang = _norm_can(can_thang), _norm_chi(chi_thang)
     return CAN[(CAN.index(can_thang) + 1) % 10], CHI[(CHI.index(chi_thang) + 3) % 12]
 
 
@@ -69,6 +87,7 @@ THANG_THEO_CHI = ("Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "D
 
 def cung_menh(chi_thang: str, chi_gio: str, can_nam: str) -> tuple[str, str]:
     """Phép tr. 291. Ví dụ của sách: giờ Mùi, tháng 11 (tháng Tý), năm Tân Mùi, ra Mậu Tuất."""
+    chi_thang, chi_gio, can_nam = _norm_chi(chi_thang), _norm_chi(chi_gio), _norm_can(can_nam)
     thang = THANG_THEO_CHI.index(chi_thang) + 1            # tháng giêng là tháng Dần
     cho_thang = (1 - thang) % 12                           # Tý là tháng giêng, đếm ngược
     buoc = (CHI.index("Mão") - CHI.index(chi_gio)) % 12    # từ giờ sinh đếm thuận tới giờ Mão

@@ -24,6 +24,8 @@ Paradigm Nhậm Thiết Tiều phân loại 4 quan hệ giữa Đại Vận và 
 
 from __future__ import annotations
 
+import unicodedata
+
 from .constants import STEM_ELEMENT, BRANCH_ELEMENT
 
 
@@ -59,6 +61,19 @@ def _element_controls(a: str, b: str) -> bool:
     return (a.lower(), b.lower()) in pairs
 
 
+_STEM_NORM_MAP: dict[str, str] = {unicodedata.normalize("NFC", s).casefold(): s for s in STEM_ORDER}
+_BRANCH_NORM_MAP: dict[str, str] = {unicodedata.normalize("NFC", b).casefold(): b for b in BRANCH_ORDER}
+_BRANCH_NORM_MAP["tị"] = "Tỵ"
+
+
+def _norm_stem(raw: str) -> str:
+    return _STEM_NORM_MAP.get(unicodedata.normalize("NFC", raw).strip().casefold(), raw) if isinstance(raw, str) else raw
+
+
+def _norm_branch(raw: str) -> str:
+    return _BRANCH_NORM_MAP.get(unicodedata.normalize("NFC", raw).strip().casefold(), raw) if isinstance(raw, str) else raw
+
+
 def classify_van_tue(van_stem: str, van_branch: str, tue_stem: str, tue_branch: str) -> dict:
     """Phân loại quan hệ Đại Vận - Lưu Niên theo Trích Thiên Tủy Ch.28.
 
@@ -69,6 +84,8 @@ def classify_van_tue(van_stem: str, van_branch: str, tue_stem: str, tue_branch: 
     Returns:
         dict {category, label, narrative}
     """
+    van_stem, van_branch = _norm_stem(van_stem), _norm_branch(van_branch)
+    tue_stem, tue_branch = _norm_stem(tue_stem), _norm_branch(tue_branch)
     van_stem_el = STEM_ELEMENT.get(van_stem, "").lower()
     tue_stem_el = STEM_ELEMENT.get(tue_stem, "").lower()
 

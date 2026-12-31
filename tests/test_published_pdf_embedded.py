@@ -58,13 +58,16 @@ _EXPECTED_PDFS = (
     "nhan-tuong-nguyet-ba-dong-trung-ky-v1.0.pdf",
     "nhan-tuong-nhan-luan-dai-thong-phu-v1.0.pdf",
     "nhan-tuong-nhan-vat-chi-v1.0.pdf",
+    "nhan-tuong-ribot-1897-v1.0.pdf",
     "nhan-tuong-thiet-quan-dao-hua-phu-v1.0.pdf",
+    "nhan-tuong-trang-tu-duc-sung-phu-v1.0.pdf",
     "nhan-tuong-van-vuong-quan-nhan-v1.0.pdf",
     "nhan-tuong-william-james-1890-v1.0.pdf",
     "phong-thuy-thoi-quan-thien-v1.0.pdf",
     "phong-thuy-thuc-chung-tong-hop-v1.0.pdf",
     "quy-coc-tu-toan-ban-v1.0.pdf",
     "so-tay-phep-an-tu-vi-v1.0.pdf",
+    "tam-thuc-thuc-chung-tong-hop-v1.0.pdf",
     "thai-at-kim-kinh-thuc-kinh-v1.0.pdf",
     "thai-huyen-kinh-81-thu-v1.0.pdf",
     "than-so-thuc-chung-tong-hop-v1.0.pdf",
@@ -199,7 +202,7 @@ def test_all_explicit_pd_pdfs_listed_in_dockerignore_and_dockerfile() -> None:
     dockerignore = (_ROOT / ".dockerignore").read_text(encoding="utf-8")
     dockerfile = (_ROOT / "Dockerfile").read_text(encoding="utf-8")
     deploy_yml = (_ROOT / ".github/workflows/deploy.yml").read_text(encoding="utf-8")
-    assert len(_EXPECTED_PDFS) == 73
+    assert len(_EXPECTED_PDFS) == 76
     # Cấm glob cho data/published/*.pdf để tránh lọt sách ngoài PD vào Docker
     assert "nhan-tuong-*.pdf" not in dockerfile
     assert "nhan-tuong-*.pdf" not in dockerignore

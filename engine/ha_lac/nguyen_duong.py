@@ -12,17 +12,25 @@ Phép của sách (tr. 33–34):
 
 from __future__ import annotations
 
+import unicodedata
+
 from .constants import YANG_BRANCHES, YIN_BRANCHES
 
 TRANG_NGUYEN_DUONG = "33–36"
+_BRANCH_NORM = {
+    unicodedata.normalize("NFC", b).casefold(): b
+    for b in (*YANG_BRANCHES, *YIN_BRANCHES)
+}
+_BRANCH_NORM["tị"] = "Tỵ"
 
 
 def hour_branch_rank(hour_branch: str) -> tuple[int, bool]:
     """Return (rank 1..6, is_yang_hour) for a given hour branch."""
-    if hour_branch in YANG_BRANCHES:
-        return YANG_BRANCHES.index(hour_branch) + 1, True
-    if hour_branch in YIN_BRANCHES:
-        return YIN_BRANCHES.index(hour_branch) + 1, False
+    hb = _BRANCH_NORM.get(unicodedata.normalize("NFC", hour_branch or "").strip().casefold(), hour_branch)
+    if hb in YANG_BRANCHES:
+        return YANG_BRANCHES.index(hb) + 1, True
+    if hb in YIN_BRANCHES:
+        return YIN_BRANCHES.index(hb) + 1, False
     raise ValueError(f"Unknown hour branch: {hour_branch!r}")
 
 
@@ -35,6 +43,7 @@ def _que_thuan(la_can: bool, rank: int, is_yang_hour: bool, gender: str | None, 
     - Càn của nữ (bảng 13 b): sau Đông chí, trước Hạ chí thì xếp nghịch; sau Hạ chí, trước Đông chí thì xếp thuận.
     - Khôn của nam (bảng 13 c): sau Hạ chí, trước Đông chí thì xếp nghịch; sau Đông chí, trước Hạ chí thì xếp thuận.
     """
+    gender = unicodedata.normalize("NFC", gender or "").strip().casefold() if gender is not None else None
     if gender not in ("nam", "nữ"):
         raise ValueError("Quẻ Thuần Càn, Thuần Khôn cần biết nam hay nữ để tìm nguyên đường (bảng 13, tr. 35–36)")
     ten = "Thuần Càn" if la_can else "Thuần Khôn"

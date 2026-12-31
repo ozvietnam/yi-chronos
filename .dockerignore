@@ -43,6 +43,8 @@ data/
 !data/restored_books/nhan-tuong-helmholtz-1895-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-van-vuong-quan-nhan-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-alexander-bain-1859-pd/index_12_tang.json
+!data/restored_books/nhan-tuong-trang-tu-duc-sung-phu-pd/index_12_tang.json
+!data/restored_books/nhan-tuong-ribot-1897-pd/index_12_tang.json
 !data/restored_books/markitdown_batch_summary.json
 
 # Seed JSON — paradigm engines load runtime (cung Phu Thê, Mai Hoa, Bát Tự...)
@@ -193,15 +195,18 @@ data/published/*
 !data/published/nhan-tuong-mantegazza-1890-v1.0.pdf
 !data/published/nhan-tuong-ngoc-quan-chieu-than-cuc-v1.0.pdf
 !data/published/nhan-tuong-nguyet-ba-dong-trung-ky-v1.0.pdf
+!data/published/nhan-tuong-ribot-1897-v1.0.pdf
 !data/published/nhan-tuong-nhan-luan-dai-thong-phu-v1.0.pdf
 !data/published/nhan-tuong-nhan-vat-chi-v1.0.pdf
 !data/published/nhan-tuong-thiet-quan-dao-hua-phu-v1.0.pdf
+!data/published/nhan-tuong-trang-tu-duc-sung-phu-v1.0.pdf
 !data/published/nhan-tuong-van-vuong-quan-nhan-v1.0.pdf
 !data/published/nhan-tuong-william-james-1890-v1.0.pdf
 !data/published/phong-thuy-thoi-quan-thien-v1.0.pdf
 !data/published/phong-thuy-thuc-chung-tong-hop-v1.0.pdf
 !data/published/quy-coc-tu-toan-ban-v1.0.pdf
 !data/published/so-tay-phep-an-tu-vi-v1.0.pdf
+!data/published/tam-thuc-thuc-chung-tong-hop-v1.0.pdf
 !data/published/thai-at-kim-kinh-thuc-kinh-v1.0.pdf
 !data/published/thai-huyen-kinh-81-thu-v1.0.pdf
 !data/published/than-so-thuc-chung-tong-hop-v1.0.pdf

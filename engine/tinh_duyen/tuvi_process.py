@@ -29,6 +29,7 @@ TÁI DÙNG engine sẵn (KHÔNG viết lại):
 from __future__ import annotations
 
 import sqlite3
+import unicodedata
 from pathlib import Path
 from typing import Optional
 
@@ -197,8 +198,8 @@ def doc_tuvi_12_buoc(
         {method_id, gender, paradigm, disclaimer, buoc: [12 step dict]}.
         Mỗi step: {ten_buoc, sao_chinh, du_lieu, luan, _nguon, muc_do_anh_huong}.
     """
-    gender = (gender or "nữ").strip().lower()
-    gender = "nữ" if gender in ("nữ", "nu", "female", "f", "") else "nam"
+    raw_gender = unicodedata.normalize("NFC", gender).strip().casefold() if isinstance(gender, str) else "nữ"
+    gender = "nữ" if raw_gender in ("nữ", "nu", "female", "f", "") else "nam"
 
     pt_idx = _palace_index(la_so, "Phu Thê")
     pt_branch = BRANCHES_TVI[pt_idx % 12] if pt_idx is not None else "?"
@@ -530,10 +531,12 @@ def doc_tuvi_12_buoc_from_birth(
     birth_longitude: Optional[float] = None, birth_province: Optional[str] = None,
 ) -> dict:
     """Cast lá số từ giờ sinh dương lịch rồi chạy 12 bước (one-shot helper)."""
+    raw_gender = unicodedata.normalize("NFC", gender).strip().casefold() if isinstance(gender, str) else "nữ"
+    norm_gender = "nữ" if raw_gender in ("nữ", "nu", "female", "f", "") else "nam"
     la_so = cast_la_so_from_birth(
-        birth_datetime_local=birth_datetime_local, timezone=timezone, gender=gender,
+        birth_datetime_local=birth_datetime_local, timezone=timezone, gender=norm_gender,
         birth_longitude=birth_longitude, birth_province=birth_province,
     )
-    out = doc_tuvi_12_buoc(la_so, gender=gender, as_of_year=as_of_year)
+    out = doc_tuvi_12_buoc(la_so, gender=norm_gender, as_of_year=as_of_year)
     out["la_so"] = la_so
     return out

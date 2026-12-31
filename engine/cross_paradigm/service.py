@@ -38,7 +38,8 @@ def _chart_of(person: dict) -> dict:
     Resilient: 1 phái cast lỗi → phái đó None (engine LÕI tự hạ xuống unsourced/
     một_phía, KHÔNG sập — đã test). Caller phải đã validate có giờ sinh."""
     birth = person.get("birth_datetime_local")
-    gender = person.get("gender") or "nam"
+    from engine.cross_paradigm._common import norm_gender
+    gender = norm_gender(person.get("gender"), default="nam")
     tz = person.get("timezone") or "Asia/Ho_Chi_Minh"
     out: dict = {"bat_tu_state": None, "la_so": None}
     try:
@@ -135,9 +136,10 @@ def _charge_and_run(uid: int, method: str, sig: str,
 
 def run_hon_nhan_song_phai(uid: int, person: dict) -> dict[str, Any]:
     """#55 — hợp nhất Bát Tự↔Tử Vi cho MỘT lá (12 khía cạnh). Trừ 30 xu (cache Iron #4)."""
+    from engine.cross_paradigm._common import norm_gender
     from engine.cross_paradigm.hon_nhan_song_phai import luan_hon_nhan_song_phai
     chart = _chart_of(person)
-    sig = f"hon_nhan_song_phai:{_dau_gio(person)}:{person.get('gender')}"
+    sig = f"hon_nhan_song_phai:{_dau_gio(person)}:{norm_gender(person.get('gender'), default='nam')}"
     return _charge_and_run(
         uid, "cross_paradigm_hon_nhan", sig,
         lambda: luan_hon_nhan_song_phai(
@@ -150,12 +152,15 @@ def run_tinh_duyen(uid: int, person: dict) -> dict[str, Any]:
 
     Tối ưu cho NỮ mệnh; nếu gender không phải nữ vẫn chạy nhưng gắn note. KHÔNG cast
     tay (read_tinh_duyen tự lập lá số + bát tự). Caller phải đã validate có giờ sinh."""
+    import unicodedata
+    from engine.cross_paradigm._common import norm_gender
     from engine.tinh_duyen.reading import read_tinh_duyen
     birth = person.get("birth_datetime_local")
-    gender = person.get("gender") or "nữ"
+    raw_g = unicodedata.normalize("NFC", str(person.get("gender") or "")).strip().lower()
+    gender = norm_gender(person.get("gender"), default="nữ")
     tz = person.get("timezone") or "Asia/Ho_Chi_Minh"
     sig = f"tinh_duyen:{_dau_gio(person)}:{gender}"
-    note = None if (gender or "").strip().lower() in ("nữ", "nu", "female", "f", "") \
+    note = None if raw_g in ("nữ", "nu", "female", "f", "") \
         else "Engine tối ưu cho NỮ mệnh — kết quả với giới tính khác chỉ tham khảo."
     out = _charge_and_run(
         uid, "cross_paradigm_tinh_duyen", sig,
@@ -181,10 +186,11 @@ def run_phac_hoa_phoi_ngau(uid: int, person: dict,
     Trừ 50 xu (gen ảnh tốn tiền THẬT). Cache "một việc một lần" (Iron #4). Hồ sơ luôn
     grounded vào bảng #4 + 形性赋; ảnh là graceful (không key → image_b64=None + note).
     """
+    from engine.cross_paradigm._common import norm_gender
     from engine.tinh_duyen.phac_hoa_phoi_ngau import (
         lap_ho_so_tuong_mao, build_prompt_anh, ve_anh_phoi_ngau)
-    chart = _chart_of(person)
-    gender = person.get("gender") or "nữ"
+    gender = norm_gender(person.get("gender"), default="nữ")
+    chart = _chart_of({**person, "gender": gender})
     sig = (f"phac_hoa:{_dau_gio(person)}:{gender}"
            f":{vung_mien or ''}:{dan_toc or ''}:{do_tuoi or ''}")
 
@@ -224,11 +230,14 @@ def run_phac_hoa_phoi_ngau(uid: int, person: dict,
 
 def run_couple_sync(uid: int, person_a: dict, person_b: dict) -> dict[str, Any]:
     """#56 — so đôi đích danh 2 lá (Bát Tự hợp hôn + Tử Vi Phu Thê chéo). Trừ 30 xu."""
+    from engine.cross_paradigm._common import norm_gender
     from engine.cross_paradigm.couple_sync import luan_so_doi
     chart_a = _chart_of(person_a)
     chart_b = _chart_of(person_b)
-    sig = (f"couple_sync:{_dau_gio(person_a)}:{person_a.get('gender')}"
-           f"|{_dau_gio(person_b)}:{person_b.get('gender')}")
+    ga = norm_gender(person_a.get("gender"), default="nam")
+    gb = norm_gender(person_b.get("gender"), default="nam")
+    sig = (f"couple_sync:{_dau_gio(person_a)}:{ga}"
+           f"|{_dau_gio(person_b)}:{gb}")
     return _charge_and_run(
         uid, "cross_paradigm_couple_sync", sig,
         lambda: luan_so_doi(person_a=chart_a, person_b=chart_b),

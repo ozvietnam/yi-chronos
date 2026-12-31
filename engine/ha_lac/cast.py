@@ -14,6 +14,8 @@ Returns a JSON-serializable dict with:
 
 from __future__ import annotations
 
+import unicodedata
+
 from engine.bat_tu import extract_tu_tru
 
 from .decade_trajectory import build_trajectory
@@ -168,7 +170,7 @@ def cast_ha_lac(
     birth_hour_known: bool = True,
 ) -> dict:
     """Compute Bát Tự Hà Lạc from a birth datetime."""
-    norm_gender = str(gender).strip().lower()
+    norm_gender = unicodedata.normalize("NFC", str(gender)).strip().casefold() if gender is not None else ""
     if norm_gender in ("nam", "male", "m"):
         gender = "nam"
     elif norm_gender in ("nữ", "nu", "female", "f"):

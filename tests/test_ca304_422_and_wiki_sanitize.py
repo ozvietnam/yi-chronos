@@ -337,3 +337,32 @@ def test_yi_wiki_methods_owner_only_fail_closed() -> None:
     assert rm_owner.headers.get("cache-control") == "private, no-store"
     assert "Cookie" in (rm_owner.headers.get("vary") or "")
     assert ra_owner.status_code == 200 and len(ra_owner.json()["methods"]) == 1
+
+
+def test_clean_public_concept_note_strips_wired_and_phase12_dev_markers() -> None:
+    from engine.yi_wiki.store import filter_public_concepts
+
+    cleaned = filter_public_concepts([
+        {
+            "id": 275,
+            "vi": "Suy",
+            "note": "Phase 6/12. Day Master bắt đầu suy giảm sau đỉnh. Điểm 0.",
+        },
+        {
+            "id": 8419,
+            "vi": "Đế Vương",
+            "note": "Phase 5/12. Day Master cực thịnh — đỉnh điểm. Điểm +3. Đỉnh trước khi suy.",
+        },
+        {
+            "id": 9233,
+            "vi": "Nữ Mệnh Cốt Tủy Phú",
+            "note": "Bài phú khẩu quyết trong Tử Vi Đẩu Số Toàn Thư. Wired vào engine tinh_duyen (nu_menh_co_van) 2026-07-02.",
+        },
+    ])
+    assert [c["id"] for c in cleaned] == [275, 8419, 9233]
+    assert cleaned[0]["note"] == "Giai đoạn 6/12. Nhật Chủ bắt đầu suy giảm sau đỉnh."
+    assert cleaned[1]["note"] == "Giai đoạn 5/12. Nhật Chủ cực thịnh — đỉnh điểm. Đỉnh trước khi suy."
+    assert cleaned[2]["note"] == "Bài phú khẩu quyết trong Tử Vi Đẩu Số Toàn Thư."
+    for c in cleaned:
+        low = c["note"].lower()
+        assert "phase " not in low and "day master" not in low and "wired vào engine" not in low and "điểm " not in low

@@ -10,6 +10,7 @@ Số trang là trang của tệp sách. Chạy lại phép đo: scripts/doi_chie
 from __future__ import annotations
 
 import random
+import unicodedata
 
 NGUON = "«Trích Thiên Tủy», Nhậm Thiết Tiều bình chú"
 
@@ -243,15 +244,23 @@ def chan_doan_la_co(bon_tru: str) -> dict:
     from .constants import EARTHLY_BRANCHES, HEAVENLY_STEMS
     from .nguyen_ly import can_gio_tu_ngay, can_thang_tu_nam
 
-    parts = [p.strip() for p in bon_tru.split("|")]
+    stem_map = {unicodedata.normalize("NFC", s).casefold(): s for s in HEAVENLY_STEMS}
+    branch_map = {unicodedata.normalize("NFC", b).casefold(): b for b in EARTHLY_BRANCHES}
+    branch_map["tị"] = "Tỵ"
+
+    parts = [p.strip() for p in unicodedata.normalize("NFC", bon_tru).split("|")]
     if len(parts) != 4:
         raise ValueError(f"Cần đúng 4 trụ ngăn bằng '|', nhận: {bon_tru!r}")
     pairs: list[tuple[str, str]] = []
     for part in parts:
         toks = part.split()
-        if len(toks) != 2 or toks[0] not in HEAVENLY_STEMS or toks[1] not in EARTHLY_BRANCHES:
+        if len(toks) != 2:
             raise ValueError(f"Trụ không hợp lệ: {part!r}")
-        pairs.append((toks[0], toks[1]))
+        s_norm = stem_map.get(toks[0].casefold(), toks[0])
+        b_norm = branch_map.get(toks[1].casefold(), toks[1])
+        if s_norm not in HEAVENLY_STEMS or b_norm not in EARTHLY_BRANCHES:
+            raise ValueError(f"Trụ không hợp lệ: {part!r}")
+        pairs.append((s_norm, b_norm))
 
     normalized = _format_bon_tru(pairs)
     violations: list[str] = []

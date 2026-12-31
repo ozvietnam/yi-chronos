@@ -234,6 +234,7 @@ _STRICT_DEV_TRIGGERS = (
     "engine v2",
     "engine v3",
     "engine sage",
+    "wired vào engine",
     "safety_check.py",
     "ho_warning",
     "yi_lexicon",
@@ -306,6 +307,9 @@ _PASSAGE_ONLY_DEV_RE = re.compile(
 )
 _PAREN_IRON_RULE_RE = re.compile(r"\(\s*Iron\s+Rule[^()]*\)", re.IGNORECASE)
 _CROSS_REF_LABEL_RE = re.compile(r"\bCross-ref\b", re.IGNORECASE)
+_PHASE_12_RE = re.compile(r"\bPhase\s+(\d+/12)\.", re.IGNORECASE)
+_DAY_MASTER_RE = re.compile(r"\bDay\s+Master\b", re.IGNORECASE)
+_SCORE_SENTENCE_RE = re.compile(r"\s*Điểm\s+[+-]?\d+\.?", re.IGNORECASE)
 _SPACE_BEFORE_PUNCT_RE = re.compile(r"[ \t]+([.,!?;:])")
 _PAREN_KEY_DOC_BANG_RE = re.compile(r"\s*\(\s*key\s+đọc\s+bảng\s*\)", re.IGNORECASE)
 _COMMENTATOR_PARADIGM_RE = re.compile(
@@ -429,6 +433,10 @@ def clean_public_concept_note(note: str | None, *, _trigger_fn=None) -> str:
             lambda m: "Tham chiếu" if m.group(0)[0].isupper() else "tham chiếu",
             raw,
         )
+    if _PHASE_12_RE.search(raw) and _DAY_MASTER_RE.search(raw):
+        raw = _PHASE_12_RE.sub(r"Giai đoạn \1.", raw)
+        raw = _DAY_MASTER_RE.sub("Nhật Chủ", raw)
+        raw = _SCORE_SENTENCE_RE.sub("", raw)
     if not check(raw):
         return raw
     kept_lines: list[str] = []
