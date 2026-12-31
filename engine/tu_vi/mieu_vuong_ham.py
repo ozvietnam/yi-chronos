@@ -173,7 +173,7 @@ if __name__ == "__main__":
         year_stem=year_parts[0], year_branch=year_parts[1], gender="nam",
     )
     result = chart_strength(la_so)
-    print(f"=== Founder chart strength ===")
+    print("=== Sức mạnh lá số mẫu ===")
     print(f"Total: {result['total_score']} → {result['verdict']}\n")
     for s in result['stars']:
         print(f"  {s['star']:12s} tại {s['branch']:5s} = {s['level']:8s} ({s['score']:+d})")
@@ -279,17 +279,28 @@ def _nhom(muc: str | None) -> str:
     return "giua"
 
 
+def muc_toan_thu_co_bu(star: str, branch: str) -> str | None:
+    """Mức sáng theo «Toàn Thư» quyển 2: ưu tiên hình vẽ, bổ sung 7 ô hình trống từ lời quyển 2."""
+    muc = muc_theo_sach(star, branch, "toan_thu")
+    if muc is not None:
+        return muc
+    chi = _CHI_MA.get(branch, branch)
+    return next(
+        (b["muc"] for b in _load_hinh().get("loi_quyen_2", {}).get("bu", []) if b["sao"] == star and b["chi"] == chi),
+        None,
+    )
+
+
 def nhom_sang(star: str, branch: str, sach: str = "") -> str:
     """"sang" / "toi" / "" của sao ở cung. Có `sach` thì xét theo bảng của chính sách ấy, vì mỗi sách gọi sáng, tối một khác (ADR-0041).
 
     Toàn Thư: ô hình để trống thì lấy lời tả của cùng quyển 2. Bảng Tân Biên là bảng mặc định của trang."""
     if not sach or sach == "tan_bien":
         muc = level_at(star, branch)
+    elif sach == "toan_thu":
+        muc = muc_toan_thu_co_bu(star, branch)
     else:
         muc = muc_theo_sach(star, branch, sach)
-        if muc is None and sach == "toan_thu":
-            chi = _CHI_MA.get(branch, branch)
-            muc = next((b["muc"] for b in _load_hinh().get("loi_quyen_2", {}).get("bu", []) if b["sao"] == star and b["chi"] == chi), None)
     return "" if (n := _nhom(muc)) == "giua" else n
 
 
