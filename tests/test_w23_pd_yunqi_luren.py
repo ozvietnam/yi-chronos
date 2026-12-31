@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 """Kiểm thử Wave 23: Tố Vấn Nhập Thức Vận Khí Luận Áo (Kèm Di Thiên) & Lục Nhâm Đại Toàn (Q.7–12)."""
+
 from __future__ import annotations
 
 import json
@@ -23,17 +24,38 @@ _DEV_LEAK_RE = re.compile(
     re.IGNORECASE,
 )
 _MEDIAWIKI_RE = re.compile(r"\{\||\|\}|\|-|\|\||\{\{|\}\}")
-_ENGLISH_LEAK_RE = re.compile(r"\b(?:Six|Five|Four|Seven|Eight|Nine|Chapter|Page|TODO|FIXME|vs|mod)\b")
+_ENGLISH_LEAK_RE = re.compile(
+    r"\b(?:Six|Five|Four|Seven|Eight|Nine|Chapter|Page|TODO|FIXME|vs|mod)\b"
+)
 _BAD_PAGE_END_RE = re.compile(r"(?:\*\s*\*\*|:\*\*|:\s*|,\s*)$")
 
 _STEMS = ("Giáp", "Ất", "Bính", "Đinh", "Mậu", "Kỷ", "Canh", "Tân", "Nhâm", "Quý")
-_BRANCHES = ("Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi")
+_BRANCHES = (
+    "Tý",
+    "Sửu",
+    "Dần",
+    "Mão",
+    "Thìn",
+    "Tỵ",
+    "Ngọ",
+    "Mùi",
+    "Thân",
+    "Dậu",
+    "Tuất",
+    "Hợi",
+)
 _STEM_IDX = {s: i for i, s in enumerate(_STEMS)}
 _BRANCH_IDX = {b: i for i, b in enumerate(_BRANCHES)}
-_HOAGIAP_RE = re.compile(r"\b(" + "|".join(_STEMS) + r")\s+(" + "|".join(_BRANCHES) + r")\b")
+_HOAGIAP_RE = re.compile(
+    r"\b(" + "|".join(_STEMS) + r")\s+(" + "|".join(_BRANCHES) + r")\b"
+)
 
 _EXPECTED_W23 = {
-    "kinh-dich-to-van-nhap-thuc-van-khi-luan-ao-pd": ("kinh_dich", "dong_y_van_khi", 10),
+    "kinh-dich-to-van-nhap-thuc-van-khi-luan-ao-pd": (
+        "kinh_dich",
+        "dong_y_van_khi",
+        10,
+    ),
     "ky-mon-luc-nham-dai-toan-quyen-7-12-pd": ("ky_mon_thai_at", "dai_luc_nham", 10),
 }
 
@@ -57,7 +79,10 @@ def test_w23_pd_yunqi_and_luren() -> None:
         assert manifest.get("school") == expected_school, (bid, manifest.get("school"))
         resolved = unified_catalog.resolve_subject(bid, school_hint=expected_school)
         assert resolved["subject_id"] == expected_subj, (bid, resolved["subject_id"])
-        assert expected_school in resolved["school_tags"], (bid, resolved["school_tags"])
+        assert expected_school in resolved["school_tags"], (
+            bid,
+            resolved["school_tags"],
+        )
         assert manifest["pages"] == expected_pages
         assert manifest["total_pages"] == expected_pages
         assert manifest["page_range"] == [1, expected_pages]
@@ -66,7 +91,10 @@ def test_w23_pd_yunqi_and_luren() -> None:
         md_text = md_path.read_text(encoding="utf-8")
         assert manifest.get("bytes_utf8") == len(md_text.encode("utf-8")), bid
         assert not _CJK_RE.search(md_text), (bid, _CJK_RE.findall(md_text)[:5])
-        assert not _ENGLISH_LEAK_RE.search(md_text), (bid, _ENGLISH_LEAK_RE.findall(md_text)[:5])
+        assert not _ENGLISH_LEAK_RE.search(md_text), (
+            bid,
+            _ENGLISH_LEAK_RE.findall(md_text)[:5],
+        )
         assert not _CAMPBELL_RE.search(md_text), bid
         assert _DEV_LEAK_RE.search(md_text) is None, bid
         assert _MEDIAWIKI_RE.search(md_text) is None, bid
@@ -85,7 +113,11 @@ def test_w23_pd_yunqi_and_luren() -> None:
             assert ln.count("(") == ln.count(")"), (bid, lno, ln)
             assert ln.count("**") % 2 == 0, (bid, lno, ln)
             assert "***" not in ln, (bid, lno, ln)
-            assert re.sub(r"^\*\s+", "", ln).replace("**", "").count("*") % 2 == 0, (bid, lno, ln)
+            assert re.sub(r"^\*\s+", "", ln).replace("**", "").count("*") % 2 == 0, (
+                bid,
+                lno,
+                ln,
+            )
             assert not re.match(r"^\s+[-*]\s+", ln), (bid, lno, ln)
             assert not re.match(r"^\s*\d+\.\s+", ln), (bid, lno, ln)
             assert not re.match(r"^Quyển\s+\d+", ln.strip()), (bid, lno, ln)
@@ -96,8 +128,16 @@ def test_w23_pd_yunqi_and_luren() -> None:
             rendered = re.sub(r"(?<!\*)\*([^*\n]+?)\*(?!\*)", r"<i>\1</i>", no_bold)
             assert "*" not in rendered, (bid, lno, ln)
             assert not re.search(r"</i>\([^)]*\)<i>", rendered), (bid, lno, ln)
-            assert not (not ln.strip().startswith("<!--") and "->" in ln), (bid, lno, ln)
-            assert not (ln.startswith("|") and not ln.rstrip().endswith("|")), (bid, lno, ln)
+            assert not (not ln.strip().startswith("<!--") and "->" in ln), (
+                bid,
+                lno,
+                ln,
+            )
+            assert not (ln.startswith("|") and not ln.rstrip().endswith("|")), (
+                bid,
+                lno,
+                ln,
+            )
             assert not ln.startswith("#### "), (bid, lno, ln)
             assert not re.search(r"—\s*[).,]|,\s*\)|\(\s*—|—\s*$", ln), (bid, lno, ln)
             if ln.startswith("# "):
@@ -114,15 +154,25 @@ def test_w23_pd_yunqi_and_luren() -> None:
         pages_split = re.split(r"<!-- page \d+ -->", md_text)[1:]
         assert len(pages_split) == expected_pages
         for idx, ptxt in enumerate(pages_split, 1):
-            non_empty = [ln.strip() for ln in ptxt.splitlines() if ln.strip() and ln.strip() != "---"]
+            non_empty = [
+                ln.strip()
+                for ln in ptxt.splitlines()
+                if ln.strip() and ln.strip() != "---"
+            ]
             assert non_empty, (bid, idx)
             assert not _BAD_PAGE_END_RE.search(non_empty[-1]), (bid, idx, non_empty[-1])
 
         detail = restored_books.get_book_content(bid)
         assert detail["status"] == "ok", bid
         assert b["total_pages"] == expected_pages
-        assert len(re.findall(r"<!-- page (\d+) -->", detail["content_md"])) == expected_pages
-        assert len(detail.get("lexicon_4cot") or []) >= 1, (bid, len(detail.get("lexicon_4cot") or []))
+        assert (
+            len(re.findall(r"<!-- page (\d+) -->", detail["content_md"]))
+            == expected_pages
+        )
+        assert len(detail.get("lexicon_4cot") or []) >= 1, (
+            bid,
+            len(detail.get("lexicon_4cot") or []),
+        )
 
         r_content = client.get(f"/api/library/restored-books/{bid}/content")
         assert r_content.status_code == 200, bid
@@ -149,7 +199,10 @@ def test_w23_pd_yunqi_and_luren() -> None:
                     assert not _CJK_RE.search(pt), (bid, pno + 1)
                     assert not (p.number == 0 and _CAMPBELL_RE.search(pt)), bid
                     for lnk in p.get_links():
-                        assert not str(lnk.get("uri") or "").startswith("file://"), (bid, pno + 1)
+                        assert not str(lnk.get("uri") or "").startswith("file://"), (
+                            bid,
+                            pno + 1,
+                        )
                     for f in p.get_fonts():
                         assert "LastResort" not in str(f[3]), (bid, pno + 1, f[3])
             finally:
@@ -158,7 +211,11 @@ def test_w23_pd_yunqi_and_luren() -> None:
 
 def test_w23_domain_accuracy_and_scholarly_notes() -> None:
     sw = (
-        _ROOT / "data" / "restored_books" / "kinh-dich-to-van-nhap-thuc-van-khi-luan-ao-pd" / "content.md"
+        _ROOT
+        / "data"
+        / "restored_books"
+        / "kinh-dich-to-van-nhap-thuc-van-khi-luan-ao-pd"
+        / "content.md"
     ).read_text(encoding="utf-8")
     for req in (
         "Lưu Ôn Thư",
@@ -201,7 +258,11 @@ def test_w23_domain_accuracy_and_scholarly_notes() -> None:
     assert "Tế / Thực / Hư" not in sw
 
     lr = (
-        _ROOT / "data" / "restored_books" / "ky-mon-luc-nham-dai-toan-quyen-7-12-pd" / "content.md"
+        _ROOT
+        / "data"
+        / "restored_books"
+        / "ky-mon-luc-nham-dai-toan-quyen-7-12-pd"
+        / "content.md"
     ).read_text(encoding="utf-8")
     for req in (
         "Lăng Phúc Nghiêu",
@@ -252,5 +313,18 @@ def test_w23_domain_accuracy_and_scholarly_notes() -> None:
     assert "Dương thần dẫn trước Quý Nhân" not in lr
     assert "lấy nhầm Thiệp Hại thay cho Tặc Khắc" not in lr
     assert "Kỷ nhật lấy Ngọ thượng" not in lr
-    for bad in ("Cổn Chương", "Chính Thời", "Tản Băng Bão Dương", "Áp Sát", "Áp sát", "Thất Linh", "Đảo Hồi", "cầu mưa", "Đính Ngoa", "Quán Nguyệt", "Hồ Hoàn", "Tùy Thời"):
+    for bad in (
+        "Cổn Chương",
+        "Chính Thời",
+        "Tản Băng Bão Dương",
+        "Áp Sát",
+        "Áp sát",
+        "Thất Linh",
+        "Đảo Hồi",
+        "cầu mưa",
+        "Đính Ngoa",
+        "Quán Nguyệt",
+        "Hồ Hoàn",
+        "Tùy Thời",
+    ):
         assert bad not in lr, f"Unexpected stale marker in Luren Q7-12: {bad}"
