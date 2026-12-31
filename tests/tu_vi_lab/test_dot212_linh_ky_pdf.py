@@ -53,5 +53,9 @@ def test_linh_ky_kinh_pdf_clean_full_width_and_125_hexagrams() -> None:
     for num in range(1, 126):
         assert re.search(rf"\b{num:03d}\s*·", full_txt), f"Thiếu quẻ {num:03d}"
 
-    for pat in (r"\bADR-\d+", r"founder", r"iron[\s_]rule", r"/Users/", r"\.py\b|\.vue\b|\.json\b", r"`", r"<!--", r"\*", r"==", r":\s*-\s+", r"<->"):
+    for pat in (r"\bADR-\d+", r"founder", r"iron[\s_]rule", r"/Users/", r"\.py\b|\.vue\b|\.json\b", r"`", r"<!--", r"\*", r"==", r":\s*-\s+", r"<->", r"file://"):
         assert not re.search(pat, full_txt, re.I), f"Rò mẫu {pat}"
+    # Khóa chống WeasyPrint bỏ qua <ol start="N"> lặp "1. 017 ·" ... "1. 113 ·"
+    assert not re.search(r"(?:^|\n)\s*1\.\s+0\d\d\s*·|(?:^|\n)\s*1\.\s+1\d\d\s*·", full_txt), "Lặp đánh số 1. trước mã quẻ"
+    assert not any("Menlo" in str(f[3]) for pg in doc for f in pg.get_fonts()), "PDF dùng Menlo"
+    assert b"beginbfchar\nendbfchar" not in _PDF_PATH.read_bytes(), "PDF chứa /ToUnicode <> rỗng"
