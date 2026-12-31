@@ -70,7 +70,10 @@ def test_tn17_modules_errata_and_report_consistency() -> None:
 
 
 def test_cohort_constant_clean_and_no_local_paths():
-    import pathlib, sys
+    import pathlib
+    import sys
+    import pytest
+    pytest.importorskip("scipy")
     sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / "scripts" / "bat_tu_lab"))
     import kiem_chung_bat_tu_dot_6 as dot6
     assert len(dot6.NEW_COHORT_200) == 200
