@@ -15,7 +15,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from functools import lru_cache
 
-from .constants import BRANCH_ELEMENT
+from .constants import BRANCH_ELEMENT, _norm_branch
 from .twentyeight_xiu import primary_xiu_dict
 
 
@@ -264,7 +264,7 @@ _SHEN_BY_BRANCH: dict[str, int] = {
 
 def shen_yao_position(shih_branch: str) -> int:
     """Return 身爻 1-based position from the 世爻's branch."""
-    return _SHEN_BY_BRANCH[shih_branch]
+    return _SHEN_BY_BRANCH[_norm_branch(shih_branch)]
 
 
 # ─── 7. 伏神 (Phục thần / hidden lines) — KEY ALGORITHM ────────────────────────

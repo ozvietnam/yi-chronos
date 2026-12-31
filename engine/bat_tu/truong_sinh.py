@@ -17,6 +17,7 @@ its phase (0..11 corresponding to the 12 stages).
 
 from __future__ import annotations
 
+import unicodedata
 from dataclasses import asdict, dataclass
 
 from .constants import EARTHLY_BRANCHES, STEM_POLARITY
@@ -86,12 +87,25 @@ _TRUONG_SINH_START: dict[str, str] = {
 }
 
 
+_STEM_NORM_MAP: dict[str, str] = {
+    unicodedata.normalize("NFC", s).casefold(): s for s in STEM_POLARITY
+}
+_BRANCH_NORM_MAP: dict[str, str] = {
+    unicodedata.normalize("NFC", b).casefold(): b for b in EARTHLY_BRANCHES
+}
+_BRANCH_NORM_MAP["tị"] = "Tỵ"
+
+
 def phase_of_branch(day_master_stem: str, target_branch: str) -> str:
     """Determine the Trường Sinh phase of `target_branch` for `day_master_stem`.
 
     Yang stems walk forward in the 12-branch cycle starting from their Trường Sinh.
     Yin stems walk backward.
     """
+    if isinstance(day_master_stem, str):
+        day_master_stem = _STEM_NORM_MAP.get(unicodedata.normalize("NFC", day_master_stem).strip().casefold(), day_master_stem)
+    if isinstance(target_branch, str):
+        target_branch = _BRANCH_NORM_MAP.get(unicodedata.normalize("NFC", target_branch).strip().casefold(), target_branch)
     if day_master_stem not in _TRUONG_SINH_START:
         raise ValueError(f"Unknown stem: {day_master_stem!r}")
     if target_branch not in EARTHLY_BRANCHES:

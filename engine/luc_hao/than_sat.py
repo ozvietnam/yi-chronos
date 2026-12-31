@@ -19,6 +19,8 @@ import json
 from functools import lru_cache
 from pathlib import Path
 
+from .constants import _norm_branch, _norm_stem
+
 _SEED_PATH = (
     Path(__file__).resolve().parent.parent.parent
     / "data" / "seeds" / "than_sat_7_sao.json"
@@ -35,6 +37,7 @@ def _seed() -> dict:
 
 def _tam_hop_lookup(table: dict[str, str], day_branch: str) -> str | None:
     """Bảng keyed 'Dần-Ngọ-Tuất' → chi. Tìm nhóm chứa chi ngày."""
+    day_branch = _norm_branch(day_branch)
     for group, target in table.items():
         if day_branch in group.split("-"):
             return target
@@ -54,6 +57,8 @@ def compute_than_sat(day_stem: str, day_branch: str, lines: list[dict]) -> dict:
     d = _seed()
     if not d:
         return {}
+    day_stem = _norm_stem(day_stem)
+    day_branch = _norm_branch(day_branch)
 
     # (key, list chi đích của ngày này, ghi chú thêm nếu có)
     targets: list[tuple[str, list[str], str | None]] = []
@@ -98,7 +103,7 @@ def compute_than_sat(day_stem: str, day_branch: str, lines: list[dict]) -> dict:
     for key, target_branches, luu_y in targets:
         hits = [
             ln["line_position"] for ln in lines
-            if ln.get("branch") in target_branches
+            if _norm_branch(ln.get("branch")) in target_branches
         ]
         if not hits:
             continue
