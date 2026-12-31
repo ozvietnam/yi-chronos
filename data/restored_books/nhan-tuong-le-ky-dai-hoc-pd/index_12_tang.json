@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-le-ky-dai-hoc-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ thiên Đại Học (Lễ Ký, thiên 42) về sự định tĩnh khi quan sát, tính chân thật lộ ra ngoài, tâm rộng thân khoan thai, thói quen đổi mới và tránh phân tâm định kiến.",
+  "monographs": [
+    {
+      "slug": "daxue-01-tri-chi-dinh-tinh",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Biết dừng để định tĩnh và suy xét sáng",
+      "title_zh": "大學 · 知止定靜",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=14100042",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "知止而後有定，定而後能静",
+      "summary_vi": "Năm bước nền trước khi quan sát bất cứ điều gì: biết điểm dừng thì định, định rồi mới yên, yên rồi mới nghĩ kỹ và thấu suốt. Đại Học đặt sự điềm tĩnh của người quan sát trước mọi phán đoán (Thần cốt an định).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Lễ Ký · Đại Học, zh.wikisource.org). Chỉ dùng để tự quán sát sự chú tâm, tính nhất quán giữa nội tâm và hành vi cùng nếp rèn mình bền bỉ — không thay thế tư vấn y khoa, không dùng để đoán vận mệnh từ ngoại hình. Mọi nhận xét vội trong vài giây nhìn ảnh đều thiếu nền tĩnh lặng cần thiết để quan sát công bằng.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc–Tây Hán (zh.wikisource.org)",
+        "authors_vi": "Lễ Ký · Thiên thứ 42: Đại Học (大學)",
+        "foundational_axioms_vi": "Biết điểm dừng giúp tâm tĩnh và sáng; lòng chân thật nuôi dưỡng phong thái tự nhiên, còn sự phân tâm khiến giác quan bỏ sót thực tế.",
+        "polemical_target_vi": "Lối quan sát vội vã theo định kiến và đánh giá con người bằng hình thức rời rạc."
+      }
+    },
+    {
+      "slug": "daxue-02-thanh-u-trung",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Lòng chân thật tự hiện ra bên ngoài",
+      "title_zh": "大學 · 誠中形外",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=14100042",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "誠於中，形於外",
+      "summary_vi": "Bốn chữ ngắn nhưng là trục gốc của Tâm chuyển Tướng: sự nhất quán giữa ý nghĩ và việc làm bên trong lâu dần tự hiện thành khí chất ôn hòa bên ngoài (Hằng thái). Ngược lại, nét gồng diễn chỉ đứng được vài khoảnh khắc.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Lễ Ký · Đại Học, zh.wikisource.org). Chỉ dùng để tự quán sát sự chú tâm, tính nhất quán giữa nội tâm và hành vi cùng nếp rèn mình bền bỉ — không thay thế tư vấn y khoa, không dùng để đoán vận mệnh từ ngoại hình. Đừng dùng một cử chỉ thoáng qua để suy ngược đạo đức; hãy xem sự nhất quán qua thời gian.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc–Tây Hán (zh.wikisource.org)",
+        "authors_vi": "Lễ Ký · Thiên thứ 42: Đại Học (大學)",
+        "foundational_axioms_vi": "Biết điểm dừng giúp tâm tĩnh và sáng; lòng chân thật nuôi dưỡng phong thái tự nhiên, còn sự phân tâm khiến giác quan bỏ sót thực tế.",
+        "polemical_target_vi": "Lối quan sát vội vã theo định kiến và đánh giá con người bằng hình thức rời rạc."
+      }
+    },
+    {
+      "slug": "daxue-03-tam-quang-the-ban",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Lòng rộng rãi giúp thân thể khoan thai",
+      "title_zh": "大學 · 心廣體胖",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=14100042",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "富潤屋，德潤身，心廣體胖",
+      "summary_vi": "Của cải làm sáng căn nhà, đức độ làm sáng con người, còn tấm lòng rộng mở giúp thân thể thư giãn, sắc mặt dễ chịu (Khí sắc như vận). Đây là lời mô tả thực tế về mối liên hệ giữa tâm lý thoải mái và cơ mặt nhẹ nhàng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Lễ Ký · Đại Học, zh.wikisource.org). Chỉ dùng để tự quán sát sự chú tâm, tính nhất quán giữa nội tâm và hành vi cùng nếp rèn mình bền bỉ — không thay thế tư vấn y khoa, không dùng để đoán vận mệnh từ ngoại hình. Chăm sóc nếp sống lành mạnh và tâm thế nhẹ nhàng mang lại hiệu quả tự nhiên hơn mọi mẹo tạo dáng.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc–Tây Hán (zh.wikisource.org)",
+        "authors_vi": "Lễ Ký · Thiên thứ 42: Đại Học (大學)",
+        "foundational_axioms_vi": "Biết điểm dừng giúp tâm tĩnh và sáng; lòng chân thật nuôi dưỡng phong thái tự nhiên, còn sự phân tâm khiến giác quan bỏ sót thực tế.",
+        "polemical_target_vi": "Lối quan sát vội vã theo định kiến và đánh giá con người bằng hình thức rời rạc."
+      }
+    },
+    {
+      "slug": "daxue-04-nhat-nhat-tan",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Đổi mới mỗi ngày qua thói quen nhỏ",
+      "title_zh": "大學 · 苟日新",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=14100042",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "苟日新，日日新，又日新",
+      "summary_vi": "Câu khắc trên chậu rửa của vua Thang nhắc trọn tinh thần Mệnh là động từ: diện mạo và khí chất không phải bức tượng đóng băng mà là hành trình làm mới bền bỉ từng ngày, từng tuần.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Lễ Ký · Đại Học, zh.wikisource.org). Chỉ dùng để tự quán sát sự chú tâm, tính nhất quán giữa nội tâm và hành vi cùng nếp rèn mình bền bỉ — không thay thế tư vấn y khoa, không dùng để đoán vận mệnh từ ngoại hình. Không có kết luận nào khóa chặt tương lai của một người từ những đặc điểm bẩm sinh.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc–Tây Hán (zh.wikisource.org)",
+        "authors_vi": "Lễ Ký · Thiên thứ 42: Đại Học (大學)",
+        "foundational_axioms_vi": "Biết điểm dừng giúp tâm tĩnh và sáng; lòng chân thật nuôi dưỡng phong thái tự nhiên, còn sự phân tâm khiến giác quan bỏ sót thực tế.",
+        "polemical_target_vi": "Lối quan sát vội vã theo định kiến và đánh giá con người bằng hình thức rời rạc."
+      }
+    },
+    {
+      "slug": "daxue-05-tam-bat-tai-yen",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Tâm phân tán thì nhìn cũng bỏ sót",
+      "title_zh": "大學 · 心不在焉",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=14100042",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "心不在焉，視而不見，聽而不聞",
+      "summary_vi": "Câu đối thoại trực tiếp với Joseph Jastrow (1900) (#38): khi đầu óc bận lo hoặc mang sẵn định kiến, mắt nhìn mà không thấy sự thật, tai nghe mà bỏ qua ngữ cảnh. Mọi sai lầm khi xem tướng đều bắt nguồn từ định kiến của chính người nhìn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Lễ Ký · Đại Học, zh.wikisource.org). Chỉ dùng để tự quán sát sự chú tâm, tính nhất quán giữa nội tâm và hành vi cùng nếp rèn mình bền bỉ — không thay thế tư vấn y khoa, không dùng để đoán vận mệnh từ ngoại hình. Trước khi tin một lời nhận xét về ngoại hình, hãy kiểm tra xem người nhìn có mang sẵn định kiến không.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc–Tây Hán (zh.wikisource.org)",
+        "authors_vi": "Lễ Ký · Thiên thứ 42: Đại Học (大學)",
+        "foundational_axioms_vi": "Biết điểm dừng giúp tâm tĩnh và sáng; lòng chân thật nuôi dưỡng phong thái tự nhiên, còn sự phân tâm khiến giác quan bỏ sót thực tế.",
+        "polemical_target_vi": "Lối quan sát vội vã theo định kiến và đánh giá con người bằng hình thức rời rạc."
+      }
+    },
+    {
+      "slug": "daxue-06-tu-than-vi-ban",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Mọi việc đều lấy việc rèn mình làm gốc",
+      "title_zh": "大學 · 修身為本",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=14100042",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "壹是皆以脩身爲本",
+      "summary_vi": "Lời kết gọn gàng cho cặp sách thứ 19: dù đọc kinh điển Đông phương hay tâm lý thực nghiệm Tây phương, trọng tâm vẫn là tự hiểu mình và chăm sóc hành vi thực tế (Tâm & Ngôn hành trên mọi hình nét tĩnh).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Lễ Ký · Đại Học, zh.wikisource.org). Chỉ dùng để tự quán sát sự chú tâm, tính nhất quán giữa nội tâm và hành vi cùng nếp rèn mình bền bỉ — không thay thế tư vấn y khoa, không dùng để đoán vận mệnh từ ngoại hình. Thực hành 7 ngày: mỗi tối ghi một việc nhỏ mình làm nhất quán giữa suy nghĩ và lời nói.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc–Tây Hán (zh.wikisource.org)",
+        "authors_vi": "Lễ Ký · Thiên thứ 42: Đại Học (大學)",
+        "foundational_axioms_vi": "Biết điểm dừng giúp tâm tĩnh và sáng; lòng chân thật nuôi dưỡng phong thái tự nhiên, còn sự phân tâm khiến giác quan bỏ sót thực tế.",
+        "polemical_target_vi": "Lối quan sát vội vã theo định kiến và đánh giá con người bằng hình thức rời rạc."
+      }
+    }
+  ]
+}
