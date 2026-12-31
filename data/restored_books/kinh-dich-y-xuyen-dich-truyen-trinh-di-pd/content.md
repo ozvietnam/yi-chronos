@@ -103,7 +103,7 @@
 
 ### Tiệm · Quy Muội · Phong · Lữ · Tốn · Đoài · Hoán · Tiết · Trung Phu · Tiểu Quá
 - **Tiệm & Quy Muội:** *Tiệm* đề cao thứ tự tuần tự trong việc gả con gái và tiến cử hiền sĩ (*Tiến dĩ chính khả dĩ chính bang*), phân biệt 3 lối dùng chữ **Lợi Trinh** toàn kinh (*răn lúc nghi bất chính · việc vốn phải chính · nói nhờ chính mới lợi*). Ngược lại *Quy Muội* *(6-3 dĩ tu phản quy dĩ đệ)* cảnh báo thói động bằng dục vọng trái lễ, và Cửu Nhị (*Diểu năng thị · Lợi u nhân chi trinh*) ca ngợi người hiền đức gặp bạn đời kém vẫn giữ tiết u trinh thanh khiết như đạo thường muôn thuở!
-- **Trung Phu (Trung Hư Trung Thực Cảm Cá Heo):** Trong 2 thể thì hào 2–5 **Trung Thực (Lòng Thành)**, tính toàn quẻ thì hào 3–4 **Trung Hư (Tâm Công Không Che Đậy)** — *Trung Hư là gốc của Tín, Trung Thực là chất của Tín*, cảm được cả loài lợn tính táo động (*Đồn táo*) và loài cá tối tăm (*Ngư minh*) khó cảm nhất!
+- **Trung Phu (Trung Hư Trung Thực Cảm Đồn Ngư):** Trong 2 thể thì hào 2–5 **Trung Thực (Lòng Thành)**, tính toàn quẻ thì hào 3–4 **Trung Hư (Tâm Công Không Che Đậy)** — *Trung Hư là gốc của Tín, Trung Thực là chất của Tín*, cảm được cả loài lợn tính táo động (*Đồn táo*) và loài cá tối tăm (*Ngư minh*) khó cảm nhất!
 
 ### Ký Tế · Vị Tế — Kết Thúc Bộ Kinh Bằng Sinh Sinh Bất Tận
 - **Ký Tế (Thủy Trên Hỏa Dưới — Đầu Cát Cuối Loạn):** Việc lớn đã thông, nhưng việc nhỏ còn sót (*Hanh tiểu lợi trinh*), hễ thỏa mãn ngừng tu thì loạn ngay ở cuối (*Ký tế chi chung nhi tiểu nhân xử chi*).

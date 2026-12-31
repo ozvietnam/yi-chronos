@@ -205,8 +205,10 @@ def test_w35_domain_accuracy_and_scholarly_notes() -> None:
         "Cảm tốc thường cửu",
         "Dịch Nghịch Số Dã",
         "Kim thả khuyết chi",
+        "Võng Lưới Ly",
     ):
         assert req in by, f"Missing marker in ZhouyiBenyi: {req}"
     assert "Ký Tế Sơ Lục" not in by
     assert "hồ thất kỳ chính" not in by
     assert "Tư Doanh" not in by
+    assert "Võng Lưới Lý" not in by

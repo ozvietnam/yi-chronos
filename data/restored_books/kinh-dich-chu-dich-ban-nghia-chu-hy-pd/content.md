@@ -86,7 +86,7 @@ Khác hoàn toàn với lối giảng thuần đạo lý của *Trình Truyện*
 - **Chương 11 (Thị Cố Dịch Hữu Đại Cực · Thị Sinh Lưỡng Nghi):** Ghi chú đọc chữ **Đại Cực** theo âm **Thái**, giải thích: **Dịch là biến hóa Âm Dương, Thái Cực là cái Lý của sự biến hóa ấy**, rồi theo luật *«Nhất mỗi sinh Nhị»* tự nhiên tuần tự **1 → 2 (Lưỡng Nghi) → 4 (Tứ Tượng) → 8 (Bát Quái)** — không mảy may trí xảo gượng gạo! Đọc thêm chú dẫn thẳng về sách *Dịch Học Khải Mông*.
 
 ### Hệ Từ Hạ (12 Chương) — Chế Khí Thượng Tượng & Dương Quẻ Âm Quẻ
-- **Chương 2 & 4 (Chế Khí Thượng Tượng ở Chương 2 · Dương Nhất Quân Nhị Dân ở Chương 4):** Chương 2 bàn thánh nhân phỏng Tượng chế 13 khí cụ (*Võng Lưới Lý → Thư Khế Quải*); Chương 4 giải thích **Dương quẻ đa Âm (Chấn Khảm Cấn = 5 nét)** lấy **1 Quân 2 Dân** là đạo quân tử; **Âm quẻ đa Dương (Tốn Ly Đoài = 4 nét)** lấy **2 Quân 1 Dân** là đạo tiểu nhân!
+- **Chương 2 & 4 (Chế Khí Thượng Tượng ở Chương 2 · Dương Nhất Quân Nhị Dân ở Chương 4):** Chương 2 bàn thánh nhân phỏng Tượng chế **12 chế tác từ 13 quẻ** (*Võng Lưới Ly → Thư Khế Quải*); Chương 4 giải thích **Dương quẻ đa Âm (Chấn Khảm Cấn = 5 nét)** lấy **1 Quân 2 Dân** là đạo quân tử; **Âm quẻ đa Dương (Tốn Ly Đoài = 4 nét)** lấy **2 Quân 1 Dân** là đạo tiểu nhân!
 
 ---
 
