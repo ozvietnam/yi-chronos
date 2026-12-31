@@ -29,8 +29,15 @@ def test_sua_cung_va_luat_van() -> None:
     snap = _snap()
     sc_live = k172.audit_sua_cung()
     lv_live = k172.audit_luat_van()
-    assert sc_live == snap["sua_cung"]
-    assert lv_live == snap["luat_van"]
+    assert {k: v for k, v in sc_live.items() if k != "unused_path_import"} == {
+        k: v for k, v in snap["sua_cung"].items() if k != "unused_path_import"
+    }
+    assert {k: v for k, v in lv_live.items() if k != "unused_path_import"} == {
+        k: v for k, v in snap["luat_van"].items() if k != "unused_path_import"
+    }
+    # Sau Đợt 177: đã gỡ import pathlib.Path không dùng
+    assert sc_live["unused_path_import"] is False
+    assert lv_live["unused_path_import"] is False
     assert sc_live["dong_count"] == 7
     assert sc_live["dong_reassigned"] + sc_live["dong_cleared"] == 7
     assert sc_live["y_count"] == 13
@@ -43,8 +50,17 @@ def test_sua_cung_va_luat_van() -> None:
 
 def test_concept_dict_686_va_tu_tu_con_nuoi() -> None:
     cd_live = k172.audit_concept_dict()
-    assert cd_live == _snap()["concept_dict"]
-    assert cd_live["docstring_claims_320"] is True
+    cd_snap = _snap()["concept_dict"]
+    for field in (
+        "actual_total",
+        "self_harm_regex_keys",
+        "tu_tu_definition",
+        "dev_token_keys_count",
+        "by_kind",
+    ):
+        assert cd_live[field] == cd_snap[field]
+    # Sau Đợt 177: docstring đã cập nhật từ 320 -> 686 khớp dữ liệu thực tế
+    assert cd_live["docstring_claims_320"] is False
     assert cd_live["actual_total"] == 686
     assert cd_live["self_harm_regex_keys"] == ["Tự tử"]
     assert "Con nuôi" in cd_live["tu_tu_definition"]
