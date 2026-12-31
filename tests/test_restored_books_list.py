@@ -130,3 +130,35 @@ def test_markdown_to_safe_pdf_html_strips_html_comments():
     assert "<li>Mục danh sách</li>" in html_out
     assert "<li>Mục sao</li>" in html_out
     assert "Đoạn giữ" in html_out
+
+
+def test_search_books_strips_html_comments_and_markdown(library):
+    d = library / "sach-tim-kiem"
+    d.mkdir(parents=True)
+    (d / "manifest.json").write_text(json.dumps({"title_vi": "Sách thử", "pages": 10}), encoding="utf-8")
+    (d / "content.md").write_text(
+        "---\n<!-- page 9 -->\n# Phần 9: **Thái Tuế** Nhập Quái\n"
+        "## I. Đại Vận\n> Lời dẫn `mã` với Thái Tuế và --- phân cách.\n",
+        encoding="utf-8",
+    )
+    hits = restored_books.search_books("Thái Tuế")
+    assert len(hits) == 2
+    for hit in hits:
+        snip = hit["snippet"]
+        assert "Thái Tuế" in snip
+        for bad in ("<!--", "-->", "---", "# ", "## ", "**", "__", "`", "> ", "*"):
+            assert bad not in snip, f"Còn rò {bad!r} trong snippet: {snip!r}"
+
+
+def test_clean_search_snippet_handles_arrows_tables_quotes_and_linear_time():
+    import time
+
+    assert "hoàn toàn đâu vào đó" in restored_books._clean_search_snippet("hoàn toàn đâu vào đó --------> sau")
+    cleaned = restored_books._clean_search_snippet("| Cột A | Cột B |\n| :--- | --- |\n>> Dòng lồng __đậm__ *nghiêng*")
+    for bad in ("| :---", "---", ">>", "__", "*", "|"):
+        assert bad not in cleaned, cleaned
+    assert "Dòng lồng đậm nghiêng" in cleaned
+    t0 = time.perf_counter()
+    restored_books._clean_search_snippet("---\n" * 4000)
+    assert (time.perf_counter() - t0) < 0.05
+

@@ -16,7 +16,7 @@
 | 8 | `nhan-tuong-cheiro-galton-thuc-chung-v1.0.pdf` | *Cheiro (1900) & Galton (1892)* | 28 | 255.927 | `nhan-tuong-tay-phuong-cheiro-galton` | 18 |
 | 9 | `nhan-tuong-darwin-bieu-cam-1872-v1.0.pdf` | *Charles Darwin (1872 / 1899 · Gutenberg #1227)* | 13 | 423.898 | `nhan-tuong-darwin-bieu-cam-1872-pd` | 10 |
 | 10 | `nhan-tuong-charles-bell-giai-phau-1844-v1.0.pdf` | *Sir Charles Bell (1844 / 1893 · Internet Archive)* | 11 | 363.953 | `nhan-tuong-charles-bell-giai-phau-1844-pd` | 8 |
-| 11 | `nhan-tuong-lavater-pocket-1817-v1.0.pdf` | *Lavater & Porta (1817 · Gutenberg #57030)* | 9 | 315.393 | `nhan-tuong-lavater-pocket-1817-pd` | 6 |
+| 11 | `nhan-tuong-lavater-pocket-1817-v1.0.pdf` | *Lavater, Herder & Porta (1817 · Gutenberg #57030)* | 9 | 315.393 | `nhan-tuong-lavater-pocket-1817-pd` | 6 |
 | 12 | `nhan-tuong-mantegazza-1890-v1.0.pdf` | *Paolo Mantegazza (1890 · Internet Archive)* | 11 | 354.706 | `nhan-tuong-mantegazza-1890-pd` | 8 |
 
 ## 2. Giao diện tương tác (`client/webapp/src/components/nhanTuong/`)

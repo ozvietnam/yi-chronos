@@ -70,6 +70,7 @@ def test_bat_tu_thuc_chung_pdf_v2_quality_and_hygiene() -> None:
         for font in page.get_fonts():
             if "LastResort" in str(font[3]):
                 last_resort_fonts.append(f"p{pno + 1}:{font[3]}")
+            assert "Menlo" not in str(font[3]), f"p{pno + 1} still embeds Menlo: {font[3]}"
         max_x1 = max((b[2] for b in page.get_text("blocks")), default=0.0)
         if max_x1 > page.rect.width - 28.0:
             overflows.append((pno + 1, round(max_x1, 1), round(page.rect.width, 1)))
@@ -80,6 +81,20 @@ def test_bat_tu_thuc_chung_pdf_v2_quality_and_hygiene() -> None:
     assert pdf_leaks == [], f"Dev leak in PDF: {pdf_leaks[:10]}"
     assert file_uris == [], file_uris[:5]
     assert last_resort_fonts == [], last_resort_fonts[:5]
+    # Khóa chống hồi quy Menlo / ToUnicode <> / Devanagari-Bengali-Gurmukhi (hậu #736/#780)
+    bad_glyph_re = re.compile(
+        r"[\x80-\x9f\u00a4\u00ac\u00b6\u00c5\u0162\u0163\u0172\u0780-\u0aff\u25cc\ufffd\ufe0e\ufe0f]"
+    )
+    bad_glyphs = bad_glyph_re.findall("\n".join(p.get_text("text") for p in doc))
+    assert bad_glyphs == [], f"PDF contains broken glyphs: {bad_glyphs[:10]}"
+    empty_touni = 0
+    for xref in range(1, doc.xref_length()):
+        if "/ToUnicode" in doc.xref_object(xref):
+            m = re.search(r"/ToUnicode\s+(\d+)\s+0\s+R", doc.xref_object(xref))
+            if m:
+                st = doc.xref_stream(int(m.group(1))).decode("latin1", errors="ignore")
+                empty_touni += len(re.findall(r"<[0-9A-Fa-f]+>\s*<>", st))
+    assert empty_touni == 0, f"PDF contains {empty_touni} empty /ToUnicode <> mappings"
     assert overflows == [], overflows[:5]
     # Full A4 printable width (Pandoc's 36em cap must stay overridden)
     assert max_tbl_w >= 500.0, round(max_tbl_w, 1)

@@ -1,6 +1,7 @@
 <script setup>
 import { computed, ref } from "vue";
 import { postFamilyResonance } from "../lib/api";
+import { loiDeHieu } from "../lib/loiDeHieu.js";
 import PersonPicker from "./PersonPicker.vue";
 import {
   familyMembers as sharedFamilyMembers,
@@ -99,7 +100,26 @@ async function load() {
       errorMsg.value = result.message || "Không tính được";
     }
   } catch (err) {
-    errorMsg.value = err?.message || String(err);
+    const raw = String(err?.message || err || "");
+    const status = err?.status || Number(/^HTTP\s+(\d{3})\b/.exec(raw)?.[1] || 0);
+    if (!status || status >= 500 || status === 401 || status === 402 || status === 403 || status === 429) {
+      errorMsg.value = loiDeHieu(status || 0);
+    } else {
+      let detail = "";
+      const jIdx = raw.indexOf("{");
+      if (jIdx !== -1) {
+        try {
+          const parsed = JSON.parse(raw.slice(jIdx));
+          if (typeof parsed?.detail === "string") detail = parsed.detail;
+          else if (typeof parsed?.message === "string") detail = parsed.message;
+        } catch {
+          detail = "";
+        }
+      } else {
+        detail = raw.replace(/^HTTP\s+\d{3}:\s*/, "").trim();
+      }
+      errorMsg.value = loiDeHieu(status, detail);
+    }
   } finally {
     loading.value = false;
   }
