@@ -26,10 +26,22 @@ def test_telegram_bridge_silences_httpx_and_hides_pii_and_token_suffix() -> None
 def test_run_bridge_sets_httpx_warning_when_token_missing(monkeypatch) -> None:
     httpx_logger = logging.getLogger("httpx")
     httpcore_logger = logging.getLogger("httpcore")
-    httpx_logger.setLevel(logging.INFO)
-    httpcore_logger.setLevel(logging.INFO)
-    monkeypatch.setattr(telegram_bridge, "_load_config_from_env", lambda: None)
-    rc = telegram_bridge.run_bridge()
-    assert rc == 1
-    assert httpx_logger.level == logging.WARNING
-    assert httpcore_logger.level == logging.WARNING
+    prev_httpx = httpx_logger.level
+    prev_httpcore = httpcore_logger.level
+    try:
+        httpx_logger.setLevel(logging.INFO)
+        httpcore_logger.setLevel(logging.INFO)
+        monkeypatch.setattr(telegram_bridge, "_load_config_from_env", lambda: None)
+        rc = telegram_bridge.run_bridge()
+        assert rc == 1
+        assert httpx_logger.level == logging.WARNING
+        assert httpcore_logger.level == logging.WARNING
+    finally:
+        httpx_logger.setLevel(prev_httpx)
+        httpcore_logger.setLevel(prev_httpcore)
+
+
+def test_telegram_config_repr_hides_token() -> None:
+    sentinel = "999999:SYNTHETIC_NOT_A_REAL_TOKEN"
+    cfg = telegram_bridge.TelegramConfig(token=sentinel, allowed_users={1})
+    assert sentinel not in repr(cfg)
