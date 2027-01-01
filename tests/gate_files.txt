@@ -317,6 +317,7 @@ tests/test_w157_pd_zhonglun_tsb61_62.py
 tests/test_w15_pd_phongthuy_luchao.py
 tests/test_w16_pd_linhkhu_tiemhu.py
 tests/test_w17_pd_thuonghan_hoainam.py
+tests/test_w183_pd_gezhiyulun_tsb114_115.py
 tests/test_w18_pd_hongpham_ngochap.py
 tests/test_w19_pd_quycoc_nguhanh.py
 tests/test_w21_pd_yinfu_westcott.py
