@@ -502,5 +502,25 @@ Giữ nguyên các mục `1–4` của mốc `100` PR ở trên để tương th
 - `data/tu_vi/goc_khi.json`: giữ trung thực `khong_dan.so = 76` (`chua_ro: 15`, `nguoc: 31`, `so_dem: 19`, `di_kem: 11`).
 - Không còn bảng Tử Vi trọng yếu nào thiếu khóa race `phien`/`luot`, watcher đổi người/múi giờ ADR-0040 hoặc kiểm `!res.ok`.
 
+## 19. Mốc `302` PR, `85` Chuyên Khảo, `47` Ấn Phẩm PDF A4 (`831` Trang), `50/50` Định Lý Gốc (`14` Môn `>= 2`) & `217` PDF Docker
 
+> **Quy ước kiểm đếm:** `294` (Mục 18) `+ 8` PR chuỗi `yi-tu-vi` đã gộp (`#1549, #1550, #1552, #1553, #1557, #1563, #1564, #1565`) `= 302` PR đã gộp (đồng loạt vượt mốc `300` PR); **`85`** chuyên khảo (`01..85`); **`47`** ấn phẩm PDF A4 mới (`831` trang, **`17.852.458 B`**). Trên `origin/main @ 24c1e808a`, Docker nhúng tường minh **`217` PDF công cộng** (`_extract_embedded_pdf_copies`, giữ nguyên **`35` layer Stage 2**).
 
+### 19.1. Danh sách `+8` PR mới đã gộp (`#1549..#1565`)
+
+| PR | Đợt | Commit gộp (`main`) | Nội dung chính |
+| ---: | ---: | --- | --- |
+| `#1549` | 299 | `e0b76a7d5` | Cập nhật Tổng Mục Lục Mục 18 (`294` PR, `211` PDF Docker) & khóa `test_dot299_index_294.py`. |
+| `#1550` | 300 | `78ed26c3a` | Đóng trọn P3 kiểm toán `#1536–#1540`: báo lỗi khi **Viết lại** thất bại, thêm `giaViErr` + nút **Thử lại** + `chuDeSeq`/`sauSeq`/`giaViSeq` + `.mc-sau-err`/`.quiz-err` tại `TuVi3LayerPanel.vue`; chụp `phaiGui` tại `TuViLaSoPanel.vue`; từ chối mảng JSON + ép `not_found` trên `404` tại `tuviPersonStore.js`; bỏ `GET` cache thừa khi `force` tại `PheMenhNgan.vue`. |
+| `#1552` | 301 | `52e1d9bed` | Mở rộng `data/tu_vi/dinh_ly_goc_trung_dao.json` từ **`42 → 50`** (`24` Tử Vi + `26` liên môn, **14/14 nhãn môn `>= 2` mục**), cập nhật `mo_ta` `50/26`, nới `test_dot287`/`test_dot292`/`test_dot299` `>= 42` & khóa `Counter` invariant trong `test_dot274`. |
+| `#1553` | 302 | `e5c7f0ea0` | Thêm `watch` múi giờ ADR-0040 + `!r.ok` tại `ChuDePanel.vue`; `!profileResp.ok` tại `ChinhTinhLibraryPanel.vue`; dọn `!hasBirth` + khóa `seq` cho `loadHistory` tại `ChanDungPanel.vue` (+ `ChuDePanel.test.js`, `TuViLibraryPanels.test.js`). |
+| `#1557` | 303 | `a35be4282` | Xóa `birthRef` + opt-in `onClear` khi chuyển sang hồ sơ trống trong `stores/useActivePersonBirth.js` (chặn rò giờ sinh chéo hồ sơ ở 14 panel); truyền `onClear` tại `TuViLaSoPanel.vue`; thêm `!resp.ok` tại `NguCucLibraryPanel.vue`. |
+| `#1563` | 304 | `fad92d3a2` | Xóa `history` ngay đầu `load()`, chỉ gọi `loadHistory` khi `d.ok === true`, kiểm `Array.isArray(d?.castings)` tại `ChanDungPanel.vue`; bọc `cardResp.json().catch(() => null)` tại `ChinhTinhLibraryPanel.vue` (+ `ChanDungPanel.test.js`). |
+| `#1564` | 305 | `d28ad8b76` | Giữ nút **↻ Thử lại** khi `pheMenh?.error` tại `laso/PheMenhNgan.vue` (+ test 3 nhánh); thêm `phien` + bọc JSON an toàn chuyển mượt sang fallback trang `16–17` tại `PhuThaiViModal.vue`. |
+| `#1565` | 306 | `24c1e808a` | Gom `3` watcher (`person_key`, `birth_datetime_local`, `timezone`) thành **1 multi-source `watch`** trong `stores/useActivePersonBirth.js` (khử gọi kép `onClear`/`onReady`), trim khoảng trắng & xóa khi sửa trắng giờ sinh cùng người. |
+
+### 19.2. Trạng thái kho dữ liệu & làm rõ phạm vi sau Đợt 306
+- `data/tu_vi/dinh_ly_goc_trung_dao.json`: **`50/50`** mục (`24` Tử Vi + `26` liên môn trải `14` nhãn môn, mỗi môn `>= 2`), đủ Khuôn 5 Tầng + `3` trường hình tượng 2027 hiển thị trên `DinhLyGocPanel.vue` (`0` ẩn dụ phong kiến, `0` từ khóa phán vận, `100% NFC`).
+- `data/tu_vi/hinh_tuong_hien_dai.json`: **`31/31`** mục (`14` chính tinh + `13` phụ tinh/biến số + `4` cặp trục) đủ `3` trường hình tượng 2027 + `cach_cam_lai` hiển thị trên `MuoiHaiCung.vue` và `CapTrucPanel.vue`.
+- `data/tu_vi/goc_khi.json`: `khong_dan.so = 76` (`chua_ro: 15`, `nguoc: 31`, `so_dem: 19`, `di_kem: 11`) — giữ trung thực `15` mục `chua_ro` thiếu nguồn gốc.
+- Toàn bộ bảng Tử Vi theo người dùng đã khóa `phien`/`luot`, watcher đổi người/múi giờ ADR-0040 (riêng `TuViLaSoPanel` chạy qua `useActivePersonBirth` + nút submit; `4` bảng thư viện tĩnh không cần watcher) và kiểm `!res.ok` / `200` non-JSON trên các luồng tải–ghi trọng yếu (vài guard mảng/HTML phụ ở `PhuThaiViModal` & `ChinhTinhLibraryPanel` theo dõi dọn ở Đợt 308).
