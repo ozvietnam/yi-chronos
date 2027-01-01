@@ -1,9 +1,9 @@
 /**
  * NhanTuongPanel.test.js — Kiểm thử giao diện Viện Nhân Tướng Thực Chứng:
  * - Chế độ mặc định SVG không cần ảnh (0 byte rời thiết bị)
- * - Cảnh báo méo góc selfie (Ward 2018) ở cự ly 30 cm
- * - Upload ảnh gửi FormData vào /phan-tich-anh rồi xóa tham chiếu tệp sau khi nhận kết quả
- * - Hiển thị biên nhận Zero-Storage & đối chiếu t_0 (ADR-0042)
+ * - Tab Phòng Tự Soi cục bộ (ADR-0057): xử lý 100% trên trình duyệt khách, 0 lời gọi /phan-tich-anh hay FormData
+ * - Cầu nối chuyển thẳng Trang Hội Tụ qua sự kiện open-page("hoi-tu")
+ * - Hiển thị biên nhận bảo mật & đối chiếu t_0 (ADR-0042)
  * - Không chứa màu tím AI bị cấm trong tệp component
  */
 import { readFileSync } from "node:fs";
@@ -160,31 +160,49 @@ describe("NhanTuongPanel", () => {
     expect(sent.demeanor.muc_cang_thang_1_5).toBeNull();
   });
 
-  it("chế độ tải ảnh bật cảnh báo selfie ở 30 cm và gửi FormData tới /phan-tich-anh", async () => {
-    await mountPanel();
-    btn("Tải ảnh / Camera").click();
+  it("tab Phòng Tự Soi cục bộ chạy 100% trên trình duyệt, không gọi /phan-tich-anh hay FormData và phát open-page('hoi-tu')", async () => {
+    const openedPages = [];
+    host = document.createElement("div");
+    document.body.appendChild(host);
+    const { default: NhanTuongPanel } = await import("./NhanTuongPanel.vue");
+    app = createApp({
+      render: () => h(NhanTuongPanel, { onOpenPage: (tab) => openedPages.push(tab) }),
+    });
+    app.mount(host);
     await flush();
 
-    const distInput = host.querySelector('[aria-label="Cự ly máy ảnh tính bằng cm"]');
-    distInput.value = "30";
-    distInput.dispatchEvent(new Event("input"));
-    await flush();
-    expect(host.textContent).toContain("Ward et al., 2018");
-
-    const fileInput = host.querySelector('[aria-label="Tải ảnh khuôn mặt"]');
-    const fakeFile = new File([new Uint8Array([137, 80, 78, 71])], "face.png", { type: "image/png" });
-    Object.defineProperty(fileInput, "files", { value: [fakeFile], configurable: true });
-    fileInput.dispatchEvent(new Event("change"));
-    await flush();
-    expect(host.textContent).toContain("face.png");
-
-    host.querySelector("form").dispatchEvent(new Event("submit", { cancelable: true }));
+    const localTab = btn("Phòng Tự Soi cục bộ");
+    expect(localTab).toBeTruthy();
+    localTab.click();
     await flush();
 
-    expect(calls[0].url).toBe("/api/nhan-tuong/phan-tich-anh");
-    expect(calls[0].opts.body).toBeInstanceOf(FormData);
-    // Sau khi gửi xong phải xóa tham chiếu tên tệp trên giao diện
-    expect(host.textContent).not.toContain("face.png");
+    expect(host.querySelector(".lsm-shell")).not.toBeNull();
+    expect(host.querySelector("form.nt-form")).toBeNull();
+
+    // Bấm xuất luận giải 3 tầng 2027 cục bộ rồi mở Trang Hội Tụ
+    const genBtn = btn("Xuất luận giải 3 tầng 2027");
+    expect(genBtn).toBeTruthy();
+    genBtn.click();
+    await flush();
+
+    const hoiTuBtn = btn("Mở đối chiếu trên Trang Hội Tụ");
+    expect(hoiTuBtn).toBeTruthy();
+    hoiTuBtn.click();
+    await flush();
+
+    expect(openedPages).toEqual(["hoi-tu"]);
+    // Đảm bảo 0 lời gọi fetch tới /phan-tich-anh hay mang FormData/Blob/File/data:image/
+    for (const c of calls) {
+      expect(c.url).not.toContain("/phan-tich-anh");
+      expect(c.opts?.body instanceof FormData).toBe(false);
+      expect(c.opts?.body instanceof Blob).toBe(false);
+      expect(c.opts?.body instanceof File).toBe(false);
+      if (typeof c.opts?.body === "string") {
+        expect(c.opts.body).not.toContain("data:image/");
+      }
+    }
+    expect(calls.length).toBe(0);
+    sessionStorage.clear();
   });
 
   it("hiện thông báo lỗi thân thiện khi API trả lỗi", async () => {
@@ -198,153 +216,19 @@ describe("NhanTuongPanel", () => {
     expect(host.querySelector("[role=alert]").textContent).toContain("Ảnh không hợp lệ.");
   });
 
-  it("mã nguồn component không chứa màu tím AI bị cấm và dùng đúng token --read-text", () => {
-    const src = readFileSync(resolve(process.cwd(), "src/components/NhanTuongPanel.vue"), "utf-8").toLowerCase();
+  it("mã nguồn component không chứa màu tím AI, không chứa /phan-tich-anh hay FormData và dùng đúng --read-text", () => {
+    const raw = readFileSync(resolve(process.cwd(), "src/components/NhanTuongPanel.vue"), "utf-8");
+    const src = raw.toLowerCase();
     for (const bad of ["#6366f1", "#8b5cf6", "#a855f7", "#7c3aed", "#c4b5fd"]) {
       expect(src).not.toContain(bad);
     }
     expect(src).not.toContain("--read-ink");
     expect(src).toContain("--read-text");
-  });
-
-  it("mở camera chuẩn iOS (play, webkit-playsinline), đảo cam trước/sau và chụp khung hình vào FormData", async () => {
-    const stopSpy = vi.fn();
-    const fakeStream = { getTracks: () => [{ stop: stopSpy }] };
-    const gumSpy = vi.fn(async () => fakeStream);
-    Object.defineProperty(navigator, "mediaDevices", {
-      value: { getUserMedia: gumSpy },
-      configurable: true,
-    });
-    const origPlay = HTMLMediaElement.prototype.play;
-    const playSpy = vi.fn(async () => {});
-    HTMLMediaElement.prototype.play = playSpy;
-
-    const origCreateEl = document.createElement.bind(document);
-    let lastCanvas = null;
-    vi.spyOn(document, "createElement").mockImplementation((tag, ...args) => {
-      const el = origCreateEl(tag, ...args);
-      if (tag === "canvas") {
-        lastCanvas = el;
-        el.getContext = () => ({
-          drawImage: vi.fn(),
-          clearRect: vi.fn(),
-        });
-        el.toBlob = (cb) => cb(new Blob([new Uint8Array([255, 216, 255, 224])], { type: "image/jpeg" }));
-      }
-      return el;
-    });
-
-    try {
-      await mountPanel();
-      btn("Tải ảnh / Camera").click();
-      await flush();
-
-      btn("Mở camera căn khung").click();
-      await flush();
-
-      expect(gumSpy).toHaveBeenCalledTimes(1);
-      expect(gumSpy.mock.calls[0][0].video.facingMode).toEqual({ ideal: "user" });
-      const video = host.querySelector("video");
-      expect(video.getAttribute("webkit-playsinline")).toBe("true");
-      expect(video.srcObject).toBe(fakeStream);
-      expect(playSpy).toHaveBeenCalled();
-
-      // Đảo sang camera sau
-      btn("Đảo camera").click();
-      await flush();
-      expect(gumSpy).toHaveBeenCalledTimes(2);
-      expect(gumSpy.mock.calls[1][0].video.facingMode).toEqual({ ideal: "environment" });
-      expect(stopSpy).toHaveBeenCalled();
-
-      // Giả lập kích thước khung hình camera sẵn sàng
-      Object.defineProperty(video, "videoWidth", { value: 1280, configurable: true });
-      Object.defineProperty(video, "videoHeight", { value: 960, configurable: true });
-
-      btn("Chụp khung hình").click();
-      await flush();
-
-      expect(lastCanvas).not.toBeNull();
-      expect(lastCanvas.width).toBe(0);
-      expect(lastCanvas.height).toBe(0);
-      expect(host.textContent).toContain("camera-face");
-
-      host.querySelector("form").dispatchEvent(new Event("submit", { cancelable: true }));
-      await flush();
-      expect(calls[0].url).toBe("/api/nhan-tuong/phan-tich-anh");
-      expect(calls[0].opts.body).toBeInstanceOf(FormData);
-    } finally {
-      HTMLMediaElement.prototype.play = origPlay;
-      vi.restoreAllMocks();
-    }
-  });
-
-  it("khi getUserMedia bị chặn (Zalo/iOS) hướng dẫn rõ và có nút mở Camera gốc điện thoại", async () => {
-    const err = Object.assign(new Error("Permission denied"), { name: "NotAllowedError" });
-    Object.defineProperty(navigator, "mediaDevices", {
-      value: { getUserMedia: vi.fn(async () => { throw err; }) },
-      configurable: true,
-    });
-    await mountPanel();
-    btn("Tải ảnh / Camera").click();
-    await flush();
-
-    // Kiểm tra thuộc tính capture gốc OS cho cả 3 kênh
-    expect(host.querySelector('[aria-label="Chụp khuôn mặt bằng Camera gốc"]').getAttribute("capture")).toBe("user");
-    expect(host.querySelector('[aria-label="Chụp bàn tay bằng Camera gốc"]').getAttribute("capture")).toBe("environment");
-    expect(host.querySelector('[aria-label="Chụp vân tay bằng Camera gốc"]').getAttribute("capture")).toBe("environment");
-
-    btn("Mở camera căn khung").click();
-    await flush();
-    expect(host.textContent).toContain("Camera gốc điện thoại");
-  });
-
-  it("tự thu nhỏ ảnh lớn (> 5 MB, tới 25 MB) về JPEG <= 1024px trong RAM và xóa trắng canvas", async () => {
-    const closeSpy = vi.fn();
-    vi.stubGlobal(
-      "createImageBitmap",
-      vi.fn(async () => ({ width: 4032, height: 3024, close: closeSpy })),
-    );
-    const origCreateEl = document.createElement.bind(document);
-    let capturedW = null;
-    let capturedH = null;
-    let lastCanvas = null;
-    vi.spyOn(document, "createElement").mockImplementation((tag, ...args) => {
-      const el = origCreateEl(tag, ...args);
-      if (tag === "canvas") {
-        lastCanvas = el;
-        el.getContext = () => ({
-          drawImage: (_img, _x, _y, w, h) => {
-            capturedW = w;
-            capturedH = h;
-          },
-          clearRect: vi.fn(),
-        });
-        el.toBlob = (cb) => cb(new Blob([new Uint8Array([255, 216, 255, 224, 0, 16])], { type: "image/jpeg" }));
-      }
-      return el;
-    });
-
-    try {
-      await mountPanel();
-      btn("Tải ảnh / Camera").click();
-      await flush();
-
-      const bigBytes = new Uint8Array(6 * 1024 * 1024); // 6 MB > 5 MB
-      const bigFile = new File([bigBytes], "iphone-48mp.heic", { type: "image/heic" });
-      const fileInput = host.querySelector('[aria-label="Tải ảnh khuôn mặt"]');
-      Object.defineProperty(fileInput, "files", { value: [bigFile], configurable: true });
-      fileInput.dispatchEvent(new Event("change"));
-      await flush();
-
-      expect(capturedW).toBe(1024);
-      expect(capturedH).toBe(768);
-      expect(closeSpy).toHaveBeenCalled();
-      expect(lastCanvas.width).toBe(0);
-      expect(lastCanvas.height).toBe(0);
-      expect(host.textContent).toContain(".jpg");
-    } finally {
-      vi.restoreAllMocks();
-    }
+    expect(raw).not.toContain("/phan-tich-anh");
+    expect(raw).not.toContain("new FormData");
+    expect(raw).not.toContain("image_ram");
+    const appSrc = readFileSync(resolve(process.cwd(), "src/App.vue"), "utf-8");
+    expect(appSrc).toContain('<NhanTuongPanel @open-page="onOpenPage" />');
   });
 
   it("thước căn 4 vạch Tam Đình cảm ứng tự tính lại 3 tỷ lệ mặt", async () => {
@@ -383,22 +267,17 @@ describe("NhanTuongPanel", () => {
     expect(host.querySelector('[aria-label="Vân tay Phải · Cái"]').value).toBe("whorl");
   });
 
-  it("khi gửi ảnh mặt mà chưa kéo thước tay thì gửi null để máy chủ đo thật từ ảnh", async () => {
+  it("chuyển qua lại giữa Phòng Tự Soi cục bộ và Sơ đồ minh họa mà không gọi /phan-tich-anh", async () => {
     await mountPanel();
-    btn("Tải ảnh / Camera").click();
+    btn("Phòng Tự Soi cục bộ").click();
     await flush();
-    const fileInput = host.querySelector('[aria-label="Tải ảnh khuôn mặt"]');
-    const fakeFile = new File([new Uint8Array([137, 80, 78, 71])], "face.png", { type: "image/png" });
-    Object.defineProperty(fileInput, "files", { value: [fakeFile], configurable: true });
-    fileInput.dispatchEvent(new Event("change"));
+    expect(host.querySelector(".lsm-shell")).not.toBeNull();
+    expect(host.querySelector("form.nt-form")).toBeNull();
+    btn("Chọn trực quan trên sơ đồ minh họa").click();
     await flush();
-
-    host.querySelector("form").dispatchEvent(new Event("submit", { cancelable: true }));
-    await flush();
-    const sent = JSON.parse(calls[0].opts.body.get("payload_json"));
-    expect(sent.face.thuong_dinh_ratio).toBeNull();
-    expect(sent.face.trung_dinh_ratio).toBeNull();
-    expect(sent.face.ha_dinh_ratio).toBeNull();
+    expect(host.querySelector(".lsm-shell")).toBeNull();
+    expect(host.querySelector("form.nt-form")).not.toBeNull();
+    expect(calls.length).toBe(0);
   });
 
   it("kết quả giấu mã kỹ thuật vào ngăn details đóng sẵn và hiển thị Bản đọc 4 tầng", async () => {
@@ -456,12 +335,11 @@ describe("NhanTuongPanel", () => {
     expect(channelDetails).not.toBeNull();
     expect(channelDetails.hasAttribute("open")).toBe(false);
 
-    // Chế độ ảnh thu gọn phần chỉnh tay vào details.nt-optional-manual
-    btn("Tải ảnh / Camera").click();
+    // Chuyển sang tab Phòng Tự Soi cục bộ sẽ ẩn kết quả SVG cũ
+    btn("Phòng Tự Soi cục bộ").click();
     await flush();
-    const optManual = host.querySelector("details.nt-optional-manual");
-    expect(optManual).not.toBeNull();
-    expect(optManual.hasAttribute("open")).toBe(false);
+    expect(host.querySelector(".lsm-shell")).not.toBeNull();
+    expect(host.querySelector("article.nt-result")).toBeNull();
   });
 
   it("hiển thị Khai Xuân Dưỡng Thần, fallback cam kết bảo mật khi không có biên nhận ảnh, và nút đo giọng 5 giây", async () => {

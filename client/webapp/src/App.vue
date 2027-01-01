@@ -1004,9 +1004,9 @@ onBeforeUnmount(() => {
         <PhongThuyPanel />
       </section>
 
-      <!-- Tab Nhân Tướng Học Thực Chứng (Zero-Storage — không lưu ảnh) -->
+      <!-- Tab Nhân Tướng Học Thực Chứng (100% cục bộ — không gửi ảnh lên máy chủ) -->
       <section v-else-if="tabHien === 'nhan-tuong'" class="single-column" aria-label="Nhân Tướng Học">
-        <NhanTuongPanel />
+        <NhanTuongPanel @open-page="onOpenPage" />
       </section>
 
       <!-- Tab Thiết Bản Thần Số độc lập -->
