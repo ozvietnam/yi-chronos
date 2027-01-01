@@ -15,7 +15,7 @@ import math
 import re
 import time
 from datetime import datetime, timedelta, timezone
-from typing import Optional
+from typing import Any, Optional
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
@@ -914,9 +914,15 @@ def yi_tuvi_analyze(kind: str, req: _AnalyzeRequest, request: Request) -> dict:
         elif kind == "phu_reading":
             return {"status": "ok", "kind": kind, **analyzer.phu_reading(req.phu_top_n)}
         elif kind == "cung_reading":
-            return {"status": "ok", "kind": kind, **analyzer.cung_reading()}
+            return _sanitize_cung_reading_public({"status": "ok", "kind": kind, **analyzer.cung_reading()})
         elif kind == "phe_menh":
-            return {"status": "ok", "kind": kind, **analyzer.phe_menh()}
+            res = analyzer.phe_menh()
+            if isinstance(res, dict) and res.get("status") == "error":
+                raise HTTPException(
+                    status_code=503,
+                    detail="Chưa tạo được bài luận lúc này, vui lòng thử lại sau.",
+                )
+            return {"status": "ok", "kind": kind, **res}
         else:  # kind == "all"
             raw = analyzer.run_all(
                 luu_nien_years=(req.luu_nien_start, req.luu_nien_end),
@@ -985,8 +991,64 @@ def yi_tuvi_analyze_get(person_key: str, kind: str, request: Request) -> dict:
         ky = _chu_ky(row[0], g_ky, row[2]) if row and row[0] else None
     cached = _cache_load(person_key, kind, uid, ky)
     if cached:
-        return {"status": "ok", "cached": True, "kind": kind, **cached}
+        out = {"status": "ok", "cached": True, "kind": kind, **cached}
+        if kind == "cung_reading":
+            return _sanitize_cung_reading_public(out)
+        return out
     return {"status": "not_cached", "kind": kind, "message": f"No cached '{kind}' for {person_key}"}
+
+
+_CR_SOURCE_MAP = {
+    "Q1 Phú Thái Vi": "Phú Thái Vi",
+    "Q3": "Tử Vi Đẩu Số Toàn Thư (Quyển 3)",
+}
+_CR_PARENS_REF_RE = re.compile(
+    r"(?<!\s)[ \t]*+\([^()]{0,120}\b(?:Q[1-4]\s+p0\d{3}|p0\d{3}(?:[-–]p0\d{3})?)\b[^()]{0,120}\)",
+    re.IGNORECASE,
+)
+_CR_LINE_ID_RE = re.compile(r"\br\d{3}[-_]l\d{3}\b", re.IGNORECASE)
+_CR_PAGE_CODE_RE = re.compile(r"\bQ([1-4])\s+p0*(\d+)(?:[-–]p0*(\d+))?", re.IGNORECASE)
+_CR_BARE_PAGE_RE = re.compile(r"\bp0(\d{3})(?:[-–]p0(\d{3}))?\b", re.IGNORECASE)
+
+
+def _clean_cung_reading_str(s: str) -> str:
+    txt = str(s)
+    if "Q" in txt or "q" in txt or "p0" in txt or "P0" in txt or "r0" in txt or "health" in txt.lower():
+        txt = _CR_PARENS_REF_RE.sub("", txt)
+        txt = _CR_PAGE_CODE_RE.sub(
+            lambda m: f"Quyển {m.group(1)} tr. {m.group(2)}" + (f"–{m.group(3)}" if m.group(3) else ""),
+            txt,
+        )
+        txt = _CR_BARE_PAGE_RE.sub(
+            lambda m: f"tr. {int(m.group(1))}" + (f"–{int(m.group(2))}" if m.group(2) else ""),
+            txt,
+        )
+        txt = _CR_LINE_ID_RE.sub("", txt)
+        txt = re.sub(r"\bcảnh báo health\b", "lưu ý sức khỏe", txt, flags=re.IGNORECASE)
+        txt = re.sub(r"\bQ([1-4])\b", r"Quyển \1", txt)
+        txt = re.sub(r"[ \t]{2,}", " ", txt).strip(" ,;—-")
+    return txt
+
+
+def _sanitize_cung_reading_public(obj: Any) -> Any:
+    """Làm sạch mã nội bộ (Q1..Q4, p0xxx, rXXX-lXXX, cảnh báo health) ở biên HTTP cung_reading."""
+    if isinstance(obj, dict):
+        out: dict[str, Any] = {}
+        for k, v in obj.items():
+            if k == "line_id":
+                continue
+            if k == "source" and isinstance(v, str) and v in _CR_SOURCE_MAP:
+                out[k] = _CR_SOURCE_MAP[v]
+            elif k == "source" and isinstance(v, str):
+                out[k] = _clean_cung_reading_str(v)
+            else:
+                out[k] = _sanitize_cung_reading_public(v)
+        return out
+    if isinstance(obj, list):
+        return [_sanitize_cung_reading_public(x) for x in obj]
+    if isinstance(obj, str):
+        return _clean_cung_reading_str(obj)
+    return obj
 
 
 # ─── Cách cục dictionary (từ thâm nhuần Q1) ──────────────────────────────────

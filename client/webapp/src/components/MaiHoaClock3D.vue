@@ -692,13 +692,13 @@ watch(
           quẻ có thể chuyển trạng thái.
         </p>
         <div v-if="showBackendProbeLoading" class="backend-probe-loading">
-          Đang kiểm tra backend YI-CHRONOS…
+          Đang kiểm tra kết nối máy chủ…
         </div>
         <p v-if="authReady && !isAuthenticated" class="cast-login-note" role="note">
           Bạn cần đăng nhập để gieo quẻ Lục Hào và lưu hồ sơ nghiệm.
         </p>
         <div v-if="showBackendMismatch" class="backend-mismatch-banner" role="alert">
-          <strong>Backend không đúng hoặc không phải YI-CHRONOS</strong>
+          <strong>Kết nối không đúng địa chỉ máy chủ ứng dụng</strong>
           <p class="backend-mismatch-body">{{ backendMismatchBody }}</p>
           <button
             type="button"
