@@ -214,7 +214,7 @@ async function openBook(bid) {
 
 async function doSearch() {
   const seq = ++searchReqSeq;
-  const q = search.value.trim();
+  const q = search.value.normalize("NFC").trim();
   if (q.length < 2) {
     searchHits.value = [];
     searchLoading.value = false;
