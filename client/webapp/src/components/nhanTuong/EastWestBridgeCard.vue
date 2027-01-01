@@ -667,6 +667,17 @@ const BRIDGES = [
     westView: "Lau sạch lớp sương lo âu để ánh mắt sáng lại; việc ngay thẳng tự mang sẵn phần thưởng bình an bền bỉ.",
     action: "Hôm nay thử đặt lại một góc nhìn cố định thành hai chiều mở, nhớ rằng mọi người đều đang lớn dần theo thời gian.",
   },
+  {
+    id: "dang-van-cong-thuong-wagner",
+    short: "Chân thực & Giản dị",
+    eastSource: "Mạnh Tử · Đằng Văn Công Thượng",
+    eastQuote: "“Muôn vật vốn không đồng đều — đó là lẽ tự nhiên; vệt mồ hôi ấy chẳng làm ra để cho người xem, tự lòng chiếu thẳng lên nét mặt.”",
+    eastView: "Người chịu bắt tay làm đều tiến bộ; nền sinh hoạt ổn định giữ lòng bình tĩnh mà chẳng cần gồng diễn.",
+    westSource: "Charles Wagner (1901)",
+    westQuote: "“Thế giới ngày càng rối rắm nhưng chẳng làm người ta vui hơn; đừng lẫn vẻ đẹp thật với thứ chỉ mượn cái tên hào nhoáng.”",
+    westView: "Bớt phức tạp thừa, giữ lời nói chân thành và sống đúng nhịp tự nhiên giúp ánh nhìn nhẹ nhõm, đáng tin.",
+    action: "Hôm nay bỏ bớt một áp lực hình thức không cần thiết để giữ trọn sự nghỉ ngơi và nét chân thành.",
+  },
 ];
 
 const selectedId = ref("fold");

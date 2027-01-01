@@ -1,4 +1,4 @@
-// Danh mục tường minh 120 ấn phẩm PDF cổ điển công cộng (60 Á Đông · 60 Phương Tây · trọn 20/20 Luận Ngữ).
+// Danh mục tường minh 122 ấn phẩm PDF cổ điển công cộng (61 Á Đông · 61 Phương Tây · trọn 20/20 Luận Ngữ).
 export const PDF_CATALOG = [
   {
     "id": "nhan-tuong-linh-khu-ngu-sac-pd",
@@ -719,5 +719,17 @@ export const PDF_CATALOG = [
     "tradition": "tay",
     "title": "Boethius · Triết Học An Ủi (1897)",
     "sub": "8 tr A5 · Làm chủ chính mình, giới hạn mắt nhìn & việc thiện bền"
+  },
+  {
+    "id": "nhan-tuong-manh-tu-dang-van-cong-thuong-pd",
+    "tradition": "dong",
+    "title": "Mạnh Tử · Đằng Văn Công Thượng",
+    "sub": "8 tr A5 · Tiềm năng rèn luyện, khác biệt tự nhiên & tâm hiện lên mặt"
+  },
+  {
+    "id": "nhan-tuong-wagner-1901-pd",
+    "tradition": "tay",
+    "title": "Charles Wagner · Giản Dị (1901)",
+    "sub": "8 tr A5 · Bớt rối rắm thừa, chân thành lời nói & vẻ đẹp thật"
   }
 ];
