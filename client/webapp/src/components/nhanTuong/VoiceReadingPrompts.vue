@@ -196,6 +196,22 @@ const PROMPTS = [
     pace: "Hạ nhịp thật chậm · Nghỉ rõ giữa câu · Kết tròn chữ cuối",
     wave: [0.24, 0.52, 0.56, 0.2, 0.54, 0.5, 0.22],
   },
+  {
+    id: "aristotle-rhet",
+    label: "Aristotle sáng rõ",
+    text: "Lời nói đẹp nhất là lời nói sáng rõ, vừa vặn và không khoa trương quá mức.",
+    tip: "Gợi ý theo Aristotle · Tu Từ Học (Buckley dịch, Bohn 1857 — quyển III chương II, tr. 207).",
+    pace: "Âm lượng vừa đủ · Rõ phụ âm đầu · Ngắt nhịp thoải mái",
+    wave: [0.26, 0.58, 0.64, 0.22, 0.6, 0.54, 0.24],
+  },
+  {
+    id: "spinoza",
+    label: "Spinoza an vui",
+    text: "An vui không phải phần thưởng ở xa mà nằm ngay trong cách sống công bằng hôm nay.",
+    tip: "Gợi ý theo Baruch Spinoza · Đạo Đức Học (Elwes dịch, 1901 — phần V định đề XLII).",
+    pace: "Hơi đều thả lỏng · Không vội cuối câu · Giữ sắc ấm tự nhiên",
+    wave: [0.24, 0.54, 0.6, 0.22, 0.58, 0.52, 0.22],
+  },
 ];
 
 const selectedId = ref("intro");

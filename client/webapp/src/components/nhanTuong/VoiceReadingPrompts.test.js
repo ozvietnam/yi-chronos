@@ -5,7 +5,7 @@ import { resolve } from "node:path";
 import VoiceReadingPrompts from "./VoiceReadingPrompts.vue";
 
 describe("VoiceReadingPrompts", () => {
-  it("hiện sẵn 24 gợi ý câu đọc 5 giây kèm sơ đồ nhịp SVG và đổi nội dung khi chọn", async () => {
+  it("hiện sẵn 26 gợi ý câu đọc 5 giây kèm sơ đồ nhịp SVG và đổi nội dung khi chọn", async () => {
     const host = document.createElement("div");
     document.body.appendChild(host);
     const app = createApp(VoiceReadingPrompts);
@@ -13,7 +13,7 @@ describe("VoiceReadingPrompts", () => {
     await nextTick();
 
     const buttons = [...host.querySelectorAll("button.vrp-chip")];
-    expect(buttons).toHaveLength(24);
+    expect(buttons).toHaveLength(26);
     expect(host.querySelectorAll("svg.vrp-svg rect.vrp-bar")).toHaveLength(7);
     expect(buttons[0].getAttribute("aria-pressed")).toBe("true");
     expect(host.querySelector(".vrp-quote")?.textContent).toContain("tâm tôi bình tĩnh");
@@ -155,6 +155,18 @@ describe("VoiceReadingPrompts", () => {
     expect(buttons[23].getAttribute("aria-pressed")).toBe("true");
     expect(host.querySelector(".vrp-quote")?.textContent).toContain("Nước đục để yên");
     expect(host.querySelector(".vrp-tip")?.textContent).toContain("Gracián");
+
+    buttons[24].click();
+    await nextTick();
+    expect(buttons[24].getAttribute("aria-pressed")).toBe("true");
+    expect(host.querySelector(".vrp-quote")?.textContent).toContain("sáng rõ, vừa vặn");
+    expect(host.querySelector(".vrp-tip")?.textContent).toContain("Aristotle");
+
+    buttons[25].click();
+    await nextTick();
+    expect(buttons[25].getAttribute("aria-pressed")).toBe("true");
+    expect(host.querySelector(".vrp-quote")?.textContent).toContain("phần thưởng ở xa");
+    expect(host.querySelector(".vrp-tip")?.textContent).toContain("Spinoza");
 
     app.unmount();
     host.remove();
