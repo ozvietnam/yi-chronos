@@ -6,7 +6,7 @@
  */
 import { ref, onMounted, computed, watch } from "vue";
 import { tuviPersonKey, tuviPersonBirth, tuviPersonGender, tuviPersonName } from "../stores/tuviPersonStore.js";
-import { kemTuHoaPhai, tenPhaiDangChon } from "../composables/useTuHoaPhai.js";
+import { kemTuHoaPhai, phaiTuHoa, tenPhaiDangChon } from "../composables/useTuHoaPhai.js";
 import { kemMui, muiCua } from "../lib/dongHo.js";
 import LuatVan from "./LuatVan.vue"
 
@@ -21,6 +21,7 @@ const luan = ref("");
 const loading = ref(false);
 const luanBusy = ref(false);
 const error = ref("");
+const yearsError = ref("");
 
 const HOA_COLOR = { "Lộc": "loc", "Quyền": "quyen", "Khoa": "khoa", "Kỵ": "ky" };
 const litHoa = computed(() => (block.value?.tu_hoa_van || []).filter((h) => !h.cung.startsWith("(")));
@@ -38,6 +39,11 @@ const MUC_LABEL = {
   tot_co_hoi: { text: "✨ tốt — cơ hội", cls: "co-hoi" },
 };
 
+let phienHoSo = 0;
+let phienBlock = 0;
+let phienDq = 0;
+let phienLuan = 0;
+
 function reqBase() {
   return kemTuHoaPhai(kemMui({ birth_datetime_local: tuviPersonBirth.value, gender: tuviPersonGender.value || "nam" }));
 }
@@ -46,61 +52,109 @@ async function vanHan(payload) {
     method: "POST", headers: { "Content-Type": "application/json" }, credentials: "include",
     body: JSON.stringify({ ...reqBase(), ...payload }),
   });
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
   return r.json();
 }
 
-async function loadDauQuan() {
+async function loadDauQuan(maHoSo = phienHoSo) {
+  const maDq = ++phienDq;
   if (!tuviPersonBirth.value) { dauQuanData.value = null; return; }
   try {
-    const resp = await fetch("/api/tu-vi/dau-quan", {
+    const r = await fetch("/api/tu-vi/dau-quan", {
       method: "POST", headers: { "Content-Type": "application/json" }, credentials: "include",
       body: JSON.stringify({
         ...reqBase(),
         ...(tuviPersonKey.value ? { person_key: tuviPersonKey.value } : {}),
         luu_nguyet_year: activeYear.value,
       }),
-    }).then((r) => r.json());
+    });
+    if (maHoSo !== phienHoSo || maDq !== phienDq) return;
+    if (!r.ok) { dauQuanData.value = null; return; }
+    const resp = await r.json();
+    if (maHoSo !== phienHoSo || maDq !== phienDq) return;
     dauQuanData.value = resp?.status === "ok" ? resp : null;
-  } catch (e) { dauQuanData.value = null; }
+  } catch (e) {
+    if (maHoSo === phienHoSo && maDq === phienDq) dauQuanData.value = null;
+  }
 }
 
-async function loadYears() {
-  if (!tuviPersonBirth.value) { error.value = "Chưa có ngày giờ sinh — chọn người ở tab Hồ sơ."; return; }
-  error.value = "";
-  const d = await vanHan({ tang: "luu_nien_overview", year: startYear, year_end: startYear + 4 });
-  if (d.status === "ok") years.value = d.years || [];
+async function loadYears(maHoSo = phienHoSo) {
+  if (!tuviPersonBirth.value) {
+    years.value = [];
+    yearsError.value = "Chưa có ngày giờ sinh — chọn người ở tab Hồ sơ.";
+    return;
+  }
+  yearsError.value = "";
+  try {
+    const d = await vanHan({ tang: "luu_nien_overview", year: startYear, year_end: startYear + 4 });
+    if (maHoSo !== phienHoSo) return;
+    if (d.status === "ok") years.value = d.years || [];
+    else {
+      years.value = [];
+      yearsError.value = "Không tải được danh sách năm: " + (d.reason || d.status);
+    }
+  } catch (e) {
+    if (maHoSo === phienHoSo) {
+      years.value = [];
+      yearsError.value = "Không tải được danh sách năm: " + (e?.message || e);
+    }
+  }
 }
 
-async function loadBlock() {
-  if (!tuviPersonBirth.value) return;
-  loading.value = true; luan.value = ""; block.value = null;
+async function loadBlock(maHoSo = phienHoSo) {
+  const maBlk = ++phienBlock;
+  phienLuan += 1;
+  luanBusy.value = false;
+  if (!tuviPersonBirth.value) { block.value = null; luan.value = ""; loading.value = false; return; }
+  loading.value = true; luan.value = ""; block.value = null; error.value = "";
   try {
     const payload = viewMode.value === "year"
       ? { tang: "luu_nien", year: activeYear.value, want_llm: false }
       : { tang: "luu_nguyet", year: activeYear.value, month: activeMonth.value, want_llm: false };
     const d = await vanHan(payload);
+    if (maHoSo !== phienHoSo || maBlk !== phienBlock) return;
     if (d.status !== "ok") throw new Error(d.reason || d.status);
     block.value = d.block;
-  } catch (e) { error.value = "Không tải được: " + (e?.message || e); }
-  finally { loading.value = false; }
+  } catch (e) {
+    if (maHoSo === phienHoSo && maBlk === phienBlock) error.value = "Không tải được: " + (e?.message || e);
+  } finally {
+    if (maHoSo === phienHoSo && maBlk === phienBlock) loading.value = false;
+  }
 }
 
 async function genLuan() {
+  const maHoSo = phienHoSo;
+  const maLuan = ++phienLuan;
   luanBusy.value = true; luan.value = "";
   try {
     const payload = viewMode.value === "year"
       ? { tang: "luu_nien", year: activeYear.value, want_llm: true }
       : { tang: "luu_nguyet", year: activeYear.value, month: activeMonth.value, want_llm: true };
     const d = await vanHan(payload);
+    if (maHoSo !== phienHoSo || maLuan !== phienLuan) return;
     luan.value = d.luan || "(kho sách chưa đủ nguồn để luận — không suy đoán)";
-  } catch (e) { luan.value = "Lỗi: " + e.message; }
-  finally { luanBusy.value = false; }
+  } catch (e) {
+    if (maHoSo === phienHoSo && maLuan === phienLuan) luan.value = "Lỗi: " + (e?.message || e);
+  } finally {
+    if (maHoSo === phienHoSo && maLuan === phienLuan) luanBusy.value = false;
+  }
 }
 
-async function init() { await Promise.all([loadYears(), loadDauQuan()]); await loadBlock(); }
-watch([tuviPersonBirth, () => muiCua(tuviPersonBirth.value)], init);
-watch([viewMode, activeYear, activeMonth], loadBlock);
-watch(activeYear, loadDauQuan);
+async function init() {
+  const maHoSo = ++phienHoSo;
+  phienBlock += 1;
+  phienDq += 1;
+  phienLuan += 1;
+  years.value = []; dauQuanData.value = null; block.value = null; luan.value = "";
+  luanBusy.value = false; error.value = ""; yearsError.value = "";
+  loading.value = Boolean(tuviPersonBirth.value);
+  await Promise.all([loadYears(maHoSo), loadDauQuan(maHoSo)]);
+  if (maHoSo !== phienHoSo) return;
+  await loadBlock(maHoSo);
+}
+watch([tuviPersonBirth, tuviPersonGender, () => muiCua(tuviPersonBirth.value), phaiTuHoa], init);
+watch([viewMode, activeYear, activeMonth], () => loadBlock(phienHoSo));
+watch(activeYear, () => loadDauQuan(phienHoSo));
 onMounted(init);
 </script>
 
@@ -114,7 +168,7 @@ onMounted(init);
       <button class="ln-refresh" @click="init" :disabled="loading">{{ loading ? "⏳" : "🔄" }}</button>
     </header>
 
-    <p v-if="error" class="ln-error" role="alert">{{ error }}</p>
+    <p v-if="error || yearsError" class="ln-error" role="alert">{{ error || yearsError }}</p>
     <p v-if="tenPhaiDangChon">Tứ Hóa theo bảng: <b>{{ tenPhaiDangChon }}</b></p>
 
     <!-- Đẩu Quân banner (tất định) -->
