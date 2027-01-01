@@ -178,6 +178,18 @@ describe("Đợt 312 — Chặn non-JSON / mảng JSON & race ở NguHanhDoHinh,
       host.querySelector(".gd2-run").click();
       await flush();
       expect(host.querySelectorAll('[data-test="gia-dao-con-dual-imagery"] .gd2-dual-card').length).toBe(1);
+      expect(host.textContent).not.toContain("hành con cần:");
+
+      vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({
+        bat_tu: { nhat_chu: "Canh", nhat_chu_hanh: "Kim", than: "nhược", hanh_con_can: ["Kim"], huong_nuoi: "Gọn gàng." },
+        cung: [],
+        paradigm: "Tham khảo.",
+      }), { status: 200 })));
+      host.querySelector(".gd2-run").click();
+      await flush();
+      const kimCard = host.querySelector('[data-test="gia-dao-con-dual-imagery"] .gd2-dual-card');
+      expect(kimCard?.textContent).toContain("giữ góc đồ");
+      expect(kimCard?.textContent).not.toMatch(/khung họp|sau giờ làm/i);
     } finally {
       persons.value = prevPersons;
       activePersonId.value = prevActive;

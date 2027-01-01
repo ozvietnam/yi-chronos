@@ -89,8 +89,8 @@ def interpret_personal_chart(
             "dam_lien_quote": "Hình Cách: Thiên Bàn Lục Canh, Địa Bàn Lục Kỷ. Khởi binh cực hung, xuất hành gặp nhiều khó khăn cản trở, muôn việc đều không tốt. (Đàm Liên tr. 50)",
             "elements": [
                 ("Cung phát hiện", cung_hc),
-                ("Thiên Bàn", "Canh 庚"),
-                ("Địa Bàn", "Kỷ 己"),
+                ("Thiên Bàn", "Canh"),
+                ("Địa Bàn", "Kỷ"),
             ],
             "paradigm": (
                 "Bạn sinh ra trong khoảnh khắc cung "
@@ -206,7 +206,7 @@ def interpret_personal_chart(
                     ),
                     "elements": [
                         ("Cung", cung_vn),
-                        ("Thiên Bàn", "Ất 乙 (Nhật Kỳ — mặt trời)"),
+                        ("Thiên Bàn", "Ất (Nhật Kỳ — mặt trời)"),
                         ("Môn", f"{m_cell.get('mon_vn', '-')} ({m_cell.get('cat_hung', '-')})"),
                         ("Tinh", f"{ti_cell.get('tinh_vn', '-')} ({ti_cell.get('cat_hung', '-')})"),
                         ("Thần", f"{th_cell.get('than_vn', '-')} ({th_cell.get('cat_hung', '-')})"),
@@ -250,8 +250,8 @@ def interpret_personal_chart(
                     ),
                     "elements": [
                         ("Cung", f"{cung_vn} ({'Tây Bắc - Càn' if cung_vn=='Càn' else t_cell.get('direction', '')})"),
-                        ("Môn", "Tử 死 (đại hung)"),
-                        ("Tinh", "Thiên Anh 英 (hung — sao xấu)"),
+                        ("Môn", "Tử (cửa tĩnh / cần thận trọng)"),
+                        ("Tinh", "Thiên Anh (sao cần giữ bình tĩnh)"),
                         ("Cứu chuộc", f"Thần {th_cell.get('than_vn', '?')} + Địa Bàn {d_cell.get('can_vn', '?')}"),
                     ],
                     "paradigm": (
@@ -296,8 +296,8 @@ def interpret_personal_chart(
                     ),
                     "elements": [
                         ("Cung", cung_vn),
-                        ("Môn", "Sinh 生 (đại cát)"),
-                        ("Tinh", "Thiên Bồng 蓬 (đại hung — thủy tặc)"),
+                        ("Môn", "Sinh (cửa mở / thuận)"),
+                        ("Tinh", "Thiên Bồng (sao dễ biến động)"),
                         ("Bính/Đinh đồng cung", "Có" if has_bp_same_cung else "Không"),
                         ("Mùa tiết khí", "Xuân/Hạ (có thể xét ngoại lệ)" if is_spring_summer else "Thu/Đông (không áp ngoại lệ)"),
                     ],
@@ -381,9 +381,9 @@ def interpret_personal_chart(
                     ),
                     "elements": [
                         ("Cung", cung_vn),
-                        ("Thiên Bàn", "Đinh 丁 (Tinh kỳ)"),
-                        ("Môn", "Hưu 休"),
-                        ("Tinh", "Thiên Tâm 心 (đại cát — y dược)"),
+                        ("Thiên Bàn", "Đinh (Tinh kỳ)"),
+                        ("Môn", "Hưu"),
+                        ("Tinh", "Thiên Tâm (sao y dược & gỡ rối)"),
                         ("Trạng thái", nhan_don_state),
                     ],
                     "paradigm": (
@@ -521,12 +521,12 @@ def interpret_personal_chart(
                 "Bàn → cấu trúc nội tâm sâu theo tượng Thủy âm."
             ),
             "elements": [
-                ("Trung cung Thiên Bàn", "Quý 癸 (Thủy âm)"),
-                ("Trung cung Địa Bàn", "Quý 癸 (Thủy âm)"),
+                ("Trung cung Thiên Bàn", "Quý (Thủy âm)"),
+                ("Trung cung Địa Bàn", "Quý (Thủy âm)"),
                 ("Ngũ hành", "Thủy âm đôi tại Trung cung"),
             ],
             "paradigm": (
-                "Quý 癸 Thiên + Quý 癸 Địa cùng Trung cung là hình tượng Thủy âm đôi "
+                "Quý Thiên + Quý Địa cùng Trung cung là hình tượng Thủy âm đôi "
                 "ở tâm bàn — đọc đồng dạng là chiều sâu nội tâm, lắng và quan sát kỹ."
             ),
             "life_application": (

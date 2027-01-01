@@ -424,7 +424,7 @@ WIKI = {
             "1 - Nhất bạch (trắng)": "Thiên Bồng — Thủy, sao dễ gây biến động",
             "2 - Nhị hắc (đen)": "Thiên Nhuế — Thổ, sao nhắc chăm giữ sức",
             "3 - Tam bích (lục)": "Thiên Xung — Mộc, sao bứt phá nhanh",
-            "4 - Tứ lục (xanh)": "Thiên Phụ — Mộc, sao hỗ trợ học hỏi",
+            "4 - Tứ lục (xanh lá)": "Thiên Phụ — Mộc, sao hỗ trợ học hỏi",
             "5 - Ngũ hoàng (vàng)": "Thiên Cầm — Thổ, trung cung",
             "6 - Lục bạch (trắng)": "Thiên Tâm — Kim, sao y dược & gỡ rối",
             "7 - Thất xích (đỏ)": "Thiên Trụ — Kim, sao phòng thủ & giữ ranh giới",
