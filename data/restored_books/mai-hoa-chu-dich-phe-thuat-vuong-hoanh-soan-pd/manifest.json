@@ -1,0 +1,26 @@
+{
+  "book_id": "mai-hoa-chu-dich-phe-thuat-vuong-hoanh-soan-pd",
+  "title_vi": "Chu Dịch Phệ Thuật (Vương Hoành Soạn — 8 Quyển Tứ Khố Toàn Thư)",
+  "title_orig": "Chu Dich Phe Thuat (Vuong Hoanh Soan — Kham Dinh Tu Kho Toan Thu)",
+  "author": "Vương Hoành Soạn (Đời Thanh)",
+  "author_vi": "Vương Hoành Soạn (Vô Dị · Sơn Sử · Hoa Âm · Đời Thanh Khang Hy)",
+  "era_vi": "Thanh Khang Hy Quý Dậu (1693) – Càn Long 46 Tân Sửu (1781 · Khâm Định Tứ Khố Toàn Thư)",
+  "school": "mai_hoa",
+  "subject_id": "mai_hoa_luc_hao",
+  "source_edition": "Chu Dịch Phệ Thuật 8 Quyển 15 Thiên (Khâm Định Tứ Khố Toàn Thư · Kinh Bộ Dịch Loại · Tập 041 · 10 Tệp Gồm Đề Yếu & Nguyên Tự)",
+  "source_url": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%E7%AD%AE%E8%BF%B0_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Chu Dịch Phệ Thuật 8 quyển 15 thiên trên Khâm Định Tứ Khố Toàn Thư (10 tệp gồm Đề Yếu, Nguyên Tự và Quyển 1–8): 5.556 dòng sạch, 107.711 ký tự thô / 107.107 bỏ thẻ / 100.566 không trắng, 97.374 chữ Hán (96.932 thông dụng, 239 Mở rộng A, 135 Mở rộng B, 68 Mở rộng C–F), 50 lượt 11 ký hiệu khắc, 69 ô vuông quy chuẩn, 710 ký hiệu quẻ và 0 ký tự vùng dùng riêng. Tủ sách Mai Hoa & Lục Hào.",
+  "bytes_utf8": 19627
+}

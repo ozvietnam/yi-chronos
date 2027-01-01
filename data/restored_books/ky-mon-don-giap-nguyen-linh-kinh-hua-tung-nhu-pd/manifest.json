@@ -1,0 +1,26 @@
+{
+  "book_id": "ky-mon-don-giap-nguyen-linh-kinh-hua-tung-nhu-pd",
+  "title_vi": "Kỳ Môn Độn Giáp Nguyên Linh Kinh (Hứa Tùng Như — 24 Quyển Quang Tự 9)",
+  "title_orig": "Ky Mon Don Giap Nguyen Linh Kinh (Hua Tung Nhu — 24 Quyen Quang Tu 9)",
+  "author": "Hứa Tùng Như (Hải Xương · Đời Thanh 1883)",
+  "author_vi": "Hứa Tùng Như (Hải Xương) · Ẩn Khê Cư Sĩ đề tự năm Quang Tự 9 Quý Mùi (1883)",
+  "era_vi": "Thanh Quang Tự thứ 9 Quý Mùi (1883)",
+  "school": "ky_mon",
+  "subject_id": "ky_mon_thai_at",
+  "source_edition": "Kỳ Môn Độn Giáp Nguyên Linh Kinh 24 Quyển Toàn Bản (Bản khắc Quang Tự 9 Quý Mùi 1883 · Bài Tự Ẩn Khê Cư Sĩ)",
+  "source_url": "https://zh.wikisource.org/wiki/%E5%A5%87%E9%96%80%E9%81%81%E7%94%B2%E5%85%83%E9%9D%88%E7%B6%93",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Kỳ Môn Độn Giáp Nguyên Linh Kinh 24 quyển (Hứa Tùng Như, 1883): 1.185 dòng sạch, 37.669 ký tự thô / 36.404 không trắng, 31.064 chữ Hán thông dụng hoàn toàn, 16 dấu ẩn tự bản in trên 14 dòng, và 0 ký tự vùng dùng riêng. Tủ sách Kỳ Môn & Độn Toán.",
+  "bytes_utf8": 17166
+}

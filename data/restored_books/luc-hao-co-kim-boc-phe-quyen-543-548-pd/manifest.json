@@ -1,0 +1,26 @@
+{
+  "book_id": "luc-hao-co-kim-boc-phe-quyen-543-548-pd",
+  "title_vi": "Bốc Phệ Cổ Kinh Tập Thành (Quy Kinh · Dịch Số Nhất Toát Kim · Bốc Phệ Toàn Thư Q.543–548)",
+  "title_orig": "Boc Phe Co Kinh Tap Thanh (Co Kim Do Thu Tap Thanh · Boc Phe Bo Quyen 543–548)",
+  "author": "Kinh sư tiền triều · Khâm Định Cổ Kim Đồ Thư Tập Thành (Thanh)",
+  "author_vi": "Tổng toản Khâm Định Cổ Kim Đồ Thư Tập Thành (Đời Thanh)",
+  "era_vi": "Tiên Tần – Minh – Thanh (Khâm Định Cổ Kim Đồ Thư Tập Thành · Nghệ Thuật Điển)",
+  "school": "luc_hao",
+  "subject_id": "mai_hoa_luc_hao",
+  "source_edition": "Khâm Định Cổ Kim Đồ Thư Tập Thành · Bác Vật Hối Biên · Nghệ Thuật Điển · Bốc Phệ Bộ · Quyển 543–548 (Hối Khảo Tam đến Bát)",
+  "source_url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8F%A4%E4%BB%8A%E5%9C%96%E6%9B%B8%E9%9B%86%E6%88%90/%E5%8D%9A%E7%89%A9%E5%BD%99%E7%B7%A8/%E8%97%9D%E8%A1%93%E5%85%B8/%E5%8D%9C%E7%AD%AE%E9%83%A8",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn 10 trang chuẩn Việt hóa có kiểm toán từ Quyển 543–548 Bốc Phệ Bộ (Cổ Kim Đồ Thư Tập Thành, phần trước Hoàng Kim Sách): 3.341 dòng sạch, 85.804 ký tự thô / 85.730 bỏ thẻ / 81.536 không trắng, 64.888 chữ Hán (64.880 thông dụng, 4 Mở rộng A, 4 Mở rộng B), 6 chữ khắc cổ, 4 mục khảo chứng, 12 ký hiệu quẻ và 0 ký tự vùng dùng riêng. Tủ sách Mai Hoa & Lục Hào.",
+  "bytes_utf8": 15797
+}

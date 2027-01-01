@@ -1,0 +1,26 @@
+{
+  "book_id": "tu-vi-co-kim-cam-duong-bich-ao-vong-dau-pd",
+  "title_vi": "Ngũ Tinh Bích Áo · Vọng Đẩu & Cầm Đường Tinh Học (Cổ Kim Đồ Thư Quyển 586–590)",
+  "title_orig": "Ngu Tinh Bich Ao · Vong Dau & Cam Duong Tinh Hoc (Co Kim Do Thu Quyen 586–590)",
+  "author": "Gia Luật thị · Cổ tinh gia Đường–Tống · Khâm Định Cổ Kim Đồ Thư Tập Thành (Thanh)",
+  "author_vi": "Gia Luật thị · Cổ tinh gia Đường–Tống · Tổng toản Khâm Định Cổ Kim Đồ Thư Tập Thành (Thanh)",
+  "era_vi": "Đường – Tống – Thanh (Khâm Định Cổ Kim Đồ Thư Tập Thành · Tinh Mệnh Bộ · Quyển 586–590)",
+  "school": "tu_vi",
+  "subject_id": "tu_vi",
+  "source_edition": "Khâm Định Cổ Kim Đồ Thư Tập Thành · Bác Vật Hối Biên · Nghệ Thuật Điển · Tinh Mệnh Bộ Hối Khảo 22–26 · Quyển 586–590",
+  "source_url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8F%A4%E4%BB%8A%E5%9C%96%E6%9B%B8%E9%9B%86%E6%88%90/%E5%8D%9A%E7%89%A9%E5%BD%99%E7%B7%A8/%E8%97%9D%E8%A1%93%E5%85%B8/%E7%AC%AC586%E5%8D%B7",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Quyển 586–590 Tinh Mệnh Bộ (Gia Luật Chân Kinh, Ngũ Tinh Bích Áo 40+120 cách, Vọng Đẩu Kinh 3 thiên, Cầm Đường Bộ Thiên Cảnh Cú, Cầm Đường Ngũ Tinh 69 cách, Cầm Đường Chỉ Kim Ca): 1.533 dòng sạch, 65.523 ký tự thô / 65.496 bỏ thẻ / 63.686 không trắng, 52.235 chữ Hán (52.223 thông dụng, 12 Mở rộng A), 2 chữ khắc, 2 khảo chứng và 0 ký tự vùng dùng riêng. Tủ sách Tử Vi Đẩu Số.",
+  "bytes_utf8": 16748
+}

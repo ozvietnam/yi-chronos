@@ -1,0 +1,26 @@
+{
+  "book_id": "bat-tu-thien-nguyen-tu-khi-vu-ham-kinh-q566-pd",
+  "title_vi": "Thiên Nguyên Tú Khí Vu Hàm Kinh (Cổ Kim Đồ Thư Tập Thành · Quyển 566)",
+  "title_orig": "Thien Nguyen Tu Khi Vu Ham Kinh (Co Kim Do Thu Tap Thanh · Quyen 566)",
+  "author": "Cựu đề Lạc Lục Tử · Khâm Định Cổ Kim Đồ Thư Tập Thành (Thanh)",
+  "author_vi": "Cựu đề Lạc Lục Tử · Tổng toản Khâm Định Cổ Kim Đồ Thư Tập Thành (Thanh)",
+  "era_vi": "Tống – Minh – Thanh (Khâm Định Cổ Kim Đồ Thư Tập Thành · Nghệ Thuật Điển · Quyển 566)",
+  "school": "bat_tu",
+  "subject_id": "bat_tu",
+  "source_edition": "Khâm Định Cổ Kim Đồ Thư Tập Thành · Bác Vật Hối Biên · Nghệ Thuật Điển · Tinh Mệnh Bộ Hối Khảo Nhị · Quyển 566 (40 Thiên)",
+  "source_url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8F%A4%E4%BB%8A%E5%9C%96%E6%9B%B8%E9%9B%86%E6%88%90/%E5%8D%9A%E7%89%A9%E5%BD%99%E7%B7%A8/%E8%97%9D%E8%A1%93%E5%85%B8/%E7%AC%AC566%E5%8D%B7",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Thiên Nguyên Tú Khí Vu Hàm Kinh Quyển 566 (40 thiên Thập Can Giáp–Quý × Luận/Thời Dẫn/Tạp Đoán/Thơ): 813 dòng sạch, 11.467 ký tự thô / 10.515 không trắng, 8.300 chữ Hán (8.298 thông dụng, 2 Mở rộng B) và 0 ký tự vùng dùng riêng. Tủ sách Tứ Trụ — Bát Tự.",
+  "bytes_utf8": 16768
+}
