@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-clifford-1901-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ William Kingdon Clifford · Lectures and Essays, Vol. I (London: Macmillan, 1901; bản đầu 1879) về tính cách trưởng thành theo hoàn cảnh, giới hạn khoảnh khắc hai giây, thực hành chủ động và kiểm chứng khoa học.",
+  "monographs": [
+    {
+      "slug": "cl-01-ve-nhan-cach-dang-lon",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Nhìn nhân cách đang lớn lên theo hoàn cảnh sâu hơn chụp một thời điểm",
+      "title_zh": "Lectures and Essays · Conditions of Mental Development",
+      "primary_source_url": "https://archive.org/details/lecturesessays01clifiala",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Is it not regarded as the greatest stroke of art in a novelist that he should be able not merely to draw a character at any given time, but also to sketch the growth of it through the changing circumstances of life ?",
+      "summary_vi": "Tương ứng trực tiếp với câu chuyện sáu mươi lần đổi mới trong Ngụ Ngôn: hiểu một con người phải thấy hành trình biến đổi qua môi trường sống chứ không thể chỉ nhìn một tấm chân dung đứng yên.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu khoa học nhận thức phạm vi công cộng (W. K. Clifford, Macmillan, ấn bản 1901, gốc 1879, Internet Archive). Chỉ dùng để nhìn nhân cách như quá trình trưởng thành theo hoàn cảnh, tránh đóng băng con người trong một khoảnh khắc ngắn, chuyển tri thức thành hành động thực tế và kiểm chứng quy luật bằng quan sát lặp lại — không thay thế chẩn đoán y khoa hay đoán mệnh. Không dùng ảnh chụp hay nhận xét cũ để khóa cứng hình ảnh hiện tại của ai.",
+      "author_context": {
+        "era_vi": "Ấn bản London: Macmillan, 1901 (bản đầu 1879 · Leslie Stephen & Frederick Pollock biên tập; Internet Archive)",
+        "authors_vi": "W. K. Clifford (1901 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Vẽ được nhân cách đang lớn dần theo hoàn cảnh sâu sắc hơn chụp một thời điểm; tính cách đại diện cho xu hướng dài hạn chứ không khớp chặt từng hai giây ngắn ngủi; muốn đổi tâm thế cần để ý cả môi trường xung quanh; học hỏi phải biến thành sức rèn chứ không chỉ tích chữ; ý tưởng chỉ đáng giữ lâu dài khi dẫn tới hành động; suy luận từ quá khứ sang tình huống mới cần dựa trên tính đều đặn quan sát được.",
+        "polemical_target_vi": "Đóng khung con người qua một khoảnh khắc ngắn ngủi, coi hoàn cảnh không ảnh hưởng tới tâm thế, tích trữ lý thuyết suông không thực hành và suy diễn cảm tính không có quy luật lặp lại."
+      }
+    },
+    {
+      "slug": "cl-02-khong-chup-trong-hai-giay",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Tính cách dài hạn không bao giờ lộ chính xác trong hai giây ngắn ngủi",
+      "title_zh": "Lectures and Essays · Time & Action",
+      "primary_source_url": "https://archive.org/details/lecturesessays01clifiala",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "In like manner it is true that the character which will roughly represent the law of a man's actions for some considerable time, will not accurately represent that law for two seconds together.",
+      "summary_vi": "Lời phản biện toán học cực kỳ súc tích cho thời đại chụp ảnh nhanh: xu hướng dài hạn luôn khác xa khoảnh khắc hai giây bất chợt (mệt, chói nắng, vội vàng). Càng đánh giá vội, sai số càng lớn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu khoa học nhận thức phạm vi công cộng (W. K. Clifford, Macmillan, ấn bản 1901, gốc 1879, Internet Archive). Chỉ dùng để nhìn nhân cách như quá trình trưởng thành theo hoàn cảnh, tránh đóng băng con người trong một khoảnh khắc ngắn, chuyển tri thức thành hành động thực tế và kiểm chứng quy luật bằng quan sát lặp lại — không thay thế chẩn đoán y khoa hay đoán mệnh. Tuyệt đối tránh kết luận vội qua một ánh mắt hay một tấm ảnh chớp nhoáng.",
+      "author_context": {
+        "era_vi": "Ấn bản London: Macmillan, 1901 (bản đầu 1879 · Leslie Stephen & Frederick Pollock biên tập; Internet Archive)",
+        "authors_vi": "W. K. Clifford (1901 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Vẽ được nhân cách đang lớn dần theo hoàn cảnh sâu sắc hơn chụp một thời điểm; tính cách đại diện cho xu hướng dài hạn chứ không khớp chặt từng hai giây ngắn ngủi; muốn đổi tâm thế cần để ý cả môi trường xung quanh; học hỏi phải biến thành sức rèn chứ không chỉ tích chữ; ý tưởng chỉ đáng giữ lâu dài khi dẫn tới hành động; suy luận từ quá khứ sang tình huống mới cần dựa trên tính đều đặn quan sát được.",
+        "polemical_target_vi": "Đóng khung con người qua một khoảnh khắc ngắn ngủi, coi hoàn cảnh không ảnh hưởng tới tâm thế, tích trữ lý thuyết suông không thực hành và suy diễn cảm tính không có quy luật lặp lại."
+      }
+    },
+    {
+      "slug": "cl-03-tu-doi-tam-the-nho-moi-truong",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Muốn thay đổi tâm thế bản thân cũng phải chú ý tới môi trường quanh mình",
+      "title_zh": "Lectures and Essays · Circumstances",
+      "primary_source_url": "https://archive.org/details/lecturesessays01clifiala",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "And even if I want to produce a certain change of mind in myself, I proceed upon the same assumption that in some way or other, and to a certain extent, I am dependent on the surrounding circumstances.",
+      "summary_vi": "Clifford đưa một mẹo tự rèn rất thực tế: thay vì chỉ ép mình bằng ý chí suông, hãy sắp lại không gian nghỉ ngơi, nhịp làm việc và nhóm bạn giao tiếp để tâm thế và khí sắc dễ đổi sang hướng tích cực hơn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu khoa học nhận thức phạm vi công cộng (W. K. Clifford, Macmillan, ấn bản 1901, gốc 1879, Internet Archive). Chỉ dùng để nhìn nhân cách như quá trình trưởng thành theo hoàn cảnh, tránh đóng băng con người trong một khoảnh khắc ngắn, chuyển tri thức thành hành động thực tế và kiểm chứng quy luật bằng quan sát lặp lại — không thay thế chẩn đoán y khoa hay đoán mệnh. Tôn trọng hoàn cảnh sống khi đọc tâm trạng và hành vi của mình hay người khác.",
+      "author_context": {
+        "era_vi": "Ấn bản London: Macmillan, 1901 (bản đầu 1879 · Leslie Stephen & Frederick Pollock biên tập; Internet Archive)",
+        "authors_vi": "W. K. Clifford (1901 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Vẽ được nhân cách đang lớn dần theo hoàn cảnh sâu sắc hơn chụp một thời điểm; tính cách đại diện cho xu hướng dài hạn chứ không khớp chặt từng hai giây ngắn ngủi; muốn đổi tâm thế cần để ý cả môi trường xung quanh; học hỏi phải biến thành sức rèn chứ không chỉ tích chữ; ý tưởng chỉ đáng giữ lâu dài khi dẫn tới hành động; suy luận từ quá khứ sang tình huống mới cần dựa trên tính đều đặn quan sát được.",
+        "polemical_target_vi": "Đóng khung con người qua một khoảnh khắc ngắn ngủi, coi hoàn cảnh không ảnh hưởng tới tâm thế, tích trữ lý thuyết suông không thực hành và suy diễn cảm tính không có quy luật lặp lại."
+      }
+    },
+    {
+      "slug": "cl-04-tri-thuc-thanh-co-bap",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Tri thức phải nuôi sức rèn tinh thần chứ không chỉ tích trữ lý thuyết",
+      "title_zh": "Lectures and Essays · Creative Attitude",
+      "primary_source_url": "https://archive.org/details/lecturesessays01clifiala",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "The first condition then of mental development is that the attitude of the mind should be creative rather than acquisitive: or, as it has been well said, that intellectual food should go to form mental muscle and not mental fat.",
+      "summary_vi": "Hình ảnh cơ bắp tinh thần đối lập mỡ thừa trí thức rất gần với thực hành hằng ngày: đọc nhiều sách nhân tướng hay tâm lý nhưng không thực hành lắng nghe và giữ nhịp sống đều thì vẫn không cải thiện được thần thái.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu khoa học nhận thức phạm vi công cộng (W. K. Clifford, Macmillan, ấn bản 1901, gốc 1879, Internet Archive). Chỉ dùng để nhìn nhân cách như quá trình trưởng thành theo hoàn cảnh, tránh đóng băng con người trong một khoảnh khắc ngắn, chuyển tri thức thành hành động thực tế và kiểm chứng quy luật bằng quan sát lặp lại — không thay thế chẩn đoán y khoa hay đoán mệnh. Đo giá trị việc học qua thói quen tốt duy trì được mỗi tuần.",
+      "author_context": {
+        "era_vi": "Ấn bản London: Macmillan, 1901 (bản đầu 1879 · Leslie Stephen & Frederick Pollock biên tập; Internet Archive)",
+        "authors_vi": "W. K. Clifford (1901 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Vẽ được nhân cách đang lớn dần theo hoàn cảnh sâu sắc hơn chụp một thời điểm; tính cách đại diện cho xu hướng dài hạn chứ không khớp chặt từng hai giây ngắn ngủi; muốn đổi tâm thế cần để ý cả môi trường xung quanh; học hỏi phải biến thành sức rèn chứ không chỉ tích chữ; ý tưởng chỉ đáng giữ lâu dài khi dẫn tới hành động; suy luận từ quá khứ sang tình huống mới cần dựa trên tính đều đặn quan sát được.",
+        "polemical_target_vi": "Đóng khung con người qua một khoảnh khắc ngắn ngủi, coi hoàn cảnh không ảnh hưởng tới tâm thế, tích trữ lý thuyết suông không thực hành và suy diễn cảm tính không có quy luật lặp lại."
+      }
+    },
+    {
+      "slug": "cl-05-y-tuong-phai-dan-toi-hanh-dong",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Tâm trí muốn lớn đừng giữ lâu những ý nghĩ không dẫn tới hành động",
+      "title_zh": "Lectures and Essays · Ideas & Action",
+      "primary_source_url": "https://archive.org/details/lecturesessays01clifiala",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "A mind that would grow must let no ideas become permanent except such as lead to action.",
+      "summary_vi": "Một câu ngắn nhưng sắc: đừng ôm mãi nhãn dán hay lời đoán mò chẳng giúp ích cho hành động thực tế. Mọi quan sát về bản thân chỉ có ích khi chuyển thành một việc cụ thể làm tốt hơn ngay hôm nay.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu khoa học nhận thức phạm vi công cộng (W. K. Clifford, Macmillan, ấn bản 1901, gốc 1879, Internet Archive). Chỉ dùng để nhìn nhân cách như quá trình trưởng thành theo hoàn cảnh, tránh đóng băng con người trong một khoảnh khắc ngắn, chuyển tri thức thành hành động thực tế và kiểm chứng quy luật bằng quan sát lặp lại — không thay thế chẩn đoán y khoa hay đoán mệnh. Loại bỏ mọi nhãn dán vô ích không mở ra hướng rèn luyện thiết thực.",
+      "author_context": {
+        "era_vi": "Ấn bản London: Macmillan, 1901 (bản đầu 1879 · Leslie Stephen & Frederick Pollock biên tập; Internet Archive)",
+        "authors_vi": "W. K. Clifford (1901 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Vẽ được nhân cách đang lớn dần theo hoàn cảnh sâu sắc hơn chụp một thời điểm; tính cách đại diện cho xu hướng dài hạn chứ không khớp chặt từng hai giây ngắn ngủi; muốn đổi tâm thế cần để ý cả môi trường xung quanh; học hỏi phải biến thành sức rèn chứ không chỉ tích chữ; ý tưởng chỉ đáng giữ lâu dài khi dẫn tới hành động; suy luận từ quá khứ sang tình huống mới cần dựa trên tính đều đặn quan sát được.",
+        "polemical_target_vi": "Đóng khung con người qua một khoảnh khắc ngắn ngủi, coi hoàn cảnh không ảnh hưởng tới tâm thế, tích trữ lý thuyết suông không thực hành và suy diễn cảm tính không có quy luật lặp lại."
+      }
+    },
+    {
+      "slug": "cl-06-kiem-chung-bang-su-deu-dan",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Suy luận sang tình huống mới phải dựa trên quy luật đều đặn quan sát được",
+      "title_zh": "Lectures and Essays · Scientific Method",
+      "primary_source_url": "https://archive.org/details/lecturesessays01clifiala",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "The step, then, from past experience to new circumstances must be made in accordance with an observed uniformity in the order of events.",
+      "summary_vi": "Chốt lại tiêu chuẩn khoa học rõ ràng: kinh nghiệm quá khứ chỉ đáng áp dụng khi đã kiểm chứng lặp đi lặp lại trong thực tế. Đây là ranh giới phân biệt khoa học quan sát cẩn trọng với lời đồn hay suy đoán tùy tiện.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu khoa học nhận thức phạm vi công cộng (W. K. Clifford, Macmillan, ấn bản 1901, gốc 1879, Internet Archive). Chỉ dùng để nhìn nhân cách như quá trình trưởng thành theo hoàn cảnh, tránh đóng băng con người trong một khoảnh khắc ngắn, chuyển tri thức thành hành động thực tế và kiểm chứng quy luật bằng quan sát lặp lại — không thay thế chẩn đoán y khoa hay đoán mệnh. Mọi nhận định không có bằng chứng lặp lại chỉ là giả thuyết tham khảo.",
+      "author_context": {
+        "era_vi": "Ấn bản London: Macmillan, 1901 (bản đầu 1879 · Leslie Stephen & Frederick Pollock biên tập; Internet Archive)",
+        "authors_vi": "W. K. Clifford (1901 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Vẽ được nhân cách đang lớn dần theo hoàn cảnh sâu sắc hơn chụp một thời điểm; tính cách đại diện cho xu hướng dài hạn chứ không khớp chặt từng hai giây ngắn ngủi; muốn đổi tâm thế cần để ý cả môi trường xung quanh; học hỏi phải biến thành sức rèn chứ không chỉ tích chữ; ý tưởng chỉ đáng giữ lâu dài khi dẫn tới hành động; suy luận từ quá khứ sang tình huống mới cần dựa trên tính đều đặn quan sát được.",
+        "polemical_target_vi": "Đóng khung con người qua một khoảnh khắc ngắn ngủi, coi hoàn cảnh không ảnh hưởng tới tâm thế, tích trữ lý thuyết suông không thực hành và suy diễn cảm tính không có quy luật lặp lại."
+      }
+    }
+  ]
+}

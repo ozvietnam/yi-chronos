@@ -1,0 +1,21 @@
+{
+  "book_id": "nhan-tuong-trang-tu-ngu-ngon-pd",
+  "title_vi": "Trang Tử · Ngụ Ngôn",
+  "title_orig": "莊子 · 寓言",
+  "author": "Trang Tử · Tạp Thiên (Song ngữ Hán–Việt)",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "zh",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-trang-tu-ngu-ngon-v1.0.pdf",
+  "sources_http_200": [
+    "https://zh.wikisource.org/w/index.php?title=莊子/寓言&oldid=11117715"
+  ],
+  "monograph_count": 6,
+  "total_pages": 8,
+  "pdf_pages": 8,
+  "pdf_bytes": 337458,
+  "chars": 5075
+}

@@ -1,4 +1,4 @@
-// Danh mục tường minh 186 ấn phẩm PDF cổ điển công cộng (93 Á Đông · 93 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
+// Danh mục tường minh 188 ấn phẩm PDF cổ điển công cộng (94 Á Đông · 94 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
 export const PDF_CATALOG = [
   {
     "id": "nhan-tuong-linh-khu-ngu-sac-pd",
@@ -1115,5 +1115,17 @@ export const PDF_CATALOG = [
     "tradition": "tay",
     "title": "Bosanquet · Tự Thân (1897)",
     "sub": "8 tr A5 · Nền thói quen, môi trường & giới hạn bề mặt"
+  },
+  {
+    "id": "nhan-tuong-trang-tu-ngu-ngon-pd",
+    "tradition": "dong",
+    "title": "Trang Tử · Ngụ Ngôn",
+    "sub": "8 tr A5 · Bớt thiên kiến, đổi mới từng năm & khiêm nhường"
+  },
+  {
+    "id": "nhan-tuong-clifford-1901-pd",
+    "tradition": "tay",
+    "title": "Clifford · Nhận Thức (1901)",
+    "sub": "8 tr A5 · Tăng trưởng tính cách, sai số 2 giây & kiểm chứng"
   }
 ];
