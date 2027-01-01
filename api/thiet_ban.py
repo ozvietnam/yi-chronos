@@ -6,11 +6,13 @@ Design: docs/design/engine-hoang-cuc-thiet-ban-2026-06-10.md
 from __future__ import annotations
 
 import logging
-from typing import Callable, TypeVar
+from typing import Callable, Literal, TypeVar
 from zoneinfo import ZoneInfoNotFoundError
 
 from fastapi import APIRouter, HTTPException, Query, Request
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
+
+from api.schemas import normalize_gender_nfc
 
 from engine.thiet_ban import METHOD_ID, SOURCE_REF
 from engine.thiet_ban import verses as V
@@ -22,12 +24,16 @@ _T = TypeVar("_T")
 
 def _strip_internal_thiet_ban_keys(obj):
     if isinstance(obj, dict):
-        return {
-            ("phap" if k == "_phap" else k): _strip_internal_thiet_ban_keys(v)
-            for k, v in obj.items()
-        }
+        has_phap = "phap" in obj
+        out = {}
+        for k, v in obj.items():
+            target_k = "phap" if k == "_phap" and not has_phap else k
+            out[target_k] = _strip_internal_thiet_ban_keys(v)
+        return out
     if isinstance(obj, list):
         return [_strip_internal_thiet_ban_keys(v) for v in obj]
+    if isinstance(obj, tuple):
+        return tuple(_strip_internal_thiet_ban_keys(v) for v in obj)
     return obj
 
 
@@ -43,9 +49,11 @@ def _run_thiet_ban(label: str, fn: Callable[[], _T]) -> _T:
 
 class LapSoRequest(BaseModel):
     birth_datetime_local: str = Field(..., description="vd 1990-05-15T10:30")
-    gender: str = Field("nam", description="nam | nữ")
+    gender: Literal["nam", "nữ"] = Field("nam", description="nam | nữ")
     timezone: str = "Asia/Ho_Chi_Minh"
     max_age: int = Field(80, ge=1, le=108)
+
+    _norm_gender = field_validator("gender", mode="before")(normalize_gender_nfc)
 
 
 @router.post("/lap-so")

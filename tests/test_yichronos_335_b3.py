@@ -75,8 +75,13 @@ def test_thiet_ban_endpoints_vietnamese_method_phap_and_spaced_can_chi() -> None
 
 
 def test_suc_khoe_sau_and_dong_y_reject_invalid_gender() -> None:
-    for path in ("/api/bat-tu/suc-khoe-sau", "/api/dong-y/full"):
-        for bad_gender in ("khac", "nu"):
+    for path in (
+        "/api/bat-tu/suc-khoe-sau",
+        "/api/dong-y/full",
+        "/api/thiet-ban/lap-so",
+        "/api/thiet-ban/dai-van-so",
+    ):
+        for bad_gender in ("khac", "nu", "nũ"):
             r = _CLIENT.post(
                 path,
                 json={"birth_datetime_local": "1990-05-15T10:30:00", "gender": bad_gender},
@@ -90,11 +95,24 @@ def test_suc_khoe_sau_and_dong_y_reject_invalid_gender() -> None:
             assert r.status_code == 200, f"{path} gender={ok_gender!r} -> {r.status_code}: {r.text}"
 
 
+def test_strip_internal_thiet_ban_keys_handles_tuple_and_collision() -> None:
+    from api.thiet_ban import _strip_internal_thiet_ban_keys
+
+    got = _strip_internal_thiet_ban_keys(({"_phap": "A"}, {"_phap": "B", "phap": "GOC"}))
+    assert isinstance(got, tuple)
+    assert got[0] == {"phap": "A"}
+    assert got[1]["phap"] == "GOC" and got[1]["_phap"] == "B"
+
+
 def test_hoang_cuc_nam_que_returns_vietnamese_names() -> None:
-    r = _CLIENT.get("/api/hoang-cuc/nam-que", params={"year": 2027})
-    assert r.status_code == 200, r.text
-    nq = r.json()["nam_que"]
-    for key in ("value_que", "van_que", "the_que"):
-        val = str(nq.get(key, ""))
-        assert val and not _SIMPLIFIED_RE.search(val), f"{key}={val!r}"
-        assert nq.get(f"{key}_han"), f"missing {key}_han"
+    for path, params in (
+        ("/api/hoang-cuc/nam-que", {"year": 2027}),
+        ("/api/hoang-cuc/the-cuc", {"year": 2027, "atoms": "false"}),
+    ):
+        r = _CLIENT.get(path, params=params)
+        assert r.status_code == 200, f"{path}: {r.text}"
+        nq = r.json()["nam_que"]
+        for key in ("value_que", "van_que", "the_que"):
+            val = str(nq.get(key, ""))
+            assert val and not _SIMPLIFIED_RE.search(val), f"{path} {key}={val!r}"
+            assert nq.get(f"{key}_han"), f"{path} missing {key}_han"
