@@ -114,7 +114,7 @@ def interpret_personal_chart(
         thien_can = t_cell.get("can_zh", "")
         dia_can = d_cell.get("can_zh", "")
         if thien_can in TAM_KY_ZHS and dia_can in TAM_KY_ZHS and thien_can != dia_can:
-            tam_ky_names = {"乙": "Nhật kỳ 日奇", "丙": "Nguyệt kỳ 月奇", "丁": "Tinh kỳ 星奇"}
+            tam_ky_names = {"乙": "Nhật kỳ", "丙": "Nguyệt kỳ", "丁": "Tinh kỳ"}
             mon_cell = mon.get(cung_vn, {})
             insights.append({
                 "id": f"hai_tam_ky_{cung_vn}",
