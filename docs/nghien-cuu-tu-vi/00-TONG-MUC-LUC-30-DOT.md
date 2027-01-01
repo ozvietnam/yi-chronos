@@ -547,3 +547,22 @@ Giữ nguyên các mục `1–4` của mốc `100` PR ở trên để tương th
 - `0` ẩn dụ phong kiến trong lớp hiện đại (`engine/tinh_hoa/`, `dinh_ly_goc_trung_dao.json`, `hinh_tuong_hien_dai.json`).
 - Kho dữ liệu giữ nguyên chuẩn: `50/50` Định Lý Gốc (`24` Tử Vi + `26` liên môn, `14` môn `>= 2`), `31/31` Hình Tượng Hiện Đại (`14 + 13 + 4`), `goc_khi.json` (`76`: `chua_ro=15, nguoc=31, so_dem=19, di_kem=11`).
 - Theo dõi nối tiếp ngoài mốc `310`: `#1592` (Đợt 314), `#1594` (Đợt 315), `#1600` (Đợt 317 `DeepReadingPanel` 99 xu), `#1602` (Đợt 318).
+
+## 21. Mốc `316` PR, `85` Chuyên Khảo, `47` Ấn Phẩm PDF A4 (`831` Trang), `50/50` Định Lý Gốc & `227` PDF Docker
+
+> **Quy ước kiểm đếm:** `310` (Mục 20) `+ 6` PR chuỗi `yi-tu-vi` đã gộp (`#1592, #1594, #1600, #1602, #1603, #1610`) `= 316` PR đã gộp; **`85`** chuyên khảo (`01..85`); **`47`** ấn phẩm PDF A4 mới (`831` trang, **`17.852.458 B`**). Trên `origin/main @ 17eb2b094`, Docker nhúng tường minh **`227` PDF công cộng** (`_extract_embedded_pdf_copies`, giữ nguyên **`35` layer Stage 2**).
+
+### 21.1. Danh sách `+6` PR mới đã gộp (`#1592..#1610`)
+
+| PR | Đợt | Commit gộp (`main`) | Nội dung chính |
+| ---: | ---: | --- | --- |
+| `#1592` | 314 | `258794247` | Đóng P2/P3 `#1578/#1580`: lọc `null`/`[]` khỏi `passages` tầng 3 + copy/null `activeCtrl` trước `.abort()` tại `PhuThaiViModal`; chặn `!Array.isArray(c)` tại `ChanDungPanel`; kiểm `nen_tang?.dinh_nghia` & `Array.isArray(profiles)` tại `ChinhTinhLibraryPanel`; mở rộng `dot309JsonGuards.test.js`. |
+| `#1594` | 315 | `dadead73b` | Đóng P2/P3 `#1582`: lọc `aliases` chuỗi + reset `_termRegex = null` + `!Array.isArray(data)` tại `TuVi3LayerPanel`; tách 2 ca test thật `span.hv-term` và `useTheAnhSao` / `TuViVsCDKCompare` tại `dot310LastJsonGuards.test.js`. |
+| `#1600` | 317 | `55115cbf0` | Vá lỗi rò bài **99 xu** chéo hồ sơ ở `DeepReadingPanel.vue` (`loadSeq`/`pollSeq`, siết `saved.person_key === personKey`, `pollJob` dừng `404` & `MAX_POLL_FAILS = 3`, `encodeURIComponent(jobId)`) + thêm `DeepReadingPanel.test.js` + đóng P1/P2 test `TimGioSinh`/`useLexicon` tại `dot313LexiconJsonGuards.test.js`. |
+| `#1602` | 318 | `ea30655d4` | Đóng P2/P3 `#1588`: chặn `!Array.isArray(body.tong)` & kiểm plain object `theo_buoc` tại `library/SachDungToiDau.vue`; kiểm `typeof d.error === "string"` ở cả `4` handler `GiaDaoPanel.vue`; mở rộng `dot312GiaDaoDoHinh.test.js`. |
+| `#1603` | 319 | `397aeae0c` | Cập nhật Tổng Mục Lục Mục 20 (`310` PR, làm rõ phạm vi `14` bảng liên môn `useActivePersonBirth`) & khóa `test_dot319_index_310.py`. |
+| `#1610` | 320 | `42729f4be` | Chặn non-JSON/sai kiểu & khóa race (`secSeq`/`atomSeq`/`taiSeq`) tại `AtomVerifyPanel.vue` và `BuocDiPanel.vue` (+ `dot320AdminWorkbenchGuards.test.js`). |
+
+### 21.2. Trạng thái sau Đợt 320
+- Đóng sạch toàn bộ PR tồn (`0` PR `yi-tu-vi` mở, `0` worktree tồn tại `42729f4be`) và giữ chuẩn `50/50` Định Lý Gốc (`24` Tử Vi + `26` liên môn, `14` môn `>= 2`), `31/31` Hình Tượng Hiện Đại (`14 + 13 + 4`), `goc_khi.json` (`76`: `chua_ro=15, nguoc=31, so_dem=19, di_kem=11`), `0` ẩn dụ phong kiến trong lớp hiện đại.
+- Đợt 322 theo dõi dọn 2 điểm P2/P3 nhỏ còn lại: `setLicenseFilter` tại `AtomVerifyPanel.vue` và dọn job cũ thiếu `person_key` khỏi `localStorage` tại `DeepReadingPanel.vue`.
