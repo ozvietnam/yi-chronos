@@ -1,0 +1,25 @@
+{
+  "book_id": "dong-y-ban-thao-tong-tan-ngo-nghi-lac-pd",
+  "title_vi": "Bản Thảo Tòng Tân (Ngô Nghi Lạc · Đủ 18 Quyển Công Sản)",
+  "title_orig": "Ban Thao Tong Tan (Thanh Ngo Nghi Lac 1757 · 18 Quyen + Pham Le 15 Dieu + Duoc Tinh Tong Nghia)",
+  "author": "Ngô Nghi Lạc (Ngô Tuân Trình, Thanh 1757)",
+  "author_vi": "Ngô Nghi Lạc (tự Tuân Trình, quê Giáp Xuyên / Hải Diêm, viết tại Lợi Tế Đường)",
+  "era_vi": "Thanh Càn Long Đinh Sửu (năm thứ 22, 1757)",
+  "school": "dong_y_van_khi",
+  "subject_id": "kinh_dich",
+  "source_edition": "Văn bản công sản trọn Nguyên Tựa, Phàm Lệ 15 điều, 18 quyển Thảo–Mộc–Quả–Thái–Cốc–Kim Thạch–Thủy Hỏa Thổ–Cầm Thú–Trùng Ngư–Nhân Bộ và Lời Bạt",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Bản Thảo Tòng Tân (1757) của Ngô Nghi Lạc trên văn bản sạch công sản: 176.737 ký tự / 5.315 dòng toàn văn / 136.919 chữ Hán BMP (136.920 cả chữ mở rộng). Bổ sung các vị mới thiết yếu (Đông Trùng Hạ Thảo, Tây Dương Nhân Sâm, Yến Sào, Đẳng Sâm, Cẩm Địa La), phân định dược phẩm Giao Chỉ Quế – An Nam Quế, cải chính sai sót của Bản Thảo Bị Yếu về Hoạt Thạch, Đậu Đen nhỏ – Liệu Mã Đậu, Giang Đậu, Tàm Đậu và bác tà thuốc Hồng Duyên – Nhân Cốt. Tủ sách kinh_dich / dong_y_van_khi.",
+  "bytes_utf8": 34965
+}

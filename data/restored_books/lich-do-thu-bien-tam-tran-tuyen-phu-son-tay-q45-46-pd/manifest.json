@@ -1,0 +1,25 @@
+{
+  "book_id": "lich-do-thu-bien-tam-tran-tuyen-phu-son-tay-q45-46-pd",
+  "title_vi": "Đồ Thư Biên Quyển 45–46 (Tam Trấn Hình Thế · Lục Quan · Tuyên Phủ · Sơn Tây · Đại Đồng & Hà Sáo)",
+  "title_orig": "Do Thu Bien Quyen 45-46 (Chuong Hoang · Tam Tran Hinh The Luc Quan Tuyen Dai Son Tay Ha Sao)",
+  "author": "Chương Hoàng (Minh, Tứ Khố Toàn Thư)",
+  "author_vi": "Chương Hoàng (tự Bổn Thanh, 1527–1608 · bản Khâm Định Tứ Khố Toàn Thư)",
+  "era_vi": "Minh (Khâm Định Tứ Khố Toàn Thư)",
+  "school": "phong_thuy",
+  "subject_id": "lich_phong_thuy",
+  "source_edition": "Văn bản công sản Khâm Định Tứ Khố Toàn Thư — Đồ Thư Biên Quyển 45 và Quyển 46",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Đồ Thư Biên Quyển 45–46 của Chương Hoàng trên văn bản sạch Tứ Khố Toàn Thư: 21.234 ký tự (Q.45 9.737 + Q.46 11.496) / 126 dòng / 20.710 chữ Hán (cùng 7 lượt chữ Hán cổ mở rộng thuộc khối hiếm và 28 cặp ngoặc tiểu chú nguyên bản). Trình bày trọn Tam Trấn Hình Thế, tỷ lệ Phủ–Thủ–Chiến, Nội–Ngoại Lục Quan, Tuyên Phủ (kho lương Dương Thủ Khiêm, tường Độc Thạch Ông Vạn Đạt – Phùng Thời – Đoái), Sơn Tây tách Tuần Phủ Biên, Đại Đồng sáu điều cải cách, Tuyên Đại Tổng Luận, chiến sử Hà Sáo, Huyết Thư Phục Hà Sáo của Tăng Tiển và Cửu Biên Tổng Luận. Tủ sách Lịch Pháp – Phong Thủy Địa Lý.",
+  "bytes_utf8": 30771
+}
