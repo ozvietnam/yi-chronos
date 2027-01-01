@@ -213,7 +213,7 @@ def _load_lexicon_entries() -> tuple[dict[str, Any], ...]:
         try:
             data = json.loads(path.read_text(encoding="utf-8"))
         except Exception as exc:
-            _log.warning("five_layer_page: lỗi đọc lexicon %s (%s)", path.name, exc)
+            _log.warning("five_layer_page: lỗi đọc lexicon %s (%s)", path.name, type(exc).__name__)
             continue
         raw_entries = data.get("entries") if isinstance(data, dict) else None
         if not isinstance(raw_entries, list):
@@ -288,7 +288,7 @@ def _load_pilot_passages() -> tuple[dict[str, Any], ...]:
     try:
         data = json.loads(_PILOT_FILE.read_text(encoding="utf-8"))
     except Exception as exc:
-        _log.warning("five_layer_page: lỗi đọc pilot %s (%s)", _PILOT_FILE.name, exc)
+        _log.warning("five_layer_page: lỗi đọc pilot %s (%s)", _PILOT_FILE.name, type(exc).__name__)
         return ()
     raw_list = data.get("fiveLayerReaderPilot")
     if not isinstance(raw_list, list):
@@ -324,7 +324,7 @@ def _load_dich_lai_page(book_dir: Path | None, page_num: int) -> tuple[bool, lis
     try:
         data = json.loads(page_file.read_text(encoding="utf-8"))
     except Exception as exc:
-        _log.warning("five_layer_page: lỗi đọc %s (%s)", page_file, exc)
+        _log.warning("five_layer_page: lỗi đọc %s (%s)", page_file, type(exc).__name__)
         return (False, [])
     doan = data.get("doan") if isinstance(data, dict) else None
     if not isinstance(doan, list):

@@ -101,7 +101,7 @@ class JobsStore:
         except json.JSONDecodeError as e:
             backup = self.store_path.with_suffix(f".corrupt-{int(time.time())}.json")
             self.store_path.rename(backup)
-            logger.error(f"jobs.json corrupt ({e}); backed up to {backup}")
+            logger.error(f"jobs.json corrupt ({type(e).__name__}); backed up to {backup.name}")
             return {"version": self.SCHEMA_VERSION, "jobs": []}
 
     def _write_raw(self, data: dict) -> None:
@@ -606,7 +606,7 @@ class JobsStore:
                 store = BooksStore(project_root=self.project_root)
                 store.recompute_progress(book_id)
             except Exception as e:
-                logger.warning(f"Progress recompute failed for {book_id}: {e}")
+                logger.warning(f"Progress recompute failed for {book_id}: {type(e).__name__}")
 
         finally:
             # Cleanup
@@ -822,7 +822,7 @@ class JobsStore:
                 store = BooksStore(project_root=self.project_root)
                 store.recompute_progress(book_id)
             except Exception as e:
-                logger.warning(f"Progress recompute failed for {book_id}: {e}")
+                logger.warning(f"Progress recompute failed for {book_id}: {type(e).__name__}")
 
         finally:
             self._threads.pop(job_id, None)

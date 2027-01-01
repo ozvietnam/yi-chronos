@@ -63,7 +63,7 @@ def get_pipeline(
         pipe.fuse_lora()
         logger.info("Lightning LoRA fused")
     except Exception as e:
-        logger.warning(f"Lightning LoRA load failed: {e} — falling back to base 40-step")
+        logger.warning(f"Lightning LoRA load failed: {type(e).__name__} — falling back to base 40-step")
 
     pipe = pipe.to(device)
     elapsed = time.time() - t0

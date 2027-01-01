@@ -59,7 +59,7 @@ def _load_translations(book_id: str, page_num: int) -> dict[str, dict]:
             for lid, info in (d.get("lines") or {}).items():
                 out[lid] = info
         except Exception as e:
-            logger.warning(f"Failed to load {f}: {e}")
+            logger.warning(f"Failed to load {f.name}: {type(e).__name__}")
     return out
 
 
@@ -513,7 +513,7 @@ def build_book(
         pdf_size = pdf_path.stat().st_size
         logger.info(f"PDF written: {pdf_path} ({pdf_size / 1024:.1f} KB)")
     except Exception as e:
-        logger.error(f"WeasyPrint failed: {e}")
+        logger.error(f"WeasyPrint failed: {type(e).__name__}")
         raise
 
     return {

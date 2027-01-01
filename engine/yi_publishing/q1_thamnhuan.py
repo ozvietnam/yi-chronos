@@ -136,7 +136,7 @@ def run_deepseek_extract(page_num: int, content: dict) -> dict:
             if not data:
                 raise
     except Exception as e:
-        logger.warning(f"deepseek p{page_num} failed: {e}")
+        logger.warning(f"deepseek p{page_num} failed: {type(e).__name__}")
         return {"cach_cuc": [], "concepts": [], "nhan_xet": "", "_error": str(e), "_cost": 0, "_duration": time.time() - t0}
 
     return {**data, "_cost": round(cost, 6), "_duration": round(time.time() - t0, 2)}
@@ -217,7 +217,7 @@ def run_minimax_summary(page_num: int, content: dict) -> dict:
                     "_cost": 0, "_duration": round(time.time() - t0, 2)}
         return {**parsed, "_cost": 0, "_duration": round(time.time() - t0, 2)}
     except Exception as e:
-        logger.warning(f"minimax p{page_num} failed: {e}")
+        logger.warning(f"minimax p{page_num} failed: {type(e).__name__}")
         return {"summary_vn": "", "key_takeaway": "", "_error": str(e), "_cost": 0, "_duration": time.time() - t0}
 
 
