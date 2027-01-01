@@ -57,7 +57,7 @@
 | 49 | `nhan-tuong-le-ky-tri-y-v1.0.pdf` | *Lễ Ký · Tri Y (Wikisource)* | 8 | 309.679 | `nhan-tuong-le-ky-tri-y-pd` | 6 |
 | 50 | `nhan-tuong-seneca-1889-v1.0.pdf` | *Seneca · Tâm An (Stewart dịch, 1889 · Internet Archive)* | 8 | 242.526 | `nhan-tuong-seneca-1889-pd` | 6 |
 | 51 | `nhan-tuong-le-ky-nho-hanh-v1.0.pdf` | *Lễ Ký · Nho Hạnh (Wikisource)* | 8 | 303.183 | `nhan-tuong-le-ky-nho-hanh-pd` | 6 |
-| 52 | `nhan-tuong-cicero-1892-v1.0.pdf` | *Cicero · Phong Thái (Peabody dịch, 1892 · Internet Archive)* | 8 | 271.371 | `nhan-tuong-cicero-1892-pd` | 6 |
+| 52 | `nhan-tuong-cicero-1892-v1.0.pdf` | *Cicero · Phong Thái (Edmonds dịch, 1892 · Internet Archive)* | 8 | 271.371 | `nhan-tuong-cicero-1892-pd` | 6 |
 | 53 | `nhan-tuong-le-ky-hoc-ky-v1.0.pdf` | *Lễ Ký · Học Ký (Wikisource)* | 8 | 308.541 | `nhan-tuong-le-ky-hoc-ky-pd` | 6 |
 | 54 | `nhan-tuong-quintilian-1903-v1.0.pdf` | *Quintilian · Cử Chỉ (Watson dịch, 1903 · Internet Archive)* | 8 | 267.220 | `nhan-tuong-quintilian-1903-pd` | 6 |
 | 55 | `nhan-tuong-luan-ngu-vi-chinh-v1.0.pdf` | *Luận Ngữ · Vi Chính (Wikisource)* | 8 | 294.904 | `nhan-tuong-luan-ngu-vi-chinh-pd` | 6 |
