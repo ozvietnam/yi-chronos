@@ -920,6 +920,17 @@ const BRIDGES = [
     westView: "Phẩm giá cá nhân tỏa sáng từ sự tận tâm tự nguyện, thiết thực và hành động đều đặn mỗi ngày.",
     action: "Hôm nay chọn một cam kết nhỏ tử tế và giữ trọn nó thay vì bận lòng vì lời so sánh từ bên ngoài.",
   },
+  {
+    id: "duong-chu-schiller",
+    short: "La bàn nội tâm & Duyên chuyển động",
+    eastSource: "Liệt Tử · Dương Chu Thiên (8/8)",
+    eastQuote: "“Khéo nuôi an ổn bên trong thì tâm tính tự thư thái; sống thuận tự nhiên nghĩa là giữ la bàn hướng đi ngay từ bên trong chính mình.”",
+    eastView: "Chọn thực chất hơn hư danh, cân bằng làm–nghỉ và thương người bằng việc làm ấm áp cụ thể.",
+    westSource: "Friedrich Schiller (1884)",
+    westQuote: "“Nét duyên dáng là vẻ đẹp chuyển động không gắn chết vào đường nét tĩnh; duyên là nét tỏa của tâm hồn đẹp, phẩm giá là nét tỏa của tinh thần vững vàng.”",
+    westView: "Mềm mại khi lắng nghe, ngay thẳng khi giữ nguyên tắc để thân và tâm hòa thành một chỉnh thể thống nhất.",
+    action: "Hôm nay buông một áp lực gồng giữ vẻ ngoài và làm một cử chỉ nhỏ dịu dàng, thật lòng với người bên cạnh.",
+  },
 ];
 
 const selectedId = ref("fold");

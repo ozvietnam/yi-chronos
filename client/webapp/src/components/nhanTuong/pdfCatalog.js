@@ -1,4 +1,4 @@
-// Danh mục tường minh 166 ấn phẩm PDF cổ điển công cộng (83 Á Đông · 83 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
+// Danh mục tường minh 168 ấn phẩm PDF cổ điển công cộng (84 Á Đông · 84 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
 export const PDF_CATALOG = [
   {
     "id": "nhan-tuong-linh-khu-ngu-sac-pd",
@@ -995,5 +995,17 @@ export const PDF_CATALOG = [
     "tradition": "tay",
     "title": "Josiah Royce · Gắn Bó (1908)",
     "sub": "8 tr A5 · Tự chủ, kế hoạch sống chủ động & phẩm giá nhân cách"
+  },
+  {
+    "id": "nhan-tuong-liet-tu-duong-chu-pd",
+    "tradition": "dong",
+    "title": "Liệt Tử · Dương Chu Thiên",
+    "sub": "8 tr A5 · 8/8 Liệt Tử · Thực chất, trung đạo & tự chủ bên trong"
+  },
+  {
+    "id": "nhan-tuong-schiller-1884-pd",
+    "tradition": "tay",
+    "title": "Schiller · Duyên & Phẩm Giá (1884)",
+    "sub": "9 tr A5 · Vẻ đẹp chuyển động, thiện ý tự nguyện & hài hòa"
   }
 ];
