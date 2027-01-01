@@ -201,10 +201,6 @@ def test_muon_ban_dich_viet_chi_khi_khop_nguyen_van_zh(kho, monkeypatch):
     from engine.thiet_ban import lap_so
     monkeypatch.setattr(lap_so, "_DB_PATH", kho)
     c = sqlite3.connect(kho)
-    c.execute(
-        "CREATE TABLE IF NOT EXISTS tabular_verses "
-        "(book_corpus_id TEXT, volume TEXT, seq_no INTEGER, zh TEXT, vi TEXT, seq_confidence REAL, age_marks_raw TEXT)"
-    )
     # 4534: 图解 thiếu vi nhưng nguyên văn zh khớp tuyệt đối DB (bỏ dấu câu/khoảng trắng) → mượn vi an toàn
     c.execute(
         "INSERT INTO tabular_verses (book_corpus_id, seq_no, zh, vi) VALUES (?, 4534, '慷慨热心肠，为人无鄙吝。', NULL)",
@@ -223,6 +219,24 @@ def test_muon_ban_dich_viet_chi_khi_khop_nguyen_van_zh(kho, monkeypatch):
         "INSERT INTO tabular_verses (book_corpus_id, seq_no, zh, vi) VALUES (?, 4827, '草色萋萋东风吹绿衣', 'Cỏ xanh gió đông thổi áo xanh.')",
         ("thiet-ban-than-so",),
     )
+    # 2916: cùng zh nhưng age_marks lệch ('(4950)' vs '26') và vi có số nhúng → KHÔNG mượn vi
+    c.execute(
+        "INSERT INTO tabular_verses (book_corpus_id, seq_no, zh, vi, age_marks_raw) VALUES (?, 2916, '前去路迢迢，何须问变化。', NULL, '(4950)')",
+        ("thiet-ban-than-so-tujie",),
+    )
+    c.execute(
+        "INSERT INTO tabular_verses (book_corpus_id, seq_no, zh, vi, age_marks_raw) VALUES (?, 2916, '前去路迢迢何须问变化', 'Trước năm 26 đường đi xa xôi.', '26')",
+        ("thiet-ban-than-so",),
+    )
+    # 1008: tujie có age_marks nhưng DB không có age_marks → vẫn mượn an toàn
+    c.execute(
+        "INSERT INTO tabular_verses (book_corpus_id, seq_no, zh, vi, age_marks_raw) VALUES (?, 1008, '得人轻借力，便是运通时。', NULL, '(2930)')",
+        ("thiet-ban-than-so-tujie",),
+    )
+    c.execute(
+        "INSERT INTO tabular_verses (book_corpus_id, seq_no, zh, vi, age_marks_raw) VALUES (?, 1008, '得人轻借力便是运通时', 'Được người giúp nhẹ, là lúc việc hanh thông.', NULL)",
+        ("thiet-ban-than-so",),
+    )
     c.commit()
     c.close()
 
@@ -235,4 +249,12 @@ def test_muon_ban_dich_viet_chi_khi_khop_nguyen_van_zh(kho, monkeypatch):
     mismatched = lap_so.tra_dieu_van(4827, prefer_tujie=True)
     assert mismatched is not None
     assert mismatched["nguon"] == "图解"
-    assert not mismatched["vi"]
+    assert mismatched["vi"] == ""
+
+    age_conflict = lap_so.tra_dieu_van(2916, prefer_tujie=True)
+    assert age_conflict is not None
+    assert age_conflict["vi"] is None
+
+    one_sided_age = lap_so.tra_dieu_van(1008, prefer_tujie=True)
+    assert one_sided_age is not None
+    assert one_sided_age["vi"] == "Được người giúp nhẹ, là lúc việc hanh thông."
