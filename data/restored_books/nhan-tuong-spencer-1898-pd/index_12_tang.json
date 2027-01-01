@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-spencer-1898-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Herbert Spencer · Education: Intellectual, Moral, and Physical (New York: D. Appleton & Co., bản in 1898 / bản quyền 1860) về làm gương tự chủ, sinh–tâm lý, ngữ điệu giọng nói, kiên nhẫn đồng cảm và ngủ đủ 8 giờ.",
+  "monographs": [
+    {
+      "slug": "sp-01-lam-guong-tu-chu-thay-vi-mang-mo-nong-nay",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Vừa nhắc dạy tính tự chủ, người lớn lại thường xuyên trút cơn mắng giận dữ vì những chuyện chẳng đáng",
+      "title_zh": "Education (1898 / orig. 1860) · Ch. I",
+      "primary_source_url": "https://archive.org/details/educationintell03spengoog",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "While inculcating self-control, she hourly visits on her little ones angry scoldings for acts that do not call for them.",
+      "summary_vi": "Bắt cặp trực tiếp với 枉己者，未有能直人者也 (Mạnh Tử #173): lời nói nóng giận dạy nhanh hơn lời khuyên bình tĩnh — muốn giữ không khí gia đình êm dịu, người lớn cần rèn sự tự chủ trước tiên.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu giáo dục học phạm vi công cộng (Herbert Spencer, New York: D. Appleton & Co., bản in 1898 / bản quyền gốc 1860, Internet Archive). Chỉ dùng để đối chiếu làm gương tự chủ cảm xúc, hiểu liên hệ sinh–tâm lý, lắng nghe ngữ điệu giọng nói, kiên nhẫn tìm sự thật, đồng cảm và chăm giấc ngủ đủ giờ — không thay thế chẩn đoán y khoa hay đoán mệnh. Giữ giọng đều và nét mặt mềm trước khi góp ý bất kỳ ai.",
+      "author_context": {
+        "era_vi": "Ấn bản in New York: D. Appleton and Company, 1898 (bản quyền gốc 1860; Internet Archive)",
+        "authors_vi": "Herbert Spencer (1898 / gốc 1860 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Muốn người khác tự chủ thì chính ta phải làm gương bình tĩnh; sinh học và tâm lý học giúp hiểu đúng hành vi con người; ngữ điệu giọng nói phản ánh sắc thái cảm xúc hiện tại; sự thật mở ra nhờ kiên nhẫn và lòng chân thành hơn là sắc sảo đơn thuần; đồng cảm sâu sắc giúp thấu hiểu nhu cầu thật; giấc ngủ đủ giờ là nền tảng cơ bản của sức sống.",
+        "polemical_target_vi": "Dạy bình tĩnh bằng lời mắng nóng nảy, tách cảm xúc khỏi sinh lý giấc ngủ, chỉ chú trọng phân tích khô khan mà thiếu kiên nhẫn và đồng cảm."
+      }
+    },
+    {
+      "slug": "sp-02-sinh-hoc-va-tam-ly-giup-hieu-dung-con-nguoi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Sinh học và tâm lý học là những người phiên dịch không thể thiếu khi muốn hiểu hiện tượng đời sống con người",
+      "title_zh": "Education (1898 / orig. 1860) · Ch. I",
+      "primary_source_url": "https://archive.org/details/educationintell03spengoog",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "biology and psychology are indispensable as interpreters",
+      "summary_vi": "Cầu nối khoa học thực chứng: sắc mặt nhợt hay tươi, mắt sáng hay mỏi luôn gắn chặt với giấc ngủ, dinh dưỡng, ánh sáng và tâm lý căng thẳng — tuyệt đối không cần gán ghép nguyên nhân huyền bí.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu giáo dục học phạm vi công cộng (Herbert Spencer, New York: D. Appleton & Co., bản in 1898 / bản quyền gốc 1860, Internet Archive). Chỉ dùng để đối chiếu làm gương tự chủ cảm xúc, hiểu liên hệ sinh–tâm lý, lắng nghe ngữ điệu giọng nói, kiên nhẫn tìm sự thật, đồng cảm và chăm giấc ngủ đủ giờ — không thay thế chẩn đoán y khoa hay đoán mệnh. Luôn giải thích tín hiệu cơ thể bằng sinh lý và bối cảnh trước tiên.",
+      "author_context": {
+        "era_vi": "Ấn bản in New York: D. Appleton and Company, 1898 (bản quyền gốc 1860; Internet Archive)",
+        "authors_vi": "Herbert Spencer (1898 / gốc 1860 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Muốn người khác tự chủ thì chính ta phải làm gương bình tĩnh; sinh học và tâm lý học giúp hiểu đúng hành vi con người; ngữ điệu giọng nói phản ánh sắc thái cảm xúc hiện tại; sự thật mở ra nhờ kiên nhẫn và lòng chân thành hơn là sắc sảo đơn thuần; đồng cảm sâu sắc giúp thấu hiểu nhu cầu thật; giấc ngủ đủ giờ là nền tảng cơ bản của sức sống.",
+        "polemical_target_vi": "Dạy bình tĩnh bằng lời mắng nóng nảy, tách cảm xúc khỏi sinh lý giấc ngủ, chỉ chú trọng phân tích khô khan mà thiếu kiên nhẫn và đồng cảm."
+      }
+    },
+    {
+      "slug": "sp-03-ngu-dieu-giong-noi-chua-sac-thai-cam-xuc-hien-tai",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Những biến chuyển ngữ điệu giọng nói đi cùng các cung bậc cảm xúc chính là mầm gốc tạo nên âm nhạc",
+      "title_zh": "Education (1898 / orig. 1860) · Ch. I",
+      "primary_source_url": "https://archive.org/details/educationintell03spengoog",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "The various inflections of voice which accompany feelings of different kinds and intensities, have been shown to be the germs out of which music is developed.",
+      "summary_vi": "Đồng điệu cùng môi trường giọng nói trong 眾楚人咻 (Mạnh Tử #173): khi ta lo âu giọng hẹp và nhanh; khi ta bình an giọng ngân mở, ấm và êm tai. Nghe nhịp giọng luôn đáng tin hơn soi nét mặt tĩnh.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu giáo dục học phạm vi công cộng (Herbert Spencer, New York: D. Appleton & Co., bản in 1898 / bản quyền gốc 1860, Internet Archive). Chỉ dùng để đối chiếu làm gương tự chủ cảm xúc, hiểu liên hệ sinh–tâm lý, lắng nghe ngữ điệu giọng nói, kiên nhẫn tìm sự thật, đồng cảm và chăm giấc ngủ đủ giờ — không thay thế chẩn đoán y khoa hay đoán mệnh. Đọc giọng nói luôn kèm ngữ cảnh trò chuyện thực tế.",
+      "author_context": {
+        "era_vi": "Ấn bản in New York: D. Appleton and Company, 1898 (bản quyền gốc 1860; Internet Archive)",
+        "authors_vi": "Herbert Spencer (1898 / gốc 1860 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Muốn người khác tự chủ thì chính ta phải làm gương bình tĩnh; sinh học và tâm lý học giúp hiểu đúng hành vi con người; ngữ điệu giọng nói phản ánh sắc thái cảm xúc hiện tại; sự thật mở ra nhờ kiên nhẫn và lòng chân thành hơn là sắc sảo đơn thuần; đồng cảm sâu sắc giúp thấu hiểu nhu cầu thật; giấc ngủ đủ giờ là nền tảng cơ bản của sức sống.",
+        "polemical_target_vi": "Dạy bình tĩnh bằng lời mắng nóng nảy, tách cảm xúc khỏi sinh lý giấc ngủ, chỉ chú trọng phân tích khô khan mà thiếu kiên nhẫn và đồng cảm."
+      }
+    },
+    {
+      "slug": "sp-04-su-that-mo-ra-nho-kien-nhan-va-long-chan-thanh",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Chân lý thường chịu mở lòng trước sự kiên nhẫn, tình thương, tâm trí chuyên nhất và tiết chế hơn là sắc sảo đơn thuần",
+      "title_zh": "Education (1898 / orig. 1860) · Ch. I",
+      "primary_source_url": "https://archive.org/details/educationintell03spengoog",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Truth has yielded herself rather to their patience, their love, their single-heartedness, and their self-denial, than to their logical acumen.",
+      "summary_vi": "Lời nhắc dịu dàng cho người làm nghiên cứu và tự quán sát: muốn hiểu sâu một con người, tấm lòng kiên nhẫn và thái độ không định kiến còn giá trị hơn những lời phán đoán sắc lẹm vội vàng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu giáo dục học phạm vi công cộng (Herbert Spencer, New York: D. Appleton & Co., bản in 1898 / bản quyền gốc 1860, Internet Archive). Chỉ dùng để đối chiếu làm gương tự chủ cảm xúc, hiểu liên hệ sinh–tâm lý, lắng nghe ngữ điệu giọng nói, kiên nhẫn tìm sự thật, đồng cảm và chăm giấc ngủ đủ giờ — không thay thế chẩn đoán y khoa hay đoán mệnh. Kiên nhẫn và thiện ý giúp giảm mạnh sai lệch khi nhìn nhận con người.",
+      "author_context": {
+        "era_vi": "Ấn bản in New York: D. Appleton and Company, 1898 (bản quyền gốc 1860; Internet Archive)",
+        "authors_vi": "Herbert Spencer (1898 / gốc 1860 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Muốn người khác tự chủ thì chính ta phải làm gương bình tĩnh; sinh học và tâm lý học giúp hiểu đúng hành vi con người; ngữ điệu giọng nói phản ánh sắc thái cảm xúc hiện tại; sự thật mở ra nhờ kiên nhẫn và lòng chân thành hơn là sắc sảo đơn thuần; đồng cảm sâu sắc giúp thấu hiểu nhu cầu thật; giấc ngủ đủ giờ là nền tảng cơ bản của sức sống.",
+        "polemical_target_vi": "Dạy bình tĩnh bằng lời mắng nóng nảy, tách cảm xúc khỏi sinh lý giấc ngủ, chỉ chú trọng phân tích khô khan mà thiếu kiên nhẫn và đồng cảm."
+      }
+    },
+    {
+      "slug": "sp-05-dong-cam-sau-giup-nhan-ra-nhu-cau-that",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Chính sự đồng cảm sâu sắc đem lại khả năng tinh tế nhận ra những nhu cầu và khó khăn có thật",
+      "title_zh": "Education (1898 / orig. 1860) · Ch. II (Intellectual Education)",
+      "primary_source_url": "https://archive.org/details/educationintell03spengoog",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "profound sympathy, which gave him an instinctive perception of childish needs and difficulties.",
+      "summary_vi": "Phân biệt rạch ròi với thói quen đoán mò: đọc được nỗi mệt của người đối diện nhờ lòng đồng cảm (sympathy) giúp ta giúp đúng chỗ, chứ không phải để khoe khả năng phán tướng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu giáo dục học phạm vi công cộng (Herbert Spencer, New York: D. Appleton & Co., bản in 1898 / bản quyền gốc 1860, Internet Archive). Chỉ dùng để đối chiếu làm gương tự chủ cảm xúc, hiểu liên hệ sinh–tâm lý, lắng nghe ngữ điệu giọng nói, kiên nhẫn tìm sự thật, đồng cảm và chăm giấc ngủ đủ giờ — không thay thế chẩn đoán y khoa hay đoán mệnh. Hiểu để sẻ chia luôn cao hơn hiểu để dán nhãn.",
+      "author_context": {
+        "era_vi": "Ấn bản in New York: D. Appleton and Company, 1898 (bản quyền gốc 1860; Internet Archive)",
+        "authors_vi": "Herbert Spencer (1898 / gốc 1860 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Muốn người khác tự chủ thì chính ta phải làm gương bình tĩnh; sinh học và tâm lý học giúp hiểu đúng hành vi con người; ngữ điệu giọng nói phản ánh sắc thái cảm xúc hiện tại; sự thật mở ra nhờ kiên nhẫn và lòng chân thành hơn là sắc sảo đơn thuần; đồng cảm sâu sắc giúp thấu hiểu nhu cầu thật; giấc ngủ đủ giờ là nền tảng cơ bản của sức sống.",
+        "polemical_target_vi": "Dạy bình tĩnh bằng lời mắng nóng nảy, tách cảm xúc khỏi sinh lý giấc ngủ, chỉ chú trọng phân tích khô khan mà thiếu kiên nhẫn và đồng cảm."
+      }
+    },
+    {
+      "slug": "sp-06-giac-ngu-du-gio-la-nen-tang-cua-suc-song",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Trong hai mươi bốn giờ mỗi ngày, dành đủ tám giờ cho giấc ngủ và những khoảng nghỉ ngắn giữa bữa ăn",
+      "title_zh": "Education (1898 / orig. 1860) · Ch. IV (Physical Education)",
+      "primary_source_url": "https://archive.org/details/educationintell03spengoog",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "eight are devoted to sleep ; four and a quarter are occupied in dressing, prayers, meals, and the brief periods of rest accompanying them",
+      "summary_vi": "Khép trọn cặp #87 (174/174 ấn phẩm!) bằng lời khuyên thực tế nhất của cả Viện: đôi mắt sáng, da đều màu, giọng nói vững và gương mặt nhẹ nhõm đều bắt đầu từ ~8 giờ ngủ ngon mỗi đêm — điều mà ai cũng điều chỉnh được ngay hôm nay (何待來年, #173)!",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu giáo dục học phạm vi công cộng (Herbert Spencer, New York: D. Appleton & Co., bản in 1898 / bản quyền gốc 1860, Internet Archive). Chỉ dùng để đối chiếu làm gương tự chủ cảm xúc, hiểu liên hệ sinh–tâm lý, lắng nghe ngữ điệu giọng nói, kiên nhẫn tìm sự thật, đồng cảm và chăm giấc ngủ đủ giờ — không thay thế chẩn đoán y khoa hay đoán mệnh. Tư liệu giáo dục học để tự phản tư; không thay thế y khoa hay đoán mệnh.",
+      "author_context": {
+        "era_vi": "Ấn bản in New York: D. Appleton and Company, 1898 (bản quyền gốc 1860; Internet Archive)",
+        "authors_vi": "Herbert Spencer (1898 / gốc 1860 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Muốn người khác tự chủ thì chính ta phải làm gương bình tĩnh; sinh học và tâm lý học giúp hiểu đúng hành vi con người; ngữ điệu giọng nói phản ánh sắc thái cảm xúc hiện tại; sự thật mở ra nhờ kiên nhẫn và lòng chân thành hơn là sắc sảo đơn thuần; đồng cảm sâu sắc giúp thấu hiểu nhu cầu thật; giấc ngủ đủ giờ là nền tảng cơ bản của sức sống.",
+        "polemical_target_vi": "Dạy bình tĩnh bằng lời mắng nóng nảy, tách cảm xúc khỏi sinh lý giấc ngủ, chỉ chú trọng phân tích khô khan mà thiếu kiên nhẫn và đồng cảm."
+      }
+    }
+  ]
+}

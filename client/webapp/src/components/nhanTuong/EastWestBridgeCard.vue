@@ -953,6 +953,17 @@ const BRIDGES = [
     westView: "Mọi ảnh tĩnh đều ngang nhau trên mặt giấy, không phân tách được điều hữu hình với động cơ vô hình bên trong.",
     action: "Hôm nay tạm gác một ấn tượng từ bức ảnh chụp vội và đợi thêm vài lần trò chuyện thật trước khi kết luận.",
   },
+  {
+    id: "dang-van-cong-2-spencer",
+    short: "Tránh cười gượng & Ngủ đủ 8 giờ",
+    eastSource: "Mạnh Tử · Đằng Văn Công Hạ",
+    eastQuote: "“Rụt vai cố nặn nụ cười gượng còn mệt mỏi hơn làm lụng giữa trưa hè; đã biết thói quen chưa tốt thì sửa ngay hôm nay, cần gì đợi năm sau.”",
+    eastView: "Giữ phẩm giá vững vàng bất kể hoàn cảnh và chọn môi trường giao tiếp lành mạnh nâng đỡ giọng nói.",
+    westSource: "Herbert Spencer (1898)",
+    westQuote: "“Sinh học và tâm lý học giúp hiểu đúng con người; ngữ điệu giọng nói mang theo cảm xúc hiện tại, còn 8 giờ ngủ mỗi đêm là nền phục hồi cơ bản.”",
+    westView: "Làm gương bình tĩnh trước khi nhắc người khác tự chủ và dùng lòng kiên nhẫn đồng cảm thay vì vội dán nhãn.",
+    action: "Hôm nay thả lỏng hai vai thay vì cười gượng và thu xếp đi ngủ sớm hơn 30 phút để chăm thần sắc thật.",
+  },
 ];
 
 const selectedId = ref("fold");
