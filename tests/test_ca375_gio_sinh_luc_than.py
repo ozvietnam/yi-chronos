@@ -23,6 +23,7 @@ def test_gio_sinh_tim_http_no_no_boc() -> None:
     )
     assert r.status_code == 200, r.text
     assert "Nô Bộc" not in r.text
+    assert any(u.get("nhi_hop") == "Cộng sự" for u in r.json().get("ung_vien") or [])
 
 
 def test_luc_than_narrative_no_raw_markdown_stars() -> None:
