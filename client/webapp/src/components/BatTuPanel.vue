@@ -544,6 +544,7 @@ const tietKhiPlain = computed(() => holisticData.value?.tiet_khi_plain || null);
 const chiGioPlain = computed(() => holisticData.value?.chi_gio_plain || null);
 const dayMasterPlain = computed(() => holisticData.value?.day_master_plain || null);
 const dayElementPlain = computed(() => holisticData.value?.day_element_plain || null);
+const pillarsThapThanPlain = computed(() => holisticData.value?.pillars_thap_than_plain || {});
 const comboChips = computed(() => {
   const cc = holisticData.value?.combo_checks;
   if (!cc) return [];
@@ -562,6 +563,12 @@ const comboChips = computed(() => {
   }
   for (const lh of cc.luc_hai || []) {
     if (lh?.label) chips.push(`Vênh nhịp nhẹ: ${lh.label}`);
+  }
+  for (const lp of cc.luc_pha || []) {
+    if (lp?.label) chips.push(`Đứt nhịp nhỏ: ${lp.label}`);
+  }
+  for (const cx of cc.thien_can_xung || []) {
+    if (cx?.label) chips.push(`Can ngược hướng: ${cx.label}`);
   }
   return chips;
 });
@@ -896,6 +903,9 @@ const doiGio1943Note = computed(() => {
               :title="`Thuật ngữ cổ thư: ${p.stem_thap_than}`">
               {{ p.stem_thap_than }}
             </span>
+            <small v-if="pillarsThapThanPlain[p.position]?.tuong_doi_song_hien_dai" class="hidden-hanviet" data-test="battu-pillar-tt-plain">
+              {{ pillarsThapThanPlain[p.position].tuong_thien_nhien }} · {{ pillarsThapThanPlain[p.position].tuong_doi_song_hien_dai }}
+            </small>
           </div>
           <ul class="pillar-hidden" v-if="p.hidden_stems_with_thap_than?.length">
             <li v-for="h in p.hidden_stems_with_thap_than" :key="h.stem">
