@@ -200,6 +200,7 @@ class TongResult:
     hanh_dong: list[str] = field(default_factory=list)
     sach_nguon: list[str] = field(default_factory=list)
     not_tong_reason: str = ""      # Lý do không phải Tòng (khi is_tong=False)
+    plain_dual: dict[str, str] | None = None
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -318,6 +319,8 @@ def route_tong_cach(tu_tru: dict) -> TongResult:
         if e
     ]
 
+    from .dung_than_plain import dung_than_method_plain_pair
+
     return TongResult(
         is_tong=True,
         day_master_stem=day_master_stem,
@@ -334,6 +337,7 @@ def route_tong_cach(tu_tru: dict) -> TongResult:
         hanh_dong=path["hanh_dong"],
         sach_nguon=["Trích Thiên Tủy bình chú (Nhậm Thiết Tiều) chương 17 — Suy Vượng"],
         not_tong_reason="",
+        plain_dual=dung_than_method_plain_pair("chuyen_vuong_tong"),
     )
 
 
@@ -380,4 +384,16 @@ def render_tong_markdown(result: TongResult) -> str:
         "\n_Trích Thiên Tủy chương 17 dòng 2505: 'Vượng cực không thể tốn, "
         "suy cực không thể sinh' — đảo chiều vận lý._"
     )
+    pd = result.plain_dual if isinstance(result.plain_dual, dict) else None
+    if pd and pd.get("tuong_doi_song_hien_dai"):
+        label = pd.get("plain_label") or "Thuận theo mạch khí chủ đạo"
+        thien_nhien = (pd.get("tuong_thien_nhien") or "").rstrip(".")
+        hien_dai = str(pd["tuong_doi_song_hien_dai"]).rstrip(".")
+        dieu_tiet = pd.get("dieu_tiet") or ""
+        parts = [f"Đời sống 2027: {hien_dai}."]
+        if thien_nhien:
+            parts.insert(0, f"{thien_nhien} ·")
+        if dieu_tiet:
+            parts.append(dieu_tiet)
+        lines.append(f"\n> **Diễn giải đời thường ({label}):** {' '.join(parts)}")
     return "\n".join(lines)
