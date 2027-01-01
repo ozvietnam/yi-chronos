@@ -898,4 +898,58 @@ describe("NhanTuongPanel", () => {
     const submitBtn = host.querySelector('button[type="submit"].nt-btn-primary');
     expect(submitBtn.textContent.trim()).toBe("Phân tích: Hình < Khí < Thần < Tâm");
   });
+
+  it("hiện ThuocTuSoi4NacCard kèm Hình ảnh dễ liên tưởng ngay cả khi chưa đính kèm lá số (provided: false)", async () => {
+    const mockWithRuler = {
+      ...MOCK_REPORT,
+      cross_ref_t0_tnow: {
+        provided: false,
+        bridges: [],
+        adr0042_guard: null,
+        thuoc_chuyen_hoa_4_nac: {
+          tieu_de_vi: "Thước tự soi 4 nấc chuyển hóa",
+          ket_luan_15s_vi: "Đang đủ nhịp rõ ràng.",
+          huong_chuyen_hoa_vi: "lam_trong",
+          diem_tong_trong_so: 75,
+          nac_can_cham_nhat: "hinh",
+          hinh_tuong_de_lien_tuong: {
+            thien_nhien_vi: "Cây tre gặp gió biết cúi mềm.",
+            doi_song_2027_vi: "Hệ thống điện thông minh tự hạ tải.",
+            cach_cam_lai_vi: "Ngủ đủ trước rồi mới giải quyết việc khó.",
+          },
+          bon_nac: [
+            {
+              ma_nac: "hinh",
+              ten_doi_thuong: "Vẻ ngoài & Tư thế",
+              trong_so_pct: 10,
+              diem_soi: 2,
+              nhan_muc_vi: "Ổn định",
+              dau_hieu_vi: "Vai hơi mỏi cuối ngày.",
+              chuyen_hoa_vi: "Thả lỏng vai 2 phút.",
+            },
+          ],
+        },
+      },
+    };
+    const origFetch = globalThis.fetch;
+    globalThis.fetch = async (url) => {
+      calls.push(String(url));
+      if (String(url).includes("/phan-tich")) {
+        return { ok: true, status: 200, json: async () => mockWithRuler };
+      }
+      return { ok: true, status: 200, json: async () => ({}) };
+    };
+    try {
+      await mountPanel();
+      host.querySelector('button[type="submit"].nt-btn-primary').click();
+      await flush();
+      const card = host.querySelector(".t4n-card");
+      expect(card).not.toBeNull();
+      expect(card.textContent).toContain("Hình ảnh dễ liên tưởng");
+      expect(card.textContent).toContain("Cây tre gặp gió biết cúi mềm.");
+      expect(card.textContent).toContain("Hệ thống điện thông minh tự hạ tải.");
+    } finally {
+      globalThis.fetch = origFetch;
+    }
+  });
 });

@@ -444,6 +444,13 @@ def test_phan_tich_nhan_tuong_no_raw_jargon_in_customer_text():
     assert "Núi / Móc / Xoáy" in fp_note
     assert "Không tìm thấy dấu hiệu tính khí" in fp_note
 
+    import json
+    from pathlib import Path
+    pack = json.loads((Path(__file__).resolve().parents[1] / "engine/yi_wiki/packs/pack_nhan_tuong_hoc.json").read_text(encoding="utf-8"))
+    for card in pack.get("rule_cards", []):
+        for sc in card.get("demo_scenarios", []):
+            assert "A/L/W" not in str(sc.get("label_vi") or "")
+
 
 def test_summarize_profile_for_convergence_handles_all_signals():
     from engine.nhan_tuong.cross_ref import summarize_profile_for_convergence
