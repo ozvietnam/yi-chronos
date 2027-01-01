@@ -352,6 +352,9 @@
       <!-- Chân dung xuyên suốt 4 cặp trục đời sống (mặc định đóng — decisions/0053, 0054) -->
       <CapTrucPanel :birth-datetime-local="birthDatetimeLocal" :timezone="timezone" :gender="gender" />
 
+      <!-- Kiểm chứng toàn cục chống Đoạn kiến (0-LLM, mặc định đóng — Đợt 343) -->
+      <HolisticTuViPanel :birth-datetime-local="birthDatetimeLocal" :timezone="timezone" :gender="gender" />
+
       <!-- 6 quy luật gốc (5 tầng đời thường, mặc định đóng — decisions/0052) -->
       <DinhLyGocPanel />
 
@@ -369,6 +372,7 @@ import { renderMarkdown, escapeHtml } from '../utils/tuviMarkdown.js'  // XSS-sa
 import MuoiHaiCung from './MuoiHaiCung.vue'
 import DinhLyGocPanel from './DinhLyGocPanel.vue'
 import CapTrucPanel from './CapTrucPanel.vue'
+import HolisticTuViPanel from './HolisticTuViPanel.vue'
 import { kemTuHoaPhai, phaiTuHoa, tenPhaiDangChon } from '../composables/useTuHoaPhai.js'
 import { kemMui, muiCua } from '../lib/dongHo.js'
 
