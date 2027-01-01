@@ -40,7 +40,7 @@ PATH_TONG_TAI = {
         "Nhật chủ quá yếu, không có gốc trong Địa Chi. Tài cực vượng đến mức "
         "Tỷ Kiếp đến cũng không đoạt nổi, Ấn đến cũng bị Tài khắc tan. "
         "Đành tòng theo Tài — thuận theo dòng tài lực. Dụng Thực Thương sinh Tài + "
-        "Tài bản thân làm dụng. Kỵ Tỷ Kiếp đoạt Tài (vô vọng) + Ấn (bị Tài khắc)."
+        "Tài bản thân làm dụng. Cần tiết chế Tỷ Kiếp (dễ phân tán dòng Tài) + Ấn (khó phát huy khi Tài quá mạnh)."
     ),
     "trich_dan": [
         {
@@ -66,7 +66,7 @@ PATH_TONG_TAI = {
     "hanh_dong": [
         "Thuận theo dòng tiền — không gồng giữ độc lập tài chính",
         "Tham gia kinh doanh / nhận đầu tư / hợp tác tài chính",
-        "Tránh đu đồng đạo cùng tranh ăn (Tỷ Kiếp đoạt Tài)",
+        "Cẩn trọng phân tán nguồn lực khi chia sẻ quá rộng (Tỷ Kiếp dễ tách dòng Tài)",
         "Tránh ôm thủ học vấn lý thuyết (Ấn bị Tài khắc)",
     ],
 }
@@ -80,8 +80,8 @@ PATH_TONG_SAT = {
     "ly_do_sach": (
         "Nhật chủ quá yếu không cứu được, Quan Sát mạnh đến mức Ấn tới cũng không "
         "hóa nổi (vì Ấn còn bị Tài khắc trước). Đành tòng theo Sát — thuận theo quyền lực. "
-        "Dụng Tài sinh Sát + Sát làm dụng. Kỵ Ấn (vì Ấn hóa Sát = phản đồ với cường thần) "
-        "+ Tỷ Kiếp (chống Sát = đối đầu vô lực)."
+        "Dụng Tài sinh Sát + Sát làm dụng. Cần tiết chế Ấn (vì kéo ngược dòng thuận khi "
+        "Nhật chủ đang đi theo lực áp lực chính) + Tỷ Kiếp (dễ tạo va chạm trực diện không hiệu quả)."
     ),
     "trich_dan": [
         {
@@ -102,10 +102,10 @@ PATH_TONG_SAT = {
         },
     ],
     "hanh_dong": [
-        "Thuận theo quyền lực — gia nhập tổ chức lớn, làm việc dưới trướng",
-        "Tài sinh Sát = dùng tiền để xây quan hệ với người quyền lực",
-        "Tránh ôm độc lập đối đầu (Tỷ Kiếp chống Sát = thất bại)",
-        "Tránh ôm học vấn lý thuyết cứu mình (Ấn vô vọng trước Tài-Sát)",
+        "Thuận theo khung kỷ luật — gia nhập tổ chức lớn, phát triển trong môi trường có quy chuẩn rõ",
+        "Tài sinh Sát = dùng nguồn lực để củng cố uy tín và sự phối hợp trong hệ thống",
+        "Tránh gồng đối đầu trực diện thay vì đi cùng nhịp chung",
+        "Tránh chỉ dựa vào lý thuyết thuần túy khi áp lực thực tế đang rất lớn",
     ],
 }
 
@@ -141,14 +141,14 @@ PATH_TONG_VUONG = {
 
 PATH_TONG_CUONG = {
     "path_id": "TÒNG_CƯỜNG",
-    "ten_viet": "Tòng Cường (theo Mẹ + Anh Em)",
-    "condition": "Ấn + Kiếp đều vượng (Mẹ + Anh Em đều mạnh)",
+    "ten_viet": "Tòng Cường (theo Nền Nâng Đỡ & Đồng Hành)",
+    "condition": "Ấn + Kiếp đều vượng (nền nâng đỡ + lực đồng hành đều mạnh)",
     "dung_than": ["Chính Ấn", "Thiên Ấn", "Tỷ Kiên", "Kiếp Tài"],
     "ky_than": ["Thực Thần", "Thương Quan", "Chính Tài", "Thiên Tài", "Chính Quan", "Thất Sát"],
     "ly_do_sach": (
-        "Mệnh có Ấn + Kiếp đều cực vượng — như được mẹ + anh em cùng nâng đỡ. "
-        "Tòng theo cường thần này. Dụng Ấn + Tỷ Kiếp. Kỵ Thực Thương (vì Kiêu Thần Ấn "
-        "gặp Thực Thần sẽ đoạt = phản đồ) + Tài Quan (đối đầu cường thần)."
+        "Mệnh có Ấn + Kiếp đều cực vượng — như có nền nâng đỡ + lực đồng hành cùng trợ sức. "
+        "Tòng theo cường thần này. Dụng Ấn + Tỷ Kiếp. Cần tiết chế Thực Thương (vì dễ xung nhịp "
+        "với Ấn đang quá mạnh) + Tài Quan (dễ va chạm với mạch khí chủ đạo)."
     ),
     "trich_dan": [
         {
@@ -172,7 +172,7 @@ PATH_TONG_CUONG = {
     "hanh_dong": [
         "Phát triển dựa vào học vấn + đồng đạo (cả Ấn + Tỷ)",
         "Tu học sâu, kết nối thầy + bạn đạo cùng đường",
-        "Tránh phát tiết quá đà (Thực Thương) — sẽ bị Kiêu đoạt",
+        "Tránh phát tiết quá đà (Thực Thương) — dễ bị kìm nhịp thể hiện",
         "Tránh kinh doanh lớn / quyền lực ngoài (Tài Quan đối đầu cường thần)",
     ],
 }

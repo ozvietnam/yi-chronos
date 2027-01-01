@@ -96,3 +96,14 @@ def test_tong_cach_api_returns_plain_dual_field() -> None:
     )
     assert resp.status_code == 200, resp.text
     assert "plain_dual" in resp.json()["tong_cach"]
+
+
+def test_tong_cach_paths_remove_feudal_stigma_keep_trich_dan() -> None:
+    from engine.bat_tu.tong_cach_route import ALL_TONG_PATHS
+
+    banned = ("phản đồ", "Mẹ + Anh Em", "mẹ + anh em", "dưới trướng", "tranh ăn", "Kiêu đoạt", "thất bại", "vô vọng")
+    for p in ALL_TONG_PATHS:
+        blob = " ".join([p["ten_viet"], p["condition"], p["ly_do_sach"], *p["hanh_dong"]])
+        for bad in banned:
+            assert bad not in blob, (p["path_id"], bad, blob)
+        assert p["trich_dan"], p["path_id"]
