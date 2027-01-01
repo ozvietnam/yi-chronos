@@ -1,0 +1,25 @@
+{
+  "book_id": "dong-y-ty-vi-luan-ly-cao-pd",
+  "title_vi": "Tỳ Vị Luận (Lý Cảo · Văn Uyên Các Tứ Khố Toàn Thư)",
+  "title_orig": "Ty Vi Luan (Ly Cao / Ly Dong Vien · Van Uyen Cac Tu Kho Toan Thu)",
+  "author": "Lý Cảo (Kim–Nguyên, Tứ Khố Toàn Thư)",
+  "author_vi": "Lý Cảo (tự Minh Chi, hiệu Đông Viên Lão Nhân, 1180–1251 · bản Văn Uyên Các Tứ Khố Toàn Thư)",
+  "era_vi": "Kim – Nguyên (Văn Uyên Các Tứ Khố Toàn Thư)",
+  "school": "dong_y_van_khi",
+  "subject_id": "kinh_dich",
+  "source_edition": "Văn bản công sản Văn Uyên Các Khâm Định Tứ Khố Toàn Thư — Tỳ Vị Luận (Nguyên Tự, Quyển Thượng, Trung, Hạ)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Tỳ Vị Luận của Lý Cảo (Đông Viên Lão Nhân) trên bản Văn Uyên Các Khâm Định Tứ Khố Toàn Thư: 38.861 ký tự (Nguyên Tự 288 + Quyển Thượng 10.758 + Quyển Trung 11.936 + Quyển Hạ 15.875 + 4 ngắt mục) / 2.333 dòng / 34.895 chữ Hán thông dụng cộng 174 chữ mở rộng vùng hiếm thứ nhất và 106 lượt chữ mở rộng vùng hiếm sâu hơn (tổng 35.175 chữ Hán), giữ nguyên một ô vuông khuyết chữ ở mục Uất Lý Nhân trong Thần Thánh Phục Khí Thang, bốn mặt chữ tổ hợp nét Tứ Khố xuất hiện tại 8 vị trí và ghi nhận đoạn sai trang khắc lặp lại hai mươi lăm dòng trong Quyển Trung kèm bốn dòng kết thật. Bao quát đầy đủ Nguyên Tự Kỷ Dậu (1249) của Nguyên Hiếu Vấn, học thuyết Bổ Thổ – Âm Hỏa – Cam Ôn Trừ Đại Nhiệt, các phương kinh điển (Bổ Trung Ích Khí Thang, Thăng Dương Ích Vị Thang, Thanh Thử Ích Khí Thang, Bán Hạ Bạch Truật Thiên Ma Thang, Cát Hoa Giải Tỉnh Thang, Chỉ Truật Hoàn) cùng ba bệnh án Quý Mão – Mậu Thân và Tỳ Vị Tương Lý Pháp – Tỉnh Ngôn Châm. Tủ sách Kinh Dịch & Triết Học · Đông Y Vận Khí.",
+  "bytes_utf8": 23763
+}
