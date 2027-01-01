@@ -2035,4 +2035,25 @@ describe("BatTuPanel: năm mục đời sống", () => {
       globalThis.fetch = prevFetch;
     }
   });
+
+  it("hiển thị ngăn kéo Lời hào Kinh Dịch (mặc định đóng, 0 chữ Hán) trên từng đại vận Hà Lạc (Đợt 427)", async () => {
+    const { default: BatTuPanel } = await import("./BatTuPanel.vue");
+    const h = document.createElement("div");
+    document.body.appendChild(h);
+    const a = createApp(BatTuPanel);
+    a.mount(h);
+    try {
+      await cho();
+      const boxes = h.querySelectorAll('[data-test="halac-loi-hao"]');
+      expect(boxes.length).toBeGreaterThan(0);
+      const first = boxes[0];
+      expect(first.hasAttribute("open")).toBe(false);
+      expect(first.textContent).toContain("Lời hào Kinh Dịch");
+      expect(first.textContent).toContain("Nghĩa dễ hiểu:");
+      expect(first.textContent).not.toMatch(/[\u4e00-\u9fff]/);
+    } finally {
+      a.unmount();
+      h.remove();
+    }
+  });
 });
