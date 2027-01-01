@@ -3726,7 +3726,7 @@
       "slug": "bat-tu-thuc-chung-tn1-tn11",
       "kind": "HISTORICAL_CASE",
       "school": "bat_tu",
-      "title_vi": "Tổng hợp thực chứng 11 thí nghiệm Bát Tự (TN1–TN11) & Khung ADR-0002",
+      "title_vi": "Tổng hợp 11 thực nghiệm Bát Tự & đối chiếu đa nguồn",
       "title_zh": "淵海子平・實證邊界與基準率",
       "cts_urn": "urn:yi:wikisource:tang-san-boc-dich:p25:11098-11133",
       "primary_source_url": "https://zh.wikisource.org/wiki/%E6%B7%B5%E6%B5%B7%E5%AD%90%E5%B9%B3",
@@ -3739,13 +3739,13 @@
         "DOI_NGAU_BIEN_PHAP"
       ],
       "source_quote_zh": "盖人之命，宜得中和之气，太过与不及同；中和之气为福厚，偏党之剋为灾殃。",
-      "summary_vi": "Đo lường trên lịch JPL DE440s (1900–2049), 386 lời bình Trích Thiên Tủy, 1.500 lá Hà Lạc, 10.000 cặp ghép đôi và 100 danh nhân lịch sử đã mất (<=2014): Bát Tự có cấu trúc toán–khí hậu thật (518.400 bộ, Kepler 2 tỷ số Hạ/Đông 1,06047x, Nạp Âm 60/60 song ánh Cục Tử Vi, SVD Điều hầu 70,56%), song tỷ lệ nền rất cao (17/39 Thần sát >=30%, 93,067% Hà Lạc có >=1 nhãn khen, 55,93% cặp ghép đôi được khen thuận) và 0/6 phép kiểm mù N=100 vượt Bonferroni (lực 80% đủ bác bỏ tiên tri cứng AUROC >= 0,7313). Giữ khung ADR-0002: kinh nghiệm cổ nhân có xác suất, trích dẫn đầy đủ và tôn trọng tác giả.",
-      "source_note_vi": "Trích gốc Uyên Hải Tử Bình (PUBLIC-DOMAIN, W01 rule-tsuh-09) kết hợp số liệu đo thật từ yi-bat-tu so-lieu-dot-1/2/3.json (28/12/2026, seed=20261228..20261230, MC=20.000, pytest 24/24 EXIT=0).",
+      "summary_vi": "Đo lường trên lịch JPL DE440s (1900–2049), 386 lời bình Trích Thiên Tủy, 1.500 lá Hà Lạc, 10.000 cặp ghép đôi và 100 danh nhân lịch sử đã mất (<=2014): Bát Tự có cấu trúc toán–khí hậu thật (518.400 bộ, Kepler 2 tỷ số Hạ/Đông 1,06047x, Nạp Âm 60/60 song ánh Cục Tử Vi, SVD Điều hầu 70,56%), song tỷ lệ nền rất cao (17/39 Thần sát >=30%, 93,067% Hà Lạc có >=1 nhãn khen, 55,93% cặp ghép đôi được khen thuận) và 0/6 phép kiểm mù N=100 vượt ngưỡng hiệu chỉnh đa kiểm định (lực 80% đủ bác bỏ tiên tri cứng có độ phân biệt >= 0,7313). Giữ khung đối chiếu đa nguồn: kinh nghiệm cổ nhân có xác suất, trích dẫn đầy đủ và tôn trọng tác giả.",
+      "source_note_vi": "Trích gốc Uyên Hải Tử Bình (PUBLIC-DOMAIN, nguyên lý Trung Hòa) kết hợp bộ số liệu thực chứng Bát Tự đã tái lập (đo ngày 28/12/2026, mô phỏng Monte Carlo 20.000 lần).",
       "author_context": {
         "era_vi": "Thực chứng hiện đại (2026) đối chiếu cổ thư Tống–Minh–Thanh",
-        "authors_vi": "Viện Bát Tự Thực Chứng (yi-bat-tu) · Khung liên viện ADR-0002",
-        "foundational_axioms_vi": "Phân biệt rạch ròi: cấu trúc toán–lịch pháp (đã chứng minh) vs lời phán định số phận cứng (đã bác bỏ ở ngưỡng AUROC >= 0,7313 trên N=100) vs kinh nghiệm xác suất vừa phải (AUROC 0,55–0,65 cần N ~ 236–2.119).",
-        "polemical_target_vi": "Chặn ảo giác tỷ lệ nền (Barnum), lỗi ngưỡng hậu nghiệm, tạo tác phân đoạn câu chuyện (TN10: đơn chi 18,18% vs đa chi 80,0%) và sai số đầu vào không chỉnh múi giờ lịch sử 1943–1975 miền Nam."
+        "authors_vi": "Viện Bát Tự Thực Chứng · Khung đối chiếu đa nguồn",
+        "foundational_axioms_vi": "Phân biệt rạch ròi: cấu trúc toán–lịch pháp (đã chứng minh) với lời phán định số phận cứng (đã bác bỏ ở ngưỡng độ phân biệt >= 0,7313 trên N=100) và kinh nghiệm xác suất vừa phải (mức phân biệt 0,55–0,65 cần cỡ mẫu N ~ 236–2.119).",
+        "polemical_target_vi": "Chặn ảo giác tỷ lệ nền (câu văn chung chung ai đọc cũng thấy đúng), lỗi chọn ngưỡng sau khi xem kết quả, tạo tác phân đoạn câu chuyện (đơn chi 18,18% so với đa chi 80,0%) và sai số đầu vào không chỉnh múi giờ lịch sử 1943–1975 miền Nam."
       },
       "lexicon_4col": [
         {
@@ -3778,10 +3778,10 @@
           "operator": "DOI_NGAU_BIEN_PHAP",
           "han_snippet": "太过与不及同",
           "implicit_premise_vi": "Không cực đoan theo hai hướng: không thần thánh hóa thành tiên tri cứng và cũng không phủ nhận sạch di sản cổ nhân chưa bị chứng minh sai.",
-          "modern_meaning_vi": "Tuân thủ ADR-0002: trình bày là kinh nghiệm cổ nhân có xác suất, trích dẫn đầy đủ tác giả, sách, quyển, trang."
+          "modern_meaning_vi": "Trình bày là kinh nghiệm cổ nhân có xác suất, trích dẫn đầy đủ tác giả, sách, quyển, trang."
         }
       ],
-      "epistemic_stop_boundary_vi": "Không dùng ngôn ngữ tiên tri cứng. Ở N=100 (50/50, SE0=0,0580, Bonferroni alpha=0,001667, lực 80%), phép kiểm bác bỏ tiên tri cứng (AUROC >= 0,7313); không cắt bỏ trích dẫn sách cổ chưa chứng minh sai (ADR-0002).",
+      "epistemic_stop_boundary_vi": "Không dùng ngôn ngữ tiên tri cứng. Ở N=100 (50/50, sai số chuẩn nền 0,0580, ngưỡng ý nghĩa sau hiệu chỉnh đa kiểm định 0,001667, lực 80%), phép kiểm bác bỏ tiên tri cứng (độ phân biệt >= 0,7313); không cắt bỏ trích dẫn sách cổ chưa chứng minh sai.",
       "discourse_claims": [
         {
           "claim_id": "clm-bt-tn-q1",
@@ -3801,7 +3801,7 @@
           "claim_id": "clm-bt-tn-e1",
           "claim_type": "EVIDENCE",
           "school": "bat_tu",
-          "statement_vi": "TN8–TN11 đo thật: mất 87,604% bit từ L0 xuống L4; Hà Lạc >=1 nhãn khen 93,067%; compatibility.py khen thuận 55,93% vs thử thách 7,44%; lệch giờ +2h lật 49,0% Dụng thần; TN10 phát hiện tạo tác phân đoạn (đơn chi 18,18% vs đa chi 80,0%).",
+          "statement_vi": "Kết quả đo thực nghiệm: mất 87,604% lượng thông tin từ 4 trụ gốc xuống nhãn Dụng thần; Hà Lạc có từ 1 nhãn khen trở lên đạt 93,067%; phép đối chiếu ghép đôi cho nhãn thuận 55,93% so với thử thách 7,44%; lệch giờ +2h lật 49,0% Dụng thần; kiểm tra phân đoạn câu chuyện ghi nhận đơn chi 18,18% so với đa chi 80,0%.",
           "source_urn": "urn:yi:wikisource:tang-san-boc-dich:p25:11098-11133",
           "source_quote_zh": "盖人之命，宜得中和之气，太过与不及同；中和之气为福厚，偏党之剋为灾殃。",
           "epistemic_tier": "TIER_B_MEASURED_CORPUS"
@@ -3810,7 +3810,7 @@
           "claim_id": "clm-bt-tn-ctr1",
           "claim_type": "COUNTER",
           "school": "bat_tu",
-          "statement_vi": "Bộ N=100 danh nhân lịch sử chưa ghi chính xác phút sinh (dùng trung bình 12 canh giờ) và chỉ đủ lực 80% bác bỏ AUROC >= 0,7313, chưa bác bỏ được xu hướng xác suất nhẹ (0,55–0,65).",
+          "statement_vi": "Bộ N=100 danh nhân lịch sử chưa ghi chính xác phút sinh (dùng trung bình 12 canh giờ) và chỉ đủ lực 80% bác bỏ độ phân biệt >= 0,7313, chưa bác bỏ được xu hướng xác suất nhẹ (0,55–0,65).",
           "epistemic_tier": "TIER_B_MEASURED_CORPUS"
         },
         {
@@ -3826,7 +3826,7 @@
           "from_claim_id": "clm-bt-tn-e1",
           "to_claim_id": "clm-bt-tn-c1",
           "relation": "SUPPORTS",
-          "rationale_vi": "Số liệu thực nghiệm TN1–TN11 chứng minh cả phần cấu trúc thật lẫn tỷ lệ nền cao."
+          "rationale_vi": "Số liệu 11 thực nghiệm Bát Tự chứng minh cả phần cấu trúc thật lẫn tỷ lệ nền cao."
         },
         {
           "from_claim_id": "clm-bt-tn-c1",
@@ -3838,7 +3838,7 @@
           "from_claim_id": "clm-bt-tn-ctr1",
           "to_claim_id": "clm-bt-tn-c1",
           "relation": "OPPOSES",
-          "rationale_vi": "Giữ trung thực về giới hạn lực thống kê N=100 theo ADR-0002."
+          "rationale_vi": "Giữ trung thực về giới hạn lực thống kê N=100 theo nguyên tắc đối chiếu đa nguồn."
         },
         {
           "from_claim_id": "clm-bt-tn-rev1",
@@ -3849,8 +3849,8 @@
       ],
       "image_schema": {
         "schema_type": "OBSERVER_MIRROR",
-        "title_vi": "Tháp thực chứng TN1–TN11: Nền toán thật ↔ Tỷ lệ nền & Giới hạn N=100",
-        "source_image_vi": "518.400 bộ · Mất 87,6% bit · 0/6 vượt Bonferroni (N=100)",
+        "title_vi": "Tháp thực chứng 11 phép đo: Nền toán ↔ Tỷ lệ nền (N=100)",
+        "source_image_vi": "518.400 bộ · Mất 87,6% bit · 0/6 vượt đa kiểm định (N=100)",
         "nodes": [
           {
             "label_vi": "Lịch JPL 518.4k",
@@ -3861,11 +3861,11 @@
             "role": "song ánh Cục TV"
           },
           {
-            "label_vi": "Nén L4 + Barnum",
+            "label_vi": "Nén nhãn, lời mẫu",
             "role": "mất 87,6% bit"
           },
           {
-            "label_vi": "N=100 & ADR-0002",
+            "label_vi": "N=100 & đa nguồn",
             "role": "tôn trọng trích dẫn"
           }
         ],
@@ -3888,7 +3888,7 @@
         ],
         "structural_mappings": [
           {
-            "ancient": "Tỷ lệ nền & Barnum",
+            "ancient": "Tỷ lệ nền & câu văn chung",
             "modern": "17/39 Thần sát >=30%, 93,07% Hà Lạc, 55,93% ghép đôi thuận"
           },
           {
