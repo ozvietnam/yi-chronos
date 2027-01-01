@@ -96,7 +96,7 @@ function fmtDateTime(iso) {
       <button class="apply-btn" @click="load" :disabled="loading">{{ loading ? "..." : "Vẽ" }}</button>
     </div>
 
-    <p v-if="errorMsg" class="status-message error">{{ errorMsg }}</p>
+    <p v-if="errorMsg" class="status-message error" role="alert">{{ errorMsg }}</p>
 
     <ul v-if="data" class="lr-list">
       <li v-for="r in data.returns" :key="r.index"

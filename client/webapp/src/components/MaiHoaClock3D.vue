@@ -780,7 +780,7 @@ watch(
           </div>
           <p class="cast-status">{{ castStatus }}</p>
           <p v-if="lucHaoLoading" class="cast-status">Đang đồng bộ dữ liệu Lục Hào...</p>
-          <p v-if="lucHaoError" class="cast-error">{{ lucHaoError }}</p>
+          <p v-if="lucHaoError" class="cast-error" role="alert">{{ lucHaoError }}</p>
         </div>
         <template v-if="maiHoaState">
         <div class="formula-item">

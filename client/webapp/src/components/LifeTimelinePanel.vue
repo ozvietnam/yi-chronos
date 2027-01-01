@@ -203,7 +203,7 @@ function fmtAge(age) {
       </button>
     </div>
 
-    <p v-if="errorMsg" class="status-message error">{{ errorMsg }}</p>
+    <p v-if="errorMsg" class="status-message error" role="alert">{{ errorMsg }}</p>
 
     <template v-if="data">
       <div class="timeline-controls">

@@ -107,7 +107,7 @@ watch(() => diepCount.value, () => load());
       </button>
     </div>
 
-    <p v-if="errorMsg" class="status-message error">{{ errorMsg }}</p>
+    <p v-if="errorMsg" class="status-message error" role="alert">{{ errorMsg }}</p>
 
     <template v-if="data">
       <div class="d-meta">
