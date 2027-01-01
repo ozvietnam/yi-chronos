@@ -45,14 +45,28 @@ def test_master_index_section_34_matches_live_repo() -> None:
         "#1983", "ca9338b88",
         "#1984", "2060f4ee0",
         "EXPECTED_FILES=393",
-        "299",
+        "#1957", "3711caadc",
+        "#1886", "db41baaf5",
+        "#1889", "1e5a468da",
+        "#1895", "bd1618151",
+        "#1906", "9a74a0627",
+        "#491", "daa2801e1",
+        "299", "35",
         "0,6754 → 0,4432",
         "16/600 → 103/600",
+        "2,1206 → 2,2896",
+        "3,773% → 0,163%",
         "namAmLich.js",
         "438/438",
+        "0057",
     ):
         assert tok in sec34, f"Missing token {tok!r} in Section 34"
 
+    monographs = [
+        p for p in (ROOT / "docs/nghien-cuu-tu-vi").glob("[0-9][0-9]-*.md")
+        if not p.name.startswith("00-")
+    ]
+    assert len(monographs) >= 86
     assert (ROOT / "docs/nghien-cuu-tu-vi/86-KIEM-DINH-DA-BIEN-HOLISTIC-N600-WIKIDATA.md").is_file()
     assert (ROOT / "client/webapp/src/lib/namAmLich.js").is_file()
 
@@ -77,8 +91,12 @@ def test_master_index_section_34_matches_live_repo() -> None:
 
     gk = json.loads((ROOT / "data/tu_vi/goc_khi.json").read_text(encoding="utf-8"))
     khong_dan = gk["khong_dan"]["so"]
+    by_vi = collections.Counter(x["vi"] for x in khong_dan)
     assert len(khong_dan) <= 71
-    assert sum(1 for x in khong_dan if x["vi"] == "chua_ro") <= 10
+    assert by_vi["chua_ro"] <= 10
+    assert by_vi["nguoc"] <= 31
+    assert by_vi["so_dem"] <= 19
+    assert by_vi["di_kem"] <= 11
 
     giu_spec = importlib.util.spec_from_file_location(
         "test_cong_tu_vi_co_nguoi_goi",
