@@ -422,6 +422,8 @@ BOOK_TITLES = {
     "nhan-tuong-cooley-1902-pd": "Charles Horton Cooley · Bản Tính Người & Trật Tự Xã Hội (1902 · New York)",
     "nhan-tuong-tuan-tu-le-luan-pd": "Tuân Tử · Lễ Luận Thiên — Chừng Mực & Dưỡng Giác Quan (Wikisource)",
     "nhan-tuong-tarde-1903-pd": "Gabriel Tarde · Quy Luật Bắt Chước (1903 / gốc Pháp 1890 · New York)",
+    "nhan-tuong-tuan-tu-nhac-luan-pd": "Tuân Tử · Nhạc Luận Thiên — Thanh Âm & Khí Huyết Hòa Bình (Wikisource)",
+    "nhan-tuong-baldwin-1906-pd": "James Mark Baldwin · Cái Tôi Thói Quen (1906 / gốc 1897 · New York)",
     # Tổng tập thực chứng tự chủ (PUBLIC-DOMAIN, 100% nghiên cứu YI-Chronos — 6/6 PDF)
     "bat-tu-thuc-chung-tong-hop": "Bát Tự Thực Chứng — Tổng Tập 40 Chuyên Khảo (v15.0)",
     "trach-nhat-xong-dat-tet-2027": "Trạch Nhật, Xuất Hành & Xông Đất Tết Đinh Mùi 2027 (Thực Chứng)",
@@ -693,6 +695,8 @@ BOOK_CATEGORIES = {
     "nhan-tuong-cooley-1902-pd": "Nhân Tướng Học",
     "nhan-tuong-tuan-tu-le-luan-pd": "Nhân Tướng Học",
     "nhan-tuong-tarde-1903-pd": "Nhân Tướng Học",
+    "nhan-tuong-tuan-tu-nhac-luan-pd": "Nhân Tướng Học",
+    "nhan-tuong-baldwin-1906-pd": "Nhân Tướng Học",
     "bat-tu-thuc-chung-tong-hop": "Tứ Trụ — Bát Tự",
     "trach-nhat-xong-dat-tet-2027": "Lịch — Phong Thuỷ",
 }

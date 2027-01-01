@@ -1,4 +1,4 @@
-// Danh mục tường minh 204 ấn phẩm PDF cổ điển công cộng (102 Á Đông · 102 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
+// Danh mục tường minh 206 ấn phẩm PDF cổ điển công cộng (103 Á Đông · 103 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
 export const PDF_CATALOG = [
   {
     "id": "nhan-tuong-linh-khu-ngu-sac-pd",
@@ -1223,5 +1223,17 @@ export const PDF_CATALOG = [
     "tradition": "tay",
     "title": "Tarde · Bắt Chước (1903)",
     "sub": "8 tr A5 · Từ trong ra ngoài, trí nhớ cơ bắp & nề nếp bền"
+  },
+  {
+    "id": "nhan-tuong-tuan-tu-nhac-luan-pd",
+    "tradition": "dong",
+    "title": "Tuân Tử · Nhạc Luận Thiên",
+    "sub": "8 tr A5 · Thanh âm tiết tấu, trung hòa & khí huyết êm"
+  },
+  {
+    "id": "nhan-tuong-baldwin-1906-pd",
+    "tradition": "tay",
+    "title": "Baldwin · Thói Quen (1906)",
+    "sub": "8 tr A5 · Cái tôi thói quen, khí chất–môi trường & tự chủ"
   }
 ];

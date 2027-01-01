@@ -1129,6 +1129,17 @@ const BRIDGES = [
     westView: "Một cử chỉ rất khẽ cũng lan tỏa tâm trạng quanh mình; nề nếp bền vững luôn đi xa hơn làn sóng mốt nhất thời.",
     action: "Hôm nay giữ vai thả lỏng khi chào hỏi từ đầu đến cuối cuộc gặp và chăm sóc bữa ăn, ánh sáng phòng làm việc.",
   },
+  {
+    id: "nhac-luan-baldwin",
+    short: "Thanh âm & Cái tôi thói quen",
+    eastSource: "Tuân Tử · Nhạc Luận Thiên",
+    eastQuote: "“Niềm vui phát ra thành âm giọng và hiện lên trong cử động; hòa hợp bền vững đi cùng trật tự rõ ràng.”",
+    eastView: "Giữ tiết tấu vừa vặn khiến tâm trong, mắt tai sáng và khí huyết êm hòa suốt ngày dài.",
+    westSource: "James Mark Baldwin (1906)",
+    westQuote: "“Mọi kết quả luôn đến từ cả hai yếu tố — khí chất tự nhiên và môi trường xã hội — cộng thêm sự tự chủ.”",
+    westView: "Cúi đầu hay cử động lúng túng chỉ là nét ngại ngùng thoáng qua; lòng đồng cảm trưởng thành mở rộng góc nhìn.",
+    action: "Hôm nay nghe vài phút nhạc chậm thư giãn giữa giờ làm và giữ một thói quen nói chậm, rõ nhịp.",
+  },
 ];
 
 const selectedId = ref("fold");

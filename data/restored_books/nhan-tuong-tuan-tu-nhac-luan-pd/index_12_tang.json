@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-tuan-tu-nhac-luan-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Tuân Tử · Nhạc Luận Thiên về thanh âm, cử động, nhịp điệu trung hòa, điều tiết cảm xúc và hài hòa giữa ấm áp với ranh giới.",
+  "monographs": [
+    {
+      "slug": "xyl-01-vui-hien-qua-am-va-dong",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Niềm vui tất yếu phát ra thành âm giọng và hiện lên trong từng cử động",
+      "title_zh": "樂論篇 · 聲音動靜",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=荀子/樂論篇&oldid=367117",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "夫樂者，樂也，人情之所必不免也，故人不能無樂。樂則必發於聲音，形於動静，而人之道，聲音、動静、性術之變盡是矣。",
+      "summary_vi": "Đoạn mở đầu đẹp hiếm có nối liền tâm trạng, thanh âm và dáng đi: người vui thật tự khắc nhẹ giọng và thoáng tay, nên đọc thái độ hiện tại luôn cần nghe cả giọng lẫn cử động sống thay vì chỉ soi nét mặt tĩnh.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Tuân Tử · Nhạc Luận Thiên, zh.wikisource.org). Chỉ dùng để hiểu mối liên hệ giữa niềm vui lành mạnh, âm giọng điều độ, cử động nhịp nhàng, sự thanh lọc tâm trí và hài hòa trong cộng đồng — không thay thế chẩn đoán y khoa hay đoán mệnh. Không quy chụp người ít cười hay giọng trầm là thiếu niềm vui sống.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Tuân Huống · zh.wikisource.org, revid=367117)",
+        "authors_vi": "Tuân Tử · Nhạc Luận Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Niềm vui là phần tất yếu của lòng người và luôn biểu lộ qua âm giọng lẫn cử động; âm điệu hay là vui mà không buông thả, rõ ràng mà không rối, khơi gợi điều thiện; âm nhạc lành mạnh là trục cân bằng trung hòa của tâm trạng; khi tinh thần thanh thoát và nếp sống chín chắn thì mắt tai sáng rõ, khí huyết êm hòa; lấy lý lẽ sáng điều tiết ham muốn thì vui mà không loạn; nhạc giúp lòng người hòa hợp, lễ giúp ranh giới rõ ràng.",
+        "polemical_target_vi": "Kìm nén cảm xúc tự nhiên đến cứng nhắc, hoặc để âm thanh và sự phấn khích ồn ào quá đà làm lệch nhịp hơi thở, ánh mắt và hành vi."
+      }
+    },
+    {
+      "slug": "xyl-02-am-vui-ma-khong-buong-tha",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Âm thanh vừa vui tươi không buông thả, vừa rõ ràng mà gợi lên điều thiện lành",
+      "title_zh": "樂論篇 · 樂而不流",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=荀子/樂論篇&oldid=367117",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "使其聲足以樂而不流，使其文足以辨而不諰，使其曲直、繁省、廉肉、節奏足以感動人之善心",
+      "summary_vi": "Thước đo tinh tế cho giọng nói dễ mến: có sức sống ấm áp khiến người nghe nhẹ lòng, phát âm rành mạch dễ hiểu và nhịp ngắt hợp lý — không quá gắt cũng không kéo lê ủ rũ.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Tuân Tử · Nhạc Luận Thiên, zh.wikisource.org). Chỉ dùng để hiểu mối liên hệ giữa niềm vui lành mạnh, âm giọng điều độ, cử động nhịp nhàng, sự thanh lọc tâm trí và hài hòa trong cộng đồng — không thay thế chẩn đoán y khoa hay đoán mệnh. Tập trung vào sự rõ ràng và ấm áp, không ép ai theo một chuẩn giọng cố định.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Tuân Huống · zh.wikisource.org, revid=367117)",
+        "authors_vi": "Tuân Tử · Nhạc Luận Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Niềm vui là phần tất yếu của lòng người và luôn biểu lộ qua âm giọng lẫn cử động; âm điệu hay là vui mà không buông thả, rõ ràng mà không rối, khơi gợi điều thiện; âm nhạc lành mạnh là trục cân bằng trung hòa của tâm trạng; khi tinh thần thanh thoát và nếp sống chín chắn thì mắt tai sáng rõ, khí huyết êm hòa; lấy lý lẽ sáng điều tiết ham muốn thì vui mà không loạn; nhạc giúp lòng người hòa hợp, lễ giúp ranh giới rõ ràng.",
+        "polemical_target_vi": "Kìm nén cảm xúc tự nhiên đến cứng nhắc, hoặc để âm thanh và sự phấn khích ồn ào quá đà làm lệch nhịp hơi thở, ánh mắt và hành vi."
+      }
+    },
+    {
+      "slug": "xyl-03-truc-can-bang-trung-hoa",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Nhạc lành mạnh là thước cân bằng lớn giúp điều hòa cảm xúc của mọi người",
+      "title_zh": "樂論篇 · 中和之紀",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=荀子/樂論篇&oldid=367117",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "故樂者，天下之大齊也，中和之紀也，人情之所必不免也。",
+      "summary_vi": "Mọi lúc thấy vai căng, đầu óc rối hay hơi thở nông, vài phút hít thở theo nhịp nhạc chậm êm là cách dễ nhất đưa hệ thần kinh trở về vùng trung hòa sáng rõ.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Tuân Tử · Nhạc Luận Thiên, zh.wikisource.org). Chỉ dùng để hiểu mối liên hệ giữa niềm vui lành mạnh, âm giọng điều độ, cử động nhịp nhàng, sự thanh lọc tâm trí và hài hòa trong cộng đồng — không thay thế chẩn đoán y khoa hay đoán mệnh. Gợi ý thư giãn đời thường, không thay thế điều trị tâm lý hay y khoa.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Tuân Huống · zh.wikisource.org, revid=367117)",
+        "authors_vi": "Tuân Tử · Nhạc Luận Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Niềm vui là phần tất yếu của lòng người và luôn biểu lộ qua âm giọng lẫn cử động; âm điệu hay là vui mà không buông thả, rõ ràng mà không rối, khơi gợi điều thiện; âm nhạc lành mạnh là trục cân bằng trung hòa của tâm trạng; khi tinh thần thanh thoát và nếp sống chín chắn thì mắt tai sáng rõ, khí huyết êm hòa; lấy lý lẽ sáng điều tiết ham muốn thì vui mà không loạn; nhạc giúp lòng người hòa hợp, lễ giúp ranh giới rõ ràng.",
+        "polemical_target_vi": "Kìm nén cảm xúc tự nhiên đến cứng nhắc, hoặc để âm thanh và sự phấn khích ồn ào quá đà làm lệch nhịp hơi thở, ánh mắt và hành vi."
+      }
+    },
+    {
+      "slug": "xyl-04-tam-trong-mat-tai-sang",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Khi nhịp sống hài hòa thì tâm trong, hành vi chín chắn, mắt tai sáng và khí huyết êm",
+      "title_zh": "樂論篇 · 血氣和平",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=荀子/樂論篇&oldid=367117",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "故樂行而志清，禮脩而行成，耳目聰明，血氣和平",
+      "summary_vi": "Bốn tầng kết quả rất thực tế của lối sống cân bằng: tâm trí bớt nhiễu, hành động gọn gàng, sự chú ý sắc nét và vẻ mặt tươi khỏe — đúng tinh thần Khí sắc nuôi từ nhịp sống.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Tuân Tử · Nhạc Luận Thiên, zh.wikisource.org). Chỉ dùng để hiểu mối liên hệ giữa niềm vui lành mạnh, âm giọng điều độ, cử động nhịp nhàng, sự thanh lọc tâm trí và hài hòa trong cộng đồng — không thay thế chẩn đoán y khoa hay đoán mệnh. Chỉ phản ánh tương quan sinh hoạt điều độ, không chẩn đoán huyết áp hay bệnh lý.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Tuân Huống · zh.wikisource.org, revid=367117)",
+        "authors_vi": "Tuân Tử · Nhạc Luận Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Niềm vui là phần tất yếu của lòng người và luôn biểu lộ qua âm giọng lẫn cử động; âm điệu hay là vui mà không buông thả, rõ ràng mà không rối, khơi gợi điều thiện; âm nhạc lành mạnh là trục cân bằng trung hòa của tâm trạng; khi tinh thần thanh thoát và nếp sống chín chắn thì mắt tai sáng rõ, khí huyết êm hòa; lấy lý lẽ sáng điều tiết ham muốn thì vui mà không loạn; nhạc giúp lòng người hòa hợp, lễ giúp ranh giới rõ ràng.",
+        "polemical_target_vi": "Kìm nén cảm xúc tự nhiên đến cứng nhắc, hoặc để âm thanh và sự phấn khích ồn ào quá đà làm lệch nhịp hơi thở, ánh mắt và hành vi."
+      }
+    },
+    {
+      "slug": "xyl-05-lay-duong-sang-dieu-tiet",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Dùng lý lẽ sáng điều tiết ham muốn thì vui mà chẳng rối; chạy theo ham muốn thì rối mà chẳng vui",
+      "title_zh": "樂論篇 · 以道制欲",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=荀子/樂論篇&oldid=367117",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "以道制欲，則樂而不亂；以欲忘道，則惑而不樂。",
+      "summary_vi": "Câu nói ngắn gọn phá giải cơn mệt mỏi thời hiện đại: càng buông theo kích thích ngắn hạn càng dễ bồn chồn; giữ một nhịp sinh hoạt sáng rõ giúp niềm vui kéo dài và ánh mắt đỡ mỏi.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Tuân Tử · Nhạc Luận Thiên, zh.wikisource.org). Chỉ dùng để hiểu mối liên hệ giữa niềm vui lành mạnh, âm giọng điều độ, cử động nhịp nhàng, sự thanh lọc tâm trí và hài hòa trong cộng đồng — không thay thế chẩn đoán y khoa hay đoán mệnh. Khuyến khích tự điều tiết lành mạnh thay vì cấm đoán khắc nghiệt.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Tuân Huống · zh.wikisource.org, revid=367117)",
+        "authors_vi": "Tuân Tử · Nhạc Luận Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Niềm vui là phần tất yếu của lòng người và luôn biểu lộ qua âm giọng lẫn cử động; âm điệu hay là vui mà không buông thả, rõ ràng mà không rối, khơi gợi điều thiện; âm nhạc lành mạnh là trục cân bằng trung hòa của tâm trạng; khi tinh thần thanh thoát và nếp sống chín chắn thì mắt tai sáng rõ, khí huyết êm hòa; lấy lý lẽ sáng điều tiết ham muốn thì vui mà không loạn; nhạc giúp lòng người hòa hợp, lễ giúp ranh giới rõ ràng.",
+        "polemical_target_vi": "Kìm nén cảm xúc tự nhiên đến cứng nhắc, hoặc để âm thanh và sự phấn khích ồn ào quá đà làm lệch nhịp hơi thở, ánh mắt và hành vi."
+      }
+    },
+    {
+      "slug": "xyl-06-hoa-hop-va-ton-trong-ranh-gioi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Nhạc là sự hòa hợp bền vững; lễ là trật tự rõ ràng không thay đổi",
+      "title_zh": "樂論篇 · 和與理",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=荀子/樂論篇&oldid=367117",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "且樂也者，和之不可變者也；禮也者，理之不可易者也。",
+      "summary_vi": "Cặp đôi hoàn chỉnh cho mọi mối quan hệ lành mạnh: vừa có sự ấm áp đồng điệu (hòa), vừa giữ rõ giới hạn tôn trọng riêng tư (lý) — khớp sâu với cặp yếu tố tự chủ & đồng cảm của Baldwin (#206).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Tuân Tử · Nhạc Luận Thiên, zh.wikisource.org). Chỉ dùng để hiểu mối liên hệ giữa niềm vui lành mạnh, âm giọng điều độ, cử động nhịp nhàng, sự thanh lọc tâm trí và hài hòa trong cộng đồng — không thay thế chẩn đoán y khoa hay đoán mệnh. Tránh hiểu nhầm 'hòa' là nể nang im lặng hay đánh mất chính kiến cá nhân.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Tuân Huống · zh.wikisource.org, revid=367117)",
+        "authors_vi": "Tuân Tử · Nhạc Luận Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Niềm vui là phần tất yếu của lòng người và luôn biểu lộ qua âm giọng lẫn cử động; âm điệu hay là vui mà không buông thả, rõ ràng mà không rối, khơi gợi điều thiện; âm nhạc lành mạnh là trục cân bằng trung hòa của tâm trạng; khi tinh thần thanh thoát và nếp sống chín chắn thì mắt tai sáng rõ, khí huyết êm hòa; lấy lý lẽ sáng điều tiết ham muốn thì vui mà không loạn; nhạc giúp lòng người hòa hợp, lễ giúp ranh giới rõ ràng.",
+        "polemical_target_vi": "Kìm nén cảm xúc tự nhiên đến cứng nhắc, hoặc để âm thanh và sự phấn khích ồn ào quá đà làm lệch nhịp hơi thở, ánh mắt và hành vi."
+      }
+    }
+  ]
+}
