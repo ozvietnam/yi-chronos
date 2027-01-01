@@ -13,7 +13,7 @@ from engine.yi_library import restored_books, unified_catalog
 
 _ROOT = Path(__file__).resolve().parents[1]
 _CJK_RE = re.compile(
-    r"[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uac00-\ud7af\ue000-\uf8ff\U00020000-\U000323af\U0001d300-\U0001d35f]"
+    r"[\u2e80-\u2eff\u2ff0-\u2fff\u3000-\u303f\u31c0-\u31ef\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uac00-\ud7af\ue000-\uf8ff\U00020000-\U000323af\U0001d300-\U0001d35f]"
 )
 _CAMPBELL_RE = re.compile(r"campbell|your[-_ ]days[-_ ]are[-_ ]numbered", re.IGNORECASE)
 _DEV_LEAK_RE = re.compile(
@@ -260,3 +260,12 @@ def test_w177_domain_accuracy_and_scholarly_notes() -> None:
         "Lộc □",
     ):
         assert req in tsb, f"Missing marker in Đồ Thư Biên Q.102-103: {req}"
+
+    client = TestClient(app)
+    r_missing = client.get("/api/library/restored-books/khong-ton-tai-w177-pd/content")
+    assert r_missing.status_code == 200
+    assert r_missing.json().get("status") == "not_found"
+
+    r_bad_page = client.get("/api/library/restored-books/kinh-dich-dai-doi-le-ky-pd/content?page=99")
+    assert r_bad_page.status_code == 200
+    assert r_bad_page.json().get("status") == "not_found"
