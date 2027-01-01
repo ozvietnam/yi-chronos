@@ -1,4 +1,4 @@
-// Danh mục tường minh 126 ấn phẩm PDF cổ điển công cộng (63 Á Đông · 63 Phương Tây · trọn 20/20 Luận Ngữ).
+// Danh mục tường minh 128 ấn phẩm PDF cổ điển công cộng (64 Á Đông · 64 Phương Tây · trọn 20/20 Luận Ngữ).
 export const PDF_CATALOG = [
   {
     "id": "nhan-tuong-linh-khu-ngu-sac-pd",
@@ -755,5 +755,17 @@ export const PDF_CATALOG = [
     "tradition": "tay",
     "title": "René Descartes · Phương Pháp (1903)",
     "sub": "8 tr A5 · Tránh định kiến, tách lớp, rà soát đủ & tự sửa mình"
+  },
+  {
+    "id": "nhan-tuong-tuan-tu-chinh-danh-pd",
+    "tradition": "dong",
+    "title": "Tuân Tử · Chính Danh",
+    "sub": "8 tr A5 · Gọi đúng tên thật, nhân–học–công & thận trọng lời nói"
+  },
+  {
+    "id": "nhan-tuong-bacon-novum-organum-1901-pd",
+    "tradition": "tay",
+    "title": "Francis Bacon · Novum Organum (1901)",
+    "sub": "8 tr A5 · Bốn ảo ảnh nhận thức, nhãn từ mơ hồ & thiên kiến xác nhận"
   }
 ];
