@@ -1,0 +1,25 @@
+{
+  "book_id": "kinh-dich-nhan-vat-chi-luu-thieu-pd",
+  "title_vi": "Nhân Vật Chí Toàn Biên (Khâm Định Tứ Khố · Lưu Thiệu & Chú Lưu Bỉnh · 12 Thiên)",
+  "title_orig": "Nhan Vat Chi Toan Bien (Kham Dinh Tu Kho · Luu Thieu & Chu Luu Binh · 12 Thien)",
+  "author": "Lưu Thiệu · Lưu Bỉnh chú",
+  "author_vi": "Lưu Thiệu (Tào Ngụy) soạn · Lưu Bỉnh (Bắc Ngụy) chú · Khâm Định Tứ Khố Toàn Thư",
+  "era_vi": "Tam Quốc Tào Ngụy · Đôn Hoàng Lưu Bỉnh chú · 3 Quyển 12 Thiên + 2 Hậu Tự",
+  "school": "dich_hoc",
+  "subject_id": "kinh_dich",
+  "source_edition": "Nhân Vật Chí (Khâm Định Tứ Khố Toàn Thư · Tử Bộ Tạp Gia Loại · Đề Yếu + 3 Quyển 12 Thiên + Hậu Tự Vương Tam Tỉnh & Văn Khoan Phu)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Nhân Vật Chí của Lưu Thiệu kèm nguyên chú Lưu Bỉnh trên bản Khâm Định Tứ Khố Toàn Thư (Đề Yếu Càn Long 41 + Nguyên Tự + 3 Quyển Thượng Trung Hạ đủ 12 thiên từ Cửu Trưng đến Thích Tranh + 2 Hậu Tự): toàn tập đạt 26.834 ký tự (26.835 gồm xuống dòng cuối) trên 60 dòng với 24.543 chữ Hán (chính văn Lưu Thiệu 12.945 ký tự), 14 ô khuyết chữ (chính văn 8 ô). Khối nội dung 3 quyển dài 25.489 ký tự / 39 dòng / 23.323 chữ Hán (Thượng 7.902, Trung 9.480, Hạ 8.105). Hệ thống hóa Ngũ Hành Nhân Tướng, Thần Cốt – Khí Sắc – Tình Thái, 12 Thể Biệt, Tam Tài 12 Lưu Nghiệp, Biện Chứng 4-9-7-3-6-8 ở Tài Lý, Công thức Tam Phần Anh Hùng (Trương Lương – Hàn Tín – Lưu Bang), Bát Quan, Thất Mậu Tâm Tiểu Chí Đại, Triết học Bất Tranh Quẻ Tụng và khảo đính Giản Sướng nhi Minh Khải của Văn Khoan Phu. Tủ sách Kinh Dịch & Triết học.",
+  "bytes_utf8": 46471
+}

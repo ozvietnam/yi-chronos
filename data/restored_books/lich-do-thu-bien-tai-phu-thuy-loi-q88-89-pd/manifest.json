@@ -1,0 +1,25 @@
+{
+  "book_id": "lich-do-thu-bien-tai-phu-thuy-loi-q88-89-pd",
+  "title_vi": "Đồ Thư Biên Quyển 88–89 (Tài Phú Quốc Kế, Hải Tào Vận & 28 Tú Phân Dã – Sản Vật Chư Phiên)",
+  "title_orig": "Do Thu Bien Quyen 88-89 (Tai Phu Quoc Ke, Hai Tao Van & 28 Tu Phan Da - San Vat Chu Phien)",
+  "author": "Chương Hoàng",
+  "author_vi": "Chương Hoàng (Minh) biên soạn · Khâm Định Tứ Khố Toàn Thư",
+  "era_vi": "Minh (Đồ Thư Biên · Tử Bộ Loại Thư Loại)",
+  "school": "phong_thuy",
+  "subject_id": "lich_phong_thuy",
+  "source_edition": "Đồ Thư Biên (Khâm Định Tứ Khố Toàn Thư · Quyển 88–89 · Tử Bộ Loại Thư Loại)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Đồ Thư Biên Quyển 88–89 của Chương Hoàng trên bản Khâm Định Tứ Khố Toàn Thư: gộp chung đạt 39.464 ký tự (39.465 gồm xuống dòng cuối) trên 371 dòng với 36.410 chữ Hán (36.172 thông dụng, 130 A, 99 B, 7 C, 2 D), 46 ô vuông khuyết chữ (thuần văn 32.469 ký tự / 40 ô vuông). Quyển 88 (Tài Phú Quốc Kế & Hải Tào Vận) dài 23.928 ký tự / 138 dòng / 23.397 chữ Hán / 13 ô vuông; Quyển 89 (Cống Vật, 28 Tú Phân Dã & Sản Vật 13 Tỉnh) dài 15.535 ký tự / 233 dòng / 13.013 chữ Hán / 33 ô vuông cùng 868 tiểu chú địa danh. Hệ thống hóa Chu Quan 11 Ty Lượng Nhập Vi Xuất, Đại Minh Hội Điển 60,5 triệu nhân khẩu, Diêm Pháp Diệp Kỳ, 5 phép Hải Tào Vận và Khinh Tê 16-26-36, cống phẩm An Nam – Cổ Thành – Chân Lạp – Xiêm La, Bát Phong 8 phương, 12 Thứ – 28 Tú Phân Dã và bản đồ thổ sản 13 tỉnh. Tủ sách Lịch Pháp & Phong Thủy.",
+  "bytes_utf8": 42566
+}
