@@ -135,7 +135,7 @@ const QUESTIONS = [
   },
   {
     id: "cuu-dung-o-nha",
-    prompt: "Theo cổ học Á Đông, khi ở nhà nghỉ ngơi riêng tư vẫn bắt buộc phải giữ khuôn dáng nghiêm trang cứng nhắc như ngoài triều đình không?",
+    prompt: "Theo cổ học Á Đông, khi ở nhà nghỉ ngơi riêng tư vẫn bắt buộc phải giữ khuôn dáng nghiêm trang cứng nhắc như khi họp trang trọng không?",
     answer: false,
     sourceVi: "Lễ Ký · Ngọc Tảo (Cửu dung)",
     explainVi:
