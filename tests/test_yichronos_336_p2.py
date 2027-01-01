@@ -19,7 +19,7 @@ def test_calendar_convert_lunar_rejects_out_of_range_years(bad_dt: str) -> None:
     assert "1850–2149" in str(r.json().get("detail", ""))
 
 
-def test_calendar_convert_lunar_invalid_leap_month_returns_422_vietnamese() -> None:
+def test_calendar_convert_lunar_invalid_leap_month_returns_400_vietnamese() -> None:
     r = client.post(
         "/api/calendar-convert",
         json={

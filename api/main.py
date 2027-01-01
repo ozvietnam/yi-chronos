@@ -2685,11 +2685,18 @@ class DongYRequest(BaseModel):
     _norm_gender = field_validator("gender", mode="before")(normalize_gender_nfc)
 
 
+_VN_TZ = timezone(timedelta(hours=7))
+
+
+def _current_year_vn() -> int:
+    return datetime.now(_VN_TZ).year
+
+
 class MonthlyHealthRequest(BaseModel):
     birth_datetime_local: str
     timezone: str = "Asia/Ho_Chi_Minh"
     gender: str = "nam"
-    year: int = 2026
+    year: int = Field(default_factory=_current_year_vn, ge=1900, le=2100)
 
     _norm_gender = field_validator("gender", mode="before")(normalize_gender_nfc)
 
@@ -3358,11 +3365,23 @@ def ky_mon_cell_deep(request: KyMonCellDeepRequest) -> dict[str, object]:
 
     Trả về: mon_deep + tinh_deep + than_deep + triple_combo (nếu có) + overall.
     """
+    import unicodedata
     from engine.ky_mon import interpret_cell_deep
+    from engine.ky_mon.constants import CUNG_VN
     from engine.ky_mon.public_sanitize import sanitize_ky_mon_public
 
+    cung_norm = unicodedata.normalize("NFC", (request.cung_vn or "").strip())
+    valid_cungs = set(CUNG_VN.values())
+    if cung_norm not in valid_cungs:
+        raise HTTPException(
+            status_code=422,
+            detail=(
+                "Cung không hợp lệ (chỉ nhận 9 cung: Khảm, Cấn, Chấn, Tốn, "
+                "Ly, Khôn, Đoài, Càn, Trung)."
+            ),
+        )
     result = interpret_cell_deep(
-        cung_vn=request.cung_vn,
+        cung_vn=cung_norm,
         mon_vn=request.mon_vn,
         tinh_vn=request.tinh_vn,
         than_vn=request.than_vn,
@@ -4248,7 +4267,10 @@ def yi_hermes_glossary_get(term_vi: str) -> dict:
         if raw_key != term_vi:
             t = store.get(raw_key)
     if t is None:
-        return {"status": "not_found", "term_vi": term_vi}
+        raise HTTPException(
+            status_code=404,
+            detail=f"Không tìm thấy thuật ngữ '{term_vi}'.",
+        )
     return {"status": "ok", "term": clean_public_glossary_dict(t.to_dict())}
 
 
@@ -7442,9 +7464,10 @@ def yi_wiki_kinhdich_get(slug: str) -> dict:
     data = get_hexagram(slug)
     if data is None:
         raise HTTPException(404, f"Không tìm thấy quẻ: {slug}")
+    public_data = {k: v for k, v in data.items() if k not in ("file", "routing_keys")}
     return {
         "status": "ok",
-        **data,
+        **public_data,
     }
 
 
