@@ -1,6 +1,6 @@
 # ADR-0056: Phủ kín Cặp Hình Tượng Kép đời thường 2027 trên toàn bộ bảng cổ Bát Tự
 
-- **Trạng thái:** Đã hoàn tất và gộp `main` (`#1383`..`#1656`; chỉ mục `layer1_plain_index.py` `#1619`, `luc_than_plain` `#1628`/`#1631`, `dung_than_method_plain` `#1633`/`#1643`/`#1654`, `4/5` phép cân bằng Dụng Thần, và `compatibility.py` `#1656`).
+- **Trạng thái:** Đã hoàn tất và gộp `main` (`#1383`..`#1670`; chỉ mục `layer1_plain_index.py` `#1619`, **`5/5` phép cân bằng Dụng Thần**, `compatibility.py` `#1656`/`#1664`, và 8 chu kỳ Đại Vận `#1668`/`#1670`).
 - **Ngày:** 2027-01-01
 - **Nền tảng kế thừa:** `ADR-0052` (Tầng 1 đời thường), `ADR-0053` (10×12 mùa sinh), `ADR-0054` (Cặp Hình Tượng Kép 2027), `ADR-0055` (đồng bộ Chu Dịch × Đông Y + giữ `HTTP 401`).
 
@@ -31,8 +31,8 @@ Tổng cộng **`445` mục chuẩn** (**`435` Python / `16` bảng** + `10` JS 
 
 ## Đường nối API & giao diện
 - `POST /api/bat-tu/holistic` (giữ nguyên `HTTP 401`, route inventory và chữ ký `verify_holistic_bat_tu`) bổ sung cộng thêm **11 khóa** (`#1487`, `#1499`, `#1558`, `#1579`, `#1633` thêm `dung_than_method_plain`).
-- `luu_nien._evaluate_vs_dai_van` gắn thêm `tue_van_plain` và `tinh_lam_plain` (`#1605`); `analyze_luc_than` gắn `plain_dual` trung lập giới (`#1628`, `batTuMau.json`); `benh_thuoc_detector.py` (`#1634`/`#1655`), `phu_uc_route.py` (`#1640`), và `tong_cach_route.py` (`#1641`) đạt **`4/5` phép cân bằng Dụng Thần**; `compatibility.py` (`#1656`) gắn 6 trường tương hợp + fallback chiều nghịch `ngu_hanh_relation(b, a)` (giữ `HTTP 401`).
-- `BatTuPanel.vue` đã **XANH ĐỦ `25/25` điểm kiểm sống** trên `assets/index-BfJeazGp.js` (`BatTuPanel-C9IMvutz.js`, `FAIL=[]`, gồm `#1606`, `#1631`, `#1643`, `#1654`).
+- `luu_nien._evaluate_vs_dai_van` gắn `tue_van_plain`/`tinh_lam_plain` (`#1605`); `analyze_luc_than` gắn `plain_dual` trung lập giới (`#1628`); `api/bat_tu_holistic.py` (`#1633`, `#1667`), `benh_thuoc_detector.py` (`#1634`/`#1655`), `phu_uc_route.py` (`#1640`), và `tong_cach_route.py` (`#1641`) hoàn tất **`5/5` phép cân bằng Dụng Thần**; `compatibility.py` (`#1656`) + `QuickTasksPanel.vue` (`#1664`); `dai_van.py` (`#1668`) gắn `stem_plain` & `nap_am_plain` cho 8 chu kỳ Đại Vận.
+- `BatTuPanel.vue` đã **XANH ĐỦ `25/25` điểm kiểm sống** trên `assets/index-BfJeazGp.js` (`BatTuPanel-C9IMvutz.js`, `FAIL=[]`), chờ `deploy.yml` đẩy tiếp `#1664` (`compat-*`) & `#1670` (`Thông Quan`, `battu-daivan-plain`).
 - `holistic_verifier.py` đạt **`v5`** (`#1561`, `#1570`); `luu_nien.TU_HINH` là nguồn chân lý duy nhất toàn `engine/bat_tu/` (`#1561`, `#1566`); `classify_van_tue` chốt guard rỗng/`None` (`#1586`, `#1593`).
 
 ## Hệ quả & ràng buộc

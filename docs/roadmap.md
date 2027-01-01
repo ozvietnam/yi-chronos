@@ -2,16 +2,16 @@
 
 > Bản đồ tiến độ gọn (`<= 80` dòng / `<= 8 KB`). Lịch sử chi tiết lưu tại [roadmap-den-2026-12-28.md](lich-su/roadmap-den-2026-12-28.md).
 
-**Cập nhật:** 2027-01-01 (`origin/main` @ `b94ab6093`) · **Live `https://kinhdich.online`:** `assets/index-BfJeazGp.js` (`BatTuPanel-C9IMvutz.js`, `/api/health` → `200`, `/api/bat-tu/holistic` → `401` chủ đích). **`25/25` điểm kiểm sống XANH ĐỦ (`FAIL=[]`); `main` đạt `346` PR & `445` mục chuẩn.**
+**Cập nhật:** 2027-01-01 (`origin/main` @ `b0b6e472f`) · **Live `https://kinhdich.online`:** `assets/index-BfJeazGp.js` (`BatTuPanel-C9IMvutz.js`, `/api/health` → `200`, `/api/bat-tu/holistic` → `401` chủ đích). **`25/25` điểm kiểm sống XANH ĐỦ (`FAIL=[]`); `main` đạt `351` PR & `5/5` phép cân bằng Dụng Thần.**
 
 ## 🎯 Bảng Đích Sứ Mệnh 4 Cột
 
-| Cột đích | Trạng thái đo thật (`b94ab6093` / live `BfJeazGp`) | Đích tiếp theo | Bằng chứng |
+| Cột đích | Trạng thái đo thật (`b0b6e472f` / live `BfJeazGp`) | Đích tiếp theo | Bằng chứng |
 | :--- | :--- | :--- | :--- |
-| **1. Sách PDF (`PUBLIC-DOMAIN`)** | **`293` sách `content.md`** · **`243` PDF** trong `data/published` · **`238` dòng `.pdf` trong `Dockerfile`** | Duy trì kiểm PD sạch, tái dựng PDF khi đổi nguồn | `#1448`, `#1464`, `#1474` |
-| **2. Trải nghiệm 3 Tầng Đời Thường (`0052–0056`)** | **`445` mục chuẩn** · **`4/5` phép cân bằng Dụng Thần** · **`25/25` sống XANH** · `compatibility.py` đã gắn đủ 6 trường (`#1656`) | Gộp `#1664` (`QuickTasksPanel.vue` hộp Hợp tuổi) | `#1654`, `#1656`, `BfJeazGp` |
-| **3. Bảo mật, API & Dọn rò rỉ** | `POST /api/bat-tu/holistic` & `/compatibility` giữ `HTTP 401`; đóng sạch 3 P3 (`#1633`, `#1634`, `#1643`); `0` vết `43.046.721` | Giữ `0` P0/P1/P2/P3 cho các PR kế | `#1654`, `#1655`, `#1656` |
-| **4. Kiểm định & Hạ tầng (`350` cổng)** | **`tests/gate_files.txt = 350`** (`EXPECTED_FILES=350`) · **`346` PR luồng `yi-bat-tu`** qua `oz-pr-auditor ĐẠT` (`0` P0/P1/P2) + CI xanh | Gộp `#1664` khi ĐẠT và CI xanh | `scripts/ci/gate.sh`, `#1653`–`#1656` |
+| **1. Sách PDF (`PUBLIC-DOMAIN`)** | **`297` sách `content.md`** · **`247` PDF** trong `data/published` · **`242` dòng `.pdf` trong `Dockerfile`** | Đưa Cặp Hình Tượng Kép vào PDF Báo Mệnh | `#1448`, `#1464`, `#1474` |
+| **2. Trải nghiệm 3 Tầng Đời Thường (`0052–0056`)** | **`445` mục chuẩn** · **`5/5` phép cân bằng Dụng Thần** (`#1667`) · 8 chu kỳ Đại Vận (`#1668`/`#1670`) · hộp Hợp tuổi (`#1664`) | Xác minh sống `compat-*` & `battu-daivan-plain` | `#1664`, `#1667`, `#1668`, `#1670` |
+| **3. Bảo mật, API & Dọn rò rỉ** | `POST /api/bat-tu/holistic` & `/compatibility` giữ `HTTP 401`; `0` P0/P1/P2 toàn chuỗi; `0` vết `43.046.721` | Khóa auto-hide test P3 `#1664` | `#1655`, `#1656`, `#1667` |
+| **4. Kiểm định & Hạ tầng (`350` cổng)** | **`tests/gate_files.txt = 350`** (`EXPECTED_FILES=350`) · **`351` PR luồng `yi-bat-tu`** qua `oz-pr-auditor ĐẠT` (`0` P0/P1/P2) + CI xanh | Duy trì `ĐẠT 0/0/0` trước khi gộp | `scripts/ci/gate.sh`, `#1664`–`#1670` |
 
 ## 📚 Khoá bản quyền cứng
 
@@ -20,10 +20,10 @@
 - `school == "ha-lac-xuan-cang"` (98 mục sách 1995) chặn cứng trong `engine/yi_wiki/store.py` (`#1085`).
 
 ## ✅ Chặng đã khép gần nhất
-- [x] **Mốc `346` PR & LIVE `25/25`:** gộp **`#1653`–`#1656`** (đóng sạch P3 `#1633/#1634/#1643`, nối tương hợp 2 lá số kèm fallback chiều nghịch), xác nhận **`25/25` điểm kiểm XANH** trên `index-BfJeazGp.js`.
+- [x] **Mốc `351` PR & `5/5` phép cân bằng Dụng Thần:** gộp **`#1664`**, **`#1665`**, **`#1667`** (`Thông Quan`), **`#1668`** (8 chu kỳ Đại Vận), **`#1670`** (hiển thị `Thông Quan` + Đại Vận).
 
 ## 🟢 0 mục chờ CEO
 
 ## ⏭️ Việc tiếp theo
-1. Gộp `#1664` (`QuickTasksPanel.vue` hiển thị 6 trường tương hợp 2 lá số).
-2. Xác minh sống 6 thẻ `compat-*` sau khi `#1664` triển khai.
+1. Đưa Cặp Hình Tượng Kép vào `engine/bat_tu/bao_menh_pdf.py`.
+2. Xác minh sống `compat-*` (`#1664`) và `battu-daivan-plain` (`#1670`).
