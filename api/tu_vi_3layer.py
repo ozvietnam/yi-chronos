@@ -651,11 +651,11 @@ async def hop_hon(inp: HopHonInput) -> dict:
     kq = phan_tich_hop_hon(ls1, p1, q1, ls2, p2, q2, ten1=inp.ten1, ten2=inp.ten2)
     # Món: năm hợp cưới (đào hoa vận cặp)
     try:
-        from datetime import datetime as _dt
+        from engine.tu_vi.from_birth import nam_am_lich, nam_am_lich_hien_tai
         from engine.tu_vi.hop_hon import nam_hop_cuoi
-        by1 = ls1.get("birth_year") or int(inp.birth1[:4])
-        by2 = ls2.get("birth_year") or int(inp.birth2[:4])
-        kq["nam_hop_cuoi"] = nam_hop_cuoi(ls1, by1, ls2, by2, _dt.now().year, 10)
+        by1 = nam_am_lich(inp.birth1, inp.mui1)
+        by2 = nam_am_lich(inp.birth2, inp.mui2)
+        kq["nam_hop_cuoi"] = nam_hop_cuoi(ls1, by1, ls2, by2, nam_am_lich_hien_tai(), 10)
     except Exception:
         kq["nam_hop_cuoi"] = None
     return kq
@@ -732,14 +732,15 @@ async def duyen_ca_nhan_endpoint(inp: DuyenInput) -> dict:
     """Duyên của tôi — bộ 4 tính năng cho người ĐANG TÌM:
     chân dung nửa kia · đường tình duyên · năm có duyên · tuổi hợp.
     """
-    from datetime import datetime
     from engine.tu_vi.duyen import (chan_dung_nua_kia, duyen_ca_nhan, dao_hoa_van, tuoi_hop)
+    from engine.tu_vi.from_birth import nam_am_lich, nam_am_lich_hien_tai
 
     import unicodedata
     g = "nữ" if unicodedata.normalize("NFC", str(inp.gender or "")).strip().lower() in ("nữ", "nu", "f", "female") else "nam"
     try:
         base = await render_from_birth(BirthInput(
             birth_datetime_local=inp.birth, timezone=inp.timezone, gender=g, tu_hoa_phai=inp.tu_hoa_phai))
+        by = nam_am_lich(inp.birth, inp.timezone)
     except HTTPException:
         raise
     except (ValueError, KeyError, TypeError, ZoneInfoNotFoundError) as exc:
@@ -749,8 +750,7 @@ async def duyen_ca_nhan_endpoint(inp: DuyenInput) -> dict:
             detail="Không lập được lá số, vui lòng kiểm tra lại thông tin ngày giờ sinh.",
         ) from exc
     ls = base["la_so_input"]
-    by = ls.get("birth_year") or int(inp.birth[:4])
-    nam_xem = datetime.now().year
+    nam_xem = nam_am_lich_hien_tai()
     tuoi = nam_xem - by + 1
     return {
         "tuoi_mu": tuoi, "gioi": g,
@@ -776,7 +776,7 @@ class GiaDaoInput(_HaiNguoi):
 @router.post("/gia-dao", dependencies=[Depends(cast_throttle)])
 async def gia_dao(inp: GiaDaoInput) -> dict:
     """Gia Đạo (đã cưới): gia quy ăn ở hợp đạo + năm thuận đón con (tính cho người nữ/mẹ)."""
-    from datetime import datetime
+    from engine.tu_vi.from_birth import nam_am_lich, nam_am_lich_hien_tai
     from engine.tu_vi.gia_dao import gia_quy_an_o, nam_sinh_con
 
     def _gc(g):
@@ -784,9 +784,17 @@ async def gia_dao(inp: GiaDaoInput) -> dict:
         s = unicodedata.normalize("NFC", str(g or "")).strip().lower()
         return "nữ" if s in ("nữ", "nu", "f", "female") else "nam"
     g1, g2 = _gc(inp.gender1), _gc(inp.gender2)
+    # năm sinh con: tính cho người NỮ (mẹ); nếu không có nữ → người 1
+    if g2 == "nữ":
+        me_birth, me_tz = inp.birth2, inp.mui2
+    elif g1 == "nữ":
+        me_birth, me_tz = inp.birth1, inp.mui1
+    else:
+        me_birth, me_tz = inp.birth1, inp.mui1
     try:
         b1 = await render_from_birth(BirthInput(birth_datetime_local=inp.birth1, timezone=inp.mui1, gender=g1, tu_hoa_phai=inp.tu_hoa_phai))
         b2 = await render_from_birth(BirthInput(birth_datetime_local=inp.birth2, timezone=inp.mui2, gender=g2, tu_hoa_phai=inp.tu_hoa_phai))
+        by_me = nam_am_lich(me_birth, me_tz)
     except HTTPException:
         raise
     except (ValueError, KeyError, TypeError, ZoneInfoNotFoundError) as exc:
@@ -796,15 +804,8 @@ async def gia_dao(inp: GiaDaoInput) -> dict:
             detail="Không lập được lá số, vui lòng kiểm tra lại thông tin ngày giờ sinh.",
         ) from exc
     ls1, ls2 = b1["la_so_input"], b2["la_so_input"]
-    nam_xem = datetime.now().year
-    # năm sinh con: tính cho người NỮ (mẹ); nếu không có nữ → người 1
-    if g2 == "nữ":
-        me_ls, me_birth = ls2, inp.birth2
-    elif g1 == "nữ":
-        me_ls, me_birth = ls1, inp.birth1
-    else:
-        me_ls, me_birth = ls1, inp.birth1
-    by_me = me_ls.get("birth_year") or int(me_birth[:4])
+    nam_xem = nam_am_lich_hien_tai()
+    me_ls = ls2 if g2 == "nữ" else ls1
     return {
         "gia_quy": gia_quy_an_o(ls1, ls2, inp.ten1, inp.ten2),
         "nam_sinh_con": nam_sinh_con(me_ls, by_me, nam_xem, 10),
