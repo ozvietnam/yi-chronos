@@ -1776,4 +1776,85 @@ describe("BatTuPanel: năm mục đời sống", () => {
       globalThis.fetch = prevFetch;
     }
   });
+
+  it("hiện Cặp Hình Tượng Kép Sức khỏe, Sự nghiệp, Tài vận & canh giờ không rõ giờ sinh khi API trả khóa mới", async () => {
+    const prevFetch = globalThis.fetch;
+    globalThis.fetch = vi.fn(async (url, opts) => {
+      const s = String(url);
+      if (s.includes("/api/bat-tu/su-nghiep")) {
+        const sn = structuredClone(MAU.su_nghiep);
+        if (sn.nghe_theo_hanh?.[0]) {
+          sn.nghe_theo_hanh[0].plain_dual = { plain_role: "Giữ nền bền", tuong_doi_song_hien_dai: "Hạ tầng ổn định." };
+        }
+        const payload = { su_nghiep: sn };
+        return { ok: true, status: 200, headers: new Headers({ "content-type": "application/json" }), json: async () => payload, text: async () => JSON.stringify(payload) };
+      }
+      if (s.includes("/api/bat-tu/tai-van")) {
+        const tv = structuredClone(MAU.tai_van);
+        tv.tai_map.hanh_tai_plain = { plain_role: "Rà soát chuẩn", tuong_doi_song_hien_dai: "Kiểm định chất lượng." };
+        const payload = { tai_van: tv };
+        return { ok: true, status: 200, headers: new Headers({ "content-type": "application/json" }), json: async () => payload, text: async () => JSON.stringify(payload) };
+      }
+      if (s.includes("/api/bat-tu/suc-khoe")) {
+        const sk = structuredClone(MAU.suc_khoe);
+        sk.constitution.plain_dual = { plain_role: "Kết nối linh hoạt", tuong_doi_song_hien_dai: "Luân chuyển thông tin." };
+        sk.tang_phu_warnings = [
+          {
+            element: "hỏa",
+            name: "Hành hỏa: nhiều nhất",
+            narrative: "Ghi chú.",
+            plain_dual: { plain_role: "Truyền nhiệt", tuong_doi_song_hien_dai: "Gài nhịp hạ nhiệt." },
+          },
+        ];
+        const payload = { suc_khoe: sk };
+        return { ok: true, status: 200, headers: new Headers({ "content-type": "application/json" }), json: async () => payload, text: async () => JSON.stringify(payload) };
+      }
+      if (s.includes("/api/bat-tu/khong-gio-sinh")) {
+        const nh = DUONG["/api/bat-tu/khong-gio-sinh"]();
+        nh.hourly_details[0].chi_gio_plain = { clock_range: "23:00–00:59", tuong_doi_song_hien_dai: "Ngủ sâu hồi phục." };
+        return { ok: true, status: 200, headers: new Headers({ "content-type": "application/json" }), json: async () => nh, text: async () => JSON.stringify(nh) };
+      }
+      return prevFetch(url, opts);
+    });
+    const { default: BatTuPanel } = await import("./BatTuPanel.vue");
+    const h = document.createElement("div");
+    document.body.appendChild(h);
+    const a = createApp(BatTuPanel);
+    a.mount(h);
+    try {
+      await cho();
+      for (const sel of [".sn-trigger-btn", ".tv-trigger-btn", ".sk-trigger-btn"]) {
+        const btn = h.querySelector(sel);
+        expect(btn, `thiếu nút ${sel}`).not.toBeNull();
+        btn.click();
+        await cho();
+      }
+      expect(h.querySelector('[data-test="battu-sunghiep-plain"]')?.textContent).toContain("Giữ nền bền");
+      expect(h.querySelector('[data-test="battu-taivan-plain"]')?.textContent).toContain("Rà soát chuẩn");
+      expect(h.querySelector('[data-test="battu-suckhoe-plain"]')?.textContent).toContain("Truyền nhiệt");
+      expect(h.querySelector('[data-test="battu-suckhoe-const-plain"]')?.textContent).toContain("Kết nối linh hoạt");
+      const openNh = h.querySelector('[data-test="btn-khong-ro-gio"]');
+      expect(openNh).not.toBeNull();
+      openNh.click();
+      await cho();
+      const scanBtn = h.querySelector('[data-test="btn-quet-12-canh"]');
+      expect(scanBtn).not.toBeNull();
+      scanBtn.click();
+      await cho();
+      expect(h.querySelector('[data-test="battu-nh-plain"]')?.textContent).toContain("23:00–00:59");
+      for (const sel of [
+        '[data-test="battu-sunghiep-plain"]',
+        '[data-test="battu-taivan-plain"]',
+        '[data-test="battu-suckhoe-plain"]',
+        '[data-test="battu-suckhoe-const-plain"]',
+        '[data-test="battu-nh-plain"]',
+      ]) {
+        expect(h.querySelector(sel)?.textContent).not.toContain("..");
+      }
+    } finally {
+      a.unmount();
+      h.remove();
+      globalThis.fetch = prevFetch;
+    }
+  });
 });
