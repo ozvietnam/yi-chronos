@@ -55,6 +55,14 @@ function stopDoneTimer() {
   if (doneTimer) { clearTimeout(doneTimer); doneTimer = null; }
 }
 
+function chonGoiKhac() {
+  if (busy.value) return;
+  stopPoll();
+  stopDoneTimer();
+  errorMsg.value = "";
+  order.value = null;
+}
+
 async function loadConfig() {
   const seq = ++configSeq;
   loading.value = true;
@@ -100,7 +108,7 @@ async function taoDon() {
     try { raw = await r.json(); } catch { raw = null; }
     if (!alive) return;
     const d = asPlainObj(raw);
-    if (!r.ok || !d || typeof d.order_code !== "string" || !d.order_code) {
+    if (!r.ok || !d || typeof d.order_code !== "string" || !d.order_code.trim()) {
       errorMsg.value = (typeof d?.detail === "string" && d.detail) || "Chưa tạo được mã QR nạp xu. Xin thử lại.";
       return;
     }
@@ -109,7 +117,7 @@ async function taoDon() {
   } catch {
     if (alive) errorMsg.value = "Mạng bị gián đoạn. Xin thử lại.";
   } finally {
-    busy.value = false;
+    if (alive) busy.value = false;
   }
 }
 
@@ -127,9 +135,9 @@ async function xacNhanDemo() {
     });
     let raw = null;
     try { raw = await r.json(); } catch { raw = null; }
-    if (!alive) return;
+    if (!alive || order.value?.order_code !== activeOrder.order_code) return;
     const d = asPlainObj(raw);
-    if (!r.ok || !d) {
+    if (!r.ok || !d || (!d.ok && d.status !== "paid")) {
       errorMsg.value = (typeof d?.detail === "string" && d.detail) || "Chưa xác nhận được đơn dùng thử.";
       return;
     }
@@ -139,12 +147,16 @@ async function xacNhanDemo() {
     ghiBuoc("nap_thanh_cong");
     stopDoneTimer();
     doneTimer = setTimeout(() => {
-      if (alive) emit("done", { xu_amount: activeOrder.xu_amount, balance: d.balance });
+      if (alive && order.value?.order_code === activeOrder.order_code) {
+        emit("done", { xu_amount: activeOrder.xu_amount, balance: d.balance });
+      }
     }, 650);
   } catch {
-    if (alive) errorMsg.value = "Chưa kết nối được máy chủ. Xin thử lại.";
+    if (alive && order.value?.order_code === activeOrder.order_code) {
+      errorMsg.value = "Chưa kết nối được máy chủ. Xin thử lại.";
+    }
   } finally {
-    busy.value = false;
+    if (alive) busy.value = false;
   }
 }
 
@@ -258,7 +270,7 @@ onBeforeUnmount(() => {
 
         <p v-if="errorMsg" class="nqr-err" role="alert">{{ errorMsg }}</p>
 
-        <button type="button" class="nqr-btn-primary" :disabled="busy" @click="taoDon">
+        <button type="button" class="nqr-btn-primary" :disabled="busy || !(config?.packages || []).length" @click="taoDon">
           {{ busy ? "Đang tạo mã…" : `Tạo mã QR (${formatVnd((config?.packages || []).find((p) => p.xu === selectedXu)?.vnd || selectedXu * 1000)})` }}
         </button>
       </template>
@@ -296,7 +308,7 @@ onBeforeUnmount(() => {
           <p v-else class="nqr-wait" role="status">
             Đang chờ ngân hàng xác nhận tự động (thường 5–15 giây sau khi quét)…
           </p>
-          <button type="button" class="nqr-btn-ghost" @click="order = null; stopPoll()">Chọn gói khác</button>
+          <button type="button" class="nqr-btn-ghost" :disabled="busy" @click="chonGoiKhac">Chọn gói khác</button>
         </div>
       </template>
     </div>

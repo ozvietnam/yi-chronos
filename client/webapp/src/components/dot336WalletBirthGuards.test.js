@@ -79,8 +79,10 @@ describe("Đợt 336 — chắn JSON HTTP 200 HTML/mảng & khóa đua cho ví/n
     await flush();
     expect(m2.host.querySelector(".nqr-err")?.textContent).toContain("Chưa tạo được mã QR");
     expect(m2.host.querySelector(".nqr-order")).toBeNull();
+    m2.app.unmount();
 
-    // Đơn hợp lệ (is_demo: true) -> demo-confirm trả HTML 200 -> KHÔNG báo đã cộng xu
+    // Đơn hợp lệ (is_demo: true) -> demo-confirm trả HTML 200 hoặc { ok: false } -> KHÔNG báo đã cộng xu
+    let demoResp = () => new Response("<html>bad</html>", { status: 200 });
     vi.stubGlobal("fetch", vi.fn(async (url, opts) => {
       if (url === "/api/topup/config") {
         return new Response(JSON.stringify({
@@ -100,12 +102,13 @@ describe("Đợt 336 — chắn JSON HTTP 200 HTML/mảng & khóa đua cho ví/n
       }
       if (url === "/api/topup/orders/ORD-DEMO-1/demo-confirm") {
         confirmCalls += 1;
-        return new Response("<html>bad</html>", { status: 200 });
+        return demoResp();
       }
       return new Response("{}", { status: 200 });
     }));
 
-    const m3 = mount(NapXuQrModal);
+    const doneEvents = [];
+    const m3 = mount(NapXuQrModal, { onDone: (e) => doneEvents.push(e) });
     await flush();
     m3.host.querySelector(".nqr-btn-primary").click();
     await flush();
@@ -115,7 +118,22 @@ describe("Đợt 336 — chắn JSON HTTP 200 HTML/mảng & khóa đua cho ví/n
     expect(confirmCalls).toBe(1);
     expect(m3.host.querySelector(".nqr-paid")).toBeNull();
     expect(m3.host.querySelector(".nqr-err")?.textContent).toContain("Chưa xác nhận được");
+
+    demoResp = () => new Response(JSON.stringify({ ok: false, status: "pending" }), { status: 200 });
+    m3.host.querySelector(".nqr-btn-primary").click();
+    await flush();
+    expect(m3.host.querySelector(".nqr-paid")).toBeNull();
+
+    // Đối chứng dương: { ok: true, status: "paid" } -> hiện .nqr-paid và unmount hủy doneTimer
+    vi.useFakeTimers();
+    demoResp = () => new Response(JSON.stringify({ ok: true, status: "paid", balance: 120 }), { status: 200 });
+    m3.host.querySelector(".nqr-btn-primary").click();
+    await flush(10);
+    expect(m3.host.querySelector(".nqr-paid")).not.toBeNull();
     m3.app.unmount();
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(doneEvents).toEqual([]);
+    vi.useRealTimers();
 
     // Real mode (is_demo: false): 404 khi poll -> dừng vòng lặp timer, không gọi lại sau 3s
     vi.useFakeTimers();
@@ -222,11 +240,12 @@ describe("Đợt 336 — chắn JSON HTTP 200 HTML/mảng & khóa đua cho ví/n
     await flush();
     expect(host.textContent).not.toContain("777 xu");
 
-    // Đăng nhập lại với phản hồi HTML 200 -> không văng lỗi
+    // Đăng nhập lại với phản hồi HTML 200 -> xác nhận header đã mount tên "Lan" nhưng không rò .ub-xu cũ
     vi.stubGlobal("fetch", vi.fn(async () => new Response("<html>err</html>", { status: 200 })));
     currentUser.value = { user_id: 2, display_name: "Lan", role: "user" };
     sessionToken.value = "tok-2";
     await flush();
+    expect(host.textContent).toContain("Lan");
     expect(host.querySelector(".ub-xu")).toBeNull();
     app.unmount();
   });
