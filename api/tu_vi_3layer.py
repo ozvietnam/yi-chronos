@@ -314,6 +314,35 @@ async def render_from_birth(birth: BirthInput) -> dict:
         result["highlights"] = quet_diem_noi_bat(la_so_input, result, top_n=6)
     except Exception:
         result["highlights"] = []
+    # Nối động 63 Định Lý Gốc Trung Đạo (0-LLM, Zero-PII, tái dùng dinh_ly_matcher từ #1683)
+    try:
+        from engine.tinh_hoa.dinh_ly_matcher import chon_dinh_ly_van_hanh
+        _canon_to_star_vi = {v: k for k, v in STAR_VI_TO_CANON.items()}
+        _luc_sat_vi = {
+            "kinh_duong": "Kình Dương", "da_la": "Đà La",
+            "hoa_tinh": "Hỏa Tinh", "linh_tinh": "Linh Tinh",
+            "dia_khong": "Địa Không", "dia_kiep": "Địa Kiếp",
+        }
+        _menh_chi = la_so_input["menh_palace"]
+        _menh_stars = [
+            _canon_to_star_vi[s] for s in la_so_input["chinh_tinh_per_palace"].get(_menh_chi, [])
+            if s in _canon_to_star_vi
+        ]
+        _sat_at_menh = [
+            _luc_sat_vi[s] for s in la_so_input["phu_tinh_per_palace"].get(_menh_chi, [])
+            if s in _luc_sat_vi
+        ]
+        result["dinh_ly_van_hanh"] = chon_dinh_ly_van_hanh(
+            {"tu_vi": {
+                "menh_stars": _menh_stars,
+                "sat_at_menh": _sat_at_menh,
+                "sat_count_at_menh": len(_sat_at_menh),
+            }},
+            limit=3,
+        )
+    except Exception:
+        logger.warning("tu_vi_3layer: lỗi chọn dinh_ly_van_hanh", exc_info=True)
+        result["dinh_ly_van_hanh"] = []
     # Ca 304 + Ca 347 ([YICHRONOS-339-3L]): loại bỏ khóa nội bộ, đường dẫn dev
     # và trung tính hóa toàn bộ tên sách hiện đại/non-PD, video, số trang ở biên HTTP công khai.
     from engine.tu_vi.public_sanitize import sanitize_tu_vi_3layer_public
@@ -325,6 +354,7 @@ async def render_from_birth(birth: BirthInput) -> dict:
         "lop_2_vi_sao",
         "lop_3_sach_co",
         "highlights",
+        "dinh_ly_van_hanh",
         "warnings",
     ):
         if pub_key in result:

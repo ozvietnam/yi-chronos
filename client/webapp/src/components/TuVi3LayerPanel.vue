@@ -173,6 +173,25 @@
           </div>
         </div>
 
+        <!-- Định lý gốc đang vận hành (0-LLM, Zero-PII, mặc định đóng để giữ gọn) -->
+        <details v-if="dinhLyVanHanh.length" class="dl-van-hanh" data-test="tu-vi-dinh-ly-van-hanh">
+          <summary>🧭 Định lý gốc đang vận hành trên lá số này ({{ dinhLyVanHanh.length }})</summary>
+          <div class="dl-vh-grid">
+            <article v-for="dl in dinhLyVanHanh" :key="dl.id" class="dl-vh-card">
+              <div class="dl-vh-kicker">{{ dl.mon || 'Tử Vi' }}</div>
+              <h5>{{ dl.ten }}</h5>
+              <p class="dl-vh-reason">{{ dl.ly_do_khop }}</p>
+              <p v-if="dl.tom_tat_doi_thuong" class="dl-vh-summary">{{ dl.tom_tat_doi_thuong }}</p>
+              <div class="dl-vh-imagery">
+                <p v-if="dl.tuong_thien_nhien"><strong>Thiên nhiên:</strong> {{ dl.tuong_thien_nhien }}</p>
+                <p v-if="dl.tuong_hien_dai_thuan"><strong>Đời sống thuận:</strong> {{ dl.tuong_hien_dai_thuan }}</p>
+                <p v-if="dl.tuong_hien_dai_qua_tai"><strong>Khi quá tải:</strong> {{ dl.tuong_hien_dai_qua_tai }}</p>
+                <p v-if="dl.khe_tinh_thuc"><strong>Tự soi:</strong> {{ dl.khe_tinh_thuc }}</p>
+              </div>
+            </article>
+          </div>
+        </details>
+
         <!-- Tóm tắt + tên cách cục (luôn hiện, súc tích) -->
         <div v-if="cachCucNamed.length" class="cc-summary">
           🏆 Cách cục trong lá số:
@@ -660,6 +679,7 @@ function formatFn(f) {
 const tuHoa = computed(() => result.value?.la_so_input?.tu_hoa || [])
 const cachCucNamed = computed(() => result.value?.lop_3_sach_co?.cach_cuc_named || [])
 const highlights = computed(() => result.value?.highlights || [])
+const dinhLyVanHanh = computed(() => Array.isArray(result.value?.dinh_ly_van_hanh) ? result.value.dinh_ly_van_hanh : [])
 // Bộ phụ tinh: chỉ hiện cung có bộ ĐÁNG KỂ (đủ cặp, hoặc sát/hung)
 const boPhuTinhList = computed(() => {
   const all = result.value?.lop_3_sach_co?.bo_phu_tinh_per_palace || {}
@@ -1214,4 +1234,13 @@ h3 { margin-top: 0; }
 .cc-chip.cat { background: var(--read-note-bg); color: var(--read-green); }
 .cc-chip.hung { background: var(--read-vermilion-soft); color: var(--read-vermilion-text); }
 .cc-chip.hung_hoa_cat, .cc-chip.trung_tinh { background: var(--read-cite-bg); color: var(--read-han); }
+.dl-van-hanh { margin: 12px 0; padding: 10px 14px; background: var(--read-bg-soft); border: 1px solid var(--read-border); border-left: 3px solid var(--read-rule); border-radius: 8px; }
+.dl-van-hanh summary { cursor: pointer; font-weight: 600; color: var(--read-heading); }
+.dl-vh-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 10px; margin-top: 10px; }
+.dl-vh-card { padding: 10px 12px; background: var(--read-surface); border: 1px solid var(--read-border); border-radius: 8px; }
+.dl-vh-kicker { font-size: 0.72em; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--read-cite-accent); }
+.dl-vh-card h5 { margin: 4px 0 6px; color: var(--read-heading); font-size: 0.96em; }
+.dl-vh-reason { margin: 0 0 6px; font-size: 0.88em; color: var(--read-text); line-height: 1.5; }
+.dl-vh-summary { margin: 0 0 8px; font-size: 0.86em; color: var(--read-text-soft); line-height: 1.5; }
+.dl-vh-imagery p { margin: 4px 0 0; font-size: 0.83em; color: var(--read-text-dim); line-height: 1.45; }
 </style>
