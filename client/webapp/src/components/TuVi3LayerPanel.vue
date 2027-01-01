@@ -403,9 +403,9 @@ async function loadThienLuong() {
       })),
     })
     if (!r.ok) return
-    const d = await r.json()
+    const d = await r.json().catch(() => null)
     if (cuaLuot !== luot) return
-    if (d?.bac_tuoi) thienLuong.value = d   // trả lời lỗi mà gán vào thì cả trang ngừng vẽ
+    if (d && typeof d === 'object' && !Array.isArray(d) && d.bac_tuoi) thienLuong.value = d   // trả lời lỗi mà gán vào thì cả trang ngừng vẽ
   } catch { /* để trống nếu lỗi */ }
 }
 
@@ -423,8 +423,9 @@ async function loadChuDeList() {
   try {
     const res = await fetch('/api/tu-vi/3-layer/chu-de')
     if (!res.ok) return
-    const data = await res.json()
-    chuDeList.value = data.chu_de || []
+    const data = await res.json().catch(() => null)
+    if (!data || typeof data !== 'object' || Array.isArray(data)) return
+    chuDeList.value = Array.isArray(data.chu_de) ? data.chu_de : []
   } catch { /* để trống nếu lỗi */ }
 }
 
@@ -758,9 +759,11 @@ async function loadGlossary() {
     // Full glossary từ wiki concept_index (787+ concepts) — wiki = glossary layer
     const res = await fetch('/api/yi-wiki/glossary/tu-vi-full')
     if (!res.ok) return
-    const data = await res.json()
+    const data = await res.json().catch(() => null)
+    if (!data || typeof data !== 'object' || Array.isArray(data)) return
+    const terms = data.terms && typeof data.terms === 'object' && !Array.isArray(data.terms) ? data.terms : {}
     const flat = {}
-    for (const [term, info] of Object.entries(data.terms || {})) {
+    for (const [term, info] of Object.entries(terms)) {
       if (info?.note) {
         flat[term] = info.note
         for (const alias of (info.aliases || [])) flat[alias] = info.note

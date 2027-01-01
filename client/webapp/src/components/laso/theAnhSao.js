@@ -69,7 +69,10 @@ export function useTheAnhSao() {
   onMounted(async () => {
     try {
       const r = await fetch("/oracle-cards/tu-vi/cards.json");
-      if (r.ok) bo.value = (await r.json()).cards ?? [];
+      if (r.ok) {
+        const d = await r.json().catch(() => null);
+        bo.value = Array.isArray(d?.cards) ? d.cards : [];
+      }
     } catch (err) {
       console.warn("Cannot load Tử Vi oracle cards:", err);
     }

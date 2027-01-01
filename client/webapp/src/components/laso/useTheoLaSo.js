@@ -39,6 +39,6 @@ export async function hoiTheoNguoi(url) {
     method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ person_key: khoaNguoi() }),
   });
   if (!r.ok) return null;
-  const d = await r.json();
-  return d?.status === "ok" ? d : null;
+  const d = await r.json().catch(() => null);
+  return d && typeof d === "object" && !Array.isArray(d) && d.status === "ok" ? d : null;
 }
