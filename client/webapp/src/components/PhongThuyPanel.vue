@@ -177,7 +177,7 @@ async function readJsonSafe(r) {
 }
 
 function errDetail(body) {
-  return typeof body?.detail === "string" || Array.isArray(body?.detail) ? body.detail : undefined;
+  return typeof body?.detail === "string" ? body.detail : undefined;
 }
 
 function isValidDuongTrach(d) {
@@ -189,22 +189,37 @@ function isValidDuongTrach(d) {
       asPlainObj(d.bat_trach?.du_nien) &&
       asPlainObj(d.phi_tinh) &&
       Array.isArray(d.phi_tinh.cells) &&
-      d.phi_tinh.cells.every(asPlainObj),
+      d.phi_tinh.cells.every((c) => asPlainObj(c) && (c.flags == null || Array.isArray(c.flags))),
   );
 }
 
 function isValidTrachNhat(d) {
-  return Boolean(d && Array.isArray(d.items) && d.items.every(asPlainObj));
+  return Boolean(
+    d &&
+      Array.isArray(d.items) &&
+      d.items.every((it) =>
+        asPlainObj(it) &&
+        asPlainObj(it.lunar) &&
+        asPlainObj(it.can_chi) &&
+        asPlainObj(it.tiet_khi) &&
+        asPlainObj(it.truc) &&
+        asPlainObj(it.hoang_hac) &&
+        asPlainObj(it.nhi_thap_bat_tu) &&
+        (it.flags_ky == null || Array.isArray(it.flags_ky)),
+      ),
+  );
 }
 
 function isValidTetDay(d) {
   return Boolean(
     d &&
+      typeof d.date === "string" &&
       asPlainObj(d.lunar) &&
       asPlainObj(d.can_chi) &&
       asPlainObj(d.truc) &&
       asPlainObj(d.hoang_hac) &&
       asPlainObj(d.directions) &&
+      (d.directions.hac_than == null || asPlainObj(d.directions.hac_than)) &&
       (d.flags_ky == null || Array.isArray(d.flags_ky)) &&
       (d.auspicious_hours == null || (Array.isArray(d.auspicious_hours) && d.auspicious_hours.every(asPlainObj))),
   );
@@ -227,7 +242,11 @@ function isValidTetQue(d) {
 
 function isValidXongDat(d) {
   if (!d || !asPlainObj(d.host)) return false;
-  if (d.top_guests != null && (!Array.isArray(d.top_guests) || !d.top_guests.every((g) => asPlainObj(g) && asPlainObj(g.guest)))) {
+  if (
+    d.top_guests != null &&
+    (!Array.isArray(d.top_guests) ||
+      !d.top_guests.every((g) => asPlainObj(g) && asPlainObj(g.guest) && (g.reasons == null || Array.isArray(g.reasons))))
+  ) {
     return false;
   }
   if (d.base_rate_3600 != null) {
