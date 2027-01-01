@@ -91,9 +91,11 @@ async function runLocalVoiceMeter5s() {
   voiceNotice.value = "";
   voiceError.value = "";
   voiceMetrics.value = null;
-  voiceAbortController = new AbortController();
+  const myController = new AbortController();
+  voiceAbortController = myController;
   try {
-    const res = await measureMicrophone5s({ durationMs: 5000, signal: voiceAbortController.signal });
+    const res = await measureMicrophone5s({ durationMs: 5000, signal: myController.signal });
+    if (isUnmounted || myController.signal.aborted || voiceAbortController !== myController) return;
     const mapped = mapSuggestedVoiceTone(res?.suggestedCode);
     if (mapped) voiceTone.value = mapped;
     if (res && (res.thanhScore > 0 || res.amScore > 0)) {
@@ -106,12 +108,14 @@ async function runLocalVoiceMeter5s() {
     }
     voiceNotice.value = res?.summaryVi || "Đã đo xong nhịp giọng ngay trên máy (không lưu ghi âm).";
   } catch (err) {
-    if (err?.name !== "AbortError") {
+    if (err?.name !== "AbortError" && !isUnmounted && !myController.signal.aborted && voiceAbortController === myController) {
       voiceError.value = "Chưa mở được micro trực tiếp (quyền bị chặn hoặc thiếu thiết bị). Bạn vẫn có thể tự chọn nhịp giọng bên dưới.";
     }
   } finally {
-    voiceMeasuring.value = false;
-    voiceAbortController = null;
+    if (voiceAbortController === myController) {
+      voiceMeasuring.value = false;
+      voiceAbortController = null;
+    }
   }
 }
 
