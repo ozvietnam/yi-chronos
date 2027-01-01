@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-liet-tu-chu-muc-vuong-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Liệt Tử · Chu Mục Vương Thiên (zh.wikisource.org, revid=2200526) về tỉnh–mộng, nới nhịp việc giảm lo nghĩ, ảo giác trí nhớ, từ chối bói toán, phản biện thiên kiến đám đông và mối liên hệ tức thời giữa niềm tin và sắc mặt.",
+  "monographs": [
+    {
+      "slug": "zm-01-phan-biet-thuc-tinh-voi-mong-tuong",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Một khi tỉnh một khi ngủ, người ta thường cho điều lúc thức là thật còn điều trong mộng là hư ảo",
+      "title_zh": "周穆王篇 · 一覺一寐，以爲覺之所爲者實，夢之所見者妄",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=列子/周穆王篇&oldid=2200526",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "一覺一寐，以爲覺之所爲者實，夢之所見者妄",
+      "summary_vi": "Mở đầu cuộc đối thoại giữa Liệt Tử và Thomas Reid (1823) (#164): ngay cả lúc tỉnh, trí óc mệt mỏi hay thiếu ngủ vẫn dễ khiến ta nhìn lệch màu sắc, giọng nói và ý định của người xung quanh.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Liệt Tử · Chu Mục Vương Thiên, zh.wikisource.org). Chỉ dùng để tự quán sát cách giấc ngủ, tâm trạng, trí nhớ và định kiến xã hội định hình nét mặt cùng nhận định của con người, tránh tin vào bói toán mà chăm lo điều chỉnh nếp sống và suy nghĩ thực tế — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Đừng đưa ra nhận định quan trọng lúc thiếu ngủ hoặc đang xúc động mạnh.",
+      "author_context": {
+        "era_vi": "Chiến Quốc / Ngụy Tấn (Liệt Ngự Khấu, zh.wikisource.org, revid=2200526)",
+        "authors_vi": "Liệt Tử · Chu Mục Vương Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Phân biệt rõ trạng thái tỉnh táo với mộng tưởng; nới nhẹ gánh nặng lo âu giúp thân–tâm phục hồi; trí nhớ và kỳ vọng dễ làm đảo ngược cảm giác thật–ảo; điều chỉnh tâm thế và nếp sống hiệu quả hơn bói toán; cảnh giác thiên kiến tập thể; niềm tin trong lòng lập tức hiện lên nét mặt.",
+        "polemical_target_vi": "Tin chắc cảm giác thoáng qua là sự thật tuyệt đối, quá tải lo nghĩ làm kiệt sức, tìm đến bói toán thay vì chỉnh nếp sống và chạy theo định kiến đám đông."
+      }
+    },
+    {
+      "slug": "zm-02-giam-lo-au-noi-nhip-song-giup-than-tam-khoe",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Biết nới nhẹ khối lượng công việc và giảm bớt lo nghĩ chất chồng thì cả tinh thần lẫn thể chất đều dịu lại",
+      "title_zh": "周穆王篇 · 寬其役夫之程，減己思慮之事，疾並少間",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=列子/周穆王篇&oldid=2200526",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "寬其役夫之程，減己思慮之事，疾並少間",
+      "summary_vi": "Câu chuyện ông chủ họ Doanh: khi giảm bớt áp lực quá tải và ngưng nghiền ngẫm lo âu, cả người mệt mỏi lẫn người lo toan đều ngủ sâu hơn và nét mặt sáng dần trở lại. Một lời khuyên chăm Khí sắc thực tế bậc nhất.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Liệt Tử · Chu Mục Vương Thiên, zh.wikisource.org). Chỉ dùng để tự quán sát cách giấc ngủ, tâm trạng, trí nhớ và định kiến xã hội định hình nét mặt cùng nhận định của con người, tránh tin vào bói toán mà chăm lo điều chỉnh nếp sống và suy nghĩ thực tế — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Bất cứ dấu hiệu mệt mỏi kéo dài nào cũng nên ưu tiên nghỉ ngơi hoặc khám y khoa.",
+      "author_context": {
+        "era_vi": "Chiến Quốc / Ngụy Tấn (Liệt Ngự Khấu, zh.wikisource.org, revid=2200526)",
+        "authors_vi": "Liệt Tử · Chu Mục Vương Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Phân biệt rõ trạng thái tỉnh táo với mộng tưởng; nới nhẹ gánh nặng lo âu giúp thân–tâm phục hồi; trí nhớ và kỳ vọng dễ làm đảo ngược cảm giác thật–ảo; điều chỉnh tâm thế và nếp sống hiệu quả hơn bói toán; cảnh giác thiên kiến tập thể; niềm tin trong lòng lập tức hiện lên nét mặt.",
+        "polemical_target_vi": "Tin chắc cảm giác thoáng qua là sự thật tuyệt đối, quá tải lo nghĩ làm kiệt sức, tìm đến bói toán thay vì chỉnh nếp sống và chạy theo định kiến đám đông."
+      }
+    },
+    {
+      "slug": "zm-03-ky-vong-va-tri-nho-de-lam-dao-nguoc-cam-giac",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Ban đầu thật sự gặp hươu lại ngỡ mình nằm mơ; sau đó mơ thấy hươu lại tưởng thật là có",
+      "title_zh": "周穆王篇 · 若初真得鹿，妄謂之夢；真夢得鹿，妄謂之實",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=列子/周穆王篇&oldid=2200526",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "若初真得鹿，妄謂之夢；真夢得鹿，妄謂之實",
+      "summary_vi": "Truyện ngụ ngôn nổi tiếng người nước Trịnh giấu hươu: trí nhớ và mong muốn chủ quan dễ đánh lừa chính ta rằng mình nhìn đúng tuyệt đối. Nhắc ta luôn kiểm tra lại dữ kiện thực tế khi tự đọc tướng hoặc nghe lời kể lại.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Liệt Tử · Chu Mục Vương Thiên, zh.wikisource.org). Chỉ dùng để tự quán sát cách giấc ngủ, tâm trạng, trí nhớ và định kiến xã hội định hình nét mặt cùng nhận định của con người, tránh tin vào bói toán mà chăm lo điều chỉnh nếp sống và suy nghĩ thực tế — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Luôn kiểm chứng ấn tượng cá nhân bằng hành vi lặp lại thực tế.",
+      "author_context": {
+        "era_vi": "Chiến Quốc / Ngụy Tấn (Liệt Ngự Khấu, zh.wikisource.org, revid=2200526)",
+        "authors_vi": "Liệt Tử · Chu Mục Vương Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Phân biệt rõ trạng thái tỉnh táo với mộng tưởng; nới nhẹ gánh nặng lo âu giúp thân–tâm phục hồi; trí nhớ và kỳ vọng dễ làm đảo ngược cảm giác thật–ảo; điều chỉnh tâm thế và nếp sống hiệu quả hơn bói toán; cảnh giác thiên kiến tập thể; niềm tin trong lòng lập tức hiện lên nét mặt.",
+        "polemical_target_vi": "Tin chắc cảm giác thoáng qua là sự thật tuyệt đối, quá tải lo nghĩ làm kiệt sức, tìm đến bói toán thay vì chỉnh nếp sống và chạy theo định kiến đám đông."
+      }
+    },
+    {
+      "slug": "zm-04-chinh-tam-va-nep-song-hon-la-boi-toan",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Việc ấy vốn không do quẻ bói đoán được, không do cầu xin mà hết, cũng chẳng phải thuốc men bề mặt mà xong",
+      "title_zh": "周穆王篇 · 非卦兆之所占，非祈請之所禱，非藥石之所攻",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=列子/周穆王篇&oldid=2200526",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "非卦兆之所占，非祈請之所禱，非藥石之所攻",
+      "summary_vi": "Tuyên ngôn tỉnh táo chống mê tín ngay trong cổ tịch: nhiều bế tắc tâm lý bắt nguồn từ thói quen nghĩ và cách sống, nên phải đổi nhận thức và điều chỉnh sinh hoạt chứ không thể phó mặc cho lời bói toán.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Liệt Tử · Chu Mục Vương Thiên, zh.wikisource.org). Chỉ dùng để tự quán sát cách giấc ngủ, tâm trạng, trí nhớ và định kiến xã hội định hình nét mặt cùng nhận định của con người, tránh tin vào bói toán mà chăm lo điều chỉnh nếp sống và suy nghĩ thực tế — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Gặp khó khăn sức khỏe thật thì luôn ưu tiên bác sĩ chuyên môn.",
+      "author_context": {
+        "era_vi": "Chiến Quốc / Ngụy Tấn (Liệt Ngự Khấu, zh.wikisource.org, revid=2200526)",
+        "authors_vi": "Liệt Tử · Chu Mục Vương Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Phân biệt rõ trạng thái tỉnh táo với mộng tưởng; nới nhẹ gánh nặng lo âu giúp thân–tâm phục hồi; trí nhớ và kỳ vọng dễ làm đảo ngược cảm giác thật–ảo; điều chỉnh tâm thế và nếp sống hiệu quả hơn bói toán; cảnh giác thiên kiến tập thể; niềm tin trong lòng lập tức hiện lên nét mặt.",
+        "polemical_target_vi": "Tin chắc cảm giác thoáng qua là sự thật tuyệt đối, quá tải lo nghĩ làm kiệt sức, tìm đến bói toán thay vì chỉnh nếp sống và chạy theo định kiến đám đông."
+      }
+    },
+    {
+      "slug": "zm-05-canh-giac-thien-kien-tap-the-ve-dung-sai",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Đôi khi nhiều người cùng bị rối trong định kiến đúng–sai và mờ mắt trước chuyện lợi–hại giống hệt nhau",
+      "title_zh": "周穆王篇 · 今天下之人皆惑於是非，昏於利害",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=列子/周穆王篇&oldid=2200526",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "今天下之人皆惑於是非，昏於利害",
+      "summary_vi": "Lời nhắc phản biện đám đông thật sâu sắc: chỉ vì rất nhiều người cùng lặp đi lặp lại một định kiến ngoại hình không hề khiến định kiến đó đúng. Giữ cái đầu điềm tĩnh như Reid (1823) (#164) dặn: thận trọng và khiêm tốn để tránh sai lầm.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Liệt Tử · Chu Mục Vương Thiên, zh.wikisource.org). Chỉ dùng để tự quán sát cách giấc ngủ, tâm trạng, trí nhớ và định kiến xã hội định hình nét mặt cùng nhận định của con người, tránh tin vào bói toán mà chăm lo điều chỉnh nếp sống và suy nghĩ thực tế — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tự soi lại niềm tin phổ biến bằng lý trí và lòng công bằng.",
+      "author_context": {
+        "era_vi": "Chiến Quốc / Ngụy Tấn (Liệt Ngự Khấu, zh.wikisource.org, revid=2200526)",
+        "authors_vi": "Liệt Tử · Chu Mục Vương Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Phân biệt rõ trạng thái tỉnh táo với mộng tưởng; nới nhẹ gánh nặng lo âu giúp thân–tâm phục hồi; trí nhớ và kỳ vọng dễ làm đảo ngược cảm giác thật–ảo; điều chỉnh tâm thế và nếp sống hiệu quả hơn bói toán; cảnh giác thiên kiến tập thể; niềm tin trong lòng lập tức hiện lên nét mặt.",
+        "polemical_target_vi": "Tin chắc cảm giác thoáng qua là sự thật tuyệt đối, quá tải lo nghĩ làm kiệt sức, tìm đến bói toán thay vì chỉnh nếp sống và chạy theo định kiến đám đông."
+      }
+    },
+    {
+      "slug": "zm-06-niem-tin-trong-long-lap-tuc-hien-len-net-mat",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Nghe người đi cùng chỉ trỏ bảo đã tới quê nhà, nét mặt ông ta lập tức biến đổi vì nỗi xúc động dâng trào",
+      "title_zh": "周穆王篇 · 其人愀然變容",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=列子/周穆王篇&oldid=2200526",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "其人愀然變容",
+      "summary_vi": "Khép trọn cặp #82 (164/164 ấn phẩm!): người nước Yên bị trêu ngay trên đất Tấn mà vẫn khóc vì tưởng mình về quê! Đó là bằng chứng rõ ràng nhất rằng cảm xúc và niềm tin ở tầng Tâm lập tức đổi sắc mặt (變容) — nối thẳng sang ngôn ngữ tự nhiên của nét mặt, giọng nói và cử chỉ ở Thomas Reid (1823) (#164).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Liệt Tử · Chu Mục Vương Thiên, zh.wikisource.org). Chỉ dùng để tự quán sát cách giấc ngủ, tâm trạng, trí nhớ và định kiến xã hội định hình nét mặt cùng nhận định của con người, tránh tin vào bói toán mà chăm lo điều chỉnh nếp sống và suy nghĩ thực tế — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu triết học cổ để tự phản tư; không thay thế y khoa hay đoán mệnh.",
+      "author_context": {
+        "era_vi": "Chiến Quốc / Ngụy Tấn (Liệt Ngự Khấu, zh.wikisource.org, revid=2200526)",
+        "authors_vi": "Liệt Tử · Chu Mục Vương Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Phân biệt rõ trạng thái tỉnh táo với mộng tưởng; nới nhẹ gánh nặng lo âu giúp thân–tâm phục hồi; trí nhớ và kỳ vọng dễ làm đảo ngược cảm giác thật–ảo; điều chỉnh tâm thế và nếp sống hiệu quả hơn bói toán; cảnh giác thiên kiến tập thể; niềm tin trong lòng lập tức hiện lên nét mặt.",
+        "polemical_target_vi": "Tin chắc cảm giác thoáng qua là sự thật tuyệt đối, quá tải lo nghĩ làm kiệt sức, tìm đến bói toán thay vì chỉnh nếp sống và chạy theo định kiến đám đông."
+      }
+    }
+  ]
+}

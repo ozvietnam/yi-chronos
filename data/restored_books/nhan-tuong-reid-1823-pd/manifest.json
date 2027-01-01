@@ -1,0 +1,21 @@
+{
+  "book_id": "nhan-tuong-reid-1823-pd",
+  "title_vi": "Thomas Reid · Tâm Trí (1823)",
+  "title_orig": "An Inquiry into the Human Mind (1823)",
+  "author": "Thomas Reid (1823 · Song ngữ Anh–Việt)",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "en",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-reid-1823-v1.0.pdf",
+  "sources_http_200": [
+    "https://archive.org/details/inquiryintohuman00reidiala"
+  ],
+  "monograph_count": 6,
+  "total_pages": 8,
+  "pdf_pages": 8,
+  "pdf_bytes": 297976,
+  "chars": 6057
+}
