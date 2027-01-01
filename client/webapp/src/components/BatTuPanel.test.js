@@ -1487,4 +1487,49 @@ describe("BatTuPanel: năm mục đời sống", () => {
       globalThis.fetch = prevFetch;
     }
   });
+
+  it("tự ẩn êm battu-tuevan-plain và battu-tinhlam-plain khi luu-nien chưa trả khóa mới", async () => {
+    const prevFetch = globalThis.fetch;
+    vi.stubGlobal("fetch", vi.fn(async (url) => {
+      const duong = Object.keys(DUONG).find((d) => String(url).endsWith(d));
+      const base = duong ? DUONG[duong]() : {};
+      if (String(url).endsWith("/api/bat-tu/luu-nien")) {
+        const cloned = JSON.parse(JSON.stringify(base));
+        delete cloned.luu_nien.vs_dai_van.tue_van_plain;
+        delete cloned.luu_nien.vs_dai_van.tinh_lam_plain;
+        return {
+          ok: true,
+          status: 200,
+          headers: new Headers({ "content-type": "application/json" }),
+          json: async () => cloned,
+          text: async () => JSON.stringify(cloned),
+        };
+      }
+      return {
+        ok: true,
+        status: 200,
+        headers: new Headers({ "content-type": "application/json" }),
+        json: async () => base,
+        text: async () => JSON.stringify(base),
+      };
+    }));
+    const { default: BatTuPanel } = await import("./BatTuPanel.vue");
+    const h = document.createElement("div");
+    document.body.appendChild(h);
+    const a = createApp(BatTuPanel);
+    a.mount(h);
+    try {
+      await cho();
+      const lnBtn = h.querySelector(".ln-trigger-btn");
+      expect(lnBtn).not.toBeNull();
+      lnBtn.click();
+      await cho();
+      expect(h.querySelector('[data-test="battu-tuevan-plain"]')).toBeNull();
+      expect(h.querySelector('[data-test="battu-tinhlam-plain"]')).toBeNull();
+    } finally {
+      a.unmount();
+      h.remove();
+      globalThis.fetch = prevFetch;
+    }
+  });
 });
