@@ -1,0 +1,21 @@
+{
+  "book_id": "nhan-tuong-spencer-1898-pd",
+  "title_vi": "Herbert Spencer · Giáo Dục (1898)",
+  "title_orig": "Education: Intellectual, Moral, and Physical (1898 / orig. 1860)",
+  "author": "Herbert Spencer (1898 / gốc 1860 · Song ngữ Anh–Việt)",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "en",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-spencer-1898-v1.0.pdf",
+  "sources_http_200": [
+    "https://archive.org/details/educationintell03spengoog"
+  ],
+  "monograph_count": 6,
+  "total_pages": 8,
+  "pdf_pages": 8,
+  "pdf_bytes": 325333,
+  "chars": 5871
+}

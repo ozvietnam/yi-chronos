@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-manh-tu-dang-van-cong-ha-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Mạnh Tử · Đằng Văn Công Hạ (zh.wikisource.org, revid=2636985) về sự ngay thẳng tự thân, bản lĩnh vững vàng, hiếu đễ gia đình, ảnh hưởng môi trường lên giọng nói, gồng vai cười gượng hao sức và sửa đổi thói quen ngay hôm nay.",
+  "monographs": [
+    {
+      "slug": "twg2-01-tu-ngay-thang-truoc-khi-gop-y-nguoi-khac",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Tự mình uốn cong nguyên tắc thì chưa từng có ai giúp người khác đứng thẳng lên được",
+      "title_zh": "滕文公下 · 枉己者，未有能直人者也",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=孟子/滕文公下&oldid=2636985",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "枉己者，未有能直人者也",
+      "summary_vi": "Nền tảng của tính chính trực và tự chủ: muốn hướng dẫn hay khích lệ người xung quanh thì trước tiên tâm thế, tư thế và lời nói của chính mình phải thẳng thắn, trung thực.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Mạnh Tử · Đằng Văn Công Hạ, zh.wikisource.org). Chỉ dùng để tự quán sát sự ngay thẳng từ bên trong, bản lĩnh trước hoàn cảnh, ảnh hưởng của môi trường giao tiếp lên giọng nói, tác hại của việc gồng vai cười gượng và thói quen sửa đổi kịp thời — không thay thế chẩn đoán y khoa hay đoán vận mệnh từ ngoại hình. Rèn sự ngay thẳng từ thói quen nhỏ của chính mình trước tiên.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Mạnh Kha, zh.wikisource.org, revid=2636985)",
+        "authors_vi": "Mạnh Tử · Đằng Văn Công Hạ (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Chính mình ngay thẳng trước rồi mới góp ý người khác; giữ vững phẩm giá bất kể hoàn cảnh; nhân cách bộc lộ ở cách đối đãi gia đình và bè bạn; môi trường xung quanh định hình giọng nói và thói quen; rụt vai cười gượng hao sức hơn cả lao động nặng; nhận ra thói quen chưa tốt thì điều chỉnh ngay hôm nay.",
+        "polemical_target_vi": "Uốn mình theo áp lực bề ngoài, gồng vai giả cười nịnh nọt, coi nhẹ sức mạnh của môi trường sống và trì hoãn việc điều chỉnh thói quen có hại."
+      }
+    },
+    {
+      "slug": "twg2-02-ban-linh-vung-vang-khong-bi-lay-dong-boi-hoan-canh",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Giàu sang chẳng làm say lạc, nghèo khó chẳng làm đổi dời, uy quyền chẳng làm khuất phục — ấy mới là bản lĩnh lớn",
+      "title_zh": "滕文公下 · 富貴不能淫，貧賤不能移，威武不能屈",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=孟子/滕文公下&oldid=2636985",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "富貴不能淫，貧賤不能移，威武不能屈",
+      "summary_vi": "Mười hai chữ lừng lẫy về Thần thái vững vàng: phẩm giá một con người không tăng lên khi giàu sang và không giảm đi khi chật vật — tâm thế độc lập mới làm dáng đứng, ánh mắt và giọng nói có trọng lượng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Mạnh Tử · Đằng Văn Công Hạ, zh.wikisource.org). Chỉ dùng để tự quán sát sự ngay thẳng từ bên trong, bản lĩnh trước hoàn cảnh, ảnh hưởng của môi trường giao tiếp lên giọng nói, tác hại của việc gồng vai cười gượng và thói quen sửa đổi kịp thời — không thay thế chẩn đoán y khoa hay đoán vận mệnh từ ngoại hình. Phẩm giá không nằm ở ngoại hình hay tài sản mà ở bản lĩnh sống.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Mạnh Kha, zh.wikisource.org, revid=2636985)",
+        "authors_vi": "Mạnh Tử · Đằng Văn Công Hạ (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Chính mình ngay thẳng trước rồi mới góp ý người khác; giữ vững phẩm giá bất kể hoàn cảnh; nhân cách bộc lộ ở cách đối đãi gia đình và bè bạn; môi trường xung quanh định hình giọng nói và thói quen; rụt vai cười gượng hao sức hơn cả lao động nặng; nhận ra thói quen chưa tốt thì điều chỉnh ngay hôm nay.",
+        "polemical_target_vi": "Uốn mình theo áp lực bề ngoài, gồng vai giả cười nịnh nọt, coi nhẹ sức mạnh của môi trường sống và trì hoãn việc điều chỉnh thói quen có hại."
+      }
+    },
+    {
+      "slug": "twg2-03-nhan-cach-hien-ro-noi-gia-dinh-va-quan-he-gan",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Ở nhà giữ hiếu thảo, ra ngoài biết nhường nhịn tôn trọng anh em bạn bè",
+      "title_zh": "滕文公下 · 入則孝，出則悌",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=孟子/滕文公下&oldid=2636985",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "入則孝，出則悌",
+      "summary_vi": "Bắt cặp cùng Herbert Spencer (1898) (#174): giáo dục và sự nuôi dưỡng tử tế bắt đầu ngay từ gia đình. Cách ta nói chuyện dịu dàng với người thân làm hiện rõ Tâm & Ngôn hành chân thật nhất.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Mạnh Tử · Đằng Văn Công Hạ, zh.wikisource.org). Chỉ dùng để tự quán sát sự ngay thẳng từ bên trong, bản lĩnh trước hoàn cảnh, ảnh hưởng của môi trường giao tiếp lên giọng nói, tác hại của việc gồng vai cười gượng và thói quen sửa đổi kịp thời — không thay thế chẩn đoán y khoa hay đoán vận mệnh từ ngoại hình. Đo nhân cách bằng cách cư xử trong gia đình hơn lời tán dương xã giao.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Mạnh Kha, zh.wikisource.org, revid=2636985)",
+        "authors_vi": "Mạnh Tử · Đằng Văn Công Hạ (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Chính mình ngay thẳng trước rồi mới góp ý người khác; giữ vững phẩm giá bất kể hoàn cảnh; nhân cách bộc lộ ở cách đối đãi gia đình và bè bạn; môi trường xung quanh định hình giọng nói và thói quen; rụt vai cười gượng hao sức hơn cả lao động nặng; nhận ra thói quen chưa tốt thì điều chỉnh ngay hôm nay.",
+        "polemical_target_vi": "Uốn mình theo áp lực bề ngoài, gồng vai giả cười nịnh nọt, coi nhẹ sức mạnh của môi trường sống và trì hoãn việc điều chỉnh thói quen có hại."
+      }
+    },
+    {
+      "slug": "twg2-04-moi-truong-quanh-minh-dinh-hinh-giong-noi-va-nep-song",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Một thầy nước Tề dạy mà quanh toàn người nước Sở nói át đi, dù có thúc ép cách mấy cũng khó đổi giọng",
+      "title_zh": "滕文公下 · 一齊人傅之，眾楚人咻之",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=孟子/滕文公下&oldid=2636985",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "一齊人傅之，眾楚人咻之",
+      "summary_vi": "Ngụ ngôn trực quan về môi trường và ngôn ngữ: giọng nói, nhịp thở và cả nét mặt đều chịu ảnh hưởng sâu sắc từ những người ta tiếp xúc hằng ngày. Muốn tâm nhẹ nhàng, hãy chủ động chọn bầu không khí lành mạnh.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Mạnh Tử · Đằng Văn Công Hạ, zh.wikisource.org). Chỉ dùng để tự quán sát sự ngay thẳng từ bên trong, bản lĩnh trước hoàn cảnh, ảnh hưởng của môi trường giao tiếp lên giọng nói, tác hại của việc gồng vai cười gượng và thói quen sửa đổi kịp thời — không thay thế chẩn đoán y khoa hay đoán vận mệnh từ ngoại hình. Đừng quy lỗi hết cho cá nhân khi bối cảnh sống đang tạo áp lực lớn.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Mạnh Kha, zh.wikisource.org, revid=2636985)",
+        "authors_vi": "Mạnh Tử · Đằng Văn Công Hạ (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Chính mình ngay thẳng trước rồi mới góp ý người khác; giữ vững phẩm giá bất kể hoàn cảnh; nhân cách bộc lộ ở cách đối đãi gia đình và bè bạn; môi trường xung quanh định hình giọng nói và thói quen; rụt vai cười gượng hao sức hơn cả lao động nặng; nhận ra thói quen chưa tốt thì điều chỉnh ngay hôm nay.",
+        "polemical_target_vi": "Uốn mình theo áp lực bề ngoài, gồng vai giả cười nịnh nọt, coi nhẹ sức mạnh của môi trường sống và trì hoãn việc điều chỉnh thói quen có hại."
+      }
+    },
+    {
+      "slug": "twg2-05-co-vai-cuoi-guong-hao-suc-hon-ca-lao-dong-nang",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Rụt vai lấy lòng, cố nặn nụ cười gượng còn mệt mỏi hơn cả cuốc đất giữa trưa hè",
+      "title_zh": "滕文公下 · 脅肩諂笑，病于夏畦",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=孟子/滕文公下&oldid=2636985",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "脅肩諂笑，病于夏畦",
+      "summary_vi": "Câu quan sát cơ thể học cổ đại sắc bén bậc nhất: vai gồng rụt lên (脅肩) kèm nụ cười giả gượng (諂笑) làm cơ mặt và hơi thở kiệt sức rất nhanh. Hãy thả lỏng hai vai và để nụ cười xuất phát từ sự thoải mái thật.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Mạnh Tử · Đằng Văn Công Hạ, zh.wikisource.org). Chỉ dùng để tự quán sát sự ngay thẳng từ bên trong, bản lĩnh trước hoàn cảnh, ảnh hưởng của môi trường giao tiếp lên giọng nói, tác hại của việc gồng vai cười gượng và thói quen sửa đổi kịp thời — không thay thế chẩn đoán y khoa hay đoán vận mệnh từ ngoại hình. Thả lỏng vai và hít thở đều giúp giải tỏa ngay vẻ căng cứng trên nét mặt.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Mạnh Kha, zh.wikisource.org, revid=2636985)",
+        "authors_vi": "Mạnh Tử · Đằng Văn Công Hạ (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Chính mình ngay thẳng trước rồi mới góp ý người khác; giữ vững phẩm giá bất kể hoàn cảnh; nhân cách bộc lộ ở cách đối đãi gia đình và bè bạn; môi trường xung quanh định hình giọng nói và thói quen; rụt vai cười gượng hao sức hơn cả lao động nặng; nhận ra thói quen chưa tốt thì điều chỉnh ngay hôm nay.",
+        "polemical_target_vi": "Uốn mình theo áp lực bề ngoài, gồng vai giả cười nịnh nọt, coi nhẹ sức mạnh của môi trường sống và trì hoãn việc điều chỉnh thói quen có hại."
+      }
+    },
+    {
+      "slug": "twg2-06-thay-thoi-quen-chua-tot-thi-dieu-chinh-ngay-hom-nay",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Nếu đã biết điều gì chưa phải, hãy dừng và điều chỉnh ngay — cần gì phải chần chừ đợi tới năm sau?",
+      "title_zh": "滕文公下 · 如知其非義，斯速已矣，何待來年",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=孟子/滕文公下&oldid=2636985",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "如知其非義，斯速已矣，何待來年",
+      "summary_vi": "Khép trọn cặp #87 (174/174 ấn phẩm!) đúng tinh thần thực hành 7 ngày: nhận ra mình hay thức khuya, gồng vai hay nóng lời thì điều chỉnh ngay một bước nhỏ hôm nay — không cần chờ dịp đặc biệt.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Mạnh Tử · Đằng Văn Công Hạ, zh.wikisource.org). Chỉ dùng để tự quán sát sự ngay thẳng từ bên trong, bản lĩnh trước hoàn cảnh, ảnh hưởng của môi trường giao tiếp lên giọng nói, tác hại của việc gồng vai cười gượng và thói quen sửa đổi kịp thời — không thay thế chẩn đoán y khoa hay đoán vận mệnh từ ngoại hình. Tư liệu triết học cổ để tự phản tư; không thay thế y khoa hay đoán mệnh.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Mạnh Kha, zh.wikisource.org, revid=2636985)",
+        "authors_vi": "Mạnh Tử · Đằng Văn Công Hạ (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Chính mình ngay thẳng trước rồi mới góp ý người khác; giữ vững phẩm giá bất kể hoàn cảnh; nhân cách bộc lộ ở cách đối đãi gia đình và bè bạn; môi trường xung quanh định hình giọng nói và thói quen; rụt vai cười gượng hao sức hơn cả lao động nặng; nhận ra thói quen chưa tốt thì điều chỉnh ngay hôm nay.",
+        "polemical_target_vi": "Uốn mình theo áp lực bề ngoài, gồng vai giả cười nịnh nọt, coi nhẹ sức mạnh của môi trường sống và trì hoãn việc điều chỉnh thói quen có hại."
+      }
+    }
+  ]
+}
