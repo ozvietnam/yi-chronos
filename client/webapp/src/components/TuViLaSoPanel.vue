@@ -24,7 +24,7 @@ import NenMenh from "./laso/NenMenh.vue";
 import NetGiongLichSu from "./laso/NetGiongLichSu.vue";
 import PheMenhNgan from "./laso/PheMenhNgan.vue";
 import VanTheoNam from "./laso/VanTheoNam.vue";
-import { kemTuHoaPhai, nhanLuaChon } from "../composables/useTuHoaPhai.js";
+import { kemTuHoaPhai, nhanLuaChon, phaiTuHoa } from "../composables/useTuHoaPhai.js";
 import { thangAmHienThi as ghiThangAm } from "../utils/thangAm.js";
 import { muiCua } from "../lib/dongHo.js";
 // 6 panel con chỉ hiện sau khi bấm (v-if mặc định false) → tải riêng khi mở,
@@ -74,8 +74,11 @@ useActivePersonBirth(inputBirth, { onReady: castChart, genderRef: inputGender })
 
 // tuyChon.luu === false: vẽ lại vì đổi phái Tứ Hóa, không ghi thêm một lượt xem.
 let luot = 0;   // đổi người liên tiếp: chỉ nhận lời đáp của lần gọi sau cùng
+let phaiHopLe = phaiTuHoa.value;
 async function castChart(tuyChon) {
+  const laDoiPhai = tuyChon?.luu === false;
   if (!inputBirth.value) {
+    reset();
     errorMsg.value = "Chưa có ngày giờ sinh — thêm/chọn hồ sơ ở tab Hồ sơ.";
     return;
   }
@@ -91,12 +94,25 @@ async function castChart(tuyChon) {
       include_interpretation: true,
       target_year: inputTargetYear.value || null,
     });
-    const resp = await fetch("/api/tu-vi/cast", {
+    const raw = await fetch("/api/tu-vi/cast", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
-    }).then((r) => r.json());
+    });
+    const resp = await raw.json().catch(() => null);
     if (so !== luot) return;
+    if (!raw.ok) {
+      throw new Error((typeof resp?.detail === "string" && resp.detail) || `HTTP ${raw.status}`);
+    }
+    if (!resp?.la_so) {
+      throw new Error(
+        (typeof resp?.detail === "string" && resp.detail)
+        || (typeof resp?.reason === "string" && resp.reason)
+        || (typeof resp?.message === "string" && resp.message)
+        || "Máy chủ chưa trả lá số hợp lệ.",
+      );
+    }
+    phaiHopLe = phaiTuHoa.value;
     data.value = resp.la_so;
     nhanLuaChon(resp.tu_hoa_lua_chon);
     hoaLinhCacLoi.value = resp.hoa_linh_cac_loi || [];
@@ -107,7 +123,7 @@ async function castChart(tuyChon) {
     songLaDaTy.value = resp.song_la_da_ty || null;
 
     // Auto-save to user_castings (silent — only if logged in)
-    if (isAuthenticated.value && resp.la_so && tuyChon?.luu !== false) {
+    if (isAuthenticated.value && resp.la_so && !laDoiPhai) {
       const verdict = resp.la_so.menh_branch
         ? `Mệnh ${resp.la_so.menh_branch} · ${resp.la_so.cuc_name || ""} · ${resp.la_so.menh_chu || ""}`
         : "";
@@ -121,14 +137,26 @@ async function castChart(tuyChon) {
       });
     }
   } catch (err) {
-    if (so === luot) errorMsg.value = err?.message || String(err);
+    if (so === luot) {
+      const msg = err?.message || String(err);
+      if (laDoiPhai && data.value) {
+        phaiTuHoa.value = phaiHopLe;
+        errorMsg.value = `Không đổi được phái Tứ Hóa (giữ nguyên phái cũ): ${msg}`;
+      } else {
+        reset();
+        errorMsg.value = msg;
+      }
+    }
   } finally {
     if (so === luot) loading.value = false;
   }
 }
 
 function reset() {
+  luot += 1;
+  loading.value = false;
   data.value = null;
+  hoaLinhCacLoi.value = [];
   interpretation.value = null;
   luuTru.value = null;
   thanCu.value = null;

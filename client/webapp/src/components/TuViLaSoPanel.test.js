@@ -141,4 +141,105 @@ describe("TuViLaSoPanel — liên kết tải nhanh PDF phạm vi công cộng (
       activePersonId.value = prevActive;
     }
   });
+
+  it("xóa lá cũ khi lỗi HTTP 502/422/thiếu la_so, hủy cast treo khi bấm Xoá & hoàn phái Tứ Hóa khi đổi phái lỗi (Đợt 297)", async () => {
+    const { persons, activePersonId } = await import("../stores/profileStore.js");
+    const { phaiTuHoa, luaChonTuHoa } = await import("../composables/useTuHoaPhai.js");
+    const prevPersons = persons.value;
+    const prevActive = activePersonId.value;
+    const prevPhai = phaiTuHoa.value;
+    const prevLuaChon = luaChonTuHoa.value;
+    try {
+      let thaTreo;
+      let lan = 0;
+      const chart = (cuc) => ({
+        la_so: {
+          lunar_day: 21, lunar_month: 4, year_stem: "Canh", year_branch: "Ngọ", hour_branch: "Thìn",
+          gender: "nam", cuc_name: cuc, menh_branch: "Dần", than_branch: "Thân",
+          menh_chu: "Cự Môn", than_chu: "Thiên Tướng", palaces: [], chinh_tinh: {}, phu_tinh: {}, sat_tinh: {}, tu_hoa: {}, dai_van: [],
+        },
+        hoa_linh_cac_loi: [{ ten: "Trung Châu", hoa: "Tỵ", linh: "Sửu", dang_dung: true, phep: "p", nguon: "n" }],
+        tu_hoa_lua_chon: {
+          can: "Canh",
+          khac_nhau: false,
+          cac_phai: [
+            { ma: "mac_dinh", ten: "Mặc định", nguon: "n" },
+            { ma: "trung_chau", ten: "Trung Châu", nguon: "n" },
+          ],
+        },
+      });
+      vi.stubGlobal("fetch", vi.fn(async (url) => {
+        if (!String(url).includes("/api/tu-vi/cast")) return new Response(JSON.stringify({}), { status: 200 });
+        lan += 1;
+        if (lan === 1) return new Response(JSON.stringify(chart("Thủy Nhị Cục")), { status: 200 });
+        if (lan === 2) return new Promise((res) => { thaTreo = () => res(new Response(JSON.stringify(chart("Mộc Tam Cục")), { status: 200 })); });
+        if (lan === 3) return new Response(JSON.stringify(chart("Kim Tứ Cục")), { status: 200 });
+        if (lan === 4) return new Response(JSON.stringify({ status: "error", reason: "Phái Tứ Hóa không hợp lệ." }), { status: 200 });
+        if (lan === 5) return new Response("Bad Gateway", { status: 502 });
+        if (lan === 6) return new Response(JSON.stringify({ status: "error", reason: "Thiếu dữ liệu lá số." }), { status: 200 });
+        return new Response(JSON.stringify({ detail: "Sai múi giờ" }), { status: 422 });
+      }));
+      persons.value = [{ id: "tv-r1", name: "Mẫu", gender: "nam", birth_datetime_local: "1990-05-15T08:30", timezone: "Asia/Ho_Chi_Minh" }];
+      activePersonId.value = "tv-r1";
+
+      const host = document.createElement("div");
+      document.body.appendChild(host);
+      const app = createApp({ render: () => h(TuViLaSoPanel) });
+      app.mount(host);
+      mounted.push({ app, host });
+      for (let i = 0; i < 8; i += 1) { await new Promise((r) => setTimeout(r, 0)); await nextTick(); }
+      expect(host.textContent).toContain("Thủy Nhị Cục");
+
+      // Lần 2 đang treo, bấm Xoá khi nút Xoá còn hiển thị -> mở khóa .apply-btn ngay & bỏ qua phản hồi trễ
+      const applyBtn = host.querySelector(".apply-btn");
+      applyBtn.click();
+      for (let i = 0; i < 4; i += 1) { await new Promise((r) => setTimeout(r, 0)); await nextTick(); }
+      expect(typeof thaTreo).toBe("function");
+      const resetBtn = [...host.querySelectorAll("button")].find((b) => b.textContent.trim() === "Xoá");
+      expect(resetBtn).toBeTruthy();
+      resetBtn.click();
+      await nextTick();
+      expect(applyBtn.disabled).toBe(false);
+      expect(host.textContent).not.toContain("Thủy Nhị Cục");
+      thaTreo();
+      for (let i = 0; i < 6; i += 1) { await new Promise((r) => setTimeout(r, 0)); await nextTick(); }
+      expect(host.textContent).not.toContain("Mộc Tam Cục");
+
+      // Lần 3 thành công rồi đổi phái Tứ Hóa gặp lỗi (lần 4) -> phải hoàn lại mac_dinh và giữ bộ chọn + lá cũ
+      applyBtn.click();
+      for (let i = 0; i < 8; i += 1) { await new Promise((r) => setTimeout(r, 0)); await nextTick(); }
+      expect(host.textContent).toContain("Kim Tứ Cục");
+
+      const sel = host.querySelector(".thp select");
+      expect(sel).toBeTruthy();
+      sel.value = "trung_chau";
+      sel.dispatchEvent(new Event("change"));
+      for (let i = 0; i < 8; i += 1) { await new Promise((r) => setTimeout(r, 0)); await nextTick(); }
+      expect(phaiTuHoa.value).toBe("mac_dinh");
+      expect(host.querySelector(".thp select")).toBeTruthy();
+      expect(host.textContent).toContain("Kim Tứ Cục");
+      expect(host.textContent).toContain("giữ nguyên phái cũ");
+
+      // Lần 5: cast thường trả HTTP 502 HTML -> phải xóa hẳn lá cũ và báo HTTP 502
+      applyBtn.click();
+      for (let i = 0; i < 8; i += 1) { await new Promise((r) => setTimeout(r, 0)); await nextTick(); }
+      expect(host.textContent).toContain("HTTP 502");
+      expect(host.textContent).not.toContain("Kim Tứ Cục");
+
+      // Lần 6: HTTP 200 thiếu la_so có reason -> hiện đúng reason
+      applyBtn.click();
+      for (let i = 0; i < 8; i += 1) { await new Promise((r) => setTimeout(r, 0)); await nextTick(); }
+      expect(host.textContent).toContain("Thiếu dữ liệu lá số.");
+
+      // Lần 7: HTTP 422 có detail JSON -> hiện đúng detail
+      applyBtn.click();
+      for (let i = 0; i < 8; i += 1) { await new Promise((r) => setTimeout(r, 0)); await nextTick(); }
+      expect(host.textContent).toContain("Sai múi giờ");
+    } finally {
+      phaiTuHoa.value = prevPhai;
+      luaChonTuHoa.value = prevLuaChon;
+      persons.value = prevPersons;
+      activePersonId.value = prevActive;
+    }
+  });
 });

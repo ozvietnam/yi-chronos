@@ -52,6 +52,7 @@ async function ensureLoaded() {
   error.value = "";
   try {
     const resp = await fetch("/api/tu-vi/vong-sao");
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     const d = await resp.json();
     if (d.status !== "ok") throw new Error("API trả " + d.status);
     stars.value = d.stars || [];
