@@ -30,12 +30,28 @@ _SVG_HEADERS = {
 }
 
 
+def _localize_nam_que(nam_que: dict) -> dict:
+    """Việt hóa value_que/van_que/the_que ở biên HTTP, giữ bản Hán tại *_han."""
+    nq = dict(nam_que)
+    for key in ("value_que", "van_que", "the_que"):
+        raw = nq.get(key)
+        if isinstance(raw, str) and raw:
+            nq[f"{key}_han"] = raw
+            vi = viet_of(raw)
+            if vi:
+                nq[key] = vi
+    return nq
+
+
 @router.get("/the-cuc")
 def hoang_cuc_the_cuc(year: int = Query(..., ge=-64815, le=64784),
                       atoms: bool = Query(True)) -> dict:
     """Định vị 1 năm trong chu kỳ Nguyên-Hội-Vận-Thế + atoms trích từ sách."""
     try:
-        return {"status": "ok", **cast_hoang_cuc(year, with_atoms=atoms)}
+        res = dict(cast_hoang_cuc(year, with_atoms=atoms))
+        if isinstance(res.get("nam_que"), dict):
+            res["nam_que"] = _localize_nam_que(res["nam_que"])
+        return {"status": "ok", **res}
     except ValueError:
         logger.warning("hoang_cuc_the_cuc invalid year=%s", year)
         raise HTTPException(status_code=400, detail="Năm không hợp lệ cho chu kỳ Hoàng Cực.")
@@ -60,15 +76,7 @@ def hoang_cuc_timeline(start: int = Query(...), end: int = Query(...)) -> dict:
 def hoang_cuc_nam_que(year: int = Query(..., ge=1, le=9999)) -> dict:
     """Quẻ năm theo phép Hoàng Cực Kinh Thế cổ truyền (mọi năm 1..9999)."""
     try:
-        nq = dict(year_que_method(year))
-        for key in ("value_que", "van_que", "the_que"):
-            raw = nq.get(key)
-            if isinstance(raw, str) and raw:
-                nq[f"{key}_han"] = raw
-                vi = viet_of(raw)
-                if vi:
-                    nq[key] = vi
-        return {"status": "ok", "year": year, "nam_que": nq}
+        return {"status": "ok", "year": year, "nam_que": _localize_nam_que(year_que_method(year))}
     except ValueError:
         logger.warning("hoang_cuc_nam_que invalid year=%s", year)
         raise HTTPException(status_code=400, detail="Năm không hợp lệ để lập quẻ năm.")

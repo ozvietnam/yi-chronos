@@ -175,5 +175,5 @@ def kao_khac_from_birth(birth_dt: str, cha_chi: str | None = None,
         q = phu_mau_sinh_tieu(cha_chi, me_chi)
         v = tra_dieu_van(q["so"], prefer_tujie=True) or {}
         out["phu_mau_hoa_que"] = {**q, "dieu_van": v.get("zh"), "vi": v.get("vi"),
-                                  "phap": "父母生肖化卦取数 (父支上·母支下 → 八卦加则)"}
+                                  "phap": "Phụ mẫu sinh tiêu hóa quái thủ số (chi cha trên · chi mẹ dưới → Bát quái gia tắc)"}
     return out
