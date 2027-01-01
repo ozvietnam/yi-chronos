@@ -212,11 +212,11 @@ def _validate_tz(tz_name: str) -> ZoneInfo:
 
 
 _PROMPT_LEAK_RES: tuple[tuple[re.Pattern[str], str], ...] = (
-    # Giữ ngữ cảnh ngoặc sách cổ sạch, không để lại ", xác suất tham chiếu )"
+    # Giữ ngữ cảnh ngoặc sách cổ sạch, không để lại ", xác suất tham chiếu )" — neo (?<!\s) tránh ReDoS O(n^2)
     (re.compile(r",\s*xác suất tham chiếu\s+ADR-\d{4}\b", re.IGNORECASE), ""),
-    (re.compile(r"\s*—\s*đa thanh theo\s+ADR-\d{4}\.?", re.IGNORECASE), " (đa góc nhìn tham chiếu)."),
-    (re.compile(r"\s*\(\s*ADR-\d{4}\s*\)", re.IGNORECASE), ""),
-    (re.compile(r"\bADR-\d{4}\s*:?\s*", re.IGNORECASE), ""),
+    (re.compile(r"(?<!\s)[ \t]*+—[ \t]*+đa thanh theo[ \t]++ADR-\d{4}\.?", re.IGNORECASE), " (đa góc nhìn tham chiếu)."),
+    (re.compile(r"(?<!\s)[ \t]*+\([ \t]*+ADR-\d{4}[ \t]*+\)", re.IGNORECASE), ""),
+    (re.compile(r"\bADR-\d{4}\s*:?[ \t]*+", re.IGNORECASE), ""),
     # Câu nhắc nội bộ Bát Tự (không cắt cụt chữ "và")
     (re.compile(r"Khi chạm biên cực vượng\s*\([^)]*\),\s*nêu song song hai nhà và\s*KHÔNG tự ý đổi dụng thần[^.;]*[.;]?\s*", re.IGNORECASE), "Khi chạm biên cực vượng, nên đọc song song hai góc nhìn tham chiếu."),
     (re.compile(r";\s*giữ nguyên hành điều tiết(?: đã tính)? của máy chủ[^.;]*[.;]?\s*", re.IGNORECASE), "; giữ nguyên cách tính nền và đối chiếu thêm."),
