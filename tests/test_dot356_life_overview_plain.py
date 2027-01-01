@@ -67,3 +67,20 @@ def test_life_overview_marriage_and_health_guard_plain_duals() -> None:
     assert "nap_am_relation_plain" in m
     assert "nhat_chu_relation_plain" in m
     assert "không thay thế tư vấn, chẩn đoán hay điều trị y khoa" in rep["section_8_health"]["medical_guard_vi"].lower()
+
+
+def test_life_overview_attaches_holistic_v6_summary() -> None:
+    rep = generate_life_overview("1990-03-15T08:00:00", gender="nam", name="Kiểm Thử")
+    hs = rep["holistic_summary"]
+    assert isinstance(hs, dict)
+    assert hs["verifier_revision"] == 6
+    assert hs["headline"]
+    assert hs["summary_vi"]
+    assert isinstance(hs["thien_khac_dia_xung"], list)
+    assert isinstance(hs["tham_hop_vong_xung"], list)
+    # Kiểm chứng dữ liệu giả lập có cả Thiên Khắc Địa Xung lẫn Tham Hợp Vong Xung.
+    rep_both = generate_life_overview("1980-10-15T08:00:00", gender="nam", name="Mẫu")
+    hb = rep_both["holistic_summary"]
+    assert hb["verifier_revision"] == 6
+    assert hb["thien_khac_dia_xung"] == [{"positions": "tháng–giờ", "label": "Bính Tuất–Nhâm Thìn"}]
+    assert hb["tham_hop_vong_xung"] == [{"position": "giờ", "branch": "Thìn"}]
