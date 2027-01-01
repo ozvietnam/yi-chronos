@@ -1,4 +1,4 @@
-// Danh mục tường minh 140 ấn phẩm PDF cổ điển công cộng (70 Á Đông · 70 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
+// Danh mục tường minh 142 ấn phẩm PDF cổ điển công cộng (71 Á Đông · 71 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
 export const PDF_CATALOG = [
   {
     "id": "nhan-tuong-linh-khu-ngu-sac-pd",
@@ -839,5 +839,17 @@ export const PDF_CATALOG = [
     "tradition": "tay",
     "title": "Thomas H. Huxley · Phương Pháp (1898)",
     "sub": "8 tr A5 · Trung thực, bằng chứng thực tế, vệ sinh & lẽ thường"
+  },
+  {
+    "id": "nhan-tuong-trang-tu-thien-dia-pd",
+    "tradition": "dong",
+    "title": "Trang Tử · Thiên Địa",
+    "sub": "8 tr A5 · Hình thể giữ tinh thần, chí vững & tránh toan tính vội"
+  },
+  {
+    "id": "nhan-tuong-aristotle-poetics-1895-pd",
+    "tradition": "tay",
+    "title": "Aristotle · Thi Pháp (1895)",
+    "sub": "8 tr A5 · Nhịp điệu, hành động, chân dung nhân hậu & lời sáng rõ"
   }
 ];

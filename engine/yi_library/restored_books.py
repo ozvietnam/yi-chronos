@@ -358,6 +358,8 @@ BOOK_TITLES = {
     "nhan-tuong-berkeley-1878-pd": "George Berkeley · Nguyên Lý Tri Thức (1878 · Philadelphia)",
     "nhan-tuong-trang-tu-thien-dao-pd": "Trang Tử · Thiên Đạo — Nước Tĩnh & Luân Biển (Wikisource)",
     "nhan-tuong-huxley-1898-pd": "Thomas H. Huxley · Phương Pháp & Kết Quả (1898 · New York)",
+    "nhan-tuong-trang-tu-thien-dia-pd": "Trang Tử · Thiên Địa — Hình Thể Bảo Thần (Wikisource)",
+    "nhan-tuong-aristotle-poetics-1895-pd": "Aristotle · Thi Pháp (S. H. Butcher dịch, 1895 · London)",
     # Tổng tập thực chứng tự chủ (PUBLIC-DOMAIN, 100% nghiên cứu YI-Chronos — 6/6 PDF)
     "bat-tu-thuc-chung-tong-hop": "Bát Tự Thực Chứng — Tổng Tập 40 Chuyên Khảo (v15.0)",
     "trach-nhat-xong-dat-tet-2027": "Trạch Nhật, Xuất Hành & Xông Đất Tết Đinh Mùi 2027 (Thực Chứng)",
@@ -565,6 +567,8 @@ BOOK_CATEGORIES = {
     "nhan-tuong-berkeley-1878-pd": "Nhân Tướng Học",
     "nhan-tuong-trang-tu-thien-dao-pd": "Nhân Tướng Học",
     "nhan-tuong-huxley-1898-pd": "Nhân Tướng Học",
+    "nhan-tuong-trang-tu-thien-dia-pd": "Nhân Tướng Học",
+    "nhan-tuong-aristotle-poetics-1895-pd": "Nhân Tướng Học",
     "bat-tu-thuc-chung-tong-hop": "Tứ Trụ — Bát Tự",
     "trach-nhat-xong-dat-tet-2027": "Lịch — Phong Thuỷ",
 }

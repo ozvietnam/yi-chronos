@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-trang-tu-thien-dia-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Trang Tử · Thiên Địa (zh.wikisource.org, revid=11117698) về thân thể bảo vệ tinh thần, mở lòng qua rèn luyện, chí vững trước ngoại cảnh, khiêm tốn và giữ tâm trong sáng khi dùng công cụ.",
+  "monographs": [
+    {
+      "slug": "tdia-01-hinh-the-giu-gin-tinh-than-theo-quy-luat-rieng",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Hình thể che chở tinh thần, mỗi phần đều có trật tự và quy luật riêng — đó gọi là bản tính tự nhiên",
+      "title_zh": "天地 · 形體保神各有儀則",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/天地&oldid=11117698",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "形體保神，各有儀則，謂之性。",
+      "summary_vi": "Một trong những câu cổ xưa mà khoa học nhất về mối liên hệ giữa thân và tâm: cơ thể không phải cái vỏ vô nghĩa mà là ngôi nhà nuôi dưỡng tinh thần. Nhịp ngủ, giọng nói và hơi thở phản ánh cách ta đang giữ gìn trật tự sinh học của chính mình.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Thiên Địa, zh.wikisource.org). Chỉ dùng để tự quán sát sự hài hòa giữa thân và tinh thần, rèn lòng rộng mở, giữ ý chí không bị vật ngoài làm nhụt và giữ nét thanh thoát khi dùng công cụ hiện đại — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Chăm thân đúng nhịp là nền tảng vững vàng để giữ thần thái sáng.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (~thế kỷ IV–III TCN) — Ngoại Thiên Trang Tử trên zh.wikisource.org",
+        "authors_vi": "Trang Tử · Thiên Địa (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Hình thể giữ gìn tinh thần theo quy luật riêng; rèn thói quen giúp lòng mở rộng; không để vật ngoài làm nhụt chí; giữ tài năng khiêm tốn như vàng trong núi, ngọc dưới vực; tránh chạy theo mẹo vặt làm rối tinh thần.",
+        "polemical_target_vi": "Thói đồng hóa giá trị bản thân với vật ngoài, tâm lý toan tính vụn vặt làm mất sự an định và sự khoe khoang phô diễn bề mặt."
+      }
+    },
+    {
+      "slug": "tdia-02-ren-thoi-quen-giup-long-rong-mo",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Bồi đắp nếp sống thì trở về sự hài hòa; lòng thoáng và tĩnh thì tầm nhìn trở nên rộng lớn",
+      "title_zh": "天地 · 性脩反德虛乃大",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/天地&oldid=11117698",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "性脩反德，德至同於初，同乃虛，虛乃大。",
+      "summary_vi": "Hành trình chuyển hóa nhẹ nhàng: khi bớt cố chấp và bớt ồn ào bên trong, ta mới có đủ khoảng trống để lắng nghe người khác và nhìn rõ bức tranh lớn — không bị kẹt trong một góc nhận xét chật hẹp hay một lời phán vội.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Thiên Địa, zh.wikisource.org). Chỉ dùng để tự quán sát sự hài hòa giữa thân và tinh thần, rèn lòng rộng mở, giữ ý chí không bị vật ngoài làm nhụt và giữ nét thanh thoát khi dùng công cụ hiện đại — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Bồi thói quen đều đặn giúp cả ánh mắt lẫn cách ứng xử mềm mại hơn.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (~thế kỷ IV–III TCN) — Ngoại Thiên Trang Tử trên zh.wikisource.org",
+        "authors_vi": "Trang Tử · Thiên Địa (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Hình thể giữ gìn tinh thần theo quy luật riêng; rèn thói quen giúp lòng mở rộng; không để vật ngoài làm nhụt chí; giữ tài năng khiêm tốn như vàng trong núi, ngọc dưới vực; tránh chạy theo mẹo vặt làm rối tinh thần.",
+        "polemical_target_vi": "Thói đồng hóa giá trị bản thân với vật ngoài, tâm lý toan tính vụn vặt làm mất sự an định và sự khoe khoang phô diễn bề mặt."
+      }
+    },
+    {
+      "slug": "tdia-03-khong-de-vat-ngoai-lam-nhut-chi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Không để đồ vật hay hoàn cảnh bên ngoài bẻ gãy ý chí — đó mới gọi là người trọn vẹn",
+      "title_zh": "天地 · 不以物挫志之謂完",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/天地&oldid=11117698",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "不以物挫志之謂完。",
+      "summary_vi": "Tuyên ngôn tự chủ nhân cách: vẻ ngoài hoàn hảo không làm nên con người trọn vẹn; sự trọn vẹn nằm ở khả năng giữ được phương hướng và lòng tự trọng dù hoàn cảnh khen hay chê, thuận lợi hay thử thách.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Thiên Địa, zh.wikisource.org). Chỉ dùng để tự quán sát sự hài hòa giữa thân và tinh thần, rèn lòng rộng mở, giữ ý chí không bị vật ngoài làm nhụt và giữ nét thanh thoát khi dùng công cụ hiện đại — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Đồng điệu thẳng với trọng số cao nhất của Tâm & Ngôn hành.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (~thế kỷ IV–III TCN) — Ngoại Thiên Trang Tử trên zh.wikisource.org",
+        "authors_vi": "Trang Tử · Thiên Địa (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Hình thể giữ gìn tinh thần theo quy luật riêng; rèn thói quen giúp lòng mở rộng; không để vật ngoài làm nhụt chí; giữ tài năng khiêm tốn như vàng trong núi, ngọc dưới vực; tránh chạy theo mẹo vặt làm rối tinh thần.",
+        "polemical_target_vi": "Thói đồng hóa giá trị bản thân với vật ngoài, tâm lý toan tính vụn vặt làm mất sự an định và sự khoe khoang phô diễn bề mặt."
+      }
+    },
+    {
+      "slug": "tdia-04-cat-vang-trong-nui-giu-ngoc-duoi-vuc",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Cất vàng trong lòng núi, giấu ngọc nơi vực sâu — nét quý thật sự chẳng cần ồn ào phô diễn",
+      "title_zh": "天地 · 藏金於山藏珠於淵",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/天地&oldid=11117698",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "藏金於山，藏珠於淵",
+      "summary_vi": "Hình ảnh khiêm tốn mà sang trọng: người có chiều sâu không cố phơi bày hay đánh bóng mình mọi lúc; sức hút tự nhiên toát lên từ sự điềm tĩnh, đáng tin và cách đối đãi ân cần — giống chân dung đẹp hơn mà vẫn thật của Aristotle (#142).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Thiên Địa, zh.wikisource.org). Chỉ dùng để tự quán sát sự hài hòa giữa thân và tinh thần, rèn lòng rộng mở, giữ ý chí không bị vật ngoài làm nhụt và giữ nét thanh thoát khi dùng công cụ hiện đại — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Khiêm tốn tự nhiên bền bỉ hơn mọi nỗ lực gây chú ý bề mặt.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (~thế kỷ IV–III TCN) — Ngoại Thiên Trang Tử trên zh.wikisource.org",
+        "authors_vi": "Trang Tử · Thiên Địa (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Hình thể giữ gìn tinh thần theo quy luật riêng; rèn thói quen giúp lòng mở rộng; không để vật ngoài làm nhụt chí; giữ tài năng khiêm tốn như vàng trong núi, ngọc dưới vực; tránh chạy theo mẹo vặt làm rối tinh thần.",
+        "polemical_target_vi": "Thói đồng hóa giá trị bản thân với vật ngoài, tâm lý toan tính vụn vặt làm mất sự an định và sự khoe khoang phô diễn bề mặt."
+      }
+    },
+    {
+      "slug": "tdia-05-canh-giac-loi-toan-tinh-duong-tat",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Dùng máy móc cho việc khéo cũng dễ kéo theo tâm lý chỉ tìm đường tắt — cần giữ tỉnh táo khi dùng công cụ",
+      "title_zh": "天地 · 有機事必有機心",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/天地&oldid=11117698",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "有機事者必有機心。",
+      "summary_vi": "Đọc phản biện rất văn minh câu chuyện bác làm vườn Hán Âm: thời đại hôm nay công cụ và máy tính rất hữu ích (không nên bài trừ), nhưng lời nhắc của Trang Tử vẫn nguyên giá trị — đừng để lối tính toán vội biến việc hiểu người thành vài con số vô hồn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Thiên Địa, zh.wikisource.org). Chỉ dùng để tự quán sát sự hài hòa giữa thân và tinh thần, rèn lòng rộng mở, giữ ý chí không bị vật ngoài làm nhụt và giữ nét thanh thoát khi dùng công cụ hiện đại — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Dùng công nghệ để hỗ trợ tự quan sát, không để máy phán thay lòng người.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (~thế kỷ IV–III TCN) — Ngoại Thiên Trang Tử trên zh.wikisource.org",
+        "authors_vi": "Trang Tử · Thiên Địa (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Hình thể giữ gìn tinh thần theo quy luật riêng; rèn thói quen giúp lòng mở rộng; không để vật ngoài làm nhụt chí; giữ tài năng khiêm tốn như vàng trong núi, ngọc dưới vực; tránh chạy theo mẹo vặt làm rối tinh thần.",
+        "polemical_target_vi": "Thói đồng hóa giá trị bản thân với vật ngoài, tâm lý toan tính vụn vặt làm mất sự an định và sự khoe khoang phô diễn bề mặt."
+      }
+    },
+    {
+      "slug": "tdia-06-tam-tinh-khiet-thi-tinh-than-vung-vang",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Khi tâm toan tính ngự trong ngực thì sự trong sáng vơi đi, tinh thần cũng khó giữ được sự an định",
+      "title_zh": "天地 · 純白不備則神生不定",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/天地&oldid=11117698",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "機心存於胷中則純白不備，純白不備則神生不定",
+      "summary_vi": "Khép cặp #71 cùng Aristotle · Thi Pháp (1895) (#142): lòng nhiều lo toan và hơn thua khiến nét mặt căng, giọng nói gấp gáp; ngược lại khi chân thật, rõ ràng và giàu nhịp điệu hài hòa, tinh thần tự khắc ổn định và ánh mắt sáng ấm.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Thiên Địa, zh.wikisource.org). Chỉ dùng để tự quán sát sự hài hòa giữa thân và tinh thần, rèn lòng rộng mở, giữ ý chí không bị vật ngoài làm nhụt và giữ nét thanh thoát khi dùng công cụ hiện đại — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu triết học cổ để tự phản tư; không đoán mệnh hay thay chẩn đoán y khoa.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (~thế kỷ IV–III TCN) — Ngoại Thiên Trang Tử trên zh.wikisource.org",
+        "authors_vi": "Trang Tử · Thiên Địa (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Hình thể giữ gìn tinh thần theo quy luật riêng; rèn thói quen giúp lòng mở rộng; không để vật ngoài làm nhụt chí; giữ tài năng khiêm tốn như vàng trong núi, ngọc dưới vực; tránh chạy theo mẹo vặt làm rối tinh thần.",
+        "polemical_target_vi": "Thói đồng hóa giá trị bản thân với vật ngoài, tâm lý toan tính vụn vặt làm mất sự an định và sự khoe khoang phô diễn bề mặt."
+      }
+    }
+  ]
+}
