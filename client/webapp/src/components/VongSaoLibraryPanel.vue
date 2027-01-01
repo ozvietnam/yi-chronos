@@ -53,9 +53,10 @@ async function ensureLoaded() {
   try {
     const resp = await fetch("/api/tu-vi/vong-sao");
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-    const d = await resp.json();
+    const d = await resp.json().catch(() => null);
+    if (!d || typeof d !== "object" || Array.isArray(d)) throw new Error("Dữ liệu vòng sao không hợp lệ.");
     if (d.status !== "ok") throw new Error("API trả " + d.status);
-    stars.value = d.stars || [];
+    stars.value = Array.isArray(d.stars) ? d.stars : [];
     disclaimer.value = d.disclaimer || "";
     selected.value = stars.value[0] || null;
     loaded.value = true;

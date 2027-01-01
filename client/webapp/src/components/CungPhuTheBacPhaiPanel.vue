@@ -144,8 +144,9 @@ async function fetchLuanGiai() {
     });
     if (ma !== phien) return;
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
-    const data = await r.json();
+    const data = await r.json().catch(() => null);
     if (ma !== phien) return;
+    if (!data || typeof data !== "object" || Array.isArray(data)) throw new Error("Dữ liệu cung Phu Thê không hợp lệ.");
     if (data.status === "ok") {
       result.value = data;
     } else {

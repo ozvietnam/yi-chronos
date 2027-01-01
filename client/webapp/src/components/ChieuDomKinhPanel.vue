@@ -521,6 +521,11 @@ const noiTamLoading = ref(false);
 const noiTamError = ref("");
 const noiTamCached = ref(false);   // bản đã lưu → xem lại miễn phí
 
+async function parseJsonObject(resp) {
+  const d = await resp.json().catch(() => null);
+  return d && typeof d === "object" && !Array.isArray(d) ? d : null;
+}
+
 // Chỉ DÒ bản nội tâm đã lưu (peek) → tự hiện khi mở panel; KHÔNG sinh mới, KHÔNG trừ xu.
 // Anh 2026-07-31: "đã luận rồi thì phải tìm được kết quả cũ, sao còn bắt bấm lại?"
 async function tryLoadCachedNoiTam(ma = phienHoSo) {
@@ -532,8 +537,8 @@ async function tryLoadCachedNoiTam(ma = phienHoSo) {
       body: JSON.stringify({ ...base, peek: true }),
     });
     if (ma !== phienHoSo || !resp.ok) return;
-    const data = await resp.json();
-    if (ma !== phienHoSo) return;
+    const data = await parseJsonObject(resp);
+    if (ma !== phienHoSo || !data) return;
     if (data.status === "ok" && data.luan) {
       noiTamLuan.value = data.luan;
       noiTamCached.value = true;
@@ -552,13 +557,13 @@ async function loadNoiTam() {
       credentials: "include", body: JSON.stringify(chartPayload),
     });
     if (ma !== phienHoSo) return;
-    const data = await resp.json();
+    const data = await parseJsonObject(resp);
     if (ma !== phienHoSo) return;
-    if (resp.ok && data.status === "ok") {
+    if (resp.ok && data?.status === "ok") {
       noiTamLuan.value = data.luan || "";
       noiTamCached.value = cdkIsCached(data);
     } else {
-      noiTamError.value = cdkXuBlocked(data) || data?.detail || data?.message || `Lỗi ${resp.status}`;
+      noiTamError.value = cdkXuBlocked(data) || data?.detail || data?.message || (!data && resp.ok ? "Dữ liệu luận nội tâm không hợp lệ." : `Lỗi ${resp.status}`);
     }
   } catch (e) {
     if (ma === phienHoSo) noiTamError.value = String(e?.message || e);
@@ -623,8 +628,8 @@ async function tryLoadCachedBulk12Cung(ma = phienHoSo) {
       body: JSON.stringify(payload),
     });
     if (ma !== phienHoSo || !resp.ok) return;
-    const data = await resp.json();
-    if (ma !== phienHoSo || data.status !== 'ok') return;
+    const data = await parseJsonObject(resp);
+    if (ma !== phienHoSo || !data || data.status !== 'ok') return;
     // Only populate if all results from cache (don't trigger unintended gen)
     const allFromCache = (data.cached_count || 0) === 12 || (data.fresh_calls || 0) === 0;
     if (!allFromCache) return;
@@ -819,7 +824,8 @@ async function loadCdkDeepFeature() {
   try {
     const r = await fetch('/api/user/my-vip-features', { credentials: 'include' });
     if (!r.ok) return;
-    const d = await r.json();
+    const d = await parseJsonObject(r);
+    if (!d) return;
     cdkUserRole.value = d.user_role || d.role || null;
     cdkLoggedIn.value = Boolean(d.user_id || d.user_role);
   } catch (e) {
@@ -867,8 +873,8 @@ async function tryLoadCachedLuuNien(ma = phienHoSo) {
       body: JSON.stringify(payload),
     });
     if (ma !== phienHoSo || !resp.ok) return;
-    const data = await resp.json();
-    if (ma !== phienHoSo) return;
+    const data = await parseJsonObject(resp);
+    if (ma !== phienHoSo || !data) return;
     if (data.status === 'ok' && data.from_cache) {
       cdkLuuNien.value = data;
     }
@@ -894,6 +900,10 @@ async function loadLuuNien(force = false) {
     try { data = await resp.json(); }
     catch { if (ma === phienHoSo) cdkLuuNienError.value = `HTTP ${resp.status} ${resp.statusText}`; return; }
     if (ma !== phienHoSo) return;
+    if (!data || typeof data !== 'object' || Array.isArray(data)) {
+      cdkLuuNienError.value = `HTTP ${resp.status} — dữ liệu không hợp lệ.`;
+      return;
+    }
     if (!resp.ok) {
       cdkLuuNienError.value = `HTTP ${resp.status} — ${data?.detail || data?.message || '?'}`;
       return;
@@ -951,8 +961,8 @@ async function tryLoadCachedDaiHan(ma = phienHoSo) {
       body: JSON.stringify(payload),
     });
     if (ma !== phienHoSo || !resp.ok) return;
-    const data = await resp.json();
-    if (ma !== phienHoSo) return;
+    const data = await parseJsonObject(resp);
+    if (ma !== phienHoSo || !data) return;
     if (data.status === 'ok' && data.from_cache) {
       cdkDaiHan.value = data;
     }
@@ -978,6 +988,10 @@ async function loadDaiHan(force = false) {
     try { data = await resp.json(); }
     catch { if (ma === phienHoSo) cdkDaiHanError.value = `HTTP ${resp.status} ${resp.statusText}`; return; }
     if (ma !== phienHoSo) return;
+    if (!data || typeof data !== 'object' || Array.isArray(data)) {
+      cdkDaiHanError.value = `HTTP ${resp.status} — dữ liệu không hợp lệ.`;
+      return;
+    }
     if (!resp.ok) {
       cdkDaiHanError.value = `HTTP ${resp.status} — ${data?.detail || data?.message || '?'}`;
       return;
@@ -1060,6 +1074,10 @@ async function loadDeepInterpAll(force = false) {
       return;
     }
     if (ma !== phienHoSo) return;
+    if (!data || typeof data !== 'object' || Array.isArray(data)) {
+      cdkBulkError.value = `HTTP ${resp.status} — dữ liệu không hợp lệ.`;
+      return;
+    }
     if (!resp.ok) {
       cdkBulkError.value = `HTTP ${resp.status} — ${data?.detail || data?.message || JSON.stringify(data).slice(0, 200)}`;
       return;
@@ -1120,12 +1138,12 @@ async function loadDeepInterp(branch, force = false) {
       body: JSON.stringify(payload),
     });
     if (ma !== phienHoSo) return;
-    const data = await resp.json();
+    const data = await parseJsonObject(resp);
     if (ma !== phienHoSo) return;
-    if (resp.ok && data.status === 'ok') {
+    if (resp.ok && data?.status === 'ok') {
       slot.data = data;
     } else {
-      slot.error = cdkXuBlocked(data) || data?.detail || data?.message || `Lỗi ${resp.status}`;
+      slot.error = cdkXuBlocked(data) || data?.detail || data?.message || (!data && resp.ok ? "Dữ liệu luận cung không hợp lệ." : `Lỗi ${resp.status}`);
     }
   } catch (e) {
     if (ma === phienHoSo) slot.error = String(e?.message || e);

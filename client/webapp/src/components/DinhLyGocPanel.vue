@@ -52,8 +52,12 @@ async function khiMo(e) {
   try {
     const res = await fetch('/api/tu-vi/dinh-ly-goc')
     if (!res.ok) throw new Error(`HTTP ${res.status}`)
-    const data = await res.json()
-    const list = Array.isArray(data?.dinh_ly) ? data.dinh_ly : []
+    const data = await res.json().catch(() => null)
+    if (!data || typeof data !== 'object' || Array.isArray(data)) {
+      loi.value = 'Dữ liệu quy luật gốc chưa hợp lệ. Bạn thử mở lại sau nhé.'
+      return
+    }
+    const list = Array.isArray(data.dinh_ly) ? data.dinh_ly : []
     if (!list.length) {
       loi.value = 'Chưa có dữ liệu quy luật lúc này. Bạn thử mở lại sau nhé.'
       return
