@@ -342,7 +342,7 @@ useActivePersonBirth(birthSolar, { onReady: loadSnapshot });
     <!-- Drawer chi tiết quẻ (Cải tiến B) -->
     <aside v-if="drawerHexagram" class="lvd-drawer">
       <div class="ldr-head">
-        <button class="ldr-close" @click="closeDrawer">✕</button>
+        <button type="button" class="ldr-close" aria-label="Đóng" @click="closeDrawer">✕</button>
         <span class="ldr-title">
           <small>{{ drawerHexagram.vongLabel }} · hào động {{ drawerHexagram.movingLine }}</small>
           <span v-if="drawerHexagram.number">#{{ drawerHexagram.number }} {{ drawerHexagram.name_vi }} {{ drawerHexagram.name_zh }}</span>
