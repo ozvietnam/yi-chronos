@@ -51,7 +51,7 @@ def test_tu_hinh_detected_with_calm_plain_language() -> None:
     assert "yểu" not in combos["summary_vi"].lower()
 
     res = verify_holistic_bat_tu(pillars, include_imagery=False)
-    assert res["verifier_revision"] == 5
+    assert res["verifier_revision"] == 6
     assert res["combo_checks"]["tu_hinh"] == combos["tu_hinh"]
 
 

@@ -544,10 +544,20 @@ def evaluate_global_combos(pillars: dict[str, Any]) -> dict[str, Any]:
     luc_hai: list[dict[str, str | bool]] = []
     luc_pha: list[dict[str, str | bool]] = []
     thien_can_xung: list[dict[str, str | bool]] = []
+    thien_khac_dia_xung: list[dict[str, str | bool]] = []
+    clash_pillars: set[str] = set()
+    hop_pillars: set[str] = set()
     for p1, p2 in combinations(CAC_TRU, 2):
         adjacent = abs(pos_idx[p1] - pos_idx[p2]) == 1
         b1, b2 = norm[p1][1], norm[p2][1]
         b_pair = frozenset({b1, b2})
+        is_luc_xung = b_pair in LUC_XUNG
+        if is_luc_xung:
+            clash_pillars.add(p1)
+            clash_pillars.add(p2)
+        if b_pair in LUC_HOP:
+            hop_pillars.add(p1)
+            hop_pillars.add(p2)
         if b_pair in LUC_HAI:
             luc_hai.append({
                 "positions": f"{TEN_TRU_VI[p1]}–{TEN_TRU_VI[p2]}",
@@ -561,12 +571,25 @@ def evaluate_global_combos(pillars: dict[str, Any]) -> dict[str, Any]:
                 "adjacent": adjacent,
             })
         s1, s2 = norm[p1][0], norm[p2][0]
-        if frozenset({s1, s2}) in _THIEN_CAN_XUNG_PAIRS:
+        is_can_xung = frozenset({s1, s2}) in _THIEN_CAN_XUNG_PAIRS
+        if is_can_xung:
             thien_can_xung.append({
                 "positions": f"{TEN_TRU_VI[p1]}–{TEN_TRU_VI[p2]}",
                 "label": f"{s1}–{s2}",
                 "adjacent": adjacent,
             })
+        if is_can_xung and is_luc_xung:
+            thien_khac_dia_xung.append({
+                "positions": f"{TEN_TRU_VI[p1]}–{TEN_TRU_VI[p2]}",
+                "label": f"{s1} {b1}–{s2} {b2}",
+                "adjacent": adjacent,
+            })
+
+    tham_hop_vong_xung = [
+        {"position": TEN_TRU_VI[p], "branch": norm[p][1]}
+        for p in CAC_TRU
+        if p in clash_pillars and p in hop_pillars
+    ]
 
     duong_count = sum(1 for s in stems if STEM_POLARITY.get(s) == "dương")
     am_count = len(stems) - duong_count
@@ -637,6 +660,15 @@ def evaluate_global_combos(pillars: dict[str, Any]) -> dict[str, Any]:
         note_buf = " (đồng thời có cặp can kết nối làm đệm)" if ngu_hop_can else ""
         signals_vi.append(f"Có {len(thien_can_xung)} cặp thiên can ngược hướng rõ ({labels}){note_buf} — nên chốt ưu tiên trước khi tách việc.")
         classical_notes.extend(f"Thiên Can Tứ Xung: {x['positions']} ({x['label']})" for x in thien_can_xung)
+    if thien_khac_dia_xung:
+        labels = ", ".join(str(x["label"]) for x in thien_khac_dia_xung)
+        note_buf = " (có cặp hòa hợp kề bên làm đệm)" if (luc_hop or ngu_hop_can or tam_hop) else ""
+        signals_vi.append(f"Có {len(thien_khac_dia_xung)} cặp trụ ngược hướng cả can lẫn chi ({labels}){note_buf} — tránh đọc tách lẻ mà đối chiếu trọn bốn trụ.")
+        classical_notes.extend(f"Thiên Khắc Địa Xung: {x['positions']} ({x['label']})" for x in thien_khac_dia_xung)
+    if tham_hop_vong_xung:
+        desc = ", ".join(f"{x['position']} ({x['branch']})" for x in tham_hop_vong_xung)
+        signals_vi.append(f"Có trụ vừa kéo xung vừa nối hợp êm ({desc}) — lực hợp làm dịu xung nên tránh kết luận cứng.")
+        classical_notes.extend(f"Tham Hợp Vong Xung: {x['position']} ({x['branch']})" for x in tham_hop_vong_xung)
     signals_vi.append(pol_label + ".")
 
     has_harmony = bool(luc_hop or ngu_hop_can)
@@ -680,6 +712,8 @@ def evaluate_global_combos(pillars: dict[str, Any]) -> dict[str, Any]:
         "luc_hai": luc_hai,
         "luc_pha": luc_pha,
         "thien_can_xung": thien_can_xung,
+        "thien_khac_dia_xung": thien_khac_dia_xung,
+        "tham_hop_vong_xung": tham_hop_vong_xung,
         "adjacent_clashes": adjacent_clashes,
         "non_adjacent_clashes": non_adjacent_clashes,
         "repeated_pillars": repeated_pillars,
@@ -751,7 +785,7 @@ def verify_holistic_bat_tu(
 
     out: dict[str, Any] = {
         "schema_version": "holistic_verifier_v1",
-        "verifier_revision": 5,
+        "verifier_revision": 6,
         "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
         "anti_doan_kien_note": _ANTI_DOAN_KIEN_NOTE,
         "tier1_plain_vi": {
