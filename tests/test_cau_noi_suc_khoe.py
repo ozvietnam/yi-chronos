@@ -104,6 +104,12 @@ def test_khong_ro_ban_quyen_slug_quote_markdown_va_jargon():
     assert "Vũ Tài Lục" not in cleaned_ts["nguon"]
     cleaned_ts["hoi_sat"].append("MUTATED")
     assert "MUTATED" not in orig_ts["hoi_sat"]
+    # [376-SK-01]: cau_noi không bê nguyên lời phán bệnh cổ thư & thoi_diem_sao.rule đổi Nô Bộc -> Cộng sự
+    cau_noi_txt = " ".join(_R["cau_noi"])
+    for bad in ("hại mắt", "tật ở mắt", "bệnh đầu phong", "Kình Dương", "Đà La", "Hóa Kỵ", "hãm địa"):
+        assert bad not in cau_noi_txt, bad
+    ts_nb = bridge._clean_thoi_diem_sao({"rule": "THIÊN THƯƠNG (Nô Bộc) hội sát.", "nguon": "Toàn Thư"})
+    assert "Nô Bộc" not in ts_nb["rule"] and "Cộng sự" in ts_nb["rule"]
 
 
 def test_cau_noi_gan_cap_hinh_tuong_kep_ngu_hanh():

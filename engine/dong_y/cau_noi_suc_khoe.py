@@ -62,7 +62,7 @@ def _clean_thoi_diem_sao(raw: object) -> dict | None:
     if "nguon" in out:
         out["nguon"] = _clean_public_nguon(out["nguon"])
     if "rule" in out:
-        out["rule"] = _clean_public_prose(out["rule"])
+        out["rule"] = _clean_public_prose(out["rule"]).replace("Nô Bộc", "Cộng sự")
     return out
 
 
@@ -185,18 +185,20 @@ def cau_noi_suc_khoe(*, birth_datetime_local: str, gender: str = "nam",
     cau_noi: list[str] = []
     if tv.get("available"):
         tang = tv.get("tang") or f"tạng hành {tang_tv}"
-        benh = "; ".join(b["noi_dung"].rstrip(". ") for b in tv.get("benh_co_nguon", [])[:1]) \
-               or "(chưa có mô tả bệnh có nguồn)"
         if bt.get("available") and bt.get("thang_can_giu"):
             khi = ", ".join(bt["thang_can_giu"][:3])
-            cau_noi.append(f"CÁI GÌ (Tử Vi): giữ {tang} — biểu hiện dõi theo: {benh}.")
+            cau_noi.append(
+                f"CÁI GÌ (Tử Vi): giữ nhịp {tang} — ưu tiên nghỉ ngơi, ăn ngủ điều độ và khám định kỳ khi có dấu hiệu khác thường (ghi chép cổ thư nằm ở mục đối chiếu bên dưới)."
+            )
             cau_noi.append(f"KHI NÀO (Bát Tự): các kỳ áp lực trong {year} → {khi}.")
             cau_noi.append(f"→ CẦU NỐI: vào các kỳ trên, chú ý {tang.split(',')[0]}"
                            + (f" (hai mắt cùng chỉ tạng {tang_tv} — độ tin cao)." if khop
                               else "; đối chiếu thêm thể trạng Bát Tự."))
         else:
-            cau_noi.append(f"CÁI GÌ (Tử Vi): giữ {tang} — {benh}. (Mắt Bát Tự chưa mở "
-                           "được để ghép thời điểm.)")
+            cau_noi.append(
+                f"CÁI GÌ (Tử Vi): giữ nhịp {tang} — ưu tiên nghỉ ngơi và khám định kỳ khi cần. "
+                "(Mắt Bát Tự chưa mở được để ghép thời điểm.)"
+            )
     # bổ sung: hành lệch ngưỡng Bát Tự như lớp đối chiếu (khớp schema kieu/loi_sach của suc_khoe v2)
     for w in (bt.get("tang_thua_thieu") or [])[:2]:
         kieu = w.get("kieu") or w.get("polarity", "")
