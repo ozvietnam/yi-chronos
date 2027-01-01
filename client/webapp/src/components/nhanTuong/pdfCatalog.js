@@ -1,4 +1,4 @@
-// Danh mục tường minh 210 ấn phẩm PDF cổ điển công cộng (105 Á Đông · 105 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
+// Danh mục tường minh 212 ấn phẩm PDF cổ điển công cộng (106 Á Đông · 106 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
 export const PDF_CATALOG = [
   {
     "id": "nhan-tuong-linh-khu-ngu-sac-pd",
@@ -1259,5 +1259,17 @@ export const PDF_CATALOG = [
     "tradition": "tay",
     "title": "Lotze · Tiểu Vũ Trụ (1885)",
     "sub": "8 tr A5 · Thống nhất thân–tâm, hơi thở & cùng điều kiện"
+  },
+  {
+    "id": "nhan-tuong-tuan-tu-dai-luoc-pd",
+    "tradition": "dong",
+    "title": "Tuân Tử · Đại Lược Thiên",
+    "sub": "8 tr A5 · Dáng sắc giọng đổi mới & khí sắc từ bên trong"
+  },
+  {
+    "id": "nhan-tuong-lewes-1879-pd",
+    "tradition": "tay",
+    "title": "Lewes · Tâm Lý Học (1879)",
+    "sub": "8 tr A5 · Sinh học–xã hội, hai mặt & kiểm chứng thực nghiệm"
   }
 ];

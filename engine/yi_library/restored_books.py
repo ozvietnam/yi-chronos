@@ -428,6 +428,8 @@ BOOK_TITLES = {
     "nhan-tuong-mcdougall-1912-pd": "William McDougall · Tâm Lý Học Xã Hội (1912 / gốc 1908 · Boston)",
     "nhan-tuong-tuan-tu-vuong-che-pd": "Tuân Tử · Vương Chế Thiên — Công Bằng & Lắng Nghe Trung Hòa (Wikisource)",
     "nhan-tuong-lotze-1885-pd": "Hermann Lotze · Tiểu Vũ Trụ Con Người (1885 · New York)",
+    "nhan-tuong-tuan-tu-dai-luoc-pd": "Tuân Tử · Đại Lược Thiên — Sắc Mặt & Trong Ngoài Nhất Quán (Wikisource)",
+    "nhan-tuong-lewes-1879-pd": "George Henry Lewes · Nghiên Cứu Tâm Lý Học (1879 · London)",
     # Tổng tập thực chứng tự chủ (PUBLIC-DOMAIN, 100% nghiên cứu YI-Chronos — 6/6 PDF)
     "bat-tu-thuc-chung-tong-hop": "Bát Tự Thực Chứng — Tổng Tập 40 Chuyên Khảo (v15.0)",
     "trach-nhat-xong-dat-tet-2027": "Trạch Nhật, Xuất Hành & Xông Đất Tết Đinh Mùi 2027 (Thực Chứng)",
@@ -705,6 +707,8 @@ BOOK_CATEGORIES = {
     "nhan-tuong-mcdougall-1912-pd": "Nhân Tướng Học",
     "nhan-tuong-tuan-tu-vuong-che-pd": "Nhân Tướng Học",
     "nhan-tuong-lotze-1885-pd": "Nhân Tướng Học",
+    "nhan-tuong-tuan-tu-dai-luoc-pd": "Nhân Tướng Học",
+    "nhan-tuong-lewes-1879-pd": "Nhân Tướng Học",
     "bat-tu-thuc-chung-tong-hop": "Tứ Trụ — Bát Tự",
     "trach-nhat-xong-dat-tet-2027": "Lịch — Phong Thuỷ",
 }

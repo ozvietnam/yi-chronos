@@ -1162,6 +1162,17 @@ const BRIDGES = [
     westView: "Hơi thở phản chiếu lên âm giọng từng dao động nhỏ; chỉ so sánh xu hướng khi cùng điều kiện ánh sáng và nghỉ ngơi.",
     action: "Trong buổi trao đổi tới, giữ một nhịp thở sâu để nghe trọn ý người đối diện trước khi đưa ra đánh giá.",
   },
+  {
+    id: "dai-luoc-lewes",
+    short: "Khí sắc trong ngoài & Hai mặt",
+    eastSource: "Tuân Tử · Đại Lược Thiên",
+    eastQuote: "“Dáng vẻ và tình cảm thật nương tựa nhau như mặt trong với mặt ngoài; tích việc nhỏ thành sắc mặt nhuần dịu.”",
+    eastView: "Sự học chín chắn đổi mới bước đi, dáng đứng, nét mặt và hơi giọng; trời chưa lạnh chưa rõ tùng bách.",
+    westSource: "George Henry Lewes (1879)",
+    westQuote: "“Nhìn nhận tâm trí là biểu hiện của cả điều kiện sinh học lẫn xã hội là bước mở đầu của khoa học tâm lý.”",
+    westView: "Mọi quan sát bên ngoài đều cần song hành với trải nghiệm bên trong và kiểm chứng bằng dữ kiện lặp lại.",
+    action: "Khi trò chuyện hôm nay, đặt điện thoại xuống, giữ ánh nhìn dịu và chăm sóc song song giấc ngủ lẫn thiện ý.",
+  },
 ];
 
 const selectedId = ref("fold");

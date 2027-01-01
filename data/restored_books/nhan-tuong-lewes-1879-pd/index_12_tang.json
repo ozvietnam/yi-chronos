@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-lewes-1879-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ George Henry Lewes · The Study of Psychology (1879) về hai mặt chủ quan–khách quan, điều kiện sinh học–xã hội và tư duy kiểm chứng.",
+  "monographs": [
+    {
+      "slug": "lw-01-tam-tri-sinh-hoc-va-xa-hoi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Nhìn nhận tâm trí là biểu hiện của cả điều kiện cơ thể lẫn xã hội là bước mở đầu khoa học",
+      "title_zh": "The Study of Psychology · Organic & Social Conditions",
+      "primary_source_url": "https://archive.org/details/problemslifeand08lewegoog",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "this recognition of the Mind as an expression of organic and social conditions, the first step is taken towards the constitution of our science.",
+      "summary_vi": "Một câu đặt nền móng cực rõ ràng: vẻ mặt hay âm giọng một người phản ánh đồng thời sức khỏe cơ thể (giấc ngủ, mệt mỏi) và bối cảnh xã hội xung quanh — không có yếu tố nào tách rời khỏi nhau.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học thực chứng phạm vi công cộng (George Henry Lewes, London: Trübner & Co., 1879, Internet Archive). Chỉ dùng để hiểu tâm trí như biểu hiện của cả điều kiện sinh học lẫn xã hội, phương pháp nhìn hai mặt chủ quan–khách quan, kiểm chứng qua quan sát–thực nghiệm, tinh thần vị tha xã hội và thói quen tư duy dựa trên bằng chứng — không thay thế chẩn đoán y khoa hay đoán mệnh. Luôn cân nhắc cả bối cảnh nghỉ ngơi và môi trường khi quan sát ai đó.",
+      "author_context": {
+        "era_vi": "Ấn bản London: Trübner & Co., Ludgate Hill, 1879 (Internet Archive)",
+        "authors_vi": "George Henry Lewes (1879 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Tâm trí là biểu hiện của cả điều kiện sinh học lẫn môi trường xã hội; nghiên cứu cần ghi nhận cả hai mặt chủ quan và khách quan của hiện tượng; các quy luật kế tiếp nhau trong tâm trí có thể kiểm chứng bằng quan sát và thực nghiệm; đời sống đạo đức là cảm nhận và hành động vì người khác; quen với mô tả chính xác tạo nên thói quen tư duy không tin chuyện huyền bí tùy tiện; không thể hiểu tâm trí như vật lạ trú nhờ trong cơ thể tách rời xã hội.",
+        "polemical_target_vi": "Xem tâm trí tách rời khỏi cơ thể và môi trường sống, tin vào phán đoán thần bí không kiểm chứng được và chỉ dùng góc nhìn một chiều chủ quan hoặc cơ học."
+      }
+    },
+    {
+      "slug": "lw-02-hai-mat-chu-quan-khach-quan",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Luôn nhìn nhận trọn vẹn cả hai mặt chủ quan và khách quan của cùng một hiện tượng",
+      "title_zh": "The Study of Psychology · Twofold Aspect",
+      "primary_source_url": "https://archive.org/details/problemslifeand08lewegoog",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "have given the science a new impulse by their thorough and constant recognition of the twofold aspect of the phenomena.",
+      "summary_vi": "Khớp đến từng chữ với văn mạo tình dụng, tương vi nội ngoại biểu lý của Tuân Tử (#211): mặt khách quan là nét mặt, vai và giọng nói đo được; mặt chủ quan là điều người ấy thực sự cảm nhận bên trong.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học thực chứng phạm vi công cộng (George Henry Lewes, London: Trübner & Co., 1879, Internet Archive). Chỉ dùng để hiểu tâm trí như biểu hiện của cả điều kiện sinh học lẫn xã hội, phương pháp nhìn hai mặt chủ quan–khách quan, kiểm chứng qua quan sát–thực nghiệm, tinh thần vị tha xã hội và thói quen tư duy dựa trên bằng chứng — không thay thế chẩn đoán y khoa hay đoán mệnh. Một số đo bề ngoài luôn cần đối thoại chân thành để xác nhận cảm nhận thật.",
+      "author_context": {
+        "era_vi": "Ấn bản London: Trübner & Co., Ludgate Hill, 1879 (Internet Archive)",
+        "authors_vi": "George Henry Lewes (1879 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Tâm trí là biểu hiện của cả điều kiện sinh học lẫn môi trường xã hội; nghiên cứu cần ghi nhận cả hai mặt chủ quan và khách quan của hiện tượng; các quy luật kế tiếp nhau trong tâm trí có thể kiểm chứng bằng quan sát và thực nghiệm; đời sống đạo đức là cảm nhận và hành động vì người khác; quen với mô tả chính xác tạo nên thói quen tư duy không tin chuyện huyền bí tùy tiện; không thể hiểu tâm trí như vật lạ trú nhờ trong cơ thể tách rời xã hội.",
+        "polemical_target_vi": "Xem tâm trí tách rời khỏi cơ thể và môi trường sống, tin vào phán đoán thần bí không kiểm chứng được và chỉ dùng góc nhìn một chiều chủ quan hoặc cơ học."
+      }
+    },
+    {
+      "slug": "lw-03-quan-sat-va-thuc-nghiem",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Xác lập quy luật qua quan sát và thực nghiệm thay vì suy đoán tùy hứng",
+      "title_zh": "The Study of Psychology · Observation & Experiment",
+      "primary_source_url": "https://archive.org/details/problemslifeand08lewegoog",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "existence of uniformities of succession among states of mind, which could be ascertained by observation and experiment, proved that a separate science of such states was possible",
+      "summary_vi": "Tiêu chuẩn khoa học rõ ràng: chỉ điều lặp lại ổn định qua quan sát có kiểm soát mới đáng coi là xu hướng; mọi phán đoán từ một lần gặp duy nhất chỉ là giả định cần bỏ qua.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học thực chứng phạm vi công cộng (George Henry Lewes, London: Trübner & Co., 1879, Internet Archive). Chỉ dùng để hiểu tâm trí như biểu hiện của cả điều kiện sinh học lẫn xã hội, phương pháp nhìn hai mặt chủ quan–khách quan, kiểm chứng qua quan sát–thực nghiệm, tinh thần vị tha xã hội và thói quen tư duy dựa trên bằng chứng — không thay thế chẩn đoán y khoa hay đoán mệnh. Chống mê tín đoán mò bằng cách kiểm tra lặp lại qua nhiều thời điểm khác nhau.",
+      "author_context": {
+        "era_vi": "Ấn bản London: Trübner & Co., Ludgate Hill, 1879 (Internet Archive)",
+        "authors_vi": "George Henry Lewes (1879 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Tâm trí là biểu hiện của cả điều kiện sinh học lẫn môi trường xã hội; nghiên cứu cần ghi nhận cả hai mặt chủ quan và khách quan của hiện tượng; các quy luật kế tiếp nhau trong tâm trí có thể kiểm chứng bằng quan sát và thực nghiệm; đời sống đạo đức là cảm nhận và hành động vì người khác; quen với mô tả chính xác tạo nên thói quen tư duy không tin chuyện huyền bí tùy tiện; không thể hiểu tâm trí như vật lạ trú nhờ trong cơ thể tách rời xã hội.",
+        "polemical_target_vi": "Xem tâm trí tách rời khỏi cơ thể và môi trường sống, tin vào phán đoán thần bí không kiểm chứng được và chỉ dùng góc nhìn một chiều chủ quan hoặc cơ học."
+      }
+    },
+    {
+      "slug": "lw-04-doi-song-dao-duc-vi-nguoi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Đời sống đạo đức là cảm nhận cho người khác và hành động vì người khác vượt trên lợi nhỏ",
+      "title_zh": "The Study of Psychology · Moral Life",
+      "primary_source_url": "https://archive.org/details/problemslifeand08lewegoog",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Our moral life is feeling for others, working for others, quite irrespective of any personal good beyond the satisfaction of this social impulse.",
+      "summary_vi": "Song hành trọn vẹn với đức chí giả sắc trạch hiệp của Tuân Tử: người thực sự nghĩ cho người xung quanh mang lại cảm giác an tâm ấm áp mà không kỹ xảo ngoại hình nào thay thế nổi.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học thực chứng phạm vi công cộng (George Henry Lewes, London: Trübner & Co., 1879, Internet Archive). Chỉ dùng để hiểu tâm trí như biểu hiện của cả điều kiện sinh học lẫn xã hội, phương pháp nhìn hai mặt chủ quan–khách quan, kiểm chứng qua quan sát–thực nghiệm, tinh thần vị tha xã hội và thói quen tư duy dựa trên bằng chứng — không thay thế chẩn đoán y khoa hay đoán mệnh. Giữ cân bằng chăm sóc bản thân lành mạnh song song với giúp đỡ cộng đồng.",
+      "author_context": {
+        "era_vi": "Ấn bản London: Trübner & Co., Ludgate Hill, 1879 (Internet Archive)",
+        "authors_vi": "George Henry Lewes (1879 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Tâm trí là biểu hiện của cả điều kiện sinh học lẫn môi trường xã hội; nghiên cứu cần ghi nhận cả hai mặt chủ quan và khách quan của hiện tượng; các quy luật kế tiếp nhau trong tâm trí có thể kiểm chứng bằng quan sát và thực nghiệm; đời sống đạo đức là cảm nhận và hành động vì người khác; quen với mô tả chính xác tạo nên thói quen tư duy không tin chuyện huyền bí tùy tiện; không thể hiểu tâm trí như vật lạ trú nhờ trong cơ thể tách rời xã hội.",
+        "polemical_target_vi": "Xem tâm trí tách rời khỏi cơ thể và môi trường sống, tin vào phán đoán thần bí không kiểm chứng được và chỉ dùng góc nhìn một chiều chủ quan hoặc cơ học."
+      }
+    },
+    {
+      "slug": "lw-05-thoi-quen-tu-duy-chinh-xac",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Quen với mô tả chính xác rèn ra thói quen tư duy không tin phán đoán huyền bí tùy tiện",
+      "title_zh": "The Study of Psychology · Habit of Exactness",
+      "primary_source_url": "https://archive.org/details/problemslifeand08lewegoog",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "familiarity with exact descriptions and demonstrations creates a habit of mind which renders miracles inconceivable, and caprice in the succession of events absurd.",
+      "summary_vi": "Lợi ích lớn nhất của việc đọc cổ tịch song hành khoa học thực chứng: dần hình thành 'tư duy tỉnh táo' — nghe bất kỳ lời phán định mệnh hay chấm điểm ngoại hình nào cũng tự hỏi bằng chứng đâu?",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học thực chứng phạm vi công cộng (George Henry Lewes, London: Trübner & Co., 1879, Internet Archive). Chỉ dùng để hiểu tâm trí như biểu hiện của cả điều kiện sinh học lẫn xã hội, phương pháp nhìn hai mặt chủ quan–khách quan, kiểm chứng qua quan sát–thực nghiệm, tinh thần vị tha xã hội và thói quen tư duy dựa trên bằng chứng — không thay thế chẩn đoán y khoa hay đoán mệnh. Khuyến khích tinh thần phản biện hòa nhã, tôn trọng sự thật kiểm chứng được.",
+      "author_context": {
+        "era_vi": "Ấn bản London: Trübner & Co., Ludgate Hill, 1879 (Internet Archive)",
+        "authors_vi": "George Henry Lewes (1879 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Tâm trí là biểu hiện của cả điều kiện sinh học lẫn môi trường xã hội; nghiên cứu cần ghi nhận cả hai mặt chủ quan và khách quan của hiện tượng; các quy luật kế tiếp nhau trong tâm trí có thể kiểm chứng bằng quan sát và thực nghiệm; đời sống đạo đức là cảm nhận và hành động vì người khác; quen với mô tả chính xác tạo nên thói quen tư duy không tin chuyện huyền bí tùy tiện; không thể hiểu tâm trí như vật lạ trú nhờ trong cơ thể tách rời xã hội.",
+        "polemical_target_vi": "Xem tâm trí tách rời khỏi cơ thể và môi trường sống, tin vào phán đoán thần bí không kiểm chứng được và chỉ dùng góc nhìn một chiều chủ quan hoặc cơ học."
+      }
+    },
+    {
+      "slug": "lw-06-khong-tach-roi-than-va-tam",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Sẽ mãi rơi vào nghịch lý nếu coi tâm trí như thực thể lạ trú tách rời cơ thể sống",
+      "title_zh": "The Study of Psychology · Embodied Mind",
+      "primary_source_url": "https://archive.org/details/problemslifeand08lewegoog",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "as the Mind is thought to be an entity inhabiting the organism, using it as an instrument",
+      "summary_vi": "Câu chốt sâu sắc khép lại cặp #106: đừng xem gương mặt chỉ là chiếc vỏ vô hồn hay tâm trí tách rời thân xác. Chăm sóc giấc ngủ, hơi thở và sự tử tế hằng ngày chính là cùng chăm sóc một chỉnh thể sống duy nhất.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học thực chứng phạm vi công cộng (George Henry Lewes, London: Trübner & Co., 1879, Internet Archive). Chỉ dùng để hiểu tâm trí như biểu hiện của cả điều kiện sinh học lẫn xã hội, phương pháp nhìn hai mặt chủ quan–khách quan, kiểm chứng qua quan sát–thực nghiệm, tinh thần vị tha xã hội và thói quen tư duy dựa trên bằng chứng — không thay thế chẩn đoán y khoa hay đoán mệnh. Gắn kết chăm sóc sức khỏe thể chất với điều tiết tâm lý một cách thực tế.",
+      "author_context": {
+        "era_vi": "Ấn bản London: Trübner & Co., Ludgate Hill, 1879 (Internet Archive)",
+        "authors_vi": "George Henry Lewes (1879 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Tâm trí là biểu hiện của cả điều kiện sinh học lẫn môi trường xã hội; nghiên cứu cần ghi nhận cả hai mặt chủ quan và khách quan của hiện tượng; các quy luật kế tiếp nhau trong tâm trí có thể kiểm chứng bằng quan sát và thực nghiệm; đời sống đạo đức là cảm nhận và hành động vì người khác; quen với mô tả chính xác tạo nên thói quen tư duy không tin chuyện huyền bí tùy tiện; không thể hiểu tâm trí như vật lạ trú nhờ trong cơ thể tách rời xã hội.",
+        "polemical_target_vi": "Xem tâm trí tách rời khỏi cơ thể và môi trường sống, tin vào phán đoán thần bí không kiểm chứng được và chỉ dùng góc nhìn một chiều chủ quan hoặc cơ học."
+      }
+    }
+  ]
+}

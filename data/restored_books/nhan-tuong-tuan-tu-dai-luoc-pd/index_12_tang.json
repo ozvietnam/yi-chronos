@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-tuan-tu-dai-luoc-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Tuân Tử · Đại Lược Thiên về sự chuyển hóa bước đi, nét mặt, giọng nói, điểm nhìn khi trò chuyện và khí sắc nhuần dịu từ bên trong.",
+  "monographs": [
+    {
+      "slug": "xdl-01-hoc-lam-doi-dang-sac-giong",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Học thật như lột xác: dáng đi, dáng đứng, nét mặt và hơi giọng đều chuyển hóa theo",
+      "title_zh": "大略篇 · 其置顏色出辭氣",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=荀子/大略篇&oldid=1392643",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "君子之學如蛻，幡然遷之。故其行效，其立效，其置顏色、出辭氣效。",
+      "summary_vi": "Một trong những câu đắt giá nhất của toàn bộ kho sách: khi việc học chạm sâu vào nếp sống, không chỉ đầu óc mở ra mà bước đi gọn hơn, dáng đứng nhẹ hơn, nét mặt sáng hơn và giọng nói êm rõ hơn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Tuân Tử · Đại Lược Thiên, zh.wikisource.org). Chỉ dùng để tự quan sát cách học tập chuyển hóa dáng đi–đứng–nét mặt–giọng nói, tương tác trong–ngoài giữa tình cảm thật và dáng vẻ, sức mạnh của tích lũy nhỏ mỗi ngày và sự nhất quán gốc–ngọn — không thay thế chẩn đoán y khoa hay đoán mệnh. Dùng khích lệ tự chuyển hóa bản thân, không chấm điểm dáng vẻ người khác.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Tuân Huống · zh.wikisource.org, revid=1392643)",
+        "authors_vi": "Tuân Tử · Đại Lược Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Sự học chín chắn đổi mới cả bước đi, dáng đứng, nét mặt lẫn hơi giọng; khi ngồi, đứng hay đối thoại đều giữ điểm nhìn lịch sự đúng mực; dáng vẻ và tình cảm thật là trong–ngoài nương tựa lẫn nhau; làm trọn điều nhỏ thành lớn, tích điều vi tế thành sáng, đức chín thì sắc mặt tự nhuần dịu từ bên trong; mùa chưa lạnh chưa rõ tùng bách, việc chưa khó chưa rõ người vững tâm; nề nếp đẹp là gốc–ngọn thuận nhau, đầu–cuối khớp nhau.",
+        "polemical_target_vi": "Tìm vẻ ngoài sáng đẹp mà không nuôi gốc chân thành bên trong, nhìn nhận một người khi chưa qua thời gian đủ dài và tách rời dáng vẻ khỏi cảm xúc thực tế."
+      }
+    },
+    {
+      "slug": "xdl-02-diem-nhin-lich-su-khi-doi-thoai",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Ngồi nhìn ngang gối, đứng nhìn hướng bước, khi trò chuyện nhìn đúng gương mặt nhau",
+      "title_zh": "大略篇 · 應對言語視面",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=荀子/大略篇&oldid=1392643",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "坐視膝，立視足，應對言語視面。",
+      "summary_vi": "Quy tắc giao tiếp cực giản dị mà tinh tế: không cúi gằm dán mắt vào màn hình hay liếc ngang khi người đối diện đang nói. Sự hiện diện tôn trọng tự tạo ra kết nối ấm áp.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Tuân Tử · Đại Lược Thiên, zh.wikisource.org). Chỉ dùng để tự quan sát cách học tập chuyển hóa dáng đi–đứng–nét mặt–giọng nói, tương tác trong–ngoài giữa tình cảm thật và dáng vẻ, sức mạnh của tích lũy nhỏ mỗi ngày và sự nhất quán gốc–ngọn — không thay thế chẩn đoán y khoa hay đoán mệnh. Tôn trọng người thấy khó chịu khi nhìn mắt trực tiếp lâu do tính cách hay văn hóa.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Tuân Huống · zh.wikisource.org, revid=1392643)",
+        "authors_vi": "Tuân Tử · Đại Lược Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Sự học chín chắn đổi mới cả bước đi, dáng đứng, nét mặt lẫn hơi giọng; khi ngồi, đứng hay đối thoại đều giữ điểm nhìn lịch sự đúng mực; dáng vẻ và tình cảm thật là trong–ngoài nương tựa lẫn nhau; làm trọn điều nhỏ thành lớn, tích điều vi tế thành sáng, đức chín thì sắc mặt tự nhuần dịu từ bên trong; mùa chưa lạnh chưa rõ tùng bách, việc chưa khó chưa rõ người vững tâm; nề nếp đẹp là gốc–ngọn thuận nhau, đầu–cuối khớp nhau.",
+        "polemical_target_vi": "Tìm vẻ ngoài sáng đẹp mà không nuôi gốc chân thành bên trong, nhìn nhận một người khi chưa qua thời gian đủ dài và tách rời dáng vẻ khỏi cảm xúc thực tế."
+      }
+    },
+    {
+      "slug": "xdl-03-trong-ngoai-nuong-nhau",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Vẻ ngoài và tình cảm thật luôn nương tựa nhau như mặt trong với mặt ngoài",
+      "title_zh": "大略篇 · 內外表裡",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=荀子/大略篇&oldid=1392643",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "文貌情用，相為內外表裡。",
+      "summary_vi": "Đồng điệu trực tiếp với góc nhìn hai mặt chủ quan–khách quan của George Henry Lewes (#212): thân thể và tinh thần không phải hai thứ tách rời mà phản chiếu qua lại liên tục.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Tuân Tử · Đại Lược Thiên, zh.wikisource.org). Chỉ dùng để tự quan sát cách học tập chuyển hóa dáng đi–đứng–nét mặt–giọng nói, tương tác trong–ngoài giữa tình cảm thật và dáng vẻ, sức mạnh của tích lũy nhỏ mỗi ngày và sự nhất quán gốc–ngọn — không thay thế chẩn đoán y khoa hay đoán mệnh. Không dùng chỉ trích ai vụng về thể hiện cảm xúc ra ngoài.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Tuân Huống · zh.wikisource.org, revid=1392643)",
+        "authors_vi": "Tuân Tử · Đại Lược Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Sự học chín chắn đổi mới cả bước đi, dáng đứng, nét mặt lẫn hơi giọng; khi ngồi, đứng hay đối thoại đều giữ điểm nhìn lịch sự đúng mực; dáng vẻ và tình cảm thật là trong–ngoài nương tựa lẫn nhau; làm trọn điều nhỏ thành lớn, tích điều vi tế thành sáng, đức chín thì sắc mặt tự nhuần dịu từ bên trong; mùa chưa lạnh chưa rõ tùng bách, việc chưa khó chưa rõ người vững tâm; nề nếp đẹp là gốc–ngọn thuận nhau, đầu–cuối khớp nhau.",
+        "polemical_target_vi": "Tìm vẻ ngoài sáng đẹp mà không nuôi gốc chân thành bên trong, nhìn nhận một người khi chưa qua thời gian đủ dài và tách rời dáng vẻ khỏi cảm xúc thực tế."
+      }
+    },
+    {
+      "slug": "xdl-04-khi-sac-nhuan-tu-ben-trong",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Tích việc nhỏ thành lớn, đức chín thì sắc mặt nhuần dịu; chớ chỉ tìm ở lớp vỏ ngoài",
+      "title_zh": "大略篇 · 德至者色澤洽",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=荀子/大略篇&oldid=1392643",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "夫盡小者大，積微者箸，德至者色澤洽，行盡而聲問遠，小人不誠於內而求之於外。",
+      "summary_vi": "Hình ảnh đầy sức thuyết phục về Tâm chuyển Tướng: những thói quen nhỏ tử tế mỗi ngày — ngủ đủ, nói thật, giúp người — âm thầm làm gương mặt hòa ái và sáng lên mà không cách giả vờ nào bắt chước được.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Tuân Tử · Đại Lược Thiên, zh.wikisource.org). Chỉ dùng để tự quan sát cách học tập chuyển hóa dáng đi–đứng–nét mặt–giọng nói, tương tác trong–ngoài giữa tình cảm thật và dáng vẻ, sức mạnh của tích lũy nhỏ mỗi ngày và sự nhất quán gốc–ngọn — không thay thế chẩn đoán y khoa hay đoán mệnh. Không hứa hẹn vẻ ngoài đẹp lên tức thì; trọng tâm là bình yên và sức khỏe thật.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Tuân Huống · zh.wikisource.org, revid=1392643)",
+        "authors_vi": "Tuân Tử · Đại Lược Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Sự học chín chắn đổi mới cả bước đi, dáng đứng, nét mặt lẫn hơi giọng; khi ngồi, đứng hay đối thoại đều giữ điểm nhìn lịch sự đúng mực; dáng vẻ và tình cảm thật là trong–ngoài nương tựa lẫn nhau; làm trọn điều nhỏ thành lớn, tích điều vi tế thành sáng, đức chín thì sắc mặt tự nhuần dịu từ bên trong; mùa chưa lạnh chưa rõ tùng bách, việc chưa khó chưa rõ người vững tâm; nề nếp đẹp là gốc–ngọn thuận nhau, đầu–cuối khớp nhau.",
+        "polemical_target_vi": "Tìm vẻ ngoài sáng đẹp mà không nuôi gốc chân thành bên trong, nhìn nhận một người khi chưa qua thời gian đủ dài và tách rời dáng vẻ khỏi cảm xúc thực tế."
+      }
+    },
+    {
+      "slug": "xdl-05-qua-thu-thach-moi-ro-ben-vung",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Trời chưa lạnh chưa rõ tùng bách; việc chưa khó chưa rõ người vững tâm",
+      "title_zh": "大略篇 · 歲不寒無以知松柏",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=荀子/大略篇&oldid=1392643",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "歲不寒無以知松柏，事不難無以知君子",
+      "summary_vi": "Nhắc tỉnh táo trước mọi ấn tượng đầu tiên: khi mọi việc đều thuận lợi, ai cũng dễ tươi cười dễ mến; sự điềm tĩnh thật chỉ hiện rõ qua cách ta giữ lời và dịu giọng lúc có áp lực.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Tuân Tử · Đại Lược Thiên, zh.wikisource.org). Chỉ dùng để tự quan sát cách học tập chuyển hóa dáng đi–đứng–nét mặt–giọng nói, tương tác trong–ngoài giữa tình cảm thật và dáng vẻ, sức mạnh của tích lũy nhỏ mỗi ngày và sự nhất quán gốc–ngọn — không thay thế chẩn đoán y khoa hay đoán mệnh. Cấm phán xét phẩm chất qua một lần vấp ngã duy nhất khi người kia kiệt sức.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Tuân Huống · zh.wikisource.org, revid=1392643)",
+        "authors_vi": "Tuân Tử · Đại Lược Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Sự học chín chắn đổi mới cả bước đi, dáng đứng, nét mặt lẫn hơi giọng; khi ngồi, đứng hay đối thoại đều giữ điểm nhìn lịch sự đúng mực; dáng vẻ và tình cảm thật là trong–ngoài nương tựa lẫn nhau; làm trọn điều nhỏ thành lớn, tích điều vi tế thành sáng, đức chín thì sắc mặt tự nhuần dịu từ bên trong; mùa chưa lạnh chưa rõ tùng bách, việc chưa khó chưa rõ người vững tâm; nề nếp đẹp là gốc–ngọn thuận nhau, đầu–cuối khớp nhau.",
+        "polemical_target_vi": "Tìm vẻ ngoài sáng đẹp mà không nuôi gốc chân thành bên trong, nhìn nhận một người khi chưa qua thời gian đủ dài và tách rời dáng vẻ khỏi cảm xúc thực tế."
+      }
+    },
+    {
+      "slug": "xdl-06-goc-ngon-thuan-nhau",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Nề nếp đẹp là gốc với ngọn thuận nhau, lúc mở đầu với lúc khép lại khớp nhau",
+      "title_zh": "大略篇 · 本末相順",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=荀子/大略篇&oldid=1392643",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "禮者，本末相順，終始相應。",
+      "summary_vi": "Bốn chữ bản mạt tương thuận tóm gọn hoàn hảo thứ bậc Tâm → Thần → Khí → Hình: khi gốc tâm ý lành mạnh và hành vi cuối cùng đồng điệu, con người tự có cảm giác nhẹ nhõm và tin cậy.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Tuân Tử · Đại Lược Thiên, zh.wikisource.org). Chỉ dùng để tự quan sát cách học tập chuyển hóa dáng đi–đứng–nét mặt–giọng nói, tương tác trong–ngoài giữa tình cảm thật và dáng vẻ, sức mạnh của tích lũy nhỏ mỗi ngày và sự nhất quán gốc–ngọn — không thay thế chẩn đoán y khoa hay đoán mệnh. Hướng tới sự chân thành giản dị thay vì gồng diễn hình thức hoàn hảo.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Tuân Huống · zh.wikisource.org, revid=1392643)",
+        "authors_vi": "Tuân Tử · Đại Lược Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Sự học chín chắn đổi mới cả bước đi, dáng đứng, nét mặt lẫn hơi giọng; khi ngồi, đứng hay đối thoại đều giữ điểm nhìn lịch sự đúng mực; dáng vẻ và tình cảm thật là trong–ngoài nương tựa lẫn nhau; làm trọn điều nhỏ thành lớn, tích điều vi tế thành sáng, đức chín thì sắc mặt tự nhuần dịu từ bên trong; mùa chưa lạnh chưa rõ tùng bách, việc chưa khó chưa rõ người vững tâm; nề nếp đẹp là gốc–ngọn thuận nhau, đầu–cuối khớp nhau.",
+        "polemical_target_vi": "Tìm vẻ ngoài sáng đẹp mà không nuôi gốc chân thành bên trong, nhìn nhận một người khi chưa qua thời gian đủ dài và tách rời dáng vẻ khỏi cảm xúc thực tế."
+      }
+    }
+  ]
+}
