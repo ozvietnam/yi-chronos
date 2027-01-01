@@ -524,3 +524,26 @@ Giữ nguyên các mục `1–4` của mốc `100` PR ở trên để tương th
 - `data/tu_vi/hinh_tuong_hien_dai.json`: **`31/31`** mục (`14` chính tinh + `13` phụ tinh/biến số + `4` cặp trục) đủ `3` trường hình tượng 2027 + `cach_cam_lai` hiển thị trên `MuoiHaiCung.vue` và `CapTrucPanel.vue`.
 - `data/tu_vi/goc_khi.json`: `khong_dan.so = 76` (`chua_ro: 15`, `nguoc: 31`, `so_dem: 19`, `di_kem: 11`) — giữ trung thực `15` mục `chua_ro` thiếu nguồn gốc.
 - Toàn bộ bảng Tử Vi theo người dùng đã khóa `phien`/`luot`, watcher đổi người/múi giờ ADR-0040 (riêng `TuViLaSoPanel` chạy qua `useActivePersonBirth` + nút submit; `4` bảng thư viện tĩnh không cần watcher) và kiểm `!res.ok` / `200` non-JSON trên các luồng tải–ghi trọng yếu (vài guard mảng/HTML phụ ở `PhuThaiViModal` & `ChinhTinhLibraryPanel` theo dõi dọn ở Đợt 308).
+
+## 20. Mốc `310` PR, `85` Chuyên Khảo, `47` Ấn Phẩm PDF A4 (`831` Trang), `50/50` Định Lý Gốc & `219` PDF Docker
+
+> **Quy ước kiểm đếm:** `302` (Mục 19) `+ 8` PR chuỗi `yi-tu-vi` đã gộp (`#1577, #1578, #1580, #1582, #1584, #1588, #1589, #1596`) `= 310` PR đã gộp; **`85`** chuyên khảo (`01..85`); **`47`** ấn phẩm PDF A4 mới (`831` trang, **`17.852.458 B`**). Trên `origin/main @ 542e23b59`, Docker nhúng tường minh **`219` PDF công cộng** (`_extract_embedded_pdf_copies`, giữ nguyên **`35` layer Stage 2**).
+
+### 20.1. Danh sách `+8` PR mới đã gộp (`#1577..#1596`)
+
+| PR | Đợt | Commit gộp (`main`) | Nội dung chính |
+| ---: | ---: | --- | --- |
+| `#1577` | 307 | `4569116a4` | Cập nhật Tổng Mục Lục Mục 19 (`302` PR, `50` Định Lý Gốc, `217` PDF Docker) & khóa `test_dot307_index_302.py`. |
+| `#1578` | 308 | `99f429982` | Thêm `AbortController` hủy fetch treo khi đóng/`onBeforeUnmount` + chặn `[]` / vùng sai kiểu tại `PhuThaiViModal.vue`; bọc `profileResp.json()` tại `ChinhTinhLibraryPanel.vue`; lọc `null` tại `ChanDungPanel.vue`; thêm `PhuThaiViModal.test.js` & ca đối chứng sửa tay `useActivePersonBirth`. |
+| `#1580` | 309 | `671d050a4` | Chặn HTTP `200` HTML non-JSON & mảng JSON `[]` tại `6` bảng: `NguCucLibraryPanel`, `ThanMenhLibraryPanel`, `VongSaoLibraryPanel`, `CungPhuTheBacPhaiPanel`, `DinhLyGocPanel`, `ChieuDomKinhPanel` (+ `dot309JsonGuards.test.js`). |
+| `#1582` | 310 | `cc37b3321` | Chặn non-JSON / mảng JSON tại `TuVi3LayerPanel` (`loadThienLuong`, `loadChuDeList`, `loadGlossary`), `TuViVsCDKCompare`, `laso/GhiChuLaSo`, `laso/theAnhSao`, `laso/useTheoLaSo` (+ `dot310LastJsonGuards.test.js`). |
+| `#1584` | 311 | `8190e28f1` | Chặn non-JSON / mảng JSON tại `CapTrucPanel`, `DaiVanPanel` (`3` nhánh), `LuuNienPanel` (`vanHan`, `loadDauQuan`), `VanHanPanel` (`4` nhánh), và `stores/tuviPersonStore.js` (`fetchAvailablePersons`) (+ `dot311FinalJsonGuards.test.js`). |
+| `#1588` | 312 | `ebaf37571` | Chặn non-JSON / mảng JSON & khóa race (`phien*`) tại `GiaDaoPanel` (thêm `!r.ok` cho `runLuanCon`), `NguHanhDoHinh`, và `library/SachDungToiDau` (+ `dot312GiaDaoDoHinh.test.js`). |
+| `#1589` | 313 | `dbae7a93c` | Chặn non-JSON / mảng JSON cho **Tự Điển & Tìm Giờ Sinh**: `composables/useLexicon.js` (`jget/jpost/jpatch/jpatch2`), `wiki/WikiLexiconSearch.vue`, `TimGioSinh.vue` (+ `dot313LexiconJsonGuards.test.js`). |
+| `#1596` | 316 | `542e23b59` | Đóng P2/P3 kiểm toán `#1584`: `Array.isArray(d.years)` + `dauQuanData?.dau_quan_year` tại `LuuNienPanel`, kiểm plain object `d.block` tại `DaiVanPanel`, kiểm `typeof thang_nhuan_note === "string"` tại `VanHanPanel`, mở rộng `dot311FinalJsonGuards.test.js`. |
+
+### 20.2. Trạng thái tổng thể sau Đợt 316
+- Các bảng **Tử Vi & Tự Điển** thuộc chuỗi `#1578..#1596` (cùng `4` thư viện `*LibraryPanel.vue` và ngăn kéo tĩnh thứ `5` `DinhLyGocPanel.vue`) đã khóa HTTP `!ok` và chặn HTML non-JSON / `null` / mảng `[]` ở tầng phản hồi chính; riêng `15` tệp dùng chung `useActivePersonBirth` gồm `TuViLaSoPanel` + `14` bảng liên môn khác (không gộp `14` bảng liên môn đó vào phạm vi chốt non-JSON của Tử Vi). Vài guard phụ/sâu và `DeepReadingPanel` (bài 99 xu) đang được đóng tiếp ở `#1592`, `#1594`, `#1600`, `#1602`.
+- `0` ẩn dụ phong kiến trong lớp hiện đại (`engine/tinh_hoa/`, `dinh_ly_goc_trung_dao.json`, `hinh_tuong_hien_dai.json`).
+- Kho dữ liệu giữ nguyên chuẩn: `50/50` Định Lý Gốc (`24` Tử Vi + `26` liên môn, `14` môn `>= 2`), `31/31` Hình Tượng Hiện Đại (`14 + 13 + 4`), `goc_khi.json` (`76`: `chua_ro=15, nguoc=31, so_dem=19, di_kem=11`).
+- Theo dõi nối tiếp ngoài mốc `310`: `#1592` (Đợt 314), `#1594` (Đợt 315), `#1600` (Đợt 317 `DeepReadingPanel` 99 xu), `#1602` (Đợt 318).
