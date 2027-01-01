@@ -28,7 +28,10 @@ const birthIso = computed(() => {
   return m ? `${m[1]}:${m[2] || "00"}` : "";
 });
 
-const gioiTinh = computed(() => (String(props.gender || "").toLowerCase().includes("n") && !String(props.gender || "").toLowerCase().includes("nam") ? "nữ" : "nam"));
+const gioiTinh = computed(() => {
+  const norm = String(props.gender || "").normalize("NFC").trim().toLowerCase();
+  return ["nữ", "nu", "female", "f"].includes(norm) ? "nữ" : "nam";
+});
 
 const tomTat = computed(() => duLieu.value?.synthesis || null);
 const batTu = computed(() => duLieu.value?.bat_tu || null);

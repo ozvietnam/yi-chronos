@@ -68,6 +68,16 @@ describe("TongVan2027Card", () => {
     expect(host.querySelectorAll(".tv27-card")).toHaveLength(3);
   });
 
+  it("chuẩn hóa đúng giới tính tiếng Anh 'female' -> 'nữ'", async () => {
+    app = createApp(TongVan2027Card, { birthDatetimeLocal: "1990-05-17T08:30", gender: "female" });
+    app.mount(host);
+    const det = host.querySelector('[data-test="tong-van-2027"]');
+    det.open = true;
+    det.dispatchEvent(new Event("toggle"));
+    await cho();
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body).gender).toBe("nữ");
+  });
+
   it("lỗi API hiện thông báo dễ hiểu và nút Thử lại", async () => {
     fetchMock.mockResolvedValue({ ok: false, status: 500, json: async () => ({ detail: "boom" }) });
     app = createApp(TongVan2027Card, { birthDatetimeLocal: "1990-05-17T08:30", gender: "nam" });
