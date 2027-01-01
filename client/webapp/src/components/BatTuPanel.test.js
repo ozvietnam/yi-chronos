@@ -844,4 +844,56 @@ describe("BatTuPanel: năm mục đời sống", () => {
     expect(host.textContent).toContain("Hành giúp cân bằng");
     expect(canhBao, canhBao.join("\n")).toEqual([]);
   });
+
+  it("hiện khối hình tượng theo mùa, đối chiếu đời sống 2027 và Giờ Mặt Trời thật khi /api/bat-tu/holistic có dữ liệu", async () => {
+    const prevFetch = globalThis.fetch;
+    vi.stubGlobal("fetch", vi.fn(async (url) => {
+      if (String(url).endsWith("/api/bat-tu/holistic")) {
+        const holPayload = {
+          holistic: {
+            gio_mat_troi_that: { summary_vi: "Giờ Mặt Trời thật giữ nguyên khung giờ Thìn." },
+            hinh_tuong_mua: {
+              title_vi: "Sông lớn ra biển vào giữa hè nắng gắt cần mạch ngầm nửa đêm tiếp sức để dòng không cạn",
+              scene_vi: "Giữa hè nắng đỉnh, cần khoảng nghỉ sâu để nạp lại nội lực.",
+              tuong_doi_song_hien_dai: "Trạm thủy điện cao áp nắng đứng",
+              co_che_can_bang_vi: "Bơm hồi lưu nghỉ sâu giúp hồ chứa không tụt mực.",
+            },
+          },
+        };
+        return {
+          ok: true,
+          status: 200,
+          headers: new Headers({ "content-type": "application/json" }),
+          json: async () => holPayload,
+          text: async () => JSON.stringify(holPayload),
+        };
+      }
+      const duong = Object.keys(DUONG).find((d) => String(url).endsWith(d));
+      const payload = duong ? DUONG[duong]() : {};
+      return {
+        ok: true,
+        status: 200,
+        headers: new Headers({ "content-type": "application/json" }),
+        json: async () => payload,
+        text: async () => JSON.stringify(payload),
+      };
+    }));
+    const { default: BatTuPanel } = await import("./BatTuPanel.vue");
+    const h = document.createElement("div");
+    document.body.appendChild(h);
+    const a = createApp(BatTuPanel);
+    a.mount(h);
+    try {
+      await cho();
+      const box = h.querySelector('[data-test="battu-holistic-imagery"]');
+      expect(box).not.toBeNull();
+      expect(box.textContent).toContain("mạch ngầm nửa đêm");
+      expect(box.textContent).toContain("Trạm thủy điện cao áp nắng đứng");
+      expect(box.textContent).toContain("Giờ Mặt Trời thật giữ nguyên khung giờ Thìn.");
+    } finally {
+      a.unmount();
+      h.remove();
+      globalThis.fetch = prevFetch;
+    }
+  });
 });

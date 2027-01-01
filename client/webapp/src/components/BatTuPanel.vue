@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref, watch } from "vue";
-import { castBatTu, castHaLac, batTuLuanGiai, batTuLuuNien, batTuHonNhan, batTuSuNghiep, batTuTaiVan, batTuSucKhoe, batTuLucThan, haLacLuanGiai } from "../lib/api";
+import { castBatTu, castHaLac, batTuHolistic, batTuLuanGiai, batTuLuuNien, batTuHonNhan, batTuSuNghiep, batTuTaiVan, batTuSucKhoe, batTuLucThan, haLacLuanGiai } from "../lib/api";
 import { useActivePersonBirth } from "../stores/useActivePersonBirth.js";
 import ActivePersonBar from "./ActivePersonBar.vue";
 import { saveCasting, activePerson } from "../stores/userDataStore.js";
@@ -167,9 +167,11 @@ async function castAll() {
   errorMsg.value = "";
   batTuData.value = null;
   haLacData.value = null;
+  holisticData.value = null;
   copyTuTruStatus.value = "";
+  const seq = (holisticSeq += 1);
   try {
-    const [bt, hl] = await Promise.all([
+    const [bt, hl, hol] = await Promise.all([
       castBatTu({
         birthDatetimeLocal: inputBirth.value,
         timezone: inputTimezone.value,
@@ -180,9 +182,15 @@ async function castAll() {
         timezone: inputTimezone.value,
         gender: inputGender.value,
       }),
+      batTuHolistic({
+        birthDatetimeLocal: inputBirth.value,
+        timezone: inputTimezone.value,
+        gender: inputGender.value,
+      }).catch(() => null),
     ]);
     batTuData.value = bt.bat_tu_state;
     haLacData.value = hl.ha_lac_state;
+    if (seq === holisticSeq) holisticData.value = hol?.holistic || null;
 
     // Auto-save to user_castings (silent — only if logged in)
     if (isAuthenticated.value && bt.bat_tu_state) {
@@ -460,7 +468,10 @@ async function copyTuTru() {
 }
 
 const orderedDecades = computed(() => haLacData.value?.decade_trajectory || []);
+const holisticData = ref(null);
+let holisticSeq = 0;
 const plainSummary = computed(() => buildPlainBatTuSummary(batTuData.value));
+const seasonalPair = computed(() => holisticData.value?.hinh_tuong_mua || null);
 
 function cachCucPolarityClass(polarity) {
   if (!polarity) return "neutral";
@@ -680,6 +691,18 @@ const doiGio1943Note = computed(() => {
           <p v-if="plainSummary.metaphor" class="bt-plain-metaphor">{{ plainSummary.metaphor }}</p>
         </header>
         <p v-if="plainSummary.balanceLine" class="bt-plain-balance">{{ plainSummary.balanceLine }}</p>
+        <div v-if="seasonalPair || holisticData?.gio_mat_troi_that" class="bt-plain-imagery" data-test="battu-holistic-imagery">
+          <p v-if="seasonalPair?.title_vi" class="bt-img-nature">
+            <strong>Hình tượng theo mùa:</strong> {{ seasonalPair.title_vi }}.
+            <span v-if="seasonalPair.scene_vi"> {{ seasonalPair.scene_vi }}</span>
+          </p>
+          <p v-if="seasonalPair?.tuong_doi_song_hien_dai" class="bt-img-modern">
+            <strong>Đối chiếu đời sống 2027:</strong> {{ seasonalPair.tuong_doi_song_hien_dai }} — {{ seasonalPair.co_che_can_bang_vi }}
+          </p>
+          <p v-if="holisticData?.gio_mat_troi_that?.summary_vi" class="bt-img-solar">
+            <strong>Giờ Mặt Trời thật:</strong> {{ holisticData.gio_mat_troi_that.summary_vi }}
+          </p>
+        </div>
         <div v-if="plainSummary.spectrum.length" class="bt-plain-spectrum" data-test="battu-plain-spectrum">
           <div v-for="axis in plainSummary.spectrum" :key="axis.key" class="bt-axis-row">
             <span class="bt-axis-label">{{ axis.label }}</span>
@@ -4404,6 +4427,21 @@ const doiGio1943Note = computed(() => {
   font-size: 0.9rem;
   line-height: 1.5;
   color: var(--read-text-soft);
+}
+.bt-plain-imagery {
+  margin-top: 0.65rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--read-border);
+  background: var(--read-bg-soft);
+  display: grid;
+  gap: 0.3rem;
+}
+.bt-plain-imagery p {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--read-text);
 }
 .bt-plain-spectrum {
   margin-top: 0.75rem;

@@ -204,8 +204,13 @@ def _clean_choice(value: str, valid: tuple[str, ...], field: str) -> str:
     return txt
 
 
-def get_seasonal_imagery(day_stem: str, month_branch: str) -> dict[str, Any]:
-    """Trả về hình tượng tự nhiên và mạch điều tiết đời thường cho cặp `(day_stem, month_branch)`."""
+def get_seasonal_imagery(
+    day_stem: str,
+    month_branch: str,
+    *,
+    include_modern: bool = True,
+) -> dict[str, Any]:
+    """Trả về hình tượng tự nhiên, mạch điều tiết và cặp ẩn dụ hiện đại 2027."""
     stem = _clean_choice(day_stem, HEAVENLY_STEMS, "day_stem")
     branch = _clean_choice(month_branch, _MONTH_ORDER, "month_branch")
     idx = _MONTH_ORDER.index(branch)
@@ -219,7 +224,7 @@ def get_seasonal_imagery(day_stem: str, month_branch: str) -> dict[str, Any]:
     cues_vi = [ELEMENT_CUE_PLAIN[el] for el in support_els if el in ELEMENT_CUE_PLAIN]
     element = STEM_ELEMENT[stem]
 
-    return {
+    result = {
         "day_stem": stem,
         "month_branch": branch,
         "day_element": element,
@@ -245,6 +250,10 @@ def get_seasonal_imagery(day_stem: str, month_branch: str) -> dict[str, Any]:
             "note": f"Nhật chủ {stem} ({element}) sinh tháng {branch} ({month_meta['label']}).",
         },
     }
+    if include_modern:
+        from .modern_metaphors_2027 import attach_modern_metaphor
+        return attach_modern_metaphor(result)
+    return result
 
 
 def list_all_seasonal_imagery() -> list[dict[str, Any]]:
