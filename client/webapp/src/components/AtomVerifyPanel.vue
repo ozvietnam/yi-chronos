@@ -17,6 +17,7 @@ const onlyUnverified = ref(true);
 const onlyDisputed = ref(false);
 const licenseFilter = ref("all"); // all | PUBLIC-DOMAIN | NOI-BO
 const loading = ref("");
+const bulkBusy = ref(false);
 const err = ref("");
 
 function authHeaders() {
@@ -56,7 +57,7 @@ const licenseCounts = computed(() => {
 
 const BOOK_VI = {
   "trung-chau-tu-vi-dau-so-2": "Trung Châu Tử Vi — Quyển 2 (Vương Đình Chi)",
-  "tu-vi-dau-so-toan-thu-vu-tai-luc": "Tử Vi Đẩu Số Toàn Thư (Vũ Tài Lộc)",
+  "tu-vi-dau-so-toan-thu-vu-tai-luc": "Tử Vi Đẩu Số Toàn Thư (Vũ Tài Lục)",
   "tu-vi-ham-so": "Tử Vi Hàm Số",
   "tu-vi-nghiem-ly-toan-thu-thien-luong": "Tử Vi Nghiệm Lý (Thiên Lương)",
 };
@@ -127,16 +128,16 @@ async function onToggleDisputed() {
   if (onlyDisputed.value) onlyUnverified.value = false;
   await reloadAtoms();
 }
-function applyVerdictDelta(atom, prev, verdict) {
-  if (!section.value || prev === verdict) return;
-  if (prev === 1) section.value.n_verified = Math.max(0, (section.value.n_verified || 0) - 1);
-  if (verdict === 1) section.value.n_verified = (section.value.n_verified || 0) + 1;
-  if (prev === -1) section.value.n_rejected = Math.max(0, (section.value.n_rejected || 0) - 1);
-  if (verdict === -1) section.value.n_rejected = (section.value.n_rejected || 0) + 1;
+function applyVerdictDelta(atom, prev, verdict, targetSec = section.value) {
+  if (!targetSec || prev === verdict) return;
+  if (prev === 1) targetSec.n_verified = Math.max(0, (targetSec.n_verified || 0) - 1);
+  if (verdict === 1) targetSec.n_verified = (targetSec.n_verified || 0) + 1;
+  if (prev === -1) targetSec.n_rejected = Math.max(0, (targetSec.n_rejected || 0) - 1);
+  if (verdict === -1) targetSec.n_rejected = (targetSec.n_rejected || 0) + 1;
   const wasD = isDisputedAtom(atom, prev);
   const nowD = isDisputedAtom(atom, verdict);
-  if (wasD && !nowD) section.value.n_disputed = Math.max(0, (section.value.n_disputed || 0) - 1);
-  if (!wasD && nowD) section.value.n_disputed = (section.value.n_disputed || 0) + 1;
+  if (wasD && !nowD) targetSec.n_disputed = Math.max(0, (targetSec.n_disputed || 0) - 1);
+  if (!wasD && nowD) targetSec.n_disputed = (targetSec.n_disputed || 0) + 1;
 }
 
 let secSeq = 0;
@@ -180,14 +181,16 @@ async function pickSection(s) {
 }
 async function verify(atom, verdict) {
   const prev = atom.founder_verified;
+  const targetSec = section.value;
+  const targetSeq = atomSeq;
   atom.founder_verified = verdict;           // optimistic
   try {
     await api(`/verify/${atom.atom_id}?verdict=${verdict}`, { method: "POST" });
-    applyVerdictDelta(atom, prev, verdict);
+    applyVerdictDelta(atom, prev, verdict, targetSec);
     loadStats();
   } catch (e) {
     atom.founder_verified = prev;            // rollback nếu lỗi
-    err.value = String(e.message || e);
+    if (atomSeq === targetSeq) err.value = String(e.message || e);
   }
 }
 // Chọn nhiều + duyệt HÀNG LOẠT (ui-ux-pro-max §Data Entry: duyệt từng cái mệt →
@@ -199,20 +202,28 @@ function toggleSel(id) {
   selected.value = s;
 }
 async function bulkVerify(verdict) {
+  if (bulkBusy.value) return;
   const ids = [...selected.value];
   if (!ids.length) return;
+  const idSet = new Set(ids);
+  const targetSec = section.value;
+  const targetSeq = atomSeq;
+  const targetAtoms = atoms.value.filter((a) => idSet.has(a.atom_id));
+  bulkBusy.value = true;
   try {
     await api(`/verify-bulk?verdict=${verdict}`, { method: "POST", body: JSON.stringify(ids) });
-    atoms.value.forEach((a) => {
-      if (selected.value.has(a.atom_id)) {
-        const prev = a.founder_verified;
-        a.founder_verified = verdict;
-        applyVerdictDelta(a, prev, verdict);
-      }
+    targetAtoms.forEach((a) => {
+      const prev = a.founder_verified;
+      a.founder_verified = verdict;
+      applyVerdictDelta(a, prev, verdict, targetSec);
     });
-    selected.value = new Set();
+    if (atomSeq === targetSeq) selected.value = new Set();
     loadStats();
-  } catch (e) { err.value = String(e.message || e); }
+  } catch (e) {
+    if (atomSeq === targetSeq) err.value = String(e.message || e);
+  } finally {
+    bulkBusy.value = false;
+  }
 }
 const sid = (a) => {
   const s = a.subject_identifiers || {};
@@ -241,14 +252,14 @@ onMounted(() => { loadStats(); loadBooks(); });
     <p v-if="err" class="av-err" role="alert">⚠ {{ err }}</p>
 
     <!-- Bộ lọc vách bản quyền + Chọn sách -->
-    <div v-if="books.length" class="av-license-filter" role="tablist" aria-label="Lọc theo phạm vi bản quyền">
-      <button type="button" class="av-pill" :class="{ on: licenseFilter === 'all' }" @click="setLicenseFilter('all')">
+    <div v-if="books.length" class="av-license-filter" role="group" aria-label="Lọc theo phạm vi bản quyền">
+      <button type="button" class="av-pill" :class="{ on: licenseFilter === 'all' }" :aria-pressed="licenseFilter === 'all'" @click="setLicenseFilter('all')">
         Tất cả ({{ licenseCounts.all }})
       </button>
-      <button type="button" class="av-pill" :class="{ on: licenseFilter === 'PUBLIC-DOMAIN' }" @click="setLicenseFilter('PUBLIC-DOMAIN')">
+      <button type="button" class="av-pill" :class="{ on: licenseFilter === 'PUBLIC-DOMAIN' }" :aria-pressed="licenseFilter === 'PUBLIC-DOMAIN'" @click="setLicenseFilter('PUBLIC-DOMAIN')">
         Công cộng ({{ licenseCounts.pd }})
       </button>
-      <button type="button" class="av-pill" :class="{ on: licenseFilter === 'NOI-BO' }" @click="setLicenseFilter('NOI-BO')">
+      <button type="button" class="av-pill" :class="{ on: licenseFilter === 'NOI-BO' }" :aria-pressed="licenseFilter === 'NOI-BO'" @click="setLicenseFilter('NOI-BO')">
         Nội bộ ({{ licenseCounts.nb }})
       </button>
     </div>
@@ -299,9 +310,9 @@ onMounted(() => { loadStats(); loadBooks(); });
       </p>
       <div v-if="selected.size" class="av-bulk">
         <span>Đã chọn <b>{{ selected.size }}</b> →</span>
-        <button class="av-ok active" @click="bulkVerify(1)">✓ Đúng tất cả</button>
-        <button class="av-no active" @click="bulkVerify(-1)">✕ Sai tất cả</button>
-        <button class="av-reset" @click="selected = new Set()">bỏ chọn</button>
+        <button type="button" class="av-ok active" :disabled="bulkBusy" @click="bulkVerify(1)">✓ Đúng tất cả</button>
+        <button type="button" class="av-no active" :disabled="bulkBusy" @click="bulkVerify(-1)">✕ Sai tất cả</button>
+        <button type="button" class="av-reset" :disabled="bulkBusy" @click="selected = new Set()">bỏ chọn</button>
       </div>
       <p v-if="loading === 'atoms'" class="av-mut">đang tải atoms…</p>
       <p v-else-if="!shownAtoms.length" class="av-mut">{{ emptyAtomsMsg }}</p>
