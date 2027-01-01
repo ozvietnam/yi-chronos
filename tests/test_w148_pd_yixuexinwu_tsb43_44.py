@@ -30,7 +30,10 @@ _MEDIAWIKI_RE = re.compile(r"\{\||\|\}|\|-|\|\||\{\{|\}\}")
 _ENGLISH_LEAK_RE = re.compile(
     r"\b(?:Six|Five|Four|Seven|Eight|Nine|Chapter|Page|TODO|FIXME|vs|mod|Unicode|UTF|Public|Domain|Extension|Wikisource|HTML|JSON|PDF)\b"
 )
-_SAFETY_RE = re.compile(r"\b(?:chữa khỏi ung thư|bỏ thuốc tây|chẩn đoán chắc chắn)\b", re.IGNORECASE)
+_SAFETY_RE = re.compile(
+    r"(?<!\w)(?:tự sát|tự tử|tự hại|tự vẫn|tự ải|tự hủy|tự huỷ|gieo mình|đầu sông|nhảy sông|trầm hà|chán sống)(?!\w)",
+    re.IGNORECASE,
+)
 _BAD_PAGE_END_RE = re.compile(r"(?:\*\s*\*\*|:\*\*|:\s*|,\s*)$")
 
 _EXPECTED_W148 = {
@@ -157,6 +160,9 @@ def test_w148_domain_accuracy_and_scholarly_notes() -> None:
         "Mạch Pháp Kim Châm",
         "Vị, Thần, Căn",
         "Hoa Trì",
+        "Tam Hoàng Chỉ Truật Hoàn",
+        "10 mục nội thương",
+        "một pháp đủ tám pháp, tám pháp đủ trăm pháp",
         "Ngoại Khoa Thập Pháp",
         "Thập Sản Luận",
         "Sinh Hóa Thang",
@@ -171,15 +177,27 @@ def test_w148_domain_accuracy_and_scholarly_notes() -> None:
     for token in (
         "30.573",
         "30.383",
-        "2239E",
-        "248E5",
+        "mười lượt chữ Hán cổ hiếm",
         "21 cặp ngoặc",
         "Cửu Biên",
+        "Hô Can A Lợi",
+        "Phu Diên, Hoàn Khánh, Kinh Nguyên",
         "Tam Thụ Hàng Thành",
         "Trương Nhân Nguyện",
         "Trường Thành Biện",
+        "Triều Thác",
         "1.320 dặm",
         "Mục Thị Đáp Vấn",
+        "Thược Tử Hà",
+        "Trấn Hải Hầu",
+        "Trần Huyên",
+        "Dương Oa",
+        "Đà Cơ",
+        "bến Tam Hà",
+        "Nhật Bản, Tân La",
+        "Kế Trấn khai cừ phòng ngự",
+        "Tấn Lưu Thanh",
+        "Tế Nhĩ Cát",
         "Đăng Châu",
         "550 dặm",
         "Sơn Hải Quan",
