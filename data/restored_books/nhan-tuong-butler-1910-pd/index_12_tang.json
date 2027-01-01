@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-butler-1910-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Samuel Butler · Life and Habit (ấn bản 1910, gốc 1877) về sự tự nhiên khi thuần thục, nhịp học riêng từng người, bước đi và hơi thở tự nhiên, giới hạn gồng ép và thói quen tích lũy.",
+  "monographs": [
+    {
+      "slug": "bt-01-thuan-thuc-khong-con-gong",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Khi đã thuần thục thì cử chỉ tự trôi chảy như tuần hoàn máu mà không cần gồng nghĩ",
+      "title_zh": "Life and Habit · Unconscious Mastery",
+      "primary_source_url": "https://archive.org/details/lifehabit00butluoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "If we know how to read well, we are as unconscious of the means and processes whereby we attain the desired result as we are about the growth of our hair or the circulation of our blood.",
+      "summary_vi": "Samuel Butler mô tả rất tinh tế trạng thái 'dáng tự ngay ngắn' khi không gồng: một phong thái vững vàng chỉ thật sự chín khi bạn thôi phải nhắc mình tỏ vẻ nghiêm trang hay thân thiện.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học thói quen phạm vi công cộng (Samuel Butler, ấn bản 1910, gốc 1877, Internet Archive). Chỉ dùng để hiểu cách luyện tập biến kỹ năng khó thành dáng vẻ tự nhiên, tôn trọng tốc độ học khác nhau của mỗi người, vai trò của hơi thở tự nhiên và sức mạnh của thói quen đi đứng–viết lách — không thay thế chẩn đoán y khoa hay đoán mệnh. Mọi thói quen đọc–nghe–giữ dáng đều rèn dần qua thời gian.",
+      "author_context": {
+        "era_vi": "Ấn bản London: 1910 (bản đầu tháng 12/1877; Internet Archive)",
+        "authors_vi": "Samuel Butler (1910 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Khi đã đọc giỏi hay làm thuần thục ta vận hành trơn tru không còn phải gồng nghĩ; mỗi cá nhân đạt độ tự nhiên ở một tốc độ rất khác nhau; bước đi và hơi thở thành thạo nhất khi không còn gượng ép; nín thở hay thở nhanh cưỡng ép chỉ giữ được chốc lát; quen tay qua thực hành giúp việc khó hóa nhẹ nhàng; dáng đi và chữ viết đều là tổng hòa của thói quen tích lũy.",
+        "polemical_target_vi": "Gồng cứng kiểm soát từng cử chỉ hay hơi thở trái tự nhiên, ép mọi người đạt cùng một tốc độ học giống nhau và gán thói quen rèn được thành số phận bẩm sinh."
+      }
+    },
+    {
+      "slug": "bt-02-toc-do-moi-nguoi-khac-nhau",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Mỗi người đạt độ thuần thục tự nhiên ở một nhịp độ rất khác nhau",
+      "title_zh": "Life and Habit · Individual Pace",
+      "primary_source_url": "https://archive.org/details/lifehabit00butluoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "It will occur to the reader that in all the instances given above, different individuals attain the unconscious stage of perfect knowledge with very different degrees of facility.",
+      "summary_vi": "Đoạn văn nối thẳng với tinh thần bao dung của Tại Hựu: người chậm chưa chắc yếu, người nhanh chưa chắc bền. Tôn trọng nhịp học riêng của từng người giúp giảm hẳn sự căng thẳng trong giao tiếp.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học thói quen phạm vi công cộng (Samuel Butler, ấn bản 1910, gốc 1877, Internet Archive). Chỉ dùng để hiểu cách luyện tập biến kỹ năng khó thành dáng vẻ tự nhiên, tôn trọng tốc độ học khác nhau của mỗi người, vai trò của hơi thở tự nhiên và sức mạnh của thói quen đi đứng–viết lách — không thay thế chẩn đoán y khoa hay đoán mệnh. Chống so sánh vội vàng hay xếp loại nhanh–chậm thành thông minh–kém cỏi.",
+      "author_context": {
+        "era_vi": "Ấn bản London: 1910 (bản đầu tháng 12/1877; Internet Archive)",
+        "authors_vi": "Samuel Butler (1910 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Khi đã đọc giỏi hay làm thuần thục ta vận hành trơn tru không còn phải gồng nghĩ; mỗi cá nhân đạt độ tự nhiên ở một tốc độ rất khác nhau; bước đi và hơi thở thành thạo nhất khi không còn gượng ép; nín thở hay thở nhanh cưỡng ép chỉ giữ được chốc lát; quen tay qua thực hành giúp việc khó hóa nhẹ nhàng; dáng đi và chữ viết đều là tổng hòa của thói quen tích lũy.",
+        "polemical_target_vi": "Gồng cứng kiểm soát từng cử chỉ hay hơi thở trái tự nhiên, ép mọi người đạt cùng một tốc độ học giống nhau và gán thói quen rèn được thành số phận bẩm sinh."
+      }
+    },
+    {
+      "slug": "bt-03-buoc-di-va-hoi-tho-tu-nhien",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Trong bước đi hay hơi thở, ta vững nhất khi thôi do dự gồng ép ý chí",
+      "title_zh": "Life and Habit · Walking & Breathing",
+      "primary_source_url": "https://archive.org/details/lifehabit00butluoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "But in the more ordinary actions of life, we observe, as in walking or breathing, that we do not will anything utterly and without remnant of hesitation, till we have lost sight of the fact that we are exercising our will.",
+      "summary_vi": "Càng cố ý tỏ ra 'thật tự tin' trước máy quay, bước chân càng cứng và nét mặt càng gượng. Thả nhẹ sự chú ý sang việc lắng nghe thật lòng sẽ trả lại nhịp đi và hơi thở mượt mà ngay lập tức.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học thói quen phạm vi công cộng (Samuel Butler, ấn bản 1910, gốc 1877, Internet Archive). Chỉ dùng để hiểu cách luyện tập biến kỹ năng khó thành dáng vẻ tự nhiên, tôn trọng tốc độ học khác nhau của mỗi người, vai trò của hơi thở tự nhiên và sức mạnh của thói quen đi đứng–viết lách — không thay thế chẩn đoán y khoa hay đoán mệnh. Không phán xét tính cách từ dáng đi lúc lo lắng hoặc mệt mỏi.",
+      "author_context": {
+        "era_vi": "Ấn bản London: 1910 (bản đầu tháng 12/1877; Internet Archive)",
+        "authors_vi": "Samuel Butler (1910 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Khi đã đọc giỏi hay làm thuần thục ta vận hành trơn tru không còn phải gồng nghĩ; mỗi cá nhân đạt độ tự nhiên ở một tốc độ rất khác nhau; bước đi và hơi thở thành thạo nhất khi không còn gượng ép; nín thở hay thở nhanh cưỡng ép chỉ giữ được chốc lát; quen tay qua thực hành giúp việc khó hóa nhẹ nhàng; dáng đi và chữ viết đều là tổng hòa của thói quen tích lũy.",
+        "polemical_target_vi": "Gồng cứng kiểm soát từng cử chỉ hay hơi thở trái tự nhiên, ép mọi người đạt cùng một tốc độ học giống nhau và gán thói quen rèn được thành số phận bẩm sinh."
+      }
+    },
+    {
+      "slug": "bt-04-khong-ep-hoi-tho-lau-duoc",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Ta có thể thở nhanh hay nín thở chốc lát, nhưng không ép trái tự nhiên mãi được",
+      "title_zh": "Life and Habit · Natural Rhythm of Breath",
+      "primary_source_url": "https://archive.org/details/lifehabit00butluoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "We can hold our breath a little, or breathe a little faster for a short time, but we cannot do this for long, and after having gone without air for a certain time we must breathe.",
+      "summary_vi": "Hình ảnh cực rõ về giới hạn của lớp mặt nạ xã giao: mọi cách gồng giọng, nín thở hay tỏ ra mạnh mẽ quá sức đều chỉ trụ được trong chốc lát; sớm muộn cơ thể cũng đòi quay về nhịp thở êm thật sự.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học thói quen phạm vi công cộng (Samuel Butler, ấn bản 1910, gốc 1877, Internet Archive). Chỉ dùng để hiểu cách luyện tập biến kỹ năng khó thành dáng vẻ tự nhiên, tôn trọng tốc độ học khác nhau của mỗi người, vai trò của hơi thở tự nhiên và sức mạnh của thói quen đi đứng–viết lách — không thay thế chẩn đoán y khoa hay đoán mệnh. Nhắc nghỉ ngơi điều tiết hơi thở, không dùng để chẩn đoán hô hấp y khoa.",
+      "author_context": {
+        "era_vi": "Ấn bản London: 1910 (bản đầu tháng 12/1877; Internet Archive)",
+        "authors_vi": "Samuel Butler (1910 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Khi đã đọc giỏi hay làm thuần thục ta vận hành trơn tru không còn phải gồng nghĩ; mỗi cá nhân đạt độ tự nhiên ở một tốc độ rất khác nhau; bước đi và hơi thở thành thạo nhất khi không còn gượng ép; nín thở hay thở nhanh cưỡng ép chỉ giữ được chốc lát; quen tay qua thực hành giúp việc khó hóa nhẹ nhàng; dáng đi và chữ viết đều là tổng hòa của thói quen tích lũy.",
+        "polemical_target_vi": "Gồng cứng kiểm soát từng cử chỉ hay hơi thở trái tự nhiên, ép mọi người đạt cùng một tốc độ học giống nhau và gán thói quen rèn được thành số phận bẩm sinh."
+      }
+    },
+    {
+      "slug": "bt-05-quen-tay-hoa-nhe-nhang",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Hầu như việc khó nào khi rèn quen đều có thể làm nhẹ nhàng chẳng tốn sức",
+      "title_zh": "Life and Habit · Familiarity & Ease",
+      "primary_source_url": "https://archive.org/details/lifehabit00butluoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "There is hardly anything conceivable as being done by man, which a certain amount of familiarity will not enable him to do, as it were mechanically and without conscious effort.",
+      "summary_vi": "Lời khích lệ rất đẹp đối chiếu với tinh thần không định mệnh: từ đứng thẳng, nói chậm rõ chữ đến biết giữ bình tĩnh khi bất đồng — tất cả đều mở rộng được nếu tập đều mỗi ngày.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học thói quen phạm vi công cộng (Samuel Butler, ấn bản 1910, gốc 1877, Internet Archive). Chỉ dùng để hiểu cách luyện tập biến kỹ năng khó thành dáng vẻ tự nhiên, tôn trọng tốc độ học khác nhau của mỗi người, vai trò của hơi thở tự nhiên và sức mạnh của thói quen đi đứng–viết lách — không thay thế chẩn đoán y khoa hay đoán mệnh. Khuyến khích tinh thần rèn thói quen thực tế thay vì tin năng khiếu bất biến.",
+      "author_context": {
+        "era_vi": "Ấn bản London: 1910 (bản đầu tháng 12/1877; Internet Archive)",
+        "authors_vi": "Samuel Butler (1910 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Khi đã đọc giỏi hay làm thuần thục ta vận hành trơn tru không còn phải gồng nghĩ; mỗi cá nhân đạt độ tự nhiên ở một tốc độ rất khác nhau; bước đi và hơi thở thành thạo nhất khi không còn gượng ép; nín thở hay thở nhanh cưỡng ép chỉ giữ được chốc lát; quen tay qua thực hành giúp việc khó hóa nhẹ nhàng; dáng đi và chữ viết đều là tổng hòa của thói quen tích lũy.",
+        "polemical_target_vi": "Gồng cứng kiểm soát từng cử chỉ hay hơi thở trái tự nhiên, ép mọi người đạt cùng một tốc độ học giống nhau và gán thói quen rèn được thành số phận bẩm sinh."
+      }
+    },
+    {
+      "slug": "bt-06-di-dung-chu-viet-tu-thoi-quen",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Mọi thứ ta làm quen như bước đi hay nét chữ đều là tổng hòa của thói quen lâu ngày",
+      "title_zh": "Life and Habit · Complex Habit",
+      "primary_source_url": "https://archive.org/details/lifehabit00butluoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "All that we do from habit — walking, writing, or practising a mechanical act, for instance — all these and many other very complex acts are performed without consciousness.",
+      "summary_vi": "Kết thúc sáng rõ cho cả hai trường phái Đông–Tây: dáng đi, giọng đọc hay nét chữ chẳng phải bí ẩn thần kỳ — chúng đơn giản là dấu vết của hàng nghìn giờ thói quen hằng ngày, và vì thế luôn có thể chỉnh lại tốt hơn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học thói quen phạm vi công cộng (Samuel Butler, ấn bản 1910, gốc 1877, Internet Archive). Chỉ dùng để hiểu cách luyện tập biến kỹ năng khó thành dáng vẻ tự nhiên, tôn trọng tốc độ học khác nhau của mỗi người, vai trò của hơi thở tự nhiên và sức mạnh của thói quen đi đứng–viết lách — không thay thế chẩn đoán y khoa hay đoán mệnh. Cấm đoán mệnh hay giàu nghèo từ dáng đi hay chữ viết cá nhân.",
+      "author_context": {
+        "era_vi": "Ấn bản London: 1910 (bản đầu tháng 12/1877; Internet Archive)",
+        "authors_vi": "Samuel Butler (1910 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Khi đã đọc giỏi hay làm thuần thục ta vận hành trơn tru không còn phải gồng nghĩ; mỗi cá nhân đạt độ tự nhiên ở một tốc độ rất khác nhau; bước đi và hơi thở thành thạo nhất khi không còn gượng ép; nín thở hay thở nhanh cưỡng ép chỉ giữ được chốc lát; quen tay qua thực hành giúp việc khó hóa nhẹ nhàng; dáng đi và chữ viết đều là tổng hòa của thói quen tích lũy.",
+        "polemical_target_vi": "Gồng cứng kiểm soát từng cử chỉ hay hơi thở trái tự nhiên, ép mọi người đạt cùng một tốc độ học giống nhau và gán thói quen rèn được thành số phận bẩm sinh."
+      }
+    }
+  ]
+}
