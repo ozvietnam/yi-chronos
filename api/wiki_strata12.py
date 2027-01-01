@@ -147,8 +147,8 @@ _DUNG_THAN_GUARD_REPLACEMENTS: tuple[tuple[re.Pattern[str], str], ...] = (
         "Khi chạm biên cực vượng, nên đọc song song hai góc nhìn tham chiếu",
     ),
     (
-        re.compile(r"\s*Khi chạm biên ngoại lệ,\s*KHÔNG tự(?: ý)? đổi dụng thần[^.;()]*[.;]?\s*", re.IGNORECASE),
-        " ",
+        re.compile(r"Khi chạm biên ngoại lệ,\s*KHÔNG tự(?: ý)? đổi dụng thần[^.;()]*[.;]?\s*", re.IGNORECASE),
+        "",
     ),
     (
         re.compile(r"[,;]\s*(?:trong mọi trường hợp\s*)?KHÔNG tự(?: ý)? đổi dụng thần[^.;()]*", re.IGNORECASE),
