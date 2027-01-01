@@ -865,6 +865,17 @@ const BRIDGES = [
     westView: "Giữ bình tĩnh tự chủ trước chỉ trích, khiêm tốn lắng nghe trước khi phê phán và nuôi tri giác sống động chủ động.",
     action: "Hôm nay dừng một nhịp thở trước khi trả lời, lắng nghe hết câu của người đối diện và giữ một nét tò mò vui vẻ.",
   },
+  {
+    id: "thuyet-phu-kant",
+    short: "Bỏ định kiến & Đúng ranh giới",
+    eastSource: "Liệt Tử · Thuyết Phụ Thiên",
+    eastQuote: "“Cửu Phương Cao nắm phần tinh cốt lõi mà quên màu lông vỏ ngoài; mất rìu nghi hàng xóm thì thấy mọi cử chỉ đều giống kẻ gian.”",
+    eastView: "Xét nguyên nhân gốc sau hiện tượng; giữ trung tín, khiêm tốn và bắt đầu sửa từ chính nếp sống của mình.",
+    westSource: "Immanuel Kant (1890)",
+    westQuote: "“Tư duy thiếu dữ kiện thì trống rỗng, cảm nhận thiếu phân tích thì mù quáng; biết ranh giới kinh nghiệm để khiêm tốn dừng đúng chỗ.”",
+    westView: "Đối tượng ta thấy luôn đi qua khuôn nhận thức sẵn có; phân biệt rõ điều tạm thiếu thông tin với điều vượt tầm kết luận.",
+    action: "Hôm nay trước khi nghĩ xấu về vẻ mặt hay lời nói của ai, tự hỏi mình có đang mang sẵn định kiến như chuyện mất rìu không.",
+  },
 ];
 
 const selectedId = ref("fold");

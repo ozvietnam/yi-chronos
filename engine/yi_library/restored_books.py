@@ -374,6 +374,8 @@ BOOK_TITLES = {
     "nhan-tuong-mach-1897-pd": "Ernst Mach · Phân Tích Cảm Giác (C. M. Williams dịch, 1897 · Chicago)",
     "nhan-tuong-liet-tu-thang-van-pd": "Liệt Tử · Thang Vấn Thiên — Cao Sơn Lưu Thủy & Tiên Học Bất Thuấn (Wikisource)",
     "nhan-tuong-coleridge-1907-pd": "S. T. Coleridge · Biographia Literaria (gốc 1817 / Oxford 1907)",
+    "nhan-tuong-liet-tu-thuyet-phu-pd": "Liệt Tử · Thuyết Phụ Thiên — Cửu Phương Cao & Nghi Lân Mất Rìu (Wikisource)",
+    "nhan-tuong-kant-1890-pd": "Immanuel Kant · Lý Tính Thuần Túy (Meiklejohn dịch, 1890 · London)",
     # Tổng tập thực chứng tự chủ (PUBLIC-DOMAIN, 100% nghiên cứu YI-Chronos — 6/6 PDF)
     "bat-tu-thuc-chung-tong-hop": "Bát Tự Thực Chứng — Tổng Tập 40 Chuyên Khảo (v15.0)",
     "trach-nhat-xong-dat-tet-2027": "Trạch Nhật, Xuất Hành & Xông Đất Tết Đinh Mùi 2027 (Thực Chứng)",
@@ -597,6 +599,8 @@ BOOK_CATEGORIES = {
     "nhan-tuong-mach-1897-pd": "Nhân Tướng Học",
     "nhan-tuong-liet-tu-thang-van-pd": "Nhân Tướng Học",
     "nhan-tuong-coleridge-1907-pd": "Nhân Tướng Học",
+    "nhan-tuong-liet-tu-thuyet-phu-pd": "Nhân Tướng Học",
+    "nhan-tuong-kant-1890-pd": "Nhân Tướng Học",
     "bat-tu-thuc-chung-tong-hop": "Tứ Trụ — Bát Tự",
     "trach-nhat-xong-dat-tet-2027": "Lịch — Phong Thuỷ",
 }

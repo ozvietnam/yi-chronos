@@ -1,4 +1,4 @@
-// Danh mục tường minh 156 ấn phẩm PDF cổ điển công cộng (78 Á Đông · 78 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
+// Danh mục tường minh 158 ấn phẩm PDF cổ điển công cộng (79 Á Đông · 79 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
 export const PDF_CATALOG = [
   {
     "id": "nhan-tuong-linh-khu-ngu-sac-pd",
@@ -935,5 +935,17 @@ export const PDF_CATALOG = [
     "tradition": "tay",
     "title": "Coleridge · Biographia (1907)",
     "sub": "8 tr A5 · Phong cách tự nhiên, điềm tĩnh & cảm nhận tươi mới"
+  },
+  {
+    "id": "nhan-tuong-liet-tu-thuyet-phu-pd",
+    "tradition": "dong",
+    "title": "Liệt Tử · Thuyết Phụ Thiên",
+    "sub": "8 tr A5 · Cửu Phương Cao, Nghi Lân mất rìu & xét nguyên nhân"
+  },
+  {
+    "id": "nhan-tuong-kant-1890-pd",
+    "tradition": "tay",
+    "title": "Immanuel Kant · Lý Tính (1890)",
+    "sub": "8 tr A5 · Lăng kính nhận thức, dữ kiện & giới hạn tri thức"
   }
 ];

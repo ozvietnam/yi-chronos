@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-liet-tu-thuyet-phu-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Liệt Tử · Thuyết Phụ Thiên (zh.wikisource.org, revid=2200531) về xét nguyên nhân gốc, khiêm tốn, trung tín, Cửu Phương Cao nắm phần tinh bỏ vỏ ngoài, gốc ở bản thân và điển tích Nghi Lân mất rìu chống thiên kiến xác nhận.",
+  "monographs": [
+    {
+      "slug": "sf-01-xet-nguyen-nhan-thuc-te-thay-vi-nhin-be-mat",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Người sáng suốt không chỉ nhìn hiện tượng bề mặt, mà xét kỹ nguyên nhân gốc phía sau",
+      "title_zh": "說符篇 · 不察存亡而察其所以然",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=列子/說符篇&oldid=2200531",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "不察存亡而察其所以然",
+      "summary_vi": "Một nguyên tắc khoa học chuẩn xác từ cổ đại: thấy gương mặt mỏi hay giọng trầm thì đừng vội gắn nhãn xấu; hãy hỏi vì sao — thiếu ngủ, áp lực công việc, hay ánh sáng căn phòng đang chiếu lệch.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Liệt Tử · Thuyết Phụ Thiên, zh.wikisource.org). Chỉ dùng để tự quán sát thành kiến xác nhận (Nghi Lân mất rìu), nhìn tinh cốt lõi thay vì vỏ ngoài (Cửu Phương Cao), xét nguyên nhân thực tế, giữ chân thành, gốc ở rèn mình và khiêm tốn — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Hiểu nguyên nhân luôn hữu ích hơn dán nhãn hiện tượng.",
+      "author_context": {
+        "era_vi": "Chiến Quốc / Ngụy Tấn (Liệt Ngự Khấu, zh.wikisource.org, revid=2200531)",
+        "authors_vi": "Liệt Tử · Thuyết Phụ Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Tìm hiểu nguyên nhân thực tế sau hiện tượng; đừng kiêu ngạo vì vẻ ngoài hay sức lực nhất thời; giữ chân thành trung thực để tạo tin cậy; nhìn tinh cốt lõi bên trong thay vì vỏ ngoài; gốc nằm ở tự rèn mình; cảnh giác với thiên kiến xác nhận làm méo mọi cử chỉ.",
+        "polemical_target_vi": "Thiên kiến nghi ngờ phủ màu xấu lên hành động bình thường, đánh giá con người qua màu sắc bề ngoài và tự mãn vì ưu thế nhất thời."
+      }
+    },
+    {
+      "slug": "sf-02-dung-kieu-ngao-vi-ve-ngoai-nhat-thoi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Sắc diện rực rỡ dễ sinh kiêu ngạo, sức lực đầy dễ sinh hăng hái vội vàng — giữ khiêm tốn mới bền",
+      "title_zh": "說符篇 · 色盛者驕，力盛者奮",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=列子/說符篇&oldid=2200531",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "色盛者驕，力盛者奮",
+      "summary_vi": "Lời nhắc tỉnh táo về sự bền vững: khi đang khỏe khoắn, thành công hay được khen ngợi dễ vô tình trở nên nóng vội và ít lắng nghe. Giữ khiêm tốn và điềm đạm giúp thần sắc ổn định qua mọi giai đoạn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Liệt Tử · Thuyết Phụ Thiên, zh.wikisource.org). Chỉ dùng để tự quán sát thành kiến xác nhận (Nghi Lân mất rìu), nhìn tinh cốt lõi thay vì vỏ ngoài (Cửu Phương Cao), xét nguyên nhân thực tế, giữ chân thành, gốc ở rèn mình và khiêm tốn — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Khiêm tốn là cách giữ phong thái dễ mến qua nhiều năm tháng.",
+      "author_context": {
+        "era_vi": "Chiến Quốc / Ngụy Tấn (Liệt Ngự Khấu, zh.wikisource.org, revid=2200531)",
+        "authors_vi": "Liệt Tử · Thuyết Phụ Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Tìm hiểu nguyên nhân thực tế sau hiện tượng; đừng kiêu ngạo vì vẻ ngoài hay sức lực nhất thời; giữ chân thành trung thực để tạo tin cậy; nhìn tinh cốt lõi bên trong thay vì vỏ ngoài; gốc nằm ở tự rèn mình; cảnh giác với thiên kiến xác nhận làm méo mọi cử chỉ.",
+        "polemical_target_vi": "Thiên kiến nghi ngờ phủ màu xấu lên hành động bình thường, đánh giá con người qua màu sắc bề ngoài và tự mãn vì ưu thế nhất thời."
+      }
+    },
+    {
+      "slug": "sf-03-giu-long-chan-thanh-de-tao-tin-cay",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Ngay cả dòng nước còn có thể gần gũi nhờ sự trung thực và chân thành, huống chi giữa người với người",
+      "title_zh": "說符篇 · 水且猶可以忠信誠身親之",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=列子/說符篇&oldid=2200531",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "水且猶可以忠信誠身親之",
+      "summary_vi": "Bài học về độ tin cậy thật sự (Tâm & Ngôn hành): cử chỉ đẹp hay giọng nói hay chỉ tạo ấn tượng ban đầu; sự giữ lời và chân thành bền bỉ mới xây dựng được niềm tin sâu sắc trong công việc và gia đình.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Liệt Tử · Thuyết Phụ Thiên, zh.wikisource.org). Chỉ dùng để tự quán sát thành kiến xác nhận (Nghi Lân mất rìu), nhìn tinh cốt lõi thay vì vỏ ngoài (Cửu Phương Cao), xét nguyên nhân thực tế, giữ chân thành, gốc ở rèn mình và khiêm tốn — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Uy tín dài hạn luôn nặng ký hơn ấn tượng ngoại hình nhất thời.",
+      "author_context": {
+        "era_vi": "Chiến Quốc / Ngụy Tấn (Liệt Ngự Khấu, zh.wikisource.org, revid=2200531)",
+        "authors_vi": "Liệt Tử · Thuyết Phụ Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Tìm hiểu nguyên nhân thực tế sau hiện tượng; đừng kiêu ngạo vì vẻ ngoài hay sức lực nhất thời; giữ chân thành trung thực để tạo tin cậy; nhìn tinh cốt lõi bên trong thay vì vỏ ngoài; gốc nằm ở tự rèn mình; cảnh giác với thiên kiến xác nhận làm méo mọi cử chỉ.",
+        "polemical_target_vi": "Thiên kiến nghi ngờ phủ màu xấu lên hành động bình thường, đánh giá con người qua màu sắc bề ngoài và tự mãn vì ưu thế nhất thời."
+      }
+    },
+    {
+      "slug": "sf-04-cuu-phuong-cao-nhin-tinh-cot-loi-quen-vo-ngoai",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Cửu Phương Cao nắm cái tinh cốt lõi bên trong mà quên bỏ màu sắc bề ngoài — ấy mới là cái nhìn bậc cao",
+      "title_zh": "說符篇 · 得其精而忘其麤，在其內而忘其外",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=列子/說符篇&oldid=2200531",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "得其精而忘其麤，在其內而忘其外",
+      "summary_vi": "Điển tích lừng danh nhất chống soi mói ngoại hình: Cửu Phương Cao đi xem ngựa quý nhưng quên mất màu lông và giới tính, vì mắt ông chỉ tập trung vào nội lực và phẩm chất cốt lõi — đồng điệu sâu với giới hạn tri thức của Kant (1890) (#158).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Liệt Tử · Thuyết Phụ Thiên, zh.wikisource.org). Chỉ dùng để tự quán sát thành kiến xác nhận (Nghi Lân mất rìu), nhìn tinh cốt lõi thay vì vỏ ngoài (Cửu Phương Cao), xét nguyên nhân thực tế, giữ chân thành, gốc ở rèn mình và khiêm tốn — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Nhìn con người từ bên trong là tuyên ngôn cốt lõi của Viện Nhân Tướng.",
+      "author_context": {
+        "era_vi": "Chiến Quốc / Ngụy Tấn (Liệt Ngự Khấu, zh.wikisource.org, revid=2200531)",
+        "authors_vi": "Liệt Tử · Thuyết Phụ Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Tìm hiểu nguyên nhân thực tế sau hiện tượng; đừng kiêu ngạo vì vẻ ngoài hay sức lực nhất thời; giữ chân thành trung thực để tạo tin cậy; nhìn tinh cốt lõi bên trong thay vì vỏ ngoài; gốc nằm ở tự rèn mình; cảnh giác với thiên kiến xác nhận làm méo mọi cử chỉ.",
+        "polemical_target_vi": "Thiên kiến nghi ngờ phủ màu xấu lên hành động bình thường, đánh giá con người qua màu sắc bề ngoài và tự mãn vì ưu thế nhất thời."
+      }
+    },
+    {
+      "slug": "sf-05-goc-o-tu-ren-chinh-minh",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Chưa từng thấy ai giữ được mình ngay ngắn mà đời sống rối loạn — bởi gốc luôn nằm ở bản thân",
+      "title_zh": "說符篇 · 故本在身，不敢對以末",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=列子/說符篇&oldid=2200531",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "故本在身，不敢對以末",
+      "summary_vi": "Chiêm Hồ đáp vua Sở Trang Vương thật gọn gàng: đừng chạy theo mẹo vặt bên ngoài khi quên chăm lại nếp sống, giấc ngủ và sự tỉnh táo của chính mình. Đổi từ gốc thì từng nét biểu cảm bên ngoài cũng nhẹ nhàng theo.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Liệt Tử · Thuyết Phụ Thiên, zh.wikisource.org). Chỉ dùng để tự quán sát thành kiến xác nhận (Nghi Lân mất rìu), nhìn tinh cốt lõi thay vì vỏ ngoài (Cửu Phương Cao), xét nguyên nhân thực tế, giữ chân thành, gốc ở rèn mình và khiêm tốn — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tập trung phần gốc tạo chuyển hóa bền vững và chủ động.",
+      "author_context": {
+        "era_vi": "Chiến Quốc / Ngụy Tấn (Liệt Ngự Khấu, zh.wikisource.org, revid=2200531)",
+        "authors_vi": "Liệt Tử · Thuyết Phụ Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Tìm hiểu nguyên nhân thực tế sau hiện tượng; đừng kiêu ngạo vì vẻ ngoài hay sức lực nhất thời; giữ chân thành trung thực để tạo tin cậy; nhìn tinh cốt lõi bên trong thay vì vỏ ngoài; gốc nằm ở tự rèn mình; cảnh giác với thiên kiến xác nhận làm méo mọi cử chỉ.",
+        "polemical_target_vi": "Thiên kiến nghi ngờ phủ màu xấu lên hành động bình thường, đánh giá con người qua màu sắc bề ngoài và tự mãn vì ưu thế nhất thời."
+      }
+    },
+    {
+      "slug": "sf-06-nghi-lan-mat-riu-canh-giac-thien-kien-xac-nhan",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Kẻ mất rìu nghi con hàng xóm nên thấy dáng đi, sắc mặt, lời nói đều giống trộm; tìm thấy rìu rồi lại chẳng thấy gì đáng ngờ",
+      "title_zh": "說符篇 · 動作態度無似竊鈇者",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=列子/說符篇&oldid=2200531",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "動作態度無似竊鈇者",
+      "summary_vi": "Mô tả thiên kiến xác nhận (confirmation bias) sắc bén nhất thế giới cổ đại — nối thẳng sang Kant (1890) (#158) về cách khuôn nhận thức của người nhìn tô màu lên dữ kiện: chúng ta thường không thấy con người thật, mà thấy nỗi nghi ngờ có sẵn trong đầu mình.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Liệt Tử · Thuyết Phụ Thiên, zh.wikisource.org). Chỉ dùng để tự quán sát thành kiến xác nhận (Nghi Lân mất rìu), nhìn tinh cốt lõi thay vì vỏ ngoài (Cửu Phương Cao), xét nguyên nhân thực tế, giữ chân thành, gốc ở rèn mình và khiêm tốn — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu triết học cổ để tự phản tư; không thay thế y khoa hay đoán mệnh.",
+      "author_context": {
+        "era_vi": "Chiến Quốc / Ngụy Tấn (Liệt Ngự Khấu, zh.wikisource.org, revid=2200531)",
+        "authors_vi": "Liệt Tử · Thuyết Phụ Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Tìm hiểu nguyên nhân thực tế sau hiện tượng; đừng kiêu ngạo vì vẻ ngoài hay sức lực nhất thời; giữ chân thành trung thực để tạo tin cậy; nhìn tinh cốt lõi bên trong thay vì vỏ ngoài; gốc nằm ở tự rèn mình; cảnh giác với thiên kiến xác nhận làm méo mọi cử chỉ.",
+        "polemical_target_vi": "Thiên kiến nghi ngờ phủ màu xấu lên hành động bình thường, đánh giá con người qua màu sắc bề ngoài và tự mãn vì ưu thế nhất thời."
+      }
+    }
+  ]
+}

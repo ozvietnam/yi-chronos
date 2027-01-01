@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-kant-1890-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Immanuel Kant · Critique of Pure Reason (J. M. D. Meiklejohn dịch, London: George Bell and Sons, 1890) về ranh giới kinh nghiệm, lăng kính người quan sát, kết hợp dữ kiện với phân tích, khiêm tốn nhận thức và phân biệt thiếu dữ kiện với giới hạn tri thức.",
+  "monographs": [
+    {
+      "slug": "ik-01-ranh-gioi-kinh-nghiem-co-the-kiem-chung",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Những tuyên bố vượt ra khỏi ranh giới của kinh nghiệm có thể kiểm chứng là điều tôi khiêm tốn thừa nhận vượt ngoài khả năng mình",
+      "title_zh": "Critique of Pure Reason (1890) · Preface to First Edition",
+      "primary_source_url": "https://archive.org/details/critiqueofpurere00kant",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "beyond the limits of possible experience",
+      "summary_vi": "Tuyên ngôn khiêm tốn nhận thức chuẩn mực của Kant (1781 / 1890): ta quan sát được ánh sáng, nét mệt mỏi hay nhịp nói, nhưng những lời phán đoán số phận, giàu nghèo, tuổi thọ đều vượt khỏi ranh giới kiểm chứng — nên dừng lại trung thực mới là khoa học.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học nhận thức phạm vi công cộng (Immanuel Kant, J. M. D. Meiklejohn dịch, London: George Bell and Sons, 1890, Internet Archive). Chỉ dùng để đối chiếu giới hạn của hiểu biết, vai trò của khuôn nhận thức người quan sát, sự kết hợp giữa dữ kiện trực giác với khái niệm, thái độ khiêm tốn và phân biệt sự thiếu thông tin với giới hạn tri thức — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Dừng đúng ranh giới dữ kiện bảo vệ người đọc khỏi mọi lời phán võ đoán.",
+      "author_context": {
+        "era_vi": "Nguyên tác 1781/1787; bản dịch J. M. D. Meiklejohn, London: George Bell and Sons, 1890 (Internet Archive)",
+        "authors_vi": "Immanuel Kant (Meiklejohn dịch, 1890 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Khiêm tốn thừa nhận ranh giới kinh nghiệm có thể kiểm chứng; đối tượng được nhìn thấy qua cấu trúc nhận thức của người quan sát; tư duy không có dữ kiện thì trống rỗng, dữ kiện không có phân tích thì mù quáng; phân tích rõ ràng thay vì tuyên bố tuyệt đối; phân biệt điều chưa biết với điều vượt khỏi khả năng đo đếm.",
+        "polemical_target_vi": "Tuyên bố đoán chắc chuyện vượt ngoài kinh nghiệm kiểm chứng được, suy diễn chủ quan không dữ kiện và ngộ nhận rằng định kiến cá nhân là sự thật khách quan."
+      }
+    },
+    {
+      "slug": "ik-02-khuon-nhan-thuc-dinh-hinh-dieu-ta-nhin-thay",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Hãy thử giả định rằng đối tượng ta nhận thấy luôn đi qua khuôn nhận thức của chính người quan sát",
+      "title_zh": "Critique of Pure Reason (1890) · Preface to Second Edition",
+      "primary_source_url": "https://archive.org/details/critiqueofpurere00kant",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "the objects must conform to our cognition.",
+      "summary_vi": "Cú nối tuyệt vời sang điển tích Nghi Lân mất rìu (#157): hai người nhìn cùng một gương mặt nhưng cảm nhận khác hẳn nhau, bởi mỗi người mang theo kỳ vọng và định kiến riêng — luôn cần tự hỏi mình đang thấy người ta hay thấy suy nghĩ sẵn có trong đầu.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học nhận thức phạm vi công cộng (Immanuel Kant, J. M. D. Meiklejohn dịch, London: George Bell and Sons, 1890, Internet Archive). Chỉ dùng để đối chiếu giới hạn của hiểu biết, vai trò của khuôn nhận thức người quan sát, sự kết hợp giữa dữ kiện trực giác với khái niệm, thái độ khiêm tốn và phân biệt sự thiếu thông tin với giới hạn tri thức — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Nhận ra lăng kính của mình giúp nhìn người đối diện công bằng hơn.",
+      "author_context": {
+        "era_vi": "Nguyên tác 1781/1787; bản dịch J. M. D. Meiklejohn, London: George Bell and Sons, 1890 (Internet Archive)",
+        "authors_vi": "Immanuel Kant (Meiklejohn dịch, 1890 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Khiêm tốn thừa nhận ranh giới kinh nghiệm có thể kiểm chứng; đối tượng được nhìn thấy qua cấu trúc nhận thức của người quan sát; tư duy không có dữ kiện thì trống rỗng, dữ kiện không có phân tích thì mù quáng; phân tích rõ ràng thay vì tuyên bố tuyệt đối; phân biệt điều chưa biết với điều vượt khỏi khả năng đo đếm.",
+        "polemical_target_vi": "Tuyên bố đoán chắc chuyện vượt ngoài kinh nghiệm kiểm chứng được, suy diễn chủ quan không dữ kiện và ngộ nhận rằng định kiến cá nhân là sự thật khách quan."
+      }
+    },
+    {
+      "slug": "ik-03-du-kien-va-phan-tich-luon-can-di-cung-nhau",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Suy nghĩ không có nội dung thực tế thì trống rỗng; cảm nhận trực tiếp mà thiếu khái niệm phân tích thì mù quáng",
+      "title_zh": "Critique of Pure Reason (1890) · Transcendental Logic",
+      "primary_source_url": "https://archive.org/details/critiqueofpurere00kant",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Thoughts without content are void ; intuitions without conceptions, blind.",
+      "summary_vi": "Câu nói bất hủ bậc nhất lịch sử triết học: đọc sách tướng suông mà không quan sát thực tế thì trống rỗng; ngược lại chỉ nhìn cảm tính một tấm ảnh mà thiếu khung phân tích ánh sáng, ngủ nghỉ và bối cảnh thì mù quáng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học nhận thức phạm vi công cộng (Immanuel Kant, J. M. D. Meiklejohn dịch, London: George Bell and Sons, 1890, Internet Archive). Chỉ dùng để đối chiếu giới hạn của hiểu biết, vai trò của khuôn nhận thức người quan sát, sự kết hợp giữa dữ kiện trực giác với khái niệm, thái độ khiêm tốn và phân biệt sự thiếu thông tin với giới hạn tri thức — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Kết hợp dữ kiện thật với phân tích tỉnh táo tạo góc nhìn sáng rõ.",
+      "author_context": {
+        "era_vi": "Nguyên tác 1781/1787; bản dịch J. M. D. Meiklejohn, London: George Bell and Sons, 1890 (Internet Archive)",
+        "authors_vi": "Immanuel Kant (Meiklejohn dịch, 1890 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Khiêm tốn thừa nhận ranh giới kinh nghiệm có thể kiểm chứng; đối tượng được nhìn thấy qua cấu trúc nhận thức của người quan sát; tư duy không có dữ kiện thì trống rỗng, dữ kiện không có phân tích thì mù quáng; phân tích rõ ràng thay vì tuyên bố tuyệt đối; phân biệt điều chưa biết với điều vượt khỏi khả năng đo đếm.",
+        "polemical_target_vi": "Tuyên bố đoán chắc chuyện vượt ngoài kinh nghiệm kiểm chứng được, suy diễn chủ quan không dữ kiện và ngộ nhận rằng định kiến cá nhân là sự thật khách quan."
+      }
+    },
+    {
+      "slug": "ik-04-kiem-chung-moi-nhan-dinh-bang-du-kien-truc-tiep",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Ta không thể nhận biết một ý niệm nào như sự thật nếu thiếu những dữ kiện quan sát tương ứng",
+      "title_zh": "Critique of Pure Reason (1890) · Transcendental Deduction",
+      "primary_source_url": "https://archive.org/details/critiqueofpurere00kant",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "we cannot cognize any thought except by means of intuitions corresponding to these conceptions.",
+      "summary_vi": "Phản chiếu trực diện với Cửu Phương Cao (得其精而忘其麤, #157): một nhãn gắn nghe thật hay cũng chẳng có giá trị nếu không có hành vi thực tế và thói quen lặp lại tương ứng để kiểm chứng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học nhận thức phạm vi công cộng (Immanuel Kant, J. M. D. Meiklejohn dịch, London: George Bell and Sons, 1890, Internet Archive). Chỉ dùng để đối chiếu giới hạn của hiểu biết, vai trò của khuôn nhận thức người quan sát, sự kết hợp giữa dữ kiện trực giác với khái niệm, thái độ khiêm tốn và phân biệt sự thiếu thông tin với giới hạn tri thức — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Đừng tin lời mô tả đẹp nếu hành vi thực tế chưa từng chứng minh.",
+      "author_context": {
+        "era_vi": "Nguyên tác 1781/1787; bản dịch J. M. D. Meiklejohn, London: George Bell and Sons, 1890 (Internet Archive)",
+        "authors_vi": "Immanuel Kant (Meiklejohn dịch, 1890 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Khiêm tốn thừa nhận ranh giới kinh nghiệm có thể kiểm chứng; đối tượng được nhìn thấy qua cấu trúc nhận thức của người quan sát; tư duy không có dữ kiện thì trống rỗng, dữ kiện không có phân tích thì mù quáng; phân tích rõ ràng thay vì tuyên bố tuyệt đối; phân biệt điều chưa biết với điều vượt khỏi khả năng đo đếm.",
+        "polemical_target_vi": "Tuyên bố đoán chắc chuyện vượt ngoài kinh nghiệm kiểm chứng được, suy diễn chủ quan không dữ kiện và ngộ nhận rằng định kiến cá nhân là sự thật khách quan."
+      }
+    },
+    {
+      "slug": "ik-05-danh-xung-khiem-ton-thay-vi-he-thong-tuyet-doi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Lối tuyên bố nắm trọn bản chất vạn vật phải nhường chỗ cho danh xưng khiêm tốn: phân tích rõ cách ta hiểu",
+      "title_zh": "Critique of Pure Reason (1890) · Phenomena and Noumena",
+      "primary_source_url": "https://archive.org/details/critiqueofpurere00kant",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "must give place to the modest title of analytic of the pure understanding.",
+      "summary_vi": "Đồng điệu cùng 故本在身 (Liệt Tử #157): thay vì dựng lời phán tuyệt đối về số phận, hãy chọn thái độ khiêm tốn — làm rõ cách mình đang quan sát, chỉ ra điều chắc chắn và điều còn mở để người đọc tự quyết.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học nhận thức phạm vi công cộng (Immanuel Kant, J. M. D. Meiklejohn dịch, London: George Bell and Sons, 1890, Internet Archive). Chỉ dùng để đối chiếu giới hạn của hiểu biết, vai trò của khuôn nhận thức người quan sát, sự kết hợp giữa dữ kiện trực giác với khái niệm, thái độ khiêm tốn và phân biệt sự thiếu thông tin với giới hạn tri thức — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Công cụ minh bạch luôn đáng tin hơn lời tuyên bố bí truyền tuyệt đối.",
+      "author_context": {
+        "era_vi": "Nguyên tác 1781/1787; bản dịch J. M. D. Meiklejohn, London: George Bell and Sons, 1890 (Internet Archive)",
+        "authors_vi": "Immanuel Kant (Meiklejohn dịch, 1890 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Khiêm tốn thừa nhận ranh giới kinh nghiệm có thể kiểm chứng; đối tượng được nhìn thấy qua cấu trúc nhận thức của người quan sát; tư duy không có dữ kiện thì trống rỗng, dữ kiện không có phân tích thì mù quáng; phân tích rõ ràng thay vì tuyên bố tuyệt đối; phân biệt điều chưa biết với điều vượt khỏi khả năng đo đếm.",
+        "polemical_target_vi": "Tuyên bố đoán chắc chuyện vượt ngoài kinh nghiệm kiểm chứng được, suy diễn chủ quan không dữ kiện và ngộ nhận rằng định kiến cá nhân là sự thật khách quan."
+      }
+    },
+    {
+      "slug": "ik-06-phan-biet-thieu-du-kien-va-gioi-han-tri-thuc",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Mọi điều chưa biết hoặc là thiếu thông tin cụ thể, hoặc là chạm vào ranh giới vốn có của tri thức con người",
+      "title_zh": "Critique of Pure Reason (1890) · Discipline of Pure Reason",
+      "primary_source_url": "https://archive.org/details/critiqueofpurere00kant",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "All ignorance is either ignorance of things, or of the limits of knowledge.",
+      "summary_vi": "Khép cặp cột mốc #79 (158/158 — vượt 1.000 chương song ngữ!): thiếu thông tin (như chưa hỏi người ta đêm qua có ngủ ngon không) thì có thể bổ sung bằng quan sát; còn giới hạn tri thức (không đoán vận mệnh từ ảnh tĩnh) thì học cách tôn trọng và dừng lại bình an.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học nhận thức phạm vi công cộng (Immanuel Kant, J. M. D. Meiklejohn dịch, London: George Bell and Sons, 1890, Internet Archive). Chỉ dùng để đối chiếu giới hạn của hiểu biết, vai trò của khuôn nhận thức người quan sát, sự kết hợp giữa dữ kiện trực giác với khái niệm, thái độ khiêm tốn và phân biệt sự thiếu thông tin với giới hạn tri thức — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu triết học nhận thức để tự phản tư; không thay thế y khoa hay đoán mệnh.",
+      "author_context": {
+        "era_vi": "Nguyên tác 1781/1787; bản dịch J. M. D. Meiklejohn, London: George Bell and Sons, 1890 (Internet Archive)",
+        "authors_vi": "Immanuel Kant (Meiklejohn dịch, 1890 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Khiêm tốn thừa nhận ranh giới kinh nghiệm có thể kiểm chứng; đối tượng được nhìn thấy qua cấu trúc nhận thức của người quan sát; tư duy không có dữ kiện thì trống rỗng, dữ kiện không có phân tích thì mù quáng; phân tích rõ ràng thay vì tuyên bố tuyệt đối; phân biệt điều chưa biết với điều vượt khỏi khả năng đo đếm.",
+        "polemical_target_vi": "Tuyên bố đoán chắc chuyện vượt ngoài kinh nghiệm kiểm chứng được, suy diễn chủ quan không dữ kiện và ngộ nhận rằng định kiến cá nhân là sự thật khách quan."
+      }
+    }
+  ]
+}
