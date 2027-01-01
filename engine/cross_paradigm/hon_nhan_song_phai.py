@@ -18,7 +18,6 @@ from __future__ import annotations
 
 import math
 import unicodedata
-from datetime import datetime
 from typing import Any, Callable, Optional
 
 from engine.cross_paradigm._common import (  # primitive liên-phái dùng chung
@@ -160,8 +159,13 @@ def _stars_at_palace(la_so: dict, palace_name: str) -> list[str]:
 
 def _age_now(bat_tu_state: dict) -> Optional[int]:
     try:
-        birth = datetime.fromisoformat(str(bat_tu_state.get("birth_datetime_local")))
-        return datetime.now().year - birth.year + 1  # tuổi mụ (khớp đại vận an sao)
+        raw = bat_tu_state.get("birth_datetime_local")
+        if not isinstance(raw, str) or not raw.strip():
+            return None
+        raw_tz = bat_tu_state.get("timezone")
+        tz = raw_tz.strip() if isinstance(raw_tz, str) and raw_tz.strip() else None
+        from engine.tu_vi.from_birth import tuoi_mu
+        return tuoi_mu(raw.strip(), timezone=tz)  # tuổi mụ âm lịch (khớp đại vận an sao)
     except Exception:  # noqa: BLE001
         return None
 
@@ -251,7 +255,8 @@ def _asp2_chat_luong(ctx) -> dict:
 def _asp3_ung_ky(ctx) -> dict:
     tv, bt = ctx["tv"], ctx["bt"]
     markers = _g(tv, "quy_luat_v2", "9_luu_nien_markers", default=[]) or []
-    cur_year = datetime.now().year
+    from engine.tu_vi.from_birth import nam_am_lich_hien_tai
+    cur_year = nam_am_lich_hien_tai()
     upcoming = [m for m in markers if isinstance(m, dict) and (m.get("year") or 0) >= cur_year][:3]
     parts = [str(m.get("note") or f"{m.get('year')}: {', '.join(m.get('triggers') or [])}")
              for m in upcoming]
