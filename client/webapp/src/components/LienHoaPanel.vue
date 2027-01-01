@@ -2,6 +2,7 @@
 import { computed, ref } from "vue";
 import { castLienHoa } from "../lib/api";
 import { loiDeHieu } from "../lib/loiDeHieu";
+import { layHinhTuongQuai } from "../lib/batQuaiHinhTuong.js";
 import LienHoaOnboardingDrawer from "./LienHoaOnboardingDrawer.vue";
 import HexagramImage from "./HexagramImage.vue";
 import HexagramDetailModal from "./HexagramDetailModal.vue";
@@ -173,6 +174,8 @@ const kt_narrative_by_index = computed(() => {
   return out;
 });
 
+const taRefImagery = computed(() => layHinhTuongQuai(data.value?.ta_reference_trigram));
+
 const summaryByLucThan = computed(() => {
   if (!data.value) return {};
   const counts = { TA: 0, H: 0, P: 0, C: 0, Q: 0, T: 0 };
@@ -270,6 +273,15 @@ const summaryByLucThan = computed(() => {
         </div>
       </div>
 
+      <div v-if="taRefImagery" class="lh-dual-imagery" data-test="lien-hoa-dual-imagery">
+        <p class="lh-dual-kicker">Hình ảnh dễ liên tưởng · Quẻ {{ taRefImagery.ten }} ({{ taRefImagery.nhan }})</p>
+        <div class="lh-dual-grid">
+          <p><strong>Thiên nhiên:</strong> {{ taRefImagery.thien_nhien }}</p>
+          <p><strong>Đời sống 2027:</strong> {{ taRefImagery.doi_song_2027 }}</p>
+        </div>
+        <p class="lh-dual-lai"><strong>Cách giữ nhịp:</strong> {{ taRefImagery.cam_lai }}</p>
+      </div>
+
       <RefBlock kind="note">{{ data.note }}</RefBlock>
 
       <h5>Phân bố chủ sự</h5>
@@ -303,16 +315,19 @@ const summaryByLucThan = computed(() => {
           </div>
         </div>
 
-        <p class="lh-base-rate-note" data-test="lien-hoa-base-rate-note">
-          <b>Lưu ý tỷ lệ nền cấu trúc (192 trạng thái gieo tay):</b> phép trích <em>Mệnh cung</em> từ <em>Hổ quái</em> tạo thiên lệch
-          <code>6,20×</code> (Thê Tài + Quan Quỷ chiếm <code>64,58%</code>, Phụ Mẫu + Tử Tôn chỉ <code>10,42%</code>),
-          và phân bố 10 lĩnh vực dưới đây <strong>giống hệt ở cả nam và nữ</strong> — riêng Hôn nhân gắn
-          <em>“Bất thành / bất thường”</em> ở <code>101/192 (52,60%)</code>, Con cái gắn
-          <em>“Hiếm con / muộn con”</em> ở <code>62/192 (32,29%)</code>, Học vấn gắn
-          <em>“Học vấn hạn chế”</em> ở <code>62/192 (32,29%)</code>, Sức khỏe gắn
-          <em>“Bệnh nặng, ít cơ may”</em> ở <code>28/192 (14,58%)</code>. Đây là đặc tính hình học của cổ pháp
-          để tham khảo, không phải kết luận định mệnh cá nhân.
-        </p>
+        <details class="lh-base-rate-drawer" data-tier="3" data-test="lien-hoa-base-rate-drawer">
+          <summary>Lưu ý tỷ lệ nền cấu trúc (192 trạng thái gieo tay)</summary>
+          <p class="lh-base-rate-note" data-test="lien-hoa-base-rate-note">
+            <b>Lưu ý tỷ lệ nền cấu trúc (192 trạng thái gieo tay):</b> phép trích <em>Mệnh cung</em> từ <em>Hổ quái</em> tạo thiên lệch
+            <code>6,20×</code> (Thê Tài + Quan Quỷ chiếm <code>64,58%</code>, Phụ Mẫu + Tử Tôn chỉ <code>10,42%</code>),
+            và phân bố 10 lĩnh vực dưới đây <strong>giống hệt ở cả nam và nữ</strong> — riêng Hôn nhân gắn
+            <em>“Bất thành / bất thường”</em> ở <code>101/192 (52,60%)</code>, Con cái gắn
+            <em>“Hiếm con / muộn con”</em> ở <code>62/192 (32,29%)</code>, Học vấn gắn
+            <em>“Học vấn hạn chế”</em> ở <code>62/192 (32,29%)</code>, Sức khỏe gắn
+            <em>“Bệnh nặng, ít cơ may”</em> ở <code>28/192 (14,58%)</code>. Đây là đặc tính hình học của cổ pháp
+            để tham khảo, không phải kết luận định mệnh cá nhân.
+          </p>
+        </details>
 
         <div class="domain-grid">
           <div v-for="reading in data.luan_su.domain_readings" :key="reading.domain"
@@ -488,6 +503,50 @@ const summaryByLucThan = computed(() => {
 }
 .lh-note b { color: var(--read-heading, #f5e6b1); }
 
+.lh-dual-imagery {
+  margin: 0;
+  padding: 11px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--read-border);
+  border-left: 3px solid var(--read-rule);
+  background: var(--read-bg-soft);
+}
+.lh-dual-kicker {
+  margin: 0 0 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--read-heading);
+}
+.lh-dual-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 6px 16px;
+}
+.lh-dual-imagery p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--read-text-soft);
+}
+.lh-dual-imagery .lh-dual-lai {
+  margin-top: 6px;
+  color: var(--read-text);
+}
+.lh-base-rate-drawer {
+  margin: 0;
+}
+.lh-base-rate-drawer > summary {
+  cursor: pointer;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--read-text-dim);
+  padding: 4px 0;
+}
+.lh-base-rate-drawer > .lh-base-rate-note {
+  margin-top: 6px;
+}
 .lh-base-rate-note {
   margin: 0;
   padding: 9px 12px;
