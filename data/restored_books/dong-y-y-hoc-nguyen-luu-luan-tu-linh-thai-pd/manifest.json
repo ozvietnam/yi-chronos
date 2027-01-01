@@ -1,0 +1,25 @@
+{
+  "book_id": "dong-y-y-hoc-nguyen-luu-luan-tu-linh-thai-pd",
+  "title_vi": "Y Học Nguyên Lưu Luận (Từ Đại Thung · Đủ 2 Quyển Công Sản)",
+  "title_orig": "Y Hoc Nguyen Luu Luan (Thanh Tu Dai Thung 1757 · Quyen Thuong Ha 99 Thien + Nguyen Tua + Tu Kho De Yeu)",
+  "author": "Từ Đại Thung (Từ Linh Thai, Thanh 1757)",
+  "author_vi": "Từ Đại Thung (tự Linh Thai, hiệu Hồi Khê, 1693–1771 · viết tại Bán Tùng Thư Ốc núi Ngũ Sơn)",
+  "era_vi": "Thanh Càn Long Đinh Sửu (năm thứ 22, 1757)",
+  "school": "dong_y_van_khi",
+  "subject_id": "kinh_dich",
+  "source_edition": "Văn bản công sản trọn Nguyên Tựa, Khâm Định Tứ Khố Toàn Thư Đề Yếu và Quyển Thượng – Quyển Hạ (99 thiên)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Y Học Nguyên Lưu Luận (1757) của Từ Đại Thung trên văn bản sạch công sản: 48.699 ký tự / 410 dòng toàn văn / 40.659 chữ Hán (gồm Nguyên Tựa, Tứ Khố Đề Yếu 7 đại cương 93 tử mục và 99 bài luận — 52 thiên Quyển Thượng và 47 thiên Quyển Hạ trên bản số hóa). Phê bình sâu sắc các vấn đề cốt lõi của Đông Y cổ điển: Nguyên Khí tồn vong, Khu xác – Kinh lạc – Tạng phủ, Quân Hỏa – Tướng Hỏa – Thủy Hỏa, Vong Âm Vong Dương, Cổ – Cách, vật đong đồng 6 thăng Hán = 1 thăng 2 hợp Thanh (tức 1 thăng xưa = 2 hợp nay), Nhân Sâm Luận, Tư Thiên Vận Khí, Khảo hạch Y học 6 khoa, Thiệp liệp Y thư và Tứ Đại Gia Luận. Tủ sách Kinh Dịch – Đông Y Vận Khí.",
+  "bytes_utf8": 30593
+}
