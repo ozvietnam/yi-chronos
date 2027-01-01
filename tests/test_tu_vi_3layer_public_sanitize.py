@@ -1,0 +1,255 @@
+# -*- coding: utf-8 -*-
+"""Khóa hồi quy Ca 347 [YICHRONOS-339-3L]: sạch nguồn non-PD/slug/video/số trang trên Tử Vi 3-layer."""
+from __future__ import annotations
+
+import json
+import re
+import time
+import unicodedata
+from unittest.mock import patch
+
+from engine.tu_vi.cross_school import SCHOOL_NAMES
+from engine.tu_vi.public_sanitize import (
+    PUBLIC_SCHOOL_LABELS,
+    clean_tu_vi_3layer_text,
+    sanitize_tu_vi_3layer_public,
+)
+
+_FORBIDDEN_RE = re.compile(
+    r"Trung Châu|Bôn Ba|Tân Biên|Vũ Tài Lục|Hàm Số|Nguyệt Đồ|Huy Tuấn|"
+    r"Vương Đình Chi|Nguyễn Phát Lộc|Thái Thứ Lang|Lê Văn Sửu|"
+    r"(?i:video(?:\s+số)?\s*\d+|quyển\s*\d+|trang(?:\s+(?:in|tệp))?\s*\d+|tr\.\s*\d+|"
+    r"founder_verified|iron_rule_warning|book_corpus_id|page_start)|Nghiệm Lý",
+)
+
+
+def test_public_school_labels_cover_all_school_names_cleanly() -> None:
+    assert set(PUBLIC_SCHOOL_LABELS) == set(SCHOOL_NAMES)
+    for code, lbl in PUBLIC_SCHOOL_LABELS.items():
+        assert _FORBIDDEN_RE.search(lbl) is None, f"{code}: {lbl}"
+        assert "Thiên Lương" not in lbl, f"{code}: {lbl}"
+
+
+def test_sanitize_ca347_real_payload_and_keep_prose_meanings() -> None:
+    payload = {
+        "tom_tat_doi_thuong": {
+            "bon_the": [
+                {
+                    "id": "cot_cach",
+                    "tieu_de": "Tính cách & Điểm mạnh cốt lõi",
+                    "noi_dung": (
+                        "Cung có sao Thiên Lương thủ chiếu, nên tránh vội vã; "
+                        "đi xa dễ bôn ba, vùng trung châu ổn định, hàm số bậc hai."
+                    ),
+                    "nguon": [
+                        "Trung Châu, quyển 1, trang 237",
+                        "Bôn Ba · video 77",
+                        "Tân Biên, trang 114",
+                        "Trung Châu, quyển 2, trang 18",
+                        "Toàn Thư quyển 1, tr. 5",
+                        "Toàn Thư (bản phiên âm, chưa soát chữ Hán), trang 140",
+                    ],
+                },
+                {
+                    "id": "viec_tien",
+                    "nguon": [
+                        "Trần Đoàn (Vũ Tài Lục), trang 83",
+                        "Trần Đoàn, quyển 1, trang 5",
+                        "Hàm Số, trang 45",
+                        "Thiên Lương, trang 12",
+                        "Nguyệt Đồ, video số 9",
+                        "Huy Tuấn, video số 3",
+                    ],
+                },
+            ],
+        },
+        "muoi_hai_cung": [
+            {
+                "cung": "menh",
+                "cau": [
+                    {
+                        "text": "Sao Thiên Lương đi cùng Thiên Cơ giữ nhịp ổn định.",
+                        "nguon": ["Trung Châu (Vương Đình Chi), quyển 1, trang 99"],
+                    }
+                ],
+                "dong_dang": [
+                    {
+                        "y": "Sao Thiên Lương không bị đổi thành tên phái, đi xa bôn ba.",
+                        "phai": ["Thiên Lương", "Trung Châu, quyển 1"],
+                        "trich": [{"phai": "Thiên Lương", "nguon": "Thiên Lương, trang 1"}],
+                        "vi_sao": [{"nguon": "Tử Vi Đẩu Số Toàn Thư quyển 1"}],
+                    }
+                ],
+            }
+        ],
+        "lop_1_chuyen_ve_anh": {
+            "tom_tat": "Bản gốc nhắc Tân Biên và Trung Châu phái nhưng sao Thiên Lương vẫn giữ nguyên.",
+        },
+        "lop_2_vi_sao": {
+            "ghi_chu": (
+                "Theo Vương Đình Chi, trang 15; xem bản Vũ Tài Lục (quyển 2) và Tử Vi Nghiệm Lý Toàn Thư. "
+                "Theo Trung Châu, sao này sáng; Hàm Số cho là uy hùng; Bôn Ba nhấn mạnh thực hành; "
+                "Huy Tuấn bàn cách cục; Bôn ba nơi đất khách; Hàm số bậc hai."
+            ),
+        },
+        "lop_3_sach_co": {
+            "schools_summary": dict(SCHOOL_NAMES),
+            "paradigm": "Đối chiếu",
+            "founder_verified": True,
+            "iron_rule_warning": "internal",
+            "atoms": [
+                {
+                    "atom_id": 4023,
+                    "book_corpus_id": "tu-vi-dau-so-toan-thu-vu-tai-luc",
+                    "page_start": 71,
+                    "cho_trong": "quyển 1, trang tệp 236",
+                },
+                {
+                    "atom_id": -20050,
+                    "book_corpus_id": "tu-vi-dau-so-tan-bien",
+                    "page_start": 109,
+                    "cho_trong": "phần II, trang 113",
+                },
+                {
+                    "atom_id": 5001,
+                    "cho_trong": "trang in 47",
+                },
+            ],
+            "per_palace": {
+                "menh": {
+                    "note": unicodedata.normalize("NFD", "Tân Biên (Vân Đằng Thái Thứ Lang), trang 55"),
+                }
+            },
+        },
+        "warnings": [
+            {"citation": "Thiên Lương Nghiệm Lý p7-10 (mục tư liệu tlnl.S1.Q12-Q17)"},
+            {"citation": "Thiên Lương Nghiệm Lý p7-10 (atoms tlnl.S1.Q62-Q65)"},
+            {"citation": "Thiên Lương Nghiệm Lý p7, p154"},
+            {"msg": "bản Vũ Tài Lục ghi khác"},
+        ],
+        "nested_source": {
+            "nguon": {"label": "Thiên Lương"},
+        },
+    }
+
+    cleaned = sanitize_tu_vi_3layer_public(payload)
+    dumped = json.dumps(cleaned, ensure_ascii=False)
+
+    assert _FORBIDDEN_RE.search(dumped) is None, dumped
+    # Giữ nguyên tên sao chính tinh và nghĩa bình dân tiếng Việt trong lời đọc.
+    nd = cleaned["tom_tat_doi_thuong"]["bon_the"][0]["noi_dung"]
+    assert "sao Thiên Lương thủ chiếu" in nd
+    assert "bôn ba" in nd
+    assert "trung châu" in nd
+    assert "hàm số bậc hai" in nd
+    assert "Sao Thiên Lương không bị đổi thành tên phái, đi xa bôn ba." == cleaned["muoi_hai_cung"][0]["dong_dang"][0]["y"]
+    # Trong khe nguồn / phai / nested nguon / schools_summary thì KHÔNG còn nhãn sách Thiên Lương.
+    assert "Thiên Lương" not in json.dumps(cleaned["tom_tat_doi_thuong"]["bon_the"][1]["nguon"], ensure_ascii=False)
+    assert "Thiên Lương" not in json.dumps(cleaned["muoi_hai_cung"][0]["dong_dang"][0]["phai"], ensure_ascii=False)
+    assert "Thiên Lương" not in json.dumps(cleaned["muoi_hai_cung"][0]["dong_dang"][0]["trich"], ensure_ascii=False)
+    assert "Thiên Lương" not in json.dumps(cleaned["nested_source"], ensure_ascii=False)
+    assert "Thiên Lương" not in json.dumps(cleaned["lop_3_sach_co"]["schools_summary"], ensure_ascii=False)
+    # Không lặp từ xấu và không sót dấu · cuối dòng.
+    assert "bản bản cổ truyền" not in dumped
+    assert "tài liệu tham khảo Tử Vi Toàn Thư" not in dumped
+    assert "p7-10" not in dumped
+    assert "p154" not in dumped
+    assert "tlnl." not in dumped
+    assert "tdts." not in dumped
+    assert "Bôn ba nơi đất khách" in cleaned["lop_2_vi_sao"]["ghi_chu"]
+    assert "Hàm số bậc hai" in cleaned["lop_2_vi_sao"]["ghi_chu"]
+    assert "phần II" not in dumped
+    assert cleaned["tom_tat_doi_thuong"]["bon_the"][0]["nguon"][1] == "Tổng hợp thực hành hiện đại"
+    assert cleaned["muoi_hai_cung"][0]["cau"][0]["nguon"] == ["Hệ phái cổ truyền"]
+    assert cleaned["lop_3_sach_co"]["atoms"][0] == {"atom_id": 4023, "cho_trong": ""}
+    assert cleaned["lop_3_sach_co"]["atoms"][1] == {"atom_id": -20050, "cho_trong": ""}
+    assert cleaned["lop_3_sach_co"]["atoms"][2] == {"atom_id": 5001, "cho_trong": ""}
+    # Đổi paradigm -> goc_nhin và loại khóa nội bộ.
+    assert "paradigm" not in cleaned["lop_3_sach_co"]
+    assert cleaned["lop_3_sach_co"]["goc_nhin"] == "Đối chiếu"
+    # Lũy đẳng: clean(clean(x)) == clean(x).
+    assert sanitize_tu_vi_3layer_public(cleaned) == cleaned
+
+
+def test_clean_tu_vi_3layer_text_linear_no_redos() -> None:
+    cases = [
+        "Tân Biên " * 5000 + "Trung Châu ( " * 1000,
+        "Cụ Thiên Lương (" + " " * 40000,
+        " " * 40000 + ",",
+        "video số 123 " * 10000,
+    ]
+    for s in cases:
+        t0 = time.perf_counter()
+        _ = clean_tu_vi_3layer_text(s, is_source_field=True)
+        dt = time.perf_counter() - t0
+        assert dt < 0.25, f"Regex quá chậm ({dt:.3f}s) cho chuỗi len={len(s)}"
+
+
+def test_render_from_birth_route_sanitizes_all_public_sections_and_cach_sach() -> None:
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+    from api.tu_vi_3layer import router
+
+    fake_cast = {
+        "la_so": {
+            "year_stem": "Canh",
+            "year_branch": "Ngọ",
+            "menh_branch": "Dần",
+            "than_branch": "Thân",
+            "cuc_name": "Thủy nhị cục",
+            "palaces": [{"name": "Mệnh", "branch_index": 2}],
+            "chinh_tinh": {"Thiên Lương": 2},
+            "phu_tinh": {},
+            "sat_tinh": {},
+            "dai_van": [],
+        }
+    }
+    fake_3layer = {
+        "tom_tat_doi_thuong": {
+            "bon_the": [
+                {
+                    "id": "cot_cach",
+                    "noi_dung": "Sao Thiên Lương giúp giữ nguyên tắc, bớt bôn ba.",
+                    "nguon": ["Trung Châu, quyển 1, trang 237", "Bôn Ba, video số 77", "Tân Biên, trang 114"],
+                }
+            ]
+        },
+        "muoi_hai_cung": [
+            {
+                "cung": "menh",
+                "cau": [{"text": "Ổn định", "nguon": ["Trần Đoàn (Vũ Tài Lục), trang 83"]}],
+            }
+        ],
+        "lop_1_chuyen_ve_anh": {"text": "Hàm Số (Nguyễn Phát Lộc), trang 12"},
+        "lop_2_vi_sao": {"text": "Cụ Thiên Lương (Nghiệm Lý)"},
+        "lop_3_sach_co": {
+            "schools_summary": dict(SCHOOL_NAMES),
+            "founder_verified": True,
+            "atoms": [{"book_corpus_id": "tuvi-bon-ba-tiktok", "page_start": 9, "cho_trong": "trang 9"}],
+        },
+        "highlights": [{"text": "Nguyệt Đồ, video số 4"}],
+        "warnings": [{"citation": "Thiên Lương Nghiệm Lý p7-10"}],
+    }
+
+    app = FastAPI()
+    app.include_router(router)
+    client = TestClient(app)
+
+    with (
+        patch("api.tu_vi_routes.tu_vi_cast", return_value=fake_cast),
+        patch("engine.tu_vi.cach_cuc_named.cach_theo_sach", return_value=[{"ten": "Cách mẫu", "nguon": "Tử Vi Đẩu Số Toàn Thư, quyển 1, trang 125"}]),
+        patch("api.tu_vi_3layer.render_3_layer", return_value=fake_3layer),
+        patch("engine.tu_vi.highlights.quet_diem_noi_bat", return_value=fake_3layer["highlights"]),
+    ):
+        r = client.post(
+            "/api/tu-vi/3-layer/from-birth",
+            json={"birth_datetime_local": "1990-01-15T06:00", "gender": "nam"},
+        )
+
+    assert r.status_code == 200
+    body = r.json()
+    dumped = json.dumps(body, ensure_ascii=False)
+    assert _FORBIDDEN_RE.search(dumped) is None, dumped
+    assert "Sao Thiên Lương giúp giữ nguyên tắc, bớt bôn ba." in dumped
+    assert "founder_verified" not in body["lop_3_sach_co"]
+    assert body["la_so_input"]["cach_sach"][0]["nguon"] == "Tử Vi Đẩu Số Toàn Thư"
