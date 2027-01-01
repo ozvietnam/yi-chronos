@@ -35,7 +35,7 @@ _PROVINCE_LON: dict[str, float] = {
     "kon tum": 108.00, "gia lai": 108.00, "dak lak": 108.05, "dak nong": 107.69,
     "lam dong": 108.45, "binh phuoc": 106.91, "tay ninh": 106.13, "binh duong": 106.66,
     "dong nai": 106.82, "ba ria vung tau": 107.08, "vung tau": 107.08,
-    "ho chi minh": 106.70, "tphcm": 106.70, "sai gon": 106.70, "saigon": 106.70,
+    "ho chi minh": 106.70, "tphcm": 106.70, "hcm": 106.70, "sai gon": 106.70, "saigon": 106.70,
     "long an": 106.41, "tien giang": 106.34, "ben tre": 106.48, "tra vinh": 106.34,
     "vinh long": 105.97, "dong thap": 105.63, "an giang": 105.12, "kien giang": 105.08,
     "can tho": 105.78, "hau giang": 105.64, "soc trang": 105.97, "bac lieu": 105.72,
@@ -44,14 +44,17 @@ _PROVINCE_LON: dict[str, float] = {
 
 
 def _norm(s: str) -> str:
-    """Lowercase + strip Vietnamese accents for forgiving province lookup."""
+    """Lowercase + strip Vietnamese accents, punctuation & admin prefix for forgiving province lookup."""
+    import re
     import unicodedata
 
     # Phải đổi đ/Đ trước khi bỏ ký tự ngoài ASCII — nếu không Đà Nẵng, Điện Biên,
     # Đắk Lắk, Đắk Nông, Đồng Nai, Đồng Tháp bị rụng chữ cái đầu và trả về None.
     s = (s or "").replace("đ", "d").replace("Đ", "D")
+    s = re.sub(r"[-–—.,/]+", " ", s)
     s = unicodedata.normalize("NFD", s).encode("ascii", "ignore").decode("ascii")
-    return " ".join(s.lower().split())
+    s = " ".join(s.lower().split())
+    return re.sub(r"^(?:thanh pho|tp|tinh)\s+", "", s)
 
 
 def province_longitude(province: str | None) -> float | None:
@@ -65,7 +68,7 @@ def province_longitude(province: str | None) -> float | None:
 _TINH_MIEN_NAM = {
     "thua thien hue", "hue", "da nang", "quang nam", "quang ngai", "binh dinh", "phu yen", "khanh hoa",
     "ninh thuan", "binh thuan", "kon tum", "gia lai", "dak lak", "dak nong", "lam dong", "binh phuoc",
-    "tay ninh", "binh duong", "dong nai", "ba ria vung tau", "vung tau", "ho chi minh", "tphcm", "sai gon",
+    "tay ninh", "binh duong", "dong nai", "ba ria vung tau", "vung tau", "ho chi minh", "tphcm", "hcm", "sai gon",
     "saigon", "long an", "tien giang", "ben tre", "tra vinh", "vinh long", "dong thap", "an giang",
     "kien giang", "can tho", "hau giang", "soc trang", "bac lieu", "ca mau",
 }
