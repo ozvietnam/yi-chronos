@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-manh-tu-ly-lau-ha-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Mạnh Tử · Ly Lâu Hạ (zh.wikisource.org revid=2636994) về tự thâm tự đắc, hữu bản giả, thanh văn quá tình, tồn tâm nhân lễ, tự phản và chung thân chi ưu.",
+  "monographs": [
+    {
+      "slug": "llh-01-tu-tham-tu-dac",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Đào sâu theo đúng phương pháp để thật sự thấu hiểu và an trú vững vàng",
+      "title_zh": "離婁下 · 自得之則居之安",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=孟子/離婁下&oldid=2636994",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "君子深造之以道，欲其自得之也。自得之則居之安，居之安則資之深，資之深則取之左右逢其原。",
+      "summary_vi": "Một trong những câu mô tả nền gốc Thần cốt sâu nhất của Mạnh Tử: khi kiến thức và nếp sống đến từ tự trải nghiệm thật chứ không chỉ học vẹt, phong thái tự khắc yên ổn, nói năng có gốc và ứng biến không cuống quýt.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Mạnh Tử · Ly Lâu Hạ, zh.wikisource.org). Chỉ dùng để tự quán sát nội lực tự thân, giữ lòng nhân lễ, tự phản tỉnh trước nghịch cảnh và tránh thói khoe mẽ vượt thực chất — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Kiến thức chỉ trở thành điểm tựa khi ta thực hành đều đặn ngoài đời.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (thế kỷ IV TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Mạnh Tử & môn đệ (Ly Lâu Hạ · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Tự mình đào sâu để thật sự thấu hiểu; gốc vững mới chảy bền lâu; tiếng vang vượt thực chất là điều đáng xấu hổ; trước điều trái ý hãy quay lại tự soi mình.",
+        "polemical_target_vi": "Sự phô trương bề ngoài thiếu nền gốc, thói vội vàng chạy theo lời khen nhất thời và đổ lỗi ra bên ngoài khi gặp trái ý."
+      }
+    },
+    {
+      "slug": "llh-02-suoi-co-nguon",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Suối có nguồn chảy mãi không cạn; tiếng tăm vượt quá thực chất là điều đáng hổ thẹn",
+      "title_zh": "離婁下 · 源泉混混",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=孟子/離婁下&oldid=2636994",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "源泉混混，不舍晝夜，盈科而後進，放乎四海；有本者如是，是之取爾。",
+      "summary_vi": "Đồng điệu trực tiếp với Dewey (1910) (#110) phê phán thói lặp lại khẩu hiệu rỗng: nước mưa rào tuy đầy nhanh nhưng cạn ngay khi tạnh, còn Khí sắc và uy tín bền lâu phải chảy từ thói quen ngủ nghỉ, kỷ luật và thực lực thật bên trong.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Mạnh Tử · Ly Lâu Hạ, zh.wikisource.org). Chỉ dùng để tự quán sát nội lực tự thân, giữ lòng nhân lễ, tự phản tỉnh trước nghịch cảnh và tránh thói khoe mẽ vượt thực chất — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Không vội so sánh tốc độ trưởng thành của mình với người đang có nền xuất phát khác.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (thế kỷ IV TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Mạnh Tử & môn đệ (Ly Lâu Hạ · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Tự mình đào sâu để thật sự thấu hiểu; gốc vững mới chảy bền lâu; tiếng vang vượt thực chất là điều đáng xấu hổ; trước điều trái ý hãy quay lại tự soi mình.",
+        "polemical_target_vi": "Sự phô trương bề ngoài thiếu nền gốc, thói vội vàng chạy theo lời khen nhất thời và đổ lỗi ra bên ngoài khi gặp trái ý."
+      }
+    },
+    {
+      "slug": "llh-03-canh-giac-tieng-vang",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Tiếng vang vượt quá thực chất là điều người tự trọng luôn cảnh giác",
+      "title_zh": "離婁下 · 聲聞過情",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=孟子/離婁下&oldid=2636994",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "故聲聞過情，君子恥之。",
+      "summary_vi": "Bốn chữ ngắn gọn nhắc lại ranh giới vàng của việc đọc tướng: đừng bị vẻ ngoài hào nhoáng hay lời ca tụng ồn ào làm mờ mắt. Hãy lắng xuống kiểm chứng bằng hành vi lặp lại và sự trung thực khi không ai khen.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Mạnh Tử · Ly Lâu Hạ, zh.wikisource.org). Chỉ dùng để tự quán sát nội lực tự thân, giữ lòng nhân lễ, tự phản tỉnh trước nghịch cảnh và tránh thói khoe mẽ vượt thực chất — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Nhận lời khen vừa mực và giữ tâm bình thường thay vì tự trách quá nặng.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (thế kỷ IV TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Mạnh Tử & môn đệ (Ly Lâu Hạ · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Tự mình đào sâu để thật sự thấu hiểu; gốc vững mới chảy bền lâu; tiếng vang vượt thực chất là điều đáng xấu hổ; trước điều trái ý hãy quay lại tự soi mình.",
+        "polemical_target_vi": "Sự phô trương bề ngoài thiếu nền gốc, thói vội vàng chạy theo lời khen nhất thời và đổ lỗi ra bên ngoài khi gặp trái ý."
+      }
+    },
+    {
+      "slug": "llh-04-tu-tinh-nhin-xet-minh",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Người khác biệt ở chỗ giữ lòng nhân và sự tôn trọng ngay trong tâm trí",
+      "title_zh": "離婁下 · 以仁存心以禮存心",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=孟子/離婁下&oldid=2636994",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "君子所以異於人者，以其存心也。君子以仁存心，以禮存心。仁者愛人，有禮者敬人。",
+      "summary_vi": "Chốt gọn tầng cao nhất Tâm trước khi bàn mọi biểu hiện mặt mày hay giọng nói: lòng thương người làm ánh nhìn dịu ấm, sự tôn trọng làm tư thế chững chạc tự nhiên mà chẳng cần diễn xuất trước gương.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Mạnh Tử · Ly Lâu Hạ, zh.wikisource.org). Chỉ dùng để tự quán sát nội lực tự thân, giữ lòng nhân lễ, tự phản tỉnh trước nghịch cảnh và tránh thói khoe mẽ vượt thực chất — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tình thương và sự tôn trọng luôn cần đi kèm ranh giới rõ ràng để khỏi kiệt sức.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (thế kỷ IV TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Mạnh Tử & môn đệ (Ly Lâu Hạ · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Tự mình đào sâu để thật sự thấu hiểu; gốc vững mới chảy bền lâu; tiếng vang vượt thực chất là điều đáng xấu hổ; trước điều trái ý hãy quay lại tự soi mình.",
+        "polemical_target_vi": "Sự phô trương bề ngoài thiếu nền gốc, thói vội vàng chạy theo lời khen nhất thời và đổ lỗi ra bên ngoài khi gặp trái ý."
+      }
+    },
+    {
+      "slug": "llh-05-tu-soi-truoc-dieu-trai-y",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Gặp điều trái ý hãy quay lại tự soi mình trước khi nóng giận phán xét",
+      "title_zh": "離婁下 · 君子必自反",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=孟子/離婁下&oldid=2636994",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "有人於此，其待我以橫逆，則君子必自反也",
+      "summary_vi": "Song hành thẳng với khái niệm gác kết luận vội để xét bằng chứng của Dewey (1910) (#110): khi có người phản ứng gay gắt, dừng lại hỏi mình đã rõ ý, đã tử tế và ngay thẳng chưa giúp giữ được Tình thái điềm tĩnh thay vì bùng nổ.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Mạnh Tử · Ly Lâu Hạ, zh.wikisource.org). Chỉ dùng để tự quán sát nội lực tự thân, giữ lòng nhân lễ, tự phản tỉnh trước nghịch cảnh và tránh thói khoe mẽ vượt thực chất — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tự phản tỉnh để rõ phần việc của mình, không phải để tự nhận lỗi cho hành vi thiếu tôn trọng của người khác.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (thế kỷ IV TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Mạnh Tử & môn đệ (Ly Lâu Hạ · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Tự mình đào sâu để thật sự thấu hiểu; gốc vững mới chảy bền lâu; tiếng vang vượt thực chất là điều đáng xấu hổ; trước điều trái ý hãy quay lại tự soi mình.",
+        "polemical_target_vi": "Sự phô trương bề ngoài thiếu nền gốc, thói vội vàng chạy theo lời khen nhất thời và đổ lỗi ra bên ngoài khi gặp trái ý."
+      }
+    },
+    {
+      "slug": "llh-06-lo-dai-khong-lo-vuon-vat",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Người bản lĩnh có chí hướng dài hạn chứ không kiệt sức vì chuyện vặt một sáng",
+      "title_zh": "離婁下 · 終身之憂",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=孟子/離婁下&oldid=2636994",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "是故君子有終身之憂，無一朝之患也。",
+      "summary_vi": "Khép trọn bộ Ly Lâu Hạ với lời nhắn nhẹ nhàng cho Khí sắc mỗi ngày: dành sức bồi đắp điều dài lâu như sức khỏe, nếp học và chữ tín; bớt để những bực dọc chớp nhoáng trong buổi sáng kéo sầm sắc mặt cả ngày.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Mạnh Tử · Ly Lâu Hạ, zh.wikisource.org). Chỉ dùng để tự quán sát nội lực tự thân, giữ lòng nhân lễ, tự phản tỉnh trước nghịch cảnh và tránh thói khoe mẽ vượt thực chất — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu kinh điển phục vụ nghiên cứu văn hóa và tự phản tư; không thay chẩn đoán y khoa.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (thế kỷ IV TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Mạnh Tử & môn đệ (Ly Lâu Hạ · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Tự mình đào sâu để thật sự thấu hiểu; gốc vững mới chảy bền lâu; tiếng vang vượt thực chất là điều đáng xấu hổ; trước điều trái ý hãy quay lại tự soi mình.",
+        "polemical_target_vi": "Sự phô trương bề ngoài thiếu nền gốc, thói vội vàng chạy theo lời khen nhất thời và đổ lỗi ra bên ngoài khi gặp trái ý."
+      }
+    }
+  ]
+}

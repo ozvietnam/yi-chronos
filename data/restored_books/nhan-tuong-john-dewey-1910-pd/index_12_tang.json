@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-john-dewey-1910-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ How We Think (Boston: D. C. Heath & Co., 1910) về chống tiền định kiến, tạm gác kết luận đầu tiên, tìm hiểu có hệ thống, khiêm tốn cởi mở và óc tò mò thiện chí.",
+  "monographs": [
+    {
+      "slug": "jd-01-dinh-kien-la-ket-luan-voi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Định kiến thực chất là kết luận trước khi thật sự xem xét bằng chứng",
+      "title_zh": "Chapter I · What Is Thought? (1910)",
+      "primary_source_url": "https://archive.org/details/howwethink02dewegoog",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Such thoughts are prejudices, that is, prejudgments, not judgments proper that rest upon a survey of evidence.",
+      "summary_vi": "Một lời giải phẫu sắc bén cho mọi ấn tượng đầu tiên khi nhìn gương mặt hay dáng đi: những nhận xét bật ra tức thì theo thói quen hay cảm tình đều là tiền định kiến, chưa phải nhận định đúng dựa trên hành vi và bằng chứng cụ thể.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu giáo dục và tâm lý tư duy phạm vi công cộng (John Dewey, Boston: D. C. Heath & Co., 1910, Internet Archive). Chỉ dùng để rèn thái độ cởi mở, kiểm chứng bằng chứng trước khi kết luận và tránh định kiến vội khi quan sát con người — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Mọi nhận định về tính cách cần có khoảng mở để tự điều chỉnh khi biết thêm hoàn cảnh.",
+      "author_context": {
+        "era_vi": "Hoa Kỳ đầu thế kỷ XX — ấn bản Boston: D. C. Heath & Co., 1910 (bản quyền 1910 · Internet Archive)",
+        "authors_vi": "John Dewey (How We Think, 1910)",
+        "foundational_axioms_vi": "Định kiến là kết luận vội trước khi khảo sát bằng chứng; rèn thói quen gác lại kết luận đầu tiên; sự khiêm tốn cởi mở thắng xa việc lặp lại khẩu hiệu sáo rỗng.",
+        "polemical_target_vi": "Cảm giác biết tuốt giả tạo từ các câu nói sáo rỗng và thói tin ngay ấn tượng ban đầu mà không kiểm chứng."
+      }
+    },
+    {
+      "slug": "jd-02-gac-lai-ket-luan-dau-tien",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Rèn thói quen tinh thần tốt bắt đầu từ việc gác lại kết luận đầu tiên",
+      "title_zh": "Chapter I · Suspended Conclusion (1910)",
+      "primary_source_url": "https://archive.org/details/howwethink02dewegoog",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "the training of good mental habits consists in acquiring the attitude of suspended conclusion, and in mastering the various methods of searching for new materials to corroborate or to refute the first suggestions that occur.",
+      "summary_vi": "Khớp thẳng tinh thần tự phản của Mạnh Tử · Ly Lâu Hạ (#109): khi thấy ai đó có ánh mắt mệt hay giọng trầm lạnh, đừng vội đóng nhãn mà hãy tạm dừng một nhịp tìm hiểu xem họ vừa thiếu ngủ, đang lo hay chỉ nói ít bẩm sinh.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu giáo dục và tâm lý tư duy phạm vi công cộng (John Dewey, Boston: D. C. Heath & Co., 1910, Internet Archive). Chỉ dùng để rèn thái độ cởi mở, kiểm chứng bằng chứng trước khi kết luận và tránh định kiến vội khi quan sát con người — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Cởi mở với bằng chứng mới không phải do dự yếu đuối mà là biểu hiện của tư duy chín chắn.",
+      "author_context": {
+        "era_vi": "Hoa Kỳ đầu thế kỷ XX — ấn bản Boston: D. C. Heath & Co., 1910 (bản quyền 1910 · Internet Archive)",
+        "authors_vi": "John Dewey (How We Think, 1910)",
+        "foundational_axioms_vi": "Định kiến là kết luận vội trước khi khảo sát bằng chứng; rèn thói quen gác lại kết luận đầu tiên; sự khiêm tốn cởi mở thắng xa việc lặp lại khẩu hiệu sáo rỗng.",
+        "polemical_target_vi": "Cảm giác biết tuốt giả tạo từ các câu nói sáo rỗng và thói tin ngay ấn tượng ban đầu mà không kiểm chứng."
+      }
+    },
+    {
+      "slug": "jd-03-giu-tinh-tao-truoc-nghi-ngo",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Giữ thái độ đặt câu hỏi và kiên nhẫn tìm hiểu là cốt lõi của tư duy rõ ràng",
+      "title_zh": "Chapter I · Essentials of Thinking (1910)",
+      "primary_source_url": "https://archive.org/details/howwethink02dewegoog",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "To maintain the state of doubt and to carry on systematic and protracted inquiry — these are the essentials of thinking.",
+      "summary_vi": "Áp dụng ngay vào việc đọc Khí sắc và Thần thái: thay vì vội tin lời đồn hay cảm giác chủ quan tức thời, hãy đều đặn kiểm tra thêm ánh sáng, giấc ngủ, nhịp thở và lịch sử ứng xử rồi mới hình thành góc nhìn riêng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu giáo dục và tâm lý tư duy phạm vi công cộng (John Dewey, Boston: D. C. Heath & Co., 1910, Internet Archive). Chỉ dùng để rèn thái độ cởi mở, kiểm chứng bằng chứng trước khi kết luận và tránh định kiến vội khi quan sát con người — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tránh biến sự thận trọng thành đa nghi căng thẳng với người thân xung quanh.",
+      "author_context": {
+        "era_vi": "Hoa Kỳ đầu thế kỷ XX — ấn bản Boston: D. C. Heath & Co., 1910 (bản quyền 1910 · Internet Archive)",
+        "authors_vi": "John Dewey (How We Think, 1910)",
+        "foundational_axioms_vi": "Định kiến là kết luận vội trước khi khảo sát bằng chứng; rèn thói quen gác lại kết luận đầu tiên; sự khiêm tốn cởi mở thắng xa việc lặp lại khẩu hiệu sáo rỗng.",
+        "polemical_target_vi": "Cảm giác biết tuốt giả tạo từ các câu nói sáo rỗng và thói tin ngay ấn tượng ban đầu mà không kiểm chứng."
+      }
+    },
+    {
+      "slug": "jd-04-dung-chieu-sau-chong-voi-vang",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Tạm hoãn phán đoán giúp tránh vội vàng chấp nhận gợi ý đầu tiên khi chưa hiểu vấn đề",
+      "title_zh": "Chapter VI · The Analysis of a Complete Act of Thought (1910)",
+      "primary_source_url": "https://archive.org/details/howwethink02dewegoog",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "the nature of the problem — has been thoroughly explored.",
+      "summary_vi": "Trong giao tiếp thường ngày, khoảnh khắc lùi lại để nhìn rõ bản chất tình huống giúp ta giữ giọng nói êm và ánh nhìn vững. Khi chưa hiểu rõ nguyên nhân mà đã phản ứng ngay, cả nét mặt lẫn lời nói đều dễ mất độ cân bằng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu giáo dục và tâm lý tư duy phạm vi công cộng (John Dewey, Boston: D. C. Heath & Co., 1910, Internet Archive). Chỉ dùng để rèn thái độ cởi mở, kiểm chứng bằng chứng trước khi kết luận và tránh định kiến vội khi quan sát con người — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Với chuyện an toàn khẩn cấp thì cần hành động ngay, còn khi đánh giá con người hãy cho mình thêm thời gian.",
+      "author_context": {
+        "era_vi": "Hoa Kỳ đầu thế kỷ XX — ấn bản Boston: D. C. Heath & Co., 1910 (bản quyền 1910 · Internet Archive)",
+        "authors_vi": "John Dewey (How We Think, 1910)",
+        "foundational_axioms_vi": "Định kiến là kết luận vội trước khi khảo sát bằng chứng; rèn thói quen gác lại kết luận đầu tiên; sự khiêm tốn cởi mở thắng xa việc lặp lại khẩu hiệu sáo rỗng.",
+        "polemical_target_vi": "Cảm giác biết tuốt giả tạo từ các câu nói sáo rỗng và thói tin ngay ấn tượng ban đầu mà không kiểm chứng."
+      }
+    },
+    {
+      "slug": "jd-05-khong-bi-khau-hieu-che-mat",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Khiêm tốn nhận mình chưa biết còn quý hơn thói lặp lại khẩu hiệu sáo rỗng",
+      "title_zh": "Chapter XIII · Language and Thought (1910)",
+      "primary_source_url": "https://archive.org/details/howwethink02dewegoog",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Genuine ignorance is more profitable because likely to be accompanied by humility, curiosity, and open-mindedness ; while ability to repeat catchphrases, cant terms, familiar propositions, gives the conceit of learning and coats the mind with a varnish waterproof to new ideas.",
+      "summary_vi": "Lời cảnh báo trực diện nhất cho cả hai lĩnh vực cổ học lẫn hiện đại, song hành cùng thanh văn quá tình của Mạnh Tử (#109): thuộc lòng vài câu châm ngôn bóng bẩy mà không thật sự nhìn thấy con người sống động trước mặt chỉ khiến đầu óc khép kín.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu giáo dục và tâm lý tư duy phạm vi công cộng (John Dewey, Boston: D. C. Heath & Co., 1910, Internet Archive). Chỉ dùng để rèn thái độ cởi mở, kiểm chứng bằng chứng trước khi kết luận và tránh định kiến vội khi quan sát con người — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Đọc sách cổ để mở rộng sự cảm thông, không phải để khoe kiến thức hay phán xét người khác.",
+      "author_context": {
+        "era_vi": "Hoa Kỳ đầu thế kỷ XX — ấn bản Boston: D. C. Heath & Co., 1910 (bản quyền 1910 · Internet Archive)",
+        "authors_vi": "John Dewey (How We Think, 1910)",
+        "foundational_axioms_vi": "Định kiến là kết luận vội trước khi khảo sát bằng chứng; rèn thói quen gác lại kết luận đầu tiên; sự khiêm tốn cởi mở thắng xa việc lặp lại khẩu hiệu sáo rỗng.",
+        "polemical_target_vi": "Cảm giác biết tuốt giả tạo từ các câu nói sáo rỗng và thói tin ngay ấn tượng ban đầu mà không kiểm chứng."
+      }
+    },
+    {
+      "slug": "jd-06-su-to-mo-chan-thanh",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Óc tò mò lành mạnh là nguồn nhiên liệu đầu tiên nuôi dưỡng khả năng quan sát thật",
+      "title_zh": "Chapter III · Curiosity (1910)",
+      "primary_source_url": "https://archive.org/details/howwethink02dewegoog",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "The most vital and significant factor in supplying the primary material whence suggestion may issue is, without doubt, curiosity.",
+      "summary_vi": "Khép cặp thứ 55 trong tinh thần tươi sáng: người biết quan sát Tình thái sâu sắc không phải người hay soi mói bắt lỗi, mà là người giữ được sự tò mò thiện chí — thật lòng muốn hiểu xem hôm nay người đối diện đang vui, đang mỏi hay đang cần một lời hỏi han.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu giáo dục và tâm lý tư duy phạm vi công cộng (John Dewey, Boston: D. C. Heath & Co., 1910, Internet Archive). Chỉ dùng để rèn thái độ cởi mở, kiểm chứng bằng chứng trước khi kết luận và tránh định kiến vội khi quan sát con người — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu giáo dục phục vụ nghiên cứu văn hóa và tự phản tư; không thay chẩn đoán y khoa.",
+      "author_context": {
+        "era_vi": "Hoa Kỳ đầu thế kỷ XX — ấn bản Boston: D. C. Heath & Co., 1910 (bản quyền 1910 · Internet Archive)",
+        "authors_vi": "John Dewey (How We Think, 1910)",
+        "foundational_axioms_vi": "Định kiến là kết luận vội trước khi khảo sát bằng chứng; rèn thói quen gác lại kết luận đầu tiên; sự khiêm tốn cởi mở thắng xa việc lặp lại khẩu hiệu sáo rỗng.",
+        "polemical_target_vi": "Cảm giác biết tuốt giả tạo từ các câu nói sáo rỗng và thói tin ngay ấn tượng ban đầu mà không kiểm chứng."
+      }
+    }
+  ]
+}

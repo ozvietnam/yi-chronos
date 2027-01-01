@@ -39,6 +39,8 @@ data/
 !data/restored_books/nhan-tuong-chesterfield-1901-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-charles-bell-giai-phau-1844-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-john-ruskin-1909-pd/index_12_tang.json
+!data/restored_books/nhan-tuong-john-dewey-1910-pd/index_12_tang.json
+!data/restored_books/nhan-tuong-holmes-1889-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-john-stuart-mill-1867-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-la-bruyere-1885-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-la-rochefoucauld-1896-pd/index_12_tang.json
@@ -82,6 +84,8 @@ data/
 !data/restored_books/nhan-tuong-plutarch-1874-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-luan-ngu-ly-nhan-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-luan-ngu-nghieu-viet-pd/index_12_tang.json
+!data/restored_books/nhan-tuong-manh-tu-ly-lau-ha-pd/index_12_tang.json
+!data/restored_books/nhan-tuong-trang-tu-thu-thuy-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-luan-ngu-nhan-uyen-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-john-locke-1889-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-luan-ngu-ve-linh-cong-pd/index_12_tang.json
@@ -302,6 +306,8 @@ data/published/*
 !data/published/nhan-tuong-james-sully-1902-v1.0.pdf
 !data/published/nhan-tuong-jastrow-1900-v1.0.pdf
 !data/published/nhan-tuong-john-ruskin-1909-v1.0.pdf
+!data/published/nhan-tuong-john-dewey-1910-v1.0.pdf
+!data/published/nhan-tuong-holmes-1889-v1.0.pdf
 !data/published/nhan-tuong-john-stuart-mill-1867-v1.0.pdf
 !data/published/nhan-tuong-la-bruyere-1885-v1.0.pdf
 !data/published/nhan-tuong-la-rochefoucauld-1896-v1.0.pdf
@@ -325,6 +331,8 @@ data/published/*
 !data/published/nhan-tuong-luan-ngu-huong-dang-v1.0.pdf
 !data/published/nhan-tuong-luan-ngu-ly-nhan-v1.0.pdf
 !data/published/nhan-tuong-luan-ngu-nghieu-viet-v1.0.pdf
+!data/published/nhan-tuong-manh-tu-ly-lau-ha-v1.0.pdf
+!data/published/nhan-tuong-trang-tu-thu-thuy-v1.0.pdf
 !data/published/nhan-tuong-luan-ngu-nhan-uyen-v1.0.pdf
 !data/published/nhan-tuong-luan-ngu-quy-thi-v1.0.pdf
 !data/published/nhan-tuong-luan-ngu-shuer-v1.0.pdf

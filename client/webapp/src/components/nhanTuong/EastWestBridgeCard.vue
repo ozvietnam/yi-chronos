@@ -601,6 +601,28 @@ const BRIDGES = [
     westView: "Không cần từ ngữ cầu kỳ — phát âm rành mạch, lắng nghe kỹ và làm sạch phần việc trước mắt tạo nên uy tín bền.",
     action: "Trước khi kết luận ý người đối diện hôm nay, hãy nhắc lại một câu để chắc mình đã nghe đúng.",
   },
+  {
+    id: "ly-lau-ha-dewey",
+    short: "Gốc vững & Xét chứng",
+    eastSource: "Mạnh Tử · Ly Lâu Hạ",
+    eastQuote: "“Suối có nguồn chảy mãi không cạn; tiếng vang vượt thực chất là điều đáng hổ thẹn; gặp điều trái ý hãy quay lại tự soi mình.”",
+    eastView: "Giữ lòng nhân và sự tôn trọng ngay trong tâm trí, bồi đắp điều dài hạn thay vì bực dọc chuyện vặt buổi sáng.",
+    westSource: "John Dewey (1910)",
+    westQuote: "“Định kiến thực chất là kết luận trước khi khảo sát bằng chứng; khiêm tốn cởi mở quý hơn lặp lại khẩu hiệu sáo rỗng.”",
+    westView: "Rèn thói quen gác lại kết luận đầu tiên để tìm hiểu thêm bối cảnh và giữ óc tò mò thiện chí khi nhìn người.",
+    action: "Khi vừa thoáng nảy ra một nhận xét vội về ai đó hôm nay, tạm dừng một nhịp để tự hỏi thêm một bằng chứng thực tế.",
+  },
+  {
+    id: "thu-thuy-holmes",
+    short: "Góc nhìn & Lắng nghe",
+    eastSource: "Trang Tử · Thu Thủy",
+    eastQuote: "“Ếch ngồi đáy giếng chẳng thể bàn về biển rộng; ngựa hay chạy xa nhưng bắt chuột chẳng bằng mèo rừng — mỗi người một sở trường.”",
+    eastView: "Hiểu điều mình biết luôn ít hơn điều chưa biết; đừng gồng ép làm mất nét tự nhiên mà hãy giữ sự thung dung.",
+    westSource: "Oliver Wendell Holmes (1889)",
+    westQuote: "“Trong mắt mỗi người luôn có ba phiên bản của cùng một con người; sự tử tế và lịch thiệp làm cuộc sống đẹp đẽ.”",
+    westView: "Tránh tranh luận dài dòng khi khác gốc quan điểm; giá trị cuộc gặp đến từ người lắng nghe linh hoạt và chân thành.",
+    action: "Ghi nhớ một nét riêng tốt đẹp của người khác biệt với mình hôm nay thay vì đem so cùng một thước đo.",
+  },
 ];
 
 const selectedId = ref("fold");

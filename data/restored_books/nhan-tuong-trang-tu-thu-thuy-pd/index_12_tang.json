@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-trang-tu-thu-thuy-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Trang Tử · Thu Thủy (zh.wikisource.org revid=11117703) về ếch ngồi đáy giếng, được mất bình thản, giới hạn hiểu biết, đa dạng sở trường, phản kỳ chân và sự thung dung.",
+  "monographs": [
+    {
+      "slug": "tt-01-ech-ngoi-day-gieng",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Đừng lấy góc nhìn hẹp của chỗ đứng và thời điểm để phán cả biển rộng",
+      "title_zh": "秋水 · 井蛙不可以語於海",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/秋水&oldid=11117703",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "井蛙不可以語於海者，拘於墟也。夏蟲不可以語於冰者，篤於時也。",
+      "summary_vi": "Mở đầu thiên Thu Thủy như gáo nước mát cho mọi người tự cho mình rành nhìn người: cái ta thấy trên gương mặt ai đó hôm nay luôn bị bó bởi nơi ta đứng, kinh nghiệm quen và một khoảnh khắc ngắn ngủi.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học phạm vi công cộng (Trang Tử · Thu Thủy, zh.wikisource.org). Chỉ dùng để mở rộng góc nhìn khiêm tốn, tôn trọng sở trường khác biệt của từng người và giữ tâm bình tĩnh trước hơn thua — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Khiêm tốn nhận rõ giới hạn góc nhìn là khởi đầu của sự quan sát chính xác.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (thế kỷ IV–III TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Trang Tử (Thu Thủy · Ngoại Thiên · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Góc nhìn luôn bị giới hạn bởi chỗ đứng và thời điểm; mỗi loài có sở trường riêng không nên ép chung một thước đo; được mất đổi thay nên giữ tâm điềm nhiên.",
+        "polemical_target_vi": "Sự tự mãn kiểu ếch ngồi đáy giếng, thói lấy thước đo hẹp của mình phán xét mọi người khác và nỗi sợ mất chỗ đứng."
+      }
+    },
+    {
+      "slug": "tt-02-duoc-chang-vui-qua-mat-chang-buon",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Hiểu lẽ đầy vơi đổi thay nên được không quá phấn khích, mất không quá rũ buồn",
+      "title_zh": "秋水 · 得而不喜失而不憂",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/秋水&oldid=11117703",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "察乎盈虛，故得而不喜，失而不憂，知分之无常也",
+      "summary_vi": "Gợi mở trực tiếp cho Khí sắc và nhịp sống bền: người để cảm xúc kéo lên xuống dữ dội theo từng lời khen chê dễ làm ánh mắt chao đảo, còn người biết mọi thứ có lúc đầy lúc vơi luôn giữ được sắc mặt êm dịu và hơi thở đều.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học phạm vi công cộng (Trang Tử · Thu Thủy, zh.wikisource.org). Chỉ dùng để mở rộng góc nhìn khiêm tốn, tôn trọng sở trường khác biệt của từng người và giữ tâm bình tĩnh trước hơn thua — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Biết vui lành mạnh và cho phép mình buồn vừa đủ rồi nhẹ nhàng bước tiếp.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (thế kỷ IV–III TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Trang Tử (Thu Thủy · Ngoại Thiên · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Góc nhìn luôn bị giới hạn bởi chỗ đứng và thời điểm; mỗi loài có sở trường riêng không nên ép chung một thước đo; được mất đổi thay nên giữ tâm điềm nhiên.",
+        "polemical_target_vi": "Sự tự mãn kiểu ếch ngồi đáy giếng, thói lấy thước đo hẹp của mình phán xét mọi người khác và nỗi sợ mất chỗ đứng."
+      }
+    },
+    {
+      "slug": "tt-03-hieu-chinh-minh-han-hep",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Điều ta biết ít hơn nhiều so với điều ta chưa biết",
+      "title_zh": "秋水 · 所知不若所不知",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/秋水&oldid=11117703",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "計人之所知，不若其所不知，其生之時，不若未生之時",
+      "summary_vi": "Song hành thẳng với ý tưởng ba con người trong một cuộc trò chuyện của Holmes (1889) (#112): ngay cả chính ta cũng chưa hiểu trọn hết mình, huống gì chỉ nhìn một tấm ảnh hoặc nghe vài câu nói mà khẳng định đã đọc thấu người đối diện.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học phạm vi công cộng (Trang Tử · Thu Thủy, zh.wikisource.org). Chỉ dùng để mở rộng góc nhìn khiêm tốn, tôn trọng sở trường khác biệt của từng người và giữ tâm bình tĩnh trước hơn thua — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Khoảng trống ấy giúp ta đặt câu hỏi lắng nghe thay vì gán nhãn sẵn.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (thế kỷ IV–III TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Trang Tử (Thu Thủy · Ngoại Thiên · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Góc nhìn luôn bị giới hạn bởi chỗ đứng và thời điểm; mỗi loài có sở trường riêng không nên ép chung một thước đo; được mất đổi thay nên giữ tâm điềm nhiên.",
+        "polemical_target_vi": "Sự tự mãn kiểu ếch ngồi đáy giếng, thói lấy thước đo hẹp của mình phán xét mọi người khác và nỗi sợ mất chỗ đứng."
+      }
+    },
+    {
+      "slug": "tt-04-moi-nguoi-mot-so-truong",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Ngựa hay chạy ngàn dặm nhưng bắt chuột chẳng bằng mèo rừng — mỗi người một sở trường",
+      "title_zh": "秋水 · 言殊技也",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/秋水&oldid=11117703",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "騏驥驊騮，一日而馳千里，捕鼠不如狸狌，言殊技也。",
+      "summary_vi": "Câu chuyện thú vị phá tan mọi bảng chấm điểm ngoại hình hay khí chất đồng nhất: người nói chậm trầm lắng giỏi nghe sâu, người sôi nổi nhanh nhẹn giỏi kết nối — chấm chung một khuôn chỉ khiến ta đánh mất nét đẹp riêng của mỗi con người.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học phạm vi công cộng (Trang Tử · Thu Thủy, zh.wikisource.org). Chỉ dùng để mở rộng góc nhìn khiêm tốn, tôn trọng sở trường khác biệt của từng người và giữ tâm bình tĩnh trước hơn thua — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tôn trọng sự đa dạng không có nghĩa là bỏ qua các cam kết trách nhiệm chung.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (thế kỷ IV–III TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Trang Tử (Thu Thủy · Ngoại Thiên · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Góc nhìn luôn bị giới hạn bởi chỗ đứng và thời điểm; mỗi loài có sở trường riêng không nên ép chung một thước đo; được mất đổi thay nên giữ tâm điềm nhiên.",
+        "polemical_target_vi": "Sự tự mãn kiểu ếch ngồi đáy giếng, thói lấy thước đo hẹp của mình phán xét mọi người khác và nỗi sợ mất chỗ đứng."
+      }
+    },
+    {
+      "slug": "tt-05-song-hoa-tu-nhien-dung-ep",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Đừng lấy sự gò ép nhân tạo làm mất đi nét thật tự nhiên vốn có",
+      "title_zh": "秋水 · 无以人滅天",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/秋水&oldid=11117703",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "无以人滅天，无以故滅命，无以得殉名。謹守而勿失，是謂反其眞。",
+      "summary_vi": "Lời nhắn rất đời thường cho Thần thái: biểu cảm gồng cứng để tỏ ra sang trọng hay bắt chước giọng điệu xa lạ làm mất hết sức sống. Giữ sự chân thật gọn gàng, ngủ đủ và thở đều mới là cách quay lại vẻ tự nhiên sáng đẹp nhất.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học phạm vi công cộng (Trang Tử · Thu Thủy, zh.wikisource.org). Chỉ dùng để mở rộng góc nhìn khiêm tốn, tôn trọng sở trường khác biệt của từng người và giữ tâm bình tĩnh trước hơn thua — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Giữ nét tự nhiên đi cùng phép lịch sự tối thiểu giúp dễ hòa hợp nơi đông người.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (thế kỷ IV–III TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Trang Tử (Thu Thủy · Ngoại Thiên · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Góc nhìn luôn bị giới hạn bởi chỗ đứng và thời điểm; mỗi loài có sở trường riêng không nên ép chung một thước đo; được mất đổi thay nên giữ tâm điềm nhiên.",
+        "polemical_target_vi": "Sự tự mãn kiểu ếch ngồi đáy giếng, thói lấy thước đo hẹp của mình phán xét mọi người khác và nỗi sợ mất chỗ đứng."
+      }
+    },
+    {
+      "slug": "tt-06-niem-vui-tren-cau-hao-luong",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Cuộc đối đáp trên cầu Hào Lương: niềm vui nhận ra sự ung dung ngay bên cạnh",
+      "title_zh": "秋水 · 鯈魚出游從容",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/秋水&oldid=11117703",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "鯈魚出游從容，是魚樂也。",
+      "summary_vi": "Khép thiên Thu Thủy bằng khoảnh khắc nổi tiếng bậc nhất Đông Á: đôi khi sự thư thả không nằm trong tranh cãi đúng sai gay gắt, mà nằm ngay trong ánh mắt dễ chịu khi ta dừng lại nhìn thấy một buổi chiều êm và nụ cười nhẹ bên cạnh.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học phạm vi công cộng (Trang Tử · Thu Thủy, zh.wikisource.org). Chỉ dùng để mở rộng góc nhìn khiêm tốn, tôn trọng sở trường khác biệt của từng người và giữ tâm bình tĩnh trước hơn thua — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu triết học phục vụ nghiên cứu văn hóa và tự phản tư; không thay chẩn đoán y khoa.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (thế kỷ IV–III TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Trang Tử (Thu Thủy · Ngoại Thiên · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Góc nhìn luôn bị giới hạn bởi chỗ đứng và thời điểm; mỗi loài có sở trường riêng không nên ép chung một thước đo; được mất đổi thay nên giữ tâm điềm nhiên.",
+        "polemical_target_vi": "Sự tự mãn kiểu ếch ngồi đáy giếng, thói lấy thước đo hẹp của mình phán xét mọi người khác và nỗi sợ mất chỗ đứng."
+      }
+    }
+  ]
+}
