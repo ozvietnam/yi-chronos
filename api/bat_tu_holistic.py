@@ -76,9 +76,13 @@ def bat_tu_holistic(
     """Chạy `verify_holistic_bat_tu` (Giờ Mặt Trời thật + Thanh–Trọc + phổ 5 trục 100%)."""
     from core.true_solar_time import province_longitude, province_mien
     from engine.bat_tu import cast_bat_tu
+    from engine.bat_tu.chi_gio_plain import chi_gio_plain_pair
+    from engine.bat_tu.compatibility import NAP_AM_NAMES
     from engine.bat_tu.holistic_verifier import std_meridian_for_tz, verify_holistic_bat_tu
+    from engine.bat_tu.nap_am_plain import nap_am_plain_pair
     from engine.bat_tu.special_pattern_plain import special_pattern_plain_pair
     from engine.bat_tu.than_sat_plain import than_sat_plain_pair
+    from engine.bat_tu.tiet_khi_plain import tiet_khi_plain_pair
     from engine.bat_tu.truong_sinh_plain import truong_sinh_plain_pair
 
     explicit_lon = request.birth_longitude
@@ -150,6 +154,21 @@ def bat_tu_holistic(
     ext = chart.get("extreme_pattern")
     holistic["special_pattern_plain"] = (
         special_pattern_plain_pair(ext.get("name")) if isinstance(ext, dict) else None
+    )
+    yr_p = pillars.get("year") if isinstance(pillars, dict) else None
+    yr_nap_am = (
+        NAP_AM_NAMES.get((yr_p.get("stem"), yr_p.get("branch")))
+        if isinstance(yr_p, dict)
+        else None
+    )
+    holistic["nap_am_plain"] = nap_am_plain_pair(yr_nap_am)
+    st_info = (chart.get("tu_tru") or {}).get("solar_term") or {}
+    holistic["tiet_khi_plain"] = (
+        tiet_khi_plain_pair(st_info.get("name_vi")) if isinstance(st_info, dict) else None
+    )
+    hr_p = pillars.get("hour") if isinstance(pillars, dict) else None
+    holistic["chi_gio_plain"] = (
+        chi_gio_plain_pair(hr_p.get("branch")) if isinstance(hr_p, dict) else None
     )
     return {
         "longitude_source": lon_source,
