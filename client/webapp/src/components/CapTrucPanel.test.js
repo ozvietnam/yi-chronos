@@ -153,4 +153,47 @@ describe('CapTrucPanel (decisions/0053 + 0054)', () => {
       phaiTuHoa.value = 'mac_dinh'
     }
   })
+
+  it('đồng bộ birthProvince: không tự gọi khi đóng, đổi tỉnh khi đang mở thì gọi lại ngay và chặn phản hồi trễ', async () => {
+    let thaTre
+    const sent = []
+    const fetchSpy = vi.fn(async (_url, opts) => {
+      const b = JSON.parse(opts.body)
+      sent.push(b)
+      if (!b.birth_province) {
+        return new Promise((r) => {
+          thaTre = () => r(new Response(JSON.stringify({ ...MAU, chan_dung_thong_nhat: 'CHÂN DUNG CŨ' }), { status: 200 }))
+        })
+      }
+      return new Response(JSON.stringify({ ...MAU, chan_dung_thong_nhat: `TỈNH: ${b.birth_province}` }), { status: 200 })
+    })
+    vi.stubGlobal('fetch', fetchSpy)
+
+    const { el, state } = dung({
+      birthDatetimeLocal: '1990-08-14T10:50',
+      gender: 'nam',
+      birthProvince: '',
+    })
+    const drawer = el.querySelector('.ctp-drawer')
+    state.birthProvince = 'Hà Nội'
+    await nextTick()
+    expect(fetchSpy).not.toHaveBeenCalled()
+
+    state.birthProvince = ''
+    await nextTick()
+    drawer.open = true
+    await vi.waitFor(() => expect(fetchSpy).toHaveBeenCalledTimes(1))
+    expect(sent[0]).not.toHaveProperty('birth_province')
+
+    state.birthProvince = 'Phú Yên'
+    await vi.waitFor(() => expect(fetchSpy).toHaveBeenCalledTimes(2))
+    expect(sent[1].birth_province).toBe('Phú Yên')
+    await vi.waitFor(() => expect(el.textContent).toContain('TỈNH: Phú Yên'))
+
+    thaTre()
+    await new Promise((r) => setTimeout(r, 15))
+    await nextTick()
+    expect(el.textContent).not.toContain('CHÂN DUNG CŨ')
+    expect(el.textContent).toContain('TỈNH: Phú Yên')
+  })
 })

@@ -11,6 +11,7 @@ const props = defineProps({
   timezone: { type: String, default: 'Asia/Ho_Chi_Minh' },
   gender: { type: String, default: 'nam' },
 })
+const emit = defineEmits(['province-change'])
 
 const TINH_THANH_OPTIONS = [
   'Điện Biên', 'Lào Cai', 'Sơn La', 'Cà Mau', 'Cần Thơ',
@@ -129,6 +130,7 @@ const tier3Sources = computed(() => {
 watch(khoaLa, () => {
   lanGoi += 1
   selectedProvince.value = ''
+  emit('province-change', '')
   daTai.value = false
   dangTai.value = false
   loi.value = ''
@@ -203,6 +205,7 @@ async function khiMo(e) {
 }
 
 async function doiTinh() {
+  emit('province-change', selectedProvince.value.trim())
   daTai.value = false
   await taiDuLieu()
 }

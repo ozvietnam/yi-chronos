@@ -2,7 +2,7 @@
 /** Tổng hợp 4 Cặp Trục Đời Thường + Hình Tượng Hiện Đại 2027 (`decisions/0053`, `0054`).
  * Mặc định đóng gọn; tải lười đúng 1 lần khi mở, tự xóa dữ liệu cũ và chặn phản hồi về trễ khi đổi người xem.
  */
-import { computed, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { kemTuHoaPhai, phaiTuHoa } from '../composables/useTuHoaPhai.js'
 import { resolvePersonTimezone } from '../lib/dongHo.js'
 
@@ -10,6 +10,7 @@ const props = defineProps({
   birthDatetimeLocal: { type: String, default: null },
   timezone: { type: String, default: 'Asia/Ho_Chi_Minh' },
   gender: { type: String, default: 'nam' },
+  birthProvince: { type: String, default: '' },
 })
 
 const drawerRef = ref(null)
@@ -18,6 +19,7 @@ const dangTai = ref(false)
 const loi = ref('')
 const ketQua = ref(null)
 let lanGoi = 0
+let alive = true
 
 const muiHieuLuc = computed(() =>
   resolvePersonTimezone({ timezone: props.timezone }, props.birthDatetimeLocal),
@@ -36,26 +38,45 @@ watch(khoaLa, () => {
   if (drawerRef.value) drawerRef.value.open = false
 })
 
-async function khiMo(e) {
-  if (!e?.target?.open || daTai.value || dangTai.value || !props.birthDatetimeLocal) return
+watch(() => props.birthProvince, () => {
+  lanGoi += 1
+  daTai.value = false
+  dangTai.value = false
+  loi.value = ''
+  ketQua.value = null
+  if (drawerRef.value?.open && props.birthDatetimeLocal) {
+    void taiDuLieu()
+  }
+})
+
+onBeforeUnmount(() => {
+  alive = false
+  lanGoi += 1
+})
+
+async function taiDuLieu() {
+  if (!props.birthDatetimeLocal) return
   const phien = ++lanGoi
   dangTai.value = true
   loi.value = ''
   try {
-    const body = kemTuHoaPhai({
+    const base = {
       birth_datetime_local: props.birthDatetimeLocal,
       timezone: muiHieuLuc.value,
       gender: props.gender,
-    })
+    }
+    const prov = String(props.birthProvince || '').trim()
+    if (prov) base.birth_province = prov
+    const body = kemTuHoaPhai(base)
     const res = await fetch('/api/tu-vi/cap-truc', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body),
     })
-    if (phien !== lanGoi) return
+    if (!alive || phien !== lanGoi) return
     if (!res.ok) throw new Error(`HTTP ${res.status}`)
     const data = await res.json().catch(() => null)
-    if (phien !== lanGoi) return
+    if (!alive || phien !== lanGoi) return
     if (!data || typeof data !== 'object' || Array.isArray(data)) {
       loi.value = 'Dữ liệu 4 cặp trục chưa hợp lệ. Bạn thử mở lại sau nhé.'
       return
@@ -68,12 +89,17 @@ async function khiMo(e) {
     ketQua.value = data
     daTai.value = true
   } catch {
-    if (phien === lanGoi) {
+    if (alive && phien === lanGoi) {
       loi.value = 'Chưa tải được phần nhìn xuyên suốt lúc này. Bạn thử mở lại sau nhé.'
     }
   } finally {
-    if (phien === lanGoi) dangTai.value = false
+    if (alive && phien === lanGoi) dangTai.value = false
   }
+}
+
+async function khiMo(e) {
+  if (!e?.target?.open || daTai.value || dangTai.value || !props.birthDatetimeLocal) return
+  await taiDuLieu()
 }
 </script>
 

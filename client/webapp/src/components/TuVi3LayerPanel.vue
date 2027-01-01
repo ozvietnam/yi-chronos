@@ -369,10 +369,10 @@
       </section>
 
       <!-- Chân dung xuyên suốt 4 cặp trục đời sống (mặc định đóng — decisions/0053, 0054) -->
-      <CapTrucPanel :birth-datetime-local="birthDatetimeLocal" :timezone="timezone" :gender="gender" />
+      <CapTrucPanel :birth-datetime-local="birthDatetimeLocal" :timezone="timezone" :gender="gender" :birth-province="selectedProvince" />
 
       <!-- Kiểm chứng toàn cục chống Đoạn kiến (0-LLM, mặc định đóng — Đợt 343) -->
-      <HolisticTuViPanel :birth-datetime-local="birthDatetimeLocal" :timezone="timezone" :gender="gender" />
+      <HolisticTuViPanel :birth-datetime-local="birthDatetimeLocal" :timezone="timezone" :gender="gender" @province-change="selectedProvince = $event" />
 
       <!-- 6 quy luật gốc (5 tầng đời thường, mặc định đóng — decisions/0052) -->
       <DinhLyGocPanel />
@@ -405,6 +405,7 @@ const props = defineProps({
 const loading = ref(true)
 const error = ref(null)
 const result = ref(null)
+const selectedProvince = ref('')
 const narrative = ref(null)
 const narrativeLoading = ref(false)
 const narrativeErr = ref('')  // máy viết hỏng thì nói ra, đừng im lặng
@@ -872,7 +873,7 @@ async function load() {
 }
 
 onMounted(() => { loadGlossary(); loadChuDeList(); load(); })
-watch([() => props.birthDatetimeLocal, () => props.gender, () => props.timezone, () => muiCua(props.birthDatetimeLocal), phaiTuHoa], load)
+watch([() => props.birthDatetimeLocal, () => props.gender, () => props.timezone, () => muiCua(props.birthDatetimeLocal), phaiTuHoa], () => { selectedProvince.value = ''; load() })
 </script>
 
 <style scoped>
