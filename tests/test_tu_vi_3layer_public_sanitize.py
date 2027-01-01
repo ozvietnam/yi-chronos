@@ -17,10 +17,16 @@ from engine.tu_vi.public_sanitize import (
 
 _FORBIDDEN_RE = re.compile(
     r"Trung Châu|Bôn Ba|Tân Biên|Vũ Tài Lục|Hàm Số|Nguyệt Đồ|Huy Tuấn|"
-    r"Vương Đình Chi|Nguyễn Phát Lộc|Thái Thứ Lang|Lê Văn Sửu|"
+    r"Vương Đình Ch[iỉ]|Nguyễn Phát Lộc|Thái Thứ Lang|Lê Văn Sửu|"
     r"(?i:video(?:\s+số)?\s*\d+|quyển\s*\d+|trang(?:\s+(?:in|tệp))?\s*\d+|tr\.\s*\d+|"
     r"founder_verified|iron_rule_warning|book_corpus_id|page_start|section_id)|Nghiệm Lý",
 )
+
+
+def test_vuong_dinh_chi_ocr_typo_sanitized() -> None:
+    cleaned = clean_tu_vi_3layer_text("Theo Vương Đình Chỉ luận ở cung Tật Ách.", is_source_field=False)
+    assert "Vương Đình Chỉ" not in cleaned
+    assert "tác giả hệ phái cổ truyền" in cleaned
 
 
 def test_public_school_labels_cover_all_school_names_cleanly() -> None:
