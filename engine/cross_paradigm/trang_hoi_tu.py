@@ -21,13 +21,12 @@ import logging
 import re
 import time
 from collections import Counter
-
-from engine.cross_paradigm._common import is_finite_num
 from datetime import datetime
 from functools import lru_cache
 from typing import Any, Callable, Mapping, Optional
 from zoneinfo import ZoneInfo
 
+from engine.cross_paradigm._common import is_finite_num
 from engine.cross_paradigm._common import norm_gender as _common_norm_gender
 from engine.cross_paradigm._common import reframe_check as _reframe_check
 

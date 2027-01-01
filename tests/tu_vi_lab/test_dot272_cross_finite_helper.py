@@ -4,9 +4,9 @@ from __future__ import annotations
 import json
 import math
 
-import engine.cross_paradigm.couple_sync as C
-import engine.cross_paradigm.phan_bien_ket_qua_user as PB
-import engine.cross_paradigm.trang_hoi_tu as TH
+from engine.cross_paradigm import couple_sync as C
+from engine.cross_paradigm import phan_bien_ket_qua_user as PB
+from engine.cross_paradigm import trang_hoi_tu as TH
 from engine.cross_paradigm._common import is_finite_num, is_strict_int
 
 
@@ -43,7 +43,13 @@ def test_trang_hoi_tu_rejects_nan_inf_lon_and_pct() -> None:
 
 def test_couple_sync_huge_finite_floats_stay_json_strict(monkeypatch) -> None:
     monkeypatch.setattr(C, "analyze_compatibility", lambda *_a, **_k: {"overall": {"label": "hợp", "narrative": "Tốt."}})
-    for pair, exp_score in (((1e308, -1e308), 50), ((1e308, 0), 58)):
+    for pair, exp_score in (
+        ((1e308, -1e308), 50),
+        ((1e308, 0), 58),
+        ((1e308, 1e308), 66),
+        ((-1e308, -1e308), 34),
+        ((10**308, 10**308), 66),
+    ):
         vals = iter(pair)
         monkeypatch.setattr(C, "quy_luat_phu_the", lambda _ls, v=vals: {"panorama_hon_nhan": {"summary": "S", "net": next(v)}})
         out = C.luan_so_doi(person_a={"bat_tu_state": {}, "la_so": {}}, person_b={"bat_tu_state": {}, "la_so": {}})
@@ -52,13 +58,16 @@ def test_couple_sync_huge_finite_floats_stay_json_strict(monkeypatch) -> None:
         json.dumps(out, allow_nan=False)
 
 
-def test_phan_bien_rejects_bool_pct_and_bool_tuoi_mu() -> None:
+def test_phan_bien_rejects_bool_pct_and_bool_tuoi_mu(monkeypatch) -> None:
     rec = {
         "birth_datetime_local": "1992-08-15T09:00:00",
         "timezone": "Asia/Ho_Chi_Minh",
         "gender": "nữ",
         "as_of": "2027-01-01",
-        "payload": {"tuoi_mu": True},
+        "payload": {
+            "tuoi_mu": True,
+            "school_details": {"thiet_ban": {"tuoi_mu": True}},
+        },
         "bat_tu_state": {
             "tu_tru": {"day_master": {"stem": "Mậu"}},
             "ngu_hanh": {"day_master_assessment": {"ty_le_phe_minh": True}},
@@ -67,4 +76,32 @@ def test_phan_bien_rejects_bool_pct_and_bool_tuoi_mu() -> None:
     res = PB.critique_layer_1_math(rec)
     codes = {e["code"] for e in res["errors"]}
     assert "L1_BATTU_MISMATCH" in codes
-    assert "L1_TUOI_MU" not in codes
+    assert "L1_TUOI_MU" in codes
+    assert "L1_SCHOOL_DETAILS_THIET_BAN" in codes
+
+    rec_false = {
+        **rec,
+        "payload": {"tuoi_mu": False},
+    }
+    assert "L1_TUOI_MU" in {e["code"] for e in PB.critique_layer_1_math(rec_false)["errors"]}
+
+    rec_fb = {
+        **rec,
+        "tuoi_mu": True,
+        "payload": {},
+    }
+    assert "L1_TUOI_MU" in {e["code"] for e in PB.critique_layer_1_math(rec_fb)["errors"]}
+
+    # P2: nếu cast_bat_tu lỡ trả exp_pct=NaN thì vẫn báo L1_BATTU_MISMATCH khi got_pct khác None
+    import engine.bat_tu.cast as bt_cast_mod
+
+    monkeypatch.setattr(
+        bt_cast_mod,
+        "cast_bat_tu",
+        lambda **_kw: {
+            "tu_tru": {"day_master": {"stem": "Mậu"}},
+            "ngu_hanh": {"day_master_assessment": {"ty_le_phe_minh": math.nan}},
+        },
+    )
+    res_nan = PB.critique_layer_1_math(rec)
+    assert "L1_BATTU_MISMATCH" in {e["code"] for e in res_nan["errors"]}

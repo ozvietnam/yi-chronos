@@ -22,13 +22,11 @@ Bốn lớp độc lập (0-LLM mặc định, Zero-PII khi xuất báo cáo ho�
 from __future__ import annotations
 
 import hashlib
-
-from engine.cross_paradigm._common import is_finite_num, is_strict_int
 import re
 from datetime import datetime
 from typing import Any, Callable, Mapping, Optional, Sequence
 
-from engine.cross_paradigm._common import reframe_check
+from engine.cross_paradigm._common import is_finite_num, is_strict_int, reframe_check
 from engine.tu_vi.from_birth import cast_la_so_from_birth, nam_am_lich
 from engine.tu_vi.soat_bai import DuKien, tim_loi
 from engine.yi_wiki.lich_conversion import SolarDateTime, solar_to_lunar
@@ -376,8 +374,12 @@ def critique_layer_1_math(record: Mapping[str, Any]) -> dict[str, Any]:
                 dm_ok = (not exp_dm or not got_dm or exp_dm == got_dm)
                 pct_ok = (
                     True
-                    if got_pct is None or not is_finite_num(exp_pct)
-                    else (is_finite_num(got_pct) and abs(float(got_pct) - float(exp_pct)) <= 0.5)
+                    if got_pct is None or exp_pct is None
+                    else (
+                        is_finite_num(got_pct)
+                        and is_finite_num(exp_pct)
+                        and abs(float(got_pct) - float(exp_pct)) <= 0.5
+                    )
                 )
                 return dm_ok and pct_ok
 
@@ -435,14 +437,16 @@ def critique_layer_1_math(record: Mapping[str, Any]) -> dict[str, Any]:
 
     # 1e. Tuổi mụ âm lịch (tôn trọng zi_convention + không rò tuổi thật vào thông báo lỗi ẩn danh)
     recorded_age = payload.get("tuoi_mu")
-    if recorded_age is None and is_strict_int(record.get("tuoi_mu")):
+    if recorded_age is None and isinstance(record.get("tuoi_mu"), int):
         recorded_age = record.get("tuoi_mu")
     expected_age_val: Optional[int] = None
     if birth:
         try:
             exp_age_primary = _tuoi_mu_with_zi(birth, as_of=as_of, timezone=eff_tz, zi_convention=zi_conv, birth_place=birth_place)
             expected_age_val = exp_age_primary
-            if is_strict_int(recorded_age):
+            if isinstance(recorded_age, bool):
+                errors.append({"code": "L1_TUOI_MU", "detail": "Tuổi mụ phải là số nguyên, không phải kiểu logic (bool)."})
+            elif is_strict_int(recorded_age):
                 if explicit_zi or not is_early_zi:
                     allowed_ages = {exp_age_primary}
                 else:
@@ -457,15 +461,18 @@ def critique_layer_1_math(record: Mapping[str, Any]) -> dict[str, Any]:
         except Exception as exc:
             errors.append({"code": "L1_TUOI_MU_ERR", "detail": f"Lỗi tính tuổi mụ: {exc.__class__.__name__}"})
 
-    if isinstance(sd.get("thiet_ban"), Mapping) and is_strict_int(sd["thiet_ban"].get("tuoi_mu")) and expected_age_val is not None:
-        tb_age = sd["thiet_ban"]["tuoi_mu"]
-        allowed_tb = {expected_age_val}
-        if not explicit_zi and is_early_zi and birth:
-            allowed_tb.add(
-                _tuoi_mu_with_zi(birth, as_of=as_of, timezone=eff_tz, zi_convention=("early" if not use_early_zi else "late"), birth_place=birth_place)
-            )
-        if tb_age not in allowed_tb:
-            errors.append({"code": "L1_SCHOOL_DETAILS_THIET_BAN", "detail": "school_details.thiet_ban.tuoi_mu không khớp tuổi mụ tính lại."})
+    if isinstance(sd.get("thiet_ban"), Mapping) and expected_age_val is not None:
+        tb_age = sd["thiet_ban"].get("tuoi_mu")
+        if isinstance(tb_age, bool):
+            errors.append({"code": "L1_SCHOOL_DETAILS_THIET_BAN", "detail": "school_details.thiet_ban.tuoi_mu phải là số nguyên, không phải kiểu logic (bool)."})
+        elif is_strict_int(tb_age):
+            allowed_tb = {expected_age_val}
+            if not explicit_zi and is_early_zi and birth:
+                allowed_tb.add(
+                    _tuoi_mu_with_zi(birth, as_of=as_of, timezone=eff_tz, zi_convention=("early" if not use_early_zi else "late"), birth_place=birth_place)
+                )
+            if tb_age not in allowed_tb:
+                errors.append({"code": "L1_SCHOOL_DETAILS_THIET_BAN", "detail": "school_details.thiet_ban.tuoi_mu không khớp tuổi mụ tính lại."})
 
     # 1f. Hà Lạc: khớp schema thật của `engine.ha_lac.cast.cast_ha_lac`
     if isinstance(ha_lac, Mapping) and ha_lac:
