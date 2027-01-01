@@ -472,3 +472,33 @@ it("hiển thị 2–3 Định Lý Gốc Trung Đạo vận hành trên lá số
   expect(more?.hasAttribute("open")).toBe(false);
   expect(more?.textContent).toContain("Mầm cây có đất tơi.");
 });
+
+it("hiện tóm tắt Nhân Tướng tự soi tại máy (0 gửi máy chủ) và cho phép xóa khỏi phiên", async () => {
+  const { saveLocalMirrorSummary, clearLocalMirrorSummary } = await import("../utils/localMirrorBridge.js");
+  saveLocalMirrorSummary({
+    generatedAt: "2027-01-02T00:00:00.000Z",
+    channelsUsed: ["Tướng mặt", "Chỉ tay"],
+    tier1: {
+      headline_vi: "Nhịp hiện tại khá ổn định — chăm nếp sống đều.",
+      action_now_vi: "Ngủ sớm hơn 30 phút tối nay.",
+    },
+    tier2: { summaryVi: "Tam Đình 33–34–33% · Vuông vức" },
+    tier3: { habits: ["Ngày 1–2: đón nắng sớm."] },
+  });
+  const opened = await mountPanel();
+  const card = host.querySelector('[data-test="ht-local-mirror-bridge"]');
+  expect(card).not.toBeNull();
+  expect(card.textContent).toContain("0 ảnh gửi máy chủ");
+  expect(card.textContent).toContain("Nhịp hiện tại khá ổn định");
+  expect(card.textContent).toContain("Tam Đình 33–34–33%");
+
+  const buttons = Array.from(card.querySelectorAll("button"));
+  buttons.find((b) => b.textContent.includes("Mở lại Phòng Tự Soi")).click();
+  await flush();
+  expect(opened).toContain("nhan-tuong");
+
+  buttons.find((b) => b.textContent.includes("Xóa khỏi phiên")).click();
+  await flush();
+  expect(host.querySelector('[data-test="ht-local-mirror-bridge"]')).toBeNull();
+  clearLocalMirrorSummary();
+});
