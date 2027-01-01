@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-schiller-1884-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Friedrich Schiller · On Grace and Dignity (Essays, Aesthetical and Philosophical, London: George Bell & Sons, 1884) về vẻ đẹp chuyển động, bản sắc riêng, thiện ý tự nguyện, tâm hồn cao nhã, phẩm giá và chỉnh thể hài hòa.",
+  "monographs": [
+    {
+      "slug": "sc-01-duyen-dang-la-ve-dep-chuyen-dong-khong-co-dinh",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Nét duyên dáng là vẻ đẹp biết chuyển động — nó không gắn chết vào đường nét mà có thể nảy nở hay phai dần",
+      "title_zh": "On Grace and Dignity (ed. 1884)",
+      "primary_source_url": "https://archive.org/details/essaysaesthetic00schi",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Grace is a kind of movable beauty, I mean a beauty which does not belong essentially to its subject, but which may be produced accidentally in it, as it may also disappear from it.",
+      "summary_vi": "Tuyên ngôn vàng ròng của toàn bộ 168 ấn phẩm: Schiller tách bạch rõ vẻ đẹp tĩnh bẩm sinh với thần thái sống động (movable beauty). Không ai bị đóng khung vĩnh viễn bởi một bức ảnh tĩnh — ánh nhìn và cử chỉ dịu lại là nét duyên lập tức tỏa ra.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu mỹ học – nhân văn phạm vi công cộng (Friedrich Schiller, chuyên luận On Grace and Dignity, bản dịch in London: George Bell & Sons, 1884, Internet Archive). Chỉ dùng để phân biệt rõ vẻ đẹp chuyển động sống động (thần thái) khỏi đường nét tĩnh bẩm sinh, đề cao sự hài hòa giữa tâm hồn tử tế và cử chỉ tự nhiên — không thay thế chẩn đoán y khoa hay đoán mệnh. Thần thái luôn sống động hơn gấp bội bất kỳ đường nét tĩnh nào.",
+      "author_context": {
+        "era_vi": "Ấn bản dịch Anh London: George Bell & Sons, 1884 (chuyên luận On Grace and Dignity, nguyên tác Đức 1793)",
+        "authors_vi": "Friedrich Schiller (1884 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Nét duyên dáng là vẻ đẹp chuyển động chứ không phải nét cố định bẩm sinh; chuyển động tự nhiên biểu lộ thần thái mà không đổi bản sắc; chỉ những cử chỉ xuất phát từ thiện ý tự nguyện mới tỏa duyên dáng; sự hài hòa giữa cảm xúc và lý trí làm nên tâm hồn cao nhã; nét duyên dáng biểu lộ tâm hồn đẹp còn phẩm giá biểu lộ tinh thần vững vàng; thống nhất cả hai tạo thành con người trọn vẹn.",
+        "polemical_target_vi": "Đánh đồng giá trị con người với đường nét khuôn mặt tĩnh, gồng cứng bề ngoài tách khỏi cảm xúc thật và chia cắt thân xác khỏi tinh thần."
+      }
+    },
+    {
+      "slug": "sc-02-chuyen-dong-bieu-lo-ma-khong-doi-ban-sac",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Vẻ đẹp của chuyển động là sự biến hóa duy nhất chạm tới một con người mà vẫn giữ trọn bản sắc riêng",
+      "title_zh": "On Grace and Dignity (ed. 1884)",
+      "primary_source_url": "https://archive.org/details/essaysaesthetic00schi",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "the beauty of movement, because movement is the only modification that can affect an object without changing its identity.",
+      "summary_vi": "Khác với cố gắng bắt chước hình mẫu ngoại hình người khác: khi ta chỉnh nhịp thở, dáng vai và ánh mắt thân thiện, ta vẫn hoàn toàn là chính mình mà vẻ đẹp tự nhiên sáng lên rõ rệt.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu mỹ học – nhân văn phạm vi công cộng (Friedrich Schiller, chuyên luận On Grace and Dignity, bản dịch in London: George Bell & Sons, 1884, Internet Archive). Chỉ dùng để phân biệt rõ vẻ đẹp chuyển động sống động (thần thái) khỏi đường nét tĩnh bẩm sinh, đề cao sự hài hòa giữa tâm hồn tử tế và cử chỉ tự nhiên — không thay thế chẩn đoán y khoa hay đoán mệnh. Tôn trọng nét mặt gốc; tập trung nuôi sự thoải mái trong từng chuyển động.",
+      "author_context": {
+        "era_vi": "Ấn bản dịch Anh London: George Bell & Sons, 1884 (chuyên luận On Grace and Dignity, nguyên tác Đức 1793)",
+        "authors_vi": "Friedrich Schiller (1884 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Nét duyên dáng là vẻ đẹp chuyển động chứ không phải nét cố định bẩm sinh; chuyển động tự nhiên biểu lộ thần thái mà không đổi bản sắc; chỉ những cử chỉ xuất phát từ thiện ý tự nguyện mới tỏa duyên dáng; sự hài hòa giữa cảm xúc và lý trí làm nên tâm hồn cao nhã; nét duyên dáng biểu lộ tâm hồn đẹp còn phẩm giá biểu lộ tinh thần vững vàng; thống nhất cả hai tạo thành con người trọn vẹn.",
+        "polemical_target_vi": "Đánh đồng giá trị con người với đường nét khuôn mặt tĩnh, gồng cứng bề ngoài tách khỏi cảm xúc thật và chia cắt thân xác khỏi tinh thần."
+      }
+    },
+    {
+      "slug": "sc-03-duyen-dang-chi-nay-tu-cu-chi-tu-nguyen-thien-y",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Nét duyên dáng chỉ hiện lên ở những cử chỉ tự nguyện bộc lộ sự tử tế và trật tự đạo đức bên trong",
+      "title_zh": "On Grace and Dignity (ed. 1884)",
+      "primary_source_url": "https://archive.org/details/essaysaesthetic00schi",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "grace can only be met with in voluntary movements, and then in those only which express some sentiment of the moral order.",
+      "summary_vi": "Gặp gỡ tuyệt đẹp với 善治內 và 勤能使逸 (Liệt Tử · Dương Chu #167): cử chỉ tạo dáng giả vờ không bao giờ có duyên thật. Chỉ hành động tử tế, tự nhiên mới tạo ra vẻ ấm áp chạm tới lòng người.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu mỹ học – nhân văn phạm vi công cộng (Friedrich Schiller, chuyên luận On Grace and Dignity, bản dịch in London: George Bell & Sons, 1884, Internet Archive). Chỉ dùng để phân biệt rõ vẻ đẹp chuyển động sống động (thần thái) khỏi đường nét tĩnh bẩm sinh, đề cao sự hài hòa giữa tâm hồn tử tế và cử chỉ tự nhiên — không thay thế chẩn đoán y khoa hay đoán mệnh. Đẹp nhất là khi ánh mắt và việc làm cùng đi chung một hướng tử tế.",
+      "author_context": {
+        "era_vi": "Ấn bản dịch Anh London: George Bell & Sons, 1884 (chuyên luận On Grace and Dignity, nguyên tác Đức 1793)",
+        "authors_vi": "Friedrich Schiller (1884 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Nét duyên dáng là vẻ đẹp chuyển động chứ không phải nét cố định bẩm sinh; chuyển động tự nhiên biểu lộ thần thái mà không đổi bản sắc; chỉ những cử chỉ xuất phát từ thiện ý tự nguyện mới tỏa duyên dáng; sự hài hòa giữa cảm xúc và lý trí làm nên tâm hồn cao nhã; nét duyên dáng biểu lộ tâm hồn đẹp còn phẩm giá biểu lộ tinh thần vững vàng; thống nhất cả hai tạo thành con người trọn vẹn.",
+        "polemical_target_vi": "Đánh đồng giá trị con người với đường nét khuôn mặt tĩnh, gồng cứng bề ngoài tách khỏi cảm xúc thật và chia cắt thân xác khỏi tinh thần."
+      }
+    },
+    {
+      "slug": "sc-04-hai-hoa-cam-xuc-va-ly-tri-tao-tam-hon-cao-nha",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Sự hài hòa đặt dấu ấn trọn vẹn lên con người chính là điều ta hiểu về một tâm hồn cao nhã",
+      "title_zh": "On Grace and Dignity (ed. 1884)",
+      "primary_source_url": "https://archive.org/details/essaysaesthetic00schi",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "which places a seal upon the perfection of the human being, and which, constitutes that which we understand by a noble soul.",
+      "summary_vi": "(Giữ nguyên dấu phẩy bản quét gốc: which, constitutes.) Khi tình cảm ấm áp và lý trí sáng suốt thôi tranh cãi nhau, gương mặt và giọng nói tự nhiên thư giãn — giống hệt chữ 樂生·逸身 của Dương Chu (#167).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu mỹ học – nhân văn phạm vi công cộng (Friedrich Schiller, chuyên luận On Grace and Dignity, bản dịch in London: George Bell & Sons, 1884, Internet Archive). Chỉ dùng để phân biệt rõ vẻ đẹp chuyển động sống động (thần thái) khỏi đường nét tĩnh bẩm sinh, đề cao sự hài hòa giữa tâm hồn tử tế và cử chỉ tự nhiên — không thay thế chẩn đoán y khoa hay đoán mệnh. Sự bình an từ bên trong tự tạo nên nét mặt dễ gần mà bền vững.",
+      "author_context": {
+        "era_vi": "Ấn bản dịch Anh London: George Bell & Sons, 1884 (chuyên luận On Grace and Dignity, nguyên tác Đức 1793)",
+        "authors_vi": "Friedrich Schiller (1884 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Nét duyên dáng là vẻ đẹp chuyển động chứ không phải nét cố định bẩm sinh; chuyển động tự nhiên biểu lộ thần thái mà không đổi bản sắc; chỉ những cử chỉ xuất phát từ thiện ý tự nguyện mới tỏa duyên dáng; sự hài hòa giữa cảm xúc và lý trí làm nên tâm hồn cao nhã; nét duyên dáng biểu lộ tâm hồn đẹp còn phẩm giá biểu lộ tinh thần vững vàng; thống nhất cả hai tạo thành con người trọn vẹn.",
+        "polemical_target_vi": "Đánh đồng giá trị con người với đường nét khuôn mặt tĩnh, gồng cứng bề ngoài tách khỏi cảm xúc thật và chia cắt thân xác khỏi tinh thần."
+      }
+    },
+    {
+      "slug": "sc-05-duyen-dang-va-pham-gia-doi-canh-cua-than-thai",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Nếu nét duyên dáng là biểu hiện của một tâm hồn đẹp, thì phẩm giá là biểu hiện của tinh thần cao vững",
+      "title_zh": "On Grace and Dignity (ed. 1884)",
+      "primary_source_url": "https://archive.org/details/essaysaesthetic00schi",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "As grace is the expression of a noble soul, so is dignity the expression of elevated feeling.",
+      "summary_vi": "Câu văn nổi tiếng nhất của Schiller (1793 / bản dịch 1884): đặt dịu dàng (grace) cạnh vững vàng (dignity) — khớp hoàn hảo với 任智而不恃力 (Dương Chu #167): mềm mại khi lắng nghe, vững chắc khi giữ nguyên tắc.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu mỹ học – nhân văn phạm vi công cộng (Friedrich Schiller, chuyên luận On Grace and Dignity, bản dịch in London: George Bell & Sons, 1884, Internet Archive). Chỉ dùng để phân biệt rõ vẻ đẹp chuyển động sống động (thần thái) khỏi đường nét tĩnh bẩm sinh, đề cao sự hài hòa giữa tâm hồn tử tế và cử chỉ tự nhiên — không thay thế chẩn đoán y khoa hay đoán mệnh. Mềm mỏng với người nhưng giữ vững sự ngay thẳng của chính mình.",
+      "author_context": {
+        "era_vi": "Ấn bản dịch Anh London: George Bell & Sons, 1884 (chuyên luận On Grace and Dignity, nguyên tác Đức 1793)",
+        "authors_vi": "Friedrich Schiller (1884 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Nét duyên dáng là vẻ đẹp chuyển động chứ không phải nét cố định bẩm sinh; chuyển động tự nhiên biểu lộ thần thái mà không đổi bản sắc; chỉ những cử chỉ xuất phát từ thiện ý tự nguyện mới tỏa duyên dáng; sự hài hòa giữa cảm xúc và lý trí làm nên tâm hồn cao nhã; nét duyên dáng biểu lộ tâm hồn đẹp còn phẩm giá biểu lộ tinh thần vững vàng; thống nhất cả hai tạo thành con người trọn vẹn.",
+        "polemical_target_vi": "Đánh đồng giá trị con người với đường nét khuôn mặt tĩnh, gồng cứng bề ngoài tách khỏi cảm xúc thật và chia cắt thân xác khỏi tinh thần."
+      }
+    },
+    {
+      "slug": "sc-06-thong-nhat-than-va-tam-thanh-mot-chinh-the-hai-hoa",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Con người luôn hướng tới việc hòa hợp hai mặt nơi mình để tạo nên một chỉnh thể thống nhất và hài hòa",
+      "title_zh": "On Grace and Dignity (ed. 1884)",
+      "primary_source_url": "https://archive.org/details/essaysaesthetic00schi",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "It has been prescribed to man, it is true, to establish between his two natures a unison, to form always an harmonious whole",
+      "summary_vi": "Khép trọn đại cột mốc cặp #84 (168/168 ấn phẩm · 8/8 Liệt Tử · 1.061 chương · 227 PDF!): từ 制命在內 phương Đông tới harmonious whole phương Tây — thân khỏe, hơi thở êm, tâm sáng, việc làm tử tế luôn đi cùng nhau thành một chỉnh thể sống động.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu mỹ học – nhân văn phạm vi công cộng (Friedrich Schiller, chuyên luận On Grace and Dignity, bản dịch in London: George Bell & Sons, 1884, Internet Archive). Chỉ dùng để phân biệt rõ vẻ đẹp chuyển động sống động (thần thái) khỏi đường nét tĩnh bẩm sinh, đề cao sự hài hòa giữa tâm hồn tử tế và cử chỉ tự nhiên — không thay thế chẩn đoán y khoa hay đoán mệnh. Tư liệu mỹ học – nhân văn để tự phản tư; không thay thế y khoa hay đoán mệnh.",
+      "author_context": {
+        "era_vi": "Ấn bản dịch Anh London: George Bell & Sons, 1884 (chuyên luận On Grace and Dignity, nguyên tác Đức 1793)",
+        "authors_vi": "Friedrich Schiller (1884 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Nét duyên dáng là vẻ đẹp chuyển động chứ không phải nét cố định bẩm sinh; chuyển động tự nhiên biểu lộ thần thái mà không đổi bản sắc; chỉ những cử chỉ xuất phát từ thiện ý tự nguyện mới tỏa duyên dáng; sự hài hòa giữa cảm xúc và lý trí làm nên tâm hồn cao nhã; nét duyên dáng biểu lộ tâm hồn đẹp còn phẩm giá biểu lộ tinh thần vững vàng; thống nhất cả hai tạo thành con người trọn vẹn.",
+        "polemical_target_vi": "Đánh đồng giá trị con người với đường nét khuôn mặt tĩnh, gồng cứng bề ngoài tách khỏi cảm xúc thật và chia cắt thân xác khỏi tinh thần."
+      }
+    }
+  ]
+}

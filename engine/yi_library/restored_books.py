@@ -384,6 +384,8 @@ BOOK_TITLES = {
     "nhan-tuong-reid-1823-pd": "Thomas Reid · Tìm Hiểu Tâm Trí Con Người (1823 · London)",
     "nhan-tuong-liet-tu-luc-menh-pd": "Liệt Tử · Lực Mệnh Thiên — Quản Bào & Tự Chủ Nội Tâm (Wikisource)",
     "nhan-tuong-royce-1908-pd": "Josiah Royce · Triết Lý Gắn Bó (1908 · New York)",
+    "nhan-tuong-liet-tu-duong-chu-pd": "Liệt Tử · Dương Chu Thiên — Thực Chất & La Bàn Nội Tâm (8/8 Liệt Tử · Wikisource)",
+    "nhan-tuong-schiller-1884-pd": "Friedrich Schiller · Duyên Dáng & Phẩm Giá (1884 · London)",
     # Tổng tập thực chứng tự chủ (PUBLIC-DOMAIN, 100% nghiên cứu YI-Chronos — 6/6 PDF)
     "bat-tu-thuc-chung-tong-hop": "Bát Tự Thực Chứng — Tổng Tập 40 Chuyên Khảo (v15.0)",
     "trach-nhat-xong-dat-tet-2027": "Trạch Nhật, Xuất Hành & Xông Đất Tết Đinh Mùi 2027 (Thực Chứng)",
@@ -617,6 +619,8 @@ BOOK_CATEGORIES = {
     "nhan-tuong-reid-1823-pd": "Nhân Tướng Học",
     "nhan-tuong-liet-tu-luc-menh-pd": "Nhân Tướng Học",
     "nhan-tuong-royce-1908-pd": "Nhân Tướng Học",
+    "nhan-tuong-liet-tu-duong-chu-pd": "Nhân Tướng Học",
+    "nhan-tuong-schiller-1884-pd": "Nhân Tướng Học",
     "bat-tu-thuc-chung-tong-hop": "Tứ Trụ — Bát Tự",
     "trach-nhat-xong-dat-tet-2027": "Lịch — Phong Thuỷ",
 }

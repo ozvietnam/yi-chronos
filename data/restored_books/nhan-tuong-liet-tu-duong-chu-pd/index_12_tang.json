@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-liet-tu-duong-chu-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn nhân văn 6 đoạn cốt lõi từ Liệt Tử · Dương Chu Thiên (zh.wikisource.org, revid=2200530) — hoàn tất trọn bộ 8/8 Liệt Tử — về thực chất hơn hư danh, cân bằng thân–tâm, chăm sóc thiết thực, an bình nội tâm, trọng trí tuệ và la bàn tự chủ bên trong.",
+  "monographs": [
+    {
+      "slug": "yz-01-trong-thuc-chat-hon-hu-danh-be-ngoai",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Giá trị thật không nằm ở danh hão, và hư danh bề ngoài vốn không thay được bản chất bên trong",
+      "title_zh": "楊朱篇 · 實無名，名無實",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=列子/楊朱篇&oldid=2200530",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "實無名，名無實",
+      "summary_vi": "Tuyên ngôn bóc lớp vỏ hào nhoáng ở đầu thiên Dương Chu: nếu ta cố tạo dáng để người khác khen ngợi mà bên trong kiệt sức lo âu, nét mặt sớm muộn cũng căng cứng. Giá trị thật luôn nhẹ nhàng và chân thật hơn hư danh.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Liệt Tử · Dương Chu Thiên, zh.wikisource.org). Tuyển lọc nhân văn: giữ giá trị thật hơn hư danh, sống cân bằng tránh cực đoan, thương người bằng việc làm thiết thực, chăm sóc an bình nội tâm, trọng trí tuệ hơn cưỡng ép và giữ la bàn sống bên trong — không thay thế chẩn đoán y khoa hay đoán vận mệnh. Ưu tiên sống thật khỏe mạnh thay vì gồng mình giữ vỏ bọc đẹp.",
+      "author_context": {
+        "era_vi": "Chiến Quốc / Ngụy Tấn (Liệt Ngự Khấu, zh.wikisource.org, revid=2200530)",
+        "authors_vi": "Liệt Tử · Dương Chu Thiên (Song ngữ Hán–Việt · Hoàn tất trọn 8/8 Liệt Tử)",
+        "foundational_axioms_vi": "Coi trọng thực chất hơn danh hão; giữ mức cân bằng thân–tâm thay vì cực đoan; lòng thương người cần đi liền chăm lo thiết thực; nuôi an ổn bên trong bền hơn ép vẻ ngoài; con người quý ở trí tuệ hiền hòa chứ không ở bạo lực; làm chủ tâm thế bên trong tạo ra tự do đích thực.",
+        "polemical_target_vi": "Bòn rút sức khỏe vì hư danh, sống cực đoan khắc nghiệt hay buông thả, lòng thương chỉ ở lời nói suông và chạy theo vẻ bề ngoài kiệt sức."
+      }
+    },
+    {
+      "slug": "yz-02-song-can-bang-tranh-hai-cuc-doan",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Quá kham khổ làm hao mòn sự sống, quá lao theo tích lũy làm mệt mỏi thân thể — cốt ở niềm vui và sự thư thái",
+      "title_zh": "楊朱篇 · 可在樂生，可在逸身",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=列子/楊朱篇&oldid=2200530",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "可在樂生，可在逸身",
+      "summary_vi": "Nguyên Hiến quá khổ, Tử Cống quá bận — giải pháp trung đạo thật dịu dàng: chăm thân đủ ăn đủ ngủ (逸身) và nuôi niềm vui lành mạnh (樂生). Chính đó là nền tảng giúp Khí sắc sáng bền không gượng ép.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Liệt Tử · Dương Chu Thiên, zh.wikisource.org). Tuyển lọc nhân văn: giữ giá trị thật hơn hư danh, sống cân bằng tránh cực đoan, thương người bằng việc làm thiết thực, chăm sóc an bình nội tâm, trọng trí tuệ hơn cưỡng ép và giữ la bàn sống bên trong — không thay thế chẩn đoán y khoa hay đoán vận mệnh. Cân bằng làm–nghỉ bền vững hơn mọi chế độ ép buộc cực đoan.",
+      "author_context": {
+        "era_vi": "Chiến Quốc / Ngụy Tấn (Liệt Ngự Khấu, zh.wikisource.org, revid=2200530)",
+        "authors_vi": "Liệt Tử · Dương Chu Thiên (Song ngữ Hán–Việt · Hoàn tất trọn 8/8 Liệt Tử)",
+        "foundational_axioms_vi": "Coi trọng thực chất hơn danh hão; giữ mức cân bằng thân–tâm thay vì cực đoan; lòng thương người cần đi liền chăm lo thiết thực; nuôi an ổn bên trong bền hơn ép vẻ ngoài; con người quý ở trí tuệ hiền hòa chứ không ở bạo lực; làm chủ tâm thế bên trong tạo ra tự do đích thực.",
+        "polemical_target_vi": "Bòn rút sức khỏe vì hư danh, sống cực đoan khắc nghiệt hay buông thả, lòng thương chỉ ở lời nói suông và chạy theo vẻ bề ngoài kiệt sức."
+      }
+    },
+    {
+      "slug": "yz-03-thuong-nguoi-bang-viec-lam-thiet-thuc",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Lòng thương nhau chẳng chỉ ở cảm xúc suông: mệt giúp được nghỉ, đói giúp có ăn, lạnh giúp thêm ấm",
+      "title_zh": "楊朱篇 · 勤能使逸，飢能使飽，寒能使溫",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=列子/楊朱篇&oldid=2200530",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "勤能使逸，飢能使飽，寒能使溫",
+      "summary_vi": "Đoạn văn ấm áp nhất thiên Dương Chu: kết nối thẳng sang tâm thế cao nhã của Friedrich Schiller (1884) (#168) — tình thương không chỉ nói lời đẹp, mà thể hiện bằng hành động chăm sóc thiết thực.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Liệt Tử · Dương Chu Thiên, zh.wikisource.org). Tuyển lọc nhân văn: giữ giá trị thật hơn hư danh, sống cân bằng tránh cực đoan, thương người bằng việc làm thiết thực, chăm sóc an bình nội tâm, trọng trí tuệ hơn cưỡng ép và giữ la bàn sống bên trong — không thay thế chẩn đoán y khoa hay đoán vận mệnh. Ngôn hành tử tế luôn sáng rõ hơn mọi biểu hiện bề mặt.",
+      "author_context": {
+        "era_vi": "Chiến Quốc / Ngụy Tấn (Liệt Ngự Khấu, zh.wikisource.org, revid=2200530)",
+        "authors_vi": "Liệt Tử · Dương Chu Thiên (Song ngữ Hán–Việt · Hoàn tất trọn 8/8 Liệt Tử)",
+        "foundational_axioms_vi": "Coi trọng thực chất hơn danh hão; giữ mức cân bằng thân–tâm thay vì cực đoan; lòng thương người cần đi liền chăm lo thiết thực; nuôi an ổn bên trong bền hơn ép vẻ ngoài; con người quý ở trí tuệ hiền hòa chứ không ở bạo lực; làm chủ tâm thế bên trong tạo ra tự do đích thực.",
+        "polemical_target_vi": "Bòn rút sức khỏe vì hư danh, sống cực đoan khắc nghiệt hay buông thả, lòng thương chỉ ở lời nói suông và chạy theo vẻ bề ngoài kiệt sức."
+      }
+    },
+    {
+      "slug": "yz-04-cham-an-binh-noi-tam-ben-hon-ep-ngoai-hinh",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Khéo uốn nắn bên ngoài chưa chắc đã yên mà thân lại khổ; khéo nuôi bên trong thì tâm tính tự thư thái",
+      "title_zh": "楊朱篇 · 善治內者，物未必亂，而性交逸",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=列子/楊朱篇&oldid=2200530",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "善治內者，物未必亂，而性交逸",
+      "summary_vi": "Đặt cạnh Vẻ duyên dáng tự nhiên (Grace) của Schiller (1884) (#168): khi nội tâm được chăm sóc bình an, dáng đi, ánh nhìn và cử chỉ tự nhiên mềm mại mà không cần tốn sức gồng ép bên ngoài.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Liệt Tử · Dương Chu Thiên, zh.wikisource.org). Tuyển lọc nhân văn: giữ giá trị thật hơn hư danh, sống cân bằng tránh cực đoan, thương người bằng việc làm thiết thực, chăm sóc an bình nội tâm, trọng trí tuệ hơn cưỡng ép và giữ la bàn sống bên trong — không thay thế chẩn đoán y khoa hay đoán vận mệnh. Chỉnh tâm thế trước luôn mang lại thần thái tự nhiên bền lâu.",
+      "author_context": {
+        "era_vi": "Chiến Quốc / Ngụy Tấn (Liệt Ngự Khấu, zh.wikisource.org, revid=2200530)",
+        "authors_vi": "Liệt Tử · Dương Chu Thiên (Song ngữ Hán–Việt · Hoàn tất trọn 8/8 Liệt Tử)",
+        "foundational_axioms_vi": "Coi trọng thực chất hơn danh hão; giữ mức cân bằng thân–tâm thay vì cực đoan; lòng thương người cần đi liền chăm lo thiết thực; nuôi an ổn bên trong bền hơn ép vẻ ngoài; con người quý ở trí tuệ hiền hòa chứ không ở bạo lực; làm chủ tâm thế bên trong tạo ra tự do đích thực.",
+        "polemical_target_vi": "Bòn rút sức khỏe vì hư danh, sống cực đoan khắc nghiệt hay buông thả, lòng thương chỉ ở lời nói suông và chạy theo vẻ bề ngoài kiệt sức."
+      }
+    },
+    {
+      "slug": "yz-05-quy-tri-tue-hien-hoa-hon-cuong-ep",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Con người mang bản tính sáng suốt nên quý ở trí tuệ dịu dàng chứ chẳng cậy sức mạnh cưỡng ép",
+      "title_zh": "楊朱篇 · 任智而不恃力",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=列子/楊朱篇&oldid=2200530",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "任智而不恃力",
+      "summary_vi": "Sức mạnh bền vững nằm ở hiểu biết, lòng tôn trọng và khả năng tự điều chỉnh chứ không phải giọng nói lớn hay vẻ ngoài dữ dằn — đối chiếu trọn vẹn với Phẩm giá (Dignity) của Schiller (1884) (#168).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Liệt Tử · Dương Chu Thiên, zh.wikisource.org). Tuyển lọc nhân văn: giữ giá trị thật hơn hư danh, sống cân bằng tránh cực đoan, thương người bằng việc làm thiết thực, chăm sóc an bình nội tâm, trọng trí tuệ hơn cưỡng ép và giữ la bàn sống bên trong — không thay thế chẩn đoán y khoa hay đoán vận mệnh. Phong thái vững vàng nhất là điềm tĩnh và tôn trọng người đối diện.",
+      "author_context": {
+        "era_vi": "Chiến Quốc / Ngụy Tấn (Liệt Ngự Khấu, zh.wikisource.org, revid=2200530)",
+        "authors_vi": "Liệt Tử · Dương Chu Thiên (Song ngữ Hán–Việt · Hoàn tất trọn 8/8 Liệt Tử)",
+        "foundational_axioms_vi": "Coi trọng thực chất hơn danh hão; giữ mức cân bằng thân–tâm thay vì cực đoan; lòng thương người cần đi liền chăm lo thiết thực; nuôi an ổn bên trong bền hơn ép vẻ ngoài; con người quý ở trí tuệ hiền hòa chứ không ở bạo lực; làm chủ tâm thế bên trong tạo ra tự do đích thực.",
+        "polemical_target_vi": "Bòn rút sức khỏe vì hư danh, sống cực đoan khắc nghiệt hay buông thả, lòng thương chỉ ở lời nói suông và chạy theo vẻ bề ngoài kiệt sức."
+      }
+    },
+    {
+      "slug": "yz-06-la-ban-tu-chu-nam-ngay-ben-trong-minh",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Người sống thuận tự nhiên làm chủ được hướng đi ngay từ bên trong chính mình",
+      "title_zh": "楊朱篇 · 制命在內",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=列子/楊朱篇&oldid=2200530",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "制命在內",
+      "summary_vi": "Bốn chữ khép trọn toàn bộ 8/8 thiên Liệt Tử (168/168 ấn phẩm!): 制命在內 — la bàn cuộc đời nằm ngay bên trong tâm thế và hành động của chính ta, chẳng nằm ở đường chỉ tay hay lời phán bên ngoài. Song hành rực rỡ cùng On Grace and Dignity của Schiller (1884) (#168).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Liệt Tử · Dương Chu Thiên, zh.wikisource.org). Tuyển lọc nhân văn: giữ giá trị thật hơn hư danh, sống cân bằng tránh cực đoan, thương người bằng việc làm thiết thực, chăm sóc an bình nội tâm, trọng trí tuệ hơn cưỡng ép và giữ la bàn sống bên trong — không thay thế chẩn đoán y khoa hay đoán vận mệnh. Tư liệu triết học cổ để tự phản tư; không thay thế y khoa hay đoán mệnh.",
+      "author_context": {
+        "era_vi": "Chiến Quốc / Ngụy Tấn (Liệt Ngự Khấu, zh.wikisource.org, revid=2200530)",
+        "authors_vi": "Liệt Tử · Dương Chu Thiên (Song ngữ Hán–Việt · Hoàn tất trọn 8/8 Liệt Tử)",
+        "foundational_axioms_vi": "Coi trọng thực chất hơn danh hão; giữ mức cân bằng thân–tâm thay vì cực đoan; lòng thương người cần đi liền chăm lo thiết thực; nuôi an ổn bên trong bền hơn ép vẻ ngoài; con người quý ở trí tuệ hiền hòa chứ không ở bạo lực; làm chủ tâm thế bên trong tạo ra tự do đích thực.",
+        "polemical_target_vi": "Bòn rút sức khỏe vì hư danh, sống cực đoan khắc nghiệt hay buông thả, lòng thương chỉ ở lời nói suông và chạy theo vẻ bề ngoài kiệt sức."
+      }
+    }
+  ]
+}
