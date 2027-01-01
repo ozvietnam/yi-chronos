@@ -342,6 +342,30 @@ describe("VoiceReadingPrompts", () => {
     host.remove();
   });
 
+  it("thu gọn 57 câu cổ học vào ngăn đóng mặc định để nút đo giọng nổi ngay trên điện thoại", async () => {
+    const host = document.createElement("div");
+    document.body.appendChild(host);
+    const app = createApp(VoiceReadingPrompts);
+    app.mount(host);
+    await nextTick();
+
+    const drawer = host.querySelector("details.vrp-more");
+    expect(drawer).toBeTruthy();
+    expect(drawer.hasAttribute("open")).toBe(false);
+    expect(drawer.querySelector(".vrp-more-summary")?.textContent).toContain("57 câu cổ học");
+    const quickBtns = host.querySelectorAll(".vrp-head button.vrp-chip");
+    const extraBtns = drawer.querySelectorAll("button.vrp-chip");
+    expect(quickBtns).toHaveLength(3);
+    expect(extraBtns).toHaveLength(57);
+
+    extraBtns[0].click();
+    await nextTick();
+    expect(drawer.querySelector(".vrp-more-summary")?.textContent).toContain("Nhạc Ký hòa thanh");
+
+    app.unmount();
+    host.remove();
+  });
+
   it("không chứa màu tím AI, thuật ngữ máy hay gọi lưu trữ ngoài", () => {
     const src = readFileSync(
       resolve(__dirname, "VoiceReadingPrompts.vue"),
