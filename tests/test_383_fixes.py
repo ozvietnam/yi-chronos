@@ -13,8 +13,9 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def test_global_css_excludes_checkbox_and_radio() -> None:
     css = (ROOT / "client/webapp/src/styles/main.css").read_text(encoding="utf-8")
-    assert 'input:not([type="checkbox"]):not([type="radio"])' in css
+    assert 'input:where(:not([type="checkbox"]):not([type="radio"]))' in css
     assert 'input[type="checkbox"]' in css
+    assert 'input[type="radio"]' in css
     assert "min-height: 0;" in css
 
 
