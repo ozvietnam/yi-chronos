@@ -102,7 +102,7 @@ function buildHoangCucShareText(vt, nq) {
     vt.hoi?.label ? `Hội: ${vt.hoi.label}` : "",
     vt.van?.label ? `Vận: ${vt.van.label}${span(vt.van)}` : "",
     vt.the?.label ? `Thế: ${vt.the.label}${span(vt.the)}${vt.the.nam_trong_the != null ? ` — năm thứ ${vt.the.nam_trong_the}/30` : ""}` : "",
-    nq?.viet ? `Năm-quẻ: ${[nq.han, nq.viet].filter(Boolean).join(" ")}${nq.the_que ? ` (thế-quẻ ${nq.the_que})` : ""}` : "",
+    nq?.viet ? `Năm-quẻ: ${[nq.han, nq.viet].filter(Boolean).join(" ")}${nq.the_que ? ` (thế quẻ ${nq.the_que})` : ""}` : "",
     "Tra cứu tại kinhdich.online — tham khảo cổ thư Hoàng Cực Kinh Thế, không kèm năm sinh hay tuổi cá nhân.",
   ].filter(Boolean);
   return lines.join("\n");

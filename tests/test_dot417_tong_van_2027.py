@@ -166,14 +166,16 @@ def test_birth_mien_unknown_falls_back_to_province_and_gio_lap_la_lower_z() -> N
         birth_province="Ho Chi Minh",
         birth_mien="nam",
     )
-    r_unk = build_tong_van_dinh_mui_2027(
-        birth_datetime_local="1970-06-15T09:00",
-        gender="nam",
-        timezone="Asia/Ho_Chi_Minh",
-        birth_province="Ho Chi Minh",
-        birth_mien="trung",
-    )
-    assert r_unk["ha_lac"] == r_nam["ha_lac"]
+    for bm in (None, "", "   ", "trung", " NAM "):
+        got = build_tong_van_dinh_mui_2027(
+            birth_datetime_local="1970-06-15T09:00",
+            gender="nam",
+            timezone="Asia/Ho_Chi_Minh",
+            birth_province="Ho Chi Minh",
+            birth_mien=bm,
+        )
+        assert got["ha_lac"] == r_nam["ha_lac"], bm
+        assert got["bat_tu"] == r_nam["bat_tu"], bm
 
     # Hậu tố 'z' thường ngoài khoảng VN 1943-1975 phải cho cùng mốc UTC+7 như 'Z'
     assert gio_lap_la("1990-06-15T00:00:00z", "Asia/Ho_Chi_Minh") == gio_lap_la(

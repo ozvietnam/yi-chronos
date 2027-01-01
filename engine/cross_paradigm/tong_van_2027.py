@@ -204,7 +204,7 @@ def build_tong_van_dinh_mui_2027(
         tz_now=tz_now,
         birth_province=birth_province,
         birth_longitude=birth_longitude,
-        birth_mien=mien_clean,
+        birth_mien=resolved_mien,
     )
     hl_2027 = _build_ha_lac_2027(
         birth_datetime_local=bdt_norm,
