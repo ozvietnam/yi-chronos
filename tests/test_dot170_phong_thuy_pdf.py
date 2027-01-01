@@ -60,6 +60,14 @@ def test_phong_thuy_pdf_and_manifest_clean():
         "primary_source_url",
         "D_4",
         "Z_2",
+        "rule-tsuh-09",
+        "rule-lh-02",
+        "rule-dich-01",
+        "rule-km-01",
+        "rule-cd-01",
+        "PUBLIC-DOMAIN",
+        "packs=9",
+        "Đợt 164",
     ):
         assert stale not in full, stale
 

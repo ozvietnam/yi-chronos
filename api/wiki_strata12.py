@@ -54,6 +54,7 @@ class SimulateRouteRequest(BaseModel):
 _ADR_REF_RE = re.compile(r"\(ADR-\d+\)")
 _ADR_INLINE_RE = re.compile(r"\btheo\s+ADR-\d+\b", re.IGNORECASE)
 _ADR_WORD_RE = re.compile(r"\bADR-\d+\b")
+_PUBLIC_DOT_STAGE_RE = re.compile(r"\bĐợt(?=\s+\d+)")
 _WAVE_ID_RE = re.compile(
     r"(?<![a-zA-Z0-9-])(?:W-STRATA(?:-\d+)?|W0[1-9](?:\.\.W0[1-9])?)(?![a-zA-Z0-9-])",
     re.IGNORECASE,
@@ -109,6 +110,14 @@ _PUBLIC_INTERNAL_REPLACEMENTS: tuple[tuple[str, str], ...] = (
     ("primary_source_url", "nguồn gốc tư liệu"),
     ("(DUNG_SINH_THE)", ""),
     ("DUNG_SINH_THE", "Dụng sinh Thể"),
+    ("(THE_SINH_DUNG)", ""),
+    ("THE_SINH_DUNG", "Thể sinh Dụng"),
+    ("(DUNG_KHAC_THE)", ""),
+    ("DUNG_KHAC_THE", "Dụng khắc Thể"),
+    ("(THE_KHAC_DUNG)", ""),
+    ("THE_KHAC_DUNG", "Thể khắc Dụng"),
+    ("(TY_HOA)", ""),
+    ("TY_HOA", "Tỷ Hòa"),
     ("(TT_161)", ""),
     ("bản TT_161", "bản 161 ô rõ"),
     ("TT_161", "bản 161 ô rõ"),
@@ -285,6 +294,8 @@ def _clean_public_overview_text(text: str) -> str:
     s = _ORD_ID_RE.sub("", s)
     s = _RULE_ID_RE.sub("", s)
     s = _WAVE_ID_RE.sub("đợt biên soạn", s)
+    if "Đợt " in s:
+        s = _PUBLIC_DOT_STAGE_RE.sub("Chặng", s)
     s = _strip_editorial_parens(s)
     s = re.sub(r"`\s*`", "", s)
     s = re.sub(r"\bPUBLIC-DOMAIN\b", "tư liệu công cộng", s, flags=re.IGNORECASE)
