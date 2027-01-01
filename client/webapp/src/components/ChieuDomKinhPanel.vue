@@ -838,7 +838,8 @@ function cdkXuBlocked(data) {
   if (!data || data.reason !== 'insufficient_xu') return null;
   const need = data.need ?? '?';
   const have = data.have ?? 0;
-  return data.message || `Không đủ xu — cần ${need} xu, ví đang có ${have} xu.`;
+  const msg = typeof data.message === 'string' ? data.message.trim() : '';
+  return msg || `Không đủ xu — cần ${need} xu, ví đang có ${have} xu.`;
 }
 
 /** Chỉ lấy detail/message kiểu chuỗi đã cắt khoảng trắng — tránh lộ mảng Pydantic hay JSON thô. */
@@ -906,7 +907,7 @@ async function loadLuuNien(force = false) {
     if (ma !== phienHoSo) return;
     let data;
     try { data = await resp.json(); }
-    catch { if (ma === phienHoSo) cdkLuuNienError.value = `HTTP ${resp.status} ${resp.statusText}`; return; }
+    catch { if (ma === phienHoSo) cdkLuuNienError.value = `HTTP ${resp.status} — chưa nhận được phản hồi hợp lệ từ máy chủ.`; return; }
     if (ma !== phienHoSo) return;
     if (!data || typeof data !== 'object' || Array.isArray(data)) {
       cdkLuuNienError.value = `HTTP ${resp.status} — dữ liệu không hợp lệ.`;
@@ -994,7 +995,7 @@ async function loadDaiHan(force = false) {
     if (ma !== phienHoSo) return;
     let data;
     try { data = await resp.json(); }
-    catch { if (ma === phienHoSo) cdkDaiHanError.value = `HTTP ${resp.status} ${resp.statusText}`; return; }
+    catch { if (ma === phienHoSo) cdkDaiHanError.value = `HTTP ${resp.status} — chưa nhận được phản hồi hợp lệ từ máy chủ.`; return; }
     if (ma !== phienHoSo) return;
     if (!data || typeof data !== 'object' || Array.isArray(data)) {
       cdkDaiHanError.value = `HTTP ${resp.status} — dữ liệu không hợp lệ.`;
@@ -1113,7 +1114,7 @@ async function loadDeepInterpAll(force = false) {
         tokens: data.tokens,
       };
     } else {
-      cdkBulkError.value = cdkXuBlocked(data) || data.message || 'Lỗi không xác định';
+      cdkBulkError.value = cdkXuBlocked(data) || cdkCleanErrText(data) || 'Lỗi không xác định';
     }
   } catch (e) {
     if (ma === phienHoSo) cdkBulkError.value = String(e?.message || e);
