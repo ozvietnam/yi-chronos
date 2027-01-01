@@ -74,12 +74,15 @@ describe("NguHanhDoHinh.vue semantic tokens & VongNgay.vue z-order (P3 #1722)", 
     for (const sel of [":root", '[data-reading="dark"]', '[data-reading="paper"]']) {
       const blk = themeBlock(css, sel);
       const surf = cssHex(blk, "--read-surface");
+      const bgSoft = cssHex(blk, "--read-bg-soft");
       const ov = cssRgba(blk, "--read-overlay-subtle");
       const ci = cssRgba(blk, "--read-cite-bg");
       const ve = cssRgba(blk, "--read-vermilion-soft");
       const ov1 = blend(ov.hex, ov.alpha, surf);
-      const ov_ci = blend(ci.hex, ci.a ?? ci.alpha, ov1);
-      const bgBlock = [surf, ov1, ov_ci];
+      const ov_ci = blend(ci.hex, ci.alpha, ov1);
+      const softOv = blend(ov.hex, ov.alpha, bgSoft);
+      const softOvCi = blend(ci.hex, ci.alpha, softOv);
+      const bgBlock = [surf, bgSoft, ov1, ov_ci, softOv, softOvCi];
       for (const tok of hanhTokens) {
         const fg = cssHex(blk, tok);
         const discBg = blend(fg, 0.12, surf);
@@ -88,20 +91,23 @@ describe("NguHanhDoHinh.vue semantic tokens & VongNgay.vue z-order (P3 #1722)", 
           expect(cr(fg, bg), `${sel} ${tok} vs ${bg}`).toBeGreaterThanOrEqual(4.5);
         }
       }
-      // 6 thanh legends
+      // 6 thanh legends (kể cả nền cha thật .ctl-body = --read-bg-soft)
       const vTxt = cssHex(blk, "--read-vermilion-text");
       const hTxt = cssHex(blk, "--read-han");
       expect(cr(vTxt, blend(ve.hex, ve.alpha, ov1)), `${sel} .lg-trac`).toBeGreaterThanOrEqual(4.5);
+      expect(cr(vTxt, blend(ve.hex, ve.alpha, softOv)), `${sel} .lg-trac (.ctl-body)`).toBeGreaterThanOrEqual(4.5);
       expect(cr(hTxt, ov_ci), `${sel} .lg-mau`).toBeGreaterThanOrEqual(4.5);
+      expect(cr(hTxt, softOvCi), `${sel} .lg-mau (.ctl-body)`).toBeGreaterThanOrEqual(4.5);
     }
   });
 
   it("VongNgay.vue vẽ ô giờ hiện tại (.o.hien-tai) sau cùng để viền xanh ngọc không bị ô kế tiếp đè mất", async () => {
     const host = document.createElement("div");
     document.body.appendChild(host);
+    // Dùng 'Tỵ' (index 5, KHÔNG phải 'Hợi' index 11 sẵn cuối mảng) để test bắt được hồi quy thật nếu bỏ oSapXep.
     const app = createApp({
       render: () => h(VongNgay, {
-        traiDat: mauLuc.nay.luc.trai_dat,
+        traiDat: { ...mauLuc.nay.luc.trai_dat, gio_chi: "Tỵ" },
         matTroi: mauLuc.nay.luc.mat_troi,
         gio: 10.5,
       }),
@@ -113,6 +119,11 @@ describe("NguHanhDoHinh.vue semantic tokens & VongNgay.vue z-order (P3 #1722)", 
       expect(paths.length).toBe(12);
       const activeIdx = paths.findIndex((el) => el.classList.contains("hien-tai"));
       expect(activeIdx).toBe(11);
+      // Mọi nhãn text.chi phải đứng sau toàn bộ path.o trong cây SVG để chữ luôn nằm trên viền ô hiện tại.
+      const children = [...host.querySelector("svg").children];
+      const lastPathPos = children.map((el) => el.matches("path.o")).lastIndexOf(true);
+      const firstChiPos = children.findIndex((el) => el.matches("text.chi"));
+      expect(firstChiPos).toBeGreaterThan(lastPathPos);
     } finally {
       app.unmount();
       host.remove();
