@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-tuan-tu-chinh-danh-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Tuân Tử · Chính Danh (zh.wikisource.org revid=1392642) về kiểm chứng giác quan chung, quy ước tên gọi, nhân–học–công khi đối thoại, ảnh hưởng lo âu, tâm bình an và thận trọng với lời thiếu căn cứ.",
+  "monographs": [
+    {
+      "slug": "cd-01-giac-quan-la-cua-ngo-kiem-chung-chung",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Những sự vật cùng loại đều được các giác quan con người cảm nhận theo quy luật chung",
+      "title_zh": "正名 · 凡同類同情者天官意同",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=荀子/正名篇&oldid=1392642",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "凡同類同情者，其天官之意物也同。",
+      "summary_vi": "Điểm tựa khoa học của việc quan sát thực tế: mắt, tai và cảm nhận cơ thể là công cụ chung giúp mọi người đối chiếu xem điều gì thực sự xảy ra — thay vì nghe một lời phán bí hiểm không ai kiểm tra nổi. Song song Francis Bacon (1901) nhấn mạnh muốn cải thiện kết quả phải hiểu đúng nguyên nhân (#128).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Tuân Tử · Chính Danh, zh.wikisource.org). Chỉ dùng để tự quán sát cách gọi tên đúng sự thật, gỡ bỏ nhãn dán định kiến tùy tiện, giữ tâm thế nhân hậu – cầu học – công bằng khi đối thoại và thận trọng trước lời đồn thiếu căn cứ — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Dù vậy, giác quan vẫn cần được kiểm tra trong ánh sáng rõ và khoảng cách phù hợp.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (~thế kỷ III TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Tuân Tử · Chính Danh (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Các giác quan chung đều là cửa ngõ kiểm chứng thực tế; tên gọi là ước định giao tiếp chứ không phải định mệnh bất biến; nói bằng lòng nhân, nghe bằng tâm học, phân định bằng lòng công; giữ lòng bình an giúp sáng mắt ấm giọng.",
+        "polemical_target_vi": "Thói tráo khái niệm, dán nhãn hời hợt lên người khác và lan truyền lời phán vô căn cứ thiếu kiểm chứng."
+      }
+    },
+    {
+      "slug": "cd-02-ten-goi-la-uoc-dinh-khong-phai-dinh-menh",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Tên gọi vốn không cố định sẵn — do con người ước định dùng chung mà thành thích hợp",
+      "title_zh": "正名 · 名無固宜約定俗成",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=荀子/正名篇&oldid=1392642",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "名無固宜，約之以命，約定俗成謂之宜",
+      "summary_vi": "Cú tháo gỡ cực mạnh mọi định kiến dán nhãn ngoại hình: các cụm từ như mặt hiền, trán cao, tay mềm chỉ là cách gọi quy ước để trò chuyện, tuyệt đối không chứa sẵn bản án sang hèn hay số phận bất biến. Gặp thẳng Bacon (1901) về những từ ngữ mơ hồ cản trở trí hiểu (#128).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Tuân Tử · Chính Danh, zh.wikisource.org). Chỉ dùng để tự quán sát cách gọi tên đúng sự thật, gỡ bỏ nhãn dán định kiến tùy tiện, giữ tâm thế nhân hậu – cầu học – công bằng khi đối thoại và thận trọng trước lời đồn thiếu căn cứ — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Đừng bao giờ nhầm giữa tên gọi thói quen với giá trị thực sự của một con người.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (~thế kỷ III TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Tuân Tử · Chính Danh (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Các giác quan chung đều là cửa ngõ kiểm chứng thực tế; tên gọi là ước định giao tiếp chứ không phải định mệnh bất biến; nói bằng lòng nhân, nghe bằng tâm học, phân định bằng lòng công; giữ lòng bình an giúp sáng mắt ấm giọng.",
+        "polemical_target_vi": "Thói tráo khái niệm, dán nhãn hời hợt lên người khác và lan truyền lời phán vô căn cứ thiếu kiểm chứng."
+      }
+    },
+    {
+      "slug": "cd-03-noi-bang-nhan-nghe-bang-hoc-xet-bang-cong",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Cất lời bằng lòng nhân hậu, lắng nghe bằng tâm cầu học và phân định bằng lòng công bằng",
+      "title_zh": "正名 · 仁心說學心聽公心辨",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=荀子/正名篇&oldid=1392642",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "以仁心說，以學心聽，以公心辨。",
+      "summary_vi": "Ba tư thế tâm lý làm đẹp thần thái lẫn giọng nói ngay tức khắc: nhân khiến lời bớt gay gắt, học khiến ánh mắt biết mở rộng đón điều mới, công giúp giữ giọng bình ổn, không thiên vị người quen hay ác cảm người lạ.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Tuân Tử · Chính Danh, zh.wikisource.org). Chỉ dùng để tự quán sát cách gọi tên đúng sự thật, gỡ bỏ nhãn dán định kiến tùy tiện, giữ tâm thế nhân hậu – cầu học – công bằng khi đối thoại và thận trọng trước lời đồn thiếu căn cứ — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Giữ đủ ba tâm thế này giúp mọi cuộc trò chuyện khó đều nhẹ nhàng hơn hẳn.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (~thế kỷ III TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Tuân Tử · Chính Danh (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Các giác quan chung đều là cửa ngõ kiểm chứng thực tế; tên gọi là ước định giao tiếp chứ không phải định mệnh bất biến; nói bằng lòng nhân, nghe bằng tâm học, phân định bằng lòng công; giữ lòng bình an giúp sáng mắt ấm giọng.",
+        "polemical_target_vi": "Thói tráo khái niệm, dán nhãn hời hợt lên người khác và lan truyền lời phán vô căn cứ thiếu kiểm chứng."
+      }
+    },
+    {
+      "slug": "cd-04-lo-au-lam-mat-vi-cuoc-song",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Khi lòng đầy lo âu sợ hãi, món ngon trong miệng cũng chẳng thấy được mùi vị",
+      "title_zh": "正名 · 心憂恐不知其味",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=荀子/正名篇&oldid=1392642",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "心憂恐，則口銜芻豢而不知其味",
+      "summary_vi": "Cảnh báo thực tế nối giữa Tâm và Khí sắc: lúc căng thẳng kéo dài, không chỉ vị giác tắt đi mà cơ mặt cũng co lại, hơi thở nông hơn và giọng dễ gắt. Trước khi lo ngoại hình hay vận hạn, hãy chăm giấc ngủ và nỗi lo đang đè nặng trước tiên.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Tuân Tử · Chính Danh, zh.wikisource.org). Chỉ dùng để tự quán sát cách gọi tên đúng sự thật, gỡ bỏ nhãn dán định kiến tùy tiện, giữ tâm thế nhân hậu – cầu học – công bằng khi đối thoại và thận trọng trước lời đồn thiếu căn cứ — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Cảm nhận mệt mỏi thường xuyên có thể cần trao đổi thêm với bác sĩ chuyên môn.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (~thế kỷ III TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Tuân Tử · Chính Danh (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Các giác quan chung đều là cửa ngõ kiểm chứng thực tế; tên gọi là ước định giao tiếp chứ không phải định mệnh bất biến; nói bằng lòng nhân, nghe bằng tâm học, phân định bằng lòng công; giữ lòng bình an giúp sáng mắt ấm giọng.",
+        "polemical_target_vi": "Thói tráo khái niệm, dán nhãn hời hợt lên người khác và lan truyền lời phán vô căn cứ thiếu kiểm chứng."
+      }
+    },
+    {
+      "slug": "cd-05-long-binh-an-nuoi-sang-mat-am-giong",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Khi tâm bình an thư thái, dù cảnh sống giản dị vẫn nuôi dưỡng tốt đôi mắt và đôi tai",
+      "title_zh": "正名 · 心平愉可以養目耳",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=荀子/正名篇&oldid=1392642",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "心平愉，則色不及傭而可以養目，聲不及傭而可以養耳",
+      "summary_vi": "Đối xứng đẹp với thiên Lễ Vận (#123) và Charles Wagner 1901 (#122): thần thái ấm áp không đòi hỏi vật chất xa hoa. Tâm bình ổn làm ánh nhìn dịu sáng tự nhiên, giọng nói bớt gấp gáp và nếp sống thường ngày trở nên dễ chịu.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Tuân Tử · Chính Danh, zh.wikisource.org). Chỉ dùng để tự quán sát cách gọi tên đúng sự thật, gỡ bỏ nhãn dán định kiến tùy tiện, giữ tâm thế nhân hậu – cầu học – công bằng khi đối thoại và thận trọng trước lời đồn thiếu căn cứ — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Bình an là khả năng giữ thăng bằng giữa nhịp đời bận rộn, không phải tránh né trách nhiệm.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (~thế kỷ III TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Tuân Tử · Chính Danh (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Các giác quan chung đều là cửa ngõ kiểm chứng thực tế; tên gọi là ước định giao tiếp chứ không phải định mệnh bất biến; nói bằng lòng nhân, nghe bằng tâm học, phân định bằng lòng công; giữ lòng bình an giúp sáng mắt ấm giọng.",
+        "polemical_target_vi": "Thói tráo khái niệm, dán nhãn hời hợt lên người khác và lan truyền lời phán vô căn cứ thiếu kiểm chứng."
+      }
+    },
+    {
+      "slug": "cd-06-than-trong-truoc-loi-don-thieu-can-cu",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Lời nói vô căn cứ, việc chưa tận mắt thấy, điều nghe phong thanh — người tỉnh táo phải hết sức thận trọng",
+      "title_zh": "正名 · 無稽之言君子慎之",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=荀子/正名篇&oldid=1392642",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "無稽之言，不見之行，不聞之謀，君子慎之。",
+      "summary_vi": "Câu kết đắt giá khóa trọn cả cặp #64: ghép thẳng với lời cảnh báo thiên kiến xác nhận của Francis Bacon (1901) (#128). Hễ chưa kiểm chứng nguồn gốc và hành vi thực, không vội tin lời đồn đoán tướng số hay tự gắn nhãn tiêu cực cho bất kỳ ai.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Tuân Tử · Chính Danh, zh.wikisource.org). Chỉ dùng để tự quán sát cách gọi tên đúng sự thật, gỡ bỏ nhãn dán định kiến tùy tiện, giữ tâm thế nhân hậu – cầu học – công bằng khi đối thoại và thận trọng trước lời đồn thiếu căn cứ — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu kinh điển phục vụ nghiên cứu văn hóa và tự phản tư; không thay chẩn đoán y khoa.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (~thế kỷ III TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Tuân Tử · Chính Danh (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Các giác quan chung đều là cửa ngõ kiểm chứng thực tế; tên gọi là ước định giao tiếp chứ không phải định mệnh bất biến; nói bằng lòng nhân, nghe bằng tâm học, phân định bằng lòng công; giữ lòng bình an giúp sáng mắt ấm giọng.",
+        "polemical_target_vi": "Thói tráo khái niệm, dán nhãn hời hợt lên người khác và lan truyền lời phán vô căn cứ thiếu kiểm chứng."
+      }
+    }
+  ]
+}

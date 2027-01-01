@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-bacon-novum-organum-1901-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Novum Organum (New York: P. F. Collier & Son, MCMI / 1901) về nguyên nhân–kết quả, gương lồi lõm, hang động riêng, ngôn từ mơ hồ, hệ thống sân khấu và thiên kiến xác nhận.",
+  "monographs": [
+    {
+      "slug": "no-01-hieu-dung-nguyen-nhan-moi-doi-ket-qua",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Tri thức và sức mạnh vốn đi liền nhau — không biết nguyên nhân thì kết quả cũng khó thành",
+      "title_zh": "Novum Organum · Book I, Aph. III (1901)",
+      "primary_source_url": "https://archive.org/details/baconsnovumorgan00bacouoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Knowledge and human power are synonymous, since the ignorance of the cause frustrates the effect",
+      "summary_vi": "Đặt nền khoa học rõ ràng đối chiếu với Tuân Tử · Chính Danh (#127): thấy mắt mệt hay giọng khàn mà chỉ đi tìm lời giải huyền bí sẽ bỏ lỡ nguyên nhân thật (thiếu ngủ, căng thẳng, ngồi gù). Hiểu đúng nguyên nhân mới sửa được bền vững.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu phương pháp luận khoa học phạm vi công cộng (Francis Bacon, Novum Organum, New York: P. F. Collier & Son, MCMI / 1901, Internet Archive). Chỉ dùng để đối chiếu 4 nguồn thiên lệch nhận thức thường gặp (giác quan, trải nghiệm riêng, ngôn từ mơ hồ, học thuyết đóng khung) và thiên kiến xác nhận — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Luôn kiểm tra yếu tố sinh hoạt cơ bản trước khi tìm lời giải phức tạp.",
+      "author_context": {
+        "era_vi": "Nguyên tác Latin 1620; bản dịch tiếng Anh in tại New York: P. F. Collier & Son, MCMI / 1901 (Internet Archive)",
+        "authors_vi": "Francis Bacon (Novum Organum · ấn bản 1901)",
+        "foundational_axioms_vi": "Muốn đổi kết quả phải hiểu đúng nguyên nhân; tâm trí không phản chiếu trung tính như gương phẳng; trải nghiệm riêng, từ ngữ mơ hồ và học thuyết rập khuôn đều dễ làm lệch mắt nhìn; thiên kiến xác nhận khiến ta chỉ gom bằng chứng hợp ý.",
+        "polemical_target_vi": "Sự tự mãn tin ngay theo cảm giác đầu tiên, dán nhãn từ ngữ cẩu thả và lối gom chuyện lẻ tẻ để chứng minh định kiến có sẵn."
+      }
+    },
+    {
+      "slug": "no-02-tam-tri-de-nhu-chiec-guong-loi-lom",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Tâm trí con người thường giống những tấm gương lồi lõm tự in thêm nét méo lên sự vật",
+      "title_zh": "Novum Organum · Book I, Aph. XLI (1901)",
+      "primary_source_url": "https://archive.org/details/baconsnovumorgan00bacouoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "the human mind resembles those uneven mirrors",
+      "summary_vi": "Ẩn dụ sắc bén về ảo giác chủ quan chung của loài người: không ai trong chúng ta nhìn gương hay nhìn người khác như ống kính hoàn hảo cả — tâm trạng, ánh sáng và thói quen so sánh đều làm méo nhẹ hình ảnh đi qua mắt mình.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu phương pháp luận khoa học phạm vi công cộng (Francis Bacon, Novum Organum, New York: P. F. Collier & Son, MCMI / 1901, Internet Archive). Chỉ dùng để đối chiếu 4 nguồn thiên lệch nhận thức thường gặp (giác quan, trải nghiệm riêng, ngôn từ mơ hồ, học thuyết đóng khung) và thiên kiến xác nhận — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Đừng tin tuyệt đối vào ấn tượng tức thì dù nó nghe rất 'chắc chắn'.",
+      "author_context": {
+        "era_vi": "Nguyên tác Latin 1620; bản dịch tiếng Anh in tại New York: P. F. Collier & Son, MCMI / 1901 (Internet Archive)",
+        "authors_vi": "Francis Bacon (Novum Organum · ấn bản 1901)",
+        "foundational_axioms_vi": "Muốn đổi kết quả phải hiểu đúng nguyên nhân; tâm trí không phản chiếu trung tính như gương phẳng; trải nghiệm riêng, từ ngữ mơ hồ và học thuyết rập khuôn đều dễ làm lệch mắt nhìn; thiên kiến xác nhận khiến ta chỉ gom bằng chứng hợp ý.",
+        "polemical_target_vi": "Sự tự mãn tin ngay theo cảm giác đầu tiên, dán nhãn từ ngữ cẩu thả và lối gom chuyện lẻ tẻ để chứng minh định kiến có sẵn."
+      }
+    },
+    {
+      "slug": "no-03-thanh-kien-hang-dong-rieng-cua-moi-nguoi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Mỗi cá nhân đều mang một 'hang động riêng' được dệt bởi tính nết, giáo dục và thói quen",
+      "title_zh": "Novum Organum · Book I, Aph. XLII (1901)",
+      "primary_source_url": "https://archive.org/details/baconsnovumorgan00bacouoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "The idols of the den are those of each individual",
+      "summary_vi": "Lý giải vì sao hai người nhìn cùng một bức ảnh lại rút ra hai nhận xét trái ngược: ai từng gặp chuyện buồn liên quan đến một nét mặt nào đó sẽ vô thức ghép kỷ niệm riêng vào người mới gặp hôm nay.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu phương pháp luận khoa học phạm vi công cộng (Francis Bacon, Novum Organum, New York: P. F. Collier & Son, MCMI / 1901, Internet Archive). Chỉ dùng để đối chiếu 4 nguồn thiên lệch nhận thức thường gặp (giác quan, trải nghiệm riêng, ngôn từ mơ hồ, học thuyết đóng khung) và thiên kiến xác nhận — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Lắng nghe người khác bằng tâm cầu học (#127) giúp mở rộng khỏi hang động riêng.",
+      "author_context": {
+        "era_vi": "Nguyên tác Latin 1620; bản dịch tiếng Anh in tại New York: P. F. Collier & Son, MCMI / 1901 (Internet Archive)",
+        "authors_vi": "Francis Bacon (Novum Organum · ấn bản 1901)",
+        "foundational_axioms_vi": "Muốn đổi kết quả phải hiểu đúng nguyên nhân; tâm trí không phản chiếu trung tính như gương phẳng; trải nghiệm riêng, từ ngữ mơ hồ và học thuyết rập khuôn đều dễ làm lệch mắt nhìn; thiên kiến xác nhận khiến ta chỉ gom bằng chứng hợp ý.",
+        "polemical_target_vi": "Sự tự mãn tin ngay theo cảm giác đầu tiên, dán nhãn từ ngữ cẩu thả và lối gom chuyện lẻ tẻ để chứng minh định kiến có sẵn."
+      }
+    },
+    {
+      "slug": "no-04-ngon-tu-mo-ho-lam-roi-tri-hieu",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Từ ngữ hình thành theo thói quen đám đông nhiều khi vụng về và làm tắc nghẽn sự hiểu đúng",
+      "title_zh": "Novum Organum · Book I, Aph. XLIII (1901)",
+      "primary_source_url": "https://archive.org/details/baconsnovumorgan00bacouoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "words are formed at the will of the generality, and there arises from a bad and unapt formation of words a wonderful obstruction to the mind",
+      "summary_vi": "Gặp thẳng từng ý câu danh vô cố nghi của Tuân Tử · Chính Danh (#127): những nhãn dán cảm tính kiểu 'người vô duyên', 'số vất vả' nghe gọn tai nhưng bóp nghẹt suy nghĩ rành mạch, khiến ta ngừng tìm hiểu con người thật đằng sau.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu phương pháp luận khoa học phạm vi công cộng (Francis Bacon, Novum Organum, New York: P. F. Collier & Son, MCMI / 1901, Internet Archive). Chỉ dùng để đối chiếu 4 nguồn thiên lệch nhận thức thường gặp (giác quan, trải nghiệm riêng, ngôn từ mơ hồ, học thuyết đóng khung) và thiên kiến xác nhận — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Chuyển từ 'tôi là người nóng tính' sang 'lúc thiếu ngủ tôi dễ nói nhanh và gắt'.",
+      "author_context": {
+        "era_vi": "Nguyên tác Latin 1620; bản dịch tiếng Anh in tại New York: P. F. Collier & Son, MCMI / 1901 (Internet Archive)",
+        "authors_vi": "Francis Bacon (Novum Organum · ấn bản 1901)",
+        "foundational_axioms_vi": "Muốn đổi kết quả phải hiểu đúng nguyên nhân; tâm trí không phản chiếu trung tính như gương phẳng; trải nghiệm riêng, từ ngữ mơ hồ và học thuyết rập khuôn đều dễ làm lệch mắt nhìn; thiên kiến xác nhận khiến ta chỉ gom bằng chứng hợp ý.",
+        "polemical_target_vi": "Sự tự mãn tin ngay theo cảm giác đầu tiên, dán nhãn từ ngữ cẩu thả và lối gom chuyện lẻ tẻ để chứng minh định kiến có sẵn."
+      }
+    },
+    {
+      "slug": "no-05-canh-giac-he-thong-ly-thuyet-kieu-san-khau",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Nhiều hệ thống lý luận rập khuôn chỉ dựng nên những thế giới giả tưởng giống vở kịch trên sân khấu",
+      "title_zh": "Novum Organum · Book I, Aph. XLIV (1901)",
+      "primary_source_url": "https://archive.org/details/baconsnovumorgan00bacouoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "creating fictitious and theatrical worlds",
+      "summary_vi": "Thuốc giải hoàn hảo trước mọi chiêu trò xem tướng huyền bí phô trương: một hệ thống nghe rất vần, chia thật nhiều bảng tên kêu nhưng không kiểm chứng được ngoài đời thì chỉ là kịch bản hấp dẫn chứ không phải tri thức đáng tin.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu phương pháp luận khoa học phạm vi công cộng (Francis Bacon, Novum Organum, New York: P. F. Collier & Son, MCMI / 1901, Internet Archive). Chỉ dùng để đối chiếu 4 nguồn thiên lệch nhận thức thường gặp (giác quan, trải nghiệm riêng, ngôn từ mơ hồ, học thuyết đóng khung) và thiên kiến xác nhận — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Trân trọng giá trị văn hóa cổ học nhưng luôn rạch ròi với sự thật khoa học.",
+      "author_context": {
+        "era_vi": "Nguyên tác Latin 1620; bản dịch tiếng Anh in tại New York: P. F. Collier & Son, MCMI / 1901 (Internet Archive)",
+        "authors_vi": "Francis Bacon (Novum Organum · ấn bản 1901)",
+        "foundational_axioms_vi": "Muốn đổi kết quả phải hiểu đúng nguyên nhân; tâm trí không phản chiếu trung tính như gương phẳng; trải nghiệm riêng, từ ngữ mơ hồ và học thuyết rập khuôn đều dễ làm lệch mắt nhìn; thiên kiến xác nhận khiến ta chỉ gom bằng chứng hợp ý.",
+        "polemical_target_vi": "Sự tự mãn tin ngay theo cảm giác đầu tiên, dán nhãn từ ngữ cẩu thả và lối gom chuyện lẻ tẻ để chứng minh định kiến có sẵn."
+      }
+    },
+    {
+      "slug": "no-06-thien-kien-xac-nhan-chi-nhin-dieu-muon-tin",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Khi tâm trí đã lỡ chấp nhận một kết luận, nó ép mọi chuyện khác phải ủng hộ định kiến ấy",
+      "title_zh": "Novum Organum · Book I, Aph. XLVI (1901)",
+      "primary_source_url": "https://archive.org/details/baconsnovumorgan00bacouoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "The human understanding, when any proposition has been once laid down",
+      "summary_vi": "Khép cặp #64 bằng phát hiện tâm lý học sớm gần 400 năm — thiên kiến xác nhận: hễ nghe phán 'tuổi này hay gặp chuyện', ta sẽ chỉ nhớ những hôm xui mà quên mất hàng chục ngày yên lành. Thận trọng với lời vô căn cứ (#127) là tự bảo vệ sự bình an.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu phương pháp luận khoa học phạm vi công cộng (Francis Bacon, Novum Organum, New York: P. F. Collier & Son, MCMI / 1901, Internet Archive). Chỉ dùng để đối chiếu 4 nguồn thiên lệch nhận thức thường gặp (giác quan, trải nghiệm riêng, ngôn từ mơ hồ, học thuyết đóng khung) và thiên kiến xác nhận — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu phương pháp luận phục vụ nghiên cứu văn hóa và tự phản tư; không thay chẩn đoán y khoa.",
+      "author_context": {
+        "era_vi": "Nguyên tác Latin 1620; bản dịch tiếng Anh in tại New York: P. F. Collier & Son, MCMI / 1901 (Internet Archive)",
+        "authors_vi": "Francis Bacon (Novum Organum · ấn bản 1901)",
+        "foundational_axioms_vi": "Muốn đổi kết quả phải hiểu đúng nguyên nhân; tâm trí không phản chiếu trung tính như gương phẳng; trải nghiệm riêng, từ ngữ mơ hồ và học thuyết rập khuôn đều dễ làm lệch mắt nhìn; thiên kiến xác nhận khiến ta chỉ gom bằng chứng hợp ý.",
+        "polemical_target_vi": "Sự tự mãn tin ngay theo cảm giác đầu tiên, dán nhãn từ ngữ cẩu thả và lối gom chuyện lẻ tẻ để chứng minh định kiến có sẵn."
+      }
+    }
+  ]
+}

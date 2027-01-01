@@ -700,6 +700,17 @@ const BRIDGES = [
     westView: "Tách nhỏ vấn đề phức tạp ra từng lớp, đi từ dễ đến sâu và rà soát đủ yếu tố trước khi kết luận.",
     action: "Trước khi đánh giá bản thân hay ai hôm nay, kiểm đủ 3 điều: ánh sáng/giấc ngủ, ngữ cảnh nói chuyện và hành vi lặp lại.",
   },
+  {
+    id: "chinh-danh-novum-organum",
+    short: "Chính danh & Bốn ảo ảnh",
+    eastSource: "Tuân Tử · Chính Danh",
+    eastQuote: "“Tên gọi vốn do con người ước định dùng chung; lời nói vô căn cứ, việc chưa tận mắt thấy — người tỉnh táo phải hết sức thận trọng.”",
+    eastView: "Nói bằng lòng nhân, nghe bằng tâm học, xét bằng lòng công; giữ lòng bình an nuôi sáng đôi mắt và giọng nói.",
+    westSource: "Francis Bacon (1901)",
+    westQuote: "“Tâm trí dễ giống tấm gương lồi lõm tự in nét méo; hễ tin sẵn một kết luận, ta ép mọi chuyện khác ủng hộ định kiến ấy.”",
+    westView: "Cảnh giác trải nghiệm riêng, từ ngữ mơ hồ, lý luận kiểu sân khấu và thiên kiến xác nhận; hiểu nguyên nhân mới đổi được kết quả.",
+    action: "Đổi một nhãn dán cố định thành mô tả hành vi cụ thể kèm nguyên nhân (ví dụ: 'lúc thiếu ngủ mình dễ nói nhanh').",
+  },
 ];
 
 const selectedId = ref("fold");
