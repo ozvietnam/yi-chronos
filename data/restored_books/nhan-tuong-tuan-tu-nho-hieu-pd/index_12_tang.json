@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-tuan-tu-nho-hieu-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Tuân Tử · Nho Hiệu Thiên về thực hành kiểm chứng, chống suy đoán, lời nói khớp việc làm và khả năng chuyển hóa qua tích lũy.",
+  "monographs": [
+    {
+      "slug": "xrx-01-thuc-hanh-moi-sang-ro",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Nghe không bằng thấy, thấy không bằng hiểu, hiểu không bằng làm — thực hành mới sáng",
+      "title_zh": "儒效篇 · 知之不若行之",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=荀子/儒效篇&oldid=367073",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "不聞不若聞之，聞之不若見之，見之不若知之，知之不若行之，學至於行之而止矣。行之，明也。",
+      "summary_vi": "Kim chỉ nam thực chứng vượt hơn hai nghìn năm: đọc trăm cuốn sách về tướng hay tâm lý cũng chưa thấm bằng một tuần tự quan sát hơi thở, giấc ngủ và giọng nói của chính mình khi làm việc thật.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Tuân Tử · Nho Hiệu Thiên, zh.wikisource.org). Chỉ dùng để khuyến khích tinh thần kiểm chứng thực hành, thống nhất lời nói với hành động, tin vào khả năng chuyển hóa qua tích lũy bền bỉ và giữ khuôn mực trong giao tiếp — không thay thế chẩn đoán y khoa hay đoán mệnh. Dùng nhắc kiểm chứng qua hành động thực tế thay vì tin lời nói suông.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Tuân Huống · zh.wikisource.org, revid=367073)",
+        "authors_vi": "Tuân Tử · Nho Hiệu Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Không nghe không bằng nghe, nghe không bằng thấy, thấy không bằng hiểu, hiểu không bằng làm — thực hành mới là chỗ sáng rõ; chỉ nghe mà không thấy dễ sai, thấy mà không hiểu dễ đoán mò; lời nói và hành động nhất quán không lệch; phần bẩm sinh ta không chọn được nhưng có thể chuyển hóa, phần tích lũy ta tự tay gây dựng được; tập trung bền bỉ không phân tâm tạo nên thói quen vững chắc; lời nói có khuôn mực, việc làm có ranh giới.",
+        "polemical_target_vi": "Chỉ học lý thuyết suông không kiểm chứng, kết luận vội từ một cái nhìn chưa hiểu bối cảnh và buông xuôi vì tin bẩm sinh không đổi được."
+      }
+    },
+    {
+      "slug": "xrx-02-chong-doan-mo-chup-mu",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Nghe mà chẳng thấy thì dễ sai; thấy mà chẳng hiểu thì dễ võ đoán",
+      "title_zh": "儒效篇 · 雖博必謬",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=荀子/儒效篇&oldid=367073",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "故聞之而不見，雖博必謬；見之而不知，雖識必妄；知之而不行，雖敦必困。",
+      "summary_vi": "Ba lỗi nhận thức kinh điển trong đời sống: chỉ nghe đồn đã kết luận, chỉ nhìn một tấm ảnh tĩnh đã suy ra tính cách, và biết điều đúng nhưng không rèn nên càng làm càng lúng túng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Tuân Tử · Nho Hiệu Thiên, zh.wikisource.org). Chỉ dùng để khuyến khích tinh thần kiểm chứng thực hành, thống nhất lời nói với hành động, tin vào khả năng chuyển hóa qua tích lũy bền bỉ và giữ khuôn mực trong giao tiếp — không thay thế chẩn đoán y khoa hay đoán mệnh. Phòng chống thiên kiến xác nhận khi nhìn người qua ấn tượng đầu tiên.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Tuân Huống · zh.wikisource.org, revid=367073)",
+        "authors_vi": "Tuân Tử · Nho Hiệu Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Không nghe không bằng nghe, nghe không bằng thấy, thấy không bằng hiểu, hiểu không bằng làm — thực hành mới là chỗ sáng rõ; chỉ nghe mà không thấy dễ sai, thấy mà không hiểu dễ đoán mò; lời nói và hành động nhất quán không lệch; phần bẩm sinh ta không chọn được nhưng có thể chuyển hóa, phần tích lũy ta tự tay gây dựng được; tập trung bền bỉ không phân tâm tạo nên thói quen vững chắc; lời nói có khuôn mực, việc làm có ranh giới.",
+        "polemical_target_vi": "Chỉ học lý thuyết suông không kiểm chứng, kết luận vội từ một cái nhìn chưa hiểu bối cảnh và buông xuôi vì tin bẩm sinh không đổi được."
+      }
+    },
+    {
+      "slug": "xrx-03-loi-noi-va-viec-lam-khop-nhau",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Gốc ở nhân nghĩa, rõ phải trái, lời nói và việc làm khớp nhau không lệch",
+      "title_zh": "儒效篇 · 齊言行",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=荀子/儒效篇&oldid=367073",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "本仁義，當是非，齊言行，不失豪釐，無它道焉，已乎行之矣。",
+      "summary_vi": "Đỉnh cao của Tâm & Ngôn hành: không có bí quyết thần kỳ nào tạo ra thần thái vững chãi hơn việc nói đúng điều mình làm và làm đúng điều mình hứa — đều đặn mỗi ngày.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Tuân Tử · Nho Hiệu Thiên, zh.wikisource.org). Chỉ dùng để khuyến khích tinh thần kiểm chứng thực hành, thống nhất lời nói với hành động, tin vào khả năng chuyển hóa qua tích lũy bền bỉ và giữ khuôn mực trong giao tiếp — không thay thế chẩn đoán y khoa hay đoán mệnh. Đánh giá độ tin cậy qua chuỗi hành động lặp lại, không qua vẻ mặt nghiêm nghị.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Tuân Huống · zh.wikisource.org, revid=367073)",
+        "authors_vi": "Tuân Tử · Nho Hiệu Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Không nghe không bằng nghe, nghe không bằng thấy, thấy không bằng hiểu, hiểu không bằng làm — thực hành mới là chỗ sáng rõ; chỉ nghe mà không thấy dễ sai, thấy mà không hiểu dễ đoán mò; lời nói và hành động nhất quán không lệch; phần bẩm sinh ta không chọn được nhưng có thể chuyển hóa, phần tích lũy ta tự tay gây dựng được; tập trung bền bỉ không phân tâm tạo nên thói quen vững chắc; lời nói có khuôn mực, việc làm có ranh giới.",
+        "polemical_target_vi": "Chỉ học lý thuyết suông không kiểm chứng, kết luận vội từ một cái nhìn chưa hiểu bối cảnh và buông xuôi vì tin bẩm sinh không đổi được."
+      }
+    },
+    {
+      "slug": "xrx-04-chuyen-hoa-va-tich-luy",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Phần bẩm sinh không chọn được nhưng chuyển hóa được; thói quen tích lũy thì tự làm được",
+      "title_zh": "儒效篇 · 可化可爲",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=荀子/儒效篇&oldid=367073",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "性也者，吾所不能爲也，然而可化也；積也者，非吾所有也，然而可爲也。",
+      "summary_vi": "Tuyên ngôn nhân bản mạnh mẽ chống lại định mệnh cố định: gương mặt hay khí chất khi mới sinh không do ta quyết, nhưng cách chăm sóc sức khỏe, rèn giọng nói và nuôi dưỡng thói quen mỗi ngày hoàn toàn nằm trong tay mình.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Tuân Tử · Nho Hiệu Thiên, zh.wikisource.org). Chỉ dùng để khuyến khích tinh thần kiểm chứng thực hành, thống nhất lời nói với hành động, tin vào khả năng chuyển hóa qua tích lũy bền bỉ và giữ khuôn mực trong giao tiếp — không thay thế chẩn đoán y khoa hay đoán mệnh. Không phủ nhận khác biệt thể chất tự nhiên; nhấn mạnh quyền tự chủ cải thiện.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Tuân Huống · zh.wikisource.org, revid=367073)",
+        "authors_vi": "Tuân Tử · Nho Hiệu Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Không nghe không bằng nghe, nghe không bằng thấy, thấy không bằng hiểu, hiểu không bằng làm — thực hành mới là chỗ sáng rõ; chỉ nghe mà không thấy dễ sai, thấy mà không hiểu dễ đoán mò; lời nói và hành động nhất quán không lệch; phần bẩm sinh ta không chọn được nhưng có thể chuyển hóa, phần tích lũy ta tự tay gây dựng được; tập trung bền bỉ không phân tâm tạo nên thói quen vững chắc; lời nói có khuôn mực, việc làm có ranh giới.",
+        "polemical_target_vi": "Chỉ học lý thuyết suông không kiểm chứng, kết luận vội từ một cái nhìn chưa hiểu bối cảnh và buông xuôi vì tin bẩm sinh không đổi được."
+      }
+    },
+    {
+      "slug": "xrx-05-tap-trung-tao-thoi-quen",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Môi trường tập tục chuyển hóa dần; chuyên tâm bền bỉ giúp thói quen thành hình",
+      "title_zh": "儒效篇 · 幷一而不二",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=荀子/儒效篇&oldid=367073",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "注錯習俗，所以化性也；幷一而不二，所以成積也。",
+      "summary_vi": "Khớp sâu với quy luật lặp lại của William McDougall (#208): mỗi lần ta chọn một thói quen nhỏ — như thở chậm trước khi trả lời — và giữ liền không phân tâm, nó dần trở thành nguồn năng lượng tự nhiên.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Tuân Tử · Nho Hiệu Thiên, zh.wikisource.org). Chỉ dùng để khuyến khích tinh thần kiểm chứng thực hành, thống nhất lời nói với hành động, tin vào khả năng chuyển hóa qua tích lũy bền bỉ và giữ khuôn mực trong giao tiếp — không thay thế chẩn đoán y khoa hay đoán mệnh. Chọn ít mục tiêu vừa sức mỗi tuần thay vì ép thay đổi tất cả cùng lúc.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Tuân Huống · zh.wikisource.org, revid=367073)",
+        "authors_vi": "Tuân Tử · Nho Hiệu Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Không nghe không bằng nghe, nghe không bằng thấy, thấy không bằng hiểu, hiểu không bằng làm — thực hành mới là chỗ sáng rõ; chỉ nghe mà không thấy dễ sai, thấy mà không hiểu dễ đoán mò; lời nói và hành động nhất quán không lệch; phần bẩm sinh ta không chọn được nhưng có thể chuyển hóa, phần tích lũy ta tự tay gây dựng được; tập trung bền bỉ không phân tâm tạo nên thói quen vững chắc; lời nói có khuôn mực, việc làm có ranh giới.",
+        "polemical_target_vi": "Chỉ học lý thuyết suông không kiểm chứng, kết luận vội từ một cái nhìn chưa hiểu bối cảnh và buông xuôi vì tin bẩm sinh không đổi được."
+      }
+    },
+    {
+      "slug": "xrx-06-loi-co-khuon-viec-co-ranh-gioi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Người chín chắn nói năng có khuôn mực, hành động có ranh giới và hướng đi nhất quán",
+      "title_zh": "儒效篇 · 言有壇宇",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=荀子/儒效篇&oldid=367073",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "君子言有壇宇，行有防表，道有一隆。",
+      "summary_vi": "Vẻ ngoài đáng tin bắt nguồn từ ranh giới rõ ràng: biết điều gì nên nói, lúc nào nên dừng, và giữ nhất quán một chuẩn mực tôn trọng dù hoàn cảnh thuận hay khó.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Tuân Tử · Nho Hiệu Thiên, zh.wikisource.org). Chỉ dùng để khuyến khích tinh thần kiểm chứng thực hành, thống nhất lời nói với hành động, tin vào khả năng chuyển hóa qua tích lũy bền bỉ và giữ khuôn mực trong giao tiếp — không thay thế chẩn đoán y khoa hay đoán mệnh. Khuôn mực lành mạnh đi cùng ấm áp, không phải lạnh lùng xa cách.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Tuân Huống · zh.wikisource.org, revid=367073)",
+        "authors_vi": "Tuân Tử · Nho Hiệu Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Không nghe không bằng nghe, nghe không bằng thấy, thấy không bằng hiểu, hiểu không bằng làm — thực hành mới là chỗ sáng rõ; chỉ nghe mà không thấy dễ sai, thấy mà không hiểu dễ đoán mò; lời nói và hành động nhất quán không lệch; phần bẩm sinh ta không chọn được nhưng có thể chuyển hóa, phần tích lũy ta tự tay gây dựng được; tập trung bền bỉ không phân tâm tạo nên thói quen vững chắc; lời nói có khuôn mực, việc làm có ranh giới.",
+        "polemical_target_vi": "Chỉ học lý thuyết suông không kiểm chứng, kết luận vội từ một cái nhìn chưa hiểu bối cảnh và buông xuôi vì tin bẩm sinh không đổi được."
+      }
+    }
+  ]
+}

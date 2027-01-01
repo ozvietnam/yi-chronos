@@ -1,4 +1,4 @@
-// Danh mục tường minh 206 ấn phẩm PDF cổ điển công cộng (103 Á Đông · 103 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
+// Danh mục tường minh 208 ấn phẩm PDF cổ điển công cộng (104 Á Đông · 104 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
 export const PDF_CATALOG = [
   {
     "id": "nhan-tuong-linh-khu-ngu-sac-pd",
@@ -1235,5 +1235,17 @@ export const PDF_CATALOG = [
     "tradition": "tay",
     "title": "Baldwin · Thói Quen (1906)",
     "sub": "8 tr A5 · Cái tôi thói quen, khí chất–môi trường & tự chủ"
+  },
+  {
+    "id": "nhan-tuong-tuan-tu-nho-hieu-pd",
+    "tradition": "dong",
+    "title": "Tuân Tử · Nho Hiệu Thiên",
+    "sub": "8 tr A5 · Thực hành sáng rõ, khớp ngôn hành & chuyển hóa"
+  },
+  {
+    "id": "nhan-tuong-mcdougall-1912-pd",
+    "tradition": "tay",
+    "title": "McDougall · Xã Hội (1912)",
+    "sub": "9 tr A5 · Động lực lặp lại, đồng cảm & giới hạn khí chất"
   }
 ];

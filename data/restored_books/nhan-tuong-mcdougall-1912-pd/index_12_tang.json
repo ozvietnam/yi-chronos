@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-mcdougall-1912-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ William McDougall · An Introduction to Social Psychology (1912 / gốc 1908) về động lực thói quen, biểu hiện đồng cảm và giới hạn khoa học về khí chất.",
+  "monographs": [
+    {
+      "slug": "md-01-lap-lai-tao-dong-luc",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Hành động lặp lại càng đều đặn, thói quen càng trở thành nguồn động lực tự nhiên mạnh mẽ",
+      "title_zh": "Social Psychology · Habit as Motive Power",
+      "primary_source_url": "https://archive.org/details/introductiontoso00mcdo_0",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "An acquired mode of activity becomes by repetition habitual, and the more frequently it is repeated the more powerful becomes the habit as a source of impulse or motive power.",
+      "summary_vi": "Cầu nối thẳng tới câu tịnh nhất nhi bất nhị của Tuân Tử (#207): không cần gắng gượng truyền cảm hứng mỗi sáng, chỉ cần giữ đều một thói quen nhỏ như ngủ đúng giờ và nói chậm rãi thì chính nó tự kéo ta đi nhẹ nhàng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học xã hội phạm vi công cộng (William McDougall, Boston: John W. Luce & Co., ấn bản 6 năm 1912 / gốc 1908, Internet Archive). Chỉ dùng để hiểu động lực của thói quen lặp lại, phản xạ cơ thể khi cảm nhận đồng cảm, giới hạn hiểu biết đương thời về khí chất, sự tách biệt giữa dịu dàng với đồng cảm và vai trò của tự chủ — không thay thế chẩn đoán y khoa hay đoán mệnh. Áp dụng chọn thói quen hữu ích vì thói quen căng thẳng cũng lớn mạnh khi lặp lại.",
+      "author_context": {
+        "era_vi": "Ấn bản thứ sáu Boston: John W. Luce & Co., 3/1912 (bản gốc 1908; Internet Archive)",
+        "authors_vi": "William McDougall (1912 / gốc 1908 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Hoạt động lặp đi lặp lại càng nhiều thì thói quen càng trở thành nguồn động lực mạnh mẽ; mỗi cảm xúc chính đều có biểu hiện cơ thể đặc trưng dễ khơi gợi phản hồi đồng cảm tức thì; khoa học đương thời mới chỉ chớm hiểu điều kiện của khí chất và cần dựa vào sinh lý học; cần tách rõ cảm xúc dịu dàng khỏi đồng cảm; tự chủ và tôn trọng quy tắc chung là nền tảng tổ chức xã hội; cảm xúc phức tạp là sự pha trộn của nhiều cảm xúc cơ bản.",
+        "polemical_target_vi": "Đánh đồng cảm giác thoảng qua với tính cách cố định, nhầm lẫn giữa dịu dàng cảm tính với đồng cảm thực sự và xem nhẹ sức mạnh của lặp lại thói quen."
+      }
+    },
+    {
+      "slug": "md-02-bieu-hien-co-the-dong-cam",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Cảm xúc cơ bản mang biểu hiện cơ thể rõ rệt và dễ gợi phản hồi đồng cảm tức thì",
+      "title_zh": "Social Psychology · Sympathetic Response",
+      "primary_source_url": "https://archive.org/details/introductiontoso00mcdo_0",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "In short, each of the great primary emotions that has its characteristic and unmistakable bodily expression seems to be capable of being excited by way of this immediate sympathetic response.",
+      "summary_vi": "Giải thích vì sao ngồi cạnh người hay thở nhẹ và mỉm cười thật thì mình cũng thấy vai dịu xuống ngay: cơ thể chúng ta đọc bầu không khí cảm xúc bằng những tín hiệu rất giản dị qua hơi thở, vai và nét mặt.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học xã hội phạm vi công cộng (William McDougall, Boston: John W. Luce & Co., ấn bản 6 năm 1912 / gốc 1908, Internet Archive). Chỉ dùng để hiểu động lực của thói quen lặp lại, phản xạ cơ thể khi cảm nhận đồng cảm, giới hạn hiểu biết đương thời về khí chất, sự tách biệt giữa dịu dàng với đồng cảm và vai trò của tự chủ — không thay thế chẩn đoán y khoa hay đoán mệnh. Cấm đoán chắc suy nghĩ sâu kín chỉ qua phản xạ cơ thể nhất thời.",
+      "author_context": {
+        "era_vi": "Ấn bản thứ sáu Boston: John W. Luce & Co., 3/1912 (bản gốc 1908; Internet Archive)",
+        "authors_vi": "William McDougall (1912 / gốc 1908 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Hoạt động lặp đi lặp lại càng nhiều thì thói quen càng trở thành nguồn động lực mạnh mẽ; mỗi cảm xúc chính đều có biểu hiện cơ thể đặc trưng dễ khơi gợi phản hồi đồng cảm tức thì; khoa học đương thời mới chỉ chớm hiểu điều kiện của khí chất và cần dựa vào sinh lý học; cần tách rõ cảm xúc dịu dàng khỏi đồng cảm; tự chủ và tôn trọng quy tắc chung là nền tảng tổ chức xã hội; cảm xúc phức tạp là sự pha trộn của nhiều cảm xúc cơ bản.",
+        "polemical_target_vi": "Đánh đồng cảm giác thoảng qua với tính cách cố định, nhầm lẫn giữa dịu dàng cảm tính với đồng cảm thực sự và xem nhẹ sức mạnh của lặp lại thói quen."
+      }
+    },
+    {
+      "slug": "md-03-khim-ton-ve-khi-chat",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Khoa học mới chỉ chớm hiểu điều kiện của khí chất — phải tôn trọng giới hạn dữ kiện",
+      "title_zh": "Social Psychology · Limits on Temperament",
+      "primary_source_url": "https://archive.org/details/introductiontoso00mcdo_0",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "The truth is that we are only just beginning to gain some slight insight into the conditions of temperament, and progress in this respect must depend chiefly upon the progress of physiology.",
+      "summary_vi": "Lời nhắc khiêm tốn đắt giá của năm 1908 mà vẫn nguyên giá trị năm 2027: ai dám tuyên bố 'đọc trọn bản chất người chỉ qua gương mặt hay bàn tay' đều đang đi xa hơn rất nhiều so với bằng chứng khoa học thật.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học xã hội phạm vi công cộng (William McDougall, Boston: John W. Luce & Co., ấn bản 6 năm 1912 / gốc 1908, Internet Archive). Chỉ dùng để hiểu động lực của thói quen lặp lại, phản xạ cơ thể khi cảm nhận đồng cảm, giới hạn hiểu biết đương thời về khí chất, sự tách biệt giữa dịu dàng với đồng cảm và vai trò của tự chủ — không thay thế chẩn đoán y khoa hay đoán mệnh. Tuyệt đối tránh gán nhãn khí chất hay tính cách như chẩn đoán chắc chắn.",
+      "author_context": {
+        "era_vi": "Ấn bản thứ sáu Boston: John W. Luce & Co., 3/1912 (bản gốc 1908; Internet Archive)",
+        "authors_vi": "William McDougall (1912 / gốc 1908 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Hoạt động lặp đi lặp lại càng nhiều thì thói quen càng trở thành nguồn động lực mạnh mẽ; mỗi cảm xúc chính đều có biểu hiện cơ thể đặc trưng dễ khơi gợi phản hồi đồng cảm tức thì; khoa học đương thời mới chỉ chớm hiểu điều kiện của khí chất và cần dựa vào sinh lý học; cần tách rõ cảm xúc dịu dàng khỏi đồng cảm; tự chủ và tôn trọng quy tắc chung là nền tảng tổ chức xã hội; cảm xúc phức tạp là sự pha trộn của nhiều cảm xúc cơ bản.",
+        "polemical_target_vi": "Đánh đồng cảm giác thoảng qua với tính cách cố định, nhầm lẫn giữa dịu dàng cảm tính với đồng cảm thực sự và xem nhẹ sức mạnh của lặp lại thói quen."
+      }
+    },
+    {
+      "slug": "md-04-tach-diu-dang-khoi-dong-cam",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Cần phân biệt cảm xúc dịu dàng với khả năng đồng cảm thực sự để không hiểu nhầm",
+      "title_zh": "Social Psychology · Tender Emotion vs Sympathy",
+      "primary_source_url": "https://archive.org/details/introductiontoso00mcdo_0",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Sutherland, however, like Adam Smith and many other writers, has confused tender emotion with sympathy, a serious error of incomplete analysis, which Ribot has avoided.",
+      "summary_vi": "Một bài học sâu về đọc giao tiếp: người nói lời ngọt ngào chưa hẳn đang hiểu câu chuyện của bạn, và người ít biểu cảm bên ngoài vẫn có thể lắng nghe sâu sắc và hành động rất tử tế.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học xã hội phạm vi công cộng (William McDougall, Boston: John W. Luce & Co., ấn bản 6 năm 1912 / gốc 1908, Internet Archive). Chỉ dùng để hiểu động lực của thói quen lặp lại, phản xạ cơ thể khi cảm nhận đồng cảm, giới hạn hiểu biết đương thời về khí chất, sự tách biệt giữa dịu dàng với đồng cảm và vai trò của tự chủ — không thay thế chẩn đoán y khoa hay đoán mệnh. Kiểm chứng sự chân thành qua hành động cụ thể chứ không qua độ ngọt lời nói.",
+      "author_context": {
+        "era_vi": "Ấn bản thứ sáu Boston: John W. Luce & Co., 3/1912 (bản gốc 1908; Internet Archive)",
+        "authors_vi": "William McDougall (1912 / gốc 1908 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Hoạt động lặp đi lặp lại càng nhiều thì thói quen càng trở thành nguồn động lực mạnh mẽ; mỗi cảm xúc chính đều có biểu hiện cơ thể đặc trưng dễ khơi gợi phản hồi đồng cảm tức thì; khoa học đương thời mới chỉ chớm hiểu điều kiện của khí chất và cần dựa vào sinh lý học; cần tách rõ cảm xúc dịu dàng khỏi đồng cảm; tự chủ và tôn trọng quy tắc chung là nền tảng tổ chức xã hội; cảm xúc phức tạp là sự pha trộn của nhiều cảm xúc cơ bản.",
+        "polemical_target_vi": "Đánh đồng cảm giác thoảng qua với tính cách cố định, nhầm lẫn giữa dịu dàng cảm tính với đồng cảm thực sự và xem nhẹ sức mạnh của lặp lại thói quen."
+      }
+    },
+    {
+      "slug": "md-05-tu-chu-va-khuon-muc",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Khả năng tự chủ và tôn trọng quy tắc chung là nền tảng giữ đời sống xã hội hài hòa",
+      "title_zh": "Social Psychology · Self-Control & Order",
+      "primary_source_url": "https://archive.org/details/introductiontoso00mcdo_0",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "that power of self-control and law-abidingness which was the essential condition of the progress of social organisation.",
+      "summary_vi": "Đồng điệu trực tiếp với ngôn hữu đàn vũ, hành hữu phòng biểu của Tuân Tử: sự tự chủ bình tĩnh khi có bất đồng giúp mọi cuộc gặp giữ được tôn trọng và hướng tới giải pháp chung.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học xã hội phạm vi công cộng (William McDougall, Boston: John W. Luce & Co., ấn bản 6 năm 1912 / gốc 1908, Internet Archive). Chỉ dùng để hiểu động lực của thói quen lặp lại, phản xạ cơ thể khi cảm nhận đồng cảm, giới hạn hiểu biết đương thời về khí chất, sự tách biệt giữa dịu dàng với đồng cảm và vai trò của tự chủ — không thay thế chẩn đoán y khoa hay đoán mệnh. Tự chủ là điều tiết lành mạnh, không phải kìm nén đến kiệt sức.",
+      "author_context": {
+        "era_vi": "Ấn bản thứ sáu Boston: John W. Luce & Co., 3/1912 (bản gốc 1908; Internet Archive)",
+        "authors_vi": "William McDougall (1912 / gốc 1908 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Hoạt động lặp đi lặp lại càng nhiều thì thói quen càng trở thành nguồn động lực mạnh mẽ; mỗi cảm xúc chính đều có biểu hiện cơ thể đặc trưng dễ khơi gợi phản hồi đồng cảm tức thì; khoa học đương thời mới chỉ chớm hiểu điều kiện của khí chất và cần dựa vào sinh lý học; cần tách rõ cảm xúc dịu dàng khỏi đồng cảm; tự chủ và tôn trọng quy tắc chung là nền tảng tổ chức xã hội; cảm xúc phức tạp là sự pha trộn của nhiều cảm xúc cơ bản.",
+        "polemical_target_vi": "Đánh đồng cảm giác thoảng qua với tính cách cố định, nhầm lẫn giữa dịu dàng cảm tính với đồng cảm thực sự và xem nhẹ sức mạnh của lặp lại thói quen."
+      }
+    },
+    {
+      "slug": "md-06-cam-xuc-pha-tron-da-tang",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Cảm xúc phức tạp luôn là sự hòa trộn của nhiều cảm xúc gốc chứ không đơn sắc một chiều",
+      "title_zh": "Social Psychology · Complex Emotions",
+      "primary_source_url": "https://archive.org/details/introductiontoso00mcdo_0",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "the conception of a primary emotion, and the propriety of regarding each complex emotion as a fusion of two or more primary emotions, are not invalidated.",
+      "summary_vi": "Nhắc nhẹ mỗi khi nhìn một nét mặt trầm ngâm: con người có thể vừa vui vừa lo, vừa biết ơn vừa mệt mỏi cùng lúc — nên đừng bao giờ dán một nhãn đơn giản duy nhất lên biểu cảm của ai đó.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học xã hội phạm vi công cộng (William McDougall, Boston: John W. Luce & Co., ấn bản 6 năm 1912 / gốc 1908, Internet Archive). Chỉ dùng để hiểu động lực của thói quen lặp lại, phản xạ cơ thể khi cảm nhận đồng cảm, giới hạn hiểu biết đương thời về khí chất, sự tách biệt giữa dịu dàng với đồng cảm và vai trò của tự chủ — không thay thế chẩn đoán y khoa hay đoán mệnh. Tôn trọng chiều sâu cảm xúc con người; luôn hỏi nhẹ nhàng thay vì đoán định.",
+      "author_context": {
+        "era_vi": "Ấn bản thứ sáu Boston: John W. Luce & Co., 3/1912 (bản gốc 1908; Internet Archive)",
+        "authors_vi": "William McDougall (1912 / gốc 1908 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Hoạt động lặp đi lặp lại càng nhiều thì thói quen càng trở thành nguồn động lực mạnh mẽ; mỗi cảm xúc chính đều có biểu hiện cơ thể đặc trưng dễ khơi gợi phản hồi đồng cảm tức thì; khoa học đương thời mới chỉ chớm hiểu điều kiện của khí chất và cần dựa vào sinh lý học; cần tách rõ cảm xúc dịu dàng khỏi đồng cảm; tự chủ và tôn trọng quy tắc chung là nền tảng tổ chức xã hội; cảm xúc phức tạp là sự pha trộn của nhiều cảm xúc cơ bản.",
+        "polemical_target_vi": "Đánh đồng cảm giác thoảng qua với tính cách cố định, nhầm lẫn giữa dịu dàng cảm tính với đồng cảm thực sự và xem nhẹ sức mạnh của lặp lại thói quen."
+      }
+    }
+  ]
+}
