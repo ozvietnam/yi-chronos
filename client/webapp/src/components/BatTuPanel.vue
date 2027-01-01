@@ -17,7 +17,7 @@ import Adr0002PolyphonicCard from "./wiki/Adr0002PolyphonicCard.vue";
 import { useHexagramModal } from "../composables/useHexagramModal";
 import { openConceptPopup } from "../composables/useBatTuConceptPopup.js";
 import { muiCua } from "../lib/dongHo.js";
-import { buildPlainBatTuSummary, DUNG_THAN_PLAIN_LABELS, plainThapThan, plainThapThanHint } from "../lib/batTuPlainVi.js";
+import { buildPlainBatTuSummary, cachCucDualMetaphor, DUNG_THAN_PLAIN_LABELS, plainThapThan, plainThapThanHint } from "../lib/batTuPlainVi.js";
 
 // ── State ─────────────────────────────────────────────────────────────────────
 
@@ -516,6 +516,7 @@ let holisticSeq = 0;
 const plainSummary = computed(() => buildPlainBatTuSummary(batTuData.value));
 const seasonalPair = computed(() => holisticData.value?.hinh_tuong_mua || null);
 const threeBridge = computed(() => holisticData.value?.cau_noi_ba_mon || null);
+const cachCucDual = computed(() => cachCucDualMetaphor(batTuData.value?.cach_cuc?.cach_name));
 
 function cachCucPolarityClass(polarity) {
   if (!polarity) return "neutral";
@@ -949,6 +950,11 @@ const doiGio1943Note = computed(() => {
             <span class="cc-polarity" v-if="batTuData.extreme_pattern">cách phổ thông, để đối chiếu</span>
             <span class="cc-polarity" v-else-if="batTuData.cach_cuc.thau === false">sách để ngỏ, máy chọn</span>
           </header>
+          <div v-if="cachCucDual" class="bt-cachcuc-dual" data-test="battu-cachcuc-dual">
+            <p class="bt-dual-title"><strong>Lời đời thường:</strong> {{ cachCucDual.plainTitle }}</p>
+            <p class="bt-dual-line"><strong>Thiên nhiên:</strong> {{ cachCucDual.nature }}</p>
+            <p class="bt-dual-line"><strong>Đời sống 2027:</strong> {{ cachCucDual.modern }} — {{ cachCucDual.cue }}</p>
+          </div>
           <p class="cc-essence">{{ batTuData.cach_cuc.essence }}</p>
           <p class="dv-note"
             v-if="batTuData.cach_cuc.thau === false || (batTuData.cach_cuc.cung_lo && batTuData.cach_cuc.cung_lo.length)"
@@ -4507,6 +4513,21 @@ const doiGio1943Note = computed(() => {
 }
 .bt-img-guard {
   color: var(--read-text-dim);
+}
+.bt-cachcuc-dual {
+  margin: 0.45rem 0 0.55rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: 8px;
+  border: 1px solid var(--read-border);
+  background: var(--read-bg-soft);
+  display: grid;
+  gap: 0.2rem;
+}
+.bt-cachcuc-dual p {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--read-text);
 }
 .bt-plain-spectrum {
   margin-top: 0.75rem;

@@ -840,6 +840,12 @@ describe("BatTuPanel: năm mục đời sống", () => {
     expect(drawer.textContent).toContain("Tầng 3 · Đối chiếu thuật ngữ Hán–Việt");
     expect(drawer.querySelectorAll(".bt-glossary-btn").length).toBeGreaterThan(0);
 
+    // Thẻ Cách cục có cặp hình tượng kép (Thiên nhiên + Đời sống 2027)
+    const dualCard = host.querySelector('[data-test="battu-cachcuc-dual"]');
+    expect(dualCard).not.toBeNull();
+    expect(dualCard.textContent).toContain("Thiên nhiên:");
+    expect(dualCard.textContent).toContain("Đời sống 2027:");
+
     // Tiêu đề Dụng thần đảo sang đời thường
     expect(host.textContent).toContain("Hành giúp cân bằng");
     expect(canhBao, canhBao.join("\n")).toEqual([]);

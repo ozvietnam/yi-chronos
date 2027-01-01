@@ -316,3 +316,87 @@ export function buildPlainBatTuSummary(batTuData) {
       "Đọc đồng dạng để hiểu xu hướng năng lượng và giữ cân bằng — không xếp hạng hơn–kém hay đoán trước số phận. Mọi thuật ngữ cổ thư được giữ ở mục mở rộng bên dưới.",
   };
 }
+
+const NHAN_METAPHOR = Object.freeze({
+  plainTitle: "Nội lực mạnh cần bộ điều tiết",
+  nature: "Dòng lũ mùa mưa cần đê dẫn hướng",
+  modern: "Động cơ công suất cao cần bộ phanh chuẩn",
+  cue: "Đặt mục tiêu cụ thể và lịch nghỉ rõ ràng để giữ thế cân bằng.",
+});
+
+/**
+ * Cặp hình tượng kép (Thiên nhiên + Đời sống hiện đại 2027) cho Cách cục (ADR-0054).
+ * Không dùng ẩn dụ phong kiến, không xếp hạng sang–hèn, không đoán vận (ADR-0037).
+ * Bao phủ đủ 10 nhãn phổ thông của engine/bat_tu/cach_cuc.py (kể cả Kình Dương cách) và 2 tên gọi biến thể.
+ */
+export const CACH_CUC_DUAL_METAPHOR_VI = Object.freeze({
+  "Chính Quan": Object.freeze({
+    plainTitle: "Điều phối theo khuôn khổ rõ",
+    nature: "Dòng kênh dẫn nước thẳng tắp qua cánh đồng",
+    modern: "Hệ điều phối giao thông đúng nhịp",
+    cue: "Giữ cam kết minh bạch và chừa khoảng linh hoạt khi hoàn cảnh đổi.",
+  }),
+  "Thất Sát": Object.freeze({
+    plainTitle: "Phản ứng nhanh dưới áp lực cao",
+    nature: "Con sóng dốc vượt qua ghềnh đá",
+    modern: "Đội phản ứng nhanh xử lý sự cố",
+    cue: "Cần quy trình rõ và khoảng nghỉ đều sau mỗi đợt căng kéo dài.",
+  }),
+  "Thực Thần": Object.freeze({
+    plainTitle: "Tạo thành phẩm đều và bền",
+    nature: "Mạch suối nhỏ nuôi ruộng xanh quanh mùa",
+    modern: "Xưởng thủ công giữ chất lượng ổn định",
+    cue: "Ưu tiên nhịp tay đều đặn thay vì chạy nóng rồi hụt hơi.",
+  }),
+  "Thương Quan": Object.freeze({
+    plainTitle: "Sáng tạo và mở lối mới",
+    nature: "Dòng thác rẽ lối mở khe suối lạ",
+    modern: "Phòng thí nghiệm thiết kế mẫu thử",
+    cue: "Gắn ý tưởng mới với tiêu chí kiểm chứng để dễ đi vào thực tế.",
+  }),
+  "Chính Tài": Object.freeze({
+    plainTitle: "Quản lý nguồn lực bền chắc",
+    nature: "Kho thóc gọn gàng sau vụ mùa chắc",
+    modern: "Hệ quản lý ngân sách theo kế hoạch",
+    cue: "Tôn trọng kỷ luật tích lũy và rà soát chi tiêu định kỳ.",
+  }),
+  "Thiên Tài": Object.freeze({
+    plainTitle: "Nhạy với cơ hội rộng mở",
+    nature: "Cơn gió rộng đưa buồm vượt vịnh lớn",
+    modern: "Mạng kết nối cơ hội và dòng chảy mới",
+    cue: "Chọn trọng tâm rõ để tránh dàn trải nguồn lực ra nhiều phía.",
+  }),
+  "Chính Ấn": Object.freeze({
+    plainTitle: "Học sâu và bồi đắp nền tảng",
+    nature: "Rừng già giữ nước nuôi mạch nguồn",
+    modern: "Thư viện nền tảng và trạm sạc bền",
+    cue: "Chuyển hóa kiến thức đã đọc thành sản phẩm nhỏ đều tay.",
+  }),
+  "Thiên Ấn": Object.freeze({
+    plainTitle: "Tự nghiên cứu theo góc riêng",
+    nature: "Mạch nước ngầm chảy riêng dưới tầng đá",
+    modern: "Nhóm nghiên cứu độc lập chuyên sâu",
+    cue: "Chia sẻ sớm bản nháp để nhận phản hồi thực tế trước khi khép kín.",
+  }),
+  "Kiến Lộc": Object.freeze({
+    plainTitle: "Tự chủ bằng tay nghề riêng",
+    nature: "Thân cây vững đứng giữa đồi thoáng",
+    modern: "Chuyên gia tự vận hành nhịp làm việc",
+    cue: "Rèn thêm kỹ năng phối hợp để đi xa cùng đội nhóm.",
+  }),
+  "Kình Dương": NHAN_METAPHOR,
+  "Nguyệt Nhẫn": NHAN_METAPHOR,
+  "Dương Nhẫn": NHAN_METAPHOR,
+});
+
+/** Tra cặp hình tượng kép (Thiên nhiên + Hiện đại 2027) từ tên Cách cục của máy. */
+export function cachCucDualMetaphor(cachName) {
+  const clean = String(cachName || "").replace(/\s*\([^)]+\)\s*$/, "").trim();
+  if (!clean) return null;
+  for (const [key, entry] of Object.entries(CACH_CUC_DUAL_METAPHOR_VI)) {
+    if (clean.includes(key)) {
+      return { key, ...entry };
+    }
+  }
+  return null;
+}
