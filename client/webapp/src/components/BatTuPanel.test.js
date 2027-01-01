@@ -858,7 +858,12 @@ describe("BatTuPanel: năm mục đời sống", () => {
         const holPayload = {
           holistic: {
             gio_mat_troi_that: { summary_vi: "Giờ Mặt Trời thật giữ nguyên khung giờ Thìn." },
-            combo_checks: { summary_vi: "Tổ hợp có cặp trụ liền kề kéo ngược nhau — nên giữ nhịp nghỉ rõ." },
+            combo_checks: {
+              summary_vi: "Tổ hợp có cặp trụ liền kề kéo ngược nhau — nên giữ nhịp nghỉ rõ.",
+              luc_hop: [{ label: "Mão–Tuất", element_vi: "Hỏa" }],
+              ngu_hop_can: [{ label: "Giáp–Kỷ", element_vi: "Thổ" }],
+              tu_hinh: [{ branch: "Dậu", count: 2 }],
+            },
             hinh_tuong_mua: {
               title_vi: "Sông lớn ra biển vào giữa hè nắng gắt cần mạch ngầm nửa đêm tiếp sức để dòng không cạn",
               scene_vi: "Giữa hè nắng đỉnh, cần khoảng nghỉ sâu để nạp lại nội lực.",
@@ -935,6 +940,14 @@ describe("BatTuPanel: năm mục đời sống", () => {
       expect(box.textContent).toContain("Trạm thủy điện cao áp nắng đứng");
       expect(box.textContent).toContain("Giờ Mặt Trời thật giữ nguyên khung giờ Thìn.");
       expect(box.textContent).toContain("Tổ hợp 4 trụ:");
+
+      // Chip hòa giải & tự lặp chi (holistic_verifier v3, Đợt 305)
+      const chips = [...h.querySelectorAll('[data-test="battu-combo-chips"] .bt-combo-chip')].map((el) => el.textContent.trim());
+      expect(chips).toEqual([
+        "Chi hòa giải: Mão–Tuất (Hỏa)",
+        "Can kết nối: Giáp–Kỷ (Thổ)",
+        "Tự lặp chi: Dậu (×2)",
+      ]);
 
       // Nhãn đời thường Vòng Trường Sinh + chú thích trấn an không trùng lặp cho "Bệnh"
       const tsLabels = [...h.querySelectorAll('[data-test="battu-truongsinh-plain"]')].map((el) => el.textContent.trim());

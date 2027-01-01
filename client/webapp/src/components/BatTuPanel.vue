@@ -539,6 +539,21 @@ const thanSatPlainMap = computed(() => holisticData.value?.than_sat_plain || {})
 const napAmPlain = computed(() => holisticData.value?.nap_am_plain || null);
 const tietKhiPlain = computed(() => holisticData.value?.tiet_khi_plain || null);
 const chiGioPlain = computed(() => holisticData.value?.chi_gio_plain || null);
+const comboChips = computed(() => {
+  const cc = holisticData.value?.combo_checks;
+  if (!cc) return [];
+  const chips = [];
+  for (const h of cc.luc_hop || []) {
+    if (h?.label && h?.element_vi) chips.push(`Chi hòa giải: ${h.label} (${h.element_vi})`);
+  }
+  for (const n of cc.ngu_hop_can || []) {
+    if (n?.label && n?.element_vi) chips.push(`Can kết nối: ${n.label} (${n.element_vi})`);
+  }
+  for (const t of cc.tu_hinh || []) {
+    if (t?.branch && t?.count) chips.push(`Tự lặp chi: ${t.branch} (×${t.count})`);
+  }
+  return chips;
+});
 const truongSinhCalmItems = computed(() => {
   const pillars = batTuData.value?.truong_sinh?.pillars || {};
   const map = truongSinhPlainMap.value;
@@ -786,6 +801,9 @@ const doiGio1943Note = computed(() => {
           </p>
           <p v-if="holisticData?.combo_checks?.summary_vi" class="bt-img-combos" data-test="battu-combo-checks">
             <strong>Tổ hợp 4 trụ:</strong> {{ holisticData.combo_checks.summary_vi }}
+          </p>
+          <p v-if="comboChips.length" class="bt-combo-chips" data-test="battu-combo-chips">
+            <span v-for="(chip, idx) in comboChips" :key="idx" class="bt-combo-chip">{{ chip }}</span>
           </p>
           <p v-if="tietKhiPlain" class="bt-img-tietkhi" data-test="battu-tietkhi-plain">
             <strong>Tiết khí sinh ({{ tietKhiPlain.name_vi }}):</strong> {{ tietKhiPlain.tuong_thien_nhien }} · Đời sống 2027: {{ tietKhiPlain.tuong_doi_song_hien_dai }}. {{ tietKhiPlain.nhip_sinh_hoat }} <small class="bt-img-guard">(không thay thế y khoa)</small>
@@ -4618,6 +4636,22 @@ const doiGio1943Note = computed(() => {
 .bt-thansat-plain .bt-ts-cue {
   margin-top: 0.15rem;
   color: var(--read-text-dim);
+}
+.bt-combo-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.1rem 0 0.2rem;
+}
+.bt-combo-chip {
+  display: inline-block;
+  padding: 0.12rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--read-border);
+  background: var(--read-bg-soft);
+  color: var(--read-text-dim);
+  font-size: 0.76rem;
+  line-height: 1.35;
 }
 .bt-plain-spectrum {
   margin-top: 0.75rem;

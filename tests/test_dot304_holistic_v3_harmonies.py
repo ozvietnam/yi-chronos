@@ -66,3 +66,12 @@ def test_calm_balanced_chart_has_no_false_harmonies_or_self_punish() -> None:
     assert combos["luc_hop"] == []
     assert combos["ngu_hop_can"] == []
     assert combos["tu_hinh"] == []
+
+
+def test_ngu_hop_can_pairs_stay_in_parity_with_cach_cuc_table() -> None:
+    from engine.bat_tu.cach_cuc import NGU_HOP_HOA
+    from engine.bat_tu.holistic_verifier import _NGU_HOP_CAN_PAIRS
+
+    local_map = {pair: el for pair, el, _ in _NGU_HOP_CAN_PAIRS}
+    assert local_map == NGU_HOP_HOA
+    assert len(local_map) == 5
