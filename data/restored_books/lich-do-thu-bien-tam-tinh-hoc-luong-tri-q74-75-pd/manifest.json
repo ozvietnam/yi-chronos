@@ -1,0 +1,25 @@
+{
+  "book_id": "lich-do-thu-bien-tam-tinh-hoc-luong-tri-q74-75-pd",
+  "title_vi": "Đồ Thư Biên Quyển 74–75 (Tâm Học · Tính Học & Biện Chứng Lương Tri Tống – Minh)",
+  "title_orig": "Do Thu Bien Quyen 74-75 (Tam Hoc - Tinh Hoc & Bien Chung Luong Tri Tong - Minh)",
+  "author": "Chương Hoàng",
+  "author_vi": "Chương Hoàng (Minh) biên soạn · Khâm Định Tứ Khố Toàn Thư",
+  "era_vi": "Minh (Đồ Thư Biên · Tử Bộ Loại Thư Loại)",
+  "school": "phong_thuy",
+  "subject_id": "lich_phong_thuy",
+  "source_edition": "Đồ Thư Biên (Khâm Định Tứ Khố Toàn Thư · Quyển 74–75)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Đồ Thư Biên Quyển 74–75 của Chương Hoàng trên bản Khâm Định Tứ Khố Toàn Thư: gộp chung đạt 31.615 ký tự (31.617 gồm xuống dòng cuối từng tệp) trên 126 dòng với 31.472 chữ Hán (Q.74 dài 13.324 ký tự / 66 dòng / 13.242 chữ Hán gồm 13.218 thông dụng, 23 mở rộng A, 1 mở rộng B và 1 ô vuông khuyết chữ ở quẻ Khảm; Q.75 dài 18.291 ký tự / 60 dòng / 18.230 chữ Hán gồm 18.155 thông dụng, 69 mở rộng A, 6 mở rộng B và 0 ô vuông khuyết chữ). Hệ thống hóa quẻ Khảm Tâm Học, Cổ Kim Thuyết Tâm (Liêm Khê – Nhị Trình – Trương Hoành Cừ – Thiệu Tử – Chu Tử – Lục Tượng Sơn – Dương Kính Trọng – Minh Nho Tiết – Ngô – Bạch Sa – Kính Trai – Dương Minh), Lã Cân Thạch Tứ Tượng Phùng Nguyên, Bình Đán chi tức, công phá thuyết Khí Chất chi Tính và Tâm Tính Tổng Luận – Nhất Kỷ của Chương Hoàng. Tủ sách Lịch Pháp – Phong Thủy & Dưỡng Sinh.",
+  "bytes_utf8": 33174
+}
