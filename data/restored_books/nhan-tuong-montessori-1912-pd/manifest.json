@@ -1,0 +1,21 @@
+{
+  "book_id": "nhan-tuong-montessori-1912-pd",
+  "title_vi": "Montessori · Phương Pháp (1912)",
+  "title_orig": "The Montessori Method (1912 / orig. 1909)",
+  "author": "Maria Montessori (1912 · Song ngữ Anh–Việt)",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "en",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-montessori-1912-v1.0.pdf",
+  "sources_http_200": [
+    "https://archive.org/details/cu31924032538500"
+  ],
+  "monograph_count": 6,
+  "total_pages": 9,
+  "pdf_pages": 9,
+  "pdf_bytes": 268913,
+  "chars": 5890
+}

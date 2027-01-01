@@ -450,6 +450,8 @@ BOOK_TITLES = {
     "nhan-tuong-john-muir-1909-pd": "John Muir · Vườn Quốc Gia Của Chúng Ta (1909 / ©1901 · Boston & New York)",
     "nhan-tuong-quan-tu-tam-thuat-ha-pd": "Quản Tử · Tâm Thuật Hạ — Nội Đức, Khí Hiền Hòa & Sinh Lực Thông Suốt (Wikisource)",
     "nhan-tuong-rousseau-1892-pd": "Jean-Jacques Rousseau · Émile (©1892 / in lại 1918 · New York & London)",
+    "nhan-tuong-hoai-nam-tu-nguyen-dao-pd": "Hoài Nam Tử · Nguyên Đạo Huấn — Nước Đục Tự Trong, Gương Nước & Không Tranh (Wikisource)",
+    "nhan-tuong-montessori-1912-pd": "Maria Montessori · Phương Pháp Montessori (1912 / gốc 1909 · New York)",
     # Tổng tập thực chứng tự chủ (PUBLIC-DOMAIN, 100% nghiên cứu YI-Chronos — 6/6 PDF)
     "bat-tu-thuc-chung-tong-hop": "Bát Tự Thực Chứng — Tổng Tập 40 Chuyên Khảo (v15.0)",
     "trach-nhat-xong-dat-tet-2027": "Trạch Nhật, Xuất Hành & Xông Đất Tết Đinh Mùi 2027 (Thực Chứng)",
@@ -749,6 +751,8 @@ BOOK_CATEGORIES = {
     "nhan-tuong-john-muir-1909-pd": "Nhân Tướng Học",
     "nhan-tuong-quan-tu-tam-thuat-ha-pd": "Nhân Tướng Học",
     "nhan-tuong-rousseau-1892-pd": "Nhân Tướng Học",
+    "nhan-tuong-hoai-nam-tu-nguyen-dao-pd": "Nhân Tướng Học",
+    "nhan-tuong-montessori-1912-pd": "Nhân Tướng Học",
     "bat-tu-thuc-chung-tong-hop": "Tứ Trụ — Bát Tự",
     "trach-nhat-xong-dat-tet-2027": "Lịch — Phong Thuỷ",
 }

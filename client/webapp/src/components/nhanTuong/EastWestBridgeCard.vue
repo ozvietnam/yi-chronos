@@ -1283,6 +1283,17 @@ const BRIDGES = [
     westView: "Che chở tâm trí khỏi sai lầm trước khi nhồi lý thuyết, nêu rõ lý lẽ để người đọc tự cân nhắc và tôn trọng đúng nhịp lớn.",
     action: "Bật chế độ yên lặng 45 phút mỗi sáng để giữ giác quan thông thoáng, rồi trò chuyện bằng giọng chậm ấm suốt cả ngày.",
   },
+  {
+    id: "nguyen-dao-montessori-1912",
+    short: "Gương nước & Quan sát tôn trọng",
+    eastSource: "Hoài Nam Tử · Nguyên Đạo Huấn",
+    eastQuote: "“Nước đục lắng yên sẽ tự trong; mặt gương nước không đặt sẵn mưu tính nên phản chiếu trung thực mọi hình dáng.”",
+    eastView: "Thuận theo quy luật tự nhiên, linh hoạt bên ngoài mà chân thật bên trong và tránh tranh hơn thua làm xáo động thần thái.",
+    westSource: "Maria Montessori (1912)",
+    westQuote: "“Kỷ luật bền vững phải nảy nở từ tự do tự giác; quan sát mỗi người bằng sự tôn trọng, lòng thương và tò mò trân trọng.”",
+    westView: "Yên lặng đẹp nhất không đến từ áp đặt; tránh làm đối phương sợ sai để giữ trọn trạng thái tự nhiên và rèn cử chỉ thăng bằng tự chủ.",
+    action: "Trong hôm nay, đi chậm hơn một chút, lắng nghe hết câu trước khi góp ý và lùi lại 10 phút im lặng khi tâm trí rối.",
+  },
 ];
 
 const selectedId = ref("fold");

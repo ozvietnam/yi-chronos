@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-montessori-1912-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn từ The Montessori Method (1912, bản gốc tiếng Ý 1909) về quan sát tôn trọng, kỷ luật tự giác, tự lập, yên lặng tự nguyện và cử chỉ tự chủ.",
+  "monographs": [
+    {
+      "slug": "mm-01-quan-sat-bang-ton-trong-va-thien-y",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Quan sát con người bằng sự tôn trọng, lòng thương và sự tò mò trân trọng",
+      "title_zh": "The Montessori Method · Respectful Observation",
+      "primary_source_url": "https://archive.org/details/cu31924032538500",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "With a mixture of respect and love, of sacred curiosity and of a desire to achieve this spiritual greatness, he sets himself to observe every manifestation of this little child.",
+      "summary_vi": "Hô ứng trực tiếp với mặt gương nước không định kiến của Hoài Nam Tử (#233): cùng một ánh nhìn nhưng khi mang theo thiện ý và sự tôn trọng, ta thấy được những nét tinh tế mà cái nhìn soi mói không bao giờ nhận ra.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu giáo dục khoa học phạm vi công cộng Hoa Kỳ trước 1929 (Maria Montessori, bản dịch Anne E. George, Frederick A. Stokes Company, tháng 4/1912, bản gốc tiếng Ý 1909, Cornell University Library / Internet Archive). Chỉ dùng để suy ngẫm về cách quan sát bằng sự tôn trọng và tò mò lành mạnh, kỷ luật nảy nở từ tự do tự giác, sự tự lập tạo nên bình an, yên lặng không do áp đặt, tránh làm người đối diện căng thẳng vì sợ sai và rèn cử chỉ đĩnh đạc tự chủ — không thay thế chẩn đoán y khoa hay đoán mệnh. Trước khi đưa ra bất kỳ nhận xét nào, giữ thiện ý và bỏ qua ấn tượng phân biệt bề ngoài.",
+      "author_context": {
+        "era_vi": "Ấn bản Frederick A. Stokes Company, New York: tháng 4/1912 (bản gốc Ý 1909 · IA Cornell · phạm vi công cộng Hoa Kỳ trước 1929)",
+        "authors_vi": "Maria Montessori (1912 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Người quan sát thực thụ nhìn nhận mỗi biểu hiện với sự tôn trọng, tình thương và lòng tò mò trân trọng; kỷ luật bền vững phải nảy nở từ tự do tự giác chứ không từ ép buộc; không ai thật sự tự do nếu chưa biết tự lập; sự ngồi yên lặng lẽ đẹp đẽ nhất là kết quả của một bài học tự nguyện chứ không phải sự áp đặt; tránh làm người học căng thẳng vì sợ mình làm sai để giữ nguyên trạng thái tự nhiên khi quan sát; cử chỉ nhẹ nhàng, thăng bằng và tự chủ lớn lên qua từng bước thực hành vừa sức.",
+        "polemical_target_vi": "Quan sát lạnh lùng đầy phán xét, kỷ luật gò bó bằng mệnh lệnh và nỗi sợ, làm giúp quá mức tước đi sự tự lập, sửa lỗi thô bạo khiến người đối diện thu mình căng cứng và vội đánh giá dáng điệu chưa qua thực hành."
+      }
+    },
+    {
+      "slug": "mm-02-ky-luat-den-tu-tu-do-tu-giac",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Kỷ luật bền vững phải nảy nở từ sự tự do tự giác thay vì sự kìm kẹp bên ngoài",
+      "title_zh": "The Montessori Method · Discipline Through Liberty",
+      "primary_source_url": "https://archive.org/details/cu31924032538500",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Discipline must come through liberty.",
+      "summary_vi": "Năm chữ ngắn gọn gói trọn sức sống hiện đại: một thói quen ngủ sớm, giữ tư thế đẹp hay lắng nghe sâu chỉ thực sự thấm vào thần thái khi ta tự chọn nó với tinh thần tự do.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu giáo dục khoa học phạm vi công cộng Hoa Kỳ trước 1929 (Maria Montessori, bản dịch Anne E. George, Frederick A. Stokes Company, tháng 4/1912, bản gốc tiếng Ý 1909, Cornell University Library / Internet Archive). Chỉ dùng để suy ngẫm về cách quan sát bằng sự tôn trọng và tò mò lành mạnh, kỷ luật nảy nở từ tự do tự giác, sự tự lập tạo nên bình an, yên lặng không do áp đặt, tránh làm người đối diện căng thẳng vì sợ sai và rèn cử chỉ đĩnh đạc tự chủ — không thay thế chẩn đoán y khoa hay đoán mệnh. Đổi câu 'mình phải làm' thành 'mình chọn thử làm trong 7 ngày' để giảm cảm giác gò ép.",
+      "author_context": {
+        "era_vi": "Ấn bản Frederick A. Stokes Company, New York: tháng 4/1912 (bản gốc Ý 1909 · IA Cornell · phạm vi công cộng Hoa Kỳ trước 1929)",
+        "authors_vi": "Maria Montessori (1912 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Người quan sát thực thụ nhìn nhận mỗi biểu hiện với sự tôn trọng, tình thương và lòng tò mò trân trọng; kỷ luật bền vững phải nảy nở từ tự do tự giác chứ không từ ép buộc; không ai thật sự tự do nếu chưa biết tự lập; sự ngồi yên lặng lẽ đẹp đẽ nhất là kết quả của một bài học tự nguyện chứ không phải sự áp đặt; tránh làm người học căng thẳng vì sợ mình làm sai để giữ nguyên trạng thái tự nhiên khi quan sát; cử chỉ nhẹ nhàng, thăng bằng và tự chủ lớn lên qua từng bước thực hành vừa sức.",
+        "polemical_target_vi": "Quan sát lạnh lùng đầy phán xét, kỷ luật gò bó bằng mệnh lệnh và nỗi sợ, làm giúp quá mức tước đi sự tự lập, sửa lỗi thô bạo khiến người đối diện thu mình căng cứng và vội đánh giá dáng điệu chưa qua thực hành."
+      }
+    },
+    {
+      "slug": "mm-03-tu-do-gan-lien-voi-tu-lap",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Không ai có thể thật sự tự do khi chưa rèn được khả năng tự lập vững vàng",
+      "title_zh": "The Montessori Method · Independence",
+      "primary_source_url": "https://archive.org/details/cu31924032538500",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "No one can be free unless he is independent:",
+      "summary_vi": "Tự lập trong từng việc nhỏ mỗi ngày — tự chăm giấc ngủ, bữa ăn, góc làm việc và cảm xúc — là nền tảng vững nhất tạo nên dáng đứng tự tin và giọng nói có trọng lượng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu giáo dục khoa học phạm vi công cộng Hoa Kỳ trước 1929 (Maria Montessori, bản dịch Anne E. George, Frederick A. Stokes Company, tháng 4/1912, bản gốc tiếng Ý 1909, Cornell University Library / Internet Archive). Chỉ dùng để suy ngẫm về cách quan sát bằng sự tôn trọng và tò mò lành mạnh, kỷ luật nảy nở từ tự do tự giác, sự tự lập tạo nên bình an, yên lặng không do áp đặt, tránh làm người đối diện căng thẳng vì sợ sai và rèn cử chỉ đĩnh đạc tự chủ — không thay thế chẩn đoán y khoa hay đoán mệnh. Mỗi ngày tự hoàn tất 1 việc chăm sóc bản thân gọn gàng trước khi mở tin tức công việc.",
+      "author_context": {
+        "era_vi": "Ấn bản Frederick A. Stokes Company, New York: tháng 4/1912 (bản gốc Ý 1909 · IA Cornell · phạm vi công cộng Hoa Kỳ trước 1929)",
+        "authors_vi": "Maria Montessori (1912 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Người quan sát thực thụ nhìn nhận mỗi biểu hiện với sự tôn trọng, tình thương và lòng tò mò trân trọng; kỷ luật bền vững phải nảy nở từ tự do tự giác chứ không từ ép buộc; không ai thật sự tự do nếu chưa biết tự lập; sự ngồi yên lặng lẽ đẹp đẽ nhất là kết quả của một bài học tự nguyện chứ không phải sự áp đặt; tránh làm người học căng thẳng vì sợ mình làm sai để giữ nguyên trạng thái tự nhiên khi quan sát; cử chỉ nhẹ nhàng, thăng bằng và tự chủ lớn lên qua từng bước thực hành vừa sức.",
+        "polemical_target_vi": "Quan sát lạnh lùng đầy phán xét, kỷ luật gò bó bằng mệnh lệnh và nỗi sợ, làm giúp quá mức tước đi sự tự lập, sửa lỗi thô bạo khiến người đối diện thu mình căng cứng và vội đánh giá dáng điệu chưa qua thực hành."
+      }
+    },
+    {
+      "slug": "mm-04-yen-lang-la-su-tu-nguyen-khong-ap-dat",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Sự ngồi yên lắng đọng là kết quả của bài học tự nguyện chứ không do áp đặt",
+      "title_zh": "The Montessori Method · Voluntary Stillness",
+      "primary_source_url": "https://archive.org/details/cu31924032538500",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "their remaining in their places, quiet and silent, is the result of a species of lesson, not an imposition.",
+      "summary_vi": "Đối chiếu hoàn hảo với nước đục tự trong và không tranh (#233): sự tĩnh lặng thật khiến cả căn phòng ấm và thư giãn; ngược lại, sự im lặng vì sợ hãi luôn hiện rõ nét căng trên vai và ánh mắt.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu giáo dục khoa học phạm vi công cộng Hoa Kỳ trước 1929 (Maria Montessori, bản dịch Anne E. George, Frederick A. Stokes Company, tháng 4/1912, bản gốc tiếng Ý 1909, Cornell University Library / Internet Archive). Chỉ dùng để suy ngẫm về cách quan sát bằng sự tôn trọng và tò mò lành mạnh, kỷ luật nảy nở từ tự do tự giác, sự tự lập tạo nên bình an, yên lặng không do áp đặt, tránh làm người đối diện căng thẳng vì sợ sai và rèn cử chỉ đĩnh đạc tự chủ — không thay thế chẩn đoán y khoa hay đoán mệnh. Phân biệt một không gian yên bình dễ chịu với sự im lặng gượng gạo khi trò chuyện.",
+      "author_context": {
+        "era_vi": "Ấn bản Frederick A. Stokes Company, New York: tháng 4/1912 (bản gốc Ý 1909 · IA Cornell · phạm vi công cộng Hoa Kỳ trước 1929)",
+        "authors_vi": "Maria Montessori (1912 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Người quan sát thực thụ nhìn nhận mỗi biểu hiện với sự tôn trọng, tình thương và lòng tò mò trân trọng; kỷ luật bền vững phải nảy nở từ tự do tự giác chứ không từ ép buộc; không ai thật sự tự do nếu chưa biết tự lập; sự ngồi yên lặng lẽ đẹp đẽ nhất là kết quả của một bài học tự nguyện chứ không phải sự áp đặt; tránh làm người học căng thẳng vì sợ mình làm sai để giữ nguyên trạng thái tự nhiên khi quan sát; cử chỉ nhẹ nhàng, thăng bằng và tự chủ lớn lên qua từng bước thực hành vừa sức.",
+        "polemical_target_vi": "Quan sát lạnh lùng đầy phán xét, kỷ luật gò bó bằng mệnh lệnh và nỗi sợ, làm giúp quá mức tước đi sự tự lập, sửa lỗi thô bạo khiến người đối diện thu mình căng cứng và vội đánh giá dáng điệu chưa qua thực hành."
+      }
+    },
+    {
+      "slug": "mm-05-khong-lam-nguoi-hoc-so-sai",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Tránh làm người đối diện căng thẳng vì sợ sai để giữ trọn trạng thái tự nhiên",
+      "title_zh": "The Montessori Method · Gentle Correction",
+      "primary_source_url": "https://archive.org/details/cu31924032538500",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "not to make the child feel that he has made a mistake, or that he is not understood,",
+      "summary_vi": "Lời nhắc nhân văn khi giao tiếp: nếu vội cắt ngang hay chê bai, đối phương sẽ tức khắc căng cứng và che đi bản chất thật; cảm giác được hiểu giúp thần thái mở ra chân thật nhất.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu giáo dục khoa học phạm vi công cộng Hoa Kỳ trước 1929 (Maria Montessori, bản dịch Anne E. George, Frederick A. Stokes Company, tháng 4/1912, bản gốc tiếng Ý 1909, Cornell University Library / Internet Archive). Chỉ dùng để suy ngẫm về cách quan sát bằng sự tôn trọng và tò mò lành mạnh, kỷ luật nảy nở từ tự do tự giác, sự tự lập tạo nên bình an, yên lặng không do áp đặt, tránh làm người đối diện căng thẳng vì sợ sai và rèn cử chỉ đĩnh đạc tự chủ — không thay thế chẩn đoán y khoa hay đoán mệnh. Nhắc lại điều mình vừa nghe được bằng lời dịu dàng trước khi chia sẻ góc nhìn riêng.",
+      "author_context": {
+        "era_vi": "Ấn bản Frederick A. Stokes Company, New York: tháng 4/1912 (bản gốc Ý 1909 · IA Cornell · phạm vi công cộng Hoa Kỳ trước 1929)",
+        "authors_vi": "Maria Montessori (1912 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Người quan sát thực thụ nhìn nhận mỗi biểu hiện với sự tôn trọng, tình thương và lòng tò mò trân trọng; kỷ luật bền vững phải nảy nở từ tự do tự giác chứ không từ ép buộc; không ai thật sự tự do nếu chưa biết tự lập; sự ngồi yên lặng lẽ đẹp đẽ nhất là kết quả của một bài học tự nguyện chứ không phải sự áp đặt; tránh làm người học căng thẳng vì sợ mình làm sai để giữ nguyên trạng thái tự nhiên khi quan sát; cử chỉ nhẹ nhàng, thăng bằng và tự chủ lớn lên qua từng bước thực hành vừa sức.",
+        "polemical_target_vi": "Quan sát lạnh lùng đầy phán xét, kỷ luật gò bó bằng mệnh lệnh và nỗi sợ, làm giúp quá mức tước đi sự tự lập, sửa lỗi thô bạo khiến người đối diện thu mình căng cứng và vội đánh giá dáng điệu chưa qua thực hành."
+      }
+    },
+    {
+      "slug": "mm-06-cu-chi-thang-bang-va-tu-chu",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Từng bước thực hành vừa sức giúp cử chỉ trở nên thăng bằng, đĩnh đạc và tự chủ",
+      "title_zh": "The Montessori Method · Poised Movement",
+      "primary_source_url": "https://archive.org/details/cu31924032538500",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "with movements that are poised and self-controlled.",
+      "summary_vi": "Khép lại cặp sách #117 bằng hình ảnh đời thường đẹp đẽ: phong thái tự tin không cần biểu diễn hay gồng vai; đi chậm một nhịp, đặt đồ vật nhẹ nhàng và thở đều đã đủ nâng hẳn thần sắc.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu giáo dục khoa học phạm vi công cộng Hoa Kỳ trước 1929 (Maria Montessori, bản dịch Anne E. George, Frederick A. Stokes Company, tháng 4/1912, bản gốc tiếng Ý 1909, Cornell University Library / Internet Archive). Chỉ dùng để suy ngẫm về cách quan sát bằng sự tôn trọng và tò mò lành mạnh, kỷ luật nảy nở từ tự do tự giác, sự tự lập tạo nên bình an, yên lặng không do áp đặt, tránh làm người đối diện căng thẳng vì sợ sai và rèn cử chỉ đĩnh đạc tự chủ — không thay thế chẩn đoán y khoa hay đoán mệnh. Thử đi chậm hơn 10 phần trăm và đặt đồ nhẹ tay trong một buổi sáng để cảm nhận độ êm.",
+      "author_context": {
+        "era_vi": "Ấn bản Frederick A. Stokes Company, New York: tháng 4/1912 (bản gốc Ý 1909 · IA Cornell · phạm vi công cộng Hoa Kỳ trước 1929)",
+        "authors_vi": "Maria Montessori (1912 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Người quan sát thực thụ nhìn nhận mỗi biểu hiện với sự tôn trọng, tình thương và lòng tò mò trân trọng; kỷ luật bền vững phải nảy nở từ tự do tự giác chứ không từ ép buộc; không ai thật sự tự do nếu chưa biết tự lập; sự ngồi yên lặng lẽ đẹp đẽ nhất là kết quả của một bài học tự nguyện chứ không phải sự áp đặt; tránh làm người học căng thẳng vì sợ mình làm sai để giữ nguyên trạng thái tự nhiên khi quan sát; cử chỉ nhẹ nhàng, thăng bằng và tự chủ lớn lên qua từng bước thực hành vừa sức.",
+        "polemical_target_vi": "Quan sát lạnh lùng đầy phán xét, kỷ luật gò bó bằng mệnh lệnh và nỗi sợ, làm giúp quá mức tước đi sự tự lập, sửa lỗi thô bạo khiến người đối diện thu mình căng cứng và vội đánh giá dáng điệu chưa qua thực hành."
+      }
+    }
+  ]
+}

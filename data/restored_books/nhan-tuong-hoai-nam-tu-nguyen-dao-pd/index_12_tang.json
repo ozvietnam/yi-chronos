@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-hoai-nam-tu-nguyen-dao-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn từ Hoài Nam Tử · Nguyên Đạo Huấn về nước đục tự trong, thuận nhịp tự nhiên, tâm gương nước không định kiến và linh hoạt giữ gốc.",
+  "monographs": [
+    {
+      "slug": "hnd-01-nuoc-duc-lang-yen-tu-trong",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Dòng nước đang đục chỉ cần để yên lắng lại thì tự nhiên sẽ dần trở nên trong suốt",
+      "title_zh": "原道訓 · 濁而徐清",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=淮南子/原道訓&oldid=2630005",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "原流泉浡，沖而徐盈，混混滑滑，濁而徐清。",
+      "summary_vi": "Một hình ảnh dịu dàng cho những ngày rối bời: cố khuấy thêm để tìm câu trả lời chỉ làm mọi thứ mờ hơn; cho cơ thể một giấc ngủ ngon và một khoảng lặng ngắn, cảm xúc và ánh mắt tự khắc trong lại.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Hoài Nam Tử · Nguyên Đạo Huấn, zh.wikisource.org). Chỉ dùng để suy ngẫm về cách nước đục lắng dần thành trong, thuận theo quy luật tự nhiên thay vì cưỡng ép, giữ tâm phẳng lặng như mặt gương nước không định kiến, bảo toàn sự tĩnh lặng gốc, hòa điệu bên ngoài mà không đánh mất lòng mình và tránh tranh hơn thua — không thay thế chẩn đoán y khoa hay đoán mệnh. Khi đang bực hay mệt, lùi lại 10 phút im lặng thay vì cố giải quyết ngay lúc nước còn đục.",
+      "author_context": {
+        "era_vi": "Tây Hán (Lưu An chủ biên · zh.wikisource.org, revid=2630005)",
+        "authors_vi": "Hoài Nam Tử · Nguyên Đạo Huấn (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Dòng suối rỗng thì đầy dần, nước đục lắng yên sẽ tự trong lại; mọi việc trong đời khó dùng cưỡng ép mà nên thuận theo quy luật tự nhiên; gương sáng và mặt nước phẳng không đặt sẵn mưu tính nên phản chiếu trung thực mọi hình dáng vuông tròn cong thẳng; con người vốn có nền tảng tĩnh lặng, chỉ bị khuấy động quá mức mới hao tổn sự yên ổn; người hiểu sâu hòa điệu với thay đổi bên ngoài nhưng bên trong không đánh mất sự chân thật; không tranh giành với vạn vật nên chẳng ai cần tranh giành lại.",
+        "polemical_target_vi": "Nóng vội ép nước trong ngay khi đang khuấy đục, dùng mẹo vặt cưỡng ép thay vì thuận nhịp tự nhiên, mang định kiến khi quan sát người khác và để xáo trộn bên ngoài đánh mất sự vững vàng bên trong."
+      }
+    },
+    {
+      "slug": "hnd-02-thuan-theo-quy-luat-tu-nhien",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Không dùng sức cưỡng ép gượng gạo mà khéo léo thuận theo quy luật tự nhiên",
+      "title_zh": "原道訓 · 因其自然而推之",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=淮南子/原道訓&oldid=2630005",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "是故天下之事，不可為也，因其自然而推之。",
+      "summary_vi": "Hô ứng trực tiếp với triết lý tự do tự giác và tôn trọng nhịp phát triển của Maria Montessori (#234): hỗ trợ đúng nhịp giúp người khác tự đứng vững, còn thúc ép thô bạo chỉ làm nảy sinh phản kháng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Hoài Nam Tử · Nguyên Đạo Huấn, zh.wikisource.org). Chỉ dùng để suy ngẫm về cách nước đục lắng dần thành trong, thuận theo quy luật tự nhiên thay vì cưỡng ép, giữ tâm phẳng lặng như mặt gương nước không định kiến, bảo toàn sự tĩnh lặng gốc, hòa điệu bên ngoài mà không đánh mất lòng mình và tránh tranh hơn thua — không thay thế chẩn đoán y khoa hay đoán mệnh. Đặt lịch sinh hoạt thuận theo giờ tỉnh táo tự nhiên của cơ thể thay vì ép thức khuya dậy sớm.",
+      "author_context": {
+        "era_vi": "Tây Hán (Lưu An chủ biên · zh.wikisource.org, revid=2630005)",
+        "authors_vi": "Hoài Nam Tử · Nguyên Đạo Huấn (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Dòng suối rỗng thì đầy dần, nước đục lắng yên sẽ tự trong lại; mọi việc trong đời khó dùng cưỡng ép mà nên thuận theo quy luật tự nhiên; gương sáng và mặt nước phẳng không đặt sẵn mưu tính nên phản chiếu trung thực mọi hình dáng vuông tròn cong thẳng; con người vốn có nền tảng tĩnh lặng, chỉ bị khuấy động quá mức mới hao tổn sự yên ổn; người hiểu sâu hòa điệu với thay đổi bên ngoài nhưng bên trong không đánh mất sự chân thật; không tranh giành với vạn vật nên chẳng ai cần tranh giành lại.",
+        "polemical_target_vi": "Nóng vội ép nước trong ngay khi đang khuấy đục, dùng mẹo vặt cưỡng ép thay vì thuận nhịp tự nhiên, mang định kiến khi quan sát người khác và để xáo trộn bên ngoài đánh mất sự vững vàng bên trong."
+      }
+    },
+    {
+      "slug": "hnd-03-guong-nuoc-phan-chieu-khong-dinh-kien",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Mặt nước phẳng và tấm gương sáng không cài sẵn mưu tính nên phản chiếu trung thực",
+      "title_zh": "原道訓 · 鏡水不設智故",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=淮南子/原道訓&oldid=2630005",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "夫鏡水之與形接也，不設智故，而方圓曲直弗能逃也。",
+      "summary_vi": "Tiêu chuẩn cao nhất của sự quan sát khách quan: bỏ qua dự đoán chủ quan trước khi gặp gỡ, đón nhận đúng điều người đối diện thể hiện qua lời nói và việc làm như mặt hồ yên phản chiếu mây trời.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Hoài Nam Tử · Nguyên Đạo Huấn, zh.wikisource.org). Chỉ dùng để suy ngẫm về cách nước đục lắng dần thành trong, thuận theo quy luật tự nhiên thay vì cưỡng ép, giữ tâm phẳng lặng như mặt gương nước không định kiến, bảo toàn sự tĩnh lặng gốc, hòa điệu bên ngoài mà không đánh mất lòng mình và tránh tranh hơn thua — không thay thế chẩn đoán y khoa hay đoán mệnh. Lắng nghe trọn câu chuyện của người đối diện trước khi bắt đầu phân tích hay góp ý.",
+      "author_context": {
+        "era_vi": "Tây Hán (Lưu An chủ biên · zh.wikisource.org, revid=2630005)",
+        "authors_vi": "Hoài Nam Tử · Nguyên Đạo Huấn (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Dòng suối rỗng thì đầy dần, nước đục lắng yên sẽ tự trong lại; mọi việc trong đời khó dùng cưỡng ép mà nên thuận theo quy luật tự nhiên; gương sáng và mặt nước phẳng không đặt sẵn mưu tính nên phản chiếu trung thực mọi hình dáng vuông tròn cong thẳng; con người vốn có nền tảng tĩnh lặng, chỉ bị khuấy động quá mức mới hao tổn sự yên ổn; người hiểu sâu hòa điệu với thay đổi bên ngoài nhưng bên trong không đánh mất sự chân thật; không tranh giành với vạn vật nên chẳng ai cần tranh giành lại.",
+        "polemical_target_vi": "Nóng vội ép nước trong ngay khi đang khuấy đục, dùng mẹo vặt cưỡng ép thay vì thuận nhịp tự nhiên, mang định kiến khi quan sát người khác và để xáo trộn bên ngoài đánh mất sự vững vàng bên trong."
+      }
+    },
+    {
+      "slug": "hnd-04-giu-nen-tinh-lang-ban-dau",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Con người vốn có nền tảng tĩnh lặng, chỉ bị kích động quá mức mới hao tổn",
+      "title_zh": "原道訓 · 人生而靜天之性也",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=淮南子/原道訓&oldid=2630005",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "人生而靜，天之性也。感而後動，性之害也。",
+      "summary_vi": "Nét căng nơi chân mày hay tiếng thở gấp không phải bản chất cố hữu mà là dấu hiệu phản xạ trước kích thích kéo dài; bớt lao theo kích thích tức thời giúp năng lượng trở về trạng thái ổn định.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Hoài Nam Tử · Nguyên Đạo Huấn, zh.wikisource.org). Chỉ dùng để suy ngẫm về cách nước đục lắng dần thành trong, thuận theo quy luật tự nhiên thay vì cưỡng ép, giữ tâm phẳng lặng như mặt gương nước không định kiến, bảo toàn sự tĩnh lặng gốc, hòa điệu bên ngoài mà không đánh mất lòng mình và tránh tranh hơn thua — không thay thế chẩn đoán y khoa hay đoán mệnh. Giảm thói quen mở điện thoại ngay khi thức dậy để bảo vệ sự yên tĩnh đầu ngày.",
+      "author_context": {
+        "era_vi": "Tây Hán (Lưu An chủ biên · zh.wikisource.org, revid=2630005)",
+        "authors_vi": "Hoài Nam Tử · Nguyên Đạo Huấn (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Dòng suối rỗng thì đầy dần, nước đục lắng yên sẽ tự trong lại; mọi việc trong đời khó dùng cưỡng ép mà nên thuận theo quy luật tự nhiên; gương sáng và mặt nước phẳng không đặt sẵn mưu tính nên phản chiếu trung thực mọi hình dáng vuông tròn cong thẳng; con người vốn có nền tảng tĩnh lặng, chỉ bị khuấy động quá mức mới hao tổn sự yên ổn; người hiểu sâu hòa điệu với thay đổi bên ngoài nhưng bên trong không đánh mất sự chân thật; không tranh giành với vạn vật nên chẳng ai cần tranh giành lại.",
+        "polemical_target_vi": "Nóng vội ép nước trong ngay khi đang khuấy đục, dùng mẹo vặt cưỡng ép thay vì thuận nhịp tự nhiên, mang định kiến khi quan sát người khác và để xáo trộn bên ngoài đánh mất sự vững vàng bên trong."
+      }
+    },
+    {
+      "slug": "hnd-05-ben-ngoai-linh-hoat-ben-trong-khong-mat",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Bên ngoài linh hoạt hòa điệu cùng hoàn cảnh nhưng bên trong vẫn giữ sự chân thật",
+      "title_zh": "原道訓 · 外與物化內不失情",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=淮南子/原道訓&oldid=2630005",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "故達於道者，不以人易天，外與物化，而內不失其情。",
+      "summary_vi": "Đẹp và hiện đại: ta hoàn toàn có thể cởi mở, lịch sự, thích nghi tốt với môi trường làm việc đa dạng mà vẫn giữ trọn nguyên tắc tử tế và giọng điệu thật của chính mình.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Hoài Nam Tử · Nguyên Đạo Huấn, zh.wikisource.org). Chỉ dùng để suy ngẫm về cách nước đục lắng dần thành trong, thuận theo quy luật tự nhiên thay vì cưỡng ép, giữ tâm phẳng lặng như mặt gương nước không định kiến, bảo toàn sự tĩnh lặng gốc, hòa điệu bên ngoài mà không đánh mất lòng mình và tránh tranh hơn thua — không thay thế chẩn đoán y khoa hay đoán mệnh. Điều chỉnh phong cách giao tiếp cho dễ nghe mà không đánh đổi sự trung thực.",
+      "author_context": {
+        "era_vi": "Tây Hán (Lưu An chủ biên · zh.wikisource.org, revid=2630005)",
+        "authors_vi": "Hoài Nam Tử · Nguyên Đạo Huấn (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Dòng suối rỗng thì đầy dần, nước đục lắng yên sẽ tự trong lại; mọi việc trong đời khó dùng cưỡng ép mà nên thuận theo quy luật tự nhiên; gương sáng và mặt nước phẳng không đặt sẵn mưu tính nên phản chiếu trung thực mọi hình dáng vuông tròn cong thẳng; con người vốn có nền tảng tĩnh lặng, chỉ bị khuấy động quá mức mới hao tổn sự yên ổn; người hiểu sâu hòa điệu với thay đổi bên ngoài nhưng bên trong không đánh mất sự chân thật; không tranh giành với vạn vật nên chẳng ai cần tranh giành lại.",
+        "polemical_target_vi": "Nóng vội ép nước trong ngay khi đang khuấy đục, dùng mẹo vặt cưỡng ép thay vì thuận nhịp tự nhiên, mang định kiến khi quan sát người khác và để xáo trộn bên ngoài đánh mất sự vững vàng bên trong."
+      }
+    },
+    {
+      "slug": "hnd-06-khong-tranh-gianh-nen-an-nhien",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Không lao vào tranh giành hơn thua nên tự nhiên vững vàng và nhẹ nhõm",
+      "title_zh": "原道訓 · 無爭於萬物",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=淮南子/原道訓&oldid=2630005",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "以其無爭於萬物也，故莫敢與之爭。",
+      "summary_vi": "Khép lại cùng sự hòa điệu tự nguyện không áp đặt của Montessori (#234): khi một người thôi gồng mình so bì, đường nét gương mặt giãn ra, ánh nhìn ấm áp hơn và mọi mối hợp tác đều trở nên bền vững.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Hoài Nam Tử · Nguyên Đạo Huấn, zh.wikisource.org). Chỉ dùng để suy ngẫm về cách nước đục lắng dần thành trong, thuận theo quy luật tự nhiên thay vì cưỡng ép, giữ tâm phẳng lặng như mặt gương nước không định kiến, bảo toàn sự tĩnh lặng gốc, hòa điệu bên ngoài mà không đánh mất lòng mình và tránh tranh hơn thua — không thay thế chẩn đoán y khoa hay đoán mệnh. Chuyển từ tâm thế muốn thắng cuộc trò chuyện sang muốn hiểu rõ vấn đề cùng nhau.",
+      "author_context": {
+        "era_vi": "Tây Hán (Lưu An chủ biên · zh.wikisource.org, revid=2630005)",
+        "authors_vi": "Hoài Nam Tử · Nguyên Đạo Huấn (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Dòng suối rỗng thì đầy dần, nước đục lắng yên sẽ tự trong lại; mọi việc trong đời khó dùng cưỡng ép mà nên thuận theo quy luật tự nhiên; gương sáng và mặt nước phẳng không đặt sẵn mưu tính nên phản chiếu trung thực mọi hình dáng vuông tròn cong thẳng; con người vốn có nền tảng tĩnh lặng, chỉ bị khuấy động quá mức mới hao tổn sự yên ổn; người hiểu sâu hòa điệu với thay đổi bên ngoài nhưng bên trong không đánh mất sự chân thật; không tranh giành với vạn vật nên chẳng ai cần tranh giành lại.",
+        "polemical_target_vi": "Nóng vội ép nước trong ngay khi đang khuấy đục, dùng mẹo vặt cưỡng ép thay vì thuận nhịp tự nhiên, mang định kiến khi quan sát người khác và để xáo trộn bên ngoài đánh mất sự vững vàng bên trong."
+      }
+    }
+  ]
+}
