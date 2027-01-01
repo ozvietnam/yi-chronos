@@ -104,16 +104,54 @@ def equation_of_time_minutes(dt: datetime) -> float:
     return 9.87 * math.sin(2 * b) - 7.53 * math.cos(b) - 1.5 * math.sin(b)
 
 
-def solar_offset_minutes(longitude: float, dt: datetime) -> float:
-    """Minutes to ADD to VN civil time to get true solar time at `longitude`."""
-    return (longitude - VN_CIVIL_MERIDIAN) * 4.0 + equation_of_time_minutes(dt)
+def _std_meridian_for_gio(chuan_iso: str, timezone_name: str | None) -> float:
+    """Kinh tuyến chuẩn (°E) ứng với `chuan_iso` và `timezone_name` (giữ 105°E cho VN & ADR-0040)."""
+    from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+
+    try:
+        dt = datetime.fromisoformat(chuan_iso.replace("Z", "+00:00"))
+    except ValueError:
+        return VN_CIVIL_MERIDIAN
+    if dt.tzinfo is not None:
+        offset = dt.utcoffset()
+    else:
+        tz = str(timezone_name or "").strip()
+        if not tz:
+            return VN_CIVIL_MERIDIAN
+        tz_low = tz.lower()
+        if tz_low in ("asia/ho_chi_minh", "asia/saigon", "etc/gmt-7"):
+            return VN_CIVIL_MERIDIAN
+        if tz_low == "etc/gmt-8":
+            return 120.0
+        try:
+            from core import doi_gio
+            offset = dt.replace(tzinfo=ZoneInfo(doi_gio.mui_dung(dt, tz))).utcoffset()
+        except (ZoneInfoNotFoundError, ValueError, KeyError, OverflowError):
+            return VN_CIVIL_MERIDIAN
+    if offset is None:
+        return VN_CIVIL_MERIDIAN
+    raw = (offset.total_seconds() / 3600.0) * 15.0
+    if not math.isfinite(raw):
+        return VN_CIVIL_MERIDIAN
+    return ((raw + 180.0) % 360.0) - 180.0
 
 
-def adjust_datetime(birth_datetime_local: str, longitude: float | None) -> str:
+def solar_offset_minutes(longitude: float, dt: datetime, *, std_meridian: float = VN_CIVIL_MERIDIAN) -> float:
+    """Minutes to ADD to civil time anchored at `std_meridian` to get true solar time at `longitude`."""
+    delta_deg = ((longitude - std_meridian + 180.0) % 360.0) - 180.0
+    return delta_deg * 4.0 + equation_of_time_minutes(dt)
+
+
+def adjust_datetime(
+    birth_datetime_local: str,
+    longitude: float | None,
+    *,
+    std_meridian: float = VN_CIVIL_MERIDIAN,
+) -> str:
     """Shift an ISO local datetime to true solar time. None longitude → unchanged.
 
-    Nhận giờ đã theo múi giờ thứ 7 (kinh tuyến 105°). Người sinh 1943–1975 phải qua `gio_mat_troi`, nơi giờ đồng hồ được
-    lùi trước (ADR-0040); hàm này không tự lùi, để không lùi hai lần.
+    Mặc định neo ở kinh tuyến 105° (VN). Người sinh 1943–1975 ở VN phải qua `gio_mat_troi`,
+    nơi giờ đồng hồ được lùi trước (ADR-0040); hàm này không tự lùi, để không lùi hai lần.
     """
     if longitude is None:
         return birth_datetime_local
@@ -121,7 +159,7 @@ def adjust_datetime(birth_datetime_local: str, longitude: float | None) -> str:
         dt = datetime.fromisoformat(birth_datetime_local)
     except ValueError:
         return birth_datetime_local
-    shifted = dt + timedelta(minutes=round(solar_offset_minutes(longitude, dt)))
+    shifted = dt + timedelta(minutes=round(solar_offset_minutes(longitude, dt, std_meridian=std_meridian)))
     return shifted.replace(microsecond=0).isoformat()
 
 
@@ -130,4 +168,9 @@ def gio_mat_troi(birth_datetime_local: str, timezone: str | None = None, *, birt
     """Giờ trên giấy → giờ lập lá: lùi đồng hồ 1943–1975, rồi chỉnh theo kinh độ nơi sinh nếu biết. Cổng lập lá số nào cũng qua đây."""
     from core.doi_gio import gio_chuan
     chuan = gio_chuan(birth_datetime_local, timezone, province_mien(birth_province))
-    return adjust_datetime(chuan, resolve_longitude(birth_longitude=birth_longitude, birth_province=birth_province))
+    meridian = _std_meridian_for_gio(chuan, timezone)
+    return adjust_datetime(
+        chuan,
+        resolve_longitude(birth_longitude=birth_longitude, birth_province=birth_province),
+        std_meridian=meridian,
+    )

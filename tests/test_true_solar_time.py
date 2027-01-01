@@ -156,3 +156,36 @@ def test_tu_vi_va_bat_tu_cung_mot_gio_cho_nguoi_sai_gon_1970():
     assert bat_tu["tu_tru"]["pillars"]["hour"]["branch"] == "Mão"
     # không gửi tỉnh sinh, chưa nói miền thì y như trước: vẫn theo giờ đồng hồ
     assert cast_la_so_from_birth(birth_datetime_local="1970-06-15T07:30", gender="nam")["hour_branch"] == "Thìn"
+
+
+def test_gio_mat_troi_honors_foreign_timezone_std_meridian():
+    """Đợt 364: múi giờ ngoài VN kèm kinh độ phải neo theo kinh tuyến chuẩn của múi đó, không neo nhầm 105°E."""
+    # Tokyo (135°E) + kinh độ Tokyo 139.69°E → +18.76m kinh độ - 4.7m EoT ≈ +14m → 11:04 (Ngọ), không phải 13:04 (Mùi)
+    tokyo = gio_mat_troi("1990-08-14T10:50", "Asia/Tokyo", birth_longitude=139.69)
+    assert tokyo.startswith("1990-08-14T11:0"), tokyo
+    # Etc/GMT-8 ngoài giai đoạn lịch sử VN (120°E) + 109.3°E → 10:02 (Tỵ), không phải 11:03 (Ngọ)
+    gmt8 = gio_mat_troi("1990-08-14T10:50", "Etc/GMT-8", birth_longitude=109.3)
+    assert gmt8.startswith("1990-08-14T10:0"), gmt8
+    # International Date Line: Pacific/Auckland mùa hè (UTC+13 = 195°E / -165°E) + 174.76°E → delta = -20.24° (~ -81m)
+    auck = datetime.fromisoformat(gio_mat_troi("2020-01-15T10:00", "Pacific/Auckland", birth_longitude=174.76))
+    assert datetime(2020, 1, 15, 8, 25) <= auck <= datetime(2020, 1, 15, 8, 40), auck
+    # VN và ADR-0040 giữ nguyên tuyệt đối
+    assert gio_mat_troi("1990-08-14T10:50", "Asia/Ho_Chi_Minh", birth_longitude=109.3).startswith("1990-08-14T11:03")
+    assert gio_mat_troi("1970-06-15T07:30", "Etc/GMT-8", birth_longitude=106.7).startswith("1970-06-15T06:37")
+    # Khớp đầu cuối với holistic_verifier trên Tokyo + 139.69°E
+    from engine.tu_vi.holistic_verifier import verify_holistic_tu_vi_from_birth
+    hv = verify_holistic_tu_vi_from_birth(
+        birth_datetime_local="1990-08-14T10:50", gender="nam", timezone="Asia/Tokyo", birth_longitude=139.69
+    )
+    assert hv["gio_mat_troi_that"]["solar_hour_branch"] == "Ngọ"
+    assert hv["gio_mat_troi_that"]["std_meridian_deg"] == 135.0
+    from engine.tu_vi.from_birth import cast_la_so_from_birth
+    ls = cast_la_so_from_birth(
+        birth_datetime_local="1990-08-14T10:50", gender="nam", timezone="Asia/Tokyo", birth_longitude=139.69
+    )
+    assert ls["hour_branch"] == "Ngọ"
+    # Chuỗi có offset tường minh (Z / +09:00 / +07:00) phải ưu tiên offset của chính chuỗi thay vì tz_low
+    assert gio_mat_troi("1990-08-14T02:50Z", "Etc/GMT-8", birth_longitude=109.3) == "1990-08-14T10:03:00+00:00"
+    assert gio_mat_troi("1990-08-14T03:50Z", "Asia/Ho_Chi_Minh", birth_longitude=106.7) == "1990-08-14T10:53:00+00:00"
+    assert gio_mat_troi("1990-08-14T11:50+09:00", "Etc/GMT-8", birth_longitude=109.3) == "1990-08-14T10:03:00+09:00"
+    assert gio_mat_troi("1990-08-14T10:50+07:00", "Asia/Tokyo", birth_longitude=139.69) == "1990-08-14T13:04:00+07:00"
