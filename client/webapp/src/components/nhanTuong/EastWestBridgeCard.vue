@@ -821,6 +821,17 @@ const BRIDGES = [
     westView: "Đừng để biểu cảm soạn sẵn hay nhãn dán bề mặt che khuất nét riêng độc đáo của mỗi người; hãy chú ý liên tục tới đời sống.",
     action: "Hôm nay thả lỏng trán và quai hàm vài giây trước khi nói chuyện, và bớt vội suy diễn ác ý khi gặp một va chạm nhỏ.",
   },
+  {
+    id: "dien-tu-phuong-pater",
+    short: "Tinh tế & Sống động",
+    eastSource: "Trang Tử · Điền Tử Phương",
+    eastQuote: "“Vừa chạm ánh nhìn đã nhận ra sự thật chẳng cần lời ồn ào; nỗi buồn lớn nhất là tâm trí khô nguội, và hơi thở nhẹ khi buông lo được–mất.”",
+    eastView: "Không đánh giá thực lực qua bộ áo bên ngoài; buông căng thẳng để làm việc tự nhiên và giữ thần khí vững vàng giữa đổi thay.",
+    westSource: "Walter Pater (1888)",
+    westQuote: "“Chỉ đôi mắt thô ráp mới khiến hai con người trông giống hệt nhau; luôn giữ ngọn lửa sống động sáng rõ trong hiện tại.”",
+    westView: "Nhìn đúng như chính nó, kết hợp lòng tò mò với cảm nhận thẩm mỹ để hình thức và bên trong hòa nhịp thanh thản.",
+    action: "Hôm nay quan sát một người thân bằng sự trân trọng nét riêng của họ, và nuôi một niềm tò mò nhỏ làm sáng ánh mắt mình.",
+  },
 ];
 
 const selectedId = ref("fold");
