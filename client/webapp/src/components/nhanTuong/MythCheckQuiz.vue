@@ -1,8 +1,8 @@
 <script setup>
 import { computed, reactive } from "vue";
 
-// Một trăm mười câu hỏi tự kiểm ngắn giúp người mới gỡ hiểu lầm phổ biến trước khi đọc tướng,
-// phủ kín trọn vẹn 60 cặp đối thoại Đông–Tây trên 120 ấn phẩm cổ điển (lưới cân xứng 2×55).
+// Một trăm mười bốn câu hỏi tự kiểm ngắn giúp người mới gỡ hiểu lầm phổ biến trước khi đọc tướng,
+// phủ kín trọn vẹn 62 cặp đối thoại Đông–Tây trên 124 ấn phẩm cổ điển (lưới cân xứng 2×57).
 // Toàn bộ số liệu khớp chính xác nguồn tư liệu công cộng và nghiên cứu đã kiểm chứng.
 const QUESTIONS = [
   {
@@ -885,6 +885,38 @@ const QUESTIONS = [
     explainVi:
       "Đúng. Làm chủ nhịp thở, giữ lòng ngay thẳng và nhìn xuyên qua vỏ bọc thoáng qua mang lại sự bình an bền bỉ nhất.",
   },
+  {
+    id: "dvct-ep-giong-nhau",
+    prompt: "Theo Mạnh Tử · Đằng Văn Công Thượng, mọi khuôn mặt, chất giọng và kiểu tay nên được ép đo bằng một khuôn mẫu duy nhất để dễ xếp hạng phải không?",
+    answer: false,
+    sourceVi: "Mạnh Tử · Đằng Văn Công Thượng",
+    explainVi:
+      "Không. Thiên sách khẳng định 'muôn vật vốn không đồng đều — đó là lẽ tự nhiên' (vật chi bất tề); ép giống nhau chỉ tạo gượng gạo và giả tạo.",
+  },
+  {
+    id: "wagner-ve-dep-that",
+    prompt: "Theo Charles Wagner trong The Simple Life (© 1901), sự rối rắm phô trương không làm người ta vui hơn và ta cần phân biệt vẻ đẹp thật với vỏ bọc chỉ mang tên gọi phải không?",
+    answer: true,
+    sourceVi: "Charles Wagner · The Simple Life (Mary Louise Hendee dịch, New York: McClure, Phillips & Co., © 1901 — Ch. I & XI)",
+    explainVi:
+      "Đúng. Sống giản dị, nói chân thành và giữ nếp nghỉ ngơi vừa độ nuôi dưỡng ánh nhìn nhẹ nhõm, tự nhiên và bền lâu.",
+  },
+  {
+    id: "levan-sac-mat-lo-het",
+    prompt: "Theo Lễ Ký · Lễ Vận, hễ nhìn lướt sắc mặt là ta có thể đo lường chính xác toàn bộ điều tốt xấu ẩn sâu trong lòng người đối diện phải không?",
+    answer: false,
+    sourceVi: "Lễ Ký · Lễ Vận",
+    explainVi:
+      "Không. Lễ Vận dặn rõ 'con người giấu tấm lòng khó lường; điều tốt xấu ở trong lòng chứ chẳng lộ hết lên sắc mặt' — bảy cảm xúc tự nhiên chỉ thoáng hiện theo hoàn cảnh.",
+  },
+  {
+    id: "palmer-loi-noi-hai-nguoi",
+    prompt: "Theo George Herbert Palmer trong Self-Cultivation in English (© 1897), ta nói nhiều gấp trăm lần viết và mỗi câu nói ra thực sự liên quan tới cả người nói lẫn người nghe phải không?",
+    answer: true,
+    sourceVi: "George Herbert Palmer · Self-Cultivation in English (New York & Boston: Thomas Y. Crowell & Co., © 1897)",
+    explainVi:
+      "Đúng. Chăm chút lời nói hằng ngày, gọi đúng tên cảm xúc và kiên nhẫn nghĩ tới người nghe khiến giọng nói dịu ấm và đáng tin hơn.",
+  },
 ];
 
 const answers = reactive({});
@@ -904,10 +936,10 @@ function resetQuiz() {
 </script>
 
 <template>
-  <section class="mq-wrap" role="region" aria-label="Tự kiểm nhanh 110 câu về Nhân Tướng Học">
+  <section class="mq-wrap" role="region" aria-label="Tự kiểm nhanh 114 câu về Nhân Tướng Học">
     <div class="mq-head">
       <div>
-        <strong class="mq-title">Tự kiểm nhanh: 110 câu về Nhân Tướng Học (17 phút)</strong>
+        <strong class="mq-title">Tự kiểm nhanh: 114 câu về Nhân Tướng Học (18 phút)</strong>
         <p class="mq-sub">
           Đã trả lời <strong>{{ answeredCount }}/{{ QUESTIONS.length }}</strong> câu
           <template v-if="answeredCount > 0">

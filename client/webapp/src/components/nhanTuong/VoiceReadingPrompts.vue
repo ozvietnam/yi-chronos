@@ -1,7 +1,7 @@
 <script setup>
 import { computed, ref } from "vue";
 
-// Bốn mươi tư câu đọc gợi ý dài khoảng 5 giây để người dùng thoải mái khi bấm đo nhịp giọng.
+// Bốn mươi sáu câu đọc gợi ý dài khoảng 5 giây để người dùng thoải mái khi bấm đo nhịp giọng.
 // Thuần giao diện tạm trong bộ nhớ: không ghi âm, không lưu trữ, không gửi máy chủ.
 const PROMPTS = [
   {
@@ -355,6 +355,22 @@ const PROMPTS = [
     tip: "Gợi ý theo Boethius · The Consolation of Philosophy (H. R. James dịch, London: Elliot Stock, 1897 — Book II, Prose IV).",
     pace: "Điềm tĩnh vững vàng · Giữ hơi đều cuối câu · Thu âm gọn",
     wave: [0.28, 0.6, 0.64, 0.24, 0.6, 0.56, 0.26],
+  },
+  {
+    id: "wagner",
+    label: "Wagner giản dị",
+    text: "Bớt bớt việc rối rắm không cần thiết giúp lời nói chân thành và ánh nhìn nhẹ hẳn.",
+    tip: "Gợi ý theo Charles Wagner · The Simple Life (Mary Louise Hendee dịch, New York: McClure, Phillips & Co., © 1901 — Ch. I & IV).",
+    pace: "Nhẹ nhàng thong thả · Nghỉ 1 nhịp ngắn · Thu hơi êm",
+    wave: [0.24, 0.52, 0.58, 0.22, 0.56, 0.5, 0.22],
+  },
+  {
+    id: "palmer",
+    label: "Palmer nghĩ người nghe",
+    text: "Mỗi câu nói ra đều chạm tới hai người; gọi đúng tên cảm xúc giúp lời nghe ấm rõ.",
+    tip: "Gợi ý theo George Herbert Palmer · Self-Cultivation in English (New York & Boston: Thomas Y. Crowell & Co., © 1897).",
+    pace: "Rõ chữ tròn tiếng · Ngắt đều giữa dấu chấm phẩy · Dư âm gọn",
+    wave: [0.26, 0.58, 0.62, 0.24, 0.58, 0.54, 0.24],
   },
 ];
 
