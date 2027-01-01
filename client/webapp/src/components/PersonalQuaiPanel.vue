@@ -194,7 +194,7 @@ function isToday(d) {
           </div>
           <div class="dc-meta">
             <small>Tiết: {{ d.solar_term }}</small>
-            <small>Best giờ: <b>{{ d.best_hour_branch }}</b> ({{ d.best_hour_score }})</small>
+            <small>Giờ thuận nhất: <b>{{ d.best_hour_branch }}</b> ({{ d.best_hour_score }})</small>
           </div>
           <div class="dc-bar">
             <div class="dc-fill" :style="{

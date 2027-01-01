@@ -63,7 +63,7 @@ async function toggle() {
 <template>
   <section class="vsl-block">
     <button type="button" class="vsl-toggle" @click="toggle">
-      <span>✴️ Vòng sao &amp; Phụ tinh — danh sách đầy đủ (đã duyệt, có nguồn)</span>
+      <span>✴️ Vòng sao &amp; Phụ tinh — danh mục đã đối chiếu nguồn cổ</span>
       <small>{{ open ? "thu gọn ▲" : "mở ra ▼" }}</small>
     </button>
 
@@ -74,7 +74,7 @@ async function toggle() {
       <template v-else-if="stars.length">
         <p class="vsl-disclaimer">{{ disclaimer }}</p>
         <input v-model="kw" class="vsl-search" type="search"
-          :placeholder="`Tìm trong ${stars.length} phụ/vòng sao (vd Kình Dương, Lộc Tồn, Bạch Hổ)…`" />
+          :placeholder="stars.length ? `Tìm trong ${stars.length} phụ/vòng sao (vd ${stars.slice(0, 2).map((s) => s.sao_vi).filter(Boolean).join(', ')})…` : 'Tìm phụ/vòng sao…'" />
 
         <div class="vsl-grid">
           <button
@@ -101,7 +101,7 @@ async function toggle() {
               <div class="vsl-meta">
                 <span class="vsl-src">📖 {{ it.nguon }}</span>
                 <details v-if="it.quote_goc" class="vsl-quote">
-                  <summary>quote gốc</summary>
+                  <summary>Nguyên văn đối chiếu</summary>
                   <p>{{ it.quote_goc }}</p>
                 </details>
               </div>
@@ -115,7 +115,7 @@ async function toggle() {
               <div class="vsl-meta">
                 <span class="vsl-src">📖 {{ it.nguon }}</span>
                 <details v-if="it.quote_goc" class="vsl-quote">
-                  <summary>quote gốc</summary>
+                  <summary>Nguyên văn đối chiếu</summary>
                   <p>{{ it.quote_goc }}</p>
                 </details>
               </div>
@@ -129,7 +129,7 @@ async function toggle() {
               <div class="vsl-meta">
                 <span class="vsl-src">📖 {{ it.nguon }}</span>
                 <details v-if="it.quote_goc" class="vsl-quote">
-                  <summary>quote gốc</summary>
+                  <summary>Nguyên văn đối chiếu</summary>
                   <p>{{ it.quote_goc }}</p>
                 </details>
               </div>
