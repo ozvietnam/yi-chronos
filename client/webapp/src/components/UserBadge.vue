@@ -57,12 +57,20 @@ const showPasswordModal = ref(false);
 const showSwitchPersonModal = ref(false);
 const showWallet = ref(false);
 const walletBalance = ref(null);   // số dư hiện trên chip (at-a-glance)
+let walletReqSeq = 0;
+const asPlainObj = (v) => (v && typeof v === "object" && !Array.isArray(v) ? v : null);
 async function loadWalletBalance() {
+  const seq = ++walletReqSeq;
   if (!isAuthenticated.value) { walletBalance.value = null; return; }
   try {
     const h = {}; if (sessionToken.value) h["X-Session-Token"] = sessionToken.value;
     const r = await fetch("/api/wallet", { headers: h, credentials: "include" });
-    if (r.ok) { const d = await r.json(); walletBalance.value = d.balance ?? null; }
+    if (!r.ok) return;
+    let raw = null;
+    try { raw = await r.json(); } catch { raw = null; }
+    if (seq !== walletReqSeq || !isAuthenticated.value) return;
+    const d = asPlainObj(raw);
+    if (d) walletBalance.value = d.balance ?? null;
   } catch (e) { /* im lặng — chip không có xu thì thôi */ }
 }
 onMounted(loadWalletBalance);
