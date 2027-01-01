@@ -72,13 +72,17 @@ function saveState() {
 
 async function loadCards() {
   loading.value = true;
+  error.value = "";
   try {
     const r = await fetch("/api/yi-wiki/kinh-dich/cards");
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
-    const d = await r.json();
+    let raw = null;
+    try { raw = await r.json(); } catch { raw = null; }
+    const d = raw && typeof raw === "object" && !Array.isArray(raw) ? raw : null;
+    if (!d || !Array.isArray(d.cards)) throw new Error("Dữ liệu thẻ ôn tập không hợp lệ.");
     cards.value = d.cards;
   } catch (e) {
-    error.value = String(e.message || e);
+    error.value = String(e?.message || e);
   } finally {
     loading.value = false;
   }

@@ -54,8 +54,11 @@ function xemThangTet2027() {
   }
 }
 
+let computeReqSeq = 0;
+
 async function compute() {
   if (!form.value.birth_date) { error.value = "Bạn nhập ngày sinh trước đã."; return; }
+  const seq = ++computeReqSeq;
   loading.value = true;
   error.value = "";
   result.value = null;
@@ -69,16 +72,20 @@ async function compute() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(kemMui({ birth_iso, target_year: Number(form.value.target_year), target_month: Number(form.value.target_month) })),
     });
-    const d = await r.json();
-    if (r.ok === false || d.status !== "ok") {
-      error.value = typeof d.detail === "string" ? d.detail : (d.message || "Chưa lập được lịch tháng.");
+    if (seq !== computeReqSeq) return;
+    let raw = null;
+    try { raw = await r.json(); } catch { raw = null; }
+    if (seq !== computeReqSeq) return;
+    const d = raw && typeof raw === "object" && !Array.isArray(raw) ? raw : null;
+    if (!d || r.ok === false || d.status !== "ok" || !Array.isArray(d.cac_ngay)) {
+      error.value = typeof d?.detail === "string" ? d.detail : (typeof d?.message === "string" ? d.message : "Chưa lập được lịch tháng.");
       return;
     }
     result.value = d;
-  } catch (e) {
-    error.value = "Chưa lập được lịch tháng. Bạn thử lại sau.";
+  } catch {
+    if (seq === computeReqSeq) error.value = "Chưa lập được lịch tháng. Bạn thử lại sau.";
   } finally {
-    loading.value = false;
+    if (seq === computeReqSeq) loading.value = false;
   }
 }
 
