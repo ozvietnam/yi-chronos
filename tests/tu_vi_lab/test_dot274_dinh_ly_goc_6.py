@@ -12,7 +12,7 @@ _CAM_PHAN_DOAN = re.compile(r"(?<!\w)(?:sẽ|chắc chắn|nhất định|chết
 
 def test_lo_6_dinh_ly_goc_du_khuon_5_tang_va_sach_giong() -> None:
     ds = doc_dinh_ly_goc()
-    assert len(ds) == 24
+    assert len(ds) == 36
     ids = {d["id"] for d in ds}
     assert {
         "khoi_viet_ky",
@@ -39,9 +39,25 @@ def test_lo_6_dinh_ly_goc_du_khuon_5_tang_va_sach_giong() -> None:
         "tham_liem_kiem_soat",
         "phuc_duc_quan_loc",
         "giai_than_thao_nut",
+        "bat_tu_dieu_hau",
+        "bat_tu_dung_than",
+        "chu_dich_thoi_vi",
+        "chu_dich_am_duong_bien",
+        "mai_hoa_the_dung",
+        "mai_hoa_dong_tinh",
+        "luc_hao_quan_he_nguon",
+        "luc_hao_tinh_dong_bien",
+        "dong_y_han_nhiet",
+        "dong_y_thu_sinh_tam",
+        "phong_thuy_tang_phong_tu_khi",
+        "nhan_tuong_hinh_khi_than_tam",
     } == ids
     for d in ds:
         assert d["ten"] and len(d["tom_tat_doi_thuong"]) >= 25
+        for extra in ("ten", "tom_tat_doi_thuong", "tuong_thien_nhien", "tuong_hien_dai_thuan", "tuong_hien_dai_qua_tai"):
+            if d.get(extra):
+                assert not _CAM_PHAN_DOAN.search(d[extra]), (d["id"], extra, d[extra])
+                assert not paradigm_violations(d[extra]), (d["id"], extra, d[extra])
         for tang in KHUON_5_TANG:
             txt = d[tang]
             assert isinstance(txt, str) and len(txt) >= 30, (d["id"], tang)
@@ -90,6 +106,6 @@ def test_dinh_ly_goc_uu_tien_embedded_data_va_chong_mutate_cache(tmp_path, monke
     monkeypatch.setattr(dp, "PROJECT_ROOT", tmp_path)
 
     ds = dlg.doc_dinh_ly_goc()
-    assert len(ds) == 24
+    assert len(ds) == 36
     ds[0]["ten"] = "BI_SUA"
     assert dlg.doc_dinh_ly_goc()[0]["ten"] != "BI_SUA"

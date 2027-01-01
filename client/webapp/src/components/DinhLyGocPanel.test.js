@@ -16,6 +16,9 @@ const MAU_API = {
     id: 'tu_hoa_tong_khong',
     ten: 'Bốn chiều biến chuyển luôn tự bù trừ',
     tom_tat_doi_thuong: 'Được thêm ở một mảng thì cần trả giá ở một mảng khác.',
+    tuong_thien_nhien: 'Hạt giống nảy đều khi đất đủ ấm',
+    tuong_hien_dai_thuan: 'Máy chủ đặt trong phòng điều hòa đúng ngưỡng',
+    tuong_hien_dai_qua_tai: 'Điện thoại nóng dưới nắng gắt tự hạ sáng',
     bao_toan: 'Không có giai đoạn nào toàn mở rộng.',
     pho_thanh_troc: 'Dùng cơ hội để tích lũy năng lực thật.',
     tien_trinh_ngu_uan: 'Gặp biến động -> thấy hứng thú -> gán nhãn.',
@@ -38,7 +41,7 @@ describe('DinhLyGocPanel (decisions/0052)', () => {
     const drawer = el.querySelector('.dlg-drawer')
     expect(drawer.open).toBe(false)
     expect(fetchSpy).not.toHaveBeenCalled()
-    expect(drawer.querySelector('.dlg-summary').textContent).toContain('24 quy luật gốc')
+    expect(drawer.querySelector('.dlg-summary').textContent).toContain('36 quy luật gốc')
 
     drawer.open = true
     drawer.dispatchEvent(new Event('toggle'))
@@ -52,6 +55,7 @@ describe('DinhLyGocPanel (decisions/0052)', () => {
     expect(card.open).toBe(true)
 
     const txt = card.textContent
+    expect(txt).toContain('Máy chủ đặt trong phòng điều hòa đúng ngưỡng')
     expect(txt).toContain('Được thêm ở một mảng thì cần trả giá ở một mảng khác.')
     expect(txt).toContain('Khe tỉnh thức')
     expect(txt).toContain('Tự hỏi nhẹ: mình đang rút sức từ mảng nào?')
