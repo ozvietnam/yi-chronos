@@ -332,7 +332,9 @@ tests/test_yichronos_331.py
 tests/test_yichronos_332.py
 tests/test_yichronos_333.py
 tests/test_yichronos_334.py
+tests/test_yichronos_335_b3.py
 tests/test_yichronos_335_part1.py
 tests/test_yichronos_336_p2.py
 tests/test_yichronos_337.py
+tests/test_yichronos_338.py
 tests/test_yolo_e2e.py
