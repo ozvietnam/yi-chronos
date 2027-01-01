@@ -837,3 +837,26 @@ Giữ nguyên các mục `1–4` của mốc `100` PR ở trên để tương th
 - **Chuẩn năm âm lịch `2026` toàn tuyến Tử Vi:** hoàn tất `#1901`, `#1911`, `#1915`, `#1924` (giữ `2026` trước Tết Đinh Mùi `2027-02-06`, tự động sang `2027` sau Tết).
 - **Bảo mật logger `core/` + `engine/` + `api/`:** `0` `.exception()` / `exc_info` / `stack_info` (`#1907`), `0` `traceback.*` (`#1909`), sạch `46` điểm biến lỗi thô (`#1927`, `#1928`, `#1929`).
 - **Bất biến:** **`63/63`** Định Lý Gốc (`14` nhãn, `min=3`, `62` mục không dấu ngoặc + `tu_hoa_tong_khong` chỉ giữ `(tổng bù trừ = 0)`); **`31/31`** Hình Tượng Hiện Đại (`14` + `13` + `4`); `goc_khi.json` giảm trung thực xuống **`71`** mục chưa dẫn (`chua_ro=10, nguoc=31, so_dem=19, di_kem=11`); **`GIU = {}`**.
+
+## 33. Mốc `435` PR, `86` Chuyên Khảo & Khóa Cứng `3` Bất Biến Zero-PII Vào Cổng CI (`361 → 363`)
+
+> **Quy ước kiểm đếm:** `426` (Mục 32) `+ 9` PR chuỗi `yi-tu-vi` đã gộp (`#1931, #1942, #1949, #1950, #1951, #1956, #1962, #1964, #1967`) `= 435` PR đã gộp; **`86`** chuyên khảo (`01..86`, mới thêm `86-KIEM-DINH-DA-BIEN-HOLISTIC-N600-WIKIDATA.md`); **`47`** ấn phẩm PDF A4 mới (`831` trang, **`17.852.458 B`** — kế thừa từ Mục 14–32).
+
+### 33.1. Danh sách `+9` PR mới đã gộp (`#1931..#1967`)
+
+| PR | Commit gộp (`main`) | Nội dung chính |
+| ---: | --- | --- |
+| `#1931` | `f0ba75f3e` | Khóa cứng **`3` bất biến AST Zero-PII toàn kho** (`0` `.exception()`/`exc_info`/`stack_info`, `0` `traceback.*`, `0` biến lỗi thô đệ quy kèm chặn `type(e, kw=...)`) vào cổng CI `scripts/ci/gate.sh` (`361 → 363`). |
+| `#1942` | `1cf7caa9d` | Xóa `6` `cache_dir` còn sót ở logger `engine/yi_wiki/strata12_research.py` & thêm bí danh định tuyến `"cung cộng sự"`. |
+| `#1949` | `df67621ba` | Xóa `16` lệnh log `str(e)[:...]` cuối cùng toàn kho (`expert_context.py`, `la_cho_sage.py`, `chan_dung.py`) & thêm cổng AST đệ quy `test_repo_zero_raw_logger_all.py`. |
+| `#1950` | `98aad8b02` | Cập nhật Tổng Mục Lục Mục 32 mốc `426` PR (`#1915..#1933`) & khóa `test_dot426_index_426.py`. |
+| `#1951` | `7ab822b11` | Thêm `ba_tang_nam` và `ba_tang_thang` (3 tầng đời thường) cho Vận Năm Đinh Mùi 2027 & 12 tháng Lưu Nguyệt, đổi hiển thị `"Nô Bộc" → "Cộng Sự"`. |
+| `#1956` | `c86fc8936` | Che nội dung `job.query` khỏi stdout trong `engine/yi_research/_runner.py:18` (chỉ ghi `query_len`). |
+| `#1962` | `0d94429cd` | **Chuyên khảo 86:** kiểm định đa biến `holistic_verifier` trên `N = 600` nhân vật lịch sử Wikidata (`20.000` hoán vị có **refit** `LOEO` unit-centroid, `7.200` lá số xoay 12 giờ; `0/7` đạt `q < 0,05`, phát hiện Jaccard Tầng 1 `0,6754` và lệch nền `thuc_te = 16/600`). |
+| `#1964` | `9b9f6612f` | Bỏ rò `output_text[:300]` & đường dẫn đầy đủ trong `engine/yi_publishing/image_redraw_gemini.py`. |
+| `#1967` | `f02fdbc17` | Che `str(e)`/`Full msg`/đường dẫn đầy đủ trong `engine/ai/precast.py`, `image_redraw_openrouter.py` & `strata12_research.py` (PDF). |
+
+### 33.2. Bất biến hệ thống sau Mục 33
+- **Cổng chặn CI (`scripts/ci/gate.sh`):** **`EXPECTED_FILES=363`** gồm đủ `tests/test_repo_zero_exc_and_tb.py` và `tests/test_dot173_api_err_no_leak.py` (quét `>= 600` tệp `.py` trong `api/`, `engine/`, `core/`).
+- **Kho tri thức & hiển thị:** **`86`** chuyên khảo (`01..86`); **`63/63`** Định Lý Gốc (`14` nhãn, `min=3`); **`31/31`** Hình Tượng Hiện Đại (`14` + `13` + `4`); `goc_khi.json` giữ trung thực **`71`** mục chưa dẫn (`chua_ro=10, nguoc=31, so_dem=19, di_kem=11`); **`GIU = {}`**.
+- **Giao diện trực tiếp:** `#1920` đã xác nhận hoạt động trên `kinhdich.online` (`ChieuDomKinhPanel-jw71Cgg8.js`, không còn `statusText` thô).
