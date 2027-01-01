@@ -108,26 +108,25 @@ def _std_meridian_for_gio(chuan_iso: str, timezone_name: str | None) -> float:
     """Kinh tuyến chuẩn (°E) ứng với `chuan_iso` và `timezone_name` (giữ 105°E cho VN & ADR-0040)."""
     from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
-    from core.doi_gio import o_viet_nam
-
-    tz = str(timezone_name or "").strip()
-    if not tz or chuan_iso.endswith("+07:00"):
-        return VN_CIVIL_MERIDIAN
-    tz_low = tz.lower()
-    if tz_low in ("asia/ho_chi_minh", "asia/saigon", "etc/gmt-7"):
-        return VN_CIVIL_MERIDIAN
-    if o_viet_nam(tz) and tz_low != "etc/gmt-8":
-        return VN_CIVIL_MERIDIAN
     try:
         dt = datetime.fromisoformat(chuan_iso.replace("Z", "+00:00"))
     except ValueError:
         return VN_CIVIL_MERIDIAN
-    if tz_low == "etc/gmt-8":
-        return 120.0
-    try:
-        offset = dt.utcoffset() if dt.tzinfo is not None else dt.replace(tzinfo=ZoneInfo(tz)).utcoffset()
-    except (ZoneInfoNotFoundError, ValueError, KeyError, OverflowError):
-        return VN_CIVIL_MERIDIAN
+    if dt.tzinfo is not None:
+        offset = dt.utcoffset()
+    else:
+        tz = str(timezone_name or "").strip()
+        if not tz:
+            return VN_CIVIL_MERIDIAN
+        tz_low = tz.lower()
+        if tz_low in ("asia/ho_chi_minh", "asia/saigon", "etc/gmt-7"):
+            return VN_CIVIL_MERIDIAN
+        if tz_low == "etc/gmt-8":
+            return 120.0
+        try:
+            offset = dt.replace(tzinfo=ZoneInfo(tz)).utcoffset()
+        except (ZoneInfoNotFoundError, ValueError, KeyError, OverflowError):
+            return VN_CIVIL_MERIDIAN
     if offset is None:
         return VN_CIVIL_MERIDIAN
     raw = (offset.total_seconds() / 3600.0) * 15.0

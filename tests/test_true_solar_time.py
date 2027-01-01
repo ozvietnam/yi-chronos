@@ -178,9 +178,14 @@ def test_gio_mat_troi_honors_foreign_timezone_std_meridian():
         birth_datetime_local="1990-08-14T10:50", gender="nam", timezone="Asia/Tokyo", birth_longitude=139.69
     )
     assert hv["gio_mat_troi_that"]["solar_hour_branch"] == "Ngọ"
-    assert hv["tier3_classical"]["thanh_troc_notes"][0]  # sanity
+    assert hv["gio_mat_troi_that"]["std_meridian_deg"] == 135.0
     from engine.tu_vi.from_birth import cast_la_so_from_birth
     ls = cast_la_so_from_birth(
         birth_datetime_local="1990-08-14T10:50", gender="nam", timezone="Asia/Tokyo", birth_longitude=139.69
     )
     assert ls["hour_branch"] == "Ngọ"
+    # Chuỗi có offset tường minh (Z / +09:00 / +07:00) phải ưu tiên offset của chính chuỗi thay vì tz_low
+    assert gio_mat_troi("1990-08-14T02:50Z", "Etc/GMT-8", birth_longitude=109.3) == "1990-08-14T10:03:00+00:00"
+    assert gio_mat_troi("1990-08-14T03:50Z", "Asia/Ho_Chi_Minh", birth_longitude=106.7) == "1990-08-14T10:53:00+00:00"
+    assert gio_mat_troi("1990-08-14T11:50+09:00", "Etc/GMT-8", birth_longitude=109.3) == "1990-08-14T10:03:00+09:00"
+    assert gio_mat_troi("1990-08-14T10:50+07:00", "Asia/Tokyo", birth_longitude=139.69) == "1990-08-14T13:04:00+07:00"
