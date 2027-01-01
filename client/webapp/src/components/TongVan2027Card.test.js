@@ -209,4 +209,19 @@ describe("TongVan2027Card", () => {
     const body = JSON.parse(fetchMock.mock.calls[0][1].body);
     expect(body.birth_province).toHaveLength(80);
   });
+
+  it("trim timezone chỉ chứa khoảng trắng về muiCua (Đợt 439)", async () => {
+    nhoMui("1970-06-15T07:00", "Etc/GMT-8");
+    app = createApp(TongVan2027Card, {
+      birthDatetimeLocal: "1970-06-15T07:00",
+      gender: "nam",
+      timezone: "   ",
+    });
+    app.mount(host);
+    const det = host.querySelector('[data-test="tong-van-2027"]');
+    det.open = true;
+    det.dispatchEvent(new Event("toggle"));
+    await cho();
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body).timezone).toBe("Etc/GMT-8");
+  });
 });

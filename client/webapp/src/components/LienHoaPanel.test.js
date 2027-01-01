@@ -234,7 +234,10 @@ describe("LienHoaPanel — ghi chú tỷ lệ nền 192 trạng thái gieo tay (
       bat_tu_cross: {
         method_id: "lien_hoa_bat_tu_cross_v1",
         dai_van_cross: {
-          ta_vs_dung_than: { summary_vi: "Hỏa sinh Thổ: mạch hỗ trợ thuận chiều." },
+          ta_vs_dung_than: {
+            summary_vi: "Hỏa sinh Thổ: mạch hỗ trợ thuận chiều.",
+            rationale_vi: "Quẻ Chủ (Hỏa) sinh Dụng Thần (Thổ) nên nuôi mạch gốc.",
+          },
           current_dai_van: {
             stem: "Ất",
             branch: "Sửu",
@@ -256,6 +259,12 @@ describe("LienHoaPanel — ghi chú tỷ lệ nền 192 trạng thái gieo tay (
               kind: "xung",
             },
           ],
+          khong_vong: {
+            void_branches: ["Tý", "Sửu"],
+            hour_in_void: true,
+            note_vi: "Giờ gieo Tý rơi vào Không Vong của ngày (Tý, Sửu).",
+          },
+          day_pillar_shift_note: "Giờ gieo nằm trong khung giờ Tý (23:00–00:59).",
           caution_vi: "Nhật chủ đang thiên nhẹ và thời điểm gieo có cặp Xung/Hình/Hại với lá gốc — nên giảm tốc.",
         },
         framing_note_vi: "Đối chiếu chéo Liên Hoa × Bát Tự để tham khảo nhịp phối hợp — không dự đoán cứng kết quả.",
@@ -290,6 +299,9 @@ describe("LienHoaPanel — ghi chú tỷ lệ nền 192 trạng thái gieo tay (
     expect(cross?.hasAttribute("open")).toBe(false);
     const body = host.querySelector('[data-test="lien-hoa-bat-tu-cross-body"]').textContent;
     expect(body).toContain("Hỏa sinh Thổ");
+    expect(body).toContain("Quẻ Chủ (Hỏa) sinh Dụng Thần (Thổ)");
+    expect(body).toContain("Không Vong ngày gieo:");
+    expect(body).toContain("Ranh giờ Tý:");
     expect(body).toContain("Ất Sửu");
     expect(body).toContain("34–43 tuổi");
     expect(body).toContain("trụ năm (Ngọ) ↔ ngày gieo (Tý): Xung");

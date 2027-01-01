@@ -406,15 +406,28 @@ lay("/api/yi-wiki/cau-chu", (v) => { cauChu.value = v; });
             </thead>
             <tbody>
               <tr v-for="row in dayHoursRows" :key="row.hour_branch">
-                <td><b>{{ row.hour_branch }}</b></td>
-                <td>{{ row.chanh?.name_vi }}<br><small>hào {{ row.moving_line }} động</small></td>
+                <td>
+                  <b>{{ row.hour_branch }}</b>
+                  <template v-if="row.khong_vong?.hour_in_void"><br><small>Không Vong</small></template>
+                  <template v-if="row.day_pillar_shift_note"><br><small>Ranh ngày</small></template>
+                </td>
+                <td>
+                  {{ row.chanh?.name_vi }}<br>
+                  <small>hào {{ row.moving_line }} động<template v-if="row.primary_xiu?.name_vi"> · Tú {{ row.primary_xiu.name_vi }}</template></small>
+                </td>
                 <td>{{ row.ho?.name_vi }}<br><small>→ {{ row.bien?.name_vi }}</small></td>
                 <td>Thể {{ row.the?.trigram }} ({{ row.the?.element }})<br><small>Dụng {{ row.dung?.trigram }} ({{ row.dung?.element }})</small></td>
-                <td>{{ row.the_dung_relation?.summary_vi }}</td>
+                <td>{{ row.the_dung_relation?.rationale_vi || row.the_dung_relation?.summary_vi }}</td>
               </tr>
             </tbody>
           </table>
         </div>
+        <p v-if="dayHoursRows[0]?.khong_vong?.void_branches?.length" class="phu">
+          Không Vong trong ngày: {{ dayHoursRows[0].khong_vong.void_branches.join(", ") }}.
+        </p>
+        <p v-if="dayHoursRows.find((r) => r.day_pillar_shift_note)?.day_pillar_shift_note" class="phu">
+          {{ dayHoursRows.find((r) => r.day_pillar_shift_note).day_pillar_shift_note }}
+        </p>
         <p v-if="dayHoursRows[0]?.framing_note_vi" class="phu">{{ dayHoursRows[0].framing_note_vi }}</p>
       </template>
     </details>
