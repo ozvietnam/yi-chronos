@@ -51,7 +51,7 @@ def _row_to_dict(r: sqlite3.Row) -> dict:
         "seq_no": r["seq_no"],
         "volume": r["volume"],
         "zh": r["zh"],
-        "vi": ap_dung_ban_dich(r["seq_no"], r["vi"]),
+        "vi": ap_dung_ban_dich(r["seq_no"], r["vi"], corpus=CORPUS, zh=r["zh"]),
         "age_marks": r["age_marks_raw"],
         "confidence": r["seq_confidence"],
         "do_tin": DO_TIN.get(r["seq_confidence"], r["seq_confidence"]),

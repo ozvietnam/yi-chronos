@@ -1,33 +1,61 @@
-"""Bản dịch bổ sung (read-only, trong engine/) cho các điều văn Thiết Bản thiếu/lỗi bản dịch.
+"""Bản dịch bổ sung (read-only, trong engine/) cho các điều văn Thiết Bản đã rà soát rõ từng bản in.
 
 Đặt dưới `engine/thiet_ban/` (không nằm trong `data/`) để không bị bind-mount volume che khi deploy VPS.
-Chỉ bổ sung khi DB trả `None`/rỗng hoặc chứa bản dịch sót chữ Hán / Hán-Việt thô đã rà soát rõ mã số.
+Chỉ áp dụng khi khớp **đồng thời** `(corpus, seq_no)` VÀ nguyên văn `zh` sau chuẩn hóa dấu câu/khoảng trắng
+(giữ nghiêm Iron Rule #3: tuyệt đối không ghi đè chéo giữa `thiet-ban-than-so` và `thiet-ban-than-so-tujie`).
 """
 from __future__ import annotations
 
 import json
+import re
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
 _JSON_PATH = Path(__file__).with_name("ban_dich_bo_sung.json")
+_RE_PUNCT_WS = re.compile(r"[\s，。、；！？：,.!?;:「」『』（）()]+")
+
+
+def chuan_hoa_zh(raw: str | None) -> str:
+    """Chuẩn hóa nguyên văn chữ Hán bằng cách bỏ khoảng trắng và dấu câu để đối chiếu chính xác."""
+    if not isinstance(raw, str):
+        return ""
+    return _RE_PUNCT_WS.sub("", raw)
 
 
 @lru_cache(maxsize=1)
-def _load_overrides() -> dict[int, str]:
+def _load_overrides() -> dict[tuple[str, int], tuple[str, str]]:
     raw = json.loads(_JSON_PATH.read_text(encoding="utf-8"))
-    return {int(k): str(v).strip() for k, v in raw.items() if str(v).strip()}
+    out: dict[tuple[str, int], tuple[str, str]] = {}
+    for key, entry in raw.items():
+        corpus, sep, seq_s = str(key).partition(":")
+        if not sep or not corpus:
+            continue
+        zh_norm = chuan_hoa_zh(entry.get("zh_norm"))
+        vi = str(entry.get("vi") or "").strip()
+        if zh_norm and vi:
+            out[(corpus, int(seq_s))] = (zh_norm, vi)
+    return out
 
 
-def ap_dung_ban_dich(seq_no: Any, vi: str | None) -> str | None:
-    """Ưu tiên bản dịch sạch đã duyệt nếu `seq_no` nằm trong bảng bổ sung."""
+def ap_dung_ban_dich(
+    seq_no: Any,
+    vi: str | None,
+    *,
+    corpus: str | None = None,
+    zh: str | None = None,
+) -> str | None:
+    """Trả bản dịch sạch đã duyệt khi khớp cả `(corpus, seq_no)` và `zh` chuẩn hóa; ngược lại giữ `vi`."""
+    if isinstance(seq_no, (bool, float)) or not corpus:
+        return vi
     try:
-        key = int(seq_no)
+        key_seq = int(seq_no)
     except (TypeError, ValueError):
         return vi
-    if isinstance(seq_no, bool):
+    entry = _load_overrides().get((corpus, key_seq))
+    if not entry:
         return vi
-    override = _load_overrides().get(key)
-    if override:
-        return override
-    return vi
+    expected_zh, override_vi = entry
+    if chuan_hoa_zh(zh) != expected_zh:
+        return vi
+    return override_vi
