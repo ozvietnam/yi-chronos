@@ -1,0 +1,25 @@
+{
+  "book_id": "kinh-dich-trung-luan-long-thu-cuu-ma-la-thap-pd",
+  "title_vi": "Trung Luận (Long Thụ Bồ Tát · Phạm Chí Thanh Mục Thích · Cưu Ma La Thập Dịch)",
+  "title_orig": "Trung Luan (Long Thu · Thanh Muc · Cuu Ma La Thap)",
+  "author": "Long Thụ Bồ Tát · Phạm Chí Thanh Mục · Cưu Ma La Thập",
+  "author_vi": "Long Thụ Bồ Tát tạo · Phạm Chí Thanh Mục thích · Diêu Tần Tam Tạng Cưu Ma La Thập dịch",
+  "era_vi": "Thiên Trúc – Diêu Tần (Kinh Tạng Công Sản)",
+  "school": "dich_hoc",
+  "subject_id": "kinh_dich",
+  "source_edition": "Văn bản công sản Trung Luận 4 quyển 27 phẩm (Long Thụ tạo · Thanh Mục thích · Cưu Ma La Thập dịch)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Trung Luận 4 quyển 27 phẩm (Long Thụ Bồ Tát tạo, Phạm Chí Thanh Mục giải thích, Diêu Tần Tam Tạng Cưu Ma La Thập dịch): 52.269 ký tự trên 1.384 dòng với 43.463 chữ Hán (43.462 chữ thông dụng cộng 1 chữ hiếm mở rộng ở Phẩm 5 Quán Lục Chủng tả yếm rủ dưới cổ bò), 0 ô vuông khuyết chữ, giữ nguyên 1 ghi chú hiệu đính ngoặc vuông ở Phẩm 8. Làm dày trục nguyên điển Trung Đạo, Bát Bất, Duyên Khởi Tánh Không và Nhị Đế phục vụ tủ sách Kinh Dịch & Triết Học.",
+  "bytes_utf8": 31605
+}
