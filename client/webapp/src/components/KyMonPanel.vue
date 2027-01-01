@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed, onMounted } from "vue";
+import { ref, computed, onMounted, onBeforeUnmount } from "vue";
 import { isOwner } from "../stores/authStore.js";
 import { activePerson } from "../stores/userDataStore.js";
 import { muiDangNhap } from "../lib/dongHo.js";
@@ -58,6 +58,10 @@ const personalInsights = ref(null);
 const personalLoading = ref(false);
 const personalError = ref("");
 const founderBirth = ref(null);
+let personalSeq = 0;
+let castSeq = 0;
+let alive = true;
+const asPlainObj = (v) => (v && typeof v === "object" && !Array.isArray(v) ? v : null);
 
 const personalBirth = computed(() => {
   const iso = activePerson.value?.birth_datetime_local;
@@ -73,6 +77,11 @@ const personalBirth = computed(() => {
   return founderBirth.value;
 });
 
+onBeforeUnmount(() => {
+  alive = false;
+  personalSeq += 1;
+  castSeq += 1;
+});
 onMounted(async () => {
   try {
     const [wikiR, tasksR, founderR] = await Promise.all([
@@ -80,15 +89,34 @@ onMounted(async () => {
       fetch("/api/ky-mon/tasks"),
       isOwner.value ? fetch("/api/ky-mon/founder-birth-data") : { ok: false },
     ]);
-    if (wikiR.ok) wiki.value = (await wikiR.json()).wiki;
-    if (tasksR.ok) tasks.value = (await tasksR.json()).tasks;
-    if (founderR.ok) founderBirth.value = (await founderR.json()).data;
+    if (!alive) return;
+    if (wikiR.ok) {
+      let raw = null;
+      try { raw = await wikiR.json(); } catch { raw = null; }
+      const d = asPlainObj(raw);
+      const w = asPlainObj(d?.wiki);
+      if (alive && w) wiki.value = w;
+    }
+    if (tasksR.ok) {
+      let raw = null;
+      try { raw = await tasksR.json(); } catch { raw = null; }
+      const d = asPlainObj(raw);
+      if (alive && Array.isArray(d?.tasks)) tasks.value = d.tasks.filter(asPlainObj);
+    }
+    if (founderR.ok) {
+      let raw = null;
+      try { raw = await founderR.json(); } catch { raw = null; }
+      const d = asPlainObj(raw);
+      const fb = asPlainObj(d?.data);
+      if (alive && fb) founderBirth.value = fb;
+    }
   } catch (e) {
     // best-effort fetch
   }
 });
 
 async function readPersonalChart() {
+  const seq = ++personalSeq;
   personalLoading.value = true;
   personalError.value = "";
   personalInsights.value = null;
@@ -112,17 +140,24 @@ async function readPersonalChart() {
         method: "chabu",
       }),
     });
-    if (!r.ok) throw new Error(loiDeHieu(r.status, (await r.json().catch(() => ({}))).detail));
-    const j = await r.json();
+    let raw = null;
+    try { raw = await r.json(); } catch { raw = null; }
+    if (!alive || seq !== personalSeq) return;
+    const j = asPlainObj(raw);
+    if (!r.ok) throw new Error(loiDeHieu(r.status, typeof j?.detail === "string" ? j.detail : ""));
+    if (!j || !asPlainObj(j.ky_mon_state) || !Array.isArray(j.personal_insights)) throw new Error(loiDeHieu(0));
     personalInsights.value = {
       state: j.ky_mon_state,
-      insights: j.personal_insights,
+      insights: j.personal_insights.filter(asPlainObj).map((ins) => ({
+        ...ins,
+        elements: Array.isArray(ins.elements) ? ins.elements.filter((el) => Array.isArray(el)) : [],
+      })),
       birth: birth,
     };
   } catch (e) {
-    personalError.value = e instanceof TypeError ? loiDeHieu(0) : e.message;
+    if (alive && seq === personalSeq) personalError.value = e instanceof TypeError ? loiDeHieu(0) : e.message;
   } finally {
-    personalLoading.value = false;
+    if (alive && seq === personalSeq) personalLoading.value = false;
   }
 }
 
@@ -201,7 +236,7 @@ function kmIcon(kind, name) {
 
 const cungGrid = computed(() => {
   if (!state.value) return [];
-  const lookup = (arr, key) => Object.fromEntries((arr || []).map(c => [c.cung_vn, c]));
+  const lookup = (arr) => Object.fromEntries((Array.isArray(arr) ? arr.filter(asPlainObj) : []).map(c => [c.cung_vn, c]));
   const thien = lookup(state.value.thien_ban);
   const dia = lookup(state.value.dia_ban);
   const mon = lookup(state.value.mon);
@@ -224,6 +259,7 @@ const cungGrid = computed(() => {
 });
 
 async function cast() {
+  const seq = ++castSeq;
   loading.value = true;
   error.value = "";
   state.value = null;
@@ -244,14 +280,34 @@ async function cast() {
         task: form.value.task !== "Quan-sát chung" ? form.value.task : null,
       })
     });
-    if (!r.ok) throw new Error(loiDeHieu(r.status, (await r.json().catch(() => ({}))).detail));
-    const j = await r.json();
-    state.value = j.ky_mon_state;
+    let raw = null;
+    try { raw = await r.json(); } catch { raw = null; }
+    if (!alive || seq !== castSeq) return;
+    const j = asPlainObj(raw);
+    if (!r.ok) throw new Error(loiDeHieu(r.status, typeof j?.detail === "string" ? j.detail : ""));
+    if (!j || !asPlainObj(j.ky_mon_state)) throw new Error(loiDeHieu(0));
+    const st = j.ky_mon_state;
+    const normTask = asPlainObj(st.task_analysis) ? {
+      ...st.task_analysis,
+      huong_tot: Array.isArray(st.task_analysis.huong_tot) ? st.task_analysis.huong_tot.filter(asPlainObj) : [],
+      huong_tranh: Array.isArray(st.task_analysis.huong_tranh) ? st.task_analysis.huong_tranh.filter(asPlainObj) : [],
+      cach_cuc_relevant: Array.isArray(st.task_analysis.cach_cuc_relevant) ? st.task_analysis.cach_cuc_relevant.filter(asPlainObj) : [],
+    } : null;
+    state.value = {
+      ...st,
+      task_analysis: normTask,
+      cach_cuc_detected: Array.isArray(st.cach_cuc_detected)
+        ? st.cach_cuc_detected.filter(asPlainObj).map((cc) => ({
+            ...cc,
+            loai: typeof cc.loai === "string" ? cc.loai : "structural",
+          }))
+        : [],
+    };
     showDetailBan.value = false; // reset collapsed mỗi lần cast mới
   } catch (e) {
-    error.value = e instanceof TypeError ? loiDeHieu(0) : e.message;
+    if (alive && seq === castSeq) error.value = e instanceof TypeError ? loiDeHieu(0) : e.message;
   } finally {
-    loading.value = false;
+    if (alive && seq === castSeq) loading.value = false;
   }
 }
 
@@ -337,11 +393,11 @@ function glossCanChi(token) {
 }
 
 function formatTriPhuCan(list) {
-  return (list || []).map(glossCanChi).join(", ");
+  return (Array.isArray(list) ? list : []).map(glossCanChi).join(", ");
 }
 
 function formatTinhCung(pair) {
-  const [tinh, cung] = pair || [];
+  const [tinh, cung] = Array.isArray(pair) ? pair : [];
   const parts = [];
   if (tinh) parts.push(TINH_HAN_VIET[tinh] ? `${TINH_HAN_VIET[tinh]} (${tinh})` : tinh);
   if (cung) parts.push(CUNG_HAN_VIET[cung] ? `${CUNG_HAN_VIET[cung]} (${cung})` : cung);
@@ -354,7 +410,7 @@ const triSuHinhTuong = computed(() => {
 });
 
 function formatMonCung(pair) {
-  const [mon, cung] = pair || [];
+  const [mon, cung] = Array.isArray(pair) ? pair : [];
   const parts = [];
   if (mon) parts.push(MON_HAN_VIET[mon] ? `${MON_HAN_VIET[mon]} (${mon})` : mon);
   if (cung) parts.push(CUNG_HAN_VIET[cung] ? `${CUNG_HAN_VIET[cung]} (${cung})` : cung);
