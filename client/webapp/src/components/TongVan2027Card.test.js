@@ -150,4 +150,48 @@ describe("TongVan2027Card", () => {
     await cho();
     expect(host.querySelector('[data-test="tv27-summary"]').textContent).toBe("Bản mới nhất.");
   });
+
+  it("truyền múi giờ nước ngoài, tỉnh sinh, kinh độ hợp lệ và vùng miền (Đợt 435)", async () => {
+    app = createApp(TongVan2027Card, {
+      birthDatetimeLocal: "1990-05-17T08:30",
+      gender: "nam",
+      timezone: "America/New_York",
+      birthProvince: "TP. Hồ Chí Minh",
+      birthLongitude: 106.7,
+      birthMien: "nam",
+    });
+    app.mount(host);
+    const det = host.querySelector('[data-test="tong-van-2027"]');
+    det.open = true;
+    det.dispatchEvent(new Event("toggle"));
+    await cho();
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual({
+      birth_datetime_local: "1990-05-17T08:30:00",
+      gender: "nam",
+      timezone: "America/New_York",
+      birth_province: "TP. Hồ Chí Minh",
+      birth_longitude: 106.7,
+      birth_mien: "nam",
+    });
+  });
+
+  it("lọc kinh độ/vùng miền không hợp lệ và không biến chuỗi rỗng thành 0° (Đợt 435)", async () => {
+    app = createApp(TongVan2027Card, {
+      birthDatetimeLocal: "1990-05-17T08:30",
+      gender: "nam",
+      timezone: "Asia/Ho_Chi_Minh",
+      birthProvince: "   ",
+      birthLongitude: "",
+      birthMien: "trung",
+    });
+    app.mount(host);
+    const det = host.querySelector('[data-test="tong-van-2027"]');
+    det.open = true;
+    det.dispatchEvent(new Event("toggle"));
+    await cho();
+    const body = JSON.parse(fetchMock.mock.calls[0][1].body);
+    expect(body).not.toHaveProperty("birth_province");
+    expect(body).not.toHaveProperty("birth_longitude");
+    expect(body).not.toHaveProperty("birth_mien");
+  });
 });

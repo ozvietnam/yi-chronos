@@ -10,6 +10,10 @@ import { muiCua } from "../lib/dongHo.js";
 const props = defineProps({
   birthDatetimeLocal: { type: String, default: "" },
   gender: { type: String, default: "nam" },
+  timezone: { type: String, default: "" },
+  birthProvince: { type: String, default: "" },
+  birthLongitude: { type: [Number, String], default: null },
+  birthMien: { type: String, default: "" },
 });
 
 const API_BASE = (import.meta.env.VITE_API_BASE || "").trim().replace(/\/+$/, "");
@@ -31,7 +35,23 @@ const gioiTinh = computed(() => {
   const norm = String(props.gender || "").normalize("NFC").trim().toLowerCase();
   return ["nữ", "nu", "female", "f"].includes(norm) ? "nữ" : "nam";
 });
-const muiGio = computed(() => (birthIso.value ? muiCua(birthIso.value) : "Asia/Ho_Chi_Minh"));
+const muiGio = computed(() => {
+  const tz = String(props.timezone || "").trim();
+  if (tz && tz !== "Asia/Ho_Chi_Minh") return tz;
+  return birthIso.value ? muiCua(birthIso.value) : "Asia/Ho_Chi_Minh";
+});
+const tinhSinh = computed(() => String(props.birthProvince || "").trim());
+const kinhDoSinh = computed(() => {
+  const raw = props.birthLongitude;
+  if (raw === null || raw === undefined || typeof raw === "boolean") return null;
+  if (typeof raw === "string" && !raw.trim()) return null;
+  const n = Number(raw);
+  return Number.isFinite(n) && n >= -180 && n <= 180 ? n : null;
+});
+const mienSinh = computed(() => {
+  const m = String(props.birthMien || "").normalize("NFC").trim().toLowerCase();
+  return m === "bac" || m === "nam" ? m : "";
+});
 
 const tomTat = computed(() => duLieu.value?.synthesis || null);
 const batTu = computed(() => duLieu.value?.bat_tu || null);
@@ -40,21 +60,25 @@ const maiHoa = computed(() => duLieu.value?.mai_hoa_tet || null);
 
 async function tai() {
   if (!birthIso.value) return;
-  const key = `${birthIso.value}|${gioiTinh.value}|${muiGio.value}`;
+  const key = `${birthIso.value}|${gioiTinh.value}|${muiGio.value}|${tinhSinh.value}|${kinhDoSinh.value ?? ""}|${mienSinh.value}`;
   if ((daTaiCho === key && tomTat.value) || dangTaiCho === key) return;
   const cuaLuot = ++luot;
   dangTaiCho = key;
   dangTai.value = true;
   loi.value = "";
   try {
+    const body = {
+      birth_datetime_local: birthIso.value,
+      gender: gioiTinh.value,
+      timezone: muiGio.value,
+    };
+    if (tinhSinh.value) body.birth_province = tinhSinh.value;
+    if (kinhDoSinh.value !== null) body.birth_longitude = kinhDoSinh.value;
+    if (mienSinh.value) body.birth_mien = mienSinh.value;
     const r = await fetch(`${API_BASE}/api/cross-paradigm/tong-van-2027`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        birth_datetime_local: birthIso.value,
-        gender: gioiTinh.value,
-        timezone: muiGio.value,
-      }),
+      body: JSON.stringify(body),
     });
     const d = await r.json().catch(() => ({}));
     if (cuaLuot !== luot) return;
@@ -79,17 +103,27 @@ function onToggle(ev) {
   if (dangMo.value) tai();
 }
 
-watch([birthIso, gioiTinh, muiGio], ([moiSinh, moiGioi, moiMui], [cuSinh, cuGioi, cuMui]) => {
-  if (moiSinh !== cuSinh || moiGioi !== cuGioi || moiMui !== cuMui) {
-    luot += 1;
-    duLieu.value = null;
-    daTaiCho = "";
-    dangTaiCho = "";
-    dangTai.value = false;
-    loi.value = "";
-    if (dangMo.value && moiSinh) tai();
-  }
-});
+watch(
+  [birthIso, gioiTinh, muiGio, tinhSinh, kinhDoSinh, mienSinh],
+  ([moiSinh, moiGioi, moiMui, moiTinh, moiLon, moiMien], [cuSinh, cuGioi, cuMui, cuTinh, cuLon, cuMien]) => {
+    if (
+      moiSinh !== cuSinh
+      || moiGioi !== cuGioi
+      || moiMui !== cuMui
+      || moiTinh !== cuTinh
+      || moiLon !== cuLon
+      || moiMien !== cuMien
+    ) {
+      luot += 1;
+      duLieu.value = null;
+      daTaiCho = "";
+      dangTaiCho = "";
+      dangTai.value = false;
+      loi.value = "";
+      if (dangMo.value && moiSinh) tai();
+    }
+  },
+);
 </script>
 
 <template>
