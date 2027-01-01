@@ -400,6 +400,8 @@ def _clean_public_obj(obj: Any) -> Any:
                     out[k] = "Nguyên tắc tham chiếu"
                 else:
                     out[k] = _clean_public_overview_text(v)
+            elif k in ("source_urn", "cts_urn") and isinstance(v, str) and is_internal_source_urn(v):
+                continue
             elif k in _SKIP_CLEAN_KEYS:
                 out[k] = v
             else:
