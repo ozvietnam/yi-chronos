@@ -1,11 +1,16 @@
 // Composable cho YI-Research — autonomous research agent
 
 const API_BASE = (import.meta.env.VITE_API_BASE || "").trim().replace(/\/+$/, "");
+const asPlainObj = (v) => (v && typeof v === "object" && !Array.isArray(v) ? v : null);
 
 async function jget(path) {
   const r = await fetch(`${API_BASE}${path}`, { headers: { Accept: "application/json" } });
   if (!r.ok) throw new Error(`HTTP ${r.status}: ${path}`);
-  return r.json();
+  let raw = null;
+  try { raw = await r.json(); } catch { raw = null; }
+  const d = asPlainObj(raw);
+  if (!d) throw new Error(`Invalid JSON: ${path}`);
+  return d;
 }
 
 async function jpost(path, body = {}) {
@@ -18,7 +23,11 @@ async function jpost(path, body = {}) {
     const text = await r.text().catch(() => "");
     throw new Error(`HTTP ${r.status}: ${path}\n${text.slice(0, 200)}`);
   }
-  return r.json();
+  let raw = null;
+  try { raw = await r.json(); } catch { raw = null; }
+  const d = asPlainObj(raw);
+  if (!d) throw new Error(`Invalid JSON: ${path}`);
+  return d;
 }
 
 export async function runResearch({
@@ -40,7 +49,7 @@ export async function runResearch({
 }
 
 export async function getResearchJob(jobId) {
-  return jget(`/api/yi-research/jobs/${jobId}`);
+  return jget(`/api/yi-research/jobs/${encodeURIComponent(jobId)}`);
 }
 
 export async function listResearchJobs({ limit = 30, status = null } = {}) {
@@ -50,11 +59,11 @@ export async function listResearchJobs({ limit = 30, status = null } = {}) {
 }
 
 export async function getResearchReport(jobId) {
-  return jget(`/api/yi-research/reports/${jobId}`);
+  return jget(`/api/yi-research/reports/${encodeURIComponent(jobId)}`);
 }
 
 export async function applyResearchCatalog(jobId) {
-  return jpost(`/api/yi-research/jobs/${jobId}/catalog-apply`);
+  return jpost(`/api/yi-research/jobs/${encodeURIComponent(jobId)}/catalog-apply`);
 }
 
 export const RESEARCH_STATUS_LABEL = {
