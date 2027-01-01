@@ -122,4 +122,22 @@ describe("HoangCucPanel", () => {
     expect(errEl).toBeTruthy();
     expect(errEl?.textContent.trim().length).toBeGreaterThan(0);
   });
+
+  it("chuẩn hóa alias gender ('nu'/'female'/NFD) khi dựng URL do-nam.svg", async () => {
+    const { persons, activePersonId } = await import("../stores/profileStore.js");
+    persons.value = [{
+      id: "hc-nu-id",
+      name: "Mẫu Nữ",
+      birth_datetime_local: "1992-07-07T08:00",
+      gender: "nu",
+    }];
+    activePersonId.value = "hc-nu-id";
+    const { default: HoangCucPanel } = await import("./HoangCucPanel.vue");
+    app = createApp(HoangCucPanel);
+    app.mount(host);
+    await flush();
+    const img = host.querySelector('img[src*="/api/hoang-cuc/do-nam.svg"]');
+    expect(img).toBeTruthy();
+    expect(decodeURIComponent(img.getAttribute("src"))).toContain("gender=nữ");
+  });
 });
