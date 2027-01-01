@@ -110,14 +110,14 @@ export function clearLocalMirrorSummary() {
 }
 
 // Cờ mở thẳng tab "Phòng Tự Soi cục bộ" khi người dùng quay lại từ Trang Hội Tụ (chỉ giữ trong RAM tab).
-const pendingOpenLocalMirrorRef = ref(false);
+let pendingOpenLocalMirror = false;
 
 export function requestOpenLocalMirrorTab() {
-  pendingOpenLocalMirrorRef.value = true;
+  pendingOpenLocalMirror = true;
 }
 
 export function consumeOpenLocalMirrorTab() {
-  if (!pendingOpenLocalMirrorRef.value) return false;
-  pendingOpenLocalMirrorRef.value = false;
+  if (!pendingOpenLocalMirror) return false;
+  pendingOpenLocalMirror = false;
   return true;
 }
