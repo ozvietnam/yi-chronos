@@ -135,7 +135,7 @@ async function runCompareBasic() {
   <section class="panel personal-panel">
     <div class="panel-title">
       <span>Cộng hưởng cá nhân</span>
-      <small>giờ dân dụng</small>
+      <small>giờ địa phương</small>
     </div>
 
     <!-- Đã đăng nhập: dùng hồ sơ tài khoản (nhập ngày sinh 1 lần ở tab Hồ sơ). -->

@@ -511,7 +511,7 @@ Hào động ngày {v4.moving_line}: {_hao_line('vong_4_luu_nhat')}
 
 **Quẻ Vũ trụ** (chung mọi người): {_q_intro('vong_6_vu_tru')}
 
-**Cộng hưởng** (anh × vũ trụ): {_q_intro('vong_7_cong_huong')}
+**Cộng hưởng** (bạn × vũ trụ): {_q_intro('vong_7_cong_huong')}
 
 **Giao thoa Khởi Sinh ↔ Vũ trụ giờ này**:
 - Thể: {gt_khoi_vu_tru['the_vs_the']['label_vi']}
@@ -525,11 +525,11 @@ Hào động ngày {v4.moving_line}: {_hao_line('vong_4_luu_nhat')}
 
 Nguyên tắc đọc đồng dạng (Khang Tiết): **Mai Hoa đọc đồng dạng cấu trúc, không phán đoán cát/hung tĩnh.**
 
-7 vòng trên là **CẤU TRÚC** vũ trụ tại thời điểm — anh là **người đọc**, không phải nhận lệnh.
+7 vòng trên là **CẤU TRÚC** vũ trụ tại thời điểm — bạn là **người đọc**, không phải nhận lệnh.
 
 > _"Một vật vốn có một thân, một thân lại có một trời đất. Biết rằng muôn việc đều sẵn nơi ta, mới dám đặt nền móng cho Tam Tài."_ — Thiệu Khang Tiết, **Vận Pháp Thi**
 
-Trong nhật ký Phase 2 sắp tới, anh gắn việc thực vào → sau N tháng pattern mới hiện ra. Hiện tại chỉ là **tượng**, chưa phải **kiểm chứng**.
+Khi bạn ghi nhận sự việc thực tế qua thời gian, các quy luật lặp lại mới dần hiện ra. Hiện tại chỉ là **tượng**, chưa phải **kiểm chứng**.
 """
 
     return {

@@ -370,6 +370,8 @@ BOOK_TITLES = {
     "nhan-tuong-pater-1888-pd": "Walter Pater · Thời Phục Hưng (1888 · London)",
     "nhan-tuong-trang-tu-ngoai-vat-pd": "Trang Tử · Ngoại Vật — Tâm Có Thiên Du & Đắc Ý Vong Ngôn (Wikisource)",
     "nhan-tuong-arnold-1875-pd": "Matthew Arnold · Tiểu Luận Phê Bình (1875 · Oxford/London)",
+    "nhan-tuong-liet-tu-trong-ni-pd": "Liệt Tử · Trọng Ni Thiên — Thân–Tâm–Khí–Thần & Nội Quán (Wikisource)",
+    "nhan-tuong-mach-1897-pd": "Ernst Mach · Phân Tích Cảm Giác (C. M. Williams dịch, 1897 · Chicago)",
     # Tổng tập thực chứng tự chủ (PUBLIC-DOMAIN, 100% nghiên cứu YI-Chronos — 6/6 PDF)
     "bat-tu-thuc-chung-tong-hop": "Bát Tự Thực Chứng — Tổng Tập 40 Chuyên Khảo (v15.0)",
     "trach-nhat-xong-dat-tet-2027": "Trạch Nhật, Xuất Hành & Xông Đất Tết Đinh Mùi 2027 (Thực Chứng)",
@@ -589,6 +591,8 @@ BOOK_CATEGORIES = {
     "nhan-tuong-pater-1888-pd": "Nhân Tướng Học",
     "nhan-tuong-trang-tu-ngoai-vat-pd": "Nhân Tướng Học",
     "nhan-tuong-arnold-1875-pd": "Nhân Tướng Học",
+    "nhan-tuong-liet-tu-trong-ni-pd": "Nhân Tướng Học",
+    "nhan-tuong-mach-1897-pd": "Nhân Tướng Học",
     "bat-tu-thuc-chung-tong-hop": "Tứ Trụ — Bát Tự",
     "trach-nhat-xong-dat-tet-2027": "Lịch — Phong Thuỷ",
 }

@@ -604,8 +604,8 @@
         <summary>🀄 Hôn nhân – Gia đình (song phái) · 12 khía cạnh — luận sâu</summary>
         <p class="gd-tool-sub">
           Hợp nhất <b>Bát Tự (THỂ — bạn là ai)</b> và <b>Tử Vi (DỤNG — bạn vận hành điều gì)</b>
-          trên <b>lá số của chính bạn</b>. Hai phái cùng hướng → <em>đồng-tham</em> (tin cao);
-          lệch hướng → <em>dị-tham</em> (giữ cả hai, thận trọng). Mệnh là động từ — không bói cát/hung.
+          trên <b>lá số của chính bạn</b>. Hai phái cùng hướng → <em>đồng hướng</em> (tin cao);
+          lệch hướng → <em>khác hướng</em> (giữ cả hai, thận trọng). Mệnh là động từ — không bói cát/hung.
         </p>
         <div class="gd-sp-grid">
           <div v-for="a in songPhaiAspects" :key="a.id" class="gd-sp-cell"
@@ -1115,7 +1115,7 @@ const spById = computed(() => {
   return m;
 });
 function concordLabel(c) {
-  return c === "đồng_tham" ? "✓ đồng-tham" : c === "dị_tham" ? "⚠ dị-tham" : "• một-phía";
+  return c === "đồng_tham" ? "✓ đồng hướng" : c === "dị_tham" ? "⚠ khác hướng" : "• một phía";
 }
 async function openSongPhai() {
   if (authReady.value && !isAuthenticated.value) {

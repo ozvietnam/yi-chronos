@@ -46,3 +46,61 @@ def test_mat_bat_tu_nham_van_tra_mat_tu_vi():
     r = bridge.cau_noi_suc_khoe(birth_datetime_local="1988-06-05T23:30", gender="nam", year=2030)
     assert r["status"] == "ok"
     assert r["hai_mat"]["tu_vi_CAI_GI"]["available"]
+
+
+def test_khong_ro_ban_quyen_slug_quote_markdown_va_jargon():
+    """Chặn rò Vũ Tài Lục / slug ASCII / trang / quote_goc / '**' / jargon (YICHRONOS-351-SK-01)."""
+    import json
+
+    blob = json.dumps(_R, ensure_ascii=False)
+    for bad in (
+        "Vũ Tài Lục",
+        "tuvifull-",
+        "tuvifull_",
+        "vu-tai-luc",
+        "trung-chau",
+        "tu-vi-ham-so",
+        "thien-luong",
+        "dao-tao-sau-giao-trinh",
+        "lht-zh",
+        "hoang-tuan",
+        "can-chi-thong-luan",
+        "(tr.",
+        '"trang":',
+        "quote_goc",
+        "**",
+        "flag để xét thêm",
+    ):
+        assert bad not in blob, f"Rò chuỗi cấm: {bad}"
+
+    expected = "Tư liệu Tử Vi cổ truyền (đối chiếu cấu trúc)"
+    for slug in (
+        "tuvifull-tuvidausotoanthu-ban-full-dich",
+        "tuvifull-trung-chau-phai-tu-vi-dau-so-dao-tao-sau-giao-trinh-ha-conve",
+        "tuvifull-foo_bar",
+        "prefix_tuvifull-abc",
+        "dao-tao-sau-giao-trinh",
+        "tu-vi-dau-so-toan-thu-vu-tai-luc",
+        "trung-chau-tu-vi-dau-so-2",
+        "tu-vi-ham-so",
+        "tu-vi-nghiem-ly-toan-thu-thien-luong",
+        "tuvi-toan-thu-lht-zh",
+        "ly-thuyet-tuong-so-hoang-tuan",
+        "can-chi-thong-luan",
+        "unknown-ascii-book-slug",
+    ):
+        assert bridge._clean_public_nguon(slug) == expected, slug
+
+    assert "Vũ Tài Lục" not in bridge._clean_public_nguon("Tử Vi Đẩu Số Toàn Thư (Vũ Tài Lục)")
+    assert "Trung Châu" not in bridge._clean_public_prose("Theo (Trung Châu phái) dễ mỏi.")
+    orig_ts = {
+        "sao_thoi_diem": ["Thiên Sứ"],
+        "hoi_sat": ["Bạch Hổ"],
+        "nguon": "Tử Vi Đẩu Số Toàn Thư (Vũ Tài Lục)",
+        "quote_goc": "Đoạn trích gốc không được xuất công khai.",
+    }
+    cleaned_ts = bridge._clean_thoi_diem_sao(orig_ts)
+    assert "quote_goc" not in cleaned_ts
+    assert "Vũ Tài Lục" not in cleaned_ts["nguon"]
+    cleaned_ts["hoi_sat"].append("MUTATED")
+    assert "MUTATED" not in orig_ts["hoi_sat"]

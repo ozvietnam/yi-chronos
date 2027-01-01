@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-liet-tu-trong-ni-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Liệt Tử · Trọng Ni Thiên (zh.wikisource.org, revid=2200527) về kiểm chứng lời đồn phóng đại, liên thông Thân–Tâm–Khí–Thần, ít lời mà sáng rõ, hòa hợp các giác quan, tâm lắng thân nhẹ và nội quán tự đủ.",
+  "monographs": [
+    {
+      "slug": "lt-01-loi-don-thuong-phong-dai-hay-kiem-chung-thuc-te",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Lời đồn truyền miệng thường phóng đại sai lệch — hãy trực tiếp hỏi lại và kiểm chứng bằng thực tế",
+      "title_zh": "仲尼篇 · 傳之者妄",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=列子/仲尼篇&oldid=2200527",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "傳之者妄",
+      "summary_vi": "Cang Thương Tử bác bỏ ngay lời đồn ông có thể dùng tai nhìn, dùng mắt nghe: lời truyền miệng rất hay thổi phồng chuyện bình thường thành huyền bí. Đọc song song với Ernst Mach (1897) (#154) — luôn kiểm chứng bằng dữ kiện giác quan thật.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Liệt Tử · Trọng Ni Thiên, zh.wikisource.org). Chỉ dùng để tự quán sát tinh thần kiểm chứng lời đồn, sự liên thông Hình–Tâm–Khí–Thần, giữ lắng dịu trước lời khen–chê, phối hợp các giác quan và quay về quan sát chính mình — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Giữ thái độ tỉnh táo trước mọi lời đồn thổi về tướng mạo hay phép lạ.",
+      "author_context": {
+        "era_vi": "Chiến Quốc / Ngụy Tấn (Liệt Ngự Khấu, zh.wikisource.org, revid=2200527)",
+        "authors_vi": "Liệt Tử · Trọng Ni Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Kiểm chứng lời đồn phóng đại trước khi tin; thân–tâm–khí–thần gắn liền nhau; hiểu sâu không cần ồn ào chứng tỏ; phối hợp linh hoạt các giác quan; tâm lắng thì thân nhẹ; quay vào nội quán để tìm sự đủ đầy thay vì đòi hỏi ngoại vật.",
+        "polemical_target_vi": "Tin lời đồn thổi thần bí hóa, phô trương lời nói hơn thực chất và thói mải nhìn ra ngoài đánh giá người khác mà quên tự soi."
+      }
+    },
+    {
+      "slug": "lt-02-lien-thong-than-the-tam-tri-khi-sac-va-than-thai",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Thân thể hòa vào tâm trí, tâm trí hòa vào khí, khí hòa vào thần — bốn tầng luôn nương vào nhau",
+      "title_zh": "仲尼篇 · 我體合於心，心合於氣，氣合於神",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=列子/仲尼篇&oldid=2200527",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "我體合於心，心合於氣，氣合於神",
+      "summary_vi": "Một trong những câu cổ nói trúng nhất cấu trúc bốn tầng Hình–Khí–Thần–Tâm: tư thế, cảm xúc, hơi thở và ánh nhìn không tách rời thành mảnh rời rạc mà phối hợp thành một tổng thể sống động — không thể tách lẻ một nét mũi hay nếp nhăn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Liệt Tử · Trọng Ni Thiên, zh.wikisource.org). Chỉ dùng để tự quán sát tinh thần kiểm chứng lời đồn, sự liên thông Hình–Tâm–Khí–Thần, giữ lắng dịu trước lời khen–chê, phối hợp các giác quan và quay về quan sát chính mình — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Chăm cả giấc ngủ, nhịp thở và suy nghĩ để nuôi dưỡng tổng thể.",
+      "author_context": {
+        "era_vi": "Chiến Quốc / Ngụy Tấn (Liệt Ngự Khấu, zh.wikisource.org, revid=2200527)",
+        "authors_vi": "Liệt Tử · Trọng Ni Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Kiểm chứng lời đồn phóng đại trước khi tin; thân–tâm–khí–thần gắn liền nhau; hiểu sâu không cần ồn ào chứng tỏ; phối hợp linh hoạt các giác quan; tâm lắng thì thân nhẹ; quay vào nội quán để tìm sự đủ đầy thay vì đòi hỏi ngoại vật.",
+        "polemical_target_vi": "Tin lời đồn thổi thần bí hóa, phô trương lời nói hơn thực chất và thói mải nhìn ra ngoài đánh giá người khác mà quên tự soi."
+      }
+    },
+    {
+      "slug": "lt-03-nguoi-hieu-sau-chang-can-on-ao-khoe-loi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Người nắm được ý sâu chẳng cần phô diễn nhiều lời; lời ít nhưng rõ nghĩa vẫn đủ thông suốt",
+      "title_zh": "仲尼篇 · 得意者無言，進知者亦無言",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=列子/仲尼篇&oldid=2200527",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "得意者無言，進知者亦無言",
+      "summary_vi": "Phản hồi rất nhẹ trước thói quen khoe chữ và phán xét ồn ào: khi thực sự lắng nghe và hiểu mình, giọng nói trở nên đủ nhỏ, đủ rõ, đủ ấm — chẳng cần gắng gồng nói to để chứng tỏ hiểu biết.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Liệt Tử · Trọng Ni Thiên, zh.wikisource.org). Chỉ dùng để tự quán sát tinh thần kiểm chứng lời đồn, sự liên thông Hình–Tâm–Khí–Thần, giữ lắng dịu trước lời khen–chê, phối hợp các giác quan và quay về quan sát chính mình — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Nói chậm, rõ và đúng trọng tâm tạo sự tin cậy hơn lời dài dòng.",
+      "author_context": {
+        "era_vi": "Chiến Quốc / Ngụy Tấn (Liệt Ngự Khấu, zh.wikisource.org, revid=2200527)",
+        "authors_vi": "Liệt Tử · Trọng Ni Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Kiểm chứng lời đồn phóng đại trước khi tin; thân–tâm–khí–thần gắn liền nhau; hiểu sâu không cần ồn ào chứng tỏ; phối hợp linh hoạt các giác quan; tâm lắng thì thân nhẹ; quay vào nội quán để tìm sự đủ đầy thay vì đòi hỏi ngoại vật.",
+        "polemical_target_vi": "Tin lời đồn thổi thần bí hóa, phô trương lời nói hơn thực chất và thói mải nhìn ra ngoài đánh giá người khác mà quên tự soi."
+      }
+    },
+    {
+      "slug": "lt-04-phoi-hop-hai-hoa-cac-giac-quan-khi-quan-sat",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Rèn đến độ lắng sâu thì mắt nhìn dịu như tai nghe, các giác quan phối hợp đồng nhất không thiên lệch",
+      "title_zh": "仲尼篇 · 眼如耳，耳如鼻，鼻如口",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=列子/仲尼篇&oldid=2200527",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "眼如耳，耳如鼻，鼻如口",
+      "summary_vi": "Đọc cặp #77 cùng nghiên cứu phân tích cảm giác của Ernst Mach (1897) (#154): đừng chỉ nhìn mỗi ảnh tĩnh mà bỏ quên âm sắc giọng nói, hoàn cảnh ánh sáng và cảm nhận thực tế — tổng hợp nhiều kênh giúp giảm sai lệch nhận xét.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Liệt Tử · Trọng Ni Thiên, zh.wikisource.org). Chỉ dùng để tự quán sát tinh thần kiểm chứng lời đồn, sự liên thông Hình–Tâm–Khí–Thần, giữ lắng dịu trước lời khen–chê, phối hợp các giác quan và quay về quan sát chính mình — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Đa kênh luôn chính xác và công bằng hơn một bức ảnh đơn lẻ.",
+      "author_context": {
+        "era_vi": "Chiến Quốc / Ngụy Tấn (Liệt Ngự Khấu, zh.wikisource.org, revid=2200527)",
+        "authors_vi": "Liệt Tử · Trọng Ni Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Kiểm chứng lời đồn phóng đại trước khi tin; thân–tâm–khí–thần gắn liền nhau; hiểu sâu không cần ồn ào chứng tỏ; phối hợp linh hoạt các giác quan; tâm lắng thì thân nhẹ; quay vào nội quán để tìm sự đủ đầy thay vì đòi hỏi ngoại vật.",
+        "polemical_target_vi": "Tin lời đồn thổi thần bí hóa, phô trương lời nói hơn thực chất và thói mải nhìn ra ngoài đánh giá người khác mà quên tự soi."
+      }
+    },
+    {
+      "slug": "lt-05-khi-tam-lang-yen-thi-than-the-nhe-nhom",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Khi tâm trí lắng đọng yên ổn thì thân thể thả lỏng nhẹ nhõm, chẳng còn cảm giác gồng cứng nặng nề",
+      "title_zh": "仲尼篇 · 心凝形釋",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=列子/仲尼篇&oldid=2200527",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "心凝形釋",
+      "summary_vi": "Hình ảnh đẹp bậc nhất cổ tịch phương Đông về thư giãn: 心凝 là sự tập trung không rối loạn, 形釋 là thả lỏng gồng vai, nhíu trán và nghiến hàm. Thói quen nhỏ lặp lại hằng ngày sẽ dần định hình vẻ bình an (Mach 1897 #154).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Liệt Tử · Trọng Ni Thiên, zh.wikisource.org). Chỉ dùng để tự quán sát tinh thần kiểm chứng lời đồn, sự liên thông Hình–Tâm–Khí–Thần, giữ lắng dịu trước lời khen–chê, phối hợp các giác quan và quay về quan sát chính mình — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tập trung nhẹ nhàng mà cơ thể thả lỏng là trạng thái rất lành mạnh.",
+      "author_context": {
+        "era_vi": "Chiến Quốc / Ngụy Tấn (Liệt Ngự Khấu, zh.wikisource.org, revid=2200527)",
+        "authors_vi": "Liệt Tử · Trọng Ni Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Kiểm chứng lời đồn phóng đại trước khi tin; thân–tâm–khí–thần gắn liền nhau; hiểu sâu không cần ồn ào chứng tỏ; phối hợp linh hoạt các giác quan; tâm lắng thì thân nhẹ; quay vào nội quán để tìm sự đủ đầy thay vì đòi hỏi ngoại vật.",
+        "polemical_target_vi": "Tin lời đồn thổi thần bí hóa, phô trương lời nói hơn thực chất và thói mải nhìn ra ngoài đánh giá người khác mà quên tự soi."
+      }
+    },
+    {
+      "slug": "lt-06-quay-ve-noi-quan-de-thay-du-day-ben-trong",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Mải hướng ra ngoài hay đòi hỏi đủ thứ nơi ngoại vật; quay vào tự soi bên trong mới thấy đủ đầy",
+      "title_zh": "仲尼篇 · 外游者，求備於物；內觀者，取足於身",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=列子/仲尼篇&oldid=2200527",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "外游者，求備於物；內觀者，取足於身",
+      "summary_vi": "Khép cặp #77 bằng lời dặn vàng của Hồ Khâu Tử cho Liệt Tử: thay vì loay hoay sửa ngoại hình theo ánh nhìn người ngoài hay hỏi số phận từ bói toán, hãy dành thời gian tự quan sát thói quen ngủ nghỉ, hơi thở và cách ứng xử của mình.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Liệt Tử · Trọng Ni Thiên, zh.wikisource.org). Chỉ dùng để tự quán sát tinh thần kiểm chứng lời đồn, sự liên thông Hình–Tâm–Khí–Thần, giữ lắng dịu trước lời khen–chê, phối hợp các giác quan và quay về quan sát chính mình — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu triết học cổ để tự phản tư; không thay thế y khoa hay đoán mệnh.",
+      "author_context": {
+        "era_vi": "Chiến Quốc / Ngụy Tấn (Liệt Ngự Khấu, zh.wikisource.org, revid=2200527)",
+        "authors_vi": "Liệt Tử · Trọng Ni Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Kiểm chứng lời đồn phóng đại trước khi tin; thân–tâm–khí–thần gắn liền nhau; hiểu sâu không cần ồn ào chứng tỏ; phối hợp linh hoạt các giác quan; tâm lắng thì thân nhẹ; quay vào nội quán để tìm sự đủ đầy thay vì đòi hỏi ngoại vật.",
+        "polemical_target_vi": "Tin lời đồn thổi thần bí hóa, phô trương lời nói hơn thực chất và thói mải nhìn ra ngoài đánh giá người khác mà quên tự soi."
+      }
+    }
+  ]
+}
