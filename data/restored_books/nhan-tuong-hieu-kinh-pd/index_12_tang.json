@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-hieu-kinh-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Cổ Văn Hiếu Kinh Khổng Thị Truyện (Tứ Khố Toàn Thư) về giữ gìn thân thể sinh khí, tiết chế khiêm tốn, lời nói cẩn trọng, dung chỉ khả quan và sửa mình bền bỉ.",
+  "monographs": [
+    {
+      "slug": "hk-01-than-the-phat-phu",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Trân quý thân thể và sinh khí như gốc đầu của giữ mình",
+      "title_zh": "古文孝經 · 身體髪膚",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=14083448",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "身體髪膚受之父母，不敢毁傷，孝之始也",
+      "summary_vi": "Câu mở đầu nổi tiếng của Cổ Văn Hiếu Kinh đặt Khí sắc và sức khỏe lên đúng nền tảng: giữ gìn thân thể không phải chăm chút son phấn hay so đo nét đẹp bẩm sinh, mà là ngủ đủ, tránh tự làm hao kiệt sức lực và tôn trọng sinh mệnh mình đang mang.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Cổ Văn Hiếu Kinh Khổng Thị Truyện, bản Tứ Khố Toàn Thư trên zh.wikisource.org). Chỉ dùng để tự quán sát nếp giữ gìn sức khỏe, dung chỉ chừng mực, lời nói cẩn trọng và hành vi nhất quán — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh hay phán xét giá trị con người từ ngoại hình. Đây là lời khuyên giữ gìn sức khỏe văn hóa cổ, không dùng ngoại hình bẩm sinh để chấm điểm ai.",
+      "author_context": {
+        "era_vi": "Thời Tiên Tần – Hán (bản Cổ Văn Hiếu Kinh Khổng Thị Truyện · Tứ Khố Toàn Thư · zh.wikisource.org)",
+        "authors_vi": "Khổng Tử thuật, Tăng Tử ghi (bản Cổ Văn Hiếu Kinh Khổng Thị Truyện)",
+        "foundational_axioms_vi": "Giữ gìn thân thể là bước khởi đầu, tiết chế lời nói và dáng đi đứng tạo nên phong thái đáng tin, cảm xúc đặt đúng hoàn cảnh và mọi vẻ đẹp đều lớn lên từ việc sửa mình cẩn trọng.",
+        "polemical_target_vi": "Thói buông thả làm hao tổn sinh khí, lời nói tùy tiện thiếu cân nhắc và vẻ bề ngoài kiêu căng phô trương."
+      }
+    },
+    {
+      "slug": "hk-02-trong-minh-khong-kieu",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Ở cao chẳng kiêu, biết tiết chế thì đầy mà không tràn",
+      "title_zh": "古文孝經 · 滿而不溢",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=14083448",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "在上不驕，高而不危；制節謹度，滿而不溢",
+      "summary_vi": "Đoạn nhắc rất thực tế cho người đang giữ vai trò dẫn dắt: Thần cốt không đến từ ánh mắt ngạo nghễ hay dáng vẻ lên gân, mà đến từ khả năng giữ chừng mực khi thuận lợi — đủ vững để không chao đảo, đủ khiêm tốn để người quanh mình cảm thấy an tâm.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Cổ Văn Hiếu Kinh Khổng Thị Truyện, bản Tứ Khố Toàn Thư trên zh.wikisource.org). Chỉ dùng để tự quán sát nếp giữ gìn sức khỏe, dung chỉ chừng mực, lời nói cẩn trọng và hành vi nhất quán — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh hay phán xét giá trị con người từ ngoại hình. Không gắn vị thế xã hội với tướng mạo hay đặc điểm khuôn mặt.",
+      "author_context": {
+        "era_vi": "Thời Tiên Tần – Hán (bản Cổ Văn Hiếu Kinh Khổng Thị Truyện · Tứ Khố Toàn Thư · zh.wikisource.org)",
+        "authors_vi": "Khổng Tử thuật, Tăng Tử ghi (bản Cổ Văn Hiếu Kinh Khổng Thị Truyện)",
+        "foundational_axioms_vi": "Giữ gìn thân thể là bước khởi đầu, tiết chế lời nói và dáng đi đứng tạo nên phong thái đáng tin, cảm xúc đặt đúng hoàn cảnh và mọi vẻ đẹp đều lớn lên từ việc sửa mình cẩn trọng.",
+        "polemical_target_vi": "Thói buông thả làm hao tổn sinh khí, lời nói tùy tiện thiếu cân nhắc và vẻ bề ngoài kiêu căng phô trương."
+      }
+    },
+    {
+      "slug": "hk-03-giu-loi-khong-loi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Lời nói chọn lọc, đi khắp nơi chẳng để lại lỗi miệng",
+      "title_zh": "古文孝經 · 卿大夫之孝",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=14083448",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "言滿天下無口過，行滿天下無怨惡",
+      "summary_vi": "Nền tảng trực tiếp cho Âm chủ liễm (音主斂) trong truyền thống đọc thanh âm: giá trị lớn nhất của lời nói nằm ở sự cẩn trọng và chân thật khiến người nghe không tổn thương, chứ không nằm ở âm lượng vang lớn hay câu chữ sắc bén.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Cổ Văn Hiếu Kinh Khổng Thị Truyện, bản Tứ Khố Toàn Thư trên zh.wikisource.org). Chỉ dùng để tự quán sát nếp giữ gìn sức khỏe, dung chỉ chừng mực, lời nói cẩn trọng và hành vi nhất quán — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh hay phán xét giá trị con người từ ngoại hình. Mỗi người có âm sắc bẩm sinh khác nhau; điều rèn được là thái độ và sự cẩn trọng trong lời nói.",
+      "author_context": {
+        "era_vi": "Thời Tiên Tần – Hán (bản Cổ Văn Hiếu Kinh Khổng Thị Truyện · Tứ Khố Toàn Thư · zh.wikisource.org)",
+        "authors_vi": "Khổng Tử thuật, Tăng Tử ghi (bản Cổ Văn Hiếu Kinh Khổng Thị Truyện)",
+        "foundational_axioms_vi": "Giữ gìn thân thể là bước khởi đầu, tiết chế lời nói và dáng đi đứng tạo nên phong thái đáng tin, cảm xúc đặt đúng hoàn cảnh và mọi vẻ đẹp đều lớn lên từ việc sửa mình cẩn trọng.",
+        "polemical_target_vi": "Thói buông thả làm hao tổn sinh khí, lời nói tùy tiện thiếu cân nhắc và vẻ bề ngoài kiêu căng phô trương."
+      }
+    },
+    {
+      "slug": "hk-04-dung-chi-kha-quan",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Dáng đi đứng khoan thai, tiến lui chừng mực",
+      "title_zh": "古文孝經 · 容止可觀",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=14083448",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "容止可觀，進退可度",
+      "summary_vi": "Bốn chữ dung chỉ khả quan và tiến thoái khả độ thường xuyên được các sách tướng cổ viện dẫn: vẻ dễ mến lâu bền không nằm ở đường nét cố định, mà ở cách đứng ngồi ngay ngắn, cách bước vào phòng và cách biết dừng đúng lúc.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Cổ Văn Hiếu Kinh Khổng Thị Truyện, bản Tứ Khố Toàn Thư trên zh.wikisource.org). Chỉ dùng để tự quán sát nếp giữ gìn sức khỏe, dung chỉ chừng mực, lời nói cẩn trọng và hành vi nhất quán — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh hay phán xét giá trị con người từ ngoại hình. Thói quen tư thế luôn có thể điều chỉnh từng ngày ở mọi lứa tuổi và thể trạng.",
+      "author_context": {
+        "era_vi": "Thời Tiên Tần – Hán (bản Cổ Văn Hiếu Kinh Khổng Thị Truyện · Tứ Khố Toàn Thư · zh.wikisource.org)",
+        "authors_vi": "Khổng Tử thuật, Tăng Tử ghi (bản Cổ Văn Hiếu Kinh Khổng Thị Truyện)",
+        "foundational_axioms_vi": "Giữ gìn thân thể là bước khởi đầu, tiết chế lời nói và dáng đi đứng tạo nên phong thái đáng tin, cảm xúc đặt đúng hoàn cảnh và mọi vẻ đẹp đều lớn lên từ việc sửa mình cẩn trọng.",
+        "polemical_target_vi": "Thói buông thả làm hao tổn sinh khí, lời nói tùy tiện thiếu cân nhắc và vẻ bề ngoài kiêu căng phô trương."
+      }
+    },
+    {
+      "slug": "hk-05-tinh-thai-dung-muc",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Bày tỏ cảm xúc chân thật đúng lúc đúng hoàn cảnh",
+      "title_zh": "古文孝經 · 居敬養樂",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=14083448",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "居則致其敬，養則致其樂，病則致其憂，喪則致其哀，祭則致其嚴",
+      "summary_vi": "Trọng tâm của Tình thái: nét mặt và thái độ sống đẹp nhất khi chân thành khớp với hoàn cảnh — kính trọng lúc thường, vui ấm lúc sum vầy, lo lắng thật khi người thân mệt, trang nghiêm lúc tưởng niệm. Ngược lại, nét mặt đóng kịch khó tạo sự kết nối bền lâu.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Cổ Văn Hiếu Kinh Khổng Thị Truyện, bản Tứ Khố Toàn Thư trên zh.wikisource.org). Chỉ dùng để tự quán sát nếp giữ gìn sức khỏe, dung chỉ chừng mực, lời nói cẩn trọng và hành vi nhất quán — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh hay phán xét giá trị con người từ ngoại hình. Không dùng một khuôn biểu cảm tĩnh để suy đoán lòng hiếu thảo hay đạo đức của bất kỳ ai.",
+      "author_context": {
+        "era_vi": "Thời Tiên Tần – Hán (bản Cổ Văn Hiếu Kinh Khổng Thị Truyện · Tứ Khố Toàn Thư · zh.wikisource.org)",
+        "authors_vi": "Khổng Tử thuật, Tăng Tử ghi (bản Cổ Văn Hiếu Kinh Khổng Thị Truyện)",
+        "foundational_axioms_vi": "Giữ gìn thân thể là bước khởi đầu, tiết chế lời nói và dáng đi đứng tạo nên phong thái đáng tin, cảm xúc đặt đúng hoàn cảnh và mọi vẻ đẹp đều lớn lên từ việc sửa mình cẩn trọng.",
+        "polemical_target_vi": "Thói buông thả làm hao tổn sinh khí, lời nói tùy tiện thiếu cân nhắc và vẻ bề ngoài kiêu căng phô trương."
+      }
+    },
+    {
+      "slug": "hk-06-sua-minh-can-trong",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Sửa mình cẩn trọng từ bên trong để uy tín tự bền lâu",
+      "title_zh": "古文孝經 · 行成於内",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=14083448",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "行成於内而名立於後世矣",
+      "summary_vi": "Câu kết của ấn phẩm số 71 (mở cặp đối xứng thứ 36 — hướng tới cột mốc 72 ấn phẩm) đưa toàn bộ bài học về tầng cao nhất Tâm & Ngôn hành: điều gì được rèn bền bỉ từ bên trong sẽ tự nhiên kết thành dáng vẻ và uy tín bên ngoài — đồng điệu với John Lubbock (#72).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Cổ Văn Hiếu Kinh Khổng Thị Truyện, bản Tứ Khố Toàn Thư trên zh.wikisource.org). Chỉ dùng để tự quán sát nếp giữ gìn sức khỏe, dung chỉ chừng mực, lời nói cẩn trọng và hành vi nhất quán — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh hay phán xét giá trị con người từ ngoại hình. Tư liệu kinh điển phục vụ nghiên cứu văn hóa và tự quán sát; không thay chẩn đoán y khoa.",
+      "author_context": {
+        "era_vi": "Thời Tiên Tần – Hán (bản Cổ Văn Hiếu Kinh Khổng Thị Truyện · Tứ Khố Toàn Thư · zh.wikisource.org)",
+        "authors_vi": "Khổng Tử thuật, Tăng Tử ghi (bản Cổ Văn Hiếu Kinh Khổng Thị Truyện)",
+        "foundational_axioms_vi": "Giữ gìn thân thể là bước khởi đầu, tiết chế lời nói và dáng đi đứng tạo nên phong thái đáng tin, cảm xúc đặt đúng hoàn cảnh và mọi vẻ đẹp đều lớn lên từ việc sửa mình cẩn trọng.",
+        "polemical_target_vi": "Thói buông thả làm hao tổn sinh khí, lời nói tùy tiện thiếu cân nhắc và vẻ bề ngoài kiêu căng phô trương."
+      }
+    }
+  ]
+}
