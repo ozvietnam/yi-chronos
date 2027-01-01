@@ -1,0 +1,25 @@
+{
+  "book_id": "lich-do-thu-bien-tang-phu-kinh-lac-mach-hoc-q69-71-pd",
+  "title_vi": "Đồ Thư Biên Quyển 69–71 (Tạng Phủ · Kinh Lạc · Vinh Vệ · Mạch Lý)",
+  "title_orig": "Do Thu Bien Quyen 69-71 (Tang Phu - Kinh Lac - Vinh Ve - Mach Ly)",
+  "author": "Chương Hoàng",
+  "author_vi": "Chương Hoàng (Minh) biên soạn · Khâm Định Tứ Khố Toàn Thư",
+  "era_vi": "Minh (Đồ Thư Biên · Tử Bộ Loại Thư Loại)",
+  "school": "phong_thuy",
+  "subject_id": "lich_phong_thuy",
+  "source_edition": "Đồ Thư Biên (Khâm Định Tứ Khố Toàn Thư · Quyển 69–71 · Tử Bộ Loại Thư Loại)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Đồ Thư Biên Quyển 69–71 của Chương Hoàng trên bản Khâm Định Tứ Khố Toàn Thư (Tử Bộ Loại Thư Loại): gộp chung đạt 26.937 ký tự trên 240 dòng (Q.69 dài 7.003 ký tự/77 dòng; Q.70 dài 8.659 ký tự/39 dòng; Q.71 dài 11.273 ký tự/124 dòng) với 26.650 chữ Hán (26.553 thông dụng, 93 mở rộng A, 4 mở rộng B+), 0 ô vuông khuyết chữ, 0 ký hiệu ghép chữ khuyết, 0 tiểu chú ngoại lai và giữ 5 thẻ phân quyển ngoặc nhọn của Khâm Định. Bao quát ca quyết trọng lượng Ngũ Tạng – Lục Tự Thổ Nạp, biện chứng Tam Tiêu hữu hình theo Long Xuyên Chí của Tô Hoàng Môn – Đan Nhương – Từ Độn, Vinh Vệ 50 vòng, Đông Viên – Chu Đan Khê Tướng Hỏa, chẩn mạch giờ Dần Thốn Khẩu, Nhâm Đốc 13.500 tức, Kỳ Kinh Bát Mạch, Du Huyệt Ca – Kiến Chứng 12 Kinh và Thập Biến Ngũ Du Can Chi. Tủ sách Lịch Pháp – Phong Thủy & Dưỡng Sinh.",
+  "bytes_utf8": 36824
+}
