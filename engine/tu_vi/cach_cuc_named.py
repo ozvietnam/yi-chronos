@@ -297,8 +297,8 @@ def match_named_cach_cucs(la_so_input: dict, sach: list[dict] | None = None) -> 
         try:
             if all(_eval_condition(c, ctx) for c in rule):
                 matched.append(cc)
-        except Exception:
-            _log.exception("lỗi xét cách cục %s", cc["slug"])
+        except Exception as exc:
+            _log.warning("lỗi xét cách cục %s: %s", cc["slug"], type(exc).__name__)
     return matched
 
 
