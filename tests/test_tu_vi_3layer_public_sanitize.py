@@ -86,7 +86,11 @@ def test_sanitize_ca347_real_payload_and_keep_prose_meanings() -> None:
             "tom_tat": "Bản gốc nhắc Tân Biên và Trung Châu phái nhưng sao Thiên Lương vẫn giữ nguyên.",
         },
         "lop_2_vi_sao": {
-            "ghi_chu": "Theo Vương Đình Chi, trang 15; xem bản Vũ Tài Lục (quyển 2) và Tử Vi Nghiệm Lý Toàn Thư.",
+            "ghi_chu": (
+                "Theo Vương Đình Chi, trang 15; xem bản Vũ Tài Lục (quyển 2) và Tử Vi Nghiệm Lý Toàn Thư. "
+                "Theo Trung Châu, sao này sáng; Hàm Số cho là uy hùng; Bôn Ba nhấn mạnh thực hành; "
+                "Huy Tuấn bàn cách cục; Bôn ba nơi đất khách; Hàm số bậc hai."
+            ),
         },
         "lop_3_sach_co": {
             "schools_summary": dict(SCHOOL_NAMES),
@@ -118,7 +122,8 @@ def test_sanitize_ca347_real_payload_and_keep_prose_meanings() -> None:
             },
         },
         "warnings": [
-            {"citation": "Thiên Lương Nghiệm Lý p7-10 (tlnl.S1)"},
+            {"citation": "Thiên Lương Nghiệm Lý p7-10 (mục tư liệu tlnl.S1.Q12-Q17)"},
+            {"citation": "Thiên Lương Nghiệm Lý p7-10 (atoms tlnl.S1.Q62-Q65)"},
             {"citation": "Thiên Lương Nghiệm Lý p7, p154"},
             {"msg": "bản Vũ Tài Lục ghi khác"},
         ],
@@ -149,6 +154,10 @@ def test_sanitize_ca347_real_payload_and_keep_prose_meanings() -> None:
     assert "tài liệu tham khảo Tử Vi Toàn Thư" not in dumped
     assert "p7-10" not in dumped
     assert "p154" not in dumped
+    assert "tlnl." not in dumped
+    assert "tdts." not in dumped
+    assert "Bôn ba nơi đất khách" in cleaned["lop_2_vi_sao"]["ghi_chu"]
+    assert "Hàm số bậc hai" in cleaned["lop_2_vi_sao"]["ghi_chu"]
     assert "phần II" not in dumped
     assert cleaned["tom_tat_doi_thuong"]["bon_the"][0]["nguon"][1] == "Tổng hợp thực hành hiện đại"
     assert cleaned["muoi_hai_cung"][0]["cau"][0]["nguon"] == ["Hệ phái cổ truyền"]

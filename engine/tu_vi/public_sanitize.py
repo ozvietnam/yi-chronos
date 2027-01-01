@@ -85,6 +85,10 @@ _GENERAL_NON_PD_RULES: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"«Nguyệt[ \t]{1,2}Đồ»"), "«Tổng hợp thực hành»"),
     (re.compile(r"«Huy[ \t]{1,2}Tuấn»"), "«Tổng hợp cách cục cổ truyền»"),
     (re.compile(r"\bTân[ \t]{1,2}Biên\b"), "Tư liệu Tử Vi tổng hợp"),
+    (re.compile(r"\bTrung[ \t]?Châu\b"), "Hệ phái cổ truyền"),
+    (re.compile(r"\bHàm[ \t]?Số\b"), "Hệ quy chiếu cổ truyền"),
+    (re.compile(r"\bBôn[ \t]?Ba\b"), "Tổng hợp thực hành hiện đại"),
+    (re.compile(r"\bHuy[ \t]?Tuấn\b"), "Tổng hợp cách cục cổ truyền"),
     (re.compile(r"\bNguyệt[ \t]{1,2}Đồ\b"), "Tổng hợp thực hành"),
     (re.compile(r"\bTVDSTT\b"), "Toàn Thư"),
     # Thu gọn khoảng trắng trước khi chạy regex để chặn triệt để O(n²) trên chuỗi toàn khoảng trắng.
@@ -106,9 +110,12 @@ _SOURCE_ONLY_REPLACEMENTS: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"\bTân[ \t]{1,2}Biên\b"), "Tư liệu Tử Vi tổng hợp"),
     (re.compile(r"\bTrung[ \t]{1,2}Châu\b"), "Hệ phái cổ truyền"),
     (re.compile(r"\bTrần[ \t]{1,2}Đoàn\s*\(\s*Vũ[ \t]{1,2}Tài[ \t]{1,2}Lục\s*\)", re.IGNORECASE), "Tử Vi Đẩu Số Toàn Thư (bản cổ)"),
-    # Xóa "phần II", "phần 2", "p7-10", "p7, p154" chỉ trong khe nguồn trích dẫn.
+    # Xóa "phần II", "phần 2", "p7-10", "p7, p154" và mã atom nội bộ (tlnl/tdts) chỉ trong khe nguồn trích dẫn.
     (re.compile(r"(?:[,;·—–-][ \t]?|[ \t])?\bphần[ \t](?:[IVX]+|\d+)\b", re.IGNORECASE), ""),
     (re.compile(r"(?:[,;·—–-][ \t]?|[ \t])?\bp\d{1,4}(?:[ \t]?[–-][ \t]?\d{1,4})?(?:[ \t]?,[ \t]?p\d{1,4}(?:[ \t]?[–-][ \t]?\d{1,4})?)*\b"), ""),
+    (re.compile(r"[ \t]?\((?:atoms|mục tư liệu)[ \t](?:tlnl|tdts)\.[A-Za-z0-9.-]+\)", re.IGNORECASE), ""),
+    (re.compile(r"(?:[ \t])?(?:atoms|mục tư liệu)[ \t](?:tlnl|tdts)\.[A-Za-z0-9.-]+", re.IGNORECASE), ""),
+    (re.compile(r"\b(?:tlnl|tdts)\.[A-Za-z0-9.-]+", re.IGNORECASE), ""),
 )
 
 _EMPTY_PARENS_RE = re.compile(r"\([ \t]*\)")
