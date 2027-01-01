@@ -65,6 +65,7 @@ def test_w178_pd_kongcongzi_and_tsb104_105() -> None:
         mf_text = manifest_path.read_text(encoding="utf-8")
         manifest = json.loads(mf_text)
         assert not _CJK_RE.search(mf_text), (bid, _CJK_RE.findall(mf_text)[:5])
+        assert _SAFETY_RE.search(mf_text) is None, bid
         assert manifest.get("school") == expected_school, (bid, manifest.get("school"))
         resolved = unified_catalog.resolve_subject(bid, school_hint=expected_school)
         assert resolved["subject_id"] == expected_subj, (bid, resolved["subject_id"])
