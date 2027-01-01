@@ -327,6 +327,57 @@ def _compose_plain_dual_block(state: dict) -> str:
             f'{_safe_text(mp["dieu_tiet"])}</div>'
         )
 
+    month = pillars.get("month") if isinstance(pillars.get("month"), dict) else {}
+    if dm.get("stem") and month.get("branch"):
+        from .seasonal_bridges import get_seasonal_bridge
+
+        try:
+            br = get_seasonal_bridge(str(dm["stem"]), str(month["branch"]))
+        except (ValueError, KeyError, TypeError):
+            br = None
+        if isinstance(br, dict):
+            bt_img = br.get("bat_tu_imagery") if isinstance(br.get("bat_tu_imagery"), dict) else {}
+            cd = br.get("chu_dich") if isinstance(br.get("chu_dich"), dict) else {}
+            dy = br.get("dong_y_nhip_song") if isinstance(br.get("dong_y_nhip_song"), dict) else {}
+            if bt_img.get("title_vi"):
+                items.append(
+                    f'<div class="section-block"><b>Khí hậu mùa sinh (10×12) · '
+                    f'{_safe_text(bt_img["title_vi"])}</b><br>'
+                    f'Đời sống 2027: {_safe_text(str(bt_img.get("tuong_doi_song_hien_dai") or "").rstrip("."))}. '
+                    f'{_safe_text(str(bt_img.get("co_che_can_bang_vi") or "").rstrip("."))}.</div>'
+                )
+            if cd.get("full_name_vi") or dy.get("routine_vi"):
+                cd_line = (
+                    f'Chu Dịch — {_safe_text(cd["full_name_vi"])}: '
+                    f'{_safe_text(str(cd.get("lesson_vi") or "").rstrip("."))}. '
+                    if cd.get("full_name_vi")
+                    else ""
+                )
+                dy_line = (
+                    f'Nhịp sinh hoạt Đông Y: {_safe_text(str(dy["routine_vi"]).rstrip("."))}. '
+                    f'{_safe_text(dy.get("medical_guard_vi") or "")}'
+                    if dy.get("routine_vi")
+                    else ""
+                )
+                items.append(
+                    f'<div class="section-block"><b>Liên thông Chu Dịch × Đông Y</b><br>'
+                    f'{cd_line}{dy_line}</div>'
+                )
+
+    dv = state.get("dai_van") if isinstance(state.get("dai_van"), dict) else {}
+    cur_dv = dv.get("current_dai_van") if isinstance(dv.get("current_dai_van"), dict) else None
+    if cur_dv:
+        sp = cur_dv.get("stem_plain") if isinstance(cur_dv.get("stem_plain"), dict) else {}
+        np_ = cur_dv.get("nap_am_plain") if isinstance(cur_dv.get("nap_am_plain"), dict) else {}
+        labels = [str(x) for x in (sp.get("plain_label"), np_.get("plain_label")) if x]
+        if labels:
+            items.append(
+                f'<div class="section-block"><b>Chặng Đại Vận hiện tại '
+                f'({_safe_text(cur_dv.get("start_age", ""))}–{_safe_text(cur_dv.get("end_age", ""))} tuổi)</b><br>'
+                f'{_safe_text(" · ".join(labels))} — '
+                f'{_safe_text(str(np_.get("tuong_doi_song_hien_dai") or sp.get("tuong_doi_song_hien_dai") or "").rstrip("."))}.</div>'
+            )
+
     if not items:
         return ""
     return (
