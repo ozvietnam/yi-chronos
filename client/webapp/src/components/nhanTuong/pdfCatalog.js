@@ -1,4 +1,4 @@
-// Danh mục tường minh 138 ấn phẩm PDF cổ điển công cộng (69 Á Đông · 69 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
+// Danh mục tường minh 140 ấn phẩm PDF cổ điển công cộng (70 Á Đông · 70 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
 export const PDF_CATALOG = [
   {
     "id": "nhan-tuong-linh-khu-ngu-sac-pd",
@@ -827,5 +827,17 @@ export const PDF_CATALOG = [
     "tradition": "tay",
     "title": "George Berkeley · Tri Thức (1878)",
     "sub": "8 tr A5 · Kéo màn từ ngữ, chăm nếp ăn ngủ & hiểu người qua hành động"
+  },
+  {
+    "id": "nhan-tuong-trang-tu-thien-dao-pd",
+    "tradition": "dong",
+    "title": "Trang Tử · Thiên Đạo",
+    "sub": "8 tr A5 · Nước tĩnh soi rõ, nét đẹp mộc mạc & điển tích Luân Biển"
+  },
+  {
+    "id": "nhan-tuong-huxley-1898-pd",
+    "tradition": "tay",
+    "title": "Thomas H. Huxley · Phương Pháp (1898)",
+    "sub": "8 tr A5 · Trung thực, bằng chứng thực tế, vệ sinh & lẽ thường"
   }
 ];

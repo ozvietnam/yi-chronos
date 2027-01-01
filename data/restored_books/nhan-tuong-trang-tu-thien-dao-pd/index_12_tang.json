@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-trang-tu-thien-dao-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Trang Tử · Thiên Đạo (zh.wikisource.org, revid=11117699) về vận hành không ứ đọng, mặt nước phẳng soi rõ, nét mộc mạc chân thành và điển tích Luân Biển — đã lọc bỏ đoạn bàn thứ bậc vua–tôi phong kiến.",
+  "monographs": [
+    {
+      "slug": "tdao-01-van-hanh-thong-suot-khong-don-u",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Quy luật tự nhiên vận hành đều đặn và không dồn ứ lại, nhờ vậy muôn vật đều sinh trưởng trọn vẹn",
+      "title_zh": "天道 · 天道運而无所積",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/天道&oldid=11117699",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "天道運而无所積，故萬物成。",
+      "summary_vi": "Mở đầu cột mốc 140 ấn phẩm Đông–Tây: mọi hệ thống khỏe mạnh — từ hơi thở, dòng máu đến tâm trạng — đều cần thông thoáng, không dồn nén. Khi lo âu hay định kiến tích tụ lâu ngày không được giải tỏa, thần sắc tự nhiên nặng xuống.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Thiên Đạo, zh.wikisource.org). Chỉ dùng để tự quán sát sự tĩnh lặng khách quan như mặt nước phẳng, nét đẹp mộc mạc, sự cân bằng trong thực hành đời thường và giới hạn của lời chữ trước trải nghiệm sống — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Xả bớt áp lực dồn nén hằng ngày giúp ánh nhìn và giọng nói nhẹ nhàng trở lại.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (~thế kỷ IV–III TCN) — Ngoại Thiên Trang Tử trên zh.wikisource.org",
+        "authors_vi": "Trang Tử · Thiên Đạo (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Vận hành tự nhiên không dồn ứ bế tắc; nước lặng mới soi rõ sự vật, lòng phẳng mới nhìn trung thực; sự mộc mạc chân thành bền hơn trang sức phô trương; kỹ năng thật cần sự vừa vặn từ tay đến lòng chứ lời nói suông không thay được.",
+        "polemical_target_vi": "Sự ứ đọng thành kiến, lối cưỡng ép máy móc theo sách vở thiếu trải nghiệm và sự chạy đua tô vẽ bề ngoài."
+      }
+    },
+    {
+      "slug": "tdao-02-nuoc-lang-soi-ro-long-phang-nhin-dung",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Nước đứng yên thì soi rõ cả từng sợi râu mày, phẳng như thước chuẩn để người thợ khéo lấy làm mẫu",
+      "title_zh": "天道 · 水靜則明燭鬚眉",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/天道&oldid=11117699",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "水靜，則明燭鬚眉，平中準，大匠取法焉。",
+      "summary_vi": "Một trong những hình ảnh đẹp bậc nhất trong triết học Á Đông: mặt nước gợn sóng sẽ làm méo mọi khuôn mặt, còn mặt nước tĩnh soi đúng thực tế. Song hành với tinh thần chân thật trong tư duy và hành động của Thomas H. Huxley (1898) (#140).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Thiên Đạo, zh.wikisource.org). Chỉ dùng để tự quán sát sự tĩnh lặng khách quan như mặt nước phẳng, nét đẹp mộc mạc, sự cân bằng trong thực hành đời thường và giới hạn của lời chữ trước trải nghiệm sống — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Khoảnh khắc lắng lại vài giây luôn cho nhận xét sáng rõ hơn phản ứng vội.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (~thế kỷ IV–III TCN) — Ngoại Thiên Trang Tử trên zh.wikisource.org",
+        "authors_vi": "Trang Tử · Thiên Đạo (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Vận hành tự nhiên không dồn ứ bế tắc; nước lặng mới soi rõ sự vật, lòng phẳng mới nhìn trung thực; sự mộc mạc chân thành bền hơn trang sức phô trương; kỹ năng thật cần sự vừa vặn từ tay đến lòng chứ lời nói suông không thay được.",
+        "polemical_target_vi": "Sự ứ đọng thành kiến, lối cưỡng ép máy móc theo sách vở thiếu trải nghiệm và sự chạy đua tô vẽ bề ngoài."
+      }
+    },
+    {
+      "slug": "tdao-03-tinh-than-tinh-nhu-mat-guong-cua-van-vat",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Nước tĩnh còn sáng rõ đến thế, huống chi tinh thần con người? Tâm sáng và yên thì soi đúng mà không gợn nhiễu",
+      "title_zh": "天道 · 聖人之心萬物之鏡",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/天道&oldid=11117699",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "水靜猶明，而況精神？聖人之心，靜乎！天地之鑒也，萬物之鏡也！",
+      "summary_vi": "Lời khẳng định cao nhất về vai trò của Thần và Tâm: gương mặt chỉ là bề mặt nhận sáng, còn tâm trí tỉnh táo, không thành kiến mới là chiếc gương phản chiếu đúng tình huống hiện tại và dẫn đường cho hành động hợp lý.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Thiên Đạo, zh.wikisource.org). Chỉ dùng để tự quán sát sự tĩnh lặng khách quan như mặt nước phẳng, nét đẹp mộc mạc, sự cân bằng trong thực hành đời thường và giới hạn của lời chữ trước trải nghiệm sống — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tâm càng yên càng ít rơi vào suy diễn cực đoan từ một chi tiết bề ngoài.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (~thế kỷ IV–III TCN) — Ngoại Thiên Trang Tử trên zh.wikisource.org",
+        "authors_vi": "Trang Tử · Thiên Đạo (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Vận hành tự nhiên không dồn ứ bế tắc; nước lặng mới soi rõ sự vật, lòng phẳng mới nhìn trung thực; sự mộc mạc chân thành bền hơn trang sức phô trương; kỹ năng thật cần sự vừa vặn từ tay đến lòng chứ lời nói suông không thay được.",
+        "polemical_target_vi": "Sự ứ đọng thành kiến, lối cưỡng ép máy móc theo sách vở thiếu trải nghiệm và sự chạy đua tô vẽ bề ngoài."
+      }
+    },
+    {
+      "slug": "tdao-04-moc-mac-chan-thanh-khong-gi-sanh-bang",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Sống giản dị và chân thật thì chẳng vẻ tô vẽ cầu kỳ nào tranh nổi nét đẹp bền bỉ ấy",
+      "title_zh": "天道 · 樸素而莫能爭美",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/天道&oldid=11117699",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "樸素而天下莫能與（之）爭美。",
+      "summary_vi": "Nhắc lại triết lý cốt lõi chống mặc cảm ngoại hình: nét đẹp tự nhiên, gọn gàng và thật lòng luôn tỏa ra sự dễ chịu lâu dài — không bị cuốn vào vòng xoáy so sánh hay chỉnh sửa quá mức theo trào lưu ngắn ngủi.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Thiên Đạo, zh.wikisource.org). Chỉ dùng để tự quán sát sự tĩnh lặng khách quan như mặt nước phẳng, nét đẹp mộc mạc, sự cân bằng trong thực hành đời thường và giới hạn của lời chữ trước trải nghiệm sống — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Gọn gàng, ngủ đủ và mỉm cười thật lòng luôn tạo thiện cảm mạnh nhất.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (~thế kỷ IV–III TCN) — Ngoại Thiên Trang Tử trên zh.wikisource.org",
+        "authors_vi": "Trang Tử · Thiên Đạo (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Vận hành tự nhiên không dồn ứ bế tắc; nước lặng mới soi rõ sự vật, lòng phẳng mới nhìn trung thực; sự mộc mạc chân thành bền hơn trang sức phô trương; kỹ năng thật cần sự vừa vặn từ tay đến lòng chứ lời nói suông không thay được.",
+        "polemical_target_vi": "Sự ứ đọng thành kiến, lối cưỡng ép máy móc theo sách vở thiếu trải nghiệm và sự chạy đua tô vẽ bề ngoài."
+      }
+    },
+    {
+      "slug": "tdao-05-khong-vang-khong-cham-tay-hoa-cung-long",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Đẽo bánh xe chậm quá thì lỏng lẻo, nhanh quá thì gắt gao; vừa vặn nơi bàn tay mới hòa nhịp với lòng người",
+      "title_zh": "天道 · 不徐不疾得手應心",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/天道&oldid=11117699",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "不徐不疾，得之於手而應於心，口不能言，有數存焉於其間",
+      "summary_vi": "Điển tích bác thợ bánh xe Luân Biển — lời dạy tuyệt vời cho cả luyện giọng nói lẫn rèn thói quen sống: không phải gồng nhanh thật gấp hay buông lỏng quá đà, mà tìm nhịp vừa vặn thông qua thực hành kiên nhẫn mỗi ngày.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Thiên Đạo, zh.wikisource.org). Chỉ dùng để tự quán sát sự tĩnh lặng khách quan như mặt nước phẳng, nét đẹp mộc mạc, sự cân bằng trong thực hành đời thường và giới hạn của lời chữ trước trải nghiệm sống — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Chăm thói quen nhỏ đều đặn mỗi ngày hữu hiệu hơn chạy nước rút nhất thời.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (~thế kỷ IV–III TCN) — Ngoại Thiên Trang Tử trên zh.wikisource.org",
+        "authors_vi": "Trang Tử · Thiên Đạo (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Vận hành tự nhiên không dồn ứ bế tắc; nước lặng mới soi rõ sự vật, lòng phẳng mới nhìn trung thực; sự mộc mạc chân thành bền hơn trang sức phô trương; kỹ năng thật cần sự vừa vặn từ tay đến lòng chứ lời nói suông không thay được.",
+        "polemical_target_vi": "Sự ứ đọng thành kiến, lối cưỡng ép máy móc theo sách vở thiếu trải nghiệm và sự chạy đua tô vẽ bề ngoài."
+      }
+    },
+    {
+      "slug": "tdao-06-chu-nghia-tren-giay-khong-thay-duoc-trai-nghiem-song",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Sách vở để lại giúp gợi ý quý báu, nhưng trải nghiệm thực tế đang sống mới là thứ chẳng lời chữ nào đóng khung nổi",
+      "title_zh": "天道 · 古人之糟魄已夫",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/天道&oldid=11117699",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "然則君之所讀者，古人之糟魄已矣！",
+      "summary_vi": "Khép trọn cột mốc 140/140 ấn phẩm bằng cú bắt tay hoàn hảo với Thomas H. Huxley (1898) (#140): mọi cuốn sách cổ — kể cả chính 140 ấn phẩm trong thư viện này — đều là tấm bản đồ tham khảo, không phải khuôn cứng thay cho việc tự quan sát và kiểm chứng bằng đời sống thật của bạn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Thiên Đạo, zh.wikisource.org). Chỉ dùng để tự quán sát sự tĩnh lặng khách quan như mặt nước phẳng, nét đẹp mộc mạc, sự cân bằng trong thực hành đời thường và giới hạn của lời chữ trước trải nghiệm sống — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu triết học cổ để tự phản tư; không đoán mệnh hay thay chẩn đoán y khoa.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (~thế kỷ IV–III TCN) — Ngoại Thiên Trang Tử trên zh.wikisource.org",
+        "authors_vi": "Trang Tử · Thiên Đạo (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Vận hành tự nhiên không dồn ứ bế tắc; nước lặng mới soi rõ sự vật, lòng phẳng mới nhìn trung thực; sự mộc mạc chân thành bền hơn trang sức phô trương; kỹ năng thật cần sự vừa vặn từ tay đến lòng chứ lời nói suông không thay được.",
+        "polemical_target_vi": "Sự ứ đọng thành kiến, lối cưỡng ép máy móc theo sách vở thiếu trải nghiệm và sự chạy đua tô vẽ bề ngoài."
+      }
+    }
+  ]
+}

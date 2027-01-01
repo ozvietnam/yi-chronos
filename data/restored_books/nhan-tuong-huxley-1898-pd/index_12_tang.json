@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-huxley-1898-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Tự truyện và các tiểu luận I–IV trong Method and Results (Thomas H. Huxley, New York: D. Appleton and Company, 1898) về trung thực, tư duy kiểm chứng, giới hạn vật lý, vệ sinh–lẽ thường và tiêu chuẩn sáng tỏ; đã loại bỏ các tiểu luận chính trị VI–IX.",
+  "monographs": [
+    {
+      "slug": "hx-01-trung-thuc-trong-suy-nghi-va-hanh-dong",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Không gì giảm nhẹ nỗi khổ cho con người bằng sự trung thực trong suy nghĩ và trong việc làm",
+      "title_zh": "Method and Results · Autobiography (1898)",
+      "primary_source_url": "https://archive.org/details/methodandresults00huxliala",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "there is no alleviation for the sufferings of mankind except veracity of thought and of action",
+      "summary_vi": "Tuyên ngôn mở đầu khép trọn cột mốc 140/140: giống hình ảnh mặt nước tĩnh soi rõ sự thật của Trang Tử · Thiên Đạo (#139), đối diện trung thực với giờ ngủ, mức căng thẳng và giới hạn của bản thân giúp ta sống nhẹ và bình ổn hơn mọi lời tô vẽ.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu khoa học phạm vi công cộng (Thomas H. Huxley, New York: D. Appleton and Company, 1898, Internet Archive). Chỉ dùng để đối chiếu tinh thần trung thực trong suy nghĩ và việc làm, tư duy phản biện không tin mù quáng, kiểm chứng bằng quan sát, nếp vệ sinh và lý trí tỉnh táo — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Trung thực nhẹ nhàng với bản thân là điểm khởi đầu của mọi chuyển biến bền.",
+      "author_context": {
+        "era_vi": "Ấn bản New York: D. Appleton and Company, 1898 (Internet Archive)",
+        "authors_vi": "Thomas H. Huxley (Method and Results · ấn bản 1898)",
+        "foundational_axioms_vi": "Trung thực trong suy nghĩ và hành động là nền tảng nâng đỡ con người; không tin mù quáng theo uy quyền thiếu bằng chứng; hiểu tự nhiên nhờ quan sát và thử nghiệm; không nhầm lẫn cơ thể vật lý với đời sống ý thức; giữ nếp sạch sẽ và lẽ thường; chỉ chấp nhận điều thật sự sáng tỏ.",
+        "polemical_target_vi": "Thói tin mù vào lời phán thiếu bằng chứng, sự che giấu thực tế bằng lớp vỏ giả tạo và lối suy đoán không qua kiểm chứng."
+      }
+    },
+    {
+      "slug": "hx-02-khong-tin-mu-quang-vao-uy-quyen-thieu-bang-chung",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Người học khoa học giữ vững niềm tin không phải vì ai có tiếng nói ra, mà vì chính bằng chứng thuyết phục",
+      "title_zh": "Method and Results · Essay I (1866 / 1898)",
+      "primary_source_url": "https://archive.org/details/methodandresults00huxliala",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "holds his firmest convictions, not because the men he most venerates hold them",
+      "summary_vi": "Lá chắn mạnh nhất chống mê tín bói toán: ngay cả khi lời phán đến từ một người có danh tiếng lâu năm hay một cuốn sách dày, nếu thiếu bằng chứng thực tế, ta vẫn giữ quyền bình tĩnh hỏi lại và tự kiểm tra — đúng tinh thần Luân Biển (#139).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu khoa học phạm vi công cộng (Thomas H. Huxley, New York: D. Appleton and Company, 1898, Internet Archive). Chỉ dùng để đối chiếu tinh thần trung thực trong suy nghĩ và việc làm, tư duy phản biện không tin mù quáng, kiểm chứng bằng quan sát, nếp vệ sinh và lý trí tỉnh táo — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Luôn phân biệt giữa truyền thống đáng trân trọng và lời phán thiếu bằng chứng.",
+      "author_context": {
+        "era_vi": "Ấn bản New York: D. Appleton and Company, 1898 (Internet Archive)",
+        "authors_vi": "Thomas H. Huxley (Method and Results · ấn bản 1898)",
+        "foundational_axioms_vi": "Trung thực trong suy nghĩ và hành động là nền tảng nâng đỡ con người; không tin mù quáng theo uy quyền thiếu bằng chứng; hiểu tự nhiên nhờ quan sát và thử nghiệm; không nhầm lẫn cơ thể vật lý với đời sống ý thức; giữ nếp sạch sẽ và lẽ thường; chỉ chấp nhận điều thật sự sáng tỏ.",
+        "polemical_target_vi": "Thói tin mù vào lời phán thiếu bằng chứng, sự che giấu thực tế bằng lớp vỏ giả tạo và lối suy đoán không qua kiểm chứng."
+      }
+    },
+    {
+      "slug": "hx-03-phuong-phap-ket-hop-quan-sat-va-thu-nghiem",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Phương pháp khám phá gồm quan sát và thử nghiệm để xác lập đúng các sự kiện của tự nhiên",
+      "title_zh": "Method and Results · Essay II (1887 / 1898)",
+      "primary_source_url": "https://archive.org/details/methodandresults00huxliala",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "the method consists of observation and experiment",
+      "summary_vi": "Chuyển tri thức thành bước thử nhỏ 7 ngày: thay vì đoán mò cả đời người, bạn chỉ cần quan sát chính mình trước và sau khi ngủ đủ, thở chậm hay chỉnh ánh sáng làm việc — một phép thử giản dị mà cho kết quả rõ rệt.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu khoa học phạm vi công cộng (Thomas H. Huxley, New York: D. Appleton and Company, 1898, Internet Archive). Chỉ dùng để đối chiếu tinh thần trung thực trong suy nghĩ và việc làm, tư duy phản biện không tin mù quáng, kiểm chứng bằng quan sát, nếp vệ sinh và lý trí tỉnh táo — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tự kiểm chứng bằng thói quen đời thường luôn thực tế hơn lời đoán dài xa.",
+      "author_context": {
+        "era_vi": "Ấn bản New York: D. Appleton and Company, 1898 (Internet Archive)",
+        "authors_vi": "Thomas H. Huxley (Method and Results · ấn bản 1898)",
+        "foundational_axioms_vi": "Trung thực trong suy nghĩ và hành động là nền tảng nâng đỡ con người; không tin mù quáng theo uy quyền thiếu bằng chứng; hiểu tự nhiên nhờ quan sát và thử nghiệm; không nhầm lẫn cơ thể vật lý với đời sống ý thức; giữ nếp sạch sẽ và lẽ thường; chỉ chấp nhận điều thật sự sáng tỏ.",
+        "polemical_target_vi": "Thói tin mù vào lời phán thiếu bằng chứng, sự che giấu thực tế bằng lớp vỏ giả tạo và lối suy đoán không qua kiểm chứng."
+      }
+    },
+    {
+      "slug": "hx-04-khong-nham-co-the-vat-ly-voi-doi-song-y-thuc",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Cơ thể chuyển hóa năng lượng theo quy luật vật lý, nhưng trải nghiệm ý thức không thể nhét vào dãy chuyển động cơ học",
+      "title_zh": "Method and Results · Essay II (1887 / 1898)",
+      "primary_source_url": "https://archive.org/details/methodandresults00huxliala",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "A living body is a machine by which energy is transformed in the same sense as a steam-engine is so",
+      "summary_vi": "Góc nhìn rất tỉnh táo khi soi ranh giới giữa đo đạc và con người: cơ thể chịu tác động rõ từ dinh dưỡng, giấc ngủ và mệt mỏi (giống năng lượng vào–ra), nhưng tấm lòng và sự tử tế thì nằm ở tầng cao hơn — đúng trục Hình < Khí < Thần < Tâm.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu khoa học phạm vi công cộng (Thomas H. Huxley, New York: D. Appleton and Company, 1898, Internet Archive). Chỉ dùng để đối chiếu tinh thần trung thực trong suy nghĩ và việc làm, tư duy phản biện không tin mù quáng, kiểm chứng bằng quan sát, nếp vệ sinh và lý trí tỉnh táo — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Không quy chụp phẩm chất con người vào chỉ số cơ thể đơn lẻ.",
+      "author_context": {
+        "era_vi": "Ấn bản New York: D. Appleton and Company, 1898 (Internet Archive)",
+        "authors_vi": "Thomas H. Huxley (Method and Results · ấn bản 1898)",
+        "foundational_axioms_vi": "Trung thực trong suy nghĩ và hành động là nền tảng nâng đỡ con người; không tin mù quáng theo uy quyền thiếu bằng chứng; hiểu tự nhiên nhờ quan sát và thử nghiệm; không nhầm lẫn cơ thể vật lý với đời sống ý thức; giữ nếp sạch sẽ và lẽ thường; chỉ chấp nhận điều thật sự sáng tỏ.",
+        "polemical_target_vi": "Thói tin mù vào lời phán thiếu bằng chứng, sự che giấu thực tế bằng lớp vỏ giả tạo và lối suy đoán không qua kiểm chứng."
+      }
+    },
+    {
+      "slug": "hx-05-sach-se-va-le-thuong-bao-ve-suc-khoe",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Sự sạch sẽ và lẽ thường giản dị đã đủ giúp cộng đồng tránh được những tai họa lớn trong đời sống",
+      "title_zh": "Method and Results · Essay II (1887 / 1898)",
+      "primary_source_url": "https://archive.org/details/methodandresults00huxliala",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "cleanliness and common sense were enough to free us from its ravages.",
+      "summary_vi": "Lời khen ấm áp dành cho những điều mộc mạc mà hiệu quả: gương mặt gọn gàng, vệ sinh sạch sẽ, ánh sáng dịu và giữ lẽ thường bình tĩnh (樸素 ở #139) mang lại sức khỏe lẫn thần thái sáng rõ hơn mọi bí quyết cầu kỳ.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu khoa học phạm vi công cộng (Thomas H. Huxley, New York: D. Appleton and Company, 1898, Internet Archive). Chỉ dùng để đối chiếu tinh thần trung thực trong suy nghĩ và việc làm, tư duy phản biện không tin mù quáng, kiểm chứng bằng quan sát, nếp vệ sinh và lý trí tỉnh táo — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Ưu tiên sạch sẽ, ngủ ngon và khám y khoa khi có dấu hiệu sức khỏe bất thường.",
+      "author_context": {
+        "era_vi": "Ấn bản New York: D. Appleton and Company, 1898 (Internet Archive)",
+        "authors_vi": "Thomas H. Huxley (Method and Results · ấn bản 1898)",
+        "foundational_axioms_vi": "Trung thực trong suy nghĩ và hành động là nền tảng nâng đỡ con người; không tin mù quáng theo uy quyền thiếu bằng chứng; hiểu tự nhiên nhờ quan sát và thử nghiệm; không nhầm lẫn cơ thể vật lý với đời sống ý thức; giữ nếp sạch sẽ và lẽ thường; chỉ chấp nhận điều thật sự sáng tỏ.",
+        "polemical_target_vi": "Thói tin mù vào lời phán thiếu bằng chứng, sự che giấu thực tế bằng lớp vỏ giả tạo và lối suy đoán không qua kiểm chứng."
+      }
+    },
+    {
+      "slug": "hx-06-chi-chap-nhan-dieu-that-su-sang-to-khong-hoai-nghi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Quy tắc vàng: chỉ gật đầu chấp nhận hoàn toàn những điều sáng tỏ và rõ ràng đến mức không thể nghi ngờ",
+      "title_zh": "Method and Results · Essay IV (1870 / 1898)",
+      "primary_source_url": "https://archive.org/details/methodandresults00huxliala",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "give unqualified assent to no propositions but those the truth of which is so clear and distinct that they cannot be doubted.",
+      "summary_vi": "Khép trọn 70 cặp (140 ấn phẩm) Đông–Tây bằng một kim chỉ nam sáng rực: hãy để bằng chứng rõ ràng dẫn dắt niềm tin, giữ tâm mở như mặt gương trong (Trang Tử #139) và luôn xem lại mỗi nhận xét như một lời gợi ý nhẹ nhàng để sống tốt hơn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu khoa học phạm vi công cộng (Thomas H. Huxley, New York: D. Appleton and Company, 1898, Internet Archive). Chỉ dùng để đối chiếu tinh thần trung thực trong suy nghĩ và việc làm, tư duy phản biện không tin mù quáng, kiểm chứng bằng quan sát, nếp vệ sinh và lý trí tỉnh táo — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu khoa học phạm vi công cộng để tự phản tư; không đoán mệnh hay chẩn đoán bệnh.",
+      "author_context": {
+        "era_vi": "Ấn bản New York: D. Appleton and Company, 1898 (Internet Archive)",
+        "authors_vi": "Thomas H. Huxley (Method and Results · ấn bản 1898)",
+        "foundational_axioms_vi": "Trung thực trong suy nghĩ và hành động là nền tảng nâng đỡ con người; không tin mù quáng theo uy quyền thiếu bằng chứng; hiểu tự nhiên nhờ quan sát và thử nghiệm; không nhầm lẫn cơ thể vật lý với đời sống ý thức; giữ nếp sạch sẽ và lẽ thường; chỉ chấp nhận điều thật sự sáng tỏ.",
+        "polemical_target_vi": "Thói tin mù vào lời phán thiếu bằng chứng, sự che giấu thực tế bằng lớp vỏ giả tạo và lối suy đoán không qua kiểm chứng."
+      }
+    }
+  ]
+}

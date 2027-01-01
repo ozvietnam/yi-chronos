@@ -1,0 +1,21 @@
+{
+  "book_id": "nhan-tuong-huxley-1898-pd",
+  "title_vi": "Thomas H. Huxley · Phương Pháp & Kết Quả (1898)",
+  "title_orig": "Method and Results: Essays (1898)",
+  "author": "Thomas H. Huxley (ấn bản 1898 · Song ngữ Anh–Việt)",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "en",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-huxley-1898-v1.0.pdf",
+  "sources_http_200": [
+    "https://archive.org/details/methodandresults00huxliala"
+  ],
+  "monograph_count": 6,
+  "total_pages": 8,
+  "pdf_pages": 8,
+  "pdf_bytes": 275042,
+  "chars": 6111
+}
