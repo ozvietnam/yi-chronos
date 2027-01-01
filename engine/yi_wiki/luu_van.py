@@ -407,7 +407,7 @@ def detect_patterns(vongs: dict) -> list[dict]:
                     "label": f"☯ Khởi Sinh ↔ Vũ trụ hiện tại: TỈ HOÀ ({hanh_birth})",
                     "detail": (
                         f"Vũ trụ giờ này cùng hành {hanh_birth} với Khởi Sinh — "
-                        f"không xung không sinh. Khoảnh khắc bình thuận với Anh."
+                        f"không xung không sinh. Khoảnh khắc bình thuận với bạn."
                     ),
                     "vong_keys": ["vong_1_khoi_sinh", "vong_6_vu_tru"],
                 })
@@ -417,7 +417,7 @@ def detect_patterns(vongs: dict) -> list[dict]:
                     "severity": "medium",
                     "label": f"⚡ Vũ trụ {hanh_vu_tru} khắc Khởi Sinh {hanh_birth}",
                     "detail": (
-                        f"Vũ trụ giờ này áp Anh. {rel.get('paradigm_rich', '')} "
+                        f"Vũ trụ giờ này áp bạn. {rel.get('paradigm_rich', '')} "
                         f"→ Khoảnh khắc cần thận trọng, giữ chính bền."
                     ),
                     "vong_keys": ["vong_1_khoi_sinh", "vong_6_vu_tru"],
