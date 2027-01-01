@@ -388,6 +388,8 @@ BOOK_TITLES = {
     "nhan-tuong-schiller-1884-pd": "Friedrich Schiller · Duyên Dáng & Phẩm Giá (1884 · London)",
     "nhan-tuong-manh-tu-luong-hue-vuong-thuong-pd": "Mạnh Tử · Lương Huệ Vương Thượng — Nhân Nghĩa & Cân Đo Tâm Mình (Wikisource)",
     "nhan-tuong-burke-1823-pd": "Edmund Burke · Cao Cả & Êm Đẹp (1823 · London)",
+    "nhan-tuong-manh-tu-luong-hue-vuong-ha-pd": "Mạnh Tử · Lương Huệ Vương Hạ — Kiểm Chứng Tin Đồn & Đồng Cảm (Wikisource)",
+    "nhan-tuong-lessing-1887-pd": "G. E. Lessing · Laocoon: Ảnh Tĩnh & Thời Gian (1887 · Boston)",
     # Tổng tập thực chứng tự chủ (PUBLIC-DOMAIN, 100% nghiên cứu YI-Chronos — 6/6 PDF)
     "bat-tu-thuc-chung-tong-hop": "Bát Tự Thực Chứng — Tổng Tập 40 Chuyên Khảo (v15.0)",
     "trach-nhat-xong-dat-tet-2027": "Trạch Nhật, Xuất Hành & Xông Đất Tết Đinh Mùi 2027 (Thực Chứng)",
@@ -625,6 +627,8 @@ BOOK_CATEGORIES = {
     "nhan-tuong-schiller-1884-pd": "Nhân Tướng Học",
     "nhan-tuong-manh-tu-luong-hue-vuong-thuong-pd": "Nhân Tướng Học",
     "nhan-tuong-burke-1823-pd": "Nhân Tướng Học",
+    "nhan-tuong-manh-tu-luong-hue-vuong-ha-pd": "Nhân Tướng Học",
+    "nhan-tuong-lessing-1887-pd": "Nhân Tướng Học",
     "bat-tu-thuc-chung-tong-hop": "Tứ Trụ — Bát Tự",
     "trach-nhat-xong-dat-tet-2027": "Lịch — Phong Thuỷ",
 }

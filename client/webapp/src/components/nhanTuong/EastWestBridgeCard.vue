@@ -942,6 +942,17 @@ const BRIDGES = [
     westView: "Tình bạn ấm áp và sự rèn luyện từng bước giúp óc phán đoán chín chắn hơn hẳn lời phán vội.",
     action: "Hôm nay trước khi nhận xét ai, tự kiểm lại tâm trạng mình và điều chỉnh giọng nói trong rõ, đều nhịp hơn.",
   },
+  {
+    id: "luong-hue-vuong-2-lessing",
+    short: "Kiểm chứng tin đồn & Chuỗi thời gian",
+    eastSource: "Mạnh Tử · Lương Huệ Vương Hạ",
+    eastQuote: "“Nhiều người cùng khen hay cùng chê vẫn chưa vội tin ngay; phải tự quan sát kiểm chứng rồi mới quyết định — và chớ chuộng cái dũng nóng nảy bề ngoài.”",
+    eastView: "Tôn trọng chuyên môn đúng lĩnh vực, ưu tiên đỡ đần người yếu thế và chú ý cử chỉ né tránh trong ngữ cảnh thật.",
+    westSource: "G. E. Lessing (1887)",
+    westQuote: "“Hình ảnh phẳng chỉ giữ được một khoảnh khắc đơn lẻ; gán cho cảm xúc thoáng qua độ bền vĩnh viễn là đi ngược tự nhiên — hiểu người phải đi qua chuỗi thời gian.”",
+    westView: "Mọi ảnh tĩnh đều ngang nhau trên mặt giấy, không phân tách được điều hữu hình với động cơ vô hình bên trong.",
+    action: "Hôm nay tạm gác một ấn tượng từ bức ảnh chụp vội và đợi thêm vài lần trò chuyện thật trước khi kết luận.",
+  },
 ];
 
 const selectedId = ref("fold");
