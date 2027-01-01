@@ -57,8 +57,8 @@
 
 ## 3. Nâng Cấp Phủ Đủ 12 Tầng Bát Tự & Chiêm Sự (cổng kiểm định 12 tầng)
 
-- **Kho quy luật Bát Tự (tầng trích dẫn gốc):** bổ sung trích dẫn gốc nguyên văn chữ Hán, mã quy luật gốc, bản đối chiếu và liên kết nguồn gốc cho đủ `21` thẻ quy luật cũ + biên dịch mới trọn vẹn 12 tầng quy luật **Nhật Chủ – Nguyệt Lệnh** (*Nhật Chủ – Nguyệt Lệnh Đề Cương – Trung Hòa*, `Uyên Hải Tử Bình`, phạm vi công cộng) → **`23` chuyên khảo / `23` thẻ** (tổng gói Bát Tự: **`24`**).
-- **Kho quy luật Chiêm Sự (tầng trích dẫn gốc):** bổ sung **`4` chuyên khảo sâu 12 tầng + cây điều kiện + SVG sơ đồ hình học** đào sâu 4 quy luật lõi sẵn có (4 quy luật Lục Hào, Kinh Dịch, Kỳ Môn và Chăm Dưỡng → `89` thẻ phủ `83` mã quy luật gốc duy nhất, `16` chuyên khảo; tổng gói Chiêm Sự: **`20` / `93` thẻ**).
+- **Kho quy luật Bát Tự (tầng trích dẫn gốc):** bổ sung trích dẫn gốc nguyên văn chữ Hán, mã quy luật gốc, lần đối chiếu nguồn và liên kết nguồn gốc cho đủ `21` thẻ quy luật cũ + biên dịch mới trọn vẹn 12 tầng quy luật **Nhật Chủ – Nguyệt Lệnh** (*Nhật Chủ – Nguyệt Lệnh Đề Cương – Trung Hòa*, `Uyên Hải Tử Bình`, phạm vi công cộng) → **`23` chuyên khảo / `23` thẻ** (tổng gói Bát Tự: **`24`**).
+- **Kho quy luật Chiêm Sự (tầng trích dẫn gốc):** bổ sung **`4` chuyên khảo sâu 12 tầng + cây điều kiện + SVG sơ đồ hình học** đào sâu 4 quy luật lõi sẵn có (4 quy luật Lục Hào, Mai Hoa Dịch Số, Kỳ Môn và Chu Dịch → `89` thẻ phủ `83` mã quy luật gốc duy nhất, `16` chuyên khảo; tổng gói Chiêm Sự: **`20` / `93` thẻ**).
 - **Cổng giữ đích:** Cổng kiểm định 12 tầng → **`ĐẠT (9 gói dữ liệu · 140/140 mục nền · 202 thẻ · 12/12 môn phái)`**.
 
 ## 4. Bảng Phân Loại 3 Cột
