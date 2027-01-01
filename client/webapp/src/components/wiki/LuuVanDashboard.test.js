@@ -85,4 +85,79 @@ describe("LuuVanDashboard — chặn gọi 401 khi khách chưa đăng nhập (Y
     expect(llmCalls.length).toBe(0);
     expect(el.textContent).toContain("Bạn cần đăng nhập");
   });
+
+  it("Việt hóa đủ 6 khóa bảng Giao thoa Ngũ hành (không rò snake_case tiếng Việt không dấu)", async () => {
+    mockAuthReady.current = true;
+    mockIsAuth.current = false;
+    const fakeVong = {
+      paradigm_meta: { doi_moi_khi: "Mỗi năm", ten: "Thử", paradigm: "Đọc cấu trúc" },
+      chinh: { number: 1, upper: "Càn", lower: "Càn", name: "Thuần Càn", name_vi: "Thuần Càn" },
+      bien: { name: "Đồng Nhân" },
+      ho: { name: "Thuần Càn" },
+      moving_line: 1,
+    };
+    const fakeRel = {
+      que_A: "Thuần Càn",
+      que_B: "Thuần Khôn",
+      the_vs_the: { relation: "B_sinh_A", label_vi: "Thổ sinh Kim", paradigm_rich: "Bạn vun nền ổn định." },
+      dung_vs_dung: { relation: "B_sinh_A", label_vi: "Thổ sinh Kim", paradigm_rich: "Bạn được nền đất vững nuôi." },
+    };
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({
+      status: "ok",
+      vong_1_khoi_sinh: fakeVong,
+      vong_2_luu_nien: fakeVong,
+      vong_3_luu_nguyet: fakeVong,
+      vong_4_luu_nhat: fakeVong,
+      vong_5_luu_thoi: fakeVong,
+      vong_6_vu_tru: fakeVong,
+      vong_7_cong_huong: fakeVong,
+      giao_thoa: {
+        khoi_sinh_vs_luu_nien: fakeRel,
+        khoi_sinh_vs_luu_nguyet: fakeRel,
+        khoi_sinh_vs_luu_nhat: fakeRel,
+        khoi_sinh_vs_vu_tru: fakeRel,
+        luu_nien_vs_luu_nguyet: fakeRel,
+        luu_nhat_vs_vu_tru: fakeRel,
+      },
+      patterns: [],
+      birth_solar: "1990-03-15 08:00",
+      now_solar: "2027-01-01 08:00",
+      birth_source: "manual",
+    }), { status: 200 })));
+
+    const el = document.createElement("div");
+    document.body.appendChild(el);
+    const app = createApp(LuuVanDashboard);
+    app.mount(el);
+    mounted.push({ app, el });
+    await nextTick();
+    await new Promise((r) => setTimeout(r, 30));
+    await nextTick();
+
+    const text = el.textContent;
+    for (const vn of [
+      "Khởi sinh ↔ Lưu niên",
+      "Khởi sinh ↔ Lưu nguyệt",
+      "Khởi sinh ↔ Lưu nhật",
+      "Khởi sinh ↔ Vũ trụ",
+      "Lưu niên ↔ Lưu nguyệt",
+      "Lưu nhật ↔ Vũ trụ",
+      "Thể ↔ Thể",
+      "Dụng ↔ Dụng",
+    ]) {
+      expect(text).toContain(vn);
+    }
+    for (const raw of [
+      "khoi sinh vs luu nien",
+      "khoi sinh vs luu nguyet",
+      "khoi sinh vs luu nhat",
+      "khoi sinh vs vu tru",
+      "luu nien vs luu nguyet",
+      "luu nhat vs vu tru",
+      "Thể vs Thể",
+      "Dụng vs Dụng",
+    ]) {
+      expect(text).not.toContain(raw);
+    }
+  });
 });
