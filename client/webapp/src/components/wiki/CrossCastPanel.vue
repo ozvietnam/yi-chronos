@@ -11,20 +11,38 @@ const kq = ref(null);
 const loading = ref(false);
 const error = ref("");
 
-fetch("/api/yi-wiki/intents").then((r) => r.json()).then((d) => { if (d.status === "ok") cacViec.value = d.intents; }).catch(() => {});
+let soSeq = 0;
+function asPlainObj(data) {
+  return data && typeof data === "object" && !Array.isArray(data) ? data : null;
+}
+
+fetch("/api/yi-wiki/intents")
+  .then((r) => (r.ok ? r.json().catch(() => null) : null))
+  .then((raw) => {
+    const d = asPlainObj(raw);
+    if (d?.status === "ok" && Array.isArray(d.intents)) cacViec.value = d.intents;
+  })
+  .catch(() => {});
 
 async function so() {
+  const seq = ++soSeq;
   loading.value = true;
   error.value = "";
   try {
     const r = await fetch("/api/yi-wiki/correlate", { method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ entries: que.value.map((q, i) => ({ ...q, label: q.label.trim() || `Quẻ ${i + 1}` })) }) });
+    if (seq !== soSeq) return;
     if (!r.ok) { error.value = loiDeHieu(r.status); return; }
-    kq.value = await r.json();
+    let raw = null;
+    try { raw = await r.json(); } catch { raw = null; }
+    if (seq !== soSeq) return;
+    const data = asPlainObj(raw);
+    if (!data) { error.value = loiDeHieu(0); return; }
+    kq.value = data;
   } catch {
-    error.value = loiDeHieu(0);
+    if (seq === soSeq) error.value = loiDeHieu(0);
   } finally {
-    loading.value = false;
+    if (seq === soSeq) loading.value = false;
   }
 }
 </script>

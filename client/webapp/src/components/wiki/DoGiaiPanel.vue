@@ -44,12 +44,19 @@ const BAT_TIEN = [
     color: "#67e8f9" },
 ];
 
+function asPlainObj(data) {
+  return data && typeof data === "object" && !Array.isArray(data) ? data : null;
+}
+
 const STATS = ref(null);
 async function loadStats() {
   try {
     const r = await fetch("/api/yi-wiki/stats");
-    const d = await r.json();
-    if (d.status === "ok") STATS.value = d.stats;
+    if (!r.ok) return;
+    let raw = null;
+    try { raw = await r.json(); } catch { raw = null; }
+    const d = asPlainObj(raw);
+    if (d?.status === "ok" && asPlainObj(d.stats)) STATS.value = d.stats;
   } catch (e) {}
 }
 loadStats();
@@ -60,8 +67,11 @@ const LIGHTBOX = ref(null);
 async function loadFigures() {
   try {
     const r = await fetch("/api/yi-wiki/figures?corpus_id=thieu-khang-tiet-tq");
-    const d = await r.json();
-    if (d.status === "ok") FIGURES.value = d.figures;
+    if (!r.ok) return;
+    let raw = null;
+    try { raw = await r.json(); } catch { raw = null; }
+    const d = asPlainObj(raw);
+    if (d?.status === "ok" && Array.isArray(d.figures)) FIGURES.value = d.figures;
   } catch (e) {}
 }
 loadFigures();
