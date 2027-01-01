@@ -462,5 +462,24 @@ Giữ nguyên các mục `1–4` của mốc `100` PR ở trên để tương th
 - `data/tu_vi/goc_khi.json`: `khong_dan.so = 76` (`chua_ro: 15`, `nguoc: 31`, `so_dem: 19`, `di_kem: 11`) — giữ trung thực 15 mục `chua_ro` chưa có nền nguồn gốc.
 - Lưu ý đối chiếu: `#1450` (`11a53a8a9`) và `#1453` (`bbd1cdb16`) đã đóng kèm chú thích hấp thụ nguyên tử vào `#1455` (`ea22d3e35`) nhằm triển khai 1 lần duy nhất lên `kinhdich.online`.
 
+## 17. Mốc `287` PR, `85` Chuyên Khảo, `47` Ấn Phẩm PDF A4 (`831` Trang) & `199` PDF Docker (bổ sung `+5` PR `#1465..#1489` — `42/42` Hình Tượng 2027 & Khóa Race `5/5` Bảng Tử Vi)
+
+> **Quy ước kiểm đếm:** `282` (Mục 16) `+ 5` PR chuỗi `yi-tu-vi` đã gộp (`#1465, #1468, #1470, #1488, #1489`) `= 287` PR đã gộp; **`85`** chuyên khảo (`01..85`); **`47`** ấn phẩm PDF A4 mới (`831` trang, **`17.853.586 B`**). Trên `origin/main @ d69b4d737`, Docker nhúng tường minh **`199` PDF công cộng** (giữ nguyên **`35` layer Stage 2**).
+
+### 17.1. Danh sách `+5` PR mới đã gộp (`#1465..#1489`)
+
+| PR | Đợt | Commit gộp (`main`) | Nội dung chính |
+| ---: | ---: | --- | --- |
+| `#1465` | 287 | `df1258b09` | Cập nhật Tổng Mục Lục Mục 16 (`282` PR, `189` PDF Docker) & khóa `test_dot287_index_282.py`. |
+| `#1468` | 288 | `4e2ee1a43` | Khóa race phản hồi về trễ, bấm đúp `toggleCycle` (`phienCycle`), tách `yearsError` khỏi `error`, kiểm `!resp.ok` & bổ sung watcher `tuviPersonGender`/`phaiTuHoa` tại `DaiVanPanel.vue` & `LuuNienPanel.vue`. |
+| `#1470` | 289 | `53da95e2d` | Khóa race 4 lời gọi `/api/tu-vi/van-han`, xóa `arc` cũ khi đổi hồ sơ ở tab khác, tách `arcError` khỏi `error` + hủy phiên chéo tab & watcher `genderVal`/`phaiTuHoa` tại `VanHanPanel.vue`. |
+| `#1488` | 290 | `cf41056fb` | Bổ sung đủ 3 trường **Cặp Hình Tượng Kép 2027** cho cả **24/24 định lý Tử Vi gốc** → **`42/42` (100%)**, khóa vô điều kiện trong `test_dot274_dinh_ly_goc_6.py`. |
+| `#1489` | 291 | `4e4ace870` | Xóa chart cũ + `!resp.ok` + bỏ qua `/api/tu-vi/cast` khi thiếu `birth` tại `TuViVsCDKCompare.vue`; khóa `phien` + `watch` reset + `!r.ok` tại `CungPhuTheBacPhaiPanel.vue`. |
+
+### 17.2. Trạng thái nền sau Đợt 291–292
+- `data/tu_vi/dinh_ly_goc_trung_dao.json`: **`42/42`** mục đủ cả 5 tầng + 3 trường hình tượng 2027 (`0` `paradigm_violations()`, `0` `_CAM_PHAN_DOAN`, `0` ẩn dụ phong kiến, `100% NFC`); Đợt 292 tinh chỉnh 3 câu lặp từ nhẹ theo góp ý P3 `#1488`.
+- `data/tu_vi/goc_khi.json`: `khong_dan.so = 76` (`chua_ro: 15`, `nguoc: 31`, `so_dem: 19`, `di_kem: 11`) — cả `15` mục `chua_ro` đều thiếu/mỏng nguồn gốc thực tế, không bịa liên kết.
+- `data/tu_vi/hinh_tuong_hien_dai.json`: **`31/31`** mục (`14` chính tinh + `13` phụ tinh/biến số + `4` cặp trục) đủ `cach_cam_lai` và `tuong_thien_nhien`.
+
 
 
