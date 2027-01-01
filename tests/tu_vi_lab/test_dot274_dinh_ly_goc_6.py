@@ -1,0 +1,59 @@
+"""Kiểm thử Đợt 274 (decisions/0052): Lô 6 Định Lý Gốc Trung Đạo theo Khuôn 5 Tầng + promotion trung thực các mục `chua_ro` rõ nghĩa trong `goc_khi.json`."""
+from __future__ import annotations
+
+import re
+
+from engine.hermes_guard import paradigm_violations
+from engine.tinh_hoa.dinh_ly_goc import KHUON_5_TANG, doc_dinh_ly_goc, lay_theo_id
+from engine.tinh_hoa.goc_khi import bang, vi_sao
+
+_CAM_PHAN_DOAN = re.compile(r"(?<!\w)(?:chắc chắn sẽ|nhất định sẽ|sẽ giàu|chết yểu|tự sát|kiếp trước)(?!\w)", re.I)
+
+
+def test_lo_6_dinh_ly_goc_du_khuon_5_tang_va_sach_giong() -> None:
+    ds = doc_dinh_ly_goc()
+    assert len(ds) == 6
+    ids = {d["id"] for d in ds}
+    assert ids == {
+        "khoi_viet_ky",
+        "loc_kinh_da",
+        "tu_hoa_tong_khong",
+        "tuan_triet",
+        "tu_phu_sat_pha",
+        "thuy_hoa_ky_te",
+    }
+    for d in ds:
+        assert d["ten"] and len(d["tom_tat_doi_thuong"]) >= 25
+        for tang in KHUON_5_TANG:
+            txt = d[tang]
+            assert isinstance(txt, str) and len(txt) >= 30, (d["id"], tang)
+            assert not _CAM_PHAN_DOAN.search(txt), (d["id"], tang, txt)
+            assert not paradigm_violations(txt), (d["id"], tang, txt)
+        assert not paradigm_violations(d["tom_tat_doi_thuong"]), d["id"]
+    assert lay_theo_id("tu_hoa_tong_khong") is not None
+    assert lay_theo_id("khong_ton_tai") is None
+
+
+def test_goc_khi_chua_ro_da_giam_va_dan_suy_hoat_dong() -> None:
+    import json
+    from pathlib import Path
+
+    goc = json.loads((Path(__file__).resolve().parents[2] / "data/tu_vi/goc_khi.json").read_text(encoding="utf-8"))
+    chua_ro = [x for x in goc["khong_dan"]["so"] if x["vi"] == "chua_ro"]
+    assert len(chua_ro) == 18, len(chua_ro)
+    assert len(goc["khong_dan"]["so"]) == 80, len(goc["khong_dan"]["so"])
+
+    # Kiểm tra các lối dẫn mới trả đúng bậc 'suy' (không bịa trích sách) và đúng điều kiện vòng sao
+    assert vi_sao("Thái Âm", "menh", "thích sự ổn định")["bac"] == "suy"
+    assert vi_sao("Thiên Phủ", "no_boc", "có bạn, có người làm giúp sức")["bac"] == "suy"
+    assert vi_sao("Văn Xương", "thien_di", "ra ngoài có người giúp")["bac"] == "suy"
+    assert vi_sao("Tử Vi", "dien_trach", "có nhà đất, được thừa hưởng hoặc tự mua", {"vi_tri": {"tu_vi": 2, "thien_phu": 2}}, 2)["bac"] == "suy"
+    assert vi_sao("Tử Vi", "dien_trach", "có nhà đất, được thừa hưởng hoặc tự mua", {"vi_tri": {"tu_vi": 2}}, 2) is None
+    assert vi_sao("Tử Vi", "phu_the", "lứa đôi bền lâu", {"vi_tri": {"tu_vi": 2, "thien_phu": 2}}, 2)["bac"] == "suy"
+    assert vi_sao("Tử Vi", "phu_the", "lứa đôi bền lâu", {"vi_tri": {"tu_vi": 2}}, 2) is None
+    assert vi_sao("Vũ Khúc", "phuc_duc", "hay lo, khó yên lòng", {"vi_tri": {"vu_khuc": 9, "that_sat": 9}}, 9)["bac"] == "suy"
+    assert vi_sao("Vũ Khúc", "phuc_duc", "hay lo, khó yên lòng", {"vi_tri": {"vu_khuc": 11, "pha_quan": 11}}, 11)["bac"] == "suy"
+    assert vi_sao("Vũ Khúc", "phuc_duc", "hay lo, khó yên lòng", {"vi_tri": {"vu_khuc": 0, "thien_phu": 0}}, 0) is None
+    assert vi_sao("Thiên Đồng", "phu_the", "lứa đôi bền lâu", {"vi_tri": {"thien_dong": 8, "cu_mon": 6}}, 8)["bac"] == "suy"
+    assert vi_sao("Thiên Đồng", "phu_the", "lứa đôi bền lâu", {"vi_tri": {"thien_dong": 2, "cu_mon": 2}}, 2) is None
+    assert "tu_vi" in bang()
