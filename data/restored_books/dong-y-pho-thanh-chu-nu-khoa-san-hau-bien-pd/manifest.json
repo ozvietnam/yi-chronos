@@ -1,0 +1,25 @@
+{
+  "book_id": "dong-y-pho-thanh-chu-nu-khoa-san-hau-bien-pd",
+  "title_vi": "Phó Thanh Chủ Nữ Khoa · Sản Hậu Biên (Phó Sơn · Đủ 4 Quyển Công Sản)",
+  "title_orig": "Pho Thanh Chu Nu Khoa va San Hau Bien (Minh Thanh Pho Son 1607-1684 · 77 Chung Nu Khoa + 43 Chung San Hau + Bo Tap)",
+  "author": "Phó Sơn (Phó Thanh Chủ, 1607–1684)",
+  "author_vi": "Phó Sơn (hiệu Phó Thanh Chủ, tự Công Tha · người Dương Khúc Sơn Tây, 1607–1684)",
+  "era_vi": "Minh mạt Thanh sơ (1607–1684)",
+  "school": "dong_y_van_khi",
+  "subject_id": "kinh_dich",
+  "source_edition": "Văn bản công sản trọn Nữ Khoa Thượng–Hạ (10 môn 77 chứng) và Sản Hậu Biên Thượng–Hạ (Tổng luận, 19 mục Nghi kỵ, 43 chứng Sản hậu, Bổ tập 5 mục)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Phó Thanh Chủ Nữ Khoa và Sản Hậu Biên của Phó Sơn trên văn bản sạch công sản: 66.996 ký tự / 2.664 dòng toàn văn / 49.051 chữ Hán cơ bản (gồm 139 tiết mục đánh đề mục và 5 mục Bổ tập). Bao quát trọn 10 môn Nữ Khoa (Đới hạ 5, Huyết băng 7, Quỷ thai 2, Điều kinh 14, Chủng tử 10, Nhâm thần 12, Tiểu sản 5, Nan sản 6, Chính sản 5, Sản hậu 11), Sản Hậu Tổng Luận, 19 mục Nghi Kỵ quanh trục Sinh Hóa Thang và 43 chứng Sản Hậu cùng Bổ Tập (Bảo Sản Vô Ưu Tán, Bảo Sản Thần Hiệu Phương). Tủ sách Kinh Dịch – Đông Y Vận Khí.",
+  "bytes_utf8": 36321
+}

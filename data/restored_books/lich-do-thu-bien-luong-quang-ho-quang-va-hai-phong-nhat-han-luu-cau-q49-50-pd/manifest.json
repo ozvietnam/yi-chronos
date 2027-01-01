@@ -1,0 +1,25 @@
+{
+  "book_id": "lich-do-thu-bien-luong-quang-ho-quang-va-hai-phong-nhat-han-luu-cau-q49-50-pd",
+  "title_vi": "Đồ Thư Biên Quyển 49–50 (Lưỡng Quảng · Hồ Quảng · Nam Cám · Ngoại Tứ Di & Triều Tiên · Nhật Bản · Lưu Cầu)",
+  "title_orig": "Do Thu Bien Quyen 49-50 (Chuong Hoang · Luong Quang Ho Quang Nam Cam & Tu Di Quan Trieu Tien Nhat Ban Luu Cau)",
+  "author": "Chương Hoàng (Minh, Tứ Khố Toàn Thư)",
+  "author_vi": "Chương Hoàng (tự Bổn Thanh, 1527–1608 · bản Khâm Định Tứ Khố Toàn Thư)",
+  "era_vi": "Minh (Khâm Định Tứ Khố Toàn Thư)",
+  "school": "phong_thuy",
+  "subject_id": "lich_phong_thuy",
+  "source_edition": "Văn bản công sản Khâm Định Tứ Khố Toàn Thư — Đồ Thư Biên Quyển 49 và Quyển 50",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Đồ Thư Biên Quyển 49–50 của Chương Hoàng trên văn bản sạch Tứ Khố Toàn Thư: 36.642 ký tự (Q.49 16.242 + Q.50 20.399) / 191 dòng / 34.919 tổng chữ Hán (34.692 chữ cơ bản, 217 chữ mở rộng nhóm A, 10 lượt chữ mở rộng nhóm B, 65 vị trí chữ khuyết ảnh và 163 cặp ngoặc tiểu chú nguyên bản). Trình bày trọn Lưỡng Quảng (Thương Ngô Tổng Phủ, Lục Thủy Trại giữ ao ngọc châu Khâm Liêm, Đằng Hạp – Phủ Giang, La Bàng hậu thiện 4 vạn lượng bạc, Bách Việt qua Đinh Bộ Lĩnh), Lê Nhân, Hồ Quảng Ngũ Khê, Kiền Trấn của Vương Thủ Nhân, cùng Ngoại Tứ Di Quán, Hoàng Minh Tổ Huấn, Cổ Đông Di, Kinh Lý Triều Tiên (Khai Thành – Bình Nhưỡng), Nhật Bản Hải Khấu Đồ Thuyết – Chế Oa Bát Sách và Đại Lưu Cầu (36 họ Mân). Tủ sách Lịch Pháp – Phong Thủy Địa Lý.",
+  "bytes_utf8": 30773
+}
