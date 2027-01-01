@@ -316,6 +316,18 @@ function printReport() {
               <p><b>Người kia:</b> {{ report.section_7_marriage.marriage.person_b.name }} —
                 Năm {{ report.section_7_marriage.marriage.person_b.year }} —
                 Nạp âm {{ report.section_7_marriage.marriage.person_b.nap_am }}</p>
+              <p v-if="report.section_7_marriage.marriage.person_b?.nap_am_plain?.plain_label && report.section_7_marriage.marriage.person_b?.nap_am_plain?.tuong_doi_song_hien_dai" class="lo-source" data-test="lifeoverview-marriage-napam-plain">
+                <b>Nạp âm người kia ({{ report.section_7_marriage.marriage.person_b.nap_am_plain.plain_label }}):</b> {{ String(report.section_7_marriage.marriage.person_b.nap_am_plain.tuong_doi_song_hien_dai).replace(/\.+$/, "") }}.
+              </p>
+              <p v-if="report.section_7_marriage.marriage.nap_am_relation_plain?.plain_label && report.section_7_marriage.marriage.nap_am_relation_plain?.modern_analogy" class="lo-source" data-test="lifeoverview-marriage-rel-plain">
+                <b>Nhịp tương tác Nạp âm ({{ report.section_7_marriage.marriage.nap_am_relation_plain.plain_label }}):</b> {{ String(report.section_7_marriage.marriage.nap_am_relation_plain.modern_analogy).replace(/\.+$/, "") }}.
+              </p>
+              <p v-if="report.section_7_marriage.marriage.person_b?.day_plain?.plain_label && report.section_7_marriage.marriage.person_b?.day_plain?.tuong_doi_song_hien_dai" class="lo-source" data-test="lifeoverview-marriage-day-plain">
+                <b>Nhật chủ người kia ({{ report.section_7_marriage.marriage.person_b.day_plain.plain_label }}):</b> {{ String(report.section_7_marriage.marriage.person_b.day_plain.tuong_doi_song_hien_dai).replace(/\.+$/, "") }}.
+              </p>
+              <p v-if="report.section_7_marriage.marriage.nhat_chu_relation_plain?.plain_label && report.section_7_marriage.marriage.nhat_chu_relation_plain?.modern_analogy" class="lo-source" data-test="lifeoverview-marriage-dm-rel-plain">
+                <b>Nhịp tương tác Nhật chủ ({{ report.section_7_marriage.marriage.nhat_chu_relation_plain.plain_label }}):</b> {{ String(report.section_7_marriage.marriage.nhat_chu_relation_plain.modern_analogy).replace(/\.+$/, "") }}.
+              </p>
               <p><b>Tổng điểm:</b> {{ report.section_7_marriage.marriage.total_score }}</p>
               <p><b>Đánh giá:</b> {{ report.section_7_marriage.marriage.grade }}</p>
               <p>{{ report.section_7_marriage.marriage.summary }}</p>
