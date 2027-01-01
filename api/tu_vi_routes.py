@@ -974,8 +974,8 @@ def yi_tuvi_analyze(kind: str, req: _AnalyzeRequest, request: Request) -> dict:
             return out
     except HTTPException:
         raise
-    except Exception:
-        logger.exception("yi_tuvi_analyze lỗi cho kind=%s", kind)
+    except Exception as exc:
+        logger.warning("yi_tuvi_analyze lỗi cho kind=%s (%s)", kind, type(exc).__name__)
         raise HTTPException(
             status_code=500,
             detail="Chưa phân tích được lúc này, vui lòng thử lại sau.",
@@ -1417,7 +1417,7 @@ def yi_tuvi_cdk_luan_noi_tam(req: _AnalyzeRequest, request: Request) -> dict:
             birth_datetime_local=person.birth_datetime_local,
             timezone=person.timezone, gender=person.gender)
     except Exception as exc:
-        logger.exception("cdk nội tâm: lỗi lập lá số CĐK")
+        logger.warning("cdk nội tâm: lỗi lập lá số CĐK (%s)", type(exc).__name__)
         raise HTTPException(
             status_code=422,
             detail="Không lập được lá số Chiếu Đởm Kinh, vui lòng kiểm tra lại thông tin ngày giờ sinh.",

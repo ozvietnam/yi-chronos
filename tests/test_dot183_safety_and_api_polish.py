@@ -44,8 +44,8 @@ def test_tu_vi_3layer_log_labels_match_routes() -> None:
         'logger.warning("duyen: lỗi dữ liệu đầu vào lập lá số (%s)", type(exc).__name__)',
         'logger.warning("gia_dao: lỗi dữ liệu đầu vào lập lá số (%s)", type(exc).__name__)',
         'logger.warning("dat_ten: lỗi dữ liệu đầu vào lập Bát Tự bé (%s)", type(exc).__name__)',
-        'logger.exception("luan_con: lỗi lập lá số bé")',
-        'logger.exception("so_sanh_duyen: lỗi lập lá số của bạn")',
+        'logger.warning("luan_con: lỗi lập lá số bé (%s)", type(exc).__name__)',
+        'logger.warning("so_sanh_duyen: lỗi lập lá số của bạn (%s)", type(exc).__name__)',
     ):
         assert label in src
 

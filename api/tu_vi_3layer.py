@@ -518,9 +518,9 @@ async def chu_de_sau_from_birth(birth: ChuDeBirthInput, request: Request,
     try:
         result = await run_in_threadpool(generate_chu_de_sau_narrative, cd, ls_in, force=birth.force,
                                            feedback=_load_feedback(request))
-    except Exception:
+    except Exception as exc:
         # LLM rỗng/timeout → trả lỗi mềm cho UI (KHÔNG để 500 vỡ trang, không lộ ngoại lệ gốc)
-        logger.exception("chu_de_sau thất bại cho slug=%s", cd["slug"])
+        logger.warning("chu_de_sau thất bại cho slug=%s (%s)", cd["slug"], type(exc).__name__)
         return {"error": "Chưa luận sâu được lúc này, vui lòng thử lại sau giây lát.",
                 "slug": cd["slug"], "ten": cd["ten"], "icon": cd["icon"]}
     return {
@@ -644,8 +644,8 @@ async def hop_hon(inp: HopHonInput) -> dict:
         p2 = extract_tu_tru(inp.birth2, inp.mui2)
         q1 = cast_ha_lac(birth_datetime_local=inp.birth1, timezone=inp.mui1, gender=g1).get("tien_thien_quai")
         q2 = cast_ha_lac(birth_datetime_local=inp.birth2, timezone=inp.mui2, gender=g2).get("tien_thien_quai")
-    except Exception:
-        logger.exception("hop_hon: lỗi lập lá số")
+    except Exception as exc:
+        logger.warning("hop_hon: lỗi lập lá số (%s)", type(exc).__name__)
         return {"error": "Không lập được lá số, vui lòng kiểm tra lại thông tin ngày giờ sinh."}
 
     kq = phan_tich_hop_hon(ls1, p1, q1, ls2, p2, q2, ten1=inp.ten1, ten2=inp.ten2)
@@ -878,8 +878,8 @@ async def luan_con(inp: LuanConInput) -> dict:
             birth_datetime_local=inp.birth_con, timezone=inp.timezone, gender=_gc(inp.gender_con)))
         child_ls = base["la_so_input"]
         child_pillars = extract_tu_tru(inp.birth_con, inp.timezone)
-    except Exception:
-        logger.exception("luan_con: lỗi lập lá số bé")
+    except Exception as exc:
+        logger.warning("luan_con: lỗi lập lá số bé (%s)", type(exc).__name__)
         return {"error": "Không lập được lá số cho bé, vui lòng kiểm tra lại thông tin ngày giờ sinh."}
 
     parents = []
@@ -921,8 +921,8 @@ async def duyen_tho(inp: DuyenInput,
         return base
     try:
         out = await run_in_threadpool(generate_duyen_narrative, base)
-    except Exception:
-        logger.exception("duyen_narrative: lỗi sinh lời")
+    except Exception as exc:
+        logger.warning("duyen_narrative: lỗi sinh lời (%s)", type(exc).__name__)
         return {"error": "Chưa tạo được bài đọc lúc này, vui lòng thử lại sau giây lát."}
     return out
 
@@ -949,8 +949,8 @@ async def _so_sanh_duyen_core(inp: SoSanhInput) -> dict:
 
     try:
         mls, mp, mq = await _prep(inp.me)
-    except Exception:
-        logger.exception("so_sanh_duyen: lỗi lập lá số của bạn")
+    except Exception as exc:
+        logger.warning("so_sanh_duyen: lỗi lập lá số của bạn (%s)", type(exc).__name__)
         return {"error": "Không lập được lá số của bạn, vui lòng kiểm tra lại thông tin ngày giờ sinh."}
 
     ket_qua = []

@@ -21,6 +21,10 @@ CANARY = "CANARY_1990_05_15_SECRET_TZ"
 def test_no_raw_str_exception_in_logger_warning(rel_path: str) -> None:
     tree = ast.parse((ROOT / rel_path).read_text(encoding="utf-8"))
     for node in ast.walk(tree):
+        if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute):
+            assert node.func.attr != "exception", (
+                f"Không dùng .exception() (lộ traceback/PII) tại {rel_path}:{node.lineno}"
+            )
         if (
             isinstance(node, ast.Call)
             and isinstance(node.func, ast.Attribute)
