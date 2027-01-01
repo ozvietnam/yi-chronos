@@ -1,8 +1,8 @@
 <script setup>
 import { computed, reactive } from "vue";
 
-// Một trăm hai mươi bốn câu hỏi tự kiểm ngắn giúp người mới gỡ hiểu lầm phổ biến trước khi đọc tướng,
-// phủ kín trọn vẹn 67 cặp đối thoại Đông–Tây trên 134 ấn phẩm cổ điển · trọn 7/7 Nội Thiên Trang Tử (lưới cân xứng 2×62).
+// Một trăm ba mươi hai câu hỏi tự kiểm ngắn giúp người mới gỡ hiểu lầm phổ biến trước khi đọc tướng,
+// phủ kín trọn vẹn 71 cặp đối thoại Đông–Tây trên 142 ấn phẩm cổ điển · trọn 7/7 Nội Thiên Trang Tử (lưới cân xứng 2×66).
 // Toàn bộ số liệu khớp chính xác nguồn tư liệu công cộng và nghiên cứu đã kiểm chứng.
 const QUESTIONS = [
   {
@@ -1080,10 +1080,10 @@ function resetQuiz() {
 </script>
 
 <template>
-  <section class="mq-wrap" role="region" aria-label="Tự kiểm nhanh 124 câu về Nhân Tướng Học">
+  <section class="mq-wrap" role="region" aria-label="Tự kiểm nhanh 132 câu về Nhân Tướng Học">
     <div class="mq-head">
       <div>
-        <strong class="mq-title">Tự kiểm nhanh: 124 câu về Nhân Tướng Học (20 phút)</strong>
+        <strong class="mq-title">Tự kiểm nhanh: 132 câu về Nhân Tướng Học (21 phút)</strong>
         <p class="mq-sub">
           Đã trả lời <strong>{{ answeredCount }}/{{ QUESTIONS.length }}</strong> câu
           <template v-if="answeredCount > 0">

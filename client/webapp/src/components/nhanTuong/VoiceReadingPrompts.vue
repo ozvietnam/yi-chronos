@@ -1,7 +1,7 @@
 <script setup>
 import { computed, ref } from "vue";
 
-// Năm mươi sáu câu đọc gợi ý dài khoảng 5 giây để người dùng thoải mái khi bấm đo nhịp giọng.
+// Sáu mươi câu đọc gợi ý dài khoảng 5 giây để người dùng thoải mái khi bấm đo nhịp giọng.
 // Thuần giao diện tạm trong bộ nhớ: không ghi âm, không lưu trữ, không gửi máy chủ.
 const PROMPTS = [
   {
@@ -478,7 +478,7 @@ const PROMPTS = [
   },
   {
     id: "poetics",
-    label: "Aristotle sáng rõ",
+    label: "Aristotle Thi Pháp",
     text: "Lời hay trước hết phải sáng rõ dễ hiểu; nhận xét chân thật luôn đi kèm lòng tôn trọng.",
     tip: "Gợi ý theo Aristotle · The Poetics (S. H. Butcher dịch, London: Macmillan, 1895).",
     pace: "Tròn chữ rõ ràng · Ngắt đều nhịp giữa câu · Giọng ấm",
