@@ -13,6 +13,9 @@ from __future__ import annotations
 
 from typing import Any
 
+from engine.cross_paradigm._common import is_strict_int
+from engine.hermes_guard import DISCLAIMER
+
 # Nét đời thường của 14 sao chính (KHÔNG dùng thuật ngữ Hán–Việt nghề ở Tầng 1)
 _NET_SAO: dict[str, dict[str, str]] = {
     "Tử Vi": {"lam": "gánh vai dẫn đầu và giữ uy tín", "cang": "dễ tự ôm hết quyết định", "cach": "giao rõ việc và lắng nghe thêm ý kiến trái chiều"},
@@ -64,6 +67,8 @@ _MAC_DINH_NET = {
     "cach": "chọn một việc thiết thực nhất để làm gọn hôm nay",
 }
 
+_REQUIRED_PALACES = ("Mệnh", "Tài Bạch", "Phúc Đức", "Nô Bộc", "Quan Lộc", "Phu Thê")
+
 _TRUC_META: tuple[tuple[str, str, str, str, str, str], ...] = (
     (
         "menh_than_chu",
@@ -100,16 +105,30 @@ _TRUC_META: tuple[tuple[str, str, str, str, str, str], ...] = (
 )
 
 
+def _require_branch_idx(val: Any, label: str) -> int:
+    if not is_strict_int(val) or not (0 <= val <= 11):
+        raise ValueError(f"{label} phải là số nguyên 0..11, nhận {val!r}")
+    return val
+
+
 def _palaces_map(la_so: dict[str, Any]) -> dict[str, dict[str, Any]]:
+    raw = la_so.get("palaces")
+    if not isinstance(raw, list) or not raw:
+        raise ValueError("la_so thiếu danh sách palaces hợp lệ")
     out: dict[str, dict[str, Any]] = {}
-    for p in la_so.get("palaces") or []:
-        if isinstance(p, dict) and p.get("name"):
-            out[str(p["name"])] = p
+    for p in raw:
+        if not isinstance(p, dict) or not isinstance(p.get("name"), str) or not p["name"]:
+            raise ValueError(f"mục palace không hợp lệ: {p!r}")
+        idx = _require_branch_idx(p.get("branch_index"), f"palace[{p['name']}].branch_index")
+        out[p["name"]] = {**p, "branch_index": idx}
+    missing = [name for name in _REQUIRED_PALACES if name not in out]
+    if missing:
+        raise ValueError(f"la_so thiếu cung bắt buộc: {', '.join(missing)}")
     return out
 
 
-def _stars_at(chinh_tinh: dict[str, int], idx: int) -> list[str]:
-    return [s for s, pos in chinh_tinh.items() if pos == idx]
+def _stars_at(star_map: dict[str, int], idx: int) -> list[str]:
+    return sorted(s for s, pos in star_map.items() if pos == idx)
 
 
 def _resolve_palace_stars(chinh_tinh: dict[str, int], idx: int) -> tuple[list[str], bool]:
@@ -120,15 +139,36 @@ def _resolve_palace_stars(chinh_tinh: dict[str, int], idx: int) -> tuple[list[st
     return opp, True
 
 
-def _hoa_in_stars(tu_hoa: dict[str, str], stars: list[str]) -> list[str]:
-    s_set = set(stars)
-    return [hoa for hoa, star in tu_hoa.items() if star in s_set]
+def _hoa_at_palace(
+    tu_hoa: dict[str, str],
+    chinh_stars: list[str],
+    borrowed: bool,
+    aux_stars: list[str],
+) -> tuple[list[str], list[str]]:
+    """Trả `(hoa_chinh_hoac_phu_tai_cho, hoa_theo_sao_muon)` đã sắp xếp."""
+    own_set = set(aux_stars) if borrowed else (set(chinh_stars) | set(aux_stars))
+    borrowed_set = set(chinh_stars) if borrowed else set()
+    own_hoa = [hoa for hoa, star in tu_hoa.items() if star in own_set]
+    bor_hoa = [hoa for hoa, star in tu_hoa.items() if star in borrowed_set]
+    return own_hoa, bor_hoa
 
 
-def _net(star: str | None) -> dict[str, str]:
-    if not star:
+def _format_hoa(ds: list[str]) -> str:
+    return ", ".join(f"Hóa {h}" for h in ds)
+
+
+def _blend_net(stars: list[str]) -> dict[str, str]:
+    if not stars:
         return _MAC_DINH_NET
-    return _NET_SAO.get(star, _MAC_DINH_NET)
+    n0 = _NET_SAO.get(stars[0], _MAC_DINH_NET)
+    if len(stars) == 1:
+        return n0
+    n1 = _NET_SAO.get(stars[1], _MAC_DINH_NET)
+    return {
+        "lam": f"{n0['lam']}, đồng thời {n1['lam']}",
+        "cang": f"{n0['cang']} và {n1['cang']}",
+        "cach": f"{n0['cach']}",
+    }
 
 
 def _ghep_ten_sao(stars: list[str], borrowed: bool) -> str:
@@ -141,28 +181,29 @@ def _ghep_ten_sao(stars: list[str], borrowed: bool) -> str:
 def _mo_ta_cap(
     truc_id: str,
     s1: list[str],
-    b1: bool,
     s2: list[str],
-    b2: bool,
-    hoa1: list[str],
-    hoa2: list[str],
+    hoa1_all: list[str],
+    hoa2_all: list[str],
     la_so: dict[str, Any],
     than_palace_name: str,
 ) -> tuple[str, str, str]:
-    n1 = _net(s1[0] if s1 else None)
-    n2 = _net(s2[0] if s2 else None)
-    co_ky = ("Kỵ" in hoa1) or ("Kỵ" in hoa2)
-    co_loc = ("Lộc" in hoa1) or ("Lộc" in hoa2)
+    n1 = _blend_net(s1)
+    n2 = _blend_net(s2)
+    co_ky = ("Kỵ" in hoa1_all) or ("Kỵ" in hoa2_all)
+    co_loc = ("Lộc" in hoa1_all) or ("Lộc" in hoa2_all)
 
     if truc_id == "menh_than_chu":
         mc = str(la_so.get("menh_chu") or "")
         tc = str(la_so.get("than_chu") or "")
         mc_txt = _NET_CHU.get(mc, "tìm hướng đi phù hợp với bản thân")
         tc_txt = _NET_CHU.get(tc, "giữ sự cân bằng khi trưởng thành")
-        than_txt = _VAI_CUNG_THAN.get(than_palace_name, "dần ưu tiên sự ổn định và rõ ràng hơn qua trải nghiệm")
+        if than_palace_name == "Mệnh":
+            dong_chay = "Từ lúc bắt đầu đến khi trưởng thành, cả hai nhịp đều xoay quanh việc tự mình định hướng, ít bị hoàn cảnh kéo lệch."
+        else:
+            than_txt = _VAI_CUNG_THAN.get(than_palace_name, "dần ưu tiên sự ổn định và rõ ràng hơn qua trải nghiệm")
+            dong_chay = f"Khi bắt đầu việc mới, bạn có xu hướng {n1['lam']}; càng đi lâu, trục sống chuyển sang hướng {than_txt}."
         tom_tat = (
-            f"Khi bắt đầu việc mới, bạn có xu hướng {n1['lam']}; càng đi lâu, trục sống chuyển sang việc {than_txt}. "
-            f"Nền gốc thầm lặng bên trong là {mc_txt}, còn điều kéo bạn giữ nhịp dài hạn là {tc_txt}."
+            f"{dong_chay} Nền gốc thầm lặng bên trong là {mc_txt}, còn điều kéo bạn giữ nhịp dài hạn là {tc_txt}."
         )
         diem_cang = f"Điểm dễ mỏi nằm ở chỗ {n1['cang']}." + (
             " Khi thêm áp lực cảm xúc ở mảng này, bạn dễ tự nghi ngờ quyết định mình vừa chốt." if co_ky else ""
@@ -191,7 +232,6 @@ def _mo_ta_cap(
             diem_cang += " Dễ phát sinh hiểu lầm im lặng nếu không viết rõ thỏa thuận và đầu việc từ đầu."
         return tom_tat, diem_cang, "Hôm nay thống nhất rõ một đầu việc và mốc thời gian với người đang phối hợp cùng bạn."
 
-    # quan_phu_the
     tom_tat = (
         f"Trong công việc bạn dễ {n1['lam']}, còn ở chuyện gắn bó lứa đôi lại cần kiểu {n2['lam']}. "
         "Mang nguyên tốc độ xử lý công việc về bàn ăn tối dễ khiến người bên cạnh thấy mệt mà không rõ lý do."
@@ -204,47 +244,83 @@ def _mo_ta_cap(
 
 def tong_hop_cap_truc(la_so: dict[str, Any]) -> dict[str, Any]:
     """Trả chân dung thống nhất và 4 cặp trục đời thường từ `cast_la_so` dict."""
-    palaces = _palaces_map(la_so)
-    chinh_tinh: dict[str, int] = dict(la_so.get("chinh_tinh") or {})
-    tu_hoa: dict[str, str] = dict(la_so.get("tu_hoa") or {})
+    if not isinstance(la_so, dict):
+        raise ValueError("la_so phải là dict")
+    chinh_tinh_raw = la_so.get("chinh_tinh")
+    if not isinstance(chinh_tinh_raw, dict):
+        raise ValueError("la_so.chinh_tinh phải là dict")
+    chinh_tinh = {
+        str(k): _require_branch_idx(v, f"chinh_tinh[{k}]")
+        for k, v in chinh_tinh_raw.items()
+    }
+    phu_tinh_raw = la_so.get("phu_tinh")
+    if phu_tinh_raw is None:
+        phu_tinh: dict[str, int] = {}
+    elif isinstance(phu_tinh_raw, dict):
+        phu_tinh = {
+            str(k): _require_branch_idx(v, f"phu_tinh[{k}]")
+            for k, v in phu_tinh_raw.items()
+        }
+    else:
+        raise ValueError("la_so.phu_tinh phải là dict")
+    tu_hoa_raw = la_so.get("tu_hoa")
+    if tu_hoa_raw is None:
+        tu_hoa: dict[str, str] = {}
+    elif isinstance(tu_hoa_raw, dict):
+        tu_hoa = {str(k): str(v) for k, v in tu_hoa_raw.items()}
+    else:
+        raise ValueError("la_so.tu_hoa phải là dict")
 
-    than_idx = int(la_so.get("than_index", la_so.get("menh_index", 0)))
+    palaces = _palaces_map(la_so)
+    menh_idx = _require_branch_idx(la_so.get("menh_index"), "menh_index")
+    than_idx = _require_branch_idx(la_so.get("than_index"), "than_index")
     than_palace_name = next(
-        (name for name, p in palaces.items() if p.get("branch_index") == than_idx),
+        (name for name, p in palaces.items() if p["branch_index"] == than_idx),
         "Mệnh",
     )
 
     cap_truc: list[dict[str, Any]] = []
     for truc_id, ten_dt, p1_name, p2_key, mo_ta_truc, khe in _TRUC_META:
         p2_name = than_palace_name if p2_key == "Thân" else p2_key
-        p1 = palaces.get(p1_name) or {}
-        p2 = palaces.get(p2_name) or {}
-        idx1 = int(p1.get("branch_index", la_so.get("menh_index", 0)))
-        idx2 = int(p2.get("branch_index", than_idx))
+        idx1 = palaces[p1_name]["branch_index"]
+        idx2 = palaces[p2_name]["branch_index"]
         s1, b1 = _resolve_palace_stars(chinh_tinh, idx1)
         s2, b2 = _resolve_palace_stars(chinh_tinh, idx2)
-        hoa1 = _hoa_in_stars(tu_hoa, s1)
-        hoa2 = _hoa_in_stars(tu_hoa, s2)
+        aux1 = _stars_at(phu_tinh, idx1)
+        aux2 = _stars_at(phu_tinh, idx2)
+        h1_own, h1_bor = _hoa_at_palace(tu_hoa, s1, b1, aux1)
+        h2_own, h2_bor = _hoa_at_palace(tu_hoa, s2, b2, aux2)
+        hoa1_all = list(dict.fromkeys([*h1_own, *h1_bor]))
+        hoa2_all = list(dict.fromkeys([*h2_own, *h2_bor]))
 
         tom_tat, diem_cang, viec = _mo_ta_cap(
-            truc_id, s1, b1, s2, b2, hoa1, hoa2, la_so, than_palace_name
+            truc_id, s1, s2, hoa1_all, hoa2_all, la_so, than_palace_name
         )
 
-        ghi_chu_hoa = []
-        if hoa1:
-            ghi_chu_hoa.append(f"{p1_name} có Hóa {', '.join(hoa1)}")
-        if hoa2 and p2_name != p1_name:
-            ghi_chu_hoa.append(f"{p2_name} có Hóa {', '.join(hoa2)}")
+        ghi_chu_hoa: list[str] = []
+        if h1_own:
+            ghi_chu_hoa.append(f"{p1_name} có {_format_hoa(h1_own)}")
+        if h1_bor:
+            ghi_chu_hoa.append(f"{p1_name} nhận {_format_hoa(h1_bor)} đi theo sao mượn từ phía đối diện")
+        if p2_name != p1_name:
+            if h2_own:
+                ghi_chu_hoa.append(f"{p2_name} có {_format_hoa(h2_own)}")
+            if h2_bor:
+                ghi_chu_hoa.append(f"{p2_name} nhận {_format_hoa(h2_bor)} đi theo sao mượn từ phía đối diện")
 
         if truc_id == "menh_than_chu":
-            vi_sao = (
-                f"Mệnh ({_ghep_ten_sao(s1, b1)}) nối Thân cư {than_palace_name} ({_ghep_ten_sao(s2, b2)}); "
-                f"Mệnh chủ: {la_so.get('menh_chu') or 'chưa rõ'}, Thân chủ: {la_so.get('than_chu') or 'chưa rõ'}."
-            )
+            if than_palace_name == "Mệnh":
+                vi_sao = (
+                    f"Mệnh và Thân đồng cung ({_ghep_ten_sao(s1, b1)}); "
+                    f"Mệnh chủ: {la_so.get('menh_chu') or 'chưa rõ'}, Thân chủ: {la_so.get('than_chu') or 'chưa rõ'}."
+                )
+            else:
+                vi_sao = (
+                    f"Mệnh ({_ghep_ten_sao(s1, b1)}) nối Thân cư {than_palace_name} ({_ghep_ten_sao(s2, b2)}); "
+                    f"Mệnh chủ: {la_so.get('menh_chu') or 'chưa rõ'}, Thân chủ: {la_so.get('than_chu') or 'chưa rõ'}."
+                )
         else:
-            vi_sao = (
-                f"{p1_name}: {_ghep_ten_sao(s1, b1)} ↔ {p2_name}: {_ghep_ten_sao(s2, b2)}."
-            )
+            vi_sao = f"{p1_name}: {_ghep_ten_sao(s1, b1)} ↔ {p2_name}: {_ghep_ten_sao(s2, b2)}."
         if ghi_chu_hoa:
             vi_sao += f" Điểm nhấn: {'; '.join(ghi_chu_hoa)}."
 
@@ -265,14 +341,16 @@ def tong_hop_cap_truc(la_so: dict[str, Any]) -> dict[str, Any]:
                 "sao_2": s2,
                 "muon_sao_1": b1,
                 "muon_sao_2": b2,
-                "hoa_1": hoa1,
-                "hoa_2": hoa2,
+                "hoa_1": hoa1_all,
+                "hoa_2": hoa2_all,
+                "hoa_muon_1": h1_bor,
+                "hoa_muon_2": h2_bor,
                 "vi_sao": vi_sao,
             },
         })
 
-    menh_s, _ = _resolve_palace_stars(chinh_tinh, int(la_so.get("menh_index", 0)))
-    net_menh = _net(menh_s[0] if menh_s else None)
+    menh_s, _ = _resolve_palace_stars(chinh_tinh, menh_idx)
+    net_menh = _blend_net(menh_s)
     mc_txt = _NET_CHU.get(str(la_so.get("menh_chu") or ""), "giữ hướng đi riêng")
     than_txt = _VAI_CUNG_THAN.get(than_palace_name, "dần ưu tiên sự ổn định và rõ ràng hơn")
     chan_dung = (
@@ -282,6 +360,7 @@ def tong_hop_cap_truc(la_so: dict[str, Any]) -> dict[str, Any]:
     )
     return {
         "status": "ok",
+        "disclaimer": DISCLAIMER,
         "chan_dung_thong_nhat": chan_dung,
         "cap_truc": cap_truc,
     }

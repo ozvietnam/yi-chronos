@@ -3,7 +3,9 @@ from __future__ import annotations
 
 import re
 
-from engine.hermes_guard import paradigm_violations
+import pytest
+
+from engine.hermes_guard import DISCLAIMER, paradigm_violations
 from engine.tinh_hoa.cap_truc import (
     _NET_CHU,
     _NET_SAO,
@@ -22,14 +24,22 @@ _TU_NGHE_TANG_1 = re.compile(
 
 
 def _sample_charts() -> list[dict]:
-    # Tọa độ ẩn danh hoàn toàn (không dùng hồ sơ cá nhân thật)
+    # Tọa độ ẩn danh phủ đủ 7/7 Mệnh chủ, 7/7 Thân chủ, 6/6 cung Thân và cả năm Kỷ/Tân (Tứ Hóa vào phụ tinh)
     specs = [
-        (1, 5, "Tý", "Giáp", "Tý", "nam"),
+        (1, 5, "Tý", "Giáp", "Tý", "nam"),      # Thân == Mệnh
         (5, 10, "Mão", "Canh", "Ngọ", "nam"),
         (8, 19, "Thân", "Quý", "Dậu", "nữ"),
         (11, 22, "Hợi", "Mậu", "Thìn", "nữ"),
         (3, 1, "Dậu", "Ất", "Sửu", "nam"),
         (6, 15, "Tỵ", "Đinh", "Mùi", "nữ"),
+        (2, 8, "Sửu", "Kỷ", "Tỵ", "nam"),       # Kỷ: Hóa Kỵ rơi Văn Khúc (phụ tinh)
+        (4, 12, "Thìn", "Tân", "Mùi", "nữ"),    # Tân: Hóa Kỵ rơi Văn Xương (phụ tinh)
+        (7, 3, "Ngọ", "Nhâm", "Thân", "nam"),
+        (9, 18, "Dần", "Bính", "Dần", "nữ"),
+        (10, 20, "Mùi", "Đinh", "Hợi", "nam"),
+        (12, 25, "Tuất", "Giáp", "Tuất", "nữ"),
+        (1, 5, "Dần", "Giáp", "Tý", "nam"),      # Mệnh chủ Tham Lang
+        (5, 5, "Tý", "Giáp", "Tý", "nam"),       # Mệnh chủ Phá Quân
     ]
     return [
         cast_la_so(
@@ -44,10 +54,17 @@ def _sample_charts() -> list[dict]:
     ]
 
 
-def test_tong_hop_4_cap_truc_du_khung_va_sach_giong_tang_1() -> None:
-    for ls in _sample_charts():
+def test_tong_hop_4_cap_truc_du_khung_phu_het_sao_va_sach_giong_tang_1() -> None:
+    charts = _sample_charts()
+    portraits = set()
+    seen_mc, seen_tc, seen_than = set(), set(), set()
+
+    for ls in charts:
+        seen_mc.add(ls["menh_chu"])
+        seen_tc.add(ls["than_chu"])
         kq = tong_hop_cap_truc(ls)
         assert kq["status"] == "ok"
+        assert kq["disclaimer"] == DISCLAIMER
         assert len(kq["cap_truc"]) == 4
         assert [c["id"] for c in kq["cap_truc"]] == [
             "menh_than_chu",
@@ -55,12 +72,16 @@ def test_tong_hop_4_cap_truc_du_khung_va_sach_giong_tang_1() -> None:
             "menh_cong_su",
             "quan_phu_the",
         ]
-        # Chân dung thống nhất sạch giọng
+        portraits.add(kq["chan_dung_thong_nhat"])
         assert not _TU_NGHE_TANG_1.search(kq["chan_dung_thong_nhat"]), kq["chan_dung_thong_nhat"]
         assert not paradigm_violations(kq["chan_dung_thong_nhat"])
-        # Từng cặp trục sạch từ nghề ở Tầng 1 và đủ dữ liệu đối chiếu ở Tầng 2
+
         for truc in kq["cap_truc"]:
+            if truc["id"] == "menh_than_chu":
+                seen_than.add(truc["tang_2"]["cung_2"])
             assert not _TU_NGHE_TANG_1.search(truc["ten_doi_thuong"]), truc["ten_doi_thuong"]
+            assert not _TU_NGHE_TANG_1.search(truc["mo_ta_ngan"]), truc["mo_ta_ngan"]
+            assert not paradigm_violations(truc["mo_ta_ngan"])
             t1 = truc["tang_1"]
             for field in ("tom_tat", "diem_cang", "mot_viec_hom_nay", "khe_tinh_thuc"):
                 txt = t1[field]
@@ -70,23 +91,57 @@ def test_tong_hop_4_cap_truc_du_khung_va_sach_giong_tang_1() -> None:
             t2 = truc["tang_2"]
             assert t2["cung_1"] and t2["cung_2"] and t2["vi_sao"]
 
+    assert len(portraits) >= 6
+    assert len(seen_than) == 6
+    assert len(seen_mc) == 7
+    assert len(seen_tc) == 7
 
-def test_muon_sao_va_hoa_ky_duoc_ghi_nhan_o_tang_2() -> None:
-    found_borrowed = False
-    found_ky = False
+
+def test_muon_sao_hoa_ky_phu_tinh_va_than_dong_menh() -> None:
+    found_borrowed_ky = False
+    found_aux_ky = False
+    found_than_menh = False
+
     for ls in _sample_charts():
         kq = tong_hop_cap_truc(ls)
         for truc in kq["cap_truc"]:
             t2 = truc["tang_2"]
-            if t2["muon_sao_1"] or t2["muon_sao_2"]:
-                found_borrowed = True
-                assert "mượn từ phía đối diện" in t2["vi_sao"]
-                assert "mượn từ phía đối diện" not in truc["tang_1"]["tom_tat"]
-            if "Kỵ" in t2["hoa_1"] or "Kỵ" in t2["hoa_2"]:
-                found_ky = True
-                assert "Hóa Kỵ" in t2["vi_sao"]
-                assert "Hóa Kỵ" not in truc["tang_1"]["diem_cang"]
-    assert found_borrowed and found_ky
+            if "Kỵ" in t2["hoa_muon_1"] or "Kỵ" in t2["hoa_muon_2"]:
+                found_borrowed_ky = True
+                assert "đi theo sao mượn từ phía đối diện" in t2["vi_sao"]
+            if truc["id"] == "menh_than_chu" and t2["cung_2"] == "Mệnh":
+                found_than_menh = True
+                assert "Mệnh và Thân đồng cung" in t2["vi_sao"]
+        if ls["year_stem"] in ("Kỷ", "Tân"):
+            if any("Kỵ" in (c["tang_2"]["hoa_1"] + c["tang_2"]["hoa_2"]) for c in kq["cap_truc"]):
+                found_aux_ky = True
+
+    assert found_borrowed_ky
+    assert found_aux_ky
+    assert found_than_menh
+
+
+def test_tu_hoa_trung_sao_va_dau_vao_sai_kieu_bi_chan() -> None:
+    ls = _sample_charts()[1]
+    menh_star = next(s for s, p in ls["chinh_tinh"].items() if p == ls["menh_index"])
+    dup = {**ls, "tu_hoa": {"Lộc": menh_star, "Kỵ": menh_star}}
+    kq = tong_hop_cap_truc(dup)
+    vi_sao = kq["cap_truc"][0]["tang_2"]["vi_sao"]
+    assert "Hóa Lộc, Hóa Kỵ" in vi_sao
+
+    for bad in (
+        None,
+        {},
+        {**ls, "menh_index": None},
+        {**ls, "menh_index": True},
+        {**ls, "than_index": "abc"},
+        {**ls, "chinh_tinh": ["bad"]},
+        {**ls, "tu_hoa": "bad"},
+        {**ls, "palaces": [{"name": "Mệnh", "branch_index": 0}]},
+        {**ls, "palaces": [{"name": "Mệnh", "branch_index": None}]},
+    ):
+        with pytest.raises(ValueError):
+            tong_hop_cap_truc(bad)  # type: ignore[arg-type]
 
 
 def test_toan_bo_bang_chu_doi_thuong_sach_tu_cam() -> None:
