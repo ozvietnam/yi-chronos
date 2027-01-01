@@ -1592,4 +1592,67 @@ describe("BatTuPanel: năm mục đời sống", () => {
       globalThis.fetch = prevFetch;
     }
   });
+
+  it("hiện Cặp Hình Tượng Kép phương pháp Dụng Thần & tự ẩn khi thiếu plain_label", async () => {
+    const prevFetch = globalThis.fetch;
+    vi.stubGlobal("fetch", vi.fn(async (url) => {
+      const duong = Object.keys(DUONG).find((d) => String(url).endsWith(d));
+      const base = duong ? DUONG[duong]() : {};
+      if (String(url).endsWith("/api/bat-tu/holistic")) {
+        const holPayload = {
+          holistic: {
+            ...(base.holistic || {}),
+            dung_than_method_plain: {
+              primary: {
+                code: "phu_uc",
+                classical_name: "Phù Ức",
+                plain_label: "Bồi chỗ nhẹ, bớt chỗ tràn",
+                tuong_thien_nhien: "Bồi thêm bờ đất ở đoạn thấp",
+                tuong_doi_song_hien_dai: "Cân lại tải việc hợp lý.",
+                dieu_tiet: "Khung cân bằng nền.",
+              },
+              climate: {
+                code: "dieu_hau",
+                plain_label: "",
+                tuong_thien_nhien: "Thiếu nhãn",
+                tuong_doi_song_hien_dai: "Phải tự ẩn.",
+              },
+            },
+          },
+        };
+        return {
+          ok: true,
+          status: 200,
+          headers: new Headers({ "content-type": "application/json" }),
+          json: async () => holPayload,
+          text: async () => JSON.stringify(holPayload),
+        };
+      }
+      return {
+        ok: true,
+        status: 200,
+        headers: new Headers({ "content-type": "application/json" }),
+        json: async () => base,
+        text: async () => JSON.stringify(base),
+      };
+    }));
+    const { default: BatTuPanel } = await import("./BatTuPanel.vue");
+    const h = document.createElement("div");
+    document.body.appendChild(h);
+    const a = createApp(BatTuPanel);
+    a.mount(h);
+    try {
+      await cho();
+      const box = h.querySelector('[data-test="battu-dungthan-method-plain"]');
+      expect(box).not.toBeNull();
+      expect(box.textContent).toContain("Phép cân bằng chính — Bồi chỗ nhẹ, bớt chỗ tràn (Phù Ức):");
+      expect(box.textContent).toContain("Đời sống 2027: Cân lại tải việc hợp lý. Khung cân bằng nền.");
+      expect(box.textContent).not.toContain("..");
+      expect(box.textContent).not.toContain("Thiếu nhãn");
+    } finally {
+      a.unmount();
+      h.remove();
+      globalThis.fetch = prevFetch;
+    }
+  });
 });
