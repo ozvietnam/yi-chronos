@@ -174,7 +174,7 @@ onMounted(() => {
     <div v-if="status.message" :class="['upp-status', `upp-status-${status.kind}`]">
       {{ status.message }}
     </div>
-    <div v-if="syncError" class="upp-status upp-status-error">
+    <div v-if="syncError" class="upp-status upp-status-error" role="alert">
       Lỗi đồng bộ: {{ syncError }}
     </div>
 

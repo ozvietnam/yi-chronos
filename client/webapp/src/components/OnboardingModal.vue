@@ -138,7 +138,7 @@ watch(visible, (v) => { if (v) prefillName(); }, { immediate: true });
             </select>
           </label>
 
-          <p v-if="error" class="ob-error">{{ error }}</p>
+          <p v-if="error" class="ob-error" role="alert">{{ error }}</p>
           <p v-if="autoPipelineMsg" class="ob-success">{{ autoPipelineMsg }}</p>
 
           <div class="ob-actions">

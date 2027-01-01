@@ -686,7 +686,7 @@ const actionIcon = {
       <button class="ap-refresh" @click="loadDashboard" :disabled="dashboardLoading">
         {{ dashboardLoading ? "Đang tải…" : "Làm mới" }}
       </button>
-      <p v-if="dashboardError" class="ap-error">{{ dashboardError }}</p>
+      <p v-if="dashboardError" class="ap-error" role="alert">{{ dashboardError }}</p>
 
       <div v-if="dashboardData" class="ap-kpi-grid">
         <div class="ap-kpi"><span class="ap-kpi-v">{{ dashboardData.kpis.total_users }}</span><span class="ap-kpi-l">Người dùng</span></div>
@@ -778,7 +778,7 @@ const actionIcon = {
             </select>
           </label>
         </div>
-        <p v-if="newUserError" class="ap-error">{{ newUserError }}</p>
+        <p v-if="newUserError" class="ap-error" role="alert">{{ newUserError }}</p>
         <p v-if="newUserSuccess" class="ap-ok">{{ newUserSuccess }}</p>
         <button type="submit" class="ap-btn-create" :disabled="newUserBusy">
           {{ newUserBusy ? "Đang tạo…" : "Xác nhận tạo tài khoản" }}
@@ -830,7 +830,7 @@ const actionIcon = {
         <button class="ap-btn-ghost" @click="clearSelection">Bỏ chọn</button>
       </div>
 
-      <p v-if="usersError" class="ap-error">{{ usersError }}</p>
+      <p v-if="usersError" class="ap-error" role="alert">{{ usersError }}</p>
       <p class="ap-meta">{{ usersData.total }} users tổng cộng</p>
 
       <table class="ap-table ap-table-clickable">
@@ -981,7 +981,7 @@ const actionIcon = {
         <button class="ap-btn-ghost" @click="loadAudit">🔄</button>
       </div>
 
-      <p v-if="auditError" class="ap-error">{{ auditError }}</p>
+      <p v-if="auditError" class="ap-error" role="alert">{{ auditError }}</p>
       <p class="ap-meta">{{ auditData.total }} entries</p>
 
       <table class="ap-table">
@@ -1028,7 +1028,7 @@ const actionIcon = {
         <button class="ap-btn-ghost" @click="loadVipData">🔄</button>
       </div>
 
-      <p v-if="vipError" class="ap-error">{{ vipError }}</p>
+      <p v-if="vipError" class="ap-error" role="alert">{{ vipError }}</p>
       <p v-if="vipLoading" class="ap-loading">⏳ Đang tải…</p>
 
       <!-- Feature catalog summary -->
@@ -1279,7 +1279,7 @@ const actionIcon = {
           <textarea v-model="vipGrantForm.notes" rows="2" placeholder="Lý do cấp / test / promo..."></textarea>
         </div>
 
-        <p v-if="vipGrantError" class="ap-error">{{ vipGrantError }}</p>
+        <p v-if="vipGrantError" class="ap-error" role="alert">{{ vipGrantError }}</p>
 
         <div class="vip-modal-actions">
           <button class="ap-btn-ghost" @click="vipGrantOpen = false" :disabled="vipGrantSaving">Huỷ</button>
