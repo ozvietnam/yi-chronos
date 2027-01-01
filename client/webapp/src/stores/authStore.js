@@ -18,6 +18,14 @@ const isLoadingAuth = ref(false);
 export const authReady = ref(false);
 const authError = ref("");
 
+function _clearPendingJobKeys() {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.removeItem("yi_council_job");
+    window.localStorage.removeItem("yi_deep_reading_job");
+  } catch {}
+}
+
 function _persist() {
   if (typeof window === "undefined") return;
   if (sessionToken.value) {
@@ -92,6 +100,7 @@ export async function login(email, password) {
     currentUser.value = d.user;
     currentPerson.value = d.person;
     sessionToken.value = d.session_token;
+    _clearPendingJobKeys();
     _persist();
     // After login refetch /me to know if onboarding still needed
     await loadCurrentUser();
@@ -115,10 +124,7 @@ export async function logout() {
   currentUser.value = null;
   currentPerson.value = null;
   sessionToken.value = null;
-  try {
-    localStorage.removeItem("yi_council_job");
-    localStorage.removeItem("yi_deep_reading_job");
-  } catch {}
+  _clearPendingJobKeys();
   _persist();
 }
 
@@ -223,6 +229,7 @@ export async function signup(email, displayName, password) {
     currentUser.value = d.user;
     currentPerson.value = d.person;
     sessionToken.value = d.session_token;
+    _clearPendingJobKeys();
     _persist();
     // User mới signup → chắc chắn chưa có profile → bật flag
     needsProfileSetup.value = true;
