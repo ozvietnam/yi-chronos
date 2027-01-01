@@ -166,7 +166,126 @@ it("hiển thị lưu ý thực chứng 240 tiết khí, Sách Bổ vs Trí Nhu�
   expect(note.textContent).toContain("57,11 giây");
   expect(note.textContent).toContain("39,35%");
   expect(note.textContent).toContain("8,94%");
-  expect(note.textContent).toContain("5,93×");
+  expect(note.textContent).not.toContain("sửa lỗi cũ");
+  expect(note.textContent).not.toContain("thổi phồng");
+  expect(note.textContent).not.toContain("5,93×");
+  expect(note.textContent).not.toContain("53,04%");
+});
+
+it("khóa hồi quy 381-KM-UI-01: đọc goc_nhin, Việt hóa nhãn, sạch ghi chú dev, bỏ 'Nên:' cho hung cách và sạch chữ Hán trơ", async () => {
+  vi.stubGlobal("fetch", vi.fn((url) => {
+    if (String(url) === "/api/ky-mon/personal-reading") {
+      return tra({
+        ky_mon_state: {
+          tiet_khi_vn: "Mang Chủng",
+          bai_cuc: { duong_am: "Dương Cục", cuc_so: 9, nguyen: "Hạ nguyên" },
+        },
+        personal_insights: [
+          {
+            id: "bai_cuc_birth",
+            title: "Cục sinh",
+            cung: "(tổng thể)",
+            category: "structural",
+            elements: [],
+            dam_lien_quote: "Trích cổ thư.",
+            goc_nhin: "Nền nhịp thời-không lúc lập bàn.",
+            life_application: "Quan sát xu hướng.",
+          },
+          {
+            id: "sinh_thien_bong",
+            title: "Sinh môn + Thiên Bồng",
+            cung: "Khảm",
+            category: "paradox",
+            elements: [],
+            dam_lien_quote: "Trích cổ thư.",
+            goc_nhin: "Hai yếu tố đối lập trên cùng một cung.",
+            life_application: "Kiểm soát rủi ro.",
+          },
+          {
+            id: "tri_phu_cung",
+            title: "Trị Phù ở cung Khôn",
+            cung: "Khôn",
+            category: "đại cát",
+            elements: [],
+            dam_lien_quote: "Trích cổ thư.",
+            goc_nhin: "Trục bảo vệ bẩm sinh.",
+            life_application: "Ưu tiên giữ tâm tĩnh.",
+          },
+        ],
+      });
+    }
+    if (String(url) === "/api/ky-mon/cast") {
+      return tra({
+        ky_mon_state: {
+          tiet_khi_vn: "Mang Chủng",
+          bai_cuc: { duong_am: "Dương Cục", cuc_so: 9, nguyen: "Hạ nguyên" },
+          task_analysis: {
+            task_label: "Xuất hành",
+            huong_tot: [],
+            huong_tranh: [],
+            cach_cuc_relevant: [
+              { name: "Hình Cách", loai: "đại hung", task_match: "avoid" },
+            ],
+            note: "Tham khảo cổ thư.",
+          },
+          cach_cuc_detected: [
+            {
+              name: "Hình Cách",
+              zh: "刑格",
+              loai: "đại hung",
+              tom: "Khởi binh cực hung",
+              chi_tiet: "Cung 坤: Thiên Canh 庚, Địa Kỷ 己",
+              usage: "Khởi binh cực hung, xuất hành nhiều khó khăn",
+            },
+            {
+              name: "Giao Thái",
+              zh: "交泰",
+              loai: "cát",
+              tom: "Đại lợi",
+              chi_tiet: "Cung 艮: Thiên=丁, Địa=丙",
+              usage: "Đại lợi, cát môn",
+            },
+          ],
+          paradigm_note: "Đọc đồng dạng, không dự đoán.",
+        },
+      });
+    }
+    return tra({});
+  }));
+
+  await dung();
+  // Banner rõ đủ vế
+  const banner = host.querySelector(".km-paradigm-banner")?.textContent || "";
+  expect(banner).toContain("Một việc chỉ xem một lần; nếu không có điều băn khoăn thì không cần lập bàn.");
+  expect(banner).not.toContain("không băn khoăn không lập bàn");
+
+  // Personal reading: goc_nhin hiện đầy đủ, nhãn Việt hóa
+  host.querySelector(".km-personal-btn").click();
+  await cho();
+  const paradigmTexts = [...host.querySelectorAll(".km-insight-paradigm p")].map((el) => el.textContent.trim());
+  expect(paradigmTexts).toEqual([
+    "Nền nhịp thời-không lúc lập bàn.",
+    "Hai yếu tố đối lập trên cùng một cung.",
+    "Trục bảo vệ bẩm sinh.",
+  ]);
+  const badges = [...host.querySelectorAll(".km-insight-badge")].map((el) => el.textContent.trim());
+  expect(badges).toEqual(["Cấu trúc bàn", "Hai mặt", "Đại cát"]);
+  expect(host.querySelector(".km-personal-result")?.textContent || "").not.toMatch(/structural|paradox/i);
+
+  // Cast: sạch note dev, bỏ 'Nên:' cho hung cách, sạch chữ Hán trơ
+  await lap();
+  const hero = host.querySelector(".km-hero")?.textContent || "";
+  expect(hero).toContain("Cách cục liên quan việc đang xem");
+  expect(hero).not.toContain("liên quan task");
+
+  const ccBox = host.querySelector(".km-cach-cuc")?.textContent || "";
+  expect(ccBox).not.toMatch(/wiki backlog|canon|combo|Detect 7|rule/i);
+  expect(ccBox).toContain("Lưu ý: Khởi binh cực hung, xuất hành nhiều khó khăn");
+  expect(ccBox).not.toContain("Nên: Khởi binh");
+  expect(ccBox).toContain("Nên: Đại lợi, cát môn");
+  expect(ccBox).toContain("Cung Khôn: Thiên Canh, Địa Kỷ");
+  expect(ccBox).toContain("Cung Cấn: Thiên bàn Đinh, Địa bàn Bính");
+  expect(ccBox).not.toMatch(/[\u4e00-\u9fff]/);
 });
 
 it("sao chép tóm tắt bàn Kỳ Môn không kèm câu hỏi riêng tư, có aria-live và báo lỗi khi từ chối clipboard", async () => {
