@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed, onMounted } from "vue";
+import { ref, computed, onMounted, onBeforeUnmount } from "vue";
 import { isOwner } from "../stores/authStore.js";
 import { activePerson } from "../stores/userDataStore.js";
 import { muiDangNhap } from "../lib/dongHo.js";
@@ -58,6 +58,10 @@ const personalInsights = ref(null);
 const personalLoading = ref(false);
 const personalError = ref("");
 const founderBirth = ref(null);
+let personalSeq = 0;
+let castSeq = 0;
+let alive = true;
+const asPlainObj = (v) => (v && typeof v === "object" && !Array.isArray(v) ? v : null);
 
 const personalBirth = computed(() => {
   const iso = activePerson.value?.birth_datetime_local;
@@ -73,6 +77,11 @@ const personalBirth = computed(() => {
   return founderBirth.value;
 });
 
+onBeforeUnmount(() => {
+  alive = false;
+  personalSeq += 1;
+  castSeq += 1;
+});
 onMounted(async () => {
   try {
     const [wikiR, tasksR, founderR] = await Promise.all([
@@ -80,15 +89,32 @@ onMounted(async () => {
       fetch("/api/ky-mon/tasks"),
       isOwner.value ? fetch("/api/ky-mon/founder-birth-data") : { ok: false },
     ]);
-    if (wikiR.ok) wiki.value = (await wikiR.json()).wiki;
-    if (tasksR.ok) tasks.value = (await tasksR.json()).tasks;
-    if (founderR.ok) founderBirth.value = (await founderR.json()).data;
+    if (!alive) return;
+    if (wikiR.ok) {
+      let raw = null;
+      try { raw = await wikiR.json(); } catch { raw = null; }
+      const d = asPlainObj(raw);
+      if (alive && d?.wiki) wiki.value = d.wiki;
+    }
+    if (tasksR.ok) {
+      let raw = null;
+      try { raw = await tasksR.json(); } catch { raw = null; }
+      const d = asPlainObj(raw);
+      if (alive && d?.tasks) tasks.value = d.tasks;
+    }
+    if (founderR.ok) {
+      let raw = null;
+      try { raw = await founderR.json(); } catch { raw = null; }
+      const d = asPlainObj(raw);
+      if (alive && d?.data) founderBirth.value = d.data;
+    }
   } catch (e) {
     // best-effort fetch
   }
 });
 
 async function readPersonalChart() {
+  const seq = ++personalSeq;
   personalLoading.value = true;
   personalError.value = "";
   personalInsights.value = null;
@@ -112,17 +138,21 @@ async function readPersonalChart() {
         method: "chabu",
       }),
     });
-    if (!r.ok) throw new Error(loiDeHieu(r.status, (await r.json().catch(() => ({}))).detail));
-    const j = await r.json();
+    let raw = null;
+    try { raw = await r.json(); } catch { raw = null; }
+    if (!alive || seq !== personalSeq) return;
+    const j = asPlainObj(raw);
+    if (!r.ok) throw new Error(loiDeHieu(r.status, typeof j?.detail === "string" ? j.detail : ""));
+    if (!j || !asPlainObj(j.ky_mon_state) || !Array.isArray(j.personal_insights)) throw new Error(loiDeHieu(0));
     personalInsights.value = {
       state: j.ky_mon_state,
       insights: j.personal_insights,
       birth: birth,
     };
   } catch (e) {
-    personalError.value = e instanceof TypeError ? loiDeHieu(0) : e.message;
+    if (alive && seq === personalSeq) personalError.value = e instanceof TypeError ? loiDeHieu(0) : e.message;
   } finally {
-    personalLoading.value = false;
+    if (alive && seq === personalSeq) personalLoading.value = false;
   }
 }
 
@@ -224,6 +254,7 @@ const cungGrid = computed(() => {
 });
 
 async function cast() {
+  const seq = ++castSeq;
   loading.value = true;
   error.value = "";
   state.value = null;
@@ -244,14 +275,18 @@ async function cast() {
         task: form.value.task !== "Quan-sát chung" ? form.value.task : null,
       })
     });
-    if (!r.ok) throw new Error(loiDeHieu(r.status, (await r.json().catch(() => ({}))).detail));
-    const j = await r.json();
+    let raw = null;
+    try { raw = await r.json(); } catch { raw = null; }
+    if (!alive || seq !== castSeq) return;
+    const j = asPlainObj(raw);
+    if (!r.ok) throw new Error(loiDeHieu(r.status, typeof j?.detail === "string" ? j.detail : ""));
+    if (!j || !asPlainObj(j.ky_mon_state)) throw new Error(loiDeHieu(0));
     state.value = j.ky_mon_state;
     showDetailBan.value = false; // reset collapsed mỗi lần cast mới
   } catch (e) {
-    error.value = e instanceof TypeError ? loiDeHieu(0) : e.message;
+    if (alive && seq === castSeq) error.value = e instanceof TypeError ? loiDeHieu(0) : e.message;
   } finally {
-    loading.value = false;
+    if (alive && seq === castSeq) loading.value = false;
   }
 }
 

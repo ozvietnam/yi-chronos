@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed, onMounted, watch } from "vue";
+import { ref, computed, onMounted, onBeforeUnmount, watch } from "vue";
 import { activePerson, activeBirthDatetime } from "../stores/userDataStore.js";
 import ActivePersonBar from "./ActivePersonBar.vue";
 import { muiDangNhap } from "../lib/dongHo.js";
@@ -172,14 +172,36 @@ const banMenhMuc = computed(() => {
   return list.filter((x) => x && (String(x.vi || "").trim() || String(x.dieu_van || "").trim()));
 });
 
+const asPlainObj = (v) => (v && typeof v === "object" && !Array.isArray(v) ? v : null);
+let lapSoSeq = 0;
+let kaoKhacSeq = 0;
+let giaTacSeq = 0;
+let verseSeq = 0;
+let searchSeq = 0;
+
+onBeforeUnmount(() => {
+  lapSoSeq += 1;
+  kaoKhacSeq += 1;
+  giaTacSeq += 1;
+  verseSeq += 1;
+  searchSeq += 1;
+});
 onMounted(async () => {
   try {
     const r = await fetch("/api/thiet-ban/stats");
     if (r.ok) {
-      overview.value = await r.json();
+      let raw = null;
+      try { raw = await r.json(); } catch { raw = null; }
+      const d = asPlainObj(raw);
+      if (d) overview.value = d;
     } else {
       const r2 = await fetch("/api/tam-thuc-thiet-ban/thiet-ban/overview");
-      if (r2.ok) overview.value = await r2.json();
+      if (r2.ok) {
+        let raw = null;
+        try { raw = await r2.json(); } catch { raw = null; }
+        const d = asPlainObj(raw);
+        if (d) overview.value = d;
+      }
     }
   } catch {
     // Khởi tạo nền im lặng khi máy chủ chưa sẵn sàng
@@ -187,6 +209,7 @@ onMounted(async () => {
 });
 
 async function runLapSo() {
+  const seq = ++lapSoSeq;
   loading.value = true;
   error.value = "";
   lapSo.value = null;
@@ -202,16 +225,22 @@ async function runLapSo() {
         max_age: 60,
       }),
     });
-    if (!r.ok) throw new Error(loiDeHieu(r.status, (await r.json().catch(() => ({}))).detail));
-    lapSo.value = await r.json();
+    let raw = null;
+    try { raw = await r.json(); } catch { raw = null; }
+    if (seq !== lapSoSeq) return;
+    const d = asPlainObj(raw);
+    if (!r.ok) throw new Error(loiDeHieu(r.status, typeof d?.detail === "string" ? d.detail : ""));
+    if (!d) throw new Error(loiDeHieu(0));
+    lapSo.value = d;
   } catch (e) {
-    error.value = e instanceof TypeError ? loiDeHieu(0) : e.message;
+    if (seq === lapSoSeq) error.value = e instanceof TypeError ? loiDeHieu(0) : e.message;
   } finally {
-    loading.value = false;
+    if (seq === lapSoSeq) loading.value = false;
   }
 }
 
 async function runKaoKhac() {
+  const seq = ++kaoKhacSeq;
   loading.value = true;
   error.value = "";
   kaoKhac.value = null;
@@ -226,16 +255,22 @@ async function runKaoKhac() {
         timezone: muiDangNhap(birthInput.value),
       }),
     });
-    if (!r.ok) throw new Error(loiDeHieu(r.status, (await r.json().catch(() => ({}))).detail));
-    kaoKhac.value = await r.json();
+    let raw = null;
+    try { raw = await r.json(); } catch { raw = null; }
+    if (seq !== kaoKhacSeq) return;
+    const d = asPlainObj(raw);
+    if (!r.ok) throw new Error(loiDeHieu(r.status, typeof d?.detail === "string" ? d.detail : ""));
+    if (!d) throw new Error(loiDeHieu(0));
+    kaoKhac.value = d;
   } catch (e) {
-    error.value = e instanceof TypeError ? loiDeHieu(0) : e.message;
+    if (seq === kaoKhacSeq) error.value = e instanceof TypeError ? loiDeHieu(0) : e.message;
   } finally {
-    loading.value = false;
+    if (seq === kaoKhacSeq) loading.value = false;
   }
 }
 
 async function runGiaTac() {
+  const seq = ++giaTacSeq;
   loading.value = true;
   error.value = "";
   giaTac.value = null;
@@ -248,16 +283,22 @@ async function runGiaTac() {
         timezone: muiDangNhap(birthInput.value),
       }),
     });
-    if (!r.ok) throw new Error(loiDeHieu(r.status, (await r.json().catch(() => ({}))).detail));
-    giaTac.value = await r.json();
+    let raw = null;
+    try { raw = await r.json(); } catch { raw = null; }
+    if (seq !== giaTacSeq) return;
+    const d = asPlainObj(raw);
+    if (!r.ok) throw new Error(loiDeHieu(r.status, typeof d?.detail === "string" ? d.detail : ""));
+    if (!d) throw new Error(loiDeHieu(0));
+    giaTac.value = d;
   } catch (e) {
-    error.value = e instanceof TypeError ? loiDeHieu(0) : e.message;
+    if (seq === giaTacSeq) error.value = e instanceof TypeError ? loiDeHieu(0) : e.message;
   } finally {
-    loading.value = false;
+    if (seq === giaTacSeq) loading.value = false;
   }
 }
 
 async function lookupVerse() {
+  const seq = ++verseSeq;
   error.value = "";
   verseResult.value = null;
   const no = Number(seqInput.value);
@@ -267,26 +308,35 @@ async function lookupVerse() {
   }
   try {
     const r = await fetch(`/api/thiet-ban/verse/${no}`);
-    if (!r.ok) throw new Error(loiDeHieu(r.status, (await r.json().catch(() => ({}))).detail));
-    const j = await r.json();
-    verseResult.value = j.verse || null;
+    let raw = null;
+    try { raw = await r.json(); } catch { raw = null; }
+    if (seq !== verseSeq) return;
+    const j = asPlainObj(raw);
+    if (!r.ok) throw new Error(loiDeHieu(r.status, typeof j?.detail === "string" ? j.detail : ""));
+    if (!j) throw new Error(loiDeHieu(0));
+    verseResult.value = asPlainObj(j.verse) || null;
   } catch (e) {
-    error.value = e instanceof TypeError ? loiDeHieu(0) : e.message;
+    if (seq === verseSeq) error.value = e instanceof TypeError ? loiDeHieu(0) : e.message;
   }
 }
 
 async function runSearch() {
+  const seq = ++searchSeq;
   error.value = "";
   searchResults.value = [];
   const q = searchQuery.value.trim();
   if (!q) return;
   try {
     const r = await fetch(`/api/thiet-ban/search?q=${encodeURIComponent(q)}&limit=15`);
-    if (!r.ok) throw new Error(loiDeHieu(r.status, (await r.json().catch(() => ({}))).detail));
-    const j = await r.json();
-    searchResults.value = j.results || [];
+    let raw = null;
+    try { raw = await r.json(); } catch { raw = null; }
+    if (seq !== searchSeq) return;
+    const j = asPlainObj(raw);
+    if (!r.ok) throw new Error(loiDeHieu(r.status, typeof j?.detail === "string" ? j.detail : ""));
+    if (!j) throw new Error(loiDeHieu(0));
+    searchResults.value = Array.isArray(j.results) ? j.results.filter(asPlainObj) : [];
   } catch (e) {
-    error.value = e instanceof TypeError ? loiDeHieu(0) : e.message;
+    if (seq === searchSeq) error.value = e instanceof TypeError ? loiDeHieu(0) : e.message;
   }
 }
 </script>
