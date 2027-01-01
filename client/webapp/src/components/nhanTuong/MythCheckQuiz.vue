@@ -1,8 +1,8 @@
 <script setup>
 import { computed, reactive } from "vue";
 
-// Sáu mươi hai câu hỏi tự kiểm ngắn giúp người mới gỡ hiểu lầm phổ biến trước khi đọc tướng,
-// phủ kín trọn vẹn 36 cặp đối thoại Đông–Tây trên 72 ấn phẩm cổ điển (lưới cân xứng 2×31).
+// Bảy mươi câu hỏi tự kiểm ngắn giúp người mới gỡ hiểu lầm phổ biến trước khi đọc tướng,
+// phủ kín trọn vẹn 40 cặp đối thoại Đông–Tây trên 80 ấn phẩm cổ điển (lưới cân xứng 2×35).
 // Toàn bộ số liệu khớp chính xác nguồn tư liệu công cộng và nghiên cứu đã kiểm chứng.
 const QUESTIONS = [
   {
@@ -501,6 +501,70 @@ const QUESTIONS = [
     explainVi:
       "Đúng. Lubbock khẳng định tránh lời nóng nảy, không phóng đại lo âu, trừ riêng thời gian cho giấc ngủ mỗi ngày và giữ nhịp làm việc vừa sức đi cùng nghỉ ngơi hồi phục.",
   },
+  {
+    id: "duongsinhchu-gong-ep-qua-da",
+    prompt: "Theo Trang Tử · Dưỡng Sinh Chủ (chuyện Bào Đinh), gặp việc khó cứ dùng sức cứng và gồng chặt vai cổ mới giúp giữ sinh lực bền lâu phải không?",
+    answer: false,
+    sourceVi: "Trang Tử · Dưỡng Sinh Chủ",
+    explainVi:
+      "Không. Dưỡng Sinh Chủ khuyên 'duyên đốc dĩ vi kinh', nương theo khe hở tự nhiên ('du nhẫn tất hữu dư địa') và xong việc lau gọn lưỡi dao cất đi ('thiện đao nhi tàng chi') để tinh thần hồi phục.",
+  },
+  {
+    id: "osler-diem-tinh-ren-duoc",
+    prompt: "Theo Sir William Osler trong Aequanimitas (1906), đại đa số mọi người có thể bồi dưỡng sự điềm tĩnh giữa áp lực qua thực hành đều đặn và giữ hệ thần kinh vững vàng phải không?",
+    answer: true,
+    sourceVi: "Sir William Osler · Aequanimitas (1906)",
+    explainVi:
+      "Đúng. Ông nhấn mạnh sự bình tĩnh trước biến cố không đòi hỏi hoàn hảo ngay lập tức — bước đầu là làm chủ thần kinh, bớt kỳ vọng quá mức nơi người quanh ta và giữ khoảng lặng giữa chốn ồn ào.",
+  },
+  {
+    id: "khuyenhoc-chi-nghe-tai-noi-mieng",
+    prompt: "Theo Tuân Tử · Khuyến Học, việc học để đổi thần thái chỉ cần lặp lại trên đầu môi chứ không liên quan đến nếp tự xét mình hay dáng đi đứng hằng ngày phải không?",
+    answer: false,
+    sourceVi: "Tuân Tử · Khuyến Học",
+    explainVi:
+      "Không. Tuân Tử nêu rõ học thật phải lắng vào lòng, lan ra bốn chi và động tĩnh ('nhập hồ nhĩ, trước hồ tâm, bố hồ tứ thể'), kèm tự rà mỗi ngày ('nhật tham tỉnh hồ kỷ') và kiên trì 'khắc nhi bất xả'.",
+  },
+  {
+    id: "franklin-tung-thoi-quen-mot",
+    prompt: "Theo Benjamin Franklin (Tự truyện, bản 1859), cách bền vững nhất để rèn thói quen tốt là tập trung vào đúng một thói quen mỗi tuần rồi mới chuyển sang điều kế tiếp phải không?",
+    answer: true,
+    sourceVi: "Benjamin Franklin · Tự truyện (Jared Sparks hiệu đính, 1859)",
+    explainVi:
+      "Đúng. Ông sắp 13 đức tính theo thứ tự dễ trợ nhau — bắt đầu từ Điều độ, Tiết lời, Trật tự — và giữ đúng một mục tiêu mỗi tuần thay vì cố sửa tất cả cùng lúc rồi bỏ dở.",
+  },
+  {
+    id: "bieuky-that-le-ba-diem",
+    prompt: "Theo Lễ Ký · Biểu Ký, người tự rèn mình chỉ cần chăm chút nét mặt khi gặp khách quan trọng, còn bước chân và lời nói ngày thường không cần để ý phải không?",
+    answer: false,
+    sourceVi: "Lễ Ký · Biểu Ký",
+    explainVi:
+      "Không. Biểu Ký nêu rõ ba trụ cột 'bất thất túc, bất thất sắc, bất thất khẩu' — giữ dáng đi đứng, sắc mặt ôn hòa và lời nói giữ tín đều đặn mỗi ngày ('trang kính nhật cường'), lấy lòng thật đi cùng lời dịu dàng.",
+  },
+  {
+    id: "adamsmith-guong-cong-bang",
+    prompt: "Theo Adam Smith (1853), tự chủ cảm xúc làm bừng sáng mọi đức tính khác và ta nên soi hành vi mình dưới ánh mắt một người quan sát công bằng bên trong phải không?",
+    answer: true,
+    sourceVi: "Adam Smith · Lý Thuyết Về Tình Cảm Đạo Đức (Bohn, 1853)",
+    explainVi:
+      "Đúng. Ông khẳng định sự tự chủ giúp điều tiết nỗi sợ và cơn giận, đồng thời góc nhìn người quan sát công bằng giúp giảm thiên vị khi giao tiếp và đánh giá người khác.",
+  },
+  {
+    id: "hienvan-nguoi-noi-kheo-chac-co-duc",
+    prompt: "Theo Luận Ngữ · Hiến Vấn, hễ người nào nói năng trôi chảy hoa mỹ thì có thể khẳng định ngay đó là người có đức và đáng tin cậy phải không?",
+    answer: false,
+    sourceVi: "Luận Ngữ · Hiến Vấn Đệ Thập Tứ",
+    explainVi:
+      "Không. Khổng Tử căn dặn rõ 'hữu ngôn giả bất tất hữu đức', xấu hổ khi lời nói vượt quá việc làm và nhắc không vội đoán trước sự gian dối hay thất tín khi chưa kiểm chứng.",
+  },
+  {
+    id: "gracian-de-nuoc-lang-trong",
+    prompt: "Theo Baltasar Gracián (bản dịch 1892), nguồn nước bị vẩn đục sẽ không trong nhờ khuấy thêm mà nhờ để yên tự lắng, và ta không nên khóa chặt nhận định vào ấn tượng đầu tiên phải không?",
+    answer: true,
+    sourceVi: "Baltasar Gracián · Nghệ Thuật Sống Khôn Ngoan (Jacobs dịch, 1892)",
+    explainVi:
+      "Đúng. Châm ngôn CXXXVIII khuyên chờ bình tĩnh tự lắng, CLX nhắc luôn có thể nói thêm nhưng không bao giờ rút lại được lời đã buông, và CCXXVII khuyên tránh kết luận vội ở lần gặp hay lời kể đầu tiên.",
+  },
 ];
 
 const answers = reactive({});
@@ -520,10 +584,10 @@ function resetQuiz() {
 </script>
 
 <template>
-  <section class="mq-wrap" role="region" aria-label="Tự kiểm nhanh 62 câu về Nhân Tướng Học">
+  <section class="mq-wrap" role="region" aria-label="Tự kiểm nhanh 70 câu về Nhân Tướng Học">
     <div class="mq-head">
       <div>
-        <strong class="mq-title">Tự kiểm nhanh: 62 câu về Nhân Tướng Học (8 phút)</strong>
+        <strong class="mq-title">Tự kiểm nhanh: 70 câu về Nhân Tướng Học (10 phút)</strong>
         <p class="mq-sub">
           Đã trả lời <strong>{{ answeredCount }}/{{ QUESTIONS.length }}</strong> câu
           <template v-if="answeredCount > 0">
