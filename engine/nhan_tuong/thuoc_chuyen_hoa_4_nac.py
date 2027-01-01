@@ -57,6 +57,138 @@ def _norm_balance(raw_balance: str | None) -> str:
     return ""
 
 
+_DEFAULT_IMAGERY: dict[str, str] = {
+    "thien_nhien_vi": "Mặt nước sáng sớm: chỉ cần yên một chút là nhìn thấu đáy.",
+    "doi_song_2027_vi": "Chiếc điện thoại dùng cả ngày: tối nghỉ sạc đủ thì sáng mở mượt.",
+    "luc_thuan_vi": "Năng lượng phân bổ đều, đọc tình huống rõ và xử lý gọn.",
+    "luc_qua_tai_vi": "Vừa mở nhiều việc vừa thiếu nghỉ khiến máy nóng và phản ứng chậm.",
+    "cach_cam_lai_vi": "Tắt bớt một việc phụ, ngủ đúng giờ và giữ hơi thở chậm cuối câu.",
+}
+
+_ELEMENT_IMAGERY_PAIRS: dict[tuple[str, str], dict[str, str]] = {
+    ("moc", "can_bang"): {
+        "thien_nhien_vi": "Cây tre giữa gió mùa: gốc bám chắc mà ngọn biết nghiêng.",
+        "doi_song_2027_vi": "Xe đạp điện leo dốc đúng số, giữ đều lực đạp không hụt pin.",
+        "luc_thuan_vi": "Tiến đều, linh hoạt xoay hướng mà vẫn giữ vững mục tiêu.",
+        "luc_qua_tai_vi": "Gồng thẳng khi gặp cản dễ mỏi cổ vai và căng đầu.",
+        "cach_cam_lai_vi": "Chia nhỏ chặng đường và thả lỏng vai mỗi giờ làm việc.",
+    },
+    ("moc", "can_tiet_giam"): {
+        "thien_nhien_vi": "Nhánh non mọc vội gặp gió lớn dễ gãy ngọn.",
+        "doi_song_2027_vi": "Trình duyệt mở 40 cửa sổ cùng lúc khiến máy nóng và chậm dần.",
+        "luc_thuan_vi": "Nảy ý tưởng nhanh và mở được nhiều hướng mới.",
+        "luc_qua_tai_vi": "Ôm quá nhiều đầu việc cùng giờ nên dễ rối và mất kiên nhẫn.",
+        "cach_cam_lai_vi": "Đóng bớt các việc chưa gấp, chỉ giữ 2 việc chính xong dứt điểm.",
+    },
+    ("moc", "can_boi_duong"): {
+        "thien_nhien_vi": "Mầm cây trong chậu thiếu nắng mai và nước đều.",
+        "doi_song_2027_vi": "Đèn bàn sạc yếu sáng dần, cần cắm nghỉ đúng giờ mới rõ lại.",
+        "luc_thuan_vi": "Bền bỉ nuôi ý tưởng tốt nếu được nghỉ ngơi đúng nhịp.",
+        "luc_qua_tai_vi": "Thức khuya kéo dài khiến đầu óc nhanh hụt hơi và ngại bắt đầu.",
+        "cach_cam_lai_vi": "Ưu tiên giấc ngủ sớm và một buổi đi bộ sáng có ánh nắng dịu.",
+    },
+    ("hoa", "can_bang"): {
+        "thien_nhien_vi": "Ánh nắng sáng dịu qua tán cây, ấm mà không chói.",
+        "doi_song_2027_vi": "Hệ thống đèn thông minh tự chỉnh độ sáng êm mắt theo từng giờ.",
+        "luc_thuan_vi": "Truyền được nhiệt huyết rõ ràng khiến người đối diện dễ mở lòng.",
+        "luc_qua_tai_vi": "Nói nhanh và phản hồi gấp khi lịch họp dày đặc.",
+        "cach_cam_lai_vi": "Giữ nhịp nghỉ nhỏ giữa các buổi gặp để ánh nhìn luôn ấm.",
+    },
+    ("hoa", "can_tiet_giam"): {
+        "thien_nhien_vi": "Ngọn lửa gặp gió hanh dễ bùng cháy nhanh rồi tắt sớm.",
+        "doi_song_2027_vi": "Bếp từ bật mức tối đa liên tục nên dễ quá nhiệt phải tự ngắt.",
+        "luc_thuan_vi": "Quyết liệt, sáng tạo và khởi động việc rất nhanh.",
+        "luc_qua_tai_vi": "Dễ nóng vội, chen ngang hoặc hụt sức giữa chừng.",
+        "cach_cam_lai_vi": "Đếm chậm ba nhịp thở trước khi trả lời và hạ nhỏ âm lượng giọng.",
+    },
+    ("hoa", "can_boi_duong"): {
+        "thien_nhien_vi": "Than hồng giữa chiều lạnh cần thêm cành khô nhỏ để giữ ấm.",
+        "doi_song_2027_vi": "Pin điện thoại còn 15% nên tự bật tiết kiệm điện và cần sạc bù.",
+        "luc_thuan_vi": "Giữ nhiệt lâu và sâu khi không bị thúc ép dồn dập.",
+        "luc_qua_tai_vi": "Mất ngủ vài đêm khiến giọng nhỏ hơi và sắc mặt thiếu sinh khí.",
+        "cach_cam_lai_vi": "Bù giấc ngủ 7–8 giờ và dành 10 phút yên tĩnh không màn hình tối.",
+    },
+    ("tho", "can_bang"): {
+        "thien_nhien_vi": "Khoảng sân bằng phẳng: mưa xuống nước rút đều không úng.",
+        "doi_song_2027_vi": "Bàn làm việc gọn gàng mỗi tối giúp sáng hôm sau bắt tay ngay.",
+        "luc_thuan_vi": "Vững vàng, đáng tin và làm chỗ dựa ổn định cho tập thể.",
+        "luc_qua_tai_vi": "Nhận thêm việc ngoài phần mình vì ngại từ chối.",
+        "cach_cam_lai_vi": "Rà lại danh sách việc tuần và đặt ranh giới giờ nghỉ rõ ràng.",
+    },
+    ("tho", "can_tiet_giam"): {
+        "thien_nhien_vi": "Bờ đê gánh quá nhiều phù sa nên dòng nước trôi chậm lại.",
+        "doi_song_2027_vi": "Ba lô đi làm chất kín đồ không cần dùng khiến bước đi nặng nề.",
+        "luc_thuan_vi": "Chịu trách nhiệm giỏi và giữ nề nếp dài hạn.",
+        "luc_qua_tai_vi": "Dễ ì nặng người, khó buông việc đã xong để chuyển nhịp mới.",
+        "cach_cam_lai_vi": "Cắt bớt một việc phụ hôm nay và đi bộ nhẹ 15 phút cho thông khí.",
+    },
+    ("tho", "can_boi_duong"): {
+        "thien_nhien_vi": "Luống đất khô mặt cần thêm lớp rơm giữ ẩm từng buổi.",
+        "doi_song_2027_vi": "Lịch làm việc dày đặc thiếu khoảng trống nghỉ trưa để nạp sức.",
+        "luc_thuan_vi": "Chậm chắc và bền bỉ khi được ăn ngủ điều độ.",
+        "luc_qua_tai_vi": "Bỏ bữa hoặc ngồi lì một chỗ làm sắc mặt kém tươi.",
+        "cach_cam_lai_vi": "Ăn uống ấm đúng giờ và đứng dậy vươn vai sau mỗi 50 phút.",
+    },
+    ("kim", "can_bang"): {
+        "thien_nhien_vi": "Mặt hồ sáng trong phẳng lặng phản chiếu rõ từng bóng cây.",
+        "doi_song_2027_vi": "Đài điều phối lịch trình nhịp nhàng, ít báo động thừa.",
+        "luc_thuan_vi": "Tư duy rành mạch, nói ít chữ mà đúng trọng tâm.",
+        "luc_qua_tai_vi": "Khó chịu khi người khác làm lệch quy trình quen thuộc.",
+        "cach_cam_lai_vi": "Giữ nét mặt mềm và thêm một câu hỏi mở trước khi góp ý.",
+    },
+    ("kim", "can_tiet_giam"): {
+        "thien_nhien_vi": "Sợi dây đàn kéo quá căng dễ bật tiếng gắt khi gảy mạnh.",
+        "doi_song_2027_vi": "Bộ lọc nhiễu chỉnh quá chặt khiến giọng nói tự nhiên nghe cứng.",
+        "luc_thuan_vi": "Giữ chuẩn mực cao, chính xác và quyết đoán.",
+        "luc_qua_tai_vi": "Tự gò ép bản thân quá mức làm ánh mắt lạnh và cơ hàm căng.",
+        "cach_cam_lai_vi": "Chấp nhận mức làm tốt 80% cho việc nhỏ và thả mềm khóe miệng.",
+    },
+    ("kim", "can_boi_duong"): {
+        "thien_nhien_vi": "Mũi kéo tốt nhưng lâu chưa mài nên đường cắt không còn ngọt.",
+        "doi_song_2027_vi": "Công cụ quen tay cần nghỉ bảo dưỡng định kỳ để chạy êm lại.",
+        "luc_thuan_vi": "Rõ ràng và sắc sảo khi có đủ thời gian tĩnh lặng.",
+        "luc_qua_tai_vi": "Phân tán vì nhiều thông báo khiến lời nói mất độ chắc.",
+        "cach_cam_lai_vi": "Tắt bớt thông báo không gấp và tập đọc chậm một đoạn ngắn.",
+    },
+    ("thuy", "can_bang"): {
+        "thien_nhien_vi": "Dòng suối sâu chảy êm qua sỏi, đục mấy cũng tự lắng trong.",
+        "doi_song_2027_vi": "Tàu điện chạy đúng giờ trên đường ray, tăng giảm tốc mượt mà.",
+        "luc_thuan_vi": "Đọc sâu vấn đề, thích nghi tốt và giữ được độ lắng trong.",
+        "luc_qua_tai_vi": "Dễ suy tư quá khuya khi gặp chuyện chưa có câu trả lời ngay.",
+        "cach_cam_lai_vi": "Ghi ý đang nghĩ ra giấy trước giờ ngủ để đầu óc yên xuống.",
+    },
+    ("thuy", "can_tiet_giam"): {
+        "thien_nhien_vi": "Dòng sông lớn chảy qua khe hẹp dễ cuộn xoáy ở hai bờ.",
+        "doi_song_2027_vi": "Hộp thư công việc đổ về liên tục làm đầu óc không còn chỗ trống.",
+        "luc_thuan_vi": "Quan sát tinh tế, nhìn xa và hiểu nhiều tầng ý.",
+        "luc_qua_tai_vi": "Lo xa quá mức khiến mắt mỏi, sắc mặt chùng và giọng hơi nặng.",
+        "cach_cam_lai_vi": "Rời màn hình trước giờ ngủ 30 phút và chọn đúng 1 việc làm sáng mai.",
+    },
+    ("thuy", "can_boi_duong"): {
+        "thien_nhien_vi": "Suối nhỏ mùa khô cần gom nước từng mạch ngầm cho trong đều.",
+        "doi_song_2027_vi": "Thiết bị bắt sóng yếu cần về gần điểm phát để tín hiệu rõ.",
+        "luc_thuan_vi": "Lắng nghe sâu sắc và bền lòng khi được nghỉ đủ.",
+        "luc_qua_tai_vi": "Thiếu ấm và thiếu ngủ khiến giọng mỏng, dễ hụt hơi cuối câu.",
+        "cach_cam_lai_vi": "Uống nước ấm, ngủ sớm hơn và tập thở bụng chậm 4–4–6 mỗi tối.",
+    },
+}
+
+_EL_ASCII_MAP: dict[str, str] = {
+    "mộc": "moc", "moc": "moc", "wood": "moc",
+    "hỏa": "hoa", "hoa": "hoa", "fire": "hoa",
+    "thổ": "tho", "tho": "tho", "earth": "tho",
+    "kim": "kim", "metal": "kim",
+    "thủy": "thuy", "thuy": "thuy", "water": "thuy",
+}
+
+
+def _resolve_imagery(birth_element: str | None, birth_balance: str | None) -> dict[str, str]:
+    el_ascii = _EL_ASCII_MAP.get(str(birth_element or "").strip().lower(), "")
+    bal = _norm_balance(birth_balance) or "can_bang"
+    pair = _ELEMENT_IMAGERY_PAIRS.get((el_ascii, bal))
+    return dict(pair if pair is not None else _DEFAULT_IMAGERY)
+
+
 def _resolve_bottleneck(birth_element: str | None, birth_balance: str | None) -> tuple[str, str]:
     el_key = str(birth_element or "").strip().lower()
     trait, remedy = _ELEMENT_BOTTLENECK_META.get(
@@ -104,6 +236,7 @@ def build_thuoc_chuyen_hoa_4_nac(
     is_voice_strained = voice in {"hut_hoi", "gap", "nhanh", "run", "khan_tam_thoi"}
 
     nut_that_vi, goi_y_goc_vi = _resolve_bottleneck(birth_element, birth_balance)
+    hinh_tuong = _resolve_imagery(birth_element, birth_balance)
 
     # Nấc 1: Dáng vẻ bên ngoài (10%)
     if is_close_shot:
@@ -252,10 +385,15 @@ def build_thuoc_chuyen_hoa_4_nac(
             conclusion = (
                 f"Ưu tiên chăm nấc {focus_step['ten_doi_thuong'].lower()} hôm nay để gánh nặng tạm thời lắng xuống."
             )
+        elif len(observed) < 2:
+            direction = "lam_trong"
+            conclusion = (
+                "Mới ghi 1 nấc nên chỉ tham khảo tạm; bổ sung thêm nếp ngủ và giọng nói cho rõ hơn."
+            )
         else:
             direction = "lam_trong"
             conclusion = (
-                "Bốn nấc đang nâng đỡ nhau khá tốt; giữ đều thói quen nhỏ là nét tính gốc tự sáng."
+                "Các nấc đã ghi đang nâng đỡ nhau khá tốt; giữ đều thói quen nhỏ là nét tính gốc tự sáng."
             )
     else:
         weighted_score = None
@@ -266,6 +404,7 @@ def build_thuoc_chuyen_hoa_4_nac(
     return {
         "tieu_de_vi": "Thước tự soi 4 nấc chuyển hóa",
         "nut_that_goc_vi": nut_that_vi,
+        "hinh_tuong_de_lien_tuong": hinh_tuong,
         "diem_tong_trong_so": weighted_score,
         "so_nac_da_ghi": len(observed),
         "huong_chuyen_hoa_vi": direction,

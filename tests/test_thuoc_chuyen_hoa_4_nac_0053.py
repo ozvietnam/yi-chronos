@@ -53,9 +53,13 @@ def _assert_clean_ruler(ruler: dict) -> None:
     assert ruler["huong_chuyen_hoa_vi"] in {"lam_trong", "can_lang_lai", "chua_du_dau_hieu"}
     assert ruler["nac_can_cham_nhat"] in {"hinh", "khi", "than", "tam"}
     assert len(ruler["ket_luan_15s_vi"].split()) <= 28
+    ht = ruler.get("hinh_tuong_de_lien_tuong")
+    assert isinstance(ht, dict)
+    for k in ("thien_nhien_vi", "doi_song_2027_vi", "luc_thuan_vi", "luc_qua_tai_vi", "cach_cam_lai_vi"):
+        assert isinstance(ht.get(k), str) and len(ht[k].strip()) >= 12
     blob = json.dumps(ruler, ensure_ascii=False)
-    for bad in FORBIDDEN_0053:
-        assert bad not in blob, f"Rò từ cấm 0053 ({bad!r}) trong {blob}"
+    for bad in FORBIDDEN_0053 + ("hàn nho", "tể phụ", "bách quan", "thê thiếp", "quan phủ", "triều đình", "vương hầu"):
+        assert bad not in blob, f"Rò từ cấm 0053/0054 ({bad!r}) trong {blob}"
 
 
 def test_thuoc_4_nac_empty_does_not_fabricate_score():
