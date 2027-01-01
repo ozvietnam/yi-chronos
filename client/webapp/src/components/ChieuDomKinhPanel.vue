@@ -1030,7 +1030,11 @@ const cdkDaiHanList = computed(() => {
   const person = activePerson.value;
   let currentAge = null;
   if (person?.birth_datetime_local) {
-    currentAge = tuoiMuHienTai(person.birth_datetime_local);
+    currentAge = tuoiMuHienTai(
+      person.birth_datetime_local,
+      new Date(),
+      cdkDaiHan.value?.birth_lunar_year ?? cdkChart.value?.lunar_year ?? null,
+    );
   }
   const menh = cdkDaiHan.value.menh_branch;
   return cycles.map((c) => {
