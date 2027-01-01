@@ -29,15 +29,16 @@ function deferred() {
 }
 
 describe("Đợt 330 — chặn HTTP 200 HTML/mảng & khóa đua cho 4 bảng Wiki", () => {
-  it("CrossCastPanel chịu lỗi intents mảng/HTML và báo lỗi sạch khi correlate trả HTTP 200 HTML", async () => {
+  it("CrossCastPanel chịu lỗi intents HTML/mảng và báo lỗi sạch khi correlate trả HTTP 200 mảng hoặc HTML", async () => {
     vi.stubGlobal("fetch", vi.fn(async (url) => {
-      if (String(url).includes("/intents")) return new Response("[]", { status: 200 });
-      return new Response("<html>Bad</html>", { status: 200 });
+      if (String(url).includes("/intents")) return new Response("<html>bad</html>", { status: 200 });
+      return new Response("[]", { status: 200 });
     }));
     const host = document.createElement("div");
     app = createApp({ render: () => h(CrossCastPanel) });
     app.mount(host);
     await flush();
+    expect(host.querySelectorAll("select option").length).toBe(0);
     host.querySelector("button.chinh").click();
     await flush();
     const alert = host.querySelector("[role='alert']");
@@ -45,15 +46,18 @@ describe("Đợt 330 — chặn HTTP 200 HTML/mảng & khóa đua cho 4 bảng W
     expect(alert.textContent.trim().length).toBeGreaterThan(5);
   });
 
-  it("DoGiaiPanel không sập khi /stats và /figures trả HTTP 200 HTML hoặc mảng", async () => {
+  it("DoGiaiPanel chặn stats mảng và figures object sai kiểu (không văng TypeError)", async () => {
     vi.stubGlobal("fetch", vi.fn(async (url) => {
-      if (String(url).includes("/stats")) return new Response("[]", { status: 200 });
-      return new Response("<html>Err</html>", { status: 200 });
+      if (String(url).includes("/stats")) {
+        return new Response(JSON.stringify({ status: "ok", stats: [] }), { status: 200 });
+      }
+      return new Response(JSON.stringify({ status: "ok", figures: {} }), { status: 200 });
     }));
     const host = document.createElement("div");
     app = createApp({ render: () => h(DoGiaiPanel) });
     app.mount(host);
     await flush();
+    expect(host.querySelector(".stats-block")).toBeNull();
     expect(host.textContent).toContain("Đồ Giải Mai Hoa Dịch Số");
   });
 
