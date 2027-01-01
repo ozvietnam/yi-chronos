@@ -374,7 +374,7 @@ def nhan_tuong_doi_chieu_t0(req: DoiChieuT0Request, response: Response) -> dict[
     }
 
 
-_CURATED_90_BOOKS: tuple[tuple[str, str, str], ...] = (
+_CURATED_100_BOOKS: tuple[tuple[str, str, str], ...] = (
     ("nhan-tuong-linh-khu-ngu-sac-pd", "dong", "Linh Khu · Ngũ Quan & Khí Sắc"),
     ("nhan-tuong-bang-giam-tam-tuong-tuan-tu", "dong", "Băng Giám · Tâm Tướng · Tuân Tử"),
     ("nhan-tuong-ma-y-toan-bien-thai-thanh", "dong", "Ma Y · Thần Tướng · Thái Thanh"),
@@ -420,6 +420,11 @@ _CURATED_90_BOOKS: tuple[tuple[str, str, str], ...] = (
     ("nhan-tuong-luan-ngu-shuer-pd", "dong", "Luận Ngữ · Thuật Nhi"),
     ("nhan-tuong-luan-ngu-cong-da-trang-pd", "dong", "Luận Ngữ · Công Dã Tràng"),
     ("nhan-tuong-luan-ngu-ly-nhan-pd", "dong", "Luận Ngữ · Lý Nhân"),
+    ("nhan-tuong-luan-ngu-bat-dat-pd", "dong", "Luận Ngữ · Bát Dật"),
+    ("nhan-tuong-manh-tu-tan-tam-ha-pd", "dong", "Mạnh Tử · Tận Tâm Hạ"),
+    ("nhan-tuong-luan-ngu-ung-da-pd", "dong", "Luận Ngữ · Ung Dã"),
+    ("nhan-tuong-luan-ngu-tu-han-pd", "dong", "Luận Ngữ · Tử Hãn"),
+    ("nhan-tuong-luan-ngu-tu-lo-pd", "dong", "Luận Ngữ · Tử Lộ"),
     ("nhan-tuong-tay-phuong-cheiro-galton", "tay", "Galton (1892) · Cheiro (1900)"),
     ("nhan-tuong-darwin-bieu-cam-1872-pd", "tay", "Charles Darwin (1872)"),
     ("nhan-tuong-charles-bell-giai-phau-1844-pd", "tay", "Charles Bell (1844)"),
@@ -465,6 +470,11 @@ _CURATED_90_BOOKS: tuple[tuple[str, str, str], ...] = (
     ("nhan-tuong-la-rochefoucauld-1896-pd", "tay", "La Rochefoucauld · Cách Ngôn Nhân Tâm (1896)"),
     ("nhan-tuong-la-bruyere-1885-pd", "tay", "La Bruyère · Quan Sát Nhân Tâm (1885)"),
     ("nhan-tuong-hazlitt-1910-pd", "tay", "William Hazlitt · Quan Sát Nhân Tâm (1910)"),
+    ("nhan-tuong-samuel-johnson-1903-pd", "tay", "Samuel Johnson · Chân Thành & Đồng Cảm (1903)"),
+    ("nhan-tuong-charles-lamb-1869-pd", "tay", "Charles Lamb · Nét Dịu Dàng Đời Thường (1869)"),
+    ("nhan-tuong-spectator-1894-pd", "tay", "The Spectator · Niềm Vui & Chân Thành (1894)"),
+    ("nhan-tuong-john-stuart-mill-1867-pd", "tay", "John Stuart Mill · Tôn Trọng Khác Biệt (1867)"),
+    ("nhan-tuong-stevenson-1881-pd", "tay", "Robert Louis Stevenson · Chân Thật & Hành Trình (1881)"),
 )
 
 
@@ -581,7 +591,7 @@ def nhan_tuong_muc_luc_14_sach(
     book_id: str | None = Query(None, max_length=80),
     keyword: str | None = Query(None, max_length=80),
 ) -> dict[str, Any]:
-    """Trả mục lục các chương song ngữ từ danh sách tường minh 90 bộ sách cổ (45 Đông · 45 Tây; giữ URL cũ tương thích ngược)."""
+    """Trả mục lục các chương song ngữ từ danh sách tường minh 100 bộ sách cổ (50 Đông · 50 Tây; giữ URL cũ tương thích ngược)."""
     response.headers["X-Content-Type-Options"] = "nosniff"
     response.headers["Cache-Control"] = "public, max-age=300"
     books_meta: list[dict[str, Any]] = []
@@ -589,7 +599,7 @@ def nhan_tuong_muc_luc_14_sach(
     kw = (keyword or "").strip().lower()
     target_book = (book_id or "").strip()
 
-    for bid, trad, label_vi in _CURATED_90_BOOKS:
+    for bid, trad, label_vi in _CURATED_100_BOOKS:
         path = _resolve_book_index_path(bid)
         if path is None:
             continue

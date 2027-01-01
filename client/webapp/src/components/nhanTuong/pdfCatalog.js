@@ -1,4 +1,4 @@
-// Danh mục tường minh 90 ấn phẩm PDF cổ điển công cộng (45 Á Đông · 45 Phương Tây).
+// Danh mục tường minh 100 ấn phẩm PDF cổ điển công cộng (50 Á Đông · 50 Phương Tây).
 export const PDF_CATALOG = [
   {
     "id": "nhan-tuong-linh-khu-ngu-sac-pd",
@@ -539,5 +539,65 @@ export const PDF_CATALOG = [
     "tradition": "tay",
     "title": "Hazlitt · Quan Sát Nhân Tâm (1910)",
     "sub": "8 tr A5 · Biểu cảm tự nhiên, khoảng lặng & dấu ấn năm tháng"
+  },
+  {
+    "id": "nhan-tuong-luan-ngu-bat-dat-pd",
+    "tradition": "dong",
+    "title": "Luận Ngữ · Bát Dật",
+    "sub": "8 tr A5 · Nền mộc trước tô điểm, tiết chế vui buồn & bốn nhịp hòa âm"
+  },
+  {
+    "id": "nhan-tuong-samuel-johnson-1903-pd",
+    "tradition": "tay",
+    "title": "Samuel Johnson · The Rambler (1903)",
+    "sub": "8 tr A5 · Chân thành bù vụng về, đồng cảm & tiết chế khen chê"
+  },
+  {
+    "id": "nhan-tuong-manh-tu-tan-tam-ha-pd",
+    "tradition": "dong",
+    "title": "Mạnh Tử · Tận Tâm Hạ",
+    "sub": "8 tr A5 · Đọc phản biện, lời gần ý sâu & giản lược ham muốn"
+  },
+  {
+    "id": "nhan-tuong-charles-lamb-1869-pd",
+    "tradition": "tay",
+    "title": "Charles Lamb · Essays of Elia (1869)",
+    "sub": "8 tr A5 · Ánh nhìn ấm áp, phòng sáng gọn & giọng khiêm nhường"
+  },
+  {
+    "id": "nhan-tuong-luan-ngu-ung-da-pd",
+    "tradition": "dong",
+    "title": "Luận Ngữ · Ung Dã",
+    "sub": "8 tr A5 · Không trút giận, văn chất bân bân & động tĩnh hài hòa"
+  },
+  {
+    "id": "nhan-tuong-spectator-1894-pd",
+    "tradition": "tay",
+    "title": "The Spectator · Niềm Vui (1894)",
+    "sub": "8 tr A5 · Niềm vui điềm tĩnh, thói quen tốt & lời chân thật"
+  },
+  {
+    "id": "nhan-tuong-luan-ngu-tu-han-pd",
+    "tradition": "dong",
+    "title": "Luận Ngữ · Tử Hãn",
+    "sub": "8 tr A5 · Bốn điều tránh định kiến, kiên trì bồi đắp & linh hoạt"
+  },
+  {
+    "id": "nhan-tuong-john-stuart-mill-1867-pd",
+    "tradition": "tay",
+    "title": "Mill · On Liberty (1867)",
+    "sub": "8 tr A5 · Cái cây sống, năng lượng tự chủ & tôn trọng khác biệt"
+  },
+  {
+    "id": "nhan-tuong-luan-ngu-tu-lo-pd",
+    "tradition": "dong",
+    "title": "Luận Ngữ · Tử Lộ",
+    "sub": "8 tr A5 · Gương mẫu tự thân, chậm chắc & hòa nhi bất đồng"
+  },
+  {
+    "id": "nhan-tuong-stevenson-1881-pd",
+    "tradition": "tay",
+    "title": "Stevenson · Virginibus Puerisque (1881)",
+    "sub": "8 tr A5 · Ánh nhìn biểu cảm, im lặng gây hiểu lầm & lên đường hy vọng"
   }
 ];
