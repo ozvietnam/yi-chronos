@@ -2,6 +2,7 @@
 import { sessionToken } from "../stores/authStore.js";
 
 const BASE = "/api/yi-wiki";
+const asPlainObj = (v) => (v && typeof v === "object" && !Array.isArray(v) ? v : null);
 
 function _authHeaders(extra = {}) {
   const h = { Accept: "application/json", ...extra };
@@ -15,14 +16,16 @@ async function _get(path) {
     credentials: "include",
   });
   if (!r.ok) throw new Error(`${path} → HTTP ${r.status}`);
-  const d = await r.json();
-  if (d.status !== "ok") throw new Error(d.message || "wiki API error");
+  let raw = null;
+  try { raw = await r.json(); } catch { raw = null; }
+  const d = asPlainObj(raw);
+  if (!d || d.status !== "ok") throw new Error((typeof d?.message === "string" && d.message) || "wiki API error");
   return d;
 }
 
 export const getStats = () => _get("/stats").then(d => d.stats);
 export const getLineage = () => _get("/lineage").then(d => d.tiers);
-export const getAuthor = (id) => _get(`/authors/${id}`);
+export const getAuthor = (id) => _get(`/authors/${encodeURIComponent(id)}`);
 export const getConcepts = () => _get("/concepts").then(d => d.concepts);
 
 /**
@@ -36,12 +39,14 @@ export async function getConceptByName(name, school = null) {
   if (school) qs.set("school", school);
   const r = await fetch(`${BASE}/concepts/by-name?${qs.toString()}`);
   if (!r.ok) return null;
-  const d = await r.json();
-  if (d.status !== "ok" || !d.concept) return null;
+  let raw = null;
+  try { raw = await r.json(); } catch { raw = null; }
+  const d = asPlainObj(raw);
+  if (!d || d.status !== "ok" || !asPlainObj(d.concept)) return null;
   return d.concept;
 }
 export const getMethods = (authorId) =>
-  _get(`/methods${authorId ? `?author_id=${authorId}` : ""}`).then(d => d.methods);
+  _get(`/methods${authorId ? `?author_id=${encodeURIComponent(authorId)}` : ""}`).then(d => d.methods);
 export const getPassages = (params = {}) => {
   const qs = new URLSearchParams(params).toString();
   return _get(`/passages${qs ? `?${qs}` : ""}`).then(d => d.passages);

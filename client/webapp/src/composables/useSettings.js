@@ -2,11 +2,16 @@
 // Gọi backend: /api/ai/providers/*
 
 const API_BASE = (import.meta.env.VITE_API_BASE || "").trim().replace(/\/+$/, "");
+const asPlainObj = (v) => (v && typeof v === "object" && !Array.isArray(v) ? v : null);
 
 async function jget(path) {
   const r = await fetch(`${API_BASE}${path}`, { headers: { Accept: "application/json" } });
   if (!r.ok) throw new Error(`HTTP ${r.status}: ${path}`);
-  return r.json();
+  let raw = null;
+  try { raw = await r.json(); } catch { raw = null; }
+  const d = asPlainObj(raw);
+  if (!d) throw new Error(`Invalid JSON: ${path}`);
+  return d;
 }
 
 async function jpost(path, body = {}) {
@@ -19,7 +24,11 @@ async function jpost(path, body = {}) {
     const text = await r.text().catch(() => "");
     throw new Error(`HTTP ${r.status}: ${path}\n${text.slice(0, 200)}`);
   }
-  return r.json();
+  let raw = null;
+  try { raw = await r.json(); } catch { raw = null; }
+  const d = asPlainObj(raw);
+  if (!d) throw new Error(`Invalid JSON: ${path}`);
+  return d;
 }
 
 export async function listProviders() {
@@ -27,11 +36,11 @@ export async function listProviders() {
 }
 
 export async function setProviderKey(name, apiKey) {
-  return jpost(`/api/ai/providers/${name}/key`, { api_key: apiKey });
+  return jpost(`/api/ai/providers/${encodeURIComponent(name)}/key`, { api_key: apiKey });
 }
 
 export async function setProviderNotes(name, { planType = null, notes = null } = {}) {
-  return jpost(`/api/ai/providers/${name}/notes`, {
+  return jpost(`/api/ai/providers/${encodeURIComponent(name)}/notes`, {
     plan_type: planType,
     notes
   });
@@ -41,7 +50,7 @@ export async function testProvider(name, { model = null, prompt = null } = {}) {
   const body = {};
   if (model) body.model = model;
   if (prompt) body.prompt = prompt;
-  return jpost(`/api/ai/providers/${name}/test`, body);
+  return jpost(`/api/ai/providers/${encodeURIComponent(name)}/test`, body);
 }
 
 export async function resetProviderHealth() {
