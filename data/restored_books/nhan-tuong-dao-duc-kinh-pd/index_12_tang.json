@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-dao-duc-kinh-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Đạo Đức Kinh (bản Vương Bật) về hơi thở mềm, tĩnh lặng sâu, ít lời tự nhiên, tự hiểu mình và lời nói mộc mạc chân thật.",
+  "monographs": [
+    {
+      "slug": "ddj-01-gom-hoi-tho-mem",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Gom hơi thở mềm mại như lúc mới sơ sinh",
+      "title_zh": "十章 · 專氣致柔",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=14096719",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "專氣致柔，能嬰兒乎",
+      "summary_vi": "Câu hỏi ngắn ở chương 10 đặt nền sinh lý tự nhiên cho Khí sắc: không phải gồng ép cho thật căng mới có thần thái, mà là gom hơi thở dịu nhẹ, mềm vai cổ để sắc diện tươi ấm và ánh mắt bớt mỏi.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học văn hóa phạm vi công cộng (Đạo Đức Kinh bản Vương Bật, zh.wikisource.org). Chỉ dùng để tự quán sát hơi thở êm, sự tĩnh lặng và lời nói chân thật giản dị — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Dụ ngôn triết học cổ khuyến khích thả lỏng, không thay thế tư vấn hô hấp hay y khoa.",
+      "author_context": {
+        "era_vi": "Thời Xuân Thu – Chiến Quốc (bản Vương Bật chú · zh.wikisource.org)",
+        "authors_vi": "Lão Tử (Đạo Đức Kinh — bản Vương Bật)",
+        "foundational_axioms_vi": "Hơi thở gom lại mềm mại, tâm giữ tĩnh lặng sâu, lời nói chân thật không cần tô vẽ — người biết hiểu chính mình mới sáng rõ hơn người chỉ mải xét người khác.",
+        "polemical_target_vi": "Lời hoa mỹ phô trương, nhịp sống vội vã ồn ào và sự quá tải do chạy theo hình thức bề ngoài."
+      }
+    },
+    {
+      "slug": "ddj-02-giu-tinh-lang-sau",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Đưa lòng về khoảng tĩnh sâu để hồi phục nhịp gốc",
+      "title_zh": "十六章 · 致虛極守靜篤",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=14096719",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "致虛極，守靜篤",
+      "summary_vi": "Trong nhịp sống nhiều màn hình và tiếng ồn, chí hư cực, thủ tĩnh đốc nhắc ta chủ động dành một khoảng lặng thật sự mỗi ngày. Khi tâm trở về điểm yên (quy căn viết tĩnh), Thần cốt tự nhiên vững vàng mà không cần gồng dáng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học văn hóa phạm vi công cộng (Đạo Đức Kinh bản Vương Bật, zh.wikisource.org). Chỉ dùng để tự quán sát hơi thở êm, sự tĩnh lặng và lời nói chân thật giản dị — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Khoảng tĩnh lặng là thói quen thư giãn tinh thần, không gắn với phán đoán vận mệnh.",
+      "author_context": {
+        "era_vi": "Thời Xuân Thu – Chiến Quốc (bản Vương Bật chú · zh.wikisource.org)",
+        "authors_vi": "Lão Tử (Đạo Đức Kinh — bản Vương Bật)",
+        "foundational_axioms_vi": "Hơi thở gom lại mềm mại, tâm giữ tĩnh lặng sâu, lời nói chân thật không cần tô vẽ — người biết hiểu chính mình mới sáng rõ hơn người chỉ mải xét người khác.",
+        "polemical_target_vi": "Lời hoa mỹ phô trương, nhịp sống vội vã ồn ào và sự quá tải do chạy theo hình thức bề ngoài."
+      }
+    },
+    {
+      "slug": "ddj-03-noi-it-ma-tu-nhien",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Nói vừa đủ và thuận tự nhiên: gió lốc chẳng kéo dài",
+      "title_zh": "二十三章 · 希言自然",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=14096719",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "希言自然",
+      "summary_vi": "Chương 23 ví lời nói ồn ào như gió giật và mưa rào chẳng thể kéo dài hết buổi sáng — nền tảng sâu xa nhất của Âm chủ liễm (音主斂): lời điềm đạm, ít mà đúng trọng tâm luôn giữ sức nặng lâu bền.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học văn hóa phạm vi công cộng (Đạo Đức Kinh bản Vương Bật, zh.wikisource.org). Chỉ dùng để tự quán sát hơi thở êm, sự tĩnh lặng và lời nói chân thật giản dị — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Người nói nhiều do công việc hay niềm vui trò chuyện vẫn đáng quý khi lời nói chân thành.",
+      "author_context": {
+        "era_vi": "Thời Xuân Thu – Chiến Quốc (bản Vương Bật chú · zh.wikisource.org)",
+        "authors_vi": "Lão Tử (Đạo Đức Kinh — bản Vương Bật)",
+        "foundational_axioms_vi": "Hơi thở gom lại mềm mại, tâm giữ tĩnh lặng sâu, lời nói chân thật không cần tô vẽ — người biết hiểu chính mình mới sáng rõ hơn người chỉ mải xét người khác.",
+        "polemical_target_vi": "Lời hoa mỹ phô trương, nhịp sống vội vã ồn ào và sự quá tải do chạy theo hình thức bề ngoài."
+      }
+    },
+    {
+      "slug": "ddj-04-tu-hieu-minh-truoc",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Biết người là khéo, tự hiểu mình mới là sáng",
+      "title_zh": "三十三章 · 知人者智自知者明",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=14096719",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "知人者智，自知者明",
+      "summary_vi": "Lời nhắc giải ảo chuẩn xác nhất trước mọi công cụ đọc tướng: quan sát Tình thái của người khác chỉ giúp ta ứng xử khéo léo, còn tự nhìn lại thói quen ngủ nghỉ, giọng nói và cảm xúc của chính mình mới là trí sáng đích thực.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học văn hóa phạm vi công cộng (Đạo Đức Kinh bản Vương Bật, zh.wikisource.org). Chỉ dùng để tự quán sát hơi thở êm, sự tĩnh lặng và lời nói chân thật giản dị — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Không dùng bất kỳ đặc điểm ngoại hình nào để xếp hạng trí tuệ hay nhân phẩm ai.",
+      "author_context": {
+        "era_vi": "Thời Xuân Thu – Chiến Quốc (bản Vương Bật chú · zh.wikisource.org)",
+        "authors_vi": "Lão Tử (Đạo Đức Kinh — bản Vương Bật)",
+        "foundational_axioms_vi": "Hơi thở gom lại mềm mại, tâm giữ tĩnh lặng sâu, lời nói chân thật không cần tô vẽ — người biết hiểu chính mình mới sáng rõ hơn người chỉ mải xét người khác.",
+        "polemical_target_vi": "Lời hoa mỹ phô trương, nhịp sống vội vã ồn ào và sự quá tải do chạy theo hình thức bề ngoài."
+      }
+    },
+    {
+      "slug": "ddj-05-am-lon-it-tieng",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Vẻ lớn không phô nét sắc, tiếng lớn không ồn ào",
+      "title_zh": "四十一章 · 大音希聲",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=14096719",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "大音希聲，大象無形",
+      "summary_vi": "Chương 41 mở rộng tầm nhìn vượt khỏi mọi khung hình bề mặt: giá trị sâu nhất thường không gào thét hay tạo nét gây sốc. Vì vậy, mọi nhận xét chỉ bám vào đường nét tĩnh trên ảnh đều bỏ sót phần lõi sống động nhất của con người.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học văn hóa phạm vi công cộng (Đạo Đức Kinh bản Vương Bật, zh.wikisource.org). Chỉ dùng để tự quán sát hơi thở êm, sự tĩnh lặng và lời nói chân thật giản dị — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Luôn giữ thái độ khiêm tốn khi đọc bất kỳ chỉ số hay gợi ý tự quán sát nào.",
+      "author_context": {
+        "era_vi": "Thời Xuân Thu – Chiến Quốc (bản Vương Bật chú · zh.wikisource.org)",
+        "authors_vi": "Lão Tử (Đạo Đức Kinh — bản Vương Bật)",
+        "foundational_axioms_vi": "Hơi thở gom lại mềm mại, tâm giữ tĩnh lặng sâu, lời nói chân thật không cần tô vẽ — người biết hiểu chính mình mới sáng rõ hơn người chỉ mải xét người khác.",
+        "polemical_target_vi": "Lời hoa mỹ phô trương, nhịp sống vội vã ồn ào và sự quá tải do chạy theo hình thức bề ngoài."
+      }
+    },
+    {
+      "slug": "ddj-06-loi-that-khong-can-to-ve",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Lời trung thực chẳng cần hoa mỹ, lời quá bóng bẩy dễ sai",
+      "title_zh": "八十一章 · 信言不美",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=14096719",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "信言不美，美言不信",
+      "summary_vi": "Câu mở đầu chương cuối cùng của toàn bộ Đạo Đức Kinh khép cặp 35 (mốc 70/70 ấn phẩm): sự chân thật mộc mạc quý hơn mọi vẻ ngoài bóng bẩy — điểm hội tụ hoàn mỹ giữa Tâm & Ngôn hành Á Đông với tinh thần giản dị của Thoreau · Walden (#70).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học văn hóa phạm vi công cộng (Đạo Đức Kinh bản Vương Bật, zh.wikisource.org). Chỉ dùng để tự quán sát hơi thở êm, sự tĩnh lặng và lời nói chân thật giản dị — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu triết học văn hóa phục vụ tự phản tư; tuyệt đối không dự báo số mệnh hay bệnh tật.",
+      "author_context": {
+        "era_vi": "Thời Xuân Thu – Chiến Quốc (bản Vương Bật chú · zh.wikisource.org)",
+        "authors_vi": "Lão Tử (Đạo Đức Kinh — bản Vương Bật)",
+        "foundational_axioms_vi": "Hơi thở gom lại mềm mại, tâm giữ tĩnh lặng sâu, lời nói chân thật không cần tô vẽ — người biết hiểu chính mình mới sáng rõ hơn người chỉ mải xét người khác.",
+        "polemical_target_vi": "Lời hoa mỹ phô trương, nhịp sống vội vã ồn ào và sự quá tải do chạy theo hình thức bề ngoài."
+      }
+    }
+  ]
+}

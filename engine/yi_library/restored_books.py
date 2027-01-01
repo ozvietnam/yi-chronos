@@ -286,6 +286,10 @@ BOOK_TITLES = {
     "nhan-tuong-blaise-pascal-1888-pd": "Blaise Pascal · Suy Tưởng & Giải Ảo (Kegan Paul dịch, 1888 · Internet Archive)",
     "nhan-tuong-trang-tu-dat-sinh-pd": "Trang Tử · Đạt Sinh — Thần Toàn & Tĩnh Tâm (Wikisource)",
     "nhan-tuong-samuel-smiles-1872-pd": "Samuel Smiles · Bản Lĩnh & Phong Thái (1872 · Internet Archive)",
+    "nhan-tuong-dao-duc-kinh-pd": "Đạo Đức Kinh · Bản Vương Bật — Hơi Thở Mềm & Tĩnh Lặng (Wikisource)",
+    "nhan-tuong-thoreau-walden-1882-pd": "Henry David Thoreau · Walden — Giản Dị & Tĩnh Lặng (1882 · Internet Archive)",
+    "nhan-tuong-hieu-kinh-pd": "Cổ Văn Hiếu Kinh — Dung Chỉ & Thân Tâm (Tứ Khố Toàn Thư · Wikisource)",
+    "nhan-tuong-lubbock-pleasures-1896-pd": "Sir John Lubbock · Niềm Vui Sống & Chừng Mực (1895–1896 · Internet Archive)",
     # Tổng tập thực chứng tự chủ (PUBLIC-DOMAIN, 100% nghiên cứu YI-Chronos — 6/6 PDF)
     "bat-tu-thuc-chung-tong-hop": "Bát Tự Thực Chứng — Tổng Tập 40 Chuyên Khảo (v15.0)",
     "trach-nhat-xong-dat-tet-2027": "Trạch Nhật, Xuất Hành & Xông Đất Tết Đinh Mùi 2027 (Thực Chứng)",
@@ -421,6 +425,10 @@ BOOK_CATEGORIES = {
     "nhan-tuong-blaise-pascal-1888-pd": "Nhân Tướng Học",
     "nhan-tuong-trang-tu-dat-sinh-pd": "Nhân Tướng Học",
     "nhan-tuong-samuel-smiles-1872-pd": "Nhân Tướng Học",
+    "nhan-tuong-dao-duc-kinh-pd": "Nhân Tướng Học",
+    "nhan-tuong-thoreau-walden-1882-pd": "Nhân Tướng Học",
+    "nhan-tuong-hieu-kinh-pd": "Nhân Tướng Học",
+    "nhan-tuong-lubbock-pleasures-1896-pd": "Nhân Tướng Học",
     "bat-tu-thuc-chung-tong-hop": "Tứ Trụ — Bát Tự",
     "trach-nhat-xong-dat-tet-2027": "Lịch — Phong Thuỷ",
 }

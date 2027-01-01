@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-lubbock-pleasures-1896-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn chính văn của Sir John Lubbock trong The Pleasures of Life (Quyển I 1896 / Quyển II 1895) về niềm vui lành mạnh, tránh lời nóng nảy, tự chủ từng bước, trân quý giấc ngủ, bớt phóng đại lo âu và lao động vừa sức.",
+  "monographs": [
+    {
+      "slug": "lb-01-nghia-vu-vui-ve",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Giữ tinh thần tươi vui để lan tỏa sự nhẹ nhõm quanh mình",
+      "title_zh": "Part I · Ch. I · The Duty of Happiness",
+      "primary_source_url": "https://archive.org/details/pleasuresoflife00lubb",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "we ought to be as cheerful as we can, if only because to be happy ourselves, is a most effectual contribution to the happiness of others",
+      "summary_vi": "Ngay chương mở đầu quyển I (1896), Lubbock đặt niềm vui lành mạnh như một trách nhiệm dịu dàng: sự tươi tỉnh trên gương mặt không phải ép cười giả tạo, mà là Khí sắc ấm áp giúp không khí gia đình và nơi làm việc bớt căng thẳng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu văn học – triết học sống phạm vi công cộng (Sir John Lubbock, Macmillan, London & New York, Part I 1896 / Part II 1895, bản đầu 1887–1889). Chỉ dùng để tự quán sát tâm thế lạc quan vừa vặn, thói quen tự chủ và nhịp làm việc – nghỉ ngơi cân bằng — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Không ép bất kỳ ai phải luôn vui khi đang buồn thật; niềm vui lành mạnh khác hẳn sự kìm nén.",
+      "author_context": {
+        "era_vi": "Anh thế kỷ XIX (Macmillan & Co., London & New York: Quyển I in 1896, bản đầu 1887; Quyển II in 1895, bản đầu 1889)",
+        "authors_vi": "Sir John Lubbock (The Pleasures of Life — Quyển I & II)",
+        "foundational_axioms_vi": "Giữ niềm vui lành mạnh là cách chăm sóc cả mình lẫn người quanh ta; tự chủ lớn lên từng bước nhỏ, thời gian mỗi ngày đáng trân quý và lao động luôn cần đi kèm nghỉ ngơi vừa sức.",
+        "polemical_target_vi": "Thói phóng đại nỗi lo thành gánh nặng kéo dài, lời nói nóng nảy làm u ám cả ngày và lối làm việc kiệt sức không chừa khoảng hồi phục."
+      }
+    },
+    {
+      "slug": "lb-02-loi-nong-nay",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Một lời nóng nảy có thể phủ mây lên cả một ngày dài",
+      "title_zh": "Part I · Ch. I · The Duty of Happiness",
+      "primary_source_url": "https://archive.org/details/pleasuresoflife00lubb",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "How many a day has been damped and darkened by an angry word",
+      "summary_vi": "Song hành trực tiếp với vô khẩu quá của Cổ Văn Hiếu Kinh (#71) và nguyên tắc Âm chủ liễm (音主斂): một câu gắt gỏng ngắn ngủi dễ để lại nét cau mày và hơi thở nặng suốt nhiều giờ, trong khi một nhịp chậm ba giây giữ trọn sự hòa nhã cho cả đôi bên.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu văn học – triết học sống phạm vi công cộng (Sir John Lubbock, Macmillan, London & New York, Part I 1896 / Part II 1895, bản đầu 1887–1889). Chỉ dùng để tự quán sát tâm thế lạc quan vừa vặn, thói quen tự chủ và nhịp làm việc – nghỉ ngơi cân bằng — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Bày tỏ ranh giới rõ ràng bằng giọng bình tĩnh vẫn rất cần thiết khi gặp chuyện không hợp lý.",
+      "author_context": {
+        "era_vi": "Anh thế kỷ XIX (Macmillan & Co., London & New York: Quyển I in 1896, bản đầu 1887; Quyển II in 1895, bản đầu 1889)",
+        "authors_vi": "Sir John Lubbock (The Pleasures of Life — Quyển I & II)",
+        "foundational_axioms_vi": "Giữ niềm vui lành mạnh là cách chăm sóc cả mình lẫn người quanh ta; tự chủ lớn lên từng bước nhỏ, thời gian mỗi ngày đáng trân quý và lao động luôn cần đi kèm nghỉ ngơi vừa sức.",
+        "polemical_target_vi": "Thói phóng đại nỗi lo thành gánh nặng kéo dài, lời nói nóng nảy làm u ám cả ngày và lối làm việc kiệt sức không chừa khoảng hồi phục."
+      }
+    },
+    {
+      "slug": "lb-03-tu-kiem-soat-nhe-nhang",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Tự chủ lúc đầu khó, nhưng càng rèn càng nhẹ nhàng dễ chịu",
+      "title_zh": "Part I · Ch. II · The Happiness of Duty",
+      "primary_source_url": "https://archive.org/details/pleasuresoflife00lubb",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "self-control, however difficult at first, becomes step by step easier and more delightful",
+      "summary_vi": "Điểm gặp rất rõ của Thần cốt: khả năng làm chủ phản ứng không phải món quà bẩm sinh chỉ một vài người có sẵn. Cứ rèn từng bước nhỏ mỗi ngày — ngủ sớm hơn 15 phút, nói chậm hơn một nhịp — sự điềm tĩnh sẽ trở thành thói quen tự nhiên.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu văn học – triết học sống phạm vi công cộng (Sir John Lubbock, Macmillan, London & New York, Part I 1896 / Part II 1895, bản đầu 1887–1889). Chỉ dùng để tự quán sát tâm thế lạc quan vừa vặn, thói quen tự chủ và nhịp làm việc – nghỉ ngơi cân bằng — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Không dán nhãn người dễ xúc động là thiếu bản lĩnh; năng lực tự điều tiết luôn tiến bộ theo thực hành.",
+      "author_context": {
+        "era_vi": "Anh thế kỷ XIX (Macmillan & Co., London & New York: Quyển I in 1896, bản đầu 1887; Quyển II in 1895, bản đầu 1889)",
+        "authors_vi": "Sir John Lubbock (The Pleasures of Life — Quyển I & II)",
+        "foundational_axioms_vi": "Giữ niềm vui lành mạnh là cách chăm sóc cả mình lẫn người quanh ta; tự chủ lớn lên từng bước nhỏ, thời gian mỗi ngày đáng trân quý và lao động luôn cần đi kèm nghỉ ngơi vừa sức.",
+        "polemical_target_vi": "Thói phóng đại nỗi lo thành gánh nặng kéo dài, lời nói nóng nảy làm u ám cả ngày và lối làm việc kiệt sức không chừa khoảng hồi phục."
+      }
+    },
+    {
+      "slug": "lb-04-thoi-gian-va-giac-ngu",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Mỗi ngày là một cuộc đời thu nhỏ đáng được trân trọng",
+      "title_zh": "Part I · Ch. VI · The Value of Time",
+      "primary_source_url": "https://archive.org/details/pleasuresoflife00lubb",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Time, indeed, is a sacred gift, and each day is a little life",
+      "summary_vi": "Cùng chương này, Lubbock nhắc ta phải trừ riêng phần thời gian dành cho giấc ngủ, bữa ăn và vận động trước khi xếp việc. Trân quý từng ngày đồng nghĩa với giữ nhịp sinh hoạt đủ đầy để cơ thể và tinh thần không bị vắt kiệt.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu văn học – triết học sống phạm vi công cộng (Sir John Lubbock, Macmillan, London & New York, Part I 1896 / Part II 1895, bản đầu 1887–1889). Chỉ dùng để tự quán sát tâm thế lạc quan vừa vặn, thói quen tự chủ và nhịp làm việc – nghỉ ngơi cân bằng — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu triết lý sống mang tính tham khảo; không thay thế hướng dẫn chăm sóc sức khỏe cá nhân.",
+      "author_context": {
+        "era_vi": "Anh thế kỷ XIX (Macmillan & Co., London & New York: Quyển I in 1896, bản đầu 1887; Quyển II in 1895, bản đầu 1889)",
+        "authors_vi": "Sir John Lubbock (The Pleasures of Life — Quyển I & II)",
+        "foundational_axioms_vi": "Giữ niềm vui lành mạnh là cách chăm sóc cả mình lẫn người quanh ta; tự chủ lớn lên từng bước nhỏ, thời gian mỗi ngày đáng trân quý và lao động luôn cần đi kèm nghỉ ngơi vừa sức.",
+        "polemical_target_vi": "Thói phóng đại nỗi lo thành gánh nặng kéo dài, lời nói nóng nảy làm u ám cả ngày và lối làm việc kiệt sức không chừa khoảng hồi phục."
+      }
+    },
+    {
+      "slug": "lb-05-phong-dai-lo-au",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Đừng phóng đại nỗi lo đến mức che khuất thực tại",
+      "title_zh": "Part II · Ch. IX · The Troubles of Life",
+      "primary_source_url": "https://archive.org/details/pleasuresoflife00lubb",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "We often magnify troubles and difficulties, and look at them till they seem much greater than they really are",
+      "summary_vi": "Góc nhìn tâm lý thực tiễn giải thích rõ tầng Tình thái: khi cứ nhìn chằm chằm vào một rắc rối nhỏ, trán dễ nhăn lại, vai co cứng và giọng gấp gáp. Gọi đúng kích thước thật của vấn đề giúp cơ mặt giãn ra và tìm lối giải quyết tỉnh táo hơn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu văn học – triết học sống phạm vi công cộng (Sir John Lubbock, Macmillan, London & New York, Part I 1896 / Part II 1895, bản đầu 1887–1889). Chỉ dùng để tự quán sát tâm thế lạc quan vừa vặn, thói quen tự chủ và nhịp làm việc – nghỉ ngơi cân bằng — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Với những lo âu kéo dài ảnh hưởng giấc ngủ hay sinh hoạt, nên tìm sự hỗ trợ chuyên môn phù hợp.",
+      "author_context": {
+        "era_vi": "Anh thế kỷ XIX (Macmillan & Co., London & New York: Quyển I in 1896, bản đầu 1887; Quyển II in 1895, bản đầu 1889)",
+        "authors_vi": "Sir John Lubbock (The Pleasures of Life — Quyển I & II)",
+        "foundational_axioms_vi": "Giữ niềm vui lành mạnh là cách chăm sóc cả mình lẫn người quanh ta; tự chủ lớn lên từng bước nhỏ, thời gian mỗi ngày đáng trân quý và lao động luôn cần đi kèm nghỉ ngơi vừa sức.",
+        "polemical_target_vi": "Thói phóng đại nỗi lo thành gánh nặng kéo dài, lời nói nóng nảy làm u ám cả ngày và lối làm việc kiệt sức không chừa khoảng hồi phục."
+      }
+    },
+    {
+      "slug": "lb-06-lao-dong-vua-suc",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Làm việc chăm chỉ trong chừng mực luôn đi kèm nghỉ ngơi",
+      "title_zh": "Part II · Ch. X · Labour and Rest",
+      "primary_source_url": "https://archive.org/details/pleasuresoflife00lubb",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Work indeed, and hard work too, if only it be in moderation, is in itself a rich source of happiness",
+      "summary_vi": "Câu kết cặp thứ 36 (mốc 72/72 ấn phẩm): lao động giúp tinh thần linh hoạt và sáng rõ, nhưng Lubbock nhấn mạnh ngay điều kiện vàng — chừng mực. Biết lúc làm hết lòng và lúc buông tay nghỉ ngơi chính là tinh thần trọn vẹn của Tâm & Ngôn hành.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu văn học – triết học sống phạm vi công cộng (Sir John Lubbock, Macmillan, London & New York, Part I 1896 / Part II 1895, bản đầu 1887–1889). Chỉ dùng để tự quán sát tâm thế lạc quan vừa vặn, thói quen tự chủ và nhịp làm việc – nghỉ ngơi cân bằng — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu văn hóa phạm vi công cộng phục vụ tự quán sát; không dùng để đoán số mệnh hay bệnh tật.",
+      "author_context": {
+        "era_vi": "Anh thế kỷ XIX (Macmillan & Co., London & New York: Quyển I in 1896, bản đầu 1887; Quyển II in 1895, bản đầu 1889)",
+        "authors_vi": "Sir John Lubbock (The Pleasures of Life — Quyển I & II)",
+        "foundational_axioms_vi": "Giữ niềm vui lành mạnh là cách chăm sóc cả mình lẫn người quanh ta; tự chủ lớn lên từng bước nhỏ, thời gian mỗi ngày đáng trân quý và lao động luôn cần đi kèm nghỉ ngơi vừa sức.",
+        "polemical_target_vi": "Thói phóng đại nỗi lo thành gánh nặng kéo dài, lời nói nóng nảy làm u ám cả ngày và lối làm việc kiệt sức không chừa khoảng hồi phục."
+      }
+    }
+  ]
+}
