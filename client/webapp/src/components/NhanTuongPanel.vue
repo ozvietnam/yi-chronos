@@ -730,15 +730,15 @@ onBeforeUnmount(() => {
               <!-- 5 điểm Ngũ Nhạc (cân đối 5 hướng khuôn mặt) -->
               <g v-if="showNguNhac" class="svg-ngu-nhac" aria-label="5 đỉnh Ngũ Nhạc">
                 <circle cx="120" cy="76" r="4" class="svg-nhac-dot" />
-                <text x="120" y="66" text-anchor="middle" class="svg-nhac-lbl">Nam Nhạc</text>
+                <text x="120" y="65" text-anchor="middle" paint-order="stroke" stroke="var(--read-bg-soft, #16110d)" stroke-width="3" stroke-linejoin="round" class="svg-nhac-lbl">Nam Nhạc</text>
                 <circle cx="120" cy="158" r="4.5" class="svg-nhac-dot" />
-                <text x="120" y="146" text-anchor="middle" paint-order="stroke" stroke="var(--read-surface, #fbf6ec)" stroke-width="3" class="svg-nhac-lbl">Trung</text>
+                <text x="120" y="143" text-anchor="middle" paint-order="stroke" stroke="var(--read-bg-soft, #16110d)" stroke-width="3" stroke-linejoin="round" class="svg-nhac-lbl">Trung</text>
                 <circle cx="76" cy="154" r="3.5" class="svg-nhac-dot" />
-                <text x="76" y="172" text-anchor="middle" class="svg-nhac-lbl">Đông</text>
+                <text x="76" y="173" text-anchor="middle" paint-order="stroke" stroke="var(--read-bg-soft, #16110d)" stroke-width="3" stroke-linejoin="round" class="svg-nhac-lbl">Đông</text>
                 <circle cx="164" cy="154" r="3.5" class="svg-nhac-dot" />
-                <text x="164" y="172" text-anchor="middle" class="svg-nhac-lbl">Tây</text>
+                <text x="164" y="173" text-anchor="middle" paint-order="stroke" stroke="var(--read-bg-soft, #16110d)" stroke-width="3" stroke-linejoin="round" class="svg-nhac-lbl">Tây</text>
                 <circle cx="120" cy="224" r="4" class="svg-nhac-dot" />
-                <text x="120" y="261" text-anchor="middle" class="svg-nhac-lbl">Bắc Nhạc</text>
+                <text x="120" y="261" text-anchor="middle" paint-order="stroke" stroke="var(--read-bg-soft, #16110d)" stroke-width="3" stroke-linejoin="round" class="svg-nhac-lbl">Bắc Nhạc</text>
               </g>
             </svg>
             <figcaption class="nt-hint">
