@@ -1207,8 +1207,8 @@ def yi_tuvi_cung_phu_the_bac_phai(req: _AnalyzeRequest, request: Request) -> dic
     # render thật Mệnh + Phúc Đức + Đại vận hiện tại + Thái Dương/Thái Âm miếu hãm
     birth_year = None
     try:
-        # person.birth_datetime_local thường dạng "1990-05-15 10:30"
-        birth_year = int(str(person.birth_datetime_local)[:4])
+        from engine.tu_vi.from_birth import nam_am_lich
+        birth_year = nam_am_lich(person.birth_datetime_local, getattr(person, "timezone", None))
     except Exception:
         pass
     cross_ref = cung_lien_quan(la_so, gender=gender, birth_year=birth_year)
