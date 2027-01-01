@@ -374,7 +374,7 @@ const catHungClass = (label) => {
 <template>
   <div class="ky-mon-panel">
     <header class="km-header">
-      <h2>⊞ Kỳ Môn Độn Giáp <span class="km-zh">奇門遁甲</span></h2>
+      <h2>⊞ Kỳ Môn Độn Giáp</h2>
       <p class="km-subtitle">
         <em>"KMDG là sự kết hợp dung hoà sâu sắc giữa đa tư duy, cái lập thể và sự vận động,
         giữa thời gian, không gian và những con số."</em>
