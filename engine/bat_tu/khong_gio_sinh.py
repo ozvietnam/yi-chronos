@@ -22,7 +22,9 @@ from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from .cast import cast_bat_tu
+from .chi_gio_plain import chi_gio_plain_pair
 from .compatibility import NAP_AM_MAP
+from .ngu_hanh_plain import ngu_hanh_plain_pair
 
 CANH_GIO_12: tuple[tuple[str, str], ...] = (
     ("Tý", "00:30"),
@@ -192,6 +194,10 @@ def danh_gia_khong_gio_sinh(
             "dieu_hau_hanh_dau": dh_el,
             "cach_cuc": cc_name,
         }
+        cg_lookup = "Tý" if chi_gio == "Tý_đêm" else chi_gio
+        cg_plain = chi_gio_plain_pair(cg_lookup)
+        if cg_plain is not None:
+            row["chi_gio_plain"] = cg_plain
         if ha_lac_cast is not None:
             hl = ha_lac_cast(
                 birth_datetime_local=dt_iso,
@@ -267,7 +273,9 @@ def danh_gia_khong_gio_sinh(
             },
             "day": {"is_invariant": len(day_unique) == 1, "values": day_unique},
             "year_nap_am": sorted(set(year_na_vals)),
+            "year_nap_am_hanh_plain": [p for n in sorted(set(year_na_vals)) if (p := ngu_hanh_plain_pair(n)) is not None],
             "day_nap_am": sorted(set(day_na_vals)),
+            "day_nap_am_hanh_plain": [p for n in sorted(set(day_na_vals)) if (p := ngu_hanh_plain_pair(n)) is not None],
             "dieu_hau_hanh_dau": {
                 "is_invariant": len(dh_unique) == 1,
                 "values": dh_unique,
