@@ -63,9 +63,11 @@ def _hour_true_solar(
     birth_province: Optional[str] = None,
 ) -> _dt:
     from core.true_solar_time import gio_mat_troi
+    from engine.tu_vi.from_birth import normalize_aware_birth_local
 
+    norm_local = normalize_aware_birth_local(birth_datetime_local, timezone)
     adjusted = gio_mat_troi(
-        birth_datetime_local,
+        norm_local,
         timezone,
         birth_longitude=birth_longitude,
         birth_province=birth_province,

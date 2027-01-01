@@ -71,12 +71,47 @@ def ghi_thang_nhuan(la_so: dict, thang: int, nhuan: bool) -> dict:
     return la_so
 
 
+def normalize_aware_birth_local(birth_datetime_local: str, timezone: str = "Asia/Ho_Chi_Minh") -> str:
+    """Chuyển chuỗi ISO có offset (`Z`, `+09:00`...) về giờ địa phương naive tại `timezone`.
+
+    Giữ nguyên chuỗi naive, và giữ nguyên mốc `+07:00` lịch sử VN (12/1942, 1943–1975) do
+    `core.doi_gio.gio_chuan()` đã lùi sẵn (tránh `ZoneInfo('Asia/Ho_Chi_Minh')` nhảy +1h/+2h).
+    """
+    from datetime import timedelta
+    from datetime import timezone as _tz
+    from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+    from core import doi_gio
+
+    raw = str(birth_datetime_local or "").strip().replace(" ", "T")
+    try:
+        parsed = _dt.fromisoformat(raw.replace("Z", "+00:00"))
+    except ValueError:
+        return birth_datetime_local
+    if parsed.tzinfo is None:
+        return birth_datetime_local
+    tz_in = str(timezone or "Asia/Ho_Chi_Minh").strip()
+    naive_probe = parsed.replace(tzinfo=None)
+    is_vn_hist = doi_gio.o_viet_nam(tz_in) and (
+        doi_gio.nam_co_doi_gio(naive_probe.year) or (naive_probe.year == 1942 and naive_probe.month == 12)
+    )
+    if is_vn_hist and parsed.utcoffset() == timedelta(hours=7):
+        return birth_datetime_local
+    if tz_in.lower() == "etc/gmt-8" and not is_vn_hist:
+        return parsed.astimezone(_tz(timedelta(hours=8))).replace(tzinfo=None).isoformat(timespec="seconds")
+    try:
+        tz_obj = ZoneInfo(doi_gio.mui_dung(naive_probe, tz_in))
+        return parsed.astimezone(tz_obj).replace(tzinfo=None).isoformat(timespec="seconds")
+    except (ZoneInfoNotFoundError, ValueError, KeyError) as exc:
+        raise ValueError(f"Múi giờ không hợp lệ: {tz_in!r}") from exc
+
+
 def nam_am_lich(thoi_diem_local: str, timezone: Optional[str] = None) -> int:
     """Năm ÂM LỊCH của một thời điểm dương lịch (đổi năm vào mùng 1 Tết).
     Cùng quy ước với lá số: từ 23h tính sang ngày âm kế tiếp (早子時)."""
     from engine.yi_wiki.lich_conversion import SolarDateTime, solar_to_lunar
     from core.doi_gio import gio_chuan
-    d = _dt.fromisoformat(gio_chuan(thoi_diem_local, timezone))
+    norm_local = normalize_aware_birth_local(thoi_diem_local, timezone or "Asia/Ho_Chi_Minh")
+    d = _dt.fromisoformat(gio_chuan(norm_local, timezone))
     return solar_to_lunar(SolarDateTime(year=d.year, month=d.month, day=d.day,
                                         hour=d.hour, minute=d.minute)).lunar_year
 
@@ -116,7 +151,8 @@ def cast_la_so_from_birth(*, birth_datetime_local: str,
     from engine.yi_wiki.lich_conversion import SolarDateTime, solar_to_lunar
     from engine.tu_vi.an_sao import cast_la_so
 
-    bdt = gio_mat_troi(birth_datetime_local, timezone, birth_longitude=birth_longitude, birth_province=birth_province)
+    norm_local = normalize_aware_birth_local(birth_datetime_local, timezone)
+    bdt = gio_mat_troi(norm_local, timezone, birth_longitude=birth_longitude, birth_province=birth_province)
     local_dt = _dt.fromisoformat(bdt)
     solar = SolarDateTime(year=local_dt.year, month=local_dt.month, day=local_dt.day,
                           hour=local_dt.hour, minute=local_dt.minute)
@@ -146,7 +182,8 @@ def cast_chieu_dom_from_birth(*, birth_datetime_local: str,
     from engine.yi_wiki.lich_conversion import SolarDateTime, solar_to_lunar
     from engine.tu_vi.chieu_dom_kinh_an_sao import cast_chieu_dom_kinh
 
-    bdt = gio_mat_troi(birth_datetime_local, timezone, birth_longitude=birth_longitude, birth_province=birth_province)
+    norm_local = normalize_aware_birth_local(birth_datetime_local, timezone)
+    bdt = gio_mat_troi(norm_local, timezone, birth_longitude=birth_longitude, birth_province=birth_province)
     local_dt = _dt.fromisoformat(bdt)
     solar = SolarDateTime(year=local_dt.year, month=local_dt.month, day=local_dt.day,
                           hour=local_dt.hour, minute=local_dt.minute)
