@@ -159,7 +159,13 @@ describe("MaiHoaCastPanel", () => {
       bien: { name_vi: `Quẻ Biến ${i + 1}` },
       the: { trigram: "Ly", element: "hỏa" },
       dung: { trigram: "Càn", element: "kim" },
-      the_dung_relation: { summary_vi: "Thể khắc Dụng — cần cân nhắc nhịp." },
+      the_dung_relation: {
+        summary_vi: "Thể khắc Dụng — cần cân nhắc nhịp.",
+        rationale_vi: "Thể (Hỏa) khắc Dụng (Kim) nên giữ nhịp kiểm chứng.",
+      },
+      primary_xiu: { name_vi: "Giác" },
+      khong_vong: { void_branches: ["Tý", "Sửu"], hour_in_void: i < 2 },
+      day_pillar_shift_note: i === 0 ? "Thời điểm rơi vào giờ Tý (23:00–00:59)." : null,
       framing_note_vi: "Đọc đồng dạng cấu trúc quẻ giờ theo Mai Hoa Dịch Số.",
     }));
     const origFetch = globalThis.fetch;
@@ -180,6 +186,10 @@ describe("MaiHoaCastPanel", () => {
     expect(det.querySelectorAll("tbody tr")).toHaveLength(12);
     expect(det.textContent).toContain("Tý");
     expect(det.textContent).toContain("Hợi");
+    expect(det.textContent).toContain("Không Vong trong ngày: Tý, Sửu.");
+    expect(det.textContent).toContain("Tú Giác");
+    expect(det.textContent).toContain("Thể (Hỏa) khắc Dụng (Kim)");
+    expect(det.textContent).toContain("23:00–00:59");
     expect(det.textContent).not.toMatch(/undefined|\[object|thầy thuốc|đại cát|đại hung/i);
     expect(det.textContent).not.toMatch(/[\u4e00-\u9fff]/);
     // Đóng mở lại cùng ngày không gọi lại API

@@ -35,11 +35,12 @@ const gioiTinh = computed(() => {
   const norm = String(props.gender || "").normalize("NFC").trim().toLowerCase();
   return ["nữ", "nu", "female", "f"].includes(norm) ? "nữ" : "nam";
 });
-const muiGio = computed(() =>
-  birthIso.value
-    ? resolvePersonTimezone({ timezone: props.timezone, birth_datetime_local: birthIso.value })
-    : (String(props.timezone || "").trim() || "Asia/Ho_Chi_Minh"),
-);
+const muiGio = computed(() => {
+  const tz = String(props.timezone || "").trim();
+  return birthIso.value
+    ? resolvePersonTimezone({ timezone: tz, birth_datetime_local: birthIso.value })
+    : (tz || "Asia/Ho_Chi_Minh");
+});
 const tinhSinh = computed(() => String(props.birthProvince || "").trim().slice(0, 80));
 const kinhDoSinh = computed(() => {
   const raw = props.birthLongitude;

@@ -346,6 +346,9 @@ const summaryByLucThan = computed(() => {
           <p v-if="batTuCross.dai_van_cross?.ta_vs_dung_than?.summary_vi">
             <b>Quẻ Chủ × hành cân bằng gốc:</b>
             {{ batTuCross.dai_van_cross.ta_vs_dung_than.summary_vi }}
+            <template v-if="batTuCross.dai_van_cross.ta_vs_dung_than.rationale_vi && batTuCross.dai_van_cross.ta_vs_dung_than.rationale_vi !== batTuCross.dai_van_cross.ta_vs_dung_than.summary_vi">
+              {{ batTuCross.dai_van_cross.ta_vs_dung_than.rationale_vi }}
+            </template>
           </p>
           <p v-if="batTuCross.dai_van_cross?.current_dai_van">
             <b>Chặng 10 năm hiện tại ({{ batTuCross.dai_van_cross.current_dai_van.stem }} {{ batTuCross.dai_van_cross.current_dai_van.branch }}<template v-if="batTuCross.dai_van_cross.current_dai_van.start_age != null && batTuCross.dai_van_cross.current_dai_van.end_age != null">, {{ batTuCross.dai_van_cross.current_dai_van.start_age }}–{{ batTuCross.dai_van_cross.current_dai_van.end_age }} tuổi</template>):</b>
@@ -361,6 +364,12 @@ const summaryByLucThan = computed(() => {
               <strong>{{ INTERACTION_LABEL[it.kind] || it.kind }}</strong>
             </li>
           </ul>
+          <p v-if="batTuCross.branch_interactions?.khong_vong?.note_vi">
+            <b>Không Vong ngày gieo:</b> {{ batTuCross.branch_interactions.khong_vong.note_vi }}
+          </p>
+          <p v-if="batTuCross.branch_interactions?.day_pillar_shift_note">
+            <b>Ranh giờ Tý:</b> {{ batTuCross.branch_interactions.day_pillar_shift_note }}
+          </p>
           <p v-if="batTuCross.framing_note_vi"><em>{{ batTuCross.framing_note_vi }}</em></p>
         </div>
       </details>
