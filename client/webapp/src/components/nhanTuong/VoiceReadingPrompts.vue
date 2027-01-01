@@ -1,7 +1,7 @@
 <script setup>
 import { computed, ref } from "vue";
 
-// Năm mươi hai câu đọc gợi ý dài khoảng 5 giây để người dùng thoải mái khi bấm đo nhịp giọng.
+// Năm mươi sáu câu đọc gợi ý dài khoảng 5 giây để người dùng thoải mái khi bấm đo nhịp giọng.
 // Thuần giao diện tạm trong bộ nhớ: không ghi âm, không lưu trữ, không gửi máy chủ.
 const PROMPTS = [
   {
@@ -376,7 +376,7 @@ const PROMPTS = [
     id: "giaite",
     label: "Tuân Tử giữ tâm sáng",
     text: "Khi lòng còn nghi hoặc bất định, ta tạm chậm lại chứ chưa vội phán đúng sai.",
-    tip: "Gợi ý theo Tuân Tử · Giải Tế (zh.wikisource.org, revid=1392641).",
+    tip: "Gợi ý theo Tuân Tử · Giải Tế (bản cổ điển công cộng).",
     pace: "Chậm rãi tĩnh tại · Ngắt nhẹ sau dấu phẩy · Kết câu chắc ấm",
     wave: [0.24, 0.54, 0.6, 0.22, 0.58, 0.52, 0.24],
   },
@@ -392,7 +392,7 @@ const PROMPTS = [
     id: "chinhdanh",
     label: "Tuân Tử lời nhân hậu",
     text: "Cất lời bằng lòng nhân hậu, lắng nghe bằng tâm học hỏi và xét bằng lòng công bằng.",
-    tip: "Gợi ý theo Tuân Tử · Chính Danh (zh.wikisource.org, revid=1392642).",
+    tip: "Gợi ý theo Tuân Tử · Chính Danh (bản cổ điển công cộng).",
     pace: "Ấm áp mở lòng · Ngắt đều ba vế · Thu hơi êm",
     wave: [0.26, 0.54, 0.62, 0.26, 0.58, 0.54, 0.24],
   },
@@ -408,7 +408,7 @@ const PROMPTS = [
     id: "thienluan",
     label: "Tuân Tử tự chủ",
     text: "Trân trọng phần nằm trong tay mình hôm nay, ăn ngủ điều độ và chẳng sợ lời đồn lạ.",
-    tip: "Gợi ý theo Tuân Tử · Thiên Luận (zh.wikisource.org, revid=1392638).",
+    tip: "Gợi ý theo Tuân Tử · Thiên Luận (bản cổ điển công cộng).",
     pace: "Đều nhịp tự tin · Buông nhẹ vai · Dứt câu ấm",
     wave: [0.24, 0.56, 0.64, 0.22, 0.6, 0.54, 0.26],
   },
@@ -419,6 +419,38 @@ const PROMPTS = [
     tip: "Gợi ý theo Plato · Apology & Crito (Benjamin Jowett dịch, The Colonial Press, © 1900).",
     pace: "Khoan thai sáng rõ · Nghỉ 1 nhịp giữa câu · Thu hơi nhẹ",
     wave: [0.26, 0.54, 0.6, 0.24, 0.58, 0.54, 0.22],
+  },
+  {
+    id: "daitongsu",
+    label: "Trang Tử thở sâu",
+    text: "Thở sâu êm xuống bụng, buông nhẹ hai vai và để cảm xúc trôi tự nhiên như bốn mùa.",
+    tip: "Gợi ý theo Trang Tử · Đại Tông Sư (bản cổ điển công cộng).",
+    pace: "Sâu chậm đều đặn · Nghỉ nhẹ giữa câu · Thu hơi êm",
+    wave: [0.22, 0.52, 0.62, 0.2, 0.58, 0.52, 0.22],
+  },
+  {
+    id: "lucretius",
+    label: "Lucretius bình tâm",
+    text: "Giữ tâm tĩnh lặng giữa ngày ồn ào, hiểu đúng nguyên nhân để lòng nhẹ như sương sớm.",
+    tip: "Gợi ý theo Lucretius · On the Nature of Things (Watson & Good dịch, George Bell, 1880).",
+    pace: "Thong thả sáng rõ · Ngắt đều dấu phẩy · Dư âm gọn",
+    wave: [0.24, 0.56, 0.6, 0.24, 0.56, 0.5, 0.22],
+  },
+  {
+    id: "ungdevuong",
+    label: "Trang Tử gương trong",
+    text: "Giữ lòng phẳng như mặt gương trong, đáp lại trung thực mà chẳng giữ thêm định kiến cũ.",
+    tip: "Gợi ý theo Trang Tử · Ứng Đế Vương — 7/7 Nội Thiên (bản cổ điển công cộng).",
+    pace: "Điềm đạm mở lòng · Nghỉ 1 nhịp sau dấu phẩy · Kết câu ấm",
+    wave: [0.26, 0.54, 0.6, 0.22, 0.58, 0.54, 0.24],
+  },
+  {
+    id: "faraday",
+    label: "Faraday ngọn nến",
+    text: "Ánh sáng tự thân ấm hơn vẻ bóng bẩy ngoài; hơi thở đều đặn lặng lẽ nuôi ta mỗi đêm.",
+    tip: "Gợi ý theo Michael Faraday · The Chemical History of a Candle (London: Chatto & Windus, 1908).",
+    pace: "Ấm áp dịu dàng · Ngắt nhẹ dấu chấm phẩy · Hơi ra êm",
+    wave: [0.24, 0.54, 0.62, 0.24, 0.56, 0.52, 0.22],
   },
 ];
 
