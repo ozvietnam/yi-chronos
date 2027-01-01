@@ -34,4 +34,16 @@ def test_classify_van_tue_maps_all_subtypes_to_plain_dual() -> None:
 def test_classify_van_tue_normal_pair_has_no_false_alarm() -> None:
     r = classify_van_tue("Giáp", "Dần", "Bính", "Thìn")
     assert r["primary"]["type"] == "binh_thuong"
-    assert "plain_dual" not in r or r["plain_dual"] is None
+    assert r["plain_dual"] is None
+    assert r["tinh_lam_plain"] is None
+
+
+def test_classify_van_tue_empty_and_none_do_not_match_trung() -> None:
+    for args in (("", "", "", ""), (None, None, None, None), ("Giáp", "", "Giáp", "")):
+        r = classify_van_tue(*args)  # type: ignore[arg-type]
+        assert r["tinh_lam_plain"] is None
+        if not args[0]:
+            assert r["primary"]["type"] == "binh_thuong"
+            assert r["plain_dual"] is None
+        else:
+            assert all(rel["type"] != "tot_chi_trung" for rel in r["all_relations"])
