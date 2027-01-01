@@ -129,7 +129,7 @@ describe("ChieuDomKinhPanel — sao chép tóm tắt không PII (Đợt 256)", (
         if (u.includes("/luan-toan-bo")) {
           const isOld = b.timezone === "Etc/GMT-8";
           const payload = isOld
-            ? { status: "ok", cached_count: 12, fresh_calls: 0, results: { "Ngọ": { ban_chat_cung: "BULK_MUI_CU" } } }
+            ? { status: "ok", cached_count: 12, fresh_calls: 0, results: { "Ngọ": { ban_chat_va_quan_he: "BULKMUICU" } } }
             : { status: "ok", cached_count: 0, fresh_calls: 1, results: {} };
           return { ok: true, status: 200, json: async () => payload, text: async () => JSON.stringify(payload) };
         }
@@ -161,14 +161,15 @@ describe("ChieuDomKinhPanel — sao chép tóm tắt không PII (Đợt 256)", (
         expect(copied[0]).toContain("Mệnh Chiếu Đởm Kinh: Ngọ");
         expect(copied[0]).not.toContain("Mệnh Chiếu Đởm Kinh: Tý");
 
-        // Quay lại người cũ (Etc/GMT-8 có BULK_MUI_CU) rồi đổi múi giờ sang Etc/GMT-7 → phải tự xóa BULK_MUI_CU và gọi lại cast
+        // Quay lại người cũ (Etc/GMT-8 có BULKMUICU) rồi đổi múi giờ sang Etc/GMT-7 → phải tự xóa BULKMUICU và gọi lại cast
         castCalls.length = 0;
         activePersonId.value = "cdk-old";
         await flush();
+        expect(host.textContent).toContain("BULKMUICU");
         nhoMui("1970-06-15T01:30", "Etc/GMT-7");
         await flush();
         expect(castCalls.some((c) => c.timezone === "Etc/GMT-7")).toBe(true);
-        expect(host.textContent).not.toContain("BULK_MUI_CU");
+        expect(host.textContent).not.toContain("BULKMUICU");
       } finally {
         app.unmount();
         host.remove();
