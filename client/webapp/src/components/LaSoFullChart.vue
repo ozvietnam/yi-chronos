@@ -235,7 +235,7 @@ const meta = computed(() => ({
 }
 .meta-row strong { color: var(--read-han); margin-right: 6px; }
 .meta-row.triet-row { color: var(--read-vermilion-text); }
-.meta-row.tuan-row { color: var(--hanh-hoa); }
+.meta-row.tuan-row { color: var(--read-vermilion-text); }
 
 .cung-cell {
   background: var(--read-surface);
@@ -353,7 +353,7 @@ const meta = computed(() => ({
 }
 .tuan-marker {
   background: var(--read-cite-bg);
-  color: var(--hanh-hoa);
+  color: var(--read-vermilion-text);
   bottom: 22px;
 }
 

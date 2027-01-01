@@ -144,6 +144,17 @@ def _clean_reader_pass(md: str) -> str:
         ln = ln.replace("vết tính `steps` minh bạch", "vết tính minh bạch")
         ln = ln.replace("rút gọn `describe_compact()`", "chuyển sang chế độ mô tả gọn")
         ln = ln.replace(" (`varied_names`)", "")
+        ln = ln.replace(
+            "Sau Đợt 7: `0,9574 → 0,8645`; chỉ xét chuỗi văn bản: `0,9538 → 0,8522` (cảnh báo độ trùng cao); 9 tên khác nhau: `0,7955 → 0,6638`",
+            "Cùng họ tên cố định nên giữ phần lặp tên riêng; chỉ xét chuỗi văn bản: **`0,8522`**; 9 tên khác nhau: **`0,6638`**",
+        )
+        ln = ln.replace(
+            "Sau Đợt 7: `0,9574 → 0,8645`; `string_values_only`: `0,9538 → 0,8522` (`warning_gt_0_65 = true`); `varied_names`: `0,7955 → 0,6638`",
+            "Cùng họ tên cố định nên giữ phần lặp tên riêng; chỉ xét chuỗi văn bản: **`0,8522`**; 9 tên khác nhau: **`0,6638`**",
+        )
+        ln = ln.replace("Đợt 7 chuyển sang chế độ mô tả gọn cho", "Các mục được trình bày theo chế độ mô tả gọn cho")
+        ln = ln.replace("Đợt 7 rút gọn `describe_compact()` cho", "Các mục được trình bày ngắn gọn cho")
+        ln = ln.replace("tăng `0,5934 → 0,6603` vì `describe_compact` cắt bớt từ đặc trưng nhưng giữ nguyên `name_vi` lặp", "đạt `0,6603` do mô tả ngắn giữ nguyên tên tiếng Việt lặp lại")
         ln = ln.replace("`warning_gt_0_65 = true`", "cảnh báo độ trùng cao")
         ln = ln.replace("`role_matched_warning_gt_0_65 = false`", "đạt ngưỡng phân biệt")
         ln = ln.replace("`describe_compact()`", "chế độ mô tả gọn")

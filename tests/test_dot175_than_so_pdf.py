@@ -16,7 +16,8 @@ def test_than_so_pdf_and_manifest_clean():
     assert PDF.is_file()
     raw = PDF.read_bytes()
     assert raw[:5] == b"%PDF-"
-    assert len(raw) > 250_000
+    # Bỏ mũi tên nghiêng → ở dòng 0,5934 giúp WeasyPrint khỏi nhúng PingFang-SC-Oblique (~60 KB), còn ~212 KB / 7 trang.
+    assert len(raw) > 200_000
 
     doc = fitz.open(str(PDF))
     assert 6 <= len(doc) <= 9
@@ -54,7 +55,11 @@ def test_than_so_pdf_and_manifest_clean():
     ):
         assert marker in full, marker
 
-    for stale in ("0,2768", "0,1280", "0,8525", "0,6630", "Zero-PII", "role_matched", "system_label_vi", "karmic_lessons", "hidden_passion"):
+    for stale in (
+        "0,2768", "0,1280", "0,8525", "0,6630",
+        "0,9574", "0,9538", "0,7955", "0,5934", "Sau Đợt 7", "Đợt 7 chuyển sang",
+        "Zero-PII", "role_matched", "system_label_vi", "karmic_lessons", "hidden_passion",
+    ):
         assert stale not in full, stale
 
     manifest = json.loads((BOOK_DIR / "manifest.json").read_text(encoding="utf-8"))
