@@ -33,7 +33,7 @@ _MEDICAL_CURE_RE = re.compile(
     re.IGNORECASE,
 )
 _MODERN_COPYRIGHT_RE = re.compile(
-    r"\b(thiệu vỹ hoa|đoàn kiến nghiệp|lý cư minh|vương đình chi|lâm thế đức)\b",
+    r"\b(thiệu v[ĩỹ] hoa|đoàn kiến nghiệp|lý cư minh|vương đình chi|lâm thế đức|xuân cang|nguyễn văn mậu|dự đoán theo tứ trụ)\b",
     re.IGNORECASE,
 )
 
@@ -88,8 +88,12 @@ def test_js_thap_than_day_master_and_cach_cuc_parity() -> None:
 
 def test_js_plain_vi_strings_hygiene_and_nfc() -> None:
     src = _JS_PATH.read_text(encoding="utf-8")
-    quoted = re.findall(r'"([^"\\\n]+)"', src)
-    assert len(quoted) >= 60, "Phải quét đủ chuỗi tiếng Việt trong batTuPlainVi.js"
+    quoted = (
+        re.findall(r'"([^"\\\n]+)"', src)
+        + re.findall(r"'([^'\\\n]+)'", src)
+        + re.findall(r"`([^`]+)`", src)
+    )
+    assert len(quoted) >= 180, "Phải quét đủ chuỗi nháy kép, nháy đơn và template literal trong batTuPlainVi.js"
     for text in quoted:
         assert text == unicodedata.normalize("NFC", text), f"Chuỗi chưa NFC: {text}"
         assert not _FEUDAL_RE.search(text), f"Dính ẩn dụ phong kiến: {text}"
