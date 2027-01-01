@@ -47,6 +47,8 @@ describe("DangSonPanel", () => {
     persons.value = [
       { id: "p1", name: "Mẫu A", birth_datetime_local: "1990-05-15T08:00", gender: "nam" },
       { id: "p2", name: "Mẫu B", birth_datetime_local: "1992-08-20T14:00", gender: "nữ" },
+      { id: "p3", name: "Mẫu C (trùng giờ)", birth_datetime_local: "1990-05-15T08:00", gender: "nữ" },
+      { id: "p70", name: "Mẫu 1970", birth_datetime_local: "1970-06-15T08:00", gender: "nam" },
     ];
     activePersonId.value = "p1";
     fetchSpy = vi.fn(async (url) => {
@@ -84,14 +86,15 @@ describe("DangSonPanel", () => {
     expect(rhythmCalls).toHaveLength(1);
     expect(String(natalCalls[0][0])).toContain("year=2026");
     expect(String(rhythmCalls[0][0])).toContain("year_start=2026&year_end=2031");
+    expect(host.querySelector(".ds-struct")?.textContent).toContain("Thủy nhị cục");
     expect(host.textContent).toContain("Cộng sự");
     expect(host.textContent).not.toContain("Nô Bộc");
     expect(host.textContent).toContain("Sao phụ");
     expect(host.textContent).not.toContain("(phụ tinh)");
 
-    // Đổi hồ sơ sau khi đã hiển thị dữ liệu: phải xóa sạch ngay không rò sang người mới
+    // Đổi hồ sơ trùng ngày giờ sinh (p1 -> p3): vẫn phải xóa sạch dữ liệu cũ
     const { activePersonId } = await import("../stores/profileStore.js");
-    activePersonId.value = "p2";
+    activePersonId.value = "p3";
     await flush();
     expect(host.querySelector(".ds-struct")).toBeNull();
     expect(host.querySelector(".ds-months")).toBeNull();
@@ -142,6 +145,34 @@ describe("DangSonPanel", () => {
     expect(alerts).toHaveLength(2);
     expect(alerts[0].textContent).not.toContain("500");
     expect(alerts[0].textContent).not.toContain("raw-boom");
+    expect(alerts[1].textContent).toContain("Máy chủ");
     expect(host.querySelector(".ds-months")).toBeNull();
+  });
+
+  it("xóa sạch dữ liệu khi đổi mui ADR-0040 và lọc lỗi mạng không lộ thông báo thô", async () => {
+    const { activePersonId } = await import("../stores/profileStore.js");
+    const { nhoMui } = await import("../lib/dongHo.js");
+    activePersonId.value = "p70";
+    const { default: DangSonPanel } = await import("./DangSonPanel.vue");
+    app = createApp(DangSonPanel);
+    app.mount(host);
+    const btns = host.querySelectorAll(".ds-btn");
+    btns[0].click();
+    btns[1].click();
+    await flush();
+    expect(host.querySelector(".ds-struct")).not.toBeNull();
+
+    nhoMui("1970-06-15T08:00", "Etc/GMT-8");
+    await flush();
+    expect(host.querySelector(".ds-struct")).toBeNull();
+    expect(host.querySelector(".ds-months")).toBeNull();
+
+    // Lỗi mạng (!status) không được lộ chuỗi 'Failed to fetch'
+    fetchSpy.mockRejectedValueOnce(new TypeError("Failed to fetch"));
+    btns[0].click();
+    await flush();
+    const errText = host.querySelector('p.ds-err[role="alert"]')?.textContent || "";
+    expect(errText).not.toContain("Failed to fetch");
+    expect(errText.trim().length).toBeGreaterThan(0);
   });
 });

@@ -4,8 +4,9 @@
 // lá số 3D nền vũ trụ + video Đại Vận + sách + NHỊP THÁNG (lưu nguyệt la-bàn-chú-ý).
 // Paradigm: tính được TÍNH ≠ tính MỆNH; nhịp tháng = la bàn chú-ý, không phải bói.
 import { ref, computed, watch } from "vue";
-import { activeBirthDatetime } from "../stores/userDataStore.js";
+import { activeBirthDatetime, activePersonKey } from "../stores/userDataStore.js";
 import { getNatalUniverse, getLuuNguyet } from "../lib/api";
+import { muiCua } from "../lib/dongHo.js";
 import { loiDeHieu } from "../lib/loiDeHieu.js";
 import { namAmLichHienTai } from "../lib/namAmLich.js";
 
@@ -30,7 +31,7 @@ function hcls(s) {
 const HOA_CLS = { "Lộc": "hoa-loc", "Quyền": "hoa-quyen", "Khoa": "hoa-khoa", "Kỵ": "hoa-ky" };
 
 function _errText(e) {
-  return e?.status ? e.message : loiDeHieu(0);
+  return e?.status && e.message ? e.message : loiDeHieu(0);
 }
 
 async function load() {
@@ -41,7 +42,11 @@ async function load() {
   try {
     const res = await getNatalUniverse({ at, year });
     if (cuaLuot !== dataLuot) return;
-    if (!res || typeof res !== "object" || Array.isArray(res) || !res.dia_ban) {
+    if (
+      !res || typeof res !== "object" || Array.isArray(res)
+      || !res.dia_ban || typeof res.dia_ban !== "object" || Array.isArray(res.dia_ban)
+      || !Array.isArray(res.dia_ban.cung)
+    ) {
       err.value = loiDeHieu(500);
       data.value = null;
       return;
@@ -87,17 +92,20 @@ function pal(h) {
   return NHAN_CUNG[raw] || raw || "—";
 }
 
-watch(activeBirthDatetime, () => {
-  dataLuot += 1;
-  rhythmLuot += 1;
-  data.value = null;
-  loading.value = false;
-  err.value = "";
-  rhythm.value = null;
-  rLoading.value = false;
-  rErr.value = "";
-  selYear.value = null;
-});
+watch(
+  [activePersonKey, activeBirthDatetime, () => muiCua(activeBirthDatetime.value)],
+  () => {
+    dataLuot += 1;
+    rhythmLuot += 1;
+    data.value = null;
+    loading.value = false;
+    err.value = "";
+    rhythm.value = null;
+    rLoading.value = false;
+    rErr.value = "";
+    selYear.value = null;
+  },
+);
 </script>
 
 <template>
