@@ -11,13 +11,21 @@ function _authHeaders(extra = {}) {
   return h;
 }
 
+async function parseJsonObj(r, path) {
+  const data = await r.json().catch(() => null);
+  if (!data || typeof data !== "object" || Array.isArray(data)) {
+    throw new Error(`Dữ liệu không hợp lệ từ ${path}`);
+  }
+  return data;
+}
+
 async function jget(path) {
   const r = await fetch(`${API_BASE}${path}`, {
     headers: _authHeaders(),
     credentials: "include",
   });
   if (!r.ok) throw new Error(`HTTP ${r.status}: ${path}`);
-  return r.json();
+  return parseJsonObj(r, path);
 }
 
 async function jpost(path, body = {}) {
@@ -31,7 +39,7 @@ async function jpost(path, body = {}) {
     const text = await r.text().catch(() => "");
     throw new Error(`HTTP ${r.status}: ${path}\n${text.slice(0, 200)}`);
   }
-  return r.json();
+  return parseJsonObj(r, path);
 }
 
 // ─── Stats ──────────────────────────────────────────────────────────────────
@@ -100,7 +108,7 @@ async function jpatch(path, body = {}) {
     const text = await r.text().catch(() => "");
     throw new Error(`HTTP ${r.status}: ${path}\n${text.slice(0, 200)}`);
   }
-  return r.json();
+  return parseJsonObj(r, path);
 }
 
 export async function getLibrary({ tier = null, status = null, school = null } = {}) {
@@ -181,7 +189,7 @@ async function jpatch2(path, body = {}) {
     body: JSON.stringify(body)
   });
   if (!r.ok) throw new Error(`HTTP ${r.status}: ${path}`);
-  return r.json();
+  return parseJsonObj(r, path);
 }
 
 export async function updateRestoredFigure(corpusId, figureId, patch) {

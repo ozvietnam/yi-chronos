@@ -112,10 +112,13 @@ async function fetchLexicon() {
     if (!r.ok) {
       throw new Error(`Máy chủ trả mã ${r.status}`);
     }
-    const data = await r.json();
+    const data = await r.json().catch(() => null);
     if (seq !== reqSeq) return;
+    if (!data || typeof data !== "object" || Array.isArray(data)) {
+      throw new Error("Dữ liệu từ điển 4 cột không hợp lệ.");
+    }
 
-    const list = Array.isArray(data?.items) ? data.items : [];
+    const list = Array.isArray(data.items) ? data.items : [];
     const parsedTotal = Number(data?.total);
     const parsedOffset = Number(data?.offset);
     const parsedLimit = Number(data?.limit);

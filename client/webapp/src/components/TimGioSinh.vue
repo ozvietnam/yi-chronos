@@ -36,7 +36,10 @@ const KIEU = [
 onMounted(async () => {
   try {
     const r = await fetch("/api/gio-sinh/luc");
-    if (r.ok) dsLuc.value = (await r.json()).luc || [];
+    if (r.ok) {
+      const d = await r.json().catch(() => null);
+      dsLuc.value = d && typeof d === "object" && !Array.isArray(d) && Array.isArray(d.luc) ? d.luc : [];
+    }
   } catch { /* thiếu danh sách thì ô "nghe kể" báo lỗi khi bấm, các kiểu khác vẫn dùng được */ }
 });
 
@@ -68,8 +71,9 @@ async function goi(kemTraLoi) {
   dangTai.value = true;
   try {
     const r = await fetch("/api/gio-sinh/tim", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(than(kemTraLoi)) });
-    const d = await r.json().catch(() => ({}));
-    if (!r.ok || !d.ung_vien?.length) { loi.value = loiDeHieu(r.ok ? 500 : r.status, typeof d.detail === "string" ? "Chưa tìm được. Xin xem lại ngày và giờ đã nhập." : ""); return; }
+    const raw = await r.json().catch(() => null);
+    const d = raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
+    if (!r.ok || !Array.isArray(d.ung_vien) || !d.ung_vien.length) { loi.value = loiDeHieu(r.ok ? 500 : r.status, typeof d.detail === "string" ? "Chưa tìm được. Xin xem lại ngày và giờ đã nhập." : ""); return; }
     du.value = d;
     if (!kemTraLoi) Object.keys(traLoi).forEach((x) => delete traLoi[x]);
     buoc.value = d.ket_qua ? "ket" : "hoi";
