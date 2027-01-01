@@ -312,6 +312,7 @@ tests/test_w10_pd_tammenh_tinhhoc.py
 tests/test_w11_pd_dichlam_tammenh.py
 tests/test_w12_pd_tinhtong_lucnham.py
 tests/test_w13_pd_tammenh1012_tinhhoc410.py
+tests/test_w144_pd_hanshu30_tsb34_35.py
 tests/test_w14_pd_nankinh_kymon.py
 tests/test_w157_pd_zhonglun_tsb61_62.py
 tests/test_w15_pd_phongthuy_luchao.py
