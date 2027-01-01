@@ -1257,17 +1257,25 @@ def yi_tuvi_cung_phu_the_bac_phai(req: _AnalyzeRequest, request: Request) -> dic
 
     from engine.tu_vi.public_sanitize import clean_tu_vi_3layer_text
 
-    def _clean_bac_phai_public(obj):
+    def _clean_bac_phai_public(obj, *, is_source: bool = False):
         if isinstance(obj, str):
-            s = clean_tu_vi_3layer_text(obj, is_source_field=False)
+            s = obj
             for old, new in (
+                ("Bắc phái Trung Châu", "Bắc phái cổ truyền"),
+                ("Bắc Phái Trung Châu", "Bắc phái cổ truyền"),
                 ("Vương Đình Chi, Trương Khai Quyển, Lục Bân Triệu", "các tác giả hệ phái cổ truyền"),
                 ("Vương Đình Chi, Trương Khai Quyển, Lục Bặc Nghiệp", "các tác giả hệ phái cổ truyền"),
                 ("Trương Khai Quyển", "tác giả hệ phái cổ truyền"),
                 ("Lục Bân Triệu", "tác giả hệ phái cổ truyền"),
                 ("Lục Bặc Nghiệp", "tác giả hệ phái cổ truyền"),
-                ("voi_tai_an_giap_an", "Tài Ấn Giáp Ấn"),
-                ("voi tai an giap an", "Tài Ấn Giáp Ấn"),
+            ):
+                if old in s:
+                    s = s.replace(old, new)
+            s = clean_tu_vi_3layer_text(s, is_source_field=is_source)
+            for old, new in (
+                ("voi_tai_an_giap_an", "Tài Ấm Giáp Ấn"),
+                ("voi tai an giap an", "Tài Ấm Giáp Ấn"),
+                ("Tài Ấn Giáp Ấn", "Tài Ấm Giáp Ấn"),
                 ("Bách Quan Triều Củng", "đủ sao hỗ trợ hai bên"),
                 ("Nô Bộc", "Cộng sự"),
                 ("người dưới quyền", "cộng sự"),
@@ -1277,16 +1285,27 @@ def yi_tuvi_cung_phu_the_bac_phai(req: _AnalyzeRequest, request: Request) -> dic
                     s = s.replace(old, new)
             return s
         if isinstance(obj, list):
-            return [_clean_bac_phai_public(x) for x in obj]
+            return [_clean_bac_phai_public(x, is_source=is_source) for x in obj]
         if isinstance(obj, dict):
-            return {k: _clean_bac_phai_public(v) for k, v in obj.items()}
+            out = {}
+            for k, v in obj.items():
+                child_src = is_source or (k in ("source", "nguon", "citation"))
+                cleaned_v = _clean_bac_phai_public(v, is_source=child_src)
+                if k == "thay_to_su" and isinstance(cleaned_v, list):
+                    cleaned_v = list(dict.fromkeys(cleaned_v))
+                out[k] = cleaned_v
+            return out
         return obj
+
+    thay_to_su_clean = _clean_bac_phai_public(result["thay_to_su"])
+    if isinstance(thay_to_su_clean, list):
+        thay_to_su_clean = list(dict.fromkeys(thay_to_su_clean))
 
     return {
         "status": "ok",
         "person_key": person.person_key,
         "school": _clean_bac_phai_public(result["school"]),
-        "thay_to_su": _clean_bac_phai_public(result["thay_to_su"]),
+        "thay_to_su": thay_to_su_clean,
         "data": _clean_bac_phai_public(result),
         "summary_markdown": _clean_bac_phai_public(summary_md),
         "quy_luat": _clean_bac_phai_public(quy_luat),
