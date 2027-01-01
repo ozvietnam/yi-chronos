@@ -1,0 +1,21 @@
+{
+  "book_id": "nhan-tuong-poincare-1905-pd",
+  "title_vi": "Poincaré · Khoa Học & Giả Thuyết (1905)",
+  "title_orig": "Science and Hypothesis (1905)",
+  "author": "Henri Poincaré (1905 · Song ngữ Anh–Việt)",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "en",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-poincare-1905-v1.0.pdf",
+  "sources_http_200": [
+    "https://archive.org/details/scienceandhypoth00poinuoft"
+  ],
+  "monograph_count": 6,
+  "total_pages": 8,
+  "pdf_pages": 8,
+  "pdf_bytes": 271411,
+  "chars": 5843
+}
