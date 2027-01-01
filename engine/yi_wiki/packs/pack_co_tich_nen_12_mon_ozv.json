@@ -8332,7 +8332,7 @@
           "modern_meaning_vi": "Trong Hà Lạc, bốn trụ Can Chi sinh 8 cặp số nguyên (tạo `odd_numbers` và `even_numbers`). Ngoài tổng giá trị, đếm số lượng phần tử lẻ so với chẵn trên 720 lá số thật giúp nhận ra khi nào trường hợp nghiêng về số hạt lẻ phát động đa điểm."
         }
       ],
-      "epistemic_stop_boundary_vi": "Đếm phần tử trong `number_pools` là thống kê tổ hợp hoàn toàn minh bạch để minh họa cấu trúc tập số Can Chi.",
+      "epistemic_stop_boundary_vi": "Đếm phần tử trong tập số tổ hợp là thống kê minh bạch để minh họa cấu trúc tập số Can Chi.",
       "discourse_claims": [
         {
           "claim_id": "clm-ha-lac-le-chan-luoc-so-da-so-e1",
@@ -8368,7 +8368,7 @@
           "claim_id": "clm-ha-lac-le-chan-luoc-so-da-so-rev1",
           "claim_type": "REVERSAL_BOUNDARY",
           "school": "ha_lac",
-          "statement_vi": "Đếm phần tử trong `number_pools` là thống kê tổ hợp hoàn toàn minh bạch để minh họa cấu trúc tập số Can Chi.",
+          "statement_vi": "Đếm phần tử trong tập số tổ hợp là thống kê minh bạch để minh họa cấu trúc tập số Can Chi.",
           "epistemic_tier": "TIER_A_DERIVABLE"
         }
       ],

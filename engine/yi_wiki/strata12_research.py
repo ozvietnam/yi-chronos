@@ -1028,6 +1028,9 @@ def _build_monograph_html(mono: Mapping[str, Any], debate: Mapping[str, Any]) ->
         """
 
     safe_svg = _sanitize_inline_svg(mono.get("rendered_svg"))
+    if safe_svg:
+        from api.wiki_strata12 import _clean_public_svg
+        safe_svg = _clean_public_svg(safe_svg)
     svg_html = (
         f'<section class="card"><h2>Sơ đồ hình tượng cấu trúc</h2>'
         f'<div class="svg-wrap">{safe_svg}</div></section>'
