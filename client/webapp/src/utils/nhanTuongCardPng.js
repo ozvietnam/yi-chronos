@@ -10,7 +10,7 @@
 export const CARD_WIDTH = 1080;
 export const CARD_HEIGHT = 1350;
 
-const FORBIDDEN_RE = /t_now|t_0|Iron Rule|Zero-Storage|\bPII\b|FACS|Cheirognomy|ADR-|card-nt-|data:image\/|data:audio\//gi;
+const FORBIDDEN_RE = /t_now|t_0|Iron Rule|Zero-Storage|\bPII\b|FACS|Cheirognomy|ADR-[\w-]+|card-nt-[\w-]+|data:image\/|data:audio\//gi;
 const FONT_FAMILY = 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
 
 const LAYER_WEIGHTS = [
@@ -184,9 +184,9 @@ export function drawMirrorCardToCanvas(canvas, report, options = {}) {
     ctx.fillRect(barX, y + 22, Math.round((184 * meta.pct) / 40), 10);
 
     ctx.fillStyle = "#e0d2bc";
-    ctx.font = `400 19px ${FONT_FAMILY}`;
+    ctx.font = `400 18px ${FONT_FAMILY}`;
     const dLines = wrapCardLines(ctx, layer.detail, innerW - 44, 2);
-    drawTextLines(ctx, dLines, left + 22, y + 46, 23);
+    drawTextLines(ctx, dLines, left + 22, y + 44, 21);
 
     y += 104;
   }
@@ -258,18 +258,19 @@ export function exportMirrorCardPng(report, filename = "yi-the-tu-soi-2027.png")
           return;
         }
         const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
         try {
-          const a = document.createElement("a");
           a.href = url;
           a.download = filename;
           document.body.appendChild(a);
           a.click();
-          a.remove();
           setTimeout(() => URL.revokeObjectURL(url), 1000);
           finish(true);
         } catch {
           URL.revokeObjectURL(url);
           finish(false);
+        } finally {
+          a.remove();
         }
       }, "image/png");
     } catch {

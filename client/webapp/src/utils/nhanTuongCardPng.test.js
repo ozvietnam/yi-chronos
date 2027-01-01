@@ -43,7 +43,7 @@ describe("nhanTuongCardPng (100% cục bộ · không gửi ảnh đi)", () => {
     );
     expect(lines.length).toBeLessThanOrEqual(2);
     expect(lines[1]).toContain("…");
-    expect(sanitizeCardText("t_now Iron Rule Zero-Storage PII FACS card-nt-01")).toBe("01");
+    expect(sanitizeCardText("t_now Iron Rule Zero-Storage PII FACS ADR-0057 card-nt-01")).toBe("");
   });
 
   it("vẽ đủ 3 tầng 2027 chuẩn 1080×1350 không rò từ cấm hay màu tím AI", () => {
