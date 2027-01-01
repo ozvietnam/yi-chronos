@@ -1,6 +1,6 @@
-"""Hồi quy Đợt 183 (dọn P2 từ Đợt 173 & 179):
+"""Hồi quy Đợt 183 (đồng bộ Zero-PII sau Đợt 367/375):
 1. `api/tu_vi_routes.py`: nhánh `except Exception` của `yi_tuvi_analyze` không lộ `str(e)` thô.
-2. `api/tu_vi_3layer.py`: đồng bộ nhãn `logger.exception(...)` đúng tên endpoint.
+2. `api/tu_vi_3layer.py`: đồng bộ nhãn `logger.warning(...)` Zero-PII đúng tên endpoint.
 3. `cross_school._safety_forms_all()`: khử trùng lặp và chặn cả `'tự\\u200bs*át'` / `'t_ự\\u200bs*át'`.
 """
 from __future__ import annotations
