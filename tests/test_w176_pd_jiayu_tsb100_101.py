@@ -212,7 +212,9 @@ def test_w176_domain_accuracy_and_scholarly_notes() -> None:
         "Mao Tấn",
         "Hà Mạnh Xuân",
         "44 thiên",
-        "Hiền Quân 13 dòng 191",
+        "Q.3 dòng 191",
+        "thiên Hiền Quân 13",
+        "tại vị chi la võng dã",
         "tắc hữu thành la võng",
         "chiếu lót",
     ):
