@@ -43,6 +43,7 @@ def test_master_index_section_20_matches_live_repo() -> None:
         "#1589", "dbae7a93c",
         "#1596", "542e23b59",
         "50/50", "31/31",
+        "24", "26", "chua_ro=15", "nguoc=31", "so_dem=19", "di_kem=11",
     ):
         assert tok in sec20, f"Thiếu mốc trong Mục 20: {tok}"
 

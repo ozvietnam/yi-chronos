@@ -543,6 +543,7 @@ Giữ nguyên các mục `1–4` của mốc `100` PR ở trên để tương th
 | `#1596` | 316 | `542e23b59` | Đóng P2/P3 kiểm toán `#1584`: `Array.isArray(d.years)` + `dauQuanData?.dau_quan_year` tại `LuuNienPanel`, kiểm plain object `d.block` tại `DaiVanPanel`, kiểm `typeof thang_nhuan_note === "string"` tại `VanHanPanel`, mở rộng `dot311FinalJsonGuards.test.js`. |
 
 ### 20.2. Trạng thái tổng thể sau Đợt 316
-- Toàn bộ bảng **Tử Vi & Tự Điển** trọng yếu (gồm `15` tệp dùng `useActivePersonBirth`: `TuViLaSoPanel` + `14` panel; `4` thư viện `*LibraryPanel.vue` + ngăn kéo tĩnh thứ `5` `DinhLyGocPanel.vue`) đã khóa HTTP `!ok`, chặn HTML non-JSON / `null` / mảng `[]` và giữ `0` ẩn dụ phong kiến trong lớp hiện đại (`engine/tinh_hoa/`, `dinh_ly_goc_trung_dao.json`, `hinh_tuong_hien_dai.json`).
+- Các bảng **Tử Vi & Tự Điển** thuộc chuỗi `#1578..#1596` (cùng `4` thư viện `*LibraryPanel.vue` và ngăn kéo tĩnh thứ `5` `DinhLyGocPanel.vue`) đã khóa HTTP `!ok` và chặn HTML non-JSON / `null` / mảng `[]` ở tầng phản hồi chính; riêng `15` tệp dùng chung `useActivePersonBirth` gồm `TuViLaSoPanel` + `14` bảng liên môn khác (không gộp `14` bảng liên môn đó vào phạm vi chốt non-JSON của Tử Vi). Vài guard phụ/sâu và `DeepReadingPanel` (bài 99 xu) đang được đóng tiếp ở `#1592`, `#1594`, `#1600`, `#1602`.
+- `0` ẩn dụ phong kiến trong lớp hiện đại (`engine/tinh_hoa/`, `dinh_ly_goc_trung_dao.json`, `hinh_tuong_hien_dai.json`).
 - Kho dữ liệu giữ nguyên chuẩn: `50/50` Định Lý Gốc (`24` Tử Vi + `26` liên môn, `14` môn `>= 2`), `31/31` Hình Tượng Hiện Đại (`14 + 13 + 4`), `goc_khi.json` (`76`: `chua_ro=15, nguoc=31, so_dem=19, di_kem=11`).
 - Theo dõi nối tiếp ngoài mốc `310`: `#1592` (Đợt 314), `#1594` (Đợt 315), `#1600` (Đợt 317 `DeepReadingPanel` 99 xu), `#1602` (Đợt 318).
