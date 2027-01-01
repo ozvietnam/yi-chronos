@@ -2,7 +2,7 @@
   "book_id": "nhan-tuong-luan-ngu-shuer-pd",
   "schema": "strata12-v1",
   "monograph_count": 6,
-  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Luận Ngữ · Thuật Nhi第七 (zh.wikisource.org revid=12969980) về thái độ học hỏi thầm lặng, nếp sống giản dị, lắng nghe rồi mới hòa giọng và phong thái ôn hòa nghiêm cẩn.",
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Luận Ngữ · Thuật Nhi 第七 (zh.wikisource.org revid=12969980) về thái độ học hỏi thầm lặng, nếp sống giản dị, lắng nghe rồi mới hòa giọng và phong thái ôn hòa nghiêm cẩn.",
   "monographs": [
     {
       "slug": "se-01-yen-cu-than-thai",
@@ -17,7 +17,7 @@
       "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Luận Ngữ · Thuật Nhi, zh.wikisource.org). Chỉ dùng để tự quán sát thái độ học hỏi, nhịp giao tiếp, sự ôn hòa và nếp sống — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Mỗi người có cách nghỉ ngơi riêng; không ép khuôn dáng gò bó khi cơ thể đang cần ngủ đủ.",
       "author_context": {
         "era_vi": "Xuân Thu (thế kỷ VI–V TCN) — văn bản Hán cổ trên zh.wikisource.org",
-        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Thuật Nhi第七 · Song ngữ Hán–Việt)",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Thuật Nhi 第七 · Song ngữ Hán–Việt)",
         "foundational_axioms_vi": "Lúc nhàn cư vẫn giữ dáng ngay ngắn mà dịu nhẹ; học hỏi trong tĩnh lặng, đi cùng ai cũng có điều để tự soi sửa; nghe người khác cất giọng rồi mới hòa theo.",
         "polemical_target_vi": "Sự vội vã muốn phô trương, chạy theo giàu sang thiếu ngay thẳng, và giữ vẻ nghiêm khắc lạnh lùng làm người đối diện e ngại."
       }
@@ -35,7 +35,7 @@
       "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Luận Ngữ · Thuật Nhi, zh.wikisource.org). Chỉ dùng để tự quán sát thái độ học hỏi, nhịp giao tiếp, sự ôn hòa và nếp sống — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Yên lặng ở đây là tĩnh tâm học hỏi, không phải im lặng chịu đựng hay giấu giếm khó khăn.",
       "author_context": {
         "era_vi": "Xuân Thu (thế kỷ VI–V TCN) — văn bản Hán cổ trên zh.wikisource.org",
-        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Thuật Nhi第七 · Song ngữ Hán–Việt)",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Thuật Nhi 第七 · Song ngữ Hán–Việt)",
         "foundational_axioms_vi": "Lúc nhàn cư vẫn giữ dáng ngay ngắn mà dịu nhẹ; học hỏi trong tĩnh lặng, đi cùng ai cũng có điều để tự soi sửa; nghe người khác cất giọng rồi mới hòa theo.",
         "polemical_target_vi": "Sự vội vã muốn phô trương, chạy theo giàu sang thiếu ngay thẳng, và giữ vẻ nghiêm khắc lạnh lùng làm người đối diện e ngại."
       }
@@ -45,7 +45,7 @@
       "kind": "CLASSICAL_CHAPTER",
       "school": "nhan_tuong_hoc",
       "title_vi": "Chương 3 · Đi cùng ba người ắt có điều đáng học và điều đáng tự sửa",
-      "title_zh": "七之二二 · 三人行必有我師",
+      "title_zh": "七之二一 · 三人行必有我師",
       "primary_source_url": "https://zh.wikisource.org/w/index.php?title=論語/述而第七&oldid=12969980",
       "source_license_spdx": "PUBLIC-DOMAIN",
       "source_quote_zh": "子曰：「三人行，必有我師焉。擇其善者而從之，其不善者而改之。」",
@@ -53,7 +53,7 @@
       "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Luận Ngữ · Thuật Nhi, zh.wikisource.org). Chỉ dùng để tự quán sát thái độ học hỏi, nhịp giao tiếp, sự ôn hòa và nếp sống — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tự soi mình nhẹ nhàng, tránh tự trách quá mức hay so sánh cứng nhắc với người khác.",
       "author_context": {
         "era_vi": "Xuân Thu (thế kỷ VI–V TCN) — văn bản Hán cổ trên zh.wikisource.org",
-        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Thuật Nhi第七 · Song ngữ Hán–Việt)",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Thuật Nhi 第七 · Song ngữ Hán–Việt)",
         "foundational_axioms_vi": "Lúc nhàn cư vẫn giữ dáng ngay ngắn mà dịu nhẹ; học hỏi trong tĩnh lặng, đi cùng ai cũng có điều để tự soi sửa; nghe người khác cất giọng rồi mới hòa theo.",
         "polemical_target_vi": "Sự vội vã muốn phô trương, chạy theo giàu sang thiếu ngay thẳng, và giữ vẻ nghiêm khắc lạnh lùng làm người đối diện e ngại."
       }
@@ -63,7 +63,7 @@
       "kind": "CLASSICAL_CHAPTER",
       "school": "nhan_tuong_hoc",
       "title_vi": "Chương 4 · Cơm rau nước lã vẫn an vui; phú quý bất nghĩa nhẹ như mây nổi",
-      "title_zh": "七之一六 · 飯疏食飲水",
+      "title_zh": "七之十五 · 飯疏食飮水",
       "primary_source_url": "https://zh.wikisource.org/w/index.php?title=論語/述而第七&oldid=12969980",
       "source_license_spdx": "PUBLIC-DOMAIN",
       "source_quote_zh": "子曰：「飯疏食，飮水，曲肱而枕之，樂亦在其中矣。不義而富且貴，於我如浮雲。」",
@@ -71,7 +71,7 @@
       "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Luận Ngữ · Thuật Nhi, zh.wikisource.org). Chỉ dùng để tự quán sát thái độ học hỏi, nhịp giao tiếp, sự ôn hòa và nếp sống — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Không lý tưởng hóa cảnh thiếu thốn vật chất; ý chính là giữ phẩm giá trước lợi ích ngắn hạn.",
       "author_context": {
         "era_vi": "Xuân Thu (thế kỷ VI–V TCN) — văn bản Hán cổ trên zh.wikisource.org",
-        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Thuật Nhi第七 · Song ngữ Hán–Việt)",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Thuật Nhi 第七 · Song ngữ Hán–Việt)",
         "foundational_axioms_vi": "Lúc nhàn cư vẫn giữ dáng ngay ngắn mà dịu nhẹ; học hỏi trong tĩnh lặng, đi cùng ai cũng có điều để tự soi sửa; nghe người khác cất giọng rồi mới hòa theo.",
         "polemical_target_vi": "Sự vội vã muốn phô trương, chạy theo giàu sang thiếu ngay thẳng, và giữ vẻ nghiêm khắc lạnh lùng làm người đối diện e ngại."
       }
@@ -81,7 +81,7 @@
       "kind": "CLASSICAL_CHAPTER",
       "school": "nhan_tuong_hoc",
       "title_vi": "Chương 5 · Nghe ai hát hay liền mời hát lại rồi mới hòa giọng theo",
-      "title_zh": "七之三二 · 與人歌而善",
+      "title_zh": "七之三一 · 與人歌而善",
       "primary_source_url": "https://zh.wikisource.org/w/index.php?title=論語/述而第七&oldid=12969980",
       "source_license_spdx": "PUBLIC-DOMAIN",
       "source_quote_zh": "子與人歌而善，必使反之，而後和之。",
@@ -89,7 +89,7 @@
       "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Luận Ngữ · Thuật Nhi, zh.wikisource.org). Chỉ dùng để tự quán sát thái độ học hỏi, nhịp giao tiếp, sự ôn hòa và nếp sống — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tôn trọng giọng nói tự nhiên và phương ngữ của mỗi người trong hội thoại hằng ngày.",
       "author_context": {
         "era_vi": "Xuân Thu (thế kỷ VI–V TCN) — văn bản Hán cổ trên zh.wikisource.org",
-        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Thuật Nhi第七 · Song ngữ Hán–Việt)",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Thuật Nhi 第七 · Song ngữ Hán–Việt)",
         "foundational_axioms_vi": "Lúc nhàn cư vẫn giữ dáng ngay ngắn mà dịu nhẹ; học hỏi trong tĩnh lặng, đi cùng ai cũng có điều để tự soi sửa; nghe người khác cất giọng rồi mới hòa theo.",
         "polemical_target_vi": "Sự vội vã muốn phô trương, chạy theo giàu sang thiếu ngay thẳng, và giữ vẻ nghiêm khắc lạnh lùng làm người đối diện e ngại."
       }
@@ -99,15 +99,15 @@
       "kind": "CLASSICAL_CHAPTER",
       "school": "nhan_tuong_hoc",
       "title_vi": "Chương 6 · Ôn hòa mà nghiêm cẩn, chững chạc mà không dữ, cung kính mà thư thái",
-      "title_zh": "七之三八 · 溫而厲",
+      "title_zh": "七之三七 · 溫而厲",
       "primary_source_url": "https://zh.wikisource.org/w/index.php?title=論語/述而第七&oldid=12969980",
       "source_license_spdx": "PUBLIC-DOMAIN",
       "source_quote_zh": "子溫而厲，威而不猛，恭而安。",
-      "summary_vi": "Câu kết cặp thứ 43 đối xứng trực tiếp với La Rochefoucauld (#86): chín chữ định nghĩa trọn vẹn Thần cốt chín chắn — sự hài hòa giữa ấm áp và ranh giới rõ ràng, giữa đĩnh đạc và cảm giác an toàn cho người đứng cạnh.",
+      "summary_vi": "Câu kết cặp thứ 43 đối xứng trực tiếp với La Rochefoucauld (#86): mười chữ định nghĩa trọn vẹn Thần cốt chín chắn — sự hài hòa giữa ấm áp và ranh giới rõ ràng, giữa đĩnh đạc và cảm giác an toàn cho người đứng cạnh.",
       "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Luận Ngữ · Thuật Nhi, zh.wikisource.org). Chỉ dùng để tự quán sát thái độ học hỏi, nhịp giao tiếp, sự ôn hòa và nếp sống — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu kinh điển phục vụ nghiên cứu văn hóa và tự phản tư; không thay chẩn đoán y khoa.",
       "author_context": {
         "era_vi": "Xuân Thu (thế kỷ VI–V TCN) — văn bản Hán cổ trên zh.wikisource.org",
-        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Thuật Nhi第七 · Song ngữ Hán–Việt)",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Thuật Nhi 第七 · Song ngữ Hán–Việt)",
         "foundational_axioms_vi": "Lúc nhàn cư vẫn giữ dáng ngay ngắn mà dịu nhẹ; học hỏi trong tĩnh lặng, đi cùng ai cũng có điều để tự soi sửa; nghe người khác cất giọng rồi mới hòa theo.",
         "polemical_target_vi": "Sự vội vã muốn phô trương, chạy theo giàu sang thiếu ngay thẳng, và giữ vẻ nghiêm khắc lạnh lùng làm người đối diện e ngại."
       }

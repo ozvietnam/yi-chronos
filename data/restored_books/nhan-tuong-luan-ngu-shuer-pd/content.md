@@ -1,6 +1,6 @@
 # Luận Ngữ · Thuật Nhi — Bản dịch chọn lọc 6 đoạn
 
-> **Phiên bản:** v1.0 · **Nguồn nguyên tác công cộng:** *Luận Ngữ · Thuật Nhi第七* (`zh.wikisource.org`, phiên bản sửa đổi `12969980`).
+> **Phiên bản:** v1.0 · **Nguồn nguyên tác công cộng:** *Luận Ngữ · Thuật Nhi 第七* (`zh.wikisource.org`, phiên bản sửa đổi `12969980`).
 > **Thứ bậc đọc:** `Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành`.
 
 > **Ghi chú đối chiếu:** Ấn phẩm này (số 85, mở cặp đối xứng thứ 43) được đọc song song cùng *La Rochefoucauld · Cách Ngôn Nhân Tâm (1896)* (số 86) về sự ôn hòa nghiêm cẩn, lắng nghe trước khi cất lời, vẻ khoan thai tự nhiên và thái độ không phán xét vội vàng.
@@ -84,7 +84,7 @@
 
 > 子溫而厲，威而不猛，恭而安。
 
-**Dẫn đọc & Dịch ý tiếng Việt:** Câu kết cặp thứ 43 đối xứng trực tiếp với La Rochefoucauld (#86): chín chữ định nghĩa trọn vẹn **Thần cốt** chín chắn — sự hài hòa giữa ấm áp và ranh giới rõ ràng, giữa đĩnh đạc và cảm giác an toàn cho người đứng cạnh.
+**Dẫn đọc & Dịch ý tiếng Việt:** Câu kết cặp thứ 43 đối xứng trực tiếp với La Rochefoucauld (#86): mười chữ định nghĩa trọn vẹn **Thần cốt** chín chắn — sự hài hòa giữa ấm áp và ranh giới rõ ràng, giữa đĩnh đạc và cảm giác an toàn cho người đứng cạnh.
 
 **Từ điển 4 cột**
 
