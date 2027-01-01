@@ -48,6 +48,8 @@ COMMON_FORBIDDEN_PATTERNS: tuple[str, ...] = (
     r"Kho dữ liệu cục bộ",
     r"\bAUROC\b",
     r"\bBonferroni\b",
+    r"\bBonf\b",
+    r"α_Bonf",
     r"\bLOOCV\b",
     r"\bp_Bonf\b",
     r"Vân Đằng Thái Thứ Lang",
@@ -57,21 +59,31 @@ COMMON_FORBIDDEN_PATTERNS: tuple[str, ...] = (
     r"Xuân Cang",
     r"Tử Vi Hàm Số",
     r"Tử Vi Đẩu Số Tân Biên",
+    r"Tân Biên",
+    r"Đằng Sơn",
+    r"dang_son",
+    r"Tử Vi Hoàn Toàn Khoa Học",
+    r"Tạ Phồn Trị",
+    r"Hứa Hưng Trí",
+    r"Dự Đoán Theo Tứ Trụ",
     r"Lục Bân Triệu",
     r"Hà Lạc Dã Phu",
     r"Nguyễn Phát Lộc",
     r"Dịch Lý Huyền Cơ",
     r"Cụ Thiên Lương Nghiệm Lý",
     r"đợt\s+[123]",
+    r"bảng nền bảng tra",
+    r"lịch thiên văn\s+[`*_\s]{0,6}lịch thiên văn",
+    r"hiệu chỉnh\s+[`*_\s]{0,6}(?:ngưỡng\s+)?hiệu chỉnh",
+    r"bảng\s+[`*_\s]{0,6}bảng Điều hầu",
+    r"\b(?:cach_cuc_toan_thu|toan_thu_q2|toan_thu_q3|toan_thu_q3_sau|toan_thu_gian_the|toan_thu_ban_dich|la_so_mau_12_o_toan_thu_quyen4|trung_chau|thien_luong|mac_dinh|early_zi|late_zi|metaphor_not_proof|phu_uc_route|suc_dung_than|nguyen_luu_trace|tong_cach_route|vuong_suy_dao_nghich|n_full|mc_p|first_202|p_raw)\b",
 )
 
 PER_BOOK_EXTRA_FORBIDDEN: dict[str, tuple[str, ...]] = {
     "so-tay-phep-an-tu-vi": (
-        r"Đằng Sơn",
         r"Thiên Lương cũng vậy",
         r"Tử Vi Áo Bí",
         r"Tử Vi Thực Hành",
-        r"Tử Vi Hoàn Toàn Khoa Học",
     ),
     "tu-vi-thuc-chung-tong-hop": (
         r"Thái Thứ Lang",
@@ -115,7 +127,7 @@ def test_five_books_content_and_pdf_clean_and_synced(slug: str, pdf_rel: str) ->
 
     pdf_txt = _extract_pdf_text(pdf_path)
     ratio = len(pdf_txt) / max(1, len(content_md))
-    assert 0.70 <= ratio <= 1.30, (
+    assert 0.85 <= ratio <= 1.05, (
         f"{slug}: lệch độ dài PDF/content.md ratio={ratio:.2f} "
         f"(pdf={len(pdf_txt):,}, md={len(content_md):,})"
     )

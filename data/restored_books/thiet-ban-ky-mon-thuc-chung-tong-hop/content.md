@@ -95,7 +95,7 @@ Không gian đầu vào Bát Tự có `518.400` lá (log₂ 518.400 = 18,9837 bi
   - vị trí 1 (`32` lượt): khớp tuyệt đối **`100,00%`**; dị bản (`45` lượt): khớp tuyệt đối `44,44%`.
 - **Quét dịch chỉ số `Δseq ∈ [-10..+10]`:** đỉnh khớp nằm sắc nét tại **`Δseq = 0` (`1.369` lượt)** so với chỉ `4–42` lượt ở mọi giá trị lệch khác → **BÁC BỎ giả thuyết bảng DB bị trôi số**! Nguyên nhân gốc của con số `"lệch ~1/3"` gồm: (1) **`23,06%`** là câu song niên / chênh lệch `±1` tuổi mụ–tuổi tròn; (2) **`12,34%`** là các câu ghi tuổi đa mốc (`+3, +10, +29, +36, +26`) và bản dị bản / `图解` fallback.
 
-### 3.2 Kiểm định bác bỏ mù `N = 100` danh nhân lịch sử (năm mất ≤ 2015, `Monte Carlo = 20.000` phép hoán vị dấu, `ngưỡng hiệu chỉnh α = 0,025`)
+### 3.2 Kiểm định bác bỏ mù `N = 100` danh nhân lịch sử (năm mất ≤ 2015, `Monte Carlo = 20.000` phép hoán vị dấu, `hiệu chỉnh đa giả thuyết α = 0,025`)
 - So sánh điểm cảm xúc điều văn lưu niên (`DB-邵乙`) tại **năm đỉnh cao sự nghiệp** và **năm biến cố / qua đời**:
   - Điểm trung bình năm đỉnh cao: **`+0,0600`**
   - Điểm trung bình năm biến cố: **`+0,1200`** *(ngược chiều dự đoán!)*
@@ -158,7 +158,7 @@ Quét hàm đọc bàn cá nhân trên **`1.000` bàn sinh ngẫu nhiên khác n
 
 ## 3. Thí Nghiệm `KM3` — Kiểm Định Bác Bỏ Mù `N = 100` Danh Nhân (năm mất ≤ 2015)
 
-Kiểm định hoán vị dấu `Monte Carlo = 20.000` lượt, hiệu chỉnh **`ngưỡng hiệu chỉnh α = 0,0125`** (`0,05 / 4`), so sánh bàn Kỳ Môn năm đỉnh cao so với năm biến cố / qua đời:
+Kiểm định hoán vị dấu `Monte Carlo = 20.000` lượt, **`ngưỡng hiệu chỉnh đa giả thuyết α = 0,0125`** (`0,05 / 4`), so sánh bàn Kỳ Môn năm đỉnh cao so với năm biến cố / qua đời:
 
 | Chỉ số bàn Kỳ Môn | chênh trung bình (đỉnh − biến cố) | `SD` | `Cohen's d` | `p` (2 phía) | Kết luận |
 | --- | ---: | ---: | ---: | ---: | --- |
@@ -208,7 +208,7 @@ Kiểm định hoán vị dấu `Monte Carlo = 20.000` lượt, hiệu chỉnh *
 | Phân bố `120` ô *Ngũ âm* (`12` số × `10` can năm) | **`24` ô mỗi âm (`20,00%`)** | Cân bằng đều cho cả *Cung, Thương, Giác, Chủy, Vũ* |
 | *Tiên Thiên Mệnh Số* (*Thiết Bản*) vs *Cung Mệnh* (*Bát Tự* tr. 291) | **`0 / 144` (`0,00%`)** | Định lý chênh lẻ `(2m − 3) mod 12` |
 
-- **Chứng minh định lý `0/144`:** với tháng âm `m ∈ {1..12}` và chỉ số chi giờ `h ∈ {0..11}`, *Tiên Thiên Mệnh Số* của *Thiết Bản* đếm **thuận từ Dần** cho vị trí `(m + 1 − h) mod 12`, còn *Cung Mệnh* trong *Dự đoán theo Tứ trụ* (tr. 291) đếm **ngược từ Tý** cho vị trí `(4 − m − h) mod 12`. Hiệu hai công thức là **`(2m − 3) mod 12`**, luôn là **số lẻ** với mọi `m`, nên hai đại lượng cùng mang tên *«Cung Mệnh»* **không bao giờ trùng nhau** trên bất kỳ lá số nào (`0/144`).
+- **Chứng minh định lý `0/144`:** với tháng âm `m ∈ {1..12}` và chỉ số chi giờ `h ∈ {0..11}`, *Tiên Thiên Mệnh Số* của *Thiết Bản* đếm **thuận từ Dần** cho vị trí `(m + 1 − h) mod 12`, còn *Cung Mệnh* trong *tài liệu Tứ Trụ hiện đại* (tr. 291) đếm **ngược từ Tý** cho vị trí `(4 − m − h) mod 12`. Hiệu hai công thức là **`(2m − 3) mod 12`**, luôn là **số lẻ** với mọi `m`, nên hai đại lượng cùng mang tên *«Cung Mệnh»* **không bao giờ trùng nhau** trên bất kỳ lá số nào (`0/144`).
 
 ---
 

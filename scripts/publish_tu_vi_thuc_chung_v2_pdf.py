@@ -34,11 +34,11 @@ _INTRO_MD = """## Về ấn bản Tổng tập v2.0
 | Trụ cột nghiên cứu | Số đo thực chứng tiêu biểu | Ý nghĩa đọc lá số |
 | --- | --- | --- |
 | **1. Đại số phép an & phân phối Cục** | Công thức đóng `Tử Vi(d, c)` khớp `150/150` cặp; `144` khuôn; `χ² = 30.136,32`, `max/min = 2,43×` (`2.016–4.896` lá/khuôn) | `21/134` cách cục méo `≥ 20%` chỉ do phép chia Cục (`2–6`), không phải vì sao hiếm tự nhiên; `6/6` cách cục *bất khả thi* đúng bằng `0 / 518.400`. |
-| **2. Độ sáng 3 sách lớn & tam sao thất bản** | *Toàn Thư Hán* ↔ *Tân Biên* **khớp chính xác `54/161`** (`33,54%`); **lệch nhóm sáng–tối `56/161`** (`34,78%`, loại `7` ô khuyết; `59/168` = `35,12%` khi tính đủ `168` ô có bổ sung lời quyển 2), **`14` đảo cực** trên `161` ô chung (`17` trên `168` ô khi tính đủ `7` ô bổ sung) | Luận miếu–vượng–hãm phải ghi rõ *theo sách nào*; chỉ quy luật đối cung `+6` (12 sao trừ Nhật/Nguyệt) vượt ngưỡng hiệu chỉnh đa giả thuyết trên cả 3 sách. |
+| **2. Độ sáng 3 sách lớn & tam sao thất bản** | *Toàn Thư Hán* ↔ *bản hiện đại đối chiếu* **khớp chính xác `54/161`** (`33,54%`); **lệch nhóm sáng–tối `56/161`** (`34,78%`, loại `7` ô khuyết; `59/168` = `35,12%` khi tính đủ `168` ô có bổ sung lời quyển 2), **`14` đảo cực** trên `161` ô chung (`17` trên `168` ô khi tính đủ `7` ô bổ sung) | Luận miếu–vượng–hãm phải ghi rõ *theo sách nào*; chỉ quy luật đối cung `+6` (12 sao trừ Nhật/Nguyệt) vượt ngưỡng hiệu chỉnh đa giả thuyết trên cả 3 sách. |
 | **3. Tứ Hóa & 26 sách đối chiếu** | Đồng thuận tuyệt đối ở **`6/10` can** (`Giáp, Ất, Bính, Đinh, Kỷ, Quý`); phân hóa rõ ở **`4/10` can** (`Mậu`, `Canh 13 vs 7`, `Tân 4 dị bản`, `Nhâm 11 vs 10`) | Khi đọc lưu niên hay bản mệnh các năm Mậu/Canh/Tân/Nhâm, phải công bố hệ phái Tứ Hóa đang dùng thay vì gộp chung. |
 | **4. Định lý chẵn–lẻ tam hợp Lộc Tồn** | `30/120` (`25%`) trên bảng hình thức `10×12`, nhưng chỉ **`12/60` (`20%`)** trên `60` Hoa Giáp hợp lệ | Có đúng `6` thiên can (`Bính, Đinh, Mậu, Kỷ, Nhâm, Quý`) đạt **`0/6`** tuyệt đối do tính chẵn–lẻ cung tam hợp Lộc Tồn lệch năm sinh. |
 | **5. Thiên văn, Dạ Tý & 114 lá mẫu Q4** | Kiểm chứng `JPL DE440s`, song lá giờ Dạ Tý (`23:00–00:00`) theo giờ Mặt Trời `6` tỉnh Việt Nam; đối chiếu sử liệu `34` nhân vật có năm sinh rõ trong `Q4` | Trong `34` nhân vật đối chiếu chính sử, có `5` khớp đủ Can–Chi năm sinh, `3` chỉ khớp năm, `21` sai lệch hẳn, `4` chưa xác định được và `1` nhân vật hư cấu (*Điêu Thuyền*). |
-| **6. Khép kín đối chiếu `56` luật Phu Thê & an toàn ngữ nghĩa** | Quét toàn bộ hệ sao song song, `17` định lý Đằng Sơn, `4` đồ hình cổ, `56` quy luật hôn nhân và toàn bộ lớp hàm tính lá số | Gỡ bỏ ngôn từ định mệnh cứng/gây sợ hãi, đồng bộ quy tắc độ sáng theo nguồn sách trích dẫn và giữ văn phong trung thực, ấm áp. |
+| **6. Khép kín đối chiếu `56` luật Phu Thê & an toàn ngữ nghĩa** | Quét toàn bộ hệ sao song song, `17` định lý khảo cứu hiện đại, `4` đồ hình cổ, `56` quy luật hôn nhân và toàn bộ lớp hàm tính lá số | Gỡ bỏ ngôn từ định mệnh cứng/gây sợ hãi, đồng bộ quy tắc độ sáng theo nguồn sách trích dẫn và giữ văn phong trung thực, ấm áp. |
 
 ## Cấu trúc 19 chương tuyển chọn
 
@@ -47,12 +47,12 @@ _INTRO_MD = """## Về ấn bản Tổng tập v2.0
 | **Chương 1–4** | Đại số phép an Tử Vi, thiên văn `JPL DE440s`, pháp y `114` lá mẫu `Q4`, tổ hợp sao trên cung | Chuyên khảo `01–04` |
 | **Chương 5–8** | Lưu niên `12` tháng chống Barnum, đối sánh `6` trường phái, Tứ Hóa `26` sách, phả hệ `5` bảng độ sáng | Chuyên khảo `08–09, 22–23` |
 | **Chương 9–12** | Chiếu Đởm Kinh `518.400` lá, lưu niên Tết Đinh Mùi `2027`, Hóa Kỵ & bẫy tỷ lệ nền, nhóm đối xứng `D12` | Chuyên khảo `39, 43, 45, 54` |
-| **Chương 13–15** | Kiểm định `17` định lý Đằng Sơn, song lá giờ Dạ Tý & giờ Mặt Trời `6` tỉnh VN, lưu tinh song hành | Chuyên khảo `58, 60, 66` |
+| **Chương 13–15** | Kiểm định `17` định lý khảo cứu hiện đại, song lá giờ Dạ Tý & giờ Mặt Trời `6` tỉnh VN, lưu tinh song hành | Chuyên khảo `58, 60, 66` |
 | **Chương 16–19** | Ma trận `3` bảng độ sáng & Hóa Kỵ, câu sách thật & đính chính `56/161`, định lý `12/60`, `56` luật Phu Thê | Chuyên khảo `75–76, 78–79` |
 
 ## Bảng phân loại 3 nhóm kết luận dành cho độc giả
 
-1. **Tính được chắc chắn (tất định toán học):** công thức đóng an Tử Vi (`150/150`), `144` khuôn cung, tỷ lệ `21/134` cách cục méo do phép chia Cục, `6/6` cách cục *bất khả thi* = `0`, định lý chẵn–lẻ tam hợp Lộc Tồn `12/60`, và độ phân kỳ giữa *Toàn Thư Hán* với *Tân Biên* (khớp chính xác `54/161`, lệch nhóm sáng–tối `56/161`).
+1. **Tính được chắc chắn (tất định toán học):** công thức đóng an Tử Vi (`150/150`), `144` khuôn cung, tỷ lệ `21/134` cách cục méo do phép chia Cục, `6/6` cách cục *bất khả thi* = `0`, định lý chẵn–lẻ tam hợp Lộc Tồn `12/60`, và độ phân kỳ giữa *Toàn Thư Hán* với *bản hiện đại đối chiếu* (khớp chính xác `54/161`, lệch nhóm sáng–tối `56/161`).
 2. **Giả thuyết mở (cần thêm sử liệu hoặc thí nghiệm mù):** hiệu quả thực nghiệm của các nhánh phân kỳ Tứ Hóa (`Mậu/Canh/Tân/Nhâm`), trọng số định lượng giữa chính tinh và phụ tinh trong cùng cung, và ranh giới ứng dụng của giờ Dạ Tý so với giờ Tý sớm/muộn.
 3. **Nên gạt bỏ khỏi luận giải nghiêm túc:** ẩn dụ vật lý giả khoa học không có phép đo kiểm, lỗi in/chép sách không đối chiếu dị bản, câu phú phán định cực đoan theo kiểu hiệu ứng Barnum, và mọi nhận định bỏ qua tỷ lệ nền của phép chia Cục.
 
@@ -74,7 +74,7 @@ CHAPTERS: tuple[tuple[str, str], ...] = (
     ("43-LUU-NIEN-12-THANG-TET-2027-DINH-MUI-518K.md", "Chương 10 — Lưu Niên 12 Tháng Tết Đinh Mùi 2027"),
     ("45-HOA-KY-THAN-CU-VA-BAY-TY-LE-NEN-VONG-DOI-518K.md", "Chương 11 — Hóa Kỵ, Thân Cư & Bẫy Tỷ Lệ Nền Vòng Đời"),
     ("54-NHOM-DOI-XUNG-D12-KLEIN4-VA-15-CAP-TRUC-168-O.md", "Chương 12 — Nhóm Đối Xứng D12, Klein-4 & 15 Cặp Trục 168 Ô"),
-    ("58-KIEM-DINH-17-DINH-LY-DANG-SON-VA-4-DO-HINH-CO.md", "Chương 13 — Kiểm Định 17 Định Lý Đằng Sơn & 4 Đồ Hình Cổ"),
+    ("58-KIEM-DINH-17-DINH-LY-DANG-SON-VA-4-DO-HINH-CO.md", "Chương 13 — Kiểm Định 17 Định Lý Khảo Cứu Hiện Đại & 4 Đồ Hình Cổ"),
     ("60-DAI-SO-SONG-LA-DA-TY-VA-GIO-MAT-TROI-6-TINH-VN.md", "Chương 14 — Song Lá Giờ Dạ Tý & Giờ Mặt Trời 6 Tỉnh Việt Nam"),
     ("66-DAI-SO-SONG-HANH-LUU-TRU-VA-DO-PHU-DOC-TIEN-TRINH.md", "Chương 15 — Song Hành Lưu Tinh & Độ Phủ Tư Liệu"),
     ("75-KIEM-TOAN-HOA-KY-MIEU-VUONG-HAM-VA-DEEP-PDF.md", "Chương 16 — Ma Trận 3 Bảng Độ Sáng & Đồng Bộ Hóa Kỵ Toàn Thư"),
@@ -340,8 +340,8 @@ def _clean_reader_single_pass(md: str) -> str:
     out = out.replace("`data/restored_books/dao-tang-tu-vi-dau-so/content.md`", "bản phục dựng *Đạo Tạng Tử Vi Đẩu Số*")
     out = out.replace("`01-GIAI-PHAU-TOAN-HOC-VA-3-PHEP-THU-BAC-BO.md`", "Chương 1")
     out = out.replace("01-GIAI-PHAU-TOAN-HOC-VA-3-PHEP-THU-BAC-BO", "Chương 1")
-    out = out.replace("`tu-vi-dau-so-tan-bien-phan-1`", "*Tử Vi Đẩu Số Tân Biên* (phần 1)")
-    out = out.replace("tu-vi-dau-so-tan-bien-phan-1", "*Tử Vi Đẩu Số Tân Biên* (phần 1)")
+    out = out.replace("`tu-vi-dau-so-tan-bien-phan-1`", "*bản hiện đại đối chiếu* (phần 1)")
+    out = out.replace("tu-vi-dau-so-tan-bien-phan-1", "*bản hiện đại đối chiếu* (phần 1)")
     out = out.replace("`engine/tu_vi/phu_the/trong_cung.py:172`", "quy tắc luận cung Phu Thê")
     out = out.replace("`nen._PAIR_COMBO_MAP is trong_cung._PAIR_COMBO_MAP`", "hai mô-đun dùng chung một bảng cặp sao duy nhất")
     out = out.replace("`pair_combo_map_def_count_nen = 1`, `pair_combo_map_def_count_trong_cung = 0`", "chỉ định nghĩa đúng một lần duy nhất")
@@ -404,44 +404,49 @@ def _clean_reader_single_pass(md: str) -> str:
         r"> **Công thức:** `\1`",
         out,
     )
+    out = re.sub(
+        r"Chỉ Đạo\s+[^\n—–]{1,40}\s*[—–]\s*`?\d{2}/\d{2}/\d{4}`?",
+        "Nguyên Tắc Học Thuật",
+        out,
+    )
+    out = re.sub(r"Chỉ Đạo\s+(?:độc giả|[^\n:()]{1,28})", "Nguyên Tắc Học Thuật", out)
+    out = re.sub(r"(`0`\s+dữ liệu khách hàng đời tư)\s+[A-Z]{2}\b", r"\1", out)
     for _tok_src, _tok_dst in (
         ("engine.bat_tu.compatibility.NAP_AM_MAP", "bảng Nạp Âm chuẩn"),
         ("bat_tu.compatibility", "bảng tương hợp Bát Tự"),
+        ("la_so_mau_12_o_toan_thu_quyen4", "bảng lá mẫu 12 ô Toàn Thư Q4"),
         ("q4_phu_thi_corpus", "tập lá mẫu quyển 4"),
         ("di_ban_toan_thu", "tập dị bản Toàn Thư"),
         ("sao_noi_dung", "đoạn nội dung sao"),
         ("tu_hoa_nguon", "bảng Tứ Hóa đa nguồn"),
         ("van_han_nguon", "nguồn vận hạn"),
-        ("tan_bien_cung", "bảng luận cung (Tân Biên)"),
+        ("tan_bien_cung", "bảng luận cung (bản hiện đại đối chiếu)"),
         ("tuan_khong", "Tuần Không"),
         ("triet_khong", "Triệt Không"),
         ("an_sao", "phép an sao"),
-        ("NASA JPL de440s.bsp", "lịch thiên văn NASA JPL DE440s"),
-        ("de440s.bsp", "lịch thiên văn JPL DE440s"),
-        ("de421.bsp", "lịch thiên văn JPL DE421"),
+        ("NASA JPL de440s.bsp", "NASA JPL DE440s"),
+        ("de440s.bsp", "JPL DE440s"),
+        ("de421.bsp", "JPL DE421"),
         ("run_w2_07_blind_protocol", "giao thức kiểm định mù"),
         ("test_kiem_chung_dot_1", "bộ kiểm thử 1"),
         ("test_kiem_chung_dot_2", "bộ kiểm thử 2"),
         ("test_kiem_chung_dot_3", "bộ kiểm thử 3"),
-        ("Chỉ Đạo CEO Anh Thắng — `28/12/2026`", "Nguyên Tắc Học Thuật"),
-        ("Chỉ Đạo CEO Anh Thắng — 28/12/2026", "Nguyên Tắc Học Thuật"),
-        ("Chỉ Đạo CEO Anh Thắng", "Nguyên Tắc Học Thuật"),
-        ("Chỉ Đạo Anh Thắng — `28/12/2026`", "Nguyên Tắc Học Thuật"),
-        ("Chỉ Đạo Anh Thắng — 28/12/2026", "Nguyên Tắc Học Thuật"),
-        ("Chỉ Đạo Anh Thắng", "Nguyên Tắc Học Thuật"),
-        ("Chỉ Đạo độc giả — `28/12/2026`", "Nguyên Tắc Học Thuật"),
-        ("Chỉ Đạo độc giả — 28/12/2026", "Nguyên Tắc Học Thuật"),
-        ("Chỉ Đạo độc giả", "Nguyên Tắc Học Thuật"),
         ("28/12/2026", "12/2026"),
-        ("Tử Vi Đẩu Số Tân Biên", "bản Tân Biên đối chiếu"),
-        ("Vân Đằng Thái Thứ Lang", "tác giả sách Tân Biên"),
-        ("Thái Thứ Lang", "tác giả sách Tân Biên"),
+        ("Tử Vi Đẩu Số Tân Biên", "bản hiện đại đối chiếu"),
+        ("Tử Vi Hoàn Toàn Khoa Học", "tài liệu khảo cứu hiện đại"),
+        ("Vân Đằng Thái Thứ Lang", "học giả hiện đại"),
+        ("Thái Thứ Lang", "học giả hiện đại"),
         ("Vương Đình Chi", "tác giả phái Trung Châu"),
+        ("Tạ Phồn Trị", "học giả hiện đại"),
+        ("Hứa Hưng Trí", "học giả hiện đại"),
         ("Cụ Thiên Lương Nghiệm Lý", "tài liệu nghiệm lý đối chiếu"),
+        ("Tân Biên đối chiếu", "bản hiện đại đối chiếu"),
+        ("sách Tân Biên", "sách hiện đại đối chiếu"),
+        ("Tân Biên", "bản hiện đại đối chiếu"),
+        ("Đằng Sơn", "khảo cứu hiện đại"),
         ("Tôn Trọng `A ∩ B = ∅` — Không Tự Sửa hệ thống web", "Giữ Độc Lập Dữ Liệu Nghiên Cứu"),
         ("`A ∩ B = ∅` (`0` sửa repo web `yi`, `0` dữ liệu khách hàng đời tư, `0` khóa bí mật).", "không sửa mã nguồn web, `0` dữ liệu khách hàng đời tư, `0` khóa bí mật."),
         ("A ∩ B = ∅", "ranh giới dữ liệu độc lập"),
-        ("`0` dữ liệu khách hàng đời tư OZ", "`0` dữ liệu khách hàng đời tư"),
         ("sứ mệnh `/goal`", "nghiên cứu tổng kết"),
         ("`/goal`", "mục tiêu nghiên cứu"),
         ("(`0-LLM`, `Zero-PII`)", "(tất định, không dữ liệu cá nhân)"),
@@ -461,6 +466,7 @@ def _clean_reader_single_pass(md: str) -> str:
         ("p_Bonf_16", "p hiệu chỉnh (×16)"),
         ("p_Bonf (8)", "p hiệu chỉnh (×8)"),
         ("p_Bonf", "p hiệu chỉnh"),
+        ("α_Bonf", "α hiệu chỉnh"),
         ("AUROC", "độ phân biệt ROC"),
         ("LOOCV", "kiểm chéo từng mẫu"),
         ("Bonferroni", "hiệu chỉnh đa giả thuyết"),
@@ -470,7 +476,7 @@ def _clean_reader_single_pass(md: str) -> str:
         ("W2-04", "Chuyên đề 4"),
         ("W2-05", "Chuyên đề 5"),
         ("W2-06", "Chuyên đề 6"),
-        ("dang_son_verify", "bộ kiểm chứng Đằng Sơn"),
+        ("dang_son_verify", "bộ kiểm chứng khảo cứu hiện đại"),
         ("bo_phu_tinh.luan_bo_phu_tinh", "bộ luận phụ tinh"),
         ("bo_phu_tinh", "bộ luận phụ tinh"),
         ("nguyet_do.La", "bộ đối chiếu nguyệt độ"),
@@ -479,9 +485,72 @@ def _clean_reader_single_pass(md: str) -> str:
         ("tu_hoa_phai", "trường phái Tứ Hóa"),
         ("hoa_ky_structure", "cấu trúc Hóa Kỵ"),
         ("hoa_ky", "Hóa Kỵ"),
+        # P2: định danh snake_case nội bộ -> diễn đạt tiếng Việt tự nhiên
+        ("cach_cuc_toan_thu", "bảng cách cục Toàn Thư"),
+        ("do_sang_toan_thu_zh", "độ sáng Toàn Thư bản Hán"),
+        ("toan_thu_q3_sau", "Toàn Thư Q3 (phần sau)"),
+        ("toan_thu_q2", "Toàn Thư Q2"),
+        ("toan_thu_q3", "Toàn Thư Q3"),
+        ("toan_thu_gian_the", "Toàn Thư giản thể"),
+        ("toan_thu_ban_dich", "Toàn Thư bản dịch"),
+        ("toan_thu_zh", "Toàn Thư bản Hán"),
+        ("trung_chau_hoa_dieu", "phái Trung Châu (hóa diệu)"),
+        ("trung_chau_q1", "phái Trung Châu Q1"),
+        ("trung_chau", "phái Trung Châu"),
+        ("thien_luong", "nhánh nghiệm lý"),
+        ("dang_son", "nhánh khảo cứu hiện đại"),
+        ("mac_dinh", "mặc định"),
+        ("tan_bien", "bản hiện đại đối chiếu"),
+        ("early_zi", "giờ Tý sớm"),
+        ("late_zi", "giờ Tý muộn"),
+        ("metaphor_not_proof", "ẩn dụ không phải bằng chứng"),
+        ("atomic_questions", "câu hỏi tách lẻ"),
+        ("astro_unsat", "không khả thi theo thiên văn"),
+        ("cast_chieu_dom_kinh", "bộ tính Chiếu Đởm Kinh"),
+        ("chieu_dom_kinh_12cung_x_18sao", "bảng Chiếu Đởm Kinh 12×18"),
+        ("thien_quan_36_archetypes", "36 mẫu hình Thiên Quán"),
+        ("do_hinh_co", "đồ hình cổ"),
+        ("trang_sinh", "vòng Tràng Sinh"),
+        ("han_viet", "Hán–Việt"),
+        ("o_van_han", "ô vận hạn"),
+        ("hanh_menh", "hành mệnh"),
+        ("p_cond_180", "p điều kiện 180°"),
+        ("p_within_star", "p trong từng sao"),
+        ("p_greater", "p một phía lớn hơn"),
+        ("p_trace", "p truyền thừa"),
+        ("p_free", "p tự do"),
+        ("p_raw", "p gốc"),
+        ("p_two", "p hai phía"),
+        ("p_one", "p một phía"),
+        ("q_BH", "q hiệu chỉnh BH"),
+        ("bi_pha", "bị phá"),
+        ("dong_dang", "đồng dạng"),
+        ("goc_khi", "gốc khí"),
+        ("hop_tuoi_dau_nam", "hợp tuổi đầu năm"),
+        ("tam_hop", "tam hợp"),
+        ("nhom_sang", "nhóm sáng"),
+        ("khop_la", "khớp lá"),
+        ("luu_y", "lưu ý"),
+        ("line_id", "mã dòng"),
+        ("pal_can", "can cung"),
+        ("tam_tai", "tam tài"),
+        ("ma_dong", "mã dòng"),
+        ("an_quy", "ẩn quy"),
+        ("y_trai", "ý trái"),
+        ("ghi_chu_ban_in", "ghi chú bản in"),
+        ("am_tung_chu", "âm từng chữ"),
+        ("am_khop", "âm khớp"),
+        ("am_lech", "âm lệch"),
+        ("aux_net", "điểm phụ tinh ròng"),
+        ("an_position_mieu", "vị trí an miếu"),
     ):
         out = out.replace(_tok_src, _tok_dst)
-    out = out.replace("lịch thiên văn lịch thiên văn", "lịch thiên văn")
+    out = re.sub(r"\bBonf\b", "đa giả thuyết", out)
+    out = re.sub(r"bản\s+bản hiện đại đối chiếu", "bản hiện đại đối chiếu", out, flags=re.I)
+    out = re.sub(r"trên\s+lịch thiên văn\s+([`*_]*)NASA JPL DE440s", r"trên \1lịch thiên văn NASA JPL DE440s", out, flags=re.I)
+    out = re.sub(r"lịch thiên văn\s+([`*_]*)lịch thiên văn\b", r"\1lịch thiên văn", out, flags=re.I)
+    out = re.sub(r"hiệu chỉnh\s+([`*_]+)hiệu chỉnh\b", r"\1hiệu chỉnh", out, flags=re.I)
+    out = re.sub(r"hiệu chỉnh\s+hiệu chỉnh\b", "hiệu chỉnh", out, flags=re.I)
     out = out.replace("kết luận tổng quan hôn nhân", "tổng quan hôn nhân")
     out = out.replace("Phân bố kết luận tổng quan hôn nhân", "Phân bố tổng quan hôn nhân")
     out = out.replace("trước hôn nhân nhiều sóng gió, sau dễ ngoại tình", "tình cảm nhiều biến động trước và sau hôn nhân")

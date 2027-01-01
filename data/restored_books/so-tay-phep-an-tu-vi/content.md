@@ -14,7 +14,7 @@ Sổ tay này hệ thống hóa **86 quy tắc an sao** (kèm bảng tra công t
 | --- | --- | --- |
 | **TT** | "Tử Vi Đẩu Số Toàn Thư", bản chữ Hán, quyển 2 | Bản khắc Hán văn cổ (phạm vi công cộng) |
 | **TC** | "tài liệu đối chiếu Tam Hợp phái" quyển 1 (học giả phái Trung Châu) | Dẫn chiếu công thức & số trang in |
-| **TB** | "bản Tân Biên đối chiếu" phần 1 (học giả hiện đại) | Dẫn chiếu công thức & số trang in |
+| **TB** | "bản hiện đại đối chiếu" phần 1 (học giả hiện đại) | Dẫn chiếu công thức & số trang in |
 | **AB** | "tài liệu đối chiếu (AB)" (học giả hiện đại) | Dẫn chiếu công thức & số trang in |
 | **HS** | "tài liệu đối chiếu (HS)" (học giả hiện đại) | Dẫn chiếu công thức & số trang in |
 | **TH** | "tài liệu đối chiếu (TH)" (học giả hiện đại) | Dẫn chiếu công thức & số trang in |
@@ -30,11 +30,11 @@ Trước khi so sánh hai lá số được lập từ hai sách khác nhau, ng�
 | 1 | **Mệnh** | TC tr. 52: Phái Thấu Thiên lấy tháng theo tiết khí chứ không theo tháng âm lịch. |
 | 2 | **Cục** | TC tr. 56: Trương Khai Quyển đánh số Thủy 1, Hỏa 2, Mộc 3, Kim 4, Thổ 5. |
 | 3 | **Lộc / Quyền / Khoa / Kỵ** | TT tr. 69: Canh: Đồng hóa Khoa, Âm hóa Kỵ. Nhâm: Phủ hóa Khoa. ; TC tr. 71: Tài liệu đối chiếu phái Trung Châu: Tả Phụ, Hữu Bật không hóa Khoa. ; HS tr. 19: Canh: Âm hóa Khoa, Đồng hóa Kỵ. Nhâm: Phủ hóa Khoa. |
-| 4 | **Độ sáng mười bốn chính tinh** | TT: Hình trong quyển 2 khác "Tân Biên" ở nhiều ô; bảng độ sáng riêng của từng sách không in gộp trong sổ tay tóm lược này. |
+| 4 | **Độ sáng mười bốn chính tinh** | TT: Hình trong quyển 2 khác "bản hiện đại đối chiếu" ở nhiều ô; bảng độ sáng riêng của từng sách không in gộp trong sổ tay tóm lược này. |
 | 5 | **Thiên Khôi** | TB tr. 14: Canh đi với Tân: Khôi ở Ngọ, Việt ở Dần. ; TC tr. 71: Câu quyết chép cả hai lối; lời giải thích lấy Canh Tân ở Ngọ, Dần. ; HS tr. 18: Canh Tân: Ngọ, Dần. |
 | 6 | **Thiên Việt** | TB tr. 14: Canh đi với Tân: Khôi ở Ngọ, Việt ở Dần. ; TC tr. 71: Câu quyết chép cả hai lối; lời giải thích lấy Canh Tân ở Ngọ, Dần. ; HS tr. 18: Canh Tân: Ngọ, Dần. |
-| 7 | **Hỏa Tinh** | TT tr. 69: Chỉ nêu cung theo chi năm, không nhắc tới giờ sinh. 147 chỗ đọc được trên lá mẫu quyển 4 đều đặt đúng như thế. ; TB tr. 12: Dương nam âm nữ: Hỏa thuận, Linh nghịch; âm nam dương nữ thì đảo lại. Bản gõ lại trên mạng chép tuổi Hợi, Mão, Mùi khởi ở Dần; câu quyết và các bản đối chiếu khác đều ghi Dậu, nhiều khả năng đây là lỗi in chép. ; TH tr. 25: Như "Tân Biên"; phần lớn sách Việt theo lối này. ; AB tr. 93: Nam khởi Hỏa trước Linh sau, nữ khởi Linh trước Hỏa sau; cả hai đều đi thuận. |
-| 8 | **Linh Tinh** | TT tr. 69: Chỉ nêu cung theo chi năm, không nhắc tới giờ sinh. 147 chỗ đọc được trên lá mẫu quyển 4 đều đặt đúng như thế. ; TB tr. 12: Dương nam âm nữ: Hỏa thuận, Linh nghịch; âm nam dương nữ thì đảo lại. ; TH tr. 25: Như "Tân Biên"; phần lớn sách Việt theo lối này. ; AB tr. 93: Nam khởi Hỏa trước Linh sau, nữ khởi Linh trước Hỏa sau; cả hai đều đi thuận. |
+| 7 | **Hỏa Tinh** | TT tr. 69: Chỉ nêu cung theo chi năm, không nhắc tới giờ sinh. 147 chỗ đọc được trên lá mẫu quyển 4 đều đặt đúng như thế. ; TB tr. 12: Dương nam âm nữ: Hỏa thuận, Linh nghịch; âm nam dương nữ thì đảo lại. Bản gõ lại trên mạng chép tuổi Hợi, Mão, Mùi khởi ở Dần; câu quyết và các bản đối chiếu khác đều ghi Dậu, nhiều khả năng đây là lỗi in chép. ; TH tr. 25: Như "bản hiện đại đối chiếu"; phần lớn sách Việt theo lối này. ; AB tr. 93: Nam khởi Hỏa trước Linh sau, nữ khởi Linh trước Hỏa sau; cả hai đều đi thuận. |
+| 8 | **Linh Tinh** | TT tr. 69: Chỉ nêu cung theo chi năm, không nhắc tới giờ sinh. 147 chỗ đọc được trên lá mẫu quyển 4 đều đặt đúng như thế. ; TB tr. 12: Dương nam âm nữ: Hỏa thuận, Linh nghịch; âm nam dương nữ thì đảo lại. ; TH tr. 25: Như "bản hiện đại đối chiếu"; phần lớn sách Việt theo lối này. ; AB tr. 93: Nam khởi Hỏa trước Linh sau, nữ khởi Linh trước Hỏa sau; cả hai đều đi thuận. |
 | 9 | **Thiên Không** | TC tr. 77: Phép cổ: từ cung ấy kể giờ Tý, thuận tới giờ sinh. ; TT tr. 69: Chỉ có một sao Không, an theo giờ, chính là Địa Không. |
 | 10 | **Nguyệt Đức** | TT tr. 73: Khởi từ Tý (子). Ba sách kia đều chép Tỵ (巳), có thể do bản khắc lẫn hai chữ này, cần thêm dị bản để khẳng định. |
 | 11 | **Giải Thần** | TC tr. 88: Dùng thêm một Giải Thần theo tháng (Nguyệt Giải): tháng 1, 2 ở Thân, cứ hai tháng chuyển hai cung. |
@@ -197,10 +197,10 @@ Mỗi mục trình bày tên sao/cung, quy tắc tính toán, bảng tra công t
 
 ### 21. Độ sáng mười bốn chính tinh
 
-- **Phép tính:** Áp dụng bảng năm mức của "Tân Biên" làm chuẩn quy chiếu; hình của "Toàn Thư" dùng để đối chiếu riêng.
-- **Bảng tra / công thức:** Ma trận 14 chính tinh × 12 địa chi theo bảng 5 mức Tân Biên (đối chiếu riêng hình Toàn Thư Q2).
+- **Phép tính:** Áp dụng bảng năm mức của bản hiện đại đối chiếu làm chuẩn quy chiếu; hình của "Toàn Thư" dùng để đối chiếu riêng.
+- **Bảng tra / công thức:** Ma trận 14 chính tinh × 12 địa chi theo bảng 5 mức bản hiện đại đối chiếu (đối chiếu riêng hình Toàn Thư Q2).
 - **Nguồn đối chiếu:** TB (chưa ghi số trang)
-- **Khác biệt giữa các phái:** TT: Hình trong quyển 2 khác "Tân Biên" ở nhiều ô; bảng độ sáng riêng của từng sách không in gộp trong sổ tay tóm lược này.
+- **Khác biệt giữa các phái:** TT: Hình trong quyển 2 khác "bản hiện đại đối chiếu" ở nhiều ô; bảng độ sáng riêng của từng sách không in gộp trong sổ tay tóm lược này.
 
 ### 22. Tả Phù
 
@@ -268,7 +268,7 @@ Mỗi mục trình bày tên sao/cung, quy tắc tính toán, bảng tra công t
 - **Bảng tra / công thức:** Theo chi năm: Tý→Dần · Sửu→Mão · Dần→Sửu · Mão→Dậu · Thìn→Dần · Tỵ→Mão · Ngọ→Sửu · Mùi→Dậu · Thân→Dần · Dậu→Mão · Tuất→Sửu · Hợi→Dậu. Thuận theo giờ sinh kể từ Tý (+1/bước).
 - **Nguồn đối chiếu:** TC (tr. 74)
 - **Khẩu quyết cổ:** 寅午戌人丑卯方，申子辰人寅戌揚，巳酉丑人卯戌位，亥卯未人酉戌房
-- **Khác biệt giữa các phái:** TT tr. 69: Chỉ nêu cung theo chi năm, không nhắc tới giờ sinh. 147 chỗ đọc được trên lá mẫu quyển 4 đều đặt đúng như thế. ; TB tr. 12: Dương nam âm nữ: Hỏa thuận, Linh nghịch; âm nam dương nữ thì đảo lại. Bản gõ lại trên mạng chép tuổi Hợi, Mão, Mùi khởi ở Dần; câu quyết và các bản đối chiếu khác đều ghi Dậu, nhiều khả năng đây là lỗi in chép. ; TH tr. 25: Như "Tân Biên"; phần lớn sách Việt theo lối này. ; AB tr. 93: Nam khởi Hỏa trước Linh sau, nữ khởi Linh trước Hỏa sau; cả hai đều đi thuận.
+- **Khác biệt giữa các phái:** TT tr. 69: Chỉ nêu cung theo chi năm, không nhắc tới giờ sinh. 147 chỗ đọc được trên lá mẫu quyển 4 đều đặt đúng như thế. ; TB tr. 12: Dương nam âm nữ: Hỏa thuận, Linh nghịch; âm nam dương nữ thì đảo lại. Bản gõ lại trên mạng chép tuổi Hợi, Mão, Mùi khởi ở Dần; câu quyết và các bản đối chiếu khác đều ghi Dậu, nhiều khả năng đây là lỗi in chép. ; TH tr. 25: Như "bản hiện đại đối chiếu"; phần lớn sách Việt theo lối này. ; AB tr. 93: Nam khởi Hỏa trước Linh sau, nữ khởi Linh trước Hỏa sau; cả hai đều đi thuận.
 
 ### 32. Linh Tinh
 
@@ -276,7 +276,7 @@ Mỗi mục trình bày tên sao/cung, quy tắc tính toán, bảng tra công t
 - **Bảng tra / công thức:** Theo chi năm: Tý→Tuất · Sửu→Tuất · Dần→Mão · Mão→Tuất · Thìn→Tuất · Tỵ→Tuất · Ngọ→Mão · Mùi→Tuất · Thân→Tuất · Dậu→Tuất · Tuất→Mão · Hợi→Tuất. Thuận theo giờ sinh kể từ Tý (+1/bước).
 - **Nguồn đối chiếu:** TC (tr. 74)
 - **Khẩu quyết cổ:** 寅午戌人丑卯方，申子辰人寅戌揚，巳酉丑人卯戌位，亥卯未人酉戌房
-- **Khác biệt giữa các phái:** TT tr. 69: Chỉ nêu cung theo chi năm, không nhắc tới giờ sinh. 147 chỗ đọc được trên lá mẫu quyển 4 đều đặt đúng như thế. ; TB tr. 12: Dương nam âm nữ: Hỏa thuận, Linh nghịch; âm nam dương nữ thì đảo lại. ; TH tr. 25: Như "Tân Biên"; phần lớn sách Việt theo lối này. ; AB tr. 93: Nam khởi Hỏa trước Linh sau, nữ khởi Linh trước Hỏa sau; cả hai đều đi thuận.
+- **Khác biệt giữa các phái:** TT tr. 69: Chỉ nêu cung theo chi năm, không nhắc tới giờ sinh. 147 chỗ đọc được trên lá mẫu quyển 4 đều đặt đúng như thế. ; TB tr. 12: Dương nam âm nữ: Hỏa thuận, Linh nghịch; âm nam dương nữ thì đảo lại. ; TH tr. 25: Như "bản hiện đại đối chiếu"; phần lớn sách Việt theo lối này. ; AB tr. 93: Nam khởi Hỏa trước Linh sau, nữ khởi Linh trước Hỏa sau; cả hai đều đi thuận.
 
 ### 33. Địa Kiếp
 
@@ -613,7 +613,7 @@ Mỗi mục trình bày tên sao/cung, quy tắc tính toán, bảng tra công t
 ### 85. Cung tháng trong năm
 
 - **Phép tính:** Tháng Giêng ở Đẩu Quân của năm đang xem, rồi thuận mỗi tháng một cung.
-- **Bảng tra / công thức:** Từ cung chi năm hạn kể tháng Giêng, nghịch tới tháng sinh, tại đó kể giờ Tý rồi thuận tới giờ sinh để định Đẩu Quân (tháng Giêng của năm hạn); sau đó đếm thuận mỗi tháng 1 cung (TT/TC; riêng Tân Biên khởi từ cung Tiểu Hạn).
+- **Bảng tra / công thức:** Từ cung chi năm hạn kể tháng Giêng, nghịch tới tháng sinh, tại đó kể giờ Tý rồi thuận tới giờ sinh để định Đẩu Quân (tháng Giêng của năm hạn); sau đó đếm thuận mỗi tháng 1 cung (TT/TC; riêng bản hiện đại đối chiếu khởi từ cung Tiểu Hạn).
 - **Nguồn đối chiếu:** TT (tr. 72), TC (tr. 98)
 - **Khác biệt giữa các phái:** TB tr. 28: Khởi từ cung tiểu hạn chứ không từ Thái Tuế, và nêu ba lối để người đọc tự thử.
 

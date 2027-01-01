@@ -83,7 +83,7 @@ def test_pdf_v2_clean_reader_text_and_unicode() -> None:
     assert len(txt) > 100_000
     assert "TỬ VI THỰC CHỨNG" in txt
     # Bảo toàn bảng ánh xạ ToUnicode CMap tiếng Việt (không vỡ dấu thành 'Tân Bi n' / 'kiêủm')
-    for phrase in ("Tân Biên", "Đầy đủ", "kiểm chứng", "đối chiếu", "phương pháp"):
+    for phrase in ("đối chiếu", "Đầy đủ", "kiểm chứng", "hiện đại", "phương pháp"):
         assert phrase in txt, f"Vỡ dấu tiếng Việt trong ToUnicode PDF (thiếu {phrase!r})"
     assert len(re.findall(r"[\u4e00-\u9fff]+", txt)) >= 50
     for label, pat in _LEAK_CHECKS + _PDF_ONLY_CHECKS:

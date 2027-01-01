@@ -225,17 +225,22 @@ def _clean_reader_pass(md: str) -> str:
             ("`vi-tri-2`", "vị trí 2"),
             ("`anchored`", "đã neo số"),
             ("`counted`", "đếm nối tiếp"),
-            ("`Bonferroni α = 0,025`", "`ngưỡng hiệu chỉnh α = 0,025`"),
-            ("`Bonferroni α = 0,0125`", "`ngưỡng hiệu chỉnh α = 0,0125`"),
+            ("`Bonferroni α = 0,025`", "`hiệu chỉnh đa giả thuyết α = 0,025`"),
+            ("`Bonferroni α = 0,0125`", "`hiệu chỉnh đa giả thuyết α = 0,0125`"),
             ("`Bonferroni`", "hiệu chỉnh đa giả thuyết"),
             ("Bonferroni", "hiệu chỉnh đa giả thuyết"),
+            ("α_Bonf", "α hiệu chỉnh"),
+            ("Bonf", "đa giả thuyết"),
             ("AUROC", "độ phân biệt ROC"),
             ("LOOCV", "kiểm chéo từng mẫu"),
             ("p_Bonf", "p hiệu chỉnh"),
+            ("Dự Đoán Theo Tứ Trụ", "tài liệu Tứ Trụ hiện đại"),
+            ("Dự đoán theo Tứ trụ", "tài liệu Tứ Trụ hiện đại"),
             ("Thiệu Vĩ Hoa", "học giả hiện đại"),
             ("Thiệu Vỹ Hoa", "học giả hiện đại"),
-            ("de440s.bsp", "lịch thiên văn JPL DE440s"),
-            ("de421.bsp", "lịch thiên văn JPL DE421"),
+            ("Tân Biên", "bản hiện đại đối chiếu"),
+            ("de440s.bsp", "JPL DE440s"),
+            ("de421.bsp", "JPL DE421"),
             ("`NGU_AM_MAP[(3,4)] == NGU_AM_MAP[(11,12)]`", "bảng Ngũ Âm trùng hàng `(3,4)` và `(11,12)`"),
             ("`pan_minute()` (*Khắc Gia Kỳ Môn*)", "*Khắc Gia Kỳ Môn*"),
             ("`gpan()` (*Kim Hàm Ngọc Kính*)", "*Kim Hàm Ngọc Kính*"),
@@ -280,6 +285,10 @@ def _clean_reader_pass(md: str) -> str:
         cleaned_lines.append(ln)
 
     out = "\n".join(cleaned_lines)
+    # Khử cụm lặp kể cả khi xuyên backtick / **
+    out = re.sub(r"hiệu chỉnh\s+([`*_]+)(?:ngưỡng\s+)?hiệu chỉnh\b", r"\1ngưỡng hiệu chỉnh", out, flags=re.I)
+    out = re.sub(r"hiệu chỉnh\s+hiệu chỉnh\b", "hiệu chỉnh", out, flags=re.I)
+    out = re.sub(r"lịch thiên văn\s+([`*_]*)lịch thiên văn\b", r"\1lịch thiên văn", out, flags=re.I)
     # Loại bỏ đoạn code Python mẫu trong mục 2.1 để thân thiện với độc giả
     out = re.sub(
         r"```python\n.*?if thien_can == \"丙\".*?\n```\n?",

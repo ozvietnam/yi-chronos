@@ -121,7 +121,7 @@ Tổng xác suất kiểm trên đủ `4.096` cặp bằng **`1,0000000000`**, s
 
 ## 1. Vá Lỗi Dữ Liệu Thật: `7 / 16` Quẻ *Du Hồn / Quy Hồn* Bị Sai, Trùng Hoặc Hoán Đổi
 
-Đối chiếu trực tiếp bảng nền bảng tra *Du/Quy Hồn* gốc với quy tắc Bát Cung Kinh Phòng chuẩn (vị trí 6 Du Hồn, vị trí 7 Quy Hồn):
+Đối chiếu trực tiếp bảng tra nền *Du/Quy Hồn* gốc với quy tắc Bát Cung Kinh Phòng chuẩn (vị trí 6 Du Hồn, vị trí 7 Quy Hồn):
 
 | Nhóm | Trước vá | Sau vá (`16/16` khớp tuyệt đối quy tắc Bát Cung Kinh Phòng) |
 | --- | --- | --- |

@@ -231,6 +231,7 @@ def _clean_reader_pass(md: str) -> str:
         ):
             ln = ln.replace(src_tok, dst_tok)
         ln = re.sub(r"\b([a-z0-9_-]+)\.(?:py|json|vue)\b", r"\1", ln)
+        ln = ln.replace("bảng nền bảng tra", "bảng tra nền")
         ln = ln.replace("tỷ lệ nền (tỷ lệ nền)", "tỷ lệ nền")
         ln = ln.replace("cùng phía phía chủ", "cùng phía chủ")
         ln = ln.replace("ứng kỳ bộ ứng kỳ", "bộ ứng kỳ")
