@@ -2380,6 +2380,9 @@ const doiGio1943Note = computed(() => {
               <b>Trụ Năm</b>
               <span>{{ (noHourData.invariant_pillars?.year?.values || []).join(" / ") }}</span>
               <small v-if="noHourData.invariant_pillars?.year?.lap_xuan_transition_in_day" class="nh-alert">Rơi đúng ngày Lập Xuân</small>
+              <small v-if="noHourData.invariant_pillars?.year_nap_am_hanh_plain?.some((p) => p?.label_vi && p?.plain_role)" data-test="battu-nh-year-plain">
+                {{ noHourData.invariant_pillars.year_nap_am_hanh_plain.map((p) => p?.label_vi && p?.plain_role ? `${p.label_vi}: ${p.plain_role}` : "").filter(Boolean).join(" · ") }}
+              </small>
             </div>
             <div class="nh-card">
               <b>Trụ Tháng</b>
@@ -2389,6 +2392,9 @@ const doiGio1943Note = computed(() => {
             <div class="nh-card">
               <b>Trụ Ngày</b>
               <span>{{ (noHourData.invariant_pillars?.day?.values || []).join(" / ") }}</span>
+              <small v-if="noHourData.invariant_pillars?.day_nap_am_hanh_plain?.some((p) => p?.label_vi && p?.plain_role)" data-test="battu-nh-day-plain">
+                {{ noHourData.invariant_pillars.day_nap_am_hanh_plain.map((p) => p?.label_vi && p?.plain_role ? `${p.label_vi}: ${p.plain_role}` : "").filter(Boolean).join(" · ") }}
+              </small>
             </div>
             <div class="nh-card">
               <b>Dụng thần phổ biến</b>

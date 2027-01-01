@@ -1880,6 +1880,9 @@ describe("BatTuPanel: năm mục đời sống", () => {
       }
       if (s.includes("/api/bat-tu/khong-gio-sinh")) {
         const nh = DUONG["/api/bat-tu/khong-gio-sinh"]();
+        nh.invariant_pillars = nh.invariant_pillars || {};
+        nh.invariant_pillars.year_nap_am_hanh_plain = [{ label_vi: "Thổ", plain_role: "Giữ nền và tích lũy" }];
+        nh.invariant_pillars.day_nap_am_hanh_plain = [{ label_vi: "Thủy", plain_role: "Kết nối và thích nghi" }];
         nh.hourly_details[0].chi_gio_plain = {
           clock_range: "23:00–00:59",
           tuong_doi_song_hien_dai: "Ngủ sâu hồi phục.",
@@ -1908,6 +1911,8 @@ describe("BatTuPanel: năm mục đời sống", () => {
       h.querySelector('[data-test="btn-quet-12-canh"]').click();
       await cho();
       expect(h.querySelector('[data-test="battu-nh-medical-guard"]')?.textContent?.toLowerCase()).toContain("không thay thế chẩn đoán");
+      expect(h.querySelector('[data-test="battu-nh-year-plain"]')?.textContent).toContain("Thổ: Giữ nền và tích lũy");
+      expect(h.querySelector('[data-test="battu-nh-day-plain"]')?.textContent).toContain("Thủy: Kết nối và thích nghi");
       for (const sel of [
         '[data-test="battu-honnhan-cung-plain"]',
         '[data-test="battu-honnhan-star-plain"]',
