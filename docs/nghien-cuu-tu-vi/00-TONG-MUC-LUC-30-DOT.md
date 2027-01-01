@@ -659,3 +659,28 @@ Giữ nguyên các mục `1–4` của mốc `100` PR ở trên để tương th
 - **Nền dân số `n=1000` (`tai_lap_nguong_thanh_troc.py`, `seed=2027`, `1950-01-01..2020-12-31`, `default_none_for_cast_105.85E_display`):** `mean_thanh_ratio=0.5929`, `sd=0.1655`, `p25=0.4956`, `p50=0.5928`, `p75=0.7065`, `counterbalance_pct=90.8%`, `vo_chinh_dieu_menh_pct=16.8%`, `tuan_triet_menh_pct=27.2%`.
 - **`data/tu_vi/goc_khi.json`:** giữ trung thực **`76`** mục chưa dẫn (`chua_ro=15, nguoc=31, so_dem=19, di_kem=11`); **`63/63`** Định Lý Gốc (`14` nhãn, `min=3`); **`31/31`** Hình Tượng Hiện Đại (`14` + `13` + `4`); **`GIU = {}`**.
 - **Độ sạch kiểm thử:** `0` dòng trạng thái tạm của PR cũ tồn đọng trong toàn tệp; `tests/test_dot78_openapi_zero_leaks_full.py` xanh trở lại; `3` snapshot lịch sử cũ (`dot_4`, `dot_49`, `dot_98`) giữ nguyên làm chứng cứ mốc trước (chênh lệch thực tế đều theo hướng cải thiện: `goc_khi` `465 -> 487`, `cuc_delta_missed` `4 -> 0`).
+
+## 26. Mốc `360` PR, Đồng Bộ Giờ Mặt Trời Toàn Cầu, Sanitize 422 Toàn App & Xác Thực Sống `kinhdich.online`
+
+> **Quy ước kiểm đếm:** `353` (Mục 25) `+ 7` PR chuỗi `yi-tu-vi` đã gộp (`#1752, #1753, #1754, #1759, #1765, #1766, #1769`) `= 360` PR đã gộp; **`85`** chuyên khảo (`01..85`); **`47`** ấn phẩm PDF A4 mới (`831` trang, **`17.852.458 B`** — kế thừa từ Mục 14–25). Trên `origin/main @ 0e26ee13f`, Docker nhúng tường minh **`265` PDF công cộng** (`_extract_embedded_pdf_copies`, giữ nguyên **`35` layer Stage 2**).
+
+### 26.1. Danh sách `+7` PR mới đã gộp (`#1752..#1769`)
+
+| PR | Đợt | Commit gộp (`main`) | Nội dung chính |
+| ---: | ---: | --- | --- |
+| `#1752` | 358 | `03cbd492d` | Cập nhật Tổng Mục Lục Mục 25 (mốc `353` PR, `257` PDF Docker, nền `n=1000`) & khóa `test_dot358_index_353.py`. |
+| `#1753` | 359 | `e13b1660a` | Đồng bộ Giờ Mặt Trời thật & `ADR-0040` cho `POST /api/tu-vi/cap-truc` qua `_BirthGeoRequest` dùng chung với `/holistic-verify` (`1990-08-14T10:50` Phú Yên đổi đúng sang `Tham Lang và Vũ Khúc`). |
+| `#1754` | 360 | `c4ca4429d` | Chuẩn hóa khoảng trắng/ký tự ẩn/dấu gạch nối Unicode (`\u00a0`, `\u200b`, `\u2010-\u2015`, `\u2212`, `\uff0c/\uff0e/\uff0f`) ở `core/true_solar_time.py:_norm()` (`10/10` mẫu sao chép Word/PDF/Zalo). |
+| `#1759` | 361 | `2aabd2f2d` | Sửa `holistic_verifier.py` không neo nhầm kinh độ Hà Nội `105.85°E` khi múi giờ quốc tế thiếu địa lý (xóa lệch giả tới `±11` giờ cho `UTC`, `Asia/Tokyo`, `Etc/GMT-8`, `America/New_York`). |
+| `#1765` | 362 | `4b7f145e2` | Đồng bộ tỉnh/thành chọn ở `HolisticTuViPanel.vue` sang `CapTrucPanel.vue` qua `TuVi3LayerPanel.vue` (guard trim no-op, retry `503`, `alive` unmount, test emit trực tiếp). |
+| `#1766` | 363 | `c98dfa2c8` | Handler `RequestValidationError` toàn cục ở `api/main.py`: sanitize trước `jsonable_encoder`, chặn `NaN`/`Infinity`/`-Infinity`, non-UTF-8 `bytes`/`bytearray`, dict key `NaN`, lồng sâu `> 64` → trả `HTTP 422` thay vì `500`. |
+| `#1769` | 364 | `0e26ee13f` | `_std_meridian_for_gio()` trong `core/true_solar_time.py` ưu tiên `dt.utcoffset()`, bọc `doi_gio.mui_dung(dt, tz)` xanh cổng `ADR-0040`, quấn kinh độ quanh `180°` (sửa lệch `2` giờ `Asia/Tokyo` + `139.69°E` `Mùi -> Ngọ` và `1` giờ `Etc/GMT-8` + `109.3°E` `Ngọ -> Tỵ`). |
+
+### 26.2. Xác thực sống trên `https://kinhdich.online` & bàn giao liên viện
+- **`/api/health`:** `200`; **`POST /api/tu-vi/holistic-verify` (`birth_longitude: NaN`):** `422` (`#1766`).
+- **`POST /api/tu-vi/holistic-verify` (`1965-05-15T10:30`, `"TP. Hồ Chí Minh"`):** `lon_deg=106.7, solar_datetime=1965-05-15T09:40` (`#1737` + `#1744`).
+- **`POST /api/tu-vi/holistic-verify` (`1990-08-14T10:50`, `"America/New_York"`):** `lon_deg=-60.0, longitude_offset_min=0.0, Tỵ` (`#1759`).
+- **`POST /api/tu-vi/cap-truc` (`1990-08-14T10:50`, `"Tỉnh Phú Yên"`):** `Mệnh và Thân đồng cung (Tham Lang và Vũ Khúc)` (`#1753`).
+- **Frontend `assets/index-89VfeClS.js` → `TuVi3LayerPanel-UjD1EUeW.js`:** xác nhận chứa `htv-province`, `province-change`, `birth_province`, `Đỉnh núi đá đứng riêng` (`#1765`).
+- **`data/tu_vi/goc_khi.json`:** giữ trung thực **`76`** mục chưa dẫn (`chua_ro=15, nguoc=31, so_dem=19, di_kem=11`); **`GIU = {}`**.
+- **Bàn giao liên viện `[NO-ACK]`:** đã báo `oz/yi-bat-tu` 2 lỗi nền ngoài phạm vi `yi-tu-vi` (`engine/bat_tu/cast.py:96` chưa qua `gio_mat_troi()` và `engine/bat_tu/holistic_verifier.py:157` chưa quấn vòng khi `UTC+13`).
