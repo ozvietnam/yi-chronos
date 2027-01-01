@@ -85,6 +85,13 @@ async function loadCharts() {
     if (tuviResp.la_so) tuviChart.value = tuviResp.la_so;
     if (cdkResp.status === 'ok') cdkChart.value = cdkResp;
     if (evalResp.status === 'ok') cdkEval.value = evalResp;
+    if (!birth) {
+      error.value = "Hồ sơ thiếu ngày giờ sinh đầy đủ nên chưa thể lập lá số TVĐS để so sánh chéo.";
+    } else if (!tuviResp.la_so) {
+      error.value = tuviResp.reason || tuviResp.message || "Chưa lập được lá số TVĐS để so sánh.";
+    } else if (cdkResp.status !== 'ok') {
+      error.value = cdkResp.reason || cdkResp.message || "Chưa lập được lá số Chiếu Đởm Kinh để so sánh.";
+    }
   } catch (e) {
     if (seq !== loadSeq) return;
     error.value = String(e?.message || e);
