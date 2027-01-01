@@ -15,7 +15,7 @@ CACH_CUC_DATA_PATH = resolve_tu_vi_data("chieu_dom_kinh_cach_cuc.json")
 
 
 def _load_cach_cuc_dict() -> dict:
-    with CACH_CUC_DATA_PATH.open() as f:
+    with CACH_CUC_DATA_PATH.open(encoding="utf-8") as f:
         return json.load(f)
 
 
@@ -26,7 +26,7 @@ def _is_star_in_mieu(star: str, branch: str) -> bool:
     p = resolve_tu_vi_data("nhap_cot_tien_kinh_tong_doan.json")
     if not p.exists():
         return False
-    with p.open() as f:
+    with p.open(encoding="utf-8") as f:
         nc = json.load(f)
     # Map sao short → full name
     NAME_MAP = {

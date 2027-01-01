@@ -37,7 +37,7 @@ def load_concepts() -> dict[str, dict]:
     try:
         return json.loads(path.read_text(encoding="utf-8"))
     except Exception as e:
-        logger.error(f"failed to load concepts: {e}")
+        logger.error("failed to load concepts (%s)", type(e).__name__)
         return {}
 
 

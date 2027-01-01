@@ -1070,7 +1070,7 @@ def van_han_luan(person: dict, tang: str, *, want_llm: bool = True, **kw) -> dic
     try:
         out["luan"] = _luan_llm(blk, la_so, birth, gender)
     except Exception as e:  # LLM lỗi → vẫn trả block tất định, KHÔNG chặn
-        out["luan_error"] = str(e)[:120]
+        out["luan_error"] = type(e).__name__
     return out
 
 
