@@ -170,6 +170,9 @@ function printReport() {
 
             <h3>Nạp âm</h3>
             <p><b>{{ report.section_1_tu_tru.nap_am.name }}</b> ({{ report.section_1_tu_tru.nap_am.hanh }}). Đây là tên hành của năm sinh theo vòng sáu mươi năm.</p>
+            <p v-if="report.section_1_tu_tru.nap_am.plain_dual?.plain_label && report.section_1_tu_tru.nap_am.plain_dual?.tuong_doi_song_hien_dai" class="lo-source" data-test="lifeoverview-napam-plain">
+              <b>Đời thường 2027 ({{ report.section_1_tu_tru.nap_am.plain_dual.plain_label }}):</b> {{ String(report.section_1_tu_tru.nap_am.plain_dual.tuong_doi_song_hien_dai).replace(/\.+$/, "") }}.{{ report.section_1_tu_tru.nap_am.plain_dual.dieu_tiet ? ` ${report.section_1_tu_tru.nap_am.plain_dual.dieu_tiet}` : "" }}
+            </p>
 
             <h3>Năm hành trong tám chữ</h3>
             <div class="hanh-bars">
@@ -198,6 +201,12 @@ function printReport() {
               <div class="dm-image">{{ report.section_2_day_master.stem_profile.image }}</div>
               <p class="dm-personality">{{ report.section_2_day_master.stem_profile.personality }}</p>
             </div>
+            <p v-if="report.section_2_day_master.plain_dual?.plain_label && report.section_2_day_master.plain_dual?.tuong_doi_song_hien_dai" class="lo-source" data-test="lifeoverview-dm-plain">
+              <b>Nhật Chủ đời thường ({{ report.section_2_day_master.plain_dual.plain_label }}):</b> {{ String(report.section_2_day_master.plain_dual.tuong_doi_song_hien_dai).replace(/\.+$/, "") }}.{{ report.section_2_day_master.plain_dual.dieu_tiet ? ` ${report.section_2_day_master.plain_dual.dieu_tiet}` : "" }}
+            </p>
+            <p v-if="report.section_2_day_master.seasonal_bridge?.bat_tu_imagery?.title_vi" class="lo-source" data-test="lifeoverview-bridge">
+              <b>Khí hậu mùa sinh (10×12):</b> {{ report.section_2_day_master.seasonal_bridge.bat_tu_imagery.title_vi }}.{{ report.section_2_day_master.seasonal_bridge.chu_dich?.full_name_vi ? ` Chu Dịch: ${report.section_2_day_master.seasonal_bridge.chu_dich.full_name_vi}.` : "" }}{{ report.section_2_day_master.seasonal_bridge.dong_y_nhip_song?.medical_guard_vi ? ` ${report.section_2_day_master.seasonal_bridge.dong_y_nhip_song.medical_guard_vi}` : "" }}
+            </p>
 
             <h3>Năm hành đối với bạn</h3>
             <ul class="vai-list">
@@ -209,6 +218,9 @@ function printReport() {
           <section class="lo-section">
             <h2>{{ report.section_3_dung_than.title }}</h2>
             <p v-for="c in report.section_3_dung_than.loi" :key="c">{{ c }}</p>
+            <p v-if="report.section_3_dung_than.plain_dual?.plain_label && report.section_3_dung_than.plain_dual?.tuong_doi_song_hien_dai" class="lo-source" data-test="lifeoverview-dungthan-plain">
+              <b>{{ report.section_3_dung_than.plain_dual.plain_label }}:</b> {{ String(report.section_3_dung_than.plain_dual.tuong_doi_song_hien_dai).replace(/\.+$/, "") }}.{{ report.section_3_dung_than.plain_dual.dieu_tiet ? ` ${report.section_3_dung_than.plain_dual.dieu_tiet}` : "" }}
+            </p>
             <p v-if="report.section_3_dung_than.source_ref" class="lo-source">Nguồn: {{ report.section_3_dung_than.source_ref }}</p>
           </section>
 
