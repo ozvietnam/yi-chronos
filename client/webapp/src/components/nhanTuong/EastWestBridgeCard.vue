@@ -788,6 +788,17 @@ const BRIDGES = [
     westView: "Tính cách hiện qua lựa chọn lúc khó khăn và việc làm thực tế; ví von đúng giúp nhớ lâu và hiểu nhẹ.",
     action: "Hôm nay gửi một lời nhận xét chân thành, sáng rõ và nâng đỡ tinh thần cho chính mình hoặc người thân.",
   },
+  {
+    id: "tri-bac-du-newman",
+    short: "Lặng lẽ & Ân cần",
+    eastSource: "Trang Tử · Tri Bắc Du",
+    eastQuote: "“Trời đất có vẻ đẹp lớn mà không khoe lời; chỉnh ngay dáng hình, gom ánh nhìn vững một hướng thì hài hòa tự đến.”",
+    eastView: "Càng nhìn vào thói quen nhỏ hằng ngày càng thấy rõ sự thật; mọi trạng thái luôn đổi thay chứ không đóng khung cố định.",
+    westSource: "John Henry Newman (1873)",
+    westQuote: "“Người lịch thiệp là người không bao giờ làm tổn thương ai và luôn thận trọng trước khi suy diễn động cơ người khác.”",
+    westView: "Rèn thói quen tư duy tổng thể, điềm tĩnh và công bằng; tránh tin đồn thổi để giữ tâm sáng nhẹ.",
+    action: "Hôm nay ngồi ngay ngắn, thả lỏng vai khi nói chuyện và chọn cách hiểu thiện lành nhất cho một người đang ít cười.",
+  },
 ];
 
 const selectedId = ref("fold");
