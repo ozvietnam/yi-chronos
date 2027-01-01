@@ -6180,7 +6180,17 @@
     "branch": "Ngọ",
     "represents": [
      "tổ tiên"
-    ]
+    ],
+    "plain_dual": {
+     "code": "tru_nam",
+     "group": "bon_cung",
+     "classical_name": "Trụ năm",
+     "plain_label": "Gốc rễ & nền văn hóa đầu đời",
+     "tuong_thien_nhien": "Tầng đá nền sâu dưới lòng đất nâng đỡ cả khu rừng",
+     "tuong_doi_song_hien_dai": "Môi trường gia đình mở rộng, thói quen gốc và ấn tượng xã hội ban đầu",
+     "dieu_tiet": "Nhìn nhận nền tảng xuất phát như dữ kiện bối cảnh, không phải giới hạn mãi mãi.",
+     "epistemic_note_vi": "Sơ đồ mối quan hệ trong sách cổ phản ánh nếp gia đình xưa để tham khảo cách tương tác — không dùng để đoán thọ yểu, giới tính con cái, ly tán hay phán xét người thân."
+    }
    },
    {
     "pillar": "month",
@@ -6190,7 +6200,17 @@
     "represents": [
      "cha mẹ",
      "anh chị em"
-    ]
+    ],
+    "plain_dual": {
+     "code": "tru_thang",
+     "group": "bon_cung",
+     "classical_name": "Trụ tháng",
+     "plain_label": "Môi trường học – làm & thời tiết sinh",
+     "tuong_thien_nhien": "Mùa khí hậu định hình nhịp sinh trưởng chủ đạo của tán lá",
+     "tuong_doi_song_hien_dai": "Bối cảnh nghề nghiệp, đội nhóm và giai đoạn tuổi trẻ rèn tay nghề",
+     "dieu_tiet": "Chọn môi trường làm việc ăn nhịp với khí hậu tháng sinh để đỡ tốn sức.",
+     "epistemic_note_vi": "Sơ đồ mối quan hệ trong sách cổ phản ánh nếp gia đình xưa để tham khảo cách tương tác — không dùng để đoán thọ yểu, giới tính con cái, ly tán hay phán xét người thân."
+    }
    },
    {
     "pillar": "day",
@@ -6200,7 +6220,17 @@
     "represents": [
      "mình",
      "vợ hoặc chồng"
-    ]
+    ],
+    "plain_dual": {
+     "code": "tru_ngay",
+     "group": "bon_cung",
+     "classical_name": "Trụ ngày",
+     "plain_label": "Tâm điểm bản thân & mái nhà gần",
+     "tuong_thien_nhien": "Thân chính của cây giữ trực tiếp cán cân giữa rễ và cành",
+     "tuong_doi_song_hien_dai": "Cốt lõi tính cách hằng ngày và cách gắn kết với người thân cận nhất",
+     "dieu_tiet": "Chăm sóc nhịp nghỉ cá nhân trước khi gánh thêm kỳ vọng của người khác.",
+     "epistemic_note_vi": "Sơ đồ mối quan hệ trong sách cổ phản ánh nếp gia đình xưa để tham khảo cách tương tác — không dùng để đoán thọ yểu, giới tính con cái, ly tán hay phán xét người thân."
+    }
    },
    {
     "pillar": "hour",
@@ -6209,7 +6239,17 @@
     "branch": "Thìn",
     "represents": [
      "con cái"
-    ]
+    ],
+    "plain_dual": {
+     "code": "tru_gio",
+     "group": "bon_cung",
+     "classical_name": "Trụ giờ",
+     "plain_label": "Thành quả dài hạn & chặng về sau",
+     "tuong_thien_nhien": "Đợt quả chín cuối mùa để lại hạt giống cho vụ mới",
+     "tuong_doi_song_hien_dai": "Ước muốn riêng tư, di sản công việc và nhịp sống nửa sau cuộc đời",
+     "dieu_tiet": "Nuôi dần thói quen bền vững từ hôm nay thay vì đợi đến muộn mới chỉnh hướng.",
+     "epistemic_note_vi": "Sơ đồ mối quan hệ trong sách cổ phản ánh nếp gia đình xưa để tham khảo cách tương tác — không dùng để đoán thọ yểu, giới tính con cái, ly tán hay phán xét người thân."
+    }
    }
   ],
   "relations": [
@@ -6234,6 +6274,16 @@
     "afflictions": [],
     "loi_sach": "Thiên tài là cha, chính ấn là mẹ, trong dự đoán ứng nghiệm rất chuẩn.",
     "trang": 433,
+    "plain_dual": {
+     "code": "cha",
+     "group": "quan_he",
+     "classical_name": "Cha",
+     "plain_label": "Điểm tựa định hướng & nguồn lực",
+     "tuong_thien_nhien": "Dãy núi xa chắn gió giúp thung lũng có mốc hướng rõ ràng",
+     "tuong_doi_song_hien_dai": "Vai trò người dẫn đường thực tế, mở khung an toàn và nguyên tắc sống",
+     "dieu_tiet": "Lắng nghe kinh nghiệm thực tiễn nhưng vẫn tự chọn nhịp đi riêng của bản thân.",
+     "epistemic_note_vi": "Sơ đồ mối quan hệ trong sách cổ phản ánh nếp gia đình xưa để tham khảo cách tương tác — không dùng để đoán thọ yểu, giới tính con cái, ly tán hay phán xét người thân."
+    },
     "narrative": "**Cha**: sách xét qua thiên tài («Thiên tài là cha, chính ấn là mẹ, trong dự đoán ứng nghiệm rất chuẩn.», tr. 433). Trong lá: Quý tàng trong chi giờ Thìn (thiên tài)."
    },
    {
@@ -6248,6 +6298,16 @@
     "afflictions": [],
     "loi_sach": "Thiên tài là cha, chính ấn là mẹ, trong dự đoán ứng nghiệm rất chuẩn.",
     "trang": 433,
+    "plain_dual": {
+     "code": "me",
+     "group": "quan_he",
+     "classical_name": "Mẹ",
+     "plain_label": "Mạch nuôi dưỡng & tiếp sức tinh thần",
+     "tuong_thien_nhien": "Lớp đất phù sa giữ ẩm bền giúp mầm non không khô khi đổi mùa",
+     "tuong_doi_song_hien_dai": "Không gian chăm sóc cảm xúc và trạm sạc bình tĩnh trong gia đình",
+     "dieu_tiet": "Giữ sự biết ơn ấm áp đi kèm ranh giới tự lập lành mạnh khi trưởng thành.",
+     "epistemic_note_vi": "Sơ đồ mối quan hệ trong sách cổ phản ánh nếp gia đình xưa để tham khảo cách tương tác — không dùng để đoán thọ yểu, giới tính con cái, ly tán hay phán xét người thân."
+    },
     "narrative": "**Mẹ**: sách xét qua chính ấn («Thiên tài là cha, chính ấn là mẹ, trong dự đoán ứng nghiệm rất chuẩn.», tr. 433). Trong lá: không có sao này, cả trên can lẫn trong chi."
    },
    {
@@ -6294,6 +6354,16 @@
     "afflictions": [],
     "loi_sach": "có người lấy ngang vai, kiếp tài, kình dương là anh em",
     "trang": 454,
+    "plain_dual": {
+     "code": "anh_chi_em",
+     "group": "quan_he",
+     "classical_name": "Anh chị em",
+     "plain_label": "Nhóm đồng trang lứa & chia sẻ",
+     "tuong_thien_nhien": "Hàng cây mọc cạnh nhau cùng đón nắng và cùng chịu gió lớn",
+     "tuong_doi_song_hien_dai": "Bạn đồng hành cùng thế hệ dễ hợp tác lẫn cạnh tranh tích cực",
+     "dieu_tiet": "Rõ ràng phần việc và nguồn lực chung để tình cảm bền dài hơn.",
+     "epistemic_note_vi": "Sơ đồ mối quan hệ trong sách cổ phản ánh nếp gia đình xưa để tham khảo cách tương tác — không dùng để đoán thọ yểu, giới tính con cái, ly tán hay phán xét người thân."
+    },
     "narrative": "**Anh chị em**: sách xét qua tỷ kiên, kiếp tài («có người lấy ngang vai, kiếp tài, kình dương là anh em», tr. 454). Trong lá: Kỷ tàng trong chi năm Ngọ (tỷ kiên); can tháng Kỷ (tỷ kiên); can giờ Mậu (kiếp tài); Mậu tàng trong chi giờ Thìn (kiếp tài)."
    },
    {
@@ -6334,6 +6404,16 @@
     "afflictions": [],
     "loi_sach": "Chính quan hoặc thất sát là chồng, chi ngày là sao chồng.",
     "trang": 464,
+    "plain_dual": {
+     "code": "ban_doi",
+     "group": "quan_he",
+     "classical_name": "Bạn đời",
+     "plain_label": "Người đồng hành gần nhất",
+     "tuong_thien_nhien": "Hai nhánh rễ quấn vừa vặn giữ cho cả tán cây vững trước bão",
+     "tuong_doi_song_hien_dai": "Đối tác đời sống cùng chia sẻ nhịp sinh hoạt, trách nhiệm và mục tiêu",
+     "dieu_tiet": "Trò chuyện thẳng thắn bằng nhu cầu đời thường thay vì áp nhãn hợp hay xung cố định.",
+     "epistemic_note_vi": "Sơ đồ mối quan hệ trong sách cổ phản ánh nếp gia đình xưa để tham khảo cách tương tác — không dùng để đoán thọ yểu, giới tính con cái, ly tán hay phán xét người thân."
+    },
     "narrative": "**Chồng**: sách xét qua chính quan, thất sát («Chính quan hoặc thất sát là chồng, chi ngày là sao chồng.», tr. 464). Trong lá: Ất tàng trong chi tháng Mão (thất sát); Ất tàng trong chi ngày Mão (thất sát); Ất tàng trong chi giờ Thìn (thất sát)."
    },
    {
@@ -6357,6 +6437,16 @@
     "afflictions": [],
     "loi_sach": "Nữ mà thực nhiều, quan ít là chồng suy, con vượng.",
     "trang": 502,
+    "plain_dual": {
+     "code": "con_cai",
+     "group": "quan_he",
+     "classical_name": "Con cái",
+     "plain_label": "Thế hệ tiếp nối & thành quả tạo ra",
+     "tuong_thien_nhien": "Những chồi xanh vươn mới trên nền thân cây đã dày năm tuổi",
+     "tuong_doi_song_hien_dai": "Sản phẩm tâm huyết, dự án dài hạn hoặc người trẻ mình dìu dắt",
+     "dieu_tiet": "Chừa không gian tự thử sai thay vì kỳ vọng quá nặng theo khuôn cũ.",
+     "epistemic_note_vi": "Sơ đồ mối quan hệ trong sách cổ phản ánh nếp gia đình xưa để tham khảo cách tương tác — không dùng để đoán thọ yểu, giới tính con cái, ly tán hay phán xét người thân."
+    },
     "narrative": "**Con**: sách xét qua thực thần, thương quan («Nữ mà thực nhiều, quan ít là chồng suy, con vượng.», tr. 502). Trong lá: can năm Canh (thương quan)."
    }
   ],

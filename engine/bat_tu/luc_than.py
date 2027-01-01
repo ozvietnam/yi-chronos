@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import unicodedata
 
+from .luc_than_plain import luc_than_plain_pair
 from .so_doi_song import SACH, TEN_TRU, BoiCanh, goi_muc
 from .thap_than import thap_than_of
 
@@ -102,6 +103,7 @@ def analyze_luc_than(bat_tu_state: dict) -> dict:
             "so_lo": len(lo), "so_tang": len(vt) - len(lo), "strength": tinh_trang,
             "afflictions": [],
             "loi_sach": cau, "trang": trang,
+            "plain_dual": luc_than_plain_pair(ten),
             "narrative": (
                 f"**{ten}**: sách xét qua {', '.join(t.lower() for t in cac_than)} («{cau}», tr. {trang}). Trong lá: "
                 + ("; ".join(v["mo_ta"] for v in vt) if vt else "không có sao này, cả trên can lẫn trong chi") + "."),
@@ -123,7 +125,8 @@ def analyze_luc_than(bat_tu_state: dict) -> dict:
             "cung": {pos: BON_CUNG_NHAP_MON[pos] for pos in ("year", "month", "day", "hour")}},
         "pillar_overview": [
             {"pillar": pos, "label": f"Trụ {TEN_TRU[pos]}", "stem": pillars[pos]["stem"], "branch": pillars[pos]["branch"],
-             "represents": BON_CUNG[pos]} for pos in ("year", "month", "day", "hour")],
+             "represents": BON_CUNG[pos], "plain_dual": luc_than_plain_pair(f"Trụ {TEN_TRU[pos]}")}
+            for pos in ("year", "month", "day", "hour")],
         "relations": relations,
         "cha_me": goi_muc(bat_tu_state, "cha_me", bc, "chương 12 «Cha mẹ»"),
         "to_nghiep": goi_muc(bat_tu_state, "to_nghiep", bc, "chương 13 «Tổ nghiệp của ông cha»"),
