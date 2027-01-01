@@ -6,9 +6,10 @@ và chỉ xuất hiện ở Tầng 3 (`classical_ref_tier3`).
 """
 from __future__ import annotations
 
+import unicodedata
 from typing import Any
 
-from .constants import EARTHLY_BRANCHES, HEAVENLY_STEMS, STEM_ELEMENT
+from .constants import HEAVENLY_STEMS, STEM_ELEMENT
 
 # Bảng tên hình ảnh tự nhiên đời thường cho 10 thiên can (Nhật Chủ)
 STEM_NATURE_META: dict[str, dict[str, str]] = {
@@ -70,7 +71,7 @@ _REGULATION_MATRIX: dict[str, tuple[tuple[str, tuple[str, ...], str], ...]] = {
     ),
     "Ất": (
         ("nắng ấm vừa đủ để mầm mềm vươn đúng hướng", ("hỏa", "thủy"), "Cỏ non đầu xuân còn gặp gió lạnh, cần hơi ấm khích lệ bước đầu."),
-        ("dòng sương dịu và điểm tựa nhỏ để dây leo gọn", ("thủy", "hỏa"), "Giữa xuân xanh mượt, dễ lan nhiều phía nên cần nhịp chọn lọc."),
+        ("dòng sương dịu và điểm tựa nhỏ để giàn cây gọn gàng", ("thủy", "hỏa"), "Giữa xuân xanh mượt, dễ lan nhiều phía nên cần nhịp chọn lọc."),
         ("nền đất thoáng ấm giúp hoa không đọng ẩm", ("hỏa", "thủy"), "Cuối xuân trời nhiều hơi nước, cần nắng nhẹ để bung sắc."),
         ("giọt sương sớm và gió mát giữ lá mềm khỏi cháy nắng", ("thủy", "mộc"), "Đầu hè nóng sớm, thân cỏ mỏng cần nghỉ ngắn giữa trưa."),
         ("mạch nước mát đều tay để giữ độ tươi bền suốt hè", ("thủy", "kim"), "Giữa hè nắng gay gắt, hoa cỏ dễ mất sức nếu cứ chạy nhanh."),
@@ -85,7 +86,7 @@ _REGULATION_MATRIX: dict[str, tuple[tuple[str, tuple[str, ...], str], ...]] = {
     "Bính": (
         ("hồ nước trong phản chiếu nắng để ánh sáng dịu mắt", ("thủy", "mộc"), "Đầu xuân nắng đang lên, còn dễ gặp gió lạnh xen kẽ."),
         ("mặt nước rộng và không gian thoáng để nắng lan đều", ("thủy", "kim"), "Giữa xuân tươi sáng, năng lượng dồi dào dễ nhiệt tình quá tay."),
-        ("mạch nước mát lọc bớt hơi mù ẩm cuối xuân", ("thủy", "mộc"), "Cuối xuân trời ẩm đục, ánh nắng cần điểm nhấn để đỡ tản mát."),
+        ("mạch nước mát lọc bớt hơi mù dày đặc", ("thủy", "mộc"), "Cuối xuân trời ẩm đục, ánh nắng cần điểm nhấn để đỡ tản mát."),
         ("dòng sông mát rộng để cân lại sức nóng đang dâng", ("thủy", "kim"), "Đầu hè nắng mạnh, nhịp nhanh dễ khiến mọi thứ chóng nóng."),
         ("biển nước dịu mát và khoảng dừng đúng lúc giữa trưa", ("thủy", "kim"), "Giữa hè nắng đỉnh điểm, tiết chế nhịp giúp ánh sáng bền hơn chói."),
         ("cơn gió hồ mát và bóng cây dịu cơn oi chiều", ("thủy", "kim"), "Cuối hè không khí hầm đặc, cần hạ nhiệt để đầu óc sáng rõ."),
@@ -105,8 +106,8 @@ _REGULATION_MATRIX: dict[str, tuple[tuple[str, tuple[str, ...], str], ...]] = {
         ("làn gió chiều mát dịu cơn hầm bí quanh gian đèn", ("thủy", "kim"), "Cuối hè oi ẩm, cần lọc bớt áp lực lặt vặt."),
         ("mầm củi khô sạch và khung sắt gọn để đèn giữ chuẩn", ("mộc", "kim"), "Đầu thu dịu mát, ánh đèn sáng sâu và rất hợp rà soát."),
         ("nhiên liệu gỗ nhẹ đều tay giữ ấm trước sương lạnh", ("mộc", "hỏa"), "Giữa thu khí lạnh xuống nhanh, dễ thấy cô độc nếu thiếu sẻ chia."),
-        ("chút ẩm nhẹ và góc ấm chắn gió hanh cuối thu", ("mộc", "thủy"), "Cuối thu trời khô ráo, nên giữ nhiệt vừa phải tránh căng."),
-        ("tấm bình phong gỗ khô giữ ngọn lửa giữa mưa đầu đông", ("mộc", "hỏa"), "Đầu đông lạnh ẩm, ánh đèn nhỏ rất cần môi trường bảo vệ."),
+        ("chút ẩm nhẹ và góc ấm chắn gió hanh", ("mộc", "thủy"), "Cuối thu trời khô ráo, nên giữ nhiệt vừa phải tránh căng."),
+        ("tấm bình phong gỗ khô giữ ngọn lửa giữa cơn mưa", ("mộc", "hỏa"), "Đầu đông lạnh ẩm, ánh đèn nhỏ rất cần môi trường bảo vệ."),
         ("than ấm cháy bền trong đêm dài giá buốt", ("mộc", "hỏa"), "Giữa đông rét đậm, sự kiên nhẫn và nguồn ấm thân quen là chỗ dựa."),
         ("nhành củi mới phơi khô chuẩn bị bừng sáng sang xuân", ("mộc", "hỏa"), "Cuối đông ẩm buốt, giữ đều ngọn lửa nhỏ là đã đủ vững."),
     ),
@@ -120,9 +121,9 @@ _REGULATION_MATRIX: dict[str, tuple[tuple[str, tuple[str, ...], str], ...]] = {
         ("hơi nắng ấm vừa đủ cùng khe nước nhẹ giữ đất tươi", ("hỏa", "thủy"), "Đầu thu mát dần, núi đá dịu lại và dễ làm việc dài hơi."),
         ("dòng nước trong kết hợp ánh ấm nhẹ để đất không rời", ("hỏa", "thủy"), "Giữa thu khô lạnh, cần giữ kết nối mềm thay vì thu mình."),
         ("mạch nước tưới nhẹ và cây xanh giúp sườn thu đỡ cằn", ("thủy", "mộc"), "Cuối thu hanh khô, sức bền vẫn lớn nhưng cần làm mềm nhịp."),
-        ("nắng ấm sưởi mặt đá xua tan khí rét ẩm đầu đông", ("hỏa", "mộc"), "Đầu đông lạnh ẩm, có động lực rõ ràng sẽ đỡ trì hoãn."),
+        ("nắng ấm sưởi mặt đá xua tan khí buốt", ("hỏa", "mộc"), "Đầu đông lạnh ẩm, có động lực rõ ràng sẽ đỡ trì hoãn."),
         ("ánh nắng mùa đông kéo dài để tan sương giá quanh núi", ("hỏa", "mộc"), "Giữa đông rét sâu, đất đá đóng cứng cần hơi ấm từ cộng đồng."),
-        ("tia ấm sớm và rãnh thoáng nước đón nắng cuối đông", ("hỏa", "mộc"), "Cuối đông ẩm lạnh, nền rất vững chỉ chờ thêm nhiệt khởi động."),
+        ("tia ấm sớm và rãnh thoáng nước mở lối đón nắng", ("hỏa", "mộc"), "Cuối đông ẩm lạnh, nền rất vững chỉ chờ thêm nhiệt khởi động."),
     ),
     "Kỷ": (
         ("nắng sớm hong nhẹ và rãnh nước gọn nuôi mầm vườn", ("hỏa", "thủy"), "Đầu xuân đất vườn còn lạnh ẩm, cần ấm dần để dễ bén."),
@@ -136,21 +137,21 @@ _REGULATION_MATRIX: dict[str, tuple[tuple[str, tuple[str, ...], str], ...]] = {
         ("nước tưới vừa đủ cho đất khỏi hanh rời cuối mùa", ("thủy", "hỏa"), "Cuối thu gió khô, cần chăm chút sức khỏe nền."),
         ("tia nắng ấm giữ độ tơi cho mảnh vườn qua mưa rét", ("hỏa", "mộc"), "Đầu đông lạnh ẩm, hơi ấm thân tình giúp lòng yên ổn."),
         ("hơi ấm đều như nắng trưa đông hong khô lớp sương dày", ("hỏa", "mộc"), "Giữa đông giá rét, giữ nhịp sinh hoạt ấm là điều quý nhất."),
-        ("ánh nắng đầu năm len xuống mặt đất ẩm chờ gieo", ("hỏa", "mộc"), "Cuối đông ẩm buốt, đất vẫn giàu dưỡng chất chờ thời điểm mở."),
+        ("ánh nắng đầu năm hong ấm mặt luống chờ gieo", ("hỏa", "mộc"), "Cuối đông ẩm buốt, đất vẫn giàu dưỡng chất chờ thời điểm mở."),
     ),
     "Canh": (
         ("lửa rèn vừa tay và dòng nước nguội đúng nhịp định hình", ("hỏa", "thủy"), "Đầu xuân khí ấm dần, kim loại thô dễ sắc nhưng cần khuôn rõ."),
         ("nhiệt rèn gọn gàng để tạo lưỡi bén mà không quá tay", ("hỏa", "kim"), "Giữa xuân cây cỏ rậm, sức cắt mạnh dễ làm tổn phần mềm."),
         ("đất thoáng cùng lửa nhẹ giúp kim loại giữ độ sáng", ("hỏa", "mộc"), "Cuối xuân ẩm nặng, dễ bám gỉ nếu không làm mới thói quen."),
-        ("mạch nước mát giữ thép nguội đều giữa mùa nóng đầu hè", ("thủy", "thổ"), "Đầu hè nóng mạnh, dễ căng cứng nếu đẩy tốc độ suốt ngày."),
+        ("mạch nước mát giữ thép nguội đều giữa ngày nắng cao", ("thủy", "thổ"), "Đầu hè nóng mạnh, dễ căng cứng nếu đẩy tốc độ suốt ngày."),
         ("dòng nước lạnh vừa đủ làm dịu sức nung giữa trưa hè", ("thủy", "thổ"), "Giữa hè nhiệt đỉnh, kim loại dễ mềm mỏi khi thiếu khoảng nghỉ."),
         ("cơn mưa mát rửa sạch bụi nóng và giúp thép lấy độ dẻo", ("thủy", "kim"), "Cuối hè oi khô, tiết chế phản ứng nhanh sẽ giữ thế cân bằng."),
         ("ngọn lửa rèn tinh gọn giúp khối thép thô ra dáng chuẩn", ("hỏa", "mộc"), "Đầu thu khí kim rất rõ, dễ dứt khoát nhưng cần ấm áp đồng hành."),
         ("hơi lửa ấm và nước cân giúp lưỡi sắc khỏi giòn gãy", ("hỏa", "thủy"), "Giữa thu lạnh sắc, rèn thêm sự mềm dẻo sẽ đi xa hơn."),
-        ("dòng nước mát lau dịu độ khô ráo của gió cuối thu", ("thủy", "mộc"), "Cuối thu đất khô, dễ tự khắt khe quá mức."),
+        ("dòng nước mát lau dịu cơn gió khô ráo", ("thủy", "mộc"), "Cuối thu đất khô, dễ tự khắt khe quá mức."),
         ("lửa ấm sưởi đều và đất khô giúp kim không nhiễm lạnh ẩm", ("hỏa", "thổ"), "Đầu đông giá ẩm, nghỉ đủ và có mục tiêu rõ giúp bật lại."),
         ("ánh lửa bền làm tan sương giá phủ trên mặt thép lạnh", ("hỏa", "thổ"), "Giữa đông rét sâu, đừng nén cảm xúc quá lâu."),
-        ("hơi ấm lò rèn dịu dần đón không khí thoáng cuối đông", ("hỏa", "mộc"), "Cuối đông lạnh ẩm, chuẩn bị kế hoạch gọn chờ sang xuân."),
+        ("hơi ấm lò rèn dịu dần đón luồng khí thoáng mới", ("hỏa", "mộc"), "Cuối đông lạnh ẩm, chuẩn bị kế hoạch gọn chờ sang xuân."),
     ),
     "Tân": (
         ("mặt nước trong rửa sạch bụi xuân để ánh ngọc sáng rõ", ("thủy", "hỏa"), "Đầu xuân còn se lạnh, cần nhẹ nhàng để không mất độ tinh."),
@@ -159,7 +160,7 @@ _REGULATION_MATRIX: dict[str, tuple[tuple[str, tuple[str, ...], str], ...]] = {
         ("mạch nước mát giữ độ bóng mượt khi nắng hè rát dần", ("thủy", "thổ"), "Đầu hè nóng tăng, dễ khó chịu khi bị thúc ép gấp."),
         ("suối lạnh tinh khiết hạ nhiệt giữ bề mặt khỏi rạn nứt", ("thủy", "thổ"), "Giữa hè nắng đỉnh, ưu tiên môi trường mát và yên tĩnh."),
         ("làn nước sạch xua đi hơi oi hầm giữ vẻ tinh gọn", ("thủy", "kim"), "Cuối hè nóng bí, chắt lọc điều cốt lõi sẽ nhẹ đầu."),
-        ("nước trong phản ánh ánh thu tạo độ sáng sắc mà dịu", ("thủy", "hỏa"), "Đầu thu khí mát trong, rất hợp hoàn thiện công việc tỉ mỉ."),
+        ("mặt nước trong soi sắc thu tạo độ sáng sắc mà dịu", ("thủy", "hỏa"), "Đầu thu khí mát trong, rất hợp hoàn thiện công việc tỉ mỉ."),
         ("dòng nước nhẹ và chút nắng ấm giữ ngọc khỏi lạnh khô", ("thủy", "hỏa"), "Giữa thu sắc lạnh, mềm mỏng với chính mình sẽ bền hơn."),
         ("nguồn ẩm nhỏ làm sáng lại mặt đá giữa gió hanh", ("thủy", "mộc"), "Cuối thu hanh ráo, cần giảm bớt tự phê bình quá gắt."),
         ("tia nắng ấm dịu và nước sạch giữ độ trong giữa mùa lạnh", ("hỏa", "thủy"), "Đầu đông rét ẩm, không khí ấm lòng giúp sáng ý hơn."),
@@ -171,36 +172,33 @@ _REGULATION_MATRIX: dict[str, tuple[tuple[str, tuple[str, ...], str], ...]] = {
         ("tia nắng ấm soi mặt nước và hàng cây hai bên bờ", ("hỏa", "mộc"), "Giữa xuân nước êm rộng, dễ ôm đồm nhiều nhánh cùng lúc."),
         ("đập thoáng giữ dòng sạch và ánh nắng đều hong sương", ("mộc", "hỏa"), "Cuối xuân trời ẩm nặng, lọc bớt việc phụ để dòng chảy nhanh."),
         ("mạch ngầm mát sâu và rặng cây râm chống bốc hơi nắng hè", ("thủy", "kim"), "Đầu hè nóng tăng, mặt sông rộng nhưng dễ hao sức âm thầm."),
-        ("mạch ngầm nửa đêm tiếp sức cho sông lớn khỏi cạn giữa nắng gắt", ("thủy", "kim"), "Giữa hè nắng đỉnh, cần khoảng nghỉ sâu để nạp lại nội lực."),
-        ("cơn mưa đầu nguồn bổ sung nước mát qua tháng oi khô", ("thủy", "kim"), "Cuối hè hầm bí, giảm bớt cam kết dàn trải để giữ độ sâu."),
+        ("mạch ngầm nửa đêm tiếp sức để dòng không cạn", ("thủy", "kim"), "Giữa hè nắng đỉnh, cần khoảng nghỉ sâu để nạp lại nội lực."),
+        ("cơn mưa đầu nguồn bổ sung nước mát giải nhiệt", ("thủy", "kim"), "Cuối hè hầm bí, giảm bớt cam kết dàn trải để giữ độ sâu."),
         ("kênh rạch thông thoáng cùng nắng nhẹ để nước trong xanh", ("hỏa", "mộc"), "Đầu thu nước dồi dào, rất hợp kết nối và mở đường mới."),
         ("mạch nước sạch và bờ vững giữ nhịp chảy qua thu lạnh", ("hỏa", "thổ"), "Giữa thu se lạnh, dòng mạnh nhưng nên đi có trọng tâm."),
-        ("nắng dịu và bến nghỉ gọn giúp dòng cuối thu êm ả", ("hỏa", "mộc"), "Cuối thu khô ráo, giữ sức cho chặng đông sắp tới."),
+        ("nắng dịu và bến nghỉ gọn giúp dòng chảy thêm êm ả", ("hỏa", "mộc"), "Cuối thu khô ráo, giữ sức cho chặng đông sắp tới."),
         ("tia nắng ấm xuyên mây tan giá buốt trên mặt sông đầy", ("hỏa", "thổ"), "Đầu đông rét ẩm, dễ trầm lắng nếu thiếu hơi ấm tinh thần."),
         ("ánh nắng trưa đông rọi ấm và bờ đá vững chắn gió bấc", ("hỏa", "thổ"), "Giữa đông nước lạnh sâu, cần người đồng hành sưởi ấm nhịp."),
-        ("luồng gió ấm cuối đông đánh tan váng băng chuẩn bị trẩy nước", ("hỏa", "mộc"), "Cuối đông lạnh ẩm, nội lực dồi dào chờ ngày mở lối mới."),
+        ("luồng gió ấm đánh tan váng băng chuẩn bị khai dòng", ("hỏa", "mộc"), "Cuối đông lạnh ẩm, nội lực dồi dào chờ ngày mở lối mới."),
     ),
     "Quý": (
         ("hơi nắng ấm nâng sương nhẹ thành cơn mưa dịu nuôi mầm", ("hỏa", "kim"), "Đầu xuân khí còn lạnh, giọt mưa nhỏ cần thêm chút phấn khởi."),
         ("mạch gió thoáng giữ hơi ẩm thành dòng suối trong", ("kim", "hỏa"), "Giữa xuân mưa phùn dày, sắp xếp gọn gàng giúp tâm trí rõ."),
         ("nắng dịu tan sương mù để nguồn nước chảy liền mạch", ("hỏa", "kim"), "Cuối xuân ẩm nặng, tránh giữ quá nhiều lo nghĩ âm ỉ."),
         ("dòng suối nguồn mát lạnh tiếp sức giữa tiết nắng sớm", ("thủy", "kim"), "Đầu hè nóng mạnh, mưa sương mong manh dễ mau cạn sức."),
-        ("mạch nước đá mát sâu giữ khe suối khỏi khô trưa hè", ("thủy", "kim"), "Giữa hè nắng gắt, tuyệt đối cần nhịp nghỉ ngắn đều đặn."),
+        ("mạch nước đá mát sâu giữ nguồn nước khỏi cạn trưa hè", ("thủy", "kim"), "Giữa hè nắng gắt, tuyệt đối cần nhịp nghỉ ngắn đều đặn."),
         ("cơn mưa rào mát đều nối lại mạch ẩm giữa ngày oi", ("thủy", "kim"), "Cuối hè khô nóng, giảm tải việc gấp giúp lòng dịu lại."),
         ("nguồn nước trong ổn định và nắng dịu qua gió thu đầu mùa", ("hỏa", "thủy"), "Đầu thu khí mát thuận, trực giác tinh tế và dễ lắng nghe."),
         ("tia nắng ấm giữ giọt sương thu khỏi đông lạnh", ("hỏa", "thủy"), "Giữa thu se lạnh, cần môi trường thân thiện tránh khép kín."),
-        ("làn ẩm nhỏ và nắng nhẹ cuối thu nuôi mạch suối êm", ("thủy", "hỏa"), "Cuối thu hanh ráo, giữ thói quen uống đủ và ngủ sớm."),
-        ("ánh nắng ấm làm tan hơi buốt đầu đông trên mặt khe", ("hỏa", "thổ"), "Đầu đông lạnh ẩm, chia sẻ suy nghĩ giúp lòng nhẹ hơn."),
+        ("làn ẩm nhỏ và nắng nhẹ nuôi mạch suối êm", ("thủy", "hỏa"), "Cuối thu hanh ráo, giữ thói quen uống đủ và ngủ sớm."),
+        ("ánh nắng ấm làm tan hơi buốt trên mặt khe", ("hỏa", "thổ"), "Đầu đông lạnh ẩm, chia sẻ suy nghĩ giúp lòng nhẹ hơn."),
         ("tia nắng trưa ấm áp xua tan lớp băng mỏng mặt suối", ("hỏa", "thổ"), "Giữa đông rét đậm, sự hiện diện ấm áp quan trọng hơn lý lẽ."),
-        ("nắng sớm đón cuối đông hóa sương băng thành nước nguồn", ("hỏa", "mộc"), "Cuối đông ẩm lạnh, từng bước nhỏ đều đặn mở sang mùa mới."),
+        ("nắng sớm khơi ấm hóa băng giá thành nước nguồn", ("hỏa", "mộc"), "Cuối đông ẩm lạnh, từng bước nhỏ đều đặn mở sang mùa mới."),
     ),
 }
 
-_ELEMENTS_IN_ORDER = ("mộc", "hỏa", "thổ", "kim", "thủy")
-
-
 def _clean_choice(value: str, valid: tuple[str, ...], field: str) -> str:
-    txt = str(value or "").strip()
+    txt = unicodedata.normalize("NFC", str(value or "")).strip()
     if txt not in valid:
         raise ValueError(f"{field} không hợp lệ: {value!r}")
     return txt

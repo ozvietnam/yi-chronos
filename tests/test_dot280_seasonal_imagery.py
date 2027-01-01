@@ -59,6 +59,13 @@ def test_zero_fortune_telling_zero_snake_case_zero_modern_authors() -> None:
         assert "giữa giữa" not in it["title_vi"].lower(), it["title_vi"]
         assert "giữa đầu" not in it["title_vi"].lower(), it["title_vi"]
         assert "giữa cuối" not in it["title_vi"].lower(), it["title_vi"]
+        assert "trẩy nước" not in it["title_vi"].lower(), it["title_vi"]
+        words = re.findall(r"[a-zà-ỹđ]+", it["title_vi"].lower())
+        adj = [words[i] for i in range(len(words) - 1) if words[i] == words[i + 1]]
+        assert not adj, f"Adjacent duplicate in {it['day_stem']}/{it['month_branch']}: {adj} -> {it['title_vi']}"
+        bigrams = [" ".join(words[i : i + 2]) for i in range(len(words) - 1)]
+        dup_bg = sorted({b for b in bigrams if bigrams.count(b) > 1})
+        assert not dup_bg, f"Duplicate bigram in {it['day_stem']}/{it['month_branch']}: {dup_bg} -> {it['title_vi']}"
         assert len(it["supporting_elements"]) >= 1
         for el in it["supporting_elements"]:
             assert el in FIVE_ELEMENTS
