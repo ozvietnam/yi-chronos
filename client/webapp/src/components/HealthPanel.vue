@@ -242,7 +242,7 @@ const sk = computed(() => data.value?.suc_khoe_sau);
             <p><b>Tạng nền nên chăm sóc:</b> {{ cauNoiData.hai_mat.tu_vi_CAI_GI.tang }}</p>
             <p class="hp-muted">Ưu tiên nghỉ ngơi, ăn ngủ điều độ và thăm khám định kỳ khi cơ thể có dấu hiệu khác thường.</p>
             <p v-if="cauNoiData.hai_mat.tu_vi_CAI_GI.thoi_diem_sao" class="hp-warn-inline">
-              ⚑ Nhịp năm này có điểm cần giữ gìn sức khỏe hơn bình thường.
+              ⚑ Lá số nền có điểm cần giữ gìn sức khỏe hơn khi vận tới.
             </p>
             <details class="hp-tier3" data-tier="3">
               <summary>Đối chiếu cổ thư (tham khảo học thuật, không phải chẩn đoán y khoa)</summary>
@@ -892,10 +892,13 @@ const sk = computed(() => data.value?.suc_khoe_sau);
   margin-top: 6px;
   color: var(--read-text);
 }
-.hp-base-rate-drawer { margin: 10px 0; }
-.hp-base-rate-drawer > summary {
+.hp-base-rate-drawer,
+.hp-tier3 { margin: 10px 0; }
+.hp-base-rate-drawer > summary,
+.hp-tier3 > summary {
   cursor: pointer; font-size: 0.88em; font-weight: 600;
   color: var(--read-text-dim); padding: 4px 0;
 }
-.hp-base-rate-drawer > summary:focus-visible { outline: 2px solid var(--read-link); outline-offset: 2px; border-radius: 3px; }
+.hp-base-rate-drawer > summary:focus-visible,
+.hp-tier3 > summary:focus-visible { outline: 2px solid var(--read-link); outline-offset: 2px; border-radius: 3px; }
 </style>
