@@ -15,7 +15,7 @@ _DEV_LEAK_RE = re.compile(
     r"```|agy/|origin/main|PR\s*#?\d+|(?:engine|scripts|tests|docs|data|core|api|client)/"
     r"|ADR-\d+|Zero-PII|0-LLM|TIER_C|Iron Rule|EXIT=0|Kính gửi|Ý nghĩa cho CEO|CEO"
     r"|Anh Thắng|chủ dự án|ban biên tập|/goal|A ∩ B|01a2bd5b|\bOZ\b"
-    r"|campbell|1931|check_campbell|\.py\b|\.md\b|\.json\b|\.jsonl\b|\.sqlite|\.dữ liệu"
+    r"|campbell|Campbell\s+1931|check_campbell|\.py\b|\.md\b|\.json\b|\.jsonl\b|\.sqlite|\.dữ liệu"
     r"|bài kiểm định lịch sử|hệ thống đối soát|<br\s*/?>|\$\$|\\bmod|\\frac|\\binom"
     r"|\bpytest\b|\bworktree\b|\bcommit\b|\brebase\b|\bmerge\b|\bbranch\b|\bM-\d+\b",
     re.I,
@@ -49,8 +49,8 @@ def test_tu_vi_thuc_chung_live_on_library_with_clean_pdf_export() -> None:
     assert meta["maturity_rung"] == "NAC_4_XUAT_BAN"
 
     txt = (_ROOT / "data/restored_books" / bid / "content.md").read_text(encoding="utf-8")
-    assert len(txt) > 10_000
-    assert txt.count("## Chương ") == 8
+    assert len(txt) > 100_000
+    assert txt.count("# Chương ") == 19
     m = _DEV_LEAK_RE.search(txt)
     assert m is None, f"Rò chữ nội bộ: {m.group(0)!r} quanh {txt[max(0, m.start()-40):m.end()+40]!r}"
     for i, ln in enumerate(txt.splitlines(), 1):

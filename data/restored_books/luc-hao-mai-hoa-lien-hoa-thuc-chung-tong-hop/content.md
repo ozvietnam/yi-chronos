@@ -173,7 +173,7 @@ Quét trọn lưới **`24 × 24 = 576`** cặp số (số tay phải, số tay 
 1. **Chỉ đúng `192 / 384` (`50,00%`) bộ `(Thượng, Hạ, Hào)` đạt được bằng hai số gieo tay:** do bất biến chẵn–lẻ `(Thượng + Hạ) cùng chẵn–lẻ với hào động` đúng trên toàn bộ **`192/192`** hạt giống.
 2. **Độ hoàn thành chuỗi `100,00%`:**
    - Trên `192` hạt giống gieo tay: **`192/192` (hoàn thành trọn chuỗi)**, chia đều tuyệt đối **`64` mỗi loại**: `1` đợt (`5` không–thời sự), `2` đợt (`9` không–thời sự), `3` đợt (`13` không–thời sự). Tổng **`1.728`** không–thời sự (**`1.536`** hậu đề, trung bình **`9,00`** không–thời sự/lần gieo).
-   - Trên trọn `384` bộ toán học `(1..8) × (1..8) × (1..6)`: **`384/384` hoàn thành** (`128` đợt `1`, `128` đợt `2`, `128` đợt `3`).
+   - Trên trọn `384` bộ toán học `(1..8) × (1..8) × (1..6)`: **`384/384` hoàn thành** (`128` loại 1 lượt gieo, `128` loại 2 lượt gieo, `128` loại 3 lượt gieo).
 
 ---
 
@@ -222,7 +222,7 @@ Toàn bộ `10` lĩnh vực (`6` mục nhóm cơ bản + `4` mục nhóm mở r�
 
 ---
 
-## 5. Khuyến Nghị Thực Dụng Cho Sản Phẩm (Đợt Sau)
+## 5. Khuyến Nghị Thực Dụng Cho Sản Phẩm (Bản Kế Tiếp)
 
 1. **Làm dịu câu chữ mang tính định mệnh trên bộ câu luận sự Liên Hoa:** hơn một nửa lần gieo ngẫu nhiên (`52,60%`) bị gắn `"Bất thành / bất thường"`, gần `1/3` (`32,29%`) bị gắn `"Hiếm con / muộn con"` hay `"Học vấn hạn chế"`, và `14,58%` bị gắn `"Bệnh nặng, ít cơ may"` dù đây chỉ là tỷ lệ nền hình học của *Hổ Quái*.
 2. **Xử lý nhánh chết điều kiện cả hai cùng mang nhãn chủ:** ghi chú minh bạch hoặc tách rõ điều kiện kiểm định để tránh để quy tắc không bao giờ kích hoạt trong mã nguồn.

@@ -38,7 +38,7 @@ _INTRO_MD = """## Về ấn bản Tổng tập v1.0
 | **3. Toàn vẹn bảng khởi số & định lý `0/144`** | **`749/749`** cặp `初刻 ↔ 正刻` đối cực chuẩn; lưu niên `1..80` đủ **`1.600/1.600`**; *Tiên Thiên Mệnh Số* trùng *Cung Mệnh* Bát Tự **`0/144`** | Hai môn dùng hai quy tắc lịch khác nhau; không thể ghép cưỡng bức bằng tên gọi. |
 | **4. Thiên lệch Khảo Khắc `60` Hoa Giáp** | `4/8` hạ quái (`Cấn = 25/60`), chỉ **`27/64` quẻ**, **`0/60`** cung Khảm (Thủy); *Dần/Thân/Dậu* **`0/60`**, *Tỵ/Ngọ/Hợi* **`30/60` (`50,00%`, `χ² = 36,40`)** | Tỷ lệ khớp ngẫu nhiên với ít nhất 1 trong 2 phụ huynh là **`23/144 = 15,97%`**. |
 | **5. Thiên văn Kỳ Môn vs 2 phái định cục** | Lệch *JPL DE440s* trung bình **`18,72` giây** (cực đại `-57,11` giây); *Sách Bổ* và *Đặt Nhuận* lệch nhau **`39,35%`** số bàn | Thiên văn chuẩn xác cao, nhưng phải luôn ghi rõ phái định cục đang dùng. |
-| **6. Kiểm định mù `N = 100` danh nhân** | Thiết Bản **`p = 0,5897`**; Kỳ Môn **`0/4`** chỉ số vượt *Bonferroni* (`p = 0,27–0,62`) | Các chỉ số cổ truyền không có năng lực dự báo vượt ngẫu nhiên trên mẫu kiểm. |
+| **6. Kiểm định mù `N = 100` danh nhân** | Thiết Bản **`p = 0,5897`**; Kỳ Môn **`0/4`** chỉ số vượt *ngưỡng hiệu chỉnh đa giả thuyết* (`p = 0,27–0,62`) | Các chỉ số cổ truyền không có năng lực dự báo vượt ngẫu nhiên trên mẫu kiểm. |
 
 ## Cấu trúc 4 chương
 
@@ -225,6 +225,17 @@ def _clean_reader_pass(md: str) -> str:
             ("`vi-tri-2`", "vị trí 2"),
             ("`anchored`", "đã neo số"),
             ("`counted`", "đếm nối tiếp"),
+            ("`Bonferroni α = 0,025`", "`ngưỡng hiệu chỉnh α = 0,025`"),
+            ("`Bonferroni α = 0,0125`", "`ngưỡng hiệu chỉnh α = 0,0125`"),
+            ("`Bonferroni`", "hiệu chỉnh đa giả thuyết"),
+            ("Bonferroni", "hiệu chỉnh đa giả thuyết"),
+            ("AUROC", "độ phân biệt ROC"),
+            ("LOOCV", "kiểm chéo từng mẫu"),
+            ("p_Bonf", "p hiệu chỉnh"),
+            ("Thiệu Vĩ Hoa", "học giả hiện đại"),
+            ("Thiệu Vỹ Hoa", "học giả hiện đại"),
+            ("de440s.bsp", "lịch thiên văn JPL DE440s"),
+            ("de421.bsp", "lịch thiên văn JPL DE421"),
             ("`NGU_AM_MAP[(3,4)] == NGU_AM_MAP[(11,12)]`", "bảng Ngũ Âm trùng hàng `(3,4)` và `(11,12)`"),
             ("`pan_minute()` (*Khắc Gia Kỳ Môn*)", "*Khắc Gia Kỳ Môn*"),
             ("`gpan()` (*Kim Hàm Ngọc Kính*)", "*Kim Hàm Ngọc Kính*"),

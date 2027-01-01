@@ -10,16 +10,16 @@ Sổ tay này hệ thống hóa **86 quy tắc an sao** (kèm bảng tra công t
 
 ## Chương 1. Ký hiệu 8 nguồn sách đối chiếu
 
-| Mã | Tên sách & tác giả / bản khắc | Ghi chú |
+| Mã | Tên sách / tài liệu đối chiếu | Ghi chú |
 | --- | --- | --- |
 | **TT** | "Tử Vi Đẩu Số Toàn Thư", bản chữ Hán, quyển 2 | Bản khắc Hán văn cổ (phạm vi công cộng) |
-| **TC** | "Trung Châu Tử Vi Đẩu Số, Tam Hợp phái" quyển 1 (Vương Đình Chi) | Dẫn chiếu công thức & số trang in |
-| **TB** | "Tử Vi Đẩu Số Tân Biên" phần 1 (Vân Đằng Thái Thứ Lang) | Dẫn chiếu công thức & số trang in |
-| **AB** | "Tử Vi Áo Bí biện chứng học" (Hà Lạc Dã Phu) | Dẫn chiếu công thức & số trang in |
-| **HS** | "Tử Vi Hàm Số" (Nguyễn Phát Lộc) | Dẫn chiếu công thức & số trang in |
-| **TH** | "Tử Vi Thực Hành" (Dịch Lý Huyền Cơ) | Dẫn chiếu công thức & số trang in |
-| **ML** | "Tử Vi Đẩu Số quyển thượng, Mệnh lý" | Dẫn chiếu công thức & số trang in |
-| **DS** | "Tử Vi Hoàn Toàn Khoa Học" tập 2 (Đằng Sơn) | Dẫn chiếu công thức & số trang in |
+| **TC** | "tài liệu đối chiếu Tam Hợp phái" quyển 1 (học giả phái Trung Châu) | Dẫn chiếu công thức & số trang in |
+| **TB** | "bản Tân Biên đối chiếu" phần 1 (học giả hiện đại) | Dẫn chiếu công thức & số trang in |
+| **AB** | "tài liệu đối chiếu (AB)" (học giả hiện đại) | Dẫn chiếu công thức & số trang in |
+| **HS** | "tài liệu đối chiếu (HS)" (học giả hiện đại) | Dẫn chiếu công thức & số trang in |
+| **TH** | "tài liệu đối chiếu (TH)" (học giả hiện đại) | Dẫn chiếu công thức & số trang in |
+| **ML** | "tài liệu đối chiếu Mệnh lý quyển thượng" | Dẫn chiếu công thức & số trang in |
+| **DS** | "tài liệu đối chiếu (DS)" tập 2 (học giả hiện đại) | Dẫn chiếu công thức & số trang in |
 
 ## Chương 2. Tổng hợp 23 điểm khác biệt giữa các phái
 
@@ -29,7 +29,7 @@ Trước khi so sánh hai lá số được lập từ hai sách khác nhau, ng�
 | --- | --- | --- |
 | 1 | **Mệnh** | TC tr. 52: Phái Thấu Thiên lấy tháng theo tiết khí chứ không theo tháng âm lịch. |
 | 2 | **Cục** | TC tr. 56: Trương Khai Quyển đánh số Thủy 1, Hỏa 2, Mộc 3, Kim 4, Thổ 5. |
-| 3 | **Lộc / Quyền / Khoa / Kỵ** | TT tr. 69: Canh: Đồng hóa Khoa, Âm hóa Kỵ. Nhâm: Phủ hóa Khoa. ; TC tr. 71: Vương Đình Chi: Tả Phụ, Hữu Bật không hóa Khoa. ; HS tr. 19: Canh: Âm hóa Khoa, Đồng hóa Kỵ. Nhâm: Phủ hóa Khoa. |
+| 3 | **Lộc / Quyền / Khoa / Kỵ** | TT tr. 69: Canh: Đồng hóa Khoa, Âm hóa Kỵ. Nhâm: Phủ hóa Khoa. ; TC tr. 71: Tài liệu đối chiếu phái Trung Châu: Tả Phụ, Hữu Bật không hóa Khoa. ; HS tr. 19: Canh: Âm hóa Khoa, Đồng hóa Kỵ. Nhâm: Phủ hóa Khoa. |
 | 4 | **Độ sáng mười bốn chính tinh** | TT: Hình trong quyển 2 khác "Tân Biên" ở nhiều ô; bảng độ sáng riêng của từng sách không in gộp trong sổ tay tóm lược này. |
 | 5 | **Thiên Khôi** | TB tr. 14: Canh đi với Tân: Khôi ở Ngọ, Việt ở Dần. ; TC tr. 71: Câu quyết chép cả hai lối; lời giải thích lấy Canh Tân ở Ngọ, Dần. ; HS tr. 18: Canh Tân: Ngọ, Dần. |
 | 6 | **Thiên Việt** | TB tr. 14: Canh đi với Tân: Khôi ở Ngọ, Việt ở Dần. ; TC tr. 71: Câu quyết chép cả hai lối; lời giải thích lấy Canh Tân ở Ngọ, Dần. ; HS tr. 18: Canh Tân: Ngọ, Dần. |
@@ -38,7 +38,7 @@ Trước khi so sánh hai lá số được lập từ hai sách khác nhau, ng�
 | 9 | **Thiên Không** | TC tr. 77: Phép cổ: từ cung ấy kể giờ Tý, thuận tới giờ sinh. ; TT tr. 69: Chỉ có một sao Không, an theo giờ, chính là Địa Không. |
 | 10 | **Nguyệt Đức** | TT tr. 73: Khởi từ Tý (子). Ba sách kia đều chép Tỵ (巳), có thể do bản khắc lẫn hai chữ này, cần thêm dị bản để khẳng định. |
 | 11 | **Giải Thần** | TC tr. 88: Dùng thêm một Giải Thần theo tháng (Nguyệt Giải): tháng 1, 2 ở Thân, cứ hai tháng chuyển hai cung. |
-| 12 | **Lưu Hà** | TB tr. 19: Đinh ở Thìn, Canh ở Thân. ; TH tr. 26: Đinh ở Thìn, Canh ở Thân. ; HS tr. 18: Canh ở Mão, Tân ở Thìn; Thiên Lương cũng vậy. |
+| 12 | **Lưu Hà** | TB tr. 19: Đinh ở Thìn, Canh ở Thân. ; TH tr. 26: Đinh ở Thìn, Canh ở Thân. ; HS tr. 18: Canh ở Mão, Tân ở Thìn; tài liệu đối chiếu khác cũng vậy. |
 | 13 | **Thiên Trù** | TB tr. 19: Quý ở Tuất. ; AB tr. 91: Quý ở Tuất. ; TH tr. 26: Quý ở Tuất. |
 | 14 | **Văn Tinh** | HS tr. 18: Nhâm ở Dậu. |
 | 15 | **Thiên Quý** | TC tr. 92: Đếm thuận tới ngày sinh rồi lùi một cung. |
@@ -46,9 +46,9 @@ Trước khi so sánh hai lá số được lập từ hai sách khác nhau, ng�
 | 17 | **Thiên Sứ** | TC tr. 91: Âm nam dương nữ thì đổi chỗ: Thiên Thương ở Tật Ách, Thiên Sứ ở Nô Bộc. |
 | 18 | **Vòng Thái Tuế** | TC tr. 94: Cùng cách an, tên khác: Hối Khí, Quán Sách, Tiểu Hao, Thiên Đức, Bệnh Phù thay cho Thiếu Dương, Thiếu Âm, Tử Phù, Phúc Đức, Trực Phù. |
 | 19 | **Vòng Trường Sinh** | TT tr. 72: Nam đi thuận, nữ đi nghịch, không kể âm dương. |
-| 20 | **Mệnh chủ** | TC tr. 92: Vương Đình Chi theo "Toàn Tập": lấy chi của năm sinh. |
+| 20 | **Mệnh chủ** | TC tr. 92: Tài liệu đối chiếu phái Trung Châu theo "Toàn Tập": lấy chi của năm sinh. |
 | 21 | **Đại hạn** | TT tr. 74: Dương nam âm nữ khởi ở Phụ Mẫu, âm nam dương nữ khởi ở Huynh Đệ. ; TB tr. 25: Nhắc cả lối khởi ở cung bên cạnh, nói thường dùng lối khởi ở Mệnh vì chính xác hơn. |
-| 22 | **Tiểu hạn** | TC tr. 97: Lục Bân Triệu và Vương Đình Chi không dùng tiểu hạn, chỉ dùng lưu niên. |
+| 22 | **Tiểu hạn** | TC tr. 97: hai tài liệu đối chiếu phái Trung Châu không dùng tiểu hạn, chỉ dùng lưu niên. |
 | 23 | **Cung tháng trong năm** | TB tr. 28: Khởi từ cung tiểu hạn chứ không từ Thái Tuế, và nêu ba lối để người đọc tự thử. |
 
 ## Chương 3. Toàn bộ 86 quy tắc an sao chuẩn
@@ -193,7 +193,7 @@ Mỗi mục trình bày tên sao/cung, quy tắc tính toán, bảng tra công t
 - **Phép tính:** Theo can năm sinh. Ba can Mậu, Canh, Nhâm các sách chép không như nhau nên người học cần ghi rõ đang theo bảng Tứ Hóa của phái nào.
 - **Bảng tra / công thức:** Bảng quy ước theo 10 thiên can năm sinh và theo trường phái (không in gộp toàn bộ bảng trong sổ tay tóm lược).
 - **Nguồn đối chiếu:** TC (tr. 69), HS (tr. 19)
-- **Khác biệt giữa các phái:** TT tr. 69: Canh: Đồng hóa Khoa, Âm hóa Kỵ. Nhâm: Phủ hóa Khoa. ; TC tr. 71: Vương Đình Chi: Tả Phụ, Hữu Bật không hóa Khoa. ; HS tr. 19: Canh: Âm hóa Khoa, Đồng hóa Kỵ. Nhâm: Phủ hóa Khoa.
+- **Khác biệt giữa các phái:** TT tr. 69: Canh: Đồng hóa Khoa, Âm hóa Kỵ. Nhâm: Phủ hóa Khoa. ; TC tr. 71: Tài liệu đối chiếu phái Trung Châu: Tả Phụ, Hữu Bật không hóa Khoa. ; HS tr. 19: Canh: Âm hóa Khoa, Đồng hóa Kỵ. Nhâm: Phủ hóa Khoa.
 
 ### 21. Độ sáng mười bốn chính tinh
 
@@ -415,7 +415,7 @@ Mỗi mục trình bày tên sao/cung, quy tắc tính toán, bảng tra công t
 - **Phép tính:** Theo can năm.
 - **Bảng tra / công thức:** Theo can năm: Giáp→Dậu · Ất→Tuất · Bính→Mùi · Đinh→Thân · Mậu→Tỵ · Kỷ→Ngọ · Canh→Thìn · Tân→Mão · Nhâm→Hợi · Quý→Dần.
 - **Nguồn đối chiếu:** AB (tr. 92), DS (chưa ghi số trang)
-- **Khác biệt giữa các phái:** TB tr. 19: Đinh ở Thìn, Canh ở Thân. ; TH tr. 26: Đinh ở Thìn, Canh ở Thân. ; HS tr. 18: Canh ở Mão, Tân ở Thìn; Thiên Lương cũng vậy.
+- **Khác biệt giữa các phái:** TB tr. 19: Đinh ở Thìn, Canh ở Thân. ; TH tr. 26: Đinh ở Thìn, Canh ở Thân. ; HS tr. 18: Canh ở Mão, Tân ở Thìn; tài liệu đối chiếu khác cũng vậy.
 
 ### 55. Thiên Trù
 
@@ -588,7 +588,7 @@ Mỗi mục trình bày tên sao/cung, quy tắc tính toán, bảng tra công t
 - **Phép tính:** Theo chi của cung Mệnh.
 - **Bảng tra / công thức:** Theo chi Mệnh: Tý→Tham Lang · Sửu→Cự Môn · Dần→Lộc Tồn · Mão→Văn Khúc · Thìn→Liêm Trinh · Tỵ→Vũ Khúc · Ngọ→Phá Quân · Mùi→Vũ Khúc · Thân→Liêm Trinh · Dậu→Văn Khúc · Tuất→Lộc Tồn · Hợi→Cự Môn.
 - **Nguồn đối chiếu:** TT (tr. 75), ML (tr. 194)
-- **Khác biệt giữa các phái:** TC tr. 92: Vương Đình Chi theo "Toàn Tập": lấy chi của năm sinh.
+- **Khác biệt giữa các phái:** TC tr. 92: Tài liệu đối chiếu phái Trung Châu theo "Toàn Tập": lấy chi của năm sinh.
 
 ### 82. Thân chủ
 
@@ -608,7 +608,7 @@ Mỗi mục trình bày tên sao/cung, quy tắc tính toán, bảng tra công t
 - **Phép tính:** Tuổi 1: Dần Ngọ Tuất ở Thìn, Thân Tý Thìn ở Tuất, Tỵ Dậu Sửu ở Mùi, Hợi Mão Mùi ở Sửu; nam thuận, nữ nghịch.
 - **Bảng tra / công thức:** Dần/Ngọ/Tuất khởi Thìn; Thân/Tý/Thìn khởi Tuất; Tỵ/Dậu/Sửu khởi Mùi; Hợi/Mão/Mùi khởi Sửu. Nam thuận, nữ nghịch.
 - **Nguồn đối chiếu:** TT (tr. 74), TB (tr. 27)
-- **Khác biệt giữa các phái:** TC tr. 97: Lục Bân Triệu và Vương Đình Chi không dùng tiểu hạn, chỉ dùng lưu niên.
+- **Khác biệt giữa các phái:** TC tr. 97: hai tài liệu đối chiếu phái Trung Châu không dùng tiểu hạn, chỉ dùng lưu niên.
 
 ### 85. Cung tháng trong năm
 

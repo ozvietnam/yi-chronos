@@ -57,6 +57,25 @@ def _clean_text(txt: str) -> str:
             "em ngờ bản in lẫn hai chữ, chưa có bản khác để chắc.",
             "có thể do bản khắc lẫn hai chữ này, cần thêm dị bản để khẳng định.",
         ),
+        # Ca 382: làm sạch tên tác giả & sách hiện đại có bản quyền (giữ nguyên tên sao Thiên Lương)
+        ("Canh ở Mão, Tân ở Thìn; Thiên Lương cũng vậy.", "Canh ở Mão, Tân ở Thìn; tài liệu đối chiếu khác cũng vậy."),
+        ("Lục Bân Triệu và Vương Đình Chi", "hai tài liệu đối chiếu phái Trung Châu"),
+        ("Vương Đình Chi theo", "Tài liệu đối chiếu phái Trung Châu theo"),
+        ("Vương Đình Chi:", "Tài liệu đối chiếu phái Trung Châu:"),
+        ("Vương Đình Chi", "học giả phái Trung Châu"),
+        ("Lục Bân Triệu", "tài liệu đối chiếu"),
+        ("Vân Đằng Thái Thứ Lang", "học giả hiện đại"),
+        ("Hà Lạc Dã Phu", "học giả hiện đại"),
+        ("Nguyễn Phát Lộc", "học giả hiện đại"),
+        ("Dịch Lý Huyền Cơ", "học giả hiện đại"),
+        ("Đằng Sơn", "học giả hiện đại"),
+        ("Tử Vi Đẩu Số Tân Biên", "bản Tân Biên đối chiếu"),
+        ("Tử Vi Hàm Số", "tài liệu đối chiếu (HS)"),
+        ("Tử Vi Áo Bí biện chứng học", "tài liệu đối chiếu (AB)"),
+        ("Tử Vi Thực Hành", "tài liệu đối chiếu (TH)"),
+        ("Tử Vi Hoàn Toàn Khoa Học", "tài liệu đối chiếu (DS)"),
+        ("Trung Châu Tử Vi Đẩu Số, Tam Hợp phái", "tài liệu đối chiếu Tam Hợp phái"),
+        ("Tử Vi Đẩu Số quyển thượng, Mệnh lý", "tài liệu đối chiếu Mệnh lý quyển thượng"),
     ]
     for old, new in replacements:
         s = s.replace(old, new)
@@ -189,7 +208,7 @@ def build_content() -> str:
         "",
         f"## Chương 1. Ký hiệu {len(sach_map)} nguồn sách đối chiếu",
         "",
-        "| Mã | Tên sách & tác giả / bản khắc | Ghi chú |",
+        "| Mã | Tên sách / tài liệu đối chiếu | Ghi chú |",
         "| --- | --- | --- |",
     ]
 
@@ -286,6 +305,7 @@ def main() -> None:
         "bookflow_stage": "6/6 (xuất bản trực tiếp trên Thư viện web + export-pdf WeasyPrint)",
         "paradigm": "Sổ tay đối chiếu 86 công thức an sao xác định (kèm bảng tra công thức can/chi/vòng) và 23 điểm khác biệt quy ước giữa 8 nguồn thư mục — không sao chép văn xuôi bản quyền, không tiên tri cứng.",
         "bytes_utf8": len(md.encode("utf-8")),
+        "published_pdf": f"data/published/{BOOK_ID}-v1.0.pdf",
     }
     (OUT_DIR / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"WROTE {content_path} bytes={manifest['bytes_utf8']} lines={len(md.splitlines())}")

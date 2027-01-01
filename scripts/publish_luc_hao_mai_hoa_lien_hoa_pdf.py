@@ -209,6 +209,8 @@ def _clean_reader_pass(md: str) -> str:
             ("`pos = 7`", "vị trí 7"),
             ("`(number_right_hand, number_left_hand)`", "(số tay phải, số tay trái)"),
             ("`completed = true`", "hoàn thành trọn chuỗi"),
+            ("(`128` đợt `1`, `128` đợt `2`, `128` đợt `3`)", "(`128` loại 1 lượt gieo, `128` loại 2 lượt gieo, `128` loại 3 lượt gieo)"),
+            ("(Đợt Sau)", "(Bản Kế Tiếp)"),
             ("`if menh_lt == \"TA\" and truoc_menh == \"TA\":`", "nếu cả cung Mệnh lẫn cung trước Mệnh đều mang nhãn chủ:"),
             ("`truoc_menh`", "cung trước Mệnh"),
             ("`menh_lt`", "cung Mệnh"),

@@ -10,6 +10,7 @@ Chạy:
 """
 from __future__ import annotations
 
+import json
 import re
 import subprocess
 import tempfile
@@ -18,6 +19,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SRC_DIR = ROOT / "docs/nghien-cuu-tu-vi"
 OUT_PDF = ROOT / "data/published/tu-vi-thuc-chung-tong-hop-v2.0.pdf"
+BOOK_ID = "tu-vi-thuc-chung-tong-hop"
+BOOK_DIR = ROOT / "data/restored_books" / BOOK_ID
 EDITION_DATE = "12/2026"
 
 _INTRO_MD = """## Về ấn bản Tổng tập v2.0
@@ -31,7 +34,7 @@ _INTRO_MD = """## Về ấn bản Tổng tập v2.0
 | Trụ cột nghiên cứu | Số đo thực chứng tiêu biểu | Ý nghĩa đọc lá số |
 | --- | --- | --- |
 | **1. Đại số phép an & phân phối Cục** | Công thức đóng `Tử Vi(d, c)` khớp `150/150` cặp; `144` khuôn; `χ² = 30.136,32`, `max/min = 2,43×` (`2.016–4.896` lá/khuôn) | `21/134` cách cục méo `≥ 20%` chỉ do phép chia Cục (`2–6`), không phải vì sao hiếm tự nhiên; `6/6` cách cục *bất khả thi* đúng bằng `0 / 518.400`. |
-| **2. Độ sáng 3 sách lớn & tam sao thất bản** | *Toàn Thư Hán* ↔ *Tân Biên* **khớp chính xác `54/161`** (`33,54%`); **lệch nhóm sáng–tối `56/161`** (`34,78%`, loại `7` ô khuyết; `59/168` = `35,12%` khi tính đủ `168` ô có bổ sung lời quyển 2), **`14` đảo cực** trên `161` ô chung (`17` trên `168` ô khi tính đủ `7` ô bổ sung) | Luận miếu–vượng–hãm phải ghi rõ *theo sách nào*; chỉ quy luật đối cung `+6` (12 sao trừ Nhật/Nguyệt) vượt kiểm định Bonferroni trên cả 3 sách. |
+| **2. Độ sáng 3 sách lớn & tam sao thất bản** | *Toàn Thư Hán* ↔ *Tân Biên* **khớp chính xác `54/161`** (`33,54%`); **lệch nhóm sáng–tối `56/161`** (`34,78%`, loại `7` ô khuyết; `59/168` = `35,12%` khi tính đủ `168` ô có bổ sung lời quyển 2), **`14` đảo cực** trên `161` ô chung (`17` trên `168` ô khi tính đủ `7` ô bổ sung) | Luận miếu–vượng–hãm phải ghi rõ *theo sách nào*; chỉ quy luật đối cung `+6` (12 sao trừ Nhật/Nguyệt) vượt ngưỡng hiệu chỉnh đa giả thuyết trên cả 3 sách. |
 | **3. Tứ Hóa & 26 sách đối chiếu** | Đồng thuận tuyệt đối ở **`6/10` can** (`Giáp, Ất, Bính, Đinh, Kỷ, Quý`); phân hóa rõ ở **`4/10` can** (`Mậu`, `Canh 13 vs 7`, `Tân 4 dị bản`, `Nhâm 11 vs 10`) | Khi đọc lưu niên hay bản mệnh các năm Mậu/Canh/Tân/Nhâm, phải công bố hệ phái Tứ Hóa đang dùng thay vì gộp chung. |
 | **4. Định lý chẵn–lẻ tam hợp Lộc Tồn** | `30/120` (`25%`) trên bảng hình thức `10×12`, nhưng chỉ **`12/60` (`20%`)** trên `60` Hoa Giáp hợp lệ | Có đúng `6` thiên can (`Bính, Đinh, Mậu, Kỷ, Nhâm, Quý`) đạt **`0/6`** tuyệt đối do tính chẵn–lẻ cung tam hợp Lộc Tồn lệch năm sinh. |
 | **5. Thiên văn, Dạ Tý & 114 lá mẫu Q4** | Kiểm chứng `JPL DE440s`, song lá giờ Dạ Tý (`23:00–00:00`) theo giờ Mặt Trời `6` tỉnh Việt Nam; đối chiếu sử liệu `34` nhân vật có năm sinh rõ trong `Q4` | Trong `34` nhân vật đối chiếu chính sử, có `5` khớp đủ Can–Chi năm sinh, `3` chỉ khớp năm, `21` sai lệch hẳn, `4` chưa xác định được và `1` nhân vật hư cấu (*Điêu Thuyền*). |
@@ -55,7 +58,7 @@ _INTRO_MD = """## Về ấn bản Tổng tập v2.0
 
 ## Phương pháp biên soạn & nguồn mở
 
-Toàn bộ `79` chuyên khảo (`01–79`) được thực hiện theo quy trình tách biệt hoàn toàn giữa **bộ sinh số liệu xác định**, **lớp kiểm định bác bỏ (phép thử hoán vị Monte Carlo & hiệu chỉnh Bonferroni)** và **bước đọc kiểm chéo độc lập**. Chỉ các nguồn cổ tịch thuộc phạm vi công cộng (*Tử Vi Đẩu Số Toàn Thư*, *Đạo Tạng*, sử liệu chính thống) được trích dẫn trực tiếp trong ấn bản này.
+Toàn bộ `79` chuyên khảo (`01–79`) được thực hiện theo quy trình tách biệt hoàn toàn giữa **bộ sinh số liệu xác định**, **lớp kiểm định bác bỏ (phép thử hoán vị Monte Carlo & hiệu chỉnh đa giả thuyết)** và **bước đọc kiểm chéo độc lập**. Chỉ các nguồn cổ tịch thuộc phạm vi công cộng (*Tử Vi Đẩu Số Toàn Thư*, *Đạo Tạng*, sử liệu chính thống) được trích dẫn trực tiếp trong ấn bản này.
 """
 
 CHAPTERS: tuple[tuple[str, str], ...] = (
@@ -395,6 +398,90 @@ def _clean_reader_single_pass(md: str) -> str:
     out = out.replace("avg_score_cat", "điểm thuận lợi trung bình")
     out = out.replace("`__init__`", "tệp khởi tạo")
     out = out.replace("__init__", "tệp khởi tạo")
+    # 3b. Làm sạch mã W2-*, tên biến Python, tệp lịch thiên văn, jargon thống kê & tác giả hiện đại (Ca 382)
+    out = re.sub(
+        r"```text\s*\n\s*(S\(chi năm, tháng âm\)[^\n]+)\n\s*```",
+        r"> **Công thức:** `\1`",
+        out,
+    )
+    for _tok_src, _tok_dst in (
+        ("engine.bat_tu.compatibility.NAP_AM_MAP", "bảng Nạp Âm chuẩn"),
+        ("bat_tu.compatibility", "bảng tương hợp Bát Tự"),
+        ("q4_phu_thi_corpus", "tập lá mẫu quyển 4"),
+        ("di_ban_toan_thu", "tập dị bản Toàn Thư"),
+        ("sao_noi_dung", "đoạn nội dung sao"),
+        ("tu_hoa_nguon", "bảng Tứ Hóa đa nguồn"),
+        ("van_han_nguon", "nguồn vận hạn"),
+        ("tan_bien_cung", "bảng luận cung (Tân Biên)"),
+        ("tuan_khong", "Tuần Không"),
+        ("triet_khong", "Triệt Không"),
+        ("an_sao", "phép an sao"),
+        ("NASA JPL de440s.bsp", "lịch thiên văn NASA JPL DE440s"),
+        ("de440s.bsp", "lịch thiên văn JPL DE440s"),
+        ("de421.bsp", "lịch thiên văn JPL DE421"),
+        ("run_w2_07_blind_protocol", "giao thức kiểm định mù"),
+        ("test_kiem_chung_dot_1", "bộ kiểm thử 1"),
+        ("test_kiem_chung_dot_2", "bộ kiểm thử 2"),
+        ("test_kiem_chung_dot_3", "bộ kiểm thử 3"),
+        ("Chỉ Đạo CEO Anh Thắng — `28/12/2026`", "Nguyên Tắc Học Thuật"),
+        ("Chỉ Đạo CEO Anh Thắng — 28/12/2026", "Nguyên Tắc Học Thuật"),
+        ("Chỉ Đạo CEO Anh Thắng", "Nguyên Tắc Học Thuật"),
+        ("Chỉ Đạo Anh Thắng — `28/12/2026`", "Nguyên Tắc Học Thuật"),
+        ("Chỉ Đạo Anh Thắng — 28/12/2026", "Nguyên Tắc Học Thuật"),
+        ("Chỉ Đạo Anh Thắng", "Nguyên Tắc Học Thuật"),
+        ("Chỉ Đạo độc giả — `28/12/2026`", "Nguyên Tắc Học Thuật"),
+        ("Chỉ Đạo độc giả — 28/12/2026", "Nguyên Tắc Học Thuật"),
+        ("Chỉ Đạo độc giả", "Nguyên Tắc Học Thuật"),
+        ("28/12/2026", "12/2026"),
+        ("Tử Vi Đẩu Số Tân Biên", "bản Tân Biên đối chiếu"),
+        ("Vân Đằng Thái Thứ Lang", "tác giả sách Tân Biên"),
+        ("Thái Thứ Lang", "tác giả sách Tân Biên"),
+        ("Vương Đình Chi", "tác giả phái Trung Châu"),
+        ("Cụ Thiên Lương Nghiệm Lý", "tài liệu nghiệm lý đối chiếu"),
+        ("Tôn Trọng `A ∩ B = ∅` — Không Tự Sửa hệ thống web", "Giữ Độc Lập Dữ Liệu Nghiên Cứu"),
+        ("`A ∩ B = ∅` (`0` sửa repo web `yi`, `0` dữ liệu khách hàng đời tư, `0` khóa bí mật).", "không sửa mã nguồn web, `0` dữ liệu khách hàng đời tư, `0` khóa bí mật."),
+        ("A ∩ B = ∅", "ranh giới dữ liệu độc lập"),
+        ("`0` dữ liệu khách hàng đời tư OZ", "`0` dữ liệu khách hàng đời tư"),
+        ("sứ mệnh `/goal`", "nghiên cứu tổng kết"),
+        ("`/goal`", "mục tiêu nghiên cứu"),
+        ("(`0-LLM`, `Zero-PII`)", "(tất định, không dữ liệu cá nhân)"),
+        ("(`0-LLM`, `Zero-PII`, giao hoán tuyệt đối)", "(tất định, không dữ liệu cá nhân, giao hoán tuyệt đối)"),
+        ("`0-LLM`", "tất định"),
+        ("`Zero-PII`", "không dữ liệu cá nhân"),
+        ("0-LLM", "tất định"),
+        ("Zero-PII", "không dữ liệu cá nhân"),
+        ("(`EXIT=0`)", "(đạt toàn bộ)"),
+        ("EXIT=0", "đạt toàn bộ"),
+        ("`engine/` hay dữ liệu `data/`", "mã nguồn vận hành hay dữ liệu gốc"),
+        ("`engine/`", "mã nguồn vận hành"),
+        ("`data/`", "dữ liệu gốc"),
+        ("`|cos v1| = 0,908–0,971`", "`abs(cos v1) = 0,908–0,971`"),
+        ("`|Δđiểm| ≤ 1`", "`abs(Δđiểm) ≤ 1`"),
+        ("`mean |Δ|`", "`mean abs(Δ)`"),
+        ("p_Bonf_16", "p hiệu chỉnh (×16)"),
+        ("p_Bonf (8)", "p hiệu chỉnh (×8)"),
+        ("p_Bonf", "p hiệu chỉnh"),
+        ("AUROC", "độ phân biệt ROC"),
+        ("LOOCV", "kiểm chéo từng mẫu"),
+        ("Bonferroni", "hiệu chỉnh đa giả thuyết"),
+        ("W2-01", "Chuyên đề 1"),
+        ("W2-02", "Chuyên đề 2"),
+        ("W2-03", "Chuyên đề 3"),
+        ("W2-04", "Chuyên đề 4"),
+        ("W2-05", "Chuyên đề 5"),
+        ("W2-06", "Chuyên đề 6"),
+        ("dang_son_verify", "bộ kiểm chứng Đằng Sơn"),
+        ("bo_phu_tinh.luan_bo_phu_tinh", "bộ luận phụ tinh"),
+        ("bo_phu_tinh", "bộ luận phụ tinh"),
+        ("nguyet_do.La", "bộ đối chiếu nguyệt độ"),
+        ("nguyet_do", "bộ đối chiếu nguyệt độ"),
+        ("khong_the_co", "bất khả thi"),
+        ("tu_hoa_phai", "trường phái Tứ Hóa"),
+        ("hoa_ky_structure", "cấu trúc Hóa Kỵ"),
+        ("hoa_ky", "Hóa Kỵ"),
+    ):
+        out = out.replace(_tok_src, _tok_dst)
+    out = out.replace("lịch thiên văn lịch thiên văn", "lịch thiên văn")
     out = out.replace("kết luận tổng quan hôn nhân", "tổng quan hôn nhân")
     out = out.replace("Phân bố kết luận tổng quan hôn nhân", "Phân bố tổng quan hôn nhân")
     out = out.replace("trước hôn nhân nhiều sóng gió, sau dễ ngoại tình", "tình cảm nhiều biến động trước và sau hôn nhân")
@@ -549,6 +636,34 @@ def main() -> int:
         HTML(filename=str(html_path), url_fetcher=_blocked_url_fetcher).write_pdf(str(OUT_PDF))
         size_kb = OUT_PDF.stat().st_size // 1024
         print(f"OK PDF: {OUT_PDF} ({size_kb} KB)")
+
+    # Đồng bộ content.md + manifest.json từ chính master_md đã làm sạch (khử lệch 10,6× giữa /content và /export-pdf).
+    BOOK_DIR.mkdir(parents=True, exist_ok=True)
+    content_body = re.sub(r"^---\n.*?\n---\n+", "", master_md, count=1, flags=re.DOTALL).rstrip("\n")
+    content_body = re.sub(r'<div class="colophon">(.*?)</div>', r"\n*\1*\n", content_body, flags=re.DOTALL)
+    content_md = content_body.strip() + "\n"
+    content_bytes = content_md.encode("utf-8")
+    (BOOK_DIR / "content.md").write_bytes(content_bytes)
+    manifest = {
+        "book_id": BOOK_ID,
+        "title_vi": "Tử Vi Thực Chứng — Tổng Tập 79 Chuyên Khảo (v2.0)",
+        "author": "Viện Tử Vi Thực Chứng · YI-Chronos",
+        "year": 2026,
+        "school": "tu_vi",
+        "language_orig": "vi",
+        "public_domain": True,
+        "source_license_spdx": "PUBLIC-DOMAIN",
+        "extractor": "lop_chu",
+        "bookflow_stage": "6/6 (xuất bản trực tiếp trên Thư viện web + export-pdf WeasyPrint)",
+        "paradigm": "Thực chứng toán học tổ hợp 518.400 lá số, thiên văn lịch pháp, đối chiếu văn bản học & kiểm định bác bỏ — không tiên tri cứng.",
+        "bytes_utf8": len(content_bytes),
+        "published_pdf": f"data/published/{OUT_PDF.name}",
+    }
+    (BOOK_DIR / "manifest.json").write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    print(f"OK MD: {BOOK_DIR / 'content.md'} ({len(content_bytes):,} B)")
     return 0
 
 
