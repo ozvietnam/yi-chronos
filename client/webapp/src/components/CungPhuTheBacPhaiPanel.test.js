@@ -20,4 +20,11 @@ describe("CungPhuTheBacPhaiPanel ruleColor is_neutral", () => {
   it("defines .rule .neutral CSS using repository text token", () => {
     expect(src).toMatch(/\.rule \.neutral\s*\{\s*color:\s*var\(--read-text-soft\);/);
   });
+
+  it("resets stale result and ignores late response when props change (Đợt 291)", () => {
+    expect(src).toMatch(/let phien = 0;/);
+    expect(src).toMatch(/watch\(\s*\[\(\) => props\.personKey, \(\) => props\.birthDatetimeLocal, \(\) => props\.gender, \(\) => muiCua\(props\.birthDatetimeLocal\)\]/);
+    expect(src).toMatch(/if \(ma !== phien\) return;/);
+    expect(src).toMatch(/if \(!r\.ok\) throw new Error\(`HTTP \$\{r\.status\}`\);/);
+  });
 });

@@ -9,9 +9,9 @@
  * Feature flagship cho chủ đề "bạn trẻ + hôn nhân + gia đình".
  * Public access — không cần VIP (paradigm lookup từ seed JSON).
  */
-import { ref, computed } from "vue";
+import { ref, computed, watch } from "vue";
 import LaSoFullChart from "./LaSoFullChart.vue";
-import { kemMui } from "../lib/dongHo.js";
+import { kemMui, muiCua } from "../lib/dongHo.js";
 
 const PHU_THE_ART_BASE = "/oracle-cards/tu-vi-bac-phai/phu-the-trung-chau";
 const PHU_THE_ART = {
@@ -51,6 +51,17 @@ const canFetch = computed(
 const loading = ref(false);
 const error = ref("");
 const result = ref(null);
+let phien = 0;
+
+watch(
+  [() => props.personKey, () => props.birthDatetimeLocal, () => props.gender, () => muiCua(props.birthDatetimeLocal)],
+  () => {
+    phien += 1;
+    result.value = null;
+    error.value = "";
+    loading.value = false;
+  },
+);
 
 const cungPhuThe = computed(() => result.value?.data?.cung_phu_the || null);
 const chinhTinh = computed(() => result.value?.data?.chinh_tinh || []);
@@ -108,8 +119,10 @@ const showQuanLocArt = computed(() => Boolean(v2Rules.value?.["5_doi_cung_vo_chi
 const showVuKhucArt = computed(() => v2Rules.value?.["6_menh_chu_anh_huong"]?.menh_chu === "Vũ Khúc");
 
 async function fetchLuanGiai() {
+  const ma = ++phien;
   loading.value = true;
   error.value = "";
+  result.value = null;
   try {
     const body = {
       person_key: props.personKey,
@@ -122,16 +135,19 @@ async function fetchLuanGiai() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(kemMui(body)),
     });
+    if (ma !== phien) return;
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
     const data = await r.json();
+    if (ma !== phien) return;
     if (data.status === "ok") {
       result.value = data;
     } else {
       error.value = data.message || "Lỗi không xác định";
     }
   } catch (e) {
-    error.value = String(e);
+    if (ma === phien) error.value = String(e?.message || e);
   } finally {
-    loading.value = false;
+    if (ma === phien) loading.value = false;
   }
 }
 
