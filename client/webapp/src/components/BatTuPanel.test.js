@@ -865,6 +865,8 @@ describe("BatTuPanel: năm mục đời sống", () => {
               tu_hinh: [{ branch: "Dậu", count: 2 }],
               tam_hinh: [{ label: "Dần–Tỵ–Thân", kind: "tam_hinh" }],
               luc_hai: [{ label: "Dần–Tỵ", adjacent: true }],
+              luc_pha: [{ label: "Tý–Dậu", adjacent: false }],
+              thien_can_xung: [{ label: "Giáp–Canh", adjacent: true }],
             },
             hinh_tuong_mua: {
               title_vi: "Sông lớn ra biển vào giữa hè nắng gắt cần mạch ngầm nửa đêm tiếp sức để dòng không cạn",
@@ -923,6 +925,13 @@ describe("BatTuPanel: năm mục đời sống", () => {
               when_excess: "Dễ lan man nhiều hướng.",
               when_low: "Khó xoay chuyển khi đổi nhịp.",
             },
+            pillars_thap_than_plain: {
+              year: {
+                canonical_name: "Thương Quan",
+                tuong_thien_nhien: "Dòng thác rẽ lối mới",
+                tuong_doi_song_hien_dai: "Phòng thử nghiệm ý tưởng",
+              },
+            },
           },
         };
         return {
@@ -970,7 +979,11 @@ describe("BatTuPanel: năm mục đời sống", () => {
         "Tự lặp chi: Dậu (×2)",
         "Kéo căng bộ: Dần–Tỵ–Thân",
         "Vênh nhịp nhẹ: Dần–Tỵ",
+        "Đứt nhịp nhỏ: Tý–Dậu",
+        "Can ngược hướng: Giáp–Canh",
       ]);
+      const ttPlain = [...h.querySelectorAll('[data-test="battu-pillar-tt-plain"]')].map((el) => el.textContent.trim());
+      expect(ttPlain).toEqual(["Dòng thác rẽ lối mới · Phòng thử nghiệm ý tưởng"]);
 
       // Nhãn đời thường Vòng Trường Sinh + chú thích trấn an không trùng lặp cho "Bệnh"
       const tsLabels = [...h.querySelectorAll('[data-test="battu-truongsinh-plain"]')].map((el) => el.textContent.trim());
