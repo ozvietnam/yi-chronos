@@ -1,0 +1,85 @@
+"""Kiểm thử Tổng Vận Đinh Mùi 2027 liên thông Bát Tự – Hà Lạc – Mai Hoa (Đợt 417)."""
+
+from __future__ import annotations
+
+import re
+
+from engine.cross_paradigm.tong_van_2027 import (
+    METHOD_ID,
+    TARGET_YEAR,
+    build_tong_van_dinh_mui_2027,
+)
+
+_HAN_RE = re.compile(r"[\u4e00-\u9fff]+")
+_FEAR_RE = re.compile(r"\b(tai họa|đại hung|chết chóc|phá sản)\b", re.IGNORECASE)
+
+
+def test_tong_van_2027_links_all_three_schools_cleanly() -> None:
+    res = build_tong_van_dinh_mui_2027(
+        birth_datetime_local="1990-05-15T08:00",
+        gender="nam",
+        timezone="Asia/Ho_Chi_Minh",
+    )
+    assert res["method_id"] == METHOD_ID
+    assert res["target_year"] == TARGET_YEAR == 2027
+    assert res["year_can_chi"] == "Đinh Mùi"
+    assert res["timezone"] == "Asia/Ho_Chi_Minh"
+
+    bt = res["bat_tu"]
+    assert bt["stem_element"] == "hỏa"
+    assert bt["branch_element"] == "thổ"
+    assert bt["verdict"] in ("thuận", "nghịch", "bình")
+    assert bt["verdict_label_vi"]
+    assert bt["current_dai_van"] is not None
+
+    hl = res["ha_lac"]
+    assert hl["age_2027"] == 38
+    assert hl["tien_thien_quai"] and hl["hau_thien_quai"]
+    stage = hl["active_stage"]
+    assert stage is not None
+    assert stage["age_start"] <= 38 <= stage["age_end"]
+    assert stage["quai_name_vi"] and 1 <= stage["line_position"] <= 6
+
+    mh = res["mai_hoa_tet"]
+    assert mh["lunar_date"] == "01/01/2027"
+    assert mh["chanh_quai"] == "Quải"
+    assert mh["bien_quai"] == "Đại Tráng"
+    assert mh["moving_line"] == 5
+
+    syn = res["synthesis"]
+    assert syn["schools_linked"] == ["bat_tu", "ha_lac", "mai_hoa"]
+    assert syn["elements_highlighted"] == ["hỏa", "thổ"]
+    assert "1990-05-15" not in syn["plain_summary_vi"]
+    assert "1990-05-15" not in syn["framing_note_vi"]
+    assert not _HAN_RE.search(syn["plain_summary_vi"])
+    assert not _FEAR_RE.search(syn["plain_summary_vi"])
+    assert "không phải tiên đoán cố định" in syn["framing_note_vi"].lower()
+
+
+def test_tong_van_2027_is_deterministic_and_handles_international_tz() -> None:
+    a = build_tong_van_dinh_mui_2027(
+        birth_datetime_local="1985-11-20T14:30",
+        gender="nữ",
+        timezone="America/New_York",
+    )
+    b = build_tong_van_dinh_mui_2027(
+        birth_datetime_local="1985-11-20T14:30",
+        gender="nữ",
+        timezone="America/New_York",
+    )
+    assert a == b
+    assert a["timezone"] == "America/New_York"
+    assert a["synthesis"]["schools_linked"] == ["bat_tu", "ha_lac", "mai_hoa"]
+    assert "1985-11-20" not in a["synthesis"]["plain_summary_vi"]
+
+
+def test_tong_van_2027_female_and_edge_age_outside_trajectory() -> None:
+    # Tuổi vượt ngoài dải đại vận thông thường → active_stage=None êm ái, không văng lỗi
+    res = build_tong_van_dinh_mui_2027(
+        birth_datetime_local="1905-02-10T06:00",
+        gender="nữ",
+        timezone="Asia/Ho_Chi_Minh",
+    )
+    assert res["ha_lac"]["age_2027"] >= 120
+    assert res["ha_lac"]["active_stage"] is None
+    assert "ngoài dải chặng mẫu" in res["synthesis"]["plain_summary_vi"]
