@@ -37,6 +37,7 @@ const luan = ref("");
 const loading = ref(false);
 const luanLoading = ref(false);
 const error = ref("");
+const arcError = ref("");
 const monthsOverview = ref([]);   // 12 tháng skeleton (khi xem lưu nguyệt)
 const leapNote = ref("");
 
@@ -89,10 +90,10 @@ let phienMonths = 0;
 async function loadArc() {
   const maH = phienHoSo;
   const maA = ++phienArc;
-  arc.value = null; arcSel.value = null; error.value = "";
+  arc.value = null; arcSel.value = null; arcError.value = "";
   if (!birthVal.value) {
     arcLoading.value = false;
-    error.value = "Chưa có ngày giờ sinh — an sao lá số trước đã.";
+    arcError.value = "Chưa có ngày giờ sinh — an sao lá số trước đã.";
     return;
   }
   arcLoading.value = true;
@@ -114,7 +115,7 @@ async function loadArc() {
     arc.value = d;
   } catch (e) {
     if (maH === phienHoSo && maA === phienArc) {
-      error.value = "Không vẽ được bức tranh: " + (e?.message || e);
+      arcError.value = "Không vẽ được bức tranh: " + (e?.message || e);
     }
   } finally {
     if (maH === phienHoSo && maA === phienArc) arcLoading.value = false;
@@ -146,7 +147,14 @@ function pickArcPoint(p) {
 }
 
 async function loadBlock() {
-  if (tang.value === "life_arc") { if (!arc.value) await loadArc(); return; }
+  if (tang.value === "life_arc") {
+    phienBlock += 1;
+    loading.value = false;
+    if (!arc.value) await loadArc();
+    return;
+  }
+  phienArc += 1;
+  arcLoading.value = false;
   const maH = phienHoSo;
   const maB = ++phienBlock;
   phienLuan += 1;
@@ -231,7 +239,7 @@ watch([birthVal, genderVal, () => muiCua(birthVal.value), phaiTuHoa], () => {
   phienMonths += 1;
   arc.value = null; arcSel.value = null; arcLoading.value = false;
   block.value = null; luan.value = ""; loading.value = false; luanLoading.value = false;
-  monthsOverview.value = []; leapNote.value = ""; error.value = "";
+  monthsOverview.value = []; leapNote.value = ""; error.value = ""; arcError.value = "";
   if (!open.value) return;
   loadMonthsOverview();
   if (tang.value === "life_arc") loadArc();
@@ -320,7 +328,7 @@ async function toggle() {
       <!-- 🎢 BỨC TRANH CUỘC ĐỜI THĂNG TRẦM — đường cong KHÍ động↔tĩnh -->
       <div v-if="tang === 'life_arc'" class="vh-arc">
         <p v-if="arcLoading" class="vh-note">Đang vẽ bức tranh khí…</p>
-        <p v-else-if="error" class="vh-error">{{ error }}</p>
+        <p v-else-if="arcError" class="vh-error">{{ arcError }}</p>
         <template v-else-if="arc && arcGeom">
           <!-- Nền bẩm sinh foreground (soil-before-seed) -->
           <div v-if="arc.nen_menh" class="vh-nen">

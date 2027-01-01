@@ -117,4 +117,49 @@ describe("VanHanPanel — khóa race phản hồi về trễ, xóa arc cũ & n�
       host.remove();
     }
   });
+
+  it("tách riêng arcError khỏi error nên lỗi loadArc về trễ không che tab Lưu Nguyệt", async () => {
+    let loiArcCu;
+    vi.stubGlobal("fetch", vi.fn(async (_url, opt = {}) => {
+      const b = opt.body ? JSON.parse(opt.body) : {};
+      if (b.tang === "life_arc") {
+        return new Promise((_resolve, reject) => {
+          loiArcCu = () => reject(new Error("arc hỏng"));
+        });
+      }
+      if (b.tang === "luu_nguyet_overview") {
+        return { ok: true, status: 200, json: async () => ({ status: "ok", months: [] }) };
+      }
+      return {
+        ok: true,
+        status: 200,
+        json: async () => ({
+          status: "ok",
+          block: { dien_giai_the_dung: "LƯU NGUYỆT ỔN ĐỊNH", tu_hoa_van: [], sao_nguon: [], nguyen_tac: { nguon: "Thể-Dụng", text: "Ổn" } },
+        }),
+      };
+    }));
+    const { default: VanHanPanel } = await import("./VanHanPanel.vue");
+    const host = document.createElement("div");
+    document.body.appendChild(host);
+    const app = createApp({ render: () => h(VanHanPanel, { birthDatetimeLocal: "1992-03-15T10:00", gender: "nam" }) });
+    app.mount(host);
+    try {
+      host.querySelector(".vh-toggle").click();
+      await flush();
+      const arcTab = [...host.querySelectorAll(".vh-tang")].find((el) => el.textContent.includes("Bức tranh"));
+      const thangTab = [...host.querySelectorAll(".vh-tang")].find((el) => el.textContent.includes("Lưu Nguyệt"));
+      arcTab.click();
+      await flush();
+      thangTab.click();
+      await flush();
+      loiArcCu();
+      await flush();
+      expect(host.textContent).toContain("LƯU NGUYỆT ỔN ĐỊNH");
+      expect(host.querySelector(".vh-error")).toBeNull();
+    } finally {
+      app.unmount();
+      host.remove();
+    }
+  });
 });
