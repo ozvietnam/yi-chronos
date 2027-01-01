@@ -1111,7 +1111,7 @@ label span {
   gap: 10px;
 }
 
-input,
+input:where(:not([type="checkbox"]):not([type="radio"])),
 select,
 textarea {
   width: 100%;
@@ -1123,6 +1123,13 @@ textarea {
   color: var(--text-primary);
   background: var(--bg-input);
   font-size: 13px;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  width: auto;
+  min-height: 0;
+  margin-top: 0;
 }
 
 input:focus,

@@ -284,20 +284,20 @@ const unifiedSig = computed(() => data.value?.unified_household?.member_signatur
             </ul>
             <div class="formula-line">
               <span>
-                Thượng = (chồng + vợ + ngoại trừ con) mod 8 =
-                <b>{{ data.unified_household.sum_excluding_children }} mod 8 = {{ data.unified_household.upper_num }}</b>
+                Quẻ trên (các thành viên người lớn, chưa tính con): tổng
+                <b>{{ data.unified_household.sum_excluding_children }} chia 8 lấy dư (dư 0 lấy 8) = {{ data.unified_household.upper_num }}</b>
                 ({{ data.unified_household.upper_trigram }})
               </span>
             </div>
             <div class="formula-line">
               <span>
-                Hạ = (cả nhà gồm con) mod 8 =
-                <b>{{ data.unified_household.sum_full }} mod 8 = {{ data.unified_household.lower_num }}</b>
+                Quẻ dưới (cả nhà gồm con): tổng
+                <b>{{ data.unified_household.sum_full }} chia 8 lấy dư (dư 0 lấy 8) = {{ data.unified_household.lower_num }}</b>
                 ({{ data.unified_household.lower_trigram }})
               </span>
             </div>
             <div class="formula-line">
-              <span>Hào động = ({{ data.unified_household.sum_full }}) mod 6 = <b>{{ data.unified_household.moving_line }}</b></span>
+              <span>Hào động: tổng {{ data.unified_household.sum_full }} chia 6 lấy dư (dư 0 lấy 6) = <b>{{ data.unified_household.moving_line }}</b></span>
             </div>
           </div>
         </details>
