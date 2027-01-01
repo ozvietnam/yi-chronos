@@ -1,0 +1,210 @@
+{
+  "schema_version": "1.0.0",
+  "quyet_dinh": "decisions/0054",
+  "mo_ta": "Kho Hình Tượng Đời Sống Hiện Đại Phổ Quát (14 Chính tinh x 2 trạng thái + 13 Phụ tinh & Biến số phủ đủ Khôi–Việt, Xương–Khúc, Lộc–Kình–Đà, Tứ Hóa, Tuần–Triệt + 4 Cặp Trục Đời Sống). Ánh xạ 1-1 từ cơ chế gốc 5 tầng sang hình ảnh thiên nhiên và đời sống 2027, không dùng ẩn dụ phong kiến, không phán định mệnh.",
+  "chinh_tinh": {
+    "Tử Vi": {
+      "tuong_thien_nhien": "Đỉnh núi cao giữa đồng bằng rộng",
+      "tuong_hien_dai_thuan": "Giám đốc điều phối có bản lĩnh, biết đặt đúng người vào đúng ghế",
+      "tuong_hien_dai_qua_tai": "Người cầm vô lăng mà không cho ai chạm vào bản đồ, ôm hết việc tới kiệt sức",
+      "cach_cam_lai": "Giao quyền kèm mốc kiểm tra rõ ràng và mở kênh nghe phản biện thật"
+    },
+    "Thiên Cơ": {
+      "tuong_thien_nhien": "Dòng gió luồn nhanh qua khe cây đổi hướng liên tục",
+      "tuong_hien_dai_thuan": "Bộ định tuyến thông minh, nhìn ra lối đi vòng khi đường chính kẹt",
+      "tuong_hien_dai_qua_tai": "Trình duyệt mở 40 cửa sổ cùng lúc làm máy nóng ran và đứng hình",
+      "cach_cam_lai": "Đóng bớt các phương án chưa làm, chốt đúng một việc chạy xong rồi mới đổi"
+    },
+    "Thái Dương": {
+      "tuong_thien_nhien": "Mặt trời chiếu sáng đều xuống cả cánh đồng",
+      "tuong_hien_dai_thuan": "Trạm điện mặt trời tỏa sáng rõ ràng, tiếp năng lượng và soi minh bạch cho cả nhóm",
+      "tuong_hien_dai_qua_tai": "Cục sạc dự phòng phát điện cho tất cả mọi người tới lúc pin bản thân sập nguồn",
+      "cach_cam_lai": "Cài giờ ngắt kết nối buổi tối và giữ riêng một khung thời gian hồi phục mỗi ngày"
+    },
+    "Vũ Khúc": {
+      "tuong_thien_nhien": "Khối đá granit sắc cạnh nằm dưới đáy suối trong",
+      "tuong_hien_dai_thuan": "Bảng cân đối tài chính rõ ràng từng dòng, làm việc gọn và giữ kỷ luật cao",
+      "tuong_hien_dai_qua_tai": "Mũi khoan thép chạy hết công suất mà quên nhỏ dầu bôi trơn khiến cả hai bên tóe lửa",
+      "cach_cam_lai": "Giữ nguyên tắc rõ ràng nhưng hạ âm lượng và thêm một câu hỏi thăm trước khi góp ý"
+    },
+    "Thiên Đồng": {
+      "tuong_thien_nhien": "Mặt hồ êm đón mưa phùn rồi gợn nhẹ",
+      "tuong_hien_dai_thuan": "Phòng nghỉ cách âm có ánh đèn ấm, giúp cả nhóm hạ căng thẳng và nối lại hòa khí",
+      "tuong_hien_dai_qua_tai": "Chiếc ghế bành quá êm khiến bạn cứ hẹn sang ngày mai trước mọi việc cần giải quyết ngay",
+      "cach_cam_lai": "Bắt đầu bằng 15 phút làm gọn bước nhỏ đầu tiên thay vì đợi đúng hứng"
+    },
+    "Liêm Trinh": {
+      "tuong_thien_nhien": "Mạch lửa đỏ chạy gọn trong lòng lò gạch chịu nhiệt",
+      "tuong_hien_dai_thuan": "Cổng kiểm tra bảo mật nghiêm ngặt, phân định rạch ròi đúng–sai và giữ chữ tín",
+      "tuong_hien_dai_qua_tai": "Chuông báo động nhạy quá mức, cứ hễ lệch nhỏ là rung inh ỏi làm chính mình mệt rã",
+      "cach_cam_lai": "Hỏi thẳng để xác nhận dữ kiện trước khi kết luận và cho phép mình bỏ qua chuyện nhỏ"
+    },
+    "Thiên Phủ": {
+      "tuong_thien_nhien": "Thung lũng sâu tích nước đều quanh năm",
+      "tuong_hien_dai_thuan": "Kho lưu trữ dự phòng nhiều tầng, giữ nền an toàn và phân bổ nguồn lực vững vàng",
+      "tuong_hien_dai_qua_tai": "Chiếc két sắt khóa kỹ tới mức đồ bên trong cũ đi mà không chịu mở ra đổi mới",
+      "cach_cam_lai": "Trích một phần nhỏ an toàn để thử nghiệm cách làm mới thay vì giữ nguyên toàn bộ"
+    },
+    "Thái Âm": {
+      "tuong_thien_nhien": "Mặt trăng soi rõ bóng nước yên ban đêm",
+      "tuong_hien_dai_thuan": "Kính hiển vi tinh tế, nhận ra chi tiết nhỏ người khác bỏ sót và chăm chút hậu phương",
+      "tuong_hien_dai_qua_tai": "Tấm bọt biển âm thầm hút sạch lo âu xung quanh mà không chịu vắt bớt ra ngoài",
+      "cach_cam_lai": "Nói rõ một điều đang làm bạn bận lòng ngay khi còn nhỏ, đừng gom tới đầy"
+    },
+    "Tham Lang": {
+      "tuong_thien_nhien": "Rừng nhiệt đới nhiều tầng cây đan xen sức sống",
+      "tuong_hien_dai_thuan": "Ăng-ten đa băng tần bắt nhanh xu hướng mới, dễ kết nối nhiều ngành nghề khác nhau",
+      "tuong_hien_dai_qua_tai": "Giỏ hàng thêm quá nhiều thứ hấp dẫn nhưng không món nào dùng tới nơi tới chốn",
+      "cach_cam_lai": "Chọn đúng một mục tiêu chính cho quý này và cất tạm các ý tưởng phụ vào sổ ghi chú"
+    },
+    "Cự Môn": {
+      "tuong_thien_nhien": "Hang đá sâu vọng tiếng rất rõ khi có âm thanh",
+      "tuong_hien_dai_thuan": "Kỹ sư kiểm thử sắc bén, phát hiện nhanh lỗ hổng và câu hỏi then chốt trước khi triển khai",
+      "tuong_hien_dai_qua_tai": "Bộ lọc nhiễu đặt ngược làm phóng đại mọi tiếng ồn nhỏ thành nghi ngờ lớn",
+      "cach_cam_lai": "Kiểm chứng lại bằng bằng chứng cụ thể trước khi phát biểu hoặc giữ nghi ngại"
+    },
+    "Thiên Tướng": {
+      "tuong_thien_nhien": "Cây cầu đá vững bắc ngang hai bờ sông",
+      "tuong_hien_dai_thuan": "Kiến trúc sư trưởng cầm dấu bảo chứng, giữ quy chuẩn công bằng và đỡ nhịp cho cả nhóm",
+      "tuong_hien_dai_qua_tai": "Người đứng giữ cửa nhận hộ việc của mọi phòng ban rồi quên mất phần việc của mình",
+      "cach_cam_lai": "Nói rõ ranh giới phần mình nhận và mạnh dạn từ chối lịch sự những việc vượt sức"
+    },
+    "Thiên Lương": {
+      "tuong_thien_nhien": "Tán cây cổ thụ che nắng giữa trưa hè",
+      "tuong_hien_dai_thuan": "Cố vấn giàu kinh nghiệm, nhìn trước rủi ro dài hạn và giúp người trẻ vững tay",
+      "tuong_hien_dai_qua_tai": "Hệ thống phanh tự động kích hoạt liên tục khiến người đi cùng thấy gò bó khó tự thử",
+      "cach_cam_lai": "Lắng nghe trước khi khuyên và để người thân tự trải nghiệm những bài học vừa sức"
+    },
+    "Thất Sát": {
+      "tuong_thien_nhien": "Dòng sông mạnh cắt thẳng qua hai vách núi đá",
+      "tuong_hien_dai_thuan": "Trạm thủy điện cao áp, dồn lực giải quyết dứt điểm những bài toán khó và gấp",
+      "tuong_hien_dai_qua_tai": "Động cơ tăng tốc chạy liên tục ở vạch đỏ không có nhịp nguội máy",
+      "cach_cam_lai": "Lên lịch nghỉ xả hơi ngay sau mỗi đợt nước rút thay vì lao liền sang mục tiêu tiếp theo"
+    },
+    "Phá Quân": {
+      "tuong_thien_nhien": "Con sóng lớn đánh tan dải bùn cũ để mở luồng nước mới",
+      "tuong_hien_dai_thuan": "Đội tiên phong dỡ bỏ quy trình lỗi thời để dựng lại phiên bản gọn và nhanh hơn",
+      "tuong_hien_dai_qua_tai": "Nút xóa toàn bộ bấm quá vội khi bản thiết kế mới còn chưa kịp hoàn thiện",
+      "cach_cam_lai": "Giữ lại phần nền đang chạy tốt, chỉ đập sửa đúng phần đã thật sự nghẽn"
+    }
+  },
+  "phu_tinh_bien_so": {
+    "thien_khoi": {
+      "ten": "Thiên Khôi",
+      "tuong_thien_nhien": "Ánh đèn pha chiếu rõ đoạn đường rẽ trước mặt",
+      "tuong_hien_dai_thuan": "Người giới thiệu đúng cửa, mở lối trực tiếp khi bạn cần một cú hích rõ ràng",
+      "tuong_hien_dai_qua_tai": "Ngóng chờ người mở cửa sẵn mà quên tự chuẩn bị hồ sơ năng lực của mình",
+      "cach_cam_lai": "Chuẩn bị sẵn phần làm được rồi mới nhờ kết nối, không ỷ lại một chiều"
+    },
+    "thien_viet": {
+      "ten": "Thiên Việt",
+      "tuong_thien_nhien": "Cơn gió đẩy nhẹ đúng lúc con thuyền cần vượt sóng",
+      "tuong_hien_dai_thuan": "Cơ hội bất ngờ từ mạng lưới người quen và hậu phương âm thầm nâng đỡ",
+      "tuong_hien_dai_qua_tai": "Ngại từ chối ân tình nên dễ ôm thêm gánh nặng im lặng không nói ra",
+      "cach_cam_lai": "Cảm ơn rõ ràng và thống nhất thẳng phạm vi khi nhận lời giúp đỡ"
+    },
+    "van_xuong": {
+      "ten": "Văn Xương",
+      "tuong_thien_nhien": "Vân gỗ thẳng đều nối khít thành khung nhà",
+      "tuong_hien_dai_thuan": "Bản tài liệu có cấu trúc rõ mạch, hợp đồng chặt chẽ và tư duy mạch lạc",
+      "tuong_hien_dai_qua_tai": "Chỉnh đi chỉnh lại từng câu chữ nhỏ làm trễ hạn chốt việc thật",
+      "cach_cam_lai": "Viết đủ rõ để hành động ngay rồi mới trau chuốt ở vòng sau"
+    },
+    "van_khuc": {
+      "ten": "Văn Khúc",
+      "tuong_thien_nhien": "Tiếng suối vang trong vắt giữa sườn đồi yên",
+      "tuong_hien_dai_thuan": "Người kể chuyện giàu cảm xúc, biết diễn đạt ý khó thành lời dễ chạm lòng",
+      "tuong_hien_dai_qua_tai": "Dễ suy diễn quá xa từ một ánh mắt hay tin nhắn ngắn rồi tự buồn ngầm",
+      "cach_cam_lai": "Hỏi xác nhận lại ý thật thay vì tự viết tiếp câu chuyện trong đầu"
+    },
+    "loc_ton": {
+      "ten": "Lộc Tồn",
+      "tuong_thien_nhien": "Bể nước ngầm đầy quanh năm giữa vùng đồi khô",
+      "tuong_hien_dai_thuan": "Quỹ dự phòng ổn định giúp bạn bình tĩnh chọn đúng việc thay vì chạy vội",
+      "tuong_hien_dai_qua_tai": "Giữ chặt quá mức tới mức ngại đầu tư thời gian, tiền bạc cho bước tiến cần thiết",
+      "cach_cam_lai": "Tách rõ quỹ an toàn cố định và khoản linh hoạt cho học hỏi, kết nối"
+    },
+    "kinh_duong": {
+      "ten": "Kình Dương",
+      "tuong_thien_nhien": "Mũi gió sắc thổi thẳng qua sườn núi đá",
+      "tuong_hien_dai_thuan": "Nút cắt dứt khoát giúp bạn giải quyết nhanh việc trì trệ và bảo vệ ranh giới",
+      "tuong_hien_dai_qua_tai": "Bàn đạp ga kẹt sát sàn làm tăng tốc đột ngột, dễ va chạm thẳng mặt",
+      "cach_cam_lai": "Hạ tốc độ phản hồi bằng ba hơi thở chậm trước khi gửi câu chữ gay gắt"
+    },
+    "da_la": {
+      "ten": "Đà La",
+      "tuong_thien_nhien": "Vòng nước xoáy chậm giữ chiếc lá quay quanh mép bờ",
+      "tuong_hien_dai_thuan": "Chế độ soát lỗi chậm rãi, phát hiện kỹ những chi tiết ẩn trước khi bấm xuất bản",
+      "tuong_hien_dai_qua_tai": "Băng chuyền lặp vô hạn khiến một bận tâm cũ cứ quay đi quay lại suốt đêm",
+      "cach_cam_lai": "Ghi hẳn điểm nghẽn lên giấy, hẹn giờ xử lý rồi tạm rời khỏi bàn làm việc"
+    },
+    "hoa_loc": {
+      "ten": "Hóa Lộc",
+      "tuong_thien_nhien": "Mùa xuân ấm làm đất mềm và hạt giống nảy nhanh",
+      "tuong_hien_dai_thuan": "Dòng cơ hội và sự hợp tác chảy mượt vào đúng thời điểm cần mở rộng",
+      "tuong_hien_dai_qua_tai": "Thấy cửa nào cũng dễ mở nên nhận quá nhiều lời mời rồi loãng tập trung",
+      "cach_cam_lai": "Biết chọn lọc cơ hội phù hợp nhất và trích sẵn một phần thành quỹ dự phòng"
+    },
+    "hoa_quyen": {
+      "ten": "Hóa Quyền",
+      "tuong_thien_nhien": "Dòng nước dâng cao tạo sức đẩy mạnh quay bánh xe",
+      "tuong_hien_dai_thuan": "Khả năng cầm lái tự tin, quyết nhanh và kéo cả nhóm đi đúng tiến độ",
+      "tuong_hien_dai_qua_tai": "Tự động tăng âm lượng và muốn kiểm soát luôn cách làm của từng người xung quanh",
+      "cach_cam_lai": "Chốt rõ kết quả cần đạt rồi để người cùng làm chủ động chọn cách làm"
+    },
+    "hoa_khoa": {
+      "ten": "Hóa Khoa",
+      "tuong_thien_nhien": "Ánh sáng dịu xuyên qua lớp sương mỏng giúp nhìn rõ đường",
+      "tuong_hien_dai_thuan": "Tấm bằng năng lực và sự điềm tĩnh giúp tháo gỡ hiểu lầm bằng lý lẽ rõ ràng",
+      "tuong_hien_dai_qua_tai": "Cố giữ hình ảnh hoàn hảo bên ngoài khiến khó mở lời nhờ giúp khi thật sự mệt",
+      "cach_cam_lai": "Cho phép mình nói thẳng 'mình cần hỗ trợ chỗ này' để giữ kết quả bền"
+    },
+    "hoa_ky": {
+      "ten": "Hóa Kỵ",
+      "tuong_thien_nhien": "Đám mây dày che sáng cục bộ buộc người đi đường chú ý kỹ bước chân",
+      "tuong_hien_dai_thuan": "Bộ cảm biến cảnh báo sâu, giúp bạn nhìn ra rủi ro ngầm và sửa tận gốc thói quen",
+      "tuong_hien_dai_qua_tai": "Ống kính phóng đại nỗi lo làm kẹt tâm trí vào một lỗi nhỏ suốt nhiều ngày",
+      "cach_cam_lai": "Tách rõ sự việc thật khỏi nỗi sợ tự nghĩ ra và làm gọn từng bước một"
+    },
+    "tuan": {
+      "ten": "Tuần",
+      "tuong_thien_nhien": "Vùng hồ phẳng lắng bớt cát bụi trước khi nước chảy tiếp",
+      "tuong_hien_dai_thuan": "Van giảm áp êm, giúp cả điểm nóng lẫn sự hấp tấp lắng xuống để kiểm lại hướng đi",
+      "tuong_hien_dai_qua_tai": "Cảm giác đèn vàng kéo dài khiến dễ sốt ruột vì tiến độ chậm hơn mong đợi",
+      "cach_cam_lai": "Dùng khoảng chậm để củng cố nền móng và cắt bỏ những mục tiêu dàn trải"
+    },
+    "triet": {
+      "ten": "Triệt",
+      "tuong_thien_nhien": "Khúc sông rẽ ngoặt đột ngột sang thung lũng bên cạnh",
+      "tuong_hien_dai_thuan": "Cầu dao ngắt nhanh đúng lúc để chặn rủi ro quá tải và buộc đổi sang hướng lành hơn",
+      "tuong_hien_dai_qua_tai": "Vội kết luận mọi đường đã đóng khi kế hoạch đầu tiên phải dừng giữa chừng",
+      "cach_cam_lai": "Nghỉ một ngày cho dịu cảm xúc rồi thiết kế lại phương án B gọn hơn"
+    }
+  },
+  "cap_truc": {
+    "menh_than_chu": {
+      "tuong_thien_nhien": "Con thuyền ra khơi theo luồng nước đầu nguồn rồi dần ổn định theo la bàn giữa biển",
+      "tuong_hien_dai_thuan": "Phần mềm khởi động nhanh lúc trẻ và dần nâng cấp hệ điều hành bền vững khi trưởng thành",
+      "tuong_hien_dai_qua_tai": "Chạy liên tục bản thiết lập cũ dù hoàn cảnh sống và giá trị ưu tiên đã đổi khác",
+      "cach_cam_lai": "Mỗi nửa năm tự hỏi một lần: thói quen nào giúp mình tốt lên, thói quen nào chỉ còn là quán tính?"
+    },
+    "tai_phuc": {
+      "tuong_thien_nhien": "Mạch nước ngầm nuôi xanh ruộng bậc thang phía dưới",
+      "tuong_hien_dai_thuan": "Hệ thống pin sạc và thiết bị tiêu thụ cân bằng: kiếm ra đều và giữ được đầu óc ngủ yên",
+      "tuong_hien_dai_qua_tai": "Chạy hết công suất kiếm doanh thu nhưng bỏ mặc đường làm mát khiến lo âu rò rỉ ngầm",
+      "cach_cam_lai": "Gắn song song lịch chốt tài chính với lịch nghỉ ngơi thực sự, không đánh đổi sức để lấy con số"
+    },
+    "menh_cong_su": {
+      "tuong_thien_nhien": "Dòng sông chính đón các nhánh suối phụ cùng đổ về một hướng",
+      "tuong_hien_dai_thuan": "Đài kiểm soát không lưu phối hợp nhịp nhàng với phi đội mặt đất — rõ vai và tôn trọng khác biệt",
+      "tuong_hien_dai_qua_tai": "Mỗi người dùng một bản đồ khác nhau nên càng cố đẩy nhanh càng dễ giẫm chân nhau",
+      "cach_cam_lai": "Thống nhất rõ đầu việc, người chốt và hạn trả bằng văn bản ngắn ngay từ đầu"
+    },
+    "quan_phu_the": {
+      "tuong_thien_nhien": "Ngọn đèn đường ngoài ngõ và ngọn đèn bàn ấm trong nhà",
+      "tuong_hien_dai_thuan": "Chế độ làm việc và chế độ gia đình chuyển đổi mượt — ngoài mạnh mẽ, về nhà dịu ấm",
+      "tuong_hien_dai_qua_tai": "Mang nguyên nhịp họp khẩn của văn phòng về bàn ăn tối làm người đồng hành thấy lạnh và mỏi",
+      "cach_cam_lai": "Tạo một thói quen chuyển nhịp 5 phút trước khi về nhà để trả lại sự lắng nghe cho mái ấm"
+    }
+  }
+}
