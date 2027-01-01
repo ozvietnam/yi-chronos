@@ -5,6 +5,7 @@ hon_nhan_song_phai (#55), couple_sync (#56), và các module liên-phái sau.
 """
 from __future__ import annotations
 
+import math
 import unicodedata
 from typing import Optional
 
@@ -13,6 +14,21 @@ from engine.hermes_guard import paradigm_violations
 CONCORD_DONG = "đồng_tham"   # 2 phái cùng hướng → tin cao
 CONCORD_DI = "dị_tham"       # lệch hướng → giữ CẢ HAI, thận trọng (KHÔNG chọn phái)
 CONCORD_MOT = "một_phía"     # chỉ 1 phái có tín hiệu
+
+
+def is_finite_num(value: object) -> bool:
+    """True nếu `value` là int/float hữu hạn (chặn bool, NaN, ±Inf và int tràn float)."""
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return False
+    try:
+        return math.isfinite(value)
+    except OverflowError:
+        return False
+
+
+def is_strict_int(value: object) -> bool:
+    """True nếu `value` là int thật (không phải bool)."""
+    return isinstance(value, int) and not isinstance(value, bool)
 
 
 def norm(s: str) -> str:

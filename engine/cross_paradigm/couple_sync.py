@@ -15,12 +15,11 @@ ngược lại, chân dung từ kho NUA_KIA) + panorama 56 quy luật mỗi lá.
 """
 from __future__ import annotations
 
-import math
 import unicodedata
 from typing import Any, Optional
 
 from engine.cross_paradigm._common import (
-    CONCORD_DI, concord as _concord, norm as _norm, reframe_check as _reframe_check,
+    CONCORD_DI, concord as _concord, is_finite_num, norm as _norm, reframe_check as _reframe_check,
 )
 
 # Engine con — module-level để test monkeypatch được.
@@ -89,7 +88,7 @@ def _dir_compat(out: Optional[dict]) -> Optional[str]:
 def _pano_net(o: Optional[dict]) -> Optional[float]:
     p = (o or {}).get("panorama_hon_nhan") or {}
     n = p.get("net")
-    return n if isinstance(n, (int, float)) and not isinstance(n, bool) and math.isfinite(n) else None
+    return n if is_finite_num(n) else None
 
 
 def _dir_phu_the_meta(a_out: Optional[dict], b_out: Optional[dict]) -> tuple[Optional[str], bool]:
@@ -268,7 +267,11 @@ def luan_so_doi(*, person_a: dict, person_b: dict) -> dict[str, Any]:
         score += {"lành": 8, "căng": -8}.get(f.get("tone"), 0)
     score_without_double_count = max(5, min(95, score))
     nets = [n for n in (_pano_net(tv_a), _pano_net(tv_b)) if n is not None]
-    panorama_net_adjustment = sum(3 * n for n in nets)
+    try:
+        raw_adj = 3 * sum(nets)
+    except OverflowError:
+        raw_adj = 0
+    panorama_net_adjustment = raw_adj if is_finite_num(raw_adj) else 0
     overall_score = max(5, min(95, score + panorama_net_adjustment))
 
     recommendations: list[str] = []

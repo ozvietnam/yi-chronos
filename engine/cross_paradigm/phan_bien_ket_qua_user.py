@@ -22,6 +22,8 @@ Bốn lớp độc lập (0-LLM mặc định, Zero-PII khi xuất báo cáo ho�
 from __future__ import annotations
 
 import hashlib
+
+from engine.cross_paradigm._common import is_finite_num, is_strict_int
 import re
 from datetime import datetime
 from typing import Any, Callable, Mapping, Optional, Sequence
@@ -373,9 +375,9 @@ def critique_layer_1_math(record: Mapping[str, Any]) -> dict[str, Any]:
                 exp_pct = (((cand.get("ngu_hanh") or {}).get("day_master_assessment") or {}).get("ty_le_phe_minh"))
                 dm_ok = (not exp_dm or not got_dm or exp_dm == got_dm)
                 pct_ok = (
-                    not isinstance(got_pct, (int, float))
-                    or not isinstance(exp_pct, (int, float))
-                    or abs(float(got_pct) - float(exp_pct)) <= 0.5
+                    True
+                    if got_pct is None or not is_finite_num(exp_pct)
+                    else (is_finite_num(got_pct) and abs(float(got_pct) - float(exp_pct)) <= 0.5)
                 )
                 return dm_ok and pct_ok
 
@@ -387,10 +389,10 @@ def critique_layer_1_math(record: Mapping[str, Any]) -> dict[str, Any]:
                 })
             else:
                 # Kiểm ADR-0042 (>= 80% hoặc < 40%): giữ nguyên dụng thần & bắt buộc có adr0042_note trên payload v2
-                eff_pct = got_pct if isinstance(got_pct, (int, float)) else (
+                eff_pct = got_pct if is_finite_num(got_pct) else (
                     ((matched_cand.get("ngu_hanh") or {}).get("day_master_assessment") or {}).get("ty_le_phe_minh")
                 )
-                if isinstance(eff_pct, (int, float)) and (float(eff_pct) >= 80.0 or float(eff_pct) < 40.0):
+                if is_finite_num(eff_pct) and (float(eff_pct) >= 80.0 or float(eff_pct) < 40.0):
                     is_v2 = str(payload.get("schema_version") or "").startswith("2.") or bool(sd)
                     adr_note_low = str(payload.get("adr0042_note") or "").lower()
                     is_extreme = float(eff_pct) >= 80.0
@@ -433,14 +435,14 @@ def critique_layer_1_math(record: Mapping[str, Any]) -> dict[str, Any]:
 
     # 1e. Tuổi mụ âm lịch (tôn trọng zi_convention + không rò tuổi thật vào thông báo lỗi ẩn danh)
     recorded_age = payload.get("tuoi_mu")
-    if recorded_age is None and isinstance(record.get("tuoi_mu"), int):
+    if recorded_age is None and is_strict_int(record.get("tuoi_mu")):
         recorded_age = record.get("tuoi_mu")
     expected_age_val: Optional[int] = None
     if birth:
         try:
             exp_age_primary = _tuoi_mu_with_zi(birth, as_of=as_of, timezone=eff_tz, zi_convention=zi_conv, birth_place=birth_place)
             expected_age_val = exp_age_primary
-            if isinstance(recorded_age, int):
+            if is_strict_int(recorded_age):
                 if explicit_zi or not is_early_zi:
                     allowed_ages = {exp_age_primary}
                 else:
@@ -455,7 +457,7 @@ def critique_layer_1_math(record: Mapping[str, Any]) -> dict[str, Any]:
         except Exception as exc:
             errors.append({"code": "L1_TUOI_MU_ERR", "detail": f"Lỗi tính tuổi mụ: {exc.__class__.__name__}"})
 
-    if isinstance(sd.get("thiet_ban"), Mapping) and isinstance(sd["thiet_ban"].get("tuoi_mu"), int) and expected_age_val is not None:
+    if isinstance(sd.get("thiet_ban"), Mapping) and is_strict_int(sd["thiet_ban"].get("tuoi_mu")) and expected_age_val is not None:
         tb_age = sd["thiet_ban"]["tuoi_mu"]
         allowed_tb = {expected_age_val}
         if not explicit_zi and is_early_zi and birth:
