@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-carlyle-1906-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn từ On Heroes (Longmans, Green, and Co., 1906) về sự chân thành thật sự, đồng cảm, tìm phần chân thật, khiêm cung và cần mẫn lặng lẽ.",
+  "monographs": [
+    {
+      "slug": "tc-01-chan-thanh-sau-sac",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Chân thành sâu sắc và thật lòng là phẩm chất đầu tiên của con người vững vàng",
+      "title_zh": "On Heroes · Deep Genuine Sincerity",
+      "primary_source_url": "https://archive.org/details/thomascarlyleson00carl",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "I should say sincerity, a deep, great, genuine sincerity, is the first characteristic of all men in any way heroic.",
+      "summary_vi": "Tài năng hay dáng vẻ dễ thu hút ánh nhìn đầu tiên, nhưng thứ khiến người ta ở lại và tin cậy bền lâu chính là sự thật lòng không màu mè.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học nhân sinh phạm vi công cộng (Thomas Carlyle, ấn bản học thuật Longmans, Green, and Co., New York, 1906; bản quyền 1905, Thư viện Quốc hội Hoa Kỳ không hạn chế bản quyền). Chỉ dùng để suy ngẫm về lòng chân thành thật sự, khả năng sống trung thực nơi mỗi người, sự đồng cảm khi tìm hiểu, thái độ tìm điều đúng thay vì bắt lỗi, sự khiêm cung lắng đọng và tinh thần cần mẫn lặng lẽ — không thay thế chẩn đoán y khoa hay đoán mệnh. Không tự phô mình là người chân thành; để lời nói nhất quán với việc làm tự lên tiếng.",
+      "author_context": {
+        "era_vi": "Ấn bản New York: Longmans, Green, and Co., 1906 (Thư viện Quốc hội Hoa Kỳ / IA)",
+        "authors_vi": "Thomas Carlyle (1906 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Sự chân thành sâu sắc và thật lòng là phẩm chất gốc đầu tiên của con người vững vàng; không ai sinh ra bị định sẵn phải sống thiếu chân thành; muốn hiểu thật một điều hay một con người thì trước hết cần yêu mến và đồng cảm; đừng chỉ săm soi cái sai mà hãy tìm thấy phần chân thật trong quan điểm khác biệt; thái độ đẹp sau nhiều tri thức vẫn là sự kính trọng và khiêm cung lắng đọng; người có bản lĩnh yêu sự riêng tư và cần mẫn lặng lẽ hơn là tìm tiếng tăm ồn ào.",
+        "polemical_target_vi": "Sự giả tạo tự nhận mình chân thành, thái độ hoài nghi cay nghiệt chỉ soi lỗi, phô trương tìm sự chú ý bề nổi và kiêu ngạo thiếu khiêm cung."
+      }
+    },
+    {
+      "slug": "tc-02-khong-ai-bi-dinh-san-gia-tao",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Không một ai bị định sẵn phải sống thiếu chân thành",
+      "title_zh": "On Heroes · No One Doomed to Insincerity",
+      "primary_source_url": "https://archive.org/details/thomascarlyleson00carl",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "no mortal is doomed to be an insincere man.",
+      "summary_vi": "Lời khẳng định giải phóng tinh thần mạnh mẽ: thói quen diễn vai hay gồng mình đều học mà thành, nên bất cứ lúc nào ta cũng có quyền chọn sống giản dị và thật hơn với chính mình.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học nhân sinh phạm vi công cộng (Thomas Carlyle, ấn bản học thuật Longmans, Green, and Co., New York, 1906; bản quyền 1905, Thư viện Quốc hội Hoa Kỳ không hạn chế bản quyền). Chỉ dùng để suy ngẫm về lòng chân thành thật sự, khả năng sống trung thực nơi mỗi người, sự đồng cảm khi tìm hiểu, thái độ tìm điều đúng thay vì bắt lỗi, sự khiêm cung lắng đọng và tinh thần cần mẫn lặng lẽ — không thay thế chẩn đoán y khoa hay đoán mệnh. Cho mình không gian sửa dần từng câu nói nhỏ thay vì tự trách chuyện đã qua.",
+      "author_context": {
+        "era_vi": "Ấn bản New York: Longmans, Green, and Co., 1906 (Thư viện Quốc hội Hoa Kỳ / IA)",
+        "authors_vi": "Thomas Carlyle (1906 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Sự chân thành sâu sắc và thật lòng là phẩm chất gốc đầu tiên của con người vững vàng; không ai sinh ra bị định sẵn phải sống thiếu chân thành; muốn hiểu thật một điều hay một con người thì trước hết cần yêu mến và đồng cảm; đừng chỉ săm soi cái sai mà hãy tìm thấy phần chân thật trong quan điểm khác biệt; thái độ đẹp sau nhiều tri thức vẫn là sự kính trọng và khiêm cung lắng đọng; người có bản lĩnh yêu sự riêng tư và cần mẫn lặng lẽ hơn là tìm tiếng tăm ồn ào.",
+        "polemical_target_vi": "Sự giả tạo tự nhận mình chân thành, thái độ hoài nghi cay nghiệt chỉ soi lỗi, phô trương tìm sự chú ý bề nổi và kiêu ngạo thiếu khiêm cung."
+      }
+    },
+    {
+      "slug": "tc-03-hieu-that-can-dong-cam",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Muốn thực sự hiểu một điều hay một người, trước hết cần biết đồng cảm",
+      "title_zh": "On Heroes · Knowing Through Sympathy",
+      "primary_source_url": "https://archive.org/details/thomascarlyleson00carl",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "To know a thing, what we can call knowing, a man must first love the thing, sympathise with it : that is, be virtuously related to it.",
+      "summary_vi": "Đối ứng trọn vẹn với đức náo ước vi đạt (tinh tế dịu dàng) của dòng nước trong Tuân Tử (#217): quan sát bằng ánh nhìn lạnh lùng săm soi chỉ thấy mảnh vụn; lắng nghe bằng thiện chí mới hiểu được trọn con người.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học nhân sinh phạm vi công cộng (Thomas Carlyle, ấn bản học thuật Longmans, Green, and Co., New York, 1906; bản quyền 1905, Thư viện Quốc hội Hoa Kỳ không hạn chế bản quyền). Chỉ dùng để suy ngẫm về lòng chân thành thật sự, khả năng sống trung thực nơi mỗi người, sự đồng cảm khi tìm hiểu, thái độ tìm điều đúng thay vì bắt lỗi, sự khiêm cung lắng đọng và tinh thần cần mẫn lặng lẽ — không thay thế chẩn đoán y khoa hay đoán mệnh. Đồng cảm vẫn giữ rõ ranh giới tỉnh táo, không đồng nghĩa dung túng hành vi gây hại.",
+      "author_context": {
+        "era_vi": "Ấn bản New York: Longmans, Green, and Co., 1906 (Thư viện Quốc hội Hoa Kỳ / IA)",
+        "authors_vi": "Thomas Carlyle (1906 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Sự chân thành sâu sắc và thật lòng là phẩm chất gốc đầu tiên của con người vững vàng; không ai sinh ra bị định sẵn phải sống thiếu chân thành; muốn hiểu thật một điều hay một con người thì trước hết cần yêu mến và đồng cảm; đừng chỉ săm soi cái sai mà hãy tìm thấy phần chân thật trong quan điểm khác biệt; thái độ đẹp sau nhiều tri thức vẫn là sự kính trọng và khiêm cung lắng đọng; người có bản lĩnh yêu sự riêng tư và cần mẫn lặng lẽ hơn là tìm tiếng tăm ồn ào.",
+        "polemical_target_vi": "Sự giả tạo tự nhận mình chân thành, thái độ hoài nghi cay nghiệt chỉ soi lỗi, phô trương tìm sự chú ý bề nổi và kiêu ngạo thiếu khiêm cung."
+      }
+    },
+    {
+      "slug": "tc-04-tim-phan-chan-that-thay-vi-soi-loi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Đừng chỉ nhìn vào chỗ sai sót mà hãy tìm phần chân thật trong điều khác biệt",
+      "title_zh": "On Heroes · Look at the Truth of It",
+      "primary_source_url": "https://archive.org/details/thomascarlyleson00carl",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Call it not false; look not at the falsehood of it, look at the truth of it.",
+      "summary_vi": "Kim chỉ nam tuyệt đẹp khi đọc cổ thư Đông–Tây: biết gạn bỏ những quan niệm cũ kỹ không còn phù hợp và giữ lại hạt nhân nhân văn còn sáng giá tới hôm nay.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học nhân sinh phạm vi công cộng (Thomas Carlyle, ấn bản học thuật Longmans, Green, and Co., New York, 1906; bản quyền 1905, Thư viện Quốc hội Hoa Kỳ không hạn chế bản quyền). Chỉ dùng để suy ngẫm về lòng chân thành thật sự, khả năng sống trung thực nơi mỗi người, sự đồng cảm khi tìm hiểu, thái độ tìm điều đúng thay vì bắt lỗi, sự khiêm cung lắng đọng và tinh thần cần mẫn lặng lẽ — không thay thế chẩn đoán y khoa hay đoán mệnh. Giữ cân bằng: trân trọng điều đúng nhưng không ngại chỉ rõ chỗ sai cần tránh.",
+      "author_context": {
+        "era_vi": "Ấn bản New York: Longmans, Green, and Co., 1906 (Thư viện Quốc hội Hoa Kỳ / IA)",
+        "authors_vi": "Thomas Carlyle (1906 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Sự chân thành sâu sắc và thật lòng là phẩm chất gốc đầu tiên của con người vững vàng; không ai sinh ra bị định sẵn phải sống thiếu chân thành; muốn hiểu thật một điều hay một con người thì trước hết cần yêu mến và đồng cảm; đừng chỉ săm soi cái sai mà hãy tìm thấy phần chân thật trong quan điểm khác biệt; thái độ đẹp sau nhiều tri thức vẫn là sự kính trọng và khiêm cung lắng đọng; người có bản lĩnh yêu sự riêng tư và cần mẫn lặng lẽ hơn là tìm tiếng tăm ồn ào.",
+        "polemical_target_vi": "Sự giả tạo tự nhận mình chân thành, thái độ hoài nghi cay nghiệt chỉ soi lỗi, phô trương tìm sự chú ý bề nổi và kiêu ngạo thiếu khiêm cung."
+      }
+    },
+    {
+      "slug": "tc-05-khiem-cung-sau-tri-thuc",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Sau bao nhiêu hiểu biết khoa học, thái độ đẹp nhất vẫn là kính trọng và khiêm cung",
+      "title_zh": "On Heroes · Humility of Soul",
+      "primary_source_url": "https://archive.org/details/thomascarlyleson00carl",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "the best attitude for us, after never so much science, is awe, devout prostration and humility of soul; worship if not in words, then in silence.",
+      "summary_vi": "Hô ứng trực tiếp với thủ chi dĩ khiêm của chiếc bình nghiêng (#217): càng học sâu càng thấy con người phức tạp và đáng kính, từ đó lời nói tự bớt võ đoán.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học nhân sinh phạm vi công cộng (Thomas Carlyle, ấn bản học thuật Longmans, Green, and Co., New York, 1906; bản quyền 1905, Thư viện Quốc hội Hoa Kỳ không hạn chế bản quyền). Chỉ dùng để suy ngẫm về lòng chân thành thật sự, khả năng sống trung thực nơi mỗi người, sự đồng cảm khi tìm hiểu, thái độ tìm điều đúng thay vì bắt lỗi, sự khiêm cung lắng đọng và tinh thần cần mẫn lặng lẽ — không thay thế chẩn đoán y khoa hay đoán mệnh. Khiêm cung trước tri thức là nền tảng của đạo đức nghiên cứu và giao tiếp tôn trọng.",
+      "author_context": {
+        "era_vi": "Ấn bản New York: Longmans, Green, and Co., 1906 (Thư viện Quốc hội Hoa Kỳ / IA)",
+        "authors_vi": "Thomas Carlyle (1906 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Sự chân thành sâu sắc và thật lòng là phẩm chất gốc đầu tiên của con người vững vàng; không ai sinh ra bị định sẵn phải sống thiếu chân thành; muốn hiểu thật một điều hay một con người thì trước hết cần yêu mến và đồng cảm; đừng chỉ săm soi cái sai mà hãy tìm thấy phần chân thật trong quan điểm khác biệt; thái độ đẹp sau nhiều tri thức vẫn là sự kính trọng và khiêm cung lắng đọng; người có bản lĩnh yêu sự riêng tư và cần mẫn lặng lẽ hơn là tìm tiếng tăm ồn ào.",
+        "polemical_target_vi": "Sự giả tạo tự nhận mình chân thành, thái độ hoài nghi cay nghiệt chỉ soi lỗi, phô trương tìm sự chú ý bề nổi và kiêu ngạo thiếu khiêm cung."
+      }
+    },
+    {
+      "slug": "tc-06-can-man-lang-le",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Người có bản lĩnh yêu sự riêng tư và cần mẫn lặng lẽ hơn là tìm tiếng tăm ồn ào",
+      "title_zh": "On Heroes · Quiet Diligence in the Shade",
+      "primary_source_url": "https://archive.org/details/thomascarlyleson00carl",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "We cannot but see that he would have loved privacy, quiet diligence in the shade; that it was against his will he ever became a notoriety.",
+      "summary_vi": "Khép lại cặp #109 đồng điệu hoàn mỹ với câu hoa lan rừng sâu tự tỏa hương của Tuân Tử (#217): công việc tốt và nếp sống tử tế luôn nảy nở bền bỉ trong sự chăm chút âm thầm hằng ngày.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học nhân sinh phạm vi công cộng (Thomas Carlyle, ấn bản học thuật Longmans, Green, and Co., New York, 1906; bản quyền 1905, Thư viện Quốc hội Hoa Kỳ không hạn chế bản quyền). Chỉ dùng để suy ngẫm về lòng chân thành thật sự, khả năng sống trung thực nơi mỗi người, sự đồng cảm khi tìm hiểu, thái độ tìm điều đúng thay vì bắt lỗi, sự khiêm cung lắng đọng và tinh thần cần mẫn lặng lẽ — không thay thế chẩn đoán y khoa hay đoán mệnh. Chọn làm việc sâu có ý nghĩa thay vì đuổi theo sự công nhận chóng vánh.",
+      "author_context": {
+        "era_vi": "Ấn bản New York: Longmans, Green, and Co., 1906 (Thư viện Quốc hội Hoa Kỳ / IA)",
+        "authors_vi": "Thomas Carlyle (1906 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Sự chân thành sâu sắc và thật lòng là phẩm chất gốc đầu tiên của con người vững vàng; không ai sinh ra bị định sẵn phải sống thiếu chân thành; muốn hiểu thật một điều hay một con người thì trước hết cần yêu mến và đồng cảm; đừng chỉ săm soi cái sai mà hãy tìm thấy phần chân thật trong quan điểm khác biệt; thái độ đẹp sau nhiều tri thức vẫn là sự kính trọng và khiêm cung lắng đọng; người có bản lĩnh yêu sự riêng tư và cần mẫn lặng lẽ hơn là tìm tiếng tăm ồn ào.",
+        "polemical_target_vi": "Sự giả tạo tự nhận mình chân thành, thái độ hoài nghi cay nghiệt chỉ soi lỗi, phô trương tìm sự chú ý bề nổi và kiêu ngạo thiếu khiêm cung."
+      }
+    }
+  ]
+}

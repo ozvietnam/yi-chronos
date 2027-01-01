@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-tuan-tu-huu-toa-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn từ Tuân Tử · Hựu Tọa Thiên về chiếc bình nghiêng vừa độ, giữ khiêm cung khi thuận lợi, đức của nước, chí bền và hoa lan rừng sâu.",
+  "monographs": [
+    {
+      "slug": "xht-01-binh-nghieng-vua-du-la-ngay",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Bài học chiếc bình nghiêng: rỗng thì lệch, vừa đủ thì ngay thẳng, đầy quá thì đổ",
+      "title_zh": "宥坐篇 · 虛則欹中則正",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=荀子/宥坐篇&oldid=366437",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "吾聞宥坐之器者，虛則欹，中則正，滿則覆。",
+      "summary_vi": "Một biểu tượng kinh điển về sự cân bằng thần thái: gồng quá mức hay buông xuôi đều khiến dáng vẻ và lời nói mất tự nhiên; chỉ ở mức vừa đủ con người mới thực sự vững vàng, nhẹ nhõm và dễ gần.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Tuân Tử · Hựu Tọa Thiên, zh.wikisource.org). Chỉ dùng để tự quán sát bài học cân bằng vừa độ của chiếc bình nghiêng, giữ sự khiêm cung và nhường nhịn khi thuận lợi, học phẩm chất bền bỉ–công bằng–tinh tế của dòng nước và giữ hương thơm tự thân dù chưa được nhiều người biết tới — không thay thế chẩn đoán y khoa hay đoán mệnh. Dùng tự nhắc mình giữ nhịp nghỉ–làm cân đối thay vì ép bản thân hoàn hảo.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Tuân Huống · zh.wikisource.org, revid=366437)",
+        "authors_vi": "Tuân Tử · Hựu Tọa Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Chiếc bình nghiêng nhắc điều giản dị mà sâu: rỗng thì lệch, vừa đủ thì ngay thẳng, đầy tràn thì đổ; khi có trí tuệ, công sức, sức mạnh hay sung túc đều nên gìn giữ bằng thái độ giản dị, nhường nhịn, thận trọng và khiêm cung; nước nuôi sống muôn loài không đòi công và chảy xuống chỗ thấp theo lẽ tự nhiên; nước đong phẳng là công bằng, đầy không cần gạt là ngay thẳng, thấm sâu vi tế là sáng suốt, ra vào làm sạch là khéo chuyển hóa; dù qua ngàn khúc quanh vẫn hướng ra biển là chí bền; hoa lan trong rừng sâu không vì thiếu người ngắm mà ngừng tỏa hương.",
+        "polemical_target_vi": "Thói kiêu ngạo khi thuận lợi, đánh đồng việc chưa được biết đến với thiếu giá trị, sống cực đoan mất cân bằng và phán đoán hời hợt qua vẻ ngoài hào nhoáng."
+      }
+    },
+    {
+      "slug": "xht-02-giu-day-bang-khiem-cung",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Có trí tuệ thì giữ vẻ giản dị, có đóng góp thì nhường nhịn, sung túc thì khiêm cung",
+      "title_zh": "宥坐篇 · 持滿之道",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=荀子/宥坐篇&oldid=366437",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "聰明聖知，守之以愚；功被天下，守之以讓；勇力撫世，守之以怯；富有四海，守之以謙。",
+      "summary_vi": "Gặp gỡ trọn vẹn với lời dạy khiêm cung của tâm hồn nơi Thomas Carlyle (#218): càng hiểu rộng càng dễ lắng nghe; sức mạnh thật chưa bao giờ cần phô trương hay lấn lướt người đối diện.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Tuân Tử · Hựu Tọa Thiên, zh.wikisource.org). Chỉ dùng để tự quán sát bài học cân bằng vừa độ của chiếc bình nghiêng, giữ sự khiêm cung và nhường nhịn khi thuận lợi, học phẩm chất bền bỉ–công bằng–tinh tế của dòng nước và giữ hương thơm tự thân dù chưa được nhiều người biết tới — không thay thế chẩn đoán y khoa hay đoán mệnh. Khiêm tốn lành mạnh vẫn giữ rõ sự tự tin và ranh giới tôn trọng bản thân.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Tuân Huống · zh.wikisource.org, revid=366437)",
+        "authors_vi": "Tuân Tử · Hựu Tọa Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Chiếc bình nghiêng nhắc điều giản dị mà sâu: rỗng thì lệch, vừa đủ thì ngay thẳng, đầy tràn thì đổ; khi có trí tuệ, công sức, sức mạnh hay sung túc đều nên gìn giữ bằng thái độ giản dị, nhường nhịn, thận trọng và khiêm cung; nước nuôi sống muôn loài không đòi công và chảy xuống chỗ thấp theo lẽ tự nhiên; nước đong phẳng là công bằng, đầy không cần gạt là ngay thẳng, thấm sâu vi tế là sáng suốt, ra vào làm sạch là khéo chuyển hóa; dù qua ngàn khúc quanh vẫn hướng ra biển là chí bền; hoa lan trong rừng sâu không vì thiếu người ngắm mà ngừng tỏa hương.",
+        "polemical_target_vi": "Thói kiêu ngạo khi thuận lợi, đánh đồng việc chưa được biết đến với thiếu giá trị, sống cực đoan mất cân bằng và phán đoán hời hợt qua vẻ ngoài hào nhoáng."
+      }
+    },
+    {
+      "slug": "xht-03-nuoc-nuoi-song-khong-ke-cong",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Nước âm thầm nuôi dưỡng muôn loài mà không kể công, chảy xuống thấp vẫn theo lẽ phải",
+      "title_zh": "宥坐篇 · 水似德似義",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=荀子/宥坐篇&oldid=366437",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "夫水，大徧與諸生而無爲也，似德。其流也埤下，裾拘必循其理，似義。",
+      "summary_vi": "Vẻ dễ chịu bền vững ở một người giống như làn nước dịu: không cố gây chú ý, không tranh phần cao nhất, nhưng luôn để lại cảm giác an lành và ngay thẳng ở nơi mình đi qua.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Tuân Tử · Hựu Tọa Thiên, zh.wikisource.org). Chỉ dùng để tự quán sát bài học cân bằng vừa độ của chiếc bình nghiêng, giữ sự khiêm cung và nhường nhịn khi thuận lợi, học phẩm chất bền bỉ–công bằng–tinh tế của dòng nước và giữ hương thơm tự thân dù chưa được nhiều người biết tới — không thay thế chẩn đoán y khoa hay đoán mệnh. Khích lệ lối cư xử nhẹ nhàng có nguyên tắc thay vì chiều theo mọi yêu cầu.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Tuân Huống · zh.wikisource.org, revid=366437)",
+        "authors_vi": "Tuân Tử · Hựu Tọa Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Chiếc bình nghiêng nhắc điều giản dị mà sâu: rỗng thì lệch, vừa đủ thì ngay thẳng, đầy tràn thì đổ; khi có trí tuệ, công sức, sức mạnh hay sung túc đều nên gìn giữ bằng thái độ giản dị, nhường nhịn, thận trọng và khiêm cung; nước nuôi sống muôn loài không đòi công và chảy xuống chỗ thấp theo lẽ tự nhiên; nước đong phẳng là công bằng, đầy không cần gạt là ngay thẳng, thấm sâu vi tế là sáng suốt, ra vào làm sạch là khéo chuyển hóa; dù qua ngàn khúc quanh vẫn hướng ra biển là chí bền; hoa lan trong rừng sâu không vì thiếu người ngắm mà ngừng tỏa hương.",
+        "polemical_target_vi": "Thói kiêu ngạo khi thuận lợi, đánh đồng việc chưa được biết đến với thiếu giá trị, sống cực đoan mất cân bằng và phán đoán hời hợt qua vẻ ngoài hào nhoáng."
+      }
+    },
+    {
+      "slug": "xht-04-cong-bang-tinh-te-lam-trong",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Mặt nước luôn tự thăng bằng, thấu hiểu điều nhỏ và làm sạch mọi nơi chảy qua",
+      "title_zh": "宥坐篇 · 水似法似察",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=荀子/宥坐篇&oldid=366437",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "主量必平，似法。盈不求概，似正。淖約微達，似察。以出以入，以就鮮絜，似善化。",
+      "summary_vi": "Bốn phẩm chất đẹp của một người biết quan sát: công bằng khi nhận định, ngay thẳng không thiên vị, để ý được nỗi mệt mỏi thầm lặng nơi người khác và biết khiến bầu không khí dịu nhẹ hơn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Tuân Tử · Hựu Tọa Thiên, zh.wikisource.org). Chỉ dùng để tự quán sát bài học cân bằng vừa độ của chiếc bình nghiêng, giữ sự khiêm cung và nhường nhịn khi thuận lợi, học phẩm chất bền bỉ–công bằng–tinh tế của dòng nước và giữ hương thơm tự thân dù chưa được nhiều người biết tới — không thay thế chẩn đoán y khoa hay đoán mệnh. Giữ tâm thế trong sáng, không săm soi hay phán xét khuyết điểm người xung quanh.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Tuân Huống · zh.wikisource.org, revid=366437)",
+        "authors_vi": "Tuân Tử · Hựu Tọa Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Chiếc bình nghiêng nhắc điều giản dị mà sâu: rỗng thì lệch, vừa đủ thì ngay thẳng, đầy tràn thì đổ; khi có trí tuệ, công sức, sức mạnh hay sung túc đều nên gìn giữ bằng thái độ giản dị, nhường nhịn, thận trọng và khiêm cung; nước nuôi sống muôn loài không đòi công và chảy xuống chỗ thấp theo lẽ tự nhiên; nước đong phẳng là công bằng, đầy không cần gạt là ngay thẳng, thấm sâu vi tế là sáng suốt, ra vào làm sạch là khéo chuyển hóa; dù qua ngàn khúc quanh vẫn hướng ra biển là chí bền; hoa lan trong rừng sâu không vì thiếu người ngắm mà ngừng tỏa hương.",
+        "polemical_target_vi": "Thói kiêu ngạo khi thuận lợi, đánh đồng việc chưa được biết đến với thiếu giá trị, sống cực đoan mất cân bằng và phán đoán hời hợt qua vẻ ngoài hào nhoáng."
+      }
+    },
+    {
+      "slug": "xht-05-ngan-khuc-quanh-van-ve-dong",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Dòng nước dù trải qua ngàn khúc quanh vẫn bền bỉ chảy về phương đông",
+      "title_zh": "宥坐篇 · 萬折必東",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=荀子/宥坐篇&oldid=366437",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "其萬折也必東，似志。",
+      "summary_vi": "Bốn chữ ngắn mà sâu: thói quen tốt không phải đường thẳng một ngày là tới, những lần vấp nhịp hay đổi hoàn cảnh chỉ là khúc quanh — miễn giữ hướng tử tế thì khí sắc dần vững lại.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Tuân Tử · Hựu Tọa Thiên, zh.wikisource.org). Chỉ dùng để tự quán sát bài học cân bằng vừa độ của chiếc bình nghiêng, giữ sự khiêm cung và nhường nhịn khi thuận lợi, học phẩm chất bền bỉ–công bằng–tinh tế của dòng nước và giữ hương thơm tự thân dù chưa được nhiều người biết tới — không thay thế chẩn đoán y khoa hay đoán mệnh. Nhẫn nại với tiến độ riêng của mình; mỗi ngày bước thêm một đoạn nhỏ là đủ.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Tuân Huống · zh.wikisource.org, revid=366437)",
+        "authors_vi": "Tuân Tử · Hựu Tọa Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Chiếc bình nghiêng nhắc điều giản dị mà sâu: rỗng thì lệch, vừa đủ thì ngay thẳng, đầy tràn thì đổ; khi có trí tuệ, công sức, sức mạnh hay sung túc đều nên gìn giữ bằng thái độ giản dị, nhường nhịn, thận trọng và khiêm cung; nước nuôi sống muôn loài không đòi công và chảy xuống chỗ thấp theo lẽ tự nhiên; nước đong phẳng là công bằng, đầy không cần gạt là ngay thẳng, thấm sâu vi tế là sáng suốt, ra vào làm sạch là khéo chuyển hóa; dù qua ngàn khúc quanh vẫn hướng ra biển là chí bền; hoa lan trong rừng sâu không vì thiếu người ngắm mà ngừng tỏa hương.",
+        "polemical_target_vi": "Thói kiêu ngạo khi thuận lợi, đánh đồng việc chưa được biết đến với thiếu giá trị, sống cực đoan mất cân bằng và phán đoán hời hợt qua vẻ ngoài hào nhoáng."
+      }
+    },
+    {
+      "slug": "xht-06-hoa-lan-rung-sau-tu-toa-huong",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Hoa lan nở nơi rừng sâu đâu phải vì thiếu người ngắm mà ngừng tỏa hương",
+      "title_zh": "宥坐篇 · 芷蘭生於深林",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=荀子/宥坐篇&oldid=366437",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "且夫芷蘭生於深林，非以無人而不芳。君子之學，非爲通也；爲窮而不困，憂而意不衰也",
+      "summary_vi": "Câu kết an ủi và tiếp sức tuyệt đẹp, hô ứng trực tiếp với làm việc lặng lẽ trong bóng râm của Carlyle (#218): phẩm giá, sự tử tế và khí chất đẹp tự có giá trị kể cả những ngày chưa ai nhìn thấy.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Tuân Tử · Hựu Tọa Thiên, zh.wikisource.org). Chỉ dùng để tự quán sát bài học cân bằng vừa độ của chiếc bình nghiêng, giữ sự khiêm cung và nhường nhịn khi thuận lợi, học phẩm chất bền bỉ–công bằng–tinh tế của dòng nước và giữ hương thơm tự thân dù chưa được nhiều người biết tới — không thay thế chẩn đoán y khoa hay đoán mệnh. Chăm lo sự bình an tự thân thay vì đo giá trị mình bằng lượt thích hay lời khen.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Tuân Huống · zh.wikisource.org, revid=366437)",
+        "authors_vi": "Tuân Tử · Hựu Tọa Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Chiếc bình nghiêng nhắc điều giản dị mà sâu: rỗng thì lệch, vừa đủ thì ngay thẳng, đầy tràn thì đổ; khi có trí tuệ, công sức, sức mạnh hay sung túc đều nên gìn giữ bằng thái độ giản dị, nhường nhịn, thận trọng và khiêm cung; nước nuôi sống muôn loài không đòi công và chảy xuống chỗ thấp theo lẽ tự nhiên; nước đong phẳng là công bằng, đầy không cần gạt là ngay thẳng, thấm sâu vi tế là sáng suốt, ra vào làm sạch là khéo chuyển hóa; dù qua ngàn khúc quanh vẫn hướng ra biển là chí bền; hoa lan trong rừng sâu không vì thiếu người ngắm mà ngừng tỏa hương.",
+        "polemical_target_vi": "Thói kiêu ngạo khi thuận lợi, đánh đồng việc chưa được biết đến với thiếu giá trị, sống cực đoan mất cân bằng và phán đoán hời hợt qua vẻ ngoài hào nhoáng."
+      }
+    }
+  ]
+}

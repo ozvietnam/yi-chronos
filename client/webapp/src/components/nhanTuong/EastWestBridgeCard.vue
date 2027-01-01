@@ -1195,6 +1195,17 @@ const BRIDGES = [
     westView: "Biến thói quen tốt thành đồng minh bằng chuỗi đều đặn và điều chỉnh cảm xúc qua tư thế, ánh nhìn, giọng nói.",
     action: "Khi thấy vai gồng hoặc giọng sắp cao lên, hạ nhẹ chân mày, ngồi thẳng lưng và thở chậm đều 60 giây trước khi nói tiếp.",
   },
+  {
+    id: "huu-toa-carlyle-1906",
+    short: "Khiêm cung & Cần mẫn lặng lẽ",
+    eastSource: "Tuân Tử · Hựu Tọa Thiên",
+    eastQuote: "“Rỗng thì nghiêng, vừa đủ thì ngay thẳng, đầy quá thì đổ; hoa lan rừng sâu không vì thiếu người xem mà hết thơm.”",
+    eastView: "Giữ trí tuệ, đóng góp và thuận lợi bằng thái độ nhường nhịn, công bằng như nước và chí bền qua ngàn khúc quanh.",
+    westSource: "Thomas Carlyle (1906)",
+    westQuote: "“Sự chân thành sâu sắc là phẩm chất đầu tiên của con người vững vàng; không ai bị định sẵn phải sống thiếu chân thành.”",
+    westView: "Hiểu sâu một người cần có đồng cảm; sau mọi tri thức vẫn cần khiêm cung lắng đọng và sự cần mẫn lặng lẽ.",
+    action: "Hôm nay làm trọn một việc nhỏ hữu ích mà không cần khoe, và lắng nghe trọn ý người đối diện trước khi góp lời.",
+  },
 ];
 
 const selectedId = ref("fold");
