@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed, watch } from "vue";
+import { ref, computed, watch, onBeforeUnmount } from "vue";
 import { loiDeHieu } from "../lib/loiDeHieu.js";
 import { layHinhTuongQuai } from "../lib/batQuaiHinhTuong.js";
 import { buildTetScanShareText, downloadTetDayIcs, downloadTetMultiDayIcs } from "../lib/tetIcsExport.js";
@@ -156,12 +156,95 @@ const cungLabelVi = (num) => {
 const fmtNum = (val, digits = 1) =>
   Number(val ?? 0).toFixed(digits).replace(".", ",");
 
+let actionSeq = 0;
+let alive = true;
+
+onBeforeUnmount(() => {
+  alive = false;
+  actionSeq += 1;
+});
+
+function asPlainObj(v) {
+  return v && typeof v === "object" && !Array.isArray(v) ? v : null;
+}
+
+async function readJsonSafe(r) {
+  try {
+    return await r.json();
+  } catch {
+    return null;
+  }
+}
+
+function errDetail(body) {
+  return typeof body?.detail === "string" || Array.isArray(body?.detail) ? body.detail : undefined;
+}
+
+function isValidDuongTrach(d) {
+  return Boolean(
+    d &&
+      asPlainObj(d.la_ban) &&
+      asPlainObj(d.vat_ly_kien_truc?.metrics) &&
+      asPlainObj(d.bat_trach?.cung_phi) &&
+      asPlainObj(d.bat_trach?.du_nien) &&
+      asPlainObj(d.phi_tinh) &&
+      Array.isArray(d.phi_tinh.cells) &&
+      d.phi_tinh.cells.every(asPlainObj),
+  );
+}
+
+function isValidTrachNhat(d) {
+  return Boolean(d && Array.isArray(d.items) && d.items.every(asPlainObj));
+}
+
+function isValidTetDay(d) {
+  return Boolean(
+    d &&
+      asPlainObj(d.lunar) &&
+      asPlainObj(d.can_chi) &&
+      asPlainObj(d.truc) &&
+      asPlainObj(d.hoang_hac) &&
+      asPlainObj(d.directions) &&
+      (d.flags_ky == null || Array.isArray(d.flags_ky)) &&
+      (d.auspicious_hours == null || (Array.isArray(d.auspicious_hours) && d.auspicious_hours.every(asPlainObj))),
+  );
+}
+
+function isValidTetPhongVi(d) {
+  return Boolean(
+    d &&
+      asPlainObj(d.cung_phi) &&
+      Array.isArray(d.cat_directions) &&
+      Array.isArray(d.hung_directions) &&
+      asPlainObj(d.tet_day_directions) &&
+      asPlainObj(d.phi_tinh),
+  );
+}
+
+function isValidTetQue(d) {
+  return Boolean(d && typeof d.date === "string" && typeof d.chinh_quai === "string");
+}
+
+function isValidXongDat(d) {
+  if (!d || !asPlainObj(d.host)) return false;
+  if (d.top_guests != null && (!Array.isArray(d.top_guests) || !d.top_guests.every((g) => asPlainObj(g) && asPlainObj(g.guest)))) {
+    return false;
+  }
+  if (d.base_rate_3600 != null) {
+    if (!asPlainObj(d.base_rate_3600?.no_clash) || !asPlainObj(d.base_rate_3600?.bands?.uu_tien_cao)) return false;
+  }
+  return true;
+}
+
 function switchTab(tab) {
+  actionSeq += 1;
+  loading.value = false;
   activeTab.value = tab;
   error.value = "";
 }
 
 async function runDuongTrach() {
+  const seq = ++actionSeq;
   loading.value = true;
   error.value = "";
   try {
@@ -179,19 +262,25 @@ async function runDuongTrach() {
         trung_cung_mode: form.value.trung_cung_mode,
       }),
     });
+    if (!alive || seq !== actionSeq) return;
     if (!r.ok) {
-      const body = await r.json().catch(() => ({}));
-      throw new Error(loiDeHieu(r.status, body.detail));
+      const body = asPlainObj(await readJsonSafe(r));
+      if (!alive || seq !== actionSeq) return;
+      throw new Error(loiDeHieu(r.status, errDetail(body)));
     }
-    dtResult.value = await r.json();
+    const data = asPlainObj(await readJsonSafe(r));
+    if (!alive || seq !== actionSeq) return;
+    if (!isValidDuongTrach(data)) throw new Error(loiDeHieu(0));
+    dtResult.value = data;
   } catch (e) {
-    error.value = e instanceof TypeError ? loiDeHieu(0) : e.message;
+    if (alive && seq === actionSeq) error.value = e instanceof TypeError ? loiDeHieu(0) : e.message;
   } finally {
-    loading.value = false;
+    if (alive && seq === actionSeq) loading.value = false;
   }
 }
 
 async function runTrachNhat() {
+  const seq = ++actionSeq;
   loading.value = true;
   error.value = "";
   try {
@@ -201,19 +290,25 @@ async function runTrachNhat() {
     });
     if (tnForm.value.birth_year) qs.set("birth_year", String(tnForm.value.birth_year));
     const r = await fetch(`/api/phong-thuy/trach-nhat?${qs.toString()}`);
+    if (!alive || seq !== actionSeq) return;
     if (!r.ok) {
-      const body = await r.json().catch(() => ({}));
-      throw new Error(loiDeHieu(r.status, body.detail));
+      const body = asPlainObj(await readJsonSafe(r));
+      if (!alive || seq !== actionSeq) return;
+      throw new Error(loiDeHieu(r.status, errDetail(body)));
     }
-    tnResult.value = await r.json();
+    const data = asPlainObj(await readJsonSafe(r));
+    if (!alive || seq !== actionSeq) return;
+    if (!isValidTrachNhat(data)) throw new Error(loiDeHieu(0));
+    tnResult.value = data;
   } catch (e) {
-    error.value = e instanceof TypeError ? loiDeHieu(0) : e.message;
+    if (alive && seq === actionSeq) error.value = e instanceof TypeError ? loiDeHieu(0) : e.message;
   } finally {
-    loading.value = false;
+    if (alive && seq === actionSeq) loading.value = false;
   }
 }
 
 async function runTetXuatHanh() {
+  const seq = ++actionSeq;
   loading.value = true;
   error.value = "";
   try {
@@ -223,19 +318,25 @@ async function runTetXuatHanh() {
     });
     if (tetForm.value.birth_year) qs.set("birth_year", String(tetForm.value.birth_year));
     const r = await fetch(`/api/phong-thuy/tet-xuat-hanh?${qs.toString()}`);
+    if (!alive || seq !== actionSeq) return;
     if (!r.ok) {
-      const body = await r.json().catch(() => ({}));
-      throw new Error(loiDeHieu(r.status, body.detail));
+      const body = asPlainObj(await readJsonSafe(r));
+      if (!alive || seq !== actionSeq) return;
+      throw new Error(loiDeHieu(r.status, errDetail(body)));
     }
-    tetResult.value = await r.json();
+    const data = asPlainObj(await readJsonSafe(r));
+    if (!alive || seq !== actionSeq) return;
+    if (!isValidTetDay(data)) throw new Error(loiDeHieu(0));
+    tetResult.value = data;
   } catch (e) {
-    error.value = e instanceof TypeError ? loiDeHieu(0) : e.message;
+    if (alive && seq === actionSeq) error.value = e instanceof TypeError ? loiDeHieu(0) : e.message;
   } finally {
-    loading.value = false;
+    if (alive && seq === actionSeq) loading.value = false;
   }
 }
 
 async function runTetScan10Days() {
+  const seq = ++actionSeq;
   loading.value = true;
   error.value = "";
   tetScanItems.value = [];
@@ -250,18 +351,21 @@ async function runTetScan10Days() {
         if (tetForm.value.birth_year) qs.set("birth_year", String(tetForm.value.birth_year));
         const r = await fetch(`/api/phong-thuy/tet-xuat-hanh?${qs.toString()}`);
         if (!r.ok) {
-          const body = await r.json().catch(() => ({}));
-          throw new Error(loiDeHieu(r.status, body.detail));
+          const body = asPlainObj(await readJsonSafe(r));
+          throw new Error(loiDeHieu(r.status, errDetail(body)));
         }
-        return r.json();
+        const item = asPlainObj(await readJsonSafe(r));
+        if (!isValidTetDay(item)) throw new Error(loiDeHieu(0));
+        return item;
       }),
     );
+    if (!alive || seq !== actionSeq) return;
     tetScanItems.value = results;
     if (results.length) tetResult.value = results[0];
   } catch (e) {
-    error.value = e instanceof TypeError ? loiDeHieu(0) : e.message;
+    if (alive && seq === actionSeq) error.value = e instanceof TypeError ? loiDeHieu(0) : e.message;
   } finally {
-    loading.value = false;
+    if (alive && seq === actionSeq) loading.value = false;
   }
 }
 
@@ -271,6 +375,7 @@ function selectScannedTetDay(item) {
 }
 
 async function runTetPhongVi2027() {
+  const seq = ++actionSeq;
   loading.value = true;
   error.value = "";
   try {
@@ -281,19 +386,25 @@ async function runTetPhongVi2027() {
       solar_month_index: "1",
     });
     const r = await fetch(`/api/phong-thuy/tet-phuong-vi-2027?${qs.toString()}`);
+    if (!alive || seq !== actionSeq) return;
     if (!r.ok) {
-      const body = await r.json().catch(() => ({}));
-      throw new Error(loiDeHieu(r.status, body.detail));
+      const body = asPlainObj(await readJsonSafe(r));
+      if (!alive || seq !== actionSeq) return;
+      throw new Error(loiDeHieu(r.status, errDetail(body)));
     }
-    tetPhongViResult.value = await r.json();
+    const data = asPlainObj(await readJsonSafe(r));
+    if (!alive || seq !== actionSeq) return;
+    if (!isValidTetPhongVi(data)) throw new Error(loiDeHieu(0));
+    tetPhongViResult.value = data;
   } catch (e) {
-    error.value = e instanceof TypeError ? loiDeHieu(0) : e.message;
+    if (alive && seq === actionSeq) error.value = e instanceof TypeError ? loiDeHieu(0) : e.message;
   } finally {
-    loading.value = false;
+    if (alive && seq === actionSeq) loading.value = false;
   }
 }
 
 async function runTetQueDauXuan() {
+  const seq = ++actionSeq;
   loading.value = true;
   error.value = "";
   try {
@@ -303,15 +414,20 @@ async function runTetQueDauXuan() {
     });
     if ((tetForm.value.topic_vi || "").trim()) qs.set("topic_vi", tetForm.value.topic_vi.trim());
     const r = await fetch(`/api/phong-thuy/tet-que-dau-xuan?${qs.toString()}`);
+    if (!alive || seq !== actionSeq) return;
     if (!r.ok) {
-      const body = await r.json().catch(() => ({}));
-      throw new Error(loiDeHieu(r.status, body.detail));
+      const body = asPlainObj(await readJsonSafe(r));
+      if (!alive || seq !== actionSeq) return;
+      throw new Error(loiDeHieu(r.status, errDetail(body)));
     }
-    tetQueResult.value = await r.json();
+    const data = asPlainObj(await readJsonSafe(r));
+    if (!alive || seq !== actionSeq) return;
+    if (!isValidTetQue(data)) throw new Error(loiDeHieu(0));
+    tetQueResult.value = data;
   } catch (e) {
-    error.value = e instanceof TypeError ? loiDeHieu(0) : e.message;
+    if (alive && seq === actionSeq) error.value = e instanceof TypeError ? loiDeHieu(0) : e.message;
   } finally {
-    loading.value = false;
+    if (alive && seq === actionSeq) loading.value = false;
   }
 }
 
@@ -350,6 +466,7 @@ async function copyTetScanSummary() {
 }
 
 async function runXongDat() {
+  const seq = ++actionSeq;
   loading.value = true;
   error.value = "";
   xdCopyStatus.value = "";
@@ -363,15 +480,20 @@ async function runXongDat() {
       include_base_rate: "true",
     });
     const r = await fetch(`/api/phong-thuy/xong-dat?${qs.toString()}`);
+    if (!alive || seq !== actionSeq) return;
     if (!r.ok) {
-      const body = await r.json().catch(() => ({}));
-      throw new Error(loiDeHieu(r.status, body.detail));
+      const body = asPlainObj(await readJsonSafe(r));
+      if (!alive || seq !== actionSeq) return;
+      throw new Error(loiDeHieu(r.status, errDetail(body)));
     }
-    xdResult.value = await r.json();
+    const data = asPlainObj(await readJsonSafe(r));
+    if (!alive || seq !== actionSeq) return;
+    if (!isValidXongDat(data)) throw new Error(loiDeHieu(0));
+    xdResult.value = data;
   } catch (e) {
-    error.value = e instanceof TypeError ? loiDeHieu(0) : e.message;
+    if (alive && seq === actionSeq) error.value = e instanceof TypeError ? loiDeHieu(0) : e.message;
   } finally {
-    loading.value = false;
+    if (alive && seq === actionSeq) loading.value = false;
   }
 }
 
