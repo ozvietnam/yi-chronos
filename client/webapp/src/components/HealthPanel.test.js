@@ -224,4 +224,29 @@ describe("nguHanhHinhTuong & HealthPanel (0054)", () => {
     expect(cards.length).toBe(1);
     expect(cards[0].textContent).toContain("Tử Vi · Tạng nền · Hành Kim");
   });
+
+  it("chỉ hiện 1 thẻ Bát Tự khi mắt Tử Vi available: false", async () => {
+    dongYCauNoiSucKhoe.mockResolvedValue({
+      status: "ok",
+      dong_thuan_tang: { khop_tang: false, do_tin: "một mắt" },
+      hai_mat: {
+        tu_vi_CAI_GI: { available: false, hanh_tang: "Kim" },
+        bat_tu_KHI_NAO: { available: true, the_trang: { the_element: "Hoả" } },
+      },
+      cau_noi: [],
+      disclaimer: "Dưỡng phòng.",
+    });
+    const host = document.createElement("div");
+    document.body.appendChild(host);
+    const app = createApp({ render: () => h(HealthPanel) });
+    app.mount(host);
+    mounted.push({ app, host });
+    await nextTick();
+
+    host.querySelector(".hp-btn-bridge").click();
+    await flushPromises();
+    const cards = host.querySelectorAll('[data-test="health-dual-imagery"] .hp-dual-card');
+    expect(cards.length).toBe(1);
+    expect(cards[0].textContent).toContain("Bát Tự · Thể trạng · Hành Hỏa");
+  });
 });
