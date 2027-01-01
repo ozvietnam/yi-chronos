@@ -2,16 +2,16 @@
 
 > Bản đồ tiến độ gọn (`<= 80` dòng / `<= 8 KB`). Lịch sử chi tiết lưu tại [roadmap-den-2026-12-28.md](lich-su/roadmap-den-2026-12-28.md).
 
-**Cập nhật:** 2027-01-01 (`origin/main` @ `03723298d`) · **Live `https://kinhdich.online`:** `assets/index-Bod2VlzJ.js` (`BatTuPanel-Dzx9ryxc.js`, `LifeOverviewModal-tP5LDCrd.js`, `/api/health` → `200`, `/api/bat-tu/holistic` & `/compatibility` → `401`). **`37/37` điểm kiểm sống XANH ĐỦ (chờ rollout `#1717` + `#1718` → `44/44`); `main` đạt `367` PR & `holistic_verifier v6`.**
+**Cập nhật:** 2027-01-01 (`origin/main` @ `b4cfd773f`) · **Live `https://kinhdich.online`:** `assets/index-oDrper-t.js` (`BatTuPanel-CqdXkPBl.js`, `LifeOverviewModal-Co1en5KX.js`, `/api/health` → `200`, `/api/bat-tu/holistic` & `/compatibility` → `401`). **`39/39` điểm kiểm sống XANH ĐỦ (chờ rollout `b4cfd773f` → `52/52`); `main` đạt `372` PR & 4/4 miền đời sống.**
 
 ## 🎯 Bảng Đích Sứ Mệnh 4 Cột
 
-| Cột đích | Trạng thái đo thật (`03723298d` / live `Bod2VlzJ`) | Đích tiếp theo | Bằng chứng |
+| Cột đích | Trạng thái đo thật (`b4cfd773f` / live `oDrper-t`) | Đích tiếp theo | Bằng chứng |
 | :--- | :--- | :--- | :--- |
-| **1. Sách PDF (`PUBLIC-DOMAIN`)** | **`305` sách `content.md`** · **`253` PDF** trong `data/published` · **`248` dòng `.pdf` trong `Dockerfile`** | Giữ sạch nguồn PD & `_safe_text` ở Báo Mệnh PDF (`#1706`) | `#1691`, `#1706`, `#1464` |
-| **2. Trải nghiệm 3 Tầng Đời Thường (`0052–0056`)** | **`445` mục chuẩn** · **`5/5` Dụng Thần** · **`holistic_verifier v6`** · **`37/37` sống XANH** (chờ `#1717`/`#1718` → `44/44`) | Gộp `#1725` (`hon_nhan.py`) & hiển thị lên `BatTuPanel.vue` | `#1708`–`#1720`, `Bod2VlzJ` |
-| **3. Bảo mật, API & Dọn rò rỉ** | `holistic` & `compatibility` & `marriage-compat` giữ `HTTP 401`; rào y khoa mục VIII `#1717`; `0` vết `43.046.721` | Thêm rào y khoa dưới bảng 12 canh giờ (`P3 #1718`) | `#1706`, `#1709`, `#1717` |
-| **4. Kiểm định & Hạ tầng (`351` cổng)** | **`tests/gate_files.txt = 351`** (`EXPECTED_FILES=351`) · **`367` PR luồng `yi-bat-tu`** qua `oz-pr-auditor ĐẠT` (`0` P0/P1/P2) + CI xanh | Duy trì `ĐẠT 0/0/0` trước khi gộp | `scripts/ci/gate.sh`, `#1706`–`#1720` |
+| **1. Sách PDF (`PUBLIC-DOMAIN`)** | **`309` sách `content.md`** · **`257` PDF** trong `data/published` · **`252` dòng `.pdf` trong `Dockerfile`** | Nối Cặp Hình Tượng Kép vào `II. Lưu niên` & `4/4` chương Báo Mệnh PDF | `#1691`, `#1706`, `#1464` |
+| **2. Trải nghiệm 3 Tầng Đời Thường (`0052–0056`)** | **`445` mục chuẩn** · **`5/5` Dụng Thần** · **`4/4` miền đời sống** · **`holistic_verifier v6`** · **`39/39` sống XANH** | Xác minh `52/52` sống sau rollout `b4cfd773f` | `#1725`–`#1732`, `oDrper-t` |
+| **3. Bảo mật, API & Dọn rò rỉ** | `holistic`/`compatibility`/`marriage-compat` giữ `HTTP 401`; rào y khoa mục VIII & bảng 12 canh giờ; `0` vết `43.046.721` | Giữ `0` P0/P1/P2 toàn chuỗi | `#1717`, `#1727`, `#1731` |
+| **4. Kiểm định & Hạ tầng (`351` cổng)** | **`tests/gate_files.txt = 351`** (`EXPECTED_FILES=351`) · **`372` PR luồng `yi-bat-tu`** (`14/14` liên tiếp `ĐẠT 0/0/0` + CI xanh) | Duy trì `ĐẠT 0/0/0` trước khi gộp | `scripts/ci/gate.sh`, `#1706`–`#1732` |
 
 ## 📚 Khoá bản quyền cứng
 
@@ -20,11 +20,11 @@
 - `school == "ha-lac-xuan-cang"` (98 mục sách 1995) chặn cứng trong `engine/yi_wiki/store.py` (`#1085`).
 
 ## ✅ Chặng đã khép gần nhất
-- [x] **Mốc `367` PR, LIVE `37/37` & `holistic_verifier v6`:** gộp **`#1706`–`#1711`**, **`#1716`–`#1720`** (đồng bộ 3 miền Sức khỏe/Sự nghiệp/Tài vận, `marriage_compat.py`, `khong_gio_sinh.py`, `LifeOverviewModal` mục IV/VIII, `BatTuPanel` 5 khối mới, `holistic_verifier v6`). Xác nhận **`37/37` xanh** trên `index-Bod2VlzJ.js`.
-- [x] **Mốc `358` PR & Báo cáo 10 mục miễn phí:** gộp **`#1690`**, **`#1691`**, **`#1692`**, **`#1694`**.
+- [x] **Mốc `372` PR, LIVE `39/39` & 4/4 miền đời sống:** gộp **`#1725`–`#1732`** (`hon_nhan.py`, `BatTuPanel` Hôn nhân & rào y khoa 12 canh giờ, `life_overview.py` + `LifeOverviewModal` mục VII 4 khối). Đạt **`14/14` liên tiếp `ĐẠT 0/0/0`**; live `index-oDrper-t.js` xanh **`39/39`**.
+- [x] **Mốc `367` PR & `holistic_verifier v6`:** gộp **`#1706`–`#1720`**.
 
 ## 🟢 0 mục chờ CEO
 
 ## ⏭️ Việc tiếp theo
-1. Gộp `#1725` (`hon_nhan.py` — hoàn tất 4/4 miền đời sống) và hiển thị lên `BatTuPanel.vue` kèm rào y khoa bảng 12 canh giờ.
-2. Xác nhận **`44/44` xanh sống** sau rollout `03723298d`.
+1. Nối Cặp Hình Tượng Kép vào `II. Lưu niên` và `4/4` chương đời sống của Báo Mệnh PDF (`engine/bat_tu/bao_menh_pdf.py`).
+2. Xác nhận **`52/52` xanh sống** sau rollout `b4cfd773f`.
