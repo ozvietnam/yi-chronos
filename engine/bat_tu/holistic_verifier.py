@@ -20,7 +20,7 @@ from core import doi_gio
 
 from .constants import EARTHLY_BRANCHES, ELEMENT_CONTROLS, ELEMENT_GENERATES, FIVE_ELEMENTS, STEM_ELEMENT, STEM_POLARITY
 from .do_vuong import TANG_CAN_DO
-from .luu_nien import LUC_HOP, LUC_XUNG
+from .luu_nien import LUC_HAI, LUC_HOP, LUC_XUNG, TAM_HINH_GROUPS
 from .thap_than import thap_than_of
 
 CAC_TRU = ("year", "month", "day", "hour")
@@ -515,6 +515,24 @@ def evaluate_global_combos(pillars: dict[str, Any]) -> dict[str, Any]:
         if len(pos_list) >= 2
     ]
 
+    tam_hinh: list[dict[str, str]] = []
+    for grp in TAM_HINH_GROUPS:
+        if grp.issubset(branch_set):
+            ordered = [b for b in EARTHLY_BRANCHES if b in grp]
+            tam_hinh.append({"label": "–".join(ordered), "kind": "tam_hinh"})
+    if {"Tý", "Mão"}.issubset(branch_set):
+        tam_hinh.append({"label": "Tý–Mão", "kind": "nhi_hinh"})
+
+    luc_hai: list[dict[str, str | bool]] = []
+    for p1, p2 in combinations(CAC_TRU, 2):
+        b1, b2 = norm[p1][1], norm[p2][1]
+        if frozenset({b1, b2}) in LUC_HAI:
+            luc_hai.append({
+                "positions": f"{TEN_TRU_VI[p1]}–{TEN_TRU_VI[p2]}",
+                "label": f"{b1}–{b2}",
+                "adjacent": abs(pos_idx[p1] - pos_idx[p2]) == 1,
+            })
+
     duong_count = sum(1 for s in stems if STEM_POLARITY.get(s) == "dương")
     am_count = len(stems) - duong_count
     if duong_count == 4:
@@ -565,6 +583,16 @@ def evaluate_global_combos(pillars: dict[str, Any]) -> dict[str, Any]:
         desc = ", ".join(f"{t['branch']} ({' & '.join(t['positions'])})" for t in tu_hinh)
         signals_vi.append(f"Có nhịp tự lặp chi ({desc}) — dễ tự đặt tiêu chuẩn chặt, nên buông bớt cầu toàn.")
         classical_notes.extend(f"Tự Hình: {t['branch']} ({'–'.join(t['positions'])})" for t in tu_hinh)
+    if tam_hinh:
+        labels = ", ".join(h["label"] for h in tam_hinh)
+        signals_vi.append(f"Có tổ hợp kéo căng ({labels}) — dễ ma sát nhịp phối hợp, nên thống nhất quy ước trước.")
+        classical_notes.extend(
+            f"{'Tam Hình' if h['kind'] == 'tam_hinh' else 'Nhị Hình'}: {h['label']}" for h in tam_hinh
+        )
+    if luc_hai:
+        labels = ", ".join(str(h["label"]) for h in luc_hai)
+        signals_vi.append(f"Có {len(luc_hai)} cặp vênh nhịp nhẹ ({labels}) — dễ hiểu lệch ý nhỏ khi trao đổi vội.")
+        classical_notes.extend(f"Lục Hại: {h['positions']} ({h['label']})" for h in luc_hai)
     signals_vi.append(pol_label + ".")
 
     has_harmony = bool(luc_hop or ngu_hop_can)
@@ -578,12 +606,18 @@ def evaluate_global_combos(pillars: dict[str, Any]) -> dict[str, Any]:
         summary_vi = "Tổ hợp có cặp trụ liền kề kéo ngược nhau — dễ đổi hướng nhanh, cần điểm tựa ổn định."
     elif repeated_pillars:
         summary_vi = "Tổ hợp có trụ lặp nguyên — xu hướng tính cách nhất quán nhưng dễ cứng lối cũ."
+    elif tam_hinh and has_harmony:
+        summary_vi = "Tổ hợp có cả nhóm kéo căng lẫn cặp hòa giải đi kèm — nên đọc cân bằng, tránh chỉ nhìn một góc."
+    elif tam_hinh:
+        summary_vi = "Tổ hợp có nhóm kéo căng giữa các chi — thống nhất quy ước sớm giúp phối nhịp êm hơn."
     elif has_harmony and tu_hinh:
         summary_vi = "Tổ hợp có kết nối hòa hợp đan xen nhịp tự lặp chi — hợp giữ kỷ luật mềm thay vì siết quá tay."
     elif has_harmony:
         summary_vi = "Tổ hợp có cặp phối hợp kết nối giữa các trụ — dễ tìm nhịp dung hòa khi phối việc."
     elif tu_hinh:
         summary_vi = "Tổ hợp có nhịp tự lặp chi — nên chừa khoảng thở để tránh tự gây áp lực."
+    elif luc_hai:
+        summary_vi = "Tổ hợp khá cân bằng, chỉ có vài cặp vênh nhịp nhẹ — chú ý diễn đạt rõ ý khi trao đổi."
     else:
         summary_vi = "Tổ hợp 4 trụ phân bố khá êm, không dồn cực về một phía hay xung gắt liền kề."
 
@@ -594,6 +628,8 @@ def evaluate_global_combos(pillars: dict[str, Any]) -> dict[str, Any]:
         "luc_hop": luc_hop,
         "ngu_hop_can": ngu_hop_can,
         "tu_hinh": tu_hinh,
+        "tam_hinh": tam_hinh,
+        "luc_hai": luc_hai,
         "adjacent_clashes": adjacent_clashes,
         "non_adjacent_clashes": non_adjacent_clashes,
         "repeated_pillars": repeated_pillars,
@@ -665,7 +701,7 @@ def verify_holistic_bat_tu(
 
     out: dict[str, Any] = {
         "schema_version": "holistic_verifier_v1",
-        "verifier_revision": 3,
+        "verifier_revision": 4,
         "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
         "anti_doan_kien_note": _ANTI_DOAN_KIEN_NOTE,
         "tier1_plain_vi": {

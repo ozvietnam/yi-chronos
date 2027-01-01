@@ -863,6 +863,8 @@ describe("BatTuPanel: năm mục đời sống", () => {
               luc_hop: [{ label: "Mão–Tuất", element_vi: "Hỏa" }],
               ngu_hop_can: [{ label: "Giáp–Kỷ", element_vi: "Thổ" }],
               tu_hinh: [{ branch: "Dậu", count: 2 }],
+              tam_hinh: [{ label: "Dần–Tỵ–Thân", kind: "tam_hinh" }],
+              luc_hai: [{ label: "Dần–Tỵ", adjacent: true }],
             },
             hinh_tuong_mua: {
               title_vi: "Sông lớn ra biển vào giữa hè nắng gắt cần mạch ngầm nửa đêm tiếp sức để dòng không cạn",
@@ -947,6 +949,8 @@ describe("BatTuPanel: năm mục đời sống", () => {
         "Chi hòa giải: Mão–Tuất (Hỏa)",
         "Can kết nối: Giáp–Kỷ (Thổ)",
         "Tự lặp chi: Dậu (×2)",
+        "Kéo căng bộ: Dần–Tỵ–Thân",
+        "Vênh nhịp nhẹ: Dần–Tỵ",
       ]);
 
       // Nhãn đời thường Vòng Trường Sinh + chú thích trấn an không trùng lặp cho "Bệnh"
