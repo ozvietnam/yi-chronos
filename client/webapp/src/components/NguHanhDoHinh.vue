@@ -45,6 +45,16 @@ const HANH_COLOR = {
   "kim": "var(--hanh-kim)",
   "thủy": "var(--astro-water)",
 };
+const HANH_SLUG = {
+  "mộc": "moc",
+  "hỏa": "hoa",
+  "thổ": "tho",
+  "kim": "kim",
+  "thủy": "thuy",
+};
+function arDirId(hanh) {
+  return `ar-dir-${HANH_SLUG[hanh] || "def"}`;
+}
 function hanhFill(hanh, pct = 12) {
   return `color-mix(in srgb, ${HANH_COLOR[hanh] || "var(--read-text-dim)"} ${pct}%, var(--read-surface))`;
 }
@@ -503,8 +513,9 @@ function clockXY(i, r) {
       <div v-show="tab === 'tao_hinh'" class="dh-pane">
         <svg viewBox="0 0 240 232" class="dh-svg" role="img" aria-label="Ngũ hành tạo hình">
           <defs>
-            <marker id="ar-dir" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-              <path d="M0,0 L10,5 L0,10 z" fill="currentColor" />
+            <marker v-for="t in taoHinh" :key="'ar-' + t.hanh" :id="arDirId(t.hanh)"
+              viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" :fill="HANH_COLOR[t.hanh]" />
             </marker>
           </defs>
           <g v-for="(t, i) in taoHinh" :key="t.hanh"
@@ -531,8 +542,9 @@ function clockXY(i, r) {
             <text :x="taoHinhX(i)" :y="172" text-anchor="middle" class="dh-th-dau">{{ t.dau_thanh }}</text>
             <!-- mũi tên chiều hướng -->
             <line :x1="taoHinhX(i)" :y1="206" :x2="dirEnd(t.huong_goc, taoHinhX(i), 206, 15)[0]"
-              :y2="dirEnd(t.huong_goc, taoHinhX(i), 206, 15)[1]" :style="{ color: HANH_COLOR[t.hanh] }"
-              :stroke="HANH_COLOR[t.hanh]" :stroke-width="thHover === t ? 3 : 2" marker-end="url(#ar-dir)" />
+              :y2="dirEnd(t.huong_goc, taoHinhX(i), 206, 15)[1]"
+              :stroke="HANH_COLOR[t.hanh]" :stroke-width="thHover === t ? 3 : 2"
+              :marker-end="`url(#${arDirId(t.hanh)})`" />
           </g>
           <text x="6" y="150" class="dh-axis">nét·dấu</text>
           <text x="6" y="208" class="dh-axis">hướng</text>

@@ -3,7 +3,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createApp, h, nextTick } from "vue";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+import NguHanhDoHinh from "./NguHanhDoHinh.vue";
 import VongNgay from "./vutru/VongNgay.vue";
 import mauLuc from "./vutru/mau_luc.json";
 
@@ -127,6 +128,73 @@ describe("NguHanhDoHinh.vue semantic tokens & VongNgay.vue z-order (P3 #1722)", 
     } finally {
       app.unmount();
       host.remove();
+    }
+  });
+
+  it("NguHanhDoHinh.vue tab tao_hinh dùng 5 marker riêng đúng màu hành thay vì fill='currentColor'", async () => {
+    const bang = {
+      "mộc": { hinh_loai: "chu_nhat", hinh: "chữ nhật dọc", mau: "xanh", net_pts: [[0, -6], [0, 6]], dau_thanh: "sắc", huong_goc: -90 },
+      "hỏa": { hinh_loai: "tam_giac", hinh: "tam giác", mau: "đỏ", net_pts: [[-6, 6], [0, -6], [6, 6]], dau_thanh: "hỏi", huong_goc: -60 },
+      "thổ": { hinh_loai: "vuong", hinh: "vuông", mau: "vàng", net_pts: [[-6, 0], [6, 0]], dau_thanh: "ngang", huong_goc: 0 },
+      "kim": { hinh_loai: "tron", hinh: "tròn", mau: "trắng", net_pts: [[-5, -5], [5, 5]], dau_thanh: "nặng", huong_goc: 90 },
+      "thủy": { hinh_loai: "uon_khuc", hinh: "uốn khúc", mau: "đen", net_pts: [[-6, 3], [0, -3], [6, 3]], dau_thanh: "huyền", huong_goc: 180 },
+    };
+    const origFetch = globalThis.fetch;
+    globalThis.fetch = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({
+        status: "ok",
+        nguon: "test",
+        truc_chinh: "test",
+        thai_cuc: { mo_ta: "", tac_gia: "", tinh_chat: [] },
+        tien_thien: { ten: "", y_nghia: "", cung: [] },
+        hau_thien: { ten: "", y_nghia: "", cung: [] },
+        ha_do: { ten: "", y_nghia: "", diem: [] },
+        lac_thu: { ten: "", y_nghia: "", tong: 15, o: [] },
+        nhiet_am: { ten: "", y_nghia: "", diem: [] },
+        sinh_khac_che_hoa: { ten: "", y_nghia: "", ngu_giac: [], sinh: [], khac: [], che_hoa: [], than: {} },
+        sau_thanh_tieng_viet: { ten: "", y_nghia: "", nguon: "", thanh: [] },
+        ngu_hanh_tao_hinh: { ten: "", y_nghia: "", nguon: "", he_thi_giac_day_du: "", vn_khac_tq: "", bang },
+        dong_ho_12_canh: { ten: "", y_nghia: "", nguon: "", canh: [] },
+      }),
+    });
+    const host = document.createElement("div");
+    document.body.appendChild(host);
+    const app = createApp({ render: () => h(NguHanhDoHinh) });
+    app.mount(host);
+    try {
+      await new Promise((r) => setTimeout(r, 0));
+      await nextTick();
+      const svg = host.querySelector('svg[aria-label="Ngũ hành tạo hình"]');
+      expect(svg).toBeTruthy();
+      const markers = [...svg.querySelectorAll("defs marker")];
+      expect(markers.map((m) => m.getAttribute("id"))).toEqual([
+        "ar-dir-moc",
+        "ar-dir-hoa",
+        "ar-dir-tho",
+        "ar-dir-kim",
+        "ar-dir-thuy",
+      ]);
+      const lines = [...svg.querySelectorAll("line[marker-end]")];
+      expect(lines.length).toBe(5);
+      const expectedVars = [
+        "var(--read-green)",
+        "var(--read-vermilion-text)",
+        "var(--astro-earth)",
+        "var(--hanh-kim)",
+        "var(--astro-water)",
+      ];
+      markers.forEach((marker, idx) => {
+        const pathEl = marker.querySelector("path");
+        expect(pathEl.getAttribute("fill")).toBe(expectedVars[idx]);
+        expect(pathEl.getAttribute("fill")).not.toBe("currentColor");
+        expect(lines[idx].getAttribute("stroke")).toBe(expectedVars[idx]);
+        expect(lines[idx].getAttribute("marker-end")).toBe(`url(#${marker.getAttribute("id")})`);
+      });
+    } finally {
+      app.unmount();
+      host.remove();
+      globalThis.fetch = origFetch;
     }
   });
 });
