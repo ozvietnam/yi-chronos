@@ -371,11 +371,19 @@ def _compose_plain_dual_block(state: dict) -> str:
         np_ = cur_dv.get("nap_am_plain") if isinstance(cur_dv.get("nap_am_plain"), dict) else {}
         labels = [str(x) for x in (sp.get("plain_label"), np_.get("plain_label")) if x]
         if labels:
+            sa = cur_dv.get("start_age")
+            ea = cur_dv.get("end_age")
+            has_range = sa not in (None, "") and ea not in (None, "")
+            age_span = f" ({_safe_text(sa)}–{_safe_text(ea)} tuổi)" if has_range else ""
+            modern = str(
+                np_.get("tuong_doi_song_hien_dai")
+                or sp.get("tuong_doi_song_hien_dai")
+                or ""
+            ).strip().rstrip(".")
+            detail = f" — {_safe_text(modern)}." if modern else ""
             items.append(
-                f'<div class="section-block"><b>Chặng Đại Vận hiện tại '
-                f'({_safe_text(cur_dv.get("start_age", ""))}–{_safe_text(cur_dv.get("end_age", ""))} tuổi)</b><br>'
-                f'{_safe_text(" · ".join(labels))} — '
-                f'{_safe_text(str(np_.get("tuong_doi_song_hien_dai") or sp.get("tuong_doi_song_hien_dai") or "").rstrip("."))}.</div>'
+                f'<div class="section-block"><b>Chặng Đại Vận hiện tại{age_span}</b><br>'
+                f'{_safe_text(" · ".join(labels))}{detail}</div>'
             )
 
     if not items:
