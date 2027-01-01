@@ -7,6 +7,7 @@
 import { computed, ref, onMounted, watch } from "vue";
 import { activePerson } from "../stores/userDataStore.js";
 import { resolvePersonTimezone } from "../lib/dongHo.js";
+import { namAmLichHienTai, tuoiMuHienTai } from "../lib/namAmLich.js";
 
 function buildCdkPersonPayload(person) {
   if (!person) return null;
@@ -937,7 +938,7 @@ const cdkLuuNienList = computed(() => {
   if (!cdkLuuNien.value) return null;
   const years = cdkLuuNien.value.years || [];
   const ln = cdkLuuNien.value.luu_nien || {};
-  const thisYear = new Date().getFullYear();
+  const thisYear = namAmLichHienTai();
   return years.map((y) => {
     const content = ln[`nam_${y.year}`] || {};
     return {
@@ -1029,10 +1030,7 @@ const cdkDaiHanList = computed(() => {
   const person = activePerson.value;
   let currentAge = null;
   if (person?.birth_datetime_local) {
-    try {
-      const born = new Date(person.birth_datetime_local);
-      currentAge = new Date().getFullYear() - born.getFullYear();
-    } catch {}
+    currentAge = tuoiMuHienTai(person.birth_datetime_local);
   }
   const menh = cdkDaiHan.value.menh_branch;
   return cycles.map((c) => {
