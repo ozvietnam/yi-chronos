@@ -438,41 +438,92 @@ export function buildThreeLayer2027Report(input = {}) {
         action_now_vi: "Giữ 1 thói quen nhỏ (ngủ đúng giờ hoặc đi bộ 15 phút ngoài trời) liên tục 7 ngày để tự cảm nhận.",
       };
 
+  const voiceToneNote =
+    voiceTone === "nhanh_cang"
+      ? "Nhịp nói hơi nhanh hoặc căng — hạ tốc độ cuối câu giúp khí lắng hơn."
+      : voiceTone === "khe_met"
+        ? "Giọng hơi nhỏ hoặc mỏi — uống nước ấm và nghỉ nói ngắn giúp hồi hơi."
+        : voiceTone === "am_vung"
+          ? "Giọng ấm và đều nhịp là điểm cộng rõ rệt cho khí sắc hôm nay."
+          : "";
+
+  const selfieNote = faceResult?.nguNhac?.selfieDistorted
+    ? "Lưu ý: góc máy gần dễ làm rộng sống mũi, nên bỏ qua tỷ lệ mũi tĩnh."
+    : "";
+
+  const hinhDetail = [
+    faceResult?.tamDinh?.noteVi || "Tỷ lệ khuôn mặt chỉ là nền tham khảo khi chụp đủ sáng ở khoảng cách thoải mái.",
+    selfieNote,
+  ].filter(Boolean).join(" ").slice(0, 210);
+
+  const khiDetail = [
+    faceResult?.lighting?.lightNoteVi || "Khí sắc thay đổi theo giấc ngủ, ánh sáng phòng, thời tiết và vận động hằng ngày.",
+    voiceMetrics && (voiceMetrics.thanhScore > 0 || voiceMetrics.amScore > 0)
+      ? `Nhịp giọng tại máy: Thanh ${voiceMetrics.thanhScore} · Âm ${voiceMetrics.amScore}.`
+      : voiceToneNote,
+  ].filter(Boolean).join(" ").slice(0, 210);
+
+  const thanDetail = !postureSteady
+    ? "Khi vai gồng hoặc cúi gần màn hình lâu, nét mệt dễ hiện quanh mắt hơn thực tế — thả lỏng vai sẽ đổi ngay thần thái."
+    : voiceTone === "nhanh_cang"
+      ? "Tư thế đang vững, chỉ cần chậm lại 1 nhịp trước khi đáp lời để ánh mắt và giọng nói cùng thư thả."
+      : "Tư thế vững và nhịp thở êm giúp ánh mắt có điểm tựa và giọng nói dễ nghe hơn.";
+
+  const activePalmShape = input.manualPalmShape && input.manualPalmShape !== "chua_ro"
+    ? input.manualPalmShape
+    : "";
+
+  let tamReflect = "";
+  if (activeFp === "whorl") {
+    tamReflect = "Với nét vân xoáy (chỉ là ẩn dụ tự soi), dễ tập trung sâu nhưng đôi khi ôm đồm một mình.";
+  } else if (activeFp === "arch") {
+    tamReflect = "Với nét vân vòm (chỉ là ẩn dụ tự soi), hợp nhịp chắc bước nhưng nên mở thử 1 điều mới mỗi tuần.";
+  } else if (activeFp === "loop") {
+    tamReflect = "Với nét vân móc (chỉ là ẩn dụ tự soi), linh hoạt theo bối cảnh nên nhớ giữ 1 ranh giới ưu tiên rõ.";
+  } else if (activePalmShape === "philosophic" || activePalmShape === "square") {
+    tamReflect = "Thói quen cân nhắc kỹ rất quý — đừng ngại chốt sớm 1 bước nhỏ để hành động đi cùng suy xét.";
+  } else if (activePalmShape === "conic" || activePalmShape === "psychic") {
+    tamReflect = "Độ nhạy cảm tinh tế cần neo vào lịch ngủ nghỉ và 1 việc cụ thể mỗi sáng.";
+  }
+
+  const tamDetail = [
+    "Luôn chiếm trọng số lớn nhất: giữ lời hứa và lắng nghe trọn câu vượt xa mọi nét mặt hay đường tay.",
+    tamReflect,
+  ].filter(Boolean).join(" ").slice(0, 210);
+
   const layerNotes = [
-    {
-      key: "hinh",
-      label: "Hình (10%)",
-      detail: faceResult?.tamDinh?.noteVi || "Tỷ lệ khuôn mặt chỉ là nền tham khảo khi chụp đủ sáng ở khoảng cách thoải mái.",
-    },
-    {
-      key: "khi",
-      label: "Khí (20%)",
-      detail: [
-        faceResult?.lighting?.lightNoteVi || "Khí sắc thay đổi theo giấc ngủ, ánh sáng phòng, thời tiết và vận động hằng ngày.",
-        voiceMetrics && (voiceMetrics.thanhScore > 0 || voiceMetrics.amScore > 0)
-          ? `Nhịp giọng đo tại máy — Thanh ${voiceMetrics.thanhScore} · Âm ${voiceMetrics.amScore}${voiceMetrics.classicalNoteVi ? ` (${voiceMetrics.classicalNoteVi})` : ""}.`
-          : "",
-      ].filter(Boolean).join(" "),
-    },
-    {
-      key: "than",
-      label: "Thần (30%)",
-      detail: postureSteady
-        ? "Tư thế vững và nhịp thở êm giúp ánh mắt có điểm tựa và giọng nói dễ nghe hơn."
-        : "Khi vai gồng hoặc cúi gần màn hình lâu, nét mệt dễ hiện rõ quanh mắt hơn thực tế.",
-    },
-    {
-      key: "tam",
-      label: "Tâm & Ngôn hành (40%)",
-      detail: "Luôn chiếm trọng số lớn nhất: lời nói rõ ràng, giữ lời hứa và biết lắng nghe vượt xa mọi nét mặt hay đường tay.",
-    },
+    { key: "hinh", label: "Hình (10%)", detail: hinhDetail },
+    { key: "khi", label: "Khí (20%)", detail: khiDetail },
+    { key: "than", label: "Thần (30%)", detail: thanDetail },
+    { key: "tam", label: "Tâm & Ngôn hành (40%)", detail: tamDetail },
   ];
 
-  const habits = [
-    "Ngày 1–2 (Giấc ngủ & Ánh sáng): đón 10 phút nắng nhẹ buổi sáng và tắt màn hình gắt trước khi ngủ 30 phút.",
-    "Ngày 3–5 (Hơi thở & Tư thế): cứ 60 phút đứng vươn vai nhẹ, hít chậm 4 nhịp — thở ra 6 nhịp.",
-    "Ngày 6–7 (Tâm & Giao tiếp): lắng nghe trọn câu trước khi đáp lại và gửi 1 lời ghi nhận cụ thể cho người thân.",
-  ];
+  const habit1 = tired
+    ? "Ngày 1–2 (Giấc ngủ & Ánh sáng): ngủ sớm hơn 45 phút hai tối liền và tạm rời màn hình trước khi ngủ 30 phút."
+    : faceResult?.lighting?.isLowLight
+      ? "Ngày 1–2 (Ánh sáng tự nhiên): đón 10 phút nắng nhẹ cạnh cửa sổ mỗi sáng để khí sắc tươi tỉnh tự nhiên."
+      : fresh
+        ? "Ngày 1–2 (Giữ nhịp sáng): giữ nguyên giờ ngủ đều và dành 30 phút đầu sáng cho việc quan trọng nhất."
+        : "Ngày 1–2 (Giấc ngủ & Ánh sáng): đón 10 phút nắng nhẹ buổi sáng và tắt màn hình gắt trước khi ngủ 30 phút.";
+
+  const breathLow = voiceTone === "nhanh_cang" || voiceMetrics?.suggestedAmDuAm === "hut_hoi";
+  const habit2 = breathLow
+    ? "Ngày 3–5 (Nhịp thở & Giọng): trước cuộc trao đổi quan trọng, hít 4 nhịp — thở chậm 6 nhịp ba lần và nói chậm cuối câu."
+    : voiceTone === "khe_met"
+      ? "Ngày 3–5 (Dưỡng giọng & Hơi): uống nước ấm từng ngụm, xen 15 phút nghỉ nói giữa buổi để hồi lại độ vang."
+      : !postureSteady
+        ? "Ngày 3–5 (Tư thế & Vai cổ): nâng màn hình ngang tầm mắt và cứ 60 phút thả lỏng vai 3 nhịp thở chậm."
+        : "Ngày 3–5 (Hơi thở & Tư thế): cứ 60 phút đứng vươn vai nhẹ, hít chậm 4 nhịp — thở ra 6 nhịp.";
+
+  const habit3 = stressLevel >= 4
+    ? "Ngày 6–7 (Giảm tải & Kết nối): hoãn hoặc nhờ chia sẻ 1 việc chưa gấp, rồi trò chuyện nhẹ với người đáng tin."
+    : activeFp === "whorl" || activePalmShape === "philosophic"
+      ? "Ngày 6–7 (Mở góc nhìn): chia sẻ bản nháp công việc sớm cho 1 người tin cậy thay vì tự chỉnh mãi một mình."
+      : activeFp === "loop" || activePalmShape === "conic"
+        ? "Ngày 6–7 (Giữ ranh giới): từ chối khéo 1 việc gây xao nhãng để dồn trọn tâm trí cho lời hứa chính."
+        : "Ngày 6–7 (Tâm & Giao tiếp): lắng nghe trọn câu trước khi đáp lại và gửi 1 lời ghi nhận cụ thể cho người thân.";
+
+  const habits = [habit1, habit2, habit3];
 
   const tamDinhNote = faceResult?.tamDinh
     ? `Tam Đình ${Math.round(faceResult.tamDinh.thuong * 100)}–${Math.round(faceResult.tamDinh.trung * 100)}–${Math.round(faceResult.tamDinh.ha * 100)}%`
