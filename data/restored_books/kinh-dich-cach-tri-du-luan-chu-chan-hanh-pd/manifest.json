@@ -1,0 +1,25 @@
+{
+  "book_id": "kinh-dich-cach-tri-du-luan-chu-chan-hanh-pd",
+  "title_vi": "Cách Trí Dư Luận (Khâm Định Tứ Khố · Chu Chấn Hanh · Dương Hữu Dư Âm Bất Túc, Tướng Hỏa & Đảo Thương Pháp)",
+  "title_orig": "Cach Tri Du Luan (Kham Dinh Tu Kho · Chu Chan Hanh · Duong Huu Du Am Bat Tuc, Tuong Hoa & Dao Thuong Phap)",
+  "author": "Chu Chấn Hanh",
+  "author_vi": "Chu Chấn Hanh (Chu Đan Khê · Nguyên) biên soạn · Tống Liêm viết tự · Khâm Định Tứ Khố Toàn Thư",
+  "era_vi": "Nguyên (Học phái Tư Âm · Kim Nguyên Tứ Đại Gia) · Bản Khâm Định Tứ Khố Toàn Thư",
+  "school": "dong_y_van_khi",
+  "subject_id": "kinh_dich",
+  "source_edition": "Cách Trí Dư Luận (Khâm Định Tứ Khố Toàn Thư · Tử Bộ Y Gia Loại · Đề Yếu + Nguyên Tự Tống Liêm 1347 + Trọn 44 Thiên)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Cách Trí Dư Luận của Chu Chấn Hanh (Chu Đan Khê) trên bản Khâm Định Tứ Khố Toàn Thư (Đề Yếu Càn Long 46 / 1781, Nguyên Tự Tống Liêm năm Chí Chính 7 Đinh Hợi 1347 và trọn 44 thiên Chính Văn): toàn tập đạt 23.325 ký tự (thuần văn bỏ nhãn 22.988 ký tự) trên 293 dòng với 22.666 chữ Hán (22.601 thông dụng, 41 A, 20 B, 1 C, 3 D), 5 chú nhỏ, 26 lượt gọi 5 mã bản khắc Tứ Khố gồm 23 húy tự Khang Hy (2959 Huyền x20, 3392 Huyễn x3) và 3 dị thể nét khắc (3307 Qua, 2974 Huyễn khoe khoang, 3951 Dương), 1 ô vuông khuyết chữ duy nhất tại Ách Nghịch Luận dòng 251 (Đinh Hương [khuyết] Đế) và 0 ký tự vùng riêng. Trình bày trọn vẹn hành trình bái sư La Thái Vô, định lý Dương Thường Hữu Dư Âm Bất Túc, học thuyết Tướng Hỏa Luận, 4 cái hư đời người, Dưỡng Lão – Từ Ấu Luận, Sinh Khí Thông Thiên Luận chương cú biện, 10 phương thang đặc trị tiêu biểu cùng tuyệt kỹ Đảo Thương Luận cứu thầy Hứa Khiêm sống thêm 14 năm. Tủ sách Kinh Dịch & Đông Y Ngũ Vận Lục Khí.",
+  "bytes_utf8": 48411
+}

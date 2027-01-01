@@ -1,0 +1,25 @@
+{
+  "book_id": "lich-do-thu-bien-van-mieu-thai-hoc-q104-105-pd",
+  "title_vi": "Đồ Thư Biên — Văn Miếu Tự Điển, Thích Điện Tiên Sư, Thái Học & Dưỡng Lão (Quyển 104–105 · Khâm Định Tứ Khố)",
+  "title_orig": "Do Thu Bien — Van Mieu Tu Dien, Thich Dien Tien Su, Thai Hoc & Duong Lao (Quyen 104-105 · Kham Dinh Tu Kho)",
+  "author": "Chương Hoàng soạn",
+  "author_vi": "Chương Hoàng (tự Bản Thanh, Bạch Lộc Động Thư Viện thời Vạn Lịch nhà Minh) biên tập · Khâm Định Tứ Khố Toàn Thư",
+  "era_vi": "Minh (Vạn Lịch) · Bản Khâm Định Tứ Khố Toàn Thư Quyển 104–105",
+  "school": "phong_thuy",
+  "subject_id": "lich_phong_thuy",
+  "source_edition": "Đồ Thư Biên (Khâm Định Tứ Khố Toàn Thư · Tử Bộ Loại Thư Loại · Quyển 104 & Quyển 105)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Đồ Thư Biên Quyển 104 và Quyển 105 (Chương Hoàng soạn) trên bản Khâm Định Tứ Khố Toàn Thư: gộp hai quyển đạt 29.010 ký tự (18.335 thuần văn bỏ chú) trên 218 dòng với 27.844 chữ Hán (27.721 thông dụng, 82 A, 39 B, 1 C ở Quyển 105, 1 D ở Quyển 104), 225 chú nhỏ, 16 thẻ bản khắc Tứ Khố thuộc 10 mã dị thể nét khắc (0 húy tự triều Thanh: 2660, 3951, 3295, 2657, 3389, 3755, 3223, 3001, 3904, 3491), 0 ô khuyết chữ và 0 ký tự vùng dùng riêng; riêng Quyển 104 đạt 19.848 ký tự (18.785 chữ Hán, 154 dòng), Quyển 105 đạt 9.161 ký tự (9.059 chữ Hán, 64 dòng). Bao quát quy thức Văn Miếu từ Hồng Vũ đến Gia Tĩnh thứ 9 và Vạn Lịch 10, Tứ Phối – Thập Triết – 48 tiểu truyện dưới mục Đông Vũ, Khải Thánh Công Từ, 6 khúc nhạc Lục Hòa, nghi tiết Thích Điện, Thái Học Tổng Tự, kiến trúc vũ trụ luận Bích Ung – Phán Cung, Nhị Nghiệp Hợp Nhất, Tiểu Học Huấn Mông Đại Ý và lễ Thiên Tử Dưỡng Tam Lão Ngũ Canh. Tủ sách Lịch & Phong Thủy.",
+  "bytes_utf8": 48932
+}

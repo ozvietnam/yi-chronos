@@ -1,0 +1,25 @@
+{
+  "book_id": "kinh-dich-thuyet-uyen-luu-huong-pd",
+  "title_vi": "Thuyết Uyển Toàn Biên (Khâm Định Tứ Khố · Lưu Hướng · 20 Quyển Đủ Mục Lục · Đề Yếu & Tự Tăng Củng)",
+  "title_orig": "Thuyet Uyen Toan Bien (Kham Dinh Tu Kho · Luu Huong · 20 Quyen Du Muc Luc · De Yeu & Tu Tang Cung)",
+  "author": "Lưu Hướng",
+  "author_vi": "Lưu Hướng (Tây Hán) biên soạn · Tăng Củng sưu tầm đính chính · Khâm Định Tứ Khố Toàn Thư (Đề Yếu Càn Long 46 & 20 Quyển)",
+  "era_vi": "Tây Hán (Trung Lũy Hiệu Úy) · Bản Khâm Định Tứ Khố Toàn Thư 20 Quyển",
+  "school": "dich_hoc",
+  "subject_id": "kinh_dich",
+  "source_edition": "Thuyết Uyển (Khâm Định Tứ Khố Toàn Thư · Tử Bộ Nho Gia Loại · Đề Yếu + Tự Tăng Củng + Quyển 1 đến Quyển 20)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Thuyết Uyển của Lưu Hướng trên bản Khâm Định Tứ Khố Toàn Thư (Đề Yếu Càn Long 46 tháng 10 + Thuyết Uyển Tự của Tăng Củng + 20 Quyển từ Quân Đạo đến Phản Chất): toàn tập đạt 114.471 ký tự trên 5.591 dòng với 108.813 chữ Hán (108.565 thông dụng, 174 A, 61 B, 4 C, 2 D, 1 E, 6 F), bảo lưu 6 ô khuyết chữ thực thụ (4 ô Hình Khoái Hội Q.4, 1 ô Việt Nhân Ca Q.11 kèm Mở Rộng B 0x29731, 1 ô chích Q.17) tách bạch rạch ròi khỏi 69 vị trí thẻ ký tự đặc biệt bản khắc Tứ Khố thuộc 17 mã số (gồm dị thể nét khắc & húy tự, 0 ký tự dùng riêng). Hệ thống hóa 4 đoạn hiếm của Hà Gian Hiến Vương, Lục Chính Lục Tà, 22 gương Lập Tiết, Lộ Ôn Thư Thượng Đức Hoãn Hình, Nghĩa Tuyệt Anh, Ế Tang Chi Ngạ Nhân, Mật Tử Tiện trị Đan Phụ, Ngũ Gián, Mao Tiêu đấu Tần Thủy Hoàng, Mai Thừa can Ngô Vương, Kim Nhân Tam Giam Kỳ Khẩu, Thụ dục tĩnh nhi phong bất chỉ, Đường Thư bảo toàn Yên Lăng, Lục Giả thuyết Triệu Đà, Nhan Hồi Luận Chỉ Võ, Chuẩn Đo Lường Kê Thử Q.18, Y Học Biển Thước, 12 Ống Luật Hoàng Chung Q.19 và Khổng Tử gieo Quẻ Bí về Thuần Phác ở Q.20. Tủ sách Kinh Dịch & Triết học.",
+  "bytes_utf8": 43559
+}

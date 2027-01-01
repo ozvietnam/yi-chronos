@@ -1,0 +1,25 @@
+{
+  "book_id": "lich-do-thu-bien-nhan-dao-cuong-thuong-tam-hoc-q76-77-pd",
+  "title_vi": "Đồ Thư Biên Quyển 76–77 (Nhân – Đạo Tổng Khảo, Ngũ Thường 96 Điều, Học Quy & Hán Nho Truyền Kinh)",
+  "title_orig": "Do Thu Bien Quyen 76-77 (Nhan - Dao Tong Khao, Ngu Thuong 96 Dieu, Hoc Quy & Han Nho Truyen Kinh)",
+  "author": "Chương Hoàng",
+  "author_vi": "Chương Hoàng (Minh) biên soạn · Khâm Định Tứ Khố Toàn Thư",
+  "era_vi": "Minh (Đồ Thư Biên · Tử Bộ Loại Thư Loại)",
+  "school": "phong_thuy",
+  "subject_id": "lich_phong_thuy",
+  "source_edition": "Đồ Thư Biên (Khâm Định Tứ Khố Toàn Thư · Quyển 76–77 · Tử Bộ Loại Thư Loại)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Đồ Thư Biên Quyển 76–77 của Chương Hoàng trên bản Khâm Định Tứ Khố Toàn Thư: gộp chung đạt 44.765 ký tự (44.767 gồm xuống dòng cuối từng quyển) trên 319 dòng với 43.467 chữ Hán, 7 ô vuông khuyết chữ và 6 thẻ phân quyển ngoặc nhọn (Q.76 dài 16.387 ký tự trên 112 dòng với 15.941 chữ Hán gồm 15.879 thông dụng, 46 mở rộng A, 8 mở rộng B, 8 mở rộng D, mang 5 ô vuông khuyết chữ và 1 thẻ phân quyển; Q.77 dài 28.378 ký tự trên 207 dòng với 27.526 chữ Hán gồm 27.409 thông dụng, 50 mở rộng A, 27 mở rộng B, 1 mở rộng C, 37 mở rộng D, 2 mở rộng F, mang 2 ô vuông khuyết chữ và 5 thẻ phân quyển). Trình bày trọn Nhân Thuyết – Cổ Kim Ngôn Nhân – Đạo – Đạt Đạo – Tính Đạo Tổng Luận, Tam Cương Ngũ Thường Khảo 96 điều, Chu Tử Bạch Lộc Thư Viện Giáo Quy, Huấn Quy Đồ Trạm Cam Tuyền, Học Cơ 40 tắc Ngô Thảo Lư, Học Thuật Biện, 18 đoạn Học Bộ Thông Biện, Đạo Thống Tổng Tự và phả hệ Hán Nho truyền 12 kinh kèm thống kê Hán – Đường – Tống. Tủ sách Lịch Pháp – Phong Thủy & Dưỡng Sinh.",
+  "bytes_utf8": 49378
+}

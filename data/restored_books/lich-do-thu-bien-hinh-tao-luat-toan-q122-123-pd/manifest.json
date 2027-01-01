@@ -1,0 +1,25 @@
+{
+  "book_id": "lich-do-thu-bien-hinh-tao-luat-toan-q122-123-pd",
+  "title_vi": "Đồ Thư Biên Quyển 122–123 (Hình Tào Chế Độ, Đại Minh Luật Toản 6 Bộ & Đường Âm Quyết Sự Tiền Lệ Biện Án)",
+  "title_orig": "Do Thu Bien Quyen 122–123 (Hinh Tao Che Do, Dai Minh Luat Toan 6 Bo & Duong Am Quyet Su Tien Le Bien An)",
+  "author": "Chương Hoàng",
+  "author_vi": "Chương Hoàng (Minh Vạn Lịch) biên soạn · Khâm Định Tứ Khố Toàn Thư (Đồ Thư Biên · Tử Bộ Loại Thư Loại)",
+  "era_vi": "Minh (Hồng Vũ – Vạn Lịch) · Bản Khâm Định Tứ Khố Toàn Thư",
+  "school": "phong_thuy",
+  "subject_id": "lich_phong_thuy",
+  "source_edition": "Đồ Thư Biên (Khâm Định Tứ Khố Toàn Thư · Tử Bộ Loại Thư Loại · Quyển 122 Hình Tào và Quyển 123 Luật Toản – Đường Âm Quyết Sự)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Đồ Thư Biên Quyển 122 và Quyển 123 (Chương Hoàng · Khâm Định Tứ Khố Toàn Thư): tổng cộng 427 dòng đạt 35.205 ký tự (33.840 thuần văn bỏ chú) với 33.837 chữ Hán (33.720 thông dụng, 91 Mở rộng A, 26 Mở rộng B), 0 ô khuyết chữ, 3 dấu tròn phân tiết trong Thập Ác (Q.122), 0 ký tự vùng riêng và 5 thẻ bản khắc Tứ Khố (3001 Bác, 3183 Bác, 2912 Cẩn, 3951 Dương và thẻ loại 2 — 0824 Liêm; cộng 6 mã Mở rộng B bung sẵn chữ chuẩn). Bao quát Thánh Dụ Quán Thành – chòm sao Quán Tác 9 sao, 26 thủy nguyên Hình Chế Kê Cổ, 5 quẻ Dịch (Phệ Hạp – Bí – Lữ – Phong – Trung Phu), Đại Minh Luật 460 điều & Hoằng Trị 14 lệ quy bạc 700 văn, trọn 129 điều Luật Toản 6 Bộ (Lại – Hộ – Lễ – Binh – Hình – Công), biểu tiến luật của Tống Liêm & Lưu Duy Khiêm, và hơn 25 án lệ Đường Âm Quyết Sự từ Hán đến Minh Gia Tĩnh. Tủ sách Lịch Pháp & Phong Thủy.",
+  "bytes_utf8": 40080
+}

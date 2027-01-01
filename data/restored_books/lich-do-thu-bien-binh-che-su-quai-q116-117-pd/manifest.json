@@ -1,0 +1,25 @@
+{
+  "book_id": "lich-do-thu-bien-binh-che-su-quai-q116-117-pd",
+  "title_vi": "Đồ Thư Biên Quyển 116–117 (Binh Tào Tổng Tự, Sư Quái Bát Trận, Chu–Tần–Đường–Tống & Quốc Triều Binh Chế)",
+  "title_orig": "Do Thu Bien Quyen 116-117 (Binh Tao Tong Tu, Su Quai Bat Tran, Chu-Tan-Duong-Tong & Quoc Trieu Binh Che)",
+  "author": "Chương Hoàng",
+  "author_vi": "Chương Hoàng (Minh) biên soạn · Khâm Định Tứ Khố Toàn Thư",
+  "era_vi": "Minh (Đồ Thư Biên · Tử Bộ Loại Thư Loại)",
+  "school": "phong_thuy",
+  "subject_id": "lich_phong_thuy",
+  "source_edition": "Đồ Thư Biên (Khâm Định Tứ Khố Toàn Thư · Quyển 116–117 · Tử Bộ Loại Thư Loại)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Đồ Thư Biên Quyển 116–117 của Chương Hoàng trên bản Khâm Định Tứ Khố Toàn Thư: gộp chung đạt 45.210 ký tự (thuần văn bỏ nhãn 43.961 ký tự) trên 148 dòng với 43.242 chữ Hán (43.119 thông dụng, 117 A, 6 B), 94 chú thích chữ nhỏ (60 ở Quyển 116 và 34 ở Quyển 117), 140 lượt gọi 26 mã thẻ bản khắc Tứ Khố riêng biệt (2 húy tự Ung Chính 2596 chữ Dận ở Q.116–117 + 138 dị thể nét khắc, kèm 1 dấu Khuyết bản khắc cổ ở Q.117), 0 ô vuông khuyết chữ và 0 ký tự vùng riêng. Quyển 116 (21.735 ký tự / 66 dòng / 20.757 Hán) trình bày Binh Tào Tổng Tự theo tượng Địa Trung Hữu Thủy quẻ Sư, Sư Quái Trận Ký gắn Bát Trận vào Tỉnh Điền, Tích Tốt Trận Ký theo 12 điểm sao chòm Phòng Tâm, Chu Binh Chế 75.000 quân 1.000 chiến xa, Quản Trọng Nội Chính 30.000 tinh binh, Tần Hán Nam Bắc Quân, Đường Phủ Binh 634 phủ và Tống Tam Nha – Bảo Giáp. Quyển 117 (23.475 ký tự / 82 dòng / 22.485 Hán) hệ thống hóa Quốc Triều Binh Chế nhà Minh với Ngũ Quân Đô Đốc Phủ, 21 Đô Ty (mục Diên Cách kê 17 Đô Ty), Bắc/Tại Kinh/Ngoại Trực Lệ, Tam Đại Doanh, biến đổi 12 Đoàn Doanh, cải cách Gia Tĩnh Canh Tuất 1550, cận chế 31 doanh 93.000 quân, sớ Dương Nhất Thanh, thuyết Dư Đinh – Quân Hộ, Tây Bắc – Đông Nam Hải Phòng Đồn Điền và Phóng Tỉnh Điền Phong Kiến Ngụ Binh Ngự Di. Tủ sách Lịch Pháp & Phong Thủy.",
+  "bytes_utf8": 34807
+}

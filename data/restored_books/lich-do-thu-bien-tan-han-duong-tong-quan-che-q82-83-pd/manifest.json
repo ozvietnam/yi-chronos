@@ -1,0 +1,25 @@
+{
+  "book_id": "lich-do-thu-bien-tan-han-duong-tong-quan-che-q82-83-pd",
+  "title_vi": "Đồ Thư Biên Quyển 82–83 (Lịch Đại Quan Chế Tần Hán – Đường Tống & Hoàng Minh Chức Chưởng – Vũ Thần Nghị)",
+  "title_orig": "Do Thu Bien Quyen 82-83 (Lich Dai Quan Che Tan Han - Duong Tong & Hoang Minh Chuc Chuong - Vu Than Nghi)",
+  "author": "Chương Hoàng",
+  "author_vi": "Chương Hoàng (Minh) biên soạn · Khâm Định Tứ Khố Toàn Thư",
+  "era_vi": "Minh (Đồ Thư Biên · Tử Bộ Loại Thư Loại)",
+  "school": "phong_thuy",
+  "subject_id": "lich_phong_thuy",
+  "source_edition": "Đồ Thư Biên (Khâm Định Tứ Khố Toàn Thư · Quyển 82–83 · Tử Bộ Loại Thư Loại)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Đồ Thư Biên Quyển 82–83 của Chương Hoàng trên bản Khâm Định Tứ Khố Toàn Thư: gộp chung đạt 30.361 ký tự (30.363 gồm xuống dòng cuối mỗi quyển) trên 99 dòng với 29.084 chữ Hán, 1 ô vuông khuyết chữ (Kim Bản Lục [khuyết]) và 6 thẻ ngoặc nhọn (bản thuần văn bỏ thẻ và chú đạt 28.559 ký tự / 93 dòng / 27.639 chữ Hán). Quyển 82 dài 15.469 ký tự / 79 dòng / 14.305 chữ Hán (14.243 thông dụng, 45 mở rộng A, 17 mở rộng B, 84 cụm chú nhưng thực chất 83 mục chú vì 1 chú ngắt dòng); Quyển 83 dài 14.892 ký tự / 20 dòng / 14.779 chữ Hán (14.720 thông dụng, 33 mở rộng A, 22 mở rộng B, 1 mở rộng D, 1 mở rộng E, 2 mở rộng F, 1 ô vuông, 6 thẻ ngoặc nhọn). Tổng hợp toàn bộ biến thiên quan chế Tần – Lưỡng Hán (130.285 và 152.986 nhân sự) – Đường (151.533 thạch 2 đấu) – Tống (24.000+ viên) tới Hoàng Minh Bách Quan Thuật, Thập Nghị Văn Chức, Vũ Chức (81.000+ quân chức) và Vũ Thần Nghị 8 phương sách. Tủ sách Lịch Pháp & Phong Thủy.",
+  "bytes_utf8": 47376
+}

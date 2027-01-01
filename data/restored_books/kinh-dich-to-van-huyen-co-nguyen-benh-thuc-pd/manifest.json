@@ -1,0 +1,25 @@
+{
+  "book_id": "kinh-dich-to-van-huyen-co-nguyen-benh-thuc-pd",
+  "title_vi": "Tố Vấn Huyền Cơ Nguyên Bệnh Thức (Khâm Định Tứ Khố · Lưu Hoàn Tố · Ngũ Vận Lục Khí & Biện Chứng Hàn Lương)",
+  "title_orig": "To Van Huyen Co Nguyen Benh Thuc (Kham Dinh Tu Kho · Luu Hoan To · Ngu Van Luc Khi & Bien Chung Han Luong)",
+  "author": "Lưu Hoàn Tố",
+  "author_vi": "Lưu Hoàn Tố (Hà Gian · Kim) biên soạn · Khâm Định Tứ Khố Toàn Thư",
+  "era_vi": "Kim (Hà Gian Học Phái · Kim Nguyên Tứ Đại Gia) · Bản Khâm Định Tứ Khố Toàn Thư",
+  "school": "dong_y_van_khi",
+  "subject_id": "kinh_dich",
+  "source_edition": "Tố Vấn Huyền Cơ Nguyên Bệnh Thức (Khâm Định Tứ Khố Toàn Thư · Tử Bộ Y Gia Loại · Đề Yếu + Nguyên Tự + Chính Văn Ngũ Vận Lục Khí)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Tố Vấn Huyền Cơ Nguyên Bệnh Thức của Lưu Hoàn Tố trên bản Khâm Định Tứ Khố Toàn Thư (gồm Đề Yếu tháng 10 năm Càn Long 46 / 1781, Nguyên Tự Lưu Hoàn Tố và toàn văn Ngũ Vận Chủ Bệnh – Lục Khí Vi Bệnh): toàn tập đạt 25.835 ký tự (thuần văn bỏ nhãn 24.319 ký tự) trên 1.420 dòng với 24.151 chữ Hán (23.999 thông dụng, 104 A, 41 B, 7 D), 62 chú thích chữ nhỏ, 20 lượt gọi 5 mã bản khắc Tứ Khố gồm 13 húy tự Khang Hy (3392 Huyễn, 2959 Huyền) và 7 dị thể nét khắc (3948 Dương, 3951 Dương, 3904 Bác), 0 ô vuông lỗi số hóa và 0 ký tự dùng riêng. Trình bày trọn vẹn cuộc tranh luận Hàn – Ôn giữa Lưu Hoàn Tố và Trương Cảnh Nhạc, thuyết Huyền Phủ – Kháng tắc hại thừa nãi chế, Hữu Thận Mệnh Môn Tiểu Tâm, Lục Tự Khí dưỡng tạng, giải mã Trung Phong – Phá Thương Phong và phép cứu tử chứng Dương Quyết giả Hàn bằng Lương Cách Tán phối Điều Vị Thừa Khí Thang. Tủ sách Kinh Dịch & Đông Y Ngũ Vận Lục Khí.",
+  "bytes_utf8": 34267
+}

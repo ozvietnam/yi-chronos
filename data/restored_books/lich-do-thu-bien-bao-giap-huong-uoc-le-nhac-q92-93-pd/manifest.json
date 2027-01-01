@@ -1,0 +1,25 @@
+{
+  "book_id": "lich-do-thu-bien-bao-giap-huong-uoc-le-nhac-q92-93-pd",
+  "title_vi": "Đồ Thư Biên Quyển 92–93 (Bảo Giáp, Hương Ước, Xã Thương, Xã Học & Lễ Nhạc Quẻ Lý)",
+  "title_orig": "Do Thu Bien Quyen 92-93 (Bao Giap, Huong Uoc, Xa Thuong, Xa Hoc & Le Nhac Que Ly)",
+  "author": "Chương Hoàng",
+  "author_vi": "Chương Hoàng (Minh) biên soạn · Khâm Định Tứ Khố Toàn Thư",
+  "era_vi": "Minh (Đồ Thư Biên · Tử Bộ Loại Thư Loại)",
+  "school": "phong_thuy",
+  "subject_id": "lich_phong_thuy",
+  "source_edition": "Đồ Thư Biên (Khâm Định Tứ Khố Toàn Thư · Quyển 92–93 · Tử Bộ Loại Thư Loại)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Đồ Thư Biên Quyển 92–93 của Chương Hoàng trên bản Khâm Định Tứ Khố Toàn Thư: gộp chung đạt 27.682 ký tự (thuần văn 20.838 ký tự) trên 165 dòng với 27.156 chữ Hán (26.963 thông dụng, 159 A, 29 B, 5 D) và 15 ô vuông khuyết chữ (0 ký tự dùng riêng). Quyển 92 (Kiến trúc Tứ Hợp Nhất Bảo Giáp – Hương Ước – Xã Thương – Xã Học, Giáo Dân Bảng Văn Hồng Vũ 31, Mười Khoản Bảo Giáp, Lã Thị Hương Ước và Huấn Mông Đại Ý của Vương Dương Minh) dài 17.351 ký tự (thuần văn 10.863) trên 115 dòng với 16.951 chữ Hán và 12 ô khuyết; Quyển 93 (Lễ Tào Tổng Tự, Định Lễ Hồng Vũ 2–4–17, Biện chứng Lễ Âm Nhạc Dương, Tây Sơn Chân Thị – Bắc Khê Trần Thị, Quẻ Lý Kinh Dịch và Vô Bất Kính – Kính Thân Khảo Chu Văn Công) dài 10.330 ký tự (thuần văn 9.974) trên 50 dòng với 10.205 chữ Hán và 3 ô khuyết. Tủ sách Lịch Pháp & Phong Thủy.",
+  "bytes_utf8": 36450
+}

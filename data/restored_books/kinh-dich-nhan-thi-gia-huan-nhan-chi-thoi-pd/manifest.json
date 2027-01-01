@@ -1,0 +1,25 @@
+{
+  "book_id": "kinh-dich-nhan-thi-gia-huan-nhan-chi-thoi-pd",
+  "title_vi": "Nhan Thị Gia Huấn (Nhan Chi Thôi · Trọn 7 Quyển · 20 Thiên)",
+  "title_orig": "Nhan Thi Gia Huan (Nhan Chi Thoi · Tron 7 Quyen · 20 Thien)",
+  "author": "Nhan Chi Thôi",
+  "author_vi": "Nhan Chi Thôi (Bắc Tề – Tùy) biên soạn",
+  "era_vi": "Bắc Tề – Tùy (Tử Bộ Tạp Gia · Bản 7 Quyển 20 Thiên)",
+  "school": "dich_hoc",
+  "subject_id": "kinh_dich",
+  "source_edition": "Văn bản công sản Nhan Thị Gia Huấn (7 quyển, 20 thiên từ Tự Trí đến Chung Chế)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ bản công sản Nhan Thị Gia Huấn của Nhan Chi Thôi (7 quyển · 20 thiên): tổng văn bản đạt 41.491 ký tự trên 553 dòng với 33.125 chữ Hán (33.116 thông dụng và 9 mở rộng A, 0 mở rộng B+), 1 ô vuông khuyết chữ ở Quyển 6 và 22 chú chiết tự trong ngoặc tròn. Hệ thống hóa phép dạy con từ thuở ẵm bồng, đạo anh em – kế thất – trị gia tự cấp, chuẩn kỵ húy, cổ học – Nhĩ học, giám định Ngũ Kinh – Sử Ký – quả cân sắt nhà Tần tại Trường An, chuẩn âm Kim Lăng – Lạc Hạ, bình Lục Nhâm Thức – Tạp Nghệ và di chúc Chung Chế. Tủ sách Kinh Dịch & Triết học.",
+  "bytes_utf8": 49531
+}

@@ -1,0 +1,25 @@
+{
+  "book_id": "kinh-dich-khong-tu-gia-ngu-pd",
+  "title_vi": "Khổng Tử Gia Ngữ Toàn Biên (Khâm Định Tứ Khố · Vương Túc Chú · 10 Quyển 44 Thiên · Đề Yếu, Ngự Đề & Bạt Mao Tấn – Hà Mạnh Xuân)",
+  "title_orig": "Khong Tu Gia Ngu Toan Bien (Kham Dinh Tu Kho · Vuong Tuc Chu · 10 Quyen 44 Thien · De Yeu, Ngu De & Bat Mao Tan – Ha Manh Xuan)",
+  "author": "Vương Túc chú",
+  "author_vi": "Khổng An Quốc truyền bản · Vương Túc (Tào Ngụy) biên giải · Khâm Định Tứ Khố Toàn Thư (Đề Yếu, Ngự Đề Ảnh Tống Sao, Tự Vương Túc & Bạt Mao Tấn – Hà Mạnh Xuân)",
+  "era_vi": "Tào Ngụy (Vương Túc tập chú) · Bản Khâm Định Tứ Khố Toàn Thư 10 Quyển",
+  "school": "dich_hoc",
+  "subject_id": "kinh_dich",
+  "source_edition": "Khổng Tử Gia Ngữ (Khâm Định Tứ Khố Toàn Thư · Tử Bộ Nho Gia Loại · Đề Yếu + Ngự Đề Ảnh Tống Sao + Tự Vương Túc + Quyển 1 đến Quyển 10)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Khổng Tử Gia Ngữ (Vương Túc chú) trên bản Khâm Định Tứ Khố Toàn Thư (Đề Yếu Càn Long 46 (tháng 5 năm 1781) + Ngự Đề Ảnh Tống Sao Gia Ngữ + Tự Vương Túc + 10 Quyển 44 thiên từ Tướng Lỗ đến Công Tây Xích Vấn kèm Bạt Mao Tấn – Hà Mạnh Xuân): toàn tập đạt 83.352 ký tự trên 3.404 dòng với 76.573 chữ Hán (76.356 thông dụng, 157 A, 52 B, 1 C, 1 D, 1 E, 5 F), riêng chính văn 10 Quyển đạt 82.010 ký tự (66.823 thuần văn bỏ chú, 3.333 dòng, 75.330 chữ Hán), bảo lưu 5 ô khuyết chữ thực thụ (1 ô Quyển 1 Nho Hạnh, 1 ô Quyển 8, 3 ô Quyển 10) tách bạch khỏi 38 thẻ bản khắc Tứ Khố (gồm húy tự thời Thanh và dị thể nét khắc) thuộc 9 mã số (3932, 3951, 3500, 2959, 3392, 3248, 3508, 3947, 3178; 0 ký tự vùng riêng). Bao quát Tướng Lỗ, Ngũ Nghi, Quẻ Bí, Kim Nhân Tam Giam, Quẻ Tổn – Quẻ Ích, Cửu Kinh Trị Quốc, Ngũ Đế Đức, Ngũ Đế Ngũ Hành, Chấp Bí với công thức Dịch số 9x9=81, Đại Đồng Lễ Vận, Thất Miếu Vương Túc, Mật Tử Tiện ở Đan Phụ, Thất Thập Nhị Đệ Tử Giải và Chính Luận Giải. Tủ sách Kinh Dịch & Triết học.",
+  "bytes_utf8": 41326
+}

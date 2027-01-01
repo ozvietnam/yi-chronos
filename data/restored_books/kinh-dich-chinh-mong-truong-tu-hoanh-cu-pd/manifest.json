@@ -1,0 +1,25 @@
+{
+  "book_id": "kinh-dich-chinh-mong-truong-tu-hoanh-cu-pd",
+  "title_vi": "Chính Mông (Tử Trương Tử Hoành Cừ · Tô Tử Quý Minh Phân Thiên · Phạm Dục Tự)",
+  "title_orig": "Chinh Mong (Tu Truong Tu Hoanh Cu · To Tu Quy Minh Phan Thien · Pham Duc Tu)",
+  "author": "Tử Trương Tử (Hoành Cừ) · Tô Tử Quý Minh · Phạm Dục",
+  "author_vi": "Tử Trương tử (Hoành Cừ) trước tác · Tô Tử Quý Minh phân 17 thiên · Phạm Dục soạn tựa",
+  "era_vi": "Bắc Tống (Hi Ninh Đinh Tị · Nguyên Hựu Đinh Mão)",
+  "school": "dich_hoc",
+  "subject_id": "kinh_dich",
+  "source_edition": "Văn bản công sản Chính Mông trọn bộ 17 thiên kèm Tô Tử Quý Minh Tự và Phạm Dục Tự",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ bản công sản Chính Mông của Tử Trương tử đất Hoành Cừ (kèm lời tựa Tô Tử Quý Minh và bài tựa Phạm Dục năm Nguyên Hựu Đinh Mão, trọn 17 thiên từ Thái Hòa thiên đệ nhất tới Kiền Xưng thiên đệ thập thất): 27.657 ký tự trên 505 dòng với 22.294 chữ Hán thông dụng chuẩn, 0 ô vuông khuyết chữ, bảo tồn 91 cụm ghi chú hiệu đính ngoặc nhọn. Hệ thống hóa bản thể luận Thái Hư tức Khí, Nhất vật lưỡng thể, Khí chất chi tánh – Thiên địa chi tánh, Tứ tuyệt Trọng Ni, Đại Dịch Tam Tài và lý nhất phân thù Càn Xưng Phụ Khôn Xưng Mẫu. Tủ sách Kinh Dịch & Triết học.",
+  "bytes_utf8": 46727
+}

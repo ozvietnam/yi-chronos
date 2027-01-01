@@ -1,0 +1,25 @@
+{
+  "book_id": "kinh-dich-thuong-han-minh-ly-luan-pd",
+  "title_vi": "Thương Hàn Minh Lý Luận (Khâm Định Tứ Khố · Thành Vô Kỷ · 3 Quyển Đủ 50 Thiên Biện Chứng & Nguyên Tự 1142)",
+  "title_orig": "Thuong Han Minh Ly Luan (Kham Dinh Tu Kho · Thanh Vo Ky · 3 Quyen Du 50 Thien Bien Chung & Nguyen Tu 1142)",
+  "author": "Thành Vô Kỷ",
+  "author_vi": "Thành Vô Kỷ (Tống – Kim) biên soạn · Khâm Định Tứ Khố Toàn Thư",
+  "era_vi": "Cuối Bắc Tống – Đầu Kim (Liêu Nhiếp) · Bản Khâm Định Tứ Khố Toàn Thư",
+  "school": "dong_y_van_khi",
+  "subject_id": "kinh_dich",
+  "source_edition": "Thương Hàn Minh Lý Luận (Khâm Định Tứ Khố Toàn Thư · Tử Bộ Y Gia Loại · Nguyên Tự Nghiêm Khí Chi + Quyển 1 đến Quyển 3)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Thương Hàn Minh Lý Luận của Thành Vô Kỷ trên bản Khâm Định Tứ Khố Toàn Thư (Nguyên Tự Nghiêm Khí Chi viết năm Nhâm Tuất 1142 + 3 Quyển trọn 50 thiên từ Phát Nhiệt đệ nhất đến Lao Phục đệ ngũ thập): toàn tập đạt 25.437 ký tự (thuần văn bỏ nhãn 24.051 ký tự) trên 1.369 dòng với 24.043 chữ Hán (23.963 BMP, 41 A, 37 B, 2 Ext-E mã chữ Táo 0x2c0f7), 3 chú nhỏ, 32 lượt gọi 4 mã thẻ bản khắc Tứ Khố (3392 Huyễn, 3307 Qua, 2959 Huyền, 3904 Bác), 0 ô vuông lỗi số hóa (giữ nguyên 3 chỗ ghi Khuyết gốc bản khắc tại Ác Hàn và Ác Phong) và 0 ký tự vùng riêng. Phân giải rành mạch các cặp triệu chứng đồng hình dị trị (Ác Hàn – Ác Phong, Kết Hung – Hư Bĩ, Tiên Quý – Tiên Phiền, Chiến – Lật – Chấn, Trực Thị – Mục Trung Bất Liễu Liễu, Tứ Nghịch Tán – Tứ Nghịch Thang, Thấp Hoàng – Nhiệt Hoàng – Súc Huyết Hoàng), Ngũ Tạng Động Khí quanh rốn bảo vệ Đương tề của Tỳ Thổ và kết nối cầu nối giữa Trương Trọng Cảnh – Ngũ Vận Lục Khí – Lý Đông Viên. Tủ sách Kinh Dịch & Đông Y Ngũ Vận Lục Khí.",
+  "bytes_utf8": 39340
+}

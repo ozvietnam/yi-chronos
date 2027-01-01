@@ -1,0 +1,25 @@
+{
+  "book_id": "lich-do-thu-bien-tuoc-loc-thuyen-tuyen-q84-85-pd",
+  "title_vi": "Đồ Thư Biên Quyển 84–85 (Hoàng Minh Tước Lộc Quan Chế, Thuyên Tuyển & Thụy Pháp)",
+  "title_orig": "Do Thu Bien Quyen 84-85 (Hoang Minh Tuoc Loc Quan Che, Thuyen Tuyen & Thuy Phap)",
+  "author": "Chương Hoàng",
+  "author_vi": "Chương Hoàng (Minh) biên soạn · Khâm Định Tứ Khố Toàn Thư",
+  "era_vi": "Minh (Đồ Thư Biên · Tử Bộ Loại Thư Loại)",
+  "school": "phong_thuy",
+  "subject_id": "lich_phong_thuy",
+  "source_edition": "Đồ Thư Biên (Khâm Định Tứ Khố Toàn Thư · Quyển 84–85 · Tử Bộ Loại Thư Loại)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Đồ Thư Biên Quyển 84–85 của Chương Hoàng trên bản Khâm Định Tứ Khố Toàn Thư: gộp chung đạt 49.196 ký tự (49.197 gồm xuống dòng cuối) trên 292 dòng với 47.838 chữ Hán (47.572 thông dụng, 158 mở rộng A, 106 mở rộng B, 2 mở rộng D), 8 ô vuông khuyết chữ và 2 thẻ ngoặc nhọn (thuần văn bỏ thẻ và chú tổng cộng từ hai quyển đạt 44.604 ký tự = 22.876 + 21.728 không tính xuống dòng nối / 290 dòng / 44.098 chữ Hán / 7 ô vuông). Quyển 84 dài 27.435 ký tự / 98 dòng / 26.469 chữ Hán (26.326 thông dụng, 85 mở rộng A, 56 mở rộng B, 2 mở rộng D, 7 ô vuông, 409 chú tiểu mục, 35 niên hiệu); Quyển 85 dài 21.760 ký tự / 194 dòng / 21.369 chữ Hán (21.246 thông dụng, 73 mở rộng A, 50 mở rộng B, 1 ô vuông, 2 chú tiểu mục ngoặc tròn, 55 niên hiệu). Trình bày trọn Tước Lộc 9 phẩm, Lục Bộ – Ngũ Phủ – Tam Pháp Ty – Khâm Thiên Giám – Thái Y Viện – Ngoại Quan 13 tỉnh – Thổ Quan, Tam Đồ Tịnh Dụng Gia Tĩnh 10, 12 thiên tự biểu, 21 câu vấn biện quan chế và 77 chữ thụy pháp hữu mỹ vô thích. Tủ sách Lịch Pháp & Phong Thủy.",
+  "bytes_utf8": 46806
+}

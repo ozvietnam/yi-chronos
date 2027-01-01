@@ -1,0 +1,25 @@
+{
+  "book_id": "kinh-dich-trieu-luan-tang-trieu-truong-an-pd",
+  "title_vi": "Triệu Luận (Trường An Thích Tăng Triệu · Huệ Đạt Tự · Lưu Di Dân Hỏi Đáp)",
+  "title_orig": "Trieu Luan (Thich Tang Trieu · Hue Dat Tu · Luu Di Dan Hoi Dap)",
+  "author": "Thích Tăng Triệu (Trường An) · Huệ Đạt (Tự) · Lưu Di Dân",
+  "author_vi": "Trường An Thích Tăng Triệu soạn · Huệ Đạt viết tựa · Lưu Di Dân thư vấn",
+  "era_vi": "Đại Tần – Hoằng Thủy (Kinh Tạng Công Sản)",
+  "school": "dich_hoc",
+  "subject_id": "kinh_dich",
+  "source_edition": "Văn bản công sản Triệu Luận trọn bộ (Triệu Luận Tự · Tông Bản Nghĩa · Vật Bất Thiên · Bất Chân Không · Bát Nhã Vô Tri · Lưu Di Dân Hỏi Đáp · Tấu Tần Vương Biểu · Niết Bàn Vô Danh Cửu Chiết Thập Diễn)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ bản công sản Triệu Luận của pháp sư Thích Tăng Triệu tại Trường An: 18.592 ký tự trên 78 dòng với 15.398 chữ Hán thuần thông dụng, 0 ô vuông khuyết chữ, ghi nhận 1 tự ghép kết cấu Cân–Họa ở Tấu Tần Vương Biểu và 2 vị trí chuyển đoạn trực tiếp không chèn dòng trắng ở câu giải âm Sở–Hạ và Khai Tông đệ nhất. Bao quát lời tựa Huệ Đạt, Tông Bản Nghĩa, bốn đại luận (Vật Bất Thiên, Bất Chân Không, Bát Nhã Vô Tri, Niết Bàn Vô Danh theo Cửu Chiết Thập Diễn 19 tiết) cùng thư vấn đáp giữa Lưu Di Dân và Thích Tăng Triệu. Làm dày trục Bất Dịch – Biến Dịch, Tánh Không – Duyên Khởi và Tịch Chiếu Bất Nhị trong tủ sách Kinh Dịch & Triết học.",
+  "bytes_utf8": 48832
+}
