@@ -18,8 +18,12 @@ async function loadPheMenh(force = false) {
   pheMenhLoading.value = true;
   let ra;
   try {
-    const cacheResp = await fetch(`/api/tu-vi/analyze/${encodeURIComponent(personKey)}/phe_menh`);
-    ra = cacheResp.ok ? await cacheResp.json().catch(() => null) : null;
+    if (!force) {
+      const cacheResp = await fetch(`/api/tu-vi/analyze/${encodeURIComponent(personKey)}/phe_menh`);
+      if (so !== phien) return;
+      ra = cacheResp.ok ? await cacheResp.json().catch(() => null) : null;
+      if (so !== phien) return;
+    }
     if (!ra || ra.status !== "ok" || force) {
       const postResp = await fetch("/api/tu-vi/analyze/phe_menh", {
         method: "POST",
@@ -28,7 +32,8 @@ async function loadPheMenh(force = false) {
       });
       const body = await postResp.json().catch(() => null);
       if (!postResp.ok || body?.status !== "ok") {
-        ra = { error: (typeof body?.detail === "string" ? body.detail : null) || body?.message || (!postResp.ok ? `HTTP ${postResp.status}` : "Tạo phê mệnh thất bại") };
+        const msg = typeof body?.message === "string" ? body.message : "";
+        ra = { error: (typeof body?.detail === "string" ? body.detail : null) || msg || (!postResp.ok ? `HTTP ${postResp.status}` : "Tạo phê mệnh thất bại") };
       } else {
         ra = body;
       }

@@ -18,10 +18,14 @@
         <div v-if="narrativeLoading && !narrative" class="content narrative-loading">
           ✍️ Đang viết bài từ câu sách trong lá số của {{ xung }}… (thường nửa phút tới một phút)
         </div>
-        <div v-else-if="narrative" class="content narrative-text" v-html="renderMarkdown(narrative)"></div>
+        <template v-else-if="narrative">
+          <p v-if="narrativeErr" class="narrative-err" role="alert">{{ narrativeErr }}
+            <button class="narrative-btn" :disabled="narrativeLoading" @click="loadNarrative">Thử lại</button></p>
+          <div class="content narrative-text" v-html="renderMarkdown(narrative)"></div>
+        </template>
         <template v-else>
           <p v-if="narrativeErr" class="narrative-err">{{ narrativeErr }}
-            <button class="narrative-btn" @click="loadNarrative">Thử lại</button></p>
+            <button class="narrative-btn" :disabled="narrativeLoading" @click="loadNarrative">Thử lại</button></p>
           <div class="content" v-html="renderMarkdown(boTieuDe(result.lop_1_chuyen_ve_anh))"></div>
         </template>
         <small v-if="narrative" class="narrative-meta">✨ Bài do máy viết, dựa trên câu sách trong lá số này</small>
@@ -104,23 +108,24 @@
 
         <!-- Soi mình: câu hỏi gia vị → lưu phản hồi -->
         <div v-if="giaViLoading" class="content narrative-loading">💭 Đang chuẩn bị vài câu hỏi...</div>
+        <p v-else-if="giaViErr" class="mc-sau-err" role="alert">{{ giaViErr }} <button class="mc-deep-btn" @click="loadGiaVi(chuDeActive)">Thử lại</button></p>
         <div v-else-if="giaViList.length" class="mc-quiz">
           <p class="quiz-hint">Trả lời giúp thầy biết đúng/sai để lần sau luận chuẩn hơn cho riêng {{ xung }}:</p>
           <div v-for="(q, i) in giaViList" :key="i" class="quiz-row" :class="{ done: feedbackSent[q.atom_id] }">
             <div class="quiz-q">{{ q.cau_hoi }}</div>
             <div v-if="!feedbackSent[q.atom_id]" class="quiz-opts">
-              <button @click="sendFeedback(q, 'dung')">Đúng</button>
-              <button @click="sendFeedback(q, 'chua')">Chưa rõ</button>
-              <button @click="sendFeedback(q, 'khong')">Không</button>
+              <button :disabled="!!sendingFeedback[q.atom_id]" @click="sendFeedback(q, 'dung')">Đúng</button>
+              <button :disabled="!!sendingFeedback[q.atom_id]" @click="sendFeedback(q, 'chua')">Chưa rõ</button>
+              <button :disabled="!!sendingFeedback[q.atom_id]" @click="sendFeedback(q, 'khong')">Không</button>
             </div>
             <div v-else class="quiz-thanks">✓ Cảm ơn {{ xung }}, đã ghi nhận</div>
           </div>
           <div class="quiz-tn">
             <textarea v-model="traiNghiem" placeholder="Anh muốn kể thêm trải nghiệm của mình? (công việc, biến cố, điều đang trăn trở...) — thầy sẽ nhớ để luận sát hơn" rows="2"></textarea>
-            <button :disabled="!traiNghiem.trim()" @click="sendTraiNghiem">Gửi</button>
+            <button :disabled="!traiNghiem.trim() || sendingTraiNghiem" @click="sendTraiNghiem">Gửi</button>
           </div>
           <p v-if="feedbackNeedLogin" class="quiz-login">💡 Đăng nhập để thầy lưu phản hồi và nhớ {{ xung }} giữa các lần xem.</p>
-          <p v-if="feedbackErr" class="quiz-login" role="alert">⚠ {{ feedbackErr }}</p>
+          <p v-if="feedbackErr" class="quiz-err" role="alert">⚠ {{ feedbackErr }}</p>
         </div>
       </section>
 
@@ -432,14 +437,20 @@ const sauCache = {}
 // Gia vị: câu hỏi soi mình + phản hồi
 const giaViList = ref([])
 const giaViLoading = ref(false)
+const giaViErr = ref('')
 const giaViCache = {}
 const feedbackSent = ref({})
+const sendingFeedback = ref({})
+const sendingTraiNghiem = ref(false)
 const feedbackNeedLogin = ref(false)
 const feedbackErr = ref('')
 const traiNghiem = ref('')
 
 // Mỗi lần đổi lá số là một lượt mới. Câu trả lời về trễ của lượt trước bị bỏ, không rơi vào trang của người sau.
 let luot = 0
+let sauSeq = 0
+let giaViSeq = 0
+let chuDeSeq = 0
 
 function _birthBody(extra) {
   return JSON.stringify(kemTuHoaPhai(kemMui({
@@ -449,9 +460,10 @@ function _birthBody(extra) {
 }
 
 async function loadChuDeSau(slug) {
-  const cuaLuot = luot, conXem = () => cuaLuot === luot && chuDeActive.value === slug   // còn đúng người, đúng chủ đề
   if (!props.birthDatetimeLocal || !slug) return
-  if (sauCache[slug]) { sauErr.value = ''; sauText.value = sauCache[slug].t; sauNguyenLieu.value = sauCache[slug].n; return }
+  const cuaLuot = luot, seq = ++sauSeq
+  const conXem = () => cuaLuot === luot && chuDeActive.value === slug && seq === sauSeq   // còn đúng người, đúng chủ đề, đúng lượt bấm
+  if (sauCache[slug]) { sauErr.value = ''; sauLoading.value = false; sauText.value = sauCache[slug].t; sauNguyenLieu.value = sauCache[slug].n; return }
   sauLoading.value = true; sauText.value = null; sauNguyenLieu.value = []; sauErr.value = ''
   try {
     const res = await fetch('/api/tu-vi/3-layer/chu-de-sau', {
@@ -473,25 +485,33 @@ async function loadChuDeSau(slug) {
 }
 
 async function loadGiaVi(slug) {
-  const cuaLuot = luot, conXem = () => cuaLuot === luot && chuDeActive.value === slug   // còn đúng người, đúng chủ đề
   if (!props.birthDatetimeLocal || !slug) return
-  if (giaViCache[slug]) { giaViList.value = giaViCache[slug]; return }
-  giaViLoading.value = true; giaViList.value = []
+  const cuaLuot = luot, seq = ++giaViSeq
+  const conXem = () => cuaLuot === luot && chuDeActive.value === slug && seq === giaViSeq   // còn đúng người, đúng chủ đề, đúng lượt bấm
+  if (giaViCache[slug]) { giaViErr.value = ''; giaViLoading.value = false; giaViList.value = giaViCache[slug]; return }
+  giaViLoading.value = true; giaViList.value = []; giaViErr.value = ''
   try {
     const res = await fetch('/api/tu-vi/3-layer/gia-vi', {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, body: _birthBody({ chu_de: slug }),
     })
-    if (!res.ok) return
-    const data = await res.json()
     if (!conXem()) return
-    giaViList.value = data.cau_hoi || []; giaViCache[slug] = giaViList.value
-  } catch { /* lỗi */ } finally { if (conXem()) giaViLoading.value = false }
+    if (!res.ok) { giaViErr.value = `Chưa tải được câu hỏi soi mình (HTTP ${res.status}).`; return }
+    const data = await res.json().catch(() => null)
+    if (!conXem()) return
+    if (!data || typeof data !== 'object' || Array.isArray(data) || !Array.isArray(data.cau_hoi)) {
+      giaViErr.value = 'Dữ liệu câu hỏi soi mình không hợp lệ.'
+      return
+    }
+    giaViList.value = data.cau_hoi; giaViCache[slug] = giaViList.value
+  } catch { if (conXem()) giaViErr.value = 'Lỗi kết nối khi tải câu hỏi soi mình, thử lại.' } finally { if (conXem()) giaViLoading.value = false }
 }
 
 async function sendFeedback(q, answer) {
-  const cuaLuot = luot, slug = chuDeActive.value
-  const conXem = () => cuaLuot === luot && chuDeActive.value === slug
+  if (sendingFeedback.value[q.atom_id]) return
+  const cuaLuot = luot, slug = chuDeActive.value, seq = chuDeSeq
+  const conXem = () => cuaLuot === luot && chuDeActive.value === slug && seq === chuDeSeq
   feedbackErr.value = ''
+  sendingFeedback.value = { ...sendingFeedback.value, [q.atom_id]: true }
   try {
     const res = await fetch('/api/tu-vi/3-layer/feedback', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -501,15 +521,24 @@ async function sendFeedback(q, answer) {
     if (res.status === 401) { feedbackNeedLogin.value = true; return }
     if (!res.ok) { feedbackErr.value = 'Chưa lưu được phản hồi, anh/chị thử lại sau ít phút.'; return }
     feedbackSent.value = { ...feedbackSent.value, [q.atom_id]: answer }
-  } catch { if (conXem()) feedbackErr.value = 'Chưa lưu được phản hồi, anh/chị thử lại sau ít phút.' }
+  } catch {
+    if (conXem()) feedbackErr.value = 'Chưa lưu được phản hồi, anh/chị thử lại sau ít phút.'
+  } finally {
+    if (conXem()) {
+      const next = { ...sendingFeedback.value }
+      delete next[q.atom_id]
+      sendingFeedback.value = next
+    }
+  }
 }
 
 async function sendTraiNghiem() {
   const text = traiNghiem.value.trim()
-  if (!text) return
-  const cuaLuot = luot, slug = chuDeActive.value
-  const conXem = () => cuaLuot === luot && chuDeActive.value === slug
+  if (!text || sendingTraiNghiem.value) return
+  const cuaLuot = luot, slug = chuDeActive.value, seq = chuDeSeq
+  const conXem = () => cuaLuot === luot && chuDeActive.value === slug && seq === chuDeSeq
   feedbackErr.value = ''
+  sendingTraiNghiem.value = true
   try {
     const res = await fetch('/api/tu-vi/3-layer/feedback', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -519,20 +548,26 @@ async function sendTraiNghiem() {
     if (res.status === 401) { feedbackNeedLogin.value = true; return }
     if (!res.ok) { feedbackErr.value = 'Chưa gửi được trải nghiệm, anh/chị thử lại sau ít phút.'; return }
     if (traiNghiem.value.trim() === text) traiNghiem.value = ''
-  } catch { if (conXem()) feedbackErr.value = 'Chưa gửi được trải nghiệm, anh/chị thử lại sau ít phút.' }
+  } catch {
+    if (conXem()) feedbackErr.value = 'Chưa gửi được trải nghiệm, anh/chị thử lại sau ít phút.'
+  } finally {
+    if (conXem()) sendingTraiNghiem.value = false
+  }
 }
 
 async function loadChuDe(slug) {
   const cuaLuot = luot, conXem = () => cuaLuot === luot && chuDeActive.value === slug   // còn đúng người, đúng chủ đề
   if (!props.birthDatetimeLocal) return
   chuDeActive.value = slug
+  sauSeq += 1; giaViSeq += 1; chuDeSeq += 1
   chuDeErr.value = ''
   const m = chuDeList.value.find(x => x.slug === slug)
   chuDeTen.value = m ? m.ten : ''
   // reset món sâu + gia vị khi đổi món
   sauText.value = null; sauNguyenLieu.value = []; giaViList.value = []
-  sauErr.value = ''; sauLoading.value = false; giaViLoading.value = false; chuDeLoading.value = false
-  feedbackSent.value = {}; feedbackNeedLogin.value = false; feedbackErr.value = ''; traiNghiem.value = ''
+  sauErr.value = ''; giaViErr.value = ''; sauLoading.value = false; giaViLoading.value = false; chuDeLoading.value = false
+  feedbackSent.value = {}; sendingFeedback.value = {}; sendingTraiNghiem.value = false
+  feedbackNeedLogin.value = false; feedbackErr.value = ''; traiNghiem.value = ''
   tuTucReading.value = null; phuTheSignals.value = null
   if (chuDeCache[slug]) {
     const c = chuDeCache[slug]
@@ -569,21 +604,25 @@ async function loadChuDe(slug) {
 async function loadNarrative() {
   const cuaLuot = luot
   if (!props.birthDatetimeLocal) return
+  const daCoBai = !!narrative.value
+  const errMsg = daCoBai
+    ? 'Chưa viết lại được bài mới lúc này. Dưới đây là bài cũ.'
+    : 'Bài viết riêng chưa soạn được lúc này. Dưới đây là phần đọc lá số cơ bản.'
   narrativeLoading.value = true; narrativeErr.value = ''
   try {
     const res = await fetch('/api/tu-vi/3-layer/narrative', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: _birthBody({ force: !!narrative.value }),  // đã có → user bấm lại = viết lại
+      body: _birthBody({ force: daCoBai }),  // đã có → user bấm lại = viết lại
     })
     const data = await res.json().catch(() => null)
     if (cuaLuot !== luot) return
     if (!res.ok || !data?.narrative) {
-      narrativeErr.value = 'Bài viết riêng chưa soạn được lúc này. Dưới đây là phần đọc lá số cơ bản.'
+      narrativeErr.value = errMsg
       return
     }
     narrative.value = data.narrative
-  } catch { if (cuaLuot === luot) narrativeErr.value = 'Bài viết riêng chưa soạn được lúc này. Dưới đây là phần đọc lá số cơ bản.' } finally {
+  } catch { if (cuaLuot === luot) narrativeErr.value = errMsg } finally {
     if (cuaLuot === luot) narrativeLoading.value = false
   }
 }
@@ -770,8 +809,10 @@ async function load() {
   chuDeActive.value = null; chuDeText.value = null; narrativeErr.value = ''; chuDeErr.value = ''; sauErr.value = ''
   // Quên hết bài của lá trước: bài đào sâu và câu gia vị từng ở lại, người sau thấy bài của người trước.
   for (const nho of [chuDeCache, sauCache, giaViCache]) Object.keys(nho).forEach(k => delete nho[k])
-  sauText.value = null; sauNguyenLieu.value = []; giaViList.value = []; tuTucReading.value = null; phuTheSignals.value = null
-  feedbackSent.value = {}; feedbackNeedLogin.value = false; feedbackErr.value = ''; traiNghiem.value = ''
+  sauText.value = null; sauNguyenLieu.value = []; giaViList.value = []; giaViErr.value = ''; tuTucReading.value = null; phuTheSignals.value = null
+  sauSeq += 1; giaViSeq += 1; chuDeSeq += 1
+  feedbackSent.value = {}; sendingFeedback.value = {}; sendingTraiNghiem.value = false
+  feedbackNeedLogin.value = false; feedbackErr.value = ''; traiNghiem.value = ''
   thienLuong.value = null
   for (const co of [sauLoading, giaViLoading, chuDeLoading, narrativeLoading]) co.value = false
   loading.value = true
@@ -1145,14 +1186,17 @@ h3 { margin-top: 0; }
 .quiz-q { font-size: 0.95em; margin-bottom: 6px; color: var(--read-text); }
 .quiz-opts { display: flex; gap: 8px; }
 .quiz-opts button { padding: 4px 14px; border-radius: 14px; border: 1px solid var(--read-border); background: var(--read-bg-soft); color: var(--read-text); font: inherit; font-size: 0.85em; cursor: pointer; }
-.quiz-opts button:hover { background: var(--read-btn-grad); color: var(--read-btn-fg); border-color: var(--read-rule); }
+.quiz-opts button:disabled { opacity: .5; cursor: not-allowed; }
+.quiz-opts button:not(:disabled):hover { background: var(--read-btn-grad); color: var(--read-btn-fg); border-color: var(--read-rule); }
 .quiz-thanks { font-size: 0.85em; color: var(--read-note-accent); }
 .quiz-row.done { opacity: 0.7; }
 .quiz-tn { margin-top: 12px; display: flex; gap: 8px; align-items: flex-end; }
 .quiz-tn textarea { flex: 1; padding: 8px; border-radius: 8px; border: 1px solid var(--read-border); background: var(--read-surface); color: var(--read-text); font: inherit; font-size: 0.88em; resize: vertical; }
 .quiz-tn button { padding: 8px 16px; border-radius: 8px; border: none; background: var(--read-btn-grad); color: var(--read-btn-fg); font: inherit; font-weight: 600; cursor: pointer; }
 .quiz-tn button:disabled { opacity: .5; cursor: not-allowed; }
+.mc-sau-err { margin: 10px 0 0; font-size: 0.9em; color: var(--read-vermilion-text); }
 .quiz-login { margin: 10px 0 0; font-size: 0.85em; color: var(--read-cite-accent); }
+.quiz-err { margin: 10px 0 0; font-size: 0.85em; color: var(--read-vermilion-text); }
 .hl-section { margin: 12px 0; padding: 12px 14px; background: var(--read-cite-bg); border: 1px solid var(--read-rule); border-radius: 8px; }
 .hl-section h4 { margin: 0 0 8px; color: var(--read-cite-accent); }
 .hl-row { margin: 6px 0; font-size: 0.92em; line-height: 1.5; }

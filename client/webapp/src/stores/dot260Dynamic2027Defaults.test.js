@@ -39,8 +39,17 @@ describe("Đợt 260 — mặc định năm động 2027+ trên tuviPersonStore,
     vi.stubGlobal("fetch", vi.fn(async () => new Response("Not Found", { status: 404 })));
     await expect(fetchCachedAnalysis("test-pk", "cach_cuc")).resolves.toEqual({ status: "not_found" });
 
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ detail: "not found", status: "ok" }), { status: 404 })));
+    await expect(fetchCachedAnalysis("test-pk", "cach_cuc")).resolves.toMatchObject({ status: "not_found" });
+
+    vi.stubGlobal("fetch", vi.fn(async () => new Response("[]", { status: 200 })));
+    await expect(runAnalysis("test-pk", "cach_cuc")).rejects.toThrow("Dữ liệu phân tích không hợp lệ.");
+
     vi.stubGlobal("fetch", vi.fn(async () => new Response("<html>Bad Gateway</html>", { status: 502 })));
     await expect(runAnalysis("test-pk", "cach_cuc")).rejects.toThrow("HTTP 502");
+
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ message: { nested: true } }), { status: 500 })));
+    await expect(runAnalysis("test-pk", "cach_cuc")).rejects.toThrow("HTTP 500");
 
     vi.stubGlobal("fetch", vi.fn(async () => new Response("<html>SPA fallback</html>", { status: 200 })));
     await expect(runAnalysis("test-pk", "cach_cuc")).rejects.toThrow("Dữ liệu phân tích không hợp lệ.");
