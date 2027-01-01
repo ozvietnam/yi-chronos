@@ -1,4 +1,4 @@
-"""Cổng vệ sinh liên bảng cho chỉ mục Tầng 1 Cặp Hình Tượng Kép (Đợt 310 & 323 — 425 mục Python / 435 toàn stack)."""
+"""Cổng vệ sinh liên bảng cho chỉ mục Tầng 1 Cặp Hình Tượng Kép (Đợt 310, 323 & 332 — 435 mục Python / 445 toàn stack)."""
 
 from __future__ import annotations
 
@@ -8,6 +8,7 @@ from typing import Any
 
 from engine.bat_tu.chi_gio_plain import CHI_GIO_PLAIN_BY_BRANCH
 from engine.bat_tu.dung_than_plain import DUNG_THAN_METHOD_PLAIN, DUNG_THAN_ROLE_PLAIN
+from engine.bat_tu.luc_than_plain import LUC_THAN_PLAIN
 from engine.bat_tu.layer1_plain_index import (
     JS_CACH_CUC_CANONICAL_COUNT,
     PLAIN_LAYER1_COUNTS,
@@ -80,24 +81,25 @@ def _all_python_buckets() -> dict[str, list[Any]]:
         "dung_than_role": list(DUNG_THAN_ROLE_PLAIN.values()),
         "dung_than_method": list(DUNG_THAN_METHOD_PLAIN.values()),
         "tue_van": list(TUE_VAN_PLAIN.values()),
+        "luc_than": list(LUC_THAN_PLAIN.values()),
     }
 
 
-def test_counts_total_425_python_and_435_stack() -> None:
+def test_counts_total_435_python_and_445_stack() -> None:
     buckets = _all_python_buckets()
     assert set(PLAIN_LAYER1_COUNTS.keys()) == set(buckets.keys())
     for name, items in buckets.items():
         assert PLAIN_LAYER1_COUNTS[name] == len(items), name
 
     summary = plain_layer1_summary()
-    assert summary["python_total"] == 425
+    assert summary["python_total"] == 435
     assert summary["js_cach_cuc_count"] == JS_CACH_CUC_CANONICAL_COUNT == 10
-    assert summary["stack_total"] == 435
+    assert summary["stack_total"] == 445
     assert summary["paid_llm_calls"] == 0
-    assert len(summary["categories"]) == 15
+    assert len(summary["categories"]) == 16
 
 
-def test_all_425_entries_pass_cross_table_hygiene_and_nfc() -> None:
+def test_all_435_entries_pass_cross_table_hygiene_and_nfc() -> None:
     total = 0
     for bucket_name, items in _all_python_buckets().items():
         for idx, entry in enumerate(items):
@@ -109,7 +111,7 @@ def test_all_425_entries_pass_cross_table_hygiene_and_nfc() -> None:
             assert not _FORTUNE_OR_SCARY_RE.search(prose), f"{bucket_name}[{idx}] dính đoán mệnh/hù dọa: {prose}"
             assert not _MEDICAL_CURE_RE.search(prose), f"{bucket_name}[{idx}] dính khẳng định chữa bệnh: {prose}"
             assert not _MODERN_COPYRIGHT_RE.search(prose), f"{bucket_name}[{idx}] dính tác giả hiện đại: {prose}"
-    assert total == 425
+    assert total == 435
 
 
 def test_lookup_bat_tu_plain_valid_and_safe_failures() -> None:
@@ -129,6 +131,7 @@ def test_lookup_bat_tu_plain_valid_and_safe_failures() -> None:
     assert lookup_bat_tu_plain("dung_than_role", "hỷ thần") is not None
     assert lookup_bat_tu_plain("dung_than_method", "bệnh dược") is not None
     assert lookup_bat_tu_plain("tue_van", "tuế vận tịnh lâm") is not None
+    assert lookup_bat_tu_plain("luc_than", "vợ")["code"] == "ban_doi"
 
     for args in (
         (None, "Tý"),
