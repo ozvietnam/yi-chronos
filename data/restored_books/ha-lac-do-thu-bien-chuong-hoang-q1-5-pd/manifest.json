@@ -1,0 +1,23 @@
+{
+  "book_id": "ha-lac-do-thu-bien-chuong-hoang-q1-5-pd",
+  "title_vi": "Đồ Thư Biên (Tứ Khố Toàn Thư — Quyển 1–5 · Thái Cực, Hà Lạc & 36 Cung)",
+  "author_vi": "Chương Hoàng (đời Minh, tác giả Chu Dịch Tượng Nghĩa)",
+  "era_vi": "Minh (Đề yếu tháng 12 năm Càn Long 46 — 1781, bộ 127 quyển)",
+  "school": "ha_lac",
+  "subject_id": "ha_lac_hoang_cuc",
+  "source_edition": "Khâm Định Tứ Khố Toàn Thư (Văn Uyên Các), Tử bộ 11, Loại thư loại, Đề yếu + Q.1–Q.5 (6 tệp)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán tổ hợp từ Đồ Thư Biên Q.1–Q.5 của Chương Hoàng (Văn Uyên Các Tứ Khố Toàn Thư, 6 tệp nguồn sau cắt thật dòng bản quyền: 75.357 ký tự / 3.198 dòng / 71.007 chữ Hán thuộc bộ CJK chuẩn và mở rộng A–G, đúng 29 mã chữ hiếm qua 4 bộ mở rộng A/B/C/F gồm dị thể Tốn 38B2 x253): Thái Cực — Hà Đồ — Lạc Thư, Dịch tổng luận, 64 quẻ phản đối (36 cung = (64+8)/2 theo Burnside), Thiên Địa thiết vị, Càn Khôn dị giản và Đề yếu so sánh Tam Tài Đồ Hội. Kho PD ha_lac_hoang_cuc.",
+  "bytes_utf8": 20399
+}
