@@ -106,9 +106,9 @@ def _ngu_hanh_relation(h1: str, h2: str) -> tuple[str, str]:
     if SINH.get(h1) == h2:
         return "sinh_nghịch", f"{h1} sinh {h2} — bạn cho đi sức"
     if KHAC.get(h1) == h2:
-        return "khắc_xuôi", f"{h1} khắc {h2} — bạn chế được người kia"
+        return "khắc_xuôi", f"{h1} khắc {h2} — thiên về chủ động đặt khung nhịp"
     if KHAC.get(h2) == h1:
-        return "khắc_nghịch", f"{h2} khắc {h1} — bạn chịu sức ép"
+        return "khắc_nghịch", f"{h2} khắc {h1} — cần giữ ranh giới rõ khi phối hợp"
     return "unknown", ""
 
 
@@ -165,7 +165,9 @@ def analyze_compatibility(
     if na_rel_type in ("sinh_thuận",):
         blessings.append(f"⭐ Nạp âm: {pb.nap_am_hanh} sinh {pa.nap_am_hanh} — hai mệnh nuôi nhau")
     elif na_rel_type in ("khắc_xuôi", "khắc_nghịch"):
-        warnings.append(f"⚠️ Nạp âm khắc ({pa.nap_am_hanh}-{pb.nap_am_hanh}) — cần hoá giải")
+        warnings.append(
+            f"⚠️ Nạp âm ngược chiều ({pa.nap_am_hanh}–{pb.nap_am_hanh}) — chú ý lắng nghe và điều tiết nhịp sống"
+        )
 
     # ─── LỚP 2: NĂM CHI ─────────────────────────────────
     chi_a, chi_b = pa.year_branch, pb.year_branch
