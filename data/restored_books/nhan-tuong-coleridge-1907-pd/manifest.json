@@ -1,0 +1,21 @@
+{
+  "book_id": "nhan-tuong-coleridge-1907-pd",
+  "title_vi": "Coleridge · Biographia Literaria (1907)",
+  "title_orig": "Biographia Literaria, Vol. I (1817 / ed. 1907)",
+  "author": "S. T. Coleridge (bản gốc 1817 / Oxford 1907 · Song ngữ Anh–Việt)",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "en",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-coleridge-1907-v1.0.pdf",
+  "sources_http_200": [
+    "https://archive.org/details/biographialitera19071cole"
+  ],
+  "monograph_count": 6,
+  "total_pages": 8,
+  "pdf_pages": 8,
+  "pdf_bytes": 285882,
+  "chars": 5816
+}

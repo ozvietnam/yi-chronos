@@ -1,0 +1,21 @@
+{
+  "book_id": "nhan-tuong-liet-tu-thang-van-pd",
+  "title_vi": "Liệt Tử · Thang Vấn Thiên",
+  "title_orig": "列子 · 湯問篇",
+  "author": "Liệt Tử (Thang Vấn Thiên · Song ngữ Hán–Việt)",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "zh",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-liet-tu-thang-van-v1.0.pdf",
+  "sources_http_200": [
+    "https://zh.wikisource.org/w/index.php?title=列子/湯問篇&oldid=2608932"
+  ],
+  "monograph_count": 6,
+  "total_pages": 8,
+  "pdf_pages": 8,
+  "pdf_bytes": 319016,
+  "chars": 5231
+}

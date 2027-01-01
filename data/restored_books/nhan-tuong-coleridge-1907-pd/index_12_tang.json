@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-coleridge-1907-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn gốc (1817) từ Samuel Taylor Coleridge · Biographia Literaria, Vol. I (Oxford: Clarendon Press, 1907) về phong cách tự nhiên, điềm tĩnh tự chủ, cảm giác tươi mới đi cùng hồi phục thân–tâm, quy tắc khiêm tốn khi đọc và tri giác chủ động.",
+  "monographs": [
+    {
+      "slug": "sc-01-uu-tien-phong-cach-gian-di-va-tu-nhien",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Nhận ra sớm ưu thế của một phong cách giản dị, vững chãi và tự nhiên hơn lối phô diễn cầu kỳ",
+      "title_zh": "Biographia Literaria (1817 / ed. 1907) · Chapter I",
+      "primary_source_url": "https://archive.org/details/biographialitera19071cole",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "admitted the superiority of an austerer and more natural style",
+      "summary_vi": "Đồng điệu cùng bài học Sư Văn (內不得於心) trong Liệt Tử · Thang Vấn (#155): dù trong văn viết, giọng nói hay nét mặt, sự mộc mạc và tự nhiên luôn tạo cảm giác tin cậy sâu hơn mọi lối trang điểm biểu cảm rườm rà.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu mỹ học – triết học phạm vi công cộng (S. T. Coleridge, Biographia Literaria 1817, ấn bản Oxford: Clarendon Press 1907, Internet Archive). Chỉ dùng để đối chiếu phong cách tự nhiên, sự điềm tĩnh tự chủ, tinh thần tươi mới gắn với sức khỏe tinh thần và thể chất, lắng nghe khiêm tốn và trí nhận thức sống động — không thay thế chẩn đoán y khoa hay đoán mệnh. Giản dị và rõ ràng là phong thái bền lâu nhất.",
+      "author_context": {
+        "era_vi": "Nguyên tác 1817; ấn bản Oxford: Clarendon Press, 1907 (J. Shawcross biên tập, Internet Archive)",
+        "authors_vi": "Samuel Taylor Coleridge (bản gốc 1817 / in 1907 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Ưu tiên phong cách giản dị và tự nhiên; giữ điềm tĩnh tự chủ trước chỉ trích; nuôi cảm giác kinh ngạc tươi mới mỗi ngày; cảm nhận tươi sáng đi cùng sự hồi phục cả thân lẫn tâm; khiêm tốn lắng nghe trước khi phê phán; nhận thức chủ động và sống động.",
+        "polemical_target_vi": "Lối biểu đạt cầu kỳ giả tạo, phản ứng nóng nảy tự ái, thói quen chai lì cũ kỹ và sự vội vàng phán xét khi chưa hiểu rõ."
+      }
+    },
+    {
+      "slug": "sc-02-su-diem-tinh-va-tu-chu-truoc-chi-trich",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Sự điềm tĩnh ấy, và khả năng tự chủ lớn hơn thế, luôn đồng hành cùng người vững vàng trước lời chê bai",
+      "title_zh": "Biographia Literaria (1817 / ed. 1907) · Chapter II",
+      "primary_source_url": "https://archive.org/details/biographialitera19071cole",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "The same calmness, and even greater self-possession, may be affirmed of Milton",
+      "summary_vi": "Phản chiếu trực tiếp 先學不瞬 (Thang Vấn #155): người không bị dao động bởi mỗi lời nhận xét vội vã luôn giữ được ánh mắt yên tĩnh và giọng nói cân bằng — dấu hiệu vững vàng hơn hẳn phản xạ tranh cãi ồn ào.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu mỹ học – triết học phạm vi công cộng (S. T. Coleridge, Biographia Literaria 1817, ấn bản Oxford: Clarendon Press 1907, Internet Archive). Chỉ dùng để đối chiếu phong cách tự nhiên, sự điềm tĩnh tự chủ, tinh thần tươi mới gắn với sức khỏe tinh thần và thể chất, lắng nghe khiêm tốn và trí nhận thức sống động — không thay thế chẩn đoán y khoa hay đoán mệnh. Tự chủ trong cách phản hồi là biểu hiện rõ nhất của nội lực.",
+      "author_context": {
+        "era_vi": "Nguyên tác 1817; ấn bản Oxford: Clarendon Press, 1907 (J. Shawcross biên tập, Internet Archive)",
+        "authors_vi": "Samuel Taylor Coleridge (bản gốc 1817 / in 1907 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Ưu tiên phong cách giản dị và tự nhiên; giữ điềm tĩnh tự chủ trước chỉ trích; nuôi cảm giác kinh ngạc tươi mới mỗi ngày; cảm nhận tươi sáng đi cùng sự hồi phục cả thân lẫn tâm; khiêm tốn lắng nghe trước khi phê phán; nhận thức chủ động và sống động.",
+        "polemical_target_vi": "Lối biểu đạt cầu kỳ giả tạo, phản ứng nóng nảy tự ái, thói quen chai lì cũ kỹ và sự vội vàng phán xét khi chưa hiểu rõ."
+      }
+    },
+    {
+      "slug": "sc-03-giu-su-tuoi-moi-va-kinh-ngac-nhu-thuo-nho",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Mang cảm nhận tươi mới của tuổi thơ vào sức mạnh trưởng thành, nhìn điều quen thuộc bằng con mắt sáng ngạc nhiên",
+      "title_zh": "Biographia Literaria (1817 / ed. 1907) · Chapter IV",
+      "primary_source_url": "https://archive.org/details/biographialitera19071cole",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "To carry on the feelings of childhood into the powers of manhood",
+      "summary_vi": "Mảnh ghép cực sáng cho ánh mắt (Thần): điều khiến người trưởng thành vẫn giữ nét mặt sống động là lòng tò mò không chai lì — tiếp tục thấy vẻ thú vị trong một buổi sáng trong lành hay một câu chuyện bình dị.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu mỹ học – triết học phạm vi công cộng (S. T. Coleridge, Biographia Literaria 1817, ấn bản Oxford: Clarendon Press 1907, Internet Archive). Chỉ dùng để đối chiếu phong cách tự nhiên, sự điềm tĩnh tự chủ, tinh thần tươi mới gắn với sức khỏe tinh thần và thể chất, lắng nghe khiêm tốn và trí nhận thức sống động — không thay thế chẩn đoán y khoa hay đoán mệnh. Kết hợp sự tò mò tươi trẻ với bản lĩnh điềm đạm tạo nên thần sắc hài hòa.",
+      "author_context": {
+        "era_vi": "Nguyên tác 1817; ấn bản Oxford: Clarendon Press, 1907 (J. Shawcross biên tập, Internet Archive)",
+        "authors_vi": "Samuel Taylor Coleridge (bản gốc 1817 / in 1907 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Ưu tiên phong cách giản dị và tự nhiên; giữ điềm tĩnh tự chủ trước chỉ trích; nuôi cảm giác kinh ngạc tươi mới mỗi ngày; cảm nhận tươi sáng đi cùng sự hồi phục cả thân lẫn tâm; khiêm tốn lắng nghe trước khi phê phán; nhận thức chủ động và sống động.",
+        "polemical_target_vi": "Lối biểu đạt cầu kỳ giả tạo, phản ứng nóng nảy tự ái, thói quen chai lì cũ kỹ và sự vội vàng phán xét khi chưa hiểu rõ."
+      }
+    },
+    {
+      "slug": "sc-04-cam-giac-tuoi-sang-gan-lien-su-hoi-phuc-than-tam",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Cảm giác tươi mới ấy luôn đi liền với sự hồi phục của cả tinh thần lẫn thể chất",
+      "title_zh": "Biographia Literaria (1817 / ed. 1907) · Chapter IV",
+      "primary_source_url": "https://archive.org/details/biographialitera19071cole",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "that freshness of sensation which is the constant accompaniment of mental, no less than of bodily, convalescence.",
+      "summary_vi": "Quan sát rất gần khoa học sức khỏe tinh thần: khi ta ngủ đủ, vận động nhẹ và bớt lo âu, cả sắc mặt lẫn độ nhạy giác quan cùng sáng hẳn lên — minh chứng rằng khí sắc là tấm gương động của nếp sinh hoạt.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu mỹ học – triết học phạm vi công cộng (S. T. Coleridge, Biographia Literaria 1817, ấn bản Oxford: Clarendon Press 1907, Internet Archive). Chỉ dùng để đối chiếu phong cách tự nhiên, sự điềm tĩnh tự chủ, tinh thần tươi mới gắn với sức khỏe tinh thần và thể chất, lắng nghe khiêm tốn và trí nhận thức sống động — không thay thế chẩn đoán y khoa hay đoán mệnh. Chăm giấc ngủ và tinh thần là cách cải thiện khí sắc tự nhiên nhất.",
+      "author_context": {
+        "era_vi": "Nguyên tác 1817; ấn bản Oxford: Clarendon Press, 1907 (J. Shawcross biên tập, Internet Archive)",
+        "authors_vi": "Samuel Taylor Coleridge (bản gốc 1817 / in 1907 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Ưu tiên phong cách giản dị và tự nhiên; giữ điềm tĩnh tự chủ trước chỉ trích; nuôi cảm giác kinh ngạc tươi mới mỗi ngày; cảm nhận tươi sáng đi cùng sự hồi phục cả thân lẫn tâm; khiêm tốn lắng nghe trước khi phê phán; nhận thức chủ động và sống động.",
+        "polemical_target_vi": "Lối biểu đạt cầu kỳ giả tạo, phản ứng nóng nảy tự ái, thói quen chai lì cũ kỹ và sự vội vàng phán xét khi chưa hiểu rõ."
+      }
+    },
+    {
+      "slug": "sc-05-khiem-ton-lang-nghe-truoc-khi-phe-phan",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Cho tới khi hiểu được chỗ chưa rõ của người viết, hãy khiêm tốn giả định mình chưa hiểu trọn ý họ",
+      "title_zh": "Biographia Literaria (1817 / ed. 1907) · Chapter XII",
+      "primary_source_url": "https://archive.org/details/biographialitera19071cole",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "understand a writer's ignorance, presume yourself ignorant of his understanding",
+      "summary_vi": "Quy tắc vàng của Coleridge nối thẳng sang Bá Nha – Chung Tử Kỳ (善聽): trước khi phán xét một câu nói hay một gương mặt khác mình, hãy tạm dừng để hỏi lại bối cảnh — khiêm tốn lắng nghe giúp tránh hiểu lầm tai hại.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu mỹ học – triết học phạm vi công cộng (S. T. Coleridge, Biographia Literaria 1817, ấn bản Oxford: Clarendon Press 1907, Internet Archive). Chỉ dùng để đối chiếu phong cách tự nhiên, sự điềm tĩnh tự chủ, tinh thần tươi mới gắn với sức khỏe tinh thần và thể chất, lắng nghe khiêm tốn và trí nhận thức sống động — không thay thế chẩn đoán y khoa hay đoán mệnh. Hiểu lầm thường bắt nguồn từ vội vàng đánh giá khi thiếu dữ kiện.",
+      "author_context": {
+        "era_vi": "Nguyên tác 1817; ấn bản Oxford: Clarendon Press, 1907 (J. Shawcross biên tập, Internet Archive)",
+        "authors_vi": "Samuel Taylor Coleridge (bản gốc 1817 / in 1907 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Ưu tiên phong cách giản dị và tự nhiên; giữ điềm tĩnh tự chủ trước chỉ trích; nuôi cảm giác kinh ngạc tươi mới mỗi ngày; cảm nhận tươi sáng đi cùng sự hồi phục cả thân lẫn tâm; khiêm tốn lắng nghe trước khi phê phán; nhận thức chủ động và sống động.",
+        "polemical_target_vi": "Lối biểu đạt cầu kỳ giả tạo, phản ứng nóng nảy tự ái, thói quen chai lì cũ kỹ và sự vội vàng phán xét khi chưa hiểu rõ."
+      }
+    },
+    {
+      "slug": "sc-06-tri-nhan-thuc-song-dong-va-chu-dong",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Trí tưởng tượng nền tảng là sức mạnh sống động và tác nhân chính của mọi tri giác con người",
+      "title_zh": "Biographia Literaria (1817 / ed. 1907) · Chapter XIII",
+      "primary_source_url": "https://archive.org/details/biographialitera19071cole",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "The primary imagination I hold to be the living Power and prime Agent of all human Perception",
+      "summary_vi": "Khép cặp #78 cùng 視小如大，視微如著 (Thang Vấn #155): nhìn thế giới và chính mình không phải là máy ảnh chụp chết cứng, mà là một quá trình tri giác sống động, chủ động và luôn biết làm mới.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu mỹ học – triết học phạm vi công cộng (S. T. Coleridge, Biographia Literaria 1817, ấn bản Oxford: Clarendon Press 1907, Internet Archive). Chỉ dùng để đối chiếu phong cách tự nhiên, sự điềm tĩnh tự chủ, tinh thần tươi mới gắn với sức khỏe tinh thần và thể chất, lắng nghe khiêm tốn và trí nhận thức sống động — không thay thế chẩn đoán y khoa hay đoán mệnh. Tư liệu mỹ học – triết học để tự phản tư; không thay thế y khoa hay đoán mệnh.",
+      "author_context": {
+        "era_vi": "Nguyên tác 1817; ấn bản Oxford: Clarendon Press, 1907 (J. Shawcross biên tập, Internet Archive)",
+        "authors_vi": "Samuel Taylor Coleridge (bản gốc 1817 / in 1907 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Ưu tiên phong cách giản dị và tự nhiên; giữ điềm tĩnh tự chủ trước chỉ trích; nuôi cảm giác kinh ngạc tươi mới mỗi ngày; cảm nhận tươi sáng đi cùng sự hồi phục cả thân lẫn tâm; khiêm tốn lắng nghe trước khi phê phán; nhận thức chủ động và sống động.",
+        "polemical_target_vi": "Lối biểu đạt cầu kỳ giả tạo, phản ứng nóng nảy tự ái, thói quen chai lì cũ kỹ và sự vội vàng phán xét khi chưa hiểu rõ."
+      }
+    }
+  ]
+}

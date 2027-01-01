@@ -1,4 +1,4 @@
-// Danh mục tường minh 154 ấn phẩm PDF cổ điển công cộng (77 Á Đông · 77 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
+// Danh mục tường minh 156 ấn phẩm PDF cổ điển công cộng (78 Á Đông · 78 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
 export const PDF_CATALOG = [
   {
     "id": "nhan-tuong-linh-khu-ngu-sac-pd",
@@ -923,5 +923,17 @@ export const PDF_CATALOG = [
     "tradition": "tay",
     "title": "Ernst Mach · Cảm Giác (1897)",
     "sub": "8 tr A5 · Ánh sáng sắc diện, thói quen nhỏ & đối xứng góc nhìn"
+  },
+  {
+    "id": "nhan-tuong-liet-tu-thang-van-pd",
+    "tradition": "dong",
+    "title": "Liệt Tử · Thang Vấn Thiên",
+    "sub": "8 tr A5 · Kiên trì, dư âm giọng nói, lắng nghe tri âm & mắt tĩnh"
+  },
+  {
+    "id": "nhan-tuong-coleridge-1907-pd",
+    "tradition": "tay",
+    "title": "Coleridge · Biographia (1907)",
+    "sub": "8 tr A5 · Phong cách tự nhiên, điềm tĩnh & cảm nhận tươi mới"
   }
 ];
