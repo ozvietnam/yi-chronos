@@ -427,7 +427,7 @@ def admin_create_promo(req: AdminPromoCreateRequest, request: Request) -> dict:
             max_total=req.max_total, expires_at=req.expires_at, note=req.note,
             created_by=actor["user_id"])
     except ValueError as e:
-        logger.warning("admin_create_promo lỗi đầu vào: %s", e)
+        logger.warning("admin_create_promo lỗi đầu vào: %s", type(e).__name__)
         raise HTTPException(400, "Thông tin mã ưu đãi không hợp lệ, vui lòng kiểm tra lại.")
     _record_audit("admin_create_promo", actor_user_id=actor["user_id"], request=request,
                   details={"code": code["code"], "xu": code["xu"], "campaign": code["campaign"]})
@@ -619,7 +619,7 @@ def admin_delete_user(user_id: int, request: Request) -> dict:
             try:
                 shutil.rmtree(p)
             except Exception as e:
-                logger.warning(f"failed to wipe cache {p}: {e}")
+                logger.warning("failed to wipe cache: %s", type(e).__name__)
 
     _record_audit("admin_delete_user", actor_user_id=actor["user_id"],
                   target_email=target_email, request=request,
@@ -766,7 +766,7 @@ def admin_rerun_pipeline(user_id: int, request: Request) -> dict:
             an.luu_nguyet(2026)
             logger.info(f"admin rerun-pipeline done for user_id={user_id}")
         except Exception as e:
-            logger.warning(f"admin rerun-pipeline failed for user_id={user_id}: {e}")
+            logger.warning("admin rerun-pipeline failed for user_id=%s: %s", user_id, type(e).__name__)
 
     threading.Thread(target=_bg, daemon=True).start()
     _record_audit("admin_rerun_pipeline", user_id=user_id, actor_user_id=actor["user_id"],
@@ -800,7 +800,7 @@ def admin_clear_cache(user_id: int, request: Request) -> dict:
             shutil.rmtree(user_dir)
             deleted.append(f"u{user_id}/")
         except Exception as e:
-            logger.warning(f"failed to wipe {user_dir}: {e}")
+            logger.warning("failed to wipe user_id=%s cache: %s", user_id, type(e).__name__)
 
     _record_audit("admin_clear_cache", user_id=user_id, actor_user_id=actor["user_id"],
                   target_email=target_email, request=request,
