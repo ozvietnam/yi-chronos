@@ -1,4 +1,4 @@
-// Danh mục tường minh 148 ấn phẩm PDF cổ điển công cộng (74 Á Đông · 74 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
+// Danh mục tường minh 150 ấn phẩm PDF cổ điển công cộng (75 Á Đông · 75 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
 export const PDF_CATALOG = [
   {
     "id": "nhan-tuong-linh-khu-ngu-sac-pd",
@@ -887,5 +887,17 @@ export const PDF_CATALOG = [
     "tradition": "tay",
     "title": "Henri Bergson · Tiếng Cười (1911)",
     "sub": "8 tr A5 · Mềm mại linh hoạt, căng–đàn hồi & bỏ nhãn dán bề mặt"
+  },
+  {
+    "id": "nhan-tuong-trang-tu-dien-tu-phuong-pd",
+    "tradition": "dong",
+    "title": "Trang Tử · Điền Tử Phương",
+    "sub": "8 tr A5 · Ánh nhìn thần thái, nuôi lòng sống động & hơi thở bình an"
+  },
+  {
+    "id": "nhan-tuong-pater-1888-pd",
+    "tradition": "tay",
+    "title": "Walter Pater · Phục Hưng (1888)",
+    "sub": "8 tr A5 · Nhìn đúng chính nó, thanh thản & trân trọng nét riêng"
   }
 ];

@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-trang-tu-dien-tu-phuong-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Trang Tử · Điền Tử Phương (zh.wikisource.org, revid=11117709) về ánh nhìn truyền thần thái, nuôi dưỡng lòng sống động, tách áo quần khỏi thực lực, nghệ sĩ tự nhiên không gồng, thần khí vững vàng và hơi thở nhẹ trước được–mất.",
+  "monographs": [
+    {
+      "slug": "dtp-01-nhin-qua-anh-mat-da-thay-than-thai-chang-can-loi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Vừa chạm ánh nhìn đã nhận ra sự chân thật hiện diện, chẳng còn cần đến lời lẽ ồn ào",
+      "title_zh": "田子方 · 目擊而道存矣",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/田子方&oldid=11117709",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "目擊而道存矣",
+      "summary_vi": "Trang Tử kể chuyện Khổng Tử gặp Ôn Bá Tuyết Tử mà chẳng cần nói nhiều lời: đôi khi một ánh nhìn yên ổn, chân thành và sáng rõ đã nói trọn sự vững vàng của một con người — tương đồng với Walter Pater (1888) (#150) về cảm thụ trực tiếp.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Điền Tử Phương, zh.wikisource.org). Chỉ dùng để tự quán sát thần thái ánh mắt, nuôi giữ sức sống tâm trí, không đánh giá người qua trang phục, sự thoải mái của nghệ sĩ chân thực và giữ hơi thở bình thản trước được–mất — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Cảm nhận ánh nhìn trọn vẹn thay vì vội suy đoán từ chi tiết vụn vặt.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (~thế kỷ IV–III TCN) — Ngoại Thiên Trang Tử trên zh.wikisource.org",
+        "authors_vi": "Trang Tử · Điền Tử Phương (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Ánh nhìn bình tĩnh truyền thần thái rõ hơn lời ồn ào; giữ ngọn lửa sống động của tâm trí; trang phục không phản ánh chắc chắn thực lực; người sáng tạo thật sự thoải mái không gồng diễn; thần khí vững vàng giữa thử thách; hơi thở nhẹ nhàng khi buông lo được–mất.",
+        "polemical_target_vi": "Lối lễ nghi rập khuôn che khuất lòng người, sự nguội lạnh mất cảm thụ, thói đánh giá thực lực qua áo quần và sự gồng mình phô diễn."
+      }
+    },
+    {
+      "slug": "dtp-02-noi-buon-lon-nhat-la-tam-tri-kho-nguoi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Nỗi buồn lớn nhất đời chẳng phải chuyện bên ngoài, mà là để tâm trí khô nguội mất sức sống",
+      "title_zh": "田子方 · 夫哀莫大於心死",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/田子方&oldid=11117709",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "夫哀莫大於心死",
+      "summary_vi": "Câu nói thức tỉnh của cả nghìn năm: người ta vẫn hay lo nếp nhăn hay đường nét tuổi tác, nhưng điều thực sự làm gương mặt tối lại là sự chán chường và tắt mất tò mò. Đọc cùng lời Pater (1888) (#150) về ngọn lửa sống động.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Điền Tử Phương, zh.wikisource.org). Chỉ dùng để tự quán sát thần thái ánh mắt, nuôi giữ sức sống tâm trí, không đánh giá người qua trang phục, sự thoải mái của nghệ sĩ chân thực và giữ hơi thở bình thản trước được–mất — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Nuôi một niềm vui nhỏ mỗi ngày là cách giữ thần sắc sáng lâu nhất.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (~thế kỷ IV–III TCN) — Ngoại Thiên Trang Tử trên zh.wikisource.org",
+        "authors_vi": "Trang Tử · Điền Tử Phương (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Ánh nhìn bình tĩnh truyền thần thái rõ hơn lời ồn ào; giữ ngọn lửa sống động của tâm trí; trang phục không phản ánh chắc chắn thực lực; người sáng tạo thật sự thoải mái không gồng diễn; thần khí vững vàng giữa thử thách; hơi thở nhẹ nhàng khi buông lo được–mất.",
+        "polemical_target_vi": "Lối lễ nghi rập khuôn che khuất lòng người, sự nguội lạnh mất cảm thụ, thói đánh giá thực lực qua áo quần và sự gồng mình phô diễn."
+      }
+    },
+    {
+      "slug": "dtp-03-ao-quan-be-ngoai-khong-chung-minh-thuc-luc",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Người có thực lực chưa hẳn khoác bộ lễ phục; kẻ mặc lễ phục chưa hẳn nắm được cốt lõi",
+      "title_zh": "田子方 · 爲其服者未必知其道也",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/田子方&oldid=11117709",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "爲其服者未必知其道也",
+      "summary_vi": "Lời cảnh tỉnh sáng suốt trước hiệu ứng hào quang bề ngoài: quân phục, vest đắt hay chức danh có thể tạo ấn tượng tức thời, nhưng năng lực thật sự và cách đối đãi người khác mới là thước đo đáng tin cậy — không phải nhãn mác.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Điền Tử Phương, zh.wikisource.org). Chỉ dùng để tự quán sát thần thái ánh mắt, nuôi giữ sức sống tâm trí, không đánh giá người qua trang phục, sự thoải mái của nghệ sĩ chân thực và giữ hơi thở bình thản trước được–mất — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tách rời ấn tượng áo quần khỏi đánh giá năng lực hay nhân cách.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (~thế kỷ IV–III TCN) — Ngoại Thiên Trang Tử trên zh.wikisource.org",
+        "authors_vi": "Trang Tử · Điền Tử Phương (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Ánh nhìn bình tĩnh truyền thần thái rõ hơn lời ồn ào; giữ ngọn lửa sống động của tâm trí; trang phục không phản ánh chắc chắn thực lực; người sáng tạo thật sự thoải mái không gồng diễn; thần khí vững vàng giữa thử thách; hơi thở nhẹ nhàng khi buông lo được–mất.",
+        "polemical_target_vi": "Lối lễ nghi rập khuôn che khuất lòng người, sự nguội lạnh mất cảm thụ, thói đánh giá thực lực qua áo quần và sự gồng mình phô diễn."
+      }
+    },
+    {
+      "slug": "dtp-04-nguoi-hoa-si-that-su-khong-gong-minh-dien-xuat",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Người thợ vẽ đến sau thong thả cởi áo ngồi thoải mái — vua Tống liền gật đầu: ấy mới là họa sĩ thật sự",
+      "title_zh": "田子方 · 解衣槃礴",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/田子方&oldid=11117709",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "解衣槃礴",
+      "summary_vi": "Điển tích tuyệt đẹp về sự tập trung thả lỏng: trong khi nhiều người đứng nghiêm liếm bút lo giữ dáng, người họa sĩ thực thụ gột bỏ gồng mình để dồn hết hồn vào bức vẽ — gợi đúng tinh thần nghệ thuật thuần khiết ở Pater (1888) (#150).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Điền Tử Phương, zh.wikisource.org). Chỉ dùng để tự quán sát thần thái ánh mắt, nuôi giữ sức sống tâm trí, không đánh giá người qua trang phục, sự thoải mái của nghệ sĩ chân thực và giữ hơi thở bình thản trước được–mất — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Thần thái đẹp nhất thường đến khi ta quên mất mình đang bị nhìn.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (~thế kỷ IV–III TCN) — Ngoại Thiên Trang Tử trên zh.wikisource.org",
+        "authors_vi": "Trang Tử · Điền Tử Phương (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Ánh nhìn bình tĩnh truyền thần thái rõ hơn lời ồn ào; giữ ngọn lửa sống động của tâm trí; trang phục không phản ánh chắc chắn thực lực; người sáng tạo thật sự thoải mái không gồng diễn; thần khí vững vàng giữa thử thách; hơi thở nhẹ nhàng khi buông lo được–mất.",
+        "polemical_target_vi": "Lối lễ nghi rập khuôn che khuất lòng người, sự nguội lạnh mất cảm thụ, thói đánh giá thực lực qua áo quần và sự gồng mình phô diễn."
+      }
+    },
+    {
+      "slug": "dtp-05-giu-than-khi-vung-vang-giua-thu-thach",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Người vững chãi dù đứng giữa thử thách cao sâu vẫn giữ được thần khí bình thản chẳng đổi màu",
+      "title_zh": "田子方 · 神氣不變",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/田子方&oldid=11117709",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "神氣不變",
+      "summary_vi": "Bá Hôn Vô Nhân dạy Liệt Ngự Khấu rằng bắn trúng trên đất phẳng còn dễ, giữ hơi thở và ánh mắt tĩnh khi lo âu mới là bản lĩnh. Càng luyện nội lực hằng ngày, khuôn mặt càng ít bị chao đảo bởi áp lực nhất thời.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Điền Tử Phương, zh.wikisource.org). Chỉ dùng để tự quán sát thần thái ánh mắt, nuôi giữ sức sống tâm trí, không đánh giá người qua trang phục, sự thoải mái của nghệ sĩ chân thực và giữ hơi thở bình thản trước được–mất — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Thực hành hít thở chậm 4–6 nhịp giúp ổn định thần khí ngay lập tức.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (~thế kỷ IV–III TCN) — Ngoại Thiên Trang Tử trên zh.wikisource.org",
+        "authors_vi": "Trang Tử · Điền Tử Phương (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Ánh nhìn bình tĩnh truyền thần thái rõ hơn lời ồn ào; giữ ngọn lửa sống động của tâm trí; trang phục không phản ánh chắc chắn thực lực; người sáng tạo thật sự thoải mái không gồng diễn; thần khí vững vàng giữa thử thách; hơi thở nhẹ nhàng khi buông lo được–mất.",
+        "polemical_target_vi": "Lối lễ nghi rập khuôn che khuất lòng người, sự nguội lạnh mất cảm thụ, thói đánh giá thực lực qua áo quần và sự gồng mình phô diễn."
+      }
+    },
+    {
+      "slug": "dtp-06-ba-lan-thay-doi-van-giu-hoi-tho-em-nhe",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Ba lần mất chức vẫn chẳng mang nét âu sầu; nhìn nơi cánh mũi thấy hơi thở êm nhẹ bình an",
+      "title_zh": "田子方 · 三去之而无憂色",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/田子方&oldid=11117709",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "三去之而无憂色",
+      "summary_vi": "Khép cặp cột mốc #75 (150/150) với bức chân dung tuyệt đẹp của Tôn Thúc Ngao: giữ được khí sắc sáng và hơi thở nhẹ qua mọi biến động nhờ hiểu rằng được–mất luôn đến rồi đi như mây trời — song hành cùng Pater (1888) (#150) về sự thanh thản.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Điền Tử Phương, zh.wikisource.org). Chỉ dùng để tự quán sát thần thái ánh mắt, nuôi giữ sức sống tâm trí, không đánh giá người qua trang phục, sự thoải mái của nghệ sĩ chân thực và giữ hơi thở bình thản trước được–mất — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu triết học cổ để tự phản tư; không thay thế chẩn đoán y khoa hay đoán mệnh.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (~thế kỷ IV–III TCN) — Ngoại Thiên Trang Tử trên zh.wikisource.org",
+        "authors_vi": "Trang Tử · Điền Tử Phương (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Ánh nhìn bình tĩnh truyền thần thái rõ hơn lời ồn ào; giữ ngọn lửa sống động của tâm trí; trang phục không phản ánh chắc chắn thực lực; người sáng tạo thật sự thoải mái không gồng diễn; thần khí vững vàng giữa thử thách; hơi thở nhẹ nhàng khi buông lo được–mất.",
+        "polemical_target_vi": "Lối lễ nghi rập khuôn che khuất lòng người, sự nguội lạnh mất cảm thụ, thói đánh giá thực lực qua áo quần và sự gồng mình phô diễn."
+      }
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-pater-1888-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Walter Pater · The Renaissance: Studies in Art and Poetry (Macmillan, 1873/1877/1888) về quan sát trung thực, lòng tò mò đi cùng thẩm mỹ, sự hài hòa như âm nhạc, thanh thản, ngọn lửa sống động hiện tại và tôn trọng tính duy nhất.",
+  "monographs": [
+    {
+      "slug": "wp-01-nhin-su-vat-va-con-nguoi-dung-nhu-chinh-no",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Nhìn sự vật đúng như chính nó trong thực tế — bước đầu để hiểu cảm nhận chân thực của riêng mình",
+      "title_zh": "The Renaissance (1888) · Preface",
+      "primary_source_url": "https://archive.org/details/renaissancestud01pategoog",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "To see the object as in itself it really is",
+      "summary_vi": "Câu mở đầu nổi tiếng của mỹ học phương Tây (Pater trích lại Matthew Arnold trong lời tựa 1873/1888), nối thẳng sang 目擊而道存矣 (Điền Tử Phương #149): trước khi gán bất kỳ ý nghĩa nào lên khuôn mặt, hãy nhìn thẳng thực tế ánh sáng, nét mệt hay nét tươi đang hiện ra trước mắt.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu mỹ học – lịch sử nghệ thuật phạm vi công cộng (Walter Pater, London & New York: Macmillan, 1873/1877/1888, Internet Archive). Chỉ dùng để đối chiếu nghệ thuật quan sát trung thực, lòng tò mò đi cùng thẩm mỹ, sự hài hòa thanh thản, nuôi giữ nhiệt huyết tinh thần và tôn trọng nét độc đáo của từng gương mặt — không thay thế chẩn đoán y khoa, không dùng để chấm điểm ngoại hình hay đoán vận mệnh. Quan sát trung thực giúp tránh ngộ nhận và phán xét vội.",
+      "author_context": {
+        "era_vi": "Ấn bản đầu 1873; tái bản mở rộng 1877, 1888 — London & New York: Macmillan and Co. (Internet Archive)",
+        "authors_vi": "Walter Pater (1888 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Nhìn sự vật đúng như chính nó; kết hợp lòng tò mò tỉnh táo với sự nhạy cảm trước vẻ đẹp; sự hòa quyện tự nhiên giữa hình thức và nội dung; thanh thản không vướng mắc; nuôi ngọn lửa sống động của tâm trí; nhận ra nét riêng độc đáo của mỗi con người.",
+        "polemical_target_vi": "Ánh nhìn thô ráp đánh đồng hai người giống nhau, thói quen chai lì và cách nhận xét thiếu sự quan sát trung thực."
+      }
+    },
+    {
+      "slug": "wp-02-long-to-mo-va-khat-vong-ve-dep-hai-luc-sang-tao",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Lòng tò mò tỉnh táo và sự rung động trước vẻ đẹp là hai nguồn lực nền tảng làm nên chiều sâu của Leonardo",
+      "title_zh": "The Renaissance (1888) · Leonardo da Vinci",
+      "primary_source_url": "https://archive.org/details/renaissancestud01pategoog",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Curiosity and the desire of beauty — these are the two elementary forces in Leonardo's genius",
+      "summary_vi": "Phản chiếu trực diện với 夫哀莫大於心死 (Điền Tử Phương #149): khi còn giữ lòng tò mò lành mạnh và biết trân trọng cái đẹp giản dị, ánh mắt ta luôn sáng rõ và có chiều sâu hơn hẳn sự lặp lại mệt mỏi.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu mỹ học – lịch sử nghệ thuật phạm vi công cộng (Walter Pater, London & New York: Macmillan, 1873/1877/1888, Internet Archive). Chỉ dùng để đối chiếu nghệ thuật quan sát trung thực, lòng tò mò đi cùng thẩm mỹ, sự hài hòa thanh thản, nuôi giữ nhiệt huyết tinh thần và tôn trọng nét độc đáo của từng gương mặt — không thay thế chẩn đoán y khoa, không dùng để chấm điểm ngoại hình hay đoán vận mệnh. Nuôi tò mò lành mạnh giúp thần sắc trẻ lâu và linh hoạt.",
+      "author_context": {
+        "era_vi": "Ấn bản đầu 1873; tái bản mở rộng 1877, 1888 — London & New York: Macmillan and Co. (Internet Archive)",
+        "authors_vi": "Walter Pater (1888 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Nhìn sự vật đúng như chính nó; kết hợp lòng tò mò tỉnh táo với sự nhạy cảm trước vẻ đẹp; sự hòa quyện tự nhiên giữa hình thức và nội dung; thanh thản không vướng mắc; nuôi ngọn lửa sống động của tâm trí; nhận ra nét riêng độc đáo của mỗi con người.",
+        "polemical_target_vi": "Ánh nhìn thô ráp đánh đồng hai người giống nhau, thói quen chai lì và cách nhận xét thiếu sự quan sát trung thực."
+      }
+    },
+    {
+      "slug": "wp-03-hinh-thuc-va-noi-dung-hoa-nhip-nhu-am-nhac",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Mọi nghệ thuật đều hướng tới vẻ hài hòa trọn vẹn như âm nhạc, nơi hình thức và ý nghĩa hòa làm một",
+      "title_zh": "The Renaissance (1888) · The School of Giorgione",
+      "primary_source_url": "https://archive.org/details/renaissancestud01pategoog",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "All art constantly aspires towards the condition of music.",
+      "summary_vi": "Một hình ảnh tinh tế cho tinh thần 解衣槃礴 (Điền Tử Phương #149): khi hơi thở, giọng nói và tâm thế cùng vang một nhịp, ta không thấy sự gượng gạo chia cắt giữa vỏ ngoài và bên trong — giống như một bản nhạc trôi êm.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu mỹ học – lịch sử nghệ thuật phạm vi công cộng (Walter Pater, London & New York: Macmillan, 1873/1877/1888, Internet Archive). Chỉ dùng để đối chiếu nghệ thuật quan sát trung thực, lòng tò mò đi cùng thẩm mỹ, sự hài hòa thanh thản, nuôi giữ nhiệt huyết tinh thần và tôn trọng nét độc đáo của từng gương mặt — không thay thế chẩn đoán y khoa, không dùng để chấm điểm ngoại hình hay đoán vận mệnh. Chân thành là con đường ngắn nhất tạo ra vẻ hài hòa tự nhiên.",
+      "author_context": {
+        "era_vi": "Ấn bản đầu 1873; tái bản mở rộng 1877, 1888 — London & New York: Macmillan and Co. (Internet Archive)",
+        "authors_vi": "Walter Pater (1888 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Nhìn sự vật đúng như chính nó; kết hợp lòng tò mò tỉnh táo với sự nhạy cảm trước vẻ đẹp; sự hòa quyện tự nhiên giữa hình thức và nội dung; thanh thản không vướng mắc; nuôi ngọn lửa sống động của tâm trí; nhận ra nét riêng độc đáo của mỗi con người.",
+        "polemical_target_vi": "Ánh nhìn thô ráp đánh đồng hai người giống nhau, thói quen chai lì và cách nhận xét thiếu sự quan sát trung thực."
+      }
+    },
+    {
+      "slug": "wp-04-ve-thanh-than-khong-vuong-mac-va-tu-nhan-thuc",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Vẻ thanh thản êm ả ấy bắt nguồn từ sự vắng bóng cảm giác thiếu thốn, vẩn đục hay hổ thẹn",
+      "title_zh": "The Renaissance (1888) · Winckelmann",
+      "primary_source_url": "https://archive.org/details/renaissancestud01pategoog",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "This serenity is, perhaps, in great measure, a negative quality ; it is the absence of any sense of want, or corruption, or shame.",
+      "summary_vi": "Đồng điệu tuyệt đẹp với 三去之而无憂色 (Điền Tử Phương #149): nét mặt bình an không cần gắng gượng thêm điều gì hào nhoáng; nó chỉ xuất hiện khi ta buông bớt lo sợ thiếu thốn, giữ đời sống sạch lành và thanh thản.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu mỹ học – lịch sử nghệ thuật phạm vi công cộng (Walter Pater, London & New York: Macmillan, 1873/1877/1888, Internet Archive). Chỉ dùng để đối chiếu nghệ thuật quan sát trung thực, lòng tò mò đi cùng thẩm mỹ, sự hài hòa thanh thản, nuôi giữ nhiệt huyết tinh thần và tôn trọng nét độc đáo của từng gương mặt — không thay thế chẩn đoán y khoa, không dùng để chấm điểm ngoại hình hay đoán vận mệnh. Ngủ đủ và sống ngay thẳng góp phần lớn nhất vào vẻ thanh thản.",
+      "author_context": {
+        "era_vi": "Ấn bản đầu 1873; tái bản mở rộng 1877, 1888 — London & New York: Macmillan and Co. (Internet Archive)",
+        "authors_vi": "Walter Pater (1888 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Nhìn sự vật đúng như chính nó; kết hợp lòng tò mò tỉnh táo với sự nhạy cảm trước vẻ đẹp; sự hòa quyện tự nhiên giữa hình thức và nội dung; thanh thản không vướng mắc; nuôi ngọn lửa sống động của tâm trí; nhận ra nét riêng độc đáo của mỗi con người.",
+        "polemical_target_vi": "Ánh nhìn thô ráp đánh đồng hai người giống nhau, thói quen chai lì và cách nhận xét thiếu sự quan sát trung thực."
+      }
+    },
+    {
+      "slug": "wp-05-giu-ngon-lua-song-dong-cua-su-quan-sat-tinh-tao",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Luôn giữ ngọn lửa tinh khiết sống động trong từng khoảnh khắc hiện diện — ấy là thành công của đời sống",
+      "title_zh": "The Renaissance (1888) · Conclusion",
+      "primary_source_url": "https://archive.org/details/renaissancestud01pategoog",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "To burn always with this hard, gemlike flame, to maintain this ecstasy, is success in life.",
+      "summary_vi": "Tuyên ngôn sáng rực khép lại cột mốc 150/150 ấn phẩm: đối trọng tuyệt đối với 心死 (Điền Tử Phương #149). Thay vì sống mòn theo thói quen cũ, hãy hiện diện trọn vẹn với đôi mắt mở sáng trước cuộc đời biến chuyển mỗi ngày.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu mỹ học – lịch sử nghệ thuật phạm vi công cộng (Walter Pater, London & New York: Macmillan, 1873/1877/1888, Internet Archive). Chỉ dùng để đối chiếu nghệ thuật quan sát trung thực, lòng tò mò đi cùng thẩm mỹ, sự hài hòa thanh thản, nuôi giữ nhiệt huyết tinh thần và tôn trọng nét độc đáo của từng gương mặt — không thay thế chẩn đoán y khoa, không dùng để chấm điểm ngoại hình hay đoán vận mệnh. Mệnh là động từ: mỗi ngày mới đều là cơ hội thắp lại tinh thần.",
+      "author_context": {
+        "era_vi": "Ấn bản đầu 1873; tái bản mở rộng 1877, 1888 — London & New York: Macmillan and Co. (Internet Archive)",
+        "authors_vi": "Walter Pater (1888 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Nhìn sự vật đúng như chính nó; kết hợp lòng tò mò tỉnh táo với sự nhạy cảm trước vẻ đẹp; sự hòa quyện tự nhiên giữa hình thức và nội dung; thanh thản không vướng mắc; nuôi ngọn lửa sống động của tâm trí; nhận ra nét riêng độc đáo của mỗi con người.",
+        "polemical_target_vi": "Ánh nhìn thô ráp đánh đồng hai người giống nhau, thói quen chai lì và cách nhận xét thiếu sự quan sát trung thực."
+      }
+    },
+    {
+      "slug": "wp-06-chi-doi-mat-tho-rap-moi-nhin-hai-nguoi-giong-nhau",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Chỉ có đôi mắt thô ráp mới khiến hai con người, hai sự vật hay hai hoàn cảnh trông giống hệt nhau",
+      "title_zh": "The Renaissance (1888) · Conclusion",
+      "primary_source_url": "https://archive.org/details/renaissancestud01pategoog",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "it is only the roughness of the eye that makes any two persons, things, situations, seem alike.",
+      "summary_vi": "Lời khóa chuẩn đạo đức hoàn mỹ cho cả 150 ấn phẩm Nhân Tướng Đông–Tây: không có hai gương mặt hay hai cuộc đời nào giống nhau. Dùng khuôn mẫu cứng để dán nhãn vội là sự thô ráp của cái nhìn — còn tôn trọng nét riêng chính là sự tinh tế.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu mỹ học – lịch sử nghệ thuật phạm vi công cộng (Walter Pater, London & New York: Macmillan, 1873/1877/1888, Internet Archive). Chỉ dùng để đối chiếu nghệ thuật quan sát trung thực, lòng tò mò đi cùng thẩm mỹ, sự hài hòa thanh thản, nuôi giữ nhiệt huyết tinh thần và tôn trọng nét độc đáo của từng gương mặt — không thay thế chẩn đoán y khoa, không dùng để chấm điểm ngoại hình hay đoán vận mệnh. Tư liệu mỹ học – lịch sử nghệ thuật; không chấm điểm ngoại hình hay đoán mệnh.",
+      "author_context": {
+        "era_vi": "Ấn bản đầu 1873; tái bản mở rộng 1877, 1888 — London & New York: Macmillan and Co. (Internet Archive)",
+        "authors_vi": "Walter Pater (1888 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Nhìn sự vật đúng như chính nó; kết hợp lòng tò mò tỉnh táo với sự nhạy cảm trước vẻ đẹp; sự hòa quyện tự nhiên giữa hình thức và nội dung; thanh thản không vướng mắc; nuôi ngọn lửa sống động của tâm trí; nhận ra nét riêng độc đáo của mỗi con người.",
+        "polemical_target_vi": "Ánh nhìn thô ráp đánh đồng hai người giống nhau, thói quen chai lì và cách nhận xét thiếu sự quan sát trung thực."
+      }
+    }
+  ]
+}
