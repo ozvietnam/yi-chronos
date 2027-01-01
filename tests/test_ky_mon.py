@@ -141,6 +141,16 @@ def test_he_kmdg_two_systems():
     assert all(not any("\u4e00" <= ch <= "\u9fff" for ch in key) for key in he)
 
 
+def test_kymon_wiki_display_blocks_clean_cjk():
+    """Các khối hiển thị Tam Kỳ/Lục Nghi, Cửu Tinh và Âm/Dương độn không rò Hán tự."""
+    import json
+    from engine.ky_mon import WIKI
+
+    for section in ("tam_ky_luc_nghi", "cuu_tinh_two_naming", "phuong_phap_an_cuc"):
+        blob = json.dumps(WIKI[section], ensure_ascii=False)
+        assert not any("\u4e00" <= ch <= "\u9fff" for ch in blob), (section, blob)
+
+
 def test_co_thu_canon_5_books():
     """5 cổ thư canon KMDG (4 Chuyển bàn + 1 Phi bàn)."""
     from engine.ky_mon import WIKI
