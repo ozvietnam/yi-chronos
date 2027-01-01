@@ -139,7 +139,12 @@ async function onHanClick(ch) {
       };
       _hanCache.set(ch, concept);
       showPopup(concept);
-    } else if (hasValidMatches && hasValidItems && matches.every((x) => x && typeof x === "object") && items.every((x) => x && typeof x === "object")) {
+    } else if (
+      hasValidMatches &&
+      hasValidItems &&
+      matches.every((x) => x && typeof x === "object" && !Array.isArray(x) && typeof x.char === "string" && x.char.trim()) &&
+      items.every((x) => x && typeof x === "object" && !Array.isArray(x))
+    ) {
       _hanCache.set(ch, null);
     }
   } catch {
