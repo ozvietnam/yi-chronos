@@ -38,6 +38,10 @@ _PROMPT_LEAK_RES: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"hãy hiển thị cụm Cổ Hán", re.IGNORECASE), "nên tách bạch cụm Cổ Hán"),
     (re.compile(r"hãy nhắc ngay rằng", re.IGNORECASE), "cần nhớ rằng"),
     (re.compile(r"hãy xác định cung Lưu Niên theo đúng địa chi năm mới và\s*", re.IGNORECASE), "với mỗi năm âm lịch, "),
+    # Ca 344 (Tầng 2/3 #1375): làm mềm cụm Hán–Việt chuyên môn còn sót ở 12/12 và 2/12 mẫu
+    (re.compile(r"Xuất hiện Kiêu Thần đoạt Thực hoặc Thực Thần suy yếu làm đứt van chế Sát", re.IGNORECASE), "Khi sức tiếp nhận lấn át hoặc đầu ra suy yếu, áp lực bên ngoài dễ vượt ngưỡng kiểm soát"),
+    (re.compile(r"làm đứt van chế Sát", re.IGNORECASE), "làm giảm sức điều tiết áp lực"),
+    (re.compile(r"tỷ lệ lực nâng đỡ bản mệnh", re.IGNORECASE), "mức độ nâng đỡ tổng thể"),
     (re.compile(r"\bmáy chủ\b", re.IGNORECASE), "hệ thống"),
     (re.compile(r"[ \t]{2,}"), " "),
 )
