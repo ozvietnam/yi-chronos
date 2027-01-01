@@ -9,7 +9,7 @@
  */
 import { computed, ref, watch } from "vue";
 import { tuviPersonBirth, tuviPersonGender, tuviPersonName } from "../stores/tuviPersonStore.js";
-import { kemTuHoaPhai, tenPhaiDangChon } from "../composables/useTuHoaPhai.js";
+import { kemTuHoaPhai, phaiTuHoa, tenPhaiDangChon } from "../composables/useTuHoaPhai.js";
 import { kemMui, muiCua } from "../lib/dongHo.js";
 import LuatVan from "./LuatVan.vue"
 
@@ -37,6 +37,7 @@ const luan = ref("");
 const loading = ref(false);
 const luanLoading = ref(false);
 const error = ref("");
+const arcError = ref("");
 const monthsOverview = ref([]);   // 12 tháng skeleton (khi xem lưu nguyệt)
 const leapNote = ref("");
 
@@ -80,9 +81,22 @@ function body() {
 }
 
 // ── 🎢 Bức tranh cuộc đời — nạp đường cong KHÍ (tất định, 0-LLM) ──────────────
+let phienHoSo = 0;
+let phienArc = 0;
+let phienBlock = 0;
+let phienLuan = 0;
+let phienMonths = 0;
+
 async function loadArc() {
-  if (!birthVal.value) { error.value = "Chưa có ngày giờ sinh — an sao lá số trước đã."; return; }
-  arcLoading.value = true; error.value = ""; arc.value = null; arcSel.value = null;
+  const maH = phienHoSo;
+  const maA = ++phienArc;
+  arc.value = null; arcSel.value = null; arcError.value = "";
+  if (!birthVal.value) {
+    arcLoading.value = false;
+    arcError.value = "Chưa có ngày giờ sinh — an sao lá số trước đã.";
+    return;
+  }
+  arcLoading.value = true;
   try {
     const resp = await fetch("/api/tu-vi/van-han", {
       method: "POST", headers: { "Content-Type": "application/json" }, credentials: "include",
@@ -93,12 +107,19 @@ async function loadArc() {
         tu_nam: arcTuNam.value, den_nam: arcDenNam.value,
       }))),
     });
+    if (maH !== phienHoSo || maA !== phienArc) return;
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     const d = await resp.json();
+    if (maH !== phienHoSo || maA !== phienArc) return;
     if (d.status !== "ok") throw new Error(d.reason || d.status || "lỗi");
     arc.value = d;
   } catch (e) {
-    error.value = "Không vẽ được bức tranh: " + (e?.message || e);
-  } finally { arcLoading.value = false; }
+    if (maH === phienHoSo && maA === phienArc) {
+      arcError.value = "Không vẽ được bức tranh: " + (e?.message || e);
+    }
+  } finally {
+    if (maH === phienHoSo && maA === phienArc) arcLoading.value = false;
+  }
 }
 
 // Hình học đường cong: khí ∈ [-1,1] → y quanh đường giữa (động phía trên, tĩnh phía dưới).
@@ -126,39 +147,73 @@ function pickArcPoint(p) {
 }
 
 async function loadBlock() {
-  if (tang.value === "life_arc") { if (!arc.value) await loadArc(); return; }
-  if (!birthVal.value) { error.value = "Chưa có ngày giờ sinh — an sao lá số trước đã."; return; }
-  loading.value = true; error.value = ""; luan.value = "";
+  if (tang.value === "life_arc") {
+    phienBlock += 1;
+    loading.value = false;
+    if (!arc.value) await loadArc();
+    return;
+  }
+  phienArc += 1;
+  arcLoading.value = false;
+  const maH = phienHoSo;
+  const maB = ++phienBlock;
+  phienLuan += 1;
+  luanLoading.value = false;
+  luan.value = ""; error.value = "";
+  if (!birthVal.value) {
+    block.value = null; loading.value = false;
+    error.value = "Chưa có ngày giờ sinh — an sao lá số trước đã.";
+    return;
+  }
+  loading.value = true;
   try {
     const resp = await fetch("/api/tu-vi/van-han", {
       method: "POST", headers: { "Content-Type": "application/json" },
       credentials: "include", body: JSON.stringify(body()),
     });
+    if (maH !== phienHoSo || maB !== phienBlock) return;
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     const d = await resp.json();
+    if (maH !== phienHoSo || maB !== phienBlock) return;
     if (d.status !== "ok") throw new Error(d.reason || d.status || "lỗi");
     block.value = d.block;
   } catch (e) {
-    error.value = "Không tải được vận hạn: " + (e?.message || e);
-    block.value = null;
-  } finally { loading.value = false; }
+    if (maH === phienHoSo && maB === phienBlock) {
+      error.value = "Không tải được vận hạn: " + (e?.message || e);
+      block.value = null;
+    }
+  } finally {
+    if (maH === phienHoSo && maB === phienBlock) loading.value = false;
+  }
 }
 
 async function genLuan() {
+  const maH = phienHoSo;
+  const maL = ++phienLuan;
   luanLoading.value = true; luan.value = "";
   try {
     const resp = await fetch("/api/tu-vi/van-han", {
       method: "POST", headers: { "Content-Type": "application/json" },
       credentials: "include", body: JSON.stringify({ ...body(), want_llm: true }),
     });
+    if (maH !== phienHoSo || maL !== phienLuan) return;
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     const d = await resp.json();
+    if (maH !== phienHoSo || maL !== phienLuan) return;
     if (d.status !== "ok") throw new Error(d.reason || "lỗi");
     luan.value = d.luan || "(kho sách chưa đủ nguồn để luận tầng này — không suy đoán bừa)";
   } catch (e) {
-    luan.value = "Không sinh được luận: " + (e?.message || e);
-  } finally { luanLoading.value = false; }
+    if (maH === phienHoSo && maL === phienLuan) {
+      luan.value = "Không sinh được luận: " + (e?.message || e);
+    }
+  } finally {
+    if (maH === phienHoSo && maL === phienLuan) luanLoading.value = false;
+  }
 }
 
 async function loadMonthsOverview() {
+  const maH = phienHoSo;
+  const maM = ++phienMonths;
   monthsOverview.value = []; leapNote.value = "";
   if (tang.value !== "luu_nguyet" || !birthVal.value) return;
   try {
@@ -166,14 +221,25 @@ async function loadMonthsOverview() {
       method: "POST", headers: { "Content-Type": "application/json" }, credentials: "include",
       body: JSON.stringify({ ...body(), tang: "luu_nguyet_overview", year: year.value }),
     });
+    if (maH !== phienHoSo || maM !== phienMonths) return;
+    if (!resp.ok) return;
     const d = await resp.json();
+    if (maH !== phienHoSo || maM !== phienMonths) return;
     if (d.status === "ok") { monthsOverview.value = d.months || []; leapNote.value = d.thang_nhuan_note || ""; }
   } catch (e) { /* im lặng — strip là phụ trợ */ }
 }
 
 watch([tang, year, month, tuan, day, cycle], () => { if (open.value) loadBlock(); });
 watch([tang, year], () => { if (open.value) loadMonthsOverview(); });
-watch([birthVal, () => muiCua(birthVal.value)], () => {
+watch([birthVal, genderVal, () => muiCua(birthVal.value), phaiTuHoa], () => {
+  phienHoSo += 1;
+  phienArc += 1;
+  phienBlock += 1;
+  phienLuan += 1;
+  phienMonths += 1;
+  arc.value = null; arcSel.value = null; arcLoading.value = false;
+  block.value = null; luan.value = ""; loading.value = false; luanLoading.value = false;
+  monthsOverview.value = []; leapNote.value = ""; error.value = ""; arcError.value = "";
   if (!open.value) return;
   loadMonthsOverview();
   if (tang.value === "life_arc") loadArc();
@@ -262,7 +328,7 @@ async function toggle() {
       <!-- 🎢 BỨC TRANH CUỘC ĐỜI THĂNG TRẦM — đường cong KHÍ động↔tĩnh -->
       <div v-if="tang === 'life_arc'" class="vh-arc">
         <p v-if="arcLoading" class="vh-note">Đang vẽ bức tranh khí…</p>
-        <p v-else-if="error" class="vh-error">{{ error }}</p>
+        <p v-else-if="arcError" class="vh-error">{{ arcError }}</p>
         <template v-else-if="arc && arcGeom">
           <!-- Nền bẩm sinh foreground (soil-before-seed) -->
           <div v-if="arc.nen_menh" class="vh-nen">
