@@ -766,10 +766,11 @@ async function loadGlossary() {
     for (const [term, info] of Object.entries(terms)) {
       if (info?.note) {
         flat[term] = info.note
-        for (const alias of (Array.isArray(info.aliases) ? info.aliases : [])) flat[alias] = info.note
+        for (const alias of (Array.isArray(info.aliases) ? info.aliases.filter((a) => typeof a === 'string' && a) : [])) flat[alias] = info.note
       }
     }
     glossaryTerms.value = flat
+    _termRegex = null
   } catch { /* glossary optional — bỏ qua nếu lỗi */ }
 }
 

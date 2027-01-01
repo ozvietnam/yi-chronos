@@ -90,25 +90,77 @@ describe("Đợt 310 — Chốt 5 chỗ .json() cuối cùng của yi-tu-vi (HTM
     }
   });
 
-  it("TuVi3LayerPanel xử lý an toàn 200 [] trên from-birth, chu-de, thien-luong & aliases sai kiểu ở glossary (Đợt 315)", async () => {
-    const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
-    try {
-      vi.stubGlobal("fetch", vi.fn(async (url) => {
-        const u = String(url);
-        if (u.includes("glossary")) {
-          return new Response(JSON.stringify({ terms: { "Tử Vi": { note: "Ghi chú mẫu", aliases: "sai-kieu" } } }), { status: 200 });
-        }
-        return new Response("[]", { status: 200 });
-      }));
-      host = document.createElement("div");
-      app = createApp({ render: () => h(TuVi3LayerPanel, { birthDatetimeLocal: "1990-05-15T08:30", gender: "nam" }) });
-      app.mount(host);
-      await flush();
-      expect(host.textContent).toContain("Dữ liệu lá số không hợp lệ.");
-      expect(warnSpy).not.toHaveBeenCalled();
-    } finally {
-      warnSpy.mockRestore();
-    }
+  it("TuVi3LayerPanel chặn 200 [] trên from-birth, không gọi narrative/thien-luong & bỏ qua chu-de [] (Đợt 315)", async () => {
+    const urls = [];
+    vi.stubGlobal("fetch", vi.fn(async (url) => {
+      urls.push(String(url));
+      return new Response("[]", { status: 200 });
+    }));
+    host = document.createElement("div");
+    app = createApp({ render: () => h(TuVi3LayerPanel, { birthDatetimeLocal: "1990-05-15T08:30", gender: "nam" }) });
+    app.mount(host);
+    await flush();
+    expect(host.textContent).toContain("Dữ liệu lá số không hợp lệ.");
+    expect(urls.some((u) => u.includes("/3-layer/chu-de"))).toBe(true);
+    expect(urls.some((u) => u.includes("/narrative"))).toBe(false);
+    expect(urls.some((u) => u.includes("/thien-luong"))).toBe(false);
+  });
+
+  it("TuVi3LayerPanel vẫn vẽ tooltip đúng khi glossary có aliases='sai-kieu' và aliases=123, đồng thời thien-luong trả 200 [] (Đợt 315)", async () => {
+    const urls = [];
+    const kq = {
+      lop_1_chuyen_ve_anh: "## Chuyện về anh\n\nNội dung.",
+      lop_2_vi_sao: "## Vì sao\n\nNội dung.",
+      muoi_hai_cung: [],
+      warnings: [],
+      highlights: [],
+      metadata: { atoms_pulled: 1, schools_count: 1 },
+      la_so_input: { fn_to_chi: { menh: "ngo" } },
+      lop_3_sach_co: {
+        per_palace: {
+          ngo: {
+            cross_views: {
+              tu_vi: {
+                total_atoms: 1,
+                schools: {
+                  sach_mau: [{ atom_id: "a1", source_quote: "Sao Tử Vi và Thái Âm sai", la_loi_sach: false }],
+                },
+              },
+            },
+          },
+        },
+        to_hop_per_palace: {},
+        schools_summary: { sach_mau: "Sách mẫu" },
+        cach_cuc_named: [],
+      },
+    };
+    vi.stubGlobal("fetch", vi.fn(async (url) => {
+      const u = String(url);
+      urls.push(u);
+      if (u.includes("glossary")) {
+        return new Response(JSON.stringify({
+          terms: {
+            "Tử Vi": { note: "Ghi chú mẫu", aliases: "sai-kieu" },
+            "Thái Âm": { note: "Ghi chú 2", aliases: 123 },
+          },
+        }), { status: 200 });
+      }
+      if (u.includes("from-birth")) return new Response(JSON.stringify(kq), { status: 200 });
+      return new Response("[]", { status: 200 });
+    }));
+    host = document.createElement("div");
+    app = createApp({ render: () => h(TuVi3LayerPanel, { birthDatetimeLocal: "1990-05-15T08:30", gender: "nam" }) });
+    app.mount(host);
+    await flush();
+    expect(urls.some((u) => u.includes("/thien-luong"))).toBe(true);
+    expect(host.querySelector(".thien-luong")).toBeNull();
+    const tips = [...host.querySelectorAll("span.hv-term")];
+    const texts = tips.map((el) => el.textContent);
+    expect(texts).toContain("Tử Vi");
+    expect(texts).toContain("Thái Âm");
+    expect(texts).not.toContain("s");
+    expect(texts).not.toContain("a");
+    expect(texts).not.toContain("i");
   });
 
   it("GhiChuLaSo bỏ qua sạch khi thien-quan-archetype trả HTTP 200 {status:'ok', archetype:[]}", async () => {
