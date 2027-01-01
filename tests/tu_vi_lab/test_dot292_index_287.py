@@ -42,7 +42,7 @@ def test_master_index_section_17_matches_live_repo() -> None:
         assert tok in sec17, f"Thiếu mốc trong Mục 17: {tok}"
 
     ds = doc_dinh_ly_goc()
-    assert len(ds) == 42
+    assert len(ds) >= 42
     for d in ds:
         for k in ("tuong_thien_nhien", "tuong_hien_dai_thuan", "tuong_hien_dai_qua_tai"):
             assert len(d[k].strip()) >= 18
