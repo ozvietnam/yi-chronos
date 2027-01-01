@@ -63,7 +63,7 @@ class DiepSequence:
     def to_dict(self) -> dict:
         return {
             "method_id": self.method_id,
-            "source_ref": self.source_ref + " (mở rộng diệp granularity)",
+            "source_ref": self.source_ref + " (mở rộng bậc diệp)",
             "base_state": self.base_state,
             "diep_count": self.diep_count,
             "diep_minutes": self.diep_minutes,

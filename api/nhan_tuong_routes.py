@@ -697,6 +697,14 @@ def _resolve_book_index_path(book_id: str) -> Path | None:
 
 
 @lru_cache(maxsize=64)
+def _clean_public_source_url(val: Any) -> str:
+    url = str(val or "").strip()
+    low = url.lower()
+    if "github.com/youngzs/xuanxue" in low or "github.com/ozvietnam/yi-chronos" in low:
+        return ""
+    return url
+
+
 def _load_book_index_cached(path_str: str, mtime_ns: int) -> dict[str, Any]:
     del mtime_ns  # dùng để tự vô hiệu cache khi tệp mục lục đổi trên đĩa
     return json.loads(Path(path_str).read_text(encoding="utf-8"))
@@ -746,7 +754,7 @@ def nhan_tuong_muc_luc_14_sach(
                 "title_zh": _clean_reader_vi(m.get("title_zh")),
                 "source_quote_zh": _clean_reader_quote(m.get("source_quote_zh")),
                 "summary_vi": _clean_reader_vi(m.get("summary_vi")),
-                "primary_source_url": str(m.get("primary_source_url") or ""),
+                "primary_source_url": _clean_public_source_url(m.get("primary_source_url")),
                 "pdf_url": f"/api/library/restored-books/{bid}/export-pdf",
             }
             if kw:

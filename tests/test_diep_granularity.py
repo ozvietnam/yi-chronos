@@ -86,3 +86,5 @@ def test_serializable():
     restored = json.loads(payload)
     assert restored["diep_count"] == 5
     assert len(restored["entries"]) == 5
+    assert "granularity" not in restored["source_ref"]
+    assert "(mở rộng bậc diệp)" in restored["source_ref"]
