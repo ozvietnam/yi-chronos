@@ -700,7 +700,7 @@ class CungSauInput(BaseModel):
 
 @router.post("/cung-sau", dependencies=[Depends(cast_throttle)])
 async def cung_sau_endpoint(inp: CungSauInput) -> dict:
-    """Đọc sâu cung Phúc Đức và Nô Bộc từ cổ tịch kèm góc nhìn dân gian Việt (có ghi rõ nguồn)."""
+    """Đọc sâu cung Phúc Đức và Cộng sự từ cổ tịch kèm góc nhìn dân gian Việt (có ghi rõ nguồn)."""
     from engine.tu_vi.cung_sau import doc_phuc_duc, doc_no_boc
     import unicodedata
     g = "nữ" if unicodedata.normalize("NFC", str(inp.gender or "")).strip().lower() in ("nữ", "nu", "f", "female") else "nam"
@@ -805,11 +805,12 @@ async def gia_dao(inp: GiaDaoInput) -> dict:
     ls1, ls2 = b1["la_so_input"], b2["la_so_input"]
     nam_xem = nam_am_lich_hien_tai()
     me_ls = ls2 if g2 == "nữ" else ls1
-    return {
+    from engine.tu_vi.public_sanitize import sanitize_tu_vi_3layer_public
+    return sanitize_tu_vi_3layer_public({
         "gia_quy": gia_quy_an_o(ls1, ls2, inp.ten1, inp.ten2),
         "nam_sinh_con": nam_sinh_con(me_ls, by_me, nam_xem, 10),
         "paradigm": "Đọc đồng dạng, không bói. Nếp nhà là việc hai người vận hành mỗi ngày.",
-    }
+    })
 
 
 class DatTenInput(BaseModel):

@@ -1,6 +1,6 @@
-"""Đọc sâu cung Phúc Đức + Nô Bộc (Anh duyệt Q2/Q3, 2026-06-17).
+"""Đọc sâu cung Phúc Đức + Cộng sự (Anh duyệt Q2/Q3, 2026-06-17).
 
-Bám cổ văn Toàn Thư tr.84-89 + góc dân gian Việt (Phúc Đức↔mộ phần · Nô Bộc↔lứa đôi) có gắn cờ nguồn rõ.
+Bám cổ văn Toàn Thư tr.84-89 + góc dân gian Việt (Phúc Đức↔mộ phần · Cộng sự↔lứa đôi) có gắn cờ nguồn rõ.
 Đọc đồng dạng, không phán định, tránh dùng cách nói khắt khe/hạ thấp cổ nhân với người đọc hiện đại.
 """
 from __future__ import annotations
@@ -28,7 +28,7 @@ PHUC = {
     "that_sat": "nhập miếu hưởng phúc, hãm + sát lao tâm phí lực (cổ văn có cách nói khắt khe cho nữ mệnh xưa, hiện nay không áp dụng — chỉ hiểu là nhắc giữ cân bằng tâm sức)",
     "pha_quan": "lao tâm phí lực; cùng Tử Vi an lạc; thêm sát thì nhiễu buồn lo",
 }
-# Nô Bộc per chính tinh (Toàn Thư tr.88-89, diễn đạt tôn trọng cổ văn & người đọc hiện đại)
+# Cộng sự per chính tinh (Toàn Thư tr.88-89, diễn đạt tôn trọng cổ văn & người đọc hiện đại)
 NO = {
     "tu_vi": "đắc lực, cộng sự hỗ trợ sinh tài; gặp sát dễ gặp người thiếu trung thực hoặc bất hòa",
     "thien_co": "miếu thì trợ lực, hãm dễ nảy sinh oán trách; gặp sát cổ văn nhắc đề phòng cộng sự thiếu nhất quán",
@@ -64,9 +64,9 @@ def doc_phuc_duc(ls: dict) -> dict:
     chi, sao, co_sat = _cung(ls, "phuc_duc")
     luan = [f"{_SAO_VI.get(s, s)}: {PHUC[s]}" for s in sao if s in PHUC]
     if not sao:
-        luan.append("Phúc Đức vô chính diệu — phúc phận tự tạo, nương ba cung liên quan; xét sao phụ + cung đối diện.")
+        luan.append("Phúc Đức không có sao chính — phúc phận tự tạo, nương ba cung liên quan; xét sao phụ + cung đối diện.")
     if co_sat:
-        luan.append("⚠ Có sát tinh (Lục Sát) ở Phúc Đức — cổ văn: dễ lao tâm, phúc phận hao; cần tu tâm tích đức để chuyển.")
+        luan.append("⚠ Có sao gây áp lực ở Phúc Đức — cổ văn nhắc dễ lao tâm, phúc phận hao; cần tu tâm tích đức để chuyển.")
     return {
         "chi": chi, "chinh_tinh": [_SAO_VI.get(s, s) for s in sao],
         "luan_co_van": luan,

@@ -129,7 +129,7 @@
         <div v-for="(c,i) in luancon.cung" :key="i" class="gd2-box">
           <h5>{{ c.cung }}
             <small v-if="!c.vo_chinh_dieu && Array.isArray(c.chinh_tinh)">— {{ c.chinh_tinh.join(', ') }}</small>
-            <small v-else>— vô chính diệu</small>
+            <small v-else>— không có sao chính</small>
           </h5>
           <p class="gd2-mini"><b>Khí chất:</b> {{ c.khi_chat }}</p>
           <p class="gd2-mini"><b>Hướng dìu:</b> {{ c.nuoi }}</p>

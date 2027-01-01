@@ -1286,7 +1286,13 @@ def tu_vi_chu_de_doi_tam(req: _ChuDeRequest, request: Request) -> dict:
 
     def _plain_doi_tam(obj):
         if isinstance(obj, str):
-            return obj.replace("Nô Bộc", "Cộng sự").replace("tam phương tứ chính", "ba cung liên quan")
+            return (
+                obj.replace("Nô Bộc", "Cộng sự")
+                .replace("Tam phương tứ chính", "Ba cung liên quan")
+                .replace("tam phương tứ chính", "ba cung liên quan")
+                .replace("Tam phương", "Ba cung liên quan")
+                .replace("tam phương", "ba cung liên quan")
+            )
         if isinstance(obj, list):
             return [_plain_doi_tam(x) for x in obj]
         if isinstance(obj, dict):
