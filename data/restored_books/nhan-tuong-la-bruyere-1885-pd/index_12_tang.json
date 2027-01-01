@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-la-bruyere-1885-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn từ The Characters of Jean de La Bruyère (Henri Van Laun dịch, London: John C. Nimmo, 1885), chỉ lấy các chương Of Works of the Mind, Of Personal Merit, Of Society and of Conversation và Of the Court (chủ động bỏ qua chương Of Women để giữ chuẩn tôn trọng bình đẳng).",
+  "monographs": [
+    {
+      "slug": "lb-01-khong-bat-chuoc-giong-mat",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Giữ chất giọng và nét mặt tự nhiên của mình thay vì bắt chước gượng gạo",
+      "title_zh": "Of Works of the Mind · Sec. 64",
+      "primary_source_url": "https://archive.org/details/charactersofjean00labriala",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "I should laugh at a man who would seriously imitate my tone of voice, or endeavour to be like me in the face.",
+      "summary_vi": "Một lời nhắc thú vị về Âm chủ liễm (音主斂): nét đáng quý nằm ở sự chân thực tự nhiên của riêng từng người. Cố gồng bắt chước giọng điệu hay biểu cảm của người nổi tiếng chỉ làm mình cứng nhắc và thiếu tự nhiên.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu văn học quan sát nhân tâm phạm vi công cộng (La Bruyère, Henri Van Laun dịch, London: John C. Nimmo, 1885, Internet Archive). Chỉ dùng để tự quán sát nét tự nhiên, khiêm tốn, cách trò chuyện chân thành và sự tôn trọng thực lực — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Học kỹ năng nói rõ chữ là điều tốt; chỉ tránh copy máy móc biểu cảm của người khác.",
+      "author_context": {
+        "era_vi": "Pháp thế kỷ XVII — bản dịch tiếng Anh của Henri Van Laun (London: John C. Nimmo, 1885 · Internet Archive)",
+        "authors_vi": "Jean de La Bruyère (Henri Van Laun dịch — The Characters, 1885)",
+        "foundational_axioms_vi": "Khiêm tốn với thực lực như bóng đổ trong bức tranh giúp nhân vật nổi bật; chuyện lớn chỉ cần kể giản dị, càng lên gân càng hỏng; không giả giọng hay bắt chước nét mặt người khác.",
+        "polemical_target_vi": "Danh tiếng rỗng nhìn từ xa, lối bắt chước giọng điệu gượng gạo, và thói e ngại không dám ghi nhận người có thực tài."
+      }
+    },
+    {
+      "slug": "lb-02-danh-tieng-nhin-tu-xa",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Đừng tin hào quang từ xa; quan sát gần mới thấy giá trị thực chất",
+      "title_zh": "Of Personal Merit · Sec. 2",
+      "primary_source_url": "https://archive.org/details/charactersofjean00labriala",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "All the worth of some people lies in their name; upon a closer inspection it dwindles to nothing, but from a distance it deceives us.",
+      "summary_vi": "Khớp thẳng với câu nghe lời xem việc của Luận Ngữ · Công Dã Tràng (#87): ấn tượng ban đầu hay danh xưng bề ngoài rất dễ đánh lừa, chỉ khi quan sát Tâm & Ngôn hành gần gũi qua thời gian mới rõ chiều sâu thật.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu văn học quan sát nhân tâm phạm vi công cộng (La Bruyère, Henri Van Laun dịch, London: John C. Nimmo, 1885, Internet Archive). Chỉ dùng để tự quán sát nét tự nhiên, khiêm tốn, cách trò chuyện chân thành và sự tôn trọng thực lực — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Quan sát gần để hiểu đúng bối cảnh, không phải để hạ thấp hay soi lỗi người khác.",
+      "author_context": {
+        "era_vi": "Pháp thế kỷ XVII — bản dịch tiếng Anh của Henri Van Laun (London: John C. Nimmo, 1885 · Internet Archive)",
+        "authors_vi": "Jean de La Bruyère (Henri Van Laun dịch — The Characters, 1885)",
+        "foundational_axioms_vi": "Khiêm tốn với thực lực như bóng đổ trong bức tranh giúp nhân vật nổi bật; chuyện lớn chỉ cần kể giản dị, càng lên gân càng hỏng; không giả giọng hay bắt chước nét mặt người khác.",
+        "polemical_target_vi": "Danh tiếng rỗng nhìn từ xa, lối bắt chước giọng điệu gượng gạo, và thói e ngại không dám ghi nhận người có thực tài."
+      }
+    },
+    {
+      "slug": "lb-03-khiem-ton-nhu-bong-do",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Khiêm tốn với thực lực như bóng đổ làm nổi bức tranh",
+      "title_zh": "Of Personal Merit · Sec. 17",
+      "primary_source_url": "https://archive.org/details/charactersofjean00labriala",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Modesty is to merit what shade is to figures in a picture ; it gives it strength and makes it stand out",
+      "summary_vi": "Mỹ học hội họa soi thẳng vào Thần cốt: không cần ồn ào tự khen, sự khiêm nhường đúng mực làm nền cho năng lực thật càng rõ nét và tạo cảm giác tin cậy lâu dài.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu văn học quan sát nhân tâm phạm vi công cộng (La Bruyère, Henri Van Laun dịch, London: John C. Nimmo, 1885, Internet Archive). Chỉ dùng để tự quán sát nét tự nhiên, khiêm tốn, cách trò chuyện chân thành và sự tôn trọng thực lực — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Khiêm tốn không phải tự ti hay giấu đi đóng góp thật khi cần báo cáo minh bạch.",
+      "author_context": {
+        "era_vi": "Pháp thế kỷ XVII — bản dịch tiếng Anh của Henri Van Laun (London: John C. Nimmo, 1885 · Internet Archive)",
+        "authors_vi": "Jean de La Bruyère (Henri Van Laun dịch — The Characters, 1885)",
+        "foundational_axioms_vi": "Khiêm tốn với thực lực như bóng đổ trong bức tranh giúp nhân vật nổi bật; chuyện lớn chỉ cần kể giản dị, càng lên gân càng hỏng; không giả giọng hay bắt chước nét mặt người khác.",
+        "polemical_target_vi": "Danh tiếng rỗng nhìn từ xa, lối bắt chước giọng điệu gượng gạo, và thói e ngại không dám ghi nhận người có thực tài."
+      }
+    },
+    {
+      "slug": "lb-04-hoi-han-tam-trang-suc-khoe",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Hỏi han tâm trạng và sức khỏe chân thành thay vì lúc nào cũng dè chừng",
+      "title_zh": "Of Society and of Conversation · Sec. 30",
+      "primary_source_url": "https://archive.org/details/charactersofjean00labriala",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "I ask him about his temper and his health, I offer him my services without any haggling",
+      "summary_vi": "Thước đo sống động của Khí sắc và Tình thái: trước khi bàn chuyện lớn hay đọc nét mặt ai, hãy hỏi thăm họ hôm nay ngủ ổn không, sức khỏe thế nào — sự quan tâm chân thành mở khóa cuộc đối thoại ấm áp hơn mọi phép quan sát lạnh lùng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu văn học quan sát nhân tâm phạm vi công cộng (La Bruyère, Henri Van Laun dịch, London: John C. Nimmo, 1885, Internet Archive). Chỉ dùng để tự quán sát nét tự nhiên, khiêm tốn, cách trò chuyện chân thành và sự tôn trọng thực lực — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Ghi chú bản in: bản OCR giữ khoảng cách chữ tự nhiên; chỉ là lời nhắc xã giao ấm áp, không thay tư vấn y khoa.",
+      "author_context": {
+        "era_vi": "Pháp thế kỷ XVII — bản dịch tiếng Anh của Henri Van Laun (London: John C. Nimmo, 1885 · Internet Archive)",
+        "authors_vi": "Jean de La Bruyère (Henri Van Laun dịch — The Characters, 1885)",
+        "foundational_axioms_vi": "Khiêm tốn với thực lực như bóng đổ trong bức tranh giúp nhân vật nổi bật; chuyện lớn chỉ cần kể giản dị, càng lên gân càng hỏng; không giả giọng hay bắt chước nét mặt người khác.",
+        "polemical_target_vi": "Danh tiếng rỗng nhìn từ xa, lối bắt chước giọng điệu gượng gạo, và thói e ngại không dám ghi nhận người có thực tài."
+      }
+    },
+    {
+      "slug": "lb-05-chuyen-lon-ke-gian-di",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Chuyện lớn chỉ cần kể giản dị, càng lên gân càng hỏng",
+      "title_zh": "Of Society and of Conversation · Sec. 77",
+      "primary_source_url": "https://archive.org/details/charactersofjean00labriala",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Great things only require to be simply told, for they are spoiled by emphasis",
+      "summary_vi": "Nguyên tắc vàng của truyền đạt và lắng nghe: điều thật sự có giá trị tự đứng vững nhờ câu chữ sáng rõ, không cần lên giọng kịch tính hay nhấn nhá quá tay.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu văn học quan sát nhân tâm phạm vi công cộng (La Bruyère, Henri Van Laun dịch, London: John C. Nimmo, 1885, Internet Archive). Chỉ dùng để tự quán sát nét tự nhiên, khiêm tốn, cách trò chuyện chân thành và sự tôn trọng thực lực — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Vẫn giữ nhiệt tình tự nhiên trong giọng nói; giản dị khác với thờ ơ thiếu cảm xúc.",
+      "author_context": {
+        "era_vi": "Pháp thế kỷ XVII — bản dịch tiếng Anh của Henri Van Laun (London: John C. Nimmo, 1885 · Internet Archive)",
+        "authors_vi": "Jean de La Bruyère (Henri Van Laun dịch — The Characters, 1885)",
+        "foundational_axioms_vi": "Khiêm tốn với thực lực như bóng đổ trong bức tranh giúp nhân vật nổi bật; chuyện lớn chỉ cần kể giản dị, càng lên gân càng hỏng; không giả giọng hay bắt chước nét mặt người khác.",
+        "polemical_target_vi": "Danh tiếng rỗng nhìn từ xa, lối bắt chước giọng điệu gượng gạo, và thói e ngại không dám ghi nhận người có thực tài."
+      }
+    },
+    {
+      "slug": "lb-06-dam-ghi-nhan-nguoi-co-thuc-tai",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Bản lĩnh thật là dám ghi nhận người có thực tài dù họ không ở ghế cao",
+      "title_zh": "Of the Court · Sec. 30",
+      "primary_source_url": "https://archive.org/details/charactersofjean00labriala",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "sufficient greatness of soul or confidence in themselves to dare to honour in public a man of merit",
+      "summary_vi": "Câu kết cặp thứ 44: sự công bằng không nằm ở việc nể trọng chức vị hay vẻ ngoài sang trọng, mà ở lòng tự tin trong sáng dám trân trọng phẩm chất thật của bất kỳ ai quanh mình.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu văn học quan sát nhân tâm phạm vi công cộng (La Bruyère, Henri Van Laun dịch, London: John C. Nimmo, 1885, Internet Archive). Chỉ dùng để tự quán sát nét tự nhiên, khiêm tốn, cách trò chuyện chân thành và sự tôn trọng thực lực — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu văn học cổ điển phục vụ tự phản tư; không thay thế chẩn đoán y khoa hay đánh giá nhân sự chuyên môn.",
+      "author_context": {
+        "era_vi": "Pháp thế kỷ XVII — bản dịch tiếng Anh của Henri Van Laun (London: John C. Nimmo, 1885 · Internet Archive)",
+        "authors_vi": "Jean de La Bruyère (Henri Van Laun dịch — The Characters, 1885)",
+        "foundational_axioms_vi": "Khiêm tốn với thực lực như bóng đổ trong bức tranh giúp nhân vật nổi bật; chuyện lớn chỉ cần kể giản dị, càng lên gân càng hỏng; không giả giọng hay bắt chước nét mặt người khác.",
+        "polemical_target_vi": "Danh tiếng rỗng nhìn từ xa, lối bắt chước giọng điệu gượng gạo, và thói e ngại không dám ghi nhận người có thực tài."
+      }
+    }
+  ]
+}
