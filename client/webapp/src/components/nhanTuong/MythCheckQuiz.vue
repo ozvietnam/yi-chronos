@@ -1,8 +1,8 @@
 <script setup>
 import { computed, reactive } from "vue";
 
-// Chín mươi tám câu hỏi tự kiểm ngắn giúp người mới gỡ hiểu lầm phổ biến trước khi đọc tướng,
-// phủ kín trọn vẹn 54 cặp đối thoại Đông–Tây trên 108 ấn phẩm cổ điển (lưới cân xứng 2×49).
+// Một trăm mười câu hỏi tự kiểm ngắn giúp người mới gỡ hiểu lầm phổ biến trước khi đọc tướng,
+// phủ kín trọn vẹn 60 cặp đối thoại Đông–Tây trên 120 ấn phẩm cổ điển (lưới cân xứng 2×55).
 // Toàn bộ số liệu khớp chính xác nguồn tư liệu công cộng và nghiên cứu đã kiểm chứng.
 const QUESTIONS = [
   {
@@ -789,6 +789,102 @@ const QUESTIONS = [
     explainVi:
       "Đúng. Ruskin nhấn mạnh phát âm rành mạch, lắng nghe kỹ và làm sạch phần việc ngay trước mắt tạo nên uy tín bền hơn mọi lời giới thiệu bóng bẩy.",
   },
+  {
+    id: "lylauha-tieng-vang-vuot-thuc",
+    prompt: "Theo Mạnh Tử · Ly Lâu Hạ, tiếng khen vang xa vượt quá thực chất bên trong là điều đáng tự hào lâu dài phải không?",
+    answer: false,
+    sourceVi: "Mạnh Tử · Ly Lâu Hạ",
+    explainVi:
+      "Không. Ly Lâu Hạ cảnh tỉnh 'tiếng vang vượt thực chất là điều đáng hổ thẹn' — như dòng suối không nguồn sẽ sớm cạn, còn nội lực bồi đắp thật mới chảy bền mãi.",
+  },
+  {
+    id: "dewey-dinh-kien-ket-luan-truoc",
+    prompt: "Theo John Dewey trong How We Think (1910), định kiến thực chất là kết luận trước khi khảo sát bằng chứng nên cần gác lại vội vàng phải không?",
+    answer: true,
+    sourceVi: "John Dewey · How We Think (Boston: D. C. Heath & Co., 1910)",
+    explainVi:
+      "Đúng. Dewey khuyên giữ thái độ khiêm tốn cởi mở, tạm dừng kết luận đầu tiên để hỏi thêm bối cảnh thực tế thay vì lặp lại khẩu hiệu sáo rỗng.",
+  },
+  {
+    id: "thuthuy-ech-day-gieng",
+    prompt: "Theo Trang Tử · Thu Thủy, vì mọi người đều có những giới hạn giống nhau nên ta có thể dùng cùng một thước đo ngoại hình và kỹ năng chấm hết thảy phải không?",
+    answer: false,
+    sourceVi: "Trang Tử · Thu Thủy",
+    explainVi:
+      "Không. Thu Thủy ví 'ếch ngồi đáy giếng chẳng thể bàn về biển rộng' và ngựa hay chạy xa nhưng bắt chuột không bằng mèo rừng — mỗi người đều mang sở trường riêng.",
+  },
+  {
+    id: "holmes-ba-phien-ban",
+    prompt: "Theo Oliver Wendell Holmes (1889), trong mỗi cuộc trò chuyện luôn tồn tại nhiều phiên bản góc nhìn khác nhau nên sự lắng nghe linh hoạt rất quan trọng phải không?",
+    answer: true,
+    sourceVi: "Oliver Wendell Holmes · The Autocrat of the Breakfast-Table (Boston: Houghton, Mifflin, 1889)",
+    explainVi:
+      "Đúng. Khi nhận ra cùng một người có thể hiện ra rất khác trong mắt mỗi bên, ta bớt tranh cãi hơn thua và lắng nghe chân thành hơn.",
+  },
+  {
+    id: "caotuha-so-ngon-bo-goc",
+    prompt: "Theo Mạnh Tử · Cáo Tử Hạ, ta có thể bỏ qua nền gốc thói quen mà chỉ so một đường nét nhỏ trên mặt để kết luận năng lực cả đời phải không?",
+    answer: false,
+    sourceVi: "Mạnh Tử · Cáo Tử Hạ",
+    explainVi:
+      "Không. Cáo Tử Hạ nhắc 'không đo nền gốc mà chỉ so đầu ngọn thì mẩu gỗ một tấc cũng cao hơn lầu'; sắc mặt và giọng nói luôn phản chiếu tâm ý và nhịp sống phía sau.",
+  },
+  {
+    id: "xenophon-tu-soi-minh",
+    prompt: "Theo Xenophon trong Hồi Ký Socrates (1899), ánh mắt phản chiếu trạng thái thân thiện hay xa cách của tâm trí và ta cần tự soi mình trước khi nhận xét người khác phải không?",
+    answer: true,
+    sourceVi: "Xenophon · The Memorabilia of Socrates (J. S. Watson dịch, Philadelphia: David McKay, 1899)",
+    explainVi:
+      "Đúng. Socrates hướng dẫn quan sát cử chỉ động trong sinh hoạt thật thay vì chấm đường nét tĩnh, đồng thời tự quán sát chính mình trước.",
+  },
+  {
+    id: "tieudaodu-danh-la-goc",
+    prompt: "Theo Trang Tử · Tiêu Dao Du, lời khen chê bên ngoài là gốc rễ vững chắc nhất để xây dựng thần thái tự tin bền vững phải không?",
+    answer: false,
+    sourceVi: "Trang Tử · Tiêu Dao Du",
+    explainVi:
+      "Không. Tiêu Dao Du chốt 'danh chỉ là phần khách của thực' và khuyên phân rõ trong–ngoài; nội lực tích dày như mặt nước sâu mới nâng được con thuyền lớn.",
+  },
+  {
+    id: "kempis-tu-binh-an-truoc",
+    prompt: "Theo Thomas à Kempis (1884), trước khi giúp người khác yên ổn ta cần tự giữ lòng mình trong bình an và chú ý nội dung hơn danh xưng người nói phải không?",
+    answer: true,
+    sourceVi: "Thomas à Kempis · Of the Imitation of Christ (Boston: James R. Osgood & Co., 1884 — Book I Ch. V & Book II Ch. III)",
+    explainVi:
+      "Đúng. Ý định giản dị, lương tâm ngay thẳng và hơi thở bình ổn là nền tảng tự nhiên giúp giao tiếp dịu dàng, đáng tin.",
+  },
+  {
+    id: "congtongsuuha-doan-sac-lo",
+    prompt: "Theo Mạnh Tử · Công Tôn Sửu Hạ, hễ thoáng thấy ai đó có nét mặt trầm lắng là ta có thể khẳng định ngay họ đang oán trách hoàn cảnh phải không?",
+    answer: false,
+    sourceVi: "Mạnh Tử · Công Tôn Sửu Hạ",
+    explainVi:
+      "Không. Học trò Sung Ngu thấy nét trầm đã hỏi thẳng để nghe bối cảnh thật; đối thoại minh bạch luôn đáng tin hơn suy đoán một chiều.",
+  },
+  {
+    id: "kropotkin-tuong-tro-ben",
+    prompt: "Theo Peter Kropotkin trong Mutual Aid (1902), tinh thần tương trợ và lòng trắc ẩn trong đời sống thường nhật cũng là quy luật bền bỉ ngang với cạnh tranh phải không?",
+    answer: true,
+    sourceVi: "Peter Kropotkin · Mutual Aid (New York: McClure, Phillips & Co., 1902 — Introduction & Ch. I–II, VIII)",
+    explainVi:
+      "Đúng. Thói quen sẻ chia và hợp tác giúp tập thể giảm tâm thế phòng thủ, khiến ánh nhìn và sắc mặt người với người ấm áp hơn.",
+  },
+  {
+    id: "tevatluan-giu-dinh-kien",
+    prompt: "Theo Trang Tử · Tề Vật Luận, bám chặt lấy thành kiến ban đầu và phán xét phải–trái một chiều là cách nhanh nhất để lắng nghe trọn vẹn con người phải không?",
+    answer: false,
+    sourceVi: "Trang Tử · Tề Vật Luận",
+    explainVi:
+      "Không. Tề Vật Luận nhắc 'cứ theo thành tâm sẵn có làm thầy thì ai cũng có định kiến'; dung hòa hai góc nhìn trong thế cân bằng giúp tâm thong dong sáng rõ.",
+  },
+  {
+    id: "boethius-gioi-han-mat-nhin",
+    prompt: "Theo Boethius trong An Ủi Của Triết Học (1897), vẻ hào nhoáng bề ngoài chịu ảnh hưởng từ giới hạn đôi mắt nhìn còn sự tự chủ nội tâm thì không may rủi nào lấy mất được phải không?",
+    answer: true,
+    sourceVi: "Boethius · The Consolation of Philosophy (H. R. James dịch, London: Elliot Stock, 1897 — Book II Prose IV & Book III Prose VIII)",
+    explainVi:
+      "Đúng. Làm chủ nhịp thở, giữ lòng ngay thẳng và nhìn xuyên qua vỏ bọc thoáng qua mang lại sự bình an bền bỉ nhất.",
+  },
 ];
 
 const answers = reactive({});
@@ -808,10 +904,10 @@ function resetQuiz() {
 </script>
 
 <template>
-  <section class="mq-wrap" role="region" aria-label="Tự kiểm nhanh 98 câu về Nhân Tướng Học">
+  <section class="mq-wrap" role="region" aria-label="Tự kiểm nhanh 110 câu về Nhân Tướng Học">
     <div class="mq-head">
       <div>
-        <strong class="mq-title">Tự kiểm nhanh: 98 câu về Nhân Tướng Học (15 phút)</strong>
+        <strong class="mq-title">Tự kiểm nhanh: 110 câu về Nhân Tướng Học (17 phút)</strong>
         <p class="mq-sub">
           Đã trả lời <strong>{{ answeredCount }}/{{ QUESTIONS.length }}</strong> câu
           <template v-if="answeredCount > 0">
