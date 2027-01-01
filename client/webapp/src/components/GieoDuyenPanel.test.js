@@ -57,6 +57,13 @@ describe("GieoDuyenPanel — ghi chú tỷ lệ nền thực chứng & liên k�
       const hint = host.querySelector('[data-test="gieo-duyen-missing-birth"]');
       expect(hint).not.toBeNull();
       expect(hint.textContent).toContain("Nhập ngày sinh");
+      const cta = host.querySelector("button.gd-run");
+      expect(cta).not.toBeNull();
+      expect(cta.disabled).toBe(false);
+      cta.click();
+      const { nextTick } = await import("vue");
+      await nextTick();
+      expect(host.querySelector('.gd-err[role="alert"]')?.textContent).toContain("chọn hồ sơ hoặc nhập ngày sinh");
       const btn = hint.querySelector("button");
       expect(btn).not.toBeNull();
       btn.click();
