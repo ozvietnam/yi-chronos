@@ -314,7 +314,7 @@ function fmtDate(iso) {
 
 .bodies-list {
   list-style: none; margin: 0; padding: 0;
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
   gap: 4px;
   background: var(--read-overlay-subtle); border-radius: 6px; padding: 8px;
 }

@@ -1353,7 +1353,7 @@ const ARC = {
   background: var(--read-bg-soft);
   cursor: default;
 }
-.ts-dual-kicker {
+.ts-dual-imagery .ts-dual-kicker {
   margin: 0 0 0.4rem;
   font-size: 0.76rem;
   font-weight: 700;

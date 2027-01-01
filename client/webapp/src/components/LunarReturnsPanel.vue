@@ -196,7 +196,7 @@ function fmtDateTime(iso) {
 
 .b-list {
   list-style: none; margin: 0; padding: 0;
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
   gap: 2px;
 }
 .b-list li {
