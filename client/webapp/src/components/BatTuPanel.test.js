@@ -1426,4 +1426,65 @@ describe("BatTuPanel: năm mục đời sống", () => {
       globalThis.fetch = prevFetch;
     }
   });
+
+  it("hiện Cặp Hình Tượng Kép Tuế–Vận & rào Tuế vận tịnh lâm khi luu-nien có dữ liệu", async () => {
+    const prevFetch = globalThis.fetch;
+    vi.stubGlobal("fetch", vi.fn(async (url) => {
+      const duong = Object.keys(DUONG).find((d) => String(url).endsWith(d));
+      const base = duong ? DUONG[duong]() : {};
+      if (String(url).endsWith("/api/bat-tu/luu-nien")) {
+        const cloned = JSON.parse(JSON.stringify(base));
+        cloned.luu_nien.vs_dai_van.tue_van_plain = {
+          code: "dong",
+          plain_label: "Cùng nhịp bồi dày thế mạnh",
+          tuong_thien_nhien: "Cơn mưa đúng mùa tiếp thêm nước cho dòng chảy",
+          tuong_doi_song_hien_dai: "Thêm nguồn lực cùng chiều để tập trung sâu",
+          dieu_tiet: "Theo dõi độ cân bằng để tránh dồn một phía.",
+        };
+        cloned.luu_nien.vs_dai_van.tinh_lam_plain = {
+          code: "tue_van_tinh_lam",
+          plain_label: "Năm lẻ trùng khít chặng 10 năm",
+          tuong_doi_song_hien_dai: "Chủ đề lặp kép cả dài hạn lẫn trong năm",
+          dieu_tiet: "Chỉ nhấn mạnh độ tập trung gấp đôi — không phải điềm dữ cố định.",
+        };
+        return {
+          ok: true,
+          status: 200,
+          headers: new Headers({ "content-type": "application/json" }),
+          json: async () => cloned,
+          text: async () => JSON.stringify(cloned),
+        };
+      }
+      return {
+        ok: true,
+        status: 200,
+        headers: new Headers({ "content-type": "application/json" }),
+        json: async () => base,
+        text: async () => JSON.stringify(base),
+      };
+    }));
+    const { default: BatTuPanel } = await import("./BatTuPanel.vue");
+    const h = document.createElement("div");
+    document.body.appendChild(h);
+    const a = createApp(BatTuPanel);
+    a.mount(h);
+    try {
+      await cho();
+      const lnBtn = h.querySelector(".ln-trigger-btn");
+      expect(lnBtn).not.toBeNull();
+      lnBtn.click();
+      await cho();
+      const tv = h.querySelector('[data-test="battu-tuevan-plain"]');
+      const tl = h.querySelector('[data-test="battu-tinhlam-plain"]');
+      expect(tv).not.toBeNull();
+      expect(tv.textContent).toContain("Cùng nhịp bồi dày thế mạnh");
+      expect(tv.textContent).toContain("Thêm nguồn lực cùng chiều để tập trung sâu");
+      expect(tl).not.toBeNull();
+      expect(tl.textContent).toContain("không phải điềm dữ cố định");
+    } finally {
+      a.unmount();
+      h.remove();
+      globalThis.fetch = prevFetch;
+    }
+  });
 });

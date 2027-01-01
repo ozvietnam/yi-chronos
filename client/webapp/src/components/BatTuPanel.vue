@@ -1764,6 +1764,16 @@ const doiGio1943Note = computed(() => {
       <div v-if="luuNienData.vs_dai_van.current_dai_van" class="lg-block ln-vs-dv">
         <h5 class="lg-section-title">🌊 Năm này trong đại vận đang đi</h5>
         <p v-html="renderMd(luuNienData.vs_dai_van.narrative)"></p>
+        <p v-if="luuNienData.vs_dai_van.tue_van_plain?.tuong_doi_song_hien_dai" class="dv-note" data-test="battu-tuevan-plain">
+          <strong>Nhịp đời thường ({{ luuNienData.vs_dai_van.tue_van_plain.plain_label }}):</strong>
+          {{ luuNienData.vs_dai_van.tue_van_plain.tuong_thien_nhien }} · Đời sống 2027: {{ luuNienData.vs_dai_van.tue_van_plain.tuong_doi_song_hien_dai }}.
+          {{ luuNienData.vs_dai_van.tue_van_plain.dieu_tiet }}
+        </p>
+        <p v-if="luuNienData.vs_dai_van.tinh_lam_plain?.dieu_tiet" class="dv-note" data-test="battu-tinhlam-plain">
+          <strong>{{ luuNienData.vs_dai_van.tinh_lam_plain.plain_label }}:</strong>
+          {{ luuNienData.vs_dai_van.tinh_lam_plain.tuong_doi_song_hien_dai }}.
+          {{ luuNienData.vs_dai_van.tinh_lam_plain.dieu_tiet }}
+        </p>
       </div>
 
       <!-- 12 tháng Lưu Nguyệt -->
