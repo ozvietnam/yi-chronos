@@ -67,6 +67,29 @@ const dsThang = computed(() => {
   return Array.isArray(row?.months) ? row.months : [];
 });
 
+const dsThangBaTang = computed(() => {
+  const list = baTangData.value?.van_12_thang;
+  if (!Array.isArray(list)) return [];
+  return list.filter(
+    (m) => m && typeof m === "object" && !Array.isArray(m)
+      && Number.isInteger(m.thang_am) && m.thang_am >= 1 && m.thang_am <= 12
+      && m.ba_tang_thang && typeof m.ba_tang_thang === "object" && !Array.isArray(m.ba_tang_thang),
+  );
+});
+
+const ghiChuNhuan = computed(() => {
+  const p = baTangData.value?.phuong_an_nhuan;
+  if (!p || typeof p !== "object" || !Number.isInteger(p.thang_nhuan) || p.thang_nhuan < 1 || p.thang_nhuan > 12) {
+    return "";
+  }
+  const cTruoc = typeof p.gan_thang_truoc?.cung_luu_nguyet === "string" ? tenCung(p.gan_thang_truoc.cung_luu_nguyet) : "";
+  const cSau = typeof p.gan_thang_sau?.cung_luu_nguyet === "string" ? tenCung(p.gan_thang_sau.cung_luu_nguyet) : "";
+  if (cTruoc && cSau) {
+    return `Năm ${props.targetYear} có tháng ${p.thang_nhuan} nhuận (cổ thư Đằng Sơn): gán theo tháng trước → cung ${cTruoc}; gán theo tháng sau → cung ${cSau}.`;
+  }
+  return `Năm ${props.targetYear} có tháng ${p.thang_nhuan} nhuận — theo cổ thư Đằng Sơn tham khảo song song tháng trước và tháng sau.`;
+});
+
 function tenCung(raw) {
   const s = String(raw || "").trim();
   return NHAN_CUNG[s] || s || "Chung";
@@ -234,6 +257,36 @@ watch([birthIso, () => props.targetYear, () => props.gender], ([moiSinh, moiNam,
               {{ baTangData.luu_nien.ba_tang_nam.tang_2_thuc_hanh.kiem_tra_ky }}
             </p>
             <p class="ln27-bt-t3">{{ baTangData.luu_nien.ba_tang_nam.tang_3_nguon_co_hoc }}</p>
+            <p v-if="ghiChuNhuan" class="ln27-hint" data-test="ln27-nhuan-note">{{ ghiChuNhuan }}</p>
+            <details v-if="dsThangBaTang.length" class="ln27-bt-months" data-test="ln27-bt-months">
+              <summary class="ln27-bt-msum">Xem lời giải 3 tầng từng tháng ({{ dsThangBaTang.length }} tháng âm lịch)</summary>
+              <div class="ln27-bt-grid">
+                <article
+                  v-for="(tm, idx) in dsThangBaTang"
+                  :key="`${tm.thang_am}-${idx}`"
+                  class="ln27-bt-card"
+                  :data-bt-month="tm.thang_am"
+                >
+                  <header class="ln27-card-head">
+                    <strong class="ln27-num">Tháng {{ tm.thang_am }}</strong>
+                    <span class="ln27-cc">{{ tm.can_chi_thang }}</span>
+                  </header>
+                  <p v-if="tm.ba_tang_thang.tang_1_doi_thuong" class="ln27-bt-mt1">
+                    {{ tm.ba_tang_thang.tang_1_doi_thuong }}
+                  </p>
+                  <p v-if="tm.ba_tang_thang.tang_2_thuc_hanh?.mo_co_hoi" class="ln27-bt-mt2">
+                    <strong>Mở cơ hội:</strong> {{ tm.ba_tang_thang.tang_2_thuc_hanh.mo_co_hoi }}
+                  </p>
+                  <p v-if="tm.ba_tang_thang.tang_2_thuc_hanh?.kiem_tra_ky" class="ln27-bt-mt2">
+                    <strong>Kiểm kỹ:</strong> {{ tm.ba_tang_thang.tang_2_thuc_hanh.kiem_tra_ky }}
+                  </p>
+                  <details v-if="tm.ba_tang_thang.tang_3_nguon_co_hoc" class="ln27-bt-src">
+                    <summary>Nguồn cổ học</summary>
+                    <p class="ln27-bt-t3">{{ tm.ba_tang_thang.tang_3_nguon_co_hoc }}</p>
+                  </details>
+                </article>
+              </div>
+            </details>
           </template>
         </div>
       </details>
@@ -374,6 +427,55 @@ watch([birthIso, () => props.targetYear, () => props.gender], ([moiSinh, moiNam,
   font-size: 0.78rem;
   line-height: 1.4;
   color: var(--read-text-dim);
+}
+.ln27-bt-months {
+  margin-top: 6px;
+  border-top: 1px dotted var(--read-border);
+  padding-top: 8px;
+}
+.ln27-bt-msum {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.84rem;
+  color: var(--read-heading);
+  list-style-position: inside;
+}
+.ln27-bt-grid {
+  margin-top: 8px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
+  gap: 8px;
+}
+.ln27-bt-card {
+  padding: 9px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--read-border);
+  background: var(--read-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.ln27-bt-mt1 {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--read-text);
+}
+.ln27-bt-mt2 {
+  margin: 0;
+  font-size: 0.79rem;
+  line-height: 1.4;
+  color: var(--read-text-soft);
+}
+.ln27-bt-src {
+  margin-top: 2px;
+  font-size: 0.76rem;
+  color: var(--read-text-dim);
+}
+.ln27-bt-src summary {
+  cursor: pointer;
+  font-weight: 600;
+  list-style-position: inside;
 }
 .ln27-note {
   font-size: 0.8rem;
