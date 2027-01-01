@@ -1921,4 +1921,38 @@ describe("BatTuPanel: năm mục đời sống", () => {
       globalThis.fetch = prevFetch;
     }
   });
+
+  it("hiện chip Thiên Khắc Địa Xung & Tham Hợp Vong Xung từ holistic_verifier v6", async () => {
+    const prevFetch = globalThis.fetch;
+    globalThis.fetch = vi.fn(async (url, opts) => {
+      if (String(url).includes("/api/bat-tu/holistic")) {
+        const payload = {
+          holistic: {
+            combo_checks: {
+              summary_vi: "Tổ hợp có lực kéo ngược và lực hợp làm đệm.",
+              thien_khac_dia_xung: [{ label: "Giáp Tý–Canh Ngọ" }],
+              tham_hop_vong_xung: [{ position: "Năm", branch: "Tý" }],
+            },
+          },
+        };
+        return { ok: true, status: 200, headers: new Headers({ "content-type": "application/json" }), json: async () => payload, text: async () => JSON.stringify(payload) };
+      }
+      return prevFetch(url, opts);
+    });
+    const { default: BatTuPanel } = await import("./BatTuPanel.vue");
+    const h = document.createElement("div");
+    document.body.appendChild(h);
+    const a = createApp(BatTuPanel);
+    a.mount(h);
+    try {
+      await cho();
+      const chips = h.querySelector('[data-test="battu-combo-chips"]')?.textContent || "";
+      expect(chips).toContain("Ngược cả can chi: Giáp Tý–Canh Ngọ");
+      expect(chips).toContain("Hợp dịu xung: Năm (Tý)");
+    } finally {
+      a.unmount();
+      h.remove();
+      globalThis.fetch = prevFetch;
+    }
+  });
 });
