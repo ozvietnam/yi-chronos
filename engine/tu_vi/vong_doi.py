@@ -10,6 +10,8 @@ Tuổi = tuổi mụ = năm xem − năm sinh + 1.
 """
 from __future__ import annotations
 
+from engine.tu_vi._gender import norm_gender
+
 CHI = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"]
 _TAM_HOP = [(0, 4, 8), (2, 6, 10), (5, 9, 1), (11, 3, 7)]  # Thân-Tý-Thìn / Dần-Ngọ-Tuất / Tỵ-Dậu-Sửu / Hợi-Mão-Mùi
 # Tam tai: tam hợp tuổi → 3 chi năm gặp tam tai
@@ -64,7 +66,7 @@ def _chi_nam(year: int) -> int:
 
 
 def giai_doan_song(tuoi_mu: int, gender: str = "M") -> dict:
-    g = "nu" if gender in ("F", "nu", "nữ") else "nam"
+    g = "nu" if norm_gender(gender, default="") == "nữ" else "nam"
     for max_t, slug, ten in _BANDS:
         if tuoi_mu <= max_t:
             cd = _CHU_DE[slug]
@@ -107,9 +109,10 @@ def tin_hieu_nam_xem(year_branch_sinh: str, nam_xem: int, tuoi_mu: int, gender: 
     out = []
     trio = next((t for t in _TAM_HOP if cs in t), None)
 
+    is_female = norm_gender(gender, default="") == "nữ"
     if cx == cs:
         out.append({"loai": "nam_tuoi", "sac_thai": "luu_y",
-                    "nhac": f"Năm {nam_xem} là NĂM TUỔI (bản mệnh niên) của {('chị' if gender in ('F','nu','nữ') else 'anh')} "
+                    "nhac": f"Năm {nam_xem} là NĂM TUỔI (bản mệnh niên) của {('chị' if is_female else 'anh')} "
                             "— dân gian xem là năm cần giữ mình, nhưng cũng là năm 'về đúng nhà' của bản mệnh."})
     elif (cx - cs) % 12 == 6:
         out.append({"loai": "xung_thai_tue", "sac_thai": "luu_y",
@@ -125,7 +128,7 @@ def tin_hieu_nam_xem(year_branch_sinh: str, nam_xem: int, tuoi_mu: int, gender: 
                     "nhac": "Đang trong giai đoạn Tam Tai (3 năm) — nhắc kiểu 'cần vững tay chèo, việc lớn nên tính kỹ', "
                             "TUYỆT ĐỐI không hù dọa tai họa."})
 
-    if gender in ("F", "nu", "nữ") and (tuoi_mu % 9) in (1, 3, 6, 8):
+    if is_female and (tuoi_mu % 9) in (1, 3, 6, 8):
         out.append({"loai": "kim_lau", "sac_thai": "luu_y",
                     "nhac": f"Tuổi {tuoi_mu} là tuổi Kim Lâu (nữ) — CHỈ nhắc khi nói tới việc lớn (cưới hỏi, làm nhà), "
                             "theo lệ xưa nên cân nhắc thời điểm; nói nhẹ như tham khảo."})
