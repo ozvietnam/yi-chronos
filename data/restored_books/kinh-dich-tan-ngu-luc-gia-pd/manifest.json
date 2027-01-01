@@ -1,0 +1,25 @@
+{
+  "book_id": "kinh-dich-tan-ngu-luc-gia-pd",
+  "title_vi": "Tân Ngữ Toàn Biên (Khâm Định Tứ Khố · Lục Giả · 2 Quyển Đủ 12 Thiên)",
+  "title_orig": "Tan Ngu Toan Bien (Kham Dinh Tu Kho · Luc Gia · 2 Quyen Du 12 Thien)",
+  "author": "Lục Giả",
+  "author_vi": "Lục Giả (Tây Hán) soạn · Khâm Định Tứ Khố Toàn Thư (Đề Yếu Càn Long 46 & 2 Quyển 12 Thiên)",
+  "era_vi": "Tây Hán (Cao Tổ – Huệ Đế) · Bản Khâm Định Tứ Khố 2 Quyển Thượng Hạ",
+  "school": "dich_hoc",
+  "subject_id": "kinh_dich",
+  "source_edition": "Tân Ngữ (Khâm Định Tứ Khố Toàn Thư · Tử Bộ Nho Gia Loại · Đề Yếu + Quyển Thượng & Hạ 12 Thiên)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Tân Ngữ của Lục Giả trên bản Khâm Định Tứ Khố Toàn Thư (Đề Yếu Càn Long 46 tháng 10 + Quyển Thượng 6 thiên Đạo Cơ–Thận Vi + Quyển Hạ 6 thiên Tư Chấp–Tư Vụ): toàn tập đạt 11.456 ký tự trên 537 dòng với 10.713 chữ Hán (10.670 thông dụng, 34 A, 8 B, 1 F), 13 ô vuông khuyết chữ và 86 thẻ ghi chú khuyết chữ cổ bản (0 ký tự dùng riêng). Khối 12 thiên dài 10.728 ký tự / 494 dòng / 10.046 chữ Hán (Quyển Thượng 5.639 / 4 ô, Quyển Hạ 5.088 / 9 ô). Hệ thống hóa Kinh Dịch Hệ Từ Càn Khôn lập Nhân Đạo 7 nấc văn minh Ngũ Đế, Thuật Sự Quý Tôn, Tổ – Gậy Phụ Chính, Đàn 5 dây Vô Vi, 3 thực nghiệm Biện Hoặc (Chỉ Hươu Bảo Ngựa, Mẹ Tăng Tử quăng thoi, Hội Giáp Cốc Ưu Chiên), Công Lăng & Quỷ Thần Thận Vi, Biển Nam – Dự Chương Tư Chấp, 4 bá chủ Chí Đức, Tô Trương đối chiếu Quản Trọng ở Hoài Lự, Xuân Thu dị tượng Thiên Thùy Tượng Minh Giới, Lão Tử – Luận Ngữ & Quẻ Phong ở Tư Vụ. Tủ sách Kinh Dịch & Triết học.",
+  "bytes_utf8": 39507
+}
