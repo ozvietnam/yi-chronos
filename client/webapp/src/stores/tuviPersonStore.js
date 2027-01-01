@@ -69,12 +69,26 @@ watch(currentPerson, () => fetchAvailablePersons(), { immediate: false });
 
 // ── Analyze API helpers ─────────────────────────────────────────────────────
 
+async function _parseAnalysisResponse(r, { allow404 = false } = {}) {
+  const body = await r.json().catch(() => null);
+  if (allow404 && r.status === 404) {
+    return body && typeof body === "object" ? body : { status: "not_found" };
+  }
+  if (!r.ok) {
+    throw new Error((typeof body?.detail === "string" && body.detail) || body?.message || `HTTP ${r.status}`);
+  }
+  if (!body || typeof body !== "object") {
+    throw new Error("Dữ liệu phân tích không hợp lệ.");
+  }
+  return body;
+}
+
 export async function fetchCachedAnalysis(personKey, kind) {
   const r = await fetch(`/api/tu-vi/analyze/${encodeURIComponent(personKey)}/${kind}`, {
     headers: _authHeaders(),
     credentials: "include",
   });
-  return r.json();
+  return _parseAnalysisResponse(r, { allow404: true });
 }
 
 export async function runAnalysis(personKey, kind, options = {}) {
@@ -100,5 +114,5 @@ export async function runAnalysis(personKey, kind, options = {}) {
     credentials: "include",
     body: JSON.stringify(body),
   });
-  return r.json();
+  return _parseAnalysisResponse(r);
 }
