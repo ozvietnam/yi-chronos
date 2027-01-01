@@ -1305,6 +1305,17 @@ const BRIDGES = [
     westView: "Môi trường lành mạnh phản chiếu hành vi như tấm gương để tự nhìn rõ hệ quả, nuôi dưỡng sự chủ động và khai mở tiềm năng bên trong.",
     action: "Cuối ngày tự rà lại 4 mặt cảm–nghĩ–ý–làm xem có đồng điệu không, và mở đầu sáng mai bằng một bước nhỏ thật rõ ràng.",
   },
+  {
+    id: "thuyen-ngon-washington-1904",
+    short: "Bốn trụ dưỡng thân & Tay–Trí–Tâm",
+    eastSource: "Hoài Nam Tử · Thuyên Ngôn Huấn",
+    eastQuote: "“Dưỡng thân nằm ở điều độ ngủ nghỉ, ăn uống vừa vặn, điều hòa vui–giận và cân bằng động–tĩnh; tô vẽ vẻ ngoài chỉ làm hại bên trong.”",
+    eastView: "Giữ tinh thần yên tĩnh thì tư thế tự ngay ngắn; phong thái nhất quán bắt nguồn từ sự chuyên nhất bền bỉ.",
+    westSource: "Booker T. Washington (1904)",
+    westQuote: "“Đôi tay, trí óc và trái tim cần gắn kết cùng nhau; hoàn thành việc thật mang lại lòng tự trọng và sự tự tin bền vững.”",
+    westView: "Trân trọng phẩm giá của lao động chân chính, giữ gọn gàng sạch sẽ và tin vào một ví dụ cụ thể hơn hàng giờ lý thuyết suông.",
+    action: "Xếp gọn bàn làm việc cuối ngày, ngủ đúng giờ và hoàn tất trọn vẹn một việc cụ thể bằng tay trong ngày mai.",
+  },
 ];
 
 const selectedId = ref("fold");
