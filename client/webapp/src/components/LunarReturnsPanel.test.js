@@ -78,4 +78,46 @@ describe("LunarReturnsPanel (0054)", () => {
     expect(cards.length).toBe(1);
     expect(cards[0].textContent).toContain("Mặt Trời & Cung Mọc cùng cung · Bảo Bình (Phong)");
   });
+
+  it("chuẩn hóa hoa thường/khoảng trắng, chặn __proto__ và không gập dòng khi bấm vào thẻ", async () => {
+    getLunarReturns.mockResolvedValueOnce({
+      returns: [
+        {
+          index: 1,
+          date_utc: "2027-03-10T06:00:00Z",
+          chart: {
+            dominant_element: "fire",
+            sun_sign: " Aries ",
+            ascendant: { sign: "__proto__" },
+            bodies: [],
+          },
+        },
+      ],
+    });
+    const host = document.createElement("div");
+    document.body.appendChild(host);
+    const app = createApp({ render: () => h(LunarReturnsPanel) });
+    app.mount(host);
+    mounted.push({ app, host });
+    await nextTick();
+
+    host.querySelector(".apply-btn").click();
+    await flushPromises();
+    await nextTick();
+
+    const row = host.querySelector(".lr-list > li");
+    row.click();
+    await nextTick();
+    const wrap = row.querySelector('[data-test="lunar-return-dual-imagery"]');
+    expect(wrap).toBeTruthy();
+    const cards = wrap.querySelectorAll(".lr-dual-card");
+    expect(cards.length).toBe(1);
+    expect(cards[0].textContent).toContain("Mặt Trời · Bạch Dương (Hỏa)");
+    expect(row.textContent).not.toContain("[object Object]");
+    expect(row.textContent).not.toContain("[native code]");
+
+    wrap.click();
+    await nextTick();
+    expect(row.querySelector('[data-test="lunar-return-dual-imagery"]')).toBeTruthy();
+  });
 });

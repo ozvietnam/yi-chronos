@@ -110,17 +110,20 @@ const giaTac = ref(null);
 const giaTacDualCards = computed(() => {
   const list = giaTac.value?.quai;
   if (!Array.isArray(list) || !list.length) return [];
-  const row = list.find((q) => q?.tru === "Ngày") || list[0];
+  const normTru = (v) => (typeof v === "string" ? v.normalize("NFC").trim().toLocaleLowerCase("vi") : "");
+  const row = list.find((q) => normTru(q?.tru) === "ngày") || list[0];
+  const truRaw = typeof row?.tru === "string" ? row.tru.trim() : "";
+  const truLabel = truRaw ? `${truRaw.charAt(0).toLocaleUpperCase("vi")}${truRaw.slice(1)}` : "Trụ chính";
   const upperRaw = typeof row?.upper === "string" ? row.upper.trim() : "";
   const lowerRaw = typeof row?.lower === "string" ? row.lower.trim() : "";
   const upper = upperRaw && !/^[1-8]$/.test(upperRaw) ? layHinhTuongQuai(upperRaw) : null;
   const lower = lowerRaw && !/^[1-8]$/.test(lowerRaw) ? layHinhTuongQuai(lowerRaw) : null;
   if (upper && lower && upper.ten === lower.ten) {
-    return [{ key: `same-${upper.ten}`, kicker: `${row.tru || "Trụ chính"} · Thượng & Hạ cùng quẻ · Quẻ ${upper.ten} (${upper.nhan})`, card: upper }];
+    return [{ key: `same-${upper.ten}`, kicker: `${truLabel} · Thượng & Hạ cùng quẻ · Quẻ ${upper.ten} (${upper.nhan})`, card: upper }];
   }
   const out = [];
-  if (upper) out.push({ key: `u-${upper.ten}`, kicker: `${row.tru || "Trụ chính"} · Quẻ Thượng · Quẻ ${upper.ten} (${upper.nhan})`, card: upper });
-  if (lower) out.push({ key: `l-${lower.ten}`, kicker: `${row.tru || "Trụ chính"} · Quẻ Hạ · Quẻ ${lower.ten} (${lower.nhan})`, card: lower });
+  if (upper) out.push({ key: `u-${upper.ten}`, kicker: `${truLabel} · Quẻ Thượng · Quẻ ${upper.ten} (${upper.nhan})`, card: upper });
+  if (lower) out.push({ key: `l-${lower.ten}`, kicker: `${truLabel} · Quẻ Hạ · Quẻ ${lower.ten} (${lower.nhan})`, card: lower });
   return out;
 });
 const verseResult = ref(null);
