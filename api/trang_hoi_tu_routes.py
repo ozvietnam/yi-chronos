@@ -211,6 +211,131 @@ def _validate_tz(tz_name: str) -> ZoneInfo:
         raise HTTPException(status_code=422, detail=f"Múi giờ không hợp lệ: {tz_name!r}") from exc
 
 
+_PROMPT_LEAK_RES: tuple[tuple[re.Pattern[str], str], ...] = (
+    (re.compile(r"Khi chạm biên ngoại lệ,\s*KHÔNG tự ý đổi dụng thần[^.;]*[.;]?\s*", re.IGNORECASE), ""),
+    (re.compile(r"(?:trong mọi trường hợp\s*)?KHÔNG tự ý đổi dụng thần[^.;]*[.;]?\s*", re.IGNORECASE), ""),
+    (re.compile(r"tuyệt đối KHÔNG bịa số điều văn hay suy diễn lời[^.;]*[.;]?\s*", re.IGNORECASE), ""),
+    (re.compile(r"Khi can năm là Mậu, Canh hoặc Nhâm,\s*bắt buộc gắn rõ tên bảng phái đang tra trong 5 bảng[^.;]*[.;]?\s*", re.IGNORECASE), ""),
+    (re.compile(r"bắt buộc gắn rõ tên bảng phái đang tra trong 5 bảng[^.;]*[.;]?\s*", re.IGNORECASE), ""),
+    (re.compile(r"bắt buộc ép chuẩn múi giờ lịch sử UTC\+8 và hiện cảnh báo tỷ lệ nền \+ độ bất định", re.IGNORECASE), "cần đối chiếu múi giờ lịch sử (UTC+8 trước 1975 tại miền Nam) và thận trọng trước sai số giờ sinh"),
+    (re.compile(r"hãy xác định cung Lưu Niên theo đúng địa chi năm mới và\s*", re.IGNORECASE), "với mỗi năm âm lịch, "),
+    (re.compile(r"\bmáy chủ\b", re.IGNORECASE), "hệ thống"),
+    (re.compile(r"\bADR-\d{4}\s*:?\s*", re.IGNORECASE), ""),
+    (re.compile(r"[ \t]{2,}"), " "),
+)
+
+
+def _format_date_vi(iso_date: str) -> str:
+    m = re.match(r"^(\d{4})-(\d{2})-(\d{2})", str(iso_date or "").strip())
+    return f"{m.group(3)}/{m.group(2)}/{m.group(1)}" if m else str(iso_date or "").strip()
+
+
+def _sanitize_citation_text(text: str) -> str:
+    s = str(text or "")
+    for rx, repl in _PROMPT_LEAK_RES:
+        s = rx.sub(repl, s)
+    s = re.sub(r"[ \t]+([.,;:])", r"\1", s)
+    s = re.sub(r"[—-]\s*$", "", s)
+    return s.strip(" .;,—-")
+
+
+def _strip_jargon_pct_and_terms(text: str) -> str:
+    """Loại bỏ từ khóa kỹ thuật / % thập phân khỏi dòng tóm tắt mặt tiền Tầng 1."""
+    s = _sanitize_citation_text(text)
+    s = re.sub(r"\b\d+(?:[.,]\d+)?%", "", s)
+    s = re.sub(r"\s{2,}", " ", s)
+    return s.strip(" ·,;-")
+
+
+def _attach_plain_tiers(out: dict[str, Any]) -> dict[str, Any]:
+    """Gắn Tầng 1 (100% tiếng Việt đời thường, 0 Hán Việt nghề, 0 câu lệnh máy chủ) và lọc Tầng 2/3."""
+    if not isinstance(out, dict):
+        return out
+    result = dict(out)
+    overview = dict(result.get("overview") or {})
+    if isinstance(overview.get("dominant_tempo_vi"), str):
+        overview["dominant_tempo_vi"] = _sanitize_citation_text(overview["dominant_tempo_vi"])
+    result["overview"] = overview
+
+    tempo_raw = str(overview.get("dominant_tempo_vi") or "").strip()
+    if "tiết giảm" in tempo_raw.lower():
+        headline = "Thời điểm này hợp làm gọn việc chính và giữ sức bền."
+        tempo_plain = "Ưu tiên hoàn tất 1–2 việc quan trọng nhất, giảm bớt cam kết dàn trải để không bị quá tải."
+        tension_plain = "Dễ ôm dồn nhiều việc cùng lúc hoặc tự tạo áp lực phải chốt nhanh khi thông tin chưa đủ."
+        action_now = "Chọn đúng một việc ưu tiên trong tuần, cắt bớt hai đầu việc chưa cấp thiết và giữ giờ nghỉ đều."
+    elif "mở rộng" in tempo_raw.lower() or "tăng tốc" in tempo_raw.lower():
+        headline = "Thời điểm này thuận để tiến từng bước chắc chắn."
+        tempo_plain = "Bạn có đà tốt để thử nghiệm hoặc mở rộng kế hoạch, miễn là chia nhỏ chặng và kiểm tra kết quả."
+        tension_plain = "Dễ hứng khởi đi nhanh quá đà mà quên đặt giới hạn chi phí hoặc thời gian dự phòng."
+        action_now = "Bắt đầu một bước thử nhỏ trong 7 ngày, đo phản hồi thực tế rồi mới mở rộng."
+    else:
+        headline = "Thời điểm này hợp giữ nhịp ổn định và củng cố nền tảng."
+        tempo_plain = "Không cần đổi hướng gấp; tập trung làm đều đặn những việc đã có kết quả và rà lại kẽ hở."
+        tension_plain = "Dễ phân tâm trước nhiều luồng ý kiến trái chiều hoặc chờ đợi quá lâu trước khi bắt tay làm."
+        action_now = "Rà soát lại lịch tuần, chốt một mốc kiểm tra rõ ràng và giữ thói quen làm việc sâu mỗi ngày."
+
+    if overview.get("concordance_tied"):
+        tension_plain = f"{tension_plain} Các góc nhìn hiện có sự khác biệt nhẹ nên rất cần tự đối chiếu với thực tế."
+
+    windows = result.get("auspicious_windows") or []
+    top_day_raw = windows[0].get("date") if windows and isinstance(windows[0], dict) else ""
+    top_day = _format_date_vi(top_day_raw) if top_day_raw else ""
+    day_clause = f" Gợi ý ngày thuận gần nhất: {top_day}." if top_day else ""
+
+    plain_by_domain = {
+        "su_nghiep": "Tập trung hoàn thiện 1–2 đầu việc cốt lõi để tạo kết quả nhìn thấy được, tránh phân tán sức lực.",
+        "tai_chinh": "Giữ quỹ dự phòng rõ ràng, rà lại khoản chi định kỳ và cân nhắc kỹ trước khi cam kết dài hạn.",
+        "tinh_cam_gia_dao": "Nói rõ mong muốn bằng lời nhẹ nhàng, lắng nghe trọn ý và tránh suy đoán từ một vài tín hiệu lẻ.",
+        "suc_khoe": "Giữ giờ ngủ đều, ăn uống vừa phải và vận động nhẹ theo mùa; nếu có dấu hiệu bất thường kéo dài, hãy đi khám bác sĩ.",
+        "thoi_diem_phuong_vi": f"Ưu tiên không gian thoáng sáng và sắp xếp việc lớn vào ngày rảnh chủ động.{day_clause}",
+    }
+
+    domains_in = result.get("domains") or {}
+    domains_out: dict[str, Any] = {}
+    for key, dom in domains_in.items():
+        if not isinstance(dom, dict):
+            domains_out[key] = dom
+            continue
+        dc = dict(dom)
+        if isinstance(dc.get("summary_vi"), str):
+            dc["summary_vi"] = _sanitize_citation_text(dc["summary_vi"])
+        dc["plain_summary_vi"] = plain_by_domain.get(key) or _strip_jargon_pct_and_terms(dc.get("summary_vi", ""))
+        cites = dc.get("citations") or []
+        if isinstance(cites, list):
+            clean_cites = []
+            for c in cites:
+                if not isinstance(c, dict):
+                    clean_cites.append(c)
+                    continue
+                cc = dict(c)
+                if "statement_vi" in cc and isinstance(cc["statement_vi"], str):
+                    cc["statement_vi"] = _sanitize_citation_text(cc["statement_vi"])
+                clean_cites.append(cc)
+            dc["citations"] = clean_cites
+        domains_out[key] = dc
+
+    school_details = result.get("school_details")
+    if isinstance(school_details, dict):
+        clean_sd: dict[str, Any] = {}
+        for sk, sv in school_details.items():
+            if isinstance(sv, dict) and isinstance(sv.get("summary_vi"), str):
+                svc = dict(sv)
+                svc["summary_vi"] = _sanitize_citation_text(svc["summary_vi"])
+                clean_sd[sk] = svc
+            else:
+                clean_sd[sk] = sv
+        result["school_details"] = clean_sd
+
+    result["domains"] = domains_out
+    result["plain_overview"] = {
+        "headline_vi": headline,
+        "tempo_vi": tempo_plain,
+        "tension_vi": tension_plain,
+        "action_now_vi": f"{action_now}{day_clause}",
+    }
+    return result
+
+
 def _validate_gender(gender: str) -> str:
     import unicodedata
     norm = unicodedata.normalize("NFC", str(gender or "")).strip().lower()
@@ -321,7 +446,7 @@ def post_trang_hoi_tu(
             cached["ung_nghiem_saved"] = saved
             cached["from_precomputed_cache"] = True
             cached["latency_ms"] = round((time.perf_counter() - t0) * 1000.0, 2)
-            return cached
+            return _attach_plain_tiers(cached)
 
     from engine.cross_paradigm.trang_hoi_tu import build_trang_hoi_tu
 
@@ -343,7 +468,7 @@ def post_trang_hoi_tu(
             case_label=req.case_label,
         )
         out["from_precomputed_cache"] = False
-        return out
+        return _attach_plain_tiers(out)
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
 

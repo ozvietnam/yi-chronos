@@ -564,3 +564,75 @@ def test_paradigm_guard_clean_and_nhan_tuong_opt_in_hint():
     assert with_nt["overview"]["nhan_tuong_note_vi"] is None
 
 
+def test_decisions_0052_plain_tiers_and_prompt_leak_sanitization(monkeypatch):
+    from api.trang_hoi_tu_routes import _attach_plain_tiers
+
+    monkeypatch.setenv("YI_TRANG_HOI_TU_API_ENABLED", "1")
+    client = TestClient(_make_app())
+    r = client.post(
+        "/api/cross-paradigm/trang-hoi-tu",
+        json={"birth_datetime_local": _NORMAL_ISO, "gender": "nam", "as_of_datetime_local": _AS_OF_ISO},
+    )
+    assert r.status_code == 200
+    body = r.json()
+    po = body.get("plain_overview")
+    assert isinstance(po, dict)
+    for k in ("headline_vi", "tempo_vi", "tension_vi", "action_now_vi"):
+        assert po.get(k)
+        assert "%" not in po[k]
+        for bad in ("Kiêu Thần", "Thực Thần", "Dụng Thần", "KHÔNG tự ý đổi", "máy chủ", "ADR-"):
+            assert bad.lower() not in po[k].lower()
+
+    for dom in body["domains"].values():
+        ps = dom.get("plain_summary_vi", "")
+        assert ps and "%" not in ps
+        for bad in ("Kiêu Thần", "Thực Thần", "Dụng Thần", "KHÔNG tự ý đổi", "máy chủ", "ADR-"):
+            assert bad.lower() not in ps.lower()
+        for c in dom.get("citations", []):
+            st = c.get("statement_vi", "")
+            for bad in ("KHÔNG tự ý đổi dụng thần", "bắt buộc gắn rõ tên bảng phái", "máy chủ", "ADR-"):
+                assert bad.lower() not in st.lower()
+
+    # Kiểm trực tiếp mọi mẫu rò câu lệnh nội bộ thực tế từ packs/
+    dirty = {
+        "overview": {"dominant_tempo_vi": "Nhịp tiết giảm — giữ lực. ADR-0042: máy chủ."},
+        "auspicious_windows": [{"date": "2027-01-03"}],
+        "school_details": {"bat_tu": {"summary_vi": "Cân bằng; máy chủ tính lại."}},
+        "domains": {
+            "su_nghiep": {
+                "summary_vi": "Cung Quan Lộc; KHÔNG tự ý đổi dụng thần đã tính của máy chủ.",
+                "citations": [
+                    {
+                        "statement_vi": (
+                            "Cơ chế đứt gãy. Khi chạm biên ngoại lệ, "
+                            "KHÔNG tự ý đổi dụng thần đã tính của máy chủ."
+                        )
+                    },
+                    {
+                        "statement_vi": (
+                            "Ghi chú. Khi can năm là Mậu, Canh hoặc Nhâm, "
+                            "bắt buộc gắn rõ tên bảng phái đang tra trong 5 bảng "
+                            "(Mặc định, Toàn Thư giản thể, Toàn Thư bản dịch, Trung Châu, Thiên Lương)."
+                        )
+                    },
+                    {
+                        "statement_vi": (
+                            "Khi sinh 1943–1975 miền Nam, bắt buộc ép chuẩn múi giờ lịch sử UTC+8 "
+                            "và hiện cảnh báo tỷ lệ nền + độ bất định; KHÔNG tự ý đổi dụng thần đã tính của máy chủ."
+                        )
+                    },
+                ],
+            }
+        },
+    }
+    cleaned = _attach_plain_tiers(dirty)
+    assert "03/01/2027" in cleaned["plain_overview"]["action_now_vi"]
+    assert "máy chủ" not in cleaned["overview"]["dominant_tempo_vi"].lower()
+    assert "máy chủ" not in cleaned["school_details"]["bat_tu"]["summary_vi"].lower()
+    assert "không tự ý đổi" not in cleaned["domains"]["su_nghiep"]["summary_vi"].lower()
+    c0, c1, c2 = [c["statement_vi"] for c in cleaned["domains"]["su_nghiep"]["citations"]]
+    assert c0 == "Cơ chế đứt gãy"
+    assert "bắt buộc gắn rõ" not in c1.lower()
+    assert "máy chủ" not in c2.lower() and "cần đối chiếu múi giờ lịch sử" in c2.lower()
+
+

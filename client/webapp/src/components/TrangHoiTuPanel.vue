@@ -13,6 +13,7 @@ import {
   BookOpen,
   CalendarCheck,
   CheckCircle2,
+  ChevronDown,
   Compass,
   Eye,
   Printer,
@@ -96,7 +97,17 @@ const errorMsg = ref("");
 const unavailableMsg = ref("");
 const report = ref(null);
 const lastSnapshot = ref(null);
+const PLAIN_DOMAIN_FALLBACK = {
+  su_nghiep: "Tập trung hoàn thiện 1–2 đầu việc cốt lõi để tạo kết quả nhìn thấy được, tránh phân tán sức lực.",
+  tai_chinh: "Giữ quỹ dự phòng rõ ràng, rà lại khoản chi định kỳ và cân nhắc kỹ trước khi cam kết dài hạn.",
+  tinh_cam_gia_dao: "Nói rõ mong muốn bằng lời nhẹ nhàng, lắng nghe trọn ý và tránh suy đoán từ một vài tín hiệu lẻ.",
+  suc_khoe: "Giữ giờ ngủ đều, ăn uống vừa phải và vận động nhẹ theo mùa; nếu có dấu hiệu bất thường kéo dài, hãy đi khám bác sĩ.",
+  thoi_diem_phuong_vi: "Ưu tiên không gian thoáng sáng và sắp xếp việc lớn vào ngày rảnh chủ động.",
+};
+
 const openCitations = ref({});
+const tier2Open = ref(false);
+const printForceOpen = ref(false);
 const feedbackMap = ref({});
 const feedbackStatus = ref({});
 const feedbackSaving = ref({});
@@ -126,9 +137,73 @@ const cleanNote = (txt) => String(txt || "")
   .replace(/早\s*\/\s*晚子/g, "Tý sớm / Tý muộn")
   .replace(/早子/g, "Tý sớm")
   .replace(/晚子/g, "Tý muộn")
+  .replace(/Khi chạm biên ngoại lệ,\s*KHÔNG tự ý đổi dụng thần[^.;]*[.;]?\s*/gi, "")
+  .replace(/(?:trong mọi trường hợp\s*)?KHÔNG tự ý đổi dụng thần[^.;]*[.;]?\s*/gi, "")
+  .replace(/bắt buộc gắn rõ tên bảng phái đang tra trong 5 bảng[^.;]*[.;]?\s*/gi, "")
+  .replace(/\bmáy chủ\b/gi, "hệ thống")
   .replace(/\bADR-0042\s*:\s*/gi, "Lưu ý đối chiếu: ")
   .replace(/\bADR-\d{4}\s*:?\s*/gi, "")
-  .replace(/\bTRỤC\s+T_Q\b/gi, (m) => (m === m.toUpperCase() ? "TRỤC CÂU HỎI" : "trục câu hỏi"));
+  .replace(/\bTRỤC\s+T_Q\b/gi, (m) => (m === m.toUpperCase() ? "TRỤC CÂU HỎI" : "trục câu hỏi"))
+  .replace(/[ \t]+([.,;:])/g, "$1")
+  .replace(/[\s;,—-]+$/g, "")
+  .trim();
+
+const plainOverview = computed(() => {
+  const po = report.value?.plain_overview;
+  if (po && po.headline_vi && po.tempo_vi && po.tension_vi && po.action_now_vi) {
+    return po;
+  }
+  const tempoRaw = String(report.value?.overview?.dominant_tempo_vi || "").toLowerCase();
+  const topDay = report.value?.auspicious_windows?.[0]?.date
+    ? formatDateVi(report.value.auspicious_windows[0].date)
+    : "";
+  const dayClause = topDay ? ` Gợi ý ngày thuận gần nhất: ${topDay}.` : "";
+  if (tempoRaw.includes("tiết giảm")) {
+    return {
+      headline_vi: "Thời điểm này hợp làm gọn việc chính và giữ sức bền.",
+      tempo_vi: "Ưu tiên hoàn tất 1–2 việc quan trọng nhất, giảm bớt cam kết dàn trải để không bị quá tải.",
+      tension_vi: "Dễ ôm dồn nhiều việc cùng lúc hoặc tự tạo áp lực phải chốt nhanh khi thông tin chưa đủ.",
+      action_now_vi: `Chọn đúng một việc ưu tiên trong tuần, cắt bớt hai đầu việc chưa cấp thiết và giữ giờ nghỉ đều.${dayClause}`,
+    };
+  }
+  if (tempoRaw.includes("mở rộng") || tempoRaw.includes("tăng tốc")) {
+    return {
+      headline_vi: "Thời điểm này thuận để tiến từng bước chắc chắn.",
+      tempo_vi: "Bạn có đà tốt để thử nghiệm hoặc mở rộng kế hoạch, miễn là chia nhỏ chặng và kiểm tra kết quả.",
+      tension_vi: "Dễ hứng khởi đi nhanh quá đà mà quên đặt giới hạn chi phí hoặc thời gian dự phòng.",
+      action_now_vi: `Bắt đầu một bước thử nhỏ trong 7 ngày, đo phản hồi thực tế rồi mới mở rộng.${dayClause}`,
+    };
+  }
+  return {
+    headline_vi: "Thời điểm này hợp giữ nhịp ổn định và củng cố nền tảng.",
+    tempo_vi: "Không cần đổi hướng gấp; tập trung làm đều đặn những việc đã có kết quả và rà lại kẽ hở.",
+    tension_vi: "Dễ phân tâm trước nhiều luồng ý kiến trái chiều hoặc chờ đợi quá lâu trước khi bắt tay làm.",
+    action_now_vi: `Rà soát lại lịch tuần, chốt một mốc kiểm tra rõ ràng và giữ thói quen làm việc sâu mỗi ngày.${dayClause}`,
+  };
+});
+
+function plainDomainSummary(dom) {
+  if (dom?.plain_summary_vi) return cleanNote(dom.plain_summary_vi);
+  const base = PLAIN_DOMAIN_FALLBACK[dom?.id] || "";
+  if (dom?.id === "thoi_diem_phuong_vi" && report.value?.auspicious_windows?.[0]?.date) {
+    return `${base} Gợi ý ngày thuận gần nhất: ${formatDateVi(report.value.auspicious_windows[0].date)}.`;
+  }
+  return base || "Quan sát thực tế từng bước, ưu tiên sự rõ ràng và giữ nhịp ổn định.";
+}
+
+function handleBeforePrint() {
+  printForceOpen.value = true;
+}
+
+function handleAfterPrint() {
+  printForceOpen.value = false;
+}
+
+function onTier2Toggle(ev) {
+  if (!printForceOpen.value && ev?.target) {
+    tier2Open.value = Boolean(ev.target.open);
+  }
+}
 
 function formatApiError(errBody, status) {
   const detail = errBody?.detail;
@@ -253,8 +328,10 @@ function jumpToTab(tabId) {
   if (tabId) emit("open-page", tabId);
 }
 
-function printOnePage() {
+async function printOnePage() {
   if (typeof window !== "undefined" && typeof window.print === "function") {
+    printForceOpen.value = true;
+    await new Promise((resolve) => setTimeout(resolve, 0));
     window.print();
   }
 }
@@ -478,6 +555,10 @@ watch([personKey, birthDatetime, gender, timezone, ziConvention], ([pk, bd, gd])
 
 onMounted(() => {
   lastPersonSig = `${personKey.value}|${birthDatetime.value}|${gender.value}`;
+  if (typeof window !== "undefined") {
+    window.addEventListener("beforeprint", handleBeforePrint);
+    window.addEventListener("afterprint", handleAfterPrint);
+  }
   if (hasBirth.value) loadConvergence();
 });
 
@@ -485,6 +566,10 @@ onBeforeUnmount(() => {
   reqSeq += 1;
   feedbackEpoch += 1;
   feedbackRunSeq += 1;
+  if (typeof window !== "undefined") {
+    window.removeEventListener("beforeprint", handleBeforePrint);
+    window.removeEventListener("afterprint", handleAfterPrint);
+  }
 });
 </script>
 
@@ -613,80 +698,30 @@ onBeforeUnmount(() => {
     </p>
 
     <template v-if="report">
-      <p v-if="report.adr0042_note" class="ht-adr-note">{{ cleanNote(report.adr0042_note) }}</p>
-      <p v-else-if="isEarlyZiWindow && report.active_convention?.note_vi" class="ht-zi-note">
-        {{ cleanNote(report.active_convention.note_vi) }}
-      </p>
-
-      <!-- ── 2. Thước đo Hội Tụ 3 Trục (SVG nhẹ) + Huy hiệu các môn tham gia ── -->
-      <section class="ht-section ht-axes-section" aria-label="Thước đo Hội Tụ 3 Trục">
+      <!-- ── TẦNG 1: Đọc đời thường (mở sẵn, <= 30 giây hiểu ngay, 0 Hán Việt nghề, 0 câu nhắc máy chủ) ── -->
+      <section class="ht-section ht-tier1-hero" data-tier="1" aria-label="Tóm tắt đời thường">
         <div class="ht-section-head">
-          <h3>Thước đo Hội Tụ 3 Trục</h3>
-          <div class="ht-meta-pills">
-            <span v-if="concordancePct != null" class="ht-overall-badge">
-              Đồng thuận: <strong>{{ concordancePct }}%</strong>
-            </span>
-            <span class="ht-overall-badge">
-              <strong>{{ report.overview?.schools_count || 0 }}</strong> môn tham gia
-            </span>
-            <span
-              v-for="el in (report.overview?.resonant_elements || [])"
-              :key="el"
-              class="ht-el-pill"
-            >
-              Hành cộng hưởng: {{ el }}
-            </span>
-          </div>
+          <h3>{{ plainOverview.headline_vi }}</h3>
+          <span class="ht-tier1-tag">Tóm tắt đời thường</span>
         </div>
-
-        <p v-if="report.overview?.dominant_tempo_vi" class="ht-tempo-line">
-          {{ cleanNote(report.overview.dominant_tempo_vi) }}
-        </p>
-
-        <div class="ht-axes-grid">
-          <div v-for="ax in axesList" :key="ax.key" class="ht-axis-card">
-            <div class="ht-gauge-wrap">
-              <svg class="ht-gauge" viewBox="0 0 76 76" aria-hidden="true">
-                <circle class="ht-gauge-track" cx="38" cy="38" r="30" />
-                <circle
-                  class="ht-gauge-fill"
-                  :class="`ht-gauge-${ax.key}`"
-                  cx="38"
-                  cy="38"
-                  r="30"
-                  :stroke-dasharray="gaugeDash(ax.pct)"
-                />
-              </svg>
-              <div class="ht-gauge-num">
-                <span class="ht-num">{{ ax.pct }}%</span>
-                <span class="ht-code">{{ ax.code }}</span>
-              </div>
-            </div>
-            <div class="ht-axis-body">
-              <div class="ht-axis-title">{{ ax.title }} <small>{{ ax.countLabel }}</small></div>
-              <p class="ht-axis-sub">{{ ax.subtitle }}</p>
-              <p v-if="ax.summary" class="ht-axis-summary">{{ ax.summary }}</p>
-            </div>
+        <div class="ht-tier1-grid">
+          <div class="ht-tier1-card">
+            <span class="ht-tier1-kicker">1 · Nhịp thực tế lúc này</span>
+            <p>{{ plainOverview.tempo_vi }}</p>
           </div>
-        </div>
-
-        <div v-if="includedSchools.length" class="ht-schools-bar" aria-label="Các môn tham gia">
-          <button
-            v-for="scId in includedSchools"
-            :key="scId"
-            type="button"
-            class="ht-school-badge"
-            :disabled="!schoolTab(scId)"
-            @click="jumpToTab(schoolTab(scId))"
-          >
-            <span class="ht-school-dot" :class="`dot-${schoolAxis(scId)}`" aria-hidden="true"></span>
-            <span>{{ schoolLabel(scId) }}</span>
-          </button>
+          <div class="ht-tier1-card">
+            <span class="ht-tier1-kicker">2 · Chỗ dễ căng hoặc vấp</span>
+            <p>{{ plainOverview.tension_vi }}</p>
+          </div>
+          <div class="ht-tier1-card ht-tier1-card-action">
+            <span class="ht-tier1-kicker">3 · Một việc làm ngay</span>
+            <p>{{ plainOverview.action_now_vi }}</p>
+          </div>
         </div>
       </section>
 
-      <!-- ── 3. Lưới 5 Mặt Đời Sống + trích cổ tịch Tháp 12 Tầng + Dấu Ấn Ứng Nghiệm ── -->
-      <section class="ht-section" aria-label="Năm mặt đời sống">
+      <!-- ── 5 Mặt Đời Sống (Tầng 1 lời thường mở sẵn + Tầng 3 nguyên văn sách cổ mặc định ĐÓNG) ── -->
+      <section class="ht-section" data-tier="1" aria-label="Năm mặt đời sống">
         <div class="ht-section-head">
           <h3>5 Mặt Đời Sống</h3>
           <span class="ht-count-meta">{{ visibleDomains.length }} / {{ DOMAIN_ORDER.length }} mặt</span>
@@ -702,7 +737,7 @@ onBeforeUnmount(() => {
               <div>
                 <h4>{{ dom.title_vi }}</h4>
                 <span class="ht-facet-axis">
-                  {{ (dom.agreeing_schools || []).map(schoolLabel).join(" · ") || "Tổng hợp nền" }}
+                  Đối chiếu: {{ (dom.agreeing_schools || []).map(schoolLabel).join(" · ") || "Tổng hợp nền" }}
                 </span>
               </div>
               <button
@@ -715,20 +750,24 @@ onBeforeUnmount(() => {
               </button>
             </div>
 
-            <p class="ht-facet-summary">{{ cleanNote(dom.summary_vi) }}</p>
+            <p class="ht-facet-summary">{{ plainDomainSummary(dom) }}</p>
 
-            <div v-if="(dom.citations || []).length" class="ht-cite-wrap">
+            <!-- Tầng 3: Ngăn kéo học thuật mặc định ĐÓNG -->
+            <div v-if="(dom.citations || []).length" class="ht-cite-wrap" data-tier="3">
               <button
                 type="button"
                 class="ht-cite-toggle no-print"
-                :aria-expanded="Boolean(openCitations[dom.id])"
+                :aria-expanded="Boolean(openCitations[dom.id] || printForceOpen)"
                 @click="toggleCitations(dom.id)"
               >
                 <BookOpen :size="14" aria-hidden="true" />
-                <span>{{ openCitations[dom.id] ? "Ẩn trích sách cổ" : `Mở câu trích cổ tịch (${dom.citations.length})` }}</span>
+                <span>{{ openCitations[dom.id] ? "Ẩn nguyên văn sách cổ" : `Xem nguyên văn sách cổ (${dom.citations.length})` }}</span>
               </button>
 
-              <div v-show="openCitations[dom.id]" class="ht-cite-box">
+              <div v-show="openCitations[dom.id] || printForceOpen" class="ht-cite-box">
+                <p v-if="dom.summary_vi" class="ht-cite-tech-note">
+                  <strong>Ghi chú đối chiếu:</strong> {{ cleanNote(dom.summary_vi) }}
+                </p>
                 <blockquote
                   v-for="(c, ci) in dom.citations"
                   :key="`${dom.id}-c-${c.card_id || ci}`"
@@ -745,7 +784,7 @@ onBeforeUnmount(() => {
               </div>
             </div>
 
-            <!-- 5. Dấu Ấn Ứng Nghiệm 1 chạm -->
+            <!-- Dấu Ấn Ứng Nghiệm 1 chạm -->
             <div class="ht-feedback-bar no-print" role="group" :aria-label="`Dấu ấn ứng nghiệm cho ${dom.title_vi}`">
               <span class="ht-fb-label">Ứng nghiệm:</span>
               <button
@@ -792,72 +831,174 @@ onBeforeUnmount(() => {
         </p>
       </section>
 
-      <!-- ── 4. Bàn Phân Xử Chỗ Khác Biệt + 3 Đòn Bẩy Hành Động + 3 Ngày Trạch Nhật ── -->
-      <div class="ht-bottom-grid">
-        <section class="ht-section ht-arb-card" aria-label="Bàn Phân Xử Chỗ Khác Biệt">
-          <div class="ht-section-head">
-            <h3><Scale :size="16" aria-hidden="true" /> Bàn Phân Xử Chỗ Khác Biệt</h3>
-          </div>
-          <ul v-if="(report.divergences || []).length" class="ht-arb-list">
-            <li v-for="(it, idx) in report.divergences" :key="`arb-${idx}`" class="ht-arb-item">
-              <div class="ht-arb-topic">
-                <strong>{{ cleanNote(it.chu_de) }}</strong>
-              </div>
-              <div class="ht-arb-pair">
-                <span>{{ cleanNote(it.goc_nhin_a) }}</span>
-                <span>{{ cleanNote(it.goc_nhin_b) }}</span>
-              </div>
-              <p v-if="it.ly_do" class="ht-arb-desc">{{ cleanNote(it.ly_do) }}</p>
-              <p v-if="it.cach_dung" class="ht-arb-res"><strong>Cách dùng:</strong> {{ cleanNote(it.cach_dung) }}</p>
-            </li>
-          </ul>
-          <p v-else class="ht-muted">Các môn đang xét không có chỗ lệch đáng kể cần phân xử.</p>
-        </section>
+      <!-- ── TẦNG 2: Vì sao lại nhận định vậy? (mặc định ĐÓNG, mở khi cần đối chiếu 12 môn & 3 trục) ── -->
+      <details
+        class="ht-tier2-details"
+        data-tier="2"
+        :open="tier2Open || printForceOpen"
+        @toggle="onTier2Toggle"
+      >
+        <summary class="ht-tier2-summary">
+          <span class="ht-tier2-title-wrap">
+            <strong>Vì sao lại nhận định vậy?</strong>
+            <span class="ht-tier2-sub">Xem đối chiếu 12 môn, 3 trục thời gian, chỗ khác biệt, 3 việc gợi ý &amp; 3 ngày thuận</span>
+          </span>
+          <ChevronDown :size="18" class="ht-tier2-chevron" aria-hidden="true" />
+        </summary>
 
-        <section class="ht-section ht-lever-card" aria-label="Ba Đòn Bẩy Hành Động">
-          <div class="ht-section-head">
-            <h3><Compass :size="16" aria-hidden="true" /> 3 Đòn Bẩy Hành Động</h3>
-          </div>
-          <ol v-if="(report.actions || []).length" class="ht-lever-list">
-            <li v-for="lv in report.actions" :key="`lv-${lv.so}`" class="ht-lever-item">
-              <div class="ht-lever-head">
-                <span class="ht-lever-rank">{{ lv.so }}</span>
-                <strong>{{ lv.can_cu_phai }}</strong>
-              </div>
-              <p class="ht-do"><span>Nên làm:</span> {{ lv.viec_nen_lam }}</p>
-              <p class="ht-avoid"><span>Nên tránh:</span> {{ lv.viec_nen_tranh }}</p>
-            </li>
-          </ol>
-          <p v-else class="ht-muted">Chưa có gợi ý hành động cụ thể.</p>
-        </section>
-      </div>
+        <div class="ht-tier2-body">
+          <p v-if="report.adr0042_note" class="ht-adr-note">{{ cleanNote(report.adr0042_note) }}</p>
+          <p v-else-if="isEarlyZiWindow && report.active_convention?.note_vi" class="ht-zi-note">
+            {{ cleanNote(report.active_convention.note_vi) }}
+          </p>
 
-      <section class="ht-section ht-days-section" aria-label="3 Ngày Trạch Nhật Thuận trong 14 ngày tới">
-        <div class="ht-section-head">
-          <h3><CalendarCheck :size="16" aria-hidden="true" /> 3 Ngày Trạch Nhật Thuận (14 ngày tới)</h3>
-        </div>
-        <div v-if="(report.auspicious_windows || []).length" class="ht-days-grid">
-          <article v-for="day in report.auspicious_windows" :key="day.date" class="ht-day-card">
-            <div class="ht-day-top">
-              <strong>{{ formatDateVi(day.date) }}</strong>
-              <span v-if="day.score != null" class="ht-day-score">{{ day.score }}/100</span>
+          <!-- Thước đo Hội Tụ 3 Trục (SVG nhẹ) + Huy hiệu các môn tham gia -->
+          <section class="ht-section ht-axes-section" aria-label="Thước đo Hội Tụ 3 Trục">
+            <div class="ht-section-head">
+              <h3>Thước đo Hội Tụ 3 Trục</h3>
+              <div class="ht-meta-pills">
+                <span v-if="concordancePct != null" class="ht-overall-badge">
+                  Đồng thuận: <strong>{{ concordancePct }}%</strong>
+                </span>
+                <span class="ht-overall-badge">
+                  <strong>{{ report.overview?.schools_count || 0 }}</strong> môn tham gia
+                </span>
+                <span
+                  v-for="el in (report.overview?.resonant_elements || [])"
+                  :key="el"
+                  class="ht-el-pill"
+                >
+                  Hành cộng hưởng: {{ el }}
+                </span>
+              </div>
             </div>
-            <div class="ht-day-cc">
-              {{ day.can_chi_day }}
-              <span v-if="day.lunar_label"> · {{ day.lunar_label }}</span>
+
+            <p v-if="report.overview?.dominant_tempo_vi" class="ht-tempo-line">
+              {{ cleanNote(report.overview.dominant_tempo_vi) }}
+            </p>
+
+            <div class="ht-axes-grid">
+              <div v-for="ax in axesList" :key="ax.key" class="ht-axis-card">
+                <div class="ht-gauge-wrap">
+                  <svg class="ht-gauge" viewBox="0 0 76 76" aria-hidden="true">
+                    <circle class="ht-gauge-track" cx="38" cy="38" r="30" />
+                    <circle
+                      class="ht-gauge-fill"
+                      :class="`ht-gauge-${ax.key}`"
+                      cx="38"
+                      cy="38"
+                      r="30"
+                      :stroke-dasharray="gaugeDash(ax.pct)"
+                    />
+                  </svg>
+                  <div class="ht-gauge-num">
+                    <span class="ht-num">{{ ax.pct }}%</span>
+                    <span class="ht-code">{{ ax.code }}</span>
+                  </div>
+                </div>
+                <div class="ht-axis-body">
+                  <div class="ht-axis-title">{{ ax.title }} <small>{{ ax.countLabel }}</small></div>
+                  <p class="ht-axis-sub">{{ ax.subtitle }}</p>
+                  <p v-if="ax.summary" class="ht-axis-summary">{{ cleanNote(ax.summary) }}</p>
+                </div>
+              </div>
             </div>
-            <p class="ht-day-note">
-              <span v-if="day.truc">Trực {{ day.truc }}</span>
-              <span v-if="day.hoang_hac"> · {{ day.hoang_hac }}</span>
-            </p>
-            <p v-if="day.owner_note" class="ht-day-note">{{ day.owner_note }}</p>
-            <p v-if="(day.flags_ky || []).length" class="ht-day-caveat">
-              Lưu ý: {{ day.flags_ky.join(" · ") }}
-            </p>
-          </article>
+
+            <div v-if="includedSchools.length" class="ht-schools-bar" aria-label="Các môn tham gia">
+              <button
+                v-for="scId in includedSchools"
+                :key="scId"
+                type="button"
+                class="ht-school-badge"
+                :disabled="!schoolTab(scId)"
+                @click="jumpToTab(schoolTab(scId))"
+              >
+                <span class="ht-school-dot" :class="`dot-${schoolAxis(scId)}`" aria-hidden="true"></span>
+                <span>{{ schoolLabel(scId) }}</span>
+              </button>
+            </div>
+          </section>
+
+          <section v-if="visibleDomains.length" class="ht-section" aria-label="Chi tiết đối chiếu theo 5 mặt">
+            <div class="ht-section-head">
+              <h3>Chi tiết đối chiếu chuyên môn</h3>
+            </div>
+            <div class="ht-tech-grid">
+              <div v-for="dom in visibleDomains" :key="`${dom.id}-tech`" class="ht-tech-row">
+                <strong>{{ dom.title_vi }}</strong>
+                <p>{{ cleanNote(dom.summary_vi) }}</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Bàn Phân Xử Chỗ Khác Biệt + 3 Đòn Bẩy Hành Động + 3 Ngày Trạch Nhật -->
+          <div class="ht-bottom-grid">
+            <section class="ht-section ht-arb-card" aria-label="Bàn Phân Xử Chỗ Khác Biệt">
+              <div class="ht-section-head">
+                <h3><Scale :size="16" aria-hidden="true" /> Bàn Phân Xử Chỗ Khác Biệt</h3>
+              </div>
+              <ul v-if="(report.divergences || []).length" class="ht-arb-list">
+                <li v-for="(it, idx) in report.divergences" :key="`arb-${idx}`" class="ht-arb-item">
+                  <div class="ht-arb-topic">
+                    <strong>{{ cleanNote(it.chu_de) }}</strong>
+                  </div>
+                  <div class="ht-arb-pair">
+                    <span>{{ cleanNote(it.goc_nhin_a) }}</span>
+                    <span>{{ cleanNote(it.goc_nhin_b) }}</span>
+                  </div>
+                  <p v-if="it.ly_do" class="ht-arb-desc">{{ cleanNote(it.ly_do) }}</p>
+                  <p v-if="it.cach_dung" class="ht-arb-res"><strong>Cách dùng:</strong> {{ cleanNote(it.cach_dung) }}</p>
+                </li>
+              </ul>
+              <p v-else class="ht-muted">Các môn đang xét không có chỗ lệch đáng kể cần phân xử.</p>
+            </section>
+
+            <section class="ht-section ht-lever-card" aria-label="Ba Đòn Bẩy Hành Động">
+              <div class="ht-section-head">
+                <h3><Compass :size="16" aria-hidden="true" /> 3 Đòn Bẩy Hành Động</h3>
+              </div>
+              <ol v-if="(report.actions || []).length" class="ht-lever-list">
+                <li v-for="lv in report.actions" :key="`lv-${lv.so}`" class="ht-lever-item">
+                  <div class="ht-lever-head">
+                    <span class="ht-lever-rank">{{ lv.so }}</span>
+                    <strong>{{ lv.can_cu_phai }}</strong>
+                  </div>
+                  <p class="ht-do"><span>Nên làm:</span> {{ lv.viec_nen_lam }}</p>
+                  <p class="ht-avoid"><span>Nên tránh:</span> {{ lv.viec_nen_tranh }}</p>
+                </li>
+              </ol>
+              <p v-else class="ht-muted">Chưa có gợi ý hành động cụ thể.</p>
+            </section>
+          </div>
+
+          <section class="ht-section ht-days-section" aria-label="3 Ngày Trạch Nhật Thuận trong 14 ngày tới">
+            <div class="ht-section-head">
+              <h3><CalendarCheck :size="16" aria-hidden="true" /> 3 Ngày Trạch Nhật Thuận (14 ngày tới)</h3>
+            </div>
+            <div v-if="(report.auspicious_windows || []).length" class="ht-days-grid">
+              <article v-for="day in report.auspicious_windows" :key="day.date" class="ht-day-card">
+                <div class="ht-day-top">
+                  <strong>{{ formatDateVi(day.date) }}</strong>
+                  <span v-if="day.score != null" class="ht-day-score">{{ day.score }}/100</span>
+                </div>
+                <div class="ht-day-cc">
+                  {{ day.can_chi_day }}
+                  <span v-if="day.lunar_label"> · {{ day.lunar_label }}</span>
+                </div>
+                <p class="ht-day-note">
+                  <span v-if="day.truc">Trực {{ day.truc }}</span>
+                  <span v-if="day.hoang_hac"> · {{ day.hoang_hac }}</span>
+                </p>
+                <p v-if="day.owner_note" class="ht-day-note">{{ day.owner_note }}</p>
+                <p v-if="(day.flags_ky || []).length" class="ht-day-caveat">
+                  Lưu ý: {{ day.flags_ky.join(" · ") }}
+                </p>
+              </article>
+            </div>
+            <p v-else class="ht-muted">Chưa có dữ liệu lịch Trạch Nhật 14 ngày tới.</p>
+          </section>
         </div>
-        <p v-else class="ht-muted">Chưa có dữ liệu lịch Trạch Nhật 14 ngày tới.</p>
-      </section>
+      </details>
 
       <section v-if="savedList.length" class="ht-section ht-history-section no-print" aria-label="Dấu ấn ứng nghiệm đã lưu">
         <div class="ht-section-head">
@@ -1059,6 +1200,128 @@ onBeforeUnmount(() => {
   padding: 10px 12px;
   margin: 0;
   font-size: 0.88rem;
+}
+.ht-tier1-hero {
+  border-color: var(--read-border-strong);
+  background: var(--read-surface-elevated);
+}
+.ht-tier1-tag {
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--read-jade);
+  background: var(--read-note-bg);
+  color: var(--read-jade-soft);
+}
+.ht-tier1-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+@media (max-width: 820px) {
+  .ht-tier1-grid { grid-template-columns: 1fr; }
+}
+.ht-tier1-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--read-border);
+  background: var(--read-bg-soft);
+}
+.ht-tier1-card-action {
+  border-color: var(--read-jade);
+  background: var(--read-note-bg);
+}
+.ht-tier1-kicker {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--read-han);
+  letter-spacing: 0.02em;
+}
+.ht-tier1-card-action .ht-tier1-kicker { color: var(--read-jade-soft); }
+.ht-tier1-card p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.52;
+  color: var(--read-text);
+}
+.ht-tier2-details {
+  border: 1px solid var(--read-border-strong);
+  border-radius: 12px;
+  background: var(--read-surface);
+  box-shadow: var(--read-shadow-card);
+  overflow: hidden;
+}
+.ht-tier2-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 16px;
+  cursor: pointer;
+  color: var(--read-heading);
+  background: var(--read-surface-elevated);
+}
+.ht-tier2-summary::-webkit-details-marker { display: none; }
+.ht-tier2-summary:focus-visible {
+  outline: 2px solid var(--read-han);
+  outline-offset: -2px;
+}
+.ht-tier2-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.ht-tier2-title-wrap strong {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--read-heading);
+}
+.ht-tier2-sub {
+  font-size: 0.8rem;
+  color: var(--read-text-dim);
+}
+.ht-tier2-chevron {
+  flex: 0 0 auto;
+  color: var(--read-han);
+  transition: transform 160ms var(--ease-out-quart);
+}
+.ht-tier2-details[open] .ht-tier2-chevron { transform: rotate(180deg); }
+.ht-tier2-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 14px 16px 16px;
+  border-top: 1px solid var(--read-border);
+}
+.ht-tech-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 10px;
+}
+.ht-tech-row {
+  padding: 9px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--read-border);
+  background: var(--read-bg-soft);
+  font-size: 0.83rem;
+}
+.ht-tech-row strong { display: block; color: var(--read-heading); margin-bottom: 3px; }
+.ht-tech-row p { margin: 0; color: var(--read-text-soft); line-height: 1.45; }
+.ht-cite-tech-note {
+  margin: 0;
+  padding: 7px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--read-border);
+  background: var(--read-bg-soft);
+  font-size: 0.8rem;
+  color: var(--read-text-soft);
+  line-height: 1.45;
 }
 .ht-adr-note,
 .ht-zi-note {
@@ -1402,6 +1665,10 @@ onBeforeUnmount(() => {
   }
   .ht-cite-box { display: block !important; }
   .ht-cite-item { margin-bottom: 4px !important; }
+  .ht-tier2-details { border: none !important; box-shadow: none !important; }
+  .ht-tier2-summary { display: none !important; }
+  .ht-tier2-body { padding: 0 !important; border-top: none !important; }
+  .ht-tier1-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
   .ht-gauge-track { stroke: #d8cfc0 !important; }
   .ht-gauge-t_0 { stroke: #6e4f12 !important; }
   .ht-gauge-t_query { stroke: #1f5946 !important; }

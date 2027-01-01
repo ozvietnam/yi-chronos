@@ -299,3 +299,77 @@ it("gỡ tiền tố ADR-0042: nếu phản hồi cũ gửi về và đổi sang
   expect(host.querySelector(".ht-adr-note")?.textContent).toContain("Lưu ý đối chiếu: lực nâng đỡ đạt 84.5%");
   expect(host.textContent).not.toContain("ADR-0042");
 });
+
+it("decisions/0052: Tầng 1 mở sẵn đời thường (0 Hán Việt nghề/0 %/0 câu máy chủ), Tầng 2 và Tầng 3 mặc định đóng", async () => {
+  vi.stubGlobal("fetch", vi.fn(() => tra({
+    ...MOCK_REPORT,
+    adr0042_note: "ADR-0042: lực nâng đỡ đạt 84.5% (>= 80%).",
+    domains: {
+      ...MOCK_REPORT.domains,
+      su_nghiep: {
+        ...MOCK_REPORT.domains.su_nghiep,
+        summary_vi: "Trụ ngày ổn định; KHÔNG tự ý đổi dụng thần đã tính của máy chủ.",
+        citations: [
+          {
+            card_id: "BT-01",
+            school: "bat_tu",
+            cts_urn: "urn:yi:bat-tu:01",
+            epistemic_tier: "TIER_B_MEASURED_CORPUS",
+            statement_vi: "Giữ gốc vững trước khi phát. Khi chạm biên ngoại lệ, KHÔNG tự ý đổi dụng thần đã tính của máy chủ.",
+            is_reversed: false,
+          },
+        ],
+      },
+    },
+  })));
+  await mountPanel();
+
+  const tier1Text = Array.from(host.querySelectorAll('[data-tier="1"]'))
+    .map((el) => {
+      const clone = el.cloneNode(true);
+      clone.querySelectorAll('[data-tier="3"]').forEach((n) => n.remove());
+      return clone.textContent;
+    })
+    .join(" ");
+  expect(tier1Text).toContain("Thời điểm này hợp giữ nhịp ổn định");
+  expect(tier1Text).toContain("1 · Nhịp thực tế lúc này");
+  expect(tier1Text).toContain("2 · Chỗ dễ căng hoặc vấp");
+  expect(tier1Text).toContain("3 · Một việc làm ngay");
+  expect(tier1Text).toContain("31/12/2026");
+
+  for (const banned of [
+    "Trụ ngày",
+    "Cung Tài",
+    "Kiêu Thần",
+    "Thực Thần",
+    "Dụng Thần",
+    "75%",
+    "84.5%",
+    "lực nâng đỡ",
+    "KHÔNG tự ý đổi dụng thần",
+    "máy chủ",
+    "ADR-0042",
+    "Giữ gốc vững trước khi phát",
+  ]) {
+    expect(tier1Text).not.toContain(banned);
+  }
+
+  // Tầng 1 chỉ hiện plain summary, KHÔNG bung nguyên văn citations khi chưa bấm
+  const citeBox = host.querySelector(".ht-cite-box");
+  expect(citeBox?.style?.display).toBe("none");
+
+  // Tầng 2 mặc định ĐÓNG
+  const tier2 = host.querySelector("details.ht-tier2-details");
+  expect(tier2).not.toBeNull();
+  expect(tier2.hasAttribute("open")).toBe(false);
+
+  // Mở Tầng 3 citations cũng không còn câu nhắc máy chủ hoặc dấu câu thừa
+  host.querySelector(".ht-cite-toggle").click();
+  await flush();
+  const citeText = host.querySelector(".ht-cite-box").textContent;
+  expect(citeText).toContain("Giữ gốc vững trước khi phát");
+  expect(citeText).toContain("Trụ ngày ổn định");
+  expect(citeText).not.toContain("KHÔNG tự ý đổi dụng thần");
+  expect(citeText).not.toContain("máy chủ");
+  expect(citeText).not.toContain("ổn định;");
+});
