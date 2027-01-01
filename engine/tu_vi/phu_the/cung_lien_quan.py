@@ -102,13 +102,16 @@ def _compute_current_age(la_so: dict, birth_year: int | None = None) -> int | No
     try:
         if isinstance(birth_year, bool):
             return None
-        if birth_year is None:
+        if birth_year is None or birth_year == 0:
             raw_birth = la_so.get("birth")
             birth_year = (raw_birth.get("year") if isinstance(raw_birth, dict) else None) or la_so.get("birth_year")
         if birth_year is None or isinstance(birth_year, bool):
             return None
+        y = int(birth_year)
+        if y <= 0:
+            return None
         from ..from_birth import nam_am_lich_hien_tai
-        return nam_am_lich_hien_tai() - int(birth_year) + 1
+        return nam_am_lich_hien_tai() - y + 1
     except Exception:
         pass
     return None

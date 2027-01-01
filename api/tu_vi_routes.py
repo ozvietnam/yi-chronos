@@ -1208,7 +1208,7 @@ def yi_tuvi_cung_phu_the_bac_phai(req: _AnalyzeRequest, request: Request) -> dic
     birth_year = None
     try:
         from engine.tu_vi.from_birth import nam_am_lich
-        birth_year = nam_am_lich(person.birth_datetime_local, getattr(person, "timezone", None))
+        birth_year = nam_am_lich(str(person.birth_datetime_local or "").strip(), getattr(person, "timezone", None))
     except Exception:
         pass
     cross_ref = cung_lien_quan(la_so, gender=gender, birth_year=birth_year)

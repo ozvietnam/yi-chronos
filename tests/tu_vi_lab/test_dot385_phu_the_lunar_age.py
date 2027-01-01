@@ -27,6 +27,12 @@ def test_compute_current_age_dung_nam_am_va_chan_bool(monkeypatch: pytest.Monkey
     assert clq._compute_current_age({"birth_year": 1989}) == 38
     assert clq._compute_current_age({"birth": {"year": 1991}}) == 36
     assert clq._compute_current_age({"birth": "malformed", "birth_year": 1990}) == 37
+    assert clq._compute_current_age({"birth": None, "birth_year": 1990}) == 37
+    assert clq._compute_current_age({"birth": None}) is None
+    assert clq._compute_current_age({}, birth_year=0) is None
+    assert clq._compute_current_age({"birth": {"year": 1990}}, birth_year=0) == 37
+    assert clq._compute_current_age({"birth_year": 0}) is None
+    assert clq._compute_current_age({}, birth_year=-5) is None
     assert clq._compute_current_age({}, birth_year=True) is None
     assert clq._compute_current_age({"birth_year": False}) is None
     assert clq._compute_current_age({}, birth_year=False) is None
@@ -49,7 +55,7 @@ def test_bac_phai_endpoint_dung_nam_am_va_mui_gio(monkeypatch: pytest.MonkeyPatc
     _pin_now(monkeypatch, "2027-01-01T22:00")
     person = SimpleNamespace(
         person_key="demo",
-        birth_datetime_local="1990-01-15T10:00",
+        birth_datetime_local=" 1990-01-15T10:00 ",
         gender="nam",
         timezone="Asia/Tokyo",
     )
