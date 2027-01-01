@@ -72,10 +72,11 @@ def ghi_thang_nhuan(la_so: dict, thang: int, nhuan: bool) -> dict:
 
 
 def normalize_aware_birth_local(birth_datetime_local: str, timezone: str = "Asia/Ho_Chi_Minh") -> str:
-    """Chuyển chuỗi ISO có offset (`Z`, `+09:00`...) về giờ địa phương naive tại `timezone`.
+    """Chuyển chuỗi ISO có offset (`Z`, `z`, `+09:00`...) về giờ địa phương naive tại `timezone`.
 
-    Giữ nguyên chuỗi naive, và giữ nguyên mốc `+07:00` lịch sử VN (12/1942, 1943–1975) do
-    `core.doi_gio.gio_chuan()` đã lùi sẵn (tránh `ZoneInfo('Asia/Ho_Chi_Minh')` nhảy +1h/+2h).
+    Giữ nguyên chuỗi naive. Với mốc lịch sử VN (12/1942, 1943–1975) có offset tường minh bất kỳ,
+    đưa thẳng về `+07:00` khớp `core.doi_gio.gio_chuan()` (tránh `ZoneInfo('Asia/Ho_Chi_Minh')`
+    nhảy +1h/+2h và tránh lùi đúp mốc `+07:00` đã chuẩn hóa).
     """
     from datetime import timedelta
     from datetime import timezone as _tz
@@ -83,23 +84,35 @@ def normalize_aware_birth_local(birth_datetime_local: str, timezone: str = "Asia
     from core import doi_gio
 
     raw = str(birth_datetime_local or "").strip().replace(" ", "T")
+    if raw.endswith(("Z", "z")):
+        raw = raw[:-1] + "+00:00"
     try:
-        parsed = _dt.fromisoformat(raw.replace("Z", "+00:00"))
+        parsed = _dt.fromisoformat(raw)
     except ValueError:
         return birth_datetime_local
     if parsed.tzinfo is None:
         return birth_datetime_local
     tz_in = str(timezone or "Asia/Ho_Chi_Minh").strip()
-    naive_probe = parsed.replace(tzinfo=None)
-    is_vn_hist = doi_gio.o_viet_nam(tz_in) and (
-        doi_gio.nam_co_doi_gio(naive_probe.year) or (naive_probe.year == 1942 and naive_probe.month == 12)
+    tz_low = tz_in.lower()
+    vn_alias = {
+        "asia/ho_chi_minh": "Asia/Ho_Chi_Minh",
+        "asia/saigon": "Asia/Saigon",
+        "etc/gmt-7": "Etc/GMT-7",
+        "etc/gmt-8": "Etc/GMT-8",
+    }
+    tz_canon = vn_alias.get(tz_low, tz_in)
+    gmt7_dt = parsed.astimezone(_tz(timedelta(hours=7)))
+    vn_probe = gmt7_dt.replace(tzinfo=None)
+    is_vn_hist = doi_gio.o_viet_nam(tz_canon) and (
+        doi_gio.nam_co_doi_gio(vn_probe.year) or (vn_probe.year == 1942 and vn_probe.month == 12)
     )
-    if is_vn_hist and parsed.utcoffset() == timedelta(hours=7):
-        return birth_datetime_local
-    if tz_in.lower() == "etc/gmt-8" and not is_vn_hist:
+    if is_vn_hist:
+        return gmt7_dt.isoformat(timespec="seconds")
+    if tz_low == "etc/gmt-8":
         return parsed.astimezone(_tz(timedelta(hours=8))).replace(tzinfo=None).isoformat(timespec="seconds")
+    naive_probe = parsed.replace(tzinfo=None)
     try:
-        tz_obj = ZoneInfo(doi_gio.mui_dung(naive_probe, tz_in))
+        tz_obj = ZoneInfo(doi_gio.mui_dung(naive_probe, tz_canon))
         return parsed.astimezone(tz_obj).replace(tzinfo=None).isoformat(timespec="seconds")
     except (ZoneInfoNotFoundError, ValueError, KeyError) as exc:
         raise ValueError(f"Múi giờ không hợp lệ: {tz_in!r}") from exc

@@ -6,10 +6,13 @@ dấu `+07:00` lịch sử VN (1943–1975) do `core.doi_gio.gio_chuan()` đã l
 """
 from __future__ import annotations
 
+import pytest
+
 from core import doi_gio
 from engine.tu_vi.from_birth import (
     cast_chieu_dom_from_birth,
     cast_la_so_from_birth,
+    nam_am_lich,
     normalize_aware_birth_local,
 )
 from engine.tu_vi.song_la_gio_ty import dung_song_la_da_ty, la_khung_da_ty
@@ -61,11 +64,14 @@ def test_aware_utc_and_offset_match_tokyo_and_etc_gmt8() -> None:
     assert c_z == c_local
 
     assert normalize_aware_birth_local("1990-08-14T11:50+09:00", "Etc/GMT-8") == "1990-08-14T10:50:00"
+    assert normalize_aware_birth_local("1990-08-14T16:30z", "Asia/Ho_Chi_Minh") == "1990-08-14T23:30:00"
+    assert normalize_aware_birth_local("2026-01-01T10:30:00.123456Z", "Asia/Ho_Chi_Minh") == "2026-01-01T17:30:00"
 
 
 def test_song_la_da_ty_detects_aware_utc_night_zi() -> None:
     # 16:30Z = 23:30 Asia/Ho_Chi_Minh (khung Dạ Tý)
     assert la_khung_da_ty("1990-08-14T16:30Z", timezone="Asia/Ho_Chi_Minh") is True
+    assert la_khung_da_ty("1990-08-14T16:30z", timezone="Asia/Ho_Chi_Minh") is True
     res_z = dung_song_la_da_ty(birth_datetime_local="1990-08-14T16:30Z", timezone="Asia/Ho_Chi_Minh")
     res_local = dung_song_la_da_ty(birth_datetime_local="1990-08-14T23:30:00", timezone="Asia/Ho_Chi_Minh")
     assert res_z["la_a"]["chinh_tinh"] == res_local["la_a"]["chinh_tinh"]
@@ -81,3 +87,40 @@ def test_preserves_adr0040_historical_vn_plus07_stamp() -> None:
     c_raw = cast_la_so_from_birth(birth_datetime_local="1970-06-15T07:30:00", timezone="Etc/GMT-8", gender="nam")
     assert c_shifted["hour_branch"] == "Mão"
     assert c_shifted == c_raw
+
+    # 12/1942 +07:00 giữ nguyên không lùi đúp
+    assert normalize_aware_birth_local("1942-12-31T23:30:00+07:00", "Asia/Ho_Chi_Minh") == "1942-12-31T23:30:00+07:00"
+
+
+def test_historical_vn_aware_utc_matches_doi_gio_zero_regression() -> None:
+    # Giao thừa 1970: 15:30Z = 22:30+07:00 (còn năm Kỷ Dậu 1969, giờ Hợi)
+    assert nam_am_lich("1970-02-05T15:30Z", "Asia/Ho_Chi_Minh") == 1969
+    c_tet = cast_la_so_from_birth(birth_datetime_local="1970-02-05T15:30Z", timezone="Asia/Ho_Chi_Minh", gender="nam")
+    assert c_tet["year_stem"] == "Kỷ" and c_tet["year_branch"] == "Dậu" and c_tet["hour_branch"] == "Hợi"
+
+    # 23:30Z -> 06:30+07:00 Mão; 16:30Z -> 23:30+07:00 Dạ Tý
+    c_mao = cast_la_so_from_birth(birth_datetime_local="1970-06-14T23:30Z", timezone="Asia/Ho_Chi_Minh", gender="nam")
+    assert c_mao["hour_branch"] == "Mão"
+    assert la_khung_da_ty("1970-06-14T16:30Z", timezone="Asia/Ho_Chi_Minh") is True
+    assert la_khung_da_ty("1975-06-12T16:30Z", timezone="Etc/GMT-8") is True
+
+    # Biên 1955-06-30T17:30Z + Etc/GMT-8 -> 1955-07-01T00:30+07:00 Tý
+    c_55 = cast_la_so_from_birth(birth_datetime_local="1955-06-30T17:30Z", timezone="Etc/GMT-8", gender="nam")
+    assert c_55["hour_branch"] == "Tý"
+
+    # Hà Nội 1970 +00:00 không bị nhảy +1h; chữ thường etc/gmt-8 cũng chuẩn về +07:00
+    assert normalize_aware_birth_local("1970-06-15T00:30Z", "etc/gmt-8") == "1970-06-15T07:30:00+07:00"
+    c_hn = cast_la_so_from_birth(
+        birth_datetime_local="1970-06-15T00:30Z",
+        timezone="Asia/Ho_Chi_Minh",
+        birth_province="Hà Nội",
+        gender="nam",
+    )
+    assert c_hn["hour_branch"] == "Thìn"
+
+
+def test_naive_and_invalid_timezone_edge_cases() -> None:
+    assert normalize_aware_birth_local("1990-08-14", "Asia/Ho_Chi_Minh") == "1990-08-14"
+    assert normalize_aware_birth_local("1990-08-14 10:30", "Asia/Ho_Chi_Minh") == "1990-08-14 10:30"
+    with pytest.raises(ValueError):
+        normalize_aware_birth_local("1990-08-14T03:50Z", "Invalid/Zone")
