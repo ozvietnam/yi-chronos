@@ -92,4 +92,83 @@ describe("ChieuDomKinhPanel — sao chép tóm tắt không PII (Đợt 256)", (
       activePersonId.value = prevActive;
     }
   });
+
+  it("tự nạp lại và bỏ qua phản hồi cast về trễ khi đổi người hoặc múi giờ ADR-0040 (Đợt 294)", async () => {
+    let thaCu;
+    const castCalls = [];
+    const { persons, activePersonId } = await import("../stores/profileStore.js");
+    const { nhoMui } = await import("../lib/dongHo.js");
+    const prevPersons = persons.value;
+    const prevActive = activePersonId.value;
+    try {
+      vi.stubGlobal("fetch", vi.fn(async (url, opt = {}) => {
+        const u = String(url);
+        const b = opt.body ? JSON.parse(opt.body) : {};
+        if (u.includes("/chieu-dom-kinh/cast")) {
+          castCalls.push(b);
+          if (b.birth_datetime_local === "1970-06-15T01:30" && b.timezone === "Etc/GMT-8") {
+            return new Promise((res) => {
+              thaCu = () => {
+                const payload = { status: "ok", menh_branch: "Tý", stars: { "Tử": "Tý" } };
+                res({ ok: true, status: 200, json: async () => payload, text: async () => JSON.stringify(payload) });
+              };
+            });
+          }
+          const payload = { status: "ok", menh_branch: "Ngọ", stars: { "Phủ": "Ngọ" } };
+          return { ok: true, status: 200, json: async () => payload, text: async () => JSON.stringify(payload) };
+        }
+        const ok = { status: "ok", cards: [] };
+        return { ok: true, status: 200, json: async () => ok, text: async () => JSON.stringify(ok) };
+      }));
+
+      persons.value = [
+        { id: "cdk-old", role: "self", name: "A", gender: "nam", birth_datetime_local: "1970-06-15T01:30", timezone: "Asia/Ho_Chi_Minh" },
+        { id: "cdk-new", role: "other", name: "B", gender: "nữ", birth_datetime_local: "1995-05-20T09:00", timezone: "Asia/Ho_Chi_Minh" },
+      ];
+      activePersonId.value = "cdk-old";
+      nhoMui("1970-06-15T01:30", "Etc/GMT-8");
+
+      const origClip = navigator.clipboard;
+      const copied = [];
+      Object.defineProperty(navigator, "clipboard", {
+        configurable: true,
+        value: { writeText: vi.fn(async (t) => { copied.push(t); }) },
+      });
+
+      const { default: ChieuDomKinhPanel } = await import("./ChieuDomKinhPanel.vue");
+      const host = document.createElement("div");
+      document.body.appendChild(host);
+      const app = createApp(ChieuDomKinhPanel);
+      app.mount(host);
+      try {
+        await flush();
+        // Đổi người khi request cũ đang pending → bỏ qua người cũ
+        activePersonId.value = "cdk-new";
+        await flush();
+        thaCu();
+        await flush();
+
+        host.querySelector('[data-test="cdk-copy-btn"]')?.click();
+        await flush();
+        expect(copied[0]).toContain("Mệnh Chiếu Đởm Kinh: Ngọ");
+        expect(copied[0]).not.toContain("Mệnh Chiếu Đởm Kinh: Tý");
+
+        // Quay lại người cũ rồi đổi múi giờ ADR-0040 → phải tự gọi lại cast với Etc/GMT-7
+        castCalls.length = 0;
+        activePersonId.value = "cdk-old";
+        await flush();
+        nhoMui("1970-06-15T01:30", "Etc/GMT-7");
+        await flush();
+        expect(castCalls.some((c) => c.timezone === "Etc/GMT-7")).toBe(true);
+      } finally {
+        Object.defineProperty(navigator, "clipboard", { configurable: true, value: origClip });
+        app.unmount();
+        host.remove();
+      }
+    } finally {
+      nhoMui("1970-06-15T01:30", "");
+      persons.value = prevPersons;
+      activePersonId.value = prevActive;
+    }
+  });
 });

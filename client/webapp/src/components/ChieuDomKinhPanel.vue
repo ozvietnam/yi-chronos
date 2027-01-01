@@ -4,7 +4,7 @@
  * 18 Phi Tinh + 12 cung × 18 sao matrix + cách cục mới + Nhập Cốt Tiên Kinh tổng đoán.
  * Source: Q4 p0269-p0300 (Phase A thâm nhuần 2026-05-20)
  */
-import { computed, ref, onMounted } from "vue";
+import { computed, ref, onMounted, watch } from "vue";
 import { activePerson } from "../stores/userDataStore.js";
 import { resolvePersonTimezone } from "../lib/dongHo.js";
 
@@ -415,10 +415,36 @@ function starMeaningFor(starName, branch) {
   };
 }
 
-async function loadAll() {
+let phienHoSo = 0;
+
+function resetPerPersonState() {
+  cdkChart.value = null;
+  cachCucEval.value = null;
+  selectedBranch.value = null;
+  error.value = "";
+  cdkCopyStatus.value = "";
+  noiTamLuan.value = "";
+  noiTamLoading.value = false;
+  noiTamError.value = "";
+  noiTamCached.value = false;
+  cdkBulkLoading.value = false;
+  cdkBulkError.value = null;
+  cdkBulkSummary.value = null;
+  cdkDaiHan.value = null;
+  cdkDaiHanLoading.value = false;
+  cdkDaiHanError.value = null;
+  cdkLuuNien.value = null;
+  cdkLuuNienLoading.value = false;
+  cdkLuuNienError.value = null;
+  selectedLuuNien.value = null;
+}
+
+async function loadAll(ma = phienHoSo) {
   loading.value = true;
   error.value = "";
   cdkCopyStatus.value = "";
+  cdkChart.value = null;
+  cachCucEval.value = null;
   const person = activePerson.value;
   const chartPayload = buildCdkPersonPayload(person);
   try {
@@ -436,6 +462,7 @@ async function loadAll() {
         body: JSON.stringify(chartPayload)
       }) : Promise.resolve(null),
     ]);
+    if (ma !== phienHoSo) return;
     if (chart && chart.status === "ok") cdkChart.value = chart;
     if (phi?.status === "ok") phiTinh18.value = phi;
     if (cards?.cards) phiTinhCards.value = cards.cards;
@@ -443,9 +470,9 @@ async function loadAll() {
     if (ncot?.status === "ok") nhapCot.value = ncot;
     if (cachEval?.status === "ok") cachCucEval.value = cachEval;
   } catch (e) {
-    error.value = String(e.message || e);
+    if (ma === phienHoSo) error.value = String(e?.message || e);
   } finally {
-    loading.value = false;
+    if (ma === phienHoSo) loading.value = false;
   }
 }
 
@@ -485,7 +512,7 @@ const noiTamCached = ref(false);   // bản đã lưu → xem lại miễn phí
 
 // Chỉ DÒ bản nội tâm đã lưu (peek) → tự hiện khi mở panel; KHÔNG sinh mới, KHÔNG trừ xu.
 // Anh 2026-07-31: "đã luận rồi thì phải tìm được kết quả cũ, sao còn bắt bấm lại?"
-async function tryLoadCachedNoiTam() {
+async function tryLoadCachedNoiTam(ma = phienHoSo) {
   const base = buildCdkPersonPayload(activePerson.value);
   if (!base) return;
   try {
@@ -493,8 +520,9 @@ async function tryLoadCachedNoiTam() {
       method: "POST", headers: { "Content-Type": "application/json" }, credentials: "include",
       body: JSON.stringify({ ...base, peek: true }),
     });
-    if (!resp.ok) return;
+    if (ma !== phienHoSo || !resp.ok) return;
     const data = await resp.json();
+    if (ma !== phienHoSo) return;
     if (data.status === "ok" && data.luan) {
       noiTamLuan.value = data.luan;
       noiTamCached.value = true;
@@ -505,13 +533,16 @@ async function tryLoadCachedNoiTam() {
 async function loadNoiTam() {
   const chartPayload = buildCdkPersonPayload(activePerson.value);
   if (!chartPayload) { noiTamError.value = "Chưa chọn người hoặc thiếu giờ sinh để luận."; return; }
+  const ma = phienHoSo;
   noiTamLoading.value = true; noiTamError.value = ""; noiTamLuan.value = ""; noiTamCached.value = false;
   try {
     const resp = await fetch("/api/tu-vi/q4/cdk/luan-noi-tam", {
       method: "POST", headers: { "Content-Type": "application/json" },
       credentials: "include", body: JSON.stringify(chartPayload),
     });
+    if (ma !== phienHoSo) return;
     const data = await resp.json();
+    if (ma !== phienHoSo) return;
     if (resp.ok && data.status === "ok") {
       noiTamLuan.value = data.luan || "";
       noiTamCached.value = cdkIsCached(data);
@@ -519,9 +550,9 @@ async function loadNoiTam() {
       noiTamError.value = cdkXuBlocked(data) || data?.detail || data?.message || `Lỗi ${resp.status}`;
     }
   } catch (e) {
-    noiTamError.value = String(e.message || e);
+    if (ma === phienHoSo) noiTamError.value = String(e?.message || e);
   } finally {
-    noiTamLoading.value = false;
+    if (ma === phienHoSo) noiTamLoading.value = false;
   }
 }
 
@@ -568,7 +599,7 @@ function renderWithTooltips(text) {
 }
 
 // Auto-load bulk cache 12 cung khi mount (populate cdkDeepInterp instant cho drawer)
-async function tryLoadCachedBulk12Cung() {
+async function tryLoadCachedBulk12Cung(ma = phienHoSo) {
   const person = activePerson.value;
   const base = buildCdkPersonPayload(person);
   if (!base) return;
@@ -580,9 +611,9 @@ async function tryLoadCachedBulk12Cung() {
       credentials: 'include',
       body: JSON.stringify(payload),
     });
-    if (!resp.ok) return;
+    if (ma !== phienHoSo || !resp.ok) return;
     const data = await resp.json();
-    if (data.status !== 'ok') return;
+    if (ma !== phienHoSo || data.status !== 'ok') return;
     // Only populate if all results from cache (don't trigger unintended gen)
     const allFromCache = (data.cached_count || 0) === 12 || (data.fresh_calls || 0) === 0;
     if (!allFromCache) return;
@@ -604,14 +635,31 @@ async function tryLoadCachedBulk12Cung() {
   } catch (e) { /* silent */ }
 }
 
-onMounted(async () => {
-  await loadAll();
-  await loadCdkDeepFeature();
+async function reloadForActivePerson() {
+  const ma = ++phienHoSo;
+  resetPerPersonState();
+  await loadAll(ma);
+  if (ma !== phienHoSo) return;
   // Auto-load cached Đại Hạn + Lưu Niên + 12 cung bulk nếu đã có (instant render)
-  tryLoadCachedDaiHan();
-  tryLoadCachedLuuNien();
-  tryLoadCachedBulk12Cung();
-  tryLoadCachedNoiTam();
+  tryLoadCachedDaiHan(ma);
+  tryLoadCachedLuuNien(ma);
+  tryLoadCachedBulk12Cung(ma);
+  tryLoadCachedNoiTam(ma);
+}
+
+watch(
+  [
+    () => activePerson.value?.id || activePerson.value?.person_key || "",
+    () => activePerson.value?.birth_datetime_local || "",
+    () => activePerson.value?.gender || activePerson.value?.gender_optional || "",
+    () => resolvePersonTimezone(activePerson.value),
+  ],
+  reloadForActivePerson,
+);
+
+onMounted(async () => {
+  await reloadForActivePerson();
+  await loadCdkDeepFeature();
 });
 
 function toggleStar(id) {
@@ -796,7 +844,7 @@ const cdkLuuNien = ref(null);       // {luu_nien: {nam_2026..2035}, years, ...}
 const cdkLuuNienLoading = ref(false);
 const cdkLuuNienError = ref(null);
 
-async function tryLoadCachedLuuNien() {
+async function tryLoadCachedLuuNien(ma = phienHoSo) {
   const base = buildCdkPersonPayload(activePerson.value);
   if (!base) return;
   try {
@@ -807,8 +855,9 @@ async function tryLoadCachedLuuNien() {
       credentials: 'include',
       body: JSON.stringify(payload),
     });
-    if (!resp.ok) return;
+    if (ma !== phienHoSo || !resp.ok) return;
     const data = await resp.json();
+    if (ma !== phienHoSo) return;
     if (data.status === 'ok' && data.from_cache) {
       cdkLuuNien.value = data;
     }
@@ -818,6 +867,7 @@ async function tryLoadCachedLuuNien() {
 async function loadLuuNien(force = false) {
   const base = buildCdkPersonPayload(activePerson.value);
   if (!base) return;
+  const ma = phienHoSo;
   cdkLuuNienLoading.value = true;
   cdkLuuNienError.value = null;
   try {
@@ -828,9 +878,11 @@ async function loadLuuNien(force = false) {
       credentials: 'include',
       body: JSON.stringify(payload),
     });
+    if (ma !== phienHoSo) return;
     let data;
     try { data = await resp.json(); }
-    catch { cdkLuuNienError.value = `HTTP ${resp.status} ${resp.statusText}`; return; }
+    catch { if (ma === phienHoSo) cdkLuuNienError.value = `HTTP ${resp.status} ${resp.statusText}`; return; }
+    if (ma !== phienHoSo) return;
     if (!resp.ok) {
       cdkLuuNienError.value = `HTTP ${resp.status} — ${data?.detail || data?.message || '?'}`;
       return;
@@ -841,10 +893,12 @@ async function loadLuuNien(force = false) {
       cdkLuuNienError.value = cdkXuBlocked(data) || data.message || 'Lỗi không xác định';
     }
   } catch (e) {
-    cdkLuuNienError.value = String(e.message || e);
+    if (ma === phienHoSo) cdkLuuNienError.value = String(e?.message || e);
   } finally {
-    cdkLuuNienLoading.value = false;
-    loadCdkDeepFeature();
+    if (ma === phienHoSo) {
+      cdkLuuNienLoading.value = false;
+      loadCdkDeepFeature();
+    }
   }
 }
 
@@ -873,7 +927,7 @@ function selectLuuNien(yearMeta) {
 }
 
 // Auto-load cached Đại Hạn nếu có (chạy free, GET endpoint)
-async function tryLoadCachedDaiHan() {
+async function tryLoadCachedDaiHan(ma = phienHoSo) {
   const base = buildCdkPersonPayload(activePerson.value);
   if (!base) return;
   try {
@@ -885,8 +939,9 @@ async function tryLoadCachedDaiHan() {
       credentials: 'include',
       body: JSON.stringify(payload),
     });
-    if (!resp.ok) return;
+    if (ma !== phienHoSo || !resp.ok) return;
     const data = await resp.json();
+    if (ma !== phienHoSo) return;
     if (data.status === 'ok' && data.from_cache) {
       cdkDaiHan.value = data;
     }
@@ -896,6 +951,7 @@ async function tryLoadCachedDaiHan() {
 async function loadDaiHan(force = false) {
   const base = buildCdkPersonPayload(activePerson.value);
   if (!base) return;
+  const ma = phienHoSo;
   cdkDaiHanLoading.value = true;
   cdkDaiHanError.value = null;
   try {
@@ -906,9 +962,11 @@ async function loadDaiHan(force = false) {
       credentials: 'include',
       body: JSON.stringify(payload),
     });
+    if (ma !== phienHoSo) return;
     let data;
     try { data = await resp.json(); }
-    catch { cdkDaiHanError.value = `HTTP ${resp.status} ${resp.statusText}`; return; }
+    catch { if (ma === phienHoSo) cdkDaiHanError.value = `HTTP ${resp.status} ${resp.statusText}`; return; }
+    if (ma !== phienHoSo) return;
     if (!resp.ok) {
       cdkDaiHanError.value = `HTTP ${resp.status} — ${data?.detail || data?.message || '?'}`;
       return;
@@ -919,10 +977,12 @@ async function loadDaiHan(force = false) {
       cdkDaiHanError.value = cdkXuBlocked(data) || data.message || 'Lỗi không xác định';
     }
   } catch (e) {
-    cdkDaiHanError.value = String(e.message || e);
+    if (ma === phienHoSo) cdkDaiHanError.value = String(e?.message || e);
   } finally {
-    cdkDaiHanLoading.value = false;
-    loadCdkDeepFeature();
+    if (ma === phienHoSo) {
+      cdkDaiHanLoading.value = false;
+      loadCdkDeepFeature();
+    }
   }
 }
 
@@ -967,6 +1027,7 @@ async function loadDeepInterpAll(force = false) {
   const person = activePerson.value;
   const base = buildCdkPersonPayload(person);
   if (!base) return;
+  const ma = phienHoSo;
   cdkBulkLoading.value = true;
   cdkBulkError.value = null;
   try {
@@ -977,15 +1038,17 @@ async function loadDeepInterpAll(force = false) {
       credentials: 'include',
       body: JSON.stringify(payload),
     });
+    if (ma !== phienHoSo) return;
     // Robust parse: nếu HTTP error / non-JSON, hiện status code
     let data;
     try {
       data = await resp.json();
     } catch (parseErr) {
       const txt = await resp.text().catch(() => '');
-      cdkBulkError.value = `HTTP ${resp.status} ${resp.statusText} — ${txt.slice(0, 200) || 'không nhận được response JSON'}`;
+      if (ma === phienHoSo) cdkBulkError.value = `HTTP ${resp.status} ${resp.statusText} — ${txt.slice(0, 200) || 'không nhận được response JSON'}`;
       return;
     }
+    if (ma !== phienHoSo) return;
     if (!resp.ok) {
       cdkBulkError.value = `HTTP ${resp.status} — ${data?.detail || data?.message || JSON.stringify(data).slice(0, 200)}`;
       return;
@@ -1017,10 +1080,12 @@ async function loadDeepInterpAll(force = false) {
       cdkBulkError.value = cdkXuBlocked(data) || data.message || 'Lỗi không xác định';
     }
   } catch (e) {
-    cdkBulkError.value = String(e.message || e);
+    if (ma === phienHoSo) cdkBulkError.value = String(e?.message || e);
   } finally {
-    cdkBulkLoading.value = false;
-    loadCdkDeepFeature();
+    if (ma === phienHoSo) {
+      cdkBulkLoading.value = false;
+      loadCdkDeepFeature();
+    }
   }
 }
 
@@ -1029,6 +1094,7 @@ async function loadDeepInterp(branch, force = false) {
   const person = activePerson.value;
   const base = buildCdkPersonPayload(person);
   if (!base) return;
+  const ma = phienHoSo;
   const key = `${person.person_key || person.birth_datetime_local}_${branch}`;
   if (!cdkDeepInterp.value[key]) cdkDeepInterp.value[key] = { loading: false, data: null, error: null };
   const slot = cdkDeepInterp.value[key];
@@ -1042,17 +1108,21 @@ async function loadDeepInterp(branch, force = false) {
       credentials: 'include',
       body: JSON.stringify(payload),
     });
+    if (ma !== phienHoSo) return;
     const data = await resp.json();
+    if (ma !== phienHoSo) return;
     if (resp.ok && data.status === 'ok') {
       slot.data = data;
     } else {
       slot.error = cdkXuBlocked(data) || data?.detail || data?.message || `Lỗi ${resp.status}`;
     }
   } catch (e) {
-    slot.error = String(e.message || e);
+    if (ma === phienHoSo) slot.error = String(e?.message || e);
   } finally {
-    slot.loading = false;
-    loadCdkDeepFeature();
+    if (ma === phienHoSo) {
+      slot.loading = false;
+      loadCdkDeepFeature();
+    }
   }
 }
 
