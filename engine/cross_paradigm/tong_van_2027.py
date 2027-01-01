@@ -8,6 +8,8 @@ các lõi đã kiểm định:
 """
 from __future__ import annotations
 
+import re
+import unicodedata
 from typing import Any
 
 from core import doi_gio
@@ -105,6 +107,21 @@ def _build_battu_2027(
     }
 
 
+_MODERN_COPYRIGHT_RE = re.compile(
+    r"xuân\s+cang|nguyễn\s+hiến\s+lê|\bnhl\b|học\s+năng|bát\s+tự\s+hà\s+lạc|tám\s+chữ\s+hà\s+lạc|hoàng\s+tuấn|thiệu\s+vĩ\s+hoa|trần\s+viên",
+    re.IGNORECASE,
+)
+
+
+def _safe_loi_hao_source(raw: Any) -> str | None:
+    s = unicodedata.normalize("NFC", str(raw or "")).strip()
+    if not s:
+        return None
+    if _MODERN_COPYRIGHT_RE.search(s):
+        return "Chu Dịch cổ truyền (tham khảo)"
+    return s
+
+
 def _build_ha_lac_2027(
     birth_datetime_local: str,
     gender: str,
@@ -142,7 +159,7 @@ def _build_ha_lac_2027(
             "age_end": active_stage.get("age_end"),
             "label": active_stage.get("label"),
             "loi_hao_text": lh.get("loi_kinh") or None,
-            "loi_hao_source": lh.get("source") or None,
+            "loi_hao_source": _safe_loi_hao_source(lh.get("source")),
         }
     return {
         "age_2027": age_2027,
