@@ -31,12 +31,12 @@ _FRAMING_NOTE_VI = (
 )
 
 _VERDICT_PLAIN_VI = {
-    "thuận": "nhịp năm mang hành dụng thần (nhóm lực cần bồi đắp chính)",
-    "thuận nhẹ": "nhịp năm mang hành hỉ thần (nhóm lực hỗ trợ nhẹ nhàng)",
+    "thuận": "nhịp năm mang nhóm lực cần bồi đắp chính",
+    "thuận nhẹ": "nhịp năm mang nhóm lực hỗ trợ nhẹ nhàng",
     "hỗn tạp": "nhịp năm có cả hành thuận lợi lẫn hành gây tải — hợp chọn lọc và đi từng bước",
-    "thử thách": "nhịp năm có hành gây tải thêm (kỵ thần), hợp giảm nhịp và giữ biên an toàn",
+    "thử thách": "nhịp năm có nhóm lực dễ gây quá tải, hợp giảm nhịp và giữ biên an toàn",
     "trung tính": "nhịp năm ở mức trung hòa, dễ chủ động điều chỉnh theo mục tiêu thực tế",
-    "nghịch": "nhịp năm có hành gây tải thêm (kỵ thần), hợp giảm nhịp và giữ biên an toàn",
+    "nghịch": "nhịp năm có nhóm lực dễ gây quá tải, hợp giảm nhịp và giữ biên an toàn",
     "bình": "nhịp năm ở mức trung hòa, dễ chủ động điều chỉnh theo mục tiêu thực tế",
 }
 
