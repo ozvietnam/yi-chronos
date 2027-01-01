@@ -91,6 +91,24 @@ def bat_tu_holistic(
     from engine.bat_tu.tiet_khi_plain import tiet_khi_plain_pair
     from engine.bat_tu.truong_sinh_plain import truong_sinh_plain_pair
 
+    tz_in = str(request.timezone or "Asia/Ho_Chi_Minh").strip()
+    dt_local = _parse_birth_datetime(request.birth_datetime_local, tz_in)
+    mien = province_mien(request.birth_province)
+
+    # Chỉ ép kinh tuyến chuẩn 105°E khi `gio_chuan` thực sự quy về UTC+7 lịch sử VN (1943–1975)
+    # hoặc múi giờ vốn đã là UTC+7 Việt Nam; tránh lệch +60 phút cho `Etc/GMT-8` ngoài 1943–1975.
+    tz_low = tz_in.lower()
+    is_vn_hist = _is_vn_historical(dt_local, tz_in)
+    is_vn_tz = tz_low in ("asia/ho_chi_minh", "asia/saigon", "etc/gmt-7")
+    if is_vn_tz or is_vn_hist:
+        clock_for_solar = doi_gio.gio_chuan(dt_local.isoformat(timespec="seconds"), tz_in, mien)
+        effective_tz = doi_gio.MUI_BAY if is_vn_hist else tz_in
+        std_meridian = 105.0
+    else:
+        clock_for_solar = dt_local.isoformat(timespec="seconds")
+        effective_tz = tz_in
+        std_meridian = std_meridian_for_tz(tz_in, at_dt=dt_local)
+
     explicit_lon = request.birth_longitude
     prov_lon = province_longitude(request.birth_province)
     if explicit_lon is not None:
@@ -99,26 +117,12 @@ def bat_tu_holistic(
     elif prov_lon is not None:
         lon_deg = prov_lon
         lon_source = "province"
-    else:
+    elif is_vn_tz:
         lon_deg = 105.85
         lon_source = "default_hanoi"
-
-    tz_in = str(request.timezone or "Asia/Ho_Chi_Minh").strip()
-    dt_local = _parse_birth_datetime(request.birth_datetime_local, tz_in)
-    mien = province_mien(request.birth_province)
-
-    # Chỉ ép kinh tuyến chuẩn 105°E khi `gio_chuan` thực sự quy về UTC+7 lịch sử VN (1943–1975)
-    # hoặc múi giờ vốn đã là UTC+7; tránh lệch +60 phút cho `Etc/GMT-8` ngoài 1943–1975.
-    tz_low = tz_in.lower()
-    is_vn_hist = _is_vn_historical(dt_local, tz_in)
-    if tz_low in ("asia/ho_chi_minh", "asia/saigon", "etc/gmt-7") or is_vn_hist:
-        clock_for_solar = doi_gio.gio_chuan(dt_local.isoformat(timespec="seconds"), tz_in, mien)
-        effective_tz = doi_gio.MUI_BAY if is_vn_hist else tz_in
-        std_meridian = 105.0
     else:
-        clock_for_solar = dt_local.isoformat(timespec="seconds")
-        effective_tz = tz_in
-        std_meridian = std_meridian_for_tz(tz_in, at_dt=dt_local)
+        lon_deg = std_meridian
+        lon_source = "default_tz_meridian"
 
     try:
         chart = cast_bat_tu(
