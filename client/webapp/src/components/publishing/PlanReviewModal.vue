@@ -15,7 +15,7 @@
  *      TOC, reading plan + translation plan markdown
  *   3. Anh duyệt + click "Bắt đầu OCR" → POST /jobs/ocr with config
  */
-import { ref, computed, onMounted } from "vue";
+import { ref, computed, onMounted, onBeforeUnmount } from "vue";
 
 const props = defineProps({
   book: { type: Object, required: true },
@@ -77,13 +77,13 @@ async function loadPlan() {
 }
 
 const profileSummary = computed(() => {
-  if (!plan.value?.profile) return null;
-  const p = plan.value.profile;
+  const p = asPlainObj(plan.value?.profile);
+  if (!p) return null;
   return {
     columns: p.columns,
     density: p.density,
     script: p.script,
-    pageCount: props.book.page_count || "?",
+    pageCount: props.book.page_count || p.page_count || "?",
   };
 });
 
@@ -142,6 +142,7 @@ function close() {
 }
 
 onMounted(loadPlan);
+onBeforeUnmount(() => { planSeq += 1; });
 </script>
 
 <template>
@@ -168,7 +169,7 @@ onMounted(loadPlan);
 
         <template v-else-if="plan">
           <!-- Profile section -->
-          <section class="plan-section">
+          <section v-if="profileSummary" class="plan-section">
             <h3>🔍 Đặc điểm sách (tự nhận diện)</h3>
             <div class="profile-grid">
               <div class="profile-item">
@@ -211,7 +212,7 @@ onMounted(loadPlan);
               <label>
                 Trang kết thúc
                 <input v-model.number="ocrForm.end_page" type="number" min="1"
-                       :max="profileSummary.pageCount" />
+                       :max="Number(profileSummary?.pageCount || book.page_count) || undefined" />
               </label>
             </div>
 

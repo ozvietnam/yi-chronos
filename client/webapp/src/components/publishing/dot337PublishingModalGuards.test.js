@@ -29,12 +29,16 @@ afterEach(() => {
 const BOOK = { book_id: "tu vi/q1", title_vi: "Tử Vi Quyển 1", page_count: 100 };
 
 describe("Đợt 337 — chắn JSON HTTP 200 HTML/mảng/thiếu khóa ở 4 modal xuất bản", () => {
-  it("OcrJobModal chắn HTML 200 & encodeURIComponent book_id; đối chứng dương phát submitted", async () => {
+  it("OcrJobModal chắn HTML 200, FastAPI array detail, lỗi mạng raw & encodeURIComponent; đối chứng dương phát submitted", async () => {
     const submitted = [];
-    let urls = [];
+    const urls = [];
+    let mode = "html";
     vi.stubGlobal("fetch", vi.fn(async (url) => {
       urls.push(url);
-      return new Response("<html>502</html>", { status: 200 });
+      if (mode === "html") return new Response("<html>502</html>", { status: 200 });
+      if (mode === "422") return new Response(JSON.stringify({ detail: [{ msg: "bad" }] }), { status: 422 });
+      if (mode === "net") throw new Error("ECONNREFUSED secret-host");
+      return new Response(JSON.stringify({ job: { id: "ocr-1" } }), { status: 200 });
     }));
     const m = mount(OcrJobModal, { book: BOOK, onSubmitted: (j) => submitted.push(j) });
     await flush();
@@ -44,18 +48,34 @@ describe("Đợt 337 — chắn JSON HTTP 200 HTML/mảng/thiếu khóa ở 4 mo
     expect(submitted).toEqual([]);
     expect(m.host.querySelector(".error-msg")?.textContent).toContain("Gửi yêu cầu thất bại");
 
-    vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ job: { id: "ocr-1" } }), { status: 200 })));
+    mode = "422";
+    m.host.querySelector(".btn-primary").click();
+    await flush();
+    expect(m.host.querySelector(".error-msg")?.textContent).toContain("Gửi yêu cầu thất bại");
+    expect(m.host.querySelector(".error-msg")?.textContent).not.toContain("[object");
+
+    mode = "net";
+    m.host.querySelector(".btn-primary").click();
+    await flush();
+    expect(m.host.querySelector(".error-msg")?.textContent).toContain("Mạng bị gián đoạn");
+    expect(m.host.querySelector(".error-msg")?.textContent).not.toContain("secret-host");
+
+    mode = "ok";
     m.host.querySelector(".btn-primary").click();
     await flush();
     expect(submitted).toEqual([{ id: "ocr-1" }]);
     m.app.unmount();
   });
 
-  it("AddBookModal chắn upload thiếu temp_id / suggested_metadata lỗi và finalize HTML 200", async () => {
+  it("AddBookModal chắn temp_id rỗng/whitespace, suggested_metadata mảng, cover_url sai kiểu & finalize HTML 200; đối chứng dương phát added", async () => {
     const added = [];
+    let uploadResp = () => new Response(JSON.stringify({ temp_id: "   " }), { status: 200 });
+    let finalizeResp = () => new Response("<html>bad</html>", { status: 200 });
+    const finalizeUrls = [];
     vi.stubGlobal("fetch", vi.fn(async (url) => {
-      if (url.endsWith("/upload")) return new Response(JSON.stringify({}), { status: 200 });
-      return new Response("<html>bad</html>", { status: 200 });
+      if (url.endsWith("/upload")) return uploadResp();
+      if (url.endsWith("/finalize")) finalizeUrls.push(url);
+      return finalizeResp();
     }));
     const m = mount(AddBookModal, { onAdded: (b) => added.push(b) });
     await flush();
@@ -67,17 +87,15 @@ describe("Đợt 337 — chắn JSON HTTP 200 HTML/mảng/thiếu khóa ở 4 mo
     await flush();
     expect(m.host.querySelector(".error-msg")?.textContent).toContain("Tải lên thất bại");
 
-    // Upload hợp lệ (thiếu suggested_metadata) -> không văng TypeError, chuyển bước 2
-    vi.stubGlobal("fetch", vi.fn(async (url) => {
-      if (url.endsWith("/upload")) {
-        return new Response(JSON.stringify({ temp_id: "tmp-1", cover_url: "" }), { status: 200 });
-      }
-      return new Response("<html>bad</html>", { status: 200 });
-    }));
+    uploadResp = () => new Response(
+      JSON.stringify({ temp_id: "tmp-1", cover_url: ["bad"], suggested_metadata: [] }),
+      { status: 200 },
+    );
     Object.defineProperty(input, "files", { value: [file], configurable: true });
     input.dispatchEvent(new Event("change"));
     await flush();
     expect(m.host.textContent).toContain("Bước 2");
+    expect(m.host.querySelector(".cover-preview img")).toBeNull();
 
     const inputs = m.host.querySelectorAll('input[type="text"]');
     inputs[0].value = "sach-mau"; inputs[0].dispatchEvent(new Event("input"));
@@ -85,19 +103,29 @@ describe("Đợt 337 — chắn JSON HTTP 200 HTML/mảng/thiếu khóa ở 4 mo
     await flush();
     m.host.querySelector(".btn-primary").click();
     await flush();
+    expect(m.host.textContent).toContain("Bước 3");
     m.host.querySelector(".btn-primary").click();
     await flush();
+    expect(finalizeUrls.length).toBe(1);
     expect(added).toEqual([]);
     expect(m.host.querySelector(".error-msg")?.textContent).toContain("Hoàn tất thêm sách thất bại");
+
+    finalizeResp = () => new Response(JSON.stringify({ book: { book_id: "sach-mau" } }), { status: 200 });
+    m.host.querySelector(".btn-primary").click();
+    await flush();
+    expect(added).toEqual([{ book_id: "sach-mau" }]);
     m.app.unmount();
   });
 
-  it("EditMetadataModal chắn JSON mảng/HTML 200; đối chứng dương phát updated", async () => {
+  it("EditMetadataModal chắn JSON mảng & HTML 200; đối chứng dương phát updated", async () => {
     const updated = [];
     let lastUrl = "";
+    let mode = "arr";
     vi.stubGlobal("fetch", vi.fn(async (url) => {
       lastUrl = url;
-      return new Response("[]", { status: 200 });
+      if (mode === "arr") return new Response("[]", { status: 200 });
+      if (mode === "html") return new Response("<html>502</html>", { status: 200 });
+      return new Response(JSON.stringify({ book: { book_id: "tu vi/q1", title_vi: "Mới" } }), { status: 200 });
     }));
     const m = mount(EditMetadataModal, { book: BOOK, onUpdated: (b) => updated.push(b) });
     await flush();
@@ -107,23 +135,48 @@ describe("Đợt 337 — chắn JSON HTTP 200 HTML/mảng/thiếu khóa ở 4 mo
     expect(updated).toEqual([]);
     expect(m.host.querySelector(".error-msg")?.textContent).toContain("Lưu thất bại");
 
-    vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ book: { book_id: "tu vi/q1", title_vi: "Mới" } }), { status: 200 })));
+    mode = "html";
+    m.host.querySelector(".btn-primary").click();
+    await flush();
+    expect(updated).toEqual([]);
+    expect(m.host.querySelector(".error-msg")?.textContent).toContain("Lưu thất bại");
+
+    mode = "ok";
     m.host.querySelector(".btn-primary").click();
     await flush();
     expect(updated).toEqual([{ book_id: "tu vi/q1", title_vi: "Mới" }]);
     m.app.unmount();
   });
 
-  it("PlanReviewModal chắn plan HTML 200 và giữ nguyên biểu mẫu OCR khi submitOcr lỗi", async () => {
+  it("PlanReviewModal chắn HTML 200, không crash khi HTTP 200 thiếu profile, giữ form khi submitOcr lỗi & đối chứng dương phát ocr-submitted", async () => {
     const emitted = [];
-    vi.stubGlobal("fetch", vi.fn(async () => new Response("<html>err</html>", { status: 200 })));
+    const urls = [];
+    vi.stubGlobal("fetch", vi.fn(async (url) => {
+      urls.push(url);
+      return new Response("<html>err</html>", { status: 200 });
+    }));
     const m1 = mount(PlanReviewModal, { book: BOOK });
     await flush();
+    expect(urls[0]).toContain("tu%20vi%2Fq1");
     expect(m1.host.querySelector(".error-state")?.textContent).toContain("Chưa có kế hoạch dịch");
     m1.app.unmount();
 
+    // Backend thật trả HTTP 200 { status: "ok", book_id } không có profile -> không văng TypeError
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ status: "ok", book_id: BOOK.book_id }), { status: 200 })));
+    const mNoProfile = mount(PlanReviewModal, { book: BOOK });
+    await flush();
+    expect(mNoProfile.host.querySelector(".plan-section")).not.toBeNull();
+    expect(mNoProfile.host.querySelector(".profile-grid")).toBeNull();
+    mNoProfile.app.unmount();
+
+    let postMode = "html";
+    const postUrls = [];
     vi.stubGlobal("fetch", vi.fn(async (url, opts) => {
-      if (opts?.method === "POST") return new Response("<html>500</html>", { status: 200 });
+      if (opts?.method === "POST") {
+        postUrls.push(url);
+        if (postMode === "html") return new Response("<html>500</html>", { status: 200 });
+        return new Response(JSON.stringify({ job: { id: "ocr-p1" } }), { status: 200 });
+      }
       return new Response(JSON.stringify({
         profile: { columns: 2, density: "medium", script: "han", page_count: 100 },
         ocr_config: { workers: 2, formula_enable: false, language: "ch" },
@@ -134,10 +187,15 @@ describe("Đợt 337 — chắn JSON HTTP 200 HTML/mảng/thiếu khóa ở 4 mo
     expect(m2.host.querySelector(".plan-section")).not.toBeNull();
     m2.host.querySelector(".btn-primary").click();
     await flush();
+    expect(postUrls[0]).toContain("tu%20vi%2Fq1");
     expect(emitted).toEqual([]);
-    // Biểu mẫu OCR VẪN hiển thị, submitError nằm trong .error-msg (không xóa mất form!)
     expect(m2.host.querySelector(".plan-section")).not.toBeNull();
     expect(m2.host.querySelector(".error-msg")?.textContent).toContain("Gửi yêu cầu thất bại");
+
+    postMode = "ok";
+    m2.host.querySelector(".btn-primary").click();
+    await flush();
+    expect(emitted).toEqual([{ id: "ocr-p1" }]);
     m2.app.unmount();
   });
 });

@@ -69,13 +69,13 @@ async function handleFile(file) {
     let raw = null;
     try { raw = await r.json(); } catch { raw = null; }
     const d = asPlainObj(raw);
-    if (!r.ok || !d || typeof d.temp_id !== "string" || !d.temp_id) {
+    if (!r.ok || !d || typeof d.temp_id !== "string" || !d.temp_id.trim()) {
       error.value = (typeof d?.detail === "string" && d.detail) || "Tải lên thất bại";
       return;
     }
     const meta = asPlainObj(d.suggested_metadata) || {};
     tempId.value = d.temp_id;
-    coverUrl.value = d.cover_url || "";
+    coverUrl.value = typeof d.cover_url === "string" ? d.cover_url : "";
     suggested.value = meta;
     // Pre-fill form
     form.value = {
