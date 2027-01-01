@@ -14,7 +14,16 @@ const props = defineProps({
   hideName: { type: Boolean, default: false },
 });
 
-const hasPerson = computed(() => !!activePerson.value);
+const hasBirthDatetime = computed(() => !!(activePerson.value && String(activePerson.value.birth_datetime_local || "").trim()));
+const hasPerson = computed(() => {
+  const p = activePerson.value;
+  if (!p) return false;
+  return !!(
+    String(p.birth_datetime_local || "").trim()
+    || p.birth_year
+    || String(p.name || "").trim()
+  );
+});
 const list = computed(() => persons.value || []);
 
 function fmtBirth(bd) {
@@ -32,10 +41,15 @@ function goProfiles() { window.dispatchEvent(new CustomEvent("yi-nav-tab", { det
   <div class="apb">
     <template v-if="hasPerson">
       <span v-if="!hideName" class="apb-name">{{ personLabel(activePerson) }}</span>
-      <span class="apb-meta">
+      <span v-if="hasBirthDatetime" class="apb-meta">
         sinh {{ fmtBirth(activePerson.birth_datetime_local) }} <em>dương</em>
         <template v-if="activePerson.gender"> · {{ activePerson.gender }}</template>
       </span>
+      <span v-else-if="activePerson.birth_year" class="apb-meta">
+        sinh {{ activePerson.birth_year }}
+        <template v-if="activePerson.gender"> · {{ activePerson.gender }}</template>
+      </span>
+      <span v-else class="apb-meta">Chưa có ngày sinh</span>
       <select
         v-if="list.length > 1"
         class="apb-switch"
@@ -50,8 +64,8 @@ function goProfiles() { window.dispatchEvent(new CustomEvent("yi-nav-tab", { det
       <button type="button" class="apb-link" @click="goProfiles" title="Thêm / sửa hồ sơ ở tab Hồ sơ">
         {{ list.length > 1 ? "+ Hồ sơ" : "Đổi người" }}
       </button>
+      <GioDongHo v-if="hasBirthDatetime" :sinh="activePerson.birth_datetime_local || ''" />
     </template>
-    <GioDongHo v-if="hasPerson" :sinh="activePerson.birth_datetime_local || ''" />
     <template v-else>
       <span class="apb-name">Chưa có hồ sơ</span>
       <button type="button" class="apb-link" @click="goProfiles">+ Nhập ngày sinh ở tab Hồ sơ</button>
