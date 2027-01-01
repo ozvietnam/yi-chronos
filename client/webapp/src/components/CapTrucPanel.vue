@@ -84,9 +84,10 @@ async function khiMo(e) {
       <template v-else-if="ketQua">
         <div v-if="ketQua.hinh_tuong_chu_dao" class="ctp-lead-ht">
           <span class="ctp-lbl">Hình ảnh chủ đạo dễ liên tưởng</span>
-          <p><b>Thiên nhiên:</b> {{ ketQua.hinh_tuong_chu_dao.tuong_thien_nhien }}</p>
-          <p><b>Khi thuận nhịp:</b> {{ ketQua.hinh_tuong_chu_dao.tuong_hien_dai_thuan }}</p>
-          <p><b>Khi quá tải:</b> {{ ketQua.hinh_tuong_chu_dao.tuong_hien_dai_qua_tai }}</p>
+          <p v-if="ketQua.hinh_tuong_chu_dao.tuong_thien_nhien"><b>Thiên nhiên:</b> {{ ketQua.hinh_tuong_chu_dao.tuong_thien_nhien }}</p>
+          <p v-if="ketQua.hinh_tuong_chu_dao.tuong_hien_dai_thuan"><b>Khi thuận nhịp:</b> {{ ketQua.hinh_tuong_chu_dao.tuong_hien_dai_thuan }}</p>
+          <p v-if="ketQua.hinh_tuong_chu_dao.tuong_hien_dai_qua_tai"><b>Khi quá tải:</b> {{ ketQua.hinh_tuong_chu_dao.tuong_hien_dai_qua_tai }}</p>
+          <p v-if="ketQua.hinh_tuong_chu_dao.cach_cam_lai" class="ctp-lai"><b>Cách cầm lái:</b> {{ ketQua.hinh_tuong_chu_dao.cach_cam_lai }}</p>
         </div>
 
         <p v-if="ketQua.chan_dung_thong_nhat" class="ctp-portrait">
@@ -100,8 +101,10 @@ async function khiMo(e) {
 
             <div v-if="truc.tang_1?.hinh_tuong" class="ctp-mini-ht">
               <span class="ctp-lbl">Hình ảnh ví von</span>
-              <p><b>Thuận nhịp:</b> {{ truc.tang_1.hinh_tuong.tuong_hien_dai_thuan }}</p>
-              <p><b>Quá tải:</b> {{ truc.tang_1.hinh_tuong.tuong_hien_dai_qua_tai }}</p>
+              <p v-if="truc.tang_1.hinh_tuong.tuong_thien_nhien"><b>Thiên nhiên:</b> {{ truc.tang_1.hinh_tuong.tuong_thien_nhien }}</p>
+              <p v-if="truc.tang_1.hinh_tuong.tuong_hien_dai_thuan"><b>Thuận nhịp:</b> {{ truc.tang_1.hinh_tuong.tuong_hien_dai_thuan }}</p>
+              <p v-if="truc.tang_1.hinh_tuong.tuong_hien_dai_qua_tai"><b>Quá tải:</b> {{ truc.tang_1.hinh_tuong.tuong_hien_dai_qua_tai }}</p>
+              <p v-if="truc.tang_1.hinh_tuong.cach_cam_lai" class="ctp-lai"><b>Cách cầm lái:</b> {{ truc.tang_1.hinh_tuong.cach_cam_lai }}</p>
             </div>
 
             <p class="ctp-row"><b>Bức tranh chung:</b> {{ truc.tang_1?.tom_tat }}</p>
@@ -150,6 +153,12 @@ async function khiMo(e) {
   margin-bottom: 0.75rem;
 }
 .ctp-lead-ht p, .ctp-mini-ht p { margin: 0.2rem 0 0; font-size: 0.9rem; line-height: 1.48; color: #362c1e; }
+.ctp-lead-ht .ctp-lai, .ctp-mini-ht .ctp-lai {
+  margin-top: 0.35rem;
+  padding-top: 0.3rem;
+  border-top: 1px dashed rgba(180, 150, 95, 0.38);
+  color: #4f3c20;
+}
 .ctp-lbl { font-size: 0.78rem; font-weight: 700; color: #7b5d2b; text-transform: uppercase; letter-spacing: 0.03em; }
 .ctp-portrait {
   margin: 0 0 0.85rem;

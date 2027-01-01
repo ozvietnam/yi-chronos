@@ -23,6 +23,7 @@
             <p class="mhc-ht-dong"><b>Thiên nhiên:</b> {{ c.hinh_tuong.tuong_thien_nhien }}</p>
             <p class="mhc-ht-dong"><b>Khi thuận nhịp:</b> {{ c.hinh_tuong.tuong_hien_dai_thuan }}</p>
             <p class="mhc-ht-dong"><b>Khi quá tải:</b> {{ c.hinh_tuong.tuong_hien_dai_qua_tai }}</p>
+            <p v-if="c.hinh_tuong.cach_cam_lai" class="mhc-ht-dong mhc-ht-lai"><b>Cách cầm lái:</b> {{ c.hinh_tuong.cach_cam_lai }}</p>
           </div>
           <div class="mhc-t1-item">
             <span class="mhc-t1-lbl">Vận hành ngoài đời</span>
@@ -452,6 +453,12 @@ const nhomKhac = c => Object.entries(VI_SAO)
   font-size: 0.92rem;
   line-height: 1.5;
   color: var(--read-text);
+}
+.mhc-ht-lai {
+  margin-top: 6px;
+  padding-top: 5px;
+  border-top: 1px dashed var(--read-border);
+  color: var(--read-heading);
 }
 .mhc-tier {
   margin-top: 12px;
