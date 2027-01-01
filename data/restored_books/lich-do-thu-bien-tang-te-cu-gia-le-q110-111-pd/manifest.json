@@ -1,0 +1,25 @@
+{
+  "book_id": "lich-do-thu-bien-tang-te-cu-gia-le-q110-111-pd",
+  "title_vi": "Đồ Thư Biên Quyển 110–111 (Tang Lễ Ngũ Phục – Kinh Truyền Dịch, Tế Lễ – Ngũ Tự & Tư Mã Thị Cư Gia Tạp Nghi)",
+  "title_orig": "Do Thu Bien Quyen 110-111 (Tang Le Ngu Phuc - Kinh Truyen Dich, Te Le - Ngu Tu & Tu Ma Thi Cu Gia Tap Nghi)",
+  "author": "Chương Hoàng",
+  "author_vi": "Chương Hoàng (Minh) biên soạn · Khâm Định Tứ Khố Toàn Thư",
+  "era_vi": "Minh (Đồ Thư Biên · Tử Bộ Loại Thư Loại)",
+  "school": "phong_thuy",
+  "subject_id": "lich_phong_thuy",
+  "source_edition": "Đồ Thư Biên (Khâm Định Tứ Khố Toàn Thư · Quyển 110–111 · Tử Bộ Loại Thư Loại)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Đồ Thư Biên Quyển 110–111 của Chương Hoàng trên bản Khâm Định Tứ Khố Toàn Thư: gộp chung đạt 31.633 ký tự (thuần văn bỏ nhãn 29.991 ký tự) trên 240 dòng với 29.383 chữ Hán (29.114 thông dụng, 262 A, 7 B), 301 chú thích chữ nhỏ, 3 mốc liên kết niên hiệu lịch sử (Hồng Vũ năm 5 và năm 6) cùng 78 lần gọi 14 mã chữ bản khắc Tứ Khố gồm 1 húy tự Khang Hy 3500 Huyền và 13 dị thể nét khắc (0 ô khuyết chữ, 0 ký tự dùng riêng). Quyển 110 (21.562 ký tự / 146 dòng / 19.844 chữ Hán) hệ thống hóa nghi chú Tang Táng Gia Lễ, kỹ thuật Hôi Cách Tam Hợp Thổ, Ngũ Phục – Tang Phục Kinh Truyền Dịch (Vô Nhị Trảm, Tam Vi Ngũ Vi Cửu, Danh Phục) và bài bác thầy địa lý găm xác – hỏa táng – cỗ chay mê tín. Quyển 111 (10.071 ký tự / 94 dòng / 9.539 chữ Hán) trình bày Tế Lễ Gia Miếu, Tảo Mộ, Ngũ Tự (Hộ – Táo – Trung Lựu – Môn – Tỉnh), trọn tác phẩm Tư Mã Thị Cư Gia Tạp Nghi giáo dục con trai con gái từ sơ sinh tới 10 tuổi, Lễ Ký Thâm Y 12 bức ứng 12 tháng, Chấp Chí và Tướng Kiến Lễ theo năm đạo dụ Hồng Vũ (5, 12, 16, 20). Tủ sách Lịch Pháp & Phong Thủy.",
+  "bytes_utf8": 38209
+}
