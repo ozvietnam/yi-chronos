@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-david-hume-1889-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Essays, Moral, Political, and Literary, Vol. I (London: Longmans, Green, 1889) về tính khí điềm tĩnh, xét đoán nhiều góc nhìn, giới hạn kiểm soát và vẻ tự nhiên kín đáo.",
+  "monographs": [
+    {
+      "slug": "dh-01-tinh-khi-diem-tinh",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Khi cân nhắc mọi mặt, tính khí mát dịu và điềm tĩnh vẫn đáng mong hơn cơn phấn khích thất thường",
+      "title_zh": "Essay I · Of the Delicacy of Taste and Passion (1889)",
+      "primary_source_url": "https://archive.org/details/essaysmoralpolit01humeuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "cool and sedate tempers",
+      "summary_vi": "Đồng điệu trực tiếp với quá do bất cập (#103): Khí sắc ổn định không bùng lên rồi tắt lịm, mà giữ ánh mắt sáng dịu đều đặn qua cả ngày bận rộn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học thế kỷ XVIII phạm vi công cộng (David Hume, London: Longmans, Green, and Co., 1889, Internet Archive). Chỉ dùng để tự quán sát sự cân bằng cảm xúc, xét đoán điềm tĩnh và nét tự nhiên tinh tế — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Điềm tĩnh khác với vô cảm; vẫn đón nhận niềm vui và nỗi buồn trong ngưỡng khỏe mạnh.",
+      "author_context": {
+        "era_vi": "Scotland thế kỷ XVIII — ấn bản học thuật Vol. I (London: Longmans, Green, and Co., 1889 · Internet Archive)",
+        "authors_vi": "David Hume (Essays, Moral, Political, and Literary, Vol. I, 1889)",
+        "foundational_axioms_vi": "Tính khí điềm tĩnh bền lâu hơn cảm xúc bùng nổ dữ dội; xét đoán chính xác phải cân nhắc nhiều góc nhìn và bối cảnh con người; vẻ đẹp tự nhiên không cần phô diễn gượng ép.",
+        "polemical_target_vi": "Thái độ để một biến cố nhất thời cuốn phăng bình an hằng ngày và phán đoán phiến diện từ một mảnh dữ kiện nhỏ."
+      }
+    },
+    {
+      "slug": "dh-02-dung-de-mot-chuyen-chiem-tron",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Đừng để nỗi buồn hay cơn giận chiếm trọn tâm trí khiến ta mất cảm nhận những niềm vui bình thường",
+      "title_zh": "Essay I · Of the Delicacy of Taste and Passion (1889)",
+      "primary_source_url": "https://archive.org/details/essaysmoralpolit01humeuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "his sorrow or resentment takes entire possession of him, and deprives him of all relish in the common occurrences of life",
+      "summary_vi": "Lời nhắc thực tế về Tình thái: khi một chuyện bất ý xảy ra, hãy giữ lại vài khoảng nghỉ nhỏ trong ngày (bữa ăn ấm, hơi thở sâu) để sắc mặt không bị kéo chìm suốt cả tuần.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học thế kỷ XVIII phạm vi công cộng (David Hume, London: Longmans, Green, and Co., 1889, Internet Archive). Chỉ dùng để tự quán sát sự cân bằng cảm xúc, xét đoán điềm tĩnh và nét tự nhiên tinh tế — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Nỗi buồn sâu kéo dài cần được chia sẻ với người thân hoặc chuyên gia tâm lý kịp thời.",
+      "author_context": {
+        "era_vi": "Scotland thế kỷ XVIII — ấn bản học thuật Vol. I (London: Longmans, Green, and Co., 1889 · Internet Archive)",
+        "authors_vi": "David Hume (Essays, Moral, Political, and Literary, Vol. I, 1889)",
+        "foundational_axioms_vi": "Tính khí điềm tĩnh bền lâu hơn cảm xúc bùng nổ dữ dội; xét đoán chính xác phải cân nhắc nhiều góc nhìn và bối cảnh con người; vẻ đẹp tự nhiên không cần phô diễn gượng ép.",
+        "polemical_target_vi": "Thái độ để một biến cố nhất thời cuốn phăng bình an hằng ngày và phán đoán phiến diện từ một mảnh dữ kiện nhỏ."
+      }
+    },
+    {
+      "slug": "dh-03-nhan-ro-gioi-han-kiem-soat",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Vận may hay rủi ro bên ngoài rất ít khi nằm trọn trong quyền định đoạt của ta",
+      "title_zh": "Essay I · Of the Delicacy of Taste and Passion (1889)",
+      "primary_source_url": "https://archive.org/details/essaysmoralpolit01humeuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Good or ill fortune is very little at our disposal",
+      "summary_vi": "Cầu nối thẳng tới tinh thần tự chủ Tâm & Ngôn hành: điều ta không kiểm soát thì bớt lo, còn điều luôn nằm trong tay mình chính là giờ ngủ, hơi thở, thái độ và cách đối xử tử tế.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học thế kỷ XVIII phạm vi công cộng (David Hume, London: Longmans, Green, and Co., 1889, Internet Archive). Chỉ dùng để tự quán sát sự cân bằng cảm xúc, xét đoán điềm tĩnh và nét tự nhiên tinh tế — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Chấp nhận giới hạn bên ngoài không có nghĩa là thụ động trước việc cần chuẩn bị.",
+      "author_context": {
+        "era_vi": "Scotland thế kỷ XVIII — ấn bản học thuật Vol. I (London: Longmans, Green, and Co., 1889 · Internet Archive)",
+        "authors_vi": "David Hume (Essays, Moral, Political, and Literary, Vol. I, 1889)",
+        "foundational_axioms_vi": "Tính khí điềm tĩnh bền lâu hơn cảm xúc bùng nổ dữ dội; xét đoán chính xác phải cân nhắc nhiều góc nhìn và bối cảnh con người; vẻ đẹp tự nhiên không cần phô diễn gượng ép.",
+        "polemical_target_vi": "Thái độ để một biến cố nhất thời cuốn phăng bình an hằng ngày và phán đoán phiến diện từ một mảnh dữ kiện nhỏ."
+      }
+    },
+    {
+      "slug": "dh-04-can-nhac-nhieu-goc-nhin",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Muốn đánh giá đúng cần nhìn nhiều góc, so nhiều bối cảnh và hiểu rõ bản tính con người",
+      "title_zh": "Essay I · Of the Delicacy of Taste and Passion (1889)",
+      "primary_source_url": "https://archive.org/details/essaysmoralpolit01humeuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "there are so many views to be taken in, so many circumstances to be compared, and such a knowledge of human nature requisite",
+      "summary_vi": "Tuyên ngôn phương pháp luận phản biện của Thần cốt: một tấm ảnh hay một câu nói chưa bao giờ đủ để phán xét con người; chỉ khi so sánh nhiều thời điểm và bối cảnh ta mới thấy gần sự thật.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học thế kỷ XVIII phạm vi công cộng (David Hume, London: Longmans, Green, and Co., 1889, Internet Archive). Chỉ dùng để tự quán sát sự cân bằng cảm xúc, xét đoán điềm tĩnh và nét tự nhiên tinh tế — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Giữ thái độ khiêm tốn khi đánh giá những điều còn thiếu dữ kiện.",
+      "author_context": {
+        "era_vi": "Scotland thế kỷ XVIII — ấn bản học thuật Vol. I (London: Longmans, Green, and Co., 1889 · Internet Archive)",
+        "authors_vi": "David Hume (Essays, Moral, Political, and Literary, Vol. I, 1889)",
+        "foundational_axioms_vi": "Tính khí điềm tĩnh bền lâu hơn cảm xúc bùng nổ dữ dội; xét đoán chính xác phải cân nhắc nhiều góc nhìn và bối cảnh con người; vẻ đẹp tự nhiên không cần phô diễn gượng ép.",
+        "polemical_target_vi": "Thái độ để một biến cố nhất thời cuốn phăng bình an hằng ngày và phán đoán phiến diện từ một mảnh dữ kiện nhỏ."
+      }
+    },
+    {
+      "slug": "dh-05-su-binh-than-nuoi-tinh-ban",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Tinh tế và điềm đạm giúp tâm trí lắng dịu, rất thuận cho tình thương và tình bạn bền",
+      "title_zh": "Essay I · Of the Delicacy of Taste and Passion (1889)",
+      "primary_source_url": "https://archive.org/details/essaysmoralpolit01humeuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "dispose to tranquillity ; and produce an agreeable melancholy, which, of all dispositions of the mind, is the best suited to love and friendship.",
+      "summary_vi": "Vẻ đẹp của Âm chủ liễm (音主斂): giọng nói trầm ấm và khoảng lắng vừa phải khiến người ngồi đối diện thấy an toàn để mở lòng chia sẻ câu chuyện thật.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học thế kỷ XVIII phạm vi công cộng (David Hume, London: Longmans, Green, and Co., 1889, Internet Archive). Chỉ dùng để tự quán sát sự cân bằng cảm xúc, xét đoán điềm tĩnh và nét tự nhiên tinh tế — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Lắng dịu không phải khép kín né tránh; vẫn chủ động giữ kết nối ấm áp với bạn bè.",
+      "author_context": {
+        "era_vi": "Scotland thế kỷ XVIII — ấn bản học thuật Vol. I (London: Longmans, Green, and Co., 1889 · Internet Archive)",
+        "authors_vi": "David Hume (Essays, Moral, Political, and Literary, Vol. I, 1889)",
+        "foundational_axioms_vi": "Tính khí điềm tĩnh bền lâu hơn cảm xúc bùng nổ dữ dội; xét đoán chính xác phải cân nhắc nhiều góc nhìn và bối cảnh con người; vẻ đẹp tự nhiên không cần phô diễn gượng ép.",
+        "polemical_target_vi": "Thái độ để một biến cố nhất thời cuốn phăng bình an hằng ngày và phán đoán phiến diện từ một mảnh dữ kiện nhỏ."
+      }
+    },
+    {
+      "slug": "dh-06-tu-nhien-ma-sau-sac",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Vẻ đẹp đáng quý nhất nằm ở những tình cảm tự nhiên mà không thô thiển phô bày",
+      "title_zh": "Essay XX · Of Simplicity and Refinement (1889)",
+      "primary_source_url": "https://archive.org/details/essaysmoralpolit01humeuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "sentiments, which are natural, without being obvious.",
+      "summary_vi": "Câu kết cặp thứ 52 sánh đôi cùng gió lành đài múa (#103): phong thái đẹp không cần diễn xuất hay khoe mẽ; chỉ cần tự nhiên, gọn gàng và có chút chiều sâu lắng đọng là đủ dễ mến.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học thế kỷ XVIII phạm vi công cộng (David Hume, London: Longmans, Green, and Co., 1889, Internet Archive). Chỉ dùng để tự quán sát sự cân bằng cảm xúc, xét đoán điềm tĩnh và nét tự nhiên tinh tế — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu triết học phục vụ nghiên cứu văn hóa và tự phản tư; không thay chẩn đoán y khoa.",
+      "author_context": {
+        "era_vi": "Scotland thế kỷ XVIII — ấn bản học thuật Vol. I (London: Longmans, Green, and Co., 1889 · Internet Archive)",
+        "authors_vi": "David Hume (Essays, Moral, Political, and Literary, Vol. I, 1889)",
+        "foundational_axioms_vi": "Tính khí điềm tĩnh bền lâu hơn cảm xúc bùng nổ dữ dội; xét đoán chính xác phải cân nhắc nhiều góc nhìn và bối cảnh con người; vẻ đẹp tự nhiên không cần phô diễn gượng ép.",
+        "polemical_target_vi": "Thái độ để một biến cố nhất thời cuốn phăng bình an hằng ngày và phán đoán phiến diện từ một mảnh dữ kiện nhỏ."
+      }
+    }
+  ]
+}

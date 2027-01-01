@@ -1,0 +1,21 @@
+{
+  "book_id": "nhan-tuong-david-hume-1889-pd",
+  "title_vi": "David Hume · Bình Thản & Đa Chiều (1889)",
+  "title_orig": "Essays, Moral, Political, and Literary, Vol. I (1889)",
+  "author": "David Hume (1889 · Song ngữ Anh–Việt)",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "en",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-david-hume-1889-v1.0.pdf",
+  "sources_http_200": [
+    "https://archive.org/details/essaysmoralpolit01humeuoft"
+  ],
+  "monograph_count": 6,
+  "total_pages": 8,
+  "pdf_pages": 8,
+  "pdf_bytes": 336892,
+  "chars": 5529
+}
