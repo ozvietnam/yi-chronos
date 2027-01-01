@@ -35,6 +35,7 @@ import api.wiki_strata12
 import api.phong_thuy_routes
 import api.nhan_tuong_routes
 import api.thiet_ban_tam_thuc_routes
+import api.bat_tu_holistic
 import api.trang_hoi_tu_routes
 from api.main import app
 
@@ -43,6 +44,7 @@ _ROUTERS = {
     "admin": api.admin.router,
     "atomization": api.atomization.router,
     "auth": api.auth.router,
+    "bat_tu_holistic": api.bat_tu_holistic.router,
     "buoc_di": api.buoc_di.router,
     "gio_sinh": api.gio_sinh.router,
     "cross_paradigm": api.cross_paradigm.router,

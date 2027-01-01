@@ -13,6 +13,7 @@ from pydantic import field_validator
 
 from api.schemas import BatTuCastRequest
 from api.service_auth import require_caller
+from core import doi_gio
 
 router = APIRouter(prefix="/api/bat-tu", tags=["bat-tu-holistic"])
 
@@ -49,7 +50,7 @@ def _parse_birth_datetime(raw_input: str, tz_name: str) -> datetime:
         raise HTTPException(status_code=422, detail="Ngày giờ sinh không hợp lệ.") from exc
     if parsed.tzinfo is not None:
         try:
-            return parsed.astimezone(ZoneInfo(tz_name)).replace(tzinfo=None)
+            return parsed.astimezone(ZoneInfo(doi_gio.mui_dung(parsed.replace(tzinfo=None), tz_name))).replace(tzinfo=None)
         except (ZoneInfoNotFoundError, ValueError, KeyError) as exc:
             raise HTTPException(status_code=422, detail="Múi giờ không hợp lệ.") from exc
     return parsed
@@ -61,7 +62,6 @@ def bat_tu_holistic(
     caller: dict = Depends(require_caller),
 ) -> dict[str, object]:
     """Chạy `verify_holistic_bat_tu` (Giờ Mặt Trời thật + Thanh–Trọc + phổ 5 trục 100%)."""
-    from core import doi_gio
     from core.true_solar_time import province_longitude, province_mien
     from engine.bat_tu import cast_bat_tu
     from engine.bat_tu.holistic_verifier import std_meridian_for_tz, verify_holistic_bat_tu
@@ -88,7 +88,7 @@ def bat_tu_holistic(
     is_vn_hist = doi_gio.o_viet_nam(tz_in) and doi_gio.nam_co_doi_gio(dt_local.year)
     if tz_low in ("asia/ho_chi_minh", "asia/saigon", "etc/gmt-7") or is_vn_hist:
         clock_for_solar = doi_gio.gio_chuan(dt_local.isoformat(timespec="seconds"), tz_in, mien)
-        effective_tz = "Asia/Ho_Chi_Minh"
+        effective_tz = doi_gio.MUI_BAY if is_vn_hist else tz_in
         std_meridian = 105.0
     else:
         clock_for_solar = dt_local.isoformat(timespec="seconds")

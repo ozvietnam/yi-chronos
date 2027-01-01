@@ -16,6 +16,8 @@ from itertools import combinations
 from typing import Any
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
+from core import doi_gio
+
 from .constants import EARTHLY_BRANCHES, ELEMENT_CONTROLS, ELEMENT_GENERATES, FIVE_ELEMENTS, STEM_ELEMENT
 from .do_vuong import TANG_CAN_DO
 from .luu_nien import LUC_HOP, LUC_XUNG
@@ -145,7 +147,7 @@ def std_meridian_for_tz(timezone: str | None, *, at_dt: datetime | None = None) 
     if fixed is not None:
         return fixed
     try:
-        zi = ZoneInfo(tz_name)
+        zi = ZoneInfo(doi_gio.mui_hien_tai(tz_name))
         ref = (at_dt or datetime(2027, 1, 1, 12, 0)).replace(tzinfo=zi)
         offset = ref.utcoffset()
         if offset is None:
