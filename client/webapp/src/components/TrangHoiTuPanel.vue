@@ -1055,6 +1055,37 @@ onBeforeUnmount(() => {
             </div>
           </section>
 
+          <section
+            v-if="Array.isArray(report.dinh_ly_van_hanh) && report.dinh_ly_van_hanh.length"
+            class="ht-section ht-theorems-section"
+            data-test="hoi-tu-dinh-ly-van-hanh"
+            aria-label="Định lý gốc đang vận hành trên lá số này"
+          >
+            <div class="ht-section-head">
+              <h3>Định lý gốc đang vận hành trên lá số này</h3>
+              <span class="ht-overall-badge">{{ report.dinh_ly_van_hanh.length }} quy luật gần nhất</span>
+            </div>
+            <div class="ht-theorems-grid">
+              <article
+                v-for="dl in report.dinh_ly_van_hanh"
+                :key="dl.id"
+                class="ht-theorem-card"
+              >
+                <div class="ht-theorem-kicker">{{ dl.mon || 'Tử Vi' }}</div>
+                <h4 class="ht-theorem-title">{{ dl.ten }}</h4>
+                <p class="ht-theorem-reason">{{ dl.ly_do_khop }}</p>
+                <p v-if="dl.tom_tat_doi_thuong" class="ht-theorem-summary">{{ dl.tom_tat_doi_thuong }}</p>
+                <details class="ht-theorem-more">
+                  <summary>Xem hình ảnh &amp; câu tự soi</summary>
+                  <p v-if="dl.tuong_thien_nhien"><strong>Thiên nhiên:</strong> {{ dl.tuong_thien_nhien }}</p>
+                  <p v-if="dl.tuong_hien_dai_thuan"><strong>Đời sống thuận:</strong> {{ dl.tuong_hien_dai_thuan }}</p>
+                  <p v-if="dl.tuong_hien_dai_qua_tai"><strong>Khi quá tải:</strong> {{ dl.tuong_hien_dai_qua_tai }}</p>
+                  <p v-if="dl.khe_tinh_thuc"><strong>Tự soi:</strong> {{ dl.khe_tinh_thuc }}</p>
+                </details>
+              </article>
+            </div>
+          </section>
+
           <section v-if="visibleDomains.length" class="ht-section" aria-label="Chi tiết đối chiếu theo 5 mặt">
             <div class="ht-section-head">
               <h3>Chi tiết đối chiếu chuyên môn</h3>
@@ -1397,6 +1428,58 @@ onBeforeUnmount(() => {
   margin: 0;
   font-size: 0.88rem;
   line-height: 1.5;
+  color: var(--read-text-soft);
+}
+.ht-theorems-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 10px;
+}
+.ht-theorem-card {
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--read-border);
+  background: var(--read-bg-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ht-theorem-card .ht-theorem-kicker {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--read-han);
+}
+.ht-theorem-title {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.35;
+  color: var(--read-heading);
+}
+.ht-theorem-card p {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--read-text);
+}
+.ht-theorem-card .ht-theorem-summary {
+  color: var(--read-text-soft);
+}
+.ht-theorem-more {
+  margin-top: 2px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--read-rule);
+}
+.ht-theorem-more summary {
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--read-text-dim);
+}
+.ht-theorem-more p {
+  margin-top: 4px;
+  font-size: 0.82rem;
   color: var(--read-text-soft);
 }
 .ht-bridge-card {

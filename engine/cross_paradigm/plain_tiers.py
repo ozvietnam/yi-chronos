@@ -326,6 +326,15 @@ def attach_plain_tiers(out: dict[str, Any]) -> dict[str, Any]:
         "inner_mirror_vi": inner_mirror_vi,
         "action_window_vi": action_window_vi,
     }
+    try:
+        from engine.tinh_hoa.dinh_ly_matcher import chon_dinh_ly_van_hanh
+
+        result["dinh_ly_van_hanh"] = chon_dinh_ly_van_hanh(school_details_raw, overview)
+    except Exception:
+        import logging
+
+        logging.getLogger(__name__).warning("Không gắn được dinh_ly_van_hanh vào Trang Hội Tụ", exc_info=True)
+        result["dinh_ly_van_hanh"] = []
     return result
 
 
