@@ -21,7 +21,7 @@ WIKI = {
             "loi_kinh_vn": "Hiểm chồng hiểm, có chân thật, riêng tâm hanh, đi có thưởng.",
             "tam_phap_cot": "Trong hiểm chồng hiểm, chỉ TÂM thật mới hanh — bên ngoài vẫn hiểm. 'Thường đức hành, tập giáo sự' — vượt hiểm bằng tích lũy đều như nước chảy, không đột phá.",
             "insight_for_kmdg": "Cung Khảm có Thiên Bồng/Thiên Nhuế = hiểm chồng hiểm (Tập Khảm). Có Thiên Tâm = nước chảy chưa đầy nhưng sắp bình. Có Tử môn ở Khảm = 'hệ dụng huy mặc' (trói gai 3 năm hung).",
-            "kinh_dich_que": "01-kien | 02-khon | 29-kham (chính)",
+            "kinh_dich_que": "Khảm (quẻ 29, chính) · giao cùng Càn (1), Khôn (2)",
         },
         "Cấn": {
             "zh": "艮", "direction": "Đông Bắc", "ngu_hanh": "Thổ",
@@ -31,7 +31,7 @@ WIKI = {
             "loi_kinh_vn": "Đậu ở lưng, không thấy thân. Đi ở sân, không thấy người. Không lỗi.",
             "tam_phap_cot": "'Thì chỉ tắc chỉ, thì hành tắc hành' — biết THỜI dừng hay đi. 'Tư bất xuất kỳ vị' — nghĩ không vượt vị mình.",
             "insight_for_kmdg": "Cung Cấn có Khai môn = 'cấn kỳ chỉ lợi vĩnh trinh' (dừng từ ngón chân, đại cát). Có Tử môn = 'cấn kỳ hạn liệt kỳ nhân' (dừng sai chỗ, gãy đôi). Đôn cấn (Thượng Cửu) = dừng dày dặn = cát tuyệt.",
-            "kinh_dich_que": "52-can-hexagram",
+            "kinh_dich_que": "Cấn (quẻ 52)",
         },
         "Chấn": {
             "zh": "震", "direction": "Đông", "ngu_hanh": "Mộc",
@@ -41,7 +41,7 @@ WIKI = {
             "loi_kinh_vn": "Chấn hanh. Sấm đến run, sau cười nói. Giật mình trăm dặm, không rời thìa rượu tế.",
             "tam_phap_cot": "'Khủng trí phúc' — sợ đúng đem phúc đến. 'Bất tang chủy sưởng' — trong nguy biến tột, chủ tế vẫn giữ thìa rượu (giữ vững nguyên tắc).",
             "insight_for_kmdg": "Cung Chấn có Hưu môn = sấm đến nghỉ, biết sợ → cát. Có Tử môn = sấm bị bùn ngập (Cửu Tứ 'chấn toại nê') = không lên được. Sấm vu lân (Thượng Lục) — thấy người khác bị sấm thì tự tu = cảnh báo cát.",
-            "kinh_dich_que": "51-chan",
+            "kinh_dich_que": "Chấn (quẻ 51)",
         },
         "Tốn": {
             "zh": "巽", "direction": "Đông Nam", "ngu_hanh": "Mộc",
@@ -51,7 +51,7 @@ WIKI = {
             "loi_kinh_vn": "Tốn: hanh nhỏ, lợi có thừa đi, lợi thấy đại nhân.",
             "tam_phap_cot": "'Trùng tốn dĩ thân mệnh' — gió lặp 2 lần, lệnh phải lặp nhiều lần dân mới ngấm. CẦN ĐẠI NHÂN dẫn dắt — mềm một mình không đủ.",
             "insight_for_kmdg": "Cung Tốn có Sinh môn = gió thổi sinh sôi (đại cát). Có Thiên Phụ (Mộc) = phù trợ đại cát. Có Tử môn = 'tang kỳ tư phủ' (Thượng Cửu — nhún mất khí cụ, dù chính cũng hung). 'Tần tốn lận' (Cửu Tam) = nhún liên tục = giả.",
-            "kinh_dich_que": "57-ton-hexagram",
+            "kinh_dich_que": "Tốn (quẻ 57)",
         },
         "Ly": {
             "zh": "離", "direction": "Nam", "ngu_hanh": "Hỏa",
@@ -61,7 +61,7 @@ WIKI = {
             "loi_kinh_vn": "Ly: lợi chính, hanh. Nuôi bò cái thì tốt.",
             "tam_phap_cot": "'Hoàng ly nguyên cát' (Lục Nhị) — TRUNG (vàng) > CỰC (đỏ). Sáng vừa phải bền hơn sáng chói. 'Kế minh chiếu tứ phương' — sáng phải truyền tiếp.",
             "insight_for_kmdg": "Cung Ly có Cảnh môn = sáng tỏ truyền tin (cát trung bình). Có Thiên Anh (Hỏa, sáng) = Ly thuần. Có Tử môn = 'đột như kỳ lai' (Cửu Tứ, sáng đột bất chính bị diệt). Trên ngôi vua mềm + sợ + chảy nước mắt → giữ được (Lục Ngũ).",
-            "kinh_dich_que": "30-ly-hexagram",
+            "kinh_dich_que": "Ly (quẻ 30)",
         },
         "Khôn": {
             "zh": "坤", "direction": "Tây Nam", "ngu_hanh": "Thổ",
@@ -71,7 +71,7 @@ WIKI = {
             "loi_kinh_vn": "Khôn đầu cả, hanh thông. Lợi về trinh của ngựa cái. Trước mê, sau được.",
             "tam_phap_cot": "'Lý sương kiên băng chí' (Sơ Lục) — xéo sương biết váng rắn tới. Quan sát dấu hiệu sớm. 4 đức nhưng trinh là MỀM THUẬN (≠ Càn cứng). 'Trực phương đại bất tập' (Lục Nhị) — đất tự nhiên 3 đức.",
             "insight_for_kmdg": "Cung Khôn có Sinh môn = đất nuôi (đại cát). Có Trị Phù = đại cát kép. Có Tử môn = đất chôn = táng (đại hung). Quan sát 'sương' (yếu tố nhỏ trong bàn) để dự đoán 'băng rắn' (xu hướng lớn).",
-            "kinh_dich_que": "02-khon",
+            "kinh_dich_que": "Khôn (quẻ 2)",
         },
         "Đoài": {
             "zh": "兌", "direction": "Tây", "ngu_hanh": "Kim",
@@ -81,7 +81,7 @@ WIKI = {
             "loi_kinh_vn": "Đoài: hanh thông, lợi về chính.",
             "tam_phap_cot": "'Cương trung nhu ngoại' — cứng giữa (chính) mềm ngoài (hòa). 'Duyệt dĩ tiên dân, dân vong kỳ lao' — vui dẫn trước, dân quên nhọc. 'Lệ trạch bằng hữu giảng tập' — 2 đầm tiếp = bạn bè học hỏi.",
             "insight_for_kmdg": "Cung Đoài có Khai môn = vui đúng mở ra (đại cát). Có Cảnh môn (Hỏa) = Hỏa khắc Kim = vui bị thiêu (cảnh báo). 'Lai duyệt hung' (Lục Tam) = cố mời vui = nịnh = hung. 'Hòa duyệt cát' (Sơ Cửu) = vui tự nhiên.",
-            "kinh_dich_que": "58-doai",
+            "kinh_dich_que": "Đoài (quẻ 58)",
         },
         "Càn": {
             "zh": "乾", "direction": "Tây Bắc", "ngu_hanh": "Kim",
@@ -91,7 +91,7 @@ WIKI = {
             "loi_kinh_vn": "Càn: đầu cả, hanh thông, lợi tốt, chính bền.",
             "tam_phap_cot": "4 đức nguyên-hanh-lợi-trinh ĐẦY ĐỦ (chỉ Càn + Khôn có). 6 hào = 6 cảnh giới đời quân tử (tiềm long → kháng long). 'Dụng Cửu: kiến quần long vô thủ, cát' — không tự cứng đầu.",
             "insight_for_kmdg": "Cung Càn có Khai môn = trời mở (đại cát). Có Trị Phù = vua + chủ (cát kép). Có Tử môn = 'kháng long hữu hối' (rồng quá cực = ăn năn). Lực Dương cương — chỉ chính bền + biết thời mới giữ được.",
-            "kinh_dich_que": "01-kien",
+            "kinh_dich_que": "Càn (quẻ 1)",
         },
         "Trung": {
             "zh": "中", "direction": "Trung tâm", "ngu_hanh": "Thổ",
@@ -101,7 +101,7 @@ WIKI = {
             "loi_kinh_vn": "Trung cung trong Lạc Thư là điểm 5 (ngũ) — Thổ tại trung — không có quẻ thuần Bát Quái riêng. KMDG truyền thống GỘP Trung vào Khôn (cùng Thổ).",
             "tam_phap_cot": "Trung là TRỤC. Trị Phù + Thiên Cầm luôn ở Trung khi bàn ổn định. Không có môn ở Trung vì 8 môn đại diện 8 hướng — Trung không có hướng.",
             "insight_for_kmdg": "Cung Trung chứa Thiên Cầm (luôn ở đây) — sao Thổ trung tâm, không di chuyển. Trị Phù khi 'ký phục' (đã hồi) cũng về Trung. Trung cung mạnh = bàn ổn. Trung yếu = bàn loạn.",
-            "kinh_dich_que": "(gộp 02-khon — cùng Thổ)",
+            "kinh_dich_que": "Gộp với Khôn (quẻ 2 — cùng hành Thổ)",
         },
     },
 

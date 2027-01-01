@@ -741,7 +741,7 @@ const catHungClass = (label) => {
         </section>
 
         <footer class="km-modal-footer">
-          <em>Cross-ref Kinh Dịch quẻ: {{ selectedCung.kinh_dich_que }}</em>
+          <em>Đối chiếu quẻ Kinh Dịch: {{ selectedCung.kinh_dich_que }}</em>
         </footer>
       </div>
     </div>
