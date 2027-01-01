@@ -628,7 +628,8 @@ def deep_reading_status(
     if res.successful():
         out["result"] = res.result
     elif res.failed():
-        out["error"] = str(res.result)[:300]
+        logger.error("sync deep-reading job failed: %s", type(res.result).__name__)
+        out["error"] = "Quá trình lập bài đọc sâu gặp sự cố tạm thời. Vui lòng thử lại sau."
     return out
 
 
@@ -686,7 +687,8 @@ def hermes_council_status(
     if res.successful():
         out["result"] = res.result
     elif res.failed():
-        out["error"] = str(res.result)[:300]
+        logger.error("sync hermes-council job failed: %s", type(res.result).__name__)
+        out["error"] = "Phiên hỏi đáp gặp sự cố tạm thời. Vui lòng thử lại sau."
     return out
 
 
@@ -905,7 +907,8 @@ def hermes_quick_status(
     if res.successful():
         out["result"] = res.result
     elif res.failed():
-        out["error"] = str(res.result)[:300]
+        logger.error("sync hermes-quick job failed: %s", type(res.result).__name__)
+        out["error"] = "Quá trình trả lời nhanh gặp sự cố tạm thời. Vui lòng thử lại sau."
     return out
 
 
