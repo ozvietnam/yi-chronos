@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-hoffding-1904-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Harald Höffding · Outlines of Psychology (London: Macmillan, 1904; bản đầu 1891) về nguyên nhân vật lý của biểu cảm, tư thế bàn tay, niềm vui hoạt động, lòng đồng cảm, chuỗi sự kiện liên kết và tự chủ.",
+  "monographs": [
+    {
+      "slug": "hf-01-cuoi-khong-chac-la-cam-xuc",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Một biểu hiện như tiếng cười có thể do nguyên nhân vật lý thuần túy",
+      "title_zh": "Outlines of Psychology · Expression of Emotion",
+      "primary_source_url": "https://archive.org/details/outlinesofpsycho00hoffuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Laughter may arise from purely physical causes, and so need not be an expression of emotion at all.",
+      "summary_vi": "Nhận xét thực chứng này đặt hàng rào an toàn rõ ràng khi quan sát nét mặt: ngay cả dấu hiệu tưởng như rõ nhất là tiếng cười đôi khi cũng chỉ do phản xạ cơ thể hay mệt mỏi gây ra. Muốn hiểu người đối diện, cần nghe trọn ngữ cảnh và lời nói chứ không vội chụp một khoảnh khắc.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học thực chứng phạm vi công cộng (Harald Höffding, Macmillan, bản in 1904, bản đầu 1891, Internet Archive). Chỉ dùng để hiểu giới hạn của biểu cảm nhất thời, vai trò tư thế bàn tay–cánh tay, nguồn gốc niềm vui gắn với hoạt động phù hợp, sự đồng cảm, giá trị của chuỗi quan sát dài hạn và tự chủ tinh thần — không thay thế chẩn đoán y khoa hay đoán mệnh. Chống suy diễn cảm xúc hay tính cách chỉ từ một ảnh tĩnh hoặc biểu cảm lẻ.",
+      "author_context": {
+        "era_vi": "Ấn bản London: Macmillan, 1904 (bản đầu 1891 · Mary E. Lowndes dịch; Internet Archive)",
+        "authors_vi": "Harald Höffding (1904 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Một biểu hiện cơ thể như tiếng cười có thể bắt nguồn thuần túy từ kích thích vật lý nên không thể quy ngay thành cảm xúc; tư thế tay và dáng người tác động ngược lên tâm trạng; niềm vui và nỗi buồn gắn với sự thuận lợi hay gián đoạn của hoạt động có hướng; lòng đồng cảm nảy sinh từ bản năng tự bảo tồn và chăm sóc; chuỗi sự kiện liên kết đáng tin cậy hơn một quan sát đơn lẻ; tự chủ đòi hỏi vừa tiết chế phản xạ tự phát vừa gom đủ yếu tố liên quan.",
+        "polemical_target_vi": "Suy diễn đạo đức hoặc cảm xúc chỉ từ một nét mặt thoáng qua, tin vào ấn tượng đơn lẻ tách rời bối cảnh và tách rời cảm xúc khỏi hành động thực tế hằng ngày."
+      }
+    },
+    {
+      "slug": "hf-02-tu-the-tay-dan-tam-trang",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Tâm trạng khác nhau giữa nắm chặt tay, đan tay và mở rộng cánh tay",
+      "title_zh": "Outlines of Psychology · Attitude & Frame of Mind",
+      "primary_source_url": "https://archive.org/details/outlinesofpsycho00hoffuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "The frame of mind is certainly different in clenching and in folding the hands, in holding out the arms and in crossing them.",
+      "summary_vi": "Höffding chỉ ra mối liên hệ hai chiều rất đời thường: không chỉ tâm trạng dẫn tư thế, mà chính cách ta thả lỏng bàn tay, mở rộng vai hay hạ nhịp thở cũng góp phần xoay chuyển cảm giác bên trong. Đây là nền tảng thực hành giản dị của tinh thần tự điều tiết.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học thực chứng phạm vi công cộng (Harald Höffding, Macmillan, bản in 1904, bản đầu 1891, Internet Archive). Chỉ dùng để hiểu giới hạn của biểu cảm nhất thời, vai trò tư thế bàn tay–cánh tay, nguồn gốc niềm vui gắn với hoạt động phù hợp, sự đồng cảm, giá trị của chuỗi quan sát dài hạn và tự chủ tinh thần — không thay thế chẩn đoán y khoa hay đoán mệnh. Hiểu cử chỉ tay như phản hồi trạng thái tạm thời để tự rèn, không phải dấu hiệu cố định.",
+      "author_context": {
+        "era_vi": "Ấn bản London: Macmillan, 1904 (bản đầu 1891 · Mary E. Lowndes dịch; Internet Archive)",
+        "authors_vi": "Harald Höffding (1904 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Một biểu hiện cơ thể như tiếng cười có thể bắt nguồn thuần túy từ kích thích vật lý nên không thể quy ngay thành cảm xúc; tư thế tay và dáng người tác động ngược lên tâm trạng; niềm vui và nỗi buồn gắn với sự thuận lợi hay gián đoạn của hoạt động có hướng; lòng đồng cảm nảy sinh từ bản năng tự bảo tồn và chăm sóc; chuỗi sự kiện liên kết đáng tin cậy hơn một quan sát đơn lẻ; tự chủ đòi hỏi vừa tiết chế phản xạ tự phát vừa gom đủ yếu tố liên quan.",
+        "polemical_target_vi": "Suy diễn đạo đức hoặc cảm xúc chỉ từ một nét mặt thoáng qua, tin vào ấn tượng đơn lẻ tách rời bối cảnh và tách rời cảm xúc khỏi hành động thực tế hằng ngày."
+      }
+    },
+    {
+      "slug": "hf-03-niem-vui-gan-hoat-dong",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Niềm vui đi cùng hoạt động thông suốt, nỗi buồn khi hoạt động bị chặn",
+      "title_zh": "Outlines of Psychology · Pleasure & Pain",
+      "primary_source_url": "https://archive.org/details/outlinesofpsycho00hoffuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "This end may be more or less conscious ; but the activity directed to it will be accompanied by a feeling of pleasure, the interruption of this activity by a feeling of pain.",
+      "summary_vi": "Đoạn văn nối thẳng với Chí Lạc: niềm vui bền bỉ không đến từ tích trữ phô trương mà từ cảm giác làm được việc vừa sức, mạch lạc và đúng hướng. Ngược lại, sự gượng ép khiến hoạt động luôn đứt quãng sẽ kéo theo mệt mỏi và bực dọc.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học thực chứng phạm vi công cộng (Harald Höffding, Macmillan, bản in 1904, bản đầu 1891, Internet Archive). Chỉ dùng để hiểu giới hạn của biểu cảm nhất thời, vai trò tư thế bàn tay–cánh tay, nguồn gốc niềm vui gắn với hoạt động phù hợp, sự đồng cảm, giá trị của chuỗi quan sát dài hạn và tự chủ tinh thần — không thay thế chẩn đoán y khoa hay đoán mệnh. Không quy chiếu vẻ mệt mỏi nhất thời thành bản chất bi quan cố hữu.",
+      "author_context": {
+        "era_vi": "Ấn bản London: Macmillan, 1904 (bản đầu 1891 · Mary E. Lowndes dịch; Internet Archive)",
+        "authors_vi": "Harald Höffding (1904 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Một biểu hiện cơ thể như tiếng cười có thể bắt nguồn thuần túy từ kích thích vật lý nên không thể quy ngay thành cảm xúc; tư thế tay và dáng người tác động ngược lên tâm trạng; niềm vui và nỗi buồn gắn với sự thuận lợi hay gián đoạn của hoạt động có hướng; lòng đồng cảm nảy sinh từ bản năng tự bảo tồn và chăm sóc; chuỗi sự kiện liên kết đáng tin cậy hơn một quan sát đơn lẻ; tự chủ đòi hỏi vừa tiết chế phản xạ tự phát vừa gom đủ yếu tố liên quan.",
+        "polemical_target_vi": "Suy diễn đạo đức hoặc cảm xúc chỉ từ một nét mặt thoáng qua, tin vào ấn tượng đơn lẻ tách rời bối cảnh và tách rời cảm xúc khỏi hành động thực tế hằng ngày."
+      }
+    },
+    {
+      "slug": "hf-04-dong-cam-tu-tu-bao-ton",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Lòng đồng cảm nảy sinh từ bản năng chăm sóc và tự bảo tồn",
+      "title_zh": "Outlines of Psychology · Genesis of Sympathy",
+      "primary_source_url": "https://archive.org/details/outlinesofpsycho00hoffuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Sympathy, then, appears as literally growing out of self-preservation.",
+      "summary_vi": "Tác giả nhắc rằng khả năng thấu hiểu người khác không phải phép màu huyền bí, mà lớn lên từ chính ý thức gìn giữ sự sống và quan tâm tới cộng đồng quanh mình. Khi biết thương lấy sức khỏe của mình, ta cũng bớt khắc nghiệt trước khuyết điểm của người đối diện.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học thực chứng phạm vi công cộng (Harald Höffding, Macmillan, bản in 1904, bản đầu 1891, Internet Archive). Chỉ dùng để hiểu giới hạn của biểu cảm nhất thời, vai trò tư thế bàn tay–cánh tay, nguồn gốc niềm vui gắn với hoạt động phù hợp, sự đồng cảm, giá trị của chuỗi quan sát dài hạn và tự chủ tinh thần — không thay thế chẩn đoán y khoa hay đoán mệnh. Giữ thái độ tôn trọng và nhân hậu trong mọi nhận xét về diện mạo hay hành vi.",
+      "author_context": {
+        "era_vi": "Ấn bản London: Macmillan, 1904 (bản đầu 1891 · Mary E. Lowndes dịch; Internet Archive)",
+        "authors_vi": "Harald Höffding (1904 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Một biểu hiện cơ thể như tiếng cười có thể bắt nguồn thuần túy từ kích thích vật lý nên không thể quy ngay thành cảm xúc; tư thế tay và dáng người tác động ngược lên tâm trạng; niềm vui và nỗi buồn gắn với sự thuận lợi hay gián đoạn của hoạt động có hướng; lòng đồng cảm nảy sinh từ bản năng tự bảo tồn và chăm sóc; chuỗi sự kiện liên kết đáng tin cậy hơn một quan sát đơn lẻ; tự chủ đòi hỏi vừa tiết chế phản xạ tự phát vừa gom đủ yếu tố liên quan.",
+        "polemical_target_vi": "Suy diễn đạo đức hoặc cảm xúc chỉ từ một nét mặt thoáng qua, tin vào ấn tượng đơn lẻ tách rời bối cảnh và tách rời cảm xúc khỏi hành động thực tế hằng ngày."
+      }
+    },
+    {
+      "slug": "hf-05-chuoi-lien-ket-hon-don-le",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Chuỗi sự kiện liên kết đáng tin hơn hẳn một nhận xét đơn lẻ",
+      "title_zh": "Outlines of Psychology · Perception & Connected Series",
+      "primary_source_url": "https://archive.org/details/outlinesofpsycho00hoffuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "We can never therefore be so strongly convinced of single percepts, of the reality of single things and occurrences, as of connected series of things and occurrences.",
+      "summary_vi": "Đây là kim chỉ nam khoa học cho toàn bộ phương pháp đối chiếu: một ánh nhìn, một câu nói hay một cử chỉ riêng rẽ có độ sai số cao; chỉ khi quan sát thành chuỗi lặp lại qua nhiều tình huống và thời điểm khác nhau mới đủ cơ sở nhận định.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học thực chứng phạm vi công cộng (Harald Höffding, Macmillan, bản in 1904, bản đầu 1891, Internet Archive). Chỉ dùng để hiểu giới hạn của biểu cảm nhất thời, vai trò tư thế bàn tay–cánh tay, nguồn gốc niềm vui gắn với hoạt động phù hợp, sự đồng cảm, giá trị của chuỗi quan sát dài hạn và tự chủ tinh thần — không thay thế chẩn đoán y khoa hay đoán mệnh. Tuyệt đối không kết luận nhân phẩm hay xu hướng từ một lần gặp hoặc một bức ảnh.",
+      "author_context": {
+        "era_vi": "Ấn bản London: Macmillan, 1904 (bản đầu 1891 · Mary E. Lowndes dịch; Internet Archive)",
+        "authors_vi": "Harald Höffding (1904 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Một biểu hiện cơ thể như tiếng cười có thể bắt nguồn thuần túy từ kích thích vật lý nên không thể quy ngay thành cảm xúc; tư thế tay và dáng người tác động ngược lên tâm trạng; niềm vui và nỗi buồn gắn với sự thuận lợi hay gián đoạn của hoạt động có hướng; lòng đồng cảm nảy sinh từ bản năng tự bảo tồn và chăm sóc; chuỗi sự kiện liên kết đáng tin cậy hơn một quan sát đơn lẻ; tự chủ đòi hỏi vừa tiết chế phản xạ tự phát vừa gom đủ yếu tố liên quan.",
+        "polemical_target_vi": "Suy diễn đạo đức hoặc cảm xúc chỉ từ một nét mặt thoáng qua, tin vào ấn tượng đơn lẻ tách rời bối cảnh và tách rời cảm xúc khỏi hành động thực tế hằng ngày."
+      }
+    },
+    {
+      "slug": "hf-06-tu-chu-va-tap-trung",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Tự chủ là tiết chế phản xạ vội và gom đủ điều liên quan",
+      "title_zh": "Outlines of Psychology · Self-Control & Attention",
+      "primary_source_url": "https://archive.org/details/outlinesofpsycho00hoffuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "There must thus be exercised on the one hand a self-control to keep down the elements which spring up involuntarily, when they are not to the point, and on the other hand a positive striving to call up and collect everything which bears on the matter in hand.",
+      "summary_vi": "Höffding khép lại bằng định nghĩa rõ ràng về bản lĩnh tự chủ: một mặt kìm giữ những định kiến và cảm xúc bốc đồng bật lên không đúng chỗ, mặt khác chủ động thu thập đầy đủ chứng cứ thật trước khi hành động hay phán xét.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học thực chứng phạm vi công cộng (Harald Höffding, Macmillan, bản in 1904, bản đầu 1891, Internet Archive). Chỉ dùng để hiểu giới hạn của biểu cảm nhất thời, vai trò tư thế bàn tay–cánh tay, nguồn gốc niềm vui gắn với hoạt động phù hợp, sự đồng cảm, giá trị của chuỗi quan sát dài hạn và tự chủ tinh thần — không thay thế chẩn đoán y khoa hay đoán mệnh. Dùng để rèn thói quen quan sát công tâm, không thay thế đánh giá chuyên môn.",
+      "author_context": {
+        "era_vi": "Ấn bản London: Macmillan, 1904 (bản đầu 1891 · Mary E. Lowndes dịch; Internet Archive)",
+        "authors_vi": "Harald Höffding (1904 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Một biểu hiện cơ thể như tiếng cười có thể bắt nguồn thuần túy từ kích thích vật lý nên không thể quy ngay thành cảm xúc; tư thế tay và dáng người tác động ngược lên tâm trạng; niềm vui và nỗi buồn gắn với sự thuận lợi hay gián đoạn của hoạt động có hướng; lòng đồng cảm nảy sinh từ bản năng tự bảo tồn và chăm sóc; chuỗi sự kiện liên kết đáng tin cậy hơn một quan sát đơn lẻ; tự chủ đòi hỏi vừa tiết chế phản xạ tự phát vừa gom đủ yếu tố liên quan.",
+        "polemical_target_vi": "Suy diễn đạo đức hoặc cảm xúc chỉ từ một nét mặt thoáng qua, tin vào ấn tượng đơn lẻ tách rời bối cảnh và tách rời cảm xúc khỏi hành động thực tế hằng ngày."
+      }
+    }
+  ]
+}

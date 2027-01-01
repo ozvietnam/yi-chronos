@@ -1008,6 +1008,17 @@ const BRIDGES = [
     westView: "Mỗi trải nghiệm đều mang hình bóng của nếp nghĩ hằng ngày; trí tuệ thật nuôi niềm vui sống ấm áp chứ chẳng lạnh lùng.",
     action: "Hôm nay ngưng so đo kết quả sau một ngày ngắn, chọn một thói quen ngủ nghỉ êm và giữ đều cả tháng.",
   },
+  {
+    id: "chi-lac-hoffding",
+    short: "Tôn trọng nét riêng & Chuỗi quan sát",
+    eastSource: "Trang Tử · Chí Lạc",
+    eastQuote: "“Đừng lấy khuôn của mình ép cách nuôi người khác; tên gọi dừng đúng ở thực chất và lẽ phải đặt đúng chỗ thích nghi.”",
+    eastView: "Giữ niềm vui bền lâu từ việc vừa sức, nhìn sự đổi thay như bốn mùa và tránh vắt kiệt thân tâm vì phô trương.",
+    westSource: "Harald Höffding (1904)",
+    westQuote: "“Một biểu hiện như tiếng cười có thể do nguyên nhân vật lý thuần túy; chuỗi sự kiện liên kết đáng tin hơn hẳn nhận xét đơn lẻ.”",
+    westView: "Mở thả tư thế tay giúp xoay chuyển tâm trạng, đồng cảm bắt nguồn từ tự giữ mình và tự chủ gom đủ dữ kiện liên quan.",
+    action: "Hôm nay dừng vội phán xét qua một khoảnh khắc đơn lẻ; thử thả lỏng bàn tay, hít sâu và hỏi thăm hoàn cảnh thật.",
+  },
 ];
 
 const selectedId = ref("fold");

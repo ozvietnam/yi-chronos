@@ -1,4 +1,4 @@
-// Danh mục tường minh 182 ấn phẩm PDF cổ điển công cộng (91 Á Đông · 91 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
+// Danh mục tường minh 184 ấn phẩm PDF cổ điển công cộng (92 Á Đông · 92 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
 export const PDF_CATALOG = [
   {
     "id": "nhan-tuong-linh-khu-ngu-sac-pd",
@@ -1091,5 +1091,17 @@ export const PDF_CATALOG = [
     "tradition": "tay",
     "title": "Maeterlinck · Trí Tuệ (1898)",
     "sub": "8 tr A5 · Tự chủ định mệnh, ánh nhìn chân thành & niềm vui"
+  },
+  {
+    "id": "nhan-tuong-trang-tu-chi-lac-pd",
+    "tradition": "dong",
+    "title": "Trang Tử · Chí Lạc",
+    "sub": "8 tr A5 · Niềm vui vừa sức, bốn mùa biến chuyển & nét riêng"
+  },
+  {
+    "id": "nhan-tuong-hoffding-1904-pd",
+    "tradition": "tay",
+    "title": "Höffding · Tâm Lý Học (1904)",
+    "sub": "8 tr A5 · Biểu cảm, chuỗi quan sát dài hạn & tự chủ"
   }
 ];
