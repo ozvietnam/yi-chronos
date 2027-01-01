@@ -1,7 +1,7 @@
 <script setup>
 import { computed, ref } from "vue";
 
-// Hai mươi câu đọc gợi ý dài khoảng 5 giây để người dùng thoải mái khi bấm đo nhịp giọng.
+// Hai mươi bốn câu đọc gợi ý dài khoảng 5 giây để người dùng thoải mái khi bấm đo nhịp giọng.
 // Thuần giao diện tạm trong bộ nhớ: không ghi âm, không lưu trữ, không gửi máy chủ.
 const PROMPTS = [
   {
@@ -163,6 +163,38 @@ const PROMPTS = [
     tip: "Gợi ý theo Sir John Lubbock · Niềm Vui Sống (1895–1896 — làm việc vừa sức và tránh lời nóng nảy).",
     pace: "Đọc đều khoan thai · Không ép âm lượng · Thư giãn hàm cuối câu",
     wave: [0.28, 0.58, 0.6, 0.22, 0.6, 0.54, 0.26],
+  },
+  {
+    id: "osler",
+    label: "Osler bình tĩnh",
+    text: "Giữa lúc bận rộn nhất, giữ nhịp thở đều và đầu óc sáng rõ.",
+    tip: "Gợi ý theo Sir William Osler · Aequanimitas (1906 — làm chủ thần kinh và yên tĩnh giữa chốn ồn).",
+    pace: "Hít chậm 1 nhịp · Phát âm chắc êm · Dừng nhẹ cuối câu",
+    wave: [0.28, 0.58, 0.64, 0.24, 0.58, 0.54, 0.26],
+  },
+  {
+    id: "franklin",
+    label: "Franklin tiết lời",
+    text: "Chỉ nói điều có ích và bình thản bước qua những chuyện vặt thường ngày.",
+    tip: "Gợi ý theo Benjamin Franklin · Tự truyện (1859 — tiết lời và rèn từng thói quen mỗi tuần).",
+    pace: "Đọc gọn rõ chữ · Không nói vội · Thả lỏng vai cuối hơi",
+    wave: [0.26, 0.56, 0.6, 0.22, 0.62, 0.54, 0.24],
+  },
+  {
+    id: "adamsmith",
+    label: "Adam Smith công bằng",
+    text: "Nhìn lại lời mình bằng tấm gương công bằng để câu nói thêm dịu dàng.",
+    tip: "Gợi ý theo Adam Smith · Lý Thuyết Về Tình Cảm Đạo Đức (1853 — tự chủ cảm xúc và cảm thông).",
+    pace: "Giữ âm sắc ấm · Ngắt nhẹ giữa hai vế · Thu hơi êm",
+    wave: [0.28, 0.6, 0.62, 0.24, 0.6, 0.56, 0.26],
+  },
+  {
+    id: "gracian",
+    label: "Gracián lắng yên",
+    text: "Nước đục để yên sẽ tự trong; chậm một hơi trước khi trao lời nhận xét.",
+    tip: "Gợi ý theo Baltasar Gracián · Nghệ Thuật Sống Khôn Ngoan (1892 — châm ngôn CXXXVIII & CLX).",
+    pace: "Hạ nhịp thật chậm · Nghỉ rõ giữa câu · Kết tròn chữ cuối",
+    wave: [0.24, 0.52, 0.56, 0.2, 0.54, 0.5, 0.22],
   },
 ];
 
