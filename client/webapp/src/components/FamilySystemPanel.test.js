@@ -103,4 +103,36 @@ describe("FamilySystemPanel (ngăn phép tính Tầng 3)", () => {
     expect(dualCards[0].textContent).toContain("Đời sống 2027:");
     expect(dualCards[0].textContent).toContain("Cách giữ nhịp:");
   });
+
+  it("tách 2 thẻ khi Thượng và Hạ khác quẻ", async () => {
+    const splitPayload = {
+      ...MOCK_PAYLOAD,
+      unified_household: { ...MOCK_PAYLOAD.unified_household, upper_trigram: "Càn", lower_trigram: "Khôn" },
+    };
+    const { postFamilyResonance } = await import("../lib/api");
+    postFamilyResonance.mockResolvedValueOnce(splitPayload);
+
+    const el = document.createElement("div");
+    document.body.appendChild(el);
+    const app = createApp(FamilySystemPanel);
+    app.mount(el);
+    mounted.push({ app, el });
+    await nextTick();
+
+    const nameInput = el.querySelector('.member-row input[type="text"]');
+    const yearInput = el.querySelector('.member-row input[type="number"]');
+    nameInput.value = "An";
+    nameInput.dispatchEvent(new Event("input"));
+    yearInput.value = "1990";
+    yearInput.dispatchEvent(new Event("input"));
+    await nextTick();
+    el.querySelector(".apply-btn").click();
+    await new Promise((r) => setTimeout(r, 20));
+    await nextTick();
+
+    const dualCards = el.querySelectorAll('[data-test="family-dual-imagery"] .fs-dual-card');
+    expect(dualCards.length).toBe(2);
+    expect(dualCards[0].textContent).toContain("Quẻ Thượng · Quẻ Càn");
+    expect(dualCards[1].textContent).toContain("Quẻ Hạ · Quẻ Khôn");
+  });
 });

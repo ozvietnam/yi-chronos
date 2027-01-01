@@ -475,6 +475,31 @@ it("hiển thị gợi ý độ lệch từ Việt Nam và tỷ lệ nền vùng
   expect(dualCards[1].textContent).toContain("Cung phi gia chủ · Quẻ Khảm");
 });
 
+it("PhongThuyPanel ưu tiên cung_phi.quai và chặn chữ số Lạc Thư 1..8", async () => {
+  host = document.createElement("div");
+  document.body.appendChild(host);
+  const { default: PhongThuyPanel } = await import("./PhongThuyPanel.vue");
+  app = createApp(PhongThuyPanel);
+  app.mount(host);
+  await flush();
+
+  vi.stubGlobal("fetch", vi.fn(() => okJson({
+    reconciliation_tier_a_vs_c: "Tách lớp.",
+    la_ban: { son: "Ngọ", han: "午", quai: "Ly", phuong_vi: "Nam", boundary_note: "Chính hướng." },
+    vat_ly_kien_truc: {
+      metrics: { climate_score: 82.0, climate_grade: "Tốt", afternoon_heat_risk: 20.0, cool_breeze_score: 80.0 },
+      ideal_summer_overhang_ratio: 0.45,
+    },
+    bat_trach: { cung_phi: { quai: "6", label: "6 (Lạc Thư)" }, du_nien: { ten: "Diên Niên", goi_y: "Hợp." }, base_rate_note: "55,56%." },
+    phi_tinh: { van: 9, year: 2027, year_branch: "Mùi", cells: [], epistemic_note: "Ghi chú." },
+  })));
+  host.querySelector(".pt-btn-primary").click();
+  await flush();
+  const dualCards = host.querySelectorAll('[data-test="phong-thuy-dual-imagery"] .pt-dual-card');
+  expect(dualCards.length).toBe(1);
+  expect(dualCards[0].textContent).toContain("Cung hướng nhà · Quẻ Ly");
+});
+
 it("bảng quét 10 ngày Tết hiện nút xuất gói .ics và cảnh báo trùng hướng Hạc Thần", async () => {
   await mountPanel();
   const tetTab = Array.from(host.querySelectorAll('[role="tab"]')).find((el) => el.textContent.includes("Tết"));
