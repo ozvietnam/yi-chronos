@@ -4061,7 +4061,7 @@ def _check_celery_job_owner(job_id: str, user_id: int | str) -> object:
     try:
         raw_owner = celery_app.backend.client.get(f"yi:job_owner:{job_id}")
     except Exception as exc:
-        logging.getLogger(__name__).warning("failed to read job owner for %s: %s", job_id, exc)
+        logging.getLogger(__name__).warning("failed to read job owner for %s: %s", job_id, type(exc).__name__)
         raise HTTPException(503, "Chưa kiểm tra được quyền truy cập phiên đọc.")
 
     owner_str = _decode_owner_str(raw_owner)
@@ -4072,7 +4072,7 @@ def _check_celery_job_owner(job_id: str, user_id: int | str) -> object:
         res = celery_app.AsyncResult(job_id)
         res_kwargs = getattr(res, "kwargs", None)
     except Exception as exc:
-        logging.getLogger(__name__).warning("failed to read job meta for %s: %s", job_id, exc)
+        logging.getLogger(__name__).warning("failed to read job meta for %s: %s", job_id, type(exc).__name__)
         raise HTTPException(503, "Chưa kiểm tra được quyền truy cập phiên đọc.")
 
     kw_uid = res_kwargs.get("user_id") if isinstance(res_kwargs, dict) else None
@@ -4194,7 +4194,7 @@ def chan_dung_get(http_request: Request, person_key: str = "self", tu_hoa_phai: 
     try:
         phai = chuan_phai(tu_hoa_phai)
     except ValueError as e:
-        logger.warning("Phái Tứ Hóa không hợp lệ (chan-dung): %r (%s)", str(tu_hoa_phai)[:200], e)
+        logger.warning("Phái Tứ Hóa không hợp lệ (chan-dung): %s", type(e).__name__)
         raise HTTPException(status_code=422, detail="Phái Tứ Hóa không hợp lệ.")
     return build_chan_dung(person, phai)
 
@@ -6871,7 +6871,7 @@ def yi_wiki_auspicious_day(req: AuspiciousDayRequest) -> dict:
         r = analyze_full(birth_iso=req.birth_iso, target_year=req.target_year, target_month=req.target_month,
                          timezone=req.timezone)
     except (ValueError, KeyError, TypeError) as exc:
-        logging.getLogger("yi.auspicious_day").warning("dữ liệu không hợp lệ khi lập lịch tháng: %s", str(exc)[:160])
+        logging.getLogger("yi.auspicious_day").warning("dữ liệu không hợp lệ khi lập lịch tháng: %s", type(exc).__name__)
         raise HTTPException(
             status_code=422,
             detail="Chưa lập được lịch tháng. Bạn kiểm tra lại ngày giờ sinh và tháng cần xem.",
@@ -6912,13 +6912,13 @@ def yi_wiki_life_overview(req: LifeOverviewRequest) -> dict:
         )
         return {"status": "ok", **sanitize_bat_tu_public(r)}
     except (ValueError, OverflowError, ZoneInfoNotFoundError, KeyError, TypeError) as exc:
-        logging.getLogger("yi.life_overview").warning("đầu vào life-overview không hợp lệ: %s", str(exc)[:160])
+        logging.getLogger("yi.life_overview").warning("đầu vào life-overview không hợp lệ: %s", type(exc).__name__)
         raise HTTPException(
             status_code=422,
             detail="Chưa lập được báo cáo. Bạn kiểm tra lại ngày giờ sinh rồi thử lại.",
         ) from exc
     except Exception as exc:
-        logging.getLogger("yi.life_overview").exception("không lập được báo cáo Bát Tự")
+        logging.getLogger("yi.life_overview").warning("không lập được báo cáo Bát Tự: %s", type(exc).__name__)
         raise HTTPException(
             status_code=500,
             detail="Chưa lập được báo cáo lúc này. Bạn vui lòng thử lại sau.",
