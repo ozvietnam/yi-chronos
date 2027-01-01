@@ -164,7 +164,7 @@ LUC_DAM: dict[str, dict] = {
         "phong_ngua": [
             "Không thức khuya quá 23h",
             "Tránh tranh luận đốt khí",
-            "Thiền, giảm stress",
+            "Thiền, giảm căng thẳng",
         ],
         "thuc_an_chong": ["Khổ qua", "Trà hoa cúc", "Đậu xanh", "Sen (hạt + tâm)"],
     },

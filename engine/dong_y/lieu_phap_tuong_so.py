@@ -372,7 +372,7 @@ CONG_THUC_TUONG_SO: list[dict] = [
         ),
         "chi_dinh": [
             "Tiêu hóa kém do căng thẳng",
-            "Đầy bụng + ợ hơi sau stress",
+            "Đầy bụng + ợ hơi sau căng thẳng",
             "Tỳ vị bị Can mộc khắc (cáu xong đau dạ dày)",
             "Buồn bực không tả + ăn không ngon",
         ],
@@ -484,7 +484,7 @@ CONG_THUC_TUONG_SO: list[dict] = [
         "phan_tich": "430=Chấn-Ly-âm (mộc sinh hỏa, an tâm thần), 20=Đoài-âm (kim tả Can).",
         "chi_dinh": [
             "Can khí uất, buồn bực không tả",
-            "Stress, dễ giận",
+            "Căng thẳng, dễ giận",
             "Kinh nguyệt không đều (nữ)",
             "Mất ngủ do Can uất",
         ],

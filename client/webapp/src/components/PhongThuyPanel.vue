@@ -682,12 +682,16 @@ async function copyXongDatSummary() {
       </p>
       <div class="pt-tet-overview" data-test="tet2027-year-summary">
         <strong>Toàn cảnh Đinh Mùi 2027:</strong> 354 ngày âm lịch (6 tháng đủ, 6 tháng thiếu, không nhuận) · 29 Chạp là 05/02/2027 (không có đêm 30) · Mùng 1 Tết 06/02/2027 · kết thúc 25/01/2028 · Lập Xuân 04/02/2027 08:45:59 (trước Tết 2 ngày).
-        <br />
-        <span class="pt-muted">Tỷ lệ nền cả năm: Hoàng Đạo 179/354 (50,56%) · có cờ kỵ 133/354 (37,57%) · Hoàng Đạo sạch cờ 107/354 (30,23%, 79 ngày điểm dương).</span>
-        <br />
-        <span class="pt-muted" data-test="hy-tai-hac-base-rate">Đối chiếu nền 151 năm (55.152 ngày): Hoàng Đạo 50,01% · Hoàng Đạo sạch cờ 30,98% (năm 2027 bình thường). Hỷ Thần chỉ ở 5/8 hướng (0% Bắc/Tây/Đông), Tài Thần ở 7/8 hướng (0% Đông Bắc, theo dị bản Lịch Vạn Sự); Hạc Thần trùng phương Hỷ/Tài 23,33% chu kỳ 60 Hoa Giáp (23,45% năm 2027) — khi xem chi tiết ngày, hệ thống nhắc song song.</span>
-        <br />
-        <span class="pt-muted" data-test="tet-150y-base-rate">Riêng Mùng 1 Tết (150 năm 1901–2050): tỷ lệ có cờ kỵ thấp hơn 4,33 lần so với cả năm 2027 (chỉ 13/150 = 8,67% mang cờ Nguyệt Phá so với 37,57%; sạch cờ 91,33% so với 62,43%; Hoàng Đạo sạch cờ 77/150 = 51,33%); giai đoạn 2024–2031 là chuỗi duy nhất 8 năm liên tiếp đều Rất thuận theo tiêu chí Xuất hành (đồng hạng chuỗi Hoàng Đạo sạch cờ 1901–1908).</span>
+        <details class="pt-tier3-drawer" data-tier="3" data-test="tet2027-base-rate-drawer">
+          <summary>Đối chiếu tỷ lệ nền 150–151 năm (mở rộng)</summary>
+          <div class="pt-tier3-body">
+            <span class="pt-muted">Tỷ lệ nền cả năm: Hoàng Đạo 179/354 (50,56%) · có cờ kỵ 133/354 (37,57%) · Hoàng Đạo sạch cờ 107/354 (30,23%, 79 ngày điểm dương).</span>
+            <br />
+            <span class="pt-muted" data-test="hy-tai-hac-base-rate">Đối chiếu nền 151 năm (55.152 ngày): Hoàng Đạo 50,01% · Hoàng Đạo sạch cờ 30,98% (năm 2027 bình thường). Hỷ Thần chỉ ở 5/8 hướng (0% Bắc/Tây/Đông), Tài Thần ở 7/8 hướng (0% Đông Bắc, theo dị bản Lịch Vạn Sự); Hạc Thần trùng phương Hỷ/Tài 23,33% chu kỳ 60 Hoa Giáp (23,45% năm 2027) — khi xem chi tiết ngày, hệ thống nhắc song song.</span>
+            <br />
+            <span class="pt-muted" data-test="tet-150y-base-rate">Riêng Mùng 1 Tết (150 năm 1901–2050): tỷ lệ có cờ kỵ thấp hơn 4,33 lần so với cả năm 2027 (chỉ 13/150 = 8,67% mang cờ Nguyệt Phá so với 37,57%; sạch cờ 91,33% so với 62,43%; Hoàng Đạo sạch cờ 77/150 = 51,33%); giai đoạn 2024–2031 là chuỗi duy nhất 8 năm liên tiếp đều Rất thuận theo tiêu chí Xuất hành (đồng hạng chuỗi Hoàng Đạo sạch cờ 1901–1908).</span>
+          </div>
+        </details>
       </div>
 
       <div v-if="tetScanItems.length" class="pt-results pt-tet-scan">
@@ -1127,6 +1131,20 @@ async function copyXongDatSummary() {
   border-radius: 4px;
   font-size: 0.85rem;
   line-height: 1.5;
+}
+.pt-tier3-drawer {
+  margin-top: 8px;
+  border-top: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
+  padding-top: 6px;
+}
+.pt-tier3-drawer > summary {
+  cursor: pointer;
+  color: var(--read-text-dim, #bfa98b);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+.pt-tier3-body {
+  margin-top: 6px;
 }
 .pt-xd-symmetry { margin-top: 8px; }
 .pt-scan10-active { background: var(--read-cite-bg, rgba(232, 190, 90, 0.12)); }

@@ -400,6 +400,10 @@ it("hiển thị nút Thêm vào lịch (.ics) và không còn dấu sao markdow
   expect(host.querySelector('[data-test="tet2027-year-summary"]')?.textContent).toContain("354 ngày âm lịch");
   expect(host.querySelector('[data-test="tet2027-year-summary"]')?.textContent).toContain("29 Chạp");
   expect(host.querySelector('[data-test="tet2027-year-summary"]')?.textContent).toContain("30,23%");
+  const tetBaseDrawer = host.querySelector('[data-test="tet2027-base-rate-drawer"]');
+  expect(tetBaseDrawer).toBeTruthy();
+  expect(tetBaseDrawer.getAttribute("data-tier")).toBe("3");
+  expect(tetBaseDrawer.open).toBe(false);
   expect(host.querySelector('[data-test="hy-tai-hac-base-rate"]')?.textContent).toContain("55.152 ngày");
   expect(host.querySelector('[data-test="hy-tai-hac-base-rate"]')?.textContent).toContain("Hoàng Đạo sạch cờ 30,98%");
   expect(host.querySelector('[data-test="hy-tai-hac-base-rate"]')?.textContent).toContain("23,33%");

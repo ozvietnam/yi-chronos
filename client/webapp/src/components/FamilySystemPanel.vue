@@ -224,37 +224,6 @@ const unifiedSig = computed(() => data.value?.unified_household?.member_signatur
       <!-- Method 3: Unified household -->
       <h5>Số học Mai Hoa hợp nhất</h5>
       <div class="unified-block">
-        <div class="formula">
-          <div>
-            Số lý của từng thành viên =
-            <span>chỉ số chi năm sinh + tháng âm lịch + ngày âm lịch</span>
-          </div>
-          <ul class="sig-list">
-            <li v-for="s in unifiedSig" :key="s.name">
-              {{ roleLabel(s.role) }} <b>{{ s.name }}</b>:
-              chi <b>{{ s.year_branch }}</b> ({{ s.year_branch_idx }})
-              · âm lịch {{ s.lunar_day }}/{{ s.lunar_month }}
-              → <b>{{ s.signature_sum }}</b>
-            </li>
-          </ul>
-          <div class="formula-line">
-            <span>
-              Thượng = (chồng + vợ + ngoại trừ con) mod 8 =
-              <b>{{ data.unified_household.sum_excluding_children }} mod 8 = {{ data.unified_household.upper_num }}</b>
-              ({{ data.unified_household.upper_trigram }})
-            </span>
-          </div>
-          <div class="formula-line">
-            <span>
-              Hạ = (cả nhà gồm con) mod 8 =
-              <b>{{ data.unified_household.sum_full }} mod 8 = {{ data.unified_household.lower_num }}</b>
-              ({{ data.unified_household.lower_trigram }})
-            </span>
-          </div>
-          <div class="formula-line">
-            <span>Hào động = ({{ data.unified_household.sum_full }}) mod 6 = <b>{{ data.unified_household.moving_line }}</b></span>
-          </div>
-        </div>
         <div class="unified-result">
           <h6>Quẻ hợp nhất gia đạo</h6>
           <strong>{{ data.unified_household.primary_name }}</strong>
@@ -266,6 +235,40 @@ const unifiedSig = computed(() => data.value?.unified_household?.member_signatur
             </span>
           </div>
         </div>
+        <details class="fs-tier3-drawer" data-tier="3" data-test="family-mod-formula-drawer">
+          <summary>Chi tiết phép tính số lý &amp; lấy dư (mở rộng)</summary>
+          <div class="formula">
+            <div>
+              Số lý của từng thành viên =
+              <span>chỉ số chi năm sinh + tháng âm lịch + ngày âm lịch</span>
+            </div>
+            <ul class="sig-list">
+              <li v-for="s in unifiedSig" :key="s.name">
+                {{ roleLabel(s.role) }} <b>{{ s.name }}</b>:
+                chi <b>{{ s.year_branch }}</b> ({{ s.year_branch_idx }})
+                · âm lịch {{ s.lunar_day }}/{{ s.lunar_month }}
+                → <b>{{ s.signature_sum }}</b>
+              </li>
+            </ul>
+            <div class="formula-line">
+              <span>
+                Thượng = (chồng + vợ + ngoại trừ con) mod 8 =
+                <b>{{ data.unified_household.sum_excluding_children }} mod 8 = {{ data.unified_household.upper_num }}</b>
+                ({{ data.unified_household.upper_trigram }})
+              </span>
+            </div>
+            <div class="formula-line">
+              <span>
+                Hạ = (cả nhà gồm con) mod 8 =
+                <b>{{ data.unified_household.sum_full }} mod 8 = {{ data.unified_household.lower_num }}</b>
+                ({{ data.unified_household.lower_trigram }})
+              </span>
+            </div>
+            <div class="formula-line">
+              <span>Hào động = ({{ data.unified_household.sum_full }}) mod 6 = <b>{{ data.unified_household.moving_line }}</b></span>
+            </div>
+          </div>
+        </details>
       </div>
 
       <!-- Method 4: Bridges -->
@@ -382,7 +385,20 @@ h6 {
 
 .unified-block {
   background: var(--read-overlay-subtle); padding: 10px; border-radius: 8px;
-  display: grid; grid-template-columns: 1.4fr 1fr; gap: 12px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.fs-tier3-drawer {
+  border-top: 1px solid var(--read-border);
+  padding-top: 6px;
+}
+.fs-tier3-drawer > summary {
+  cursor: pointer;
+  color: var(--read-text-dim);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.fs-tier3-drawer[open] > summary {
+  margin-bottom: 6px;
 }
 .formula {
   font-size: 0.8rem; color: var(--read-text-soft); line-height: 1.5;

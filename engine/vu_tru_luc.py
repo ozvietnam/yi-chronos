@@ -272,8 +272,8 @@ def chup(
         "hai_bon_tiet": [{"ten": ten, "kinh_do": i * 15} for i, ten in enumerate(SOLAR_TERMS)],
         "phai": vanh_cac_phai(lap, kd_mat_troi, thang_am),
         "nguon": {
-            "thien_van": f"{EPHEMERIS_SOURCE}, tính bằng skyfield",
-            "lich": "sxtwl (lịch thiên văn Thọ Tinh)",
+            "thien_van": f"bảng lịch thiên văn {EPHEMERIS_SOURCE}",
+            "lich": "lịch thiên văn Thọ Tinh",
             "sach_que_thang": SACH_KINH_DICH,
         },
     }
