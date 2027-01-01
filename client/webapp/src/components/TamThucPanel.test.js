@@ -106,6 +106,7 @@ it("hiển thị lưu ý tỷ lệ nền thực chứng cho Đại Lục Nhâm (
   await mountPanel();
   const dlnDrawer = host.querySelector('[data-test="tam-thuc-base-rate-drawer"]');
   expect(dlnDrawer?.tagName).toBe("DETAILS");
+  expect(dlnDrawer?.getAttribute("data-tier")).toBe("3");
   expect(dlnDrawer?.hasAttribute("open")).toBe(false);
   const dlnNote = host.querySelector('[data-test="tam-thuc-base-rate-note"]');
   expect(dlnNote).toBeTruthy();
@@ -118,6 +119,7 @@ it("hiển thị lưu ý tỷ lệ nền thực chứng cho Đại Lục Nhâm (
   await cho();
   const taDrawer = host.querySelector('[data-test="thai-at-base-rate-drawer"]');
   expect(taDrawer?.tagName).toBe("DETAILS");
+  expect(taDrawer?.getAttribute("data-tier")).toBe("3");
   expect(taDrawer?.hasAttribute("open")).toBe(false);
   const taNote = host.querySelector('[data-test="thai-at-base-rate-note"]');
   expect(taNote).toBeTruthy();

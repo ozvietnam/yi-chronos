@@ -351,7 +351,7 @@ async function runThaiAt() {
   padding: 8px 10px;
   font-size: 0.82rem;
   line-height: 1.48;
-  margin: 0 0 10px;
+  margin: 6px 0 10px;
 }
 .tt-base-rate code { font-family: inherit; font-weight: 600; color: var(--read-text); }
 .tt-error {

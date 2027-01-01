@@ -56,6 +56,32 @@ class LapSoRequest(BaseModel):
     _norm_gender = field_validator("gender", mode="before")(normalize_gender_nfc)
 
 
+def _strip_empty_dieu_van(ban_menh: dict) -> dict:
+    """Lược bỏ các dòng điều văn rỗng cả Hán lẫn Việt (vd #2180) ở biên HTTP công khai.
+
+    Giữ nguyên hợp đồng nội bộ của `engine/thiet_ban/lap_so.py` cho các công cụ đối chiếu kho.
+    """
+    if not isinstance(ban_menh, dict):
+        return ban_menh
+    dv = ban_menh.get("ban_menh_dieu_van")
+    if not isinstance(dv, dict) or not isinstance(dv.get("muc"), list):
+        return ban_menh
+    non_empty = [
+        m for m in dv["muc"]
+        if isinstance(m, dict) and (str(m.get("dieu_van") or "").strip() or str(m.get("vi") or "").strip())
+    ]
+    out = dict(ban_menh)
+    if non_empty:
+        out["ban_menh_dieu_van"] = {**dv, "muc": non_empty}
+    else:
+        out["ban_menh_dieu_van"] = None
+        out["ghi_chu"] = (
+            "Bản luận CỐ ĐỊNH theo giờ SINH (THỂ) — để quan sát đúng/sai. "
+            "Chưa có điều văn đối chiếu trong kho công cộng cho lá số này."
+        )
+    return out
+
+
 @router.post("/lap-so")
 def thiet_ban_lap_so(req: LapSoRequest) -> dict:
     """Lập số Thiết Bản TỪ GIỜ SINH (本命 + 流年 từng tuổi) — TẤT ĐỊNH, không giờ hỏi.
@@ -70,7 +96,7 @@ def thiet_ban_lap_so(req: LapSoRequest) -> dict:
         ),
     )
     return {"status": "ok", "method": METHOD_ID, "source": SOURCE_REF,
-            "ban_menh": ban_menh, "luu_nien": luu_nien}
+            "ban_menh": _strip_empty_dieu_van(ban_menh), "luu_nien": luu_nien}
 
 
 class KaoKhacRequest(BaseModel):

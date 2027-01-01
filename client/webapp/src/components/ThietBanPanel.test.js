@@ -413,10 +413,47 @@ it("gập lưu ý tỷ lệ nền vào <details> đóng sẵn và ẩn mục đi
   await mountPanel();
   const drawer = host.querySelector('[data-test="thiet-ban-lap-so-base-rate-drawer"]');
   expect(drawer?.tagName).toBe("DETAILS");
+  expect(drawer?.getAttribute("data-tier")).toBe("3");
   expect(drawer?.hasAttribute("open")).toBe(false);
   host.querySelector("button.tb-run-btn")?.click();
   await cho();
   const txt = host.textContent || "";
   expect(txt).toContain("#1001");
   expect(txt).not.toContain("#2180");
+
+  // Đổi sang tab Khảo Khắc kiểm ngăn kéo đóng sẵn + data-tier="3"
+  const kkTab = Array.from(host.querySelectorAll("button")).find((b) => b.textContent?.includes("Khảo khắc"));
+  if (kkTab) {
+    kkTab.click();
+    await cho();
+    const kkDrawer = host.querySelector('[data-test="thiet-ban-kao-khac-base-rate-drawer"]');
+    expect(kkDrawer?.tagName).toBe("DETAILS");
+    expect(kkDrawer?.getAttribute("data-tier")).toBe("3");
+    expect(kkDrawer?.hasAttribute("open")).toBe(false);
+  }
+});
+
+it("rơi về ghi_chu khi toàn bộ muc điều văn rỗng/khoảng trắng (không vẽ tb-dv-list rỗng)", async () => {
+  vi.stubGlobal("fetch", vi.fn(async (url) => {
+    if (String(url) === "/api/thiet-ban/lap-so") {
+      return tra({
+        ban_menh: {
+          ban_menh_so: 5678,
+          ghi_chu: "Chưa có điều văn đối chiếu.",
+          ban_menh_dieu_van: {
+            muc: [
+              { muc: "Tài năng", so: 2180, dieu_van: "   ", vi: null },
+              { muc: "Tài vận", so: 2181, dieu_van: null, vi: "" },
+            ],
+          },
+        },
+      });
+    }
+    return tra({});
+  }));
+  await mountPanel();
+  host.querySelector("button.tb-run-btn")?.click();
+  await cho();
+  expect(host.querySelector(".tb-dv-list")).toBeNull();
+  expect(host.textContent).toContain("Chưa có điều văn đối chiếu.");
 });

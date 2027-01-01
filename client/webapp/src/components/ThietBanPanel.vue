@@ -146,6 +146,11 @@ async function copyBanMenh() {
 }
 
 const hasBanMenhCopyText = computed(() => Boolean(buildThietBanShareText(lapSo.value)));
+const banMenhMuc = computed(() => {
+  const list = lapSo.value?.ban_menh?.ban_menh_dieu_van?.muc;
+  if (!Array.isArray(list)) return [];
+  return list.filter((x) => x && (String(x.vi || "").trim() || String(x.dieu_van || "").trim()));
+});
 
 onMounted(async () => {
   try {
@@ -419,8 +424,8 @@ async function runSearch() {
         </button>
         <span v-if="copyStatus" class="tb-muted" role="status" aria-live="polite" data-test="tb-copy-status">{{ copyStatus }}</span>
       </div>
-      <div v-if="lapSo.ban_menh?.ban_menh_dieu_van?.muc?.length" class="tb-dv-list">
-        <div v-for="(m, i) in lapSo.ban_menh.ban_menh_dieu_van.muc.filter((x) => x.vi || x.dieu_van)" :key="'bm-' + i" class="tb-dv-item">
+      <div v-if="banMenhMuc.length" class="tb-dv-list">
+        <div v-for="(m, i) in banMenhMuc" :key="'bm-' + i" class="tb-dv-item">
           <span class="tb-dv-tag">{{ m.muc }}</span>
           <div class="tb-dv-body">
             <div v-if="m.vi" class="tb-dv-vi">{{ m.vi }}</div>

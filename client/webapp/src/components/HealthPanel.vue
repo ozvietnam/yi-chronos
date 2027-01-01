@@ -678,7 +678,7 @@ const sk = computed(() => data.value?.suc_khoe_sau);
 .hp-ad-grid strong { display: block; color: var(--read-heading); font-size: 16px; margin: 4px 0; }
 .hp-ad-grid em { font-size: 12px; color: var(--read-text-soft); }
 .hp-ad-base-rate {
-  margin: 0 0 10px 0;
+  margin: 6px 0 10px 0;
   padding: 8px 11px;
   font-size: 12px;
   line-height: 1.5;
