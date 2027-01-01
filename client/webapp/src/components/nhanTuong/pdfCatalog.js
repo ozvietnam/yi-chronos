@@ -1,4 +1,4 @@
-// Danh mục tường minh 142 ấn phẩm PDF cổ điển công cộng (71 Á Đông · 71 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
+// Danh mục tường minh 144 ấn phẩm PDF cổ điển công cộng (72 Á Đông · 72 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
 export const PDF_CATALOG = [
   {
     "id": "nhan-tuong-linh-khu-ngu-sac-pd",
@@ -851,5 +851,17 @@ export const PDF_CATALOG = [
     "tradition": "tay",
     "title": "Aristotle · Thi Pháp (1895)",
     "sub": "8 tr A5 · Nhịp điệu, hành động, chân dung nhân hậu & lời sáng rõ"
+  },
+  {
+    "id": "nhan-tuong-trang-tu-tri-bac-du-pd",
+    "tradition": "dong",
+    "title": "Trang Tử · Tri Bắc Du",
+    "sub": "8 tr A5 · Vẻ đẹp lặng lẽ, tư thế ngay ngắn & nhìn điều bình dị"
+  },
+  {
+    "id": "nhan-tuong-newman-1873-pd",
+    "tradition": "tay",
+    "title": "J. H. Newman · Đại Học (1873)",
+    "sub": "8 tr A5 · Nhìn tổng thể, điềm tĩnh & không làm tổn thương người khác"
   }
 ];

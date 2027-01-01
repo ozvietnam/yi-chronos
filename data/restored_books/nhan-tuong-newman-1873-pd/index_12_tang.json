@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-newman-1873-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ The Idea of a University (John Henry Newman, Third Edition, London: Basil Montagu Pickering, 1873) về tư duy tổng thể, điềm tĩnh–công bằng, thấy đúng như thật, không gây tổn thương, tránh đồn thổi và thận trọng khi suy đoán động cơ.",
+  "monographs": [
+    {
+      "slug": "nm-01-cai-nhin-ket-noi-tong-the",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Khi trí óc được rèn luyện để có cái nhìn kết nối tổng thể, sức sáng rõ sẽ hiện ra theo nét riêng mỗi người",
+      "title_zh": "Idea of a University · Preface (1873)",
+      "primary_source_url": "https://archive.org/details/a677040500newmuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "have a connected view or grasp of things",
+      "summary_vi": "Đồng điệu trực tiếp với câu 達萬物之理 (Tri Bắc Du #143): thay vì tách rời một nét mày hay một đường chỉ tay, cái nhìn kết nối tổng thể xem đồng thời giấc ngủ, ánh sáng, lời nói và hành động rồi tôn trọng nét riêng từng người.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu giáo dục – đạo đức phạm vi công cộng (John Henry Newman, Third Edition, London: Basil Montagu Pickering, 1873, Internet Archive). Chỉ dùng để đối chiếu thái độ nhìn tổng thể, điềm tĩnh và công bằng, thấy sự việc như thật, không làm tổn thương người khác, không khoe mình và tránh quy chụp động cơ — không thay thế chẩn đoán y khoa, không đoán vận mệnh từ ngoại hình. Luôn đọc toàn cảnh 4 tầng thay vì tách lẻ một nét mặt đơn.",
+      "author_context": {
+        "era_vi": "Ấn bản thứ ba London: Basil Montagu Pickering, 1873 (Internet Archive)",
+        "authors_vi": "John Henry Newman (The Idea of a University · ấn bản 1873)",
+        "foundational_axioms_vi": "Rèn thói quen tư duy nhìn tổng thể; nuôi sự tự do, công bằng, điềm tĩnh, điều độ và sáng suốt; nhìn sự việc đúng như thật để gạt phần rối; không làm tổn thương người khác; khiêm tốn không kể lể về mình; không nghe chuyện thêu dệt và thận trọng trước khi suy diễn động cơ.",
+        "polemical_target_vi": "Cái nhìn vụn vặt rời rạc, lời nhận xét gây đau lòng, thói khoe khoang, thói tin lời đồn thổi và tật quy chụp động cơ xấu cho người khác."
+      }
+    },
+    {
+      "slug": "nm-02-thoi-quen-diêm-tinh-cong-bang-dieu-do",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Thói quen tư duy bền lâu suốt đời gồm sự tự do, công bằng, điềm tĩnh, điều độ và sáng suốt",
+      "title_zh": "Idea of a University · Discourse V (1873)",
+      "primary_source_url": "https://archive.org/details/a677040500newmuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "A habit of mind is formed which lasts through life",
+      "summary_vi": "Chân dung thần thái trường tồn được Newman vẽ bằng 5 phẩm chất có thể rèn được (không phụ thuộc nhan sắc bẩm sinh): tự do khỏi định kiến, công bằng với người, điềm tĩnh trước xáo động, điều độ trong sinh hoạt và sáng suốt trong quyết định.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu giáo dục – đạo đức phạm vi công cộng (John Henry Newman, Third Edition, London: Basil Montagu Pickering, 1873, Internet Archive). Chỉ dùng để đối chiếu thái độ nhìn tổng thể, điềm tĩnh và công bằng, thấy sự việc như thật, không làm tổn thương người khác, không khoe mình và tránh quy chụp động cơ — không thay thế chẩn đoán y khoa, không đoán vận mệnh từ ngoại hình. Năm phẩm chất tinh thần rèn dần mỗi ngày qua hành vi ứng xử.",
+      "author_context": {
+        "era_vi": "Ấn bản thứ ba London: Basil Montagu Pickering, 1873 (Internet Archive)",
+        "authors_vi": "John Henry Newman (The Idea of a University · ấn bản 1873)",
+        "foundational_axioms_vi": "Rèn thói quen tư duy nhìn tổng thể; nuôi sự tự do, công bằng, điềm tĩnh, điều độ và sáng suốt; nhìn sự việc đúng như thật để gạt phần rối; không làm tổn thương người khác; khiêm tốn không kể lể về mình; không nghe chuyện thêu dệt và thận trọng trước khi suy diễn động cơ.",
+        "polemical_target_vi": "Cái nhìn vụn vặt rời rạc, lời nhận xét gây đau lòng, thói khoe khoang, thói tin lời đồn thổi và tật quy chụp động cơ xấu cho người khác."
+      }
+    },
+    {
+      "slug": "nm-03-nhin-su-viec-dung-nhu-that",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Rèn luyện giúp ta nhìn sự việc đúng như thật, đi thẳng vào trọng tâm và gạt bỏ điều không liên quan",
+      "title_zh": "Idea of a University · Discourse VII (1873)",
+      "primary_source_url": "https://archive.org/details/a677040500newmuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "It teaches him to see things as they are, to go right to the point",
+      "summary_vi": "Lời khuyên vàng cho thời đại nhiễu thông tin: trước một tấm ảnh hay một nhận xét dài, hãy giữ sự giản dị — cái gì là sự thật kiểm chứng được? cái gì chỉ là suy đoán thừa? Đồng điệu trực tiếp với tinh thần 每下愈況 (#143).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu giáo dục – đạo đức phạm vi công cộng (John Henry Newman, Third Edition, London: Basil Montagu Pickering, 1873, Internet Archive). Chỉ dùng để đối chiếu thái độ nhìn tổng thể, điềm tĩnh và công bằng, thấy sự việc như thật, không làm tổn thương người khác, không khoe mình và tránh quy chụp động cơ — không thay thế chẩn đoán y khoa, không đoán vận mệnh từ ngoại hình. Nhìn rõ sự thật luôn đi đôi với cách trình bày ngắn gọn, dễ hiểu.",
+      "author_context": {
+        "era_vi": "Ấn bản thứ ba London: Basil Montagu Pickering, 1873 (Internet Archive)",
+        "authors_vi": "John Henry Newman (The Idea of a University · ấn bản 1873)",
+        "foundational_axioms_vi": "Rèn thói quen tư duy nhìn tổng thể; nuôi sự tự do, công bằng, điềm tĩnh, điều độ và sáng suốt; nhìn sự việc đúng như thật để gạt phần rối; không làm tổn thương người khác; khiêm tốn không kể lể về mình; không nghe chuyện thêu dệt và thận trọng trước khi suy diễn động cơ.",
+        "polemical_target_vi": "Cái nhìn vụn vặt rời rạc, lời nhận xét gây đau lòng, thói khoe khoang, thói tin lời đồn thổi và tật quy chụp động cơ xấu cho người khác."
+      }
+    },
+    {
+      "slug": "nm-04-khong-bao-gio-lam-ton-thuong-nguoi-khac",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Định nghĩa giản dị nhất của người lịch thiệp: là người không bao giờ gây ra nỗi đau hay sự tủi thân cho người bên cạnh",
+      "title_zh": "Idea of a University · Discourse VIII (1873)",
+      "primary_source_url": "https://archive.org/details/a677040500newmuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "he is one who never inflicts pain.",
+      "summary_vi": "Nguyên tắc đạo đức giao tiếp tối thượng của Viện Nhân Tướng: dù nhận xét gì, tuyệt đối không chạm vào mặc cảm ngoại hình bẩm sinh hay gieo lo âu. Lời đọc chỉ nên gỡ bớt rào cản để người nghe thoải mái, tự tin sống tốt hơn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu giáo dục – đạo đức phạm vi công cộng (John Henry Newman, Third Edition, London: Basil Montagu Pickering, 1873, Internet Archive). Chỉ dùng để đối chiếu thái độ nhìn tổng thể, điềm tĩnh và công bằng, thấy sự việc như thật, không làm tổn thương người khác, không khoe mình và tránh quy chụp động cơ — không thay thế chẩn đoán y khoa, không đoán vận mệnh từ ngoại hình. Mọi nhận xét ngoại hình thiếu lòng tôn trọng đều vô giá trị.",
+      "author_context": {
+        "era_vi": "Ấn bản thứ ba London: Basil Montagu Pickering, 1873 (Internet Archive)",
+        "authors_vi": "John Henry Newman (The Idea of a University · ấn bản 1873)",
+        "foundational_axioms_vi": "Rèn thói quen tư duy nhìn tổng thể; nuôi sự tự do, công bằng, điềm tĩnh, điều độ và sáng suốt; nhìn sự việc đúng như thật để gạt phần rối; không làm tổn thương người khác; khiêm tốn không kể lể về mình; không nghe chuyện thêu dệt và thận trọng trước khi suy diễn động cơ.",
+        "polemical_target_vi": "Cái nhìn vụn vặt rời rạc, lời nhận xét gây đau lòng, thói khoe khoang, thói tin lời đồn thổi và tật quy chụp động cơ xấu cho người khác."
+      }
+    },
+    {
+      "slug": "nm-05-khong-khoe-minh-khong-nghe-loi-don-thoi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Người chín chắn chẳng mấy khi kể lể về mình, chẳng đáp trả gay gắt và khép tai trước chuyện đồn thổi",
+      "title_zh": "Idea of a University · Discourse VIII (1873)",
+      "primary_source_url": "https://archive.org/details/a677040500newmuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "he has no ears for slander or gossip",
+      "summary_vi": "Cặp hình ảnh hoàn hảo với câu 天地有大美而不言 (Tri Bắc Du #143): sự tử tế không ồn ào phô trương, không bận bịu với lời xì xào bàn tán về diện mạo hay đời tư người khác. Chính sự điềm đạm ấy giữ cho tinh thần sạch và nhẹ.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu giáo dục – đạo đức phạm vi công cộng (John Henry Newman, Third Edition, London: Basil Montagu Pickering, 1873, Internet Archive). Chỉ dùng để đối chiếu thái độ nhìn tổng thể, điềm tĩnh và công bằng, thấy sự việc như thật, không làm tổn thương người khác, không khoe mình và tránh quy chụp động cơ — không thay thế chẩn đoán y khoa, không đoán vận mệnh từ ngoại hình. Bớt nghe chuyện bàn tán bề mặt giúp đầu óc nhẹ và giấc ngủ sâu hơn.",
+      "author_context": {
+        "era_vi": "Ấn bản thứ ba London: Basil Montagu Pickering, 1873 (Internet Archive)",
+        "authors_vi": "John Henry Newman (The Idea of a University · ấn bản 1873)",
+        "foundational_axioms_vi": "Rèn thói quen tư duy nhìn tổng thể; nuôi sự tự do, công bằng, điềm tĩnh, điều độ và sáng suốt; nhìn sự việc đúng như thật để gạt phần rối; không làm tổn thương người khác; khiêm tốn không kể lể về mình; không nghe chuyện thêu dệt và thận trọng trước khi suy diễn động cơ.",
+        "polemical_target_vi": "Cái nhìn vụn vặt rời rạc, lời nhận xét gây đau lòng, thói khoe khoang, thói tin lời đồn thổi và tật quy chụp động cơ xấu cho người khác."
+      }
+    },
+    {
+      "slug": "nm-06-than-trong-khi-suy-dien-dong-co-va-nghi-tot",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Người đĩnh đạc rất thận trọng khi đoán động cơ người khác và luôn chọn cách hiểu tích cực, công bằng nhất",
+      "title_zh": "Idea of a University · Discourse VIII (1873)",
+      "primary_source_url": "https://archive.org/details/a677040500newmuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "is scrupulous in imputing motives to those who interfere with him, and interprets every thing for the best.",
+      "summary_vi": "Khép cặp #72 với chuẩn mực đọc người nhân ái nhất lịch sử phương Tây: thấy ai đó ít cười hay nhíu mày, đừng vội quy chụp họ lạnh lùng hay khó tính — rất có thể họ chỉ đang thiếu ngủ, mỏi mắt hay mải suy nghĩ. Hiểu thoáng để đời sống nhẹ nhàng hơn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu giáo dục – đạo đức phạm vi công cộng (John Henry Newman, Third Edition, London: Basil Montagu Pickering, 1873, Internet Archive). Chỉ dùng để đối chiếu thái độ nhìn tổng thể, điềm tĩnh và công bằng, thấy sự việc như thật, không làm tổn thương người khác, không khoe mình và tránh quy chụp động cơ — không thay thế chẩn đoán y khoa, không đoán vận mệnh từ ngoại hình. Tư liệu giáo dục – đạo đức để tự phản tư; không đoán mệnh hay chẩn đoán y khoa.",
+      "author_context": {
+        "era_vi": "Ấn bản thứ ba London: Basil Montagu Pickering, 1873 (Internet Archive)",
+        "authors_vi": "John Henry Newman (The Idea of a University · ấn bản 1873)",
+        "foundational_axioms_vi": "Rèn thói quen tư duy nhìn tổng thể; nuôi sự tự do, công bằng, điềm tĩnh, điều độ và sáng suốt; nhìn sự việc đúng như thật để gạt phần rối; không làm tổn thương người khác; khiêm tốn không kể lể về mình; không nghe chuyện thêu dệt và thận trọng trước khi suy diễn động cơ.",
+        "polemical_target_vi": "Cái nhìn vụn vặt rời rạc, lời nhận xét gây đau lòng, thói khoe khoang, thói tin lời đồn thổi và tật quy chụp động cơ xấu cho người khác."
+      }
+    }
+  ]
+}
