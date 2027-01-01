@@ -286,7 +286,7 @@ def timeline_luu_nguyet_nam(
                     "vs_birth_relation": relation["relation"],
                 }
             except Exception as e:
-                by_year[yc] = {"error": str(e)}
+                by_year[yc] = {"error": type(e).__name__}
         rows.append({"month": m, "by_year": by_year})
     return {
         "birth_summary": {

@@ -367,3 +367,21 @@ def test_tc3_silent_when_seed_missing():
     tc3 = result.breakdown["tc3_loi_hao_nd"]
     assert tc3["score"] == 0
     assert "không bịa" in tc3["reason"] or "Chưa có" in tc3["reason"]
+
+
+def test_ha_lac_and_luu_van_hide_raw_exception_text(monkeypatch):
+    from engine.ha_lac import cast as hl_cast
+    from engine.yi_wiki import luu_van as lv
+
+    def _boom(**_kwargs):
+        raise RuntimeError("secret /Users/private/token")
+
+    assert hl_cast._safe_call(_boom) == {"_error": "RuntimeError"}
+    monkeypatch.setattr(hl_cast, "evaluate_menh_hop_cach", _boom)
+    hl_res = hl_cast.cast_ha_lac(birth_datetime_local="1990-05-15T08:00", gender="nam")
+    assert hl_res["menh_hop_cach"] == {"_error": "RuntimeError"}
+
+    monkeypatch.setattr(lv, "cast_luu_nguyet", lambda *_a, **_k: (_ for _ in ()).throw(RuntimeError("secret /Users/private/token")))
+    birth = lv.BirthInfo(year_chi="Ngọ", lunar_month=4, lunar_day=21, hour_chi="Thìn")
+    out = lv.timeline_luu_nguyet_nam(birth, ["Bính Ngọ"], months=[1])
+    assert out["rows"][0]["by_year"]["Bính Ngọ"] == {"error": "RuntimeError"}
