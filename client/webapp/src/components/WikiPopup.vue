@@ -33,6 +33,16 @@ const etymology = computed(() => {
     falseFriend: raw.modernFalseFriendVi || "",
   };
 });
+const plainDual = computed(() => {
+  const raw = c.value?.plainDual;
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+  const label = typeof raw.label === "string" ? raw.label.trim() : "";
+  const nature = typeof raw.nature === "string" ? raw.nature.trim() : "";
+  const modern = typeof raw.modern === "string" ? raw.modern.trim() : "";
+  const balance = typeof raw.balance === "string" ? raw.balance.trim() : "";
+  if (!label && !nature && !modern) return null;
+  return { label, nature, modern, balance };
+});
 </script>
 
 <template>
@@ -42,10 +52,16 @@ const etymology = computed(() => {
       <header class="wp-head">
         <div class="wp-zh" v-if="c.zh">{{ c.zh }}</div>
         <h3 class="wp-vi">{{ c.vi }}</h3>
-        <small class="wp-id">Wiki #{{ c.id }}</small>
+        <small v-if="c.id" class="wp-id">Wiki #{{ c.id }}</small>
       </header>
       <p v-if="c.note && (!etymology || c.note !== etymology.ancientCore)" class="wp-note">{{ c.note }}</p>
-      <p v-else-if="!etymology" class="wp-empty">(chưa có giải nghĩa)</p>
+      <p v-else-if="!etymology && !plainDual" class="wp-empty">(chưa có giải nghĩa)</p>
+      <dl v-if="plainDual" class="wp-etym" data-test="wp-plain-dual-box">
+        <div v-if="plainDual.label"><dt>Đời thường 2027</dt><dd>{{ plainDual.label }}</dd></div>
+        <div v-if="plainDual.nature"><dt>Hình tượng thiên nhiên</dt><dd>{{ plainDual.nature }}</dd></div>
+        <div v-if="plainDual.modern"><dt>Đời sống hiện đại</dt><dd>{{ plainDual.modern }}</dd></div>
+        <div v-if="plainDual.balance"><dt>Điều tiết</dt><dd>{{ plainDual.balance }}</dd></div>
+      </dl>
       <dl v-if="etymology" class="wp-etym" data-test="wp-luc-thu-box">
         <div v-if="etymology.lucThu"><dt>Lục Thư</dt><dd>{{ etymology.lucThu }}</dd></div>
         <div v-if="etymology.source"><dt>Nguồn gốc</dt><dd>{{ etymology.source }}</dd></div>
