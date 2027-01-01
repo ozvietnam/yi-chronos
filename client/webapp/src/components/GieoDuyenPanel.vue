@@ -732,9 +732,9 @@ const tdWho = computed(() => tuviPersonName?.value || "");
 const tdBirth = computed(() => (tuviPersonBirth?.value || "").slice(0, 16).replace("T", " "));
 
 function _normalizeTdGender(raw) {
-  const g = String(raw || "").trim().toLowerCase();
-  if (g === "nữ" || g === "nu" || g === "f") return "nữ";
-  if (g === "nam" || g === "m") return "nam";
+  const g = String(raw || "").normalize("NFC").trim().toLowerCase();
+  if (g === "nữ" || g === "nu" || g === "f" || g === "female") return "nữ";
+  if (g === "nam" || g === "m" || g === "male") return "nam";
   return "";
 }
 
@@ -753,12 +753,9 @@ function _genderFromUrl() {
 const tdGender = computed(() => {
   const fromProp = _normalizeTdGender(props.gender);
   if (fromProp) return fromProp;
-  const fromActive = _normalizeTdGender(activePerson?.value?.gender);
-  if (fromActive) return fromActive;
-  const fromCurrent = _normalizeTdGender(currentPerson?.value?.gender);
-  if (fromCurrent) return fromCurrent;
-  if (!activePerson?.value && !currentPerson?.value) return _genderFromUrl();
-  return "";
+  if (activePerson?.value) return _normalizeTdGender(activePerson.value.gender);
+  if (currentPerson?.value) return _normalizeTdGender(currentPerson.value.gender);
+  return _genderFromUrl();
 });
 
 const tdHeading = computed(() => {
@@ -1483,7 +1480,7 @@ const rendered = computed(() => renderMarkdown(manuscript));
 .gd-sp-skel { opacity: 0.5; }
 .gd-sp-open { margin-top: 6px; }
 
-/* 💍 Tình duyên (nữ mệnh) */
+/* 💍 Tình duyên */
 .gd-td { font-size: var(--reading-scale, 1em); }
 .gd-td-who { text-align: center; margin: 4px 0 12px; font-size: 0.88em; color: var(--read-text-faint, #7d4357); }
 .gd-td-who b { color: var(--gd-accent); }

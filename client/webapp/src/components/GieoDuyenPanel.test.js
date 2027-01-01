@@ -306,5 +306,66 @@ describe("GieoDuyenPanel — Ca 381: responsive .gd-other-row & tiêu đề Tìn
       app.unmount();
       host.remove();
     }
+
+    // 6. NFD "nư\u0303" / "NƯ\u0303" và "male"/"female" chuẩn hoá đúng
+    for (const [input, expected] of [
+      ["nư\u0303", "💍 Nữ mệnh — Tình duyên"],
+      ["NƯ\u0303", "💍 Nữ mệnh — Tình duyên"],
+      ["female", "💍 Nữ mệnh — Tình duyên"],
+      ["male", "💍 Nam mệnh — Tình duyên"],
+    ]) {
+      vi.resetModules();
+      vi.doMock("../stores/userDataStore.js", async (importOriginal) => {
+        const actual = await importOriginal();
+        return { ...actual, activePerson: ref(null), activeBirthDatetime: ref("") };
+      });
+      const { default: PanelNfd } = await import("./GieoDuyenPanel.vue");
+      host = document.createElement("div");
+      document.body.appendChild(host);
+      app = createApp(PanelNfd, { gender: input });
+      app.mount(host);
+      try {
+        [...host.querySelectorAll(".gd-mode button")].find((b) => b.textContent.includes("Tình duyên")).click();
+        await nextTick();
+        expect(host.querySelector("section.gd-tool h3")?.textContent?.trim()).toBe(expected);
+      } finally {
+        vi.doUnmock("../stores/userDataStore.js");
+        app.unmount();
+        host.remove();
+      }
+    }
+
+    // 7. activePerson có gender rỗng thì KHÔNG fallback sang currentPerson.gender
+    vi.resetModules();
+    vi.doMock("../stores/userDataStore.js", async (importOriginal) => {
+      const actual = await importOriginal();
+      return {
+        ...actual,
+        activePerson: ref({ name: "Người xem", gender: "", birth_datetime_local: "1995-01-01T09:00" }),
+        activeBirthDatetime: ref("1995-01-01T09:00"),
+      };
+    });
+    vi.doMock("../stores/authStore.js", async (importOriginal) => {
+      const actual = await importOriginal();
+      return {
+        ...actual,
+        currentPerson: ref({ name: "Chủ TK", gender: "nữ" }),
+      };
+    });
+    const { default: PanelNoLeak } = await import("./GieoDuyenPanel.vue");
+    host = document.createElement("div");
+    document.body.appendChild(host);
+    app = createApp(PanelNoLeak);
+    app.mount(host);
+    try {
+      [...host.querySelectorAll(".gd-mode button")].find((b) => b.textContent.includes("Tình duyên")).click();
+      await nextTick();
+      expect(host.querySelector("section.gd-tool h3")?.textContent?.trim()).toBe("💍 Tình duyên");
+    } finally {
+      vi.doUnmock("../stores/userDataStore.js");
+      vi.doUnmock("../stores/authStore.js");
+      app.unmount();
+      host.remove();
+    }
   });
 });
