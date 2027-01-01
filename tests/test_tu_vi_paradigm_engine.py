@@ -518,6 +518,24 @@ def test_loi_mo_dau_khi_than_khac_menh_va_thieu_du_lieu(monkeypatch):
     assert l1.startswith("## Chuyện về chị")
     assert "**Cung Thân** nằm ở Ngọ, trùng với cung Quan Lộc (công việc): không có chính tinh." in l1
     assert "Hiện nay" not in l1 and "Bốn sắc thái đổi tính" not in l1      # thiếu dữ liệu thì bỏ dòng, không bịa
+    # Khóa hồi quy hoa_ky/hoa_quyen/hoa_khoa và cung no_boc trong cả 3 vị trí (than, tu_hoa, dai_van)
+    l1_nb = of._loi_mo_dau({
+        "can": "giap", "chi": "ty", "menh_palace": "ti", "than_palace": "ngo",
+        "fn_to_chi": {"menh": "ti", "no_boc": "ngo"},
+        "chinh_tinh_per_palace": {"ngo": ["thien_co"]},
+        "tu_hoa": [
+            {"hoa": "hoa_quyen", "star": "pha_quan", "palace_fn": "no_boc"},
+            {"hoa": "hoa_khoa", "star": "vu_khuc", "palace_fn": "no_boc"},
+            {"hoa": "hoa_ky", "star": "thai_duong", "palace_fn": "no_boc"},
+        ],
+        "dai_van_hien_tai": {"start_age": 25, "end_age": 34, "age_mu": 28, "fn": "no_boc", "chi": "ngo"},
+    }, "Anh")
+    assert "tăng chủ động" in l1_nb and "tăng hỗ trợ" in l1_nb and "dễ vướng bận" in l1_nb
+    assert "trùng với cung Cộng sự" in l1_nb
+    assert "(ở cung Cộng sự)" in l1_nb
+    assert "đi qua cung Cộng sự" in l1_nb
+    for cam in ("Nô Bộc", "hóa Kỵ", "hóa Quyền", "hóa Khoa", "Tứ Hóa"):
+        assert cam not in l1_nb, cam
     # lá tối thiểu (nơi gọi cũ chỉ đưa can, chi, sao) vẫn ra lời mở đầu
     assert "sinh năm Giáp Tý" in of._loi_mo_dau({"can": "giap", "chi": "ty"}, "Anh")
 

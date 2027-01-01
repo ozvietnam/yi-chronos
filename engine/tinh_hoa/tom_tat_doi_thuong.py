@@ -27,6 +27,10 @@ _DOI_THUAT_NGU: tuple[tuple[str, str], ...] = (
     ("nhàn cung", "vị trí phụ"),
     ("phi hóa", "biến chuyển"),
     ("tứ hóa", "bốn chuyển biến chính"),
+    ("hóa lộc", "tăng thuận lợi"),
+    ("hóa quyền", "tăng chủ động"),
+    ("hóa khoa", "tăng hỗ trợ"),
+    ("hóa kỵ", "dễ vướng bận"),
     ("cát tinh", "sao hỗ trợ"),
     ("hung tinh", "sao thử thách"),
     ("sát tinh", "sao thử thách mạnh"),
@@ -36,6 +40,8 @@ _DOI_THUAT_NGU: tuple[tuple[str, str], ...] = (
     ("cung thiên di", "môi trường bên ngoài"),
     ("cung phúc đức", "đời sống tinh thần"),
     ("cung điền trạch", "nhà cửa và tài sản"),
+    ("cung nô bộc", "mảng bạn bè và cộng sự"),
+    ("nô bộc", "cộng sự"),
 )
 
 _TU_TIEN_TRI = re.compile(

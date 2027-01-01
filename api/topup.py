@@ -174,20 +174,22 @@ def _dung_van_nam_12_thang(person: dict, target_year: int) -> dict:
     )
     nam_blk = vh.luu_nien_block(la_so, target_year)
     cung_nam_obj = nam_blk.get("palace") or {}
-    cung_nam_ten = cung_nam_obj.get("name") or "Mệnh"
+    cung_nam_goc = cung_nam_obj.get("name") or "Mệnh"
+    cung_nam_ten = "Cộng sự" if cung_nam_goc == "Nô Bộc" else cung_nam_goc
     chu_de = _CUNG_VI_MAP.get(cung_nam_obj.get("fn") or "", cung_nam_ten.lower())
     sao_nam = [str(s) for s in (nam_blk.get("stars") or [])[:4]]
     tong_quan = (
         f"Năm {target_year} ({nam_blk.get('year_can_chi', '')}), trọng tâm đặt vào cung {cung_nam_ten} "
         f"({chu_de}). Các sao nổi bật: {', '.join(sao_nam) if sao_nam else 'đọc theo cung đối diện'}. "
-        f"{_GOI_Y_THANG.get(cung_nam_ten, 'Hãy quan sát nhịp sống và điều chỉnh vừa sức từng quý.')}"
+        f"{_GOI_Y_THANG.get(cung_nam_goc, 'Hãy quan sát nhịp sống và điều chỉnh vừa sức từng quý.')}"
     )
 
     muoi_hai_thang: list[dict] = []
     for m in range(1, 13):
         mb = vh.luu_nguyet_block(la_so, target_year, m)
         p_obj = mb.get("palace") or {}
-        p_name = p_obj.get("name") or ""
+        p_goc = p_obj.get("name") or ""
+        p_name = "Cộng sự" if p_goc == "Nô Bộc" else p_goc
         am = mb.get("am_lich") or {}
         muoi_hai_thang.append({
             "thang_duong": m,
@@ -195,7 +197,7 @@ def _dung_van_nam_12_thang(person: dict, target_year: int) -> dict:
             "nhuan": bool(am.get("nhuan")),
             "cung_ten": p_name,
             "sao": [str(s) for s in (mb.get("stars") or [])[:3]],
-            "goi_y": _GOI_Y_THANG.get(p_name, "Theo dõi nhịp làm việc và giữ cân bằng."),
+            "goi_y": _GOI_Y_THANG.get(p_goc, "Theo dõi nhịp làm việc và giữ cân bằng."),
         })
 
     return {

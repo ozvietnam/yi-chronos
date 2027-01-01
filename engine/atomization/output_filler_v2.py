@@ -214,6 +214,13 @@ _HOA_VI = {
 }
 
 
+def _ten_cung_lop1(fn: str | None) -> str:
+    """Hiển thị tên cung thân thiện trên Lớp 1 (tránh từ phong kiến 'Nô Bộc')."""
+    if fn == "no_boc":
+        return "Cộng sự"
+    return vi_palace(fn)
+
+
 def _loi_mo_dau(la_so: dict, xung: str) -> str:
     """Lớp 1 — bản đồ lá số bằng lời thường: Mệnh ở đâu, có sao gì, ba cung chiếu về, Tứ Hóa, đang ở vận nào.
 
@@ -241,7 +248,7 @@ def _loi_mo_dau(la_so: dict, xung: str) -> str:
         elif than:
             ten = chi_to_fn.get(than)
             cau += (f" **Cung Thân** nằm ở {vi_chi(than)}"
-                    + (f", trùng với cung {vi_palace(ten)} ({_CUNG_LA_GI.get(ten, '')})" if ten else "")
+                    + (f", trùng với cung {_ten_cung_lop1(ten)} ({_CUNG_LA_GI.get(ten, '')})" if ten else "")
                     + f": {sao_o(than)}.")
         dong += ["", cau]
     ba = [(f, fn_to_chi.get(f)) for f in ("tai_bach", "quan_loc", "thien_di") if fn_to_chi.get(f)]
@@ -251,13 +258,13 @@ def _loi_mo_dau(la_so: dict, xung: str) -> str:
     hoa = [h for h in (la_so.get("tu_hoa") or []) if isinstance(h, dict) and h.get("star")]
     if hoa:
         ds = [f"{vi_star(h['star'])} {_HOA_VI.get(h.get('hoa'), h.get('hoa'))}"
-              + (f" (ở cung {vi_palace(h['palace_fn'])})" if h.get("palace_fn") else "") for h in hoa]
+              + (f" (ở cung {_ten_cung_lop1(h['palace_fn'])})" if h.get("palace_fn") else "") for h in hoa]
         dong += ["", f"**Bốn sắc thái đổi tính theo năm sinh** (năm {vi_can(la_so['can'])}): " + "; ".join(ds) + "."]
     dv = la_so.get("dai_van_hien_tai") or {}
     if dv.get("start_age") is not None and dv.get("age_mu"):
         cung = dv.get("fn") or chi_to_fn.get(dv.get("chi"))
         dong += ["", f"**Hiện nay** {x} {dv['age_mu']} tuổi (tuổi âm), đang ở đại vận {dv['start_age']}–{dv['end_age']} tuổi"
-                 + (f", đi qua cung {vi_palace(cung)} ({_CUNG_LA_GI.get(cung, '')})" if cung else "")
+                 + (f", đi qua cung {_ten_cung_lop1(cung)} ({_CUNG_LA_GI.get(cung, '')})" if cung else "")
                  + (f" ở {vi_chi(dv['chi'])}" if dv.get("chi") else "") + "."]
     dong += ["", f"Lá số cho biết phần trời cho. Dùng phần đó thế nào là việc của {x} — các phần dưới để {x} soi lại mình, "
              "không phải để đoán trước chuyện sẽ xảy ra."]

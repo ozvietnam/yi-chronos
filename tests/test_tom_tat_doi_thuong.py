@@ -134,3 +134,20 @@ def test_suy_ten_cuc_va_truc_8_chang_dai_van():
     assert no_boc_item["cung_ten"] == "Cộng sự"
     assert "Nô Bộc" not in str(tt)
     assert "—" not in tt["loi_nhac"]
+
+    la_so["dai_van_hien_tai"] = {"start_age": 55, "end_age": 64, "age_mu": 58, "fn": "no_boc"}
+    tt_nb = dung_tom_tat(la_so, [])
+    assert tt_nb["dai_van"]["cung_ten"] == "Cộng sự"
+    assert "Nô Bộc" not in str(tt_nb)
+
+    from engine.tinh_hoa.tom_tat_doi_thuong import lam_sach_cau
+    cleaned = lam_sach_cau("Vũ Khúc hóa Kỵ ở cung Nô Bộc kèm hóa Lộc.")
+    assert "dễ vướng bận" in cleaned and "mảng bạn bè và cộng sự" in cleaned and "tăng thuận lợi" in cleaned
+    assert "hóa Kỵ" not in cleaned and "Nô Bộc" not in cleaned
+
+    from api.topup import _dung_van_nam_12_thang
+    vn = _dung_van_nam_12_thang(
+        {"birth_datetime_local": "1990-03-14T08:30", "gender": "nữ", "timezone": "Asia/Ho_Chi_Minh"},
+        2027,
+    )
+    assert "Nô Bộc" not in str(vn)
