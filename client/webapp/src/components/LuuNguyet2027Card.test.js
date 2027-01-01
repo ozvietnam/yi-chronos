@@ -263,4 +263,58 @@ describe("LuuNguyet2027Card", () => {
     expect(host.textContent).toContain("Tiền bạc");
     expect(host.textContent).not.toContain("Cộng sự");
   });
+
+  it("xóa birthDatetimeLocal về rỗng thì đóng cờ mở ngăn 3 tầng và bỏ qua phản hồi cũ khi đổi gender đang bay", async () => {
+    let resolveOldGender;
+    let btCalls = 0;
+    fetchSpy.mockImplementation((url) => {
+      if (String(url).includes("/api/tu-vi/luu-nien-12-thang")) {
+        btCalls += 1;
+        if (btCalls === 1) {
+          return new Promise((r) => { resolveOldGender = r; });
+        }
+        return Promise.resolve(jsonResp({
+          luu_nien: { ba_tang_nam: { tang_1_doi_thuong: "Bản đồ nữ 2027 mới.", tang_3_nguon_co_hoc: "Đinh Mùi" } },
+        }));
+      }
+      return Promise.resolve(jsonResp(makeYear(2027)));
+    });
+
+    const state = reactive({ birth: "1990-05-17T08:30", gender: "nam" });
+    app = createApp({
+      components: { LuuNguyet2027Card },
+      setup: () => ({ state }),
+      template: '<LuuNguyet2027Card :birth-datetime-local="state.birth" :gender="state.gender" />',
+    });
+    app.mount(host);
+    const det = host.querySelector('[data-test="luu-nguyet-2027"]');
+    det.open = true;
+    det.dispatchEvent(new Event("toggle"));
+    await flush();
+
+    const bt = host.querySelector('[data-test="ln27-ba-tang"]');
+    bt.open = true;
+    bt.dispatchEvent(new Event("toggle"));
+    await flush();
+    expect(btCalls).toBe(1);
+
+    // Đổi gender khi đang bay: phản hồi cũ của 'nam' không được ghi đè 'nữ'
+    state.gender = "nữ";
+    await flush();
+    expect(btCalls).toBe(2);
+    resolveOldGender(jsonResp({
+      luu_nien: { ba_tang_nam: { tang_1_doi_thuong: "STALE_NAM_2027", tang_3_nguon_co_hoc: "Cũ" } },
+    }));
+    await flush();
+    expect(bt.textContent).toContain("Bản đồ nữ 2027 mới.");
+    expect(bt.textContent).not.toContain("STALE_NAM_2027");
+
+    // Xóa birth rồi nhập lại: không tự gọi lại API khi ngăn 3 tầng mới đang đóng
+    const callsBeforeClear = btCalls;
+    state.birth = "";
+    await flush();
+    state.birth = "1991-06-18T09:00";
+    await flush();
+    expect(btCalls).toBe(callsBeforeClear);
+  });
 });

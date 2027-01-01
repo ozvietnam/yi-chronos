@@ -338,4 +338,24 @@ describe('TuVi3LayerPanel', () => {
     p.birthDatetimeLocal = '1977-02-04T09:00'
     await vi.waitFor(() => expect(el.textContent).toContain('Không thể tải lá số lúc này.'))
   })
+
+  it('hiển thị mã cung no_boc thành "Cộng sự" thay vì "Nô Bộc"', async () => {
+    const kqNoBoc = {
+      ...KQ,
+      la_so_input: { fn_to_chi: { no_boc: 'ty' } },
+      lop_3_sach_co: {
+        ...KQ.lop_3_sach_co,
+        per_palace: { no_boc: { cross_views: {} } },
+      },
+    }
+    vi.stubGlobal('fetch', vi.fn(async (u) => String(u).includes('from-birth')
+      ? new Response(JSON.stringify(kqNoBoc), { status: 200 })
+      : new Response(JSON.stringify({ detail: 'skip' }), { status: 422 })))
+    const el = document.createElement('div')
+    const app = createApp({ render: () => h(TuVi3LayerPanel, { birthDatetimeLocal: '1975-11-02T14:30', gender: 'nam' }) })
+    app.mount(el)
+    dang.push(app)
+    await vi.waitFor(() => expect(el.textContent).toContain('Cung Cộng sự (ở Tý)'))
+    expect(el.textContent).not.toContain('Nô Bộc')
+  })
 })

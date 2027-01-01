@@ -65,6 +65,8 @@ describe("DangSonPanel", () => {
     app?.unmount();
     host?.remove();
     const { persons, activePersonId } = await import("../stores/profileStore.js");
+    const { nhoMui } = await import("../lib/dongHo.js");
+    nhoMui("1970-06-15T08:00", undefined);
     persons.value = prevPersons;
     activePersonId.value = prevActive;
     vi.useRealTimers();
@@ -161,6 +163,7 @@ describe("DangSonPanel", () => {
     btns[1].click();
     await flush();
     expect(host.querySelector(".ds-struct")).not.toBeNull();
+    expect(host.querySelector(".ds-months")).not.toBeNull();
 
     nhoMui("1970-06-15T08:00", "Etc/GMT-8");
     await flush();
