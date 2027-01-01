@@ -80,7 +80,8 @@ describe("Astro subpanels 0054 (LifeTimeline, Progressions, SolarReturns)", () =
         dominant_element: "water",
         sun_sign: " Pisces ",
         moon_sign: "pisces",
-        bodies: [],
+        ascendant: { sign: "__proto__", sign_degree: 4.5 },
+        bodies: [{ name: "mars", sign: "constructor", sign_degree: 12.3, is_retrograde: false }],
       },
     });
     const host = document.createElement("div");
@@ -96,6 +97,11 @@ describe("Astro subpanels 0054 (LifeTimeline, Progressions, SolarReturns)", () =
     const cards = host.querySelectorAll('[data-test="progressions-dual-imagery"] .pr-dual-card');
     expect(cards.length).toBe(1);
     expect(cards[0].textContent).toContain("Mặt Trời & Mặt Trăng tiến triển cùng cung · Song Ngư (Thủy)");
+    expect(cards[0].textContent).toContain("Thiên nhiên:");
+    expect(cards[0].textContent).toContain("Đời sống 2027:");
+    expect(cards[0].textContent).toContain("Cách giữ nhịp:");
+    expect(host.textContent).not.toContain("[object Object]");
+    expect(host.textContent).not.toContain("[native code]");
   });
 
   it("SolarReturnsPanel hiện thẻ 0054 khi mở thẻ năm, chặn __proto__ và giữ mở khi bấm thẻ", async () => {
@@ -107,7 +113,7 @@ describe("Astro subpanels 0054 (LifeTimeline, Progressions, SolarReturns)", () =
           chart: {
             dominant_element: "earth",
             moon_sign: " Taurus ",
-            ascendant: { sign: "__proto__" },
+            ascendant: { sign: "__proto__", sign_degree: 4.5 },
             bodies: [],
             aspects: [],
           },

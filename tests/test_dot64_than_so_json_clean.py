@@ -116,6 +116,50 @@ def test_yichronos_341b_than_so_public_endpoints_and_html_clean() -> None:
     assert ".com" not in sanitize_than_so_text("lynsreadings.com").lower()
     assert ".com" not in sanitize_than_so_text("affinitynumerology.com").lower()
     assert "decoz" not in format_relationship_type_vi("decoz_test").lower()
+    for legacy, expected in (
+        (
+            "tích chập chính xác toàn bộ 9^8 = 43.046.721 tổ hợp đều theo trọng số hiện hành",
+            "trên toàn bộ phân bố lý thuyết theo trọng số hiện hành",
+        ),
+        (
+            "tích chập chính xác toàn bộ 9^8 = 43.046.721 theo trọng số hiện hành",
+            "trên toàn bộ phân bố lý thuyết theo trọng số hiện hành",
+        ),
+        (
+            "tích chập chính xác toàn bộ 9^8 = 43.046.721",
+            "trên toàn bộ phân bố lý thuyết",
+        ),
+        (
+            "tính đầy đủ trên toàn bộ 43.046.721 tổ hợp đều",
+            "trên toàn bộ phân bố lý thuyết",
+        ),
+        (
+            "tính đầy đủ trên toàn bộ 9^8 tổ hợp đều",
+            "trên toàn bộ phân bố lý thuyết",
+        ),
+        (
+            "tính đầy đủ trên toàn bộ 9^8",
+            "trên toàn bộ phân bố lý thuyết",
+        ),
+        (
+            "tính đầy đủ trên toàn bộ 43.046.721 điểm",
+            "trên toàn bộ phân bố lý thuyết điểm",
+        ),
+        (
+            "trên tích chập chính xác toàn bộ 9^8 = 43.046.721",
+            "trên toàn bộ phân bố lý thuyết",
+        ),
+    ):
+        cleaned = sanitize_than_so_text(legacy)
+        assert cleaned == expected, (legacy, cleaned, expected)
+    for intact in (
+        "tính đầy đủ trên toàn bộ báo cáo",
+        "tích chập chính xác toàn bộ dữ liệu",
+        "tính đầy đủ trên toàn bộ tổ hợp đều đặn",
+        "tính đầy đủ trên toàn bộ phân bố lý thuyết",
+        "tổ hợp đều đặn",
+    ):
+        assert sanitize_than_so_text(intact) == intact, intact
 
     r_cast = client.post(
         "/api/than-so/cast",

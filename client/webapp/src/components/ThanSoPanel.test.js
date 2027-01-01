@@ -322,7 +322,7 @@ describe("ThanSoPanel — P0 UI, Việt hóa & token --read-*", () => {
     expect(host.innerHTML).not.toContain("campbell-your-days-are-numbered/export-pdf");
   });
 
-  it("hiển thị ghi chú tỷ lệ nền 9^8 trực tiếp trên DOM khi bấm So tương hợp", async () => {
+  it("hiển thị ghi chú tỷ lệ nền trực tiếp trên DOM khi bấm So tương hợp", async () => {
     const compatPayload = {
       paradigm_note: "Đọc đồng dạng, không đoán định.",
       disclaimer: "Tham khảo tự soi.",
@@ -332,7 +332,7 @@ describe("ThanSoPanel — P0 UI, Việt hóa & token --read-*", () => {
         read: "Tổng hợp 71/100.",
         gap: "Chỗ lệch thử.",
         improve: "Việc nhỏ thử.",
-        base_rate_note: "Ngữ cảnh tỷ lệ nền: trung bình 71,2/100 trên 9^8 tổ hợp đều.",
+        base_rate_note: "Góc nhìn tham chiếu: trung bình 71,2/100 trên toàn bộ phân bố lý thuyết.",
       },
       aspects: [
         { key: "life_path", name_vi: "Số Đường Đời", a: 3, b: 6, label_vi: "Thuận khí", read: "Đọc.", gap: "Lệch.", improve: "Làm." },
