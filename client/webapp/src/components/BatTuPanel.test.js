@@ -2036,7 +2036,26 @@ describe("BatTuPanel: năm mục đời sống", () => {
     }
   });
 
-  it("hiển thị ngăn kéo Lời hào Kinh Dịch (mặc định đóng, 0 chữ Hán) trên từng đại vận Hà Lạc (Đợt 427)", async () => {
+  it("hiển thị ngăn kéo Lời hào Kinh Dịch (mặc định đóng, 0 chữ Hán) trên từng đại vận Hà Lạc và che nguồn hiện đại (Đợt 427)", async () => {
+    const prevFetch = globalThis.fetch;
+    globalThis.fetch = vi.fn(async (url, opts) => {
+      if (String(url).includes("/api/ha-lac/cast")) {
+        const res = await prevFetch(url, opts);
+        const data = await res.json();
+        const cloned = structuredClone(data);
+        if (cloned?.ha_lac_state?.decade_trajectory?.[0]) {
+          cloned.ha_lac_state.decade_trajectory[0].loi_hao = {
+            quai: "Khôn",
+            hao: 1,
+            loi_kinh: "Lý sương, kiên băng chí.",
+            loi_kinh_nay: null,
+            source: "Xuân Cang — Bát Tự Hà Lạc và Quỹ Đạo Đời Người, p.76",
+          };
+        }
+        return { ok: true, status: 200, headers: new Headers({ "content-type": "application/json" }), json: async () => cloned, text: async () => JSON.stringify(cloned) };
+      }
+      return prevFetch(url, opts);
+    });
     const { default: BatTuPanel } = await import("./BatTuPanel.vue");
     const h = document.createElement("div");
     document.body.appendChild(h);
@@ -2045,15 +2064,19 @@ describe("BatTuPanel: năm mục đời sống", () => {
     try {
       await cho();
       const boxes = h.querySelectorAll('[data-test="halac-loi-hao"]');
-      expect(boxes.length).toBeGreaterThan(0);
+      expect(boxes.length).toBeGreaterThan(1);
       const first = boxes[0];
       expect(first.hasAttribute("open")).toBe(false);
       expect(first.textContent).toContain("Lời hào Kinh Dịch");
       expect(first.textContent).toContain("Nghĩa dễ hiểu:");
+      expect(first.textContent).toContain("Chu Dịch cổ truyền (tham khảo)");
+      expect(first.textContent).not.toMatch(/Xuân\s*Cang|Nguyễn\s*Hiến\s*Lê|Bát\s*Tự\s*Hà\s*Lạc/i);
       expect(first.textContent).not.toMatch(/[\u4e00-\u9fff]/);
+      expect(boxes[1].textContent).toContain("Ngô Tất Tố");
     } finally {
       a.unmount();
       h.remove();
+      globalThis.fetch = prevFetch;
     }
   });
 });
