@@ -40,7 +40,7 @@ MAX_LIMIT = 100
 MIN_LIMIT = 1
 MAX_DISK_CACHE_FILES = 200
 MAX_DISK_CACHE_BYTES = 160 * 1024 * 1024
-_PDF_TEMPLATE_VERSION = "v4"
+_PDF_TEMPLATE_VERSION = "v2"
 
 
 def _compute_pdf_renderer_digest() -> str:

@@ -677,6 +677,18 @@ def test_pdf_cache_filename_invalidates_on_renderer_change(monkeypatch):
     name1 = R._pdf_cache_filename("demo", sig)
     assert len(R._PDF_RENDERER_DIGEST) == 12
     assert name1 == R._pdf_cache_filename("demo", sig)
+    assert R._compute_pdf_renderer_digest() == R._PDF_RENDERER_DIGEST
     monkeypatch.setattr(R, "_PDF_RENDERER_DIGEST", "deadbeef0000")
     name2 = R._pdf_cache_filename("demo", sig)
     assert name2 != name1
+
+
+def test_monograph_html_cleans_svg_when_et_namespace_cleared(monkeypatch):
+    import xml.etree.ElementTree as ET
+
+    mono = R.get_monograph_detail("tu-vi-khong-vong-hai-chieu-tuan-triet")
+    assert mono is not None
+    monkeypatch.delitem(ET._namespace_map, R._SVG_NS_URI, raising=False)
+    html = R._build_monograph_html(mono, R._build_debate_graph_from_mono(mono))
+    assert "CONTAINER_BOUNDARY" not in html
+    assert "0-LLM SVG" not in html
