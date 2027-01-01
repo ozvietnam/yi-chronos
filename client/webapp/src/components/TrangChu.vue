@@ -323,6 +323,10 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
         <TongVan2027Card
           :birth-datetime-local="activePerson?.birth_datetime_local?.slice(0, 16) || ''"
           :gender="activePerson?.gender || 'nam'"
+          :timezone="activePerson?.timezone || ''"
+          :birth-province="activePerson?.birth_province || activePerson?.birth_place || ''"
+          :birth-longitude="activePerson?.birth_longitude ?? null"
+          :birth-mien="activePerson?.birth_mien || ''"
         />
       </div>
     </section>
