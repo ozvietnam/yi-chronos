@@ -1,0 +1,25 @@
+{
+  "book_id": "kinh-dich-quang-van-luc-phap-ngon-ton-mien-pd",
+  "title_vi": "Đại Tống Trùng Tu Quảng Vận (Tĩnh Gia Đường Tàng Tống San Bản · Lục Pháp Ngôn Thiết Vận · Tôn Miễn Đường Vận · 206 Vận & Ngũ Âm Pháp)",
+  "title_orig": "Dai Tong Trung Tu Quang Van (Tinh Gia Duong Tang Tong San Ban · Luc Phap Ngon Thiet Van · Ton Mien Duong Van · 206 Van & Ngu Am Phap)",
+  "author": "Lục Pháp Ngôn (Thiết Vận); Trưởng Tôn Nột Ngôn chú; Tôn Miễn (Đường Vận); Bắc Tống Sùng Văn Viện trùng tu",
+  "author_vi": "Lục Pháp Ngôn (Tùy) lập Thiết Vận · Trưởng Tôn Nột Ngôn (Đường) chú · Quách Tri Huyền bổ chú · Tôn Miễn (Đường) soạn Đường Vận · Nho thần Sùng Văn Viện triều Bắc Tống trùng tu (Cảnh Đức 1007 – Đại Trung Tường Phù 1008)",
+  "era_vi": "Tùy (Khởi bản Thiết Vận) – Đường (Đường Vận) – Bắc Tống (Cảnh Đức, Tường Phù) · Bản Tĩnh Gia Đường Văn Khố",
+  "school": "chu_dich",
+  "subject_id": "kinh_dich",
+  "source_edition": "Đại Tống Trùng Tu Quảng Vận (Tĩnh Gia Đường Văn Khố Tàng Tống San Bản · Quyển Thủ 2 Chiếu & 3 Tự + 5 Quyển 206 Vận chia 18 phân trang + Phụ Lục Song Thanh Ngũ Âm)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Đại Tống Trùng Tu Quảng Vận (bản Tĩnh Gia Đường Tàng Tống San Bản, 20 phần chuẩn gồm Quyển Thủ, 5 Quyển 206 Vận chia 18 trang và Phụ Lục âm luật): đạt 138.526 dòng dữ liệu, 422.763 ký tự bản thô (284.153 ký tự sạch không khoảng trắng), 223.978 chữ Hán (211.866 thông dụng, 5.214 Mở rộng A, 6.892 Mở rộng B, 4 C–F, 2 chữ Mở rộng I), đúng 8 ô vuông khuyết chữ, 0 ký tự vùng riêng và 0 thẻ bản khắc. Thu thập đầy đủ 26.194 chữ mục và 191.692 chữ chú thích truyền thống qua 28 vận Thượng Bình, 29 vận Hạ Bình, 55 vận Thượng Thanh, 60 vận Khứ Thanh, 34 vận Nhập Thanh cùng Song Thanh Điệp Vận Pháp, Lục Thư, Bát Thể, Biện Tự Ngũ Âm Pháp và Biện Thập Tứ Thanh Lệ. Tủ sách Kinh Dịch & Triết học.",
+  "bytes_utf8": 20809
+}

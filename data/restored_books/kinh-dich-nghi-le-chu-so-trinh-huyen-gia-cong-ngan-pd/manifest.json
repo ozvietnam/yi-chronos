@@ -1,0 +1,25 @@
+{
+  "book_id": "kinh-dich-nghi-le-chu-so-trinh-huyen-gia-cong-ngan-pd",
+  "title_vi": "Nghi Lễ Chú Sớ Toàn Biên (Khâm Định Tứ Khố · Hán Trịnh Huyền Chú · Đường Lục Đức Minh Âm Nghĩa · Giả Công Ngạn Sớ · 17 Quyển & 19 Phần Khảo Chứng)",
+  "title_orig": "Nghi Le Chu So Toan Bien (Kham Dinh Tu Kho · Han Trinh Huyen Chu · Duong Luc Duc Minh Am Nghia · Gia Cong Ngan So · 17 Quyen & 19 Phan Khao Chung)",
+  "author": "Trịnh Huyền chú; Lục Đức Minh âm nghĩa; Giả Công Ngạn sớ",
+  "author_vi": "Trịnh Huyền (Đông Hán) chú · Lục Đức Minh (Đường) soạn Thích Văn Âm Nghĩa · Giả Công Ngạn (Đường) soạn Sớ · Chu Học Kiện, Lý Thanh Thực, Trình Tuân, Ngô Phất (Thanh) Khảo Chứng · Khâm Định Tứ Khố Toàn Thư",
+  "era_vi": "Tiên Tần – Đông Hán (Trịnh Huyền) – Đường (Lục Đức Minh, Giả Công Ngạn) – Thanh (Võ Anh Điện Khảo Chứng) · Bản Khâm Định Tứ Khố Toàn Thư",
+  "school": "chu_dich",
+  "subject_id": "kinh_dich",
+  "source_edition": "Nghi Lễ Chú Sớ (Khâm Định Tứ Khố Toàn Thư · Kinh Bộ Lễ Loại · Nghi Lễ Sớ Tự + Đề Yếu Càn Long 41 + Nguyên Mục + 17 Quyển Chính Trải 20 Phần + 18 Thiên Khảo Chứng & Bạt Ngữ Chu Học Kiện)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Nghi Lễ Chú Sớ trên Khâm Định Tứ Khố Toàn Thư (42 phần chuẩn gồm 3 phần Thủ Quyển, 20 phần chính văn trải đủ 17 quyển từ Sĩ Quan Lễ tới Hữu Tư Triệt, 18 thiên Khảo Chứng và Bạt Ngữ Hình Bộ Thị Lang Chu Học Kiện): đạt 72.589 dòng sạch, 725.144 ký tự bản thô (650.500 ký tự không khoảng trắng bỏ thẻ), 619.489 chữ Hán (617.530 thông dụng, 1.055 Mở rộng A, 858 B, 46 C–F), 186 thẻ bản khắc thuộc 20 ký hiệu (2959 x94, 2721 x23, 3144 x18, 3787 Huyễn x11, 3951 Dương x11, 3659 x8), đúng 13 ô vuông khuyết chữ nguyên bản và 0 ký tự vùng riêng. Bao quát Phệ Nhật Phệ Thi ngoài Miếu Môn (Q.1, Q.15, Q.16), Lục Lễ Hôn Nhân dùng Nhạn (Q.2), Tam Ngẫu Hương Xạ (Q.5), Yến – Đại Xạ Nghi (Q.6–7), Sính Lễ ngoại giao, Công Thực Thái Lao 7 Đỉnh và Phương Minh 6 sắc 6 ngọc (Q.8–10), Ngũ Phục Tang Phục Trảm Suy 3 thăng tới Tổng Ma (Q.11), Tang Ngu Lễ (Q.12–14) và Đặc Sinh – Thiếu Lao 19 thể – Hữu Tư Triệt (Q.15–17). Tủ sách Kinh Dịch & Triết học.",
+  "bytes_utf8": 26236
+}
