@@ -144,7 +144,7 @@ COPY \
     data/published/kinh-dich-kinh-truyen-thich-tu-v1.0.pdf \
     data/published/kinh-dich-thuyet-van-giai-tu-v1.0.pdf \
     ./embedded_data/published/
-# Nhóm PDF tường minh 2/3 (61 tệp, 0 glob)
+# Nhóm PDF tường minh 2/3 (62 tệp, 0 glob)
 COPY \
     data/published/kinh-thi-dich-truyen-bat-cung-v1.0.pdf \
     data/published/ky-mon-don-giap-dien-nghia-v1.0.pdf \
@@ -206,9 +206,10 @@ COPY \
     data/published/nhan-tuong-ngoc-quan-chieu-than-cuc-v1.0.pdf \
     data/published/nhan-tuong-nguyet-ba-dong-trung-ky-v1.0.pdf \
     data/published/nhan-tuong-ribot-1897-v1.0.pdf \
+    data/published/nhan-tuong-samuel-smiles-1872-v1.0.pdf \
     data/published/nhan-tuong-scripture-1902-v1.0.pdf \
     ./embedded_data/published/
-# Nhóm PDF tường minh 3/3 (39 tệp, 0 glob)
+# Nhóm PDF tường minh 3/3 (40 tệp, 0 glob)
 COPY \
     data/published/nhan-tuong-nhan-luan-dai-thong-phu-v1.0.pdf \
     data/published/nhan-tuong-nhan-vat-chi-v1.0.pdf \
@@ -219,6 +220,7 @@ COPY \
     data/published/nhan-tuong-sherrington-1906-v1.0.pdf \
     data/published/nhan-tuong-thiet-quan-dao-hua-phu-v1.0.pdf \
     data/published/nhan-tuong-titchener-1896-v1.0.pdf \
+    data/published/nhan-tuong-trang-tu-dat-sinh-v1.0.pdf \
     data/published/nhan-tuong-trang-tu-duc-sung-phu-v1.0.pdf \
     data/published/nhan-tuong-tuan-tu-tu-than-v1.0.pdf \
     data/published/nhan-tuong-van-vuong-quan-nhan-v1.0.pdf \

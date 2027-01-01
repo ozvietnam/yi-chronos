@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-trang-tu-dat-sinh-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Trang Tử · Đạt Sinh về thả lỏng Thần toàn, chú tâm, tránh áp lực khen chê và giữ vẻ điềm tĩnh tự nhiên.",
+  "monographs": [
+    {
+      "slug": "dasheng-01-than-toan-khong-gong",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Khi không gồng cứng hoảng sợ, thân thể tự nhiên vẹn toàn",
+      "title_zh": "達生 · 醉者墜車",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=11117705",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "骨節與人同，而犯害與人異，其神全也",
+      "summary_vi": "Trang Tử mượn chuyện người thư giãn ngã xe ít tổn thương hơn người căng cứng để nói về Thần cốt và sự điều tiết: xương khớp ai cũng giống nhau, điều tạo khác biệt nằm ở trạng thái tinh thần không bị sợ hãi bóp nghẹt.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học văn hóa phạm vi công cộng (Trang Tử · Đạt Sinh, zh.wikisource.org). Chỉ dùng để tự quán sát trạng thái thư giãn, chú tâm bền bỉ và tĩnh lặng trước tiếng ồn — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Dụ ngôn văn học cổ nhằm nhấn mạnh thả lỏng cơ thể, tuyệt đối không phải lời khuyên uống rượu hay liều lĩnh.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc (~TK IV–III TCN · zh.wikisource.org)",
+        "authors_vi": "Trang Tử (Ngoại thiên · Đạt Sinh)",
+        "foundational_axioms_vi": "Khi tâm không bị nỗi sợ và sự hơn thua bên ngoài chi phối, hơi thở và động tác tự nhiên mềm mại (Thần toàn); quá bận tâm khen chê chỉ làm cơ thể và nét mặt trở nên vụng về.",
+        "polemical_target_vi": "Sự gồng cứng quá mức vì áp lực danh lợi và thái độ xao động trước lời khen chê bên ngoài."
+      }
+    },
+    {
+      "slug": "dasheng-02-chu-tam-khong-tan",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Gom trọn sự chú tâm thì thần thái tự nhiên sáng tụ",
+      "title_zh": "達生 · 承蜩丈人",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=11117705",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "用志不分，乃凝於神",
+      "summary_vi": "Ông lão khéo bắt ve chỉ truyền lại đúng một bí quyết: không phân tâm vào chuyện thừa thì tinh thần tự hội tụ. Trong giao tiếp hiện đại, ánh mắt lắng nghe trọn vẹn có sức thuyết phục gấp nhiều lần mọi nét mặt trình diễn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học văn hóa phạm vi công cộng (Trang Tử · Đạt Sinh, zh.wikisource.org). Chỉ dùng để tự quán sát trạng thái thư giãn, chú tâm bền bỉ và tĩnh lặng trước tiếng ồn — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Không đánh đồng sự hay phân tâm khi mệt hoặc thiếu ngủ với bản chất kém tập trung.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc (~TK IV–III TCN · zh.wikisource.org)",
+        "authors_vi": "Trang Tử (Ngoại thiên · Đạt Sinh)",
+        "foundational_axioms_vi": "Khi tâm không bị nỗi sợ và sự hơn thua bên ngoài chi phối, hơi thở và động tác tự nhiên mềm mại (Thần toàn); quá bận tâm khen chê chỉ làm cơ thể và nét mặt trở nên vụng về.",
+        "polemical_target_vi": "Sự gồng cứng quá mức vì áp lực danh lợi và thái độ xao động trước lời khen chê bên ngoài."
+      }
+    },
+    {
+      "slug": "dasheng-03-nang-ben-ngoai-vung-ben-trong",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Càng quá coi trọng được mất bên ngoài, cử chỉ càng vụng",
+      "title_zh": "達生 · 外重者內拙",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=11117705",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "凡外重者內拙",
+      "summary_vi": "Chỉ năm chữ sắc bén giải thích rõ cơ chế căng thẳng trước ống kính: cùng một đôi tay nhưng nếu quá lo sợ người khác đánh giá đẹp – xấu hay thắng – thua, nét mặt và Âm chủ liễm (音主斂) lập tức gượng gạo.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học văn hóa phạm vi công cộng (Trang Tử · Đạt Sinh, zh.wikisource.org). Chỉ dùng để tự quán sát trạng thái thư giãn, chú tâm bền bỉ và tĩnh lặng trước tiếng ồn — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tâm lý run trước máy quay rất bình thường; hãy xem mọi phép đo là tự tham khảo nhẹ nhàng.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc (~TK IV–III TCN · zh.wikisource.org)",
+        "authors_vi": "Trang Tử (Ngoại thiên · Đạt Sinh)",
+        "foundational_axioms_vi": "Khi tâm không bị nỗi sợ và sự hơn thua bên ngoài chi phối, hơi thở và động tác tự nhiên mềm mại (Thần toàn); quá bận tâm khen chê chỉ làm cơ thể và nét mặt trở nên vụng về.",
+        "polemical_target_vi": "Sự gồng cứng quá mức vì áp lực danh lợi và thái độ xao động trước lời khen chê bên ngoài."
+      }
+    },
+    {
+      "slug": "dasheng-04-ga-go-binh-tinh",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Tĩnh tại như gà gỗ trước tiếng ồn và sự khiêu khích",
+      "title_zh": "達生 · 望之似木雞",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=11117705",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "雞雖有鳴者，已无變矣，望之似木雞矣，其德全矣",
+      "summary_vi": "Hình ảnh nổi tiếng nhất thiên Đạt Sinh: bậc điềm đạm đích thực không gân cổ hay trợn mắt thị uy; dù quanh mình ồn ào khiêu khích vẫn giữ Khí sắc phẳng lặng, ổn định — đúng tinh thần self-control trong Samuel Smiles (#68).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học văn hóa phạm vi công cộng (Trang Tử · Đạt Sinh, zh.wikisource.org). Chỉ dùng để tự quán sát trạng thái thư giãn, chú tâm bền bỉ và tĩnh lặng trước tiếng ồn — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Điềm tĩnh khác với thờ ơ hay lạnh lùng; vẫn giữ lòng tôn trọng khi đối thoại.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc (~TK IV–III TCN · zh.wikisource.org)",
+        "authors_vi": "Trang Tử (Ngoại thiên · Đạt Sinh)",
+        "foundational_axioms_vi": "Khi tâm không bị nỗi sợ và sự hơn thua bên ngoài chi phối, hơi thở và động tác tự nhiên mềm mại (Thần toàn); quá bận tâm khen chê chỉ làm cơ thể và nét mặt trở nên vụng về.",
+        "polemical_target_vi": "Sự gồng cứng quá mức vì áp lực danh lợi và thái độ xao động trước lời khen chê bên ngoài."
+      }
+    },
+    {
+      "slug": "dasheng-05-tinh-tam-buong-khen-che",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Lắng tâm nhiều ngày để buông bớt nỗi lo khen chê",
+      "title_zh": "達生 · 梓慶齊靜心",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=11117705",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "必齊以靜心",
+      "summary_vi": "Người thợ chạm Tử Khánh trước khi làm việc luôn dành thời gian tề dĩ tĩnh tâm — gạt bớt suy nghĩ về thưởng phạt và khen chê. Dành vài phút tĩnh lặng mỗi ngày giúp đôi vai thả lỏng và ánh nhìn trong trẻo hơn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học văn hóa phạm vi công cộng (Trang Tử · Đạt Sinh, zh.wikisource.org). Chỉ dùng để tự quán sát trạng thái thư giãn, chú tâm bền bỉ và tĩnh lặng trước tiếng ồn — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tĩnh tâm là thói quen thư giãn lành mạnh, không thay thế điều trị y khoa hay tâm lý.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc (~TK IV–III TCN · zh.wikisource.org)",
+        "authors_vi": "Trang Tử (Ngoại thiên · Đạt Sinh)",
+        "foundational_axioms_vi": "Khi tâm không bị nỗi sợ và sự hơn thua bên ngoài chi phối, hơi thở và động tác tự nhiên mềm mại (Thần toàn); quá bận tâm khen chê chỉ làm cơ thể và nét mặt trở nên vụng về.",
+        "polemical_target_vi": "Sự gồng cứng quá mức vì áp lực danh lợi và thái độ xao động trước lời khen chê bên ngoài."
+      }
+    },
+    {
+      "slug": "dasheng-06-thoai-mai-nhu-giay-vua-chan",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Khi quên bận tâm tới vẻ ngoài, thân và tâm đều tự tại",
+      "title_zh": "達生 · 忘足屨之適",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=11117705",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "忘足，屨之適也。忘要，帶之適也。知忘是非，心之適也",
+      "summary_vi": "Đôi giày vừa chân làm ta quên cả bàn chân; khi lòng không bận tranh đúng sai hay soi mói ngoại hình, Tâm & Ngôn hành đạt tới sự thoải mái tự nhiên nhất — khép lại cặp số 34 (68/68 ấn phẩm).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học văn hóa phạm vi công cộng (Trang Tử · Đạt Sinh, zh.wikisource.org). Chỉ dùng để tự quán sát trạng thái thư giãn, chú tâm bền bỉ và tĩnh lặng trước tiếng ồn — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu triết học văn hóa phục vụ tự phản tư; không dự báo số phận hay bệnh tật.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc (~TK IV–III TCN · zh.wikisource.org)",
+        "authors_vi": "Trang Tử (Ngoại thiên · Đạt Sinh)",
+        "foundational_axioms_vi": "Khi tâm không bị nỗi sợ và sự hơn thua bên ngoài chi phối, hơi thở và động tác tự nhiên mềm mại (Thần toàn); quá bận tâm khen chê chỉ làm cơ thể và nét mặt trở nên vụng về.",
+        "polemical_target_vi": "Sự gồng cứng quá mức vì áp lực danh lợi và thái độ xao động trước lời khen chê bên ngoài."
+      }
+    }
+  ]
+}
