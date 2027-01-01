@@ -201,7 +201,7 @@ def test_w167_domain_accuracy_and_scholarly_notes() -> None:
         "20 dặm",
         "15 dặm",
         "Xuân Từ",
-        "chữ Nhiệm",
+        "**Nhiệm**",
     ):
         assert req in cq, f"Missing marker in Xuân Thu Phồn Lộ: {req}"
     for bad in ("Khổng Tức", "Trận Trịnh Tấn", "7,5 dặm", "Xuân Thược"):
