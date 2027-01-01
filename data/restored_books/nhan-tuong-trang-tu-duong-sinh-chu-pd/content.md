@@ -52,7 +52,7 @@
 
 ## Chương 4 · Rèn sự thông thoáng để lúc gặp việc vẫn dư khoảng thở
 
-> 彼節者有間，而刀刃者无厚，以无厚入有間，恢恢乎其於遊必有餘地矣
+> 彼節者有間，而刀刃者无厚，以无厚入有間，恢恢乎其於遊刃必有餘地矣
 
 **Dẫn đọc & Dịch ý tiếng Việt:** Câu chuyện Bào Đinh soi sáng **Tình thái** của người không bị dồn nén: khi trong lòng còn dư khoảng thở, nét mặt, vai cổ và bước đi đều thoáng đạt; ngược lại, lịch làm việc kín mít không khoảng nghỉ khiến gương mặt dễ căng cứng và mỏi mệt.
 
