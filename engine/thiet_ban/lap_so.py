@@ -20,7 +20,7 @@ import sqlite3
 import unicodedata
 from pathlib import Path
 
-from .ban_dich import ap_dung_ban_dich
+from .ban_dich import ap_dung_ban_dich, clean_display_zh
 
 from engine.bat_tu.tu_tru import extract_tu_tru
 
@@ -110,7 +110,7 @@ def tra_dieu_van(seq_no: int, prefer_tujie: bool = False) -> dict | None:
                     ).fetchone()
                     if alt and _can_borrow_vi(row[2], row[5], alt[0], alt[1], alt[2]):
                         vi = alt[1]
-                return {"so": row[1], "volume": row[0], "zh": row[2],
+                return {"so": row[1], "volume": row[0], "zh": clean_display_zh(row[2]),
                         "vi": ap_dung_ban_dich(row[1], vi, corpus=corpus, zh=row[2]),
                         "nguon": "图解" if corpus.endswith("tujie") else "DB-邵乙",
                         "do_tin": row[4], "age_marks": row[5]}
