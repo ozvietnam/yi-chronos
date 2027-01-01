@@ -1949,6 +1949,26 @@ describe("BatTuPanel: năm mục đời sống", () => {
       const chips = h.querySelector('[data-test="battu-combo-chips"]')?.textContent || "";
       expect(chips).toContain("Ngược cả can chi: Giáp Tý–Canh Ngọ");
       expect(chips).toContain("Hợp dịu xung: Năm (Tý)");
+      const copyBtn = h.querySelector('[data-test="btn-copy-tu-tru"]');
+      expect(copyBtn).not.toBeNull();
+      const origClip = Object.getOwnPropertyDescriptor(navigator, "clipboard");
+      const writeText = vi.fn(async () => {});
+      Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText } });
+      try {
+        copyBtn.click();
+        await cho();
+        expect(writeText).toHaveBeenCalledTimes(1);
+        const copied = String(writeText.mock.calls[0][0] || "");
+        expect(copied).toContain("Ngược cả can chi: Giáp Tý–Canh Ngọ");
+        expect(copied).toContain("Hợp dịu xung: Năm (Tý)");
+        expect(copied).not.toContain("1990-03-15");
+      } finally {
+        if (origClip) {
+          Object.defineProperty(navigator, "clipboard", origClip);
+        } else {
+          delete navigator.clipboard;
+        }
+      }
     } finally {
       a.unmount();
       h.remove();

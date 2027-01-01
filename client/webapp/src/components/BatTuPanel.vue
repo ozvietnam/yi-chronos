@@ -493,6 +493,12 @@ function buildBatTuShareText(bt, hl, holistic = null) {
   if (holistic?.combo_checks?.summary_vi) {
     lines.push(`Tổ hợp 4 trụ: ${holistic.combo_checks.summary_vi}`);
   }
+  const tkdxLabels = (holistic?.combo_checks?.thien_khac_dia_xung || []).map((x) => x?.label).filter(Boolean);
+  if (tkdxLabels.length) lines.push(`Ngược cả can chi: ${tkdxLabels.join(", ")}`);
+  const thvxLabels = (holistic?.combo_checks?.tham_hop_vong_xung || [])
+    .filter((x) => x?.position && x?.branch)
+    .map((x) => `${x.position} (${x.branch})`);
+  if (thvxLabels.length) lines.push(`Hợp dịu xung: ${thvxLabels.join(", ")}`);
   const cn = holistic?.cau_noi_ba_mon;
   if (cn?.chu_dich?.full_name_vi) {
     const sym = cn.chu_dich.symbol ? `${cn.chu_dich.symbol} ` : "";
