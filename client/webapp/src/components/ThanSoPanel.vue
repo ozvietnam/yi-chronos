@@ -1239,7 +1239,7 @@ const ARC = {
 .ts-meta {
   margin: 0;
   font-size: 0.78rem;
-  color: var(--read-text-faint);
+  color: var(--read-text-dim);
 }
 .ts-meta code {
   color: var(--ts-teal);
