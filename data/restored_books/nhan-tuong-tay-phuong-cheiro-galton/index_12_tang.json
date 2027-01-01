@@ -20,7 +20,7 @@
         "TINH_LUOC"
       ],
       "source_quote_zh": "the twin sciences of cheirognomy and cheiromancy. The first deals with the shape of the hand and fingers, and relates to the hereditary influence of character and disposition ; and the second to the lines and markings of the palm, to the events of past, present, and future.",
-      "summary_vi": "Tác phẩm kinh điển phương Tây của Cheiro (bản đầu 1894; bản quét không hạn chế 1900 trên Internet Archive) tách rõ nghiên cứu dáng tay (Cheirognomy) với đường chỉ tay (Cheiromancy: Tâm/Trí/Sinh đạo). Viện Nhân Tướng Thực Chứng khóa thứ bậc Hình < Khí < Thần < Tâm, không lưu ảnh bàn tay cá nhân và KHÔNG dùng chỉ tay đoán tuổi thọ.",
+      "summary_vi": "Tác phẩm kinh điển phương Tây của Cheiro (bản đầu 1894; bản quét không hạn chế 1900 trên Internet Archive) tách rõ nghiên cứu dáng tay với ba đường chỉ tay chính (Tâm, Trí, Sinh đạo). Viện Nhân Tướng Thực Chứng khóa thứ bậc Hình < Khí < Thần < Tâm, không lưu ảnh bàn tay cá nhân và KHÔNG dùng chỉ tay đoán tuổi thọ.",
       "source_note_vi": "HTTP 200 tư liệu công cộng trên archive.org (cheiroslanguageo00hamo, ấn bản 1900, access-restricted=None). Đọc đối chiếu trực tiếp với cảnh báo Galton 1892 và Hönekopp & Watson 2010.",
       "author_context": {
         "era_vi": "Cuối thế kỷ XIX (1894 / 1900)",
@@ -520,8 +520,8 @@
       "slug": "empirical-ekman-1978-facs",
       "kind": "EMPIRICAL_CHECK",
       "school": "nhan_tuong_hoc",
-      "title_vi": "Kiểm định hiện đại · Ekman & Friesen (1978): Hệ mã chuyển động cơ mặt FACS",
-      "title_zh": "Kiểm định hiện đại · Ekman & Friesen (1978): Hệ mã chuyển động cơ mặt FACS",
+      "title_vi": "Kiểm định hiện đại · Ekman & Friesen (1978): Hệ mã chuyển động cơ mặt",
+      "title_zh": "Kiểm định hiện đại · Ekman & Friesen (1978): Hệ mã chuyển động cơ mặt",
       "citation_ref": "Ekman & Friesen (1978), Facial Action Coding System (FACS)",
       "source_license_spdx": "CITATION-ONLY",
       "source_quote_zh": "",
