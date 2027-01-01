@@ -1,0 +1,25 @@
+{
+  "book_id": "kinh-dich-la-thi-xuan-thu-tu-kho-pd",
+  "title_vi": "Lã Thị Xuân Thu Toàn Biên (Khâm Định Tứ Khố · Lã Bất Vi Chủ Biên · Hán Cao Dụ Chú · 26 Quyển 160 Thiên)",
+  "title_orig": "La Thi Xuan Thu Toan Bien (Kham Dinh Tu Kho · La Bat Vi Chu Bien · Han Cao Du Chu · 26 Quyen 160 Thien)",
+  "author": "Lã Bất Vi chủ biên; Cao Dụ chú",
+  "author_vi": "Lã Bất Vi (Tần · Tạp Gia) chủ biên · Cao Dụ (Đông Hán) chú · Khâm Định Tứ Khố Toàn Thư",
+  "era_vi": "Chiến Quốc – Tần (Tần Thủy Hoàng năm thứ 8 · 239 TCN) – Đông Hán (Cao Dụ chú) · Bản Khâm Định Tứ Khố Toàn Thư",
+  "school": "chu_dich",
+  "subject_id": "kinh_dich",
+  "source_edition": "Lã Thị Xuân Thu 26 Quyển 160 Thiên (Khâm Định Tứ Khố Toàn Thư · Tử Bộ Tạp Gia Loại · Đông Hán Cao Dụ chú)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Lã Thị Xuân Thu trên Khâm Định Tứ Khố Toàn Thư (26 quyển gồm Thập Nhị Kỷ 61 thiên, Bát Lãm 63 thiên, Lục Luận 36 thiên = 160 thiên): đạt 479 dòng sạch, 182.126 ký tự thô / 180.963 bỏ thẻ / 180.404 không khoảng trắng, 170.020 chữ Hán (169.557 thông dụng, 279 Mở rộng A, 169 B, 15 C), 60 lượt 22 ký hiệu bản khắc, 17 ô vuông khuyết chữ, 23 dòng chứa 43 ký tự cấu trúc ghép chữ cổ và 0 ký tự vùng riêng. Bao quát Nguyệt Lệnh 12 tháng, Viên Đạo, Đại Lạc (Thái Nhất xuất Lưỡng Nghi), Ngũ Đức Chung Thủy, Triệu Số cảm ứng, Sát Truyền Kỷ Hợi và 4 thiên Nông học cổ nhất. Tủ sách Kinh Dịch & Triết học.",
+  "bytes_utf8": 22626
+}
