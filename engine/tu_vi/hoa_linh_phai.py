@@ -3,6 +3,7 @@
 Cả ba dùng chung bốn câu quyết theo chi năm (`_HOA_LINH_ANCHORS`), khác nhau ở phần đếm giờ sinh. Lá số luôn an theo
 Trung Châu (CEO chốt); ở đây chỉ cho màn hình biết sách khác sẽ đặt hai sao ở đâu.
 """
+from engine.tu_vi._gender import norm_gender
 from engine.tu_vi.an_sao import (BRANCHES_TVI as CHI, STEMS_TVI as CAN, _HOA_LINH_ANCHORS, hoa_linh_tinh,
                                  hour_index_from_branch)
 
@@ -11,7 +12,7 @@ def cac_loi(year_stem: str, year_branch: str, hour_branch: str, gender: str) -> 
     """[{ten, nguon, phep, hoa, linh, dang_dung}], lối máy đang dùng đứng đầu."""
     gio = hour_index_from_branch(hour_branch) - 1
     hoa, linh = (CHI.index(c) for c in _HOA_LINH_ANCHORS[year_branch])
-    thuan = 1 if (CAN.index(year_stem) % 2 == 0) == (gender == "nam") else -1      # dương nam, âm nữ: Hỏa đi thuận
+    thuan = 1 if (CAN.index(year_stem) % 2 == 0) == (norm_gender(gender, default="") == "nam") else -1      # dương nam, âm nữ: Hỏa đi thuận
     may = hoa_linh_tinh(year_branch, gio + 1)
     loi = [
         ("Trung Châu", "«Trung Châu Tam Hợp phái» quyển 1, trang 74", "theo chi năm, rồi đếm thuận tới giờ sinh", *may),

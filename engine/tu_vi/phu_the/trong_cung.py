@@ -15,6 +15,7 @@ Doc: docs/design/cung-phu-the-anh-doi-chieu-trung-chau.md
 from __future__ import annotations
 from typing import Any
 
+from .._gender import norm_gender
 from .nen import (
     _PAIR_COMBO_MAP,
     _find_palace, _stars_at_branch_idx, _detect_luc_sat, _detect_hoa_ki,
@@ -238,7 +239,8 @@ def _detect_thai_duong_thai_am_for_phu_the(la_so: dict, gender: str) -> dict[str
     """
     from ..mieu_vuong_ham import level_at
 
-    key_star = "Thái Âm" if gender.startswith("nam") else "Thái Dương"
+    is_male = norm_gender(gender, default="") == "nam"
+    key_star = "Thái Âm" if is_male else "Thái Dương"
     chinh_tinh = la_so.get("chinh_tinh", {})
     tu_hoa = la_so.get("tu_hoa", {})
 
@@ -262,14 +264,14 @@ def _detect_thai_duong_thai_am_for_phu_the(la_so: dict, gender: str) -> dict[str
         verdict = "cát"
         paradigm = (
             f"{key_star} tại {branch} = {level} (sáng) → "
-            f"{'vợ' if gender.startswith('nam') else 'chồng'} cát lợi, hôn nhân thuận"
+            f"{'vợ' if is_male else 'chồng'} cát lợi, hôn nhân thuận"
         )
     elif level in ("lạc", "hãm"):
         verdict = "hung" if hoa == "Kỵ" else "trung"
         warn = " ⚠ Hóa Kỵ + lạc hãm = cần rất thận trọng, chủ động hóa giải" if hoa == "Kỵ" else ""
         paradigm = (
             f"{key_star} tại {branch} = {level} (tối) → "
-            f"{'vợ' if gender.startswith('nam') else 'chồng'} có khuynh hướng "
+            f"{'vợ' if is_male else 'chồng'} có khuynh hướng "
             f"khó khăn, sách Trung Châu khuyến cáo cẩn trọng.{warn}"
         )
     else:

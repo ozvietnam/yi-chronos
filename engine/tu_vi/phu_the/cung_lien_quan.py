@@ -17,6 +17,7 @@ from __future__ import annotations
 from datetime import date
 from typing import Any
 
+from .._gender import norm_gender
 from .nen import _find_palace, _stars_at_branch_idx
 
 _BRANCHES = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ",
@@ -140,6 +141,7 @@ def build_cross_reference(
     """
     from ..mieu_vuong_ham import level_at, level_label
 
+    gender_norm = norm_gender(gender)
     out: dict[str, Any] = {}
 
     # ─── 1. Cung Mệnh ───────────────────────────────────────
@@ -177,7 +179,6 @@ def build_cross_reference(
         paradigms = []
         # Match cặp đôi trước
         chinh_set = frozenset(chinh)
-        gender_norm = "nữ" if gender in ("nu", "nữ") else "nam"
         for key_tuple, txt in _PHUC_X_PHU_THE.items():
             if set(key_tuple).issubset(chinh_set):
                 # Gender-conditional: txt có thể là dict {"nam":..., "nữ":...} hoặc str
@@ -274,7 +275,7 @@ def build_cross_reference(
     if td_idx is not None:
         td_branch = _BRANCHES[td_idx]
         td_level = level_at("Thái Dương", td_branch) or ""
-        td_role = "spouse" if gender in ("nu", "nữ") else "self"
+        td_role = "spouse" if gender_norm == "nữ" else "self"
         td_info = {
             "branch": td_branch,
             "level": td_level,
@@ -284,7 +285,7 @@ def build_cross_reference(
     if ta_idx is not None:
         ta_branch = _BRANCHES[ta_idx]
         ta_level = level_at("Thái Âm", ta_branch) or ""
-        ta_role = "spouse" if gender == "nam" else "self"
+        ta_role = "spouse" if gender_norm == "nam" else "self"
         ta_info = {
             "branch": ta_branch,
             "level": ta_level,
@@ -294,10 +295,10 @@ def build_cross_reference(
     out["thai_duong_thai_am"] = {
         "thai_duong": td_info,
         "thai_am": ta_info,
-        "gender": gender,
+        "gender": gender_norm,
         "note": (
             f"Sách Trung Châu §5.3: 'vợ chồng cần khí Dương-Âm hài hòa'. "
-            f"{'Nam mệnh: Thái Âm chỉ vợ (xem miếu hãm Thái Âm)' if gender=='nam' else 'Nữ mệnh: Thái Dương chỉ chồng (xem miếu hãm Thái Dương)'}. "
+            f"{'Nam mệnh: Thái Âm chỉ vợ (xem miếu hãm Thái Âm)' if gender_norm=='nam' else 'Nữ mệnh: Thái Dương chỉ chồng (xem miếu hãm Thái Dương)'}. "
             f"Sao kia đại diện khí cân bằng âm-dương của bản thân bạn."
         ),
     }

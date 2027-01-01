@@ -16,6 +16,8 @@ Source paradigm: Trung Châu Tử Vi Đẩu Số 2 (Vương Đình Chi), section
 from __future__ import annotations
 from typing import Any
 
+from .._gender import norm_gender
+
 # ─── Star groups ──────────────────────────────────────────────
 LUC_CAT = {"Tả Phù", "Hữu Bật", "Văn Xương", "Văn Khúc", "Thiên Khôi", "Thiên Việt"}
 TA_HUU = {"Tả Phù", "Hữu Bật"}
@@ -141,12 +143,13 @@ def check_condition(
         return True, "Nhận định chung cho cặp Sao × Vị trí"
 
     # ─── 2. Gender-conditional ──────────────────────────────
+    gender_norm = norm_gender(gender, default="")
     if key in GENDER_MALE_KEYS:
-        if gender == "nam":
+        if gender_norm == "nam":
             return True, "áp dụng vì lá số nam"
         return False, "chỉ áp dụng cho lá số nam"
     if key in GENDER_FEMALE_KEYS:
-        if gender in ("nữ", "nu"):
+        if gender_norm == "nữ":
             return True, "áp dụng vì lá số nữ"
         return False, "chỉ áp dụng cho lá số nữ"
 
@@ -188,7 +191,7 @@ def check_condition(
 
     if key == "voi_sao_le_phu_ta_+_dao_hoa_nam":
         n = len(TA_HUU & in_pal)
-        cond = n == 1 and (DAO_HOA & in_pal) and gender == "nam"
+        cond = n == 1 and (DAO_HOA & in_pal) and gender_norm == "nam"
         return cond, ("nam mệnh có sao đôi lẻ + đào hoa" if cond
                       else "thiếu điều kiện sao lẻ + đào hoa + nam mệnh")
 

@@ -20,6 +20,7 @@ import json
 from functools import lru_cache
 from pathlib import Path
 
+from engine.tu_vi._gender import norm_gender
 from engine.tu_vi.la_so_input_builder import CAN_VI_TO_CANON, CHI_VI_TO_CANON, IDX_TO_CHI, STAR_VI_TO_CANON, build_la_so_input
 
 _GOC = Path(__file__).resolve().parents[2]
@@ -57,7 +58,7 @@ class _La:
         self.can = CAN_VI_TO_CANON.get(la_so.get("year_stem", ""), "")
         self.chi_nam = CHI_VI_TO_CANON.get(la_so.get("year_branch", ""), "")
         self.gio = CHI_VI_TO_CANON.get(la_so.get("hour_branch", ""), "")
-        self.gioi = "nu" if la_so.get("gender") == "nữ" else "nam"
+        self.gioi = "nu" if norm_gender(la_so.get("gender")) == "nữ" else "nam"
 
     def noi_ro(self, ten_cung: str) -> str:
         """«Cung Mệnh của lá này đóng ở Dần, có Thái Âm, Thiên Cơ.»"""
@@ -135,7 +136,7 @@ def _hoi(dk: dict, la: _La) -> bool:
 
 def ghep(la_so: dict) -> list[dict]:
     """Các cách mà lá số đủ hình. `bi_pha`: đủ hình nhưng gặp điều sách nói "thì không phải" → vẫn trả, kèm cờ."""
-    vao = build_la_so_input(la_so, la_so.get("gender") or "nam")
+    vao = build_la_so_input(la_so, norm_gender(la_so.get("gender")))
     menh, than = _La(la_so, vao["menh_palace"], vao), _La(la_so, vao["than_palace"], vao)
     ra = []
     for c in tai()["cach"]:
