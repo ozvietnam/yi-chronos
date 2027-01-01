@@ -15,6 +15,8 @@ map is a convenience for app forms that only collected a province name.
 from __future__ import annotations
 
 import math
+import re
+import unicodedata
 from datetime import datetime, timedelta
 
 VN_CIVIL_MERIDIAN = 105.0  # Asia/Ho_Chi_Minh = UTC+7
@@ -44,14 +46,12 @@ _PROVINCE_LON: dict[str, float] = {
 
 
 def _norm(s: str) -> str:
-    """Lowercase + strip Vietnamese accents, punctuation & admin prefix for forgiving province lookup."""
-    import re
-    import unicodedata
-
+    """Lowercase + strip Vietnamese accents, Unicode punctuation/spaces & admin prefix for forgiving province lookup."""
     # Phải đổi đ/Đ trước khi bỏ ký tự ngoài ASCII — nếu không Đà Nẵng, Điện Biên,
     # Đắk Lắk, Đắk Nông, Đồng Nai, Đồng Tháp bị rụng chữ cái đầu và trả về None.
     s = (s or "").replace("đ", "d").replace("Đ", "D")
-    s = re.sub(r"[-–—.,/]+", " ", s)
+    s = re.sub(r"[\u200b-\u200d\ufeff]", "", s)
+    s = re.sub(r"[\s\u00a0\u2000-\u200a\u202f\u205f\u3000\u2010-\u2015\u2212\-.,/\uff0c\uff0e\uff0f]+", " ", s)
     s = unicodedata.normalize("NFD", s).encode("ascii", "ignore").decode("ascii")
     s = " ".join(s.lower().split())
     return re.sub(r"^(?:thanh pho|tp|tinh)\s+", "", s)

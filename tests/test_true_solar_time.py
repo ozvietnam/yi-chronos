@@ -89,8 +89,24 @@ def test_province_admin_prefix_and_hyphen_normalization():
     for bad in ("TP. Tokyo", "Tỉnh ", "TP.", "---"):
         assert province_longitude(bad) is None, bad
         assert province_mien(bad) is None, bad
-    # Đảm bảo ADR-0040 chạy đúng khi truyền tên hành chính đầy đủ "TP. Hồ Chí Minh"
+    # Ký tự khoảng trắng/gạch nối Unicode khi sao chép từ Word/PDF/Zalo
+    for name, expected_lon, expected_mien in (
+        ("Thành phố\u00a0Đà Nẵng", 108.22, "nam"),
+        ("TP\u200b.\u00a0Hồ Chí Minh", 106.70, "nam"),
+        ("Bà Rịa\u2011Vũng Tàu", 107.08, "nam"),
+        ("Bà Rịa\u2012Vũng Tàu", 107.08, "nam"),
+        ("Bà Rịa—Vũng Tàu", 107.08, "nam"),
+        ("Bà Rịa\u2212Vũng Tàu", 107.08, "nam"),
+        ("TP/Đà Nẵng", 108.22, "nam"),
+        ("TP, Hà Nội", 105.85, "bac"),
+        ("Tỉnh-Quảng-Trị", 107.19, None),
+        ("Hồ\uff0eChí Minh", 106.70, "nam"),
+    ):
+        assert province_longitude(name) == expected_lon, repr(name)
+        assert province_mien(name) == expected_mien, repr(name)
+    # Đảm bảo ADR-0040 chạy đúng với tên hành chính đầy đủ & viết tắt
     assert gio_mat_troi("1965-05-15T10:30", birth_province="TP. Hồ Chí Minh").startswith("1965-05-15T09:")
+    assert gio_mat_troi("1965-05-15T10:30", birth_province="TP.HCM").startswith("1965-05-15T09:")
 
 
 def test_sai_gon_1970_dong_ho_som_mot_gio():
