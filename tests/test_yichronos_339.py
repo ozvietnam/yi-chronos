@@ -256,3 +256,18 @@ def test_wiki_when_ast_preserved_and_internal_source_urn_normalized() -> None:
         for c in cards
         if isinstance(c, dict)
     )
+
+
+def test_wiki_monographs_strip_internal_source_and_cts_urn() -> None:
+    ov = _CLIENT.get("/api/wiki-12-tang/overview")
+    assert ov.status_code == 200
+    monos = ov.json().get("monographs") or []
+    assert len(monos) >= 280
+    for m in monos:
+        slug = m.get("slug")
+        if not slug:
+            continue
+        r = _CLIENT.get(f"/api/wiki-12-tang/monographs/{slug}")
+        assert r.status_code == 200, slug
+        assert "urn:yi:repo:" not in r.text, slug
+        assert "urn:yi:doc_gg:" not in r.text, slug
