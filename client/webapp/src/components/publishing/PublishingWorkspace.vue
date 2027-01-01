@@ -9,7 +9,7 @@
  *
  * Backend: /api/yi-publishing/* — reads MinerU middle.json (lines preserved)
  */
-import { ref, computed, watch, onMounted } from "vue";
+import { ref, computed, watch, onMounted, onBeforeUnmount } from "vue";
 import BanDocSach5Lop from "./BanDocSach5Lop.vue";
 
 const props = defineProps({
@@ -71,6 +71,8 @@ let pagesSeq = 0;
 let layoutSeq = 0;
 let redrawnSeq = 0;
 let termLookupSeq = 0;
+let termCloseTimer = null;
+let alive = true;
 const asPlainObj = (v) => (v && typeof v === "object" && !Array.isArray(v) ? v : null);
 const safeMsg = (d, fallback) => (
   (typeof d?.message === "string" && d.message) ||
@@ -218,14 +220,15 @@ const imagePath = computed(() => {
 async function loadBooks() {
   const seq = ++booksSeq;
   loading.value = true;
+  error.value = "";
   try {
     const r = await fetch("/api/yi-publishing/books?hide_test=true");
     let raw = null;
     try { raw = await r.json(); } catch { raw = null; }
-    if (seq !== booksSeq) return;
+    if (!alive || seq !== booksSeq) return;
     const d = asPlainObj(raw);
     if (r.ok && d?.status === "ok" && Array.isArray(d.books)) {
-      books.value = d.books;
+      books.value = d.books.filter(asPlainObj);
       if (books.value.length && !selectedBook.value) {
         selectedBook.value = books.value[0].book_id;
       }
@@ -262,10 +265,10 @@ async function loadPages() {
     const r = await fetch(`/api/yi-publishing/books/${encodeURIComponent(selectedBook.value)}/pages`);
     let raw = null;
     try { raw = await r.json(); } catch { raw = null; }
-    if (seq !== pagesSeq) return;
+    if (!alive || seq !== pagesSeq) return;
     const d = asPlainObj(raw);
     if (r.ok && d?.status === "ok" && Array.isArray(d.pages)) {
-      pages.value = d.pages;
+      pages.value = d.pages.filter(asPlainObj);
       if (!pages.value.find(p => p.page_num === selectedPage.value)) {
         selectedPage.value = pages.value[0]?.page_num || 1;
       }
@@ -287,10 +290,10 @@ async function loadLayout() {
     const r = await fetch(`/api/yi-publishing/pages/${encodeURIComponent(selectedBook.value)}/${encodeURIComponent(selectedPage.value)}`);
     let raw = null;
     try { raw = await r.json(); } catch { raw = null; }
-    if (seq !== layoutSeq) return;
+    if (!alive || seq !== layoutSeq) return;
     const d = asPlainObj(raw);
-    if (r.ok && d?.status === "ok") {
-      layout.value = d;
+    if (r.ok && d?.status === "ok" && Array.isArray(d.regions)) {
+      layout.value = { ...d, regions: d.regions.filter(asPlainObj) };
     } else {
       error.value = safeMsg(d, "Tải bố cục thất bại");
     }
@@ -428,6 +431,8 @@ async function openTermCatch(selectedText) {
 }
 
 function closeTermCatch() {
+  termLookupSeq += 1;
+  if (termCloseTimer) { clearTimeout(termCloseTimer); termCloseTimer = null; }
   termCatchVisible.value = false;
   termCatchSelected.value = "";
   termCatchLookup.value = null;
@@ -458,7 +463,10 @@ async function saveTermCatch() {
     const d = asPlainObj(raw);
     termCatchResult.value = r.ok && d ? d : { status: "error", message: safeMsg(d, "Lưu thuật ngữ thất bại.") };
     if (r.ok && d?.status === "ok") {
-      setTimeout(closeTermCatch, 1500);
+      if (termCloseTimer) clearTimeout(termCloseTimer);
+      termCloseTimer = setTimeout(() => {
+        if (alive) closeTermCatch();
+      }, 1500);
     }
   } catch {
     error.value = "Lỗi lưu thuật ngữ. Xin thử lại.";
@@ -513,22 +521,22 @@ async function autoTranslatePage(overwrite = false) {
 
 // Redraw functions
 async function loadRedrawnVersions() {
+  const seq = ++redrawnSeq;
   if (!selectedRegion.value || selectedRegion.value.type !== "image") {
     redrawnVersions.value = [];
     return;
   }
-  const seq = ++redrawnSeq;
   try {
     const r = await fetch(
       `/api/yi-publishing/regions/${encodeURIComponent(selectedBook.value)}/${encodeURIComponent(selectedPage.value)}/${encodeURIComponent(selectedRegion.value.region_id)}/redrawn`
     );
     let raw = null;
     try { raw = await r.json(); } catch { raw = null; }
-    if (seq !== redrawnSeq) return;
+    if (!alive || seq !== redrawnSeq) return;
     const d = asPlainObj(raw);
     redrawnVersions.value = r.ok && Array.isArray(d?.versions) ? d.versions : [];
   } catch {
-    if (seq === redrawnSeq) redrawnVersions.value = [];
+    if (alive && seq === redrawnSeq) redrawnVersions.value = [];
   }
 }
 
@@ -593,6 +601,15 @@ watch(selectedRegionIdx, () => {
     redrawContext.value = buildRedrawContext();
     loadRedrawnVersions();
   }
+});
+onBeforeUnmount(() => {
+  alive = false;
+  booksSeq += 1;
+  pagesSeq += 1;
+  layoutSeq += 1;
+  redrawnSeq += 1;
+  termLookupSeq += 1;
+  if (termCloseTimer) { clearTimeout(termCloseTimer); termCloseTimer = null; }
 });
 onMounted(async () => {
   await loadBooks();
@@ -989,7 +1006,7 @@ onMounted(async () => {
           không còn ký tự Hán, độ dài hợp lý (0.5x ≤ tỷ lệ ≤ 6x), không có lời từ chối của AI.
         </p>
         <p v-if="translatorStatus" class="pw-auto-providers">
-          🔗 <b>Chuỗi dịch miễn phí</b>: {{ translatorStatus.free_chain?.join(" → ") }}
+          🔗 <b>Chuỗi dịch miễn phí</b>: {{ Array.isArray(translatorStatus.free_chain) ? translatorStatus.free_chain.join(" → ") : "" }}
           <span v-if="translatorStatus.paid_fallback_available">
             <br/>💰 <b>Kênh dự phòng trả phí</b>: deepseek-chat (DeepSeek) ·
             <span class="pw-key-ok">✓ Đã cấu hình khóa</span>
