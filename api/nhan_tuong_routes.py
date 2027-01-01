@@ -29,7 +29,6 @@ from engine.nhan_tuong.face_channel import FACS_CATALOG, analyze_face
 from engine.nhan_tuong.fingerprint_channel import GALTON_BASELINE_PCT
 from engine.nhan_tuong.palm_channel import CHEIRO_HAND_TYPES
 from engine.nhan_tuong.privacy import (
-    MAX_IMAGE_BYTES,
     PrivacyValidationError,
     audit_ephemeral_biometric_payload,
 )
@@ -93,10 +92,9 @@ def nhan_tuong_meta() -> dict[str, Any]:
             "disk_persisted": False,
             "db_persisted": False,
             "biometric_vector_persisted": False,
-            "max_image_bytes": MAX_IMAGE_BYTES,
-            "supported_mimes": ["image/jpeg", "image/png", "image/webp"],
+            "server_image_upload_enabled": False,
+            "local_only_mode": True,
             "default_mode": "svg_no_photo",
-            "multipart_parser": "in_memory_bytearray_zero_spill",
         },
         "channels": ["face", "palm", "fingerprint", "demeanor"],
         "svg_guides": list(_SVG_ALLOWLIST.keys()),
