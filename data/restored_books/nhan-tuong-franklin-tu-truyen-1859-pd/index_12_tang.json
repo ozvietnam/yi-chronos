@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-franklin-tu-truyen-1859-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Tự truyện Benjamin Franklin (bản Jared Sparks 1859, tr. 107) về điều độ, tiết lời, trật tự, sạch sẽ, bình thản trước chuyện vặt và phương pháp rèn từng thói quen một.",
+  "monographs": [
+    {
+      "slug": "fr-01-dieu-do-dau-oc-sang",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Điều độ là nền đầu tiên giữ đầu óc tỉnh táo và sắc diện nhẹ",
+      "title_zh": "Virtue 1 · Temperance (p. 107)",
+      "primary_source_url": "https://archive.org/details/containingautobio00franrich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Eat not to dulness; drink not to elevation.",
+      "summary_vi": "Franklin xếp Điều độ lên vị trí số 1 trước cả 12 đức tính còn lại vì nó nuôi đầu óc mát và sáng rõ — khớp trực tiếp với tầng Khí sắc: bữa ăn vừa bụng và giấc nghỉ đúng độ giúp ánh mắt nhẹ, bớt nặng nề uể oải.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu lịch sử tự truyện phạm vi công cộng (Benjamin Franklin, Jared Sparks hiệu đính, Philadelphia, Childs & Peterson, 1859, Internet Archive). Chỉ dùng để tự quán sát nếp sinh hoạt điều độ, sự im lặng lắng nghe, gọn gàng và phương pháp rèn từng thói quen nhỏ — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Chế độ ăn uống còn tùy thể trạng từng người; tư liệu văn hóa không thay tư vấn dinh dưỡng.",
+      "author_context": {
+        "era_vi": "Mỹ thế kỷ XVIII–XIX (bản sửa chữa của Jared Sparks, Philadelphia: Childs & Peterson, 1859 · Internet Archive)",
+        "authors_vi": "Benjamin Franklin (Tự truyện — 13 đức tính rèn hằng tuần, tr. 107)",
+        "foundational_axioms_vi": "Thay vì cố hoàn hảo ngay lập tức, hãy chọn từng thói quen một để thực hành đều mỗi tuần: điều độ giữ đầu óc sáng rõ, ít lời thừa giúp lắng nghe sâu, gọn gàng và bình thản nuôi phong thái đáng tin.",
+        "polemical_target_vi": "Thói buông thả làm nặng đầu mệt mắt, chuyện phiếm ồn ào gây hiểu lầm, cầu toàn cùng lúc mọi việc rồi bỏ dở và bực tức vì chuyện nhỏ không tránh được."
+      }
+    },
+    {
+      "slug": "fr-02-im-lang-co-ich",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Chỉ nói điều có ích cho người hoặc mình, tránh chuyện phiếm",
+      "title_zh": "Virtue 2 · Silence (p. 107)",
+      "primary_source_url": "https://archive.org/details/containingautobio00franrich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Speak not but what may benefit others or yourself; avoid trifling conversation.",
+      "summary_vi": "Đức tính số 2 của Franklin gặp thẳng nguyên tắc Âm chủ liễm (音主斂): nói ít lại một nhịp không phải lạnh lùng, mà là chừa khoảng trống để lắng nghe trọn ý người khác và giữ năng lượng giọng nói luôn sáng gọn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu lịch sử tự truyện phạm vi công cộng (Benjamin Franklin, Jared Sparks hiệu đính, Philadelphia, Childs & Peterson, 1859, Internet Archive). Chỉ dùng để tự quán sát nếp sinh hoạt điều độ, sự im lặng lắng nghe, gọn gàng và phương pháp rèn từng thói quen nhỏ — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Trò chuyện vui vẻ cùng người thân vẫn rất quý; điều nên giảm là lời nói xấu hay phỏng đoán vô ích.",
+      "author_context": {
+        "era_vi": "Mỹ thế kỷ XVIII–XIX (bản sửa chữa của Jared Sparks, Philadelphia: Childs & Peterson, 1859 · Internet Archive)",
+        "authors_vi": "Benjamin Franklin (Tự truyện — 13 đức tính rèn hằng tuần, tr. 107)",
+        "foundational_axioms_vi": "Thay vì cố hoàn hảo ngay lập tức, hãy chọn từng thói quen một để thực hành đều mỗi tuần: điều độ giữ đầu óc sáng rõ, ít lời thừa giúp lắng nghe sâu, gọn gàng và bình thản nuôi phong thái đáng tin.",
+        "polemical_target_vi": "Thói buông thả làm nặng đầu mệt mắt, chuyện phiếm ồn ào gây hiểu lầm, cầu toàn cùng lúc mọi việc rồi bỏ dở và bực tức vì chuyện nhỏ không tránh được."
+      }
+    },
+    {
+      "slug": "fr-03-sap-dat-trat-tu",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Mỗi việc có đúng giờ, mỗi vật có đúng chỗ",
+      "title_zh": "Virtue 3 · Order (p. 107)",
+      "primary_source_url": "https://archive.org/details/containingautobio00franrich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Let all your things have their places ; let each part of your business have its time.",
+      "summary_vi": "Sự gọn gàng không chỉ ở mặt bàn mà còn ở nhịp làm việc ngày thường. Khi không gian bớt lộn xộn và lịch làm việc có khung nghỉ rõ, tầng Tình thái của bạn bớt vẻ vội vã hốt hoảng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu lịch sử tự truyện phạm vi công cộng (Benjamin Franklin, Jared Sparks hiệu đính, Philadelphia, Childs & Peterson, 1859, Internet Archive). Chỉ dùng để tự quán sát nếp sinh hoạt điều độ, sự im lặng lắng nghe, gọn gàng và phương pháp rèn từng thói quen nhỏ — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Mỗi gia đình có mức gọn gàng riêng phù hợp sinh hoạt; giữ tinh thần linh hoạt, đừng tự gây áp lực.",
+      "author_context": {
+        "era_vi": "Mỹ thế kỷ XVIII–XIX (bản sửa chữa của Jared Sparks, Philadelphia: Childs & Peterson, 1859 · Internet Archive)",
+        "authors_vi": "Benjamin Franklin (Tự truyện — 13 đức tính rèn hằng tuần, tr. 107)",
+        "foundational_axioms_vi": "Thay vì cố hoàn hảo ngay lập tức, hãy chọn từng thói quen một để thực hành đều mỗi tuần: điều độ giữ đầu óc sáng rõ, ít lời thừa giúp lắng nghe sâu, gọn gàng và bình thản nuôi phong thái đáng tin.",
+        "polemical_target_vi": "Thói buông thả làm nặng đầu mệt mắt, chuyện phiếm ồn ào gây hiểu lầm, cầu toàn cùng lúc mọi việc rồi bỏ dở và bực tức vì chuyện nhỏ không tránh được."
+      }
+    },
+    {
+      "slug": "fr-04-sach-se-than-phuc",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Sạch sẽ gọn gàng ở thân thể, trang phục và nơi ở",
+      "title_zh": "Virtue 10 · Cleanliness (p. 107)",
+      "primary_source_url": "https://archive.org/details/containingautobio00franrich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Tolerate no uncleanliness in body, clothes, or habitation.",
+      "summary_vi": "Nhân tướng học Á Đông lẫn tâm lý phương Tây đều thống nhất một điểm giản dị: sự sạch sẽ, tươm tất nâng hẳn cảm giác tự trọng và thiện cảm ban đầu — bất kể vóc dáng hay nét mặt bẩm sinh ra sao.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu lịch sử tự truyện phạm vi công cộng (Benjamin Franklin, Jared Sparks hiệu đính, Philadelphia, Childs & Peterson, 1859, Internet Archive). Chỉ dùng để tự quán sát nếp sinh hoạt điều độ, sự im lặng lắng nghe, gọn gàng và phương pháp rèn từng thói quen nhỏ — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Sạch sẽ tươm tất không liên quan đến quần áo đắt tiền hay điều kiện giàu nghèo.",
+      "author_context": {
+        "era_vi": "Mỹ thế kỷ XVIII–XIX (bản sửa chữa của Jared Sparks, Philadelphia: Childs & Peterson, 1859 · Internet Archive)",
+        "authors_vi": "Benjamin Franklin (Tự truyện — 13 đức tính rèn hằng tuần, tr. 107)",
+        "foundational_axioms_vi": "Thay vì cố hoàn hảo ngay lập tức, hãy chọn từng thói quen một để thực hành đều mỗi tuần: điều độ giữ đầu óc sáng rõ, ít lời thừa giúp lắng nghe sâu, gọn gàng và bình thản nuôi phong thái đáng tin.",
+        "polemical_target_vi": "Thói buông thả làm nặng đầu mệt mắt, chuyện phiếm ồn ào gây hiểu lầm, cầu toàn cùng lúc mọi việc rồi bỏ dở và bực tức vì chuyện nhỏ không tránh được."
+      }
+    },
+    {
+      "slug": "fr-05-binh-than-truoc-chuyen-vat",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Đừng xáo trộn lòng vì chuyện vặt hay sự cố thường gặp",
+      "title_zh": "Virtue 11 · Tranquillity (p. 107)",
+      "primary_source_url": "https://archive.org/details/containingautobio00franrich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Be not disturbed at trifles, or at accidents common or unavoidable.",
+      "summary_vi": "Nguyên tắc số 11 rèn trực tiếp tầng Thần cốt: kẹt xe, rơi vỡ nhỏ hay câu nói lỡ nhịp đều xảy ra quanh ta mỗi tuần. Học cách không biến chuyện nhỏ thành cơn bực kéo dài giúp cơ mặt giãn mềm và nhịp thở đều trở lại.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu lịch sử tự truyện phạm vi công cộng (Benjamin Franklin, Jared Sparks hiệu đính, Philadelphia, Childs & Peterson, 1859, Internet Archive). Chỉ dùng để tự quán sát nếp sinh hoạt điều độ, sự im lặng lắng nghe, gọn gàng và phương pháp rèn từng thói quen nhỏ — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Những nỗi buồn hay mất mát lớn luôn cần được đồng cảm; lời khuyên này nhắm tới chuyện nhỏ lặp hằng ngày.",
+      "author_context": {
+        "era_vi": "Mỹ thế kỷ XVIII–XIX (bản sửa chữa của Jared Sparks, Philadelphia: Childs & Peterson, 1859 · Internet Archive)",
+        "authors_vi": "Benjamin Franklin (Tự truyện — 13 đức tính rèn hằng tuần, tr. 107)",
+        "foundational_axioms_vi": "Thay vì cố hoàn hảo ngay lập tức, hãy chọn từng thói quen một để thực hành đều mỗi tuần: điều độ giữ đầu óc sáng rõ, ít lời thừa giúp lắng nghe sâu, gọn gàng và bình thản nuôi phong thái đáng tin.",
+        "polemical_target_vi": "Thói buông thả làm nặng đầu mệt mắt, chuyện phiếm ồn ào gây hiểu lầm, cầu toàn cùng lúc mọi việc rồi bỏ dở và bực tức vì chuyện nhỏ không tránh được."
+      }
+    },
+    {
+      "slug": "fr-06-ren-tung-viec-mot",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Đừng ôm tất cả cùng lúc: tập trung sửa đúng một thói quen mỗi tuần",
+      "title_zh": "Method · Weekly Focus (p. 107)",
+      "primary_source_url": "https://archive.org/details/containingautobio00franrich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "to fix it on one of them at a time ; and, when I should be master of that, then to proceed to another",
+      "summary_vi": "Điểm kết tinh của cặp thứ 38, song hành hoàn hảo với khắc nhi bất xả của Tuân Tử (#75) và tầng cao nhất Tâm & Ngôn hành: bí quyết giữ vững mọi thay đổi không nằm ở ý chí bùng cháy một ngày, mà ở việc chăm đúng một thói quen nhỏ cho tới khi thành nếp.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu lịch sử tự truyện phạm vi công cộng (Benjamin Franklin, Jared Sparks hiệu đính, Philadelphia, Childs & Peterson, 1859, Internet Archive). Chỉ dùng để tự quán sát nếp sinh hoạt điều độ, sự im lặng lắng nghe, gọn gàng và phương pháp rèn từng thói quen nhỏ — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu lịch sử văn hóa phục vụ tự rèn luyện; không dùng để phán xét tính cách hay đoán vận mệnh.",
+      "author_context": {
+        "era_vi": "Mỹ thế kỷ XVIII–XIX (bản sửa chữa của Jared Sparks, Philadelphia: Childs & Peterson, 1859 · Internet Archive)",
+        "authors_vi": "Benjamin Franklin (Tự truyện — 13 đức tính rèn hằng tuần, tr. 107)",
+        "foundational_axioms_vi": "Thay vì cố hoàn hảo ngay lập tức, hãy chọn từng thói quen một để thực hành đều mỗi tuần: điều độ giữ đầu óc sáng rõ, ít lời thừa giúp lắng nghe sâu, gọn gàng và bình thản nuôi phong thái đáng tin.",
+        "polemical_target_vi": "Thói buông thả làm nặng đầu mệt mắt, chuyện phiếm ồn ào gây hiểu lầm, cầu toàn cùng lúc mọi việc rồi bỏ dở và bực tức vì chuyện nhỏ không tránh được."
+      }
+    }
+  ]
+}

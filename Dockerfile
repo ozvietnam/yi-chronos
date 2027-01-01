@@ -145,7 +145,7 @@ COPY \
     data/published/kinh-dich-kinh-truyen-thich-tu-v1.0.pdf \
     data/published/kinh-dich-thuyet-van-giai-tu-v1.0.pdf \
     ./embedded_data/published/
-# Nhóm PDF tường minh 2/3 (66 tệp, 0 glob)
+# Nhóm PDF tường minh 2/3 (67 tệp, 0 glob)
 COPY \
     data/published/kinh-thi-dich-truyen-bat-cung-v1.0.pdf \
     data/published/ky-mon-don-giap-dien-nghia-v1.0.pdf \
@@ -174,6 +174,7 @@ COPY \
     data/published/nhan-tuong-hieu-kinh-v1.0.pdf \
     data/published/nhan-tuong-epictetus-1877-v1.0.pdf \
     data/published/nhan-tuong-francis-warner-1885-v1.0.pdf \
+    data/published/nhan-tuong-franklin-tu-truyen-1859-v1.0.pdf \
     data/published/nhan-tuong-helmholtz-1895-v1.0.pdf \
     data/published/nhan-tuong-hippocrates-1849-v1.0.pdf \
     data/published/nhan-tuong-hoai-nam-tu-tinh-than-v1.0.pdf \
@@ -214,7 +215,7 @@ COPY \
     data/published/nhan-tuong-samuel-smiles-1872-v1.0.pdf \
     data/published/nhan-tuong-scripture-1902-v1.0.pdf \
     ./embedded_data/published/
-# Nhóm PDF tường minh 3/3 (42 tệp, 0 glob)
+# Nhóm PDF tường minh 3/3 (43 tệp, 0 glob)
 COPY \
     data/published/nhan-tuong-nhan-luan-dai-thong-phu-v1.0.pdf \
     data/published/nhan-tuong-nhan-vat-chi-v1.0.pdf \
@@ -229,6 +230,7 @@ COPY \
     data/published/nhan-tuong-trang-tu-dat-sinh-v1.0.pdf \
     data/published/nhan-tuong-trang-tu-duc-sung-phu-v1.0.pdf \
     data/published/nhan-tuong-trang-tu-duong-sinh-chu-v1.0.pdf \
+    data/published/nhan-tuong-tuan-tu-khuyen-hoc-v1.0.pdf \
     data/published/nhan-tuong-tuan-tu-tu-than-v1.0.pdf \
     data/published/nhan-tuong-van-vuong-quan-nhan-v1.0.pdf \
     data/published/nhan-tuong-william-james-1890-v1.0.pdf \

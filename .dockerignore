@@ -79,6 +79,8 @@ data/
 !data/restored_books/nhan-tuong-lubbock-pleasures-1896-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-trang-tu-duong-sinh-chu-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-osler-aequanimitas-1906-pd/index_12_tang.json
+!data/restored_books/nhan-tuong-tuan-tu-khuyen-hoc-pd/index_12_tang.json
+!data/restored_books/nhan-tuong-franklin-tu-truyen-1859-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-bacon-1909-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-mengzi-tan-tam-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-marcus-aurelius-1876-pd/index_12_tang.json
@@ -252,6 +254,7 @@ data/published/*
 !data/published/nhan-tuong-hieu-kinh-v1.0.pdf
 !data/published/nhan-tuong-epictetus-1877-v1.0.pdf
 !data/published/nhan-tuong-francis-warner-1885-v1.0.pdf
+!data/published/nhan-tuong-franklin-tu-truyen-1859-v1.0.pdf
 !data/published/nhan-tuong-helmholtz-1895-v1.0.pdf
 !data/published/nhan-tuong-hippocrates-1849-v1.0.pdf
 !data/published/nhan-tuong-hoai-nam-tu-tinh-than-v1.0.pdf
@@ -305,6 +308,7 @@ data/published/*
 !data/published/nhan-tuong-trang-tu-dat-sinh-v1.0.pdf
 !data/published/nhan-tuong-trang-tu-duc-sung-phu-v1.0.pdf
 !data/published/nhan-tuong-trang-tu-duong-sinh-chu-v1.0.pdf
+!data/published/nhan-tuong-tuan-tu-khuyen-hoc-v1.0.pdf
 !data/published/nhan-tuong-tuan-tu-tu-than-v1.0.pdf
 !data/published/nhan-tuong-van-vuong-quan-nhan-v1.0.pdf
 !data/published/nhan-tuong-william-james-1890-v1.0.pdf
