@@ -154,7 +154,7 @@ def test_w125_domain_accuracy_and_scholarly_notes() -> None:
         "Đường Thuận Chi",
         "Quách Thủ Kính",
         "1552",
-        "355 / 113",
+        "22 / 7",
         "0/0/0",
     ):
         assert token in hsss, f"HSSS missing: {token}"

@@ -41,7 +41,7 @@ Kiểm đếm trên **16.597 ký tự sạch / 1.917 dòng** cho thấy đúng 4
 
 - **Tầng 1 — Đề yếu Tứ Khố (dòng thô 13–55):** Nêu xuất xứ từ *Quách Thủ Kính* và *Đường Thuận Chi*, đồng thời phê bình công tâm rằng Cố Ứng Tường **chưa hiểu thấu phép Lập Thiên Nguyên Nhất** nên phải bày riêng các bước giải để người học tra cứu số — giống phong cách sách *Trắc Viên Hải Kính Phân Loại Thích Thuật* của chính ông!
 - **Tầng 2 — Lời tựa Cố Ứng Tường (dòng thô 56–74):** Đề ngày mùa xuân tháng 3 năm **Gia Tĩnh Nhâm Tý (1552)** tại Ngô Hưng, kể lại nỗi băn khoăn vì sách cũ chưa giải đủ phép *hồ bối cầu thỉ* và *tiệt tích cầu thỉ*.
-- **Tầng 3 — Hồ Thỉ Luận Thuyết của Đường Thuận Chi (dòng thô 75–215):** Bàn sâu nguyên lý hình học *cung — tên — bán kính* và đối chiếu triết học **vuông tĩnh — tròn động** (*Phương tượng pháp địa tĩnh nhi hữu chất,  Viên tượng pháp thiên động nhi vô hình*, dòng thô 201–204).
+- **Tầng 3 — Hồ Thỉ Luận Thuyết của Đường Thuận Chi (dòng thô 75–215):** Bàn sâu nguyên lý hình học *cung — tên — bán kính* và đối chiếu triết học **vuông tĩnh — tròn động** (*Phương tượng pháp địa tĩnh nhi hữu chất, Viên tượng pháp thiên động nhi vô hình*, dòng thô 201–204).
 - **Tầng 4 — Chính văn toán học (dòng thô 216–1917 — chiếm tới 88,7% số dòng!):** Hơn hai chục dạng bài toán chuyển đổi hai chiều giữa **đường kính, cung tròn (hồ bối), dây cung (huyền), mũi tên (thỉ), diện tích viên phân (tiệt tích), phần chu vi còn lại (ngoại chu)** cùng 7 bài toán tròn kinh điển cuối quyển!
 
 ### Tần suất thuật ngữ toán học cốt lõi (trên chính văn sạch)
@@ -108,7 +108,7 @@ Từ dòng thô 1175 đến cuối sách, Cố Ứng Tường tổng hợp lại
 
 - **Cổ thuật (vi tam kính nhất):** pi = **3,0000** (thô sơ nhưng dễ nhẩm).
 - **Huy thuật (Lưu Huy, 157 / 50):** pi = **3,1400** (chính xác hơn nhiều cho trắc địa!).
-- **Mật thuật (Tổ Xung Chi, 355 / 113):** pi = **3,1415929** (chính xác tới **6 chữ số thập phân** suốt hơn 1.000 năm!).
+- **Mật thuật (22 / 7 — chính là ước suất của Tổ Xung Chi, trong sách gọi là Mật thuật):** pi = **22 / 7 ≈ 3,142857** (chính xác hơn cổ thuật rất nhiều; cần lưu ý học thuật rằng *Hồ Thỉ Toán Thuật* gọi tỷ lệ **22 / 7** là *mật thuật* chứ không dùng tỷ lệ *355 / 113*!).
 
 ---
 
@@ -117,7 +117,7 @@ Từ dòng thô 1175 đến cuối sách, Cố Ứng Tường tổng hợp lại
 
 - **Mối liên hệ bán kính — mũi tên — dây cung (Đường Thuận Chi, dòng 90–92):** Gọi bán kính R, mũi tên h, dây cung c. Định lý Pythagoras cho (c/2)^2 + (R - h)^2 = R^2, suy ra (c/2)^2 = h × (2R - h) — **chính xác 100% không có sai số!**
 - **Công thức xấp xỉ chiều dài cung (Hồ bối) của Thụ Thời lịch:** Thật ra các bậc tiền bối từ *Thẩm Quát* (mục *Hội viên thuật* trong *Mộng Khê Bút Đàm*) đến *Quách Thủ Kính* dùng công thức xấp xỉ s ≈ c + 2h^2 / d (với d = 2R)! Đây chính là **khai triển Taylor bậc thấp** của hàm lượng giác ngược arcsin trước khi Newton và Taylor ra đời tới bốn thế kỷ!
-- **Giá trị Mật thuật (355 / 113):** So với pi thực 3,14159265, sai số chỉ **0,00000027** (chưa đến một phần mười triệu!).
+- **Giá trị Mật thuật (22 / 7):** So với pi thực 3,14159265, sai số khoảng **0,00126** (nhỏ hơn khoảng 0,04% — hoàn toàn đủ dùng cho các bảng trắc địa thực hành; toàn văn không xuất hiện tỷ lệ *355 / 113* hay tên *Tổ Xung Chi*).
 
 ---
 
@@ -138,7 +138,7 @@ Khép lại chuỗi Đợt 122–125, bộ ba **hình học — lịch pháp —
 
 - **Đừng nhầm lẫn chữ Tiệt đứng lẻ:** Mỗi khi thấy cụm *tiệt thỉ cầu tiệt* hay *tiệt tích cầu tiệt* trong bản nguồn điện tử, phải tự nhận diện ngay đó là chữ **huyền** (*dây cung*) bị rớt khỏi tệp gốc (**0/0/0**).
 - **Trình bày thuật toán theo bàn tính cổ:** Các từ *chính thực, ích phương, thượng liêm, ích hạ liêm, phụ ngung* là tên gọi chính xác các bậc hệ số của phương trình đại số giải bằng **phép khai phương que tính (trù toán)**.
-- **Ba giá trị Pi nằm chung một quyển:** Người đọc khi kiểm chứng số mẫu phải kiểm tra rõ đang dùng *cổ thuật (3)*, *Huy thuật (3,14)* hay *mật thuật (355/113)* kẻo tưởng sách mâu thuẫn nội bộ!
+- **Ba giá trị Pi nằm chung một quyển:** Người đọc khi kiểm chứng số mẫu phải kiểm tra rõ đang dùng *cổ thuật (3)*, *Huy thuật (157 / 50 = 3,14)* hay *mật thuật (22 / 7 ≈ 3,142857)* kẻo tưởng sách mâu thuẫn nội bộ!
 
 ---
 
@@ -147,7 +147,7 @@ Khép lại chuỗi Đợt 122–125, bộ ba **hình học — lịch pháp —
 
 ### Tóm lược các điểm khảo dị then chốt
 
-- **Toàn bộ chữ huyền (dây cung) bị rớt khỏi bản điện tử nguồn:** Cả 3 dạng chữ đều đạt **0 lần** dù ngữ cảnh lặp dày đặc ở tiêu đề và công thức (dòng thô 90, 223, 495, 718, 828, ).
+- **Toàn bộ chữ huyền (dây cung) bị rớt khỏi bản điện tử nguồn:** Cả 3 dạng chữ đều đạt **0 lần** dù ngữ cảnh lặp dày đặc ở tiêu đề và công thức (dòng thô 90, 92, 223, 495, 718, 828). Cuối tệp (dòng thô 1887–1916) còn có phụ lục nhỏ *Luật quản toán phụ* về ống luật Hoàng chung.
 - **Niên đại & mạch truyền:** *Quách Thủ Kính* (2 lần khi nối dòng / 1 dòng đơn) → *Đường Thuận Chi* (1) → *Cố Ứng Tường* (4, mùa xuân tháng 3 năm **Gia Tĩnh Nhâm Tý 1552**).
 - **Chỉ 3 mã chữ hiếm thuộc bộ mở rộng A (2) và B (1)** trên chính văn sạch **16.597 ký tự / 1.917 dòng**.
 
@@ -159,7 +159,7 @@ Khép lại chuỗi Đợt 122–125, bộ ba **hình học — lịch pháp —
 - **2. Viên kính dữ tiệt tích cầu tiệt huyền** (*dòng 495*, rớt chữ *huyền*): Từ diện tích viên phân gấp đôi và đường kính dựng phương trình tìm *thỉ* rồi mới suy ra dây cung.
 - **3. Viên kính dữ hồ bối cầu thỉ** (*dòng 518*): Bài toán xương sống của *Thụ Thời lịch* nhằm đổi **độ cung tròn hoàng đạo** sang mũi tên để tính tọa độ xích đạo (dài gần **200 dòng** hướng dẫn).
 - **4. Viên kính dữ hồ bối cầu tiệt huyền** (*dòng 718*, rớt chữ *huyền*): Khai thác trực tiếp kết quả *mũi tên* của bài 3 để tính nhanh độ dài dây cung.
-- **5. Viên kính dữ hồ bối cầu tiệt tích** (*dòng 722*): Sau khi có dây cung và mũi tên, tính diện tích viên phân theo tích bán huyền nhân hợp.
+- **5. Viên kính dữ hồ bối cầu tiệt tích** (*dòng 722–724*): Nguồn gốc ghi gọn *cầu đắc thỉ, dụng thỉ kính cầu tích* (tìm mũi tên trước rồi từ mũi tên và đường kính suy ra diện tích).
 - **6. Tiệt tích dữ tiệt thỉ cầu tiệt huyền** (*dòng 726*, rớt chữ *huyền*): Bài toán nghịch từ diện tích và mũi tên.
 - **7. Tiệt tích dữ tiệt huyền cầu tiệt thỉ** (*dòng 750*, rớt chữ *huyền*): Giải phương trình bậc ba tìm mũi tên khi chỉ biết diện tích và dây cung.
 - **8. Tiệt tích dữ tiệt thỉ cầu viên kính** (*dòng 786*): Truy ngược lại bán kính đường tròn chứa cung đó.
@@ -174,7 +174,7 @@ Khép lại chuỗi Đợt 122–125, bộ ba **hình học — lịch pháp —
 
 - **Cổ thuật (dòng 1270):** Viết *Thử dĩ vi tam kính nhất cầu chi* — lấy chu vi chia 3 được đường kính (nhanh, ít bước, sai số lớn ~4,5%).
 - **Huy thuật (dòng 1279–1281):** Nhân chu vi với **50** rồi chia **157** (*ngũ thập nhân chu đắc nhất vạn bát thiên nhị bách lục thập nhị độ bát thập thất phân ngũ thập miểu, dĩ nhất bách ngũ thập thất trừ chi*) — chính xác tới hai chữ số thập phân!
-- **Mật thuật (dòng 1283):** Mở rộng ngay mục *Dĩ mật thuật cầu chi vi kính kỷ hà* dùng tỷ lệ **355/113** của *Tổ Xung Chi* (sai số dưới 0,0000003!).
+- **Mật thuật (dòng thô 1283–1292):** Mở rộng ngay mục *Dĩ mật thuật cầu chi vi kính kỷ hà* dùng tỷ lệ **22 / 7** (*nhân chu với 7 rồi chia 22*, tức 2.556,8025 / 22); tương tự ở bài *Viên tích cầu kính* (dòng thô 1840–1844) lấy diện tích nhân **14** chia **11** (chính là 4 / (22 / 7)!). Toàn văn có **0 lần** nhắc tỷ lệ *355 / 113* hay tên *Tổ Xung Chi*.
 
 ### Nhóm C — Bảng đối chứng thống kê mật độ chữ gốc trên toàn tệp 1.920 dòng
 
