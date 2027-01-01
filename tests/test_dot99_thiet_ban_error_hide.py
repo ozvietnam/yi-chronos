@@ -13,7 +13,7 @@ from api.main import app
 
 def test_thiet_ban_luan_dieu_van_hides_exception_details(caplog) -> None:
     client = TestClient(app)
-    caplog.set_level(logging.ERROR, logger="api.thiet_ban")
+    caplog.set_level(logging.WARNING, logger="api.thiet_ban")
     with (
         patch("api.auth.get_current_user", return_value={"user_id": 1, "role": "user"}),
         patch(
@@ -29,12 +29,13 @@ def test_thiet_ban_luan_dieu_van_hides_exception_details(caplog) -> None:
     assert "/Users/" not in resp.text
     assert "boom" not in resp.text
     assert resp.json().get("detail") == "Không thể luận điều văn lúc này."
-    assert any("Lỗi luận điều văn Thiết Bản (1 mục)" in r.getMessage() for r in caplog.records)
+    assert any("Lỗi luận điều văn Thiết Bản (1 mục, RuntimeError)" in r.getMessage() for r in caplog.records)
+    assert all(r.exc_info is None for r in caplog.records)
 
 
 def test_thiet_ban_helper_splits_400_validation_vs_500_hidden(caplog) -> None:
     client = TestClient(app)
-    caplog.set_level(logging.ERROR, logger="api.thiet_ban")
+    caplog.set_level(logging.WARNING, logger="api.thiet_ban")
     with patch(
         "engine.thiet_ban.bat_quai_gia_tac.truoc_sau_que",
         side_effect=ValueError("/Users/secret/bad-input.py"),
@@ -61,4 +62,5 @@ def test_thiet_ban_helper_splits_400_validation_vs_500_hidden(caplog) -> None:
     assert "/Users/" not in r500.text
     assert "internal" not in r500.text
     assert r500.json().get("detail") == "Không thể tính Tiền hậu quái lúc này."
-    assert any("Lỗi nội bộ Thiết Bản (Tiền hậu quái)" in r.getMessage() for r in caplog.records)
+    assert any("Lỗi nội bộ Thiết Bản (Tiền hậu quái, RuntimeError)" in r.getMessage() for r in caplog.records)
+    assert all(r.exc_info is None for r in caplog.records)
