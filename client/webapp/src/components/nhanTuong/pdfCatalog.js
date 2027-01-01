@@ -1,4 +1,4 @@
-// Danh mục tường minh 176 ấn phẩm PDF cổ điển công cộng (88 Á Đông · 88 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
+// Danh mục tường minh 178 ấn phẩm PDF cổ điển công cộng (89 Á Đông · 89 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
 export const PDF_CATALOG = [
   {
     "id": "nhan-tuong-linh-khu-ngu-sac-pd",
@@ -1055,5 +1055,17 @@ export const PDF_CATALOG = [
     "tradition": "tay",
     "title": "Izaak Walton · An Lạc (1897)",
     "sub": "8 tr A5 · Lòng yên giãn trán, biết đủ & học giữ yên tĩnh"
+  },
+  {
+    "id": "nhan-tuong-manh-tu-van-chuong-thuong-pd",
+    "tradition": "dong",
+    "title": "Mạnh Tử · Vạn Chương Thượng",
+    "sub": "8 tr A5 · 14/14 Mạnh Tử · Buông giận, hiểu ý & việc thật"
+  },
+  {
+    "id": "nhan-tuong-helps-1888-pd",
+    "tradition": "tay",
+    "title": "Arthur Helps · Ứng Xử (1888)",
+    "sub": "8 tr A5 · Tự hiểu mình, không vội phán & dịu dàng nâng đỡ"
   }
 ];
