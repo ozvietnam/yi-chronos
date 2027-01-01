@@ -24,7 +24,7 @@ async function loadPheMenh(force = false) {
   try {
     if (!force) {
       const cacheResp = await fetch(`/api/tu-vi/analyze/${encodeURIComponent(personKey)}/phe_menh`);
-      if (so !== phien) return;
+      if (so !== phien || personKey !== khoaNguoi()) return;
       if (cacheResp.ok) {
         let raw = null;
         try { raw = await cacheResp.json(); } catch { raw = null; }
@@ -32,7 +32,7 @@ async function loadPheMenh(force = false) {
       } else {
         ra = null;
       }
-      if (so !== phien) return;
+      if (so !== phien || personKey !== khoaNguoi()) return;
     }
     if (!ra || ra.status !== "ok" || force) {
       const postResp = await fetch("/api/tu-vi/analyze/phe_menh", {
@@ -40,11 +40,11 @@ async function loadPheMenh(force = false) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ person_key: personKey, force }),
       });
-      if (so !== phien) return;
+      if (so !== phien || personKey !== khoaNguoi()) return;
       let rawBody = null;
       try { rawBody = await postResp.json(); } catch { rawBody = null; }
       const body = asPlainObj(rawBody);
-      if (!postResp.ok || body?.status !== "ok") {
+      if (!postResp.ok || body?.status !== "ok" || !asPlainObj(body?.phe_menh)) {
         const msg = typeof body?.message === "string" ? body.message : "";
         ra = {
           error: (typeof body?.detail === "string" ? body.detail : null)
@@ -58,7 +58,7 @@ async function loadPheMenh(force = false) {
   } catch (e) {
     ra = { error: String(e?.message || e) };
   }
-  if (so !== phien) return;
+  if (so !== phien || personKey !== khoaNguoi()) return;
   pheMenh.value = ra;
   pheMenhLoading.value = false;
 }
