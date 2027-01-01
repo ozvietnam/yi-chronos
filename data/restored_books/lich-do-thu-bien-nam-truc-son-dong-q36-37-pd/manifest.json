@@ -1,0 +1,25 @@
+{
+  "book_id": "lich-do-thu-bien-nam-truc-son-dong-q36-37-pd",
+  "title_vi": "Đồ Thư Biên (Chương Hoàng · Quyển 36–37 · Nam Trực · Sơn Tây · Sơn Đông & Hà Nam)",
+  "title_orig": "Do Thu Bien Quyen 36 va 37 (Kham Dinh Tu Kho Toan Thu ban)",
+  "author": "Chương Hoàng (Minh Vạn Lịch)",
+  "author_vi": "Chương Hoàng (1527–1608, người Nam Xương · thu vào Khâm Định Tứ Khố Toàn Thư Tử bộ Loại thư)",
+  "era_vi": "Minh Vạn Lịch (1527–1608) · hiệu đính Tứ Khố Toàn Thư thời Càn Long",
+  "school": "phong_thuy",
+  "subject_id": "lich_phong_thuy",
+  "source_edition": "Khâm Định Tứ Khố Toàn Thư, Tử bộ, Loại thư loại — Quyển 36 (Nam Trực Lệ · Tam Ngô Thủy Lợi · Sơn Tây Tam Quan · Giải Trì) và Quyển 37 (Sơn Đông · Giao Lai Tân Hà · Hà Nam Trung Châu)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Đồ Thư Biên Quyển 36 và 37 của Chương Hoàng trên nguồn Tứ Khố sạch (lược bỏ sạch 42 thẻ chữ khuyết ảnh khắc mộc bản gồm 35 ở Q.36 + 7 ở Q.37 và chuyển nguyên 574 mục tiểu chú Tứ Khố thành cặp ngoặc đơn): 28.333 ký tự (28.332 chữ thuần + 1 ký tự xuống dòng ghép quyển) / 108 dòng / 27.008 chữ Hán thuộc bộ CJK chuẩn, mở rộng A và mở rộng B (2 mã hiếm vùng B là 2239E x4 và 248E5 x5). Bao quát Kim Lăng Lục Triều – Tam Ngô Tam Giang Ngũ Hồ, Tam Quan & Giải Trì Sơn Tây, Sơn Đông khẩn hoang 3 thăng/mẫu & Ngũ yếu hại, Hà Nam Tông Lộc & 5 phép quân bình điền phú. Tủ sách phong_thuy.",
+  "bytes_utf8": 28906
+}
