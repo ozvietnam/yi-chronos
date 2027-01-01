@@ -1,0 +1,23 @@
+{
+  "book_id": "ha-lac-chu-dich-bai-so-vuong-phu-chi-pd",
+  "title_vi": "Chu Dịch Bại Sơ (Tứ Khố Toàn Thư — 4 Quyển kèm Khảo Dị)",
+  "author_vi": "Vương Phu Chi (biểu tự Nhi Nông, hiệu Khương Trai, quê Hành Dương; bản Tứ Khố ghi Hán Dương)",
+  "era_vi": "Cuối Minh đầu Thanh (thế kỷ 17; Đề yếu 10/1781)",
+  "school": "ha_lac_hoang_cuc",
+  "subject_id": "ha_lac_hoang_cuc",
+  "source_edition": "Khâm Định Tứ Khố Toàn Thư (Văn Uyên Các), Kinh bộ 1, Dịch loại, 7 tệp",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Chu Dịch Bại Sơ (Văn Uyên Các Tứ Khố Toàn Thư, 7 tệp, 15.336 chữ Hán thuộc bộ CJK chuẩn và mở rộng A–G / 775 dòng ở 4 quyển chính văn sau tách 4/4 chân trang; cộng Khảo Dị 1.796/82, Đề yếu 422/28, gốc 00 54/18 đạt 17.608/903 sau tách; 17.645/909 trước tách): phản biện thực chứng Trần Đoàn 7, Kinh Phòng 6, Thiệu tử/Khang Tiết 8, Bản nghĩa 20, Tiên thiên 3, Hà Đồ 4, Lạc Thư 1, Vĩ thư 4, Thuyết Văn 22 (tập trung trọn ở Khảo Dị); ghi rõ lỗi chép quê quán Hán Dương thay vì Hành Dương. Kho PD ha_lac_hoang_cuc / ha_lac_hoang_cuc.",
+  "bytes_utf8": 27811
+}

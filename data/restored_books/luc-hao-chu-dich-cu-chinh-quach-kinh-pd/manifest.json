@@ -1,0 +1,23 @@
+{
+  "book_id": "luc-hao-chu-dich-cu-chinh-quach-kinh-pd",
+  "title_vi": "Chu Dịch Cử Chính (Tứ Khố Toàn Thư — 3 Quyển)",
+  "author_vi": "Quách Kinh (cựu đề đời Đường; Đề yếu Tứ Khố nghi sách đời Tống mượn danh)",
+  "era_vi": "Đời Tống nghi vấn mượn danh Đường (xuất hiện Thiên Thánh — Khánh Lịch; Đề yếu 10/1781)",
+  "school": "luc_hao",
+  "subject_id": "mai_hoa_luc_hao",
+  "source_edition": "Khâm Định Tứ Khố Toàn Thư (Văn Uyên Các), Kinh bộ 1, Dịch loại, 6 tệp",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Chu Dịch Cử Chính (Văn Uyên Các Tứ Khố Toàn Thư, 6 tệp, 9.896 chữ Hán thuộc bộ CJK chuẩn và mở rộng A–G / 546 dòng 3 quyển Thượng — Trung — Hạ sau tách 3/3 chân trang; 9.914/549 trước tách; trọn 6 tệp 10.741/606 sau tách thêm Lục Phí Trì ở Đề yếu): đối chiếu 3 con số 103 (Nguyên tự) / 135 (Triều Công Vũ) / 82 (Cẩn án thực đếm 26+35+21); phân tích 4 mũi phản biện nghi ngụy của Đề yếu 1781, 3 sửa đổi Chu Hy dung nạp (Khôn, Bí, Chấn) và phản bác của Vương Ứng Lân ở quẻ Lữ; Ngộ 129, Thoát 45, Chú 172 (dị thể), Âm 53 (dị thể). Kho PD mai_hoa_luc_hao / luc_hao.",
+  "bytes_utf8": 25258
+}
