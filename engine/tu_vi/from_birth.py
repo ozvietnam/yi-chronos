@@ -83,13 +83,14 @@ def normalize_aware_birth_local(birth_datetime_local: str, timezone: str = "Asia
     from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
     from core import doi_gio
 
-    raw = doi_gio.norm_iso_z(str(birth_datetime_local or "").strip().replace(" ", "T"))
+    clean = str(birth_datetime_local or "").strip()
+    raw = doi_gio.norm_iso_z(clean.replace(" ", "T"))
     try:
         parsed = _dt.fromisoformat(raw)
     except ValueError:
         return birth_datetime_local
     if parsed.tzinfo is None:
-        return birth_datetime_local
+        return clean
     tz_in = str(timezone or "").strip() or "Asia/Ho_Chi_Minh"
     tz_low = tz_in.lower()
     vn_alias = {
