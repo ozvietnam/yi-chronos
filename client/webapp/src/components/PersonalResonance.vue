@@ -241,7 +241,7 @@ async function runCompareBasic() {
     <div class="calendar-tool">
       <div class="panel-title">
         <span>So sánh cơ bản + báo cáo</span>
-        <small>chưa tuyệt đối</small>
+        <small>mang tính tham khảo</small>
       </div>
       <button class="primary-button" type="button" @click="runCompareBasic">Chạy so sánh cơ bản</button>
       <div v-if="compareResult" class="compare-result">

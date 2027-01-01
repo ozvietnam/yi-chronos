@@ -62,7 +62,7 @@ watch(
   <section class="panel feedback-panel">
     <div class="panel-title">
       <span>Phản hồi</span>
-      <small>Dữ liệu cho trí tuệ</small>
+      <small>Ghi nhận để đối chiếu</small>
     </div>
     <p class="prompt-text">
       {{ prompt?.prompt_text || "Nhập ngày giờ sinh để tạo mốc cần kiểm chứng." }}

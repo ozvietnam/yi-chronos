@@ -15,6 +15,7 @@ KIỂM: ví dụ README repo — sinh 1924-06-15 16:00 nam, hỏi 2025-04-20 10:
 from __future__ import annotations
 
 import json
+import re
 import sqlite3
 import unicodedata
 from pathlib import Path
@@ -40,6 +41,11 @@ def _tables() -> dict:
 #  • 卦中取数 / 八卦滚 (图解-native, cặp kiểm 图解)                    → '图解'
 _CORPUS_DB = ("thiet-ban-than-so", "thiet-ban-than-so-tujie")
 _CORPUS_TUJIE = ("thiet-ban-than-so-tujie", "thiet-ban-than-so")
+_ZH_PUNCT_RE = re.compile(r"[\s，。、；：！？,.;:!?\-—()（）「」『』·]+")
+
+
+def _norm_zh_match(text: str | None) -> str:
+    return _ZH_PUNCT_RE.sub("", unicodedata.normalize("NFC", text or ""))
 
 
 def tra_dieu_van(seq_no: int, prefer_tujie: bool = False) -> dict | None:
@@ -48,18 +54,34 @@ def tra_dieu_van(seq_no: int, prefer_tujie: bool = False) -> dict | None:
     prefer_tujie=False (mặc định, phái repo) → DB trước, 图解 fallback.
     prefer_tujie=True (phép 图解: 卦中/八卦滚) → 图解 trước, DB fallback.
     Số nào bản đứng trước để trống (zh rỗng) thì lấy bản sau, `nguon` nói rõ là bản nào.
+    Nếu bản đứng trước có `zh` nhưng thiếu `vi`, chỉ mượn `vi` của bản kia khi nguyên văn
+    `zh` sau chuẩn hóa dấu câu/khoảng trắng khớp tuyệt đối (giữ nghiêm Iron Rule #3).
     Trả thêm `nguon` + `do_tin` (seq_confidence) + `age_marks`."""
     if not _DB_PATH.exists():
         return None
+    corpora = _CORPUS_TUJIE if prefer_tujie else _CORPUS_DB
     c = sqlite3.connect(f"{_DB_PATH.resolve().as_uri()}?mode=ro", uri=True)
     try:
-        for corpus in (_CORPUS_TUJIE if prefer_tujie else _CORPUS_DB):
+        for idx, corpus in enumerate(corpora):
             row = c.execute(
                 "SELECT volume, seq_no, zh, vi, seq_confidence, age_marks_raw "
                 "FROM tabular_verses WHERE book_corpus_id=? AND seq_no=? "
                 "AND zh <> '' LIMIT 1", (corpus, seq_no)).fetchone()   # zh rỗng = sách để trống số này
             if row:
-                return {"so": row[1], "volume": row[0], "zh": row[2], "vi": row[3],
+                vi = row[3]
+                if not (isinstance(vi, str) and vi.strip()):
+                    norm_primary = _norm_zh_match(row[2])
+                    if norm_primary:
+                        other = corpora[1 - idx]
+                        alt = c.execute(
+                            "SELECT zh, vi FROM tabular_verses "
+                            "WHERE book_corpus_id=? AND seq_no=? "
+                            "AND vi IS NOT NULL AND trim(vi) <> '' LIMIT 1",
+                            (other, seq_no),
+                        ).fetchone()
+                        if alt and _norm_zh_match(alt[0]) == norm_primary:
+                            vi = alt[1]
+                return {"so": row[1], "volume": row[0], "zh": row[2], "vi": vi,
                         "nguon": "图解" if corpus.endswith("tujie") else "DB-邵乙",
                         "do_tin": row[4], "age_marks": row[5]}
     except sqlite3.OperationalError as exc:
