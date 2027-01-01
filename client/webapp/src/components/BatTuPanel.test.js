@@ -852,6 +852,7 @@ describe("BatTuPanel: năm mục đời sống", () => {
         const holPayload = {
           holistic: {
             gio_mat_troi_that: { summary_vi: "Giờ Mặt Trời thật giữ nguyên khung giờ Thìn." },
+            combo_checks: { summary_vi: "Tổ hợp có cặp trụ liền kề kéo ngược nhau — nên giữ nhịp nghỉ rõ." },
             hinh_tuong_mua: {
               title_vi: "Sông lớn ra biển vào giữa hè nắng gắt cần mạch ngầm nửa đêm tiếp sức để dòng không cạn",
               scene_vi: "Giữa hè nắng đỉnh, cần khoảng nghỉ sâu để nạp lại nội lực.",
@@ -890,6 +891,7 @@ describe("BatTuPanel: năm mục đời sống", () => {
       expect(box.textContent).toContain("mạch ngầm nửa đêm");
       expect(box.textContent).toContain("Trạm thủy điện cao áp nắng đứng");
       expect(box.textContent).toContain("Giờ Mặt Trời thật giữ nguyên khung giờ Thìn.");
+      expect(box.textContent).toContain("Tổ hợp 4 trụ:");
     } finally {
       a.unmount();
       h.remove();

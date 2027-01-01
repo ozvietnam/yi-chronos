@@ -746,6 +746,9 @@ const doiGio1943Note = computed(() => {
           <p v-if="holisticData?.gio_mat_troi_that?.summary_vi" class="bt-img-solar">
             <strong>Giờ Mặt Trời thật:</strong> {{ holisticData.gio_mat_troi_that.summary_vi }}
           </p>
+          <p v-if="holisticData?.combo_checks?.summary_vi" class="bt-img-combos" data-test="battu-combo-checks">
+            <strong>Tổ hợp 4 trụ:</strong> {{ holisticData.combo_checks.summary_vi }}
+          </p>
           <div v-if="threeBridge" class="bt-three-bridge" data-test="battu-three-bridge">
             <p v-if="threeBridge.chu_dich?.full_name_vi" class="bt-img-iching">
               <strong>Chu Dịch (quẻ tháng):</strong>{{ ' ' }}<span v-if="threeBridge.chu_dich.symbol">{{ threeBridge.chu_dich.symbol }}{{ ' ' }}</span>{{ threeBridge.chu_dich.full_name_vi }}<template v-if="threeBridge.chu_dich.lesson_vi"> — {{ threeBridge.chu_dich.lesson_vi }}</template>

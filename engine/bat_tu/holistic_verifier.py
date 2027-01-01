@@ -18,7 +18,7 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from core import doi_gio
 
-from .constants import EARTHLY_BRANCHES, ELEMENT_CONTROLS, ELEMENT_GENERATES, FIVE_ELEMENTS, STEM_ELEMENT
+from .constants import EARTHLY_BRANCHES, ELEMENT_CONTROLS, ELEMENT_GENERATES, FIVE_ELEMENTS, STEM_ELEMENT, STEM_POLARITY
 from .do_vuong import TANG_CAN_DO
 from .luu_nien import LUC_HOP, LUC_XUNG
 from .thap_than import thap_than_of
@@ -400,6 +400,145 @@ def separate_talent_spectrum(pillars: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+_TAM_HOP_FRAMES: tuple[tuple[frozenset[str], str, str], ...] = (
+    (frozenset({"Thân", "Tý", "Thìn"}), "thủy", "Thân–Tý–Thìn"),
+    (frozenset({"Hợi", "Mão", "Mùi"}), "mộc", "Hợi–Mão–Mùi"),
+    (frozenset({"Dần", "Ngọ", "Tuất"}), "hỏa", "Dần–Ngọ–Tuất"),
+    (frozenset({"Tỵ", "Dậu", "Sửu"}), "kim", "Tỵ–Dậu–Sửu"),
+)
+
+_TAM_HOI_FRAMES: tuple[tuple[frozenset[str], str, str], ...] = (
+    (frozenset({"Dần", "Mão", "Thìn"}), "mộc", "Dần–Mão–Thìn (mùa Xuân)"),
+    (frozenset({"Tỵ", "Ngọ", "Mùi"}), "hỏa", "Tỵ–Ngọ–Mùi (mùa Hạ)"),
+    (frozenset({"Thân", "Dậu", "Tuất"}), "kim", "Thân–Dậu–Tuất (mùa Thu)"),
+    (frozenset({"Hợi", "Tý", "Sửu"}), "thủy", "Hợi–Tý–Sửu (mùa Đông)"),
+)
+
+_CARDINAL_BRANCHES: frozenset[str] = frozenset({"Tý", "Mão", "Ngọ", "Dậu"})
+
+
+def evaluate_global_combos(pillars: dict[str, Any]) -> dict[str, Any]:
+    """Kiểm chứng tổ hợp toàn cục trên trọn 4 trụ chống Đoạn kiến (`decisions/0052–0054`)."""
+    norm = _normalize_pillars(pillars)
+    branches = [norm[p][1] for p in CAC_TRU]
+    branch_set = set(branches)
+    stems = [norm[p][0] for p in CAC_TRU]
+
+    tam_hop: list[dict[str, str]] = []
+    full_hop_sets: list[frozenset[str]] = []
+    for trio, el, label in _TAM_HOP_FRAMES:
+        if trio.issubset(branch_set):
+            tam_hop.append({"label": label, "element": el, "element_vi": _ELEMENT_VI[el]})
+            full_hop_sets.append(trio)
+
+    tam_hoi: list[dict[str, str]] = []
+    for trio, el, label in _TAM_HOI_FRAMES:
+        if trio.issubset(branch_set):
+            tam_hoi.append({"label": label, "element": el, "element_vi": _ELEMENT_VI[el]})
+
+    ban_tam_hop: list[dict[str, str]] = []
+    for trio, el, label in _TAM_HOP_FRAMES:
+        if trio in full_hop_sets:
+            continue
+        common = sorted(trio & branch_set)
+        if len(common) == 2 and (set(common) & _CARDINAL_BRANCHES):
+            ban_tam_hop.append(
+                {"label": "–".join(common), "element": el, "element_vi": _ELEMENT_VI[el], "full_frame": label}
+            )
+
+    pos_idx = {p: i for i, p in enumerate(CAC_TRU)}
+    adjacent_clashes: list[str] = []
+    non_adjacent_clashes: list[str] = []
+    for p1, p2 in combinations(CAC_TRU, 2):
+        b1, b2 = norm[p1][1], norm[p2][1]
+        if frozenset({b1, b2}) in LUC_XUNG:
+            desc = f"{TEN_TRU_VI[p1]}–{TEN_TRU_VI[p2]} ({b1}–{b2})"
+            if abs(pos_idx[p1] - pos_idx[p2]) == 1:
+                adjacent_clashes.append(desc)
+            else:
+                non_adjacent_clashes.append(desc)
+
+    pillar_pairs: dict[str, list[str]] = {}
+    for p in CAC_TRU:
+        key = f"{norm[p][0]} {norm[p][1]}"
+        pillar_pairs.setdefault(key, []).append(TEN_TRU_VI[p])
+    repeated_pillars = [
+        {"pillar": gz, "positions": pos_list}
+        for gz, pos_list in pillar_pairs.items()
+        if len(pos_list) >= 2
+    ]
+
+    duong_count = sum(1 for s in stems if STEM_POLARITY.get(s) == "dương")
+    am_count = len(stems) - duong_count
+    if duong_count == 4:
+        pure_polarity = "thuần_dương"
+        pol_label = "Nghiêng hẳn nhịp chủ động – hướng ngoại (4/4 thiên can dương; chiếm 12,5% lá tự nhiên)"
+    elif am_count == 4:
+        pure_polarity = "thuần_âm"
+        pol_label = "Nghiêng hẳn nhịp quan sát – hướng nội (4/4 thiên can âm; chiếm 12,5% lá tự nhiên)"
+    else:
+        pure_polarity = None
+        pol_label = f"Nhịp đan xen {duong_count} chủ động / {am_count} trầm lắng"
+
+    signals_vi: list[str] = []
+    classical_notes: list[str] = []
+    if tam_hop:
+        els = ", ".join(x["element_vi"] for x in tam_hop)
+        signals_vi.append(f"Có tổ hợp 3 chi hội tụ hiếm về hành {els} (chỉ gặp ở 4,9% lá tự nhiên).")
+        classical_notes.extend(f"Tam Hợp: {x['label']} → {x['element_vi']}" for x in tam_hop)
+    if tam_hoi:
+        els = ", ".join(x["element_vi"] for x in tam_hoi)
+        signals_vi.append(f"Có tổ hợp 3 tháng cùng mùa hội tụ về hành {els} (khí mùa rất đồng nhất).")
+        classical_notes.extend(f"Tam Hội: {x['label']} → {x['element_vi']}" for x in tam_hoi)
+    if ban_tam_hop:
+        els = ", ".join(x["element_vi"] for x in ban_tam_hop)
+        signals_vi.append(f"Có cặp cộng hưởng một nửa hướng về hành {els} (cần đọc cùng các trụ còn lại).")
+        classical_notes.extend(f"Bán Tam Hợp: {x['label']} ({x['element_vi']})" for x in ban_tam_hop)
+    if adjacent_clashes:
+        signals_vi.append(
+            f"Có {len(adjacent_clashes)} cặp trụ liền kề kéo ngược nhau (nền chung gặp ở 23,0% lá tự nhiên)."
+        )
+        classical_notes.extend(f"Lục Xung liền kề: {d}" for d in adjacent_clashes)
+    if non_adjacent_clashes:
+        signals_vi.append(f"Có {len(non_adjacent_clashes)} cặp trụ ở xa đối nghịch nhẹ (tác động mềm hơn liền kề).")
+        classical_notes.extend(f"Lục Xung cách trụ: {d}" for d in non_adjacent_clashes)
+    if repeated_pillars:
+        desc = ", ".join(f"{r['pillar']} ({' & '.join(r['positions'])})" for r in repeated_pillars)
+        signals_vi.append(f"Có cặp trụ lặp y nguyên ({desc}) — dễ lặp mô-típ thói quen qua các giai đoạn.")
+        classical_notes.extend(f"Phục Ngâm: {r['pillar']} ({'–'.join(r['positions'])})" for r in repeated_pillars)
+    signals_vi.append(pol_label + ".")
+
+    if tam_hop or tam_hoi:
+        summary_vi = "Tổ hợp toàn cục có mạch hội tụ 3 trụ rõ nét — tránh tách lẻ từng chữ khi đọc."
+    elif adjacent_clashes and repeated_pillars:
+        summary_vi = "Tổ hợp có cả lực kéo liền kề lẫn nhịp lặp giữa các trụ — nên giữ nhịp nghỉ và ranh việc rõ."
+    elif adjacent_clashes:
+        summary_vi = "Tổ hợp có cặp trụ liền kề kéo ngược nhau — dễ đổi hướng nhanh, cần điểm tựa ổn định."
+    elif repeated_pillars:
+        summary_vi = "Tổ hợp có trụ lặp nguyên — xu hướng tính cách nhất quán nhưng dễ cứng lối cũ."
+    else:
+        summary_vi = "Tổ hợp 4 trụ phân bố khá êm, không dồn cực về một phía hay xung gắt liền kề."
+
+    return {
+        "tam_hop": tam_hop,
+        "tam_hoi": tam_hoi,
+        "ban_tam_hop": ban_tam_hop,
+        "adjacent_clashes": adjacent_clashes,
+        "non_adjacent_clashes": non_adjacent_clashes,
+        "repeated_pillars": repeated_pillars,
+        "polarity_balance": {
+            "duong_count": duong_count,
+            "am_count": am_count,
+            "pure_polarity": pure_polarity,
+            "label_vi": pol_label,
+        },
+        "summary_vi": summary_vi,
+        "signals_vi": signals_vi,
+        "classical_terms_tier3": classical_notes,
+        "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+    }
+
+
 def verify_holistic_bat_tu(
     pillars: dict[str, Any],
     *,
@@ -408,8 +547,9 @@ def verify_holistic_bat_tu(
     lon_deg: float = 105.85,
     std_meridian_deg: float | None = None,
     do_vuong_info: dict[str, Any] | None = None,
+    include_imagery: bool = True,
 ) -> dict[str, Any]:
-    """Chạy trọn 3 lớp kiểm chứng toàn cục chống Đoạn kiến (`decisions/0052`)."""
+    """Chạy trọn bộ kiểm chứng toàn cục chống Đoạn kiến (`decisions/0052–0055`)."""
     parsed_dt: datetime | None = None
     if birth_datetime_local is not None:
         if isinstance(birth_datetime_local, datetime):
@@ -432,17 +572,29 @@ def verify_holistic_bat_tu(
     )
     thanh_troc = compute_thanh_troc(pillars, do_vuong_info=do_vuong_info)
     talent = separate_talent_spectrum(pillars)
+    combos = evaluate_global_combos(pillars)
+
+    norm = _normalize_pillars(pillars)
+    day_stem, month_branch = norm["day"][0], norm["month"][1]
+    hinh_tuong_mua = None
+    cau_noi_ba_mon = None
+    if include_imagery:
+        from .seasonal_bridges import get_seasonal_bridge
+        from .seasonal_imagery import get_seasonal_imagery
+        hinh_tuong_mua = get_seasonal_imagery(day_stem, month_branch)
+        cau_noi_ba_mon = get_seasonal_bridge(day_stem, month_branch)
 
     tier1_headline = (
         f"Bức tranh tổng thể: {thanh_troc['label_vi'].split(' (')[0]} · "
         f"nét nổi bật: {talent['primary_style_vi']} & {talent['secondary_style_vi']}."
     )
-    tier1_lines = [tier1_headline, *thanh_troc["signals_vi"]]
+    tier1_lines = [tier1_headline, *thanh_troc["signals_vi"], combos["summary_vi"]]
     if solar is not None:
         tier1_lines.append(solar["summary_vi"])
 
-    return {
+    out: dict[str, Any] = {
         "schema_version": "holistic_verifier_v1",
+        "verifier_revision": 2,
         "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
         "anti_doan_kien_note": _ANTI_DOAN_KIEN_NOTE,
         "tier1_plain_vi": {
@@ -456,9 +608,16 @@ def verify_holistic_bat_tu(
         "tier3_classical": {
             "sources": ["Trích Thiên Tủy (phạm vi công cộng)", "Tam Mệnh Thông Hội (phạm vi công cộng)"],
             "thanh_troc_notes": thanh_troc["classical_terms_tier3"],
+            "combo_notes": combos["classical_terms_tier3"],
             "talent_term_map": {ax["label_vi"]: ax["classical_terms"] for ax in talent["axes"]},
         },
         "gio_mat_troi_that": solar,
         "thanh_troc": thanh_troc,
         "pho_tai_nang": talent,
+        "combo_checks": combos,
     }
+    if hinh_tuong_mua is not None:
+        out["hinh_tuong_mua"] = hinh_tuong_mua
+    if cau_noi_ba_mon is not None:
+        out["cau_noi_ba_mon"] = cau_noi_ba_mon
+    return out
