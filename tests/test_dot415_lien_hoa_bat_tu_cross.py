@@ -17,6 +17,13 @@ def test_cross_check_attaches_dai_van_and_dung_than_relation() -> None:
     assert dv["ta_plain"] is not None
     assert dv["dung_than_role_plain"]["code"] == "dung"
     assert dv["ta_vs_dung_than"]["summary_vi"]
+    assert dv["ta_vs_dung_than"]["code"] != "unknown"
+    assert dv["current_dai_van"] is not None
+    # Phải tự suy stem_element / branch_element từ stem / branch trên lá cast_bat_tu thật (dai_van.py không xuất sẵn).
+    assert dv["current_dai_van"]["stem_element"] in {"kim", "mộc", "thủy", "hỏa", "thổ"}
+    assert dv["current_dai_van"]["branch_element"] in {"kim", "mộc", "thủy", "hỏa", "thổ"}
+    assert dv["current_dai_van"]["ta_vs_stem"]["code"] != "unknown"
+    assert dv["current_dai_van"]["ta_vs_branch"]["code"] != "unknown"
     assert res["branch_interactions"]["cast_pillars"] is None
     assert res["branch_interactions"]["count"] == 0
 

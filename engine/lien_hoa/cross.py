@@ -12,6 +12,12 @@ from __future__ import annotations
 from typing import Any
 
 from core.chronos import calculate_chronos_state
+from engine.bat_tu.constants import (
+    BRANCH_ELEMENT,
+    ELEMENT_CONTROLS,
+    ELEMENT_GENERATES,
+    STEM_ELEMENT,
+)
 from engine.bat_tu.dung_than_plain import dung_than_role_plain_pair
 from engine.bat_tu.luu_nien import LUC_HAI, LUC_XUNG, TAM_HINH_GROUPS, TU_HINH, TUONG_HINH
 from engine.bat_tu.ngu_hanh_plain import ngu_hanh_plain_pair, ngu_hanh_relation
@@ -19,8 +25,6 @@ from engine.bat_tu.ngu_hanh_plain import ngu_hanh_plain_pair, ngu_hanh_relation
 from .cast import LienHoaSpread
 
 METHOD_ID = "lien_hoa_bat_tu_cross_v1"
-_SINH = {"mộc": "hỏa", "hỏa": "thổ", "thổ": "kim", "kim": "thủy", "thủy": "mộc"}
-_KHAC = {"mộc": "thổ", "thổ": "thủy", "thủy": "hỏa", "hỏa": "kim", "kim": "mộc"}
 _POS_VI = {"year": "trụ năm", "month": "trụ tháng", "day": "trụ ngày", "hour": "trụ giờ"}
 
 
@@ -34,13 +38,13 @@ def _el_relation_vi(src: str, dst: str) -> tuple[str, str]:
         return "unknown", "Chưa đủ dữ liệu hành để đối chiếu."
     if src == dst:
         return "dong_hanh", f"Đồng hành ({src.title()}–{dst.title()}): dễ cộng hưởng cùng nhịp."
-    if _SINH.get(src) == dst:
+    if ELEMENT_GENERATES.get(src) == dst:
         return "sinh_ra", f"{src.title()} sinh {dst.title()}: mạch hỗ trợ thuận chiều."
-    if _SINH.get(dst) == src:
+    if ELEMENT_GENERATES.get(dst) == src:
         return "duoc_sinh", f"{dst.title()} sinh {src.title()}: được nguồn ngoài nâng đỡ."
-    if _KHAC.get(src) == dst:
+    if ELEMENT_CONTROLS.get(src) == dst:
         return "khac_ra", f"{src.title()} chế {dst.title()}: cần cân nhắc sức tiêu hao khi đẩy nhanh."
-    if _KHAC.get(dst) == src:
+    if ELEMENT_CONTROLS.get(dst) == src:
         return "bi_khac", f"{dst.title()} chế {src.title()}: có lực cản ngược, nên kiểm chứng kỹ nhịp bước."
     return "unknown", "Chưa đủ dữ liệu hành để đối chiếu."
 
@@ -81,8 +85,16 @@ def cross_check_lien_hoa_bat_tu(
     cur_dv = dv_obj.get("current_dai_van") if isinstance(dv_obj.get("current_dai_van"), dict) else None
 
     dt_code, dt_vi = _el_relation_vi(ta_el, dt_el)
-    dv_stem_el = _norm_el(cur_dv.get("stem_element")) if cur_dv else ""
-    dv_branch_el = _norm_el(cur_dv.get("branch_element")) if cur_dv else ""
+    dv_stem_el = (
+        _norm_el(cur_dv.get("stem_element") or STEM_ELEMENT.get(str(cur_dv.get("stem") or ""), ""))
+        if cur_dv
+        else ""
+    )
+    dv_branch_el = (
+        _norm_el(cur_dv.get("branch_element") or BRANCH_ELEMENT.get(str(cur_dv.get("branch") or ""), ""))
+        if cur_dv
+        else ""
+    )
     dv_stem_code, dv_stem_vi = _el_relation_vi(ta_el, dv_stem_el) if cur_dv else ("unknown", "")
     dv_branch_code, dv_branch_vi = _el_relation_vi(ta_el, dv_branch_el) if cur_dv else ("unknown", "")
 
@@ -94,12 +106,18 @@ def cross_check_lien_hoa_bat_tu(
         "ta_vs_dung_than": {
             "code": dt_code,
             "summary_vi": dt_vi,
-            "relation_plain": ngu_hanh_relation(ta_el, dt_el) if (ta_el and dt_el) else None,
+            "relation_plain": (
+                (ngu_hanh_relation(ta_el, dt_el) or ngu_hanh_relation(dt_el, ta_el))
+                if (ta_el and dt_el)
+                else None
+            ),
         },
         "current_dai_van": (
             {
                 "stem": cur_dv.get("stem"),
                 "branch": cur_dv.get("branch"),
+                "stem_element": dv_stem_el or None,
+                "branch_element": dv_branch_el or None,
                 "start_age": cur_dv.get("start_age"),
                 "end_age": cur_dv.get("end_age"),
                 "ta_vs_stem": {"code": dv_stem_code, "summary_vi": dv_stem_vi},
@@ -111,11 +129,9 @@ def cross_check_lien_hoa_bat_tu(
     }
 
     # ─── #23: Kiểm tra Xung / Hình / Hại gốc ↔ ngày–giờ gieo quẻ ────────────
-    strength = (
-        (bat_tu_chart.get("ngu_hanh") or {}).get("day_master_assessment", {}).get("strength_tag", "")
-        if isinstance(bat_tu_chart.get("ngu_hanh"), dict)
-        else ""
-    )
+    nh_obj = bat_tu_chart.get("ngu_hanh")
+    dma_obj = nh_obj.get("day_master_assessment") if isinstance(nh_obj, dict) else None
+    strength = dma_obj.get("strength_tag", "") if isinstance(dma_obj, dict) else ""
     day_master_weak = strength in ("weak", "very_weak")
 
     interactions: list[dict[str, str]] = []
