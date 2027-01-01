@@ -1,10 +1,12 @@
 import { describe, expect, it } from "vitest";
 import MAU from "../components/__fixtures__/batTuMau.json";
 import {
+  CACH_CUC_DUAL_METAPHOR_VI,
   DAY_MASTER_METAPHOR_VI,
   DUNG_THAN_PLAIN_LABELS,
   THAP_THAN_PLAIN_VI,
   buildPlainBatTuSummary,
+  cachCucDualMetaphor,
   computeFiveAxisPlainSpectrum,
   plainBalanceLine,
   plainThapThan,
@@ -84,5 +86,41 @@ describe("batTuPlainVi (ADR-0052 Tầng 1 đời thường)", () => {
     expect(plainBalanceLine({ strength_tag: "weak", ty_le_phe_minh: -5 })).toContain("khoảng 0%");
     expect(plainBalanceLine({ strength_tag: "strong", ty_le_phe_minh: 105 })).toContain("khoảng 100%");
     expect(plainBalanceLine({ ty_le_phe_minh: Number.NaN })).toBe("");
+  });
+
+  it("CACH_CUC_DUAL_METAPHOR_VI và cachCucDualMetaphor bao phủ đủ 10 cách phổ thông + biến thể, sạch ẩn dụ phong kiến", () => {
+    const backendLabels = [
+      "Chính Quan cách (正官格)",
+      "Thất Sát cách (七殺格)",
+      "Chính Tài cách (正財格)",
+      "Thiên Tài cách (偏財格)",
+      "Thực Thần cách (食神格)",
+      "Thương Quan cách (傷官格)",
+      "Chính Ấn cách (正印格)",
+      "Thiên Ấn cách (偏印格)",
+      "Kiến Lộc cách (建祿格)",
+      "Kình Dương cách (羊刃格)",
+      "Nguyệt Nhẫn cách",
+      "Dương Nhẫn cách",
+    ];
+    for (const label of backendLabels) {
+      const m = cachCucDualMetaphor(label);
+      expect(m, label).not.toBeNull();
+      expect(m.plainTitle.length, label).toBeGreaterThan(8);
+      expect(m.nature.length, label).toBeGreaterThan(10);
+      expect(m.modern.length, label).toBeGreaterThan(10);
+      expect(m.cue.length, label).toBeGreaterThan(10);
+    }
+
+    const joined = JSON.stringify(CACH_CUC_DUAL_METAPHOR_VI);
+    expect(joined).not.toMatch(/quan lại|vua chúa|phong kiến|thái giám|quân thần|nô tì|hầu tước|công khanh/i);
+    expect(joined).not.toMatch(/giàu sang|nghèo khổ|đại phú|đại quý|yểu mệnh|phát tài|mệnh tốt|mệnh xấu/i);
+    expect(joined).not.toMatch(/Thiệu Vĩ Hoa|Xuân Cang|Dự đoán theo Tứ trụ/i);
+
+    expect(cachCucDualMetaphor(MAU.bat_tu_state.cach_cuc.cach_name)?.key).toBe("Thất Sát");
+    expect(cachCucDualMetaphor("Kình Dương cách (羊刃格)")?.key).toBe("Kình Dương");
+    expect(cachCucDualMetaphor("")).toBeNull();
+    expect(cachCucDualMetaphor(null)).toBeNull();
+    expect(cachCucDualMetaphor("Cách chưa biết")).toBeNull();
   });
 });
