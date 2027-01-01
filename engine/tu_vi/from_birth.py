@@ -11,8 +11,11 @@ luận THIẾU lá số Tử Vi. Helper này khắc phục triệt để.
 """
 from __future__ import annotations
 
+import re
 from datetime import datetime as _dt
 from typing import Optional
+
+_ISO_Z_RE = re.compile(r"^\d{4}-\d{2}-\d{2}[Tt ]\d{2}:\d{2}(?::\d{2}(?:[.,]\d+)?)?[Zz]$")
 
 # Giờ 0..23 → địa chi. (23h "早子時" → Tý của ngày mới đã được solar_to_lunar xử lý ở
 # bước chuyển âm lịch; bảng này chỉ map giờ→chi.)
@@ -84,7 +87,7 @@ def normalize_aware_birth_local(birth_datetime_local: str, timezone: str = "Asia
     from core import doi_gio
 
     raw = str(birth_datetime_local or "").strip().replace(" ", "T")
-    if raw.endswith(("Z", "z")):
+    if _ISO_Z_RE.fullmatch(raw):
         raw = raw[:-1] + "+00:00"
     try:
         parsed = _dt.fromisoformat(raw)
@@ -92,7 +95,7 @@ def normalize_aware_birth_local(birth_datetime_local: str, timezone: str = "Asia
         return birth_datetime_local
     if parsed.tzinfo is None:
         return birth_datetime_local
-    tz_in = str(timezone or "Asia/Ho_Chi_Minh").strip()
+    tz_in = str(timezone or "").strip() or "Asia/Ho_Chi_Minh"
     tz_low = tz_in.lower()
     vn_alias = {
         "asia/ho_chi_minh": "Asia/Ho_Chi_Minh",

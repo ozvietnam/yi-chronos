@@ -122,5 +122,9 @@ def test_historical_vn_aware_utc_matches_doi_gio_zero_regression() -> None:
 def test_naive_and_invalid_timezone_edge_cases() -> None:
     assert normalize_aware_birth_local("1990-08-14", "Asia/Ho_Chi_Minh") == "1990-08-14"
     assert normalize_aware_birth_local("1990-08-14 10:30", "Asia/Ho_Chi_Minh") == "1990-08-14 10:30"
+    assert normalize_aware_birth_local("1990-08-14T03:50:00z", "   ") == "1990-08-14T10:50:00"
+    assert normalize_aware_birth_local("1990-08-14T03:50:00,123456z", "Asia/Ho_Chi_Minh") == "1990-08-14T10:50:00"
+    for bad in ("1990-08-14T03:50:00zz", "1990-08-14T03:50:00 z", "1990-08-14z", "1990-08-14Z"):
+        assert normalize_aware_birth_local(bad, "Asia/Ho_Chi_Minh") == bad
     with pytest.raises(ValueError):
         normalize_aware_birth_local("1990-08-14T03:50Z", "Invalid/Zone")
