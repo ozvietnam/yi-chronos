@@ -13,7 +13,7 @@ from engine.yi_library import restored_books, unified_catalog
 
 _ROOT = Path(__file__).resolve().parents[1]
 _CJK_RE = re.compile(
-    r"[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uac00-\ud7af\ue000-\uf8ff\U00020000-\U000323af\U0001d300-\U0001d35f]"
+    r"[\u2e80-\u2eff\u2ff0-\u2fff\u3000-\u303f\u31c0-\u31ef\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uac00-\ud7af\ue000-\uf8ff\U00020000-\U000323af\U0001d300-\U0001d35f]"
 )
 _CAMPBELL_RE = re.compile(r"campbell|your[-_ ]days[-_ ]are[-_ ]numbered", re.IGNORECASE)
 _DEV_LEAK_RE = re.compile(
@@ -70,6 +70,7 @@ def test_w179_pd_yunqi_and_tsb106_107() -> None:
         mf_text = manifest_path.read_text(encoding="utf-8")
         manifest = json.loads(mf_text)
         assert not _CJK_RE.search(mf_text), (bid, _CJK_RE.findall(mf_text)[:5])
+        assert _SAFETY_RE.search(mf_text) is None, bid
         assert manifest.get("school") == expected_school, (bid, manifest.get("school"))
         resolved = unified_catalog.resolve_subject(bid, school_hint=expected_school)
         assert resolved["subject_id"] == expected_subj, (bid, resolved["subject_id"])
@@ -135,6 +136,12 @@ def test_w179_pd_yunqi_and_tsb106_107() -> None:
                 last_line = before_hr[-1] if before_hr else ""
                 assert not _BAD_PAGE_END_RE.search(last_line), (bid, pno, last_line)
 
+        assert "`" not in md_text, bid
+        emph = restored_books._apply_emphasis_linear(md_text)
+        assert "*" not in emph, bid
+        html = restored_books._markdown_to_safe_pdf_html(manifest["title_vi"], "", md_text)
+        assert not any(t in html for t in ("<em></em>", "<strong></strong>", "<p></p>")), bid
+
         r_c = client.get(f"/api/library/restored-books/{bid}/content")
         assert r_c.status_code == 200, (bid, r_c.text)
         assert r_c.json().get("content_md") == md_text, bid
@@ -189,14 +196,25 @@ def test_w179_domain_accuracy_and_scholarly_notes() -> None:
         "Thái Ất Thiên Phù",
         "Nam Chính",
         "Thủ Túc Kinh",
-        "Hổ Nguyên",
+        "Hồ Nguyên",
+        "Thiền Uyên",
+        "Tiêu Hồng",
+        "14 thẻ bản khắc",
+        "3887",
+        "2 năm trong 6 năm Mậu",
         "Tân Dậu",
         "Thích Pháp Luận",
         "Bản Bệnh Luận",
         "Thi Quyết",
         "Tiểu Kim Đan",
+        "hàm kim noãn dụng",
+        "Phế Du",
+        "Địa Hộ ngôi Tốn",
     ):
         assert req in yq, f"Missing marker in Vận Khí Luận Áo: {req}"
+    assert "\u25a1" not in yq
+    for bad in ("Hổ Nguyên", "Đan Uyên", "Tiêu Hoành", "3887 chữ Quỳ", "3887 *Quỳ*", "14 Vị Trí Húy Tự", "1 thẻ húy tự", "2 lần thẻ húy", "Thái Xuyên", "Phế Kinh", "nhãn kim", "Đăc biệt"):
+        assert bad not in yq, f"Unexpected stale marker in Vận Khí Luận Áo: {bad}"
 
     tsb = (
         _ROOT
@@ -213,7 +231,7 @@ def test_w179_domain_accuracy_and_scholarly_notes() -> None:
         "10.437",
         "10.644",
         "10.351",
-        "15 vị trí thẻ húy tự",
+        "15 thẻ bản khắc",
         "Hương Ẩm Tửu",
         "Hoàng Triều Đại Cáo",
         "Đông Môn Nội",
@@ -230,6 +248,20 @@ def test_w179_domain_accuracy_and_scholarly_notes() -> None:
         "Đỗ Hựu",
         "Khoa Mục Nghị",
         "Trương Bột",
+        "Trương Cốc",
+        "Sĩ Đại Phu",
         "Mậu Hầu",
     ):
         assert req in tsb, f"Missing marker in Đồ Thư Biên Q.106-107: {req}"
+    assert "\u25a1" not in tsb
+    for bad in ("15 thẻ húy tự", "15 vị trí thẻ húy tự", "15 húy tự", "Châu Lễ", "thẻ húy 3951", "Cung Giáp", "Mậu Hầu Thang"):
+        assert bad not in tsb, f"Unexpected stale marker in Đồ Thư Biên Q.106-107: {bad}"
+
+    client = TestClient(app)
+    r_missing = client.get("/api/library/restored-books/khong-ton-tai-w179-pd/content")
+    assert r_missing.status_code == 200
+    assert r_missing.json().get("status") == "not_found"
+
+    r_bad_page = client.get("/api/library/restored-books/kinh-dich-to-van-nhap-thuc-van-khi-luan-ao-pd/content?page=99")
+    assert r_bad_page.status_code == 200
+    assert r_bad_page.json().get("status") == "not_found"

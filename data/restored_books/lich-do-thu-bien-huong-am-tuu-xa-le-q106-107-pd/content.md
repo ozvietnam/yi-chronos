@@ -9,16 +9,16 @@
 
 Tiếp nối hệ thống Văn Miếu và Thái Học ở Quyển 104–105, **Quyển 106** và **Quyển 107** của *Đồ Thư Biên* chuyển trọng tâm xuống **hai cột trụ cộng đồng và nhân tài của xã hội Đông phương**: một bên là nghi lễ **Hương Ẩm Tửu** (*tiệc kính lão và phân biệt thiện ác nơi làng xã*) cùng **Xạ Lễ** (*bắn cung quan sát đức hạnh quân tử*); bên kia là toàn bộ lịch sử chế độ **Giáo Dưỡng Quốc Tử – Tiến Cử – Khoa Cử** từ Tam Đại *Hương Tam Vật* đến cải cách **Bát Cổ – Chế Khoa** đời Minh.
 
-| Khối văn bản (*Khâm Định Tứ Khố · Đã giải mã húy tự*) | Ký tự đầy đủ | Thuần văn bỏ chú | Số dòng | Tổng chữ Hán | Thông dụng / Mở rộng A / B / C / E / F | Thẻ chú nhỏ & Húy tự |
+| Khối văn bản (*Khâm Định Tứ Khố · Đã giải mã thẻ bản khắc*) | Ký tự đầy đủ | Thuần văn bỏ chú | Số dòng | Tổng chữ Hán | Thông dụng / Mở rộng A / B / C / E / F | Thẻ chú nhỏ & Bản khắc Tứ Khố |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Gộp Quyển 106 & Quyển 107** | **21.833** | **20.190** | **621** | **20.788** | **20.714 · 40 · 31 · 1 C · 1 E · 1 F** | **63 chú · 15 húy tự · 0 ô □** |
-| **Quyển 106** (*Hương Ẩm Tửu & Đại Xạ Lễ*) | **11.188** | **10.178** | **449** | **10.437** | **10.411 · 18 · 7 · 0 · 0 · 1 F** | **49 chú · 15 húy tự · 0 ô □** |
-| **Quyển 107** (*Giáo Dưỡng Quốc Tử & Tuyển Cử*) | **10.644** | **10.011** | **171** | **10.351** | **10.303 · 22 · 24 · 1 C · 1 E · 0** | **14 chú · 0 húy tự · 0 ô □** |
+| **Gộp Quyển 106 & Quyển 107** | **21.833** | **20.190** | **621** | **20.788** | **20.714 · 40 · 31 · 1 C · 1 E · 1 F** | **63 chú · 15 thẻ dị thể (3951 · 0 húy tự) · 0 ô khuyết** |
+| **Quyển 106** (*Hương Ẩm Tửu & Đại Xạ Lễ*) | **11.188** | **10.178** | **449** | **10.437** | **10.411 · 18 · 7 · 0 · 0 · 1 F** | **49 chú · 15 thẻ dị thể (3951) · 0 ô khuyết** |
+| **Quyển 107** (*Giáo Dưỡng Quốc Tử & Tuyển Cử*) | **10.644** | **10.011** | **171** | **10.351** | **10.303 · 22 · 24 · 1 C · 1 E · 0** | **14 chú · 0 thẻ bản khắc · 0 ô khuyết** |
 
-### Kiểm Định Chữ Hiếm & Ký Tự Húy Tự Trên Quyển 106–107
+### Kiểm Định Chữ Hiếm & Ký Tự Bản Khắc Tứ Khố Trên Quyển 106–107
 
-- **Ba chữ hiếm bậc cao trên bản Tứ Khố (0 ký tự vùng riêng · 0 ô □):** Quyển 106 giữ **1 chữ Mở rộng F (0x2d17a)** tức dị thể cổ của chữ *Lang* trong chức quan **Hiệp Luật Lang** (*cầm cờ lệnh thổi ống điều khiển 7 tiết khúc Ly Thủ khi Hoàng Đế xem bắn cung*); Quyển 107 giữ **1 chữ Mở rộng E (0x2c5df — chữ Tư Quán)** trong đoạn bình luận của **Đỗ Hựu** (*tức đọc kỹ sự việc bàn về tuyển cử muôn đời*) và **1 chữ Mở rộng C (0x2b387 — chữ Mông)** trong câu kết luận về việc dùng hiền thần đem lại phúc ấm cho tôn xã sinh linh (*Tân Hưng Tổng Luận*).
-- **Giải mã trọn bộ 15 thẻ húy tự Tứ Khố:** Tất cả **15 vị trí thẻ húy tự** đều rơi gọn vào **Quyển 106** và cùng thuộc **1 mã duy nhất 3951 (chữ Dương trong động tác Dương Giải — giơ chén rượu nhắc lễ hoặc giương cung)** rải đều qua đoạn *Luật Nghi* (×1), *Hồng Vũ 16* (×2), *Kinh Lễ Hương Ẩm* (×1), *Ngự Xạ* (×4), *Tư Chính Dương Giải* (×1), *Lý Xạ* (×5), và *Xạ Lễ Tổng Luận* (×1) — giúp người đọc đọc thông mạch toàn bộ nghi thức uống rượu và bắn cung triều Minh không bị gián đoạn.
+- **Ba chữ hiếm bậc cao trên bản Tứ Khố (0 ký tự vùng riêng · 0 ô khuyết):** Quyển 106 giữ **1 chữ Mở rộng F (0x2d17a)** tức dị thể cổ của chữ *Lang* trong chức quan **Hiệp Luật Lang** (*cầm cờ lệnh thổi ống điều khiển 7 tiết khúc Ly Thủ khi Hoàng Đế xem bắn cung*); Quyển 107 giữ **1 chữ Mở rộng E (0x2c5df — chữ Tư Quán)** trong đoạn bình luận của **Đỗ Hựu** (*tức đọc kỹ sự việc bàn về tuyển cử muôn đời*) và **1 chữ Mở rộng C (0x2b387 — chữ Mông)** trong câu kết luận về việc dùng hiền thần đem lại phúc ấm cho tôn xã sinh linh (*Tân Hưng Tổng Luận*).
+- **Giải mã trọn bộ 15 thẻ bản khắc Tứ Khố (0 húy tự Khang Hy):** Tất cả **15 vị trí thẻ bản khắc** đều rơi gọn vào **Quyển 106** và cùng thuộc **1 mã dị thể nét khắc duy nhất 3951 (chữ Dương trong động tác Dương Giải — giơ chén rượu nhắc lễ hoặc giương cung)** rải đều qua đoạn *Luật Nghi* (×1), *Hồng Vũ 16* (×2), *Kinh Lễ Hương Ẩm* (×1), *Ngự Xạ* (×4), *Tư Chính Dương Giải* (×1), *Lý Xạ* (×5), và *Xạ Lễ Tổng Luận* (×1) — giúp người đọc đọc thông mạch toàn bộ nghi thức uống rượu và bắn cung triều Minh không bị gián đoạn.
 
 ---
 
@@ -41,12 +41,12 @@ Mở đầu Quyển 106, **Chương Hoàng** truy nguyên phép **Hương Ẩm T
 | **Hạng 2 — Người Từng Mắc Lỗi Nhỏ** (*chậm thuế hộ dịch hoặc bị phạt trượng công / roi tư*) | **Ngồi Ở Một Chiếu Riêng Ngoài Cổng Giữa** (*Trung Môn Ngoại*) | Phải tự giác đứng vào hàng nghe đọc **Luật Lệnh Răn Đe**; cấm tuyệt không cho trộn lẫn với chiếu thượng đẳng của người lương thiện |
 | **Hạng 3 — Kẻ Phạm Gian Dối, Trộm Cắp, Tham Nhũng, Kiện Tụng Xằng Bậy** | **Ngồi Ở Hàng Cuối Trong Cửa Đông** (*Đông Môn Nội*) (*bắt buộc con em cùng gia phong bưng rượu riêng*) | Nếu cố ý ngang ngược chen lên chiếu trên hoặc **Chủ Tịch nể nang để lẫn thiện ác**, lập tức ghép tội **Vi Chế** và **dời cả gia quyến ra biên ải làm dân ngoại hóa** |
 
-- **Toàn cảnh 11 bước Hương Ẩm Tửu Nghi (Hồng Vũ 16) & Bản Văn Đọc Thệ Của Tư Chính:** Mỗi năm vào **ngày Rằm tháng Giêng (15/1 Âm lịch)** và **Mồng 1 tháng Mười (1/10 Âm lịch)** lấy tiền công mua rượu thịt vừa đủ; trước khi ăn **Tư Chính** (*quan Giáo Chức*) bước lên giữa chiếu **giương chén rượu (Dương Giải — thẻ húy 3951)** đọc lời thệ trung hiếu lễ nghĩa rồi **Đọc Luật Lệnh** trước toàn dân, cuối tiệc **Tân Chủ đồng bái – 3 vái tiễn ra khỏi cổng**, ngày hôm sau tất cả Tân – Giới phải đến dinh Chủ Tịch **lạy tạ lễ hôm trước**.
+- **Toàn cảnh 11 bước Hương Ẩm Tửu Nghi (Hồng Vũ 16) & Bản Văn Đọc Thệ Của Tư Chính:** Mỗi năm vào **ngày Rằm tháng Giêng (15/1 Âm lịch)** và **Mồng 1 tháng Mười (1/10 Âm lịch)** lấy tiền công mua rượu thịt vừa đủ; trước khi ăn **Tư Chính** (*quan Giáo Chức*) bước lên giữa chiếu **giương chén rượu (Dương Giải — thẻ bản khắc 3951)** đọc lời thệ trung hiếu lễ nghĩa rồi **Đọc Luật Lệnh** trước toàn dân, cuối tiệc **Tân Chủ đồng bái – 3 vái tiễn ra khỏi cổng**, ngày hôm sau tất cả Tân – Giới phải đến dinh Chủ Tịch **lạy tạ lễ hôm trước**.
 
 ---
 
 <!-- page 3 -->
-## III. Quyển 106 (Phần Giữa): Chi Tiết Toàn Bộ Nghi Lễ Nghi Lễ Hương Ẩm Tửu & Phép Đọc Nhạc Lộc Minh – Quan Thư
+## III. Quyển 106 (Phần Giữa): Chi Tiết Toàn Bộ Nghi Thức Nghi Lễ Hương Ẩm Tửu & Phép Đọc Nhạc Lộc Minh – Quan Thư
 
 Ở phần chính giữa Quyển 106, Chương Hoàng sao chép nguyên khối hệ thống khẩu lệnh chuẩn mực của thiên **Hương Ẩm Tửu** trong *Nghi Lễ* gồm **16 bước lễ điển** từ lúc *Bàn Bạc Chọn Tân – Giới*, *Rửa Tay Rửa Chén*, *Chính Lễ 3 Lần Vái Chào*, đến *Bốn Đợt Tấu Nhạc* và *Khu Độc Vô Toán Tước*.
 
@@ -77,13 +77,13 @@ Nửa sau Quyển 106 chuyển sang chuyên khảo **Xạ Ẩm, Xạ Lễ Khảo
 | :--- | :--- | :--- |
 | **1. Thiên Tử Đại Xạ** (*Cung Vương – Hồ hợp 9 cái thành 1 vòng tròn*) | **6 Ngẫu** (12 người) · **3 Hầu · 5 Chính** | Nhạc **Sô Ngu (9 Tiết)** (*đến tiết thứ 6 mới bắn mũi đầu — biểu trưng vui mừng đủ trăm quan hiền tài giúp nước*); luyện trước ở **Trạch Cung** rồi mới thi chọn người dự tế Giao Miếu |
 | **2. Chư Hầu Đại Xạ** (*Cung Đường – Đại hợp 7 thành 1 vòng*) | **4 Ngẫu** (8 người) · **2 Hầu · 3 Chính** | Nhạc **Ly Thủ (7 Tiết)** (*tới tiết 4 mới bắn mũi đầu — biểu trưng vui mừng kịp giờ chầu Thiên Tử; ai bắn trúng nhiều được thưởng tước thêm đất, hễ kém bị giáng tước cắt đất*) |
-| **3. Khanh Đại Phu** (*Cung Giáp – Hợp 5 thành 1 vòng*) | **3 Ngẫu** (6 người) · **1 Hầu · 2 Chính** | Nhạc **Thái Tần (5 Tiết)** (*tới đúng phép tắc — biểu trưng vui mừng noi giữ pháp độ*) |
-| **4. Kẻ Sĩ** (*Hương Xạ / Sĩ Xạ*) | **3 Ngẫu · Hân Hầu (bia da chó sói) · 2 Chính** | Nhạc **Thái Phồn (3 Tiết)** (*biểu trưng giữ trọn chức phận không lơi*); hỏi dân bằng **5 Vật của Châu Lễ**: **Hòa, Dung, Chủ Bì, Hòa Dung, Hưng Vũ** |
+| **3. Khanh Đại Phu** (*cung Sĩ Đại Phu hợp 5 thành 1 vòng; chú nguyên bản ghi hợp 3 thành 5 quy do dáng cung cong gắt*) | **3 Ngẫu** (6 người) · **1 Hầu · 2 Chính** | Nhạc **Thái Tần (5 Tiết)** (*tới đúng phép tắc — biểu trưng vui mừng noi giữ pháp độ*) |
+| **4. Kẻ Sĩ** (*Hương Xạ / Sĩ Xạ*) | **3 Ngẫu · Hân Hầu (bia da chó sói) · 2 Chính** | Nhạc **Thái Phồn (3 Tiết)** (*biểu trưng giữ trọn chức phận không lơi*); hỏi dân bằng **5 Vật của Chu Lễ**: **Hòa, Dung, Chủ Bì, Hòa Dung, Hưng Vũ** |
 | **5. Chủ Bì Chi Xạ** (*Thứ dân đi săn chia thịt*) | Căng thẳng **da thú vật** (*chuyên lấy sức xuyên thủng*) | Không dùng lễ nhạc; Khổng Tử nói **Lễ xạ bất chủ bì** để rạch ròi giữa cuộc đọ sức võ biền với lễ rèn tâm đức |
 
 ### 2. Ngự Xạ Ba Triều (Chu – Đường – Tống), Xạ Phố Nhà Minh & Lời Phản Bác Trịnh Huyền
 
-- **Kỹ thuật Ngự Xạ** (*Chu Lễ · Đường Khai Nguyên · Tống Thuần Hóa 5 & Càn Đạo*): Trình bày tỉ mỉ từng động tác chuẩn bị cung tên của Thiên Tử và Chư Hầu (**Khuyết – Thập** bao ngón cái và bao tay trái; lau cung bằng vạt áo lướt từ trên 2 lần dưới 1 lần; cầm **Phủ** tay trái giữ **Tiêu** tay phải; quan đứng giữ cờ phía sau xướng đích xác từng mũi tên trúng gọi là **Hoạch**, thấp gọi là **Lưu**, cao gọi là **Dương — chứa thẻ húy 3951**, lệch trái tả phương, lệch phải hữu phương). Thời Đường **Hiệp Luật Lang (0x2d17a Mở rộng F)** cất cờ tấu 9 hay 7 tiết **Sô Ngu – Ly Thủ** trong *Hoàng Đế Thân Xạ Nghi* và *Quán Xạ Nghi*; thời Minh lập **Xạ Phố** ở trường học mọi phủ châu huyện với **8 Quy Tắc, 9 Xạ Khí, 7 Xạ Chức**, cứ ngày Sóc Vọng giảng xong lại kéo ra bãi tập bắn noi theo **Hương Xạ Lễ**.
+- **Kỹ thuật Ngự Xạ** (*Chu Lễ · Đường Khai Nguyên · Tống Thuần Hóa 5 & Càn Đạo*): Trình bày tỉ mỉ từng động tác chuẩn bị cung tên của Thiên Tử và Chư Hầu (**Khuyết – Thập** bao ngón cái và bao tay trái; lau cung bằng vạt áo lướt từ trên 2 lần dưới 1 lần; cầm **Phủ** tay trái giữ **Tiêu** tay phải; quan đứng giữ cờ phía sau xướng đích xác từng mũi tên trúng gọi là **Hoạch**, thấp gọi là **Lưu**, cao gọi là **Dương — chứa thẻ dị thể 3951**, lệch trái tả phương, lệch phải hữu phương). Thời Đường **Hiệp Luật Lang (0x2d17a Mở rộng F)** cất cờ tấu 9 hay 7 tiết **Sô Ngu – Ly Thủ** trong *Hoàng Đế Thân Xạ Nghi* và *Quán Xạ Nghi*; thời Minh lập **Xạ Phố** ở trường học mọi phủ châu huyện với **8 Quy Tắc, 9 Xạ Khí, 7 Xạ Chức**, cứ ngày Sóc Vọng giảng xong lại kéo ra bãi tập bắn noi theo **Hương Xạ Lễ**.
 - **Đòn phản bác sắc bén Trịnh Huyền** (*Trang cuối Quyển 106*): Chương Hoàng bác thẳng cách giải thích sai lệch của **Trịnh Huyền** trong *Chu Lễ Tư Cừu* cho rằng chữ **Hầu (Bia)** có nghĩa là *Thiên Tử bắn trúng bia thì chế phục chư hầu, chư hầu bắn trúng thì được phong làm hầu*! Chương Hoàng trích ngay lời kinh điển trong *Xạ Nghĩa*: **Xạ giả Dịch dã — Dịch giả các dịch kỷ chi chí dã** (*Bắn cung là soi xét lại chính chí hướng của mình: làm cha lấy Hộc Làm Cha làm đích, làm con lấy Hộc Làm Con làm đích, làm vua làm tôi đều tự bắn vào Hộc của chính mình* — hễ trong lòng ngay thẳng ngoài thân thẳng đứng cầm cung vững thì ắt trúng bia, đâu có chuyện bắn tranh giành đất phong chư hầu).
 
 ---
@@ -91,7 +91,7 @@ Nửa sau Quyển 106 chuyển sang chuyên khảo **Xạ Ẩm, Xạ Lễ Khảo
 <!-- page 5 -->
 ## V. Quyển 107 (Phần Đầu): Giáo Dưỡng Quốc Tử Khảo · Cải Cách Giám Quy Của Tế Tửu Lã Nam & Đề Án Bốn Đường Dưỡng Tâm Của Quế Ngạc
 
-Bước sang **Quyển 107** (*10.644 ký tự · 10.351 chữ Hán · 171 dòng · 14 chú nhỏ · 0 húy tự · 0 ô □*), Chương Hoàng trình bày hai thiên văn kiện cải cách giáo dục đỉnh cao thời Minh nhằm cứu vãn **nạn sáo rỗng văn chương từ chương và buông lỏng đạo hạnh ở Thái Học – Trường Huyện**.
+Bước sang **Quyển 107** (*10.644 ký tự · 10.351 chữ Hán · 171 dòng · 14 chú nhỏ · 0 húy tự · 0 ô khuyết*), Chương Hoàng trình bày hai thiên văn kiện cải cách giáo dục đỉnh cao thời Minh nhằm cứu vãn **nạn sáo rỗng văn chương từ chương và buông lỏng đạo hạnh ở Thái Học – Trường Huyện**.
 
 ### 1. Nguồn Gốc Quốc Tử Chu Lễ & Chiếu Chỉ Lập Trường Thời Hồng Vũ 2
 
@@ -157,7 +157,7 @@ Chưa dừng ở việc phụ họa người xưa, ngay ở thiên **Chương Gi
 | **Binh Bộ** | Người nắm chắc **Địa Hình Hiểm Dị**, thông thạo **Ngôn Ngữ Ngoại Bang** (*Phiên Ngữ*), giỏi **Binh Pháp – Trí Dũng** | Sát hạch tại biên ải và trường trận giả lập thực địa |
 | **Lại Bộ & Ngũ Phượng Lâu** | Người có **Đức Hạnh Đoan Khiết** đủ làm thầy (*Nho Quan*) hay **Trung Trực Dám Can Gián** (*Thị Triều*) | Giao giữ chức Thử việc ở **Hàn Lâm** hay trước **Ngũ Phượng Lâu** trong **2–3 năm** mới chính thức bổ dụng |
 
-- **Luật Trị Tội Liên Đới Kẻ Tiến Cử Bậy (Mậu Hầu Thang):** Nếu kẻ tiến cử nhận người bất tài làm bậy (*dẫn án Trần Thang đời Hán do Trương Bột tiến cử Mậu Tài nhưng tham lam không chịu về chịu tang cha nên Tư Lệ tấu hạch, Trương Bột bị tước 200 hộ thực ấp và bị phong thụy xấu là Mậu Hầu*), thì người tiến cử phải chịu **liên tọa trọng tội**; còn với những bậc đại hiền xuất chúng như **Ngô Khang Trai, Trần Bạch Sa** thời Thiên Thuận thì *phải đem sắc thư lễ vật tới tận nhà vời đón chứ không được lấy phép thi thô thiển mà bắt họ ứng thí*.
+- **Luật Trị Tội Liên Đới Kẻ Tiến Cử Bậy (Án Trương Bột Tiến Cử Trần Thang):** Nếu kẻ tiến cử nhận người bất tài làm bậy (*dẫn án Trần Thang đời Hán do Trương Bột — bản Tứ Khố khắc là Trương Cốc — tiến cử Mậu Tài nhưng tham lam không chịu về chịu tang cha nên Tư Lệ tấu hạch, Trương Bột bị tước 200 hộ thực ấp và bị phong thụy xấu là Mậu Hầu*), thì người tiến cử phải chịu **liên tọa trọng tội**; còn với những bậc đại hiền xuất chúng như **Ngô Khang Trai, Trần Bạch Sa** thời Thiên Thuận thì *phải đem sắc thư lễ vật tới tận nhà vời đón chứ không được lấy phép thi thô thiển mà bắt họ ứng thí*.
 
 ---
 
@@ -206,12 +206,12 @@ Hai thiên khép lại Quyển 107 (*Tân Hưng Tổng Luận và Tuyển Cử T
 
 Khép lại **Quyển 106–107** của bộ đại bách khoa *Đồ Thư Biên*, toàn bộ hệ thống nghi lễ cộng đồng, phép bắn cung, lịch sử học chế và phép đánh giá nhân tài từ **Khâm Định Tứ Khố Toàn Thư** được số hóa sạch 100%, chuẩn hóa liên kết trực tiếp với hệ từ vựng **Từ Điển Bốn Cột**.
 
-### 1. Bảng Đối Chiếu Thuật Ngữ Văn Bản Học & Toàn Bộ Chữ Hiếm – Thẻ Húy Tự (Quyển 106–107)
+### 1. Bảng Đối Chiếu Thuật Ngữ Văn Bản Học & Toàn Bộ Chữ Hiếm – Thẻ Bản Khắc Tứ Khố (Quyển 106–107)
 
 | Hạng mục kiểm toán bản sạch (*Tổng 21.833 ký tự · 20.788 chữ Hán*) | Số lượng & Vị trí xác thực trên *Khâm Định Tứ Khố Toàn Thư* | Diễn giải đối chứng ngữ cảnh gốc |
 | :--- | :--- | :--- |
-| **15 Vị Trí Húy Tự Tứ Khố** (*Mã 3951*) | Toàn bộ 15 lần đều nằm tại **Quyển 106** (*14 lần trong cụm Dương Giải giơ chén uống rượu lễ và 1 lần trong Ngự Xạ chỉ mũi tên bay cao quá đích Dương*) | Cùng chung 1 mã kỵ húy 3951 thời Thanh (*chữ Dương gồm bộ Thủ và chữ Dịch nối nét*) — giải mã thông suốt toàn thiên Hương Ẩm & Ngự Xạ |
-| **3 Chữ Hiếm CJK Mở Rộng (C · E · F)** | **Q.106 (0x2d17a Mở rộng F):** *Hiệp Luật Lang* · **Q.107 (0x2c5df Mở rộng E):** *Tư Quán* (bình Đỗ Hựu) · **Q.107 (0x2b387 Mở rộng C):** *Mông Phúc* | **100% không ký tự vùng dùng riêng**, **0 ô vuông khuyết chữ □** |
+| **15 Thẻ Bản Khắc Tứ Khố (0 húy tự)** (*Mã 3951*) | Toàn bộ 15 lần đều nằm tại **Quyển 106** (*14 lần trong cụm Dương Giải giơ chén uống rượu lễ và 1 lần trong Ngự Xạ chỉ mũi tên bay cao quá đích Dương*) | Cùng chung **1 mã dị thể nét khắc 3951** thời Càn Long (*chữ Dương gồm bộ Thủ và chữ Dịch nối nét; 0 húy tự Khang Hy*) — giải mã thông suốt toàn thiên Hương Ẩm & Ngự Xạ |
+| **3 Chữ Hiếm CJK Mở Rộng (C · E · F)** | **Q.106 (0x2d17a Mở rộng F):** *Hiệp Luật Lang* · **Q.107 (0x2c5df Mở rộng E):** *Tư Quán* (bình Đỗ Hựu) · **Q.107 (0x2b387 Mở rộng C):** *Mông Phúc* | **100% không ký tự vùng dùng riêng**, **0 ô vuông khuyết chữ** |
 | **63 Thẻ Chú Nhỏ Nguyên Bản** | **49 chú nhỏ ở Q.106** (*giải thích đồ lễ, khoảng cách phòng, điệu nhạc Cổ Thi*) + **14 chú nhỏ ở Q.107** (*chiếu Hồng Vũ – Vĩnh Lạc – Tuyên Đức – Cảnh Thái – Khâu Văn Trang*) | Lưu giữ trọn vẹn sử liệu định lượng (*chiều sâu 2 trượng, 200 hộ thực ấp Trương Bột, 34 khúc Nhạc Tô Dịch Giản*) |
 
 ### 2. Ánh Xạ Hệ Khái Niệm Từ Điển Bốn Cột (Lịch Lễ · Phong Thủy Hướng Vị · Nhân Tướng & Xử Thế)
