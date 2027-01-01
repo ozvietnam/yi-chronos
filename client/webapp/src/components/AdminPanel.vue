@@ -4,7 +4,7 @@
  *
  * 3 sub-tabs: Dashboard / Users / Audit log
  */
-import { ref, onMounted, computed, watch } from "vue";
+import { ref, onMounted, onBeforeUnmount, computed, watch } from "vue";
 import BuocDiPanel from "./BuocDiPanel.vue";
 import { sessionToken, currentUser, isOwner, registerUser } from "../stores/authStore.js";
 
@@ -27,6 +27,27 @@ function authHeaders() {
   return h;
 }
 
+let alive = true;
+onBeforeUnmount(() => {
+  alive = false;
+});
+
+function asPlainObj(v) {
+  return v && typeof v === "object" && !Array.isArray(v) ? v : null;
+}
+
+async function readJsonSafe(r) {
+  try {
+    return await r.json();
+  } catch {
+    return null;
+  }
+}
+
+function errMsg(d, fallback) {
+  return typeof d?.detail === "string" && d.detail.trim() ? d.detail : fallback;
+}
+
 // ── Dashboard ──────────────────────────────────────────────────────────────
 const dashboardData = ref(null);
 const dashboardLoading = ref(false);
@@ -36,23 +57,29 @@ async function loadDashboard() {
   dashboardLoading.value = true; dashboardError.value = "";
   try {
     const r = await fetch("/api/admin/dashboard", { headers: authHeaders(), credentials: "include" });
-    const d = await r.json();
-    if (!r.ok) { dashboardError.value = d.detail || "Lỗi tải dashboard"; return; }
-    dashboardData.value = d;
-  } catch (e) { dashboardError.value = e.message; }
-  finally { dashboardLoading.value = false; }
+    const d = asPlainObj(await readJsonSafe(r));
+    if (!alive) return;
+    if (!r.ok) { dashboardError.value = errMsg(d, "Lỗi tải dashboard"); return; }
+    if (!d || !asPlainObj(d.kpis)) { dashboardError.value = "Phản hồi dashboard chưa hợp lệ"; return; }
+    dashboardData.value = {
+      ...d,
+      top_users: Array.isArray(d.top_users) ? d.top_users.filter(asPlainObj) : [],
+    };
+  } catch (e) { if (alive) dashboardError.value = e?.message || String(e); }
+  finally { if (alive) dashboardLoading.value = false; }
 }
 
 // Build inline SVG line chart for signup_trend
 const trendChart = computed(() => {
-  const trend = dashboardData.value?.signup_trend || [];
+  const rawTrend = dashboardData.value?.signup_trend;
+  const trend = Array.isArray(rawTrend) ? rawTrend.filter(asPlainObj) : [];
   if (!trend.length) return null;
   const W = 540, H = 70, P = 20;
-  const max = Math.max(1, ...trend.map(t => t.count));
-  const dx = (W - 2 * P) / (trend.length - 1);
+  const max = Math.max(1, ...trend.map(t => Number(t.count) || 0));
+  const dx = trend.length > 1 ? (W - 2 * P) / (trend.length - 1) : 0;
   const points = trend.map((t, i) => {
     const x = P + i * dx;
-    const y = H - P - (t.count / max) * (H - 2 * P);
+    const y = H - P - ((Number(t.count) || 0) / max) * (H - 2 * P);
     return [x, y, t];
   });
   const poly = points.map(p => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ");
@@ -83,17 +110,22 @@ async function adjustXu(userId) {
   if (!xuReason.value.trim()) { xuMsg.value = "Cần lý do (audit)."; return; }
   xuBusy.value = true; xuMsg.value = "";
   try {
-    const r = await fetch(`/api/admin/users/${userId}/xu`, {
+    const r = await fetch(`/api/admin/users/${encodeURIComponent(userId)}/xu`, {
       method: "POST", headers: authHeaders(), credentials: "include",
       body: JSON.stringify({ delta: xuDelta.value, reason: xuReason.value.trim() }),
     });
-    const d = await r.json();
-    if (!r.ok) { xuMsg.value = d.detail || `Lỗi ${r.status}`; return; }
+    const d = asPlainObj(await readJsonSafe(r));
+    if (!alive) return;
+    if (!r.ok) { xuMsg.value = errMsg(d, `Lỗi ${r.status}`); return; }
+    if (!d || typeof d.delta_applied !== "number" || !Number.isFinite(d.delta_applied) || typeof d.balance !== "number" || !Number.isFinite(d.balance)) {
+      xuMsg.value = "Phản hồi chỉnh xu chưa hợp lệ";
+      return;
+    }
     xuMsg.value = `Đã ${d.delta_applied >= 0 ? "cộng" : "trừ"} ${Math.abs(d.delta_applied)} xu → số dư ${d.balance}.`;
     xuDelta.value = null; xuReason.value = "";
     await openUserDetail(userId);   // refresh số dư + sổ cái
-  } catch (e) { xuMsg.value = String(e.message || e); }
-  finally { xuBusy.value = false; }
+  } catch (e) { if (alive) xuMsg.value = String(e?.message || e); }
+  finally { if (alive) xuBusy.value = false; }
 }
 const selectedUserIds = ref(new Set());
 const bulkAction = ref("clear_cache");
@@ -112,11 +144,15 @@ async function loadUsers() {
     });
     if (userBirthYear.value) qs.set("birth_year", userBirthYear.value);
     const r = await fetch(`/api/admin/users?${qs}`, { headers: authHeaders(), credentials: "include" });
-    const d = await r.json();
-    if (!r.ok) { usersError.value = d.detail || "Lỗi tải users"; return; }
-    usersData.value = d;
-  } catch (e) { usersError.value = e.message; }
-  finally { usersLoading.value = false; }
+    const d = asPlainObj(await readJsonSafe(r));
+    if (!alive) return;
+    if (!r.ok) { usersError.value = errMsg(d, "Lỗi tải users"); return; }
+    if (!d || !Array.isArray(d.users)) { usersError.value = "Phản hồi danh sách users chưa hợp lệ"; return; }
+    const validUsers = d.users.filter(asPlainObj);
+    const totalNum = Number(d.total);
+    usersData.value = { ...d, users: validUsers, total: Number.isFinite(totalNum) && totalNum >= 0 ? totalNum : validUsers.length };
+  } catch (e) { if (alive) usersError.value = e?.message || String(e); }
+  finally { if (alive) usersLoading.value = false; }
 }
 
 // ── Tạo tài khoản mới (dời từ modal UserBadge sang 1 nơi duy nhất) ───────────
@@ -160,11 +196,24 @@ async function openUserDetail(userId) {
   userDetail.value = null;
   userDetailLoading.value = true;
   try {
-    const r = await fetch(`/api/admin/users/${userId}`, { headers: authHeaders(), credentials: "include" });
-    const d = await r.json();
-    if (r.ok) userDetail.value = d;
+    const r = await fetch(`/api/admin/users/${encodeURIComponent(userId)}`, { headers: authHeaders(), credentials: "include" });
+    const d = asPlainObj(await readJsonSafe(r));
+    if (!alive || selectedUserId.value !== userId) return;
+    if (r.ok && d && asPlainObj(d.user) && Array.isArray(d.persons) && Array.isArray(d.recent_castings)) {
+      const xuObj = asPlainObj(d.xu);
+      userDetail.value = {
+        ...d,
+        persons: d.persons.filter(asPlainObj),
+        recent_castings: d.recent_castings.filter(asPlainObj),
+        xu: xuObj
+          ? { ...xuObj, ledger: Array.isArray(xuObj.ledger) ? xuObj.ledger.filter(asPlainObj) : [] }
+          : null,
+      };
+    } else usersError.value = errMsg(d, "Không tải được chi tiết user");
+  } catch (e) {
+    if (alive && selectedUserId.value === userId) usersError.value = e?.message || String(e);
   } finally {
-    userDetailLoading.value = false;
+    if (alive && selectedUserId.value === userId) userDetailLoading.value = false;
   }
 }
 
@@ -176,39 +225,46 @@ function closeUserDetail() {
 async function toggleRole(user) {
   const newRole = user.role === "owner" ? "user" : "owner";
   if (!confirm(`Đổi vai trò ${user.email} từ "${user.role}" sang "${newRole}"?`)) return;
-  const r = await fetch(`/api/admin/users/${user.user_id}`, {
-    method: "PATCH", headers: authHeaders(), credentials: "include",
-    body: JSON.stringify({ role: newRole }),
-  });
-  const d = await r.json();
-  if (r.ok) { await loadUsers(); if (selectedUserId.value === user.user_id) openUserDetail(user.user_id); }
-  else alert(d.detail || "Lỗi đổi role");
+  try {
+    const r = await fetch(`/api/admin/users/${encodeURIComponent(user.user_id)}`, {
+      method: "PATCH", headers: authHeaders(), credentials: "include",
+      body: JSON.stringify({ role: newRole }),
+    });
+    const d = asPlainObj(await readJsonSafe(r));
+    if (r.ok && d) { if (!alive) return; await loadUsers(); if (!alive) return; if (selectedUserId.value === user.user_id) openUserDetail(user.user_id); }
+    else alert(errMsg(d, "Lỗi đổi role"));
+  } catch (e) { alert(e?.message || "Lỗi đổi role"); }
 }
 
 async function resetPassword(user) {
   if (!confirm(`Reset mật khẩu ${user.email}? Một mật khẩu tạm sẽ được tạo và user phải đổi ngay khi login.`)) return;
-  const r = await fetch(`/api/admin/users/${user.user_id}`, {
-    method: "PATCH", headers: authHeaders(), credentials: "include",
-    body: JSON.stringify({ reset_password: true }),
-  });
-  const d = await r.json();
-  if (r.ok) {
-    alert(`✅ Mật khẩu tạm: ${d.temp_password}\n\n⚠️ COPY NGAY — không hiện lại!`);
-    await loadUsers();
-  } else alert(d.detail || "Lỗi reset password");
+  try {
+    const r = await fetch(`/api/admin/users/${encodeURIComponent(user.user_id)}`, {
+      method: "PATCH", headers: authHeaders(), credentials: "include",
+      body: JSON.stringify({ reset_password: true }),
+    });
+    const d = asPlainObj(await readJsonSafe(r));
+    if (r.ok && typeof d?.temp_password === "string" && d.temp_password) {
+      alert(`✅ Mật khẩu tạm: ${d.temp_password}\n\n⚠️ COPY NGAY — không hiện lại!`);
+      await loadUsers();
+    } else alert(errMsg(d, "Lỗi reset password"));
+  } catch (e) { alert(e?.message || "Lỗi reset password"); }
 }
 
 async function deleteUser(user) {
   if (!confirm(`⚠️ XOÁ vĩnh viễn ${user.email} (và toàn bộ persons + castings + cache)?\n\nKhông thể hoàn tác!`)) return;
-  const r = await fetch(`/api/admin/users/${user.user_id}`, {
-    method: "DELETE", headers: authHeaders(), credentials: "include",
-  });
-  const d = await r.json();
-  if (r.ok) {
-    alert(`✅ Đã xoá. Cache cleared: ${(d.person_keys_wiped || []).join(", ") || "(none)"}`);
-    closeUserDetail();
-    await loadUsers();
-  } else alert(d.detail || "Lỗi xoá");
+  try {
+    const r = await fetch(`/api/admin/users/${encodeURIComponent(user.user_id)}`, {
+      method: "DELETE", headers: authHeaders(), credentials: "include",
+    });
+    const d = asPlainObj(await readJsonSafe(r));
+    if (r.ok && d) {
+      const wiped = Array.isArray(d.person_keys_wiped) ? d.person_keys_wiped : [];
+      alert(`✅ Đã xoá. Cache cleared: ${wiped.join(", ") || "(none)"}`);
+      closeUserDetail();
+      await loadUsers();
+    } else alert(errMsg(d, "Lỗi xoá"));
+  } catch (e) { alert(e?.message || "Lỗi xoá"); }
 }
 
 async function toggleSuspend(user) {
@@ -220,44 +276,59 @@ async function toggleSuspend(user) {
   } else {
     if (!confirm(`Mở khoá ${user.email}?`)) return;
   }
-  const r = await fetch(`/api/admin/users/${user.user_id}/suspend`, {
-    method: "POST", headers: authHeaders(), credentials: "include",
-    body: JSON.stringify({ is_suspended: willSuspend, reason }),
-  });
-  const d = await r.json();
-  if (r.ok) {
-    await loadUsers();
-    if (selectedUserId.value === user.user_id) openUserDetail(user.user_id);
-  } else alert(d.detail || "Lỗi");
+  try {
+    const r = await fetch(`/api/admin/users/${encodeURIComponent(user.user_id)}/suspend`, {
+      method: "POST", headers: authHeaders(), credentials: "include",
+      body: JSON.stringify({ is_suspended: willSuspend, reason }),
+    });
+    const d = asPlainObj(await readJsonSafe(r));
+    if (r.ok && d) {
+      await loadUsers();
+      if (selectedUserId.value === user.user_id) openUserDetail(user.user_id);
+    } else alert(errMsg(d, "Lỗi"));
+  } catch (e) { alert(e?.message || "Lỗi"); }
 }
 
 async function rerunPipeline(user) {
   if (!confirm(`Chạy lại 4 phép phân tích cho ${user.email}?\n(cost ~$0.02, ~25s nền)`)) return;
-  const r = await fetch(`/api/admin/users/${user.user_id}/rerun-pipeline`, {
-    method: "POST", headers: authHeaders(), credentials: "include",
-  });
-  const d = await r.json();
-  if (r.ok) alert(`⏳ Đã queue. ${d.person_key} sẽ có data mới trong ~30s.`);
-  else alert(d.detail || "Lỗi");
+  try {
+    const r = await fetch(`/api/admin/users/${encodeURIComponent(user.user_id)}/rerun-pipeline`, {
+      method: "POST", headers: authHeaders(), credentials: "include",
+    });
+    const d = asPlainObj(await readJsonSafe(r));
+    if (r.ok && d) alert(`⏳ Đã queue. ${d.person_key || ""} sẽ có data mới trong ~30s.`);
+    else alert(errMsg(d, "Lỗi"));
+  } catch (e) { alert(e?.message || "Lỗi"); }
 }
 
 async function clearUserCache(user) {
   if (!confirm(`Xoá toàn bộ cache phân tích của ${user.email}?\n(Disk free + bắt user phải chạy lại)`)) return;
-  const r = await fetch(`/api/admin/users/${user.user_id}/cache`, {
-    method: "DELETE", headers: authHeaders(), credentials: "include",
-  });
-  const d = await r.json();
-  if (r.ok) {
-    alert(`✅ Đã xoá: ${(d.deleted_paths || []).join(", ") || "(không có gì)"}`);
-    if (selectedUserId.value === user.user_id) openUserDetail(user.user_id);
-  } else alert(d.detail || "Lỗi");
+  try {
+    const r = await fetch(`/api/admin/users/${encodeURIComponent(user.user_id)}/cache`, {
+      method: "DELETE", headers: authHeaders(), credentials: "include",
+    });
+    const d = asPlainObj(await readJsonSafe(r));
+    if (r.ok && d) {
+      const paths = Array.isArray(d.deleted_paths) ? d.deleted_paths : [];
+      alert(`✅ Đã xoá: ${paths.join(", ") || "(không có gì)"}`);
+      if (selectedUserId.value === user.user_id) openUserDetail(user.user_id);
+    } else alert(errMsg(d, "Lỗi"));
+  } catch (e) { alert(e?.message || "Lỗi"); }
 }
 
 function viewUserPdf(user) {
-  fetch(`/api/admin/users/${user.user_id}/report-pdf`, {
+  fetch(`/api/admin/users/${encodeURIComponent(user.user_id)}/report-pdf`, {
     headers: authHeaders(), credentials: "include",
   })
-    .then(r => r.ok ? r.blob() : r.json().then(e => { throw new Error(e.detail); }))
+    .then(async (r) => {
+      if (r.ok) {
+        const ct = (r.headers?.get?.("content-type") || "").toLowerCase();
+        if (ct.includes("text/html")) throw new Error("Phản hồi PDF không hợp lệ (HTML).");
+        return r.blob();
+      }
+      const e = asPlainObj(await readJsonSafe(r));
+      throw new Error(errMsg(e, `Lỗi tải PDF (${r.status})`));
+    })
     .then(blob => {
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
@@ -266,7 +337,7 @@ function viewUserPdf(user) {
       a.click();
       URL.revokeObjectURL(url);
     })
-    .catch(e => alert(e.message));
+    .catch(e => alert(e?.message || "Lỗi tải PDF"));
 }
 
 function toggleUserSelect(uid) {
@@ -301,15 +372,17 @@ async function runBulkAction() {
       method: "POST", headers: authHeaders(), credentials: "include",
       body: JSON.stringify({ user_ids: ids, action: bulkAction.value, reason }),
     });
-    const d = await r.json();
-    if (r.ok) {
-      const ok = d.results.filter(x => x.status === "ok").length;
-      const err = d.results.length - ok;
+    const d = asPlainObj(await readJsonSafe(r));
+    if (r.ok && Array.isArray(d?.results)) {
+      const resList = d.results.filter(asPlainObj);
+      const ok = resList.filter(x => x.status === "ok").length;
+      const err = resList.length - ok;
       alert(`✅ ${ok} thành công, ${err} lỗi`);
       clearSelection();
       await loadUsers();
-    } else alert(d.detail);
-  } finally { bulkBusy.value = false; }
+    } else alert(errMsg(d, "Lỗi thực thi hàng loạt"));
+  } catch (e) { alert(e?.message || "Lỗi thực thi hàng loạt"); }
+  finally { if (alive) bulkBusy.value = false; }
 }
 
 // Cost summary
@@ -319,14 +392,28 @@ async function loadCosts() {
   costsLoading.value = true;
   try {
     const r = await fetch("/api/admin/costs", { headers: authHeaders(), credentials: "include" });
-    costsData.value = await r.json();
-  } finally { costsLoading.value = false; }
+    const d = asPlainObj(await readJsonSafe(r));
+    if (!alive) return;
+    if (r.ok && d && Array.isArray(d.breakdown)) {
+      costsData.value = { ...d, breakdown: d.breakdown.filter(asPlainObj) };
+    } else dashboardError.value = errMsg(d, "Lỗi tải chi phí");
+  } catch (e) {
+    if (alive) dashboardError.value = e?.message || "Lỗi tải chi phí";
+  } finally { if (alive) costsLoading.value = false; }
 }
 
 function exportCsv() {
   // Use fetch + blob để gửi auth header (download via <a> không gửi header tự nhiên)
   fetch("/api/admin/export-csv", { headers: authHeaders(), credentials: "include" })
-    .then(r => r.blob())
+    .then(async (r) => {
+      if (!r.ok) {
+        const d = asPlainObj(await readJsonSafe(r));
+        throw new Error(errMsg(d, `Lỗi xuất CSV (${r.status})`));
+      }
+      const ct = (r.headers?.get?.("content-type") || "").toLowerCase();
+      if (ct.includes("text/html")) throw new Error("Phản hồi CSV không hợp lệ (HTML).");
+      return r.blob();
+    })
     .then(blob => {
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
@@ -334,7 +421,8 @@ function exportCsv() {
       a.download = `yi-users-${new Date().toISOString().slice(0,10)}.csv`;
       a.click();
       URL.revokeObjectURL(url);
-    });
+    })
+    .catch(e => alert(e?.message || "Lỗi xuất CSV"));
 }
 
 // ── Audit log ──────────────────────────────────────────────────────────────
@@ -354,11 +442,15 @@ async function loadAudit() {
       offset: auditOffset.value,
     });
     const r = await fetch(`/api/admin/audit-log?${qs}`, { headers: authHeaders(), credentials: "include" });
-    const d = await r.json();
-    if (!r.ok) { auditError.value = d.detail || "Lỗi tải audit"; return; }
-    auditData.value = d;
-  } catch (e) { auditError.value = e.message; }
-  finally { auditLoading.value = false; }
+    const d = asPlainObj(await readJsonSafe(r));
+    if (!alive) return;
+    if (!r.ok) { auditError.value = errMsg(d, "Lỗi tải audit"); return; }
+    if (!d || !Array.isArray(d.entries)) { auditError.value = "Phản hồi audit chưa hợp lệ"; return; }
+    const validEntries = d.entries.filter(asPlainObj);
+    const totalNum = Number(d.total);
+    auditData.value = { ...d, entries: validEntries, total: Number.isFinite(totalNum) && totalNum >= 0 ? totalNum : validEntries.length };
+  } catch (e) { if (alive) auditError.value = e?.message || String(e); }
+  finally { if (alive) auditLoading.value = false; }
 }
 
 // ── VIP subscriptions ──────────────────────────────────────────────────────
@@ -394,15 +486,17 @@ async function loadVipData() {
       fetch(`/api/admin/subscriptions?${qs}`, { headers: authHeaders(), credentials: "include" }),
       fetch("/api/admin/users-list-for-vip", { headers: authHeaders(), credentials: "include" }),
     ]);
-    const subData = await subRes.json();
-    const usrData = await usrRes.json();
-    if (!subRes.ok) { vipError.value = subData.detail || "Lỗi tải subscriptions"; return; }
-    if (!usrRes.ok) { vipError.value = usrData.detail || "Lỗi tải users"; return; }
-    vipCatalog.value = subData.catalog || [];
-    vipSubscriptions.value = subData.subscriptions || [];
-    vipUsers.value = usrData.users || [];
-  } catch (e) { vipError.value = e.message; }
-  finally { vipLoading.value = false; }
+    const subData = asPlainObj(await readJsonSafe(subRes));
+    const usrData = asPlainObj(await readJsonSafe(usrRes));
+    if (!alive) return;
+    if (!subRes.ok) { vipError.value = errMsg(subData, "Lỗi tải subscriptions"); return; }
+    if (!usrRes.ok) { vipError.value = errMsg(usrData, "Lỗi tải users"); return; }
+    if (!subData || !usrData) { vipError.value = "Phản hồi VIP chưa hợp lệ"; return; }
+    vipCatalog.value = Array.isArray(subData.catalog) ? subData.catalog.filter(asPlainObj) : [];
+    vipSubscriptions.value = Array.isArray(subData.subscriptions) ? subData.subscriptions.filter(asPlainObj) : [];
+    vipUsers.value = Array.isArray(usrData.users) ? usrData.users.filter(asPlainObj) : [];
+  } catch (e) { if (alive) vipError.value = e?.message || String(e); }
+  finally { if (alive) vipLoading.value = false; }
 }
 
 const vipSubscriptionsFiltered = computed(() => {
@@ -496,16 +590,16 @@ async function saveVipGrant() {
         notes: vipGrantForm.value.notes || null,
       }),
     });
-    const d = await r.json();
-    if (!r.ok || d.status !== "ok") { vipGrantError.value = d.detail || d.error || "Lỗi lưu"; return; }
+    const d = asPlainObj(await readJsonSafe(r));
+    if (!alive) return;
+    if (!r.ok || d?.status !== "ok") { vipGrantError.value = errMsg(d, typeof d?.error === "string" ? d.error : "Lỗi lưu"); return; }
     vipGrantOpen.value = false;
     await loadVipData();
-  } catch (e) { vipGrantError.value = e.message; }
-  finally { vipGrantSaving.value = false; }
+  } catch (e) { if (alive) vipGrantError.value = e?.message || String(e); }
+  finally { if (alive) vipGrantSaving.value = false; }
 }
 
 async function toggleVipSub(sub) {
-  // Quick toggle enabled
   const payload = {
     user_id: sub.user_id,
     feature_id: sub.feature_id,
@@ -515,22 +609,40 @@ async function toggleVipSub(sub) {
     remaining_uses: sub.remaining_uses,
     notes: sub.notes || null,
   };
-  const r = await fetch("/api/admin/subscriptions/grant", {
-    method: "POST",
-    headers: authHeaders(), credentials: "include",
-    body: JSON.stringify(payload),
-  });
-  if (r.ok) await loadVipData();
+  try {
+    const r = await fetch("/api/admin/subscriptions/grant", {
+      method: "POST",
+      headers: authHeaders(), credentials: "include",
+      body: JSON.stringify(payload),
+    });
+    if (!alive) return;
+    if (r.ok) await loadVipData();
+    else {
+      const d = asPlainObj(await readJsonSafe(r));
+      if (alive) vipError.value = errMsg(d, `Lỗi cập nhật VIP (${r.status})`);
+    }
+  } catch (e) {
+    if (alive) vipError.value = e?.message || "Lỗi cập nhật VIP";
+  }
 }
 
 async function revokeVipSub(sub) {
   if (!confirm(`Tắt VIP "${vipFeatureName(sub.feature_id)}" của ${sub.email}?`)) return;
-  const r = await fetch("/api/admin/subscriptions/revoke", {
-    method: "POST",
-    headers: authHeaders(), credentials: "include",
-    body: JSON.stringify({ user_id: sub.user_id, feature_id: sub.feature_id }),
-  });
-  if (r.ok) await loadVipData();
+  try {
+    const r = await fetch("/api/admin/subscriptions/revoke", {
+      method: "POST",
+      headers: authHeaders(), credentials: "include",
+      body: JSON.stringify({ user_id: sub.user_id, feature_id: sub.feature_id }),
+    });
+    if (!alive) return;
+    if (r.ok) await loadVipData();
+    else {
+      const d = asPlainObj(await readJsonSafe(r));
+      if (alive) vipError.value = errMsg(d, `Lỗi thu hồi VIP (${r.status})`);
+    }
+  } catch (e) {
+    if (alive) vipError.value = e?.message || "Lỗi thu hồi VIP";
+  }
 }
 
 // ── Init based on tab ──────────────────────────────────────────────────────
@@ -542,18 +654,41 @@ const promoCodes = ref([]);
 const promoForm = ref({ code: "", xu: 50, campaign: "", per_user_once: true, max_total: null });
 const promoMsg = ref("");
 const promoBusy = ref(false);
+function isValidXuOverview(o) {
+  return Boolean(
+    o &&
+      o.status === "ok" &&
+      asPlainObj(o.by_category) &&
+      Number.isFinite(Number(o.xu_vnd)) &&
+      asPlainObj(o.fees),
+  );
+}
 async function loadXuTab() {
   xuTabLoading.value = true;
+  promoMsg.value = "";
   try {
-    const [o, t, p] = await Promise.all([
-      fetch("/api/admin/xu/overview", { headers: authHeaders(), credentials: "include" }).then((r) => r.json()),
-      fetch("/api/admin/xu/transactions?limit=80", { headers: authHeaders(), credentials: "include" }).then((r) => r.json()),
-      fetch("/api/admin/promo/codes", { headers: authHeaders(), credentials: "include" }).then((r) => r.json()),
+    const [oRes, tRes, pRes] = await Promise.all([
+      fetch("/api/admin/xu/overview", { headers: authHeaders(), credentials: "include" }),
+      fetch("/api/admin/xu/transactions?limit=80", { headers: authHeaders(), credentials: "include" }),
+      fetch("/api/admin/promo/codes", { headers: authHeaders(), credentials: "include" }),
     ]);
-    if (o.status === "ok") xuOverview.value = o;
-    if (t.status === "ok") xuTx.value = t.transactions || [];
-    if (p.status === "ok") promoCodes.value = p.codes || [];
-  } finally { xuTabLoading.value = false; }
+    const [o, t, p] = await Promise.all([readJsonSafe(oRes), readJsonSafe(tRes), readJsonSafe(pRes)]);
+    if (!alive) return;
+    const oObj = asPlainObj(o);
+    const tObj = asPlainObj(t);
+    const pObj = asPlainObj(p);
+    const oOk = oRes.ok && isValidXuOverview(oObj);
+    const tOk = tRes.ok && tObj?.status === "ok" && Array.isArray(tObj.transactions);
+    const pOk = pRes.ok && pObj?.status === "ok" && Array.isArray(pObj.codes);
+    if (oOk) xuOverview.value = oObj;
+    if (tOk) xuTx.value = tObj.transactions.filter(asPlainObj);
+    if (pOk) promoCodes.value = pObj.codes.filter(asPlainObj);
+    if (!oOk || !tOk || !pOk) {
+      promoMsg.value = "Một phần dữ liệu Xu chưa tải được — vui lòng thử lại.";
+    }
+  } catch (e) {
+    if (alive) promoMsg.value = String(e?.message || e);
+  } finally { if (alive) xuTabLoading.value = false; }
 }
 async function createPromo() {
   const f = promoForm.value;
@@ -565,27 +700,36 @@ async function createPromo() {
       body: JSON.stringify({ code: f.code.trim(), xu: f.xu, campaign: f.campaign.trim(),
         per_user_once: f.per_user_once, max_total: f.max_total || null }),
     });
-    const d = await r.json();
-    if (!r.ok) { promoMsg.value = d.detail || `Lỗi ${r.status}`; return; }
-    promoMsg.value = `Đã tạo mã ${d.code.code} (+${d.code.xu} xu).`;
+    const d = asPlainObj(await readJsonSafe(r));
+    if (!alive) return;
+    if (!r.ok) { promoMsg.value = errMsg(d, `Lỗi ${r.status}`); return; }
+    const created = asPlainObj(d?.code);
+    if (!created || typeof created.code !== "string" || !created.code) { promoMsg.value = "Phản hồi tạo mã chưa hợp lệ."; return; }
+    promoMsg.value = `Đã tạo mã ${created.code} (+${created.xu} xu).`;
     promoForm.value = { code: "", xu: 50, campaign: "", per_user_once: true, max_total: null };
     await loadXuTab();
-  } catch (e) { promoMsg.value = String(e.message || e); }
-  finally { promoBusy.value = false; }
+  } catch (e) { if (alive) promoMsg.value = String(e?.message || e); }
+  finally { if (alive) promoBusy.value = false; }
 }
 async function togglePromo(code) {
   try {
-    await fetch(`/api/admin/promo/codes/${encodeURIComponent(code)}/toggle`, {
+    const r = await fetch(`/api/admin/promo/codes/${encodeURIComponent(code)}/toggle`, {
       method: "POST", headers: authHeaders(), credentials: "include" });
+    if (!alive) return;
+    if (!r.ok) {
+      const d = asPlainObj(await readJsonSafe(r));
+      if (alive) promoMsg.value = errMsg(d, `Lỗi cập nhật mã (${r.status})`);
+      return;
+    }
     await loadXuTab();
-  } catch (e) { promoMsg.value = String(e.message || e); }
+  } catch (e) { if (alive) promoMsg.value = String(e?.message || e); }
 }
 const XU_CAT_LABEL = {
   topup: "💳 Nạp (IAP/AppChat)", council: "⚖️ Hội Đồng", giao_duyen: "💞 Giao duyên",
   quick: "💭 Hỏi nhanh", daily_bonus: "🎁 Thưởng", admin: "🛠️ Admin chỉnh",
   refund: "↩️ Hoàn", spend_other: "• Khác",
 };
-function xuCatLabel(c) { return XU_CAT_LABEL[c] || c; }
+function xuCatLabel(c) { return Object.hasOwn(XU_CAT_LABEL, c) ? XU_CAT_LABEL[c] : c; }
 
 // ── Nhật ký hỏi-đáp (hoạt động user) ──
 const activity = ref([]);
@@ -597,23 +741,26 @@ const METHOD_LABEL = {
   cross_paradigm_couple_sync: "💞 So đôi", cross_paradigm_hon_nhan: "💞 Hôn nhân",
   mai_hoa: "🌸 Mai Hoa", bat_tu: "🎋 Bát Tự", tu_vi: "🌌 Tử Vi", chieu_dom: "🪞 Chiếu Đởm",
 };
-function methodLabel(m) { return METHOD_LABEL[m] || m; }
+function methodLabel(m) { return Object.hasOwn(METHOD_LABEL, m) ? METHOD_LABEL[m] : m; }
 async function loadActivity() {
   activityLoading.value = true; activityDetail.value = null;
   try {
     const qs = new URLSearchParams({ limit: "60" });
     if (activityMethod.value) qs.set("method", activityMethod.value);
     const r = await fetch(`/api/admin/activity?${qs}`, { headers: authHeaders(), credentials: "include" });
-    const d = await r.json();
-    if (d.status === "ok") activity.value = d.activity || [];
-  } finally { activityLoading.value = false; }
+    const d = asPlainObj(await readJsonSafe(r));
+    if (!alive) return;
+    if (r.ok && d?.status === "ok" && Array.isArray(d.activity)) activity.value = d.activity.filter(asPlainObj);
+  } catch { /* ignore */ }
+  finally { if (alive) activityLoading.value = false; }
 }
 async function viewActivity(id) {
   if (activityDetail.value && activityDetail.value.id === id) { activityDetail.value = null; return; }
   try {
-    const r = await fetch(`/api/admin/activity/${id}`, { headers: authHeaders(), credentials: "include" });
-    const d = await r.json();
-    if (d.status === "ok") activityDetail.value = d;
+    const r = await fetch(`/api/admin/activity/${encodeURIComponent(id)}`, { headers: authHeaders(), credentials: "include" });
+    const d = asPlainObj(await readJsonSafe(r));
+    if (!alive) return;
+    if (r.ok && d?.status === "ok") activityDetail.value = d;
   } catch { /* ignore */ }
 }
 
@@ -714,13 +861,13 @@ const actionIcon = {
         </h3>
         <p v-if="!costsData" class="ap-empty">Bấm ↻ để load (scan disk có thể mất 1-2s)</p>
         <div v-else>
-          <p><b>Tổng: ${{ costsData.total_cost_usd?.toFixed(4) }}</b> · {{ costsData.total_files_scanned }} files</p>
+          <p><b>Tổng: ${{ Number(costsData.total_cost_usd || 0).toFixed(4) }}</b> · {{ costsData.total_files_scanned }} files</p>
           <table class="ap-table">
             <thead><tr><th>Người dùng</th><th>Chi phí (USD)</th><th>Tệp</th></tr></thead>
             <tbody>
               <tr v-for="b in costsData.breakdown.slice(0, 10)" :key="b.user_id">
                 <td>{{ b.email }}</td>
-                <td>${{ b.cost_usd.toFixed(4) }}</td>
+                <td>${{ Number(b.cost_usd || 0).toFixed(4) }}</td>
                 <td>{{ b.files_count }}</td>
               </tr>
             </tbody>
@@ -904,7 +1051,7 @@ const actionIcon = {
                 <div><span>Đăng nhập gần nhất</span><b>{{ fmtRelative(userDetail.user.last_login_at) }}</b></div>
                 <div><span>Phải đổi mật khẩu</span><b>{{ userDetail.user.must_change_password ? 'Có' : 'Không' }}</b></div>
                 <div><span>Bộ nhớ đệm</span><b>{{ userDetail.cache_size_mb }} MB</b></div>
-                <div><span>Chi phí tích luỹ</span><b>${{ (userDetail.total_cost_usd || 0).toFixed(4) }}</b></div>
+                <div><span>Chi phí tích luỹ</span><b>${{ Number(userDetail.total_cost_usd || 0).toFixed(4) }}</b></div>
                 <div><span>Tổng lượt gieo</span><b>{{ userDetail.castings_total }}</b></div>
                 <div v-if="userDetail.user.is_suspended" class="ap-suspend-info">
                   <span>Lý do khoá</span><b>{{ userDetail.user.suspend_reason || '—' }}</b>
@@ -990,7 +1137,7 @@ const actionIcon = {
         </thead>
         <tbody>
           <tr v-for="e in auditData.entries" :key="e.id">
-            <td>{{ actionIcon[e.action] || '·' }}</td>
+            <td>{{ Object.hasOwn(actionIcon, e.action) ? actionIcon[e.action] : '·' }}</td>
             <td><small>{{ fmtTime(e.created_at) }}</small></td>
             <td>{{ e.action }}</td>
             <td>{{ e.target_email || '—' }}</td>
@@ -1094,6 +1241,7 @@ const actionIcon = {
 
     <!-- ─── 💰 DOANH THU / XU (monetization, đồng bộ AppChat) ──────────────── -->
     <section v-if="subTab === 'xu'" class="ap-section">
+      <p v-if="!xuTabLoading && promoMsg" class="ap-xu-msg">{{ promoMsg }}</p>
       <div v-if="xuTabLoading" class="ap-loading">Đang tải doanh thu…</div>
       <template v-else-if="xuOverview">
         <div class="ap-xu-cards">
@@ -1158,7 +1306,6 @@ const actionIcon = {
           <input type="number" v-model.number="promoForm.max_total" placeholder="Cap (∞)" class="ap-xu-in" style="width:90px" />
           <button class="ap-btn-warn" :disabled="promoBusy" @click="createPromo">Tạo mã</button>
         </div>
-        <p v-if="promoMsg" class="ap-xu-msg">{{ promoMsg }}</p>
         <table class="ap-xu-tx" v-if="promoCodes.length">
           <thead><tr><th>Mã</th><th>Xu</th><th>Chiến dịch</th><th>Đã đổi</th><th>Xu phát</th><th>Đổi cuối</th><th></th></tr></thead>
           <tbody>
