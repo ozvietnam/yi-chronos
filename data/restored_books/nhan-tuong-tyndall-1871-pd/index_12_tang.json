@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-tyndall-1871-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Fragments of Science for Unscientific People (John Tyndall, New York: D. Appleton and Company, 1871) về giới hạn nhận thức, khoảng cách giữa dữ kiện vật lý và tâm thức, vai trò lý trí, tự rèn điềm tĩnh và tránh định kiến.",
+  "monographs": [
+    {
+      "slug": "td-01-gioi-han-cua-tam-tri-truoc-khoang-lang",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Tâm trí con người giống như một nhạc cụ có quãng âm giới hạn, ngoài hai đầu đó là khoảng lặng vô tận",
+      "title_zh": "Fragments of Science · IV. Matter and Force (1871)",
+      "primary_source_url": "https://archive.org/details/fragmentsscience00tyndrich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "The mind of man may be compared to a musical instrument with a certain range of notes, beyond which in both directions we have an infinitude of silence.",
+      "summary_vi": "Ẩn dụ khiêm tốn nhận thức tuyệt đẹp của nhà vật lý John Tyndall: không có phép đo nào bao quát hết một con người sống động. Khi đọc nét mặt hay dáng giọng, ta chỉ quan sát được một quãng hẹp tại một thời điểm — luôn để lại khoảng mở tôn trọng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu khoa học phổ thông phạm vi công cộng (John Tyndall, New York: D. Appleton and Company, 1871, Internet Archive). Chỉ dùng để đối chiếu khiêm tốn nhận thức, giới hạn đo đạc vật lý trước đời sống tinh thần, kiểm chứng bằng lý trí, tự rèn tính điềm tĩnh và tránh thiên kiến — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Khiêm tốn trước giới hạn quan sát là nền tảng của đọc tướng có trách nhiệm.",
+      "author_context": {
+        "era_vi": "Ấn bản New York: D. Appleton and Company, 1871 (Internet Archive)",
+        "authors_vi": "John Tyndall (Fragments of Science · ấn bản 1871)",
+        "foundational_axioms_vi": "Tâm trí con người có dải cảm nhận hữu hạn; không thể nhảy tắt từ dữ kiện vật lý để kết luận trọn vẹn về tâm thức; trí tưởng tượng chỉ mạnh khi đi kèm lý trí kiểm chứng; tự kiểm tính nóng nảy sinh sự bình thản; kiên nhẫn hiểu sâu và cảnh giác định kiến sẵn có.",
+        "polemical_target_vi": "Tham vọng phán đoán trọn vẹn nội tâm chỉ từ chỉ số bề mặt, sự nóng vội bỏ qua kiểm chứng và sức bóp méo nhận thức của định kiến có sẵn."
+      }
+    },
+    {
+      "slug": "td-02-khong-the-nhay-tat-tu-du-kien-vat-ly-sang-tam-thuc",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Khoảng cách từ cấu trúc vật lý của bộ não tới trải nghiệm ý thức bên trong vẫn không thể suy tắt",
+      "title_zh": "Fragments of Science · VI. Scientific Materialism (1871)",
+      "primary_source_url": "https://archive.org/details/fragmentsscience00tyndrich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "But the passage from the physics of the brain to the corresponding facts of consciousness is unthinkable.",
+      "summary_vi": "Một trong những câu viết nổi tiếng nhất khoa học thế kỷ XIX — chốt chặt thứ bậc Hình < Khí < Thần < Tâm: ngay cả khi nhìn thấy chi tiết vật lý đến mức nhỏ nhất, máy móc vẫn không thể suy thẳng ra phẩm chất, động cơ hay chiều sâu nội tâm.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu khoa học phổ thông phạm vi công cộng (John Tyndall, New York: D. Appleton and Company, 1871, Internet Archive). Chỉ dùng để đối chiếu khiêm tốn nhận thức, giới hạn đo đạc vật lý trước đời sống tinh thần, kiểm chứng bằng lý trí, tự rèn tính điềm tĩnh và tránh thiên kiến — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Cấm suy diễn đạo đức, trí tuệ hay số mệnh từ ảnh tĩnh hay số đo cơ thể.",
+      "author_context": {
+        "era_vi": "Ấn bản New York: D. Appleton and Company, 1871 (Internet Archive)",
+        "authors_vi": "John Tyndall (Fragments of Science · ấn bản 1871)",
+        "foundational_axioms_vi": "Tâm trí con người có dải cảm nhận hữu hạn; không thể nhảy tắt từ dữ kiện vật lý để kết luận trọn vẹn về tâm thức; trí tưởng tượng chỉ mạnh khi đi kèm lý trí kiểm chứng; tự kiểm tính nóng nảy sinh sự bình thản; kiên nhẫn hiểu sâu và cảnh giác định kiến sẵn có.",
+        "polemical_target_vi": "Tham vọng phán đoán trọn vẹn nội tâm chỉ từ chỉ số bề mặt, sự nóng vội bỏ qua kiểm chứng và sức bóp méo nhận thức của định kiến có sẵn."
+      }
+    },
+    {
+      "slug": "td-03-tri-tuong-tuong-can-ly-tri-dan-duong",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Được lý trí hợp tác dẫn dắt và giới hạn lại, trí tưởng tượng mới trở thành công cụ khám phá mạnh mẽ",
+      "title_zh": "Fragments of Science · VII. Scientific Use of the Imagination (1871)",
+      "primary_source_url": "https://archive.org/details/fragmentsscience00tyndrich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Bounded and conditioned by cooperant Reason, imagination becomes the mightiest instrument of the physical discoverer.",
+      "summary_vi": "Cân bằng hoàn hảo với Khắc Ý (#135): không bác bỏ trực giác hay hình ảnh liên tưởng giàu sức gợi, nhưng luôn neo bằng lý trí kiểm chứng. Mọi nhận xét văn hóa hay so sánh biểu tượng chỉ hữu ích khi giúp ta hiểu mình hơn chứ không gieo hoang mang.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu khoa học phổ thông phạm vi công cộng (John Tyndall, New York: D. Appleton and Company, 1871, Internet Archive). Chỉ dùng để đối chiếu khiêm tốn nhận thức, giới hạn đo đạc vật lý trước đời sống tinh thần, kiểm chứng bằng lý trí, tự rèn tính điềm tĩnh và tránh thiên kiến — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Giữ cân bằng giữa cảm nhận tinh tế và kiểm chứng khách quan.",
+      "author_context": {
+        "era_vi": "Ấn bản New York: D. Appleton and Company, 1871 (Internet Archive)",
+        "authors_vi": "John Tyndall (Fragments of Science · ấn bản 1871)",
+        "foundational_axioms_vi": "Tâm trí con người có dải cảm nhận hữu hạn; không thể nhảy tắt từ dữ kiện vật lý để kết luận trọn vẹn về tâm thức; trí tưởng tượng chỉ mạnh khi đi kèm lý trí kiểm chứng; tự kiểm tính nóng nảy sinh sự bình thản; kiên nhẫn hiểu sâu và cảnh giác định kiến sẵn có.",
+        "polemical_target_vi": "Tham vọng phán đoán trọn vẹn nội tâm chỉ từ chỉ số bề mặt, sự nóng vội bỏ qua kiểm chứng và sức bóp méo nhận thức của định kiến có sẵn."
+      }
+    },
+    {
+      "slug": "td-04-tu-kiem-tinh-nong-nay-sinh-binh-than",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Faraday tự ghi nhận nét nóng nảy của mình và bền bỉ kiềm lại — thói quen ấy mang đến sự bình thản tuổi xế chiều",
+      "title_zh": "Fragments of Science · XII. Life and Letters of Faraday (1871)",
+      "primary_source_url": "https://archive.org/details/fragmentsscience00tyndrich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Faraday notes his own impetuosity, and incessantly checks it.",
+      "summary_vi": "Bằng chứng sống động nhất của câu Tâm chuyển Tướng — đồng điệu trực tiếp với đạo dưỡng thần ở Trang Tử · Khắc Ý (#135): tính khí nóng vội không phải bản án cố định. Nhận ra chính mình rồi luyện kiềm nhẹ mỗi ngày tạo nên thần thái dịu êm bền lâu.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu khoa học phổ thông phạm vi công cộng (John Tyndall, New York: D. Appleton and Company, 1871, Internet Archive). Chỉ dùng để đối chiếu khiêm tốn nhận thức, giới hạn đo đạc vật lý trước đời sống tinh thần, kiểm chứng bằng lý trí, tự rèn tính điềm tĩnh và tránh thiên kiến — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Thói quen ứng xử hiền hòa có thể rèn từng chút mỗi ngày.",
+      "author_context": {
+        "era_vi": "Ấn bản New York: D. Appleton and Company, 1871 (Internet Archive)",
+        "authors_vi": "John Tyndall (Fragments of Science · ấn bản 1871)",
+        "foundational_axioms_vi": "Tâm trí con người có dải cảm nhận hữu hạn; không thể nhảy tắt từ dữ kiện vật lý để kết luận trọn vẹn về tâm thức; trí tưởng tượng chỉ mạnh khi đi kèm lý trí kiểm chứng; tự kiểm tính nóng nảy sinh sự bình thản; kiên nhẫn hiểu sâu và cảnh giác định kiến sẵn có.",
+        "polemical_target_vi": "Tham vọng phán đoán trọn vẹn nội tâm chỉ từ chỉ số bề mặt, sự nóng vội bỏ qua kiểm chứng và sức bóp méo nhận thức của định kiến có sẵn."
+      }
+    },
+    {
+      "slug": "td-05-kien-nhan-hieu-sau-khong-voi-bo-cuoc",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Nếu có điều gì còn mờ hoặc chưa đủ rõ, bạn hoàn toàn có thể làm sáng nó bằng suy ngẫm kiên nhẫn",
+      "title_zh": "Fragments of Science · XIII. A Lecture on Magnetism (1871)",
+      "primary_source_url": "https://archive.org/details/fragmentsscience00tyndrich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "If there be any thing obscure or confused or incomplete in my statement, you ought now, by patient thought",
+      "summary_vi": "Lời khuyên học tập sáng rõ đối lập với thói phán vội theo một bức ảnh: muốn hiểu tại sao mình mỏi mắt, khan giọng hay mất tập trung, hãy kiên nhẫn quan sát đủ chuỗi nguyên nhân (giờ ngủ, ánh sáng, nhịp làm việc) thay vì nghe lời giải thích tắt.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu khoa học phổ thông phạm vi công cộng (John Tyndall, New York: D. Appleton and Company, 1871, Internet Archive). Chỉ dùng để đối chiếu khiêm tốn nhận thức, giới hạn đo đạc vật lý trước đời sống tinh thần, kiểm chứng bằng lý trí, tự rèn tính điềm tĩnh và tránh thiên kiến — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Hiểu rõ cơ chế giúp sửa thói quen nhẹ nhàng và hiệu quả hơn.",
+      "author_context": {
+        "era_vi": "Ấn bản New York: D. Appleton and Company, 1871 (Internet Archive)",
+        "authors_vi": "John Tyndall (Fragments of Science · ấn bản 1871)",
+        "foundational_axioms_vi": "Tâm trí con người có dải cảm nhận hữu hạn; không thể nhảy tắt từ dữ kiện vật lý để kết luận trọn vẹn về tâm thức; trí tưởng tượng chỉ mạnh khi đi kèm lý trí kiểm chứng; tự kiểm tính nóng nảy sinh sự bình thản; kiên nhẫn hiểu sâu và cảnh giác định kiến sẵn có.",
+        "polemical_target_vi": "Tham vọng phán đoán trọn vẹn nội tâm chỉ từ chỉ số bề mặt, sự nóng vội bỏ qua kiểm chứng và sức bóp méo nhận thức của định kiến có sẵn."
+      }
+    },
+    {
+      "slug": "td-06-canh-giac-dinh-kien-lam-meo-loi-ke",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Những định kiến có sẵn trong đầu có thể bóp méo lời chứng ngay cả của người rất trung thực",
+      "title_zh": "Fragments of Science · XIV. Science and Spirits (1871)",
+      "primary_source_url": "https://archive.org/details/fragmentsscience00tyndrich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Preconceived notions can, moreover, vitiate, to an extraordinary degree, the testimony of even veracious persons.",
+      "summary_vi": "Bài học tâm lý học nhận thức đi trước thời đại: khi đã tin sẵn một nhãn tướng hoặc một lời bói, ngay cả người thật lòng và cẩn thận cũng vô tình chỉ nhớ điều khớp định kiến. Đây chính là lý do Viện luôn đề cao đọc mở, đối chiếu nhiều kênh.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu khoa học phổ thông phạm vi công cộng (John Tyndall, New York: D. Appleton and Company, 1871, Internet Archive). Chỉ dùng để đối chiếu khiêm tốn nhận thức, giới hạn đo đạc vật lý trước đời sống tinh thần, kiểm chứng bằng lý trí, tự rèn tính điềm tĩnh và tránh thiên kiến — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu khoa học phổ thông phục vụ tự phản tư; không thay chẩn đoán y khoa.",
+      "author_context": {
+        "era_vi": "Ấn bản New York: D. Appleton and Company, 1871 (Internet Archive)",
+        "authors_vi": "John Tyndall (Fragments of Science · ấn bản 1871)",
+        "foundational_axioms_vi": "Tâm trí con người có dải cảm nhận hữu hạn; không thể nhảy tắt từ dữ kiện vật lý để kết luận trọn vẹn về tâm thức; trí tưởng tượng chỉ mạnh khi đi kèm lý trí kiểm chứng; tự kiểm tính nóng nảy sinh sự bình thản; kiên nhẫn hiểu sâu và cảnh giác định kiến sẵn có.",
+        "polemical_target_vi": "Tham vọng phán đoán trọn vẹn nội tâm chỉ từ chỉ số bề mặt, sự nóng vội bỏ qua kiểm chứng và sức bóp méo nhận thức của định kiến có sẵn."
+      }
+    }
+  ]
+}

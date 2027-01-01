@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-trang-tu-khac-y-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Trang Tử · Khắc Ý (zh.wikisource.org, revid=11117701) về buông thói gồng ép cực đoan, giữ lòng êm phẳng, nghỉ ngơi tránh kiệt sức, ví dụ mặt nước trong–thông và đạo dưỡng thần bền bỉ.",
+  "monographs": [
+    {
+      "slug": "ky-01-khong-gong-minh-khac-nguoi-de-noi-bat",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Gồng mình giữ nếp khắc nghiệt, xa lánh đời thường hay nói lời gay gắt chỉ để tỏ ra cao ngạo",
+      "title_zh": "刻意 · 刻意尚行爲亢而已",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/刻意&oldid=11117701",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "刻意尚行，離世異俗，高論怨誹，爲亢而已矣",
+      "summary_vi": "Mở đầu thiên Khắc Ý, Trang Tử nhẹ nhàng bóc trần cái bẫy gồng mình: những ai lấy vẻ nghiêm nghị quá mức, chê bai xung quanh hay ép bản thân thành hình mẫu cực đoan đều dễ mệt mỏi. Đọc tướng hiện đại tránh gắn giá trị con người vào vẻ ngoài gượng ép.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Khắc Ý, zh.wikisource.org). Chỉ dùng để tự quán sát nếp nghỉ ngơi điều độ, giữ lòng êm phẳng, tránh gồng ép phô trương và nuôi dưỡng sự tinh thuần trong giao tiếp hằng ngày — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Thần thái tự nhiên luôn nhẹ nhàng hơn vẻ cứng gồng cố diễn.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (~thế kỷ IV–III TCN) — Ngoại Thiên Trang Tử trên zh.wikisource.org",
+        "authors_vi": "Trang Tử · Khắc Ý (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Không cố gồng mình khác người để nổi bật; lòng êm phẳng thì lo âu khó chen vào; thân mỏi không nghỉ sẽ suy kiệt; nước trong nhờ ít tạp và phải chảy thông mới sạch; dưỡng thần bắt đầu từ sự giản dị, tĩnh và vững.",
+        "polemical_target_vi": "Thói gồng ép khắc nghiệt để tỏ ra khác biệt, sự vắt kiệt thể lực không nghỉ ngơi và thói giữ tâm ứ đọng đầy định kiến."
+      }
+    },
+    {
+      "slug": "ky-02-em-phang-tinh-lang-la-nen-cua-song-khoe",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Thong dong dịu nhẹ và bớt ồn ào là nền phẳng của đất trời, cũng là cốt lõi bền bỉ bên trong",
+      "title_zh": "刻意 · 恬淡寂漠天地之平",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/刻意&oldid=11117701",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "夫恬淡寂漠，虛无无爲，此天地之平，而道德之質也",
+      "summary_vi": "Tâm trí cũng cần mặt phẳng nghỉ ngơi như mặt đất cân bằng: khi hạ bớt những đòi hỏi hối hả và tiếng ồn tự tạo, hơi thở sâu hơn, gương mặt giãn ra và lời nói giữ được sự ấm áp. Song hành cùng giới hạn nhận thức của John Tyndall (1871) (#136).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Khắc Ý, zh.wikisource.org). Chỉ dùng để tự quán sát nếp nghỉ ngơi điều độ, giữ lòng êm phẳng, tránh gồng ép phô trương và nuôi dưỡng sự tinh thuần trong giao tiếp hằng ngày — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tìm khoảng lặng mỗi ngày giúp cơ mặt và giọng nói tự trở lại nhịp mềm.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (~thế kỷ IV–III TCN) — Ngoại Thiên Trang Tử trên zh.wikisource.org",
+        "authors_vi": "Trang Tử · Khắc Ý (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Không cố gồng mình khác người để nổi bật; lòng êm phẳng thì lo âu khó chen vào; thân mỏi không nghỉ sẽ suy kiệt; nước trong nhờ ít tạp và phải chảy thông mới sạch; dưỡng thần bắt đầu từ sự giản dị, tĩnh và vững.",
+        "polemical_target_vi": "Thói gồng ép khắc nghiệt để tỏ ra khác biệt, sự vắt kiệt thể lực không nghỉ ngơi và thói giữ tâm ứ đọng đầy định kiến."
+      }
+    },
+    {
+      "slug": "ky-03-binh-an-ben-trong-che-chan-lo-au",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Sống giản dị và điềm đạm thì nỗi lo khó chen vào, tinh thần được giữ trọn vẹn không hao hụt",
+      "title_zh": "刻意 · 平易恬淡神不虧",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/刻意&oldid=11117701",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "平易恬淡，則憂患不能入，邪氣不能襲，故其德全而神不虧。",
+      "summary_vi": "Điểm gặp gỡ rõ nét giữa cổ học và tâm lý học hiện đại: ngủ ngon, tâm phẳng, nhịp sống đều làm giảm sức nặng của căng thẳng tích tụ. Nhờ vậy ánh mắt sáng ổn định mà không cần gắng gượng che giấu vẻ mỏi mệt.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Khắc Ý, zh.wikisource.org). Chỉ dùng để tự quán sát nếp nghỉ ngơi điều độ, giữ lòng êm phẳng, tránh gồng ép phô trương và nuôi dưỡng sự tinh thuần trong giao tiếp hằng ngày — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Chăm sự ổn định bên trong luôn hữu ích hơn chỉ tô sửa bề ngoài khi đã mệt.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (~thế kỷ IV–III TCN) — Ngoại Thiên Trang Tử trên zh.wikisource.org",
+        "authors_vi": "Trang Tử · Khắc Ý (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Không cố gồng mình khác người để nổi bật; lòng êm phẳng thì lo âu khó chen vào; thân mỏi không nghỉ sẽ suy kiệt; nước trong nhờ ít tạp và phải chảy thông mới sạch; dưỡng thần bắt đầu từ sự giản dị, tĩnh và vững.",
+        "polemical_target_vi": "Thói gồng ép khắc nghiệt để tỏ ra khác biệt, sự vắt kiệt thể lực không nghỉ ngơi và thói giữ tâm ứ đọng đầy định kiến."
+      }
+    },
+    {
+      "slug": "ky-04-than-moi-khong-nghi-se-suy-kiet",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Thân làm việc mãi không nghỉ sẽ mỏi rã, tinh thần vắt kiệt không dừng sẽ hao cạn",
+      "title_zh": "刻意 · 形勞不休則弊",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/刻意&oldid=11117701",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "形勞而不休則弊，精用而不已則勞，勞則竭。",
+      "summary_vi": "Lời nhắc thực tế bậc nhất của Khắc Ý cho người bận rộn: sắc mặt sạm và giọng đứt hơi phần lớn bắt nguồn từ thiếu ngủ và làm việc quá sức kéo dài — chứ không phải dấu hiệu số mệnh xấu. Nghỉ ngơi đúng lúc là bước phục hồi đầu tiên.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Khắc Ý, zh.wikisource.org). Chỉ dùng để tự quán sát nếp nghỉ ngơi điều độ, giữ lòng êm phẳng, tránh gồng ép phô trương và nuôi dưỡng sự tinh thuần trong giao tiếp hằng ngày — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Khi thấy mỏi mệt kéo dài, hãy ưu tiên ngủ đủ và thăm khám y tế nếu cần.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (~thế kỷ IV–III TCN) — Ngoại Thiên Trang Tử trên zh.wikisource.org",
+        "authors_vi": "Trang Tử · Khắc Ý (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Không cố gồng mình khác người để nổi bật; lòng êm phẳng thì lo âu khó chen vào; thân mỏi không nghỉ sẽ suy kiệt; nước trong nhờ ít tạp và phải chảy thông mới sạch; dưỡng thần bắt đầu từ sự giản dị, tĩnh và vững.",
+        "polemical_target_vi": "Thói gồng ép khắc nghiệt để tỏ ra khác biệt, sự vắt kiệt thể lực không nghỉ ngơi và thói giữ tâm ứ đọng đầy định kiến."
+      }
+    },
+    {
+      "slug": "ky-05-nuoc-trong-nho-it-tap-va-chay-thong",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Bản tính của nước là không pha tạp thì trong, không xao động thì phẳng; nhưng bị bịt kín chẳng chảy cũng không trong",
+      "title_zh": "刻意 · 水性清平且須流通",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/刻意&oldid=11117701",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "水之性，不雜則清，莫動則平，鬱閉而不流，亦不能清，天德之象也。",
+      "summary_vi": "Một hình ảnh so sánh kỳ diệu và cân bằng: người ta hay tưởng tĩnh là đóng cửa ngồi im mãi, nhưng Trang Tử chỉ rõ — nước bị ứ đọng không chảy sẽ đục. Cũng như con người cần kết hợp tĩnh tâm nghỉ ngơi với vận động, sẻ chia và học hỏi.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Khắc Ý, zh.wikisource.org). Chỉ dùng để tự quán sát nếp nghỉ ngơi điều độ, giữ lòng êm phẳng, tránh gồng ép phô trương và nuôi dưỡng sự tinh thuần trong giao tiếp hằng ngày — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Cân bằng giữa lắng nghe yên tĩnh và vận động, trò chuyện giúp khí sắc tươi tỉnh.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (~thế kỷ IV–III TCN) — Ngoại Thiên Trang Tử trên zh.wikisource.org",
+        "authors_vi": "Trang Tử · Khắc Ý (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Không cố gồng mình khác người để nổi bật; lòng êm phẳng thì lo âu khó chen vào; thân mỏi không nghỉ sẽ suy kiệt; nước trong nhờ ít tạp và phải chảy thông mới sạch; dưỡng thần bắt đầu từ sự giản dị, tĩnh và vững.",
+        "polemical_target_vi": "Thói gồng ép khắc nghiệt để tỏ ra khác biệt, sự vắt kiệt thể lực không nghỉ ngơi và thói giữ tâm ứ đọng đầy định kiến."
+      }
+    },
+    {
+      "slug": "ky-06-duong-than-tu-su-thuan-khiet-va-vung",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Thuần nhất không pha tạp, tĩnh vững không chao đảo, dịu nhẹ không ép — đó là đạo nuôi dưỡng tinh thần",
+      "title_zh": "刻意 · 純粹靜一養神之道",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/刻意&oldid=11117701",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "純粹而不雜，靜一而不變，淡而无爲，動而以天行，此養神之道也。",
+      "summary_vi": "Đúc kết cặp #68 cùng John Tyndall (1871) (#136): khi Tyndall nhắc Faraday biết tự kềm nét nóng nảy để về già tìm thấy sự bình thản bền vững, câu ấy nối thẳng về đạo dưỡng thần — nuôi lòng chân thật, không chạy theo ồn ào, hành động đúng nhịp.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Khắc Ý, zh.wikisource.org). Chỉ dùng để tự quán sát nếp nghỉ ngơi điều độ, giữ lòng êm phẳng, tránh gồng ép phô trương và nuôi dưỡng sự tinh thuần trong giao tiếp hằng ngày — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu triết học cổ để tự điều tiết thói quen sống; không đoán mệnh hay chẩn đoán bệnh.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (~thế kỷ IV–III TCN) — Ngoại Thiên Trang Tử trên zh.wikisource.org",
+        "authors_vi": "Trang Tử · Khắc Ý (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Không cố gồng mình khác người để nổi bật; lòng êm phẳng thì lo âu khó chen vào; thân mỏi không nghỉ sẽ suy kiệt; nước trong nhờ ít tạp và phải chảy thông mới sạch; dưỡng thần bắt đầu từ sự giản dị, tĩnh và vững.",
+        "polemical_target_vi": "Thói gồng ép khắc nghiệt để tỏ ra khác biệt, sự vắt kiệt thể lực không nghỉ ngơi và thói giữ tâm ứ đọng đầy định kiến."
+      }
+    }
+  ]
+}
