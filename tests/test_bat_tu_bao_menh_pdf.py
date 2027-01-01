@@ -110,3 +110,35 @@ def test_explicit_current_age():
         current_age=50,  # explicit override
     )
     assert isinstance(html, str)
+
+
+def test_cover_footer_and_auto_age_respect_timezone(monkeypatch):
+    from datetime import datetime as real_datetime, timezone as dt_tz
+    import engine.bat_tu.bao_menh_pdf as mod
+
+    fixed_utc = real_datetime(2026, 12, 31, 20, 0, tzinfo=dt_tz.utc)
+    seen_ages: list[int | None] = []
+
+    class _FakeDatetime:
+        @classmethod
+        def now(cls, tz=None):
+            return fixed_utc.astimezone(tz) if tz is not None else fixed_utc.replace(tzinfo=None)
+
+    import engine.bat_tu as bt_pkg
+    orig_pkg_ln = bt_pkg.analyze_luu_nien
+
+    def _spy_ln(state, current_age=None):
+        seen_ages.append(current_age)
+        return orig_pkg_ln(state, current_age=current_age)
+
+    monkeypatch.setattr(mod, "datetime", _FakeDatetime)
+    monkeypatch.setattr(bt_pkg, "analyze_luu_nien", _spy_ln)
+
+    html_vn = compose_bao_menh_html("1990-05-15T08:30", timezone="Asia/Ho_Chi_Minh", gender="nam")
+    html_ny = compose_bao_menh_html("1990-05-15T08:30", timezone="America/New_York", gender="nam")
+
+    assert "01/01/2027 03:00" in html_vn
+    assert "2027-01-01 03:00" in html_vn
+    assert "31/12/2026 15:00" in html_ny
+    assert "2026-12-31 15:00" in html_ny
+    assert seen_ages == [37, 36]
