@@ -262,4 +262,35 @@ describe('TuVi3LayerPanel', () => {
     el.querySelector('.mc-sau-err button')?.click()
     await vi.waitFor(() => expect(el.textContent).toContain('Câu hỏi lần ba?'))
   })
+
+  it('hiện khối Định lý gốc đang vận hành mặc định đóng khi API trả dinh_ly_van_hanh', async () => {
+    const kqWithDl = {
+      ...KQ,
+      dinh_ly_van_hanh: [
+        {
+          id: 'vo_chinh_dieu',
+          mon: 'Tử Vi',
+          ten: 'Vô chính diệu linh hoạt',
+          ly_do_khop: 'Cung chính không có chính tinh tọa cố định.',
+          tom_tat_doi_thuong: 'Linh hoạt mượn điểm tựa xung quanh.',
+          tuong_thien_nhien: 'Mặt hồ phẳng đón gió.',
+          tuong_hien_dai_thuan: 'Đội nhóm linh hoạt.',
+          tuong_hien_dai_qua_tai: 'Dễ đổi hướng liên tục.',
+          khe_tinh_thuc: 'Hôm nay giữ một trục chính nào?',
+        },
+      ],
+    }
+    vi.stubGlobal('fetch', vi.fn(async (u) => String(u).includes('from-birth')
+      ? new Response(JSON.stringify(kqWithDl), { status: 200 })
+      : new Response(JSON.stringify({ detail: 'skip' }), { status: 422 })))
+    const el = document.createElement('div')
+    const app = createApp({ render: () => h(TuVi3LayerPanel, { birthDatetimeLocal: '1975-11-02T14:30', gender: 'nam' }) })
+    app.mount(el)
+    dang.push(app)
+    await vi.waitFor(() => expect(el.querySelector('[data-test="tu-vi-dinh-ly-van-hanh"]')).toBeTruthy())
+    const det = el.querySelector('[data-test="tu-vi-dinh-ly-van-hanh"]')
+    expect(det.hasAttribute('open')).toBe(false)
+    expect(det.textContent).toContain('Vô chính diệu linh hoạt')
+    expect(det.textContent).toContain('Mặt hồ phẳng đón gió.')
+  })
 })
