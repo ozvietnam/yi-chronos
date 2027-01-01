@@ -25,10 +25,12 @@ def test_luu_do_arithmetic_va_cap_kiem():
 
 
 def test_kao_khac_cha_me_khop_sach():
-    """Trọn phép: 年柱甲子 → 父母爻巳 → cha 乾宫9253 (sinh tiêu 蛇/Rắn)."""
+    """Trọn phép: 年柱甲子 → 父母爻巳 → cha 乾宫9253 (sinh tiêu Rắn / 蛇)."""
     r = kao_khac_cha_me("Giáp", "Tý")
     assert r["que"] == "Tỷ" and r["phu_mau_chi"] == "Tỵ"
-    assert r["cha"]["mat_so"] == 9253 and "蛇" in r["cha"]["sinh_tieu"]
+    assert r["cha"]["mat_so"] == 9253
+    assert r["cha"]["sinh_tieu"] == "Rắn"
+    assert "蛇" in r["cha"]["dieu_van_chuan"]
     assert r["me"]["mat_so"] == 9855
 
 

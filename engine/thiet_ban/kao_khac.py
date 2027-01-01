@@ -26,9 +26,9 @@ HALOC_CHI = {"Tý": (1, 6), "Hợi": (1, 6), "Dần": (3, 8), "Mão": (3, 8),
 
 CHI12 = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ",
          "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"]
-ZODIAC = {"Tý": "鼠 (Chuột)", "Sửu": "牛 (Trâu)", "Dần": "虎 (Hổ)", "Mão": "兔 (Mèo)",
-          "Thìn": "龙 (Rồng)", "Tỵ": "蛇 (Rắn)", "Ngọ": "马 (Ngựa)", "Mùi": "羊 (Dê)",
-          "Thân": "猴 (Khỉ)", "Dậu": "鸡 (Gà)", "Tuất": "狗 (Chó)", "Hợi": "猪 (Lợn)"}
+ZODIAC = {"Tý": "Chuột", "Sửu": "Trâu", "Dần": "Hổ", "Mão": "Mèo",
+          "Thìn": "Rồng", "Tỵ": "Rắn", "Ngọ": "Ngựa", "Mùi": "Dê",
+          "Thân": "Khỉ", "Dậu": "Gà", "Tuất": "Chó", "Hợi": "Lợn"}
 ZODIAC_ZH = {"Tý": "鼠", "Sửu": "牛", "Dần": "虎", "Mão": "兔", "Thìn": "龙", "Tỵ": "蛇",
              "Ngọ": "马", "Mùi": "羊", "Thân": "猴", "Dậu": "鸡", "Tuất": "狗", "Hợi": "猪"}
 # Vùng 条文 流度 (9003-10155) rơi vào trang 下篇 THIẾU trong scan → corpus dính code 流度
