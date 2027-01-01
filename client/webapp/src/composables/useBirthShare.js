@@ -229,6 +229,9 @@ export function applyBirthFromUrlOnMount() {
     if (existing.name !== URL_DRIVEN_PERSON_NAME) {
       patch.name = URL_DRIVEN_PERSON_NAME;
     }
+    if (typeof existing.notes === "string" && existing.notes.includes("tab Profiles")) {
+      patch.notes = "Tạo tự động từ liên kết chia sẻ ngày sinh. Có thể đổi tên hoặc xóa trong mục Hồ sơ.";
+    }
     if (parsed.gender && existing.gender !== parsed.gender) {
       patch.gender = parsed.gender;
     }

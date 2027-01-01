@@ -1480,7 +1480,7 @@
           "modern_meaning_vi": "Nền tâm lý và tài lực vững giúp giảm tác động biến cố ngoài ý muốn."
         }
       ],
-      "epistemic_stop_boundary_vi": "Lưu ý khảo cứu: độ sáng Nhật–Nguyệt không bám góc chiếu Mặt Trời/Mặt Trăng vật lý theo vòng giờ (chưa đạt ý nghĩa thống kê sau hiệu chỉnh đa kiểm định); nên tôn trọng đây là biểu tượng Âm–Dương kinh nghiệm của cổ nhân, không giải thích bằng vật lý thiên văn giả.",
+      "epistemic_stop_boundary_vi": "Lưu ý khảo cứu: độ sáng Nhật–Nguyệt không bám góc chiếu Mặt Trời/Mặt Trăng vật lý theo vòng giờ (p > 0.05 sau hiệu chỉnh đa kiểm định); nên tôn trọng đây là biểu tượng Âm–Dương kinh nghiệm của cổ nhân, không giải thích bằng vật lý thiên văn giả.",
       "discourse_claims": [
         {
           "claim_id": "clm-rule-tu-vi-09-q1",
@@ -3034,8 +3034,8 @@
         },
         {
           "han_co": "雙重巴納姆",
-          "han_thuong": "lời phán chung chung kép",
-          "viet_han_viet": "Lời phán chung chung kép",
+          "han_thuong": "雙重泛論",
+          "viet_han_viet": "Song Trùng Phiếm Luận",
           "viet_giai_nghia": "Hiện tượng phát cả lời khen lẫn lời nhắc cho hầu hết cặp ngẫu nhiên."
         }
       ],
@@ -3066,7 +3066,7 @@
           "claim_id": "clm-tu-vi-n600-can-bang-va-khu-barnum-c1",
           "claim_type": "CLAIM",
           "school": "tu_vi",
-          "statement_vi": "Đạt 0/6 phép thử qua ngưỡng hiệu chỉnh đa kiểm định: L1=0.51699, L5=0.49918, L6=0.46467, YEAR_10=0.47132 (phân bổ cân bằng tuyệt đối (p=1.0)).",
+          "statement_vi": "Đạt 0/6 phép thử qua ngưỡng hiệu chỉnh đa kiểm định: L1=0.51699, L5=0.49918, L6=0.46467, YEAR_10=0.47132 (phân bổ cân bằng tuyệt đối, p=1.0).",
           "epistemic_tier": "TIER_B_MEASURED_CORPUS"
         },
         {
@@ -3130,14 +3130,14 @@
           },
           {
             "label_vi": "Khử mod 10",
-            "role": "phân bổ cân bằng tuyệt đối (p=1.0)"
+            "role": "Cân bằng (p=1.0)"
           },
           {
             "label_vi": "N=600 sạch",
             "role": "L6=0.465"
           },
           {
-            "label_vi": "Lời phán chung chung kép",
+            "label_vi": "Lời phán kép",
             "role": "95.9→34.0%"
           }
         ],
@@ -4182,7 +4182,7 @@
         "value": true
       },
       "primary_statement_vi": "Đọc lá số theo tinh thần kinh nghiệm cổ nhân giúp tự quan sát khuynh hướng hành vi và giữ biên cảnh báo sai số giờ sinh.",
-      "reversed_statement_vi": "Khi có kỳ vọng dự báo cứng nghề nghiệp hoặc năm biến cố: N=600 cân bằng kép (phân bổ cân bằng tuyệt đối (p=1.0)) ghi nhận 0/6 phép thử vượt ngưỡng hiệu chỉnh đa kiểm định ở ngưỡng độ phân biệt từ 0.60 trở lên.",
+      "reversed_statement_vi": "Khi có kỳ vọng dự báo cứng nghề nghiệp hoặc năm biến cố: N=600 cân bằng kép (phân bổ cân bằng tuyệt đối, p=1.0) ghi nhận 0/6 phép thử vượt mức hiệu chỉnh đa kiểm định khi độ phân biệt từ 0.60 trở lên.",
       "why_root_vi": "Tách bạch giá trị chiêm nghiệm cổ thư khỏi xác suất dự báo đo được trên dữ liệu lịch sử.",
       "replaces_legacy_atom_ids": [],
       "source_license_spdx": "PUBLIC-DOMAIN",
