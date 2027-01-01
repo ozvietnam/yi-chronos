@@ -430,8 +430,13 @@ def test_phan_tich_nhan_tuong_no_raw_jargon_in_customer_text():
     for card in rep.strata12_cards_matched:
         stmt = str(card.get("active_statement_vi") or "")
         assert "(FACS trung tính)" not in stmt
-        for bad in ("t_now", "t_0", "Iron Rule", "Zero-Storage", "PII", "ADR-", "card-nt-"):
-            assert bad not in stmt
+        for bad in (
+            "t_now", "t_0", "Iron Rule", "Zero-Storage", "PII", "ADR-", "card-nt-",
+            "*", "Wikimedia", "N=5.000", "bất túc dụng bổ", "vận hạn",
+            "FACS", "Cheirognomy", "Cheiromancy", "Arch ", "Loop ", "Whorl ",
+            "vector", "Đông Y vận khí", "Băng Giám ch.",
+        ):
+            assert bad not in stmt, f"Lọt {bad!r} trong thẻ {card.get('card_id')}: {stmt}"
     face_note = rep.channels["face"]["facs_observation"]["note_vi"]
     assert "hệ thống mã hóa biểu cảm cơ mặt" in face_note
     fp_note = rep.channels["fingerprint"]["empirical_disclaimer_vi"]
