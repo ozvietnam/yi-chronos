@@ -828,8 +828,8 @@ def admin_view_user_pdf(user_id: int, request: Request):
     from engine.tu_vi.report_pdf import generate_pdf
     try:
         pdf_path = generate_pdf("self", user_id=user_id)
-    except Exception:
-        logger.exception("Lỗi tạo báo cáo PDF quản trị cho user_id=%s", user_id)
+    except Exception as exc:
+        logger.warning("Lỗi tạo báo cáo PDF quản trị cho user_id=%s (%s)", user_id, type(exc).__name__)
         raise HTTPException(500, "Không thể tạo báo cáo PDF lúc này.")
 
     _record_audit("admin_view_pdf", user_id=user_id, actor_user_id=actor["user_id"],
@@ -879,8 +879,8 @@ def admin_bulk_action(req: BulkActionRequest, request: Request) -> dict:
                 results.append({"user_id": uid, "status": "ok", "deleted": r.get("deleted_paths", [])})
         except HTTPException as e:
             results.append({"user_id": uid, "status": "error", "detail": e.detail})
-        except Exception:
-            logger.exception("Lỗi thao tác hàng loạt quản trị action=%s user_id=%s", req.action, uid)
+        except Exception as exc:
+            logger.warning("Lỗi thao tác hàng loạt quản trị action=%s user_id=%s (%s)", req.action, uid, type(exc).__name__)
             results.append({"user_id": uid, "status": "error", "detail": "Không thể thực hiện thao tác cho người dùng này."})
 
     _record_audit("admin_bulk_action", actor_user_id=actor["user_id"], request=request,

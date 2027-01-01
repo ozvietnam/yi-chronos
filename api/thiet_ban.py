@@ -42,8 +42,8 @@ def _run_thiet_ban(label: str, fn: Callable[[], _T]) -> _T:
         return _strip_internal_thiet_ban_keys(fn())
     except (ValueError, ZoneInfoNotFoundError, KeyError, OverflowError):
         raise HTTPException(status_code=400, detail=f"Tham số không hợp lệ cho {label}.")
-    except Exception:
-        logger.exception("Lỗi nội bộ Thiết Bản (%s)", label)
+    except Exception as exc:
+        logger.warning("Lỗi nội bộ Thiết Bản (%s, %s)", label, type(exc).__name__)
         raise HTTPException(status_code=500, detail=f"Không thể tính {label} lúc này.")
 
 
@@ -179,8 +179,8 @@ def thiet_ban_luan_dieu_van(req: LuanDieuVanRequest, request: Request) -> dict:
     items = [{"so": it.so, "zh": it.zh, "ngu_canh": it.ngu_canh} for it in req.items]
     try:
         r = luan_dieu_van(items, force=req.force)
-    except Exception:
-        logger.exception("Lỗi luận điều văn Thiết Bản (%d mục)", len(items))
+    except Exception as exc:
+        logger.warning("Lỗi luận điều văn Thiết Bản (%d mục, %s)", len(items), type(exc).__name__)
         raise HTTPException(status_code=500, detail="Không thể luận điều văn lúc này.")
     return {"status": "ok", "method": "thiet_ban_sage_dich", **r}
 
