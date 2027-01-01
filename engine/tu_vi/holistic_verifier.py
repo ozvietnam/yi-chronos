@@ -166,7 +166,7 @@ def compute_tu_vi_thanh_troc(la_so: dict[str, Any]) -> dict[str, Any]:
     bright_good_count = 0
     bright_weak_count = 0
     for star, idx in chinh.items():
-        if not (isinstance(idx, int) and idx in tp_set):
+        if not (isinstance(idx, int) and not isinstance(idx, bool) and idx in tp_set):
             continue
         main_in_tp.append(star)
         lvl = _brightness_level(la_so, star)
@@ -180,7 +180,9 @@ def compute_tu_vi_thanh_troc(la_so: dict[str, Any]) -> dict[str, Any]:
             bright_weak_count += 1
             troc_hits.append({"sao": star, "nhom": "do_sang", "cung": _branch_label(idx), "muc": lvl})
 
-    vo_chinh_dieu_menh = not any(idx == menh_idx for idx in chinh.values() if isinstance(idx, int))
+    vo_chinh_dieu_menh = not any(
+        idx == menh_idx for idx in chinh.values() if isinstance(idx, int) and not isinstance(idx, bool)
+    )
 
     # 2. Lục Cát / Khôi-Việt / Tả-Hữu / Xương-Khúc + Lộc Tồn
     for star in sorted(_TRO_LUC_PHU | {_LOC_TON_NAME}):
@@ -309,7 +311,7 @@ def separate_tu_vi_temperament(la_so: dict[str, Any]) -> dict[str, Any]:
     weights: dict[str, float] = {g["key"]: 0.0 for g in _TEMPERAMENT_GROUPS}
     for star, idx in chinh.items():
         grp = _STAR_TO_GROUP.get(str(star))
-        if grp is None or not isinstance(idx, int):
+        if grp is None or not isinstance(idx, int) or isinstance(idx, bool):
             continue
         w = 0.0
         if idx == menh_idx:
@@ -426,6 +428,89 @@ def verify_holistic_tu_vi(
     }
 
 
+def _is_vn_historical(dt_naive: datetime, tz_name: str) -> bool:
+    """True khi mốc thời gian rơi vào giai đoạn đổi giờ lịch sử VN (12/1942 và 1943–1975)."""
+    from core import doi_gio
+
+    return doi_gio.o_viet_nam(tz_name) and (
+        doi_gio.nam_co_doi_gio(dt_naive.year)
+        or (dt_naive.year == 1942 and dt_naive.month == 12)
+    )
+
+
+def align_solar_clock_for_birth(
+    birth_datetime_local: str | datetime,
+    timezone_name: str = "Asia/Ho_Chi_Minh",
+    *,
+    birth_province: str | None = None,
+) -> tuple[str, str, float, str]:
+    """Chuẩn hóa `birth_datetime_local` (hỗ trợ `Z`/`+07:00`) + đồng bộ `doi_gio.gio_chuan` (ADR-0040).
+
+    Trả về `(dt_local_iso, clock_for_solar, std_meridian_deg, effective_tz)`:
+    - `dt_local_iso`: giờ địa phương gốc (naive ISO) để truyền vào `cast_la_so_from_birth`.
+    - `clock_for_solar`: giờ đã hiệu chỉnh lịch sử VN (khi thuộc VN 1943–1975 / UTC+7) để tính Giờ Mặt Trời thật.
+    """
+    from datetime import timedelta
+    from datetime import timezone as _tz
+    from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+
+    from core import doi_gio
+    from core.true_solar_time import province_mien
+
+    tz_in = str(timezone_name or "Asia/Ho_Chi_Minh").strip()
+    if isinstance(birth_datetime_local, datetime):
+        parsed = birth_datetime_local
+    else:
+        raw = str(birth_datetime_local or "").strip().replace(" ", "T")
+        if "T" not in raw:
+            raise ValueError("Cần truyền đủ ngày và giờ sinh (YYYY-MM-DDTHH:MM).")
+        parsed = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+
+    if parsed.tzinfo is not None:
+        tz_low = tz_in.lower()
+        naive_probe = parsed.replace(tzinfo=None)
+        if tz_low == "etc/gmt-8" and not _is_vn_historical(naive_probe, tz_in):
+            dt_local = parsed.astimezone(_tz(timedelta(hours=8))).replace(tzinfo=None)
+        else:
+            try:
+                dt_local = parsed.astimezone(ZoneInfo(doi_gio.mui_dung(naive_probe, tz_in))).replace(tzinfo=None)
+            except (ZoneInfoNotFoundError, ValueError, KeyError) as exc:
+                raise ValueError(f"Múi giờ không hợp lệ: {tz_in!r}") from exc
+    else:
+        dt_local = parsed
+
+    dt_local_iso = dt_local.isoformat(timespec="seconds")
+    mien = province_mien(birth_province)
+    tz_low = tz_in.lower()
+    is_vn_hist = _is_vn_historical(dt_local, tz_in)
+    if tz_low in ("asia/ho_chi_minh", "asia/saigon", "etc/gmt-7") or is_vn_hist:
+        clock_for_solar = doi_gio.gio_chuan(dt_local_iso, tz_in, mien)
+        effective_tz = doi_gio.MUI_BAY if is_vn_hist else tz_in
+        std_meridian = 105.0
+    else:
+        clock_for_solar = dt_local_iso
+        effective_tz = tz_in
+        std_meridian = std_meridian_for_tz(tz_in, at_dt=dt_local)
+    return dt_local_iso, clock_for_solar, std_meridian, effective_tz
+
+
+def validate_birth_longitude(value: float | None) -> float | None:
+    """Chặn boolean, NaN/Inf và kinh độ ngoài [-180, 180]."""
+    import math
+
+    if value is None:
+        return None
+    if isinstance(value, bool):
+        raise ValueError("Kinh độ sinh không nhận giá trị boolean.")
+    try:
+        num = float(value)
+    except (TypeError, ValueError, OverflowError) as exc:
+        raise ValueError("Kinh độ sinh phải là số hữu hạn trong [-180, 180].") from exc
+    if not math.isfinite(num) or num < -180.0 or num > 180.0:
+        raise ValueError("Kinh độ sinh phải là số hữu hạn trong [-180, 180].")
+    return num
+
+
 def verify_holistic_tu_vi_from_birth(
     *,
     birth_datetime_local: str,
@@ -433,8 +518,10 @@ def verify_holistic_tu_vi_from_birth(
     timezone: str = "Asia/Ho_Chi_Minh",
     birth_longitude: float | None = None,
     birth_province: str | None = None,
+    tu_hoa_phai: str | None = None,
 ) -> dict[str, Any]:
-    """Lập lá số Tử Vi (theo Giờ Mặt Trời thật + năm âm lịch) và chạy bộ kiểm chứng toàn cục."""
+    """Lập lá số Tử Vi (theo Giờ Mặt Trời thật + năm âm lịch + ADR-0040) và chạy bộ kiểm chứng toàn cục."""
+    from core.true_solar_time import province_longitude
     from engine.tu_vi.from_birth import cast_la_so_from_birth
 
     g_raw = str(gender).strip().lower()
@@ -444,17 +531,27 @@ def verify_holistic_tu_vi_from_birth(
         g_norm = "nam"
     else:
         raise ValueError(f"gender không hợp lệ: {gender!r}")
-    la_so = cast_la_so_from_birth(
-        birth_datetime_local=birth_datetime_local,
-        timezone=timezone,
-        gender=g_norm,
-        birth_longitude=birth_longitude,
+
+    explicit_lon = validate_birth_longitude(birth_longitude)
+    prov_lon = province_longitude(birth_province)
+    lon = explicit_lon if explicit_lon is not None else (prov_lon if prov_lon is not None else 105.85)
+    dt_local_iso, clock_for_solar, std_meridian, effective_tz = align_solar_clock_for_birth(
+        birth_datetime_local,
+        timezone,
         birth_province=birth_province,
     )
-    lon = float(birth_longitude) if birth_longitude is not None else 105.85
+    la_so = cast_la_so_from_birth(
+        birth_datetime_local=dt_local_iso,
+        timezone=timezone,
+        gender=g_norm,
+        birth_longitude=explicit_lon,
+        birth_province=birth_province,
+        tu_hoa_phai=tu_hoa_phai,
+    )
     return verify_holistic_tu_vi(
         la_so,
-        birth_datetime_local=birth_datetime_local,
-        timezone=timezone,
+        birth_datetime_local=clock_for_solar,
+        timezone=effective_tz,
         lon_deg=lon,
+        std_meridian_deg=std_meridian,
     )

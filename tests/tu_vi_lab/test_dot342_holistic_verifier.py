@@ -89,6 +89,47 @@ def test_holistic_tu_vi_api_route_and_cohort_script() -> None:
     )
     assert r_bad_lon.status_code == 422
 
+    # P1: birth_longitude vượt ranh canh giờ phải đồng bộ cả la_so lẫn gio_mat_troi_that
+    r_shift = client.post(
+        "/api/tu-vi/holistic-verify",
+        json={"birth_datetime_local": "1990-08-14T10:50", "gender": "nam", "birth_longitude": 109.3},
+    )
+    assert r_shift.status_code == 200
+    d_shift = r_shift.json()
+    assert d_shift["gio_mat_troi_that"]["solar_hour_branch"] == "Ngọ"
+    assert d_shift["gio_mat_troi_that"]["shifted_hour_branch"] is True
+    assert d_shift["tam_phuong_tu_chinh"]["menh"] == "Sửu"
+
+    # P2: chặn JSON boolean cho birth_longitude (cả API lẫn hàm Python)
+    r_bool = client.post(
+        "/api/tu-vi/holistic-verify",
+        json={"birth_datetime_local": "1990-08-14T10:30", "gender": "nam", "birth_longitude": True},
+    )
+    assert r_bool.status_code == 422
+    with pytest.raises(ValueError, match="boolean"):
+        verify_holistic_tu_vi_from_birth(
+            birth_datetime_local="1990-08-14T10:30", gender="nam", birth_longitude=True  # type: ignore[arg-type]
+        )
+
+    # P2: đồng bộ ADR-0040 (Etc/GMT-8 lịch sử VN 1968-05-01T11:10 -> 10:10+07:00, std_meridian=105.0)
+    r_hist = client.post(
+        "/api/tu-vi/holistic-verify",
+        json={"birth_datetime_local": "1968-05-01T11:10", "gender": "nam", "timezone": "Etc/GMT-8"},
+    )
+    assert r_hist.status_code == 200
+    d_hist = r_hist.json()
+    assert d_hist["gio_mat_troi_that"]["std_meridian_deg"] == 105.0
+    assert d_hist["gio_mat_troi_that"]["solar_hour_branch"] == "Tỵ"
+
+    # P3: birth_province dùng kinh độ tỉnh; bool không được khớp nhầm menh_index=1
+    out_dn = verify_holistic_tu_vi_from_birth(
+        birth_datetime_local="1990-08-14T10:30", gender="nam", birth_province="Đà Nẵng"
+    )
+    assert out_dn["gio_mat_troi_that"]["lon_deg"] == pytest.approx(108.22, abs=0.05)
+    tt_bool = compute_tu_vi_thanh_troc({"menh_index": 1, "chinh_tinh": {"Tử Vi": True}})
+    assert tt_bool["vo_chinh_dieu_menh"] is True
+    assert tt_bool["thanh_count"] == 0
+
     summary = run_cohort_measurement()
     assert summary["cohort_total"] == 100
     assert summary["measured_with_recorded_hour"] == 91

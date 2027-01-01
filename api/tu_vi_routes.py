@@ -1762,25 +1762,36 @@ class _HolisticVerifyRequest(_AnalyzeRequest):
 
     birth_longitude: Optional[float] = Field(default=None, ge=-180.0, le=180.0, allow_inf_nan=False)
 
+    @field_validator("birth_longitude", mode="before")
+    @classmethod
+    def _reject_bool_lon(cls, value: object) -> object:
+        if value is None:
+            return None
+        if isinstance(value, bool):
+            raise ValueError("Kinh độ sinh không nhận giá trị boolean.")
+        return value
+
 
 @router.post("/holistic-verify")
 def tu_vi_holistic_verify(req: _HolisticVerifyRequest, request: Request) -> dict[str, object]:
     """Kiểm chứng toàn cục Tử Vi chống Đoạn kiến (`decisions/0052–0055`, `0-LLM`, Zero-PII)."""
-    from engine.tu_vi.analyzer import TuViAnalyzer
-    from engine.tu_vi.holistic_verifier import verify_holistic_tu_vi
+    from engine.tu_vi.holistic_verifier import verify_holistic_tu_vi_from_birth
     from engine.tu_vi.tu_hoa_phai import chuan_phai
 
     person = _resolve_person_from_request(req, request)
     try:
-        person.tu_hoa_phai = chuan_phai(req.tu_hoa_phai)
+        phai = chuan_phai(req.tu_hoa_phai)
     except ValueError as e:
         logger.warning("tu_vi holistic_verify tu_hoa_phai loi dau vao: %s", str(e)[:200])
         raise HTTPException(422, "Phái Tứ Hóa không hợp lệ.")
-    la_so = TuViAnalyzer(person).la_so
-    lon = float(req.birth_longitude) if req.birth_longitude is not None else 105.85
-    return verify_holistic_tu_vi(
-        la_so,
-        birth_datetime_local=person.birth_datetime_local,
-        timezone=person.timezone or "Asia/Ho_Chi_Minh",
-        lon_deg=lon,
-    )
+    try:
+        return verify_holistic_tu_vi_from_birth(
+            birth_datetime_local=person.birth_datetime_local,
+            gender=person.gender,
+            timezone=person.timezone or "Asia/Ho_Chi_Minh",
+            birth_longitude=req.birth_longitude,
+            tu_hoa_phai=phai,
+        )
+    except ValueError as e:
+        logger.warning("tu_vi holistic_verify loi dau vao: %s", str(e)[:200])
+        raise HTTPException(422, "Ngày giờ sinh, múi giờ hoặc kinh độ sinh không hợp lệ.")

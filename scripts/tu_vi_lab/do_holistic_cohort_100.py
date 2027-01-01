@@ -56,6 +56,7 @@ def run_cohort_measurement() -> dict:
         "cohort_total": len(rows),
         "measured_with_recorded_hour": n,
         "excluded_missing_hour": len(missing_hour),
+        "longitude_assumption": "default_hanoi_105.85E (cohort JSON lacks birthplace longitude; solar shift counts are illustrative)",
         "modes": modes,
         "counterbalance_count": counter_n,
         "counterbalance_pct": round(counter_n / n * 100, 1) if n else 0.0,
