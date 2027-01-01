@@ -192,4 +192,28 @@ describe('Mười hai cung (3 tầng đời thường — decisions/0052)', () =
     const { el: khong } = dung([cung()])
     expect(khong.querySelector('.mhc-ht')).toBeNull()
   })
+
+  it('đổi Nô Bộc sang Cộng sự và tách **...** trong trích dẫn thành <strong> an toàn (không XSS)', async () => {
+    const { el } = dung([cung({
+      cung: 'no_boc',
+      ten: 'Nô Bộc',
+      noi_ve: 'quan hệ Nô Bộc',
+      tu_soi: 'Khi gặp **Thiên Tướng** ở Nô Bộc?',
+      cau: [cau(1, {
+        loi: '**Thiên Tướng** gặp **Cự Môn** ở Nô Bộc.',
+        nguyen_van: 'Tinh hệ "**Thiên Tướng**, **Cự Môn**" <img src=x onerror=alert(1)> tại Nô Bộc.',
+      })],
+      khac: [{ vi: 'phu_co', nguyen_van: '**Liêm Trinh** đồng cung.', nguon: 'Trung Châu', nhan: '', atom_id: 9 }],
+    })])
+    el.querySelector('.mhc-t3').open = true
+    await nextTick()
+    expect(el.textContent).not.toContain('Nô Bộc')
+    expect(el.querySelector('.mhc-ten').textContent).toBe('Cộng sự')
+    expect(el.textContent).not.toContain('**')
+    expect(el.querySelector('img')).toBeNull()
+    const strongs = [...el.querySelectorAll('.mhc-t3 strong')].map(s => s.textContent)
+    expect(strongs).toContain('Thiên Tướng')
+    expect(strongs).toContain('Cự Môn')
+    expect(strongs).toContain('Liêm Trinh')
+  })
 })

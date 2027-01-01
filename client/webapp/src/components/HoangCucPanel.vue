@@ -5,7 +5,7 @@ import ActivePersonBar from "./ActivePersonBar.vue";
 import { kemMui, muiCua } from "../lib/dongHo.js";
 import { loiDeHieu } from "../lib/loiDeHieu.js";
 import { layHinhTuongQuai } from "../lib/batQuaiHinhTuong.js";
-import { namAmLichHienTai } from "../lib/namAmLich.js";
+import { TET_VN_DATES, namAmLichHienTai, ngayVnIso, tuoiMuHienTai } from "../lib/namAmLich.js";
 
 function _hcError(e) {
   if (e?.status) return loiDeHieu(e.status, e.message);
@@ -33,12 +33,37 @@ async function _fetchJson(url, opts) {
 }
 
 // ── Thời cuộc Nguyên-Hội-Vận-Thế ─────────────────────────────────────────
+const CAN_NAM = ["Giáp", "Ất", "Bính", "Đinh", "Mậu", "Kỷ", "Canh", "Tân", "Nhâm", "Quý"];
+const CHI_NAM = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"];
+function canChiNam(y) {
+  if (!Number.isInteger(y)) return "";
+  return `${CAN_NAM[((y - 4) % 10 + 10) % 10]} ${CHI_NAM[((y - 4) % 12 + 12) % 12]}`;
+}
+function dinhDangNgayVn(iso) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ""));
+  return m ? `${m[3]}/${m[2]}/${m[1]}` : "";
+}
 const nowYear = namAmLichHienTai();
+const currentSolarYear = Number(ngayVnIso().slice(0, 4));
 const year = ref(nowYear);
 const birthYear = ref(null); // tự lấy từ người đang xem (lá số); vẫn cho sửa tay
 const viTri = ref(null);
-const namQue = ref(null);    // năm-quẻ theo PHÉP 经世 (hệ duy nhất, mọi năm)
+const namQue = ref(null);    // năm-quẻ theo phép Hoàng Cực Kinh Thế (hệ duy nhất, mọi năm)
 const atoms = ref([]);
+
+const chuThichNamAm = (y) => {
+  if (y !== nowYear || nowYear >= currentSolarYear) return "";
+  const tetNext = dinhDangNgayVn(TET_VN_DATES[currentSolarYear]);
+  const ccHien = canChiNam(nowYear);
+  const ccSau = canChiNam(currentSolarYear);
+  return tetNext
+    ? `năm âm lịch ${ccHien} ${nowYear} (trước Tết ${ccSau} ${tetNext})`
+    : `năm âm lịch ${ccHien} ${nowYear}`;
+};
+const chuThichNamHienTai = computed(() => chuThichNamAm(nowYear));
+const activeQueYear = computed(() => viTri.value?.year ?? year.value);
+const chuThichNamDangXem = computed(() => chuThichNamAm(activeQueYear.value));
+const chuThichDoNam = computed(() => chuThichNamAm(year.value));
 
 const namQueDualCards = computed(() => {
   const nq = namQue.value;
@@ -80,6 +105,19 @@ const personBirthYear = computed(() => {
   return m ? Number(m[1]) : null;
 });
 const age = computed(() => (birthYear.value ? nowYear - Number(birthYear.value) : null));
+function tuoiAmChoNam(targetLunarYear) {
+  if (!birthYear.value) return null;
+  const by = Number(birthYear.value);
+  const p = activePerson.value;
+  if (p?.birth_datetime_local && personBirthYear.value === by) {
+    const muNow = tuoiMuHienTai(p.birth_datetime_local, undefined, p.birth_lunar_year ?? null);
+    if (muNow !== null) return muNow + (Number(targetLunarYear) - nowYear);
+  }
+  return Number(targetLunarYear) - by + 1;
+}
+const ageLunarNow = computed(() => tuoiAmChoNam(nowYear));
+const ageSolarForYear = computed(() => (birthYear.value ? Number(activeQueYear.value) - Number(birthYear.value) : null));
+const ageLunarForYear = computed(() => tuoiAmChoNam(activeQueYear.value));
 
 // Đồ năm — lá số lưu niên (3 lớp) cho người đang active, theo `year`
 const doNamUrl = computed(() => {
@@ -102,7 +140,7 @@ function buildHoangCucShareText(vt, nq) {
     vt.hoi?.label ? `Hội: ${vt.hoi.label}` : "",
     vt.van?.label ? `Vận: ${vt.van.label}${span(vt.van)}` : "",
     vt.the?.label ? `Thế: ${vt.the.label}${span(vt.the)}${vt.the.nam_trong_the != null ? ` — năm thứ ${vt.the.nam_trong_the}/30` : ""}` : "",
-    nq?.viet ? `Năm-quẻ: ${[nq.han, nq.viet].filter(Boolean).join(" ")}${nq.the_que ? ` (thế quẻ ${nq.the_que})` : ""}` : "",
+    nq?.viet ? `Năm-quẻ: ${nq.viet}${nq.the_que ? ` (thế quẻ ${nq.the_que})` : ""}` : "",
     "Tra cứu tại kinhdich.online — tham khảo cổ thư Hoàng Cực Kinh Thế, không kèm năm sinh hay tuổi cá nhân.",
   ].filter(Boolean);
   return lines.join("\n");
@@ -359,27 +397,35 @@ watch(activePerson, () => { syncBirthFromPerson(); syncTbBirthFromPerson(); loca
       <p v-if="errViTri" class="hc-err" role="alert">{{ errViTri }}</p>
 
       <div v-if="age !== null" class="hc-me">
-        👤 <strong>{{ personName || "Bạn" }}</strong> · sinh {{ birthYear }} · <strong>{{ age }} tuổi</strong> (năm {{ nowYear }})
+        👤 <strong>{{ personName || "Bạn" }}</strong> · sinh {{ birthYear }} · <strong>{{ age }} tuổi dương · {{ ageLunarNow }} tuổi âm lịch</strong> ({{ chuThichNamHienTai || `năm ${nowYear}` }})
         <span class="hc-me-note">— lá số nói <b>LÀ AI</b>; Hoàng Cực nói đang ở <b>MÙA NÀO</b></span>
       </div>
 
       <div v-if="doNamUrl" class="hc-donam">
-        <div class="hc-donam-title">🗺️ Đồ năm {{ year }} — lá số lưu niên (3 lớp: năm-quẻ · Đại Vận · tứ hóa năm)</div>
+        <div class="hc-donam-title">🗺️ Đồ năm {{ year }}<template v-if="chuThichDoNam"> · {{ chuThichDoNam }}</template> — lá số lưu niên (3 lớp: năm-quẻ · Đại Vận · tứ hóa năm)</div>
         <img :src="doNamUrl" :alt="`Đồ năm ${year}`" loading="lazy" />
       </div>
 
       <div v-if="viTri" class="hc-result">
         <div class="hc-pos">
-          <div class="hc-pos-line"><strong>{{ viTri.year }} ({{ viTri.can_chi }})</strong></div>
+          <div class="hc-pos-line"><strong>{{ viTri.year }} ({{ viTri.can_chi }})</strong><span v-if="chuThichNamDangXem" class="hc-year-note"> · {{ chuThichNamDangXem }}</span></div>
           <div class="hc-pos-line">{{ viTri.nguyen.label }} · {{ viTri.nguyen.start }} → {{ viTri.nguyen.end }}</div>
           <div class="hc-pos-line">☀ {{ viTri.hoi.label }} <em v-if="viTri.hoi.note">— {{ viTri.hoi.note }}</em></div>
           <div class="hc-pos-line">⟳ {{ viTri.van.label }} ({{ viTri.van.start }} → {{ viTri.van.end }})</div>
           <div class="hc-pos-line">◈ {{ viTri.the.label }} ({{ viTri.the.start }} → {{ viTri.the.end }}) — năm thứ {{ viTri.the.nam_trong_the }}/30</div>
-          <div class="hc-pos-line hc-namque" v-if="namQue">🎴 Năm-quẻ {{ year }}<span v-if="birthYear"> · Bạn {{ year - birthYear }} tuổi</span>:
-            <strong>{{ namQue.han }} {{ namQue.viet }}</strong>
+          <div class="hc-pos-line hc-namque" v-if="namQue">🎴 Năm-quẻ {{ activeQueYear }}<span v-if="chuThichNamDangXem"> · {{ chuThichNamDangXem }}</span><span v-if="birthYear"> · Bạn ({{ ageSolarForYear }} tuổi dương · {{ ageLunarForYear }} tuổi âm lịch)</span>:
+            <strong>{{ namQue.viet || namQue.han }}</strong>
             <em>(phép Kinh Thế · thế quẻ {{ namQue.the_que }})</em></div>
           <div class="hc-pos-line hc-pending" v-else>Năm-quẻ: chưa có trong nguồn (ngoài 304–313 &amp; 2020–2103) — không suy diễn</div>
           <div v-if="namQueDualCards.length" class="hc-dual-imagery" data-test="hoang-cuc-dual-imagery">
+            <p v-if="activeQueYear !== currentSolarYear" class="hc-dual-scope">
+              <template v-if="chuThichNamDangXem">
+                Quẻ trên đang tính theo <strong>{{ chuThichNamDangXem }}</strong>; mục “Đời sống 2027” là ví dụ minh họa bối cảnh năm dương {{ currentSolarYear }}.
+              </template>
+              <template v-else>
+                Quẻ trên đang xem năm <strong>{{ activeQueYear }}</strong>; mục “Đời sống 2027” là ví dụ minh họa hiện đại.
+              </template>
+            </p>
             <article v-for="item in namQueDualCards" :key="item.key" class="hc-dual-card">
               <p class="hc-dual-kicker">{{ item.kicker }}</p>
               <div class="hc-dual-grid">
@@ -795,7 +841,9 @@ watch(activePerson, () => { syncBirthFromPerson(); syncTbBirthFromPerson(); loca
 .hc-dv-orig { font-size: 0.78em; color: var(--read-text-dim); opacity: 0.85; }
 .hc-namque { color: var(--read-han); }
 .hc-namque em { color: var(--read-text-dim); font-size: .82rem; }
+.hc-year-note { color: var(--read-text-dim); font-size: .85rem; }
 .hc-dual-imagery { display: grid; gap: 10px; margin-top: 10px; }
+.hc-dual-scope { margin: 0; font-size: .82rem; color: var(--read-text-dim); font-style: italic; }
 .hc-dual-card { padding: 10px 12px; border: 1px solid var(--read-border); border-radius: 8px; background: var(--read-bg-soft); }
 .hc-dual-card .hc-dual-kicker { margin: 0 0 6px; font-size: .78rem; font-weight: 700; color: var(--read-heading); }
 .hc-dual-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 8px 12px; }

@@ -300,6 +300,35 @@ describe("ThanSoPanel — P0 UI, Việt hóa & token --read-*", () => {
     }
   });
 
+  it.each(["Khách (từ URL)", "👤 Khách (từ URL)"])(
+    "nhận diện nhãn cũ %s như hồ sơ tạm từ liên kết (không đổ vào ô Họ tên khai sinh)",
+    async (legacyName) => {
+      const { ref } = await import("vue");
+      vi.doMock("../stores/userDataStore.js", async (importOriginal) => {
+        const actual = await importOriginal();
+        return {
+          ...actual,
+          activePerson: ref({
+            person_key: "url_legacy",
+            name: legacyName,
+            birth_datetime_local: "1988-06-05T23:30:00",
+          }),
+          persons: ref([]),
+        };
+      });
+      try {
+        await dung();
+        const nameInput = host.querySelector('.ts-form input[type="text"]');
+        const dateInput = host.querySelector('.ts-form input[type="date"]');
+        expect(nameInput.value).toBe("");
+        expect(dateInput.value).toBe("1988-06-05");
+        expect(host.querySelector(".ts-url-hint")?.textContent).toContain("Hồ sơ từ liên kết");
+      } finally {
+        vi.doUnmock("../stores/userDataStore.js");
+      }
+    },
+  );
+
   it("hiện liên kết tải PDF Balliett và Tổng tập Thần Số Học v1.0, không gắn sách khóa bản quyền", async () => {
     await dung();
     const links = [...host.querySelectorAll(".ts-pdf-quicklinks a")].map((a) => ({
