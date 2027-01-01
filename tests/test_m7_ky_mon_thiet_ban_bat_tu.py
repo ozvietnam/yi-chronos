@@ -119,7 +119,7 @@ def test_thiet_ban_lap_xuan_1990_01_20_is_ky_ty_1989():
     ln = van_nien.luu_nien_thu_so("1990-01-20T10:00:00", from_age=1, to_age=3)
     assert ln["birth_year_lap_xuan"] == 1989
     assert ln["luu_nien"][0]["nam"] == 1989
-    assert ln["luu_nien"][0]["can_chi"] == "KỷTỵ"
+    assert ln["luu_nien"][0]["can_chi"] == "Kỷ Tỵ"
 
     bql = bat_quai_lan.roll_bat_quai_lan("1990-01-20T10:00:00", gender="nam")
     assert bql["birth_year_lap_xuan"] == 1989
