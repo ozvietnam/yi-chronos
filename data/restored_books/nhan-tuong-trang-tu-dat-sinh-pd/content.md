@@ -39,7 +39,7 @@
 
 > 凡外重者內拙
 
-**Dẫn đọc & Dịch ý tiếng Việt:** Chỉ năm chữ sắc bén giải thích rõ cơ chế căng thẳng trước ống kính: cùng một đôi tay nhưng nếu quá lo sợ người khác đánh giá đẹp – xấu hay thắng – thua, nét mặt và **Âm chủ liễm (音主斂)** lập tức gượng gạo.
+**Dẫn đọc & Dịch ý tiếng Việt:** Chỉ sáu chữ sắc bén giải thích rõ cơ chế căng thẳng trước ống kính: cùng một đôi tay nhưng nếu quá lo sợ người khác đánh giá đẹp – xấu hay thắng – thua, nét mặt và **Âm chủ liễm (音主斂)** lập tức gượng gạo.
 
 **Từ điển 4 cột**
 
