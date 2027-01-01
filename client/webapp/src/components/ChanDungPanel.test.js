@@ -117,6 +117,7 @@ describe("ChanDungPanel — dọn history, kiểm ok !== true, HTTP 200 non-JSON
         return new Response(JSON.stringify({
           castings: [
             null,
+            [],
             { id: 10, method: "tu_vi", subject_person_key: "cd-a", question: "LICH_SU_HOP_LE", created_at: "2027-01-01T00:00:00Z" },
           ],
         }), { status: 200 });

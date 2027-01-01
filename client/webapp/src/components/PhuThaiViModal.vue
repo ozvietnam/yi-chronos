@@ -37,10 +37,9 @@ let phien = 0;
 let activeCtrl = null;
 function abortActive() {
   phien += 1;
-  if (activeCtrl) {
-    activeCtrl.abort();
-    activeCtrl = null;
-  }
+  const ctrl = activeCtrl;
+  activeCtrl = null;
+  ctrl?.abort();
   loading.value = false;
 }
 async function loadPhu() {
@@ -60,12 +59,17 @@ async function loadPhu() {
       const d = await r3.json().catch(() => null);
       if (so !== phien) return;
       if (d && typeof d === "object" && !Array.isArray(d) && d.status === "ok" && Array.isArray(d.passages) && d.passages.length) {
-        passages.value = d.passages.map((p) => ({
-          hanviet: p?.hanviet || "",
-          luangiai: p?.luangiai || "",
-          giaithichdande: p?.giaithichdande || "",
-        }));
-        return;
+        const clean = d.passages
+          .filter((p) => p && typeof p === "object" && !Array.isArray(p))
+          .map((p) => ({
+            hanviet: p.hanviet || "",
+            luangiai: p.luangiai || "",
+            giaithichdande: p.giaithichdande || "",
+          }));
+        if (clean.length) {
+          passages.value = clean;
+          return;
+        }
       }
     }
     // Fallback: load 2-layer from raw translation pages
