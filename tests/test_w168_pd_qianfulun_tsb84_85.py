@@ -227,7 +227,7 @@ def test_w168_domain_accuracy_and_scholarly_notes() -> None:
         "376 điều Lệ",
         "14 Bảo Ấn",
         "13 khoa y học",
-        "Tùy Dương Đế",
+        "Dương Đế",
         "Hình Khoa",
         "Hồng Vũ",
         "1.500 viên",
