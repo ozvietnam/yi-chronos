@@ -2,7 +2,7 @@
 
 > **Nguyên tắc nền tảng:** **`Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành`**. Toàn bộ ấn phẩm là tư liệu văn hóa và khoa học phạm vi công cộng trước năm 1912 (`decisions/0049`, `decisions/0051`), xử lý ảnh/âm thanh tạm trong RAM rồi xóa sạch ngay, tuyệt đối không lưu dữ liệu sinh trắc cá nhân hay phán định mệnh/y khoa.
 
-## 1. Bộ 130 ấn phẩm PDF A5 nhúng sẵn (`1.244` trang · `44.597.679 B` · `833` chương — cân xứng `65` Á Đông + `65` Phương Tây · trọn `20/20` *Luận Ngữ*)
+## 1. Bộ 182 ấn phẩm PDF A5 nhúng sẵn (`1.662` trang · `60.263.383 B` · `1.145` chương — cân xứng `91` Á Đông + `91` Phương Tây · trọn `20/20` *Luận Ngữ* · `14/14` *Mạnh Tử* · `8/8` *Liệt Tử* · `7/7` *Nội Thiên Trang Tử*)
 
 | # | Ấn phẩm (`data/published/`) | Nguồn gốc trước 1912 | Trang A5 | Byte | Gói `index_12_tang.json` | Mục |
 |---:|---|---|---:|---:|---|---:|
@@ -136,15 +136,67 @@
 | 128 | `nhan-tuong-bacon-novum-organum-1901-v1.0.pdf` | *Francis Bacon · Novum Organum (Devey biên tập, MCMI / 1901 · Internet Archive)* | 8 | 264.894 | `nhan-tuong-bacon-novum-organum-1901-pd` | 6 |
 | 129 | `nhan-tuong-tuan-tu-thien-luan-v1.0.pdf` | *Tuân Tử · Thiên Luận (`revid=1392638` · Wikisource)* | 8 | 311.541 | `nhan-tuong-tuan-tu-thien-luan-pd` | 6 |
 | 130 | `nhan-tuong-plato-1900-v1.0.pdf` | *Plato · Apology & Crito (Jowett dịch, © 1900 · Internet Archive)* | 8 | 266.544 | `nhan-tuong-plato-1900-pd` | 6 |
+| 131 | `nhan-tuong-trang-tu-dai-tong-su-v1.0.pdf` | *莊子 · 大宗師* | 8 | 305.470 | `nhan-tuong-trang-tu-dai-tong-su-pd` | 6 |
+| 132 | `nhan-tuong-lucretius-1880-v1.0.pdf` | *On the Nature of Things (1880)* | 8 | 270.124 | `nhan-tuong-lucretius-1880-pd` | 6 |
+| 133 | `nhan-tuong-trang-tu-ung-de-vuong-v1.0.pdf` | *莊子 · 應帝王* | 8 | 326.186 | `nhan-tuong-trang-tu-ung-de-vuong-pd` | 6 |
+| 134 | `nhan-tuong-faraday-1908-v1.0.pdf` | *The Chemical History of a Candle (1908)* | 9 | 279.025 | `nhan-tuong-faraday-1908-pd` | 6 |
+| 135 | `nhan-tuong-trang-tu-khac-y-v1.0.pdf` | *莊子 · 刻意第十五* | 8 | 323.073 | `nhan-tuong-trang-tu-khac-y-pd` | 6 |
+| 136 | `nhan-tuong-tyndall-1871-v1.0.pdf` | *Fragments of Science for Unscientific People (1871)* | 8 | 274.374 | `nhan-tuong-tyndall-1871-pd` | 6 |
+| 137 | `nhan-tuong-trang-tu-thien-tinh-v1.0.pdf` | *莊子 · 繕性第十六* | 8 | 319.815 | `nhan-tuong-trang-tu-thien-tinh-pd` | 6 |
+| 138 | `nhan-tuong-berkeley-1878-v1.0.pdf` | *A Treatise Concerning the Principles of Human Knowledge (1878)* | 8 | 278.697 | `nhan-tuong-berkeley-1878-pd` | 6 |
+| 139 | `nhan-tuong-trang-tu-thien-dao-v1.0.pdf` | *莊子 · 天道第十三* | 8 | 327.812 | `nhan-tuong-trang-tu-thien-dao-pd` | 6 |
+| 140 | `nhan-tuong-huxley-1898-v1.0.pdf` | *Method and Results: Essays (1898)* | 8 | 275.042 | `nhan-tuong-huxley-1898-pd` | 6 |
+| 141 | `nhan-tuong-trang-tu-thien-dia-v1.0.pdf` | *莊子 · 天地第十二* | 8 | 306.145 | `nhan-tuong-trang-tu-thien-dia-pd` | 6 |
+| 142 | `nhan-tuong-aristotle-poetics-1895-v1.0.pdf` | *The Poetics of Aristotle (1895)* | 8 | 270.903 | `nhan-tuong-aristotle-poetics-1895-pd` | 6 |
+| 143 | `nhan-tuong-trang-tu-tri-bac-du-v1.0.pdf` | *莊子 · 知北遊第二十二* | 8 | 312.818 | `nhan-tuong-trang-tu-tri-bac-du-pd` | 6 |
+| 144 | `nhan-tuong-newman-1873-v1.0.pdf` | *The Idea of a University (1873)* | 8 | 280.642 | `nhan-tuong-newman-1873-pd` | 6 |
+| 145 | `nhan-tuong-trang-tu-thien-van-v1.0.pdf` | *莊子 · 天運第十四* | 8 | 311.076 | `nhan-tuong-trang-tu-thien-van-pd` | 6 |
+| 146 | `nhan-tuong-goethe-1883-v1.0.pdf` | *Conversations of Goethe with Eckermann and Soret (1883)* | 8 | 273.540 | `nhan-tuong-goethe-1883-pd` | 6 |
+| 147 | `nhan-tuong-trang-tu-son-moc-v1.0.pdf` | *莊子 · 山木第二十* | 8 | 302.351 | `nhan-tuong-trang-tu-son-moc-pd` | 6 |
+| 148 | `nhan-tuong-bergson-1911-v1.0.pdf` | *Laughter: An Essay on the Meaning of the Comic (1911)* | 8 | 281.265 | `nhan-tuong-bergson-1911-pd` | 6 |
+| 149 | `nhan-tuong-trang-tu-dien-tu-phuong-v1.0.pdf` | *莊子 · 田子方第二十一* | 8 | 304.652 | `nhan-tuong-trang-tu-dien-tu-phuong-pd` | 6 |
+| 150 | `nhan-tuong-pater-1888-v1.0.pdf` | *The Renaissance: Studies in Art and Poetry (1888)* | 8 | 316.994 | `nhan-tuong-pater-1888-pd` | 6 |
+| 151 | `nhan-tuong-trang-tu-ngoai-vat-v1.0.pdf` | *莊子 · 外物第二十六* | 8 | 312.277 | `nhan-tuong-trang-tu-ngoai-vat-pd` | 6 |
+| 152 | `nhan-tuong-arnold-1875-v1.0.pdf` | *Essays in Criticism (Third Edition, 1875)* | 8 | 280.374 | `nhan-tuong-arnold-1875-pd` | 6 |
+| 153 | `nhan-tuong-liet-tu-trong-ni-v1.0.pdf` | *列子 · 仲尼篇* | 8 | 305.073 | `nhan-tuong-liet-tu-trong-ni-pd` | 6 |
+| 154 | `nhan-tuong-mach-1897-v1.0.pdf` | *Contributions to the Analysis of the Sensations (1897)* | 8 | 285.111 | `nhan-tuong-mach-1897-pd` | 6 |
+| 155 | `nhan-tuong-liet-tu-thang-van-v1.0.pdf` | *列子 · 湯問篇* | 8 | 319.016 | `nhan-tuong-liet-tu-thang-van-pd` | 6 |
+| 156 | `nhan-tuong-coleridge-1907-v1.0.pdf` | *Biographia Literaria, Vol. I (1817 / ed. 1907)* | 8 | 285.882 | `nhan-tuong-coleridge-1907-pd` | 6 |
+| 157 | `nhan-tuong-liet-tu-thuyet-phu-v1.0.pdf` | *列子 · 說符篇* | 8 | 317.208 | `nhan-tuong-liet-tu-thuyet-phu-pd` | 6 |
+| 158 | `nhan-tuong-kant-1890-v1.0.pdf` | *Critique of Pure Reason (1890)* | 8 | 314.007 | `nhan-tuong-kant-1890-pd` | 6 |
+| 159 | `nhan-tuong-liet-tu-hoang-de-v1.0.pdf` | *列子 · 黃帝篇* | 8 | 311.690 | `nhan-tuong-liet-tu-hoang-de-pd` | 6 |
+| 160 | `nhan-tuong-santayana-1896-v1.0.pdf` | *The Sense of Beauty (1896)* | 8 | 277.674 | `nhan-tuong-santayana-1896-pd` | 6 |
+| 161 | `nhan-tuong-liet-tu-thien-thuy-v1.0.pdf` | *列子 · 天瑞篇* | 8 | 306.867 | `nhan-tuong-liet-tu-thien-thuy-pd` | 6 |
+| 162 | `nhan-tuong-white-1890-v1.0.pdf` | *The Natural History of Selborne (1890)* | 8 | 277.385 | `nhan-tuong-white-1890-pd` | 6 |
+| 163 | `nhan-tuong-liet-tu-chu-muc-vuong-v1.0.pdf` | *列子 · 周穆王篇* | 8 | 321.382 | `nhan-tuong-liet-tu-chu-muc-vuong-pd` | 6 |
+| 164 | `nhan-tuong-reid-1823-v1.0.pdf` | *An Inquiry into the Human Mind (1823)* | 8 | 297.976 | `nhan-tuong-reid-1823-pd` | 6 |
+| 165 | `nhan-tuong-liet-tu-luc-menh-v1.0.pdf` | *列子 · 力命篇* | 8 | 304.962 | `nhan-tuong-liet-tu-luc-menh-pd` | 6 |
+| 166 | `nhan-tuong-royce-1908-v1.0.pdf` | *The Philosophy of Loyalty (1908)* | 8 | 271.751 | `nhan-tuong-royce-1908-pd` | 6 |
+| 167 | `nhan-tuong-liet-tu-duong-chu-v1.0.pdf` | *列子 · 楊朱篇* | 8 | 313.446 | `nhan-tuong-liet-tu-duong-chu-pd` | 6 |
+| 168 | `nhan-tuong-schiller-1884-v1.0.pdf` | *On Grace and Dignity (ed. 1884)* | 9 | 286.031 | `nhan-tuong-schiller-1884-pd` | 6 |
+| 169 | `nhan-tuong-manh-tu-luong-hue-vuong-thuong-v1.0.pdf` | *孟子 · 梁惠王上* | 8 | 317.982 | `nhan-tuong-manh-tu-luong-hue-vuong-thuong-pd` | 6 |
+| 170 | `nhan-tuong-burke-1823-v1.0.pdf` | *A Philosophical Inquiry into the Sublime and Beautiful (1823)* | 8 | 286.716 | `nhan-tuong-burke-1823-pd` | 6 |
+| 171 | `nhan-tuong-manh-tu-luong-hue-vuong-ha-v1.0.pdf` | *孟子 · 梁惠王下* | 8 | 325.764 | `nhan-tuong-manh-tu-luong-hue-vuong-ha-pd` | 6 |
+| 172 | `nhan-tuong-lessing-1887-v1.0.pdf` | *Laocoon (ed. 1887)* | 8 | 275.008 | `nhan-tuong-lessing-1887-pd` | 6 |
+| 173 | `nhan-tuong-manh-tu-dang-van-cong-ha-v1.0.pdf` | *孟子 · 滕文公下* | 8 | 336.561 | `nhan-tuong-manh-tu-dang-van-cong-ha-pd` | 6 |
+| 174 | `nhan-tuong-spencer-1898-v1.0.pdf` | *Education: Intellectual, Moral, and Physical (1898 / orig. 1860)* | 8 | 325.333 | `nhan-tuong-spencer-1898-pd` | 6 |
+| 175 | `nhan-tuong-manh-tu-van-chuong-ha-v1.0.pdf` | *孟子 · 萬章下* | 8 | 319.494 | `nhan-tuong-manh-tu-van-chuong-ha-pd` | 6 |
+| 176 | `nhan-tuong-walton-1897-v1.0.pdf` | *The Compleat Angler (ed. 1897)* | 8 | 282.186 | `nhan-tuong-walton-1897-pd` | 6 |
+| 177 | `nhan-tuong-manh-tu-van-chuong-thuong-v1.0.pdf` | *孟子 · 萬章上* | 8 | 317.708 | `nhan-tuong-manh-tu-van-chuong-thuong-pd` | 6 |
+| 178 | `nhan-tuong-helps-1888-v1.0.pdf` | *Essays Written in the Intervals of Business (1888)* | 8 | 292.429 | `nhan-tuong-helps-1888-pd` | 6 |
+| 179 | `nhan-tuong-trang-tu-tu-vo-quy-v1.0.pdf` | *莊子 · 徐無鬼* | 8 | 329.570 | `nhan-tuong-trang-tu-tu-vo-quy-pd` | 6 |
+| 180 | `nhan-tuong-morley-1901-v1.0.pdf` | *On Compromise (ed. 1901 / orig. 1874)* | 8 | 324.058 | `nhan-tuong-morley-1901-pd` | 6 |
+| 181 | `nhan-tuong-trang-tu-canh-tang-so-v1.0.pdf` | *莊子 · 庚桑楚* | 8 | 331.976 | `nhan-tuong-trang-tu-canh-tang-so-pd` | 6 |
+| 182 | `nhan-tuong-maeterlinck-1898-v1.0.pdf` | *Wisdom and Destiny (1898)* | 8 | 272.803 | `nhan-tuong-maeterlinck-1898-pd` | 6 |
 
-> **Đã xác minh live `128/128` PDF khớp từng byte trên `kinhdich.online` (`NhanTuongPanel-Bru_2BZ1.js`, `0` mã nội bộ, `0` cụm tiếng Anh kênh bàn tay `#1435`) và gộp `130/130` trên `main` (`#1443`, `189` PDF Docker, `258` PR `0051` sau `#1462`), nâng `VoiceReadingPrompts` `56` câu & `MythCheckQuiz` `124` câu (`#1457`).** Hàng đợi nối tầng đã đạt kiểm toán: `#1448` (`132`) → `#1452` (`134`, `7/7` *Nội Thiên*) → `#1464` (`136`) → `#1466` (`138`) → `#1472` (`140`).
+> **Đã gộp `182/182` trên `main` (`#1637` `f7cf8cd02`, `247` PDF Docker, `287` PR `0051`, `0/1.145` slug không ASCII), đồng bộ lại bản PDF `#136` Tyndall 1871 (`274.374 B`, `0` cụm *suy tắt*), nâng `VoiceReadingPrompts` `60` câu & `MythCheckQuiz` `132` câu (`62` Đúng / `70` Không đúng, `#1513`).** Live `https://kinhdich.online` đã xác minh khớp SHA-256 tuyệt đối đến **`176/176`** (`#171–#176` cùng đợt triển khai `1.109` chương); chờ đợt triển khai kế xác minh nốt `#177–#182` (xem [54](./54-NGHIEM-THU-LIVE-182-VA-CHOT-BON-KINH-DIEN.md)).
 
 ## 2. Giao diện tương tác (`client/webapp/src/components/nhanTuong/`)
 
 - **Diện tướng & Khí sắc:** `FourLayerBalanceSvg.vue`, `SelfieDistanceLens.vue` (mô phỏng méo góc chụp 30–200 cm theo Ward 2018), `NguNhacTuDocGuide.vue` (gồm thẻ *Ba tầng 1885*), `TietKhiCompass.vue`, `FourCycleKhiSac.vue` (đĩa vòng tròn 4 cung SVG tương tác).
 - **Chỉ tay & Vân tay:** `CheiroPalmGuide.vue` (sơ đồ SVG phẳng 3 nếp gấp đồng bộ & nút chạm `44px`), `FingerRatioExplorer.vue` (chồng lấp lý thuyết 2D:4D & suy giảm tự đo), `GaltonFingerChart.vue` (nhấn mạnh 1 chạm *Núi/Móc/Xoáy* kèm gom ngón đồng hạng), `WhorlOddsExplorer.vue` (giải mã xác suất 0–10 hoa tay theo Galton 1892).
-- **Thanh âm & Thở:** `VoiceReadingPrompts.vue` (56 câu đọc mẫu 5 giây `#1457`), `VoiceBreathGuide.vue` (vòng thở SVG đồng bộ 4–4–6), `ThanhAmQuadrant.vue` (bản đồ 2 chiều *Thanh × Âm* kèm sóng cộng hưởng *Helmholtz × Nhạc Ký*).
-- **Đối chiếu & Cổ tịch:** `EverydayBridge15sCard.vue` (cầu nối đời thường 15 giây giữa nét tính lúc sinh và trạng thái hiện tại, `decisions/0052`, `#1372/#1424`), `ThuocTuSoi4NacCard.vue` (Thước tự soi 4 nấc `10/20/30/40%` kèm 15+1 cặp *Hình ảnh dễ liên tưởng* 2027, `decisions/0053+0054`, `#1385/#1390/#1399/#1414`), `EastWestBridgeCard.vue` (65 cặp Đông–Tây phủ kín 130 bộ sách cổ, tìm không dấu `foldVi.js`, chuyển cặp trước/sau, cuộn ngang gọn trên di động), `ClassicalMonographShelf.vue` (2 thẻ: 36 chuyên khảo chọn lọc & mục lục 130 bộ sách Đông–Tây · 833 chương, lọc 4 trụ cột 1 chạm, nút `Xóa` / `Thử lại` / `Đặt lại bộ lọc` `44px`, bộ đếm `aria-live="polite"`, tìm không dấu `foldVi.js`), `MythCheckQuiz.vue` (124 câu, `2×62`, `58 Đúng / 66 Không đúng` `#1457`), kệ PDF tương tác (`pdfCatalog.js`, lọc *Đông/Tây* & tìm kiếm không dấu).
+- **Thanh âm & Thở:** `VoiceReadingPrompts.vue` (60 câu đọc mẫu 5 giây `#1513`), `VoiceBreathGuide.vue` (vòng thở SVG đồng bộ 4–4–6), `ThanhAmQuadrant.vue` (bản đồ 2 chiều *Thanh × Âm* kèm sóng cộng hưởng *Helmholtz × Nhạc Ký*).
+- **Đối chiếu & Cổ tịch:** `EverydayBridge15sCard.vue` (cầu nối đời thường 15 giây giữa nét tính lúc sinh và trạng thái hiện tại, `decisions/0052`, `#1372/#1424`), `ThuocTuSoi4NacCard.vue` (Thước tự soi 4 nấc `10/20/30/40%` kèm 15+1 cặp *Hình ảnh dễ liên tưởng* 2027, `decisions/0053+0054`, `#1385/#1390/#1399/#1414`), `EastWestBridgeCard.vue` (91 cặp Đông–Tây phủ kín 182 bộ sách cổ, tìm không dấu `foldVi.js`, chuyển cặp trước/sau, cuộn ngang gọn trên di động), `ClassicalMonographShelf.vue` (2 thẻ: 36 chuyên khảo chọn lọc & mục lục 182 bộ sách Đông–Tây · 1.145 chương, lọc 4 trụ cột 1 chạm, nút `Xóa` / `Thử lại` / `Đặt lại bộ lọc` `44px`, bộ đếm `aria-live="polite"`, tìm không dấu `foldVi.js`), `MythCheckQuiz.vue` (132 câu, `2×66`, `62 Đúng / 70 Không đúng` `#1513`), kệ PDF tương tác (`pdfCatalog.js`, lọc *Đông/Tây* & tìm kiếm không dấu).
 
 ## 3. Bốn sơ đồ giải phẫu chuẩn (`docs/nghien-cuu-nhan-tuong/hinh/`)
 
@@ -155,9 +207,9 @@
 
 Sinh lại đồng bộ qua `scripts/nhan_tuong_lab/sinh_svg_giai_phau.py`.
 
-## 4. Chuỗi báo cáo nghiên cứu & nghiệm thu (`01` → `53`)
+## 4. Chuỗi báo cáo nghiên cứu & nghiệm thu (`01` → `54`)
 
 - **Nền tảng & thiết kế:** [01](./01-TONG-QUAN-12-TANG-VA-NGUON-PUBLIC-DOMAIN.md) · [02](./02-KIEM-DINH-KHOA-HOC-VA-BAO-MAT-ZERO-STORAGE.md) · [03](./03-NGUON-MO-RONG-VA-CHUAN-THI-GIAC-LA-HAN.md) · [04](./04-KE-HOACH-SAN-PHAM-HOAN-THIEN-CAO.md) · [KE-HOACH-TU-HANH-DON-TET.md](./KE-HOACH-TU-HANH-DON-TET.md)
 - **Thực chứng & quyết định:** [05](./05-BAO-CAO-NGHIEM-THU-5-DOT-DON-TET.md) · [06](./06-NGHIEM-THU-QUYET-DINH-0050.md) · [07](./07-KE-HOACH-CHU-SAN-PHAM-0051.md) · [08](./08-DOT6-BAT-BIEN-ANH-SANG-CU-LY.md) · [09](./09-DOT7-MA-TRAN-24-TIET-KHI-KHI-SAC.md) · [10](./10-DOT8-DANH-GIA-N12-TRANG-HOI-TU.md) · [11](./11-KE-HOACH-DOT9-10-11.md)
 - **Nghiệm thu các mốc sản phẩm:** [12](./12-NGHIEM-THU-QUYET-DINH-0051.md) · [13](./13-NGHIEM-THU-DOT21-26-SONG-NGU.md) · [14](./14-NGHIEM-THU-DOT27-31-HOAN-THIEN-4-TRU-COT.md) · [15](./15-NGHIEM-THU-LIVE-4-TRU-COT.md) · [16](./16-KIEM-TOAN-4-AN-PHAM-VA-CA-302.md) · [17](./17-NGHIEM-THU-MOC-40-PR.md) · [18](./18-NGHIEM-THU-MOC-47-PR-VA-5-AN-PHAM.md) · [19](./19-NGHIEM-THU-5-PDF-NHUNG-VA-4-SVG.md) · [20](./20-NGHIEM-THU-6-AN-PHAM-VOICE-IOS-VA-SACH-JARGON.md)
-- **Mốc 8–130 ấn phẩm Đông–Tây & thực chứng:** [21](./21-NGHIEM-THU-8-AN-PHAM-DARWIN-VA-DONG-TAY.md) · [22](./22-NGHIEM-THU-10-AN-PHAM-DONG-TAY.md) · [23](./23-THUC-CHUNG-GALTON-1892-WARD-2018-VA-LIEN-MON.md) · [24](./24-THUC-CHUNG-2D4D-CHI-TAY-VA-MANTEGAZZA-1890.md) · [25](./25-NGHIEM-THU-12-AN-PHAM-DONG-TAY.md) · [26](./26-NGHIEM-THU-13-AN-PHAM-VA-THUC-CHUNG-2D4D.md) · [27](./27-NGHIEM-THU-LIVE-13-AN-PHAM-VA-THE-TUONG-TAC.md) · [28](./28-NGHIEM-THU-14-AN-PHAM-7-DONG-7-TAY.md) · [29](./29-TONG-KET-100-PR-4-CONG-CU-14-AN-PHAM.md) · [30](./30-NGHIEM-THU-LIVE-14-PDF-VA-4-CONG-CU.md) · [31](./31-NGHIEM-THU-16-AN-PHAM-8-DONG-8-TAY.md) · [32](./32-NGHIEM-THU-LIVE-16-AN-PHAM-VA-8-CAP.md) · [33](./33-NGHIEM-THU-18-AN-PHAM-9-DONG-9-TAY.md) · [34](./34-NGHIEM-THU-20-AN-PHAM-10-DONG-10-TAY.md) · [35](./35-NGHIEM-THU-22-AN-PHAM-11-DONG-11-TAY.md) · [36](./36-NGHIEM-THU-24-AN-PHAM-12-DONG-12-TAY.md) · [37](./37-NGHIEM-THU-26-AN-PHAM-13-DONG-13-TAY.md) · [38](./38-NGHIEM-THU-30-AN-PHAM-15-DONG-15-TAY.md) · [39](./39-NGHIEM-THU-LIVE-30-AN-PHAM-20-CAU-VA-SVG-BAN-TAY.md) · [40](./40-NGHIEM-THU-36-AN-PHAM-18-DONG-18-TAY.md) · [41](./41-NGHIEM-THU-40-AN-PHAM-20-DONG-20-TAY.md) · [42](./42-NGHIEM-THU-50-AN-PHAM-25-DONG-25-TAY.md) · [43](./43-NGHIEM-THU-60-AN-PHAM-30-DONG-30-TAY.md) · [44](./44-NGHIEM-THU-68-AN-PHAM-34-DONG-34-TAY.md) · [45](./45-NGHIEM-THU-72-AN-PHAM-36-DONG-36-TAY.md) · [46](./46-NGHIEM-THU-80-AN-PHAM-40-DONG-40-TAY.md) · [47](./47-NGHIEM-THU-84-AN-PHAM-42-DONG-42-TAY.md) · [48](./48-NGHIEM-THU-90-AN-PHAM-45-DONG-45-TAY.md) · [49](./49-NGHIEM-THU-108-AN-PHAM-20-20-LUAN-NGU.md) · [50](./50-NGHIEM-THU-120-AN-PHAM-60-CAP.md) · [51](./51-NGHIEM-THU-LIVE-120-VA-CHUAN-HOA-0052-0054.md) · [52](./52-NGHIEM-THU-128-AN-PHAM-VA-VIET-HOA-SACH.md) · [53](./53-NGHIEM-THU-LIVE-128-VA-CHOT-130.md)
+- **Mốc 8–130 ấn phẩm Đông–Tây & thực chứng:** [21](./21-NGHIEM-THU-8-AN-PHAM-DARWIN-VA-DONG-TAY.md) · [22](./22-NGHIEM-THU-10-AN-PHAM-DONG-TAY.md) · [23](./23-THUC-CHUNG-GALTON-1892-WARD-2018-VA-LIEN-MON.md) · [24](./24-THUC-CHUNG-2D4D-CHI-TAY-VA-MANTEGAZZA-1890.md) · [25](./25-NGHIEM-THU-12-AN-PHAM-DONG-TAY.md) · [26](./26-NGHIEM-THU-13-AN-PHAM-VA-THUC-CHUNG-2D4D.md) · [27](./27-NGHIEM-THU-LIVE-13-AN-PHAM-VA-THE-TUONG-TAC.md) · [28](./28-NGHIEM-THU-14-AN-PHAM-7-DONG-7-TAY.md) · [29](./29-TONG-KET-100-PR-4-CONG-CU-14-AN-PHAM.md) · [30](./30-NGHIEM-THU-LIVE-14-PDF-VA-4-CONG-CU.md) · [31](./31-NGHIEM-THU-16-AN-PHAM-8-DONG-8-TAY.md) · [32](./32-NGHIEM-THU-LIVE-16-AN-PHAM-VA-8-CAP.md) · [33](./33-NGHIEM-THU-18-AN-PHAM-9-DONG-9-TAY.md) · [34](./34-NGHIEM-THU-20-AN-PHAM-10-DONG-10-TAY.md) · [35](./35-NGHIEM-THU-22-AN-PHAM-11-DONG-11-TAY.md) · [36](./36-NGHIEM-THU-24-AN-PHAM-12-DONG-12-TAY.md) · [37](./37-NGHIEM-THU-26-AN-PHAM-13-DONG-13-TAY.md) · [38](./38-NGHIEM-THU-30-AN-PHAM-15-DONG-15-TAY.md) · [39](./39-NGHIEM-THU-LIVE-30-AN-PHAM-20-CAU-VA-SVG-BAN-TAY.md) · [40](./40-NGHIEM-THU-36-AN-PHAM-18-DONG-18-TAY.md) · [41](./41-NGHIEM-THU-40-AN-PHAM-20-DONG-20-TAY.md) · [42](./42-NGHIEM-THU-50-AN-PHAM-25-DONG-25-TAY.md) · [43](./43-NGHIEM-THU-60-AN-PHAM-30-DONG-30-TAY.md) · [44](./44-NGHIEM-THU-68-AN-PHAM-34-DONG-34-TAY.md) · [45](./45-NGHIEM-THU-72-AN-PHAM-36-DONG-36-TAY.md) · [46](./46-NGHIEM-THU-80-AN-PHAM-40-DONG-40-TAY.md) · [47](./47-NGHIEM-THU-84-AN-PHAM-42-DONG-42-TAY.md) · [48](./48-NGHIEM-THU-90-AN-PHAM-45-DONG-45-TAY.md) · [49](./49-NGHIEM-THU-108-AN-PHAM-20-20-LUAN-NGU.md) · [50](./50-NGHIEM-THU-120-AN-PHAM-60-CAP.md) · [51](./51-NGHIEM-THU-LIVE-120-VA-CHUAN-HOA-0052-0054.md) · [52](./52-NGHIEM-THU-128-AN-PHAM-VA-VIET-HOA-SACH.md) · [53](./53-NGHIEM-THU-LIVE-128-VA-CHOT-130.md) · [54](./54-NGHIEM-THU-LIVE-182-VA-CHOT-BON-KINH-DIEN.md)
