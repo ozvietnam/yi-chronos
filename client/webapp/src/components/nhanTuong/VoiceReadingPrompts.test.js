@@ -5,7 +5,7 @@ import { resolve } from "node:path";
 import VoiceReadingPrompts from "./VoiceReadingPrompts.vue";
 
 describe("VoiceReadingPrompts", () => {
-  it("hiện sẵn 17 gợi ý câu đọc 5 giây kèm sơ đồ nhịp SVG và đổi nội dung khi chọn", async () => {
+  it("hiện sẵn 20 gợi ý câu đọc 5 giây kèm sơ đồ nhịp SVG và đổi nội dung khi chọn", async () => {
     const host = document.createElement("div");
     document.body.appendChild(host);
     const app = createApp(VoiceReadingPrompts);
@@ -13,7 +13,7 @@ describe("VoiceReadingPrompts", () => {
     await nextTick();
 
     const buttons = [...host.querySelectorAll("button.vrp-chip")];
-    expect(buttons).toHaveLength(17);
+    expect(buttons).toHaveLength(20);
     expect(host.querySelectorAll("svg.vrp-svg rect.vrp-bar")).toHaveLength(7);
     expect(buttons[0].getAttribute("aria-pressed")).toBe("true");
     expect(host.querySelector(".vrp-quote")?.textContent).toContain("tâm tôi bình tĩnh");
@@ -113,6 +113,24 @@ describe("VoiceReadingPrompts", () => {
     expect(buttons[16].getAttribute("aria-pressed")).toBe("true");
     expect(host.querySelector(".vrp-quote")?.textContent).toContain("giản dị sáng rõ");
     expect(host.querySelector(".vrp-tip")?.textContent).toContain("Blaise Pascal");
+
+    buttons[17].click();
+    await nextTick();
+    expect(buttons[17].getAttribute("aria-pressed")).toBe("true");
+    expect(host.querySelector(".vrp-quote")?.textContent).toContain("hơi thở dịu nhẹ");
+    expect(host.querySelector(".vrp-tip")?.textContent).toContain("Đạo Đức Kinh");
+
+    buttons[18].click();
+    await nextTick();
+    expect(buttons[18].getAttribute("aria-pressed")).toBe("true");
+    expect(host.querySelector(".vrp-quote")?.textContent).toContain("bớt ồn ào");
+    expect(host.querySelector(".vrp-tip")?.textContent).toContain("Thoreau");
+
+    buttons[19].click();
+    await nextTick();
+    expect(buttons[19].getAttribute("aria-pressed")).toBe("true");
+    expect(host.querySelector(".vrp-quote")?.textContent).toContain("phóng đại lo âu");
+    expect(host.querySelector(".vrp-tip")?.textContent).toContain("Lubbock");
 
     app.unmount();
     host.remove();
