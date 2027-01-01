@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-stout-1899-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ G. F. Stout · A Manual of Psychology (1899) về hình thành thói quen, hô hấp–tuần hoàn bên trong, biểu cảm động, đọc tổng thể, chú tâm nâng đỡ và ảnh hưởng giao tiếp xung quanh.",
+  "monographs": [
+    {
+      "slug": "st-01-chu-tam-thanh-thoi-quen",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Việc ban đầu cần chú ý sẽ trở nên nhẹ nhàng khi lặp lại trong điều kiện tương đồng",
+      "title_zh": "A Manual of Psychology · Habit",
+      "primary_source_url": "https://archive.org/details/amanualofpsychol00stourich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Actions at first requiring attention come to be performed without attention when they are frequently repeated under sufficiently similar conditions.",
+      "summary_vi": "Cơ chế tâm lý đằng sau dáng đứng ngay ngắn và giọng nói rõ chữ: giai đoạn đầu cần nhắc mình chú ý một chút, nhưng khi lặp lại đều đặn thì tự nhiên thành phong thái mà chẳng tốn sức.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học thực nghiệm phạm vi công cộng (G. F. Stout, bản quyền 1899, Internet Archive). Chỉ dùng để hiểu quá trình hình thành thói quen, vai trò của hô hấp–tuần hoàn so với biểu cảm bề mặt, bản chất động của cảm xúc, sự kết hợp tổng thể giữa các yếu tố, khả năng bắt chước xã hội và sự chú tâm quan sát — không thay thế chẩn đoán y khoa hay đoán mệnh. Khẳng định thần thái và phong độ hoàn toàn rèn được qua luyện tập hằng ngày.",
+      "author_context": {
+        "era_vi": "Ấn bản University Tutorial Series, Copyright 1899 (Internet Archive)",
+        "authors_vi": "G. F. Stout (1899 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Hành động ban đầu cần chú tâm sẽ trở nên tự nhiên khi lặp lại đủ nhiều; biến đổi bên trong như nhịp thở và tuần hoàn quan trọng hơn biểu hiện bề ngoài; biểu lộ cảm xúc là hành vi động chứ không phải dấu ấn tĩnh; mỗi yếu tố thay đổi ý nghĩa khi kết hợp trong tổng thể; người chăm sóc chú tâm sẽ nhận ra tín hiệu nhỏ rõ hơn người nhìn qua loa; bắt chước tự nhiên góp phần định hình phong thái giao tiếp.",
+        "polemical_target_vi": "Đọc từng chi tiết cơ thể rời rạc tách khỏi tổng thể, chỉ nhìn biểu cảm ngoài mặt mà quên nhịp thở và bối cảnh, hoặc xem thói quen là đặc tính bẩm sinh không rèn được."
+      }
+    },
+    {
+      "slug": "st-02-ben-trong-hon-bieu-cam-ngoai",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Điều cốt yếu nằm ở biến đổi nhịp thở và tuần hoàn bên trong chứ chẳng chỉ nét mặt ngoài",
+      "title_zh": "A Manual of Psychology · Emotion & Respiration",
+      "primary_source_url": "https://archive.org/details/amanualofpsychol00stourich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "But what is important is not this overt expression, but internal organic changes, affecting for example the circulation and respiration.",
+      "summary_vi": "Đoạn văn đặt lại đúng trọng số thực chứng: nét mặt chỉ là bề nổi, còn sự hồi hộp hay bình tĩnh trước hết nằm ở nhịp thở và sức khỏe cơ thể. Nghe hơi thở chậm giúp hiểu rõ trạng thái hơn nhìn một tấm hình tĩnh.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học thực nghiệm phạm vi công cộng (G. F. Stout, bản quyền 1899, Internet Archive). Chỉ dùng để hiểu quá trình hình thành thói quen, vai trò của hô hấp–tuần hoàn so với biểu cảm bề mặt, bản chất động của cảm xúc, sự kết hợp tổng thể giữa các yếu tố, khả năng bắt chước xã hội và sự chú tâm quan sát — không thay thế chẩn đoán y khoa hay đoán mệnh. Không dùng nhận xét nét mặt thay cho theo dõi sức khỏe y khoa.",
+      "author_context": {
+        "era_vi": "Ấn bản University Tutorial Series, Copyright 1899 (Internet Archive)",
+        "authors_vi": "G. F. Stout (1899 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Hành động ban đầu cần chú tâm sẽ trở nên tự nhiên khi lặp lại đủ nhiều; biến đổi bên trong như nhịp thở và tuần hoàn quan trọng hơn biểu hiện bề ngoài; biểu lộ cảm xúc là hành vi động chứ không phải dấu ấn tĩnh; mỗi yếu tố thay đổi ý nghĩa khi kết hợp trong tổng thể; người chăm sóc chú tâm sẽ nhận ra tín hiệu nhỏ rõ hơn người nhìn qua loa; bắt chước tự nhiên góp phần định hình phong thái giao tiếp.",
+        "polemical_target_vi": "Đọc từng chi tiết cơ thể rời rạc tách khỏi tổng thể, chỉ nhìn biểu cảm ngoài mặt mà quên nhịp thở và bối cảnh, hoặc xem thói quen là đặc tính bẩm sinh không rèn được."
+      }
+    },
+    {
+      "slug": "st-03-bieu-cam-la-hanh-dong-dong",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Biểu lộ cảm xúc vốn là mầm của những hành động sống động chứ không phải dấu tĩnh",
+      "title_zh": "A Manual of Psychology · Expression as Activity",
+      "primary_source_url": "https://archive.org/details/amanualofpsychol00stourich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "It is implied that the expression of emotion consists in actions which are only rudiments of more developed activities.",
+      "summary_vi": "Stout giải thích rõ bản chất động của gương mặt và dáng tay: ánh mắt mở rộng hay bàn tay khép lại đều là những cử động ngắn đang chuẩn bị cho hành động tiếp theo, chứ chẳng bao giờ là khuôn đúc cố định suốt đời.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học thực nghiệm phạm vi công cộng (G. F. Stout, bản quyền 1899, Internet Archive). Chỉ dùng để hiểu quá trình hình thành thói quen, vai trò của hô hấp–tuần hoàn so với biểu cảm bề mặt, bản chất động của cảm xúc, sự kết hợp tổng thể giữa các yếu tố, khả năng bắt chước xã hội và sự chú tâm quan sát — không thay thế chẩn đoán y khoa hay đoán mệnh. Luôn đọc nét mặt như trạng thái đang biến đổi theo từng phút.",
+      "author_context": {
+        "era_vi": "Ấn bản University Tutorial Series, Copyright 1899 (Internet Archive)",
+        "authors_vi": "G. F. Stout (1899 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Hành động ban đầu cần chú tâm sẽ trở nên tự nhiên khi lặp lại đủ nhiều; biến đổi bên trong như nhịp thở và tuần hoàn quan trọng hơn biểu hiện bề ngoài; biểu lộ cảm xúc là hành vi động chứ không phải dấu ấn tĩnh; mỗi yếu tố thay đổi ý nghĩa khi kết hợp trong tổng thể; người chăm sóc chú tâm sẽ nhận ra tín hiệu nhỏ rõ hơn người nhìn qua loa; bắt chước tự nhiên góp phần định hình phong thái giao tiếp.",
+        "polemical_target_vi": "Đọc từng chi tiết cơ thể rời rạc tách khỏi tổng thể, chỉ nhìn biểu cảm ngoài mặt mà quên nhịp thở và bối cảnh, hoặc xem thói quen là đặc tính bẩm sinh không rèn được."
+      }
+    },
+    {
+      "slug": "st-04-tong-the-doi-y-nghia-chi-tiet",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Các yếu tố khi kết hợp sẽ biến đổi lẫn nhau, mỗi phần nhận nghĩa mới từ toàn thể",
+      "title_zh": "A Manual of Psychology · Whole & Parts",
+      "primary_source_url": "https://archive.org/details/amanualofpsychol00stourich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "In this way the factors which enter into the process may become profoundly modified by their previous combination, so that each separately assumes a character which it has acquired from its combination with the others.",
+      "summary_vi": "Đối ứng trực tiếp với ví dụ tai–mắt–mũi–miệng trong Thiên Hạ: tách riêng một yếu tố sẽ làm sai lệch hẳn ý nghĩa của nó. Chỉ khi ghép đồng bộ hình–khí–thần–hành vi mới nhìn thấy đúng bức tranh.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học thực nghiệm phạm vi công cộng (G. F. Stout, bản quyền 1899, Internet Archive). Chỉ dùng để hiểu quá trình hình thành thói quen, vai trò của hô hấp–tuần hoàn so với biểu cảm bề mặt, bản chất động của cảm xúc, sự kết hợp tổng thể giữa các yếu tố, khả năng bắt chước xã hội và sự chú tâm quan sát — không thay thế chẩn đoán y khoa hay đoán mệnh. Bác bỏ hoàn toàn cách chấm điểm từng bộ phận mặt hay từng đường chỉ tay rời rạc.",
+      "author_context": {
+        "era_vi": "Ấn bản University Tutorial Series, Copyright 1899 (Internet Archive)",
+        "authors_vi": "G. F. Stout (1899 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Hành động ban đầu cần chú tâm sẽ trở nên tự nhiên khi lặp lại đủ nhiều; biến đổi bên trong như nhịp thở và tuần hoàn quan trọng hơn biểu hiện bề ngoài; biểu lộ cảm xúc là hành vi động chứ không phải dấu ấn tĩnh; mỗi yếu tố thay đổi ý nghĩa khi kết hợp trong tổng thể; người chăm sóc chú tâm sẽ nhận ra tín hiệu nhỏ rõ hơn người nhìn qua loa; bắt chước tự nhiên góp phần định hình phong thái giao tiếp.",
+        "polemical_target_vi": "Đọc từng chi tiết cơ thể rời rạc tách khỏi tổng thể, chỉ nhìn biểu cảm ngoài mặt mà quên nhịp thở và bối cảnh, hoặc xem thói quen là đặc tính bẩm sinh không rèn được."
+      }
+    },
+    {
+      "slug": "st-05-chu-tam-quan-sat-chan-thanh",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Người chăm sóc chú tâm dễ nhận ra tín hiệu nhỏ để kịp thời nâng đỡ",
+      "title_zh": "A Manual of Psychology · Attentive Care",
+      "primary_source_url": "https://archive.org/details/amanualofpsychol00stourich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "The nurse whose attention is concentrated on the sick child is pre-disposed to notice whatever sign or movement it makes, and to take action accordingly.",
+      "summary_vi": "Hình ảnh đẹp về đạo đức quan sát: mục đích thật của việc để ý sắc mặt và hơi thở là để nhận ra người thân đang mệt mà hỏi thăm, nâng đỡ kịp lúc — hoàn toàn không phải để phán xét hay soi mói.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học thực nghiệm phạm vi công cộng (G. F. Stout, bản quyền 1899, Internet Archive). Chỉ dùng để hiểu quá trình hình thành thói quen, vai trò của hô hấp–tuần hoàn so với biểu cảm bề mặt, bản chất động của cảm xúc, sự kết hợp tổng thể giữa các yếu tố, khả năng bắt chước xã hội và sự chú tâm quan sát — không thay thế chẩn đoán y khoa hay đoán mệnh. Không thay thế lời khuyên hay thăm khám trực tiếp của bác sĩ.",
+      "author_context": {
+        "era_vi": "Ấn bản University Tutorial Series, Copyright 1899 (Internet Archive)",
+        "authors_vi": "G. F. Stout (1899 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Hành động ban đầu cần chú tâm sẽ trở nên tự nhiên khi lặp lại đủ nhiều; biến đổi bên trong như nhịp thở và tuần hoàn quan trọng hơn biểu hiện bề ngoài; biểu lộ cảm xúc là hành vi động chứ không phải dấu ấn tĩnh; mỗi yếu tố thay đổi ý nghĩa khi kết hợp trong tổng thể; người chăm sóc chú tâm sẽ nhận ra tín hiệu nhỏ rõ hơn người nhìn qua loa; bắt chước tự nhiên góp phần định hình phong thái giao tiếp.",
+        "polemical_target_vi": "Đọc từng chi tiết cơ thể rời rạc tách khỏi tổng thể, chỉ nhìn biểu cảm ngoài mặt mà quên nhịp thở và bối cảnh, hoặc xem thói quen là đặc tính bẩm sinh không rèn được."
+      }
+    },
+    {
+      "slug": "st-06-bat-chuoc-dinh-hinh-phong-thai",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Bắt chước tự nhiên không chỉ gợi hành động mà còn góp phần định hình phong thái riêng",
+      "title_zh": "A Manual of Psychology · Imitation",
+      "primary_source_url": "https://archive.org/details/amanualofpsychol00stourich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "As a rule, this instinctive imitation not only prompts the action, but also determines more or less its special character.",
+      "summary_vi": "Gần gũi những người bình tĩnh, rõ lời và biết lắng nghe giúp ta học lây tự nhiên sự điềm đạm ấy mà chẳng cần gồng ép. Môi trường giao tiếp hằng ngày âm thầm uốn nắn cả giọng nói lẫn thần thái.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học thực nghiệm phạm vi công cộng (G. F. Stout, bản quyền 1899, Internet Archive). Chỉ dùng để hiểu quá trình hình thành thói quen, vai trò của hô hấp–tuần hoàn so với biểu cảm bề mặt, bản chất động của cảm xúc, sự kết hợp tổng thể giữa các yếu tố, khả năng bắt chước xã hội và sự chú tâm quan sát — không thay thế chẩn đoán y khoa hay đoán mệnh. Chủ động chọn môi trường tích cực thay vì tin mọi phong thái đều do bẩm sinh.",
+      "author_context": {
+        "era_vi": "Ấn bản University Tutorial Series, Copyright 1899 (Internet Archive)",
+        "authors_vi": "G. F. Stout (1899 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Hành động ban đầu cần chú tâm sẽ trở nên tự nhiên khi lặp lại đủ nhiều; biến đổi bên trong như nhịp thở và tuần hoàn quan trọng hơn biểu hiện bề ngoài; biểu lộ cảm xúc là hành vi động chứ không phải dấu ấn tĩnh; mỗi yếu tố thay đổi ý nghĩa khi kết hợp trong tổng thể; người chăm sóc chú tâm sẽ nhận ra tín hiệu nhỏ rõ hơn người nhìn qua loa; bắt chước tự nhiên góp phần định hình phong thái giao tiếp.",
+        "polemical_target_vi": "Đọc từng chi tiết cơ thể rời rạc tách khỏi tổng thể, chỉ nhìn biểu cảm ngoài mặt mà quên nhịp thở và bối cảnh, hoặc xem thói quen là đặc tính bẩm sinh không rèn được."
+      }
+    }
+  ]
+}

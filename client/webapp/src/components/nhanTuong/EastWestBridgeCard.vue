@@ -1063,6 +1063,17 @@ const BRIDGES = [
     westView: "Bảo vệ quyền lựa chọn cân nhắc trước thuyết định mệnh, đối xử bình đẳng và điều tiết ham muốn vừa phải.",
     action: "Hôm nay giữ trọn một lời hẹn đúng giờ, và ghi lại trung thực một điểm yếu nhỏ kèm một bước sửa trong tuần.",
   },
+  {
+    id: "thien-ha-stout",
+    short: "Đa góc nhìn & Hơi thở bên trong",
+    eastSource: "Trang Tử · Thiên Hạ",
+    eastQuote: "“Tai mắt mũi miệng mỗi thứ đều rõ một mặt nhưng chẳng thay thế nhau; giữ tâm phẳng như gương và rộng lượng không cắt xén ai.”",
+    eastView: "Nhịp bước khoan thai ít hao sức, cứng quá dễ gãy nên luôn lấy sự mềm dẻo bao dung làm gốc.",
+    westSource: "G. F. Stout (1899)",
+    westQuote: "“Điều cốt yếu nằm ở thay đổi nhịp thở và tuần hoàn bên trong chứ chẳng chỉ nét mặt ngoài; mỗi yếu tố nhận nghĩa mới từ toàn thể.”",
+    westView: "Thói quen tốt rèn dần từ chú tâm lặp lại, biểu cảm chỉ là mầm hành động động và quan sát để kịp thời nâng đỡ.",
+    action: "Hôm nay để ý xem người thân có mệt qua giọng nói và hơi thở để hỏi thăm nhẹ nhàng thay vì nhận xét bề ngoài.",
+  },
 ];
 
 const selectedId = ref("fold");

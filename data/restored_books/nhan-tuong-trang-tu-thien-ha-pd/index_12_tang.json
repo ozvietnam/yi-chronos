@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-trang-tu-thien-ha-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Trang Tử · Thiên Hạ (zh.wikisource.org, revid=11117721) về tổng hòa đa góc nhìn, không phô bày ganh tỵ, quan sát phẳng như gương, khoan thai không hao sức, cân bằng mềm–cứng và giữ lòng bao dung.",
+  "monographs": [
+    {
+      "slug": "tx-01-mot-goc-khong-thay-toan-the",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Tai, mắt, mũi, miệng mỗi thứ đều rõ một phần nhưng chẳng thay thế nhau được",
+      "title_zh": "天下 · 耳目鼻口皆有所明",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/天下&oldid=11117721",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "譬如耳目鼻口，皆有所明，不能相通，猶百家衆技也，皆有所長，時有所用。",
+      "summary_vi": "Ví dụ gần gũi bậc nhất của thiên tổng kết Trang Tử: không giác quan hay môn phái nào nhìn hết cả con người. Diện mạo, bàn tay, giọng nói và hành vi mỗi kênh chỉ gợi mở một góc — phải đặt cạnh nhau mới không lệch.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Thiên Hạ, zh.wikisource.org). Chỉ dùng để nhìn nhận ưu–nhược điểm của từng trường phái một cách bao dung, giữ tâm tĩnh như gương và chuyển động mềm mại như nước, bớt phô trương khắc nghiệt, tránh cứng nhọn dễ gãy và mở lòng rộng rãi khi đối thoại — không thay thế chẩn đoán y khoa hay đoán mệnh. Không dùng một chi tiết mặt hay một môn duy nhất để kết luận về cả đời người.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Trang Chu, Tạp Thiên · zh.wikisource.org, revid=11117721)",
+        "authors_vi": "Trang Tử · Thiên Hạ (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Tai mắt mũi miệng mỗi bộ phận đều sáng một mặt nên không thể tách rời thay cho toàn thể; sống không bị trói vào thói phô bày và không ganh ghét đám đông; bỏ định kiến riêng thì sự vật hiện đúng bản chất như nước, gương và tiếng vang; điềm tĩnh nhẹ nhàng không hao phí sức lực; cứng quá dễ gãy, sắc quá dễ cùn; luôn rộng lượng với người và không khắc nghiệt cắt xén ai.",
+        "polemical_target_vi": "Nhìn một góc hẹp rồi cho là toàn bộ sự thật, ganh đua phô trương mệt mỏi, giữ thái độ cứng rắn gay gắt và chê bai khắt khe các góc nhìn khác."
+      }
+    },
+    {
+      "slug": "tx-02-tam-the-hoa-diu-khong-ganh",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Không vướng thói phô bày, không ganh tỵ, chỉ mong mọi người được yên ổn",
+      "title_zh": "天下 · 不累於俗",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/天下&oldid=11117721",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "不累於俗，不飾於物，不苟於人，不忮於衆，願天下之安寧，以活民命",
+      "summary_vi": "Phong thái nhẹ nhõm của người có nền nội tâm vững: chẳng chạy theo tô vẽ hình thức bên ngoài, chẳng bấu víu khen chê, giữ lòng lành không ganh ghét ai. Đó mới là gốc nuôi dưỡng khí sắc hiền hòa.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Thiên Hạ, zh.wikisource.org). Chỉ dùng để nhìn nhận ưu–nhược điểm của từng trường phái một cách bao dung, giữ tâm tĩnh như gương và chuyển động mềm mại như nước, bớt phô trương khắc nghiệt, tránh cứng nhọn dễ gãy và mở lòng rộng rãi khi đối thoại — không thay thế chẩn đoán y khoa hay đoán mệnh. Gợi ý tự rèn thái độ sống giản dị, không đánh giá trang phục hay thu nhập của ai.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Trang Chu, Tạp Thiên · zh.wikisource.org, revid=11117721)",
+        "authors_vi": "Trang Tử · Thiên Hạ (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Tai mắt mũi miệng mỗi bộ phận đều sáng một mặt nên không thể tách rời thay cho toàn thể; sống không bị trói vào thói phô bày và không ganh ghét đám đông; bỏ định kiến riêng thì sự vật hiện đúng bản chất như nước, gương và tiếng vang; điềm tĩnh nhẹ nhàng không hao phí sức lực; cứng quá dễ gãy, sắc quá dễ cùn; luôn rộng lượng với người và không khắc nghiệt cắt xén ai.",
+        "polemical_target_vi": "Nhìn một góc hẹp rồi cho là toàn bộ sự thật, ganh đua phô trương mệt mỏi, giữ thái độ cứng rắn gay gắt và chê bai khắt khe các góc nhìn khác."
+      }
+    },
+    {
+      "slug": "tx-03-khong-gian-doi-nhu-guong",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Bỏ định kiến riêng thì sự vật tự tỏ rõ; tĩnh như gương, ứng như tiếng vang",
+      "title_zh": "天下 · 靜若鏡應若響",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/天下&oldid=11117721",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "關尹曰：「在己无居，形物自著。」其動若水，其靜若鏡，其應若響。",
+      "summary_vi": "Phương châm quan sát khách quan tuyệt đẹp: đừng đặt sẵn kết luận trong đầu rồi mới nhìn người. Khi lòng phẳng lặng như mặt gương trong, ta mới nghe và thấy đúng những gì đang diễn ra mà không méo mó.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Thiên Hạ, zh.wikisource.org). Chỉ dùng để nhìn nhận ưu–nhược điểm của từng trường phái một cách bao dung, giữ tâm tĩnh như gương và chuyển động mềm mại như nước, bớt phô trương khắc nghiệt, tránh cứng nhọn dễ gãy và mở lòng rộng rãi khi đối thoại — không thay thế chẩn đoán y khoa hay đoán mệnh. Tránh mọi phép đọc người đầy cảm xúc chủ quan hoặc dán nhãn nhanh.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Trang Chu, Tạp Thiên · zh.wikisource.org, revid=11117721)",
+        "authors_vi": "Trang Tử · Thiên Hạ (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Tai mắt mũi miệng mỗi bộ phận đều sáng một mặt nên không thể tách rời thay cho toàn thể; sống không bị trói vào thói phô bày và không ganh ghét đám đông; bỏ định kiến riêng thì sự vật hiện đúng bản chất như nước, gương và tiếng vang; điềm tĩnh nhẹ nhàng không hao phí sức lực; cứng quá dễ gãy, sắc quá dễ cùn; luôn rộng lượng với người và không khắc nghiệt cắt xén ai.",
+        "polemical_target_vi": "Nhìn một góc hẹp rồi cho là toàn bộ sự thật, ganh đua phô trương mệt mỏi, giữ thái độ cứng rắn gay gắt và chê bai khắt khe các góc nhìn khác."
+      }
+    },
+    {
+      "slug": "tx-04-mem-deo-khiem-ha",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Bước đi khoan thai không hao phí, làm tự nhiên chứ không khoe mẹo vặt",
+      "title_zh": "天下 · 徐而不費",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/天下&oldid=11117721",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "其行身也，徐而不費，无爲也而笑巧。",
+      "summary_vi": "Phong thái bền vững luôn có nhịp thong thả: không hấp tấp vắt kiệt sức lực, không gồng lên dùng thủ thuật khéo léo giả tạo. Nhịp bước và hơi thở đều đặn giúp giữ được năng lượng cả ngày dài.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Thiên Hạ, zh.wikisource.org). Chỉ dùng để nhìn nhận ưu–nhược điểm của từng trường phái một cách bao dung, giữ tâm tĩnh như gương và chuyển động mềm mại như nước, bớt phô trương khắc nghiệt, tránh cứng nhọn dễ gãy và mở lòng rộng rãi khi đối thoại — không thay thế chẩn đoán y khoa hay đoán mệnh. Xem nhịp điệu nhanh–chậm là thói quen có thể rèn, không phải định mệnh bẩm sinh.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Trang Chu, Tạp Thiên · zh.wikisource.org, revid=11117721)",
+        "authors_vi": "Trang Tử · Thiên Hạ (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Tai mắt mũi miệng mỗi bộ phận đều sáng một mặt nên không thể tách rời thay cho toàn thể; sống không bị trói vào thói phô bày và không ganh ghét đám đông; bỏ định kiến riêng thì sự vật hiện đúng bản chất như nước, gương và tiếng vang; điềm tĩnh nhẹ nhàng không hao phí sức lực; cứng quá dễ gãy, sắc quá dễ cùn; luôn rộng lượng với người và không khắc nghiệt cắt xén ai.",
+        "polemical_target_vi": "Nhìn một góc hẹp rồi cho là toàn bộ sự thật, ganh đua phô trương mệt mỏi, giữ thái độ cứng rắn gay gắt và chê bai khắt khe các góc nhìn khác."
+      }
+    },
+    {
+      "slug": "tx-05-cung-qua-de-gay",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Lấy sâu xa làm gốc, giản ước làm chuẩn: cứng quá dễ gãy, nhọn quá dễ cùn",
+      "title_zh": "天下 · 堅則毀銳則挫",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/天下&oldid=11117721",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "以深爲根，以約爲紀，曰：「堅則毀矣，銳則挫矣。」",
+      "summary_vi": "Lời khuyên cân bằng rất thực tế cho cả cơ thể lẫn tính khí: căng thẳng cứng nhắc lâu ngày khiến gân cơ mỏi và quan hệ dễ rạn nứt; biết giữ sự mềm dẻo và chừng mực sẽ đi xa hơn nhiều.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Thiên Hạ, zh.wikisource.org). Chỉ dùng để nhìn nhận ưu–nhược điểm của từng trường phái một cách bao dung, giữ tâm tĩnh như gương và chuyển động mềm mại như nước, bớt phô trương khắc nghiệt, tránh cứng nhọn dễ gãy và mở lòng rộng rãi khi đối thoại — không thay thế chẩn đoán y khoa hay đoán mệnh. Không quy chụp nét mặt sắc cạnh hay mềm mại là 'tốt hay xấu'.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Trang Chu, Tạp Thiên · zh.wikisource.org, revid=11117721)",
+        "authors_vi": "Trang Tử · Thiên Hạ (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Tai mắt mũi miệng mỗi bộ phận đều sáng một mặt nên không thể tách rời thay cho toàn thể; sống không bị trói vào thói phô bày và không ganh ghét đám đông; bỏ định kiến riêng thì sự vật hiện đúng bản chất như nước, gương và tiếng vang; điềm tĩnh nhẹ nhàng không hao phí sức lực; cứng quá dễ gãy, sắc quá dễ cùn; luôn rộng lượng với người và không khắc nghiệt cắt xén ai.",
+        "polemical_target_vi": "Nhìn một góc hẹp rồi cho là toàn bộ sự thật, ganh đua phô trương mệt mỏi, giữ thái độ cứng rắn gay gắt và chê bai khắt khe các góc nhìn khác."
+      }
+    },
+    {
+      "slug": "tx-06-rong-luong-bao-dung",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Luôn rộng lượng với vạn vật, không khắt khe cắt xén người khác",
+      "title_zh": "天下 · 寬容不削",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/天下&oldid=11117721",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "常寬容於物，不削於人，可謂至極。",
+      "summary_vi": "Câu chốt hoàn hảo của cả tập sách Trang Tử: đỉnh cao của trí tuệ đọc người không phải bới móc khuyết điểm hay phán xét sang hèn, mà là giữ lòng bao dung, tôn trọng trọn vẹn phẩm giá của mỗi con người.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Thiên Hạ, zh.wikisource.org). Chỉ dùng để nhìn nhận ưu–nhược điểm của từng trường phái một cách bao dung, giữ tâm tĩnh như gương và chuyển động mềm mại như nước, bớt phô trương khắc nghiệt, tránh cứng nhọn dễ gãy và mở lòng rộng rãi khi đối thoại — không thay thế chẩn đoán y khoa hay đoán mệnh. Giữ ngôn ngữ ấm áp, tôn trọng và tránh mọi định kiến ngoại hình.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Trang Chu, Tạp Thiên · zh.wikisource.org, revid=11117721)",
+        "authors_vi": "Trang Tử · Thiên Hạ (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Tai mắt mũi miệng mỗi bộ phận đều sáng một mặt nên không thể tách rời thay cho toàn thể; sống không bị trói vào thói phô bày và không ganh ghét đám đông; bỏ định kiến riêng thì sự vật hiện đúng bản chất như nước, gương và tiếng vang; điềm tĩnh nhẹ nhàng không hao phí sức lực; cứng quá dễ gãy, sắc quá dễ cùn; luôn rộng lượng với người và không khắc nghiệt cắt xén ai.",
+        "polemical_target_vi": "Nhìn một góc hẹp rồi cho là toàn bộ sự thật, ganh đua phô trương mệt mỏi, giữ thái độ cứng rắn gay gắt và chê bai khắt khe các góc nhìn khác."
+      }
+    }
+  ]
+}
