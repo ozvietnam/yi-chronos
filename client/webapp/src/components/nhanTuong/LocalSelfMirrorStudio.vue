@@ -131,6 +131,48 @@ function cancelLocalVoiceMeter() {
 const hasLocalImage = reactive({ face: false, palm: false, fp: false });
 const lastStats = reactive({ face: null, palm: null, fp: null });
 
+const NGU_NHAC_KEYS = ["nam", "dong", "trung", "tay", "bac"];
+
+const stationReady = computed(() => ({
+  face:
+    hasLocalImage.face ||
+    lines.hairline !== DEFAULT_TAM_DINH_LINES.hairline ||
+    lines.brow !== DEFAULT_TAM_DINH_LINES.brow ||
+    lines.noseBase !== DEFAULT_TAM_DINH_LINES.noseBase ||
+    lines.chin !== DEFAULT_TAM_DINH_LINES.chin ||
+    NGU_NHAC_KEYS.some(
+      (k) =>
+        Math.abs(nguNhac[k].x - DEFAULT_NGU_NHAC_POINTS[k].x) > 1e-4 ||
+        Math.abs(nguNhac[k].y - DEFAULT_NGU_NHAC_POINTS[k].y) > 1e-4,
+    ) ||
+    distanceCm.value !== 150,
+  palm:
+    hasLocalImage.palm ||
+    manualPalmShape.value !== "chua_ro" ||
+    palmBox.knuckleY !== DEFAULT_PALM_BOX.knuckleY ||
+    palmBox.wristY !== DEFAULT_PALM_BOX.wristY ||
+    palmBox.middleTipY !== DEFAULT_PALM_BOX.middleTipY,
+  fp: hasLocalImage.fp || manualFpPattern.value !== "chua_ro",
+  voice: voiceMetrics.value !== null || voiceTone.value !== "chua_ro",
+}));
+
+function resetFaceFrame() {
+  Object.assign(lines, DEFAULT_TAM_DINH_LINES);
+  nguNhac.nam = { ...DEFAULT_NGU_NHAC_POINTS.nam };
+  nguNhac.dong = { ...DEFAULT_NGU_NHAC_POINTS.dong };
+  nguNhac.trung = { ...DEFAULT_NGU_NHAC_POINTS.trung };
+  nguNhac.tay = { ...DEFAULT_NGU_NHAC_POINTS.tay };
+  nguNhac.bac = { ...DEFAULT_NGU_NHAC_POINTS.bac };
+  distanceCm.value = 150;
+  recalcStation("face");
+}
+
+function resetPalmFrame() {
+  Object.assign(palmBox, DEFAULT_PALM_BOX);
+  manualPalmShape.value = "chua_ro";
+  recalcStation("palm");
+}
+
 // Chỉ giữ dữ liệu ảnh tạm trên RAM của tab đang mở (không gắn vào DOM URL dài hạn hay gửi mạng).
 const memoryBuffers = { face: null, palm: null, fp: null };
 
@@ -634,17 +676,17 @@ onBeforeUnmount(() => {
     </header>
 
     <div class="lsm-tabs" role="tablist" aria-label="Chọn khu vực tự soi">
-      <button type="button" role="tab" :aria-selected="activeStation === 'face'" :class="['lsm-tab', { 'is-active': activeStation === 'face' }]" @click="activeStation = 'face'">
-        1. Tướng Mặt
+      <button type="button" role="tab" :aria-selected="activeStation === 'face'" :aria-label="stationReady.face ? '1. Tướng Mặt (đã thiết lập)' : '1. Tướng Mặt'" :class="['lsm-tab', { 'is-active': activeStation === 'face' }]" @click="activeStation = 'face'">
+        1. Tướng Mặt<span v-if="stationReady.face" class="lsm-tab-dot" aria-hidden="true"></span>
       </button>
-      <button type="button" role="tab" :aria-selected="activeStation === 'palm'" :class="['lsm-tab', { 'is-active': activeStation === 'palm' }]" @click="activeStation = 'palm'">
-        2. Chỉ Tay
+      <button type="button" role="tab" :aria-selected="activeStation === 'palm'" :aria-label="stationReady.palm ? '2. Chỉ Tay (đã thiết lập)' : '2. Chỉ Tay'" :class="['lsm-tab', { 'is-active': activeStation === 'palm' }]" @click="activeStation = 'palm'">
+        2. Chỉ Tay<span v-if="stationReady.palm" class="lsm-tab-dot" aria-hidden="true"></span>
       </button>
-      <button type="button" role="tab" :aria-selected="activeStation === 'fp'" :class="['lsm-tab', { 'is-active': activeStation === 'fp' }]" @click="activeStation = 'fp'">
-        3. Vân Tay
+      <button type="button" role="tab" :aria-selected="activeStation === 'fp'" :aria-label="stationReady.fp ? '3. Vân Tay (đã thiết lập)' : '3. Vân Tay'" :class="['lsm-tab', { 'is-active': activeStation === 'fp' }]" @click="activeStation = 'fp'">
+        3. Vân Tay<span v-if="stationReady.fp" class="lsm-tab-dot" aria-hidden="true"></span>
       </button>
-      <button type="button" role="tab" :aria-selected="activeStation === 'voice'" :class="['lsm-tab', { 'is-active': activeStation === 'voice' }]" @click="activeStation = 'voice'">
-        4. Thanh Âm
+      <button type="button" role="tab" :aria-selected="activeStation === 'voice'" :aria-label="stationReady.voice ? '4. Thanh Âm (đã thiết lập)' : '4. Thanh Âm'" :class="['lsm-tab', { 'is-active': activeStation === 'voice' }]" @click="activeStation = 'voice'">
+        4. Thanh Âm<span v-if="stationReady.voice" class="lsm-tab-dot" aria-hidden="true"></span>
       </button>
     </div>
 
@@ -726,6 +768,7 @@ onBeforeUnmount(() => {
           <div class="lsm-peak-row">
             <button type="button" :class="['lsm-chip', { 'is-selected': distanceCm >= 100 }]" @click="distanceCm = 150; recalcStation('face')">Chụp xa ~1,5 m</button>
             <button type="button" :class="['lsm-chip', { 'is-selected': distanceCm < 100 }]" @click="distanceCm = 30; recalcStation('face')">Tự chụp gần ~30 cm</button>
+            <button type="button" class="lsm-link-btn lsm-reset-face-btn" @click="resetFaceFrame">Đặt lại khung chuẩn</button>
           </div>
           <p v-if="selfieWarning" class="lsm-warn">
             Ở khoảng cách gần (~30 cm), ống kính dễ làm mũi trông rộng hơn ~29–30%. Bản đọc sẽ không xét tỷ lệ mũi tĩnh.
@@ -790,6 +833,9 @@ onBeforeUnmount(() => {
               <option v-for="(lbl, key) in PALM_SHAPE_LABELS" :key="key" :value="key">{{ lbl }}</option>
             </select>
           </label>
+          <div class="lsm-peak-row">
+            <button type="button" class="lsm-link-btn lsm-reset-palm-btn" @click="resetPalmFrame">Đặt lại khung chuẩn</button>
+          </div>
           <p v-if="lastStats.palm?.clarity" class="lsm-mini-note">{{ lastStats.palm.clarity.noteVi }}</p>
         </div>
       </div>
@@ -1030,6 +1076,9 @@ onBeforeUnmount(() => {
 }
 .lsm-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
 .lsm-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   padding: 7px 12px;
   border-radius: 8px;
   border: 1px solid var(--read-border, rgba(31, 27, 22, 0.18));
@@ -1037,6 +1086,13 @@ onBeforeUnmount(() => {
   color: var(--read-text, #1f1b16);
   cursor: pointer;
   font-size: 0.88rem;
+}
+.lsm-tab-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: currentColor;
+  flex-shrink: 0;
 }
 .lsm-tab.is-active {
   background: var(--read-btn-bg, #e5b74c);

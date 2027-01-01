@@ -301,4 +301,59 @@ describe("LocalSelfMirrorStudio (100% cục bộ · 0 byte tải lên)", () => {
     app = null;
     expect(unmountSignal?.aborted).toBe(true);
   });
+
+  it("nút Đặt lại khung chuẩn và chấm trạng thái trên 4 tab hoạt động chính xác", async () => {
+    host = document.createElement("div");
+    document.body.appendChild(host);
+    app = createApp(LocalSelfMirrorStudio);
+    app.mount(host);
+    await nextTick();
+
+    const tabs = host.querySelectorAll("button[role='tab']");
+    expect(host.querySelectorAll(".lsm-tab-dot").length).toBe(0);
+
+    // Dời đường chân mày -> hiện chấm ở tab 1 và tỷ lệ Tam Đình thay đổi
+    const sliders = host.querySelectorAll(".lsm-station input[type='range']");
+    sliders[0].value = "0.28";
+    sliders[0].dispatchEvent(new Event("input"));
+    await nextTick();
+    expect(tabs[0].querySelector(".lsm-tab-dot")).toBeTruthy();
+    expect(tabs[0].getAttribute("aria-label")).toContain("đã thiết lập");
+    const nearBtn = Array.from(host.querySelectorAll("button.lsm-chip")).find((b) =>
+      b.textContent.includes("~30 cm"),
+    );
+    nearBtn.click();
+    await nextTick();
+    expect(host.querySelector(".lsm-warn")?.textContent).toContain("~30 cm");
+
+    // Đặt lại khung chuẩn ở Tướng Mặt
+    host.querySelector(".lsm-reset-face-btn").click();
+    await nextTick();
+    expect(tabs[0].querySelector(".lsm-tab-dot")).toBeNull();
+    expect(host.textContent).not.toContain("dễ làm mũi trông rộng");
+
+    // Tab 2 Chỉ Tay: chọn dáng tay hợp lệ -> hiện chấm -> đặt lại xóa chấm
+    tabs[1].click();
+    await nextTick();
+    const palmSel = host.querySelector('select[aria-label="Chọn dáng bàn tay"]');
+    palmSel.value = "square";
+    palmSel.dispatchEvent(new Event("change"));
+    await nextTick();
+    expect(palmSel.value).toBe("square");
+    expect(tabs[1].querySelector(".lsm-tab-dot")).toBeTruthy();
+    host.querySelector(".lsm-reset-palm-btn").click();
+    await nextTick();
+    expect(palmSel.value).toBe("chua_ro");
+    expect(tabs[1].querySelector(".lsm-tab-dot")).toBeNull();
+
+    // Tab 3 Vân Tay: chọn mẫu nhanh -> hiện chấm
+    tabs[2].click();
+    await nextTick();
+    const whorlBtn = Array.from(host.querySelectorAll("button.lsm-chip")).find((b) =>
+      b.textContent.includes("Xoáy"),
+    );
+    whorlBtn.click();
+    await nextTick();
+    expect(tabs[2].querySelector(".lsm-tab-dot")).toBeTruthy();
+  });
 });
