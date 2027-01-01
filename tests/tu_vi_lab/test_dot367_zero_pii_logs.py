@@ -24,12 +24,18 @@ def test_no_raw_str_exception_in_logger_warning(rel_path: str) -> None:
         if (
             isinstance(node, ast.Call)
             and isinstance(node.func, ast.Attribute)
-            and isinstance(node.func.value, ast.Name)
-            and node.func.value.id == "logger"
             and node.func.attr == "warning"
         ):
             src = ast.unparse(node)
-            assert "str(" not in src, f"Còn rò str(...) trong logger.warning tại {rel_path}:{node.lineno}: {src}"
+            assert "str(" not in src, f"Còn rò str(...) trong warning tại {rel_path}:{node.lineno}: {src}"
+            assert "repr(" not in src, f"Còn rò repr(...) trong warning tại {rel_path}:{node.lineno}: {src}"
+            assert not any(isinstance(a, ast.JoinedStr) for a in node.args), (
+                f"Không dùng f-string trong warning tại {rel_path}:{node.lineno}: {src}"
+            )
+            assert not any(
+                kw.arg == "exc_info" and isinstance(kw.value, ast.Constant) and kw.value.value is True
+                for kw in node.keywords
+            ), f"Không bật exc_info=True trong warning tại {rel_path}:{node.lineno}: {src}"
 
 
 def test_3layer_endpoints_do_not_log_exception_message(
