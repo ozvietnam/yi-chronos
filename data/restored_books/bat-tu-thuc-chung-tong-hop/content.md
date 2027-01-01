@@ -30,7 +30,7 @@
 | **Chặng 4** | `TN12–TN13`: Kiểm mù bộ đối chiếu giờ sinh (`N = 500 Oracle` + `N = 36`) & Lõi bất biến `12` canh (`39.000` lá) | Chuyên khảo 04 | bộ số liệu thực chứng | kịch bản đo thực chứng | bộ kiểm thử tự động |
 | **Chặng 5** | `TN14–TN15`: Giải phẫu `Bát Tự Hà Lạc` (`20.000` lá) & kiểm bác bỏ `N = 100` | Chuyên khảo 05 | bộ số liệu thực chứng | kịch bản đo thực chứng | bộ kiểm thử tự động |
 | **Chặng 6** | `TN16–TN17`: Lực thống kê `N = 300` cân bằng thế kỷ sinh, `Bệnh–Thuốc`, kiểm toán `12` mô-đun & `19` lá cổ | Chuyên khảo 06 | bộ số liệu thực chứng | kịch bản đo thực chứng | bộ kiểm thử tự động |
-| **Chặng 7** | `TN18–TN19`: Đo nền chống `Barnum` tương hợp Thần Số (`9^8 = 43.046.721`), Bát Tự `nam–nữ` vs `cùng giới` (`20.000` cặp × 2 seed) & 10 ngày Tết 2027 | Chuyên khảo 07 | bộ số liệu thực chứng | kịch bản đo thực chứng | bộ kiểm thử tự động |
+| **Chặng 7** | `TN18–TN19`: Đo nền chống `Barnum` tương hợp Thần Số (`9^8 = 43.046.721`), Bát Tự `nam–nữ` vs `cùng giới` (`20.000` cặp × 2 hạt giống ngẫu nhiên) & 10 ngày Tết 2027 | Chuyên khảo 07 | bộ số liệu thực chứng | kịch bản đo thực chứng | bộ kiểm thử tự động |
 | **Chặng 8** | `TN20–TN21`: Độ nhạy giờ Dạ Tý `23:00–23:59` (`~60%` lật nhãn tương hợp, `~65%` đổi Dụng thần) & trọn `30` ngày tháng Giêng Đinh Mùi 2027 | Chuyên khảo 08 | bộ số liệu thực chứng | kịch bản đo thực chứng | bộ kiểm thử tự động |
 | **Chặng 9** | `TN22–TN23`: Bất đồng hai phái Kỳ Môn (`chabu` vs `zhirun`, `39,5%` lệch cục / `33,1%–33,5%` lật hướng) & ma trận `60` tuổi × `10` ngày đầu Tết 2027 | Chuyên khảo 09 | bộ số liệu thực chứng | kịch bản đo thực chứng | bộ kiểm thử tự động |
 | **Chặng 10** | `TN24–TN26`: Thần Số `2027` (`11/2`, `36.524` ngày), Lập Xuân vs Tết `2020–2030` & `10` Nhật Chủ × `30` ngày Giêng | Chuyên khảo 10 | bộ số liệu thực chứng | kịch bản đo thực chứng | bộ kiểm thử tự động |
@@ -78,7 +78,7 @@
 | **Định lý bất khả thi chẵn-lẻ Hà Lạc:** quái Địa không bao giờ ra `{5, 7, 9}` → **`4/64` quẻ mất vĩnh viễn** (`Cách`, `Khuê`, `Ly`, `Đoài`), `24/384` trạng thái trống, **`max/min = 14.62×`**, `Gini = 0.3582` | — | **`5` lỗi bộ xét hợp cách Hà Lạc:** `TC7 = 0%` (*Thiếu nạp âm*), `TC9 = 0%` (*chưa cài đặt*), `TC3 = 12/384`, `TC10` sai chú thích, `hào đương vị 17/21` → `Khanh Tướng = 0.00%`, `Không hợp cách = 66.37%` |
 | **Bộ đối chiếu giờ sinh thuần Tử Vi** tối ưu hơn ghép đa trường phái (`MRR = 0.3103`) | — | **bộ nhận diện bệnh–thuốc:** `3/5` bệnh gán cứng `không có thuốc` (`Nguyên Lưu tắc mạch 38.67%`) → `"quý" = 0.00%` (`SVH`/`TTT`), `0.08%` (nền) |
 | **Sổ đính chính `19` lá sách cổ** (`11` *SVH* + `8` *TTT*), trong đó **`16/19`** có ứng viên sửa đúng `1` chữ (`Hamming = 1`) | — | **bộ gieo duyên hợp tuổi:** lệch biên Lập Xuân (**`9.48%`** dân số sai Năm Can-Chi, `4.76%` sai Nạp Âm, `4.24%` sai Cung Phi); bất đối xứng Tây `55.83%` / Đông `44.17%`; `năm kết hôn` dương **`100.00%`**; `hôn nhân theo chi ngày nam = 100.0%` |
-| **Phân bố nền chính xác chống `Barnum` (Chặng 7):** Thần Số **`9^8 = 43.046.721`** tổ hợp (`71,20/100`, `41,66% / 46,86% / 11,49%`); Bát Tự **`20.000` cặp × 2 seed** tách rõ `nam–nữ` (`26,2%` rất thuận, TB `1,93`) vs `cùng giới` (`21,1%` rất thuận, TB `1,53`) | — | **Độ nhạy giờ Dạ Tý `23:00–23:59` (Chặng 8):** đổi quy ước `23h` lật **`59,92%–60,78%`** nhãn tương hợp & **`64,70%–65,20%`** Dụng thần |
+| **Phân bố nền chính xác chống `Barnum` (Chặng 7):** Thần Số **`9^8 = 43.046.721`** tổ hợp (`71,20/100`, `41,66% / 46,86% / 11,49%`); Bát Tự **`20.000` cặp × 2 hạt giống ngẫu nhiên** tách rõ `nam–nữ` (`26,2%` rất thuận, TB `1,93`) vs `cùng giới` (`21,1%` rất thuận, TB `1,53`) | — | **Độ nhạy giờ Dạ Tý `23:00–23:59` (Chặng 8):** đổi quy ước `23h` lật **`59,92%–60,78%`** nhãn tương hợp & **`64,70%–65,20%`** Dụng thần |
 | **Tết Đinh Mùi 2027 (Chặng 9):** Mùng 1–7 hai phái Kỳ Môn đồng thuận **`100%` (`0/84`)**, **`60/60`** tuổi có ngày Hoàng Đạo sạch cờ & không xung | — | **Hai phái Kỳ Môn (Chặng 9):** lệch cục **`39,5%`** (`395/1.000`) & lật hướng số 1 **`33,1%–33,5%`** (`Đi xa`/`Khởi nghiệp`) |
 | **Ma trận 2027 (Chặng 10):** `5/11` năm (`2020–2030`) Lập Xuân trước Tết (2027: `04/02 08:46` VN, sớm `+2` ngày); `30` ngày Giêng đối xứng `3` ngày/Thập Thần, độc lập với Hoàng Đạo (`χ² = 1,875`, `p = 0,7587`) | Chú thích Số Chủ `11/2`, `22/4`, `33/6` tùy chọn trên ô Năm Cá Nhân `2027` (`38/366 = 10,38%` bị ẩn về số đơn) | Tin rằng «sinh năm 2027 trước Mùng 1 Tết đều là Bính Ngọ trong Bát Tự» (sai ở `04–05/02/2027` sau `08:46` sáng VN) |
 | **Bát Trạch × Phi Tinh 2027 (Chặng 11):** `8` ma phương `3×3`, nhóm `Z₂³` (`0` lỗi / `64` cặp); quy ước Trung Cung `5` khóa cứng **`5/9 = 55,56%`** Tây Tứ (`1900–2050`: nam `55,63%`, nữ `56,29%`); năm `2027` (`Cửu Tử`) Đông Tứ còn `12/16` hướng *Cát* sạch vs Tây Tứ `4/16`, `3` lần *Nhị Ngũ giao gia* | Gắn tỷ lệ nền **`47,22%`** (`3–5/8` hướng luôn có cờ trong chu kỳ `36` năm) cạnh bảng Phi Tinh trên web | Tưởng rằng «Tây/Đông Tứ chia `50/50`» hoặc «có năm sạch cả `8/8` hướng» (chu kỳ `lcm(9,12)=36` năm luôn có `3–5/8` hướng gắn cờ, trung bình **`3,7778/8 = 47,22%`**) |
@@ -495,7 +495,7 @@ Hệ quả phương pháp luận: tuyệt đối cấm gán bừa `1` ngày Dư�
 
 ### 1.1 `TN8a` — Công thức đóng Nạp Âm `60/60`, song ánh Cục Tử Vi & `0` bit của trụ phụ
 - **Công thức vòng đóng:** đặt `vòng Nạp Âm = ('kim', 'thủy', 'hỏa', 'thổ', 'mộc')`, với chỉ số thiên can `c` (`0..9`) và địa chi `z` (`0..11`) thỏa `(c - z) % 2 == 0`:
-  `hành nạp âm = vòng Nạp Âm[((c // 2) + ((z // 2) % 3)) % 5]`
+  `hành nạp âm = vòng Nạp Âm[(⌊c/2⌋ + (⌊z/2⌋ mod 3)) mod 5]`
 - Kiểm định cả **`60/60` cặp Hoa Giáp**: **`0` lỗi** so với `Nạp Âm của hàm lấy cung`, **`0` lỗi** so với `bảng Nạp Âm của bộ tương hợp`, mỗi hành chiếm đúng **`12` cặp**.
 - **Song ánh 1-1 (`bijection` — ánh xạ hai chiều không trùng)** với `Ngũ Hành Cục` trong Tử Vi: `kim → 4 (Kim tứ cục)`, `thủy → 2 (Thủy nhị cục)`, `hỏa → 6 (Hỏa lục cục)`, `thổ → 5 (Thổ ngũ cục)`, `mộc → 3 (Mộc tam cục)`.
 - **Entropy có điều kiện (`conditional entropy` — lượng thông tin mới còn lại khi đã biết 4 trụ gốc):** trên `10.000` lá thật (`9.937` bộ 4 trụ duy nhất), `Thai Nguyên` có `0` khóa mơ hồ (**`0,0` bit mới**) và `Cung Mệnh` có `0` khóa mơ hồ (**`0,0` bit mới**). Hai trụ này chỉ là cách viết lại toán học của chính 4 trụ sinh.
@@ -571,7 +571,7 @@ Hệ quả phương pháp luận: tuyệt đối cấm gán bừa `1` ngày Dư�
 ### 2.3 `TN9c` — Kiểm toán bộ ghép đôi tương hợp (`10.000` cặp nam–nữ ngẫu nhiên, `1943–2025`)
 - **Phân phối điểm:** trung bình **`+1,9385`**, độ lệch chuẩn `2,4512`, `min = -6`, `median = 2,0`, `max = 11` (sai số phân rã tuyến tính tối đa = **`0,0`**).
 - **Lệch ngọt (`Positivity Bias`):** `"rất thuận"` **`26,0%`** + `"thuận"` **`29,93%`** = **`55,93%`** cặp ngẫu nhiên được khen thuận, `"trung bình"` **`36,63%`**, và chỉ **`7,44%`** rơi vào `"thử thách"`.
-- **Phân rã phương sai chính xác (`tỷ trọng phương sai chính xác`, tổng = `100%`):** `Cung Phối` (**`35,384%`**) · `Nạp Âm` (**`30,297%`**) · `Day Master` (**`19,884%`**) · `Spouse Check` (`7,977%`) · `Ngũ Hành Dynamics` (`6,457%`).
+- **Phân rã phương sai chính xác (`tỷ trọng phương sai chính xác`, tổng = `100%`):** `Cung Phối` (**`35,384%`**) · `Nạp Âm` (**`30,297%`**) · `Day Master` (**`19,884%`**) · `Kiểm tra cung phối` (`7,977%`) · `Ngũ Hành Dynamics` (`6,457%`).
 - **Độ nhạy sai số giờ sinh:**
   - Lệch nam **`+2` tiếng** (`1.000` cặp): lật nhãn **`17,7%`**, chênh trung bình `|Δđiểm| = 0,534`, tương quan `r = 0,8983`.
   - Lệch múi giờ lịch sử **TP.HCM `1943–1975`** (`500` cặp, `486` cặp có ít nhất 1 bên nằm trong giai đoạn hiệu lực UTC+8): lật nhãn **`7,6%`**, `|Δđiểm| = 0,212`.
@@ -653,7 +653,7 @@ Mở rộng nguyên vẹn **`40` danh nhân Chặng 2** (giữ nguyên byte-for-
 
 | Thí nghiệm | Câu hỏi kiểm chứng | Kết quả định lượng | Kết luận thực chứng |
 |:--- |:--- |:--- |:--- |
-| **`TN12A`** | Nếu người dùng trả lời khớp 100% theo sách (`Oracle`), bộ đối chiếu giờ sinh tách được giờ sinh không? | `khong`: `Top-1 = 92.00%`, `Top-2 = 100.00%`, `ECE = 0.6232` (`488/500 = 97.60%` ngày có cặp giờ đồng nhất đáp án) · `gan`: `Top-1 = 99.80%`, `ECE = 0.1267` | **HỆ SỐ `hệ số độ dốc = 0.21` QUÁ NHẠT Ở `khong`**: xác suất trung bình chỉ `29.68%` dù thực trúng `92.00%` (thiếu tự tin khi `Oracle` trả lời đủ `12.57` câu) |
+| **`TN12A`** | Nếu người dùng trả lời khớp 100% theo sách (`Oracle`), bộ đối chiếu giờ sinh tách được giờ sinh không? | `khong`: `Top-1 = 92.00%`, `Top-2 = 100.00%`, `ECE = 0.6232` (`488/500 = 97.60%` ngày có cặp giờ đồng nhất đáp án) · `gan`: `Top-1 = 99.80%`, `ECE = 0.1267` | **HỆ SỐ ĐỘ DỐC = 0.21 QUÁ NHẠT Ở `khong`**: xác suất trung bình chỉ `29.68%` dù thực trúng `92.00%` (thiếu tự tin khi `Oracle` trả lời đủ `12.57` câu) |
 | **`TN12B`** | Kiểm mù bộ đối chiếu giờ sinh trên **`N = 36` danh nhân lịch sử đã mất (`<= 2015`)** có giờ sinh ghi chép rõ | `khong`: `5/36 = 13.89%` (ngẫu nhiên `7.69%`, `MC p = 0.13944`) · `luc`: `18/36 = 50.00%` (ngẫu nhiên `32.64%`, `MC p = 0.02185`, trượt `đa giả thuyết = 0.00333`) · `gan`: `20/36 = 55.56%` (ngẫu nhiên `46.30%`, `MC p = 0.16884`) | **CHƯA BÁC BỎ `H0`**: khi chỉ dùng dữ kiện tiểu sử khách quan (`ngôi thứ gia đình`, `biên độ vận tốt–xấu`), tín hiệu ở `luc` nhích nhẹ danh nghĩa (`p = 0.02185`) nhưng **chưa qua `hiệu chỉnh đa giả thuyết`** |
 | **`TN12C`** | Cộng thêm `Bát Tự lưu niên` hoặc `Hà Lạc vận năm` vào bộ đối chiếu giờ sinh có tăng độ chính xác không? | `chỉ Tử Vi`: **`5/36 = 13.89%` (`MRR = 0.3103`, `LL = 2.5166`)** vs `+Bát Tự`: `3/36 = 8.33%` (`MRR = 0.2615`) vs `+Hà Lạc`: `3/36 = 8.33%` (`MRR = 0.2804`) vs `cả 3`: `4/36 = 11.11%` (`MRR = 0.2825`) | **BÁC BỎ VIỆC GHÉP ĐA TRƯỜNG PHÁI VÀO bộ đối chiếu giờ sinh**: Bát Tự và Hà Lạc riêng lẻ chỉ đạt `2/36 = 5.56%` (thấp hơn đoán mò `7.69%`), ghép vào chỉ thêm nhiễu! |
 | **`TN13`** | Nếu không nhớ giờ sinh mà mặc định `12:00 Ngọ` trên **`39.000` lá thật (`3.000` ngày × `13` khe)** thì sai bao nhiêu? | **Sai số `12:00 Ngọ` (12 khe `00:30–22:00`):** `Dụng thần` **`50.06%`** · `Bệnh–Thuốc` **`35.85%`** · `Vượng/Nhược` **`24.71%`** · `Hà Lạc Tiên Thiên` **`89.80%`** · `Hậu Thiên` **`90.67%`** | **CẤM GIẢ ĐỊNH `12:00 Ngọ`**: chỉ có **`5` lớp nền + `Điều hầu` (`98.83%`) + `3/39 Thần sát` + `32/249 Sổ Đời Sống`** đủ bất biến để hiện chắc chắn khi thiếu giờ sinh |
@@ -747,7 +747,7 @@ Trong `3.000` ngày lấy mẫu phân tầng trên `150` năm lịch thiên văn
 
 ## Kiến nghị 3 cột cho `YI-Chronos` (chuẩn học thuật trích dẫn minh bạch)
 
-1. **Đã chứng minh chắc chắn:** Bộ lõi **Lõi Bất Biến 12 Canh Giờ** (`trụ năm`, `trụ tháng`, `trụ ngày`, `Nạp Âm năm`, `Nạp Âm ngày`, `hành đầu Điều hầu`, `3` sao Thần sát ngày, `32` câu Sổ Đời Sống) đủ chuẩn hiển thị ở chế độ *"Không nhớ giờ sinh"*. Bát Tự và Hà Lạc **không** cải thiện bộ đối chiếu giờ sinh.
+1. **Đã chứng minh chắc chắn:** **Bộ Lõi Bất Biến 12 Canh Giờ** (`trụ năm`, `trụ tháng`, `trụ ngày`, `Nạp Âm năm`, `Nạp Âm ngày`, `hành đầu Điều hầu`, `3` sao Thần sát ngày, `32` câu Sổ Đời Sống) đủ chuẩn hiển thị ở chế độ *"Không nhớ giờ sinh"*. Bát Tự và Hà Lạc **không** cải thiện bộ đối chiếu giờ sinh.
 2. **Giả thuyết mở cần mẫu lớn hơn:** Tín hiệu `luc` (`50.00%` vs `32.64%`, `MC p = 0.02185`) trên bộ đối chiếu giờ sinh cần kiểm trên mẫu hộ tịch `N >= 150`.
 3. **Thói quen sai cần loại bỏ ngay:** **Mặc định `12:00 Ngọ` khi thiếu giờ sinh** gây sai **`50.06%`** Dụng thần, **`89.80%`** quẻ Tiên Thiên Hà Lạc và **`90.67%`** quẻ Hậu Thiên. Phải khóa hẳn chế độ Hà Lạc khi thiếu giờ sinh và chuyển `Dụng thần` / `Vượng–Nhược` sang thanh phân phối xác suất `pₖ` trên 12 canh giờ!
 
@@ -799,7 +799,7 @@ Quét `20.000` lá lịch thật (`10.000` Nam + `10.000` Nữ):
 |:--- | ---: | ---: |:--- |
 | `TC1 (tên quẻ)` | `23.59%` | `0.00%` | `danh sách quẻ tên tốt` ghi trùng `"Hàm"`, `"Phong"` (thực chất `16` quẻ tốt, `12` quẻ xấu) |
 | `TC2 (vị trí Nguyên Đường)` | `33.56%` | `0.00%` | Bình thường |
-| `TC3 (lời hào Nguyên Đường)` | **`2.65%`** | `0.00%` | Seed `lời hào` mới phủ **`12/384` hào** (`Càn`, `Khôn`; thiếu **`372` hào**!) |
+| `TC3 (lời hào Nguyên Đường)` | **`2.65%`** | `0.00%` | Dữ liệu khởi tạo `lời hào` mới phủ **`12/384` hào** (`Càn`, `Khôn`; thiếu **`372` hào**!) |
 | `TC4 (nguyệt lệnh)` | `1.97%` | `0.00%` | Rất hiếm |
 | `TC5 (yểm trợ)` | `53.08%` | `0.00%` | Hơn nửa dân số đạt |
 | `TC6 (số âm dương)` | `22.38%` | `0.00%` | Bình thường |
@@ -836,7 +836,7 @@ Kiểm định `Monte Carlo = 20.000` hoán vị, **`hiệu chỉnh đa giả th
 | `Nguyễn Hiền Lê` | `1984` | `Quán` | `4` | `Thái` | `2` | `không hợp cách` |
 | `Tô Hoài` | `2014` | `Đại Quá` | `6` | `Tiểu Súc` | `1` | `không hợp cách` |
 
-> **Tổng kết thực chứng:** Trong `N = 100` danh nhân thế giới & Việt Nam, có đúng **`70` người bị xếp `"không hợp cách"`**, `29` người `"trung bình"`, chỉ `1` người `"phú quý"` và `0` người `"khanh tướng"`. Bộ xét hợp cách Hà Lạc cần được sửa ngay `TC7`, `TC9`, `TC10`, `hào đương vị`, phủ seed `TC3` và gắn cảnh báo tỷ lệ nền trước khi bày điểm số ra trước người dùng!
+> **Tổng kết thực chứng:** Trong `N = 100` danh nhân thế giới & Việt Nam, có đúng **`70` người bị xếp `"không hợp cách"`**, `29` người `"trung bình"`, chỉ `1` người `"phú quý"` và `0` người `"khanh tướng"`. Bộ xét hợp cách Hà Lạc cần được sửa ngay `TC7`, `TC9`, `TC10`, `hào đương vị`, phủ dữ liệu khởi tạo `TC3` và gắn cảnh báo tỷ lệ nền trước khi bày điểm số ra trước người dùng!
 
 
 # Chương 6 — Kiểm Chứng Thống Kê N=300, Bệnh–Thuốc & Kiểm Toán 12 Mô-đun
@@ -951,7 +951,7 @@ Ma trận tương hợp Thần Số dùng 4 trọng số `[0,40; 0,25; 0,20; 0,1
 
 Hàm `bước đối chiếu cung phối` chỉ cộng tối đa `+2` điểm khi `{giới A, giới B} == {"nam", "nữ"}`, nên phân bố nền **khác nhau rõ rệt** giữa hai nhóm:
 
-| Nhóm & Seed | Miền điểm | TB | Rất thuận | Thuận | Trung bình | Thử thách |
+| Nhóm & Hạt giống ngẫu nhiên | Miền điểm | TB | Rất thuận | Thuận | Trung bình | Thử thách |
 |:--- |:---: |:---: |:---: |:---: |:---: |:---: |
 | Nam–Nữ (`hạt giống ngẫu nhiên 2027`, `N=20.000`) | `-6..+11` | `1,9250` | `26,27%` | `29,42%` | `36,55%` | `7,76%` |
 | Nam–Nữ (`hạt giống ngẫu nhiên 42`, `N=20.000`) | `-6..+11` | `1,9333` | `26,16%` | `29,48%` | `36,57%` | `7,78%` |
@@ -1683,7 +1683,7 @@ Trong `51` năm × `6` mốc = `306` phép thử Lập Xuân, công thức **Spe
 Ba câu hỏi thực chứng chưa từng được đo đầy đủ trong chuyên ngành Bát Tự:
 
 1. **(`TN42a`) Định luật Kepler 2 ảnh hưởng đến tuổi khởi đại vận tối đa như thế nào?** Đo trọn **`50` năm (`2000–2049`, `600` khoảng liên tiếp giữa `12` Tiết mở đầu tháng)** — *Lập xuân* qua *Kinh trập*, …, đến *Tiểu hàn* về *Lập xuân* — để tìm biên độ thực tế của phép quy đổi *"3 ngày = 1 tuổi, 1 ngày = 4 tháng, 1 canh giờ = 10 ngày"*.
-2. **(`TN42b`) Hai lối đếm tuổi khởi vận lệch nhau bao nhiêu và có hở trần `10` tuổi hay không?** Quét toàn bộ năm **`2027` (`365` ngày × `12` mốc giữa canh giờ `00:00, 02:00, …, 22:00` × `2` chiều thuận/nghịch = `8.760` lượt, múi giờ `múi giờ Việt Nam (Hồ Chí Minh, UTC+7)`)**, đối chiếu lối đếm **trọn giờ** (tr. 277) với lối đếm **cả hai đầu** (tr. 120).
+2. **(`TN42b`) Hai lối đếm tuổi khởi vận lệch nhau bao nhiêu và có hở trần `10` tuổi hay không?** Quét toàn bộ năm **`2027` (`365` ngày × `12` mốc giữa canh giờ `00:00, 02:00, …, 22:00` × `2` chiều thuận/nghịch = `8.760` lượt, `múi giờ Việt Nam (Hồ Chí Minh, UTC+7)`)**, đối chiếu lối đếm **trọn giờ** (tr. 277) với lối đếm **cả hai đầu** (tr. 120).
 3. **(`TN43`) Trên `55` lá ví dụ in sẵn tuổi khởi vận của học giả hiện đại, chênh lệch `37/55` vs `48/55` có ý nghĩa thống kê không, và có nhạy với múi giờ Việt Nam vs Bắc Kinh không?** Chạy **kiểm định chính xác McNemar hai phía** (phép thử nhị thức trên các cặp hai lối cho kết quả khác nhau) dưới cả hai múi giờ Việt Nam (kèm quy đổi lịch sử) và Bắc Kinh (`UTC+8`).
 
 ---

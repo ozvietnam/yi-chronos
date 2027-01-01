@@ -60,4 +60,4 @@ def test_dot215_index_209_prs_and_20_new_pdfs() -> None:
         total_bytes += p.stat().st_size
         total_pages += len(fitz.open(p))
     assert total_pages == 367
-    assert total_bytes == 8469068
+    assert total_bytes == 8468700

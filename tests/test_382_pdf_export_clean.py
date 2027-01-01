@@ -130,6 +130,16 @@ PER_BOOK_EXTRA_FORBIDDEN: dict[str, tuple[str, ...]] = {
         r"\bseed\s*=",
         r"\bJSON\b",
         r"\bTODO\b",
+        # [385-PDF-02] P2/P3 khóa lặp cụm & biểu thức thô
+        r"bộ lọc\s+bộ lọc",
+        r"bật đồng thời\s+bật đồng thời",
+        r"chuỗi\s+`?chuỗi bước",
+        r"bố cục\s+`?bố cục",
+        r"vòng\s+`?vòng Tràng Sinh",
+        r"đoạn\s+đoạn",
+        r"mặc định\s+mặc định",
+        r"menh\s*\+\s*tháng âm",
+        r"bản hiện đại\s*=\s*nặng do hãm địa",
     ),
     "bat-tu-thuc-chung-tong-hop": (
         # [385-PDF-02]: khóa hồi quy tên biến/hàm/hằng số Python & ghi chép kỹ thuật
@@ -177,6 +187,13 @@ PER_BOOK_EXTRA_FORBIDDEN: dict[str, tuple[str, ...]] = {
         r"\bseed\s*=",
         r"\bJSON\b",
         r"\bTODO\b",
+        # [385-PDF-02] P2/P3 khóa lặp cụm, cú pháp // & seed
+        r"múi giờ\s+`?múi giờ",
+        r"HỆ SỐ\s+`?hệ số độ dốc",
+        r"Bộ lõi\s+\*{0,2}Lõi Bất Biến",
+        r"//",
+        r"\bseed\b",
+        r"Spouse Check",
     ),
 }
 

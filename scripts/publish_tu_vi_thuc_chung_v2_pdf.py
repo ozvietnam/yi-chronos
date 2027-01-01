@@ -975,6 +975,18 @@ def _clean_reader_single_pass(md: str) -> str:
         out = out.replace(_src_tok, _dst_tok)
     out = re.sub(r"\b([Hh])àm\s+(`?)hàm\b", r"\2\1àm", out)
     out = re.sub(r"\bmục\s+mục\b", "mục", out, flags=re.I)
+    out = re.sub(r"\bđoạn\s+`đoạn nội dung sao`", "đoạn nội dung sao", out, flags=re.I)
+    out = re.sub(r"\bđoạn\s+đoạn\b", "đoạn", out, flags=re.I)
+    out = re.sub(r"\bmặc định\s+`mặc định`", "`mặc định`", out, flags=re.I)
+    out = re.sub(r"\bmặc định\s+mặc định\b", "mặc định", out, flags=re.I)
+    out = re.sub(r"\bbộ lọc\s+bộ lọc\b", "bộ lọc", out, flags=re.I)
+    out = re.sub(r"\bbật đồng thời\s+bật đồng thời\b", "bật đồng thời", out, flags=re.I)
+    out = re.sub(r"\bchuỗi\s+`chuỗi bước Lộc–Quyền`", "chuỗi bước Lộc–Quyền", out, flags=re.I)
+    out = re.sub(r"\bchuỗi\s+chuỗi bước Lộc–Quyền\b", "chuỗi bước Lộc–Quyền", out, flags=re.I)
+    out = re.sub(r"\bbố cục\s+`bố cục`", "bố cục", out, flags=re.I)
+    out = re.sub(r"\bbố cục\s+bố cục\b", "bố cục", out, flags=re.I)
+    out = re.sub(r"\bvòng\s+`vòng Tràng Sinh`", "`vòng Tràng Sinh`", out, flags=re.I)
+    out = re.sub(r"\bvòng\s+vòng Tràng Sinh\b", "vòng Tràng Sinh", out, flags=re.I)
     out = re.sub(r"bộ\s+đọc\s+bộ\s+đọc", "bộ đọc", out, flags=re.I)
     out = re.sub(r"bảng\s+bảng", "bảng", out, flags=re.I)
     out = re.sub(r"chưa cân bằng ở dạng thô", "chưa cân bằng thô", out)
@@ -985,8 +997,11 @@ def _clean_reader_single_pass(md: str) -> str:
     out = re.sub(r"hành mệnh=None", "hành mệnh", out)
     out = re.sub(r"\(\s*số phép hoán vị=20000\s*\)", "(20.000 phép hoán vị)", out)
     out = re.sub(r"(`?bảng độ sáng`?)\s+Luận giải chính tinh", r"\1 Luận giải chính tinh", out)
-    out = out.replace("(`trung tính 72", "(`trung tính 72")
-    out = out.replace("đều là `bản hiện đại = nặng do hãm địa`", "đều là `bản hiện đại: nặng do hãm địa`")
+    out = out.replace("(menh + tháng âm − 1 − hour) mod 12", "(cung Mệnh + tháng âm − 1 − giờ) mod 12")
+    out = out.replace(
+        "bản hiện đại = nặng do hãm địa, còn Toàn Thư = không ghi",
+        "bản hiện đại: nặng do hãm địa, còn Toàn Thư: không ghi",
+    )
 
     # 5. Xóa SHA commit ngắn nhưng giữ nguyên ngày seed 2026xxxx
     out_lines: list[str] = []
