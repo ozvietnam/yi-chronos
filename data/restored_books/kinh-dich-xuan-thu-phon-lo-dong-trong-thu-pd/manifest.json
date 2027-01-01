@@ -1,0 +1,25 @@
+{
+  "book_id": "kinh-dich-xuan-thu-phon-lo-dong-trong-thu-pd",
+  "title_vi": "Xuân Thu Phồn Lộ (Đổng Trọng Thư · Trọn 17 Quyển · 82 Thiên)",
+  "title_orig": "Xuan Thu Phon Lo (Dong Trong Thu · Tron 17 Quyen · 82 Thien)",
+  "author": "Đổng Trọng Thư",
+  "author_vi": "Đổng Trọng Thư (Tây Hán) soạn",
+  "era_vi": "Tây Hán (Kinh Học Xuân Thu Công Dương · Bản 17 Quyển 82 Thiên)",
+  "school": "dich_hoc",
+  "subject_id": "kinh_dich",
+  "source_edition": "Văn bản công sản Xuân Thu Phồn Lộ (17 quyển, 82 đề mục từ Sở Trang Vương đệ nhất đến Thiên Đạo Thi đệ bát thập nhị; 79 thiên còn văn và 3 thiên khuyết số 39, 40, 54)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ bản công sản Xuân Thu Phồn Lộ của Đổng Trọng Thư (17 quyển · 82 thiên): văn bản đủ tiêu đề quyển đạt 72.178 ký tự (72.179 gồm xuống dòng cuối) trên 287 dòng với 59.407 chữ Hán (59.400 thông dụng, 3 mở rộng A, 4 mở rộng B), 5 ô vuông khuyết chữ và 3 thiên khuyết văn (thiên 39, 40, 54); bản thuần chính văn bỏ tiêu đề quyển đạt 72.086 ký tự trên 254 dòng với 59.373 chữ Hán. Hệ thống hóa biện pháp Xuân Thu Công Dương, Tam Thống – Tứ Pháp, Quan Chế Tượng Thiên 120 viên, Nhân Nghĩa Pháp, Thực Tính đối thoại Mạnh Tử, Âm Dương xuất nhập 12 Chi, Ngũ Hành Tương Sinh – Tương Thắng, Nhân Phó Thiên Số, Cầu Vũ – Chỉ Vũ chứng từ Giang Đô và dưỡng sinh Tuần Thiên Chi Đạo. Tủ sách Kinh Dịch & Triết học.",
+  "bytes_utf8": 55321
+}

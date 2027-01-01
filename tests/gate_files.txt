@@ -314,6 +314,7 @@ tests/test_w12_pd_tinhtong_lucnham.py
 tests/test_w13_pd_tammenh1012_tinhhoc410.py
 tests/test_w14_pd_nankinh_kymon.py
 tests/test_w15_pd_phongthuy_luchao.py
+tests/test_w167_pd_chunqiufanlu_tsb82_83.py
 tests/test_w16_pd_linhkhu_tiemhu.py
 tests/test_w17_pd_thuonghan_hoainam.py
 tests/test_w18_pd_hongpham_ngochap.py
