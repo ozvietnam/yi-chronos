@@ -120,8 +120,8 @@ async function ensureLoaded() {
     disclaimer.value = d.disclaimer || "";
     selected.value = profiles.value[0] || null;
     if (cardResp.ok) {
-      const manifest = await cardResp.json();
-      oracleCards.value = manifest.cards || [];
+      const manifest = await cardResp.json().catch(() => null);
+      oracleCards.value = Array.isArray(manifest?.cards) ? manifest.cards : [];
     }
   } catch (e) {
     error.value = "Không tải được hồ sơ sao: " + (e?.message || e);
