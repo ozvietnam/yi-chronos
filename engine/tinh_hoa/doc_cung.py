@@ -42,6 +42,123 @@ PHIEN_AM = "tu-vi-dau-so-toan-thu-zh"
 TRANG_QUYEN_3 = range(140, 165)      # trang tệp phần "các sao ở mười hai cung", quyển 3
 SO_CAU_HIEN = 5
 LAY_MOI_PHAI = 10
+
+# Tầng 1 đời thường (decisions/0052): 100% tiếng Việt bình dân, cấm thuật ngữ Hán Việt nghề & giọng phán số phận.
+_DOI_THUONG_SAO: dict[str, dict[str, str]] = {
+    "tu_vi": {
+        "van_hanh": "hay tự đứng mũi chịu sào, thích nắm bức tranh lớn và muốn mọi việc có trật tự rõ ràng",
+        "diem_cang": "dễ thấy cô đơn hoặc gồng quá sức vì ngại nhờ vả, sợ người khác làm chưa tới ý mình",
+        "viec_hom_nay": "chọn một việc nhỏ giao trọn cho người đáng tin và để họ tự quyết cách làm",
+        "khe_tinh_thuc": "Trước khi nhận thêm trách nhiệm, dừng một nhịp thở và tự hỏi: mình làm vì thật sự cần hay vì sợ buông tay?",
+    },
+    "thien_co": {
+        "van_hanh": "đầu óc linh hoạt, nhìn ra nhiều hướng xoay xở và dễ thích nghi khi tình huống đổi thay",
+        "diem_cang": "hay nghĩ đi nghĩ lại quá nhiều, khó yên khi chưa nắm hết các khả năng nên dễ mệt óc và do dự",
+        "viec_hom_nay": "viết ra đúng hai lựa chọn khả thi nhất rồi chốt bước thử nhỏ đầu tiên trong ngày",
+        "khe_tinh_thuc": "Khi suy nghĩ chạy vòng tròn, thở chậm ra ba hơi rồi hỏi: việc này cần nghĩ thêm hay chỉ cần làm thử?",
+    },
+    "thai_duong": {
+        "van_hanh": "sống nhiệt tình, rõ ràng, hay muốn góp sức, soi sáng và lo lắng cho người xung quanh",
+        "diem_cang": "dễ cạn năng lượng vì cho đi quá nhiều, hoặc chạnh lòng khi sự hết mình không được đáp lại đúng mức",
+        "viec_hom_nay": "dành trước 30 phút nghỉ ngơi riêng cho bản thân trước khi nhận lời giúp thêm ai đó",
+        "khe_tinh_thuc": "Trước khi đứng ra lo hộ người khác, dừng lại tự hỏi: mình đang giúp trong sức mình hay đang cố gồng?",
+    },
+    "vu_khuc": {
+        "van_hanh": "thực tế, gọn gàng, nói đi đôi với làm và coi trọng kết quả rõ ràng cùng sự bền vững",
+        "diem_cang": "dễ cứng nhắc, tự khắt khe với mình và người gần bên khi cảm thấy việc gì không theo kế hoạch",
+        "viec_hom_nay": "trước khi góp ý việc gì, nói trước một điều người kia đã làm tốt rồi mới bàn chỗ cần chỉnh",
+        "khe_tinh_thuc": "Khi thấy sốt ruột vì người khác chậm, dừng một nhịp: mình cần kết quả nhanh hay cần cả hai cùng bền?",
+    },
+    "thien_dong": {
+        "van_hanh": "dễ gần, thích không khí êm ấm, biết trân trọng niềm vui giản dị và thường hòa giải tốt trong tập thể",
+        "diem_cang": "dễ ngại va chạm, hay trì hoãn việc khó vì muốn giữ yên ổn trước mắt cho mình và người khác",
+        "viec_hom_nay": "chọn đúng một việc đang ngại làm nhất và xử lý gọn trong 15 phút đầu ngày",
+        "khe_tinh_thuc": "Lúc muốn né một cuộc nói chuyện thẳng, hít sâu và hỏi: tránh bây giờ có làm lòng mình nhẹ hơn thật không?",
+    },
+    "liem_trinh": {
+        "van_hanh": "nhiệt huyết mạnh, trọng chữ tín, đã đặt nguyên tắc thì giữ chặt và có sức bật lớn khi gặp thử thách",
+        "diem_cang": "dễ tự bó buộc hoặc nóng ruột, vướng vào cảm giác muốn đúng sai rạch ròi ngay lập tức",
+        "viec_hom_nay": "viết ra một giới hạn cần giữ rõ, nhưng nói bằng giọng bình tĩnh thay vì gay gắt",
+        "khe_tinh_thuc": "Khi lòng bỗng nóng lên vì thấy bất công, dừng lại đếm ba nhịp trước khi gửi tin nhắn hay trả lời.",
+    },
+    "thien_phu": {
+        "van_hanh": "chín chắn, biết tích lũy, giữ nhịp ổn định và tạo cảm giác an toàn cho tập thể lẫn gia đình",
+        "diem_cang": "dễ quá thận trọng, giữ khư khư cách cũ nên bỏ lỡ dịp đổi mới hoặc ôm nhiều chuyện lo xa",
+        "viec_hom_nay": "rà lại một thói quen hoặc khoản chi đang cất giữ xem có thể tinh gọn nhẹ nhàng hơn không",
+        "khe_tinh_thuc": "Khi thấy ngại thay đổi, dừng một nhịp tự hỏi: mình đang giữ điều thật sự quý hay chỉ giữ vì quen?",
+    },
+    "thai_am": {
+        "van_hanh": "tinh tế, giàu cảm nhận, sống kín đáo và thường gom góp bền bỉ thay vì phô trương ra ngoài",
+        "diem_cang": "dễ ôm chuyện trong lòng không nói ra, suy diễn nhiều khi thiếu thông tin rồi tự thấy nặng nề",
+        "viec_hom_nay": "nói ra bằng một câu ngắn, rõ ràng điều mình thật sự mong đợi thay vì để người kia tự đoán",
+        "khe_tinh_thuc": "Khi thấy chạnh lòng, dừng lại tách bạch: chuyện gì thật sự vừa xảy ra, và phần nào mình đang tự nghĩ thêm?",
+    },
+    "tham_lang": {
+        "van_hanh": "giàu sức hút, ham học hỏi trải nghiệm mới, nhạy với cơ hội và dễ tạo thiện cảm trong giao tiếp",
+        "diem_cang": "dễ bị cuốn theo quá nhiều mối quan tâm cùng lúc, khó dừng lại đúng lúc nên dễ phân tán sức lực",
+        "viec_hom_nay": "cắt bớt một việc phân tâm để tập trung làm trọn một việc đáng giá nhất trong ngày",
+        "khe_tinh_thuc": "Khi một ý tưởng mới bỗng thấy quá hấp dẫn, tạm gác 24 giờ để xem đó là nhu cầu thật hay phút hứng thú.",
+    },
+    "cu_mon": {
+        "van_hanh": "nhạy bén, nhìn sâu vào chi tiết ẩn phía sau câu chuyện và có khả năng đặt câu hỏi trúng vấn đề",
+        "diem_cang": "dễ hay ngờ vực, nói thẳng quá mức hoặc mắc kẹt trong chuyện đúng sai từ lời ra tiếng vào",
+        "viec_hom_nay": "trước khi kết luận về ý định của ai, hỏi lại một câu mở để nghe trọn phía bên kia",
+        "khe_tinh_thuc": "Khi chuẩn bị tranh luận tới cùng, dừng một nhịp: nói điều này giúp hiểu nhau hơn hay chỉ để thắng?",
+    },
+    "thien_tuong": {
+        "van_hanh": "đàng hoàng, giữ lời, công bằng và hay đứng ra làm chỗ tựa đáng tin khi mọi người cần người cân đối",
+        "diem_cang": "dễ chịu áp lực vì cố làm vừa lòng cả hai phía, ngại nói không dù bản thân đã quá tải",
+        "viec_hom_nay": "tập nói một lời từ chối nhẹ nhàng và rõ ràng cho việc vượt quá khả năng hôm nay",
+        "khe_tinh_thuc": "Trước khi gật đầu giúp thêm, hỏi mình một câu: mình nhận lời vì muốn thật hay vì sợ làm người kia buồn?",
+    },
+    "thien_luong": {
+        "van_hanh": "ấm áp, từng trải, thích che chở và hay nhìn vấn đề bằng cái tâm muốn mọi người bớt thiệt thòi",
+        "diem_cang": "dễ mang tâm lý lo thay hoặc khuyên bảo hơi nhiều, khiến cả mình lẫn người đối diện thấy nặng",
+        "viec_hom_nay": "lắng nghe trọn câu chuyện của một người thân mà chưa vội đưa ra lời khuyên hay giải pháp",
+        "khe_tinh_thuc": "Khi muốn nhắc nhở ai đó vì lo cho họ, dừng lại hỏi: lúc này họ đang cần người chỉ đường hay chỉ cần được nghe?",
+    },
+    "that_sat": {
+        "van_hanh": "quyết đoán, dũng cảm, chịu được áp lực lớn và thường bật dậy nhanh nhất trong hoàn cảnh khó khăn",
+        "diem_cang": "dễ làm quá nhanh, tự gánh một mình và thiếu kiên nhẫn với nhịp chậm hơn của người xung quanh",
+        "viec_hom_nay": "viết ngắn ba bước trước khi bắt tay vào việc lớn thay vì lao đi ngay theo cảm giác gấp gáp",
+        "khe_tinh_thuc": "Khi thấy thôi thúc phải giải quyết ngay lập tức, thở chậm một hơi để kiểm tra mình có đang bỏ sót ai không.",
+    },
+    "pha_quan": {
+        "van_hanh": "dám bỏ lối mòn cũ để làm lại gọn gàng hơn, hợp với việc khai mở và xoay chuyển những chỗ đang ì ạch",
+        "diem_cang": "dễ thấy nhanh chán khi việc đi vào guồng đều đặn, hoặc đổi hướng hơi gấp khi chưa chuẩn bị đủ nền",
+        "viec_hom_nay": "trước khi đập bỏ hay thay đổi việc gì, giữ lại ít nhất một phần tốt đang chạy ổn để làm điểm tựa",
+        "khe_tinh_thuc": "Khi muốn thay đổi tất cả cho nhẹ người, dừng một nhịp tự hỏi: đây là lúc cần đổi mới hay chỉ là mệt nhất thời?",
+    },
+}
+
+
+def _tao_doi_thuong(cung: str, noi_ve: str, sao_ma: list[str], muon: bool) -> dict[str, str]:
+    """Dựng 3 ý đời thường + khe tỉnh thức cho Tầng 1 mở sẵn (`<= 30s`, 0 thuật ngữ nghề, 0 giọng phán)."""
+    muc = [_DOI_THUONG_SAO[s] for s in sao_ma if s in _DOI_THUONG_SAO]
+    if not muc:
+        return {
+            "van_hanh": f"Mảng {noi_ve} của bạn rất linh hoạt, thay đổi theo môi trường sống và những người bạn đồng hành.",
+            "diem_cang": "Dễ bối rối hoặc bị cuốn theo ý kiến xung quanh khi chưa tự đặt rõ điều mình ưu tiên.",
+            "viec_hom_nay": f"Dành 5 phút viết ra một điều bạn thật sự coi trọng nhất trong mảng {noi_ve} lúc này.",
+            "khe_tinh_thuc": "Khi thấy lung lay theo nhận xét của người ngoài, dừng một nhịp thở rồi quay về hỏi điều mình đang cần.",
+        }
+    dau = muc[0]
+    if len(muc) == 1:
+        van_hanh = f"Trong mảng {noi_ve}, bạn {dau['van_hanh']}."
+        diem_cang = f"Chỗ dễ mỏi là {dau['diem_cang']}."
+    else:
+        hai = muc[1]
+        van_hanh = f"Trong mảng {noi_ve}, bạn {dau['van_hanh']}; đồng thời cũng {hai['van_hanh']}."
+        diem_cang = f"Hai nét này dễ kéo qua lại: vừa {dau['diem_cang']}, vừa {hai['diem_cang']}."
+    if muon:
+        van_hanh = f"Mảng {noi_ve} vốn mềm dẻo, tùy hoàn cảnh mà đổi sắc; nét mượn để tham khảo là: {van_hanh[0].lower() + van_hanh[1:]}"
+    viec = dau["viec_hom_nay"]
+    return {
+        "van_hanh": van_hanh,
+        "diem_cang": diem_cang,
+        "viec_hom_nay": viec[0].upper() + viec[1:] + ("" if viec.endswith(".") else "."),
+        "khe_tinh_thuc": dau["khe_tinh_thuc"],
+    }
 _CHU = re.compile(r"\w+")
 _TEN_SAO = re.compile(r"(?<!\w)(" + "|".join(sorted({*TEN_VN.values(), *_SAO_NHO}, key=len, reverse=True)) + r")(?!\w)")
 
@@ -175,6 +292,7 @@ def muoi_hai_cung(per_palace: dict, la_so: dict, la: dict, nguyet_do: dict | Non
         cau, khac, lam_chung = _gom_cau(cac, cung)
         ra.append({"cung": cung, "ten": vi_palace(cung), "noi_ve": noi_ve, "chi": chi, "sao": [vi_star(s) for s in sao],
                    "muon_sao": bool(muon_tu), "nhac": NHAC.get(cung, ""), "dong_dang": gom(cau + lam_chung, cung, la, chi),
+                   "doi_thuong": _tao_doi_thuong(cung, noi_ve, sao, bool(muon_tu)),
                    "cau": cau, "hien": SO_CAU_HIEN,
                    "tu_soi": tu_soi, "khac": khac, **({"khung": khung(la)} if cung == "menh" else {})})
     return ra

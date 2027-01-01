@@ -55,72 +55,76 @@ function nuDuongRa(nu) {
           <small class="interp-stars">{{ r.chinh_tinh.join(', ') || '(không chính tinh)' }}</small>
         </header>
         <p class="interp-reading">{{ r.main_reading }}</p>
-        <!-- ⚛ Nền Âm Dương Ngũ Hành — sao đứng trên đất cung (sinh khắc) -->
-        <div v-if="expandedPalace === r.palace_name && r.ngu_hanh && r.ngu_hanh.length"
-             class="ngu-hanh-block" @click.stop>
-          <div v-for="nh in r.ngu_hanh" :key="nh.sao" class="nh-row">
-            <div class="nh-badges">
-              <span class="nh-badge" :data-hanh="nh.hanh_sao">
-                {{ nh.sao }} · {{ nh.am_duong_sao }} {{ nh.hanh_sao }}<template v-if="nh.hanh_phu"> /{{ nh.hanh_phu }}</template>
-              </span>
-              <span class="nh-arrow">{{ nh.quan_he.arrow }}</span>
-              <span class="nh-badge" :data-hanh="nh.hanh_cung">
-                đất {{ nh.cung_chi }} · {{ nh.am_duong_cung }} {{ nh.hanh_cung }}
-              </span>
-              <span v-if="nh.hoa_khi" class="nh-hoakhi">hóa khí: {{ nh.hoa_khi }}</span>
-            </div>
-            <p class="nh-nhandinh">{{ nh.nhan_dinh }}</p>
-            <p v-if="nh.ghi_chu_lech" class="nh-lech">⚖ {{ nh.ghi_chu_lech }}</p>
-            <p v-if="nh.hoa_giai" class="nh-hoagiai">
-              🌿 Lối cân bằng — chế: <b :data-hanh="nh.hoa_giai.che">{{ nh.hoa_giai.che }}</b> ·
-              hóa (thông quan): <b :data-hanh="nh.hoa_giai.hoa">{{ nh.hoa_giai.hoa }}</b>.
-              <span class="nh-hg-mota">Thế khắc không bế tắc — để ý sao/cung mang hai hành này làm đòn bẩy cân bằng.</span>
-            </p>
-          </div>
-        </div>
-        <!-- ☸ Quán chiếu Ngũ Uẩn — TÁCH LỚP (v3 8 lớp): tóm gọn nổi, chi tiết bung -->
+        <!-- Tầng 1 (mở sẵn): tóm gọn đời thường + khe tự soi -->
         <div v-if="expandedPalace === r.palace_name && r.ngu_uan" class="ngu-uan-block" @click.stop>
-          <h6 class="nu-title">☸ Quán chiếu Ngũ Uẩn <small>{{ r.ngu_uan.school }}</small></h6>
-
-          <!-- TÓM GỌN (mặc định hiện): Gốc Tham + 1 dòng hướng tu tập -->
+          <h6 class="nu-title">Hiểu mình trong mảng {{ r.palace_name }}</h6>
           <div class="nu-summary">
             <p v-if="r.ngu_uan.goc_tham || r.ngu_uan.boi_canh" class="nu-goctham">
-              <span class="nu-lbl">Gốc tham</span>
+              <span class="nu-lbl">Nếp quen dễ vướng</span>
               {{ r.ngu_uan.goc_tham || r.ngu_uan.boi_canh }}
             </p>
             <p v-if="nuDuongRa(r.ngu_uan)" class="nu-duongra">
-              <span class="nu-lbl nu-lbl-out">Hướng tu tập</span>
+              <span class="nu-lbl nu-lbl-out">Một việc nhỏ để nhẹ lòng</span>
               {{ nuDuongRa(r.ngu_uan) }}
             </p>
           </div>
-
-          <!-- Chi tiết 8 lớp DỒN VỀ thư viện (feedback Anh 2026-07-01: lá số
-               nhiều chữ nhỏ nhiều chiều đọc mệt — cung chỉ giữ tóm gọn) -->
-          <p class="nu-more">
-            ☸ Chân dung đầy đủ 8 lớp:
-            <button
-              v-for="sv in (r.ngu_uan.sao_dinh_vi || [])"
-              :key="'lib' + sv.sao"
-              type="button"
-              class="nu-more-btn"
-              @click.stop="emit('mo-thu-vien', sv.sao)"
-            >📖 {{ sv.sao }}</button>
-          </p>
-
           <p v-if="r.ngu_uan.cau_hoi_tu_soi" class="nu-cauhoi">Tự soi: {{ r.ngu_uan.cau_hoi_tu_soi }}</p>
-          <p class="nu-nhac">{{ r.ngu_uan.nhac_paradigm }}</p>
         </div>
-        <!-- star_details (nghĩa sao chung) + ảnh context DỜI SANG THƯ VIỆN
-             (Anh chốt 2026-07-03 "làm triệt để": bung-cung chỉ giữ chân dung Ngũ Uẩn
-             RIÊNG của lá số + nút nối; nghĩa sao chung + ảnh xem ở Thư viện sao.) -->
-        <!-- Kiến thức nền (trích Phú Thái Vi / sao×cung) DỜI SANG THƯ VIỆN. -->
-        <p v-if="expandedPalace === r.palace_name
-                 && (cungReading?.palaces?.[r.palace_name]?.q1_passages?.length
-                     || cungReading?.palaces?.[r.palace_name]?.q3_passages?.length)"
-           class="cung-lib-link" @click.stop>
-          📚 Kiến thức gốc cung này (Phú Thái Vi · nghĩa sao×cung) —
-          <button type="button" class="cung-lib-btn" @click="emit('mo-phu')">đọc trong Thư viện →</button>
-        </p>
+
+        <!-- Tầng 2 (mặc định đóng): nền năng lượng sao–cung -->
+        <details v-if="expandedPalace === r.palace_name && r.ngu_hanh && r.ngu_hanh.length"
+                 class="l12-tier l12-t2" @click.stop>
+          <summary>Vì sao nền năng lượng vận hành như vậy?</summary>
+          <div class="ngu-hanh-block">
+            <div v-for="nh in r.ngu_hanh" :key="nh.sao" class="nh-row">
+              <div class="nh-badges">
+                <span class="nh-badge" :data-hanh="nh.hanh_sao">
+                  {{ nh.sao }} · {{ nh.am_duong_sao }} {{ nh.hanh_sao }}<template v-if="nh.hanh_phu"> /{{ nh.hanh_phu }}</template>
+                </span>
+                <span class="nh-arrow">{{ nh.quan_he.arrow }}</span>
+                <span class="nh-badge" :data-hanh="nh.hanh_cung">
+                  đất {{ nh.cung_chi }} · {{ nh.am_duong_cung }} {{ nh.hanh_cung }}
+                </span>
+                <span v-if="nh.hoa_khi" class="nh-hoakhi">khí gốc: {{ nh.hoa_khi }}</span>
+              </div>
+              <p class="nh-nhandinh">{{ nh.nhan_dinh }}</p>
+              <p v-if="nh.ghi_chu_lech" class="nh-lech">⚖ {{ nh.ghi_chu_lech }}</p>
+              <p v-if="nh.hoa_giai" class="nh-hoagiai">
+                🌿 Lối cân bằng — chế: <b :data-hanh="nh.hoa_giai.che">{{ nh.hoa_giai.che }}</b> ·
+                hóa (thông quan): <b :data-hanh="nh.hoa_giai.hoa">{{ nh.hoa_giai.hoa }}</b>.
+                <span class="nh-hg-mota">Thế khắc không bế tắc — để ý sao/cung mang hai hành này làm đòn bẩy cân bằng.</span>
+              </p>
+            </div>
+          </div>
+        </details>
+
+        <!-- Tầng 3 (mặc định đóng): Ngăn kéo học thuật & sách cổ -->
+        <details v-if="expandedPalace === r.palace_name
+                       && (r.ngu_uan
+                           || cungReading?.palaces?.[r.palace_name]?.q1_passages?.length
+                           || cungReading?.palaces?.[r.palace_name]?.q3_passages?.length)"
+                 class="l12-tier l12-t3" @click.stop>
+          <summary>📜 Xem nguyên văn sách cổ &amp; số trang</summary>
+          <div class="l12-tier-body">
+            <p v-if="r.ngu_uan?.sao_dinh_vi?.length" class="nu-more">
+              Chân dung học thuật 8 lớp:
+              <button
+                v-for="sv in (r.ngu_uan.sao_dinh_vi || [])"
+                :key="'lib' + sv.sao"
+                type="button"
+                class="nu-more-btn"
+                @click.stop="emit('mo-thu-vien', sv.sao)"
+              >📖 {{ sv.sao }}</button>
+            </p>
+            <p v-if="r.ngu_uan?.nhac_paradigm" class="nu-nhac">{{ r.ngu_uan.nhac_paradigm }}</p>
+            <p v-if="cungReading?.palaces?.[r.palace_name]?.q1_passages?.length
+                     || cungReading?.palaces?.[r.palace_name]?.q3_passages?.length"
+               class="cung-lib-link">
+              📚 Kiến thức gốc cung này (Phú Thái Vi · nghĩa sao×cung) —
+              <button type="button" class="cung-lib-btn" @click="emit('mo-phu')">đọc trong Thư viện →</button>
+            </p>
+          </div>
+        </details>
       </li>
     </ul>
   </template>
@@ -370,4 +374,18 @@ function nuDuongRa(nu) {
 .cung-lib-btn { background: none; border: none; padding: 0; cursor: pointer;
   color: var(--read-link); font-size: 12px; font-weight: 600; text-decoration: underline; }
 .cung-lib-btn:hover { color: var(--read-heading); }
+.l12-tier {
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--read-border);
+  cursor: default;
+}
+.l12-tier > summary {
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--read-text-soft);
+}
+.l12-tier > summary:hover { color: var(--read-han); }
+.l12-tier-body { margin-top: 6px; }
 </style>
