@@ -1,0 +1,25 @@
+{
+  "book_id": "lich-do-thu-bien-nhac-le-bat-am-q112-113-pd",
+  "title_vi": "Đồ Thư Biên Quyển 112–113 (Nhạc Đức, Bát Âm Bát Phong, 84 Thanh 60 Điều & Đại Biện Hoàng Chung 9 Thốn – 3 Thốn 9 Phân)",
+  "title_orig": "Do Thu Bien Quyen 112-113 (Nhac Duc, Bat Am Bat Phong, 84 Thanh 60 Dieu & Dai Bien Hoang Chung 9 Thon - 3 Thon 9 Phan)",
+  "author": "Chương Hoàng",
+  "author_vi": "Chương Hoàng (Minh) biên soạn · Khâm Định Tứ Khố Toàn Thư",
+  "era_vi": "Minh (Đồ Thư Biên · Tử Bộ Loại Thư Loại)",
+  "school": "phong_thuy",
+  "subject_id": "lich_phong_thuy",
+  "source_edition": "Đồ Thư Biên (Khâm Định Tứ Khố Toàn Thư · Quyển 112–113 · Tử Bộ Loại Thư Loại)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Đồ Thư Biên Quyển 112–113 của Chương Hoàng trên bản Khâm Định Tứ Khố Toàn Thư: gộp chung đạt 31.518 ký tự (thuần văn bỏ nhãn 30.229 ký tự) trên 171 dòng với 29.744 chữ Hán (29.620 thông dụng, 124 A), 237 chú thích chữ nhỏ và 72 lượt gọi 16 mã đồ họa – bản khắc (3 tượng quẻ Kinh Dịch, 2 húy tự Khang Hy 2959/3500 và 11 dị thể Tứ Khố) (chỉ 1 ô vuông duy nhất tại Q.113 dòng 70 ngay sau Hữu diện, đối chiếu Mịch 2918 cùng dòng; 0 ký tự dùng riêng). Quyển 112 (12.582 ký tự / 82 dòng / 11.917 Hán) trình bày Nhạc Đức làm gốc từ Quẻ Dự Kinh Dịch, Tứ Kinh, Thái Cực Đồ Thư, Bát Âm ứng Bát Quái – Bát Phong, nghĩa 12 Luật Lã Tý–Hợi và phép Cưới vợ cách 8 sinh con. Quyển 113 (18.936 ký tự / 89 dòng / 17.827 Hán / 200 chú nhỏ) đối chiếu Thái Sử Công Cửu phân (177.147) và Trịnh Huyền Thập phân, tóm tắt trọn vẹn cuộc đại biện giữa Luật Lữ Tân Thư (Thái Nguyên Định: Hoàng Chung 9 thốn, 84 Thanh, 60 Điều) với Luật Lữ Nguyên Thanh (Lý Văn Lợi: 3 thốn 9 phân đối xứng 129 phân), phản biện của Vương Đình Tương, chuyện Hàn Bang Kỳ – Dương Kế Thịnh, Lãnh Khiêm 16 thanh và phép chôn ống Hậu Khí ở Nhâm Tý – Bính Ngọ. Tủ sách Lịch Pháp & Phong Thủy.",
+  "bytes_utf8": 36728
+}
