@@ -766,10 +766,11 @@ async function loadGlossary() {
     for (const [term, info] of Object.entries(terms)) {
       if (info?.note) {
         flat[term] = info.note
-        for (const alias of (info.aliases || [])) flat[alias] = info.note
+        for (const alias of (Array.isArray(info.aliases) ? info.aliases.filter((a) => typeof a === 'string' && a) : [])) flat[alias] = info.note
       }
     }
     glossaryTerms.value = flat
+    _termRegex = null
   } catch { /* glossary optional — bỏ qua nếu lỗi */ }
 }
 
@@ -832,7 +833,7 @@ async function load() {
     if (!res.ok) {
       throw new Error((typeof data?.detail === 'string' && data.detail) || `HTTP ${res.status}`)
     }
-    if (!data || typeof data !== 'object') {
+    if (!data || typeof data !== 'object' || Array.isArray(data)) {
       throw new Error('Dữ liệu lá số không hợp lệ.')
     }
     if (data.detail) throw new Error(typeof data.detail === 'string' ? data.detail : JSON.stringify(data.detail))
