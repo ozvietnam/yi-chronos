@@ -191,6 +191,26 @@ describe("LocalSelfMirrorStudio (100% cục bộ · 0 byte tải lên)", () => {
       expect(clickedName).toBe("yi-tu-soi-7-ngay.ics");
       vi.advanceTimersByTime(1000);
       expect(revokeSpy).toHaveBeenCalledWith("blob:yi-lsm-ics");
+
+      // Kiểm đánh dấu 3 bước tự rèn Tầng 3 (chỉ giữ trong RAM) & nút In / Lưu PDF
+      expect(host.querySelector(".lsm-habit-progress")?.textContent).toContain("0/3");
+      const step1 = host.querySelector('input[aria-label="Đánh dấu bước 1"]');
+      step1.click();
+      await nextTick();
+      expect(host.querySelector(".lsm-habit-progress")?.textContent).toContain("1/3");
+      step1.click();
+      await nextTick();
+      expect(host.querySelector(".lsm-habit-progress")?.textContent).toContain("0/3");
+
+      const prevPrint = window.print;
+      const printSpy = vi.fn();
+      window.print = printSpy;
+      try {
+        host.querySelector(".lsm-print-btn").click();
+        expect(printSpy).toHaveBeenCalledTimes(1);
+      } finally {
+        window.print = prevPrint;
+      }
       expect(fetchSpy).not.toHaveBeenCalled();
     } finally {
       vi.useRealTimers();

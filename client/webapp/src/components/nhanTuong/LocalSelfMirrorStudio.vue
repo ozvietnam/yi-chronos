@@ -34,6 +34,7 @@ const localError = ref("");
 const report = ref(null);
 const sentToHoiTu = ref(false);
 const copyNotice = ref("");
+const doneHabits = ref([]);
 let copyNoticeTimer = null;
 let clickSuppressTimer = null;
 let dragState = null;
@@ -502,6 +503,7 @@ function generateLocalReport() {
       : (fpResult?.patternLabel || FP_PATTERN_LABELS.chua_ro);
 
   report.value = built;
+  doneHabits.value = [];
   sentToHoiTu.value = false;
   clearAllLocalBuffers();
   bufferClearedNotice.value = "Đã xuất kết quả ngay trên máy và xóa sạch toàn bộ ảnh tạm khỏi bộ nhớ trình duyệt.";
@@ -574,6 +576,25 @@ function downloadLocalIcs() {
   flashCopyNotice("Đã tải lịch tự rèn 7 ngày (.ics).");
 }
 
+function toggleDoneHabit(idx) {
+  if (doneHabits.value.includes(idx)) {
+    doneHabits.value = doneHabits.value.filter((i) => i !== idx);
+  } else {
+    doneHabits.value = [...doneHabits.value, idx];
+  }
+}
+
+const doneHabitCount = computed(() => {
+  const total = report.value?.tier3?.habits?.length || 0;
+  return doneHabits.value.filter((i) => i >= 0 && i < total).length;
+});
+
+function printLocalCard() {
+  if (typeof window !== "undefined" && typeof window.print === "function") {
+    window.print();
+  }
+}
+
 function resetEverything() {
   cancelLocalVoiceMeter();
   clearAllLocalBuffers();
@@ -583,6 +604,7 @@ function resetEverything() {
   voiceError.value = "";
   voiceTone.value = "chua_ro";
   report.value = null;
+  doneHabits.value = [];
   sentToHoiTu.value = false;
   copyNotice.value = "";
   localError.value = "";
@@ -928,13 +950,36 @@ onBeforeUnmount(() => {
       </div>
 
       <div class="lsm-tier-card">
-        <span class="lsm-tier-tag">Tầng 3 · {{ report.tier3.titleVi }}</span>
-        <ul class="lsm-list">
-          <li v-for="(h, i) in report.tier3.habits" :key="i">{{ h }}</li>
-        </ul>
+        <div class="lsm-tier3-head">
+          <span class="lsm-tier-tag">Tầng 3 · {{ report.tier3.titleVi }}</span>
+          <span v-if="report.tier3.habits?.length" class="lsm-mini-note lsm-habit-progress">
+            Đã đánh dấu {{ doneHabitCount }}/{{ report.tier3.habits.length }} bước (chỉ giữ trong tab)
+          </span>
+        </div>
+        <div v-if="report.tier3.habits?.length" class="lsm-habit-track" aria-hidden="true">
+          <div
+            class="lsm-habit-fill"
+            :style="{ width: `${Math.round((doneHabitCount / report.tier3.habits.length) * 100)}%` }"
+          />
+        </div>
+        <div class="lsm-habit-list">
+          <label
+            v-for="(h, i) in report.tier3.habits"
+            :key="i"
+            :class="['lsm-check', 'lsm-habit-item', { 'is-done': doneHabits.includes(i) }]"
+          >
+            <input
+              type="checkbox"
+              :checked="doneHabits.includes(i)"
+              :aria-label="`Đánh dấu bước ${i + 1}`"
+              @change="toggleDoneHabit(i)"
+            />
+            <span>{{ h }}</span>
+          </label>
+        </div>
       </div>
 
-      <div class="lsm-btn-row">
+      <div class="lsm-btn-row lsm-no-print">
         <button type="button" class="lsm-btn-primary" @click="sendSummaryToHoiTu">
           Mở đối chiếu trên Trang Hội Tụ
         </button>
@@ -943,6 +988,9 @@ onBeforeUnmount(() => {
         </button>
         <button type="button" class="lsm-btn-ghost lsm-ics-btn" @click="downloadLocalIcs">
           Lưu lịch 7 ngày (.ics)
+        </button>
+        <button type="button" class="lsm-btn-ghost lsm-print-btn" @click="printLocalCard">
+          In / Lưu thẻ 2027 (PDF)
         </button>
         <span v-if="copyNotice" class="lsm-ok" role="status">{{ copyNotice }}</span>
         <span v-if="sentToHoiTu" class="lsm-ok">Đã chuyển bản tóm tắt phi định danh sang Trang Hội Tụ (chỉ trong tab này).</span>
@@ -1135,8 +1183,54 @@ onBeforeUnmount(() => {
 .lsm-imagery { color: var(--read-text-soft, #5c5347); }
 .lsm-action { padding: 6px 8px; border-radius: 6px; background: var(--read-note-bg, #fffdf9); border: 1px solid var(--read-border, rgba(31, 27, 22, 0.12)); }
 .lsm-list { margin: 6px 0 0; padding-left: 18px; font-size: 0.86rem; line-height: 1.48; }
+.lsm-tier3-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px; }
+.lsm-habit-track { height: 5px; border-radius: 999px; background: var(--read-note-bg, #221b14); border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21)); overflow: hidden; margin: 6px 0 8px; }
+.lsm-habit-fill { height: 100%; background: var(--read-jade-soft, #9ecbb3); transition: width 180ms ease; }
+.lsm-habit-list { display: flex; flex-direction: column; gap: 6px; }
+.lsm-habit-item { align-items: flex-start; line-height: 1.45; font-size: 0.86rem; }
+.lsm-habit-item input[type="checkbox"] { margin-top: 2px; }
+.lsm-habit-item.is-done span { color: var(--read-text-soft, #bfa98b); text-decoration: line-through; }
 @media (max-width: 680px) {
   .lsm-stage-grid { grid-template-columns: 1fr; }
   .lsm-stage-box { max-width: 300px; margin: 0 auto; }
+}
+@media print {
+  .lsm-tabs,
+  .lsm-station,
+  .lsm-camera-box,
+  .lsm-context-row,
+  .lsm-action-bar,
+  .lsm-no-print,
+  .lsm-badge,
+  .lsm-warn,
+  .lsm-ok {
+    display: none !important;
+  }
+  .lsm-shell {
+    border: none !important;
+    background: #fff !important;
+    color: #1f1b16 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .lsm-tier-card {
+    background: #fff !important;
+    color: #1f1b16 !important;
+    border: 1px solid #d1c7b7 !important;
+    break-inside: avoid;
+  }
+  .lsm-tier-card h4,
+  .lsm-tier-tag,
+  .lsm-imagery,
+  .lsm-mini-note,
+  .lsm-habit-item,
+  .lsm-habit-item span,
+  .lsm-action {
+    color: #1f1b16 !important;
+    background: #fff !important;
+  }
+  .lsm-habit-item.is-done span {
+    color: #5c5347 !important;
+  }
 }
 </style>
