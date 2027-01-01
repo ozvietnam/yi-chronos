@@ -733,6 +733,17 @@ const BRIDGES = [
     westView: "Hiểu mọi kết quả đều có nguyên nhân thật; trân trọng khoảng nghỉ giản dị bên cỏ mềm, dòng nước và ánh sáng sớm.",
     action: "Hôm nay ra ngoài đón sáng tự nhiên 10 phút và thở chậm sâu xuống bụng 5 nhịp khi thấy vai hơi căng.",
   },
+  {
+    id: "ung-de-vuong-faraday",
+    short: "Gương trong & Ngọn nến",
+    eastSource: "Trang Tử · Ứng Đế Vương (7/7)",
+    eastQuote: "“Lòng người sáng suốt như mặt gương trong: không tiễn không đón, đáp lại trung thực mà chẳng giữ lại oán giận.”",
+    eastView: "Điển tích Hồ Tử – Quý Hàm nhắc khuôn mặt đang sống chẳng bao giờ bị đóng đinh; bỏ tô vẽ về nét mộc mạc chân thành.",
+    westSource: "Michael Faraday (1908)",
+    westQuote: "“Ánh sáng từ ngọn nến tự tỏa trong bóng tối; ngay cả khi ta ngủ say, nhịp thở vẫn lặng lẽ giữ ngọn lửa sống.”",
+    westView: "Chăm giấc ngủ và hơi thở là dưỡng thần thái tự nhiên nhất; đẹp bền lâu là tỏa sáng ấm áp cho người quanh mình.",
+    action: "Hôm nay tự soi mình dịu dàng như soi gương phẳng: ghi nhận điều hiện tại mà không gán nhãn hay trách móc.",
+  },
 ];
 
 const selectedId = ref("fold");
