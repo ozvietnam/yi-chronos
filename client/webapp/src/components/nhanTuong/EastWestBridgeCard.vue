@@ -975,6 +975,17 @@ const BRIDGES = [
     westView: "Chọn niềm vui giản dị, biết đủ không vay thước đo người khác và nuôi lòng biết ơn mỗi tối.",
     action: "Hôm nay dành 5 phút ngồi yên không màn hình và nhớ lại 2 điều nhỏ khiến lòng mình thấy nhẹ nhõm.",
   },
+  {
+    id: "van-chuong-1-helps",
+    short: "Buông giận & Quen mặt chưa hiểu lòng",
+    eastSource: "Mạnh Tử · Vạn Chương Thượng (14/14)",
+    eastQuote: "“Không giữ cơn giận hay ủ oán cũ; đọc lời dùng lòng đồng cảm đón nhận tâm ý bên trong, và kiểm chứng sự thật qua hành động thực tế.”",
+    eastView: "Giữ chính trực ở từng việc nhỏ và thẳng thắn bác bỏ những lời đồn thêu dệt thiếu căn cứ.",
+    westSource: "Arthur Helps (1888)",
+    westQuote: "“Đừng tưởng quen thuộc gương mặt quanh mình là đã hiểu hết cảm xúc của họ; hãy thật dịu dàng trước mọi nỗ lực sửa đổi tốt lên.”",
+    westView: "Kỷ luật tự thân bắt đầu từ tự hiểu mình; vội vàng phán xét làm tổn thương cả mình lẫn người khác.",
+    action: "Hôm nay hỏi han một người thân quen bằng sự lắng nghe thật lòng thay vì đoán cảm xúc qua nét mặt.",
+  },
 ];
 
 const selectedId = ref("fold");

@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-helps-1888-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Arthur Helps · Essays Written in the Intervals of Business (London: Smith, Elder, & Co., 1888) về tự hiểu mình, tránh phán xét hời hợt, quan sát đủ lâu, phân biệt vẻ ngoài với trái tim ấm và dịu dàng nâng đỡ nỗ lực sửa đổi.",
+  "monographs": [
+    {
+      "slug": "ah-01-ky-luat-tu-than-bat-dau-tu-tu-hieu-minh",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Kỷ luật tự thân luôn được đặt nền móng vững chắc trên sự tự hiểu rõ chính bản thân mình",
+      "title_zh": "Essays in Intervals of Business (1888) · On Self-Discipline",
+      "primary_source_url": "https://archive.org/details/essayswrittenini00helpuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Self-discipline is grounded on self-knowledge.",
+      "summary_vi": "Câu nói ngắn mà trúng tim của toàn bộ Viện Nhân Tướng Thực Chứng: công cụ đọc tướng sinh ra không phải để soi lỗi người khác, mà để ta tự hiểu giấc ngủ, nhịp thở và thói quen của chính mình rồi rèn dần từng ngày.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tùy bút ứng xử phạm vi công cộng (Arthur Helps, London: Smith, Elder, & Co., 1888, Internet Archive). Chỉ dùng để đối chiếu tinh thần tự hiểu mình, không phán xét người khác vội vàng, kiên nhẫn quan sát lâu dài, phân biệt vẻ ngoài với tấm lòng mềm mỏng và tử tế trước mọi nỗ lực sửa đổi — không thay thế chẩn đoán y khoa hay đoán mệnh. Mọi thay đổi bền vững đều bắt đầu từ sự tự soi dịu dàng và thành thật.",
+      "author_context": {
+        "era_vi": "Ấn bản London: Smith, Elder, & Co., 1888 (Internet Archive · essayswrittenini00helpuoft)",
+        "authors_vi": "Arthur Helps (1888 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Kỷ luật tự thân bắt đầu từ hiểu rõ chính mình; vội phán xét người khác là làm hại cả mình lẫn họ; rất khó hiểu đúng tính khí một người khi chưa tiếp xúc đủ lâu; đằng sau vẻ mặt nghiêm lạnh đôi khi là trái tim rất mềm; quen mặt mỗi ngày không đồng nghĩa đã hiểu cảm xúc bên trong; hãy thật dịu dàng nâng đỡ mọi nỗ lực sửa đổi.",
+        "polemical_target_vi": "Tự mãn đánh giá vội bằng vài phút gặp gỡ, đồng nhất vẻ mặt nghiêm với lạnh lùng vô cảm, quên lắng nghe người thân ngay cạnh mình và mỉa mai người đang cố sửa mình."
+      }
+    },
+    {
+      "slug": "ah-02-phan-xet-voi-vang-lam-hai-ca-minh-lan-nguoi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Khi đưa ra những lời phán xét hời hợt về người khác, ta làm tổn thương cả chính mình lẫn người bị đánh giá",
+      "title_zh": "Essays in Intervals of Business (1888) · On Our Judgments of Other Men",
+      "primary_source_url": "https://archive.org/details/essayswrittenini00helpuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "IN forming these lightly, we wrong ourselves, and those whom we judge.",
+      "summary_vi": "Gặp gỡ tuyệt đẹp với 否，不然也，好事者為之也 (Mạnh Tử #177): một nhãn dán tùy tiện vừa gieo hiểu lầm khó rút lại, vừa làm trái tim người phán trở nên hẹp hòi hơn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tùy bút ứng xử phạm vi công cộng (Arthur Helps, London: Smith, Elder, & Co., 1888, Internet Archive). Chỉ dùng để đối chiếu tinh thần tự hiểu mình, không phán xét người khác vội vàng, kiên nhẫn quan sát lâu dài, phân biệt vẻ ngoài với tấm lòng mềm mỏng và tử tế trước mọi nỗ lực sửa đổi — không thay thế chẩn đoán y khoa hay đoán mệnh. Giữ lời nói cẩn trọng luôn bảo vệ phẩm giá của cả hai phía.",
+      "author_context": {
+        "era_vi": "Ấn bản London: Smith, Elder, & Co., 1888 (Internet Archive · essayswrittenini00helpuoft)",
+        "authors_vi": "Arthur Helps (1888 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Kỷ luật tự thân bắt đầu từ hiểu rõ chính mình; vội phán xét người khác là làm hại cả mình lẫn họ; rất khó hiểu đúng tính khí một người khi chưa tiếp xúc đủ lâu; đằng sau vẻ mặt nghiêm lạnh đôi khi là trái tim rất mềm; quen mặt mỗi ngày không đồng nghĩa đã hiểu cảm xúc bên trong; hãy thật dịu dàng nâng đỡ mọi nỗ lực sửa đổi.",
+        "polemical_target_vi": "Tự mãn đánh giá vội bằng vài phút gặp gỡ, đồng nhất vẻ mặt nghiêm với lạnh lùng vô cảm, quên lắng nghe người thân ngay cạnh mình và mỉa mai người đang cố sửa mình."
+      }
+    },
+    {
+      "slug": "ah-03-kho-ket-luan-tinh-khi-neu-chua-tiep-xuc-du-lau",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Rất khó đưa ra nhận xét đúng đắn về tính khí của một người cho tới khi ta đã tiếp xúc rất nhiều với họ",
+      "title_zh": "Essays in Intervals of Business (1888) · On Our Judgments of Other Men",
+      "primary_source_url": "https://archive.org/details/essayswrittenini00helpuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "it is very difficult to come to a right conclusion about a man's temper, until",
+      "summary_vi": "Bổ trợ trọn vẹn cho 以行與事示之 (Mạnh Tử #177): không bức ảnh, không buổi gặp đầu nào thay thế được trải nghiệm đồng hành dài hạn. Càng kiên nhẫn, ta càng ít đánh giá lệch.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tùy bút ứng xử phạm vi công cộng (Arthur Helps, London: Smith, Elder, & Co., 1888, Internet Archive). Chỉ dùng để đối chiếu tinh thần tự hiểu mình, không phán xét người khác vội vàng, kiên nhẫn quan sát lâu dài, phân biệt vẻ ngoài với tấm lòng mềm mỏng và tử tế trước mọi nỗ lực sửa đổi — không thay thế chẩn đoán y khoa hay đoán mệnh. Cấm khẳng định tính cách ai chỉ qua vài giây nhìn hay một tấm hình.",
+      "author_context": {
+        "era_vi": "Ấn bản London: Smith, Elder, & Co., 1888 (Internet Archive · essayswrittenini00helpuoft)",
+        "authors_vi": "Arthur Helps (1888 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Kỷ luật tự thân bắt đầu từ hiểu rõ chính mình; vội phán xét người khác là làm hại cả mình lẫn họ; rất khó hiểu đúng tính khí một người khi chưa tiếp xúc đủ lâu; đằng sau vẻ mặt nghiêm lạnh đôi khi là trái tim rất mềm; quen mặt mỗi ngày không đồng nghĩa đã hiểu cảm xúc bên trong; hãy thật dịu dàng nâng đỡ mọi nỗ lực sửa đổi.",
+        "polemical_target_vi": "Tự mãn đánh giá vội bằng vài phút gặp gỡ, đồng nhất vẻ mặt nghiêm với lạnh lùng vô cảm, quên lắng nghe người thân ngay cạnh mình và mỉa mai người đang cố sửa mình."
+      }
+    },
+    {
+      "slug": "ah-04-dang-sau-ve-nghiem-lanh-doi-khi-la-trai-tim-mem",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Ta hay quên mất rằng biết bao người mang vẻ ngoài có phần lạnh lùng lại có một trái tim rất mềm mỏng dịu dàng",
+      "title_zh": "Essays in Intervals of Business (1888) · On Our Judgments of Other Men",
+      "primary_source_url": "https://archive.org/details/essayswrittenini00helpuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "how often a scornful man is tender-hearted",
+      "summary_vi": "Tuyên ngôn phá vỡ định kiến ngoại hình đắt giá nhất: nét mặt ít cười hay hơi nghiêm không hề đồng nghĩa với vô cảm. Luôn giữ lòng nhân từ chờ đợi 以意逆志 (Mạnh Tử #177)!",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tùy bút ứng xử phạm vi công cộng (Arthur Helps, London: Smith, Elder, & Co., 1888, Internet Archive). Chỉ dùng để đối chiếu tinh thần tự hiểu mình, không phán xét người khác vội vàng, kiên nhẫn quan sát lâu dài, phân biệt vẻ ngoài với tấm lòng mềm mỏng và tử tế trước mọi nỗ lực sửa đổi — không thay thế chẩn đoán y khoa hay đoán mệnh. Không bao giờ suy diễn sự lạnh nhạt hay độc ác từ một gương mặt nghiêm.",
+      "author_context": {
+        "era_vi": "Ấn bản London: Smith, Elder, & Co., 1888 (Internet Archive · essayswrittenini00helpuoft)",
+        "authors_vi": "Arthur Helps (1888 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Kỷ luật tự thân bắt đầu từ hiểu rõ chính mình; vội phán xét người khác là làm hại cả mình lẫn họ; rất khó hiểu đúng tính khí một người khi chưa tiếp xúc đủ lâu; đằng sau vẻ mặt nghiêm lạnh đôi khi là trái tim rất mềm; quen mặt mỗi ngày không đồng nghĩa đã hiểu cảm xúc bên trong; hãy thật dịu dàng nâng đỡ mọi nỗ lực sửa đổi.",
+        "polemical_target_vi": "Tự mãn đánh giá vội bằng vài phút gặp gỡ, đồng nhất vẻ mặt nghiêm với lạnh lùng vô cảm, quên lắng nghe người thân ngay cạnh mình và mỉa mai người đang cố sửa mình."
+      }
+    },
+    {
+      "slug": "ah-05-quen-mat-chua-chac-da-hieu-duoc-cam-xuc-ben-trong",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Đừng tưởng chỉ cần quen thuộc từng gương mặt quanh mình là ta đã thực sự hiểu hết cảm xúc của họ",
+      "title_zh": "Essays in Intervals of Business (1888) · Domestic Rule",
+      "primary_source_url": "https://archive.org/details/essayswrittenini00helpuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "while he is ignorant of the feelings, however familiar he may be with the countenances, of those around him.",
+      "summary_vi": "Ngay cả với người thân gặp nhau mỗi sáng tối, gương mặt quen thuộc vẫn không tự động nói thay tâm trạng thật! Cách chắc chắn nhất vẫn luôn là ngồi xuống hỏi han và lắng nghe bằng sự dịu dàng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tùy bút ứng xử phạm vi công cộng (Arthur Helps, London: Smith, Elder, & Co., 1888, Internet Archive). Chỉ dùng để đối chiếu tinh thần tự hiểu mình, không phán xét người khác vội vàng, kiên nhẫn quan sát lâu dài, phân biệt vẻ ngoài với tấm lòng mềm mỏng và tử tế trước mọi nỗ lực sửa đổi — không thay thế chẩn đoán y khoa hay đoán mệnh. Thay vì đoán tâm trạng người thân qua nét mặt, hãy nhẹ nhàng hỏi thăm.",
+      "author_context": {
+        "era_vi": "Ấn bản London: Smith, Elder, & Co., 1888 (Internet Archive · essayswrittenini00helpuoft)",
+        "authors_vi": "Arthur Helps (1888 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Kỷ luật tự thân bắt đầu từ hiểu rõ chính mình; vội phán xét người khác là làm hại cả mình lẫn họ; rất khó hiểu đúng tính khí một người khi chưa tiếp xúc đủ lâu; đằng sau vẻ mặt nghiêm lạnh đôi khi là trái tim rất mềm; quen mặt mỗi ngày không đồng nghĩa đã hiểu cảm xúc bên trong; hãy thật dịu dàng nâng đỡ mọi nỗ lực sửa đổi.",
+        "polemical_target_vi": "Tự mãn đánh giá vội bằng vài phút gặp gỡ, đồng nhất vẻ mặt nghiêm với lạnh lùng vô cảm, quên lắng nghe người thân ngay cạnh mình và mỉa mai người đang cố sửa mình."
+      }
+    },
+    {
+      "slug": "ah-06-hay-that-diu-dang-voi-moi-no-luc-sua-doi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Chúng ta nên thật dịu dàng và trân trọng trước bất kỳ nỗ lực nhỏ nào để sửa đổi tốt lên",
+      "title_zh": "Essays in Intervals of Business (1888) · Domestic Rule",
+      "primary_source_url": "https://archive.org/details/essayswrittenini00helpuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "We should be very kind to any attempts at amendment.",
+      "summary_vi": "Câu kết đẹp và nhân ái bậc nhất cho đại cột mốc 178/178 ấn phẩm (trọn bộ 20/20 Luận Ngữ · 14/14 Mạnh Tử · 8/8 Liệt Tử · 7/7 Nội Thiên Trang Tử · 1.121 chương · 237 PDF!): ai đang cố ngủ sớm hơn, nói dịu hơn hay buông giận sớm hơn — đều xứng đáng được khích lệ dịu dàng!",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tùy bút ứng xử phạm vi công cộng (Arthur Helps, London: Smith, Elder, & Co., 1888, Internet Archive). Chỉ dùng để đối chiếu tinh thần tự hiểu mình, không phán xét người khác vội vàng, kiên nhẫn quan sát lâu dài, phân biệt vẻ ngoài với tấm lòng mềm mỏng và tử tế trước mọi nỗ lực sửa đổi — không thay thế chẩn đoán y khoa hay đoán mệnh. Tư liệu nhân văn để tự phản tư; không thay thế y khoa hay đoán mệnh.",
+      "author_context": {
+        "era_vi": "Ấn bản London: Smith, Elder, & Co., 1888 (Internet Archive · essayswrittenini00helpuoft)",
+        "authors_vi": "Arthur Helps (1888 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Kỷ luật tự thân bắt đầu từ hiểu rõ chính mình; vội phán xét người khác là làm hại cả mình lẫn họ; rất khó hiểu đúng tính khí một người khi chưa tiếp xúc đủ lâu; đằng sau vẻ mặt nghiêm lạnh đôi khi là trái tim rất mềm; quen mặt mỗi ngày không đồng nghĩa đã hiểu cảm xúc bên trong; hãy thật dịu dàng nâng đỡ mọi nỗ lực sửa đổi.",
+        "polemical_target_vi": "Tự mãn đánh giá vội bằng vài phút gặp gỡ, đồng nhất vẻ mặt nghiêm với lạnh lùng vô cảm, quên lắng nghe người thân ngay cạnh mình và mỉa mai người đang cố sửa mình."
+      }
+    }
+  ]
+}

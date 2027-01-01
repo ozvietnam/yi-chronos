@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-manh-tu-van-chuong-thuong-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Mạnh Tử · Vạn Chương Thượng (zh.wikisource.org, revid=2636998) — hoàn tất trọn bộ 14/14 Mạnh Tử — về không cất giận qua đêm, dĩ ý nghịch chí, kiểm chứng bằng hành động thực tế, chính trực từ việc nhỏ và bác bỏ tin đồn.",
+  "monographs": [
+    {
+      "slug": "wz1-01-khong-cat-giu-con-gian-hay-om-oan-cu",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Người giàu lòng nhân đối với người thân chẳng cất giữ cơn giận, chẳng ủ lại oán hờn cũ trong lòng",
+      "title_zh": "萬章上 · 不藏怒焉，不宿怨焉",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=孟子/萬章上&oldid=2636998",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "不藏怒焉，不宿怨焉",
+      "summary_vi": "Một lời khuyên dưỡng Khí sắc trong trẻo nhất: giận dữ giữ lâu qua đêm (宿怨) lập tức in hằn lên ánh mắt và đường chân mày. Tháo nút oán cũ mỗi tối giúp gương mặt nhẹ nhàng hơn bất kỳ liệu pháp bề mặt nào.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Mạnh Tử · Vạn Chương Thượng, zh.wikisource.org). Hoàn tất trọn bộ 14/14 thiên Mạnh Tử: giữ tấm lòng bao dung buông giận, đọc lời bằng thiện ý đồng cảm, kiểm chứng qua việc làm thực tế, giữ chính trực ở việc nhỏ và phản biện tin đồn thêu dệt — không thay thế chẩn đoán y khoa hay đoán vận mệnh. Buông giận kịp lúc giữ cho cả tâm trí lẫn nét mặt được nhẹ nhõm.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Mạnh Kha, zh.wikisource.org, revid=2636998)",
+        "authors_vi": "Mạnh Tử · Vạn Chương Thượng (Song ngữ Hán–Việt · Hoàn tất trọn 14/14 Mạnh Tử)",
+        "foundational_axioms_vi": "Không giữ cơn giận hay ôm oán cũ trong lòng; đọc lời không bắt bẻ từng chữ mà dùng tâm đồng cảm nắm ý thật; trời chẳng nói mà chỉ rõ qua việc làm và sự thật thực tế; lắng nghe từ góc nhìn đời sống cộng đồng; giữ liêm chính từ từng việc nhỏ; thẳng thắn bác bỏ tin đồn thêu dệt.",
+        "polemical_target_vi": "Nuôi oán giận kéo dài, xét đoán hẹp hòi từng câu chữ hay vẻ ngoài, tin lời nói suông thiếu kiểm chứng và lan truyền tin đồn thất thiệt."
+      }
+    },
+    {
+      "slug": "wz1-02-doc-loi-bang-su-dong-cam-thay-vi-soi-moi-chu",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Hiểu người xưa đừng bám cứng câu chữ mà bẻ cong ý thật; hãy dùng tấm lòng đồng cảm để đón nhận tâm ý bên trong",
+      "title_zh": "萬章上 · 不以文害辭，不以辭害志；以意逆志，是為得之",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=孟子/萬章上&oldid=2636998",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "不以文害辭，不以辭害志；以意逆志，是為得之",
+      "summary_vi": "Nguyên tắc đọc hiểu kinh điển nhất Đông Á (dĩ ý nghịch chí): đối chiếu cùng Arthur Helps (1888) (#178) — đừng bắt bẻ một câu nói vụng hay một nét mặt hơi nghiêm mà quên đi cả thiện ý và bối cảnh sống thật phía sau.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Mạnh Tử · Vạn Chương Thượng, zh.wikisource.org). Hoàn tất trọn bộ 14/14 thiên Mạnh Tử: giữ tấm lòng bao dung buông giận, đọc lời bằng thiện ý đồng cảm, kiểm chứng qua việc làm thực tế, giữ chính trực ở việc nhỏ và phản biện tin đồn thêu dệt — không thay thế chẩn đoán y khoa hay đoán vận mệnh. Luôn đặt lời nói và nét mặt trong trọn vẹn hoàn cảnh sống.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Mạnh Kha, zh.wikisource.org, revid=2636998)",
+        "authors_vi": "Mạnh Tử · Vạn Chương Thượng (Song ngữ Hán–Việt · Hoàn tất trọn 14/14 Mạnh Tử)",
+        "foundational_axioms_vi": "Không giữ cơn giận hay ôm oán cũ trong lòng; đọc lời không bắt bẻ từng chữ mà dùng tâm đồng cảm nắm ý thật; trời chẳng nói mà chỉ rõ qua việc làm và sự thật thực tế; lắng nghe từ góc nhìn đời sống cộng đồng; giữ liêm chính từ từng việc nhỏ; thẳng thắn bác bỏ tin đồn thêu dệt.",
+        "polemical_target_vi": "Nuôi oán giận kéo dài, xét đoán hẹp hòi từng câu chữ hay vẻ ngoài, tin lời nói suông thiếu kiểm chứng và lan truyền tin đồn thất thiệt."
+      }
+    },
+    {
+      "slug": "wz1-03-hanh-dong-va-viec-lam-noi-ro-hon-loi-tuyen-bo",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Trời chẳng cất tiếng nói, mà chỉ tỏ bày rõ ràng thông qua hành động và kết quả thực tế",
+      "title_zh": "萬章上 · 天不言，以行與事示之而已矣",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=孟子/萬章上&oldid=2636998",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "天不言，以行與事示之而已矣",
+      "summary_vi": "Cột trụ của thứ bậc Hình < Khí < Thần < Tâm & Ngôn hành: không lời hứa hay lời bói nào có sức nặng bằng những việc làm cụ thể lặp đi lặp lại (行與事) — chính Helps (1888) (#178) cũng nhắc hãy quan sát đủ lâu qua việc thật.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Mạnh Tử · Vạn Chương Thượng, zh.wikisource.org). Hoàn tất trọn bộ 14/14 thiên Mạnh Tử: giữ tấm lòng bao dung buông giận, đọc lời bằng thiện ý đồng cảm, kiểm chứng qua việc làm thực tế, giữ chính trực ở việc nhỏ và phản biện tin đồn thêu dệt — không thay thế chẩn đoán y khoa hay đoán vận mệnh. Đo độ tin cậy qua chuỗi việc làm thật thay vì lời nói hay vẻ ngoài.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Mạnh Kha, zh.wikisource.org, revid=2636998)",
+        "authors_vi": "Mạnh Tử · Vạn Chương Thượng (Song ngữ Hán–Việt · Hoàn tất trọn 14/14 Mạnh Tử)",
+        "foundational_axioms_vi": "Không giữ cơn giận hay ôm oán cũ trong lòng; đọc lời không bắt bẻ từng chữ mà dùng tâm đồng cảm nắm ý thật; trời chẳng nói mà chỉ rõ qua việc làm và sự thật thực tế; lắng nghe từ góc nhìn đời sống cộng đồng; giữ liêm chính từ từng việc nhỏ; thẳng thắn bác bỏ tin đồn thêu dệt.",
+        "polemical_target_vi": "Nuôi oán giận kéo dài, xét đoán hẹp hòi từng câu chữ hay vẻ ngoài, tin lời nói suông thiếu kiểm chứng và lan truyền tin đồn thất thiệt."
+      }
+    },
+    {
+      "slug": "wz1-04-lang-nghe-su-that-tu-doi-song-cong-dong",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Cái nhìn của trời chính là cái nhìn của mọi người, tiếng nghe của trời chính là tiếng lắng nghe từ đời sống thực",
+      "title_zh": "萬章上 · 天視自我民視，天聽自我民聽",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=孟子/萬章上&oldid=2636998",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "天視自我民視，天聽自我民聽",
+      "summary_vi": "Giữ đôi chân chạm đất: tri thức hay đánh giá con người không thể đóng cửa tự suy đoán trong phòng kín, mà luôn cần kiểm chứng bằng sự đồng thuận công bằng và trải nghiệm sống thật.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Mạnh Tử · Vạn Chương Thượng, zh.wikisource.org). Hoàn tất trọn bộ 14/14 thiên Mạnh Tử: giữ tấm lòng bao dung buông giận, đọc lời bằng thiện ý đồng cảm, kiểm chứng qua việc làm thực tế, giữ chính trực ở việc nhỏ và phản biện tin đồn thêu dệt — không thay thế chẩn đoán y khoa hay đoán vận mệnh. Gần gũi lắng nghe thực tế luôn sáng suốt hơn võ đoán chủ quan.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Mạnh Kha, zh.wikisource.org, revid=2636998)",
+        "authors_vi": "Mạnh Tử · Vạn Chương Thượng (Song ngữ Hán–Việt · Hoàn tất trọn 14/14 Mạnh Tử)",
+        "foundational_axioms_vi": "Không giữ cơn giận hay ôm oán cũ trong lòng; đọc lời không bắt bẻ từng chữ mà dùng tâm đồng cảm nắm ý thật; trời chẳng nói mà chỉ rõ qua việc làm và sự thật thực tế; lắng nghe từ góc nhìn đời sống cộng đồng; giữ liêm chính từ từng việc nhỏ; thẳng thắn bác bỏ tin đồn thêu dệt.",
+        "polemical_target_vi": "Nuôi oán giận kéo dài, xét đoán hẹp hòi từng câu chữ hay vẻ ngoài, tin lời nói suông thiếu kiểm chứng và lan truyền tin đồn thất thiệt."
+      }
+    },
+    {
+      "slug": "wz1-05-giu-chinh-truc-tu-tung-viec-nho-nhat",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Trái với lẽ phải thì dù một cọng nhỏ cũng chẳng tùy tiện cho đi, chẳng tùy tiện nhận lấy",
+      "title_zh": "萬章上 · 一介不以與人，一介不以取諸人",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=孟子/萬章上&oldid=2636998",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "一介不以與人，一介不以取諸人",
+      "summary_vi": "Vẻ sáng rõ của sự liêm chính: một người giữ đúng lời hứa nhỏ, minh bạch trong từng chuyện vặt luôn toát lên ánh nhìn ngay thẳng và giọng nói nhẹ nhõm, chẳng cần che giấu điều gì.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Mạnh Tử · Vạn Chương Thượng, zh.wikisource.org). Hoàn tất trọn bộ 14/14 thiên Mạnh Tử: giữ tấm lòng bao dung buông giận, đọc lời bằng thiện ý đồng cảm, kiểm chứng qua việc làm thực tế, giữ chính trực ở việc nhỏ và phản biện tin đồn thêu dệt — không thay thế chẩn đoán y khoa hay đoán vận mệnh. Nhân cách bền vững được rèn từ sự trung thực ở từng việc nhỏ.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Mạnh Kha, zh.wikisource.org, revid=2636998)",
+        "authors_vi": "Mạnh Tử · Vạn Chương Thượng (Song ngữ Hán–Việt · Hoàn tất trọn 14/14 Mạnh Tử)",
+        "foundational_axioms_vi": "Không giữ cơn giận hay ôm oán cũ trong lòng; đọc lời không bắt bẻ từng chữ mà dùng tâm đồng cảm nắm ý thật; trời chẳng nói mà chỉ rõ qua việc làm và sự thật thực tế; lắng nghe từ góc nhìn đời sống cộng đồng; giữ liêm chính từ từng việc nhỏ; thẳng thắn bác bỏ tin đồn thêu dệt.",
+        "polemical_target_vi": "Nuôi oán giận kéo dài, xét đoán hẹp hòi từng câu chữ hay vẻ ngoài, tin lời nói suông thiếu kiểm chứng và lan truyền tin đồn thất thiệt."
+      }
+    },
+    {
+      "slug": "wz1-06-bac-bo-thang-than-nhung-tin-don-theu-det",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Không, chẳng phải thế đâu — đó chỉ là lời do những kẻ hiếu chuyện thêu dệt ra thôi",
+      "title_zh": "萬章上 · 否，不然也，好事者為之也",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=孟子/萬章上&oldid=2636998",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "否，不然也，好事者為之也",
+      "summary_vi": "Câu kết hoàn tất trọn bộ 14/14 thiên Mạnh Tử (178/178 ấn phẩm · 1.121 chương · 237 PDF!): trước mọi lời đồn thêu dệt hay gán nhãn vội vàng, tỉnh táo bác bỏ lời thiếu căn cứ — song hành trọn vẹn cùng Arthur Helps (1888) (#178): vội vàng phán xét là tự làm tổn thương cả mình lẫn người khác.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Mạnh Tử · Vạn Chương Thượng, zh.wikisource.org). Hoàn tất trọn bộ 14/14 thiên Mạnh Tử: giữ tấm lòng bao dung buông giận, đọc lời bằng thiện ý đồng cảm, kiểm chứng qua việc làm thực tế, giữ chính trực ở việc nhỏ và phản biện tin đồn thêu dệt — không thay thế chẩn đoán y khoa hay đoán vận mệnh. Tư liệu triết học cổ để tự phản tư; không thay thế y khoa hay đoán mệnh.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Mạnh Kha, zh.wikisource.org, revid=2636998)",
+        "authors_vi": "Mạnh Tử · Vạn Chương Thượng (Song ngữ Hán–Việt · Hoàn tất trọn 14/14 Mạnh Tử)",
+        "foundational_axioms_vi": "Không giữ cơn giận hay ôm oán cũ trong lòng; đọc lời không bắt bẻ từng chữ mà dùng tâm đồng cảm nắm ý thật; trời chẳng nói mà chỉ rõ qua việc làm và sự thật thực tế; lắng nghe từ góc nhìn đời sống cộng đồng; giữ liêm chính từ từng việc nhỏ; thẳng thắn bác bỏ tin đồn thêu dệt.",
+        "polemical_target_vi": "Nuôi oán giận kéo dài, xét đoán hẹp hòi từng câu chữ hay vẻ ngoài, tin lời nói suông thiếu kiểm chứng và lan truyền tin đồn thất thiệt."
+      }
+    }
+  ]
+}
