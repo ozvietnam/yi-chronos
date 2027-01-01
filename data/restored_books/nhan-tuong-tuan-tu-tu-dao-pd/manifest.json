@@ -1,0 +1,21 @@
+{
+  "book_id": "nhan-tuong-tuan-tu-tu-dao-pd",
+  "title_vi": "Tuân Tử · Tử Đạo Thiên",
+  "title_orig": "荀子 · 子道篇第二十九",
+  "author": "Tuân Tử · Tử Đạo Thiên (Song ngữ Hán–Việt)",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "zh",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-tuan-tu-tu-dao-v1.0.pdf",
+  "sources_http_200": [
+    "https://zh.wikisource.org/w/index.php?title=荀子/子道篇&oldid=1392644"
+  ],
+  "monograph_count": 6,
+  "total_pages": 8,
+  "pdf_pages": 8,
+  "pdf_bytes": 349982,
+  "chars": 4911
+}

@@ -1217,6 +1217,17 @@ const BRIDGES = [
     westView: "Mọi liên kết vững đều khởi từ từng chi tiết sáng rõ, kết hợp tri thức mạch lạc với lòng đồng cảm ấm áp.",
     action: "Trong cuộc trao đổi hôm nay, tách rõ điều mình tự điều chỉnh được, giữ lời gọn rõ và ghép tri thức với thiện ý.",
   },
+  {
+    id: "tu-dao-comenius-1907",
+    short: "Tự hiểu mình & Gương sáng",
+    eastSource: "Tuân Tử · Tử Đạo Thiên",
+    eastQuote: "“Biết thì nói biết, chưa biết nhận chưa biết; người sáng suốt tự hiểu mình, người nhân hậu biết trân trọng mình.”",
+    eastView: "Tôn trọng hiện rõ ở cả ba mặt: tư thế, lời nói và sắc mặt dịu dàng; vui ngay trong quá trình rèn giũa.",
+    westSource: "John Amos Comenius (1907)",
+    westQuote: "“Gương bám bụi cần được lau sạch trước khi soi rõ; mọi điều thiếu sự điều độ đều gây hại cho nhịp tự nhiên.”",
+    westView: "Hiểu tận gốc rễ thay vì học vẹt lặp lại và nuôi dần khả năng nhận biết rõ trạng thái cơ thể lẫn nội tâm.",
+    action: "Hôm nay dừng 3 lần kiểm tra nhanh: mắt có căng không, lời có dịu chưa và chỗ nào chưa rõ thì thẳng thắn nhận.",
+  },
 ];
 
 const selectedId = ref("fold");

@@ -378,7 +378,7 @@ def nhan_tuong_doi_chieu_t0(req: DoiChieuT0Request, response: Response) -> dict[
     }
 
 
-_CURATED_220_BOOKS: tuple[tuple[str, str, str], ...] = (
+_CURATED_222_BOOKS: tuple[tuple[str, str, str], ...] = (
     ("nhan-tuong-linh-khu-ngu-sac-pd", "dong", "Linh Khu · Ngũ Quan & Khí Sắc"),
     ("nhan-tuong-bang-giam-tam-tuong-tuan-tu", "dong", "Băng Giám · Tâm Tướng · Tuân Tử"),
     ("nhan-tuong-ma-y-toan-bien-thai-thanh", "dong", "Ma Y · Thần Tướng · Thái Thanh"),
@@ -488,6 +488,7 @@ _CURATED_220_BOOKS: tuple[tuple[str, str, str], ...] = (
     ("nhan-tuong-trang-tu-thuyet-kiem-pd", "dong", "Trang Tử · Thuyết Kiếm Thiên"),
     ("nhan-tuong-tuan-tu-huu-toa-pd", "dong", "Tuân Tử · Hựu Tọa Thiên"),
     ("nhan-tuong-tuan-tu-phap-hanh-pd", "dong", "Tuân Tử · Pháp Hành Thiên"),
+    ("nhan-tuong-tuan-tu-tu-dao-pd", "dong", "Tuân Tử · Tử Đạo Thiên"),
     ("nhan-tuong-trang-tu-thu-thuy-pd", "dong", "Trang Tử · Thu Thủy"),
     ("nhan-tuong-tay-phuong-cheiro-galton", "tay", "Galton (1892) · Cheiro (1900)"),
     ("nhan-tuong-darwin-bieu-cam-1872-pd", "tay", "Charles Darwin (1872)"),
@@ -599,6 +600,7 @@ _CURATED_220_BOOKS: tuple[tuple[str, str, str], ...] = (
     ("nhan-tuong-william-james-talks-1899-pd", "tay", "William James · Tâm Lý Học Thực Hành (1899)"),
     ("nhan-tuong-carlyle-1906-pd", "tay", "Carlyle · Chân Thành & Khiêm Cung (1906)"),
     ("nhan-tuong-herbart-1908-pd", "tay", "Herbart · Khoa Học Giáo Dục (1908)"),
+    ("nhan-tuong-comenius-1907-pd", "tay", "Comenius · Đại Giáo Huấn (1907)"),
 )
 
 
@@ -731,7 +733,7 @@ def nhan_tuong_muc_luc_14_sach(
     book_id: str | None = Query(None, max_length=80),
     keyword: str | None = Query(None, max_length=80),
 ) -> dict[str, Any]:
-    """Trả mục lục các chương song ngữ từ danh sách tường minh 220 bộ sách cổ (110 Đông · 110 Tây; giữ URL cũ tương thích ngược)."""
+    """Trả mục lục các chương song ngữ từ danh sách tường minh 222 bộ sách cổ (111 Đông · 111 Tây; giữ URL cũ tương thích ngược)."""
     response.headers["X-Content-Type-Options"] = "nosniff"
     response.headers["Cache-Control"] = "public, max-age=300"
     books_meta: list[dict[str, Any]] = []
@@ -739,7 +741,7 @@ def nhan_tuong_muc_luc_14_sach(
     kw = (keyword or "").strip().lower()
     target_book = (book_id or "").strip()
 
-    for bid, trad, label_vi in _CURATED_220_BOOKS:
+    for bid, trad, label_vi in _CURATED_222_BOOKS:
         path = _resolve_book_index_path(bid)
         if path is None:
             continue

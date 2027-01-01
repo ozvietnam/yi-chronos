@@ -438,6 +438,8 @@ BOOK_TITLES = {
     "nhan-tuong-carlyle-1906-pd": "Thomas Carlyle · Chân Thành & Khiêm Cung (1906 · New York)",
     "nhan-tuong-tuan-tu-phap-hanh-pd": "Tuân Tử · Pháp Hành Thiên — Ngọc Ấm Tiếng Trong & Tự Soi Mình (Wikisource)",
     "nhan-tuong-herbart-1908-pd": "Johann Friedrich Herbart · Khoa Học Giáo Dục (1908 · Boston)",
+    "nhan-tuong-tuan-tu-tu-dao-pd": "Tuân Tử · Tử Đạo Thiên — Dáng Lời Sắc Mặt & Tự Biết Mình (Wikisource)",
+    "nhan-tuong-comenius-1907-pd": "John Amos Comenius · Đại Giáo Huấn (1907 · London)",
     # Tổng tập thực chứng tự chủ (PUBLIC-DOMAIN, 100% nghiên cứu YI-Chronos — 6/6 PDF)
     "bat-tu-thuc-chung-tong-hop": "Bát Tự Thực Chứng — Tổng Tập 40 Chuyên Khảo (v15.0)",
     "trach-nhat-xong-dat-tet-2027": "Trạch Nhật, Xuất Hành & Xông Đất Tết Đinh Mùi 2027 (Thực Chứng)",
@@ -725,6 +727,8 @@ BOOK_CATEGORIES = {
     "nhan-tuong-carlyle-1906-pd": "Nhân Tướng Học",
     "nhan-tuong-tuan-tu-phap-hanh-pd": "Nhân Tướng Học",
     "nhan-tuong-herbart-1908-pd": "Nhân Tướng Học",
+    "nhan-tuong-tuan-tu-tu-dao-pd": "Nhân Tướng Học",
+    "nhan-tuong-comenius-1907-pd": "Nhân Tướng Học",
     "bat-tu-thuc-chung-tong-hop": "Tứ Trụ — Bát Tự",
     "trach-nhat-xong-dat-tet-2027": "Lịch — Phong Thuỷ",
 }

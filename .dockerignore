@@ -95,6 +95,7 @@ data/
 !data/restored_books/nhan-tuong-william-james-talks-1899-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-carlyle-1906-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-herbart-1908-pd/index_12_tang.json
+!data/restored_books/nhan-tuong-comenius-1907-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-john-stuart-mill-1867-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-la-bruyere-1885-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-la-rochefoucauld-1896-pd/index_12_tang.json
@@ -193,6 +194,7 @@ data/
 !data/restored_books/nhan-tuong-trang-tu-thuyet-kiem-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-tuan-tu-huu-toa-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-tuan-tu-phap-hanh-pd/index_12_tang.json
+!data/restored_books/nhan-tuong-tuan-tu-tu-dao-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-trang-tu-thu-thuy-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-luan-ngu-nhan-uyen-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-john-locke-1889-pd/index_12_tang.json
@@ -470,6 +472,7 @@ data/published/*
 !data/published/nhan-tuong-william-james-talks-1899-v1.0.pdf
 !data/published/nhan-tuong-carlyle-1906-v1.0.pdf
 !data/published/nhan-tuong-herbart-1908-v1.0.pdf
+!data/published/nhan-tuong-comenius-1907-v1.0.pdf
 !data/published/nhan-tuong-john-stuart-mill-1867-v1.0.pdf
 !data/published/nhan-tuong-la-bruyere-1885-v1.0.pdf
 !data/published/nhan-tuong-la-rochefoucauld-1896-v1.0.pdf
@@ -548,6 +551,7 @@ data/published/*
 !data/published/nhan-tuong-trang-tu-thuyet-kiem-v1.0.pdf
 !data/published/nhan-tuong-tuan-tu-huu-toa-v1.0.pdf
 !data/published/nhan-tuong-tuan-tu-phap-hanh-v1.0.pdf
+!data/published/nhan-tuong-tuan-tu-tu-dao-v1.0.pdf
 !data/published/nhan-tuong-trang-tu-thu-thuy-v1.0.pdf
 !data/published/nhan-tuong-luan-ngu-nhan-uyen-v1.0.pdf
 !data/published/nhan-tuong-luan-ngu-quy-thi-v1.0.pdf

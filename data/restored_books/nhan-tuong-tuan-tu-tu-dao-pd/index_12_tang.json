@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-tuan-tu-tu-dao-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn từ Tuân Tử · Tử Đạo Thiên về dáng–lời–sắc mặt, giữ lòng dịu khi mệt, trung thực giới hạn hiểu biết và tự hiểu–tự trọng.",
+  "monographs": [
+    {
+      "slug": "xzd-01-ba-bieu-hien-ton-trong",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Tôn trọng hiện rõ ở cả ba mặt: dáng vẻ, lời nói và sắc mặt dịu dàng",
+      "title_zh": "子道篇 · 身敬辭遜色順",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=荀子/子道篇&oldid=1392644",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "意者身不敬與？辭不遜與？色不順與？",
+      "summary_vi": "Một lời nhắc cực kỳ đời thường: đôi khi ta làm rất nhiều việc tốt cho gia đình hay đồng nghiệp, nhưng một câu gắt hay nét mặt cau có vô tình khiến người thân thấy xa cách.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Tuân Tử · Tử Đạo Thiên, zh.wikisource.org). Chỉ dùng để suy ngẫm về ba biểu hiện tôn trọng trong giao tiếp (tư thế, lời nói, sắc mặt), sự ngay thẳng khi giữ điều đúng, khiêm tốn với giới hạn hiểu biết, tiến trình hiểu mình và yêu thương đúng cách cũng như niềm vui bền bỉ trong rèn luyện — không thay thế chẩn đoán y khoa hay đoán mệnh. Mỗi ngày nhắc mình kiểm 1 điểm dịu: vai mềm, lời êm và ánh mắt đón nhận.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Tuân Huống · zh.wikisource.org, revid=1392644)",
+        "authors_vi": "Tuân Tử · Tử Đạo Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Làm việc tốt với người thân nhưng giữ vẻ mặt lạnh lùng, lời nói gắt gỏng hay dáng vẻ thiếu tôn trọng vẫn dễ gây hiểu lầm; tôn trọng là lắng nghe lẽ phải chứ không thuận theo mù quáng; biết điều gì nói rõ là biết, chưa biết thẳng thắn nhận chưa biết; làm được nhận làm được, chưa làm được nhận chưa làm được; ba nấc trưởng thành là khiến người khác biết mình, học biết người khác và cuối cùng tự hiểu chính mình; người vững tâm vui ngay trong lúc học hỏi và rèn giũa.",
+        "polemical_target_vi": "Khoe khoang bằng lời nói phô trương và vẻ mặt tỏ ra hiểu hết, ngại nhận chưa biết, làm việc chăm mà bỏ quên nét mặt dịu dàng và sống lo âu sợ mất."
+      }
+    },
+    {
+      "slug": "xzd-02-hoc-va-gieo-nhan-tinh",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Bền tâm giữ lễ độ, ngay thẳng và yêu thương ngay cả khi hoàn cảnh chưa thuận",
+      "title_zh": "子道篇 · 勞苦無失其敬",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=荀子/子道篇&oldid=1392644",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "故勞苦彫萃而能無失其敬，災禍患難而能無失其義，則不幸不順見惡而能無失其愛",
+      "summary_vi": "Thử thách thật sự của nếp sống nằm ở lúc mệt mỏi hay hiểu lầm: giữ được một chút dịu dàng và công bằng trong lúc khó chính là thước đo sâu nhất của bản lĩnh.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Tuân Tử · Tử Đạo Thiên, zh.wikisource.org). Chỉ dùng để suy ngẫm về ba biểu hiện tôn trọng trong giao tiếp (tư thế, lời nói, sắc mặt), sự ngay thẳng khi giữ điều đúng, khiêm tốn với giới hạn hiểu biết, tiến trình hiểu mình và yêu thương đúng cách cũng như niềm vui bền bỉ trong rèn luyện — không thay thế chẩn đoán y khoa hay đoán mệnh. Khi quá mệt hãy xin phép nghỉ 10 phút trước khi nói chuyện hệ trọng.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Tuân Huống · zh.wikisource.org, revid=1392644)",
+        "authors_vi": "Tuân Tử · Tử Đạo Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Làm việc tốt với người thân nhưng giữ vẻ mặt lạnh lùng, lời nói gắt gỏng hay dáng vẻ thiếu tôn trọng vẫn dễ gây hiểu lầm; tôn trọng là lắng nghe lẽ phải chứ không thuận theo mù quáng; biết điều gì nói rõ là biết, chưa biết thẳng thắn nhận chưa biết; làm được nhận làm được, chưa làm được nhận chưa làm được; ba nấc trưởng thành là khiến người khác biết mình, học biết người khác và cuối cùng tự hiểu chính mình; người vững tâm vui ngay trong lúc học hỏi và rèn giũa.",
+        "polemical_target_vi": "Khoe khoang bằng lời nói phô trương và vẻ mặt tỏ ra hiểu hết, ngại nhận chưa biết, làm việc chăm mà bỏ quên nét mặt dịu dàng và sống lo âu sợ mất."
+      }
+    },
+    {
+      "slug": "xzd-03-canh-giac-loi-khoe-ve-biet-het",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Cảnh giác với lời nói phô trương, hành động khoe công và vẻ mặt tỏ ra biết hết",
+      "title_zh": "子道篇 · 奮於言者華",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=荀子/子道篇&oldid=1392644",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "奮於言者華，奮於行者伐，色知而有能者，小人也。",
+      "summary_vi": "Đối ứng trực tiếp với hiểu tận gốc rễ của John Amos Comenius (#222): nét mặt tự đắc phô trương chỉ che đi sự vội vàng, còn hiểu biết sâu thường đi cùng giọng điệu giản dị, chậm rãi.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Tuân Tử · Tử Đạo Thiên, zh.wikisource.org). Chỉ dùng để suy ngẫm về ba biểu hiện tôn trọng trong giao tiếp (tư thế, lời nói, sắc mặt), sự ngay thẳng khi giữ điều đúng, khiêm tốn với giới hạn hiểu biết, tiến trình hiểu mình và yêu thương đúng cách cũng như niềm vui bền bỉ trong rèn luyện — không thay thế chẩn đoán y khoa hay đoán mệnh. Dùng tự soi khi mình vội thể hiện bản thân, cấm gắn nhãn người khác.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Tuân Huống · zh.wikisource.org, revid=1392644)",
+        "authors_vi": "Tuân Tử · Tử Đạo Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Làm việc tốt với người thân nhưng giữ vẻ mặt lạnh lùng, lời nói gắt gỏng hay dáng vẻ thiếu tôn trọng vẫn dễ gây hiểu lầm; tôn trọng là lắng nghe lẽ phải chứ không thuận theo mù quáng; biết điều gì nói rõ là biết, chưa biết thẳng thắn nhận chưa biết; làm được nhận làm được, chưa làm được nhận chưa làm được; ba nấc trưởng thành là khiến người khác biết mình, học biết người khác và cuối cùng tự hiểu chính mình; người vững tâm vui ngay trong lúc học hỏi và rèn giũa.",
+        "polemical_target_vi": "Khoe khoang bằng lời nói phô trương và vẻ mặt tỏ ra hiểu hết, ngại nhận chưa biết, làm việc chăm mà bỏ quên nét mặt dịu dàng và sống lo âu sợ mất."
+      }
+    },
+    {
+      "slug": "xzd-04-biet-noi-biet-chua-biet-nhan-chua-biet",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Biết thì nói biết, chưa biết thì nhận chưa biết — đó là cốt lõi của lời nói sáng suốt",
+      "title_zh": "子道篇 · 知之曰知之",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=荀子/子道篇&oldid=1392644",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "故君子知之曰知之，不知曰不知，言之要也；能之曰能之，不能曰不能，行之至也。",
+      "summary_vi": "Chuẩn mực trung thực giải phóng áp lực khỏi mọi cuộc trò chuyện: thẳng thắn nói 'chỗ này mình cần kiểm lại' khiến người nghe tin cậy gấp bội so với gồng lên đoán mò.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Tuân Tử · Tử Đạo Thiên, zh.wikisource.org). Chỉ dùng để suy ngẫm về ba biểu hiện tôn trọng trong giao tiếp (tư thế, lời nói, sắc mặt), sự ngay thẳng khi giữ điều đúng, khiêm tốn với giới hạn hiểu biết, tiến trình hiểu mình và yêu thương đúng cách cũng như niềm vui bền bỉ trong rèn luyện — không thay thế chẩn đoán y khoa hay đoán mệnh. Mỗi khi thiếu dữ kiện về con người hay công việc, nói rõ giới hạn ngay từ đầu.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Tuân Huống · zh.wikisource.org, revid=1392644)",
+        "authors_vi": "Tuân Tử · Tử Đạo Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Làm việc tốt với người thân nhưng giữ vẻ mặt lạnh lùng, lời nói gắt gỏng hay dáng vẻ thiếu tôn trọng vẫn dễ gây hiểu lầm; tôn trọng là lắng nghe lẽ phải chứ không thuận theo mù quáng; biết điều gì nói rõ là biết, chưa biết thẳng thắn nhận chưa biết; làm được nhận làm được, chưa làm được nhận chưa làm được; ba nấc trưởng thành là khiến người khác biết mình, học biết người khác và cuối cùng tự hiểu chính mình; người vững tâm vui ngay trong lúc học hỏi và rèn giũa.",
+        "polemical_target_vi": "Khoe khoang bằng lời nói phô trương và vẻ mặt tỏ ra hiểu hết, ngại nhận chưa biết, làm việc chăm mà bỏ quên nét mặt dịu dàng và sống lo âu sợ mất."
+      }
+    },
+    {
+      "slug": "xzd-05-tu-hieu-minh-va-tran-trong-minh",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Đỉnh cao của sự hiểu biết là tự hiểu chính mình; đỉnh cao của lòng nhân là biết trân trọng mình",
+      "title_zh": "子道篇 · 知者自知仁者自愛",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=荀子/子道篇&oldid=1392644",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "顏淵對曰：「知者自知，仁者自愛。」子曰：「可謂明君子矣。」",
+      "summary_vi": "Một trong ba tầng sáng suốt đẹp nhất cổ thư: từ muốn người khác hiểu mình → học hiểu người khác → quay về tự hiểu rõ giới hạn, cảm xúc và biết chăm sóc bản thân đúng cách.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Tuân Tử · Tử Đạo Thiên, zh.wikisource.org). Chỉ dùng để suy ngẫm về ba biểu hiện tôn trọng trong giao tiếp (tư thế, lời nói, sắc mặt), sự ngay thẳng khi giữ điều đúng, khiêm tốn với giới hạn hiểu biết, tiến trình hiểu mình và yêu thương đúng cách cũng như niềm vui bền bỉ trong rèn luyện — không thay thế chẩn đoán y khoa hay đoán mệnh. Tự thương mình đúng cách giúp ta có năng lượng dịu dàng để quan tâm người xung quanh.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Tuân Huống · zh.wikisource.org, revid=1392644)",
+        "authors_vi": "Tuân Tử · Tử Đạo Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Làm việc tốt với người thân nhưng giữ vẻ mặt lạnh lùng, lời nói gắt gỏng hay dáng vẻ thiếu tôn trọng vẫn dễ gây hiểu lầm; tôn trọng là lắng nghe lẽ phải chứ không thuận theo mù quáng; biết điều gì nói rõ là biết, chưa biết thẳng thắn nhận chưa biết; làm được nhận làm được, chưa làm được nhận chưa làm được; ba nấc trưởng thành là khiến người khác biết mình, học biết người khác và cuối cùng tự hiểu chính mình; người vững tâm vui ngay trong lúc học hỏi và rèn giũa.",
+        "polemical_target_vi": "Khoe khoang bằng lời nói phô trương và vẻ mặt tỏ ra hiểu hết, ngại nhận chưa biết, làm việc chăm mà bỏ quên nét mặt dịu dàng và sống lo âu sợ mất."
+      }
+    },
+    {
+      "slug": "xzd-06-vui-trong-luc-ren-luyen",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Người vững tâm vui ngay khi đang ấp ủ và chăm chút mỗi ngày thay vì lo sợ mất mát",
+      "title_zh": "子道篇 · 樂其意樂其治",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=荀子/子道篇&oldid=1392644",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "君子，其未得也，則樂其意，既已得之，又樂其治。",
+      "summary_vi": "Chuyển hóa nỗi lo âu quen thuộc: trước khi đạt mục tiêu thì tận hưởng hành trình học hỏi; khi đạt rồi thì bình tĩnh chăm giữ đều đặn thay vì thấp thỏm.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Tuân Tử · Tử Đạo Thiên, zh.wikisource.org). Chỉ dùng để suy ngẫm về ba biểu hiện tôn trọng trong giao tiếp (tư thế, lời nói, sắc mặt), sự ngay thẳng khi giữ điều đúng, khiêm tốn với giới hạn hiểu biết, tiến trình hiểu mình và yêu thương đúng cách cũng như niềm vui bền bỉ trong rèn luyện — không thay thế chẩn đoán y khoa hay đoán mệnh. Đo một ngày tốt bằng nhịp thực hành đều đặn chứ không bằng kết quả tức thì.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Tuân Huống · zh.wikisource.org, revid=1392644)",
+        "authors_vi": "Tuân Tử · Tử Đạo Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Làm việc tốt với người thân nhưng giữ vẻ mặt lạnh lùng, lời nói gắt gỏng hay dáng vẻ thiếu tôn trọng vẫn dễ gây hiểu lầm; tôn trọng là lắng nghe lẽ phải chứ không thuận theo mù quáng; biết điều gì nói rõ là biết, chưa biết thẳng thắn nhận chưa biết; làm được nhận làm được, chưa làm được nhận chưa làm được; ba nấc trưởng thành là khiến người khác biết mình, học biết người khác và cuối cùng tự hiểu chính mình; người vững tâm vui ngay trong lúc học hỏi và rèn giũa.",
+        "polemical_target_vi": "Khoe khoang bằng lời nói phô trương và vẻ mặt tỏ ra hiểu hết, ngại nhận chưa biết, làm việc chăm mà bỏ quên nét mặt dịu dàng và sống lo âu sợ mất."
+      }
+    }
+  ]
+}
