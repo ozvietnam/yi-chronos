@@ -200,8 +200,14 @@ def test_w168_domain_accuracy_and_scholarly_notes() -> None:
         "Thiếu Khang",
         "Khổ Thành",
         "Đường Khê",
+        "Nhuế Lương Phu",
+        "Chí Đô",
+        "Tự Lục",
     ):
         assert req in qfl, f"Missing marker in Tiềm Phu Luận: {req}"
+    assert "Tàng Bội" not in qfl
+    assert "Vệ Lương Phu" not in qfl
+    assert "Chất Đô" not in qfl
 
     tsb = (
         _ROOT
@@ -234,7 +240,13 @@ def test_w168_domain_accuracy_and_scholarly_notes() -> None:
         "Hạ Thị Lang Ngân",
         "sĩ khí",
         "chính khí",
+        "Đình Bình",
+        "Dương Châu",
+        "không lệ thuộc Ngũ Phủ",
+        "2 chú tiểu mục ngoặc tròn",
     ):
         assert req in tsb, f"Missing marker in Đồ Thư Biên Q.84-85: {req}"
     assert "Vương Cao" not in tsb
     assert "61.000+" not in tsb
+    assert "Tân Thời" not in tsb
+    assert "Chính Hanh" not in tsb

@@ -7,7 +7,7 @@
   "era_vi": "Đông Hán (Chính Luận · Triết Học Nguyên Khí · Bốc Tướng Giải Mộng 36 Thiên)",
   "school": "dich_hoc",
   "subject_id": "kinh_dich",
-  "source_edition": "Văn bản công sản Tiềm Phu Luận (10 quyển · 36 thiên từ Tán Học đệ nhất đến Tự Tự đệ tam thập lục)",
+  "source_edition": "Văn bản công sản Tiềm Phu Luận (10 quyển · 36 thiên từ Tán Học đệ nhất đến Tự Lục đệ tam thập lục, còn gọi Tự Tự)",
   "source_license_spdx": "PUBLIC-DOMAIN",
   "public_domain": true,
   "maturity_rung": "NAC_4_XUAT_BAN",
@@ -20,6 +20,6 @@
     1,
     10
   ],
-  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Tiềm Phu Luận của Vương Phù (Đông Hán · 10 quyển · 36 thiên): văn bản đủ tiêu đề quyển đạt 55.159 ký tự (55.160 gồm xuống dòng cuối) trên 271 dòng với 45.229 chữ Hán (45.222 thông dụng, 4 mở rộng A, 3 mở rộng B), 13 ô vuông khuyết chữ ở Tự Tự 36, 6 vị trí ký tự khu dùng riêng (4 mã gốc) và 2 cụm ghép bộ thủ ngoặc nhọn (thuần văn bỏ tiêu đề quyển đạt 55.109 ký tự / 252 dòng / 45.209 chữ Hán). Hệ thống hóa đạo học Vụ Bản, Ái Nhật 3 triệu khẩu, Bốc Liệt 25 – Chính/Vu Liệt 26 – Tướng Liệt 27, Thập Mộng trong Mộng Liệt 28, Bản Huấn – Đức Hóa Nguyên Khí Trung Hòa, Ngũ Đức Chí và phả hệ Chí Thị Tính 35. Tủ sách Kinh Dịch & Triết học.",
-  "bytes_utf8": 49173
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Tiềm Phu Luận của Vương Phù (Đông Hán · 10 quyển · 36 thiên): văn bản đủ tiêu đề quyển đạt 55.159 ký tự (55.160 gồm xuống dòng cuối) trên 271 dòng với 45.229 chữ Hán (45.222 thông dụng, 4 mở rộng A, 3 mở rộng B), 13 ô vuông khuyết chữ ở Tự Lục 36 (còn gọi Tự Tự), 6 vị trí ký tự khu dùng riêng (4 mã gốc) và 2 cụm ghép bộ thủ ngoặc nhọn (thuần văn bỏ tiêu đề quyển đạt 55.109 ký tự / 252 dòng / 45.209 chữ Hán). Hệ thống hóa đạo học Vụ Bản, Ái Nhật 3 triệu khẩu, Bốc Liệt 25 – Chính/Vu Liệt 26 – Tướng Liệt 27, Thập Mộng trong Mộng Liệt 28, Bản Huấn – Đức Hóa Nguyên Khí Trung Hòa, Ngũ Đức Chí và phả hệ Chí Thị Tính 35. Tủ sách Kinh Dịch & Triết học.",
+  "bytes_utf8": 49856
 }
