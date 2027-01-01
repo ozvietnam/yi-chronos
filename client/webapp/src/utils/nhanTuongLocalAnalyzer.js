@@ -257,15 +257,15 @@ export function analyzePalmCanvasPixels(imageData, box = DEFAULT_PALM_BOX, manua
   let clarity = null;
   if (imageData && imageData.data && imageData.width > 4 && imageData.height > 4) {
     const { data, width, height } = imageData;
-    const x0 = Math.floor(clamp(box.palmLeftX ?? 0.28, 0.05, 0.85) * width);
-    const x1 = Math.max(x0 + 3, Math.floor(clamp(box.palmRightX ?? 0.72, 0.15, 0.95) * width));
-    const y0 = Math.floor(clamp(box.knuckleY ?? 0.45, 0.1, 0.85) * height);
-    const y1 = Math.max(y0 + 3, Math.floor(clamp(box.wristY ?? 0.82, 0.2, 0.98) * height));
+    const x0 = Math.floor(clamp(box.palmLeftX ?? 0.28, 0.05, 0.85) * (width - 1));
+    const x1 = Math.min(width - 1, Math.max(x0 + 1, Math.floor(clamp(box.palmRightX ?? 0.72, 0.15, 0.95) * (width - 1))));
+    const y0 = Math.floor(clamp(box.knuckleY ?? 0.45, 0.1, 0.85) * (height - 1));
+    const y1 = Math.min(height - 1, Math.max(y0 + 1, Math.floor(clamp(box.wristY ?? 0.82, 0.2, 0.98) * (height - 1))));
     let gradSum = 0;
     let brightSum = 0;
     let count = 0;
-    for (let y = y0 + 1; y < y1 - 1; y += 2) {
-      for (let x = x0 + 1; x < x1 - 1; x += 2) {
+    for (let y = y0 + 1; y < y1 - 1; y += 1) {
+      for (let x = x0 + 1; x < x1 - 1; x += 1) {
         const i = (y * width + x) * 4;
         const c = luma(data[i], data[i + 1], data[i + 2]);
         const r = luma(data[i + 4], data[i + 5], data[i + 6]);
@@ -482,6 +482,8 @@ export function buildThreeLayer2027Report(input = {}) {
     generatedAt: new Date().toISOString(),
     channelsUsed,
     zeroUploadConfirmed: true,
+    palmLabel,
+    fpLabel,
     tier1,
     tier2: {
       principleVi: "Hình (10%) < Khí (20%) < Thần (30%) < Tâm & Ngôn hành (40%)",

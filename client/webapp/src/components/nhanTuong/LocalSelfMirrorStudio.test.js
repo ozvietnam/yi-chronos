@@ -79,4 +79,41 @@ describe("LocalSelfMirrorStudio (100% cục bộ · 0 byte tải lên)", () => {
     expect(loadLocalMirrorSummary()?.schema).toBe("nt-local-mirror-v1");
     expect(fetchSpy).not.toHaveBeenCalled();
   });
+
+  it("gắn srcObject sau nextTick khi mở camera trực tiếp và dừng track khi unmount", async () => {
+    const stopSpy = vi.fn();
+    const fakeStream = { getTracks: () => [{ stop: stopSpy }] };
+    Object.defineProperty(navigator, "mediaDevices", {
+      configurable: true,
+      value: { getUserMedia: vi.fn().mockResolvedValue(fakeStream) },
+    });
+    const origPlay = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = vi.fn().mockResolvedValue();
+    try {
+      host = document.createElement("div");
+      document.body.appendChild(host);
+      app = createApp({ render: () => h(LocalSelfMirrorStudio) });
+      app.mount(host);
+      await nextTick();
+
+      const openBtn = Array.from(host.querySelectorAll("button")).find((b) =>
+        b.textContent.includes("Mở camera trước"),
+      );
+      openBtn.click();
+      await Promise.resolve();
+      await nextTick();
+      await Promise.resolve();
+      await nextTick();
+
+      const video = host.querySelector("video");
+      expect(video).not.toBeNull();
+      expect(video.srcObject).toBe(fakeStream);
+
+      app.unmount();
+      app = null;
+      expect(stopSpy).toHaveBeenCalledTimes(1);
+    } finally {
+      HTMLMediaElement.prototype.play = origPlay;
+    }
+  });
 });

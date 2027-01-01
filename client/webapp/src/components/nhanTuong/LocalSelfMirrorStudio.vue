@@ -6,7 +6,7 @@
  * - 0 byte ảnh gửi lên máy chủ, 0 lưu trữ máy chủ, xóa sạch bộ đệm ảnh ngay khi dùng xong.
  * - Xuất luận giải 3 tầng 2027 (Hình 10% < Khí 20% < Thần 30% < Tâm 40%) nối thẳng Trang Hội Tụ.
  */
-import { computed, onBeforeUnmount, reactive, ref } from "vue";
+import { computed, nextTick, onBeforeUnmount, reactive, ref } from "vue";
 import {
   DEFAULT_NGU_NHAC_POINTS,
   DEFAULT_PALM_BOX,
@@ -40,6 +40,8 @@ const cameraOpen = ref(false);
 const cameraTarget = ref("face");
 const cameraFacing = ref("user");
 let cameraStream = null;
+let cameraSession = 0;
+let isUnmounted = false;
 
 const lines = reactive({ ...DEFAULT_TAM_DINH_LINES });
 const nguNhac = reactive({
@@ -197,6 +199,7 @@ async function onPickLocalFile(kind, event) {
 }
 
 function stopLocalCamera() {
+  cameraSession += 1;
   if (cameraStream && typeof cameraStream.getTracks === "function") {
     for (const tr of cameraStream.getTracks()) tr.stop();
   }
@@ -214,19 +217,39 @@ async function openLocalCamera(kind) {
     return;
   }
   stopLocalCamera();
+  const mySession = ++cameraSession;
+  let stream = null;
   try {
-    cameraStream = await navigator.mediaDevices.getUserMedia({
+    stream = await navigator.mediaDevices.getUserMedia({
       video: { facingMode: { ideal: cameraFacing.value } },
       audio: false,
     });
+    if (isUnmounted || mySession !== cameraSession) {
+      if (typeof stream?.getTracks === "function") {
+        for (const tr of stream.getTracks()) tr.stop();
+      }
+      return;
+    }
+    cameraStream = stream;
     cameraOpen.value = true;
+    await nextTick();
+    if (isUnmounted || mySession !== cameraSession) {
+      stopLocalCamera();
+      return;
+    }
     if (videoRef.value) {
-      videoRef.value.srcObject = cameraStream;
+      videoRef.value.srcObject = stream;
       await videoRef.value.play?.();
     }
   } catch {
-    cameraOpen.value = false;
-    localError.value = "Không mở được quyền camera trực tiếp. Bạn vẫn có thể chụp bằng Camera gốc điện thoại ngay bên dưới.";
+    if (typeof stream?.getTracks === "function") {
+      for (const tr of stream.getTracks()) tr.stop();
+    }
+    if (mySession === cameraSession && !isUnmounted) {
+      cameraStream = null;
+      cameraOpen.value = false;
+      localError.value = "Không mở được quyền camera trực tiếp. Bạn vẫn có thể chụp bằng Camera gốc điện thoại ngay bên dưới.";
+    }
   }
 }
 
@@ -320,10 +343,12 @@ function resetEverything() {
   clearLocalMirrorSummary();
   report.value = null;
   sentToHoiTu.value = false;
+  localError.value = "";
   bufferClearedNotice.value = "Đã xóa sạch ảnh tạm và tóm tắt khỏi phiên làm việc hiện tại.";
 }
 
 onBeforeUnmount(() => {
+  isUnmounted = true;
   clearAllLocalBuffers();
 });
 </script>
@@ -638,9 +663,9 @@ onBeforeUnmount(() => {
   font-size: 0.88rem;
 }
 .lsm-tab.is-active {
-  background: var(--read-accent, #8a5a2b);
-  border-color: var(--read-accent, #8a5a2b);
-  color: #fffdf9;
+  background: var(--read-btn-bg, #e5b74c);
+  border-color: var(--read-btn-bg, #e5b74c);
+  color: var(--read-btn-fg, #140f0a);
   font-weight: 600;
 }
 .lsm-btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
@@ -654,18 +679,18 @@ onBeforeUnmount(() => {
   gap: 6px;
 }
 .lsm-btn-primary {
-  background: var(--read-accent, #8a5a2b);
-  color: #fffdf9;
-  border: 1px solid var(--read-accent, #8a5a2b);
+  background: var(--read-btn-bg, #e5b74c);
+  color: var(--read-btn-fg, #140f0a);
+  border: 1px solid var(--read-btn-bg, #e5b74c);
   font-weight: 600;
 }
 .lsm-btn-ghost, .lsm-file-btn {
-  background: var(--read-bg-soft, #f6f1e8);
-  color: var(--read-text, #1f1b16);
-  border: 1px solid var(--read-border, rgba(31, 27, 22, 0.2));
+  background: var(--read-bg-soft, #16110d);
+  color: var(--read-text, #f0e6d5);
+  border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
 }
 .lsm-file-btn input[type="file"] { display: none; }
-.lsm-link-btn { background: none; border: none; color: var(--read-accent, #8a5a2b); text-decoration: underline; cursor: pointer; font-size: 0.84rem; }
+.lsm-link-btn { background: none; border: none; color: var(--read-accent, #e8be5a); text-decoration: underline; cursor: pointer; font-size: 0.84rem; }
 .lsm-stage-grid { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 14px; align-items: start; }
 .lsm-stage-box {
   position: relative;
@@ -673,8 +698,8 @@ onBeforeUnmount(() => {
   aspect-ratio: 3 / 4;
   border-radius: 10px;
   overflow: hidden;
-  border: 1px solid var(--read-border, rgba(31, 27, 22, 0.2));
-  background: var(--read-surface-alt, #f4efe6);
+  border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
+  background: var(--read-bg-soft, #16110d);
 }
 .lsm-canvas { width: 100%; height: 100%; object-fit: cover; display: block; }
 .lsm-overlay { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; }
@@ -710,22 +735,27 @@ onBeforeUnmount(() => {
   font-size: 0.8rem;
   cursor: pointer;
 }
-.lsm-chip.is-selected { background: var(--read-accent, #8a5a2b); color: #fffdf9; border-color: var(--read-accent, #8a5a2b); }
-.lsm-check { display: flex; align-items: center; gap: 6px; font-size: 0.84rem; color: var(--read-text, #1f1b16); }
+.lsm-chip.is-selected {
+  background: var(--read-btn-bg, #e5b74c);
+  color: var(--read-btn-fg, #140f0a);
+  border-color: var(--read-btn-bg, #e5b74c);
+  font-weight: 600;
+}
+.lsm-check { display: flex; align-items: center; gap: 6px; font-size: 0.84rem; color: var(--read-text, #f0e6d5); }
 .lsm-context-row {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   gap: 10px;
   margin-top: 12px;
   padding-top: 12px;
-  border-top: 1px solid var(--read-border, rgba(31, 27, 22, 0.12));
+  border-top: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
 }
 .lsm-action-bar { margin-top: 12px; }
 .lsm-camera-box { margin-bottom: 12px; }
-.lsm-video { width: 100%; max-width: 320px; border-radius: 10px; border: 1px solid var(--read-border, rgba(31, 27, 22, 0.2)); margin-bottom: 8px; }
-.lsm-mini-note { margin: 0; font-size: 0.83rem; color: var(--read-text-soft, #5c5347); line-height: 1.4; }
-.lsm-warn { margin: 6px 0; font-size: 0.84rem; color: #9a3412; }
-.lsm-ok { margin: 6px 0; font-size: 0.84rem; color: #166534; }
+.lsm-video { width: 100%; max-width: 320px; border-radius: 10px; border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21)); margin-bottom: 8px; }
+.lsm-mini-note { margin: 0; font-size: 0.83rem; color: var(--read-text-soft, #e0d2bc); line-height: 1.4; }
+.lsm-warn { margin: 6px 0; font-size: 0.84rem; color: var(--read-vermilion-text, var(--read-red, #f27e68)); }
+.lsm-ok { margin: 6px 0; font-size: 0.84rem; color: var(--read-green, #9ecbb3); }
 .lsm-report { display: grid; gap: 10px; margin-top: 12px; }
 .lsm-tier-card {
   background: var(--read-bg-soft, #f6f1e8);
