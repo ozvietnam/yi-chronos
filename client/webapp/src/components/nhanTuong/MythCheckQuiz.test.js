@@ -291,6 +291,7 @@ describe("MythCheckQuiz — tự kiểm nhanh 132 câu Nhân Tướng Học", ()
     expect(src).toContain("hình lao nhi bất hưu tắc quỵ");
     expect(src).toContain("cơ tim");
     expect(src).toContain("khuếch đại chính cảm xúc");
+    expect(src).not.toContain("triều đình");
 
     app.unmount();
     host.remove();
