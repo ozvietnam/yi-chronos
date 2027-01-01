@@ -132,8 +132,8 @@ describe("buildFormulaText", () => {
       AM
     );
     const text = buildFormulaText(state);
-    expect(text.upper).toMatch(/mod 8 = \d+/);
-    expect(text.lower).toMatch(/mod 8 = \d+/);
-    expect(text.moving).toMatch(/mod 6 = \d+/);
+    expect(text.upper).toMatch(/chia 8 lấy dư = \d+/);
+    expect(text.lower).toMatch(/chia 8 lấy dư = \d+/);
+    expect(text.moving).toMatch(/chia 6 lấy dư = \d+/);
   });
 });

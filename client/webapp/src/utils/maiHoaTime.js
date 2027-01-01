@@ -131,8 +131,8 @@ export function computeMaiHoaState(date, timeZone, amLich) {
  */
 export function buildFormulaText(state) {
   return {
-    upper: `(${state.yearNum} + ${state.monthNum} + ${state.dayNum}) mod 8 = ${state.upper}`,
-    lower: `(${state.yearNum} + ${state.monthNum} + ${state.dayNum} + ${state.hourNum}) mod 8 = ${state.lower}`,
-    moving: `(${state.yearNum} + ${state.monthNum} + ${state.dayNum} + ${state.hourNum}) mod 6 = ${state.moving}`
+    upper: `(${state.yearNum} + ${state.monthNum} + ${state.dayNum}) chia 8 lấy dư = ${state.upper}`,
+    lower: `(${state.yearNum} + ${state.monthNum} + ${state.dayNum} + ${state.hourNum}) chia 8 lấy dư = ${state.lower}`,
+    moving: `(${state.yearNum} + ${state.monthNum} + ${state.dayNum} + ${state.hourNum}) chia 6 lấy dư = ${state.moving}`
   };
 }

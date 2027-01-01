@@ -141,11 +141,11 @@ describe("HoangCucPanel", () => {
     expect(decodeURIComponent(img.getAttribute("src"))).toContain("gender=nữ");
   });
 
-  it("không nhân đôi biểu tượng 👤 khi activePerson mang nhãn URL Khách (từ URL) (YICHRONOS-344-P2-01)", async () => {
+  it("không nhân đôi biểu tượng 👤 khi activePerson mang nhãn Hồ sơ từ liên kết (YICHRONOS-344-P2-01)", async () => {
     const { persons, activePersonId } = await import("../stores/profileStore.js");
     persons.value = [{
       id: "hc-url-guest",
-      name: "👤 Khách (từ URL)",
+      name: "👤 Hồ sơ từ liên kết",
       birth_datetime_local: "1990-01-15T06:00",
       gender: "nam",
     }];
@@ -155,7 +155,8 @@ describe("HoangCucPanel", () => {
     app.mount(host);
     await flush();
     const me = host.querySelector(".hc-me")?.textContent || "";
-    expect(me).toContain("Khách (từ URL)");
+    expect(me).toContain("Hồ sơ từ liên kết");
+    expect(me).not.toContain("URL");
     expect(me).not.toContain("👤 👤");
     expect((me.match(/👤/g) || []).length).toBe(1);
   });

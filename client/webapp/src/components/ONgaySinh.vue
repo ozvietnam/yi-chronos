@@ -297,9 +297,11 @@ const ngayMax = computed(() => (loaiLich.value === "lunar" ? 30 : 31));
   color: var(--read-heading);
   cursor: pointer;
 }
-.ons-nhuan input {
+.ons-nhuan input[type="checkbox"] {
   width: 16px;
   height: 16px;
+  min-height: 0;
+  padding: 0;
   margin: 0;
   accent-color: var(--read-rule);
 }
@@ -369,9 +371,11 @@ const ngayMax = computed(() => (loaiLich.value === "lunar" ? 30 : 31));
   color: var(--read-text-soft);
   cursor: pointer;
 }
-.ons-no-hour input {
+.ons-no-hour input[type="checkbox"] {
   width: 16px;
   height: 16px;
+  min-height: 0;
+  padding: 0;
   margin: 0;
   accent-color: var(--read-rule);
 }
