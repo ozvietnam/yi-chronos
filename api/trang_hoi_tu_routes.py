@@ -288,6 +288,11 @@ def _attach_plain_tiers(out: dict[str, Any]) -> dict[str, Any]:
         result.get("overview") if isinstance(result.get("overview"), dict) else {},
         ("dominant_tempo_vi", "concordance_tie_note_vi", "nhan_tuong_note_vi"),
     )
+    if isinstance(overview.get("nhan_tuong_doi_chieu_15s"), dict):
+        overview["nhan_tuong_doi_chieu_15s"] = _sanitize_mapping_strings(
+            overview["nhan_tuong_doi_chieu_15s"],
+            ("tieu_de_15s", "nhan_trang_thai_vi", "hat_giong_luc_sinh_vi", "mot_cau_doi_chieu_15s", "mot_viec_hom_nay_vi"),
+        )
     result["overview"] = overview
 
     for top_key in ("adr0042_note", "paradigm_guard"):
@@ -329,7 +334,7 @@ def _attach_plain_tiers(out: dict[str, Any]) -> dict[str, Any]:
         tension_plain = "Dễ phân tâm trước nhiều luồng ý kiến trái chiều hoặc chờ đợi quá lâu trước khi bắt tay làm."
         action_now = "Rà soát lại lịch tuần, chốt một mốc kiểm tra rõ ràng và giữ thói quen làm việc sâu mỗi ngày."
 
-    if overview.get("concordance_tied"):
+    if overview.get("concordance_tied") is True:
         tension_plain = f"{tension_plain} Các góc nhìn hiện có sự khác biệt nhẹ nên rất cần tự đối chiếu với thực tế."
 
     # ── decisions/0054: Hình ảnh dễ liên tưởng (cặp Thiên nhiên + Đời sống hiện đại 2027) ──
@@ -414,10 +419,12 @@ def _attach_plain_tiers(out: dict[str, Any]) -> dict[str, Any]:
     day_clause = f" Gợi ý ngày thuận gần nhất: {top_day}." if top_day else ""
 
     hl_match = hl_raw.get("menh_hop_cach") if isinstance(hl_raw.get("menh_hop_cach"), str) else ""
-    if hl_match == "hop_cach":
-        hl_clause = " Nền dài hạn và nhịp ngắn hạn đang đồng pha, dễ gom lực vào một hướng rõ ràng."
+    if hl_match in ("khanh_tuong", "phu_quy"):
+        hl_clause = " Cấu trúc nền ban đầu có độ gắn kết cao, hợp gom lực đi sâu vào một hướng rõ ràng."
+    elif hl_match == "trung_binh":
+        hl_clause = " Cấu trúc nền ở mức cân đối vừa phải, tiến đều từng chặng sẽ chắc tay hơn đi vội."
     elif hl_match == "khong_hop_cach":
-        hl_clause = " Nền dài hạn và nhịp ngắn hạn chưa trùng pha hẳn, nên chia nhỏ từng bước thay vì đặt cược lớn."
+        hl_clause = " Cấu trúc nền có vài nét lệch pha, nên chia nhỏ mục tiêu và kiểm chứng thực tế từng bước."
     else:
         hl_clause = ""
 
@@ -427,8 +434,8 @@ def _attach_plain_tiers(out: dict[str, Any]) -> dict[str, Any]:
     if "t_query" in axes_active:
         if has_km_pattern:
             action_window_vi = (
-                "Câu hỏi bạn vừa đặt đã hiện tín hiệu rõ cho bước kiểm chứng đầu — hãy thử một bước nhỏ "
-                f"trong phạm vi kiểm soát rồi mở rộng sau.{hl_clause}{day_clause}"
+                "Câu hỏi bạn vừa đặt có dấu hiệu cần đọc kỹ cả mặt thuận lẫn vướng mắc — hãy thử một bước nhỏ "
+                f"trong phạm vi kiểm soát và rà kỹ rủi ro trước khi cam kết dài.{hl_clause}{day_clause}"
             )
         else:
             action_window_vi = (

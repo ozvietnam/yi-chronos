@@ -270,12 +270,17 @@ const plainDepth = computed(() => {
 
 const nhanTuongBridge = computed(() => {
   const b = report.value?.overview?.nhan_tuong_doi_chieu_15s;
-  if (!b || typeof b !== "object" || typeof b.mot_cau_doi_chieu_15s !== "string") return null;
+  if (!b || typeof b !== "object" || Array.isArray(b)) return null;
+  const cau = typeof b.mot_cau_doi_chieu_15s === "string" ? cleanNote(b.mot_cau_doi_chieu_15s) : "";
+  if (!cau) return null;
+  const tieuDeRaw = typeof b.tieu_de_15s === "string" ? cleanNote(b.tieu_de_15s) : "";
+  const nhanRaw = typeof b.nhan_trang_thai_vi === "string" ? cleanNote(b.nhan_trang_thai_vi) : "";
+  const viecRaw = typeof b.mot_viec_hom_nay_vi === "string" ? cleanNote(b.mot_viec_hom_nay_vi) : "";
   return {
-    tieu_de: cleanNote(b.tieu_de_15s || "Đối chiếu hôm nay với nền ban đầu"),
-    nhan: cleanNote(b.nhan_trang_thai_vi || ""),
-    cau: cleanNote(b.mot_cau_doi_chieu_15s),
-    viec: cleanNote(b.mot_viec_hom_nay_vi || ""),
+    tieu_de: tieuDeRaw || "Đối chiếu hôm nay với nền ban đầu",
+    nhan: nhanRaw,
+    cau,
+    viec: viecRaw,
   };
 });
 
@@ -622,8 +627,9 @@ function formatDateVi(iso) {
 }
 
 function formatTimestampVi(iso) {
+  if (typeof iso !== "string") return "";
   const d = formatDateVi(iso);
-  return d || String(iso || "").slice(0, 10);
+  return d || iso.slice(0, 10);
 }
 
 let lastPersonSig = "";
