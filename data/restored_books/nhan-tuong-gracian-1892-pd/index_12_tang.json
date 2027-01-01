@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-gracian-1892-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 châm ngôn cốt lõi từ The Art of Worldly Wisdom (Baltasar Gracián, Joseph Jacobs dịch 1892) về trung dung, buông việc thừa, suy kỹ làm gọn, để yên lắng dịu, tiết lời và không khóa ấn tượng đầu tiên.",
+  "monographs": [
+    {
+      "slug": "gr-01-trung-dung-khong-cuc-doan",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Bậc hiền triết thu gọn mọi đức tính về con đường trung dung",
+      "title_zh": "Maxim XXXII · Golden Mean",
+      "primary_source_url": "https://archive.org/details/artworldlywisdo00jacogoog",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "A sage once reduced all virtue to the golden mean.",
+      "summary_vi": "Châm ngôn XXXII nhắc người đọc tướng lẫn người giao tiếp tránh mọi sự thái quá: quá lạnh lùng gây xa cách, quá ồn ào dễ mệt mỏi. Giữ điểm giữa êm ái giúp Tình thái thoáng nhẹ và bền lâu.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu châm ngôn triết học sống phạm vi công cộng (Baltasar Gracián, Joseph Jacobs dịch, London: Macmillan & Co., 1892, Internet Archive). Chỉ dùng để tự quán sát nghệ thuật tiết lời, lắng dịu cảm xúc, giữ chừng mực và tránh kết luận vội từ ấn tượng đầu tiên — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Trung dung là sự cân bằng linh hoạt theo hoàn cảnh, không phải né tránh quyết định.",
+      "author_context": {
+        "era_vi": "Tây Ban Nha thế kỷ XVII — bản dịch tiếng Anh của Joseph Jacobs (London: Macmillan & Co., tháng 10/1892 · Internet Archive)",
+        "authors_vi": "Baltasar Gracián (Joseph Jacobs dịch — The Art of Worldly Wisdom)",
+        "foundational_axioms_vi": "Đừng đẩy mọi điều tới cực đoan; đừng khuấy nước đục khi nó cần lắng yên; luôn có thể nói thêm một câu nhưng chẳng bao giờ rút lại được lời đã buông, và đừng vội tin ngay ấn tượng đầu tiên.",
+        "polemical_target_vi": "Thói vội vàng hấp tấp, nói trước nghĩ sau, can thiệp quá mức khiến chuyện rối thêm và phán đoán người khác chỉ qua lời kể hay vẻ ngoài ban đầu."
+      }
+    },
+    {
+      "slug": "gr-02-buong-viec-thua-giu-suc",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Bận rộn với việc không liên quan còn tệ hơn không làm gì",
+      "title_zh": "Maxim XXXIII · Know how to Withdraw",
+      "primary_source_url": "https://archive.org/details/artworldlywisdo00jacogoog",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "To be occupied in what does not concern you is worse than doing nothing.",
+      "summary_vi": "Cùng châm ngôn này, Gracián nhấn mạnh điều độ khôn ngoan giữ gìn thiện cảm dài lâu: rút khỏi chuyện thị phi và việc ngoài tầm tay là cách trực tiếp bảo vệ Khí sắc và năng lượng mỗi ngày.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu châm ngôn triết học sống phạm vi công cộng (Baltasar Gracián, Joseph Jacobs dịch, London: Macmillan & Co., 1892, Internet Archive). Chỉ dùng để tự quán sát nghệ thuật tiết lời, lắng dịu cảm xúc, giữ chừng mực và tránh kết luận vội từ ấn tượng đầu tiên — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Biết dừng chuyện dư thừa vẫn đi cùng tinh thần sẵn sàng giúp đỡ người thân khi thực sự cần.",
+      "author_context": {
+        "era_vi": "Tây Ban Nha thế kỷ XVII — bản dịch tiếng Anh của Joseph Jacobs (London: Macmillan & Co., tháng 10/1892 · Internet Archive)",
+        "authors_vi": "Baltasar Gracián (Joseph Jacobs dịch — The Art of Worldly Wisdom)",
+        "foundational_axioms_vi": "Đừng đẩy mọi điều tới cực đoan; đừng khuấy nước đục khi nó cần lắng yên; luôn có thể nói thêm một câu nhưng chẳng bao giờ rút lại được lời đã buông, và đừng vội tin ngay ấn tượng đầu tiên.",
+        "polemical_target_vi": "Thói vội vàng hấp tấp, nói trước nghĩ sau, can thiệp quá mức khiến chuyện rối thêm và phán đoán người khác chỉ qua lời kể hay vẻ ngoài ban đầu."
+      }
+    },
+    {
+      "slug": "gr-03-nghi-ky-lam-nhanh",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Suy nghĩ chậm rãi sáng tỏ, hành động gọn gàng đúng lúc",
+      "title_zh": "Maxim LIII · Diligent and Intelligent",
+      "primary_source_url": "https://archive.org/details/artworldlywisdo00jacogoog",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Diligence promptly executes what intelligence slowly excogitates.",
+      "summary_vi": "Gặp lại nhịp tích thiện thành đức và chuyên nhất Á Đông: sự hấp tấp khiến gương mặt dễ căng cứng và hay mắc lỗi vặt; dành thời gian nhìn kỹ trước khi ra tay nuôi hẳn tầng Thần cốt điềm tĩnh.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu châm ngôn triết học sống phạm vi công cộng (Baltasar Gracián, Joseph Jacobs dịch, London: Macmillan & Co., 1892, Internet Archive). Chỉ dùng để tự quán sát nghệ thuật tiết lời, lắng dịu cảm xúc, giữ chừng mực và tránh kết luận vội từ ấn tượng đầu tiên — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Suy xét kỹ khác với trì hoãn kéo dài; cân nhắc xong thì làm ngay gọn nhẹ.",
+      "author_context": {
+        "era_vi": "Tây Ban Nha thế kỷ XVII — bản dịch tiếng Anh của Joseph Jacobs (London: Macmillan & Co., tháng 10/1892 · Internet Archive)",
+        "authors_vi": "Baltasar Gracián (Joseph Jacobs dịch — The Art of Worldly Wisdom)",
+        "foundational_axioms_vi": "Đừng đẩy mọi điều tới cực đoan; đừng khuấy nước đục khi nó cần lắng yên; luôn có thể nói thêm một câu nhưng chẳng bao giờ rút lại được lời đã buông, và đừng vội tin ngay ấn tượng đầu tiên.",
+        "polemical_target_vi": "Thói vội vàng hấp tấp, nói trước nghĩ sau, can thiệp quá mức khiến chuyện rối thêm và phán đoán người khác chỉ qua lời kể hay vẻ ngoài ban đầu."
+      }
+    },
+    {
+      "slug": "gr-04-de-nuoc-duc-tu-lang-trong",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Suối vẩn đục không trong nhờ khuấy thêm, mà nhờ để yên lắng xuống",
+      "title_zh": "Maxim CXXXVIII · Letting Things Alone",
+      "primary_source_url": "https://archive.org/details/artworldlywisdo00jacogoog",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "A fountain gets muddy with but little stirring up, and does not get clear by our meddling with it but by our leaving it alone.",
+      "summary_vi": "Một trong những ẩn dụ sâu nhất của sách, vang vọng thẳng về Trang Tử · Đức Sung Phù: khi một cuộc tranh cãi hay cơn mệt vừa nổi lên, nói thêm càng đục; lùi lại nghỉ một nhịp yên tĩnh giúp cả hai bên sáng trở lại.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu châm ngôn triết học sống phạm vi công cộng (Baltasar Gracián, Joseph Jacobs dịch, London: Macmillan & Co., 1892, Internet Archive). Chỉ dùng để tự quán sát nghệ thuật tiết lời, lắng dịu cảm xúc, giữ chừng mực và tránh kết luận vội từ ấn tượng đầu tiên — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tạm lùi để lắng dịu không đồng nghĩa trốn tránh; khi tâm trong hãy quay lại giải quyết công bằng.",
+      "author_context": {
+        "era_vi": "Tây Ban Nha thế kỷ XVII — bản dịch tiếng Anh của Joseph Jacobs (London: Macmillan & Co., tháng 10/1892 · Internet Archive)",
+        "authors_vi": "Baltasar Gracián (Joseph Jacobs dịch — The Art of Worldly Wisdom)",
+        "foundational_axioms_vi": "Đừng đẩy mọi điều tới cực đoan; đừng khuấy nước đục khi nó cần lắng yên; luôn có thể nói thêm một câu nhưng chẳng bao giờ rút lại được lời đã buông, và đừng vội tin ngay ấn tượng đầu tiên.",
+        "polemical_target_vi": "Thói vội vàng hấp tấp, nói trước nghĩ sau, can thiệp quá mức khiến chuyện rối thêm và phán đoán người khác chỉ qua lời kể hay vẻ ngoài ban đầu."
+      }
+    },
+    {
+      "slug": "gr-05-can-trong-tung-loi-noi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Luôn còn dịp để nói thêm một câu, chẳng bao giờ rút lại được lời đã buông",
+      "title_zh": "Maxim CLX · Careful in Speaking",
+      "primary_source_url": "https://archive.org/details/artworldlywisdo00jacogoog",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "There is always time to add a word, never to withdraw one.",
+      "summary_vi": "Câu nói súc tích cô đọng trọn vẹn Âm chủ liễm (音主斂): một lời buông vội lúc mệt mỏi hay khi vội đánh giá ngoại hình ai đó khó mà xóa sạch khỏi ký ức người nghe.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu châm ngôn triết học sống phạm vi công cộng (Baltasar Gracián, Joseph Jacobs dịch, London: Macmillan & Co., 1892, Internet Archive). Chỉ dùng để tự quán sát nghệ thuật tiết lời, lắng dịu cảm xúc, giữ chừng mực và tránh kết luận vội từ ấn tượng đầu tiên — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Chân thành thừa nhận khi lỡ lời vẫn luôn giúp hàn gắn thiện cảm tốt hơn cố biện minh.",
+      "author_context": {
+        "era_vi": "Tây Ban Nha thế kỷ XVII — bản dịch tiếng Anh của Joseph Jacobs (London: Macmillan & Co., tháng 10/1892 · Internet Archive)",
+        "authors_vi": "Baltasar Gracián (Joseph Jacobs dịch — The Art of Worldly Wisdom)",
+        "foundational_axioms_vi": "Đừng đẩy mọi điều tới cực đoan; đừng khuấy nước đục khi nó cần lắng yên; luôn có thể nói thêm một câu nhưng chẳng bao giờ rút lại được lời đã buông, và đừng vội tin ngay ấn tượng đầu tiên.",
+        "polemical_target_vi": "Thói vội vàng hấp tấp, nói trước nghĩ sau, can thiệp quá mức khiến chuyện rối thêm và phán đoán người khác chỉ qua lời kể hay vẻ ngoài ban đầu."
+      }
+    },
+    {
+      "slug": "gr-06-khong-ket-luan-an-tuong-dau",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Đừng khóa chặt tâm trí vào ngay ấn tượng hay lời kể đầu tiên",
+      "title_zh": "Maxim CCXXVII · First Impressions",
+      "primary_source_url": "https://archive.org/details/artworldlywisdo00jacogoog",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "We should neither satisfy our will with the first object nor our mind with the first proposition : for that were superficial.",
+      "summary_vi": "Câu kết của cặp thứ 40 — CỘT MỐC LỊCH SỬ 80/80 ẤN PHẨM, song hành hoàn hảo với bất nghịch trá, bất ức bất tín của Luận Ngữ · Hiến Vấn (#79) và tầng cao nhất Tâm & Ngôn hành: đừng bao giờ khóa định kiến về ai chỉ sau một bức ảnh, một lần gặp hay một lời đồn đầu tiên.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu châm ngôn triết học sống phạm vi công cộng (Baltasar Gracián, Joseph Jacobs dịch, London: Macmillan & Co., 1892, Internet Archive). Chỉ dùng để tự quán sát nghệ thuật tiết lời, lắng dịu cảm xúc, giữ chừng mực và tránh kết luận vội từ ấn tượng đầu tiên — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu châm ngôn văn hóa phạm vi công cộng phục vụ tự quán sát; không thay chẩn đoán y khoa.",
+      "author_context": {
+        "era_vi": "Tây Ban Nha thế kỷ XVII — bản dịch tiếng Anh của Joseph Jacobs (London: Macmillan & Co., tháng 10/1892 · Internet Archive)",
+        "authors_vi": "Baltasar Gracián (Joseph Jacobs dịch — The Art of Worldly Wisdom)",
+        "foundational_axioms_vi": "Đừng đẩy mọi điều tới cực đoan; đừng khuấy nước đục khi nó cần lắng yên; luôn có thể nói thêm một câu nhưng chẳng bao giờ rút lại được lời đã buông, và đừng vội tin ngay ấn tượng đầu tiên.",
+        "polemical_target_vi": "Thói vội vàng hấp tấp, nói trước nghĩ sau, can thiệp quá mức khiến chuyện rối thêm và phán đoán người khác chỉ qua lời kể hay vẻ ngoài ban đầu."
+      }
+    }
+  ]
+}

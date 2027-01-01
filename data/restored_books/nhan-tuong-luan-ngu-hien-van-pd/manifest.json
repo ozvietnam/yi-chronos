@@ -1,0 +1,21 @@
+{
+  "book_id": "nhan-tuong-luan-ngu-hien-van-pd",
+  "title_vi": "Luận Ngữ · Hiến Vấn",
+  "title_orig": "論語 · 憲問第十四",
+  "author": "Khổng Tử & môn đệ (Hiến Vấn · Song ngữ Hán–Việt)",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "zh",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-luan-ngu-hien-van-v1.0.pdf",
+  "sources_http_200": [
+    "https://zh.wikisource.org/w/index.php?oldid=12969978"
+  ],
+  "monograph_count": 6,
+  "total_pages": 8,
+  "pdf_pages": 8,
+  "pdf_bytes": 335371,
+  "chars": 5022
+}
