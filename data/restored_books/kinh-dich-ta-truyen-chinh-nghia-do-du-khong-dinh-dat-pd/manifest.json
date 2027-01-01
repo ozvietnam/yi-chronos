@@ -7,7 +7,7 @@
   "era_vi": "Xuân Thu (Tả Khưu Minh) – Tây Tấn (Đỗ Dự) – Đường (Lục Đức Minh, Khổng Dĩnh Đạt) – Thanh (Trần Hạo) · Bản Khâm Định Tứ Khố Toàn Thư",
   "school": "chu_dich",
   "subject_id": "kinh_dich",
-  "source_edition": "Xuân Thu Tả Truyện Chính Nghĩa (Khâm Định Tứ Khố Toàn Thư · Kinh Bộ Xuân Thu Loại · 5 Ngự Chế, Chính Nghĩa Tự, Đỗ Tự, Truyền Thuật Nhân, Mục Lục, Nguyên Mục, Hậu Tự, 60 Quyển Chính Văn & 63 Thiên Khảo Chứng cùng Bạt Ngữ Trần Hạo)",
+  "source_edition": "Xuân Thu Tả Truyện Chính Nghĩa (Khâm Định Tứ Khố Toàn Thư · Kinh Bộ Xuân Thu Loại · 5 Ngự Chế, Chính Nghĩa Tự, Đỗ Tự, Truyền Thuật Nhân, Mục Lục kiêm Đề Yếu, Nguyên Mục, Hậu Tự, 60 Quyển Chính Văn & 63 Thiên Khảo Chứng cùng Bạt Ngữ Trần Hạo)",
   "source_license_spdx": "PUBLIC-DOMAIN",
   "public_domain": true,
   "maturity_rung": "NAC_4_XUAT_BAN",
@@ -20,6 +20,6 @@
     1,
     10
   ],
-  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Xuân Thu Tả Truyện Chính Nghĩa trên Khâm Định Tứ Khố Toàn Thư (135 phần chuẩn gồm 11 phần Thủ Quyển – Hậu Tự, 60 quyển chính văn từ Ẩn Công Nguyên Niên tới Ai Công thứ 27, 63 thiên Khảo Chứng và Bạt Ngữ Trần Hạo): đạt 143.068 dòng sạch, 1.280.828 ký tự thô / 1.272.333 bỏ thẻ / 1.129.125 ký tự không khoảng trắng, 1.073.354 chữ Hán chuẩn (1.067.771 thông dụng, 3.333 Mở rộng A, 1.736 B, 514 C–F, cộng 1 ký tự tương thích CJK tại Q.28), 622 lượt 55 ký hiệu bản khắc (dẫn đầu 3271 Huyễn x363), 58 ô vuông khuyết chữ, 37 ký hiệu Quẻ Kép và 6 ký hiệu Đơn Quái. Tủ sách Kinh Dịch & Triết học.",
-  "bytes_utf8": 21835
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Xuân Thu Tả Truyện Chính Nghĩa trên Khâm Định Tứ Khố Toàn Thư (135 phần chuẩn gồm 11 phần Thủ Quyển – Hậu Tự, 60 quyển chính văn từ Ẩn Công Nguyên Niên tới Ai Công thứ 27, 63 thiên Khảo Chứng và Bạt Ngữ Trần Hạo): đạt 143.068 dòng sạch, 1.280.828 ký tự thô / 1.272.333 bỏ thẻ / 1.129.125 ký tự không khoảng trắng, 1.073.354 chữ Hán chuẩn (1.067.771 thông dụng, 3.333 Mở rộng A, 1.736 B, 514 C–F, cộng 1 ký tự Hán cổ dạng tương thích tại Q.28), 622 lượt 55 ký hiệu bản khắc (dẫn đầu 3271 Huyễn x363), 58 ô vuông khuyết chữ, 37 ký hiệu Quẻ Kép và 6 ký hiệu Đơn Quái. Tủ sách Kinh Dịch & Triết học.",
+  "bytes_utf8": 23877
 }

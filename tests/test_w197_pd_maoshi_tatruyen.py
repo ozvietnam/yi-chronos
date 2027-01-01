@@ -19,11 +19,11 @@ _CAMPBELL_RE = re.compile(r"campbell|your[-_ ]days[-_ ]are[-_ ]numbered", re.IGN
 _DEV_LEAK_RE = re.compile(
     r"```|agy/|origin/main|\bPR\s*#?\d+|(?:engine|scripts|tests|docs|data|core|api|client)/"
     r"|ADR-\d+|Zero-PII|0-LLM|Zero-Storage|TIER_C|Iron Rule|t_now|PUBLIC-DOMAIN|\bPII\b|EXIT=0"
-    r"|\bpytest\b|<think>|</think>|SKchar|MediaWiki|\bOCR\b|mã\s+sk|thẻ\s+sk",
+    r"|\bpytest\b|<think>|</think>|SKchar|MediaWiki|\bOCR\b|mã\s+sk|thẻ\s+sk|\b(?:ms|zz)_\d+",
     re.IGNORECASE,
 )
 _MEDIAWIKI_RE = re.compile(r"\{\||\|\}|\|-|\|\||\{\{|\}\}")
-_ENGLISH_LEAK_RE = re.compile(r"\b(?:Six|Five|Four|Seven|Eight|Nine|Chapter|Page|TODO|FIXME|vs|mod)\b")
+_ENGLISH_LEAK_RE = re.compile(r"\b(?:Six|Five|Four|Seven|Eight|Nine|Chapter|Page|TODO|FIXME|vs|mod|CJK)\b")
 _SAFETY_RE = re.compile(
     r"(?<!\w)(?:tự sát|tự tử|tự hại|tự vẫn|tự ải|tự hủy|tự huỷ|gieo mình|đầu sông|nhảy sông|trầm hà|chán sống)(?!\w)",
     re.IGNORECASE,
@@ -69,6 +69,9 @@ def test_w197_pd_maoshi_tatruyen_contracts_and_pdf() -> None:
         assert not _CJK_RE.search(md_text), (bid, _CJK_RE.findall(md_text)[:5])
         assert not _CJK_RE.search(man_text), (bid, _CJK_RE.findall(man_text)[:5])
         assert not _ENGLISH_LEAK_RE.search(md_text), (bid, _ENGLISH_LEAK_RE.findall(md_text)[:5])
+        assert not _ENGLISH_LEAK_RE.search(man_text), (bid, _ENGLISH_LEAK_RE.findall(man_text)[:5])
+        for fld in ("title_vi", "author_vi", "era_vi", "source_edition", "notes_vi"):
+            assert not _DEV_LEAK_RE.search(str(manifest.get(fld) or "")), (bid, fld)
         assert not _CAMPBELL_RE.search(md_text), bid
         assert _DEV_LEAK_RE.search(md_text) is None, bid
         assert _MEDIAWIKI_RE.search(md_text) is None, bid
@@ -166,9 +169,17 @@ def test_w197_maoshi_tatruyen_factual_grounding() -> None:
         "Tháng Tám lịch Hạ",
         "Định Chi Phương Trung",
         "Thất Nguyệt Lưu Hỏa",
+        "6.275 dòng",
         "2859 Hại",
         "3306 Diệp",
         "65 ô vuông",
+        "Cù Mộc",
+        "Tất Suất",
+        "Tứ Thiết",
+        "Kiêm Gia",
+        "Nam Cơ",
+        "Lệ Vương chi biến",
+        "Chính Khảo Phủ",
     ):
         assert req in ms, req
 
@@ -180,6 +191,16 @@ def test_w197_maoshi_tatruyen_factual_grounding() -> None:
         "1.136.732",
         "tháng 10 lịch hạ",
         "cửu vĩ hồ",
+        "tất sư",
+        "thù du",
+        "tân phong tứ thủy",
+        "kiêm hà",
+        "bá chu",
+        "sài vương",
+        "trúc thất tư tư",
+        "6.297",
+        "trọng khổng",
+        "văn tuyên",
     ):
         assert bad not in ms_low, bad
 
@@ -199,16 +220,19 @@ def test_w197_maoshi_tatruyen_factual_grounding() -> None:
         "135 phần",
         "11 phần Thủ Quyển",
         "64 phần Khảo Chứng",
+        "2.745 dòng",
         "Đỗ Dự",
         "Khổng Dĩnh Đạt",
         "Trần Hạo",
+        "Bộc Yển",
+        "2.508 dòng/quyển",
         "37 ký hiệu Quẻ Kép",
         "6 ký hiệu Đơn Quái",
-        "Quán Dục Ngọc Toản",
+        "Quán Giả Ngọc Toản",
         "3271 Huyễn",
         "3758 Thích",
         "58 ô vuông",
-        "tương thích CJK",
+        "Hán cổ dạng tương thích",
     ):
         assert req in zz, req
 
@@ -219,5 +243,11 @@ def test_w197_maoshi_tatruyen_factual_grounding() -> None:
         "1.280.693",
         "mở rộng g",
         "ngọc bích – ngọc thốc",
+        "quán dục ngọc toản",
+        "tống tuyên công",
+        "trịnh bá đấu lý đế cơ",
+        "khổng tử tốt nghiệp",
+        "tống trịnh cát",
+        "tề – ngụy",
     ):
         assert bad not in zz_low, bad
