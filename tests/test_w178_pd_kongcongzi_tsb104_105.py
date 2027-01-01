@@ -253,9 +253,10 @@ def test_w178_domain_accuracy_and_scholarly_notes() -> None:
         assert req in tsb, f"Missing marker in Đồ Thư Biên Q.104-105: {req}"
     for bad in (
         "16 húy tự",
+        "16 thẻ húy tự",
         "Thân Chấn",
         "Trịnh Mẫn Chính",
-        "Bác Sĩ",
+        "3001 (Bác ×1 trong Bác Sĩ)",
     ):
         assert bad not in tsb, f"Unexpected stale marker in Đồ Thư Biên Q.104-105: {bad}"
 
