@@ -600,4 +600,39 @@ describe("ThanSoPanel — P0 UI, Việt hóa & token --read-*", () => {
       Object.defineProperty(navigator, "clipboard", { configurable: true, value: origClip });
     }
   });
+
+  it("hiển thị Cặp Hình Tượng Kép (decisions/0054) cho đủ 12 Số Đường Đời và cấm ngôn từ đoán vận", async () => {
+    const { THAN_SO_HINH_TUONG, layHinhTuongThanSo } = await import("../lib/thanSoHinhTuong.js");
+    const keys = Object.keys(THAN_SO_HINH_TUONG).map(Number);
+    expect(keys.sort((a, b) => a - b)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 22, 33]);
+    for (const num of keys) {
+      const item = layHinhTuongThanSo(num);
+      expect(item?.thien_nhien.length).toBeGreaterThan(10);
+      expect(item?.doi_song_2027.length).toBeGreaterThan(10);
+      expect(item?.cam_lai.length).toBeGreaterThan(10);
+      const text = `${item.nhan} ${item.thien_nhien} ${item.doi_song_2027} ${item.cam_lai}`.toLowerCase();
+      expect(text).not.toMatch(/chắc chắn sẽ|đại gia|giàu sang|nghiệp chướng|chết chóc|tai họa|đoán vận/);
+    }
+    expect(layHinhTuongThanSo(99)).toBeNull();
+    expect(layHinhTuongThanSo(NaN)).toBeNull();
+
+    await dung();
+    const nameInput = host.querySelector('.ts-form input[type="text"]');
+    const dateInput = host.querySelector('.ts-form input[type="date"]');
+    nameInput.value = "Nguyễn Văn An";
+    nameInput.dispatchEvent(new Event("input"));
+    dateInput.value = "1990-05-15";
+    dateInput.dispatchEvent(new Event("input"));
+    await nextTick();
+    host.querySelector(".ts-form").dispatchEvent(new Event("submit", { cancelable: true }));
+    await cho();
+
+    const card = host.querySelector('[data-test="than-so-dual-imagery"]');
+    expect(card).toBeTruthy();
+    expect(card.textContent).toContain("Người truyền cảm hứng");
+    expect(card.textContent).toContain("Thiên nhiên:");
+    expect(card.textContent).toContain("Đời sống 2027:");
+    expect(card.textContent).toContain("Cách giữ nhịp:");
+    expect(host.innerHTML.toLowerCase()).not.toMatch(/#6366f1|#8b5cf6|#a855f7|#7c3aed|#c4b5fd/);
+  });
 });

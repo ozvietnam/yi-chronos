@@ -2,6 +2,7 @@
 import { ref, onMounted, watch, computed } from "vue";
 import { castThanSo, thanSoReportPdf, thanSoGlossary, thanSoCompatibility, thanSoCompatibilityPdf } from "../lib/api.js";
 import { loiDeHieu } from "../lib/loiDeHieu.js";
+import { layHinhTuongThanSo } from "../lib/thanSoHinhTuong.js";
 import { URL_DRIVEN_PERSON_NAME } from "../composables/useBirthShare.js";
 import { activePerson } from "../stores/userDataStore.js";
 import ActivePersonBar from "./ActivePersonBar.vue";
@@ -71,6 +72,7 @@ const glossaryEntry = computed(() => {
 });
 
 const lifePathCore = computed(() => result.value?.core?.life_path || null);
+const lifePathImagery = computed(() => layHinhTuongThanSo(lifePathCore.value?.value));
 const otherCore = computed(() =>
   CORE_ORDER.filter(([key]) => key !== "life_path").map(([key, label]) => ({
     key,
@@ -408,6 +410,14 @@ const ARC = {
           <p class="ts-hero-label">Số Đường Đời</p>
           <p class="ts-hero-arch">{{ result.reading.core.life_path?.archetype_vi }}</p>
           <p v-if="lifePathPlain" class="ts-hero-plain">{{ lifePathPlain }}</p>
+          <div v-if="lifePathImagery" class="ts-dual-imagery" data-test="than-so-dual-imagery">
+            <p class="ts-dual-kicker">Hình ảnh dễ liên tưởng · {{ lifePathImagery.nhan }}</p>
+            <div class="ts-dual-grid">
+              <p><strong>Thiên nhiên:</strong> {{ lifePathImagery.thien_nhien }}</p>
+              <p><strong>Đời sống 2027:</strong> {{ lifePathImagery.doi_song_2027 }}</p>
+            </div>
+            <p class="ts-dual-lai"><strong>Cách giữ nhịp:</strong> {{ lifePathImagery.cam_lai }}</p>
+          </div>
           <p class="ts-hero-name">{{ result.input.name_raw }} · {{ result.input.birth_date }}</p>
           <p v-if="lifePathCore.karmic_debt" class="ts-kd">{{ karmicShort(lifePathCore.karmic_debt) }}</p>
           <p class="ts-meta" data-test="lp-200y-base-rate">
@@ -1330,6 +1340,37 @@ const ARC = {
   margin: 0.3rem 0 0;
   font-size: 0.78rem;
   color: var(--read-text-dim);
+}
+.ts-dual-imagery {
+  margin: 0.75rem 0 0.25rem;
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  border: 1px solid var(--read-border);
+  border-left: 3px solid var(--ts-gold-soft, var(--read-rule));
+  background: var(--read-bg-soft);
+}
+.ts-dual-kicker {
+  margin: 0 0 0.4rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--ts-gold-soft, var(--read-heading));
+}
+.ts-dual-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.45rem 1rem;
+}
+.ts-dual-imagery p {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--read-text-soft);
+}
+.ts-dual-imagery .ts-dual-lai {
+  margin-top: 0.45rem;
+  color: var(--read-text);
 }
 .ts-fold-quiet {
   background: transparent;
