@@ -12,7 +12,7 @@ _CAM_PHAN_DOAN = re.compile(r"(?<!\w)(?:sẽ|chắc chắn|nhất định|chết
 
 def test_lo_6_dinh_ly_goc_du_khuon_5_tang_va_sach_giong() -> None:
     ds = doc_dinh_ly_goc()
-    assert len(ds) == 18
+    assert len(ds) == 24
     ids = {d["id"] for d in ds}
     assert {
         "khoi_viet_ky",
@@ -33,6 +33,12 @@ def test_lo_6_dinh_ly_goc_du_khuon_5_tang_va_sach_giong() -> None:
         "thien_ma",
         "phu_mau_dien_trach",
         "dong_am_tu_thien",
+        "dao_hong_duyen_canh",
+        "co_nguyet_dong_luong",
+        "cu_nhat_ngon_tu",
+        "tham_liem_kiem_soat",
+        "phuc_duc_quan_loc",
+        "giai_than_thao_nut",
     } == ids
     for d in ds:
         assert d["ten"] and len(d["tom_tat_doi_thuong"]) >= 25
@@ -84,6 +90,6 @@ def test_dinh_ly_goc_uu_tien_embedded_data_va_chong_mutate_cache(tmp_path, monke
     monkeypatch.setattr(dp, "PROJECT_ROOT", tmp_path)
 
     ds = dlg.doc_dinh_ly_goc()
-    assert len(ds) == 18
+    assert len(ds) == 24
     ds[0]["ten"] = "BI_SUA"
     assert dlg.doc_dinh_ly_goc()[0]["ten"] != "BI_SUA"
