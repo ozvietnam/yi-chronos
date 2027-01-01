@@ -103,80 +103,91 @@ def compute_dau_quan_for_months(
     return out
 
 
-# Interpretation per palace (Q3 p0148 + p0157)
+# Diễn giải theo cung — viết theo lối đồng dạng, không đoán định hay hù dọa (tham chiếu Toàn Thư Q3 nội bộ)
+_DAU_QUAN_SOURCE_LABEL = "Tử Vi Đẩu Số Toàn Thư"
+_PALACE_DISPLAY_MAP = {"Nô Bộc": "Cộng sự"}
+_PALACE_LOOKUP_ALIAS = {"Cộng sự": "Nô Bộc"}
+
 DAU_QUAN_PALACE_INTERP = {
     "Mệnh": {
         "if_cat": "Đẩu Quân quá Mệnh + cát → toàn cảnh năm/tháng tài quan vượng, hành sự thuận lợi.",
         "if_hung": "Đẩu Quân quá Mệnh + hung → bản thân nhiều áp lực, sức khỏe / tâm trạng cần giữ.",
-        "source": "Q3 p0157",
+        "source": _DAU_QUAN_SOURCE_LABEL,
     },
     "Huynh Đệ": {
         "if_cat": "Đẩu Quân quá Huynh Đệ + cát → anh em / cộng sự hỗ trợ tốt.",
-        "if_hung": "Đẩu Quân quá Huynh Đệ + hung → đề phòng xung đột anh em / partner.",
-        "source": "Q3 p0157",
+        "if_hung": "Đẩu Quân quá Huynh Đệ + hung → dễ lệch nhịp với anh em hoặc người đồng hành; nên trao đổi rõ ràng.",
+        "source": _DAU_QUAN_SOURCE_LABEL,
     },
     "Phu Thê": {
         "if_cat": "Đẩu Quân quá Phu Thê + cát → tình cảm hài hòa, gặp người tốt.",
         "if_hung": "Đẩu Quân quá Phu Thê + hung → quan hệ căng thẳng, cần kiên nhẫn.",
-        "source": "Q3 p0157",
+        "source": _DAU_QUAN_SOURCE_LABEL,
     },
     "Tử Tức": {
-        "if_cat": "Đẩu Quân quá Tử Tức + cát → con cái xương thịnh, hỉ sự sinh con.",
-        "if_hung": "Đẩu Quân quá Tử Tức + hung → con cái hình khắc, hoặc tử phá gia. (Q3 p0148)",
-        "source": "Q3 p0148",
+        "if_cat": "Đẩu Quân quá Tử Tức + cát → chuyện con cái và sinh hoạt gia đình dễ thuận hòa, có thêm niềm vui.",
+        "if_hung": "Đẩu Quân quá Tử Tức + hung → chuyện con cái hoặc chi tiêu gia đình dễ phát sinh áp lực; nên lắng nghe, giữ bình tĩnh và sắp xếp kế hoạch rõ ràng.",
+        "source": _DAU_QUAN_SOURCE_LABEL,
     },
     "Tài Bạch": {
         "if_cat": "Đẩu Quân quá Tài Bạch + cát → tài lộc vượng, có ngoại tài.",
         "if_hung": "Đẩu Quân quá Tài Bạch + hung → hao tài, thận trọng đầu tư.",
-        "source": "Q3 p0157",
+        "source": _DAU_QUAN_SOURCE_LABEL,
     },
     "Tật Ách": {
         "if_cat": "Đẩu Quân quá Tật Ách + cát → sức khỏe vượng.",
         "if_hung": "Đẩu Quân quá Tật Ách + hung → đề phòng bệnh tật, kiểm tra y tế.",
-        "source": "Q3 p0157",
+        "source": _DAU_QUAN_SOURCE_LABEL,
     },
     "Thiên Di": {
         "if_cat": "Đẩu Quân quá Thiên Di + cát → đi xa có lợi, gặp quý nhân ngoại địa.",
         "if_hung": "Đẩu Quân quá Thiên Di + hung → đi xa không lợi, ở nhà tốt hơn.",
-        "source": "Q3 p0157",
+        "source": _DAU_QUAN_SOURCE_LABEL,
     },
     "Nô Bộc": {
-        "if_cat": "Đẩu Quân quá Nô Bộc + cát → bạn bè / nhân viên hỗ trợ.",
-        "if_hung": "Đẩu Quân quá Nô Bộc + hung → cảnh giác kẻ tiểu nhân.",
-        "source": "Q3 p0157",
+        "if_cat": "Đẩu Quân quá Cộng sự + cát → bạn bè, đồng nghiệp và người cùng làm dễ hỗ trợ tốt.",
+        "if_hung": "Đẩu Quân quá Cộng sự + hung → dễ phát sinh hiểu lầm hoặc lệch nhịp trong phối hợp; nên giữ ranh giới và trao đổi rõ ràng.",
+        "source": _DAU_QUAN_SOURCE_LABEL,
     },
     "Quan Lộc": {
         "if_cat": "Đẩu Quân quá Quan Lộc + cát → sự nghiệp thăng tiến, công danh hiển đạt.",
         "if_hung": "Đẩu Quân quá Quan Lộc + hung → việc làm trắc trở, áp lực công việc.",
-        "source": "Q3 p0157",
+        "source": _DAU_QUAN_SOURCE_LABEL,
     },
     "Điền Trạch": {
         "if_cat": "Đẩu Quân quá Điền Trạch + cát → mua nhà / đất / cố định tài sản thuận lợi.",
         "if_hung": "Đẩu Quân quá Điền Trạch + hung → hao tài nhà cửa, thận trọng giao dịch.",
-        "source": "Q3 p0157",
+        "source": _DAU_QUAN_SOURCE_LABEL,
     },
     "Phúc Đức": {
         "if_cat": "Đẩu Quân quá Phúc Đức + cát → tinh thần an lạc, phúc thọ vượng.",
         "if_hung": "Đẩu Quân quá Phúc Đức + hung → tâm trạng nặng, nên thiền tĩnh.",
-        "source": "Q3 p0157",
+        "source": _DAU_QUAN_SOURCE_LABEL,
     },
     "Phụ Mẫu": {
         "if_cat": "Đẩu Quân quá Phụ Mẫu + cát → cha mẹ / cấp trên hỗ trợ.",
         "if_hung": "Đẩu Quân quá Phụ Mẫu + hung → đề phòng sức khỏe cha mẹ.",
-        "source": "Q3 p0157",
+        "source": _DAU_QUAN_SOURCE_LABEL,
     },
 }
 
 
+def display_dau_quan_palace(palace_name: str) -> str:
+    """Tên hiển thị hiện đại cho cung khi trả về người đọc (giữ khóa nội bộ)."""
+    return _PALACE_DISPLAY_MAP.get(palace_name, palace_name)
+
+
 def interpret_dau_quan(palace_name: str, has_cat: bool = True) -> dict:
     """Diễn giải Đẩu Quân quá cung X."""
-    palace_data = DAU_QUAN_PALACE_INTERP.get(palace_name, {
-        "if_cat": f"Đẩu Quân quá {palace_name} — xem cát/hung tinh tại cung này.",
-        "if_hung": f"Đẩu Quân quá {palace_name} — xem cát/hung tinh tại cung này.",
+    lookup_name = _PALACE_LOOKUP_ALIAS.get(palace_name, palace_name)
+    display_name = display_dau_quan_palace(lookup_name)
+    palace_data = DAU_QUAN_PALACE_INTERP.get(lookup_name, {
+        "if_cat": f"Đẩu Quân quá {display_name} — xem cát/hung tinh tại cung này.",
+        "if_hung": f"Đẩu Quân quá {display_name} — xem cát/hung tinh tại cung này.",
         "source": "general",
     })
     return {
-        "palace": palace_name,
+        "palace": display_name,
         "interpretation": palace_data["if_cat"] if has_cat else palace_data["if_hung"],
         "source": palace_data["source"],
     }
