@@ -17,7 +17,7 @@
 Trong toàn bộ lịch sử khoa học Đông Á thế kỷ XVII, **Trắc Lượng Dị Đồng** của **Từ Quang Khải** là bản đối chiếu song song **súc tích và công tâm bậc nhất** giữa hai truyền thống toán học lớn của nhân loại:
 
 - **Truyền thống Trung Hoa** (*Cửu Chương Toán Thuật — Câu cổ*): Có sẵn đầy đủ các quy tắc tính nhanh (*kỳ pháp lược đồng*), rất tiện dùng ngoài thực địa để đo chiều cao tháp, độ sâu giếng, khoảng cách núi hay độ sâu vực — **nhưng khuyết hẳn phần chứng minh suy diễn** (*kỳ nghĩa toàn khuyết, học giả bất năng thức kỳ sở do*)!
-- **Truyền thống Hy Lạp — Châu Âu (*Kỷ Hà Nguyên Bản / Euclid*):** Đặt nền bằng **tam giác đồng dạng và tỷ lệ thức**, giúp học giả hiểu tường tận *vì sao phép chia ấy luôn đúng* — nhìn rõ ràng như soi lòng bàn tay (*như thị chưởng hĩ*)!
+- **Truyền thống Hy Lạp — Châu Âu** (*Kỷ Hà Nguyên Bản / Euclid*): Đặt nền bằng **tam giác đồng dạng và tỷ lệ thức**, giúp học giả hiểu tường tận *vì sao phép chia ấy luôn đúng* — nhìn rõ ràng như soi lòng bàn tay (*như thị chưởng hĩ*)!
 
 ---
 
@@ -117,7 +117,7 @@ Trong toàn bộ lịch sử khoa học Đông Á thế kỷ XVII, **Trắc Lư�
 
 Trên kệ **Lịch — Phong Thủy** của *YI-Chronos*, *Trắc Lượng Dị Đồng* đóng vai trò **cuốn sách nhỏ nhưng mở khóa toàn bộ mạng lưới hình học — thiên văn Minh Thanh**:
 
-- **Với *Giản Bình Nghi Thuyết* (1611, Đợt 124):** Cùng có lời tựa / biên soạn của **Từ Quang Khải**, ghép thành cặp *đo bầu trời (thiên văn cầu)* và *đo mặt đất (trắc địa phẳng)*.
+- **Với** *Giản Bình Nghi Thuyết* (1611, Đợt 124): Cùng có lời tựa / biên soạn của **Từ Quang Khải**, ghép thành cặp *đo bầu trời (thiên văn cầu)* và *đo mặt đất (trắc địa phẳng)*.
 - **Với** *Hồ Thỉ Toán Thuật* (1552, Đợt 125): Bổ sung chứng minh suy diễn chặt chẽ cho truyền thống tính toán *Câu cổ*.
 - **Với** *Câu Cổ Dẫn Mông* (1722, Đợt 127): Khi *Trần Hứa* biên soạn giáo trình nhập môn một thế kỷ sau, cấu trúc *đối chiếu Trung — Tây* của Từ Quang Khải chính là khuôn mẫu đi trước mở đường!
 
@@ -128,7 +128,7 @@ Trên kệ **Lịch — Phong Thủy** của *YI-Chronos*, *Trắc Lượng Dị
 
 Mặc dù ngày nay ta có máy kinh vĩ điện tử và tia laser đo xa, **sáu phép đo của Từ Quang Khải** vẫn cực kỳ bổ ích cho tư duy thực địa:
 
-- **Chỉ bằng một cây gậy và bóng nắng (Bài 1):** Ước lượng nhanh chiều cao cây, mái nhà hoặc cột chống nắng trong vài giây.
+- **Chỉ bằng một cây gậy và bóng nắng (Bài 1):** Ước lượng nhanh chiều cao cây, mái nhà hoặc cột chống nắng trong vài giây — tiền thân của phép dựng *nhật quỹ* và đo bóng *đông chí / hạ chí* theo *tiết khí* và *nhật thực* trong thiên văn lịch pháp cổ!
 - **Chỉ bằng một chiếc thước vuông và dây dọi (Bài 6):** Xác định độ sâu hố móng hay bề rộng con mương khi không thể bắc thước dây ngang qua.
 - **Hiểu bản chất sai số góc nhỏ:** Qua Bài 5 (*3 thốn lệch trên cạnh 100 thốn → khoảng cách tới 33,3 trượng!*), người đọc hiểu tức thì vì sao sai số ngắm **chỉ vài milimét** ở khoảng gần lại phóng đại thành **hàng mét** ở khoảng xa!
 
