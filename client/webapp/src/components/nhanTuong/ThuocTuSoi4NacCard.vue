@@ -28,6 +28,12 @@ const statusBadge = computed(() => {
   return "Chưa đủ dấu hiệu";
 });
 
+const imagery = computed(() => {
+  const ht = props.ruler?.hinh_tuong_de_lien_tuong;
+  if (!ht || !ht.thien_nhien_vi || !ht.doi_song_2027_vi) return null;
+  return ht;
+});
+
 function barTone(score) {
   if (score === 3) return "tone-bright";
   if (score === 2) return "tone-steady";
@@ -56,6 +62,17 @@ function barTone(score) {
         <strong>Lưu ý nếp gốc:</strong> {{ ruler.nut_that_goc_vi }}
       </p>
     </header>
+
+    <div v-if="imagery" class="t4n-imagery" role="note" aria-label="Hình ảnh dễ liên tưởng">
+      <div class="t4n-imagery-head">Hình ảnh dễ liên tưởng</div>
+      <div class="t4n-imagery-grid">
+        <p class="t4n-img-item"><strong>Thiên nhiên:</strong> {{ imagery.thien_nhien_vi }}</p>
+        <p class="t4n-img-item"><strong>Đời sống hiện đại:</strong> {{ imagery.doi_song_2027_vi }}</p>
+      </div>
+      <p v-if="imagery.cach_cam_lai_vi" class="t4n-img-drive">
+        <strong>Cách cầm lái:</strong> {{ imagery.cach_cam_lai_vi }}
+      </p>
+    </div>
 
     <div class="t4n-score-row" v-if="ruler.diem_tong_trong_so !== null && ruler.diem_tong_trong_so !== undefined">
       <span class="t4n-score-label">Mức sáng tổng hợp (theo trọng số)</span>
@@ -189,6 +206,7 @@ function barTone(score) {
 }
 .t4n-row-top {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
   gap: 6px;
@@ -213,10 +231,40 @@ function barTone(score) {
   color: var(--read-han, #b98520);
 }
 .t4n-level.tone-dim {
-  color: var(--read-vermilion-text, #b8442f);
+  color: var(--read-vermilion-text, #f27e68);
 }
 .t4n-level.tone-empty {
-  color: var(--read-text-dim, #8a7862);
+  color: var(--read-text-dim, #bfa98b);
+}
+.t4n-imagery {
+  padding: 9px 11px;
+  border-radius: 9px;
+  border: 1px solid var(--read-border, rgba(232, 190, 90, 0.24));
+  border-left: 3px solid var(--read-han, #e8be5a);
+  background: var(--read-surface, #1c1611);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.t4n-imagery-head {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--read-han, #e8be5a);
+}
+.t4n-imagery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 6px;
+}
+.t4n-img-item,
+.t4n-img-drive {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: var(--read-text-soft, #e0d2bc);
+}
+.t4n-img-drive {
+  color: var(--read-text, #f0e6d5);
 }
 .t4n-track {
   height: 6px;

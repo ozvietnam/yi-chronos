@@ -7,6 +7,13 @@ import ThuocTuSoi4NacCard from "./ThuocTuSoi4NacCard.vue";
 const SAMPLE_RULER = {
   tieu_de_vi: "Thước tự soi 4 nấc chuyển hóa",
   nut_that_goc_vi: "Dễ cạn sức khi thiếu nghỉ (ham tiến nhanh nên dễ căng đầu).",
+  hinh_tuong_de_lien_tuong: {
+    thien_nhien_vi: "Mầm cây trong chậu thiếu nắng mai và nước đều.",
+    doi_song_2027_vi: "Đèn bàn sạc yếu sáng dần, cần cắm nghỉ đúng giờ mới rõ lại.",
+    luc_thuan_vi: "Bền bỉ nuôi ý tưởng tốt nếu được nghỉ ngơi đúng nhịp.",
+    luc_qua_tai_vi: "Thức khuya kéo dài khiến đầu óc nhanh hụt hơi.",
+    cach_cam_lai_vi: "Ưu tiên giấc ngủ sớm và một buổi đi bộ sáng.",
+  },
   diem_tong_trong_so: 70,
   so_nac_da_ghi: 4,
   huong_chuyen_hoa_vi: "can_lang_lai",
@@ -64,6 +71,8 @@ describe("ThuocTuSoi4NacCard", () => {
     const items = [...host.querySelectorAll("li.t4n-item")];
     expect(items).toHaveLength(4);
     expect(host.textContent).toContain("70/100");
+    expect(host.textContent).toContain("Hình ảnh dễ liên tưởng");
+    expect(host.textContent).toContain("Đèn bàn sạc yếu sáng dần");
     expect(host.textContent).toContain("Nên lắng lại");
     expect(host.textContent).toContain("(10%)");
     expect(host.textContent).toContain("(40%)");
