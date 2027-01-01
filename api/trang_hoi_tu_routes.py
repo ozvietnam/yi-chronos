@@ -331,10 +331,85 @@ def _attach_plain_tiers(out: dict[str, Any]) -> dict[str, Any]:
     if overview.get("concordance_tied"):
         tension_plain = f"{tension_plain} Các góc nhìn hiện có sự khác biệt nhẹ nên rất cần tự đối chiếu với thực tế."
 
+    # ── decisions/0054: Hình ảnh dễ liên tưởng (cặp Thiên nhiên + Đời sống hiện đại 2027) ──
+    school_details_raw = result.get("school_details") if isinstance(result.get("school_details"), dict) else {}
+    bt_raw = school_details_raw.get("bat_tu") if isinstance(school_details_raw.get("bat_tu"), dict) else {}
+    tv_raw = school_details_raw.get("tu_vi") if isinstance(school_details_raw.get("tu_vi"), dict) else {}
+
+    if bt_raw.get("adr0042_extreme"):
+        imagery_nature = "dòng sông lớn đầy nước chảy giữa hai vách núi"
+        imagery_modern = "trạm thủy điện cao áp chạy gần mức tối đa"
+        imagery_vi = (
+            "Giống một dòng sông lớn giữa hai vách núi — tựa trạm thủy điện cao áp chạy gần công suất tối đa: "
+            "rất khỏe để tạo lực đẩy, nhưng cần mở van xả bớt việc phụ để giữ bờ vững và máy mát."
+        )
+    elif bt_raw.get("adr0042_weak_zone"):
+        imagery_nature = "dòng suối nhỏ cần mưa nguồn và bờ cỏ giữ nước"
+        imagery_modern = "chiếc điện thoại đang bật chế độ tiết kiệm pin"
+        imagery_vi = (
+            "Giống dòng suối nhỏ cần giữ nguồn nước — tựa chiếc điện thoại đang bật chế độ tiết kiệm pin: "
+            "rất hợp làm sâu từng việc một, nhưng dễ hụt hơi nếu ôm dồn nhiều tác vụ nền cùng lúc."
+        )
+    elif tempo_mode == "tiet_giam":
+        imagery_nature = "con đê cần mở cửa xả bớt nước lũ"
+        imagery_modern = "trình duyệt mở quá nhiều cửa sổ chạy nền"
+        imagery_vi = (
+            "Giống con đê cần xả bớt áp lực nước — tựa trình duyệt mở quá nhiều cửa sổ làm máy nóng: "
+            "đóng bớt những việc chưa cấp thiết là đầu óc sáng và mọi việc chạy mượt ngay."
+        )
+    elif tempo_mode == "boi_duong":
+        imagery_nature = "hồ tích nước cuối mùa khô chờ đầy dòng"
+        imagery_modern = "viên pin dưới ngưỡng an toàn cần cắm sạc lại"
+        imagery_vi = (
+            "Giống hồ tích nước đang chờ đầy dòng — tựa viên pin cần sạc đầy trước chặng dài: "
+            "hãy ưu tiên nghỉ ngơi và bồi lại nền sức khỏe thay vì vội bật thêm dự án nặng."
+        )
+    else:
+        imagery_nature = "dòng sông chảy êm giữa hai bờ kè vững"
+        imagery_modern = "đài kiểm soát giữ nhịp đều các luồng di chuyển"
+        imagery_vi = (
+            "Giống dòng sông chảy êm giữa hai bờ kè vững — tựa đài kiểm soát giữ nhịp đều từng chặng: "
+            "thuận nhất khi đi ổn định, dễ vấp khi phanh gấp hoặc tăng ga theo cảm xúc."
+        )
+    if overview.get("concordance_tied"):
+        imagery_vi = f"{imagery_vi} Hiện các góc nhìn đang ngang nhau như hai bản đồ song song, rất nên tự đối chiếu thực tế."
+
+    # ── decisions/0053 Vòng 2: Nội tâm sâu (Chiếu Đởm) & Cửa sáng hành động (Kỳ Môn / Hà Lạc) ──
+    sat_cnt = tv_raw.get("sat_count_at_menh")
+    bt_dir = bt_raw.get("direction")
+    tv_dir = tv_raw.get("direction")
+    if isinstance(sat_cnt, (int, float)) and not isinstance(sat_cnt, bool) and sat_cnt >= 2:
+        inner_mirror_vi = (
+            "Khi gặp chuyện bất ngờ, bên trong dễ bật chế độ cảnh giác cao hoặc tự ép mình xử lý thật nhanh. "
+            "Một nhịp dừng ngắn để thở sâu trước khi trả lời sẽ giúp bạn chọn cách phản hồi bình tĩnh hơn."
+        )
+    elif bt_dir and tv_dir and bt_dir != tv_dir:
+        inner_mirror_vi = (
+            "Bên trong đang có hai nhịp kéo nhẹ ngược chiều: một bên muốn giữ chắc, một bên muốn xoay chuyển nhanh. "
+            "Khi còn dao động, hãy viết hai lựa chọn cạnh nhau trên giấy thay vì ép mình chốt vội."
+        )
+    else:
+        inner_mirror_vi = (
+            "Nền nội tâm đang khá đều; chỗ dễ làm bạn xao nhãng nhất là những lo xa chưa xảy ra. "
+            "Mỗi khi thấy đầu óc rối, quay về hoàn tất một việc nhỏ ngay trước mắt sẽ lấy lại nhịp rất nhanh."
+        )
+
     windows = result.get("auspicious_windows")
     top_day_raw = windows[0].get("date") if isinstance(windows, list) and windows and isinstance(windows[0], dict) else ""
     top_day = _format_date_vi(top_day_raw) if top_day_raw else ""
     day_clause = f" Gợi ý ngày thuận gần nhất: {top_day}." if top_day else ""
+
+    axes_active = overview.get("axes_active") if isinstance(overview.get("axes_active"), list) else []
+    if "t_query" in axes_active:
+        action_window_vi = (
+            "Câu hỏi bạn vừa đặt đã có khung đối chiếu thời điểm hiện tại — hãy thử một bước kiểm chứng nhỏ "
+            f"trong phạm vi kiểm soát trước khi cam kết dài.{day_clause}"
+        )
+    else:
+        action_window_vi = (
+            "Nếu đang đứng trước một quyết định cụ thể, hãy gõ câu hỏi ngắn ở ô phía trên "
+            f"để mở thêm góc soi thời điểm hành động.{day_clause}"
+        )
 
     plain_by_mode: dict[str, dict[str, str]] = {
         "tiet_giam": {
@@ -400,9 +475,16 @@ def _attach_plain_tiers(out: dict[str, Any]) -> dict[str, Any]:
         result["domains"] = domains_out
     result["plain_overview"] = {
         "headline_vi": headline,
+        "imagery_vi": imagery_vi,
+        "imagery_nature_vi": imagery_nature,
+        "imagery_modern_vi": imagery_modern,
         "tempo_vi": tempo_plain,
         "tension_vi": tension_plain,
         "action_now_vi": f"{action_now}{day_clause}",
+    }
+    result["plain_depth"] = {
+        "inner_mirror_vi": inner_mirror_vi,
+        "action_window_vi": action_window_vi,
     }
     return result
 

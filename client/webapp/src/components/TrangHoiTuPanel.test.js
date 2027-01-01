@@ -387,3 +387,23 @@ it("decisions/0052: Tầng 1 mở sẵn đời thường (0 Hán Việt nghề/0
   const bdText = host.querySelector(".ht-tier1-hero").textContent;
   expect(bdText).toContain("bồi dưỡng nền tảng và giảm tải");
 });
+
+it("decisions/0054 & 0053 Vòng 2: hiện thẻ 'Hình ảnh dễ liên tưởng' + Nội tâm sâu & Cửa sáng hành động (0 ẩn dụ phong kiến)", async () => {
+  await mountPanel();
+  const imgCard = host.querySelector('[data-test="ht-imagery-card"]');
+  expect(imgCard).not.toBeNull();
+  expect(imgCard.textContent).toContain("Hình ảnh dễ liên tưởng");
+  expect(imgCard.textContent).toContain("dòng sông chảy êm");
+  expect(imgCard.textContent).toContain("đài kiểm soát");
+
+  const depth = host.querySelector('[data-test="ht-depth-grid"]');
+  expect(depth).not.toBeNull();
+  expect(depth.textContent).toContain("Nội tâm sâu");
+  expect(depth.textContent).toContain("Cửa sáng hành động");
+  expect(depth.textContent).toContain("31/12/2026");
+
+  const tier1Text = host.querySelector(".ht-tier1-hero").textContent.toLowerCase();
+  for (const bad of ["hàn nho", "tể phụ", "bách quan", "triều củng", "thê thiếp", "quan phủ", "kiêu thần", "dụng thần", "máy chủ", "%"]) {
+    expect(tier1Text).not.toContain(bad);
+  }
+});
