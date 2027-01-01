@@ -198,6 +198,7 @@ describe("Astro subpanels 0054 (LifeTimeline, Progressions, SolarReturns)", () =
     expect(signs.length).toBe(2);
     expect(signs[0].getAttribute("style")).toContain("var(--astro-air)");
     expect(signs[0].textContent).toContain("Song Tử");
+    expect(signs[1].getAttribute("style") || "").not.toContain("var(--astro-");
     expect(host.textContent).not.toContain("[object Object]");
     expect(host.textContent).not.toContain("[native code]");
   });

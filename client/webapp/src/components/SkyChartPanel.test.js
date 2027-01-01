@@ -154,5 +154,14 @@ describe("cungHoangDaoHinhTuong & SkyChartPanel (0054)", () => {
       expect(blk).not.toContain("--read-text-faint");
       expect(blk).not.toContain("--read-text-dim");
     }
+    const aspectBlock = src.match(/const ASPECT_COLOR = \{([\s\S]*?)\};/)?.[1] || "";
+    expect(aspectBlock).toContain("var(--read-han)");
+    expect(aspectBlock).toContain("var(--read-vermilion-text)");
+    expect(aspectBlock).toContain("var(--read-green)");
+    expect(aspectBlock).not.toMatch(/#[0-9a-fA-F]{6}/);
+    expect(src).toContain('stroke="var(--read-border-strong)"');
+    expect(src).toContain('stroke="var(--read-han)"');
+    expect(src).not.toContain('stroke="rgba(255,255,255,0.18)"');
+    expect(src).not.toContain('stroke="#e8c95a"');
   });
 });
