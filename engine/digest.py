@@ -107,7 +107,7 @@ def _real_notify(firebase_uid: str, payload: dict) -> bool:
         with urllib.request.urlopen(req, timeout=15) as r:
             return 200 <= r.status < 300
     except Exception as e:
-        logger.warning("digest notify fail uid=%s: %s", firebase_uid, e)
+        logger.warning("digest notify fail: %s", type(e).__name__)
         return False
 
 
@@ -145,6 +145,6 @@ def run_weekly_digest_all(now: Optional[int] = None,
             try:
                 notify_fn(fb, _teaser(d, new_lens=new_lens))   # push (best-effort)
             except Exception as e:
-                logger.warning("digest push fail uid=%s: %s", uid, e)
+                logger.warning("digest push fail: %s", type(e).__name__)
         sent += 1
     return {"vip": len(uids), "sent": sent, "skipped_already": skipped_already}

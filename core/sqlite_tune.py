@@ -45,7 +45,7 @@ def enable_wal(path) -> bool:
         finally:
             con.close()
     except Exception as e:  # noqa: BLE001 — file lạ/khoá → bỏ qua, không vỡ startup
-        logger.warning("enable_wal(%s) bỏ qua: %s", p.name, e)
+        logger.warning("enable_wal(%s) bỏ qua: %s", p.name, type(e).__name__)
         return False
 
 
