@@ -32,6 +32,7 @@ const report = ref(null);
 const sentToHoiTu = ref(false);
 const copyNotice = ref("");
 let copyNoticeTimer = null;
+let clickSuppressTimer = null;
 let dragState = null;
 let suppressNextClick = false;
 
@@ -111,7 +112,7 @@ const FP_QUICK_PATTERNS = [
 ];
 const previewFpCode = computed(() => {
   if (manualFpPattern.value !== "chua_ro") return manualFpPattern.value;
-  const autoCode = lastStats.fp?.patternCode;
+  const autoCode = lastStats.fp?.patternHint;
   return autoCode === "arch" || autoCode === "loop" || autoCode === "whorl" ? autoCode : "loop";
 });
 
@@ -228,11 +229,28 @@ function onOverlayPointerUp(event) {
   if (!dragState) return;
   event.currentTarget?.releasePointerCapture?.(event.pointerId);
   dragState = null;
+  if (event.type === "pointercancel") {
+    suppressNextClick = false;
+    if (clickSuppressTimer) {
+      clearTimeout(clickSuppressTimer);
+      clickSuppressTimer = null;
+    }
+    return;
+  }
+  if (clickSuppressTimer) clearTimeout(clickSuppressTimer);
+  clickSuppressTimer = setTimeout(() => {
+    suppressNextClick = false;
+    clickSuppressTimer = null;
+  }, 0);
 }
 
 function handleSvgClick(event) {
   if (suppressNextClick) {
     suppressNextClick = false;
+    if (clickSuppressTimer) {
+      clearTimeout(clickSuppressTimer);
+      clickSuppressTimer = null;
+    }
     return;
   }
   if (dragState) return;
@@ -479,10 +497,11 @@ function downloadLocalIcs() {
   const habits = report.value?.tier3?.habits;
   if (!Array.isArray(habits) || habits.length === 0) return;
   const slots = ["Sáng", "Trong ngày", "Tối"];
-  const plan = habits.slice(0, 3).map((text, idx) => ({
-    slot: slots[idx] || "Trong ngày",
-    action_vi: String(text || ""),
-  }));
+  const plan = habits.slice(0, 3).map((text, idx) => {
+    const cleaned = String(text || "").replace(/^Ngày\s+[^:]+:\s*/, "").trim();
+    const actionVi = cleaned ? cleaned.charAt(0).toUpperCase() + cleaned.slice(1) : "";
+    return { slot: slots[idx] || "Trong ngày", action_vi: actionVi };
+  });
   const ics = buildSevenDayPlanIcs(plan);
   if (!ics || typeof URL === "undefined" || typeof URL.createObjectURL !== "function") return;
   const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
@@ -510,6 +529,7 @@ function resetEverything() {
 onBeforeUnmount(() => {
   isUnmounted = true;
   if (copyNoticeTimer) clearTimeout(copyNoticeTimer);
+  if (clickSuppressTimer) clearTimeout(clickSuppressTimer);
   clearAllLocalBuffers();
 });
 </script>
