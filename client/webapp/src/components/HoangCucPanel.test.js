@@ -207,4 +207,146 @@ describe("HoangCucPanel", () => {
     expect(host.textContent).not.toContain("[object Object]");
     expect(host.textContent).not.toContain("[native code]");
   });
+
+  it("ngày 02/01/2027 (trước Tết Đinh Mùi 06/02/2027): ghi chú năm âm Bính Ngọ 2026, tuổi dương/âm, ẩn chữ Hán 师 và giải thích nhãn Đời sống 2027", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2027-01-02T03:00:00Z"));
+    const copied = [];
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText: vi.fn(async (t) => { copied.push(t); }) },
+    });
+    const payload2026 = {
+      status: "ok",
+      vi_tri: {
+        year: 2026,
+        can_chi: "Bính Ngọ",
+        nguyen: { label: "Nguyên Giáp Tý", start: 1, end: 129600 },
+        hoi: { label: "Hội Ngọ", note: "trung điểm chu kỳ" },
+        van: { label: "Vận Quý Mão", start: 1984, end: 2343 },
+        the: { label: "Thế Đinh Mùi", start: 2014, end: 2043, nam_trong_the: 13, so_toan_nguyen: 72 },
+      },
+      nam_que: { han: "师", viet: "Sư", the_que: "Đỉnh", upper_trigram: "Khôn", lower_trigram: "Khảm" },
+      atoms_lien_quan: [],
+    };
+    vi.stubGlobal("fetch", vi.fn(async (url) => {
+      const u = String(url);
+      if (u.includes("/api/hoang-cuc/the-cuc")) return { ok: true, status: 200, json: async () => payload2026 };
+      if (u.includes("/api/hoang-cuc/timeline")) return { ok: true, status: 200, json: async () => ({ status: "ok", marks: [] }) };
+      return { ok: true, status: 200, json: async () => ({}) };
+    }));
+    try {
+      const { default: HoangCucPanel } = await import("./HoangCucPanel.vue");
+      app = createApp(HoangCucPanel);
+      app.mount(host);
+      await flush();
+
+      const me = host.querySelector(".hc-me")?.textContent || "";
+      expect(me).toContain("36 tuổi dương · 37 tuổi âm lịch");
+      expect(me).toContain("năm âm lịch Bính Ngọ 2026 (trước Tết Đinh Mùi 06/02/2027)");
+
+      const nq = host.querySelector(".hc-namque")?.textContent || "";
+      expect(nq).toContain("Năm-quẻ 2026");
+      expect(nq).toContain("năm âm lịch Bính Ngọ 2026 (trước Tết Đinh Mùi 06/02/2027)");
+      expect(nq).toContain("36 tuổi dương · 37 tuổi âm lịch");
+      expect(nq).toContain("Sư");
+      expect(nq).not.toContain("师");
+
+      const scope = host.querySelector(".hc-dual-scope")?.textContent || "";
+      expect(scope).toContain("Đời sống 2027");
+      expect(scope).toContain("năm âm lịch Bính Ngọ 2026");
+
+      host.querySelector('[data-test="hc-copy-btn"]').click();
+      await flush();
+      expect(copied[0]).toContain("Năm-quẻ: Sư");
+      expect(copied[0]).not.toContain("师");
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("sau Tết Đinh Mùi (07/02/2027): không còn ghi chú trước Tết Đinh Mùi và tính đúng tuổi 37 dương / 38 âm", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2027-02-07T03:00:00Z"));
+    vi.stubGlobal("fetch", vi.fn(async (url) => {
+      const u = String(url);
+      if (u.includes("/api/hoang-cuc/the-cuc")) {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({
+            ...SAMPLE_THE_CUC,
+            nam_que: { ...SAMPLE_THE_CUC.nam_que, upper_trigram: "Càn", lower_trigram: "Cấn" },
+          }),
+        };
+      }
+      if (u.includes("/api/hoang-cuc/timeline")) {
+        return { ok: true, status: 200, json: async () => ({ status: "ok", marks: [] }) };
+      }
+      return { ok: true, status: 200, json: async () => ({}) };
+    }));
+    try {
+      const { default: HoangCucPanel } = await import("./HoangCucPanel.vue");
+      app = createApp(HoangCucPanel);
+      app.mount(host);
+      await flush();
+
+      const me = host.querySelector(".hc-me")?.textContent || "";
+      expect(me).toContain("37 tuổi dương · 38 tuổi âm lịch");
+      expect(me).not.toContain("trước Tết Đinh Mùi");
+      expect(host.querySelector('[data-test="hoang-cuc-dual-imagery"]')).toBeTruthy();
+      expect(host.querySelector(".hc-dual-scope")).toBeNull();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("tự nhập năm 2025 / 2030 trong ngày 02/01/2027 không hiện chú thích trước Tết Đinh Mùi trên Năm-quẻ", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2027-01-02T03:00:00Z"));
+    vi.stubGlobal("fetch", vi.fn(async (url) => {
+      const u = String(url);
+      if (u.includes("/api/hoang-cuc/the-cuc")) {
+        const y = Number(new URL(u, "http://local").searchParams.get("year"));
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({
+            ...SAMPLE_THE_CUC,
+            vi_tri: { ...SAMPLE_THE_CUC.vi_tri, year: y, can_chi: y === 2025 ? "Ất Tỵ" : "Canh Tuất" },
+            nam_que: { han: "革", viet: "Cách", the_que: "Đỉnh", upper_trigram: "Đoài", lower_trigram: "Ly" },
+          }),
+        };
+      }
+      if (u.includes("/api/hoang-cuc/timeline")) {
+        return { ok: true, status: 200, json: async () => ({ status: "ok", marks: [] }) };
+      }
+      return { ok: true, status: 200, json: async () => ({}) };
+    }));
+    try {
+      const { default: HoangCucPanel } = await import("./HoangCucPanel.vue");
+      app = createApp(HoangCucPanel);
+      app.mount(host);
+      await flush();
+
+      const yearInput = host.querySelector('.hc-form input[type="number"]');
+      const locateBtn = host.querySelector(".hc-form button");
+      for (const y of [2025, 2030]) {
+        yearInput.value = String(y);
+        yearInput.dispatchEvent(new Event("input"));
+        locateBtn.click();
+        await flush();
+
+        const nq = host.querySelector(".hc-namque")?.textContent || "";
+        expect(nq).toContain(`Năm-quẻ ${y}`);
+        expect(nq).not.toContain("trước Tết Đinh Mùi");
+        expect(host.querySelector(".hc-pos")?.textContent).not.toContain("năm âm lịch Bính Ngọ 2026");
+        const scope = host.querySelector(".hc-dual-scope")?.textContent || "";
+        expect(scope).toContain(`năm ${y}`);
+        expect(scope).not.toContain("Bính Ngọ 2026");
+      }
+    } finally {
+      vi.useRealTimers();
+    }
+  });
 });

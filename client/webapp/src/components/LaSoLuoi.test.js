@@ -27,4 +27,32 @@ describe("LaSoLuoi", () => {
       expect([Number(b.style.gridRow), Number(b.style.gridColumn)]).toEqual(GIAY[ten]);
     }
   });
+
+  it("đổi hiển thị Nô Bộc sang Cộng sự (giữ nguyên khóa no_boc) và cấm overflow-wrap: anywhere trên .lsl-ten", () => {
+    let chon = "";
+    const o = document.createElement("div");
+    app = createApp({
+      render: () => h(LaSoLuoi, {
+        cung: [{ cung: "no_boc", ten: "Nô Bộc", chi: "ngo", sao: ["Thiên Tướng"], muon_sao: false }],
+        onChon: (k) => { chon = k; },
+      }),
+    });
+    app.mount(o);
+    const btn = o.querySelector("button.lsl-o");
+    expect(btn.querySelector(".lsl-ten").textContent).toBe("Cộng sự");
+    expect(btn.getAttribute("aria-label")).toContain("Cộng sự");
+    expect(btn.getAttribute("aria-label")).not.toContain("Nô Bộc");
+    btn.click();
+    expect(chon).toBe("no_boc");
+
+    const vueSrc = readFileSync(resolve(process.cwd(), "src/components/LaSoLuoi.vue"), "utf8");
+    expect(vueSrc).not.toContain("overflow-wrap: anywhere");
+    const lslTenBlock = vueSrc.match(/^\.lsl-ten\s*\{[^}]*\}/m)?.[0] || "";
+    expect(lslTenBlock).toContain("overflow-wrap: normal");
+    expect(lslTenBlock).toContain("word-break: normal");
+    expect(lslTenBlock).toContain("hyphens: none");
+    expect(lslTenBlock).not.toContain("padding-right");
+    expect(vueSrc).toMatch(/\.lsl-o\.menh\s+\.lsl-ten\s*\{[^}]*padding-right:/);
+    expect(vueSrc).toMatch(/@media\s*\(max-width:\s*480px\)/);
+  });
 });

@@ -275,7 +275,15 @@ async function downloadCompatPdf() {
   }
 }
 
-const laTenTamTuUrl = computed(() => activePerson.value?.name === URL_DRIVEN_PERSON_NAME);
+const LEGACY_URL_PERSON_NAMES = new Set([
+  URL_DRIVEN_PERSON_NAME,
+  "Khách (từ URL)",
+  "👤 Khách (từ URL)",
+]);
+function isUrlDrivenPersonName(name) {
+  return typeof name === "string" && LEGACY_URL_PERSON_NAMES.has(name.trim());
+}
+const laTenTamTuUrl = computed(() => isUrlDrivenPersonName(activePerson.value?.name));
 
 let _lastSynced = null;
 function syncFromActive(force) {
@@ -283,12 +291,12 @@ function syncFromActive(force) {
   const bd = p?.birth_datetime_local ? p.birth_datetime_local.split("T")[0] : "";
   if (!bd) return;
   if (force || !form.value.birthDate || form.value.birthDate === _lastSynced) {
-    const tenHopLe = p.name && p.name !== URL_DRIVEN_PERSON_NAME ? p.name : "";
+    const tenHopLe = p.name && !isUrlDrivenPersonName(p.name) ? p.name : "";
     const changed = form.value.birthDate !== bd || (tenHopLe && form.value.name !== tenHopLe);
     form.value.birthDate = bd;
     if (tenHopLe) {
       form.value.name = tenHopLe;
-    } else if (form.value.name === URL_DRIVEN_PERSON_NAME) {
+    } else if (isUrlDrivenPersonName(form.value.name)) {
       form.value.name = "";
     }
     _lastSynced = bd;

@@ -8,8 +8,8 @@
 
     <details v-for="(c, i) in cung" :id="`cung-${c.cung}`" :key="c.cung" class="mhc-cung" :open="i === 0">
       <summary>
-        <span class="mhc-ten">{{ c.ten }}</span>
-        <span class="mhc-noi">{{ c.noi_ve }}</span>
+        <span class="mhc-ten">{{ hienTenCung(c.ten) }}</span>
+        <span class="mhc-noi">{{ hienTenCung(c.noi_ve) }}</span>
         <span class="mhc-sao">{{ dongSao(c) }}</span>
       </summary>
 
@@ -42,7 +42,7 @@
           </p>
         </div>
         <p v-else class="mhc-phu">
-          Mở phần bên dưới để xem giải thích sâu và tài liệu sách cổ cho mảng {{ c.noi_ve }}.
+          Mở phần bên dưới để xem giải thích sâu và tài liệu sách cổ cho mảng {{ hienTenCung(c.noi_ve) }}.
         </p>
 
         <p v-if="coTuHai(c)" class="mhc-giup">
@@ -50,7 +50,7 @@
           Ngày Mai <a href="tel:0963061414">096 306 1414</a> (13:00–20:30, thứ Tư đến Chủ nhật). Đang nguy hiểm thì gọi cấp cứu <a href="tel:115">115</a>.
         </p>
 
-        <p class="mhc-soi">Tự soi: {{ c.tu_soi }}</p>
+        <p class="mhc-soi">Tự soi: <template v-for="(seg, si) in tachDam(c.tu_soi)" :key="si"><strong v-if="seg.bold">{{ seg.text }}</strong><template v-else>{{ seg.text }}</template></template></p>
 
         <!-- Tầng 2 (mặc định đóng): Giải thích sâu vì sao có xu hướng này -->
         <details v-if="c.dong_dang?.length || c.khung || c.nhac || c.muon_sao" class="mhc-tier mhc-t2">
@@ -66,7 +66,7 @@
                 “ấm”). Đem chữ ấy đặt vào câu hỏi của từng mảng đời sẽ thấy xu hướng chính.
               </p>
               <p>
-                <b>Các sao đi thành khuôn.</b> Ai có {{ c.khung.sao.join(' và ') }} ở {{ c.khung.o }} thì cũng có
+                <b>Các sao đi thành khuôn.</b> Ai có {{ c.khung.sao.join(' và ') }} ở {{ hienTenCung(c.khung.o) }} thì cũng có
                 {{ keoTheo(c.khung) }}. Vì thế mười hai mảng là một bức tranh liền mạch.
               </p>
               <p>
@@ -82,10 +82,10 @@
                   <b>{{ hoaDau(d.y) }}</b> <span class="mhc-phai">{{ aiNoi(d.phai) }}</span>
                   <span v-if="d.khac" class="mhc-khacy">Nói khác: {{ d.khac.y }} <span class="mhc-phai">{{ aiNoi(d.khac.phai) }}</span></span>
                 </summary>
-                <p v-for="t in d.trich" :key="t.phai + t.loi"><span v-if="t.nhan" class="mhc-nhan">{{ t.nhan }}</span>{{ t.loi }} <small>({{ t.nguon }})</small></p>
-                <p v-for="v in d.vi_sao || []" :key="v.loi" class="mhc-vs"><b>Vì sao:</b> {{ v.loi }} <small>({{ nguonVs(v) }})</small></p>
-                <p v-for="t in d.khac?.trich || []" :key="'khac' + t.phai + t.loi"><span class="mhc-phai">Nói khác:</span> <span v-if="t.nhan" class="mhc-nhan">{{ t.nhan }}</span>{{ t.loi }} <small>({{ t.nguon }})</small></p>
-                <p v-for="v in d.khac?.vi_sao || []" :key="'khac' + v.loi" class="mhc-vs"><b>Vì sao có lời khác ấy:</b> {{ v.loi }} <small>({{ nguonVs(v) }})</small></p>
+                <p v-for="t in d.trich" :key="t.phai + t.loi"><span v-if="t.nhan" class="mhc-nhan">{{ t.nhan }}</span><template v-for="(seg, si) in tachDam(t.loi)" :key="si"><strong v-if="seg.bold">{{ seg.text }}</strong><template v-else>{{ seg.text }}</template></template> <small>({{ t.nguon }})</small></p>
+                <p v-for="v in d.vi_sao || []" :key="v.loi" class="mhc-vs"><b>Vì sao:</b> <template v-for="(seg, si) in tachDam(v.loi)" :key="si"><strong v-if="seg.bold">{{ seg.text }}</strong><template v-else>{{ seg.text }}</template></template> <small>({{ nguonVs(v) }})</small></p>
+                <p v-for="t in d.khac?.trich || []" :key="'khac' + t.phai + t.loi"><span class="mhc-phai">Nói khác:</span> <span v-if="t.nhan" class="mhc-nhan">{{ t.nhan }}</span><template v-for="(seg, si) in tachDam(t.loi)" :key="si"><strong v-if="seg.bold">{{ seg.text }}</strong><template v-else>{{ seg.text }}</template></template> <small>({{ t.nguon }})</small></p>
+                <p v-for="v in d.khac?.vi_sao || []" :key="'khac' + v.loi" class="mhc-vs"><b>Vì sao có lời khác ấy:</b> <template v-for="(seg, si) in tachDam(v.loi)" :key="si"><strong v-if="seg.bold">{{ seg.text }}</strong><template v-else>{{ seg.text }}</template></template> <small>({{ nguonVs(v) }})</small></p>
               </details>
             </div>
           </div>
@@ -99,13 +99,13 @@
               <li v-for="cau in hienRa(c)" :key="cau.atom_id">
                 <span class="mhc-rieng">{{ cau.sao }}<template v-if="cau.rieng"> · đúng thế sao của lá này</template></span>
                 <span v-if="cau.nhan" class="mhc-nhan">{{ cau.nhan }}</span>
-                {{ cau.loi }}
+                <template v-for="(seg, si) in tachDam(cau.loi)" :key="si"><strong v-if="seg.bold">{{ seg.text }}</strong><template v-else>{{ seg.text }}</template></template>
                 <small v-if="cau.vi_nam" class="mhc-phu mhc-dong"><b>Vì sao sách nhắc tới năm sinh:</b> {{ cau.vi_nam }}. (Suy ra từ cách an sao, sách không ghi lý do.)</small>
                 <small v-if="cau.benh_nang" class="mhc-phu mhc-dong">Lời sách cổ về một thế sao, không phải chẩn đoán. Có dấu hiệu trong người thì đi khám.</small>
                 <small v-if="cau.chua_chac" class="mhc-phu">Máy chưa chắc câu này hợp lá: {{ cau.chua_chac }}.</small>
                 <details class="mhc-nguon">
                   <summary>{{ cau.nguon.join(' · ') }}</summary>
-                  <blockquote>{{ cau.nguyen_van }}</blockquote>
+                  <blockquote><template v-for="(seg, si) in tachDam(cau.nguyen_van)" :key="si"><strong v-if="seg.bold">{{ seg.text }}</strong><template v-else>{{ seg.text }}</template></template></blockquote>
                 </details>
               </li>
             </ul>
@@ -118,7 +118,7 @@
               <summary>{{ c.khac.length }} câu khác, để nguyên văn</summary>
               <template v-for="n in nhomKhac(c)" :key="n.vi">
                 <p>{{ n.ten }}</p>
-                <blockquote v-for="k in n.cau" :key="k.atom_id"><span v-if="k.nhan" class="mhc-nhan">{{ k.nhan }}</span>{{ k.nguyen_van }} <small>({{ k.nguon }})</small></blockquote>
+                <blockquote v-for="k in n.cau" :key="k.atom_id"><span v-if="k.nhan" class="mhc-nhan">{{ k.nhan }}</span><template v-for="(seg, si) in tachDam(k.nguyen_van)" :key="si"><strong v-if="seg.bold">{{ seg.text }}</strong><template v-else>{{ seg.text }}</template></template> <small>({{ k.nguon }})</small></blockquote>
               </template>
             </details>
           </div>
@@ -140,12 +140,28 @@ const props = defineProps({ cung: { type: Array, default: () => [] } })
 const mo = reactive({})
 watch(() => props.cung, () => Object.keys(mo).forEach(k => delete mo[k]))  // đổi lá số thì thu gọn lại
 
+const hienTenCung = s => String(s ?? '').replaceAll('Nô Bộc', 'Cộng sự')
+const tachDam = text => {
+  const s = hienTenCung(text)
+  if (!s.includes('**')) return [{ text: s, bold: false }]
+  const parts = []
+  const re = /\*\*([^\n]+?)\*\*/g
+  let last = 0
+  let m
+  while ((m = re.exec(s)) !== null) {
+    if (m.index > last) parts.push({ text: s.slice(last, m.index), bold: false })
+    parts.push({ text: m[1], bold: true })
+    last = re.lastIndex
+  }
+  if (last < s.length) parts.push({ text: s.slice(last), bold: false })
+  return parts.length ? parts : [{ text: s, bold: false }]
+}
 const dongSao = c => (c.sao.length ? c.sao.join(', ') + (c.muon_sao ? ' (mượn)' : '') : 'không có sao chính')
 const hienRa = c => (mo[c.cung] ? c.cau : c.cau.slice(0, c.hien))
 const coTuHai = c => (c.khac || []).some(k => k.vi === 'tu_hai')
 
 const hoaDau = s => s[0].toUpperCase() + s.slice(1)
-const keoTheo = k => k.keo_theo.map(x => `${x.sao.join(', ')} ở ${x.cung}`).join('; ')
+const keoTheo = k => k.keo_theo.map(x => `${x.sao.join(', ')} ở ${hienTenCung(x.cung)}`).join('; ')
 const nguonVs = v => (v.bac === 'suy' ? `suy ra từ chữ ấy, sách không nói thẳng; chữ lấy ở ${v.nguon}` : v.nguon)
 const aiNoi = p => (p.length > 1 ? `${p.length} phái cùng nói: ${p.join(', ')}` : `theo ${p[0]}`)
 

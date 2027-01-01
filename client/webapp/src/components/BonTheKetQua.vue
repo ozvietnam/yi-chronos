@@ -39,10 +39,33 @@ const activeX = computed(() => {
   return hit ? hit.x : 48;
 });
 
+function hienTenCung(s) {
+  return String(s ?? "").replaceAll("Nô Bộc", "Cộng sự");
+}
+
+function tachDam(text) {
+  const s = hienTenCung(text);
+  if (!s.includes("**")) return [{ text: s, bold: false }];
+  const parts = [];
+  const re = /\*\*([^\n]+?)\*\*/g;
+  let last = 0;
+  let m;
+  while ((m = re.exec(s)) !== null) {
+    if (m.index > last) parts.push({ text: s.slice(last, m.index), bold: false });
+    parts.push({ text: m[1], bold: true });
+    last = re.lastIndex;
+  }
+  if (last < s.length) parts.push({ text: s.slice(last), bold: false });
+  return parts.length ? parts : [{ text: s, bold: false }];
+}
+
 function tachY(text) {
-  const s = String(text || "");
+  const s = hienTenCung(text);
   const m = /^([^,;:]{3,36})([,;:]\s*)(.+)$/.exec(s);
-  return m ? { dau: m[1] + m[2], sau: m[3] } : { dau: "", sau: s };
+  if (!m || ((m[1].match(/\*\*/g) || []).length % 2 !== 0)) {
+    return { dau: "", sau: s };
+  }
+  return { dau: (m[1] + m[2]).replace(/\*\*([^\n]+?)\*\*/g, "$1"), sau: m[3] };
 }
 </script>
 
@@ -53,7 +76,7 @@ function tachY(text) {
       <p v-if="tomTat.dai_van" class="btk-van">
         <strong>Chặng {{ tomTat.dai_van.khoang_tuoi }}</strong>
         <span v-if="tomTat.dai_van.tuoi_mu"> ({{ tomTat.dai_van.tuoi_mu }} tuổi âm)</span>:
-        trọng tâm xoay quanh <b>{{ tomTat.dai_van.chu_de_doi_song }}</b>.
+        trọng tâm xoay quanh <b>{{ hienTenCung(tomTat.dai_van.chu_de_doi_song) }}</b>.
       </p>
 
       <div v-if="changList.length >= 2" class="btk-timeline-wrap">
@@ -76,7 +99,7 @@ function tachY(text) {
             <text :x="ch.x" y="23" text-anchor="middle" class="btk-svg-age">{{ ch.khoang_tuoi }}</text>
             <circle v-if="ch.dang_di" :cx="ch.x" cy="46" r="13" class="btk-svg-halo" />
             <circle :cx="ch.x" cy="46" :r="ch.dang_di ? 6.5 : 4" class="btk-svg-dot" />
-            <text :x="ch.x" y="75" text-anchor="middle" class="btk-svg-label">{{ ch.nhan_ngan || ch.cung_ten }}</text>
+            <text :x="ch.x" y="75" text-anchor="middle" class="btk-svg-label">{{ hienTenCung(ch.nhan_ngan || ch.cung_ten) }}</text>
           </g>
         </svg>
       </div>
@@ -95,17 +118,17 @@ function tachY(text) {
             <img :src="tranhThe[i].image" :alt="`Họa đồ ${tranhThe[i].ten}`" loading="lazy" decoding="async" />
           </button>
           <div class="btk-head-text">
-            <h3>{{ the.tieu_de }}</h3>
+            <h3>{{ hienTenCung(the.tieu_de) }}</h3>
           </div>
         </header>
 
         <ul class="btk-list">
           <li v-for="(y, idx) in the.tom_tat" :key="idx">
-            <strong v-if="tachY(y).dau" class="btk-lead">{{ tachY(y).dau }}</strong><span>{{ tachY(y).sau }}</span>
+            <strong v-if="tachY(y).dau" class="btk-lead">{{ tachY(y).dau }}</strong><span><template v-for="(seg, si) in tachDam(tachY(y).sau)" :key="si"><strong v-if="seg.bold">{{ seg.text }}</strong><template v-else>{{ seg.text }}</template></template></span>
           </li>
         </ul>
 
-        <p class="btk-soi"><b>Tự soi:</b> {{ the.tu_soi }}</p>
+        <p class="btk-soi"><b>Tự soi:</b> <template v-for="(seg, si) in tachDam(the.tu_soi)" :key="si"><strong v-if="seg.bold">{{ seg.text }}</strong><template v-else>{{ seg.text }}</template></template></p>
 
         <footer class="btk-foot">
           <span class="btk-src">{{ the.nguon?.length ? `${the.nguon.length} căn cứ sách` : "Khung lá số" }}</span>
