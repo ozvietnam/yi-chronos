@@ -1,0 +1,23 @@
+{
+  "book_id": "ha-lac-thien-nguyen-phat-vi-bao-van-long-pd",
+  "title_vi": "Thiên Nguyên Phát Vi — 5 Quyển · 25 Thiên Lý Khí Tượng Số (Bào Vân Long & Bào Ninh)",
+  "title_orig": "天原發微 (文淵閣四庫全書本 · 第八〇六冊 · 五卷 · 二十五篇)",
+  "author": "Bào Vân Long (Nam Tống) · Bào Ninh biện chính (Minh) — Tứ Khố Tập 806",
+  "year": "Càn Long 42 (1777)",
+  "subject": "ha_lac_hoang_cuc",
+  "school": "ha_lac",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E5%A4%A9%E5%8E%9F%E7%99%BC%E5%BE%AE_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 30686,
+  "notes_vi": "Bản hiệu khảo trọn vẹn Thiên Nguyên Phát Vi (5 Quyển, 25 Thiên theo Thiên số, 384 Điều theo hào Chu Dịch) của Bào Vân Long (hiệu Lỗ Trai, tự 1290, Tào Kính bạt 1296) kèm hơn 100 điều Biện Chính của Bào Ninh theo Văn Uyên Các Tứ Khố Toàn Thư Tập 806: tổng hợp hệ thống đồ thuyết Tiên Thiên (Phương đồ 4·12·20·28, bất đối xứng 16 quẻ), Khí–Lý Thái Cực, 4 Thể Tiên Thiên Thủy Hỏa Thổ Thạch, tinh bàn Cam–Thạch–Vu Hàm 383 danh tinh, chu kỳ 129.600 năm, Quái Khí 6 ngày 7 phần, Khí Doanh–Sóc Hư 12 ngày, công thức Nhị Trung 55−5=50 và 55−6=49 cùng lũy biến 2^24 = 16.777.216 quẻ."
+}

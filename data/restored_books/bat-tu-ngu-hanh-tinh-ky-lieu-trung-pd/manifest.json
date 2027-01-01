@@ -1,0 +1,20 @@
+{
+  "book_id": "bat-tu-ngu-hanh-tinh-ky-lieu-trung-pd",
+  "title_vi": "Ngũ Hành Tinh Kỷ — Toàn Bộ 34 Quyển (Liêu Trung · Nhạc Kha Tựa, Triều Nam Tống)",
+  "title_orig": "五行精紀（三十四卷 · 宋廖中撰 · 周必大及岳珂紹定元年序）",
+  "author": "Liêu Trung [Nam Tống] · Nhạc Kha đề tựa năm Thiệu Định 1 Mậu Tý (1228)",
+  "school": "bat_tu",
+  "subject_id": "bat_tu",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "source_url": "https://zh.wikisource.org/wiki/%E4%BA%94%E8%A1%8C%E7%B2%BE%E7%B4%80",
+  "bytes_utf8": 35877,
+  "language": "vi"
+}

@@ -1,0 +1,20 @@
+{
+  "book_id": "tu-vi-linh-dai-bi-uyen-duu-quy-tai-pd",
+  "title_vi": "Linh Đài Bí Uyển Toàn Tập 15 Quyển — Dữu Quý Tài · Vương An Lễ (Tứ Khố Toàn Thư)",
+  "title_orig": "靈臺秘苑（十五卷 · 北周庾季才原撰、北宋王安禮等重修，文淵閣四庫全書第807冊）",
+  "author": "Dữu Quý Tài [Bắc Chu Thái Sử Trung Đại Phu] · Vương An Lễ · Âu Dương Phát · Vu Đại Cát · Đinh Tuân [Bắc Tống Nguyên Phong]",
+  "school": "tu_vi",
+  "subject_id": "tu_vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "source_url": "https://zh.wikisource.org/wiki/%E9%9D%88%E8%87%BA%E7%A7%98%E8%8B%91_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "bytes_utf8": 44363,
+  "language": "vi"
+}

@@ -1,0 +1,22 @@
+{
+  "book_id": "ky-mon-thai-at-bi-thu-vuong-ta-pd",
+  "title_vi": "Thái Ất Bí Thư Toàn Tập — Thất Thập Nhị Cục Âm Dương & Thần Sát (Tống Vương Tá)",
+  "title_orig": "太乙秘書 (七十二局 · 總圖 · 纂要 · 淘金歌 · 雜占)",
+  "author": "Vương Tá (Đời Tống) — Bản Truyền Minh Vạn Lịch Mậu Tý 1588",
+  "school": "thai_at",
+  "subject_id": "ky_mon_thai_at",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E5%A4%AA%E4%B9%99%E7%A7%98%E6%9B%B8",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 103533,
+  "language": "vi",
+  "language_orig": "lzh",
+  "notes_vi": "Chuyển ngữ và khảo đính trọn vẹn 26 mục Thái Ất Bí Thư (Wikisource mã 795608): Tựa Tam Thức, Tuế Sai Ngũ Tử Nguyên kiểm chứng năm Vạn Lịch Mậu Tý 1588 (10.155.505 & 1.938.145 đồng dư 265 chia 360 cho ra Canh Tý Nguyên Cục 49), Thái Ất Tổng Đồ 10 tầng năm Đinh Hợi 1587, đủ toàn bộ 71+71=142 Cục Âm Dương thực lưu (ghi rõ khuyết Cục 60 Quý Hợi, hiệu đính bản chép Đinh Mão thành Đinh Sửu ở Cục 2/62 và bổ khuyết vị Càn Âm Đức trong 16 Thần), phép an Thái Ất · Văn Xương · Kế Thần · Thủy Kích, bảng Chủ Khách Toán, 13 cách Yểm Bức Kích Quan Tù Cách Đối Đề Hiệp, Ngũ Phúc · Tam Cơ · Tứ Thần Đại Du, Tiểu Đào Kim Ca, Thất Thập Nhị Cục Phú và Quái Dị Tạp Chiếm."
+}

@@ -1,0 +1,23 @@
+{
+  "book_id": "lich-chu-be-toan-kinh-skqs-pd",
+  "title_vi": "Chu Bễ Toán Kinh — 2 Quyển & Âm Nghĩa (Thiên Văn Cái Thiên · Thất Hành Lục Gian · Lịch Toán Cổ Điển)",
+  "title_orig": "周髀算經 (四庫全書本 · 二卷 · 音義一卷)",
+  "author": "Triệu Quân Khanh chú (Hán) · Chân Loan trọng thuật (Bắc Chu) · Lý Thuần Phong chú (Đường) · Lý Tịch Âm Nghĩa (Đường)",
+  "year": "Càn Long 49 (1784)",
+  "subject": "lich_phong_thuy",
+  "school": "trach_nhat",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E5%91%A8%E9%AB%80%E7%AE%97%E7%B6%93_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 37565,
+  "notes_vi": "Bản tóm lược trọn bộ 2 Quyển + 1 Quyển Âm Nghĩa Chu Bễ Toán Kinh từ Văn Uyên Các Tứ Khố Toàn Thư Quyển 786 (kèm Ngự Đề Tống Bản & Tứ Khố Đề Yếu 1784): đối thoại Chu Công–Thương Cao, Câu Cổ Viên Phương Đồ, phép ống trúc đo Nhật Kính 1.250 lý & phản biện Giao Chỉ 442 CN của Lý Thuần Phong, Thất Hành Lục Gian 7 quỹ đạo Mặt Trời, Tuyền Ki Tứ Du, thang lịch Chương 19 · Bộ 76 · Toại 1.520 · Thủ 4.560 · Cực 31.920 năm và Nguyệt Hậu Thiên 13° 7/19."
+}

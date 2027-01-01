@@ -1,0 +1,23 @@
+{
+  "book_id": "mai-hoa-chu-dich-co-chiem-phap-trinh-quynh-pd",
+  "title_vi": "Chu Dịch Cổ Chiêm Pháp & Chương Cú Ngoại Biên (Sa Tùy Trình Quýnh)",
+  "title_orig": "周易古占法 (四庫全書本 · 十一篇) · 周易章句外編",
+  "author": "Trình Quýnh (Sa Tùy · Nam Tống 1160) — Tứ Khố Kinh Bộ",
+  "year": "Thiệu Hưng 30 (1160) / Tứ Khố 1781",
+  "subject": "mai_hoa_luc_hao",
+  "school": "mai_hoa",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%E5%8F%A4%E5%8D%A0%E6%B3%95_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 26122,
+  "notes_vi": "Bản hiệu khảo trọn vẹn Chu Dịch Cổ Chiêm Pháp (11 Thiên) và Chu Dịch Chương Cú Ngoại Biên của Sa Tùy Trình Quýnh (Thiệu Hưng 30 — 1160, người thầy mở đường cho Chu Hy viết Dịch Học Khải Mông) theo Văn Uyên Các Tứ Khố Toàn Thư: phép Gia Nhất Bội Pháp 18 biến lập 64 quẻ và 4.096 biến quái (64/384/960/1.280), 7 luật chiêm lệ từ 0 đến 6 hào biến (5 hào biến xem hào bất biến), chứng minh luật Quải Nhất đủ cả 3 biến cỏ thi (12:4:20:28), 9 biến 8 và 6 biến 7, Vô Xạ–Trọng Lữ làm Cơ Số 60 điệu và lệ Yết Bạc Giả giải Chí Nhật Bế Quan."
+}

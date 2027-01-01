@@ -1,0 +1,20 @@
+{
+  "book_id": "ky-mon-luc-nham-dai-toan-quyen-7-12-pd",
+  "title_vi": "Lục Nhâm Đại Toàn — Khoá Kinh Tập 64 Khoá & Tất Pháp Phú 100 Pháp (Quyển 7–12)",
+  "title_orig": "六壬大全（卷七至卷十二：課經集六十四課 · 畢法賦百法全）",
+  "author": "Quách Tái Lai hiệu đính · Lăng Phúc Nghiêu (Tứ Khố Toàn Thư)",
+  "school": "dai_luc_nham",
+  "subject_id": "ky_mon_thai_at",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "source_url": "https://zh.wikisource.org/wiki/%E5%85%AD%E5%A3%AC%E5%A4%A7%E5%85%A8",
+  "bytes_utf8": 52205,
+  "language": "vi"
+}

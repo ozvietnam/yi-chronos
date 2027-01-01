@@ -1,0 +1,20 @@
+{
+  "book_id": "lich-tuyen-trach-ky-yeu-nam-binh-cat-pd",
+  "title_vi": "Tuyển Trạch Kỷ Yếu — Thượng Biên & Hạ Biên (Nam Bỉnh Cát, 1867)",
+  "title_orig": "選擇紀要（序 · 上編 · 下編 — 南秉吉，1867）",
+  "author": "Nam Bỉnh Cát (Triều Tiên Quan Tượng Giám biên soạn, 1867)",
+  "school": "lich_phong_thuy",
+  "subject_id": "lich_phong_thuy",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "source_url": "https://zh.wikisource.org/wiki/%E9%81%B8%E6%93%87%E7%B4%80%E8%A6%81",
+  "bytes_utf8": 35565,
+  "language": "vi"
+}

@@ -1,0 +1,23 @@
+{
+  "book_id": "kinh-dich-trinh-khang-thanh-chu-vuong-ung-lan-pd",
+  "title_vi": "Chu Dịch Trịnh Khang Thành Chú — Toàn Tập Hiệu Đính (Hán Trịnh Huyền · Tống Vương Ứng Lân Tập Hợp)",
+  "title_orig": "周易鄭康成註 (維基文庫點校本)",
+  "author": "Trịnh Huyền chú (Đông Hán) · Vương Ứng Lân tập hợp (Nam Tống)",
+  "year": "Nam Tống (Vương Ứng Lân 1223–1296)",
+  "subject": "kinh_dich",
+  "school": "dich_hoc",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%E9%84%AD%E5%BA%B7%E6%88%90%E8%A8%BB_(%E7%B6%AD%E5%9F%BA%E6%96%87%E5%BA%AB%E9%BB%9E%E6%A0%A1%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 27749,
+  "notes_vi": "Bản phục dựng di văn Hán Dịch Chu Dịch Trịnh Khang Thành Chú do Vương Ứng Lân đời Nam Tống sưu tập trọn 66 mục: phép Hào Thần 12 Chi & 28 Tú, phép Hỗ Thể 2–4 / 3–5, cổ chữ Hán–Ngụy (Lý Sương, Bưu Mông, Cốc ngưu Đại Súc), chế độ lễ pháp Hán–Chu (Thái ấp 300 hộ, 2.500 quân Sư, Cửu Cức Ngoại Triều, Tam Đổi Lịch Lâm quẻ), Đại Diễn 50 dùng 49, Tinh Khí 7–8 và Du Hồn 9–6, kèm Nguyên Bạt Cấp Cổ Đường."
+}

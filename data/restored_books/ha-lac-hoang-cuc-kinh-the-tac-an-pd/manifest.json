@@ -1,0 +1,25 @@
+{
+  "book_id": "ha-lac-hoang-cuc-kinh-the-tac-an-pd",
+  "title_vi": "Hoàng Cực Kinh Thế Tác Ẩn — 2 Quyển Tứ Khố (Trương Hành Thành)",
+  "title_orig": "皇極經世索隱（欽定四庫全書本 · 宋張行成撰 · 二卷）",
+  "author": "Trương Hành Thành (tự Văn Nhiêu · Lâm Cùng · Bắc–Nam Tống)",
+  "year": "Tống (dâng sách Càn Đạo 2 · 1166; Tứ Khố khôi phục từ Vĩnh Lạc Đại Điển 1781)",
+  "school": "ha_lac",
+  "subject_id": "ha_lac_hoang_cuc",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "source_of_record": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%E7%B4%A2%E9%9A%B1_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "source_url": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%E7%B4%A2%E9%9A%B1_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "extractor": "lop_chu",
+  "pages": 10,
+  "total_pages": 10,
+  "total_chunks_source": 4,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 28040,
+  "notes_vi": "Phục dựng trọn vẹn Đề Yếu Càn Long 46 (khôi phục từ Vĩnh Lạc Đại Điển tách khỏi chú Thiệu Bá Ôn thành 2 quyển), Nguyên Tự, Tổng Yếu, 12 Hội Cơ Yếu Đồ, Luật Lữ Thanh Âm Cơ Yếu Đồ (112 thanh · 152 âm · 289.816.576 Thông Số) và toàn bộ Quan Vật Nội Thiên 1–12 kèm Tác Ẩn của Trương Hành Thành (324 vị Cửu Cửu · Sáu Vật Câu Cá · Trung Trí Trương Lương – Địch Nhân Kiệt · Dĩ Vật Quan Vật)."
+}

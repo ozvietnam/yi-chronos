@@ -1,0 +1,22 @@
+{
+  "book_id": "ha-lac-giang-vinh-tinh-uan-pd",
+  "title_vi": "Hà Lạc Tinh Uẩn — Quyển 1 & 2 Nội Thiên (Tuyến Hà Đồ · 5 Bài Tựa Càn Long)",
+  "title_orig": "河洛精蘊 (卷一 · 卷二之首 · 乾隆五序)",
+  "author": "Giang Vĩnh (Thận Tu Tiên Sinh · Đời Thanh Càn Long)",
+  "school": "ha_lac",
+  "subject_id": "ha_lac_hoang_cuc",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E6%B2%B3%E6%B4%9B%E7%B2%BE%E8%98%8A",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 69587,
+  "language": "vi",
+  "language_orig": "lzh",
+  "notes_vi": "Chuyển ngữ và bình chú trọn vẹn bản Hà Lạc Tinh Uẩn lưu hành trên kho mở (Wikisource mã 1147027): đủ 5 bài Tựa thời Càn Long (Lư Văn Thiệu 1785, Kim Sĩ Tùng 1776, Tào Văn Thực 1776, Giang Vĩnh Tự Tự 1759 năm 79 tuổi, Phương Xương Cảo 1775 — đính chính lỗi rụng chữ thập niên hiệu Càn Long tứ tuế), trọn Quyển 1 (Tuyến Hà Đồ đường kính 10 bán kính 5 chứng minh Thực Số Càn 9 Đoài 4 Ly 3 Chấn 8 Tốn 2 Khảm 7 Cấn 6 Khôn 1; Thủ vĩ tương hàm & Ám thất; Ngũ Âm Thập Nhị Luật cách bát; đính chính lỗi in ngẫu tam thành ngẫu nhị trong Thiếu Dương 7+2; phản biện Diệp Thái, Lai Tri Đức, Cung Hoán) cùng phần đầu Quyển 2 hiện lưu (Hậu Thiên có trước Văn Vương, Bát Tượng hóa Thủy 1 Hỏa 1 Mộc 2 Kim 2 Thổ 2)."
+}

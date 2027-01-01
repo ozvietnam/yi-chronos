@@ -1,0 +1,23 @@
+{
+  "book_id": "kinh-dich-dich-tieu-truyen-tham-cai-pd",
+  "title_vi": "Dịch Tiểu Truyện — 6 Quyển Biện Chính Thể, Biến Thể & Chi Quái Tả Truyện (Thẩm Cai)",
+  "title_orig": "易小傳 (文淵閣四庫全書本 · 第一〇冊 · 六卷)",
+  "author": "Thẩm Cai (Thẩm Thừa Tướng, Nam Tống) — Tứ Khố Tập 10",
+  "year": "Thiệu Hưng / Càn Long 42 (1777)",
+  "subject": "kinh_dich",
+  "school": "dich_hoc",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E6%98%93%E5%B0%8F%E5%82%B3_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 26028,
+  "notes_vi": "Bản hiệu khảo trọn vẹn 6 Quyển Dịch Tiểu Truyện (64 quẻ hoàn chỉnh) của Thẩm Cai (tự Thủ Ước, Thẩm Thừa Tướng thời Tống Cao Tông) theo Văn Uyên Các Tứ Khố Toàn Thư Tập 10: song hành Chính Thể với Biến Thể (Chi Quái Tả Truyện — Quốc Ngữ), phân định 7–8 tĩnh và 9–6 động, nhãn Bát Cung Bát Thế 4.096 quẻ biến trên đầu mỗi quẻ, phản biện thuyết Dương Tam Âm Tứ bằng phép Phủ Ngưỡng 18 cụm, Lục Long theo Địa Chi, Khôn Thổ Tây Nam sinh Kim, Tượng Đồn Ngư quẻ Trung Phu và thiên Luận cuối mỗi quẻ."
+}

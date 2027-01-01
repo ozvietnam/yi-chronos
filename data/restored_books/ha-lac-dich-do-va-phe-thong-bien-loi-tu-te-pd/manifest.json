@@ -1,0 +1,23 @@
+{
+  "book_id": "ha-lac-dich-do-va-phe-thong-bien-loi-tu-te-pd",
+  "title_vi": "Dịch Đồ Thông Biến (5 Quyển) & Dịch Phệ Thông Biến (3 Quyển) — Toán Học Hà Đồ & Đại Diễn (Lôi Tư Tề)",
+  "title_orig": "易圖通變 (五卷) · 易筮通變 (三卷) — 文淵閣四庫全書本",
+  "author": "Lôi Tư Tề (Không Sơn Tiên Sinh, Tống–Nguyên) — Tứ Khố Toàn Thư",
+  "year": "Càn Long 46 (1781)",
+  "subject": "ha_lac_hoang_cuc",
+  "school": "ha_lac",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E6%98%93%E5%9C%96%E9%80%9A%E8%AE%8A_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 29212,
+  "notes_vi": "Bản hiệu khảo trọn vẹn Dịch Đồ Thông Biến (5 Quyển) và Dịch Phệ Thông Biến (3 Quyển, 5 Thiên) của Lôi Tư Tề (Không Sơn tiên sinh) theo Văn Uyên Các Tứ Khố Toàn Thư (hiệu định 1781, kèm tựa Trương Tông Diễn, Yết Hề Tư 1332, Ngô Toàn Tiết 1332 và Tự Đại Đức Canh Tý 1300): dựng lại Viên Bố Hà Đồ 40 thực số (Khảm 1, Khôn 2, Chấn 3, Tốn 4, Càn 6, Đoài 7, Cấn 8, Ly 9) và 15 hư dụng, Tham Ngũ khởi Cấn, phân định Chi quái Tả Truyện, giải mã 7–8 tĩnh thành 9–6 động và cơ cấu 1 Thái Cực + 1 Quải Nhất ký biến + 48 cọng Điệp Tứ trừ 16 quẻ Du–Quy Hồn."
+}

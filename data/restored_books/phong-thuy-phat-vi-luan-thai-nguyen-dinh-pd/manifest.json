@@ -1,0 +1,20 @@
+{
+  "book_id": "phong-thuy-phat-vi-luan-thai-nguyen-dinh-pd",
+  "title_vi": "Phát Vi Luận — 1 Quyển Tứ Khố (Thái Nguyên Định)",
+  "title_orig": "發微論 (一卷 · 四庫全書本)",
+  "author": "Thái Nguyên Định (Tống)",
+  "year": "Nam Tống (~1135–1198)",
+  "school": "phong_thuy",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "source_of_record": "https://zh.wikisource.org/wiki/%E7%99%BC%E5%BE%AE%E8%AB%96_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "extractor": "lop_chu",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 23079
+}

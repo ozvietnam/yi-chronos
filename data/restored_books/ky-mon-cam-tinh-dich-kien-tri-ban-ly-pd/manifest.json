@@ -1,0 +1,25 @@
+{
+  "book_id": "ky-mon-cam-tinh-dich-kien-tri-ban-ly-pd",
+  "title_vi": "Cầm Tinh Dịch Kiến — 1 Quyển Tứ Khố (Trì Bản Lý · Thất Nguyên Phiên Cầm Đảo Tướng)",
+  "title_orig": "禽星易見（欽定四庫全書本 · 明池本理撰 · 一卷）",
+  "author": "Trì Bản Lý (Cám Châu · Minh đại · tác giả Cầm Độn Đại Toàn)",
+  "year": "Minh (Hoằng Trị–Chính Đức · Tứ Khố tháng 10 năm 1781)",
+  "school": "ky_mon",
+  "subject_id": "ky_mon_thai_at",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "source_of_record": "https://zh.wikisource.org/wiki/%E7%A6%BD%E6%98%9F%E6%98%93%E8%A6%8B_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "source_url": "https://zh.wikisource.org/wiki/%E7%A6%BD%E6%98%9F%E6%98%93%E8%A6%8B_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "extractor": "lop_chu",
+  "pages": 10,
+  "total_pages": 10,
+  "total_chunks_source": 2,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 24546,
+  "notes_vi": "Phục dựng trọn vẹn Đề Yếu Càn Long 46 (Minh Sử Cầm Độn Đại Toàn & Cầm Tinh Dịch Kiến, đính chính Đẩu Mộc Giải là con Cua) cùng toàn văn Cầm Tinh Dịch Kiến của Trì Bản Lý: 7 Nguyên × 4 Tiến Tướng = 28 Tướng (15 ngày/tướng), 15 Tiến / 13 Thoái Tinh, bách khoa 28 Tú, thuật Phiên Cầm – Đảo Tướng, Tỏa Bạc 12 Cung, Nhật 16 / Dạ 12 Cầm, Cầm Độn Bát Môn (Tôn Thương Đế Phúc Sinh Tử Bại Hưu) và 9 mục chiêm bốc phối Độn."
+}

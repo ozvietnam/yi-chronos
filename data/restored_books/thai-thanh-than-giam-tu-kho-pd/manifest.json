@@ -1,0 +1,25 @@
+{
+  "book_id": "thai-thanh-than-giam-tu-kho-pd",
+  "title_vi": "Thái Thanh Thần Giám — Bản Tứ Khố Toàn Thư (6 Quyển · Vĩnh Lạc Đại Điển)",
+  "title_orig": "太清神鑒（欽定四庫全書本 · 六卷）",
+  "author": "Vô danh (Tống nhân, bản cũ đề thác Vương Phác — Hậu Chu)",
+  "year": "Tống đại (thu thập từ Vĩnh Lạc Đại Điển · hiệu đính Tứ Khố 1781)",
+  "school": "nhan_tuong_hoc",
+  "subject_id": "nhan_tuong",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "source_of_record": "https://zh.wikisource.org/wiki/%E5%A4%AA%E6%B8%85%E7%A5%9E%E9%91%91_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "source_url": "https://zh.wikisource.org/wiki/%E5%A4%AA%E6%B8%85%E7%A5%9E%E9%91%91_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "extractor": "lop_chu",
+  "pages": 10,
+  "total_pages": 10,
+  "total_chunks_source": 8,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 32076,
+  "notes_vi": "Tổng hợp trọn vẹn 8 thiên gồm Tứ Khố Đề Yếu (tháng 9 Càn Long 46), Nguyên Tự và toàn bộ 6 quyển phục hồi 7–8 phần 10 từ Vĩnh Lạc Đại Điển: 7 phẩm hình Thuyết Ca, luật Cốt Quân Nhục Thần, Tạp Thuyết Thanh–Thần–Khí, 4 dải bộ vị ngang khắp mặt và phép tính 5 Phân Học Đường, Tâm Thuật 7 tốt 7 xấu, phép thở Quy Tức, Lục Thú Khí, Quách Lâm Tông Bát Pháp, Thập Thú Quý Tướng, Thanh từ Đan Điền, 18 mục Chẩm Cốt Động Trung, Hắc Chí Bộ và Tướng Phụ Nữ, kèm đối chiếu Ngọc Quản Chiếu Thần Cục và Từ điển 4 cột."
+}
