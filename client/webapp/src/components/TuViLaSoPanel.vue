@@ -83,6 +83,7 @@ async function castChart(tuyChon) {
     return;
   }
   const so = ++luot;
+  const phaiGui = phaiTuHoa.value;
   loading.value = true;
   errorMsg.value = "";
   copyStatus.value = "";
@@ -112,7 +113,7 @@ async function castChart(tuyChon) {
         || "Máy chủ chưa trả lá số hợp lệ.",
       );
     }
-    phaiHopLe = phaiTuHoa.value;
+    phaiHopLe = phaiGui;
     data.value = resp.la_so;
     nhanLuaChon(resp.tu_hoa_lua_chon);
     hoaLinhCacLoi.value = resp.hoa_linh_cac_loi || [];

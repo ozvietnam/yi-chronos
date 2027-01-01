@@ -71,13 +71,16 @@ watch(currentPerson, () => fetchAvailablePersons(), { immediate: false });
 
 async function _parseAnalysisResponse(r, { allow404 = false } = {}) {
   const body = await r.json().catch(() => null);
+  const isPlainObj = body && typeof body === "object" && !Array.isArray(body);
   if (allow404 && r.status === 404) {
-    return body && typeof body === "object" ? body : { status: "not_found" };
+    return isPlainObj ? { ...body, status: "not_found" } : { status: "not_found" };
   }
   if (!r.ok) {
-    throw new Error((typeof body?.detail === "string" && body.detail) || body?.message || `HTTP ${r.status}`);
+    const detail = isPlainObj && typeof body.detail === "string" ? body.detail : "";
+    const message = isPlainObj && typeof body.message === "string" ? body.message : "";
+    throw new Error(detail || message || `HTTP ${r.status}`);
   }
-  if (!body || typeof body !== "object") {
+  if (!isPlainObj) {
     throw new Error("Dữ liệu phân tích không hợp lệ.");
   }
   return body;

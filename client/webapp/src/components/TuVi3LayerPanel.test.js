@@ -214,4 +214,50 @@ describe('TuVi3LayerPanel', () => {
     await vi.waitFor(() => expect(el.textContent).toContain('Dữ liệu lá số không hợp lệ'))
     expect(goiSau200).toBe(0)
   })
+
+  it('hiện lỗi khi bấm Viết lại thất bại và cho phép thử lại gia-vi sau HTTP 500 (Đợt 300)', async () => {
+    let lanNarr = 0
+    let lanGiaVi = 0
+    const tra = (x, s = 200) => new Response(JSON.stringify(x), { status: s })
+    vi.stubGlobal('fetch', vi.fn(async (u, o) => {
+      const url = String(u), b = o?.body ? JSON.parse(o.body) : null
+      if (url.includes('/from-birth')) return tra(KQ)
+      if (url.endsWith('/narrative')) {
+        lanNarr += 1
+        return lanNarr === 1 ? tra({ narrative: 'BÀI GỐC ĐÃ CÓ' }) : tra({ detail: 'err' }, 503)
+      }
+      if (url.endsWith('/chu-de') && !b) return tra({ chu_de: [{ slug: 'a', ten: 'Mục Một' }] })
+      if (url.endsWith('/chu-de') && b?.chu_de) return tra({ narrative: 'BÀI MỤC MỘT' })
+      if (url.endsWith('/gia-vi')) {
+        lanGiaVi += 1
+        return lanGiaVi === 1
+          ? tra({ detail: 'err' }, 500)
+          : tra({ cau_hoi: [{ atom_id: 'at-2', sao_vi: 'Tử Vi', cau_hoi: 'Câu hỏi lần hai?' }] })
+      }
+      return tra({ detail: 'skip' }, 422)
+    }))
+
+    const el = document.createElement('div')
+    const app = createApp({ render: () => h(TuVi3LayerPanel, { birthDatetimeLocal: '1975-11-02T14:30', gender: 'nam' }) })
+    app.mount(el)
+    dang.push(app)
+    await vi.waitFor(() => expect(el.textContent).toContain('BÀI GỐC ĐÃ CÓ'))
+
+    const bam = (txt) => vi.waitFor(() => {
+      const n = [...el.querySelectorAll('button')].find((x) => x.textContent.includes(txt) && !x.disabled)
+      if (!n) throw new Error(txt)
+      n.click()
+    })
+
+    await bam('Viết lại')
+    await vi.waitFor(() => expect(el.textContent).toContain('Bài viết riêng chưa soạn được lúc này'))
+    expect(el.textContent).toContain('BÀI GỐC ĐÃ CÓ')
+
+    await bam('Mục Một')
+    await vi.waitFor(() => expect(el.textContent).toContain('BÀI MỤC MỘT'))
+    await bam('Soi mình')
+    await vi.waitFor(() => expect(el.textContent).toContain('HTTP 500'))
+    el.querySelector('.mc-sau-err button')?.click()
+    await vi.waitFor(() => expect(el.textContent).toContain('Câu hỏi lần hai?'))
+  })
 })
