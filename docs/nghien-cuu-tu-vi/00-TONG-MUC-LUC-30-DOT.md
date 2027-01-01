@@ -883,3 +883,23 @@ Giữ nguyên các mục `1–4` của mốc `100` PR ở trên để tương th
 - **4 trụ thực chiến** *(theo chỉ đạo `0057` của chiến dịch Tử Vi — lưu ý tệp `docs/decisions/0057-phong-tu-soi-cuc-bo-va-dung-mo-sach-sau-240.md` trên kho là ADR của làn Nhân Tướng)*: **(1)** `goc_khi.json` giảm trung thực `76 → 71` (`chua_ro: 15 → 10`, không bịa trích dẫn, `#1933`); **(2)** kiểm định đa biến chống Barnum `N = 600` (`#1962`) + `holistic_verifier` V2 (`#1976`, `#1978`, `#1982`); **(3)** `321` thẻ biên dịch qua đủ `12/12` môn (`#491` `daa2801e1`) & bí danh định tuyến `"cung cộng sự"` (`#1942` `1cf7caa9d`); **(4)** Vận Năm Đinh Mùi 2027 & 12 tháng Lưu Nguyệt 3 tầng đời thường đầu-cuối (`#1951`, `#1961`, `#1979`, `#1983`, `#1984`).
 - **Cổng CI & bất biến trên `origin/main @ 2060f4ee0`:** **`EXPECTED_FILES=393`** (`3` bất biến AST Zero-PII toàn kho); **`299` PDF công cộng Docker** (`35` layer Stage 2); **`86`** chuyên khảo (`01..86`); **`63/63`** Định Lý Gốc (`14` nhãn, `min=3`); **`31/31`** Hình Tượng Hiện Đại (`14` + `13` + `4`); **`goc_khi.json = 71`** (`chua_ro=10, nguoc=31, so_dem=19, di_kem=11`); **`GIU = {}`**.
 - **Lưu ý kiểm chứng sống:** tại thời điểm mở Mục 34 (`2060f4ee0`), `kinhdich.online` đang phục vụ gói `assets/index-Cn1HfB-4.js`; cổng `/api/tu-vi/luu-nien-12-thang` trả `404` do Coolify chưa dựng xong bản sau `#1961` — sẽ rà lại sau khi triển khai hoàn tất.
+
+## 35. Mốc `450` PR, Đồng Bộ Đằng Sơn · Đại Vận · Lưu Nguyệt 2027 & Phủ Sạch Nhãn `"Cộng sự"`
+
+> **Quy ước kiểm đếm:** `444` (Mục 34) `+ 6` PR chuỗi `yi-tu-vi` đã gộp (`#1992, #1993, #1994, #1996, #2001, #2002`) `= 450` PR đã gộp; **`86`** chuyên khảo (`01..86`); **`47`** ấn phẩm PDF A4 mới (`831` trang, **`17.852.458 B`** — kế thừa từ Mục 14–34). Trên `origin/main @ 1fb69b0bd`, cổng CI đạt **`EXPECTED_FILES=474`** (tăng `393 → 474`, `+81` từ 3 lô sách cổ anh em `#1986` `792d0d807`, `#1968` `96694c97b`, `#1974` `6751253bf`, ngoài bộ đếm `+6`) và Docker nhúng tường minh **`299` PDF công cộng** (`_extract_embedded_pdf_copies`, **`35` layer Stage 2**).
+
+### 35.1. Danh sách `+6` PR mới đã gộp (`#1992..#2002`)
+
+| PR | Commit gộp (`main`) | Nội dung chính |
+| ---: | --- | --- |
+| `#1992` | `a0d09f4ab` | Cập nhật Tổng Mục Lục Mục 34 mốc `444` PR & `86` chuyên khảo (`test_dot444_index_444.py`, tách rõ nguồn `EXPECTED_FILES=393`, `299` PDF Docker, `321` thẻ `#491` và chỉ đạo `0057`). |
+| `#1993` | `bea403eda` | `LuuNguyet2027Card.vue`: thêm cờ khử trùng request đang bay `baTangDangTaiCho` + kiểm URL `gender=`/lỗi `500`/retry; `engine/tu_vi/van_han.py:85` dùng `p.resolve().as_uri() + "?mode=ro"`; `test_dot432` phủ đủ `5/5` nhánh `area_line`. |
+| `#1994` | `487cc93d2` | `client/webapp/src/lib/api.js`: `getNatalUniverse()` nay truyền tham số `year` (khớp `api/main.py:762`) để `namAmLichHienTai()` (`2026` trước Tết Đinh Mùi) có hiệu lực thật; `DangSonPanel.vue` thêm `watch([activePersonKey, activeBirthDatetime, () => muiCua(activeBirthDatetime.value)], ...)` (`ADR-0040` + chặn rò hồ sơ trùng giờ sinh), khóa race `dataLuot`/`rhythmLuot`, kiểm chặt plain-object, `role="alert"`, nhãn `"Nô Bộc" → "Cộng sự"`, kèm `DangSonPanel.test.js` (`4` ca). |
+| `#1996` | `a3e208212` | Đổi `2` nhãn hiển thị còn sót `no_boc` → `'Cộng sự'` tại `TuVi3LayerPanel.vue:676` và `ChanDungPanel.vue:66` (giữ khóa nội bộ `no_boc`), kèm ca kiểm tại `ChanDungPanel.test.js`. |
+| `#2001` | `facca0e68` | Khép sạch `P3` sau `#1993/#1994/#1996`: reset `baTangMo = false` khi `!moiSinh`, test race đổi `gender` đang bay, dọn `nhoMui` ở `DangSonPanel.test.js`, ca kiểm `no_boc → Cộng sự` tại `TuVi3LayerPanel.test.js` (`26/26` test xanh). |
+| `#2002` | `1fb69b0bd` | `DaiVanPanel.vue`: thay `3` chỗ `HTTP ${resp.status}` sang `loiDeHieu(resp.status)` + `_errMsg(e)`, thêm `tenCung()` (`"Nô Bộc" → "Cộng sự"`), guard `litHoa()` (`Array.isArray`, `typeof h.cung === "string"`), thêm `activePersonKey` vào `watch`, kèm test mới (`8/8` test xanh). |
+
+### 35.2. Bất biến hệ thống sau Mục 35 (`origin/main @ 1fb69b0bd`)
+- **Cổng CI & Docker:** **`EXPECTED_FILES=474`** (timeout job `gate` trên `deploy.yml` đã nâng `15 → 25` phút tại `#1997` `5847f3626`); **`299` PDF công cộng Docker** (`35` layer Stage 2).
+- **Kho tri thức & hiển thị:** **`86`** chuyên khảo (`01..86`); **`63/63`** Định Lý Gốc (`14` nhãn, `min=3`); **`31/31`** Hình Tượng Hiện Đại (`14` + `13` + `4`); **`goc_khi.json = 71`** (`chua_ro=10, nguoc=31, so_dem=19, di_kem=11`); **`GIU = {}`**.
+- **Lưu ý kiểm chứng sống:** tại thời điểm mở Mục 35 (`1fb69b0bd`), `kinhdich.online` đang phục vụ `assets/index-Cn1HfB-4.js`; cổng `/api/tu-vi/luu-nien-12-thang` trả `404` do các PR anh em liên tục gộp làm hủy chồng workflow dựng image — tiếp tục rà lại sau khi lượt deploy hoàn tất.
