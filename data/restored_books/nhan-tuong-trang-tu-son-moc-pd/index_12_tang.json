@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-trang-tu-son-moc-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Trang Tử · Sơn Mộc (zh.wikisource.org, revid=11117707) về làm chủ ngoại vật, thuyền trống bớt nóng giận, vẻ mộc mạc tự nhiên, tình bạn bền vững, cử chỉ chân thành và không đánh đồng nghèo khó với phẩm giá.",
+  "monographs": [
+    {
+      "slug": "sm-01-lam-chu-ngoai-vat-khong-bi-keo-cung-nhac",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Làm chủ mọi vật xung quanh mà không để hoàn cảnh bên ngoài biến mình thành kẻ bị chi phối",
+      "title_zh": "山木 · 物物而不物於物",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/山木&oldid=11117707",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "物物而不物於物",
+      "summary_vi": "Trang Tử chỉ ra rằng cứng nhắc một khuôn luôn dễ vấp ngã khi hoàn cảnh đổi chiều. Tinh thần linh hoạt giúp ta sử dụng công cụ hay lời nhận xét bên ngoài để phục vụ đời sống, thay vì bị chúng trói buộc — nối thẳng sang Bergson (1911) (#148).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Sơn Mộc, zh.wikisource.org). Chỉ dùng để tự quán sát sự linh hoạt trước hoàn cảnh, bớt nóng giận do suy đoán ý xấu, giữ vẻ mộc mạc tự nhiên, tình bạn bền vững và không đánh đồng hoàn cảnh vật chất với phẩm giá — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Linh hoạt bên trong giúp nét mặt và cử chỉ tự nhiên hơn.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (~thế kỷ IV–III TCN) — Ngoại Thiên Trang Tử trên zh.wikisource.org",
+        "authors_vi": "Trang Tử · Sơn Mộc (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Làm chủ hoàn cảnh chứ không bị vật bên ngoài kéo đi; bớt giận dữ nhờ buông suy đoán chủ quan; rèn giũa rồi trở về vẻ mộc mạc; tình giao hảo bền lâu hơn lời ngọt ngắn hạn; dáng vẻ thuận tự nhiên và tình cảm chân thật; nghèo khó vật chất không phải suy sụp tinh thần.",
+        "polemical_target_vi": "Sự cứng nhắc bám chấp vào ngoại vật, phản ứng nóng nảy trước chuyện chưa rõ nguyên nhân, phô trương gượng ép và thói đánh giá con người qua áo quần."
+      }
+    },
+    {
+      "slug": "sm-02-thuyen-trong-cham-thuyen-bot-gian-vi-suy-doan",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Chiếc thuyền trống trôi tới chạm vào thuyền mình thì người nóng tính cũng chẳng giận; chỉ khi nghĩ có người cố ý mới nổi sân",
+      "title_zh": "山木 · 有虛船來觸舟",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/山木&oldid=11117707",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "有虛船來觸舟",
+      "summary_vi": "Một bài học tâm lý cực sáng về cảm xúc trên khuôn mặt: cơn giận hay ánh mắt căng thường bật ra không chỉ vì sự việc, mà vì ta tự suy diễn ác ý phía sau. Buông bớt phản xạ quy chụp giúp giữ độ đàn hồi dễ chịu cho tinh thần.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Sơn Mộc, zh.wikisource.org). Chỉ dùng để tự quán sát sự linh hoạt trước hoàn cảnh, bớt nóng giận do suy đoán ý xấu, giữ vẻ mộc mạc tự nhiên, tình bạn bền vững và không đánh đồng hoàn cảnh vật chất với phẩm giá — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Trước khi căng nét mặt, hãy kiểm tra xem mình có đang suy diễn quá mức không.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (~thế kỷ IV–III TCN) — Ngoại Thiên Trang Tử trên zh.wikisource.org",
+        "authors_vi": "Trang Tử · Sơn Mộc (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Làm chủ hoàn cảnh chứ không bị vật bên ngoài kéo đi; bớt giận dữ nhờ buông suy đoán chủ quan; rèn giũa rồi trở về vẻ mộc mạc; tình giao hảo bền lâu hơn lời ngọt ngắn hạn; dáng vẻ thuận tự nhiên và tình cảm chân thật; nghèo khó vật chất không phải suy sụp tinh thần.",
+        "polemical_target_vi": "Sự cứng nhắc bám chấp vào ngoại vật, phản ứng nóng nảy trước chuyện chưa rõ nguyên nhân, phô trương gượng ép và thói đánh giá con người qua áo quần."
+      }
+    },
+    {
+      "slug": "sm-03-ren-giua-xong-tro-ve-ve-moc-mac-tu-nhien",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Đẽo gọt mài giũa cho tinh tế rồi cuối cùng vẫn quay về vẻ mộc mạc chân thành ban đầu",
+      "title_zh": "山木 · 旣彫旣琢復歸於朴",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/山木&oldid=11117707",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "旣彫旣琢，復歸於朴",
+      "summary_vi": "Học hỏi quy tắc giao tiếp, ăn mặc hay giọng nói rất đáng quý, nhưng đừng để lớp vỏ kỹ xảo đóng cứng lên sự sống (something mechanical encrusted upon the living, Bergson 1911 #148). Vẻ đẹp bền lâu nhất luôn giản dị và ấm áp.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Sơn Mộc, zh.wikisource.org). Chỉ dùng để tự quán sát sự linh hoạt trước hoàn cảnh, bớt nóng giận do suy đoán ý xấu, giữ vẻ mộc mạc tự nhiên, tình bạn bền vững và không đánh đồng hoàn cảnh vật chất với phẩm giá — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Kỹ năng tốt nhất là khi trông như tự nhiên vốn thế.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (~thế kỷ IV–III TCN) — Ngoại Thiên Trang Tử trên zh.wikisource.org",
+        "authors_vi": "Trang Tử · Sơn Mộc (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Làm chủ hoàn cảnh chứ không bị vật bên ngoài kéo đi; bớt giận dữ nhờ buông suy đoán chủ quan; rèn giũa rồi trở về vẻ mộc mạc; tình giao hảo bền lâu hơn lời ngọt ngắn hạn; dáng vẻ thuận tự nhiên và tình cảm chân thật; nghèo khó vật chất không phải suy sụp tinh thần.",
+        "polemical_target_vi": "Sự cứng nhắc bám chấp vào ngoại vật, phản ứng nóng nảy trước chuyện chưa rõ nguyên nhân, phô trương gượng ép và thói đánh giá con người qua áo quần."
+      }
+    },
+    {
+      "slug": "sm-04-tinh-giao-hao-ben-lau-nhu-nuoc-la",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Tình giao hảo bền chặt nhẹ nhàng như nước trong; lời đường mật quá mức lại chóng phai nhạt",
+      "title_zh": "山木 · 君子之交淡若水",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/山木&oldid=11117707",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "君子之交淡若水",
+      "summary_vi": "Nhắc khéo trong quan sát thái độ giao tiếp: những lời tán dương vồn vã nhất thời không đảm bảo độ tin cậy bằng sự đều đặn, bình dị và chân thành qua thời gian — đúng như nguyên tắc đọc Tâm & Ngôn hành dài hạn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Sơn Mộc, zh.wikisource.org). Chỉ dùng để tự quán sát sự linh hoạt trước hoàn cảnh, bớt nóng giận do suy đoán ý xấu, giữ vẻ mộc mạc tự nhiên, tình bạn bền vững và không đánh đồng hoàn cảnh vật chất với phẩm giá — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Coi trọng độ bền hành vi hơn ấn tượng phô diễn lần gặp đầu.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (~thế kỷ IV–III TCN) — Ngoại Thiên Trang Tử trên zh.wikisource.org",
+        "authors_vi": "Trang Tử · Sơn Mộc (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Làm chủ hoàn cảnh chứ không bị vật bên ngoài kéo đi; bớt giận dữ nhờ buông suy đoán chủ quan; rèn giũa rồi trở về vẻ mộc mạc; tình giao hảo bền lâu hơn lời ngọt ngắn hạn; dáng vẻ thuận tự nhiên và tình cảm chân thật; nghèo khó vật chất không phải suy sụp tinh thần.",
+        "polemical_target_vi": "Sự cứng nhắc bám chấp vào ngoại vật, phản ứng nóng nảy trước chuyện chưa rõ nguyên nhân, phô trương gượng ép và thói đánh giá con người qua áo quần."
+      }
+    },
+    {
+      "slug": "sm-05-than-the-thuan-tu-nhien-tinh-cam-khong-gong",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Dáng vẻ không gì hơn thuận theo tự nhiên; tình cảm không gì hơn giữ trọn sự chân thành không gượng ép",
+      "title_zh": "山木 · 形莫若緣情莫若率",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/山木&oldid=11117707",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "形莫若緣，情莫若率",
+      "summary_vi": "Lời khuyên chuẩn mực về ngôn ngữ cơ thể: khi dáng đứng, cử chỉ và nét mặt biểu lộ đúng nhịp cảm xúc thật, ta không tốn sức diễn và người nghe cũng dễ cảm thấy tin cậy hơn — tránh xa sự cứng đơ máy móc (Bergson 1911 #148).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Sơn Mộc, zh.wikisource.org). Chỉ dùng để tự quán sát sự linh hoạt trước hoàn cảnh, bớt nóng giận do suy đoán ý xấu, giữ vẻ mộc mạc tự nhiên, tình bạn bền vững và không đánh đồng hoàn cảnh vật chất với phẩm giá — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Càng ít gồng diễn, thần thái càng dễ chịu và nhất quán.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (~thế kỷ IV–III TCN) — Ngoại Thiên Trang Tử trên zh.wikisource.org",
+        "authors_vi": "Trang Tử · Sơn Mộc (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Làm chủ hoàn cảnh chứ không bị vật bên ngoài kéo đi; bớt giận dữ nhờ buông suy đoán chủ quan; rèn giũa rồi trở về vẻ mộc mạc; tình giao hảo bền lâu hơn lời ngọt ngắn hạn; dáng vẻ thuận tự nhiên và tình cảm chân thật; nghèo khó vật chất không phải suy sụp tinh thần.",
+        "polemical_target_vi": "Sự cứng nhắc bám chấp vào ngoại vật, phản ứng nóng nảy trước chuyện chưa rõ nguyên nhân, phô trương gượng ép và thói đánh giá con người qua áo quần."
+      }
+    },
+    {
+      "slug": "sm-06-ngheo-vat-chat-khac-han-suy-sup-tinh-than",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Áo sờn giày rách chỉ là cảnh nghèo tạm thời, đâu phải sự suy sụp kiệt quệ của bản lĩnh bên trong",
+      "title_zh": "山木 · 貧也非憊也",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/山木&oldid=11117707",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "貧也，非憊也",
+      "summary_vi": "Tuyên ngôn phản đối kỳ thị ngoại hình và giai tầng: Trang Tử trả lời thẳng vua Ngụy rằng trang phục thiếu thốn không bao giờ đồng nghĩa với phẩm giá yếu kém. Đọc cặp #74 cùng Bergson (1911) (#148) để thấy mỗi con người đều là một cá thể sống động vượt lên mọi nhãn dán bề mặt.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Sơn Mộc, zh.wikisource.org). Chỉ dùng để tự quán sát sự linh hoạt trước hoàn cảnh, bớt nóng giận do suy đoán ý xấu, giữ vẻ mộc mạc tự nhiên, tình bạn bền vững và không đánh đồng hoàn cảnh vật chất với phẩm giá — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Không đánh giá giá trị con người qua áo quần; tư liệu triết học cổ, không đoán mệnh.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (~thế kỷ IV–III TCN) — Ngoại Thiên Trang Tử trên zh.wikisource.org",
+        "authors_vi": "Trang Tử · Sơn Mộc (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Làm chủ hoàn cảnh chứ không bị vật bên ngoài kéo đi; bớt giận dữ nhờ buông suy đoán chủ quan; rèn giũa rồi trở về vẻ mộc mạc; tình giao hảo bền lâu hơn lời ngọt ngắn hạn; dáng vẻ thuận tự nhiên và tình cảm chân thật; nghèo khó vật chất không phải suy sụp tinh thần.",
+        "polemical_target_vi": "Sự cứng nhắc bám chấp vào ngoại vật, phản ứng nóng nảy trước chuyện chưa rõ nguyên nhân, phô trương gượng ép và thói đánh giá con người qua áo quần."
+      }
+    }
+  ]
+}

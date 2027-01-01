@@ -364,6 +364,8 @@ BOOK_TITLES = {
     "nhan-tuong-newman-1873-pd": "John Henry Newman · Ý Niệm Đại Học (1873 · London)",
     "nhan-tuong-trang-tu-thien-van-pd": "Trang Tử · Thiên Vận — Tây Thi & Thời Bất Khả Chỉ (Wikisource)",
     "nhan-tuong-goethe-1883-pd": "Goethe & Eckermann · Đối Thoại (Oxenford dịch, 1883 · London)",
+    "nhan-tuong-trang-tu-son-moc-pd": "Trang Tử · Sơn Mộc — Hư Thuyền & Phục Quy Ư Phác (Wikisource)",
+    "nhan-tuong-bergson-1911-pd": "Henri Bergson · Tiếng Cười (Brereton & Rothwell dịch, 1911 · London)",
     # Tổng tập thực chứng tự chủ (PUBLIC-DOMAIN, 100% nghiên cứu YI-Chronos — 6/6 PDF)
     "bat-tu-thuc-chung-tong-hop": "Bát Tự Thực Chứng — Tổng Tập 40 Chuyên Khảo (v15.0)",
     "trach-nhat-xong-dat-tet-2027": "Trạch Nhật, Xuất Hành & Xông Đất Tết Đinh Mùi 2027 (Thực Chứng)",
@@ -577,6 +579,8 @@ BOOK_CATEGORIES = {
     "nhan-tuong-newman-1873-pd": "Nhân Tướng Học",
     "nhan-tuong-trang-tu-thien-van-pd": "Nhân Tướng Học",
     "nhan-tuong-goethe-1883-pd": "Nhân Tướng Học",
+    "nhan-tuong-trang-tu-son-moc-pd": "Nhân Tướng Học",
+    "nhan-tuong-bergson-1911-pd": "Nhân Tướng Học",
     "bat-tu-thuc-chung-tong-hop": "Tứ Trụ — Bát Tự",
     "trach-nhat-xong-dat-tet-2027": "Lịch — Phong Thuỷ",
 }
