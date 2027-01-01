@@ -7,15 +7,15 @@
 
 | Tập quyển Cổ Kim Đồ Thư Tập Thành | Dòng sạch | Thô / bỏ thẻ / không trắng | Chữ Hán gốc (*thông dụng · A · B*) | Ký tự khắc · Khảo chứng · Ký hiệu quẻ |
 | :--- | :---: | :--- | :--- | :--- |
-| Quyển 543 (*Quy Kinh · Cổ Chiêm · Nhất Toát Kim · Khư Nghi Thuyết*) | **760** | **15.080 / 15.056 / 14.100** | **10.392 Hán** (*10.391 · 1 · 0*) | **2 chữ khắc · 1 khảo chứng · 0 quẻ** |
-| Quyển 544 (*Bốc Phệ Toàn Thư 1 · Phàm Lệ · Tiền Quẻ · Nạp Giáp*) | **868** | **17.986 / 17.949 / 16.565** | **11.699 Hán** (*11.697 · 0 · 2*) | **3 chữ khắc · 2 khảo chứng · 12 quẻ** |
-| Quyển 545 (*Bốc Phệ Toàn Thư 2 · Thông Nguyên · Toái Kim · Thông Huyền Phú*) | **404** | **8.146 / 8.146 / 7.698** | **6.544 Hán** (*6.544 · 0 · 0*) | **0 chữ khắc · 0 khảo chứng · 0 quẻ** |
+| Quyển 543 (*Quy Kinh · Cổ Chiêm · Nhất Toát Kim · Khư Nghi Thuyết*) | **760** | **15.074 / 15.050 / 14.094** | **10.392 Hán** (*10.391 · 1 · 0*) | **2 chữ khắc · 1 khảo chứng · 0 quẻ** |
+| Quyển 544 (*Bốc Phệ Toàn Thư 1 · Phàm Lệ · Tiền Quẻ · Nạp Giáp*) | **866** | **17.761 / 17.724 / 16.357** | **11.631 Hán** (*11.629 · 0 · 2*) | **3 chữ khắc · 2 khảo chứng · 12 quẻ** |
+| Quyển 545 (*Bốc Phệ Toàn Thư 2 · Thông Nguyên · Toái Kim · Thông Nguyên Phú*) | **404** | **8.146 / 8.146 / 7.698** | **6.544 Hán** (*6.544 · 0 · 0*) | **0 chữ khắc · 0 khảo chứng · 0 quẻ** |
 | Quyển 546 (*Bốc Phệ Toàn Thư 3 · Xiển Áo Ca Hạ · 25 Chương Chiêm*) | **743** | **15.869 / 15.856 / 15.058** | **12.790 Hán** (*12.787 · 1 · 2*) | **1 chữ khắc · 1 khảo chứng · 0 quẻ** |
 | Quyển 547 (*Bốc Phệ Toàn Thư 4 · Thiên Nguyên Phú Thượng*) | **432** | **19.460 / 19.460 / 18.989** | **15.765 Hán** (*15.764 · 1 · 0*) | **0 chữ khắc · 0 khảo chứng · 0 quẻ** |
 | Quyển 548 (*Bốc Phệ Toàn Thư 5 · Thiên Nguyên Phú Hạ*) | **136** | **9.494 / 9.494 / 9.340** | **7.766 Hán** (*7.765 · 1 · 0*) | **0 chữ khắc · 0 khảo chứng · 0 quẻ** |
-| **Toàn khối trọn 6 quyển (Q.543–548)** | **3.343** | **86.035 / 85.961 / 81.750** | **64.956 Hán** (*64.948 · 4 · 4*) | **6 chữ khắc · 4 khảo chứng · 12 quẻ** |
+| **Toàn khối trọn 6 quyển (Q.543–548)** | **3.341** | **85.804 / 85.730 / 81.536** | **64.888 Hán** (*64.880 · 4 · 4*) | **6 chữ khắc · 4 khảo chứng · 12 quẻ** |
 
-Tổng hợp toàn bộ **6 quyển (Q.543–548)** đạt **3.343 dòng sạch**, **86.035 ký tự thô / 85.961 bỏ thẻ / 81.750 không khoảng trắng**, với **64.956 chữ Hán** (*64.948 thông dụng · 4 Mở rộng A · 4 Mở rộng B*), bảo tồn trung thực **6 ký tự khắc cổ**, **4 đoạn khảo chứng**, **12 ký hiệu quẻ bát quái – lục thập tứ quái**, và **0 ký tự vùng dùng riêng**.
+Tổng hợp toàn bộ **6 quyển (Q.543–548)** đạt **3.341 dòng sạch**, **85.804 ký tự thô / 85.730 bỏ thẻ / 81.536 không khoảng trắng**, với **64.888 chữ Hán** (*64.880 thông dụng · 4 Mở rộng A · 4 Mở rộng B*), bảo tồn trung thực **6 ký tự khắc cổ**, **4 đoạn khảo chứng**, **12 ký hiệu quẻ bát quái – lục thập tứ quái**, và **0 ký tự vùng dùng riêng**.
 
 ---
 
@@ -40,22 +40,22 @@ Nửa sau **Quyển 543** lưu giữ hai bộ tóm lược thực hành cực k�
 ---
 
 <!-- page 4 -->
-## IV. Quyển 544 (868 Dòng · 11.699 Hán Tự): Bốc Phệ Toàn Thư Quyển 1 — Nạp Giáp & Phi Phục Nhập Môn
+## IV. Quyển 544 (866 Dòng · 11.631 Hán Tự): Bốc Phệ Toàn Thư Quyển 1 — Nạp Giáp & Phi Phục Nhập Môn
 
 **Quyển 544** mở bộ **Bốc Phệ Toàn Thư** (*lời phàm lệ ở dòng 34 ghi rõ sách gọt bỏ rườm rà, tăng san bí bản, bắt đầu từ Nhập Môn tiết yếu*) với trọng tâm thiết lập trọn vẹn máy tính **Lục Hào Nạp Giáp**:
 
 - **Hệ thống bài ca nhập môn (Phàm lệ đến Ngũ Hành – Lục Thân):** Bắt đầu từ *Dịch Quái Toàn Thư Phàm Lệ*, *Bát Quái Phương Vị Chi Đồ*, *Khải Mông Tiết Yếu*, *Lục Thập Giáp Tý Ca*, *Ngũ Hành Tương Sinh Tương Khắc*, *Lục Thân Tương Sinh Tương Khắc*, tới *Bát Quái Tượng Lệ* và *Bát Cung Sở Thuộc* (*bảo tồn 12 ký hiệu quẻ và 3 chữ khắc cổ 11357, 21048, 2895*).
-- **Lệ Gieo Ba Đồng Tiền & An Quẻ** (*Dĩ Tiền Đại Thỉ · Nạp Giáp · An Thế Ứng*): Quy định cách đọc *Chính Trọng (1 sấp)*, *Giao Trùng (3 ngửa)*, dựng nội ngoại quái từ dưới lên (*có lời khấn lễ nghiêm minh tại dòng 74 kèm khảo chứng*), cùng đủ bộ ca quyết thực hành: **An Thế Ứng Ca, An Thân Quyết, Khởi Nguyệt Quái Thân Quyết, Khởi Lục Thần Quyết, Phi Phục Thần Ca Lệ, Bất Toàn Hào Tượng – Ngũ Kiện Câu Toàn, Du Hồn – Quy Hồn Bát Quái Ca, Niên Thượng Khởi Nguyệt, Nhật Thượng Khởi Thời, Định Dần Thời Pháp** và bài định vị **64 quẻ lục hào** (*có mục Khảo Chứng ở Phệ Hạp dòng 578*).
+- **Lệ Gieo Ba Đồng Tiền & An Quẻ** (*Dĩ Tiền Đại Thỉ · Nạp Giáp · An Thế Ứng*): Quy định cách đọc **Đơn hoạc** (*1 lưng*), **Sách hoạc** (*2 lưng*), **Trùng hoạc** (*3 lưng*), **Giao hoạc** (*3 ngửa mặt chữ thuần — dòng 72–80, kèm quy tắc Trùng biến Sách và Giao biến Đơn*), dựng nội ngoại quái từ dưới lên (*có lời khấn lễ nghiêm minh tại dòng 75 kèm khảo chứng dòng 74*), cùng đủ bộ ca quyết thực hành: **An Thế Ứng Ca, An Thân Quyết, Khởi Nguyệt Quái Thân Quyết, Khởi Lục Thần Quyết, Phi Phục Thần Ca Lệ, Bất Toàn Hào Tượng – Ngũ Kiện Câu Toàn, Du Hồn – Quy Hồn Bát Quái Ca, Niên Thượng Khởi Nguyệt, Nhật Thượng Khởi Thời, Định Dần Thời Pháp** và bài định vị **64 quẻ lục hào** (*có mục Khảo Chứng ở Phệ Hạp tại chính văn Q.544*).
 
 ---
 
 <!-- page 5 -->
-## V. Quyển 545 (404 Dòng · 6.544 Hán Tự): Thông Nguyên Diệu Luận, Toái Kim Phú & Đoạn Dịch Thông Huyền Phú
+## V. Quyển 545 (404 Dòng · 6.544 Hán Tự): Thông Nguyên Diệu Luận, Toái Kim Phú & Đoạn Dịch Thông Nguyên Phú
 
 **Quyển 545** (*Bốc Phệ Toàn Thư Quyển 2*) kết tinh toàn bộ **luật sinh khắc – vượng suy – động tĩnh – không vong** của trường phái Lục Hào trước Dã Hạc:
 
-- **Thông Nguyên Diệu Luận** (*14 quy luật động lực học hào quái*): Trình bày mạch lạc các trạng thái then chốt gồm **Vô Quỷ Vô Khí**, **Tuyệt Xứ Phùng Sinh**, **Hợp Xứ Phùng Xung**, **Tùy Quan Nhập Mộ**, **Phùng Xung Ám Động**, **Trợ Quỷ Thương Thân**, và **Lục Thân Thủ Dụng**.
-- **Đoạn Dịch Tổng Luận, Xiển Áo Ca Thượng, Toái Kim Phú & Đoạn Dịch Thông Nguyên Phú:** Hai bài phú nổi danh đời Minh giúp thầy bói nhớ nằm lòng toàn bộ nguyên lý phản khắc và cứu giải.
+- **Thông Nguyên Diệu Luận** (*cấu trúc động lực học hào quái*): Trình bày mạch lạc các trạng thái then chốt gồm **Vô Quỷ Vô Khí**, **Tuyệt Xứ Phùng Sinh**, **Hợp Xứ Phùng Xung**, **Tùy Quan Nhập Mộ**, **Phùng Xung Ám Động**, **Trợ Quỷ Thương Thân**, và **Lục Thân Thủ Dụng**.
+- **Đoạn Dịch Tổng Luận, Xiển Áo Ca Thượng, Toái Kim Phú & Đoạn Dịch Thông Nguyên Phú:** Hai bài phú nổi danh đời Minh (*bản gốc gọi Thông Huyền Phú, tới Cổ Kim Đồ Thư Tập Thành đổi thành **Đoạn Dịch Thông Nguyên Phú** do kỵ húy chữ Huyền đời Khang Hy*) giúp thầy bói nhớ nằm lòng toàn bộ nguyên lý phản khắc và cứu giải.
 - **Kho ca quyết thực chiến chuyên sâu:** Bao phủ **Chư Hào Trì Thế Quyết, Thế Ứng Sinh Khắc Động Tĩnh Không Vong, Thế Ứng Gian Hào, Thân Hào Hỉ Kỵ, Phi Phục Sinh Khắc, Đoạn Dịch Vật Nê Thần Sát** (*khuyên đừng câu nệ thần sát mà bỏ chính lý ngũ hành*), cùng chuỗi **Kỵ Thần – Nguyên Thần – Dụng Hào Tiết Khí**, **Lục Hào An Tĩnh / Loạn Động**, **Dụng Hào Bất Thượng Quái / Phục Tàng / Xuất Hiện / Không Vong**, **Nhật Thần – Nguyệt Kiến Trực Phù**, và **Lục Thần Không Vong – Phát Động – Biến Hóa**.
 
 ---
@@ -65,9 +65,9 @@ Nửa sau **Quyển 543** lưu giữ hai bộ tóm lược thực hành cực k�
 
 **Quyển 546** (*Bốc Phệ Toàn Thư Quyển 3*) nối **Xiển Áo Ca Chương Hạ** vào trọn **hệ thống 25 chương chiêm đoán chuyên đề**, ứng từng biến số Lục Thân – Thế Ứng vào đời sống thực tế:
 
-- **Khí hậu, Nông nghiệp & Gia cư (Chương 1–6):** *Âm Tình Vũ Hối* (mưa nắng), *Hòa Miêu Điền Địa* (mùa màng ruộng đất), *Trú Cư Trạch Đệ phụ Phong Thủy* (nhà ở và địa lý), *Di Tỉ* (dời nhà), *Phần Mộ* (âm trạch).
-- **Gia đạo, Khoa cử & Quan chức (Chương 7–18):** *Thân Mệnh, Lục Thân, Hôn Nhân, Thai Dựng, Mông Đồng, Giáo Thụ, Nho Nghiệp Khoa Cử, Sĩ Hoạn, Quốc Sự, Tăng Đạo* — phân rõ dụng thần Phụ Mẫu cho văn thư thi cử, Quan Quỷ cho danh vị công môn, Tử Tôn cho con cháu và y dược.
-- **Tài lộc, Đi lại, Bệnh tật & Pháp đình (Chương 19–25):** *Cầu Tài Mãi Mại (phụ Thiêm Nhân Khẩu Giao Dịch), Xuất Hành (phụ Quan Tân), Hành Nhân (phụ Âm Tín, Kiện Phủ), Lục Súc, Tàm Tang, Chu Xa, Tật Bệnh, Y Dược, Từ Tụng, Đạo Tặc* và **Đoạn Dịch Tổng Quyết** ở cuối quyển (*bảo tồn 1 chữ khắc 3982 tại dòng 497 và 1 mục khảo chứng tại dòng 433*).
+- **Khí hậu, Nông nghiệp & Gia cư (Chương 1–5):** *Âm Tình Vũ Hối* (mưa nắng), *Hòa Miêu Điền Địa* (mùa màng ruộng đất), *Trú Cư Trạch Đệ phụ Phong Thủy* (nhà ở và địa lý), *Di Tỉ* (dời nhà), *Phần Mộ* (âm trạch).
+- **Gia đạo, Khoa cử & Quan chức (Chương 6–15):** *Thân Mệnh, Lục Thân, Hôn Nhân, Thai Dựng, Mông Đồng, Giáo Thụ, Nho Nghiệp Khoa Cử, Sĩ Hoạn, Quốc Sự, Tăng Đạo* — phân rõ dụng thần Phụ Mẫu cho văn thư thi cử, Quan Quỷ cho danh vị công môn, Tử Tôn cho con cháu và y dược.
+- **Tài lộc, Đi lại, Bệnh tật & Pháp đình (Chương 16–25):** *Cầu Tài Mãi Mại (phụ Thiêm Nhân Khẩu Giao Dịch), Xuất Hành (phụ Quan Tân), Hành Nhân (phụ Âm Tín, Kiện Phủ), Lục Súc, Tàm Tang, Chu Xa, Tật Bệnh, Y Dược, Từ Tụng, Đạo Tặc* và **Đoạn Dịch Tổng Quyết** ở cuối quyển (*bảo tồn 1 chữ khắc 3982 tại dòng 497 và 1 mục khảo chứng tại dòng 433*).
 
 ---
 
@@ -97,7 +97,7 @@ Việc khoanh vùng chuẩn xác **Quyển 543 đến Quyển 548** đem lại b
 
 Bộ hợp tuyển **Q.543–548** cung cấp tầng từ vựng nền cho hệ thống chiêm đoán **Lục Hào**:
 
-- **Nhóm thuật ngữ cấu trúc quẻ:** *Nạp Giáp Thập Can Nhị Chi, Thế Ứng Gian Hào, An Thân — Nguyệt Quái Thân, Lục Thần — Ngũ Hương Phi Hoán, Nội Hương Ngoại Hương, Bát Cung Du Hồn Quy Hồn, Phi Phục Thần, Chính Trọng — Giao Trùng*.
+- **Nhóm thuật ngữ cấu trúc quẻ:** *Nạp Giáp Thập Can Nhị Chi, Thế Ứng Gian Hào, An Thân — Nguyệt Quái Thân, Lục Thần — Ngũ Hương Phi Hoán, Nội Hương Ngoại Hương, Bát Cung Du Hồn Quy Hồn, Phi Phục Thần, Đơn Sách Trùng Giao*.
 - **Nhóm thuật ngữ biến hóa động lực:** *Vô Quỷ Vô Khí, Tuyệt Xứ Phùng Sinh, Hợp Xứ Phùng Xung, Tùy Quan Nhập Mộ, Phùng Xung Ám Động, Trợ Quỷ Thương Thân, Lục Hào An Tĩnh Loạn Động, Dụng Hào Phục Tàng — Xuất Hiện, Nhật Thần Nguyệt Kiến Trực Phù*.
 - **Mạch liên kết nội bộ tủ sách:** Kết nối liền mạch cùng *Hoàng Kim Sách Toàn Biên* (tiếp nối ở Q.549), *Tăng San Bốc Dịch Kinh Điển* (Dã Hạc phê bình và chắt lọc từ *Bốc Phệ Toàn Thư*), *Bí Truyền Đoạn Dịch Quỷ Linh Kinh* và *Chu Dịch Phệ Thuật* (Vương Hoành Soạn).
 
@@ -106,6 +106,6 @@ Bộ hợp tuyển **Q.543–548** cung cấp tầng từ vựng nền cho hệ 
 <!-- page 10 -->
 ## X. Tổng Kết Phục Dựng Chuẩn Công Sản Hợp Tuyển Bốc Phệ Cổ Kinh Quyển 543–548
 
-Sáu quyển liền mạch **Q.543 đến Q.548** của **Khâm Định Cổ Kim Đồ Thư Tập Thành · Bác Vật Hối Biên · Nghệ Thuật Điển · Bốc Phệ Bộ** đã được phục dựng trọn vẹn thành công trình công sản độc lập trên **kinhdich.online**, ghi nhận **3.343 dòng sạch**, **86.035 ký tự thô / 85.961 bỏ thẻ / 81.750 không khoảng trắng**, đạt **64.956 chữ Hán** (*64.948 thông dụng · 4 Mở rộng A · 4 Mở rộng B*), bảo tồn nguyên vẹn **6 chữ khắc cổ**, **4 mục khảo chứng**, **12 ký hiệu quẻ**, và **0 ký tự vùng dùng riêng**.
+Sáu quyển liền mạch **Q.543 đến Q.548** của **Khâm Định Cổ Kim Đồ Thư Tập Thành · Bác Vật Hối Biên · Nghệ Thuật Điển · Bốc Phệ Bộ** đã được phục dựng trọn vẹn thành công trình công sản độc lập trên **kinhdich.online**, ghi nhận **3.341 dòng sạch**, **85.804 ký tự thô / 85.730 bỏ thẻ / 81.536 không khoảng trắng**, đạt **64.888 chữ Hán** (*64.880 thông dụng · 4 Mở rộng A · 4 Mở rộng B*), bảo tồn nguyên vẹn **6 chữ khắc cổ**, **4 mục khảo chứng**, **12 ký hiệu quẻ**, và **0 ký tự vùng dùng riêng**.
 
 Cùng với *Chu Dịch Phệ Thuật* của Vương Hoành Soạn, ấn phẩm khép lại khoảng trống tài liệu gốc giữa **quy bốc — thỉ phệ — lục hào tiền kỳ** trên tủ sách **Mai Hoa & Lục Hào**.

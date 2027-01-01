@@ -3,7 +3,7 @@
 
 ## I. Bộ Kỳ Môn Thực Chiến 24 Quyển Cuối Đời Thanh & Bảng Kiểm Toán Toàn Thư
 
-**Kỳ Môn Độn Giáp Nguyên Linh Kinh** (*tác giả Hứa Tùng Như người Hải Xương, bài Tự của Ẩn Khê Cư Sĩ đề tháng Mười năm Quang Tự thứ 9 Quý Mùi 1883*) là bộ cẩm nang **chiêm nghiệm sự vụ bằng Kỳ Môn Độn Giáp** hoàn chỉnh bậc nhất giai đoạn cuối thế kỷ 19. Toàn thư dài **24 quyển** (*từ Quyển 1 nhập môn khởi cục đến Quyển 24 binh pháp trận mạc, Xạ Phúc và Thích Chi Tam Tỵ Ngũ*), nổi bật ở lập trường **loại bỏ hoàn toàn bùa chú mê tín để quay về lẽ động tĩnh, sinh khắc, chế phục chính thống**.
+**Kỳ Môn Độn Giáp Nguyên Linh Kinh** (*tác giả Hứa Tùng Như người Hải Xương, bài Tự của Ẩn Khê Cư Sĩ đề tháng Mười năm Quang Tự thứ 9 Quý Mùi 1883*) là bộ cẩm nang **chiêm nghiệm sự vụ bằng Kỳ Môn Độn Giáp** hoàn chỉnh bậc nhất giai đoạn cuối thế kỷ 19. Toàn thư dài **24 quyển** (*từ Quyển 1 nhập môn khởi cục đến Quyển 24 binh pháp trận mạc và phép* **Chi Tam Tỵ Ngũ** *qua chuyên mục* **Thích Chi Tam Tỵ Ngũ**), nổi bật ở lập trường **loại bỏ hoàn toàn bùa chú mê tín để quay về lẽ động tĩnh, sinh khắc, chế phục chính thống**.
 
 | Phân đoạn Kỳ Môn Độn Giáp Nguyên Linh Kinh (24 Quyển) | Dòng sạch | Thô / không trắng | Chữ Hán gốc (*thông dụng*) | Dấu ẩn tự bản in |
 | :--- | :---: | :--- | :--- | :---: |
@@ -22,7 +22,7 @@ Kết quả kiểm định nguyên bản cho thấy sách đạt **1.185 dòng s
 
 Bài **Tự tháng Mười năm Quang Tự 9 Quý Mùi (1883)** của *Ẩn Khê Cư Sĩ* phác họa mạch sử học Kỳ Môn qua hai thiên niên kỷ trước khi trình bày lý do ấn hành *Nguyên Linh Kinh*:
 
-- **Từ Hán – Tùy – Đường đến Tống – Minh:** Thuật thuật số tương truyền khởi từ thời Hoàng Đế, qua Lã Vọng và Trương Lương giản lược. Tới *Tùy Thư Nghệ Văn Chí* (*bảo tồn nét ngắt câu cổ ở dòng 6*) mới xuất hiện chuyên thư **13 quyển**, sang đời Đường tăng gấp đôi; *Hậu Hán Thư Trương Hành Truyện*, *Nam Tề Thư Cao Đế Bản Kỷ* ghi tên cửu cung **Nhất Bồng, Nhị Nội, Tam Xung, Tứ Phụ, Ngũ Cầm, Lục Tâm, Thất Trụ, Bát Nhậm, Cửu Anh** (*bản danh cổ của Cửu Tinh*); *Đường Hội Yếu* năm Khai Nguyên và Hội Xương ghi việc Tô Gia Khánh, Vương Khởi đối chiếu *Hoàng Đế Cửu Cung Kinh* với *Ngũ Hành Đại Nghĩa* của Tiêu Cát; sang đời Bắc Tống có Dương Duy Đức soạn *Kỳ Môn Phù Ứng Kinh*, tới đời Minh có *Lý Thị Kỳ Môn*, *Lâm Thị Kỳ Môn* của Lâm Chưng Sĩ và bản pha tạp *Độn Giáp Thần Thư* của Đào Chân Nhân.
+- **Từ Hán – Tùy – Đường đến Tống – Minh:** Thuật độn giáp tương truyền khởi từ thời Hoàng Đế, qua Lã Vọng và Trương Lương giản lược. Tới *Tùy Thư Nghệ Văn Chí* mới xuất hiện chuyên thư **13 quyển**, sang đời Đường tăng gấp đôi; *Hậu Hán Thư Trương Hành Truyện* (*cùng ba chỗ khuyết chữ gốc được giữ nguyên ở dòng 3 bài Tự thay vì tự suy đoán điền bừa*), *Nam Tề Thư Cao Đế Bản Kỷ* ghi tên cửu cung **Nhất Bồng, Nhị Nội, Tam Xung, Tứ Phụ, Ngũ Cầm, Lục Tâm, Thất Trụ, Bát Nhậm, Cửu Anh** (*bản danh cổ của Cửu Tinh*); *Đường Hội Yếu* năm Khai Nguyên và Hội Xương ghi việc Tô Gia Khánh, Vương Khởi đối chiếu *Hoàng Đế Cửu Cung Kinh* với *Ngũ Hành Đại Nghĩa* của Tiêu Cát; sang đời Bắc Tống có Dương Duy Đức soạn *Kỳ Môn Phù Ứng Kinh*, tới đời Minh có *Lý Thị Kỳ Môn*, *Lâm Thị Kỳ Môn* của Lâm Chưng Sĩ và bản pha tạp *Độn Giáp Thần Thư* của Đào Chân Nhân.
 - **Chủ trương gạn đục khơi trong:** Do hơn mười bản lưu hành thời cận đại thuyết này chọi thuyết kia, tác giả lập hai kỷ luật rõ ràng: phàm một chữ một nghĩa có hai ba thuyết đều cho **tồn nghi song song** để người học tự đối chiếu, còn phần **vẽ bùa niệm chú** bị đánh giá là phi chính đạo nên **lược bỏ triệt để**.
 
 ---
@@ -49,19 +49,19 @@ Hai quyển **Q.2–Q.3** cung cấp toàn bộ bảng quy chiếu tương tác 
 ---
 
 <!-- page 5 -->
-## V. Quyển 4–7 (Dòng 461–626): Thiên Thời, Tuế Thời Nông Nghiệp, Âm Trạch Địa Lý & Gia Trạch
+## V. Quyển 4–7 (Dòng 461–650): Thiên Thời, Tuế Thời Nông Nghiệp, Âm Trạch Địa Lý & Gia Trạch
 
 Kể từ **Quyển 4**, *Nguyên Linh Kinh* bước vào **21 quyển ứng dụng thực địa** phân chia cực kỳ chi tiết từng lĩnh vực đời sống:
 
-- **Quyển 4 Chiêm Thiên Thời** (*dòng 461–491*): Phép đoán **Mưa** (*Vũ*), **Nắng** (*Tình*), **Tuyết rơi** (*Tuyết*) căn cứ vào Khai – Hưu – Sinh – Cảnh kết hợp Tam Kỳ và hướng phong vân.
-- **Quyển 5 Chiêm Tuế Thời Phong Khiếm** (*dòng 492–538*): Dự báo *được mùa hay mất mùa trong năm* dựa trên **Niên Độn Trung Cung Nhất Tinh**, phân tích riêng **Điền Hòa** (*lúa ruộng*), **Hoàng Nam** (*nạn châu chấu*), và **Tàm Lợi** (*tằm tơ*).
-- **Quyển 6 Chiêm Địa Lý Pháp** (*dòng 539–574*): Phép luận long mạch sơn hướng, điểm huyệt, án táng thiên cải bảo tồn phần *Bổ Di*, giữ trung thực 1 dấu ẩn tự ở câu *Tử Môn bố bạch* (*dòng 565*).
-- **Quyển 7 Chiêm Gia Trạch** (*dòng 575–626*): Mở bằng bài ca **Tạo Trạch Tam Bạch Chiêm Gia Trạch Ca** (*Hổ nhập môn hề nhân tán, Tước đới hình hề lại truy*), kế đó xét đủ **Gia Trạch, Khởi Tạo** (*cất nhà*), **Tu Trạch Xá** (*sửa nhà*), **Thiên Di** (*dọn nhà*), **Phân Cư** (*chia nhà theo chi can cung vị và nguyệt lệnh*).
+- **Quyển 4 Chiêm Thiên Thời** (*dòng 461–500*): Phép đoán **Mưa** (*Vũ*), **Nắng** (*Tình*), **Tuyết rơi** (*Tuyết*) căn cứ vào Khai – Hưu – Sinh – Cảnh kết hợp Tam Kỳ và hướng phong vân.
+- **Quyển 5 Chiêm Tuế Thời Phong Khiếm** (*dòng 501–533*): Dự báo *được mùa hay mất mùa trong năm* dựa trên **Niên Độn Trung Cung Nhất Tinh**, phân tích riêng **Điền Hòa** (*lúa ruộng*), **Hoàng Nam** (*nạn châu chấu*), và **Tàm Lợi** (*tằm tơ*).
+- **Quyển 6 Chiêm Địa Lý Pháp** (*dòng 534–612*): Phép luận long mạch sơn hướng, điểm huyệt, án táng thiên cải bảo tồn phần *Bổ Di*, giữ trung thực 1 dấu ẩn tự ở câu *Tử Môn bố bạch* (*dòng 565*).
+- **Quyển 7 Chiêm Gia Trạch** (*dòng 613–650*): Mở bằng bài ca **Tạo Trạch Tam Bạch Chiêm Gia Trạch Ca** (*Hổ nhập môn hề nhân tán, Tước đới hình hề lại truy*), kế đó xét đủ **Gia Trạch, Khởi Tạo** (*cất nhà*), **Tu Trạch Xá** (*sửa nhà*), **Thiên Di** (*dọn nhà*), **Phân Cư** (*chia nhà theo chi can cung vị và nguyệt lệnh*).
 
 ---
 
 <!-- page 6 -->
-## VI. Quyển 8–12 (Dòng 627–714): Công Danh Khoa Cử, Thăng Thiên Quan Trường, Hôn Nhân & Y Dược
+## VI. Quyển 8–12 (Dòng 651–714): Công Danh Khoa Cử, Thăng Thiên Quan Trường, Hôn Nhân & Y Dược
 
 Năm quyển **Q.8–Q.12** giải quyết các bài toán lập thân, lập nghiệp, hôn phối và sinh tử của xã hội cuối triều Thanh:
 
@@ -73,7 +73,7 @@ Năm quyển **Q.8–Q.12** giải quyết các bài toán lập thân, lập ng
 ---
 
 <!-- page 7 -->
-## VII. Quyển 13–19 (Dòng 715–848): Từ Tụng, Xuất Hành, Cầu Tài Thương Mại & Bổ Vong Đạo Tặc
+## VII. Quyển 13–19 (Dòng 715–849): Từ Tụng, Xuất Hành, Cầu Tài Thương Mại & Bổ Vong Đạo Tặc
 
 Bảy quyển **Q.13–Q.19** phủ kín **giao dịch dân sự, hành trình đường thủy – bộ và phá án hình sự**:
 
@@ -84,13 +84,13 @@ Bảy quyển **Q.13–Q.19** phủ kín **giao dịch dân sự, hành trình �
 ---
 
 <!-- page 8 -->
-## VIII. Quyển 20–24 (Dòng 849–1.185): Luyện Đan, Điềm Báo, Chiêm Nhân Vật, Lai Ý, Binh Chiến & Xạ Phúc
+## VIII. Quyển 20–24 (Dòng 850–1.185): Luyện Đan, Điềm Báo, Chiêm Nhân Vật, Lai Ý, Binh Chiến & Xạ Phúc
 
 Năm quyển cuối hợp thành phần **đỉnh cao kỹ thuật và thực chiến quân sự** của bộ sách:
 
-- **Quyển 20–21 Tu Tập & Chiêm Điềm Báo:** Gồm *Thiêu Đan thành phủ* (*luyện đan*), *Đảo Tự*, *Ẩm Thực*, *Lục Súc*, *Ngư Liệp* (*săn bắn đánh cá*), rồi *Chiêm Nha Minh* (*quạ kêu theo cung trước – sau Trực Phù*), *Tước Táo* (*chim sẻ*), *Khuyển Phệ Phủ Minh Hỏa Tiếu Tẫn Kê Minh* (*chó sủa, nồi kêu, lửa cười, gà mái gáy*), *Mộng Triệu*, và *Tứ Thể Động* (*giật mình máy mắt*).
-- **Quyển 22–23 Chiêm Nhân Vật, Lai Ý Pháp & Xạ Phúc** (*dòng 904–1.168*): Tuyệt chiêu đọc thẳng nghề nghiệp, phục trang và mục đích người khách vừa bước vào qua thơ lục thập bốn câu phối Bát Môn với Kỳ Nghi (*như Thanh Long Phản Thủ, Phi Điểu Điệt Huyệt, Huỳnh Nhập Bạch, Bạch Nhập Huỳnh, Bạch Hổ Xương Cuồng, Chu Tước Đầu Giang, Đằng Xà Yêu Kiều*) cộng mục **Xạ Phúc** đoán vật giấu kín và **Lục Nhâm gia thời** phối hợp (*dòng 1.152*).
-- **Quyển 24 Binh Chiến & Thích Chi Tam Tỵ Ngũ** (*dòng 1.169–1.185*): Tổng hợp **17 phép quân sự** từ đoán giặc đến, hư thực phục binh, công thành thủ thành, viện binh thắng bại, gián điệp (*Hành Gian*), đánh lừa địch sa kế, phát lương thiếu nước lạc đường tới bài **Thích Chi Tam Tỵ Ngũ** khép trọn bộ kinh.
+- **Quyển 20–21 Tu Tập & Chiêm Điềm Báo** (*dòng 850–874*): Gồm *Thiêu Đan thành phủ* (*luyện đan*), *Đảo Tự*, *Ẩm Thực*, *Lục Súc*, *Ngư Liệp* (*săn bắn đánh cá*), rồi *Chiêm Nha Minh* (*quạ kêu theo cung trước – sau Trực Phù*), *Tước Táo* (*chim sẻ*), *Khuyển Phệ Phủ Minh Hỏa Tiếu Tẫn Kê Minh* (*chó sủa, nồi kêu, lửa cười, gà mái gáy*), *Mộng Triệu*, và *Tứ Thể Động* (*giật mình máy mắt*).
+- **Quyển 22–23 Chiêm Nhân Vật, Lai Ý Pháp & Xạ Phúc** (*dòng 875–1.120*): Quyển 22 (*dòng 875–1.016*) chuyên đoán nhân phẩm, hình dáng, nghề nghiệp; Quyển 23 (*dòng 1.017–1.120*) đọc thẳng mục đích người khách vừa bước vào qua thơ lục thập bốn câu phối Bát Môn với Kỳ Nghi (*như Thanh Long Phản Thủ, Phi Điểu Điệt Huyệt, Huỳnh Nhập Bạch, Bạch Nhập Huỳnh, Bạch Hổ Xương Cuồng, Chu Tước Đầu Giang, Đằng Xà Yêu Kiều*) rồi khép lại bằng mục **Xạ Phúc** đoán vật giấu kín (*dòng 1.111–1.120*).
+- **Quyển 24 Binh Chiến & Phép Chi Tam Tỵ Ngũ** (*dòng 1.121–1.185*): Tổng hợp **17 phép quân sự** từ đoán giặc đến, hư thực phục binh, công thành thủ thành, viện binh thắng bại, gián điệp (*Hành Gian*), đánh lừa địch sa kế, phát lương thiếu nước lạc đường — kết hợp **Lục Nhâm nguyệt tướng gia thời** (*dòng 1.152 và 1.163–1.166*) với bài **Chi Tam Tỵ Ngũ** qua chuyên mục **Thích Chi Tam Tỵ Ngũ** (*dòng 1.165–1.185*) cùng bảng **Ngũ Phù Tạo Thiên Quan 12 thần tướng**.
 
 ---
 
@@ -100,7 +100,7 @@ Năm quyển cuối hợp thành phần **đỉnh cao kỹ thuật và thực ch
 Đặt cạnh các bộ kỳ thư đã hiện diện trên tủ sách **Kỳ Môn & Độn Toán**, **Nguyên Linh Kinh** đem lại ba điểm nhấn khác biệt:
 
 - **Từ điển chiêm sự kiện dân dụng cực chi tiết:** Trong khi *Kỳ Môn Độn Giáp Thống Tông (Yên Ba Điếu Tẩu)* mạnh về tổng cương lập cục và đại tượng binh pháp, *Nguyên Linh Kinh* phân rẽ tận **hơn 130 tiểu mục hỏi việc cụ thể** (*nộp túc, chuộc sản nghiệp, ở rể, hỏi bệnh mắt, thuê quán trọ dạy học, đi thuyền, phỏng bạn*), biến Kỳ Môn thành sổ tay quyết định ứng dụng từng ngày.
-- **Gạn lọc phù chú, giữ vững tư tưởng duy lý:** Xóa bỏ phần bùa chú để tập trung vào **Tam Kỳ, Bát Môn, Cửu Tinh, Cửu Độn, Phục Thân, Tiên Thiên Lục Thân, Thiên Địa Bàn Khắc Ứng**, tạo cầu nối chuẩn xác giữa Kỳ Môn Độn Giáp, Đại Lục Nhâm (*Phép nguyệt tướng gia thời ở Q.23*), và thuật Cửu Tinh Trạch Nhật.
+- **Gạn lọc phù chú, giữ vững tư tưởng duy lý:** Xóa bỏ phần bùa chú để tập trung vào **Tam Kỳ, Bát Môn, Cửu Tinh, Cửu Độn, Phục Thân, Tiên Thiên Lục Thân, Thiên Địa Bàn Khắc Ứng**, tạo cầu nối chuẩn xác giữa Kỳ Môn Độn Giáp, Đại Lục Nhâm (*phép nguyệt tướng gia thời ở Q.24*), và thuật Cửu Tinh Trạch Nhật.
 - **Đối chiếu chéo 3 bản trong cùng tủ sách:** Phối hợp cùng *Kỳ Môn Bảo Giám Ngự Định*, *Độn Giáp Diễn Nghĩa (Trình Đạo Sinh)* và *Thống Tông Yên Ba Điếu Tẩu* giúp người nghiên cứu kiểm chứng cùng lúc nhiều hệ *Khởi Cục* và *Bát Môn Gia Khắc*.
 
 ---
