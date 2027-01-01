@@ -167,7 +167,7 @@ onUnmounted(stopPolling);
       <textarea
         v-model="query"
         rows="2"
-        placeholder="Ví dụ: best Vietnamese OCR tools 2026, vector databases comparison, audio transcription Vietnamese..."
+        placeholder="Ví dụ: best Vietnamese OCR tools 2027, vector databases comparison, audio transcription Vietnamese..."
         :disabled="running"
       ></textarea>
       <div class="form-row">

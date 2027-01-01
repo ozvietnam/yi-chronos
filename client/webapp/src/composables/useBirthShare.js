@@ -27,6 +27,11 @@ import {
 } from "../stores/profileStore.js";
 
 export const URL_DRIVEN_PERSON_NAME = "👤 Hồ sơ từ liên kết";
+const LEGACY_URL_DRIVEN_PERSON_NAMES = new Set(["Khách (từ URL)", "👤 Khách (từ URL)"]);
+
+function _isUrlDrivenPersonName(name) {
+  return name === URL_DRIVEN_PERSON_NAME || LEGACY_URL_DRIVEN_PERSON_NAMES.has(name);
+}
 
 function _normalizeGender(raw) {
   if (!raw || typeof raw !== "string") return null;
@@ -207,7 +212,7 @@ export function applyBirthFromUrlOnMount() {
   if (
     activePerson.value &&
     activePerson.value.birth_datetime_local &&
-    activePerson.value.name !== URL_DRIVEN_PERSON_NAME
+    !_isUrlDrivenPersonName(activePerson.value.name)
   ) {
     return parsed;
   }
@@ -216,12 +221,19 @@ export function applyBirthFromUrlOnMount() {
   // (e.g. user reloads page) — reuse it instead of duplicating.
   const existing = persons.value.find(
     (p) =>
-      p.name === URL_DRIVEN_PERSON_NAME &&
+      _isUrlDrivenPersonName(p.name) &&
       p.birth_datetime_local === parsed.birthDatetimeLocal
   );
   if (existing) {
+    const patch = {};
+    if (existing.name !== URL_DRIVEN_PERSON_NAME) {
+      patch.name = URL_DRIVEN_PERSON_NAME;
+    }
     if (parsed.gender && existing.gender !== parsed.gender) {
-      updatePerson(existing.id, { gender: parsed.gender });
+      patch.gender = parsed.gender;
+    }
+    if (Object.keys(patch).length > 0) {
+      updatePerson(existing.id, patch);
     }
     activePersonId.value = existing.id;
     return parsed;
@@ -235,7 +247,7 @@ export function applyBirthFromUrlOnMount() {
     birth_year: birthYear,
     birth_datetime_local: parsed.birthDatetimeLocal,
     timezone: "Asia/Ho_Chi_Minh",
-    notes: "Tạo tự động từ URL ?birth=. Có thể đổi tên / xóa trong tab Profiles.",
+    notes: "Tạo tự động từ liên kết chia sẻ ngày sinh. Có thể đổi tên hoặc xóa trong mục Hồ sơ.",
   });
   activePersonId.value = person.id;
   return parsed;
