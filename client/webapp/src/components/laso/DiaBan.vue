@@ -359,7 +359,7 @@ const grid = computed(() => {
       :aria-label="`Ảnh lớn ${theDangMo.title}`"
       @click.self="theDangMo = null"
     >
-      <button class="tv-oracle-lightbox-close" type="button" @click="theDangMo = null">×</button>
+      <button class="tv-oracle-lightbox-close" type="button" aria-label="Đóng" @click="theDangMo = null">×</button>
       <figure>
         <img :src="theDangMo.full_image || theDangMo.image" :alt="theDangMo.title" />
         <figcaption>

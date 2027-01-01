@@ -38,7 +38,7 @@ const etymology = computed(() => {
 <template>
   <div v-if="visible" class="wp-backdrop" @click.self="hidePopup">
     <div class="wp-modal" @click.stop>
-      <button class="wp-close" @click="hidePopup">✕</button>
+      <button type="button" class="wp-close" aria-label="Đóng" @click="hidePopup">✕</button>
       <header class="wp-head">
         <div class="wp-zh" v-if="c.zh">{{ c.zh }}</div>
         <h3 class="wp-vi">{{ c.vi }}</h3>

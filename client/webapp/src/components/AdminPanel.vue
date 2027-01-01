@@ -889,7 +889,7 @@ const actionIcon = {
       <Teleport to="body">
         <div v-if="selectedUserId" class="ap-drawer-backdrop" @click.self="closeUserDetail">
           <div class="ap-drawer">
-            <button class="ap-drawer-close" @click="closeUserDetail">✕</button>
+            <button type="button" class="ap-drawer-close" aria-label="Đóng" @click="closeUserDetail">✕</button>
             <div v-if="userDetailLoading" class="ap-loading">Đang tải...</div>
             <div v-else-if="userDetail">
               <h3>

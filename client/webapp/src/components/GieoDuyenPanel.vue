@@ -104,7 +104,7 @@
         <input v-model="o.ten" :placeholder="'Người '+(i+1)" class="gd-in" style="flex:1" />
         <PersonPicker v-model="o.birth" label="Chọn hồ sơ" @picked="p => { o.ten = p.name || o.ten; o.gender = p.gender || o.gender; }" />
         <select v-model="o.gender" class="gd-in"><option value="nam">Nam</option><option value="nữ">Nữ</option></select>
-        <button class="gd-x" @click="rmOther(i)" v-if="soOthers.length>1">✕</button>
+        <button type="button" class="gd-x" aria-label="Xóa người này" @click="rmOther(i)" v-if="soOthers.length>1">✕</button>
       </div>
       <button class="gd-add" @click="addOther" v-if="soOthers.length<8">+ Thêm người</button>
       <button class="gd-run" :disabled="soLoading" @click="runSoSanh">{{ soLoading ? '⏳ Đang so...' : '⚖️ Xếp hạng' }}</button>

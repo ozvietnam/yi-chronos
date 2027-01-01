@@ -159,7 +159,7 @@ const unifiedSig = computed(() => data.value?.unified_household?.member_signatur
         <input v-model.number="m.birth_year" type="number" min="1900" max="2100" placeholder="Năm" />
         <PersonPicker v-model="m.birth_datetime_local" label="Chọn hồ sơ"
           @picked="p => { m.name = p.name || m.name; const yr = parseInt(String(p.birth_datetime_local || '').slice(0, 4)); if (yr) m.birth_year = yr; }" />
-        <button class="del-btn" @click="removeMember(idx)" v-if="members.length > 1">×</button>
+        <button type="button" class="del-btn" aria-label="Xóa thành viên" @click="removeMember(idx)" v-if="members.length > 1">×</button>
       </div>
       <div class="add-row">
         <button class="add-btn" @click="addMember('child')">+ Thêm con</button>
