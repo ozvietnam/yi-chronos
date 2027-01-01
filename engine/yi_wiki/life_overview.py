@@ -125,10 +125,21 @@ def _dung_than(bt: dict) -> dict:
 
 def _dai_van(bt: dict, tuoi: int) -> list[dict]:
     vai = bt["dung_than"]["all_roles"]
-    return [{"can_chi": f"{c['stem']} {c['branch']}", "tu": c["start_age"], "den": c["end_age"],
-             "dang_di": c["start_age"] <= tuoi <= c["end_age"],
-             "loi": f"Can {c['stem']} thuộc {STEM_HANH[c['stem']]}, {VAI[next(v for h, v in vai.items() if _TEN_HANH[h] == STEM_HANH[c['stem']])]}."}
-            for c in bt["dai_van"]["cycles"]]
+    out: list[dict] = []
+    for c in bt["dai_van"]["cycles"]:
+        row = {
+            "can_chi": f"{c['stem']} {c['branch']}",
+            "tu": c["start_age"],
+            "den": c["end_age"],
+            "dang_di": c["start_age"] <= tuoi <= c["end_age"],
+            "loi": f"Can {c['stem']} thuộc {STEM_HANH[c['stem']]}, {VAI[next(v for h, v in vai.items() if _TEN_HANH[h] == STEM_HANH[c['stem']])]}."
+        }
+        if isinstance(c.get("stem_plain"), dict):
+            row["stem_plain"] = c["stem_plain"]
+        if isinstance(c.get("nap_am_plain"), dict):
+            row["nap_am_plain"] = c["nap_am_plain"]
+        out.append(row)
+    return out
 
 
 def _ha_lac(hl: dict, tuoi: int) -> dict:
