@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-liet-tu-luc-menh-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn phi định mệnh 6 đoạn cốt lõi từ Liệt Tử · Lực Mệnh Thiên (zh.wikisource.org, revid=2200529) về tình bạn thấu hiểu (Quản–Bào), tách năng lực khỏi thời vận, khiêm cung và bao dung (Thấp Bằng), cân bằng nóng–lạnh làm–nghỉ và an nhiên trước so đo vinh–nhục.",
+  "monographs": [
+    {
+      "slug": "lm-01-tri-am-thau-hieu-hoan-canh-thay-vi-dan-nhan",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Sinh ra ta là cha mẹ, còn thật sự thấu hiểu ta trong hoàn cảnh khó khăn là người bạn Bao Thúc",
+      "title_zh": "力命篇 · 生我者父母，知我者鮑叔也",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=列子/力命篇&oldid=2200529",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "生我者父母，知我者鮑叔也",
+      "summary_vi": "Đoạn truyện tình bạn Quản–Bào bất hủ: khi nhìn một người chưa thuận lợi, đừng vội dán nhãn kém cỏi lên nét mặt hay kết quả ngắn hạn. Thấu hiểu bối cảnh sống thật giúp ta đối xử công tâm và nhân hậu hơn — song nhịp cùng lòng gắn bó chủ động ở Josiah Royce (1908) (#166).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Liệt Tử · Lực Mệnh Thiên, zh.wikisource.org). Đọc theo tinh thần phi định mệnh: tách bạch hoàn cảnh khách quan ngoài tầm tay khỏi nỗ lực tử tế, sự thấu hiểu bạn bè, lòng khiêm tốn và chăm sóc nếp sinh hoạt hằng ngày — không thay thế chẩn đoán y khoa, không dùng để đoán số phận từ ngoại hình hay hoàn cảnh. Không quy chụp phẩm chất hay năng lực chỉ từ một giai đoạn khó khăn.",
+      "author_context": {
+        "era_vi": "Chiến Quốc / Ngụy Tấn (Liệt Ngự Khấu, zh.wikisource.org, revid=2200529)",
+        "authors_vi": "Liệt Tử · Lực Mệnh Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Tình bạn thấu hiểu hoàn cảnh thay vì dán nhãn khắc nghiệt; phân biệt năng lực thật với gặp thời hay chưa; người có đức khiêm tốn thu phục lòng người; bao dung với sai sót nhỏ; giữ điều độ nóng–lạnh và làm–nghỉ cho thân thể; an nhiên rời khỏi nỗi so đo vinh–nhục bề ngoài.",
+        "polemical_target_vi": "Phán xét năng lực hay nhân cách chỉ qua giàu–nghèo nhất thời, tự kiêu khi thuận lợi, soi mói từng lỗi vặt và để nỗi so sánh làm mòn tinh thần."
+      }
+    },
+    {
+      "slug": "lm-02-tach-nang-luc-khoi-su-thuan-loi-nhat-thoi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Bạn chẳng coi ta là dại dột khi làm việc chưa thành, vì hiểu thời vận có lúc thuận lúc chưa thuận",
+      "title_zh": "力命篇 · 不以我爲愚，知時有利不利也",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=列子/力命篇&oldid=2200529",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "不以我爲愚，知時有利不利也",
+      "summary_vi": "Một bài học phi định mệnh rõ rệt: điều duy nhất nằm trong tay ta là cách ứng xử tử tế và sự kiên nhẫn chuẩn bị, chứ không phải việc kết tội mình hay người khác vì một hoàn cảnh khách quan chưa gặp thời.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Liệt Tử · Lực Mệnh Thiên, zh.wikisource.org). Đọc theo tinh thần phi định mệnh: tách bạch hoàn cảnh khách quan ngoài tầm tay khỏi nỗ lực tử tế, sự thấu hiểu bạn bè, lòng khiêm tốn và chăm sóc nếp sinh hoạt hằng ngày — không thay thế chẩn đoán y khoa, không dùng để đoán số phận từ ngoại hình hay hoàn cảnh. Mệnh là động từ: ta chọn thái độ chủ động dù gặp hoàn cảnh nào.",
+      "author_context": {
+        "era_vi": "Chiến Quốc / Ngụy Tấn (Liệt Ngự Khấu, zh.wikisource.org, revid=2200529)",
+        "authors_vi": "Liệt Tử · Lực Mệnh Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Tình bạn thấu hiểu hoàn cảnh thay vì dán nhãn khắc nghiệt; phân biệt năng lực thật với gặp thời hay chưa; người có đức khiêm tốn thu phục lòng người; bao dung với sai sót nhỏ; giữ điều độ nóng–lạnh và làm–nghỉ cho thân thể; an nhiên rời khỏi nỗi so đo vinh–nhục bề ngoài.",
+        "polemical_target_vi": "Phán xét năng lực hay nhân cách chỉ qua giàu–nghèo nhất thời, tự kiêu khi thuận lợi, soi mói từng lỗi vặt và để nỗi so sánh làm mòn tinh thần."
+      }
+    },
+    {
+      "slug": "lm-03-khiem-ton-luon-giu-duoc-long-nguoi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Người có tài đức mà biết nhún nhường tôn trọng mọi người thì chẳng bao giờ đánh mất lòng tin",
+      "title_zh": "力命篇 · 以賢下人者，未有不得人者也",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=列子/力命篇&oldid=2200529",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "以賢下人者，未有不得人者也",
+      "summary_vi": "Lời khen dành cho Thấp Bằng: tác phong điềm đạm, lắng nghe không lên mặt tạo nên Thần thái ấm áp khiến người xung quanh tự nhiên tin cậy — đối chiếu trực tiếp với nhân cách gắn bó cộng đồng của Royce (1908) (#166).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Liệt Tử · Lực Mệnh Thiên, zh.wikisource.org). Đọc theo tinh thần phi định mệnh: tách bạch hoàn cảnh khách quan ngoài tầm tay khỏi nỗ lực tử tế, sự thấu hiểu bạn bè, lòng khiêm tốn và chăm sóc nếp sinh hoạt hằng ngày — không thay thế chẩn đoán y khoa, không dùng để đoán số phận từ ngoại hình hay hoàn cảnh. Vẻ điềm đạm khiêm cung luôn có sức nặng hơn giọng điệu phô trương.",
+      "author_context": {
+        "era_vi": "Chiến Quốc / Ngụy Tấn (Liệt Ngự Khấu, zh.wikisource.org, revid=2200529)",
+        "authors_vi": "Liệt Tử · Lực Mệnh Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Tình bạn thấu hiểu hoàn cảnh thay vì dán nhãn khắc nghiệt; phân biệt năng lực thật với gặp thời hay chưa; người có đức khiêm tốn thu phục lòng người; bao dung với sai sót nhỏ; giữ điều độ nóng–lạnh và làm–nghỉ cho thân thể; an nhiên rời khỏi nỗi so đo vinh–nhục bề ngoài.",
+        "polemical_target_vi": "Phán xét năng lực hay nhân cách chỉ qua giàu–nghèo nhất thời, tự kiêu khi thuận lợi, soi mói từng lỗi vặt và để nỗi so sánh làm mòn tinh thần."
+      }
+    },
+    {
+      "slug": "lm-04-bao-dung-voi-nhung-loi-vat-xung-quanh",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Biết bỏ qua điều nhỏ nhặt chẳng đáng chấp trong việc chung lẫn chuyện nhà thì bầu không khí nhẹ nhàng",
+      "title_zh": "力命篇 · 其於國有不聞也，其於家有不見也",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=列子/力命篇&oldid=2200529",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "其於國有不聞也，其於家有不見也",
+      "summary_vi": "Cũng là đức tính rộng lượng của Thấp Bằng: không soi mói từng nếp nhăn, từng lỗi lời nói vô ý. Bao dung vừa phải giúp cơ mặt mình dịu lại và mối quan hệ dễ thở hơn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Liệt Tử · Lực Mệnh Thiên, zh.wikisource.org). Đọc theo tinh thần phi định mệnh: tách bạch hoàn cảnh khách quan ngoài tầm tay khỏi nỗ lực tử tế, sự thấu hiểu bạn bè, lòng khiêm tốn và chăm sóc nếp sinh hoạt hằng ngày — không thay thế chẩn đoán y khoa, không dùng để đoán số phận từ ngoại hình hay hoàn cảnh. Sự rộng rãi trong nhìn nhận giúp tinh thần nhẹ nhõm hơn mỗi ngày.",
+      "author_context": {
+        "era_vi": "Chiến Quốc / Ngụy Tấn (Liệt Ngự Khấu, zh.wikisource.org, revid=2200529)",
+        "authors_vi": "Liệt Tử · Lực Mệnh Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Tình bạn thấu hiểu hoàn cảnh thay vì dán nhãn khắc nghiệt; phân biệt năng lực thật với gặp thời hay chưa; người có đức khiêm tốn thu phục lòng người; bao dung với sai sót nhỏ; giữ điều độ nóng–lạnh và làm–nghỉ cho thân thể; an nhiên rời khỏi nỗi so đo vinh–nhục bề ngoài.",
+        "polemical_target_vi": "Phán xét năng lực hay nhân cách chỉ qua giàu–nghèo nhất thời, tự kiêu khi thuận lợi, soi mói từng lỗi vặt và để nỗi so sánh làm mòn tinh thần."
+      }
+    },
+    {
+      "slug": "lm-05-giu-dieu-do-nong-lanh-va-nghi-ngoi-moi-ngay",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Giữ nóng lạnh thiếu điều độ, làm và nghỉ mất cân bằng mới làm thân thể và tinh thần nhanh suy kiệt",
+      "title_zh": "力命篇 · 汝寒溫不節，虛實失度",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=列子/力命篇&oldid=2200529",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "汝寒溫不節，虛實失度",
+      "summary_vi": "Câu nói thực tế giữa các thầy thuốc trong truyện Quý Lương: ăn uống, giữ ấm, ngủ đủ và cân đối sức lực quyết định rõ rệt Khí sắc khỏe hay mệt — không phải do điềm trời hay định số huyền bí.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Liệt Tử · Lực Mệnh Thiên, zh.wikisource.org). Đọc theo tinh thần phi định mệnh: tách bạch hoàn cảnh khách quan ngoài tầm tay khỏi nỗ lực tử tế, sự thấu hiểu bạn bè, lòng khiêm tốn và chăm sóc nếp sinh hoạt hằng ngày — không thay thế chẩn đoán y khoa, không dùng để đoán số phận từ ngoại hình hay hoàn cảnh. Khi có triệu chứng sức khỏe kéo dài, hãy thăm khám y khoa chính quy.",
+      "author_context": {
+        "era_vi": "Chiến Quốc / Ngụy Tấn (Liệt Ngự Khấu, zh.wikisource.org, revid=2200529)",
+        "authors_vi": "Liệt Tử · Lực Mệnh Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Tình bạn thấu hiểu hoàn cảnh thay vì dán nhãn khắc nghiệt; phân biệt năng lực thật với gặp thời hay chưa; người có đức khiêm tốn thu phục lòng người; bao dung với sai sót nhỏ; giữ điều độ nóng–lạnh và làm–nghỉ cho thân thể; an nhiên rời khỏi nỗi so đo vinh–nhục bề ngoài.",
+        "polemical_target_vi": "Phán xét năng lực hay nhân cách chỉ qua giàu–nghèo nhất thời, tự kiêu khi thuận lợi, soi mói từng lỗi vặt và để nỗi so sánh làm mòn tinh thần."
+      }
+    },
+    {
+      "slug": "lm-06-roi-khoi-noi-so-sanh-vinh-nhuc-ben-ngoai",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Sống tự tại, chẳng còn bị nỗi so đo hơn–thua từ người ngoài làm chao đảo niềm vui trong lòng",
+      "title_zh": "力命篇 · 不知榮辱之在彼也、在我也",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=列子/力命篇&oldid=2200529",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "不知榮辱之在彼也、在我也",
+      "summary_vi": "Chuyện Bắc Cung Tử: khi thôi tự ti so bì áo gấm với áo vải, dáng đi bỗng nhẹ nhõm và gương mặt thanh thản ngay lập tức. Đặt cạnh kế hoạch sống có chủ đích của Josiah Royce (1908) (#166), đó chính là tự chủ nội tâm thật sự.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Liệt Tử · Lực Mệnh Thiên, zh.wikisource.org). Đọc theo tinh thần phi định mệnh: tách bạch hoàn cảnh khách quan ngoài tầm tay khỏi nỗ lực tử tế, sự thấu hiểu bạn bè, lòng khiêm tốn và chăm sóc nếp sinh hoạt hằng ngày — không thay thế chẩn đoán y khoa, không dùng để đoán số phận từ ngoại hình hay hoàn cảnh. Tư liệu triết học cổ để tự phản tư; không thay thế y khoa hay đoán mệnh.",
+      "author_context": {
+        "era_vi": "Chiến Quốc / Ngụy Tấn (Liệt Ngự Khấu, zh.wikisource.org, revid=2200529)",
+        "authors_vi": "Liệt Tử · Lực Mệnh Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Tình bạn thấu hiểu hoàn cảnh thay vì dán nhãn khắc nghiệt; phân biệt năng lực thật với gặp thời hay chưa; người có đức khiêm tốn thu phục lòng người; bao dung với sai sót nhỏ; giữ điều độ nóng–lạnh và làm–nghỉ cho thân thể; an nhiên rời khỏi nỗi so đo vinh–nhục bề ngoài.",
+        "polemical_target_vi": "Phán xét năng lực hay nhân cách chỉ qua giàu–nghèo nhất thời, tự kiêu khi thuận lợi, soi mói từng lỗi vặt và để nỗi so sánh làm mòn tinh thần."
+      }
+    }
+  ]
+}

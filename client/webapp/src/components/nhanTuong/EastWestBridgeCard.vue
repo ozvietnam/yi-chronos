@@ -909,6 +909,17 @@ const BRIDGES = [
     westView: "Nhờ thận trọng và khiêm tốn tránh ảo tưởng; nụ cười dịu và lời ấm áp làm dịu người đối diện ngay tức thì.",
     action: "Hôm nay khi lắng nghe ai đó, chú ý đồng thời giọng điệu và sự thả lỏng của vai trước khi phán đoán từ vẻ mặt tĩnh.",
   },
+  {
+    id: "luc-menh-royce",
+    short: "Thấu hiểu & Tự chủ bền bỉ",
+    eastSource: "Liệt Tử · Lực Mệnh Thiên",
+    eastQuote: "“Người hiểu ta biết tách năng lực khỏi thời vận chưa thuận; người có đức khiêm tốn giữ được lòng người và bớt so đo hơn–thua bề ngoài.”",
+    eastView: "Giữ điều độ nóng–lạnh, làm–nghỉ hằng ngày và rộng lượng với những lỗi nhỏ xung quanh.",
+    westSource: "Josiah Royce (1908)",
+    westQuote: "“Không có tự chủ thì chẳng thể gắn bó bền vững; chẳng quyền uy bên ngoài nào thay ta chọn kế hoạch sống cho chính mình.”",
+    westView: "Phẩm giá cá nhân tỏa sáng từ sự tận tâm tự nguyện, thiết thực và hành động đều đặn mỗi ngày.",
+    action: "Hôm nay chọn một cam kết nhỏ tử tế và giữ trọn nó thay vì bận lòng vì lời so sánh từ bên ngoài.",
+  },
 ];
 
 const selectedId = ref("fold");
