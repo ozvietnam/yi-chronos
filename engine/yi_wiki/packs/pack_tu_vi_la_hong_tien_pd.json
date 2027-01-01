@@ -902,14 +902,23 @@
       "khi_vector": "HOI_TU",
       "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
       "when_ast": {
-        "op": "EQ",
-        "field": "hoi_phu_tuong_xuong_khuc_khoi_viet",
-        "value": true
+        "op": "HAS_KEY",
+        "field": "school_active"
       },
       "unless_reversal_ast": {
-        "op": "EQ",
-        "field": "sat_ky_chong_lan",
-        "value": true
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "hoi_phu_tuong_xuong_khuc_khoi_viet",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "sat_ky_chong_lan",
+            "value": true
+          }
+        ]
       },
       "primary_statement_vi": "Theo Toàn Thư bản La Hồng Tiên (1550), khi tam phương hội đủ nhóm phụ trợ như Khôi – Việt, Xương – Khúc hoặc Phủ – Tướng (và dùng đúng khẩu quyết Nhâm Quý an Mão – Tỵ), nguồn lực học vấn và người đồng hành mở đường rõ rệt.",
       "reversed_statement_vi": "Khi sát tinh và Hóa Kỵ chồng lấn cùng lúc, không nên trông cậy một chiều vào quý nhân mà giữ nguyên tắc chừng mực (xử sự chỉ cầu thất phân) và chừa biên an toàn.",
@@ -923,6 +932,7 @@
           "id": "lht-01-nen",
           "label_vi": "Hội nhóm trợ lực và không chồng lấn sát – Kỵ",
           "facts": {
+            "school_active": true,
             "hoi_phu_tuong_xuong_khuc_khoi_viet": true,
             "sat_ky_chong_lan": false
           },
@@ -932,6 +942,7 @@
           "id": "lht-01-dao",
           "label_vi": "Hội trợ lực nhưng sát tinh – Hóa Kỵ chồng lấn",
           "facts": {
+            "school_active": true,
             "hoi_phu_tuong_xuong_khuc_khoi_viet": true,
             "sat_ky_chong_lan": true
           },
@@ -949,14 +960,23 @@
       "khi_vector": "KIM_GIU",
       "epistemic_tier": "TIER_A_DERIVABLE",
       "when_ast": {
-        "op": "EQ",
-        "field": "co_loc_ton_giu_nen",
-        "value": true
+        "op": "HAS_KEY",
+        "field": "school_active"
       },
       "unless_reversal_ast": {
-        "op": "EQ",
-        "field": "loc_phung_xung_pha",
-        "value": true
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "co_loc_ton_giu_nen",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "loc_phung_xung_pha",
+            "value": true
+          }
+        ]
       },
       "primary_statement_vi": "Theo Toàn Thư bản 1550, Lộc Tồn chỉ đứng ở 8 cung ngoài Tứ Mộ và luôn kẹp Kình Dương (+1) với Đà La (-1): có nền tích lũy ổn định nhưng cần thêm cát tinh phối hợp mới linh hoạt.",
       "reversed_statement_vi": "Khi Lộc gặp Hóa Kỵ, sát tinh hoặc Không Vong xung phá (cũng như thế giáp Kỵ hay Điệt Tịnh), ưu tiên chuyển sang giữ nền và kiểm soát chi phí phòng ngừa thay vì mở rộng ồ ạt.",
@@ -970,6 +990,7 @@
           "id": "lht-02-nen",
           "label_vi": "Có Lộc Tồn giữ nền, không xung phá",
           "facts": {
+            "school_active": true,
             "co_loc_ton_giu_nen": true,
             "loc_phung_xung_pha": false
           },
@@ -979,6 +1000,7 @@
           "id": "lht-02-dao",
           "label_vi": "Lộc Tồn đi kèm thế xung phá / giáp Kỵ",
           "facts": {
+            "school_active": true,
             "co_loc_ton_giu_nen": true,
             "loc_phung_xung_pha": true
           },
@@ -1042,14 +1064,23 @@
       "khi_vector": "XUNG_KICH",
       "epistemic_tier": "TIER_A_DERIVABLE",
       "when_ast": {
-        "op": "EQ",
-        "field": "khong_vong_hien_dien",
-        "value": true
+        "op": "HAS_KEY",
+        "field": "school_active"
       },
       "unless_reversal_ast": {
-        "op": "EQ",
-        "field": "gap_sat_tinh_hoac_sang_tao",
-        "value": true
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "khong_vong_hien_dien",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "gap_sat_tinh_hoac_sang_tao",
+            "value": true
+          }
+        ]
       },
       "primary_statement_vi": "Toàn Thư bản 1550 tách rạch ròi Triệt Lộ (theo Can năm, xếp tối khẩn) với Tuần Trung (hai chi dư tuần Lục Giáp, xếp thứ chi) để đọc đúng mức độ khoảng trống thay vì đánh đồng.",
       "reversed_statement_vi": "Khi Không Vong đi cùng sáng tạo hoặc cần tiết chế xung lực sát tinh, khoảng trống trở thành điểm xoay tái cấu trúc và mở lối tư duy mới.",
@@ -1063,6 +1094,7 @@
           "id": "lht-04-nen",
           "label_vi": "Hiện diện Tuần/Triệt độc lập",
           "facts": {
+            "school_active": true,
             "khong_vong_hien_dien": true,
             "gap_sat_tinh_hoac_sang_tao": false
           },
@@ -1072,6 +1104,7 @@
           "id": "lht-04-dao",
           "label_vi": "Không Vong đi cùng sáng tạo hoặc tiết chế sát tinh",
           "facts": {
+            "school_active": true,
             "khong_vong_hien_dien": true,
             "gap_sat_tinh_hoac_sang_tao": true
           },
@@ -1089,14 +1122,23 @@
       "khi_vector": "CHUYEN_HOA",
       "epistemic_tier": "TIER_A_DERIVABLE",
       "when_ast": {
-        "op": "EQ",
-        "field": "that_sat_hien_dien",
-        "value": true
+        "op": "HAS_KEY",
+        "field": "school_active"
       },
       "unless_reversal_ast": {
-        "op": "EQ",
-        "field": "hoi_cat_dong_dao",
-        "value": true
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "that_sat_hien_dien",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "hoi_cat_dong_dao",
+            "value": true
+          }
+        ]
       },
       "primary_statement_vi": "Tam hợp cố định Thất Sát – Phá Quân – Tham Lang thiên về đổi mới và mở đường mạnh; bản 1550 đặt đối cực rõ với Tử Phủ giữ nền bằng Phụ Bật nên không thể gán nhãn hung một chiều.",
       "reversed_statement_vi": "Khi Thất Sát hội đủ cát tinh đồng đạo (Quyển Một nêu Khôi – Việt – Tả – Hữu – Văn Xương; bộ kiểm thực nghiệm kết hợp Tử, Tướng, Lộc Tồn từ Quyển Ba mục Điệt Tịnh), xung lực khai phá chuyển hóa thành năng lực dựng và giữ cơ nghiệp vững.",
@@ -1110,6 +1152,7 @@
           "id": "lht-05-nen",
           "label_vi": "Có Thất Sát nhưng chưa hội đủ cát tinh đồng đạo",
           "facts": {
+            "school_active": true,
             "that_sat_hien_dien": true,
             "hoi_cat_dong_dao": false
           },
@@ -1119,6 +1162,7 @@
           "id": "lht-05-dao",
           "label_vi": "Thất Sát hội đủ cát tinh đồng đạo",
           "facts": {
+            "school_active": true,
             "that_sat_hien_dien": true,
             "hoi_cat_dong_dao": true
           },

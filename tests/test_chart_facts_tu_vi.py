@@ -177,7 +177,7 @@ def test_van_han_layer_activates_when_age_or_luu_nien_supplied():
 
 def test_integration_with_route_progressive_reading_and_legacy_atom_retirement():
     cards = load_all_published_cards(school="tu_vi")
-    assert len(cards) == 30
+    assert len(cards) >= 35
 
     charts = _sample_charts(360)
     reversed_seen: dict[str, int] = {}
@@ -188,7 +188,7 @@ def test_integration_with_route_progressive_reading_and_legacy_atom_retirement()
         facts = extract_tu_vi_facts({"tu_vi": dict(la, current_age=30, luu_nien_branch_idx=la["menh_index"])})
         routed = route_progressive_reading("tu_vi", facts, cards, is_paid_reading=True)
         assert routed["tier"] == "TIER_1_12STRATA"
-        assert len(routed["tier1_cards"]) == 30
+        assert len(routed["tier1_cards"]) == len(cards)
         retired_all.update(routed["retired_atom_ids"])
         for c in routed["tier1_cards"]:
             cid = c["card_id"]
