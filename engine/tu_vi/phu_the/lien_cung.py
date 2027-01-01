@@ -14,6 +14,7 @@ from __future__ import annotations
 from typing import Any
 
 from .trong_cung import luat_trong_cung, BRANCHES
+from .._gender import norm_gender
 from .nen import _find_palace, _stars_at_branch_idx
 
 
@@ -1824,7 +1825,7 @@ def _Q135_nam_tu_vi_phu_the_vo_nen_co_su_nghiep(la_so: dict) -> dict[str, Any]:
 
     """
     gender = la_so.get("gender", "")
-    if "nam" not in str(gender).lower():
+    if norm_gender(gender, default="") != "nam":
         return {"detected": False, "is_cat": False, "paradigm": ""}
 
     pt_stars = _stars_at_named_palace(la_so, "Phu Thê")

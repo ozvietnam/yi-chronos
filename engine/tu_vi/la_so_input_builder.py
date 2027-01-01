@@ -4,6 +4,8 @@ dùng chung mà KHÔNG gọi API. (Dedup debt: api/tu_vi_3layer còn bản inlin
 """
 from __future__ import annotations
 
+from engine.tu_vi._gender import norm_gender
+
 IDX_TO_CHI = ["ty", "suu", "dan", "mao", "thin", "ti", "ngo", "mui", "than", "dau", "tuat", "hoi"]
 
 STAR_VI_TO_CANON = {
@@ -82,6 +84,7 @@ def build_la_so_input(ls: dict, gender: str, birth_year: int | None = None,
     """ls = output cast_la_so(_from_birth); gender 'nam'|'nữ'. Trả la_so_input (per-palace canonical)
     + dai_van_hien_tai (cần age_mu — nên lấy từ from_birth.tuoi_mu, tính theo năm ÂM LỊCH;
     birth_year + now_year là đường cũ theo năm dương, lệch một tuổi quanh Tết). Dùng cho match_named_cach_cucs + render_3_layer."""
+    g_canon = "M" if norm_gender(gender, default="") == "nam" else "F"
     idx_to_function: dict[int, str] = {}
     for p in (ls.get("palaces") or []):
         fn = _PALACE_NAME_TO_CANON.get(p.get("name", ""))
@@ -141,7 +144,7 @@ def build_la_so_input(ls: dict, gender: str, birth_year: int | None = None,
         from engine.tu_vi.paradigm.trang_sinh import an_trang_sinh
         _cuc = CUC_NAME_TO_CANON.get(ls.get("cuc_name", ""), "thuy_nhi_cuc")
         _can = CAN_VI_TO_CANON.get(ls.get("year_stem", ""), str(ls.get("year_stem", "")).lower())
-        for sao, chi in an_trang_sinh(_cuc, _can, "M" if gender == "nam" else "F").items():
+        for sao, chi in an_trang_sinh(_cuc, _can, g_canon).items():
             if sao not in vong_sao_per_palace.setdefault(chi, []):
                 vong_sao_per_palace[chi].append(sao)
     except Exception:
@@ -171,7 +174,7 @@ def build_la_so_input(ls: dict, gender: str, birth_year: int | None = None,
     return {
         "can": CAN_VI_TO_CANON.get(can, can.lower()),
         "chi": CHI_VI_TO_CANON.get(chi, chi.lower()),
-        "gender": "M" if gender == "nam" else "F",
+        "gender": g_canon,
         "birth_year": birth_year,
         "sao_nho": {ma: idx % 12 for k in _KHOA_VONG for ten, idx in (ls.get(k) or {}).items()
                     if (ma := vong_vi_to_canon(k, ten) or SAO_NHO_THEM.get(ten))},

@@ -23,6 +23,8 @@ Reference: TVDSTT Q.2 + Tử Vi Đẩu Số Toàn Thư + Trung Châu Q.2
 from __future__ import annotations
 from typing import Any
 
+from engine.tu_vi._gender import norm_gender
+
 BRANCHES = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ",
             "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"]
 B = {b: i for i, b in enumerate(BRANCHES)}
@@ -79,7 +81,7 @@ def bac_si_belt(loc_ton_idx: int, year_stem: str, gender: str) -> dict[str, int]
     """
     stem_idx = STEMS.index(year_stem)
     is_yang_stem = stem_idx % 2 == 0
-    is_male = gender == "nam"
+    is_male = norm_gender(gender, default="") == "nam"
 
     # Dương Nam + Âm Nữ → THUẬN; ngược lại → NGHỊCH
     is_forward = (is_yang_stem and is_male) or (not is_yang_stem and not is_male)

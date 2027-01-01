@@ -18,6 +18,7 @@ from __future__ import annotations
 from typing import Any
 
 from .phu_the import _find_palace, _stars_at_branch_idx
+from ._gender import norm_gender
 
 
 # ════════════════════════════════════════════════════════════════
@@ -749,8 +750,7 @@ def _palace_branch_idx(la_so: dict, palace_name: str) -> int | None:
 
 
 def _gender_norm(gender: str) -> str:
-    g = (gender or "nam").lower().strip()
-    return "nữ" if g in ("nu", "nữ") else "nam"
+    return norm_gender(gender)
 
 
 def _match_traits_key(key: str, chinh_tinh: list[str], branch_idx: int | None) -> bool:

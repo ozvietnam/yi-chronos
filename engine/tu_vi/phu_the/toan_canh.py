@@ -30,6 +30,7 @@ Doc: docs/design/PLAN-CUNG-PHU-THE-FULL-CROSS.md
 from __future__ import annotations
 from typing import Any
 
+from .._gender import norm_gender
 from .lien_cung import (
     luat_lien_cung,
     _stars_at_named_palace,
@@ -227,7 +228,7 @@ def _Q18_thien_ma_da_la_sat_phu(la_so: dict, gender: str) -> dict[str, Any]:
     cát tường, sẽ chủ về con đường lầm lạc. Cung Mệnh hoặc Phu Thê của nữ mệnh
     mà gặp tổ hợp này, dễ chọn lầm."
     """
-    if not gender.startswith("nữ") and not gender.startswith("nu"):
+    if norm_gender(gender, default="") != "nữ":
         return {"detected": False, "note": "Chỉ áp dụng cho nữ mệnh"}
 
     # Tìm Thiên Mã
