@@ -77,3 +77,30 @@ def test_explicit_day_pillar_convention_skips_auto_dual_note() -> None:
         day_pillar_convention="late_zi",
     )
     assert "da_ty_dual_convention" not in out
+
+
+def test_cast_international_timezones_and_mien_guard() -> None:
+    from engine.tu_vi.from_birth import cast_la_so_from_birth
+
+    for dt, tz, lon, expected in (
+        ("1990-08-14T10:50", "Asia/Tokyo", 139.69, "Ngọ"),
+        ("1990-08-14T10:50", "Etc/GMT-8", 109.3, "Tỵ"),
+        ("2020-01-15T10:00", "Pacific/Auckland", 174.76, "Thìn"),
+    ):
+        bt = cast_bat_tu(birth_datetime_local=dt, timezone=tz, birth_longitude=lon)["tu_tru"]["pillars"]["hour"]["branch"]
+        tv = cast_la_so_from_birth(birth_datetime_local=dt, timezone=tz, birth_longitude=lon)["hour_branch"]
+        assert bt == tv == expected, (dt, tz, lon, bt, tv, expected)
+
+    # Giữ nguyên birth_mien='nam' (ADR-0040): 1965-05-10 23:30 lùi 1h thành 22:30 (không Dạ Tý)
+    out_nam = cast_bat_tu(
+        birth_datetime_local="1965-05-10T23:30",
+        timezone="Asia/Ho_Chi_Minh",
+        gender="nam",
+        birth_mien="nam",
+    )
+    assert "da_ty_dual_convention" not in out_nam
+
+    # Guard kinh độ không hợp lệ (NaN / bool) không vỡ
+    base = cast_bat_tu(birth_datetime_local="1990-08-14T10:50", timezone="Asia/Tokyo")
+    assert cast_bat_tu(birth_datetime_local="1990-08-14T10:50", timezone="Asia/Tokyo", birth_longitude=float("nan"))["tu_tru"]["pillars"]["hour"]["branch"] == base["tu_tru"]["pillars"]["hour"]["branch"]
+    assert cast_bat_tu(birth_datetime_local="1990-08-14T10:50", timezone="Asia/Tokyo", birth_longitude=True)["tu_tru"]["pillars"]["hour"]["branch"] == base["tu_tru"]["pillars"]["hour"]["branch"]

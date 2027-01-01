@@ -85,7 +85,7 @@ def cast_bat_tu(
 
     from core.chronos import gio_lap_la
     from core.doi_gio import gio_chuan
-    from core.true_solar_time import adjust_datetime
+    from core.true_solar_time import _std_meridian_for_gio, adjust_datetime, resolve_longitude
     chuan = gio_chuan(birth_datetime_local, timezone, birth_mien)          # lùi giờ đồng hồ 1943–1975 (ADR-0040)
     # Giờ đồng hồ thường (đã lùi) là mốc để so với giờ giao tiết (trụ tháng, trụ năm, khởi vận).
     # Giờ mặt trời thật chỉ dùng cho trụ giờ và trụ ngày.
@@ -93,7 +93,12 @@ def cast_bat_tu(
         gio_dong_ho = gio_lap_la(chuan, timezone)
     except ValueError:
         gio_dong_ho = None
-    lap_la = adjust_datetime(chuan, birth_longitude)
+    meridian = _std_meridian_for_gio(chuan, timezone)
+    lap_la = adjust_datetime(
+        chuan,
+        resolve_longitude(birth_longitude=birth_longitude),
+        std_meridian=meridian,
+    )
 
     base = extract_tu_tru(
         lap_la,
