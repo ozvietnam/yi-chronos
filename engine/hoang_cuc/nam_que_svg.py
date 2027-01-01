@@ -39,7 +39,7 @@ def nam_que_strip_svg(birth: int, now: int) -> str:
     cw = (x1 - x0) / n
     s = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" font-family="{FONT}">']
     s.append(f'<text x="{W/2}" y="22" text-anchor="middle" font-size="15" fill="#7a3410" font-weight="bold">Năm-quẻ đời mình (值年卦) — {y0} → {y1}</text>')
-    s.append(f'<text x="{W/2}" y="40" text-anchor="middle" font-size="10.5" fill="#999">mỗi năm một quẻ · phép 经世 (世卦 reset mỗi 30 năm) · đọc cấu trúc của năm, không bói</text>')
+    s.append(f'<text x="{W/2}" y="40" text-anchor="middle" font-size="10.5" fill="#999">mỗi năm một quẻ · phép Kinh Thế (Thế quẻ đặt lại mỗi 30 năm) · đọc cấu trúc của năm, không bói</text>')
     for i, y in enumerate(years):
         q = ques[y]
         x = x0 + i * cw

@@ -21,12 +21,14 @@ Built 2026-06-10 Phase C.
 from __future__ import annotations
 
 import logging
-from typing import Optional
+from typing import Literal, Optional
 from zoneinfo import ZoneInfoNotFoundError
 
 from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.concurrency import run_in_threadpool
 from pydantic import BaseModel, Field, field_validator
+
+from api.schemas import normalize_gender_nfc
 
 from engine.atomization.output_filler_v2 import render_3_layer
 from api.service_auth import optional_caller, rate_limit_caller, require_caller
@@ -558,11 +560,13 @@ class _HaiNguoi(_CoPhai):
 
 class HopHonInput(_HaiNguoi):
     birth1: str = Field(..., description="Ngày giờ sinh người 1 (ISO local, vd 1990-05-15T10:30)")
-    gender1: str = Field("nam", description="nam | nữ")
+    gender1: Literal["nam", "nữ"] = Field("nam", description="nam | nữ")
     ten1: str = Field("Người 1")
     birth2: str = Field(..., description="Ngày giờ sinh người 2")
-    gender2: str = Field("nữ")
+    gender2: Literal["nam", "nữ"] = Field("nữ")
     ten2: str = Field("Người 2")
+
+    _norm_genders = field_validator("gender1", "gender2", mode="before")(normalize_gender_nfc)
 
 
 @router.post("/hop-hon", dependencies=[Depends(cast_throttle)])
@@ -611,8 +615,10 @@ async def hop_hon(inp: HopHonInput) -> dict:
 
 class ThienLuongInput(BaseModel):
     birth: str
-    gender: str = "nam"
+    gender: Literal["nam", "nữ"] = "nam"
     timezone: str = "Asia/Ho_Chi_Minh"
+
+    _norm_gender = field_validator("gender", mode="before")(normalize_gender_nfc)
 
 
 @router.post("/thien-luong", dependencies=[Depends(cast_throttle)])
@@ -638,8 +644,10 @@ async def thien_luong_endpoint(inp: ThienLuongInput) -> dict:
 
 class CungSauInput(BaseModel):
     birth: str
-    gender: str = "nam"
+    gender: Literal["nam", "nữ"] = "nam"
     timezone: str = "Asia/Ho_Chi_Minh"
+
+    _norm_gender = field_validator("gender", mode="before")(normalize_gender_nfc)
 
 
 @router.post("/cung-sau", dependencies=[Depends(cast_throttle)])
@@ -663,8 +671,10 @@ async def cung_sau_endpoint(inp: CungSauInput) -> dict:
 
 class DuyenInput(_CoPhai):
     birth: str = Field(..., description="Ngày giờ sinh (ISO local)")
-    gender: str = Field("nam")
+    gender: Literal["nam", "nữ"] = Field("nam")
     timezone: str = Field("Asia/Ho_Chi_Minh")
+
+    _norm_gender = field_validator("gender", mode="before")(normalize_gender_nfc)
 
 
 @router.post("/duyen", dependencies=[Depends(cast_throttle)])
@@ -704,11 +714,13 @@ async def duyen_ca_nhan_endpoint(inp: DuyenInput) -> dict:
 
 class GiaDaoInput(_HaiNguoi):
     birth1: str
-    gender1: str = "nam"
+    gender1: Literal["nam", "nữ"] = "nam"
     ten1: str = "Chồng"
     birth2: str
-    gender2: str = "nữ"
+    gender2: Literal["nam", "nữ"] = "nữ"
     ten2: str = "Vợ"
+
+    _norm_genders = field_validator("gender1", "gender2", mode="before")(normalize_gender_nfc)
 
 
 @router.post("/gia-dao", dependencies=[Depends(cast_throttle)])
@@ -775,12 +787,14 @@ async def dat_ten(inp: DatTenInput) -> dict:
 
 class LuanConInput(BaseModel):
     birth_con: str = Field(..., description="Ngày giờ sinh của bé (ISO local)")
-    gender_con: str = Field("nam", description="nam | nữ")
+    gender_con: Literal["nam", "nữ"] = Field("nam", description="nam | nữ")
     bo_birth: Optional[str] = Field(None, description="Ngày sinh của Bố (ISO; giờ tuỳ chọn) — cho đối chiếu trường khí")
     me_birth: Optional[str] = Field(None, description="Ngày sinh của Mẹ (ISO; giờ tuỳ chọn)")
     bo_timezone: Optional[str] = None      # bố mẹ hay sinh 1943–1975, đồng hồ khác của con (ADR-0040)
     me_timezone: Optional[str] = None
     timezone: str = "Asia/Ho_Chi_Minh"
+
+    _norm_gender = field_validator("gender_con", mode="before")(normalize_gender_nfc)
 
 
 @router.post("/luan-con", dependencies=[Depends(cast_throttle)])

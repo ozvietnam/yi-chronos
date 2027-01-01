@@ -507,6 +507,7 @@ def _clean_reader_vi(val: Any) -> str:
         (r"\s*\(Cheiromancy\)", ""),
         (r"\bCheiromancy\b", "Chỉ tay"),
         (r"\bcheiromancy\b", "chỉ tay"),
+        (r"\*\*", ""),
     ):
         text = re.sub(pat, repl, text)
     return text

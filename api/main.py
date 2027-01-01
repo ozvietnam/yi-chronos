@@ -2155,7 +2155,7 @@ class CompatibleYearsRequest(BaseModel):
 
 class MarriageYearsRequest(BaseModel):
     birth_datetime_local: str
-    gender: str = "nam"
+    gender: Literal["nam", "nữ"] = "nam"
     timezone: str = "Asia/Ho_Chi_Minh"
     from_year: Optional[int] = Field(default=None, ge=1800, le=2200)
     count: int = Field(default=3, ge=1, le=50)
@@ -2700,7 +2700,7 @@ def _current_year_vn() -> int:
 class MonthlyHealthRequest(BaseModel):
     birth_datetime_local: str
     timezone: str = "Asia/Ho_Chi_Minh"
-    gender: str = "nam"
+    gender: Literal["nam", "nữ"] = "nam"
     year: int = Field(default_factory=_current_year_vn, ge=1900, le=2100)
 
     _norm_gender = field_validator("gender", mode="before")(normalize_gender_nfc)
@@ -2750,7 +2750,7 @@ def dong_y_monthly_health(request: MonthlyHealthRequest) -> dict[str, object]:
 class WeeklyPlanRequest(BaseModel):
     birth_datetime_local: str
     timezone: str = "Asia/Ho_Chi_Minh"
-    gender: str = "nam"
+    gender: Literal["nam", "nữ"] = "nam"
     start_date: str | None = None
 
     _norm_gender = field_validator("gender", mode="before")(normalize_gender_nfc)
@@ -6454,11 +6454,11 @@ def yi_wiki_concept_by_name(name: str, school: str | None = None) -> dict:
             if row is not None:
                 break
     if not row:
-        return {"status": "not_found"}
+        raise HTTPException(status_code=404, detail=f"Không tìm thấy khái niệm: {name}")
     from engine.yi_wiki.store import filter_public_concepts
     cleaned = filter_public_concepts([dict(row)])
     if not cleaned:
-        return {"status": "not_found"}
+        raise HTTPException(status_code=404, detail=f"Không tìm thấy khái niệm: {name}")
     d = cleaned[0]
     d["aliases"] = _dec(d["aliases"], []) if isinstance(d.get("aliases"), str) else (d.get("aliases") or [])
     return {"status": "ok", "concept": d}
