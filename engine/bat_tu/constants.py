@@ -142,15 +142,15 @@ THAP_THAN_SHORT: dict[str, str] = {
 # Short character meaning for UX labels.
 THAP_THAN_MEANING: dict[str, str] = {
     "Tỷ Kiên":   "Anh em ngang vai, đồng nghiệp, cạnh tranh trực diện",
-    "Kiếp Tài":  "Người cướp của, đối thủ ngầm, hao tổn tài lộc",
+    "Kiếp Tài":  "Cạnh tranh, chia sẻ nguồn lực, cần giữ ranh giới tài chính",
     "Thực Thần": "Tài năng sáng tạo, hưởng thụ, nuôi dưỡng",
-    "Thương Quan": "Phá cách, nổi loạn, tài năng vượt khuôn khổ",
-    "Thiên Tài":  "Tài lộc bất ngờ, đầu cơ, đào hoa",
+    "Thương Quan": "Phá cách, phản biện, tài năng vượt khuôn khổ",
+    "Thiên Tài":  "Cơ hội tài chính linh hoạt, nguồn thu biến động",
     "Chính Tài":  "Tài chính ổn định, lương cứng, vợ chính (Nam)",
-    "Thất Sát":   "Quyền lực, áp lực dữ dội, tướng quân, đối thủ mạnh",
-    "Chính Quan": "Chức tước chính thống, kỷ luật, chồng (Nữ)",
-    "Thiên Ấn":  "Quý nhân ngầm, mẹ kế, trí tuệ phi truyền thống",
-    "Chính Ấn":  "Mẹ ruột, học vấn chính quy, ấn tín bảo hộ",
+    "Thất Sát":   "Chịu áp lực lớn, quyết đoán, xử lý thử thách mạnh",
+    "Chính Quan": "Kỷ luật, vai trò chuẩn mực, chồng (Nữ)",
+    "Thiên Ấn":  "Trí tuệ phi truyền thống, góc nhìn riêng, hỗ trợ gián tiếp",
+    "Chính Ấn":  "Mẹ ruột, học vấn chính quy, nguồn nâng đỡ bền",
 }
 
 
