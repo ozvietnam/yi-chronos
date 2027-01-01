@@ -3,7 +3,6 @@
 import asyncio
 import sys
 import time
-import traceback
 
 from .agent import ResearchConfig, research
 from .catalog_sync import sync_from_report
@@ -31,11 +30,11 @@ async def _run(job_id: str) -> int:
         report = await research(job.query, config=cfg, verbose=True)
     except Exception as e:
         job.status = "error"
-        job.error = f"{type(e).__name__}: {e}"
+        job.error = type(e).__name__
         job.finished_at = int(time.time())
         job.progress_log.append(f"{time.strftime('%H:%M:%S')} ERROR: {job.error}")
         save_job(job)
-        traceback.print_exc()
+        print(f"[runner] ERROR · job={job.job_id} · {job.error}", flush=True)
         return 1
 
     job.report_path = report.saved_path
