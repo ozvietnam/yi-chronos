@@ -40,13 +40,17 @@ describe("Đợt 312 — Chặn non-JSON / mảng JSON & race ở NguHanhDoHinh,
     expect(host.textContent).toContain("Dữ liệu đồ hình không hợp lệ.");
   });
 
-  it("SachDungToiDau báo lỗi sạch khi API trả HTTP 200 HTML hoặc thiếu tong/sach", async () => {
-    vi.stubGlobal("fetch", vi.fn(async () => new Response("[]", { status: 200 })));
-    host = document.createElement("div");
-    app = createApp({ render: () => h(SachDungToiDau) });
-    app.mount(host);
-    await flush();
-    expect(host.textContent).toContain("Dữ liệu danh mục sách không hợp lệ.");
+  it("SachDungToiDau báo lỗi sạch khi API trả HTTP 200 HTML, [], hoặc tong là mảng []", async () => {
+    for (const payload of ["<html>SPA</html>", "[]", JSON.stringify({ tong: [], sach: [] })]) {
+      vi.stubGlobal("fetch", vi.fn(async () => new Response(payload, { status: 200 })));
+      host = document.createElement("div");
+      app = createApp({ render: () => h(SachDungToiDau) });
+      app.mount(host);
+      await flush();
+      expect(host.textContent).toContain("Dữ liệu danh mục sách không hợp lệ.");
+      app.unmount();
+      app = null;
+    }
   });
 
   it("GiaDaoPanel runLuanCon bắt HTTP 200 [] & HTTP 500 rõ ràng", async () => {
@@ -57,7 +61,8 @@ describe("Đợt 312 — Chặn non-JSON / mảng JSON & race ở NguHanhDoHinh,
       activePersonId.value = "gd-con";
       const fetchMock = vi.fn()
         .mockResolvedValueOnce(new Response("[]", { status: 200 }))
-        .mockResolvedValueOnce(new Response("<html>Err</html>", { status: 500 }));
+        .mockResolvedValueOnce(new Response("<html>Err</html>", { status: 500 }))
+        .mockResolvedValueOnce(new Response(JSON.stringify({ error: true }), { status: 422 }));
       vi.stubGlobal("fetch", fetchMock);
       host = document.createElement("div");
       document.body.appendChild(host);
@@ -83,6 +88,11 @@ describe("Đợt 312 — Chặn non-JSON / mảng JSON & race ở NguHanhDoHinh,
       submit.click();
       await flush();
       expect(host.textContent).toContain("HTTP 500");
+
+      submit.click();
+      await flush();
+      expect(host.textContent).toContain("HTTP 422");
+      expect(host.textContent).not.toContain("true");
     } finally {
       persons.value = prevPersons;
       activePersonId.value = prevActive;

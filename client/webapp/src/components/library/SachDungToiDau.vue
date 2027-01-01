@@ -10,15 +10,18 @@ onMounted(async () => {
     const r = await fetch("/api/tu-vi/danh-muc-sach");
     if (!r.ok) throw new Error(`máy chủ trả mã ${r.status}`);
     const body = await r.json().catch(() => null);
-    if (!body || typeof body !== "object" || Array.isArray(body) || !body.tong || typeof body.tong !== "object" || !Array.isArray(body.sach)) {
+    if (!body || typeof body !== "object" || Array.isArray(body) || !body.tong || typeof body.tong !== "object" || Array.isArray(body.tong) || !Array.isArray(body.sach)) {
       throw new Error("Dữ liệu danh mục sách không hợp lệ.");
     }
     d.value = body;
   } catch (e) {
-    loi.value = `Chưa mở được danh mục: ${e.message || e}`;
+    loi.value = `Chưa mở được danh mục: ${e?.message || e}`;
   }
 });
-const cacBuoc = computed(() => Object.entries(d.value?.tong?.theo_buoc || {}).filter(([, n]) => n));
+const cacBuoc = computed(() => {
+  const tb = d.value?.tong?.theo_buoc;
+  return tb && typeof tb === "object" && !Array.isArray(tb) ? Object.entries(tb).filter(([, n]) => n) : [];
+});
 const sach = computed(() => (d.value?.sach || []).filter(s => !loc.value || s.buoc_ten === loc.value));
 const so = n => (n ?? 0).toLocaleString("vi-VN");
 </script>
