@@ -964,6 +964,17 @@ const BRIDGES = [
     westView: "Làm gương bình tĩnh trước khi nhắc người khác tự chủ và dùng lòng kiên nhẫn đồng cảm thay vì vội dán nhãn.",
     action: "Hôm nay thả lỏng hai vai thay vì cười gượng và thu xếp đi ngủ sớm hơn 30 phút để chăm thần sắc thật.",
   },
+  {
+    id: "van-chuong-2-walton",
+    short: "Bao dung & Lòng yên giãn trán",
+    eastSource: "Mạnh Tử · Vạn Chương Hạ",
+    eastQuote: "“Kết bạn chẳng cậy tuổi hay địa vị mà quý ở đức hạnh; giao tiếp lấy lòng kính trọng làm gốc, mở đầu sáng rõ và thu âm tròn vẹn.”",
+    eastView: "Giữ nhịp linh hoạt đúng thời, bao dung làm dịu tập thể và chẳng oán giận hay ủ dột lúc chưa thuận.",
+    westSource: "Izaak Walton (1897)",
+    westQuote: "“Sự tĩnh lặng như mặt nước nằm trong lòng sẽ hiện thành nét phẳng êm trên vầng trán — hãy học giữ sự yên tĩnh làm nếp rèn mỗi ngày.”",
+    westView: "Chọn niềm vui giản dị, biết đủ không vay thước đo người khác và nuôi lòng biết ơn mỗi tối.",
+    action: "Hôm nay dành 5 phút ngồi yên không màn hình và nhớ lại 2 điều nhỏ khiến lòng mình thấy nhẹ nhõm.",
+  },
 ];
 
 const selectedId = ref("fold");

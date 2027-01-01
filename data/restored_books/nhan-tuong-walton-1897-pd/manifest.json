@@ -1,0 +1,21 @@
+{
+  "book_id": "nhan-tuong-walton-1897-pd",
+  "title_vi": "Izaak Walton · An Lạc (1897)",
+  "title_orig": "The Compleat Angler (ed. 1897)",
+  "author": "Izaak Walton (1897 · Song ngữ Anh–Việt)",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "en",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-walton-1897-v1.0.pdf",
+  "sources_http_200": [
+    "https://archive.org/details/compleatangler00walt"
+  ],
+  "monograph_count": 6,
+  "total_pages": 8,
+  "pdf_pages": 8,
+  "pdf_bytes": 282186,
+  "chars": 5302
+}
