@@ -325,7 +325,7 @@
     {
       "id": "bat_tu_dieu_hau",
       "mon": "Bát Tự",
-      "ten": "Nhiệt ẩm cân bằng mới phát huy bền (Bát Tự · Điều hậu)",
+      "ten": "Nhiệt ẩm cân bằng mới phát huy bền",
       "tom_tat_doi_thuong": "Môi trường quá khô nóng hay quá lạnh ẩm đều khiến năng lực thật bị hụt — chỉnh đúng độ dễ chịu trước rồi mới tăng tốc.",
       "tuong_thien_nhien": "Hạt giống nảy đều khi đất đủ ấm và vừa ẩm giữa hai mùa giao nhau",
       "tuong_hien_dai_thuan": "Máy chủ đặt trong phòng điều hòa đúng ngưỡng, chạy êm cả ngày dài",
@@ -339,7 +339,7 @@
     {
       "id": "bat_tu_dung_than",
       "mon": "Bát Tự",
-      "ten": "Đúng điểm đỡ giúp bớt gồng (Bát Tự · Thế cân bằng)",
+      "ten": "Đúng điểm đỡ giúp bớt gồng",
       "tom_tat_doi_thuong": "Không cần giỏi mọi thứ ngang nhau — chỉ cần đặt đúng một thói quen bù chỗ yếu nhất thì cả guồng việc tự nhẹ.",
       "tuong_thien_nhien": "Chiếc đòn gánh đặt đúng điểm tựa giúp đôi vai nhẹ hơn một nửa",
       "tuong_hien_dai_thuan": "Bộ cân bằng âm thanh chỉnh gọn đúng dải tần chói giúp cả bản nhạc êm rõ",
@@ -353,7 +353,7 @@
     {
       "id": "chu_dich_thoi_vi",
       "mon": "Chu Dịch",
-      "ten": "Đúng việc nhưng sai lúc cũng tốn công (Chu Dịch · Thời vị)",
+      "ten": "Đúng việc nhưng sai lúc cũng tốn công",
       "tom_tat_doi_thuong": "Một ý tưởng tốt đưa ra đúng thời điểm thì trôi mượt, đưa ra khi bối cảnh chưa chín thì dễ tốn sức mà ít người nghe.",
       "tuong_thien_nhien": "Cây lúa trổ bông đúng tiết mưa nắng thì nặng hạt",
       "tuong_hien_dai_thuan": "Gửi bản đề xuất đúng buổi họp chốt ngân sách khi mọi người đã sẵn sàng",
@@ -367,7 +367,7 @@
     {
       "id": "chu_dich_am_duong_bien",
       "mon": "Chu Dịch",
-      "ten": "Cực rồi tự chuyển sang chiều ngược lại (Chu Dịch · Biến dịch)",
+      "ten": "Cực rồi tự chuyển sang chiều ngược lại",
       "tom_tat_doi_thuong": "Giai đoạn quá hưng phấn luôn báo trước nhu cầu chậm lại; lúc tưởng chạm đáy thường cũng là lúc cần sửa nền để đi lên.",
       "tuong_thien_nhien": "Mặt trời lên đỉnh ngọ rồi bắt đầu dịu dần về chiều mát",
       "tuong_hien_dai_thuan": "Biết cài số giảm tốc trước khúc cua để giữ bánh xe bám chắc mặt đường",
@@ -381,7 +381,7 @@
     {
       "id": "mai_hoa_the_dung",
       "mon": "Mai Hoa",
-      "ten": "Phần gốc và phần bên ngoài va chạm (Mai Hoa · Thể–Dụng)",
+      "ten": "Phần gốc và phần bên ngoài va chạm",
       "tom_tat_doi_thuong": "Luôn nhìn rõ đâu là sức nền bên trong mình và đâu là áp lực môi trường bên ngoài để không gánh nhầm vai.",
       "tuong_thien_nhien": "Thân cây vững trước cơn gió thổi ngang qua sườn đồi",
       "tuong_hien_dai_thuan": "Tấm kính cường lực lọc bớt lực va đập mà vẫn giữ sáng rõ khung nhìn bên trong",
@@ -395,7 +395,7 @@
     {
       "id": "mai_hoa_dong_tinh",
       "mon": "Mai Hoa",
-      "ten": "Chỗ có dấu hiệu nhỏ là chỗ bắt đầu đổi nhịp (Mai Hoa · Động–Tĩnh)",
+      "ten": "Chỗ có dấu hiệu nhỏ là chỗ bắt đầu đổi nhịp",
       "tom_tat_doi_thuong": "Phần đang ổn định thì giữ nguyên; chỗ nào bắt đầu lăn tăn bất thường thì nên để ý sớm từ lúc còn gọn.",
       "tuong_thien_nhien": "Mặt ao yên bỗng gợn một vòng sóng nhỏ nơi cá ngoi lên",
       "tuong_hien_dai_thuan": "Cảnh báo đèn vàng sớm trên bảng điều khiển giúp kiểm tra nhẹ trước khi hỏng máy",
@@ -409,7 +409,7 @@
     {
       "id": "luc_hao_quan_he_nguon",
       "mon": "Lục Hào",
-      "ten": "Nguồn nuôi không phải lúc nào cũng tới kịp (Lục Hào · Nguyên thần)",
+      "ten": "Nguồn nuôi không phải lúc nào cũng tới kịp",
       "tom_tat_doi_thuong": "Muốn một kế hoạch sống khỏe thì đừng chỉ nhìn mục tiêu đẹp — phải kiểm xem nguồn lực nuôi nó có đang thông suốt thật không.",
       "tuong_thien_nhien": "Con mương tưới ruộng cần nguồn nước đầu dòng thật sự chảy về",
       "tuong_hien_dai_thuan": "Dự án có sẵn lịch cấp vốn, người phụ trách rõ và kênh dự phòng khi đối tác bận",
@@ -423,7 +423,7 @@
     {
       "id": "luc_hao_tinh_dong_bien",
       "mon": "Lục Hào",
-      "ten": "Điểm đang chuyển động luôn kéo theo bước kế (Lục Hào · Biến hóa)",
+      "ten": "Điểm đang chuyển động luôn kéo theo bước kế",
       "tom_tat_doi_thuong": "Đừng đánh giá một thay đổi chỉ ở phút vừa mở ra — hãy nhìn thêm nó đang dẫn bạn đi tới thói quen mới nào.",
       "tuong_thien_nhien": "Khúc sông đổi dòng hôm nay vẽ lại bãi bồi của mùa nước sau",
       "tuong_hien_dai_thuan": "Cập nhật quy trình nhỏ nhưng kiểm trước xem đội vận hành có bị vướng ở bước cuối không",
@@ -437,7 +437,7 @@
     {
       "id": "dong_y_han_nhiet",
       "mon": "Đông Y",
-      "ten": "Nóng–lạnh trong người luôn đi cặp với nhịp sinh hoạt (Đông Y · Hàn–Nhiệt)",
+      "ten": "Nóng–lạnh trong người luôn đi cặp với nhịp sinh hoạt",
       "tom_tat_doi_thuong": "Cơ thể lúc bứt rứt nóng bừng hay lúc lạnh mỏi chần chừ đều là tín hiệu tự cân bằng chứ không phải tự nhiên gây khó.",
       "tuong_thien_nhien": "Nước suối ấm dịu lại dưới bóng râm sau buổi trưa nắng gắt",
       "tuong_hien_dai_thuan": "Bộ điều nhiệt trong phòng tự hạ công suất khi đã đạt độ ấm dễ chịu",
@@ -451,7 +451,7 @@
     {
       "id": "dong_y_thu_sinh_tam",
       "mon": "Đông Y",
-      "ten": "Ngủ yên và ăn êm giữ đầu óc sáng (Đông Y · Tâm–Tỳ)",
+      "ten": "Ngủ yên và ăn êm giữ đầu óc sáng",
       "tom_tat_doi_thuong": "Bữa ăn vội trước màn hình và giấc ngủ chập chờn là hai nguyên nhân đời thường nhất khiến bạn hay lo nghĩ quá mức.",
       "tuong_thien_nhien": "Đất màu mỡ thoát nước tốt nuôi rễ cây khỏe và tán lá xanh đều",
       "tuong_hien_dai_thuan": "Cổng sạc đầy pin qua đêm giúp mọi tác vụ ban ngày chạy mượt mà không nóng máy",
@@ -465,7 +465,7 @@
     {
       "id": "phong_thuy_tang_phong_tu_khi",
       "mon": "Phong Thủy",
-      "ten": "Cửa mở thoáng nhưng chỗ ngồi vẫn cần điểm tựa (Phong Thủy · Tàng phong tụ khí)",
+      "ten": "Cửa mở thoáng nhưng chỗ ngồi vẫn cần điểm tựa",
       "tom_tat_doi_thuong": "Một không gian tốt vừa đón được ánh sáng, gió mới vào, vừa giữ được góc yên ổn để đầu óc tập trung lâu.",
       "tuong_thien_nhien": "Ngôi nhà tựa lưng vào sườn đồi thoai thoải, trước mặt mở ra thung lũng thoáng gió",
       "tuong_hien_dai_thuan": "Góc làm việc đủ sáng tự nhiên, bàn gọn, sau lưng yên nên ngồi hai tiếng vẫn tỉnh táo",
@@ -479,7 +479,7 @@
     {
       "id": "nhan_tuong_hinh_khi_than_tam",
       "mon": "Nhân Tướng",
-      "ten": "Nét ngoài phản chiếu nếp sống tích lũy lâu ngày (Nhân Tướng · Hình–Khí–Thần–Tâm)",
+      "ten": "Nét ngoài phản chiếu nếp sống tích lũy lâu ngày",
       "tom_tat_doi_thuong": "Ánh mắt, giọng nói và thần sắc dễ chịu không đến từ lớp vẻ ngoài ngắn hạn, mà từ nếp nghĩ lành và giấc ngủ đều mỗi ngày.",
       "tuong_thien_nhien": "Dòng sông sạch đáy thì mặt nước tự nhiên trong và sáng",
       "tuong_hien_dai_thuan": "Chiếc máy ảnh tự cho bức hình nét đẹp khi ánh sáng tự nhiên ổn định và ống kính sạch",
@@ -493,7 +493,7 @@
     {
       "id": "hoang_cuc_nguyen_hoi_van_the",
       "mon": "Hoàng Cực",
-      "ten": "Nhịp ngắn luôn nằm trong chu kỳ lớn (Hoàng Cực · Nguyên–Hội–Vận–Thế)",
+      "ten": "Nhịp ngắn luôn nằm trong chu kỳ lớn",
       "tom_tat_doi_thuong": "Một ngày chững lại hay một tháng căng thẳng chỉ là một nốt nhỏ trong bản nhạc dài nhiều năm — đứng lùi ra xa mới thấy đúng tỷ lệ.",
       "tuong_thien_nhien": "Một cơn mưa rào buổi chiều không làm đổi hướng cả mùa nắng kéo dài",
       "tuong_hien_dai_thuan": "Thu nhỏ biểu đồ từ khung 5 phút sang khung 5 năm để thấy rõ xu hướng thật",
@@ -507,7 +507,7 @@
     {
       "id": "thiet_ban_luong_chinh_goc",
       "mon": "Thiết Bản",
-      "ten": "Khớp dữ kiện thật trước khi bàn chuyện xa (Thiết Bản · Lập chuẩn)",
+      "ten": "Khớp dữ kiện thật trước khi bàn chuyện xa",
       "tom_tat_doi_thuong": "Đừng xây lập luận hay dự đoán lên trên một thông tin còn mờ — kiểm kỹ điểm xuất phát luôn tiết kiệm gấp đôi thời gian sửa.",
       "tuong_thien_nhien": "Người thợ mộc đo lại thước chuẩn trước khi xẻ khúc gỗ quý",
       "tuong_hien_dai_thuan": "Hiệu chỉnh cảm biến và đối chiếu số gốc trước khi chạy mô hình phân tích",
@@ -521,7 +521,7 @@
     {
       "id": "ky_mon_mon_cua_sang",
       "mon": "Kỳ Môn",
-      "ten": "Cùng một bối cảnh vẫn luôn còn một cửa sáng (Kỳ Môn · Cửa sáng)",
+      "ten": "Cùng một bối cảnh vẫn luôn còn một cửa sáng",
       "tom_tat_doi_thuong": "Khi cánh cửa trực diện đang kẹt, dừng lao đầu vào giữa mà quan sát vòng quanh — hầu hết tình huống đều chừa một lối mở gọn hơn.",
       "tuong_thien_nhien": "Nước gặp tảng đá không húc gãy đá mà nhẹ nhàng lách qua khe trống đi tiếp",
       "tuong_hien_dai_thuan": "Bản đồ giao thông tự gợi tuyến phụ thông thoáng khi trục chính vừa tắc",
@@ -535,7 +535,7 @@
     {
       "id": "ha_lac_tien_hau_thien",
       "mon": "Hà Lạc",
-      "ten": "Nền vốn có gặp rèn luyện mới thành hình (Hà Lạc · Tiên–Hậu thiên)",
+      "ten": "Nền vốn có gặp rèn luyện mới thành hình",
       "tom_tat_doi_thuong": "Điểm mạnh bẩm sinh chỉ là nguyên liệu thô — thói quen hằng ngày và môi trường sống mới quyết định nó thành sản phẩm ra sao.",
       "tuong_thien_nhien": "Viên ngọc trong đá cần bàn tay mài giũa đều mới hiện nét sáng trong",
       "tuong_hien_dai_thuan": "Chiếc máy tốt kết hợp quy trình vận hành gọn tạo ra chất lượng ổn định mỗi ngày",
@@ -549,7 +549,7 @@
     {
       "id": "than_so_chi_so_doi_thuong",
       "mon": "Thần Số",
-      "ten": "Chỉ số phản ánh thói quen ưu tiên, không đóng khung con người (Thần Số · Nhịp số)",
+      "ten": "Chỉ số phản ánh thói quen ưu tiên, không đóng khung con người",
       "tom_tat_doi_thuong": "Một chỉ số giúp bạn gọi tên xu hướng quen tay chứ không phải bản án cố định — biết rõ để điều tiết chứ không để tự giới hạn.",
       "tuong_thien_nhien": "Bản đồ thời tiết cho biết dễ có gió chứ không bắt bạn ngừng ra đường",
       "tuong_hien_dai_thuan": "Bảng thông báo gợi ý lộ trình giúp bạn chủ động mang áo khoác và chọn giờ đi hợp",
@@ -563,7 +563,7 @@
     {
       "id": "lien_mon_hoi_tu_da_chieu",
       "mon": "Liên Môn",
-      "ten": "Nhiều góc nhìn gặp nhau mới đáng dừng lại kiểm chứng (Liên Môn · Hội tụ đa chiều)",
+      "ten": "Nhiều góc nhìn gặp nhau mới đáng dừng lại kiểm chứng",
       "tom_tat_doi_thuong": "Đừng quyết định việc lớn chỉ vì một nguồn nói nghe xuôi tai — đặt nhiều góc nhìn độc lập cạnh nhau mới lọc được nhiễu.",
       "tuong_thien_nhien": "Nhìn ngọn núi từ ba sườn khác nhau mới biết đường nào dốc, đường nào bằng",
       "tuong_hien_dai_thuan": "Kiểm tra chéo từ nhiều nguồn độc lập trước khi chốt quyết định lớn",
@@ -577,7 +577,7 @@
     {
       "id": "phong_thuy_dong_tinh_phan_vung",
       "mon": "Phong Thủy",
-      "ten": "Chỗ làm việc và chỗ nghỉ ngơi cần tách rõ nhịp (Phong Thủy · Phân vùng động–tĩnh)",
+      "ten": "Chỗ làm việc và chỗ nghỉ ngơi cần tách rõ nhịp",
       "tom_tat_doi_thuong": "Gộp bàn làm việc sát giường ngủ khiến đầu óc khó tắt chế độ lo toan; tách rõ vùng hoạt động và vùng hồi sức giúp ngủ sâu hơn.",
       "tuong_thien_nhien": "Bờ sông có ghềnh nước chảy xiết và vịnh nước lặng để cá nghỉ",
       "tuong_hien_dai_thuan": "Tách riêng góc màn hình làm việc và góc nghỉ không đèn xanh trong nhà",
@@ -591,7 +591,7 @@
     {
       "id": "nhan_tuong_thanh_am_nhi_thinh",
       "mon": "Nhân Tướng",
-      "ten": "Nghe nhịp thở và giọng nói rõ hơn nhìn bề ngoài (Nhân Tướng · Thanh âm)",
+      "ten": "Nghe nhịp thở và giọng nói rõ hơn nhìn bề ngoài",
       "tom_tat_doi_thuong": "Ánh mắt và lời lẽ có thể chuẩn bị trước, còn nhịp thở, tốc độ nói và khoảng ngắt khi căng thẳng bộc lộ trạng thái thật rõ hơn.",
       "tuong_thien_nhien": "Đàn dây kéo quá căng nghe cao gắt, lên dây vừa đủ nghe trầm ấm rõ tiếng",
       "tuong_hien_dai_thuan": "Chậm lại một nhịp khi nói trong cuộc họp khó để giữ giọng đều và rõ ý",
@@ -605,7 +605,7 @@
     {
       "id": "hoang_cuc_thai_qua_phan_chieu",
       "mon": "Hoàng Cực",
-      "ten": "Cái gì đẩy lên quá ngưỡng cũng sớm đảo chiều để cân lại (Hoàng Cực · Thái quá phản chiếu)",
+      "ten": "Cái gì đẩy lên quá ngưỡng cũng sớm đảo chiều để cân lại",
       "tom_tat_doi_thuong": "Tăng tốc quá mức mà bỏ qua nhịp bảo dưỡng dễ kéo theo một đoạn sụt sức mạnh; giữ biên độ vừa phải mới đi đường dài.",
       "tuong_thien_nhien": "Con nước lên tới đỉnh triều thì tự rút xuống, không đứng mãi một mực cao",
       "tuong_hien_dai_thuan": "Lập kế hoạch tăng trưởng kèm khoảng đệm nghỉ và kiểm tra rủi ro định kỳ",
@@ -619,7 +619,7 @@
     {
       "id": "thiet_ban_nhat_su_da_chieu",
       "mon": "Thiết Bản",
-      "ten": "Một sự kiện thật có thể soi nhiều mặt khác nhau (Thiết Bản · Lập chuẩn đa mặt)",
+      "ten": "Một sự kiện thật có thể soi nhiều mặt khác nhau",
       "tom_tat_doi_thuong": "Cùng một biến cố công việc hay gia đình, đừng vội chốt một kết luận duy nhất — đặt cạnh dữ kiện thật để đọc đủ cả góc khó lẫn góc mở.",
       "tuong_thien_nhien": "Một cơn mưa vừa làm ngập lối trũng vừa tưới mát cánh đồng khô phía trên",
       "tuong_hien_dai_thuan": "Ghi lại cả số liệu đạt và số liệu lệch sau dự án để rút bài học cân bằng",
@@ -633,7 +633,7 @@
     {
       "id": "ky_mon_chu_khach_thoi_co",
       "mon": "Kỳ Môn",
-      "ten": "Biết khi nào nên chủ động mở lời, khi nào nên lắng nghe trước (Kỳ Môn · Chủ–Khách)",
+      "ten": "Biết khi nào nên chủ động mở lời, khi nào nên lắng nghe trước",
       "tom_tat_doi_thuong": "Không phải lúc nào xông lên trước cũng có lợi; hiểu thế chủ động hay đón nhịp trong từng bối cảnh giúp tiết kiệm rất nhiều sức lực.",
       "tuong_thien_nhien": "Thuyền ra khơi thuận gió mới giương buồm, gặp gió ngược thì neo tạm giữ hướng",
       "tuong_hien_dai_thuan": "Chuẩn bị đề xuất rõ ràng trước buổi họp, nhưng chịu lắng nghe nhu cầu đối tác trước khi chốt",
@@ -647,7 +647,7 @@
     {
       "id": "ha_lac_so_bien_gioi_han",
       "mon": "Hà Lạc",
-      "ten": "Mỗi giai đoạn có biên độ riêng, biết điểm dừng mới bền (Hà Lạc · Biên độ thời đoạn)",
+      "ten": "Mỗi giai đoạn có biên độ riêng, biết điểm dừng mới bền",
       "tom_tat_doi_thuong": "Thành tựu của chặng trước không đồng nghĩa phải mở rộng mãi theo cách cũ; nhận ra biên độ hợp lý của chặng hiện tại giúp tránh dàn trải.",
       "tuong_thien_nhien": "Cây mọc theo từng vòng gỗ mỗi năm, không ép thân non gánh tán cây cổ thụ",
       "tuong_hien_dai_thuan": "Chốt đúng hai mục tiêu trọng tâm trong quý này thay vì mở mười nhánh cùng lúc",
@@ -661,7 +661,7 @@
     {
       "id": "than_so_chu_ky_chin_nam",
       "mon": "Thần Số",
-      "ten": "Cuối một chặng dài là lúc dọn lại trước khi gieo hạt mới (Thần Số · Nhịp khép–mở)",
+      "ten": "Cuối một chặng dài là lúc dọn lại trước khi gieo hạt mới",
       "tom_tat_doi_thuong": "Không nên bắt đầu liền một mạch mọi dự định mới khi việc cũ chưa khép gọn; chặng thu dọn giúp bước sang giai đoạn tiếp theo nhẹ đầu hơn.",
       "tuong_thien_nhien": "Cuối mùa gặt người nông dân dọn gốc rạ và nghỉ đất trước khi xuống giống vụ sau",
       "tuong_hien_dai_thuan": "Đóng sổ các dự án cũ, trả dứt cam kết tồn đọng rồi mới lập kế hoạch năm mới",
@@ -675,7 +675,7 @@
     {
       "id": "lien_mon_doi_chieu_thuc_te",
       "mon": "Liên Môn",
-      "ten": "Hệ thống hay đến đâu cũng phải đặt lại trước trải nghiệm thật (Liên Môn · Thực chứng)",
+      "ten": "Hệ thống hay đến đâu cũng phải đặt lại trước trải nghiệm thật",
       "tom_tat_doi_thuong": "Lý thuyết và mô hình chỉ là bản đồ tham khảo; khi trải nghiệm thực tế cho thấy chỗ lệch, luôn ưu tiên quan sát đời thật thay vì ép mình theo sách.",
       "tuong_thien_nhien": "Bản vẽ đường núi cũ cần chỉnh lại khi gặp đoạn đường mới sạt sau mùa mưa",
       "tuong_hien_dai_thuan": "Dùng khung phân tích để đặt câu hỏi hay hơn rồi kiểm chứng bằng hành động nhỏ ngoài đời",
@@ -689,7 +689,7 @@
     {
       "id": "bat_tu_thap_than_can_bang",
       "mon": "Bát Tự",
-      "ten": "Tài năng sáng dễ cạn sức nếu thiếu phần nạp lại (Bát Tự · Tiết xuất – Nuôi gốc)",
+      "ten": "Tài năng sáng dễ cạn sức nếu thiếu phần nạp lại",
       "tom_tat_doi_thuong": "Người càng chăm dồn sức tạo kết quả bên ngoài càng cần một kênh nghỉ ngơi và học hỏi tương xứng, nếu không dễ kiệt năng lượng âm thầm.",
       "tuong_thien_nhien": "Mạch suối chảy mạnh suốt mùa khô nhưng thiếu mưa nguồn thấm ngược về tầng đất sâu",
       "tuong_hien_dai_thuan": "Xen kẽ tuần chạy nước rút với ngày đọc sâu, ngủ đủ và tách khỏi lịch họp dày",
@@ -703,7 +703,7 @@
     {
       "id": "chu_dich_khai_ket_co_han",
       "mon": "Chu Dịch",
-      "ten": "Mỗi bước đi lên đều cần một khoảng dằn lại để bền (Chu Dịch · Cấn – Khiêm)",
+      "ten": "Mỗi bước đi lên đều cần một khoảng dằn lại để bền",
       "tom_tat_doi_thuong": "Dừng lại củng cố nền sau mỗi chặng tiến giúp thành quả không bị xô đổ khi gặp biến động bất ngờ ngoài dự tính.",
       "tuong_thien_nhien": "Cây cổ thụ sau đợt bung cành mùa xuân thường dồn nhựa về nuôi rễ sâu và vỏ cứng",
       "tuong_hien_dai_thuan": "Chốt xong một cột mốc sản phẩm thì dành thời gian dọn lỗi và viết rõ quy trình bàn giao",
@@ -717,7 +717,7 @@
     {
       "id": "mai_hoa_ngoai_ung_quan_sat",
       "mon": "Mai Hoa",
-      "ten": "Tín hiệu xung quanh nhắc soi lại mình trước khi vội kết luận (Mai Hoa · Ngoại ứng)",
+      "ten": "Tín hiệu xung quanh nhắc soi lại mình trước khi vội kết luận",
       "tom_tat_doi_thuong": "Khi gặp một sự cố nhỏ lặp đi lặp lại trong ngày, đó thường là lời nhắc kiểm tra sự chú tâm của mình thay vì vội suy diễn điều xui rủi.",
       "tuong_thien_nhien": "Cánh lá rụng sớm trước hiên báo gió mùa đổi hướng chứ không tự làm trời trở lạnh",
       "tuong_hien_dai_thuan": "Thấy hay quên chìa khóa hoặc trễ hẹn thì rà lại giấc ngủ và cách sắp xếp lịch trình",
@@ -731,7 +731,7 @@
     {
       "id": "luc_hao_khong_vong_doi_ky",
       "mon": "Lục Hào",
-      "ten": "Chỗ chưa rõ chưa vội ép chốt ngay trong hôm nay (Lục Hào · Tuần không – Đợi kỳ)",
+      "ten": "Chỗ chưa rõ chưa vội ép chốt ngay trong hôm nay",
       "tom_tat_doi_thuong": "Một cam kết còn mơ hồ hoặc thiếu dữ kiện cần thêm thời gian lộ rõ; vội thúc ép ra quyết định sớm dễ phải sửa lại tốn gấp đôi.",
       "tuong_thien_nhien": "Sương mù dày buổi sớm che lối đèo, đợi nắng lên một giờ mới thấy rõ mép đường",
       "tuong_hien_dai_thuan": "Đánh dấu câu hỏi còn treo, đặt mốc kiểm tra lại khi hai bên đủ số liệu xác thực",
@@ -745,7 +745,7 @@
     {
       "id": "dong_y_tinh_chi_khien_khi",
       "mon": "Đông Y",
-      "ten": "Cảm xúc dồn nén kéo dài luôn đổi dấu lên nhịp thở và cơ thể (Đông Y · Tình chí)",
+      "ten": "Cảm xúc dồn nén kéo dài luôn đổi dấu lên nhịp thở và cơ thể",
       "tom_tat_doi_thuong": "Lo nghĩ, cáu gắt hay uất ức chưa nói thành lời không tự biến mất mà thường biểu hiện qua vai gáy căng, tức ngực hoặc giấc ngủ chập chờn.",
       "tuong_thien_nhien": "Dòng sông bị bồi chắn nhiều nhánh nhỏ làm nước ứ đục và dễ tràn bờ khi mưa nhẹ",
       "tuong_hien_dai_thuan": "Nhận diện sớm cơn bực hoặc lo, đi bộ chậm và chia sẻ thẳng thay vì nuốt ngược vào trong",
@@ -759,7 +759,7 @@
     {
       "id": "phong_thuy_anh_sang_thong_khi",
       "mon": "Phong Thủy",
-      "ten": "Không gian gọn và sáng giúp đầu óc bớt tiêu hao vô ích (Phong Thủy · Minh đường – Thông khí)",
+      "ten": "Không gian gọn và sáng giúp đầu óc bớt tiêu hao vô ích",
       "tom_tat_doi_thuong": "Bàn làm việc bừa bộn và thiếu khí trời âm thầm kéo sự chú ý vụn ra từng mảng nhỏ, làm việc đơn giản cũng thấy nặng hơn bình thường.",
       "tuong_thien_nhien": "Gian nhà đón gió chéo và nắng sớm luôn khô ráo, ít ẩm mốc hơn phòng đóng kín cả ngày",
       "tuong_hien_dai_thuan": "Để mặt bàn tối giản ba vật đang dùng, mở cửa sổ sáng mười phút mỗi buổi đầu ngày",
@@ -773,7 +773,7 @@
     {
       "id": "nhan_tuong_anh_mat_tap_trung",
       "mon": "Nhân Tướng",
-      "ten": "Ánh nhìn ổn định bộc lộ độ yên của tâm hơn nét vẽ khuôn mặt (Nhân Tướng · Tụ thần)",
+      "ten": "Ánh nhìn ổn định bộc lộ độ yên của tâm hơn nét vẽ khuôn mặt",
       "tom_tat_doi_thuong": "Sự tự tin và chân thành lộ rõ nhất ở ánh nhìn bình tĩnh khi lắng nghe, không nằm ở đường nét đẹp hay xấu theo khuôn mẫu bên ngoài.",
       "tuong_thien_nhien": "Mặt hồ lặng phản chiếu mây trời rõ nét, còn mặt nước xao động làm hình ảnh bị vỡ vụn",
       "tuong_hien_dai_thuan": "Đặt điện thoại úp xuống và nhìn thẳng nhẹ nhàng khi trò chuyện với người đối diện",
@@ -787,7 +787,7 @@
     {
       "id": "hoang_cuc_binh_do_chuyen_pha",
       "mon": "Hoàng Cực",
-      "ten": "Mỗi bước chuyển pha đều có giai đoạn giao mùa chồng lấn (Hoàng Cực · Giao thời)",
+      "ten": "Mỗi bước chuyển pha đều có giai đoạn giao mùa chồng lấn",
       "tom_tat_doi_thuong": "Giữa lúc cái cũ vừa chậm lại và cái mới chưa định hình luôn có vài tháng lơ lửng; hiểu đây là vùng đệm bình thường giúp bớt hoảng hốt.",
       "tuong_thien_nhien": "Cuối xuân đầu hạ có những ngày sáng còn se lạnh nhưng trưa đã oi nắng rõ rệt",
       "tuong_hien_dai_thuan": "Giữ nguồn thu ổn định trong khi thử nghiệm quy mô nhỏ hướng đi mới qua từng mốc ngắn",
@@ -801,7 +801,7 @@
     {
       "id": "thiet_ban_doi_chieu_goc_nien",
       "mon": "Thiết Bản",
-      "ten": "Kiểm chéo mốc thời gian thật trước khi tin bất kỳ bảng suy diễn nào (Thiết Bản · Hiệu đính)",
+      "ten": "Kiểm chéo mốc thời gian thật trước khi tin bất kỳ bảng suy diễn nào",
       "tom_tat_doi_thuong": "Một sai lệch nhỏ ở dữ liệu đầu vào như giờ sinh hay múi giờ có thể kéo lệch cả chuỗi phân tích phía sau; xác minh gốc trước luôn tiết kiệm nhất.",
       "tuong_thien_nhien": "Cây thước gỗ bị sứt vạch đầu làm mọi phép đo về sau đều chênh theo đúng phần hụt đó",
       "tuong_hien_dai_thuan": "Đối chiếu lại nguồn giấy tờ gốc, múi giờ và lịch sử thay đổi trước khi rút kết luận",
@@ -815,7 +815,7 @@
     {
       "id": "ky_mon_chuan_bi_hau_can",
       "mon": "Kỳ Môn",
-      "ten": "Kế hoạch sáng đến đâu cũng cần phương án lùi êm khi đổi gió (Kỳ Môn · Ứng biến – Dự phòng)",
+      "ten": "Kế hoạch sáng đến đâu cũng cần phương án lùi êm khi đổi gió",
       "tom_tat_doi_thuong": "Đi kèm mỗi bước mở mới luôn có một đường lui an toàn giúp bạn xoay thế nhẹ nhàng thay vì đóng băng khi gặp bất ngờ.",
       "tuong_thien_nhien": "Người đi biển luôn để mắt tới hướng gió đổi và vị trí vịnh trú gần nhất trên hải trình",
       "tuong_hien_dai_thuan": "Đặt sẵn ngân sách đệm, bản sao lưu và mốc dừng lỗ rõ ràng trước khi mở dự án mới",
@@ -829,7 +829,7 @@
     {
       "id": "ha_lac_vi_tri_dong_vai",
       "mon": "Hà Lạc",
-      "ten": "Đổi vai theo từng giai đoạn giúp năng lực không bị đóng cứng (Hà Lạc · Dịch vị)",
+      "ten": "Đổi vai theo từng giai đoạn giúp năng lực không bị đóng cứng",
       "tom_tat_doi_thuong": "Cách làm hiệu quả ở tuổi hai mươi đôi khi trở nên chật chội ở tuổi bốn mươi; cập nhật cách dùng sức theo vai hiện tại giúp đi đường dài nhẹ hơn.",
       "tuong_thien_nhien": "Dòng sông đi qua vùng núi cần độ dốc sắc, xuống đồng bằng lại trải rộng để giữ phù sa",
       "tuong_hien_dai_thuan": "Giữ tinh thần học hỏi để chuyển mượt từ người tự làm mọi khâu sang người hướng dẫn và kết nối",
@@ -843,7 +843,7 @@
     {
       "id": "than_so_can_bang_ba_truc",
       "mon": "Thần Số",
-      "ten": "Đầu óc, cảm xúc và tay chân cần đồng nhịp mới không tự kéo ngược (Thần Số · Tam trục)",
+      "ten": "Đầu óc, cảm xúc và tay chân cần đồng nhịp mới không tự kéo ngược",
       "tom_tat_doi_thuong": "Biết rõ điều đúng trong đầu nhưng cảm xúc còn ngại và hành động chưa khớp dễ tạo cảm giác dằn vặt kéo dài cả ngày.",
       "tuong_thien_nhien": "Ba chân kiềng bằng nhau mới đỡ vững chiếc nồi trên bếp lửa giữa gió lộng",
       "tuong_hien_dai_thuan": "Nghĩ gọn lại, hỏi xem lòng đang thấy ổn chưa rồi mới bắt đầu bằng một thao tác nhỏ rõ ràng",
@@ -857,7 +857,7 @@
     {
       "id": "lien_mon_khong_gian_phuc_hoi",
       "mon": "Liên Môn",
-      "ten": "Hệ thống nào cũng chỉ có ích khi giữ được độ thoáng tự do (Liên Môn · Khoảng thở)",
+      "ten": "Hệ thống nào cũng chỉ có ích khi giữ được độ thoáng tự do",
       "tom_tat_doi_thuong": "Dùng quá nhiều công cụ soi chiếu cùng lúc dễ làm tâm mệt thêm; biết gấp sách lại để sống giản dị đôi khi là kết quả quý nhất của việc học.",
       "tuong_thien_nhien": "Đàn dây kéo căng liên tục không còn độ ngân ấm, cần có khoảng chùng vừa đủ giữa các lần gảy",
       "tuong_hien_dai_thuan": "Chỉ mở bản đồ tra cứu khi thật sự vướng câu hỏi lớn, còn lại tin vào nhịp sinh hoạt thường ngày",
