@@ -685,3 +685,25 @@ Giữ nguyên các mục `1–4` của mốc `100` PR ở trên để tương th
 - **Frontend `assets/index-89VfeClS.js` → `TuVi3LayerPanel-UjD1EUeW.js`:** xác nhận chứa `htv-province`, `province-change`, `birth_province`, `Đỉnh núi đá đứng riêng` (`#1765`).
 - **`data/tu_vi/goc_khi.json`:** giữ trung thực **`76`** mục chưa dẫn (`chua_ro=15, nguoc=31, so_dem=19, di_kem=11`); **`63/63`** Định Lý Gốc (`14` nhãn, `min=3`); **`31/31`** Hình Tượng Hiện Đại (`14` + `13` + `4`); **`GIU = {}`**.
 - **Bàn giao liên viện `[NO-ACK]`:** đã báo `oz/yi-bat-tu` 2 lỗi nền ngoài phạm vi `yi-tu-vi`: `engine/bat_tu/holistic_verifier.py:157` (đã được `#1773` `8f523e189` quấn vòng trên `main` trước `#1769`), còn `engine/bat_tu/cast.py:96` chưa qua `gio_mat_troi()`.
+
+## 27. Mốc `369` PR, Khóa Zero-PII Logger, Chuẩn Hóa Múi Giờ ASEAN/VN & Chặn Quirk ISO Python 3.14
+
+> **Quy ước kiểm đếm:** `360` (Mục 26) `+ 9` PR chuỗi `yi-tu-vi` đã gộp (`#1778, #1780, #1782, #1783, #1786, #1797, #1799, #1800, #1802`) `= 369` PR đã gộp; **`85`** chuyên khảo (`01..85`); **`47`** ấn phẩm PDF A4 mới (`831` trang, **`17.852.458 B`** — kế thừa từ Mục 14–26). Trên `origin/main @ 2203e0a50`, Docker nhúng tường minh **`269` PDF công cộng** (`_extract_embedded_pdf_copies`, giữ nguyên **`35` layer Stage 2**).
+
+### 27.1. Danh sách `+9` PR mới đã gộp (`#1778..#1802`)
+
+| PR | Đợt | Commit gộp (`main`) | Nội dung chính |
+| ---: | ---: | --- | --- |
+| `#1778` | 365 | `a832d9abf` | Cập nhật Tổng Mục Lục Mục 26 (mốc `360` PR, `265` PDF Docker, đính chính `#1773` `8f523e189`, kiểm sống `#1769`). |
+| `#1780` | 367 | `4ba15be56` | Xóa `11` chỗ ghi `str(exc)` thô trong `logger.warning` ở `api/tu_vi_3layer.py` và `api/tu_vi_routes.py`; sửa `tests/test_dot183_safety_and_api_polish.py`. |
+| `#1782` | 366 | `c2e8d0b29` | `_is_vn_default_tz()` ở `engine/tu_vi/holistic_verifier.py`: chỉ fallback `105.85°E` Hà Nội cho `Asia/Ho_Chi_Minh`, `Asia/Saigon`, `Etc/GMT-7`; `Bangkok`/`Jakarta`/`Phnom_Penh`/`Vientiane` và `Etc/GMT-8` lịch sử neo `105.0°E`. |
+| `#1783` | 368 | `9d4457fd1` | `normalize_aware_birth_local()` ở `engine/tu_vi/from_birth.py` & `song_la_gio_ty.py`: sửa lệch `7` giờ ISO có offset (`Z`, `z`, `+09:00`) khi thiếu kinh độ và giữ mốc `+07:00` lịch sử VN (`12/1942`, `1943–1975`). |
+| `#1786` | 369 | `7c2f12998` | `_chuan_mui()` & hậu tố `'z'` trong `core/doi_gio.py`, xóa lệch khoảng trắng/hoa-thường bí danh múi VN giữa `holistic_verifier.py` và `doi_gio.py`. |
+| `#1797` | 372 | `715ed9770` | `_ISO_Z_RE` và `_norm_iso_z()` trong `core/true_solar_time.py`, hỗ trợ `'z'` thường và chặn quirk Python 3.14 với `...zz`, `... z`, `1990-08-14z`/`Z`. |
+| `#1799` | 370 | `f42fd55d6` | `holistic_verifier.py` tái dùng `normalize_aware_birth_local()`, sửa nhảy `+1h` (`1970` `+07:00`/`z`), lùi đúp `-2h` (`1975-06-13T00:30+08:00`), chuẩn hóa `timezone="   "`. |
+| `#1800` | 371 | `7c496ce2c` | `POST /api/tu-vi/cast` chuẩn hóa ISO có offset (bọc `try/except ValueError` trả `422` Zero-PII) + bỏ `exc_info=True` (`L348`) & `print(f"...{e}")` (`L494`) ở `api/tu_vi_3layer.py` + siết AST `test_dot367`. |
+| `#1802` | 374 | `2203e0a50` | Siết `_ISO_Z_RE` (hỗ trợ dấu phẩy `,123456z`) và xử lý `timezone="   "` trong `engine/tu_vi/from_birth.py`. |
+
+### 27.2. Trạng thái bất biến & bàn giao liên viện
+- **`data/tu_vi/goc_khi.json`:** giữ trung thực **`76`** mục chưa dẫn (`chua_ro=15, nguoc=31, so_dem=19, di_kem=11`); **`63/63`** Định Lý Gốc (`14` nhãn, `min=3`); **`31/31`** Hình Tượng Hiện Đại (`14` + `13` + `4`); **`GIU = {}`**.
+- **Bàn giao liên viện `[NO-ACK]`:** đã báo `oz/yi-bat-tu` lỗi `api/bat_tu_holistic.py:103` fallback cứng `105.85°E` cho mọi múi giờ (`01a2d179-227a-70b1-b937-9c033c6afa8b`), song song ghi nhận `engine/bat_tu/cast.py:96`.
