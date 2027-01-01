@@ -37,6 +37,7 @@ const NHAN_CUNG = {
   "Quan Lộc": "Công việc",
   "Nô Bộc": "Cộng sự",
   "Cộng sự": "Cộng sự",
+  "Cộng Sự": "Cộng sự",
   "Thiên Di": "Mở mang",
   "Tật Ách": "Sức khỏe",
   "Tài Bạch": "Tiền bạc",
@@ -85,9 +86,9 @@ const ghiChuNhuan = computed(() => {
   const cTruoc = typeof p.gan_thang_truoc?.cung_luu_nguyet === "string" ? tenCung(p.gan_thang_truoc.cung_luu_nguyet) : "";
   const cSau = typeof p.gan_thang_sau?.cung_luu_nguyet === "string" ? tenCung(p.gan_thang_sau.cung_luu_nguyet) : "";
   if (cTruoc && cSau) {
-    return `Năm ${props.targetYear} có tháng ${p.thang_nhuan} nhuận (cổ thư Đằng Sơn): gán theo tháng trước → cung ${cTruoc}; gán theo tháng sau → cung ${cSau}.`;
+    return `Năm ${props.targetYear} có tháng ${p.thang_nhuan} nhuận (quy ước truyền thống): gán theo tháng trước → cung ${cTruoc}; gán theo tháng sau → cung ${cSau}.`;
   }
-  return `Năm ${props.targetYear} có tháng ${p.thang_nhuan} nhuận — theo cổ thư Đằng Sơn tham khảo song song tháng trước và tháng sau.`;
+  return `Năm ${props.targetYear} có tháng ${p.thang_nhuan} nhuận — theo quy ước truyền thống tham khảo song song tháng trước và tháng sau.`;
 });
 
 function tenCung(raw) {
@@ -241,7 +242,7 @@ watch([birthIso, () => props.targetYear, () => props.gender], ([moiSinh, moiNam,
         <button type="button" class="ln27-retry" @click="daTaiCho = ''; tai()">Thử lại</button>
       </p>
       <details v-if="birthIso" class="ln27-ba-tang" data-test="ln27-ba-tang" @toggle="onToggleBaTang">
-        <summary class="ln27-bt-sum">Lời giải 3 tầng đời thường năm {{ nhanNam }}</summary>
+        <summary class="ln27-bt-sum">Lời giải 3 tầng đời thường {{ props.targetYear === 2027 ? "năm Đinh Mùi 2027" : nhanNam }}</summary>
         <div class="ln27-bt-body">
           <p v-if="baTangTai" class="ln27-hint" role="status">Đang lập bản đồ 3 tầng…</p>
           <p v-else-if="baTangLoi" class="ln27-err" role="alert">

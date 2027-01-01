@@ -357,4 +357,40 @@ describe("LuuNguyet2027Card", () => {
     await flush();
     expect(btCalls).toBe(callsBeforeClear);
   });
+
+  it("maps 'Cộng Sự', fixes 'năm năm' typo, and uses neutral leap-month wording without 'Đằng Sơn'", async () => {
+    fetchSpy.mockImplementation(async (url) => {
+      if (String(url).includes("/api/tu-vi/luu-nien-12-thang")) {
+        return jsonResp({
+          luu_nien: {
+            ba_tang_nam: {
+              tang_1_doi_thuong: "Tóm tắt năm 2025.",
+              tang_3_nguon_co_hoc: "Hệ quy chiếu cổ truyền.",
+            },
+          },
+          phuong_an_nhuan: {
+            thang_nhuan: 6,
+            gan_thang_truoc: { cung_luu_nguyet: "Cộng Sự" },
+            gan_thang_sau: { cung_luu_nguyet: "Quan Lộc" },
+          },
+          van_12_thang: [],
+        });
+      }
+      return jsonResp(makeYear(2025));
+    });
+    app = createApp(LuuNguyet2027Card, { birthDatetimeLocal: "1990-05-15T10:30:00", gender: "nam", targetYear: 2025 });
+    app.mount(host);
+    const det = host.querySelector('[data-test="luu-nguyet-2027"]');
+    det.open = true;
+    det.dispatchEvent(new Event("toggle"));
+    await flush();
+    const bt = host.querySelector('[data-test="ln27-ba-tang"]');
+    bt.open = true;
+    bt.dispatchEvent(new Event("toggle"));
+    await flush();
+    expect(bt.textContent).not.toContain("năm năm");
+    expect(bt.textContent).not.toContain("Đằng Sơn");
+    expect(bt.textContent).toContain("cung Cộng sự");
+    expect(bt.textContent).toContain("cung Công việc");
+  });
 });
