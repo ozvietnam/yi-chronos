@@ -90,7 +90,66 @@ def test_api_bat_tu_holistic_contract_and_guards(monkeypatch: pytest.MonkeyPatch
         assert resp_jp.json()["longitude_source"] == "explicit"
         assert resp_jp.json()["std_meridian_deg"] == 135.0
 
-        # Các trường hợp đầu vào sai phải trả 422
+        # Etc/GMT-8 ngoài giai đoạn 1943–1975 phải giữ kinh tuyến 120°E (không lệch +60 phút!)
+        resp_g8_1990 = client.post(
+            "/api/bat-tu/holistic",
+            json={
+                "birth_datetime_local": "1990-03-15T08:20",
+                "timezone": "Etc/GMT-8",
+                "gender": "nữ",
+                "birth_longitude": 120.0,
+            },
+        )
+        assert resp_g8_1990.status_code == 200
+        b90 = resp_g8_1990.json()
+        assert b90["std_meridian_deg"] == 120.0
+        assert b90["effective_timezone"] == "Etc/GMT-8"
+        assert b90["holistic"]["gio_mat_troi_that"]["longitude_offset_min"] == 0.0
+        assert b90["holistic"]["gio_mat_troi_that"]["shifted_hour_branch"] is False
+
+        # Etc/GMT-8 TRONG giai đoạn 1943–1975 (1968): quy về UTC+7, std_meridian=105.0, không lùi 2 lần
+        resp_g8_1968 = client.post(
+            "/api/bat-tu/holistic",
+            json={
+                "birth_datetime_local": "1968-06-15T08:00",
+                "timezone": "Etc/GMT-8",
+                "gender": "nam",
+                "birth_longitude": 106.7,
+            },
+        )
+        assert resp_g8_1968.status_code == 200
+        b68 = resp_g8_1968.json()
+        assert b68["std_meridian_deg"] == 105.0
+        assert b68["holistic"]["gio_mat_troi_that"]["solar_datetime"].startswith("1968-06-15T07:0")
+
+        # ISO có hậu tố Z phải quy đổi sang múi giờ yêu cầu trước khi tính
+        resp_z = client.post(
+            "/api/bat-tu/holistic",
+            json={
+                "birth_datetime_local": "1995-07-04T01:15Z",
+                "timezone": "Asia/Tokyo",
+                "gender": "nam",
+                "birth_longitude": 135.0,
+            },
+        )
+        assert resp_z.status_code == 200
+        assert resp_z.json()["holistic"]["gio_mat_troi_that"]["clock_datetime"].startswith("1995-07-04T10:15")
+
+        # Các trường hợp đầu vào sai phải trả 422 (gồm bool JSON và chuỗi chỉ có ngày)
+        assert (
+            client.post(
+                "/api/bat-tu/holistic",
+                json={"birth_datetime_local": "1990-03-15T08:20", "birth_longitude": True},
+            ).status_code
+            == 422
+        )
+        assert (
+            client.post(
+                "/api/bat-tu/holistic",
+                json={"birth_datetime_local": "1990-03-15", "gender": "nam"},
+            ).status_code
+            == 422
+        )
         assert (
             client.post(
                 "/api/bat-tu/holistic",
