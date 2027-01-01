@@ -520,6 +520,9 @@ const cachCucDual = computed(() => cachCucDualMetaphor(batTuData.value?.cach_cuc
 const specialPatternPlain = computed(() => holisticData.value?.special_pattern_plain || null);
 const truongSinhPlainMap = computed(() => holisticData.value?.truong_sinh_plain || {});
 const thanSatPlainMap = computed(() => holisticData.value?.than_sat_plain || {});
+const napAmPlain = computed(() => holisticData.value?.nap_am_plain || null);
+const tietKhiPlain = computed(() => holisticData.value?.tiet_khi_plain || null);
+const chiGioPlain = computed(() => holisticData.value?.chi_gio_plain || null);
 const truongSinhCalmItems = computed(() => {
   const pillars = batTuData.value?.truong_sinh?.pillars || {};
   const map = truongSinhPlainMap.value;
@@ -754,7 +757,7 @@ const doiGio1943Note = computed(() => {
           <p v-if="plainSummary.metaphor" class="bt-plain-metaphor">{{ plainSummary.metaphor }}</p>
         </header>
         <p v-if="plainSummary.balanceLine" class="bt-plain-balance">{{ plainSummary.balanceLine }}</p>
-        <div v-if="seasonalPair || threeBridge || holisticData?.gio_mat_troi_that" class="bt-plain-imagery" data-test="battu-holistic-imagery">
+        <div v-if="seasonalPair || threeBridge || tietKhiPlain || chiGioPlain || holisticData?.gio_mat_troi_that" class="bt-plain-imagery" data-test="battu-holistic-imagery">
           <p v-if="seasonalPair?.title_vi" class="bt-img-nature">
             <strong>Hình tượng theo mùa:</strong> {{ seasonalPair.title_vi }}.
             <span v-if="seasonalPair.scene_vi"> {{ seasonalPair.scene_vi }}</span>
@@ -767,6 +770,12 @@ const doiGio1943Note = computed(() => {
           </p>
           <p v-if="holisticData?.combo_checks?.summary_vi" class="bt-img-combos" data-test="battu-combo-checks">
             <strong>Tổ hợp 4 trụ:</strong> {{ holisticData.combo_checks.summary_vi }}
+          </p>
+          <p v-if="tietKhiPlain" class="bt-img-tietkhi" data-test="battu-tietkhi-plain">
+            <strong>Tiết khí sinh ({{ tietKhiPlain.name_vi }}):</strong> {{ tietKhiPlain.tuong_thien_nhien }} · Đời sống 2027: {{ tietKhiPlain.tuong_doi_song_hien_dai }}. {{ tietKhiPlain.nhip_sinh_hoat }} <small class="bt-img-guard">(không thay thế y khoa)</small>
+          </p>
+          <p v-if="chiGioPlain" class="bt-img-chigio" data-test="battu-chigio-plain">
+            <strong>Nhịp giờ sinh ({{ chiGioPlain.branch }} · {{ chiGioPlain.clock_range }}):</strong> {{ chiGioPlain.tuong_thien_nhien }} · Đời sống 2027: {{ chiGioPlain.tuong_doi_song_hien_dai }}. {{ chiGioPlain.nhip_dieu_tiet }} <small class="bt-img-guard">(không thay thế y khoa)</small>
           </p>
           <div v-if="threeBridge" class="bt-three-bridge" data-test="battu-three-bridge">
             <p v-if="threeBridge.chu_dich?.full_name_vi" class="bt-img-iching">
@@ -1163,6 +1172,10 @@ const doiGio1943Note = computed(() => {
             {{ batTuData.lay_cung.menh_nam.can }} {{ batTuData.lay_cung.menh_nam.chi }}, hành {{ batTuData.lay_cung.menh_nam.hanh }}).
             <span class="tn-loi-sach">«{{ batTuData.lay_cung.menh_nam.loi_sach }}» <small v-if="batTuData.lay_cung.menh_nam.trang">(tr. {{ batTuData.lay_cung.menh_nam.trang }})</small></span>
           </p>
+          <div v-if="napAmPlain" class="bt-thansat-plain" data-test="battu-napam-plain">
+            <p><strong>{{ napAmPlain.plain_label }}</strong> ({{ napAmPlain.canonical_name }}) — Thiên nhiên: {{ napAmPlain.tuong_thien_nhien }} · Đời sống 2027: {{ napAmPlain.tuong_doi_song_hien_dai }}</p>
+            <p class="bt-ts-cue">{{ napAmPlain.dieu_tiet }} {{ napAmPlain.epistemic_note }}</p>
+          </div>
           <p class="tn-narr">
             Nạp âm bốn trụ<template v-if="batTuData.lay_cung.trang_nap_am"> (bảng tr. {{ batTuData.lay_cung.trang_nap_am }})</template>:
             <span v-for="(n, pos, i) in batTuData.lay_cung.nap_am" :key="pos">{{ i ? " · " : "" }}{{ n.can }} {{ n.chi }}: {{ n.ten }}</span>.

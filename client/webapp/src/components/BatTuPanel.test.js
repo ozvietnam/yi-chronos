@@ -881,6 +881,27 @@ describe("BatTuPanel: năm mục đời sống", () => {
                 dieu_tiet: "Chủ động nhờ góp ý sớm thay vì ôm việc một mình.",
               },
             },
+            nap_am_plain: {
+              canonical_name: "Lộ Bàng Thổ",
+              plain_label: "Nền dẫn kết nối đời thường",
+              tuong_thien_nhien: "Dải đất phẳng men theo con đường liên thôn",
+              tuong_doi_song_hien_dai: "Hạ tầng dịch vụ thiết yếu phục vụ đi lại hằng ngày",
+              dieu_tiet: "Chăm bảo trì định kỳ để bề mặt không chai cứng.",
+              epistemic_note: "Hệ Trích Thiên Tủy không dùng nạp âm để đoán vận.",
+            },
+            tiet_khi_plain: {
+              name_vi: "Kinh trập",
+              tuong_thien_nhien: "Tiếng sấm đầu mùa đánh thức mầm sống dậy khắp đồng xanh",
+              tuong_doi_song_hien_dai: "Tín hiệu bắt đầu hành động thật trên bản kế hoạch đã phác",
+              nhip_sinh_hoat: "Vận động vươn vai buổi sáng đều đặn.",
+            },
+            chi_gio_plain: {
+              branch: "Thìn",
+              clock_range: "07:00–08:59",
+              tuong_thien_nhien: "Nắng sớm lên rõ xua tan lớp sương mỏng mặt đất",
+              tuong_doi_song_hien_dai: "Phiên làm việc đầu ngày sáng suốt, dễ nạp việc nền",
+              nhip_dieu_tiet: "Ăn sáng đủ chất và chốt ngay một mục tiêu trọng tâm.",
+            },
           },
         };
         return {
@@ -928,6 +949,20 @@ describe("BatTuPanel: năm mục đời sống", () => {
       expect(tsStar).not.toBeNull();
       expect(tsStar.textContent).toContain("Điểm tựa trợ lực");
       expect(tsStar.textContent).toContain("Người hướng dẫn xuất hiện đúng lúc cần gỡ rối");
+
+      // Tiết khí sinh, Nhịp giờ sinh 24h & Nạp Âm (Đợt 301)
+      const tk = h.querySelector('[data-test="battu-tietkhi-plain"]');
+      expect(tk).not.toBeNull();
+      expect(tk.textContent).toContain("Kinh trập");
+      expect(tk.textContent).toContain("không thay thế y khoa");
+      const cg = h.querySelector('[data-test="battu-chigio-plain"]');
+      expect(cg).not.toBeNull();
+      expect(cg.textContent).toContain("07:00–08:59");
+      expect(cg.textContent).toContain("không thay thế y khoa");
+      const na = h.querySelector('[data-test="battu-napam-plain"]');
+      expect(na).not.toBeNull();
+      expect(na.textContent).toContain("Lộ Bàng Thổ");
+      expect(na.textContent).toContain("Trích Thiên Tủy");
     } finally {
       a.unmount();
       h.remove();
