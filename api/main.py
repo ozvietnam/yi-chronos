@@ -2645,6 +2645,78 @@ class HaLacLuanGiaiRequest(BaseModel):
     _norm_gender = field_validator("gender", mode="before")(normalize_gender_nfc)
 
 
+_HALAC_PUBLIC_CHU_DICH_SRC = "Chu Dịch (nguyên bản chữ Hán cổ, phạm vi công cộng)"
+_HALAC_SOURCE_KEYS: frozenset[str] = frozenset({"source", "loi_hao_source", "nguon", "source_ref"})
+_HALAC_PUBLIC_KEY_RENAMES: dict[str, str] = {
+    "cross_link_NGO_TAT_TO": "cross_link_doi_chieu_co_truyen",
+}
+_HALAC_NGO_TAT_TO_SRC_RE = re.compile(
+    r"Chu\s{1,3}Dịch\s{0,2}\(chữ\s{1,3}Hán\s{1,3}cổ\)\s{0,2}[·•-]\s{0,2}"
+    r"Ngô\s{1,3}Tất\s{1,3}Tố,?\s{0,2}«Kinh\s{1,3}Dịch\s{1,3}trọn\s{1,3}bộ»"
+    r"(?:[ \t]{0,2}tr\.?[ \t]{0,2}\d{1,4})?",
+    re.IGNORECASE,
+)
+_HALAC_MODERN_BOOK_RE = re.compile(
+    r"Ngô\s{1,3}Tất\s{1,3}Tố,?\s{0,2}«Kinh\s{1,3}Dịch\s{1,3}trọn\s{1,3}bộ»"
+    r"(?:[ \t]{0,2}tr\.?[ \t]{0,2}\d{1,4})?"
+    r"|«?Kinh\s{1,3}Dịch\s{1,3}trọn\s{1,3}bộ»?",
+    re.IGNORECASE,
+)
+_HALAC_NGO_TAT_TO_CROSSLINK_RE = re.compile(
+    r"\(Ngô\s{1,3}Tất\s{1,3}Tố\s{1,3}và\s{1,3}([^)]{1,80})\)",
+    re.IGNORECASE,
+)
+_HALAC_NGO_TAT_TO_RE = re.compile(r"Ngô\s{1,3}Tất\s{1,3}Tố", re.IGNORECASE)
+_HALAC_MD_PAGE_RE = re.compile(
+    r"[ \t]{0,2}(?:(?<=^)|(?<=[\s(\[,;—–_]))"
+    r"(?:p\.?[ \t]{0,2}\d{1,4}(?:[-–]\d{1,4})?|tr\.?[ \t]{0,2}\d{1,4}(?:[-–]\d{1,4})?)"
+    r"(?=[_)\]\s.,;:]|$)",
+    re.IGNORECASE,
+)
+
+
+def _clean_ha_lac_public_text(text: str, *, is_source_key: bool = False) -> str:
+    """Làm sạch trích dẫn Ngô Tất Tố / Kinh Dịch trọn bộ / số trang Markdown (`_... p.132_`)."""
+    import unicodedata
+
+    if not text:
+        return text
+    s = unicodedata.normalize("NFC", text)
+    low = s.lower()
+    if "ngô" in low or "kinh dịch" in low:
+        s = _HALAC_NGO_TAT_TO_SRC_RE.sub(_HALAC_PUBLIC_CHU_DICH_SRC, s)
+        s = _HALAC_NGO_TAT_TO_CROSSLINK_RE.sub(r"(Chu Dịch nguyên bản chữ Hán cổ và \1)", s)
+        s = _HALAC_MODERN_BOOK_RE.sub(_HALAC_PUBLIC_CHU_DICH_SRC, s)
+        s = _HALAC_NGO_TAT_TO_RE.sub(_HALAC_PUBLIC_CHU_DICH_SRC, s)
+        low = s.lower()
+    if "p." in low or "p " in low or "tr." in low or "tr " in low:
+        s = _HALAC_MD_PAGE_RE.sub("", s)
+    if is_source_key:
+        s = s.strip().rstrip(",").strip()
+    return s
+
+
+def _clean_ha_lac_public_obj(obj: Any, *, key_name: str | None = None) -> Any:
+    if isinstance(obj, str):
+        return _clean_ha_lac_public_text(obj, is_source_key=(key_name in _HALAC_SOURCE_KEYS))
+    if isinstance(obj, list):
+        return [_clean_ha_lac_public_obj(v) for v in obj]
+    if isinstance(obj, dict):
+        out: dict[Any, Any] = {}
+        for k, v in obj.items():
+            new_key = _HALAC_PUBLIC_KEY_RENAMES.get(k, k) if isinstance(k, str) else k
+            out[new_key] = _clean_ha_lac_public_obj(v, key_name=new_key if isinstance(new_key, str) else None)
+        return out
+    return obj
+
+
+def _sanitize_ha_lac_luan_giai_public(obj: Any) -> Any:
+    """Làm sạch đầu ra công khai cho POST /api/ha-lac/luan-giai và /api/ha-lac/luan-giai-sau."""
+    from engine.bat_tu.public_sanitize import sanitize_bat_tu_public
+
+    return _clean_ha_lac_public_obj(sanitize_bat_tu_public(obj))
+
+
 @app.post("/api/ha-lac/luan-giai")
 def ha_lac_luan_giai_endpoint(request: HaLacLuanGiaiRequest) -> dict[str, object]:
     """Bát Tự Hà Lạc — luận giải tổng hợp (Học Năng 1974 paradigm).
@@ -2671,9 +2743,8 @@ def ha_lac_luan_giai_endpoint(request: HaLacLuanGiaiRequest) -> dict[str, object
     if age is None:
         from engine.ha_lac import tuoi_ha_lac
         age = tuoi_ha_lac(state)          # năm sinh là tuổi 1, như sách đếm («Tám chữ Hà Lạc», tr. 40, 43)
-    from engine.bat_tu.public_sanitize import sanitize_bat_tu_public
     luan = compose_ha_lac_luan_giai(state, current_age=age)
-    return sanitize_bat_tu_public({
+    return _sanitize_ha_lac_luan_giai_public({
         "algorithm_version": ALGORITHM_VERSION,
         "ha_lac_state": state,
         "luan_giai": luan,
@@ -3428,9 +3499,8 @@ def ha_lac_luan_giai_sau(request: HaLacCastRequest) -> dict[str, object]:
         )
     except (ValueError, OverflowError, KeyError) as exc:
         raise HTTPException(status_code=422, detail="Ngày giờ sinh hoặc múi giờ không hợp lệ.") from exc
-    from engine.bat_tu.public_sanitize import sanitize_bat_tu_public
     luan = render_full_luan_giai(cast_result)
-    return sanitize_bat_tu_public({
+    return _sanitize_ha_lac_luan_giai_public({
         "algorithm_version": ALGORITHM_VERSION,
         "ha_lac_state": cast_result,
         "luan_giai_sau": luan,
