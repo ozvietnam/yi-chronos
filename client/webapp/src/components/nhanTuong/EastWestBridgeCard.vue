@@ -1239,6 +1239,17 @@ const BRIDGES = [
     westView: "Hòa điệu với quy luật tự nhiên, gắn tình thương với sự tin cậy và kiên nhẫn tiến bộ từng bước nhỏ vững vàng.",
     action: "Hôm nay gửi một lời khích lệ cụ thể thay vì góp ý gay gắt, và giữ đúng một việc nhỏ cốt lõi trong tầm tay.",
   },
+  {
+    id: "nghieu-van-poincare-1905",
+    short: "Kiểm thực chất & Giả thuyết",
+    eastSource: "Tuân Tử · Nghiêu Vấn Thiên",
+    eastQuote: "“Gặp gỡ đủ rộng mới thấy sự việc thực tế để rõ đúng–sai; đừng vội tin tiếng đồn mà bỏ qua kiểm tra thực chất.”",
+    eastView: "Giữ chân thành từ bên trong, không hơn thua vặt và vững tâm bất kể nắng gió nhọc nhằn bên ngoài.",
+    westSource: "Henri Poincaré (1905)",
+    westQuote: "“Nghi tất cả hay tin tất cả đều quá tiện vì miễn cho ta việc suy nghĩ; mọi khái quát hóa đều là một giả thuyết.”",
+    westView: "Sắp xếp dữ kiện có phương pháp như xây nhà từ đá, thừa nhận thiên kiến sẵn có và luôn kiểm chứng lại bằng thực nghiệm.",
+    action: "Mỗi khi gặp một lời nhận xét về ai đó hay về chính mình, coi nó là giả thuyết tạm và kiểm lại qua hành động thực tế 7 ngày.",
+  },
 ];
 
 const selectedId = ref("fold");

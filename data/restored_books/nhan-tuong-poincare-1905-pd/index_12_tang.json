@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-poincare-1905-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn từ Science and Hypothesis (1905) về phản tư, thực nghiệm, cấu trúc dữ kiện, giả thuyết tạm và nhận diện thiên kiến sẵn có.",
+  "monographs": [
+    {
+      "slug": "hp-01-phan-tu-thay-vi-tin-hay-nghi-mu",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Nghi tất cả hay tin tất cả đều quá tiện lợi vì cả hai đều miễn cho ta việc suy nghĩ",
+      "title_zh": "Science and Hypothesis · Reflection vs. Extremes",
+      "primary_source_url": "https://archive.org/details/scienceandhypoth00poinuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "To doubt everything or to believe everything are two equally convenient solutions ; both dispense with the necessity of reflection.",
+      "summary_vi": "Một trong những câu mở đầu sáng suốt nhất lịch sử khoa học: trước tri thức cổ đại hay dữ liệu mới, thái độ lành mạnh không phải tin tuyệt đối cũng không phải gạt bỏ ngay — mà là điềm tĩnh kiểm chứng từng phần.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu phương pháp luận khoa học phạm vi công cộng (Henri Poincaré, London & Newcastle-on-Tyne: The Walter Scott Publishing Co., 1905, Internet Archive). Chỉ dùng để hiểu vai trò của phản tư thay vì tin/nghi mù quáng, kiểm chứng thực nghiệm, tổ chức dữ kiện có phương pháp, ý thức rõ mọi khái quát đều là giả thuyết cần kiểm lại và nhận diện thiên kiến sẵn có — không thay thế chẩn đoán y khoa hay đoán mệnh. Áp dụng công bằng với cả truyền thống cổ điển lẫn mô hình hiện đại.",
+      "author_context": {
+        "era_vi": "Ấn bản London & New York: The Walter Scott Publishing Co., 1905 (IA)",
+        "authors_vi": "Henri Poincaré (1905 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Nghi ngờ mọi thứ hay tin mọi thứ đều là hai cách trốn tránh suy nghĩ sâu; thực nghiệm là nguồn duy nhất của chân lý giúp ta học điều mới và có độ chắc chắn; khoa học được xây bằng dữ kiện như ngôi nhà xây bằng đá, nhưng một đống dữ kiện rời rạc chưa phải khoa học; mọi sự khái quát hóa đều là một giả thuyết cần sớm đem đi kiểm chứng; ai cũng mang sẵn một góc nhìn về thế giới nên hãy thừa nhận thiên kiến thay vì giả vờ hoàn toàn vô tư; một phép thử tốt giúp hiểu vượt lên trên một dữ kiện đơn lẻ.",
+        "polemical_target_vi": "Tin mù quáng hoặc phủ định cực đoan để khỏi suy nghĩ, tích góp quan sát rời rạc không kiểm tra, coi giả thuyết tạm là chân lý tuyệt đối và giả vờ mình không có thiên kiến."
+      }
+    },
+    {
+      "slug": "hp-02-thuc-nghiem-la-nguon-chan-ly",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Thực nghiệm là nguồn duy nhất của chân lý, dạy ta điều mới và đem lại sự chắc chắn",
+      "title_zh": "Science and Hypothesis · Experiment & Truth",
+      "primary_source_url": "https://archive.org/details/scienceandhypoth00poinuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Experiment is the sole source of truth. It alone can teach us something new ; it alone can give us certainty.",
+      "summary_vi": "Hô ứng trực tiếp với kiến vật nhiên hậu tri thị phi của Tuân Tử (#225): trăm suy luận nghe xuôi tai vẫn không bằng một lần quan sát thật trong bối cảnh rõ ràng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu phương pháp luận khoa học phạm vi công cộng (Henri Poincaré, London & Newcastle-on-Tyne: The Walter Scott Publishing Co., 1905, Internet Archive). Chỉ dùng để hiểu vai trò của phản tư thay vì tin/nghi mù quáng, kiểm chứng thực nghiệm, tổ chức dữ kiện có phương pháp, ý thức rõ mọi khái quát đều là giả thuyết cần kiểm lại và nhận diện thiên kiến sẵn có — không thay thế chẩn đoán y khoa hay đoán mệnh. Mọi giả thuyết về con người hay thói quen đều cần tự kiểm chứng trong đời sống.",
+      "author_context": {
+        "era_vi": "Ấn bản London & New York: The Walter Scott Publishing Co., 1905 (IA)",
+        "authors_vi": "Henri Poincaré (1905 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Nghi ngờ mọi thứ hay tin mọi thứ đều là hai cách trốn tránh suy nghĩ sâu; thực nghiệm là nguồn duy nhất của chân lý giúp ta học điều mới và có độ chắc chắn; khoa học được xây bằng dữ kiện như ngôi nhà xây bằng đá, nhưng một đống dữ kiện rời rạc chưa phải khoa học; mọi sự khái quát hóa đều là một giả thuyết cần sớm đem đi kiểm chứng; ai cũng mang sẵn một góc nhìn về thế giới nên hãy thừa nhận thiên kiến thay vì giả vờ hoàn toàn vô tư; một phép thử tốt giúp hiểu vượt lên trên một dữ kiện đơn lẻ.",
+        "polemical_target_vi": "Tin mù quáng hoặc phủ định cực đoan để khỏi suy nghĩ, tích góp quan sát rời rạc không kiểm tra, coi giả thuyết tạm là chân lý tuyệt đối và giả vờ mình không có thiên kiến."
+      }
+    },
+    {
+      "slug": "hp-03-du-kien-roi-khong-phai-khoa-hoc",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Một đống dữ kiện rời rạc chưa phải khoa học cũng như đống đá chưa phải ngôi nhà",
+      "title_zh": "Science and Hypothesis · Facts & Method",
+      "primary_source_url": "https://archive.org/details/scienceandhypoth00poinuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Science is built up of facts, as a house is built of stones ; but an accumulation of facts is no more a science than a heap of stones is a house.",
+      "summary_vi": "Gom thật nhiều số đo hay dấu hiệu bề mặt mà thiếu thứ bậc Hình < Khí < Thần < Tâm chỉ tạo nên sự rối rắm; sắp xếp có phương pháp mới giúp người đọc hiểu rõ mình.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu phương pháp luận khoa học phạm vi công cộng (Henri Poincaré, London & Newcastle-on-Tyne: The Walter Scott Publishing Co., 1905, Internet Archive). Chỉ dùng để hiểu vai trò của phản tư thay vì tin/nghi mù quáng, kiểm chứng thực nghiệm, tổ chức dữ kiện có phương pháp, ý thức rõ mọi khái quát đều là giả thuyết cần kiểm lại và nhận diện thiên kiến sẵn có — không thay thế chẩn đoán y khoa hay đoán mệnh. Ưu tiên hiểu 1 nguyên tắc rõ thay vì đếm thêm hàng chục chi tiết rời.",
+      "author_context": {
+        "era_vi": "Ấn bản London & New York: The Walter Scott Publishing Co., 1905 (IA)",
+        "authors_vi": "Henri Poincaré (1905 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Nghi ngờ mọi thứ hay tin mọi thứ đều là hai cách trốn tránh suy nghĩ sâu; thực nghiệm là nguồn duy nhất của chân lý giúp ta học điều mới và có độ chắc chắn; khoa học được xây bằng dữ kiện như ngôi nhà xây bằng đá, nhưng một đống dữ kiện rời rạc chưa phải khoa học; mọi sự khái quát hóa đều là một giả thuyết cần sớm đem đi kiểm chứng; ai cũng mang sẵn một góc nhìn về thế giới nên hãy thừa nhận thiên kiến thay vì giả vờ hoàn toàn vô tư; một phép thử tốt giúp hiểu vượt lên trên một dữ kiện đơn lẻ.",
+        "polemical_target_vi": "Tin mù quáng hoặc phủ định cực đoan để khỏi suy nghĩ, tích góp quan sát rời rạc không kiểm tra, coi giả thuyết tạm là chân lý tuyệt đối và giả vờ mình không có thiên kiến."
+      }
+    },
+    {
+      "slug": "hp-04-moi-khai-quat-la-gia-thuyet",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Mọi sự khái quát đều là một giả thuyết cần sớm đem ra kiểm chứng lại",
+      "title_zh": "Science and Hypothesis · Role of Hypothesis",
+      "primary_source_url": "https://archive.org/details/scienceandhypoth00poinuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Every generalisation is a hypothesis.",
+      "summary_vi": "Bốn chữ vàng chặn đứng định kiến về ngoại hình: mỗi khi nghĩ 'người có nét này thường thế kia', hãy nhớ đó chỉ là một giả thuyết tạm cần kiểm lại chứ không phải sự thật bất biến.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu phương pháp luận khoa học phạm vi công cộng (Henri Poincaré, London & Newcastle-on-Tyne: The Walter Scott Publishing Co., 1905, Internet Archive). Chỉ dùng để hiểu vai trò của phản tư thay vì tin/nghi mù quáng, kiểm chứng thực nghiệm, tổ chức dữ kiện có phương pháp, ý thức rõ mọi khái quát đều là giả thuyết cần kiểm lại và nhận diện thiên kiến sẵn có — không thay thế chẩn đoán y khoa hay đoán mệnh. Dùng từ 'xu hướng có thể' thay cho kết luận đóng khung 'chắc chắn'.",
+      "author_context": {
+        "era_vi": "Ấn bản London & New York: The Walter Scott Publishing Co., 1905 (IA)",
+        "authors_vi": "Henri Poincaré (1905 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Nghi ngờ mọi thứ hay tin mọi thứ đều là hai cách trốn tránh suy nghĩ sâu; thực nghiệm là nguồn duy nhất của chân lý giúp ta học điều mới và có độ chắc chắn; khoa học được xây bằng dữ kiện như ngôi nhà xây bằng đá, nhưng một đống dữ kiện rời rạc chưa phải khoa học; mọi sự khái quát hóa đều là một giả thuyết cần sớm đem đi kiểm chứng; ai cũng mang sẵn một góc nhìn về thế giới nên hãy thừa nhận thiên kiến thay vì giả vờ hoàn toàn vô tư; một phép thử tốt giúp hiểu vượt lên trên một dữ kiện đơn lẻ.",
+        "polemical_target_vi": "Tin mù quáng hoặc phủ định cực đoan để khỏi suy nghĩ, tích góp quan sát rời rạc không kiểm tra, coi giả thuyết tạm là chân lý tuyệt đối và giả vờ mình không có thiên kiến."
+      }
+    },
+    {
+      "slug": "hp-05-nhan-dien-thien-kien-san-co",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Ai cũng mang sẵn cách nhìn thế giới nên không thể giả vờ hoàn toàn không có thiên kiến",
+      "title_zh": "Science and Hypothesis · Preconceived Ideas",
+      "primary_source_url": "https://archive.org/details/scienceandhypoth00poinuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "It is often said that experiments should be made without preconceived ideas. That is impossible.",
+      "summary_vi": "Lời nhắc trung thực mà sắc sảo: thay vì tự tin rằng mình nhìn hoàn toàn khách quan, hãy gọi tên rõ định kiến mình đang mang để giảm sai lệch khi quan sát.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu phương pháp luận khoa học phạm vi công cộng (Henri Poincaré, London & Newcastle-on-Tyne: The Walter Scott Publishing Co., 1905, Internet Archive). Chỉ dùng để hiểu vai trò của phản tư thay vì tin/nghi mù quáng, kiểm chứng thực nghiệm, tổ chức dữ kiện có phương pháp, ý thức rõ mọi khái quát đều là giả thuyết cần kiểm lại và nhận diện thiên kiến sẵn có — không thay thế chẩn đoán y khoa hay đoán mệnh. Hỏi lại mình: liệu mình có đang thích hay không thích trước khi nghe hết câu chuyện?",
+      "author_context": {
+        "era_vi": "Ấn bản London & New York: The Walter Scott Publishing Co., 1905 (IA)",
+        "authors_vi": "Henri Poincaré (1905 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Nghi ngờ mọi thứ hay tin mọi thứ đều là hai cách trốn tránh suy nghĩ sâu; thực nghiệm là nguồn duy nhất của chân lý giúp ta học điều mới và có độ chắc chắn; khoa học được xây bằng dữ kiện như ngôi nhà xây bằng đá, nhưng một đống dữ kiện rời rạc chưa phải khoa học; mọi sự khái quát hóa đều là một giả thuyết cần sớm đem đi kiểm chứng; ai cũng mang sẵn một góc nhìn về thế giới nên hãy thừa nhận thiên kiến thay vì giả vờ hoàn toàn vô tư; một phép thử tốt giúp hiểu vượt lên trên một dữ kiện đơn lẻ.",
+        "polemical_target_vi": "Tin mù quáng hoặc phủ định cực đoan để khỏi suy nghĩ, tích góp quan sát rời rạc không kiểm tra, coi giả thuyết tạm là chân lý tuyệt đối và giả vờ mình không có thiên kiến."
+      }
+    },
+    {
+      "slug": "hp-06-kiem-tra-thuc-chat-khong-tin-danh",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Mọi giả thuyết cần được đưa ra kiểm chứng sớm nhất có thể",
+      "title_zh": "Science and Hypothesis · Prompt Verification",
+      "primary_source_url": "https://archive.org/details/scienceandhypoth00poinuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Only, it should always be as soon as possible submitted to verification.",
+      "summary_vi": "Nối liền với không vội tin theo tiếng tăm lời đồn (#225): nhận định nào cũng được phép thử nghiệm, nhưng phải sớm kiểm chứng bằng dữ kiện thật thay vì giữ mãi như niềm tin không thể sửa.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu phương pháp luận khoa học phạm vi công cộng (Henri Poincaré, London & Newcastle-on-Tyne: The Walter Scott Publishing Co., 1905, Internet Archive). Chỉ dùng để hiểu vai trò của phản tư thay vì tin/nghi mù quáng, kiểm chứng thực nghiệm, tổ chức dữ kiện có phương pháp, ý thức rõ mọi khái quát đều là giả thuyết cần kiểm lại và nhận diện thiên kiến sẵn có — không thay thế chẩn đoán y khoa hay đoán mệnh. Áp dụng thử 1 thói quen nhỏ trong 7 ngày và tự ghi nhận thay đổi thực tế.",
+      "author_context": {
+        "era_vi": "Ấn bản London & New York: The Walter Scott Publishing Co., 1905 (IA)",
+        "authors_vi": "Henri Poincaré (1905 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Nghi ngờ mọi thứ hay tin mọi thứ đều là hai cách trốn tránh suy nghĩ sâu; thực nghiệm là nguồn duy nhất của chân lý giúp ta học điều mới và có độ chắc chắn; khoa học được xây bằng dữ kiện như ngôi nhà xây bằng đá, nhưng một đống dữ kiện rời rạc chưa phải khoa học; mọi sự khái quát hóa đều là một giả thuyết cần sớm đem đi kiểm chứng; ai cũng mang sẵn một góc nhìn về thế giới nên hãy thừa nhận thiên kiến thay vì giả vờ hoàn toàn vô tư; một phép thử tốt giúp hiểu vượt lên trên một dữ kiện đơn lẻ.",
+        "polemical_target_vi": "Tin mù quáng hoặc phủ định cực đoan để khỏi suy nghĩ, tích góp quan sát rời rạc không kiểm tra, coi giả thuyết tạm là chân lý tuyệt đối và giả vờ mình không có thiên kiến."
+      }
+    }
+  ]
+}
