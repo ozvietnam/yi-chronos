@@ -7,13 +7,13 @@ Cuốn sách này là một **chuyên đề biện ngụy học thuật** (nhậ
 
 Ở góc độ nghiên cứu **Hà Lạc** và lịch sử hình thành **lục thập tứ quái**, việc đọc *Cổ Tam Phần* bằng nhãn **biện ngụy** mang lại ba giá trị học thuật rất lớn:
 
-- **Làm sạch nguồn tư liệu cho người học Kinh Dịch**: Rất nhiều tài liệu trôi nổi ngày nay vẫn trích dẫn sơ đồ *Sơn phần, Khí phần, Hình phần* hoặc *Thái cổ Hà Đồ đại tính kỷ* như thể là văn bản thật thời Phục Hy – Thần Nông. Hồ sơ này chứng minh dứt điểm nguồn gốc Bắc Tống bằng chứng cứ thư mục học từ *Tứ Khố Toàn Thư Tổng Mục Đề Yếu*, *Độc Thư Chí* và *Thư Lục Giải Đề*.
+- **Làm sạch nguồn tư liệu cho người học Kinh Dịch**: Rất nhiều tài liệu trôi nổi ngày nay vẫn trích dẫn sơ đồ *Sơn phần, Khí phần, Hình phần* hoặc *Thái cổ Hà Đồ đại tính kỷ* (*đại* nghĩa là thế hệ) như thể là văn bản thật thời Phục Hy – Thần Nông. Hồ sơ này chứng minh dứt điểm nguồn gốc Bắc Tống bằng chứng cứ thư mục học từ *Tứ Khố Toàn Thư Tổng Mục Đề Yếu*, *Độc Thư Chí* và *Thư Lục Giải Đề*.
 - **Hiểu rõ cơ chế mô phỏng tổ hợp 64 quẻ**: Kẻ ngụy tác đời Tống đã xây dựng ba hệ ma trận **8 nhân 8 bằng 64 từ tổ** hoàn toàn khác với trật tự *Chu Dịch* thông thường, minh họa cách giới học giả trung đại hình dung lại hai bộ Dịch đã thất truyền là *Liên Sơn* và *Quy Tàng*.
 - **Rèn luyện kỹ năng khảo dị ngôn ngữ và lỗi chuyển mã**: Chính trong bản văn *Cổ Tam Phần* tồn tại nhiều dấu vết niên đại muộn (như điển cố **bốn trăm linh bốn bệnh** mang màu sắc Phật giáo), lỗi lặp từ khi đối chiếu *Kinh* với *Truyện*, cùng hàng loạt lỗi chuyển mã chữ tự động trên bản số hóa.
 
 ## Khảo Sát Tần Suất Từ Khóa Trọng Tâm Trong Bản Nguồn
 
-Kiểm toán trên chuỗi ký tự đã loại bỏ khoảng trắng của tệp nguồn ghi nhận: **Sơn phần** **4 lần**, **Khí phần** **4 lần**, **Hình phần** **2 lần** (gộp chữ phồn thể và một chỗ tiêu đề dùng chữ giản thể); **Liên Sơn** **7 lần**, **Quy Tàng** **7 lần**, **Càn Khôn** **4 lần**; **Phục Hy** **6 lần** (gồm 5 lần dạng chuẩn và 1 lần nhầm tự dạng chữ *Nghĩa*), **Thần Nông** **4 lần**, **Hoàng Đế** **2 lần**; **Trương Thương Anh** **1 lần**, **Mao Tiệm** **1 lần**, **Trịnh Tiều** **1 lần**, **Tả truyện** **2 lần**, **ngụy thư** **2 lần**, **Hà Thang** **1 lần**, **Nguyễn Hàm** **1 lần**; **Càn** **7 lần**, **Khôn** **6 lần**.
+Kiểm toán trên chuỗi ký tự đã loại bỏ khoảng trắng của tệp nguồn ghi nhận: **Sơn phần** **4 lần**, **Khí phần** **4 lần**, **Hình phần** **4 lần** (gồm 2 lần chữ phồn thể trong lời án Tứ Khố và lời Tự, cộng 2 lần chữ giản thể ở mục lục mục 4 và tiêu đề thân bài); **Liên Sơn** **7 lần**, **Quy Tàng** **7 lần**, **Càn Khôn** **4 lần**; **Phục Hy** **6 lần** (gồm 5 lần dạng chuẩn và 1 lần nhầm tự dạng chữ *Nghĩa*), **Thần Nông** **4 lần**, **Hoàng Đế** **2 lần**; **Trương Thương Anh** **1 lần**, **Mao Tiệm** **1 lần**, **Trịnh Tiều** **1 lần**, **Tả truyện** **2 lần**, **ngụy thư** **2 lần**, **Hà Thang** **1 lần**, **Nguyễn Hàm** **1 lần**; **Càn** **7 lần**, **Khôn** **6 lần**.
 
 <!-- page 2 -->
 ## Phán Quyết Thư Mục Học Của Tứ Khố Toàn Thư (Tồn Mục)
@@ -149,7 +149,7 @@ Trong quá trình rà soát 7.525 ký tự tệp nguồn để dựng hồ sơ b
 - **Lỗi biến dạng địa danh trong lời Tự**: tên châu **Đường Châu** (huyện Bí Dương, tỉnh Hà Nam) bị chuyển sai thành chữ *nằm ngửa*, tạo thành cụm vô nghĩa *lịch nằm ngửa châu chi Bí Dương* — đồng thời chữ *lịch* (trải qua) bị chuyển thành chữ *lịch* (lịch pháp).
 - **Lỗi tự dạng đơn lẻ trong thân bài**:
 - Tên **Phục Hy** ở lời án xuất hiện một lần biến dạng chữ *Hy* thành chữ *Nghĩa*.
-- Ở tiêu đề mục 4 dùng chữ giản thể *phần* (mộ, đống đất) trong khi thân bài và mục 2, 3 đều dùng chữ phồn thể chuẩn.
+- Ở cả mục lục mục 4 lẫn tiêu đề thân bài mục *Hình phần · Càn Khôn Dịch* đều dùng chữ giản thể *phần* (mộ, đống đất) trong khi lời án Tứ Khố, lời Tự và mục 2, 3 đều dùng chữ phồn thể chuẩn.
 - Ở *Địa Hoàng Chính Điển* dùng dị thể cổ hoặc nhầm tự dạng cho chữ *thương* (trong *thương nhân*) và chữ *phụ* (trong *phụ tướng, phụ lễ*).
 - Ở *Nhân Hoàng Chính Điển* có một vị trí chữ bị hỏng nét mất ký tự ngay trong câu *tướng quân [khuyết chữ] vị duy trung* (thường suy đoán là chữ *chính* hoặc *tại*).
 - **Lỗi chép lặp làm mất một trục trong ma trận**: chính lỗi *sơn vân lưu chướng* thay vì *xuyên vân lưu chướng* tại *Hình phần* đã nêu ở trang trước.
