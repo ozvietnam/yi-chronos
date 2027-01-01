@@ -183,7 +183,7 @@ def test_w177_domain_accuracy_and_scholarly_notes() -> None:
         "69.556 ký tự",
         "63.778 chữ Hán",
         "0 ô khuyết chữ",
-        "11 thẻ húy tự",
+        "11 thẻ bản khắc Tứ Khố",
         "3951",
         "2959",
         "3392",
@@ -209,8 +209,29 @@ def test_w177_domain_accuracy_and_scholarly_notes() -> None:
         "Dịch Bản Mệnh",
         "11.520",
         "Ngũ Thổ",
+        "Di Mưu",
+        "Đố Vu Giả",
+        "11 đức tính",
+        "Hữu Thai thị",
+        "Tốc Quyết",
+        "Bội Ngọc",
+        "Yến Ất",
+        "bát Đậu",
+        "Thần hệ vu Nhật",
+        "vốn chưa bị lẫn lộn",
     ):
         assert req in dd, f"Missing marker in Đại Đới Lễ Ký: {req}"
+    for bad in (
+        "Di Hầu Mưu",
+        "Hưu Thai thị",
+        "nhật thực vào Mặt Trời",
+        "máu hòa lẫn rượu",
+        "11 thẻ húy tự",
+        "tinh thư",
+        "cần thư",
+        "hải hài",
+    ):
+        assert bad not in dd, f"Unexpected stale marker in Đại Đới Lễ Ký: {bad}"
 
     tsb = (
         _ROOT
@@ -227,7 +248,7 @@ def test_w177_domain_accuracy_and_scholarly_notes() -> None:
         "10.813 ký tự",
         "3.023 ký tự",
         "1 ô khuyết chữ",
-        "8 thẻ húy tự",
+        "8 thẻ bản khắc",
         "3389",
         "3307",
         "3951",
@@ -258,8 +279,27 @@ def test_w177_domain_accuracy_and_scholarly_notes() -> None:
         "Ung Hòa",
         "Văn Hoa Điện",
         "Lộc □",
+        "lộc □ cần",
+        "thanh trư",
+        "hê hải",
+        "Bắc Ngụy Thái Vũ Đế",
+        "Trần Bùi",
+        "An Đồng",
+        "A Truật",
+        "Thanh Minh tháng 3",
+        "U+2A818",
     ):
         assert req in tsb, f"Missing marker in Đồ Thư Biên Q.102-103: {req}"
+    for bad in (
+        "8 thẻ húy tự",
+        "tinh thư",
+        "cần thư",
+        "hải hài",
+        "Tùy Văn Đế đăng Qua Bộ",
+        "Trần Phỉ",
+        "mồng 1 Thanh Minh",
+    ):
+        assert bad not in tsb, f"Unexpected stale marker in Đồ Thư Biên Q.102-103: {bad}"
 
     client = TestClient(app)
     r_missing = client.get("/api/library/restored-books/khong-ton-tai-w177-pd/content")
