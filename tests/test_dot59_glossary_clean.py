@@ -93,3 +93,12 @@ def test_public_concept_dict_attaches_16_plain_dual_entries_cleanly() -> None:
                 assert clean_bat_tu_public_text(v) == v, (key, v)
     # Khóa nhóm không có ánh xạ 1:1 thì không ép gắn sai
     assert "plain_dual" not in public_concept_dict(GLOSSARY["ấn_tỷ"])
+
+
+def test_glossary_tier1_definitions_remove_feudal_stigma() -> None:
+    feudal_terms = ("vợ lẽ", "vợ chính", "MẸ KẾ", "MẸ ĐẺ", "chim cú", "cướp ăn của con", "hợp lễ", "kẻ cường")
+    for key in ("chính_ấn", "thiên_ấn", "kiếp_tài", "quan_sát", "tài"):
+        cd = GLOSSARY[key]
+        text = f"{cd.nghia_co_ban} {cd.han_viet_explained}"
+        for bad in feudal_terms:
+            assert bad not in text, (key, bad, text)

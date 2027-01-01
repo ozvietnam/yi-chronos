@@ -72,10 +72,10 @@ GLOSSARY: dict[str, ConceptDef] = {
         ten_han_viet="Chính Ấn",
         chu_han="正印",
         nghia_co_ban=(
-            "Thần sinh Nhật chủ, khác cực âm-dương với Nhật chủ. "
-            "Tượng MẸ ĐẺ — nuôi dưỡng chính thống, học vấn, danh dự."
+            "Nhóm khí sinh trợ Nhật chủ, khác cực âm-dương. "
+            "Đại diện cho nền tảng học hỏi, sự che chở ổn định và nguồn bồi dưỡng dài hạn."
         ),
-        han_viet_explained="Chính = đúng cách, hợp lễ. Ấn = ấn tín mẹ trao.",
+        han_viet_explained="Chính = ngay ngắn, chuẩn mực. Ấn = ấn tín, nguồn nâng đỡ.",
         trich_sach=[
             {
                 "sach": "Tư liệu nghiên cứu Tứ Trụ (đối chiếu cổ điển)",
@@ -93,12 +93,12 @@ GLOSSARY: dict[str, ConceptDef] = {
         ten_han_viet="Thiên Ấn (Kiêu Thần)",
         chu_han="偏印 / 枭神",
         nghia_co_ban=(
-            "Thần sinh Nhật chủ, cùng cực âm-dương với Nhật chủ (lệch). "
-            "Tượng MẸ KẾ / MẸ NUÔI. Khi gặp Thực Thần → cướp ăn → gọi Kiêu Thần."
+            "Nhóm khí sinh trợ Nhật chủ, cùng cực âm-dương nên mang sắc thái độc đáo và trực giác nhạy. "
+            "Khi quá vượng gặp Thực Thần dễ kìm nhịp thể hiện ra ngoài (sách cổ gọi là Kiêu Thần)."
         ),
         han_viet_explained=(
-            "**Thiên (偏)** = lệch, không chính. **Kiêu (枭)** = chim cú — cướp ăn của con. "
-            "Cùng sinh Tôi nhưng không thuần như Chính Ấn."
+            "**Thiên (偏)** = nghiêng lệch, khác lối chính. **Kiêu (枭)** = cách gọi cổ cho thế kìm nén "
+            "Thực Thần; đọc hiện đại là tư duy ngách cần kênh thực hành rõ."
         ),
         trich_sach=[
             {
@@ -138,10 +138,10 @@ GLOSSARY: dict[str, ConceptDef] = {
         ten_han_viet="Kiếp Tài",
         chu_han="劫财",
         nghia_co_ban=(
-            "Thần đồng hành Nhật chủ nhưng KHÁC CỰC âm-dương. "
-            "Tượng đồng đạo CÓ thể đoạt tiền của mình — trợ thân nhưng cẩn thận."
+            "Nhóm khí đồng hành Nhật chủ nhưng khác cực âm-dương. "
+            "Đại diện cho tinh thần cạnh tranh và chia sẻ nguồn lực — giúp đỡ khi cần nhưng đòi hỏi ranh giới tài chính rõ."
         ),
-        han_viet_explained="**Kiếp (劫)** = cướp. **Tài (财)** = tiền của. Đồng đạo nhưng có thể cướp Tài.",
+        han_viet_explained="**Kiếp (劫)** = tranh đoạt, chia sẻ. **Tài (财)** = nguồn lực, tiền của.",
         trich_sach=[
             {
                 "sach": "Tư liệu nghiên cứu Tứ Trụ (đối chiếu cổ điển)",
@@ -161,10 +161,10 @@ GLOSSARY: dict[str, ConceptDef] = {
         ten_han_viet="Quan Sát",
         chu_han="官杀",
         nghia_co_ban=(
-            "Nhóm thần KHẮC Nhật chủ: Chính Quan (cấp trên hợp lễ) + "
-            "Thất Sát (kẻ cường, áp lực mạnh). Nhật chủ nhược thì kỵ, vượng thì cần."
+            "Nhóm khí đặt ranh và tạo áp lực cho Nhật chủ: Chính Quan (kỷ luật, chuẩn mực rõ ràng) + "
+            "Thất Sát (thử thách cường độ cao, thúc đẩy xoay xở nhanh). Nhật chủ đủ lực thì rèn bản lĩnh, yếu thì cần giảm tải."
         ),
-        han_viet_explained="**Quan (官)** = chức danh. **Sát (杀)** = giết, áp đảo.",
+        han_viet_explained="**Quan (官)** = vai trò, quy chuẩn. **Sát (杀)** = áp lực sắc, sức ép mạnh.",
         trich_sach=[
             {
                 "sach": "Trích Thiên Tủy bình chú",
@@ -183,10 +183,10 @@ GLOSSARY: dict[str, ConceptDef] = {
         ten_han_viet="Tài",
         chu_han="财",
         nghia_co_ban=(
-            "Nhóm thần Nhật chủ KHẮC: Chính Tài (vợ chính, tiền chính đáng) + "
-            "Thiên Tài (vợ lẽ, tiền lệch). Cần Nhật chủ mạnh để gánh Tài."
+            "Nhóm khí Nhật chủ quản lý và điều phối: Chính Tài (dòng thu ổn định, kế hoạch rõ) + "
+            "Thiên Tài (cơ hội linh hoạt, nguồn thu biến động). Cần nội lực vững để giữ nhịp cân bằng."
         ),
-        han_viet_explained="**Tài (财)** = tiền của — Tôi khắc Thổ/Mộc/... được tài.",
+        han_viet_explained="**Tài (财)** = tài nguyên, giá trị vật chất và thời gian cần quản lý.",
         trich_sach=[
             {
                 "sach": "Trích Thiên Tủy bình chú",
