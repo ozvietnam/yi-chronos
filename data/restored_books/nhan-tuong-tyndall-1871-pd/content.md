@@ -20,7 +20,7 @@
 
 **Lưu ý đọc phản biện:** Khiêm tốn trước giới hạn quan sát là nền tảng của đọc tướng có trách nhiệm.
 
-## Chương 2 · Khoảng cách từ cấu trúc vật lý của bộ não tới trải nghiệm ý thức bên trong vẫn không thể suy tắt
+## Chương 2 · Khoảng cách từ cấu trúc vật lý của bộ não tới trải nghiệm ý thức bên trong vẫn không thể hình dung nổi
 
 > But the passage from the physics of the brain to the corresponding facts of consciousness is unthinkable.
 
