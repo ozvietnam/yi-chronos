@@ -35,6 +35,12 @@ def test_all_64_hexagrams_clean_373() -> None:
             assert "Đây là Điểm sâu sắc nhất" not in blob
         if h["slug"] == "quan":
             assert "nguyên tắc vòng phản hồi cốt lõi" in blob
+        if h["slug"] == "lam":
+            assert "Điểm sâu sắc" in blob
+            assert "Góc nhìn cốt lõi ĐẮT" not in blob
+        if h["slug"] == "lu":
+            assert "khách vãng lai" in blob
+            assert "thực tập sinh, khách)" not in blob
     assert hits == [], f"Còn rò [373-KD64-01]: {hits[:20]}"
 
 
