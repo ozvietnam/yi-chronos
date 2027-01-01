@@ -124,6 +124,7 @@ function cancelLocalVoiceMeter() {
     voiceAbortController.abort();
     voiceAbortController = null;
   }
+  voiceMeasuring.value = false;
 }
 
 const hasLocalImage = reactive({ face: false, palm: false, fp: false });

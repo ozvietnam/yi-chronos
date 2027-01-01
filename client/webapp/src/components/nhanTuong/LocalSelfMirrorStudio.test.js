@@ -251,16 +251,34 @@ describe("LocalSelfMirrorStudio (100% cục bộ · 0 byte tải lên)", () => {
     expect(reports[0].tier2.layers[1].detail).toContain("Âm 76");
     expect(fetchSpy).not.toHaveBeenCalled();
 
-    // Kiểm hủy đo khi unmount
+    // Kiểm bấm "Dừng đo" mở khóa lại nút đo ngay (không kẹt disabled) và hủy đo khi unmount
     let pendingSignal = null;
     vi.spyOn(voiceMeter, "measureMicrophone5s").mockImplementation(({ signal }) => {
       pendingSignal = signal;
       return new Promise(() => {});
     });
-    host.querySelector(".lsm-voice-btn").click();
+    const voiceBtn = host.querySelector(".lsm-voice-btn");
+    voiceBtn.click();
+    await nextTick();
+    expect(voiceBtn.disabled).toBe(true);
+    const stopBtn = Array.from(host.querySelectorAll("button")).find((b) =>
+      b.textContent.includes("Dừng đo"),
+    );
+    expect(stopBtn).toBeTruthy();
+    stopBtn.click();
+    await nextTick();
+    expect(pendingSignal?.aborted).toBe(true);
+    expect(voiceBtn.disabled).toBe(false);
+
+    let unmountSignal = null;
+    vi.spyOn(voiceMeter, "measureMicrophone5s").mockImplementation(({ signal }) => {
+      unmountSignal = signal;
+      return new Promise(() => {});
+    });
+    voiceBtn.click();
     await nextTick();
     app.unmount();
     app = null;
-    expect(pendingSignal?.aborted).toBe(true);
+    expect(unmountSignal?.aborted).toBe(true);
   });
 });
