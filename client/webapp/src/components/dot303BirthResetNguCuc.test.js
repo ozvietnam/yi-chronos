@@ -53,6 +53,69 @@ describe("Đợt 303 — useActivePersonBirth xóa giờ sinh cũ khi chuyển s
     }
   });
 
+  it("xử lý sạch sửa xóa giờ sinh cùng người, đổi người khác múi giờ chỉ gọi onClear 1 lần, chuỗi toàn khoảng trắng & đăng xuất (Đợt 306)", async () => {
+    const prevPersons = persons.value;
+    const prevActive = activePersonId.value;
+    const onReady = vi.fn();
+    const onClear = vi.fn();
+    const form = { birth: "" };
+    const birthRef = { get value() { return form.birth; }, set value(v) { form.birth = v; } };
+    try {
+      persons.value = [
+        { id: "e-a", name: "A", gender: "nam", birth_datetime_local: "1990-05-15T08:30", timezone: "Asia/Ho_Chi_Minh" },
+        { id: "e-b", name: "B", gender: "nữ", birth_datetime_local: "   ", timezone: "Asia/Tokyo" },
+      ];
+      activePersonId.value = "e-a";
+      app = createApp({
+        setup() {
+          useActivePersonBirth(birthRef, { onReady, onClear });
+          return () => null;
+        },
+      });
+      app.mount(document.createElement("div"));
+      await flush();
+      expect(form.birth).toBe("1990-05-15T08:30");
+
+      // Sửa xóa trắng giờ sinh của CÙNG người e-a -> phải xóa form.birth & gọi onClear 1 lần
+      persons.value = [
+        { id: "e-a", name: "A", gender: "nam", birth_datetime_local: "", timezone: "Asia/Ho_Chi_Minh" },
+        persons.value[1],
+      ];
+      await flush();
+      expect(form.birth).toBe("");
+      expect(onClear).toHaveBeenCalledTimes(1);
+
+      // Quay lại e-a có giờ sinh rồi chuyển sang e-b (khoảng trắng + múi giờ khác) -> onClear chỉ tăng đúng 1 lần
+      persons.value = [
+        { id: "e-a", name: "A", gender: "nam", birth_datetime_local: "1990-05-15T08:30", timezone: "Asia/Ho_Chi_Minh" },
+        persons.value[1],
+      ];
+      await flush();
+      expect(form.birth).toBe("1990-05-15T08:30");
+      onClear.mockClear();
+      activePersonId.value = "e-b";
+      await flush();
+      expect(form.birth).toBe("");
+      expect(onClear).toHaveBeenCalledTimes(1);
+
+      // Đăng xuất (activePerson -> null) với getter/setter kiểu PersonalResonance
+      persons.value = [
+        { id: "e-a", name: "A", gender: "nam", birth_datetime_local: "1990-05-15T08:30", timezone: "Asia/Ho_Chi_Minh" },
+      ];
+      activePersonId.value = "e-a";
+      await flush();
+      expect(form.birth).toBe("1990-05-15T08:30");
+      onClear.mockClear();
+      activePersonId.value = null;
+      await flush();
+      expect(form.birth).toBe("");
+      expect(onClear).toHaveBeenCalledTimes(1);
+    } finally {
+      persons.value = prevPersons;
+      activePersonId.value = prevActive;
+    }
+  });
+
   it("NguCucLibraryPanel báo HTTP 502 rõ ràng khi API trả HTML lỗi", async () => {
     vi.stubGlobal("fetch", vi.fn(async () => new Response("<html>Bad Gateway</html>", { status: 502 })));
     const host = document.createElement("div");

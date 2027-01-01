@@ -38,9 +38,9 @@ export function useActivePersonBirth(birthRef, opts = {}) {
 
   function sync(force) {
     syncGender();
-    const val = activePerson.value?.birth_datetime_local;
+    const val = (activePerson.value?.birth_datetime_local || "").trim();
     if (!val) {
-      if (force) {
+      if (force || (lastSynced && birthRef.value === lastSynced)) {
         birthRef.value = "";
         lastSynced = "";
         if (onClear) {
@@ -59,12 +59,19 @@ export function useActivePersonBirth(birthRef, opts = {}) {
   }
 
   onMounted(() => sync(false));
-  // Đổi PROFILE (sang người khác) → ghi đè + chạy lại, kể cả khi ô đang có giá trị cũ.
-  watch(() => activePerson.value?.person_key, () => sync(true));
-  // Đổi birth của CÙNG người (sửa profile) → đồng bộ.
-  watch(() => activePerson.value?.birth_datetime_local, () => sync(false));
-  // Khách vừa trả lời đồng hồ nơi sinh (ADR-0040): ngày sinh trên giấy không đổi mà lá số đổi → chạy lại.
-  watch(() => activePerson.value?.timezone, (moi, cu) => { if (moi && cu && moi !== cu) sync(true); });
+  // Gom 3 nguồn vào 1 watch để khi đổi hồ sơ (đổi cả key, giờ sinh lẫn múi giờ) chỉ gọi sync đúng 1 lần.
+  watch(
+    [
+      () => activePerson.value?.person_key,
+      () => activePerson.value?.birth_datetime_local,
+      () => activePerson.value?.timezone,
+    ],
+    ([pkMoi, _bMoi, tzMoi], [pkCu, _bCu, tzCu]) => {
+      const doiNguoi = pkMoi !== pkCu;
+      const doiMui = !doiNguoi && Boolean(tzMoi && tzCu && tzMoi !== tzCu);
+      sync(doiNguoi || doiMui);
+    },
+  );
 
   // Tùy chọn: panel phương Tây cần lat/lon.
   if (onLatLon) {
