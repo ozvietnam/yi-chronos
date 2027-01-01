@@ -53,8 +53,8 @@ async function loadPheMenh(force = false) {
     <header class="pm-head">
       <h4>📜 Đọc sâu lá số: câu sách và lời giải</h4>
       <div class="pm-actions">
-        <button v-if="!pheMenh && !pheMenhLoading" class="pm-btn" @click="loadPheMenh(false)">
-          ✨ Tạo phê mệnh
+        <button v-if="(!pheMenh || pheMenh.error) && !pheMenhLoading" class="pm-btn" @click="loadPheMenh(false)">
+          {{ pheMenh?.error ? "↻ Thử lại" : "✨ Tạo phê mệnh" }}
         </button>
         <button v-if="pheMenh && !pheMenh.error && !pheMenhLoading" class="pm-btn pm-regen" @click="loadPheMenh(true)">
           🔄 Viết lại

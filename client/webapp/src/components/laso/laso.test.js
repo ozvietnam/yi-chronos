@@ -113,6 +113,60 @@ describe("các khối lá số không giữ bài của người trước", () =>
     await cho();
     expect(kq.ketQua.value).toBe(null);
   });
+
+  it("PheMenhNgan force bỏ qua GET cache, hiện nút Thử lại khi lỗi & chặn POST thừa khi đã đổi người (Đợt 305)", async () => {
+    const o = document.createElement("div");
+    app = createApp({ render: () => h(PheMenhNgan, { hien: true }) });
+    app.mount(o);
+
+    const methods = [];
+    let thaGetCu;
+    fetch.mockImplementation((_u, opts) => {
+      const m = opts?.method || "GET";
+      methods.push(m);
+      if (m === "GET" && methods.length === 1) {
+        return new Promise((res) => { thaGetCu = () => res(dap({ status: "not_found" })); });
+      }
+      if (m === "POST" && methods.filter((x) => x === "POST").length === 1) {
+        return Promise.resolve(dap({ status: "ok", phe_menh: { khai_de: "Bài ban đầu" } }));
+      }
+      return Promise.resolve({ ok: false, status: 503, json: async () => ({ message: { nested: true } }) });
+    });
+
+    // Đổi người khi GET đang bay -> thả GET cũ không được bắn POST
+    o.querySelector(".pm-btn").click();
+    await cho();
+    expect(typeof thaGetCu).toBe("function");
+    apiActivePersonKey.value = "b";
+    await cho();
+    thaGetCu();
+    await cho();
+    expect(methods).toEqual(["GET"]);
+
+    // Tạo thành công rồi bấm Viết lại (force=true) -> phải bỏ GET cache, lỗi HTTP 503 hiện nút Thử lại
+    methods.length = 0;
+    let failForce = false;
+    fetch.mockImplementation(async (_u, opts) => {
+      const m = opts?.method || "GET";
+      methods.push(m);
+      if (m === "GET") return { ok: false, status: 404, json: async () => ({}) };
+      if (!failForce) {
+        return dap({ status: "ok", phe_menh: { khai_de: "Bài của B" } });
+      }
+      return { ok: false, status: 503, json: async () => ({ message: { nested: true } }) };
+    });
+    o.querySelector(".pm-btn").click();
+    await cho();
+    expect(o.textContent).toContain("Bài của B");
+    methods.length = 0;
+    failForce = true;
+    o.querySelector(".pm-regen").click();
+    await cho();
+    expect(methods).toEqual(["POST"]);
+    expect(o.textContent).toContain("HTTP 503");
+    expect(o.textContent).not.toContain("[object Object]");
+    expect(o.querySelector(".pm-btn")?.textContent).toContain("Thử lại");
+  });
 });
 
 describe("ghi chú Hỏa Tinh, Linh Tinh", () => {

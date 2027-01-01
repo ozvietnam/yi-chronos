@@ -33,16 +33,20 @@ const showHanViet = ref(true);
 const showLuanGiai = ref(false);
 const showDanDa = ref(true);   // default ON — đây là lớp chính cho người mới
 
+let phien = 0;
 async function loadPhu() {
+  const so = ++phien;
   loading.value = true;
   error.value = "";
   passages.value = [];
   try {
     // Try Layer 3 endpoint first (preferred — has all 3 layers)
     const r3 = await fetch("/api/yi-publishing/phu/phu-thai-vi");
+    if (so !== phien) return;
     if (r3.ok) {
-      const d = await r3.json();
-      if (d.status === "ok" && d.passages?.length) {
+      const d = await r3.json().catch(() => null);
+      if (so !== phien) return;
+      if (d?.status === "ok" && Array.isArray(d.passages) && d.passages.length) {
         passages.value = d.passages.map((p) => ({
           hanviet: p.hanviet || "",
           luangiai: p.luangiai || "",
@@ -55,8 +59,11 @@ async function loadPhu() {
     const out = [];
     for (const pg of [16, 17]) {
       const r = await fetch(`/api/yi-publishing/pages/tuvidauso-zh/${pg}`);
+      if (so !== phien) return;
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
-      const d = await r.json();
+      const d = await r.json().catch(() => null);
+      if (so !== phien) return;
+      if (!d || typeof d !== "object") throw new Error("Dữ liệu trang Phú Thái Vi không hợp lệ.");
       if (d.status !== "ok") continue;
       for (const region of d.regions || []) {
         if (!["text", "title", "paragraph"].includes(region.type)) continue;
@@ -70,11 +77,11 @@ async function loadPhu() {
         }
       }
     }
-    passages.value = out;
+    if (so === phien) passages.value = out;
   } catch (e) {
-    error.value = e.message || String(e);
+    if (so === phien) error.value = e?.message || String(e);
   } finally {
-    loading.value = false;
+    if (so === phien) loading.value = false;
   }
 }
 
