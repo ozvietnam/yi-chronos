@@ -104,15 +104,11 @@ def equation_of_time_minutes(dt: datetime) -> float:
     return 9.87 * math.sin(2 * b) - 7.53 * math.cos(b) - 1.5 * math.sin(b)
 
 
-_ISO_Z_RE = re.compile(r"\A\d{4}-\d{2}-\d{2}[Tt ]\d{2}:\d{2}(?::\d{2}(?:[.,]\d+)?)?[Zz]\Z")
-
-
 def _norm_iso_z(raw: object) -> str:
-    """Chỉ đổi hậu tố `Z`/`z` sang `+00:00` khi khớp đúng ISO datetime hợp lệ (chặn quirk Python 3.14)."""
-    if not isinstance(raw, str):
-        return ""
-    s = raw.strip()
-    return f"{s[:-1]}+00:00" if _ISO_Z_RE.fullmatch(s) else s
+    """Tái dùng bộ chuẩn hóa ISO `Z`/`z` ASCII duy nhất từ `core.doi_gio`."""
+    from core.doi_gio import norm_iso_z
+
+    return norm_iso_z(raw)
 
 
 def _std_meridian_for_gio(chuan_iso: str, timezone_name: str | None) -> float:

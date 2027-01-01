@@ -37,11 +37,10 @@ _SAFETY_PUBLIC_RAW_FIELDS = ("key_phrase_hv", "key_phrase_zh")
 
 
 def _validate_iso_datetime(value: str, field_name: str = "Ngày giờ sinh") -> datetime:
+    from core.doi_gio import norm_iso_z
+
     try:
-        s_val = value.strip()
-        if re.fullmatch(r"\d{4}-\d{2}-\d{2}[Tt ]\d{2}:\d{2}(?::\d{2}(?:[.,]\d+)?)?[Zz]", s_val):
-            s_val = s_val[:-1] + "+00:00"
-        dt = datetime.fromisoformat(s_val)
+        dt = datetime.fromisoformat(norm_iso_z(value))
     except (ValueError, OverflowError):
         raise HTTPException(
             status_code=422,
