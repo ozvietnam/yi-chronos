@@ -1775,7 +1775,7 @@ class _HolisticVerifyRequest(_AnalyzeRequest):
 
 @router.post("/holistic-verify")
 def tu_vi_holistic_verify(req: _HolisticVerifyRequest, request: Request) -> dict[str, object]:
-    """Kiểm chứng toàn cục Tử Vi chống Đoạn kiến (`decisions/0052–0055`, `0-LLM`, Zero-PII)."""
+    """Kiểm chứng toàn cục lá số Tử Vi bằng quy tắc tất định, không suy diễn rời từng sao và không lưu dữ liệu cá nhân."""
     from engine.tu_vi.holistic_verifier import verify_holistic_tu_vi_from_birth
     from engine.tu_vi.tu_hoa_phai import chuan_phai
 
