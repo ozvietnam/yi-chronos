@@ -164,11 +164,12 @@ export function getSkyNow({ at = null, lat = null, lon = null } = {}) {
   return request(`/api/sky-now${qs ? `?${qs}` : ""}`);
 }
 
-export function getNatalUniverse({ at, lat = null, lon = null, tzHours = 7 }) {
+export function getNatalUniverse({ at, lat = null, lon = null, tzHours = 7, year = null }) {
   const params = new URLSearchParams({ at });
   if (lat !== null && lat !== "") params.set("lat", lat);
   if (lon !== null && lon !== "") params.set("lon", lon);
   if (tzHours !== null && tzHours !== "") params.set("tz_hours", String(tzHours));
+  if (year !== null && year !== "") params.set("year", String(year));
   if (muiCua(at) !== MUI_CHUNG) params.set("mui", muiCua(at));
   return request(`/api/natal-universe?${params.toString()}`);
 }
