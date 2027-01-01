@@ -80,6 +80,10 @@ def test_lo_6_dinh_ly_goc_du_khuon_5_tang_va_sach_giong() -> None:
             assert not _CAM_PHAN_DOAN.search(txt), (d["id"], tang, txt)
             assert not paradigm_violations(txt), (d["id"], tang, txt)
         assert not paradigm_violations(d["tom_tat_doi_thuong"]), d["id"]
+    import collections
+
+    cnt = collections.Counter(d.get("mon") or "Tử Vi" for d in ds)
+    assert len(cnt) == 14 and min(cnt.values()) >= 2, cnt
     assert lay_theo_id("tu_hoa_tong_khong") is not None
     assert lay_theo_id("khong_ton_tai") is None
 

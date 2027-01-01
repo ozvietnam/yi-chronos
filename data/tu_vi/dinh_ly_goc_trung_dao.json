@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "quyet_dinh": "decisions/0052",
-  "mo_ta": "Trọn bộ 42 Định Lý Gốc Trung Đạo (24 Tử Vi + 18 liên môn: Bát Tự, Chu Dịch, Mai Hoa, Lục Hào, Đông Y, Phong Thủy, Nhân Tướng, Hoàng Cực, Thiết Bản, Kỳ Môn, Hà Lạc, Thần Số, Liên Môn) theo Khuôn 5 Tầng; cả 42/42 mục đủ Cặp Hình Tượng Kép 2027 (decisions/0054). Không phán định mệnh.",
+  "mo_ta": "Trọn bộ 50 Định Lý Gốc Trung Đạo (24 Tử Vi + 26 liên môn: Bát Tự, Chu Dịch, Mai Hoa, Lục Hào, Đông Y, Phong Thủy, Nhân Tướng, Hoàng Cực, Thiết Bản, Kỳ Môn, Hà Lạc, Thần Số, Liên Môn) theo Khuôn 5 Tầng; cả 50/50 mục đủ Cặp Hình Tượng Kép 2027 (decisions/0054). Không phán định mệnh.",
   "khuon_5_tang": [
     "bao_toan",
     "pho_thanh_troc",
@@ -586,7 +586,7 @@
       "pho_thanh_troc": "Dựng ranh giới ánh sáng, âm thanh và đồ đạc rõ ràng giữa giờ làm và giờ nghỉ (thanh). Biến cả căn phòng thành văn phòng không giờ đóng cửa (trọc).",
       "tien_trinh_ngu_uan": "Thấy việc còn dang dở sát tầm mắt → lòng bồn chồn khó ngủ (Thọ) → tưởng phải xử lý ngay đêm nay (Tưởng) → lại mở điện thoại làm tiếp (Hành).",
       "dong_khi_chieu_duyen": "Nhà có nhịp sinh hoạt gọn gàng khiến người thân bước vào thấy dễ chịu và tôn trọng khoảng lặng của nhau.",
-      "khe_tinh_thuc": "Mỗi tối trước giờ ngủ ba mươi phút, khép laptop lại và dời điện thoại ra khỏi tầm tay bên gối."
+      "khe_tinh_thuc": "Mỗi tối trước giờ ngủ ba mươi phút, khép máy tính lại và dời điện thoại ra khỏi tầm tay bên gối."
     },
     {
       "id": "nhan_tuong_thanh_am_nhi_thinh",
