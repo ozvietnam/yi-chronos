@@ -13,6 +13,7 @@ Lá số không thay cho thầy thuốc.
 
 from __future__ import annotations
 
+from .ngu_hanh_plain import ngu_hanh_plain_pair
 from .so_doi_song import SACH, TANG_PHU, TRANG_TANG_PHU, BoiCanh, goi_muc
 
 METHOD_ID = "bat_tu_suc_khoe_v2"
@@ -41,11 +42,13 @@ def analyze_suc_khoe(bat_tu_state: dict) -> dict:
     ty_le_it = do[it] / tong
     bang = [{"element": h, "do": round(do[h], 1), "ty_le": round(100 * do[h] / tong, 1),
              "tang": TANG_PHU[h]["tang"], "loi_sach": TANG_PHU[h]["ung"],
-             "vai": "nhiều nhất" if h == nhieu else "ít nhất" if h == it else ""} for h in THU_TU_HANH]
+             "vai": "nhiều nhất" if h == nhieu else "ít nhất" if h == it else "",
+             "plain_dual": ngu_hanh_plain_pair(h)} for h in THU_TU_HANH]
 
     def canh_bao(h: str, kieu: str) -> dict:
         return {"element": h, "kieu": kieu, "tang": TANG_PHU[h]["tang"], "trang": TRANG_TANG_PHU,
                 "loi_sach": TANG_PHU[h]["benh"],
+                "plain_dual": ngu_hanh_plain_pair(h),
                 "name": f"Hành {h}: {kieu} trong lá ({do[h]:.0f} độ, {100 * do[h] / tong:.0f}%)",
                 "narrative": f"Sách viết: «{TANG_PHU[h]['ung']} {TANG_PHU[h]['benh']}» (tr. {TRANG_TANG_PHU})."}
 
@@ -93,6 +96,7 @@ def analyze_suc_khoe(bat_tu_state: dict) -> dict:
         "constitution": {
             "element": b.hanh_nc, "tag": "vượng" if b.vuong else "nhược",
             "primary_tang": TANG_PHU[b.hanh_nc]["tang"],
+            "plain_dual": ngu_hanh_plain_pair(b.hanh_nc),
             "narrative": (f"Can ngày {b.nc} thuộc {b.hanh_nc}, nhật chủ {'vượng' if b.vuong else 'nhược'}. "
                           f"Sách xếp: «{TANG_PHU[b.hanh_nc]['ung']}» (tr. {TRANG_TANG_PHU})."),
         },

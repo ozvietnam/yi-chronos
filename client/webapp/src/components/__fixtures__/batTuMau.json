@@ -5547,6 +5547,15 @@
      "hương liệu"
     ],
     "phuong_vi": "Đông",
+    "plain_dual": {
+     "element": "mộc",
+     "label_vi": "Mộc",
+     "plain_role": "Ươm mầm và mở rộng",
+     "tuong_thien_nhien": "Tán rừng non đón ánh nắng đầu mùa xuân",
+     "tuong_doi_song_hien_dai": "Giai đoạn lên ý tưởng, học mới và mở rộng hướng đi",
+     "when_excess": "Dễ dàn trải nhiều hướng cùng lúc, nên cắt bớt việc phụ.",
+     "when_low": "Dễ thiếu đà khởi động, nên bắt đầu bằng một bước thử nhỏ."
+    },
     "name": "Dụng thần: hành mộc",
     "narrative": "Sách viết: «Thuộc mộc. Hợp với phương Đông. Có thể làm nghề mộc, nghề giấy, nghề trồng cây, trồng hoa, chăm sóc cây non hay các phẩm vật tế lễ, hương liệu hoặc các nghề kinh doanh về các mặt hàng đó.» (tr. 26)."
    },
@@ -5564,6 +5573,15 @@
      "bể bơi, ao hồ"
     ],
     "phuong_vi": "Bắc",
+    "plain_dual": {
+     "element": "thủy",
+     "label_vi": "Thủy",
+     "plain_role": "Kết nối và thích nghi",
+     "tuong_thien_nhien": "Dòng sông mềm chảy vòng qua nhiều địa hình",
+     "tuong_doi_song_hien_dai": "Mạng lưới luân chuyển thông tin và phản hồi linh hoạt",
+     "when_excess": "Dễ trôi lan man thiếu điểm chốt, nên đặt mốc kiểm cụ thể.",
+     "when_low": "Dễ khô cứng thiếu góc nhìn thứ hai, nên hỏi thêm ý kiến."
+    },
     "name": "Hỉ thần: hành thủy",
     "narrative": "Sách viết: «Thuộc thủy. Hợp với phương Bắc. Có thể theo các nghề hàng hải, buôn bán những dung dịch không cháy, nước đá, các loại cá, thủy sản, thủy lợi, những đồ ướp lạnh, đánh lưới, chỗ nước chảy, cảng vịnh, bể bơi, ao hồ, bể tắm.» (tr. 26)."
    },
@@ -5584,6 +5602,15 @@
      "hương liệu"
     ],
     "phuong_vi": "Đông",
+    "plain_dual": {
+     "element": "mộc",
+     "label_vi": "Mộc",
+     "plain_role": "Ươm mầm và mở rộng",
+     "tuong_thien_nhien": "Tán rừng non đón ánh nắng đầu mùa xuân",
+     "tuong_doi_song_hien_dai": "Giai đoạn lên ý tưởng, học mới và mở rộng hướng đi",
+     "when_excess": "Dễ dàn trải nhiều hướng cùng lúc, nên cắt bớt việc phụ.",
+     "when_low": "Dễ thiếu đà khởi động, nên bắt đầu bằng một bước thử nhỏ."
+    },
     "name": "Dụng thần: hành mộc",
     "narrative": "Sách viết: «Thuộc mộc. Hợp với phương Đông. Có thể làm nghề mộc, nghề giấy, nghề trồng cây, trồng hoa, chăm sóc cây non hay các phẩm vật tế lễ, hương liệu hoặc các nghề kinh doanh về các mặt hàng đó.» (tr. 26)."
    },
@@ -5601,6 +5628,15 @@
      "bể bơi, ao hồ"
     ],
     "phuong_vi": "Bắc",
+    "plain_dual": {
+     "element": "thủy",
+     "label_vi": "Thủy",
+     "plain_role": "Kết nối và thích nghi",
+     "tuong_thien_nhien": "Dòng sông mềm chảy vòng qua nhiều địa hình",
+     "tuong_doi_song_hien_dai": "Mạng lưới luân chuyển thông tin và phản hồi linh hoạt",
+     "when_excess": "Dễ trôi lan man thiếu điểm chốt, nên đặt mốc kiểm cụ thể.",
+     "when_low": "Dễ khô cứng thiếu góc nhìn thứ hai, nên hỏi thêm ý kiến."
+    },
     "name": "Hỉ thần: hành thủy",
     "narrative": "Sách viết: «Thuộc thủy. Hợp với phương Bắc. Có thể theo các nghề hàng hải, buôn bán những dung dịch không cháy, nước đá, các loại cá, thủy sản, thủy lợi, những đồ ướp lạnh, đánh lưới, chỗ nước chảy, cảng vịnh, bể bơi, ao hồ, bể tắm.» (tr. 26)."
    }
@@ -5628,6 +5664,15 @@
      "công vụ"
     ],
     "phuong_vi": "Nam",
+    "plain_dual": {
+     "element": "hỏa",
+     "label_vi": "Hỏa",
+     "plain_role": "Lan tỏa và truyền nhiệt",
+     "tuong_thien_nhien": "Ánh nắng ban mai thắp sáng cả thung lũng",
+     "tuong_doi_song_hien_dai": "Khâu trình bày, giao tiếp và đẩy năng lượng hành động",
+     "when_excess": "Dễ nóng vội và kiệt sức nhanh, nên gài sẵn nhịp hạ nhiệt.",
+     "when_low": "Dễ trầm lắng khó tạo đà, nên chia sẻ sớm kết quả nhỏ."
+    },
     "name": "Dụng thần: hành hỏa",
     "narrative": "Sách viết: «Thuộc hỏa. Hợp với phương Nam. Có thể làm các nghề chiếu sáng, quang học, nhiệt độ cao, các dung dịch nóng, các chất dễ cháy, các loại dầu, rượu, thực phẩm, thức ăn nóng, nghề cắt tóc hay các đồ hóa trang, đồ trang sức, công tác văn nghệ, văn học, văn phòng phẩm, văn hóa, văn nhân, nhà sáng tác, biên soạn, nghề giáo viên, thư kí, xuất bản, công vụ và công việc kinh doanh về những mặt đó.» (tr. 26)."
    },
@@ -5645,6 +5690,15 @@
      "hương liệu"
     ],
     "phuong_vi": "Đông",
+    "plain_dual": {
+     "element": "mộc",
+     "label_vi": "Mộc",
+     "plain_role": "Ươm mầm và mở rộng",
+     "tuong_thien_nhien": "Tán rừng non đón ánh nắng đầu mùa xuân",
+     "tuong_doi_song_hien_dai": "Giai đoạn lên ý tưởng, học mới và mở rộng hướng đi",
+     "when_excess": "Dễ dàn trải nhiều hướng cùng lúc, nên cắt bớt việc phụ.",
+     "when_low": "Dễ thiếu đà khởi động, nên bắt đầu bằng một bước thử nhỏ."
+    },
     "name": "Hỉ thần: hành mộc",
     "narrative": "Sách viết: «Thuộc mộc. Hợp với phương Đông. Có thể làm nghề mộc, nghề giấy, nghề trồng cây, trồng hoa, chăm sóc cây non hay các phẩm vật tế lễ, hương liệu hoặc các nghề kinh doanh về các mặt hàng đó.» (tr. 26)."
    },
@@ -5662,6 +5716,15 @@
      "bể bơi, ao hồ"
     ],
     "phuong_vi": "Bắc",
+    "plain_dual": {
+     "element": "thủy",
+     "label_vi": "Thủy",
+     "plain_role": "Kết nối và thích nghi",
+     "tuong_thien_nhien": "Dòng sông mềm chảy vòng qua nhiều địa hình",
+     "tuong_doi_song_hien_dai": "Mạng lưới luân chuyển thông tin và phản hồi linh hoạt",
+     "when_excess": "Dễ trôi lan man thiếu điểm chốt, nên đặt mốc kiểm cụ thể.",
+     "when_low": "Dễ khô cứng thiếu góc nhìn thứ hai, nên hỏi thêm ý kiến."
+    },
     "name": "Kỵ thần: hành thủy",
     "narrative": "Sách viết: «Thuộc thủy. Hợp với phương Bắc. Có thể theo các nghề hàng hải, buôn bán những dung dịch không cháy, nước đá, các loại cá, thủy sản, thủy lợi, những đồ ướp lạnh, đánh lưới, chỗ nước chảy, cảng vịnh, bể bơi, ao hồ, bể tắm.» (tr. 26)."
    },
@@ -5686,6 +5749,15 @@
      "cơ khí"
     ],
     "phuong_vi": "Tây",
+    "plain_dual": {
+     "element": "kim",
+     "label_vi": "Kim",
+     "plain_role": "Rà soát và chốt chuẩn",
+     "tuong_thien_nhien": "Lớp khoáng đá sắc gọn giữa sườn núi",
+     "tuong_doi_song_hien_dai": "Bộ phận kiểm định chất lượng và tinh gọn quy trình",
+     "when_excess": "Dễ siết tiêu chuẩn quá gắt, nên mềm giọng góp ý.",
+     "when_low": "Dễ thiếu ranh kết thúc, nên chốt danh sách ưu tiên gọn."
+    },
     "name": "Kỵ thần: hành kim",
     "narrative": "Sách viết: «Thuộc kim. Hợp với phương Tây. Có thể theo đuổi các nghề hoặc kinh doanh có liên quan với vật liệu kim loại, tính cách cứng rắn, quyết đoán, biết võ thuật, giám định, là quan thanh liêm, tổng quản; làm các nghề về ô tô, giao thông, kim hoàn, công trình, trồng cây; khai thác mỏ, khai thác gỗ, nghề về cơ khí.» (tr. 26)."
    },
@@ -5938,6 +6010,15 @@
   "paradigm_guard": "Mục này không đoán giàu hay nghèo, không hẹn năm nào có tiền. Máy tính tài đứng ở đâu trong lá, nhật chủ có đủ sức với tài không, đại vận nào mang hành tài, rồi chép ra những câu sách có điều kiện khớp với lá. Câu trong ngoặc «» là lời sách; con số phần trăm cho biết bao nhiêu lá số cũng có dấu hiệu ấy.",
   "tai_map": {
    "hanh_tai": "thủy",
+   "hanh_tai_plain": {
+    "element": "thủy",
+    "label_vi": "Thủy",
+    "plain_role": "Kết nối và thích nghi",
+    "tuong_thien_nhien": "Dòng sông mềm chảy vòng qua nhiều địa hình",
+    "tuong_doi_song_hien_dai": "Mạng lưới luân chuyển thông tin và phản hồi linh hoạt",
+    "when_excess": "Dễ trôi lan man thiếu điểm chốt, nên đặt mốc kiểm cụ thể.",
+    "when_low": "Dễ khô cứng thiếu góc nhìn thứ hai, nên hỏi thêm ý kiến."
+   },
    "chinh_tai_positions": [],
    "thien_tai_positions": [
     {
@@ -6198,7 +6279,16 @@
     "ty_le": 39.7,
     "tang": "gan và mật",
     "loi_sach": "Mộc: Tương ứng với gan và mật, gân cốt và tứ chi.",
-    "vai": ""
+    "vai": "",
+    "plain_dual": {
+     "element": "mộc",
+     "label_vi": "Mộc",
+     "plain_role": "Ươm mầm và mở rộng",
+     "tuong_thien_nhien": "Tán rừng non đón ánh nắng đầu mùa xuân",
+     "tuong_doi_song_hien_dai": "Giai đoạn lên ý tưởng, học mới và mở rộng hướng đi",
+     "when_excess": "Dễ dàn trải nhiều hướng cùng lúc, nên cắt bớt việc phụ.",
+     "when_low": "Dễ thiếu đà khởi động, nên bắt đầu bằng một bước thử nhỏ."
+    }
    },
    {
     "element": "hỏa",
@@ -6206,7 +6296,16 @@
     "ty_le": 10.1,
     "tang": "tim và ruột non",
     "loi_sach": "Hỏa: Tương ứng với các tạng phủ tim và ruột non. Thuộc mạch máu và các hệ thống tuần hoàn.",
-    "vai": ""
+    "vai": "",
+    "plain_dual": {
+     "element": "hỏa",
+     "label_vi": "Hỏa",
+     "plain_role": "Lan tỏa và truyền nhiệt",
+     "tuong_thien_nhien": "Ánh nắng ban mai thắp sáng cả thung lũng",
+     "tuong_doi_song_hien_dai": "Khâu trình bày, giao tiếp và đẩy năng lượng hành động",
+     "when_excess": "Dễ nóng vội và kiệt sức nhanh, nên gài sẵn nhịp hạ nhiệt.",
+     "when_low": "Dễ trầm lắng khó tạo đà, nên chia sẻ sớm kết quả nhỏ."
+    }
    },
    {
     "element": "thổ",
@@ -6214,7 +6313,16 @@
     "ty_le": 40.2,
     "tang": "lá lách và dạ dày",
     "loi_sach": "Thổ: Tương ứng với lá lách và dạ dày. Thuộc ruột và cả hệ thống tiêu hóa.",
-    "vai": "nhiều nhất"
+    "vai": "nhiều nhất",
+    "plain_dual": {
+     "element": "thổ",
+     "label_vi": "Thổ",
+     "plain_role": "Giữ nền và tích lũy",
+     "tuong_thien_nhien": "Lớp phù sa phẳng nâng đỡ mùa màng bền bỉ",
+     "tuong_doi_song_hien_dai": "Hạ tầng hậu cần, lưu trữ dữ liệu và thói quen ổn định",
+     "when_excess": "Dễ chậm xoay khi bối cảnh đổi, nên thử cập nhật từng phần.",
+     "when_low": "Dễ thiếu điểm tựa vững, nên xây lại nhịp sinh hoạt cơ bản."
+    }
    },
    {
     "element": "kim",
@@ -6222,7 +6330,16 @@
     "ty_le": 8.6,
     "tang": "phổi và ruột già",
     "loi_sach": "Kim: Tương ứng với phổi và ruột già. Thuộc khí quản và cả hệ thống hô hấp.",
-    "vai": ""
+    "vai": "",
+    "plain_dual": {
+     "element": "kim",
+     "label_vi": "Kim",
+     "plain_role": "Rà soát và chốt chuẩn",
+     "tuong_thien_nhien": "Lớp khoáng đá sắc gọn giữa sườn núi",
+     "tuong_doi_song_hien_dai": "Bộ phận kiểm định chất lượng và tinh gọn quy trình",
+     "when_excess": "Dễ siết tiêu chuẩn quá gắt, nên mềm giọng góp ý.",
+     "when_low": "Dễ thiếu ranh kết thúc, nên chốt danh sách ưu tiên gọn."
+    }
    },
    {
     "element": "thủy",
@@ -6230,7 +6347,16 @@
     "ty_le": 1.4,
     "tang": "thận và bàng quang",
     "loi_sach": "Thủy: Tương ứng với thận và bàng quang. Thuộc não và hệ thống tiết niệu.",
-    "vai": "ít nhất"
+    "vai": "ít nhất",
+    "plain_dual": {
+     "element": "thủy",
+     "label_vi": "Thủy",
+     "plain_role": "Kết nối và thích nghi",
+     "tuong_thien_nhien": "Dòng sông mềm chảy vòng qua nhiều địa hình",
+     "tuong_doi_song_hien_dai": "Mạng lưới luân chuyển thông tin và phản hồi linh hoạt",
+     "when_excess": "Dễ trôi lan man thiếu điểm chốt, nên đặt mốc kiểm cụ thể.",
+     "when_low": "Dễ khô cứng thiếu góc nhìn thứ hai, nên hỏi thêm ý kiến."
+    }
    }
   ],
   "can_bang_ngu_hanh": false,
@@ -6261,6 +6387,15 @@
     "tang": "lá lách và dạ dày",
     "trang": 27,
     "loi_sach": "Thổ quá vượng hay quá suy dễ mắc các bệnh lá lách, dạ dày, sườn, vùng bụng, lưng, ngực, phổi.",
+    "plain_dual": {
+     "element": "thổ",
+     "label_vi": "Thổ",
+     "plain_role": "Giữ nền và tích lũy",
+     "tuong_thien_nhien": "Lớp phù sa phẳng nâng đỡ mùa màng bền bỉ",
+     "tuong_doi_song_hien_dai": "Hạ tầng hậu cần, lưu trữ dữ liệu và thói quen ổn định",
+     "when_excess": "Dễ chậm xoay khi bối cảnh đổi, nên thử cập nhật từng phần.",
+     "when_low": "Dễ thiếu điểm tựa vững, nên xây lại nhịp sinh hoạt cơ bản."
+    },
     "name": "Hành thổ: nhiều nhất trong lá (84 độ, 40%)",
     "narrative": "Sách viết: «Thổ: Tương ứng với lá lách và dạ dày. Thuộc ruột và cả hệ thống tiêu hóa. Thổ quá vượng hay quá suy dễ mắc các bệnh lá lách, dạ dày, sườn, vùng bụng, lưng, ngực, phổi.» (tr. 27)."
    },
@@ -6270,6 +6405,15 @@
     "tang": "thận và bàng quang",
     "trang": 27,
     "loi_sach": "Thủy quá vượng hay quá suy dễ mắc các bệnh về thận, bàng quang, bắp đùi, chân, đầu, gan, tiết niệu, âm hộ, phần thắt lưng, tai, tử cung.",
+    "plain_dual": {
+     "element": "thủy",
+     "label_vi": "Thủy",
+     "plain_role": "Kết nối và thích nghi",
+     "tuong_thien_nhien": "Dòng sông mềm chảy vòng qua nhiều địa hình",
+     "tuong_doi_song_hien_dai": "Mạng lưới luân chuyển thông tin và phản hồi linh hoạt",
+     "when_excess": "Dễ trôi lan man thiếu điểm chốt, nên đặt mốc kiểm cụ thể.",
+     "when_low": "Dễ khô cứng thiếu góc nhìn thứ hai, nên hỏi thêm ý kiến."
+    },
     "name": "Hành thủy: ít nhất trong lá (3 độ, 1%)",
     "narrative": "Sách viết: «Thủy: Tương ứng với thận và bàng quang. Thuộc não và hệ thống tiết niệu. Thủy quá vượng hay quá suy dễ mắc các bệnh về thận, bàng quang, bắp đùi, chân, đầu, gan, tiết niệu, âm hộ, phần thắt lưng, tai, tử cung.» (tr. 27)."
    }
@@ -6278,6 +6422,15 @@
    "element": "thổ",
    "tag": "vượng",
    "primary_tang": "lá lách và dạ dày",
+   "plain_dual": {
+    "element": "thổ",
+    "label_vi": "Thổ",
+    "plain_role": "Giữ nền và tích lũy",
+    "tuong_thien_nhien": "Lớp phù sa phẳng nâng đỡ mùa màng bền bỉ",
+    "tuong_doi_song_hien_dai": "Hạ tầng hậu cần, lưu trữ dữ liệu và thói quen ổn định",
+    "when_excess": "Dễ chậm xoay khi bối cảnh đổi, nên thử cập nhật từng phần.",
+    "when_low": "Dễ thiếu điểm tựa vững, nên xây lại nhịp sinh hoạt cơ bản."
+   },
    "narrative": "Can ngày Kỷ thuộc thổ, nhật chủ vượng. Sách xếp: «Thổ: Tương ứng với lá lách và dạ dày. Thuộc ruột và cả hệ thống tiêu hóa.» (tr. 27)."
   },
   "cach_doc_thu_hai": {

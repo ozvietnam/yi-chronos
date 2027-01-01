@@ -12,6 +12,7 @@ from __future__ import annotations
 
 from . import so_luan as S
 from .luan_theo_sach import luan_thap_than_pattern
+from .ngu_hanh_plain import ngu_hanh_plain_pair
 from .so_doi_song import LOI_VAN_DUNG_KY, SACH, TRANG_VAN_DUNG_KY, BoiCanh, goi_muc
 from .tai_van import bang_dai_van
 
@@ -31,6 +32,7 @@ def _nghe_theo_hanh(hanh: str | None, vai: str) -> dict | None:
     h = S.NGU_HANH[hanh]
     return {"vai": vai, "element": hanh, "loi_sach": h["nghe"], "trang": S.TRANG_NGHE,
             "nghe_nghiep": list(h["nghe_ds"]), "phuong_vi": h["phuong"],
+            "plain_dual": ngu_hanh_plain_pair(hanh),
             "name": f"{vai.capitalize()}: hành {hanh}",
             "narrative": f"Sách viết: «{h['nghe']}» (tr. {S.TRANG_NGHE})."}
 
