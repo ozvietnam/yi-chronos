@@ -31,7 +31,7 @@ from .constants import (
     HEAVENLY_STEMS,
     STEM_ELEMENT,
 )
-from .luu_nien import LUC_HAI, LUC_HOP, LUC_XUNG, TAM_HINH_GROUPS, TAM_HOP
+from .luu_nien import LUC_HAI, LUC_HOP, LUC_XUNG, TAM_HINH_GROUPS, TAM_HOP, TU_HINH
 
 PARADIGM_GUARD = (
     "Đọc đồng dạng, không tiên tri. Con số/sao là chỉ dấu cấu "
@@ -44,9 +44,7 @@ PARADIGM_GUARD = (
 
 # ─── Bát Trạch & Chi Tự Hình ─────────────────────────────────────────────────
 
-# 4 chi Tự Hình — gặp chính nó là tự gây cản trở (-2), không phải "đồng chi" (+1).
-_TU_HINH_BRANCHES: frozenset[str] = frozenset({"Thìn", "Ngọ", "Dậu", "Hợi"})
-# Nhị hình vô lễ chi hình (Tý–Mão) — bổ sung ngoài 2 bộ Tam Hình.
+# Nhị hình vô lễ chi hình (Tý–Mão) — bổ sung ngoài 2 bộ Tam Hình (Tự Hình lấy trực tiếp từ luu_nien.TU_HINH).
 _NHI_HINH_PAIR: frozenset[str] = frozenset({"Tý", "Mão"})
 
 # Xác suất nền cổ điển do Trung Cung (5) dồn cả nam (Khôn 2) và nữ (Cấn 8) sang Tây tứ mệnh.
@@ -320,7 +318,7 @@ def _branch_relations(b1: str, b2: str) -> list[dict]:
             out.append({"type": "tương hình", "points": -2, "note": f"{b1}⚖{b2} tương hình"})
             break
     if b1 == b2:
-        if b1 in _TU_HINH_BRANCHES:
+        if b1 in TU_HINH:
             out.append({"type": "tự hình", "points": -2, "note": f"{b1}–{b2} tự hình"})
         else:
             out.append({"type": "đồng chi", "points": 1, "note": f"Cùng chi {b1} — đồng khí"})
@@ -453,7 +451,7 @@ def marriage_years(birth_datetime_local: str, gender: str,
             score -= 2
             notes.append(f"Hại Thái Tuế ({year_branch}✗{ln_branch})")
         if year_branch == ln_branch:
-            if year_branch in _TU_HINH_BRANCHES:
+            if year_branch in TU_HINH:
                 score -= 2
                 notes.append(f"Tự hình Thái Tuế ({year_branch}–{ln_branch})")
             else:
