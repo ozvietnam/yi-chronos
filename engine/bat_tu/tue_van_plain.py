@@ -158,9 +158,9 @@ _INDEX: MappingProxyType[str, TueVanPlainEntry] = MappingProxyType(
     {
         **{e.code: e for e in _ENTRIES},
         **{_norm_key(e.classical_name): e for e in _ENTRIES},
-        "tốt/thần tương đồng": _ENTRIES[10],
-        "thần tương đồng": _ENTRIES[10],
-        "tương đồng": _ENTRIES[10],
+        "tốt/thần tương đồng": TUE_VAN_PLAIN["dong"],
+        "thần tương đồng": TUE_VAN_PLAIN["dong"],
+        "tương đồng": TUE_VAN_PLAIN["dong"],
     }
 )
 

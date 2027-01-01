@@ -1,4 +1,4 @@
-"""Cổng vệ sinh liên bảng cho chỉ mục Tầng 1 Cặp Hình Tượng Kép (Đợt 310 — 405 mục Python)."""
+"""Cổng vệ sinh liên bảng cho chỉ mục Tầng 1 Cặp Hình Tượng Kép (Đợt 310 & 323 — 425 mục Python / 435 toàn stack)."""
 
 from __future__ import annotations
 
@@ -7,6 +7,7 @@ import unicodedata
 from typing import Any
 
 from engine.bat_tu.chi_gio_plain import CHI_GIO_PLAIN_BY_BRANCH
+from engine.bat_tu.dung_than_plain import DUNG_THAN_METHOD_PLAIN, DUNG_THAN_ROLE_PLAIN
 from engine.bat_tu.layer1_plain_index import (
     JS_CACH_CUC_CANONICAL_COUNT,
     PLAIN_LAYER1_COUNTS,
@@ -22,6 +23,7 @@ from engine.bat_tu.than_sat_plain import THAN_SAT_PLAIN_BY_MA
 from engine.bat_tu.thap_than_plain import THAP_THAN_PLAIN, THIEN_CAN_PLAIN
 from engine.bat_tu.tiet_khi_plain import TIET_KHI_PLAIN_BY_NAME
 from engine.bat_tu.truong_sinh_plain import TRUONG_SINH_PLAIN_BY_PHASE
+from engine.bat_tu.tue_van_plain import TUE_VAN_PLAIN
 
 _FEUDAL_RE = re.compile(
     r"\b(hoàng đế|vua chúa|quan lại|triều đình|thái giám|nô tì|quân thần|ấn triện|công khanh|hầu tước)\b",
@@ -75,24 +77,27 @@ def _all_python_buckets() -> dict[str, list[Any]]:
         "thien_can": list(THIEN_CAN_PLAIN.values()),
         "ngu_hanh": list(NGU_HANH_PLAIN.values()),
         "ngu_hanh_relation": list(NGU_HANH_RELATIONS.values()),
+        "dung_than_role": list(DUNG_THAN_ROLE_PLAIN.values()),
+        "dung_than_method": list(DUNG_THAN_METHOD_PLAIN.values()),
+        "tue_van": list(TUE_VAN_PLAIN.values()),
     }
 
 
-def test_counts_total_405_python_and_415_stack() -> None:
+def test_counts_total_425_python_and_435_stack() -> None:
     buckets = _all_python_buckets()
     assert set(PLAIN_LAYER1_COUNTS.keys()) == set(buckets.keys())
     for name, items in buckets.items():
         assert PLAIN_LAYER1_COUNTS[name] == len(items), name
 
     summary = plain_layer1_summary()
-    assert summary["python_total"] == 405
+    assert summary["python_total"] == 425
     assert summary["js_cach_cuc_count"] == JS_CACH_CUC_CANONICAL_COUNT == 10
-    assert summary["stack_total"] == 415
+    assert summary["stack_total"] == 435
     assert summary["paid_llm_calls"] == 0
-    assert len(summary["categories"]) == 12
+    assert len(summary["categories"]) == 15
 
 
-def test_all_405_entries_pass_cross_table_hygiene_and_nfc() -> None:
+def test_all_425_entries_pass_cross_table_hygiene_and_nfc() -> None:
     total = 0
     for bucket_name, items in _all_python_buckets().items():
         for idx, entry in enumerate(items):
@@ -104,7 +109,7 @@ def test_all_405_entries_pass_cross_table_hygiene_and_nfc() -> None:
             assert not _FORTUNE_OR_SCARY_RE.search(prose), f"{bucket_name}[{idx}] dính đoán mệnh/hù dọa: {prose}"
             assert not _MEDICAL_CURE_RE.search(prose), f"{bucket_name}[{idx}] dính khẳng định chữa bệnh: {prose}"
             assert not _MODERN_COPYRIGHT_RE.search(prose), f"{bucket_name}[{idx}] dính tác giả hiện đại: {prose}"
-    assert total == 405
+    assert total == 425
 
 
 def test_lookup_bat_tu_plain_valid_and_safe_failures() -> None:
@@ -121,6 +126,9 @@ def test_lookup_bat_tu_plain_valid_and_safe_failures() -> None:
     assert lookup_bat_tu_plain("thien_can", "Quý") is not None
     assert lookup_bat_tu_plain("ngu_hanh", "hoả") is not None
     assert lookup_bat_tu_plain("ngu_hanh_relation", "mộc", "hỏa") is not None
+    assert lookup_bat_tu_plain("dung_than_role", "hỷ thần") is not None
+    assert lookup_bat_tu_plain("dung_than_method", "bệnh dược") is not None
+    assert lookup_bat_tu_plain("tue_van", "tuế vận tịnh lâm") is not None
 
     for args in (
         (None, "Tý"),

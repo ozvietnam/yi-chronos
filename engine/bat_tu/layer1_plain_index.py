@@ -1,6 +1,6 @@
-"""Chỉ mục hợp nhất Tầng 1 Cặp Hình Tượng Kép đời thường cho Bát Tự (Đợt 310).
+"""Chỉ mục hợp nhất Tầng 1 Cặp Hình Tượng Kép đời thường cho Bát Tự (Đợt 310, mở rộng Đợt 323).
 
-Gom 12 bảng dữ liệu Python (405 mục chuẩn hóa) theo một giao diện tra cứu chỉ-đọc:
+Gom 15 bảng dữ liệu Python (425 mục chuẩn hóa) theo một giao diện tra cứu chỉ-đọc:
 - `seasonal_imagery` (120 tổ hợp 10 Thiên Can × 12 tháng mùa sinh)
 - `seasonal_bridges` (120 cầu nối Chu Dịch × Đông Y nhịp sống)
 - `truong_sinh` (12 giai đoạn vòng Trường Sinh)
@@ -13,9 +13,12 @@ Gom 12 bảng dữ liệu Python (405 mục chuẩn hóa) theo một giao diện
 - `thien_can` (10 Thiên Can)
 - `ngu_hanh` (5 Ngũ Hành)
 - `ngu_hanh_relation` (10 quan hệ Sinh / Khắc)
+- `dung_than_role` (4 vai trò Dụng / Hỉ / Kỵ / Nhàn thần)
+- `dung_than_method` (5 phép cân bằng Dụng Thần)
+- `tue_van` (11 khái niệm chu kỳ & quan hệ Tuế–Vận)
 
 Lưu ý: 10 mục Cách cục (`CACH_CUC_DUAL_METAPHOR_VI`) đặt ở phía giao diện
-`client/webapp/src/lib/batTuPlainVi.js`, nâng tổng độ phủ toàn hệ thống lên 415 mục.
+`client/webapp/src/lib/batTuPlainVi.js`, nâng tổng độ phủ toàn hệ thống lên 435 mục.
 """
 
 from __future__ import annotations
@@ -25,6 +28,12 @@ from types import MappingProxyType
 from typing import Any
 
 from engine.bat_tu.chi_gio_plain import CHI_GIO_PLAIN_BY_BRANCH, chi_gio_plain_pair
+from engine.bat_tu.dung_than_plain import (
+    DUNG_THAN_METHOD_PLAIN,
+    DUNG_THAN_ROLE_PLAIN,
+    dung_than_method_plain_pair,
+    dung_than_role_plain_pair,
+)
 from engine.bat_tu.nap_am_plain import NAP_AM_PLAIN_BY_NAME, nap_am_plain_pair
 from engine.bat_tu.ngu_hanh_plain import (
     NGU_HANH_PLAIN,
@@ -44,6 +53,7 @@ from engine.bat_tu.thap_than_plain import (
 )
 from engine.bat_tu.tiet_khi_plain import TIET_KHI_PLAIN_BY_NAME, tiet_khi_plain_pair
 from engine.bat_tu.truong_sinh_plain import TRUONG_SINH_PLAIN_BY_PHASE, truong_sinh_plain_pair
+from engine.bat_tu.tue_van_plain import TUE_VAN_PLAIN, tue_van_plain_pair
 
 JS_CACH_CUC_CANONICAL_COUNT = 10
 
@@ -64,6 +74,9 @@ PLAIN_LAYER1_COUNTS: MappingProxyType[str, int] = MappingProxyType(
         "thien_can": len(THIEN_CAN_PLAIN),
         "ngu_hanh": len(NGU_HANH_PLAIN),
         "ngu_hanh_relation": len(NGU_HANH_RELATIONS),
+        "dung_than_role": len(DUNG_THAN_ROLE_PLAIN),
+        "dung_than_method": len(DUNG_THAN_METHOD_PLAIN),
+        "tue_van": len(TUE_VAN_PLAIN),
     }
 )
 
@@ -100,6 +113,9 @@ _LOOKUPS: MappingProxyType[str, Callable[[str, str | None], dict[str, Any] | Non
         "thien_can": lambda k, _: thien_can_plain_pair(k),
         "ngu_hanh": lambda k, _: ngu_hanh_plain_pair(k),
         "ngu_hanh_relation": lambda k, sec: ngu_hanh_relation(k, sec),
+        "dung_than_role": lambda k, _: dung_than_role_plain_pair(k),
+        "dung_than_method": lambda k, _: dung_than_method_plain_pair(k),
+        "tue_van": lambda k, _: tue_van_plain_pair(k),
     }
 )
 
