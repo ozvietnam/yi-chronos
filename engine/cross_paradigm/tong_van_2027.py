@@ -28,9 +28,12 @@ _FRAMING_NOTE_VI = (
 )
 
 _VERDICT_PLAIN_VI = {
-    "thuận": "nhịp năm có hành trùng với nhóm lực cần bồi đắp (dụng/hỉ thần)",
-    "nghịch": "nhịp năm có hành gây tải thêm (kỵ thần), hợp giảm nhịp và giữ biên an toàn",
+    "thuận": "nhịp năm mang hành dụng thần (nhóm lực cần bồi đắp chính)",
+    "thuận nhẹ": "nhịp năm mang hành hỉ thần (nhóm lực hỗ trợ nhẹ nhàng)",
+    "hỗn tạp": "nhịp năm có cả hành thuận lợi lẫn hành gây tải — hợp chọn lọc và đi từng bước",
     "thử thách": "nhịp năm có hành gây tải thêm (kỵ thần), hợp giảm nhịp và giữ biên an toàn",
+    "trung tính": "nhịp năm ở mức trung hòa, dễ chủ động điều chỉnh theo mục tiêu thực tế",
+    "nghịch": "nhịp năm có hành gây tải thêm (kỵ thần), hợp giảm nhịp và giữ biên an toàn",
     "bình": "nhịp năm ở mức trung hòa, dễ chủ động điều chỉnh theo mục tiêu thực tế",
 }
 
@@ -186,23 +189,25 @@ def build_tong_van_dinh_mui_2027(
 
     tz_birth = str(timezone or "Asia/Ho_Chi_Minh").strip() or "Asia/Ho_Chi_Minh"
     tz_now = doi_gio.mui_hien_tai(tz_birth)
-    resolved_mien = birth_mien if birth_mien is not None else province_mien(birth_province)
+    bdt_norm = doi_gio.norm_iso_z(birth_datetime_local)
+    mien_clean = str(birth_mien or "").strip().lower() or None
+    resolved_mien = mien_clean if mien_clean is not None else province_mien(birth_province)
     try:
-        dt_birth = _dt.fromisoformat(doi_gio.norm_iso_z(birth_datetime_local))
-        tz_hl = doi_gio.mui_theo_mien(dt_birth, tz_birth, resolved_mien)
+        dt_birth = _dt.fromisoformat(bdt_norm)
+        tz_hl = doi_gio.mui_theo_mien(dt_birth, tz_birth, resolved_mien) if dt_birth.tzinfo is None else tz_birth
     except ValueError:
         tz_hl = tz_birth
     bt_2027 = _build_battu_2027(
-        birth_datetime_local=birth_datetime_local,
+        birth_datetime_local=bdt_norm,
         gender=gender,
         tz_birth=tz_birth,
         tz_now=tz_now,
         birth_province=birth_province,
         birth_longitude=birth_longitude,
-        birth_mien=birth_mien,
+        birth_mien=mien_clean,
     )
     hl_2027 = _build_ha_lac_2027(
-        birth_datetime_local=birth_datetime_local,
+        birth_datetime_local=bdt_norm,
         gender=gender,
         tz_name=tz_hl,
     )

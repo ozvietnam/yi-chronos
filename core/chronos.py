@@ -90,7 +90,7 @@ class ChronosState(BaseModel):
 def parse_local_datetime(value: str | None, tz_name: str) -> datetime:
     if value is None:
         return datetime.now(ZoneInfo(doi_gio.mui_hien_tai(tz_name))).replace(microsecond=0)
-    parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    parsed = datetime.fromisoformat(doi_gio.norm_iso_z(value))
     zone = ZoneInfo(doi_gio.mui_dung(parsed, tz_name))
     if parsed.tzinfo is None:
         return parsed.replace(tzinfo=zone)

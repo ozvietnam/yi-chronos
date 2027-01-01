@@ -119,3 +119,37 @@ def test_tong_van_2027_thu_thach_label_and_birth_mien_ha_lac() -> None:
     )
     assert r_1990["bat_tu"]["verdict"] == "thử thách"
     assert "kỵ thần" in r_1990["bat_tu"]["verdict_label_vi"]
+
+
+def test_tong_van_2027_all_verdicts_and_lowercase_z() -> None:
+    from engine.cross_paradigm.tong_van_2027 import _VERDICT_PLAIN_VI
+
+    for code in ("thuận", "thuận nhẹ", "hỗn tạp", "thử thách", "trung tính"):
+        assert code in _VERDICT_PLAIN_VI
+
+    # 1968-06-15T07:15 Etc/GMT-8 mang verdict="thuận nhẹ" phải in đúng "hỉ thần" (không rơi về "trung hòa")
+    r68 = build_tong_van_dinh_mui_2027(
+        birth_datetime_local="1968-06-15T07:15",
+        gender="nam",
+        timezone="Etc/GMT-8",
+    )
+    assert r68["bat_tu"]["verdict"] == "thuận nhẹ"
+    assert "hỉ thần" in r68["bat_tu"]["verdict_label_vi"]
+
+    # Hậu tố z thường không văng ValueError giữa Bát Tự & Hà Lạc
+    rz = build_tong_van_dinh_mui_2027(
+        birth_datetime_local="1970-06-15T00:00:00z",
+        gender="nam",
+        timezone="Asia/Ho_Chi_Minh",
+    )
+    assert rz["ha_lac"]["tien_thien_quai"]
+
+    # birth_mien="" kèm birth_province="Ho Chi Minh" phải fallback đúng về miền Nam (Nhu)
+    r_empty = build_tong_van_dinh_mui_2027(
+        birth_datetime_local="1970-06-15T07:00:00",
+        gender="nam",
+        timezone="Asia/Ho_Chi_Minh",
+        birth_province="Ho Chi Minh",
+        birth_mien="",
+    )
+    assert r_empty["ha_lac"]["tien_thien_quai"] == "Nhu"
