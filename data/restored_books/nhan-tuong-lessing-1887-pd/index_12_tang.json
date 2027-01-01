@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-lessing-1887-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ G. E. Lessing · Laocoon (Boston: Roberts Brothers, 1887) về sự tiết chế tôn trọng, giới hạn một khoảnh khắc của ảnh tĩnh, lỗi cố định hóa cảm xúc thoáng qua, ranh giới hữu hình–vô hình và vai trò quyết định của chuỗi thời gian.",
+  "monographs": [
+    {
+      "slug": "ls-01-de-lai-khoang-lang-ton-trong-cho-noi-niem-sau-kin",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Họa sĩ vẽ mỗi người nhìn mang nét buồn vừa độ, nhưng che nhẹ gương mặt người cha đang mang nỗi đau sâu nhất",
+      "title_zh": "Laocoon (ed. 1887) · Ch. II",
+      "primary_source_url": "https://archive.org/details/laocoonessayupon00lessrich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "gives to the countenance of every spectator, a fitting degree of sadness, but veils the face of the father",
+      "summary_vi": "Bài học tinh tế nhân văn từ nghệ thuật cổ Hy Lạp: có những nỗi niềm sâu kín không thể và không nên phơi bày hay đóng nhãn thô bạo qua một tấm ảnh. Đọc tướng luôn biết dừng lại đúng chỗ tôn trọng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu lý thuyết nghệ thuật phạm vi công cộng (G. E. Lessing, Ellen Frothingham dịch, Boston: Roberts Brothers, 1887, Internet Archive). Chỉ dùng để lý giải giới hạn căn bản của mọi bức ảnh tĩnh (chỉ chụp một khoảnh khắc không gian, không thấy được động cơ vô hình hay chuỗi hành động theo thời gian) — không thay thế chẩn đoán y khoa hay đoán mệnh. Biết dừng lại trước đời sống riêng tư là nguyên tắc đạo đức cốt lõi.",
+      "author_context": {
+        "era_vi": "Ấn bản dịch Anh Boston: Roberts Brothers, 1887 (bản quyền 1873; nguyên tác Đức 1766)",
+        "authors_vi": "Gotthold Ephraim Lessing (1887 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Mọi hình ảnh tĩnh chỉ giữ được một khoảnh khắc duy nhất của tự nhiên luôn biến đổi; kéo dài một cơn xúc động thoáng qua thành bản chất cố định là đi ngược tự nhiên; tấm hình phẳng không thể phân tách điều hữu hình với động cơ vô hình bên trong; không gian là phạm vi của ảnh tĩnh, còn chuỗi thời gian là phạm vi của lời nói và hành động sống động.",
+        "polemical_target_vi": "Đóng băng một khoảnh khắc chụp vội thành lời phán tính cách trọn đời, tin rằng nhìn bề mặt là thấy trọn ý định bên trong và bỏ qua chuỗi hành vi theo thời gian."
+      }
+    },
+    {
+      "slug": "ls-02-anh-tinh-chi-chup-mot-khoanh-khac-cua-tu-nhien-luon-doi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Người vẽ chỉ có thể dùng đúng một khoảnh khắc đơn lẻ của tự nhiên luôn biến đổi không ngừng, từ một góc nhìn duy nhất",
+      "title_zh": "Laocoon (ed. 1887) · Ch. III",
+      "primary_source_url": "https://archive.org/details/laocoonessayupon00lessrich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Since the artist can use but a single moment of ever-changing nature, and the painter must further confine his study of this one moment to a single point of view",
+      "summary_vi": "Câu tuyên ngôn khoa học nhất về giới hạn của ảnh chụp! Ngay cả một bức ảnh sắc nét nhất vẫn chỉ khóa lại 1 tích tắc + 1 góc nhìn + 1 kiểu ánh sáng giữa một con người đang biến chuyển từng giây.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu lý thuyết nghệ thuật phạm vi công cộng (G. E. Lessing, Ellen Frothingham dịch, Boston: Roberts Brothers, 1887, Internet Archive). Chỉ dùng để lý giải giới hạn căn bản của mọi bức ảnh tĩnh (chỉ chụp một khoảnh khắc không gian, không thấy được động cơ vô hình hay chuỗi hành động theo thời gian) — không thay thế chẩn đoán y khoa hay đoán mệnh. Không bao giờ đánh giá cả con người từ một tấm ảnh chụp đơn lẻ.",
+      "author_context": {
+        "era_vi": "Ấn bản dịch Anh Boston: Roberts Brothers, 1887 (bản quyền 1873; nguyên tác Đức 1766)",
+        "authors_vi": "Gotthold Ephraim Lessing (1887 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Mọi hình ảnh tĩnh chỉ giữ được một khoảnh khắc duy nhất của tự nhiên luôn biến đổi; kéo dài một cơn xúc động thoáng qua thành bản chất cố định là đi ngược tự nhiên; tấm hình phẳng không thể phân tách điều hữu hình với động cơ vô hình bên trong; không gian là phạm vi của ảnh tĩnh, còn chuỗi thời gian là phạm vi của lời nói và hành động sống động.",
+        "polemical_target_vi": "Đóng băng một khoảnh khắc chụp vội thành lời phán tính cách trọn đời, tin rằng nhìn bề mặt là thấy trọn ý định bên trong và bỏ qua chuỗi hành vi theo thời gian."
+      }
+    },
+    {
+      "slug": "ls-03-dong-bang-cam-xuc-thoang-qua-la-di-nguoc-tu-nhien",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Gắn cho cơn xúc động thoáng qua một độ bền vĩnh viễn là điều đi ngược lại hoàn toàn quy luật tự nhiên",
+      "title_zh": "Laocoon (ed. 1887) · Ch. III",
+      "primary_source_url": "https://archive.org/details/laocoonessayupon00lessrich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "giving to this transient access of passion a duration that outrages nature.",
+      "summary_vi": "Đúng 100% với bản lĩnh lớn vs nét giận thoáng qua (Lương Huệ Vương Hạ #171): một giây cau mày vì nắng chói hay mệt ngủ mà bị gán thành “tính cách khó gần” chính là sai lầm cố định hóa điều tạm thời!",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu lý thuyết nghệ thuật phạm vi công cộng (G. E. Lessing, Ellen Frothingham dịch, Boston: Roberts Brothers, 1887, Internet Archive). Chỉ dùng để lý giải giới hạn căn bản của mọi bức ảnh tĩnh (chỉ chụp một khoảnh khắc không gian, không thấy được động cơ vô hình hay chuỗi hành động theo thời gian) — không thay thế chẩn đoán y khoa hay đoán mệnh. Phân biệt rạch ròi giữa nét mặt lúc đó và tính cách lâu dài.",
+      "author_context": {
+        "era_vi": "Ấn bản dịch Anh Boston: Roberts Brothers, 1887 (bản quyền 1873; nguyên tác Đức 1766)",
+        "authors_vi": "Gotthold Ephraim Lessing (1887 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Mọi hình ảnh tĩnh chỉ giữ được một khoảnh khắc duy nhất của tự nhiên luôn biến đổi; kéo dài một cơn xúc động thoáng qua thành bản chất cố định là đi ngược tự nhiên; tấm hình phẳng không thể phân tách điều hữu hình với động cơ vô hình bên trong; không gian là phạm vi của ảnh tĩnh, còn chuỗi thời gian là phạm vi của lời nói và hành động sống động.",
+        "polemical_target_vi": "Đóng băng một khoảnh khắc chụp vội thành lời phán tính cách trọn đời, tin rằng nhìn bề mặt là thấy trọn ý định bên trong và bỏ qua chuỗi hành vi theo thời gian."
+      }
+    },
+    {
+      "slug": "ls-04-tam-anh-phang-khong-tach-duoc-dieu-huu-hinh-va-vo-hinh",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Ranh giới giữa điều hữu hình và điều vô hình không thể thể hiện trên mặt phẳng nơi mọi thứ đều hiện ra cùng một kiểu",
+      "title_zh": "Laocoon (ed. 1887) · Ch. XII",
+      "primary_source_url": "https://archive.org/details/laocoonessayupon00lessrich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "This distinction cannot be made on canvas, where every thing is visible, and visible in precisely the same way.",
+      "summary_vi": "Mọi pixel trên ảnh đều phẳng ngang nhau — máy móc hay mắt người không hề nhìn thấy trực tiếp động cơ, nỗi lo hay lòng tốt vô hình bên sau gương mặt. Đó là lý do Hình tĩnh luôn đứng thấp nhất trong thứ bậc.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu lý thuyết nghệ thuật phạm vi công cộng (G. E. Lessing, Ellen Frothingham dịch, Boston: Roberts Brothers, 1887, Internet Archive). Chỉ dùng để lý giải giới hạn căn bản của mọi bức ảnh tĩnh (chỉ chụp một khoảnh khắc không gian, không thấy được động cơ vô hình hay chuỗi hành động theo thời gian) — không thay thế chẩn đoán y khoa hay đoán mệnh. Mọi suy diễn động cơ từ ảnh tĩnh đều thiếu dữ kiện nền tảng.",
+      "author_context": {
+        "era_vi": "Ấn bản dịch Anh Boston: Roberts Brothers, 1887 (bản quyền 1873; nguyên tác Đức 1766)",
+        "authors_vi": "Gotthold Ephraim Lessing (1887 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Mọi hình ảnh tĩnh chỉ giữ được một khoảnh khắc duy nhất của tự nhiên luôn biến đổi; kéo dài một cơn xúc động thoáng qua thành bản chất cố định là đi ngược tự nhiên; tấm hình phẳng không thể phân tách điều hữu hình với động cơ vô hình bên trong; không gian là phạm vi của ảnh tĩnh, còn chuỗi thời gian là phạm vi của lời nói và hành động sống động.",
+        "polemical_target_vi": "Đóng băng một khoảnh khắc chụp vội thành lời phán tính cách trọn đời, tin rằng nhìn bề mặt là thấy trọn ý định bên trong và bỏ qua chuỗi hành vi theo thời gian."
+      }
+    },
+    {
+      "slug": "ls-05-hieu-mot-su-vat-trong-khong-gian-doi-hoi-nhin-nhieu-mat",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Để hình dung rõ một sự vật nằm trong không gian, ta cần ghép dần từng góc cạnh chứ không thể vội kết luận",
+      "title_zh": "Laocoon (ed. 1887) · Ch. XVII",
+      "primary_source_url": "https://archive.org/details/laocoonessayupon00lessrich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "How do we obtain a clear idea of a thing in space ?",
+      "summary_vi": "Ngay cả với vật thể đứng yên trong không gian, ta còn cần kiên nhẫn đối chiếu nhiều mặt — huống chi một con người sống động biết suy nghĩ và thay đổi! Song nhịp cùng 然後察之 (Mạnh Tử #171).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu lý thuyết nghệ thuật phạm vi công cộng (G. E. Lessing, Ellen Frothingham dịch, Boston: Roberts Brothers, 1887, Internet Archive). Chỉ dùng để lý giải giới hạn căn bản của mọi bức ảnh tĩnh (chỉ chụp một khoảnh khắc không gian, không thấy được động cơ vô hình hay chuỗi hành động theo thời gian) — không thay thế chẩn đoán y khoa hay đoán mệnh. Đa chiều và kiên nhẫn luôn chính xác hơn ấn tượng tức thời.",
+      "author_context": {
+        "era_vi": "Ấn bản dịch Anh Boston: Roberts Brothers, 1887 (bản quyền 1873; nguyên tác Đức 1766)",
+        "authors_vi": "Gotthold Ephraim Lessing (1887 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Mọi hình ảnh tĩnh chỉ giữ được một khoảnh khắc duy nhất của tự nhiên luôn biến đổi; kéo dài một cơn xúc động thoáng qua thành bản chất cố định là đi ngược tự nhiên; tấm hình phẳng không thể phân tách điều hữu hình với động cơ vô hình bên trong; không gian là phạm vi của ảnh tĩnh, còn chuỗi thời gian là phạm vi của lời nói và hành động sống động.",
+        "polemical_target_vi": "Đóng băng một khoảnh khắc chụp vội thành lời phán tính cách trọn đời, tin rằng nhìn bề mặt là thấy trọn ý định bên trong và bỏ qua chuỗi hành vi theo thời gian."
+      }
+    },
+    {
+      "slug": "ls-06-chuoi-thoi-gian-thuoc-ve-loi-noi-va-hanh-dong-song-dong",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Chuỗi tiếp nối trong thời gian là miền của ngôn từ và hành động sống động, còn sự song song trong không gian thuộc về hình ảnh",
+      "title_zh": "Laocoon (ed. 1887) · Ch. XVIII",
+      "primary_source_url": "https://archive.org/details/laocoonessayupon00lessrich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "succession in time is the province of the poet, co-existence in space that of",
+      "summary_vi": "Khép trọn cặp #86 (172/172 ấn phẩm!) bằng công thức kinh điển của Viện: Không gian tĩnh = Hình; Thời gian sống động (giọng nói, nhịp thở, việc làm lặp lại) = Khí · Thần · Tâm! Chỉ khi đọc cả chuỗi thời gian ta mới thật sự hiểu người.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu lý thuyết nghệ thuật phạm vi công cộng (G. E. Lessing, Ellen Frothingham dịch, Boston: Roberts Brothers, 1887, Internet Archive). Chỉ dùng để lý giải giới hạn căn bản của mọi bức ảnh tĩnh (chỉ chụp một khoảnh khắc không gian, không thấy được động cơ vô hình hay chuỗi hành động theo thời gian) — không thay thế chẩn đoán y khoa hay đoán mệnh. Tư liệu mỹ học để tự phản tư; không thay thế y khoa hay đoán mệnh.",
+      "author_context": {
+        "era_vi": "Ấn bản dịch Anh Boston: Roberts Brothers, 1887 (bản quyền 1873; nguyên tác Đức 1766)",
+        "authors_vi": "Gotthold Ephraim Lessing (1887 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Mọi hình ảnh tĩnh chỉ giữ được một khoảnh khắc duy nhất của tự nhiên luôn biến đổi; kéo dài một cơn xúc động thoáng qua thành bản chất cố định là đi ngược tự nhiên; tấm hình phẳng không thể phân tách điều hữu hình với động cơ vô hình bên trong; không gian là phạm vi của ảnh tĩnh, còn chuỗi thời gian là phạm vi của lời nói và hành động sống động.",
+        "polemical_target_vi": "Đóng băng một khoảnh khắc chụp vội thành lời phán tính cách trọn đời, tin rằng nhìn bề mặt là thấy trọn ý định bên trong và bỏ qua chuỗi hành vi theo thời gian."
+      }
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-manh-tu-luong-hue-vuong-ha-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Mạnh Tử · Lương Huệ Vương Hạ (zh.wikisource.org, revid=2636980) về đồng cảm, bản lĩnh bình tĩnh, kiểm chứng trước lời đồn số đông, cử chỉ né tránh nhất thời, tôn trọng chuyên môn và chăm sóc người yếu thế.",
+  "monographs": [
+    {
+      "slug": "lhw2-01-biet-dong-cam-voi-niem-vui-va-noi-lo-nguoi-khac",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Người biết vui cùng niềm vui của mọi người, lo cùng nỗi lo của mọi người thì tự nhiên tạo dựng được lòng tin",
+      "title_zh": "梁惠王下 · 樂民之樂者，民亦樂其樂",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=孟子/梁惠王下&oldid=2636980",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "樂民之樂者，民亦樂其樂",
+      "summary_vi": "Một câu văn ấm áp về Thần thái lắng nghe: sự đồng cảm thật không nằm ở nụ cười xã giao, mà ở việc thật sự chia sẻ cảm xúc và gánh vác khó khăn cùng người bên cạnh.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Mạnh Tử · Lương Huệ Vương Hạ, zh.wikisource.org). Chỉ dùng để tự quán sát lòng đồng cảm rộng mở, dũng khí bình tĩnh, nguyên tắc kiểm chứng trước lời đồn số đông, tôn trọng chuyên môn và tránh lảng tránh câu hỏi thật — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Lòng đồng cảm thật biểu lộ qua chuỗi hành động chứ không chỉ một tấm ảnh cười.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Mạnh Kha, zh.wikisource.org, revid=2636980)",
+        "authors_vi": "Mạnh Tử · Lương Huệ Vương Hạ (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Đặt niềm vui và nỗi lo chung với mọi người lên trên sự ích kỷ; bỏ cái dũng nóng nảy bề ngoài để giữ dũng khí điềm tĩnh bảo vệ điều đúng; không tin ngay lời khen chê số đông mà phải tự quan sát kiểm chứng; tôn trọng người có chuyên môn; biết nhận thẳng vấn đề thay vì nhìn sang chỗ khác lảng tránh.",
+        "polemical_target_vi": "Phán đoán theo tin đồn số đông chưa kiểm chứng, thể hiện mạnh mẽ bằng vẻ nóng nảy nhất thời, lảng tránh sự thật và tự ý bác bỏ chuyên môn đã rèn luyện."
+      }
+    },
+    {
+      "slug": "lhw2-02-bo-dung-khi-nong-nay-giu-ban-linh-vung-vang",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Đừng chuộng cái dũng nóng nảy chỉ biết trừng mắt nắm kiếm — hãy nuôi bản lĩnh lớn biết giữ bình an cho cộng đồng",
+      "title_zh": "梁惠王下 · 王請無好小勇",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=孟子/梁惠王下&oldid=2636980",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "王請無好小勇",
+      "summary_vi": "Gặp gỡ tuyệt đẹp với Lessing (1887) (#172): vẻ dữ dằn, gồng cơ mặt nhất thời (疾視) chỉ là cái bùng nổ thoáng qua, chẳng bao giờ bằng vẻ điềm tĩnh vững vàng mang lại cảm giác an toàn cho mọi người.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Mạnh Tử · Lương Huệ Vương Hạ, zh.wikisource.org). Chỉ dùng để tự quán sát lòng đồng cảm rộng mở, dũng khí bình tĩnh, nguyên tắc kiểm chứng trước lời đồn số đông, tôn trọng chuyên môn và tránh lảng tránh câu hỏi thật — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Phân biệt rõ biểu cảm nóng nảy nhất thời với bản lĩnh lâu dài.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Mạnh Kha, zh.wikisource.org, revid=2636980)",
+        "authors_vi": "Mạnh Tử · Lương Huệ Vương Hạ (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Đặt niềm vui và nỗi lo chung với mọi người lên trên sự ích kỷ; bỏ cái dũng nóng nảy bề ngoài để giữ dũng khí điềm tĩnh bảo vệ điều đúng; không tin ngay lời khen chê số đông mà phải tự quan sát kiểm chứng; tôn trọng người có chuyên môn; biết nhận thẳng vấn đề thay vì nhìn sang chỗ khác lảng tránh.",
+        "polemical_target_vi": "Phán đoán theo tin đồn số đông chưa kiểm chứng, thể hiện mạnh mẽ bằng vẻ nóng nảy nhất thời, lảng tránh sự thật và tự ý bác bỏ chuyên môn đã rèn luyện."
+      }
+    },
+    {
+      "slug": "lhw2-03-nghe-loi-khen-che-so-dong-van-phai-tu-kiem-chung",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Cả xóm khen giỏi chưa vội tin, nhiều người chê dở chưa vội bỏ — phải tự quan sát kiểm chứng thật rồi mới quyết định",
+      "title_zh": "梁惠王下 · 左右皆曰賢，未可也；諸大夫皆曰賢，未可也",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=孟子/梁惠王下&oldid=2636980",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "左右皆曰賢，未可也；諸大夫皆曰賢，未可也",
+      "summary_vi": "Đoạn văn vàng ròng của tư duy kiểm chứng: trước mọi tin đồn, lời bình phẩm ngoại hình hay đánh giá vội từ số đông, hãy giữ đúng nhịp: nghe — quan sát kỹ qua thời gian (然後察之) — rồi mới nhận định.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Mạnh Tử · Lương Huệ Vương Hạ, zh.wikisource.org). Chỉ dùng để tự quán sát lòng đồng cảm rộng mở, dũng khí bình tĩnh, nguyên tắc kiểm chứng trước lời đồn số đông, tôn trọng chuyên môn và tránh lảng tránh câu hỏi thật — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tin đồn hay một lát cắt bề mặt không bao giờ thay thế được quan sát dài hạn.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Mạnh Kha, zh.wikisource.org, revid=2636980)",
+        "authors_vi": "Mạnh Tử · Lương Huệ Vương Hạ (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Đặt niềm vui và nỗi lo chung với mọi người lên trên sự ích kỷ; bỏ cái dũng nóng nảy bề ngoài để giữ dũng khí điềm tĩnh bảo vệ điều đúng; không tin ngay lời khen chê số đông mà phải tự quan sát kiểm chứng; tôn trọng người có chuyên môn; biết nhận thẳng vấn đề thay vì nhìn sang chỗ khác lảng tránh.",
+        "polemical_target_vi": "Phán đoán theo tin đồn số đông chưa kiểm chứng, thể hiện mạnh mẽ bằng vẻ nóng nảy nhất thời, lảng tránh sự thật và tự ý bác bỏ chuyên môn đã rèn luyện."
+      }
+    },
+    {
+      "slug": "lhw2-04-dung-lam-ngo-nhin-sang-ben-khi-can-doi-dien",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Khi nghe chạm tới đúng vấn đề mình đang né tránh, vua liền quay nhìn sang hai bên rồi nói sang chuyện khác",
+      "title_zh": "梁惠王下 · 王顧左右而言他",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=孟子/梁惠王下&oldid=2636980",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "王顧左右而言他",
+      "summary_vi": "Câu thành ngữ kinh điển về cử chỉ trong thời gian (cố tả hữu nhi ngôn tha): chính nhịp chuyển hướng ánh mắt và lời đáp lúc khó xử mới tiết lộ nhiều hơn cả trăm đường nét tĩnh — đúng trục thời gian của Lessing (1887) (#172)!",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Mạnh Tử · Lương Huệ Vương Hạ, zh.wikisource.org). Chỉ dùng để tự quán sát lòng đồng cảm rộng mở, dũng khí bình tĩnh, nguyên tắc kiểm chứng trước lời đồn số đông, tôn trọng chuyên môn và tránh lảng tránh câu hỏi thật — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Cử chỉ nhất thời chỉ phản ánh sự bối rối lúc đó, không suy diễn gian dối cố hữu.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Mạnh Kha, zh.wikisource.org, revid=2636980)",
+        "authors_vi": "Mạnh Tử · Lương Huệ Vương Hạ (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Đặt niềm vui và nỗi lo chung với mọi người lên trên sự ích kỷ; bỏ cái dũng nóng nảy bề ngoài để giữ dũng khí điềm tĩnh bảo vệ điều đúng; không tin ngay lời khen chê số đông mà phải tự quan sát kiểm chứng; tôn trọng người có chuyên môn; biết nhận thẳng vấn đề thay vì nhìn sang chỗ khác lảng tránh.",
+        "polemical_target_vi": "Phán đoán theo tin đồn số đông chưa kiểm chứng, thể hiện mạnh mẽ bằng vẻ nóng nảy nhất thời, lảng tránh sự thật và tự ý bác bỏ chuyên môn đã rèn luyện."
+      }
+    },
+    {
+      "slug": "lhw2-05-ton-trong-nguoi-co-chuyen-mon-thuc-su",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Có viên ngọc thô quý thì giao cho người thợ ngọc giũa mài, chớ tự ý bắt họ bỏ hết nghề đã học mà làm theo cảm tính",
+      "title_zh": "梁惠王下 · 必使玉人雕琢之",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=孟子/梁惠王下&oldid=2636980",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "必使玉人雕琢之",
+      "summary_vi": "Lời nhắc giữ ranh giới chuyên môn rõ ràng: chuyện sức khỏe thể chất phải hỏi bác sĩ, chuyện tâm lý tìm chuyên gia trị liệu. Công cụ tự quán sát chỉ nên giữ đúng vai trò gợi mở nhẹ nhàng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Mạnh Tử · Lương Huệ Vương Hạ, zh.wikisource.org). Chỉ dùng để tự quán sát lòng đồng cảm rộng mở, dũng khí bình tĩnh, nguyên tắc kiểm chứng trước lời đồn số đông, tôn trọng chuyên môn và tránh lảng tránh câu hỏi thật — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tuyệt đối không dùng nhận xét tướng mạo thay cho chẩn đoán y khoa.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Mạnh Kha, zh.wikisource.org, revid=2636980)",
+        "authors_vi": "Mạnh Tử · Lương Huệ Vương Hạ (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Đặt niềm vui và nỗi lo chung với mọi người lên trên sự ích kỷ; bỏ cái dũng nóng nảy bề ngoài để giữ dũng khí điềm tĩnh bảo vệ điều đúng; không tin ngay lời khen chê số đông mà phải tự quan sát kiểm chứng; tôn trọng người có chuyên môn; biết nhận thẳng vấn đề thay vì nhìn sang chỗ khác lảng tránh.",
+        "polemical_target_vi": "Phán đoán theo tin đồn số đông chưa kiểm chứng, thể hiện mạnh mẽ bằng vẻ nóng nảy nhất thời, lảng tránh sự thật và tự ý bác bỏ chuyên môn đã rèn luyện."
+      }
+    },
+    {
+      "slug": "lhw2-06-cham-soc-nguoi-yeu-the-truoc-het",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Bốn nhóm người neo đơn, thiếu điểm tựa luôn là những người cần được ưu tiên sẻ chia và bảo vệ trước tiên",
+      "title_zh": "梁惠王下 · 老而無妻曰鰥，老而無夫曰寡，老而無子曰獨，幼而無父曰孤",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=孟子/梁惠王下&oldid=2636980",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "老而無妻曰鰥，老而無夫曰寡，老而無子曰獨，幼而無父曰孤",
+      "summary_vi": "Khép trọn cặp #86 (172/172 ấn phẩm!) bằng tiêu chuẩn đạo đức cao nhất: đọc tướng chẳng bao giờ để chê bai người yếu thế, mà để hiểu nỗi nhọc nhằn hữu hình lẫn vô hình (Lessing, Ch. XII #172) và sống tử tế hơn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Mạnh Tử · Lương Huệ Vương Hạ, zh.wikisource.org). Chỉ dùng để tự quán sát lòng đồng cảm rộng mở, dũng khí bình tĩnh, nguyên tắc kiểm chứng trước lời đồn số đông, tôn trọng chuyên môn và tránh lảng tránh câu hỏi thật — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu triết học cổ để tự phản tư; không thay thế y khoa hay đoán mệnh.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Mạnh Kha, zh.wikisource.org, revid=2636980)",
+        "authors_vi": "Mạnh Tử · Lương Huệ Vương Hạ (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Đặt niềm vui và nỗi lo chung với mọi người lên trên sự ích kỷ; bỏ cái dũng nóng nảy bề ngoài để giữ dũng khí điềm tĩnh bảo vệ điều đúng; không tin ngay lời khen chê số đông mà phải tự quan sát kiểm chứng; tôn trọng người có chuyên môn; biết nhận thẳng vấn đề thay vì nhìn sang chỗ khác lảng tránh.",
+        "polemical_target_vi": "Phán đoán theo tin đồn số đông chưa kiểm chứng, thể hiện mạnh mẽ bằng vẻ nóng nảy nhất thời, lảng tránh sự thật và tự ý bác bỏ chuyên môn đã rèn luyện."
+      }
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-// Danh mục tường minh 170 ấn phẩm PDF cổ điển công cộng (85 Á Đông · 85 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
+// Danh mục tường minh 172 ấn phẩm PDF cổ điển công cộng (86 Á Đông · 86 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
 export const PDF_CATALOG = [
   {
     "id": "nhan-tuong-linh-khu-ngu-sac-pd",
@@ -1019,5 +1019,17 @@ export const PDF_CATALOG = [
     "tradition": "tay",
     "title": "Edmund Burke · Cao Cả & Êm Đẹp (1823)",
     "sub": "8 tr A5 · Nếp ứng xử định hình nét mặt, ánh mắt & giọng êm"
+  },
+  {
+    "id": "nhan-tuong-manh-tu-luong-hue-vuong-ha-pd",
+    "tradition": "dong",
+    "title": "Mạnh Tử · Lương Huệ Vương Hạ",
+    "sub": "8 tr A5 · Đồng cảm, bản lĩnh lớn & kiểm chứng lời đồn"
+  },
+  {
+    "id": "nhan-tuong-lessing-1887-pd",
+    "tradition": "tay",
+    "title": "Lessing · Laocoon (1887)",
+    "sub": "8 tr A5 · Giới hạn ảnh tĩnh, cảm xúc tạm & chuỗi thời gian"
   }
 ];
