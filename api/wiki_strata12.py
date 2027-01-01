@@ -133,19 +133,29 @@ _BOUNDED_INTERNAL_REPLACEMENTS: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"\bW2-07\b"), "khảo sát lịch sử"),
     (re.compile(r"\bCEO Anh Thắng\b"), ""),
     (re.compile(r"\bĐèn Đỏ\b"), "câu cần rà soát"),
+)
+_DUNG_THAN_GUARD_REPLACEMENTS: tuple[tuple[re.Pattern[str], str], ...] = (
     (
-        re.compile(
-            r"Khi chạm biên cực vượng\s*\([^)]*\),\s*nêu song song hai nhà và\s*KHÔNG tự ý đổi dụng thần[^.;]*[.;]?\s*",
-            re.IGNORECASE,
-        ),
-        "Khi chạm biên cực vượng, nên đọc song song hai góc nhìn tham chiếu.",
-    ),
-    (
-        re.compile(r"Khi chạm biên ngoại lệ,\s*KHÔNG tự ý đổi dụng thần[^.;]*[.;]?\s*", re.IGNORECASE),
+        re.compile(r"\(\s*(?:trong mọi trường hợp\s*)?KHÔNG tự(?: ý)? đổi dụng thần[^.;)]*\)", re.IGNORECASE),
         "",
     ),
     (
-        re.compile(r"(?:trong mọi trường hợp\s*)?KHÔNG tự ý đổi dụng thần[^.;]*[.;]?\s*", re.IGNORECASE),
+        re.compile(
+            r"Khi chạm biên cực vượng\s*\([^)]*\),\s*nêu song song hai nhà và\s*KHÔNG tự(?: ý)? đổi dụng thần[^.;()]*",
+            re.IGNORECASE,
+        ),
+        "Khi chạm biên cực vượng, nên đọc song song hai góc nhìn tham chiếu",
+    ),
+    (
+        re.compile(r"\s*Khi chạm biên ngoại lệ,\s*KHÔNG tự(?: ý)? đổi dụng thần[^.;()]*[.;]?\s*", re.IGNORECASE),
+        " ",
+    ),
+    (
+        re.compile(r"[,;]\s*(?:trong mọi trường hợp\s*)?KHÔNG tự(?: ý)? đổi dụng thần[^.;()]*", re.IGNORECASE),
+        "",
+    ),
+    (
+        re.compile(r"(?:trong mọi trường hợp\s*)?không tự\s+(?:ý\s+)?đổi dụng thần[^.;()]*(?:\(\s*ADR-\d+\s*\)\s*)?(?:và\s+)?", re.IGNORECASE),
         "",
     ),
 )
@@ -326,6 +336,9 @@ def _clean_public_overview_text(text: str) -> str:
             s = s.replace(old, new)
     for pat, repl in _BOUNDED_INTERNAL_REPLACEMENTS:
         s = pat.sub(repl, s)
+    if "dụng thần" in s.casefold():
+        for pat, repl in _DUNG_THAN_GUARD_REPLACEMENTS:
+            s = pat.sub(repl, s)
     s = _INTERNAL_CODE_TOKEN_RE.sub(lambda m: _INTERNAL_CODE_TOKEN_VI[m.group(0)], s)
     s = _ADR_INLINE_RE.sub("theo chuẩn đa trường phái", s)
     s = _ADR_REF_RE.sub("", s)
