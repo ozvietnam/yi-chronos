@@ -277,7 +277,7 @@ function toggleExpand(age) {
 }
 
 .sr-detail ul { list-style: none; margin: 0; padding: 0; }
-.sr-detail .bodies { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 2px; }
+.sr-detail .bodies { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 2px; }
 
 .sr-detail .bodies li {
   display: grid; grid-template-columns: minmax(108px, auto) 1fr 50px 20px;

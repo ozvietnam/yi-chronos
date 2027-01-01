@@ -511,7 +511,7 @@ const summaryByLucThan = computed(() => {
   border-left: 3px solid var(--read-rule);
   background: var(--read-bg-soft);
 }
-.lh-dual-kicker {
+.lh-dual-imagery .lh-dual-kicker {
   margin: 0 0 6px;
   font-size: 11.5px;
   font-weight: 700;
