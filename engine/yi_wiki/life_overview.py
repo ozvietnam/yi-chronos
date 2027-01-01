@@ -55,7 +55,7 @@ CAREER_BY_HANH = {
 
 # Sức khoẻ theo hành
 HEALTH_BY_HANH = {
-    "Mộc": "Gan, mật, mắt, gân — cẩn thận stress kéo dài, tức giận",
+    "Mộc": "Gan, mật, mắt, gân — cẩn thận căng thẳng kéo dài, tức giận",
     "Hoả": "Tim, ruột non, mạch máu — tránh quá sức và căng thẳng kéo dài",
     "Thổ": "Tì, vị, dạ dày, da — ăn uống ổn định, tránh ẩm ướt",
     "Kim": "Phổi, đại tràng, da, mũi — không khí trong lành, tránh hút thuốc",

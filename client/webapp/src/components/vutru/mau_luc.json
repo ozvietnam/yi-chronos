@@ -2001,8 +2001,8 @@
     }
    ],
    "nguon": {
-    "thien_van": "JPL DE440s, tính bằng skyfield",
-    "lich": "sxtwl (lịch thiên văn Thọ Tinh)",
+    "thien_van": "bảng lịch thiên văn JPL DE440s",
+    "lich": "lịch thiên văn Thọ Tinh",
     "sach_que_thang": "Chu Dịch (bản cổ văn đối chiếu)"
    }
   },
@@ -4079,8 +4079,8 @@
     }
    ],
    "nguon": {
-    "thien_van": "JPL DE440s, tính bằng skyfield",
-    "lich": "sxtwl (lịch thiên văn Thọ Tinh)",
+    "thien_van": "bảng lịch thiên văn JPL DE440s",
+    "lich": "lịch thiên văn Thọ Tinh",
     "sach_que_thang": "Chu Dịch (bản cổ văn đối chiếu)"
    }
   },

@@ -478,7 +478,7 @@ def khop(yc: dict, la: dict, sao_chinh: str | None = None, chi_goc: int | None =
         return KHONG_KHOP, "câu dành cho người cung Mệnh không có sao chính"
     goc = vi_tri.get(sao_chinh) if sao_chinh else chi_goc
     if goc is None:
-        return CHUA_RO, "máy không biết vị trí để đối chiếu"
+        return CHUA_RO, "chưa đủ vị trí để đối chiếu"
     goc %= 12
     chieu = {goc, (goc + 4) % 12, (goc + 8) % 12, (goc + 6) % 12}
     chua_ro = ""
@@ -486,7 +486,7 @@ def khop(yc: dict, la: dict, sao_chinh: str | None = None, chi_goc: int | None =
         ds = ", ".join(CHI_VN[i] for i in sorted(yc["chi"]))
         if not (yc["chi"] & chieu):
             return KHONG_KHOP, f"câu nói về vị trí {ds}; trên lá này là {CHI_VN[goc]}"
-        chua_ro = f"câu nhắc vị trí {ds} (một cung chiếu), máy không chắc câu nói về cung nào"
+        chua_ro = f"câu nhắc vị trí {ds} (một cung chiếu), chưa rõ câu đang nói về cung nào"
     if not sao_chinh:
         return (CHUA_RO, chua_ro) if chua_ro else (KHOP, "")
 

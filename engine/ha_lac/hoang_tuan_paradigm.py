@@ -58,7 +58,7 @@ KHONG_MINH_7_CACH: list[dict] = [
         "stt": 2,
         "cach": "Đem LÝ LUẬN dồn họ vào THẾ BÍ",
         "muc_dich": "Biết phản ứng ĐÚNG-SAI",
-        "vi_du_hien_dai": "Stress test phỏng vấn → người này phản ứng có lý không, hay cứng đầu chối",
+        "vi_du_hien_dai": "Tình huống áp lực khi phỏng vấn → người này phản ứng có lý không, hay cứng đầu chối",
     },
     {
         "stt": 3,

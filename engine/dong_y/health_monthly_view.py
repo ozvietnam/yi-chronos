@@ -93,7 +93,7 @@ LEVEL_HEALTH_GUIDE: dict[str, dict] = {
             "Hành động: ra quyết định, mở rộng đồng đạo",
             "Đi bộ chậm trên đất phẳng (TRÁNH chạy nhảy mạnh — gân vẫn yếu)",
         ],
-        "tranh": ["Rượu mạnh", "Cà phê đậm chiều/tối", "Stress đốt khí"],
+        "tranh": ["Rượu mạnh", "Cà phê đậm chiều/tối", "Căng thẳng đốt khí"],
     },
     "🟡_hoa": {
         "tang_dac_biet": "Tâm + Tiểu trường (chú ý tiết khí)",
