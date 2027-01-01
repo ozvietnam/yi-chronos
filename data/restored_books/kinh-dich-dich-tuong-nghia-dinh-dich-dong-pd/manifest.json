@@ -1,0 +1,24 @@
+{
+  "book_id": "kinh-dich-dich-tuong-nghia-dinh-dich-dong-pd",
+  "title_vi": "Dịch Tượng Nghĩa (Tứ Khố Toàn Thư — 16 Quyển)",
+  "title_orig": "Dich Tuong Nghia (Tu Kho Toan Thu ban)",
+  "author": "Đinh Dịch Đông (tên tự Hán Thần, hiệu Thạch Đàm; Tống–Nguyên)",
+  "year": 1294,
+  "subject_id": "kinh_dich",
+  "subject": "kinh_dich",
+  "school": "dich_hoc",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E6%98%93%E8%B1%A1%E7%BE%A9_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 21974,
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Dịch Tượng Nghĩa (Đinh Dịch Đông, 16 quyển + Dịch Thống Luận + Phàm Lệ, Tứ Khố 1781 khôi phục từ Vĩnh Lạc Đại Điển): hệ thống 12 trường phái Dịch học, 12 lệ lấy Tượng, quy tắc 3 thể Bản-Hỗ-Phục x Chính-Biến, sửa 4 lỗi phương pháp của Hán Thượng Dịch Truyện (Chu Chấn), giải mã Đế Ất-Vũ Đinh-Tố Lý-Huân Tâm qua Bát Quái và Nạp Giáp, chọn phép bói cỏ thi Dương Thị. Kho PD kinh_dich / dich_hoc."
+}

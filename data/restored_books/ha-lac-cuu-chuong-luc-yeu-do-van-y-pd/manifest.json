@@ -1,0 +1,24 @@
+{
+  "book_id": "ha-lac-cuu-chuong-luc-yeu-do-van-y-pd",
+  "title_vi": "Cửu Chương Lục Yếu (Tứ Khố Toàn Thư — 12 Quyển)",
+  "title_orig": "Cuu Chuong Luc Yeu (Tu Kho Toan Thu ban)",
+  "author": "Đồ Văn Y (tên tự Thuần Châu, người Tùng Giang; Thanh)",
+  "year": 1700,
+  "subject_id": "ha_lac_hoang_cuc",
+  "subject": "ha_lac_hoang_cuc",
+  "school": "ha_lac",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E4%B9%9D%E7%AB%A0%E9%8C%B2%E8%A6%81_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 21993,
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Cửu Chương Lục Yếu (Đồ Văn Y, 12 quyển — 14 tệp gồm 3 tập Câu Cổ, kiểm duyệt năm Càn Long 46 Tân Sửu 1781): kế thừa Cửu Chương cổ và Mai Văn Đỉnh, đính chính ruộng xiên và Tam-Tứ-Ngũ Quảng, Thiếu Quảng đới tùng phụ ngung phiên pháp, Quân Thâu 5 huyện 20000 thạch, Phương Trình Chính-Phụ, 3 tập Câu Cổ đo Biểu/Củ (144) và chương Tá Trưng (tá suy - điệp tá) độc đáo. Kho PD ha_lac_hoang_cuc / ha_lac."
+}

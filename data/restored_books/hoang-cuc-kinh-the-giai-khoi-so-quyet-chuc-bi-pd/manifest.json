@@ -1,0 +1,24 @@
+{
+  "book_id": "hoang-cuc-kinh-the-giai-khoi-so-quyet-chuc-bi-pd",
+  "title_vi": "Hoàng Cực Kinh Thế Giải Khởi Số Quyết (Tứ Khố Toàn Thư — 3 Quyển, 1241)",
+  "title_orig": "Hoang Cuc Kinh The Giai Khoi So Quyet (Tu Kho Toan Thu ban)",
+  "author": "Chúc Bí (tên tự Tử Kinh, người Bà Dương; đời Tống, 1241)",
+  "year": 1241,
+  "subject_id": "ha_lac_hoang_cuc",
+  "subject": "ha_lac_hoang_cuc",
+  "school": "hoang_cuc",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%E8%A7%A3%E8%B5%B7%E6%95%B8%E8%A8%A3_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 20276,
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Hoàng Cực Kinh Thế Giải Khởi Số Quyết (Văn Uyên Các Tứ Khố Toàn Thư, bài tựa đề Thuần Hựu Tân Sửu 1241, tổng 2.933 chữ Hán dải chuẩn): liên hệ trực tiếp Chúc thị Kiềm (Đợt 70), Ngũ âm Lục luật, con số 17.024, mở rộng 36 tự mẫu Liễu Nghĩa lên 48 âm và 264 tự mẫu, 112 thanh nhập quái và 152 âm nhập quái, Nội–Ngoại bát chuyển và 4 quy tắc Khai Phát Thu Bế. Ghi chú trung thực Q.Trung (124 chữ) và Q.Hạ (118 chữ) là nhãn cột bảng ảnh chụp. Kho PD ha_lac_hoang_cuc / hoang_cuc."
+}

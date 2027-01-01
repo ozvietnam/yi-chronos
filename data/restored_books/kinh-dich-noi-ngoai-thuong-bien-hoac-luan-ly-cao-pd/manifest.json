@@ -1,0 +1,24 @@
+{
+  "book_id": "kinh-dich-noi-ngoai-thuong-bien-hoac-luan-ly-cao-pd",
+  "title_vi": "Nội Ngoại Thương Biện Hoặc Luận (Tứ Khố Toàn Thư — 3 Quyển, 1247)",
+  "title_orig": "Noi Ngoai Thuong Bien Hoac Luan (Tu Kho Toan Thu ban)",
+  "author": "Lý Cảo (tên tự Minh Chi, hiệu Đông Viên lão nhân; người Chân Định, giao thời Kim–Nguyên)",
+  "year": 1247,
+  "subject_id": "kinh_dich",
+  "subject": "kinh_dich",
+  "school": "dong_y_van_khi",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E5%85%A7%E5%A4%96%E5%82%B7%E8%BE%A8%E6%83%91%E8%AB%96_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 20990,
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Nội Ngoại Thương Biện Hoặc Luận (Văn Uyên Các Tứ Khố Toàn Thư tập 0745, Đề yếu 9/1778, Nguyên tự của Lý Cảo đề Trùng cửu Đinh Mùi 1247, tổng 19.203 chữ Hán thuộc dải chuẩn / 1.115 dòng đã lọc): tác phẩm song sinh đặt nền chẩn đoán cho Tỳ Vị Luận (1249, Đợt 69). Gồm tiểu sử 1180–1251 (Nguyên Nghiễn Kiên), 16 năm gác cao, 6 tên gọi quy về Vị khí, 12 mục đối chiếu Nội thương – Ngoại cảm (Nhân nghinh/Khí khẩu, lòng/mu bàn tay, khí thiểu/thịnh...), Bổ Trung Ích Khí thang, Thanh Thử Ích Khí thang, Thăng Dương Tán Hỏa thang, họ Chỉ Truật hoàn (Trương Nguyên Tố), Cát Hoa Giải Tỉnh thang và kết luận Xuân thăng Hạ phù Hóa trung Thu giáng Đông trầm. Ghi chú trung thực tiêu đề Đề yếu chép dư chữ Hàn và sai lệch Can Chi Chính Đại năm thứ 9 Tân Mão. Kho PD kinh_dich / dong_y_van_khi."
+}

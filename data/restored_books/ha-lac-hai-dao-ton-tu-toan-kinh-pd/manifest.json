@@ -1,0 +1,24 @@
+{
+  "book_id": "ha-lac-hai-dao-ton-tu-toan-kinh-pd",
+  "title_vi": "Hải Đảo Toán Kinh & Tôn Tử Toán Kinh (Toán Kinh Thập Thư Tứ Khố)",
+  "title_orig": "Hai Dao Toan Kinh · Ton Tu Toan Kinh (Tu Kho Toan Thu ban)",
+  "author": "Lưu Huy (Tấn) & Lý Thuần Phong chú; Tôn Tử (Đông Hán–Ngụy Tấn)",
+  "year": 263,
+  "subject_id": "ha_lac_hoang_cuc",
+  "subject": "ha_lac_hoang_cuc",
+  "school": "ha_lac",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E6%B5%B7%E5%B3%B6%E7%AE%97%E7%B6%93_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 26056,
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ hai kinh điển đầu bảng Toán Kinh Thập Thư theo Khâm Định Tứ Khố Toàn Thư (năm Càn Long 43 Mậu Tuất 1778, trích Vĩnh Lạc Đại Điển): Hải Đảo Toán Kinh (Lưu Huy 263, Lý Thuần Phong chú — trọn 9 đề Trùng Sai trắc địa) và Tôn Tử Toán Kinh (hậu Hán Minh Đế, 3 quyển kèm Tứ Khố Đề Yếu: Nhất tùng thập hoành, Ức tới Tái 10^80, Khai Phương 4 tầng, Vật Bất Tri Số 70-21-15-105, Kê Thố Đồng Lung và Từ điển 4 cột; đối chiếu Wikisource Tôn Tử Toán Kinh Tứ Khố Toàn Thư bản). Kho PD ha_lac_hoang_cuc / ha_lac."
+}

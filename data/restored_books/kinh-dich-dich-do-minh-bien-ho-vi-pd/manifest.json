@@ -1,0 +1,24 @@
+{
+  "book_id": "kinh-dich-dich-do-minh-bien-ho-vi-pd",
+  "title_vi": "Dịch Đồ Minh Biện (Tứ Khố Toàn Thư — 10 Quyển)",
+  "title_orig": "Dich Do Minh Bien (Tu Kho Toan Thu ban)",
+  "author": "Hồ Vị (Đông Tiều, nhà Thanh; 1706)",
+  "year": 1781,
+  "subject_id": "kinh_dich",
+  "subject": "kinh_dich",
+  "school": "dich_hoc",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E6%98%93%E5%9C%96%E6%98%8E%E8%BE%A8_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 30798,
+  "notes_vi": "Phục dựng 10 trang chuẩn Việt hóa có biện chứng từ Khâm Định Tứ Khố Toàn Thư Kinh Bộ I Tập 044 (10 quyển: Hà Đồ Lạc Thư, Ngũ Hành Cửu Cung, Tham Đồng Khế, Long Đồ, Khải Mông & ngụy thư Quan Tử Minh, Tiên Hậu Thiên đồ & Bát Ngộ, Quái Biến, Tượng Số Lưu Tệ, Từ điển 4 cột). Kho PD kinh_dich / dich_hoc."
+}

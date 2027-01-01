@@ -1,0 +1,24 @@
+{
+  "book_id": "kinh-dich-chu-dich-thuat-hue-dong-pd",
+  "title_vi": "Chu Dịch Thuật (Tứ Khố Toàn Thư — 23 Quyển)",
+  "title_orig": "Chu Dich Thuat (Tu Kho Toan Thu ban)",
+  "author": "Huệ Đống (biểu tự Định Vũ, hiệu Tùng Nhai; nhà Thanh)",
+  "year": 1778,
+  "subject_id": "kinh_dich",
+  "subject": "kinh_dich",
+  "school": "dich_hoc",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%E8%BF%B0_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 24989,
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Chu Dịch Thuật (23 quyển còn lại trong đồ án 40 quyển — Huệ Đống 1697–1758, tự chú tự sớ; Tứ Khố Kinh Bộ I năm Càn Long 43 Mậu Tuất 1778): khôi phục Hán Dịch Tuân Sảng - Ngu Phiên - Mạnh Hỷ - Kinh Phòng - Trịnh Huyền, phép Ký Tế Định, Bàng Thông, Tịch dịch nhược dần, Đại Diễn 55 hư 5 thành 50 hư 1 thành 49, Mẫu Phi Ngũ Vị và Dịch Vi Ngôn Q.22-23, ghi rõ Q.8 và Q.21 toàn quyển khuyết. Kho PD kinh_dich / dich_hoc."
+}

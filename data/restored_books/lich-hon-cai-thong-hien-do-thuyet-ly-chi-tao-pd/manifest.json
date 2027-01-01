@@ -1,0 +1,24 @@
+{
+  "book_id": "lich-hon-cai-thong-hien-do-thuyet-ly-chi-tao-pd",
+  "title_vi": "Hỗn Cái Thông Hiến Đồ Thuyết (Tứ Khố Toàn Thư — 2 Quyển)",
+  "title_orig": "Hon Cai Thong Hien Do Thuyet (Tu Kho Toan Thu ban)",
+  "author": "Lý Chi Tảo (hiệu Thứ Thanh, người Nhân Hòa; cuối đời Minh)",
+  "year": null,
+  "subject_id": "lich_phong_thuy",
+  "subject": "lich_phong_thuy",
+  "school": "trach_nhat",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E6%B8%BE%E8%93%8B%E9%80%9A%E6%86%B2%E5%9C%96%E8%AA%AA_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 21650,
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Hỗn Cái Thông Hiến Đồ Thuyết (Văn Uyên Các Tứ Khố Toàn Thư, Đề yếu 11/1781, tổng 24.536 chữ Hán thuộc dải chuẩn / 1.204 dòng đã lọc): phép chiếu phẳng giản bình nghi (astrolabe) từ Nam cực lấy vòng trú đoản 113,5 độ làm vòng ngoài lớn nhất, dẫn Mai Văn Đỉnh Đính bổ và Trát Mã Lỗ Đinh (Nguyên sử). Gồm 19 đồ thuyết xuyên suốt 2 quyển: Hỗn tượng (nguyệt du luân 12°), Xích–Hoàng đạo (4 công dụng chuẩn), 5 dải khí hậu (Trung Quốc 19°–42°), Tý Ngọ quy (5 công dụng), Địa bình quy (thị sai địa diện), Mông cảnh 18°, Thiên bàn hoàng đạo thứ 12 (3 thuật), 2 bảng sao kinh tinh (Câu Trần tam tinh 3°59′), tách rõ thì cổ 8 khắc (30°) và giờ Tây 4 khắc (60 phút, tổng 96 khắc/ngày, nhắc tuế sai), thang Câu cổ nửa hình vuông (đáy câu 24 độ, 2 cạnh cổ mỗi cạnh 12 độ, 144 phân mỗi nửa) kèm ống ngắm, đo gương phẳng và 4 cọc tiêu đo cực xa. Kho PD lich_phong_thuy / trach_nhat."
+}

@@ -1,0 +1,23 @@
+{
+  "book_id": "kinh-dich-ngu-toan-chu-dich-chiet-trung-pd",
+  "title_vi": "Ngự Toản Chu Dịch Chiết Trung (22 Quyển)",
+  "title_orig": "Ngu Toan Chu Dich Chiet Trung (22 Quyen) — Van Uyen Cac Tu Kho Toan Thu · Tap 038",
+  "author": "Lý Quang Địa phụng sắc Khang Hy biên soạn — Tứ Khố Tập 038",
+  "year": "Khang Hy 54 (1715) / Càn Long 42 (1777)",
+  "subject": "kinh_dich",
+  "school": "dich_hoc",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E5%BE%A1%E7%BA%82%E5%91%A8%E6%98%93%E6%8A%98%E4%B8%AD_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 25765,
+  "notes_vi": "Bản hiệu khảo toàn bộ 22 Quyển Ngự Toản Chu Dịch Chiết Trung do Đông Các Đại Học Sĩ Lý Quang Địa phụng sắc Khang Hy hoàn tất năm 1715 (Văn Uyên Các Tứ Khố Toàn Thư Tập 038): phục nguyên 12 thiên Cổ Kinh tách rời Thập Dực, tổng hợp 218 Dịch gia qua 10 triều đại (Hán tới Minh), đặt Bản Nghĩa Chu Hy trước Trình Truyện, khôi phục trọn 4 thiên Dịch Học Khải Mông (Q19-20), công bố Khải Mông Phụ Luận (Q21: ma phương 3x3 và 4x4 tổng 34, 16 phép nhân chia Lạc Thư, Câu Cổ, Tiên Thiên 8 quẻ) và Tự Quái-Tạp Quái Minh Nghĩa (Q22)."
+}

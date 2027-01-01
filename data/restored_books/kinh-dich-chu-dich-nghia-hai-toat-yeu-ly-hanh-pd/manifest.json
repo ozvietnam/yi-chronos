@@ -1,0 +1,23 @@
+{
+  "book_id": "kinh-dich-chu-dich-nghia-hai-toat-yeu-ly-hanh-pd",
+  "title_vi": "Chu Dịch Nghĩa Hải Toát Yếu — 12 Quyển Tổng Tập Hán Đường Tống (Lý Hành · Tứ Khố Tập 13)",
+  "title_orig": "Chu Dich Nghia Hai Toat Yeu (Kham Dinh Tu Kho Toan Thu ban · Kinh Bo 1 · Dich Loai · 12 Quyen)",
+  "author": "Lý Hành (tên tự Ngạn Bình · Thiệu Hưng 30 [1160], san gọt bản 100 quyển của Phòng Thẩm Quyền)",
+  "year": "Càn Long 43 (1778)",
+  "subject": "kinh_dich",
+  "school": "dich_hoc",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%E7%BE%A9%E6%B5%B7%E6%92%AE%E8%A6%81_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 42445,
+  "notes_vi": "Khôi phục chuyên khảo Chu Dịch Nghĩa Hải Toát Yếu 12 quyển của Lý Hành theo Văn Uyên Các Tứ Khố Toàn Thư Tập 13 (Càn Long 43, 1778): bảo tồn bách gia Hán Đường Tống từ bản 100 quyển thất truyền của Phòng Thẩm Quyền, bổ sung Trình Di · Tô Thức · Chu Chấn, cùng trọn Quyển 12 Tạp Luận (bác Quái Khí 389d48p, phát hiện Đỗ Tử Hạ, 3 tầng biến quái Lữ Đào)."
+}

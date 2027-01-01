@@ -1,0 +1,24 @@
+{
+  "book_id": "phong-thuy-tang-phap-dao-truong-duong-quan-tung-pd",
+  "title_vi": "Táng Pháp Đảo Trượng (Tứ Khố Toàn Thư — Chính Văn & 24 Sa Pháp)",
+  "title_orig": "Tang Phap Dao Truong (Tu Kho Toan Thu ban)",
+  "author": "Dương Quân Tùng (đề danh đời Đường theo bản Tứ Khố)",
+  "year": null,
+  "subject_id": "lich_phong_thuy",
+  "subject": "lich_phong_thuy",
+  "school": "phong_thuy",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E8%91%AC%E6%B3%95%E5%80%92%E6%9D%96_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 30298,
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Táng Pháp Đảo Trượng (Văn Uyên Các Tứ Khố Toàn Thư tập 0808, 5.483 chữ Hán thuần): Nhận Thái Cực, Phân Lưỡng Nghi, Cầu Tứ Tượng, Bội Bát Quái (ghi nhận tổng cương 15 vs diễn giải 16 phép khi thêm Điếu pháp), Đảo Trượng Thập Nhị Pháp (ghi nhận trung thực 11 tên trượng pháp trong chính văn) và phụ lục đủ 24 phép Nhị Thập Tứ Sa Táng Pháp. Kho PD lich_phong_thuy / phong_thuy."
+}

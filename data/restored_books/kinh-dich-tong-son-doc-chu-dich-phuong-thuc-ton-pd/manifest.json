@@ -1,0 +1,24 @@
+{
+  "book_id": "kinh-dich-tong-son-doc-chu-dich-phuong-thuc-ton-pd",
+  "title_vi": "Tông Sơn Độc Chu Dịch (Tứ Khố Toàn Thư — 21 Quyển)",
+  "title_orig": "Tong Son Doc Chu Dich (Tu Kho Toan Thu ban)",
+  "author": "Phương Thực Tôn (tên tự Đoan Trọng; đời Nam Tống)",
+  "year": null,
+  "subject_id": "kinh_dich",
+  "subject": "kinh_dich",
+  "school": "dich_hoc",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E6%B7%99%E5%B1%B1%E8%AE%80%E5%91%A8%E6%98%93_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 21873,
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Tông Sơn Độc Chu Dịch (Phương Thực Tôn đời Nam Tống, Tứ Khố Đề Yếu 1781, 21 quyển phủ kín 64 quẻ + Thập Dực + Tự/Đồ/Hậu tự): Đạo dữ Tượng số, 3 góc nhìn Dụng Cửu Dụng Lục (5 và 6 trung hợp), Dịch quái biến hợp đồ, lập luận văn bản học về Tây Sơn–Kỳ Sơn–Cách và phản biện chữ Công từ Tứ Khố, 5 quy luật linh hoạt của tượng hào trong Hậu tự. Đính chính thứ tự chính văn Q.19 Thuyết Quái, Q.20 Tự Quái, Q.21 Tạp Quái. Kho PD kinh_dich / dich_hoc."
+}

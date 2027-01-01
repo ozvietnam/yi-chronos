@@ -1,0 +1,24 @@
+{
+  "book_id": "kinh-dich-cach-tri-du-luan-chu-dan-khe-pd",
+  "title_vi": "Cách Trí Dư Luận (Tứ Khố Toàn Thư — 1 Quyển, 1347)",
+  "title_orig": "Cach Tri Du Luan (Tu Kho Toan Thu ban)",
+  "author": "Chu Chấn Hanh (tên tự Ngạn Tu, hiệu Đan Khê Ông; người Kim Hoa, đời Nguyên)",
+  "year": 1347,
+  "subject_id": "kinh_dich",
+  "subject": "kinh_dich",
+  "school": "dong_y_van_khi",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E6%A0%BC%E8%87%B4%E9%A4%98%E8%AB%96_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 21777,
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Cách Trí Dư Luận (Văn Uyên Các Tứ Khố Toàn Thư, Nguyên tự Tống Liêm đề Đông chí năm Chí Chính 7 / 1347, Đề yếu 1781, tổng 22.653 chữ Hán thuộc dải chuẩn): hoàn tất tam trụ Kim–Nguyên cùng Lưu Hoàn Tố và Lý Đông Viên. Gồm phả hệ La Tri Đệ (bỏ 297 phương Đại Quan), Ẩm thực/Sắc dục châm, Dương hữu dư Âm bất túc luận, Tướng hỏa luận, quan hình sắc sát mạch, hư đàm tự tà sùng, 7 thiên phụ khoa, Đảo thương luận và thiên kết Trương Tử Hòa công kích chú luận (ghi nhận trung thực bản số hóa không in riêng Tự tự của Chu Chấn Hanh dù Đề yếu có dẫn). Kho PD kinh_dich / dong_y_van_khi."
+}

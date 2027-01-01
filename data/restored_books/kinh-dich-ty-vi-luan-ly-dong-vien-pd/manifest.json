@@ -1,0 +1,24 @@
+{
+  "book_id": "kinh-dich-ty-vi-luan-ly-dong-vien-pd",
+  "title_vi": "Tỳ Vị Luận (Tứ Khố Toàn Thư — 3 Quyển, 1249)",
+  "title_orig": "Ty Vi Luan (Tu Kho Toan Thu ban)",
+  "author": "Lý Cảo (tên tự Minh Chi, hiệu Đông Viên lão nhân; giao thời Kim–Nguyên)",
+  "year": 1249,
+  "subject_id": "kinh_dich",
+  "subject": "kinh_dich",
+  "school": "dong_y_van_khi",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E8%84%BE%E8%83%83%E8%AB%96_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 24469,
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Tỳ Vị Luận (Văn Uyên Các Tứ Khố Toàn Thư tập 0745, Đề yếu 1780, Nguyên tự Nguyên Hiếu Vấn đề Kỷ Dậu 1249, tổng 35.334 chữ Hán thuần): học thuyết Bổ Thổ, ba nguồn tà khí, Mậu–Kỷ Thổ, tứ quý vượng 18 ngày, bốn dược cấm, thuyết Âm hỏa và phương Bổ Trung Ích Khí thang đủ 8 vị liều gốc, Thanh Thử Ích Khí thang, cấm lạm dụng thổ dược, Cự hư thượng/hạ liêm, thăng giáng phù trầm, loạt phương hoàn tán và đoạn kết Viễn Dục – Tỉnh Ngôn Châm. Ghi chú trung thực không có Hậu tự La Thiên Ích trong bản số hóa. Kho PD kinh_dich / dong_y_van_khi."
+}

@@ -1,0 +1,24 @@
+{
+  "book_id": "kinh-dich-on-cong-dich-thuyet-tu-ma-quang-pd",
+  "title_vi": "Ôn Công Dịch Thuyết (Tứ Khố Toàn Thư — 6 Quyển)",
+  "title_orig": "On Cong Dich Thuyet (Tu Kho Toan Thu ban)",
+  "author": "Tư Mã Quang (tự Quân Thực, hiệu Ôn Công; Bắc Tống)",
+  "year": 1086,
+  "subject_id": "kinh_dich",
+  "subject": "kinh_dich",
+  "school": "dich_hoc",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E6%BA%AB%E5%85%AC%E6%98%93%E8%AA%AA_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 24385,
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Ôn Công Dịch Thuyết (Tứ Khố ghi Dịch Thuyết 6 quyển — Tư Mã Quang 1019-1086, kiểm duyệt năm Càn Long 49 Giáp Thìn 1784): thiên Dịch Tổng Luận (Nghĩa xuất ư Số), Càn phối Luật Lữ, Đồng Nhân đồng viễn-đồng cận, Tập Khảm học bất chỉ thành Đại Hiền, Hàm 9/4 Tâm nghiêng, Hệ Từ Nhất giả số chi mẫu và Dụ ngôn Cung Điện, ghi rõ các quẻ khuyết theo nguyên bản dở dang. Kho PD kinh_dich / dich_hoc."
+}

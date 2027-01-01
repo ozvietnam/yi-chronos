@@ -1,0 +1,24 @@
+{
+  "book_id": "kinh-dich-dich-so-cau-an-do-luu-muc-pd",
+  "title_vi": "Dịch Số Câu Ẩn Đồ & Di Luận Cửu Sự (Lưu Mục — Tứ Khố Toàn Thư)",
+  "title_orig": "Dich So Cau An Do (Tu Kho Toan Thu ban)",
+  "author": "Lưu Mục (Tống) · Kỷ Quân & Lục Tích Hùng hiệu đính (Tứ Khố Toàn Thư; 1779)",
+  "year": 1779,
+  "subject_id": "ha_lac_hoang_cuc",
+  "subject": "ha_lac_hoang_cuc",
+  "school": "ha_lac",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E6%98%93%E6%95%B8%E9%88%8E%E9%9A%B1%E5%9C%96_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 26312,
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Dịch Số Câu Ẩn Đồ (3 quyển) và Di Luận Cửu Sự (1 quyển) của Lưu Mục đời Tống: Thái Cực Nhất Khí, Thiên Ngũ trung hòa, Tứ Tượng hai tầng, Đại Diễn 49 phản biện Hàn Khang Bá, Hà Đồ 45 với Lạc Thư 55, bác Lục nhật thất phân và Thần Quy viết chữ thời Vũ, phép trừ 3 dư bố Tứ Duy và 60 Luật Lữ Kinh Phòng. Kho PD ha_lac_hoang_cuc / ha_lac."
+}

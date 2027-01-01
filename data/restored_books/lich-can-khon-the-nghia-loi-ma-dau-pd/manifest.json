@@ -1,0 +1,24 @@
+{
+  "book_id": "lich-can-khon-the-nghia-loi-ma-dau-pd",
+  "title_vi": "Càn Khôn Thể Nghĩa (Tứ Khố Toàn Thư — 3 Quyển)",
+  "title_orig": "Can Khon The Nghia (Tu Kho Toan Thu ban)",
+  "author": "Lợi Mã Đậu (Matteo Ricci; soạn bằng Hoa văn cuối đời Minh)",
+  "year": null,
+  "subject_id": "lich_phong_thuy",
+  "subject": "lich_phong_thuy",
+  "school": "trach_nhat",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E4%B9%BE%E5%9D%A4%E9%AB%94%E7%BE%A9_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 20633,
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Càn Khôn Thể Nghĩa (Văn Uyên Các Tứ Khố Toàn Thư, Đề yếu 9/1781, tổng 18.486 chữ Hán thuộc dải chuẩn / 976 dòng đã lọc): cột mốc đầu tiên của tân pháp thiên văn – hình học cầu phương Tây du nhập Trung Hoa, đặt nền cho Ngự chế Số Lý Tinh Uẩn. Gồm Thiên địa hồn nghi thuyết, chu vi 90.000 lý (1° = 250 lý, đường kính 28.636 lý 36 trượng), mũi Đại Lãng Phong (Nam cực 36°), Ngũ đới khí hậu, Ngũ đại châu, bảng khoảng cách 9 trùng thiên và tỷ lệ thể tích so với Trái Đất (ghi trung thực hạ khuyết tại Q.Thượng dòng 96), Tứ đại nguyên hành đối thoại Ngũ hành, Q.Trung chứng minh cự ly trăng 482.522 dư lý, tam gia chi tỷ lệ, Đa La Mưu thị (Ptolemy), Thị chiếu lục đề, thí nghiệm đồng tiền trong bát nước (ánh mông), và Q.Hạ Dung giảo đồ nghĩa (5 giới thuyết + 18 định lý hình học đẳng chu từ đa giác đến hình tròn 360 cạnh và khối cầu so với khối tròn xoay đa diện đều ngoại tiếp). Kho PD lich_phong_thuy / trach_nhat."
+}

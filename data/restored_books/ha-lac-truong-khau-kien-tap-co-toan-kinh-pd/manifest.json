@@ -1,0 +1,24 @@
+{
+  "book_id": "ha-lac-truong-khau-kien-tap-co-toan-kinh-pd",
+  "title_vi": "Trương Khâu Kiến Toán Kinh & Tập Cổ Toán Kinh (Toán Kinh Thập Thư Tứ Khố)",
+  "title_orig": "Truong Khau Kien Toan Kinh · Tap Co Toan Kinh (Tu Kho Toan Thu ban)",
+  "author": "Trương Khâu Kiến (Chân Loan thuật, Lý Thuần Phong chú, Lưu Hiếu Tôn tế thảo); Vương Hiếu Thông (Đường 626)",
+  "year": 626,
+  "subject_id": "ha_lac_hoang_cuc",
+  "subject": "ha_lac_hoang_cuc",
+  "school": "ha_lac",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E5%BC%B5%E9%82%B1%E5%BB%BA%E7%AE%97%E7%B6%93_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 26637,
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ hai kinh điển Toán Kinh Thập Thư theo Khâm Định Tứ Khố Toàn Thư (năm Càn Long 46 Tân Sửu 1781, bản in Nguyên Phong 1084): Trương Khâu Kiến Toán Kinh (3 quyển: Thông phân hai tầng, 4 bài Trắc địa, Tuần Doanh Ba Vòng, Đạo Mã, Cấp số nhân, Phụ Nhân Đãng Bôi và Bách Kê Vấn Đề với 3 bộ nghiệm) và Tập Cổ Toán Kinh (Vương Hiếu Thông năm Vũ Đức 9 — 626, 20 thuật giải phương trình bậc ba đầu tiên qua Ngưỡng Quan Đài, Long Vĩ Đê, Xuyên Hà và 6 bài Câu Cổ lập phương; đối chiếu Wikisource Tập Cổ Toán Kinh Tứ Khố bản). Kho PD ha_lac_hoang_cuc / ha_lac."
+}
