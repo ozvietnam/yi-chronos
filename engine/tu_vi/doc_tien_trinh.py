@@ -187,7 +187,7 @@ def doc_la_so_tien_trinh(birth_datetime_local: str, gender: str,
             "menh_chi": menh_node["chi"],
             "menh_than_dong_cung": menh_than_dong,
             "cach_cuc_that": [{"ten": c["ten"], "loai": c.get("loai"), "dieu_kien": c.get("dieu_kien")} for c in cachs],
-            "disclaimer": ("Tử Vi MƯỢN khung soi tâm — không đoán hung-cát, không thay tu học/y tế. "
+            "disclaimer": ("Phần Tử Vi mượn khung đối chiếu tâm lý — không đoán hung-cát, không thay tu học hay y tế. "
                            "Mệnh là động từ: đọc cách VẬN HÀNH, không phán số phận."),
         },
         "tien_trinh": readings,
@@ -234,7 +234,7 @@ def doc_mot_cung(birth_datetime_local: str, gender: str, cung_name: str,
     reading["meta"] = {
         "sinh": birth_datetime_local, "gender": gender,
         "cuc": la.get("cuc_name"),
-        "disclaimer": ("Tử Vi MƯỢN khung soi tâm — không đoán hung-cát, không thay tu học/y tế. "
+        "disclaimer": ("Phần Tử Vi mượn khung đối chiếu tâm lý — không đoán hung-cát, không thay tu học hay y tế. "
                        "Mệnh là động từ: đọc cách VẬN HÀNH, không phán số phận."),
     }
     return reading
