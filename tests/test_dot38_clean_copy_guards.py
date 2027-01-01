@@ -43,6 +43,27 @@ def test_nu_menh_all_branches_clean_vietnamese() -> None:
     assert {"quan_sat_vo_can", "thuong_quan_khac_quan", "quan_qua_vuong_than_nhuoc", "thuc_thuong_ti_kiep_tai", "quan_an_can_bang"} <= seen_types
 
 
+def test_nu_menh_removes_feudal_and_fertility_claims() -> None:
+    cases = [
+        {"ngu_hanh": {"day_master_assessment": {"strength_tag": "strong"}}, "thap_than_distribution": {"visible": {"Chính Ấn": 2.5}}},
+        {"ngu_hanh": {"day_master_assessment": {"strength_tag": "strong"}}, "thap_than_distribution": {"visible": {"Chính Tài": 2, "Chính Ấn": 1, "Thực Thần": 1}}},
+        {"ngu_hanh": {"day_master_assessment": {"strength_tag": "weak"}}, "thap_than_distribution": {"visible": {"Chính Ấn": 1.5}}},
+        {"ngu_hanh": {"day_master_assessment": {"strength_tag": "weak"}}, "thap_than_distribution": {"visible": {"Thực Thần": 2.5, "Tỷ Kiên": 2, "Chính Tài": 2}}},
+    ]
+    banned = ("ÍT CON", "KHÓ CÓ CON", "CON CÁI ĐẦY ĐỦ", "dâm tà", "Quan = phu", "Khí phu áp đảo")
+    seen_child = set()
+    for state in cases:
+        res = analyze_nu_menh(state, gender="nu")
+        assert res is not None
+        for p in res["patterns"]:
+            if p["category"] == "co_con":
+                seen_child.add(p["count_tag"])
+            blob = f"{p.get('narrative', '')} {p.get('paradigm_warning', '')}"
+            for bad in banned:
+                assert bad not in blob, (p["type"], bad, blob)
+    assert seen_child == {"it_con", "nhieu_con", "co_con", "kho_con"}
+
+
 def test_ban_hoi_tu_and_khong_gio_sinh_guards_clean() -> None:
     assert "Iron Rule" not in PARADIGM_GUARD
     scan = danh_gia_khong_gio_sinh("1990-03-15", gender="nữ", timezone="Asia/Ho_Chi_Minh")

@@ -70,10 +70,10 @@ def analyze_nu_menh(state: dict, gender: str = "nu") -> dict | None:
             "type": "quan_sat_vo_can",
             "severity": "high",
             "narrative": (
-                "**Quan Sát vô căn** (cả Chính Quan + Thất Sát ≤0.5 trong Tứ Trụ). "
-                "Theo góc nhìn Trích Thiên Tủy, Quan = phu — Quan không có = không có "
-                "tín hiệu hôn nhân rõ trong cấu trúc. Không khẳng định 'không lập gia đình' — "
-                "chỉ là gợi ý nên đầu tư giao tiếp và lựa chọn đối tác kỹ."
+                "**Quan Sát ít lộ** (cả Chính Quan + Thất Sát ≤0.5 trong Tứ Trụ). "
+                "Theo cách ví cổ, Quan tượng trưng khung kỷ luật và vai trò đồng hành — "
+                "khi ít lộ, lá số thiên về tự chủ nhịp riêng chứ không suy ra độc thân hay "
+                "trắc trở hôn nhân. Chỉ là gợi ý nên đầu tư giao tiếp và chọn đối tác phù hợp."
             ),
         })
     elif quan_sat >= 1 and thuc_thuong >= 2 and an < 0.5:
@@ -82,10 +82,10 @@ def analyze_nu_menh(state: dict, gender: str = "nu") -> dict | None:
             "type": "thuong_quan_khac_quan",
             "severity": "high",
             "narrative": (
-                f"**Thương Quan/Thực Thần ({thuc_thuong:.1f}) >> Quan Sát ({quan_sat:.1f})** + KHÔNG Ấn. "
-                "Theo Trích Thiên Tủy: Thương Quan trực tiếp khắc Quan (= phu). "
-                "Tín hiệu hôn nhân biến động. **Hóa giải**: dùng Ấn (học vấn, từ thiện) "
-                "để 'Thương Quan phối Ấn' — biến trí tuệ thành hữu dụng."
+                f"**Thương Quan/Thực Thần ({thuc_thuong:.1f}) >> Quan Sát ({quan_sat:.1f})** + ít Ấn. "
+                "Khi lực biểu đạt mạnh hơn lực quy chuẩn mà thiếu nền nâng đỡ, lời nói dễ thẳng "
+                "và nảy ma sát trong phối hợp. **Điều tiết**: bồi đắp Ấn (học sâu, khoảng lắng) "
+                "để biến sự sắc sảo thành giao tiếp mềm và rõ."
             ),
         })
     elif quan_sat >= 2 and day_weak and an < 1:
@@ -95,8 +95,8 @@ def analyze_nu_menh(state: dict, gender: str = "nu") -> dict | None:
             "severity": "medium",
             "narrative": (
                 f"**Quan Sát quá vượng ({quan_sat:.1f}) + thân nhược + thiếu Ấn**. "
-                "Khí phu áp đảo khí bản thân — dễ gặp cảm giác bị đối tác áp đặt. "
-                "Hóa giải: bù Ấn (học vấn) + Tỷ Kiếp (bạn bè đồng vai)."
+                "Áp lực vai trò bên ngoài dễ lấn át nhịp bản thân — cần ranh giới rõ để tránh "
+                "cảm giác bị áp đặt. Điều tiết: bù Ấn (học sâu, nghỉ ngơi) + Tỷ Kiếp (bạn đồng hành bình đẳng)."
             ),
         })
 
@@ -107,8 +107,8 @@ def analyze_nu_menh(state: dict, gender: str = "nu") -> dict | None:
             "type": "an_trong_thuc_thuong_khinh",
             "count_tag": "it_con",
             "narrative": (
-                "Nhật chủ vượng + Ấn trọng + Thực Thương khinh → "
-                "**ÍT CON** (theo Trích Thiên Tủy). Ấn khắc Thực Thương."
+                "Nhật chủ vượng + Ấn trọng + Thực Thương nhẹ → cấu trúc thiên về nội tâm chín chắn, "
+                "cần kênh biểu đạt thoải mái (**không dùng để dự đoán số con hay khả năng sinh sản**)."
             ),
         }
     elif day_strong and tai >= 1.5 and an >= 1 and thuc_thuong >= 0.5:
@@ -116,24 +116,27 @@ def analyze_nu_menh(state: dict, gender: str = "nu") -> dict | None:
             "type": "tai_giai_an_khac",
             "count_tag": "nhieu_con",
             "narrative": (
-                "Nhật chủ vượng + có Tài + có Ấn + Thực Thương → "
-                "**CON CÁI ĐẦY ĐỦ** (Tài chế Ấn, Ấn không khắc Thực Thương)."
+                "Nhật chủ vượng + có Tài + có Ấn + Thực Thương → cấu trúc luân chuyển hài hòa giữa "
+                "nguồn lực, học hỏi và biểu đạt (**không dự đoán chuyện sinh con**)."
             ),
         }
     elif day_weak and an >= 1 and thuc_thuong < 1:
         children_pattern = {
             "type": "nhuoc_co_an_khong_thuc",
             "count_tag": "co_con",
-            "narrative": "Nhật chủ nhược + có Ấn (không Thực Thương) → CON CÁI ĐẦY ĐỦ.",
+            "narrative": (
+                "Nhật chủ nhược + có Ấn (ít Thực Thương) → cấu trúc có điểm tựa ổn định "
+                "(**không dự đoán chuyện sinh con**)."
+            ),
         }
     elif day_weak and thuc_thuong >= 2 and an < 0.5:
         children_pattern = {
             "type": "nhuoc_thuc_thuong_vuong_khong_an",
             "count_tag": "kho_con",
             "narrative": (
-                "Nhật chủ nhược + Thực Thương vượng + không Ấn → "
-                "**KHÓ CÓ CON** (cấu trúc khô — theo Trích Thiên Tủy). "
-                "Cần điều chỉnh môi trường + bổ Ấn."
+                "Nhật chủ nhược + Thực Thương vượng + ít Ấn → lực biểu đạt ra ngoài nhiều trong khi "
+                "điểm tựa nghỉ ngơi ít (**tuyệt đối không dự đoán khả năng sinh sản hay y khoa**; "
+                "nên giữ nhịp hồi phục sức bền)."
             ),
         }
 
@@ -151,10 +154,9 @@ def analyze_nu_menh(state: dict, gender: str = "nu") -> dict | None:
             "severity": "neutral",
             "narrative": (
                 "**Cấu trúc Thực Thương vượng + Tỷ Kiếp + Tài**. "
-                "Quan niệm cổ trong Trích Thiên Tủy gọi là 'dâm tà' — NHƯNG đây là góc nhìn "
-                "phong kiến. Theo góc nhìn hiện đại: cấu trúc này = tính cách THOÁNG, "
-                "giao tiếp rộng, độc lập tài chính, sáng tạo. KHÔNG phải xấu. "
-                "Chỉ là tính cách mạnh mẽ, lựa chọn đối tác kỹ và giao tiếp tốt là đủ."
+                "Sách cận đại từng gắn nhãn định kiến giới cho tổ hợp này; theo góc nhìn hiện đại 2027: "
+                "cấu trúc này thể hiện tính cách cởi mở, giao tiếp rộng, độc lập tài chính và sáng tạo — "
+                "chỉ cần đặt ranh giới rõ và giao tiếp thẳng thắn."
             ),
             "paradigm_warning": (
                 "⚠️ Trích Thiên Tủy Ch.6 thuộc thời cận đại, có thiên kiến giới. "
