@@ -317,4 +317,25 @@ describe('TuVi3LayerPanel', () => {
     await vi.waitFor(() => expect(el.textContent).toContain('Chưa tải được lá số, vui lòng kiểm tra lại ngày giờ sinh.'))
     expect(el.textContent).not.toContain('CANARY_1990_05_15_PII')
   })
+
+  it('rơi về thông báo sạch khi data.detail hoặc Error.message chỉ toàn khoảng trắng', async () => {
+    let lan = 0
+    vi.stubGlobal('fetch', vi.fn(async (u) => {
+      if (!String(u).includes('from-birth')) return new Response(JSON.stringify({ detail: 'skip' }), { status: 422 })
+      lan += 1
+      if (lan === 1) return new Response(JSON.stringify({ detail: '   ' }), { status: 503 })
+      if (lan === 2) return new Response(JSON.stringify({ detail: '   ' }), { status: 200 })
+      throw new Error('   ')
+    }))
+    const el = document.createElement('div')
+    const p = reactive({ birthDatetimeLocal: '1975-11-02T14:30', gender: 'nam' })
+    const app = createApp({ render: () => h(TuVi3LayerPanel, p) })
+    app.mount(el)
+    dang.push(app)
+    await vi.waitFor(() => expect(el.textContent).toContain('HTTP 503'))
+    p.birthDatetimeLocal = '1976-01-03T10:00'
+    await vi.waitFor(() => expect(el.textContent).toContain('Chưa tải được lá số, vui lòng kiểm tra lại ngày giờ sinh.'))
+    p.birthDatetimeLocal = '1977-02-04T09:00'
+    await vi.waitFor(() => expect(el.textContent).toContain('Không thể tải lá số lúc này.'))
+  })
 })
