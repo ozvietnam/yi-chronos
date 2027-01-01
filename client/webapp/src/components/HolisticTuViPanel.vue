@@ -255,10 +255,10 @@ async function doiTinh() {
             Đan xen cả lực đỡ &amp; lực ma sát
           </span>
           <span v-if="thanhTroc.vo_chinh_dieu_menh" class="htv-badge">
-            Mệnh Vô Chính Diệu · đọc kèm đối cung
+            Mệnh Vô Chính Diệu (ô Bản mệnh không có sao chính · đọc kèm ô đối diện)
           </span>
           <span v-if="thanhTroc.has_tuan_triet_menh" class="htv-badge">
-            Có Tuần/Triệt tại Mệnh
+            Có Tuần/Triệt tại Mệnh (nhịp chững &amp; lọc lại)
           </span>
         </div>
 
