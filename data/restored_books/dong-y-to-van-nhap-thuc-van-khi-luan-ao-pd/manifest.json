@@ -1,6 +1,8 @@
 {
   "book_id": "dong-y-to-van-nhap-thuc-van-khi-luan-ao-pd",
   "title_vi": "Tố Vấn Nhập Thức Vận Khí Luận Áo (Lưu Ôn Thư · Tứ Khố Toàn Thư)",
+  "title_orig": "Tố Vấn Nhập Thức Vận Khí Luận Áo (Khâm Định Tứ Khố Toàn Thư bản)",
+  "author": "Lưu Ôn Thư (Bắc Tống)",
   "author_vi": "Lưu Ôn Thư (Triều Tán Lang · Thái Y Học Tư Nghiệp Bắc Tống)",
   "era_vi": "Bắc Tống (tự đề năm Nguyên Phù Kỷ Mão 1099)",
   "school": "dong_y_van_khi",
@@ -19,5 +21,5 @@
     10
   ],
   "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Tố Vấn Nhập Thức Vận Khí Luận Áo của Lưu Ôn Thư (1099) trên 5 văn bản Tứ Khố Toàn Thư (đã cắt chân trang công sản và 136 ký tự độ rộng bằng không [2+3+43+30+58]): 20.105 ký tự / 1.272 dòng / 18.719 chữ Hán thuộc bộ CJK chuẩn và mở rộng A–G, đúng 21 chữ hiếm qua 4 vùng A/B/E/F (gồm 2BEEA vùng E và 2D9C2 vùng F). Bao quát 31 luận (chứng thực sai số 30 vs 31 luận và 27 vs 29 đồ của Tiều Công Vũ), thẩm định Tố Vấn Di Thiên (Thích Pháp Luận), 5 phép giải uất và ca Nguyên Phong Tân Dậu 1081 (Hạc Lưu kỷ vỡ đê Hoàng Hà) của Hồ Nguyên. Kho PD kinh_dich / dong_y_van_khi.",
-  "bytes_utf8": 28110
+  "bytes_utf8": 30025
 }

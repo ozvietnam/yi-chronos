@@ -117,12 +117,25 @@ def test_w139_pd_yunqilunao_and_ziweiquanshu() -> None:
         payload = r_c.json()
         assert len(payload.get("lexicon_4cot") or []) >= 1, bid
         assert payload.get("subject_id") == expected_subj, bid
+        assert payload.get("author") == manifest["author"], bid
+        assert payload.get("title_orig") == manifest["title_orig"], bid
 
+        r_pdf = client.get(f"/api/library/restored-books/{bid}/export-pdf")
+        assert r_pdf.status_code == 200, (bid, r_pdf.text)
+        assert r_pdf.headers.get("content-type", "").startswith("application/pdf"), bid
+        assert r_pdf.content.startswith(b"%PDF-"), bid
         if fitz is not None:
-            r_pdf = client.get(f"/api/library/restored-books/{bid}/pdf")
-            if r_pdf.status_code == 200:
-                doc = fitz.open(stream=r_pdf.content, filetype="pdf")
-                assert len(doc) >= 1
+            doc = fitz.open(stream=r_pdf.content, filetype="pdf")
+            try:
+                assert len(doc) >= expected_pages, (bid, len(doc))
+                for pno, p in enumerate(doc):
+                    pt = p.get_text()
+                    assert "#### " not in pt, (bid, pno + 1)
+                    assert "*" not in pt, (bid, pno + 1)
+                    assert not _CJK_RE.search(pt), (bid, pno + 1)
+                    for f in p.get_fonts():
+                        assert "LastResort" not in str(f[3]), (bid, pno + 1, f[3])
+            finally:
                 doc.close()
 
 
@@ -142,6 +155,10 @@ def test_w139_domain_accuracy_and_primary_theorems() -> None:
         "Hạc Lưu",
         "1081",
         "Vương Băng",
+        "Thái Cung",
+        "Thấp thắng Hàn",
+        "Kiêm Thiên",
+        "354 ngày",
     ):
         assert token in yq, f"YQLA missing: {token}"
 
