@@ -105,7 +105,7 @@ def analyze_luc_than(bat_tu_state: dict) -> dict:
             "loi_sach": cau, "trang": trang,
             "plain_dual": luc_than_plain_pair(ten),
             "narrative": (
-                f"**{ten}**: sách xét qua {', '.join(t.lower() for t in cac_than)} («{cau}», tr. {trang}). Trong lá: "
+                f"{ten}: sách xét qua {', '.join(t.lower() for t in cac_than)} («{cau}», tr. {trang}). Trong lá: "
                 + ("; ".join(v["mo_ta"] for v in vt) if vt else "không có sao này, cả trên can lẫn trong chi") + "."),
         })
 
