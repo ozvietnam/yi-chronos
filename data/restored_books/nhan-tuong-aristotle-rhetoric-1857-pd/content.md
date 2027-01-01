@@ -18,7 +18,7 @@
 | Refer to the judge | 偏情蔽眼 | Quy về người xét | Cảm xúc riêng của người quan sát làm lệch kết luận. |
 | Tình thái | 平心觀照 | Tình thái | Giữ lòng phẳng trước khi đọc bất kỳ nét mặt hay lời nói nào. |
 
-**Lưu ý đọc phản biện:** Ghi chú bản in: dấu nháy đơn sau `ill-will` là chỉ dấu chú thích chân trang trong bản OCR 1857.
+**Lưu ý đọc phản biện:** Ghi chú bản in: dấu nháy đơn sau ill-will là chỉ dấu chú thích chân trang số 8 trong bản OCR Bohn 1857.
 
 ## Chương 2 · Ta dễ tin cậy người tử tế hơn mọi lời biện luận sắc bén
 
@@ -80,17 +80,17 @@
 
 **Lưu ý đọc phản biện:** Mỗi người có chất giọng bẩm sinh khác nhau; điều rèn được là nhịp thở và sự rõ chữ.
 
-## Chương 6 · Vẻ đẹp đầu tiên của lời nói là sáng rõ, mộc mạc mà không thô
+## Chương 6 · Vẻ đẹp đầu tiên của lời nói là sáng rõ, đúng mực mà không khoa trương
 
-> THE virtue of diction, however, consists in being perspicuous, and not mean
+> let excellence of style be defined to consist in its being clear
 
-**Dẫn đọc & Dịch ý tiếng Việt:** Câu kết cặp thứ 41: hãy nói thẳng, dễ hiểu và lịch sự thay vì dùng từ ngữ khó hiểu gây rối cho người nghe — tinh thần làm sạch mọi thuật ngữ máy trong Viện Nhân Tướng Thực Chứng để bất kỳ ai cũng tự đọc hiểu được.
+**Dẫn đọc & Dịch ý tiếng Việt:** Câu kết cặp thứ 41 (đúng *Rhetoric* quyển III chương II, tr. 207 — nguyên văn nối tiếp: không thấp thô, không khoa trương quá tầm đề tài, mà đúng mực trang nhã): hãy nói thẳng, dễ hiểu và lịch sự thay vì dùng từ ngữ khó hiểu gây rối cho người nghe — tinh thần làm sạch mọi thuật ngữ máy trong Viện Nhân Tướng Thực Chứng để bất kỳ ai cũng tự đọc hiểu được.
 
 **Từ điển 4 cột**
 
 | Thuật ngữ gốc | Bình giải cổ | Hán Việt / Thuật ngữ | Giải nghĩa hiện đại |
 | --- | --- | --- | --- |
-| Perspicuous | 明晰易曉 | Sáng rõ dễ hiểu | Chọn lời bình dân chính xác thay vì từ sáo rỗng khó hiểu. |
-| Not mean | 樸而不俗 | Mộc mà không thô | Giữ giọng điệu giản dị, trang nhã và tôn trọng người nghe. |
+| Being clear | 明晰易曉 | Sáng rõ dễ hiểu | Chọn lời bình dân chính xác thay vì từ sáo rỗng khó hiểu. |
+| In good taste | 樸雅得體 | Đúng mực trang nhã | Giữ giọng điệu giản dị, không thô mà cũng không khoa trương. |
 
 **Lưu ý đọc phản biện:** Tư liệu tu từ học cổ điển phục vụ tự phản tư; không thay thế chẩn đoán y khoa hay trị liệu giọng nói.
