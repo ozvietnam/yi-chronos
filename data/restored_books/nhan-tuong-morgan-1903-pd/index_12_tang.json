@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-morgan-1903-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ C. Lloyd Morgan · An Introduction to Comparative Psychology (1903) về nguyên tắc thận trọng Morgan's Canon, dòng chú ý, thói quen có tổ chức và tự chủ.",
+  "monographs": [
+    {
+      "slug": "mg-01-nguyen-tac-than-trong",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Nguyên tắc thận trọng: không suy diễn quá đà khi lời giải thích giản dị đã đủ",
+      "title_zh": "Comparative Psychology · Morgan's Canon",
+      "primary_source_url": "https://archive.org/details/introductiontoco00morguoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "in no case is an animal activity to be interpreted as the outcome of the exercise of a higher psychical faculty, if it can be fairly interpreted as the outcome of the exercise of one which stands lower in the psychological scale.",
+      "summary_vi": "Nguyên tắc nổi tiếng Morgan's Canon là lá chắn khoa học hoàn hảo cho kho 200 ấn phẩm: khi thấy ai đó nhíu mày, im lặng hay đổi giọng, hãy nghĩ trước tới ánh sáng, thiếu ngủ, mỏi mắt hay lo lắng thoáng qua thay vì vội suy ra tính cách hay ý đồ xấu.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học thực chứng phạm vi công cộng (C. Lloyd Morgan, London: W. Scott, lời tựa tháng 9/1903, Internet Archive). Chỉ dùng để hiểu nguyên tắc thận trọng khi giải thích hành vi (Morgan's Canon), bản chất tạm thời của làn sóng âm giọng, sự chú ý phân tán và cách rèn luyện biến việc khó thành thói quen nhẹ nhàng — không thay thế chẩn đoán y khoa hay đoán mệnh. Áp dụng trực tiếp khi tự soi và giao tiếp: chống gán nhãn tâm lý không có bằng chứng.",
+      "author_context": {
+        "era_vi": "Ấn bản London: W. Scott, lời tựa tháng 9/1903 (bản đầu 1894; Internet Archive)",
+        "authors_vi": "C. Lloyd Morgan (1903 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Không bao giờ giải thích một hành vi bằng năng lực phức tạp cao hơn nếu giải thích giản dị hơn đã đủ (Morgan's Canon); khi đọc hay nghe luôn có dòng suy nghĩ nền có thể bất chợt chen ngang làm lệch chú ý; kỹ năng thành thục nhờ thói quen có tổ chức thay vì gồng kiểm soát từng động tác lẻ; âm giọng là làn sóng thoáng qua phụ thuộc dây thanh và hơi thở lúc ấy; cốt lõi tự chủ là tiết chế điều khó chịu và củng cố thói quen hữu ích; thói quen thứ cấp mang theo mục tiêu mà ta đã đặt ra khi luyện tập.",
+        "polemical_target_vi": "Đọc quá đà nội tâm hay phẩm giá từ một cử chỉ đơn lẻ (trái nguyên tắc thận trọng giải thích), gồng kiểm soát vụn vặt từng chi tiết và coi trạng thái thoáng qua là bản chất cố định."
+      }
+    },
+    {
+      "slug": "mg-02-dong-chu-y-chen-ngang",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Khi đọc hay lắng nghe, dòng suy nghĩ nền luôn có thể chen ngang làm ánh mắt lệch nhịp",
+      "title_zh": "Comparative Psychology · Wave of Consciousness",
+      "primary_source_url": "https://archive.org/details/introductiontoco00morguoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Often when one is reading or listening to a discourse, there is an undercurrent of subconsciousness, wholly unconnected with the subject of the book or the lecture ; presently this may rise unbidden, and monopolise the wave crest;",
+      "summary_vi": "Một khoảnh khắc ánh mắt lơ đãng trong cuộc họp thường chỉ là ý nghĩ khác thoáng trôi lên đỉnh sóng chú ý — không hề đồng nghĩa với thiếu tôn trọng hay lơ là tính cách. Đừng vội đóng khung con người từ vài giây không tập trung.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học thực chứng phạm vi công cộng (C. Lloyd Morgan, London: W. Scott, lời tựa tháng 9/1903, Internet Archive). Chỉ dùng để hiểu nguyên tắc thận trọng khi giải thích hành vi (Morgan's Canon), bản chất tạm thời của làn sóng âm giọng, sự chú ý phân tán và cách rèn luyện biến việc khó thành thói quen nhẹ nhàng — không thay thế chẩn đoán y khoa hay đoán mệnh. Không quy kết ánh mắt thoáng phân tâm là thái độ giả tạo hay thiếu trung thực.",
+      "author_context": {
+        "era_vi": "Ấn bản London: W. Scott, lời tựa tháng 9/1903 (bản đầu 1894; Internet Archive)",
+        "authors_vi": "C. Lloyd Morgan (1903 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Không bao giờ giải thích một hành vi bằng năng lực phức tạp cao hơn nếu giải thích giản dị hơn đã đủ (Morgan's Canon); khi đọc hay nghe luôn có dòng suy nghĩ nền có thể bất chợt chen ngang làm lệch chú ý; kỹ năng thành thục nhờ thói quen có tổ chức thay vì gồng kiểm soát từng động tác lẻ; âm giọng là làn sóng thoáng qua phụ thuộc dây thanh và hơi thở lúc ấy; cốt lõi tự chủ là tiết chế điều khó chịu và củng cố thói quen hữu ích; thói quen thứ cấp mang theo mục tiêu mà ta đã đặt ra khi luyện tập.",
+        "polemical_target_vi": "Đọc quá đà nội tâm hay phẩm giá từ một cử chỉ đơn lẻ (trái nguyên tắc thận trọng giải thích), gồng kiểm soát vụn vặt từng chi tiết và coi trạng thái thoáng qua là bản chất cố định."
+      }
+    },
+    {
+      "slug": "mg-03-thoi-quen-co-to-chuc",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Người gồng kiểm soát từng động tác lẻ sẽ thua người đã rèn thành thói quen trơn tru",
+      "title_zh": "Comparative Psychology · Organised Habit",
+      "primary_source_url": "https://archive.org/details/introductiontoco00morguoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "The swordsman who had to focus his attention on, and exercise fully conscious control over each several parry, would soon succumb to his better trained antagonist in whom all this is a matter of organised habit carried out subconsciously.",
+      "summary_vi": "Đối chiếu thẳng với câu thao nhi đắc chi tắc khinh của Tuân Tử (#199): lúc mới chỉnh dáng ngồi thẳng, vai thả lỏng hay giọng nói chậm rãi ta phải để ý kỹ; đến khi thành thói quen có tổ chức, toàn bộ phong thái tự vận hành nhẹ tênh.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học thực chứng phạm vi công cộng (C. Lloyd Morgan, London: W. Scott, lời tựa tháng 9/1903, Internet Archive). Chỉ dùng để hiểu nguyên tắc thận trọng khi giải thích hành vi (Morgan's Canon), bản chất tạm thời của làn sóng âm giọng, sự chú ý phân tán và cách rèn luyện biến việc khó thành thói quen nhẹ nhàng — không thay thế chẩn đoán y khoa hay đoán mệnh. Minh họa sức mạnh của luyện tập có chủ đích, không đánh giá phản xạ bẩm sinh.",
+      "author_context": {
+        "era_vi": "Ấn bản London: W. Scott, lời tựa tháng 9/1903 (bản đầu 1894; Internet Archive)",
+        "authors_vi": "C. Lloyd Morgan (1903 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Không bao giờ giải thích một hành vi bằng năng lực phức tạp cao hơn nếu giải thích giản dị hơn đã đủ (Morgan's Canon); khi đọc hay nghe luôn có dòng suy nghĩ nền có thể bất chợt chen ngang làm lệch chú ý; kỹ năng thành thục nhờ thói quen có tổ chức thay vì gồng kiểm soát từng động tác lẻ; âm giọng là làn sóng thoáng qua phụ thuộc dây thanh và hơi thở lúc ấy; cốt lõi tự chủ là tiết chế điều khó chịu và củng cố thói quen hữu ích; thói quen thứ cấp mang theo mục tiêu mà ta đã đặt ra khi luyện tập.",
+        "polemical_target_vi": "Đọc quá đà nội tâm hay phẩm giá từ một cử chỉ đơn lẻ (trái nguyên tắc thận trọng giải thích), gồng kiểm soát vụn vặt từng chi tiết và coi trạng thái thoáng qua là bản chất cố định."
+      }
+    },
+    {
+      "slug": "mg-04-am-giong-la-song-thoang-qua",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Âm giọng giống hoa năm cũ — chỉ là đợt rung thoáng qua của không khí tại khoảnh khắc ấy",
+      "title_zh": "Comparative Psychology · Transient Tone",
+      "primary_source_url": "https://archive.org/details/introductiontoco00morguoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "any phase of the psychical wave no more continues to exist, as such a phase, than last year's roses, or than the tones of my voice which made the air vibrate five minutes ago.",
+      "summary_vi": "Hình ảnh đầy chất thơ mà cực chuẩn xác: một lần hụt hơi, giọng khàn hay câu nói vội năm phút trước tan đi ngay trong không khí — nó không hề đóng đinh giá trị hay số phận cả đời người nói.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học thực chứng phạm vi công cộng (C. Lloyd Morgan, London: W. Scott, lời tựa tháng 9/1903, Internet Archive). Chỉ dùng để hiểu nguyên tắc thận trọng khi giải thích hành vi (Morgan's Canon), bản chất tạm thời của làn sóng âm giọng, sự chú ý phân tán và cách rèn luyện biến việc khó thành thói quen nhẹ nhàng — không thay thế chẩn đoán y khoa hay đoán mệnh. Cấm đoán mệnh trọn đời từ một đoạn ghi âm ngắn hay một lần phát biểu căng thẳng.",
+      "author_context": {
+        "era_vi": "Ấn bản London: W. Scott, lời tựa tháng 9/1903 (bản đầu 1894; Internet Archive)",
+        "authors_vi": "C. Lloyd Morgan (1903 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Không bao giờ giải thích một hành vi bằng năng lực phức tạp cao hơn nếu giải thích giản dị hơn đã đủ (Morgan's Canon); khi đọc hay nghe luôn có dòng suy nghĩ nền có thể bất chợt chen ngang làm lệch chú ý; kỹ năng thành thục nhờ thói quen có tổ chức thay vì gồng kiểm soát từng động tác lẻ; âm giọng là làn sóng thoáng qua phụ thuộc dây thanh và hơi thở lúc ấy; cốt lõi tự chủ là tiết chế điều khó chịu và củng cố thói quen hữu ích; thói quen thứ cấp mang theo mục tiêu mà ta đã đặt ra khi luyện tập.",
+        "polemical_target_vi": "Đọc quá đà nội tâm hay phẩm giá từ một cử chỉ đơn lẻ (trái nguyên tắc thận trọng giải thích), gồng kiểm soát vụn vặt từng chi tiết và coi trạng thái thoáng qua là bản chất cố định."
+      }
+    },
+    {
+      "slug": "mg-05-cot-loi-cua-tu-chu",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Cốt lõi của tự chủ là biết hãm lại phản xạ vội và củng cố hành vi hữu ích",
+      "title_zh": "Comparative Psychology · Essential Feature of Control",
+      "primary_source_url": "https://archive.org/details/introductiontoco00morguoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Here, in fact, we have in simple expression that which is the essential feature of control, the inhibition of activities which are distasteful and associated with discomfort, and the conscious reinforcement of activities which are pleasurable and lead to satisfactory results.",
+      "summary_vi": "Định nghĩa khoa học giản dị cho câu công tâm sinh minh của Tuân Tử: tự rèn không phải phép màu huyền bí mà chỉ là hai động tác lặp lại — dừng thói quen gây căng mỏi và củng cố những thói quen giúp thân tâm sáng rõ, dễ chịu.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học thực chứng phạm vi công cộng (C. Lloyd Morgan, London: W. Scott, lời tựa tháng 9/1903, Internet Archive). Chỉ dùng để hiểu nguyên tắc thận trọng khi giải thích hành vi (Morgan's Canon), bản chất tạm thời của làn sóng âm giọng, sự chú ý phân tán và cách rèn luyện biến việc khó thành thói quen nhẹ nhàng — không thay thế chẩn đoán y khoa hay đoán mệnh. Tập trung thay đổi hành vi khả thi thay vì tự trách cảm xúc tự nhiên nảy sinh.",
+      "author_context": {
+        "era_vi": "Ấn bản London: W. Scott, lời tựa tháng 9/1903 (bản đầu 1894; Internet Archive)",
+        "authors_vi": "C. Lloyd Morgan (1903 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Không bao giờ giải thích một hành vi bằng năng lực phức tạp cao hơn nếu giải thích giản dị hơn đã đủ (Morgan's Canon); khi đọc hay nghe luôn có dòng suy nghĩ nền có thể bất chợt chen ngang làm lệch chú ý; kỹ năng thành thục nhờ thói quen có tổ chức thay vì gồng kiểm soát từng động tác lẻ; âm giọng là làn sóng thoáng qua phụ thuộc dây thanh và hơi thở lúc ấy; cốt lõi tự chủ là tiết chế điều khó chịu và củng cố thói quen hữu ích; thói quen thứ cấp mang theo mục tiêu mà ta đã đặt ra khi luyện tập.",
+        "polemical_target_vi": "Đọc quá đà nội tâm hay phẩm giá từ một cử chỉ đơn lẻ (trái nguyên tắc thận trọng giải thích), gồng kiểm soát vụn vặt từng chi tiết và coi trạng thái thoáng qua là bản chất cố định."
+      }
+    },
+    {
+      "slug": "mg-06-thoi-quen-mang-muc-tieu",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Mọi thói quen đã thành hình đều giữ nguyên mục tiêu tử tế mà ta đặt vào khi rèn luyện",
+      "title_zh": "Comparative Psychology · Purposive Habit",
+      "primary_source_url": "https://archive.org/details/introductiontoco00morguoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Thus are habits formed, and a whole class of activities known as secondary reflex actions are established. Such habits will carry with them the purposive nature impressed upon them by the control under which they have taken form.",
+      "summary_vi": "Lời kết đẹp khép lại trọn vẹn 200 ấn phẩm Đông–Tây: khi ta nuôi một mục tiêu chân thành ngay từ đầu — như lắng nghe kỹ, ngủ đủ, nói điềm đạm — thói quen hình thành sau đó tự mang theo đúng tinh thần ấy suốt chặng đường dài.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học thực chứng phạm vi công cộng (C. Lloyd Morgan, London: W. Scott, lời tựa tháng 9/1903, Internet Archive). Chỉ dùng để hiểu nguyên tắc thận trọng khi giải thích hành vi (Morgan's Canon), bản chất tạm thời của làn sóng âm giọng, sự chú ý phân tán và cách rèn luyện biến việc khó thành thói quen nhẹ nhàng — không thay thế chẩn đoán y khoa hay đoán mệnh. Khẳng định tinh thần tự chủ và chuyển hóa: thói quen luôn có thể rèn mới ở mọi độ tuổi.",
+      "author_context": {
+        "era_vi": "Ấn bản London: W. Scott, lời tựa tháng 9/1903 (bản đầu 1894; Internet Archive)",
+        "authors_vi": "C. Lloyd Morgan (1903 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Không bao giờ giải thích một hành vi bằng năng lực phức tạp cao hơn nếu giải thích giản dị hơn đã đủ (Morgan's Canon); khi đọc hay nghe luôn có dòng suy nghĩ nền có thể bất chợt chen ngang làm lệch chú ý; kỹ năng thành thục nhờ thói quen có tổ chức thay vì gồng kiểm soát từng động tác lẻ; âm giọng là làn sóng thoáng qua phụ thuộc dây thanh và hơi thở lúc ấy; cốt lõi tự chủ là tiết chế điều khó chịu và củng cố thói quen hữu ích; thói quen thứ cấp mang theo mục tiêu mà ta đã đặt ra khi luyện tập.",
+        "polemical_target_vi": "Đọc quá đà nội tâm hay phẩm giá từ một cử chỉ đơn lẻ (trái nguyên tắc thận trọng giải thích), gồng kiểm soát vụn vặt từng chi tiết và coi trạng thái thoáng qua là bản chất cố định."
+      }
+    }
+  ]
+}

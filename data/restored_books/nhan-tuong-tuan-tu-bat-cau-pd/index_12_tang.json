@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-tuan-tu-bat-cau-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Tuân Tử · Bất Cẩu Thiên về sự cân bằng ứng xử, chữ thành dưỡng tâm, thận trọng nơi riêng tư, rèn thói quen bền và công tâm sáng suốt.",
+  "monographs": [
+    {
+      "slug": "xbg-01-chuan-muc-can-bang",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Rộng rãi mà không buông thả, sắc sảo mà không cay nghiệt — ấy là phong thái chín chắn",
+      "title_zh": "不苟篇 · 至文",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=荀子/不苟篇&oldid=380303",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "君子寬而不僈，廉而不劌，辯而不争，察而不激， 直立而不勝，堅彊而不曓，柔從而不流，恭敬謹慎而容，夫是之謂至文。",
+      "summary_vi": "Tám cặp cân bằng hiếm có của Tuân Tử cho nghệ thuật ứng xử: mọi nét đẹp trên gương mặt hay lời nói đều nằm ở điểm giữa sống động — mềm mà không yếu, thẳng mà không gây đau, kiên định mà không hung hăng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Tuân Tử · Bất Cẩu Thiên, zh.wikisource.org). Chỉ dùng để tự rèn lòng chân thành (thành), giữ nhịp ôn hòa trước vui–buồn và thuận–nghịch, công tâm tránh thiên kiến và kiên trì luyện tập biến việc tốt thành thói quen tự nhiên — không thay thế chẩn đoán y khoa hay đoán mệnh. Dùng tự điều tiết giao tiếp hằng ngày, không chấm điểm cứng nhắc cho người khác.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Tuân Huống · zh.wikisource.org, revid=380303)",
+        "authors_vi": "Tuân Tử · Bất Cẩu Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Rộng rãi mà không buông lỏng, ngay thẳng mà không làm tổn thương, mạnh mẽ mà không nóng nảy — ấy là vẻ đẹp chín chắn; vui giữ hòa nhã có trật tự, buồn giữ tĩnh tại sáng rõ; nuôi tâm không gì hay hơn chữ thành — thành ở lòng nhân thì hiện ra dáng vẻ và thần thái; đức chín chắn thì lặng lẽ mà người hiểu, không giận mà vẫn có sức nặng; giữ lấy thì được, buông thì mất, luyện bền thành nhẹ nhàng; công tâm sinh sáng suốt, thiên lệch sinh tối tăm.",
+        "polemical_target_vi": "Chạy theo hào nhoáng cực đoan, giả vờ chân thành chỉ trên nét mặt hay lời nói, thiên kiến chủ quan khi nhìn người và bỏ dở giữa chừng khi rèn luyện thói quen."
+      }
+    },
+    {
+      "slug": "xbg-02-vui-buon-co-trat-tu",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Vui thì ôn hòa sáng rõ, buồn thì tĩnh tại rành mạch; thuận không kiêu, khó không rối",
+      "title_zh": "不苟篇 · 喜憂有理",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=荀子/不苟篇&oldid=380303",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "喜則和而理，憂則静而理；通則文而明，窮則約而詳。",
+      "summary_vi": "Bốn hoàn cảnh thử thách trực tiếp khí sắc và giọng nói nhất trong đời người: giữ được trật tự êm ái khi vui mừng, lắng tĩnh khi buồn bã, khiêm cung khi thuận lợi và gọn gàng kỹ lưỡng lúc khó khăn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Tuân Tử · Bất Cẩu Thiên, zh.wikisource.org). Chỉ dùng để tự rèn lòng chân thành (thành), giữ nhịp ôn hòa trước vui–buồn và thuận–nghịch, công tâm tránh thiên kiến và kiên trì luyện tập biến việc tốt thành thói quen tự nhiên — không thay thế chẩn đoán y khoa hay đoán mệnh. Cho phép bản thân cảm nhận buồn–vui tự nhiên, không ép kìm nén cảm xúc tiêu cực.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Tuân Huống · zh.wikisource.org, revid=380303)",
+        "authors_vi": "Tuân Tử · Bất Cẩu Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Rộng rãi mà không buông lỏng, ngay thẳng mà không làm tổn thương, mạnh mẽ mà không nóng nảy — ấy là vẻ đẹp chín chắn; vui giữ hòa nhã có trật tự, buồn giữ tĩnh tại sáng rõ; nuôi tâm không gì hay hơn chữ thành — thành ở lòng nhân thì hiện ra dáng vẻ và thần thái; đức chín chắn thì lặng lẽ mà người hiểu, không giận mà vẫn có sức nặng; giữ lấy thì được, buông thì mất, luyện bền thành nhẹ nhàng; công tâm sinh sáng suốt, thiên lệch sinh tối tăm.",
+        "polemical_target_vi": "Chạy theo hào nhoáng cực đoan, giả vờ chân thành chỉ trên nét mặt hay lời nói, thiên kiến chủ quan khi nhìn người và bỏ dở giữa chừng khi rèn luyện thói quen."
+      }
+    },
+    {
+      "slug": "xbg-03-duong-tam-bang-chu-thanh",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Nuôi tâm không gì hơn chữ thành: chân thành giữ lòng nhân thì tự hiện ra dáng vẻ và thần thái",
+      "title_zh": "不苟篇 · 養心莫善於誠",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=荀子/不苟篇&oldid=380303",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "君子養心莫善於誠，致誠則無它事矣，唯仁之爲守，唯義之爲行。誠心守仁則形，形則神，神則能化矣；誠心行義則理，理則明，明則能變矣。",
+      "summary_vi": "Câu nói biểu tượng hoàn hảo cho đại cột mốc 100 cặp Đông–Tây: chuỗi Thành → Hình → Thần → Hóa tóm gọn trọn vẹn triết lý xuyên suốt 199 cuốn sách — khi bên trong chân thành và sống tử tế đủ lâu, nét mặt, ánh mắt và giọng nói tự nhiên chuyển hóa sáng rõ.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Tuân Tử · Bất Cẩu Thiên, zh.wikisource.org). Chỉ dùng để tự rèn lòng chân thành (thành), giữ nhịp ôn hòa trước vui–buồn và thuận–nghịch, công tâm tránh thiên kiến và kiên trì luyện tập biến việc tốt thành thói quen tự nhiên — không thay thế chẩn đoán y khoa hay đoán mệnh. Không bao giờ suy đoán người ít nói hay mặt nghiêm là 'thiếu thành tâm'.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Tuân Huống · zh.wikisource.org, revid=380303)",
+        "authors_vi": "Tuân Tử · Bất Cẩu Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Rộng rãi mà không buông lỏng, ngay thẳng mà không làm tổn thương, mạnh mẽ mà không nóng nảy — ấy là vẻ đẹp chín chắn; vui giữ hòa nhã có trật tự, buồn giữ tĩnh tại sáng rõ; nuôi tâm không gì hay hơn chữ thành — thành ở lòng nhân thì hiện ra dáng vẻ và thần thái; đức chín chắn thì lặng lẽ mà người hiểu, không giận mà vẫn có sức nặng; giữ lấy thì được, buông thì mất, luyện bền thành nhẹ nhàng; công tâm sinh sáng suốt, thiên lệch sinh tối tăm.",
+        "polemical_target_vi": "Chạy theo hào nhoáng cực đoan, giả vờ chân thành chỉ trên nét mặt hay lời nói, thiên kiến chủ quan khi nhìn người và bỏ dở giữa chừng khi rèn luyện thói quen."
+      }
+    },
+    {
+      "slug": "xbg-04-lang-le-ma-co-trong-luong",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Đức chín chắn thì im lặng mà người vẫn hiểu, chưa ban ơn đã thân, chẳng giận mà vẫn trang nghiêm",
+      "title_zh": "不苟篇 · 嘿然而喻",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=荀子/不苟篇&oldid=380303",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "君子至德，嘿然而喻，未施而親，不怒而威。夫此順命，以慎其獨者也。",
+      "summary_vi": "Sự tin cậy cao nhất không đến từ giọng quát to hay khoe khoang dài dòng, mà từ thói quen giữ đúng lời ngay cả khi không ai nhìn thấy (thận kỳ độc).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Tuân Tử · Bất Cẩu Thiên, zh.wikisource.org). Chỉ dùng để tự rèn lòng chân thành (thành), giữ nhịp ôn hòa trước vui–buồn và thuận–nghịch, công tâm tránh thiên kiến và kiên trì luyện tập biến việc tốt thành thói quen tự nhiên — không thay thế chẩn đoán y khoa hay đoán mệnh. Nhắc tự soi nhất quán giữa nơi đông người và lúc riêng tư.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Tuân Huống · zh.wikisource.org, revid=380303)",
+        "authors_vi": "Tuân Tử · Bất Cẩu Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Rộng rãi mà không buông lỏng, ngay thẳng mà không làm tổn thương, mạnh mẽ mà không nóng nảy — ấy là vẻ đẹp chín chắn; vui giữ hòa nhã có trật tự, buồn giữ tĩnh tại sáng rõ; nuôi tâm không gì hay hơn chữ thành — thành ở lòng nhân thì hiện ra dáng vẻ và thần thái; đức chín chắn thì lặng lẽ mà người hiểu, không giận mà vẫn có sức nặng; giữ lấy thì được, buông thì mất, luyện bền thành nhẹ nhàng; công tâm sinh sáng suốt, thiên lệch sinh tối tăm.",
+        "polemical_target_vi": "Chạy theo hào nhoáng cực đoan, giả vờ chân thành chỉ trên nét mặt hay lời nói, thiên kiến chủ quan khi nhìn người và bỏ dở giữa chừng khi rèn luyện thói quen."
+      }
+    },
+    {
+      "slug": "xbg-05-ren-ben-hoa-nhe-nhang",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Giữ lấy thì được, buông ra thì mất; nắm vững rồi việc trở nên nhẹ nhàng và bền bỉ tới đích",
+      "title_zh": "不苟篇 · 操而得之則輕",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=荀子/不苟篇&oldid=380303",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "操之則得之，舍之則失之。操而得之則輕，輕則獨行，獨行而不舍則濟矣。",
+      "summary_vi": "Kết nối trực tiếp với nguyên lý thói quen của C. Lloyd Morgan (#200): mới tập điều chỉnh tư thế, hơi thở hay lời nói thì còn gượng nặng; kiên trì không bỏ thì dần hóa nhẹ tênh và tự chạy êm.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Tuân Tử · Bất Cẩu Thiên, zh.wikisource.org). Chỉ dùng để tự rèn lòng chân thành (thành), giữ nhịp ôn hòa trước vui–buồn và thuận–nghịch, công tâm tránh thiên kiến và kiên trì luyện tập biến việc tốt thành thói quen tự nhiên — không thay thế chẩn đoán y khoa hay đoán mệnh. Không hứa kết quả tức thì qua đêm; chuyển hóa đến từ luyện tập dài hơi.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Tuân Huống · zh.wikisource.org, revid=380303)",
+        "authors_vi": "Tuân Tử · Bất Cẩu Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Rộng rãi mà không buông lỏng, ngay thẳng mà không làm tổn thương, mạnh mẽ mà không nóng nảy — ấy là vẻ đẹp chín chắn; vui giữ hòa nhã có trật tự, buồn giữ tĩnh tại sáng rõ; nuôi tâm không gì hay hơn chữ thành — thành ở lòng nhân thì hiện ra dáng vẻ và thần thái; đức chín chắn thì lặng lẽ mà người hiểu, không giận mà vẫn có sức nặng; giữ lấy thì được, buông thì mất, luyện bền thành nhẹ nhàng; công tâm sinh sáng suốt, thiên lệch sinh tối tăm.",
+        "polemical_target_vi": "Chạy theo hào nhoáng cực đoan, giả vờ chân thành chỉ trên nét mặt hay lời nói, thiên kiến chủ quan khi nhìn người và bỏ dở giữa chừng khi rèn luyện thói quen."
+      }
+    },
+    {
+      "slug": "xbg-06-cong-tam-sinh-sang-suot",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Công tâm thì sáng suốt, thiên lệch thì mờ tối; chân tín sinh linh hoạt, khoe khoang sinh mê lầm",
+      "title_zh": "不苟篇 · 公生明",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=荀子/不苟篇&oldid=380303",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "公生明，偏生闇，端慤生通，詐僞生塞，誠信生神，夸誕生惑。",
+      "summary_vi": "Lời nhắc đạo đức vàng trước khi nhìn hay nhận xét bất kỳ ai: bỏ bớt định kiến ngoại hình thì mắt nhìn tự sáng, sống ngay thật thì giao tiếp tự thông thoáng và đáng tin.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Tuân Tử · Bất Cẩu Thiên, zh.wikisource.org). Chỉ dùng để tự rèn lòng chân thành (thành), giữ nhịp ôn hòa trước vui–buồn và thuận–nghịch, công tâm tránh thiên kiến và kiên trì luyện tập biến việc tốt thành thói quen tự nhiên — không thay thế chẩn đoán y khoa hay đoán mệnh. Bắt buộc tách sự thật quan sát được khỏi mọi suy đoán hay định kiến cảm tính.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Tuân Huống · zh.wikisource.org, revid=380303)",
+        "authors_vi": "Tuân Tử · Bất Cẩu Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Rộng rãi mà không buông lỏng, ngay thẳng mà không làm tổn thương, mạnh mẽ mà không nóng nảy — ấy là vẻ đẹp chín chắn; vui giữ hòa nhã có trật tự, buồn giữ tĩnh tại sáng rõ; nuôi tâm không gì hay hơn chữ thành — thành ở lòng nhân thì hiện ra dáng vẻ và thần thái; đức chín chắn thì lặng lẽ mà người hiểu, không giận mà vẫn có sức nặng; giữ lấy thì được, buông thì mất, luyện bền thành nhẹ nhàng; công tâm sinh sáng suốt, thiên lệch sinh tối tăm.",
+        "polemical_target_vi": "Chạy theo hào nhoáng cực đoan, giả vờ chân thành chỉ trên nét mặt hay lời nói, thiên kiến chủ quan khi nhìn người và bỏ dở giữa chừng khi rèn luyện thói quen."
+      }
+    }
+  ]
+}

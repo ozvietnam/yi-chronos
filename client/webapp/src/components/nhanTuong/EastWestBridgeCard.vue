@@ -1096,6 +1096,17 @@ const BRIDGES = [
     westView: "Môi trường giao tiếp định hình âm giọng âm thầm, còn sự bình thản thật được rèn qua đối thoại kiên nhẫn nhiều vòng.",
     action: "Hôm nay giữ giờ nghỉ tối đúng hẹn, bớt nói vội khi bất đồng và chọn một môi trường trò chuyện ôn hòa.",
   },
+  {
+    id: "bat-cau-morgan",
+    short: "Chữ thành & Nguyên tắc thận trọng",
+    eastSource: "Tuân Tử · Bất Cẩu Thiên",
+    eastQuote: "“Nuôi tâm không gì hơn chữ thành: chân thành giữ lòng nhân thì tự hiện ra dáng vẻ và thần thái; công tâm thì sáng suốt.”",
+    eastView: "Giữ lấy thì được, buông thì mất; kiên trì rèn thói quen chín chắn sẽ nhẹ nhàng và bền bỉ tới đích.",
+    westSource: "C. Lloyd Morgan (1903)",
+    westQuote: "“Không bao giờ giải thích một hành vi bằng năng lực cao hơn nếu lời giải thích giản dị hơn đã đủ.”",
+    westView: "Mọi thói quen rèn qua tự chủ đều mang theo đúng mục tiêu ban đầu ta đặt ra; một lần hụt giọng chỉ là sóng thoáng qua.",
+    action: "Khi nhận xét bất kỳ ai hôm nay, kiểm tra yếu tố nghỉ ngơi–bối cảnh trước tiên rồi giữ một thói quen tử tế nhỏ mỗi ngày.",
+  },
 ];
 
 const selectedId = ref("fold");
