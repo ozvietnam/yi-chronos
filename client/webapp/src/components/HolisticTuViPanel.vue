@@ -379,8 +379,9 @@ async function doiTinh() {
 .htv-badges { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.75rem; }
 .htv-badge {
   font-size: 0.78rem;
-  padding: 0.18rem 0.55rem;
-  border-radius: 999px;
+  line-height: 1.35;
+  padding: 0.22rem 0.6rem;
+  border-radius: 10px;
   border: 1px solid rgba(154, 116, 56, 0.4);
   background: #fffdf7;
   color: #4f3c20;
