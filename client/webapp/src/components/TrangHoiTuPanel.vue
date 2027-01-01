@@ -25,6 +25,12 @@ import ActivePersonBar from "./ActivePersonBar.vue";
 import { activePerson, personLabel } from "../stores/userDataStore.js";
 import { isAuthenticated, sessionToken } from "../stores/authStore.js";
 import { resolvePersonTimezone } from "../lib/dongHo.js";
+import {
+  LOCAL_MIRROR_EVENT,
+  clearLocalMirrorSummary,
+  loadLocalMirrorSummary,
+  localMirrorSummaryRef,
+} from "../utils/localMirrorBridge.js";
 
 const emit = defineEmits(["open-page"]);
 
@@ -665,11 +671,21 @@ watch([personKey, birthDatetime, gender, timezone, ziConvention], ([pk, bd, gd])
   }
 });
 
+function syncLocalMirror() {
+  loadLocalMirrorSummary();
+}
+
+function clearLocalMirror() {
+  clearLocalMirrorSummary();
+}
+
 onMounted(() => {
   lastPersonSig = `${personKey.value}|${birthDatetime.value}|${gender.value}`;
+  syncLocalMirror();
   if (typeof window !== "undefined") {
     window.addEventListener("beforeprint", handleBeforePrint);
     window.addEventListener("afterprint", handleAfterPrint);
+    window.addEventListener(LOCAL_MIRROR_EVENT, syncLocalMirror);
   }
   if (hasBirth.value) loadConvergence();
 });
@@ -682,6 +698,7 @@ onBeforeUnmount(() => {
   if (typeof window !== "undefined") {
     window.removeEventListener("beforeprint", handleBeforePrint);
     window.removeEventListener("afterprint", handleAfterPrint);
+    window.removeEventListener(LOCAL_MIRROR_EVENT, syncLocalMirror);
   }
 });
 </script>
@@ -713,6 +730,30 @@ onBeforeUnmount(() => {
         </button>
       </div>
     </header>
+
+    <section
+      v-if="localMirrorSummaryRef"
+      class="ht-bridge-card"
+      data-test="ht-local-mirror-bridge"
+      aria-label="Đối chiếu Nhân Tướng vừa tự soi tại máy"
+    >
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px;">
+        <span class="ht-tier1-kicker">
+          Nhân Tướng vừa tự soi tại máy (0 ảnh gửi máy chủ · chỉ lưu tạm trong tab này)
+        </span>
+        <div class="no-print" style="display: flex; gap: 8px;">
+          <button type="button" class="ht-btn-ghost" @click="emit('open-page', 'nhan-tuong')">Mở lại Phòng Tự Soi</button>
+          <button type="button" class="ht-btn-ghost" @click="clearLocalMirror">Xóa khỏi phiên</button>
+        </div>
+      </div>
+      <p><strong>{{ localMirrorSummaryRef.tier1_headline_vi }}</strong></p>
+      <p v-if="localMirrorSummaryRef.tier2_summary_vi" class="ht-bridge-act">
+        {{ localMirrorSummaryRef.tier2_summary_vi }}
+      </p>
+      <p v-if="localMirrorSummaryRef.tier1_action_vi" class="ht-bridge-act">
+        <strong>Gợi ý nhỏ:</strong> {{ localMirrorSummaryRef.tier1_action_vi }}
+      </p>
+    </section>
 
     <div class="no-print ht-controls-panel">
       <ActivePersonBar />
