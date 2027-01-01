@@ -80,8 +80,10 @@ def bat_tu_holistic(
     from engine.bat_tu.compatibility import NAP_AM_NAMES
     from engine.bat_tu.holistic_verifier import std_meridian_for_tz, verify_holistic_bat_tu
     from engine.bat_tu.nap_am_plain import nap_am_plain_pair
+    from engine.bat_tu.ngu_hanh_plain import ngu_hanh_plain_pair
     from engine.bat_tu.special_pattern_plain import special_pattern_plain_pair
     from engine.bat_tu.than_sat_plain import than_sat_plain_pair
+    from engine.bat_tu.thap_than_plain import thap_than_plain_pair, thien_can_plain_pair
     from engine.bat_tu.tiet_khi_plain import tiet_khi_plain_pair
     from engine.bat_tu.truong_sinh_plain import truong_sinh_plain_pair
 
@@ -170,6 +172,20 @@ def bat_tu_holistic(
     holistic["chi_gio_plain"] = (
         chi_gio_plain_pair(hr_p.get("branch")) if isinstance(hr_p, dict) else None
     )
+    dm_info = (chart.get("tu_tru") or {}).get("day_master") or {}
+    holistic["day_master_plain"] = (
+        thien_can_plain_pair(dm_info.get("stem")) if isinstance(dm_info, dict) else None
+    )
+    holistic["day_element_plain"] = (
+        ngu_hanh_plain_pair(dm_info.get("element")) if isinstance(dm_info, dict) else None
+    )
+    holistic["pillars_thap_than_plain"] = {
+        pos: plain
+        for pos in ("year", "month", "hour")
+        if isinstance(pillars, dict)
+        and isinstance((p := pillars.get(pos)), dict)
+        and (plain := thap_than_plain_pair(p.get("stem_thap_than"))) is not None
+    }
     return {
         "longitude_source": lon_source,
         "effective_timezone": effective_tz,
