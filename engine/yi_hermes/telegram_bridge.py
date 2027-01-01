@@ -239,7 +239,7 @@ async def _process_message(
         return
 
     soul_key = f"telegram:{tg_user_id}"
-    LOGGER.info(f"Message from {username or first_name} ({tg_user_id}): {text[:80]}")
+    LOGGER.info("Incoming message received (len=%d)", len(text))
 
     # Slash commands (fast path, no LLM)
     reply: str
@@ -303,7 +303,7 @@ async def _poll_loop(config: TelegramConfig) -> None:
             )
             bot_info = resp.json()
             if not bot_info.get("ok"):
-                LOGGER.error(f"Bot auth failed: {bot_info}")
+                LOGGER.error("Bot auth failed (error_code=%s)", bot_info.get("error_code"))
                 return
             LOGGER.info(f"Bot OK: @{bot_info['result']['username']}")
         except httpx.HTTPError as e:
@@ -346,7 +346,7 @@ async def _poll_loop(config: TelegramConfig) -> None:
                 continue
 
             if not data.get("ok"):
-                LOGGER.warning(f"getUpdates not ok: {data}")
+                LOGGER.warning("getUpdates not ok (error_code=%s)", data.get("error_code"))
                 await asyncio.sleep(5)
                 continue
 
@@ -367,6 +367,9 @@ def run_bridge() -> int:
         level=logging.INFO,
         format="%(asctime)s %(levelname)s %(name)s %(message)s",
     )
+    # httpx/httpcore INFO logs print full request URLs, which include /bot<token>/.
+    logging.getLogger("httpx").setLevel(logging.WARNING)
+    logging.getLogger("httpcore").setLevel(logging.WARNING)
 
     config = _load_config_from_env()
     if config is None:
@@ -374,8 +377,8 @@ def run_bridge() -> int:
         return 1
 
     LOGGER.info(
-        f"Bridge config: token=***{config.token[-6:]}, "
-        f"allowed_users={config.allowed_users or 'OPEN'}"
+        "Bridge config: token=configured, allowed_users=%s",
+        len(config.allowed_users) if config.allowed_users else "OPEN",
     )
 
     # Handle Ctrl+C cleanly
