@@ -356,9 +356,10 @@ def test_api_routes_m6_and_m7_preflight(tmp_path: Path, monkeypatch):
     assert r_hl.status_code == 200
     assert "ADR-0002" not in str(r_hl.json().get("rendered_svg") or "")
     for _payload in (" " * 40000 + "(Kế thừa nguyên văn abc", "a" + " " * 40000 + "b", "(Kế thừa nguyên văn " * 10000):
+        # Dùng trần 0.5s (ReDoS bậc 2 trên 200k ký tự mất nhiều giây) để tránh nhiễu 0.1002s–0.1007s trên runner CI.
         _t0 = _time.perf_counter()
         _clean_public_overview_text(_payload)
-        assert (_time.perf_counter() - _t0) < 0.1, f"ReDoS regression len={len(_payload)}"
+        assert (_time.perf_counter() - _t0) < 0.5, f"ReDoS regression len={len(_payload)}"
 
     # Khách ẩn danh, user thường, hoặc lỗi xác thực đều fail-closed (0 passages / 0 tabular_verses).
     from unittest.mock import patch
