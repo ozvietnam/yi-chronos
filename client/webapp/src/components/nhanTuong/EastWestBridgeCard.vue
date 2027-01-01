@@ -1184,6 +1184,17 @@ const BRIDGES = [
     westView: "Khí chất thuộc cảm giác bẩm sinh, còn nhân cách thuộc rèn luyện đạo đức; kiên nhẫn chính là đá thử vàng của đức tính.",
     action: "Chọn một thói quen nhỏ tử tế lặp đều 7 ngày thay vì đặt thêm lời hứa chung chung, và giữ bình tĩnh khi gặp trở ngại.",
   },
+  {
+    id: "thuyet-kiem-james-1899",
+    short: "An tọa định khí & Thả lỏng",
+    eastSource: "Trang Tử · Thuyết Kiếm Thiên",
+    eastQuote: "“Ngồi yên và điều hòa hơi thở; tránh ánh mắt trợn căng và lời nói nghẹn gấp khi nóng nảy.”",
+    eastView: "Giữ bước đi khoan thai, lấy trí tuệ và liêm chính làm gốc thay cho hung hăng hiếu thắng.",
+    westSource: "William James (1899)",
+    westQuote: "“Âu lo khó xâm nhập khi vầng trán thư giãn, hơi thở êm sâu và mọi cơ bắp đều thả lỏng.”",
+    westView: "Biến thói quen tốt thành đồng minh bằng chuỗi đều đặn và điều chỉnh cảm xúc qua tư thế, ánh nhìn, giọng nói.",
+    action: "Khi thấy vai gồng hoặc giọng sắp cao lên, hạ nhẹ chân mày, ngồi thẳng lưng và thở chậm đều 60 giây trước khi nói tiếp.",
+  },
 ];
 
 const selectedId = ref("fold");

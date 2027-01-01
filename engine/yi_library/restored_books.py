@@ -432,6 +432,8 @@ BOOK_TITLES = {
     "nhan-tuong-lewes-1879-pd": "George Henry Lewes · Nghiên Cứu Tâm Lý Học (1879 · London)",
     "nhan-tuong-tuan-tu-zheng-lun-pd": "Tuân Tử · Chính Luận Thiên — Minh Bạch & Giá Trị Nội Lực (Wikisource)",
     "nhan-tuong-amiel-1885-pd": "Henri-Frédéric Amiel · Nhật Ký Nội Tâm (1885 · London & New York)",
+    "nhan-tuong-trang-tu-thuyet-kiem-pd": "Trang Tử · Thuyết Kiếm Thiên — Điều Khí & Ánh Nhìn Điềm Đạm (Wikisource)",
+    "nhan-tuong-william-james-talks-1899-pd": "William James · Tâm Lý Học Thực Hành (1899 · New York)",
     # Tổng tập thực chứng tự chủ (PUBLIC-DOMAIN, 100% nghiên cứu YI-Chronos — 6/6 PDF)
     "bat-tu-thuc-chung-tong-hop": "Bát Tự Thực Chứng — Tổng Tập 40 Chuyên Khảo (v15.0)",
     "trach-nhat-xong-dat-tet-2027": "Trạch Nhật, Xuất Hành & Xông Đất Tết Đinh Mùi 2027 (Thực Chứng)",
@@ -713,6 +715,8 @@ BOOK_CATEGORIES = {
     "nhan-tuong-lewes-1879-pd": "Nhân Tướng Học",
     "nhan-tuong-tuan-tu-zheng-lun-pd": "Nhân Tướng Học",
     "nhan-tuong-amiel-1885-pd": "Nhân Tướng Học",
+    "nhan-tuong-trang-tu-thuyet-kiem-pd": "Nhân Tướng Học",
+    "nhan-tuong-william-james-talks-1899-pd": "Nhân Tướng Học",
     "bat-tu-thuc-chung-tong-hop": "Tứ Trụ — Bát Tự",
     "trach-nhat-xong-dat-tet-2027": "Lịch — Phong Thuỷ",
 }

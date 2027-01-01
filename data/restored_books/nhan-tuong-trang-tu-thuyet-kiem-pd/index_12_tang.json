@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-trang-tu-thuyet-kiem-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn ẩn dụ từ Trang Tử · Thuyết Kiếm về giữ tâm sáng, nhận diện dấu hiệu căng gắt ánh mắt–giọng nói, bước đi khoan thai và an tọa định khí.",
+  "monographs": [
+    {
+      "slug": "ztk-01-giu-tam-sang-truoc-loi-ich",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Giữ lòng tỉnh táo trước lợi ích nhất thời để còn nói được lời thẳng và đúng",
+      "title_zh": "說劍 · 莊子弗受",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/說劍&oldid=11117718",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "太子乃使人以千金奉莊子。莊子弗受，與使者俱往見太子",
+      "summary_vi": "Khởi đầu câu chuyện không phải vũ lực mà là một thái độ điềm tĩnh: không bị vật chất làm mờ mắt thì ánh nhìn mới tự do và lời khuyên mới đủ sức thuyết phục.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Thuyết Kiếm, zh.wikisource.org). Chỉ dùng để đọc ẩn dụ văn hóa về sự bình tĩnh điều khí, tránh ánh nhìn căng gắt và lời nói nghẹn gấp khi nóng nảy, đặt trí tuệ–liêm chính–hòa hợp cộng đồng lên trước hung hăng hiếu thắng — không cổ vũ bạo lực, không thay thế chẩn đoán y khoa hay đoán mệnh. Áp dụng như tinh thần giữ ranh giới minh bạch trong tư vấn và hợp tác.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Trang Tử · Ngoại/Tạp thiên · zh.wikisource.org, revid=11117718)",
+        "authors_vi": "Trang Tử · Thuyết Kiếm (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Giữ tâm sáng trước lợi ích nhất thời; nhận diện dấu hiệu căng thẳng quá mức ở ánh mắt trợn gắt và lời nói nghẹn gấp; lấy bình tĩnh tiếp nhận và thuận thời làm gốc thay vì vội vàng bộc phát; lấy trí tuệ, liêm chính, hiền lương và bền lòng làm sức mạnh thật; thuận quy luật tự nhiên và hòa hợp lòng người; cuối cùng quay về ngồi yên và định khí.",
+        "polemical_target_vi": "Thói nóng nảy hiếu thắng thể hiện qua ánh nhìn căng cứng và giọng nói gắt gỏng, dùng sức mạnh thuần túy thay cho trí tuệ và đạo đức, cũng như lao vào tranh hơn thua không đem lại lợi ích cho đời sống chung."
+      }
+    },
+    {
+      "slug": "ztk-02-canh-bao-mat-tron-giong-gat",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Nhận diện dấu hiệu căng gắt ở ánh mắt trợn cứng và lời nói nghẹn khó nghe",
+      "title_zh": "說劍 · 瞋目而語難",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/說劍&oldid=11117718",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "蓬頭，突鬢，垂冠，曼胡之纓，短後之衣，瞋目而語難",
+      "summary_vi": "Bức phác họa kinh điển về trạng thái mất bình tĩnh mà William James (#216) cũng mô tả gần hai thiên niên kỷ sau: trán nhíu, mắt căng, vai cứng và nhịp thở ngắn khiến giọng nói bị nghẹn và khó nghe.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Thuyết Kiếm, zh.wikisource.org). Chỉ dùng để đọc ẩn dụ văn hóa về sự bình tĩnh điều khí, tránh ánh nhìn căng gắt và lời nói nghẹn gấp khi nóng nảy, đặt trí tuệ–liêm chính–hòa hợp cộng đồng lên trước hung hăng hiếu thắng — không cổ vũ bạo lực, không thay thế chẩn đoán y khoa hay đoán mệnh. Dùng tự nhận diện lúc mình đang quá tải để thả lỏng, cấm phán xét ngoại hình ai.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Trang Tử · Ngoại/Tạp thiên · zh.wikisource.org, revid=11117718)",
+        "authors_vi": "Trang Tử · Thuyết Kiếm (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Giữ tâm sáng trước lợi ích nhất thời; nhận diện dấu hiệu căng thẳng quá mức ở ánh mắt trợn gắt và lời nói nghẹn gấp; lấy bình tĩnh tiếp nhận và thuận thời làm gốc thay vì vội vàng bộc phát; lấy trí tuệ, liêm chính, hiền lương và bền lòng làm sức mạnh thật; thuận quy luật tự nhiên và hòa hợp lòng người; cuối cùng quay về ngồi yên và định khí.",
+        "polemical_target_vi": "Thói nóng nảy hiếu thắng thể hiện qua ánh nhìn căng cứng và giọng nói gắt gỏng, dùng sức mạnh thuần túy thay cho trí tuệ và đạo đức, cũng như lao vào tranh hơn thua không đem lại lợi ích cho đời sống chung."
+      }
+    },
+    {
+      "slug": "ztk-03-khong-voi-vang-boc-phat",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Bước đi khoan thai và không hấp tấp vội vàng khi bước vào đối thoại căng thẳng",
+      "title_zh": "說劍 · 入殿門不趨",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/說劍&oldid=11117718",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "莊子入殿門不趨，見王不拜。",
+      "summary_vi": "Một chi tiết giàu tính quan sát thân–tâm: trước khung cảnh đầy áp lực, giữ bước chân đều và hơi thở chậm tạo ra không gian lắng lại cho chính mình và người đối diện.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Thuyết Kiếm, zh.wikisource.org). Chỉ dùng để đọc ẩn dụ văn hóa về sự bình tĩnh điều khí, tránh ánh nhìn căng gắt và lời nói nghẹn gấp khi nóng nảy, đặt trí tuệ–liêm chính–hòa hợp cộng đồng lên trước hung hăng hiếu thắng — không cổ vũ bạo lực, không thay thế chẩn đoán y khoa hay đoán mệnh. Tôn trọng phép lịch sự thực tế; cốt lõi là sự bình tĩnh bên trong chứ không kiêu ngạo.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Trang Tử · Ngoại/Tạp thiên · zh.wikisource.org, revid=11117718)",
+        "authors_vi": "Trang Tử · Thuyết Kiếm (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Giữ tâm sáng trước lợi ích nhất thời; nhận diện dấu hiệu căng thẳng quá mức ở ánh mắt trợn gắt và lời nói nghẹn gấp; lấy bình tĩnh tiếp nhận và thuận thời làm gốc thay vì vội vàng bộc phát; lấy trí tuệ, liêm chính, hiền lương và bền lòng làm sức mạnh thật; thuận quy luật tự nhiên và hòa hợp lòng người; cuối cùng quay về ngồi yên và định khí.",
+        "polemical_target_vi": "Thói nóng nảy hiếu thắng thể hiện qua ánh nhìn căng cứng và giọng nói gắt gỏng, dùng sức mạnh thuần túy thay cho trí tuệ và đạo đức, cũng như lao vào tranh hơn thua không đem lại lợi ích cho đời sống chung."
+      }
+    },
+    {
+      "slug": "ztk-04-tri-tue-liem-chinh-lam-goc",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Lấy trí tuệ, sự liêm chính, đức hiền lương và lòng trung thực làm sức mạnh thật",
+      "title_zh": "說劍 · 知勇清廉賢良",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/說劍&oldid=11117718",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "以知勇士爲鋒，以清廉士爲鍔，以賢良士爲脊，以忠聖士爲鐔",
+      "summary_vi": "Trang Tử chuyển hóa hẳn hình ảnh thanh kiếm sắc sang phẩm chất con người: sức bền vững thật sự của một tập thể không nằm ở hung hăng ồn ào mà ở sự sáng suốt, minh bạch và tử tế.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Thuyết Kiếm, zh.wikisource.org). Chỉ dùng để đọc ẩn dụ văn hóa về sự bình tĩnh điều khí, tránh ánh nhìn căng gắt và lời nói nghẹn gấp khi nóng nảy, đặt trí tuệ–liêm chính–hòa hợp cộng đồng lên trước hung hăng hiếu thắng — không cổ vũ bạo lực, không thay thế chẩn đoán y khoa hay đoán mệnh. Đọc hoàn toàn theo nghĩa ẩn dụ đạo đức xây dựng, tuyệt đối không cổ vũ xung đột.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Trang Tử · Ngoại/Tạp thiên · zh.wikisource.org, revid=11117718)",
+        "authors_vi": "Trang Tử · Thuyết Kiếm (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Giữ tâm sáng trước lợi ích nhất thời; nhận diện dấu hiệu căng thẳng quá mức ở ánh mắt trợn gắt và lời nói nghẹn gấp; lấy bình tĩnh tiếp nhận và thuận thời làm gốc thay vì vội vàng bộc phát; lấy trí tuệ, liêm chính, hiền lương và bền lòng làm sức mạnh thật; thuận quy luật tự nhiên và hòa hợp lòng người; cuối cùng quay về ngồi yên và định khí.",
+        "polemical_target_vi": "Thói nóng nảy hiếu thắng thể hiện qua ánh nhìn căng cứng và giọng nói gắt gỏng, dùng sức mạnh thuần túy thay cho trí tuệ và đạo đức, cũng như lao vào tranh hơn thua không đem lại lợi ích cho đời sống chung."
+      }
+    },
+    {
+      "slug": "ztk-05-thuan-tu-nhien-hoa-long-nguoi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Thuận quy luật tự nhiên, theo nhịp bốn mùa và hòa hợp với lòng người",
+      "title_zh": "說劍 · 中和民意",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/說劍&oldid=11117718",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "上法圓天以順三光，下法方地以順四時，中和民意以安四鄉。",
+      "summary_vi": "Khí sắc tốt nhất không sinh ra từ gồng ép ngược quy luật mà từ sống thuận nhịp ngày–đêm, mùa nóng–lạnh và biết lắng nghe để mọi người quanh mình cảm thấy an ổn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Thuyết Kiếm, zh.wikisource.org). Chỉ dùng để đọc ẩn dụ văn hóa về sự bình tĩnh điều khí, tránh ánh nhìn căng gắt và lời nói nghẹn gấp khi nóng nảy, đặt trí tuệ–liêm chính–hòa hợp cộng đồng lên trước hung hăng hiếu thắng — không cổ vũ bạo lực, không thay thế chẩn đoán y khoa hay đoán mệnh. Gợi mở lối sống hài hòa cộng đồng và thuận nhịp sinh học tự nhiên.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Trang Tử · Ngoại/Tạp thiên · zh.wikisource.org, revid=11117718)",
+        "authors_vi": "Trang Tử · Thuyết Kiếm (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Giữ tâm sáng trước lợi ích nhất thời; nhận diện dấu hiệu căng thẳng quá mức ở ánh mắt trợn gắt và lời nói nghẹn gấp; lấy bình tĩnh tiếp nhận và thuận thời làm gốc thay vì vội vàng bộc phát; lấy trí tuệ, liêm chính, hiền lương và bền lòng làm sức mạnh thật; thuận quy luật tự nhiên và hòa hợp lòng người; cuối cùng quay về ngồi yên và định khí.",
+        "polemical_target_vi": "Thói nóng nảy hiếu thắng thể hiện qua ánh nhìn căng cứng và giọng nói gắt gỏng, dùng sức mạnh thuần túy thay cho trí tuệ và đạo đức, cũng như lao vào tranh hơn thua không đem lại lợi ích cho đời sống chung."
+      }
+    },
+    {
+      "slug": "ztk-06-ngoi-yen-dinh-khi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Bốn chữ giải phóng cả căng thẳng trong ngày: ngồi yên và điều hòa hơi thở",
+      "title_zh": "說劍 · 安坐定氣",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/說劍&oldid=11117718",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "莊子曰：「大王安坐定氣，劒事已畢奏矣。」",
+      "summary_vi": "Khép lại trọn vẹn khi đối chiếu với William James (#216): chỉ cần ngồi vững, hạ vai, giãn cơ trán và thở sâu đều thì cơn nóng nảy tự lắng xuống và sự sáng suốt quay trở lại.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Thuyết Kiếm, zh.wikisource.org). Chỉ dùng để đọc ẩn dụ văn hóa về sự bình tĩnh điều khí, tránh ánh nhìn căng gắt và lời nói nghẹn gấp khi nóng nảy, đặt trí tuệ–liêm chính–hòa hợp cộng đồng lên trước hung hăng hiếu thắng — không cổ vũ bạo lực, không thay thế chẩn đoán y khoa hay đoán mệnh. Thực hành 60 giây thở chậm mỗi khi thấy vai gồng hoặc giọng sắp cao lên.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Trang Tử · Ngoại/Tạp thiên · zh.wikisource.org, revid=11117718)",
+        "authors_vi": "Trang Tử · Thuyết Kiếm (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Giữ tâm sáng trước lợi ích nhất thời; nhận diện dấu hiệu căng thẳng quá mức ở ánh mắt trợn gắt và lời nói nghẹn gấp; lấy bình tĩnh tiếp nhận và thuận thời làm gốc thay vì vội vàng bộc phát; lấy trí tuệ, liêm chính, hiền lương và bền lòng làm sức mạnh thật; thuận quy luật tự nhiên và hòa hợp lòng người; cuối cùng quay về ngồi yên và định khí.",
+        "polemical_target_vi": "Thói nóng nảy hiếu thắng thể hiện qua ánh nhìn căng cứng và giọng nói gắt gỏng, dùng sức mạnh thuần túy thay cho trí tuệ và đạo đức, cũng như lao vào tranh hơn thua không đem lại lợi ích cho đời sống chung."
+      }
+    }
+  ]
+}

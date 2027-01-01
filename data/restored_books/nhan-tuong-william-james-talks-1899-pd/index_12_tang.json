@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-william-james-talks-1899-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn từ Talks to Teachers on Psychology (Henry Holt, 1899) về xây thói quen tốt, hành động ngay, tư thế–giọng nói và thả lỏng trán–hơi thở.",
+  "monographs": [
+    {
+      "slug": "wjt-01-than-kinh-lam-dong-minh",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Điều lớn nhất của giáo dục là biến hệ thần kinh thành đồng minh thay vì kẻ thù",
+      "title_zh": "Talks to Teachers · Value of Good Habits",
+      "primary_source_url": "https://archive.org/details/talkstoteacherso1899jame",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "the great thing in all education is to make our nervous system our ally instead of our enemy.",
+      "summary_vi": "Khi giấc ngủ, dáng ngồi và lời nói êm đã thành nhịp quen tự động, ta không còn phải tốn sức gồng diễn mỗi khi giao tiếp — năng lượng quý giá được dành cho sự sáng suốt và tử tế.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học thực hành phạm vi công cộng (William James, New York: Henry Holt and Company, 1899, Internet Archive). Chỉ dùng để hiểu cách biến thói quen tốt thành đồng minh hằng ngày, khởi động ngay khi vừa quyết tâm, duy trì khả năng nỗ lực nhỏ, điều chỉnh cảm xúc qua tư thế–ánh nhìn–lời nói và thả lỏng cơ trán–hơi thở–cơ bắp — không thay thế chẩn đoán y khoa hay đoán mệnh. Xây từng thói quen nhỏ êm ái để cơ thể tự đồng hành thay vì ép mình kiệt sức.",
+      "author_context": {
+        "era_vi": "Ấn bản New York: Henry Holt and Company, 1899 (Internet Archive)",
+        "authors_vi": "William James (1899 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Biến hệ thần kinh thành đồng minh thay vì kẻ thù thông qua thói quen tốt; giữ mạch đều không phá lệ khi thói quen mới chưa bám rễ; tận dụng ngay cơ hội đầu tiên để hành động theo quyết tâm tốt; giữ cho sức nỗ lực luôn tươi mới bằng một việc rèn nhỏ mỗi ngày; con đường chủ động để tìm lại niềm vui là ngồi ngay ngắn, nhìn quanh dịu dàng và nói năng như khi lòng đang sáng; thả lỏng vầng trán, điều hòa hơi thở chậm và buông căng cơ bắp giúp tâm trí lắng yên.",
+        "polemical_target_vi": "Thói gồng căng cơ mặt và hơi thở dồn dập kéo dài, trì hoãn mãi mà không hành động theo quyết tâm tốt và buông thói quen giữa chừng."
+      }
+    },
+    {
+      "slug": "wjt-02-khong-pha-le-khi-thoi-quen-moi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Đừng để xảy ra ngoại lệ khi thói quen tốt mới còn chưa bám rễ vững trong đời sống",
+      "title_zh": "Talks to Teachers · Continuity of Training",
+      "primary_source_url": "https://archive.org/details/talkstoteacherso1899jame",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Each lapse is like the letting fall of a ball of string which one is carefully winding up : a single slip undoes more than a great many turns will wind again.",
+      "summary_vi": "Chuỗi 7 ngày liên tục giữ hơi thở chậm hoặc đi ngủ sớm giống như quấn cuộn chỉ: giữ liền mạch dù chỉ 5 phút mỗi ngày luôn dễ và bền hơn làm nhiều rồi đứt quãng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học thực hành phạm vi công cộng (William James, New York: Henry Holt and Company, 1899, Internet Archive). Chỉ dùng để hiểu cách biến thói quen tốt thành đồng minh hằng ngày, khởi động ngay khi vừa quyết tâm, duy trì khả năng nỗ lực nhỏ, điều chỉnh cảm xúc qua tư thế–ánh nhìn–lời nói và thả lỏng cơ trán–hơi thở–cơ bắp — không thay thế chẩn đoán y khoa hay đoán mệnh. Nếu lỡ quên một hôm, quay lại ngay hôm sau thay vì tự trách hay bỏ cuộc hẳn.",
+      "author_context": {
+        "era_vi": "Ấn bản New York: Henry Holt and Company, 1899 (Internet Archive)",
+        "authors_vi": "William James (1899 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Biến hệ thần kinh thành đồng minh thay vì kẻ thù thông qua thói quen tốt; giữ mạch đều không phá lệ khi thói quen mới chưa bám rễ; tận dụng ngay cơ hội đầu tiên để hành động theo quyết tâm tốt; giữ cho sức nỗ lực luôn tươi mới bằng một việc rèn nhỏ mỗi ngày; con đường chủ động để tìm lại niềm vui là ngồi ngay ngắn, nhìn quanh dịu dàng và nói năng như khi lòng đang sáng; thả lỏng vầng trán, điều hòa hơi thở chậm và buông căng cơ bắp giúp tâm trí lắng yên.",
+        "polemical_target_vi": "Thói gồng căng cơ mặt và hơi thở dồn dập kéo dài, trì hoãn mãi mà không hành động theo quyết tâm tốt và buông thói quen giữa chừng."
+      }
+    },
+    {
+      "slug": "wjt-03-hanh-dong-ngay-co-hoi-dau",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Nắm lấy cơ hội đầu tiên để biến mọi ý định tốt thành hành động thật ngay lập tức",
+      "title_zh": "Talks to Teachers · First Opportunity",
+      "primary_source_url": "https://archive.org/details/talkstoteacherso1899jame",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Seize the very first possible opportunity to act on every resolution you make, and on every emotional prompting you may experience in the direction of the habits you aspire to gain.",
+      "summary_vi": "Một cảm hứng thiện lành nếu không kịp đi qua tay và chân sẽ tan mất. Muốn giọng nói mềm hơn hay vai thả lỏng hơn, hãy thực hành ngay ở cuộc trò chuyện kế tiếp thay vì đợi đầu tuần.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học thực hành phạm vi công cộng (William James, New York: Henry Holt and Company, 1899, Internet Archive). Chỉ dùng để hiểu cách biến thói quen tốt thành đồng minh hằng ngày, khởi động ngay khi vừa quyết tâm, duy trì khả năng nỗ lực nhỏ, điều chỉnh cảm xúc qua tư thế–ánh nhìn–lời nói và thả lỏng cơ trán–hơi thở–cơ bắp — không thay thế chẩn đoán y khoa hay đoán mệnh. Chọn hành động rất nhỏ làm được trong 2 phút để không bị ngại ngùng trì hoãn.",
+      "author_context": {
+        "era_vi": "Ấn bản New York: Henry Holt and Company, 1899 (Internet Archive)",
+        "authors_vi": "William James (1899 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Biến hệ thần kinh thành đồng minh thay vì kẻ thù thông qua thói quen tốt; giữ mạch đều không phá lệ khi thói quen mới chưa bám rễ; tận dụng ngay cơ hội đầu tiên để hành động theo quyết tâm tốt; giữ cho sức nỗ lực luôn tươi mới bằng một việc rèn nhỏ mỗi ngày; con đường chủ động để tìm lại niềm vui là ngồi ngay ngắn, nhìn quanh dịu dàng và nói năng như khi lòng đang sáng; thả lỏng vầng trán, điều hòa hơi thở chậm và buông căng cơ bắp giúp tâm trí lắng yên.",
+        "polemical_target_vi": "Thói gồng căng cơ mặt và hơi thở dồn dập kéo dài, trì hoãn mãi mà không hành động theo quyết tâm tốt và buông thói quen giữa chừng."
+      }
+    },
+    {
+      "slug": "wjt-04-ren-suc-no-luc-moi-ngay",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Giữ cho năng lực nỗ lực luôn sống động bằng một bài tập nhỏ mỗi ngày",
+      "title_zh": "Talks to Teachers · Faculty of Effort",
+      "primary_source_url": "https://archive.org/details/talkstoteacherso1899jame",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Keep the faculty of effort alive in you by a little gratuitous exercise every day.",
+      "summary_vi": "Nhờ tập những điều nhỏ hơi trái thói quen lười — đứng dậy vươn vai, dọn gọn bàn làm việc hay nhẫn nại lắng nghe trọn câu — ta giữ được độ vững tự chủ lúc gặp áp lực bất ngờ.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học thực hành phạm vi công cộng (William James, New York: Henry Holt and Company, 1899, Internet Archive). Chỉ dùng để hiểu cách biến thói quen tốt thành đồng minh hằng ngày, khởi động ngay khi vừa quyết tâm, duy trì khả năng nỗ lực nhỏ, điều chỉnh cảm xúc qua tư thế–ánh nhìn–lời nói và thả lỏng cơ trán–hơi thở–cơ bắp — không thay thế chẩn đoán y khoa hay đoán mệnh. Tránh ép mình quá sức; bài rèn nhỏ bền vững luôn tốt hơn gắng gượng nhất thời.",
+      "author_context": {
+        "era_vi": "Ấn bản New York: Henry Holt and Company, 1899 (Internet Archive)",
+        "authors_vi": "William James (1899 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Biến hệ thần kinh thành đồng minh thay vì kẻ thù thông qua thói quen tốt; giữ mạch đều không phá lệ khi thói quen mới chưa bám rễ; tận dụng ngay cơ hội đầu tiên để hành động theo quyết tâm tốt; giữ cho sức nỗ lực luôn tươi mới bằng một việc rèn nhỏ mỗi ngày; con đường chủ động để tìm lại niềm vui là ngồi ngay ngắn, nhìn quanh dịu dàng và nói năng như khi lòng đang sáng; thả lỏng vầng trán, điều hòa hơi thở chậm và buông căng cơ bắp giúp tâm trí lắng yên.",
+        "polemical_target_vi": "Thói gồng căng cơ mặt và hơi thở dồn dập kéo dài, trì hoãn mãi mà không hành động theo quyết tâm tốt và buông thói quen giữa chừng."
+      }
+    },
+    {
+      "slug": "wjt-05-tu-the-va-giong-noi-chuyen-hoa-tam",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Ngồi ngay ngắn, nhìn dịu dàng và nói năng tươi tỉnh để khơi lại niềm vui bên trong",
+      "title_zh": "Talks to Teachers · The Gospel of Relaxation",
+      "primary_source_url": "https://archive.org/details/talkstoteacherso1899jame",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Thus the sovereign voluntary path to cheerfulness, if our spontaneous cheerfulness be lost, is to sit up cheerfully, to look round cheerfully, and to act and speak as if cheerfulness were already there.",
+      "summary_vi": "Cầu nối trực tiếp giữa Hình–Khí–Thần–Tâm: khi ta không điều khiển trực tiếp được nỗi buồn nhất thời, mở vai, ngẩng nhẹ cằm và đổi sang giọng nói ấm vẫn giúp tâm trạng tự sáng lên từng chút.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học thực hành phạm vi công cộng (William James, New York: Henry Holt and Company, 1899, Internet Archive). Chỉ dùng để hiểu cách biến thói quen tốt thành đồng minh hằng ngày, khởi động ngay khi vừa quyết tâm, duy trì khả năng nỗ lực nhỏ, điều chỉnh cảm xúc qua tư thế–ánh nhìn–lời nói và thả lỏng cơ trán–hơi thở–cơ bắp — không thay thế chẩn đoán y khoa hay đoán mệnh. Không phải gồng cười giả tạo khi đau buồn thật; chỉ là một điểm tựa nhẹ lúc mỏi mệt.",
+      "author_context": {
+        "era_vi": "Ấn bản New York: Henry Holt and Company, 1899 (Internet Archive)",
+        "authors_vi": "William James (1899 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Biến hệ thần kinh thành đồng minh thay vì kẻ thù thông qua thói quen tốt; giữ mạch đều không phá lệ khi thói quen mới chưa bám rễ; tận dụng ngay cơ hội đầu tiên để hành động theo quyết tâm tốt; giữ cho sức nỗ lực luôn tươi mới bằng một việc rèn nhỏ mỗi ngày; con đường chủ động để tìm lại niềm vui là ngồi ngay ngắn, nhìn quanh dịu dàng và nói năng như khi lòng đang sáng; thả lỏng vầng trán, điều hòa hơi thở chậm và buông căng cơ bắp giúp tâm trí lắng yên.",
+        "polemical_target_vi": "Thói gồng căng cơ mặt và hơi thở dồn dập kéo dài, trì hoãn mãi mà không hành động theo quyết tâm tốt và buông thói quen giữa chừng."
+      }
+    },
+    {
+      "slug": "wjt-06-tran-nhan-hoi-tho-cham-co-tha-long",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Khi vầng trán thả lỏng, hơi thở êm sâu và cơ bắp buông căng, âu lo khó xâm nhập",
+      "title_zh": "Talks to Teachers · Unruffled Brow & Calm Breath",
+      "primary_source_url": "https://archive.org/details/talkstoteacherso1899jame",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "how can they gain admission to your mind if your brow be unruffled, your respiration calm and complete, and your muscles all relaxed ?",
+      "summary_vi": "Câu hỏi đối xứng hoàn hảo với sân mục ngữ nan và an tọa định khí của Trang Tử (#215): không cần bí thuật nào xa xôi, chỉ thả lỏng giữa hai chân mày, thở trọn nhịp bụng và buông căng vai hàm là khí sắc lập tức dịu hẳn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học thực hành phạm vi công cộng (William James, New York: Henry Holt and Company, 1899, Internet Archive). Chỉ dùng để hiểu cách biến thói quen tốt thành đồng minh hằng ngày, khởi động ngay khi vừa quyết tâm, duy trì khả năng nỗ lực nhỏ, điều chỉnh cảm xúc qua tư thế–ánh nhìn–lời nói và thả lỏng cơ trán–hơi thở–cơ bắp — không thay thế chẩn đoán y khoa hay đoán mệnh. Không thay thế hỗ trợ y tế hay tâm lý chuyên sâu khi lo âu kéo dài.",
+      "author_context": {
+        "era_vi": "Ấn bản New York: Henry Holt and Company, 1899 (Internet Archive)",
+        "authors_vi": "William James (1899 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Biến hệ thần kinh thành đồng minh thay vì kẻ thù thông qua thói quen tốt; giữ mạch đều không phá lệ khi thói quen mới chưa bám rễ; tận dụng ngay cơ hội đầu tiên để hành động theo quyết tâm tốt; giữ cho sức nỗ lực luôn tươi mới bằng một việc rèn nhỏ mỗi ngày; con đường chủ động để tìm lại niềm vui là ngồi ngay ngắn, nhìn quanh dịu dàng và nói năng như khi lòng đang sáng; thả lỏng vầng trán, điều hòa hơi thở chậm và buông căng cơ bắp giúp tâm trí lắng yên.",
+        "polemical_target_vi": "Thói gồng căng cơ mặt và hơi thở dồn dập kéo dài, trì hoãn mãi mà không hành động theo quyết tâm tốt và buông thói quen giữa chừng."
+      }
+    }
+  ]
+}
