@@ -1,0 +1,24 @@
+{
+  "book_id": "kinh-dich-truu-hau-bi-cap-phuong-cat-hong-pd",
+  "title_vi": "Trửu Hậu Bị Cấp Phương (Tứ Khố Toàn Thư — 8 Quyển)",
+  "title_orig": "Truu Hau Bi Cap Phuong (Tu Kho Toan Thu ban)",
+  "author": "Cát Hồng (hiệu Trĩ Xuyên, Đông Tấn; Đào Hoằng Cảnh bổ sung; Dương Dụng Đạo phụ quảng thời Kim)",
+  "year": null,
+  "subject_id": "kinh_dich",
+  "subject": "kinh_dich",
+  "school": "dong_y_van_khi",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E8%82%98%E5%BE%8C%E5%82%99%E6%80%A5%E6%96%B9_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 20506,
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Trửu Hậu Bị Cấp Phương (Văn Uyên Các Tứ Khố Toàn Thư, Đề yếu 9/1781, Tự Đoạn Thành Kỷ 1276, tổng 79.475 chữ Hán thuộc dải chuẩn / 5.471 dòng theo cùng bộ lọc sạch): cẩm nang cấp cứu Đông Tấn – Kim gồm 3 tầng (Cát Hồng, Đào Hoằng Cảnh nghi mất từ Tùy, Dương Dụng Đạo thêm 61 Phụ phương), đối chiếu Đề yếu 51 loại so với 68 thiên đánh số (Q.5 khuyết số 38–39). Nổi bật Q.3 thiên 16 (thanh hao một nắm ngâm 2 thăng nước lạnh vắt uống — gợi mở Artemisinin Nobel 2015), Q.7 thiên 51 (chó dại 7–21–100 ngày, lưu ý an toàn cấm dùng não chó), Q.8 thú y lục súc. Kho PD kinh_dich / dong_y_van_khi."
+}

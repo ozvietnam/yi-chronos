@@ -1,0 +1,24 @@
+{
+  "book_id": "kinh-dich-dong-nhan-cham-cuu-kinh-pd",
+  "title_vi": "Đồng Nhân Châm Cứu Kinh (Tứ Khố Toàn Thư — 7 Quyển, 1027)",
+  "title_orig": "Dong Nhan Cham Cuu Kinh (Tu Kho Toan Thu ban)",
+  "author": "Vương Duy Nhất (tên chép khác Vương Duy Đức; Thượng dược phụng ngự, Bắc Tống; Tứ Khố ghi khuyết danh)",
+  "year": 1027,
+  "subject_id": "kinh_dich",
+  "subject": "kinh_dich",
+  "school": "dong_y_van_khi",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E9%8A%85%E4%BA%BA%E9%8D%BC%E7%81%B8%E7%B6%93_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 20742,
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Đồng Nhân Châm Cứu Kinh (Văn Uyên Các Tứ Khố Toàn Thư, Đề yếu 1/1781, tổng 14.436 chữ Hán thuộc dải chuẩn / 973 dòng theo cùng bộ lọc): ghi chép công trình đúc 2 pho tượng đồng châm cứu năm Thiên Thánh 5 (1027) của Vương Duy Nhất / Duy Đức (bôi sáp vàng chứa nước dùng thi tuyển thái y theo Tề Đông dã ngữ). Gồm Q.1 tổng luận 13 kinh mạch, châm 4 mùa, ngũ du (ghi chú rõ bản này chép đảo Tâm và Tâm bào), bổ tả và Tả Nam bổ Bắc; Q.2–6 (12 hình người 290 huyệt, cấm châm Thần đình, kỵ chảy máu Lư tức, ô trắng khuyết chữ Q.5); Q.7 lịch trạch nhật châm cứu (25 ngày cát, kỵ nhật, Thái Ất, Nhân thần, Đồng thân thốn, Cứu ngải tạp thuyết). Kho PD kinh_dich / dong_y_van_khi."
+}

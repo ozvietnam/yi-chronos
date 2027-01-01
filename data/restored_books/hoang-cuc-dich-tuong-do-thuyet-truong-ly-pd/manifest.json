@@ -1,0 +1,23 @@
+{
+  "book_id": "hoang-cuc-dich-tuong-do-thuyet-truong-ly-pd",
+  "title_vi": "Dịch Tượng Đồ Thuyết (Tứ Khố Toàn Thư — 6 Quyển Nội Ngoại)",
+  "author_vi": "Trương Lý (tự Trọng Thuần, đời Nguyên)",
+  "era_vi": "Đời Nguyên (tựa Hoàng Trấn Thành 1357, tự tựa Trương Lý 1364; Đề yếu 10/1781)",
+  "school": "hoang_cuc",
+  "subject_id": "ha_lac_hoang_cuc",
+  "source_edition": "Khâm Định Tứ Khố Toàn Thư (Văn Uyên Các), Tử bộ 7, Thuật số loại 1 (số học chi thuộc), 8 tệp",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 21869,
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Dịch Tượng Đồ Thuyết (Văn Uyên Các Tứ Khố Toàn Thư, 8 tệp, tổng 29.101 chữ Hán thuộc dải chuẩn kể cả chữ Hán mở rộng / 1.479 dòng): Nội thiên 3 quyển (Bản Đồ Thư, Nguyên Quái Họa Viên – Phương đồ, Hậu thiên Biến thông – Minh thi sách – 9/6 biến chiêm dẫn Tả truyện) và Ngoại thiên 3 quyển (Tam tài, 8 đồ liên ngành tới Lục mạch – Lục luật, Thụ Thời Lịch và đo bóng Thổ khuê 1 thước 5 thốn). Kho PD ha_lac_hoang_cuc / hoang_cuc."
+}

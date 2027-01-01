@@ -1,0 +1,24 @@
+{
+  "book_id": "kinh-dich-y-hoc-nguyen-luu-luan-pd",
+  "title_vi": "Y Học Nguyên Lưu Luận (Tứ Khố Toàn Thư — 2 Quyển Thượng – Hạ)",
+  "title_orig": "Y Hoc Nguyen Luu Luan (Tu Kho Toan Thu ban)",
+  "author": "Từ Đại Xuân (Hồi Khê, Ngô Giang — 1757)",
+  "year": null,
+  "subject_id": "kinh_dich",
+  "subject": "kinh_dich",
+  "school": "dong_y_van_khi",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E9%86%AB%E5%AD%B8%E6%BA%90%E6%B5%81%E8%AB%96_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 21604,
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Y Học Nguyên Lưu Luận (Văn Uyên Các Tứ Khố Toàn Thư, Nguyên tự 07/1757, Đề yếu 03/1778, 4 tệp, tổng 40.460 chữ Hán thuộc dải chuẩn kể cả chữ Hán mở rộng / 2.038 dòng): tập luận phê bình phương pháp luận Đông y thế kỷ XVIII của Từ Đại Xuân (7 đại cương, Đề yếu ghi 93 tiểu mục, bản số hóa 97 đầu mục), gồm Nhân sâm luận, Chủng đậu cửu thiện, Tứ đại gia luận, Khảo thí y học và Thiệp liệp y thư ngộ nhân luận. Kho PD kinh_dich / dong_y_van_khi."
+}

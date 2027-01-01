@@ -1,0 +1,24 @@
+{
+  "book_id": "kinh-dich-than-nong-ban-thao-bach-chung-luc-pd",
+  "title_vi": "Thần Nông Bản Thảo Kinh Bách Chủng Lục (Từ Đại Xuân, 1736)",
+  "title_orig": "Than Nong Ban Thao Kinh Bach Chung Luc (Tu Kho Toan Thu ban)",
+  "author": "Từ Đại Xuân (Linh Thai, Tùng Lăng — 1736)",
+  "year": null,
+  "subject_id": "kinh_dich",
+  "subject": "kinh_dich",
+  "school": "dong_y_van_khi",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E7%A5%9E%E8%BE%B2%E6%9C%AC%E8%8D%89%E7%B6%93%E7%99%BE%E7%A8%AE%E9%8C%84",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 22192,
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Thần Nông Bản Thảo Kinh Bách Chủng Lục (Từ Đại Xuân, đề tựa tháng 4 năm Càn Long nguyên niên Bính Thìn 1736, tổng 18.692 chữ Hán thuộc dải chuẩn kể cả chữ Hán mở rộng / 316 dòng chính văn, tách mục lục điều hướng): tinh chọn 100 vị thuốc tiêu biểu (63 Thượng phẩm, 25 Trung phẩm, 12 Hạ phẩm), lập 8 lăng kính giải mã dược tính (khí, vị, sắc, hình, chất, tính tình, thời, địa) để thấu sở dĩ nhiên. Kho PD kinh_dich / dong_y_van_khi."
+}

@@ -1,0 +1,24 @@
+{
+  "book_id": "lich-ky-ha-luan-uoc-do-tri-canh-pd",
+  "title_vi": "Kỷ Hà Luận Ước (Tứ Khố Toàn Thư — 7 Quyển)",
+  "title_orig": "Ky Ha Luan Uoc (Tu Kho Toan Thu ban)",
+  "author": "Đỗ Tri Canh (người Chá Thành; tự Lâm Phủ / Đoan Phủ / Đoan Bá, hiệu Bá Cù; đầu đời Thanh)",
+  "year": null,
+  "subject_id": "lich_phong_thuy",
+  "subject": "lich_phong_thuy",
+  "school": "trach_nhat",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E5%B9%BE%E4%BD%95%E8%AB%96%E7%B4%84_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 21532,
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Kỷ Hà Luận Ước (Văn Uyên Các Tứ Khố Toàn Thư, Đề yếu 9/1781, 2 bài Nguyên tự Ngô Học Hạo & Đỗ Tri Canh, tổng 44.621 chữ Hán thuộc dải chuẩn / 4.272 dòng trên 15 tệp thực, bỏ tệp chuyển hướng trùng): tinh giản Kỷ Hà Nguyên Bản (1607, 95.779 chữ) giảm 53,4% toàn bộ (riêng Q.6 giảm 69,9%) sau hơn 90 năm; đối thoại Tứ bất tất của Từ Quang Khải, dẫn Mai Văn Đỉnh (túc dĩ tương chứng), triết lý Lý – Hình – Số, và gom riêng Quyển Mạt (5.589 chữ: 1 tăng đề mở đầu + 15 tăng đề của Đinh thị và Lợi thị + 10 điều Hậu phụ do chính Đỗ Tri Canh tự soạn). Kho PD lich_phong_thuy / trach_nhat."
+}

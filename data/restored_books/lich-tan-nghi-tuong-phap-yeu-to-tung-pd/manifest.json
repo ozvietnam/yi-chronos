@@ -1,0 +1,24 @@
+{
+  "book_id": "lich-tan-nghi-tuong-phap-yeu-to-tung-pd",
+  "title_vi": "Tân Nghi Tượng Pháp Yếu (Tứ Khố Toàn Thư — 3 Quyển, 1086–1092)",
+  "title_orig": "Tan Nghi Tuong Phap Yeu (Tu Kho Toan Thu ban)",
+  "author": "Tô Tụng (tên tự Tử Dung; Hữu bộc xạ, Triệu quận công; phối hợp Hàn Công Liêm, Bắc Tống)",
+  "year": 1092,
+  "subject_id": "lich_phong_thuy",
+  "subject": "lich_phong_thuy",
+  "school": "trach_nhat",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E6%96%B0%E5%84%80%E8%B1%A1%E6%B3%95%E8%A6%81_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 21089,
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Tân Nghi Tượng Pháp Yếu (Văn Uyên Các Tứ Khố Toàn Thư, Ngự đề 1775, Đề yếu 10/1781, tổng 13.717 chữ Hán thuộc dải chuẩn / 935 dòng theo cùng bộ lọc): bản thiết kế Thủy vận nghi tượng đài gồm 60 bức đồ (17 + 18 + 25) do Tô Tụng cùng Hàn Công Liêm dựng 1086–1088 và hoàn chỉnh đầu niên hiệu Thiệu Thánh (khắc lại 1172 bởi Thi Nguyên Chi, Tiền Tăng sao chép tinh xảo). Gồm Q.Thượng (Tiến nghi tượng trạng, 3 khí cụ cổ, cấu tạo Hỗn nghi), Q.Trung (Hỗn tượng 35 độ Biện Kinh, 478 răng Xích đạo, 5 bản đồ sao, 8 đồ trung tinh tứ thời), Q.Hạ (8 tầng bánh xe, Mộc các 5 tầng, Khu luân 36/48 gàu, bộ thoát Thiên hành, tuần hoàn nước Thiên trì – Hà xa, Hỗn nghi khuê biểu). Kho PD lich_phong_thuy / trach_nhat."
+}

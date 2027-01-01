@@ -1,0 +1,24 @@
+{
+  "book_id": "kinh-dich-thuong-luan-thien-du-xuong-pd",
+  "title_vi": "Thượng Luận Thiên (Tứ Khố Toàn Thư — Trọn Bộ 12 Tệp Chính & Hậu Thiên)",
+  "title_orig": "Thuong Luan Thien (Tu Kho Toan Thu ban)",
+  "author": "Dụ Xương (Gia Ngôn, Nam Xương / Tân Kiến — đầu Thanh)",
+  "year": null,
+  "subject_id": "kinh_dich",
+  "subject": "kinh_dich",
+  "school": "dong_y_van_khi",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E5%B0%9A%E8%AB%96%E7%AF%87_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 20785,
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Thượng Luận Thiên (Văn Uyên Các Tứ Khố Toàn Thư, 12 tệp gồm Đề yếu, Quyển thủ, Quyển 1–4 Hạ và Hậu thiên Quyển 1–4, tổng 145.388 chữ Hán thuộc dải chuẩn kể cả chữ Hán mở rộng / 8.357 dòng): tái thiết kiến trúc Thương Hàn Luận theo 397 pháp / 113 phương, Tam cương lĩnh Thái dương, phản biện Vương Thúc Hòa – Lâm Ức – Thành Vô Kỷ (đính chính đời Kim), Xuân ôn – Tứ thời và thống kê 91 vị thuốc gốc từ Thần Nông Bản Kinh. Kho PD kinh_dich / dong_y_van_khi."
+}

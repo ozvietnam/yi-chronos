@@ -1,0 +1,23 @@
+{
+  "book_id": "kinh-dich-ngu-toan-y-tong-kim-giam-ngo-khiem-pd",
+  "title_vi": "Ngự Toản Y Tông Kim Giám (Tứ Khố Toàn Thư — 90 Quyển)",
+  "author_vi": "Ngạc Nhĩ Thái, Ngô Khiêm, Lưu Dụ Đạc (Hòa Thân Vương Hoằng Trú giám lý)",
+  "era_vi": "Đời Thanh (sắc soạn 1739, hoàn thành 1742; Đề yếu 05/1778)",
+  "school": "dong_y_van_khi",
+  "subject_id": "kinh_dich",
+  "source_edition": "Khâm Định Tứ Khố Toàn Thư (Văn Uyên Các), Tử bộ 5, Y gia loại, 97 tệp",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Ngự Toản Y Tông Kim Giám (Văn Uyên Các Tứ Khố Toàn Thư, Tấu sớ 17/11/1739, Biểu 15/12/1742, Đề yếu 05/1778, 97 tệp, tổng 855.309 chữ Hán thuộc dải chuẩn kể cả chữ Hán mở rộng / 61.754 dòng sạch): Thương Hàn, Kim Quỹ, Danh y phương luận, Tứ chẩn, Vận khí yếu quyết (Q.35), 51 quyển Chư khoa tâm pháp (Q.36–86), Chủng đậu (Q.60) và Chính cốt (Q.87–90). Kho PD dong_y_van_khi / kinh_dich.",
+  "bytes_utf8": 23241
+}

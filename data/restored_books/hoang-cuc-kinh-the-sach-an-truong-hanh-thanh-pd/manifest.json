@@ -1,0 +1,24 @@
+{
+  "book_id": "hoang-cuc-kinh-the-sach-an-truong-hanh-thanh-pd",
+  "title_vi": "Hoàng Cực Kinh Thế Sách Ẩn (Tứ Khố Toàn Thư — 2 Quyển Thượng – Hạ)",
+  "title_orig": "Hoang Cuc Kinh The Sach An (Tu Kho Toan Thu ban)",
+  "author": "Trương Hành Thành (Văn Nhiêu / Tử Nhiêu, Lâm Cung — Nam Tống, 1166)",
+  "year": null,
+  "subject_id": "ha_lac_hoang_cuc",
+  "subject": "ha_lac_hoang_cuc",
+  "school": "hoang_cuc",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%E7%B4%A2%E9%9A%B1_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 21963,
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Hoàng Cực Kinh Thế Sách Ẩn (Văn Uyên Các Tứ Khố Toàn Thư, khôi phục từ Vĩnh Lạc Đại Điển, Đề yếu 09/1781, 4 tệp, tổng 30.902 chữ Hán thuộc dải chuẩn kể cả chữ Hán mở rộng / 1.109 dòng): giải phẫu toán số hệ thống Quan Vật của Thiệu Ung gồm ba đại số 129.600 / 138.240 / 122.880, Cơ yếu đồ (27.000 + 86.400 + 16.200 = 129.600), 62 thiên Quan Vật và tâm pháp Dĩ vật quan vật. Kho PD ha_lac_hoang_cuc / hoang_cuc."
+}

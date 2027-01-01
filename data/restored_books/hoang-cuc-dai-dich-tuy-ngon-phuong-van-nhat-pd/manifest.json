@@ -1,0 +1,23 @@
+{
+  "book_id": "hoang-cuc-dai-dich-tuy-ngon-phuong-van-nhat-pd",
+  "title_vi": "Đại Dịch Túy Ngôn (Tứ Khố Toàn Thư — 73 Quyển)",
+  "author_vi": "Phương Văn Nhất biên (theo lệnh thái thú Tăng Chủng, đời Nam Tống)",
+  "era_vi": "Nam Tống (Thuần Hy 1175–1177; Gia Định 1213; Đề yếu 11/1780)",
+  "school": "hoang_cuc",
+  "subject_id": "ha_lac_hoang_cuc",
+  "source_edition": "Khâm Định Tứ Khố Toàn Thư (Văn Uyên Các), Kinh bộ 1, Dịch loại, 77 tệp",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Đại Dịch Túy Ngôn (Văn Uyên Các Tứ Khố Toàn Thư, Đề yếu 11/1780, tựa 1175, bạt 1177–1213, 77 tệp, tổng 426.043 chữ Hán thuộc dải chuẩn kể cả chữ Hán mở rộng / 22.928 dòng sạch): hợp tuyển 7 đại nho dòng Y Lạc (nhị Trình, Trương Tải, Du Tạc, Dương Thời, Quách Trung Hiếu, Quách Ung), đính chính công Phương Văn Nhất, cứu sách Kiêm Sơn và bù trọn Hệ từ. Kho PD ha_lac_hoang_cuc / hoang_cuc.",
+  "bytes_utf8": 20774
+}

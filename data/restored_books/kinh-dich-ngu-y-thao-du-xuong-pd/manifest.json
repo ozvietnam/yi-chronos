@@ -1,0 +1,24 @@
+{
+  "book_id": "kinh-dich-ngu-y-thao-du-xuong-pd",
+  "title_vi": "Ngụ Ý Thảo (Tứ Khố Toàn Thư — Trọn Bộ 4 Quyển Y Án & Nghị Bệnh Thức)",
+  "title_orig": "Ngu Y Thao (Tu Kho Toan Thu ban)",
+  "author": "Dụ Xương (Gia Ngôn, Nam Xương — đầu Thanh)",
+  "year": null,
+  "subject_id": "kinh_dich",
+  "subject": "kinh_dich",
+  "school": "dong_y_van_khi",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E5%AF%93%E6%84%8F%E8%8D%89_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 21279,
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Ngụ Ý Thảo (Văn Uyên Các Tứ Khố Toàn Thư quyển 0783, 4 quyển chính thức, tổng 57.360 chữ Hán thuộc dải chuẩn kể cả chữ Hán mở rộng / 2.877 dòng / 60 lời bình Hồ Dữu Thần): chuẩn hóa Nghị bệnh thức (19 mệnh đề giải thích) trước khi kê đơn, ca Lưu Thái Lai chặn Đại hoàng 2 lạng, ca phu nhân Hoàng Chỉ Húc biến phương Toàn phúc đại giả bảo toàn thai kỳ, 4 án Thất huyết và phá bĩ khối do khí tụ. Kho PD kinh_dich / dong_y_van_khi."
+}

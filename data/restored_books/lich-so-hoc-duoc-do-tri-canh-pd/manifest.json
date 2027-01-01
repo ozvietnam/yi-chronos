@@ -1,0 +1,24 @@
+{
+  "book_id": "lich-so-hoc-duoc-do-tri-canh-pd",
+  "title_vi": "Toán Học Thược (Tứ Khố Toàn Thư — 6 Quyển)",
+  "title_orig": "Toan Hoc Thuoc (Tu Kho Toan Thu ban)",
+  "author": "Đỗ Tri Canh (tên tự Đoan Bá, người Chá Thành; đầu đời Thanh)",
+  "year": null,
+  "subject_id": "lich_phong_thuy",
+  "subject": "lich_phong_thuy",
+  "school": "trach_nhat",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E6%95%B8%E5%AD%B8%E9%91%B0_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 21328,
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Toán Học Thược (Văn Uyên Các Tứ Khố Toàn Thư, Đề yếu 4/1781, tổng 65.732 chữ Hán thuộc dải chuẩn / 4.561 dòng theo cùng bộ lọc, 20 tệp số hóa): đồ chú giải Cửu Chương Toán Thuật theo khung Tuyến – Diện – Thể được Mai Văn Đỉnh khen toán gia trình thức. Bám sát cấu trúc thực tế 6 quyển: Q.1 Phương điền Thượng (đường thẳng, 57 tắc, Phàm lệ 14 điều dùng Can–Chi–Quái), Q.2 Phương điền Hạ (tròn và vành khuyên, 40 tắc có mục Tăng), Q.3 Túc bố – Suy phân 18 tắc – Phụ Phân pháp (10.344/711), Q.4 Thiếu quảng (hình khối 3D, mục lục 49 tắc gồm hỗn viên cầu tích Tây pháp, bản số hóa dừng giữa điều 48; quyển dày nhất 12.297/847), Q.5 Thương công 8 tắc – Quân thâu 7 tắc – Doanh nục 8 tắc – Phương trình 9 tắc (11.915/791), Q.6 Câu cổ (40 tắc, ghi chú chữ Huyền khuyết glyph trên bản số hóa). Kho PD lich_phong_thuy / trach_nhat."
+}

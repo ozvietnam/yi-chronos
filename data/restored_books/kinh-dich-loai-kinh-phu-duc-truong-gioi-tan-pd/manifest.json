@@ -1,0 +1,23 @@
+{
+  "book_id": "kinh-dich-loai-kinh-phu-duc-truong-gioi-tan-pd",
+  "title_vi": "Loại Kinh Phụ Dực (Tứ Khố Toàn Thư — 4 Quyển)",
+  "author_vi": "Trương Giới Tân (hiệu Cảnh Nhạc, đời Minh)",
+  "era_vi": "Đời Minh (Văn Uyên Các Tứ Khố Toàn Thư)",
+  "school": "dong_y_van_khi",
+  "subject_id": "kinh_dich",
+  "source_edition": "Khâm Định Tứ Khố Toàn Thư (Văn Uyên Các), 4 tệp (Y Dịch, Luật Nguyên, Cầu Chính Lục, Phụ Châm Cứu Chư Phú)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 21158,
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Loại Kinh Phụ Dực (Văn Uyên Các Tứ Khố Toàn Thư, 4 quyển, tổng 33.904 chữ Hán thuộc dải chuẩn kể cả chữ Hán mở rộng / 1.716 dòng): Y Dịch nghĩa (Nội – Ngoại Dịch), Luật Nguyên (Biện thử, Hậu khí biện nghi), Cầu Chính Lục (bác Nạn 25, Đại bảo luận, Chân âm luận phản biện Hà Gian – Đan Khê, nguyên phương Tả quy hoàn & Hữu quy hoàn, 12 tạng mạch hậu bộ vị luận) và 8 bài ca phú châm cứu kinh điển. Kho PD kinh_dich / dong_y_van_khi."
+}

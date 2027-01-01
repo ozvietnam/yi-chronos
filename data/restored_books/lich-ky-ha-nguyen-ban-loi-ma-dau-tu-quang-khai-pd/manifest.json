@@ -1,0 +1,24 @@
+{
+  "book_id": "lich-ky-ha-nguyen-ban-loi-ma-dau-tu-quang-khai-pd",
+  "title_vi": "Kỷ Hà Nguyên Bản (Tứ Khố Toàn Thư — 6 Quyển, 1607)",
+  "title_orig": "Ky Ha Nguyen Ban (Tu Kho Toan Thu ban)",
+  "author": "Euclid (Âu Kỷ Lý Đắc); Lợi Mã Đậu dịch, Từ Quang Khải bút thụ (1607)",
+  "year": 1607,
+  "subject_id": "lich_phong_thuy",
+  "subject": "lich_phong_thuy",
+  "school": "trach_nhat",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E5%B9%BE%E4%BD%95%E5%8E%9F%E6%9C%AC_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 20855,
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Kỷ Hà Nguyên Bản (Văn Uyên Các Tứ Khố Toàn Thư, Đề yếu 12/1781, tổng 95.779 chữ Hán thuộc dải chuẩn / 5.845 dòng đã lọc): bản dịch 6 quyển nền tảng Euclid (trong 13 + 2 = 15 quyển theo Đinh thị Clavius) do Lợi Mã Đậu dịch và Từ Quang Khải bút thụ năm 1607. Gồm bài tựa Ngô Tùng (Rừng Đặng Lâm chặt gỗ, vô dụng làm nền muôn dụng), kiến trúc Giới thuyết – Công luận – Thiết đề (Pháp–Giải–Luận–Hệ), ký hiệu Can–Chi–Quái, Q.1 (36 giới thuyết, Điểm không có phần, tiết 47), Q.2 (đường thẳng), Q.3 (đường tròn), Q.4 (đa giác nội–ngoại tiếp), Q.5 (tỷ lệ tổng quát Eudoxus), Q.6 (hình đồng dạng, quyển lớn nhất 28.914 chữ). Kho PD lich_phong_thuy / trach_nhat."
+}

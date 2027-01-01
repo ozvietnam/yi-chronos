@@ -1,0 +1,23 @@
+{
+  "book_id": "lich-te-dan-yeu-thuat-gia-tu-hiep-pd",
+  "title_vi": "Tề Dân Yếu Thuật (Tứ Khố Toàn Thư — 10 Quyển)",
+  "author_vi": "Giả Tư Hiệp (thái thú Cao Bình, thời Bắc Ngụy)",
+  "era_vi": "Bắc Ngụy (thế kỷ VI; Hậu tự 1144; Đề yếu 01/1779)",
+  "school": "lich_phong_thuy",
+  "subject_id": "lich_phong_thuy",
+  "source_edition": "Khâm Định Tứ Khố Toàn Thư (Văn Uyên Các), Tử bộ 4, Nông gia loại, 14 tệp",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Tề Dân Yếu Thuật (Văn Uyên Các Tứ Khố Toàn Thư, Đề yếu 01/1779, Hậu tự 1144, 14 tệp, tổng 105.666 chữ Hán thuộc dải chuẩn kể cả chữ Hán mở rộng / 5.146 dòng sạch): bộ nông thư cổ nhất còn trọn vẹn gồm 92 thiên từ canh điền, giống cốc, vườn quả, dâu tằm, chăn nuôi, lên men thực phẩm tới dị vật ngoại lai Q.10. Kho PD lich_phong_thuy / lich_phong_thuy.",
+  "bytes_utf8": 20411
+}

@@ -1,0 +1,24 @@
+{
+  "book_id": "kinh-dich-tuyen-minh-phuong-luan-luu-hoan-to-pd",
+  "title_vi": "Tuyên Minh Phương Luận (Tứ Khố Toàn Thư — 15 Quyển)",
+  "title_orig": "Tuyen Minh Phuong Luan (Tu Kho Toan Thu ban)",
+  "author": "Lưu Hoàn Tố (Hà Gian tiên sinh; khai sáng phái Hàn lương, đời Kim)",
+  "year": null,
+  "subject_id": "kinh_dich",
+  "subject": "kinh_dich",
+  "school": "dong_y_van_khi",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E5%AE%A3%E6%98%8E%E6%96%B9%E8%AB%96_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 20896,
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Tuyên Minh Phương Luận (Văn Uyên Các Tứ Khố Toàn Thư, Đề yếu 10/1781, tổng 49.003 chữ Hán thuộc dải chuẩn / 10.558 dòng trên 15 quyển + Đề yếu): bộ đại điển phương tễ đối chứng của Hà Gian học phái, nối trực tiếp với Tố Vấn Huyền Cơ Nguyên Bệnh Thức (Đợt 69); khảo cổ dấu vết phình từ 3 quyển lên 15 quyển, 18 môn thực tế (lọt phương Nguyên – Minh qua bài Tín hương thập phương thanh kim cao dẫn Quán Đỉnh pháp vương ở Q.7, hiệu đính vị trí Bạc hà bạch đàn thang & Cúc diệp thang ở Q.3 thay vì Q.2, chú lỗi chép Mộc thấp môn ở Q.8 và Phong luận ở đầu Q.4). Kho PD kinh_dich / dong_y_van_khi."
+}

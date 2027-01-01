@@ -1,0 +1,24 @@
+{
+  "book_id": "lich-luc-kinh-thien-van-bien-vuong-ung-lan-pd",
+  "title_vi": "Lục Kinh Thiên Văn Biên (Tứ Khố Toàn Thư — 2 Quyển Thượng – Hạ)",
+  "title_orig": "Luc Kinh Thien Van Bien (Tu Kho Toan Thu ban)",
+  "author": "Vương Ứng Lân (tác giả Ngọc Hải, Trịnh thị Chu Dịch; Nam Tống)",
+  "year": null,
+  "subject_id": "lich_phong_thuy",
+  "subject": "lich_phong_thuy",
+  "school": "trach_nhat",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E5%85%AD%E7%B6%93%E5%A4%A9%E6%96%87%E7%B7%A8_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 20806,
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Lục Kinh Thiên Văn Biên (Văn Uyên Các Tứ Khố Toàn Thư, Đề yếu 6/1781 theo bản khắc năm 1340 của Vương Hậu Tôn, tổng 53.808 chữ Hán thuộc dải chuẩn / 2.755 dòng trên 3 tệp): hiệu đính vị trí Kinh Thi thực tế nằm đầu Quyển Hạ (d.7) thay vì Quyển Thượng như Đề yếu ghi; khảo dấu vết tuế sai (Kỷ nguyên lịch: 128 phân/10.000) và lý sai (Thổ khuê Dĩnh Xuyên Dương Thành: 1.000 dặm/1 thốn), 4 bằng chứng Nguyệt lệnh Hạ thời, và Xuân vương chính nguyệt. Kho PD lich_phong_thuy / trach_nhat."
+}

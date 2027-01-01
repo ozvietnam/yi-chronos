@@ -1,0 +1,24 @@
+{
+  "book_id": "kinh-dich-hoa-te-cuc-phuong-pd",
+  "title_vi": "Thái Bình Huệ Dân Hòa Tễ Cục Phương (Tứ Khố Toàn Thư — 10Q + Chỉ Nam 3Q)",
+  "title_orig": "Thai Binh Hue Dan Hoa Te Cuc Phuong (Tu Kho Toan Thu ban)",
+  "author": "Trần Sư Văn, Bùi Tông Nguyên và nhóm thái y Bắc Tống hiệu đính (Giám bản Thiệu Hưng)",
+  "year": null,
+  "subject_id": "kinh_dich",
+  "subject": "kinh_dich",
+  "school": "dong_y_van_khi",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E5%A4%AA%E5%B9%B3%E6%83%A0%E6%B0%91%E5%92%8C%E5%8A%91%E5%B1%80%E6%96%B9_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 20332,
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Thái Bình Huệ Dân Hòa Tễ Cục Phương (Văn Uyên Các Tứ Khố Toàn Thư, Đề yếu 12/1780, 14 tệp thực sau khi loại tệp chuyển hướng trùng Chỉ nam tổng luận, tổng 149.002 chữ Hán thuộc dải chuẩn / 12.152 dòng): dược điển phương tễ quốc gia Tống (14 môn, 789 phương + Chỉ nam tổng luận 3Q); đối thoại Ngọc Hải (Đợt 84) & Cục Phương Phát Huy (Đợt 73), phơi bày vụ chép ghép 21 vị Sơn dụ hoàn vào Ngưu hoàng thanh tâm hoàn, và lưu giữ Tứ quân tử, Tứ vật, Tiêu dao, Tô hợp, Tử tuyết. Kho PD kinh_dich / dong_y_van_khi."
+}
