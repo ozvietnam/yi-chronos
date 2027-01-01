@@ -147,7 +147,19 @@ def tu_vi_luu_nguyet(
     dt = _validate_iso_datetime(at, "Thời điểm sinh (at)")
     if dt.tzinfo is None:
         dt = dt.replace(tzinfo=timezone(timedelta(hours=tz_hours)))
-    return luu_nguyet_rhythm(dt, lat, lon, year_start, year_end)
+    def _no_boc_to_cong_su(obj):
+        if isinstance(obj, str):
+            return obj.replace("Nô Bộc", "Cộng sự")
+        if isinstance(obj, list):
+            return [_no_boc_to_cong_su(x) for x in obj]
+        if isinstance(obj, dict):
+            return {
+                (k.replace("Nô Bộc", "Cộng sự") if isinstance(k, str) else k): _no_boc_to_cong_su(v)
+                for k, v in obj.items()
+            }
+        return obj
+
+    return _no_boc_to_cong_su(luu_nguyet_rhythm(dt, lat, lon, year_start, year_end))
 
 
 _LVS_MODERN_MARKERS: tuple[str, ...] = ("lê văn sửu", "học thuyết âm dương", "âdnh", "quảng tây")
@@ -1234,7 +1246,7 @@ def yi_tuvi_cung_phu_the_bac_phai(req: _AnalyzeRequest, request: Request) -> dic
         ngu_uan_focus = {
             "menh": _palace_reading("Mệnh"),
             "phu_the": _palace_reading("Phu Thê"),
-            "school": "Tử Vi Bôn Ba — quán chiếu Ngũ Uẩn",
+            "school": "Quán chiếu Ngũ Uẩn",
             "note": (
                 "Đọc Mệnh để hiểu cơ chế bản thân; đọc Phu Thê để hiểu cơ chế "
                 "quan hệ thân mật. Đây là bản đồ vận hành, không phải bản án."
@@ -1243,17 +1255,44 @@ def yi_tuvi_cung_phu_the_bac_phai(req: _AnalyzeRequest, request: Request) -> dic
     except Exception:
         ngu_uan_focus = None
 
+    from engine.tu_vi.public_sanitize import clean_tu_vi_3layer_text
+
+    def _clean_bac_phai_public(obj):
+        if isinstance(obj, str):
+            s = clean_tu_vi_3layer_text(obj, is_source_field=False)
+            for old, new in (
+                ("Vương Đình Chi, Trương Khai Quyển, Lục Bân Triệu", "các tác giả hệ phái cổ truyền"),
+                ("Vương Đình Chi, Trương Khai Quyển, Lục Bặc Nghiệp", "các tác giả hệ phái cổ truyền"),
+                ("Trương Khai Quyển", "tác giả hệ phái cổ truyền"),
+                ("Lục Bân Triệu", "tác giả hệ phái cổ truyền"),
+                ("Lục Bặc Nghiệp", "tác giả hệ phái cổ truyền"),
+                ("voi_tai_an_giap_an", "Tài Ấn Giáp Ấn"),
+                ("voi tai an giap an", "Tài Ấn Giáp Ấn"),
+                ("Bách Quan Triều Củng", "đủ sao hỗ trợ hai bên"),
+                ("Nô Bộc", "Cộng sự"),
+                ("người dưới quyền", "cộng sự"),
+                ("Tử Vi Bôn Ba", "Tổng hợp thực hành hiện đại"),
+            ):
+                if old in s:
+                    s = s.replace(old, new)
+            return s
+        if isinstance(obj, list):
+            return [_clean_bac_phai_public(x) for x in obj]
+        if isinstance(obj, dict):
+            return {k: _clean_bac_phai_public(v) for k, v in obj.items()}
+        return obj
+
     return {
         "status": "ok",
         "person_key": person.person_key,
-        "school": result["school"],
-        "thay_to_su": result["thay_to_su"],
-        "data": result,
-        "summary_markdown": summary_md,
-        "quy_luat": quy_luat,
-        "cross_reference": cross_ref,
-        "partner_traits": partner_traits,
-        "ngu_uan_focus": ngu_uan_focus,
+        "school": _clean_bac_phai_public(result["school"]),
+        "thay_to_su": _clean_bac_phai_public(result["thay_to_su"]),
+        "data": _clean_bac_phai_public(result),
+        "summary_markdown": _clean_bac_phai_public(summary_md),
+        "quy_luat": _clean_bac_phai_public(quy_luat),
+        "cross_reference": _clean_bac_phai_public(cross_ref),
+        "partner_traits": _clean_bac_phai_public(partner_traits),
+        "ngu_uan_focus": _clean_bac_phai_public(ngu_uan_focus),
         "la_so": la_so,  # Full chart cho UI render 12 ô đối chiếu
     }
 

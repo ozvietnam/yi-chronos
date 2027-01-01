@@ -119,6 +119,10 @@ _INTERNAL_CODE_TOKEN_VI: dict[str, str] = {
     "ROOT_BINARY": "nhị phân",
     "CONTAINER_BOUNDARY": "ranh giới",
     "HOI_TU": "hội tụ",
+    "KIM_GIU": "kìm giữ",
+    "CHUYEN_HOA": "chuyển hóa",
+    "XUNG_KICH": "xung kích",
+    "AXIOM_ISOMORPHISM": "đồng dạng cấu trúc",
 }
 _INTERNAL_CODE_TOKEN_RE = re.compile(
     r"\b(?:" + "|".join(_INTERNAL_CODE_TOKEN_VI.keys()) + r")\b"
