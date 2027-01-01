@@ -412,6 +412,9 @@ describe("LocalSelfMirrorStudio (100% cục bộ · 0 byte tải lên)", () => {
     await nextTick();
     expect(quickBtns[2].classList.contains("is-selected")).toBe(false);
     expect(host.querySelector(".lsm-report")).toBeNull();
+    expect(host.querySelectorAll(".lsm-tab-dot").length).toBe(0);
+    expect(host.querySelector('select[aria-label="Chọn dáng bàn tay"]').value).toBe("chua_ro");
+    expect(host.querySelector('select[aria-label="Chọn nhóm vân tay"]').value).toBe("chua_ro");
     expect(fetchSpy).not.toHaveBeenCalled();
   });
 });

@@ -719,6 +719,12 @@ function resetEverything() {
   cancelLocalVoiceMeter();
   clearAllLocalBuffers();
   clearLocalMirrorSummary();
+  resetFaceFrame();
+  resetPalmFrame();
+  manualFpPattern.value = "chua_ro";
+  sleepHours.value = 7;
+  stressLevel.value = 3;
+  postureSteady.value = true;
   activeQuickDemo.value = "";
   voiceMetrics.value = null;
   voiceNotice.value = "";
