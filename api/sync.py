@@ -319,7 +319,7 @@ def upsert_from_firebase(
             from engine.menh_profile import build_profile
             build_profile(user_id)
         except Exception as e:
-            logger.warning("build_profile sau sync uid=%s lỗi: %s", user_id, e)
+            logger.warning("build_profile sau sync uid=%s lỗi (%s)", user_id, type(e).__name__)
     return result
 
 
@@ -608,7 +608,7 @@ def enqueue_deep_reading(
     except Exception as e:
         # Broker Redis chưa lên prod (#41/PR#53). Tier luận sâu 30-90s → KHÔNG
         # sync-fallback được như quick (#50) → trả 503 sạch để AppChat báo graceful.
-        logger.warning("deep-reading enqueue failed (broker down? #41): %s", e)
+        logger.warning("deep-reading enqueue failed (broker down? #41) (%s)", type(e).__name__)
         raise HTTPException(
             status.HTTP_503_SERVICE_UNAVAILABLE,
             "Luận sâu tạm chưa sẵn sàng (đang nâng cấp hạ tầng async). Thử lại sau.",
@@ -666,7 +666,7 @@ def enqueue_hermes_council(
     except Exception as e:
         # Broker Redis chưa lên prod (#41/PR#53). Hội Đồng nhiều phút → KHÔNG
         # sync-fallback → 503 sạch (graceful) thay vì 500 thô.
-        logger.warning("hermes-council enqueue failed (broker down? #41): %s", e)
+        logger.warning("hermes-council enqueue failed (broker down? #41) (%s)", type(e).__name__)
         raise HTTPException(
             status.HTTP_503_SERVICE_UNAVAILABLE,
             "Hội Đồng tạm chưa sẵn sàng (đang nâng cấp hạ tầng async). Thử lại sau.",
@@ -833,7 +833,7 @@ def sync_tu_vi_van_han(req: VanHanSyncRequest,
     try:
         out = vh.van_han_luan(person, req.tang, want_llm=req.want_llm, **kw)
     except (ValueError, KeyError) as e:
-        logger.warning("van_han_luan sync lỗi đầu vào (%s): %s", type(e).__name__, e)
+        logger.warning("van_han_luan sync lỗi đầu vào (%s)", type(e).__name__)
         raise HTTPException(
             status.HTTP_400_BAD_REQUEST,
             "Tham số xem vận hạn không hợp lệ, vui lòng kiểm tra lại thông tin.",
@@ -876,7 +876,7 @@ def enqueue_hermes_quick(
         # Quick tier vốn ĐỒNG BỘ (run_quick "trả ngay") → chạy inline + lưu kết quả để
         # poll vẫn theo contract {processing→job_id→SUCCESS}. KHÔNG áp cho council/deep
         # (quá chậm cho HTTP sync — chờ Redis #41).
-        logger.warning("hermes-quick enqueue failed (%s) → sync fallback", e)
+        logger.warning("hermes-quick enqueue failed (%s) → sync fallback", type(e).__name__)
         from engine.hermes_service import run_quick
         result = run_quick(req.firebase_uid, req.question, req.person_key)
         job_id = f"sync-{secrets.token_hex(16)}"
@@ -1293,8 +1293,8 @@ async def duyen_tho_bridge(
         return base
     try:
         return await run_in_threadpool(generate_duyen_narrative, base)
-    except Exception:  # noqa: BLE001
-        logger.exception("Lỗi sinh lời duyên đồng bộ")
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("Lỗi sinh lời duyên đồng bộ (%s)", type(exc).__name__)
         return {"error": "Không thể sinh lời luận duyên lúc này. Vui lòng thử lại sau."}
 
 
