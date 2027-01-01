@@ -732,7 +732,7 @@ Mỗi phần 120–220 chữ, chia 2–3 đoạn. Trả về đúng một JSON, 
             except StopIteration:
                 pass                        # chưa tới tuổi vào vận đầu
             except Exception as e:          # thiếu kho sách thì vẫn còn bảng đại vận
-                logger.info("phe_menh: không lấy được lời sách cho %s: %s", ten, e)
+                logger.info("phe_menh: không lấy được lời sách cho %s (%s)", ten, type(e).__name__)
         return "\n".join(dong)
 
     def _la_may(self) -> dict:
@@ -1059,11 +1059,11 @@ Trả JSON đúng các khoá sau:
             if safety := detect_safety_patterns(self.la_so, self.la_so["year_stem"]):
                 ctx_parts += ["\n=== ĐIỀU CẦN NÓI THẬT NHẸ (ở phần 9) ===", *(f"- {p['title']}: {p['gentle_message'][:300]}" for p in safety)]
         except Exception as e:
-            logger.info("phe_menh_sau: không xét được điều cần nói nhẹ: %s", e)
+            logger.info("phe_menh_sau: không xét được điều cần nói nhẹ (%s)", type(e).__name__)
         try:
             ctx_parts.append(self._sach_theo_cung())
         except Exception as e:      # thiếu kho sách thì vẫn còn lá số và câu in sẵn
-            logger.warning("phe_menh_sau: không lấy được lời sách theo cung: %s", e)
+            logger.warning("phe_menh_sau: không lấy được lời sách theo cung (%s)", type(e).__name__)
 
         from engine.tu_vi import cau_sach, soat_bai
         kho = self._kho_cau()
@@ -1237,8 +1237,8 @@ Viết đọc sâu áp dụng vào lá số."""
                     "cost_usd": r.get('cost_usd', 0),
                 }
             except Exception as e:
-                logger.exception(f"Analysis {kind} failed for {self.person.person_key}")
-                results['stages'][kind] = {"ok": False, "error": str(e)}
+                logger.warning("Analysis %s failed (%s)", kind, type(e).__name__)
+                results['stages'][kind] = {"ok": False, "error": type(e).__name__}
 
         if synastry_with:
             t0 = time.time()
@@ -1250,9 +1250,9 @@ Viết đọc sâu áp dụng vào lá số."""
                     "cost_usd": r.get('cost_usd', 0),
                 }
             except Exception as e:
-                logger.exception("Synastry failed")
+                logger.warning("Synastry failed (%s)", type(e).__name__)
                 results['stages'][f"synastry_{synastry_with.person.person_key}"] = {
-                    "ok": False, "error": str(e),
+                    "ok": False, "error": type(e).__name__,
                 }
 
         results['finished_at'] = int(time.time())
