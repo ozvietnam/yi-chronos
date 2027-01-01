@@ -542,6 +542,8 @@ const thanSatPlainMap = computed(() => holisticData.value?.than_sat_plain || {})
 const napAmPlain = computed(() => holisticData.value?.nap_am_plain || null);
 const tietKhiPlain = computed(() => holisticData.value?.tiet_khi_plain || null);
 const chiGioPlain = computed(() => holisticData.value?.chi_gio_plain || null);
+const dayMasterPlain = computed(() => holisticData.value?.day_master_plain || null);
+const dayElementPlain = computed(() => holisticData.value?.day_element_plain || null);
 const comboChips = computed(() => {
   const cc = holisticData.value?.combo_checks;
   if (!cc) return [];
@@ -797,7 +799,11 @@ const doiGio1943Note = computed(() => {
           <p v-if="plainSummary.metaphor" class="bt-plain-metaphor">{{ plainSummary.metaphor }}</p>
         </header>
         <p v-if="plainSummary.balanceLine" class="bt-plain-balance">{{ plainSummary.balanceLine }}</p>
-        <div v-if="seasonalPair || threeBridge || tietKhiPlain || chiGioPlain || holisticData?.gio_mat_troi_that" class="bt-plain-imagery" data-test="battu-holistic-imagery">
+        <div v-if="seasonalPair || threeBridge || tietKhiPlain || chiGioPlain || dayMasterPlain || dayElementPlain || holisticData?.gio_mat_troi_that" class="bt-plain-imagery" data-test="battu-holistic-imagery">
+          <p v-if="dayMasterPlain || dayElementPlain" class="bt-img-napam" data-test="battu-daymaster-plain">
+            <template v-if="dayMasterPlain"><strong>Nhật Chủ ({{ dayMasterPlain.canonical_name }} · {{ dayMasterPlain.plain_label }}):</strong> {{ dayMasterPlain.tuong_thien_nhien }} · Đời sống 2027: {{ dayMasterPlain.tuong_doi_song_hien_dai }}. {{ dayMasterPlain.dieu_tiet }}</template>
+            <template v-if="dayElementPlain">{{ dayMasterPlain ? ' ' : '' }}<strong>Hành {{ dayElementPlain.label_vi }} ({{ dayElementPlain.plain_role }}):</strong> Khi trội: {{ dayElementPlain.when_excess }} Khi nhẹ: {{ dayElementPlain.when_low }}</template>
+          </p>
           <p v-if="seasonalPair?.title_vi" class="bt-img-nature">
             <strong>Hình tượng theo mùa:</strong> {{ seasonalPair.title_vi }}.
             <span v-if="seasonalPair.scene_vi"> {{ seasonalPair.scene_vi }}</span>

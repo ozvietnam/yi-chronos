@@ -909,6 +909,20 @@ describe("BatTuPanel: năm mục đời sống", () => {
               tuong_doi_song_hien_dai: "Phiên làm việc đầu ngày sáng suốt, dễ nạp việc nền",
               nhip_dieu_tiet: "Ăn sáng đủ chất và chốt ngay một mục tiêu trọng tâm.",
             },
+            day_master_plain: {
+              canonical_name: "Nhâm",
+              plain_label: "Dòng chảy rộng mở",
+              tuong_thien_nhien: "Sông lớn chảy xa nối nhiều nhánh nước",
+              tuong_doi_song_hien_dai: "Hệ thống kết nối linh hoạt đa luồng",
+              dieu_tiet: "Đặt bờ đê ưu tiên để năng lượng không tỏa loãng.",
+            },
+            day_element_plain: {
+              element: "thủy",
+              label_vi: "Thủy",
+              plain_role: "kết nối & thích ứng",
+              when_excess: "Dễ lan man nhiều hướng.",
+              when_low: "Khó xoay chuyển khi đổi nhịp.",
+            },
           },
         };
         return {
@@ -942,6 +956,11 @@ describe("BatTuPanel: năm mục đời sống", () => {
       expect(box.textContent).toContain("Trạm thủy điện cao áp nắng đứng");
       expect(box.textContent).toContain("Giờ Mặt Trời thật giữ nguyên khung giờ Thìn.");
       expect(box.textContent).toContain("Tổ hợp 4 trụ:");
+      const dmBox = h.querySelector('[data-test="battu-daymaster-plain"]');
+      expect(dmBox).not.toBeNull();
+      expect(dmBox.textContent).toContain("Nhật Chủ (Nhâm · Dòng chảy rộng mở)");
+      expect(dmBox.textContent).toContain("Hệ thống kết nối linh hoạt đa luồng");
+      expect(dmBox.textContent).toContain("Hành Thủy (kết nối & thích ứng)");
 
       // Chip hòa giải & tự lặp chi (holistic_verifier v3, Đợt 305)
       const chips = [...h.querySelectorAll('[data-test="battu-combo-chips"] .bt-combo-chip')].map((el) => el.textContent.trim());
