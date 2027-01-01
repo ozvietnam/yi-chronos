@@ -1,0 +1,21 @@
+{
+  "book_id": "nhan-tuong-clifford-1901-pd",
+  "title_vi": "Clifford · Khoa Học Nhận Thức (1901)",
+  "title_orig": "Lectures and Essays, Vol. I (ed. 1901 / orig. 1879)",
+  "author": "W. K. Clifford (1901 · Song ngữ Anh–Việt)",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "en",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-clifford-1901-v1.0.pdf",
+  "sources_http_200": [
+    "https://archive.org/details/lecturesessays01clifiala"
+  ],
+  "monograph_count": 6,
+  "total_pages": 8,
+  "pdf_pages": 8,
+  "pdf_bytes": 268251,
+  "chars": 6394
+}

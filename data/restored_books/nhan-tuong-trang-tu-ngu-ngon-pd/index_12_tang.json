@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-trang-tu-ngu-ngon-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Trang Tử · Ngụ Ngôn (zh.wikisource.org, revid=11117715) về nhận diện thiên kiến, đặt đánh giá đúng bối cảnh, tự đổi mới, cảm hóa chân thành, tiến bộ từng năm và ánh nhìn khiêm nhường.",
+  "monographs": [
+    {
+      "slug": "yn-01-dong-thi-phai-khac-thi-trai",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Giống ý mình thì khen đúng, khác ý mình thì chê sai",
+      "title_zh": "寓言 · 同於己為是",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/寓言&oldid=11117715",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "與己同則應，不與己同則反。同於己，爲是之；異於己，爲非之。",
+      "summary_vi": "Đoạn mở đầu mô tả thẳng thiên kiến thường gặp trong giao tiếp: ta dễ mỉm cười ủng hộ người giống mình và vội nghi ngờ người khác thói quen. Tự biết thiên kiến này là bước đầu để nhìn nhận diện mạo và cách nói năng một cách công tâm.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Ngụ Ngôn, zh.wikisource.org). Chỉ dùng để nhận diện thiên kiến quen thuộc khi nghe nhận xét, nhìn đúng bối cảnh thích hợp của mỗi người, kiên nhẫn bồi dưỡng qua từng năm tháng, thuyết phục bằng chân thành và giữ ánh nhìn khiêm nhường — không thay thế chẩn đoán y khoa hay đoán mệnh. Luôn kiểm lại định kiến cá nhân trước khi đánh giá bất kỳ ai.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Trang Chu, Tạp Thiên · zh.wikisource.org, revid=11117715)",
+        "authors_vi": "Trang Tử · Ngụ Ngôn (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Con người hay ưa lời giống mình và phản đối điều khác mình; mỗi sự vật đều có chỗ đúng trong hoàn cảnh riêng; bậc trí tuệ luôn cập nhật nhận định theo trải nghiệm mới; thắng bằng miệng không bằng thuyết phục bằng tấm lòng; tiến bộ đi từng năm vững chắc; ánh nhìn kiêu ngạo đẩy người xa còn đức dày luôn giản dị khiêm tốn.",
+        "polemical_target_vi": "Thiên kiến chỉ tin người giống ý mình, đánh giá nóng vội tách khỏi bối cảnh, áp đặt bằng lời nói gay gắt, đòi trưởng thành tức thì và kiêu căng qua ánh mắt–dáng điệu."
+      }
+    },
+    {
+      "slug": "yn-02-thuat-ngu-ton-trong-boi-canh",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Vật nào cũng có chỗ đúng và chỗ hợp trong hoàn cảnh của nó",
+      "title_zh": "寓言 · 物固有所然",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/寓言&oldid=11117715",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "物固有所然，物固有所可，无物不然，无物不可。",
+      "summary_vi": "Câu nói mở rộng tầm nhìn: một nét tính cách hay giọng nói có thể hơi sắc trong tình huống này nhưng lại là điểm mạnh trong công việc khác. Đọc người sâu sắc luôn hỏi 'hợp với việc gì?' thay vì dán nhãn 'tốt hay xấu'.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Ngụ Ngôn, zh.wikisource.org). Chỉ dùng để nhận diện thiên kiến quen thuộc khi nghe nhận xét, nhìn đúng bối cảnh thích hợp của mỗi người, kiên nhẫn bồi dưỡng qua từng năm tháng, thuyết phục bằng chân thành và giữ ánh nhìn khiêm nhường — không thay thế chẩn đoán y khoa hay đoán mệnh. Không chấm điểm đẹp–xấu hay cao–thấp tuyệt đối cho bất kỳ ngoại hình nào.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Trang Chu, Tạp Thiên · zh.wikisource.org, revid=11117715)",
+        "authors_vi": "Trang Tử · Ngụ Ngôn (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Con người hay ưa lời giống mình và phản đối điều khác mình; mỗi sự vật đều có chỗ đúng trong hoàn cảnh riêng; bậc trí tuệ luôn cập nhật nhận định theo trải nghiệm mới; thắng bằng miệng không bằng thuyết phục bằng tấm lòng; tiến bộ đi từng năm vững chắc; ánh nhìn kiêu ngạo đẩy người xa còn đức dày luôn giản dị khiêm tốn.",
+        "polemical_target_vi": "Thiên kiến chỉ tin người giống ý mình, đánh giá nóng vội tách khỏi bối cảnh, áp đặt bằng lời nói gay gắt, đòi trưởng thành tức thì và kiêu căng qua ánh mắt–dáng điệu."
+      }
+    },
+    {
+      "slug": "yn-03-sau-muoi-nam-doi-moi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Sáu mươi năm đời người vẫn liên tục tự điều chỉnh điều cũ",
+      "title_zh": "寓言 · 六十而六十化",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/寓言&oldid=11117715",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "孔子行年六十而六十化，始時所是，卒而非之。",
+      "summary_vi": "Thiên Ngụ Ngôn lặp lại hình ảnh tự đổi mới để khẳng định: không ai đứng yên mãi trong một nếp nghĩ. Điều từng tưởng chắc chắn hôm trước vẫn có thể được sửa lại sáng hơn khi gặp trải nghiệm mới.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Ngụ Ngôn, zh.wikisource.org). Chỉ dùng để nhận diện thiên kiến quen thuộc khi nghe nhận xét, nhìn đúng bối cảnh thích hợp của mỗi người, kiên nhẫn bồi dưỡng qua từng năm tháng, thuyết phục bằng chân thành và giữ ánh nhìn khiêm nhường — không thay thế chẩn đoán y khoa hay đoán mệnh. Chống tư duy đóng đinh một kết luận cũ lên người đang thay đổi.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Trang Chu, Tạp Thiên · zh.wikisource.org, revid=11117715)",
+        "authors_vi": "Trang Tử · Ngụ Ngôn (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Con người hay ưa lời giống mình và phản đối điều khác mình; mỗi sự vật đều có chỗ đúng trong hoàn cảnh riêng; bậc trí tuệ luôn cập nhật nhận định theo trải nghiệm mới; thắng bằng miệng không bằng thuyết phục bằng tấm lòng; tiến bộ đi từng năm vững chắc; ánh nhìn kiêu ngạo đẩy người xa còn đức dày luôn giản dị khiêm tốn.",
+        "polemical_target_vi": "Thiên kiến chỉ tin người giống ý mình, đánh giá nóng vội tách khỏi bối cảnh, áp đặt bằng lời nói gay gắt, đòi trưởng thành tức thì và kiêu căng qua ánh mắt–dáng điệu."
+      }
+    },
+    {
+      "slug": "yn-04-phuc-khau-khong-bang-phuc-tam",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Ép người thua bằng lời chỉ được miệng, cảm hóa mới được lòng",
+      "title_zh": "寓言 · 使人以心服",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/寓言&oldid=11117715",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "直服人之口而已矣。使人乃以心服，而不敢蘁",
+      "summary_vi": "Sự khác biệt giữa tranh thắng và tin cậy nằm ở giọng nói và thái độ: nói lớn hay lấn át có thể khiến đối phương im lặng nhưng không sinh sự đồng thuận thật. Thần thái điềm tĩnh, công bằng mới giữ được niềm tin lâu dài.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Ngụ Ngôn, zh.wikisource.org). Chỉ dùng để nhận diện thiên kiến quen thuộc khi nghe nhận xét, nhìn đúng bối cảnh thích hợp của mỗi người, kiên nhẫn bồi dưỡng qua từng năm tháng, thuyết phục bằng chân thành và giữ ánh nhìn khiêm nhường — không thay thế chẩn đoán y khoa hay đoán mệnh. Lấy hành động trung thực làm thước đo chính thay vì vẻ tự tin bề mặt.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Trang Chu, Tạp Thiên · zh.wikisource.org, revid=11117715)",
+        "authors_vi": "Trang Tử · Ngụ Ngôn (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Con người hay ưa lời giống mình và phản đối điều khác mình; mỗi sự vật đều có chỗ đúng trong hoàn cảnh riêng; bậc trí tuệ luôn cập nhật nhận định theo trải nghiệm mới; thắng bằng miệng không bằng thuyết phục bằng tấm lòng; tiến bộ đi từng năm vững chắc; ánh nhìn kiêu ngạo đẩy người xa còn đức dày luôn giản dị khiêm tốn.",
+        "polemical_target_vi": "Thiên kiến chỉ tin người giống ý mình, đánh giá nóng vội tách khỏi bối cảnh, áp đặt bằng lời nói gay gắt, đòi trưởng thành tức thì và kiêu căng qua ánh mắt–dáng điệu."
+      }
+    },
+    {
+      "slug": "yn-05-tien-bo-theo-tung-nam",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Rèn luyện bền bỉ tiến lên từng nấc qua từng năm tháng",
+      "title_zh": "寓言 · 一年而野",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/寓言&oldid=11117715",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "一年而野，二年而從，三年而通",
+      "summary_vi": "Mỗi người học một thói quen mới đều cần thời gian: năm đầu còn thô mộc, năm hai bắt đầu nhuần nhuyễn, năm ba mới thông suốt. Kiên nhẫn theo dõi sự tiến bộ qua từng chặng quan trọng hơn kỳ vọng hoàn hảo ngay lập tức.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Ngụ Ngôn, zh.wikisource.org). Chỉ dùng để nhận diện thiên kiến quen thuộc khi nghe nhận xét, nhìn đúng bối cảnh thích hợp của mỗi người, kiên nhẫn bồi dưỡng qua từng năm tháng, thuyết phục bằng chân thành và giữ ánh nhìn khiêm nhường — không thay thế chẩn đoán y khoa hay đoán mệnh. Không vội đánh giá tiềm năng của ai ở giai đoạn còn mới bắt đầu.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Trang Chu, Tạp Thiên · zh.wikisource.org, revid=11117715)",
+        "authors_vi": "Trang Tử · Ngụ Ngôn (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Con người hay ưa lời giống mình và phản đối điều khác mình; mỗi sự vật đều có chỗ đúng trong hoàn cảnh riêng; bậc trí tuệ luôn cập nhật nhận định theo trải nghiệm mới; thắng bằng miệng không bằng thuyết phục bằng tấm lòng; tiến bộ đi từng năm vững chắc; ánh nhìn kiêu ngạo đẩy người xa còn đức dày luôn giản dị khiêm tốn.",
+        "polemical_target_vi": "Thiên kiến chỉ tin người giống ý mình, đánh giá nóng vội tách khỏi bối cảnh, áp đặt bằng lời nói gay gắt, đòi trưởng thành tức thì và kiêu căng qua ánh mắt–dáng điệu."
+      }
+    },
+    {
+      "slug": "yn-06-khiem-nhuong-giu-than",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Ánh nhìn kiêu ngạo đẩy người xa, đức dày luôn giản dị khiêm nhường",
+      "title_zh": "寓言 · 睢睢盱盱",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/寓言&oldid=11117715",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "而睢睢盱盱，而誰與居？大白若辱，盛德若不足。",
+      "summary_vi": "Lời nhắc của Lão Tử dành cho Dương Tử Cư là bài học kinh điển về ánh mắt và dáng điệu: khi ngẩng cao đầy vẻ tự đắc, người quanh ta sẽ dè chừng né tránh; khi hạ mình chân thành, ai cũng thoải mái ngồi gần trò chuyện bình đẳng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Ngụ Ngôn, zh.wikisource.org). Chỉ dùng để nhận diện thiên kiến quen thuộc khi nghe nhận xét, nhìn đúng bối cảnh thích hợp của mỗi người, kiên nhẫn bồi dưỡng qua từng năm tháng, thuyết phục bằng chân thành và giữ ánh nhìn khiêm nhường — không thay thế chẩn đoán y khoa hay đoán mệnh. Ánh nhìn là trạng thái tâm lý có thể tự điều chỉnh ngay qua sự lắng nghe và khiêm tốn.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Trang Chu, Tạp Thiên · zh.wikisource.org, revid=11117715)",
+        "authors_vi": "Trang Tử · Ngụ Ngôn (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Con người hay ưa lời giống mình và phản đối điều khác mình; mỗi sự vật đều có chỗ đúng trong hoàn cảnh riêng; bậc trí tuệ luôn cập nhật nhận định theo trải nghiệm mới; thắng bằng miệng không bằng thuyết phục bằng tấm lòng; tiến bộ đi từng năm vững chắc; ánh nhìn kiêu ngạo đẩy người xa còn đức dày luôn giản dị khiêm tốn.",
+        "polemical_target_vi": "Thiên kiến chỉ tin người giống ý mình, đánh giá nóng vội tách khỏi bối cảnh, áp đặt bằng lời nói gay gắt, đòi trưởng thành tức thì và kiêu căng qua ánh mắt–dáng điệu."
+      }
+    }
+  ]
+}

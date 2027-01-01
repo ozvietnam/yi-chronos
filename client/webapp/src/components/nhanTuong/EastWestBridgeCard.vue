@@ -1030,6 +1030,17 @@ const BRIDGES = [
     westView: "Môi trường quen thuộc, sự hài hòa không xung đột và luyện tập bàn tay kiên nhẫn tạo nên thần thái bền vững.",
     action: "Hôm nay dọn gọn góc làm việc cho thoáng sáng, đọc lại một thói quen cần sửa và tập một bước nhỏ thật đều.",
   },
+  {
+    id: "ngu-ngon-clifford",
+    short: "Bớt thiên kiến & Sai số 2 giây",
+    eastSource: "Trang Tử · Ngụ Ngôn",
+    eastQuote: "“Giống ý mình thì khen đúng, khác ý mình thì chê sai; ánh nhìn kiêu ngạo đẩy người xa, đức dày luôn giản dị khiêm nhường.”",
+    eastView: "Nhận diện thiên kiến cá nhân, hiểu mỗi người có chỗ hợp riêng và bồi dưỡng sự tiến bộ vững vàng từng năm.",
+    westSource: "W. K. Clifford (1901)",
+    westQuote: "“Tính cách đại diện cho xu hướng dài hạn sẽ không khớp chính xác trong hai giây ngắn ngủi; ý tưởng chỉ đáng giữ lâu khi dẫn tới hành động.”",
+    westView: "Nhìn sự trưởng thành theo hoàn cảnh, biến tri thức thành sức rèn thực tế và kiểm chứng quy luật lặp lại.",
+    action: "Hôm nay lắng nghe trọn ý một người khác phong cách trước khi đáp lời, và đổi một ý hay thành một hành động nhỏ.",
+  },
 ];
 
 const selectedId = ref("fold");
