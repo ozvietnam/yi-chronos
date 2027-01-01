@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-cooley-1902-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Charles Horton Cooley · Human Nature and the Social Order (1902) về chiếc gương xã hội, học đọc biểu cảm, ánh mắt kết nối và thấu cảm tự chủ.",
+  "monographs": [
+    {
+      "slug": "cl-01-chiec-guong-xa-hoi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Chiếc gương xã hội: ta nhìn nét mặt mình qua ánh mắt và phản hồi của người xung quanh",
+      "title_zh": "Human Nature and the Social Order · Looking-Glass Self",
+      "primary_source_url": "https://archive.org/details/humannaturesocia00cooliala",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "A social self of this sort might be called the reflected or looking-glass self",
+      "summary_vi": "Khái niệm kinh điển bậc nhất của xã hội học hiện đại: mỗi người đều soi mình trong 'chiếc gương' là phản ứng của người đối diện. Bởi thế, một lời nói ấm áp như Tuân Tử (#201) dạy có thể làm rạng hẳn nét mặt của người vừa nghe.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý–xã hội học phạm vi công cộng (Charles Horton Cooley, New York: Scribner's, 1902, Internet Archive). Chỉ dùng để hiểu khái niệm 'chiếc gương xã hội' (looking-glass self), cách trẻ học đọc nụ cười–ánh mắt qua giao tiếp thật, và sự kết hợp giữa thấu cảm với tự chủ — không thay thế chẩn đoán y khoa hay đoán mệnh. Nhắc phân biệt phản hồi chân thành với nỗi lo tự tưởng tượng thái quá.",
+      "author_context": {
+        "era_vi": "Ấn bản New York: Charles Scribner's Sons, tháng 9/1902 (Internet Archive)",
+        "authors_vi": "Charles Horton Cooley (1902 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Ý niệm bản thân trong giao tiếp giống chiếc gương xã hội gồm ba yếu tố: ta hình dung diện mạo mình trong mắt người kia, đoán cách họ nhận xét và cảm nhận tự hào hay ngại ngùng; cách hiểu nụ cười và biểu cảm gương mặt đều được học dần qua trải nghiệm đời thường; ngay từ nhỏ ánh mắt đã hướng vào gương mặt và mắt người đối diện; nét mặt thay đổi liên tiếp như đang tập diễn tập cảm xúc; lòng thấu cảm chỉ phát huy trọn vẹn khi đi cùng sự kiên định và tự chủ.",
+        "polemical_target_vi": "Nghĩ rằng cách đọc nét mặt hoàn toàn bẩm sinh cố định, lo âu quá mức về ánh nhìn tưởng tượng của người khác và tách lòng trắc ẩn khỏi kỷ luật tự chủ."
+      }
+    },
+    {
+      "slug": "cl-02-ba-yeu-to-tu-soi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Ba tầng của tự soi: hình dung diện mạo mình, đoán góc nhìn người kia và cảm xúc sinh ra",
+      "title_zh": "Human Nature and the Social Order · Three Elements",
+      "primary_source_url": "https://archive.org/details/humannaturesocia00cooliala",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "the imagination of our appearance to the other person ; the imagination of his judgment of that appearance, and some sort of self -feeling, such as pride or mortification.",
+      "summary_vi": "Hiểu ba tầng này giải tỏa ngay gánh nặng trước ống kính hay đám đông: phần lớn sự căng thẳng trên gương mặt đến từ việc ta tự đoán người khác đang phán xét mình khắt khe hơn sự thật rất nhiều.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý–xã hội học phạm vi công cộng (Charles Horton Cooley, New York: Scribner's, 1902, Internet Archive). Chỉ dùng để hiểu khái niệm 'chiếc gương xã hội' (looking-glass self), cách trẻ học đọc nụ cười–ánh mắt qua giao tiếp thật, và sự kết hợp giữa thấu cảm với tự chủ — không thay thế chẩn đoán y khoa hay đoán mệnh. Giúp tỉnh táo nhận diện suy đoán chủ quan thay vì mặc định người khác đang soi mói.",
+      "author_context": {
+        "era_vi": "Ấn bản New York: Charles Scribner's Sons, tháng 9/1902 (Internet Archive)",
+        "authors_vi": "Charles Horton Cooley (1902 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Ý niệm bản thân trong giao tiếp giống chiếc gương xã hội gồm ba yếu tố: ta hình dung diện mạo mình trong mắt người kia, đoán cách họ nhận xét và cảm nhận tự hào hay ngại ngùng; cách hiểu nụ cười và biểu cảm gương mặt đều được học dần qua trải nghiệm đời thường; ngay từ nhỏ ánh mắt đã hướng vào gương mặt và mắt người đối diện; nét mặt thay đổi liên tiếp như đang tập diễn tập cảm xúc; lòng thấu cảm chỉ phát huy trọn vẹn khi đi cùng sự kiên định và tự chủ.",
+        "polemical_target_vi": "Nghĩ rằng cách đọc nét mặt hoàn toàn bẩm sinh cố định, lo âu quá mức về ánh nhìn tưởng tượng của người khác và tách lòng trắc ẩn khỏi kỷ luật tự chủ."
+      }
+    },
+    {
+      "slug": "cl-03-hoc-doc-nu-cuoi-bieu-cam",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Khả năng hiểu nụ cười hay biểu cảm gương mặt không phải bí mật bẩm sinh mà học dần qua đời sống",
+      "title_zh": "Human Nature and the Social Order · Reading Expressions",
+      "primary_source_url": "https://archive.org/details/humannaturesocia00cooliala",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "The interpretation of a smile, or of any sort of facial expression, is apparently learned much as other things are.",
+      "summary_vi": "Một câu ngắn xác thực tinh thần thực chứng: đọc ánh mắt, nụ cười hay nét nhíu mày là kỹ năng giao tiếp tích lũy từ tương tác thực, hoàn toàn có thể rèn cho chính xác và bớt thiên kiến hơn mỗi ngày.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý–xã hội học phạm vi công cộng (Charles Horton Cooley, New York: Scribner's, 1902, Internet Archive). Chỉ dùng để hiểu khái niệm 'chiếc gương xã hội' (looking-glass self), cách trẻ học đọc nụ cười–ánh mắt qua giao tiếp thật, và sự kết hợp giữa thấu cảm với tự chủ — không thay thế chẩn đoán y khoa hay đoán mệnh. Luôn kiểm chứng suy đoán biểu cảm bằng lời hỏi nhẹ nhàng và tôn trọng.",
+      "author_context": {
+        "era_vi": "Ấn bản New York: Charles Scribner's Sons, tháng 9/1902 (Internet Archive)",
+        "authors_vi": "Charles Horton Cooley (1902 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Ý niệm bản thân trong giao tiếp giống chiếc gương xã hội gồm ba yếu tố: ta hình dung diện mạo mình trong mắt người kia, đoán cách họ nhận xét và cảm nhận tự hào hay ngại ngùng; cách hiểu nụ cười và biểu cảm gương mặt đều được học dần qua trải nghiệm đời thường; ngay từ nhỏ ánh mắt đã hướng vào gương mặt và mắt người đối diện; nét mặt thay đổi liên tiếp như đang tập diễn tập cảm xúc; lòng thấu cảm chỉ phát huy trọn vẹn khi đi cùng sự kiên định và tự chủ.",
+        "polemical_target_vi": "Nghĩ rằng cách đọc nét mặt hoàn toàn bẩm sinh cố định, lo âu quá mức về ánh nhìn tưởng tượng của người khác và tách lòng trắc ẩn khỏi kỷ luật tự chủ."
+      }
+    },
+    {
+      "slug": "cl-04-anh-mat-huong-ve-guong-mat",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Từ thuở sơ sinh, con người đã tự nhiên tìm ánh mắt và gương mặt người chăm sóc mình",
+      "title_zh": "Human Nature and the Social Order · Eye Contact",
+      "primary_source_url": "https://archive.org/details/humannaturesocia00cooliala",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "after gazing for some time at it she seemed attracted to the eyes, into which she looked quite steadily.",
+      "summary_vi": "Sự kết nối bằng ánh mắt vốn ấm áp và tự nhiên từ những ngày đầu đời. Khi trưởng thành, giữ ánh nhìn vừa đủ, dịu dàng và không chằm chằm là cầu nối đơn giản nhất giữa hai người đang trò chuyện.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý–xã hội học phạm vi công cộng (Charles Horton Cooley, New York: Scribner's, 1902, Internet Archive). Chỉ dùng để hiểu khái niệm 'chiếc gương xã hội' (looking-glass self), cách trẻ học đọc nụ cười–ánh mắt qua giao tiếp thật, và sự kết hợp giữa thấu cảm với tự chủ — không thay thế chẩn đoán y khoa hay đoán mệnh. Tôn trọng khác biệt văn hóa và sự thoải mái cá nhân về giao tiếp bằng mắt.",
+      "author_context": {
+        "era_vi": "Ấn bản New York: Charles Scribner's Sons, tháng 9/1902 (Internet Archive)",
+        "authors_vi": "Charles Horton Cooley (1902 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Ý niệm bản thân trong giao tiếp giống chiếc gương xã hội gồm ba yếu tố: ta hình dung diện mạo mình trong mắt người kia, đoán cách họ nhận xét và cảm nhận tự hào hay ngại ngùng; cách hiểu nụ cười và biểu cảm gương mặt đều được học dần qua trải nghiệm đời thường; ngay từ nhỏ ánh mắt đã hướng vào gương mặt và mắt người đối diện; nét mặt thay đổi liên tiếp như đang tập diễn tập cảm xúc; lòng thấu cảm chỉ phát huy trọn vẹn khi đi cùng sự kiên định và tự chủ.",
+        "polemical_target_vi": "Nghĩ rằng cách đọc nét mặt hoàn toàn bẩm sinh cố định, lo âu quá mức về ánh nhìn tưởng tượng của người khác và tách lòng trắc ẩn khỏi kỷ luật tự chủ."
+      }
+    },
+    {
+      "slug": "cl-05-net-mat-tap-dien-tap",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Đủ nụ cười và cái nhíu mày lướt nhanh trên mặt như đang tập diễn tập cảm xúc",
+      "title_zh": "Human Nature and the Social Order · Repertory of Expression",
+      "primary_source_url": "https://archive.org/details/humannaturesocia00cooliala",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "I have watched the face of an infant a week old while a variety of expressions, smiles, frowns, and so on, passed over it in rapid succession",
+      "summary_vi": "Nhắc nhẹ mỗi khi chụp ảnh hay quay video: cơ mặt vốn vận động liên tục theo hơi thở và xung thần kinh nhỏ; bắt đúng một khung hình nhíu mày rồi gắn nhãn tính cách là sai lầm cổ điển nhất.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý–xã hội học phạm vi công cộng (Charles Horton Cooley, New York: Scribner's, 1902, Internet Archive). Chỉ dùng để hiểu khái niệm 'chiếc gương xã hội' (looking-glass self), cách trẻ học đọc nụ cười–ánh mắt qua giao tiếp thật, và sự kết hợp giữa thấu cảm với tự chủ — không thay thế chẩn đoán y khoa hay đoán mệnh. Không kết luận trạng thái tâm lý lâu dài từ một khung ảnh tĩnh đơn lẻ.",
+      "author_context": {
+        "era_vi": "Ấn bản New York: Charles Scribner's Sons, tháng 9/1902 (Internet Archive)",
+        "authors_vi": "Charles Horton Cooley (1902 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Ý niệm bản thân trong giao tiếp giống chiếc gương xã hội gồm ba yếu tố: ta hình dung diện mạo mình trong mắt người kia, đoán cách họ nhận xét và cảm nhận tự hào hay ngại ngùng; cách hiểu nụ cười và biểu cảm gương mặt đều được học dần qua trải nghiệm đời thường; ngay từ nhỏ ánh mắt đã hướng vào gương mặt và mắt người đối diện; nét mặt thay đổi liên tiếp như đang tập diễn tập cảm xúc; lòng thấu cảm chỉ phát huy trọn vẹn khi đi cùng sự kiên định và tự chủ.",
+        "polemical_target_vi": "Nghĩ rằng cách đọc nét mặt hoàn toàn bẩm sinh cố định, lo âu quá mức về ánh nhìn tưởng tượng của người khác và tách lòng trắc ẩn khỏi kỷ luật tự chủ."
+      }
+    },
+    {
+      "slug": "cl-06-thau-cam-can-tu-chu",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Lòng thấu cảm chỉ thật sự tạo ra điều lành khi đi cùng sự kiên định và tự chủ",
+      "title_zh": "Human Nature and the Social Order · Sympathy & Self-Control",
+      "primary_source_url": "https://archive.org/details/humannaturesocia00cooliala",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "both the deep sympathy that enables people to penetrate the lives of others, and the consistency and self-control necessary to make sympathy effective if they had it.",
+      "summary_vi": "Cầu nối trọn vẹn giữa Cung kiệm của Tuân Tử và tâm lý học Cooley: vừa mềm ấm để lắng nghe sâu sắc, vừa vững vàng tự chủ để giữ lời và không bị cảm xúc nhất thời cuốn trôi.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý–xã hội học phạm vi công cộng (Charles Horton Cooley, New York: Scribner's, 1902, Internet Archive). Chỉ dùng để hiểu khái niệm 'chiếc gương xã hội' (looking-glass self), cách trẻ học đọc nụ cười–ánh mắt qua giao tiếp thật, và sự kết hợp giữa thấu cảm với tự chủ — không thay thế chẩn đoán y khoa hay đoán mệnh. Cân bằng giữa ấm áp lắng nghe và ranh giới tự chủ lành mạnh của bản thân.",
+      "author_context": {
+        "era_vi": "Ấn bản New York: Charles Scribner's Sons, tháng 9/1902 (Internet Archive)",
+        "authors_vi": "Charles Horton Cooley (1902 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Ý niệm bản thân trong giao tiếp giống chiếc gương xã hội gồm ba yếu tố: ta hình dung diện mạo mình trong mắt người kia, đoán cách họ nhận xét và cảm nhận tự hào hay ngại ngùng; cách hiểu nụ cười và biểu cảm gương mặt đều được học dần qua trải nghiệm đời thường; ngay từ nhỏ ánh mắt đã hướng vào gương mặt và mắt người đối diện; nét mặt thay đổi liên tiếp như đang tập diễn tập cảm xúc; lòng thấu cảm chỉ phát huy trọn vẹn khi đi cùng sự kiên định và tự chủ.",
+        "polemical_target_vi": "Nghĩ rằng cách đọc nét mặt hoàn toàn bẩm sinh cố định, lo âu quá mức về ánh nhìn tưởng tượng của người khác và tách lòng trắc ẩn khỏi kỷ luật tự chủ."
+      }
+    }
+  ]
+}

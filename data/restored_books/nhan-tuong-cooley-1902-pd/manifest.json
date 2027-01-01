@@ -1,0 +1,21 @@
+{
+  "book_id": "nhan-tuong-cooley-1902-pd",
+  "title_vi": "Cooley · Chiếc Gương Xã Hội (1902)",
+  "title_orig": "Human Nature and the Social Order (1902)",
+  "author": "Charles Horton Cooley (1902 · Song ngữ Anh–Việt)",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "en",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-cooley-1902-v1.0.pdf",
+  "sources_http_200": [
+    "https://archive.org/details/humannaturesocia00cooliala"
+  ],
+  "monograph_count": 6,
+  "total_pages": 8,
+  "pdf_pages": 8,
+  "pdf_bytes": 268821,
+  "chars": 6286
+}

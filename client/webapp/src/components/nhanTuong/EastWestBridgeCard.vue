@@ -1107,6 +1107,17 @@ const BRIDGES = [
     westView: "Mọi thói quen rèn qua tự chủ đều mang theo đúng mục tiêu ban đầu ta đặt ra; một lần hụt giọng chỉ là sóng thoáng qua.",
     action: "Khi nhận xét bất kỳ ai hôm nay, kiểm tra yếu tố nghỉ ngơi–bối cảnh trước tiên rồi giữ một thói quen tử tế nhỏ mỗi ngày.",
   },
+  {
+    id: "vinh-nhuc-cooley",
+    short: "Lời lành & Chiếc gương xã hội",
+    eastSource: "Tuân Tử · Vinh Nhục Thiên",
+    eastQuote: "“Lời lành trao nhau ấm hơn tấm vải, lời làm đau sâu hơn lưỡi giáo; nét thanh nhã do thói quen tạo nên chẳng do trời định.”",
+    eastView: "Giữ khiêm cung, đặt lẽ phải trước lợi nhỏ và bớt nóng giận thì tâm an và nét mặt tự thư thái.",
+    westSource: "Charles Horton Cooley (1902)",
+    westQuote: "“Bản ngã giao tiếp ấy có thể gọi là chiếc gương xã hội — ta hiểu nụ cười và biểu cảm qua trải nghiệm sống cùng nhau.”",
+    westView: "Lòng thấu cảm chỉ bền vững khi đi kèm sự kiên định và tự chủ; một nét nhíu mày chỉ là chuyển động thoáng qua.",
+    action: "Hôm nay góp ý một việc khó bằng giọng ấm áp và bớt tự đoán người khác đang phán xét ngoại hình mình.",
+  },
 ];
 
 const selectedId = ref("fold");

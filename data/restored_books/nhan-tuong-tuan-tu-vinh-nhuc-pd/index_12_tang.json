@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-tuan-tu-vinh-nhuc-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Tuân Tử · Vinh Nhục Thiên về ngôn từ ấm áp, khiêm cung giữ mình, tiết chế nóng giận và ảnh hưởng của môi trường–thói quen (lược bỏ câu suy đoán tuổi thọ cổ).",
+  "monographs": [
+    {
+      "slug": "xrr-01-loi-lanh-am-hon-vai",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Lời lành trao nhau ấm hơn tấm vải, lời làm đau sâu hơn lưỡi giáo",
+      "title_zh": "榮辱篇 · 善言煖於布帛",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=荀子/榮辱篇&oldid=380304",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "故與人善言，煖於布帛；傷人之言，深於矛戟。",
+      "summary_vi": "Một trong những câu nói sáng rõ nhất về tầng Ngôn hành: cùng một sự thật cần góp ý, giọng điệu ấm áp mang tính nâng đỡ giúp người nghe mở lòng thay đổi, còn lời mỉa mai sắc nhọn để lại vết căng trên nét mặt rất lâu.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Tuân Tử · Vinh Nhục Thiên, zh.wikisource.org). Chỉ dùng để rèn lời nói ấm áp tử tế, giữ sự khiêm cung tiết chế nóng giận, ưu tiên chính trực dài hạn và hiểu vai trò của thói quen–môi trường đối với phong thái — không thay thế chẩn đoán y khoa hay đoán mệnh tuổi thọ. Không khuyến khích khen lấy lòng giả tạo; ấm áp luôn đi cùng sự trung thực.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Tuân Huống · zh.wikisource.org, revid=380304)",
+        "authors_vi": "Tuân Tử · Vinh Nhục Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Lời lành nói với nhau ấm hơn vải vóc, lời làm tổn thương sâu hơn giáo mác; khiêm cung và giản dị bảo vệ mình bền hơn gươm giáo; nóng giận, ganh ghét và nói xấu làm hỏng quan hệ; đặt lẽ phải trước lợi nhỏ mang lại danh dự bền vững; sống chân chất điềm tĩnh thường an ổn vui vẻ; sự quen thuộc và nét thanh nhã do thói quen–môi trường tạo nên chứ không phải định sẵn từ khi sinh.",
+        "polemical_target_vi": "Dùng lời cay nghiệt làm tổn thương nhau, kiêu căng phóng túng, nóng nảy ganh tỵ và đổ mọi khác biệt phong thái cho bản tính cố định bất biến."
+      }
+    },
+    {
+      "slug": "xrr-02-khiem-cung-giu-than",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Kiêu ngạo phóng túng sinh vạ; khiêm cung giản dị là tấm khiên bền nhất",
+      "title_zh": "榮辱篇 · 恭儉",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=荀子/榮辱篇&oldid=380304",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "憍泄者，人之殃也。恭儉者，偋五兵也。雖有戈矛之刺，不如恭儉之利也。",
+      "summary_vi": "Phong thái tự trọng thật không đến từ sự phô trương hay lấn át: giữ thái độ tôn trọng người khác và tiết độ trong tiêu dùng–lời nói tự làm dịu hẳn xung đột không cần tranh cãi.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Tuân Tử · Vinh Nhục Thiên, zh.wikisource.org). Chỉ dùng để rèn lời nói ấm áp tử tế, giữ sự khiêm cung tiết chế nóng giận, ưu tiên chính trực dài hạn và hiểu vai trò của thói quen–môi trường đối với phong thái — không thay thế chẩn đoán y khoa hay đoán mệnh tuổi thọ. Phân biệt khiêm cung tự tin với rụt rè tự ti hoặc né tránh chính kiến.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Tuân Huống · zh.wikisource.org, revid=380304)",
+        "authors_vi": "Tuân Tử · Vinh Nhục Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Lời lành nói với nhau ấm hơn vải vóc, lời làm tổn thương sâu hơn giáo mác; khiêm cung và giản dị bảo vệ mình bền hơn gươm giáo; nóng giận, ganh ghét và nói xấu làm hỏng quan hệ; đặt lẽ phải trước lợi nhỏ mang lại danh dự bền vững; sống chân chất điềm tĩnh thường an ổn vui vẻ; sự quen thuộc và nét thanh nhã do thói quen–môi trường tạo nên chứ không phải định sẵn từ khi sinh.",
+        "polemical_target_vi": "Dùng lời cay nghiệt làm tổn thương nhau, kiêu căng phóng túng, nóng nảy ganh tỵ và đổ mọi khác biệt phong thái cho bản tính cố định bất biến."
+      }
+    },
+    {
+      "slug": "xrr-03-gian-va-ganh-lam-roi-quan-he",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Nóng giận dễ sinh đổ vỡ, ganh ghét dễ gây tổn thương, càng nói vòng càng đục",
+      "title_zh": "榮辱篇 · 戒怒戒忮",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=荀子/榮辱篇&oldid=380304",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "快快而亡者，怒也；察察而殘者，忮也；博而窮者，訾也；清之而俞濁者，口也；",
+      "summary_vi": "Bốn bẫy ngôn hành quen thuộc hằng ngày: để cơn giận dắt lời, soi xét với tâm ganh tỵ, khoe hiểu biết bằng cách hạ người khác, và càng cố biện minh ồn ào thì sự việc càng rối.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Tuân Tử · Vinh Nhục Thiên, zh.wikisource.org). Chỉ dùng để rèn lời nói ấm áp tử tế, giữ sự khiêm cung tiết chế nóng giận, ưu tiên chính trực dài hạn và hiểu vai trò của thói quen–môi trường đối với phong thái — không thay thế chẩn đoán y khoa hay đoán mệnh tuổi thọ. Dùng tự rà lại khi cảm xúc bốc lên, không gắn nhãn xấu vĩnh viễn cho ai.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Tuân Huống · zh.wikisource.org, revid=380304)",
+        "authors_vi": "Tuân Tử · Vinh Nhục Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Lời lành nói với nhau ấm hơn vải vóc, lời làm tổn thương sâu hơn giáo mác; khiêm cung và giản dị bảo vệ mình bền hơn gươm giáo; nóng giận, ganh ghét và nói xấu làm hỏng quan hệ; đặt lẽ phải trước lợi nhỏ mang lại danh dự bền vững; sống chân chất điềm tĩnh thường an ổn vui vẻ; sự quen thuộc và nét thanh nhã do thói quen–môi trường tạo nên chứ không phải định sẵn từ khi sinh.",
+        "polemical_target_vi": "Dùng lời cay nghiệt làm tổn thương nhau, kiêu căng phóng túng, nóng nảy ganh tỵ và đổ mọi khác biệt phong thái cho bản tính cố định bất biến."
+      }
+    },
+    {
+      "slug": "xrr-04-le-phai-truoc-loi-nho",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Đặt lẽ phải trước lợi nhỏ là vinh; vì lợi nhỏ bỏ lẽ phải là nhục",
+      "title_zh": "榮辱篇 · 先義後利",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=荀子/榮辱篇&oldid=380304",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "先義而後利者榮，先利而後義者辱；",
+      "summary_vi": "Thước đo lâu dài cho uy tín cá nhân: sự thanh thản trên ánh mắt và sự tin cậy mà người khác dành cho ta nảy nở từ những lựa chọn công bằng khi không ai ép buộc.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Tuân Tử · Vinh Nhục Thiên, zh.wikisource.org). Chỉ dùng để rèn lời nói ấm áp tử tế, giữ sự khiêm cung tiết chế nóng giận, ưu tiên chính trực dài hạn và hiểu vai trò của thói quen–môi trường đối với phong thái — không thay thế chẩn đoán y khoa hay đoán mệnh tuổi thọ. Không phủ nhận lợi ích chính đáng khi làm ăn minh bạch và đôi bên cùng có lợi.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Tuân Huống · zh.wikisource.org, revid=380304)",
+        "authors_vi": "Tuân Tử · Vinh Nhục Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Lời lành nói với nhau ấm hơn vải vóc, lời làm tổn thương sâu hơn giáo mác; khiêm cung và giản dị bảo vệ mình bền hơn gươm giáo; nóng giận, ganh ghét và nói xấu làm hỏng quan hệ; đặt lẽ phải trước lợi nhỏ mang lại danh dự bền vững; sống chân chất điềm tĩnh thường an ổn vui vẻ; sự quen thuộc và nét thanh nhã do thói quen–môi trường tạo nên chứ không phải định sẵn từ khi sinh.",
+        "polemical_target_vi": "Dùng lời cay nghiệt làm tổn thương nhau, kiêu căng phóng túng, nóng nảy ganh tỵ và đổ mọi khác biệt phong thái cho bản tính cố định bất biến."
+      }
+    },
+    {
+      "slug": "xrr-05-chan-chat-nuoi-an-vui",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Người chân chất chừng mực thường an ổn; lối sống an ổn nuôi dưỡng nét vui nhẹ",
+      "title_zh": "榮辱篇 · 材慤樂易",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=荀子/榮辱篇&oldid=380304",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "材慤者常安利，蕩悍者常危害；安利者常樂易，危害者常憂險",
+      "summary_vi": "Không gian sống và thói quen phản chiếu trực tiếp lên nét mặt: bớt liều lĩnh bốc đồng thì bớt lo âu căng thẳng, nhờ đó dáng vẻ và nhịp thở tự nhiên thư thái dễ gần hơn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Tuân Tử · Vinh Nhục Thiên, zh.wikisource.org). Chỉ dùng để rèn lời nói ấm áp tử tế, giữ sự khiêm cung tiết chế nóng giận, ưu tiên chính trực dài hạn và hiểu vai trò của thói quen–môi trường đối với phong thái — không thay thế chẩn đoán y khoa hay đoán mệnh tuổi thọ. Bản dịch lược bỏ phần dự báo sống thọ/yểu mạng cổ xưa — cấm đoán mệnh tuổi thọ.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Tuân Huống · zh.wikisource.org, revid=380304)",
+        "authors_vi": "Tuân Tử · Vinh Nhục Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Lời lành nói với nhau ấm hơn vải vóc, lời làm tổn thương sâu hơn giáo mác; khiêm cung và giản dị bảo vệ mình bền hơn gươm giáo; nóng giận, ganh ghét và nói xấu làm hỏng quan hệ; đặt lẽ phải trước lợi nhỏ mang lại danh dự bền vững; sống chân chất điềm tĩnh thường an ổn vui vẻ; sự quen thuộc và nét thanh nhã do thói quen–môi trường tạo nên chứ không phải định sẵn từ khi sinh.",
+        "polemical_target_vi": "Dùng lời cay nghiệt làm tổn thương nhau, kiêu căng phóng túng, nóng nảy ganh tỵ và đổ mọi khác biệt phong thái cho bản tính cố định bất biến."
+      }
+    },
+    {
+      "slug": "xrr-06-thoi-quen-tao-phong-thai",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Người quen xứ nào yên xứ nấy, người rèn nét nhã yên trong sự nhã — do thói quen chứ chẳng do trời định",
+      "title_zh": "榮辱篇 · 注錯習俗",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=荀子/榮辱篇&oldid=380304",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "越人安越，楚人安楚，君子安雅，是非知能材性然也，是注錯習俗之節異也。",
+      "summary_vi": "Kết nối trực tiếp với chiếc gương xã hội của Cooley (#202): cách ta đứng, nói và phản hồi không bị đóng đinh từ ngày sinh mà hình thành dần từ môi trường sống và những gì ta chủ động rèn mỗi ngày.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Tuân Tử · Vinh Nhục Thiên, zh.wikisource.org). Chỉ dùng để rèn lời nói ấm áp tử tế, giữ sự khiêm cung tiết chế nóng giận, ưu tiên chính trực dài hạn và hiểu vai trò của thói quen–môi trường đối với phong thái — không thay thế chẩn đoán y khoa hay đoán mệnh tuổi thọ. Chống mọi định kiến vùng miền hay quy chụp năng lực theo xuất thân.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Tuân Huống · zh.wikisource.org, revid=380304)",
+        "authors_vi": "Tuân Tử · Vinh Nhục Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Lời lành nói với nhau ấm hơn vải vóc, lời làm tổn thương sâu hơn giáo mác; khiêm cung và giản dị bảo vệ mình bền hơn gươm giáo; nóng giận, ganh ghét và nói xấu làm hỏng quan hệ; đặt lẽ phải trước lợi nhỏ mang lại danh dự bền vững; sống chân chất điềm tĩnh thường an ổn vui vẻ; sự quen thuộc và nét thanh nhã do thói quen–môi trường tạo nên chứ không phải định sẵn từ khi sinh.",
+        "polemical_target_vi": "Dùng lời cay nghiệt làm tổn thương nhau, kiêu căng phóng túng, nóng nảy ganh tỵ và đổ mọi khác biệt phong thái cho bản tính cố định bất biến."
+      }
+    }
+  ]
+}
