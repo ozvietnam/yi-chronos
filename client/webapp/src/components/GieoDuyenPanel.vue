@@ -31,7 +31,7 @@
           <select v-model="dg" class="gd-in"><option value="nam">Nam</option><option value="nữ">Nữ</option></select>
         </div>
       </div>
-      <button class="gd-run" :disabled="!db || dloading" @click="runDuyen">
+      <button class="gd-run" :disabled="dloading" @click="runDuyen">
         {{ dloading ? '⏳ Đang xem...' : '💗 Xem duyên của tôi' }}
       </button>
       <p v-if="!db" class="gd-missing-birth" data-test="gieo-duyen-missing-birth">
@@ -1047,7 +1047,10 @@ function _esc(s) { return String(s || "").slice(0, 80).replace(/[<>&]/g, ""); }
 const dn = ref(""); const db = ref(""); const dg = ref("nam");
 const dloading = ref(false); const dres = ref(null); const derr = ref("");
 async function runDuyen() {
-  if (!db.value) return;
+  if (!db.value) {
+    derr.value = "Vui lòng chọn hồ sơ hoặc nhập ngày sinh ở tab Hồ sơ trước khi xem duyên.";
+    return;
+  }
   dloading.value = true; derr.value = ""; dres.value = null;
   try {
     const r = await fetch("/api/tu-vi/duyen", {
