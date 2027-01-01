@@ -101,13 +101,16 @@ async function runThaiAt() {
         <label><input type="radio" value="manual" v-model="modeDln" /> Chọn trực tiếp Can/Chi/Nguyệt Tướng</label>
       </div>
 
-      <p class="tt-base-rate" data-test="tam-thuc-base-rate-note">
-        <b>Lưu ý tỷ lệ nền (720 khóa):</b> hệ chỉ có <code>623</code> cặp <em>(Tứ Khóa, Tam Truyền)</em> riêng biệt
-        (<code>97</code> cặp trùng = <code>194/720</code> tức <code>26,94%</code> khóa). <em>Sơ Truyền</em> giữ nguyên
-        trên cả <code>12/12</code> Nguyệt Tướng; phân bố không đều ở <em>Sơ Truyền</em> (Tỵ <code>84</code> vs Mùi
-        <code>46</code>, <code>1,83×</code>), <em>Trung Truyền</em> (Hợi <code>102</code> vs Thìn <code>30</code>,
-        <code>3,40×</code>) và <em>Mạt Truyền</em> (Dần <code>95</code> vs Dậu <code>38</code>, <code>2,50×</code>).
-      </p>
+      <details class="tt-base-rate-drawer" data-tier="3" data-test="tam-thuc-base-rate-drawer">
+        <summary>📊 Xem lưu ý tỷ lệ nền (720 khóa)</summary>
+        <p class="tt-base-rate" data-test="tam-thuc-base-rate-note">
+          <b>Lưu ý tỷ lệ nền (720 khóa):</b> hệ chỉ có <code>623</code> cặp <em>(Tứ Khóa, Tam Truyền)</em> riêng biệt
+          (<code>97</code> cặp trùng = <code>194/720</code> tức <code>26,94%</code> khóa). <em>Sơ Truyền</em> giữ nguyên
+          trên cả <code>12/12</code> Nguyệt Tướng; phân bố không đều ở <em>Sơ Truyền</em> (Tỵ <code>84</code> vs Mùi
+          <code>46</code>, <code>1,83×</code>), <em>Trung Truyền</em> (Hợi <code>102</code> vs Thìn <code>30</code>,
+          <code>3,40×</code>) và <em>Mạt Truyền</em> (Dần <code>95</code> vs Dậu <code>38</code>, <code>2,50×</code>).
+        </p>
+      </details>
 
       <div v-if="modeDln === 'datetime'" class="tt-grid">
         <label class="tt-field">
@@ -168,13 +171,16 @@ async function runThaiAt() {
           <input v-model="thaiAtYear" type="number" min="-5000" max="5000" class="tt-ta-year" />
         </label>
       </div>
-      <p class="tt-base-rate" data-test="thai-at-base-rate-note">
-        <b>Lưu ý tỷ lệ nền (360 năm, 1864–2223):</b> chu kỳ lặp đúng <code>5 × 72</code> cục (<code>45</code> năm mỗi
-        cung Thái Ất); chỉ số rút gọn cho <em>Chủ &gt; Khách</em> <code>180/360</code> (<code>50,00%</code>),
-        <em>Khách &gt; Chủ</em> <code>155/360</code> (<code>43,06%</code>), hòa <code>25/360</code> (<code>6,94%</code>).
-        Riêng năm <code>2027</code> (Đinh Mùi) là cục <code>56/72</code>, cung <code>3</code> (Cấn), toán số
-        <code>13 / 9 / 22</code>.
-      </p>
+      <details class="tt-base-rate-drawer" data-tier="3" data-test="thai-at-base-rate-drawer">
+        <summary>📊 Xem lưu ý tỷ lệ nền (360 năm)</summary>
+        <p class="tt-base-rate" data-test="thai-at-base-rate-note">
+          <b>Lưu ý tỷ lệ nền (360 năm, 1864–2223):</b> chu kỳ lặp đúng <code>5 × 72</code> cục (<code>45</code> năm mỗi
+          cung Thái Ất); chỉ số rút gọn cho <em>Chủ &gt; Khách</em> <code>180/360</code> (<code>50,00%</code>),
+          <em>Khách &gt; Chủ</em> <code>155/360</code> (<code>43,06%</code>), hòa <code>25/360</code> (<code>6,94%</code>).
+          Riêng năm <code>2027</code> (Đinh Mùi) là cục <code>56/72</code>, cung <code>3</code> (Cấn), toán số
+          <code>13 / 9 / 22</code>.
+        </p>
+      </details>
       <button type="button" class="btn-primary tt-ta-run" :disabled="loading" @click="runThaiAt">
         {{ loading ? "Đang tính..." : "Tính Thái Ất Niên Gia" }}
       </button>
@@ -345,7 +351,7 @@ async function runThaiAt() {
   padding: 8px 10px;
   font-size: 0.82rem;
   line-height: 1.48;
-  margin: 0 0 10px;
+  margin: 6px 0 10px;
 }
 .tt-base-rate code { font-family: inherit; font-weight: 600; color: var(--read-text); }
 .tt-error {
@@ -374,4 +380,10 @@ async function runThaiAt() {
   text-decoration: underline;
   text-underline-offset: 2px;
 }
+.tt-base-rate-drawer { margin: 10px 0; }
+.tt-base-rate-drawer > summary {
+  cursor: pointer; font-size: 0.88em; font-weight: 600;
+  color: var(--read-text-dim); padding: 4px 0;
+}
+.tt-base-rate-drawer > summary:focus-visible { outline: 2px solid var(--read-link); outline-offset: 2px; border-radius: 3px; }
 </style>

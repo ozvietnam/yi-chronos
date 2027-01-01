@@ -104,6 +104,10 @@ it("chuyển sang Thái Ất Niên Gia và hiển thị đúng cục 55/72 năm 
 
 it("hiển thị lưu ý tỷ lệ nền thực chứng cho Đại Lục Nhâm (720 khóa) và Thái Ất (360 năm)", async () => {
   await mountPanel();
+  const dlnDrawer = host.querySelector('[data-test="tam-thuc-base-rate-drawer"]');
+  expect(dlnDrawer?.tagName).toBe("DETAILS");
+  expect(dlnDrawer?.getAttribute("data-tier")).toBe("3");
+  expect(dlnDrawer?.hasAttribute("open")).toBe(false);
   const dlnNote = host.querySelector('[data-test="tam-thuc-base-rate-note"]');
   expect(dlnNote).toBeTruthy();
   expect(dlnNote.textContent).toContain("623");
@@ -113,6 +117,10 @@ it("hiển thị lưu ý tỷ lệ nền thực chứng cho Đại Lục Nhâm (
 
   host.querySelectorAll(".tt-tabs button")[1].click();
   await cho();
+  const taDrawer = host.querySelector('[data-test="thai-at-base-rate-drawer"]');
+  expect(taDrawer?.tagName).toBe("DETAILS");
+  expect(taDrawer?.getAttribute("data-tier")).toBe("3");
+  expect(taDrawer?.hasAttribute("open")).toBe(false);
   const taNote = host.querySelector('[data-test="thai-at-base-rate-note"]');
   expect(taNote).toBeTruthy();
   expect(taNote.textContent).toContain("5 × 72");

@@ -146,6 +146,11 @@ async function copyBanMenh() {
 }
 
 const hasBanMenhCopyText = computed(() => Boolean(buildThietBanShareText(lapSo.value)));
+const banMenhMuc = computed(() => {
+  const list = lapSo.value?.ban_menh?.ban_menh_dieu_van?.muc;
+  if (!Array.isArray(list)) return [];
+  return list.filter((x) => x && (String(x.vi || "").trim() || String(x.dieu_van || "").trim()));
+});
 
 onMounted(async () => {
   try {
@@ -339,20 +344,26 @@ async function runSearch() {
 
       <GioDongHo :sinh="birthInput" chi-nho />
 
-      <p v-if="activeTab === 'lap-so'" class="tb-base-rate" data-test="thiet-ban-lap-so-base-rate">
-        <b>Lưu ý tỷ lệ nền (Lập Số):</b> bảng gốc có <code>750</code> mã Bản Mệnh (<code>181–930</code>) và
-        <code>1.500</code> ô Sơ/Chính Khắc (<code>1.499</code> ô nguyên bản + <code>1</code> ô bù đối xứng
-        <code>正刻|700 → 遁</code>; <code>749/749</code> cặp đảo 6 hào). Có <code>256/288</code> (<code>88,89%</code>)
-        nhóm độ lệch đủ 4 hạng mục (<code>32/288 = 11,11%</code> thiếu: tài năng <code>18</code>, tài vận
-        <code>8</code>, huynh đệ <code>6</code>).
-      </p>
-      <p v-else-if="activeTab === 'kao-khac'" class="tb-base-rate" data-test="thiet-ban-kao-khac-base-rate">
-        <b>Lưu ý tỷ lệ nền (60 Hoa Giáp):</b> Khảo Khắc chỉ sinh <code>27/64</code> (<code>42,19%</code>) quẻ
-        (hạ quái <code>4/8</code>: Cấn <code>25</code>, Khôn <code>12</code>, Càn <code>12</code>, Tốn <code>11</code>;
-        vắng Chấn/Khảm/Đoài/Ly). Tuổi gợi ý tập trung ở Tỵ <code>12</code>, Ngọ <code>9</code>, Hợi <code>9</code>
-        (<code>30/60 = 50,00%</code>) và vắng Dần/Thân/Dậu (<code>0/60</code>); mức trùng ngẫu nhiên với cha hoặc mẹ
-        là <code>15,97%</code> (<code>9/144 = 6,25%</code> cặp cha–mẹ đều trượt).
-      </p>
+      <details v-if="activeTab === 'lap-so'" class="tb-base-rate-drawer" data-tier="3" data-test="thiet-ban-lap-so-base-rate-drawer">
+        <summary>📊 Xem lưu ý tỷ lệ nền (Lập Số)</summary>
+        <p class="tb-base-rate" data-test="thiet-ban-lap-so-base-rate">
+          <b>Lưu ý tỷ lệ nền (Lập Số):</b> bảng gốc có <code>750</code> mã Bản Mệnh (<code>181–930</code>) và
+          <code>1.500</code> ô Sơ/Chính Khắc (<code>1.499</code> ô nguyên bản + <code>1</code> ô bù đối xứng
+          <code>正刻|700 → 遁</code>; <code>749/749</code> cặp đảo 6 hào). Có <code>256/288</code> (<code>88,89%</code>)
+          nhóm độ lệch đủ 4 hạng mục (<code>32/288 = 11,11%</code> thiếu: tài năng <code>18</code>, tài vận
+          <code>8</code>, huynh đệ <code>6</code>).
+        </p>
+      </details>
+      <details v-else-if="activeTab === 'kao-khac'" class="tb-base-rate-drawer" data-tier="3" data-test="thiet-ban-kao-khac-base-rate-drawer">
+        <summary>📊 Xem lưu ý tỷ lệ nền (60 Hoa Giáp)</summary>
+        <p class="tb-base-rate" data-test="thiet-ban-kao-khac-base-rate">
+          <b>Lưu ý tỷ lệ nền (60 Hoa Giáp):</b> Khảo Khắc chỉ sinh <code>27/64</code> (<code>42,19%</code>) quẻ
+          (hạ quái <code>4/8</code>: Cấn <code>25</code>, Khôn <code>12</code>, Càn <code>12</code>, Tốn <code>11</code>;
+          vắng Chấn/Khảm/Đoài/Ly). Tuổi gợi ý tập trung ở Tỵ <code>12</code>, Ngọ <code>9</code>, Hợi <code>9</code>
+          (<code>30/60 = 50,00%</code>) và vắng Dần/Thân/Dậu (<code>0/60</code>); mức trùng ngẫu nhiên với cha hoặc mẹ
+          là <code>15,97%</code> (<code>9/144 = 6,25%</code> cặp cha–mẹ đều trượt).
+        </p>
+      </details>
 
       <div class="tb-actions">
         <button v-if="activeTab === 'lap-so'" type="button" class="btn-primary tb-run-btn" :disabled="loading" @click="runLapSo">
@@ -413,8 +424,8 @@ async function runSearch() {
         </button>
         <span v-if="copyStatus" class="tb-muted" role="status" aria-live="polite" data-test="tb-copy-status">{{ copyStatus }}</span>
       </div>
-      <div v-if="lapSo.ban_menh?.ban_menh_dieu_van?.muc?.length" class="tb-dv-list">
-        <div v-for="(m, i) in lapSo.ban_menh.ban_menh_dieu_van.muc" :key="'bm-' + i" class="tb-dv-item">
+      <div v-if="banMenhMuc.length" class="tb-dv-list">
+        <div v-for="(m, i) in banMenhMuc" :key="'bm-' + i" class="tb-dv-item">
           <span class="tb-dv-tag">{{ m.muc }}</span>
           <div class="tb-dv-body">
             <div v-if="m.vi" class="tb-dv-vi">{{ m.vi }}</div>
@@ -725,4 +736,10 @@ async function runSearch() {
   text-decoration: underline;
   text-underline-offset: 2px;
 }
+.tb-base-rate-drawer { margin: 10px 0; }
+.tb-base-rate-drawer > summary {
+  cursor: pointer; font-size: 0.88em; font-weight: 600;
+  color: var(--read-text-dim); padding: 4px 0;
+}
+.tb-base-rate-drawer > summary:focus-visible { outline: 2px solid var(--read-link); outline-offset: 2px; border-radius: 3px; }
 </style>

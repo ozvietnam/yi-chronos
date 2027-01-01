@@ -90,6 +90,10 @@ describe("HealthPanel — ghi chú tỷ lệ nền Âm Dương Cân Bằng (Đ�
     host.querySelector(".hp-btn-dy").click();
     await flushPromises();
 
+    const drawer = host.querySelector('[data-test="am-duong-base-rate-drawer"]');
+    expect(drawer?.tagName).toBe("DETAILS");
+    expect(drawer?.getAttribute("data-tier")).toBe("3");
+    expect(drawer?.hasAttribute("open")).toBe(false);
     const note = host.querySelector('[data-test="am-duong-base-rate-note"]');
     expect(note).not.toBeNull();
     expect(note.textContent).toContain("không phải chẩn đoán y khoa");

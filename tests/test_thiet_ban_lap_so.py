@@ -115,3 +115,35 @@ def test_full_chain_birth_only_co_dieu_van():
     sos = [m["so"] for m in r["ban_menh_dieu_van"]["muc"]]
     assert all(s >= 1000 for s in sos)
     assert any(m["dieu_van"] for m in r["ban_menh_dieu_van"]["muc"])
+
+
+def test_lap_so_skips_missing_dieu_van_without_blank_rows():
+    """Biên HTTP lược bỏ mục điều văn rỗng cả Hán lẫn Việt (None/''/khoảng trắng); rỗng hết -> None."""
+    from api.thiet_ban import _strip_empty_dieu_van
+
+    mixed = _strip_empty_dieu_van({
+        "ban_menh_dieu_van": {
+            "base": 1,
+            "seq_so": 2,
+            "muc": [
+                {"muc": "Tính cách", "so": 1001, "dieu_van": "Câu gốc", "vi": "Lời dịch"},
+                {"muc": "Tài năng & tiền trình", "so": 2180, "dieu_van": None, "vi": None},
+                {"muc": "Tài vận", "so": 2181, "dieu_van": "", "vi": ""},
+                {"muc": "Số anh em", "so": 2182, "dieu_van": "   ", "vi": "\t"},
+            ],
+        },
+        "ghi_chu": "Ghi chú gốc",
+    })
+    assert [m["so"] for m in mixed["ban_menh_dieu_van"]["muc"]] == [1001]
+    assert mixed["ghi_chu"] == "Ghi chú gốc"
+
+    all_empty = _strip_empty_dieu_van({
+        "ban_menh_dieu_van": {
+            "base": 1,
+            "seq_so": 2,
+            "muc": [{"muc": "Tài năng & tiền trình", "so": 2180, "dieu_van": "  ", "vi": None}],
+        },
+        "ghi_chu": "Ghi chú cũ",
+    })
+    assert all_empty["ban_menh_dieu_van"] is None
+    assert "Chưa có điều văn đối chiếu" in all_empty["ghi_chu"]
