@@ -9,7 +9,7 @@
       "slug": "nhan-tuong-bg-c1-than-cot",
       "kind": "PRINCIPLE",
       "school": "nhan_tuong_hoc",
-      "title_vi": "Băng Giám ch.1 (Thần Cốt): Ánh mắt và cốt cách là điểm tựa đầu tiên",
+      "title_vi": "Băng Giám chương 1 (Thần Cốt): Ánh mắt và cốt cách là điểm tựa đầu tiên",
       "title_zh": "冰鑑・神骨章第一",
       "cts_urn": "urn:yi:wikisource:bang-giam:rev2604930:ch1-than-cot",
       "primary_source_url": "https://zh.wikisource.org/wiki/%E5%86%B0%E9%91%91",
@@ -90,7 +90,7 @@
           "from_claim_id": "clm-nt-bg-c1-than-cot-e",
           "to_claim_id": "clm-nt-bg-c1-than-cot-c",
           "relation": "SUPPORTS",
-          "rationale_vi": "Đối chiếu nguyên văn tư liệu công cộng đã kiểm HTTP 200."
+          "rationale_vi": "Đối chiếu nguyên văn tư liệu công cộng đã xác minh nguồn."
         },
         {
           "from_claim_id": "clm-nt-bg-c1-than-cot-r",
@@ -101,7 +101,7 @@
       ],
       "image_schema": {
         "schema_type": "OBSERVER_MIRROR",
-        "title_vi": "Trục Thần – Cốt trong Băng Giám ch.1",
+        "title_vi": "Trục Thần – Cốt trong Băng Giám chương 1",
         "source_image_vi": "Đá trấn núi (Cốt) · Lõi tinh chất (Thần)",
         "nodes": [
           {
@@ -146,7 +146,7 @@
       "slug": "nhan-tuong-bg-c2-cuong-nhu",
       "kind": "PRINCIPLE",
       "school": "nhan_tuong_hoc",
-      "title_vi": "Băng Giám ch.2 (Cương Nhu): Cân bằng nóng–nguội và bổ–tiết khí chất",
+      "title_vi": "Băng Giám chương 2 (Cương Nhu): Cân bằng nóng–nguội và bổ–tiết khí chất",
       "title_zh": "冰鑑・剛柔章第二",
       "cts_urn": "urn:yi:wikisource:bang-giam:rev2604930:ch2-cuong-nhu",
       "primary_source_url": "https://zh.wikisource.org/wiki/%E5%86%B0%E9%91%91",
@@ -227,7 +227,7 @@
           "from_claim_id": "clm-nt-bg-c2-cuong-nhu-e",
           "to_claim_id": "clm-nt-bg-c2-cuong-nhu-c",
           "relation": "SUPPORTS",
-          "rationale_vi": "Đối chiếu nguyên văn tư liệu công cộng đã kiểm HTTP 200."
+          "rationale_vi": "Đối chiếu nguyên văn tư liệu công cộng đã xác minh nguồn."
         },
         {
           "from_claim_id": "clm-nt-bg-c2-cuong-nhu-r",
@@ -258,7 +258,7 @@
           {
             "from": 0,
             "to": 1,
-            "label_vi": "hữu dư dụng tiết"
+            "label_vi": "dư thì tiết chế"
           },
           {
             "from": 2,
@@ -279,7 +279,7 @@
       "slug": "nhan-tuong-bg-c3-dung-mao",
       "kind": "PRINCIPLE",
       "school": "nhan_tuong_hoc",
-      "title_vi": "Băng Giám ch.3 (Dung Mạo): Sự hài hòa tổng thể hơn nét đẹp đơn lẻ",
+      "title_vi": "Băng Giám chương 3 (Dung Mạo): Sự hài hòa tổng thể hơn nét đẹp đơn lẻ",
       "title_zh": "冰鑑・容貌章第三",
       "cts_urn": "urn:yi:wikisource:bang-giam:rev2604930:ch3-dung-mao",
       "primary_source_url": "https://zh.wikisource.org/wiki/%E5%86%B0%E9%91%91",
@@ -360,7 +360,7 @@
           "from_claim_id": "clm-nt-bg-c3-dung-mao-e",
           "to_claim_id": "clm-nt-bg-c3-dung-mao-c",
           "relation": "SUPPORTS",
-          "rationale_vi": "Đối chiếu nguyên văn tư liệu công cộng đã kiểm HTTP 200."
+          "rationale_vi": "Đối chiếu nguyên văn tư liệu công cộng đã xác minh nguồn."
         },
         {
           "from_claim_id": "clm-nt-bg-c3-dung-mao-r",
@@ -407,7 +407,7 @@
       "slug": "nhan-tuong-bg-c4-tinh-thai",
       "kind": "PRINCIPLE",
       "school": "nhan_tuong_hoc",
-      "title_vi": "Băng Giám ch.4 (Tình Thái): Đọc hằng thái thay vì bắt bẻ nhất thời",
+      "title_vi": "Băng Giám chương 4 (Tình Thái): Đọc hằng thái thay vì bắt bẻ nhất thời",
       "title_zh": "冰鑑・情態章第四",
       "cts_urn": "urn:yi:wikisource:bang-giam:rev2604930:ch4-tinh-thai",
       "primary_source_url": "https://zh.wikisource.org/wiki/%E5%86%B0%E9%91%91",
@@ -470,7 +470,7 @@
           "claim_id": "clm-nt-bg-c4-tinh-thai-e",
           "claim_type": "EVIDENCE",
           "school": "nhan_tuong_hoc",
-          "statement_vi": "Nguyên văn ch.4 nêu rõ: nhược bất mị, cuồng bất hoa, sơ lãn nhi chân thành, chu toàn nhi kiện cử đều thành khí.",
+          "statement_vi": "Nguyên văn chương 4 nêu rõ: nhược bất mị, cuồng bất hoa, sơ lãn nhi chân thành, chu toàn nhi kiện cử đều thành khí.",
           "source_urn": "urn:yi:wikisource:bang-giam:rev2604930:ch4-tinh-thai",
           "source_quote_zh": "弱而不媚，狂而不譁，疏懶而真誠，周旋而健舉，皆能成器；反此，敗類也。",
           "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
@@ -488,7 +488,7 @@
           "from_claim_id": "clm-nt-bg-c4-tinh-thai-e",
           "to_claim_id": "clm-nt-bg-c4-tinh-thai-c",
           "relation": "SUPPORTS",
-          "rationale_vi": "Đối chiếu nguyên văn tư liệu công cộng đã kiểm HTTP 200."
+          "rationale_vi": "Đối chiếu nguyên văn tư liệu công cộng đã xác minh nguồn."
         },
         {
           "from_claim_id": "clm-nt-bg-c4-tinh-thai-r",
@@ -539,7 +539,7 @@
       "slug": "nhan-tuong-bg-c5-tu-mi",
       "kind": "PRINCIPLE",
       "school": "nhan_tuong_hoc",
-      "title_vi": "Băng Giám ch.5 (Tu Mi): Ngoại lệ phá cách và cảnh giác định kiến bề ngoài",
+      "title_vi": "Băng Giám chương 5 (Tu Mi): Ngoại lệ phá cách và cảnh giác định kiến bề ngoài",
       "title_zh": "冰鑑・鬚眉章第五",
       "cts_urn": "urn:yi:wikisource:bang-giam:rev2604930:ch5-tu-mi",
       "primary_source_url": "https://zh.wikisource.org/wiki/%E5%86%B0%E9%91%91",
@@ -595,14 +595,14 @@
           "claim_id": "clm-nt-bg-c5-tu-mi-c",
           "claim_type": "CLAIM",
           "school": "nhan_tuong_hoc",
-          "statement_vi": "Không. Chính Băng Giám ch.5 nêu ngoại lệ lịch sử và giữ thứ bậc Hình < Khí < Thần < Tâm.",
+          "statement_vi": "Không. Chính Băng Giám chương 5 nêu ngoại lệ lịch sử và giữ thứ bậc Hình < Khí < Thần < Tâm.",
           "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
         },
         {
           "claim_id": "clm-nt-bg-c5-tu-mi-e",
           "claim_type": "EVIDENCE",
           "school": "nhan_tuong_hoc",
-          "statement_vi": "Nguyên văn ch.5 dẫn ví dụ Quách Lệnh Công, Hoắc Phiêu Diêu để khẳng định hình thức đơn lẻ không định đoạt thành tựu.",
+          "statement_vi": "Nguyên văn chương 5 dẫn ví dụ Quách Lệnh Công, Hoắc Phiêu Diêu để khẳng định hình thức đơn lẻ không định đoạt thành tựu.",
           "source_urn": "urn:yi:wikisource:bang-giam:rev2604930:ch5-tu-mi",
           "source_quote_zh": "然而，紫面無眉自貴，暴腮缺鬚亦榮。郭令公半部不全，霍剽姚一副寡臉。此等間逢。",
           "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
@@ -620,7 +620,7 @@
           "from_claim_id": "clm-nt-bg-c5-tu-mi-e",
           "to_claim_id": "clm-nt-bg-c5-tu-mi-c",
           "relation": "SUPPORTS",
-          "rationale_vi": "Đối chiếu nguyên văn tư liệu công cộng đã kiểm HTTP 200."
+          "rationale_vi": "Đối chiếu nguyên văn tư liệu công cộng đã xác minh nguồn."
         },
         {
           "from_claim_id": "clm-nt-bg-c5-tu-mi-r",
@@ -631,7 +631,7 @@
       ],
       "image_schema": {
         "schema_type": "BALANCE_FULCRUM",
-        "title_vi": "Ngoại lệ phá công thức hình tĩnh (ch.5)",
+        "title_vi": "Ngoại lệ phá công thức hình tĩnh (chương 5)",
         "source_image_vi": "Khuôn râu mày cổ ↔ Ngoại lệ lịch sử",
         "nodes": [
           {
@@ -672,7 +672,7 @@
       "slug": "nhan-tuong-bg-c6-thanh-am",
       "kind": "PRINCIPLE",
       "school": "nhan_tuong_hoc",
-      "title_vi": "Băng Giám ch.6 (Thanh Âm): Phân biệt Thanh (phát) và Âm (dư âm)",
+      "title_vi": "Băng Giám chương 6 (Thanh Âm): Phân biệt Thanh (phát) và Âm (dư âm)",
       "title_zh": "冰鑑・聲音章第六",
       "cts_urn": "urn:yi:wikisource:bang-giam:rev2604930:ch6-thanh-am",
       "primary_source_url": "https://zh.wikisource.org/wiki/%E5%86%B0%E9%91%91",
@@ -685,7 +685,7 @@
         "TA_TUONG_NGON_LY"
       ],
       "source_quote_zh": "聲與音不同。聲主張，尋發處見；音主斂，尋歇處見。辨聲之法，必辨喜怒哀樂。",
-      "summary_vi": "Kênh (d) Thanh âm trong Viện Nhân Tướng Thực Chứng dựa trên Băng Giám ch.6: phân biệt lực phát (Thanh) và độ lắng/dư âm (Âm), nghe trong cả 4 cảm xúc — giữ nguyên Hình < Khí < Thần < Tâm, không lưu bản ghi giọng nói cá nhân.",
+      "summary_vi": "Kênh (d) Thanh âm trong Viện Nhân Tướng Thực Chứng dựa trên Băng Giám chương 6: phân biệt lực phát (Thanh) và độ lắng/dư âm (Âm), nghe trong cả 4 cảm xúc — giữ nguyên Hình < Khí < Thần < Tâm, không lưu bản ghi giọng nói cá nhân.",
       "source_note_vi": "HTTP 200 tư liệu công cộng trên zh.wikisource.org (rev=2604930). Không thu thập hay nhận dạng sinh trắc giọng nói (voiceprint dữ liệu cá nhân).",
       "author_context": {
         "era_vi": "Thời Thanh",
@@ -735,7 +735,7 @@
           "claim_id": "clm-nt-bg-c6-thanh-am-e",
           "claim_type": "EVIDENCE",
           "school": "nhan_tuong_hoc",
-          "statement_vi": "Nguyên văn ch.6 tách bạch: Thanh tìm ở chỗ phát ra, Âm tìm ở chỗ dứt tiếng.",
+          "statement_vi": "Nguyên văn chương 6 tách bạch: Thanh tìm ở chỗ phát ra, Âm tìm ở chỗ dứt tiếng.",
           "source_urn": "urn:yi:wikisource:bang-giam:rev2604930:ch6-thanh-am",
           "source_quote_zh": "聲與音不同。聲主張，尋發處見；音主斂，尋歇處見。辨聲之法，必辨喜怒哀樂。",
           "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
@@ -753,7 +753,7 @@
           "from_claim_id": "clm-nt-bg-c6-thanh-am-e",
           "to_claim_id": "clm-nt-bg-c6-thanh-am-c",
           "relation": "SUPPORTS",
-          "rationale_vi": "Đối chiếu nguyên văn tư liệu công cộng đã kiểm HTTP 200."
+          "rationale_vi": "Đối chiếu nguyên văn tư liệu công cộng đã xác minh nguồn."
         },
         {
           "from_claim_id": "clm-nt-bg-c6-thanh-am-r",
@@ -805,7 +805,7 @@
       "slug": "nhan-tuong-bg-c7-khi-sac-chu-ky",
       "kind": "PRINCIPLE",
       "school": "nhan_tuong_hoc",
-      "title_vi": "Băng Giám ch.7 (Khí Sắc): Bốn chu kỳ động của sắc thái hiện trường",
+      "title_vi": "Băng Giám chương 7 (Khí Sắc): Bốn chu kỳ động của sắc thái hiện trường",
       "title_zh": "冰鑑・氣色章第七",
       "cts_urn": "urn:yi:wikisource:bang-giam:rev2604930:ch7-khi-sac",
       "primary_source_url": "https://zh.wikisource.org/wiki/%E5%86%B0%E9%91%91",
@@ -868,7 +868,7 @@
           "claim_id": "clm-nt-bg-c7-khi-sac-chu-ky-e",
           "claim_type": "EVIDENCE",
           "school": "nhan_tuong_hoc",
-          "statement_vi": "Nguyên văn ch.7 liệt kê rõ 4 thang thời gian biến động từ trọn đời tới một ngày (早透、晝滿、晚停、暮靜).",
+          "statement_vi": "Nguyên văn chương 7 liệt kê rõ 4 thang thời gian biến động từ trọn đời tới một ngày (早透、晝滿、晚停、暮靜).",
           "source_urn": "urn:yi:wikisource:bang-giam:rev2604930:ch7-khi-sac",
           "source_quote_zh": "有終身之氣色，少淡、長明、壯艷、老素是也。有一年之氣色，春青、夏紅、秋黃、冬白是也。有一月之氣色，朔後森發，望後隱躍是也。有一日之氣色，早透、晝滿、晚停、暮靜是也。",
           "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
@@ -886,7 +886,7 @@
           "from_claim_id": "clm-nt-bg-c7-khi-sac-chu-ky-e",
           "to_claim_id": "clm-nt-bg-c7-khi-sac-chu-ky-c",
           "relation": "SUPPORTS",
-          "rationale_vi": "Đối chiếu nguyên văn tư liệu công cộng đã kiểm HTTP 200."
+          "rationale_vi": "Đối chiếu nguyên văn tư liệu công cộng đã xác minh nguồn."
         },
         {
           "from_claim_id": "clm-nt-bg-c7-khi-sac-chu-ky-r",
@@ -976,7 +976,7 @@
         {
           "operator": "DOI_NGAU_BIEN_PHAP",
           "han_snippet": "成名还立大功 / 奸亦有之",
-          "implicit_premise_vi": "Cùng một tín hiệu khuôn mặt (FACS trung tính) có hai cách hiểu đối lập tùy tâm.",
+          "implicit_premise_vi": "Cùng một tín hiệu khuôn mặt (ít biến đổi cơ mặt) có hai cách hiểu đối lập tùy tâm.",
           "modern_meaning_vi": "Cấm dùng phân tích biểu cảm tĩnh làm máy phát hiện nói dối hay đạo đức."
         }
       ],
@@ -1018,7 +1018,7 @@
           "from_claim_id": "clm-nt-tt-tri-tuc-va-tu-tam-e",
           "to_claim_id": "clm-nt-tt-tri-tuc-va-tu-tam-c",
           "relation": "SUPPORTS",
-          "rationale_vi": "Đối chiếu nguyên văn tư liệu công cộng đã kiểm HTTP 200."
+          "rationale_vi": "Đối chiếu nguyên văn tư liệu công cộng đã xác minh nguồn."
         },
         {
           "from_claim_id": "clm-nt-tt-tri-tuc-va-tu-tam-r",
@@ -1033,7 +1033,7 @@
         "source_image_vi": "Kìm nén vụ lợi vs Điềm tĩnh chính trực",
         "nodes": [
           {
-            "label_vi": "Mặt bình thản (FACS)",
+            "label_vi": "Mặt bình thản",
             "role": "dữ liệu mơ hồ"
           },
           {
@@ -1060,7 +1060,7 @@
         "structural_mappings": [
           {
             "ancient": "喜怒不形于色，奸亦有之",
-            "modern": "Cấm dùng FACS/ảnh tĩnh để gán nhãn đạo đức"
+            "modern": "Không dùng biểu cảm cơ mặt hay ảnh tĩnh để gán nhãn đạo đức"
           }
         ]
       },
@@ -1151,7 +1151,7 @@
           "from_claim_id": "clm-nt-xunzi-co-thanh-hinh-di-e",
           "to_claim_id": "clm-nt-xunzi-co-thanh-hinh-di-c",
           "relation": "SUPPORTS",
-          "rationale_vi": "Đối chiếu nguyên văn tư liệu công cộng đã kiểm HTTP 200."
+          "rationale_vi": "Đối chiếu nguyên văn tư liệu công cộng đã xác minh nguồn."
         },
         {
           "from_claim_id": "clm-nt-xunzi-co-thanh-hinh-di-r",
@@ -1275,7 +1275,7 @@
           "from_claim_id": "clm-nt-nldt-thanh-am-va-chi-ban-tay-e",
           "to_claim_id": "clm-nt-nldt-thanh-am-va-chi-ban-tay-c",
           "relation": "SUPPORTS",
-          "rationale_vi": "Đối chiếu nguyên văn tư liệu công cộng đã kiểm HTTP 200."
+          "rationale_vi": "Đối chiếu nguyên văn tư liệu công cộng đã xác minh nguồn."
         },
         {
           "from_claim_id": "clm-nt-nldt-thanh-am-va-chi-ban-tay-r",
@@ -1390,7 +1390,7 @@
           "claim_id": "clm-nt-cheiro-language-of-hand-e",
           "claim_type": "EVIDENCE",
           "school": "nhan_tuong_hoc",
-          "statement_vi": "Cheiro tách 2 nhánh hình thái (cheirognomy) và nếp gấp (cheiromancy); truyền thống hiện đại bác bỏ việc dùng nếp gấp đoán tuổi thọ.",
+          "statement_vi": "Cheiro tách hai nhánh dáng bàn tay và đường chỉ tay; góc nhìn hiện đại bác bỏ việc dùng đường chỉ tay đoán tuổi thọ.",
           "source_urn": "urn:yi:archive:cheiroslanguageo00hamo:ch-lines-cheirognomy",
           "source_quote_zh": "the twin sciences of cheirognomy and cheiromancy. The first deals with the shape of the hand and fingers, and relates to the hereditary influence of character and disposition ; and the second to the lines and markings of the palm, to the events of past, present, and future.",
           "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
@@ -1408,7 +1408,7 @@
           "from_claim_id": "clm-nt-cheiro-language-of-hand-e",
           "to_claim_id": "clm-nt-cheiro-language-of-hand-c",
           "relation": "SUPPORTS",
-          "rationale_vi": "Đối chiếu nguyên văn tư liệu công cộng đã kiểm HTTP 200."
+          "rationale_vi": "Đối chiếu nguyên văn tư liệu công cộng đã xác minh nguồn."
         },
         {
           "from_claim_id": "clm-nt-cheiro-language-of-hand-r",
@@ -1420,11 +1420,11 @@
       "image_schema": {
         "schema_type": "ROOT_BRANCH_FLOW",
         "title_vi": "Khung Cheiro: 7 dáng tay & 3 đường chính",
-        "source_image_vi": "Cheirognomy (khung) + Cheiromancy (Tâm · Trí · Sinh)",
+        "source_image_vi": "Dáng bàn tay (khung) + Đường chỉ tay (Tâm · Trí · Sinh)",
         "nodes": [
           {
             "label_vi": "7 dáng bàn tay",
-            "role": "Cheirognomy"
+            "role": "Dáng bàn tay"
           },
           {
             "label_vi": "3 đường chính",
@@ -1460,7 +1460,7 @@
       "slug": "nhan-tuong-galton-finger-prints-1892",
       "kind": "PRINCIPLE",
       "school": "nhan_tuong_hoc",
-      "title_vi": "Francis Galton (Finger Prints, 1892): 3 họ vân tay A/L/W & giới hạn thực chứng",
+      "title_vi": "Francis Galton (Finger Prints, 1892): 3 họ vân tay Núi / Móc / Xoáy & giới hạn thực chứng",
       "title_zh": "指紋學・Galton (1892)",
       "cts_urn": "urn:yi:gutenberg:36979:galton-alw-limits",
       "primary_source_url": "https://www.gutenberg.org/ebooks/36979",
@@ -1506,7 +1506,7 @@
           "operator": "TIEN_HAU_TUONG_PHAN",
           "han_snippet": "No indications of temperament, character, or ability",
           "implicit_premise_vi": "Chính cha đẻ khoa học vân tay phủ nhận việc đọc tính cách qua hoa tay.",
-          "modern_meaning_vi": "Chỉ phân loại hình thái học A/L/W và so với phân bố gốc Galton, tuyệt đối không phán số mệnh."
+          "modern_meaning_vi": "Chỉ phân loại hình thái ba họ Núi / Móc / Xoáy và so với phân bố gốc Galton, tuyệt đối không phán số mệnh."
         }
       ],
       "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm. Đây là khung đọc tham chiếu văn hóa và tự quán sát hiện tại, không thay thế chẩn đoán y khoa, không kỳ thị ngoại hình bẩm sinh và không lưu trữ dữ liệu sinh trắc cá nhân.",
@@ -1515,7 +1515,7 @@
           "claim_id": "clm-nt-galton-finger-prints-1892-q",
           "claim_type": "QUESTION",
           "school": "nhan_tuong_hoc",
-          "statement_vi": "Số lượng hoa tay (Whorl) có chứng minh người thông minh hơn hay có số phận đặc biệt hơn không?",
+          "statement_vi": "Số lượng hoa tay (vân Xoáy) có chứng minh người thông minh hơn hay có số phận đặc biệt hơn không?",
           "epistemic_tier": "TIER_B_MEASURED_CORPUS"
         },
         {
@@ -1538,7 +1538,7 @@
           "claim_id": "clm-nt-galton-finger-prints-1892-r",
           "claim_type": "REVERSAL_BOUNDARY",
           "school": "nhan_tuong_hoc",
-          "statement_vi": "Khi dùng bảng chọn 10 ngón, hệ thống chỉ hiển thị phân bố A/L/W so với chuẩn Galton 6,5% / 67,5% / 26,0% và giữ cảnh báo không lưu dữ liệu cá nhân.",
+          "statement_vi": "Khi dùng bảng chọn 10 ngón, hệ thống chỉ hiển thị phân bố Núi / Móc / Xoáy so với chuẩn Galton 6,5% / 67,5% / 26,0% và giữ cảnh báo không lưu dữ liệu cá nhân.",
           "epistemic_tier": "TIER_B_MEASURED_CORPUS"
         }
       ],
@@ -1547,7 +1547,7 @@
           "from_claim_id": "clm-nt-galton-finger-prints-1892-e",
           "to_claim_id": "clm-nt-galton-finger-prints-1892-c",
           "relation": "SUPPORTS",
-          "rationale_vi": "Đối chiếu nguyên văn tư liệu công cộng đã kiểm HTTP 200."
+          "rationale_vi": "Đối chiếu nguyên văn tư liệu công cộng đã xác minh nguồn."
         },
         {
           "from_claim_id": "clm-nt-galton-finger-prints-1892-r",
@@ -1559,18 +1559,18 @@
       "image_schema": {
         "schema_type": "CONTAINER_BOUNDARY",
         "title_vi": "Phân bố chuẩn 5.000 ngón tay (Galton 1892)",
-        "source_image_vi": "Arch 6,5% · Loop 67,5% · Whorl 26,0%",
+        "source_image_vi": "Núi 6,5% · Móc 67,5% · Xoáy 26,0%",
         "nodes": [
           {
-            "label_vi": "Arch (6,5%)",
+            "label_vi": "Vân Núi (6,5%)",
             "role": "0 core · 0 delta"
           },
           {
-            "label_vi": "Loop (67,5%)",
+            "label_vi": "Vân Móc (67,5%)",
             "role": "1 core · 1 delta"
           },
           {
-            "label_vi": "Whorl (26,0%)",
+            "label_vi": "Vân Xoáy (26,0%)",
             "role": "2 delta"
           }
         ],
@@ -1583,7 +1583,7 @@
         ],
         "structural_mappings": [
           {
-            "ancient": "A/L/W taxonomy",
+            "ancient": "Ba họ vân tay Núi / Móc / Xoáy",
             "modern": "Phân loại hình thái — 0 suy diễn định mệnh"
           }
         ]
@@ -2170,7 +2170,7 @@
           "han_co": "水鏡集",
           "han_thuong": "宋明相學古本",
           "viet_han_viet": "Thủy Kính Tập",
-          "viet_giai_nghia": "Bản khắc cổ hợp biên Ma Y, hiện lưu trữ bản quét công cộng trên Wikimedia Commons."
+          "viet_giai_nghia": "Bản khắc cổ hợp biên Ma Y, hiện lưu giữ tại kho tư liệu công cộng quốc tế."
         }
       ],
       "rhetoric_unpacking": [
