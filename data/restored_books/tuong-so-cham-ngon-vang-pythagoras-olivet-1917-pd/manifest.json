@@ -1,0 +1,25 @@
+{
+  "book_id": "tuong-so-cham-ngon-vang-pythagoras-olivet-1917-pd",
+  "title_vi": "Châm Ngôn Vàng Py-ta-go & Tứ Nguyên Thánh (Fabre d'Olivet · 1917)",
+  "title_orig": "The Golden Verses of Pythagoras (Fabre d'Olivet · Redfield 1917)",
+  "author": "Pythagoras / Lysis; Antoine Fabre d'Olivet (1813); Nayán Louise Redfield (1917)",
+  "author_vi": "Pythagoras & Lysis · Antoine Fabre d'Olivet chú · Nayán Louise Redfield dịch (1917)",
+  "era_vi": "Hy Lạp Cổ – Pháp 1813 – Mỹ 1917 (Phạm Vi Công Cộng · Kho Lưu Trữ Internet)",
+  "school": "than_so",
+  "subject_id": "ha_lac_hoang_cuc",
+  "source_edition": "The Golden Verses of Pythagoras (Fabre d'Olivet · Redfield 1917 · Tam Ngữ Hy Lạp – Pháp – Anh · 37 Bài Khảo Cứu · Thư Viện Cornell)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ ấn bản Phạm Vi Công Cộng 1917 The Golden Verses of Pythagoras của Fabre d'Olivet (98.153 từ, 12.256 dòng): bao quát 71 câu thơ Lysis chia 3 bậc Chuẩn Bị – Thanh Lọc – Viên Mãn, học thuyết Tam Cực Thiên Mệnh – Định Mệnh – Ý Chí, cấu trúc Tứ Nguyên Thánh 1+2+3+4=10, và đối chiếu trực tiếp với Khổng Tử (Trung Dung) cùng Tam Tài Thiên Địa Nhân. Kệ Hà Lạc, Hoàng Cực & Tượng Số.",
+  "bytes_utf8": 15672
+}
