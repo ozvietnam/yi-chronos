@@ -1921,7 +1921,7 @@ class ThanSoCompatRequest(BaseModel):
     birth_date_b: str
     name_order_a: str = "vn"
     name_order_b: str = "vn"
-    relationship_type: str = "partner"  # spouse|partner|family|colleague|friend
+    relationship_type: str = Field(default="partner", max_length=40)  # spouse|partner|family|colleague|friend
     target_year: int | None = Field(default=None, ge=1900, le=2100)
 
 

@@ -197,3 +197,13 @@ def test_yichronos_341b_than_so_public_endpoints_and_html_clean() -> None:
         _scan_values(sanitize_than_so_obj(raw), rel, hits)
 
     assert hits == [], "\n".join(hits[:20])
+
+    # Chống hồi quy ReDoS bậc hai O(n^2) trên đầu vào 40.000 ký tự
+    import time
+
+    for payload in (" " * 40000 + "a", " " * 40000 + "(~L12)", " " * 40000 + "(~L"):
+        t0 = time.perf_counter()
+        sanitize_than_so_text(payload)
+        elapsed_ms = (time.perf_counter() - t0) * 1000.0
+        assert elapsed_ms < 100.0, f"sanitize_than_so_text chậm {elapsed_ms:.1f}ms trên 40k ký tự"
+    assert sanitize_than_so_text("Xem sách (~L5372).") == "Xem sách."

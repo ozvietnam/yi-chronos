@@ -110,11 +110,11 @@ _CLEAN_RES: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"\bDuality\b"), "Song hành"),
     (re.compile(r"\bTransit\b"), "Hành trình chữ"),
     (re.compile(r"\bExpression\b"), "Sứ Mệnh"),
-    (re.compile(r"\s*\(~L\d+\)"), ""),
     (re.compile(r"\bmissing_ocr\b"), "chưa rõ bản quét"),
     (re.compile(r"\(\s*\)"), ""),
     (re.compile(r"[ \t]{2,}"), " "),
 )
+_LINE_REF_RE = re.compile(r"(?<![ \t])[ \t]*+\(~L\d+\)")
 
 
 def sanitize_than_so_text(text: str) -> str:
@@ -123,6 +123,8 @@ def sanitize_than_so_text(text: str) -> str:
     for old, new in _EXACT_REPLACEMENTS:
         if old in s:
             s = s.replace(old, new)
+    if "(~L" in s:
+        s = _LINE_REF_RE.sub("", s)
     for rx, repl in _CLEAN_RES:
         s = rx.sub(repl, s)
     return s.strip()
