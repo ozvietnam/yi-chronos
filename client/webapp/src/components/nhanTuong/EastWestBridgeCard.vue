@@ -447,6 +447,28 @@ const BRIDGES = [
     westView: "Luôn có dịp nói thêm nhưng không bao giờ rút lại được lời đã buông; giữ trung dung và buông chuyện thừa.",
     action: "Mỗi khi nảy ra phán đoán nhanh về một ai đó từ ảnh tĩnh, dừng lại nhắc mình cần quan sát thêm thời gian.",
   },
+  {
+    id: "clear-voice-no-rumor",
+    short: "Lời sáng rõ & Ngừng tin đồn",
+    eastSource: "Luận Ngữ · Dương Hóa",
+    eastQuote: "“Tập quán lâu ngày tạo nên khác biệt hơn bẩm sinh; nghe đầu đường rồi vội kể cuối phố là đánh rơi phẩm chất.”",
+    eastView: "Không tin vẻ mặt dữ dằn tạo ra cho người khác sợ, đề cao năm nết cung–khoan–tín–mẫn–huệ và giữ lời sạch sáng.",
+    westSource: "Aristotle · Tu Từ & Thanh Âm (1857)",
+    westQuote: "“Vẻ đẹp đầu tiên của lời nói là sáng rõ, đúng mực mà không khoa trương; tin cậy mọc từ nhân cách thật.”",
+    westView: "Quan sát giọng nói qua ba trục âm lượng, độ hài hòa âm sắc và nhịp điệu; giữ lòng phẳng trước cảm xúc nhất thời.",
+    action: "Khi nghe một nhận xét chưa kiểm chứng, giữ chậm một nhịp thay vì vội kể lại và nói ý chính ngắn gọn dễ hiểu.",
+  },
+  {
+    id: "listening-inner-joy",
+    short: "Lắng nghe & An vui",
+    eastSource: "Trang Tử · Nhân Gian Thế",
+    eastQuote: "“Đừng nghe bằng tai suông mà nghe bằng tâm lặng yên; truyền đúng sự thật thường ngày, chớ truyền lời phóng đại.”",
+    eastView: "Dọn bớt tiếng ồn trong lòng để thấy sáng rõ hơn; hai bên cùng bực tức càng dễ buông lời làm tổn thương nhau.",
+    westSource: "Baruch Spinoza · Ethics (1901)",
+    westQuote: "“An vui không phải phần thưởng ở xa mà nằm ngay trong cách sống đẹp; hiểu rõ cảm xúc sẽ làm dịu dần sức ép.”",
+    westView: "Hóa giải thù hận bằng sự công bằng dịu dàng, không nuôi nỗi sợ mơ hồ và chọn sống tỉnh táo ngay trong hôm nay.",
+    action: "Trong cuộc trò chuyện kế tiếp, nghe hết trọn câu của người kia rồi mới trả lời đúng mức, không thêm bớt kịch tính.",
+  },
 ];
 
 const selectedId = ref("fold");

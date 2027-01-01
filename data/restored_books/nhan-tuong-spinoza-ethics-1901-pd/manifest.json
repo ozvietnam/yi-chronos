@@ -1,0 +1,21 @@
+{
+  "book_id": "nhan-tuong-spinoza-ethics-1901-pd",
+  "title_vi": "Spinoza · Hiểu Cảm Xúc & An Vui (1901)",
+  "title_orig": "Ethics (Baruch Spinoza, Elwes trans., 1901)",
+  "author": "Baruch Spinoza (R. H. M. Elwes dịch, 1901 · Song ngữ Anh–Việt)",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "en",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-spinoza-ethics-1901-v1.0.pdf",
+  "sources_http_200": [
+    "https://archive.org/details/improvementofund00spin"
+  ],
+  "monograph_count": 6,
+  "total_pages": 8,
+  "pdf_pages": 8,
+  "pdf_bytes": 311444,
+  "chars": 5713
+}

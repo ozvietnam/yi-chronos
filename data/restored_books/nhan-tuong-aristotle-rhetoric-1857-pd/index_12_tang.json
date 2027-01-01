@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-aristotle-rhetoric-1857-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Treatise on Rhetoric (Aristotle, Theodore Buckley dịch 1857) về cảm xúc làm lệch phán đoán, uy tín nhân cách, ba yếu tố thuyết phục, ba trục giọng nói và lời nói sáng rõ.",
+  "monographs": [
+    {
+      "slug": "ar-01-cam-xuc-lam-lech-phan-doan",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Tức giận hay thương cảm quá mức đều làm lệch người cầm cân",
+      "title_zh": "Book I · Ch. I · Emotions & Judgment",
+      "primary_source_url": "https://archive.org/details/treatiseonrheto00aris",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "the feeling of ill-will’, pity, and anger, and the like emotions of the mind, appertain not to the case, but refer to the judge",
+      "summary_vi": "Ngay chương đầu tiên, Aristotle nhắc rõ ranh giới của Tình thái khi quan sát người khác: nếu chính người xem đang bực bội hay thiên vị, ta dễ đọc sai hẳn biểu cảm của người đối diện.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tu từ học cổ điển phạm vi công cộng (Aristotle, Theodore Buckley dịch, London: Henry G. Bohn, 1857, Internet Archive). Chỉ dùng để tự quán sát giọng nói rõ ràng, nhịp điệu tự nhiên, sự tin cậy từ hành vi và giữ phán đoán khách quan — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Ghi chú bản in: dấu nháy đơn sau ill-will là chỉ dấu chú thích chân trang số 8 trong bản OCR Bohn 1857.",
+      "author_context": {
+        "era_vi": "Hy Lạp cổ đại — bản dịch tiếng Anh của Theodore Buckley (London: Henry G. Bohn, 1857 · Internet Archive)",
+        "authors_vi": "Aristotle (Theodore Buckley dịch — Treatise on Rhetoric)",
+        "foundational_axioms_vi": "Người nghe trao niềm tin dựa trên sự sáng suốt, phẩm chất tốt và thiện chí thật chứ không chỉ lời hoa mỹ; giọng nói rõ ràng gồm ba yếu tố âm lượng, độ hài hòa âm sắc và nhịp điệu.",
+        "polemical_target_vi": "Lối nói đánh vào nỗi giận hay thương hại nhất thời làm lệch sự công bằng, và lối diễn đạt rối rắm thiếu sáng tỏ."
+      }
+    },
+    {
+      "slug": "ar-02-tin-cay-tu-nhan-cach",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Ta dễ tin cậy người tử tế hơn mọi lời biện luận sắc bén",
+      "title_zh": "Book I · Ch. II · Ethos",
+      "primary_source_url": "https://archive.org/details/treatiseonrheto00aris",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "for we place confidence in the good to a wider extent, and with less hesitation, on all subjects generally",
+      "summary_vi": "Một trong ba trụ cột nổi tiếng của tu từ học đặt Tâm & Ngôn hành lên trên hình thức: sự tín nhiệm không mọc lên từ dáng vẻ sắc sảo mà từ uy tín sống ngay thẳng qua nhiều tình huống.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tu từ học cổ điển phạm vi công cộng (Aristotle, Theodore Buckley dịch, London: Henry G. Bohn, 1857, Internet Archive). Chỉ dùng để tự quán sát giọng nói rõ ràng, nhịp điệu tự nhiên, sự tin cậy từ hành vi và giữ phán đoán khách quan — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Vẻ ngoài tử tế giả tạo vẫn cần thời gian kiểm chứng bằng hành động thật.",
+      "author_context": {
+        "era_vi": "Hy Lạp cổ đại — bản dịch tiếng Anh của Theodore Buckley (London: Henry G. Bohn, 1857 · Internet Archive)",
+        "authors_vi": "Aristotle (Theodore Buckley dịch — Treatise on Rhetoric)",
+        "foundational_axioms_vi": "Người nghe trao niềm tin dựa trên sự sáng suốt, phẩm chất tốt và thiện chí thật chứ không chỉ lời hoa mỹ; giọng nói rõ ràng gồm ba yếu tố âm lượng, độ hài hòa âm sắc và nhịp điệu.",
+        "polemical_target_vi": "Lối nói đánh vào nỗi giận hay thương hại nhất thời làm lệch sự công bằng, và lối diễn đạt rối rắm thiếu sáng tỏ."
+      }
+    },
+    {
+      "slug": "ar-03-duc-tinh-giup-ich-cho-nguoi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Phẩm chất cao nhất là những phẩm chất đem lại lợi ích cho người khác",
+      "title_zh": "Book I · Ch. IX · Beneficial Virtue",
+      "primary_source_url": "https://archive.org/details/treatiseonrheto00aris",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "those virtues are the highest which are the most beneficial to others",
+      "summary_vi": "Gặp lại cung, khoan, tín, mẫn, huệ của Luận Ngữ · Dương Hóa (#81): vẻ đẹp của một con người trong Khí sắc và giao tiếp sáng rõ nhất khi họ biết mang lại cảm giác dễ chịu, hữu ích cho cộng đồng quanh mình.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tu từ học cổ điển phạm vi công cộng (Aristotle, Theodore Buckley dịch, London: Henry G. Bohn, 1857, Internet Archive). Chỉ dùng để tự quán sát giọng nói rõ ràng, nhịp điệu tự nhiên, sự tin cậy từ hành vi và giữ phán đoán khách quan — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Giúp đỡ người khác luôn đi kèm chăm lo đủ sức ngủ nghỉ cho chính bản thân.",
+      "author_context": {
+        "era_vi": "Hy Lạp cổ đại — bản dịch tiếng Anh của Theodore Buckley (London: Henry G. Bohn, 1857 · Internet Archive)",
+        "authors_vi": "Aristotle (Theodore Buckley dịch — Treatise on Rhetoric)",
+        "foundational_axioms_vi": "Người nghe trao niềm tin dựa trên sự sáng suốt, phẩm chất tốt và thiện chí thật chứ không chỉ lời hoa mỹ; giọng nói rõ ràng gồm ba yếu tố âm lượng, độ hài hòa âm sắc và nhịp điệu.",
+        "polemical_target_vi": "Lối nói đánh vào nỗi giận hay thương hại nhất thời làm lệch sự công bằng, và lối diễn đạt rối rắm thiếu sáng tỏ."
+      }
+    },
+    {
+      "slug": "ar-04-ba-yeu-to-tao-uy-tin",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Ba gốc của sự thuyết phục: sáng suốt, phẩm hạnh và thiện chí thật",
+      "title_zh": "Book II · Ch. I · Three Causes of Belief",
+      "primary_source_url": "https://archive.org/details/treatiseonrheto00aris",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "and these are prudence, moral excellence, and the having our interests at heart",
+      "summary_vi": "Bốn tầng đọc tướng gặp thẳng ba thước đo giao tiếp cổ điển Hy Lạp: rõ lý (Thần cốt sáng suốt), đúng đạo và thật lòng mong điều tốt cho người nghe — ba yếu tố không một bức ảnh tĩnh nào tự thay thế được.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tu từ học cổ điển phạm vi công cộng (Aristotle, Theodore Buckley dịch, London: Henry G. Bohn, 1857, Internet Archive). Chỉ dùng để tự quán sát giọng nói rõ ràng, nhịp điệu tự nhiên, sự tin cậy từ hành vi và giữ phán đoán khách quan — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Không dùng một dáng vẻ tự tin bề ngoài để suy ra cả ba phẩm chất này cùng lúc.",
+      "author_context": {
+        "era_vi": "Hy Lạp cổ đại — bản dịch tiếng Anh của Theodore Buckley (London: Henry G. Bohn, 1857 · Internet Archive)",
+        "authors_vi": "Aristotle (Theodore Buckley dịch — Treatise on Rhetoric)",
+        "foundational_axioms_vi": "Người nghe trao niềm tin dựa trên sự sáng suốt, phẩm chất tốt và thiện chí thật chứ không chỉ lời hoa mỹ; giọng nói rõ ràng gồm ba yếu tố âm lượng, độ hài hòa âm sắc và nhịp điệu.",
+        "polemical_target_vi": "Lối nói đánh vào nỗi giận hay thương hại nhất thời làm lệch sự công bằng, và lối diễn đạt rối rắm thiếu sáng tỏ."
+      }
+    },
+    {
+      "slug": "ar-05-ba-truc-giong-noi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Ba trục làm chủ giọng nói: âm lượng, độ hài hòa âm sắc và nhịp điệu",
+      "title_zh": "Book III · Ch. I · Delivery & Voice",
+      "primary_source_url": "https://archive.org/details/treatiseonrheto00aris",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "the loudness of the voice, the fitness of its tones, and its rhythm.",
+      "summary_vi": "Tương ứng gần như từng chữ với Băng Giám ch. 6 (Thanh — lực phát, Âm — độ hài hòa thu gọn, Nhịp hơi): một bản ghi Âm chủ liễm (音主斂) chuẩn luôn lắng nghe cách ba yếu tố này biến đổi tự nhiên theo bối cảnh và hơi thở.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tu từ học cổ điển phạm vi công cộng (Aristotle, Theodore Buckley dịch, London: Henry G. Bohn, 1857, Internet Archive). Chỉ dùng để tự quán sát giọng nói rõ ràng, nhịp điệu tự nhiên, sự tin cậy từ hành vi và giữ phán đoán khách quan — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Mỗi người có chất giọng bẩm sinh khác nhau; điều rèn được là nhịp thở và sự rõ chữ.",
+      "author_context": {
+        "era_vi": "Hy Lạp cổ đại — bản dịch tiếng Anh của Theodore Buckley (London: Henry G. Bohn, 1857 · Internet Archive)",
+        "authors_vi": "Aristotle (Theodore Buckley dịch — Treatise on Rhetoric)",
+        "foundational_axioms_vi": "Người nghe trao niềm tin dựa trên sự sáng suốt, phẩm chất tốt và thiện chí thật chứ không chỉ lời hoa mỹ; giọng nói rõ ràng gồm ba yếu tố âm lượng, độ hài hòa âm sắc và nhịp điệu.",
+        "polemical_target_vi": "Lối nói đánh vào nỗi giận hay thương hại nhất thời làm lệch sự công bằng, và lối diễn đạt rối rắm thiếu sáng tỏ."
+      }
+    },
+    {
+      "slug": "ar-06-dien-dat-sang-ro",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Vẻ đẹp đầu tiên của lời nói là sáng rõ, đúng mực mà không khoa trương",
+      "title_zh": "Book III · Ch. II · Clearness of Style (p. 207)",
+      "primary_source_url": "https://archive.org/details/treatiseonrheto00aris",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "let excellence of style be defined to consist in its being clear",
+      "summary_vi": "Câu kết cặp thứ 41 (đúng Rhetoric quyển III chương II, tr. 207 — nguyên văn nối tiếp: không thấp thô, không khoa trương quá tầm đề tài, mà đúng mực trang nhã): hãy nói thẳng, dễ hiểu và lịch sự thay vì dùng từ ngữ khó hiểu gây rối cho người nghe — tinh thần làm sạch mọi thuật ngữ máy trong Viện Nhân Tướng Thực Chứng để bất kỳ ai cũng tự đọc hiểu được.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tu từ học cổ điển phạm vi công cộng (Aristotle, Theodore Buckley dịch, London: Henry G. Bohn, 1857, Internet Archive). Chỉ dùng để tự quán sát giọng nói rõ ràng, nhịp điệu tự nhiên, sự tin cậy từ hành vi và giữ phán đoán khách quan — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu tu từ học cổ điển phục vụ tự phản tư; không thay thế chẩn đoán y khoa hay trị liệu giọng nói.",
+      "author_context": {
+        "era_vi": "Hy Lạp cổ đại — bản dịch tiếng Anh của Theodore Buckley (London: Henry G. Bohn, 1857 · Internet Archive)",
+        "authors_vi": "Aristotle (Theodore Buckley dịch — Treatise on Rhetoric)",
+        "foundational_axioms_vi": "Người nghe trao niềm tin dựa trên sự sáng suốt, phẩm chất tốt và thiện chí thật chứ không chỉ lời hoa mỹ; giọng nói rõ ràng gồm ba yếu tố âm lượng, độ hài hòa âm sắc và nhịp điệu.",
+        "polemical_target_vi": "Lối nói đánh vào nỗi giận hay thương hại nhất thời làm lệch sự công bằng, và lối diễn đạt rối rắm thiếu sáng tỏ."
+      }
+    }
+  ]
+}

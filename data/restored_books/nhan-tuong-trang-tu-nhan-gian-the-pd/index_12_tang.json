@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-trang-tu-nhan-gian-the-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Trang Tử · Nhân Gian Thế về Tâm trai, hư thất sinh bạch, hình thuận tâm hòa và tránh truyền lời phóng đại lúc quá vui hay quá giận.",
+  "monographs": [
+    {
+      "slug": "rjs-01-nghe-bang-tam-khi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Gom chí về một mối: nghe bằng tâm và bằng hơi thở lắng yên",
+      "title_zh": "人間世 · 心齋",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=12873855",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "若一志，无聽之以耳而聽之以心，无聽之以心而聽之以氣",
+      "summary_vi": "Đoạn đối thoại nổi tiếng về Tâm trai đặt nền sâu cho Âm chủ liễm (音主斂): muốn hiểu thật sự câu nói của ai đó, đừng chỉ lắng nghe âm lượng bên ngoài mà hãy giữ lòng mình lắng dịu như một mặt nước thoáng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học văn hóa phạm vi công cộng (Trang Tử · Nhân Gian Thế, zh.wikisource.org). Chỉ dùng để tự quán sát cách lắng nghe sâu, buông bớt định kiến trong lòng và truyền lời chân thật không phóng đại — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Dụ ngôn triết học cổ; không dùng thay thế chẩn đoán thính lực hay y khoa.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc (bản Trang Tử · Nội Thiên · Nhân Gian Thế đệ tứ · zh.wikisource.org)",
+        "authors_vi": "Trang Chu (Trang Tử · Nhân Gian Thế)",
+        "foundational_axioms_vi": "Lắng nghe thật sự đi vượt qua tai nghe hời hợt để vào khoảng trống yên tĩnh của tâm; khi lòng bớt ồn ào, ánh sáng sáng suốt tự sinh và lời truyền đạt tránh xa mọi sự phóng đại.",
+        "polemical_target_vi": "Thói nghe phiến diện chỉ bắt chữ bề ngoài, lòng đầy định kiến khó tiếp nhận điều thật và sự phóng đại khi khen hoặc giận."
+      }
+    },
+    {
+      "slug": "rjs-02-tam-trong-don-nhan",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Tai dừng ở âm thanh, tâm dừng ở dấu hiệu — khí trống mới đón trọn",
+      "title_zh": "人間世 · 聽止於耳",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=12873855",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "聽止於耳，心止於符。氣也者，虛而待物者也",
+      "summary_vi": "Nhắc khéo người đọc tướng đừng vội dính chặt vào nhãn dán đầu tiên: tai chỉ bắt âm rời rạc, tâm dễ chạy theo khuôn có sẵn; chỉ khoảng thoáng không định kiến mới nhận đúng hoàn cảnh hiện tại.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học văn hóa phạm vi công cộng (Trang Tử · Nhân Gian Thế, zh.wikisource.org). Chỉ dùng để tự quán sát cách lắng nghe sâu, buông bớt định kiến trong lòng và truyền lời chân thật không phóng đại — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Giữ khoảng mở không có nghĩa thiếu cẩn trọng; hãy vẫn quan sát qua hành vi thực tế.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc (bản Trang Tử · Nội Thiên · Nhân Gian Thế đệ tứ · zh.wikisource.org)",
+        "authors_vi": "Trang Chu (Trang Tử · Nhân Gian Thế)",
+        "foundational_axioms_vi": "Lắng nghe thật sự đi vượt qua tai nghe hời hợt để vào khoảng trống yên tĩnh của tâm; khi lòng bớt ồn ào, ánh sáng sáng suốt tự sinh và lời truyền đạt tránh xa mọi sự phóng đại.",
+        "polemical_target_vi": "Thói nghe phiến diện chỉ bắt chữ bề ngoài, lòng đầy định kiến khó tiếp nhận điều thật và sự phóng đại khi khen hoặc giận."
+      }
+    },
+    {
+      "slug": "rjs-03-phong-trong-sinh-sang",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Căn phòng lòng trống thoáng tự nhiên tỏa sáng",
+      "title_zh": "人間世 · 虛室生白",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=12873855",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "虛室生白",
+      "summary_vi": "Bốn chữ cô đọng nhất của Trang Tử · Nhân Gian Thế: khi bớt nhồi thêm lo âu, so bì và suy đoán về người khác, tâm trí sáng rõ tự nhiên — Thần cốt và ánh nhìn cũng theo đó dịu lại.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học văn hóa phạm vi công cộng (Trang Tử · Nhân Gian Thế, zh.wikisource.org). Chỉ dùng để tự quán sát cách lắng nghe sâu, buông bớt định kiến trong lòng và truyền lời chân thật không phóng đại — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Không gắn bốn chữ này với hiện tượng huyền bí; đây là cảm giác sáng tỏ khi đầu óc được nghỉ ngơi.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc (bản Trang Tử · Nội Thiên · Nhân Gian Thế đệ tứ · zh.wikisource.org)",
+        "authors_vi": "Trang Chu (Trang Tử · Nhân Gian Thế)",
+        "foundational_axioms_vi": "Lắng nghe thật sự đi vượt qua tai nghe hời hợt để vào khoảng trống yên tĩnh của tâm; khi lòng bớt ồn ào, ánh sáng sáng suốt tự sinh và lời truyền đạt tránh xa mọi sự phóng đại.",
+        "polemical_target_vi": "Thói nghe phiến diện chỉ bắt chữ bề ngoài, lòng đầy định kiến khó tiếp nhận điều thật và sự phóng đại khi khen hoặc giận."
+      }
+    },
+    {
+      "slug": "rjs-04-hinh-thuan-tam-hoa",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Bên ngoài hòa nhã gần gũi, bên trong giữ sự bình hòa",
+      "title_zh": "人間世 · 形莫若就心莫若和",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=12873855",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "形莫若就，心莫若和",
+      "summary_vi": "Lời khuyên rất thiết thực cho Tình thái trong gia đình và công sở: ứng xử bên ngoài mềm mại vừa phải để người khác không bị dựng rào, trong khi lòng vẫn giữ sự cân bằng tự chủ.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học văn hóa phạm vi công cộng (Trang Tử · Nhân Gian Thế, zh.wikisource.org). Chỉ dùng để tự quán sát cách lắng nghe sâu, buông bớt định kiến trong lòng và truyền lời chân thật không phóng đại — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Hòa nhã khác hẳn đồng ý mù quáng; giữ nguyên tắc rõ ràng bằng giọng nhẹ nhàng.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc (bản Trang Tử · Nội Thiên · Nhân Gian Thế đệ tứ · zh.wikisource.org)",
+        "authors_vi": "Trang Chu (Trang Tử · Nhân Gian Thế)",
+        "foundational_axioms_vi": "Lắng nghe thật sự đi vượt qua tai nghe hời hợt để vào khoảng trống yên tĩnh của tâm; khi lòng bớt ồn ào, ánh sáng sáng suốt tự sinh và lời truyền đạt tránh xa mọi sự phóng đại.",
+        "polemical_target_vi": "Thói nghe phiến diện chỉ bắt chữ bề ngoài, lòng đầy định kiến khó tiếp nhận điều thật và sự phóng đại khi khen hoặc giận."
+      }
+    },
+    {
+      "slug": "rjs-05-phong-dai-luc-vui-gian",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Quá vui dễ khen quá lời, quá oán dễ trách quá mức",
+      "title_zh": "人間世 · 兩喜兩怨",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=12873855",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "夫兩喜必多溢美之言，兩怨必多溢惡之言",
+      "summary_vi": "Đúc kết tâm lý sắc bén ngang tầm khoa học hiện đại: cảm xúc cực đoan (dù vui quá hay oán quá) đều kéo theo lời nói phóng đại — vì vậy luôn cần chậm lại trước khi tin ngay bất kỳ nhận xét nóng nào.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học văn hóa phạm vi công cộng (Trang Tử · Nhân Gian Thế, zh.wikisource.org). Chỉ dùng để tự quán sát cách lắng nghe sâu, buông bớt định kiến trong lòng và truyền lời chân thật không phóng đại — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Ghi chú văn bản: bản Wikisource (revid=12873855) chép chính xác chữ 兩怨.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc (bản Trang Tử · Nội Thiên · Nhân Gian Thế đệ tứ · zh.wikisource.org)",
+        "authors_vi": "Trang Chu (Trang Tử · Nhân Gian Thế)",
+        "foundational_axioms_vi": "Lắng nghe thật sự đi vượt qua tai nghe hời hợt để vào khoảng trống yên tĩnh của tâm; khi lòng bớt ồn ào, ánh sáng sáng suốt tự sinh và lời truyền đạt tránh xa mọi sự phóng đại.",
+        "polemical_target_vi": "Thói nghe phiến diện chỉ bắt chữ bề ngoài, lòng đầy định kiến khó tiếp nhận điều thật và sự phóng đại khi khen hoặc giận."
+      }
+    },
+    {
+      "slug": "rjs-06-truyen-loi-dung-su-that",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Truyền đạt đúng sự thật thường ngày, chớ truyền lời phóng đại",
+      "title_zh": "人間世 · 傳其常情",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=12873855",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "傳其常情，无傳其溢言，則幾乎全",
+      "summary_vi": "Câu kết cặp thứ 42 song hành trực tiếp với Spinoza · Ethics (#84) và tầng Tâm & Ngôn hành: nói đúng mức độ sự việc không thêm bớt giúp giữ trọn bình an cho cả người nói lẫn người nghe.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học văn hóa phạm vi công cộng (Trang Tử · Nhân Gian Thế, zh.wikisource.org). Chỉ dùng để tự quán sát cách lắng nghe sâu, buông bớt định kiến trong lòng và truyền lời chân thật không phóng đại — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu triết học văn hóa phục vụ tự phản tư; không thay thế chẩn đoán y khoa.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc (bản Trang Tử · Nội Thiên · Nhân Gian Thế đệ tứ · zh.wikisource.org)",
+        "authors_vi": "Trang Chu (Trang Tử · Nhân Gian Thế)",
+        "foundational_axioms_vi": "Lắng nghe thật sự đi vượt qua tai nghe hời hợt để vào khoảng trống yên tĩnh của tâm; khi lòng bớt ồn ào, ánh sáng sáng suốt tự sinh và lời truyền đạt tránh xa mọi sự phóng đại.",
+        "polemical_target_vi": "Thói nghe phiến diện chỉ bắt chữ bề ngoài, lòng đầy định kiến khó tiếp nhận điều thật và sự phóng đại khi khen hoặc giận."
+      }
+    }
+  ]
+}

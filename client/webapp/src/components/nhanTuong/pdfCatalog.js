@@ -1,4 +1,4 @@
-// Danh mục tường minh 80 ấn phẩm PDF cổ điển công cộng (40 Á Đông · 40 Phương Tây).
+// Danh mục tường minh 84 ấn phẩm PDF cổ điển công cộng (42 Á Đông · 42 Phương Tây).
 export const PDF_CATALOG = [
   {
     "id": "nhan-tuong-linh-khu-ngu-sac-pd",
@@ -479,5 +479,29 @@ export const PDF_CATALOG = [
     "tradition": "tay",
     "title": "Gracián · Chừng Mực (1892)",
     "sub": "8 tr A5 · Trung dung, tiết lời & vượt qua ấn tượng đầu tiên"
+  },
+  {
+    "id": "nhan-tuong-luan-ngu-duong-hoa-pd",
+    "tradition": "dong",
+    "title": "Luận Ngữ · Dương Hóa",
+    "sub": "8 tr A5 · Thói quen hơn bẩm sinh, sắc mặt dữ dằn & ngừng tin đồn"
+  },
+  {
+    "id": "nhan-tuong-aristotle-rhetoric-1857-pd",
+    "tradition": "tay",
+    "title": "Aristotle · Tu Từ & Thanh Âm (1857)",
+    "sub": "8 tr A5 · Ba trục giọng nói, uy tín nhân cách & lời nói sáng rõ"
+  },
+  {
+    "id": "nhan-tuong-trang-tu-nhan-gian-the-pd",
+    "tradition": "dong",
+    "title": "Trang Tử · Nhân Gian Thế",
+    "sub": "8 tr A5 · Tâm trai lắng nghe, phòng trống sinh sáng & không phóng đại"
+  },
+  {
+    "id": "nhan-tuong-spinoza-ethics-1901-pd",
+    "tradition": "tay",
+    "title": "Spinoza · Hiểu Cảm Xúc & An Vui (1901)",
+    "sub": "8 tr A5 · Hóa giải thù hận, nhận diện cảm xúc & sống tỉnh táo"
   }
 ];

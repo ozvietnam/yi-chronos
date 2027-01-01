@@ -145,7 +145,7 @@ COPY \
     data/published/kinh-dich-kinh-truyen-thich-tu-v1.0.pdf \
     data/published/kinh-dich-thuyet-van-giai-tu-v1.0.pdf \
     ./embedded_data/published/
-# Nhóm PDF tường minh 2/3 (71 tệp, 0 glob)
+# Nhóm PDF tường minh 2/3 (73 tệp, 0 glob)
 COPY \
     data/published/kinh-thi-dich-truyen-bat-cung-v1.0.pdf \
     data/published/ky-mon-don-giap-dien-nghia-v1.0.pdf \
@@ -161,6 +161,7 @@ COPY \
     data/published/nhan-tuong-adam-smith-1853-v1.0.pdf \
     data/published/nhan-tuong-alexander-bain-1859-v1.0.pdf \
     data/published/nhan-tuong-aristotle-1898-v1.0.pdf \
+    data/published/nhan-tuong-aristotle-rhetoric-1857-v1.0.pdf \
     data/published/nhan-tuong-bacon-1909-v1.0.pdf \
     data/published/nhan-tuong-bang-giam-co-dien-v1.0.pdf \
     data/published/nhan-tuong-blaise-pascal-1888-v1.0.pdf \
@@ -195,6 +196,7 @@ COPY \
     data/published/nhan-tuong-le-ky-tri-y-v1.0.pdf \
     data/published/nhan-tuong-le-ky-thieu-nghi-v1.0.pdf \
     data/published/nhan-tuong-lubbock-pleasures-1896-v1.0.pdf \
+    data/published/nhan-tuong-luan-ngu-duong-hoa-v1.0.pdf \
     data/published/nhan-tuong-luan-ngu-hien-van-v1.0.pdf \
     data/published/nhan-tuong-luan-ngu-hoc-nhi-v1.0.pdf \
     data/published/nhan-tuong-luan-ngu-huong-dang-v1.0.pdf \
@@ -219,7 +221,7 @@ COPY \
     data/published/nhan-tuong-samuel-smiles-1872-v1.0.pdf \
     data/published/nhan-tuong-scripture-1902-v1.0.pdf \
     ./embedded_data/published/
-# Nhóm PDF tường minh 3/3 (43 tệp, 0 glob)
+# Nhóm PDF tường minh 3/3 (45 tệp, 0 glob)
 COPY \
     data/published/nhan-tuong-nhan-luan-dai-thong-phu-v1.0.pdf \
     data/published/nhan-tuong-nhan-vat-chi-v1.0.pdf \
@@ -228,12 +230,14 @@ COPY \
     data/published/nhan-tuong-quintilian-1903-v1.0.pdf \
     data/published/nhan-tuong-seneca-1889-v1.0.pdf \
     data/published/nhan-tuong-sherrington-1906-v1.0.pdf \
+    data/published/nhan-tuong-spinoza-ethics-1901-v1.0.pdf \
     data/published/nhan-tuong-thiet-quan-dao-hua-phu-v1.0.pdf \
     data/published/nhan-tuong-thoreau-walden-1882-v1.0.pdf \
     data/published/nhan-tuong-titchener-1896-v1.0.pdf \
     data/published/nhan-tuong-trang-tu-dat-sinh-v1.0.pdf \
     data/published/nhan-tuong-trang-tu-duc-sung-phu-v1.0.pdf \
     data/published/nhan-tuong-trang-tu-duong-sinh-chu-v1.0.pdf \
+    data/published/nhan-tuong-trang-tu-nhan-gian-the-v1.0.pdf \
     data/published/nhan-tuong-tuan-tu-khuyen-hoc-v1.0.pdf \
     data/published/nhan-tuong-tuan-tu-tu-than-v1.0.pdf \
     data/published/nhan-tuong-van-vuong-quan-nhan-v1.0.pdf \
