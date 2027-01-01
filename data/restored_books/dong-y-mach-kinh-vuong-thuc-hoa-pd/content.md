@@ -58,7 +58,7 @@ Hai quyển **3 và 4** gắn mạch học với nhịp **thời gian Ngũ Hành
   Mỗi tạng phủ từ **Can Túc Quyết Âm** đến **Thận Túc Thiếu Âm**, **Bàng Quang** và **Tam Tiêu Thủ Thiếu Dương** đều gắn triệu chứng hư thực trực tiếp với hình ảnh **giấc mơ bệnh lý đặc trưng**: *Can hư mơ vườn cỏ rậm, thịnh mơ giận dữ*; *Tâm hư mơ cứu hỏa, thịnh mơ cười vang sợ hãi*; *Phế hư mơ vật trắng chém giết, thịnh mơ sợ hãi khóc lóc, còn quyết khí khách ở Phế mơ bay bổng thấy đồ kim loại sắc nhọn*; *Thận hư mơ thuyền chìm chết đuối, khách tà ở Thận mơ đứng bên vực sâu ngâm mình trong nước*. Riêng mục **Tam Tiêu Thủ Thiếu Dương Đệ Thập Nhất** chốt bệnh *bụng dưới sưng không tiểu được*, chỉ phép châm lấy **Thái Dương đại lạc** kết nối Quyết Âm tiểu lạc và huyệt **Tam Lý**!
 
 <!-- page 7 -->
-## Quyển 7: Kho Bảo Tồn Di Văn Thương Hàn – Thập Ngũ Cấm Kỵ Phát Hãn · Thổ · Hạ Và Nhiệt Bệnh
+## Quyển 7: Kho Bảo Tồn Di Văn Thương Hàn – Thập Thất Cấm Kỵ Phát Hãn · Thổ · Hạ Và Nhiệt Bệnh
 
 Trong lịch sử văn hiến Đông Y, **Quyển 7 của Mạch Kinh** (dài nhất toàn bộ với **19.921 ký tự** và **401 dòng**) có giá trị độc nhất vô nhị: Vương Thúc Hòa đã **hệ thống hóa sớm hơn cả bản Thương Hàn Luận đời Tống hàng tám thế kỷ** toàn bộ các điều cấm và chỉ định trị liệu theo mạch.
 
