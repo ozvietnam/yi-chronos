@@ -7,12 +7,12 @@
 
 | Khối văn bản Khâm Định Tứ Khố (Tập 041 · 10 tệp) | Tệp | Dòng sạch | Thô / bỏ thẻ / không trắng | Chữ Hán gốc & Dấu vết bản khắc |
 | :--- | :---: | :---: | :--- | :--- |
-| Đề Yếu Tứ Khố & Nguyên Tự Vương Hoành Soạn (*001–002*) | **2** | **53** | **1.005 / 1.005 / 946** | **946 Hán** (*929 thông dụng · 3 A · 9 B · 5 C–E*) · **0 lượt khắc** · **0 ô vuông** |
-| Quyển 1–2 (*Nguyên Phệ 1 · Phệ Nghi 2 · Thỉ Số 3 · Thiệt Pháp 4 · 003–004*) | **2** | **1.221** | **24.012 / 24.001 / 22.563** | **21.761 Hán** (*21.684 thông dụng · 51 A · 23 B · 3 C–E*) · **1 lượt khắc** · **61 ô vuông** |
-| Quyển 3–4 (*Biến Chiêm 5 · Cửu Lục 6 · Tam Cực 7 · Trung Hào 8 · 005–006*) | **2** | **945** | **17.928 / 17.917 / 16.823** | **16.206 Hán** (*16.130 thông dụng · 49 A · 10 B · 17 C–E*) · **1 lượt khắc** · **7 ô vuông** |
-| Quyển 5–6 (*Quái Đức 9 · Quái Tượng 10 · Quái Khí 11 · Quái Từ 12 · 007–008*) | **2** | **1.411** | **23.694 / 23.386 / 21.360** | **20.728 Hán** (*20.585 thông dụng · 63 A · 49 B · 31 C–E*) · **26 lượt khắc** · **0 ô vuông** |
-| Quyển 7–8 (*Tả Truyện Quốc Ngữ Chiêm 13 · Dư Luận 14 · Suy Nghiệm 15 · 009–010*) | **2** | **1.926** | **41.072 / 40.798 / 38.874** | **37.733 Hán** (*37.604 thông dụng · 73 A · 44 B · 12 C–E*) · **22 lượt khắc** · **1 ô vuông** |
-| **Toàn khối trọn bộ 8 quyển (15 thiên)** | **10** | **5.556** | **107.711 / 107.107 / 100.566** | **97.374 Hán** (*96.932 thông dụng · 239 A · 135 B · 68 C–E*) · **50 lượt khắc (11 mã)** · **69 ô vuông** |
+| Đề Yếu Tứ Khố & Nguyên Tự Vương Hoành Soạn (*001–002*) | **2** | **53** | **1.005 / 1.005 / 946** | **946 Hán** (*929 thông dụng · 3 A · 9 B · 5 C–F*) · **0 lượt khắc** · **0 ô vuông** |
+| Quyển 1–2 (*Nguyên Phệ 1 · Phệ Nghi 2 · Thỉ Số 3 · Thiệt Pháp 4 · 003–004*) | **2** | **1.221** | **24.012 / 24.001 / 22.563** | **21.761 Hán** (*21.684 thông dụng · 51 A · 23 B · 3 C–F*) · **1 lượt khắc** · **61 ô vuông** |
+| Quyển 3–4 (*Biến Chiêm 5 · Cửu Lục 6 · Tam Cực 7 · Trung Hào 8 · 005–006*) | **2** | **945** | **17.928 / 17.917 / 16.823** | **16.206 Hán** (*16.130 thông dụng · 49 A · 10 B · 17 C–F*) · **1 lượt khắc** · **7 ô vuông** |
+| Quyển 5–6 (*Quái Đức 9 · Quái Tượng 10 · Quái Khí 11 · Quái Từ 12 · 007–008*) | **2** | **1.411** | **23.694 / 23.386 / 21.360** | **20.728 Hán** (*20.585 thông dụng · 63 A · 49 B · 31 C–F*) · **26 lượt khắc** · **0 ô vuông** |
+| Quyển 7–8 (*Tả Truyện Quốc Ngữ Chiêm 13 · Dư Luận 14 · Suy Nghiệm 15 · 009–010*) | **2** | **1.926** | **41.072 / 40.798 / 38.874** | **37.733 Hán** (*37.604 thông dụng · 73 A · 44 B · 12 C–F*) · **22 lượt khắc** · **1 ô vuông** |
+| **Toàn khối trọn bộ 8 quyển (15 thiên)** | **10** | **5.556** | **107.711 / 107.107 / 100.566** | **97.374 Hán** (*96.932 thông dụng · 239 A · 135 B · 68 C–F*) · **50 lượt khắc (11 mã)** · **69 ô vuông** |
 
 Quá trình kiểm toán từng dòng qua toàn bộ **10 tệp gốc Tứ Khố** bảo toàn nguyên vẹn **710 ký hiệu bát quái và lục thập tứ quái**, **50 lượt của 11 ký hiệu bản khắc** (*2673 Tiếm, 2854 Cô, 2959 Huyền, 2965 Thoán, 3099 Tu, 3771 Bang, 3787 Huyễn, 3823 chữ khuyết chấm trái bộ Tâm, 3904 Bác, 3932 Quỷ, 3951 Dương biến dạng*), **69 ô vuông quy chuẩn**, cùng **0 ký tự vùng dùng riêng** và **0 chỉ thị ghép tự thô**.
 
@@ -34,7 +34,7 @@ Hai tệp mở đầu (*001–002 · 53 dòng · 946 Hán tự*) vạch rõ đư
 
 Hai quyển đầu (**Q.1–Q.2 · 003–004 · 1.221 dòng · 21.761 Hán tự**) dựng trọn **bộ khung toán học và nghi lễ gieo 49 cọng cỏ thỉ** qua bốn thiên đầu:
 
-- **Nguyên Phệ Đệ 1 & Phệ Nghi Đệ 2 (003 · dòng 4–340):** Khảo chứng *Hệ Từ Thượng* về bốn đạo của Thánh nhân (*Từ, Biến, Tượng, Chiêm*), bác bỏ lời tự khen của *Lai Tri Đức*, trích nghi lễ phệ chiêm từ *Nghi Lễ* (*trước một ngày quét sạch thất, đặt 50 cọng cỏ thỉ và hai đĩa gỗ Khắc*), giữ **1 lượt ký hiệu khắc 3932 Quỷ** (*dòng 130*), và bảo tồn trọn vẹn **5 ô vuông** đối chiếu cổ văn *Thuyết Văn* cho chữ *Phệ* (*từ Khẩu và Cổ Vu Tự — dòng 327*) cùng chữ *Thỉ* (*từ Thảo, bỏ nhầm từ Trúc — dòng 329*).
+- **Nguyên Phệ Đệ 1 & Phệ Nghi Đệ 2 (003 · dòng 4–340):** Khảo chứng *Hệ Từ Thượng* về bốn đạo của Thánh nhân (*Từ, Biến, Tượng, Chiêm*), bác bỏ lời tự khen của *Lai Tri Đức*, trích nghi lễ phệ chiêm từ *Nghi Lễ* (*trước một ngày quét sạch thất, đặt 50 cọng cỏ thỉ và hai đĩa gỗ Khắc*), giữ **1 lượt ký hiệu khắc 3932 Quỷ** (*dòng 130*), và bảo tồn trọn vẹn **5 ô vuông** đối chiếu cổ văn *Thuyết Văn* cho chữ *Phệ* (*từ Trúc và Cổ Vu Tự — dòng 327*) cùng chữ *Thỉ* (*từ Thảo, bỏ nhầm từ Trúc — dòng 329*).
 - **Thỉ Số Đệ 3 (003 · dòng 341–467):** Bóc tách nguồn gốc con số *Đại Diễn 50, dụng 49* theo Chu Tử, dẫn lời *Khang Tiết Thiệu Tử* nói về dụng lấy thể làm gốc (*dòng 355*) và bức *Đại Diễn đồ thuyết* do *Hùng Diêu Khê* lưu truyền từ *Trần Hy Di* qua tay *Nguyên Hùng Mai Biên* (*dòng 464–465*).
 - **Thiệt Pháp Đệ 4 (004 · 754 dòng · 12.953 Hán tự):** Ghi tỉ mỉ từng động tác **Tứ Doanh Thành Dịch — Thập Hữu Bát Biến Thành Quái**: phân nhị tượng, quải nhất, đếm bốn tượng, quy kỳ; đặc biệt bảo tồn **56 ô vuông quy chuẩn** minh họa lộ trình thu hẹp từ *Tứ Tượng 4 nhánh (dòng 301–302)*, *Tứ vạch 16 nhánh (dòng 306–310)* tới *Ngũ vạch 32 nhánh (dòng 311–317)* và *Lưỡng Nghi sinh Tượng (dòng 501–502)*.
 
@@ -57,7 +57,7 @@ Hai quyển giữa (**Q.3–Q.4 · 005–006 · 945 dòng · 16.206 Hán tự**)
 Hai quyển **Q.5–Q.6** (*007–008 · 1.411 dòng · 20.728 Hán tự*) dựng **toàn bộ kho từ vựng tượng – khí – đức và lời từ chuẩn 64 quẻ**:
 
 - **Quái Đức Đệ 9 & Phụ Quái Chủ (007 · dòng 4–93):** Khai triển bát đức *Kiện, Thuận, Động, Nhập, Hãm, Lệ, Chỉ, Duyệt*, kèm mục *Phụ Quái Chủ* xác lập hào làm chủ từng quẻ và cặp phản đối như *Tùy — Cổ lấy hào sơ làm chủ, Tiệm — Quy Muội lấy hào tam làm chủ* hay *Tụy — Đại Súc lấy hào thượng làm chủ*.
-- **Quái Tượng Đệ 10 · Phụ Thủ Tượng & Quái Khí Đệ 11 (007 · dòng 94–670 · 292 ký hiệu quẻ · 16 lượt khắc):** Tổng hợp thuyết tượng Chu Tử (*tượng là hình thể mô phỏng đạo lý*), thuyết *Ý Tượng* của Thiệu Tử (*viễn thủ chư vật, cận thủ chư thân*), nối vào **Quái Khí Đệ 11** phân lịch **12 tháng khí — 24 tiết khí — 72 hậu** (*mỗi tiết 15 ngày chia 3 hậu 5 ngày, 6 hậu ứng 6 hào*), đặt Tiên Thiên đồ phương vị từ *Chấn Đông Chí đến Tốn Hạ Chí* và phụ chép **Kỳ Môn Bí Yếu** (*chính văn dòng 614 ghi Kỳ Môn Bí Yếu — khác với Đề Yếu 001 dòng 12 chép Thái Ất Bí Yếu*), giữ nguyên **16 lượt của 3 mã khắc** (*1 lượt 2959 Huyền, 13 lượt 2965 Thoán, 2 lượt 3932 Quỷ*).
+- **Quái Tượng Đệ 10 · Phụ Thủ Tượng & Quái Khí Đệ 11 (007 · dòng 94–670 · 292 ký hiệu quẻ · 16 lượt khắc):** Tổng hợp thuyết tượng Chu Tử (*tượng là hình thể mô phỏng đạo lý*), thuyết *Ý Tượng* của Thiệu Tử (*viễn thủ chư vật, cận thủ chư thân*), nối vào **Quái Khí Đệ 11** phân lịch **12 tháng khí — 24 tiết khí — 72 hậu** (*mỗi tiết 15 ngày chia 3 hậu 5 ngày, 6 hậu ứng 6 hào*), đặt Tiên Thiên đồ phương vị từ *Chấn Đông Chí đến Tốn Hạ Chí* và phụ chép **Kỳ Môn Bí Yếu** (*chính văn dòng 614 ghi Kỳ Môn Bí Yếu — khác với Đề Yếu 001 dòng 13 chép Thái Ất Bí Yếu*), giữ nguyên **16 lượt của 3 mã khắc** (*1 lượt 2959 Huyền, 13 lượt 2965 Thoán, 2 lượt 3932 Quỷ*).
 - **Quái Từ Đệ 12 (008 · 741 dòng · 64 ký hiệu quẻ · 10 lượt khắc):** Hệ thống hóa trọn vẹn **64 quái** từ *Càn Khôn* tới *Ký Tế Vị Tế* gồm nguyên văn Thoán Từ và Đại Tượng Truyện cùng cốt lõi 384 hào làm từ điển tra cứu nhanh trước khi đối chiếu thực chiến.
 
 ---
@@ -85,7 +85,7 @@ Hai quyển **Q.5–Q.6** (*007–008 · 1.411 dòng · 20.728 Hán tự*) dựn
 <!-- page 8 -->
 ## VIII. Bảng Thống Kê Chi Tiết Đủ 10 Tệp & Đối Chiếu 11 Mã Bản Khắc Tứ Khố
 
-| Tệp Tứ Khố | Dòng | Thô / bỏ thẻ / không trắng | Hán tự (*thông dụng · A · B · C–E*) | Lượt khắc · Ô vuông · Ký hiệu quẻ |
+| Tệp Tứ Khố | Dòng | Thô / bỏ thẻ / không trắng | Hán tự (*thông dụng · A · B · C–F*) | Lượt khắc · Ô vuông · Ký hiệu quẻ |
 | :--- | :---: | :--- | :--- | :--- |
 | **001 Đề Yếu** | **20** | **305 / 305 / 278** | **278 Hán** (*271 · 1 · 4 · 2*) | **0 lượt** · **0 ô** · **0 ký hiệu** |
 | **002 Nguyên Tự** | **33** | **700 / 700 / 668** | **668 Hán** (*658 · 2 · 5 · 3*) | **0 lượt** · **0 ô** · **0 ký hiệu** |
@@ -117,4 +117,4 @@ Chi tiết **11 mã ký hiệu bản khắc (50 lượt)** phân bổ trên các
 <!-- page 10 -->
 ## X. Tổng Kết Phục Dựng Bộ Chu Dịch Phệ Thuật Trên KinhDich.Online
 
-Trọn bộ **Chu Dịch Phệ Thuật** (*Thanh Vương Hoành Soạn, Tứ Khố Tập 041, Càn Long 46 Tân Sửu 1781, bạt Viên Canh Tái Khang Hy Quý Dậu 1693*) đã phục dựng trọn **10 tệp** (*Đề Yếu, Bài Tự và 8 quyển 15 thiên*): **5.556 dòng sạch**, **107.711 thô / 107.107 bỏ thẻ / 100.566 không trắng**, **97.374 Hán tự** (*96.932 thông dụng · 239 A · 135 B · 68 C–E*), giữ nguyên **50 lượt 11 mã khắc**, **69 ô vuông**, **710 ký hiệu quẻ**, **0 ghép tự thô** và **0 ký tự vùng dùng riêng**, bổ sung trụ cột **cổ phệ cỏ thỉ** cho tủ **Mai Hoa & Lục Hào** trên **kinhdich.online**.
+Trọn bộ **Chu Dịch Phệ Thuật** (*Thanh Vương Hoành Soạn, Tứ Khố Tập 041, Càn Long 46 Tân Sửu 1781, bạt Viên Canh Tái Khang Hy Quý Dậu 1693*) đã phục dựng trọn **10 tệp** (*Đề Yếu, Bài Tự và 8 quyển 15 thiên*): **5.556 dòng sạch**, **107.711 thô / 107.107 bỏ thẻ / 100.566 không trắng**, **97.374 Hán tự** (*96.932 thông dụng · 239 A · 135 B · 68 C–F*), giữ nguyên **50 lượt 11 mã khắc**, **69 ô vuông**, **710 ký hiệu quẻ**, **0 ghép tự thô** và **0 ký tự vùng dùng riêng**, bổ sung trụ cột **cổ phệ cỏ thỉ** cho tủ **Mai Hoa & Lục Hào** trên **kinhdich.online**.

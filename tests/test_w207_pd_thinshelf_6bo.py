@@ -241,7 +241,7 @@ def test_w207_thinshelf_6bo_verified_domain_metrics() -> None:
             "Quy Kinh",
             "Dịch Số Nhất Toát Kim",
             "Đoạn Dịch Thông Nguyên Phú",
-            "Đơn hoạc",
+            "Đơn hoạch",
             "Thiên Nguyên Phú",
         ),
         "ky-mon-don-giap-nguyen-linh-kinh-hua-tung-nhu-pd": (
