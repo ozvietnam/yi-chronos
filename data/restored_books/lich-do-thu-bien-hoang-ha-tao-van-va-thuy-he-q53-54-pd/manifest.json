@@ -1,0 +1,25 @@
+{
+  "book_id": "lich-do-thu-bien-hoang-ha-tao-van-va-thuy-he-q53-54-pd",
+  "title_vi": "Đồ Thư Biên Quyển 53–54 (Hoàng Hà · Hà Nguyên · Trị Hà · Hội Thông Tào Vận & Tuyền Hà)",
+  "title_orig": "Do Thu Bien Quyen 53-54 (Chuong Hoang · Hoang Ha Tao Van & Tuyen Ha)",
+  "author": "Chương Hoàng (Minh, Tứ Khố Toàn Thư)",
+  "author_vi": "Chương Hoàng (tự Bổn Thanh, 1527–1608 · bản Khâm Định Tứ Khố Toàn Thư)",
+  "era_vi": "Minh (Khâm Định Tứ Khố Toàn Thư)",
+  "school": "phong_thuy",
+  "subject_id": "lich_phong_thuy",
+  "source_edition": "Văn bản công sản Khâm Định Tứ Khố Toàn Thư — Đồ Thư Biên Quyển 53 và Quyển 54",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Đồ Thư Biên Quyển 53–54 của Chương Hoàng trên bản Khâm Định Tứ Khố Toàn Thư: 54.798 ký tự (Q.53 42.388 trên 160 dòng + Q.54 12.409 trên 92 dòng) / 253 dòng / 54.001 chữ Hán thông dụng cộng 263 chữ vùng hiếm thứ nhất, 99 lượt chữ vùng hiếm sâu hơn và 2 chữ tương thích cổ (tổng 54.365 chữ Hán), giữ nguyên 83 cặp ngoặc tiểu chú (37 ở Q.53 + 46 ở Q.54), 1 ô vuông khuyết ở mục Cổ Hà Biện trong Q.53, 1 chú khuyết ở đoạn Oa Hà và 2 chữ ghép nét cổ. Quyển 53 bao quát Hoàng Hà Đồ Tự – Tinh Tú Hải (Đô Thực 1280, Phan Ngang Tiêu, Chu Tư Bản), Hà Nguyên Biện (Vương Ngao), Cửu Khúc – Tam Môn – Vũ Môn – Đê Trụ – Cổ Hà Biện, 5 giáo điều sai khi trị Hoàng Hà, phép Lũ Thủy Tiểu Đê – Thuyền Đê, Hội Thông Hà (Tống Lễ – Bạch Anh 1411, Nam Vượng Vạn Lịch 1573 thông 6.000 thuyền trong 10 ngày), sớ đình khai Gia Hà, Thỉnh Phục Thiển Thuyền, biên niên trị hà Hồng Vũ – Vạn Lịch (Phan Quý Tuân 370 dặm), Lục Tào Trị Pháp, Tào Cừ Thất Nghị (Bình Thủy Thạch Tri – 14 đường Hoài Dương – Danh Điền – cải cách muối) và Tào Vận Khảo; Quyển 54 tổng thuật 244 nguồn suối Sơn Đông theo 5 phái, chứng minh Nam Vượng là cổ Đại Dã Trạch, 18 kênh trọng điểm toàn quốc, tam khảo Nghi – Tứ – Vấn, luận Dĩ Bệnh Vi Dược của Vạn Biểu, Tế Thủy tam phục tam hiện, đính chính lỗi Bắc Lạc Hà ở Thiểm Tây, xác định Hoài thủy ra từ chân Đồng Sơn (Thai Trâm Bí Dương) cùng đối chiếu Oa Hà – Gia Hà – Giao Hà. Tủ sách Lịch Pháp – Phong Thủy.",
+  "bytes_utf8": 48079
+}
