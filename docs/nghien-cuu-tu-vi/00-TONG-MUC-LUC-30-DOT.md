@@ -566,3 +566,22 @@ Giữ nguyên các mục `1–4` của mốc `100` PR ở trên để tương th
 ### 21.2. Trạng thái sau Đợt 320
 - Đóng sạch toàn bộ PR tồn (`0` PR `yi-tu-vi` mở, `0` worktree tồn tại `42729f4be`) và giữ chuẩn `50/50` Định Lý Gốc (`24` Tử Vi + `26` liên môn, `14` môn `>= 2`), `31/31` Hình Tượng Hiện Đại (`14 + 13 + 4`), `goc_khi.json` (`76`: `chua_ro=15, nguoc=31, so_dem=19, di_kem=11`), `0` ẩn dụ phong kiến trong lớp hiện đại.
 - Đợt 322 theo dõi dọn 2 điểm P2/P3 nhỏ còn lại: `setLicenseFilter` tại `AtomVerifyPanel.vue` và dọn job cũ thiếu `person_key` khỏi `localStorage` tại `DeepReadingPanel.vue`.
+
+## 22. Mốc `322` PR, `85` Chuyên Khảo, `47` Ấn Phẩm PDF A4 (`831` Trang), `63/63` Định Lý Gốc & `231` PDF Docker
+
+> **Quy ước kiểm đếm:** `316` (Mục 21) `+ 6` PR chuỗi `yi-tu-vi` đã gộp (`#1622, #1621, #1623, #1625, #1624, #1630`) `= 322` PR đã gộp; **`85`** chuyên khảo (`01..85`); **`47`** ấn phẩm PDF A4 mới (`831` trang, **`17.852.458 B`** — kế thừa từ Mục 14–21, không đổi trong lô này). Trên `origin/main @ 74130e1b1`, Docker nhúng tường minh **`231` PDF công cộng** (`_extract_embedded_pdf_copies`, giữ nguyên **`35` layer Stage 2**).
+
+### 22.1. Danh sách `+6` PR mới đã gộp (`#1621..#1630`)
+
+| PR | Đợt | Commit gộp (`main`) | Nội dung chính |
+| ---: | ---: | --- | --- |
+| `#1622` | 322 | `6ba84e33c` | Dọn P2 `AtomVerifyPanel.vue` (`setLicenseFilter` tăng `secSeq`/`atomSeq`, reset `loading`) và `DeepReadingPanel.vue` (`resumePending()` xóa job cũ thiếu `person_key` khỏi `localStorage`). |
+| `#1621` | 321 | `a0fa5df72` | Cập nhật Tổng Mục Lục Mục 21 (mốc `316` PR, `227` PDF Docker / `35` layer) & khóa `test_dot321_index_316.py`. |
+| `#1623` | 323 | `56b20f6a4` | Gắn Cặp Hình Tượng Kép 2027 (`hinh_tuong_hien_dai.json`) vào `GET /api/tu-vi/star-profiles` (allowlist 4 khóa cho cả khách ẩn danh & `owner`, 14/14 chính tinh) và dựng thẻ `.ctl-hinh-tuong` trong `ChinhTinhLibraryPanel.vue` (+ `test_dot323_star_profiles_hinh_tuong.py`, `TuViLibraryPanels.test.js`). |
+| `#1625` | 325 | `2a1fb777e` | Chặn HTTP `200` HTML/mảng bằng `asPlainObj()` (giữ nguyên nhịp microtask cho `WikiChuyenKhao12Phai.test.js` `9/9`) và khóa đua (`simReqSeq`, `bookReqSeq`, `searchReqSeq`) tại `WikiChuyenKhao12Phai.vue` & `RestoredLibrary.vue` (+ `dot325WikiLibraryGuards.test.js`). |
+| `#1624` | 324 | `b2f7268fd` | Mở rộng `data/tu_vi/dinh_ly_goc_trung_dao.json` từ `50 → 63` mục (**24** Tử Vi + **39** liên môn = **13** nhãn × **3** mục, `0` vi phạm NFC/tiên tri/phong kiến/`paradigm_violations`), đồng bộ `mo_ta`, docstring `dinh_ly_goc.py`, `DinhLyGocPanel.{vue,test.js}`, `test_dot274` & `test_dot275`. |
+| `#1630` | 326 | `74130e1b1` | Phòng thủ JSON plain-object (không thêm nhịp microtask) & khóa đua sớm tại `PheMenhNgan.vue`, `Luan12Cung.vue`, `TuViLaSoPanel.vue`; bỏ chữ tiên tri `sẽ nhẹ hơn` → `dễ nhẹ hơn` ở Tầng 1 `Luan12Cung.vue` (+ `dot326PheMenhLuan12.test.js`). |
+
+### 22.2. Trạng thái sau Đợt 326 (`origin/main @ 74130e1b1`)
+- **`63/63` Định Lý Gốc** (`24` Tử Vi + `39` liên môn, `14` nhãn, mỗi nhãn tối thiểu `3` mục); **`31/31` Hình Tượng Hiện Đại** (`14` chính tinh + `13` phụ tinh/biến số + `4` cặp trục) đã hiển thị cả trên `ChinhTinhLibraryPanel`, `CapTrucPanel`, `DinhLyGocPanel`, `MuoiHaiCung`; `goc_khi.json` giữ trung thực **`76`** mục chưa dẫn (`chua_ro=15, nguoc=31, so_dem=19, di_kem=11`); `0` ẩn dụ phong kiến trong lớp hiện đại.
+- Đang theo dõi nối tiếp ngoài mốc `322`: `#1635` (Đợt 327 — dọn trọn P3 của `#1623`: `.strip()`, khóa exact allowlist 6 trường, `Vô Chính Diệu` `None`, nhánh phụ tinh `Hóa Kỵ` và 5 biên sai kiểu trên `TuViLibraryPanels.test.js`) cùng các góp ý P2/P3 nhẹ từ `#1630` (`Luan12Cung.vue` đưa `pk !== khoaNguoi()` lên trước `luu?.status === "ok"`, `TuViLaSoPanel.vue` chặn sớm `so !== luot`).
