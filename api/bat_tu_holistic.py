@@ -78,7 +78,10 @@ def bat_tu_holistic(
     from engine.bat_tu import cast_bat_tu
     from engine.bat_tu.chi_gio_plain import chi_gio_plain_pair
     from engine.bat_tu.compatibility import NAP_AM_NAMES
-    from engine.bat_tu.dung_than_plain import dung_than_role_plain_pair
+    from engine.bat_tu.dung_than_plain import (
+        dung_than_method_plain_pair,
+        dung_than_role_plain_pair,
+    )
     from engine.bat_tu.holistic_verifier import std_meridian_for_tz, verify_holistic_bat_tu
     from engine.bat_tu.nap_am_plain import nap_am_plain_pair
     from engine.bat_tu.ngu_hanh_plain import ngu_hanh_plain_pair
@@ -205,6 +208,22 @@ def bat_tu_holistic(
                     "element_plain": el_pair,
                 }
     holistic["dung_than_plain"] = dung_than_plain
+    method_code = (
+        {
+            "cách đặc biệt": "chuyen_vuong_tong",
+            "cách phổ thông": "phu_uc",
+        }.get(dt_info.get("phuong_phap"))
+        if isinstance(dt_info, dict)
+        else None
+    )
+    holistic["dung_than_method_plain"] = {
+        "primary": dung_than_method_plain_pair(method_code) if method_code else None,
+        "climate": (
+            dung_than_method_plain_pair("dieu_hau")
+            if isinstance(dt_info, dict) and dt_info.get("dieu_hau")
+            else None
+        ),
+    }
     return {
         "longitude_source": lon_source,
         "effective_timezone": effective_tz,
