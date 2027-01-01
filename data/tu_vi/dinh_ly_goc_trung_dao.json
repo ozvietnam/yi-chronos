@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "quyet_dinh": "decisions/0052",
-  "mo_ta": "Trọn bộ 50 Định Lý Gốc Trung Đạo (24 Tử Vi + 26 liên môn: Bát Tự, Chu Dịch, Mai Hoa, Lục Hào, Đông Y, Phong Thủy, Nhân Tướng, Hoàng Cực, Thiết Bản, Kỳ Môn, Hà Lạc, Thần Số, Liên Môn) theo Khuôn 5 Tầng; cả 50/50 mục đủ Cặp Hình Tượng Kép 2027 (decisions/0054). Không phán định mệnh.",
+  "mo_ta": "Trọn bộ 63 Định Lý Gốc Trung Đạo (24 Tử Vi + 39 liên môn: Bát Tự, Chu Dịch, Mai Hoa, Lục Hào, Đông Y, Phong Thủy, Nhân Tướng, Hoàng Cực, Thiết Bản, Kỳ Môn, Hà Lạc, Thần Số, Liên Môn — 13 nhãn × 3) theo Khuôn 5 Tầng; cả 63/63 mục đủ Cặp Hình Tượng Kép 2027 (decisions/0054). Không phán định mệnh.",
   "khuon_5_tang": [
     "bao_toan",
     "pho_thanh_troc",
@@ -816,7 +816,7 @@
       "id": "ky_mon_chuan_bi_hau_can",
       "mon": "Kỳ Môn",
       "ten": "Kế hoạch sáng đến đâu cũng cần phương án lùi êm khi đổi gió (Kỳ Môn · Ứng biến – Dự phòng)",
-      "tom_tat_doi_thuong": "Đi kèm mỗi bước tấn công luôn có một đường lui an toàn giúp bạn xoay thế nhẹ nhàng thay vì đóng băng khi gặp bất ngờ.",
+      "tom_tat_doi_thuong": "Đi kèm mỗi bước mở mới luôn có một đường lui an toàn giúp bạn xoay thế nhẹ nhàng thay vì đóng băng khi gặp bất ngờ.",
       "tuong_thien_nhien": "Người đi biển luôn để mắt tới hướng gió đổi và vị trí vịnh trú gần nhất trên hải trình",
       "tuong_hien_dai_thuan": "Đặt sẵn ngân sách đệm, bản sao lưu và mốc dừng lỗ rõ ràng trước khi mở dự án mới",
       "tuong_hien_dai_qua_tai": "Dồn hết thời gian lẫn tiền bạc vào đúng một kịch bản đẹp mà không có phương án dự phòng",
@@ -838,7 +838,7 @@
       "pho_thanh_troc": "Chủ động buông cách làm đã hết hợp thời để thích nghi vai mới (thanh). Lặp lại một công thức quen rồi tự hỏi sao hiệu quả giảm dần (trọc).",
       "tien_trinh_ngu_uan": "Thấy cách cũ không còn mang lại kết quả như xưa → chạnh lòng khó chịu (Thọ) → tự trách mình xuống phong độ (Tưởng) → càng cố làm mạnh hơn theo lối cũ (Hành).",
       "dong_khi_chieu_duyen": "Người chịu đổi vai đúng lúc luôn mở ra không gian trưởng thành cho cả mình lẫn những người đi sau.",
-      "khe_tinh_thuc": "Chọn một thói quen làm việc đã giữ trên năm năm và xem lại nó còn khớp với vai trò hôm nay không."
+      "khe_tinh_thuc": "Chọn một thói quen làm việc đã giữ trên 5 năm và xem lại nó còn khớp với vai trò hôm nay không."
     },
     {
       "id": "than_so_can_bang_ba_truc",
@@ -847,7 +847,7 @@
       "tom_tat_doi_thuong": "Biết rõ điều đúng trong đầu nhưng cảm xúc còn ngại và hành động chưa khớp dễ tạo cảm giác dằn vặt kéo dài cả ngày.",
       "tuong_thien_nhien": "Ba chân kiềng bằng nhau mới đỡ vững chiếc nồi trên bếp lửa giữa gió lộng",
       "tuong_hien_dai_thuan": "Nghĩ gọn lại, hỏi xem lòng đang thấy ổn chưa rồi mới bắt đầu bằng một thao tác nhỏ rõ ràng",
-      "tuong_hien_dai_qua_tai": "Nghĩ quá nhiều phương án hoàn hảo nhưng không nhấc tay làm nổi bước khởi đầu đầu tiên",
+      "tuong_hien_dai_qua_tai": "Nghĩ quá nhiều phương án hoàn hảo nhưng không nhấc tay làm nổi bước khởi đầu",
       "bao_toan": "Mọi bộ chỉ số mô tả thói quen đều chỉ ra chỗ lệch giữa suy nghĩ, cảm nhận và hành động; kéo ba trục về gần nhau giúp giảm tiêu hao năng lượng nội tâm.",
       "pho_thanh_troc": "Chọn một việc vừa sức để nối ý nghĩ thành kết quả thật (thanh). Nuôi thêm kế hoạch trên giấy cho bớt cảm giác chưa làm được gì (trọc).",
       "tien_trinh_ngu_uan": "Đặt mục tiêu quá lớn → thấy ngợp và chùn bước (Thọ) → nghĩ mình cần học thêm lý thuyết nữa mới bắt đầu (Tưởng) → trì hoãn thêm nhiều tuần liền (Hành).",
@@ -857,7 +857,7 @@
     {
       "id": "lien_mon_khong_gian_phuc_hoi",
       "mon": "Liên Môn",
-      "ten": "Hệ thống nào cũng chỉ có ích khi giữ được khoảng thở tự do (Liên Môn · Khoảng thở)",
+      "ten": "Hệ thống nào cũng chỉ có ích khi giữ được độ thoáng tự do (Liên Môn · Khoảng thở)",
       "tom_tat_doi_thuong": "Dùng quá nhiều công cụ soi chiếu cùng lúc dễ làm tâm mệt thêm; biết gấp sách lại để sống giản dị đôi khi là kết quả quý nhất của việc học.",
       "tuong_thien_nhien": "Đàn dây kéo căng liên tục không còn độ ngân ấm, cần có khoảng chùng vừa đủ giữa các lần gảy",
       "tuong_hien_dai_thuan": "Chỉ mở bản đồ tra cứu khi thật sự vướng câu hỏi lớn, còn lại tin vào nhịp sinh hoạt thường ngày",
