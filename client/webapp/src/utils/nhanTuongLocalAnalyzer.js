@@ -392,6 +392,7 @@ export function buildThreeLayer2027Report(input = {}) {
   const stressLevel = Number(input.stressLevel || 3);
   const postureSteady = input.postureSteady !== false;
   const voiceTone = input.voiceTone || "chua_ro";
+  const voiceMetrics = input.voiceMetrics || null;
   const faceResult = input.faceResult || null;
   const palmResult = input.palmResult || null;
   const fpResult = input.fpResult || null;
@@ -404,7 +405,7 @@ export function buildThreeLayer2027Report(input = {}) {
   if (faceResult || input.hasFaceManual) channelsUsed.push("Tướng mặt");
   if (palmResult || (input.manualPalmShape && input.manualPalmShape !== "chua_ro")) channelsUsed.push("Chỉ tay");
   if (activeFp !== "chua_ro") channelsUsed.push("Vân tay");
-  if (voiceTone !== "chua_ro") channelsUsed.push("Thanh âm");
+  if (voiceTone !== "chua_ro" || voiceMetrics) channelsUsed.push("Thanh âm");
   if (!channelsUsed.length) channelsUsed.push("Tự soi cơ bản");
 
   const tired = (Number.isFinite(sleepHours) && sleepHours > 0 && sleepHours < 6) || stressLevel >= 4;
@@ -446,7 +447,12 @@ export function buildThreeLayer2027Report(input = {}) {
     {
       key: "khi",
       label: "Khí (20%)",
-      detail: faceResult?.lighting?.lightNoteVi || "Khí sắc thay đổi theo giấc ngủ, ánh sáng phòng, thời tiết và vận động hằng ngày.",
+      detail: [
+        faceResult?.lighting?.lightNoteVi || "Khí sắc thay đổi theo giấc ngủ, ánh sáng phòng, thời tiết và vận động hằng ngày.",
+        voiceMetrics && (voiceMetrics.thanhScore > 0 || voiceMetrics.amScore > 0)
+          ? `Nhịp giọng đo tại máy — Thanh ${voiceMetrics.thanhScore} · Âm ${voiceMetrics.amScore}${voiceMetrics.classicalNoteVi ? ` (${voiceMetrics.classicalNoteVi})` : ""}.`
+          : "",
+      ].filter(Boolean).join(" "),
     },
     {
       key: "than",
