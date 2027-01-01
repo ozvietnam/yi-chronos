@@ -15,8 +15,8 @@ from __future__ import annotations
 import html
 import json
 import math
-import textwrap
 import sqlite3
+import textwrap
 import time
 from types import MappingProxyType
 from typing import Any, Mapping, Sequence
@@ -923,21 +923,65 @@ def verify_monotonic_ratchet(
 
 
 def _wrap_svg_text(text: str, width: int, max_lines: int) -> list[str]:
-    """Xuống dòng theo ranh giới từ (hỗ trợ ngắt sau dấu `/` thay vì cắt giữa âm tiết)."""
+    """Xuống dòng theo ranh giới từ (hỗ trợ ngắt sau `/` và `_` không làm lệch khoảng trắng)."""
     if len(text) <= width:
         return [text]
-    tokenized = text.replace("/", "/ ").replace("_", "_ ")
-    raw_lines = textwrap.wrap(
-        tokenized,
-        width=width,
-        break_long_words=True,
-        break_on_hyphens=False,
-    ) or [text]
-    lines = [ln.replace("/ ", "/").replace("_ ", "_").strip() for ln in raw_lines]
+    atoms: list[str] = []
+    buf = ""
+    for ch in text:
+        if ch.isspace():
+            if buf:
+                atoms.append(buf)
+                buf = ""
+            if atoms and atoms[-1].isspace():
+                atoms[-1] += ch
+            else:
+                atoms.append(ch)
+        else:
+            buf += ch
+            if ch in "/_":
+                atoms.append(buf)
+                buf = ""
+    if buf:
+        atoms.append(buf)
+
+    lines: list[str] = []
+    cur = ""
+    for tok in atoms:
+        if tok.isspace():
+            if cur and len(cur) + len(tok) <= width:
+                cur += tok
+            elif cur:
+                lines.append(cur.rstrip())
+                cur = ""
+            continue
+        if not cur:
+            while len(tok) > width:
+                lines.append(tok[:width])
+                tok = tok[width:]
+            cur = tok
+        elif len(cur) + len(tok) <= width:
+            cur += tok
+        else:
+            lines.append(cur.rstrip())
+            while len(tok) > width:
+                lines.append(tok[:width])
+                tok = tok[width:]
+            cur = tok
+    if cur:
+        lines.append(cur.rstrip())
+
     if len(lines) > max_lines:
-        tail = " ".join(lines[max_lines - 1 :])
-        lines = [*lines[: max_lines - 1], tail[: max(4, width - 1)].rstrip() + "…"]
-    return lines
+        merged_tail = ""
+        for part in lines[max_lines - 1 :]:
+            if not merged_tail:
+                merged_tail = part
+            elif merged_tail.endswith(("/", "_")):
+                merged_tail += part
+            else:
+                merged_tail += " " + part
+        lines = [*lines[: max_lines - 1], merged_tail[: max(4, width - 1)].rstrip() + "…"]
+    return lines or [text]
 
 
 def render_image_schema_svg(spec: Mapping[str, Any]) -> str:
@@ -968,14 +1012,14 @@ def render_image_schema_svg(spec: Mapping[str, Any]) -> str:
         gap = 560 / max(n, 1)
         for i, node in enumerate(nodes):
             cx = 40 + gap * i + gap / 2
-            cy = 152 if schema_type != "PHASE_WAVE_12" else (164 - 28 * math.sin((i / max(n - 1, 1)) * math.pi))
+            cy = 152 if schema_type != "PHASE_WAVE_12" else (156 - 28 * math.sin((i / max(n - 1, 1)) * math.pi))
             raw_label = " ".join(str(node.get("label_vi") or f"Nút {i + 1}").split())
             raw_role = " ".join(str(node.get("role") or "").split())
             fill = lacquer if i == 0 else ("#F3EBDD" if i % 2 else "#EFE4CF")
             text_fill = bg if i == 0 else ink
             if i < n - 1:
                 nx = 40 + gap * (i + 1) + gap / 2
-                ny = 152 if schema_type != "PHASE_WAVE_12" else (164 - 28 * math.sin(((i + 1) / max(n - 1, 1)) * math.pi))
+                ny = 152 if schema_type != "PHASE_WAVE_12" else (156 - 28 * math.sin(((i + 1) / max(n - 1, 1)) * math.pi))
                 parts.append(f'<line x1="{cx:.1f}" y1="{cy:.1f}" x2="{nx:.1f}" y2="{ny:.1f}" stroke="{lacquer}" stroke-width="1.6" stroke-dasharray="4 3"/>')
             parts.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="34" fill="{fill}" stroke="{gold}" stroke-width="1.5"/>')
             if len(raw_label) <= 18:
