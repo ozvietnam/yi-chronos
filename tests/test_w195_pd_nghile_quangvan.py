@@ -162,6 +162,10 @@ def test_w195_nghile_quangvan_factual_grounding() -> None:
         "Giả Công Ngạn",
         "Thất Đỉnh nhất Thái Lao",
         "19 thể",
+        "Bất Tưu Nhật",
+        "Đấn Thi",
+        "Hàng Thế Tuấn",
+        "8 phần",
         "3338 Du",
         "3062 Trí",
         "3183 Thuần",
@@ -183,6 +187,12 @@ def test_w195_nghile_quangvan_factual_grounding() -> None:
         "gạo nếp",
         "toản y",
         "đại phu 7 cơm (hay 11 cơm",
+        "lý tiết tĩnh",
+        "tề thế tuấn",
+        "chữ cổ chữ tất",
+        "phục nhân",
+        "bất tuân nhật",
+        "tư hộ",
     ):
         assert bad not in nl_low, bad
 
@@ -199,11 +209,15 @@ def test_w195_nghile_quangvan_factual_grounding() -> None:
         "223.978",
         "206 Vận",
         "Lục Pháp Ngôn",
+        "Tư Mã Thiên",
+        "Dương Hùng",
+        "chữ tục của chữ Tất",
+        "Khảm – Hạm – Phạm",
         "Trưởng Tôn Nột Ngôn",
         "Tôn Miễn",
         "42.383",
         "2 C–E",
-        "1 C · 2 I",
+        "1 C · 2 J",
         "8 ô khuyết",
         "Biện Tự Ngũ Âm Pháp",
         "Song Thanh Điệp Vận",
@@ -211,5 +225,5 @@ def test_w195_nghile_quangvan_factual_grounding() -> None:
         assert req in qv, req
 
     qv_low = qv.lower()
-    for bad in ("thẻ sk", "mã sk", "nguân thanh tử", "tịnh – bính"):
+    for bad in ("thẻ sk", "mã sk", "nguân thanh tử", "tịnh – bính", "mở rộng i"):
         assert bad not in qv_low, bad
