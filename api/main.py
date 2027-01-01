@@ -8039,8 +8039,8 @@ def yi_publishing_pages(book_id: str, request: Request) -> dict:
         return {"status": "error", "message": f"Book not found: {book_id}"}
     try:
         data = json.loads(info["v2_path"].read_text())
-    except Exception:  # noqa: BLE001
-        logger.exception("yi_publishing_pages failed for book_id=%s", book_id)
+    except Exception as exc:  # noqa: BLE001
+        logger.error("yi_publishing_pages failed for book_id=%s: %s", book_id, type(exc).__name__)
         return {"status": "error", "message": "Failed to load book pages"}
     pages = []
     for page_idx, page in enumerate(data, 1):
@@ -8125,8 +8125,8 @@ def yi_publishing_page_layout(book_id: str, page_num: int, request: Request) -> 
 
     try:
         middle = json.loads(middle_path.read_text())
-    except Exception:  # noqa: BLE001
-        logger.exception("yi_publishing_page_layout failed for book_id=%s", book_id)
+    except Exception as exc:  # noqa: BLE001
+        logger.error("yi_publishing_page_layout failed for book_id=%s: %s", book_id, type(exc).__name__)
         return {"status": "error", "message": "Failed to load page metadata"}
 
     pdf_info = middle.get("pdf_info", [])
@@ -8264,9 +8264,9 @@ def yi_publishing_page_image(book_id: str, page_num: int, request: Request):
             finally:
                 doc.close()
             tmp_png.replace(cached_png)
-        except Exception:  # noqa: BLE001
+        except Exception as exc:  # noqa: BLE001
             tmp_png.unlink(missing_ok=True)
-            logger.exception("yi_publishing_page_image render failed for book_id=%s page=%s", book_id, page_num)
+            logger.error("yi_publishing_page_image render failed for book_id=%s page=%s: %s", book_id, page_num, type(exc).__name__)
             return {"status": "error", "message": "Failed to render page image"}
 
     return FileResponse(cached_png, media_type="image/png", headers={"X-Content-Type-Options": "nosniff"})
@@ -8413,8 +8413,8 @@ def yi_publishing_redraw_region(
             "elapsed_seconds": result["elapsed_seconds"],
             "prompt_used": prompt,
         }
-    except Exception:  # noqa: BLE001
-        logger.exception("yi_publishing_redraw_region failed for book_id=%s page=%s", book_id, page_num)
+    except Exception as exc:  # noqa: BLE001
+        logger.error("yi_publishing_redraw_region failed for book_id=%s page=%s: %s", book_id, page_num, type(exc).__name__)
         return {"status": "error", "message": "Failed to redraw region"}
 
 
@@ -8770,7 +8770,7 @@ def yi_publishing_auto_translate_page(
             two_layer=req.luangiai_mode,
         )
     except Exception as e:  # noqa: BLE001
-        logger.exception("yi_publishing_auto_translate failed for book_id=%s page=%s", book_id, page_num)
+        logger.error("yi_publishing_auto_translate failed for book_id=%s page=%s: %s", book_id, page_num, type(e).__name__)
         err_low = str(e).lower()
         is_rate_limit = any(k in err_low for k in ("429", "rate limit", "rate_limit", "too many requests"))
         return {
@@ -8955,7 +8955,7 @@ def yi_publishing_auto_batch(book_id: str, req: AutoBatchRequest, request: Reque
             except Exception as e:  # noqa: BLE001
                 err_low = str(e).lower()
                 is_rate_limit = any(k in err_low for k in ("429", "rate limit", "rate_limit", "too many requests"))
-                logger.exception("yi_publishing_auto_batch failed for book_id=%s page=%s", book_id, page_num)
+                logger.error("yi_publishing_auto_batch failed for book_id=%s page=%s: %s", book_id, page_num, type(e).__name__)
                 last_err = "Translation rate limited (429)" if is_rate_limit else "Translation batch failed"
                 if attempt < req.retry_on_429 and is_rate_limit:
                     time.sleep(5 + attempt * 5)
@@ -9149,8 +9149,8 @@ def yi_publishing_phu_thai_vi(response: Response) -> dict:
         }
         response.headers["Cache-Control"] = "public, max-age=3600, stale-while-revalidate=86400"
         return payload
-    except Exception:  # noqa: BLE001
-        logger.exception("yi_publishing_phu_thai_vi failed")
+    except Exception as exc:  # noqa: BLE001
+        logger.error("yi_publishing_phu_thai_vi failed: %s", type(exc).__name__)
         response.headers["Cache-Control"] = "no-store"
         return {"status": "error", "message": "Failed to load passage data"}
 
@@ -9235,10 +9235,10 @@ async def yi_publishing_upload_pdf(request: Request, file: UploadFile = File(...
     try:
         meta = extract_pdf_metadata(temp_pdf)
         extract_cover(temp_pdf, temp_cover)
-    except Exception:  # noqa: BLE001
+    except Exception as exc:  # noqa: BLE001
         temp_pdf.unlink(missing_ok=True)
         temp_cover.unlink(missing_ok=True)
-        logger.exception("yi_publishing_upload_book failed to parse PDF")
+        logger.error("yi_publishing_upload_book failed to parse PDF: %s", type(exc).__name__)
         raise HTTPException(status_code=422, detail="Cannot parse PDF file")
 
     # Suggest book_id slug from original filename
@@ -9386,8 +9386,8 @@ async def yi_publishing_upload_custom_cover(book_id: str, request: Request, file
         raise HTTPException(status_code=400, detail="Invalid book identifier")
     try:
         save_uploaded_cover(image_bytes, final_cover)
-    except Exception:  # noqa: BLE001
-        logger.exception("yi_publishing_upload_custom_cover failed for book_id=%s", book_id)
+    except Exception as exc:  # noqa: BLE001
+        logger.error("yi_publishing_upload_custom_cover failed for book_id=%s: %s", book_id, type(exc).__name__)
         raise HTTPException(status_code=422, detail="Cannot process image file")
 
     updated = store.update_book(
@@ -9446,8 +9446,8 @@ def yi_publishing_recompute_progress(book_id: str, request: Request) -> dict:
         raise HTTPException(status_code=404, detail=f"Book {book_id} not found")
     try:
         updated = store.recompute_progress(book_id)
-    except Exception:
-        logger.exception("Lỗi tính lại tiến độ sách book_id=%s", book_id)
+    except Exception as exc:
+        logger.error("Lỗi tính lại tiến độ sách book_id=%s: %s", book_id, type(exc).__name__)
         raise HTTPException(status_code=500, detail="Không thể cập nhật tiến độ sách lúc này.")
     return {"status": "ok", "book": updated}
 
