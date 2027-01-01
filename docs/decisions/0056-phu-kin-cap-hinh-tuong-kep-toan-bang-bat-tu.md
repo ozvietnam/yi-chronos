@@ -1,6 +1,6 @@
 # ADR-0056: Phủ kín Cặp Hình Tượng Kép đời thường 2027 trên toàn bộ bảng cổ Bát Tự
 
-- **Trạng thái:** Đã hoàn tất mã nguồn (`#1383`..`#1493`); hoàn tất nối giao diện tại `#1487` & `#1499`.
+- **Trạng thái:** Đã hoàn tất mã nguồn (`#1383`..`#1493`); đã nối `#1487`, `#1499` đang mở chờ CI/gộp.
 - **Ngày:** 2027-01-01
 - **Nền tảng kế thừa:** `ADR-0052` (Tầng 1 đời thường), `ADR-0053` (10×12 mùa sinh), `ADR-0054` (Cặp Hình Tượng Kép 2027), `ADR-0055` (đồng bộ Chu Dịch × Đông Y + giữ `HTTP 401`).
 

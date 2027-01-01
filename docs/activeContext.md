@@ -14,7 +14,7 @@
 - **`5/5` khối Bát Tự Thực Chứng** hiện diện trong `BatTuPanel-DcudV8tt.js`: `battu-plain-vi-card`, `battu-holistic-imagery`, `battu-three-bridge`, `battu-combo-checks` (`#1461`), **`battu-cachcuc-dual`** (`#1477`).
 - Chốt đóng trước đó bởi `oz-kiem-dinh`: `338`, `PR #1341` DST, `340`, `341A`, Tầng 1 `#1375`, `95%` `341B`.
 
-## Đã gộp `main` (`c3fbd100a`) — hoàn tất `301` PR (`ADR-0052–0056`)
+## Đã gộp `main` (`c3fbd100a`) — mốc Đợt 300 (`301` PR của luồng `yi-bat-tu`, `ADR-0052–0056`)
 - **`#1477` (`8b9067240`):** Cặp Hình Tượng Kép `10/10` Cách cục phổ thông (+ `Kình Dương`).
 - **`#1478` (`da0529aaf`):** đồng bộ `activeContext` & `roadmap` đợt trước.
 - **`#1479` (`799ef6163`), `#1480` (`0ddefea8d`), `#1482` (`c93074f6e`):** `12` Vòng Trường Sinh, `39` Thần Sát, `13` cách đặc biệt.
