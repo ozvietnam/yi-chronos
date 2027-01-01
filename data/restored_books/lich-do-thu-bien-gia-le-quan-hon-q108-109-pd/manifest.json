@@ -1,0 +1,25 @@
+{
+  "book_id": "lich-do-thu-bien-gia-le-quan-hon-q108-109-pd",
+  "title_vi": "Đồ Thư Biên Quyển 108–109 (Gia Lễ: Từ Đường Thần Chủ, Chiêu Mục Ngũ Tông, Quán Lễ Tam Gia & Hôn Lễ Lục Lễ)",
+  "title_orig": "Do Thu Bien Quyen 108-109 (Gia Le: Tu Duong Than Chu, Chieu Muc Ngu Tong, Quan Le Tam Gia & Hon Le Luc Le)",
+  "author": "Chương Hoàng",
+  "author_vi": "Chương Hoàng (Minh) biên soạn · Khâm Định Tứ Khố Toàn Thư",
+  "era_vi": "Minh (Đồ Thư Biên · Tử Bộ Loại Thư Loại)",
+  "school": "phong_thuy",
+  "subject_id": "lich_phong_thuy",
+  "source_edition": "Đồ Thư Biên (Khâm Định Tứ Khố Toàn Thư · Quyển 108–109 · Tử Bộ Loại Thư Loại)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Đồ Thư Biên Quyển 108–109 của Chương Hoàng trên bản Khâm Định Tứ Khố Toàn Thư: gộp chung đạt 17.234 ký tự (thuần văn bỏ nhãn 16.757 ký tự) trên 112 dòng với 16.439 chữ Hán (16.377 thông dụng, 54 A, 8 B), 159 chú thích chữ nhỏ, 4 mốc liên kết niên hiệu lịch sử (Hồng Vũ 5, 17, 31 và Chính Hòa 8) cùng 8 lần gọi 4 mã dị thể bản khắc Tứ Khố tại Quyển 109 (3681 Mông, 371 Huệ, 2912 Cẩn×5, 1974 Hậu; 0 húy tự, 0 ô khuyết chữ, 0 ký tự dùng riêng). Quyển 108 (7.117 ký tự / 52 dòng / 6.939 chữ Hán) trình bày quy hoạch Từ Đường 4 kham bên Đông chính tẩm, quy tắc Phó Vị Tam Thương – Dịch Sinh, đối thoại Vương Dương Minh, khảo luận cổ chế Miếu Số – Chiêu Mục Bất Di và phép Ngũ Tông Bách Thế Bất Thiên. Quyển 109 (10.117 ký tự / 60 dòng / 9.500 chữ Hán) trình bày toàn diện Quán Lễ Tam Gia, Hôn Lễ Lục Lễ – Hợp Cẩn (mã 2912), chuẩn Đồng Tính Bất Hôn – Cô Cữu Hợp Hôn năm Chính Hòa 8 và răn họa Đa Thiếp từ Tư Mã Quang đến Tề Hoàn Công. Tủ sách Lịch Pháp & Phong Thủy.",
+  "bytes_utf8": 35069
+}
