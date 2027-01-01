@@ -486,6 +486,14 @@ function buildBatTuShareText(bt, hl, holistic = null) {
   const htm = holistic?.hinh_tuong_mua;
   if (htm?.title_vi) lines.push(`Hình tượng theo mùa: ${htm.title_vi}`);
   if (htm?.tuong_doi_song_hien_dai) lines.push(`Đối chiếu đời sống 2027: ${htm.tuong_doi_song_hien_dai}`);
+  const cn = holistic?.cau_noi_ba_mon;
+  if (cn?.chu_dich?.full_name_vi) {
+    const sym = cn.chu_dich.symbol ? `${cn.chu_dich.symbol} ` : "";
+    lines.push(`Chu Dịch (quẻ tháng): ${sym}${cn.chu_dich.full_name_vi}`);
+  }
+  if (cn?.dong_y_nhip_song?.routine_vi) {
+    lines.push(`Nhịp sinh hoạt theo mùa: ${cn.dong_y_nhip_song.routine_vi} (không thay thế y khoa)`);
+  }
   lines.push("Tra cứu tại kinhdich.online — đọc đồng dạng theo sách cổ, không đoán vận.");
   return lines.join("\n");
 }

@@ -1154,6 +1154,23 @@ describe("BatTuPanel: năm mục đời sống", () => {
       expect(bridge).not.toBeNull();
       expect(bridge.textContent).toContain("䷫ Thiên Phong Cấu");
       expect(bridge.textContent).toContain("Không thay thế chẩn đoán hay điều trị y khoa.");
+
+      const origClip = navigator.clipboard;
+      const copied = [];
+      Object.defineProperty(navigator, "clipboard", {
+        configurable: true,
+        value: { writeText: vi.fn(async (t) => { copied.push(t); }) },
+      });
+      try {
+        h.querySelector('[data-test="btn-copy-tu-tru"]').click();
+        await cho();
+        expect(copied.length).toBe(1);
+        expect(copied[0]).toContain("Chu Dịch (quẻ tháng): ䷫ Thiên Phong Cấu");
+        expect(copied[0]).toContain("Nhịp sinh hoạt theo mùa: Chợp mắt trưa ngắn, uống đủ nước ấm mát đều. (không thay thế y khoa)");
+        expect(copied[0]).not.toMatch(/1990-03-15|1990|08:20|Đà Nẵng|Lá mẫu/);
+      } finally {
+        Object.defineProperty(navigator, "clipboard", { configurable: true, value: origClip });
+      }
     } finally {
       activePerson.value = origPerson;
       a.unmount();
