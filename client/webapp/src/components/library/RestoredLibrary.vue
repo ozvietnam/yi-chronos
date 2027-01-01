@@ -158,8 +158,7 @@ const visibleBookCount = computed(() => filteredBooks.value.length);
 let bookReqSeq = 0;
 let searchReqSeq = 0;
 
-async function parseJsonObj(r) {
-  const data = await r.json().catch(() => null);
+function asPlainObj(data) {
   return data && typeof data === "object" && !Array.isArray(data) ? data : null;
 }
 
@@ -169,7 +168,7 @@ async function loadList() {
   try {
     const r = await fetch("/api/library/restored-books/list", libFetchOpts());
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
-    const d = await parseJsonObj(r);
+    const d = asPlainObj(await r.json().catch(() => null));
     if (!d) throw new Error("Dữ liệu danh mục sách không hợp lệ.");
     books.value = Array.isArray(d.books) ? d.books : [];
     categories.value = d.categories && typeof d.categories === "object" && !Array.isArray(d.categories) ? d.categories : {};
@@ -200,7 +199,7 @@ async function openBook(bid) {
     if (seq !== bookReqSeq) return;
     if (r.status === 403) throw new Error("Sách này thuộc kho nội bộ — chỉ đọc toàn văn khi có quyền quản trị.");
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
-    const d = await parseJsonObj(r);
+    const d = asPlainObj(await r.json().catch(() => null));
     if (seq !== bookReqSeq) return;
     if (!d) throw new Error("Dữ liệu nội dung sách không hợp lệ.");
     if (d.status !== "ok") throw new Error(d.reason || "Không mở được nội dung sách");
@@ -226,7 +225,7 @@ async function doSearch() {
     const r = await fetch(`/api/library/restored-books/search?q=${encodeURIComponent(q)}&max_results=30`, libFetchOpts());
     if (seq !== searchReqSeq) return;
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
-    const d = await parseJsonObj(r);
+    const d = asPlainObj(await r.json().catch(() => null));
     if (seq !== searchReqSeq) return;
     if (!d) {
       searchHits.value = [];

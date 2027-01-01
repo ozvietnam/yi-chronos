@@ -258,8 +258,7 @@ const projectionRows = computed(() => {
   }));
 });
 
-async function parseJsonObj(r) {
-  const data = await r.json().catch(() => null);
+function asPlainObj(data) {
   return data && typeof data === "object" && !Array.isArray(data) ? data : null;
 }
 
@@ -269,7 +268,9 @@ async function loadOverview() {
   try {
     const r = await fetch("/api/wiki-12-tang/overview");
     if (!r.ok) throw new Error(`Máy chủ trả mã ${r.status}`);
-    const data = await parseJsonObj(r);
+    let raw = null;
+    try { raw = await r.json(); } catch { raw = null; }
+    const data = asPlainObj(raw);
     if (!data) throw new Error("Dữ liệu tổng quan chuyên khảo không hợp lệ.");
     const monographs = Array.isArray(data.monographs) ? data.monographs : [];
     overview.value = { ...data, monographs };
@@ -285,18 +286,23 @@ async function loadOverview() {
 async function openMonograph(slug) {
   const seq = ++detailReqSeq;
   pdfReqSeq += 1;
+  simReqSeq += 1;
   selectedSlug.value = slug;
   loadingDetail.value = true;
   error.value = "";
   simResult.value = null;
+  simLoading.value = false;
   activeScenarioId.value = "";
   exportingPdf.value = false;
   pdfError.value = "";
   pdfSuccess.value = "";
   try {
     const r = await fetch(`/api/wiki-12-tang/monographs/${encodeURIComponent(slug)}`);
+    if (seq !== detailReqSeq) return;
     if (!r.ok) throw new Error(`Máy chủ trả mã ${r.status}`);
-    const data = await parseJsonObj(r);
+    let raw = null;
+    try { raw = await r.json(); } catch { raw = null; }
+    const data = asPlainObj(raw);
     if (seq !== detailReqSeq) return;
     if (!data) throw new Error("Dữ liệu chi tiết chuyên khảo không hợp lệ.");
     detail.value = data;
@@ -322,8 +328,11 @@ async function runScenario(sc) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ school: detail.value.school, facts: sc.facts || {} }),
     });
+    if (seq !== simReqSeq) return;
     if (!r.ok) throw new Error(`Máy chủ trả mã ${r.status}`);
-    const data = await parseJsonObj(r);
+    let raw = null;
+    try { raw = await r.json(); } catch { raw = null; }
+    const data = asPlainObj(raw);
     if (seq !== simReqSeq) return;
     if (!data) throw new Error("Dữ liệu mô phỏng không hợp lệ.");
     simResult.value = data;
