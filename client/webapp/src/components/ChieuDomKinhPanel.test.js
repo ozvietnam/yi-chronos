@@ -187,6 +187,9 @@ describe("ChieuDomKinhPanel — sao chép tóm tắt không PII (Đợt 256)", (
   it("che mảng detail Pydantic và JSON thô khi bulk API lỗi (không gọi JSON.stringify ra màn hình)", () => {
     const src = readFileSync(resolve(process.cwd(), "src/components/ChieuDomKinhPanel.vue"), "utf8");
     expect(src).not.toContain("JSON.stringify(data).slice(0, 200)");
+    expect(src).not.toContain("txt.slice(0, 200)");
+    expect(src).toContain("function cdkCleanErrText(data)");
     expect(src).toContain("Chưa xử lý được yêu cầu lúc này.");
+    expect(src).not.toMatch(/data\?\.detail\s*\|\|\s*data\?\.message/);
   });
 });

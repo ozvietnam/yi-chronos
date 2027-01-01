@@ -563,7 +563,7 @@ async function loadNoiTam() {
       noiTamLuan.value = data.luan || "";
       noiTamCached.value = cdkIsCached(data);
     } else {
-      noiTamError.value = cdkXuBlocked(data) || data?.detail || data?.message || (!data && resp.ok ? "Dữ liệu luận nội tâm không hợp lệ." : `Lỗi ${resp.status}`);
+      noiTamError.value = cdkXuBlocked(data) || cdkCleanErrText(data) || (!data && resp.ok ? "Dữ liệu luận nội tâm không hợp lệ." : `Lỗi ${resp.status}`);
     }
   } catch (e) {
     if (ma === phienHoSo) noiTamError.value = String(e?.message || e);
@@ -841,6 +841,14 @@ function cdkXuBlocked(data) {
   return data.message || `Không đủ xu — cần ${need} xu, ví đang có ${have} xu.`;
 }
 
+/** Chỉ lấy detail/message kiểu chuỗi đã cắt khoảng trắng — tránh lộ mảng Pydantic hay JSON thô. */
+function cdkCleanErrText(data) {
+  if (!data || typeof data !== 'object') return '';
+  const detailTxt = typeof data.detail === 'string' ? data.detail.trim() : '';
+  if (detailTxt) return detailTxt;
+  return typeof data.message === 'string' ? data.message.trim() : '';
+}
+
 /** Bản vừa nhận có phải bản lưu (xem lại miễn phí) không? */
 function cdkIsCached(data) {
   return Boolean(data && (data.from_cache || data.xu_spent === 0));
@@ -905,13 +913,13 @@ async function loadLuuNien(force = false) {
       return;
     }
     if (!resp.ok) {
-      cdkLuuNienError.value = `HTTP ${resp.status} — ${data?.detail || data?.message || '?'}`;
+      cdkLuuNienError.value = `HTTP ${resp.status} — ${cdkCleanErrText(data) || 'Chưa xử lý được yêu cầu lúc này.'}`;
       return;
     }
     if (data.status === 'ok') {
       cdkLuuNien.value = data;
     } else {
-      cdkLuuNienError.value = cdkXuBlocked(data) || data.message || 'Lỗi không xác định';
+      cdkLuuNienError.value = cdkXuBlocked(data) || cdkCleanErrText(data) || 'Lỗi không xác định';
     }
   } catch (e) {
     if (ma === phienHoSo) cdkLuuNienError.value = String(e?.message || e);
@@ -993,13 +1001,13 @@ async function loadDaiHan(force = false) {
       return;
     }
     if (!resp.ok) {
-      cdkDaiHanError.value = `HTTP ${resp.status} — ${data?.detail || data?.message || '?'}`;
+      cdkDaiHanError.value = `HTTP ${resp.status} — ${cdkCleanErrText(data) || 'Chưa xử lý được yêu cầu lúc này.'}`;
       return;
     }
     if (data.status === 'ok') {
       cdkDaiHan.value = data;
     } else {
-      cdkDaiHanError.value = cdkXuBlocked(data) || data.message || 'Lỗi không xác định';
+      cdkDaiHanError.value = cdkXuBlocked(data) || cdkCleanErrText(data) || 'Lỗi không xác định';
     }
   } catch (e) {
     if (ma === phienHoSo) cdkDaiHanError.value = String(e?.message || e);
@@ -1068,9 +1076,8 @@ async function loadDeepInterpAll(force = false) {
     let data;
     try {
       data = await resp.json();
-    } catch (parseErr) {
-      const txt = await resp.text().catch(() => '');
-      if (ma === phienHoSo) cdkBulkError.value = `HTTP ${resp.status} ${resp.statusText} — ${txt.slice(0, 200) || 'không nhận được response JSON'}`;
+    } catch {
+      if (ma === phienHoSo) cdkBulkError.value = `HTTP ${resp.status} — chưa nhận được phản hồi hợp lệ từ máy chủ.`;
       return;
     }
     if (ma !== phienHoSo) return;
@@ -1079,9 +1086,7 @@ async function loadDeepInterpAll(force = false) {
       return;
     }
     if (!resp.ok) {
-      const detailTxt = typeof data?.detail === 'string' ? data.detail.trim() : '';
-      const msgTxt = typeof data?.message === 'string' ? data.message.trim() : '';
-      cdkBulkError.value = `HTTP ${resp.status} — ${detailTxt || msgTxt || 'Chưa xử lý được yêu cầu lúc này.'}`;
+      cdkBulkError.value = `HTTP ${resp.status} — ${cdkCleanErrText(data) || 'Chưa xử lý được yêu cầu lúc này.'}`;
       return;
     }
     if (data.status === 'ok') {
@@ -1145,7 +1150,7 @@ async function loadDeepInterp(branch, force = false) {
     if (resp.ok && data?.status === 'ok') {
       slot.data = data;
     } else {
-      slot.error = cdkXuBlocked(data) || data?.detail || data?.message || (!data && resp.ok ? "Dữ liệu luận cung không hợp lệ." : `Lỗi ${resp.status}`);
+      slot.error = cdkXuBlocked(data) || cdkCleanErrText(data) || (!data && resp.ok ? "Dữ liệu luận cung không hợp lệ." : `Lỗi ${resp.status}`);
     }
   } catch (e) {
     if (ma === phienHoSo) slot.error = String(e?.message || e);
