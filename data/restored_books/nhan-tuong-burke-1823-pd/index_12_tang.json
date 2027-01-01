@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-burke-1823-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Edmund Burke · Sublime and Beautiful (London: Thomas M'Lean, 1823) về rèn phán đoán vững vàng, giao tiếp ấm áp, nếp ứng xử định hình nét mặt, phẩm chất hiền hòa, vai trò đôi mắt và âm thanh rõ đều êm ái.",
+  "monographs": [
+    {
+      "slug": "eb-01-ren-luyen-de-phan-doan-vung-vang-va-sang-ro",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Nhờ rèn luyện đều đặn từng bước, con người mới đạt được óc phán đoán vừa chín chắn vừa nhanh nhạy",
+      "title_zh": "Sublime and Beautiful (1823) · Introduction on Taste",
+      "primary_source_url": "https://archive.org/details/philosophicalinq00burk",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "attain not only a soundness, but a readiness of judgment",
+      "summary_vi": "Khả năng đọc tình huống hay hiểu con người không phải năng khiếu huyền bí bẩm sinh, mà là kỹ năng học được qua thực hành kiên nhẫn — như trẻ nhỏ tập đánh vần rồi mới đọc trôi chảy. Đối chiếu với 權，然後知輕重 (Mạnh Tử #169).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu mỹ học phạm vi công cộng (Edmund Burke, London: Thomas M'Lean, 1823, Internet Archive). Chỉ dùng để đối chiếu vai trò rèn luyện thói quen phán đoán chín chắn, bầu không khí giao tiếp ấm áp, mối liên hệ giữa cách ứng xử hiền hòa với nét mặt, ánh nhìn và âm điệu nhẹ nhàng — không thay thế chẩn đoán y khoa hay đoán mệnh. Mọi nhận xét tinh tế đều cần thời gian rèn luyện và đối chiếu thực tế.",
+      "author_context": {
+        "era_vi": "Ấn bản London: Thomas M'Lean, Haymarket, 1823 (Internet Archive · philosophicalinq00burk)",
+        "authors_vi": "Edmund Burke (1823 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Rèn luyện từng bước giúp óc phán đoán vừa vững vàng vừa nhanh nhạy; tình bạn và trò chuyện chân thành làm tâm trí thư thái; nếp ứng xử hằng ngày định hình vẻ ngoài của nét mặt; phẩm chất hiền hòa hòa hợp với vẻ dịu dàng; đôi mắt góp phần lớn vào sức sống biểu cảm; âm thanh êm ái rõ ràng tạo cảm giác dễ chịu.",
+        "polemical_target_vi": "Đưa ra phán xét vội vã thiếu rèn luyện, cô lập khỏi giao tiếp ấm áp, tách rời cách cư xử khỏi diện mạo và dùng giọng điệu gay gắt chói tai."
+      }
+    },
+    {
+      "slug": "eb-02-tinh-ban-va-tro-chuyen-chan-thanh-nuoi-tam-tri",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Bạn bè tốt, những cuộc trò chuyện sôi nổi chân thành và sự gắn bó ấm áp làm đầy tâm trí niềm vui dễ chịu",
+      "title_zh": "Sublime and Beautiful (1823) · Part I, Sect. XI",
+      "primary_source_url": "https://archive.org/details/philosophicalinq00burk",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Good company, lively conversations, and the endearments of friendship, fill the mind with great pleasure",
+      "summary_vi": "Đồng điệu cùng 與民偕樂 (Mạnh Tử #169): một cuộc chuyện trò ấm lòng làm mềm cả cơ mặt lẫn nhịp thở nhanh hơn bất kỳ lời khuyên suông nào.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu mỹ học phạm vi công cộng (Edmund Burke, London: Thomas M'Lean, 1823, Internet Archive). Chỉ dùng để đối chiếu vai trò rèn luyện thói quen phán đoán chín chắn, bầu không khí giao tiếp ấm áp, mối liên hệ giữa cách ứng xử hiền hòa với nét mặt, ánh nhìn và âm điệu nhẹ nhàng — không thay thế chẩn đoán y khoa hay đoán mệnh. Chăm sóc các mối quan hệ lành mạnh nuôi dưỡng thần sắc tươi tắn rõ rệt.",
+      "author_context": {
+        "era_vi": "Ấn bản London: Thomas M'Lean, Haymarket, 1823 (Internet Archive · philosophicalinq00burk)",
+        "authors_vi": "Edmund Burke (1823 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Rèn luyện từng bước giúp óc phán đoán vừa vững vàng vừa nhanh nhạy; tình bạn và trò chuyện chân thành làm tâm trí thư thái; nếp ứng xử hằng ngày định hình vẻ ngoài của nét mặt; phẩm chất hiền hòa hòa hợp với vẻ dịu dàng; đôi mắt góp phần lớn vào sức sống biểu cảm; âm thanh êm ái rõ ràng tạo cảm giác dễ chịu.",
+        "polemical_target_vi": "Đưa ra phán xét vội vã thiếu rèn luyện, cô lập khỏi giao tiếp ấm áp, tách rời cách cư xử khỏi diện mạo và dùng giọng điệu gay gắt chói tai."
+      }
+    },
+    {
+      "slug": "eb-03-nep-cu-xu-hang-ngay-dinh-hinh-net-mat",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Cách ứng xử hằng ngày để lại một dấu ấn rõ nét trên gương mặt qua những biểu hiện lặp lại quen thuộc",
+      "title_zh": "Sublime and Beautiful (1823) · Part III, Sect. XIX (The Physiognomy)",
+      "primary_source_url": "https://archive.org/details/philosophicalinq00burk",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "The manners give a certain determination to the countenance",
+      "summary_vi": "Nhận định kinh điển ngay trong mục The Physiognomy của Burke: nếp cư xử và thái độ sống (manners) mới là thứ định hình dần nét mặt — chứ không phải đường nét tĩnh khóa chết số phận!",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu mỹ học phạm vi công cộng (Edmund Burke, London: Thomas M'Lean, 1823, Internet Archive). Chỉ dùng để đối chiếu vai trò rèn luyện thói quen phán đoán chín chắn, bầu không khí giao tiếp ấm áp, mối liên hệ giữa cách ứng xử hiền hòa với nét mặt, ánh nhìn và âm điệu nhẹ nhàng — không thay thế chẩn đoán y khoa hay đoán mệnh. Muốn nét mặt dịu lại, hãy bắt đầu từ nếp ứng xử hằng ngày.",
+      "author_context": {
+        "era_vi": "Ấn bản London: Thomas M'Lean, Haymarket, 1823 (Internet Archive · philosophicalinq00burk)",
+        "authors_vi": "Edmund Burke (1823 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Rèn luyện từng bước giúp óc phán đoán vừa vững vàng vừa nhanh nhạy; tình bạn và trò chuyện chân thành làm tâm trí thư thái; nếp ứng xử hằng ngày định hình vẻ ngoài của nét mặt; phẩm chất hiền hòa hòa hợp với vẻ dịu dàng; đôi mắt góp phần lớn vào sức sống biểu cảm; âm thanh êm ái rõ ràng tạo cảm giác dễ chịu.",
+        "polemical_target_vi": "Đưa ra phán xét vội vã thiếu rèn luyện, cô lập khỏi giao tiếp ấm áp, tách rời cách cư xử khỏi diện mạo và dùng giọng điệu gay gắt chói tai."
+      }
+    },
+    {
+      "slug": "eb-04-net-mat-hien-hoa-tu-pham-chat-diu-dang",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Gương mặt chỉ thực sự tạo được thiện cảm sâu khi biểu lộ những phẩm chất hiền hòa và dễ mến bên trong",
+      "title_zh": "Sublime and Beautiful (1823) · Part III, Sect. XIX (The Physiognomy)",
+      "primary_source_url": "https://archive.org/details/philosophicalinq00burk",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "the face must be expressive of such gentle and amiable qualities",
+      "summary_vi": "Bắt cặp hoàn hảo với lòng trắc ẩn (吾不忍) trong Mạnh Tử (#169): mọi hình thức đẹp đến đâu cũng nhạt nếu thiếu sự tử tế và ấm áp. Ngược lại, nét mặt bình dị nhưng hiền hậu luôn tạo cảm giác an tâm.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu mỹ học phạm vi công cộng (Edmund Burke, London: Thomas M'Lean, 1823, Internet Archive). Chỉ dùng để đối chiếu vai trò rèn luyện thói quen phán đoán chín chắn, bầu không khí giao tiếp ấm áp, mối liên hệ giữa cách ứng xử hiền hòa với nét mặt, ánh nhìn và âm điệu nhẹ nhàng — không thay thế chẩn đoán y khoa hay đoán mệnh. Ưu tiên nuôi sự hiền hòa hơn chạy theo khuôn mẫu hình thức cứng nhắc.",
+      "author_context": {
+        "era_vi": "Ấn bản London: Thomas M'Lean, Haymarket, 1823 (Internet Archive · philosophicalinq00burk)",
+        "authors_vi": "Edmund Burke (1823 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Rèn luyện từng bước giúp óc phán đoán vừa vững vàng vừa nhanh nhạy; tình bạn và trò chuyện chân thành làm tâm trí thư thái; nếp ứng xử hằng ngày định hình vẻ ngoài của nét mặt; phẩm chất hiền hòa hòa hợp với vẻ dịu dàng; đôi mắt góp phần lớn vào sức sống biểu cảm; âm thanh êm ái rõ ràng tạo cảm giác dễ chịu.",
+        "polemical_target_vi": "Đưa ra phán xét vội vã thiếu rèn luyện, cô lập khỏi giao tiếp ấm áp, tách rời cách cư xử khỏi diện mạo và dùng giọng điệu gay gắt chói tai."
+      }
+    },
+    {
+      "slug": "eb-05-anh-mat-giu-vai-tro-lon-trong-than-thai",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Đôi mắt luôn giữ phần lớn sức biểu cảm và sự sống động trong cảm nhận về vẻ đẹp con người",
+      "title_zh": "Sublime and Beautiful (1823) · Part III, Sect. XX (The Eye)",
+      "primary_source_url": "https://archive.org/details/philosophicalinq00burk",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "the Eye, which has so great a share in the beauty",
+      "summary_vi": "Gặp gỡ tuyệt đẹp với cổ thư phương Đông (Băng Giám: nhất thân tinh thần cụ hồ lưỡng mục): ánh mắt phản ánh độ ngủ đủ, sự chăm chú và lòng bình an hiện tại — hoàn toàn có thể chăm sóc bằng giấc ngủ và nhịp nghỉ mắt mỗi ngày.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu mỹ học phạm vi công cộng (Edmund Burke, London: Thomas M'Lean, 1823, Internet Archive). Chỉ dùng để đối chiếu vai trò rèn luyện thói quen phán đoán chín chắn, bầu không khí giao tiếp ấm áp, mối liên hệ giữa cách ứng xử hiền hòa với nét mặt, ánh nhìn và âm điệu nhẹ nhàng — không thay thế chẩn đoán y khoa hay đoán mệnh. Ánh mắt mệt hay sáng phụ thuộc rất nhiều vào giấc ngủ và ánh sáng lúc chụp.",
+      "author_context": {
+        "era_vi": "Ấn bản London: Thomas M'Lean, Haymarket, 1823 (Internet Archive · philosophicalinq00burk)",
+        "authors_vi": "Edmund Burke (1823 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Rèn luyện từng bước giúp óc phán đoán vừa vững vàng vừa nhanh nhạy; tình bạn và trò chuyện chân thành làm tâm trí thư thái; nếp ứng xử hằng ngày định hình vẻ ngoài của nét mặt; phẩm chất hiền hòa hòa hợp với vẻ dịu dàng; đôi mắt góp phần lớn vào sức sống biểu cảm; âm thanh êm ái rõ ràng tạo cảm giác dễ chịu.",
+        "polemical_target_vi": "Đưa ra phán xét vội vã thiếu rèn luyện, cô lập khỏi giao tiếp ấm áp, tách rời cách cư xử khỏi diện mạo và dùng giọng điệu gay gắt chói tai."
+      }
+    },
+    {
+      "slug": "eb-06-am-thanh-trong-deu-va-em-ai-nhat",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Vẻ đẹp của âm thanh hợp nhất với những giọng điệu trong trẻo, đều đặn, mượt mà và dịu nhẹ",
+      "title_zh": "Sublime and Beautiful (1823) · Part III, Sect. XXV (The Beautiful in Sound)",
+      "primary_source_url": "https://archive.org/details/philosophicalinq00burk",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "it agrees best with such as are clear, even, smooth, and weak.",
+      "summary_vi": "(Lưu ý: weak trong văn phong thế kỷ XVIII chỉ cường độ nhẹ nhàng êm ái, không phải yếu ớt.) Khép trọn cặp #85 (170/170 ấn phẩm!): giọng nói rõ chữ, đều nhịp, êm ái luôn khiến người nghe thư giãn và cảm nhận rõ sự bình an.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu mỹ học phạm vi công cộng (Edmund Burke, London: Thomas M'Lean, 1823, Internet Archive). Chỉ dùng để đối chiếu vai trò rèn luyện thói quen phán đoán chín chắn, bầu không khí giao tiếp ấm áp, mối liên hệ giữa cách ứng xử hiền hòa với nét mặt, ánh nhìn và âm điệu nhẹ nhàng — không thay thế chẩn đoán y khoa hay đoán mệnh. Tư liệu mỹ học để tự phản tư; không thay thế y khoa hay đoán mệnh.",
+      "author_context": {
+        "era_vi": "Ấn bản London: Thomas M'Lean, Haymarket, 1823 (Internet Archive · philosophicalinq00burk)",
+        "authors_vi": "Edmund Burke (1823 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Rèn luyện từng bước giúp óc phán đoán vừa vững vàng vừa nhanh nhạy; tình bạn và trò chuyện chân thành làm tâm trí thư thái; nếp ứng xử hằng ngày định hình vẻ ngoài của nét mặt; phẩm chất hiền hòa hòa hợp với vẻ dịu dàng; đôi mắt góp phần lớn vào sức sống biểu cảm; âm thanh êm ái rõ ràng tạo cảm giác dễ chịu.",
+        "polemical_target_vi": "Đưa ra phán xét vội vã thiếu rèn luyện, cô lập khỏi giao tiếp ấm áp, tách rời cách cư xử khỏi diện mạo và dùng giọng điệu gay gắt chói tai."
+      }
+    }
+  ]
+}

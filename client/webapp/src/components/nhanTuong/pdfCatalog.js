@@ -1,4 +1,4 @@
-// Danh mục tường minh 168 ấn phẩm PDF cổ điển công cộng (84 Á Đông · 84 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
+// Danh mục tường minh 170 ấn phẩm PDF cổ điển công cộng (85 Á Đông · 85 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
 export const PDF_CATALOG = [
   {
     "id": "nhan-tuong-linh-khu-ngu-sac-pd",
@@ -1007,5 +1007,17 @@ export const PDF_CATALOG = [
     "tradition": "tay",
     "title": "Schiller · Duyên & Phẩm Giá (1884)",
     "sub": "9 tr A5 · Vẻ đẹp chuyển động, thiện ý tự nguyện & hài hòa"
+  },
+  {
+    "id": "nhan-tuong-manh-tu-luong-hue-vuong-thuong-pd",
+    "tradition": "dong",
+    "title": "Mạnh Tử · Lương Huệ Vương Thượng",
+    "sub": "8 tr A5 · Nhân nghĩa, sẻ chia niềm vui & cân đo tâm mình"
+  },
+  {
+    "id": "nhan-tuong-burke-1823-pd",
+    "tradition": "tay",
+    "title": "Edmund Burke · Cao Cả & Êm Đẹp (1823)",
+    "sub": "8 tr A5 · Nếp ứng xử định hình nét mặt, ánh mắt & giọng êm"
   }
 ];
