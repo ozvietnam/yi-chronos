@@ -490,6 +490,9 @@ function buildBatTuShareText(bt, hl, holistic = null) {
   const htm = holistic?.hinh_tuong_mua;
   if (htm?.title_vi) lines.push(`Hình tượng theo mùa: ${htm.title_vi}`);
   if (htm?.tuong_doi_song_hien_dai) lines.push(`Đối chiếu đời sống 2027: ${htm.tuong_doi_song_hien_dai}`);
+  if (holistic?.combo_checks?.summary_vi) {
+    lines.push(`Tổ hợp 4 trụ: ${holistic.combo_checks.summary_vi}`);
+  }
   const cn = holistic?.cau_noi_ba_mon;
   if (cn?.chu_dich?.full_name_vi) {
     const sym = cn.chu_dich.symbol ? `${cn.chu_dich.symbol} ` : "";
@@ -551,6 +554,12 @@ const comboChips = computed(() => {
   }
   for (const t of cc.tu_hinh || []) {
     if (t?.branch && t?.count) chips.push(`Tự lặp chi: ${t.branch} (×${t.count})`);
+  }
+  for (const th of cc.tam_hinh || []) {
+    if (th?.label) chips.push(`Kéo căng bộ: ${th.label}`);
+  }
+  for (const lh of cc.luc_hai || []) {
+    if (lh?.label) chips.push(`Vênh nhịp nhẹ: ${lh.label}`);
   }
   return chips;
 });
