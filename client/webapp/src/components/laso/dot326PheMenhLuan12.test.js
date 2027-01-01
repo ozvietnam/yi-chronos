@@ -152,53 +152,82 @@ describe("Đợt 326 — phòng thủ JSON/khóa đua PheMenhNgan & giọng trun
   });
 
   it("Luan12Cung bỏ cache người cũ nếu đổi người xem đúng lúc đang đọc JSON", async () => {
+    const samplePayload = {
+      status: "ok",
+      palaces: { "Mệnh": { q1_passages: [{ text: "Câu sách mẫu của A" }] } },
+    };
+    const makeProps = () => ({
+      laSo: { menh_branch: "Tý" },
+      interpretation: {
+        chart_summary: {
+          total_polarity_score: 12,
+          verdict: "Cân bằng",
+          favorable_palaces: 1,
+          mixed_palaces: 1,
+          challenging_palaces: 1,
+          empty_palaces: 0,
+        },
+        palace_readings: [{
+          palace_name: "Mệnh",
+          branch: "Tý",
+          polarity_tag: "challenging",
+          polarity_label: "Bài khó",
+          chinh_tinh: ["Thất Sát"],
+        }],
+      },
+    });
+
+    // Đối chứng dương: không đổi người thì .cung-lib-link phải hiện khi mở cung Mệnh
+    vi.stubGlobal("fetch", vi.fn(async (url) => {
+      if (String(url).includes("/mau_a/cung_reading")) {
+        return new Response(JSON.stringify(samplePayload), { status: 200 });
+      }
+      return new Response(JSON.stringify({ persons: NGUOI }), { status: 200 });
+    }));
+    const ctrlHost = document.createElement("div");
+    app = createApp({ render: () => h(Luan12Cung, makeProps()) });
+    app.mount(ctrlHost);
+    await flush();
+    ctrlHost.querySelector(".interp-row").click();
+    await flush();
+    expect(ctrlHost.querySelector(".cung-lib-link")).not.toBeNull();
+    app.unmount();
+
+    // Ca chính: đổi sang mau_b đúng lúc đang await r.json() → .cung-lib-link phải null
     const cacheLate = deferred();
+    let jsonCalled = false;
     let postHit = false;
     vi.stubGlobal("fetch", vi.fn((url) => {
       const u = String(url);
       if (u.includes("/mau_a/cung_reading")) {
         return Promise.resolve({
           ok: true,
-          json: () => cacheLate.promise,
+          json: () => {
+            jsonCalled = true;
+            return cacheLate.promise;
+          },
         });
       }
       if (u.endsWith("/analyze/cung_reading")) {
         postHit = true;
-        return Promise.resolve(new Response(JSON.stringify({ status: "ok", palaces: [] }), { status: 200 }));
+        return Promise.resolve(new Response(JSON.stringify({ status: "ok", palaces: {} }), { status: 200 }));
       }
       return Promise.resolve(new Response(JSON.stringify({ persons: NGUOI }), { status: 200 }));
     }));
 
     const host = document.createElement("div");
-    app = createApp({
-      render: () => h(Luan12Cung, {
-        laSo: { menh_branch: "Tý" },
-        interpretation: {
-          chart_summary: {
-            total_polarity_score: 12,
-            verdict: "Cân bằng",
-            favorable_palaces: 1,
-            mixed_palaces: 1,
-            challenging_palaces: 1,
-            empty_palaces: 0,
-          },
-          palace_readings: [{
-            palace_name: "Mệnh",
-            branch: "Tý",
-            polarity_tag: "challenging",
-            polarity_label: "Bài khó",
-            chinh_tinh: ["Thất Sát"],
-          }],
-        },
-      }),
-    });
+    app = createApp({ render: () => h(Luan12Cung, makeProps()) });
     app.mount(host);
-    await nextTick();
+    await flush();
+    expect(jsonCalled).toBe(true);
+
     apiActivePersonKey.value = "mau_b";
-    cacheLate.resolve({ status: "ok", palaces: [{ name: "Mệnh", leaker: "CUA_MAU_A" }] });
+    cacheLate.resolve(samplePayload);
+    await flush();
+    host.querySelector(".interp-row").click();
     await flush();
 
     expect(postHit).toBe(false);
-    expect(host.textContent).not.toContain("CUA_MAU_A");
+    expect(host.querySelector(".cung-lib-link")).toBeNull();
   });
 });

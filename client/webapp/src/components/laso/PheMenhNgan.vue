@@ -34,7 +34,7 @@ async function loadPheMenh(force = false) {
       }
       if (so !== phien || personKey !== khoaNguoi()) return;
     }
-    if (!ra || ra.status !== "ok" || force) {
+    if (!ra || ra.status !== "ok" || !asPlainObj(ra?.phe_menh) || force) {
       const postResp = await fetch("/api/tu-vi/analyze/phe_menh", {
         method: "POST",
         headers: { "Content-Type": "application/json" },

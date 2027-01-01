@@ -19,7 +19,8 @@ const { ketQua: cungReading } = useTheoLaSo(() => props.laSo, async () => {
   const luu = raw && typeof raw === "object" && !Array.isArray(raw) ? raw : null;
   if (pk !== khoaNguoi()) return null;
   if (luu?.status === "ok") return luu;
-  return hoiTheoNguoi("/api/tu-vi/analyze/cung_reading");
+  const postRes = await hoiTheoNguoi("/api/tu-vi/analyze/cung_reading");
+  return pk !== khoaNguoi() ? null : postRes;
 });
 
 const CHU_DE_DOI_THUONG = {
