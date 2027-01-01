@@ -201,7 +201,7 @@ async function runLuanCon() {
     const d = await parseJsonObj(r);
     if (ma !== phienLuanCon) return;
     if (!r.ok || !d || d.error) {
-      lerr.value = (d && typeof d.detail === "string" ? d.detail : "") || d?.error || (!d && r.ok ? "Dữ liệu luận con cái không hợp lệ." : `HTTP ${r.status}`);
+      lerr.value = (d && typeof d.detail === "string" ? d.detail : "") || (d && typeof d.error === "string" ? d.error : "") || (!d && r.ok ? "Dữ liệu luận con cái không hợp lệ." : `HTTP ${r.status}`);
     } else {
       luancon.value = d;
     }
@@ -220,7 +220,7 @@ async function runPhuc() {
     const d = await parseJsonObj(r);
     if (ma !== phienPhuc) return;
     if (!r.ok || !d || d.error) {
-      perr.value = (d && typeof d.detail === "string" ? d.detail : "") || d?.error || (!d && r.ok ? "Dữ liệu cung sâu không hợp lệ." : "Không lập được lá số.");
+      perr.value = (d && typeof d.detail === "string" ? d.detail : "") || (d && typeof d.error === "string" ? d.error : "") || (!d && r.ok ? "Dữ liệu cung sâu không hợp lệ." : "Không lập được lá số.");
     } else {
       phuc.value = d;
     }
@@ -248,7 +248,7 @@ async function runNha() {
     const d = await parseJsonObj(r);
     if (ma !== phienNha) return;
     if (!r.ok || !d || d.error) {
-      err.value = (d && typeof d.detail === "string" ? d.detail : "") || d?.error || (!d && r.ok ? "Dữ liệu gia đạo không hợp lệ." : "Không lập được lá số, vui lòng kiểm tra lại thông tin ngày giờ sinh.");
+      err.value = (d && typeof d.detail === "string" ? d.detail : "") || (d && typeof d.error === "string" ? d.error : "") || (!d && r.ok ? "Dữ liệu gia đạo không hợp lệ." : "Không lập được lá số, vui lòng kiểm tra lại thông tin ngày giờ sinh.");
     } else {
       nha.value = d;
     }
@@ -268,7 +268,7 @@ async function runTen() {
     const d = await parseJsonObj(r);
     if (ma !== phienTen) return;
     if (!r.ok || !d || d.error) {
-      terr.value = (d && typeof d.detail === "string" ? d.detail : "") || d?.error || (!d && r.ok ? "Dữ liệu đặt tên không hợp lệ." : "Không lập được Bát Tự cho bé, vui lòng kiểm tra lại thông tin ngày giờ sinh.");
+      terr.value = (d && typeof d.detail === "string" ? d.detail : "") || (d && typeof d.error === "string" ? d.error : "") || (!d && r.ok ? "Dữ liệu đặt tên không hợp lệ." : "Không lập được Bát Tự cho bé, vui lòng kiểm tra lại thông tin ngày giờ sinh.");
     } else {
       ten.value = d;
     }
