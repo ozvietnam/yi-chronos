@@ -1,0 +1,25 @@
+{
+  "book_id": "kinh-dich-coc-luong-truyen-chu-so-pham-ninh-duong-si-huan-pd",
+  "title_vi": "Cốc Lương Truyện Chú Sớ Toàn Biên (Khâm Định Tứ Khố · Tấn Phạm Ninh Tập Giải · Đường Lục Đức Minh Âm Nghĩa · Dương Sĩ Huân Sớ · 20 Quyển & 22 Thiên Khảo Chứng)",
+  "title_orig": "Coc Luong Truyen Chu So Toan Bien (Kham Dinh Tu Kho · Tan Pham Ninh Tap Giai · Duong Luc Duc Minh Am Nghia · Duong Si Huan So · 20 Quyen & 22 Thien Khao Chung)",
+  "author": "Cốc Lương Xích; Phạm Ninh tập giải; Lục Đức Minh âm nghĩa; Dương Sĩ Huân sớ",
+  "author_vi": "Cốc Lương Thục (Tiên Tần) · Phạm Ninh (Đông Tấn) Tập Giải · Lục Đức Minh (Đường) Âm Nghĩa · Dương Sĩ Huân (Đường) Sớ · Tề Triệu Nam & Trần Hạo (Thanh) Khảo Chứng · Khâm Định Tứ Khố Toàn Thư",
+  "era_vi": "Tiên Tần – Đông Tấn (Phạm Ninh) – Đường (Lục Đức Minh, Dương Sĩ Huân) – Thanh (Võ Anh Điện Khảo Chứng) · Bản Khâm Định Tứ Khố Toàn Thư",
+  "school": "chu_dich",
+  "subject_id": "kinh_dich",
+  "source_edition": "Xuân Thu Cốc Lương Truyện Chú Sớ (Khâm Định Tứ Khố Toàn Thư · Kinh Bộ Xuân Thu Loại · Nguyên Mục + Tự Phạm Ninh + Đề Yếu + 20 Quyển Chính + 22 Thiên Khảo Chứng + Bạt Ngữ Tề Triệu Nam)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Xuân Thu Cốc Lương Truyện Chú Sớ trên Khâm Định Tứ Khố Toàn Thư (Võ Anh Điện: 3 phần Thủ Quyển gồm Nguyên Mục, Tự Phạm Ninh và Đề Yếu; 20 quyển chính văn Q.1–Q.20; 23 phần Khảo Chứng và Bạt Ngữ Tề Triệu Nam – Trần Hạo): hợp nhất 46 phần đạt 9.934 dòng sạch (244.347 ký tự thô / 243.996 ký tự bỏ thẻ), 223.891 chữ Hán (221.572 thông dụng, 914 Mở rộng A, 421 B, 984 C–F), 39 lượt gọi 8 mã bản khắc Tứ Khố (3180 Hoằng x13, 3951 Dương x12, 2959 Huyền x7), đúng 3 ô vuông khuyết chữ nguyên bản và 0 ký tự vùng riêng. Bao quát lời bình Tam Truyện (Tả Thị diễm phú thất vu – Cốc Lương thanh uyển thất đoản – Công Dương biện tài thất tục), Thành Công Chi Chí (Q.1), Ngu Quắc diệt Hạ Dương (Q.7), Tán Từ – Tụ Từ Vẫn Thạch Lục Ích (Q.8), Sơ Thuế Mẫu Tỉnh Điền 9 Ô (Q.12), Hứa Thế Tử Chỉ bất thường dược (Q.18) và Thất Biến Chi Giao – Tây Thú Hoạch Lân (Q.20). Tủ sách Kinh Dịch & Triết học.",
+  "bytes_utf8": 20483
+}

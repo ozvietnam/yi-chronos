@@ -1,0 +1,25 @@
+{
+  "book_id": "kinh-dich-cong-duong-truyen-chu-so-ha-huu-tu-ngan-pd",
+  "title_vi": "Công Dương Truyện Chú Sớ Toàn Biên (Khâm Định Tứ Khố · Hán Hà Hưu Học · Đường Lục Đức Minh Âm Nghĩa · Từ Ngạn Sớ · 28 Quyển & 30 Thiên Khảo Chứng)",
+  "title_orig": "Cong Duong Truyen Chu So Toan Bien (Kham Dinh Tu Kho · Han Ha Huu Hoc · Duong Luc Duc Minh Am Nghia · Tu Ngan So · 28 Quyen & 30 Thien Khao Chung)",
+  "author": "Công Dương Cao; Hà Hưu học; Lục Đức Minh âm nghĩa; Từ Ngạn sớ",
+  "author_vi": "Công Dương Thọ & Hồ Mẫu Tử Đô biên định · Hà Hưu (Đông Hán) Giải Cổ · Lục Đức Minh (Đường) Âm Nghĩa · Từ Ngạn (Đường) Sớ · Tề Triệu Nam (Thanh) Khảo Chứng · Khâm Định Tứ Khố Toàn Thư",
+  "era_vi": "Tiên Tần – Hán (Hà Hưu) – Đường (Lục Đức Minh, Từ Ngạn) – Thanh (Võ Anh Điện Khảo Chứng) · Bản Khâm Định Tứ Khố Toàn Thư",
+  "school": "chu_dich",
+  "subject_id": "kinh_dich",
+  "source_edition": "Xuân Thu Công Dương Truyện Chú Sớ (Khâm Định Tứ Khố Toàn Thư · Kinh Bộ Xuân Thu Loại · Ngự Chế Đọc Công Dương + Tự Hà Hưu + Đề Yếu + Nguyên Mục + Mục Lục + 28 Quyển Chính + 30 Thiên Khảo Chứng + Bạt Ngữ)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Xuân Thu Công Dương Truyện Chú Sớ trên Khâm Định Tứ Khố Toàn Thư (Võ Anh Điện: 5 phần Thủ Quyển gồm Ngự Chế Đọc Công Dương, Tự Hà Hưu, Đề Yếu, Nguyên Mục và Mục Lục; 28 quyển chính văn Q.1–Q.28; 31 phần Khảo Chứng và Bạt Ngữ Tề Triệu Nam): hợp nhất 64 phần đạt 16.178 dòng sạch (451.567 ký tự thô / 450.766 ký tự bỏ thẻ), 413.604 chữ Hán (410.669 thông dụng, 1.456 Mở rộng A, 493 B, 986 C–F), 89 lượt gọi 27 mã bản khắc Tứ Khố (3180 Hoằng x21, 3951 Dương x19, 2627 Tào x7, 2959 Huyền x6), 10 ô vuông khuyết chữ nguyên bản trên 9 dòng và 0 ký tự vùng riêng. Bao quát Ngũ Thủy – Đại Nhất Thống (Q.1), Tam Thế, Tế Trọng hành quyền (Q.5), Cửu Thế phục thù (Q.6), Hoằng Thủy chi chiến Tống Tương Công (Q.12), Sơ Thuế Mẫu (Q.16), Tây Thú Hoạch Lân (Q.28) và Bạt Ngữ phân định công – quá giữa Truyện và Chú Hà Hưu. Tủ sách Kinh Dịch & Triết học.",
+  "bytes_utf8": 23374
+}
