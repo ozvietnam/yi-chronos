@@ -54,13 +54,13 @@ def test_narrate_question_gender_nfc_consistency(monkeypatch) -> None:
     monkeypatch.setattr(N, "_NARRATE_PROVIDER_CHAIN", ("deepseek",))
 
     td_nu = {"input": {"gender": f"  {NFD_NU}  "}, "stage": {"tuoi": 30}}
-    N.narrate_tinh_duyen(td_nu, {"gender": NFD_NU})
-    assert seen and "TÌNH DUYÊN nữ mệnh" in seen[-1][0] and "NỮ MỆNH" in seen[-1][1]
+    N.narrate_tinh_duyen({"gender": NFD_NU}, td_nu)
+    assert len(seen) == 1 and "TÌNH DUYÊN nữ mệnh (tuổi 30)" in seen[-1][0] and "NỮ MỆNH" in seen[-1][1]
 
     td_nam = {"input": {"gender": "  NAM  "}, "stage": {"tuoi": 30}}
-    N.narrate_tinh_duyen(td_nam, {"gender": "nam"})
-    assert "TÌNH DUYÊN nam mệnh" in seen[-1][0] and "NAM MỆNH" in seen[-1][1]
+    N.narrate_tinh_duyen({"gender": "nam"}, td_nam)
+    assert len(seen) == 2 and "TÌNH DUYÊN nam mệnh (tuổi 30)" in seen[-1][0] and "NAM MỆNH" in seen[-1][1]
 
     td_rev = {"input": {"gender": REV_NFD_NU}, "stage": {"tuoi": 30}}
-    N.narrate_tinh_duyen(td_rev, {"gender": REV_NFD_NU})
-    assert "TÌNH DUYÊN nữ mệnh" in seen[-1][0] and "NỮ MỆNH" in seen[-1][1]
+    N.narrate_tinh_duyen({"gender": REV_NFD_NU}, td_rev)
+    assert len(seen) == 3 and "TÌNH DUYÊN nữ mệnh (tuổi 30)" in seen[-1][0] and "NỮ MỆNH" in seen[-1][1]
