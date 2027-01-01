@@ -202,5 +202,7 @@ describe("TrangChu", () => {
     btn.click();
     window.removeEventListener("yi-nav-tab", onTab);
     expect(seen).toEqual(["phong-thuy"]);
+    expect(banner.querySelector(".tc-tet-luu-nguyet")).not.toBeNull();
+    expect(goi.filter((g) => g.url.includes("luu-nguyet"))).toHaveLength(0);
   });
 });
