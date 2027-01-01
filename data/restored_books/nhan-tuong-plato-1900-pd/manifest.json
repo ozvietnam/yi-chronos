@@ -1,0 +1,21 @@
+{
+  "book_id": "nhan-tuong-plato-1900-pd",
+  "title_vi": "Plato · Tự Vấn & Sống Tử Tế (1900)",
+  "title_orig": "Dialogues of Plato — Apology & Crito (1900)",
+  "author": "Plato (bản dịch B. Jowett, © 1900 · Song ngữ Anh–Việt)",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "en",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-plato-1900-v1.0.pdf",
+  "sources_http_200": [
+    "https://archive.org/details/dialogueofplato00platuoft"
+  ],
+  "monograph_count": 6,
+  "total_pages": 8,
+  "pdf_pages": 8,
+  "pdf_bytes": 266544,
+  "chars": 5832
+}

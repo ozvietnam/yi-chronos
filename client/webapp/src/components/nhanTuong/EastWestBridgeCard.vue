@@ -711,6 +711,17 @@ const BRIDGES = [
     westView: "Cảnh giác trải nghiệm riêng, từ ngữ mơ hồ, lý luận kiểu sân khấu và thiên kiến xác nhận; hiểu nguyên nhân mới đổi được kết quả.",
     action: "Đổi một nhãn dán cố định thành mô tả hành vi cụ thể kèm nguyên nhân (ví dụ: 'lúc thiếu ngủ mình dễ nói nhanh').",
   },
+  {
+    id: "thien-luan-plato",
+    short: "Quy luật & Tự vấn",
+    eastSource: "Tuân Tử · Thiên Luận",
+    eastQuote: "“Trời vận hành theo quy luật thường hằng; gặp điều hiếm lạ, tìm hiểu thì được chứ hoảng sợ mê tín thì không nên.”",
+    eastView: "Trân trọng phần nằm ở chính mình (ăn ngủ, rèn kỹ năng, ứng xử) thay vì đổ lỗi hay ngóng chờ may rủi.",
+    westSource: "Plato (1900)",
+    westQuote: "“Đời sống không bao giờ tự soi lại chính mình khó mà trọn vẹn; điều đáng quý nhất là sống ngay thẳng và tử tế.”",
+    westView: "Thành thật nhận phần chưa biết để bớt sợ hãi vô ích; đặt trí tuệ và tâm hồn lên trước vẻ ngoài phù phiếm.",
+    action: "Tối nay dành 2 phút ghi lại 1 điều bạn làm chủ được trong ngày và 1 thói quen nhỏ muốn chỉnh nhẹ ngày mai.",
+  },
 ];
 
 const selectedId = ref("fold");
