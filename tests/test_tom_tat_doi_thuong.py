@@ -150,4 +150,11 @@ def test_suy_ten_cuc_va_truc_8_chang_dai_van():
         {"birth_datetime_local": "1990-03-14T08:30", "gender": "nữ", "timezone": "Asia/Ho_Chi_Minh"},
         2027,
     )
+    assert vn["cung_nam_ten"] == "Cung Tài Bạch"
+    assert "tiền bạc và tích lũy" in vn["tong_quan"]
+    assert "Tử Vi, Phá Quân" in vn["tong_quan"]
+    assert len(vn["muoi_hai_thang"]) == 12
+    assert all(m["cung_ten"] for m in vn["muoi_hai_thang"])
+    assert any(m["cung_ten"] == "Cộng sự" for m in vn["muoi_hai_thang"])
+    assert all(m["goi_y"] != "Theo dõi nhịp làm việc và giữ cân bằng." for m in vn["muoi_hai_thang"])
     assert "Nô Bộc" not in str(vn)

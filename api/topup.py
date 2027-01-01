@@ -30,6 +30,20 @@ _CUNG_VI_MAP = {
     "phu_the": "tình cảm, người đồng hành",
     "huynh_de": "anh chị em, người ngang vai",
 }
+_CUNG_TEN_TO_FN = {
+    "Mệnh": "menh",
+    "Phúc Đức": "phuc_duc",
+    "Phụ Mẫu": "phu_mau",
+    "Điền Trạch": "dien_trach",
+    "Quan Lộc": "quan_loc",
+    "Nô Bộc": "no_boc",
+    "Thiên Di": "thien_di",
+    "Tật Ách": "tat_ach",
+    "Tài Bạch": "tai_bach",
+    "Tử Tức": "tu_tuc",
+    "Phu Thê": "phu_the",
+    "Huynh Đệ": "huynh_de",
+}
 _GOI_Y_THANG = {
     "Mệnh": "Chậm lại, nhìn rõ ưu tiên cá nhân trước khi nhận thêm việc mới.",
     "Phúc Đức": "Ưu tiên nghỉ ngơi, gỡ bớt lo nghĩ không cần thiết.",
@@ -173,11 +187,11 @@ def _dung_van_nam_12_thang(person: dict, target_year: int) -> dict:
         gender=person.get("gender") or "nam",
     )
     nam_blk = vh.luu_nien_block(la_so, target_year)
-    cung_nam_obj = nam_blk.get("palace") or {}
-    cung_nam_goc = cung_nam_obj.get("name") or "Mệnh"
+    cung_nam_goc = str(nam_blk.get("cung_the") or (nam_blk.get("palace") or {}).get("name") or "Mệnh")
+    cung_nam_fn = _CUNG_TEN_TO_FN.get(cung_nam_goc) or str((nam_blk.get("palace") or {}).get("fn") or "")
     cung_nam_ten = "Cộng sự" if cung_nam_goc == "Nô Bộc" else cung_nam_goc
-    chu_de = _CUNG_VI_MAP.get(cung_nam_obj.get("fn") or "", cung_nam_ten.lower())
-    sao_nam = [str(s) for s in (nam_blk.get("stars") or [])[:4]]
+    chu_de = _CUNG_VI_MAP.get(cung_nam_fn, cung_nam_ten.lower())
+    sao_nam = [str(s) for s in (nam_blk.get("sao") or nam_blk.get("stars") or [])[:4]]
     tong_quan = (
         f"Năm {target_year} ({nam_blk.get('year_can_chi', '')}), trọng tâm đặt vào cung {cung_nam_ten} "
         f"({chu_de}). Các sao nổi bật: {', '.join(sao_nam) if sao_nam else 'đọc theo cung đối diện'}. "
@@ -187,8 +201,7 @@ def _dung_van_nam_12_thang(person: dict, target_year: int) -> dict:
     muoi_hai_thang: list[dict] = []
     for m in range(1, 13):
         mb = vh.luu_nguyet_block(la_so, target_year, m)
-        p_obj = mb.get("palace") or {}
-        p_goc = p_obj.get("name") or ""
+        p_goc = str(mb.get("cung_the") or (mb.get("palace") or {}).get("name") or "")
         p_name = "Cộng sự" if p_goc == "Nô Bộc" else p_goc
         am = mb.get("am_lich") or {}
         muoi_hai_thang.append({
@@ -196,7 +209,7 @@ def _dung_van_nam_12_thang(person: dict, target_year: int) -> dict:
             "thang_am": am.get("thang") or m,
             "nhuan": bool(am.get("nhuan")),
             "cung_ten": p_name,
-            "sao": [str(s) for s in (mb.get("stars") or [])[:3]],
+            "sao": [str(s) for s in (mb.get("sao") or mb.get("stars") or [])[:3]],
             "goi_y": _GOI_Y_THANG.get(p_goc, "Theo dõi nhịp làm việc và giữ cân bằng."),
         })
 
