@@ -557,10 +557,10 @@ const catHungClass = (label) => {
         <label>Phút <input type="number" v-model.number="form.minute" min="0" max="59" /></label>
         <label>Phương pháp
           <select v-model="form.method">
-            <option value="chabu">Phép Sách Bổ (拆補) (giờ, phổ thông)</option>
-            <option value="zhirun">Phép Trí Nhuận (置閏) (giờ, lịch nhuận)</option>
-            <option value="minute">Khắc gia 刻家 (mười phút một bàn)</option>
-            <option value="gpan">Kim Hàm Ngọc Kính 金函玉鏡 (ngày)</option>
+            <option value="chabu">Phép Sách Bổ (giờ, phổ thông)</option>
+            <option value="zhirun">Phép Trí Nhuận (giờ, lịch nhuận)</option>
+            <option value="minute">Khắc gia (mười phút một bàn)</option>
+            <option value="gpan">Kim Hàm Ngọc Kính (ngày)</option>
           </select>
         </label>
       </div>

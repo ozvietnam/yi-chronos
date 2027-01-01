@@ -116,8 +116,9 @@ it("Việt hóa Chabu, Quan sát chung, gỡ form/cast và chú âm Hán-Việt 
     return tra({});
   }));
   await dung();
-  expect(host.textContent).toContain("Phép Sách Bổ (拆補)");
+  expect(host.textContent).toContain("Phép Sách Bổ");
   expect(host.textContent).not.toContain("Chabu 拆補");
+  expect(host.textContent).not.toMatch(/[拆補置閏刻家金函玉鏡]/);
   await lap();
   const txt = host.textContent;
   expect(txt).toContain("Quan sát chung");
