@@ -107,12 +107,14 @@ async function castChart(tuyChon) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
     });
-    const resp = await raw.json().catch(() => null);
+    let rawResp = null;
+    try { rawResp = await raw.json(); } catch { rawResp = null; }
+    const resp = rawResp && typeof rawResp === "object" && !Array.isArray(rawResp) ? rawResp : null;
     if (so !== luot) return;
     if (!raw.ok) {
       throw new Error((typeof resp?.detail === "string" && resp.detail) || `HTTP ${raw.status}`);
     }
-    if (!resp?.la_so) {
+    if (!resp?.la_so || typeof resp.la_so !== "object" || Array.isArray(resp.la_so)) {
       throw new Error(
         (typeof resp?.detail === "string" && resp.detail)
         || (typeof resp?.reason === "string" && resp.reason)
@@ -123,7 +125,7 @@ async function castChart(tuyChon) {
     phaiHopLe = phaiGui;
     data.value = resp.la_so;
     nhanLuaChon(resp.tu_hoa_lua_chon);
-    hoaLinhCacLoi.value = resp.hoa_linh_cac_loi || [];
+    hoaLinhCacLoi.value = Array.isArray(resp.hoa_linh_cac_loi) ? resp.hoa_linh_cac_loi : [];
     interpretation.value = resp.interpretation || null;
     luuTru.value = resp.luu_tru_year || null;
     thanCu.value = resp.than_cu || null;

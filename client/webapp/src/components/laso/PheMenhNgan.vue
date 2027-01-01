@@ -11,6 +11,10 @@ const pheMenhLoading = ref(false);
 let phien = 0;
 watch(khoaNguoi, () => { phien += 1; pheMenh.value = null; pheMenhLoading.value = false; });   // bài của ai chỉ hiện dưới lá của người ấy
 
+function asPlainObj(data) {
+  return data && typeof data === "object" && !Array.isArray(data) ? data : null;
+}
+
 async function loadPheMenh(force = false) {
   const personKey = khoaNguoi();
   if (!personKey) return;
@@ -21,7 +25,13 @@ async function loadPheMenh(force = false) {
     if (!force) {
       const cacheResp = await fetch(`/api/tu-vi/analyze/${encodeURIComponent(personKey)}/phe_menh`);
       if (so !== phien) return;
-      ra = cacheResp.ok ? await cacheResp.json().catch(() => null) : null;
+      if (cacheResp.ok) {
+        let raw = null;
+        try { raw = await cacheResp.json(); } catch { raw = null; }
+        ra = asPlainObj(raw);
+      } else {
+        ra = null;
+      }
       if (so !== phien) return;
     }
     if (!ra || ra.status !== "ok" || force) {
@@ -30,16 +40,23 @@ async function loadPheMenh(force = false) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ person_key: personKey, force }),
       });
-      const body = await postResp.json().catch(() => null);
+      if (so !== phien) return;
+      let rawBody = null;
+      try { rawBody = await postResp.json(); } catch { rawBody = null; }
+      const body = asPlainObj(rawBody);
       if (!postResp.ok || body?.status !== "ok") {
         const msg = typeof body?.message === "string" ? body.message : "";
-        ra = { error: (typeof body?.detail === "string" ? body.detail : null) || msg || (!postResp.ok ? `HTTP ${postResp.status}` : "Tạo phê mệnh thất bại") };
+        ra = {
+          error: (typeof body?.detail === "string" ? body.detail : null)
+            || msg
+            || (!postResp.ok ? `HTTP ${postResp.status}` : "Dữ liệu phê mệnh không hợp lệ."),
+        };
       } else {
         ra = body;
       }
     }
   } catch (e) {
-    ra = { error: String(e.message || e) };
+    ra = { error: String(e?.message || e) };
   }
   if (so !== phien) return;
   pheMenh.value = ra;

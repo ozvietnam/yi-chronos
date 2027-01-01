@@ -11,7 +11,12 @@ const { ketQua: cungReading } = useTheoLaSo(() => props.laSo, async () => {
   const pk = khoaNguoi();
   if (!pk) return null;
   const r = await fetch(`/api/tu-vi/analyze/${encodeURIComponent(pk)}/cung_reading`);
-  const luu = r.ok ? await r.json().catch(() => null) : null;
+  if (pk !== khoaNguoi()) return null;
+  let raw = null;
+  if (r.ok) {
+    try { raw = await r.json(); } catch { raw = null; }
+  }
+  const luu = raw && typeof raw === "object" && !Array.isArray(raw) ? raw : null;
   if (luu?.status === "ok") return luu;
   if (pk !== khoaNguoi()) return null;
   return hoiTheoNguoi("/api/tu-vi/analyze/cung_reading");
@@ -55,7 +60,7 @@ function tomTatDoiThuong(r) {
     return `Mảng ${chuDe} đang khá thuận nhịp — dễ phát huy sở trường khi giữ đều thói quen tốt.`;
   }
   if (r.polarity_tag === "challenging") {
-    return `Mảng ${chuDe} là chỗ đòi hỏi nhiều kiên nhẫn — đi chậm, nói rõ và giữ nhịp nghỉ sẽ nhẹ hơn.`;
+    return `Mảng ${chuDe} là chỗ đòi hỏi nhiều kiên nhẫn — đi chậm, nói rõ và giữ nhịp nghỉ dễ nhẹ hơn.`;
   }
   if (r.polarity_tag === "mixed") {
     return `Mảng ${chuDe} có cả điểm tựa lẫn điểm căng xen kẽ — biết chọn ưu tiên thì mọi việc gọn gàng hơn.`;
