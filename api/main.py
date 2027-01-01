@@ -389,6 +389,7 @@ from api.phong_thuy_routes import router as phong_thuy_router
 from api.nhan_tuong_routes import router as nhan_tuong_router
 from api.thiet_ban_tam_thuc_routes import router as thiet_ban_tam_thuc_router
 from api.trang_hoi_tu_routes import router as trang_hoi_tu_router
+from api.bat_tu_holistic import router as bat_tu_holistic_router
 app.include_router(auth_router)
 app.include_router(sync_router)
 app.include_router(admin_router)
@@ -406,6 +407,7 @@ app.include_router(phong_thuy_router)
 app.include_router(nhan_tuong_router)
 app.include_router(thiet_ban_tam_thuc_router)
 app.include_router(trang_hoi_tu_router)
+app.include_router(bat_tu_holistic_router)
 
 # ⭐ Serve figures from restored books — khóa chặt phần mở rộng ảnh, chống path traversal & chỉ mở công khai corpus PD đã duyệt
 from fastapi.staticfiles import StaticFiles
