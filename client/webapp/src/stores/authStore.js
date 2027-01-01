@@ -115,6 +115,10 @@ export async function logout() {
   currentUser.value = null;
   currentPerson.value = null;
   sessionToken.value = null;
+  try {
+    localStorage.removeItem("yi_council_job");
+    localStorage.removeItem("yi_deep_reading_job");
+  } catch {}
   _persist();
 }
 

@@ -44,6 +44,7 @@ celery_app.conf.update(
     task_track_started=True,
     task_serializer="json",
     result_serializer="json",
+    result_extended=True,
     accept_content=["json"],
     timezone="Asia/Ho_Chi_Minh",
     enable_utc=False,
