@@ -752,13 +752,13 @@ onMounted(() => {
 }
 
 .wheel-bg {
-  fill: var(--read-text-faint);
-  stroke: var(--read-text-faint);
+  fill: var(--read-surface);
+  stroke: var(--read-border-strong);
 }
 
 .aspect-ring {
-  fill: var(--read-text-faint);
-  stroke: var(--read-text-faint);
+  fill: var(--read-bg);
+  stroke: var(--read-border);
 }
 
 .sign-label {
@@ -767,8 +767,8 @@ onMounted(() => {
 }
 
 .planet-bg {
-  fill: var(--read-text-dim);
-  stroke: var(--read-text-dim);
+  fill: var(--read-surface-elevated);
+  stroke: var(--read-border-strong);
   stroke-width: 0.8;
 }
 

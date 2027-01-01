@@ -1,7 +1,12 @@
 // @vitest-environment jsdom
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { createApp, h, nextTick } from "vue";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { layHinhTuongCungHoangDao, CUNG_HOANG_DAO_HINH_TUONG } from "../lib/cungHoangDaoHinhTuong.js";
+
+const DIR = path.dirname(fileURLToPath(import.meta.url));
 
 const getSkyNow = vi.hoisted(() => vi.fn());
 vi.mock("../lib/api", () => ({ getSkyNow }));
@@ -135,5 +140,19 @@ describe("cungHoangDaoHinhTuong & SkyChartPanel (0054)", () => {
     expect(host.textContent).not.toContain("[object Object]");
     expect(host.textContent).not.toContain("[native code]");
     expect(host.textContent).not.toContain("function");
+  });
+
+  it("bánh xe và vòng huy hiệu hành tinh dùng nền đọc chuẩn thay vì var(--read-text-faint/dim)", () => {
+    const src = fs.readFileSync(path.join(DIR, "SkyChartPanel.vue"), "utf8");
+    const wheelBg = src.match(/\.wheel-bg\s*\{([^}]*)\}/)?.[1] || "";
+    const aspectRing = src.match(/\.aspect-ring\s*\{([^}]*)\}/)?.[1] || "";
+    const planetBg = src.match(/\.planet-bg\s*\{([^}]*)\}/)?.[1] || "";
+    expect(wheelBg).toContain("fill: var(--read-surface);");
+    expect(aspectRing).toContain("fill: var(--read-bg);");
+    expect(planetBg).toContain("fill: var(--read-surface-elevated);");
+    for (const blk of [wheelBg, aspectRing, planetBg]) {
+      expect(blk).not.toContain("--read-text-faint");
+      expect(blk).not.toContain("--read-text-dim");
+    }
   });
 });
