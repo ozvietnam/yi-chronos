@@ -102,3 +102,79 @@ def test_dinh_mui_2027_ba_tang_doi_thuong_va_sach_no_boc():
         assert "Nô Bộc" not in bt["tang_1_doi_thuong"]
         assert "Nô Bộc" not in bt["tang_3_nguon_co_hoc"]
         assert "sẽ " not in bt["tang_1_doi_thuong"]
+        assert "((" not in bt["tang_3_nguon_co_hoc"]
+
+
+def test_p3_polish_2031_loc_ky_same_palace_and_no_double_paren():
+    from engine.tu_vi.luu_nien_12_thang import _build_ba_tang_nam
+
+    res_2031 = tinh_luu_nien_12_thang_tet(
+        birth_datetime_local="1990-05-15T10:00:00",
+        gender="nam",
+        nam_am_lich=2031,
+    )
+    bt_nam = res_2031["luu_nien"]["ba_tang_nam"]
+    ln_th = res_2031["luu_nien"]["tu_hoa_luu_nien"]
+    assert ln_th["Lộc"]["palace"] == ln_th["Kỵ"]["palace"]
+    assert "cùng dồn về mảng" in bt_nam["tang_1_doi_thuong"]
+    assert "còn phần nên rà kỹ nằm ở" not in bt_nam["tang_1_doi_thuong"]
+    assert "((" not in bt_nam["tang_3_nguon_co_hoc"]
+    assert "ở mảng việc đi lại" not in bt_nam["tang_1_doi_thuong"]
+    # Synthetic missing-star palace fallback must not render double parentheses
+    fake_th = {
+        k: {"star": f"S_{k}", "branch": None, "palace": "(ngoài bảng chính/phụ tinh)"}
+        for k in ("Lộc", "Quyền", "Khoa", "Kỵ")
+    }
+    syn = _build_ba_tang_nam(2027, "Đinh", "Mùi", "Mệnh", fake_th, "Toàn Thư")
+    assert "((" not in syn["tang_3_nguon_co_hoc"]
+    assert "))" not in syn["tang_3_nguon_co_hoc"]
+
+
+def test_api_get_luu_nien_12_thang_happy_and_errors(monkeypatch):
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+
+    from api import tu_vi_routes
+    from engine.tu_vi import from_birth
+
+    app = FastAPI()
+    app.include_router(tu_vi_routes.router)
+    client = TestClient(app)
+
+    r = client.get(
+        "/api/tu-vi/luu-nien-12-thang",
+        params={"at": "1990-05-15T10:00:00", "gender": "nữ", "year": 2027},
+    )
+    assert r.status_code == 200, r.text
+    d = r.json()
+    assert d["schema_version"] == "tu_vi_luu_nien_12_thang.v1"
+    assert d["can_chi_nam"] == "Đinh Mùi"
+    assert d["zero_llm"] is True and d["zero_pii"] is True
+    assert len(d["van_12_thang"]) == 12
+    assert "ba_tang_nam" in d["luu_nien"]
+    assert "Nô Bộc" not in d["luu_nien"]["ba_tang_nam"]["tang_1_doi_thuong"]
+    assert "Nô Bộc" not in d["luu_nien"]["ba_tang_nam"]["tang_3_nguon_co_hoc"]
+
+    # Default year resolves to nam_am_lich_hien_tai()
+    monkeypatch.setattr(from_birth, "nam_am_lich_hien_tai", lambda: 2029)
+    r_def = client.get("/api/tu-vi/luu-nien-12-thang", params={"at": "1990-05-15T10:00:00"})
+    assert r_def.status_code == 200
+    assert r_def.json()["nam_am_lich"] == 2029
+    assert r_def.json()["can_chi_nam"] == "Kỷ Dậu"
+
+    # Bad gender / bad year / bad datetime / bad tz return clean 422 without leaking details
+    assert client.get("/api/tu-vi/luu-nien-12-thang", params={"at": "1990-05-15T10:00", "gender": "khac"}).status_code == 422
+    assert client.get("/api/tu-vi/luu-nien-12-thang", params={"at": "1990-05-15T10:00", "year": 1800}).status_code == 422
+    assert client.get("/api/tu-vi/luu-nien-12-thang", params={"at": "not-a-date"}).status_code == 422
+    r_tz = client.get("/api/tu-vi/luu-nien-12-thang", params={"at": "1990-05-15T10:00", "tz": "Invalid/No_Such_Zone"})
+    assert r_tz.status_code == 422
+    assert "Invalid/No_Such_Zone" not in r_tz.text
+    # Ensure ADR-0040 VN 1965 birth matches direct engine call (no double shift!)
+    r_65 = client.get("/api/tu-vi/luu-nien-12-thang", params={"at": "1965-05-15T10:00:00", "year": 2027})
+    assert r_65.status_code == 200
+    direct_65 = tinh_luu_nien_12_thang_tet(
+        birth_datetime_local="1965-05-15T10:00:00",
+        gender="nam",
+        nam_am_lich=2027,
+    )
+    assert r_65.json()["la_so_goc"] == direct_65["la_so_goc"]

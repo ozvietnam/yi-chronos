@@ -167,6 +167,86 @@ def tu_vi_luu_nguyet(
     return _no_boc_to_cong_su(luu_nguyet_rhythm(dt, lat, lon, year_start, year_end))
 
 
+@router.get("/luu-nien-12-thang")
+def tu_vi_luu_nien_12_thang(
+    at: str,
+    gender: str = Query("nam"),
+    year: int | None = Query(None, ge=1900, le=2100),
+    tz: str = Query("Asia/Ho_Chi_Minh"),
+    lon: float | None = Query(None, ge=-180.0, le=180.0),
+    province: str | None = Query(None),
+    tu_hoa_phai: str | None = Query(None),
+    early_zi: bool | None = Query(None),
+) -> dict[str, object]:
+    """Lưu Niên & Vận 12 Tháng Âm Lịch Đón Tết (`0-LLM`, `Zero-PII`, 3 tầng đời thường).
+
+    Gọi trực tiếp `engine.tu_vi.luu_nien_12_thang.tinh_luu_nien_12_thang_tet` (không gọi đúp
+    `doi_gio.gio_chuan` vì `cast_la_so_from_birth` -> `gio_mat_troi` đã xử lý ADR-0040).
+    """
+    from engine.tu_vi.from_birth import nam_am_lich_hien_tai
+    from engine.tu_vi.holistic_verifier import validate_birth_longitude
+    from engine.tu_vi.luu_nien_12_thang import tinh_luu_nien_12_thang_tet
+
+    at_clean = at.strip()
+    _validate_iso_datetime(at_clean, "Thời điểm sinh (at)")
+
+    g_raw = gender.strip().lower()
+    if g_raw in ("nam", "male", "m"):
+        g_norm = "nam"
+    elif g_raw in ("nữ", "nu", "female", "f"):
+        g_norm = "nữ"
+    else:
+        raise HTTPException(
+            status_code=422,
+            detail="Tham số gender chỉ nhận 'nam' hoặc 'nữ'.",
+        )
+
+    try:
+        lon_ok = validate_birth_longitude(lon)
+    except ValueError as exc:
+        raise HTTPException(
+            status_code=422,
+            detail="Tham số lon phải là số hữu hạn trong khoảng -180 đến 180.",
+        ) from exc
+
+    target_year = nam_am_lich_hien_tai() if year is None else year
+    if not (1900 <= target_year <= 2100):
+        raise HTTPException(
+            status_code=422,
+            detail="Tham số year phải nằm trong khoảng 1900 đến 2100.",
+        )
+
+    tz_clean = tz.strip() or "Asia/Ho_Chi_Minh"
+    if tz_clean.lower() not in ("asia/ho_chi_minh", "asia/saigon", "etc/gmt-7", "etc/gmt-8"):
+        from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+        try:
+            ZoneInfo(tz_clean)
+        except (ZoneInfoNotFoundError, ValueError, KeyError) as exc:
+            raise HTTPException(
+                status_code=422,
+                detail="Tham số múi giờ (tz) không hợp lệ.",
+            ) from exc
+    prov_clean = province.strip() if province and province.strip() else None
+    phai_clean = tu_hoa_phai.strip() if tu_hoa_phai and tu_hoa_phai.strip() else None
+
+    try:
+        return tinh_luu_nien_12_thang_tet(
+            birth_datetime_local=at_clean,
+            gender=g_norm,
+            nam_am_lich=target_year,
+            timezone=tz_clean,
+            birth_longitude=lon_ok,
+            birth_province=prov_clean,
+            tu_hoa_phai=phai_clean,
+            early_zi=early_zi,
+        )
+    except ValueError as exc:
+        raise HTTPException(
+            status_code=422,
+            detail="Tham số ngày giờ sinh hoặc múi giờ không hợp lệ.",
+        ) from exc
+
+
 _LVS_MODERN_MARKERS: tuple[str, ...] = ("lê văn sửu", "học thuyết âm dương", "âdnh", "quảng tây")
 _LVS_INLINE_REPLACEMENTS: tuple[tuple[str, str], ...] = (
     ("Lê Văn Sửu phê phán việc gán ngũ hành làm công cụ định mệnh/chính trị", "không nên gán ngũ hành làm công cụ định mệnh hay chính trị"),
