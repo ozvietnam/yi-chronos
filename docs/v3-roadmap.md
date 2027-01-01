@@ -14,26 +14,26 @@ The items below are **deferred to v3** — they require larger engineering effor
 
 | ID | Module | Trạng thái | Bằng chứng |
 |---|---|---|---|
-| #5 | `engine.ha_lac.loi_hao` | ✅ Xong (`384/384` PD) | PR `#1941` — chữ Hán Chu Dịch cổ + Ngô Tất Tố (1893–1954) + `loi_nay.json`, `0` Xuân Cang/NHL |
-| #12 | `engine.lien_hoa.cross` | ✅ Xong | PR `#1935` — đối chiếu chéo Đại Vận & Dụng Thần Bát Tự |
-| #13/#20 | `engine.mai_hoa.cast` | ✅ Xong | PR `#1934`, `#1948` — gieo quẻ theo giờ & 12 canh giờ chuẩn hóa |
-| #23 | `engine.lien_hoa.cross` | ✅ Xong | PR `#1935` — đối chiếu Xung/Hình/Hại với Bát Tự gốc |
+| #5 | `engine.ha_lac.loi_hao` | ✅ Xong (`384/384` PD) | PR `#1941`, `#2018`, `#2028` — ưu tiên trọn 384/384 hào Chu Dịch cổ + Ngô Tất Tố (1893–1954), 0 Xuân Cang/NHL |
+| #12 | `engine.lien_hoa.cross` | ✅ Xong | PR `#1935`, `#2007`, `#2021` — đối chiếu Đại Vận & Dụng Thần nối tới `LienHoaPanel.vue` |
+| #13/#20 | `engine.mai_hoa.cast` | ✅ Xong | PR `#1934`, `#1948`, `#2023` — mở `GET /api/mai-hoa/day-hours` & bảng 12 canh giờ `MaiHoaCastPanel.vue` |
+| #23 | `engine.lien_hoa.cross` | ✅ Xong | PR `#1935`, `#2007`, `#2021` — đối chiếu Xung/Hình/Hại nối tới `LienHoaPanel.vue` |
 | #28 | `engine.bat_tu.{thong_can,tong_cach_route}` | ✅ Xong | `thong_can.py`, `tong_cach_route.py`, `special_pattern_plain.py` (`#1482`, `#1641`, `#1863`, `#1880`) |
 
 ### 🟨 MEDIUM
 
-| ID | Module | Effort | Description |
+| ID | Module | Trạng thái | Description |
 |---|---|---|---|
-| #11 | `engine.lien_hoa.kts_chain` | 1 day | Cast KTS per hour cho hourly_fortune queries (hiện chỉ cast per event/timestamp). |
-| #14 | `engine.mai_hoa.precaster` | 1 day | Lunar mansion (Nhị thập bát tú) + Không Vong per hour. |
-| #21 | `engine.mai_hoa.hourly_fortune` | 0.5 day | Add `rationale` field cho hourly Cát/Bình/Hung (giải thích ngắn ngũ hành tương tác). |
-| #22 | `engine.lien_hoa.hourly_narrative` | 0.5 day | Same as #21 nhưng cho Liên Hoa hourly. |
+| #11 | `engine.lien_hoa.kts_chain` | Giữ ranh giới học thuật | Liên Hoa Độn Pháp dùng 2 số tâm ý `(P, T)` của người hỏi; không trộn số tính từ giờ để tránh làm mờ ranh giới với Mai Hoa. |
+| #14 | `engine.mai_hoa.cast` | ✅ Xong | PR `#2024` — tái dùng `khong_vong_cua_ngay` & `primary_xiu_dict` (Không Vong + 28 Tú) cho từng canh giờ. |
+| #21 | `engine.mai_hoa.cast` | ✅ Xong | PR `#2024` — thêm `the_dung_relation.rationale_vi` nêu rõ cặp hành Thể–Dụng (không dùng nhãn Hung/Cát). |
+| #22 | `engine.lien_hoa.cross` | ✅ Xong | PR `#2025` — thêm `dai_van_cross.ta_vs_dung_than.rationale_vi` & `khong_vong` cho Liên Hoa × Bát Tự. |
 
 ### 🟦 LOW
 
-| ID | Module | Effort | Description |
+| ID | Module | Trạng thái | Description |
 |---|---|---|---|
-| #24 | `engine.lien_hoa.hourly_breakdown` | 0.25 day | Thêm `day_pillar_shift_note` gần giờ chuyển Day Pillar. |
+| #24 | `engine.{mai_hoa.cast,lien_hoa.cross}` | ✅ Xong | PR `#2024`, `#2025` — `day_pillar_shift_note` bám `hour_branch == "Tý"` (xử lý chuẩn cả chuỗi `Z`/`+00:00`). |
 
 ## v2 Resolved Summary (2026-05-12)
 

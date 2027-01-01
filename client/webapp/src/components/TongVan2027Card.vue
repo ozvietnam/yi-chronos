@@ -5,7 +5,7 @@
  */
 import { computed, ref, watch } from "vue";
 import { loiDeHieu } from "../lib/loiDeHieu.js";
-import { muiCua } from "../lib/dongHo.js";
+import { resolvePersonTimezone } from "../lib/dongHo.js";
 
 const props = defineProps({
   birthDatetimeLocal: { type: String, default: "" },
@@ -35,12 +35,12 @@ const gioiTinh = computed(() => {
   const norm = String(props.gender || "").normalize("NFC").trim().toLowerCase();
   return ["nữ", "nu", "female", "f"].includes(norm) ? "nữ" : "nam";
 });
-const muiGio = computed(() => {
-  const tz = String(props.timezone || "").trim();
-  if (tz && tz !== "Asia/Ho_Chi_Minh") return tz;
-  return birthIso.value ? muiCua(birthIso.value) : "Asia/Ho_Chi_Minh";
-});
-const tinhSinh = computed(() => String(props.birthProvince || "").trim());
+const muiGio = computed(() =>
+  birthIso.value
+    ? resolvePersonTimezone({ timezone: props.timezone, birth_datetime_local: birthIso.value })
+    : (String(props.timezone || "").trim() || "Asia/Ho_Chi_Minh"),
+);
+const tinhSinh = computed(() => String(props.birthProvince || "").trim().slice(0, 80));
 const kinhDoSinh = computed(() => {
   const raw = props.birthLongitude;
   if (raw === null || raw === undefined || typeof raw === "boolean") return null;

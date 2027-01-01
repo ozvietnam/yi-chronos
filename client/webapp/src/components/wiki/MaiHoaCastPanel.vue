@@ -93,6 +93,8 @@ function onDayHoursToggle(ev) {
 
 watch(dayHoursDate, (nextDate, prevDate) => {
   if (nextDate === prevDate) return;
+  dayHoursReqId += 1;
+  dayHoursLoading.value = false;
   dayHoursRows.value = [];
   dayHoursLoadedKey.value = "";
   dayHoursError.value = "";

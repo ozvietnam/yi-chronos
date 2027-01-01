@@ -180,7 +180,7 @@ function resetForm() {
 }
 
 const crossCautionPlain = computed(() =>
-  String(batTuCross.value?.branch_interactions?.caution_vi || "").replaceAll("Nhật chủ", "Bản mệnh (can ngày)"),
+  String(batTuCross.value?.branch_interactions?.caution_vi || "").replace(/nhật chủ/gi, "Bản mệnh (can ngày)"),
 );
 
 function buildLienHoaShareText(st) {
