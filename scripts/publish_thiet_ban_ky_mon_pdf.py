@@ -260,6 +260,12 @@ def _clean_reader_pass(md: str) -> str:
         ln = re.sub(r"\bADR-\d+\b", "quy ước học thuật", ln)
         ln = re.sub(r"\bIron Rule #[0-9/#]+", "nguyên tắc đọc đồng dạng", ln)
         ln = re.sub(r"\b([a-z0-9_-]+)\.(?:py|json|sqlite3)\b", r"\1", ln)
+        ln = re.sub(r"(\s*)\(hậu bản vá\s+`?#\d+`?\)", r"\1(bản đã hiệu đính)", ln, flags=re.IGNORECASE)
+        ln = re.sub(r"\bBản vá\s+\*\*`?#\d+`?\*\*", "Hiệu đính", ln)
+        ln = re.sub(r"\bbản vá\s+\*\*`?#\d+`?\*\*", "hiệu đính", ln)
+        ln = re.sub(r"\bBản vá\s+`?#\d+`?", "Hiệu đính", ln)
+        ln = re.sub(r"\bbản vá\s+`?#\d+`?", "hiệu đính", ln)
+        ln = re.sub(r"\bĐợt(?=\s+\d+)", "Chặng", ln)
         cleaned_lines.append(ln)
 
     out = "\n".join(cleaned_lines)

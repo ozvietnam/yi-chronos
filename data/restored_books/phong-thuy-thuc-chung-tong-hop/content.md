@@ -57,9 +57,9 @@
 
 ## 3. Nâng Cấp Phủ Đủ 12 Tầng Bát Tự & Chiêm Sự (cổng kiểm định 12 tầng)
 
-- **Kho quy luật Bát Tự (tầng trích dẫn gốc):** bổ sung trích dẫn gốc nguyên văn chữ Hán, mã quy luật gốc, đợt trích xuất và liên kết nguồn gốc cho đủ `21` thẻ quy luật cũ + biên dịch mới trọn vẹn 12 tầng **`rule-tsuh-09`** (*Nhật Chủ – Nguyệt Lệnh Đề Cương – Trung Hòa*, `Uyên Hải Tử Bình`, `PUBLIC-DOMAIN`) → **`23` chuyên khảo / `23` thẻ** (tổng gói Bát Tự: **`24`**).
-- **Kho quy luật Chiêm Sự (tầng trích dẫn gốc):** bổ sung **`4` chuyên khảo sâu 12 tầng + AST + SVG sơ đồ hình học** đào sâu 4 quy luật lõi sẵn có (`rule-lh-02`, `rule-dich-01`, `rule-km-01`, `rule-cd-01` → `89` thẻ phủ `83` mã quy luật gốc duy nhất, `16` chuyên khảo; tổng gói Chiêm Sự: **`20` / `93` thẻ**).
-- **Cổng giữ đích:** Cổng kiểm định 12 tầng → **`ĐẠT | packs=9 | diamond=140/140 | cards=202 | schools=12/12`**.
+- **Kho quy luật Bát Tự (tầng trích dẫn gốc):** bổ sung trích dẫn gốc nguyên văn chữ Hán, mã quy luật gốc, lần đối chiếu nguồn và liên kết nguồn gốc cho đủ `21` thẻ quy luật cũ + biên dịch mới trọn vẹn 12 tầng quy luật **Nhật Chủ – Nguyệt Lệnh** (*Nhật Chủ – Nguyệt Lệnh Đề Cương – Trung Hòa*, `Uyên Hải Tử Bình`, phạm vi công cộng) → **`23` chuyên khảo / `23` thẻ** (tổng gói Bát Tự: **`24`**).
+- **Kho quy luật Chiêm Sự (tầng trích dẫn gốc):** bổ sung **`4` chuyên khảo sâu 12 tầng + cây điều kiện + SVG sơ đồ hình học** đào sâu 4 quy luật lõi sẵn có (4 quy luật Lục Hào, Mai Hoa Dịch Số, Kỳ Môn và Chu Dịch → `89` thẻ phủ `83` mã quy luật gốc duy nhất, `16` chuyên khảo; tổng gói Chiêm Sự: **`20` / `93` thẻ**).
+- **Cổng giữ đích:** Cổng kiểm định 12 tầng → **`ĐẠT (9 gói dữ liệu · 140/140 mục nền · 202 thẻ · 12/12 môn phái)`**.
 
 ## 4. Bảng Phân Loại 3 Cột
 
@@ -70,7 +70,7 @@
 
 # Chương 2 — Giải Phẫu Đại Tam Nguyên 180 Năm Phi Tinh & Nhị Ngũ Giao Gia
 
-> **Đợt 164 (`PT4–PT5`)** · Quét chính xác toàn bộ **`180` năm × `12` tháng = `2.160` bàn Phi Tinh (`17.280` ô ngoại vi)** qua đủ `9` Vận (`1864–2043`): **(1)** tỷ lệ nền chính xác của `7` cờ phương vị, phân bố *Nhị Ngũ giao gia* và mức độ chồng lấn của *Sao đương vận*; **(2)** giải mã bất đối xứng `8` cung ngoại vi (`Càn 6` Tây Bắc **`55,56%`** so với `44,44%` ở `5` cung khác) cùng `3` mốc *Nhị Ngũ giao gia* năm **Đinh Mùi `2027`** · **0 dữ liệu cá nhân** · **0 mô hình ngôn ngữ trả phí**.
+> **Chặng 164 (`PT4–PT5`)** · Quét chính xác toàn bộ **`180` năm × `12` tháng = `2.160` bàn Phi Tinh (`17.280` ô ngoại vi)** qua đủ `9` Vận (`1864–2043`): **(1)** tỷ lệ nền chính xác của `7` cờ phương vị, phân bố *Nhị Ngũ giao gia* và mức độ chồng lấn của *Sao đương vận*; **(2)** giải mã bất đối xứng `8` cung ngoại vi (`Càn 6` Tây Bắc **`55,56%`** so với `44,44%` ở `5` cung khác) cùng `3` mốc *Nhị Ngũ giao gia* năm **Đinh Mùi `2027`** · **0 dữ liệu cá nhân** · **0 mô hình ngôn ngữ trả phí**.
 
 ---
 

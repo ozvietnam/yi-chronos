@@ -141,7 +141,7 @@ def _clean_reader_pass(md: str) -> str:
             ("(`TIER_A`)", "(tầng chứng minh)"),
             ("(`TIER_C`)", "(tầng quy ước truyền thống)"),
             ("(`strata12_ratchet --strict`)", "(cổng kiểm định 12 tầng)"),
-            ("`source_quote_zh`, `source_rule_id`, `source_wave`, `primary_source_url`", "nguyên văn chữ Hán, mã quy luật gốc, đợt trích xuất và liên kết nguồn gốc"),
+            ("`source_quote_zh`, `source_rule_id`, `source_wave`, `primary_source_url`", "nguyên văn chữ Hán, mã quy luật gốc, lần đối chiếu nguồn và liên kết nguồn gốc"),
             ("`source_rule_id`", "mã quy luật gốc"),
             ("`image_schema`", "sơ đồ hình học"),
             ("tổng gói `W-STRATA-01`", "tổng gói Bát Tự"),
@@ -162,10 +162,17 @@ def _clean_reader_pass(md: str) -> str:
             ("image_schema", "sơ đồ hình học"),
             ("source_quote_zh", "nguyên văn chữ Hán"),
             ("source_rule_id", "mã quy luật gốc"),
-            ("source_wave", "đợt trích xuất"),
+            ("source_wave", "lần đối chiếu nguồn"),
             ("primary_source_url", "liên kết nguồn gốc"),
+            ("**`rule-tsuh-09`**", "quy luật **Nhật Chủ – Nguyệt Lệnh**"),
+            ("`rule-lh-02`, `rule-dich-01`, `rule-km-01`, `rule-cd-01`", "4 quy luật Lục Hào, Mai Hoa Dịch Số, Kỳ Môn và Chu Dịch"),
+            ("`PUBLIC-DOMAIN`", "phạm vi công cộng"),
+            ("PUBLIC-DOMAIN", "phạm vi công cộng"),
+            ("+ AST + SVG", "+ cây điều kiện + SVG"),
+            ("ĐẠT | packs=9 | diamond=140/140 | cards=202 | schools=12/12", "ĐẠT (9 gói dữ liệu · 140/140 mục nền · 202 thẻ · 12/12 môn phái)"),
         ):
             ln = ln.replace(_src_tok, _dst_tok)
+        ln = re.sub(r"\bĐợt(?=\s+\d+)", "Chặng", ln)
         cleaned_lines.append(ln)
 
     out = "\n".join(cleaned_lines)

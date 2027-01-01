@@ -81,6 +81,10 @@ def test_thiet_ban_ky_mon_pdf_and_manifest_clean():
         "điểm tổng hợp (điểm tổng hợp",
         "uncertain-qwen",
         "mineru-only",
+        "Đợt 163",
+        "hậu bản vá #940",
+        "Bản vá #940",
+        "#940",
     ):
         assert stale not in full, stale
         assert stale not in content_txt, stale

@@ -54,6 +54,19 @@ class SimulateRouteRequest(BaseModel):
 _ADR_REF_RE = re.compile(r"\(ADR-\d+\)")
 _ADR_INLINE_RE = re.compile(r"\btheo\s+ADR-\d+\b", re.IGNORECASE)
 _ADR_WORD_RE = re.compile(r"\bADR-\d+\b")
+_PUBLIC_DOT_STAGE_RE = re.compile(r"\bĐợt(?=\s+\d+)")
+_THE_DUNG_ENUM_VI: dict[str, str] = {
+    "THE_SINH_DUNG": "Thể sinh Dụng",
+    "DUNG_KHAC_THE": "Dụng khắc Thể",
+    "THE_KHAC_DUNG": "Thể khắc Dụng",
+    "TY_HOA": "Tỷ Hòa",
+}
+_THE_DUNG_ENUM_PAREN_RE = re.compile(
+    r" ?\((?:" + "|".join(_THE_DUNG_ENUM_VI.keys()) + r")\)"
+)
+_THE_DUNG_ENUM_WORD_RE = re.compile(
+    r"\b(?:" + "|".join(_THE_DUNG_ENUM_VI.keys()) + r")\b"
+)
 _WAVE_ID_RE = re.compile(
     r"(?<![a-zA-Z0-9-])(?:W-STRATA(?:-\d+)?|W0[1-9](?:\.\.W0[1-9])?)(?![a-zA-Z0-9-])",
     re.IGNORECASE,
@@ -285,6 +298,12 @@ def _clean_public_overview_text(text: str) -> str:
     s = _ORD_ID_RE.sub("", s)
     s = _RULE_ID_RE.sub("", s)
     s = _WAVE_ID_RE.sub("đợt biên soạn", s)
+    if "_" in s and ("THE_" in s or "DUNG_" in s or "TY_" in s):
+        if "(" in s:
+            s = _THE_DUNG_ENUM_PAREN_RE.sub("", s)
+        s = _THE_DUNG_ENUM_WORD_RE.sub(lambda m: _THE_DUNG_ENUM_VI[m.group(0)], s)
+    if "Đợt" in s:
+        s = _PUBLIC_DOT_STAGE_RE.sub("Chặng", s)
     s = _strip_editorial_parens(s)
     s = re.sub(r"`\s*`", "", s)
     s = re.sub(r"\bPUBLIC-DOMAIN\b", "tư liệu công cộng", s, flags=re.IGNORECASE)

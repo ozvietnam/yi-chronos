@@ -60,8 +60,18 @@ def test_phong_thuy_pdf_and_manifest_clean():
         "primary_source_url",
         "D_4",
         "Z_2",
+        "rule-tsuh-09",
+        "rule-lh-02",
+        "rule-dich-01",
+        "rule-km-01",
+        "rule-cd-01",
+        "PUBLIC-DOMAIN",
+        "packs=9",
+        "Đợt 164",
+        "Chăm Dưỡng",
     ):
         assert stale not in full, stale
+    assert "4 quy luật Lục Hào, Mai Hoa Dịch Số, Kỳ Môn và Chu Dịch" in full
 
     manifest = json.loads((BOOK_DIR / "manifest.json").read_text(encoding="utf-8"))
     assert manifest["public_domain"] is True
