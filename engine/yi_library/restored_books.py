@@ -1356,7 +1356,7 @@ def render_restored_book_pdf(book_id: str) -> tuple[bytes, str] | None:
     try:
         import weasyprint
     except (ImportError, OSError) as exc:
-        raise RuntimeError(f"Thiếu thư viện dựng PDF WeasyPrint trên máy chủ: {exc}") from exc
+        raise RuntimeError(f"Thiếu thư viện dựng PDF WeasyPrint trên máy chủ ({type(exc).__name__}).") from exc
 
     lock = globals().setdefault("_RESTORED_PDF_LOCK", threading.Lock())
     with lock:
@@ -1367,7 +1367,7 @@ def render_restored_book_pdf(book_id: str) -> tuple[bytes, str] | None:
         try:
             pdf_bytes = bytes(weasyprint.HTML(string=html_doc, url_fetcher=_blocked_pdf_url_fetcher).write_pdf())
         except (OSError, RuntimeError, ValueError) as exc:
-            raise RuntimeError(f"Không thể kết xuất PDF bằng WeasyPrint: {exc}") from exc
+            raise RuntimeError(f"Không thể kết xuất PDF bằng WeasyPrint ({type(exc).__name__}).") from exc
 
         if not pdf_bytes.startswith(b"%PDF-"):
             raise RuntimeError("Kết quả xuất PDF không hợp lệ.")

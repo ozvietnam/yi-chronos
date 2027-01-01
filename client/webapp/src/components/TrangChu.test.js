@@ -120,8 +120,12 @@ describe("TrangChu", () => {
     await dien();
     const dem = thanGoi("/api/buoc");
     expect(dem.map((x) => x.buoc)).toEqual(["xem_la_so", "thay_la_so"]);
-    dem.forEach((x) => expect(Object.keys(x).sort()).toEqual(["buoc", "may", "nguon", "phien"]));
-    expect(goi.filter((g) => g.url.includes("/api/buoc")).map((g) => g.body).join()).not.toMatch(/1990|nữ|Bạn/);
+    dem.forEach((x) => {
+      expect(Object.keys(x).sort()).toEqual(["buoc", "may", "nguon", "phien"]);
+      expect(x.phien).toMatch(/^[0-9a-f]{16}$/);
+    });
+    const khongPhien = dem.map(({ phien: _p, ...rest }) => rest);
+    expect(JSON.stringify(khongPhien)).not.toMatch(/1990|nữ|Bạn/);
   });
 
   it("chọn giờ ở Tìm lại giờ sinh → ô ngày sinh được điền sẵn, chưa tự xem, chưa tự lưu", async () => {
