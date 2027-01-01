@@ -252,7 +252,8 @@
     {"cung": "phu_the", "y": "nên cưới muộn, hoặc duyên đến muộn", "bac": "suy", "ly": "bị giữ lại trong kho nên duyên ra chậm", "khi": "khi đi cùng Thiên Phủ", "dk": "co:thien_phu", "cap": "thien_phu"},
     {"cung": "phu_the", "y": "nên cưới muộn, hoặc duyên đến muộn", "bac": "suy", "ly": "sức bị nén đi với ông tướng quen một mình, nên chưa chịu buộc vào ai sớm", "khi": "khi đi cùng Thất Sát", "dk": "co:that_sat", "cap": "that_sat"},
     {"cung": "tu_tuc", "y": "con sau này có tiếng, có nghề", "bac": "suy", "ly": "sức bị nén mà có kho giữ thì để dành được, về sau thành việc", "khi": "khi đi cùng Thiên Phủ", "dk": "co:thien_phu", "cap": "thien_phu"},
-    {"cung": "tu_tuc", "y": "con sau này có tiếng, có nghề", "bac": "suy", "ly": "sức bị nén được con dấu đặt vào khuôn phép thì thành uy", "khi": "khi đi cùng Thiên Tướng", "dk": "co:thien_tuong", "cap": "thien_tuong"}
+    {"cung": "tu_tuc", "y": "con sau này có tiếng, có nghề", "bac": "suy", "ly": "sức bị nén được con dấu đặt vào khuôn phép thì thành uy", "khi": "khi đi cùng Thiên Tướng", "dk": "co:thien_tuong", "cap": "thien_tuong"},
+    {"cung": "tai_bach", "y": "giữ được tiền, tích lũy dần", "bac": "suy", "ly": "sức nén giữ lại mà đi cùng kho chứa vững (không hội Vũ Khúc, Phá Quân) thì tiền giữ được, tích dần", "khi": "khi đi cùng Thiên Phủ", "dk": "co:thien_phu", "cap": "thien_phu"}
    ],
    "hanh": "Hỏa",
    "dau": "Bắc"
@@ -429,7 +430,8 @@
     {"cung": "tat_ach", "y": "đường trong máu, phù thũng", "bac": "suy", "theo": "hanh", "ly": "y học cổ truyền xếp nước trong người vào hành Thủy; nước ứ lại thì phù"},
     {"cung": "tat_ach", "y": "thận, bàng quang, tiết niệu", "bac": "suy", "theo": "hanh", "ly": "y học cổ truyền xếp thận, bàng quang vào hành Thủy"},
     {"cung": "phu_the", "y": "nên cưới muộn, hoặc duyên đến muộn", "bac": "suy", "ly": "đối diện Thiên Tướng lúc nào cũng là Phá Quân, sao phá cũ đổi mới; đứng một mình thì phải đối mặt với nó, nên duyên chậm", "khi": "khi Thiên Tướng đứng một mình", "dk": "don"},
-    {"cung": "tat_ach", "y": "tay chân, xương khớp, thương tích", "bac": "suy", "ly": "con dấu gặp cái gây tổn thương", "khi": "khi gặp Kình Dương", "dk": "hoi:kinh_duong", "cap": "kinh_duong"}
+    {"cung": "tat_ach", "y": "tay chân, xương khớp, thương tích", "bac": "suy", "ly": "con dấu gặp cái gây tổn thương", "khi": "khi gặp Kình Dương", "dk": "hoi:kinh_duong", "cap": "kinh_duong"},
+    {"cung": "phu_the", "y": "người bạn đời có ngoại hình", "bac": "suy", "ly": "con dấu ngay ngắn, đúng phép đặt vào cung vợ chồng thì tả người kia gọn gàng, ưa nhìn"}
    ],
    "hanh": "Thủy",
    "dau": "Nam"
@@ -500,7 +502,8 @@
     {"cung": "phu_the", "y": "nên cưới muộn, hoặc duyên đến muộn", "bac": "suy", "ly": "ông tướng đứng trước vua thì việc lớn đi trước, việc nhà đi sau", "khi": "khi Thất Sát đứng một mình, đối diện Tử Vi", "dk": "don doi:tu_vi", "cap": "tu_vi"},
     {"cung": "phuc_duc", "y": "sống thảnh thơi, biết hưởng", "bac": "suy", "ly": "ông tướng có vua ở trước mặt thì không phải lo một mình", "khi": "khi Thất Sát đứng một mình, đối diện Tử Vi", "dk": "don doi:tu_vi", "cap": "tu_vi"},
     {"cung": "thien_di", "y": "ra ngoài có người giúp", "bac": "suy", "ly": "ra ngoài mà trước mặt là vua thì có người trên dùng", "khi": "khi Thất Sát đứng một mình, đối diện Tử Vi", "dk": "don doi:tu_vi", "cap": "tu_vi"},
-    {"cung": "thien_di", "y": "ra ngoài có người giúp", "bac": "suy", "ly": "ra ngoài mà đi cạnh vua thì được trọng", "khi": "khi đi cùng Tử Vi", "dk": "co:tu_vi", "cap": "tu_vi"}
+    {"cung": "thien_di", "y": "ra ngoài có người giúp", "bac": "suy", "ly": "ra ngoài mà đi cạnh vua thì được trọng", "khi": "khi đi cùng Tử Vi", "dk": "co:tu_vi", "cap": "tu_vi"},
+    {"cung": "tu_tuc", "y": "có con muộn", "bac": "suy", "ly": "ông tướng đặt việc lớn trước, lại mang nét cô độc nên chuyện con cái thường đi chậm"}
    ],
    "hanh": "Kim",
    "dau": "Nam"
@@ -574,7 +577,8 @@
     {"cung": "quan_loc", "y": "có chức quyền, được trọng", "bac": "sach", "loi": "Ở Quan Lộc thì được chầu mặt vua mà cầm chính sự", "trang": 36},
     {"cung": "quan_loc", "y": "dễ lên vị trí quản lý", "bac": "sach", "loi": "Ở Quan Lộc thì được chầu mặt vua mà cầm chính sự", "trang": 36},
     {"cung": "thien_di", "y": "ra ngoài có người giúp", "bac": "suy", "ly": "lời hay văn đẹp đặt vào cung đi lại thì giao thiệp êm, ra ngoài dễ có người đỡ"},
-    {"cung": "phu_the", "y": "vợ chồng hòa thuận", "bac": "suy", "ly": "lời hay văn đẹp đặt vào cung vợ chồng thì nói năng êm ái, dễ hòa"}
+    {"cung": "phu_the", "y": "vợ chồng hòa thuận", "bac": "suy", "ly": "lời hay văn đẹp đặt vào cung vợ chồng thì nói năng êm ái, dễ hòa"},
+    {"cung": "phu_the", "y": "người bạn đời có ngoại hình", "bac": "suy", "ly": "lời hay văn đẹp đặt vào cung vợ chồng thì người kia dễ mang nét nho nhã, ưa nhìn"}
    ]
   },
   "ta_phu": {
@@ -872,7 +876,6 @@
    {"sao": "liem_trinh", "cung": "huynh_de", "y": "ít anh chị em", "vi": "so_dem"},
    {"sao": "liem_trinh", "cung": "phu_the", "y": "lứa đôi bền lâu", "vi": "nguoc"},
    {"sao": "liem_trinh", "cung": "phuc_duc", "y": "sống thảnh thơi, biết hưởng", "vi": "nguoc"},
-   {"sao": "liem_trinh", "cung": "tai_bach", "y": "giữ được tiền, tích lũy dần", "vi": "nguoc"},
    {"sao": "liem_trinh", "cung": "tat_ach", "y": "tay chân, xương khớp, thương tích", "vi": "chua_ro"},
    {"sao": "liem_trinh", "cung": "thien_di", "y": "ra ngoài có người giúp", "vi": "chua_ro"},
    {"sao": "liem_trinh", "cung": "tu_tuc", "y": "ít con", "vi": "so_dem"},
@@ -896,7 +899,6 @@
    {"sao": "tham_lang", "cung": "tu_tuc", "y": "đông con (từ ba người)", "vi": "so_dem"},
    {"sao": "that_sat", "cung": "menh", "y": "thích giúp người", "vi": "chua_ro"},
    {"sao": "that_sat", "cung": "phu_mau", "y": "gần gũi, được cha mẹ lo cho", "vi": "nguoc"},
-   {"sao": "that_sat", "cung": "tu_tuc", "y": "có con muộn", "vi": "chua_ro"},
    {"sao": "that_sat", "cung": "tu_tuc", "y": "đông con (từ ba người)", "vi": "so_dem"},
    {"sao": "thien_co", "cung": "dien_trach", "y": "có nhà đất, được thừa hưởng hoặc tự mua", "vi": "nguoc"},
    {"sao": "thien_co", "cung": "phu_mau", "y": "khó gần hoặc xa cha mẹ sớm", "vi": "nguoc"},
@@ -927,7 +929,6 @@
    {"sao": "thien_phu", "cung": "tai_bach", "y": "tiền vào rồi ra, khó giữ", "vi": "nguoc"},
    {"sao": "thien_tuong", "cung": "huynh_de", "y": "ít anh chị em", "vi": "so_dem"},
    {"sao": "thien_tuong", "cung": "phu_mau", "y": "khó gần hoặc xa cha mẹ sớm", "vi": "nguoc"},
-   {"sao": "thien_tuong", "cung": "phu_the", "y": "người bạn đời có ngoại hình", "vi": "chua_ro"},
    {"sao": "thien_tuong", "cung": "quan_loc", "y": "công danh trắc trở, lên xuống", "vi": "nguoc"},
    {"sao": "thien_tuong", "cung": "tat_ach", "y": "da, mụn nhọt, dị ứng", "vi": "di_kem"},
    {"sao": "tu_vi", "cung": "phu_mau", "y": "gần gũi, được cha mẹ lo cho", "vi": "nguoc"},
@@ -935,7 +936,6 @@
    {"sao": "tu_vi", "cung": "tu_tuc", "y": "nghiêng về con trai", "vi": "di_kem"},
    {"sao": "tu_vi", "cung": "tu_tuc", "y": "ít con", "vi": "so_dem"},
    {"sao": "tu_vi", "cung": "tu_tuc", "y": "đông con (từ ba người)", "vi": "so_dem"},
-   {"sao": "van_khuc", "cung": "phu_the", "y": "người bạn đời có ngoại hình", "vi": "chua_ro"},
    {"sao": "vu_khuc", "cung": "dien_trach", "y": "nhà cửa hay đổi, khó giữ", "vi": "nguoc"},
    {"sao": "vu_khuc", "cung": "tu_tuc", "y": "có con riêng, con nuôi hoặc con hai dòng", "vi": "di_kem"}
   ],

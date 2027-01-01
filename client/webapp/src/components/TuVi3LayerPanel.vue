@@ -343,6 +343,9 @@
         </div><!-- /v-show showAtoms -->
       </section>
 
+      <!-- Chân dung xuyên suốt 4 cặp trục đời sống (mặc định đóng — decisions/0053, 0054) -->
+      <CapTrucPanel :birth-datetime-local="birthDatetimeLocal" :timezone="timezone" :gender="gender" />
+
       <!-- 6 quy luật gốc (5 tầng đời thường, mặc định đóng — decisions/0052) -->
       <DinhLyGocPanel />
 
@@ -359,6 +362,7 @@ import { ref, computed, onMounted, watch } from 'vue'
 import { renderMarkdown, escapeHtml } from '../utils/tuviMarkdown.js'  // XSS-safe (escape-first)
 import MuoiHaiCung from './MuoiHaiCung.vue'
 import DinhLyGocPanel from './DinhLyGocPanel.vue'
+import CapTrucPanel from './CapTrucPanel.vue'
 import { kemTuHoaPhai, phaiTuHoa, tenPhaiDangChon } from '../composables/useTuHoaPhai.js'
 import { kemMui, muiCua } from '../lib/dongHo.js'
 

@@ -685,6 +685,41 @@ def test_decisions_0054_imagery_and_0053_depth_fields():
     last = _attach_plain_tiers(cases[-1])
     assert "cảnh giác cao" in last["plain_depth"]["inner_mirror_vi"].lower()
     assert "05/01/2027" in last["plain_depth"]["action_window_vi"]
-    assert "bước kiểm chứng nhỏ" in last["plain_depth"]["action_window_vi"].lower()
+    assert "chưa có tín hiệu thúc ép" in last["plain_depth"]["action_window_vi"].lower()
+
+    # Kiểm nối trực tiếp Kỳ Môn + Hà Lạc + edge types (float inf, string "false", dict date)
+    km_hl = _attach_plain_tiers({
+        "overview": {
+            "dominant_tempo_vi": "Nhịp bồi dưỡng",
+            "axes_active": ["t_0", "t_query"],
+            "concordance_tied": "false",
+            "nhan_tuong_doi_chieu_15s": {"mot_cau_doi_chieu_15s": "Nền máy chủ."},
+        },
+        "auspicious_windows": [{"date": {"y": 2027}}],
+        "school_details": {
+            "bat_tu": {"adr0042_extreme": "false", "direction": "can_boi_duong"},
+            "tu_vi": {"sat_count_at_menh": float("inf"), "direction": "can_boi_duong"},
+            "ha_lac": {"menh_hop_cach": "khong_hop_cach"},
+            "ky_mon": {"cach_cuc_count": 2},
+        },
+    })
+    assert "thủy điện cao áp" not in km_hl["plain_overview"]["imagery_vi"].lower()
+    assert "pin" in km_hl["plain_overview"]["imagery_vi"].lower()
+    assert "hai bản đồ song song" not in km_hl["plain_overview"]["imagery_vi"].lower()
+    assert "khác biệt nhẹ" not in km_hl["plain_overview"]["tension_vi"].lower()
+    assert "máy chủ" not in km_hl["overview"]["nhan_tuong_doi_chieu_15s"]["mot_cau_doi_chieu_15s"].lower()
+    assert "áp lực lặp lại" in km_hl["plain_depth"]["inner_mirror_vi"].lower()
+    assert "mặt thuận lẫn vướng mắc" in km_hl["plain_depth"]["action_window_vi"].lower()
+    assert "lệch pha" in km_hl["plain_depth"]["action_window_vi"].lower()
+    assert "{" not in km_hl["plain_depth"]["action_window_vi"]
+
+    # Kiểm các grade thật của menh_hop_cach (khanh_tuong, phu_quy, trung_binh)
+    for grade, needle in (
+        ("khanh_tuong", "độ gắn kết cao"),
+        ("phu_quy", "độ gắn kết cao"),
+        ("trung_binh", "cân đối vừa phải"),
+    ):
+        g_out = _attach_plain_tiers({"overview": {"dominant_tempo_vi": "Nhịp cân bằng"}, "school_details": {"ha_lac": {"menh_hop_cach": grade}}})
+        assert needle in g_out["plain_depth"]["action_window_vi"].lower()
 
 

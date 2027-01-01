@@ -1724,3 +1724,23 @@ def tu_vi_dinh_ly_goc() -> dict[str, object]:
         "khuon_5_tang": list(KHUON_5_TANG),
         "dinh_ly": doc_dinh_ly_goc(),
     }
+
+
+@router.post("/cap-truc")
+def tu_vi_cap_truc(req: _AnalyzeRequest, request: Request) -> dict[str, object]:
+    """Tổng hợp chân dung thống nhất qua 4 cặp trục đời thường + hình tượng hiện đại 2027 (`decisions/0053`, `0054`).
+
+    Thuần tính toán tất định, không gọi AI, không lưu dữ liệu cá nhân.
+    """
+    from engine.tinh_hoa.cap_truc import tong_hop_cap_truc
+    from engine.tu_vi.analyzer import TuViAnalyzer
+    from engine.tu_vi.tu_hoa_phai import chuan_phai
+
+    person = _resolve_person_from_request(req, request)
+    try:
+        person.tu_hoa_phai = chuan_phai(req.tu_hoa_phai)
+    except ValueError as e:
+        logger.warning("tu_vi cap_truc tu_hoa_phai loi dau vao: %s", str(e)[:200])
+        raise HTTPException(422, "Phái Tứ Hóa không hợp lệ.")
+    la_so = TuViAnalyzer(person).la_so
+    return tong_hop_cap_truc(la_so)

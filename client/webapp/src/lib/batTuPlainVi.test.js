@@ -77,10 +77,12 @@ describe("batTuPlainVi (ADR-0052 Tầng 1 đời thường)", () => {
     expect(joined).not.toMatch(/giàu sang|nghèo khổ|đại phú|yểu mệnh|phát tài/i);
   });
 
-  it("plainBalanceLine mô tả trung tính cho vùng giữa, vượng, nhược và bỏ qua NaN", () => {
-    expect(plainBalanceLine({ khoang_giua: true, ty_le_phe_minh: 50.3 })).toContain("50,3%");
-    expect(plainBalanceLine({ strength_tag: "strong", ty_le_phe_minh: 62.0 })).toContain("62,0%");
-    expect(plainBalanceLine({ strength_tag: "weak", ty_le_phe_minh: 28.5 })).toContain("28,5%");
+  it("plainBalanceLine mô tả trung tính cho vùng giữa, vượng, nhược, kẹp biên [0,100] và bỏ qua NaN", () => {
+    expect(plainBalanceLine({ khoang_giua: true, ty_le_phe_minh: 50.3 })).toContain("khoảng 50%");
+    expect(plainBalanceLine({ strength_tag: "strong", ty_le_phe_minh: 62.0 })).toContain("khoảng 62%");
+    expect(plainBalanceLine({ strength_tag: "weak", ty_le_phe_minh: 28.5 })).toContain("khoảng 29%");
+    expect(plainBalanceLine({ strength_tag: "weak", ty_le_phe_minh: -5 })).toContain("khoảng 0%");
+    expect(plainBalanceLine({ strength_tag: "strong", ty_le_phe_minh: 105 })).toContain("khoảng 100%");
     expect(plainBalanceLine({ ty_le_phe_minh: Number.NaN })).toBe("");
   });
 });

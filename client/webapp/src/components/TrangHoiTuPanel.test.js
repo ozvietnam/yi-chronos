@@ -406,4 +406,31 @@ it("decisions/0054 & 0053 Vòng 2: hiện thẻ 'Hình ảnh dễ liên tưởng
   for (const bad of ["hàn nho", "tể phụ", "bách quan", "triều củng", "thê thiếp", "quan phủ", "kiêu thần", "dụng thần", "máy chủ", "%"]) {
     expect(tier1Text).not.toContain(bad);
   }
+  app.unmount();
+  host.remove();
+
+  // Kiểm nối nhan_tuong_doi_chieu_15s (#1372) & an toàn khi axes_active / date kiểu lạ
+  vi.stubGlobal("fetch", vi.fn(() => tra({
+    ...MOCK_REPORT,
+    overview: {
+      ...MOCK_REPORT.overview,
+      axes_active: { invalid: true },
+      concordance_tied: true,
+      nhan_tuong_doi_chieu_15s: {
+        tieu_de_15s: "Đối chiếu hôm nay với nền ban đầu",
+        nhan_trang_thai_vi: "Đang làm sáng rõ",
+        mot_cau_doi_chieu_15s: "Ánh mắt và giọng nói hôm nay giữ nhịp vững.",
+        mot_viec_hom_nay_vi: "Ngủ sớm hơn nửa tiếng tối nay.",
+      },
+    },
+    auspicious_windows: [{ date: { y: 2027 } }],
+    school_details: { bat_tu: { adr0042_extreme: true } },
+  })));
+  await mountPanel();
+  const bridge = host.querySelector('[data-test="ht-nt-bridge"]');
+  expect(bridge).not.toBeNull();
+  expect(bridge.textContent).toContain("Ánh mắt và giọng nói hôm nay giữ nhịp vững.");
+  expect(host.querySelector('[data-test="ht-imagery-card"]').textContent).toContain("thủy điện cao áp");
+  expect(host.querySelector('[data-test="ht-imagery-card"]').textContent).toContain("hai bản đồ song song");
+  expect(host.textContent).not.toContain("[object Object]");
 });
