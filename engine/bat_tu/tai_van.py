@@ -10,6 +10,7 @@ sổ `so_doi_song`, chỉ hiện khi lá có đúng điều kiện. Máy không 
 from __future__ import annotations
 
 from .constants import BRANCH_ELEMENT, STEM_ELEMENT
+from .ngu_hanh_plain import ngu_hanh_plain_pair
 from .so_doi_song import (LOI_VAN_DUNG_KY, SACH, TAI, TEN_TRU, TRANG_VAN_DUNG_KY, BoiCanh, goi_muc)
 from .thap_than import thap_than_of
 
@@ -42,6 +43,7 @@ def _ban_do_tai(b: BoiCanh, pillars: dict) -> dict:
         return ", ".join(x["mo_ta"] for x in ds) if ds else "không có"
     return {
         "hanh_tai": b.hanh_nhom["tai"],
+        "hanh_tai_plain": ngu_hanh_plain_pair(b.hanh_nhom["tai"]),
         "chinh_tai_positions": chinh, "thien_tai_positions": thien,
         "total_chinh_tai": len(chinh), "total_thien_tai": len(thien), "total_count": len(chinh) + len(thien),
         "narrative": (f"Can ngày {b.nc} thuộc {b.hanh_nc}; hành bị nó khắc là {b.hanh_nhom['tai']}, tức tài. "
