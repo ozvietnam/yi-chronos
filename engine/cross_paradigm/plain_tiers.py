@@ -254,165 +254,450 @@ def attach_plain_tiers(out: dict[str, Any]) -> dict[str, Any]:
             f"để mở thêm góc soi thời điểm hành động.{hl_clause}{day_clause}"
         )
 
-    # ── [378-BARNUM-01] Cá nhân hóa Tầng 1 theo dữ kiện thật từng lá số (Jaccard 4-gram < 0.45) ──
+    # ── [378-BARNUM-01] V2: Cá nhân hóa đa trục (>= 2 dữ kiện thật/trường, gồm cả imagery_vi & số chủ 11/22) ──
+    _VALID_BRANCHES = frozenset({"Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"})
+    _BRANCH_LIST = ("Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi")
+
+    def _clean_token(val: Any) -> str:
+        s = str(val or "").strip()
+        if not s or "?" in s:
+            return ""
+        return s
+
     _py_theme = {
-        1: ("mở nhịp mới và tự chủ", "khởi động một mục tiêu mới gọn rõ"),
-        2: ("hợp tác chậm rãi và lắng nghe", "ưu tiên phối hợp ăn ý thay vì tự làm một mình"),
-        3: ("trình bày ý tưởng và kết nối", "viết rõ đề xuất, chia sẻ sớm để nhận góp ý"),
-        4: ("xếp lại nề nếp và quy trình", "dựng thói quen đều và chuẩn hóa từng bước"),
-        5: ("linh hoạt thử nghiệm có giới hạn", "thử cái mới ở quy mô nhỏ trước khi mở rộng"),
-        6: ("chăm lo gia đình và trách nhiệm gần", "giữ cam kết rõ với người thân và cộng sự ruột"),
-        7: ("đào sâu học hỏi và rà kỹ số liệu", "dành giờ yên tĩnh kiểm chứng trước khi quyết"),
-        8: ("gọn việc và quản trị nguồn lực", "chốt sổ rõ ràng, đo hiệu quả trước khi đầu tư thêm"),
-        9: ("khép việc dở và dọn nhẹ đầu óc", "hoàn tất các cam kết cũ để nhẹ gánh bước tiếp"),
+        1: ("mở nhịp mới", "khởi động một mục tiêu rõ nét"),
+        2: ("phối hợp chậm rãi", "ưu tiên lắng nghe và đồng bộ"),
+        3: ("trình bày ý tưởng", "viết rõ đề xuất để nhận góp ý sớm"),
+        4: ("dựng nề nếp bền", "chuẩn hóa quy trình từng bước"),
+        5: ("thử nghiệm gọn nhẹ", "đổi mới ở quy mô nhỏ có giới hạn"),
+        6: ("chăm lo vòng gần", "giữ trọn cam kết với người thân"),
+        7: ("đào sâu học hỏi", "rà kỹ dữ kiện trước khi chốt"),
+        8: ("quản trị nguồn lực", "đo hiệu quả trước khi mở rộng"),
+        9: ("khép gọn việc dở", "dọn nhẹ cam kết cũ để sang chặng mới"),
     }
     _el_finance = {
-        "Kim": "chuẩn hóa quy tắc chi tiêu và chốt trần rõ ràng",
-        "Mộc": "nuôi dần các nguồn thu bền và học thêm kỹ năng sinh lời",
-        "Thủy": "giữ dòng tiền linh hoạt và tránh kẹt vốn ở một chỗ",
-        "Hỏa": "chặn quyết định mua bán vội theo hứng nhất thời",
-        "Thổ": "tích lũy đều từng khoản nhỏ vào nơi an toàn, dễ kiểm",
+        "Kim": "chốt trần chi tiêu rõ ràng",
+        "Mộc": "nuôi dần nguồn thu bền qua kỹ năng thực",
+        "Thủy": "giữ dòng tiền linh hoạt, tránh kẹt vốn",
+        "Hỏa": "chặn mua sắm vội theo hứng nhất thời",
+        "Thổ": "tích lũy đều vào nơi an toàn, dễ kiểm soát",
     }
-    _el_care = {
-        "Kim": "giữ ẩm cổ họng, tập thở sâu và tránh không khí quá khô nóng",
-        "Mộc": "thư giãn mắt định kỳ, vận động giãn cơ và tránh thức khuya dồn căng",
-        "Thủy": "giữ ấm lưng bàn chân, uống đủ nước ấm và ngủ đều giấc",
-        "Hỏa": "hạ nhịp vào buổi tối, bớt đồ cay nóng và nghỉ ngắn giữa ngày",
-        "Thổ": "ăn đúng bữa, tránh để bụng quá đói hay quá no và đi bộ nhẹ sau ăn",
+    _el_care_pair: dict[str, tuple[str, str]] = {
+        "Kim": ("giữ ẩm họng và tập thở sâu", "giữ ấm vùng cổ và hít thở chậm đều"),
+        "Mộc": ("thư giãn mắt và giãn cơ vai gáy", "nghỉ mắt định kỳ và kéo giãn vùng lưng trên"),
+        "Thủy": ("giữ ấm bàn chân và uống đủ nước ấm", "giữ ấm lưng dưới và uống nước rải đều"),
+        "Hỏa": ("hạ nhịp buổi tối và bớt đồ cay nóng", "giảm kích thích chiều muộn để dễ vào giấc"),
+        "Thổ": ("ăn đúng bữa và đi bộ nhẹ sau ăn", "giữ giờ ăn ổn định và vận động nhẹ nhàng"),
     }
     _cung_dir = {
-        "Khảm": "Đông Nam hoặc Chính Đông — hợp bàn quay ra chỗ thoáng, tránh gió lùa thẳng lưng",
-        "Ly": "Chính Đông hoặc Đông Nam — ưu tiên ánh sáng dịu buổi sáng để giữ đầu óc tỉnh táo",
-        "Chấn": "Chính Nam hoặc Chính Bắc — hợp góc ngồi chắc lưng, bàn gọn để dễ chốt việc khó",
-        "Tốn": "Chính Bắc hoặc Chính Nam — chọn nơi yên tiếng ồn để làm sâu từng đầu việc",
-        "Càn": "Tây Bắc hoặc Tây Nam — tránh xếp quá nhiều đồ trước mặt gây rối tầm mắt",
-        "Khôn": "Đông Bắc hoặc Chính Tây — hợp không gian ấm áp, dời họp quan trọng sang sáng sớm",
-        "Cấn": "Tây Nam hoặc Tây Bắc — giữ lối đi thông thoáng quanh bàn làm việc để bớt ì",
-        "Đoài": "Tây Bắc hoặc Đông Bắc — ưu tiên chỗ đủ sáng chiều và tắt bớt đèn gắt ban đêm",
+        "Khảm": "quay mặt hướng Đông Nam hoặc Chính Đông, tránh gió lùa thẳng lưng",
+        "Ly": "đón sáng dịu buổi sáng từ hướng Chính Đông hoặc Đông Nam",
+        "Chấn": "tựa lưng vững, hướng Chính Nam hoặc Chính Bắc để dễ chốt việc khó",
+        "Tốn": "ngồi nơi yên tĩnh hướng Chính Bắc hoặc Chính Nam khi làm việc sâu",
+        "Càn": "giữ thoáng mặt bàn hướng Tây Bắc hoặc Tây Nam",
+        "Khôn": "ưu tiên góc ấm áp hướng Đông Bắc hoặc Chính Tây",
+        "Cấn": "giữ lối đi thông thoáng hướng Tây Nam hoặc Tây Bắc",
+        "Đoài": "giảm đèn gắt ban đêm, ưu tiên hướng Tây Bắc hoặc Đông Bắc",
     }
     _branch_rel = {
-        "Tý": "mở lời sớm khi còn nhẹ, tránh giữ kín tới lúc mỏi lòng",
-        "Sửu": "giữ nhịp hẹn đều và nói thẳng phần mình lo thay vì chịu đựng im",
-        "Dần": "giảm bớt giọng thúc giục, chừa khoảng cho người kia tự sắp xếp",
-        "Mão": "nói rõ ranh giới nhẹ nhàng để khỏi gật đầu chiều theo rồi bức xúc",
-        "Thìn": "hỏi lại ý người đối diện trước khi chốt chung cho cả hai bên",
-        "Tỵ": "bớt suy đoán sâu khi thiếu dữ kiện, hỏi trực tiếp một câu ngắn",
-        "Ngọ": "hạ nhịp giọng lúc đang hăng say để câu nói dễ vào tai hơn",
-        "Mùi": "nói rõ điều mình cần giúp thay vì chờ người thân tự nhận ra",
-        "Thân": "giữ lời hứa nhỏ đều đặn quan trọng hơn giải thích dài dòng",
-        "Dậu": "tách góp ý công việc khỏi tình cảm để câu nói bớt sắc cạnh",
-        "Tuất": "kiểm chứng lại kỳ vọng hai bên trước khi gánh trách nhiệm chung",
-        "Hợi": "chọn giờ cả hai rảnh thật sự để trò chuyện thay vì trao đổi vội",
+        "Tý": "mở lời sớm khi lòng còn nhẹ",
+        "Sửu": "giữ lịch hẹn đều và nói thẳng nỗi lo",
+        "Dần": "nới giọng thúc giục, để người kia chủ động",
+        "Mão": "đặt ranh giới mềm trước khi nhận lời",
+        "Thìn": "hỏi lại kỳ vọng đối phương trước khi chốt chung",
+        "Tỵ": "bớt đoán ngầm, hỏi thẳng một câu ngắn",
+        "Ngọ": "hạ nhịp giọng lúc đang hăng say",
+        "Mùi": "nói rõ điều cần giúp thay vì chờ ai tự hiểu",
+        "Thân": "giữ trọn lời hứa nhỏ hơn là giải thích dài",
+        "Dậu": "tách góp ý công việc khỏi sắc thái riêng",
+        "Tuất": "rà lại thỏa thuận chung trước khi gánh thêm",
+        "Hợi": "chọn giờ rảnh thật sự để trò chuyện sâu",
+    }
+    _branch_rhythm = {
+        "Tý": "gọn danh sách còn đúng đầu việc thiết yếu",
+        "Sửu": "giữ nhịp chậm rãi, không ép tiến độ dồn",
+        "Dần": "chia chặng khởi động ngắn để tránh đốt sức",
+        "Mão": "đọc kỹ ngữ cảnh trước khi phản hồi nhanh",
+        "Thìn": "chốt ranh giới trách nhiệm rõ ngay từ đầu",
+        "Tỵ": "tập trung làm dứt điểm thay vì nhảy nhiều việc",
+        "Ngọ": "xen nghỉ ngắn giữa các khung giờ cao điểm",
+        "Mùi": "trao đổi cụ thể bằng đầu mục ngắn gọn",
+        "Thân": "ưu tiên độ chính xác trước tốc độ",
+        "Dậu": "cắt bớt trao đổi lan man cuối buổi",
+        "Tuất": "rà lại điểm dự phòng trước khi chốt lịch",
+        "Hợi": "để khoảng đệm nghỉ thật giữa hai chặng việc",
     }
     _hour_care = {
-        "Tý": "ngủ trước khuya, tránh xem màn hình sát giờ nghỉ",
-        "Sửu": "dành nhịp giãn vai gáy và giữ ấm vùng bụng dưới",
-        "Dần": "ăn sáng đủ chất và vươn vai nhẹ lúc mới dậy",
-        "Mão": "uống ly nước ấm đầu ngày và tránh bỏ bữa sáng",
-        "Thìn": "bớt đồ dầu mỡ buổi trưa để giữ đầu óc nhẹ nhàng",
-        "Tỵ": "nghỉ mắt năm phút mỗi giờ làm việc sát máy tính",
-        "Ngọ": "chợp mắt ngắn giữa trưa thay vì nạp thêm trà đặc",
-        "Mùi": "bổ sung rau xanh bữa tối và tránh ăn muộn",
-        "Thân": "đứng dậy đi lại nhẹ cuối chiều để giải tỏa căng thẳng",
-        "Dậu": "hạ ánh sáng phòng và giảm việc gấp sau bữa tối",
-        "Tuất": "tập thở chậm vài nhịp trước khi nằm xuống ngủ",
-        "Hợi": "giữ giờ tắt đèn ổn định và hạn chế thức bù cuối tuần",
+        "Tý": "ngủ trước khuya, tránh màn hình sát giờ nghỉ",
+        "Sửu": "giãn vai gáy và giữ ấm vùng bụng dưới",
+        "Dần": "ăn sáng đủ chất và vươn vai lúc mới dậy",
+        "Mão": "uống ly nước ấm đầu ngày",
+        "Thìn": "bớt đồ dầu mỡ buổi trưa",
+        "Tỵ": "nghỉ mắt năm phút mỗi giờ làm máy tính",
+        "Ngọ": "chợp mắt ngắn giữa trưa thay trà đặc",
+        "Mùi": "bổ sung rau xanh bữa tối, tránh ăn muộn",
+        "Thân": "đi lại nhẹ cuối chiều để xả căng",
+        "Dậu": "hạ ánh sáng phòng sau bữa tối",
+        "Tuất": "tập thở chậm vài nhịp trước khi ngủ",
+        "Hợi": "giữ giờ tắt đèn ổn định hằng đêm",
     }
     _el_tension = {
-        "Kim": "Dễ cầu toàn quá kỹ ở chi tiết phụ làm chậm khâu chốt cuối.",
-        "Mộc": "Dễ ôm nhiều nhánh sáng kiến mới trước khi nhánh cũ kịp chín.",
-        "Thủy": "Dễ nghĩ xoay vòng nhiều kịch bản khiến tay chân ngại bắt đầu.",
-        "Hỏa": "Dễ bật tốc độ nhanh ở đầu chặng rồi tụt hơi nửa sau.",
-        "Thổ": "Dễ nán lại quá lâu ở nếp quen dù tình hình đã đổi khác.",
+        "Kim": "hay soi kỹ tiểu tiết khiến chậm chốt cuối",
+        "Mộc": "dễ mở thêm nhánh mới khi việc cũ chưa chín",
+        "Thủy": "dễ nghĩ nhiều kịch bản làm ngại bước đầu",
+        "Hỏa": "hay tăng tốc sớm rồi nhanh hụt hơi",
+        "Thổ": "dễ bám nếp cũ dù bối cảnh đã đổi",
     }
-    _el_action = {
-        "Kim": "Khóa một danh sách kiểm gọn và giao xong trước hạn thay vì sửa mãi.",
-        "Mộc": "Chọn một hướng sinh giá trị nhất tháng này, tạm cất các ý phụ vào sổ.",
-        "Thủy": "Viết ra đúng một bước thử trong ngày hôm nay để chuyển từ nghĩ sang làm.",
-        "Hỏa": "Đặt nhịp nghỉ ngắn xen giữa từng phiên làm để giữ đều sức tới cuối tuần.",
-        "Thổ": "Rà lại một thói quen cũ không còn hợp và đổi sang cách làm gọn hơn.",
+    _el_action_pair: dict[str, tuple[str, str]] = {
+        "Kim": ("khóa danh sách kiểm ngắn và giao đúng hạn", "gom đầu việc lẻ vào khung chốt rõ"),
+        "Mộc": ("chọn một hướng chính, cất ý phụ vào sổ", "nuôi dần nhánh ưu tiên thay vì mở thêm"),
+        "Thủy": ("viết đúng một bước thử làm ngay hôm nay", "chạy thử nhỏ để lấy phản hồi thật"),
+        "Hỏa": ("đặt nghỉ ngắn xen giữa mỗi phiên làm sâu", "chia chặng sáng gọn để khỏi hụt hơi"),
+        "Thổ": ("đổi một thói quen cũ sang cách gọn hơn", "dựng nhịp đều mỗi ngày trên việc thiết yếu"),
     }
-    _lp_focus = {
-        1: "tự quyết dứt khoát nhưng vẫn hỏi thêm một góc phản biện",
-        2: "dung hòa các bên mà không bỏ quên ranh giới của mình",
-        3: "biến ý tưởng sáng thành đầu việc hoàn chỉnh có ngày xong",
-        4: "kiên trì giữ kỷ luật nền trước khi tăng tốc",
-        5: "lựa chọn đúng một hướng đổi mới thay vì rẽ nhiều nhánh",
-        6: "chia việc rõ với người quanh để đỡ nặng vai một mình",
-        7: "chốt điểm dừng kiểm tra thay vì phân tích mãi không kết thúc",
-        8: "cân bằng kết quả ngắn hạn với độ bền dài hạn",
-        9: "ưu tiên khép gọn cam kết cũ và trao quyền phần phù hợp",
+    _el_finance_pair: dict[str, tuple[str, str]] = {
+        "Kim": ("chốt trần chi tiêu rõ ràng", "đặt giới hạn từng mục trước khi chi"),
+        "Mộc": ("nuôi dần nguồn thu bền qua kỹ năng thực", "tập trung đầu tư học nghề sinh giá trị"),
+        "Thủy": ("giữ dòng tiền linh hoạt, tránh kẹt vốn", "chừa phần tiền mặt dễ xoay khi cần"),
+        "Hỏa": ("chặn mua sắm vội theo hứng nhất thời", "chờ một nhịp trước khi quyết khoản lớn"),
+        "Thổ": ("tích lũy đều vào nơi an toàn, dễ kiểm soát", "giữ khoản tiết kiệm ổn định hàng tháng"),
+    }
+    _lp_focus_pair: dict[int, tuple[str, str]] = {
+        1: ("tự quyết dứt khoát kèm một góc phản biện", "chủ động mở hướng kèm điểm kiểm tra rõ"),
+        2: ("dung hòa các bên mà giữ rõ ranh giới", "lắng nghe cân bằng nhưng chốt nguyên tắc gọn"),
+        3: ("đóng gói ý tưởng thành đầu việc có hạn xong", "chuyển suy nghĩ thành một bản thảo cụ thể"),
+        4: ("kiên trì kỷ luật nền trước khi mở nhịp nhanh", "giữ nề nếp ổn định rồi mới tăng dần tốc độ"),
+        5: ("chọn đúng một hướng đổi mới thay vì rẽ nhiều ngã", "thử một cải tiến gọn trong phạm vi nhỏ"),
+        6: ("chia việc minh bạch đỡ nặng một vai", "san sẻ trách nhiệm rõ ngay từ bước đầu"),
+        7: ("chốt điểm dừng kiểm tra, tránh phân tích quá lâu", "đặt hạn rà soát rồi bắt tay làm thực tế"),
+        8: ("cân đối kết quả gần với độ bền xa", "đo hiệu quả ngắn hạn đi cùng nền lâu dài"),
+        9: ("khép gọn cam kết cũ và trao quyền phù hợp", "dọn sạch việc tồn để mở khoảng cho chặng mới"),
+        11: ("biến cảm nhận tinh tế thành kế hoạch kiểm chứng rõ", "viết xuống điều mình thấy để kiểm từng bước"),
+        22: ("dựng nền móng lớn theo từng bước nhỏ chắc tay", "chia mục tiêu dài thành từng chặng vừa sức"),
+    }
+    _headline_close = {
+        "tiet_giam": {
+            "Kim": "ưu tiên rà gọn việc lẻ.",
+            "Mộc": "tập trung tỉa bớt nhánh phụ.",
+            "Thủy": "chừa khoảng lặng để chọn chắc.",
+            "Hỏa": "giảm tốc đúng lúc giữ bền.",
+            "Thổ": "đóng khung đúng việc cốt lõi.",
+        },
+        "boi_duong": {
+            "Kim": "sắp lại nền nếp nhẹ nhàng.",
+            "Mộc": "nuôi lại sức bật từng chút.",
+            "Thủy": "bồi sức bền trước chặng mới.",
+            "Hỏa": "hạ nhiệt đều để hồi lực.",
+            "Thổ": "củng cố nền cũ thật vững.",
+        },
+        "can_bang": {
+            "Kim": "giữ nhịp chuẩn, bớt cầu toàn.",
+            "Mộc": "tiến đều theo nhánh chính.",
+            "Thủy": "lướt êm và kiểm chứng dần.",
+            "Hỏa": "duy trì lửa ấm vừa sức.",
+            "Thổ": "đi chắc từng nấc rõ ràng.",
+        },
+    }
+    _care_note_pool = (
+        "Mệt kéo dài nên đi khám.",
+        "Triệu chứng lặp lại hãy kiểm tra sớm.",
+        "Khó ở nhiều ngày cần hỏi bác sĩ.",
+        "Nếu suy sức kéo dài thì đi khám.",
+        "Có dấu hiệu bất thường hãy khám định kỳ.",
+    )
+    _rel_bridge_pool = (
+        "Khi bàn chuyện chung, nhớ",
+        "Trong giao tiếp gần, ưu tiên",
+        "Ở mối quan hệ thân, thử",
+        "Lúc hai bên lệch nhịp, hãy",
+        "Để giảm hiểu lầm, chọn cách",
+        "Khi trao đổi việc nhà, nên",
+    )
+    _fin_mode_leads = {
+        "tiet_giam": ("Rà chi", "Gọt khoản thừa", "Khóa quỹ an toàn"),
+        "boi_duong": ("Bồi dự phòng", "Nuôi đệm tiền mặt", "Tích góp chậm"),
+        "can_bang": ("Cân ngân sách", "Chia đều khoản chi", "Giữ nhịp tài chính"),
+    }
+    _imagery_pool: dict[str, tuple[tuple[str, ...], tuple[str, ...]]] = {
+        "Kim": (
+            ("con suối trong chảy qua khe đá nhẵn", "chiếc cân đồng giữa sảnh đá mát", "ngọn gió thu qua rặng trúc thẳng", "mặt gương sáng trong phòng yên tĩnh", "đỉnh núi đá rõ nét sau sương sớm"),
+            ("bộ lọc âm tách tạp âm gọn", "bảng tính kiểm soát từng dòng", "bản vẽ sắc nét rõ khung", "lịch nhắc đúng từng điểm chốt", "khóa an toàn chốt từng nấc gọn"),
+        ),
+        "Mộc": (
+            ("mầm cây xanh vươn qua đất ẩm", "tán cây mát bên bờ kênh hiền", "rừng tre non đón nắng sớm", "giàn dây leo bám khung gỗ mộc", "nhánh mai vươn khỏi vách sân cũ"),
+            ("đề cương gọn từ bản nháp thô", "sổ dự án xếp rõ từng nhánh", "mạng ghi chú nối sạch từng ý", "bảng việc tách lớp chính và phụ", "khay tài liệu phân mục theo tuần"),
+        ),
+        "Thủy": (
+            ("dòng nước lách êm quanh bãi sỏi", "mặt hồ phẳng phản chiếu mây trôi", "mạch ngầm mát dưới vườn xanh", "con lạch nhỏ nhập nhịp sông cái", "làn sương mỏng phủ mặt ao sớm"),
+            ("đường truyền chuyển mạch mềm mại", "bộ đệm gom việc từng nhịp sạch", "hệ điều phối tránh nghẽn luồng", "lịch đồng bộ nối gọn đầu mối", "van tiết lưu giữ dòng ổn định"),
+        ),
+        "Hỏa": (
+            ("đốm lửa bếp giữ đều trên gạch ấm", "ánh bình minh lên sau dãy núi", "ngọn đèn lồng soi rõ lối sân", "tia nắng xiên qua ô cửa rộng", "mặt sân gạch hong nắng nhẹ chiều"),
+            ("đèn bàn dịu không mỏi mắt", "bộ giữ nhiệt không nhảy mức gắt", "thanh tiến độ chia từng nấc sáng", "bộ chỉnh sáng theo khung giờ", "chuông nhắc nhịp nghỉ đúng lúc"),
+        ),
+        "Thổ": (
+            ("bờ đê đất ôm khúc sông êm", "ruộng bậc thang giữ nước từng bậc", "vườn đất màu tơi sau mưa nhẹ", "lối đá phẳng xuyên đồi thấp", "khoảng sân bằng trước hiên nhà ấm"),
+            ("móng nhà nâng đều nhiều tầng gọn", "lịch tuần chia khay vừa sức", "kho lưu trữ tra đúng từng mục", "sổ theo dõi từng mốc tháng", "kệ xếp ngăn nắp đồ thiết yếu"),
+        ),
+    }
+    _extreme_pool: dict[str, tuple[tuple[str, str], ...]] = {
+        "Kim": (
+            ("thác nước đổ qua đập đá sáng", "trạm biến áp tách nhánh tải"),
+            ("luồng gió mạnh xuyên khe kính cao", "cửa điều áp giữ mức an toàn"),
+        ),
+        "Mộc": (
+            ("rừng cây rậm mọc sát mùa mưa", "kho dữ liệu cần dọn chỉ mục"),
+            ("tán tre dày đan kín lối vườn", "bảng dự án nhiều nhánh quá tải"),
+        ),
+        "Thủy": (
+            ("dòng sông lớn giữa vách núi cao", "trạm thủy điện gần ngưỡng tối đa"),
+            ("triều cường dâng sát mép kè đá", "bể chứa mở van xả theo nhịp"),
+        ),
+        "Hỏa": (
+            ("nắng trưa gắt trải trên mặt đá", "dàn nóng tỏa nhiệt cần quạt xả"),
+            ("ngọn lửa lò cao sáng rực góc sân", "bộ cấp điện cần giảm tải phụ"),
+        ),
+        "Thổ": (
+            ("sườn núi dày sau trận mưa dài", "băng chuyền đầy cần tách lượt"),
+            ("bờ đê đất nặng nước cuối mùa", "lịch tổng hợp cần bớt đầu mục"),
+        ),
+    }
+    _weak_pool: dict[str, tuple[tuple[str, str], ...]] = {
+        "Kim": (
+            ("sợi chỉ mảnh qua khung dệt thưa", "mạch sạc nhỏ hạn chế cắm dồn"),
+            ("giọt sương đọng trên lá trúc non", "cảm biến nhạy cần nền điện êm"),
+        ),
+        "Mộc": (
+            ("cây non mới bén rễ trên cát", "pin thấp cần tắt ứng dụng nền"),
+            ("chồi xanh hé sau lớp vỏ khô", "bản nháp nhỏ cần nuôi từng đoạn"),
+        ),
+        "Thủy": (
+            ("dòng suối cạn qua thảm cỏ xanh", "điện thoại bật chế độ tiết kiệm"),
+            ("mặt ao nông giữ nhịp gợn nhẹ", "bình nước nhỏ cần châm đều tay"),
+        ),
+        "Hỏa": (
+            ("ngọn nến dịu sau tấm kính chắn", "đèn bàn giảm sáng để bền pin"),
+            ("than hồng âm ỉ dưới lớp tro mỏng", "chế độ giữ ấm chạy mức tiết kiệm"),
+        ),
+        "Thổ": (
+            ("luống đất mới chưa kịp se mặt", "nền máy vừa cập nhật chạy nhẹ"),
+            ("mô cát nhỏ chờ nén chắc từng lớp", "kế hoạch đầu tuần xếp gọn đầu việc"),
+        ),
     }
 
     py_raw = ts_raw.get("personal_year")
     py_num = int(py_raw) if isinstance(py_raw, int) and not isinstance(py_raw, bool) and 1 <= py_raw <= 9 else 0
     lp_raw = ts_raw.get("life_path")
-    lp_num = int(lp_raw) if isinstance(lp_raw, int) and not isinstance(lp_raw, bool) and 1 <= lp_raw <= 9 else 0
-    dm_el = str(bt_raw.get("dm_element") or "").strip()
-    dt_el = str(bt_raw.get("dung_than_element") or "").strip()
-    cp_name = str(pt_raw.get("cung_phi") or "").strip()
-    menh_br = str(tv_raw.get("menh_branch") or "").strip()
-    ngay_am = str(tv_raw.get("ngay_am") or "").strip()
-    day_pil = str(bt_raw.get("day_pillar") or "").strip()
-    hr_pil = str(bt_raw.get("hour_pillar") or "").strip()
-    day_br = day_pil.split()[-1] if day_pil else ""
-    hr_br = hr_pil.split()[-1] if hr_pil else ""
-    hl_tt = str(hl_raw.get("tien_thien") or "").strip()
-    hl_ht = str(hl_raw.get("hau_thien") or "").strip()
-    dy_tv = str(dy_raw.get("trung_van") or "").strip()
-    target_yr = ts_raw.get("target_year") or 2027
+    lp_num = (
+        int(lp_raw)
+        if isinstance(lp_raw, int) and not isinstance(lp_raw, bool) and lp_raw in _lp_focus_pair
+        else 0
+    )
+    dm_el = _clean_token(bt_raw.get("dm_element"))
+    dt_el = _clean_token(bt_raw.get("dung_than_element"))
+    cp_name = _clean_token(pt_raw.get("cung_phi"))
+    menh_br = _clean_token(tv_raw.get("menh_branch"))
+    if menh_br not in _VALID_BRANCHES:
+        menh_br = ""
+    cuc_el = _clean_token(tv_raw.get("cuc_element"))
+    ngay_am = _clean_token(tv_raw.get("ngay_am"))
+    day_pil = _clean_token(bt_raw.get("day_pillar"))
+    hr_pil = _clean_token(bt_raw.get("hour_pillar"))
+    day_br = day_pil.split()[-1] if day_pil and day_pil.split()[-1] in _VALID_BRANCHES else ""
+    hr_br = hr_pil.split()[-1] if hr_pil and hr_pil.split()[-1] in _VALID_BRANCHES else ""
+    hl_tt = _clean_token(hl_raw.get("tien_thien"))
+    hl_ht = _clean_token(hl_raw.get("hau_thien"))
+    hc_raw = school_details_raw.get("hoang_cuc") if isinstance(school_details_raw.get("hoang_cuc"), dict) else {}
+    hc_que = _clean_token(hc_raw.get("nam_que_vi"))
+    hc_pos_raw = hc_raw.get("nam_trong_the")
+    hc_pos = int(hc_pos_raw) if isinstance(hc_pos_raw, int) and not isinstance(hc_pos_raw, bool) and 1 <= hc_pos_raw <= 60 else 0
+    dy_tv = _clean_token(dy_raw.get("trung_van"))
+    dy_tq_raw = _clean_token(dy_raw.get("thai_qua_bat_cap")).lower()
+    dy_tq = "cường độ mạnh" if "thái quá" in dy_tq_raw else ("nhịp hơi mỏng" if "bất cập" in dy_tq_raw else "")
+    raw_yr = ts_raw.get("target_year")
+    if isinstance(raw_yr, int) and not isinstance(raw_yr, bool) and 1900 <= raw_yr <= 2100:
+        target_yr = raw_yr
+    else:
+        target_yr = 2027
 
+    def _b_idx(br: str) -> int:
+        return _BRANCH_LIST.index(br) if br in _BRANCH_LIST else 0
+
+    sig_seed = _b_idx(day_br) * 3 + _b_idx(hr_br) * 5 + _b_idx(menh_br) * 7 + py_num * 11 + lp_num * 13
+    _el_action = {k: v[(sig_seed + i) % 2] for i, (k, v) in enumerate(_el_action_pair.items())}
+    _el_finance = {k: v[(sig_seed + py_num + i) % 2] for i, (k, v) in enumerate(_el_finance_pair.items())}
+    _el_care = {k: v[(sig_seed + _b_idx(day_br) + i) % 2] for i, (k, v) in enumerate(_el_care_pair.items())}
+    _lp_focus = {k: v[(sig_seed + py_num + k) % 2] for k, v in _lp_focus_pair.items()}
+    top_win = windows[0] if isinstance(windows, list) and windows and isinstance(windows[0], dict) else {}
+    top_truc = _clean_token(top_win.get("truc"))
+    top_canchi = _clean_token(top_win.get("can_chi_day"))
+
+    # Phối ảnh kép Thiên nhiên + Đời sống 2027 theo dữ kiện thật (kể cả cực biên adr0042)
+    el_key = dt_el if dt_el in _imagery_pool else (dm_el if dm_el in _imagery_pool else "")
+    anchor_bits = [x for x in (
+        f"ngày {day_pil}" if day_pil else "",
+        f"giờ {hr_pil}" if hr_pil else "",
+        f"mệnh {menh_br}" if menh_br else "",
+        f"đường {lp_num}" if lp_num else "",
+        f"{hl_tt}→{hl_ht}" if (hl_tt and hl_ht) else "",
+        f"quẻ {hc_que}" if hc_que else "",
+    ) if x]
+    anchor_txt = f" ({', '.join(anchor_bits[:3])})" if anchor_bits else ""
+    tie_leads = (
+        "Hai góc nhìn cân phiếu — tự đối chiếu thêm.",
+        "Tín hiệu song song — nên kiểm bằng thực tế.",
+        "Chưa nghiêng hẳn một phía — cứ thử bước nhỏ.",
+    )
+    tie_tag = f" {tie_leads[sig_seed % len(tie_leads)]}" if overview.get("concordance_tied") is True else ""
+    if bt_raw.get("adr0042_extreme") is True and el_key in _extreme_pool:
+        ex_list = _extreme_pool[el_key]
+        imagery_nature, imagery_modern = ex_list[sig_seed % len(ex_list)]
+        ex_note = f"{day_pil} thừa lực" if day_pil else "lực cao"
+        imagery_vi = f"Tựa {imagery_nature} — {anchor_txt.strip(' ()') or el_key}: {ex_note}, tựa {imagery_modern}.{tie_tag}"
+    elif bt_raw.get("adr0042_weak_zone") is True and el_key in _weak_pool:
+        wk_list = _weak_pool[el_key]
+        imagery_nature, imagery_modern = wk_list[sig_seed % len(wk_list)]
+        wk_note = f"{day_pil} giữ sức" if day_pil else "nền mỏng"
+        imagery_vi = f"Tựa {imagery_nature} — {anchor_txt.strip(' ()') or el_key}: {wk_note}, tựa {imagery_modern}.{tie_tag}"
+    elif el_key:
+        natures, moderns = _imagery_pool[el_key]
+        imagery_nature = natures[(sig_seed + _b_idx(day_br)) % len(natures)]
+        imagery_modern = moderns[(sig_seed // 3 + _b_idx(hr_br) + py_num) % len(moderns)]
+        img_act = _el_action.get(el_key, "giữ nhịp gọn")
+        imagery_vi = f"Như {imagery_nature} — {anchor_txt.strip(' ()') or el_key} — tựa {imagery_modern}; hợp {img_act}.{tie_tag}"
+    elif day_pil and dt_el:
+        py_seg = f" năm số {py_num}" if py_num else ""
+        imagery_vi = f"{imagery_vi} Dấu {day_pil}{py_seg} khuyên cân bằng thay vì vội."
+
+    close_txt = _headline_close.get(tempo_mode, {}).get(dm_el, "")
     if py_num in _py_theme:
         py_tag, py_act = _py_theme[py_num]
-        headline = f"Năm {target_yr} nghiêng về {py_tag} — {headline[0].lower()}{headline[1:]}"
-        if dt_el:
-            tempo_plain = f"Trọng tâm năm {target_yr} hợp {py_act}; nương theo nhịp {dt_el.lower()} giúp đỡ hao sức."
-    if dt_el in _el_tension:
-        tension_plain = f"{_el_tension[dt_el]}{' ' + _el_action[dt_el] if dt_el in _el_action else ''}"
-    if lp_num in _lp_focus:
-        action_now = f"Việc nên làm ngay: {_lp_focus[lp_num]}."
-    if day_pil and dt_el:
-        imagery_vi = f"{imagery_vi} Dấu riêng {day_pil} kết hợp nhịp {py_num or ''} nhắc giữ cân bằng thay vì chạy vội.".replace("  ", " ")
-    if hl_tt and hl_ht:
-        hl_pair_txt = f" từ nền {hl_tt} sang nhịp {hl_ht},"
-    else:
-        hl_pair_txt = ""
-    fin_el_txt = _el_finance.get(dt_el, "giữ nhịp chi tiêu rõ ràng và tích lũy đều")
-    lp_txt = _lp_focus.get(lp_num, "tập trung làm chắc từng bước nhỏ")
-    care_hr_txt = _hour_care.get(hr_br, _el_care.get(dm_el, "giữ giờ ngủ đều và vận động nhẹ theo mùa"))
-    care_el_hint = f" (nhắc thêm: {dt_el.lower()} điều tiết)" if dt_el else ""
-    rel_br_txt = _branch_rel.get(day_br, "nói rõ điều mình cần bằng giọng điềm đạm")
-    space_txt = _cung_dir.get(cp_name, "góc làm việc thoáng sáng, sắp xếp việc lớn vào ngày rảnh chủ động")
-    am_clause = f" (mốc âm {ngay_am})" if ngay_am else ""
-    pil_clause = f" nhịp riêng {day_pil} · {hr_pil} gợi ý" if day_pil and hr_pil else " nên"
-    branch_clause = f" tại nền {menh_br}" if menh_br else ""
-    py_work_clause = f" ({_py_theme[py_num][1]})" if py_num in _py_theme else ""
-    dy_clause = f"Theo khí năm thiên {dy_tv.lower()} ({hr_br or dm_el})" if (dy_tv and (hr_br or dm_el)) else "Theo thời tiết hiện tại"
+        br_seg = f" {day_pil}" if day_pil else ""
+        hr_seg = f"·{hr_pil}" if hr_pil else ""
+        hl_seg = f", mạch {hl_tt}–{hl_ht}" if (hl_tt and hl_ht) else ""
+        mb_hd = f" tại {menh_br}" if menh_br else ""
+        hd_tail = close_txt or f"{headline[0].lower()}{headline[1:]}"
+        headline = f"Năm {target_yr} ({br_seg.strip()}{hr_seg}): nghiêng {py_tag}{hl_seg}{mb_hd} — {hd_tail}" if (br_seg or hr_seg) else f"Năm {target_yr}: nghiêng {py_tag}{hl_seg}{mb_hd} — {hd_tail}"
+        dt_seg = f" mượn {dt_el.lower()}" if dt_el else ""
+        hc_seg = f", {hl_tt}→{hl_ht}" if (hl_tt and hl_ht) else (f", quẻ {hc_que} năm {hc_pos}" if (hc_que and hc_pos) else "")
+        mb_seg = f" trụ {menh_br}" if menh_br else ""
+        dm_seg = f" nền {dm_el.lower()}" if dm_el else ""
+        hr_t = f"/{hr_pil}" if hr_pil else ""
+        lp_seg = f" (số {lp_num})" if lp_num else ""
+        tempo_plain = f"{target_yr} ({day_pil or py_tag}{hr_t}){lp_seg}: {py_act};{dm_seg}{dt_seg}{mb_seg}{hc_seg}.".strip()
+    elif day_pil and dt_el:
+        tempo_plain = f"Dấu {day_pil} ({hr_pil or dt_el.lower()}): theo nhịp {dt_el.lower()}, gọn từng việc."
 
-    plain_by_mode: dict[str, dict[str, str]] = {
-        "tiet_giam": {
-            "su_nghiep": f"Thu gọn còn 1–2 mục tiêu chính{py_work_clause};{hl_pair_txt} {lp_txt}.",
-            "tai_chinh": f"Rà khoản chi lặp lại, ưu tiên {fin_el_txt}, giữ tiền mặt an toàn{am_clause}.",
-            "tinh_cam_gia_dao": f"Bớt tranh chuyện nhỏ;{pil_clause} {rel_br_txt}.",
-            "suc_khoe": f"{dy_clause}, ưu tiên {care_hr_txt}{care_el_hint}. Mệt kéo dài nên đi khám.",
-            "thoi_diem_phuong_vi": f"Hướng {space_txt}.{day_clause}",
-        },
-        "boi_duong": {
-            "su_nghiep": f"Học thêm kỹ năng nền{py_work_clause};{hl_pair_txt} {lp_txt} trước khi nhận việc lớn.",
-            "tai_chinh": f"Bồi quỹ dự phòng, ưu tiên {fin_el_txt}, tránh đặt cược quá sức{am_clause}.",
-            "tinh_cam_gia_dao": f"Giữ hơi ấm gần gũi;{pil_clause} {rel_br_txt}.",
-            "suc_khoe": f"{dy_clause}, chú ý {care_hr_txt}{care_el_hint}. Có dấu hiệu lạ nên đi khám.",
-            "thoi_diem_phuong_vi": f"Hướng {space_txt}.{day_clause}",
-        },
-        "can_bang": {
-            "su_nghiep": f"Làm đều các việc cốt lõi{py_work_clause};{hl_pair_txt} {lp_txt}{branch_clause}.",
-            "tai_chinh": f"Giữ quỹ dự phòng rõ, chú trọng {fin_el_txt}{am_clause}.",
-            "tinh_cam_gia_dao": f"Giữ nhịp sẻ chia đều;{pil_clause} {rel_br_txt}.",
-            "suc_khoe": f"{dy_clause}, duy trì {care_hr_txt}{care_el_hint}. Mệt kéo dài nên đi khám.",
-            "thoi_diem_phuong_vi": f"Hướng {space_txt}.{day_clause}",
-        },
+    ten_parts = []
+    if dt_el in _el_tension:
+        dm_note = f"/{dm_el.lower()}" if dm_el else ""
+        ten_parts.append(f"Mạch {dt_el.lower()}{dm_note} (đường {lp_num or py_num}): {_el_tension[dt_el]}.")
+    if day_br in _branch_rhythm:
+        ten_parts.append(f"{day_pil or day_br} nhắc {_branch_rhythm[day_br]}.")
+    if hr_br in _branch_rhythm and hr_br != day_br:
+        ten_parts.append(f"Giờ {hr_pil or hr_br}: {_branch_rhythm[hr_br]}.")
+    elif menh_br in _branch_rhythm and menh_br != day_br:
+        ten_parts.append(f"Mệnh {menh_br}: {_branch_rhythm[menh_br]}.")
+    if menh_br and hr_br != menh_br and hl_tt and hl_ht:
+        ten_parts.append(f"Trục {menh_br} ({hl_tt}→{hl_ht}) thêm nhịp chậm kiểm chứng.")
+    if ten_parts:
+        tension_plain = " ".join(ten_parts)
+
+    act_parts = []
+    if lp_num in _lp_focus:
+        py_name = f"/{_py_theme[py_num][0]}" if py_num in _py_theme else ""
+        act_parts.append(f"Đường {lp_num} ({py_num or target_yr}{py_name}): {_lp_focus[lp_num]}.")
+    if dt_el in _el_action:
+        act_parts.append(f"{dt_el}·{day_pil or day_br or 'gốc'}: {_el_action[dt_el]}.")
+        hr_note = _branch_rhythm.get(hr_br, "")
+        if hr_note and hr_pil:
+            act_parts.append(f"{hr_pil}: {hr_note}.")
+    if cp_name in _cung_dir:
+        mb_tag = f"/{menh_br}" if menh_br else ""
+        hl_t = f" ({hl_tt}→{hl_ht})" if (hl_tt and hl_ht) else ""
+        hc_t = f" quẻ {hc_que}" if hc_que else ""
+        act_parts.append(f"Hướng {cp_name}{mb_tag}{hl_t}{hc_t}.")
+    if act_parts:
+        if (sig_seed + lp_num) % 2 == 1 and len(act_parts) >= 3:
+            act_parts = [act_parts[1], act_parts[0], *act_parts[2:]]
+        action_now = " ".join(act_parts)
+
+    hl_pair_txt = f" Từ {hl_tt} sang {hl_ht}," if (hl_tt and hl_ht) else ""
+    fin_el_txt = _el_finance.get(dt_el, "giữ chi tiêu rõ ràng")
+    lp_txt = _lp_focus.get(lp_num, "làm chắc từng bước nhỏ")
+    care_hr_txt = _hour_care.get(hr_br, _el_care.get(dm_el, "giữ giờ ngủ đều"))
+    care_dm_txt = _el_care.get(dm_el, "vận động nhẹ theo mùa")
+    rel_br_txt = _branch_rel.get(day_br, "nói rõ điều mình cần")
+    rel_hr_txt = _branch_rhythm.get(hr_br, "giữ nhịp lắng nghe")
+    space_txt = _cung_dir.get(cp_name, "")
+    pil_label = f"{day_pil} · {hr_pil}" if (day_pil and hr_pil) else (day_pil or "")
+    py_work_clause = f" ({_py_theme[py_num][1]})" if py_num in _py_theme else ""
+    mb_seg_dom = f" nền {menh_br}" if menh_br else ""
+    ngay_am_seg = f" ({ngay_am} âm)" if ngay_am else ""
+    cuc_seg = f" ({cuc_el.lower()})" if cuc_el else ""
+    dy_seg = f"Vận {dy_tv.lower()} {dy_tq} — ".replace("  ", " ") if (dy_tv and dy_tq) else (f"Vận {dy_tv.lower()}: " if dy_tv else "")
+
+    day_short = f" Mốc {top_day} ({top_truc or top_canchi})." if (top_day and (top_truc or top_canchi)) else (f" Mốc thuận: {top_day}." if top_day else "")
+    thoi_diem_by_mode = (
+        f"Góc {cp_name}{mb_seg_dom}{ngay_am_seg}: {space_txt}; {pil_label or day_br}.{day_short}"
+        if (cp_name and space_txt)
+        else f"Góc thoáng sáng{mb_seg_dom}, xếp việc lớn ngày rảnh.{day_short}"
+    )
+    care_end = _care_note_pool[sig_seed % len(_care_note_pool)]
+    hr_care_tag = f"giờ {hr_pil or hr_br}" if (hr_pil or hr_br) else "giờ sinh"
+    dm_care_tag = f"gốc {dm_el.lower()}" if dm_el else "cơ thể"
+    mb_care = f" mệnh {menh_br}" if menh_br else ""
+    day_care_cue = _branch_rhythm.get(day_br, "")
+    day_care_seg = f"; ngày {day_pil or day_br}: {day_care_cue}" if (day_br and day_care_cue) else ""
+    if (sig_seed + _b_idx(menh_br)) % 3 == 0:
+        suc_khoe_txt = f"{dy_seg}{hr_care_tag}: {care_hr_txt}; {dm_care_tag}{cuc_seg}{mb_care}: {care_dm_txt}{day_care_seg}. {care_end}"
+    elif (sig_seed + _b_idx(menh_br)) % 3 == 1:
+        suc_khoe_txt = f"{dm_care_tag}{cuc_seg}{mb_care} nên {care_dm_txt}; {dy_seg}{hr_care_tag}: {care_hr_txt}{day_care_seg}. {care_end}"
+    else:
+        suc_khoe_txt = f"{mb_care.strip() or dm_care_tag}: {care_hr_txt} ({hr_care_tag}){day_care_seg}; {dy_seg}{dm_care_tag}{cuc_seg} hợp {care_dm_txt}. {care_end}"
+    rel_lead = _rel_bridge_pool[(sig_seed + _b_idx(hr_br)) % len(_rel_bridge_pool)]
+    rel_ctx = f"{pil_label}{mb_seg_dom}" if pil_label else f"Gốc {day_br or dm_el}"
+    rel_menh_cue = _branch_rel.get(menh_br, rel_hr_txt)
+    rel_py = f"/{_py_theme[py_num][0]}" if py_num in _py_theme else ""
+    rel_hl = f" ({hl_tt}→{hl_ht})" if (hl_tt and hl_ht) else ""
+    if (sig_seed + lp_num) % 2 == 0:
+        tinh_cam_txt = f"{rel_ctx}{rel_hl} · số {lp_num or py_num}{rel_py}: {rel_lead} {rel_br_txt}; ở {menh_br or day_br} nên {rel_menh_cue}."
+    else:
+        tinh_cam_txt = f"Ở {menh_br or day_br}{rel_hl}, {rel_ctx} (số {lp_num or py_num}{rel_py}): {rel_menh_cue}; đồng thời {rel_br_txt}."
+    fin_lead = _fin_mode_leads[tempo_mode][(sig_seed + py_num) % len(_fin_mode_leads[tempo_mode])]
+    fin_hr = f"/{hr_pil}" if hr_pil else (f"/{hr_br}" if hr_br else "")
+    fin_ctx = f"{day_pil}{fin_hr}, năm {py_num}, đường {lp_num}" if (day_pil and py_num and lp_num) else (f"{day_pil}{fin_hr}" if day_pil else "")
+    fin_mb = f" tại {menh_br}" if menh_br else ""
+    fin_hl = f" ({hl_tt}→{hl_ht})" if (hl_tt and hl_ht) else ""
+    fin_tail_map = {
+        "tiet_giam": _el_action.get(dt_el, "giữ đệm tiền mặt"),
+        "boi_duong": _el_finance.get(dm_el, "tránh đặt cược vội"),
+        "can_bang": _el_finance.get(dm_el, "chia đều từng khoản"),
     }
-    plain_by_domain = plain_by_mode[tempo_mode]
+    fin_py_seg = f" · {_py_theme[py_num][0]}" if py_num in _py_theme else ""
+    fin_mode_sel = (sig_seed + _b_idx(menh_br) + _b_idx(hr_br)) % 3
+    if fin_mode_sel == 0:
+        tai_chinh_body = f"{fin_lead} ({fin_ctx}){fin_mb}{fin_hl}{fin_py_seg}: {fin_el_txt}; {fin_tail_map[tempo_mode]}."
+    elif fin_mode_sel == 1:
+        tai_chinh_body = f"{fin_el_txt[:1].upper()}{fin_el_txt[1:]} — {fin_lead.lower()} ({fin_ctx}){fin_mb}{fin_hl}: {fin_tail_map[tempo_mode]}{fin_py_seg}."
+    else:
+        tai_chinh_body = f"Nhịp tiền{fin_mb} ({fin_ctx}{fin_py_seg}): {fin_tail_map[tempo_mode]}; {fin_lead.lower()} và {fin_el_txt}{fin_hl}."
+    tai_chinh_by_mode = {
+        tempo_mode: tai_chinh_body.replace(" ()", "").replace(" :", ":"),
+    }
+    su_nghiep_by_mode = {
+        "tiet_giam": f"Gom 1–2 việc chính{py_work_clause}.{hl_pair_txt} {lp_txt}{mb_seg_dom}.",
+        "boi_duong": f"Củng cố kỹ năng nền{py_work_clause}.{hl_pair_txt} {lp_txt}{mb_seg_dom}.",
+        "can_bang": f"Giữ nhịp việc cốt lõi{py_work_clause}.{hl_pair_txt} {lp_txt}{mb_seg_dom}.",
+    }
+
+    plain_by_domain = {
+        "su_nghiep": re.sub(r"\s{2,}", " ", su_nghiep_by_mode[tempo_mode]).strip(),
+        "tai_chinh": re.sub(r"\s{2,}", " ", tai_chinh_by_mode[tempo_mode]).strip(),
+        "tinh_cam_gia_dao": re.sub(r"\s{2,}", " ", tinh_cam_txt).strip(),
+        "suc_khoe": re.sub(r"\s{2,}", " ", suc_khoe_txt).strip(),
+        "thoi_diem_phuong_vi": re.sub(r"\s{2,}", " ", thoi_diem_by_mode).strip(),
+    }
 
     raw_domains = result.get("domains")
     domains_in = raw_domains if isinstance(raw_domains, dict) else {}
@@ -458,7 +743,7 @@ def attach_plain_tiers(out: dict[str, Any]) -> dict[str, Any]:
         "imagery_modern_vi": imagery_modern,
         "tempo_vi": tempo_plain,
         "tension_vi": tension_plain,
-        "action_now_vi": f"{action_now}{day_clause}",
+        "action_now_vi": f"{action_now}{day_short}",
     }
     result["plain_depth"] = {
         "inner_mirror_vi": inner_mirror_vi,
