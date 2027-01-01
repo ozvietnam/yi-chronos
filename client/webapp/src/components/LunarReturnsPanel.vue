@@ -18,7 +18,12 @@ const SIGN_GLYPH = {
   libra: "♎", scorpio: "♏", sagittarius: "♐", capricorn: "♑", aquarius: "♒", pisces: "♓"
 };
 const ELEMENT_VI = { fire: "Hỏa", earth: "Thổ", air: "Phong", water: "Thủy" };
-const ELEMENT_COLOR = { fire: "#d65a4a", earth: "#9a7b4a", air: "#4ab0c2", water: "#3a6cb0" };
+const ELEMENT_COLOR = {
+  fire: "var(--astro-fire)",
+  earth: "var(--astro-earth)",
+  air: "var(--astro-air)",
+  water: "var(--astro-water)"
+};
 const SIGN_ELEMENT = {
   aries: "fire", leo: "fire", sagittarius: "fire",
   taurus: "earth", virgo: "earth", capricorn: "earth",

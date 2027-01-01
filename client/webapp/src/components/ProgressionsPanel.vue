@@ -47,7 +47,12 @@ const SIGN_ELEMENT = {
   gemini: "air", libra: "air", aquarius: "air",
   cancer: "water", scorpio: "water", pisces: "water"
 };
-const ELEMENT_COLOR = { fire: "#d65a4a", earth: "#9a7b4a", air: "#4ab0c2", water: "#3a6cb0" };
+const ELEMENT_COLOR = {
+  fire: "var(--astro-fire)",
+  earth: "var(--astro-earth)",
+  air: "var(--astro-air)",
+  water: "var(--astro-water)"
+};
 
 const inputBirth = ref("");
 useActivePersonBirth(inputBirth, { onReady: loadAll }); // nhập 1 lần → tự vẽ; đổi profile → vẽ lại
@@ -185,9 +190,9 @@ function fmtDate(iso) {
             <rect :x="r.x" :y="20" :width="r.width" :height="32" :fill="r.color" fill-opacity="0.4"
               :stroke="r.color" stroke-opacity="0.7" stroke-width="0.6" />
             <text v-if="r.width > 25" :x="r.x + r.width / 2" :y="40" text-anchor="middle" class="r-glyph">
-              {{ SIGN_GLYPH[r.sign] }}
+              {{ signGlyph(r.sign) }}
             </text>
-            <title>{{ SIGN_VI[r.sign] }} · từ {{ fmtDate(r.date_start_utc) }} đến {{ fmtDate(r.date_end_utc) }}</title>
+            <title>{{ signVi(r.sign) }} · từ {{ fmtDate(r.date_start_utc) }} đến {{ fmtDate(r.date_end_utc) }}</title>
           </g>
           <g v-for="t in yearTicks" :key="`t-${t.age}`">
             <line :x1="t.x" :y1="52" :x2="t.x" :y2="56" stroke="rgba(255,255,255,0.3)" />
@@ -205,7 +210,7 @@ function fmtDate(iso) {
         <li v-for="p in phasesData.phases" :key="`p-${p.age_start}`">
           <span class="age">{{ p.age_start.toFixed(1) }}–{{ p.age_end !== null ? p.age_end.toFixed(1) : "..." }}t</span>
           <span class="sign" :style="{ color: ELEMENT_COLOR[SIGN_ELEMENT[p.sign]] }">
-            {{ SIGN_GLYPH[p.sign] }} {{ SIGN_VI[p.sign] }}
+            {{ signGlyph(p.sign) }} {{ signVi(p.sign) }}
           </span>
           <span class="dt">{{ fmtDate(p.date_start_utc) }} → {{ fmtDate(p.date_end_utc) }}</span>
         </li>

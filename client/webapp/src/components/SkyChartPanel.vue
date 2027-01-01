@@ -42,10 +42,10 @@ const SIGN_ELEMENT = {
 
 const ELEMENT_VI = { fire: "Hỏa", earth: "Thổ", air: "Phong", water: "Thủy" };
 const ELEMENT_COLOR = {
-  fire: "#d65a4a",
-  earth: "#9a7b4a",
-  air: "#4ab0c2",
-  water: "#3a6cb0"
+  fire: "var(--astro-fire)",
+  earth: "var(--astro-earth)",
+  air: "var(--astro-air)",
+  water: "var(--astro-water)"
 };
 
 const BODY_VI = {
@@ -863,10 +863,10 @@ onMounted(() => {
   border-radius: 999px;
 }
 
-.chart-legend .fire { background: #d65a4a; }
-.chart-legend .earth { background: var(--read-btn-bg); }
-.chart-legend .air { background: var(--read-btn-grad); }
-.chart-legend .water { background: var(--read-btn-grad); }
+.chart-legend .fire { background: var(--astro-fire); }
+.chart-legend .earth { background: var(--astro-earth); }
+.chart-legend .air { background: var(--astro-air); }
+.chart-legend .water { background: var(--astro-water); }
 
 .sky-dual-imagery {
   display: grid;
