@@ -426,6 +426,8 @@ BOOK_TITLES = {
     "nhan-tuong-baldwin-1906-pd": "James Mark Baldwin · Cái Tôi Thói Quen (1906 / gốc 1897 · New York)",
     "nhan-tuong-tuan-tu-nho-hieu-pd": "Tuân Tử · Nho Hiệu Thiên — Thực Hành & Chuyển Hóa (Wikisource)",
     "nhan-tuong-mcdougall-1912-pd": "William McDougall · Tâm Lý Học Xã Hội (1912 / gốc 1908 · Boston)",
+    "nhan-tuong-tuan-tu-vuong-che-pd": "Tuân Tử · Vương Chế Thiên — Công Bằng & Lắng Nghe Trung Hòa (Wikisource)",
+    "nhan-tuong-lotze-1885-pd": "Hermann Lotze · Tiểu Vũ Trụ Con Người (1885 · New York)",
     # Tổng tập thực chứng tự chủ (PUBLIC-DOMAIN, 100% nghiên cứu YI-Chronos — 6/6 PDF)
     "bat-tu-thuc-chung-tong-hop": "Bát Tự Thực Chứng — Tổng Tập 40 Chuyên Khảo (v15.0)",
     "trach-nhat-xong-dat-tet-2027": "Trạch Nhật, Xuất Hành & Xông Đất Tết Đinh Mùi 2027 (Thực Chứng)",
@@ -701,6 +703,8 @@ BOOK_CATEGORIES = {
     "nhan-tuong-baldwin-1906-pd": "Nhân Tướng Học",
     "nhan-tuong-tuan-tu-nho-hieu-pd": "Nhân Tướng Học",
     "nhan-tuong-mcdougall-1912-pd": "Nhân Tướng Học",
+    "nhan-tuong-tuan-tu-vuong-che-pd": "Nhân Tướng Học",
+    "nhan-tuong-lotze-1885-pd": "Nhân Tướng Học",
     "bat-tu-thuc-chung-tong-hop": "Tứ Trụ — Bát Tự",
     "trach-nhat-xong-dat-tet-2027": "Lịch — Phong Thuỷ",
 }

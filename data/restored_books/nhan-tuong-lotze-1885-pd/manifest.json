@@ -1,0 +1,21 @@
+{
+  "book_id": "nhan-tuong-lotze-1885-pd",
+  "title_vi": "Lotze · Tiểu Vũ Trụ Con Người (1885)",
+  "title_orig": "Microcosmus (1885)",
+  "author": "Hermann Lotze (1885 · Song ngữ Anh–Việt)",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "en",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-lotze-1885-v1.0.pdf",
+  "sources_http_200": [
+    "https://archive.org/details/microcosmus00unkngoog"
+  ],
+  "monograph_count": 6,
+  "total_pages": 8,
+  "pdf_pages": 8,
+  "pdf_bytes": 269043,
+  "chars": 6477
+}
