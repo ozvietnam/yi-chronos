@@ -24,7 +24,7 @@ import logging
 import os
 import signal
 import sys
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 import httpx
 
@@ -45,7 +45,7 @@ TELEGRAM_API_BASE = "https://api.telegram.org"
 
 @dataclass
 class TelegramConfig:
-    token: str
+    token: str = field(repr=False)
     allowed_users: set[int]      # empty set = open to all
     poll_timeout: int = 30
     request_timeout: int = 60
