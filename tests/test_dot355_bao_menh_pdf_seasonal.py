@@ -29,3 +29,19 @@ def test_plain_dual_block_handles_bad_month_and_dai_van_safely() -> None:
     assert "Nhật Chủ ·" in out
     assert "Khí hậu mùa sinh" not in out
     assert "Chặng Đại Vận hiện tại" not in out
+
+
+def test_plain_dual_block_guards_minimal_current_dai_van() -> None:
+    out = _compose_plain_dual_block(
+        {
+            "dai_van": {
+                "current_dai_van": {
+                    "stem_plain": {"plain_label": "Gỗ lớn"},
+                }
+            }
+        }
+    )
+    assert "<b>Chặng Đại Vận hiện tại</b><br>Gỗ lớn</div>" in out
+    assert "– tuổi" not in out
+    assert " — ." not in out
+    assert ".." not in out
