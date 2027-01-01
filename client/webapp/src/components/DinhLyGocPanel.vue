@@ -43,10 +43,10 @@ async function khiMo(e) {
 <template>
   <details class="dlg-drawer" @toggle="khiMo">
     <summary class="dlg-summary">
-      Vì sao mọi việc trong đời thường đi thành cặp? · {{ danhSach.length || 18 }} quy luật gốc
+      Vì sao mọi việc trong đời thường đi thành cặp? · {{ danhSach.length || 24 }} quy luật gốc
     </summary>
     <div class="dlg-body">
-      <p v-if="dangTai" class="dlg-note">Đang mở 18 quy luật gốc…</p>
+      <p v-if="dangTai" class="dlg-note">Đang mở 24 quy luật gốc…</p>
       <p v-else-if="loi" class="dlg-err">{{ loi }}</p>
       <div v-else-if="danhSach.length" class="dlg-list">
         <details v-for="item in danhSach" :key="item.id" class="dlg-card">
