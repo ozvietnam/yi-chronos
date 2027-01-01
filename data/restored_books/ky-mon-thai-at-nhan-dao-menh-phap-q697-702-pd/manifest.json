@@ -1,0 +1,25 @@
+{
+  "book_id": "ky-mon-thai-at-nhan-dao-menh-phap-q697-702-pd",
+  "title_vi": "Thái Ất Nhân Đạo Mệnh Pháp Toàn Biên (Đồ Thư Tích Thành · Q.697–702)",
+  "title_orig": "Thai At Nhan Dao Menh Phap Toan Bien (Do Thu Tich Thanh · Q.697–702)",
+  "author": "Khuyết danh thời Minh – Thanh (Trần Mộng Lôi biên trong Cổ Kim Đồ Thư Tích Thành)",
+  "author_vi": "Thái Ất Chân Quyết cổ truyền (Trần Mộng Lôi biên tập · Tích Thành)",
+  "era_vi": "Minh – Thanh (Ung Chính 4 · 1726 · Cổ Kim Đồ Thư Tích Thành)",
+  "school": "thai_at",
+  "subject_id": "ky_mon_thai_at",
+  "source_edition": "Cổ Kim Đồ Thư Tích Thành · Bác Vật Vựng Biên Nghệ Thuật Điển Quyển 697–702 (6 Tệp Đủ)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang từ Thái Ất Nhân Đạo Mệnh Pháp (Cổ Kim Đồ Thư Tích Thành Quyển 697–702 · 6 quyển đủ): 4.316 dòng, 85.457 thô / 85.207 bỏ thẻ / 79.090 không trắng, 65.851 chữ Hán (1 Mở rộng A), 20 vị trí đồ hình, 1 chữ cổ, 5 khảo chứng và 0 ô vuông. Gồm Tổ Số Ngũ Nguyên 72 cục, Đại Hạn bất quân 12 cung, đủ 16 Thần, Nhị–Lục Thần đồng cung và Lưu Niên Phi Tinh.",
+  "bytes_utf8": 16669
+}

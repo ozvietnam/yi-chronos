@@ -1,0 +1,25 @@
+{
+  "book_id": "tu-vi-thong-chiem-dai-tuong-lich-tinh-kinh-pd",
+  "title_vi": "Thông Chiêm Đại Tượng Lịch Tinh Kinh (Chính Thống Đạo Tạng · Thượng Hạ 2 Quyển)",
+  "title_orig": "Thong Chiem Dai Tuong Lich Tinh Kinh (Chinh Thong Dao Tang · Thuong Ha 2 Quyen)",
+  "author": "Cổ truyền (Chính Thống Đạo Tạng · Động Chân Bộ Chúng Thuật Loại)",
+  "author_vi": "Tinh Kinh cổ truyền (Chính Thống Đạo Tạng · Động Chân Bộ Chúng Thuật Loại)",
+  "era_vi": "Hán Đường – Minh (Chính Thống Đạo Tạng · 1445)",
+  "school": "tu_vi",
+  "subject_id": "tu_vi",
+  "source_edition": "Chính Thống Đạo Tạng · Động Chân Bộ Chúng Thuật Loại · Thông Chiêm Đại Tượng Lịch Tinh Kinh 2 Quyển (1 Tệp Gồm 2 Quyển)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng 10 trang sạch từ Thông Chiêm Đại Tượng Lịch Tinh Kinh (Chính Thống Đạo Tạng · Động Chân Bộ · Thượng Hạ 2 Quyển): 192 dòng, 11.405 thô / 11.405 bỏ thẻ / 11.213 không trắng, 9.006 chữ Hán (100 phần trăm thông dụng), 20 đề mục chấm đen và 0 ô vuông. Gồm Tử Vi Cung 50 sao, Thiên Thị Viên, Đông Phương Thất Tú 33 sao, Bắc Phương Thất Tú 35 sao và 12 sao Chư Hầu.",
+  "bytes_utf8": 17204
+}

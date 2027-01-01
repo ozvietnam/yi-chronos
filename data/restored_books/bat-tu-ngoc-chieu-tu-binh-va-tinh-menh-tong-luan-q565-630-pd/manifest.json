@@ -1,0 +1,25 @@
+{
+  "book_id": "bat-tu-ngoc-chieu-tu-binh-va-tinh-menh-tong-luan-q565-630-pd",
+  "title_vi": "Ngọc Chiếu Từ Tử Bình Chú & Tinh Mệnh Bộ Tổng Luận (Đồ Thư Tích Thành · Q.565 · 629–630)",
+  "title_orig": "Ngoc Chieu Tu Tu Binh Chu & Tinh Menh Bo Tong Luan (Do Thu Tich Thanh · Q.565 · 629–630)",
+  "author": "Quách Phác (chính văn) · Từ Tử Bình chú · nhiều tác giả Hán – Minh (Trần Mộng Lôi biên)",
+  "author_vi": "Quách Phác · Từ Tử Bình (chú Ngọc Chiếu) & chư gia Tinh Mệnh (Trần Mộng Lôi biên)",
+  "era_vi": "Tấn – Thanh (Ung Chính 4 · 1726 · Cổ Kim Đồ Thư Tích Thành)",
+  "school": "bat_tu",
+  "subject_id": "bat_tu",
+  "source_edition": "Cổ Kim Đồ Thư Tích Thành · Bác Vật Vựng Biên Nghệ Thuật Điển Quyển 565, 629 & 630 (3 Tệp Đủ)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng 10 trang sạch từ Cổ Kim Đồ Thư Tích Thành Quyển 565 (Ngọc Chiếu Thần Ứng Chân Kinh · Từ Tử Bình Chú) và Quyển 629–630 (Tinh Mệnh Bộ Tổng Luận · Danh Lưu · Nghệ Văn · Kỷ Sự · Tạp Lục): 1.748 dòng, 43.689 thô / 43.667 bỏ thẻ / 41.726 không trắng, 33.372 chữ Hán (6 Mở rộng A), 2 chữ cổ, 1 khảo chứng và 0 ô vuông.",
+  "bytes_utf8": 17210
+}

@@ -426,6 +426,7 @@ tests/test_w204_pd_quocngu_sonhaikinh.py
 tests/test_w205_pd_tukhothatphu_6bo.py
 tests/test_w206_pd_tukhothanso_6bo.py
 tests/test_w207_pd_thinshelf_6bo.py
+tests/test_w208_pd_thinshelf_6bo.py
 tests/test_w20_pd_taiyi_heluo.py
 tests/test_w21_pd_yinfu_westcott.py
 tests/test_w22_pd_shenfeng_dili.py
