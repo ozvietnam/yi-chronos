@@ -1483,7 +1483,7 @@ def _is_safe_cache_dir(cache_dir: Path) -> bool:
     except FileNotFoundError:
         return False
     except OSError as exc:
-        logger.warning("Không thể kiểm tra thư mục PDF disk cache (%s): %s", cache_dir, exc)
+        logger.warning("Không thể kiểm tra thư mục PDF disk cache (%s)", type(exc).__name__)
         return False
     if stat.S_ISLNK(st.st_mode) or not stat.S_ISDIR(st.st_mode):
         logger.warning("Bỏ qua PDF disk cache vì đường dẫn không phải thư mục an toàn: %s", cache_dir)
@@ -1505,10 +1505,10 @@ def _ensure_pdf_cache_dir(cache_dir: Path) -> bool:
             cache_dir.mkdir(parents=True, exist_ok=True, mode=0o700)
             st = os.lstat(cache_dir)
         except OSError as exc:
-            logger.warning("Không thể tạo thư mục PDF disk cache (%s): %s", cache_dir, exc)
+            logger.warning("Không thể tạo thư mục PDF disk cache (%s)", type(exc).__name__)
             return False
     except OSError as exc:
-        logger.warning("Không thể truy cập thư mục PDF disk cache (%s): %s", cache_dir, exc)
+        logger.warning("Không thể truy cập thư mục PDF disk cache (%s)", type(exc).__name__)
         return False
     if stat.S_ISLNK(st.st_mode) or not stat.S_ISDIR(st.st_mode):
         logger.warning("Bỏ qua PDF disk cache vì đường dẫn không phải thư mục an toàn: %s", cache_dir)
@@ -1520,12 +1520,12 @@ def _ensure_pdf_cache_dir(cache_dir: Path) -> bool:
         try:
             os.chmod(cache_dir, 0o700)
         except OSError as exc:
-            logger.warning("Không thể đặt quyền 0700 cho thư mục PDF disk cache (%s): %s", cache_dir, exc)
+            logger.warning("Không thể đặt quyền 0700 cho thư mục PDF disk cache (%s)", type(exc).__name__)
             return False
         try:
             st = os.lstat(cache_dir)
         except OSError as exc:
-            logger.warning("Không thể kiểm lại thư mục PDF disk cache (%s): %s", cache_dir, exc)
+            logger.warning("Không thể kiểm lại thư mục PDF disk cache (%s)", type(exc).__name__)
             return False
         if (
             stat.S_ISLNK(st.st_mode)
@@ -1609,7 +1609,7 @@ def _evict_pdf_disk_cache(cache_dir: Path) -> None:
                     continue
                 entries.append((st.st_mtime_ns, st.st_size, Path(entry.path)))
     except OSError as exc:
-        logger.warning("Không thể quét PDF disk cache để dọn dẹp: %s", exc)
+        logger.warning("Không thể quét PDF disk cache để dọn dẹp: %s", type(exc).__name__)
         return
 
     remaining_files = len(entries)
@@ -1627,7 +1627,7 @@ def _evict_pdf_disk_cache(cache_dir: Path) -> None:
             remaining_files -= 1
             remaining_bytes -= size
         except OSError as exc:
-            logger.warning("Không thể xóa tệp PDF disk cache cũ (%s): %s", path.name, exc)
+            logger.warning("Không thể xóa tệp PDF disk cache cũ (%s): %s", path.name, type(exc).__name__)
         else:
             remaining_files -= 1
             remaining_bytes -= size
@@ -1666,7 +1666,7 @@ def _write_pdf_disk_cache(
         tmp_path = None
         wrote = True
     except OSError as exc:
-        logger.warning("Không thể ghi PDF disk cache (%s): %s", target.name, exc)
+        logger.warning("Không thể ghi PDF disk cache (%s): %s", target.name, type(exc).__name__)
     finally:
         if fd is not None:
             try:
