@@ -4,7 +4,7 @@
  * Chọn sage muốn hỏi → Hội Đồng đa-sage luận cho người đang xem → xem TỪNG tiếng nói + tổng
  * hợp arbiter. Không chọn sage = Trọng tài tự định tuyến. Login-gated; tốn gói/free/xu.
  */
-import { ref, computed, onMounted, onUnmounted } from "vue";
+import { ref, computed, onMounted, onUnmounted, watch } from "vue";
 import { activePerson, personLabel } from "../stores/userDataStore.js";
 import { sessionToken } from "../stores/authStore.js";
 import ActivePersonBar from "./ActivePersonBar.vue";
@@ -17,7 +17,17 @@ const loading = ref(false);
 const err = ref("");
 const elapsed = ref(0);             // giây đã chờ (council luận sâu chạy ngầm)
 const LS_KEY = "yi_council_job";    // nhớ job đang chạy → quay lại vẫn tự hiện kết quả
+const MAX_POLL_FAILS = 3;
 let pollTimer = null, tickTimer = null;
+let reqSeq = 0;
+
+function asPlainObj(data) {
+  return data && typeof data === "object" && !Array.isArray(data) ? data : null;
+}
+
+function clearSavedJob() {
+  try { localStorage.removeItem(LS_KEY); } catch { /* noop */ }
+}
 
 function stopTimers() {
   if (pollTimer) { clearTimeout(pollTimer); pollTimer = null; }
@@ -28,6 +38,16 @@ const personName = computed(() => (activePerson.value ? personLabel(activePerson
 const personKey = computed(() => activePerson.value?.person_key || "self");
 const hasBirth = computed(() => !!activePerson.value?.birth_datetime_local);
 
+watch(personKey, () => {
+  reqSeq += 1;
+  stopTimers();
+  loading.value = false;
+  result.value = null;
+  err.value = "";
+  elapsed.value = 0;
+  resumePending();
+}, { flush: "sync" });
+
 function authHeaders() {
   const h = { "Content-Type": "application/json" };
   if (sessionToken.value) h["X-Session-Token"] = sessionToken.value;
@@ -37,8 +57,11 @@ function authHeaders() {
 async function loadSages() {
   try {
     const r = await fetch("/api/hermes/sages", { headers: authHeaders(), credentials: "include" });
-    const d = await r.json();
-    if (r.ok) sages.value = d.sages || [];
+    if (!r.ok) return;
+    let raw = null;
+    try { raw = await r.json(); } catch { raw = null; }
+    const d = asPlainObj(raw);
+    if (d && Array.isArray(d.sages)) sages.value = d.sages;
   } catch { /* picker là tùy chọn — lỗi không chặn */ }
 }
 
@@ -51,6 +74,8 @@ function toggle(tag) {
 async function askCouncil() {
   if (!question.value.trim()) { err.value = "Bạn viết câu hỏi vào ô trên đã nhé."; return; }
   if (!hasBirth.value) { err.value = "Hồ sơ đang chọn chưa có giờ sinh nên chưa đọc được lá số."; return; }
+  const seq = ++reqSeq;
+  const targetKey = personKey.value;
   loading.value = true; err.value = ""; result.value = null; elapsed.value = 0;
   stopTimers();
   tickTimer = setInterval(() => { elapsed.value += 1; }, 1000);
@@ -58,52 +83,109 @@ async function askCouncil() {
     const agents = picked.value.size ? [...picked.value] : null;   // null = Trọng tài tự chọn
     const r = await fetch("/api/hermes/council/enqueue", {
       method: "POST", headers: authHeaders(), credentials: "include",
-      body: JSON.stringify({ question: question.value, person_key: personKey.value, agents }),
+      body: JSON.stringify({ question: question.value, person_key: targetKey, agents }),
     });
-    const d = await r.json();
-    if (!r.ok) { err.value = d.detail || `Lỗi ${r.status}`; loading.value = false; stopTimers(); return; }
+    if (seq !== reqSeq || targetKey !== personKey.value) return;
+    let raw = null;
+    try { raw = await r.json(); } catch { raw = null; }
+    if (seq !== reqSeq || targetKey !== personKey.value) return;
+    const d = asPlainObj(raw);
+    if (!r.ok) {
+      err.value = typeof d?.detail === "string" ? d.detail : `Lỗi ${r.status}`;
+      loading.value = false; stopTimers(); return;
+    }
+    if (!d) {
+      err.value = "Dữ liệu trả về chưa hợp lệ. Bạn thử hỏi lại sau nhé.";
+      loading.value = false; stopTimers(); return;
+    }
     if (d.status !== "processing") {       // scope: ngoài miền / cần làm rõ → hiện lời mời luôn
       result.value = d; loading.value = false; stopTimers(); return;
     }
-    try { localStorage.setItem(LS_KEY, JSON.stringify({ job_id: d.job_id, q: question.value })); } catch { /* noop */ }
-    pollJob(d.job_id);
-  } catch (e) { err.value = String(e.message || e); loading.value = false; stopTimers(); }
+    if (typeof d.job_id !== "string" || !d.job_id) {
+      err.value = "Chưa tạo được mã phiên đọc. Bạn thử lại sau nhé.";
+      loading.value = false; stopTimers(); return;
+    }
+    try { localStorage.setItem(LS_KEY, JSON.stringify({ job_id: d.job_id, q: question.value, person_key: targetKey })); } catch { /* noop */ }
+    pollJob(d.job_id, seq, targetKey, 0);
+  } catch (e) {
+    if (seq !== reqSeq || targetKey !== personKey.value) return;
+    err.value = String(e?.message || e); loading.value = false; stopTimers();
+  }
 }
 
-async function pollJob(jobId) {
+async function pollJob(jobId, seq, targetKey, fails = 0) {
+  if (seq !== reqSeq || targetKey !== personKey.value) return;
   try {
-    const r = await fetch(`/api/hermes/council/job/${jobId}`, { headers: authHeaders(), credentials: "include" });
-    const d = await r.json();
+    const r = await fetch(`/api/hermes/council/job/${encodeURIComponent(jobId)}`, { headers: authHeaders(), credentials: "include" });
+    if (seq !== reqSeq || targetKey !== personKey.value) return;
+    if (r.status === 404) {
+      err.value = "Không tìm thấy phiên đọc đang chờ. Bạn có thể gửi lại câu hỏi nhé.";
+      loading.value = false; stopTimers(); clearSavedJob();
+      return;
+    }
+    if (!r.ok) {
+      if (fails + 1 >= MAX_POLL_FAILS) {
+        err.value = "Chưa lấy được kết quả từ hội đồng. Bạn thử gửi lại sau nhé.";
+        loading.value = false; stopTimers();
+        return;
+      }
+      pollTimer = setTimeout(() => pollJob(jobId, seq, targetKey, fails + 1), 8000);
+      return;
+    }
+    let raw = null;
+    try { raw = await r.json(); } catch { raw = null; }
+    if (seq !== reqSeq || targetKey !== personKey.value) return;
+    const d = asPlainObj(raw);
+    if (!d) {
+      if (fails + 1 >= MAX_POLL_FAILS) {
+        err.value = "Dữ liệu kết quả chưa hợp lệ. Bạn thử gửi lại sau nhé.";
+        loading.value = false; stopTimers();
+        return;
+      }
+      pollTimer = setTimeout(() => pollJob(jobId, seq, targetKey, fails + 1), 8000);
+      return;
+    }
     if (d.state === "SUCCESS") {
-      result.value = d.result || {}; loading.value = false; stopTimers();
-      try { localStorage.removeItem(LS_KEY); } catch { /* noop */ }
+      result.value = asPlainObj(d.result) || {}; loading.value = false; stopTimers();
+      clearSavedJob();
       return;
     }
     if (d.state === "FAILURE") {
       err.value = "Hội đồng gặp trục trặc khi luận. Bạn thử hỏi lại sau nhé.";
       loading.value = false; stopTimers();
-      try { localStorage.removeItem(LS_KEY); } catch { /* noop */ }
+      clearSavedJob();
       return;
     }
-    pollTimer = setTimeout(() => pollJob(jobId), 5000);     // PENDING/STARTED → chờ tiếp
+    pollTimer = setTimeout(() => pollJob(jobId, seq, targetKey, 0), 5000);     // PENDING/STARTED → chờ tiếp
   } catch {
-    pollTimer = setTimeout(() => pollJob(jobId), 8000);     // lỗi mạng tạm → thử lại
+    if (seq !== reqSeq || targetKey !== personKey.value) return;
+    if (fails + 1 >= MAX_POLL_FAILS) {
+      err.value = "Mạng gián đoạn khi chờ kết quả. Bạn thử lại sau nhé.";
+      loading.value = false; stopTimers();
+      return;
+    }
+    pollTimer = setTimeout(() => pollJob(jobId, seq, targetKey, fails + 1), 8000);     // lỗi mạng tạm → thử lại
   }
 }
 
-function resumePending() {       // quay lại trang khi job còn chạy → tiếp tục poll, tự hiện
+function resumePending() {       // quay lại trang khi job còn chạy → chỉ nối lại nếu khớp đúng hồ sơ
   let saved = null;
-  try { saved = JSON.parse(localStorage.getItem(LS_KEY) || "null"); } catch { saved = null; }
-  if (saved && saved.job_id) {
-    loading.value = true; elapsed.value = 0; question.value = saved.q || question.value;
-    stopTimers();
-    tickTimer = setInterval(() => { elapsed.value += 1; }, 1000);
-    pollJob(saved.job_id);
+  try { saved = JSON.parse(localStorage.getItem(LS_KEY) || "null"); } catch { clearSavedJob(); return; }
+  if (!saved || typeof saved !== "object" || Array.isArray(saved) || typeof saved.job_id !== "string" || !saved.job_id || !saved.person_key) {
+    if (saved !== null) clearSavedJob();
+    return;
   }
+  if (saved.person_key !== personKey.value) return;
+  const seq = ++reqSeq;
+  const targetKey = personKey.value;
+  loading.value = true; elapsed.value = 0; question.value = saved.q || question.value;
+  stopTimers();
+  tickTimer = setInterval(() => { elapsed.value += 1; }, 1000);
+  pollJob(saved.job_id, seq, targetKey, 0);
 }
 
 onMounted(() => { loadSages(); resumePending(); });
-onUnmounted(stopTimers);
+onUnmounted(() => { reqSeq += 1; stopTimers(); });
 </script>
 
 <template>
