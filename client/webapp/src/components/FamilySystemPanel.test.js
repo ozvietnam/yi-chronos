@@ -93,8 +93,9 @@ describe("FamilySystemPanel (ngăn phép tính Tầng 3)", () => {
     expect(resEl.compareDocumentPosition(drawer) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(drawer.textContent).toContain("mod 8");
     expect(drawer.textContent).toContain("mod 6");
-    expect(resEl.textContent).toContain("Chánh");
-    expect(resEl.textContent).toContain("Báo");
+    for (const lbl of ["Chánh", "Hỗ", "Biến", "Giao", "Phục", "Báo"]) {
+      expect(resEl.textContent).toContain(lbl);
+    }
     const dualCards = block.querySelectorAll('[data-test="family-dual-imagery"] .fs-dual-card');
     expect(dualCards.length).toBe(1);
     expect(dualCards[0].textContent).toContain("Thượng & Hạ cùng quẻ · Quẻ Khảm");

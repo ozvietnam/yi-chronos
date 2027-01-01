@@ -492,7 +492,7 @@ h6 {
   margin-top: 6px;
   color: var(--read-text);
 }
-.unified-result strong { font-size: 1.1rem; color: var(--read-han); }
+.unified-result > strong { font-size: 1.1rem; color: var(--read-han); }
 .unified-result small { color: var(--read-text-dim); font-size: 0.72rem; }
 
 .derived-row { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 6px; }

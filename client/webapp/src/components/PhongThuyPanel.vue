@@ -11,10 +11,11 @@ const ptDualCards = computed(() => {
   if (!dt) return [];
   const facing = layHinhTuongQuai(dt.la_ban?.quai);
   const cp = dt.bat_trach?.cung_phi;
-  const rawQuai = typeof cp?.quai === "string" ? cp.quai : "";
+  const rawQuai = typeof cp?.quai === "string" ? cp.quai.trim() : "";
   const rawLabel = typeof cp?.label === "string" ? cp.label.trim() : "";
   const labelToken = rawLabel ? rawLabel.split(/\s|\(/)[0] : "";
-  const cungToken = rawQuai || (/^[1-8]$/.test(labelToken) ? "" : labelToken);
+  const candidate = rawQuai || labelToken;
+  const cungToken = /^[1-8]$/.test(candidate) ? "" : candidate;
   const kua = layHinhTuongQuai(cungToken);
   if (facing && kua && facing.so === kua.so) {
     return [{ key: "same", role: "Hướng nhà & Cung phi cùng quẻ", data: facing }];
