@@ -330,6 +330,7 @@ POST /api/tu-vi/holistic-verify
 POST /api/tu-vi/hop-hon
 POST /api/tu-vi/luan-con
 GET /api/tu-vi/luu-nguyet
+GET /api/tu-vi/luu-nien-12-thang
 POST /api/tu-vi/phe-menh-sau
 GET /api/tu-vi/phe-menh-sau/tinh-trang
 POST /api/tu-vi/q4/cdk/eval-cach-cuc
