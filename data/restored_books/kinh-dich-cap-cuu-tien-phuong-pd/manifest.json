@@ -1,0 +1,23 @@
+{
+  "book_id": "kinh-dich-cap-cuu-tien-phuong-pd",
+  "title_vi": "Cấp Cứu Tiên Phương (Tứ Khố Toàn Thư — 6 Quyển, Khuyết Danh)",
+  "author_vi": "Khuyết danh (phục nguyên từ Vĩnh Lạc Đại Điển và Đạo tạng)",
+  "era_vi": "Cổ bản tiền Minh (phục nguyên Tứ Khố; Đề yếu 9/1781)",
+  "school": "dong_y_van_khi",
+  "subject_id": "kinh_dich",
+  "source_edition": "Khâm Định Tứ Khố Toàn Thư (Văn Uyên Các), Tử bộ 5, Y gia loại, 8 tệp",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Cấp Cứu Tiên Phương (Văn Uyên Các Tứ Khố Toàn Thư, 8 tệp, 14.259 chữ Hán thuộc dải chuẩn / 1.074 dòng sạch): 6 quyển chuyên sâu Bối sang, Đinh sang (Truy đinh đoạt mệnh thang), Nhãn khoa (dị tự chữ tiên ở Q.3), Trĩ chứng, Tạp sang và Tiểu nhi kèm phiếu Khảo chứng Q.2 bổ sung chữ mạch; Tán 83, Độc 77, Phương 76 (tách 6 tiêu đề), Hoàn 75, Thang 70, Tửu 61, Mắt 58, Dán/Đắp 53. Kho PD kinh_dich / dong_y_van_khi.",
+  "bytes_utf8": 21239
+}

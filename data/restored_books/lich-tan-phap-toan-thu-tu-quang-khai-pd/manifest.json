@@ -1,0 +1,23 @@
+{
+  "book_id": "lich-tan-phap-toan-thu-tu-quang-khai-pd",
+  "title_vi": "Tân Pháp Toán Thư (Tứ Khố Toàn Thư — 100 Quyển)",
+  "author_vi": "Từ Quang Khải, Lý Chi Tảo, Lý Thiên Kinh, Long Hoa Dân, Đặng Ngọc Hàm, La Nhã Các & Thang Nhược Vọng",
+  "era_vi": "Cuối nhà Minh — đầu nhà Thanh (1629–1645; Đề yếu 11/1781)",
+  "school": "lich_phong_thuy",
+  "subject_id": "lich_phong_thuy",
+  "source_edition": "Khâm Định Tứ Khố Toàn Thư (Văn Uyên Các), Tử bộ 6, Thiên văn toán pháp loại, 105 tệp",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Tân Pháp Toán Thư (Văn Uyên Các Tứ Khố Toàn Thư, 105 tệp gồm 5 tiền văn và đủ 100 quyển Q.1–100 với 91 quyển nội dung dày và 9 quyển bảng lược số, 677.669 chữ Hán thuộc dải chuẩn / 41.352 dòng sạch): Hoàng đạo 1.621, Xích đạo 1.502, tam giác 562, nguyệt thực 522, nhật thực 466, hằng tinh 433, tiết khí trung khí 264, Lý Thiên Kinh 146, Đa Lộc Mỗ 145, Đệ Cốc 138, Thang Nhược Vọng 93, Từ Quang Khải 55 (54 chính văn + 1 dòng tiêu đề Q.95), Copernicus 14 (9 Ca Bạch Ni + 5 Cốc Bạch Ni). Kho PD lich_phong_thuy / lich_phong_thuy.",
+  "bytes_utf8": 20568
+}

@@ -1,0 +1,23 @@
+{
+  "book_id": "kinh-dich-tuc-danh-y-loai-an-nguy-chi-tu-pd",
+  "title_vi": "Tục Danh Y Loại Án (Tứ Khố Toàn Thư — 60 Quyển)",
+  "author_vi": "Ngụy Chi Tú (biểu tự Ngọc Hoành, người Tiền Đường, đời Thanh)",
+  "era_vi": "Nhà Thanh (Đề yếu 12/1781)",
+  "school": "dong_y_van_khi",
+  "subject_id": "kinh_dich",
+  "source_edition": "Khâm Định Tứ Khố Toàn Thư (Văn Uyên Các), Tử bộ 5, Y gia loại, 61 tệp",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Tục Danh Y Loại Án (Văn Uyên Các Tứ Khố Toàn Thư, 61 tệp, 644.034 chữ Hán thuộc dải chuẩn / 34.765 dòng sạch): nối tiếp Danh Y Loại Án đạt 940.029 chữ bệnh án lâm sàng, Tiết Lập Trai dẫn đầu 384 lượt (gồm 1 dị tự Q.36), Chu Đan Khê 151, Mậu Trọng Thuần 120 (gồm 1 dị tự Q.1), Trương Trọng Cảnh 89, Lý Đông Viên 62, Tú án 52, Dụ Gia Ngôn 48, Lý Trung Tử 43, Trương Cảnh Nhạc 39. Kho PD kinh_dich / dong_y_van_khi.",
+  "bytes_utf8": 20716
+}

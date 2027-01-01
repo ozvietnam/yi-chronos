@@ -1,0 +1,23 @@
+{
+  "book_id": "lich-bieu-do-thuyet-hung-tam-bat-pd",
+  "title_vi": "Biểu Độ Thuyết (Tứ Khố Toàn Thư — 1 Quyển · Thiên Văn Bóng Nắng)",
+  "author_vi": "Hùng Tam Bạt (khẩu dịch) và Chu Tử Ngu (biên soạn, đời Minh)",
+  "era_vi": "Nhà Minh (năm Vạn Lịch Giáp Dần 1614; Đề yếu tháng 10/1781)",
+  "school": "lich_phong_thuy",
+  "subject_id": "lich_phong_thuy",
+  "source_edition": "Khâm Định Tứ Khố Toàn Thư (Văn Uyên Các), Tử bộ 6, Thiên văn toán pháp loại 1 (Thôi bộ), trọn 1 quyển trên 1 trang nguồn",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm chứng lượng giác từ Biểu Độ Thuyết (Văn Uyên Các Tứ Khố Toàn Thư, 1 trang nguồn duy nhất; thô 12.226 ký tự / 785 dòng / 11.187 chữ Hán; chính văn sạch sau loại ký tự khoảng trắng không độ rộng và bản quyền còn 12.053 ký tự / 781 dòng / 11.151 chữ Hán thuộc bộ CJK chuẩn và mở rộng A–G): 5 đề luận nền tảng (chuyển động đều, địa cầu tâm, trái đất như một điểm, đất tròn lệch giờ, đầu cọc tâm đất), 6 phép đo thực hành tới đồng hồ mặt trời Nhật quỹ; kiểm chứng chéo 4/4 số liệu bóng thẳng và bóng ngược tại Thuận Thiên Phủ khớp hệ lục thập phân thang 12 phần; ghi nhận Đề yếu ghép chung Giản Bình Nghi Thuyết và 5 mã chữ hiếm bộ mở rộng A (4), B (1). Kho PD lich_phong_thuy.",
+  "bytes_utf8": 20045
+}

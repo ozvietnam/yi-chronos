@@ -1,0 +1,23 @@
+{
+  "book_id": "lich-vien-dung-giao-nghia-ly-chi-tao-pd",
+  "title_vi": "Viên Dung Giảo Nghĩa (Tứ Khố Toàn Thư — 1 Quyển)",
+  "author_vi": "Lý Chi Tảo (tự Chấn Chi, hiệu Lương Am, đời Minh; theo lời truyền thụ của Lợi Mã Đậu)",
+  "era_vi": "Nhà Minh (Lời tựa gốc tháng 11 năm Mậu Thân 1608; Đề yếu 12/1781 ghi Vạn Lịch Giáp Dần 1614)",
+  "school": "lich_phong_thuy",
+  "subject_id": "lich_phong_thuy",
+  "source_edition": "Khâm Định Tứ Khố Toàn Thư (Văn Uyên Các), Tử bộ 6, Thiên văn toán pháp loại 1 (Thôi bộ), trọn 1 quyển trên 1 trang nguồn",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có khảo chứng từ Viên Dung Giảo Nghĩa (Văn Uyên Các Tứ Khố Toàn Thư, Tử bộ 6 Thiên văn toán pháp loại 1, 1 trang nguồn duy nhất; thô 11.240 ký tự / 661 dòng / 10.191 chữ Hán; chính văn sạch sau loại ký tự khoảng trắng không độ rộng và 3 dòng bản quyền là 11.074 ký tự / 658 dòng / 10.151 chữ Hán thuộc bộ CJK chuẩn và mở rộng A–G): 4 lệ chứng đồng chu sơ bộ, 5 giới thuyết và trọn 18 đề luận (Đệ 1 đến Đệ 18, kể cả Đệ 16 viết liền tiêu đề). Ghi nhận trung thực chênh lệch niên đại tựa (1608 so với 1614 trong Đề yếu), lệch nhân danh Hình Công/Lợi Công, lệch số dẫn đề 5/6 ở chú giải đề 13 và 8 mã chữ hiếm bộ mở rộng A, B và F. Kho PD lich_phong_thuy.",
+  "bytes_utf8": 41252
+}

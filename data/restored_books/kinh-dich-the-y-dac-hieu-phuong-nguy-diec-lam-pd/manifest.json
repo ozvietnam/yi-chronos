@@ -1,0 +1,23 @@
+{
+  "book_id": "kinh-dich-the-y-dac-hieu-phuong-nguy-diec-lam-pd",
+  "title_vi": "Thế Y Đắc Hiệu Phương (Tứ Khố Toàn Thư — 20 Quyển)",
+  "author_vi": "Nguy Diệc Lâm (tự Đạt Trai, người Nam Phong, đời Nguyên)",
+  "era_vi": "Đời Nguyên (1328–1339; Đề yếu 10/1781)",
+  "school": "dong_y_van_khi",
+  "subject_id": "kinh_dich",
+  "source_edition": "Khâm Định Tứ Khố Toàn Thư (Văn Uyên Các), Tử bộ 5, Y gia loại, 24 tệp",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Thế Y Đắc Hiệu Phương (Văn Uyên Các Tứ Khố Toàn Thư, Đề yếu 10/1781, Tự tự 1337, Hàm danh 1339, 24 tệp, tổng 291.705 chữ Hán thuộc dải chuẩn kể cả chữ Hán mở rộng / 18.283 dòng sạch): 5 đời gia truyền, 280 tiểu mục qua 8 đại khoa, gây mê ma dược và nắn vai thang đôi Q.18, phụ lục Tôn chân nhân dưỡng sinh thư Q.20. Kho PD dong_y_van_khi / kinh_dich.",
+  "bytes_utf8": 20388
+}

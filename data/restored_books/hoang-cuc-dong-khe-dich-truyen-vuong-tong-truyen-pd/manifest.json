@@ -1,0 +1,23 @@
+{
+  "book_id": "hoang-cuc-dong-khe-dich-truyen-vuong-tong-truyen-pd",
+  "title_vi": "Đồng Khê Dịch Truyện (Tứ Khố Toàn Thư — 30 Quyển)",
+  "author_vi": "Vương Tông Truyền (biểu tự Cảnh Mạnh, người Ninh Đức, đời Nam Tống)",
+  "era_vi": "Nam Tống (1178–1205; Đề yếu 12/1780)",
+  "school": "ha_lac_hoang_cuc",
+  "subject_id": "ha_lac_hoang_cuc",
+  "source_edition": "Khâm Định Tứ Khố Toàn Thư (Văn Uyên Các), Kinh bộ 1, Dịch loại, 32 tệp",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Đồng Khê Dịch Truyện (Văn Uyên Các Tứ Khố Toàn Thư, 32 tệp, 220.301 chữ Hán thuộc dải chuẩn / 11.511 dòng sạch): đính chính quê quán Ninh Đức, mốc Mậu Tuất 1178 tại Quyển 27, tựa Lâm Đôn 1205, phản bác Đào Ẩn Cư về Chu Dịch và Bản thảo, thống kê Quân tử 727, Thánh nhân 515, Tiểu nhân 301, Mạnh Tử 66, Lão Tử 2, Trang Chu 4. Kho PD ha_lac_hoang_cuc / ha_lac_hoang_cuc.",
+  "bytes_utf8": 20642
+}

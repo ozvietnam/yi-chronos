@@ -1,0 +1,23 @@
+{
+  "book_id": "kinh-dich-thuong-han-truc-cach-phuong-luu-hoan-to-pd",
+  "title_vi": "Thương Hàn Trực Cách Phương (Tứ Khố Toàn Thư — 3 Quyển)",
+  "author_vi": "Lưu Hoàn Tố (biểu tự Thủ Chân, hiệu Hà Gian, đời Kim; kèm lời tựa Địch Công)",
+  "era_vi": "Nhà Kim (thế kỷ 12; Đề yếu 12/1781 nghi có biên tập đời sau)",
+  "school": "dong_y_van_khi",
+  "subject_id": "kinh_dich",
+  "source_edition": "Khâm Định Tứ Khố Toàn Thư (Văn Uyên Các), Tử bộ 5, Y gia loại, quyển 0744, 6 tệp thực (loại 2 con trỏ)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Thương Hàn Trực Cách Phương (Văn Uyên Các Tứ Khố Toàn Thư quyển 0744, 6 tệp nội dung thực, đã loại riêng 2 con trỏ chuyển hướng sang Tiêu Bản ở Đợt 118; 29.712 chữ Hán thuộc bộ CJK chuẩn và mở rộng A–G / 1.678 dòng 3 quyển Thượng — Trung — Hạ sau tách 3/3 chân trang; trọn 6 tệp thực 30.482/1.733; trước tách 30.510/1.737): Nhiệt 755, Hàn 362, Táo 128, Thừa khí 79, Hạ 360, Hãn 226, Kháng tắc hại 4; xác nhận chéo nhận định y thác của Đề yếu 12/1781 về cả Trực Cách và Tiêu Bản. Kho PD kinh_dich / dong_y_van_khi.",
+  "bytes_utf8": 23201
+}

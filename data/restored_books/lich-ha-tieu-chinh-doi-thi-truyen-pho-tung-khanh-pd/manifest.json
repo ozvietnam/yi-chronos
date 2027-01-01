@@ -1,0 +1,23 @@
+{
+  "book_id": "lich-ha-tieu-chinh-doi-thi-truyen-pho-tung-khanh-pd",
+  "title_vi": "Hạ Tiểu Chính Đới Thị Truyện (Tứ Khố Toàn Thư — 4 Quyển)",
+  "author_vi": "Phó Tùng Khanh (biểu tự Tử Tuấn, người Sơn Âm, đời Tống)",
+  "era_vi": "Bắc Tống (1121; Đề yếu 12/1776)",
+  "school": "lich_phong_thuy",
+  "subject_id": "lich_phong_thuy",
+  "source_edition": "Khâm Định Tứ Khố Toàn Thư (Văn Uyên Các), Kinh bộ 4, Lễ loại, 6 tệp",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Hạ Tiểu Chính Đới Thị Truyện (Văn Uyên Các Tứ Khố Toàn Thư, 6 tệp, 5.963 chữ Hán thuộc dải chuẩn / 284 dòng sạch): tách Kinh khỏi Truyện lần đầu năm 1121 trước Chu Hy, lưu 23 chú thích cũ, đính chính chức quan Tín Đô thái phó của Đới Đức, 12 tháng vật hậu và trung tinh sao Sâm, Mão, Đẩu, Nam Môn. Kho PD lich_phong_thuy / lich_phong_thuy.",
+  "bytes_utf8": 20298
+}

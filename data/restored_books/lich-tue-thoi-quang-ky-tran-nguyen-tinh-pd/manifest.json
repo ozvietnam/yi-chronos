@@ -1,0 +1,23 @@
+{
+  "book_id": "lich-tue-thoi-quang-ky-tran-nguyen-tinh-pd",
+  "title_vi": "Tuế Thời Quảng Ký (Tứ Khố Toàn Thư — 4 Quyển)",
+  "author_vi": "Trần Nguyên Tĩnh (tự xưng Quảng Hàn tiên duệ, đời Nam Tống)",
+  "era_vi": "Nam Tống Lý Tông (1225–1264; Đề yếu 12/1781)",
+  "school": "lich_phong_thuy",
+  "subject_id": "lich_phong_thuy",
+  "source_edition": "Khâm Định Tứ Khố Toàn Thư (Văn Uyên Các), Sử bộ 10, Thời lệnh loại, 7 tệp",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Tuế Thời Quảng Ký (Văn Uyên Các Tứ Khố Toàn Thư, 7 tệp, 16.078 chữ Hán thuộc dải chuẩn / 1.099 dòng sạch): tựa Chu Giám (cháu nội Chu Hy), hậu tự Lưu Thuần, 166 điều tiết tự bốn mùa (Xuân 46, Hạ 50, Thu 32, Đông 38), Nguyệt lệnh 33 lượt, Hiếu kinh vĩ 12 và Tam thống lịch 12. Kho PD lich_phong_thuy / lich_phong_thuy.",
+  "bytes_utf8": 20882
+}

@@ -1,0 +1,23 @@
+{
+  "book_id": "kinh-dich-thang-dich-ban-thao-vuong-hao-co-pd",
+  "title_vi": "Thang Dịch Bản Thảo (Tứ Khố Toàn Thư — 3 Quyển)",
+  "author_vi": "Vương Hảo Cổ (biểu tự Tiến Chi, hiệu Hải Tạng, đời Nguyên)",
+  "era_vi": "Nhà Nguyên (thế kỷ 13–14; Đề yếu 10/1781)",
+  "school": "dong_y_van_khi",
+  "subject_id": "kinh_dich",
+  "source_edition": "Khâm Định Tứ Khố Toàn Thư (Văn Uyên Các), Tử bộ 5, Y gia loại, 5 tệp",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Thang Dịch Bản Thảo (Văn Uyên Các Tứ Khố Toàn Thư, 5 tệp, 42.988 chữ Hán thuộc dải chuẩn / 3.088 dòng sạch sau tách 3/3 chân trang quyển; 43.006/3.091 trước tách): Q.Thượng (Pháp tượng, Tâm pháp, Ngũ nghi, Ngũ thương, Thất phương, Thập tễ), Q.Trung và Q.Hạ quy kinh lục kinh; 3 thẻ Trân 101, Tượng 90, Tâm 81; Trọng Cảnh 81, Bản kinh 38, Đông Viên 28, Thiếu âm 78, Dương minh 72, Thái âm 72, Khí 1.001, Vị 537. Kho PD kinh_dich / dong_y_van_khi.",
+  "bytes_utf8": 20656
+}

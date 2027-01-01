@@ -1,0 +1,23 @@
+{
+  "book_id": "lich-nong-tang-tap-yeu-dai-tu-nong-ty-pd",
+  "title_vi": "Nông Tang Tập Yếu (Tứ Khố Toàn Thư — 7 Quyển)",
+  "author_vi": "Đại Tư Nông Ty (Nguyên tự Vương Bàn, đời Nguyên)",
+  "era_vi": "Nhà Nguyên (1273; Đề yếu 3/1777)",
+  "school": "lich_phong_thuy",
+  "subject_id": "lich_phong_thuy",
+  "source_edition": "Khâm Định Tứ Khố Toàn Thư (Văn Uyên Các), Tử bộ 4, Nông gia loại, 10 tệp",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Nông Tang Tập Yếu (Văn Uyên Các Tứ Khố Toàn Thư, 10 tệp, 61.384 chữ Hán thuộc dải chuẩn / 2.897 dòng sạch): quốc sách khuyến nông triều Nguyên, Nguyên tự Vương Bàn 1273, 10 môn qua 7 quyển, 253 lượt dẫn sách nông cổ (Tề Dân Yếu Thuật 112, Vụ Bản Tân Thư 51, Sĩ Nông Tất Dụng 37), bước ngoặt bông vải và bộ khẩu quyết nuôi tằm Thập thể — Bát nghi. Kho PD lich_phong_thuy / lich_phong_thuy.",
+  "bytes_utf8": 20189
+}

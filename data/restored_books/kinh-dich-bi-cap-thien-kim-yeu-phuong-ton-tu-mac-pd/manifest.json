@@ -1,0 +1,23 @@
+{
+  "book_id": "kinh-dich-bi-cap-thien-kim-yeu-phuong-ton-tu-mac-pd",
+  "title_vi": "Bị Cấp Thiên Kim Yếu Phương (Tứ Khố Toàn Thư — 93 Quyển)",
+  "author_vi": "Tôn Tư Mạc (đời Đường; hiệu đính đời Tống: Lâm Ức, Cao Bảo Hành)",
+  "era_vi": "Nhà Đường (thế kỷ 7; Đề yếu 2/1783)",
+  "school": "dong_y_van_khi",
+  "subject_id": "kinh_dich",
+  "source_edition": "Khâm Định Tứ Khố Toàn Thư (Văn Uyên Các), Tử bộ 5, Y gia loại, 99 tệp",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Bị Cấp Thiên Kim Yếu Phương (Văn Uyên Các Tứ Khố Toàn Thư, 99 tệp, 427.653 chữ Hán thuộc dải chuẩn / 37.867 dòng sạch): bản gộp 93 quyển Yếu Phương + Dực Phương, đính chính niên biểu sinh năm 581 thọ 102 tuổi, Phàm lệ quy đổi 3 lượng cổ = 1 lượng nay, 26 chuyên mục, 1.294 lượt cứu ngải, nhi khoa 469, phụ khoa 213, Trửu hậu 117, huyệt A thị 3. Kho PD kinh_dich / dong_y_van_khi.",
+  "bytes_utf8": 20941
+}

@@ -1,0 +1,23 @@
+{
+  "book_id": "kinh-dich-thuong-han-tong-benh-luan-bang-an-thoi-pd",
+  "title_vi": "Thương Hàn Tổng Bệnh Luận (Tứ Khố Toàn Thư — 6 Quyển kèm 2 Phụ Lục)",
+  "author_vi": "Bàng An Thời (biểu tự An Thường, người Kỳ Thủy, đời Bắc Tống)",
+  "era_vi": "Cuối Bắc Tống (trước năm 1100; phụ lục 1113; Đề yếu 10/1781)",
+  "school": "dong_y_van_khi",
+  "subject_id": "kinh_dich",
+  "source_edition": "Khâm Định Tứ Khố Toàn Thư (Văn Uyên Các), Tử bộ 5, Y gia loại, 11 tệp",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Thương Hàn Tổng Bệnh Luận (Văn Uyên Các Tứ Khố Toàn Thư, 11 tệp, 42.654 chữ Hán thuộc bộ CJK chuẩn và mở rộng A–G / 2.528 dòng 6 quyển chính văn sau tách 6/6 chân trang; cộng Âm Huấn 866/43, Tu Trị Dược Pháp 1.622/118, Nguyên tự 579/30, Đề yếu 585/38, gốc 00 82/22 đạt 46.388/2.779; trước tách 46.437/2.786): giữ trọn hậu tự Hoàng Đình Kiên (1100) và thư tay Tô Thức từng bị đục tên năm 1113; Nhiệt 478, Hàn 390, Quế chi 115, Ma hoàng 97, Dịch 30, Thiên hành 25, Thời hành 16, Tố Vấn 16, Trọng Cảnh 11. Kho PD kinh_dich / dong_y_van_khi.",
+  "bytes_utf8": 22393
+}
