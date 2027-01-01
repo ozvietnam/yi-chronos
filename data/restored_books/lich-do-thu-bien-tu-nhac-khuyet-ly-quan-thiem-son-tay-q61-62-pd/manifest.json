@@ -1,0 +1,25 @@
+{
+  "book_id": "lich-do-thu-bien-tu-nhac-khuyet-ly-quan-thiem-son-tay-q61-62-pd",
+  "title_vi": "Đồ Thư Biên Quyển 61–62 (Đông – Trung – Tây – Bắc Nhạc · Khuyết Lý & Quan Thiểm – Sơn Tây)",
+  "title_orig": "Do Thu Bien Quyen 61-62 (Chuong Hoang · Tu Nhac & Khuyet Ly)",
+  "author": "Chương Hoàng (Minh, Tứ Khố Toàn Thư)",
+  "author_vi": "Chương Hoàng (người Minh · bản Khâm Định Tứ Khố Toàn Thư)",
+  "era_vi": "Minh (Khâm Định Tứ Khố Toàn Thư)",
+  "school": "phong_thuy",
+  "subject_id": "lich_phong_thuy",
+  "source_edition": "Văn bản công sản Khâm Định Tứ Khố Toàn Thư — Đồ Thư Biên Quyển 61 và Quyển 62",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Đồ Thư Biên Quyển 61–62 của Chương Hoàng trên bản Khâm Định Tứ Khố Toàn Thư: 36.565 ký tự (Q.61 có 17.898 ký tự trên 899 dòng và Q.62 có 18.667 ký tự trên 1.207 dòng) với 33.379 chữ Hán (33.202 chữ thông dụng cộng 88 chữ vùng hiếm thứ nhất, 83 chữ vùng hiếm mở rộng và 6 chữ vùng tương thích) và 0 ô vuông khuyết chữ. Bao quát Đông Nhạc Thái Sơn, Khuyết Lý (Ni Sơn – Khổng Miếu – mạch thủy đảo ngược), 8 phủ Hà Nam (Vương Ốc, Hoàng Hoa, Chỉ Trụ, Tung Sơn Thiếu Lâm Tự), Tây Nhạc Hoa Sơn 5 thiên du ký & Tiên Chưởng Biện, 8 phủ 4 vệ Quan Thiểm – Tái Bắc và Sơn Tây (4 thiên lớn Long Môn, Tử Đoàn, Vương Quan Cốc, Ngũ Đài 5 Đỉnh cùng 8 mục Hoắc Sơn, Thủ Dương, Cô Dịch, Ngũ Lão, Yên Trang, Trường Bình, Bắc Nhạc Hằng Sơn, Nhạn Môn Sơn). Tủ sách Lịch Pháp – Phong Thủy.",
+  "bytes_utf8": 39936
+}
