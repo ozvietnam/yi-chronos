@@ -28,7 +28,7 @@ const dongYError = ref("");
 const monthlyData = ref(null);
 const monthlyLoading = ref(false);
 const monthlyError = ref("");
-const monthlyYear = ref(Math.max(2026, new Date().getFullYear()));
+const monthlyYear = ref(Math.max(2027, new Date().getFullYear()));
 
 // Cầu nối hai mắt: Tử Vi (CÁI GÌ — tạng/bệnh) × Bát Tự/Đông y (KHI NÀO — thời điểm)
 const cauNoiData = ref(null);

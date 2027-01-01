@@ -29,7 +29,7 @@ const form = ref({
   facing_deg: 180,
   birth_year: 1988,
   gender: "nam",
-  survey_year: Math.min(2100, Math.max(2026, new Date().getFullYear())),
+  survey_year: Math.min(2100, Math.max(2027, new Date().getFullYear())),
   solar_month_index: 1,
   lat_deg: 21.03,
   magnetic_declination_deg: 0.0,

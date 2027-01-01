@@ -26,7 +26,7 @@ const genderVal = computed(() => props.gender || tuviPersonGender.value || "nam"
 const open = ref(false);
 const tang = ref("luu_nguyet");   // default tháng — đúng trọng tâm Anh cần
 const _nay = new Date();
-const year = ref(Math.max(2026, _nay.getFullYear()));
+const year = ref(Math.max(2027, _nay.getFullYear()));
 const month = ref(_nay.getFullYear() >= 2026 ? _nay.getMonth() + 1 : 1);
 const tuan = ref(1);
 const day = ref(1);

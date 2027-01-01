@@ -651,7 +651,7 @@ export function batTuSucKhoe({ birthDatetimeLocal, timezone = muiCua(birthDateti
   });
 }
 
-const defaultHealthYear = () => Math.max(2026, new Date().getFullYear());
+const defaultHealthYear = () => Math.max(2027, new Date().getFullYear());
 
 export function dongYMonthlyHealth({ birthDatetimeLocal, timezone = muiCua(birthDatetimeLocal), gender = "nam", year = defaultHealthYear() }) {
   return request(`/api/dong-y/monthly-health`, {
