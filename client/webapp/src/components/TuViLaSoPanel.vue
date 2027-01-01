@@ -70,7 +70,14 @@ const showVanHan = ref(false);     // Vận hạn grounded tháng/tuần modal
 const show3Layer = ref(false);     // ⭐ Luận giải 3-Layer × 4 hệ phái (9671 atoms)
 
 // Nhập ngày sinh 1 lần ở profile → tự điền + an sao luôn; đổi profile → an lại người mới.
-useActivePersonBirth(inputBirth, { onReady: castChart, genderRef: inputGender });
+useActivePersonBirth(inputBirth, {
+  onReady: castChart,
+  onClear: () => {
+    reset();
+    errorMsg.value = "Chưa có ngày giờ sinh — thêm/chọn hồ sơ ở tab Hồ sơ.";
+  },
+  genderRef: inputGender,
+});
 
 // tuyChon.luu === false: vẽ lại vì đổi phái Tứ Hóa, không ghi thêm một lượt xem.
 let luot = 0;   // đổi người liên tiếp: chỉ nhận lời đáp của lần gọi sau cùng

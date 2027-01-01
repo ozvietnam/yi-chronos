@@ -19,7 +19,7 @@ import { onMounted, watch } from "vue";
 import { activePerson } from "./userDataStore.js";
 
 export function useActivePersonBirth(birthRef, opts = {}) {
-  const { onLatLon, onReady, genderRef } = opts;
+  const { onLatLon, onReady, onClear, genderRef } = opts;
   let lastSynced = null; // birth value gần nhất ta tự điền — để phân biệt với edit tay
 
   // Giới tính cũng lấy từ hồ sơ (một nguồn) — panel bỏ ô chọn giới, tự theo profile.
@@ -39,7 +39,16 @@ export function useActivePersonBirth(birthRef, opts = {}) {
   function sync(force) {
     syncGender();
     const val = activePerson.value?.birth_datetime_local;
-    if (!val) return;
+    if (!val) {
+      if (force) {
+        birthRef.value = "";
+        lastSynced = "";
+        if (onClear) {
+          try { onClear(); } catch { /* panel tự xử lỗi của nó */ }
+        }
+      }
+      return;
+    }
     // Đẩy giá trị khi: ô rỗng | force (đổi người) | chưa bị sửa tay kể từ lần đồng bộ trước.
     if (force || !birthRef.value || birthRef.value === lastSynced) {
       const changed = birthRef.value !== val;
