@@ -1,6 +1,7 @@
 <script setup>
 import { computed, onMounted, ref } from "vue";
 import { getSkyNow } from "../lib/api";
+import { layHinhTuongCungHoangDao } from "../lib/cungHoangDaoHinhTuong.js";
 
 const SIGN_VI = {
   aries: "Bạch Dương",
@@ -220,6 +221,35 @@ const ascendantMarker = computed(() => {
   };
 });
 
+const skyDualCards = computed(() => {
+  if (!sky.value) return [];
+  const sun = layHinhTuongCungHoangDao(sky.value.sun_sign);
+  const moon = layHinhTuongCungHoangDao(sky.value.moon_sign);
+  if (sun && moon && sun.ma === moon.ma) {
+    return [{
+      key: `same-${sun.ma}`,
+      kicker: `Mặt Trời & Mặt Trăng cùng cung · ${sun.ten} (${sun.nguyen_to})`,
+      card: sun,
+    }];
+  }
+  const out = [];
+  if (sun) {
+    out.push({
+      key: `sun-${sun.ma}`,
+      kicker: `Mặt Trời · ${sun.ten} (${sun.nguyen_to})`,
+      card: sun,
+    });
+  }
+  if (moon) {
+    out.push({
+      key: `moon-${moon.ma}`,
+      kicker: `Mặt Trăng · ${moon.ten} (${moon.nguyen_to})`,
+      card: moon,
+    });
+  }
+  return out;
+});
+
 async function loadSky({ at = null, lat = null, lon = null } = {}) {
   loading.value = true;
   errorMsg.value = "";
@@ -294,7 +324,7 @@ onMounted(() => {
     <div class="sky-toolbar">
       <p>
         <b>Mô hình trạng thái bầu trời</b>
-        <span>Ephemeris JPL · tropical zodiac · không diễn giải định mệnh</span>
+        <span>Lịch thiên văn JPL · hoàng đạo theo mùa · không đoán định mệnh</span>
       </p>
       <div class="sky-mode">
         <button :class="['mode-btn', presetMode === 'now' && 'active']" @click="backToNow">
@@ -341,7 +371,7 @@ onMounted(() => {
           <div class="chart-stage-head">
             <div>
               <span>Bản đồ vòng sao</span>
-              <strong>{{ signLabel(sky.sun_sign) }} Sun · {{ signLabel(sky.moon_sign) }} Moon</strong>
+              <strong>Mặt Trời {{ signLabel(sky.sun_sign) }} · Mặt Trăng {{ signLabel(sky.moon_sign) }}</strong>
             </div>
             <small>{{ sky.timestamp_utc }}</small>
           </div>
@@ -407,7 +437,7 @@ onMounted(() => {
               <g v-if="ascendantMarker">
                 <line :x1="CENTER" :y1="CENTER" :x2="ascendantMarker.x" :y2="ascendantMarker.y"
                   stroke="#e8c95a" stroke-width="1.5" stroke-dasharray="4 3" />
-                <text :x="ascendantMarker.x" :y="ascendantMarker.y - 4" class="asc-label" text-anchor="middle">Asc</text>
+                <text :x="ascendantMarker.x" :y="ascendantMarker.y - 4" class="asc-label" text-anchor="middle">Mọc</text>
               </g>
             </svg>
           </div>
@@ -435,7 +465,7 @@ onMounted(() => {
               <strong>{{ ELEMENT_VI[sky.dominant_element] }}</strong>
             </div>
             <div v-if="sky.ascendant" class="summary-cell">
-              <span>Asc</span>
+              <span>Cung Mọc</span>
               <strong>{{ signLabel(sky.ascendant.sign) }} {{ fmtDeg(sky.ascendant.sign_degree) }}°</strong>
             </div>
           </div>
@@ -455,10 +485,21 @@ onMounted(() => {
         </aside>
       </div>
 
+      <section v-if="skyDualCards.length" class="sky-dual-imagery" data-test="sky-dual-imagery" aria-label="Cặp hình tượng Mặt Trời và Mặt Trăng">
+        <article v-for="item in skyDualCards" :key="item.key" class="sky-dual-card">
+          <p class="sky-dual-kicker">{{ item.kicker }}</p>
+          <div class="sky-dual-grid">
+            <p><strong>Thiên nhiên:</strong> {{ item.card.thien_nhien }}</p>
+            <p><strong>Đời sống 2027:</strong> {{ item.card.doi_song_2027 }}</p>
+          </div>
+          <p class="sky-dual-lai"><strong>Cách giữ nhịp:</strong> {{ item.card.cam_lai }}</p>
+        </article>
+      </section>
+
       <section class="aspect-board">
         <header>
           <h4>Góc lớn</h4>
-          <span>{{ sky.aspects.length }} aspect</span>
+          <span>{{ sky.aspects.length }} góc lớn</span>
         </header>
         <p v-if="sky.aspects.length === 0" class="empty">Không có góc lớn nào trong sai số cho phép.</p>
         <ul v-else class="aspect-list">
@@ -819,6 +860,47 @@ onMounted(() => {
 .chart-legend .air { background: var(--read-btn-grad); }
 .chart-legend .water { background: var(--read-btn-grad); }
 
+.sky-dual-imagery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 10px;
+}
+
+.sky-dual-card {
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--read-border);
+  border-left: 3px solid var(--read-rule);
+  background: var(--read-bg-soft);
+}
+
+.sky-dual-card .sky-dual-kicker {
+  margin: 0 0 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--read-heading);
+}
+
+.sky-dual-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 6px 14px;
+}
+
+.sky-dual-card p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--read-text-soft);
+}
+
+.sky-dual-card .sky-dual-lai {
+  margin-top: 6px;
+  color: var(--read-text);
+}
+
 .aspect-board {
   padding: 14px;
 }
@@ -842,7 +924,7 @@ onMounted(() => {
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
   gap: 10px;
   max-height: 360px;
   overflow: auto;
