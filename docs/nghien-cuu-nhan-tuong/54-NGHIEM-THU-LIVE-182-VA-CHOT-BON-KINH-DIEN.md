@@ -1,6 +1,6 @@
 # Báo Cáo 54 — Nghiệm Thu 182/182 Ấn Phẩm Đông–Tây, Chốt Trọn 4 Bộ Kinh Điển & Đồng Bộ PDF #136 Tyndall
 
-> **Tóm tắt một dòng:** Nhánh `main` đã hoàn tất **`182/182` ấn phẩm song ngữ PDF A5** (`91` Á Đông · `91` Phương Tây · `1.662` trang A5 · **`60.263.383 B`** sau đồng bộ `#136` Tyndall · **`1.145` chương** · **`247` PDF Docker** · **`0/1.145` mã đường dẫn có dấu** · **`287` PR `decisions/0051`**), hoàn tất trọn **`20/20` *Luận Ngữ* · `14/14` *Mạnh Tử* · `8/8` *Liệt Tử* · `7/7` *Nội Thiên Trang Tử***.
+> **Tóm tắt một dòng:** Nhánh `main` đã hoàn tất **`182/182` ấn phẩm song ngữ PDF A5** (`91` Á Đông · `91` Phương Tây · `1.662` trang A5 · **`60.263.383 B`** sau đồng bộ `#136` Tyndall · **`1.145` chương** · **`241` PDF Docker** · **`0/1.145` mã đường dẫn có dấu** · **`287` PR `decisions/0051`**), hoàn tất trọn **`20/20` *Luận Ngữ* · `14/14` *Mạnh Tử* · `8/8` *Liệt Tử* · `7/7` *Nội Thiên Trang Tử***.
 
 ---
 
@@ -65,6 +65,6 @@
 3. **Chỉ số kiểm chứng toàn kho trên `origin/main`:**
    - Số thư mục `data/restored_books/nhan-tuong-*`: **`182`** (`91` Á Đông · `91` Phương Tây).
    - Tổng số chương trong `index_12_tang.json`: **`1.145`**, số mã đường dẫn không thuộc ASCII: **`0`**.
-   - Tổng PDF nhúng trong Docker (`data/published/*.pdf`): **`247`** (trong đó **`182`** PDF Nhân Tướng = **`1.662` tr A5 · `60.263.383 B`**).
+   - Tổng PDF nhúng trong Docker (`Dockerfile` + `test_published_pdf_embedded.py`): **`241`** (**`182`** Nhân Tướng = **`1.662` tr A5 · `60.263.383 B`** + `59` ngoài Nhân Tướng; trên đĩa `data/published/*.pdf` có `247` tệp do kèm 6 tệp bản thảo/tài liệu khác không nhúng Docker).
    - Thành phần tương tác: `VoiceReadingPrompts` **`60`** câu · `MythCheckQuiz` **`132`** câu (**`62`** Đúng / **`70`** Không đúng) · `EastWestBridgeCard` **`91`** cặp.
 4. **Dọn ổ đĩa:** Toàn bộ 14 `worktree` tạm `yi-nt-dot315..dot328` đã xóa sạch sau khi gộp, đưa dung lượng trống từ `38Gi` lên **`53Gi`**.
