@@ -89,7 +89,7 @@ _ELEMENT_HEALTH_PLAN: dict[str, dict[str, str]] = {
         "restore_season": "tháng 4–5 âm (Hỏa sinh Thổ)",
         "taste_note": "giữ điều độ vị chua và đồ quá ngọt, nhiều dầu béo",
         "habit": "ăn đúng giờ, nhai chậm, giữ ấm bụng và đi lại nhẹ sau bữa",
-        "weak_code": "820 (tượng số tham khảo cho Tỳ–Vị)",
+        "weak_code": "3820 (tượng số tham khảo cho Tỳ–Vị)",
     },
     "kim": {
         "tang": "Phế–Đại Trường",
@@ -269,7 +269,7 @@ def render_synthesis_markdown(result: HealthSynthesisResult) -> str:
         lines.append(f"- **{info['ten']}** ({cb['loai']}): tạng {info['tang_dich_chu_yeu']}")
 
     lines.append("\n## 6. Bệnh Tật theo TTT chương 25\n")
-    lines.append("**Bệnh HUNG (kỳ thần nhập ngũ tạng):**")
+    lines.append("**Điểm cần chú ý cao (kỵ thần nhập ngũ tạng — tham khảo dưỡng sinh, không thay khám y khoa):**")
     for b in result.benh_hung_canh_bao:
         info = b["info"]
         lines.append(f"- {info['ý_nghĩa']} → **{info['tạng_bệnh']}**")
