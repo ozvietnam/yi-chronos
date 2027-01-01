@@ -8,7 +8,7 @@
       "id": "tu_phu_dan",
       "name_vi": "Tử Phủ thủ Mệnh tại Dần — cách Thanh Quan Hán",
       "name_zh": "紫府寅守命",
-      "polarity": "thuận lợi (tham chiếu)",
+      "polarity": "cát",
       "chart_pattern": {
         "menh_branch": "Dần",
         "menh_chinh_tinh_required": ["Tử Vi", "Thiên Phủ"],
@@ -85,7 +85,7 @@
       "id": "tu_pha_thin_tuat",
       "name_vi": "Tử Phá đồng cung thủ Mệnh tại Sửu/Mùi (đối chiếu phú Thìn/Tuất) — cách Quân Thần Bất Nghĩa",
       "name_zh": "紫破守命辰戌丑未",
-      "polarity": "hai chiều cần cân nhắc",
+      "polarity": "ambiguous_warning",
       "chart_pattern": {
         "menh_branch_any": ["Sửu", "Mùi"],
         "menh_chinh_tinh_required": ["Tử Vi", "Phá Quân"],
@@ -131,7 +131,7 @@
       "id": "khong_tu_thien_di",
       "name_vi": "Khổng Tử mệnh — Thiên Di Tý/Ngọ có cách Nhật Lệ Trung Thiên",
       "name_zh": "孔子之命",
-      "polarity": "chí thánh (tham chiếu tích cực)",
+      "polarity": "cát_chí_thánh",
       "chart_pattern": {
         "menh_branch_any": ["Tý", "Ngọ"],
         "menh_chinh_tinh_required": [],
@@ -150,7 +150,7 @@
       "key_phrase_hv": "Thiên Di Tý Ngọ, Phu Tử có văn chương hơn đời",
       "key_phrase_zh": "天迁子午宫，孔子有文章过世",
       "lesson_short": "Mệnh quân tử thánh hiền — văn chương vượt đời, đức trị lưu vạn cổ.",
-      "lesson_long": "Khổng Tử (孔子, 孔仲尼, khoảng 551–479 TCN) — Tổ Nho gia. Bản chép Quyển 4 ghi năm Canh Tuất, tháng 11 mùng 1 giờ Tý (nam dương, Thổ ngũ cục; lưu ý phép tính chuẩn cho Canh Tuất 11/01 giờ Tý ra Hỏa lục cục (6), Mệnh/Thân tại Tý, Thiên Di tại Ngọ — cần kiểm lại ảnh khắc gốc). Lời phú Quyển 3 nói Thiên Di tại Tý/Ngọ là 'Phu Tử có văn chương hơn đời'. Đặc trưng: chí thánh, đức trị, văn chương vượt thời. Không khẳng định bạn sẽ giống Khổng Tử — chỉ ghi nhận cấu trúc văn chương và giáo hóa.",
+      "lesson_long": "Khổng Tử (孔子, 孔仲尼, khoảng 551–479 TCN) — Tổ Nho gia. Bản chép Quyển 4 ghi năm Canh Tuất, tháng 11 mùng 1 giờ Tý (Dương nam, Thổ ngũ cục; lưu ý phép tính chuẩn cho Canh Tuất 11/01 giờ Tý ra Hỏa lục cục (6), Mệnh/Thân tại Tý, Thiên Di tại Ngọ — cần kiểm lại ảnh khắc gốc). Lời phú Quyển 3 nói Thiên Di tại Tý/Ngọ là 'Phu Tử có văn chương hơn đời'. Đặc trưng: chí thánh, đức trị, văn chương vượt thời. Không khẳng định bạn sẽ giống Khổng Tử — chỉ ghi nhận cấu trúc văn chương và giáo hóa.",
       "warning": "Cách chí thánh — KHÔNG dùng để tự tô vẽ. Khổng Tử suốt đời bôn ba, không được trọng dụng — chí thánh không bảo đảm phú quý trần thế.",
       "historical_figures": [
         {
@@ -167,7 +167,7 @@
       "id": "tu_lo_dung_manh",
       "name_vi": "Tử Lộ mệnh — Mộc tam cục, Liêm Trinh hội Tướng Quân",
       "name_zh": "子路之命",
-      "polarity": "dũng mãnh (tham chiếu)",
+      "polarity": "cát_dũng_mãnh",
       "chart_pattern": {
         "menh_chinh_tinh_required": ["Liêm Trinh"],
         "supporting_stars_any": ["Tướng Quân"],
@@ -183,8 +183,8 @@
       },
       "key_phrase_hv": "Trọng Do dũng mãnh, Liêm Trinh nhập miếu hội tướng quân",
       "key_phrase_zh": "仲由勇猛，廉贞入庙会将军",
-      "lesson_short": "Cách võ dũng + trung nghĩa — cương trực, dám chết vì nghĩa.",
-      "lesson_long": "Tử Lộ (Trọng Do, khoảng 542–480 TCN) — học trò Khổng Tử, nổi tiếng dũng mãnh và trung nghĩa. Bản chép Quyển 4 ghi năm Quý Sửu, tháng 9 mùng 9 giờ Dần (nam âm); phép tính chuẩn cho Mộc tam cục (3, không phải Mộc nhị cục), Mệnh tại Thân có Liêm Trinh đồng cung Tướng Quân (vòng Bác Sĩ, nam mệnh). Lời phú Quyển 3 nói Liêm Trinh nhập miếu hội Tướng Quân là cách Tử Lộ. Đặc trưng: cương trực, võ dũng, trung nghĩa nhưng có thể gặp rủi ro vì giữ nghĩa.",
+      "lesson_short": "Cách võ dũng + trung nghĩa — cương trực, dám đứng lên giữ nghĩa.",
+      "lesson_long": "Tử Lộ (Trọng Do, khoảng 542–480 TCN) — học trò Khổng Tử, nổi tiếng dũng mãnh và trung nghĩa. Bản chép Quyển 4 ghi năm Quý Sửu, tháng 9 mùng 9 giờ Dần (Âm nam); phép tính chuẩn cho Mộc tam cục (3, không phải Mộc nhị cục), Mệnh tại Thân có Liêm Trinh đồng cung Tướng Quân (vòng Bác Sĩ, nam mệnh). Lời phú Quyển 3 nói Liêm Trinh nhập miếu hội Tướng Quân là cách Tử Lộ. Đặc trưng: cương trực, võ dũng, trung nghĩa nhưng có thể gặp rủi ro vì giữ nghĩa.",
       "warning": "Cách dũng mãnh dễ gặp hiểm nguy — sử sách chép Tử Lộ mất trong loạn Vệ. Không dự đoán tai nạn cố định; chỉ lưu ý cấu trúc cương dũng nên thận trọng trước hành động liều lĩnh.",
       "historical_figures": [
         {
