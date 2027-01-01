@@ -20,6 +20,6 @@
     1,
     10
   ],
-  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Đồ Thư Biên Quyển 31, 32 và 33 của Chương Hoàng trên nguồn Tứ Khố sạch (0 ký tự độ rộng bằng không, ghi nhận 38 chữ khuyết ảnh khắc mộc bản ở Q.33 và rơi tự chữ Dương ở một số mục Q.31–32): 34.309 ký tự (8.636 + 10.407 + 15.264) / 174 dòng / 33.523 chữ Hán thuộc bộ CJK chuẩn và mở rộng A–G, đúng 32 mã chữ hiếm qua 6 vùng A–F (2B387 C x2, 2B74A D x9, 2C0F7 E x2, 2E3C4 F x1). Kho PD phong_thuy.",
-  "bytes_utf8": 23832
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Đồ Thư Biên Quyển 31, 32 và 33 của Chương Hoàng trên nguồn Tứ Khố sạch (0 ký tự độ rộng bằng không, ghi nhận 39 thẻ chữ khuyết ảnh khắc mộc bản ở Q.33 [38 thẻ thường + 1 thẻ biến thể] và rơi tự chữ Dương ở một số mục Q.31–32): 34.309 ký tự (cộng 2 ký tự xuống dòng ghép 3 quyển 8.636 + 10.407 + 15.264 = 34.307 chữ thuần) / 174 dòng / 33.523 chữ Hán thuộc bộ CJK chuẩn và mở rộng A–G, đúng 32 mã chữ hiếm qua 6 vùng A–F (2B387 C x2, 2B74A D x9, 2C0F7 E x2, 2E3C4 F x1). Ghi dấu Trưng Trắc – Trưng Nhị, Sĩ Nhiếp, Giao Châu Long Biên (An Nam) và Tam Long Đế Đô. Kho PD phong_thuy.",
+  "bytes_utf8": 25341
 }
