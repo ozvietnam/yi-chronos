@@ -41,6 +41,22 @@ MIN_LIMIT = 1
 MAX_DISK_CACHE_FILES = 200
 MAX_DISK_CACHE_BYTES = 160 * 1024 * 1024
 _PDF_TEMPLATE_VERSION = "v2"
+
+
+def _compute_pdf_renderer_digest() -> str:
+    """Băm SHA-256 nội dung bộ dựng PDF + bộ lọc công khai để tự vô hiệu cache cũ khi đổi mã."""
+    h = hashlib.sha256()
+    here = Path(__file__).resolve()
+    for p in (here, here.parents[2] / "api" / "wiki_strata12.py"):
+        h.update(p.name.encode("utf-8"))
+        try:
+            h.update(p.read_bytes())
+        except OSError:
+            h.update(b"<missing>")
+    return h.hexdigest()[:12]
+
+
+_PDF_RENDERER_DIGEST = _compute_pdf_renderer_digest()
 _SAFE_SLUG_RE = re.compile(r"^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$")
 _CJK_RE = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]")
 _CSS_URL_RE = re.compile(r"url\s*\(([^)]*)\)", re.IGNORECASE)
@@ -1027,10 +1043,11 @@ def _build_monograph_html(mono: Mapping[str, Any], debate: Mapping[str, Any]) ->
         </section>
         """
 
-    safe_svg = _sanitize_inline_svg(mono.get("rendered_svg"))
-    if safe_svg:
+    raw_svg = mono.get("rendered_svg")
+    safe_svg = ""
+    if _sanitize_inline_svg(raw_svg):
         from api.wiki_strata12 import _clean_public_svg
-        safe_svg = _clean_public_svg(safe_svg)
+        safe_svg = _sanitize_inline_svg(_clean_public_svg(raw_svg))
     svg_html = (
         f'<section class="card"><h2>Sơ đồ hình tượng cấu trúc</h2>'
         f'<div class="svg-wrap">{safe_svg}</div></section>'
@@ -1425,7 +1442,7 @@ def _pdf_cache_dir() -> Path:
 
 
 def _pdf_cache_filename(slug: str, packs_sig: tuple[tuple[str, ...], ...]) -> str:
-    key_payload = f"{_PDF_TEMPLATE_VERSION}:{packs_sig}".encode("utf-8")
+    key_payload = f"{_PDF_TEMPLATE_VERSION}:{_PDF_RENDERER_DIGEST}:{packs_sig}".encode("utf-8")
     sig_hash = hashlib.sha256(key_payload).hexdigest()[:16]
     return f"{slug}-{sig_hash}.pdf"
 
