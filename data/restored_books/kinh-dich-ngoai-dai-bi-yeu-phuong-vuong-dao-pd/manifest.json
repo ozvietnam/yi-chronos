@@ -1,0 +1,25 @@
+{
+  "book_id": "kinh-dich-ngoai-dai-bi-yeu-phuong-vuong-dao-pd",
+  "title_vi": "Ngoại Đài Bí Yếu Phương Toàn Biên (Khâm Định Tứ Khố · Đường Vương Đào · Lâm Ức & Tôn Triệu Hiệu Chính · 40 Quyển Bách Khoa Phương Tễ Đường Tống)",
+  "title_orig": "Ngoai Dai Bi Yeu Phuong Toan Bien (Kham Dinh Tu Kho · Duong Vuong Dao · Lam Uc & Ton Trieu Hieu Chinh · 40 Quyen Bach Khoa Phuong Te Duong Tong)",
+  "author": "Vương Đào; Lâm Ức & Tôn Triệu hiệu chính",
+  "author_vi": "Vương Đào (Đường · Thiên Bảo 11 / 752) soạn · Lâm Ức & Tôn Triệu (Bắc Tống · Hoàng Hựu – Trì Bình) hiệu chính · Khâm Định Tứ Khố Toàn Thư",
+  "era_vi": "Đường (Thiên Bảo năm thứ 11 · 752) – Bắc Tống Hiệu Chính Y Thư Sở · Bản Khâm Định Tứ Khố Toàn Thư",
+  "school": "dong_y_van_khi",
+  "subject_id": "kinh_dich",
+  "source_edition": "Ngoại Đài Bí Yếu Phương (Khâm Định Tứ Khố Toàn Thư · Tử Bộ Y Gia Loại · Nguyên Tự Vương Đào & Tôn Triệu + Trát Tử Tống Triều + Mục Lục Thượng Hạ + 40 Quyển)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Ngoại Đài Bí Yếu Phương (40 quyển) của Vương Đào thời Đường (hoàn thành năm Thiên Bảo 11 / 752) do Lâm Ức và Tôn Triệu hiệu chính thời Bắc Tống (Trát Tử Hoàng Hựu 3 / 1051 và Trì Bình 2–4 / 1065–1067) trên bản Khâm Định Tứ Khố Toàn Thư: gộp trọn 44 phần chuẩn (loại 2 bản sao lặp Toàn Lãm) đạt 154.611 dòng sạch (864.976 ký tự có mã / 860.076 ký tự bỏ mã), 655.244 chữ Hán chuẩn (650.535 thông dụng, 1.772 Mở rộng A, 2.738 B, 199 C–G), 384 lượt gọi 53 mã bản khắc Tứ Khố (3392 Huyễn x134, 2959 Huyền x66, 3887 Cừu x23, 3951 Dương x14, 3099 Tu Du x14), đúng 78 ô vuông khuyết chữ nguyên bản và 0 ký tự vùng riêng. Lưu giữ Bát Gia Thương Hàn (Q.1), Hoa Đà Lục Nhật Pháp, Thiên Trúc Kinh Nhãn Khoa (Q.21), dược học bào chế (Q.31), mỹ dung y hương (Q.32), Nhũ Thạch Luận & giải độc phục thạch (Q.37–38), 666 huyệt Minh Đường Cứu Pháp (Q.39, thủ cứu bất thủ châm) và Lục Súc Trùng Thú (Q.40). Tủ sách Kinh Dịch & Đông Y Ngũ Vận Lục Khí.",
+  "bytes_utf8": 25045
+}

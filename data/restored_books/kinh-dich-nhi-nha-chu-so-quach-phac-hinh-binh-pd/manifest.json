@@ -1,0 +1,25 @@
+{
+  "book_id": "kinh-dich-nhi-nha-chu-so-quach-phac-hinh-binh-pd",
+  "title_vi": "Nhĩ Nhã Chú Sớ Toàn Biên (Khâm Định Tứ Khố · Quách Phác Chú · Lục Đức Minh Âm Nghĩa · Hình Bính Sớ · 11 Quyển & 11 Thiên Khảo Chứng)",
+  "title_orig": "Nhi Nha Chu So Toan Bien (Kham Dinh Tu Kho · Quach Phac Chu · Luc Duc Minh Am Nghia · Hinh Binh So · 11 Quyen & 11 Thien Khao Chung)",
+  "author": "Quách Phác chú; Lục Đức Minh âm nghĩa; Hình Bính sớ",
+  "author_vi": "Quách Phác (tự Cảnh Thuần · Đông Tấn) chú · Lục Đức Minh (Đường) soạn Thích Văn Âm Nghĩa · Hình Bính cùng Đỗ Hạo, Thư Nhã, Lý Duy, Tôn Thích (Bắc Tống) phụng sắc sớ · Khâm Định Tứ Khố Toàn Thư (Kinh Bộ 10 Tiểu Học Loại)",
+  "era_vi": "Tiên Tần – Đông Tấn (Quách Phác) – Đường (Lục Đức Minh) – Bắc Tống (Hình Bính) – Thanh Càn Long 4 (1739) & Đề Yếu Càn Long 41 (1776) · Bản Khâm Định Tứ Khố Toàn Thư",
+  "school": "chu_dich",
+  "subject_id": "kinh_dich",
+  "source_edition": "Nhĩ Nhã Chú Sớ (Khâm Định Tứ Khố Toàn Thư · Kinh Bộ Tiểu Học Loại · 11 Quyển 19 Thiên Thích + Truyền Thuật Nhân + 2 Tự + Mục Lục Đề Yếu + 11 Thiên Khảo Chứng + Bạt Trương Chiếu + Chức Danh)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Nhĩ Nhã Chú Sớ trên Khâm Định Tứ Khố Toàn Thư (Càn Long năm thứ 4 năm 1739 phụng sắc bổ Thích Văn của Lục Đức Minh và tham khảo chú bản Trịnh Tiều; Đề Yếu Càn Long 41 tháng 5 năm 1776 do Kỷ Quân, Lục Tích Hùng, Tôn Sĩ Nghị, Lục Phí Trì; Thượng thư Trương Chiếu viết bạt Khảo Chứng): tổng cộng 28 phân mục (11 quyển chính gồm 19 thiên Thích Cổ tới Thích Súc + 17 phân mục Tự, Truyền Thuật Nhân, 11 Khảo Chứng Q.1–Q.11, Bạt và Chức Danh) đạt 10.174 dòng, 233.578 ký tự thô (232.288 ký tự sạch) và 208.700 chữ Hán (206.968 thông dụng, 1.115 Mở rộng A, 601 B, 16 C–F), bảo lưu chính xác 272 ô khuyết chữ (218 ở chính văn + 54 ở phần phụ), 0 ký tự vùng riêng và 141 thẻ bản khắc thuộc 21 mã số (3951 Dương×45, 0977 Thỏ×30, 3500 Huyền×25, 2959 Huyền×10). Bao quát trọn hệ ngữ văn Kinh Thi – Ngũ Kinh, 6 thuyết vũ trụ cổ, 10 Tuế Dương – 12 Tuế Danh, 10 Nguyệt Dương – 12 Nguyệt Danh, 12 Tinh Thứ, Cửu Châu nhà Ân, Ngũ Nhạc – Tứ Độc – Cửu Hà, Thập Quy bói Dịch, bản thảo thảo mộc cầm thú và Lục Súc. Tủ sách Kinh Dịch & Triết học.",
+  "bytes_utf8": 26240
+}

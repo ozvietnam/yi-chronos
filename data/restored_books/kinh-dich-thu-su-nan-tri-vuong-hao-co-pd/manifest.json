@@ -1,0 +1,25 @@
+{
+  "book_id": "kinh-dich-thu-su-nan-tri-vuong-hao-co-pd",
+  "title_vi": "Thử Sự Nan Tri Toàn Biên (Khâm Định Tứ Khố · Nguyên Vương Hảo Cổ Soạn · Truyền Thừa Lý Đông Viên · 2 Quyển, Tự & Đề Yếu)",
+  "title_orig": "Thu Su Nan Tri Toan Bien (Kham Dinh Tu Kho · Nguyen Vuong Hao Co Soan · Truyen Thua Ly Dong Vien · 2 Quyen, Tu & De Yeu)",
+  "author": "Vương Hảo Cổ soạn",
+  "author_vi": "Vương Hảo Cổ (tự Tiến Chi, hiệu Hải Tàng · người Triệu Châu · cao đồ của Lý Cảo / Lý Đông Viên) soạn · Khâm Định Tứ Khố Toàn Thư (Tử Bộ 5 Y Gia Loại · Nguyên Tự 1308, Đề Yếu Càn Long 45 năm 1780, Quyển 1 & Quyển 2)",
+  "era_vi": "Nguyên (Chí Đại nguyên niên 1308 · Đề Yếu Càn Long 45 năm 1780) · Bản Khâm Định Tứ Khố Toàn Thư",
+  "school": "dong_y_van_khi",
+  "subject_id": "kinh_dich",
+  "source_edition": "Thử Sự Nan Tri (Khâm Định Tứ Khố Toàn Thư · Tử Bộ Y Gia Loại · Nguyên Tự + Đề Yếu + Quyển 1 + Quyển 2)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Thử Sự Nan Tri (Vương Hảo Cổ · Khâm Định Tứ Khố Toàn Thư · Nguyên Tự ngày 21 tháng 7 năm Chí Đại nguyên niên 1308 · Đề Yếu Càn Long 45 tháng 12 năm 1780 · Quyển 1 & Quyển 2): tổng cộng 4 phần đạt 28.666 ký tự trên 1.669 dòng (27.763 thuần văn bỏ thẻ và khoảng trắng; bỏ hẳn tiểu chú còn 26.940 ký tự) với 27.751 chữ Hán (27.584 thông dụng, 116 Mở rộng A, 44 Mở rộng B, 7 Mở rộng C–F), bảo lưu đúng 4 ô khuyết chữ thực thụ ở Quyển 2 (dòng 311 Diện Bộ Hình Sắc Đồ, dòng 603 Đại Đầu Thống, và 2 ô dòng 740 Viên Minh Cao), 8 dấu tròn phân tiết ở Quyển 2 (dòng 57–89), 0 ký tự vùng riêng và 54 thẻ bản khắc Tứ Khố thuộc 4 mã số (2959 Huyền 51, 3516 Kế 1, 3951 Dương 1, 3392 Huyễn 1). Trọng tâm 14 Âm hội ở đầu, 12 Kinh 16 Lạc 13 Tạng Phủ, bài thơ Nhật Dụng 12 quẻ Kinh Dịch, biện chứng Tứ Thời Thương Hàn – Ôn Bệnh – Lưỡng Cảm, Cửu Vị Khương Hoạt Thang, Tam Thừa Khí, Nam Bắc Chính Lục Khí, Thiên/Địa/Nhân Nguyên Đồ (Điệp Nguyên 74 Nạn, Nạp Giáp Cấm Bổ Rằm Càn – Cấm Tả Hối Khôn), Đại Tiếp Kinh, Dẫn Kinh Đông Viên và Vấn Tam Tiêu Hữu Kỷ. Tủ sách Kinh Dịch & Triết học.",
+  "bytes_utf8": 45120
+}

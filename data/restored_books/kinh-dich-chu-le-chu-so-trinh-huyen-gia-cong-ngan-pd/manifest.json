@@ -1,0 +1,25 @@
+{
+  "book_id": "kinh-dich-chu-le-chu-so-trinh-huyen-gia-cong-ngan-pd",
+  "title_vi": "Chu Lễ Chú Sớ Toàn Biên (Khâm Định Tứ Khố · Hán Trịnh Huyền Chú · Đường Lục Đức Minh Âm Nghĩa · Giả Công Ngạn Sớ · 42 Quyển & 46 Phần Khảo Chứng)",
+  "title_orig": "Chu Le Chu So Toan Bien (Kham Dinh Tu Kho · Han Trinh Huyen Chu · Duong Luc Duc Minh Am Nghia · Gia Cong Ngan So · 42 Quyen & 46 Phan Khao Chung)",
+  "author": "Trịnh Huyền chú; Lục Đức Minh âm nghĩa; Giả Công Ngạn sớ",
+  "author_vi": "Chu Công chế Chu Quan · Trịnh Huyền (Đông Hán) chú · Lục Đức Minh (Đường) soạn Thích Văn Âm Nghĩa · Giả Công Ngạn (Đường) phụng chiếu sớ Chính Nghĩa · Biên Tu Thần Phất (Thanh) Khảo Chứng Bạt Ngữ · Khâm Định Tứ Khố Toàn Thư",
+  "era_vi": "Tiên Tần (Chu Quan) – Đông Hán (Trịnh Huyền) – Đường (Lục Đức Minh, Giả Công Ngạn) – Thanh (Võ Anh Điện Khảo Chứng) · Bản Khâm Định Tứ Khố Toàn Thư",
+  "school": "chu_dich",
+  "subject_id": "kinh_dich",
+  "source_edition": "Chu Lễ Chú Sớ (Khâm Định Tứ Khố Toàn Thư · Kinh Bộ Lễ Loại · Mục Lục Đề Yếu + Chu Lễ Chính Nghĩa Tự + Tự Chu Lễ Phế Hưng + Nguyên Mục + 42 Quyển Lục Quan & Khảo Công Ký + 46 Phần Khảo Chứng & Bạt Ngữ Thần Phất)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Chu Lễ Chú Sớ trên Khâm Định Tứ Khố Toàn Thư (loại bỏ trang chuyển hướng 2 dòng: giữ trọn 92 phần chuẩn gồm 4 phần Thủ Quyển, 42 quyển Lục Quan từ Thiên Quan Trủng Tể tới Đông Quan Khảo Công Ký, 45 thiên Khảo Chứng và Khảo Chứng Bạt Ngữ của Biên Tu Thần Phất): đạt 24.253 dòng sạch, 851.910 ký tự gốc có thẻ (846.745 ký tự sạch bỏ thẻ), 784.682 chữ Hán (781.489 thông dụng, 1.363 Mở rộng A, 1.795 B, 35 C–G), 355 lượt gọi 40 mã bản khắc Tứ Khố (2959 Huyền x79, 2711 Trực x35, 2684 Trủng x29, 3160 Ca x26, 2971 Tòng x21), đúng 50 ô vuông khuyết chữ nguyên bản và 0 ký tự vùng riêng. Bao quát Ngũ Khoa Y Chế (Q.5 Thiên Quan), Thổ Khuê đo bóng Hạ Chí 1 thước 5 tấc tại Dương Thành (Q.10), Lục Luật Lục Đồng (Q.22), Thái Bốc Tam Dịch gồm Liên Sơn – Quy Tàng – Chu Dịch (Q.24), Phùng Tương – Bảo Chương phân dã 12 tinh thứ (Q.26), Chức Phương 9 Châu Cửu Phục (Q.33), Tư Huyên Thị hứng hỏa thủy Nhật Nguyệt (Q.36) và Kim Hữu Lục Tề cùng Doanh Quốc phương 9 dặm (Q.39–42). Tủ sách Kinh Dịch & Triết học.",
+  "bytes_utf8": 26462
+}
