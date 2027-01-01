@@ -487,6 +487,11 @@ const PROMPTS = [
 ];
 
 const selectedId = ref("intro");
+const quickPrompts = PROMPTS.slice(0, 3);
+const extraPrompts = PROMPTS.slice(3);
+const isExtraSelected = computed(() =>
+  extraPrompts.some((item) => item.id === selectedId.value),
+);
 const activePrompt = computed(
   () => PROMPTS.find((item) => item.id === selectedId.value) || PROMPTS[0],
 );
@@ -505,7 +510,7 @@ const waveBars = computed(() =>
       <span class="vrp-title">Chưa biết đọc gì trong 5 giây?</span>
       <div class="vrp-chips" role="group" aria-label="Chọn câu đọc mẫu">
         <button
-          v-for="item in PROMPTS"
+          v-for="item in quickPrompts"
           :key="item.id"
           type="button"
           class="vrp-chip"
@@ -517,6 +522,29 @@ const waveBars = computed(() =>
         </button>
       </div>
     </div>
+    <details class="vrp-more">
+      <summary class="vrp-more-summary">
+        <template v-if="isExtraSelected">
+          Đang chọn: {{ activePrompt.label }} · Đổi câu cổ học ({{ extraPrompts.length }})
+        </template>
+        <template v-else>
+          Chọn thêm {{ extraPrompts.length }} câu cổ học
+        </template>
+      </summary>
+      <div class="vrp-chips vrp-chips-scroll" role="group" aria-label="Kho câu đọc cổ học">
+        <button
+          v-for="item in extraPrompts"
+          :key="item.id"
+          type="button"
+          class="vrp-chip"
+          :class="{ 'is-active': selectedId === item.id }"
+          :aria-pressed="selectedId === item.id"
+          @click="selectedId = item.id"
+        >
+          {{ item.label }}
+        </button>
+      </div>
+    </details>
     <p class="vrp-quote">“{{ activePrompt.text }}”</p>
     <div class="vrp-cadence" aria-hidden="true">
       <svg class="vrp-svg" viewBox="0 0 280 34" width="280" height="34">
@@ -574,6 +602,26 @@ const waveBars = computed(() =>
   display: flex;
   flex-wrap: wrap;
   gap: 5px;
+}
+.vrp-more {
+  margin-top: 2px;
+}
+.vrp-more-summary {
+  cursor: pointer;
+  padding: 8px 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--read-accent, #e8be5a);
+}
+.vrp-more-summary:focus-visible {
+  outline: 2px solid var(--read-han, #e8be5a);
+  outline-offset: 2px;
+}
+.vrp-chips-scroll {
+  margin-top: 6px;
+  max-height: 220px;
+  overflow-y: auto;
+  padding-right: 4px;
 }
 .vrp-chip {
   min-height: 44px;
