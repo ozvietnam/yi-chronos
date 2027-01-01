@@ -409,6 +409,16 @@ def test_hai_bo_sach_phuc_dung_day_du():
         ("nhan-tuong-la-bruyere-1885-pd", "en", 8),
         ("nhan-tuong-luan-ngu-ly-nhan-pd", "zh", 8),
         ("nhan-tuong-hazlitt-1910-pd", "en", 8),
+        ("nhan-tuong-luan-ngu-bat-dat-pd", "zh", 8),
+        ("nhan-tuong-samuel-johnson-1903-pd", "en", 8),
+        ("nhan-tuong-manh-tu-tan-tam-ha-pd", "zh", 8),
+        ("nhan-tuong-charles-lamb-1869-pd", "en", 8),
+        ("nhan-tuong-luan-ngu-ung-da-pd", "zh", 8),
+        ("nhan-tuong-spectator-1894-pd", "en", 8),
+        ("nhan-tuong-luan-ngu-tu-han-pd", "zh", 8),
+        ("nhan-tuong-john-stuart-mill-1867-pd", "en", 8),
+        ("nhan-tuong-luan-ngu-tu-lo-pd", "zh", 8),
+        ("nhan-tuong-stevenson-1881-pd", "en", 8),
     ):
         bd = BOOKS_ROOT / bid
         bm = json.loads((bd / "manifest.json").read_text(encoding="utf-8"))
