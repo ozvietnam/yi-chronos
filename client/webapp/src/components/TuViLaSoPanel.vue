@@ -107,6 +107,7 @@ async function castChart(tuyChon) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
     });
+    if (so !== luot) return;
     let rawResp = null;
     try { rawResp = await raw.json(); } catch { rawResp = null; }
     const resp = rawResp && typeof rawResp === "object" && !Array.isArray(rawResp) ? rawResp : null;
