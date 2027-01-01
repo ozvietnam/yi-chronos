@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-le-ky-bieu-ky-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Lễ Ký · Biểu Ký về ba nguyên tắc bất thất (chân, sắc, miệng), giữ nhịp trang kính, chữ tín và kết hợp lòng thật với lời dịu dàng.",
+  "monographs": [
+    {
+      "slug": "bj-01-ba-diem-khong-that-le",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Không thất lễ ở bước chân, không thất sắc và không thất ngôn",
+      "title_zh": "表記 · 不失足不失色不失口",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=11117441",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "君子不失足於人，不失色於人，不失口於人",
+      "summary_vi": "Ba trụ cột quan sát sống động bậc nhất của Lễ Ký · Biểu Ký: dáng đi đứng (Thần cốt), biểu cảm mặt (Tình thái) và lời nói (Âm chủ liễm (音主斂)). Điều đáng quý là cả ba đều nằm trong quyền tự rèn mỗi ngày chứ không phụ thuộc nét mặt bẩm sinh.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Lễ Ký · Biểu Ký, zh.wikisource.org). Chỉ dùng để tự quán sát bước chân, sắc mặt ôn hòa, lời nói giữ tín và sự kính trọng tự chủ — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Không dùng một thoáng mệt mỏi vô ý để quy kết là người thất lễ.",
+      "author_context": {
+        "era_vi": "Thời Tiên Tần – Hán (bản Lễ Ký · Biểu Ký thiên đệ tam thập nhị · zh.wikisource.org)",
+        "authors_vi": "Lễ Ký · Biểu Ký (chép lời Khổng Tử)",
+        "foundational_axioms_vi": "Người tự rèn mình giữ vững ba điểm dễ lộ nhất: không thất lễ nơi bước chân, không thất sắc trên gương mặt và không thất ngôn nơi lời nói; kính trọng giữ sức bền, buông thả làm mòn tinh thần.",
+        "polemical_target_vi": "Thói buông tuồng lười nhác làm suy giảm thần thái, lời nói khéo léo thiếu thực tâm và cử chỉ hấp tấp thiếu tôn trọng."
+      }
+    },
+    {
+      "slug": "bj-02-tu-the-va-uy-tin",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Phong thái đáng kính đi cùng lời nói đáng tin",
+      "title_zh": "表記 · 貌足畏色足憚言足信",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=11117441",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "君子貌足畏也，色足憚也，言足信也",
+      "summary_vi": "Sự uy nghiêm lành mạnh không đến từ vẻ mặt dữ dằn, mà đến từ Thần cốt nhất quán: tư thế ngay ngắn, sắc diện điềm tĩnh và lời nói giữ đúng cam kết.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Lễ Ký · Biểu Ký, zh.wikisource.org). Chỉ dùng để tự quán sát bước chân, sắc mặt ôn hòa, lời nói giữ tín và sự kính trọng tự chủ — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Vẻ điềm đạm luôn đi kèm sự thân thiện tôn trọng, không phải khoảng cách lạnh lùng.",
+      "author_context": {
+        "era_vi": "Thời Tiên Tần – Hán (bản Lễ Ký · Biểu Ký thiên đệ tam thập nhị · zh.wikisource.org)",
+        "authors_vi": "Lễ Ký · Biểu Ký (chép lời Khổng Tử)",
+        "foundational_axioms_vi": "Người tự rèn mình giữ vững ba điểm dễ lộ nhất: không thất lễ nơi bước chân, không thất sắc trên gương mặt và không thất ngôn nơi lời nói; kính trọng giữ sức bền, buông thả làm mòn tinh thần.",
+        "polemical_target_vi": "Thói buông tuồng lười nhác làm suy giảm thần thái, lời nói khéo léo thiếu thực tâm và cử chỉ hấp tấp thiếu tôn trọng."
+      }
+    },
+    {
+      "slug": "bj-03-can-trong-khong-loi-mieng",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Giữ lòng kính cẩn để không để lại lời nói hối tiếc",
+      "title_zh": "表記 · 敬忌而罔有擇言",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=11117441",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "敬忌而罔有擇言在躬",
+      "summary_vi": "Dẫn lại lời Thượng Thư để củng cố Âm chủ liễm (音主斂): khi giao tiếp bằng sự tôn trọng thật lòng, ta tự nhiên chọn được từ ngữ sáng sạch, không phải bối rối thu lại lời lỡ.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Lễ Ký · Biểu Ký, zh.wikisource.org). Chỉ dùng để tự quán sát bước chân, sắc mặt ôn hòa, lời nói giữ tín và sự kính trọng tự chủ — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Không phải sợ nói hay im lặng cực đoan; chỉ là giữ thái độ cẩn trọng và công bằng.",
+      "author_context": {
+        "era_vi": "Thời Tiên Tần – Hán (bản Lễ Ký · Biểu Ký thiên đệ tam thập nhị · zh.wikisource.org)",
+        "authors_vi": "Lễ Ký · Biểu Ký (chép lời Khổng Tử)",
+        "foundational_axioms_vi": "Người tự rèn mình giữ vững ba điểm dễ lộ nhất: không thất lễ nơi bước chân, không thất sắc trên gương mặt và không thất ngôn nơi lời nói; kính trọng giữ sức bền, buông thả làm mòn tinh thần.",
+        "polemical_target_vi": "Thói buông tuồng lười nhác làm suy giảm thần thái, lời nói khéo léo thiếu thực tâm và cử chỉ hấp tấp thiếu tôn trọng."
+      }
+    },
+    {
+      "slug": "bj-04-kinh-can-ngay-cang-vung",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Giữ nhịp nghiêm chỉnh thì sức bền tăng, buông thả thì thần sắc xẹp dần",
+      "title_zh": "表記 · 莊敬日強安肆日偷",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=11117441",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "君子莊敬日強，安肆日偷",
+      "summary_vi": "Câu nói súc tích giải thích trực tiếp biến đổi Khí sắc theo nếp sinh hoạt: sống có giờ giấc và giữ tư thế ngay ngắn giúp năng lượng sáng dần lên; ngược lại, buông thả thức khuya kéo dài khiến dáng rũ xuống và tinh thần dễ chán nản.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Lễ Ký · Biểu Ký, zh.wikisource.org). Chỉ dùng để tự quán sát bước chân, sắc mặt ôn hòa, lời nói giữ tín và sự kính trọng tự chủ — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Chăm chỉ vẫn cần xen nghỉ ngơi đủ; đừng nhầm tự kỷ luật với làm việc kiệt sức.",
+      "author_context": {
+        "era_vi": "Thời Tiên Tần – Hán (bản Lễ Ký · Biểu Ký thiên đệ tam thập nhị · zh.wikisource.org)",
+        "authors_vi": "Lễ Ký · Biểu Ký (chép lời Khổng Tử)",
+        "foundational_axioms_vi": "Người tự rèn mình giữ vững ba điểm dễ lộ nhất: không thất lễ nơi bước chân, không thất sắc trên gương mặt và không thất ngôn nơi lời nói; kính trọng giữ sức bền, buông thả làm mòn tinh thần.",
+        "polemical_target_vi": "Thói buông tuồng lười nhác làm suy giảm thần thái, lời nói khéo léo thiếu thực tâm và cử chỉ hấp tấp thiếu tôn trọng."
+      }
+    },
+    {
+      "slug": "bj-05-cung-kiem-tin-gan-tinh",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Cung kính gần lễ, tiết kiệm gần nhân, giữ tín gần tình thật",
+      "title_zh": "表記 · 恭近禮儉近仁信近情",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=11117441",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "恭近禮，儉近仁，信近情",
+      "summary_vi": "Ba chuẩn mực giản dị giúp Tình thái trở nên chân thực và bền bỉ: tôn trọng để bớt va chạm, tiết độ để giữ sức cho việc lớn, giữ chữ tín để người quanh mình an tâm.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Lễ Ký · Biểu Ký, zh.wikisource.org). Chỉ dùng để tự quán sát bước chân, sắc mặt ôn hòa, lời nói giữ tín và sự kính trọng tự chủ — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Không gán các đức tính này cho bất kỳ dáng mũi, tai hay đường chỉ tay cố định nào.",
+      "author_context": {
+        "era_vi": "Thời Tiên Tần – Hán (bản Lễ Ký · Biểu Ký thiên đệ tam thập nhị · zh.wikisource.org)",
+        "authors_vi": "Lễ Ký · Biểu Ký (chép lời Khổng Tử)",
+        "foundational_axioms_vi": "Người tự rèn mình giữ vững ba điểm dễ lộ nhất: không thất lễ nơi bước chân, không thất sắc trên gương mặt và không thất ngôn nơi lời nói; kính trọng giữ sức bền, buông thả làm mòn tinh thần.",
+        "polemical_target_vi": "Thói buông tuồng lười nhác làm suy giảm thần thái, lời nói khéo léo thiếu thực tâm và cử chỉ hấp tấp thiếu tôn trọng."
+      }
+    },
+    {
+      "slug": "bj-06-long-that-loi-kheo",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Tình cảm cốt ở chân thật, lời diễn đạt cốt ở khéo léo dịu dàng",
+      "title_zh": "表記 · 情欲信辭欲巧",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=11117441",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "情欲信，辭欲巧",
+      "summary_vi": "Câu kết cặp thứ 39 song hành tuyệt đẹp với Adam Smith (#78) và tầng Tâm & Ngôn hành: gốc bên trong là sự chân thành (tín), còn bên ngoài là cách diễn đạt tế nhị (xảo) để lời thật không trở nên thô ráp gây tổn thương.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Lễ Ký · Biểu Ký, zh.wikisource.org). Chỉ dùng để tự quán sát bước chân, sắc mặt ôn hòa, lời nói giữ tín và sự kính trọng tự chủ — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu kinh điển phục vụ nghiên cứu văn hóa và tự phản tư; không thay chẩn đoán y khoa.",
+      "author_context": {
+        "era_vi": "Thời Tiên Tần – Hán (bản Lễ Ký · Biểu Ký thiên đệ tam thập nhị · zh.wikisource.org)",
+        "authors_vi": "Lễ Ký · Biểu Ký (chép lời Khổng Tử)",
+        "foundational_axioms_vi": "Người tự rèn mình giữ vững ba điểm dễ lộ nhất: không thất lễ nơi bước chân, không thất sắc trên gương mặt và không thất ngôn nơi lời nói; kính trọng giữ sức bền, buông thả làm mòn tinh thần.",
+        "polemical_target_vi": "Thói buông tuồng lười nhác làm suy giảm thần thái, lời nói khéo léo thiếu thực tâm và cử chỉ hấp tấp thiếu tôn trọng."
+      }
+    }
+  ]
+}

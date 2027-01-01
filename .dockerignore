@@ -81,6 +81,8 @@ data/
 !data/restored_books/nhan-tuong-osler-aequanimitas-1906-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-tuan-tu-khuyen-hoc-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-franklin-tu-truyen-1859-pd/index_12_tang.json
+!data/restored_books/nhan-tuong-le-ky-bieu-ky-pd/index_12_tang.json
+!data/restored_books/nhan-tuong-adam-smith-1853-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-bacon-1909-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-mengzi-tan-tam-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-marcus-aurelius-1876-pd/index_12_tang.json
@@ -238,6 +240,7 @@ data/published/*
 !data/published/luc-nham-dai-toan-quyen-5-6-v1.0.pdf
 !data/published/nghi-long-kinh-thap-van-v1.0.pdf
 !data/published/ngu-hanh-dai-nghia-v1.0.pdf
+!data/published/nhan-tuong-adam-smith-1853-v1.0.pdf
 !data/published/nhan-tuong-alexander-bain-1859-v1.0.pdf
 !data/published/nhan-tuong-aristotle-1898-v1.0.pdf
 !data/published/nhan-tuong-bacon-1909-v1.0.pdf
@@ -263,6 +266,7 @@ data/published/*
 !data/published/nhan-tuong-jastrow-1900-v1.0.pdf
 !data/published/nhan-tuong-lavater-pocket-1817-v1.0.pdf
 !data/published/nhan-tuong-le-ky-nhac-ky-v1.0.pdf
+!data/published/nhan-tuong-le-ky-bieu-ky-v1.0.pdf
 !data/published/nhan-tuong-le-ky-dai-hoc-v1.0.pdf
 !data/published/nhan-tuong-le-ky-hoc-ky-v1.0.pdf
 !data/published/nhan-tuong-le-ky-khuc-le-v1.0.pdf
