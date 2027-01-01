@@ -453,8 +453,12 @@ def _evaluate_vs_dai_van(luu_nien: dict, current_cycle: dict | None) -> dict:
     if not current_cycle:
         return {
             "current_dai_van": None,
+            "tue_van_plain": None,
+            "tinh_lam_plain": None,
             "narrative": "Chưa biết tuổi nên chưa xác định được đang ở đại vận nào.",
         }
+    from .tue_van_paradigm import classify_van_tue
+
     dv_stem = current_cycle.get("stem", "")
     dv_branch = current_cycle.get("branch", "")
     dv_stem_el = STEM_ELEMENT.get(dv_stem, "")
@@ -466,6 +470,8 @@ def _evaluate_vs_dai_van(luu_nien: dict, current_cycle: dict | None) -> dict:
     stem_inter = _stem_interaction(ln_stem, dv_stem)
     # Branch-branch
     chi_inter = _branch_interaction(ln_branch, dv_branch)
+    # Cặp Hình Tượng Kép đời thường 2027 (ADR-0054) — chỉ đọc, 0 LLM
+    tue_van = classify_van_tue(dv_stem, dv_branch, ln_stem, ln_branch)
 
     return {
         "current_dai_van": {
@@ -478,6 +484,8 @@ def _evaluate_vs_dai_van(luu_nien: dict, current_cycle: dict | None) -> dict:
         },
         "stem_interaction": stem_inter,
         "chi_interactions": chi_inter,
+        "tue_van_plain": tue_van.get("plain_dual"),
+        "tinh_lam_plain": tue_van.get("tinh_lam_plain"),
         "narrative": (
             f"Năm **{ln_stem} {ln_branch}** đi trong đại vận **{dv_stem} {dv_branch}** "
             f"({current_cycle.get('start_age')}–{current_cycle.get('end_age')} tuổi). "
