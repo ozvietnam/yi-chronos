@@ -416,6 +416,8 @@ BOOK_TITLES = {
     "nhan-tuong-butler-1910-pd": "Samuel Butler · Đời Sống & Thói Quen (1910 / gốc 1877 · London)",
     "nhan-tuong-trang-tu-nhuong-vuong-pd": "Trang Tử · Nhượng Vương — Nhịp Sống Tự Tại & Biết Đủ (Wikisource)",
     "nhan-tuong-bagehot-1873-pd": "Walter Bagehot · Vật Lý & Chính Trị (1873 · New York)",
+    "nhan-tuong-tuan-tu-bat-cau-pd": "Tuân Tử · Bất Cẩu Thiên — Chữ Thành & Công Tâm Sáng Suốt (Wikisource)",
+    "nhan-tuong-morgan-1903-pd": "C. Lloyd Morgan · Tâm Lý Học So Sánh (1903 / gốc 1894 · London)",
     # Tổng tập thực chứng tự chủ (PUBLIC-DOMAIN, 100% nghiên cứu YI-Chronos — 6/6 PDF)
     "bat-tu-thuc-chung-tong-hop": "Bát Tự Thực Chứng — Tổng Tập 40 Chuyên Khảo (v15.0)",
     "trach-nhat-xong-dat-tet-2027": "Trạch Nhật, Xuất Hành & Xông Đất Tết Đinh Mùi 2027 (Thực Chứng)",
@@ -681,6 +683,8 @@ BOOK_CATEGORIES = {
     "nhan-tuong-butler-1910-pd": "Nhân Tướng Học",
     "nhan-tuong-trang-tu-nhuong-vuong-pd": "Nhân Tướng Học",
     "nhan-tuong-bagehot-1873-pd": "Nhân Tướng Học",
+    "nhan-tuong-tuan-tu-bat-cau-pd": "Nhân Tướng Học",
+    "nhan-tuong-morgan-1903-pd": "Nhân Tướng Học",
     "bat-tu-thuc-chung-tong-hop": "Tứ Trụ — Bát Tự",
     "trach-nhat-xong-dat-tet-2027": "Lịch — Phong Thuỷ",
 }
