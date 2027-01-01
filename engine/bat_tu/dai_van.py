@@ -195,9 +195,11 @@ def _tuoi_tron(sinh: datetime, luc: datetime) -> int:
     return max(0, tuoi)
 
 
-def _bay_gio() -> datetime:
+def _bay_gio(timezone: str | None = None) -> datetime:
     from zoneinfo import ZoneInfo as _ZI
-    return datetime.now(_ZI("Asia/Ho_Chi_Minh"))
+    from core import doi_gio
+
+    return datetime.now(_ZI(doi_gio.mui_hien_tai(timezone or "Asia/Ho_Chi_Minh")))
 
 
 def build_dai_van_chart(
@@ -206,6 +208,7 @@ def build_dai_van_chart(
     year_stem: str,
     gender: str,
     birth_datetime: datetime | None = None,
+    timezone: str | None = None,
 ) -> dict:
     """Top-level Đại Vận chart builder.
 
@@ -269,13 +272,14 @@ def build_dai_van_chart(
     if birth_datetime is not None:
         from zoneinfo import ZoneInfo as _ZI
 
+        from core import doi_gio
         from core.tiet_khi import nam_lap_xuan
 
-        now = _bay_gio()
-        # birth_datetime may be naive — make aware
+        now = _bay_gio(timezone)
+        # birth_datetime may be naive — make aware in the viewer's current timezone
         b = birth_datetime
         if b.tzinfo is None:
-            b = b.replace(tzinfo=_ZI("Asia/Ho_Chi_Minh"))
+            b = b.replace(tzinfo=_ZI(doi_gio.mui_hien_tai(timezone or "Asia/Ho_Chi_Minh")))
         # Đại vận tính theo tuổi tròn; tiểu vận tính theo tuổi mụ, năm đổi ở lập xuân.
         current_age = _tuoi_tron(b, now.astimezone(b.tzinfo))
         tuoi_mu = nam_lap_xuan(now) - nam_lap_xuan(b) + 1
