@@ -1,0 +1,21 @@
+{
+  "book_id": "nhan-tuong-la-bruyere-1885-pd",
+  "title_vi": "La Bruyère · Quan Sát Nhân Tâm (1885)",
+  "title_orig": "The Characters of Jean de La Bruyère (Van Laun trans., 1885)",
+  "author": "Jean de La Bruyère (Henri Van Laun dịch, Nimmo 1885 · Song ngữ Anh–Việt)",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "en",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-la-bruyere-1885-v1.0.pdf",
+  "sources_http_200": [
+    "https://archive.org/details/charactersofjean00labriala"
+  ],
+  "monograph_count": 6,
+  "total_pages": 8,
+  "pdf_pages": 8,
+  "pdf_bytes": 310534,
+  "chars": 5707
+}

@@ -1,0 +1,21 @@
+{
+  "book_id": "nhan-tuong-hazlitt-1910-pd",
+  "title_vi": "Hazlitt · Quan Sát Nhân Tâm (1910)",
+  "title_orig": "Table-Talk: Essays on Men and Manners (Hazlitt, 1910)",
+  "author": "William Hazlitt (Oxford University Press, 1910 · Song ngữ Anh–Việt)",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "en",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-hazlitt-1910-v1.0.pdf",
+  "sources_http_200": [
+    "https://archive.org/details/tabletalkessayso00hazluoft"
+  ],
+  "monograph_count": 6,
+  "total_pages": 8,
+  "pdf_pages": 8,
+  "pdf_bytes": 313750,
+  "chars": 5484
+}

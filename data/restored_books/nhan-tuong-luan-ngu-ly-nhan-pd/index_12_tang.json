@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-luan-ngu-ly-nhan-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Luận Ngữ · Lý Nhân 第四 (zh.wikisource.org revid=12969981) về lòng trung thứ, tự soi mình, cẩn trọng lời nói, tiết chế, chậm lời nhanh việc và đức bất cô.",
+  "monographs": [
+    {
+      "slug": "ln-01-trung-thu-nhat-quan",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Toàn bộ cách đối nhân xử thế gói gọn trong hai chữ trung và thứ",
+      "title_zh": "四之十五 · 忠恕而已",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=論語/里仁第四&oldid=12969981",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "夫子之道，忠恕而已矣！",
+      "summary_vi": "Tâm gốc của Tâm & Ngôn hành vừa giản dị vừa sâu xa: hết lòng với điều mình làm (trung) và biết đặt mình vào cảm giác người đối diện (thứ) trước khi buông lời nhận xét nét mặt hay giọng điệu.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Luận Ngữ · Lý Nhân 第四, zh.wikisource.org). Chỉ dùng để tự quán sát sự chân thành, chừng mực, cẩn trọng trong lời nói và hành động — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Cảm thông không thay thế ranh giới rõ ràng khi cần góp ý xây dựng.",
+      "author_context": {
+        "era_vi": "Xuân Thu (thế kỷ VI–V TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Lý Nhân 第四 · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Lòng thành và sự thấu hiểu (trung thứ) nối suốt mọi ứng xử; giữ chừng mực hiếm khi lầm lỡ; chậm rãi ở lời nói, nhanh nhẹn ở việc làm.",
+        "polemical_target_vi": "Thói nói trước làm sau, phán xét nóng vội thay vì tự soi mình và sống phóng túng thiếu điểm dừng."
+      }
+    },
+    {
+      "slug": "ln-02-thay-hay-hoc-theo",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Thấy người hay thì học theo, thấy điều chưa hay thì lặng lẽ tự soi mình",
+      "title_zh": "四之十七 · 見賢思齊",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=論語/里仁第四&oldid=12969981",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "子曰：「見賢思齊焉，見不賢而內自省也。」",
+      "summary_vi": "Cách giữ Tình thái khỏe mạnh nhất khi gặp người quanh mình: gặp phong thái ấm áp vững vàng thì học hỏi, gặp nét nóng nảy vụng về thì nhẹ nhàng rà lại chính mình thay vì bàn tán sau lưng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Luận Ngữ · Lý Nhân 第四, zh.wikisource.org). Chỉ dùng để tự quán sát sự chân thành, chừng mực, cẩn trọng trong lời nói và hành động — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tự soi mình để tiến bộ nhẹ nhàng, tránh tự chỉ trích quá khắt khe.",
+      "author_context": {
+        "era_vi": "Xuân Thu (thế kỷ VI–V TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Lý Nhân 第四 · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Lòng thành và sự thấu hiểu (trung thứ) nối suốt mọi ứng xử; giữ chừng mực hiếm khi lầm lỡ; chậm rãi ở lời nói, nhanh nhẹn ở việc làm.",
+        "polemical_target_vi": "Thói nói trước làm sau, phán xét nóng vội thay vì tự soi mình và sống phóng túng thiếu điểm dừng."
+      }
+    },
+    {
+      "slug": "ln-03-ngai-noi-qua-viec-lam",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Người xưa ngại nói lớn vì sợ việc làm chưa theo kịp lời mình",
+      "title_zh": "四之二二 · 言之不出",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=論語/里仁第四&oldid=12969981",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "子曰：「古者言之不出，恥躬之不逮也。」",
+      "summary_vi": "Cội nguồn của Âm chủ liễm (音主斂): lời hứa hay nhận xét chỉ nhẹ tênh nếu không có hành động nâng đỡ. Giữ tiếng nói gọn gàng, nói tới đâu làm tới đó giúp Thần cốt càng thêm vững chãi.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Luận Ngữ · Lý Nhân 第四, zh.wikisource.org). Chỉ dùng để tự quán sát sự chân thành, chừng mực, cẩn trọng trong lời nói và hành động — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Khi cần báo tin hay trao đổi công việc, vẫn nên chia sẻ thẳng thắn thay vì giấu kín.",
+      "author_context": {
+        "era_vi": "Xuân Thu (thế kỷ VI–V TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Lý Nhân 第四 · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Lòng thành và sự thấu hiểu (trung thứ) nối suốt mọi ứng xử; giữ chừng mực hiếm khi lầm lỡ; chậm rãi ở lời nói, nhanh nhẹn ở việc làm.",
+        "polemical_target_vi": "Thói nói trước làm sau, phán xét nóng vội thay vì tự soi mình và sống phóng túng thiếu điểm dừng."
+      }
+    },
+    {
+      "slug": "ln-04-tiet-che-it-sai",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Giữ chừng mực tiết chế thì hiếm khi phạm sai lầm lớn",
+      "title_zh": "四之二三 · 以約失之鮮",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=論語/里仁第四&oldid=12969981",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "子曰：「以約失之者，鮮矣。」",
+      "summary_vi": "Nguyên tắc giữ Khí sắc dài lâu cũng nằm trong hai chữ chừng mực: ăn ngủ vừa đủ, nói nghe vừa đủ, làm nghỉ xen kẽ — tránh kéo căng quá mức khiến nét mặt và hơi thở mau kiệt sức.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Luận Ngữ · Lý Nhân 第四, zh.wikisource.org). Chỉ dùng để tự quán sát sự chân thành, chừng mực, cẩn trọng trong lời nói và hành động — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tiết chế không có nghĩa khắc khổ; vẫn cần đủ ánh sáng, giấc ngủ và niềm vui lành mạnh.",
+      "author_context": {
+        "era_vi": "Xuân Thu (thế kỷ VI–V TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Lý Nhân 第四 · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Lòng thành và sự thấu hiểu (trung thứ) nối suốt mọi ứng xử; giữ chừng mực hiếm khi lầm lỡ; chậm rãi ở lời nói, nhanh nhẹn ở việc làm.",
+        "polemical_target_vi": "Thói nói trước làm sau, phán xét nóng vội thay vì tự soi mình và sống phóng túng thiếu điểm dừng."
+      }
+    },
+    {
+      "slug": "ln-05-cham-loi-nhanh-viec",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Người chững chạc muốn chậm rãi trong lời nói và nhanh nhẹn trong việc làm",
+      "title_zh": "四之二四 · 訥於言敏於行",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=論語/里仁第四&oldid=12969981",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "子曰：「君子欲訥於言而敏於行。」",
+      "summary_vi": "Sự khác nhau giữa người hay phô trương và người có Thần cốt thật nằm ở tỷ lệ giữa lời và việc: chậm lại một hơi trước khi nhận xét, nhưng xắn tay làm gọn ghẽ ngay khi thấy điều cần giúp.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Luận Ngữ · Lý Nhân 第四, zh.wikisource.org). Chỉ dùng để tự quán sát sự chân thành, chừng mực, cẩn trọng trong lời nói và hành động — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Chậm lời để cẩn trọng chứ không ấp úng né tránh các trao đổi quan trọng.",
+      "author_context": {
+        "era_vi": "Xuân Thu (thế kỷ VI–V TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Lý Nhân 第四 · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Lòng thành và sự thấu hiểu (trung thứ) nối suốt mọi ứng xử; giữ chừng mực hiếm khi lầm lỡ; chậm rãi ở lời nói, nhanh nhẹn ở việc làm.",
+        "polemical_target_vi": "Thói nói trước làm sau, phán xét nóng vội thay vì tự soi mình và sống phóng túng thiếu điểm dừng."
+      }
+    },
+    {
+      "slug": "ln-06-duc-khong-le-loi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Sống ngay thẳng tử tế chẳng bao giờ lẻ loi, ắt gặp người đồng điệu",
+      "title_zh": "四之二五 · 德不孤必有鄰",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=論語/里仁第四&oldid=12969981",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "子曰：「德不孤，必有鄰。」",
+      "summary_vi": "Câu kết cặp thứ 45 (mốc 90/90 ấn phẩm) khép trọn vòng đối chiếu với Hazlitt (#90): dáng vẻ tự nhiên, trung thực và ấm áp nuôi dưỡng theo năm tháng sẽ tự khắc tìm thấy những người bạn lành mạnh đi cùng đường.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Luận Ngữ · Lý Nhân 第四, zh.wikisource.org). Chỉ dùng để tự quán sát sự chân thành, chừng mực, cẩn trọng trong lời nói và hành động — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu kinh điển phục vụ nghiên cứu văn hóa và tự phản tư; không thay chẩn đoán y khoa.",
+      "author_context": {
+        "era_vi": "Xuân Thu (thế kỷ VI–V TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Lý Nhân 第四 · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Lòng thành và sự thấu hiểu (trung thứ) nối suốt mọi ứng xử; giữ chừng mực hiếm khi lầm lỡ; chậm rãi ở lời nói, nhanh nhẹn ở việc làm.",
+        "polemical_target_vi": "Thói nói trước làm sau, phán xét nóng vội thay vì tự soi mình và sống phóng túng thiếu điểm dừng."
+      }
+    }
+  ]
+}
