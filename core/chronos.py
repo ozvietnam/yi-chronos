@@ -101,7 +101,7 @@ def gio_lap_la(value: str | None, tz_name: str) -> datetime:
     """Thời điểm dùng để tính can chi, ngày âm: giờ trên giấy đã lùi theo đồng hồ Việt Nam 1943–1975 (ADR-0040)."""
     if value is None:
         return parse_local_datetime(value, tz_name)
-    chuan = datetime.fromisoformat(doi_gio.gio_chuan(value, tz_name).replace("Z", "+00:00"))
+    chuan = datetime.fromisoformat(doi_gio.norm_iso_z(doi_gio.gio_chuan(value, tz_name)))
     if chuan.utcoffset() == timedelta(hours=7) and doi_gio.o_viet_nam(tz_name):
         return chuan               # đã lùi (hay vốn ở múi giờ thứ 7): không đọc lại theo đồng hồ chạy sớm nữa
     return parse_local_datetime(value, tz_name)

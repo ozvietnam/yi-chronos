@@ -176,8 +176,8 @@ onMounted(init);
     <!-- Đẩu Quân banner (tất định) -->
     <div v-if="dauQuanData?.dau_quan_year" class="dq-banner">
       <div class="dq-head">
-        <span class="dq-title">⭐ Đẩu Quân (斗君) năm {{ dauQuanData.year }} ({{ dauQuanData.year_branch }})</span>
-        <span class="dq-source">Q2 p0088</span>
+        <span class="dq-title">⭐ Đẩu Quân năm {{ dauQuanData.year }} ({{ dauQuanData.year_branch }})</span>
+        <span class="dq-source">Tử Vi Đẩu Số Toàn Thư</span>
       </div>
       <p>Đẩu Quân năm tại <b>{{ dauQuanData.dau_quan_year.dau_quan_branch }}</b>
         (cung <b>{{ dauQuanData.dau_quan_year.palace }}</b>) — mốc khởi lưu nguyệt.</p>

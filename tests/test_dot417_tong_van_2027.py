@@ -153,3 +153,29 @@ def test_tong_van_2027_all_verdicts_and_lowercase_z() -> None:
         birth_mien="",
     )
     assert r_empty["ha_lac"]["tien_thien_quai"] == "Nhu"
+
+
+def test_birth_mien_unknown_falls_back_to_province_and_gio_lap_la_lower_z() -> None:
+    from core.chronos import gio_lap_la
+    from engine.cross_paradigm.tong_van_2027 import build_tong_van_dinh_mui_2027
+
+    r_nam = build_tong_van_dinh_mui_2027(
+        birth_datetime_local="1970-06-15T09:00",
+        gender="nam",
+        timezone="Asia/Ho_Chi_Minh",
+        birth_province="Ho Chi Minh",
+        birth_mien="nam",
+    )
+    r_unk = build_tong_van_dinh_mui_2027(
+        birth_datetime_local="1970-06-15T09:00",
+        gender="nam",
+        timezone="Asia/Ho_Chi_Minh",
+        birth_province="Ho Chi Minh",
+        birth_mien="trung",
+    )
+    assert r_unk["ha_lac"] == r_nam["ha_lac"]
+
+    # Hậu tố 'z' thường ngoài khoảng VN 1943-1975 phải cho cùng mốc UTC+7 như 'Z'
+    assert gio_lap_la("1990-06-15T00:00:00z", "Asia/Ho_Chi_Minh") == gio_lap_la(
+        "1990-06-15T00:00:00Z", "Asia/Ho_Chi_Minh"
+    )
