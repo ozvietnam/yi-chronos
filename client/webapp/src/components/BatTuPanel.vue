@@ -915,7 +915,6 @@ const doiGio1943Note = computed(() => {
       <!-- ── Hành cân bằng (Dụng Thần / Hỷ Thần / Kỵ Thần) ──────────── -->
       <h4 class="section-h">
         Hành giúp cân bằng
-        <small class="section-h-sub">(<span class="wiki-link" @click="openConcept('Dụng Thần')">Dụng thần</span> — quy chiếu cổ thư)</small>
       </h4>
       <div class="dung-than-card">
         <div class="dt-trio">
@@ -924,7 +923,6 @@ const doiGio1943Note = computed(() => {
             @click="openConcept('Dụng Thần')"
             title="Xem giải nghĩa Dụng Thần">
             <span class="dt-label">★ {{ DUNG_THAN_PLAIN_LABELS.dung.title }}</span>
-            <small class="dt-hanviet">({{ DUNG_THAN_PLAIN_LABELS.dung.classical }})</small>
             <strong :style="{ color: ELEMENT_COLOR[batTuData.dung_than.dung_than_element] }">
               {{ ELEMENT_GLYPH[batTuData.dung_than.dung_than_element] }} {{ batTuData.dung_than.dung_than_element }}
             </strong>
@@ -935,7 +933,6 @@ const doiGio1943Note = computed(() => {
             @click="openConcept('Hỷ Thần')"
             title="Xem giải nghĩa Hỷ Thần">
             <span class="dt-label">{{ DUNG_THAN_PLAIN_LABELS.hy.title }}</span>
-            <small class="dt-hanviet">({{ DUNG_THAN_PLAIN_LABELS.hy.classical }})</small>
             <strong :style="{ color: ELEMENT_COLOR[batTuData.dung_than.hy_than_element] }">
               {{ ELEMENT_GLYPH[batTuData.dung_than.hy_than_element] }} {{ batTuData.dung_than.hy_than_element }}
             </strong>
@@ -946,14 +943,15 @@ const doiGio1943Note = computed(() => {
             @click="openConcept('Kỵ Thần')"
             title="Xem giải nghĩa Kỵ Thần">
             <span class="dt-label">⚠ {{ DUNG_THAN_PLAIN_LABELS.ky.title }}</span>
-            <small class="dt-hanviet">({{ DUNG_THAN_PLAIN_LABELS.ky.classical }})</small>
             <strong style="color: var(--read-vermilion-text)">
               {{ ELEMENT_GLYPH[batTuData.dung_than.ky_than_element] }} {{ batTuData.dung_than.ky_than_element }}
             </strong>
             <small>{{ batTuData.dung_than.ky_than_role_vi || 'dễ làm tổng thể lệch hơn' }}</small>
           </div>
         </div>
-        <p class="dt-reason">{{ batTuData.dung_than.dung_than_reason }}</p>
+        <details class="ts-sach bt-dung-than-tier3" data-tier="3" data-test="battu-dung-than-tier3">
+          <summary>Tầng 3 · Cơ sở cổ thư (Dụng thần · Hỉ thần · Kỵ thần), cách đọc thứ hai &amp; lưu ý điều hầu</summary>
+          <p class="dt-reason">{{ batTuData.dung_than.dung_than_reason }}</p>
         <div class="dt-suc" v-if="batTuData.dung_than.suc" data-test="suc-dung-than">
           <p class="ts-hai-cach"><strong>Dụng thần có lực không?</strong>
             Sách dặn: «{{ batTuData.dung_than.suc.loi_sach[0].cau }}»<template v-if="batTuData.dung_than.suc.loi_sach[0].trang"> (tr. {{ batTuData.dung_than.suc.loi_sach[0].trang }})</template></p>
@@ -1032,6 +1030,7 @@ const doiGio1943Note = computed(() => {
           </template>
           <em>Ghi chú đối chiếu (quy ước văn bản cổ, chưa phải bằng chứng nhân quả đời thực): số 33,89% / 43,51% / 35,81% (so với 29,39% ngẫu nhiên) đo trên can đầu tiên của 120 ô bảng điều hầu cổ truyền (518.400 bộ hợp lệ). Bản máy trích 101 ô Cùng Thông Bảo Giám chỉ khớp 56/101 (55,45%) ở can đầu (98,02% nếu tính trùng bất kỳ can nào) và trên 436.320 bộ hợp lệ chỉ chênh +0,62 điểm % (mùa Hạ +0,67 điểm %). Trên 40 lá mẫu Tứ Trụ cổ truyền, 15/40 (37,50%) ngược phe theo phép tính điểm máy (so với nhãn chữ của chính sách trên 29 lá có nhãn là 5/29, tức 17,24%).</em>
         </p>
+        </details>
       </div>
 
       <!-- ── Vòng Trường Sinh ────────────────────────────────────── -->

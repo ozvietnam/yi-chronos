@@ -939,4 +939,23 @@ describe("BatTuPanel: năm mục đời sống", () => {
       globalThis.fetch = prevFetch;
     }
   });
+
+  it("không để % thập phân ở Tầng 1 và gập lý luận cổ thư/điều hầu vào ngăn kéo Tầng 3 đóng sẵn", () => {
+    const plainCard = host.querySelector('[data-test="battu-plain-vi-card"]');
+    expect(plainCard).not.toBeNull();
+    expect(plainCard.textContent).not.toMatch(/\d+[.,]\d+%/);
+
+    const trio = host.querySelector(".dt-trio");
+    expect(trio).not.toBeNull();
+    expect(trio.querySelector(".dt-hanviet")).toBeNull();
+    expect(trio.textContent).not.toMatch(/Dụng thần|Hỉ thần|Kỵ thần/);
+
+    const tier3 = host.querySelector('[data-test="battu-dung-than-tier3"]');
+    expect(tier3).not.toBeNull();
+    expect(tier3.tagName).toBe("DETAILS");
+    expect(tier3.hasAttribute("open")).toBe(false);
+    expect(tier3.querySelector('[data-test="dieu-hau-base-rate-note"]')).not.toBeNull();
+    expect(tier3.querySelector('[data-test="suc-dung-than"]')).not.toBeNull();
+    expect(tier3.querySelector('[data-test="dung-than-doc-hai"]')).not.toBeNull();
+  });
 });

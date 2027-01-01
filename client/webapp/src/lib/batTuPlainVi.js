@@ -229,7 +229,7 @@ export function computeFiveAxisPlainSpectrum(batTuData) {
 export function plainBalanceLine(dma) {
   if (!dma || typeof dma !== "object") return "";
   const pct = typeof dma.ty_le_phe_minh === "number" && Number.isFinite(dma.ty_le_phe_minh)
-    ? `${String(dma.ty_le_phe_minh.toFixed(1)).replace(".", ",")}%`
+    ? `khoảng ${Math.round(dma.ty_le_phe_minh)}%`
     : "";
   if (dma.khoang_giua) {
     return `Nền năng lượng đang ở vùng giữa (${pct || "sát ngưỡng"}), nên có thể đọc song song hai hướng cân bằng mà không chốt cứng một phía.`;
