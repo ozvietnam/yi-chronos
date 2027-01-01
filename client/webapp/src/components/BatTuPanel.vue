@@ -2095,13 +2095,21 @@ const doiGio1943Note = computed(() => {
         <ul class="hn-stars">
           <li v-for="c in lucThanData.pillar_overview" :key="c.pillar">
             <b>{{ c.label }}</b> ({{ c.stem }} {{ c.branch }}): {{ c.represents.join(", ") }}
+            <small v-if="c.plain_dual?.tuong_doi_song_hien_dai" class="dv-note" data-test="battu-boncung-plain"> — {{ c.plain_dual.plain_label }}: {{ c.plain_dual.tuong_doi_song_hien_dai }}</small>
           </li>
         </ul>
       </div>
 
       <div class="lg-block">
         <h5 class="lg-section-title">⭐ Sao của từng người thân đứng ở đâu trong lá</h5>
-        <p v-for="r in lucThanData.relations" :key="r.name" v-html="renderMd(r.narrative)"></p>
+        <template v-for="r in lucThanData.relations" :key="r.name">
+          <p v-html="renderMd(r.narrative)"></p>
+          <p v-if="r.plain_dual?.tuong_doi_song_hien_dai" class="dv-note" data-test="battu-lucthan-plain">
+            <strong>{{ r.plain_dual.plain_label }} ({{ r.plain_dual.classical_name }}):</strong>
+            {{ r.plain_dual.tuong_thien_nhien }} · Đời sống 2027: {{ r.plain_dual.tuong_doi_song_hien_dai }}.
+            {{ r.plain_dual.dieu_tiet }}
+          </p>
+        </template>
       </div>
 
       <LoiSachList :goi="lucThanData.cha_me" tieu-de="Câu của chương «Cha mẹ» khớp với lá này" />
