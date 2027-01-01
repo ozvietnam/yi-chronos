@@ -84,11 +84,13 @@ def resolve_longitude(
 ) -> float | None:
     """birth_longitude (exact) wins; else map the province name; else None."""
     if birth_longitude is not None:
+        if isinstance(birth_longitude, bool):
+            return None
         try:
             lon = float(birth_longitude)
-        except (TypeError, ValueError):
+        except (TypeError, ValueError, OverflowError):
             return None
-        return lon if -180.0 <= lon <= 180.0 else None
+        return lon if math.isfinite(lon) and -180.0 <= lon <= 180.0 else None
     return province_longitude(birth_province)
 
 

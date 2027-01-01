@@ -14,6 +14,9 @@ import math
 from datetime import datetime, timedelta
 from itertools import combinations
 from typing import Any
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+
+from core import doi_gio
 
 from .constants import EARTHLY_BRANCHES, ELEMENT_CONTROLS, ELEMENT_GENERATES, FIVE_ELEMENTS, STEM_ELEMENT
 from .do_vuong import TANG_CAN_DO
@@ -119,6 +122,42 @@ def _normalize_pillars(pillars: dict[str, Any]) -> dict[str, tuple[str, str]]:
             raise ValueError(f"Thiếu trụ {pos!r} khi kiểm chứng toàn cục.")
         out[pos] = _extract_stem_branch(pillars[pos])
     return out
+
+
+_FIXED_STD_MERIDIANS: dict[str, float] = {
+    "asia/ho_chi_minh": 105.0,
+    "asia/saigon": 105.0,
+    "etc/gmt-7": 105.0,
+    "etc/gmt-8": 120.0,
+    "asia/shanghai": 120.0,
+    "asia/taipei": 120.0,
+    "asia/singapore": 120.0,
+    "etc/gmt-9": 135.0,
+    "asia/tokyo": 135.0,
+    "asia/seoul": 135.0,
+}
+
+
+def std_meridian_for_tz(timezone: str | None, *, at_dt: datetime | None = None) -> float:
+    """Kinh tuyến chuẩn (°E) ứng với múi giờ IANA/Etc (hỗ trợ ADR-0040, gồm Etc/GMT-8 = 120°E)."""
+    tz_name = str(timezone or "").strip()
+    if not tz_name:
+        return 105.0
+    fixed = _FIXED_STD_MERIDIANS.get(tz_name.lower())
+    if fixed is not None:
+        return fixed
+    try:
+        zi = ZoneInfo(doi_gio.mui_hien_tai(tz_name))
+        ref = (at_dt or datetime(2027, 1, 1, 12, 0)).replace(tzinfo=zi)
+        offset = ref.utcoffset()
+        if offset is None:
+            return 105.0
+        meridian = (offset.total_seconds() / 3600.0) * 15.0
+        if math.isfinite(meridian) and -180.0 <= meridian <= 180.0:
+            return round(meridian, 4)
+    except (ZoneInfoNotFoundError, ValueError, OverflowError):
+        pass
+    return 105.0
 
 
 def compute_true_solar_time(
@@ -286,7 +325,7 @@ def compute_thanh_troc(
         label_vi = "Nhiều lực đối chọi, cần thông khí (Trọc)"
 
     signals_vi: list[str] = [
-        f"Phân bố đủ ý {present_count}/5 hành (hành trội nhất chiếm {max_share * 100:.1f}% tổng trọng số 4 trụ và tàng can)."
+        f"Phân bố {present_count}/5 hành (hành trội nhất chiếm {max_share * 100:.1f}% tổng trọng số 4 trụ và yếu tố ẩn)."
     ]
     if clash_pairs:
         desc = ", ".join(f"{TEN_TRU_VI[a]}–{TEN_TRU_VI[b]}" for a, b, _, _ in clash_pairs)
@@ -354,7 +393,7 @@ def separate_talent_spectrum(pillars: dict[str, Any]) -> dict[str, Any]:
         "secondary_style_vi": ranked[1]["label_vi"],
         "sum_pct": round(sum(x["share_pct"] for x in items), 1),
         "note_vi": (
-            "Phổ này chỉ mô tả xu hướng cách tiếp cận công việc và đời sống từ đủ 4 trụ + tàng can; "
+            "Phổ này chỉ mô tả xu hướng cách tiếp cận công việc và đời sống từ đủ 4 trụ và yếu tố ẩn; "
             "nhóm thấp không phải khiếm khuyết và không chấm điểm hơn–kém."
         ),
         "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
@@ -365,13 +404,29 @@ def verify_holistic_bat_tu(
     pillars: dict[str, Any],
     *,
     birth_datetime_local: str | datetime | None = None,
+    timezone: str = "Asia/Ho_Chi_Minh",
     lon_deg: float = 105.85,
-    std_meridian_deg: float = 105.0,
+    std_meridian_deg: float | None = None,
     do_vuong_info: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Chạy trọn 3 lớp kiểm chứng toàn cục chống Đoạn kiến (`decisions/0052`)."""
+    parsed_dt: datetime | None = None
+    if birth_datetime_local is not None:
+        if isinstance(birth_datetime_local, datetime):
+            parsed_dt = birth_datetime_local.replace(tzinfo=None)
+        else:
+            raw = str(birth_datetime_local or "").strip().replace(" ", "T")
+            try:
+                parsed_dt = datetime.fromisoformat(raw).replace(tzinfo=None)
+            except ValueError:
+                parsed_dt = None
+    eff_meridian = (
+        std_meridian_for_tz(timezone, at_dt=parsed_dt)
+        if std_meridian_deg is None
+        else std_meridian_deg
+    )
     solar = (
-        compute_true_solar_time(birth_datetime_local, lon_deg=lon_deg, std_meridian_deg=std_meridian_deg)
+        compute_true_solar_time(birth_datetime_local, lon_deg=lon_deg, std_meridian_deg=eff_meridian)
         if birth_datetime_local is not None
         else None
     )

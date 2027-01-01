@@ -99,6 +99,7 @@ POST /api/bat-tu/compatibility
 POST /api/bat-tu/compatible-years
 GET /api/bat-tu/glossary
 GET /api/bat-tu/glossary/{key}
+POST /api/bat-tu/holistic
 POST /api/bat-tu/hon-nhan
 POST /api/bat-tu/khong-gio-sinh
 POST /api/bat-tu/luan-giai

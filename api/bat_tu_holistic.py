@@ -1,0 +1,123 @@
+"""Router kiểm chứng toàn cục Bát Tự (`/api/bat-tu/holistic`, `decisions/0052`).
+
+Chỉ đọc, tất định 0-LLM, không chạm chuỗi prompt L1, tuân thủ `ADR-0040` (đổi giờ lịch sử VN 1943–1975).
+"""
+from __future__ import annotations
+
+import math
+from datetime import datetime
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+
+from fastapi import APIRouter, Depends, HTTPException
+from pydantic import field_validator
+
+from api.schemas import BatTuCastRequest
+from api.service_auth import require_caller
+from core import doi_gio
+
+router = APIRouter(prefix="/api/bat-tu", tags=["bat-tu-holistic"])
+
+
+class BatTuHolisticRequest(BatTuCastRequest):
+    """Mở rộng `BatTuCastRequest` để chặn `bool` và giá trị không hữu hạn ở biên HTTP JSON."""
+
+    @field_validator("birth_longitude", mode="before")
+    @classmethod
+    def _reject_bool_or_non_finite_lon(cls, value: object) -> object:
+        if value is None:
+            return None
+        if isinstance(value, bool):
+            raise ValueError("Kinh độ sinh không nhận giá trị boolean.")
+        try:
+            num = float(value)
+        except (TypeError, ValueError, OverflowError) as exc:
+            raise ValueError("Kinh độ sinh phải là số hữu hạn trong [-180, 180].") from exc
+        if not math.isfinite(num) or num < -180.0 or num > 180.0:
+            raise ValueError("Kinh độ sinh phải là số hữu hạn trong [-180, 180].")
+        return num
+
+
+def _parse_birth_datetime(raw_input: str, tz_name: str) -> datetime:
+    raw = str(raw_input or "").strip().replace(" ", "T")
+    if "T" not in raw:
+        raise HTTPException(
+            status_code=422,
+            detail="Cần truyền đủ ngày và giờ sinh (YYYY-MM-DDTHH:MM).",
+        )
+    try:
+        parsed = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+    except (ValueError, TypeError) as exc:
+        raise HTTPException(status_code=422, detail="Ngày giờ sinh không hợp lệ.") from exc
+    if parsed.tzinfo is not None:
+        try:
+            return parsed.astimezone(ZoneInfo(doi_gio.mui_dung(parsed.replace(tzinfo=None), tz_name))).replace(tzinfo=None)
+        except (ZoneInfoNotFoundError, ValueError, KeyError) as exc:
+            raise HTTPException(status_code=422, detail="Múi giờ không hợp lệ.") from exc
+    return parsed
+
+
+@router.post("/holistic")
+def bat_tu_holistic(
+    request: BatTuHolisticRequest,
+    caller: dict = Depends(require_caller),
+) -> dict[str, object]:
+    """Chạy `verify_holistic_bat_tu` (Giờ Mặt Trời thật + Thanh–Trọc + phổ 5 trục 100%)."""
+    from core.true_solar_time import province_longitude, province_mien
+    from engine.bat_tu import cast_bat_tu
+    from engine.bat_tu.holistic_verifier import std_meridian_for_tz, verify_holistic_bat_tu
+
+    explicit_lon = request.birth_longitude
+    prov_lon = province_longitude(request.birth_province)
+    if explicit_lon is not None:
+        lon_deg = float(explicit_lon)
+        lon_source = "explicit"
+    elif prov_lon is not None:
+        lon_deg = prov_lon
+        lon_source = "province"
+    else:
+        lon_deg = 105.85
+        lon_source = "default_hanoi"
+
+    tz_in = str(request.timezone or "Asia/Ho_Chi_Minh").strip()
+    dt_local = _parse_birth_datetime(request.birth_datetime_local, tz_in)
+    mien = province_mien(request.birth_province)
+
+    # Chỉ ép kinh tuyến chuẩn 105°E khi `gio_chuan` thực sự quy về UTC+7 lịch sử VN (1943–1975)
+    # hoặc múi giờ vốn đã là UTC+7; tránh lệch +60 phút cho `Etc/GMT-8` ngoài 1943–1975.
+    tz_low = tz_in.lower()
+    is_vn_hist = doi_gio.o_viet_nam(tz_in) and doi_gio.nam_co_doi_gio(dt_local.year)
+    if tz_low in ("asia/ho_chi_minh", "asia/saigon", "etc/gmt-7") or is_vn_hist:
+        clock_for_solar = doi_gio.gio_chuan(dt_local.isoformat(timespec="seconds"), tz_in, mien)
+        effective_tz = doi_gio.MUI_BAY if is_vn_hist else tz_in
+        std_meridian = 105.0
+    else:
+        clock_for_solar = dt_local.isoformat(timespec="seconds")
+        effective_tz = tz_in
+        std_meridian = std_meridian_for_tz(tz_in, at_dt=dt_local)
+
+    try:
+        chart = cast_bat_tu(
+            birth_datetime_local=dt_local.isoformat(timespec="seconds"),
+            timezone=tz_in,
+            gender=request.gender,
+            birth_longitude=explicit_lon if explicit_lon is not None else prov_lon,
+            birth_mien=mien,
+        )
+    except (ValueError, OverflowError, ZoneInfoNotFoundError) as exc:
+        raise HTTPException(status_code=422, detail="Ngày giờ sinh hoặc múi giờ không hợp lệ.") from exc
+
+    dma = (chart.get("ngu_hanh") or {}).get("day_master_assessment") or {}
+    holistic = verify_holistic_bat_tu(
+        (chart.get("tu_tru") or {}).get("pillars") or {},
+        birth_datetime_local=clock_for_solar,
+        timezone=effective_tz,
+        lon_deg=lon_deg,
+        std_meridian_deg=std_meridian,
+        do_vuong_info=dma,
+    )
+    return {
+        "longitude_source": lon_source,
+        "effective_timezone": effective_tz,
+        "std_meridian_deg": std_meridian,
+        "holistic": holistic,
+    }
