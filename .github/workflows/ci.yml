@@ -12,7 +12,7 @@ jobs:
   test:
     name: Webapp (test + build) + cổng kiểm tra API
     runs-on: ubuntu-latest
-    timeout-minutes: 25   # bình thường ~8 phút; mặc định của GitHub là 6 GIỜ
+    timeout-minutes: 40   # >=474 tệp cổng (run #2005 chạm trần 25p16s); tránh hủy nhầm
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
