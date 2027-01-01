@@ -1283,6 +1283,16 @@ describe("BatTuPanel: năm mục đời sống", () => {
               canonical_name: "Lộ Bàng Thổ",
               plain_label: "Nền dẫn kết nối đời thường",
             },
+            day_master_plain: {
+              canonical_name: "Nhâm",
+              plain_label: "Dòng chảy rộng mở",
+            },
+            dung_than_plain: {
+              dung: {
+                label_vi: "Mộc",
+                role: { plain_label: "Hành giữ nhịp cân bằng chính" },
+              },
+            },
           },
         };
         return {
@@ -1332,6 +1342,8 @@ describe("BatTuPanel: năm mục đời sống", () => {
         expect(copied[0]).toContain("Tiết khí sinh (Kinh trập): Tín hiệu bắt đầu hành động thật");
         expect(copied[0]).toContain("Nhịp giờ sinh (Thìn · 07:00–08:59): Ăn sáng đủ chất");
         expect(copied[0]).toContain("Nạp Âm năm (tham khảo): Lộ Bàng Thổ — Nền dẫn kết nối đời thường");
+        expect(copied[0]).toContain("Nhật Chủ (đời thường): Nhâm — Dòng chảy rộng mở");
+        expect(copied[0]).toContain("Hành cân bằng chính: Mộc (Hành giữ nhịp cân bằng chính)");
         expect(copied[0]).not.toMatch(/1990-03-15|1990|08:20|Đà Nẵng|Lá mẫu/);
       } finally {
         Object.defineProperty(navigator, "clipboard", { configurable: true, value: origClip });

@@ -513,6 +513,14 @@ function buildBatTuShareText(bt, hl, holistic = null) {
   if (na?.canonical_name && na?.plain_label) {
     lines.push(`Nạp Âm năm (tham khảo): ${na.canonical_name} — ${na.plain_label}`);
   }
+  const dmp = holistic?.day_master_plain;
+  if (dmp?.canonical_name && dmp?.plain_label) {
+    lines.push(`Nhật Chủ (đời thường): ${dmp.canonical_name} — ${dmp.plain_label}`);
+  }
+  const dung = holistic?.dung_than_plain?.dung;
+  if (dung?.label_vi && dung?.role?.plain_label) {
+    lines.push(`Hành cân bằng chính: ${dung.label_vi} (${dung.role.plain_label})`);
+  }
   lines.push("Tra cứu tại kinhdich.online — đọc đồng dạng theo sách cổ, không đoán vận.");
   return lines.join("\n");
 }
