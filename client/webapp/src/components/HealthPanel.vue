@@ -237,19 +237,26 @@ const sk = computed(() => data.value?.suc_khoe_sau);
 
       <div class="hp-two-eyes">
         <article class="hp-card" style="border-left-color: var(--hanh-thuy);">
-          <h3>👁 CÁI GÌ — theo Sao (Tử Vi)</h3>
+          <h3>👁 CÁI GÌ — theo Tử Vi (tham khảo)</h3>
           <template v-if="cauNoiData.hai_mat.tu_vi_CAI_GI.available">
-            <p><b>Cung Tật Ách</b> @{{ cauNoiData.hai_mat.tu_vi_CAI_GI.cung.vi_tri }}
-              · sao: {{ (cauNoiData.hai_mat.tu_vi_CAI_GI.cung.sao || []).join(", ") }}</p>
-            <p><b>Tạng nền:</b> {{ cauNoiData.hai_mat.tu_vi_CAI_GI.tang }}</p>
-            <ul>
-              <li v-for="(b, i) in cauNoiData.hai_mat.tu_vi_CAI_GI.benh_co_nguon" :key="'b' + i">
-                {{ b.noi_dung }} <small class="hp-src">— {{ b.nguon }}</small>
-              </li>
-            </ul>
+            <p><b>Tạng nền nên chăm sóc:</b> {{ cauNoiData.hai_mat.tu_vi_CAI_GI.tang }}</p>
+            <p class="hp-muted">Ưu tiên nghỉ ngơi, ăn ngủ điều độ và thăm khám định kỳ khi cơ thể có dấu hiệu khác thường.</p>
             <p v-if="cauNoiData.hai_mat.tu_vi_CAI_GI.thoi_diem_sao" class="hp-warn-inline">
-              ⚑ Cung bệnh "động" (Thiên Thương / Thiên Sứ hội sát) — giữ gìn khi vận tới.
+              ⚑ Nhịp năm này có điểm cần giữ gìn sức khỏe hơn bình thường.
             </p>
+            <details class="hp-tier3" data-tier="3">
+              <summary>Đối chiếu cổ thư (tham khảo học thuật, không phải chẩn đoán y khoa)</summary>
+              <p><b>Cung đối chiếu</b> @{{ cauNoiData.hai_mat.tu_vi_CAI_GI.cung.vi_tri }}
+                · sao: {{ (cauNoiData.hai_mat.tu_vi_CAI_GI.cung.sao || []).join(", ") }}</p>
+              <ul>
+                <li v-for="(b, i) in cauNoiData.hai_mat.tu_vi_CAI_GI.benh_co_nguon" :key="'b' + i">
+                  {{ b.noi_dung }} <small class="hp-src">— {{ b.nguon }}</small>
+                </li>
+              </ul>
+              <p v-if="cauNoiData.hai_mat.tu_vi_CAI_GI.thoi_diem_sao?.rule" class="hp-muted">
+                {{ cauNoiData.hai_mat.tu_vi_CAI_GI.thoi_diem_sao.rule }}
+              </p>
+            </details>
           </template>
           <p v-else class="hp-muted">Chưa lập được lá số Tử Vi.</p>
         </article>
