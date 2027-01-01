@@ -493,6 +493,12 @@ def _build_full_year_2027_part8_section() -> list[str]:
             f"{m['hoang_dao']} | {m['flagged_any']} | {m['clean_hoang_dao']} | "
             f"{m['best_clean_day']} ({m['best_clean_score']} điểm) |"
         )
+    lines.extend([
+        "",
+        "> *Ghi chú thang điểm:* cột **Ngày sạch nổi bật** ở Bảng 8.1 chấm theo **thang nền ngày sạch** "
+        "(tối đa **3 điểm**, chưa cộng điểm riêng theo mục đích); còn ở Phần 2–3, ngày `2027-02-24` đạt "
+        "**5 điểm** vì đã cộng thêm tiêu chí phù hợp từng việc (Xuất hành / Khai trương / Mở hàng).",
+    ])
 
     lines.extend([
         "",
