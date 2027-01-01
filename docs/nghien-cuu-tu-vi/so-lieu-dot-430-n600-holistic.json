@@ -4,7 +4,7 @@
   "zero_pii": true,
   "seed": 20270102,
   "mc_perms": 20000,
-  "elapsed_s": 14.29,
+  "elapsed_s": 16.13,
   "cohort_meta": {
     "source_file": "docs/nghien-cuu-tu-vi/cohort-lich-su-600-wikidata.json",
     "n_total": 600,
@@ -132,11 +132,11 @@
       },
       {
         "feature": "multivariate_5axis_loeo_centroid",
-        "auroc": 0.4458,
-        "mean_quan_chinh_khoa": -0.0238,
-        "mean_van_nghe": 0.0127,
-        "perm_p_two_sided": 0.020099,
-        "bh_fdr_q": 0.140693,
+        "auroc": 0.4451,
+        "mean_quan_chinh_khoa": -0.1784,
+        "mean_van_nghe": 0.0666,
+        "perm_p_two_sided": 0.076046,
+        "bh_fdr_q": 0.532323,
         "sig_fdr_005": false
       }
     ],

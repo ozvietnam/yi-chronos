@@ -12,7 +12,8 @@ Khóa khoa học (`0-LLM`, `Zero-PII`, `SEED = 20270102`, `MC_PERMS = 20_000`):
    `has_counterbalance`, 5 trục khí chất) trên `N = 600` ở mốc neo chuẩn `Ngọ (12:00)`.
 4. M3 — Kiểm định phân biệt miền (`quan_chinh_khoa` vs `van_nghe`) so với `20.000` hoán vị
    khóa tầng `era × year_mod_10` kèm hiệu chỉnh Benjamini–Hochberg FDR (`q < 0.05`):
-   6 chỉ tiêu đơn biến + 1 mô hình đa biến 5 trục (leave-one-era-out Ridge/centroid margin).
+   6 chỉ tiêu đơn biến + 1 mô hình đa biến 5 trục (leave-one-era-out unit-centroid margin,
+   **refit hoàn toàn bên trong từng vòng hoán vị**).
 5. M4 — Vét cạn độ nhạy ẩn giờ sinh (`12` địa chi giờ × `600` = `7.200` lá số):
    tỷ lệ đổi `primary_style`, phương sai nội cá nhân / liên cá nhân (`ICC`-like), và
    biên độ `AUROC` qua đủ `12` giờ.
@@ -32,7 +33,7 @@ from typing import Any
 import numpy as np
 import sxtwl
 
-from engine.tu_vi.an_sao import BRANCHES_TVI, STEMS_TVI, cast_la_so
+from engine.tu_vi.an_sao import BRANCHES_TVI, cast_la_so
 from engine.tu_vi.from_birth import nam_can_chi_am_lich, thang_an_sao
 from engine.tu_vi.holistic_verifier import verify_holistic_tu_vi
 
@@ -146,23 +147,55 @@ def _mean_pairwise_jaccard(sets: list[frozenset[str]]) -> dict[str, float]:
     }
 
 
-def _loeo_centroid_scores(X: np.ndarray, y: np.ndarray, eras: list[str]) -> np.ndarray:
-    """Leave-one-era-out standardized centroid cosine margin (0 tuning hyperparameters)."""
-    out = np.zeros(len(y), dtype=np.float64)
+def _prepare_loeo_folds(X: np.ndarray, eras: list[str]) -> list[tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]]:
     era_arr = np.array(eras)
+    folds = []
     for er in sorted(set(eras)):
         test_mask = era_arr == er
         train_mask = ~test_mask
         mu = X[train_mask].mean(axis=0)
-        sd = np.where(X[train_mask].std(axis=0) > 1e-9, X[train_mask].std(axis=0), 1.0)
-        Xtr = (X[train_mask] - mu) / sd
+        sd_raw = X[train_mask].std(axis=0)
+        sd = np.where(sd_raw > 1e-9, sd_raw, 1.0)
+        folds.append(((X[train_mask] - mu) / sd, (X[test_mask] - mu) / sd, train_mask, test_mask))
+    return folds
+
+
+def _loeo_centroid_scores(
+    folds: list[tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]],
+    y: np.ndarray,
+) -> np.ndarray:
+    """Leave-one-era-out unit-normalized standardized centroid margin (0 tuning hyperparameters)."""
+    out = np.zeros(len(y), dtype=np.float64)
+    for Xtr, Xte, train_mask, test_mask in folds:
         ytr = y[train_mask]
-        c1 = Xtr[ytr == 1].mean(axis=0)
-        c0 = Xtr[ytr == 0].mean(axis=0)
-        w = c1 - c0
-        Xte = (X[test_mask] - mu) / sd
+        w = Xtr[ytr == 1].mean(axis=0) - Xtr[ytr == 0].mean(axis=0)
+        norm = float(np.linalg.norm(w))
+        if norm > 1e-12:
+            w = w / norm
         out[test_mask] = Xte @ w
     return out
+
+
+def _strata_perm_p_loeo_refit(
+    y: np.ndarray,
+    folds: list[tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]],
+    strata_indices: list[np.ndarray],
+    obs_auroc: float,
+    rng: np.random.Generator,
+    n_perms: int,
+) -> float:
+    """Two-sided stratified permutation p-value refitting LOEO unit-centroid inside every permutation."""
+    obs_dev = abs(obs_auroc - 0.5)
+    ge = 0
+    perm_y = y.copy()
+    for _ in range(n_perms):
+        for idx in strata_indices:
+            perm_y[idx] = rng.permutation(y[idx])
+        sc = _loeo_centroid_scores(folds, perm_y)
+        auc = _auroc_rank(perm_y, sc)
+        if abs(auc - 0.5) >= obs_dev - 1e-12:
+            ge += 1
+    return (ge + 1.0) / (n_perms + 1.0)
 
 
 def _entropy_bits(counter: Counter[str]) -> float:
@@ -249,8 +282,6 @@ def run() -> dict[str, Any]:
     tests_spec: list[tuple[str, np.ndarray]] = [("thanh_ratio", thanh_ratio)]
     for j, ak in enumerate(AXES):
         tests_spec.append((f"axis_{ak}", axis_mat[:, j]))
-    loeo_scores = _loeo_centroid_scores(axis_mat, y, eras)
-    tests_spec.append(("multivariate_5axis_loeo_centroid", loeo_scores))
 
     raw_rows: list[dict[str, Any]] = []
     raw_ps: list[float] = []
@@ -267,6 +298,21 @@ def run() -> dict[str, Any]:
                 "perm_p_two_sided": round(pval, 6),
             }
         )
+    # Multivariate 5-axis LOEO unit-centroid: MUST refit inside every permutation to prevent nominal inflation
+    loeo_folds = _prepare_loeo_folds(axis_mat, eras)
+    loeo_scores = _loeo_centroid_scores(loeo_folds, y)
+    loeo_auc = _auroc_rank(y, loeo_scores)
+    loeo_p = _strata_perm_p_loeo_refit(y, loeo_folds, strata_indices, loeo_auc, rng, MC_PERMS)
+    raw_ps.append(loeo_p)
+    raw_rows.append(
+        {
+            "feature": "multivariate_5axis_loeo_centroid",
+            "auroc": round(loeo_auc, 4),
+            "mean_quan_chinh_khoa": round(float(loeo_scores[y == 1].mean()), 4),
+            "mean_van_nghe": round(float(loeo_scores[y == 0].mean()), 4),
+            "perm_p_two_sided": round(loeo_p, 6),
+        }
+    )
     qvals = _bh_fdr(raw_ps)
     for row, q in zip(raw_rows, qvals):
         row["bh_fdr_q"] = q
@@ -337,7 +383,7 @@ def run() -> dict[str, Any]:
             "n_with_peak_year": len(pk_idx),
             "disjoint_from_cohort_100": bool(cohort["meta"]["disjoint_from_cohort_100"]),
             "excludes_jan1_placeholders": bool(cohort["meta"]["excludes_jan1_placeholders"]),
-            "year_stem_count": len(STEMS_TVI),
+            "year_stem_count": len({nam_can_chi_am_lich(ld[0])[0] for ld in lunar_dates}),
         },
         "m1_anti_barnum_jaccard": {
             "structural_signature": m1_sig,

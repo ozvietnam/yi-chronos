@@ -1,6 +1,6 @@
 # Chuyên khảo 86 — Kiểm định đa biến `holistic_verifier` trên `N = 600` nhân vật lịch sử Wikidata
 
-> **Mã nguồn tái lập `100%`:** [`scripts/tu_vi_lab/kiem_chung_dot_430_n600_holistic.py`](../../scripts/tu_vi_lab/kiem_chung_dot_430_n600_holistic.py) · **Số liệu:** [`so-lieu-dot-430-n600-holistic.json`](so-lieu-dot-430-n600-holistic.json) · **Mẫu công cộng:** [`cohort-lich-su-600-wikidata.json`](cohort-lich-su-600-wikidata.json) (`0-LLM`, `Zero-PII`, `SEED = 20270102`, `MC_PERMS = 20.000`, `14,29s`).
+> **Mã nguồn tái lập `100%`:** [`scripts/tu_vi_lab/kiem_chung_dot_430_n600_holistic.py`](../../scripts/tu_vi_lab/kiem_chung_dot_430_n600_holistic.py) · **Số liệu:** [`so-lieu-dot-430-n600-holistic.json`](so-lieu-dot-430-n600-holistic.json) · **Mẫu công cộng:** [`cohort-lich-su-600-wikidata.json`](cohort-lich-su-600-wikidata.json) (`0-LLM`, `Zero-PII`, `SEED = 20270102`, `MC_PERMS = 20.000`, `16,13s`).
 
 ## 1. Mục tiêu & Kỷ luật chống p-hacking
 Kiểm định khách quan mô-đun [`engine/tu_vi/holistic_verifier.py`](../../engine/tu_vi/holistic_verifier.py) (Thanh–Trọc toàn cục Tam phương Tứ chính + phổ khí chất 5 trục) trên trọn tập `N = 600` nhân vật lịch sử công cộng Wikidata (`300` `van_nghe` vs `300` `quan_chinh_khoa`, cân bằng `5` thời kỳ `1750–1949` × `10` chữ số năm `mod 10`, tách rời Cohort `100`, loại ngày `01/01` giả định).
@@ -31,9 +31,9 @@ Không điều chỉnh siêu tham số, không lọc mẫu, kiểm chứng theo 
 | `axis_hanh_dong` | `0,5175` | `19,3133` | `17,3867` | `0,418329` | `0,99925` | Không |
 | `axis_thuc_te` | `0,5000` | `11,9667` | `11,9433` | `0,999250` | `0,99925` | Không |
 | `axis_ket_noi` | `0,4976` | `24,3633` | `24,6767` | `0,911254` | `0,99925` | Không |
-| `multivariate_5axis_loeo_centroid` | `0,4458` | `-0,0238` | `0,0127` | `0,020099` | `0,140693` | Không |
+| `multivariate_5axis_loeo_centroid` | `0,4451` | `-0,1784` | `0,0666` | `0,076046` | `0,532323` | Không |
 
-- **Kết luận trung thực:** **`0/7`** chỉ tiêu đạt ý nghĩa thống kê sau BH-FDR (`q >= 0,1407`). Tương quan Spearman giữa `thanh_ratio` và tuổi đỉnh cao (`n = 566`): `rho = -0,0146`, `p = 0,728028` (không có tín hiệu). Mô hình không được quảng bá như công cụ dự báo nghề nghiệp hay tuổi thành đạt.
+- **Kết luận trung thực:** **`0/7`** chỉ tiêu đạt ý nghĩa thống kê sau BH-FDR (`q >= 0,532323`; riêng mô hình đa biến `LOEO` unit-centroid được **refit hoàn toàn trong từng vòng hoán vị** để tránh ép thấp `p` giả tạo). Tương quan Spearman giữa `thanh_ratio` và tuổi đỉnh cao (`n = 566`): `rho = -0,0146`, `p = 0,728028` (không có tín hiệu). Mô hình không được quảng bá như công cụ dự báo nghề nghiệp hay tuổi thành đạt.
 
 ### M4 — Độ nhạy thiếu giờ sinh (`12` địa chi × `600` = `7.200` lá số)
 - Tỷ lệ đổi `primary_style_vi` khi xoay qua `12` giờ: **`100,0%` (`600/600` nhân vật)**; trung bình **`3,978`** nhãn nổi bật khác nhau trên mỗi người.
