@@ -86,6 +86,13 @@ tests/test_dot21_hoi_tu_clash_and_dedup.py
 tests/test_dot23_tiet_khi_dy_clean.py
 tests/test_dot24_clean_pack_dev_tokens.py
 tests/test_dot25_than_so_bridge_zero.py
+tests/test_dot275_phong_thuy_guards.py
+tests/test_dot276_phong_thuy_overflow_bool.py
+tests/test_dot277_holistic_verifier.py
+tests/test_dot279_bat_tu_holistic_api.py
+tests/test_dot280_seasonal_imagery.py
+tests/test_dot281_modern_metaphors.py
+tests/test_dot282_unified_imagery.py
 tests/test_dot29_century_invariants.py
 tests/test_dot31_ca301_v4_fixes.py
 tests/test_dot33_dong_y_clean_rest.py
