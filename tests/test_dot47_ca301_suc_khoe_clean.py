@@ -30,6 +30,15 @@ def test_suc_khoe_sau_clean_for_customers() -> None:
         for bad in ("Iron Rule", "Day Master", "paradigm", "Anh chia sẻ", "Anh chưa nhập", "match keyword", "thông căn score", "sinh DM"):
             assert bad not in md, (bad, md)
         assert "Nguyên tắc đọc đồng dạng" in res.iron_rule_note
+        assert "không thay thế chẩn đoán hay điều trị y khoa" in res.iron_rule_note.lower()
+        assert isinstance(res.day_master_plain, dict)
+        assert res.day_master_plain.get("tuong_thien_nhien")
+        assert res.day_master_plain.get("tuong_doi_song_hien_dai")
+        assert "Hình tượng đời thường:" in md
+        for w in res.weakness_tang_list:
+            assert isinstance(w.get("plain_dual"), dict)
+            assert w["plain_dual"].get("when_low")
+            assert w["plain_dual"]["when_low"] in md
 
 
 def test_lieu_phap_tuong_so_warning_no_markdown_stars() -> None:
