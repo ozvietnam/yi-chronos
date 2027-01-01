@@ -1,0 +1,25 @@
+{
+  "book_id": "kinh-dich-kim-quy-cau-huyen-chu-chan-hanh-pd",
+  "title_vi": "Kim Quỹ Câu Huyền (Khâm Định Tứ Khố · Chu Chấn Hanh · Đái Nguyên Lễ Hiệu Bổ & Sáu Thiên Phụ Luận Tướng Hỏa – Khí Huyết)",
+  "title_orig": "Kim Quy Cau Huyen (Kham Dinh Tu Kho · Chu Chan Hanh · Dai Nguyen Le Hieu Bo & Sau Thien Phu Luan Tuong Hoa - Khi Huyet)",
+  "author": "Chu Chấn Hanh",
+  "author_vi": "Chu Chấn Hanh (Nguyên) trước tác · Đái Nguyên Lễ / Đái Tư Cung (Minh) hiệu bổ · Khâm Định Tứ Khố Toàn Thư",
+  "era_vi": "Nguyên – Minh (Học phái Tư Âm · Chu Đan Khê & Đái Nguyên Lễ) · Bản Khâm Định Tứ Khố Toàn Thư",
+  "school": "dong_y_van_khi",
+  "subject_id": "kinh_dich",
+  "source_edition": "Kim Quỹ Câu Huyền (Khâm Định Tứ Khố Toàn Thư · Tử Bộ Y Gia Loại · Đề Yếu + 3 Quyển + 6 Thiên Phụ Luận)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Kim Quỹ Câu Huyền (3 quyển + Đề Yếu Càn Long 46 Tân Sửu 1781 + 6 thiên phụ luận cuối Quyển 3) của Chu Chấn Hanh do Đái Nguyên Lễ (Đái Tư Cung) hiệu bổ trên bản Khâm Định Tứ Khố Toàn Thư: toàn tập đạt 26.852 ký tự (thuần văn bỏ chú 25.463 ký tự, gồm chú 25.836 ký tự) trên 243 dòng với 24.168 chữ Hán (23.991 thông dụng, 68 A, 103 B, 3 D, 3 E), 90 chú nhỏ, 183 ghi chú liều vị bào chế, 21 lượt gọi 7 mã thẻ bản khắc Tứ Khố (15 húy tự Khang Hy: 3392 Huyễn x8, 2959 Huyền x7; 6 dị thể nét khắc: 3755 Cự x2, 3112 Năng x1, 3183 Bác x1, 3282 Bác x1, 3904 Bác x1), 0 ô vuông lỗi số hóa và 0 ký tự vùng riêng. Bảo lưu trọn vẹn phép Trúng Phong tả huyết hữu đàm, Lục Uất – Việt Cúc Hoàn, Tả Kim Hoàn 6:1, bộ tứ Đàm hoàn, 3 ca Lỵ thực chứng, Can Hoắc Loạn – Phiên Vị cuối Quyển 1, Tâm Thống – Cước Khí cứu Dũng Tuyền ở Quyển 2, y án em bé 3 tuổi phát nhiệt vì uống rượu, 4 đại kỵ sản hậu và đủ 6 thiên phụ luận về Quân Tướng Nhị Hỏa – Khí – Huyết – Trệ Hạ – Tam Tiêu Tiêu Khát – Ngũ Tiết Tả. Tủ sách Kinh Dịch & Đông Y Ngũ Vận Lục Khí.",
+  "bytes_utf8": 47512
+}

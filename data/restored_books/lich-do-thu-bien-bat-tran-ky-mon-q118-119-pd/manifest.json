@@ -1,0 +1,25 @@
+{
+  "book_id": "lich-do-thu-bien-bat-tran-ky-mon-q118-119-pd",
+  "title_vi": "Đồ Thư Biên Quyển 118–119 (Cổ Trận Pháp, Bát Trận Đồ, Thúc Ngũ Uyên Ương Trận, Thủy – Xa Chiến & Kỳ Môn Bố Cục)",
+  "title_orig": "Do Thu Bien Quyen 118-119 (Co Tran Phap, Bat Tran Do, Thuc Ngu Uyen Uong Tran, Thuy - Xa Chien & Ky Mon Bo Cuc)",
+  "author": "Chương Hoàng",
+  "author_vi": "Chương Hoàng (Minh) biên soạn · Khâm Định Tứ Khố Toàn Thư",
+  "era_vi": "Minh (Đồ Thư Biên · Tử Bộ Loại Thư Loại)",
+  "school": "ky_mon",
+  "subject_id": "ky_mon_thai_at",
+  "source_edition": "Đồ Thư Biên (Khâm Định Tứ Khố Toàn Thư · Quyển 118–119 · Tử Bộ Loại Thư Loại)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Đồ Thư Biên Quyển 118–119 của Chương Hoàng trên bản Khâm Định Tứ Khố Toàn Thư: gộp chung đạt 19.551 ký tự (thuần văn bỏ chú nhỏ 18.016 ký tự, gồm chú 19.139 ký tự) trên 118 dòng với 18.516 chữ Hán (18.466 thông dụng, 42 A, 8 B), 29 chú thích chữ nhỏ, 20 lượt gọi 12 mã thẻ bản khắc Tứ Khố riêng biệt (6 lượt qua 4 mã ở Q.118 và 14 lượt qua 10 mã ở Q.119), 1 ô vuông khuyết chữ thực thụ ở Q.118 và 0 ký tự vùng riêng. Quyển 118 (11.057 ký tự / 55 dòng / 10.525 Hán) hệ thống hóa Cổ Trận Pháp Tự, Ác Kỳ – Ác Cơ Kinh, Ngư Phục Bát Trận 64 + 24 Du Binh, Tiểu Trung Đại Thành (tới 309.760 quân), trận 12 Thần Cầm 10.800 quân của Cù Thái Tố theo Lạc Thư Cửu Số, Lý Tĩnh Lục Hoa Trận và sớ Trịnh Lâm 1453. Quyển 119 (8.494 ký tự / 63 dòng / 7.991 Hán) trình bày Doanh Pháp 20.000 quân, Phương – Nguyệt Doanh, Uyên Ương Trận – Điểu Súng, Thủy Chiến Tam Thuyền & 20 tín hiệu Tướng Khấu Tình, Xa Chế Độc Luân Tiểu Xa và toàn bộ Kỳ Môn Độn Giáp Tổng Tự – Bố Cục Pháp 18 Cục. Tủ sách Lịch Pháp & Phong Thủy.",
+  "bytes_utf8": 37242
+}
