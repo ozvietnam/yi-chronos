@@ -1,0 +1,25 @@
+{
+  "book_id": "lich-do-thu-bien-quang-dong-quang-tay-van-nam-quy-chau-nhan-dao-q67-68-pd",
+  "title_vi": "Đồ Thư Biên Quyển 67–68 (Quảng Đông · Quảng Tây · Vân Nam · Quý Châu & Nhân Đạo · Tạng Phủ)",
+  "title_orig": "Do Thu Bien Quyen 67-68 (Quang Dong - Quang Tay - Van Nam - Quy Chau & Nhan Dao - Tang Phu)",
+  "author": "Chương Hoàng",
+  "author_vi": "Chương Hoàng (Minh) biên soạn · Khâm Định Tứ Khố Toàn Thư",
+  "era_vi": "Minh (Đồ Thư Biên · Tử Bộ Loại Thư Loại)",
+  "school": "phong_thuy",
+  "subject_id": "lich_phong_thuy",
+  "source_edition": "Đồ Thư Biên (Khâm Định Tứ Khố Toàn Thư · Quyển 67 Địa Đạo Loại & Quyển 68 Nhân Đạo Biên)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Đồ Thư Biên Quyển 67 (Quảng Đông 10 phủ, Quảng Tây 8 phủ, Vân Nam 13 phủ cùng Thương Nhĩ Đồ Tự, Quý Châu 8 phủ 4 châu 5 vệ) và Quyển 68 (Nhân Đạo Tổng Tự, Nhân Thân Tâm Tổng Tự, Ngũ Tạng Lục Phủ, Thập Nhị Quan, Hình Khí 10 biến chưng và Tạng Phủ Toàn Đồ Thuyết năm Sùng Ninh ngũ niên): 37.736 ký tự trên bản gộp (Q.67 25.602 ký tự/135 dòng; Q.68 12.132 ký tự/70 dòng), 36.739 chữ Hán (24.701 Q.67 + 12.038 Q.68), 0 ô vuông khuyết chữ, 360 cụm tiểu chú ngoặc nhọn và 7 ký hiệu ghép chữ (5 ở Q.67, 2 ở Q.68 mục Bàng Quang). Tủ sách Phong Thủy · Địa Lý · Dưỡng Sinh Nhân Đạo.",
+  "bytes_utf8": 44936
+}

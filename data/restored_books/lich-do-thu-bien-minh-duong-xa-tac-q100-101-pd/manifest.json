@@ -1,0 +1,25 @@
+{
+  "book_id": "lich-do-thu-bien-minh-duong-xa-tac-q100-101-pd",
+  "title_vi": "Đồ Thư Biên Quyển 100–101 (Minh Đường Đại Hưởng, Thế Thất Trùng Ốc, Thái Tuế Đàn, Tiên Nông – Tiên Tàm & Xã Tắc)",
+  "title_orig": "Do Thu Bien Quyen 100–101 (Minh Duong Dai Huong, The That Trung Oc, Thai Tue Dan, Tien Nong – Tien Tam & Xa Tac)",
+  "author": "Chương Hoàng",
+  "author_vi": "Chương Hoàng (Minh Vạn Lịch) biên soạn · Khâm Định Tứ Khố Toàn Thư (Đồ Thư Biên · Tử Bộ Loại Thư Loại)",
+  "era_vi": "Minh (Gia Tĩnh – Vạn Lịch) · Bản Khâm Định Tứ Khố Toàn Thư",
+  "school": "phong_thuy",
+  "subject_id": "lich_phong_thuy",
+  "source_edition": "Đồ Thư Biên (Khâm Định Tứ Khố Toàn Thư · Tử Bộ Loại Thư Loại · Quyển 100 và Quyển 101)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Đồ Thư Biên Quyển 100 và Quyển 101 (Chương Hoàng, Khâm Định Tứ Khố Toàn Thư): toàn văn đạt 16.140 ký tự sạch trên 96 dòng với 15.929 chữ Hán (15.885 thông dụng, 20 A, 24 B) và 15.340 ký tự thuần văn bỏ 110 đoạn chú thích chữ nhỏ, giữ 0 ô vuông khuyết chữ ở chính văn (1 ô khuyết ở chú Trịnh Huyền Q.100 dòng 9 Mỗi đường tứ □ bát song), 0 ký tự vùng riêng và đúng 13 thẻ bản khắc Tứ Khố thuộc 4 mã số (3614 Cựu 7, 2628 Đài 3, 2632 Nhận 2, 3389 Quán 1). Bao quát Minh Đường Đại Hưởng qua 14 triều & Điển Lễ Gia Tĩnh, Ma Trận Cửu Thất Chu Hy, Thế Thất – Trùng Ốc – Minh Đường trong Khảo Công Ký, Thái Tuế 12 Thần – 12 Nguyệt Tướng – Phong Vân Lôi Vũ Sư, Đàn Tiên Nông & Cày Tịch Điền (Hồng Vũ – Hoằng Trị – Gia Tĩnh), Đàn Tiên Tàm Hoàng Hậu tại Tây Uyển (Gia Tĩnh 9–27, Tam Bồn Thủ) và Tổng Luận Xã Tắc (Tả Tổ Hữu Xã, Ngũ Sắc Thổ (cổ chế 5 trượng), Phối Vị Câu Long – Hậu Tắc, Thạch Chủ phương Nhâm Thủy & Linh Tinh). Tủ sách Lịch Pháp & Phong Thủy.",
+  "bytes_utf8": 32877
+}

@@ -1,0 +1,25 @@
+{
+  "book_id": "kinh-dich-truyen-tap-luc-tam-tuc-ly-vuong-duong-minh-pd",
+  "title_vi": "Truyền Tập Lục (Vương Thủ Nhân · Trọn 3 Quyển Thượng – Trung – Hạ)",
+  "title_orig": "Truyen Tap Luc (Vuong Thu Nhan · Tron 3 Quyen Thuong - Trung - Ha)",
+  "author": "Vương Thủ Nhân",
+  "author_vi": "Vương Thủ Nhân (Tiên sinh) trước tác · Từ Ái – Lục Trừng – Tiết Khản – Tiền Đức Hồng – Trần Cửu Xuyên – Hoàng Tu Dịch – Hoàng Tỉnh Tăng – Hoàng Dĩ Phương lục biên",
+  "era_vi": "Minh (Cổ bản Truyền Tập Lục · Ngữ lục & Thư tín)",
+  "school": "dich_hoc",
+  "subject_id": "kinh_dich",
+  "source_edition": "Văn bản công sản Truyền Tập Lục (Quyển Thượng, Quyển Trung và Quyển Hạ đã loại chú hiện đại)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ bản công sản Truyền Tập Lục của Vương Thủ Nhân (gồm Quyển Thượng dài 25.751 ký tự / 388 dòng / 19.838 chữ Hán; Quyển Trung dài 32.057 ký tự / 186 dòng / 26.480 chữ Hán; Quyển Hạ dài 23.737 ký tự / 401 dòng / 18.767 chữ Hán; tổng văn bản đạt 81.547 ký tự trên 975 dòng với 65.085 chữ Hán gồm 65.084 thông dụng và 1 mở rộng A, 0 ô vuông khuyết chữ, 0 ngoặc nhọn đóng chú cũ). Hệ thống hóa Tâm tức Lý, Thân Dân, Tri Hành Hợp Nhất, Trí Lương Tri, Tinh Kim Thành Sắc, Bạt Bản Tắc Nguyên Luận, Huấn Mông Đại Ý – Giáo Ước, Dịch là Hỏi Trời, Hoa Rừng Nam Trấn và Tứ Cú Giáo cầu Thiên Tuyền Kiều. Tủ sách Kinh Dịch & Triết học.",
+  "bytes_utf8": 41839
+}

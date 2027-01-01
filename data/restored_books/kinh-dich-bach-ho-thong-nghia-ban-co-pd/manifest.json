@@ -1,0 +1,25 @@
+{
+  "book_id": "kinh-dich-bach-ho-thong-nghia-ban-co-pd",
+  "title_vi": "Bạch Hổ Thông Nghĩa (Khâm Định Tứ Khố Toàn Thư · Đủ 2 Quyển · 43 Thiên)",
+  "title_orig": "Bach Ho Thong Nghia (Kham Dinh Tu Kho Toan Thu · Du 2 Quyen · 43 Thien)",
+  "author": "Ban Cố",
+  "author_vi": "Ban Cố (Đông Hán) soạn · Khâm Định Tứ Khố Toàn Thư",
+  "era_vi": "Đông Hán Kiến Sơ thứ 4 (79 SCN · Hội Nghị Bạch Hổ Quán · 2 Quyển 43 Thiên)",
+  "school": "dich_hoc",
+  "subject_id": "kinh_dich",
+  "source_edition": "Bạch Hổ Thông Nghĩa (Khâm Định Tứ Khố Toàn Thư · Tử Bộ Tạp Gia Loại · Quyển Thượng & Hạ · 43 thiên)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Bạch Hổ Thông Nghĩa của Ban Cố trên bản Khâm Định Tứ Khố Toàn Thư (Quyển Thượng & Quyển Hạ · đủ 43 thiên từ Tước đến Băng Hoăng): văn bản đạt 45.342 ký tự (45.343 gồm xuống dòng cuối) trên 98 dòng với 45.223 chữ Hán (44.993 thông dụng, 153 mở rộng A, 55 mở rộng B, 2 mở rộng C, 20 mở rộng D), 13 ô vuông khuyết chữ và 1 thẻ mục lục Tứ Khố (thuần văn đạt 45.323 ký tự / 97 dòng / 45.210 chữ Hán). Quyển Thượng (17 thiên) dài 21.322 ký tự / 40 dòng / 21.270 chữ Hán / 6 ô vuông; Quyển Hạ (26 thiên) dài 24.019 ký tự / 58 dòng / 23.953 chữ Hán / 7 ô vuông. Hệ thống hóa Ngũ Đẳng Tước, Lễ Nhạc Thể Dụng, Ngũ Hành Tương Sinh Thắng, Minh Đường – Tị Ung, Cửu Tích, Thi Quy Chẵn Lẻ, Bát Phong 45 Ngày, Tam Chính – Tam Giáo, Tình Tính, Thiên Văn 13 Độ 7/19 và Ngũ Phục Tang Chế. Tủ sách Kinh Dịch & Triết học.",
+  "bytes_utf8": 63736
+}

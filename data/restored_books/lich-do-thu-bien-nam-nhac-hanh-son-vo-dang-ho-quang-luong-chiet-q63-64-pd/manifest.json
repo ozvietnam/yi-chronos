@@ -1,0 +1,25 @@
+{
+  "book_id": "lich-do-thu-bien-nam-nhac-hanh-son-vo-dang-ho-quang-luong-chiet-q63-64-pd",
+  "title_vi": "Đồ Thư Biên Quyển 63–64 (Nam Nhạc Hành Sơn · Võ Đang · Động Đình & Lưỡng Chiết Danh Sơn)",
+  "title_orig": "Do Thu Bien Quyen 63-64 (Chuong Hoang · Nam Nhac Ho Quang & Luong Chiet)",
+  "author": "Chương Hoàng (Minh, Tứ Khố Toàn Thư)",
+  "author_vi": "Chương Hoàng (người Minh · bản Khâm Định Tứ Khố Toàn Thư)",
+  "era_vi": "Minh (Khâm Định Tứ Khố Toàn Thư)",
+  "school": "phong_thuy",
+  "subject_id": "lich_phong_thuy",
+  "source_edition": "Văn bản công sản Khâm Định Tứ Khố Toàn Thư — Đồ Thư Biên Quyển 63 và Quyển 64",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Đồ Thư Biên Quyển 63–64 của Chương Hoàng trên bản Khâm Định Tứ Khố Toàn Thư: 31.319 ký tự trên 1.558 dòng (Q.63 có 13.826 ký tự trên 846 dòng và Q.64 có 17.493 ký tự trên 712 dòng) với 28.940 chữ Hán (28.671 chữ thông dụng cộng 184 chữ vùng hiếm thứ nhất, 65 chữ vùng hiếm thứ hai và 20 chữ vùng hiếm sâu hơn, 0 chữ mở rộng muộn nhất), 355 chú thích tiểu tự, 4 ô vuông khuyết chữ (3 ở Triều Dương Nham Q.63 và 1 ở Dung Thành Động Q.64) cùng 4 ký hiệu ghép chữ khuyết (1 kết cấu trên–dưới ở Thạch Tị Q.63 và 3 kết cấu trái–phải ở Q.64 gồm 1 ở Độc Sơn và 2 ở Nam Tùng Nham). Bao quát Nam Nhạc Tổng Tự, 18 phủ châu vệ Hồ Quảng, Động Đình – Nhạc Dương Lâu, Hành Sơn, Thái Hòa – Võ Đang, Cửu Nghi – Liêm Khê – Nguyệt Nham Thái Cực Động, Lưỡng Chiết Sơn Xuyên Tổng Tự, 11 phủ Chiết Giang, Tây Hồ – Thiên Mục, Thiên Thai – Đồng Bách – Kim Hoa, Cối Kê Đông Sơn, Ngũ Tiết, Nhất Đô Sơn và Nhạn Đãng Sơn. Tủ sách Lịch Pháp – Phong Thủy.",
+  "bytes_utf8": 47844
+}

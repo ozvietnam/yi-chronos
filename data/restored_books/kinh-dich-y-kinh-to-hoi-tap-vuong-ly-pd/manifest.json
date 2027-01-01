@@ -1,0 +1,25 @@
+{
+  "book_id": "kinh-dich-y-kinh-to-hoi-tap-vuong-ly-pd",
+  "title_vi": "Y Kinh Tố Hồi Tập (Khâm Định Tứ Khố · Vương Lý · Hai Mươi Mốt Thiên Biện Kinh Truy Nguyên Tứ Khí – Thương Hàn – Ngũ Uất – Bổ Bắc Tả Nam)",
+  "title_orig": "Y Kinh To Hoi Tap (Kham Dinh Tu Kho · Vuong Ly · Hai Muoi Mot Thien Bien Kinh Truy Nguyen Tu Khi - Thuong Han - Ngu Uat - Bo Bac Ta Nam)",
+  "author": "Vương Lý",
+  "author_vi": "Vương Lý (Vương An Đạo · Nguyên–Minh, đệ tử Chu Chấn Hanh) · Khâm Định Tứ Khố Toàn Thư",
+  "era_vi": "Nguyên – Minh sơ (Học phái Đan Khê · Côn Sơn) · Bản Khâm Định Tứ Khố Toàn Thư",
+  "school": "dong_y_van_khi",
+  "subject_id": "kinh_dich",
+  "source_edition": "Y Kinh Tố Hồi Tập (Khâm Định Tứ Khố Toàn Thư · Tử Bộ Y Gia Loại · Mục Lục Đề Yếu + Quyển Thượng & Hạ · 21 Thiên)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Y Kinh Tố Hồi Tập (2 quyển Thượng – Hạ, Mục Lục Đề Yếu tháng 7 năm Càn Long 43 Mậu Tuất 1778, trọn 21 thiên luận) của danh y Vương Lý (Vương An Đạo) trên bản Khâm Định Tứ Khố Toàn Thư: toàn tập đạt 28.414 ký tự sạch (bỏ 5 khung danh xưng thưa tấu và 19 tiểu chú kẹp nhọn còn 27.936 ký tự chính văn lớn) trên 176 dòng với 28.174 chữ Hán (28.083 thông dụng, 54 A, 33 B, 3 D, 1 Mở rộng F U+2DC01 tại dòng cuối Quyển Hạ), 19 tiểu chú nguyên bản, 5 lượt gọi 2 mã thẻ bản khắc Tứ Khố (2 húy tự Khang Hy 2959 Huyền ×2 và 3 dị thể nét khắc 3951 Dương ×3), 0 ô vuông khuyết chữ và 0 ký tự vùng riêng. Bảo lưu trọn vẹn phản biện Thần Nông thử trăm cỏ, Cang Tắc Hại Thừa Nãi Chế, Tứ Khí Sở Thương cùng phát hiện về 7 thiên Vận Khí, Thương Hàn Lập Pháp Khảo tách Ôn – Nhiệt khỏi Thương Hàn tức bệnh, chỉnh 397 pháp thành 238 phép trị, đảo lại Tứ Nghịch đối chiếu với Quyết, Chân Trúng Phong đối chiếu với Loại Trúng Phong, Nạn Kinh 75 Tả Nam Hỏa Bổ Bắc Thủy, Bát Vị Hoàn dụng Trạch Tả, cái Bao trong Bàng Quang và Nội Thương Dư Nghị. Tủ sách Kinh Dịch & Đông Y Ngũ Vận Lục Khí.",
+  "bytes_utf8": 36991
+}

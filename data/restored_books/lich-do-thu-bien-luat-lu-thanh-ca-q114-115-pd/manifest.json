@@ -1,0 +1,25 @@
+{
+  "book_id": "lich-do-thu-bien-luat-lu-thanh-ca-q114-115-pd",
+  "title_vi": "Đồ Thư Biên Quyển 114–115 (Luật Lã Nạp Âm, 15 Thước Đo Cổ, Đại Minh Tập Lễ, Ca Pháp – Bát Dật & Hán Thư Luật Lịch Tự)",
+  "title_orig": "Do Thu Bien Quyen 114-115 (Luat La Nap Am, 15 Thuoc Do Co, Dai Minh Tap Le, Ca Phap - Bat Dat & Han Thu Luat Lich Tu)",
+  "author": "Chương Hoàng",
+  "author_vi": "Chương Hoàng (Minh) biên soạn · Khâm Định Tứ Khố Toàn Thư",
+  "era_vi": "Minh (Đồ Thư Biên · Tử Bộ Loại Thư Loại)",
+  "school": "phong_thuy",
+  "subject_id": "lich_phong_thuy",
+  "source_edition": "Đồ Thư Biên (Khâm Định Tứ Khố Toàn Thư · Quyển 114–115 · Tử Bộ Loại Thư Loại)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Đồ Thư Biên Quyển 114–115 của Chương Hoàng trên bản Khâm Định Tứ Khố Toàn Thư: gộp chung đạt 34.020 ký tự (thuần văn bỏ nhãn 33.464 ký tự) trên 154 dòng với 33.005 chữ Hán (32.936 thông dụng, 64 A, 5 B), 6 chú thích chữ nhỏ, 62 lượt gọi 15 mã bản khắc Tứ Khố gồm 7 húy tự Khang Hy (2959, 3500, 3392) và 55 dị thể nét khắc, 0 ô vuông lỗi số hóa và 0 ký tự vùng riêng. Quyển 114 (11.566 ký tự / 48 dòng / 11.083 Hán) trình bày Luật Lã Toàn Cung Nạp Âm Thể Dụng Nhất Nguyên của Lã Cân Thạch (Khôn–Chấn / Càn–Tốn giao cảm khởi 60 Giáp Tý Kim, chu kỳ 4.617 năm Nhất Nguyên), khảo 15 thứ thước đo cổ đại, phép Mật Suất Tổ Xung Chi sửa sai diện tích mặt cắt 636 phân đối chiếu 810 phân, 8 thiên Đại Minh Tập Lễ, tro Hậu Khí 12 Trung Khí và sớ chọn nhạc công của Khương Quỳ. Quyển 115 (22.454 ký tự / 106 dòng / 21.922 Hán) hệ thống hóa Thái Cực Ca Pháp 9 Mức, bí quyết Thẩm Quát – Chu Hy – Trịnh Tiều, Cửu Tấu Nhạc Chương Hồng Vũ, Nhạc Vũ Bát Dật 64/36 người, cơ chế Tam Cung Viên Chung – Hàm Chung – Hoàng Chung, Địch Phú của Mã Dung giải oan âm Thương và trọn văn hiến Tiền Hán Thư Luật Lịch Tự cùng Quẻ Cách – Quẻ Dự. Tủ sách Lịch Pháp & Phong Thủy.",
+  "bytes_utf8": 37408
+}

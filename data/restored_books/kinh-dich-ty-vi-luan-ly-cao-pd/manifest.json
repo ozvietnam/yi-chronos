@@ -1,0 +1,25 @@
+{
+  "book_id": "kinh-dich-ty-vi-luan-ly-cao-pd",
+  "title_vi": "Tỳ Vị Luận (Khâm Định Tứ Khố · Lý Cảo tức Lý Đông Viên · 3 Quyển Đủ Đề Yếu Càn Long 45 & Nguyên Tự)",
+  "title_orig": "Ty Vi Luan (Kham Dinh Tu Kho · Ly Cao tuc Ly Dong Vien · 3 Quyen Du De Yeu Can Long 45 & Nguyen Tu)",
+  "author": "Lý Cảo",
+  "author_vi": "Lý Cảo tức Lý Đông Viên (Kim – Nguyên) trước tác · Khâm Định Tứ Khố Toàn Thư",
+  "era_vi": "Cuối Kim – Đầu Nguyên (Chân Định · Bổ Thổ Phái) · Bản Khâm Định Tứ Khố Toàn Thư",
+  "school": "dong_y_van_khi",
+  "subject_id": "kinh_dich",
+  "source_edition": "Tỳ Vị Luận (Khâm Định Tứ Khố Toàn Thư · Tử Bộ Y Gia Loại · Đề Yếu + Nguyên Tự + Quyển Thượng – Trung – Hạ)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Tỳ Vị Luận của Lý Cảo (Đông Viên Lão Nhân) trên bản Khâm Định Tứ Khố Toàn Thư (Đề Yếu Càn Long 45 tháng 9 + Nguyên Tự Nguyên Hiếu Vấn + 3 Quyển Thượng Trung Hạ): toàn tập đạt 39.585 ký tự (thuần văn bỏ nhãn 36.577 ký tự) trên 2.302 dòng với 35.452 chữ Hán (35.167 BMP, 176 A, 94 B, 10 D, 5 F), 241 chú thích chữ nhỏ, 47 thẻ bản khắc Tứ Khố (gồm 23 húy tự Khang Hy: 2959 Huyền×18, 3392 Huyễn×5 và 24 dị thể nét khắc) và đúng 1 ô vuông khuyết chữ ở Quyển Hạ (Uất Lý Nhân thang tẩm khử bì khuyết chữ trong Thần Thánh Phục Khí Thang), 0 ký tự dùng riêng. Hệ thống hóa định đề Hỏa dữ Nguyên Khí bất lưỡng lập, Bốn Chứng Cứ bệnh sinh từ Tỳ Vị, Đồ Tạng Khí Thăng Giáng Tứ Quý 18 ngày (Sửu Thìn Mùi Tuất), Động khí vùng rốn, Bốn Cấm Thời Kinh Bệnh Dược, danh phương Bổ Trung Ích Khí Thang, Thanh Thử Ích Khí Thang, giải mã Tháng 5 dùng Ngũ Vị Tử cứu Canh Kim, Ngũ Loạn châm pháp, Âm Bệnh Trị Dương – Dương Bệnh Trị Âm, Ngũ Khiếu Thể Tạng Này Dụng Tạng Kia, hơn 30 phương dược thực chứng (án Quý Mão 1243, Cát Hoa Giải Tỉnh, Chỉ Truật Hoàn, Thảo Đậu Khấu Hoàn) và Tâm Pháp Dưỡng Sinh – Viễn Dục – Tỉnh Ngôn Châm. Tủ sách Kinh Dịch & Đông Y Ngũ Vận Lục Khí.",
+  "bytes_utf8": 42364
+}

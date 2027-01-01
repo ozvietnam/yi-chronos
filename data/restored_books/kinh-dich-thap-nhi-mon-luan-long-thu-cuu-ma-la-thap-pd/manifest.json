@@ -1,0 +1,25 @@
+{
+  "book_id": "kinh-dich-thap-nhi-mon-luan-long-thu-cuu-ma-la-thap-pd",
+  "title_vi": "Thập Nhị Môn Luận (Long Thụ Bồ Tát Tạo · Cưu Ma La Thập Dịch · Duệ Tự)",
+  "title_orig": "Thap Nhi Mon Luan (Long Thu Bo Tat · Cuu Ma La Thap · Due Tu)",
+  "author": "Long Thụ Bồ Tát · Cưu Ma La Thập dịch · Duệ tự",
+  "author_vi": "Long Thụ Bồ Tát tạo · Diêu Tần Tam Tạng Pháp sư Cưu Ma La Thập dịch · Duệ viết tựa",
+  "era_vi": "Thiên Trúc – Diêu Tần (Kinh Tạng Công Sản)",
+  "school": "dich_hoc",
+  "subject_id": "kinh_dich",
+  "source_edition": "Văn bản công sản Thập Nhị Môn Luận trọn bộ (Thập Nhị Môn Luận Tự và 12 Môn · 26 bài kệ ngũ ngôn)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ bản công sản Thập Nhị Môn Luận (gồm bài tựa ký tên Duệ và 12 cửa biện chứng trọn vẹn với 26 bài kệ ngũ ngôn bốn câu): 12.687 ký tự trên 185 dòng với 10.792 chữ Hán (10.790 chữ thông dụng cộng 2 chữ mở rộng vùng hiếm thứ hai ở lời tựa và Môn 4), bảo toàn 1 ô vuông khuyết chữ ở Môn 5 tả bờm ngựa. Hệ thống hóa Duyên Khởi Tánh Không, Tam Cú Bất Sinh, Tứ Duyên, Ngọn Đèn Tự Chiếu, Nhị Đế (Thế Đế – Đệ Nhất Nghĩa Đế), phản chứng Tự Tại Thiên, Tam Thời và Vô Sinh làm nền nhập môn Trung Quán – Kinh Dịch.",
+  "bytes_utf8": 42523
+}

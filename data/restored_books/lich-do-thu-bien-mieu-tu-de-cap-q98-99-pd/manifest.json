@@ -1,0 +1,25 @@
+{
+  "book_id": "lich-do-thu-bien-mieu-tu-de-cap-q98-99-pd",
+  "title_vi": "Đồ Thư Biên Quyển 98–99 (Miếu Tự Khảo, Chu Đế Cáp Luận, Cửu Miếu Triều Minh & Chế Nghĩa Thân Thân Tôn Tôn)",
+  "title_orig": "Do Thu Bien Quyen 98–99 (Mieu Tu Khao, Chu De Cap Luan, Cuu Mieu Trieu Minh & Che Nghia Than Than Ton Ton)",
+  "author": "Chương Hoàng",
+  "author_vi": "Chương Hoàng (Minh Vạn Lịch) biên soạn · Khâm Định Tứ Khố Toàn Thư (Đồ Thư Biên · Tử Bộ Loại Thư Loại)",
+  "era_vi": "Minh (Gia Tĩnh – Vạn Lịch) · Bản Khâm Định Tứ Khố Toàn Thư",
+  "school": "phong_thuy",
+  "subject_id": "lich_phong_thuy",
+  "source_edition": "Đồ Thư Biên (Khâm Định Tứ Khố Toàn Thư · Tử Bộ Loại Thư Loại · Quyển 98 và Quyển 99)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Đồ Thư Biên Quyển 98 và Quyển 99 (Chương Hoàng, Khâm Định Tứ Khố Toàn Thư): toàn văn đạt 43.100 ký tự sạch trên 103 dòng với 42.969 chữ Hán (42.839 thông dụng, 79 A, 50 B, 1 F) và 40.492 ký tự thuần văn bỏ 95 đoạn chú thích chữ nhỏ, giữ 0 ô vuông khuyết chữ, 0 ký tự vùng riêng và đúng 2 vị trí thẻ ký tự đặc biệt bản khắc Tứ Khố (dị thể & húy tự: 3951 Dương ở Q.98 và 2673 Tiềm ở Q.99). Bao quát trọn bộ Vương Chế Thất Miếu Nhị Thiêu, Cửu Hiến Chu Lễ, Thái Miếu Triều Minh qua Hồng Vũ – Hoằng Trị – Gia Tĩnh cùng 15 Thân Vương và 17 Công Thần phối hưởng, Đế Cáp Tổng Tự phản biện Trịnh Huyền, lịch sử tranh luận Đông Hướng ở Hán – Đường (Nhan Chân Khanh – Hàn Dũ – Bùi Xu – Trương Tiến) – Bắc Tống (Vương An Thạch – Chu Hy đối đầu Tư Mã Quang – Triệu Nhữ Ngu), Đại Đế Hoàng Sơ Tổ Đế Thần Gia Tĩnh, 3 nghĩa lớn Thân Thân – Tôn Tôn – Hiền Hiền, 5 kỷ cương miếu chế và kiến nghị phục danh Kiến Văn Đế, Cảnh Thái Đế cùng Hưng Hiến Đế. Tủ sách Lịch Pháp & Phong Thủy.",
+  "bytes_utf8": 39865
+}

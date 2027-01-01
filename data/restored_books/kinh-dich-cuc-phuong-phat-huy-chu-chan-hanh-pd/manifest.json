@@ -1,0 +1,25 @@
+{
+  "book_id": "kinh-dich-cuc-phuong-phat-huy-chu-chan-hanh-pd",
+  "title_vi": "Cục Phương Phát Huy (Khâm Định Tứ Khố · Chu Chấn Hanh · Phản Biện Hòa Tễ Cục Phương & Pháp Thẩm Biện Âm Hư Hỏa Động)",
+  "title_orig": "Cuc Phuong Phat Huy (Kham Dinh Tu Kho · Chu Chan Hanh · Phan Bien Hoa Te Cuc Phuong & Phap Tham Bien Am Hu Hoa Dong)",
+  "author": "Chu Chấn Hanh",
+  "author_vi": "Chu Chấn Hanh (Chu Đan Khê · Nguyên) biên soạn · Khâm Định Tứ Khố Toàn Thư",
+  "era_vi": "Nguyên (Học phái Tư Âm · Kim Nguyên Tứ Đại Gia) · Bản Khâm Định Tứ Khố Toàn Thư",
+  "school": "dong_y_van_khi",
+  "subject_id": "kinh_dich",
+  "source_edition": "Cục Phương Phát Huy (Khâm Định Tứ Khố Toàn Thư · Tử Bộ Y Gia Loại · Đề Yếu + Chính Văn 1 Quyển)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Cục Phương Phát Huy (1 quyển) của Chu Chấn Hanh (Chu Đan Khê) trên bản Khâm Định Tứ Khố Toàn Thư (gộp Đề Yếu Càn Long 46 Tân Sửu 1781 dài 440 ký tự và Chính Văn 13.027 ký tự): toàn tập đạt 13.467 ký tự (thuần văn bỏ nhãn 13.176 ký tự) trên 174 dòng với 12.969 chữ Hán (12.932 thông dụng, 24 A, 12 B, 1 E), 6 chú thích nhỏ, 21 lượt gọi 5 mã thẻ bản khắc Tứ Khố (17 húy tự Khang Hy: 3392 Huyễn ×10, 2959 Huyền ×7; 4 dị thể nét khắc: 3951 Dương ×2, 3615 Nang ×1, 3591 Bồng ×1) kèm 1 dấu Khuyết bản khắc cổ, 0 ô vuông lỗi số hóa và 0 ký tự vùng riêng. Đính chính niên đại Hòa Tễ Cục Phương thời Tống Huy Tông qua 31 cặp vấn đáp, phân định Trúng Phong với Chứng Nuy, Khí hữu dư tiện thị hỏa, 26 phương khí dược, 40 phương Tỳ Thận và Hắc Tích Đan, kỳ án họ Trịnh Phố Giang cứu Khí Hải bằng 10 cân Nhân Sâm Cao, Cách Ế dùng sữa bò ấm tại Đài Châu, 3 án Tích Nhiệt giả Cố Lãnh, phản biện Đào Hoa Hoàn ở chứng Trệ Hạ, Xá Lợi Biệt kèm dấu Khuyết cổ, 108 bệnh Trọng Cảnh & 404 bệnh Tôn Chân Nhân và kiêng kỵ Hắc Thần Tán – trứng gà – muối lửa sau sinh. Tủ sách Kinh Dịch & Đông Y Ngũ Vận Lục Khí.",
+  "bytes_utf8": 38848
+}

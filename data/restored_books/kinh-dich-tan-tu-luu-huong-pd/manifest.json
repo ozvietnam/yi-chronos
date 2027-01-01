@@ -1,0 +1,25 @@
+{
+  "book_id": "kinh-dich-tan-tu-luu-huong-pd",
+  "title_vi": "Tân Tự Toàn Biên (Khâm Định Tứ Khố · Lưu Hướng · 10 Quyển Đủ 5 Mục Lớn & Đề Yếu Càn Long 46)",
+  "title_orig": "Tan Tu Toan Bien (Kham Dinh Tu Kho · Luu Huong · 10 Quyen Du 5 Muc Lon & De Yeu Can Long 46)",
+  "author": "Lưu Hướng",
+  "author_vi": "Lưu Hướng (Tây Hán) biên soạn · Khâm Định Tứ Khố Toàn Thư (Đề Yếu Càn Long 46 & 10 Quyển)",
+  "era_vi": "Tây Hán (Trung Lũy Hiệu Úy) · Bản Khâm Định Tứ Khố Toàn Thư 10 Quyển",
+  "school": "dich_hoc",
+  "subject_id": "kinh_dich",
+  "source_edition": "Tân Tự (Khâm Định Tứ Khố Toàn Thư · Tử Bộ Nho Gia Loại · Đề Yếu + Quyển 1 đến Quyển 10)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Tân Tự của Lưu Hướng trên bản Khâm Định Tứ Khố Toàn Thư (Đề Yếu Càn Long 46 tháng 9 + 10 Quyển gồm Tạp Sự Q.1–5, Thích Xa Q.6, Tiết Sĩ Q.7, Nghĩa Dũng Q.8 và Thiện Mưu Q.9–10): toàn tập đạt 50.882 ký tự trên 2.435 dòng với 48.384 chữ Hán (48.266 thông dụng, 75 A, 40 B, 2 C, 1 F), 0 ô vuông khuyết chữ và 11 vị trí thẻ kỵ húy Tứ Khố (0 ký tự dùng riêng). Khối 10 quyển chính văn dài 50.321 ký tự / 2.402 dòng / 47.874 chữ Hán. Hệ thống hóa biện chứng Lỗ Thi đối lập Mao Thi ở bài Thử Ly (Thái Tử Cấp – Thọ), Tôn Thúc Ngao chôn rắn hai đầu, Phàn Cơ tiến hiền, Kỳ Hề bất tị cừu, Tam nhân thành hổ, Cáo mượn oai hùm, Biển Thước 4 nấc trị bệnh, Tuân Tử Vương giả chi binh, Quách Ngỗi 500 vàng mua xương ngựa, Trâu Dương Ngục Trung Thượng Thư, Tống Cảnh Công dời sao Huỳnh Hoặc 21 năm, 11 bậc Thánh Nhân học thầy, Biện Hòa khóc ngọc, Thích Xa, Hoằng Diễn mổ bụng giấu gan, Hồ Yển bói Kinh Dịch quẻ Đại Hữu biến Khuê, Chúc Chi Vũ, Ngu Khanh tại Trường Bình, Trương Lương Tá Tiền Trứ bẻ 8 điều phong Lục Quốc, Thương Sơn Tứ Hạo và Suy Ân Lệnh của Chủ Phụ Yển. Tủ sách Kinh Dịch & Triết học.",
+  "bytes_utf8": 49915
+}

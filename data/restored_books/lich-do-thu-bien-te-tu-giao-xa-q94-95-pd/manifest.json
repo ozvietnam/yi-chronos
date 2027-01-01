@@ -1,0 +1,25 @@
+{
+  "book_id": "lich-do-thu-bien-te-tu-giao-xa-q94-95-pd",
+  "title_vi": "Đồ Thư Biên Quyển 94–95 (Tế Tự Giao Xã, Lục Thiên – Nhị Chí & Nghi Chú Minh Triều)",
+  "title_orig": "Do Thu Bien Quyen 94-95 (Te Tu Giao Xa, Luc Thien - Nhi Chi & Nghi Chu Minh Trieu)",
+  "author": "Chương Hoàng",
+  "author_vi": "Chương Hoàng (Minh) biên soạn · Khâm Định Tứ Khố Toàn Thư",
+  "era_vi": "Minh (Đồ Thư Biên · Tử Bộ Loại Thư Loại)",
+  "school": "phong_thuy",
+  "subject_id": "lich_phong_thuy",
+  "source_edition": "Đồ Thư Biên (Khâm Định Tứ Khố Toàn Thư · Quyển 94–95 · Tử Bộ Loại Thư Loại)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Đồ Thư Biên Quyển 94–95 của Chương Hoàng trên bản Khâm Định Tứ Khố Toàn Thư: gộp chung đạt 35.517 ký tự (thuần văn bỏ chú 33.679 ký tự) trên 137 dòng với 34.775 chữ Hán (34.606 thông dụng, 86 A, 79 B, 3 C, 1 F), 0 ô vuông khuyết chữ và 57 lần gọi thẻ húy tự Tứ Khố trên 26 mã (0 ký tự vùng riêng). Quyển 94 (Giao Tự Đông Chí, Ngũ Đế Tứ Giao, Lục Thiên Trịnh Huyền đối chiếu Vương Túc – Trần Tường Đạo – Dương Phục, Nam Kinh Đại Tự Điện – Cửu Ca Ngự Chế, chia lại Nhị Giao Gia Tĩnh 9 và Viên Khâu Nghi Chú) dài 23.084 ký tự / 81 dòng / 22.613 chữ Hán; Quyển 95 (Phương Trạch Hạ Chí Bắc Giao, Ế Khảm Nhâm Địa Táng Huyết, Hồi Loan Nhạc Ca 39 khúc, Đồng Nhân Trai Giới 1 thước 5 tấc Đào Khải, Sùng Vu Cầu Mưa, Cao Môi và Kỳ Cốc Tiết Kinh Trập) dài 12.432 ký tự / 56 dòng / 12.162 chữ Hán. Tủ sách Lịch Pháp & Phong Thủy.",
+  "bytes_utf8": 38364
+}

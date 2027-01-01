@@ -1,0 +1,25 @@
+{
+  "book_id": "kinh-dich-can-tu-luc-chu-hy-la-to-khiem-pd",
+  "title_vi": "Cận Tư Lục (Chu Hy · Lã Tổ Khiêm · Trọn 14 Quyển Kèm Tự Dẫn Và Đề Yếu)",
+  "title_orig": "Can Tu Luc (Chu Hy - La To Khiem · Tron 14 Quyen Kem Tu Dan Va De Yeu)",
+  "author": "Chu Hy · Lã Tổ Khiêm",
+  "author_vi": "Chu Hy và Lã Tổ Khiêm biên tập · Trương Bá Hành, Doãn Hội Nhất, Diệp Thái, Giả Thế Tường bình tự · Tứ Khố Tổng Mục đề yếu",
+  "era_vi": "Nam Tống · Thanh (Bản Công Sản)",
+  "school": "dich_hoc",
+  "subject_id": "kinh_dich",
+  "source_edition": "Văn bản công sản Cận Tư Lục (Nguyên tự, Doãn tự, Tiền dẫn, Quyển 1–14, Hậu tự và ba bài Tứ Khố Đề yếu)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ bản công sản Cận Tư Lục của Chu Hy và Lã Tổ Khiêm (18 phần gồm Nguyên tự, Doãn tự, Tiền dẫn, trọn 14 quyển từ Đạo Thể đến Thánh Hiền và Hậu tự – Tứ Khố Đề yếu): chính văn thu gọn đạt 56.764 ký tự (56.765 gồm xuống dòng cuối) trên 678 dòng với 45.336 chữ Hán (45.331 thông dụng, 3 mở rộng A, 2 mở rộng B), 0 ô vuông khuyết chữ; bản kèm chú giải Diệp Thái Tập Giải (chú tiêu đề mục và 6 điều đầu trên 51 điều ở Quyển 1 cùng dòng đếm điều ở Quyển 2–14) đạt 48.328 chữ Hán phần nội dung (48.406 nếu giữ 18 dòng tiêu đề mục). Hệ thống hóa 622 điều tinh hoa Tứ Đại Gia Bắc Tống (Chu Đôn Di, Trình Hạo, Trình Di, Trương Tải) trên Thái Cực, Định Tính Thư, Tây Minh, Cách Vật, Lộ Trình Lục Kinh, Tông Tử Pháp, Phản Biện Dị Đoan và Lịch Sử Truyền Bản. Tủ sách Kinh Dịch & Triết học.",
+  "bytes_utf8": 42251
+}

@@ -1,0 +1,25 @@
+{
+  "book_id": "kinh-dich-duong-tu-phap-ngon-trung-dao-pd",
+  "title_vi": "Pháp Ngôn (Dương Hùng · Trọn 13 Thiên Kèm Lời Tựa)",
+  "title_orig": "Phap Ngon (Duong Hung · Tron 13 Thien Kem Loi Tua)",
+  "author": "Dương Hùng",
+  "author_vi": "Dương Hùng (Tây Hán) trước tác",
+  "era_vi": "Tây Hán",
+  "school": "dich_hoc",
+  "subject_id": "kinh_dich",
+  "source_edition": "Văn bản công sản Pháp Ngôn (Tựa cùng 13 thiên Học Hành đến Hiếu Chí)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ bản công sản Pháp Ngôn của Dương Hùng đời Tây Hán (gồm bài Tựa Pháp Ngôn Tự ở đầu cùng trọn 13 thiên từ Học Hành đệ nhất tới Hiếu Chí đệ thập tam): 20.297 ký tự (20.298 gồm xuống dòng cuối) trải trên 350 dòng với 14.535 chữ Hán (14.522 chữ thông dụng chuẩn, 5 mở rộng A và 8 mở rộng B), 0 ô vuông khuyết chữ, 0 ký hiệu ghép chữ khuyết và 0 tiểu chú ngoại lai. Hệ thống hóa thuyết Tâm tức Thần, Tánh thiện ác hỗn hợp, Ngôn tâm thanh – Thư tâm họa, phê bình Lệ dĩ Tắc – Lệ dĩ Dâm, ủng hộ vũ trụ luận Hỗn Thiên của Hạ Hoành và chuẩn mực Trung Đạo Ngũ Kinh. Tủ sách Kinh Dịch & Triết học.",
+  "bytes_utf8": 33631
+}
