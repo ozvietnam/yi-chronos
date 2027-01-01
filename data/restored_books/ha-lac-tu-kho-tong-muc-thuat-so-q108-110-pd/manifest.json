@@ -1,0 +1,23 @@
+{
+  "book_id": "ha-lac-tu-kho-tong-muc-thuat-so-q108-110-pd",
+  "title_vi": "Tứ Khố Toàn Thư Tổng Mục (Quyển 108 & 110 · Toán Học Hoàng Cực & Án Chính Dịch)",
+  "author_vi": "Kỷ Quân, Lục Tích Hùng, Tôn Sĩ Nghị (tổng soạn đời Thanh Càn Long)",
+  "era_vi": "Thanh (Càn Long, thế kỷ XVIII)",
+  "school": "ha_lac",
+  "subject_id": "ha_lac_hoang_cuc",
+  "source_edition": "Khâm Định Tứ Khố Toàn Thư Tổng Mục, Tử bộ, Thuật số loại 1 (Q.108) và Tồn mục 1 (Q.110) (2 tệp)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán thư mục học từ Tứ Khố Toàn Thư Tổng Mục Q.108 & Q.110 (2 tệp nguồn sau cắt thật dòng bản quyền và 34 ký tự độ rộng bằng không: 22.789 ký tự / 1.209 dòng / 21.394 chữ Hán thuộc bộ CJK chuẩn và mở rộng A–G, đúng 20 mã chữ hiếm qua 3 bộ mở rộng A/B/F gồm 27C3C x72 và 22471): Thái Huyền mất Chương cú 9 quyển, Hoàng Cực Kinh Thế theo phả Trần Đoàn — Thiệu Tử (35x), đảo Nội — Ngoại thiên Hồng Phạm, 10 quyển chêm sau Khai Nguyên Chiêm Kinh, và vụ án Chu Hy vạch mặt Đới Sư Dũ ngụy tác Chính Dịch tâm pháp. Kho PD ha_lac_hoang_cuc.",
+  "bytes_utf8": 21503
+}

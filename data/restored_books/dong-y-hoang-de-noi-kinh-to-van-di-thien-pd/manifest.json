@@ -1,0 +1,25 @@
+{
+  "book_id": "dong-y-hoang-de-noi-kinh-to-van-di-thien-pd",
+  "title_vi": "Hoàng Đế Nội Kinh Tố Vấn Di Thiên (Thích Pháp Luận & Bản Bệnh Luận · Tứ Khố)",
+  "title_orig": "Hoàng Đế Nội Kinh Tố Vấn Di Thiên (Thích Pháp Luận 72 · Bản Bệnh Luận 73, Tứ Khố bản)",
+  "author": "Khuyết danh (phụ lục Bắc Tống 1099 · thẩm định Tứ Khố 1779)",
+  "author_vi": "Lưu Ôn Thư phụ biên (1099); Kỷ Quân và các tổng toản Tứ Khố giám định (1779)",
+  "era_vi": "Bắc Tống (kèm Vận Khí Luận Áo 1099) · Tứ Khố Càn Long 44 (1779)",
+  "school": "dong_y_van_khi",
+  "subject_id": "kinh_dich",
+  "source_edition": "Khâm Định Tứ Khố Toàn Thư, Tử bộ 5, Y gia loại — bản công sản phụ lục Hoàng Đế Nội Kinh Tố Vấn Di Thiên",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Hoàng Đế Nội Kinh Tố Vấn Di Thiên (Thích Pháp Luận 72 và Bản Bệnh Luận 73, kèm Vận Khí Luận Áo trong Tứ Khố Toàn Thư; đã cắt chân trang công sản và 162 ký tự độ rộng bằng không): 20.454 ký tự / 1.611 dòng (1.278 dòng có chữ) / 18.839 chữ Hán thuộc bộ CJK chuẩn và mở rộng A–G, đúng 22 mã hiếm trải 5 vùng A/B/D/E/F (gồm 2B74A vùng D, 2BBE0 vùng E, 2D9C2 vùng F x12). Hệ thống hóa Thiên Nguyên Cửu Trất, Cương Nhu Nhị Can Thất Thủ thành Ngũ Dịch – Ngũ Lệ, Tam Hư, Chính khí tồn nội và thẩm định văn bản học thời Càn Long. Kho PD kinh_dich / dong_y_van_khi.",
+  "bytes_utf8": 26175
+}

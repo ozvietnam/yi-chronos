@@ -1,0 +1,25 @@
+{
+  "book_id": "kinh-dich-luc-to-phap-bao-dan-kinh-thich-bao-ban-pd",
+  "title_vi": "Lục Tổ Đại Sư Pháp Bảo Đàn Kinh (Pháp Hải Tập Lục · Đức Dị Tự & Thích Bảo Bạt Bản)",
+  "title_orig": "Luc To Dai Su Phap Bao Dan Kinh (Phap Hai Tap Luc · Duc Di Tu & Thich Bao Bat Ban)",
+  "author": "Lục Tổ Huệ Năng · Pháp Hải tập · Đức Dị tự · Thích Bảo bạt (Đường – Nguyên)",
+  "author_vi": "Lục Tổ Huệ Năng (Đường) thuyết · Pháp Hải tập lục · Cổ Quân Đức Dị tự (Chí Nguyên Canh Dần) · Nam Hải Thích Bảo bạt (Chí Nguyên Tân Mão)",
+  "era_vi": "Đường – Nguyên (Bản cổ Pháp Bảo Đàn Kinh 10 phẩm)",
+  "school": "dich_hoc",
+  "subject_id": "kinh_dich",
+  "source_edition": "Văn bản công sản Lục Tổ Đại Sư Pháp Bảo Đàn Kinh (Lược Tự, Đàn Kinh Tự 1290, 10 phẩm Hành Do đến Phó Chúc, Phụ Lục Lệnh Thao và Bạt của Thích Bảo Chí Nguyên Tân Mão)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Lục Tổ Đại Sư Pháp Bảo Đàn Kinh gồm đủ 2 bài tựa (Lược Tự và Đàn Kinh Tự năm Chí Nguyên 27 Canh Dần của Đức Dị), trọn 10 phẩm (Hành Do, Bát Nhã, Nghi Vấn, Định Huệ, Tọa Thiền, Sám Hối, Cơ Duyên, Đốn Tiệm, Hộ Pháp, Phó Chúc), Phụ Lục của sa môn thủ tháp Lệnh Thao và bài Bạt năm Chí Nguyên Tân Mão của Nam Hải Thích Bảo: 27.738 ký tự trên 643 dòng với 21.873 chữ Hán thông dụng, bảo toàn 0 ô vuông khuyết chữ, 1 chú ghép chữ cổ tại tôn hiệu Tổ thứ tư Ưu Ba Cúc Đa trong Phẩm X và 1 ngoặc nhọn Vô Tướng Tụng trong Phẩm II. Cung cấp nguyên điển Bất Nhị, Định Huệ nhất thể, Vô Niệm – Vô Tướng – Vô Trụ và Tam Khoa – 36 Đối Pháp Trung Đạo phá hai biên phục vụ tủ sách Kinh Dịch & Triết Học.",
+  "bytes_utf8": 41166
+}

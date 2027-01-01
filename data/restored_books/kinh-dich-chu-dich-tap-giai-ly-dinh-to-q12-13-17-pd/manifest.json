@@ -1,0 +1,25 @@
+{
+  "book_id": "kinh-dich-chu-dich-tap-giai-ly-dinh-to-q12-13-17-pd",
+  "title_vi": "Chu Dịch Tập Giải (Lý Đỉnh Tộ · Quyển 12, 13 và 17 · Thủy Hỏa Ký Tế)",
+  "title_orig": "Chu Dịch Tập Giải Quyển 12, 13, 17 (Khâm Định Tứ Khố Toàn Thư bản)",
+  "author": "Lý Đỉnh Tộ (Đường)",
+  "author_vi": "Lý Đỉnh Tộ (Bí Thư Tỉnh Trứ Tác Lang đời Đường, tổng tập 35 gia Hán – Đường)",
+  "era_vi": "Đường (sau Thiên Bảo 742–756) · hiệu đính Tứ Khố Càn Long 45 (1780)",
+  "school": "kinh_dich",
+  "subject_id": "kinh_dich",
+  "source_edition": "Khâm Định Tứ Khố Toàn Thư, Kinh bộ 1, Dịch loại — 6 văn bản (Đề yếu, Nguyên tự, Tự, Q.12, Q.13, Q.17)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Chu Dịch Tập Giải Q.12, 13 và 17 của Lý Đỉnh Tộ trên 6 văn bản Tứ Khố (cắt chân trang công sản và 63 ký tự độ rộng bằng không [2+2+1+16+15+27]): 27.312 ký tự / 1.967 dòng (1.901 dòng có chữ) / 25.211 chữ Hán thuộc bộ CJK chuẩn và mở rộng A–G, đúng 13 mã hiếm qua 3 vùng A/B/D (gồm 2B74A vùng D và 248E5 x24). Bảo lưu chú giải Hán Dịch 35 gia (Ngu Phiên 238 lượt, Tuân Sảng 58, Thôi Cảnh 54, Hàn Khang Bá 36, Khổng Dĩnh Đạt 29, Can Bảo 18, Hầu Quả 18) giải mã Thủy Hỏa Ký Tế & Vị Tế. Kho PD kinh_dich.",
+  "bytes_utf8": 31657
+}

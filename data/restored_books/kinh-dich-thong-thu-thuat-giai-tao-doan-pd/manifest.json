@@ -1,0 +1,25 @@
+{
+  "book_id": "kinh-dich-thong-thu-thuat-giai-tao-doan-pd",
+  "title_vi": "Thông Thư Thuật Giải (Tào Đoan · Khâm Định Tứ Khố Toàn Thư)",
+  "title_orig": "Thong Thu Thuat Giai (Tao Doan · Tu Kho Toan Thu)",
+  "author": "Tào Đoan (Minh) · Chu Tử (Tống) · Tôn Kỳ Phùng tựa/bạt",
+  "author_vi": "Tào Đoan (Minh) thuật giải · Tôn Kỳ Phùng (Thanh) tựa/bạt",
+  "era_vi": "Tống – Minh – Thanh (Khâm Định Tứ Khố Toàn Thư)",
+  "school": "dich_hoc",
+  "subject_id": "kinh_dich",
+  "source_edition": "Văn bản công sản Khâm Định Tứ Khố Toàn Thư — Thông Thư Thuật Giải 2 quyển 40 chương kèm Tổng Luận & Hậu Lục",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Thông Thư Thuật Giải (2 quyển, 40 chương Chu Tử Thông Thư do Tào Đoan trước tác, bản Khâm Định Tứ Khố Toàn Thư dâng tiến năm Càn Long thứ 42 kèm Đề Yếu, Tự & Bạt của Tôn Kỳ Phùng, Thông Thư Tổng Luận và Thông Thư Hậu Lục): 24.704 ký tự trên 1.669 dòng với 22.868 chữ Hán (22.781 chữ thông dụng cộng 74 chữ vùng hiếm thứ nhất, 6 chữ vùng hiếm thứ hai và 7 chữ vùng hiếm mở rộng sâu hơn), 0 ô vuông khuyết chữ và giữ nguyên 7 vị trí ghi chú khuyết tự tại Chương 28 Văn Từ. Hệ thống hóa Thái Cực – Thành – Thần – Kỷ – Vô Dục – Trung Hòa – Cương Nhu Ngũ Thường và Lý Nhất Phân Thù. Tủ sách Kinh Dịch & Triết Học.",
+  "bytes_utf8": 43521
+}

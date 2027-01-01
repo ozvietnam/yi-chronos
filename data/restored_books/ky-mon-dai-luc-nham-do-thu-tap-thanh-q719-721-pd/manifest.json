@@ -1,0 +1,23 @@
+{
+  "book_id": "ky-mon-dai-luc-nham-do-thu-tap-thanh-q719-721-pd",
+  "title_vi": "Cổ Kim Đồ Thư Tập Thành (Quyển 719–721 · Chỉ Chưởng Phú, Quân Trướng & Tất Pháp Phú)",
+  "author_vi": "Trần Mộng Lỗi và ban biên soạn (đời Thanh Khang Hy; dẫn Lăng Phạm Nhân đời Tống)",
+  "era_vi": "Thanh (Khang Hy — Ung Chính; chứa dấu ấn chú giải Nam Tống trong Tất Pháp phú)",
+  "school": "dai_luc_nham",
+  "subject_id": "ky_mon_thai_at",
+  "source_edition": "Khâm Định Cổ Kim Đồ Thư Tập Thành, Bác vật vựng biên, Nghệ thuật điển, Q.719–Q.721 (3 tệp)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán định lượng từ Cổ Kim Đồ Thư Tập Thành Q.719–Q.721 (3 tệp nguồn sau cắt thật dòng bản quyền và 30 ký tự độ rộng bằng không: 46.412 ký tự / 2.425 dòng / 36.213 chữ Hán thuộc bộ CJK chuẩn và mở rộng A–G, đúng 1 mã chữ hiếm mở rộng A 3FAE): Chỉ Chưởng phú (Q.719), Quân Trướng phú và Binh Trướng Câu Nguyên (Q.720), và Tất Pháp phú thượng (Q.721) với 7 cách cục nền tảng cùng dấu ấn lịch sử Kim nghị hòa lừa Tống và 41 lần kiêng húy Nguyên Vũ. Kho PD ky_mon_thai_at.",
+  "bytes_utf8": 21082
+}

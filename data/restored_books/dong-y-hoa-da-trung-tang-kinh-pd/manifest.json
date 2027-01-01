@@ -1,0 +1,25 @@
+{
+  "book_id": "dong-y-hoa-da-trung-tang-kinh-pd",
+  "title_vi": "Hoa Thị Trung Tạng Kinh (Bản Tôn Tinh Diễn · Tạng Phủ Hư Thực Hàn Nhiệt & Sáu Mươi Cổ Phương)",
+  "title_orig": "Hoa Thị Trung Tạng Kinh Quyển Thượng Trung Hạ (Bình Tân Quán bản 1808)",
+  "author": "Khuyết danh (truyền Hoa Đà · Tôn Tinh Diễn hiệu đính Thanh 1808)",
+  "author_vi": "Tương truyền danh y Hoa Đà (Nguyên Hóa) thời Hán Ngụy; Tôn Tinh Diễn đối chiếu bản thủ sao Triệu Mạnh Phủ với bản sao thời Nguyên họ Chu (cũng gọi sách họ Triệu) và bản họ Lục tại Bình Tân Quán (Gia Khánh 13, 1808)",
+  "era_vi": "Truyền thống Lục Triều (khảo chứng qua Tùy Chí) · Bình Tân Quán Gia Khánh 13 (1808)",
+  "school": "dong_y_van_khi",
+  "subject_id": "kinh_dich",
+  "source_edition": "Hoa Thị Trung Tạng Kinh gồm Lời Tựa Tôn Tinh Diễn (1808) và Quyển Thượng, Trung, Hạ (60 cổ phương kèm 8 phương trị Đinh bổ di từ bản họ Lục)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Hoa Thị Trung Tạng Kinh trên bản sạch hoàn chỉnh: 29.720 ký tự / 573 dòng / 23.858 chữ Hán thuộc bộ CJK chuẩn và mở rộng A–G (1 mã hiếm vùng A là 441C). Trình bày Khảm – Ly điều hòa Âm Dương, Thủy Pháp Lục cho Lục Phủ, Hỏa Pháp Ngũ cho Ngũ Tạng, 11 thiên Ngũ Tạng Lục Phủ Hư Thực Hàn Nhiệt (gồm Đởm – Huyền Thủy, Thập Thủy, Bát Lâm), 17 phép trị giao thác dễ dẫn tử kỳ và 60 phương Hoàn · Tán mở đầu bằng Vạn Ứng Hoàn 40 vị. Kho PD kinh_dich / dong_y_van_khi.",
+  "bytes_utf8": 27026
+}

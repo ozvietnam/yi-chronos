@@ -1,0 +1,23 @@
+{
+  "book_id": "bat-tu-tu-kho-toan-thu-tong-muc-thuat-so-q109-111-pd",
+  "title_vi": "Tứ Khố Toàn Thư Tổng Mục (Quyển 109 & 111 · Thư Mục Thuật Số, Bát Tự & Tam Thức)",
+  "author_vi": "Kỷ Quân, Lục Tích Hùng, Tôn Sĩ Nghị (tổng soạn đời Thanh Càn Long)",
+  "era_vi": "Thanh (Càn Long, thế kỷ XVIII)",
+  "school": "bat_tu",
+  "subject_id": "bat_tu",
+  "source_edition": "Khâm Định Tứ Khố Toàn Thư Tổng Mục, Tử bộ, Thuật số loại 2 (Q.109) và Tồn mục 2 (Q.111) (2 tệp)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán thư mục học từ Tứ Khố Toàn Thư Tổng Mục Q.109 & Q.111 (2 tệp nguồn sau cắt thật dòng bản quyền và 53 ký tự độ rộng bằng không: 35.442 ký tự / 1.879 dòng / 33.271 chữ Hán thuộc bộ CJK chuẩn và mở rộng A–G, đúng 33 mã chữ hiếm qua 6 bộ mở rộng A–F): phân tách Chính biên và Tồn mục, phát hiện đúp lỗi Minh sử ở Tam mệnh thông hội (Vạn Dân Dục / Hội thông) và bát tự chêm sau, Lý Hư Trung tam trụ theo bia Hàn Dũ, mốc 1034 trong Thái Ất kim kính thức kinh, và chứng cứ Lạc Thư vốn là chữ viết thời Hán. Kho PD bat_tu.",
+  "bytes_utf8": 20381
+}

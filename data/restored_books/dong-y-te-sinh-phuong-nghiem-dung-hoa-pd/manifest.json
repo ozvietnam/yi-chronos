@@ -1,0 +1,23 @@
+{
+  "book_id": "dong-y-te-sinh-phuong-nghiem-dung-hoa-pd",
+  "title_vi": "Tế Sinh Phương (Tứ Khố Toàn Thư — 8 Quyển · Quy Tỳ Thang & Thận Khí Hoàn)",
+  "author_vi": "Nghiêm Dụng Hòa (tự Tử Lễ, cuối đời Nam Tống)",
+  "era_vi": "Nam Tống (phục dựng từ Vĩnh Lạc Đại Điển năm Càn Long 46 — 1781)",
+  "school": "dong_y_van_khi",
+  "subject_id": "kinh_dich",
+  "source_edition": "Khâm Định Tứ Khố Toàn Thư (Văn Uyên Các), Tử bộ 5, Y gia loại, trọn 11 tệp nguồn",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có cảnh báo an toàn y tế hiện đại từ Tế Sinh Phương (Văn Uyên Các Tứ Khố Toàn Thư, 11 tệp nguồn sau cắt thật dòng bản quyền: 45.061 ký tự / 3.019 dòng / 38.313 chữ Hán thuộc bộ CJK chuẩn và mở rộng A–G, đúng 54 mã chữ hiếm qua 5 bộ mở rộng A/B/D/E/F): giữ trọn Nguyên tự Y giả ý dã, Đề yếu 1781 (80 luận 400 phương gốc, Vĩnh Lạc Đại Điển phục dựng 56 luận hơn 240 phương), nguyên bản Quy Tỳ Thang 8 vị + gừng táo cùng hai bài Gia Giảm Thận Khí Hoàn (Q.1) và Gia Vị Thận Khí Hoàn (Q.4, đủ Xa tiền tử và Xuyên ngưu tất). Kho PD dong_y_van_khi (subject_id=kinh_dich).",
+  "bytes_utf8": 20993
+}

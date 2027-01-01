@@ -1,0 +1,25 @@
+{
+  "book_id": "dong-y-chan-gia-xu-yeu-hoat-ba-nhan-pd",
+  "title_vi": "Chẩn Gia Xu Yếu (Hoạt Thọ · Lục Mạch Đề Cương & Phụ Lục Trình Quan Tuyền)",
+  "title_orig": "Chan Gia Xu Yeu (Nguyen Hoat Tho 1359 · Trinh Quan Tuyen phu luc Chu Mach Dieu Bien & Tri Mach Tong Luan)",
+  "author": "Hoạt Thọ (Nguyên 1359)",
+  "author_vi": "Hoạt Thọ (tác giả Chẩn Gia Xu Yếu thời Nguyên 1359; kèm Phụ lục trích từ Y Thuật của Trình Quan Tuyền tổng hợp Trương Cảnh Nhạc và Lý Sĩ Tài)",
+  "era_vi": "Nguyên mạt (1359) · Phụ lục Trình Quan Tuyền (Y Thuật)",
+  "school": "dong_y_van_khi",
+  "subject_id": "kinh_dich",
+  "source_edition": "Văn bản công sản trọn bộ Tựa, chính văn Chẩn Gia Xu Yếu và Phụ lục Chư Mạch Điều Biện · Trì Mạch Tổng Luận",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Chẩn Gia Xu Yếu của Hoạt Thọ trên văn bản sạch công sản: 13.422 ký tự / 126 dòng / 10.844 chữ Hán chuẩn CJK (0 chữ mở rộng hiếm). Xây dựng hệ Lục Mạch Đề Cương (Phù Trầm Trì Sác Hoạt Sáp), 30 đầu mục mạch Âm Dương Loại Thành, Phụ nhân mạch pháp, Tiểu nhi Hổ Khẩu Tam Quan, Chẩn gia tông pháp 6 cặp và Phụ lục trích từ Y Thuật Trình Quan Tuyền – Lý Sĩ Tài (24 mạch cổ Nội Kinh – Trọng Cảnh & xét Xích phu). Tủ sách kinh_dich / dong_y_van_khi.",
+  "bytes_utf8": 29510
+}

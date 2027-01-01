@@ -1,0 +1,25 @@
+{
+  "book_id": "lich-do-thu-bien-tay-bien-va-noi-di-q47-48-pd",
+  "title_vi": "Đồ Thư Biên Quyển 47–48 (Tây Biên Diên · Ninh · Cố · Cam & Nội Di Thổ Ty Tứ Xuyên · Vân Nam · Quý Châu)",
+  "title_orig": "Do Thu Bien Quyen 47-48 (Chuong Hoang · Tay Bien Dien Tuy Ninh Ha Co Nguyen Cam Tuc & Noi Di Tho Ty)",
+  "author": "Chương Hoàng (Minh, Tứ Khố Toàn Thư)",
+  "author_vi": "Chương Hoàng (tự Bổn Thanh, 1527–1608 · bản Khâm Định Tứ Khố Toàn Thư)",
+  "era_vi": "Minh (Khâm Định Tứ Khố Toàn Thư)",
+  "school": "phong_thuy",
+  "subject_id": "lich_phong_thuy",
+  "source_edition": "Văn bản công sản Khâm Định Tứ Khố Toàn Thư — Đồ Thư Biên Quyển 47 và Quyển 48",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Đồ Thư Biên Quyển 47–48 của Chương Hoàng trên văn bản sạch Tứ Khố Toàn Thư: 41.516 ký tự (Q.47 26.922 + Q.48 14.593) / 270 dòng / 40.462 chữ Hán thông dụng cộng 171 chữ mở rộng vùng hiếm thứ nhất, 14 lượt chữ mở rộng vùng hiếm thứ hai và 30 cặp ngoặc tiểu chú nguyên bản. Bao quát trọn bốn trấn Tây Biên (Diên Tuy 1.534 dặm của Tăng Tiển và Du Lâm của Dư Tử Tuấn, Ninh Hạ tứ trọng tuyến Lưu Thiên Hòa, Cố Nguyên, Cam Túc Ngũ Lương – Cáp Mật – Tây Sự Họa Dư – Cửu Biên Thống Luận) và mạng lưới Thổ Ty Nội Di tại Tứ Xuyên (Bá Châu – Khải Lý, Tùng Phan – Duy Châu), Vân Nam (Mạnh Mật, Mạnh Dưỡng, Bát Bách Tức Phụ) và Quý Châu (La Thi Quỷ Quốc, hai bức thư Long Trường của Vương Dương Minh khuyên An Quý Vinh). Tủ sách Lịch Pháp – Phong Thủy Địa Lý.",
+  "bytes_utf8": 30722
+}

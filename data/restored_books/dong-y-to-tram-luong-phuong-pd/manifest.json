@@ -1,0 +1,23 @@
+{
+  "book_id": "dong-y-to-tram-luong-phuong-pd",
+  "title_vi": "Tô Thẩm Lương Phương (Tứ Khố Toàn Thư — 8 Quyển · Y Lý Thực Nghiệm Bắc Tống)",
+  "author_vi": "Thẩm Quát (soạn gốc Lương phương), phụ lục y thuyết Tô Thức (Đông Pha)",
+  "era_vi": "Bắc Tống (phục dựng từ Vĩnh Lạc Đại Điển năm Càn Long 49 — 1784)",
+  "school": "dong_y_van_khi",
+  "subject_id": "kinh_dich",
+  "source_edition": "Khâm Định Tứ Khố Toàn Thư (Văn Uyên Các), Tử bộ 5, Y gia loại, trọn 11 tệp nguồn",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có cảnh báo an toàn dược lý hiện đại từ Tô Thẩm Lương Phương (Văn Uyên Các Tứ Khố Toàn Thư, 11 tệp nguồn sau cắt thật dòng bản quyền: 36.970 ký tự / 2.652 dòng / 32.479 chữ Hán thuộc bộ CJK chuẩn và mở rộng A–G, đúng 43 mã chữ hiếm trải khắp 6 bộ mở rộng A–F): giữ trọn Nguyên tự Trị bệnh hữu ngũ nan của Thẩm Quát (hóa học Hg+S, dị ứng cá thể), Đề yếu 1784 (phục dựng từ Vĩnh Lạc Đại Điển, lỗi khắc Tô Thẩm lương pháp), 8 quyển phương thư (Thánh tán tử, Tiểu sài hồ thang, Vân mẫu cao). Kho PD dong_y_van_khi (subject_id=kinh_dich).",
+  "bytes_utf8": 21259
+}

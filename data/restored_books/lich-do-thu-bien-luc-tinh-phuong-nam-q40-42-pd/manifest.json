@@ -1,0 +1,25 @@
+{
+  "book_id": "lich-do-thu-bien-luc-tinh-phuong-nam-q40-42-pd",
+  "title_vi": "Đồ Thư Biên Quyển 40–42 (Tứ Xuyên · Phúc Kiến · Quảng Tây · Quảng Đông · Vân Nam · Quý Châu)",
+  "title_orig": "Do Thu Bien Quyen 40-42 (Chuong Hoang · Tu Xuyen Phuc Kien Luong Quang Van Quy Do Tu)",
+  "author": "Chương Hoàng (Minh Vạn Lịch)",
+  "author_vi": "Chương Hoàng (1527–1608, soạn giả Đồ Thư Biên · bản Khâm Định Tứ Khố Toàn Thư)",
+  "era_vi": "Minh Vạn Lịch (Khâm Định Tứ Khố Toàn Thư)",
+  "school": "phong_thuy",
+  "subject_id": "lich_phong_thuy",
+  "source_edition": "Văn bản công sản Khâm Định Tứ Khố Toàn Thư — Đồ Thư Biên Quyển 40, Quyển 41 và Quyển 42",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Đồ Thư Biên Quyển 40, 41 và 42 của Chương Hoàng trên nguồn Tứ Khố Toàn Thư sạch: 37.400 ký tự (Q.40 18.775 + Q.41 5.329 + Q.42 13.294) / 234 dòng / 35.404 chữ Hán gồm chữ mở rộng Ext-B 248E5 (1 lượt) và 2239E (3 lượt) cùng 869 cặp ngoặc tiểu chú nguyên bản (lược sạch 111 thẻ chữ khuyết ảnh và bảo toàn niên hiệu). Hoàn tất trọn vẹn 6 tỉnh phương Nam và Tây Nam gồm Tứ Xuyên, Phúc Kiến, Quảng Tây, Quảng Đông, Vân Nam và Quý Châu. Tủ sách lich_phong_thuy / phong_thuy.",
+  "bytes_utf8": 36825
+}

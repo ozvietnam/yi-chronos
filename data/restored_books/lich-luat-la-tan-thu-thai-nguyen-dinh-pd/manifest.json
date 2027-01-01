@@ -1,0 +1,23 @@
+{
+  "book_id": "lich-luat-la-tan-thu-thai-nguyen-dinh-pd",
+  "title_vi": "Luật Lữ Tân Thư (Tứ Khố Toàn Thư — 2 Quyển · 12 Luật, 60 Điều & Hậu Khí)",
+  "author_vi": "Thái Nguyên Định (tự Quý Thông, đời Nam Tống)",
+  "era_vi": "Nam Tống (hiệu đính trong Văn Uyên Các Tứ Khố Toàn Thư, Kinh bộ Cửu, Nhạc loại)",
+  "school": "lich_phong_thuy",
+  "subject_id": "lich_phong_thuy",
+  "source_edition": "Khâm Định Tứ Khố Toàn Thư (Văn Uyên Các), Kinh bộ 9, Nhạc loại, trọn 4 tệp nguồn",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán toán học và vật lý từ Luật Lữ Tân Thư (Văn Uyên Các Tứ Khố Toàn Thư, 4 tệp nguồn sau cắt thật dòng bản quyền: 32.498 ký tự / 1.866 dòng / 29.514 chữ Hán thuộc bộ CJK chuẩn và mở rộng A–G, đúng 15 mã chữ hiếm gồm 10 mở rộng A và 5 mở rộng B): Q.1 Bản nguyên 13 thiên (Hoàng Chung 177.147, Tam phân tổn ích, Biến luật, 84 thanh, 60 điều, Hậu khí, Thẩm độ, Gia lượng, Cẩn quyền hành), Q.2 Chứng biện 10 thiên, và Đề yếu Càn Long 46 (1781) phản biện thẳng thuyết hậu khí, đồng hộc Lưu Hâm và tỷ lệ Pi = 3. Kho PD lich_phong_thuy.",
+  "bytes_utf8": 21146
+}

@@ -1,0 +1,23 @@
+{
+  "book_id": "ha-lac-co-tam-phan-bien-nguy-pd",
+  "title_vi": "Cổ Tam Phần (Hồ Sơ Biện Ngụy Bắc Tống · Sơn, Khí, Hình Phần)",
+  "author_vi": "Khuyết danh (ngụy thư Bắc Tống; Tứ Khố dẫn thuyết Trương Thương Anh và Mao Tiệm)",
+  "era_vi": "Bắc Tống (Tự đề năm Nguyên Phong thứ 7 — 1084 CN; xếp Tồn mục Tứ Khố)",
+  "school": "ha_lac",
+  "subject_id": "ha_lac_hoang_cuc",
+  "source_edition": "Khâm Định Tứ Khố Toàn Thư (Tồn mục Dịch loại) kết hợp bản lưu trữ công khai Cổ Tam Phần (1 tệp)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Chuyên đề biện ngụy 10 trang chuẩn Việt hóa từ Cổ Tam Phần (1 tệp nguồn sau cắt thật dòng bản quyền: 7.525 ký tự / 257 dòng / 5.758 chữ Hán thuộc bộ CJK chuẩn và mở rộng A–G, 0 mã chữ hiếm): phân tích phán quyết Tồn mục của Tứ Khố Toàn Thư, đối chiếu Tiều Công Vũ — Trần Chấn Tôn — Lưu Hy — Trịnh Tiều, giải phẫu 3 ma trận 8x8 Sơn/Khí/Hình phần, dấu vết niên đại ngược 404 bệnh Phật giáo và kiểm toán 5 nhóm lỗi chuyển mã (gồm lặp sơn vân thay xuyên vân lưu chướng). Kho PD ha_lac_hoang_cuc.",
+  "bytes_utf8": 32121
+}

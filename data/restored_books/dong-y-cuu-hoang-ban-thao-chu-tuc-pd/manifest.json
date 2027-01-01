@@ -1,0 +1,23 @@
+{
+  "book_id": "dong-y-cuu-hoang-ban-thao-chu-tuc-pd",
+  "title_vi": "Cứu Hoang Bản Thảo (Tứ Khố Toàn Thư — 8 Quyển · 414 Loài Thực Vật Cứu Đói 1406)",
+  "author_vi": "Chu Định Vương Chu Túc (đầu đời Minh, phong tại Khai Phong)",
+  "era_vi": "Minh (Nguyên tự Vĩnh Lạc 4 — 1406; Đề yếu Càn Long 43 — 1778)",
+  "school": "dong_y_van_khi",
+  "subject_id": "kinh_dich",
+  "source_edition": "Khâm Định Tứ Khố Toàn Thư (Văn Uyên Các), Tử bộ 4, Nông gia loại, trọn 11 tệp nguồn",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có cảnh báo an toàn thực vật học hiện đại từ Cứu Hoang Bản Thảo (Văn Uyên Các Tứ Khố Toàn Thư, 11 tệp nguồn sau cắt thật dòng bản quyền: 48.546 ký tự / 3.777 dòng / 43.638 chữ Hán thuộc bộ CJK chuẩn và mở rộng A–G, đúng 50 mã chữ hiếm qua 5 bộ mở rộng A/B/D/E/F): 414 loài cây ăn được khi mất mùa (245 Thảo, 80 Mộc, 20 Mễ cốc, 23 Quả, 46 Thái = 138 cũ + 276 mới), Nguyên tự Biện Đồng (1406), Đề yếu (1778) đính chính lỗi Chu Hiến Vương cho Lý Thời Trân và 1.169 lượt kỹ thuật chế biến. Kho PD dong_y_van_khi (subject_id=kinh_dich).",
+  "bytes_utf8": 21102
+}

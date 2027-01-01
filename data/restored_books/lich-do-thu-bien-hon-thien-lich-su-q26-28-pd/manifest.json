@@ -1,0 +1,23 @@
+{
+  "book_id": "lich-do-thu-bien-hon-thien-lich-su-q26-28-pd",
+  "title_vi": "Đồ Thư Biên (Tứ Khố Toàn Thư — Quyển 26–28 · Hồn Thiên Nghi, Sử Lịch Lưỡng Hán & Đại Khí Cử Địa)",
+  "author_vi": "Chương Hoàng (tự Bản Thanh, đời Minh)",
+  "era_vi": "Minh (Tứ Khố 1781; biên khảo khí cụ và sử lịch từ Hán Vũ Đế 104 TCN tới Đường Khai Nguyên)",
+  "school": "lich_phong_thuy",
+  "subject_id": "lich_phong_thuy",
+  "source_edition": "Khâm Định Tứ Khố Toàn Thư (Văn Uyên Các), Tử bộ, Loại thư loại, Q.26–Q.28 (3 tệp)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán thiên văn hiện đại từ Đồ Thư Biên Q.26–Q.28 (Văn Uyên Các Tứ Khố Toàn Thư, 3 tệp nguồn sau cắt thật dòng bản quyền: 48.318 ký tự / 669 dòng / 47.098 chữ Hán thuộc bộ CJK chuẩn và mở rộng A–G, đúng 32 mã chữ hiếm qua 5 bộ mở rộng A/B/C/D/F): Hồn thiên nghi ba tầng Lục hợp — Tam thần — Tứ du (4 chỗ dùng cổ văn tỷ vi nghĩa là ví làm / mô phỏng làm), Thái Sơ lịch 29 43/81 ngày và thi thực nghiệm 11 trường phái suốt 6 năm, chuỗi 10 phát minh thiên văn từ Lưu Hồng đến Nhất Hành, và Tố Vấn đại khí cử địa. Kho PD lich_phong_thuy.",
+  "bytes_utf8": 20837
+}

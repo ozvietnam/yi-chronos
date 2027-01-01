@@ -1,0 +1,25 @@
+{
+  "book_id": "lich-do-thu-bien-cuu-bien-lieu-ke-q43-44-pd",
+  "title_vi": "Đồ Thư Biên Quyển 43–44 (Cửu Biên Tổng Tự · Liêu Đông · Sơn Hải Quan · Kế Trấn)",
+  "title_orig": "Do Thu Bien Quyen 43-44 (Chuong Hoang · Cuu Bien Tong Tu · Lieu Dong Ke Tran)",
+  "author": "Chương Hoàng (Minh Vạn Lịch)",
+  "author_vi": "Chương Hoàng (1527–1608, soạn giả Đồ Thư Biên · bản Khâm Định Tứ Khố Toàn Thư)",
+  "era_vi": "Minh Vạn Lịch (Khâm Định Tứ Khố Toàn Thư)",
+  "school": "phong_thuy",
+  "subject_id": "lich_phong_thuy",
+  "source_edition": "Văn bản công sản Khâm Định Tứ Khố Toàn Thư — Đồ Thư Biên Quyển 43 và Quyển 44",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Đồ Thư Biên Quyển 43 và Quyển 44 của Chương Hoàng trên nguồn Tứ Khố Toàn Thư sạch: 30.573 ký tự (Q.43 20.507 + Q.44 10.065) / 81 dòng / 30.383 chữ Hán BMP và mở rộng hiếm cùng 21 cặp ngoặc tiểu chú nguyên bản và đầy đủ niên hiệu. Bao quát Cửu Biên Tổng Tự, Trường Thành Biện, Mục Thị Đáp Vấn, Liêu Đông Trấn, Hải Vận Đăng Châu – Lữ Thuận (550 dặm), Sơn Hải Quan, đất cố Đại Ninh và Kế Châu Trấn. Tủ sách Lịch Pháp – Phong Thủy Địa Lý.",
+  "bytes_utf8": 28822
+}
