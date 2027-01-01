@@ -301,6 +301,7 @@ tests/test_vong_trang_sinh.py
 tests/test_vu_tru_luc.py
 tests/test_w10_pd_tammenh_tinhhoc.py
 tests/test_w11_pd_dichlam_tammenh.py
+tests/test_w125_pd_wujingsuanshu_hushisuanshu.py
 tests/test_w12_pd_tinhtong_lucnham.py
 tests/test_w13_pd_tammenh1012_tinhhoc410.py
 tests/test_w14_pd_nankinh_kymon.py
