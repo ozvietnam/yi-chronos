@@ -55,7 +55,7 @@ def _chat_long(messages: list[dict], temperature: float = 0.7,
             try:
                 resp = prov.chat(messages=messages, model=model or None, temperature=temperature, max_tokens=mt)
             except Exception as e:  # provider trục trặc → sang provider kế
-                last = f"{muc}: {str(e)[:80]}"
+                last = f"{muc}: {type(e).__name__}"
                 broke = True
                 break
             content = (resp.content or "").strip()

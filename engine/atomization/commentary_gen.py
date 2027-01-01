@@ -92,7 +92,7 @@ def _parse_json(content: str) -> tuple[dict | None, str | None]:
             try:
                 return json.loads(raw[start:end + 1]), None
             except json.JSONDecodeError as e:
-                return None, str(e)
+                return None, type(e).__name__
         return None, "no JSON object found"
 
 

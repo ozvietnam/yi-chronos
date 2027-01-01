@@ -94,7 +94,7 @@ def soan_trang(sao: str, cung: str, nguyen_lieu: list[dict], chuoi: list[str] | 
             try:
                 chu, model = goi(hoi, ten)
             except Exception as e:  # noqa: BLE001 — mô hình trục trặc → sang mô hình kế
-                nhat_ky.append(f"{ten}: {str(e)[:160]}")
+                nhat_ky.append(f"{ten}: {type(e).__name__}")
                 break
             trang = doc_json(chu)
             if trang is None:
