@@ -1,0 +1,21 @@
+{
+  "book_id": "nhan-tuong-trang-tu-ung-de-vuong-pd",
+  "title_vi": "Trang Tử · Ứng Đế Vương (7/7 Nội Thiên)",
+  "title_orig": "莊子 · 應帝王",
+  "author": "Trang Tử · Ứng Đế Vương (Song ngữ Hán–Việt)",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "zh",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-trang-tu-ung-de-vuong-v1.0.pdf",
+  "sources_http_200": [
+    "https://zh.wikisource.org/w/index.php?title=莊子/應帝王&oldid=11117690"
+  ],
+  "monograph_count": 6,
+  "total_pages": 8,
+  "pdf_pages": 8,
+  "pdf_bytes": 326186,
+  "chars": 5681
+}

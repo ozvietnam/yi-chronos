@@ -1,4 +1,4 @@
-// Danh mục tường minh 132 ấn phẩm PDF cổ điển công cộng (66 Á Đông · 66 Phương Tây · trọn 20/20 Luận Ngữ).
+// Danh mục tường minh 134 ấn phẩm PDF cổ điển công cộng (67 Á Đông · 67 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
 export const PDF_CATALOG = [
   {
     "id": "nhan-tuong-linh-khu-ngu-sac-pd",
@@ -791,5 +791,17 @@ export const PDF_CATALOG = [
     "tradition": "tay",
     "title": "Lucretius · Tự Nhiên (1880)",
     "sub": "8 tr A5 · Tâm tĩnh lặng, lý trí xua sợ hãi & niềm vui giản dị"
+  },
+  {
+    "id": "nhan-tuong-trang-tu-ung-de-vuong-pd",
+    "tradition": "dong",
+    "title": "Trang Tử · Ứng Đế Vương (7/7)",
+    "sub": "8 tr A5 · Điển tích Hồ Tử – Quý Hàm, tâm như gương & nét mộc mạc"
+  },
+  {
+    "id": "nhan-tuong-faraday-1908-pd",
+    "tradition": "tay",
+    "title": "Michael Faraday · Ngọn Nến (1908)",
+    "sub": "9 tr A5 · Quan sát đời thường, ánh sáng tự thân & hơi thở lúc ngủ"
   }
 ];
