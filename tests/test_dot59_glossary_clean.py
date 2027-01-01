@@ -99,12 +99,12 @@ def test_glossary_tier1_definitions_remove_feudal_stigma() -> None:
     feudal_terms = (
         "vợ lẽ", "vợ chính", "MẸ KẾ", "MẸ ĐẺ", "chim cú", "cướp ăn của con",
         "hợp lễ", "kẻ cường", "lên chức", "như vua", "SUY BỆNH", "Phải tránh",
-        "Vận xấu", "phản đồ", "Mẹ + Anh em", "đắc phú quý", "vẫn cát", "thì cát",
+        "Vận xấu", "phản đồ", "Mẹ + Anh em", "đắc phú quý", "vẫn cát", "thì cát", "dễ vỡ",
     )
     for key in (
         "chính_ấn", "thiên_ấn", "kiếp_tài", "quan_sát", "tài",
         "lâm_quan", "đế_vượng", "bệnh", "hỉ_thần", "kỵ_thần",
-        "tòng_tài", "tòng_sát", "tòng_cường", "trung_hòa", "bệnh_thuốc", "nguyên_lưu",
+        "tòng_tài", "tòng_sát", "tòng_cường", "trung_hòa", "bệnh_thuốc", "nguyên_lưu", "hư_phù",
     ):
         cd = GLOSSARY[key]
         text = f"{cd.nghia_co_ban} {cd.han_viet_explained}"

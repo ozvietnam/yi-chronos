@@ -229,8 +229,8 @@ GLOSSARY: dict[str, ConceptDef] = {
         ten_han_viet="Hư Phù",
         chu_han="虚浮",
         nghia_co_ban=(
-            "Nhật chủ 'có vẻ' mạnh trên Thiên Can nhưng KHÔNG có gốc trong Địa Chi. "
-            "Khí rỗng, gặp khắc dễ vỡ. Trái với THÔNG CĂN."
+            "Nhật chủ 'có vẻ' mạnh trên Thiên Can nhưng ít gốc nâng đỡ trong Địa Chi. "
+            "Khí chưa bám rễ, dễ mỏi khi áp lực dồn mạnh. Trái với THÔNG CĂN."
         ),
         han_viet_explained="**Hư (虚)** = rỗng. **Phù (浮)** = nổi, không có rễ.",
         trich_sach=[
