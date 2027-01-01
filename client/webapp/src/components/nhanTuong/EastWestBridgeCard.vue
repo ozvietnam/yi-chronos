@@ -1250,6 +1250,17 @@ const BRIDGES = [
     westView: "Sắp xếp dữ kiện có phương pháp như xây nhà từ đá, thừa nhận thiên kiến sẵn có và luôn kiểm chứng lại bằng thực nghiệm.",
     action: "Mỗi khi gặp một lời nhận xét về ai đó hay về chính mình, coi nó là giả thuyết tạm và kiểm lại qua hành động thực tế 7 ngày.",
   },
+  {
+    id: "tu-vu-ellen-key-1909",
+    short: "Thấm dần & Tự chủ ý chí",
+    eastSource: "Hoài Nam Tử · Tu Vụ Huấn",
+    eastQuote: "“Cây xanh lớn lên không thấy nhích từng ngày nhưng theo năm tháng tự vươn cao; sự thuần thục đều nhờ thấm dần qua luyện tập.”",
+    eastView: "Không đổ hết cho bẩm sinh; việc học giống như đánh bóng chiếc gương sáng giúp nhìn rõ mình và không chạy theo nhãn mác xa lạ.",
+    westSource: "Ellen Key (1909)",
+    westQuote: "“Qua thích nghi chậm rãi với điều kiện môi trường, các nét chưa lành có thể dần chuyển hóa; tự chủ ý chí lớn lên nhờ động cơ tốt.”",
+    westView: "Từ bỏ ảo tưởng ép sửa đột ngột, giữ không gian đẹp trong ngoài và dùng sự tử tế chân thành để nuôi dưỡng mầm thiện bên trong.",
+    action: "Chọn 1 thói quen nhỏ gắn với lý do tích cực, đổi nhẹ môi trường xung quanh và kiên trì 30 ngày không tự trách nóng vội.",
+  },
 ];
 
 const selectedId = ref("fold");

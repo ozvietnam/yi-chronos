@@ -1,4 +1,4 @@
-// Danh mục tường minh 226 ấn phẩm PDF cổ điển công cộng (113 Á Đông · 113 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
+// Danh mục tường minh 228 ấn phẩm PDF cổ điển công cộng (114 Á Đông · 114 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
 export const PDF_CATALOG = [
   {
     "id": "nhan-tuong-linh-khu-ngu-sac-pd",
@@ -1355,5 +1355,17 @@ export const PDF_CATALOG = [
     "tradition": "tay",
     "title": "Poincaré · Giả Thuyết (1905)",
     "sub": "8 tr A5 · Phản tư, thực nghiệm, giả thuyết & thiên kiến"
+  },
+  {
+    "id": "nhan-tuong-hoai-nam-tu-tu-vu-pd",
+    "tradition": "dong",
+    "title": "Hoài Nam Tử · Tu Vụ Huấn",
+    "sub": "8 tr A5 · Học hỏi, đánh bóng nhận thức & lớn dần âm thầm"
+  },
+  {
+    "id": "nhan-tuong-ellen-key-1909-pd",
+    "tradition": "tay",
+    "title": "Ellen Key · Giáo Dục (1909)",
+    "sub": "8 tr A5 · Mầm thiện, thích nghi chậm, tử tế & tự chủ ý chí"
   }
 ];
