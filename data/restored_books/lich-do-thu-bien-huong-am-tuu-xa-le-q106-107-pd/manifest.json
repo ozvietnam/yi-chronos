@@ -1,0 +1,25 @@
+{
+  "book_id": "lich-do-thu-bien-huong-am-tuu-xa-le-q106-107-pd",
+  "title_vi": "Đồ Thư Biên — Hương Ẩm Tửu Lễ, Đại Xạ Lễ, Giáo Dưỡng Quốc Tử & Tuyển Cử Khoa Mục (Quyển 106–107 · Khâm Định Tứ Khố)",
+  "title_orig": "Do Thu Bien — Huong Am Tuu Le, Dai Xa Le, Giao Duong Quoc Tu & Tuyen Cu Khoa Muc (Quyen 106-107 · Kham Dinh Tu Kho)",
+  "author": "Chương Hoàng soạn",
+  "author_vi": "Chương Hoàng (tự Bản Thanh, Bạch Lộc Động Thư Viện thời Vạn Lịch nhà Minh) biên tập · Khâm Định Tứ Khố Toàn Thư",
+  "era_vi": "Minh (Vạn Lịch) · Bản Khâm Định Tứ Khố Toàn Thư Quyển 106–107",
+  "school": "phong_thuy",
+  "subject_id": "lich_phong_thuy",
+  "source_edition": "Đồ Thư Biên (Khâm Định Tứ Khố Toàn Thư · Tử Bộ Loại Thư Loại · Quyển 106 & Quyển 107)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Đồ Thư Biên Quyển 106 và Quyển 107 (Chương Hoàng soạn) trên bản Khâm Định Tứ Khố Toàn Thư: gộp hai quyển đạt 21.833 ký tự (20.190 thuần văn bỏ chú) trên 621 dòng với 20.788 chữ Hán (20.714 thông dụng, 40 A, 31 B, 1 C ở Quyển 107, 1 E ở Quyển 107, 1 F ở Quyển 106), 63 chú nhỏ (49 ở Quyển 106 và 14 ở Quyển 107), 15 thẻ húy tự Tứ Khố đều thuộc mã 3951 ở Quyển 106, 0 ô khuyết chữ và 0 ký tự vùng dùng riêng; riêng Quyển 106 đạt 11.188 ký tự (10.437 chữ Hán, 449 dòng) và Quyển 107 đạt 10.644 ký tự (10.351 chữ Hán, 171 dòng). Bao quát Hương Ẩm Tửu Lễ Tổng Tự, Chu Lễ Đồ Thuyết, Hoàng Triều Đại Cáo và Đồ Thức Hồng Vũ 16–22 phân ba hạng ngồi, 16 mục Nghi Lễ Hương Ẩm Tửu, Lý Xạ 100 hộ, Ngũ Xạ và Ngự Xạ ba triều, phép Xạ Giả Dịch Dã bác Trịnh Huyền, Giáo Dưỡng Quốc Tử, sớ Lã Nam, đề án Bốn Đường Dưỡng Tâm của Quế Ngạc, Chế Khoa Nghị của Vương Ngao và Khoa Mục Nghị 5 Bộ của Chương Giới Am. Tủ sách Lịch & Phong Thủy.",
+  "bytes_utf8": 46553
+}
