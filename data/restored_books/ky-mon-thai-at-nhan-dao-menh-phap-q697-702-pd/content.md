@@ -83,7 +83,7 @@ Bộ 6 quyển **Thái Ất Nhân Đạo Mệnh Pháp** mở ra 4 điểm đối
 
 Bộ **Quyển 697–702** kết nối trực tiếp với thư mục **Kỳ Môn & Độn Toán** trên **kinhdich.online**:
 
-- **Khép cặp cùng Thái Ất Bí Thư (Vương Tả) & Thái Ất Kim Kính Thức Kinh (Vương Hi Minh) đã lưu kho:** Trước đây kệ *Kỳ Môn – Độn Toán* đã có hai bộ Thái Ất thiên về quốc gia – binh pháp cùng hai bộ Lục Nhâm (*Lục Nhâm Kim Khẩu & Đại Lục Nhâm Loại Tập Q.716–718* và *Q.719–721*); nay **Quyển 697–702** bổ sung hoàn chỉnh nhánh **Nhân Đạo Mệnh Pháp (luận lá số cá nhân theo ngày sinh giờ sinh)**.
+- **Khép cặp cùng Thái Ất Bí Thư (Vương Tá) & Thái Ất Kim Kính Thức Kinh (Vương Hi Minh) đã lưu kho:** Trước đây kệ *Kỳ Môn – Độn Toán* đã có hai bộ Thái Ất thiên về quốc gia – binh pháp cùng hai bộ Lục Nhâm (*Lục Nhâm Kim Khẩu & Đại Lục Nhâm Loại Tập Q.716–718* và *Q.719–721*); nay **Quyển 697–702** bổ sung hoàn chỉnh nhánh **Nhân Đạo Mệnh Pháp (luận lá số cá nhân theo ngày sinh giờ sinh)**.
 - **Liên kết cùng Đại Diễn Sách Ẩn & Thông Chiêm Đại Tượng Lịch Tinh Kinh:** Phép *Giáp Tý Tổ Số* quyển 697 và tên *Thiên Ất · Thái Nhất · Văn Xương* liên hệ chặt với *Tinh Kinh* và phép đại diễn cùng đợt.
 - **Từ Khóa Bốn Cột Chuẩn Tra Cứu:** **Thái Ất Nhân Đạo Mệnh Pháp**, **Thái Ất Chân Quyết Tổ Số**, **Ngũ Nguyên Thất Thập Nhị Cục**, **Đỗ Tắc Trung Ngũ Ký Thìn Tuất Sửu Mùi**, **Thập Lục Thần Thái Ất**, **Đại Hạn Bất Quân Thập Nhị Cung**, **Thuần Dương 39 Trùng Dương 33**, **Yểm Tù Kích Bức Cách Đối Quan Tứ Quách Đề Hiệp**, **Nhật Can Năm Can Hóa Diệu**, **Thuấn Vũ Nhất Đường Ngũ Phúc Quân Thần Cơ**, **16 Thần Lâm Nữ Mệnh**, và **Lưu Niên Chư Phi Tinh Thái Ất**.
 

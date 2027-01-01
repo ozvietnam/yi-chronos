@@ -345,11 +345,11 @@ def test_w208_thinshelf_verified_domain_metrics() -> None:
         "dòng 826",
         "16 Thần Lâm Nữ Mệnh",
         "Lưu Niên Chư Phi Tinh",
-        "Thái Ất Bí Thư (Vương Tả)",
+        "Thái Ất Bí Thư (Vương Tá)",
         "Thái Ất Kim Kính Thức Kinh (Vương Hi Minh)",
     ):
         assert req in b3, req
-    for bad in ("0 ô vuông", "Ách · Phát", "Thái Ất Cẩm Nang", "Thái Ất Cục", "W208"):
+    for bad in ("0 ô vuông", "Ách · Phát", "Thái Ất Cẩm Nang", "Thái Ất Cục", "Vương Tả", "W208"):
         assert bad not in b3, bad
 
     # B4: Cảnh Hựu Độn Giáp Phù Ứng Kinh · Xuyên Nhâm & Bát Môn (Q.705–708 · 4 tệp)
