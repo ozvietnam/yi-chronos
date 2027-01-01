@@ -1,7 +1,7 @@
 <script setup>
 import { computed, ref } from "vue";
 
-// Hai mươi chín câu đọc gợi ý dài khoảng 5 giây để người dùng thoải mái khi bấm đo nhịp giọng.
+// Ba mươi tư câu đọc gợi ý dài khoảng 5 giây để người dùng thoải mái khi bấm đo nhịp giọng.
 // Thuần giao diện tạm trong bộ nhớ: không ghi âm, không lưu trữ, không gửi máy chủ.
 const PROMPTS = [
   {
@@ -235,6 +235,46 @@ const PROMPTS = [
     tip: "Gợi ý theo William Hazlitt · Table-Talk (Oxford University Press, 1910 — Essay IV & XXXI).",
     pace: "Hạ nhịp thong thả · Chú ý khoảng lặng · Kết tròn ấm chữ cuối",
     wave: [0.22, 0.52, 0.58, 0.2, 0.56, 0.52, 0.22],
+  },
+  {
+    id: "johnson",
+    label: "Johnson chân thành",
+    text: "Điều còn thiếu ở sự khéo léo luôn được bù đắp bằng lòng chân thành và đồng cảm.",
+    tip: "Gợi ý theo Samuel Johnson · The Rambler (Doubleday, Page & Co., 1903 · bản quyền 1901 — No. 1 & 60).",
+    pace: "Nhịp vừa đĩnh đạc · Nhấn nhẹ chữ chân thành · Thu hơi êm",
+    wave: [0.26, 0.58, 0.62, 0.24, 0.64, 0.56, 0.24],
+  },
+  {
+    id: "lamb",
+    label: "Lamb dịu ấm",
+    text: "Căn phòng gọn gàng và ánh nhìn quen thuộc ấm áp khiến lòng người dịu yên hẳn.",
+    tip: "Gợi ý theo Charles Lamb · The Essays of Elia (London: E. Moxon, 1869).",
+    pace: "Giọng ấm nhẹ · Kéo đều hơi giữa câu · Kết mềm tự nhiên",
+    wave: [0.22, 0.5, 0.56, 0.22, 0.54, 0.48, 0.2],
+  },
+  {
+    id: "spectator",
+    label: "Spectator vui bền",
+    text: "Niềm vui điềm tĩnh là thói quen của tâm trí; nghe không hại và nói không dối.",
+    tip: "Gợi ý theo Addison & Steele · The Spectator (London: Frederick Warne, 1894 — No. 381 & 557).",
+    pace: "Sáng rõ chữ đầu · Ngắt nhịp giữa nhẹ · Kết cân bằng",
+    wave: [0.28, 0.58, 0.6, 0.22, 0.56, 0.54, 0.24],
+  },
+  {
+    id: "mill",
+    label: "Mill tự chủ",
+    text: "Con người là cái cây sống lớn lên từ nội lực, chẳng phải cỗ máy đúc cùng khuôn.",
+    tip: "Gợi ý theo John Stuart Mill · On Liberty (London: Longmans, Green, 1867 — Ch. III).",
+    pace: "Rõ chữ vững vàng · Đổi nhịp tự nhiên · Giữ hơi cuối dài êm",
+    wave: [0.26, 0.6, 0.64, 0.24, 0.62, 0.54, 0.26],
+  },
+  {
+    id: "stevenson",
+    label: "Stevenson lên đường",
+    text: "Lên đường với niềm hy vọng đẹp hơn chạm đích; nói rõ ràng hóa giải hiểu lầm.",
+    tip: "Gợi ý theo Robert Louis Stevenson · Virginibus Puerisque (London: C. Kegan Paul, 1881).",
+    pace: "Tươi tắn thong dong · Nghỉ 1 nhịp giữa câu · Thu gọn nhẹ nhàng",
+    wave: [0.26, 0.56, 0.62, 0.22, 0.58, 0.56, 0.22],
   },
 ];
 
