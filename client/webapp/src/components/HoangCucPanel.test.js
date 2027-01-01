@@ -140,4 +140,23 @@ describe("HoangCucPanel", () => {
     expect(img).toBeTruthy();
     expect(decodeURIComponent(img.getAttribute("src"))).toContain("gender=nữ");
   });
+
+  it("không nhân đôi biểu tượng 👤 khi activePerson mang nhãn URL Khách (từ URL) (YICHRONOS-344-P2-01)", async () => {
+    const { persons, activePersonId } = await import("../stores/profileStore.js");
+    persons.value = [{
+      id: "hc-url-guest",
+      name: "👤 Khách (từ URL)",
+      birth_datetime_local: "1990-01-15T06:00",
+      gender: "nam",
+    }];
+    activePersonId.value = "hc-url-guest";
+    const { default: HoangCucPanel } = await import("./HoangCucPanel.vue");
+    app = createApp(HoangCucPanel);
+    app.mount(host);
+    await flush();
+    const me = host.querySelector(".hc-me")?.textContent || "";
+    expect(me).toContain("Khách (từ URL)");
+    expect(me).not.toContain("👤 👤");
+    expect((me.match(/👤/g) || []).length).toBe(1);
+  });
 });
