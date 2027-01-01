@@ -374,7 +374,7 @@ onMounted(async () => {
     <aside v-if="showSearch" class="search-panel">
       <header>
         <h4>🔍 Tìm trong sách</h4>
-        <button class="close-btn" @click="showSearch = false">✕</button>
+        <button type="button" class="close-btn" aria-label="Đóng" @click="showSearch = false">✕</button>
       </header>
       <div class="search-controls">
         <input v-model="searchQ" type="text" placeholder="Tìm trong tóm tắt, người, quẻ..." @keyup.enter="runSearch"/>
@@ -424,7 +424,7 @@ onMounted(async () => {
     <aside v-if="showFigures" class="figures-panel">
       <header>
         <h4>🎨 Hình trong sách ({{ figures.length }})</h4>
-        <button class="close-btn" @click="showFigures = false">✕</button>
+        <button type="button" class="close-btn" aria-label="Đóng" @click="showFigures = false">✕</button>
       </header>
       <p class="hint">
         Phục chế ghi nhận hình. Anh review danh sách → quyết định vẽ lại (SVG hoặc AI redraw).

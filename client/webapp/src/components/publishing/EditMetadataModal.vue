@@ -63,7 +63,7 @@ function close() {
     <div class="modal" role="dialog" aria-modal="true">
       <header class="modal-header">
         <h2>✏️ Sửa thông tin sách: <span class="book-id">{{ book.book_id }}</span></h2>
-        <button type="button" class="close-btn" @click="close">×</button>
+        <button type="button" class="close-btn" aria-label="Đóng" @click="close">×</button>
       </header>
 
       <div class="modal-body">

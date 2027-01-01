@@ -98,7 +98,7 @@ function save() {
         <span class="tier-badge" :style="{ background: tierMeta.color }">{{ tier }}</span>
         <span class="tier-note">{{ TIER_DESCRIPTION[tier] }}</span>
       </div>
-      <button class="close-btn" @click="emit('close')">✕</button>
+      <button type="button" class="close-btn" aria-label="Đóng" @click="emit('close')">✕</button>
     </header>
 
     <h3 class="bd-title">{{ book.name }}</h3>

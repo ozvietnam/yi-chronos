@@ -96,7 +96,7 @@ onMounted(load);
   <div class="plan-panel">
     <header>
       <h4>📋 Kế hoạch phục chế</h4>
-      <button class="close-btn" @click="emit('close')">✕</button>
+      <button type="button" class="close-btn" aria-label="Đóng" @click="emit('close')">✕</button>
     </header>
 
     <div v-if="loading" class="status">Đang tải…</div>

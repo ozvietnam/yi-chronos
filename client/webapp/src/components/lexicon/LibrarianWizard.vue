@@ -49,7 +49,7 @@ function finish() {
     <div class="wizard-modal">
       <header>
         <h3>🤖 Thủ thư — Phân loại sách mới</h3>
-        <button class="close-btn" @click="emit('close')">✕</button>
+        <button type="button" class="close-btn" aria-label="Đóng" @click="emit('close')">✕</button>
       </header>
 
       <!-- Step 1: input path -->

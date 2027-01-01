@@ -189,7 +189,7 @@ useActivePersonBirth(birthSolar, { onReady: loadTimeline });
     <!-- Drawer cell detail -->
     <aside v-if="selectedCell" class="lnt-drawer">
       <div class="ld-head">
-        <button class="ld-close" @click="closeDrawer">✕</button>
+        <button type="button" class="ld-close" aria-label="Đóng" @click="closeDrawer">✕</button>
         <span class="ld-title">
           <small>Tháng {{ selectedCell.month }} năm {{ selectedCell.year }}</small>
           <span v-if="drawerHexagram?.number">#{{ drawerHexagram.number }} {{ drawerHexagram.name_vi }} {{ drawerHexagram.name_zh }}</span>

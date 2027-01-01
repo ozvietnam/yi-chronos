@@ -159,7 +159,7 @@ function back() {
           <span class="step-line" :class="{ done: step > 2 }"></span>
           <span :class="{ active: step >= 3 }">3</span>
         </div>
-        <button type="button" class="close-btn" @click="close">×</button>
+        <button type="button" class="close-btn" aria-label="Đóng" @click="close">×</button>
       </header>
 
       <div class="modal-body">

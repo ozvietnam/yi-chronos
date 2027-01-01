@@ -271,7 +271,7 @@ const stats = computed(() => ({
               :title="p.id === guestActivePersonId ? 'Đang là hồ sơ đang xem' : 'Đặt làm hồ sơ đang xem'">
               {{ p.id === guestActivePersonId ? '★ ĐANG CHỌN' : 'Chọn' }}
             </button>
-            <button type="button" class="del-btn" aria-label="Xóa hồ sơ" @click="removePerson(p.id)" title="Xoá">×</button>
+            <button type="button" class="del-btn" aria-label="Xóa hồ sơ" @click="removePerson(p.id)" title="Xóa">×</button>
             <GioDongHo class="dong-ho" :sinh="p.birth_datetime_local || ''" />
           </li>
         </ul>

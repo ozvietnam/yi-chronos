@@ -312,7 +312,7 @@ watch(isAuthenticated, loadEntries);
     <!-- Drawer chi tiết -->
     <aside v-if="selectedEntry" class="nky-drawer">
       <div class="drawer-head">
-        <button class="drawer-close" @click="selectedEntry = null">✕</button>
+        <button type="button" class="drawer-close" aria-label="Đóng" @click="selectedEntry = null">✕</button>
         <span class="drawer-title">{{ selectedEntry.title }}</span>
       </div>
       <div class="drawer-body">
