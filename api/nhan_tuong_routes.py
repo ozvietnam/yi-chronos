@@ -549,9 +549,13 @@ def _clean_reader_vi(val: Any) -> str:
         (r"\s*\(Cheiromancy\)", ""),
         (r"\bCheiromancy\b", "Chỉ tay"),
         (r"\bcheiromancy\b", "chỉ tay"),
-        (r"^HTTP\s*200\s+tư liệu công cộng\b", "Tư liệu công cộng"),
-        (r"\bđã kiểm\s+HTTP\s*200\b", "đã đối chiếu nguồn công khai"),
-        (r"\bHTTP\s*200\s*", ""),
+        (r"(?i)^HTTP\s*200\s+tư liệu công cộng\b", "Tư liệu công cộng"),
+        (r"(?i)\bđã kiểm\s+HTTP\s*200\b", "đã xác minh nguồn công khai"),
+        (r"(?i)[ \t]*\([ \t]*HTTP\s*200[ \t]*\)", ""),
+        (r"(?i)[ \t]*,[ \t]*HTTP\s*200(?=[ \t]*[.,;:]|[ \t]*$)", ""),
+        (r"(?i)[ \t]+\bHTTP\s*200\b[ \t]*,[ \t]*", " "),
+        (r"(?i)[ \t]+\bHTTP\s*200\b(?=[ \t]*[.,;:]|[ \t]*$)", ""),
+        (r"(?i)\bHTTP\s*200\b[ \t]*", ""),
         (r"\*\*", ""),
     ):
         text = re.sub(pat, repl, text)

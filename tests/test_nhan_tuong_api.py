@@ -305,10 +305,9 @@ def test_phan_tich_json_chan_base64_va_landmark_tho():
 
 
 def test_sach_12_tang_clean_http200_and_drop_null_source_urn():
-    from fastapi.testclient import TestClient
-    from api.main import app
+    from api.nhan_tuong_routes import _clean_reader_vi, _sanitize_reader_obj
 
-    client = TestClient(app)
+    client = _make_client()
     for scope in ("core", "all"):
         r = client.get(f"/api/nhan-tuong/sach-12-tang?scope={scope}&limit=40")
         assert r.status_code == 200, scope
@@ -316,5 +315,17 @@ def test_sach_12_tang_clean_http200_and_drop_null_source_urn():
         assert '"source_urn":null' not in r.text.replace(" ", ""), scope
         for m in r.json().get("monographs") or []:
             assert "source_urn" not in m or m["source_urn"] is not None
+
+    assert _clean_reader_vi("HTTP 2000 test") == "HTTP 2000 test"
+    assert _clean_reader_vi("nguồn (HTTP 200) hợp lệ") == "nguồn hợp lệ"
+    assert _clean_reader_vi("xem HTTP 200.") == "xem."
+    assert _clean_reader_vi("Trạng thái HTTP 200, ổn.") == "Trạng thái ổn."
+    assert _clean_reader_vi("Nguồn, HTTP 200, tư liệu công cộng") == "Nguồn, tư liệu công cộng"
+    assert _clean_reader_vi("http 200 tư liệu công cộng") == "Tư liệu công cộng"
+    assert _clean_reader_vi("Đối chiếu nguyên văn tư liệu công cộng đã kiểm HTTP 200.") == "Đối chiếu nguyên văn tư liệu công cộng đã xác minh nguồn công khai."
+    assert _sanitize_reader_obj({"source_urn": None, "nested": {"source_urn": "urn:yi:test:1"}, "ok": "x"}) == {
+        "nested": {"source_urn": "urn:yi:test:1"},
+        "ok": "x",
+    }
 
 
