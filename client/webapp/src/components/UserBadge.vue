@@ -358,7 +358,7 @@ async function submitChangePassword() {
                       :aria-label="showPw.login ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'">{{ showPw.login ? '🙈' : '👁️' }}</button>
             </div>
           </label>
-          <p v-if="loginError" class="ub-error">{{ loginError }}</p>
+          <p v-if="loginError" class="ub-error" role="alert">{{ loginError }}</p>
           <p class="ub-hint">
             <a href="#" class="ub-link" @click.prevent="loginTab = 'forgot'; forgotError = ''; forgotSuccess = ''">Quên mật khẩu?</a>
             · Chưa có tài khoản? <a href="#" class="ub-link" @click.prevent="loginTab = 'signup'">Đăng ký miễn phí</a>
@@ -374,7 +374,7 @@ async function submitChangePassword() {
           <label>Email tài khoản
             <input v-model="forgotForm.email" type="email" autofocus required placeholder="email@example.com" />
           </label>
-          <p v-if="forgotError" class="ub-error">{{ forgotError }}</p>
+          <p v-if="forgotError" class="ub-error" role="alert">{{ forgotError }}</p>
           <p v-if="forgotSuccess" class="ub-success">{{ forgotSuccess }}</p>
           <p class="ub-hint">Liên kết đặt lại mật khẩu sẽ được gửi qua email, hết hạn sau 30 phút.</p>
           <div class="ub-modal-actions">
@@ -407,7 +407,7 @@ async function submitChangePassword() {
                       :aria-label="showPw.signupConfirm ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'">{{ showPw.signupConfirm ? '🙈' : '👁️' }}</button>
             </div>
           </label>
-          <p v-if="signupError" class="ub-error">{{ signupError }}</p>
+          <p v-if="signupError" class="ub-error" role="alert">{{ signupError }}</p>
           <p class="ub-hint">Đăng ký miễn phí, không cần xác thực email. Bạn sẽ tự động đăng nhập.</p>
           <div class="ub-modal-actions">
             <button type="button" class="ub-btn-secondary" @click="showLogin = false">Huỷ</button>
@@ -448,7 +448,7 @@ async function submitChangePassword() {
                       :aria-label="showPw.pwConfirm ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'">{{ showPw.pwConfirm ? '🙈' : '👁️' }}</button>
             </div>
           </label>
-          <p v-if="passwordError" class="ub-error">{{ passwordError }}</p>
+          <p v-if="passwordError" class="ub-error" role="alert">{{ passwordError }}</p>
           <p v-if="passwordSuccess" class="ub-success">{{ passwordSuccess }}</p>
           <div class="ub-modal-actions">
             <button type="button" class="ub-btn-secondary" @click="showPasswordModal = false">Đóng</button>
@@ -477,7 +477,7 @@ async function submitChangePassword() {
                       :aria-label="showPw.resetConfirm ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'">{{ showPw.resetConfirm ? '🙈' : '👁️' }}</button>
             </div>
           </label>
-          <p v-if="resetError" class="ub-error">{{ resetError }}</p>
+          <p v-if="resetError" class="ub-error" role="alert">{{ resetError }}</p>
           <p v-if="resetSuccess" class="ub-success">{{ resetSuccess }}</p>
           <div class="ub-modal-actions">
             <button type="button" class="ub-btn-secondary" @click="showResetModal = false">Đóng</button>
