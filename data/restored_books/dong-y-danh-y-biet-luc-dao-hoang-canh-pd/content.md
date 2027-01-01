@@ -28,14 +28,14 @@ Kiểm đếm trực tiếp trên **40.619 chữ Hán sạch** cho thấy một 
 
 ### Bảng so sánh định lượng ba phẩm trong bản nguồn
 
-- **Quyển 1 — Thượng phẩm (230 mục / 13.192 chữ Hán / 119 trích dẫn Bản Kinh):** **174 vị vô độc** · **6 vị hữu độc** · **2 vị tiểu độc** · **0 vị đại độc**. Vị chủ đạo nghiêng hẳn về ngọt — bình — bổ dưỡng (**vị cam 109**, *vị khổ 51*, *vị tân 37*, *vị toan 21*, *vị hàm 12*).
-- **Quyển 2 — Trung phẩm (270 mục / 14.405 chữ Hán / 116 trích dẫn Bản Kinh):** **204 vị vô độc** · **19 vị hữu độc** · **8 vị tiểu độc** · **1 vị đại độc**. Ngũ vị cân bằng hơn cho phép điều hòa trị bệnh (**vị cam 90**, *vị khổ 80*, *vị tân 60*, *vị hàm 42*, *vị toan 22*).
-- **Quyển 3 — Hạ phẩm (302 mục / 12.875 chữ Hán / 121 trích dẫn Bản Kinh):** **141 vị vô độc** · **73 vị hữu độc** · **11 vị tiểu độc** · **12 vị đại độc**. Vị đắng và cay vọt lên dẫn đầu (**vị khổ 104**, *vị tân 78*, *vị cam 68*, *vị hàm 32*, *vị toan 21*) — chuyên dùng công phá tà khí, trừ tích tụ, sát trùng, trị bệnh cấp!
+- **Quyển 1 — Thượng phẩm (230 mục / 13.192 chữ Hán / 119 trích dẫn Bản Kinh):** **174 lần vô độc** · **6 lần hữu độc** · **2 lần tiểu độc** · **0 vị có đại độc**. Vị chủ đạo nghiêng hẳn về ngọt — bình — bổ dưỡng (**vị cam 109**, *vị khổ 51*, *vị tân 37*, *vị toan 21*, *vị hàm 12*).
+- **Quyển 2 — Trung phẩm (270 mục / 14.405 chữ Hán / 116 trích dẫn Bản Kinh):** **204 lần vô độc** · **19 lần xuất hiện cụm hữu độc** (gồm cả 4 câu cảnh báo điều kiện *sinh lỗ địa giả / thấp tức hữu độc*) · **8 lần tiểu độc** · **0 vị có đại độc** *(chuỗi đại độc xuất hiện 1 lần ở mục Bạch thỏ hoắc vốn ghi vô độc — chỉ công năng trừ độc lớn)*. Ngũ vị cân bằng hơn cho phép điều hòa trị bệnh (**vị cam 90**, *vị khổ 80*, *vị tân 60*, *vị hàm 42*, *vị toan 22*).
+- **Quyển 3 — Hạ phẩm (302 mục / 12.875 chữ Hán / 121 trích dẫn Bản Kinh):** **141 lần vô độc** · **73 lần hữu độc** · **11 lần tiểu độc** · **11 vị ghi trực tiếp có đại độc** *(chuỗi đại độc xuất hiện 12 lần, lần thứ 12 ở mục Quỷ cữu vốn ghi hữu độc — công năng sát đại độc)*. Vị đắng và cay vọt lên dẫn đầu (**vị khổ 104**, *vị tân 78*, *vị cam 68*, *vị hàm 32*, *vị toan 21*) — chuyên dùng công phá tà khí, trừ tích tụ, sát trùng, trị bệnh cấp!
 
 ### Tần suất toàn sách theo Tứ Khí — Ngũ Vị — Độc Tính
 
 - **Ngũ vị:** **Cam (ngọt) 298 lần** (cụm *vị cam* 267) · **Khổ (đắng) 268 lần** (cụm *vị khổ* 235) · **Tân (cay) 206 lần** (cụm *vị tân* 175) · **Hàm (mặn) 108 lần** (cụm *vị hàm* 86; 100% dùng chữ hàm giảm nét) · **Toan (chua) 100 lần** (cụm *vị toan* 64).
-- **Tứ khí:** **Hàn (lạnh) 613 lần** (*đại hàn 40*, *vi hàn 108*) · **Nhiệt (nóng) 481 lần** (*đại nhiệt 6*, tính cả phồn và giản thể) · **Ôn (ấm) 300 lần** (*vi ôn 69*) · **Bình (ôn hòa) 265 lần**.
+- **Tứ khí:** **Hàn (lạnh) 613 lần** (*đại hàn 40*, *vi hàn 108*) · **Nhiệt (nóng) 481 lần** (*đại nhiệt 34* gồm **6 phồn thể ở Q.1** và **28 giản thể ở Q.2–Q.3**, tính cả phồn và giản thể) · **Ôn (ấm) 300 lần** (*vi ôn 69*) · **Bình (ôn hòa) 265 lần**.
 - **Độc tính & công năng:** **Vô độc 519 lần** · **Hữu độc 98 lần** · **Chủ (chủ trị) 1.093 lần** · **Sinh (sản địa) 751 lần** · **Nhất danh (tên khác) 669 lần** · **Thái (mùa thu hái) 381 lần** (tính cả phồn và giản thể).
 
 ---
@@ -57,7 +57,7 @@ Mở đầu Quyển 1 là nhóm **khoáng thạch quý và vị thuốc thảo m
 <!-- page 4 -->
 ## Phần Ba · Quyển 2 — Trung Phẩm (270 Mục · Điều Trị Chính Khí & Ngoại Tà)
 
-Quyển 2 mở rộng lên **270 mục thuốc** đóng vai trò trụ cột trong các bài thuốc lâm sàng *Thương Hàn* và *Kim Quỹ*:
+Nội dung *Quyển 2* mở rộng lên **270 mục thuốc** đóng vai trò trụ cột trong các bài thuốc lâm sàng *Thương Hàn* và *Kim Quỹ*:
 
 - **Mở đầu bằng nhóm kim thạch và khoáng chất:** *Kim tiết, Ngân tiết, Hùng hoàng, Thư hoàng, Thạch chung nhũ, Ân nghiệt, Khổng công nghiệt, Thạch não, Thạch lưu hoàng, Từ thạch* — ghi thẳng cảnh báo **hữu độc** ở nhiều mục (*Kim tiết, Ngân tiết, Hùng hoàng*).
 - **Đương quy (vùng Lũng Tây — hái tháng 2, 8 phơi râm):** Ghi *vị tân, đại ôn, vô độc*, chủ *ôn trung chỉ thống, trừ khách huyết nội tắc, trung phong hãn bất xuất, thấp tý, bổ ngũ tạng, sinh cơ nhục*. Phần phụ chú còn ghi đủ cặp tương ố — tương úy (*úy xương bồ, hải tảo, mẫu lệ*).
@@ -69,7 +69,7 @@ Quyển 2 mở rộng lên **270 mục thuốc** đóng vai trò trụ cột tro
 <!-- page 5 -->
 ## Phần Tư · Quyển 3 — Hạ Phẩm (302 Mục · Công Phạt, Tả Hạ & Trừ Độc)
 
-Quyển 3 có **số mục lớn nhất (302 mục)** và **mức độ độc tính cao nhất** (**73 hữu độc, 11 tiểu độc, 12 đại độc**):
+Nội dung *Quyển 3* có **số mục lớn nhất (302 mục)** và **mức độ độc tính cao nhất** (**73 lần hữu độc, 11 lần tiểu độc, 11 vị ghi trực tiếp có đại độc**):
 
 - **Phụ tử (thành tựu lớn của phép thu hái theo mùa):** Ghi rõ *vị cam, đại nhiệt, hữu đại độc*, chủ *cước đau lạnh yếu, yêu tích phong hàn, tâm phúc lãnh thống, hoắc loạn chuyển cân, hạ lỵ xích bạch*, **lại có ghi chú sản phụ tối kỵ: hựu trụy thai!** Đồng thời phân biệt rõ thời điểm thu hái cùng một cây: **tháng 8 đào gọi là Phụ tử, mùa xuân đào gọi là Ô đầu**!
 - **Bán hạ (vùng Hòe Lý — hái tháng 5, 8):** Ghi phân biệt sắc nét giữa dạng sống và dạng chín: **sinh vi hàn, thục ôn, hữu độc**; **sống làm nôn, chín làm hạ** (*sinh lệnh nhân thổ, thục lệnh nhân hạ*), hướng dẫn bắt buộc **rửa sạch nước nóng cho hết nhớt** (*dụng chi thang tẩy, lệnh hoạt tận*).
@@ -117,7 +117,7 @@ Trên kệ **Đông Y — Vận Khí** của *YI-Chronos*, *Danh Y Biệt Lục*
 
 - **1. Kết nối ngược về Hán đại:** Nhờ **356 lần dẫn nguyên văn** *Thần Nông Bản Kinh*, người đọc đối chiếu ngay những điểm bổ sung thực tiễn của Đào Hoằng Cảnh so với bản gốc thời Hán (*ví dụ vị tính Đương quy từ cam — ôn ở Bản Kinh chuyển sang tân — đại ôn ở Biệt Lục!*).
 - **2. Kết nối xuôi tới Minh — Thanh:** Đứng cạnh *Chứng Loại Bản Thảo* (Đợt 108), *Bản Thảo Cương Mục* (Đợt 112) và *Thang Dịch Bản Thảo* (Đợt 117), *Danh Y Biệt Lục* giúp lần ngược **nguồn gốc từng vị thuốc đạo địa** qua hơn một thiên niên kỷ!
-- **3. Phối hợp đọc cùng Dịch học — Lịch tiết khí:** Cách chú trọng **tháng thu hái (tháng 2, 4, 5, 8, 9)** trong *Biệt Lục* gắn chặt với nhịp sinh trưởng theo *24 tiết khí* và *Ngũ vận lục khí* trên kệ **Lịch — Phong Thủy**.
+- **3. Phối hợp đọc cùng Dịch học — Lịch tiết khí:** Cách chú trọng **tháng thu hái (tháng 2, 4, 5, 8, 9)** trong *Biệt Lục* gắn chặt với nhịp sinh trưởng theo *24 tiết khí* và *Ngũ vận lục khí* trên kệ **Lịch — Phong Thủy**, hỗ trợ người nghiên cứu **thẩm sát bệnh cơ** theo đúng nguyên lý *tứ khí ngũ vị* cổ truyền.
 
 ---
 
@@ -134,13 +134,13 @@ Trên kệ **Đông Y — Vận Khí** của *YI-Chronos*, *Danh Y Biệt Lục*
 - **Trung phẩm — Hậu phác (phát hiện đạo địa Giao Chỉ!):** Ngay tại Quyển 2 (*Trung phẩm*), mục *Hậu phác* ghi rõ **sản địa sinh trưởng tại Giao Chỉ (tức vùng Bắc Bộ Việt Nam cổ đại!) và Uyển Cù**, hái vỏ tháng 3, 9, 10 phơi râm — một bằng chứng dược liệu học cực quý về giao lưu thuốc Nam — Bắc từ thế kỷ V–VI!
 - **Trung phẩm — Cát căn, Hoàng cầm, Tri mẫu, Bối mẫu, Thược dược:** *Cát căn* (*vô độc, nước ép tươi đại hàn*); *Hoàng cầm* (*đại hàn, vô độc*, hái đúng **mùng 3 tháng 3 âm lịch** phơi râm); *Tri mẫu* (cảnh báo **đa phục lệnh nhân tiết** — uống nhiều gây tiêu chảy!); *Bối mẫu* (*vị khổ, vi hàn*); *Thược dược* (*vị toan, vi hàn, có tiểu độc*).
 - **Hạ phẩm — Ba vị Đại kích, Cam toại, Nguyên hoa (nhóm phản Cam thảo!):** Cả ba đều mang ghi chú tương phản trực tiếp **phản Cam thảo** (*tiền thân trực tiếp của quy tắc Thập bát phản trong Đông y!*) — cùng ghi rõ tính công nước mạnh (*hạ ngũ thủy, tán bàng quang lưu nhiệt*) và có **tiểu độc / hữu độc**.
-- **Hạ phẩm — Ba đậu (lập chuẩn sinh ôn thục hàn, đại độc):** Ghi **sống ấm chín lạnh (sinh ôn thục hàn), hữu đại độc**, tác dụng phụ nặng (*lạn thai*), hái tháng 8 bỏ tâm vỏ, phản chứng **ối dầm kỵ Đại hoàng, Hoàng liên, Lê lô**!
+- **Hạ phẩm — Ba đậu (lập chuẩn sinh ôn thục hàn, đại độc):** Ghi **sống ấm chín lạnh (sinh ôn thục hàn), hữu đại độc**, tác dụng phụ nặng (*lạn thai*), hái tháng 8 bỏ tâm vỏ, tương úy **Đại hoàng, Hoàng liên, Lê lô** (*úy Đại hoàng, Hoàng liên, Lê lô*)!
 - **Hạ phẩm — Ô đầu & Hạ khô thảo:** Xác lập mối liên hệ mùa hái giữa *Ô đầu* (mùa xuân, **hữu độc, trụy thai**) và *Phụ tử* (tháng 8, **hữu đại độc**); *Hạ khô thảo* (*vô độc*, hái tháng 4).
 
 ### Tóm lược các chỉ số khảo chứng then chốt
 
 - **Quy mô toàn bộ 4 tệp sạch:** **57.327 ký tự / 3.224 dòng / 40.619 chữ Hán thuộc bộ CJK chuẩn và mở rộng A–G** (**0 mã chữ hiếm** ở mọi bộ mở rộng A–G!).
-- **Phân bố đúng 802 mục thuốc:** Quyển 1 *Thượng phẩm* **230** (174 vô độc · 6 hữu độc · 2 tiểu độc · 0 đại độc) · Quyển 2 *Trung phẩm* **270** (204 vô độc · 19 hữu độc · 8 tiểu độc · 1 đại độc) · Quyển 3 *Hạ phẩm* **302** (141 vô độc · 73 hữu độc · 11 tiểu độc · 12 đại độc).
+- **Phân bố đúng 802 mục thuốc:** Quyển 1 *Thượng phẩm* **230** (174 vô độc · 6 hữu độc · 2 tiểu độc · 0 có đại độc) · Quyển 2 *Trung phẩm* **270** (204 vô độc · 19 lần chuỗi hữu độc · 8 tiểu độc · 0 có đại độc) · Quyển 3 *Hạ phẩm* **302** (141 vô độc · 73 hữu độc · 11 tiểu độc · 11 vị ghi trực tiếp có đại độc).
 - **Trích dẫn nguyên văn Thần Nông Bản Kinh:** **356 lần** (Q.1: 119 · Q.2: 116 · Q.3: 121).
 - **Mức độ cảnh báo an toàn:** Nêu thẳng nguy cơ độc tố kim loại nặng (*Thủy ngân, Đan sa, Hùng hoàng*) và alkaloid tim mạch (*Phụ tử, Ma hoàng*).
 

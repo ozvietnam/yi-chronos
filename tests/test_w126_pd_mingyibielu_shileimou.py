@@ -32,7 +32,7 @@ _SAFETY_RE = re.compile(r"\b(?:chữa khỏi ung thư|bỏ thuốc tây|chẩn �
 _BAD_PAGE_END_RE = re.compile(r"(?:\*\s*\*\*|:\*\*|:\s*|,\s*)$")
 
 _EXPECTED_W126 = {
-    "dong-y-danh-y-biet-luc-dao-hoang-canh-pd": ("dong_y_van_khi", "dong_y_van_khi", "dong_y_van_khi", 10),
+    "dong-y-danh-y-biet-luc-dao-hoang-canh-pd": ("kinh_dich", "dong_y_van_khi", "dong_y_van_khi", 10),
     "ha-lac-dich-vi-thi-loai-muu-pd": ("ha_lac_hoang_cuc", "ha_lac", "ha_lac", 10),
 }
 

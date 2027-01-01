@@ -8,7 +8,7 @@
 **Quy mô định lượng văn bản nguồn (kiểm đếm chính xác không trùng lặp):**
 
 - **Toàn văn thô trước lọc:** **6.671 ký tự / 286 dòng / 5.922 chữ Hán thuộc bộ CJK chuẩn và mở rộng A–G**.
-- **Chính văn sạch (đã loại ký tự khoảng trắng không độ rộng và 3 dòng ghi chú bản quyền cuối trang):** **6.647 ký tự / 286 dòng / 5.922 chữ Hán thuộc bộ CJK chuẩn và mở rộng A–G** (sách ngắn hơn *Càn Nguyên Tự Chế Ký* về mật độ dòng nhưng dày gấp đôi về chữ Hán: **5.922** so với **2.882 chữ Hán**!).
+- **Chính văn sau khi loại ký tự khoảng trắng không độ rộng:** **6.647 ký tự / 286 dòng / 5.922 chữ Hán thuộc bộ CJK chuẩn và mở rộng A–G** (nếu loại thật 2 dòng ghi chú bản quyền cuối trang — dòng 258 và dòng 274 — còn **6.561 ký tự / 284 dòng / 5.886 chữ Hán**; loại thêm dòng liên kết đầu tệp còn **5.877 chữ Hán**; sách dày hơn *Càn Nguyên Tự Chế Ký* ở Đợt 124 hơn gấp đôi về chữ Hán: **5.886** so với **2.882**!).
 - **Mã chữ hiếm chuẩn Unicode (kiểm chính xác từng khối):** Chính văn sạch chứa đúng **21 mã chữ hiếm** trải qua ba bộ mở rộng: **13 mã mở rộng A** (dày nhất: mã 38F2 ×9, mã 471F ×5, mã 462E ×4, mã 4749 ×3, mã 3A9A ×3), **7 mã mở rộng B** (dày nhất: mã 20240 ×20, mã 29949 ×2, mã 20230 ×2), và **1 mã mở rộng F** (mã 2D966 ×8!).
 
 ---
@@ -53,7 +53,7 @@ Tâm điểm học thuật và cấu trúc rõ ràng nhất toàn bộ *Thị Lo
 
 > *Khổng Tử diễn viết: Thiên tử vong trưng cửu, Thánh nhân khởi hữu bát phù.*
 
-Ngay sau đó, văn bản lần lượt triển khai **trọn 8 quẻ khí không ứng nghiệm (Bát quái khí bất hiệu)** — điểm xuất sắc nhất là **MỖI QUẺ đều đặt đối chiếu với QUẺ XUNG ĐỐI (tọa độ 180° trên vòng Bát quái Tiên Thiên / Hậu Thiên tùy cặp!)** để đoán hiện tượng thiên văn địa chấn:
+Ngay sau đó, văn bản lần lượt triển khai **trọn 8 quẻ khí không ứng nghiệm (Bát quái khí bất hiệu)** — điểm xuất sắc nhất là **MỖI QUẺ đều đặt đối chiếu với QUẺ XUNG ĐỐI (tọa độ 180° trên đồ hình Bát quái Hậu Thiên!)** để đoán hiện tượng thiên văn địa chấn:
 
 ### Bảng trọn vẹn 8 mục Khí bất hiệu trong chính văn sạch (dòng thô 136–176)
 
@@ -95,7 +95,7 @@ Một giá trị cực lớn khi đọc nguyên văn *Thị Loại Mưu* qua b�
 
 - **Dòng thô 86 (khuyết đảo chữ):** Ghi rõ *ưng tác Hà Long Đồ, Lạc Quy Thư, hoặc hữu đảo tự* — vạch ra chỗ chép ngược hoặc rơi chữ *đức / đắc* trong chính văn cổ!
 - **Dòng thô 143 & 164 (lỗi sao chép cổ):** Đính chính chữ *Thực* → *Thương* (Thương Đế); chỉ ra chữ *vi* chép thừa ở cụm *nhật ký vi*.
-- **Dòng thô 159, 160 & 166 (3 ô vuông khuyết chữ):** Giữ nguyên dấu ô vuông thay vì tự ý điền bừa chữ mới — chuẩn mực trung thực văn bản học mẫu mực!
+- **Dòng thô 159, 160 & 166 (4 ô vuông khuyết chữ trên 3 dòng này; toàn tệp có tổng cộng 6 ô vuông nếu tính thêm dòng 220 và 221):** Giữ nguyên dấu ô vuông thay vì tự ý điền bừa chữ mới — chuẩn mực trung thực văn bản học mẫu mực!
 - **Đối chiếu liên sách với Dịch Vĩ Khôn Linh Đồ & Càn Nguyên Tự Chế Ký:** Trong chú thích dòng 109–122 của *Càn Nguyên Tự Chế Ký* (Đợt 124), các quan hiệu đính từng nghi ngờ đoạn trộn nhầm từ *Khôn Linh Đồ*; còn ở dòng 61 *Thị Loại Mưu* họ trích dẫn chéo *Dịch Sử* của Mã Túc để khôi phục mảnh ghép *xuy luật định tính*.
 
 ---
@@ -103,7 +103,7 @@ Một giá trị cực lớn khi đọc nguyên văn *Thị Loại Mưu* qua b�
 <!-- page 8 -->
 ## Phần Bảy · Tách Bạch Giá Trị Lịch Sử Và Yếu Tố Sấm Vĩ (Góc Nhìn Khoa Học)
 
-- **Phần tư liệu thiên văn — lịch sử đáng trân trọng:** Các ghi chép dẫn lại từ *Xuân Thu* như **sao chổi phương Đông (*hữu tinh bội ư Đông phương*)**, **nhật thực toàn phần (*nhật ký*)**, **hiện tượng trời tối ban ngày / không thấy sao định kỳ (*hằng tinh bất kiến*)**, và **vụ rơi thiên thạch xuống nước Tống (*vẫn thạch ư Tống ngũ*)** phản ánh ý thức ghi nhận thiên tượng cực kỳ sớm của cổ nhân Đông Á.
+- **Phần tư liệu thiên văn — lịch sử đáng trân trọng:** Các ghi chép dẫn lại từ *Xuân Thu* như **sao chổi phương Đông** (*hữu tinh bội ư Đông phương*), **nhật thực toàn phần** (*nhật ký*), **hiện tượng trời tối ban ngày / không thấy sao định kỳ** (*hằng tinh bất kiến*), và **vụ rơi thiên thạch xuống nước Tống** (*vẫn thạch ư Tống ngũ*) phản ánh ý thức ghi nhận thiên tượng cực kỳ sớm của cổ nhân Đông Á.
 - **Phần sấm vĩ cần giữ khoảng cách phản biện:** Việc gắn các hiện tượng tự nhiên ấy với điềm *thiên tử mất nước* hoặc đoán họ thánh nhân qua *thổi ống luật* chỉ là **tâm lý chính trị — sấm vĩ thời Hán**, tuyệt đối không có mối liên hệ nhân quả vật lý hay ứng dụng tiên tri cho cuộc sống hiện đại.
 
 ---
@@ -125,7 +125,7 @@ Với **5.922 chữ Hán sạch**, *Dịch Vĩ Thị Loại Mưu* khép thêm m�
 ### Đối chiếu 12 quẻ Tích Quái và tinh thần tự soi xét ngay trong chính văn
 
 - **Chu kỳ 12 quẻ Tích Quái (dòng thô 28):** Ngay đầu quyển, lời chú nhắc trực tiếp hai nửa chu kỳ âm dương **từ Phục đến Quyết là dương trưởng** (*Phục chí Quyết chi thế*) và **từ Cấu đến Bác là âm trưởng** (*Cấu chí Bác chi thế*) — chứng minh hệ *Tích Quái 12 tháng* đã hòa quyện sâu sắc vào hệ *Dịch Vĩ* thời Lưỡng Hán!
-- **Dấu vết sao Mão (mã chữ hiếm mở rộng F 2D966, dòng thô 134–135):** Cụm *vận chi dĩ Đẩu, thuế chi dĩ Mão* liên kết chuyển động cán sao Bắc Đẩu với vòng 28 tú phương vị (*bảy năm năm ba mươi lăm*), dùng đúng mã chữ hiếm **2D966** (xuất hiện **8 lần** trong toàn tệp sạch — một trong những mã *ExtF* rõ nét nhất của bộ sách *Dịch Vĩ*!).
+- **Dấu vết sao / tự hình hiếm (mã mở rộng F 2D966, dòng thô 134–135):** Cụm *vận chi dĩ Đẩu, thuế chi dĩ [mã 2D966]* liên kết chuyển động cán sao Bắc Đẩu với vòng 28 tú phương vị (*bảy lần năm là ba mươi lăm*), dùng đúng mã chữ hiếm **2D966** (xuất hiện **8 lần** trong toàn tệp; lưu ý tự hình khảo dị vì dòng thô 84 cũng dùng chính mã này trong cụm *nguyệt chi [2D966]* kèm chú *nên đọc là dật*, cần thận trọng khi gán âm đọc cố định!).
 - **Lời tự phản tỉnh hiếm có của chính văn sấm vĩ (dòng thô 214–215):** Ngay bên trong phần cuối quyển, lời chú bất ngờ đặt câu hỏi đầy tỉnh táo *Lục đồ thế sấm hà thường khả pháp* (lời sấm ghi chép đời nào há có thể rập khuôn theo được) rồi chốt lại ý nghĩa đạo đức: bậc đế vương đọc sách chỉ nên **tự soi xét sửa lỗi chính mình (dĩ trách kỷ)** để giữ yên xã hội — chứ không phải mê tín vào điềm báo thần bí!
 - **Lặp lại trục Ngũ Đức và Càn Khôn định vị (dòng thô 240–241):** Câu kết phần giữa *tắc Càn Khôn định, ngũ đức cửu củng minh* khẳng định chỉ khi con người biết *tự tỉnh tự sửa*, trật tự trời đất — ngũ hành mới điều hòa bền vững.
 
@@ -133,7 +133,7 @@ Với **5.922 chữ Hán sạch**, *Dịch Vĩ Thị Loại Mưu* khép thêm m�
 
 - **13 mã mở rộng A:** Xuất hiện dày nhất gồm mã **38F2** (9 lần), mã **471F** (5 lần), mã **462E** (4 lần), mã **4749** (3 lần), mã **3A9A** (3 lần), mã **4BB7** (2 lần), mã **3479** (2 lần), mã **49DF** (2 lần) cùng 5 mã đơn khác.
 - **7 mã mở rộng B:** Xuất hiện dày nhất gồm mã **20240** (20 lần — chữ *hậu* cổ!), mã **29949** (2 lần), mã **20230** (2 lần), cùng 4 mã đơn **28F7B, 20AE4, 21A0B, 20164**.
-- **1 mã mở rộng F:** Mã **2D966** (8 lần — tên sao *Mão* cổ trong cụm *thuế chi dĩ Mão*!).
+- **1 mã mở rộng F:** Mã **2D966** (8 lần — giữ nguyên mã tự hình cổ chưa chốt âm đọc duy nhất do dòng 84 và dòng 134 có ngữ cảnh khác nhau!).
 
 ### Đối chiếu trực tiếp 8 dấu hiệu tai dị và 4 cặp quẻ xung hậu (dòng thô 136–176)
 
@@ -148,10 +148,10 @@ Với **5.922 chữ Hán sạch**, *Dịch Vĩ Thị Loại Mưu* khép thêm m�
 
 ### Tóm lược các phát hiện khảo dị then chốt
 
-- **Quy mô văn bản sạch:** **6.647 ký tự / 286 dòng / 5.922 chữ Hán thuộc bộ CJK chuẩn và mở rộng A–G** (thô trước lọc: **6.671 ký tự / 286 dòng / 5.922 chữ Hán**).
+- **Quy mô văn bản sau cắt dòng bản quyền thật:** Loại ký tự khoảng trắng không độ rộng còn **6.647 ký tự / 286 dòng / 5.922 chữ Hán**; cắt thêm 2 dòng ghi chú bản quyền cuối trang (dòng 258, 274) còn **6.561 ký tự / 284 dòng / 5.886 chữ Hán thuộc bộ CJK chuẩn và mở rộng A–G** (bỏ thêm dòng liên kết đầu tệp còn **5.877 chữ Hán**).
 - **21 mã chữ hiếm thuộc ba bộ mở rộng Unicode:** **13 mã mở rộng A** (mã 38F2 ×9, 471F ×5, 462E ×4, 4749 ×3, 3A9A ×3), **7 mã mở rộng B** (mã 20240 ×20, 29949 ×2, 20230 ×2), và **1 mã mở rộng F** (mã 2D966 ×8).
 - **Hệ đối xứng hoàn hảo 4 cặp Bát quái Hậu Thiên (180°):** *Chấn ↔ Đoài*, *Ly ↔ Khảm*, *Khôn ↔ Cấn*, *Tốn ↔ Càn*.
-- **Giữ nguyên 3 dấu ô vuông khuyết chữ** (dòng thô 159, 160, 166) và đính chính chữ *Thực → Thương* (dòng 143), chữ *vi* thừa (dòng 164).
+- **Giữ nguyên 4 ô vuông khuyết chữ trên dòng thô 159 (1), 160 (2), 166 (1)** — toàn tệp có **6 ô vuông** (thêm dòng 220 và 221) — và đính chính chữ *Thực → Thương* (dòng 143), chữ *vi* thừa (dòng 164).
 
 ### Kết luận phục dựng
 
