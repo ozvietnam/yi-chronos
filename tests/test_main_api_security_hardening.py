@@ -617,7 +617,9 @@ def test_312_redteam_paths_and_sync_auth(monkeypatch) -> None:
     assert _clean_public_overview_text("https://example.com/data/v1/items.json") == "https://example.com/data/v1/items.json"
     assert "data/tu_vi/" not in _clean_public_overview_text("Đối chiếu (28 Q1 + 73 Q2, data/tu_vi/di_ban_toan_thu.json).")
     sample_url = "https://github.com/ozvietnam/yi-chronos/blob/main/docs/guide.md"
-    assert _clean_public_obj({"primary_source_url": sample_url})["primary_source_url"] == sample_url
+    assert _clean_public_obj({"primary_source_url": sample_url})["primary_source_url"] == ""
+    ext_url = "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93"
+    assert _clean_public_obj({"primary_source_url": ext_url})["primary_source_url"] == ext_url
     r_gd = client.get("/api/wiki-12-tang/adr0002/tan-bien-guard")
     assert r_gd.status_code == 200
     gd_json = r_gd.json()

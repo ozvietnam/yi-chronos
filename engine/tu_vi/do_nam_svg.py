@@ -53,6 +53,8 @@ def do_nam_svg(birth: str, gender: str, year: int, timezone: str = "Asia/Ho_Chi_
             hoa_at.setdefault(b, []).append((lab, star))
 
     nq = year_que_method(year)
+    from engine.hoang_cuc.khoi_so import viet_of
+    the_que_vi = viet_of(nq["the_que"]) or nq["the_que"]
     from engine.tu_vi.from_birth import nam_am_lich
     _bstr = str(birth).strip()
     birth_year = int(_bstr) if (len(_bstr) == 4 and _bstr.isdigit()) else nam_am_lich(_bstr, timezone)
@@ -68,7 +70,7 @@ def do_nam_svg(birth: str, gender: str, year: int, timezone: str = "Asia/Ho_Chi_
     s = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" font-family="{FONT}">']
     s.append(f'<rect width="{W}" height="{H}" fill="#fbf7ef"/>')
     s.append(f'<text x="{W/2}" y="34" text-anchor="middle" font-size="22" fill="#2a2018" font-weight="bold">ĐỒ {year} — {can} {chi_nam} · lá số lưu niên</text>')
-    s.append(f'<text x="{W/2}" y="58" text-anchor="middle" font-size="12.5" fill="#7a5a2a">Mùa của thời: năm-quẻ {_esc(nq["han"])} {_esc(nq["viet"])} (thế {_esc(nq["the_que"])}) · Đại Vận: cung {_esc(pal.get(dv_branch,"?"))} ({_esc(dv_branch)}) · Lưu Niên: tứ hóa {can}</text>')
+    s.append(f'<text x="{W/2}" y="58" text-anchor="middle" font-size="12.5" fill="#7a5a2a">Mùa của thời: năm-quẻ {_esc(nq["han"])} {_esc(nq["viet"])} (thế {_esc(the_que_vi)}) · Đại Vận: cung {_esc(pal.get(dv_branch,"?"))} ({_esc(dv_branch)}) · Lưu Niên: tứ hóa {can}</text>')
     s.append(f'<text x="{W/2}" y="76" text-anchor="middle" font-size="11" fill="#999">đọc cấu trúc của năm để HÀNH cho thuận — không phán việc (Lộc xanh · Quyền lam · Khoa vàng · Kỵ đỏ)</text>')
 
     for b, (r, c) in POS.items():
