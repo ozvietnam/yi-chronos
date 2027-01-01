@@ -1761,6 +1761,7 @@ class _HolisticVerifyRequest(_AnalyzeRequest):
     """Yêu cầu kiểm chứng toàn cục Tử Vi, thêm kinh độ tùy chọn (mặc định Hà Nội 105.85°E)."""
 
     birth_longitude: Optional[float] = Field(default=None, ge=-180.0, le=180.0, allow_inf_nan=False)
+    birth_province: Optional[str] = Field(default=None, max_length=64)
 
     @field_validator("birth_longitude", mode="before")
     @classmethod
@@ -1790,6 +1791,7 @@ def tu_vi_holistic_verify(req: _HolisticVerifyRequest, request: Request) -> dict
             gender=person.gender,
             timezone=person.timezone or "Asia/Ho_Chi_Minh",
             birth_longitude=req.birth_longitude,
+            birth_province=(req.birth_province or "").strip() or None,
             tu_hoa_phai=phai,
         )
     except ValueError as e:

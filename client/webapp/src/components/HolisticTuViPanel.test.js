@@ -129,4 +129,34 @@ describe('HolisticTuViPanel (Đợt 343)', () => {
     await vi.waitFor(() => expect(el.textContent).toContain('Thanh 62%'))
     expect(el.querySelector('.htv-err')).toBeNull()
   })
+
+  it('chọn tỉnh/thành gửi lại birth_province và hiển thị Cặp Hình Tượng Kép cho trục trội', async () => {
+    const calls = []
+    vi.stubGlobal('fetch', vi.fn(async (_url, opts) => {
+      const b = JSON.parse(opts.body)
+      calls.push(b)
+      return new Response(JSON.stringify({
+        ...MAU,
+        gio_mat_troi_that: {
+          ...MAU.gio_mat_troi_that,
+          summary_vi: b.birth_province ? `Đã hiệu chỉnh theo ${b.birth_province}` : MAU.gio_mat_troi_that.summary_vi,
+        },
+      }), { status: 200 })
+    }))
+
+    const { el } = dung({ birthDatetimeLocal: '1990-08-14T10:50', gender: 'nam' })
+    const drawer = el.querySelector('.htv-drawer')
+    drawer.open = true
+    await vi.waitFor(() => expect(el.textContent).toContain('Thanh 62%'))
+    expect(calls[0].birth_province).toBeUndefined()
+    expect(el.querySelector('.htv-metaphor')?.textContent).toContain('Đỉnh núi đá đứng riêng giữ trục gió')
+
+    const sel = el.querySelector('#htv-province')
+    expect(sel).not.toBeNull()
+    sel.value = 'Phú Yên'
+    sel.dispatchEvent(new Event('change'))
+    await vi.waitFor(() => expect(calls.length).toBe(2))
+    expect(calls[1].birth_province).toBe('Phú Yên')
+    await vi.waitFor(() => expect(el.textContent).toContain('Đã hiệu chỉnh theo Phú Yên'))
+  })
 })
