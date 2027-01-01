@@ -189,6 +189,27 @@ describe("MaiHoaCastPanel", () => {
     det.dispatchEvent(new Event("toggle"));
     await cho();
     expect(goi.filter(([u]) => u.includes("/api/mai-hoa/day-hours"))).toHaveLength(1);
+
+    // Đổi ngày khi bảng đã đóng phải vô hiệu request cũ đang chạy (Đợt 438)
+    let resolveCu;
+    globalThis.fetch = vi.fn((url, opt) => {
+      if (url.includes("/api/mai-hoa/day-hours")) {
+        return new Promise((r) => { resolveCu = r; });
+      }
+      return origFetch(url, opt);
+    });
+    const oLuc = host.querySelector('input[type="datetime-local"]');
+    oLuc.value = "2027-03-01T10:00";
+    oLuc.dispatchEvent(new Event("input"));
+    await cho();
+    det.open = false;
+    det.dispatchEvent(new Event("toggle"));
+    oLuc.value = "2027-03-02T10:00";
+    oLuc.dispatchEvent(new Event("input"));
+    await cho();
+    resolveCu({ ok: true, status: 200, json: async () => ({ status: "ok", hours: sampleHours }) });
+    await cho();
+    expect(det.querySelectorAll("tbody tr")).toHaveLength(0);
   });
 });
 

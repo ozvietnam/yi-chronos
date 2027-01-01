@@ -194,4 +194,19 @@ describe("TongVan2027Card", () => {
     expect(body).not.toHaveProperty("birth_longitude");
     expect(body).not.toHaveProperty("birth_mien");
   });
+
+  it("cắt birthProvince quá 80 ký tự khớp max_length=80 phía backend (Đợt 438)", async () => {
+    app = createApp(TongVan2027Card, {
+      birthDatetimeLocal: "1990-05-17T08:30",
+      gender: "nam",
+      birthProvince: "A".repeat(120),
+    });
+    app.mount(host);
+    const det = host.querySelector('[data-test="tong-van-2027"]');
+    det.open = true;
+    det.dispatchEvent(new Event("toggle"));
+    await cho();
+    const body = JSON.parse(fetchMock.mock.calls[0][1].body);
+    expect(body.birth_province).toHaveLength(80);
+  });
 });
