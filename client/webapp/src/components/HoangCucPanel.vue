@@ -39,7 +39,7 @@ const namQue = ref(null);    // năm-quẻ theo PHÉP 经世 (hệ duy nhất, m
 const atoms = ref([]);
 
 // Người đang active = cùng lá số Tử Vi/Bát Tự → tự điền tuổi, không bắt gõ
-const personName = computed(() => (activePerson.value ? personLabel(activePerson.value) : ""));
+const personName = computed(() => (activePerson.value ? personLabel(activePerson.value).replace(/^👤\s*/, "") : ""));
 const personBirthYear = computed(() => {
   const p = activePerson.value;
   if (!p) return null;
