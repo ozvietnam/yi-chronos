@@ -80,6 +80,7 @@ data/
 !data/restored_books/nhan-tuong-bosanquet-1897-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-clifford-1901-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-green-1883-pd/index_12_tang.json
+!data/restored_books/nhan-tuong-sidgwick-1907-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-john-stuart-mill-1867-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-la-bruyere-1885-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-la-rochefoucauld-1896-pd/index_12_tang.json
@@ -163,6 +164,7 @@ data/
 !data/restored_books/nhan-tuong-trang-tu-tac-duong-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-trang-tu-ngu-ngon-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-trang-tu-ngu-phu-pd/index_12_tang.json
+!data/restored_books/nhan-tuong-trang-tu-liet-ngu-khau-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-trang-tu-thu-thuy-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-luan-ngu-nhan-uyen-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-john-locke-1889-pd/index_12_tang.json
@@ -425,6 +427,7 @@ data/published/*
 !data/published/nhan-tuong-bosanquet-1897-v1.0.pdf
 !data/published/nhan-tuong-clifford-1901-v1.0.pdf
 !data/published/nhan-tuong-green-1883-v1.0.pdf
+!data/published/nhan-tuong-sidgwick-1907-v1.0.pdf
 !data/published/nhan-tuong-john-stuart-mill-1867-v1.0.pdf
 !data/published/nhan-tuong-la-bruyere-1885-v1.0.pdf
 !data/published/nhan-tuong-la-rochefoucauld-1896-v1.0.pdf
@@ -488,6 +491,7 @@ data/published/*
 !data/published/nhan-tuong-trang-tu-tac-duong-v1.0.pdf
 !data/published/nhan-tuong-trang-tu-ngu-ngon-v1.0.pdf
 !data/published/nhan-tuong-trang-tu-ngu-phu-v1.0.pdf
+!data/published/nhan-tuong-trang-tu-liet-ngu-khau-v1.0.pdf
 !data/published/nhan-tuong-trang-tu-thu-thuy-v1.0.pdf
 !data/published/nhan-tuong-luan-ngu-nhan-uyen-v1.0.pdf
 !data/published/nhan-tuong-luan-ngu-quy-thi-v1.0.pdf

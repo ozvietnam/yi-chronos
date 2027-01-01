@@ -1052,6 +1052,17 @@ const BRIDGES = [
     westView: "Lấy tự phản tư làm gốc để hiểu động cơ thật, và luôn đọc hoàn cảnh song hành cùng lựa chọn trách nhiệm.",
     action: "Hôm nay bỏ bớt một phút gồng diễn, nghỉ mắt và thở sâu để thần thái thư giãn tự nhiên từ bên trong.",
   },
+  {
+    id: "liet-ngu-khau-sidgwick",
+    short: "Cửu Trưng & Giữ kỳ vọng công bằng",
+    eastSource: "Trang Tử · Liệt Ngự Khấu",
+    eastQuote: "“Vẻ ngoài dày khó đoán lòng sâu; chín phép quan sát thực tế lấy hành vi giữ hẹn làm gốc, dùng lòng lệch mà cân thì cân chẳng phẳng.”",
+    eastView: "Nhắc mình khiêm tốn hơn khi trọng trách tăng, không dựa vào ưu thế ngoại hình mà quên rèn luyện bản lĩnh.",
+    westSource: "Henry Sidgwick (1907)",
+    westQuote: "“Công bằng rút từ so sánh nhiều hành vi cụ thể và giữ đúng kỳ vọng bình thường; đừng tự dối lòng về điểm yếu của mình.”",
+    westView: "Bảo vệ quyền lựa chọn cân nhắc trước thuyết định mệnh, đối xử bình đẳng và điều tiết ham muốn vừa phải.",
+    action: "Hôm nay giữ trọn một lời hẹn đúng giờ, và ghi lại trung thực một điểm yếu nhỏ kèm một bước sửa trong tuần.",
+  },
 ];
 
 const selectedId = ref("fold");

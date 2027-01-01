@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-sidgwick-1907-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Henry Sidgwick · The Methods of Ethics (7th ed., London: Macmillan, 1907; gốc 1874) về lựa chọn cân nhắc, đối chiếu nhiều hành vi, công bằng, giữ chữ tín, điều tiết ham muốn và nhìn thẳng điểm yếu bản thân.",
+  "monographs": [
+    {
+      "slug": "sw-01-tu-do-can-nhac",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Trước lập luận định mệnh luôn có ý thức rõ về lựa chọn cân nhắc",
+      "title_zh": "Methods of Ethics · Free Deliberation",
+      "primary_source_url": "https://archive.org/details/methodsofethics00sidguoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Against the formidable array of cumulative evidence offered for Determinism there is to be set the immediate affirmation of consciousness in the moment of deliberate action.",
+      "summary_vi": "Sidgwick giữ thái độ thận trọng kiểu khoa học Anh: dù hoàn cảnh và thói quen có ảnh hưởng lớn, tại khoảnh khắc cân nhắc trước quyết định ta vẫn có quyền chọn hướng lành mạnh hơn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu đạo đức học phân tích phạm vi công cộng (Henry Sidgwick, Macmillan, ấn bản thứ 7 năm 1907, bản đầu 1874, Internet Archive). Chỉ dùng để khẳng định tự do cân nhắc khi hành động, so sánh nhiều hành vi công bằng trước khi khái quát, giữ lời hứa và kỳ vọng minh bạch, điều tiết ham muốn và trung thực với điểm yếu của bản thân — không thay thế chẩn đoán y khoa hay đoán mệnh. Dùng để củng cố tinh thần chủ động, không hứa hẹn thoát khỏi mọi khó khăn thực tế.",
+      "author_context": {
+        "era_vi": "Ấn bản London: Macmillan, 1907 (ấn bản thứ 7 · bản đầu 1874; Internet Archive)",
+        "authors_vi": "Henry Sidgwick (1907 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Trước mọi lập luận thuyết định mệnh vẫn tồn tại ý thức rõ ràng về lựa chọn có cân nhắc; định nghĩa công bằng phải rút ra từ so sánh nhiều hành vi cụ thể thay vì võ đoán; công bằng đòi hỏi tôn trọng phần hạnh phúc chính đáng của mỗi người; giữ chữ tín đáp ứng kỳ vọng bình thường là nền tảng tin cậy; thói quen điều tiết ham muốn đem lại lợi ích lâu dài; trung thực nhận rõ giới hạn của mình tốt hơn tự dối lòng.",
+        "polemical_target_vi": "Tư duy thuyết định mệnh phủ nhận quyền tự sửa mình, khái quát vội từ một trường hợp riêng, thất hứa xem nhẹ kỳ vọng hợp lý và tự ru ngủ về những thói quen yếu chưa sửa."
+      }
+    },
+    {
+      "slug": "sw-02-so-sanh-nhieu-hanh-vi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Muốn định nghĩa công bằng phải đối chiếu nhiều hành vi cụ thể rồi mới đúc kết",
+      "title_zh": "Methods of Ethics · Comparing Actions",
+      "primary_source_url": "https://archive.org/details/methodsofethics00sidguoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Thus the definition of Justice would be sought by comparing different actions commonly judged to be just, and framing a general proposition that would harmonise with all these particular judgments.",
+      "summary_vi": "Phương pháp đối chiếu song hành hoàn hảo với Cửu Trưng trong Liệt Ngự Khấu: chỉ khi gom đủ nhiều hành động cụ thể trong nhiều tình huống mới dám rút ra nhận định chung đáng tin.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu đạo đức học phân tích phạm vi công cộng (Henry Sidgwick, Macmillan, ấn bản thứ 7 năm 1907, bản đầu 1874, Internet Archive). Chỉ dùng để khẳng định tự do cân nhắc khi hành động, so sánh nhiều hành vi công bằng trước khi khái quát, giữ lời hứa và kỳ vọng minh bạch, điều tiết ham muốn và trung thực với điểm yếu của bản thân — không thay thế chẩn đoán y khoa hay đoán mệnh. Không vội gắn nhãn tính cách từ một câu chuyện hoặc một bức ảnh đơn lẻ.",
+      "author_context": {
+        "era_vi": "Ấn bản London: Macmillan, 1907 (ấn bản thứ 7 · bản đầu 1874; Internet Archive)",
+        "authors_vi": "Henry Sidgwick (1907 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Trước mọi lập luận thuyết định mệnh vẫn tồn tại ý thức rõ ràng về lựa chọn có cân nhắc; định nghĩa công bằng phải rút ra từ so sánh nhiều hành vi cụ thể thay vì võ đoán; công bằng đòi hỏi tôn trọng phần hạnh phúc chính đáng của mỗi người; giữ chữ tín đáp ứng kỳ vọng bình thường là nền tảng tin cậy; thói quen điều tiết ham muốn đem lại lợi ích lâu dài; trung thực nhận rõ giới hạn của mình tốt hơn tự dối lòng.",
+        "polemical_target_vi": "Tư duy thuyết định mệnh phủ nhận quyền tự sửa mình, khái quát vội từ một trường hợp riêng, thất hứa xem nhẹ kỳ vọng hợp lý và tự ru ngủ về những thói quen yếu chưa sửa."
+      }
+    },
+    {
+      "slug": "sw-03-ton-trong-hanh-phuc-binh-dang",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Công bằng đòi hỏi tôn trọng phần hạnh phúc chính đáng ngang nhau của mọi người",
+      "title_zh": "Methods of Ethics · Equal Share",
+      "primary_source_url": "https://archive.org/details/methodsofethics00sidguoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Justice, it has been thought, prescribes simply that each should have an equal share of happiness, as far as happiness depends on the action of others.",
+      "summary_vi": "Một nguyên tắc đạo đức sáng rõ cho mọi công cụ đọc tướng hiện đại: mọi người đều xứng đáng được đối xử tôn trọng và công bằng như nhau, không thiên vị theo ngoại hình cao thấp hay sang hèn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu đạo đức học phân tích phạm vi công cộng (Henry Sidgwick, Macmillan, ấn bản thứ 7 năm 1907, bản đầu 1874, Internet Archive). Chỉ dùng để khẳng định tự do cân nhắc khi hành động, so sánh nhiều hành vi công bằng trước khi khái quát, giữ lời hứa và kỳ vọng minh bạch, điều tiết ham muốn và trung thực với điểm yếu của bản thân — không thay thế chẩn đoán y khoa hay đoán mệnh. Cấm hoàn toàn việc xếp hạng giá trị con người theo đặc điểm thể chất.",
+      "author_context": {
+        "era_vi": "Ấn bản London: Macmillan, 1907 (ấn bản thứ 7 · bản đầu 1874; Internet Archive)",
+        "authors_vi": "Henry Sidgwick (1907 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Trước mọi lập luận thuyết định mệnh vẫn tồn tại ý thức rõ ràng về lựa chọn có cân nhắc; định nghĩa công bằng phải rút ra từ so sánh nhiều hành vi cụ thể thay vì võ đoán; công bằng đòi hỏi tôn trọng phần hạnh phúc chính đáng của mỗi người; giữ chữ tín đáp ứng kỳ vọng bình thường là nền tảng tin cậy; thói quen điều tiết ham muốn đem lại lợi ích lâu dài; trung thực nhận rõ giới hạn của mình tốt hơn tự dối lòng.",
+        "polemical_target_vi": "Tư duy thuyết định mệnh phủ nhận quyền tự sửa mình, khái quát vội từ một trường hợp riêng, thất hứa xem nhẹ kỳ vọng hợp lý và tự ru ngủ về những thói quen yếu chưa sửa."
+      }
+    },
+    {
+      "slug": "sw-04-giu-ky-vong-binh-thuong",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Công bằng và giữ chữ tín gắn với việc đáp ứng những kỳ vọng hợp lý",
+      "title_zh": "Methods of Ethics · Good Faith & Expectations",
+      "primary_source_url": "https://archive.org/details/methodsofethics00sidguoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "I called this a duty not so much of Good Faith as of Justice, which prescribes the fulfilment of normal expectations.",
+      "summary_vi": "Nối trực tiếp với phép thử giữ hẹn (急與之期而觀其信): uy tín không cần khoe bằng giọng nói vang, mà đo rất rõ qua việc làm đúng lời đã hứa và tôn trọng kỳ vọng chính đáng của người cộng tác.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu đạo đức học phân tích phạm vi công cộng (Henry Sidgwick, Macmillan, ấn bản thứ 7 năm 1907, bản đầu 1874, Internet Archive). Chỉ dùng để khẳng định tự do cân nhắc khi hành động, so sánh nhiều hành vi công bằng trước khi khái quát, giữ lời hứa và kỳ vọng minh bạch, điều tiết ham muốn và trung thực với điểm yếu của bản thân — không thay thế chẩn đoán y khoa hay đoán mệnh. Đánh giá độ tin cậy qua lịch sử giữ hẹn thực tế thay vì ấn tượng gương mặt.",
+      "author_context": {
+        "era_vi": "Ấn bản London: Macmillan, 1907 (ấn bản thứ 7 · bản đầu 1874; Internet Archive)",
+        "authors_vi": "Henry Sidgwick (1907 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Trước mọi lập luận thuyết định mệnh vẫn tồn tại ý thức rõ ràng về lựa chọn có cân nhắc; định nghĩa công bằng phải rút ra từ so sánh nhiều hành vi cụ thể thay vì võ đoán; công bằng đòi hỏi tôn trọng phần hạnh phúc chính đáng của mỗi người; giữ chữ tín đáp ứng kỳ vọng bình thường là nền tảng tin cậy; thói quen điều tiết ham muốn đem lại lợi ích lâu dài; trung thực nhận rõ giới hạn của mình tốt hơn tự dối lòng.",
+        "polemical_target_vi": "Tư duy thuyết định mệnh phủ nhận quyền tự sửa mình, khái quát vội từ một trường hợp riêng, thất hứa xem nhẹ kỳ vọng hợp lý và tự ru ngủ về những thói quen yếu chưa sửa."
+      }
+    },
+    {
+      "slug": "sw-05-dieu-tiet-ham-muon",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Thói quen tiết chế và điều hòa mong muốn luôn đem lại sự vững vàng",
+      "title_zh": "Methods of Ethics · Moderation",
+      "primary_source_url": "https://archive.org/details/methodsofethics00sidguoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "The habit of moderating and controlling our desires generally is recognised by Common Sense as useful and desirable, but with less distinctness and emphasis.",
+      "summary_vi": "Tương ứng với lời nhắc tiết chế lợi thế hình thể và giữ tâm cân bằng trong Liệt Ngự Khấu: tự chủ vừa phải trước cơn nóng vội và ham muốn tức thời giữ cho khí sắc ổn định dài lâu.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu đạo đức học phân tích phạm vi công cộng (Henry Sidgwick, Macmillan, ấn bản thứ 7 năm 1907, bản đầu 1874, Internet Archive). Chỉ dùng để khẳng định tự do cân nhắc khi hành động, so sánh nhiều hành vi công bằng trước khi khái quát, giữ lời hứa và kỳ vọng minh bạch, điều tiết ham muốn và trung thực với điểm yếu của bản thân — không thay thế chẩn đoán y khoa hay đoán mệnh. Áp dụng như thói quen tự rèn nhẹ nhàng mỗi tuần.",
+      "author_context": {
+        "era_vi": "Ấn bản London: Macmillan, 1907 (ấn bản thứ 7 · bản đầu 1874; Internet Archive)",
+        "authors_vi": "Henry Sidgwick (1907 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Trước mọi lập luận thuyết định mệnh vẫn tồn tại ý thức rõ ràng về lựa chọn có cân nhắc; định nghĩa công bằng phải rút ra từ so sánh nhiều hành vi cụ thể thay vì võ đoán; công bằng đòi hỏi tôn trọng phần hạnh phúc chính đáng của mỗi người; giữ chữ tín đáp ứng kỳ vọng bình thường là nền tảng tin cậy; thói quen điều tiết ham muốn đem lại lợi ích lâu dài; trung thực nhận rõ giới hạn của mình tốt hơn tự dối lòng.",
+        "polemical_target_vi": "Tư duy thuyết định mệnh phủ nhận quyền tự sửa mình, khái quát vội từ một trường hợp riêng, thất hứa xem nhẹ kỳ vọng hợp lý và tự ru ngủ về những thói quen yếu chưa sửa."
+      }
+    },
+    {
+      "slug": "sw-06-khong-tu-doi-diem-yeu",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Không nên tự dối lòng về điểm yếu hay xem nhẹ công sức cần để sửa",
+      "title_zh": "Methods of Ethics · Honest Self-Assessment",
+      "primary_source_url": "https://archive.org/details/methodsofethics00sidguoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "On neither theory is it reasonable that we should deceive ourselves as to the extent of our weakness, or ignore it in the forecast of our conduct, or suppose it more easily remediable than it really is.",
+      "summary_vi": "Lời nhắc thực tế và tỉnh táo nhất khi khép lại cuốn sách: muốn sửa một thói quen chưa tốt (nóng nảy, ngủ muộn, hay vội vàng), trước hết phải nhìn thẳng vào mức độ thật của nó và kiên trì từng bước.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu đạo đức học phân tích phạm vi công cộng (Henry Sidgwick, Macmillan, ấn bản thứ 7 năm 1907, bản đầu 1874, Internet Archive). Chỉ dùng để khẳng định tự do cân nhắc khi hành động, so sánh nhiều hành vi công bằng trước khi khái quát, giữ lời hứa và kỳ vọng minh bạch, điều tiết ham muốn và trung thực với điểm yếu của bản thân — không thay thế chẩn đoán y khoa hay đoán mệnh. Nhìn rõ điểm yếu để lập kế hoạch sửa từng chút, không dùng để tự ti hay trách mắng.",
+      "author_context": {
+        "era_vi": "Ấn bản London: Macmillan, 1907 (ấn bản thứ 7 · bản đầu 1874; Internet Archive)",
+        "authors_vi": "Henry Sidgwick (1907 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Trước mọi lập luận thuyết định mệnh vẫn tồn tại ý thức rõ ràng về lựa chọn có cân nhắc; định nghĩa công bằng phải rút ra từ so sánh nhiều hành vi cụ thể thay vì võ đoán; công bằng đòi hỏi tôn trọng phần hạnh phúc chính đáng của mỗi người; giữ chữ tín đáp ứng kỳ vọng bình thường là nền tảng tin cậy; thói quen điều tiết ham muốn đem lại lợi ích lâu dài; trung thực nhận rõ giới hạn của mình tốt hơn tự dối lòng.",
+        "polemical_target_vi": "Tư duy thuyết định mệnh phủ nhận quyền tự sửa mình, khái quát vội từ một trường hợp riêng, thất hứa xem nhẹ kỳ vọng hợp lý và tự ru ngủ về những thói quen yếu chưa sửa."
+      }
+    }
+  ]
+}

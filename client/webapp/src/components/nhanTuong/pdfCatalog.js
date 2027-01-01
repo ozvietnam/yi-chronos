@@ -1,4 +1,4 @@
-// Danh mục tường minh 190 ấn phẩm PDF cổ điển công cộng (95 Á Đông · 95 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
+// Danh mục tường minh 192 ấn phẩm PDF cổ điển công cộng (96 Á Đông · 96 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
 export const PDF_CATALOG = [
   {
     "id": "nhan-tuong-linh-khu-ngu-sac-pd",
@@ -1139,5 +1139,17 @@ export const PDF_CATALOG = [
     "tradition": "tay",
     "title": "Green · Đạo Đức Học (1883)",
     "sub": "8 tr A5 · Tự phản tư, tách phản xạ cơ thể & tự do lựa chọn"
+  },
+  {
+    "id": "nhan-tuong-trang-tu-liet-ngu-khau-pd",
+    "tradition": "dong",
+    "title": "Trang Tử · Liệt Ngự Khấu",
+    "sub": "8 tr A5 · Cửu Trưng thực chứng, dáng khiêm & tâm công bằng"
+  },
+  {
+    "id": "nhan-tuong-sidgwick-1907-pd",
+    "tradition": "tay",
+    "title": "Sidgwick · Đạo Đức Học (1907)",
+    "sub": "8 tr A5 · Công bằng, giữ hẹn & nhìn thẳng điểm yếu mình"
   }
 ];
