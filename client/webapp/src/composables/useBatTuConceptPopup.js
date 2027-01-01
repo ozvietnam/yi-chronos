@@ -36,10 +36,13 @@ function extractPlainDual(gl) {
 
 async function loadGlossaryMap() {
   if (!glossaryPromise) {
-    glossaryPromise = (async () => {
+    const reqPromise = (async () => {
       try {
         const r = await fetch("/api/bat-tu/glossary");
-        if (!r || !r.ok) return new Map();
+        if (!r || !r.ok) {
+          if (glossaryPromise === reqPromise) glossaryPromise = null;
+          return new Map();
+        }
         const data = await r.json();
         const map = new Map();
         const list = Array.isArray(data?.concepts) ? data.concepts : [];
@@ -50,9 +53,11 @@ async function loadGlossaryMap() {
         }
         return map;
       } catch {
+        if (glossaryPromise === reqPromise) glossaryPromise = null;
         return new Map();
       }
     })();
+    glossaryPromise = reqPromise;
   }
   return glossaryPromise;
 }
