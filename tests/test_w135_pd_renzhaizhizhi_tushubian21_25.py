@@ -136,7 +136,7 @@ def test_w135_domain_accuracy_and_scholarly_notes() -> None:
         "1264",
         "26 quyển",
         "79 điều",
-        "404 loại bệnh",
+        "404 bệnh",
         "18 ngày",
     ):
         assert token in rz, f"RZ missing: {token}"

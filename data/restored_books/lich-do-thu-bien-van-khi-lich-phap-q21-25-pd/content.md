@@ -23,11 +23,11 @@ Quét tần suất trên chuỗi ký tự đã loại bỏ khoảng trắng củ
 - **Từ vựng lịch sóc cốt lõi**: chữ **Lịch** (viết thống nhất bằng dị thể chuyên dụng của Văn Uyên Các) xuất hiện **648 lần**; **Sóc** **229 lần**; **Nhuận** **166 lần**; **Vọng** **34 lần**; **Tuế sai** (gộp hai dị thể) **24 lần** (1 cộng 23); **Khí doanh** **17 lần**; **Sóc hư** (gộp hai dị thể) **20 lần** (4 cộng 16).
 - **Bốn mốc phân chí**: **Đông chí** **112 lần**, **Thu phân** **50 lần**, **Hạ chí** **46 lần**, **Xuân phân** **45 lần** (tổng **253 lần**).
 - **Các hệ lịch và nhà lịch học cổ**: **Đại Diễn** **35 lần**, **Thụ Thời** **35 lần**, **Thái Sơ** **33 lần**, **Nhất Hành** **28 lần**, **Quách Thủ Kính** **15 lần**, **Hứa Hoành** **7 lần**, **Đại Thống** **5 lần**, **Thiệu Tử** **4 lần**.
-- **Nhật nguyệt thực, luật lữ và Dịch quái**: **Nhật thực** **14 lần**, **Nguyệt thực** **9 lần**, **Giao thực** **6 lần** (tổng **29 lần**); **Luật lữ** (gộp dị thể) **5 lần** (1 cộng 4); **Càn** **118 lần**, **Khôn** **105 lần**.
+- **Nhật nguyệt thực, luật lữ và Dịch quái**: **Nhật thực** (dạng chữ *thực*) **14 lần** (cộng **4 lần** dị thể *thực/xâm thực* thành **18 lần**), **Nguyệt thực** **9 lần** (cộng **1 lần** dị thể thành **10 lần**), **Giao thực** **6 lần** (tổng gộp cả hai dị thể đạt **34 lần**); **Luật lữ** (gộp dị thể) **5 lần** (1 cộng 4); **Càn** **118 lần**, **Khôn** **105 lần**.
 
 ### Các Mã Chữ Hiếm Đáng Chú Ý
 
-- **Mở rộng C (2 mã)**: mã **2B387** (*mông* trong *mông mại*, 5 lần) và **2AE13** (*khí* trong *Tử khí*, tức một trong tứ dư Nhật Bột – Tử Khí – La Hầu – Kế Đô, 4 lần).
+- **Mở rộng C (2 mã)**: mã **2B387** (*mông* trong *mông mại*, 5 lần) và **2AE13** (*khí* trong *Tử khí*, tức một trong tứ dư **Nguyệt Bột** – Tử Khí – La Hầu – Kế Đô, 4 lần).
 - **Mở rộng D (1 mã)**: mã **2B74A** (**37 lần**, dị thể chữ *truyện* trong *Tả truyện viết*).
 - **Mở rộng F (3 mã)**: mã **2D966** (**24 lần**, dị thể chữ *Mão* trong câu *Đại Lương Mão Tất dã*), **2D9C2** (**18 lần**, chữ *bạo* trong *bạo phong*), **2E789** (1 lần, dị thể chữ *hồi* trong câu *tinh hồi vu thiên*).
 - **Một số mã mở rộng A và B tần suất cao**: ở vùng A nổi bật là **3479** (*hội*, 127 lần), **3760** (*minh*, 18 lần), **38F2** (*vi*, 14 lần), **41FF** (12 lần), **3B0B** (8 lần), **3AD6** (8 lần). Ở vùng B đứng đầu là **248E5** (*huyền*, 85 lần), **20240** (*hậu*, 37 lần), **28F7B** (*lệ*, 22 lần), **244F0** (*qua*, 6 lần), **2239E** (5 lần), **24BDD** (5 lần).
@@ -111,7 +111,7 @@ Tiếp ngay sau các hằng số tính toán, Tập 24 lưu lại bài thơ bả
 - **Tháng không có Vũ thủy**: định nhuận tháng chạp (Sửu). Nguyên bản dẫn luôn ví dụ thực: năm **Vạn Lịch thứ ba Ất Hợi** (**1575 dương lịch**), ngày mồng một tháng Giêng đã là tiết Vũ thủy, nên năm trước đó phải đặt **tháng 12 nhuận**.
 - **Quy luật đối ứng trọn năm**: không có Xuân phân định nhuận tháng Giêng (Dần); Cốc vũ nhuận tháng hai; Tiểu mãn nhuận tháng ba (Thìn); Hạ chí thường nhuận tháng tư; Đại thử nhuận tháng năm; Xử thử thường nhuận tháng sáu; Thu phân nhuận tháng bảy (Thân); Sương giáng nhuận tháng tám (Dậu); Tiểu tuyết nhuận tháng chín; Đông chí nhuận tháng mười; Đại hàn gặp tháng Tý (tháng mười một).
 
-Cuối đoạn tính nhẩm ba năm một nhuận, văn bản đưa số xấp xỉ: một năm dư **10,89 phần ngày** (365,25 trừ 354,36 bằng 10,89), tích ba năm được **32,67 ngày** (nhân ba đúng 32,67), suy rộng ra **3 năm một nhuận, 5 năm hai nhuận, 19 năm bảy nhuận thành một Chương**. Tiếp đó nối theo truyền thống Tam Thống lịch: **27 Chương thành một Hội** (27 nhân 19 bằng **513 năm**), **3 Hội thành một Thống** (1.539 năm), **3 Thống thành một Nguyên** (4.617 năm).
+Cuối đoạn tính nhẩm ba năm một nhuận, văn bản đưa số xấp xỉ: một năm dư **10,89 phần ngày** (365,25 trừ 354,36 bằng 10,89), tích ba năm được **32,67 ngày** (nhân ba đúng 32,67), suy rộng ra **3 năm một nhuận, 5 năm hai nhuận, 19 năm bảy nhuận thành một Chương**. Tiếp đó nối theo truyền thống Tam Thống lịch: **27 Chương thành một Hội** (27 nhân 19 bằng **513 năm**), **3 Hội thành một Thống** (1.539 năm), **3 Thống thành một Nguyên** (**4.617 năm** — lưu ý nguyên bản Văn Uyên Các chép nhầm đơn vị thành *4.617 chương* thay vì *4.617 năm*).
 
 <!-- page 8 -->
 ## Tập 25: Nghiêu Điển Trung Tinh và Triết Lý Lý – Số Lịch Pháp

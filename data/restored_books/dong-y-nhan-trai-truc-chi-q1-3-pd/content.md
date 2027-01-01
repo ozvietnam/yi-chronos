@@ -5,7 +5,7 @@ Bộ **Nhân Trai Trực Chỉ** (tên đầy đủ trong thư mục đời Minh
 
 ## Kiểm Toán Định Lượng Khối Nguồn Văn Uyên Các
 
-Sau khi cắt sạch dòng chú thích bản quyền cuối trang và chuẩn hóa khoảng trắng, năm tệp nguồn ghi nhận số liệu chính xác theo từng bảng mã Unicode:
+Sau khi cắt sạch dòng chú thích bản quyền cuối trang, loại bỏ **379 ký tự độ rộng bằng không** và chuẩn hóa khoảng trắng, năm tệp nguồn ghi nhận số liệu chính xác theo từng bảng mã Unicode:
 
 - **Đề yếu** (tổng duyệt tháng năm năm Càn Long thứ bốn mươi hai — 1777 dương lịch, do Kỷ Quân, Lục Tích Hùng, Tôn Sĩ Nghị tổng soạn): **502 ký tự**, **47 dòng**, **436 chữ Hán thuộc bộ CJK chuẩn và mở rộng A–G**.
 - **Nguyên tự** (bài tự viết của Dương Sĩ Doanh năm 1264 và bài dẫn nối tiếp): **799 ký tự**, **56 dòng**, **737 chữ Hán thuộc bộ CJK chuẩn và mở rộng A–G**.
@@ -29,17 +29,17 @@ Tổng cộng năm tệp nguồn đạt **58.511 ký tự**, **3.808 dòng** và
 
 - **Mở rộng C (1 mã)**: mã **2B387** (1 lần, chữ *mông* trong câu bàn về việc chịu ân huệ y thuật ở phần Nguyên tự).
 - **Mở rộng D (1 mã)**: mã **2B74A** (**13 lần**, dị thể chữ *truyện* dùng trong cụm *gia truyền*).
-- **Mở rộng F (1 mã)**: mã **2E483** (2 lần, chữ *đình* trong tên vị thuốc *đình lịch tử* đi sau mộc hương).
+- **Mở rộng F (1 mã)**: mã **2E483** (2 lần, chữ *đình* trong tên vị thuốc *đình lịch* — một lần đi sau mộc hương, một lần đứng trước mộc hương trong tên bài thuốc *Đình lịch Mộc hương tán*).
 - **Các mã mở rộng A nổi bật**: đứng đầu là mã **356E** (*phủ* trong kỹ thuật thái thuốc *phủ trớ*, **39 lần**), tiếp theo là **3E03** (*điểm*, 9 lần), **3D7C** (*tả*, 8 lần), **3479** (*hội*, 7 lần), **47F1** (*sơ* trong mạch sác sơ, 6 lần), **44FB** (*khấu* trong bạch đậu khấu, 5 lần).
-- **Các mã mở rộng B nổi bật**: mã **244F0** (*qua* trong *qua đế tán*, **13 lần**), **260B3** (*khẩn* trong mạch phù khẩn, 9 lần), **248E5** (*huyền*, 6 lần), **20EF3** (*thấu* trong khái thấu, 4 lần), **21072** (*sân/tật*, 3 lần), **20240** (*hậu* trong chứng hậu, 2 lần).
+- **Các mã mở rộng B nổi bật**: mã **244F0** (*qua* trong *qua đế tán*, **13 lần**), **260B3** (*khẩn* trong mạch phù khẩn, 9 lần), **248E5** (*huyền*, 6 lần), **20EF3** (*thấu* trong khái thấu, 4 lần), **21072** (*đế/tị*, nghĩa là hắt hơi, 3 lần), **20240** (*hậu* trong chứng hậu, 2 lần).
 
 <!-- page 3 -->
 ## Khảo Dị Đề Yếu Tứ Khố và Lời Tự Năm 1264
 
 Bài **Đề yếu** trong *Khâm Định Tứ Khố Toàn Thư* giải quyết gọn gàng hai điểm nhầm lẫn kéo dài hơn hai trăm năm trong giới thư mục học:
 
-- **Khảo chứng số quyển**: Lời tựa của Dư Tuyên (năm Gia Tĩnh 1550) chép sách chia thành **28 quyển**, phân **79 điều**. Sử quan Tứ Khố kiểm tra thực tế thấy **đúng 79 điều** nhưng toàn bộ sách chỉ có **26 quyển** (khớp với *Quốc sử Kinh tịch chí* của Tiêu Hoằng), kết luận lời tựa kia đã chép nhầm số quyển từ 26 thành 28.
-- **Phân biệt tác giả gốc và phần phụ di**: Từng mục phương thuốc có tiêu đề *Phụ di* là phần **Chu Sùng Chính** đời Minh bổ sung thêm khi khắc in. Sách của Tiêu Hoằng lại gộp chung tên *Nhân Trai Trực Chỉ Phụ Di Phương* rồi chỉ ghi một mình Dương Sĩ Doanh soạn, vô tình gán cả phần đời Minh cho tác giả đời Tống.
+- **Khảo chứng số quyển**: Lời tựa của **Xà Tẩm** (năm Gia Tĩnh 1550; bản *Nguyên tự* viết họ *Dư*, bản *Đề yếu* viết họ *Xà*) chép sách chia thành **28 quyển**, phân **79 điều**. Sử quan Tứ Khố kiểm tra thực tế thấy **đúng 79 điều** nhưng toàn bộ sách chỉ có **26 quyển** (khớp với *Quốc sử Kinh tịch chí* của **Tiêu Hồng**), kết luận lời tựa kia đã chép nhầm số quyển từ 26 thành 28.
+- **Phân biệt tác giả gốc và phần phụ di**: Từng mục phương thuốc có tiêu đề *Phụ di* là phần **Chu Sùng Chính** đời Minh bổ sung thêm khi khắc in. Sách của Tiêu Hồng lại gộp chung tên *Nhân Trai Trực Chỉ Phụ Di Phương* rồi chỉ ghi một mình Dương Sĩ Doanh soạn, vô tình gán cả phần đời Minh cho tác giả đời Tống.
 - **Nghi vấn ở phụ lục Thương hàn loại thư**: Bộ bảy quyển *Thương hàn loại thư* được viết **trước** cả *Nhân Trai Trực Chỉ* (như chính tự đề Dương Sĩ Doanh xác nhận). Tuy tiêu đề đầu quyển vẫn ghi *Chu Sùng Chính phụ di*, kiểm tra toàn văn lại thấy văn mạch liền lạc không có phần phụ di tách rời, chỉ riêng cuối bài phú chứng trị có ba đồ thức (*Tư thiên tại tuyền đồ*, *Ngũ vận lục khí đồ*, *Thương hàn mạch pháp chỉ chưởng đồ*) gắn chữ *phụ*. Sử quan Tứ Khố chọn thái độ khảo chứng thận trọng, không tự ý sửa bừa khi bản Tống gốc đã thất truyền.
 
 ### Giá Trị Sử Liệu Của Cụm Từ 404 Bệnh Trong Nguyên Tự Đích Thực
@@ -61,7 +61,7 @@ Mở đầu tập đầu tiên, bài **Ngũ tạng sở chủ luận** xây dự
 
 ### Thất Tình và Hai Cửa Ngõ Mạch Học: Nhân Nghênh – Khí Khẩu
 
-Tác giả nêu rõ vai trò chẩn đoán của hai vị trí bắt mạch cổ truyền: **tả quan là Nhân nghênh** (xem cửa ngõ sáu khí phong, hàn, thử, thấp, nhiệt, táo xâm nhập) và **hữu quan là Khí khẩu** (nhận biết khí tạng uất thông cùng thực khí tụ tán đầy vơi). Song song với ngoại tà là nội nhân thất tình: ưu sầu tư lự dễ hao **Tâm thần**, giận dữ khí nghịch tổn **Can khí**, dục vọng quá độ hại **Thận**, thân lạnh uống lạnh tổn **Phế**, đói no lao nhọc thương **Tỳ**.
+Tác giả nêu rõ vai trò chẩn đoán của hai vị trí bắt mạch cổ truyền: **tả quan là Nhân nghênh** (xem cửa ngõ sáu khí phong, hàn, thử, thấp, nhiệt, táo xâm nhập) và **hữu quan là Khí khẩu** (nhận biết khí tạng uất thông cùng **khí ăn uống** tụ tán đầy vơi). Song song với ngoại tà là nội nhân thất tình: ưu sầu tư lự dễ hao **Tâm thần**, giận dữ khí nghịch tổn **Can khí**, dục vọng quá độ hại **Thận**, thân lạnh uống lạnh tổn **Phế**, đói no lao nhọc thương **Tỳ**.
 
 Bảng tương ứng ngũ tạng kèm ngũ thần, thất khiếu và ngũ dịch cũng được chép chuẩn: **Tâm** chủ huyết tàng thần (lưỡi, lòng bàn tay, tiếng nói, đỏ, khét, đắng, mồ hôi); **Can** chủ cân tàng hồn (mắt, móng, tiếng hô, xanh, tanh, chua, nước mắt); **Thận** chủ cốt tàng tinh chí (tai, lưng, tiếng rên, đen, hôi, mặn, nước bọt); **Phế** chủ khí tàng phách (mũi, bì mao, tiếng khóc, trắng, tanh kim loại, cay, nước mũi); **Tỳ** chủ cơ nhục tàng ý trí (miệng, tứ chi, tiếng ca, vàng, thơm, ngọt, nước dãi).
 
@@ -71,7 +71,7 @@ Bảng tương ứng ngũ tạng kèm ngũ thần, thất khiếu và ngũ dịc
 Sau phần quy thuộc ngũ tạng, Dương Sĩ Doanh tổng hợp phép xem vị trí mạch tầng trên dưới và nhịp bốn mùa — nối thẳng với lịch pháp **nhị thập tứ khí** trong *Đồ Thư Biên*:
 
 - **Tâm và Phế** cư ở thượng tiêu, chủ **mạch khí**; **Can và Thận** cư ở hạ tiêu, tàng **tinh huyết**; **Tỳ** ở trung châu làm gốc nuôi dưỡng cả tinh huyết lẫn mạch khí.
-- **Năm dạng bình mạch** (mạch khỏe mạnh không bệnh): **Tâm** phù đại mà tán; **Can** tế mà trường; **Thận** trầm nhu mà hoạt; **Phế** đoản sáp mà phù; **Tỳ** hòa hoãn.
+- **Năm dạng bình mạch** (mạch khỏe mạnh không bệnh): **Tâm** phù đại mà tán; **Can** tế mà trường; **Thận** trầm nhu mà hoạt; **Phế** đoản sáp mà phù; **Tỳ** hòa hoãn mà đại.
 - **Chu kỳ bảy mươi hai ngày của ngũ hành trong năm**: mỗi mùa trong bốn mùa xuân, hạ, thu, đông vượng đúng **72 ngày** (bốn nhân bảy mươi hai bằng **288 ngày**). Riêng **Thổ** làm quý mạch, **gửi vượng mười tám ngày cuối mỗi mùa** — bốn mùa cộng lại đúng **72 ngày** (mười tám nhân bốn bằng **72 ngày**; cộng 288 được **360 ngày** theo năm lịch tròn tượng số). Do đó mạch xuân hơi hoãn, mạch hạ hồng hoãn, mạch thu vi hoãn, mạch đông trầm hoãn: dù biến đổi theo bốn mùa nhưng lúc nào cũng phải còn **vị khí hòa hoãn của Tỳ thổ** thì mới là mạch sống.
 
 Nhận xét đối chiếu lịch pháp: chu kỳ **5 × 72 = 360 ngày** là mô hình phân phối tượng số cân đối của Đông y vận khí học, lệch **5,2422 ngày** so với năm chí tuyến thiên văn thực tế (**365,2422 ngày**). Khi đối chiếu sang lịch tiết khí thực tế, mỗi quý vượng của Thổ nằm khoảng 18 ngày trước bốn tiết Lập (Lập xuân, Lập hạ, Lập thu, Lập đông), và sai lệch 5,24 ngày được phân bổ qua phép nhuận lịch.
@@ -111,7 +111,7 @@ Ngoài giá trị lý luận, ba tập đầu *Nhân Trai Trực Chỉ* còn b�
 
 - **Phủ trớ** (dùng mã chữ mở rộng A **356E**, xuất hiện tới **39 lần**): đây là kỹ thuật chặt/bằm nhỏ vị thuốc thành mảnh bằng hạt đậu tương trước khi sắc nước, nhằm chiết hoạt chất đều và tránh cháy khét đáy ấm — một chuẩn mực bào chế rất thịnh hành thời Tống.
 - **Tác dụng đối chiếu dị bản y thư**: ở lời *Đề yếu*, các sử quan Tứ Khố chỉ ra rõ quyển *Thương hàn loại thư* gắn thêm cuối bộ *Nhân Trai Trực Chỉ* có **ba đồ thức vận khí và mạch pháp** mang dấu ấn phụ lục đời Minh (*Tư thiên tại tuyền đồ*, *Ngũ vận lục khí đồ*, *Thương hàn mạch pháp chỉ chưởng đồ*), nhắc người nghiên cứu không lẫn lộn đồ thức đời sau với nguyên tác năm 1264 của Dương Sĩ Doanh.
-- **Lỗi chép nhẹ và lưu ý niên đại**: trong phần *Đề yếu* ghi rõ chữ *ngộ* (nhầm) khi phản biện lời tựa Dư Tuyên viết *28 quyển* thay vì *26 quyển*. Riêng trong bản *Nguyên tự* xuất hiện hai từ viết theo dạng giản hoặc dị thể quen thuộc của Văn Uyên Các như **đã** thay **kỷ**, **tòng** và **đức**, cho thấy đặc trưng bản khắc Càn Long giữa thế kỷ XVIII.
+- **Lỗi chép nhẹ và lưu ý niên đại**: trong phần *Đề yếu* ghi rõ chữ *ngộ* (nhầm) khi phản biện lời tựa Xà Tẩm viết *28 quyển* thay vì *26 quyển*. Riêng trong bản *Nguyên tự* xuất hiện hai từ viết theo dạng giản hoặc dị thể quen thuộc của Văn Uyên Các như **đã** thay **kỷ**, **tòng** và **đức**, cho thấy đặc trưng bản khắc Càn Long giữa thế kỷ XVIII.
 
 <!-- page 9 -->
 ## Đối Chiếu Ba Trụ Cột Đông Y Vận Khí Trong Khối Sách Đợt Trước
@@ -129,6 +129,6 @@ Khi đặt *Nhân Trai Trực Chỉ* Quyển 1–3 bên cạnh *Tế Sinh Phươ
 
 Cụm trích lục kiểm toán *Nhân Trai Trực Chỉ* (Đề yếu, Nguyên tự và Quyển 1–3) mang lại **50.786 chữ Hán thuộc bộ CJK chuẩn và mở rộng A–G** sạch bản quyền, **54 mã chữ hiếm** được định danh đầy đủ, cùng toàn bộ khung lý luận tạng phủ, bình mạch, chứng trị đề cương và phong luận. Ba đóng góp lâu dài cho thư viện số là:
 
-- **Khóa chặt ranh giới tác quyền Tống – Minh**: tách bạch nguyên tác **26 quyển, 79 điều** của Dương Sĩ Doanh năm **1264** khỏi lời tựa chép nhầm **28 quyển** của Dư Tuyên và phần *phụ di* của Chu Sùng Chính năm **1550**.
+- **Khóa chặt ranh giới tác quyền Tống – Minh**: tách bạch nguyên tác **26 quyển, 79 điều** của Dương Sĩ Doanh năm **1264** khỏi lời tựa chép nhầm **28 quyển** của Xà Tẩm và phần *phụ di* của Chu Sùng Chính năm **1550**.
 - **Góp chứng cứ niên đại ngược cực sắc cho khảo chứng cổ tịch**: xác nhận cụm **404 bệnh** xuất hiện tự nhiên trong bài *Nguyên tự* đích thực thời Nam Tống, củng cố thêm phép kiểm định niên đại khi dùng để vạch trần ngụy thư *Cổ Tam Phần* gán cho Thần Nông.
 - **Chuẩn hóa cách đọc cổ y an toàn**: phân định rõ giá trị **triết lý điều hòa, kỷ luật lâm sàng và di sản lịch sử y học** khỏi những tuyên bố điều trị bệnh nan y hay thay thế chẩn đoán y học hiện đại, giúp người đọc khai thác tinh hoa cổ nhân một cách tỉnh táo và khoa học.
