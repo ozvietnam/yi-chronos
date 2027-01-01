@@ -1355,9 +1355,13 @@ def _clean_search_snippet(raw: str) -> str:
 
 def search_books(query: str, max_results: int = 50, public_only: bool = False) -> list[dict[str, Any]]:
     """Full-text search across all books. Returns clean plain-text snippets."""
-    if not query or len(query.strip()) < 2:
+    import unicodedata
+
+    if not query:
         return []
-    q = query.strip().lower()
+    q = unicodedata.normalize("NFC", query.strip()).lower()
+    if len(q) < 2:
+        return []
     root = _resolve_library_root()
     results = []
     for book in list_books(public_only=public_only):
@@ -1365,7 +1369,7 @@ def search_books(query: str, max_results: int = 50, public_only: bool = False) -
         content_path = root / bid / "content.md"
         if not content_path.exists():
             continue
-        text = _strip_html_comments(content_path.read_text(encoding="utf-8"))
+        text = unicodedata.normalize("NFC", _strip_html_comments(content_path.read_text(encoding="utf-8")))
         text_lower = text.lower()
         idx = 0
         hits_for_book = 0

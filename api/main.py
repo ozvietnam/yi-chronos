@@ -8470,24 +8470,28 @@ def yi_publishing_wiki_lookup(zh: str = "", vi: str = "") -> dict:
     Used when user selects text → check if already in wiki.
     """
     import sqlite3
+    import unicodedata
+
+    zh_q = unicodedata.normalize("NFC", zh.strip()) if zh else ""
+    vi_q = unicodedata.normalize("NFC", vi.strip()) if vi else ""
     con = sqlite3.connect(YI_WIKI_DB)
     cur = con.cursor()
     matches = []
-    if zh:
+    if zh_q:
         cur.execute("""
             SELECT concept_id, canonical_vi, canonical_zh, aliases, short_note
             FROM concept_index
             WHERE canonical_zh = ? OR canonical_zh LIKE ?
             LIMIT 10
-        """, (zh, f"%{zh}%"))
+        """, (zh_q, f"%{zh_q}%"))
         matches.extend(cur.fetchall())
-    if vi and not matches:
+    if vi_q and not matches:
         cur.execute("""
             SELECT concept_id, canonical_vi, canonical_zh, aliases, short_note
             FROM concept_index
             WHERE canonical_vi LIKE ?
             LIMIT 10
-        """, (f"%{vi}%",))
+        """, (f"%{vi_q}%",))
         matches.extend(cur.fetchall())
     con.close()
     from engine.yi_wiki.store import filter_public_concepts
@@ -8549,12 +8553,15 @@ def yi_publishing_wiki_search(
 ) -> dict:
     """Full-text search wiki concepts (autocomplete)."""
     import sqlite3
+    import unicodedata
+
     response.headers["Cache-Control"] = "public, max-age=300, stale-while-revalidate=600"
-    if not q.strip():
+    q_norm = unicodedata.normalize("NFC", q.strip()) if q else ""
+    if not q_norm:
         return {"status": "ok", "matches": []}
     con = sqlite3.connect(YI_WIKI_DB)
     cur = con.cursor()
-    like = f"%{q}%"
+    like = f"%{q_norm}%"
     cur.execute("""
         SELECT concept_id, canonical_vi, canonical_zh, aliases, short_note, category, school
         FROM concept_index
@@ -8566,7 +8573,7 @@ def yi_publishing_wiki_search(
                  ELSE 9 END,
             length(canonical_vi)
         LIMIT ?
-    """, (like, like, like, q, q, f"{q}%", limit))
+    """, (like, like, like, q_norm, q_norm, f"{q_norm}%", limit))
     rows = cur.fetchall()
     con.close()
     from engine.yi_wiki.store import filter_public_concepts
