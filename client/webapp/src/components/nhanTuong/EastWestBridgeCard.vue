@@ -843,6 +843,17 @@ const BRIDGES = [
     westView: "Chọn lọc tri thức sáng rõ nhất từ nhiều nguồn, giữ lời nói dịu dàng và không chạy theo sự phô trương bên ngoài.",
     action: "Hôm nay chừa 10 phút im lặng không nhìn màn hình, thở sâu ba nhịp và ra ngoài đón ánh sáng tự nhiên.",
   },
+  {
+    id: "trong-ni-mach",
+    short: "Kiểm chứng & Cảm giác",
+    eastSource: "Liệt Tử · Trọng Ni Thiên",
+    eastQuote: "“Thân hòa cùng tâm, tâm hòa cùng khí, khí hòa cùng thần; khi tâm lắng đọng thì thân thể thả lỏng nhẹ nhõm.”",
+    eastView: "Kiểm chứng lời đồn trước khi tin; phối hợp mắt nghe cùng bối cảnh và quay về tự soi nếp sống bên trong thay vì đòi hỏi ngoại vật.",
+    westSource: "Ernst Mach (1897)",
+    westQuote: "“Sắc diện luôn biến đổi dưới ánh sáng hoặc cảm xúc; những thói quen nhỏ lặp đều lâu ngày tạo nên nền tảng cá tính.”",
+    westView: "Cẩn trọng trước nhãn tên gọn bỏ sót chi tiết thành phần; nhịp điệu giọng nói quan trọng hơn cao độ và góc nhìn ảnh hưởng cảm nhận đối xứng.",
+    action: "Hôm nay soi ánh sáng tự nhiên trước khi tự nhận xét, và chọn một thói quen nhỏ giữ đều cả tuần.",
+  },
 ];
 
 const selectedId = ref("fold");

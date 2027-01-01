@@ -1,4 +1,4 @@
-// Danh mục tường minh 152 ấn phẩm PDF cổ điển công cộng (76 Á Đông · 76 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
+// Danh mục tường minh 154 ấn phẩm PDF cổ điển công cộng (77 Á Đông · 77 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
 export const PDF_CATALOG = [
   {
     "id": "nhan-tuong-linh-khu-ngu-sac-pd",
@@ -911,5 +911,17 @@ export const PDF_CATALOG = [
     "tradition": "tay",
     "title": "Matthew Arnold · Phê Bình (1875)",
     "sub": "8 tr A5 · Tâm cởi mở, sáng rõ dịu dàng & nếp sống giản dị"
+  },
+  {
+    "id": "nhan-tuong-liet-tu-trong-ni-pd",
+    "tradition": "dong",
+    "title": "Liệt Tử · Trọng Ni Thiên",
+    "sub": "8 tr A5 · Thân–Tâm–Khí–Thần, kiểm chứng lời đồn & nội quán"
+  },
+  {
+    "id": "nhan-tuong-mach-1897-pd",
+    "tradition": "tay",
+    "title": "Ernst Mach · Cảm Giác (1897)",
+    "sub": "8 tr A5 · Ánh sáng sắc diện, thói quen nhỏ & đối xứng góc nhìn"
   }
 ];

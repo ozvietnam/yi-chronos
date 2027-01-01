@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-mach-1897-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Ernst Mach · Contributions to the Analysis of the Sensations (C. M. Williams dịch, Chicago: Open Court, 1897) về sắc diện biến đổi theo ánh sáng và cảm xúc, thói quen nhỏ bền bỉ, giới hạn nhãn tên gọn, nhịp điệu âm thanh và hình học đối xứng.",
+  "monographs": [
+    {
+      "slug": "em-01-sac-dien-doi-theo-anh-sang-va-cam-xuc",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Nét mặt có thể vui hay nghiêm, và sắc diện luôn biến đổi dưới tác động của ánh sáng hoặc cảm xúc",
+      "title_zh": "Analysis of the Sensations (1897) · Introductory Remarks",
+      "primary_source_url": "https://archive.org/details/contributionstoa00machrich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "His countenance may assume a serious or a cheerful expression. His complexion, under the effects of light or emotion, may change.",
+      "summary_vi": "Một câu vật lý – tâm lý học chuẩn mực năm 1897: chính ánh sáng phòng và cảm xúc thoáng qua đã làm sắc da đổi hẳn. Vì thế không bao giờ đọc vận mệnh hay bệnh lý từ màu da trên một tấm ảnh chưa rõ ánh sáng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu vật lý – tâm lý thực nghiệm phạm vi công cộng (Ernst Mach, C. M. Williams dịch, Chicago: Open Court, 1897, Internet Archive). Chỉ dùng để đối chiếu ảnh hưởng của ánh sáng và cảm xúc lên sắc diện, vai trò của thói quen nhỏ hằng ngày, giới hạn nhãn tên gọn, bản chất tổ hợp giác quan, nhịp điệu âm thanh và góc nhìn đối xứng — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Luôn kiểm ánh sáng tự nhiên trước khi nhận xét sắc mặt.",
+      "author_context": {
+        "era_vi": "Ấn bản tiếng Anh 1897 (bản quyền 1890, 1892, 1897), Chicago: The Open Court Publishing Company (Internet Archive)",
+        "authors_vi": "Ernst Mach (C. M. Williams dịch, 1897 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Sắc diện luôn đổi theo ánh sáng và cảm xúc nhất thời; những thói quen nhỏ bền bỉ tạo nên nền tảng cá tính; tên gọi gọn dễ bỏ sót chi tiết thành phần; sự vật được cảm nhận qua tổ hợp giác quan; giai điệu âm thanh mang nhịp điệu độc lập với cao độ; độ đối xứng phụ thuộc góc nhìn của người quan sát.",
+        "polemical_target_vi": "Ngộ nhận rằng sắc mặt chụp một lần là cố định, thói quen dán nhãn đơn lẻ thay vì phân tích từng thành phần và nhầm lẫn biến dạng góc chụp với hình dáng thật."
+      }
+    },
+    {
+      "slug": "em-02-thoi-quen-nho-ben-bi-tao-nen-ban-sac",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Những thói quen nhỏ lặp đi lặp lại trong thời gian dài chính là nền tảng tạo nên cái tôi của mỗi người",
+      "title_zh": "Analysis of the Sensations (1897) · Introductory Remarks",
+      "primary_source_url": "https://archive.org/details/contributionstoa00machrich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "the little habits that are unconsciously and involuntarily kept up for long periods of time, constitute the groundwork of the ego.",
+      "summary_vi": "Phản chiếu khoa học trực tiếp cho 心凝形釋 (Liệt Tử · Trọng Ni #153): tư thế ngồi, cách thở, thói quen ngủ sớm hay mỉm cười nhẹ không phải chuyện vặt — chúng âm thầm bồi nên thần thái dài hạn rõ hơn bất kỳ lời đoán nào.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu vật lý – tâm lý thực nghiệm phạm vi công cộng (Ernst Mach, C. M. Williams dịch, Chicago: Open Court, 1897, Internet Archive). Chỉ dùng để đối chiếu ảnh hưởng của ánh sáng và cảm xúc lên sắc diện, vai trò của thói quen nhỏ hằng ngày, giới hạn nhãn tên gọn, bản chất tổ hợp giác quan, nhịp điệu âm thanh và góc nhìn đối xứng — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Đổi một thói quen nhỏ mỗi tuần tạo thay đổi thật và đo lường được.",
+      "author_context": {
+        "era_vi": "Ấn bản tiếng Anh 1897 (bản quyền 1890, 1892, 1897), Chicago: The Open Court Publishing Company (Internet Archive)",
+        "authors_vi": "Ernst Mach (C. M. Williams dịch, 1897 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Sắc diện luôn đổi theo ánh sáng và cảm xúc nhất thời; những thói quen nhỏ bền bỉ tạo nên nền tảng cá tính; tên gọi gọn dễ bỏ sót chi tiết thành phần; sự vật được cảm nhận qua tổ hợp giác quan; giai điệu âm thanh mang nhịp điệu độc lập với cao độ; độ đối xứng phụ thuộc góc nhìn của người quan sát.",
+        "polemical_target_vi": "Ngộ nhận rằng sắc mặt chụp một lần là cố định, thói quen dán nhãn đơn lẻ thay vì phân tích từng thành phần và nhầm lẫn biến dạng góc chụp với hình dáng thật."
+      }
+    },
+    {
+      "slug": "em-03-can-trong-voi-nhan-ten-gon-bo-qua-chi-tiet",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Thói quen gọi các tổ hợp phức tạp bằng một cái tên gọn dễ khiến ta quên mất việc phân tích từng yếu tố thành phần",
+      "title_zh": "Analysis of the Sensations (1897) · Introductory Remarks",
+      "primary_source_url": "https://archive.org/details/contributionstoa00machrich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "The useful habit of designating such relatively permanent compounds by single names, and of apprehending them by single thoughts, without going to the trouble each time of an analysis of their component parts",
+      "summary_vi": "Cảnh báo phương pháp luận cực sắc bén: gắn một nhãn tên gọn (như tướng nóng, tướng lạnh, kiểu mặt A/B) giúp nhớ nhanh, nhưng dễ xóa nhòa hàng chục yếu tố nhỏ như giấc ngủ, bối cảnh, ánh sáng và tâm thế.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu vật lý – tâm lý thực nghiệm phạm vi công cộng (Ernst Mach, C. M. Williams dịch, Chicago: Open Court, 1897, Internet Archive). Chỉ dùng để đối chiếu ảnh hưởng của ánh sáng và cảm xúc lên sắc diện, vai trò của thói quen nhỏ hằng ngày, giới hạn nhãn tên gọn, bản chất tổ hợp giác quan, nhịp điệu âm thanh và góc nhìn đối xứng — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Phân tách từng yếu tố giúp nhận xét minh bạch và công bằng hơn.",
+      "author_context": {
+        "era_vi": "Ấn bản tiếng Anh 1897 (bản quyền 1890, 1892, 1897), Chicago: The Open Court Publishing Company (Internet Archive)",
+        "authors_vi": "Ernst Mach (C. M. Williams dịch, 1897 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Sắc diện luôn đổi theo ánh sáng và cảm xúc nhất thời; những thói quen nhỏ bền bỉ tạo nên nền tảng cá tính; tên gọi gọn dễ bỏ sót chi tiết thành phần; sự vật được cảm nhận qua tổ hợp giác quan; giai điệu âm thanh mang nhịp điệu độc lập với cao độ; độ đối xứng phụ thuộc góc nhìn của người quan sát.",
+        "polemical_target_vi": "Ngộ nhận rằng sắc mặt chụp một lần là cố định, thói quen dán nhãn đơn lẻ thay vì phân tích từng thành phần và nhầm lẫn biến dạng góc chụp với hình dáng thật."
+      }
+    },
+    {
+      "slug": "em-04-du-kien-giac-quan-la-nen-tang-kiem-chung",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Các vật thể hay mô hình đều chỉ là ký hiệu tư duy cho tổ hợp các cảm nhận trực tiếp ban đầu",
+      "title_zh": "Analysis of the Sensations (1897) · Introductory Remarks",
+      "primary_source_url": "https://archive.org/details/contributionstoa00machrich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "all bodies are but thought-symbols for complexes of sensations (complexes of elements).",
+      "summary_vi": "Đồng điệu cùng 傳之者妄 (Liệt Tử #153): đừng nhầm mô hình đặt tên với thực tại sống động. Mọi khung lý thuyết Đông–Tây chỉ có ích khi quay về kiểm chứng trên trải nghiệm và dữ kiện quan sát thực tế.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu vật lý – tâm lý thực nghiệm phạm vi công cộng (Ernst Mach, C. M. Williams dịch, Chicago: Open Court, 1897, Internet Archive). Chỉ dùng để đối chiếu ảnh hưởng của ánh sáng và cảm xúc lên sắc diện, vai trò của thói quen nhỏ hằng ngày, giới hạn nhãn tên gọn, bản chất tổ hợp giác quan, nhịp điệu âm thanh và góc nhìn đối xứng — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tôn trọng bản đồ nhưng luôn đối chiếu với thực tế đang diễn ra.",
+      "author_context": {
+        "era_vi": "Ấn bản tiếng Anh 1897 (bản quyền 1890, 1892, 1897), Chicago: The Open Court Publishing Company (Internet Archive)",
+        "authors_vi": "Ernst Mach (C. M. Williams dịch, 1897 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Sắc diện luôn đổi theo ánh sáng và cảm xúc nhất thời; những thói quen nhỏ bền bỉ tạo nên nền tảng cá tính; tên gọi gọn dễ bỏ sót chi tiết thành phần; sự vật được cảm nhận qua tổ hợp giác quan; giai điệu âm thanh mang nhịp điệu độc lập với cao độ; độ đối xứng phụ thuộc góc nhìn của người quan sát.",
+        "polemical_target_vi": "Ngộ nhận rằng sắc mặt chụp một lần là cố định, thói quen dán nhãn đơn lẻ thay vì phân tích từng thành phần và nhầm lẫn biến dạng góc chụp với hình dáng thật."
+      }
+    },
+    {
+      "slug": "em-05-nhip-dieu-am-thanh-doc-lap-voi-cao-do-giong",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Nếu hai giai điệu khác cao độ mà giống nhau, cảm giác âm thanh vẫn mang chung những yếu tố nhịp điệu cốt lõi",
+      "title_zh": "Analysis of the Sensations (1897) · Introductory Remarks",
+      "primary_source_url": "https://archive.org/details/contributionstoa00machrich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "If two melodies of different pitch are identical, then the tone-sensations as well as their physical conditions, have, in spite of the different pitch, identical constituents.",
+      "summary_vi": "Cơ sở thực nghiệm cho kênh Thanh Âm: giọng trầm hay giọng cao đều có thể truyền tải sự điềm đạm, rõ ràng và ấm áp nhờ nhịp điệu, khoảng nghỉ và hơi thở đều — không thể đánh giá tốt–xấu chỉ qua tông giọng bẩm sinh.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu vật lý – tâm lý thực nghiệm phạm vi công cộng (Ernst Mach, C. M. Williams dịch, Chicago: Open Court, 1897, Internet Archive). Chỉ dùng để đối chiếu ảnh hưởng của ánh sáng và cảm xúc lên sắc diện, vai trò của thói quen nhỏ hằng ngày, giới hạn nhãn tên gọn, bản chất tổ hợp giác quan, nhịp điệu âm thanh và góc nhìn đối xứng — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tập ngắt hơi đều và nói rõ chữ giúp mọi tông giọng đều dễ mến.",
+      "author_context": {
+        "era_vi": "Ấn bản tiếng Anh 1897 (bản quyền 1890, 1892, 1897), Chicago: The Open Court Publishing Company (Internet Archive)",
+        "authors_vi": "Ernst Mach (C. M. Williams dịch, 1897 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Sắc diện luôn đổi theo ánh sáng và cảm xúc nhất thời; những thói quen nhỏ bền bỉ tạo nên nền tảng cá tính; tên gọi gọn dễ bỏ sót chi tiết thành phần; sự vật được cảm nhận qua tổ hợp giác quan; giai điệu âm thanh mang nhịp điệu độc lập với cao độ; độ đối xứng phụ thuộc góc nhìn của người quan sát.",
+        "polemical_target_vi": "Ngộ nhận rằng sắc mặt chụp một lần là cố định, thói quen dán nhãn đơn lẻ thay vì phân tích từng thành phần và nhầm lẫn biến dạng góc chụp với hình dáng thật."
+      }
+    },
+    {
+      "slug": "em-06-goc-nhin-quyet-dinh-cam-nhan-doi-xung-khuon-mat",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Nếu mặt phẳng đối xứng lệch đáng kể khỏi trục nhìn của người quan sát thì sự tương đồng hình dáng cũng trở nên khó nhận",
+      "title_zh": "Analysis of the Sensations (1897) · Space-Sensations of the Eye",
+      "primary_source_url": "https://archive.org/details/contributionstoa00machrich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "if the plane of symmetry diverges considerably from the median plane of the observer",
+      "summary_vi": "Lời giải thích hình học thị giác từ năm 1897 cho lỗi chụp ảnh nghiêng đầu: chỉ cần mặt quay lệch vài độ so với trục ống kính, hai nửa gương mặt trông khác hẳn nhau — hoàn toàn do góc nhìn vật lý, không phải lỗi hình dáng bẩm sinh.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu vật lý – tâm lý thực nghiệm phạm vi công cộng (Ernst Mach, C. M. Williams dịch, Chicago: Open Court, 1897, Internet Archive). Chỉ dùng để đối chiếu ảnh hưởng của ánh sáng và cảm xúc lên sắc diện, vai trò của thói quen nhỏ hằng ngày, giới hạn nhãn tên gọn, bản chất tổ hợp giác quan, nhịp điệu âm thanh và góc nhìn đối xứng — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu khoa học nhận thức; không thay thế y khoa hay đoán mệnh.",
+      "author_context": {
+        "era_vi": "Ấn bản tiếng Anh 1897 (bản quyền 1890, 1892, 1897), Chicago: The Open Court Publishing Company (Internet Archive)",
+        "authors_vi": "Ernst Mach (C. M. Williams dịch, 1897 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Sắc diện luôn đổi theo ánh sáng và cảm xúc nhất thời; những thói quen nhỏ bền bỉ tạo nên nền tảng cá tính; tên gọi gọn dễ bỏ sót chi tiết thành phần; sự vật được cảm nhận qua tổ hợp giác quan; giai điệu âm thanh mang nhịp điệu độc lập với cao độ; độ đối xứng phụ thuộc góc nhìn của người quan sát.",
+        "polemical_target_vi": "Ngộ nhận rằng sắc mặt chụp một lần là cố định, thói quen dán nhãn đơn lẻ thay vì phân tích từng thành phần và nhầm lẫn biến dạng góc chụp với hình dáng thật."
+      }
+    }
+  ]
+}
