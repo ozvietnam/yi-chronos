@@ -26,7 +26,7 @@ Nhờ bản *Đề yếu Tứ Khố* tháng 11 năm Càn Long thứ 46 (1781), b
 Toàn bộ chỉ số dưới đây được đếm thống nhất trên chuỗi đã nối dòng, bỏ khoảng trắng (không khoảng trắng) và **gộp đủ mọi dị thể chữ Hán** xuất hiện trong 4 tệp *Tứ Khố*:
 
 - **Trục 12 luật (gộp cả hai dạng chữ chung và dị thể thái, lữ):**
-  **Hoàng Chung 250 lần** (45 + 205) · **Lâm Chung 70 lần** (17 + 53) · **Thái Thốc 69 lần** (52 + 15 + 1 + 1) · **Ứng Chung 68 lần** (20 + 48) · **Trọng Lữ 66 lần** · **Nam Lữ 56 lần** (55 dạng giản + 1 dạng phồn) · **Đại Lữ 54 lần** · **Cô Tẩy 51 lần** · **Giáp Chung 48 lần** (19 + 29) · **Nhuy Tân 48 lần** · **Di Tắc 46 lần** · **Vô Xạ 43 lần**.
+  **Hoàng Chung 250 lần** (45 + 205) · **Lâm Chung 70 lần** (17 + 53) · **Thái Thốc 69 lần** (52 + 15 + 1 + 1) · **Ứng Chung 68 lần** (20 + 48) · **Trọng Lữ 66 lần** · **Nam Lữ 56 lần** (55 dạng giản + 1 dạng phồn) · **Đại Lữ 54 lần** · **Cô Tẩy 51 lần** · **Nhuy Tân 49 lần** (48 dạng chuẩn + 1 dị thể hiếm mã 3F54) · **Giáp Chung 48 lần** (19 + 29) · **Di Tắc 46 lần** · **Vô Xạ 43 lần**.
 - **Trục 5 thanh (Ngũ âm):**
   **Cung 194 lần** (193 dạng giản + 1 dạng phồn) · **Chủy 138 lần** · **Vũ 103 lần** · **Thương 90 lần** · **Giác 86 lần** · **Ngũ thanh 42 lần**.
 - **Trục toán luật & đo lường:**
@@ -139,22 +139,22 @@ Mặc dù ngày nay thuộc phân loại *Nhạc loại*, **Luật Lữ Tân Th�
 
 ### Bảng kiểm toán trọn vẹn 12 luật chi thực (đối chiếu trực tiếp Quyển 1 thiên 4)
 
-Toàn bộ **12 con số nguyên** dưới đây khớp chính xác phép nhân **2/3** (hạ sinh) và **4/3** (thượng sinh) trong *Thập nhị luật chi thực đệ tứ*:
+Toàn bộ **12 con số nguyên** dưới đây được xếp đúng thứ tự **12 bước tương sinh (Tý tới Hợi)** trong *Thập nhị luật chi thực đệ tứ*, kèm chú rõ **tháng địa chi** tương ứng để không nhầm lẫn:
 
-- **Tý — Hoàng Chung:** **177.147** (dài toàn phần **9 thốn**).
-- **Mùi — Lâm Chung (Sửu vị):** **118.098** (**6 thốn**; *177.147 × 2 / 3*).
-- **Dần — Thái Thốc:** **157.464** (**8 thốn**; *118.098 × 4 / 3*).
-- **Mão — Nam Lữ:** **104.976** (**5 thốn 3 phân**; *157.464 × 2 / 3*).
-- **Thìn — Cô Tẩy:** **139.968** (**7 thốn 1 phân**; *104.976 × 4 / 3*).
-- **Tỵ — Ứng Chung:** **93.312** (**4 thốn 6 phân 6 ly**; *139.968 × 2 / 3*).
-- **Ngọ — Nhuy Tân:** **124.416** (**6 thốn 2 phân 8 ly**; *93.312 × 4 / 3*).
-- **Mùi — Đại Lữ:** **165.888** (**8 thốn 3 phân 7 ly 6 hào**; *124.416 × 4 / 3*).
-- **Thân — Di Tắc:** **110.592** (**5 thốn 5 phân 5 ly 1 hào**; *165.888 × 2 / 3*).
-- **Dậu — Giáp Chung:** **147.456** (**7 thốn 4 phân 3 ly 7 hào 3 ty**; *110.592 × 4 / 3*).
-- **Tuất — Vô Xạ:** **98.304** (**4 thốn 8 phân 8 ly 4 hào 8 ty**; *147.456 × 2 / 3*).
-- **Hợi — Trọng Lữ:** **131.072** (**6 thốn 5 phân 8 ly 3 hào 4 ty 6 hốt**, *dư 2 toán* — không chia hết cho 3, mở ra lý do bắt buộc có **6 biến luật**!).
+- **Tý — Hoàng Chung (tháng Tý):** **177.147** (dài toàn phần **9 thốn**).
+- **Sửu — Lâm Chung (tháng Mùi):** **118.098** (**6 thốn**; *177.147 × 2 / 3*).
+- **Dần — Thái Thốc (tháng Dần):** **157.464** (**8 thốn**; *118.098 × 4 / 3*).
+- **Mão — Nam Lữ (tháng Dậu):** **104.976** (**5 thốn 3 phân**; *157.464 × 2 / 3*).
+- **Thìn — Cô Tẩy (tháng Thìn):** **139.968** (**7 thốn 1 phân**; *104.976 × 4 / 3*).
+- **Tỵ — Ứng Chung (tháng Hợi):** **93.312** (**4 thốn 6 phân 6 ly**; *139.968 × 2 / 3*).
+- **Ngọ — Nhuy Tân (tháng Ngọ):** **124.416** (**6 thốn 2 phân 8 ly**; *93.312 × 4 / 3*).
+- **Mùi — Đại Lữ (tháng Sửu):** **165.888** (**8 thốn 3 phân 7 ly 6 hào**; *124.416 × 4 / 3*).
+- **Thân — Di Tắc (tháng Thân):** **110.592** (**5 thốn 5 phân 5 ly 1 hào**; *165.888 × 2 / 3*).
+- **Dậu — Giáp Chung (tháng Mão):** **147.456** (**7 thốn 4 phân 3 ly 7 hào 3 ty**; *110.592 × 4 / 3*).
+- **Tuất — Vô Xạ (tháng Tuất):** **98.304** (**4 thốn 8 phân 8 ly 4 hào 8 ty**; *147.456 × 2 / 3*).
+- **Hợi — Trọng Lữ (tháng Tỵ):** **131.072** (**6 thốn 5 phân 8 ly 3 hào 4 ty 6 hốt**, *dư 2 toán* — không chia hết cho 3, mở ra lý do bắt buộc có **6 biến luật**!).
 
-(Chú ý văn bản học thú vị trong bản khắc Tứ Khố: các ô số 0 ở **Lâm Chung, Nam Lữ, Di Tắc, Vô Xạ, Trọng Lữ** bị bỏ trống thành ô vuông, riêng **Di Tắc** khắc nhầm chữ **công** thay vì **ngũ** và **Giáp Chung** khắc nhầm chữ **lượng** thay vì **hào** — nhưng giá trị toán học 12 bước vẫn giữ đúng 100%!)
+(Chú ý văn bản học thú vị trong bản khắc Tứ Khố: các ô số 0 ở **Lâm Chung, Nam Lữ, Di Tắc, Vô Xạ, Trọng Lữ** bị bỏ trống thành ô vuông; riêng **Di Tắc** khắc nhầm chữ **công** thay vì **ngũ**, **Giáp Chung** khắc nhầm chữ **lượng** thay vì **hào**, bước **Tỵ — Ứng Chung** in nhầm chữ **dĩ** thành **tỵ**, **Lâm Chung** bán thanh ghi **bán nhị thập bất dụng**, và **Đại Lữ** bán thanh ghi **nhị hào** thay vì **tam hào** — nhưng giá trị toán học 12 bước vẫn giữ đúng 100%!)
 
 ### Kết luận phục dựng
 

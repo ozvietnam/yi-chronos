@@ -18,7 +18,7 @@ Trong tất cả các quyển **Dịch Vĩ** còn tồn tại đến nay, **Thô
 
 - **Lớp 1 — Bát quái & Bát phong:** Gán 8 quẻ Hậu Thiên ứng đúng 8 tiết lớn (*Lập đông → Thu phân*) và 8 luồng gió bốn phương tám hướng.
 - **Lớp 2 — Độ dài bóng nắng (nhật quỹ cột tiêu 8 thước):** Đo chi tiết từng phân từng thốn bóng Mặt Trời giữa trưa qua từng tiết khí từ *Đông chí* (1 trượng 3 thước) xuống *Hạ chí* (1 thước 4 thốn 8 phân).
-- **Lớp 3 — Mây khí & hiện tượng sinh học (vật hậu):** Quan sát gió mưa, băng tan, chim én về, ve kêu và cá tựa băng
+- **Lớp 3 — Mây khí & hiện tượng sinh học (vật hậu):** Quan sát gió mưa, băng tan, chim én về, ve kêu và cá tựa băng.
 - **Lớp 4 — Bệnh lý kinh mạch Đông y:** Ghép trực tiếp hiện tượng khí hậu đến **chậm** (*đương chí bất chí*) hoặc đến **sớm** (*vị đương chí nhi chí*) với tình trạng **mạch hư** hoặc **mạch thịnh** của từng đường kinh (*Thủ thái dương, Thủ thiếu dương, Túc thái dương, Thủ tâm chủ*)!
 
 ---
@@ -28,8 +28,8 @@ Trong tất cả các quyển **Dịch Vĩ** còn tồn tại đến nay, **Thô
 
 Kiểm đếm thống nhất trên chuỗi đã nối dòng, bỏ khoảng trắng (không khoảng trắng) của cả 3 tệp nguồn **Tứ Khố**:
 
-- **Trục Bát quái (286 lần — cân bằng tuyệt đối!):**
-  **Khảm 45** · **Chấn 44** · **Tốn 36** · **Ly 36** · **Cấn 34** · **Càn 33** · **Đoài 32** (16 dạng chuẩn + 16 dạng cổ) · **Khôn 26**.
+- **Trục Bát quái (287 lần — cân bằng tuyệt đối):**
+  **Khảm 45** · **Chấn 44** · **Tốn 36** · **Ly 36** · **Cấn 34** · **Càn 33** · **Đoài 33** (16 dạng chuẩn + 16 dạng cổ + 1 dị thể mã 5151) · **Khôn 26**.
 - **Trục 24 Tiết khí (252 lần):**
   **Đông chí 28** · **Hạ chí 21** · **Lập thu 15** · **Lập xuân 14** · **Lập hạ 13** · **Bạch lộ 12** · **Đại hàn, Vũ thủy, Thanh minh, Lập đông 11** · **Đại thử, Thu phân, Tiểu tuyết 10** · **Tiểu hàn, Kinh trập, Xuân phân 9** · **Tiểu mãn, Mang chủng, Hàn lộ, Sương giáng, Đại tuyết 7** · **Xử thử 6** · **Tiểu thử 5** · **Cốc vũ 2**.
 - **Trục Bát phong (18 lần):**
@@ -60,7 +60,7 @@ Mở đầu Quyển Hạ, *Thông Quái Nghiệm* nêu nguyên tắc **đón kh�
 
 - **Càn (Tây Bắc) — Lập đông — Bất Chu phong:** Bắt đầu đóng băng, *tễ mạch* mọc, chim sẻ biến thành trai (*tân tước nhập thủy vi cáp*).
 - **Khảm (Chính Bắc) — Đông chí — Quảng Mạc phong:** Cỏ *lan xạ can* mọc, hươu rụng gạc, chim *hạt đán* ngừng kêu; bóng cột **1 trượng 3 thước** (*cực đại trong năm!*).
-- **Cấn (Đông Bắc) — Lập xuân — Điều phong:** Mưa rơi băng tan, chim trĩ gáy, gà ấp trứng, liễu xanh đâm chồi; bóng **1 trượng 1 thước 2 phân**.
+- **Cấn (Đông Bắc) — Lập xuân — Điều phong:** Mưa rơi băng tan, chim trĩ gáy, gà ấp trứng, liễu xanh đâm chồi; bản khắc chép bóng **1 trượng 1 thước 2 phân** (thực chất là lỗi khắc lẫn chữ *xích* với *thốn* — đúng dãy đối xứng **10,12 thước**, riêng *Hậu Hán thư chú* ghi dị bản **10,16 thước**; xem trang 5!).
 - **Chấn (Chính Đông) — Xuân phân — Minh Thứ phong:** Sấm mưa khởi hành, đào nở hoa, **nhật nguyệt đồng đạo**; bóng **7 thước 2 thốn 4 phân**.
 - **Tốn (Đông Nam) — Lập hạ — Thanh Minh phong** *(lưu ý ở Thanh minh có mục Thanh minh phong riêng trong 24 tiết)*: Nắng ấm làm vạn vật bung nở.
 - **Ly (Chính Nam) — Hạ chí — Cảnh phong:** Nóng ẩm, ve sầu kêu, bọ ngựa sinh, nai rụng gạc; bóng **ngắn cực tiểu** *(xem phát hiện khảo dị cực hay ở trang 5!)*.
@@ -96,7 +96,7 @@ Ngay trong mục **Hạ chí**, bản *Văn Uyên Các Tứ Khố Toàn Thư* l�
 - **Cốc vũ:** **5,32 thước** (*ngũ xích tam thốn nhị phân* — khớp!).
 - **Lập hạ:** **4,36 thước** (*tứ xích tam thốn lục phân* — khớp!).
 - **Tiểu mãn:** **3,40 thước** (*tam xích tứ thốn* — khớp!).
-- **Mang chủng:** Đúng công thức phải là **2,44 thước**, nhưng bản khắc *Tứ Khố* rơi mất một chữ *tứ* thành *nhị xích tứ phân* (**2,04 thước**)!
+- **Mang chủng:** Đúng công thức phải là **2,44 thước**, nhưng bản khắc *Tứ Khố* chú rõ bị rơi mất **hai chữ tứ thốn** (*thử bản khuyết tứ thốn nhị tự*) nên chỉ còn **2,04 thước**!
 - **Hạ chí:** Đúng công thức phải là **1,48 thước**, và đúng như *Hậu Hán thư chú* cứu chữ, bản khắc *Tứ Khố* rơi mất hai chữ *nhất xích* còn *tứ thốn bát phân* (**0,48 thước**)!
 
 Nhờ kiểm toán dãy cấp số cộng **0,96 thước/tiết khí**, chỉ trong vài dòng đã **tự động phát hiện đồng thời cả ba lỗi chép chữ số** (*Lập xuân*, *Mang chủng* và *Hạ chí*) trong bản *Văn Uyên Các Tứ Khố Toàn Thư*!
@@ -111,7 +111,7 @@ Nhờ kiểm toán dãy cấp số cộng **0,96 thước/tiết khí**, chỉ t
 - **Ví dụ Tiết Vũ Thủy (Đầu xuân — quẻ Khảm hào Cửu ngũ):** Nếu khí ấm đến muộn (*đương chí bất chí*) → hạn hán, lúa mạch hỏng, **mạch Thủ thiếu dương hư**, người đau tim (Trịnh Khang Thành chú nghi chữ *thiếu dương* có thể nhầm từ **Thủ thái dương**!). Nếu đến sớm (*vị đương chí nhi chí*) → **mạch thịnh**, đau mắt!
 - **Ví dụ Tiết Kinh Trập (Sấm động — quẻ Khảm hào Thượng lục):** Đến muộn → sương mù, lúa non hỏng, **mạch Túc thái dương hư**, người hay sốt rét dịch bệnh (*dịch bệnh ngược*).
 - **Ví dụ Tiết Thu Phân (Quẻ Đoài hào Sơ cửu):** Đến muộn → cây cỏ nở hoa trái mùa, **mạch Thủ thiếu dương hư**, bệnh ôn, buồn bã đau tim; đến sớm → **mạch thịnh**, đau sườn ngực.
-- **Ví dụ Tiết Tiểu Tuyết & Đại Tuyết (Quẻ Đoài hào Cửu ngũ & Thượng lục):** Đến muộn ở *Đại tuyết* → khí ấm rò ra ngoài, mùa hè sinh châu chấu và lũ lụt, **mạch Thủ tâm chủ hư**, thiếu khí, năm loại hoàng đản, phù thũng; đến sớm → **mạch thịnh**, sinh mụn nhọt ung nhọt sưng đau (*ung thư thũng thống*)!
+- **Ví dụ Tiết Tiểu Tuyết & Đại Tuyết (Quẻ Đoài hào Cửu ngũ & Thượng lục):** Đến muộn ở *Tiểu tuyết* → năm sau ngũ cốc hỏng, tằm mạch thất thu, **mạch tâm chủ hư** (đau khuỷu nách); đến sớm → **mạch thịnh** (đau bụng và tai). Đến muộn ở *Đại tuyết* → khí ấm rò ra ngoài, mùa hè sinh châu chấu và lũ lụt, **mạch Thủ tâm chủ hư**, thiếu khí, năm loại hoàng đản, phù thũng; đến sớm → **mạch thịnh**, sinh mụn nhọt ung nhọt sưng đau (*ung thư thũng thống*)!
 
 Dù cách gán *tinh tú — tai kỳ chư hầu* (Tề, Lỗ, Vệ, Tấn, Ngụy, Triệu, Yên, Sở) mang màu sắc **chiêm tinh phong kiến Hán đại**, phần **liên hệ thời tiết trái mùa với dịch bệnh hô hấp, tiêu hóa, mùa màng** chính là tiền thân trực tiếp của học thuyết **Ngũ Vận Lục Khí** trong *Hoàng Đế Nội Kinh*!
 
