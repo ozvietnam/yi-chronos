@@ -78,6 +78,7 @@ def bat_tu_holistic(
     from engine.bat_tu import cast_bat_tu
     from engine.bat_tu.chi_gio_plain import chi_gio_plain_pair
     from engine.bat_tu.compatibility import NAP_AM_NAMES
+    from engine.bat_tu.dung_than_plain import dung_than_role_plain_pair
     from engine.bat_tu.holistic_verifier import std_meridian_for_tz, verify_holistic_bat_tu
     from engine.bat_tu.nap_am_plain import nap_am_plain_pair
     from engine.bat_tu.ngu_hanh_plain import ngu_hanh_plain_pair
@@ -186,6 +187,24 @@ def bat_tu_holistic(
         and isinstance((p := pillars.get(pos)), dict)
         and (plain := thap_than_plain_pair(p.get("stem_thap_than"))) is not None
     }
+    dt_info = chart.get("dung_than") or {}
+    dung_than_plain: dict[str, dict[str, object]] = {}
+    if isinstance(dt_info, dict):
+        for code, field in (
+            ("dung", "dung_than_element"),
+            ("hy", "hy_than_element"),
+            ("ky", "ky_than_element"),
+        ):
+            role_pair = dung_than_role_plain_pair(code)
+            el_pair = ngu_hanh_plain_pair(dt_info.get(field))
+            if role_pair is not None and el_pair is not None:
+                dung_than_plain[code] = {
+                    "element": el_pair["element"],
+                    "label_vi": el_pair["label_vi"],
+                    "role": role_pair,
+                    "element_plain": el_pair,
+                }
+    holistic["dung_than_plain"] = dung_than_plain
     return {
         "longitude_source": lon_source,
         "effective_timezone": effective_tz,
