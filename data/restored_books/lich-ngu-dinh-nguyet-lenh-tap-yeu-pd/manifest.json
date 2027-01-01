@@ -1,0 +1,23 @@
+{
+  "book_id": "lich-ngu-dinh-nguyet-lenh-tap-yeu-pd",
+  "title_vi": "Ngự Định Nguyệt Lệnh Tập Yếu (Tứ Khố Toàn Thư — 24 Quyển)",
+  "author_vi": "Lý Quang Địa, Vương Thản tổng duyệt (phụng sắc Khang Hy, 1715–1716)",
+  "era_vi": "Đời Khang Hy (Ngự chế tự 1715, Chức danh 1716; Đề yếu 10/1780)",
+  "school": "lich_phong_thuy",
+  "subject_id": "lich_phong_thuy",
+  "source_edition": "Khâm Định Tứ Khố Toàn Thư (Văn Uyên Các), Sử bộ 10, Thời lệnh loại, 30 tệp",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Ngự Định Nguyệt Lệnh Tập Yếu (Văn Uyên Các Tứ Khố Toàn Thư, Ngự chế tự 04/1715, Đề yếu 10/1780, 30 tệp, tổng 565.317 chữ Hán thuộc dải chuẩn kể cả chữ Hán mở rộng / 19.784 dòng sạch): 18 đồ thuyết, Tuế – Nguyệt – Tứ thời, Thổ vượng lệnh Q.12, Nhuận nguyệt lệnh Q.21, Trú dạ Q.22–23 và Thời khắc 100/96 khắc Q.24. Kho PD lich_phong_thuy / lich_phong_thuy.",
+  "bytes_utf8": 24296
+}

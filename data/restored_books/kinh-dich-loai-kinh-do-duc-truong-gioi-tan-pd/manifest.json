@@ -1,0 +1,23 @@
+{
+  "book_id": "kinh-dich-loai-kinh-do-duc-truong-gioi-tan-pd",
+  "title_vi": "Loại Kinh Đồ Dực (Tứ Khố Toàn Thư — 11 Quyển)",
+  "author_vi": "Trương Giới Tân (hiệu Cảnh Nhạc / Thông Nhất Tử, đời Minh)",
+  "era_vi": "Đời Minh (Văn Uyên Các Tứ Khố Toàn Thư)",
+  "school": "dong_y_van_khi",
+  "subject_id": "kinh_dich",
+  "source_edition": "Khâm Định Tứ Khố Toàn Thư (Văn Uyên Các), 12 tệp (Nguyên tự + Quyển 1–11)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 20967,
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Loại Kinh Đồ Dực (Văn Uyên Các Tứ Khố Toàn Thư, 12 tệp, tổng 108.187 chữ Hán thuộc dải chuẩn kể cả chữ Hán mở rộng / 6.903 dòng sạch): Vận khí Thượng – Hạ (Thái cực đồ luận, Ngũ vận thập can, Ngũ thiên ca), Kinh lạc lý luận (Tỉnh Huỳnh Du Kinh Hợp, 12 nguyên, Tiêu bản trung khí), trọn 12 chính kinh (303 huyệt một bên theo bản đời Minh), Kỳ kinh bát mạch, Kỳ du loại tập và 14 kinh yếu huyệt ca. Song tác hoàn chỉnh cùng Loại Kinh Phụ Dực (Đợt 94). Kho PD kinh_dich / dong_y_van_khi."
+}

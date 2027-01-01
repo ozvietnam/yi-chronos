@@ -1,0 +1,24 @@
+{
+  "book_id": "kinh-dich-on-dich-luan-ngo-huu-tinh-pd",
+  "title_vi": "Ôn Dịch Luận (Tứ Khố Toàn Thư — 2 Quyển & Bổ Di, 1642)",
+  "title_orig": "On Dich Luan (Tu Kho Toan Thu ban)",
+  "author": "Ngô Hữu Tính (Hựu Khả, Chấn Trạch — 1642)",
+  "year": null,
+  "subject_id": "kinh_dich",
+  "subject": "kinh_dich",
+  "school": "dong_y_van_khi",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E7%98%9F%E7%96%AB%E8%AB%96_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 21592,
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Ôn Dịch Luận (Văn Uyên Các Tứ Khố Toàn Thư, thành sách Nhâm Ngọ 1642, Đề yếu 04/1779, 4 tệp, tổng 33.876 chữ Hán thuộc dải chuẩn kể cả chữ Hán mở rộng / 1.885 dòng): chuyên khảo dịch tễ học mở đường của Ngô Hữu Tính sau đại dịch 1641, lập thuyết Lệ khí / Tạp khí vô hình vô thanh vô xú vào qua khẩu tỵ – mạc nguyên, Cửu truyền biến, Đạt nguyên ẩm (7 vị), 5 dạng rêu lưỡi và Bổ di (Chính danh, Thương hàn lệ chính ngộ). Kho PD kinh_dich / dong_y_van_khi."
+}

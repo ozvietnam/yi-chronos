@@ -1,0 +1,23 @@
+{
+  "book_id": "lich-kham-dinh-thu-thoi-thong-khao-pd",
+  "title_vi": "Khâm Định Thụ Thời Thông Khảo (Tứ Khố Toàn Thư — 78 Quyển)",
+  "author_vi": "Ngạc Nhĩ Thái, Trương Đình Ngọc tổng tài (phụng sắc Càn Long, 1737–1742)",
+  "era_vi": "Đời Càn Long (tựa 1742; Đề yếu 09/1781)",
+  "school": "lich_phong_thuy",
+  "subject_id": "lich_phong_thuy",
+  "source_edition": "Khâm Định Tứ Khố Toàn Thư (Văn Uyên Các), Tử bộ 4, Nông gia loại, 86 tệp",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Khâm Định Thụ Thời Thông Khảo (Văn Uyên Các Tứ Khố Toàn Thư, Ngự chế tự 01/1742, Đề yếu 09/1781, 86 tệp, tổng 475.725 chữ Hán thuộc dải chuẩn kể cả chữ Hán mở rộng / 26.513 dòng sạch): 8 môn Thiên thời, Thổ nghi, Cốc chủng, Công tác (gồm Thái Tây thủy pháp Q.38), Khuyến khóa (Canh chức đồ), Súc tụ, Nông dư và Tằm tang. Kho PD lich_phong_thuy / lich_phong_thuy.",
+  "bytes_utf8": 20745
+}

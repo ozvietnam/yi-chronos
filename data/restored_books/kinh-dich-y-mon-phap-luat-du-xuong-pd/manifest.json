@@ -1,0 +1,24 @@
+{
+  "book_id": "kinh-dich-y-mon-phap-luat-du-xuong-pd",
+  "title_vi": "Y Môn Pháp Luật (Tứ Khố Toàn Thư — Trọn Bộ 12 Quyển Luật Thư Y Học)",
+  "title_orig": "Y Mon Phap Luat (Tu Kho Toan Thu ban)",
+  "author": "Dụ Xương (Gia Ngôn, Nam Xương — đầu Thanh)",
+  "year": null,
+  "subject_id": "kinh_dich",
+  "subject": "kinh_dich",
+  "school": "dong_y_van_khi",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E9%86%AB%E9%96%80%E6%B3%95%E5%BE%8B_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 20356,
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Y Môn Pháp Luật (Văn Uyên Các Tứ Khố Toàn Thư, Đề yếu 03/1781, 13 tệp, tổng 179.717 chữ Hán thuộc dải chuẩn kể cả chữ Hán mở rộng / 10.254 dòng / 55 lần kết tội y chi tội): hoàn tất tam bộ khúc Dụ Xương cùng Ngụ Ý Thảo (Đợt 91) và Thượng Luận Thiên (Đợt 92), gồm 9 phép chẩn gốc (Sắc là lá cờ của Thần, Hung trung đại khí), Luật thư Trọng Cảnh, Thu táo luận sửa lỗ hổng Bệnh cơ 19 điều và pháp điển Luận – Pháp – Luật cho từng môn. Kho PD kinh_dich / dong_y_van_khi."
+}

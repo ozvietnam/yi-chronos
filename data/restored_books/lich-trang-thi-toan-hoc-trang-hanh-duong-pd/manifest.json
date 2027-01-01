@@ -1,0 +1,24 @@
+{
+  "book_id": "lich-trang-thi-toan-hoc-trang-hanh-duong-pd",
+  "title_vi": "Trang Thị Toán Học (Tứ Khố Toàn Thư — 8 Quyển)",
+  "title_orig": "Trang Thi Toan Hoc (Tu Kho Toan Thu ban)",
+  "author": "Trang Hanh Dương (tự Nguyên Trọng, người Nam Tĩnh; tiến sĩ Khang Hy 1718, quan Hoài Từ Hải đạo)",
+  "year": null,
+  "subject_id": "lich_phong_thuy",
+  "subject": "lich_phong_thuy",
+  "school": "trach_nhat",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E8%8E%8A%E6%B0%8F%E7%AE%97%E5%AD%B8_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 20149,
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Trang Thị Toán Học (Văn Uyên Các Tứ Khố Toàn Thư, Đề yếu 10/1781, tổng 67.547 chữ Hán thuộc dải chuẩn / 4.113 dòng trên 9 tệp): cẩm nang nhập môn Toán – Trắc địa – Lịch pháp của kỹ sư trị thủy sông Hoàng Hà – Hoài Hà gồm Mai Vật Am khai phương, Kỷ Hà Nguyên Bản cử yếu (góc 360 độ), Câu cổ trắc lượng, Khúc tuyến thể (pi/4 = 0,785398163), Trung Tây bút toán, Tỷ lệ thập pháp, Chính phương thể (2.500 thốn khối = 1 thạch), và Thất chính kinh vĩ (bảng 200 năm, nội suy và làm tròn 30 vi = 1 giây). Kho PD lich_phong_thuy / trach_nhat."
+}

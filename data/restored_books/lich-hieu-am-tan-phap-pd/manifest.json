@@ -1,0 +1,24 @@
+{
+  "book_id": "lich-hieu-am-tan-phap-pd",
+  "title_vi": "Hiểu Am Tân Pháp (Tứ Khố Toàn Thư — Trọn Bộ 6 Quyển)",
+  "title_orig": "Hieu Am Tan Phap (Tu Kho Toan Thu ban)",
+  "author": "Vương Tích Xiển (Dần Húc / Hiểu Am, Ngô Giang — 1663)",
+  "year": null,
+  "subject_id": "lich_phong_thuy",
+  "subject": "lich_phong_thuy",
+  "school": "trach_nhat",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E6%9B%89%E8%8F%B4%E6%96%B0%E6%B3%95_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 20837,
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Hiểu Am Tân Pháp (Văn Uyên Các Tứ Khố Toàn Thư, Nguyên tự Quý Mão 1663, Đề yếu 10/1781, 9 tệp, tổng 31.971 chữ Hán thuộc dải chuẩn kể cả chữ Hán mở rộng / 2.402 dòng): kiệt tác thiên văn toán học độc lập của Vương Tích Xiển được Mai Văn Đỉnh (Đợt 88) khen cao hơn Tiết Phượng Tộ (Đợt 72), gồm phép chia biên khuyết 360 độ khi thực thậm, Thái Bạch thực Nhật – Nhật trung hắc tử (Sao Kim qua đĩa Mặt Trời), hệ thập phân 100 và Lăng phạm. Kho PD lich_phong_thuy / trach_nhat."
+}

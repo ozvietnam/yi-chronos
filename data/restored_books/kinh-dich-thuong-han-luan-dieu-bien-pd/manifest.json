@@ -1,0 +1,24 @@
+{
+  "book_id": "kinh-dich-thuong-han-luan-dieu-bien-pd",
+  "title_vi": "Thương Hàn Luận Điều Biện (Tứ Khố Toàn Thư — 8Q Chính & 3Q Phụ)",
+  "title_orig": "Thuong Han Luan Dieu Bien (Tu Kho Toan Thu ban)",
+  "author": "Phương Hữu Chấp (Trung Hành / Cửu Sơn sơn nhân, Hấp huyện — 1592)",
+  "year": null,
+  "subject_id": "kinh_dich",
+  "subject": "kinh_dich",
+  "school": "dong_y_van_khi",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E5%82%B7%E5%AF%92%E8%AB%96%E6%A2%9D%E8%BE%A8_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 21088,
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Thương Hàn Luận Điều Biện (Văn Uyên Các Tứ Khố Toàn Thư, Đề yếu 05/1780, 15 tệp, tổng 115.767 chữ Hán thuộc dải chuẩn kể cả chữ Hán mở rộng / 4.729 dòng): công trình 20 năm khảo đính thẻ giản Thương Hàn Luận của Phương Hữu Chấp (1592), lập Tam cương Thái dương (161/70), 11 thiên đầu đủ 392 điều / 113 phương, Bản thảo sao (91 vị), Hoặc vấn (46 câu), Chí thư, và nối vụ Dụ Gia Ngôn – Lâm Khởi Long (1674). Kho PD kinh_dich / dong_y_van_khi."
+}

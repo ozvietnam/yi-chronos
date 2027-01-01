@@ -1,0 +1,24 @@
+{
+  "book_id": "kinh-dich-cham-cuu-giap-at-kinh-pd",
+  "title_vi": "Châm Cứu Giáp Ất Kinh (Tứ Khố Toàn Thư — 12 Quyển)",
+  "title_orig": "Cham Cuu Giap At Kinh (Tu Kho Toan Thu ban)",
+  "author": "Hoàng Phủ Mật (tác giả Cao Sĩ Truyện, đời Tấn; nhóm Cao Bảo Hành – Tôn Kỳ – Lâm Ức đời Tống hiệu chính chú giải)",
+  "year": null,
+  "subject_id": "kinh_dich",
+  "subject": "kinh_dich",
+  "school": "dong_y_van_khi",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E9%8D%BC%E7%81%B8%E7%94%B2%E4%B9%99%E7%B6%93_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 22254,
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Châm Cứu Giáp Ất Kinh (Văn Uyên Các Tứ Khố Toàn Thư, Đề yếu 9/1781, Tự Hoàng Phủ Mật, tổng 117.733 chữ Hán thuộc dải chuẩn / 6.942 dòng trên 14 tệp): hợp nhất Châm kinh 9Q + Tố vấn 9Q + Minh đường khổng huyệt theo triết lý quẻ Tụy Kinh Dịch, ghi 118 thiên thực tế 128 thiên, giữ giai thoại tiên lượng Lưu Quý Diễm (9 năm) và Vương Trọng Tuyên (187 ngày), lớp chú Tống dẫn Đồng nhân đồ của Vương Duy Đức (Đợt 80). Kho PD kinh_dich / dong_y_van_khi."
+}

@@ -1,0 +1,23 @@
+{
+  "book_id": "hoang-cuc-dich-toan-ngon-ngo-trung-pd",
+  "title_vi": "Dịch Toản Ngôn (Tứ Khố Toàn Thư — 12 Quyển Cổ Bản)",
+  "author_vi": "Ngô Trừng (1249–1333, tự Ấu Thanh, hiệu Thảo Lư, đời Nguyên)",
+  "era_vi": "Đời Nguyên (1249–1333; Đề yếu 09/1781)",
+  "school": "hoang_cuc",
+  "subject_id": "ha_lac_hoang_cuc",
+  "source_edition": "Khâm Định Tứ Khố Toàn Thư (Văn Uyên Các), Kinh bộ 1, Dịch loại, 15 tệp",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Dịch Toản Ngôn (Văn Uyên Các Tứ Khố Toàn Thư, Đề yếu 09/1781, 15 tệp, tổng 195.659 chữ Hán thuộc dải chuẩn kể cả chữ Hán mở rộng / 5.941 dòng sạch): phục hồi cổ bản 12 thiên Lã Tổ Khiêm (2 Kinh + 10 Thập Dực), khảo chứng chữ cổ, 18 đơn vị đối – phản thể và khép trọn tam giác Dịch học đời Nguyên (Hứa Hành, Lý Giản, Ngô Trừng). Kho PD ha_lac_hoang_cuc / hoang_cuc.",
+  "bytes_utf8": 21090
+}

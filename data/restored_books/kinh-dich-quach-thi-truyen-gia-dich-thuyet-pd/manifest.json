@@ -1,0 +1,24 @@
+{
+  "book_id": "kinh-dich-quach-thi-truyen-gia-dich-thuyet-pd",
+  "title_vi": "Quách Thị Truyền Gia Dịch Thuyết (Tứ Khố Toàn Thư — 11 Quyển, 1151)",
+  "title_orig": "Quach Thi Truyen Gia Dich Thuyet (Tu Kho Toan Thu ban)",
+  "author": "Quách Ung (tên tự Tử Hòa, hiệu Xung Hối / Di Chính tiên sinh; người Lạc Dương, đời Tống)",
+  "year": 1151,
+  "subject_id": "kinh_dich",
+  "subject": "kinh_dich",
+  "school": "dich_hoc",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E9%83%AD%E6%B0%8F%E5%82%B3%E5%AE%B6%E6%98%93%E8%AA%AA_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 21476,
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Quách Thị Truyền Gia Dịch Thuyết (Văn Uyên Các Tứ Khố Toàn Thư, Tự tự Thiệu Hưng Tân Mùi 1151, Đề yếu 7/1780 trong Mục lục, tổng 153.473 chữ Hán thuộc dải chuẩn / 8.477 dòng đã lọc): nối mạch Dịch học Trình Di qua người cha Quách Trung Hiếu (Kiêm Sơn Dịch Giải). Gồm Tổng luận 10 mục (Dịch, Quái, Hào, Thoán, Tượng, Văn ngôn, Hệ từ, Thuyết, Tự, Tạp; tượng chi mạt, không gò 21 chương Hệ từ, tranh luận Thoán từ do theo bản Vương Bật), trọn 64 quẻ Thượng–Hạ kinh (Q.1–6, 115.327 chữ / 6.346 dòng), Hệ từ Thượng–Hạ (Q.7–8, phân biệt Thiên địa với Càn Khôn), Thuyết/Tự/Tạp quái (Q.9–11, Càn cương Khôn nhu). Kho PD kinh_dich / dich_hoc."
+}

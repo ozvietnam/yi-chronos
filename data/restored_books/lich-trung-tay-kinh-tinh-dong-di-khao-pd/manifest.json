@@ -1,0 +1,24 @@
+{
+  "book_id": "lich-trung-tay-kinh-tinh-dong-di-khao-pd",
+  "title_vi": "Trung Tây Kinh Tinh Đồng Dị Khảo (Tứ Khố Toàn Thư — 2Q & Phát Phàm 9 Tắc)",
+  "title_orig": "Trung Tay Kinh Tinh Dong Di Khao (Tu Kho Toan Thu ban)",
+  "author": "Mai Văn Mịch (Nhĩ Biểu / Nhĩ Tố, Tuyên Thành — 1689)",
+  "year": null,
+  "subject_id": "lich_phong_thuy",
+  "subject": "lich_phong_thuy",
+  "school": "trach_nhat",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E4%B8%AD%E8%A5%BF%E7%B6%93%E6%98%9F%E5%90%8C%E7%95%B0%E8%80%83_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 21494,
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Trung Tây Kinh Tinh Đồng Dị Khảo (Văn Uyên Các Tứ Khố Toàn Thư, Đề yếu 11/1781, 6 tệp, tổng 14.774 chữ Hán thuộc dải chuẩn kể cả chữ Hán mở rộng / 967 dòng): bảng đối chiếu song ngữ Đông – Tây đầu tiên về danh mục hằng tinh của Mai Văn Mịch (1689, em ruột Mai Văn Đỉnh), đối chiếu Bộ Thiên Ca, Kinh Thiên Cai và Nghi Tượng Chí (1.878 sao), kèm 18 chòm sao Nam Cực (116 chính + 3 tăng = 119 sao), Bổ ca, tọa độ phủ trấn và liên kết Du Tử Lục (Đợt 86). Kho PD lich_phong_thuy / trach_nhat."
+}

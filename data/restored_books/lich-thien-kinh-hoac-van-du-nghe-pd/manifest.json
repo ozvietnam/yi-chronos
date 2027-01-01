@@ -1,0 +1,24 @@
+{
+  "book_id": "lich-thien-kinh-hoac-van-du-nghe-pd",
+  "title_vi": "Thiên Kinh Hoặc Vấn (Tứ Khố Toàn Thư — Trọn Bộ 4 Quyển Tiền Tập)",
+  "title_orig": "Thien Kinh Hoac Van (Tu Kho Toan Thu ban)",
+  "author": "Du Nghệ (Tử Lục, Kiến Ninh — Mân Trung)",
+  "year": null,
+  "subject_id": "lich_phong_thuy",
+  "subject": "lich_phong_thuy",
+  "school": "trach_nhat",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E5%A4%A9%E7%B6%93%E6%88%96%E5%95%8F_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 22571,
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Thiên Kinh Hoặc Vấn (Văn Uyên Các Tứ Khố Toàn Thư, Đề yếu 11/1782, 5 tệp, tổng 40.268 chữ Hán thuộc dải chuẩn kể cả chữ Hán mở rộng / 2.096 dòng): bách khoa hỏi – đáp thiên văn và khí tượng sạch chiêm bói của Du Nghệ gồm 72 câu hỏi (19 + 25 + 28), 15 mốc khảo cứu Tuế sai, phản biện thuyết Phân dã, giải thích lục hoa tuyết 6 cánh và thủy triều chính – phản nhiếp. Kho PD lich_phong_thuy / trach_nhat."
+}

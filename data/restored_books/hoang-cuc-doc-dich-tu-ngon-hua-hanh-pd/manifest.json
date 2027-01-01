@@ -1,0 +1,23 @@
+{
+  "book_id": "hoang-cuc-doc-dich-tu-ngon-hua-hanh-pd",
+  "title_vi": "Độc Dịch Tư Ngôn (Tứ Khố Toàn Thư — 1 Quyển)",
+  "author_vi": "Hứa Hành (1209–1281, hiệu Lỗ Trai, thụy Văn Chính, đời Nguyên)",
+  "era_vi": "Đời Nguyên (1209–1281; Đề yếu 05/1775)",
+  "school": "hoang_cuc",
+  "subject_id": "ha_lac_hoang_cuc",
+  "source_edition": "Khâm Định Tứ Khố Toàn Thư (Văn Uyên Các), Kinh bộ 1, Dịch loại, 1 tệp",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Độc Dịch Tư Ngôn (Văn Uyên Các Tứ Khố Toàn Thư, Đề yếu 05/1775, 1 tệp toàn văn, tổng 3.863 chữ Hán thuộc dải chuẩn kể cả chữ Hán mở rộng / 217 dòng sạch): chuyên giải đức – ngôi sáu hào (Sơ đến Thượng), bộ ba Tài – Vị – Thời, khung Dương bản cát / Âm bản hung và khảo chứng bác thuyết Lý Giản của Hà Trác. Kho PD ha_lac_hoang_cuc / hoang_cuc.",
+  "bytes_utf8": 21780
+}

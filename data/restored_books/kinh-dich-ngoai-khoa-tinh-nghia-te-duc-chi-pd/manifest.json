@@ -1,0 +1,24 @@
+{
+  "book_id": "kinh-dich-ngoai-khoa-tinh-nghia-te-duc-chi-pd",
+  "title_vi": "Ngoại Khoa Tinh Nghĩa (Tứ Khố Toàn Thư — Thượng Hạ Quyển)",
+  "title_orig": "Ngoai Khoa Tinh Nghia (Tu Kho Toan Thu ban)",
+  "author": "Tề Đức Chi (y học bác sĩ, Ngự dược viện Ngoại khoa Thái y; đời Nguyên)",
+  "year": null,
+  "subject_id": "kinh_dich",
+  "subject": "kinh_dich",
+  "school": "dong_y_van_khi",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E5%A4%96%E7%A7%91%E7%B2%BE%E7%BE%A9_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 20102,
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Ngoại Khoa Tinh Nghĩa (Văn Uyên Các Tứ Khố Toàn Thư, Đề yếu 10/1779, tổng 29.892 chữ Hán thuộc dải chuẩn / 1.993 dòng đã lọc): ghi chú rõ Đề yếu chép 1 quyển còn bản số hóa chia Thượng – Hạ. Đính chính lỗi Xích Thủy Nguyên Châu gán nhầm cho Lý Đông Viên, dẫn Chu Lễ Dương y công – bổ song hành (ngũ độc, ngũ cốc, ngũ vị), 26 dạng mạch sang thũng, Phế thư – Phế nuy, tương hộ kỵ thận, 4 phép biện biệt (hư thực, nông sâu, mủ, thiện ác), 10 thủ pháp trị liệu (biêm liêm, thiếp hiệp, tháp tí, châm lạc, cứu liệu, nội tiêu, truy thực, thác lý, chỉ thống, tăng tổn/quyền biến), 13 hình sắc đinh thũng, lòa lịch, trĩ và kho phương tễ Quyển Hạ. Kho PD kinh_dich / dong_y_van_khi."
+}

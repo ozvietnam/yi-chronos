@@ -1,0 +1,24 @@
+{
+  "book_id": "lich-dong-van-toan-chi-ly-chi-tao-pd",
+  "title_vi": "Đồng Văn Toán Chỉ (Tứ Khố Toàn Thư — Tiền Biên 2Q và Thông Biên 8Q)",
+  "title_orig": "Dong Van Toan Chi (Tu Kho Toan Thu ban)",
+  "author": "Lý Chi Tảo (diễn thuật từ tài liệu truyền dạy của Lợi Mã Đậu; tựa 1613)",
+  "year": 1613,
+  "subject_id": "lich_phong_thuy",
+  "subject": "lich_phong_thuy",
+  "school": "trach_nhat",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E5%90%8C%E6%96%87%E7%AE%97%E6%8C%87_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 20131,
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Đồng Văn Toán Chỉ (Văn Uyên Các Tứ Khố Toàn Thư, Đề yếu 10/1781, Tiền biên tự Vạn Lịch Quý Sửu 1613, tổng 97.085 chữ Hán thuộc dải chuẩn / 5.732 dòng đã lọc; ghi chú minh bạch Biệt biên không có trong Tứ Khố): giáo trình bút toán và phân số so sánh Đông – Tây, nhắc lại Cửu Chấp lịch đời Khai Nguyên, Tiền biên 2Q (định vị, cộng trừ nhân chia, ước/thông phân), Thông biên 8Q (Tam suất chuẩn/biến/trùng trắc, Sai phân, Điệp tá hỗ trưng/Doanh nục, Tạp hòa giác thừa/Phương trình, Trắc lượng tam suất/Câu cổ, khai căn bậc hai – ba – cao) kèm đánh giá cân bằng của Tứ Khố và Mai Văn Đỉnh (Phương trình dư luận). Kho PD lich_phong_thuy / trach_nhat."
+}

@@ -1,0 +1,23 @@
+{
+  "book_id": "lich-co-kim-luat-lich-khao-hinh-van-lo-pd",
+  "title_vi": "Cổ Kim Luật Lịch Khảo (Tứ Khố Toàn Thư — 72 Quyển)",
+  "author_vi": "Hình Vân Lộ (tự Sĩ Đăng, người An Túc, tiến sĩ 1580 đời Minh)",
+  "era_vi": "Đời Minh (tiến sĩ Vạn Lịch 1580; Đề yếu 04/1781)",
+  "school": "lich_phong_thuy",
+  "subject_id": "lich_phong_thuy",
+  "source_edition": "Khâm Định Tứ Khố Toàn Thư (Văn Uyên Các), Tử bộ 6, Thiên văn toán pháp loại, 74 tệp",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Cổ Kim Luật Lịch Khảo (Văn Uyên Các Tứ Khố Toàn Thư, Đề yếu 04/1781, 74 tệp, tổng 337.280 chữ Hán thuộc dải chuẩn kể cả chữ Hán mở rộng / 19.404 dòng sạch): khảo chứng kinh sử, nhật thực 8 triều, 7 quyển luật lữ (Q.29–35), bác Thụ Thời / Đại Thống (Q.65) nối liền Thái Ất, Độn Giáp, Lục Nhâm, Thất Chính Tứ Dư. Kho PD lich_phong_thuy / lich_phong_thuy.",
+  "bytes_utf8": 21310
+}

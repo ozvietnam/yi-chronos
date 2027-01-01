@@ -1,0 +1,24 @@
+{
+  "book_id": "lich-thien-van-luoc-gian-binh-bieu-do-pd",
+  "title_vi": "Bộ ba Thiên văn Minh mạt: Thiên Vấn Lược, Giản Bình Nghi Thuyết và Biểu Độ Thuyết (1611–1615)",
+  "title_orig": "Thien Van Luoc · Gian Binh Nghi Thuyet · Bieu Do Thuyet (Tu Kho Toan Thu ban)",
+  "author": "Dương Mã Nặc (Thiên Vấn Lược 1615), Hùng Tam Bạt (Giản Bình Nghi Thuyết 1611; khẩu dịch Biểu Độ Thuyết 1614) và Chu Tử Ngu (biên soạn Biểu Độ Thuyết)",
+  "year": 1615,
+  "subject_id": "lich_phong_thuy",
+  "subject": "lich_phong_thuy",
+  "school": "trach_nhat",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E5%A4%A9%E5%95%8F%E7%95%A5_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 22035,
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ cụm ba chuyên khảo thiên văn thực hành 1 quyển cuối đời Minh (Văn Uyên Các Tứ Khố Toàn Thư, tổng 31.142 chữ Hán thuộc dải chuẩn / 1.750 dòng theo cùng bộ lọc): Giản Bình Nghi Thuyết (Hùng Tam Bạt, tựa Từ Quang Khải 1611, 8.519/461, Danh số 12 điều, Dụng pháp 13 phép, đối chiếu 27 trạm Quách Thủ Kính; Đề yếu 10/1781 nằm cuối tệp Biểu Độ Thuyết khen lợi khí toán học; bản Giản Bình Nghi Thuyết (Tứ Khố Toàn Thư)), Biểu Độ Thuyết (Hùng Tam Bạt khẩu dịch, Chu Tử Ngu biên soạn 1614, 11.094/610, ngũ đề, trực cảnh – đảo cảnh, Trụ quỹ 13 tuyến 720 phân; bản Biểu Độ Thuyết (Tứ Khố Toàn Thư)) và Thiên Vấn Lược (Dương Mã Nặc 1615, 11.529/679, 12 trùng thiên, tỷ lệ Mặt Trời lớn hơn Đất 165 lần và 3 phần 8, Đại Thống lịch 182 ngày, khí ẩm, quy tắc 12 độ trăng non; ghi chú rõ không có phụ lục kính viễn kính). Kho PD lich_phong_thuy / trach_nhat."
+}
