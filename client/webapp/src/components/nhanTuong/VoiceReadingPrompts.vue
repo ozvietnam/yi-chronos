@@ -1,7 +1,7 @@
 <script setup>
 import { computed, ref } from "vue";
 
-// Bốn mươi sáu câu đọc gợi ý dài khoảng 5 giây để người dùng thoải mái khi bấm đo nhịp giọng.
+// Năm mươi hai câu đọc gợi ý dài khoảng 5 giây để người dùng thoải mái khi bấm đo nhịp giọng.
 // Thuần giao diện tạm trong bộ nhớ: không ghi âm, không lưu trữ, không gửi máy chủ.
 const PROMPTS = [
   {
@@ -359,7 +359,7 @@ const PROMPTS = [
   {
     id: "wagner",
     label: "Wagner giản dị",
-    text: "Bớt bớt việc rối rắm không cần thiết giúp lời nói chân thành và ánh nhìn nhẹ hẳn.",
+    text: "Giảm bớt việc rối rắm không cần thiết giúp lời nói chân thành và ánh nhìn nhẹ hẳn.",
     tip: "Gợi ý theo Charles Wagner · The Simple Life (Mary Louise Hendee dịch, New York: McClure, Phillips & Co., © 1901 — Ch. I & IV).",
     pace: "Nhẹ nhàng thong thả · Nghỉ 1 nhịp ngắn · Thu hơi êm",
     wave: [0.24, 0.52, 0.58, 0.22, 0.56, 0.5, 0.22],
@@ -371,6 +371,54 @@ const PROMPTS = [
     tip: "Gợi ý theo George Herbert Palmer · Self-Cultivation in English (New York & Boston: Thomas Y. Crowell & Co., © 1897).",
     pace: "Rõ chữ tròn tiếng · Ngắt đều giữa dấu chấm phẩy · Dư âm gọn",
     wave: [0.26, 0.58, 0.62, 0.24, 0.58, 0.54, 0.24],
+  },
+  {
+    id: "giaite",
+    label: "Tuân Tử giữ tâm sáng",
+    text: "Khi lòng còn nghi hoặc bất định, ta tạm chậm lại chứ chưa vội phán đúng sai.",
+    tip: "Gợi ý theo Tuân Tử · Giải Tế (zh.wikisource.org, revid=1392641).",
+    pace: "Chậm rãi tĩnh tại · Ngắt nhẹ sau dấu phẩy · Kết câu chắc ấm",
+    wave: [0.24, 0.54, 0.6, 0.22, 0.58, 0.52, 0.24],
+  },
+  {
+    id: "descartes",
+    label: "Descartes từng bước",
+    text: "Tách nhỏ từng điều để nhìn rõ, tránh vội vàng định kiến và ưu tiên tự sửa mình.",
+    tip: "Gợi ý theo René Descartes · Discourse on the Method (John Veitch dịch, Open Court, 1903).",
+    pace: "Rành mạch từng cụm · Nhịp thở ổn định · Dư âm gọn",
+    wave: [0.26, 0.56, 0.64, 0.24, 0.6, 0.56, 0.22],
+  },
+  {
+    id: "chinhdanh",
+    label: "Tuân Tử lời nhân hậu",
+    text: "Cất lời bằng lòng nhân hậu, lắng nghe bằng tâm học hỏi và xét bằng lòng công bằng.",
+    tip: "Gợi ý theo Tuân Tử · Chính Danh (zh.wikisource.org, revid=1392642).",
+    pace: "Ấm áp mở lòng · Ngắt đều ba vế · Thu hơi êm",
+    wave: [0.26, 0.54, 0.62, 0.26, 0.58, 0.54, 0.24],
+  },
+  {
+    id: "baconno",
+    label: "Bacon soi gương thật",
+    text: "Hiểu đúng nguyên nhân trước khi đổi kết quả; đừng để nhãn dán mơ hồ che khuất mắt nhìn.",
+    tip: "Gợi ý theo Francis Bacon · Novum Organum (P. F. Collier & Son, MCMI / 1901).",
+    pace: "Vững vàng điềm đạm · Nghỉ ngắn giữa dấu chấm phẩy · Rõ tiếng",
+    wave: [0.28, 0.58, 0.62, 0.24, 0.56, 0.52, 0.24],
+  },
+  {
+    id: "thienluan",
+    label: "Tuân Tử tự chủ",
+    text: "Trân trọng phần nằm trong tay mình hôm nay, ăn ngủ điều độ và chẳng sợ lời đồn lạ.",
+    tip: "Gợi ý theo Tuân Tử · Thiên Luận (zh.wikisource.org, revid=1392638).",
+    pace: "Đều nhịp tự tin · Buông nhẹ vai · Dứt câu ấm",
+    wave: [0.24, 0.56, 0.64, 0.22, 0.6, 0.54, 0.26],
+  },
+  {
+    id: "plato",
+    label: "Plato tự soi",
+    text: "Thành thật nhận điều chưa rõ để lòng nhẹ hơn; chọn sống ngay thẳng và tử tế mỗi ngày.",
+    tip: "Gợi ý theo Plato · Apology & Crito (Benjamin Jowett dịch, The Colonial Press, © 1900).",
+    pace: "Khoan thai sáng rõ · Nghỉ 1 nhịp giữa câu · Thu hơi nhẹ",
+    wave: [0.26, 0.54, 0.6, 0.24, 0.58, 0.54, 0.22],
   },
 ];
 
