@@ -1486,13 +1486,13 @@ def _is_safe_cache_dir(cache_dir: Path) -> bool:
         logger.warning("Không thể kiểm tra thư mục PDF disk cache (%s)", type(exc).__name__)
         return False
     if stat.S_ISLNK(st.st_mode) or not stat.S_ISDIR(st.st_mode):
-        logger.warning("Bỏ qua PDF disk cache vì đường dẫn không phải thư mục an toàn: %s", cache_dir)
+        logger.warning("Bỏ qua PDF disk cache vì đường dẫn không phải thư mục an toàn.")
         return False
     if not _is_owned_by_current_user(st):
-        logger.warning("Bỏ qua PDF disk cache vì sai chủ sở hữu thư mục: %s", cache_dir)
+        logger.warning("Bỏ qua PDF disk cache vì sai chủ sở hữu thư mục.")
         return False
     if _has_group_or_other_perms(st):
-        logger.warning("Bỏ qua PDF disk cache vì quyền thư mục mở cho group/other: %s", cache_dir)
+        logger.warning("Bỏ qua PDF disk cache vì quyền thư mục mở cho group/other.")
         return False
     return True
 
@@ -1511,10 +1511,10 @@ def _ensure_pdf_cache_dir(cache_dir: Path) -> bool:
         logger.warning("Không thể truy cập thư mục PDF disk cache (%s)", type(exc).__name__)
         return False
     if stat.S_ISLNK(st.st_mode) or not stat.S_ISDIR(st.st_mode):
-        logger.warning("Bỏ qua PDF disk cache vì đường dẫn không phải thư mục an toàn: %s", cache_dir)
+        logger.warning("Bỏ qua PDF disk cache vì đường dẫn không phải thư mục an toàn.")
         return False
     if not _is_owned_by_current_user(st):
-        logger.warning("Bỏ qua PDF disk cache vì sai chủ sở hữu thư mục: %s", cache_dir)
+        logger.warning("Bỏ qua PDF disk cache vì sai chủ sở hữu thư mục.")
         return False
     if _has_group_or_other_perms(st):
         try:
@@ -1533,7 +1533,7 @@ def _ensure_pdf_cache_dir(cache_dir: Path) -> bool:
             or not _is_owned_by_current_user(st)
             or _has_group_or_other_perms(st)
         ):
-            logger.warning("Bỏ qua PDF disk cache vì thư mục không đạt chuẩn chủ sở hữu/quyền 0700: %s", cache_dir)
+            logger.warning("Bỏ qua PDF disk cache vì thư mục không đạt chuẩn chủ sở hữu/quyền 0700.")
             return False
     return True
 
