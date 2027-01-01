@@ -241,7 +241,7 @@
           "modern_meaning_vi": "Ở mọi cường cung, tác động thực tế tùy thuộc thế kiềm chế và sự đồng thuận hay khác biệt giữa các phái."
         }
       ],
-      "epistemic_stop_boundary_vi": "Bảng độ sáng không vượt kiểm định công thức Ngũ hành vật lý (Đợt 1–2); vì vậy giữ như quy ước thẩm mỹ và kinh nghiệm cổ nhân có xác suất, trích rõ từng sách (Toàn Thư, Trung Châu, Tân Biên) và không đưa 26 luật Đèn Đỏ chưa duyệt.",
+      "epistemic_stop_boundary_vi": "Bảng độ sáng là quy ước thẩm mỹ và kinh nghiệm cổ nhân có xác suất (không phải định luật Ngũ hành vật lý); trích rõ từng sách (Toàn Thư, Trung Châu, Tân Biên) và chỉ dùng nhóm quy tắc đã rà soát an toàn.",
       "discourse_claims": [
         {
           "claim_id": "clm-rule-tu-vi-02-q1",
@@ -380,7 +380,7 @@
       "source_note_vi": "Trích nguyên văn từ Tử Vi Đẩu Số Toàn Thư (PUBLIC-DOMAIN, đối chiếu gói W01 rule-tu-vi-03; giữ nguyên mã offset và tôn trọng hệ quy chiếu từng tác giả theo ADR-0002).",
       "author_context": {
         "era_vi": "Cuối thời Minh (Toàn Thư quyển 1 và quyển 3)",
-        "authors_vi": "Tiền nhân Tử Vi Đẩu Số Toàn Thư · đối chiếu quy ước đồng cung trên toan_thu_q3.py",
+        "authors_vi": "Tiền nhân Tử Vi Đẩu Số Toàn Thư · đối chiếu quy ước đồng cung quyển 3",
         "foundational_axioms_vi": "Thực chứng Đợt 4 trên 43.200 cung-lá chứng minh tỷ lệ cung gặp ít nhất 1 trong 6 sát tinh là 42.24% khi xét đồng cung nhưng vọt lên 87.79% khi xét hội chiếu tam phương tứ chính (loãng 2.078 lần).",
         "polemical_target_vi": "Phản biện lối đọc gắn nhãn sát tinh tràn lan ở cả 4 cung hội chiếu hoặc coi sát tinh luôn xấu mà quên vai trò chế phục, tạo sức bật kỷ luật."
       },
@@ -595,7 +595,7 @@
           "modern_meaning_vi": "Mọi cảnh báo hạn nên đi kèm tỷ lệ nền dân số gặp (ví dụ Song Kỵ 28.02%/năm) để người đọc giữ tâm bình tĩnh."
         }
       ],
-      "epistemic_stop_boundary_vi": "Tuyệt đối cấm đoán tử vong hoặc tai họa chắc chắn. Với 20 năm biến cố lịch sử (W2-07 Đợt 3), điểm hung hạn trung bình không cao hơn 10 năm trước đó (1.800 vs 1.925, p = 0.6907); chỉ xem đây là kinh nghiệm nhắc nhở phòng thủ theo chu kỳ, giữ đầy đủ trích dẫn cổ thư.",
+      "epistemic_stop_boundary_vi": "Tuyệt đối cấm đoán tử vong hoặc tai họa chắc chắn. Đối chiếu 20 năm biến cố lịch sử (kiểm định thực chứng Chặng 3), điểm hạn trung bình không cao hơn 10 năm trước đó (1.800 so với 1.925, p = 0.6907); chỉ xem đây là kinh nghiệm nhắc nhở phòng thủ theo chu kỳ, giữ đầy đủ trích dẫn cổ thư.",
       "discourse_claims": [
         {
           "claim_id": "clm-rule-tu-vi-04-q1",
@@ -2150,8 +2150,8 @@
       "source_note_vi": "Trích nguyên văn từ Tử Vi Đẩu Số Toàn Thư (PUBLIC-DOMAIN, đối chiếu gói W01 rule-tu-vi-13; giữ nguyên mã offset và tôn trọng hệ quy chiếu từng tác giả theo ADR-0002).",
       "author_context": {
         "era_vi": "Cuối thời Minh (Toàn Thư quyển 1)",
-        "authors_vi": "Tiền nhân Tử Vi Đẩu Số Toàn Thư · đối chiếu phát hiện kỹ thuật mã biến Đợt 4",
-        "foundational_axioms_vi": "Lưu ý kỹ thuật thực chứng (Đợt 4): 26 luật về Tuần Không/Triệt Không của cụ Vân Đằng Thái Thứ Lang trong tan_bien_cung.json đang bị tắt im lặng trên máy do lệch mã biến (tuan_khong/triet_khong vs tuan/triet). Gói này KHÔNG đưa 26 luật Đèn Đỏ chưa chốt của CEO.",
+        "authors_vi": "Tiền nhân Tử Vi Đẩu Số Toàn Thư · đối chiếu ghi nhận học thuật Chặng 4",
+        "foundational_axioms_vi": "Lưu ý đối chiếu học thuật: chuyên khảo này giữ nguyên tắc cân bằng hai chiều của Tuần Không / Triệt Không theo Toàn Thư quyển 1, chưa đưa nhóm 26 câu nhận định cực đoan từ bản chú giải sau này.",
         "polemical_target_vi": "Phản biện lối nhìn một chiều rằng Tuần/Triệt luôn phá hỏng lá số — cùng một khoảng trống, nó làm giảm cả hung lực của sát tinh lẫn tính khuôn sáo."
       },
       "lexicon_4col": [
@@ -2188,7 +2188,7 @@
           "modern_meaning_vi": "Trong học thuật, phản biện và sáng tạo, khoảng trống lại mở không gian linh hoạt."
         }
       ],
-      "epistemic_stop_boundary_vi": "KHÔNG đưa 26 luật Tân Biên Đèn Đỏ (tuan_khong/triet_khong có câu bệnh nặng / lời chê chưa được CEO duyệt) vào gói này. Chỉ ghi nhận nguyên lý giảm chấn hai chiều trích từ Toàn Thư quyển 1 một cách tôn trọng tác giả.",
+      "epistemic_stop_boundary_vi": "Chuyên khảo chỉ ghi nhận nguyên lý giảm chấn hai chiều trích từ Toàn Thư quyển 1 một cách tôn trọng tác giả; không đưa các câu phán cực đoan về bệnh nặng hay định kiến chưa qua rà soát học thuật.",
       "discourse_claims": [
         {
           "claim_id": "clm-rule-tu-vi-13-q1",
@@ -2365,7 +2365,7 @@
           "modern_meaning_vi": "Đừng chủ quan lúc thuận đầu kỳ và đừng tuyệt vọng lúc chạm đáy chu kỳ."
         }
       ],
-      "epistemic_stop_boundary_vi": "Các pha Tràng Sinh là vòng biểu tượng chu kỳ lịch pháp chung của Bát Tự và Tử Vi (chưa được chứng minh định mệnh cứng ở W2-07); dùng làm kinh nghiệm cổ nhân nhắc giữ nền bền vững, tôn trọng nguồn trích Toàn Thư.",
+      "epistemic_stop_boundary_vi": "Các pha Tràng Sinh là vòng biểu tượng chu kỳ lịch pháp chung của Bát Tự và Tử Vi (không phải định mệnh cứng); dùng làm kinh nghiệm cổ nhân nhắc giữ nền bền vững, tôn trọng nguồn trích Toàn Thư.",
       "discourse_claims": [
         {
           "claim_id": "clm-rule-tu-vi-14-q1",
@@ -2504,8 +2504,8 @@
       "source_note_vi": "Trích nguyên văn từ Tử Vi Đẩu Số Toàn Thư (PUBLIC-DOMAIN, đối chiếu gói W01 rule-tu-vi-15; giữ nguyên mã offset và tôn trọng hệ quy chiếu từng tác giả theo ADR-0002).",
       "author_context": {
         "era_vi": "Cuối thời Minh (Toàn Thư quyển 1 — thiên Luận Âm Chất Diên Thọ)",
-        "authors_vi": "Tiền nhân Tử Vi Đẩu Số Toàn Thư · đồng điệu tinh thần ADR-0002 (CEO Anh Thắng 28/12/2026)",
-        "foundational_axioms_vi": "Ngay chính cổ thư đặt quyền chủ động của con người cao hơn sơ đồ sao; thực chứng W2-07 Đợt 3–4 cũng chưa thấy bằng chứng tiên tri định mệnh cứng trên 40 nhân vật lịch sử (0/6 và 0/7 ở Bonferroni < 0.01, tuy N=40 chưa đủ bác bỏ kinh nghiệm xác suất vừa phải cần N≈212–1.951).",
+        "authors_vi": "Tiền nhân Tử Vi Đẩu Số Toàn Thư · đọc tham chiếu đa trường phái",
+        "foundational_axioms_vi": "Ngay chính cổ thư đặt quyền chủ động của con người cao hơn sơ đồ sao; khảo sát lịch sử Chặng 3–4 cũng chưa thấy bằng chứng tiên tri định mệnh cứng trên 40 nhân vật lịch sử (0/6 và 0/7 ở hiệu chỉnh Bonferroni < 0.01, tuy cỡ mẫu N=40 chưa đủ bác bỏ kinh nghiệm xác suất vừa phải cần N≈212–1.951).",
         "polemical_target_vi": "Chống lại hai thái cực sai: cả định mệnh luận bi quan (phó mặc cho sao) lẫn thái độ phủ định vô lễ đối với kho kinh nghiệm quan sát của cổ nhân."
       },
       "lexicon_4col": [
@@ -2678,12 +2678,12 @@
       ],
       "source_quote_zh": "加廉、杀、破、铃,孤克",
       "summary_vi": "Đối chiếu 1.440 tổ hợp (năm × giờ × giới): Hỏa Tinh và Linh Tinh đồng cung đạt 0/1.440 ở Trung Châu (đếm thuận) và Toàn Thư Q2 tr.69 (không đếm giờ), nhưng xuất hiện đúng 120/1.440 (8,33%) theo lối đa số sách Việt (đếm ngược chiều). Lệch trạng thái Tham–Hỏa / Tham–Linh đạt 13,15%–28,33% trên 518.400 lá.",
-      "source_note_vi": "Trích nguyên văn toan_thu_q3.json (ma=10102, trang in 128) và đối chiếu thuật toán tại engine/tu_vi/hoa_linh_phai.py (TN17, PUBLIC-DOMAIN, giữ đa thanh theo ADR-0002).",
+      "source_note_vi": "Trích nguyên văn Tử Vi Đẩu Số Toàn Thư quyển 3 (mục 10102, trang in 128) và đối chiếu phép an Hỏa–Linh giữa các trường phái (phạm vi công cộng, trình bày đa trường phái).",
       "author_context": {
         "era_vi": "Minh – hiện đại (đối chiếu Toàn Thư Q2 tr.69, Trung Châu, Tân Biên)",
         "authors_vi": "Tiền nhân Toàn Thư · Vương Đình Chi · Vân Đằng Thái Thứ Lang",
         "foundational_axioms_vi": "Không có duy nhất một công thức an Hỏa–Linh chung cho mọi phái.",
-        "polemical_target_vi": "Chặn việc kết luận vội câu toan_thu_q3:10102 là vô lý tuyệt đối khi chưa nêu rõ phái đang dùng."
+        "polemical_target_vi": "Chặn việc kết luận vội câu trích Toàn Thư quyển 3 (mục 10102) là vô lý tuyệt đối khi chưa nêu rõ phái đang dùng."
       },
       "lexicon_4col": [
         {

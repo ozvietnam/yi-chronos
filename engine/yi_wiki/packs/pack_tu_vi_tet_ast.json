@@ -438,7 +438,7 @@
           "claim_id": "clm-tvt-03-e",
           "claim_type": "EVIDENCE",
           "school": "tu_vi",
-          "statement_vi": "Công thức (2 * (year_stem_idx % 5) + 2) % 10 sinh đúng 60/60 chu kỳ tháng Dần trong engine lịch pháp.",
+          "statement_vi": "Công thức Ngũ Hổ Độn sinh đúng 60/60 chu kỳ tháng Dần trong bộ tính lịch pháp.",
           "source_urn": "urn:yi:repo:engine/tu_vi/an_sao.py:L1-L40",
           "source_quote_zh": "",
           "epistemic_tier": "TIER_A_DERIVABLE"

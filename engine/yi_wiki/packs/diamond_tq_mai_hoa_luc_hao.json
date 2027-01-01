@@ -100,7 +100,7 @@
           "claim_id": "clm-mh-rev1",
           "claim_type": "REVERSAL_BOUNDARY",
           "school": "mai_hoa",
-          "statement_vi": "Khi quẻ Biến quay lại khắc Thể (bien_khac_the=true), đà thuận ban đầu thu hẹp dần về cuối.",
+          "statement_vi": "Khi quẻ Biến quay lại khắc Thể, đà thuận ban đầu thu hẹp dần về cuối.",
           "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
         }
       ],
@@ -227,7 +227,7 @@
           "claim_id": "clm-lh-rev1",
           "claim_type": "REVERSAL_BOUNDARY",
           "school": "luc_hao",
-          "statement_vi": "Khi Cừu thần phát động (cuu_than_dong=true), trợ lực Nguyên thần đứt mạch và sức ép Kỵ thần tăng kép.",
+          "statement_vi": "Khi Cừu thần phát động, trợ lực Nguyên thần đứt mạch và sức ép Kỵ thần tăng kép.",
           "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
         }
       ],
