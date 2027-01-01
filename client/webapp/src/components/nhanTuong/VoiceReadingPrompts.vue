@@ -1,7 +1,7 @@
 <script setup>
 import { computed, ref } from "vue";
 
-// Hai mươi sáu câu đọc gợi ý dài khoảng 5 giây để người dùng thoải mái khi bấm đo nhịp giọng.
+// Hai mươi chín câu đọc gợi ý dài khoảng 5 giây để người dùng thoải mái khi bấm đo nhịp giọng.
 // Thuần giao diện tạm trong bộ nhớ: không ghi âm, không lưu trữ, không gửi máy chủ.
 const PROMPTS = [
   {
@@ -211,6 +211,30 @@ const PROMPTS = [
     tip: "Gợi ý theo Baruch Spinoza · Đạo Đức Học (Elwes dịch, 1901 — phần V định đề XLII).",
     pace: "Hơi đều thả lỏng · Không vội cuối câu · Giữ sắc ấm tự nhiên",
     wave: [0.24, 0.54, 0.6, 0.22, 0.58, 0.52, 0.22],
+  },
+  {
+    id: "laroche",
+    label: "La Rochefoucauld gọn",
+    text: "Nói vừa đủ điều cần nói và dừng đúng lúc để ánh mắt tự truyền phần còn lại.",
+    tip: "Gợi ý theo La Rochefoucauld · Cách Ngôn Nhân Tâm (1896 — cách ngôn 261 & 262).",
+    pace: "Đọc gọn chắc nhịp · Nghỉ nhẹ giữa vế · Thu hơi êm cuối câu",
+    wave: [0.24, 0.56, 0.6, 0.2, 0.58, 0.52, 0.22],
+  },
+  {
+    id: "labruyere",
+    label: "La Bruyère giản dị",
+    text: "Chuyện lớn chỉ cần kể giản dị; giữ chất giọng tự nhiên của riêng mình là đủ đẹp.",
+    tip: "Gợi ý theo Jean de La Bruyère · The Characters (1885 — mục 64 & 77).",
+    pace: "Không lên gân · Phát âm mộc rõ · Giữ nhịp đều thoải mái",
+    wave: [0.26, 0.54, 0.58, 0.22, 0.56, 0.5, 0.24],
+  },
+  {
+    id: "hazlitt",
+    label: "Hazlitt chậm rãi",
+    text: "Đừng vội đoán từ một tấm ảnh rời; nét mặt là câu chuyện lắng đọng qua nhiều năm.",
+    tip: "Gợi ý theo William Hazlitt · Table-Talk (Oxford University Press, 1910 — Essay IV & XXXI).",
+    pace: "Hạ nhịp thong thả · Chú ý khoảng lặng · Kết tròn ấm chữ cuối",
+    wave: [0.22, 0.52, 0.58, 0.2, 0.56, 0.52, 0.22],
   },
 ];
 
