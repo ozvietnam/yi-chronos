@@ -3066,11 +3066,11 @@ def dong_y_full_analysis(request: DongYRequest) -> dict[str, object]:
         },
         "iron_rule_note": (
             "🪷 Nguyên tắc đọc đồng dạng: 4 phần đọc cấu trúc thân thể theo góc nhìn "
-            "Bát Quái + Hoàng Đế Nội Kinh + 'Chữa bệnh theo Chu Dịch'. "
+            "Bát Quái, Hoàng Đế Nội Kinh và tượng số cổ truyền (tham khảo dưỡng sinh). "
             "Không dự đoán, không thay thế y học hiện đại."
         ),
         "sources": [
-            "Chữa bệnh theo Chu Dịch (Lý Ngọc Sơn + Lý Kiện Dân)",
+            "Hệ quy chiếu Tượng Số Bát Quái cổ truyền (tham khảo dưỡng sinh)",
             "Hoàng Đế Nội Kinh (hệ quy chiếu chung)",
             "Bộ máy tính Bát Tự",
         ],

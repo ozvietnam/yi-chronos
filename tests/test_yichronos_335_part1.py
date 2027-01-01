@@ -71,3 +71,19 @@ def test_xong_dat_strips_internal_epistemic_and_license_keys() -> None:
 def test_limit_negative_returns_422(url: str, params: dict) -> None:
     r = client.get(url, params=params)
     assert r.status_code == 422, f"{url} {params} -> {r.status_code}: {r.text}"
+
+
+def test_dong_y_full_metadata_clean_copyright() -> None:
+    r = client.post(
+        "/api/dong-y/full",
+        json={
+            "birth_datetime_local": "1990-05-15T10:30:00",
+            "gender": "nam",
+            "chan_thuong": "đau đầu",
+        },
+    )
+    assert r.status_code == 200, r.text
+    body = r.json()
+    meta_txt = f"{body.get('iron_rule_note', '')} {body.get('sources', [])}"
+    for bad in ("Lý Ngọc Sơn", "Lý Kiện Dân", "Chữa bệnh theo Chu Dịch"):
+        assert bad not in meta_txt, f"dong-y/full còn rò {bad!r}"

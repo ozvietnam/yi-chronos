@@ -438,7 +438,7 @@ watch(activePerson, () => { syncBirthFromPerson(); syncTbBirthFromPerson(); loca
       <button @click="daPhep" :disabled="tbMultiLoading">{{ tbMultiLoading ? "Đang tính…" : "Chạy đa phép" }}</button>
       <div v-if="tbMulti" class="hc-lapso">
         <div v-if="tbMulti.quai_trung && tbMulti.quai_trung.dieu_van" class="hc-dv-block">
-          <h4>📜 Quái Trung Thủ Số <small class="hc-pending">(卦中取数法 · 4 điều, cặp kiểm 4/4)</small></h4>
+          <h4>📜 Quái Trung Thủ Số <small class="hc-pending">(4 điều)</small></h4>
           <div v-for="(m,i) in tbMulti.quai_trung.dieu_van" :key="'qt'+i" class="hc-dv-row">
             <span class="hc-dv-muc">{{ m.que }} · {{ m.nhan }}</span>
             <span class="hc-dv-zh">
