@@ -148,6 +148,9 @@ def test_bat_tu_thuc_chung_pdf_v2_quality_and_hygiene() -> None:
         "ADR-0002", "ADR-0040", "Iron Rules", "Iron Rule #", "EXIT=0", "Zero-PII", "agy/", "tzdb",
         "zero_pii", "zero_llm", "Bát Tựthap_than", "vat_ly_kien_truc.py",
         "thap_than.py", "test_kiem_chung_bat_tu_dot_11.py", "2 passed", "so-lieu-dot-",
-        "−0,57", "van_xung_natal", "*",
+        "−0,57", "van_xung_natal", "*", "#917", "#922", "40 Đợt",
     ):
         assert bad not in full_text, f"PDF v15.0 còn rò cụm kỹ thuật: {bad!r}"
+    assert re.findall(r"\bĐợt\s+\d+", full_text) == [], "Còn nhãn Đợt <số> trong PDF v15.0"
+    assert re.findall(r"\bĐợt\s+\d+", md_text) == [], "Còn nhãn Đợt <số> trong content.md"
+    assert "#917" not in md_text and "#922" not in md_text, "Còn mã PR #917/#922 trong content.md"
