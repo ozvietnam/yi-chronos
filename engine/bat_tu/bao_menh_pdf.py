@@ -267,11 +267,11 @@ def _compose_plain_dual_block(state: dict) -> str:
     from .ngu_hanh_plain import ngu_hanh_plain_pair
     from .thap_than_plain import thien_can_plain_pair
 
-    tu_tru = state.get("tu_tru") or {}
-    pillars = tu_tru.get("pillars") or {}
-    dm = tu_tru.get("day_master") or {}
-    yr = pillars.get("year") or {}
-    dt = state.get("dung_than") or {}
+    tu_tru = state.get("tu_tru") if isinstance(state.get("tu_tru"), dict) else {}
+    pillars = tu_tru.get("pillars") if isinstance(tu_tru.get("pillars"), dict) else {}
+    dm = tu_tru.get("day_master") if isinstance(tu_tru.get("day_master"), dict) else {}
+    yr = pillars.get("year") if isinstance(pillars.get("year"), dict) else {}
+    dt = state.get("dung_than") if isinstance(state.get("dung_than"), dict) else {}
 
     items: list[str] = []
     dm_pair = thien_can_plain_pair(dm.get("stem"))

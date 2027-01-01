@@ -23,4 +23,4 @@ def test_compose_bao_menh_html_includes_plain_dual_block() -> None:
 
 def test_plain_dual_block_escapes_and_handles_empty_state() -> None:
     assert _compose_plain_dual_block({}) == ""
-    assert _compose_plain_dual_block({"tu_tru": {"day_master": {"stem": "<script>"}}, "dung_than": None}) == ""
+    assert _compose_plain_dual_block({"tu_tru": {"day_master": {"stem": "<script>"}}, "dung_than": "bad"}) == ""
