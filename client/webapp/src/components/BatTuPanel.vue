@@ -921,7 +921,7 @@ const doiGio1943Note = computed(() => {
           <div class="dt-cell dt-dung wiki-link"
             :style="{ background: 'var(--read-cite-bg)', borderColor: ELEMENT_COLOR[batTuData.dung_than.dung_than_element] }"
             @click="openConcept('Dụng Thần')"
-            title="Xem giải nghĩa Dụng Thần">
+            title="Xem giải nghĩa hành giúp cân bằng">
             <span class="dt-label">★ {{ DUNG_THAN_PLAIN_LABELS.dung.title }}</span>
             <strong :style="{ color: ELEMENT_COLOR[batTuData.dung_than.dung_than_element] }">
               {{ ELEMENT_GLYPH[batTuData.dung_than.dung_than_element] }} {{ batTuData.dung_than.dung_than_element }}
@@ -931,7 +931,7 @@ const doiGio1943Note = computed(() => {
           <div class="dt-cell dt-hy wiki-link"
             :style="{ background: 'var(--read-note-bg)', borderColor: ELEMENT_COLOR[batTuData.dung_than.hy_than_element] }"
             @click="openConcept('Hỷ Thần')"
-            title="Xem giải nghĩa Hỷ Thần">
+            title="Xem giải nghĩa hành hỗ trợ thêm">
             <span class="dt-label">{{ DUNG_THAN_PLAIN_LABELS.hy.title }}</span>
             <strong :style="{ color: ELEMENT_COLOR[batTuData.dung_than.hy_than_element] }">
               {{ ELEMENT_GLYPH[batTuData.dung_than.hy_than_element] }} {{ batTuData.dung_than.hy_than_element }}
@@ -941,7 +941,7 @@ const doiGio1943Note = computed(() => {
           <div class="dt-cell dt-ky wiki-link"
             :style="{ background: 'var(--read-vermilion-soft)', borderColor: 'var(--read-vermilion)' }"
             @click="openConcept('Kỵ Thần')"
-            title="Xem giải nghĩa Kỵ Thần">
+            title="Xem giải nghĩa hành dễ quá tải">
             <span class="dt-label">⚠ {{ DUNG_THAN_PLAIN_LABELS.ky.title }}</span>
             <strong style="color: var(--read-vermilion-text)">
               {{ ELEMENT_GLYPH[batTuData.dung_than.ky_than_element] }} {{ batTuData.dung_than.ky_than_element }}
@@ -4533,9 +4533,7 @@ const doiGio1943Note = computed(() => {
   font-size: 0.72rem;
   opacity: 0.85;
 }
-.hidden-hanviet,
-.dt-hanviet,
-.section-h-sub {
+.hidden-hanviet {
   color: var(--read-text-dim);
   font-size: 0.74rem;
   font-weight: 400;
