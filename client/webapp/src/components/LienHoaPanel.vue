@@ -12,12 +12,12 @@ import { useHexagramModal } from "../composables/useHexagramModal";
 const { openSlug, openHexagram, closeHexagram } = useHexagramModal();
 
 const LUC_THAN_COLOR = {
-  TA: "#e8c95a",
-  H: "#9adfe5",
-  P: "#5ab07a",
-  C: "#d68a4a",
-  Q: "#d65a4a",
-  T: "#c25a78",
+  TA: "var(--read-han)",
+  H: "var(--astro-air)",
+  P: "var(--read-green)",
+  C: "var(--astro-earth)",
+  Q: "var(--read-vermilion-text)",
+  T: "var(--astro-water)",
 };
 
 const LUC_THAN_LABEL = {
@@ -62,11 +62,11 @@ const DOMAIN_ICON_EXTRA = {
 };
 
 const ELEMENT_COLOR = {
-  kim: "#c0a878",
-  hỏa: "#d65a4a",
-  mộc: "#5ab07a",
-  thủy: "#3a6cb0",
-  thổ: "#9a7b4a",
+  kim: "var(--hanh-kim)",
+  hỏa: "var(--hanh-hoa)",
+  mộc: "var(--hanh-moc)",
+  thủy: "var(--hanh-thuy)",
+  thổ: "var(--hanh-tho)",
 };
 
 const inputP = ref("");
@@ -267,7 +267,7 @@ const summaryByLucThan = computed(() => {
         </div>
         <div class="sum-cell">
           <span>Hoàn thành</span>
-          <strong :style="{ color: data.completed ? '#5ab07a' : '#d65a4a' }">
+          <strong :style="{ color: data.completed ? 'var(--read-green)' : 'var(--read-vermilion-text)' }">
             {{ data.completed ? "✓ Quẻ Chủ giành lại chủ sự" : "✗ Chưa hoàn thành" }}
           </strong>
         </div>
@@ -392,7 +392,7 @@ const summaryByLucThan = computed(() => {
                 <small>(quẻ {{ kt.chanh.king_wen_index }})</small>
               </a>
             </span>
-            <span class="kt-chu-su" :style="{ background: LUC_THAN_COLOR[kt.chu_su] + '22', color: LUC_THAN_COLOR[kt.chu_su] }">
+            <span class="kt-chu-su" :style="{ background: `color-mix(in srgb, ${LUC_THAN_COLOR[kt.chu_su]} 10%, transparent)`, color: LUC_THAN_COLOR[kt.chu_su] }">
               Chủ sự: {{ kt.chu_su_name }}
             </span>
           </div>
