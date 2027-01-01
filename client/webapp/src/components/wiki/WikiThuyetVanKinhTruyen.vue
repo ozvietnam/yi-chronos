@@ -135,8 +135,11 @@ async function fetchActive() {
       return;
     }
     if (!r.ok) throw new Error(`Máy chủ trả mã ${r.status}`);
-    const data = await r.json();
+    let raw = null;
+    try { raw = await r.json(); } catch { raw = null; }
     if (seq !== reqSeq) return;
+    const data = raw && typeof raw === "object" && !Array.isArray(raw) ? raw : null;
+    if (!data) throw new Error("Dữ liệu cổ học không hợp lệ.");
     if (modeSnap === "shuowen") swData.value = data;
     else ktData.value = data;
     hasLoaded.value = true;
