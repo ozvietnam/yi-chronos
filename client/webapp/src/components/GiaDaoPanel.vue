@@ -14,24 +14,24 @@
       <button :class="{ on: tab==='phuc' }" @click="tab='phuc'">🏮 Phúc ấm & quan hệ</button>
     </div>
 
-    <!-- Phúc Đức (mộ phần tổ tiên) + Nô Bộc (đối tác / lứa đôi) -->
+    <!-- Phúc Đức (phúc ấm tổ tiên) + Cộng sự (bạn bè / đối tác / lứa đôi) -->
     <section v-if="tab==='phuc'" class="gd2-card">
-      <p class="gd2-sub">Đọc sâu cung Phúc Đức (phúc ấm tổ tiên) và Nô Bộc (cộng sự / bạn bè / lứa đôi) — theo Toàn Thư cổ + góc dân gian Việt (ghi rõ nguồn).</p>
+      <p class="gd2-sub">Đọc sâu cung Phúc Đức (phúc ấm tổ tiên) và Cộng sự (bạn bè / đối tác / lứa đôi) — theo Toàn Thư cổ + góc dân gian Việt (ghi rõ nguồn).</p>
       <div class="gd2-person" style="max-width:340px;margin:0 auto;">
         <PersonPicker v-model="pbirth" label="Chọn hồ sơ" @picked="p => { pgender = p.gender || pgender; }" />
         <select v-model="pgender" class="gd2-in"><option value="nam">Nam</option><option value="nữ">Nữ</option></select>
       </div>
-      <button class="gd2-run" :disabled="!pbirth || ploading" @click="runPhuc">{{ ploading ? '⏳ Đang đọc...' : '🏮 Đọc Phúc Đức & Nô Bộc' }}</button>
+      <button class="gd2-run" :disabled="!pbirth || ploading" @click="runPhuc">{{ ploading ? '⏳ Đang đọc...' : '🏮 Đọc Phúc Đức & Cộng sự' }}</button>
       <p v-if="perr" class="gd2-err" role="alert">{{ perr }}</p>
       <div v-if="phuc" class="gd2-result">
-        <div class="gd2-box" v-for="(blk,key) in {'🏮 Phúc Đức (phúc ấm tổ tiên)':phuc.phuc_duc, '🤝 Nô Bộc (cộng sự / bạn bè / lứa đôi)':phuc.no_boc}" :key="key">
-          <h5>{{ key }} — {{ Array.isArray(blk.chinh_tinh) && blk.chinh_tinh.length ? blk.chinh_tinh.join(', ') : 'vô chính diệu' }}</h5>
+        <div class="gd2-box" v-for="(blk,key) in {'🏮 Phúc Đức (phúc ấm tổ tiên)':phuc.phuc_duc, '🤝 Cộng sự (bạn bè / đối tác / lứa đôi)':phuc.no_boc}" :key="key">
+          <h5>{{ key }} — {{ Array.isArray(blk.chinh_tinh) && blk.chinh_tinh.length ? blk.chinh_tinh.join(', ') : 'không có sao chính' }}</h5>
           <ul><li v-for="(l,i) in blk.luan_co_van" :key="i">{{ l }}</li></ul>
           <div class="gd2-viet">
             <b>🇻🇳 Góc dân gian Việt:</b> {{ blk.goc_dan_gian_viet.noi_dung }}
             <div class="gd2-nguon">Nguồn: {{ blk.goc_dan_gian_viet.nguon }}</div>
           </div>
-          <p class="gd2-note">{{ blk.paradigm }}</p>
+          <p class="gd2-note">{{ blk.goc_nhin || blk.paradigm }}</p>
         </div>
       </div>
     </section>
@@ -140,7 +140,7 @@
           <p class="gd2-mini">{{ luancon.van_tinh.luan }}</p>
         </div>
 
-        <p class="gd2-note">{{ luancon.paradigm }}</p>
+        <p class="gd2-note">{{ luancon.goc_nhin || luancon.paradigm }}</p>
       </div>
     </section>
 

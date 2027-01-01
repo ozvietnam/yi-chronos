@@ -51,6 +51,12 @@ _SOURCE_DICT_KEYS: frozenset[str] = frozenset({
 
 # Quy tắc lọc chung áp dụng cả trong lời đọc lẫn khe nguồn (KHÔNG chạm sao Thiên Lương hay từ thường).
 _GENERAL_NON_PD_RULES: tuple[tuple[re.Pattern[str], str], ...] = (
+    # Mã kho nội bộ `tuvifull-*` (đặt trước quy tắc chung để không lọt slug thô ra API công khai).
+    (re.compile(r"\btuvifull-trung-chau-phai-tu-vi-dau-so-dao-tao-sau-giao-trinh-ha-conve\b", re.IGNORECASE), "Hệ phái cổ truyền"),
+    (re.compile(r"\btuvifull-tu-vi-dau-so-tuong-te\b", re.IGNORECASE), "Tử Vi Đẩu Số Tường Tế"),
+    (re.compile(r"\btuvifull-luan-giai-cac-chinh-tinh\b", re.IGNORECASE), "Luận giải các chính tinh"),
+    (re.compile(r"\btuvifull-tuvidausotoanthu-ban-full-dich\b", re.IGNORECASE), "Tử Vi Đẩu Số Toàn Thư"),
+    (re.compile(r"\btuvifull-[a-z0-9-]+", re.IGNORECASE), "Tư liệu Tử Vi"),
     # Cụm đầy đủ kèm ngoặc tác giả / phụ chú đặt trước để tránh lặp từ kiểu "bản bản cổ truyền".
     (re.compile(r"Tân[ \t]{1,2}Biên\s*\(\s*Vân[ \t]{1,2}Đằng[ \t]{1,2}Thái[ \t]{1,2}Thứ[ \t]{1,2}Lang\s*\)", re.IGNORECASE), "Tư liệu Tử Vi tổng hợp"),
     (re.compile(r"Trung[ \t]{1,2}Châu\s*\(\s*Vương[ \t]{1,2}Đình[ \t]{1,2}Ch[iỉ]\s*\)", re.IGNORECASE), "Hệ phái cổ truyền"),

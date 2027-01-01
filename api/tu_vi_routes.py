@@ -1281,8 +1281,20 @@ def tu_vi_chu_de_doi_tam(req: _ChuDeRequest, request: Request) -> dict:
     except (ValueError, KeyError) as e:
         logger.warning("tu_vi chu_de doi_tam loi dau vao (%s)", type(e).__name__)
         raise HTTPException(status_code=422, detail="Dữ liệu ngày giờ sinh không hợp lệ.") from e
+    from engine.tu_vi.public_sanitize import sanitize_tu_vi_3layer_public
     blk = doc_doi_tam(la_so, req.chu_de)
-    return {"status": "ok", **blk, "source_text": doi_tam_source_text(blk)}
+
+    def _plain_doi_tam(obj):
+        if isinstance(obj, str):
+            return obj.replace("Nô Bộc", "Cộng sự").replace("tam phương tứ chính", "ba cung liên quan")
+        if isinstance(obj, list):
+            return [_plain_doi_tam(x) for x in obj]
+        if isinstance(obj, dict):
+            return {k: _plain_doi_tam(v) for k, v in obj.items()}
+        return obj
+
+    payload = sanitize_tu_vi_3layer_public({"status": "ok", **blk, "source_text": doi_tam_source_text(blk)})
+    return _plain_doi_tam(payload)
 
 
 @router.get("/chu-de/danh-sach")

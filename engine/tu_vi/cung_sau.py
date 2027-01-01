@@ -39,10 +39,10 @@ NO = {
     "thien_phu": "nhất hô bách nặc; cùng Tử Vi giúp chủ",
     "thai_am": "miếu nhiều người hỗ trợ quanh mình; cùng Thái Dương càng hay",
     "tham_lang": "cùng Vũ Khúc cổ văn nhận xét khó hỗ trợ nhiều về công việc",
-    "cu_mon": "thường dễ lời qua tiếng lại với cộng sự hoặc người dưới quyền",
-    "thien_tuong": "có người giúp việc đắc lực",
+    "cu_mon": "thường dễ lời qua tiếng lại với cộng sự hoặc bạn đồng hành",
+    "thien_tuong": "có người hỗ trợ đắc lực",
     "thien_luong": "nhiều người trợ giúp; cùng Thiên Đồng cộng sự biết bảo vệ, giữ uy tín chung",
-    "that_sat": "cổ văn cảnh báo dễ gặp cộng sự hoặc người dưới thiếu trung tín; cùng Vũ Khúc cần giữ ranh giới và giám sát rõ",
+    "that_sat": "cổ văn cảnh báo dễ gặp cộng sự thiếu trung tín; cùng Vũ Khúc cần giữ ranh giới và giám sát rõ",
     "pha_quan": "nhập miếu người hỗ trợ đắc lực; hãm cổ văn nhắc dễ nảy sinh oán trách, thiếu trung tín; gặp sát nên giữ ranh giới cẩn trọng",
 }
 
@@ -64,7 +64,7 @@ def doc_phuc_duc(ls: dict) -> dict:
     chi, sao, co_sat = _cung(ls, "phuc_duc")
     luan = [f"{_SAO_VI.get(s, s)}: {PHUC[s]}" for s in sao if s in PHUC]
     if not sao:
-        luan.append("Phúc Đức vô chính diệu — phúc phận tự tạo, nương tam phương; xét sao phụ + đối cung.")
+        luan.append("Phúc Đức vô chính diệu — phúc phận tự tạo, nương ba cung liên quan; xét sao phụ + cung đối diện.")
     if co_sat:
         luan.append("⚠ Có sát tinh (Lục Sát) ở Phúc Đức — cổ văn: dễ lao tâm, phúc phận hao; cần tu tâm tích đức để chuyển.")
     return {
@@ -81,21 +81,21 @@ def doc_phuc_duc(ls: dict) -> dict:
 
 
 def doc_no_boc(ls: dict) -> dict:
-    """Cung Nô Bộc: bạn bè/kẻ dưới/đối tác (Toàn Thư) + góc dân gian Việt (lứa đôi, cờ nguồn)."""
+    """Cung Cộng sự: bạn bè/đối tác (Toàn Thư) + góc dân gian Việt (lứa đôi, cờ nguồn)."""
     chi, sao, co_sat = _cung(ls, "no_boc")
     luan = [f"{_SAO_VI.get(s, s)}: {NO[s]}" for s in sao if s in NO]
     if not sao:
-        luan.append("Nô Bộc vô chính diệu — quan hệ cộng sự/đối tác không định hình rõ; xét đối cung (Huynh Đệ) + sao phụ.")
+        luan.append("Cung Cộng sự không có sao chính — quan hệ bạn bè/đối tác không định hình rõ; xét cung đối diện (Huynh Đệ) và sao phụ.")
     if co_sat:
-        luan.append("⚠ Có sát tinh ở Nô Bộc — cổ văn nhắc bạn bè/cộng sự dễ bất hòa hoặc thiếu tin cậy; nên chọn người và giữ ranh giới rõ ràng.")
+        luan.append("⚠ Có sao gây áp lực ở cung Cộng sự — cổ văn nhắc bạn bè/cộng sự dễ bất hòa hoặc thiếu tin cậy; nên chọn người và giữ ranh giới rõ ràng.")
     return {
         "chi": chi, "chinh_tinh": [_SAO_VI.get(s, s) for s in sao],
         "luan_co_van": luan,
         "goc_dan_gian_viet": {
-            "noi_dung": "Một số dị bản phú nôm dân gian Việt liên hệ cung Nô Bộc với chuyện lứa đôi "
+            "noi_dung": "Một số dị bản phú nôm dân gian Việt liên hệ cung Cộng sự với chuyện lứa đôi "
                         "(Đào Hồng/Phụ Bật, Hóa Quyền). Bản cổ văn Tử Vi Đẩu Số Toàn Thư KHÔNG nêu liên "
                         "quan này — chỉ nên xem là góc nhìn dân gian bổ sung.",
-            "nguon": "Phú nôm dân gian Việt — cung Nô Bộc (góc nhìn dân gian Việt, ngoài gốc Toàn Thư)",
+            "nguon": "Phú nôm dân gian Việt — cung Cộng sự (góc nhìn dân gian Việt, ngoài gốc Toàn Thư)",
         },
-        "paradigm": "Đọc đồng dạng, không đoán định. Nô Bộc = quan sát quan hệ bạn bè, cộng sự và đối tác (theo góc dân gian Việt: cả lứa đôi) để ứng xử, không phán định.",
+        "paradigm": "Đọc đồng dạng, không đoán định. Cung Cộng sự = quan sát quan hệ bạn bè, cộng sự và đối tác (theo góc dân gian Việt: cả lứa đôi) để ứng xử, không phán định.",
     }

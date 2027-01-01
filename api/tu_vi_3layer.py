@@ -715,8 +715,9 @@ async def cung_sau_endpoint(inp: CungSauInput) -> dict:
             status_code=422,
             detail="Không lập được lá số, vui lòng kiểm tra lại thông tin ngày giờ sinh.",
         ) from exc
+    from engine.tu_vi.public_sanitize import sanitize_tu_vi_3layer_public
     ls = base["la_so_input"]
-    return {"phuc_duc": doc_phuc_duc(ls), "no_boc": doc_no_boc(ls)}
+    return sanitize_tu_vi_3layer_public({"phuc_duc": doc_phuc_duc(ls), "no_boc": doc_no_boc(ls)})
 
 
 class DuyenInput(_CoPhai):
@@ -891,9 +892,10 @@ async def luan_con(inp: LuanConInput) -> dict:
         if h:
             parents.append({"vai": "Mẹ", "hanh": h})
 
+    from engine.tu_vi.public_sanitize import sanitize_tu_vi_3layer_public
     out = luan_la_so_con(child_ls, child_pillars, parents or None)
     out["highlights"] = base.get("highlights", [])
-    return out
+    return sanitize_tu_vi_3layer_public(out)
 
 
 class _PersonIn(BaseModel):
