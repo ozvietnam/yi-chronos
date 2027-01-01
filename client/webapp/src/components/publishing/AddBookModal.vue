@@ -23,6 +23,7 @@ const dragActive = ref(false);
 const tempId = ref(null);
 const coverUrl = ref("");
 const suggested = ref(null);
+const asPlainObj = (v) => (v && typeof v === "object" && !Array.isArray(v) ? v : null);
 
 // Step 2 form
 const form = ref({
@@ -65,28 +66,31 @@ async function handleFile(file) {
       method: "POST",
       body: fd,
     });
-    const d = await r.json();
-    if (!r.ok) {
-      error.value = d.detail || "Tải lên thất bại";
+    let raw = null;
+    try { raw = await r.json(); } catch { raw = null; }
+    const d = asPlainObj(raw);
+    if (!r.ok || !d || typeof d.temp_id !== "string" || !d.temp_id) {
+      error.value = (typeof d?.detail === "string" && d.detail) || "Tải lên thất bại";
       return;
     }
+    const meta = asPlainObj(d.suggested_metadata) || {};
     tempId.value = d.temp_id;
-    coverUrl.value = d.cover_url;
-    suggested.value = d.suggested_metadata;
+    coverUrl.value = d.cover_url || "";
+    suggested.value = meta;
     // Pre-fill form
     form.value = {
-      book_id: d.suggested_metadata.book_id || "",
-      title_vi: d.suggested_metadata.title_vi || "",
-      hanzi_title: d.suggested_metadata.hanzi_title || "",
-      author: d.suggested_metadata.author || "",
-      year: d.suggested_metadata.year || null,
-      language: d.suggested_metadata.language || "zh",
+      book_id: meta.book_id || "",
+      title_vi: meta.title_vi || "",
+      hanzi_title: meta.hanzi_title || "",
+      author: meta.author || "",
+      year: meta.year || null,
+      language: meta.language || "zh",
       school: "",
       notes: "",
     };
     step.value = 2;
-  } catch (e) {
-    error.value = `Lỗi mạng: ${e.message}`;
+  } catch {
+    error.value = "Mạng bị gián đoạn. Xin thử lại.";
   } finally {
     uploading.value = false;
   }
@@ -124,14 +128,16 @@ async function finalize() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
     });
-    const d = await r.json();
-    if (!r.ok) {
-      error.value = d.detail || "Hoàn tất thêm sách thất bại";
+    let raw = null;
+    try { raw = await r.json(); } catch { raw = null; }
+    const d = asPlainObj(raw);
+    if (!r.ok || !d || !asPlainObj(d.book)) {
+      error.value = (typeof d?.detail === "string" && d.detail) || "Hoàn tất thêm sách thất bại";
       return;
     }
     emit("added", d.book);
-  } catch (e) {
-    error.value = `Lỗi mạng: ${e.message}`;
+  } catch {
+    error.value = "Mạng bị gián đoạn. Xin thử lại.";
   } finally {
     finalizing.value = false;
   }

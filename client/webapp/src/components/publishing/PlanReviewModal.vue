@@ -24,7 +24,10 @@ const emit = defineEmits(["close", "ocr-submitted"]);
 
 const loading = ref(true);
 const error = ref("");
+const submitError = ref("");
 const plan = ref(null);
+let planSeq = 0;
+const asPlainObj = (v) => (v && typeof v === "object" && !Array.isArray(v) ? v : null);
 
 // Anh-editable OCR config (initialized from approved values)
 const ocrForm = ref({
@@ -37,34 +40,39 @@ const ocrForm = ref({
 const submitting = ref(false);
 
 async function loadPlan() {
+  const seq = ++planSeq;
   loading.value = true;
   error.value = "";
+  submitError.value = "";
   try {
-    const r = await fetch(`/api/yi-publishing/books/${props.book.book_id}/plan`);
-    if (!r.ok) {
-      const d = await r.json();
-      error.value = d.detail || "Chưa có kế hoạch dịch";
+    const r = await fetch(`/api/yi-publishing/books/${encodeURIComponent(props.book.book_id)}/plan`);
+    let raw = null;
+    try { raw = await r.json(); } catch { raw = null; }
+    if (seq !== planSeq) return;
+    const d = asPlainObj(raw);
+    if (!r.ok || !d) {
+      plan.value = null;
+      error.value = (typeof d?.detail === "string" && d.detail) || "Chưa có kế hoạch dịch";
       return;
     }
-    const d = await r.json();
     plan.value = d;
 
     // Pre-fill OCR form from approved config
-    if (d.ocr_config) {
+    if (asPlainObj(d.ocr_config)) {
       ocrForm.value.workers = d.ocr_config.workers || 3;
       ocrForm.value.formula_enable = d.ocr_config.formula_enable !== false;
     }
     ocrForm.value.start_page = 1;
-    ocrForm.value.end_page = d.plan_summary?.ocr_config?.workers
-      ? props.book.page_count || 1
-      : (props.book.page_count || 1);
     // Try to read page_count from profile or summary
     const pageCount = props.book.page_count || d.profile?.page_count || 1;
     ocrForm.value.end_page = pageCount;
-  } catch (e) {
-    error.value = `Lỗi mạng: ${e.message}`;
+  } catch {
+    if (seq === planSeq) {
+      plan.value = null;
+      error.value = "Mạng bị gián đoạn. Xin thử lại.";
+    }
   } finally {
-    loading.value = false;
+    if (seq === planSeq) loading.value = false;
   }
 }
 
@@ -96,10 +104,10 @@ const ocrEtaText = computed(() => {
 
 async function submitOcr() {
   submitting.value = true;
-  error.value = "";
+  submitError.value = "";
   try {
     const r = await fetch(
-      `/api/yi-publishing/books/${props.book.book_id}/jobs/ocr`,
+      `/api/yi-publishing/books/${encodeURIComponent(props.book.book_id)}/jobs/ocr`,
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -113,14 +121,16 @@ async function submitOcr() {
         }),
       }
     );
-    const d = await r.json();
-    if (!r.ok) {
-      error.value = d.detail || "Gửi yêu cầu thất bại";
+    let raw = null;
+    try { raw = await r.json(); } catch { raw = null; }
+    const d = asPlainObj(raw);
+    if (!r.ok || !d || !asPlainObj(d.job)) {
+      submitError.value = (typeof d?.detail === "string" && d.detail) || "Gửi yêu cầu thất bại";
       return;
     }
     emit("ocr-submitted", d.job);
-  } catch (e) {
-    error.value = `Lỗi mạng: ${e.message}`;
+  } catch {
+    submitError.value = "Mạng bị gián đoạn. Xin thử lại.";
   } finally {
     submitting.value = false;
   }
@@ -243,7 +253,7 @@ onMounted(loadPlan);
             <pre class="md-preview md-collapsed">{{ plan.translation_plan_markdown }}</pre>
           </section>
 
-          <p v-if="error" class="error-msg" role="alert">⚠ {{ error }}</p>
+          <p v-if="submitError" class="error-msg" role="alert">⚠ {{ submitError }}</p>
         </template>
       </div>
 

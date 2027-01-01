@@ -26,6 +26,7 @@ const form = ref({
 
 const submitting = ref(false);
 const error = ref("");
+const asPlainObj = (v) => (v && typeof v === "object" && !Array.isArray(v) ? v : null);
 
 const MAX_WORKERS = 4;
 
@@ -71,21 +72,23 @@ async function submit() {
   error.value = "";
   try {
     const r = await fetch(
-      `/api/yi-publishing/books/${props.book.book_id}/jobs/ocr`,
+      `/api/yi-publishing/books/${encodeURIComponent(props.book.book_id)}/jobs/ocr`,
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(form.value),
       }
     );
-    const d = await r.json();
-    if (!r.ok) {
-      error.value = d.detail || "Gửi yêu cầu thất bại";
+    let raw = null;
+    try { raw = await r.json(); } catch { raw = null; }
+    const d = asPlainObj(raw);
+    if (!r.ok || !d || !asPlainObj(d.job)) {
+      error.value = (typeof d?.detail === "string" && d.detail) || "Gửi yêu cầu thất bại";
       return;
     }
     emit("submitted", d.job);
-  } catch (e) {
-    error.value = `Lỗi mạng: ${e.message}`;
+  } catch {
+    error.value = "Mạng bị gián đoạn. Xin thử lại.";
   } finally {
     submitting.value = false;
   }

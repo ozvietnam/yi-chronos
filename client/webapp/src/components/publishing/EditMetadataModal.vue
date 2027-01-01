@@ -28,25 +28,28 @@ const form = ref({
 
 const saving = ref(false);
 const error = ref("");
+const asPlainObj = (v) => (v && typeof v === "object" && !Array.isArray(v) ? v : null);
 
 async function save() {
   saving.value = true;
   error.value = "";
   try {
     const payload = { ...form.value };
-    const r = await fetch(`/api/yi-publishing/books/${props.book.book_id}`, {
+    const r = await fetch(`/api/yi-publishing/books/${encodeURIComponent(props.book.book_id)}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
     });
-    const d = await r.json();
-    if (!r.ok) {
-      error.value = d.detail || "Lưu thất bại";
+    let raw = null;
+    try { raw = await r.json(); } catch { raw = null; }
+    const d = asPlainObj(raw);
+    if (!r.ok || !d || !asPlainObj(d.book)) {
+      error.value = (typeof d?.detail === "string" && d.detail) || "Lưu thất bại";
       return;
     }
     emit("updated", d.book);
-  } catch (e) {
-    error.value = `Lỗi mạng: ${e.message}`;
+  } catch {
+    error.value = "Mạng bị gián đoạn. Xin thử lại.";
   } finally {
     saving.value = false;
   }
