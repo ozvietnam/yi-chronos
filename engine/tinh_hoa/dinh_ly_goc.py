@@ -1,4 +1,4 @@
-"""Bộ nạp Lô 6 Định Lý Gốc Trung Đạo theo Khuôn 5 Tầng (`decisions/0052`).
+"""Bộ nạp Định Lý Gốc Trung Đạo (42 quy luật: 24 Tử Vi + 18 liên môn) theo Khuôn 5 Tầng (`decisions/0052`, `0054`).
 
 Không gọi AI, ưu tiên `embedded_data/tu_vi/` trước `data/tu_vi/` để chạy đúng trong Docker prod.
 """
@@ -27,7 +27,7 @@ def _doc_theo_duong_dan(tep: Path) -> tuple[dict, ...]:
 
 
 def doc_dinh_ly_goc() -> list[dict]:
-    """Trả bản sao danh sách 6 định lý gốc chuẩn Khuôn 5 Tầng (chống sửa cache)."""
+    """Trả bản sao danh sách các định lý gốc chuẩn Khuôn 5 Tầng (chống sửa cache)."""
     tep = resolve_tu_vi_data(TEN_TEP)
     return [dict(d) for d in _doc_theo_duong_dan(tep)]
 
