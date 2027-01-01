@@ -124,6 +124,7 @@ async function runDeep(force = false) {
       loading.value = false; stopTimers(); return;
     }
     try { localStorage.setItem(LS_KEY, JSON.stringify({ job_id: d.job_id, person_key: pk })); } catch { /* noop */ }
+    if (pSeq !== pollSeq) return;
     pollJob(d.job_id, pSeq);
   } catch (e) {
     if (seq === loadSeq) { err.value = String(e?.message || e); loading.value = false; stopTimers(); }
@@ -133,7 +134,7 @@ async function runDeep(force = false) {
 async function pollJob(jobId, pSeq = pollSeq) {
   if (pSeq !== pollSeq) return;
   try {
-    const r = await fetch(`/api/hermes/deep-reading/job/${jobId}`, { headers: authHeaders(), credentials: "include" });
+    const r = await fetch(`/api/hermes/deep-reading/job/${encodeURIComponent(jobId)}`, { headers: authHeaders(), credentials: "include" });
     if (pSeq !== pollSeq) return;
     if (r.status === 404) {
       err.value = "Không tìm thấy tiến trình bài đọc sâu. Bạn thử mở lại sau nhé.";
@@ -172,7 +173,7 @@ async function pollJob(jobId, pSeq = pollSeq) {
 function resumePending() {     // quay lại trang khi job còn chạy → tiếp tục poll, tự hiện
   let saved = null;
   try { saved = JSON.parse(localStorage.getItem(LS_KEY) || "null"); } catch { saved = null; }
-  if (saved && saved.job_id && (!saved.person_key || saved.person_key === personKey.value)) {
+  if (saved && saved.job_id && saved.person_key === personKey.value) {
     const pSeq = ++pollSeq;
     pollFails = 0;
     loading.value = true; elapsed.value = 0;

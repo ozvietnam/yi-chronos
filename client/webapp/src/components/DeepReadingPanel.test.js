@@ -100,4 +100,44 @@ describe("DeepReadingPanel — khóa race đổi người, chặn non-JSON/mản
     await flush();
     expect(host.textContent).toContain("Dữ liệu bài đọc sâu không hợp lệ.");
   });
+
+  it("resumePending bỏ qua job của người khác hoặc thiếu person_key & pollJob hủy phản hồi về trễ của A khi đổi sang B", async () => {
+    let thaPollA = null;
+    const calledUrls = [];
+    vi.stubGlobal("fetch", vi.fn((url) => {
+      const u = String(url);
+      calledUrls.push(u);
+      if (u.includes("/job/j-legacy")) return Promise.resolve(new Response("{}", { status: 200 }));
+      if (u.includes("/job/j-a")) {
+        return new Promise((res) => {
+          thaPollA = () => res(new Response(JSON.stringify({
+            state: "SUCCESS",
+            result: { status: "done", phe_menh: { khai_de: "POLL_TRE_CUA_A" } },
+          }), { status: 200 }));
+        });
+      }
+      return Promise.resolve(new Response("{}", { status: 200 }));
+    }));
+
+    // Không có person_key -> không được resume nhầm
+    localStorage.setItem("yi_deep_reading_job", JSON.stringify({ job_id: "j-legacy" }));
+    app = createApp({ render: () => h(DeepReadingPanel) });
+    app.mount(host);
+    await flush();
+    expect(calledUrls.some((u) => u.includes("j-legacy"))).toBe(false);
+    app.unmount();
+
+    // Đúng person_key=dr-a -> bắt đầu poll; đổi sang dr-b rồi mới thả poll A -> không được đè lên B
+    localStorage.setItem("yi_deep_reading_job", JSON.stringify({ job_id: "j-a", person_key: "dr-a" }));
+    app = createApp({ render: () => h(DeepReadingPanel) });
+    app.mount(host);
+    await flush();
+    expect(typeof thaPollA).toBe("function");
+
+    apiActivePersonKey.value = "dr-b";
+    await flush();
+    thaPollA();
+    await flush();
+    expect(host.textContent).not.toContain("POLL_TRE_CUA_A");
+  });
 });
