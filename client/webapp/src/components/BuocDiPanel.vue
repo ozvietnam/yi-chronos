@@ -5,13 +5,27 @@ import { computed, onMounted, ref, watch } from "vue";
 const props = defineProps({ headers: { type: Object, default: () => ({}) } });
 const DANH_GIA = { de_hieu: "Dễ hiểu", tam_duoc: "Tạm được", kho_hieu: "Khó hiểu" };
 const soNgay = ref(30), kq = ref(null), loi = ref("");
+let taiSeq = 0;
 async function tai() {
+  const s = ++taiSeq;
   loi.value = "";
   try {
     const r = await fetch(`/api/admin/buoc?so_ngay=${soNgay.value}`, { headers: props.headers, credentials: "include" });
+    if (s !== taiSeq) return;
     if (!r.ok) throw new Error();
-    kq.value = await r.json();
-  } catch { loi.value = "Chưa tải được bảng. Bấm tải lại sau ít phút."; }
+    const d = await r.json().catch(() => null);
+    if (s !== taiSeq) return;
+    if (!d || typeof d !== "object" || Array.isArray(d) || !Array.isArray(d.buoc)) {
+      kq.value = null;
+      loi.value = "Dữ liệu bảng chưa hợp lệ. Bấm tải lại sau ít phút.";
+      return;
+    }
+    kq.value = {
+      ...d,
+      nguon: Array.isArray(d.nguon) ? d.nguon : [],
+      gop_y: Array.isArray(d.gop_y) ? d.gop_y : [],
+    };
+  } catch { if (s === taiSeq) { kq.value = null; loi.value = "Chưa tải được bảng. Bấm tải lại sau ít phút."; } }
 }
 onMounted(tai);
 watch(soNgay, tai);
