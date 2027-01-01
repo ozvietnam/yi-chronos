@@ -31,7 +31,7 @@ def test_master_index_section_17_matches_live_repo() -> None:
     sec17_end = txt.index("## 18.", sec17_start) if "## 18." in txt[sec17_start:] else len(txt)
     sec17 = txt[sec17_start:sec17_end]
     for tok in (
-        "287", "85", "47", "831", "17.853.586 B", "199", "35",
+        "287", "85", "47", "831", "17.852.458 B", "199", "35",
         "#1465", "df1258b09",
         "#1468", "4e2ee1a43",
         "#1470", "53da95e2d",
