@@ -7,7 +7,7 @@
 
 ## I. Khảo Đính Khâm Định Tứ Khố Toàn Thư & Số Liệu Sạch Quyển 100–101
 
-Tiếp nối hệ thống Tông Miếu – Đế Cáp (Quyển 98–99), **Quyển 100 và Quyển 101** hoàn tất cụm đại lễ **Thiên – Địa – Nông – Thời** của bộ *Đồ Thư Biên*: Quyển 100 tháo gỡ cuộc tranh luận hai thiên niên kỷ về **kiến trúc Minh Đường (Ngũ Thất Hạ – Trùng Ốc Ân – Cửu Thất Chu – Càn Khôn Sách 144 và 216 thước)** cùng lễ **Minh Đường Đại Hưởng** đời Minh Thế Tông; Quyển 101 chuyển từ đại lễ triều đình xuống **lịch pháp tiết khí và nông nghiệp thực địa** qua **Đàn Thái Tuế 12 Thần – Phong Vân Lôi Vũ Sư, Đàn Tiên Nông, Đàn Tiên Tàm và Đàn Xã Tắc 5 Màu Đất**!
+Tiếp nối hệ thống Tông Miếu – Đế Cáp (Quyển 98–99), **Quyển 100 và Quyển 101** hoàn tất cụm đại lễ **Thiên – Địa – Nông – Thời** của bộ *Đồ Thư Biên*: Quyển 100 tháo gỡ cuộc tranh luận hai thiên niên kỷ về **kiến trúc Minh Đường (Ngũ Thất Hạ – Trùng Ốc Ân – Ngũ Thất Chu trong Khảo Công Ký đối chiếu thuyết Cửu Thất của Đại Đới Lễ và Chu Hy – Càn Khôn Sách 144 và 216 thước)** cùng lễ **Minh Đường Đại Hưởng** đời Minh Thế Tông; Quyển 101 chuyển từ đại lễ triều đình xuống **lịch pháp tiết khí và nông nghiệp thực địa** qua **Đàn Thái Tuế 12 Thần – Phong Vân Lôi Vũ Sư, Đàn Tiên Nông, Đàn Tiên Tàm và Đàn Xã Tắc 5 Màu Đất**!
 
 | Khối văn bản khảo đính (*Tứ Khố*) | Tổng ký tự (cả chú) | Thuần văn bỏ chú | Số dòng | Tổng chữ Hán & Phân bố bảng mã | Ô khuyết & Thẻ bản khắc | Trọng tâm nội dung chính |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |

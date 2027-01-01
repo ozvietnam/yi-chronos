@@ -212,6 +212,9 @@ def test_w176_domain_accuracy_and_scholarly_notes() -> None:
         "Mao Tấn",
         "Hà Mạnh Xuân",
         "44 thiên",
+        "Hiền Quân 13 dòng 191",
+        "tắc hữu thành la võng",
+        "chiếu lót",
     ):
         assert req in jy, f"Missing marker in Khổng Tử Gia Ngữ: {req}"
 
@@ -276,6 +279,10 @@ def test_w176_domain_accuracy_and_scholarly_notes() -> None:
         "Tằng Tôn",
         "Thất Đắc Thất Thất",
         "〈",
+        "Tương Lỗ",
+        "Nam theo số lẻ",
+        "lọng rách",
+        "tất hữu thành la võng",
     ):
         assert bad_jy not in jy, f"Hallucinated/garbled text in Gia Ngữ: {bad_jy}"
     assert "Tán dẫn xướng nghệ Quán tẩy sở" in tsb
