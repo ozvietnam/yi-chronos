@@ -21,6 +21,7 @@ import {
   zeroizeCanvasAndBuffer,
 } from "../../utils/nhanTuongLocalAnalyzer.js";
 import { clearLocalMirrorSummary, saveLocalMirrorSummary } from "../../utils/localMirrorBridge.js";
+import { buildSevenDayPlanIcs } from "../../utils/nhanTuongCalendar.js";
 
 const emit = defineEmits(["open-hoi-tu", "report-ready"]);
 
@@ -29,6 +30,10 @@ const bufferClearedNotice = ref("");
 const localError = ref("");
 const report = ref(null);
 const sentToHoiTu = ref(false);
+const copyNotice = ref("");
+let copyNoticeTimer = null;
+let dragState = null;
+let suppressNextClick = false;
 
 const faceCanvasRef = ref(null);
 const palmCanvasRef = ref(null);
@@ -78,8 +83,9 @@ const NGU_NHAC_LIST = [
   { id: "bac", label: "Cằm", short: "C" },
 ];
 
+const displayLines = computed(() => normalizeTamDinhLines(lines));
 const tamDinhPct = computed(() => {
-  const n = normalizeTamDinhLines(lines);
+  const n = displayLines.value;
   const u = n.brow - n.hairline;
   const m = n.noseBase - n.brow;
   const l = n.chin - n.noseBase;
@@ -89,6 +95,24 @@ const tamDinhPct = computed(() => {
     trung: Math.round((m / total) * 100),
     ha: Math.round((l / total) * 100),
   };
+});
+
+const LINE_KEYS = ["hairline", "brow", "noseBase", "chin"];
+const LINE_LIMITS = {
+  hairline: [0.05, 0.32],
+  brow: [0.24, 0.52],
+  noseBase: [0.52, 0.78],
+  chin: [0.76, 0.97],
+};
+const FP_QUICK_PATTERNS = [
+  { code: "arch", label: "Vòm (~6,5%)" },
+  { code: "loop", label: "Móc (~67,5%)" },
+  { code: "whorl", label: "Xoáy (~26,0%)" },
+];
+const previewFpCode = computed(() => {
+  if (manualFpPattern.value !== "chua_ro") return manualFpPattern.value;
+  const autoCode = lastStats.fp?.patternCode;
+  return autoCode === "arch" || autoCode === "loop" || autoCode === "whorl" ? autoCode : "loop";
 });
 
 const selfieWarning = computed(() => Number(distanceCm.value) > 0 && Number(distanceCm.value) < 100);
@@ -130,14 +154,91 @@ function recalcStation(kind) {
   }
 }
 
-function handleSvgClick(event) {
-  const svg = event.currentTarget;
-  if (!svg || typeof svg.getBoundingClientRect !== "function") return;
+function getSvgRelativePoint(svg, event) {
+  if (!svg || typeof svg.getBoundingClientRect !== "function") return null;
   const rect = svg.getBoundingClientRect();
-  if (!rect.width || !rect.height) return;
-  const x = Math.max(0.08, Math.min(0.92, (event.clientX - rect.left) / rect.width));
-  const y = Math.max(0.08, Math.min(0.94, (event.clientY - rect.top) / rect.height));
-  nguNhac[selectedPeak.value] = { x, y };
+  if (!rect.width || !rect.height) return null;
+  return {
+    x: Math.max(0.08, Math.min(0.92, (event.clientX - rect.left) / rect.width)),
+    y: Math.max(0.05, Math.min(0.97, (event.clientY - rect.top) / rect.height)),
+  };
+}
+
+function applyDragPosition(pt) {
+  if (!dragState || !pt) return;
+  if (dragState.kind === "peak") {
+    nguNhac[dragState.key] = { x: pt.x, y: Math.max(0.08, Math.min(0.94, pt.y)) };
+    recalcStation("face");
+  } else if (dragState.kind === "line") {
+    const [lo, hi] = LINE_LIMITS[dragState.key];
+    lines[dragState.key] = Math.round(Math.max(lo, Math.min(hi, pt.y)) * 100) / 100;
+    recalcStation("face");
+  }
+}
+
+function onOverlayPointerDown(event) {
+  const svg = event.currentTarget;
+  const pt = getSvgRelativePoint(svg, event);
+  if (!pt) return;
+  let bestPeak = null;
+  let bestPeakDist = 0.08;
+  for (const peak of NGU_NHAC_LIST) {
+    const p = nguNhac[peak.id];
+    const d = Math.hypot(pt.x - p.x, pt.y - p.y);
+    if (d < bestPeakDist) {
+      bestPeakDist = d;
+      bestPeak = peak.id;
+    }
+  }
+  if (bestPeak) {
+    selectedPeak.value = bestPeak;
+    dragState = { kind: "peak", key: bestPeak, moved: false };
+    suppressNextClick = true;
+    svg.setPointerCapture?.(event.pointerId);
+    applyDragPosition(pt);
+    return;
+  }
+  let bestLine = null;
+  let bestLineDist = 0.05;
+  const cur = displayLines.value;
+  for (const key of LINE_KEYS) {
+    const d = Math.abs(pt.y - cur[key]);
+    if (d < bestLineDist) {
+      bestLineDist = d;
+      bestLine = key;
+    }
+  }
+  if (bestLine) {
+    dragState = { kind: "line", key: bestLine, moved: false };
+    suppressNextClick = true;
+    svg.setPointerCapture?.(event.pointerId);
+    applyDragPosition(pt);
+  }
+}
+
+function onOverlayPointerMove(event) {
+  if (!dragState) return;
+  const pt = getSvgRelativePoint(event.currentTarget, event);
+  if (!pt) return;
+  dragState.moved = true;
+  applyDragPosition(pt);
+}
+
+function onOverlayPointerUp(event) {
+  if (!dragState) return;
+  event.currentTarget?.releasePointerCapture?.(event.pointerId);
+  dragState = null;
+}
+
+function handleSvgClick(event) {
+  if (suppressNextClick) {
+    suppressNextClick = false;
+    return;
+  }
+  if (dragState) return;
+  const pt = getSvgRelativePoint(event.currentTarget, event);
+  if (!pt) return;
+  nguNhac[selectedPeak.value] = { x: pt.x, y: Math.max(0.08, Math.min(0.94, pt.y)) };
   recalcStation("face");
 }
 
@@ -338,17 +439,77 @@ function sendSummaryToHoiTu() {
   emit("open-hoi-tu");
 }
 
+function flashCopyNotice(msg) {
+  copyNotice.value = msg;
+  if (copyNoticeTimer) clearTimeout(copyNoticeTimer);
+  copyNoticeTimer = setTimeout(() => {
+    copyNotice.value = "";
+  }, 2800);
+}
+
+function buildLocalShareText() {
+  if (!report.value) return "";
+  const t1 = report.value.tier1 || {};
+  const habits = Array.isArray(report.value.tier3?.habits) ? report.value.tier3.habits : [];
+  return [
+    `Phòng Tự Soi Nhân Tướng 2027 (chạy tại máy, không gửi ảnh đi):`,
+    t1.headline_vi || "",
+    t1.imagery_nature_vi && t1.imagery_modern_vi ? `Ví von: ${t1.imagery_nature_vi} — ${t1.imagery_modern_vi}.` : "",
+    t1.action_now_vi ? `Gợi ý hôm nay: ${t1.action_now_vi}` : "",
+    habits.length ? `Lịch 7 ngày:\n- ${habits.join("\n- ")}` : "",
+  ].filter(Boolean).join("\n");
+}
+
+async function copyLocalSummary() {
+  const text = buildLocalShareText();
+  if (!text) return;
+  try {
+    if (navigator?.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text);
+      flashCopyNotice("Đã sao chép bản tóm tắt (không kèm ảnh).");
+      return;
+    }
+    flashCopyNotice("Trình duyệt chưa hỗ trợ sao chép tự động.");
+  } catch {
+    flashCopyNotice("Chưa sao chép được — bạn có thể bôi đen đoạn văn để chép.");
+  }
+}
+
+function downloadLocalIcs() {
+  const habits = report.value?.tier3?.habits;
+  if (!Array.isArray(habits) || habits.length === 0) return;
+  const slots = ["Sáng", "Trong ngày", "Tối"];
+  const plan = habits.slice(0, 3).map((text, idx) => ({
+    slot: slots[idx] || "Trong ngày",
+    action_vi: String(text || ""),
+  }));
+  const ics = buildSevenDayPlanIcs(plan);
+  if (!ics || typeof URL === "undefined" || typeof URL.createObjectURL !== "function") return;
+  const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "yi-tu-soi-7-ngay.ics";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  flashCopyNotice("Đã tải lịch tự rèn 7 ngày (.ics).");
+}
+
 function resetEverything() {
   clearAllLocalBuffers();
   clearLocalMirrorSummary();
   report.value = null;
   sentToHoiTu.value = false;
+  copyNotice.value = "";
   localError.value = "";
   bufferClearedNotice.value = "Đã xóa sạch ảnh tạm và tóm tắt khỏi phiên làm việc hiện tại.";
 }
 
 onBeforeUnmount(() => {
   isUnmounted = true;
+  if (copyNoticeTimer) clearTimeout(copyNoticeTimer);
   clearAllLocalBuffers();
 });
 </script>
@@ -407,12 +568,21 @@ onBeforeUnmount(() => {
       <div class="lsm-stage-grid">
         <div class="lsm-stage-box">
           <canvas v-show="hasLocalImage.face" ref="faceCanvasRef" class="lsm-canvas"></canvas>
-          <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="lsm-overlay" @click="handleSvgClick">
+          <svg
+            viewBox="0 0 100 100"
+            preserveAspectRatio="none"
+            class="lsm-overlay"
+            @pointerdown="onOverlayPointerDown"
+            @pointermove="onOverlayPointerMove"
+            @pointerup="onOverlayPointerUp"
+            @pointercancel="onOverlayPointerUp"
+            @click="handleSvgClick"
+          >
             <rect v-if="!hasLocalImage.face" x="18" y="8" width="64" height="84" rx="32" class="lsm-face-oval" />
-            <line x1="8" x2="92" :y1="lines.hairline * 100" :y2="lines.hairline * 100" class="lsm-line" />
-            <line x1="8" x2="92" :y1="lines.brow * 100" :y2="lines.brow * 100" class="lsm-line" />
-            <line x1="8" x2="92" :y1="lines.noseBase * 100" :y2="lines.noseBase * 100" class="lsm-line" />
-            <line x1="8" x2="92" :y1="lines.chin * 100" :y2="lines.chin * 100" class="lsm-line" />
+            <line x1="8" x2="92" :y1="displayLines.hairline * 100" :y2="displayLines.hairline * 100" class="lsm-line" />
+            <line x1="8" x2="92" :y1="displayLines.brow * 100" :y2="displayLines.brow * 100" class="lsm-line" />
+            <line x1="8" x2="92" :y1="displayLines.noseBase * 100" :y2="displayLines.noseBase * 100" class="lsm-line" />
+            <line x1="8" x2="92" :y1="displayLines.chin * 100" :y2="displayLines.chin * 100" class="lsm-line" />
             <g v-for="peak in NGU_NHAC_LIST" :key="peak.id">
               <circle
                 :cx="nguNhac[peak.id].x * 100"
@@ -477,6 +647,11 @@ onBeforeUnmount(() => {
         <div class="lsm-stage-box">
           <canvas v-show="hasLocalImage.palm" ref="palmCanvasRef" class="lsm-canvas"></canvas>
           <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="lsm-overlay">
+            <path
+              v-if="!hasLocalImage.palm"
+              d="M 28 84 L 26 52 L 15 44 C 13 40 16 37 20 39 L 27 46 L 28 24 C 28 19 35 19 35 24 L 36 42 L 42 14 C 42 9 49 9 49 14 L 49 41 L 56 16 C 57 11 63 12 63 17 L 60 44 L 68 26 C 69 22 75 24 74 29 L 69 55 L 67 84 Z"
+              class="lsm-palm-silhouette"
+            />
             <rect
               :x="palmBox.palmLeftX * 100"
               :y="palmBox.knuckleY * 100"
@@ -530,14 +705,44 @@ onBeforeUnmount(() => {
         <div class="lsm-fp-pair">
           <div class="lsm-stage-box lsm-fp-box">
             <canvas v-show="hasLocalImage.fp" ref="fpCanvasRef" class="lsm-canvas"></canvas>
-            <div v-if="!hasLocalImage.fp" class="lsm-empty-hint">Chụp sát 1 đầu ngón tay nơi đủ sáng (không lưu ảnh)</div>
+            <div v-if="!hasLocalImage.fp" class="lsm-fp-preview">
+              <svg viewBox="0 0 100 100" class="lsm-fp-svg" aria-hidden="true">
+                <template v-if="previewFpCode === 'arch'">
+                  <path d="M 18 76 Q 50 42 82 76" class="lsm-ridge" />
+                  <path d="M 22 64 Q 50 30 78 64" class="lsm-ridge" />
+                  <path d="M 28 52 Q 50 22 72 52" class="lsm-ridge" />
+                  <path d="M 34 40 Q 50 18 66 40" class="lsm-ridge" />
+                </template>
+                <template v-else-if="previewFpCode === 'whorl'">
+                  <circle cx="50" cy="50" r="8" class="lsm-ridge" />
+                  <circle cx="50" cy="50" r="16" class="lsm-ridge" />
+                  <circle cx="50" cy="50" r="24" class="lsm-ridge" />
+                  <ellipse cx="50" cy="50" rx="31" ry="35" class="lsm-ridge" />
+                </template>
+                <template v-else>
+                  <path d="M 28 80 C 24 38 42 18 54 18 C 68 18 76 34 72 56 C 68 74 52 78 46 66 C 42 56 48 42 56 42 C 62 42 64 52 60 62" class="lsm-ridge" />
+                  <path d="M 36 80 C 32 46 44 28 54 28 C 64 28 68 42 64 58" class="lsm-ridge" />
+                </template>
+              </svg>
+              <small class="lsm-mini-note">Chụp sát 1 đầu ngón tay hoặc chọn mẫu để đối chiếu</small>
+            </div>
           </div>
-          <div class="lsm-loupe-box">
+          <div v-show="hasLocalImage.fp" class="lsm-loupe-box">
             <canvas ref="fpLoupeCanvasRef" class="lsm-loupe" width="160" height="160"></canvas>
             <small class="lsm-mini-note">Kính lúp phóng đại tại máy</small>
           </div>
         </div>
         <div class="lsm-controls">
+          <div class="lsm-peak-row">
+            <span class="lsm-mini-note">Xem nhanh 3 dạng vân:</span>
+            <button
+              v-for="pat in FP_QUICK_PATTERNS"
+              :key="pat.code"
+              type="button"
+              :class="['lsm-chip', { 'is-selected': manualFpPattern === pat.code }]"
+              @click="manualFpPattern = pat.code"
+            >{{ pat.label }}</button>
+          </div>
           <p v-if="lastStats.fp" class="lsm-mini-note">
             Gợi ý tự động từ độ cong nếp vân: <strong>{{ lastStats.fp.patternLabel }}</strong>
           </p>
@@ -617,6 +822,13 @@ onBeforeUnmount(() => {
         <button type="button" class="lsm-btn-primary" @click="sendSummaryToHoiTu">
           Mở đối chiếu trên Trang Hội Tụ
         </button>
+        <button type="button" class="lsm-btn-ghost lsm-copy-btn" @click="copyLocalSummary">
+          Sao chép tóm tắt 2027
+        </button>
+        <button type="button" class="lsm-btn-ghost lsm-ics-btn" @click="downloadLocalIcs">
+          Lưu lịch 7 ngày (.ics)
+        </button>
+        <span v-if="copyNotice" class="lsm-ok" role="status">{{ copyNotice }}</span>
         <span v-if="sentToHoiTu" class="lsm-ok">Đã chuyển bản tóm tắt phi định danh sang Trang Hội Tụ (chỉ trong tab này).</span>
       </div>
     </article>
@@ -702,9 +914,11 @@ onBeforeUnmount(() => {
   background: var(--read-bg-soft, #16110d);
 }
 .lsm-canvas { width: 100%; height: 100%; object-fit: cover; display: block; }
-.lsm-overlay { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; }
+.lsm-overlay { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+.lsm-overlay:active { cursor: grabbing; }
 .lsm-face-oval { fill: none; stroke: var(--read-text-soft, #6f6558); stroke-width: 0.8; stroke-dasharray: 2 2; }
-.lsm-line { stroke: var(--read-accent, #9a6026); stroke-width: 0.9; stroke-dasharray: 3 2; }
+.lsm-palm-silhouette { fill: none; stroke: var(--read-text-soft, #6f6558); stroke-width: 0.9; opacity: 0.55; }
+.lsm-line { stroke: var(--read-accent, #9a6026); stroke-width: 1.1; stroke-dasharray: 3 2; }
 .lsm-peak-dot { fill: var(--read-note-bg, #fffdf9); stroke: var(--read-accent, #8a5a2b); stroke-width: 1; }
 .lsm-peak-dot.is-active { fill: var(--read-accent, #8a5a2b); }
 .lsm-palm-rect { fill: rgba(138, 90, 43, 0.08); stroke: var(--read-accent, #8a5a2b); stroke-width: 1; stroke-dasharray: 2 2; }
@@ -713,9 +927,20 @@ onBeforeUnmount(() => {
 .lsm-palm-line.is-sinh { stroke: #8c3f2e; }
 .lsm-fp-pair { display: flex; flex-direction: column; gap: 10px; }
 .lsm-fp-box { aspect-ratio: 1 / 1; }
+.lsm-fp-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 100%;
+  padding: 12px;
+  text-align: center;
+}
+.lsm-fp-svg { width: 112px; height: 112px; }
+.lsm-ridge { fill: none; stroke: var(--read-accent, #8a5a2b); stroke-width: 2.2; stroke-linecap: round; opacity: 0.85; }
 .lsm-loupe-box { display: flex; flex-direction: column; align-items: center; gap: 4px; }
 .lsm-loupe { width: 140px; height: 140px; border-radius: 50%; border: 2px solid var(--read-accent, #8a5a2b); background: var(--read-bg-soft, #f4efe6); }
-.lsm-empty-hint { display: flex; align-items: center; justify-content: center; height: 100%; padding: 12px; text-align: center; font-size: 0.84rem; color: var(--read-text-soft, #5c5347); }
 .lsm-controls { display: flex; flex-direction: column; gap: 8px; }
 .lsm-slider, .lsm-select, .lsm-field { display: flex; flex-direction: column; gap: 3px; font-size: 0.84rem; color: var(--read-text, #1f1b16); }
 .lsm-select select, .lsm-field input {
@@ -771,5 +996,6 @@ onBeforeUnmount(() => {
 .lsm-list { margin: 6px 0 0; padding-left: 18px; font-size: 0.86rem; line-height: 1.48; }
 @media (max-width: 680px) {
   .lsm-stage-grid { grid-template-columns: 1fr; }
+  .lsm-stage-box { max-width: 300px; margin: 0 auto; }
 }
 </style>

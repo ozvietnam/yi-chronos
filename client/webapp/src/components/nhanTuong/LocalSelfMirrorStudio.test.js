@@ -116,4 +116,84 @@ describe("LocalSelfMirrorStudio (100% cục bộ · 0 byte tải lên)", () => {
       HTMLMediaElement.prototype.play = origPlay;
     }
   });
+
+  it("hỗ trợ xem nhanh 3 dạng vân tay SVG, tải lịch 7 ngày (.ics) và sao chép tóm tắt 2027 với 0 fetch", async () => {
+    const fetchSpy = vi.spyOn(globalThis, "fetch");
+    const writeText = vi.fn().mockResolvedValue();
+    Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText } });
+    const prevCreate = URL.createObjectURL;
+    const prevRevoke = URL.revokeObjectURL;
+    const prevClick = HTMLAnchorElement.prototype.click;
+    const createSpy = vi.fn(() => "blob:yi-lsm-ics");
+    const revokeSpy = vi.fn();
+    let clickedName = "";
+    URL.createObjectURL = createSpy;
+    URL.revokeObjectURL = revokeSpy;
+    HTMLAnchorElement.prototype.click = function mockClick() {
+      clickedName = this.download || "";
+    };
+    vi.useFakeTimers();
+    try {
+      host = document.createElement("div");
+      document.body.appendChild(host);
+      app = createApp({ render: () => h(LocalSelfMirrorStudio) });
+      app.mount(host);
+      await nextTick();
+
+      const tabs = host.querySelectorAll("button[role='tab']");
+      tabs[0].click();
+      await nextTick();
+      const overlay = host.querySelector(".lsm-overlay");
+      expect(host.textContent).toContain("32% · 36% · 32%");
+      const namDotBefore = overlay.querySelector("circle.lsm-peak-dot");
+      expect(namDotBefore.getAttribute("cy")).toBe("25");
+      overlay.getBoundingClientRect = () => ({ left: 0, top: 0, width: 100, height: 100 });
+      overlay.dispatchEvent(new PointerEvent("pointerdown", { clientX: 50, clientY: 14, pointerId: 1 }));
+      overlay.dispatchEvent(new PointerEvent("pointermove", { clientX: 50, clientY: 20, pointerId: 1 }));
+      overlay.dispatchEvent(new PointerEvent("pointerup", { clientX: 50, clientY: 20, pointerId: 1 }));
+      overlay.dispatchEvent(new MouseEvent("click", { clientX: 50, clientY: 20 }));
+      await nextTick();
+      expect(host.textContent).toContain("26% · 39% · 35%");
+      expect(overlay.querySelector("circle.lsm-peak-dot").getAttribute("cy")).toBe("25");
+
+      tabs[1].click();
+      await nextTick();
+      expect(host.querySelector(".lsm-palm-silhouette")).not.toBeNull();
+
+      tabs[2].click();
+      await nextTick();
+      const archBtn = Array.from(host.querySelectorAll("button.lsm-chip")).find((b) =>
+        b.textContent.includes("Vòm"),
+      );
+      expect(archBtn).toBeTruthy();
+      archBtn.click();
+      await nextTick();
+      expect(host.querySelectorAll(".lsm-fp-svg .lsm-ridge").length).toBe(4);
+
+      const submitBtn = Array.from(host.querySelectorAll("button.lsm-btn-primary")).find((b) =>
+        b.textContent.includes("Xuất luận giải 3 tầng 2027"),
+      );
+      submitBtn.click();
+      await nextTick();
+
+      host.querySelector(".lsm-copy-btn").click();
+      await Promise.resolve();
+      await nextTick();
+      expect(writeText).toHaveBeenCalledTimes(1);
+      expect(writeText.mock.calls[0][0]).toContain("Phòng Tự Soi Nhân Tướng 2027");
+
+      host.querySelector(".lsm-ics-btn").click();
+      await nextTick();
+      expect(createSpy).toHaveBeenCalledTimes(1);
+      expect(clickedName).toBe("yi-tu-soi-7-ngay.ics");
+      vi.advanceTimersByTime(1000);
+      expect(revokeSpy).toHaveBeenCalledWith("blob:yi-lsm-ics");
+      expect(fetchSpy).not.toHaveBeenCalled();
+    } finally {
+      vi.useRealTimers();
+      URL.createObjectURL = prevCreate;
+      URL.revokeObjectURL = prevRevoke;
+      HTMLAnchorElement.prototype.click = prevClick;
+    }
+  });
 });
