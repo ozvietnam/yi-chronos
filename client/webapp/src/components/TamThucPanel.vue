@@ -24,8 +24,7 @@ const dlnResult = ref(null);
 const thaiAtResult = ref(null);
 const loading = ref(false);
 const error = ref("");
-let dlnSeq = 0;
-let thaiAtSeq = 0;
+let reqSeq = 0;
 const asPlainObj = (v) => (v && typeof v === "object" && !Array.isArray(v) ? v : null);
 const dlnDualCard = computed(() => {
   const first = dlnResult.value?.tam_truyen?.[0];
@@ -41,7 +40,7 @@ const thaiAtDualCard = computed(() => {
 });
 
 async function runDaiLucNham() {
-  const seq = ++dlnSeq;
+  const seq = ++reqSeq;
   loading.value = true;
   error.value = "";
   dlnResult.value = null;
@@ -56,27 +55,36 @@ async function runDaiLucNham() {
     });
     let raw = null;
     try { raw = await r.json(); } catch { raw = null; }
-    if (seq !== dlnSeq) return;
+    if (seq !== reqSeq) return;
     const d = asPlainObj(raw);
     if (!r.ok) throw new Error(loiDeHieu(r.status, typeof d?.detail === "string" ? d.detail : ""));
-    if (!d || !asPlainObj(d.inputs) || !Array.isArray(d.tam_truyen) || !Array.isArray(d.tu_khoa)) throw new Error(loiDeHieu(0));
+    if (
+      !d ||
+      !asPlainObj(d.inputs) ||
+      !Array.isArray(d.tam_truyen) ||
+      !d.tam_truyen.every(asPlainObj) ||
+      !Array.isArray(d.tu_khoa) ||
+      !d.tu_khoa.every(asPlainObj)
+    ) throw new Error(loiDeHieu(0));
     dlnResult.value = d;
   } catch (e) {
-    if (seq === dlnSeq) error.value = e instanceof TypeError ? loiDeHieu(0) : e.message;
+    if (seq === reqSeq) error.value = e instanceof TypeError ? loiDeHieu(0) : e.message;
   } finally {
-    if (seq === dlnSeq) loading.value = false;
+    if (seq === reqSeq) loading.value = false;
   }
 }
 
 function formatGhiChuThaiAt(raw) {
-  const text = raw || "chỉ số đại số rút gọn (chưa phải trọng số cổ điển 無天/無地/無人)";
+  const text = typeof raw === "string" && raw
+    ? raw
+    : "chỉ số đại số rút gọn (chưa phải trọng số cổ điển 無天/無地/無人)";
   return text.includes("Vô Thiên")
     ? text
     : text.replace("無天/無地/無人", "Vô Thiên / Vô Địa / Vô Nhân — 無天/無地/無人");
 }
 
 async function runThaiAt() {
-  const seq = ++thaiAtSeq;
+  const seq = ++reqSeq;
   loading.value = true;
   error.value = "";
   thaiAtResult.value = null;
@@ -88,15 +96,15 @@ async function runThaiAt() {
     });
     let raw = null;
     try { raw = await r.json(); } catch { raw = null; }
-    if (seq !== thaiAtSeq) return;
+    if (seq !== reqSeq) return;
     const d = asPlainObj(raw);
     if (!r.ok) throw new Error(loiDeHieu(r.status, typeof d?.detail === "string" ? d.detail : ""));
     if (!d || !asPlainObj(d.thai_at) || !asPlainObj(d.toan_so)) throw new Error(loiDeHieu(0));
     thaiAtResult.value = d;
   } catch (e) {
-    if (seq === thaiAtSeq) error.value = e instanceof TypeError ? loiDeHieu(0) : e.message;
+    if (seq === reqSeq) error.value = e instanceof TypeError ? loiDeHieu(0) : e.message;
   } finally {
-    if (seq === thaiAtSeq) loading.value = false;
+    if (seq === reqSeq) loading.value = false;
   }
 }
 </script>

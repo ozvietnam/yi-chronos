@@ -46,7 +46,7 @@ export async function getConceptByName(name, school = null) {
   return d.concept;
 }
 export const getMethods = (authorId) =>
-  _get(`/methods${authorId ? `?author_id=${authorId}` : ""}`).then(d => d.methods);
+  _get(`/methods${authorId ? `?author_id=${encodeURIComponent(authorId)}` : ""}`).then(d => d.methods);
 export const getPassages = (params = {}) => {
   const qs = new URLSearchParams(params).toString();
   return _get(`/passages${qs ? `?${qs}` : ""}`).then(d => d.passages);
