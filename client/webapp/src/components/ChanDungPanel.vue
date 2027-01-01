@@ -124,7 +124,7 @@ async function loadHistory(pk, seq) {
     const d = await r.json().catch(() => null);
     if (seq !== loadSeq) return;
     const list = Array.isArray(d?.castings) ? d.castings : [];
-    history.value = list.filter(c => c && typeof c === "object" && (!c.subject_person_key || c.subject_person_key === pk));
+    history.value = list.filter(c => c && typeof c === "object" && !Array.isArray(c) && (!c.subject_person_key || c.subject_person_key === pk));
   } catch {
     if (seq === loadSeq) history.value = [];
   }

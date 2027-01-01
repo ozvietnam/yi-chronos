@@ -114,4 +114,25 @@ describe("PhuThaiViModal — chặn mảng JSON, fallback HTML, AbortController 
     expect(host.textContent).toContain("DU_LIEU_MOI_LAN_2");
     expect(host.textContent).not.toContain("DU_LIEU_CU_TRE");
   });
+
+  it("lọc bỏ phần tử null / [] trong passages tầng 3 để rơi sạch về fallback trang 16–17 (Đợt 314)", async () => {
+    vi.stubGlobal("fetch", vi.fn(async (url) => {
+      const u = String(url);
+      if (u.includes("/phu/phu-thai-vi")) {
+        return new Response(JSON.stringify({ status: "ok", passages: [null, []] }), { status: 200 });
+      }
+      if (u.endsWith("/16")) {
+        return new Response(JSON.stringify({
+          status: "ok",
+          regions: [{ type: "text", lines: [{ translation: { text_vi: "FALLBACK_SAU_LOC", text_vi_luangiai: "" } }] }],
+        }), { status: 200 });
+      }
+      return new Response(JSON.stringify({ status: "ok", regions: [] }), { status: 200 });
+    }));
+    const host = document.createElement("div");
+    app = createApp({ render: () => h(PhuThaiViModal, { visible: true }) });
+    app.mount(host);
+    await flush();
+    expect(host.textContent).toContain("FALLBACK_SAU_LOC");
+  });
 });

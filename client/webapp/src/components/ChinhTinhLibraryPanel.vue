@@ -115,8 +115,8 @@ async function ensureLoaded() {
     const d = await profileResp.json().catch(() => null);
     if (!d || typeof d !== "object" || Array.isArray(d)) throw new Error("Dữ liệu hồ sơ sao không hợp lệ.");
     if (d.status !== "ok") throw new Error("API trả " + d.status);
-    nenTang.value = d.nen_tang;
-    profiles.value = d.profiles || [];
+    nenTang.value = d.nen_tang && typeof d.nen_tang === "object" && !Array.isArray(d.nen_tang) && d.nen_tang.dinh_nghia ? d.nen_tang : null;
+    profiles.value = Array.isArray(d.profiles) ? d.profiles : [];
     paradigmNote.value = d.paradigm_note || "";
     disclaimer.value = d.disclaimer || "";
     selected.value = profiles.value[0] || null;
