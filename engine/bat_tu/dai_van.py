@@ -244,6 +244,18 @@ def build_dai_van_chart(
         gender=gender,
         starting_age=starting_age,
     )
+    from .compatibility import NAP_AM_NAMES
+    from .nap_am_plain import nap_am_plain_pair
+    from .thap_than_plain import thien_can_plain_pair
+
+    cycles = [
+        {
+            **c,
+            "stem_plain": thien_can_plain_pair(c["stem"]),
+            "nap_am_plain": nap_am_plain_pair(NAP_AM_NAMES.get((c["stem"], c["branch"]))),
+        }
+        for c in cycles
+    ]
 
     tieu_van = compute_tieu_van(pillars["hour"]["stem"], pillars["hour"]["branch"], direction)
 

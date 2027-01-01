@@ -3244,56 +3244,184 @@
      "stem": "Mậu",
      "branch": "Dần",
      "start_age": 3,
-     "end_age": 12
+     "end_age": 12,
+     "stem_plain": {
+      "canonical_name": "Mậu",
+      "plain_label": "Vững vàng làm điểm tựa",
+      "tuong_thien_nhien": "Dải đồi đất dày chắn gió lớn ven thung lũng",
+      "tuong_doi_song_hien_dai": "Hạ tầng cốt lõi giữ nhịp vận hành ổn định",
+      "dieu_tiet": "Cho phép cập nhật nhỏ để nền chắc không chậm nhịp."
+     },
+     "nap_am_plain": {
+      "canonical_name": "Thành Đầu Thổ",
+      "element": "thổ",
+      "plain_label": "Hàng rào giữ chuẩn an toàn",
+      "tuong_thien_nhien": "Bờ đắp kiên cố ngăn sóng gió ngoài bìa đất",
+      "tuong_doi_song_hien_dai": "Cơ chế phân quyền rõ ràng bảo vệ dữ liệu cốt lõi",
+      "dieu_tiet": "Định kỳ mở cổng đón phản hồi thật từ bên ngoài.",
+      "epistemic_note": "Hình tượng Nạp Âm chỉ để gợi mở nét khí chất tham khảo (hệ Trích Thiên Tủy không dùng nạp âm để đoán vận); đọc tổng thể vẫn ưu tiên mùa sinh và cán cân ngũ hành của cả bốn trụ."
+     }
     },
     {
      "cycle_index": 2,
      "stem": "Đinh",
      "branch": "Sửu",
      "start_age": 13,
-     "end_age": 22
+     "end_age": 22,
+     "stem_plain": {
+      "canonical_name": "Đinh",
+      "plain_label": "Tập trung tinh tế ấm áp",
+      "tuong_thien_nhien": "Ngọn đèn nhỏ soi rõ trang sổ giữa đêm yên",
+      "tuong_doi_song_hien_dai": "Chuyên viên chăm kỹ từng chi tiết cuối sản phẩm",
+      "dieu_tiet": "Mở rộng góc nhìn định kỳ và giữ giấc ngủ đều."
+     },
+     "nap_am_plain": {
+      "canonical_name": "Giản Hạ Thủy",
+      "element": "thủy",
+      "plain_label": "Mạch dịu chảy qua khe sâu",
+      "tuong_thien_nhien": "Dòng suối nhỏ len lỏi dưới tán đá mát rượi",
+      "tuong_doi_song_hien_dai": "Nhóm làm việc gọn nhẹ giải quyết từng ca tỉ mỉ",
+      "dieu_tiet": "Khai thông đầu ra để không dồn ứ việc lặt vặt.",
+      "epistemic_note": "Hình tượng Nạp Âm chỉ để gợi mở nét khí chất tham khảo (hệ Trích Thiên Tủy không dùng nạp âm để đoán vận); đọc tổng thể vẫn ưu tiên mùa sinh và cán cân ngũ hành của cả bốn trụ."
+     }
     },
     {
      "cycle_index": 3,
      "stem": "Bính",
      "branch": "Tý",
      "start_age": 23,
-     "end_age": 32
+     "end_age": 32,
+     "stem_plain": {
+      "canonical_name": "Bính",
+      "plain_label": "Rạng rỡ sưởi ấm chung",
+      "tuong_thien_nhien": "Mặt trời ban trưa rọi sáng đều cả thung lũng",
+      "tuong_doi_song_hien_dai": "Ngọn lửa truyền cảm hứng kéo tinh thần cả nhóm",
+      "dieu_tiet": "Gài nhịp hạ nhiệt để không đốt cạn sức mình."
+     },
+     "nap_am_plain": {
+      "canonical_name": "Giản Hạ Thủy",
+      "element": "thủy",
+      "plain_label": "Mạch dịu chảy qua khe sâu",
+      "tuong_thien_nhien": "Dòng suối nhỏ len lỏi dưới tán đá mát rượi",
+      "tuong_doi_song_hien_dai": "Nhóm làm việc gọn nhẹ giải quyết từng ca tỉ mỉ",
+      "dieu_tiet": "Khai thông đầu ra để không dồn ứ việc lặt vặt.",
+      "epistemic_note": "Hình tượng Nạp Âm chỉ để gợi mở nét khí chất tham khảo (hệ Trích Thiên Tủy không dùng nạp âm để đoán vận); đọc tổng thể vẫn ưu tiên mùa sinh và cán cân ngũ hành của cả bốn trụ."
+     }
     },
     {
      "cycle_index": 4,
      "stem": "Ất",
      "branch": "Hợi",
      "start_age": 33,
-     "end_age": 42
+     "end_age": 42,
+     "stem_plain": {
+      "canonical_name": "Ất",
+      "plain_label": "Mềm dẻo lan tỏa bền",
+      "tuong_thien_nhien": "Dây leo xanh bén rễ nhanh phủ kín bờ đá",
+      "tuong_doi_song_hien_dai": "Cách làm uyển chuyển tìm đường vòng qua rào cản",
+      "dieu_tiet": "Giữ trục ưu tiên rõ để mềm nhưng không tán loạn."
+     },
+     "nap_am_plain": {
+      "canonical_name": "Sơn Đầu Hỏa",
+      "element": "hỏa",
+      "plain_label": "Sáng nhanh trên tầm cao",
+      "tuong_thien_nhien": "Ánh lửa ráng chiều rực trên đỉnh núi thoáng",
+      "tuong_doi_song_hien_dai": "Tín hiệu truyền thông dễ thấy từ xa ngay lúc mở màn",
+      "dieu_tiet": "Chuẩn bị phần hậu cần bên dưới để ánh sáng giữ lâu.",
+      "epistemic_note": "Hình tượng Nạp Âm chỉ để gợi mở nét khí chất tham khảo (hệ Trích Thiên Tủy không dùng nạp âm để đoán vận); đọc tổng thể vẫn ưu tiên mùa sinh và cán cân ngũ hành của cả bốn trụ."
+     }
     },
     {
      "cycle_index": 5,
      "stem": "Giáp",
      "branch": "Tuất",
      "start_age": 43,
-     "end_age": 52
+     "end_age": 52,
+     "stem_plain": {
+      "canonical_name": "Giáp",
+      "plain_label": "Đà vươn thẳng tiên phong",
+      "tuong_thien_nhien": "Thân gỗ cao thẳng đón tia nắng đầu tiên",
+      "tuong_doi_song_hien_dai": "Người mở đường đặt bộ khung chuẩn cho dự án mới",
+      "dieu_tiet": "Linh hoạt lắng nghe khi cần uốn nhẹ qua khúc cua."
+     },
+     "nap_am_plain": {
+      "canonical_name": "Sơn Đầu Hỏa",
+      "element": "hỏa",
+      "plain_label": "Sáng nhanh trên tầm cao",
+      "tuong_thien_nhien": "Ánh lửa ráng chiều rực trên đỉnh núi thoáng",
+      "tuong_doi_song_hien_dai": "Tín hiệu truyền thông dễ thấy từ xa ngay lúc mở màn",
+      "dieu_tiet": "Chuẩn bị phần hậu cần bên dưới để ánh sáng giữ lâu.",
+      "epistemic_note": "Hình tượng Nạp Âm chỉ để gợi mở nét khí chất tham khảo (hệ Trích Thiên Tủy không dùng nạp âm để đoán vận); đọc tổng thể vẫn ưu tiên mùa sinh và cán cân ngũ hành của cả bốn trụ."
+     }
     },
     {
      "cycle_index": 6,
      "stem": "Quý",
      "branch": "Dậu",
      "start_age": 53,
-     "end_age": 62
+     "end_age": 62,
+     "stem_plain": {
+      "canonical_name": "Quý",
+      "plain_label": "Thấm sâu và tinh nhạy",
+      "tuong_thien_nhien": "Làn mưa bụi êm dịu ngấm đều xuống đất khô",
+      "tuong_doi_song_hien_dai": "Cảm nhận tinh tế phát hiện tín hiệu nhỏ rất sớm",
+      "dieu_tiet": "Diễn đạt nhu cầu rõ ràng bằng dữ kiện cụ thể."
+     },
+     "nap_am_plain": {
+      "canonical_name": "Kiếm Phong Kim",
+      "element": "kim",
+      "plain_label": "Độ sắc chuẩn xác cao",
+      "tuong_thien_nhien": "Mũi kim loại tôi cứng gọn gàng sau lửa rèn",
+      "tuong_doi_song_hien_dai": "Công cụ kiểm định chi tiết đòi hỏi sai số rất thấp",
+      "dieu_tiet": "Gài nhịp nghỉ và mềm lời khi góp ý trực tiếp.",
+      "epistemic_note": "Hình tượng Nạp Âm chỉ để gợi mở nét khí chất tham khảo (hệ Trích Thiên Tủy không dùng nạp âm để đoán vận); đọc tổng thể vẫn ưu tiên mùa sinh và cán cân ngũ hành của cả bốn trụ."
+     }
     },
     {
      "cycle_index": 7,
      "stem": "Nhâm",
      "branch": "Thân",
      "start_age": 63,
-     "end_age": 72
+     "end_age": 72,
+     "stem_plain": {
+      "canonical_name": "Nhâm",
+      "plain_label": "Rộng mở và lưu thông",
+      "tuong_thien_nhien": "Dòng sông lớn cuộn chảy xuyên qua nhiều miền",
+      "tuong_doi_song_hien_dai": "Hệ thống kết nối thông tin và phối hợp đa nhóm",
+      "dieu_tiet": "Đặt bờ kè mục tiêu để dòng chảy không tản mạn."
+     },
+     "nap_am_plain": {
+      "canonical_name": "Kiếm Phong Kim",
+      "element": "kim",
+      "plain_label": "Độ sắc chuẩn xác cao",
+      "tuong_thien_nhien": "Mũi kim loại tôi cứng gọn gàng sau lửa rèn",
+      "tuong_doi_song_hien_dai": "Công cụ kiểm định chi tiết đòi hỏi sai số rất thấp",
+      "dieu_tiet": "Gài nhịp nghỉ và mềm lời khi góp ý trực tiếp.",
+      "epistemic_note": "Hình tượng Nạp Âm chỉ để gợi mở nét khí chất tham khảo (hệ Trích Thiên Tủy không dùng nạp âm để đoán vận); đọc tổng thể vẫn ưu tiên mùa sinh và cán cân ngũ hành của cả bốn trụ."
+     }
     },
     {
      "cycle_index": 8,
      "stem": "Tân",
      "branch": "Mùi",
      "start_age": 73,
-     "end_age": 82
+     "end_age": 82,
+     "stem_plain": {
+      "canonical_name": "Tân",
+      "plain_label": "Tinh xảo và chọn lọc",
+      "tuong_thien_nhien": "Viên đá sáng mài phẳng từng góc cạnh nhỏ",
+      "tuong_doi_song_hien_dai": "Người biên tập tinh gọn câu chữ và thẩm mỹ",
+      "dieu_tiet": "Chấp nhận bản đạt chuẩn thực dụng thay vì cầu toàn mãi."
+     },
+     "nap_am_plain": {
+      "canonical_name": "Lộ Bàng Thổ",
+      "element": "thổ",
+      "plain_label": "Nền dẫn kết nối đời thường",
+      "tuong_thien_nhien": "Dải đất phẳng men theo con đường liên thôn",
+      "tuong_doi_song_hien_dai": "Hạ tầng dịch vụ thiết yếu phục vụ đi lại hằng ngày",
+      "dieu_tiet": "Chăm bảo trì định kỳ để bề mặt không chai cứng.",
+      "epistemic_note": "Hình tượng Nạp Âm chỉ để gợi mở nét khí chất tham khảo (hệ Trích Thiên Tủy không dùng nạp âm để đoán vận); đọc tổng thể vẫn ưu tiên mùa sinh và cán cân ngũ hành của cả bốn trụ."
+     }
     }
    ],
    "tieu_van": [
@@ -3977,6 +4105,22 @@
     "branch": "Hợi",
     "start_age": 33,
     "end_age": 42,
+    "stem_plain": {
+     "canonical_name": "Ất",
+     "plain_label": "Mềm dẻo lan tỏa bền",
+     "tuong_thien_nhien": "Dây leo xanh bén rễ nhanh phủ kín bờ đá",
+     "tuong_doi_song_hien_dai": "Cách làm uyển chuyển tìm đường vòng qua rào cản",
+     "dieu_tiet": "Giữ trục ưu tiên rõ để mềm nhưng không tán loạn."
+    },
+    "nap_am_plain": {
+     "canonical_name": "Sơn Đầu Hỏa",
+     "element": "hỏa",
+     "plain_label": "Sáng nhanh trên tầm cao",
+     "tuong_thien_nhien": "Ánh lửa ráng chiều rực trên đỉnh núi thoáng",
+     "tuong_doi_song_hien_dai": "Tín hiệu truyền thông dễ thấy từ xa ngay lúc mở màn",
+     "dieu_tiet": "Chuẩn bị phần hậu cần bên dưới để ánh sáng giữ lâu.",
+     "epistemic_note": "Hình tượng Nạp Âm chỉ để gợi mở nét khí chất tham khảo (hệ Trích Thiên Tủy không dùng nạp âm để đoán vận); đọc tổng thể vẫn ưu tiên mùa sinh và cán cân ngũ hành của cả bốn trụ."
+    },
     "tuổi_hiện_tại": 36
    },
    "next_dai_van": {
@@ -3984,14 +4128,46 @@
     "stem": "Giáp",
     "branch": "Tuất",
     "start_age": 43,
-    "end_age": 52
+    "end_age": 52,
+    "stem_plain": {
+     "canonical_name": "Giáp",
+     "plain_label": "Đà vươn thẳng tiên phong",
+     "tuong_thien_nhien": "Thân gỗ cao thẳng đón tia nắng đầu tiên",
+     "tuong_doi_song_hien_dai": "Người mở đường đặt bộ khung chuẩn cho dự án mới",
+     "dieu_tiet": "Linh hoạt lắng nghe khi cần uốn nhẹ qua khúc cua."
+    },
+    "nap_am_plain": {
+     "canonical_name": "Sơn Đầu Hỏa",
+     "element": "hỏa",
+     "plain_label": "Sáng nhanh trên tầm cao",
+     "tuong_thien_nhien": "Ánh lửa ráng chiều rực trên đỉnh núi thoáng",
+     "tuong_doi_song_hien_dai": "Tín hiệu truyền thông dễ thấy từ xa ngay lúc mở màn",
+     "dieu_tiet": "Chuẩn bị phần hậu cần bên dưới để ánh sáng giữ lâu.",
+     "epistemic_note": "Hình tượng Nạp Âm chỉ để gợi mở nét khí chất tham khảo (hệ Trích Thiên Tủy không dùng nạp âm để đoán vận); đọc tổng thể vẫn ưu tiên mùa sinh và cán cân ngũ hành của cả bốn trụ."
+    }
    },
    "second_next_dai_van": {
     "cycle_index": 6,
     "stem": "Quý",
     "branch": "Dậu",
     "start_age": 53,
-    "end_age": 62
+    "end_age": 62,
+    "stem_plain": {
+     "canonical_name": "Quý",
+     "plain_label": "Thấm sâu và tinh nhạy",
+     "tuong_thien_nhien": "Làn mưa bụi êm dịu ngấm đều xuống đất khô",
+     "tuong_doi_song_hien_dai": "Cảm nhận tinh tế phát hiện tín hiệu nhỏ rất sớm",
+     "dieu_tiet": "Diễn đạt nhu cầu rõ ràng bằng dữ kiện cụ thể."
+    },
+    "nap_am_plain": {
+     "canonical_name": "Kiếm Phong Kim",
+     "element": "kim",
+     "plain_label": "Độ sắc chuẩn xác cao",
+     "tuong_thien_nhien": "Mũi kim loại tôi cứng gọn gàng sau lửa rèn",
+     "tuong_doi_song_hien_dai": "Công cụ kiểm định chi tiết đòi hỏi sai số rất thấp",
+     "dieu_tiet": "Gài nhịp nghỉ và mềm lời khi góp ý trực tiếp.",
+     "epistemic_note": "Hình tượng Nạp Âm chỉ để gợi mở nét khí chất tham khảo (hệ Trích Thiên Tủy không dùng nạp âm để đoán vận); đọc tổng thể vẫn ưu tiên mùa sinh và cán cân ngũ hành của cả bốn trụ."
+    }
    },
    "tuoi_mu": 37,
    "current_tieu_van": {
