@@ -267,6 +267,14 @@ def test_w176_domain_accuracy_and_scholarly_notes() -> None:
         "Tỉnh Phí",
         "mặc Nghịch Tự",
         "Quắc Tướng",
+        "Mã Liệp Phong",
+        "bất tại nhân",
+        "Ngũ Tế",
+        "Tự phụng bạt tục",
+        "Tiệp – Kìm – Độn",
+        "Huyền Thủy 90 dặm",
+        "Tằng Tôn",
+        "Thất Đắc Thất Thất",
         "〈",
     ):
         assert bad_jy not in jy, f"Hallucinated/garbled text in Gia Ngữ: {bad_jy}"
@@ -280,6 +288,10 @@ def test_w176_domain_accuracy_and_scholarly_notes() -> None:
         "hái 3 rổ",
         "giao hẳn Bộ Lễ",
         "Dẫn Tán Lễ dẫn khiển quan",
+        "ngoài Khố Môn Tây",
+        "7 húy tự",
+        "6 húy tự",
+        "Dạng húy khắc Đài",
     ):
         assert bad_tsb not in tsb, f"Hallucinated/garbled text in Đồ Thư Biên Q.100-101: {bad_tsb}"
 
