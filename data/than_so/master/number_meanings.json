@@ -73,7 +73,7 @@
       "strengths": "Sâu sắc, trực giác, độc lập tư duy, minh triết.",
       "shadow": "Cô độc, hoài nghi, xa cách, lạnh lùng.",
       "plain_vi": "Bạn hợp nghĩ sâu, nghiên cứu, ở một mình có chất lượng. Điểm mạnh là thấy tầng dưới bề mặt; điểm lệch là rút quá xa người hoặc nghi hết mọi thứ.",
-      "practice_vi": "Tuần này: 30 phút yên lặng / đọc / viết nhật ký — rồi chia sẻ 1 insight ngắn với một người tin cậy.",
+      "practice_vi": "Tuần này: 30 phút yên lặng / đọc / viết nhật ký — rồi chia sẻ 1 điều mới nhận ra với một người tin cậy.",
       "dong_dang": "Thất tinh, số của quan sát và chiêm nghiệm sâu — đi vào trong để hiểu cái lớn. Gần với lối đọc Mai Hoa nhất."
     },
     "8": {
@@ -98,7 +98,7 @@
     "11": {
       "is_master": true,
       "reduces_to": 2,
-      "archetype_vi": "Bậc Trực Giác / Khải Thị (Master of 2)",
+      "archetype_vi": "Bậc Trực Giác / Khải Thị (Số Chủ bậc 2)",
       "keywords": ["trực giác siêu việt", "soi sáng", "tâm linh", "nhạy cảm cao độ"],
       "strengths": "Linh cảm mạnh, truyền cảm hứng, kênh dẫn tinh thần.",
       "shadow": "Căng thẳng thần kinh, mộng tưởng, dao động cực đoan giữa 11 và 2.",
@@ -110,19 +110,19 @@
     "22": {
       "is_master": true,
       "reduces_to": 4,
-      "archetype_vi": "Bậc Kiến Tạo Vĩ Đại (Master of 4)",
+      "archetype_vi": "Bậc Kiến Tạo Vĩ Đại (Số Chủ bậc 4)",
       "keywords": ["hiện thực hóa tầm nhìn lớn", "kiến trúc sư bậc thầy", "thực tiễn + tâm linh"],
       "strengths": "Biến lý tưởng thành công trình hữu hình ở quy mô lớn.",
       "shadow": "Áp lực khổng lồ, dễ sụp về 4 tầm thường nếu né trách nhiệm.",
       "plain_vi": "Số chủ: nhìn được việc lớn và có thể biến thành hiện thực. Khi vững: xây được quy mô; khi lệch: hoặc mơ không làm, hoặc chỉ còn việc nhỏ kiểu 4 vì sợ gánh.",
       "practice_vi": "Tuần này: chọn 1 tầm nhìn lớn → viết 1 bước vật chất có thể làm trong 7 ngày (gọi điện, bản nháp, cuộc họp) — làm bước đó.",
       "master_note_vi": "22 không bắt bạn 'vĩ đại' mọi ngày. Có giai đoạn sống như 4 (nền tảng) là cách nuôi 22.",
-      "dong_dang": "Trực giác 11 + nền móng 4 = đem Trời xuống Đất. Cao nhất trong các master."
+      "dong_dang": "Trực giác 11 + nền móng 4 = đem Trời xuống Đất. Cao nhất trong các Số Chủ."
     },
     "33": {
       "is_master": true,
       "reduces_to": 6,
-      "archetype_vi": "Bậc Thầy Chữa Lành / Đạo Sư (Master of 6)",
+      "archetype_vi": "Bậc Thầy Chữa Lành / Đạo Sư (Số Chủ bậc 6)",
       "keywords": ["phụng sự vô điều kiện", "tình thương phổ quát", "dạy dỗ", "hy sinh"],
       "strengths": "Nâng đỡ nhân loại bằng từ bi và minh triết.",
       "shadow": "Gánh quá nặng, tử đạo, kiệt sức. Rất hiếm thực sự đạt 33.",
