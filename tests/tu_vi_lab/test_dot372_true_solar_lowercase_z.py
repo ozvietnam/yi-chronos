@@ -16,6 +16,7 @@ def test_lowercase_z_matches_uppercase_z() -> None:
     )
     assert gio_mat_troi("1990-08-14T02:50z", "Etc/GMT-8", birth_longitude=109.3) == "1990-08-14T10:03:00+00:00"
     assert adjust_datetime("1990-08-14T03:50:00.123456z", 106.7, std_meridian=0.0) == "1990-08-14T10:53:00+00:00"
+    assert adjust_datetime("1990-08-14T03:50:00,123456z", 106.7, std_meridian=0.0) == "1990-08-14T10:53:00+00:00"
     assert adjust_datetime(" 1990-08-14T03:50:00z ", 106.7, std_meridian=0.0) == "1990-08-14T10:53:00+00:00"
     assert adjust_datetime(" 1990-08-14T03:50:00z ", None) == " 1990-08-14T03:50:00z "
 
@@ -33,5 +34,5 @@ def test_lowercase_z_matches_uppercase_z() -> None:
     ],
 )
 def test_malformed_z_inputs_fail_closed(bad_iso: str) -> None:
-    assert _std_meridian_for_gio(bad_iso, "Asia/Ho_Chi_Minh") == 105.0
+    assert _std_meridian_for_gio(bad_iso, "Etc/GMT-8") == 105.0
     assert adjust_datetime(bad_iso, 106.7, std_meridian=0.0) == bad_iso
