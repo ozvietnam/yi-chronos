@@ -1209,11 +1209,16 @@ Viết đọc sâu áp dụng vào lá số."""
     def run_all(
         self,
         synastry_with: Optional["TuViAnalyzer"] = None,
-        luu_nien_years: tuple[int, int] = (2026, 2030),
-        luu_nguyet_year: int = 2026,
+        luu_nien_years: Optional[tuple[int, int]] = None,
+        luu_nguyet_year: Optional[int] = None,
         phu_top_n: int = 5,
     ) -> dict:
         """Run all 6 analyses + return summary."""
+        _cur_yr = nam_am_lich_hien_tai()
+        if luu_nien_years is None:
+            luu_nien_years = (_cur_yr, _cur_yr + 4)
+        if luu_nguyet_year is None:
+            luu_nguyet_year = _cur_yr
         results = {
             "person": self.person.person_key,
             "started_at": int(time.time()),
