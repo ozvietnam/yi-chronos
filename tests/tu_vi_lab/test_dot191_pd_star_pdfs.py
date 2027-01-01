@@ -27,7 +27,8 @@ def test_pd_star_pdf_valid_clean_and_wired(book_id: str, rel_pdf: str, _subtitle
     assert pdf.is_file(), pdf
     raw = pdf.read_bytes()
     assert raw[:8].startswith(b"%PDF-1.")
-    assert len(raw) > 100_000
+    # PR #856 (0042e569b) đổi sang font thuần Việt subset nên Q4–10 còn 84.818 B (đủ 10 trang sạch).
+    assert len(raw) > 60_000
 
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     assert manifest.get("public_domain") is True

@@ -362,7 +362,7 @@ Giữ nguyên các mục `1–4` của mốc `100` PR ở trên để tương th
 ### 12.3. Dung lượng cập nhật sau bản vá anh em & trạng thái hàng đợi
 - Các tệp Mục 11 đã được làm sạch bởi PR anh em: `hoang-de-noi-kinh-linh-khu-v1.0.pdf` (`12p`, `125.034 B`, `#883`), `tiem-hu-phat-vi-luan-v1.0.pdf` (`11p`, `116.285 B`, `#883`), `hoang-de-noi-kinh-ngu-van-luc-khi-v1.0.pdf` (`22p`, `450.041 B`, `#892`).
 - *Florence Campbell 1931* giữ khóa sạch tới `2027-01-01T00:00:00Z` (`scripts/check_campbell_1931_gate.py`: `locked_clean | violations=0`).
-- **PR `#913`** (Đợt 252, nhúng `phong-thuy-thoi-quan-thien-v1.0.pdf` lên **`62/62` PDF công cộng**: `28.116.699 B` tại `#905` `54eaef78a`, hoặc `28.118.717 B` / `26,82 MiB` trên `add076862` sau `#900` `+2.018 B`; giữ **`35` layer Stage 2**) đã qua kiểm toán độc lập R2 nội bộ và đang chờ CI xanh (chưa tính vào tổng `248` cho tới khi gộp xong).
+- **PR `#913`** (Đợt 252, nhúng `phong-thuy-thoi-quan-thien-v1.0.pdf` lên **`62/62` PDF công cộng**: `28.116.699 B` tại `#905` `54eaef78a`, hoặc `28.118.717 B` / `26,82 MiB` trên `add076862` sau `#900` `+2.018 B`; giữ **`35` layer Stage 2**) đã gộp vào `main` tại `b3cfec7e8` (xem Mục 13).
 
 ---
 
@@ -389,7 +389,7 @@ Giữ nguyên các mục `1–4` của mốc `100` PR ở trên để tương th
 
 ### 13.3. Trạng thái giữ khóa *Campbell 1931* & hàng đợi
 - *Florence Campbell 1931* vẫn **khóa sạch** tới `2027-01-01T00:00:00Z` (`scripts/check_campbell_1931_gate.py --json`: `locked_clean | scanned_files=151 | violations=[]`).
-- **PR `#1024`** (Đợt 261, đồng bộ chặn `bool`/`nan`/`inf`/`None` & nhãn `một_phía` trong `engine/cross_paradigm/ban_hoi_tu_1_trang.py`) đã đạt kiểm toán độc lập `ĐẠT (0/0/0)` và đang chờ CI hoàn tất (chưa tính vào tổng `257` cho tới khi gộp xong).
+- **PR `#1024`** (Đợt 261, đồng bộ chặn `bool`/`nan`/`inf`/`None` & nhãn `một_phía` trong `engine/cross_paradigm/ban_hoi_tu_1_trang.py`) đã gộp vào `main` tại `e285f4ac0` (xem Mục 14).
 
 ---
 
@@ -417,7 +417,7 @@ Giữ nguyên các mục `1–4` của mốc `100` PR ở trên để tương th
 
 ### 14.3. Trạng thái *Campbell 1931* sau mốc `2027-01-01` & hàng đợi
 - *Florence Campbell 1931* (chỉ bản gốc Mỹ 1931) đã **mở khóa sống** từ `2027-01-01T00:00:00Z` (`scripts/check_campbell_1931_gate.py --json`: `status: "allowed" | unlocked: true | violations: []`; `tests/test_unified_library_catalog.py` xác nhận khách truy cập trả `200`, `public_domain: true`).
-- **PR `#1328`** (Đợt 270, `281ec51c6`: chặn `bool`/`nan`/`inf` ở `hon_nhan_song_phai._asp2_chat_luong` & chuẩn hóa NFC ở `narrate.py:384`) đã đạt kiểm toán độc lập `ĐẠT (0/0/0)` và đang chờ CI xanh (chưa tính vào tổng `266` cho tới khi gộp xong).
+- **PR `#1328`** (Đợt 270, chặn `bool`/`nan`/`inf` ở `hon_nhan_song_phai._asp2_chat_luong` & chuẩn hóa NFC ở `narrate.py:384`) đã gộp vào `main` tại `842da39ef` (xem Mục 15).
 
 ## 15. Mốc `276` PR, `85` Chuyên Khảo, `47` Ấn Phẩm PDF A4 (`831` Trang) & `171` PDF Docker (bổ sung `+10` PR `#1328..#1407` — trọn bộ `0052 / 0053 / 0054`)
 
