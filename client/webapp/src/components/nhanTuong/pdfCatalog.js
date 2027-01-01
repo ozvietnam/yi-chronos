@@ -1,4 +1,4 @@
-// Danh mục tường minh 232 ấn phẩm PDF cổ điển công cộng (116 Á Đông · 116 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
+// Danh mục tường minh 234 ấn phẩm PDF cổ điển công cộng (117 Á Đông · 117 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
 export const PDF_CATALOG = [
   {
     "id": "nhan-tuong-linh-khu-ngu-sac-pd",
@@ -1391,5 +1391,17 @@ export const PDF_CATALOG = [
     "tradition": "tay",
     "title": "Rousseau · Émile (1892/1918)",
     "sub": "8 tr A5 · Minh bạch lý lẽ, sống sâu & quan sát kiên nhẫn"
+  },
+  {
+    "id": "nhan-tuong-hoai-nam-tu-nguyen-dao-pd",
+    "tradition": "dong",
+    "title": "Hoài Nam Tử · Nguyên Đạo Huấn",
+    "sub": "8 tr A5 · Nước đục tự trong, gương nước & không tranh"
+  },
+  {
+    "id": "nhan-tuong-montessori-1912-pd",
+    "tradition": "tay",
+    "title": "Montessori · Phương Pháp (1912)",
+    "sub": "9 tr A5 · Quan sát tôn trọng, tự lập & cử chỉ tự chủ"
   }
 ];
