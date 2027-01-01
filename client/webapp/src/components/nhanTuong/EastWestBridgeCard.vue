@@ -1549,14 +1549,20 @@ function clearQuery() {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
+  max-height: 152px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  padding: 3px 4px;
 }
 @media (max-width: 640px) {
   .ewb-tabs {
     flex-wrap: nowrap;
+    max-height: none;
     overflow-x: auto;
+    overflow-y: visible;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: thin;
-    padding-bottom: 4px;
+    padding: 3px 2px 6px;
   }
   .ewb-tab {
     flex-shrink: 0;
