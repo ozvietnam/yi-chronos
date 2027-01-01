@@ -79,6 +79,17 @@ it("hiện ghi chú tỷ lệ nền 20.000 cặp nam–nữ trực tiếp trên 
   expect(host.querySelector(".m-base-rate")?.textContent).toContain("20.000 cặp nam–nữ");
   expect(host.querySelector(".m-base-rate")?.textContent).toContain("26,2% rất thuận");
   expect(host.querySelector(".m-da-ty-note")?.textContent).toContain("23:00–23:59");
+  // Tự ẩn êm cả 6 thẻ đời thường khi API chưa trả khóa mới (đóng P3 #1664).
+  for (const key of [
+    "compat-napam-plain-a",
+    "compat-napam-plain-b",
+    "compat-napam-rel-plain",
+    "compat-dm-plain-a",
+    "compat-dm-plain-b",
+    "compat-dm-rel-plain",
+  ]) {
+    expect(host.querySelector(`[data-test="${key}"]`)).toBeNull();
+  }
 });
 
 it("đóng .qt-modal khi bấm phím Escape và gắn role=dialog aria-modal", async () => {
