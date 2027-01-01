@@ -164,18 +164,18 @@ def analyze_palm(palm_in: PalmInput, image: Image.Image | None = None) -> dict[s
         "tam_dao": {
             "value": palm_in.tam_dao,
             "label_vi": LINE_LABELS_VI[palm_in.tam_dao],
-            "symbol_vi": "Tâm đạo (Line of Heart — Cheiro): biểu trưng văn hóa về cách bộc lộ tình cảm & gắn kết.",
+            "symbol_vi": "Tâm đạo (theo truyền thống xem tay phương Tây): biểu trưng văn hóa về cách bộc lộ tình cảm & gắn kết.",
         },
         "tri_dao": {
             "value": palm_in.tri_dao,
             "label_vi": LINE_LABELS_VI[palm_in.tri_dao],
-            "symbol_vi": "Trí đạo (Line of Head — Cheiro): biểu trưng văn hóa về phong cách chú ý & suy nghĩ.",
+            "symbol_vi": "Trí đạo (theo truyền thống xem tay phương Tây): biểu trưng văn hóa về phong cách chú ý & suy nghĩ.",
         },
         "sinh_dao": {
             "value": palm_in.sinh_dao,
             "label_vi": LINE_LABELS_VI[palm_in.sinh_dao],
             "symbol_vi": (
-                "Sinh đạo (Line of Life — Cheiro): tuyệt đối KHÔNG đo tuổi thọ hay bệnh tật. "
+                "Sinh đạo (theo truyền thống xem tay phương Tây): tuyệt đối không đo tuổi thọ hay bệnh tật. "
                 "Galton (1892) nhấn mạnh nếp gấp tay chỉ phản ánh tần suất co duỗi cơ học."
             ),
         },
@@ -192,7 +192,7 @@ def analyze_palm(palm_in: PalmInput, image: Image.Image | None = None) -> dict[s
         "lo_au_chi_tay": palm_in.lo_au_chi_tay,
         "image_metrics": ram_metrics,
         "empirical_disclaimer_vi": (
-            "Galton (1892): nếp gấp lòng bàn tay là 'lines of most frequent flexure' (dấu co duỗi da), không dự báo biến cố hay tuổi thọ."
+            "Galton (1892): nếp gấp lòng bàn tay là dấu vết co duỗi da lặp đi lặp lại, không dự báo biến cố hay tuổi thọ."
         ),
         "source_refs": [
             "Cheiro's Language of the Hand (1894/1900) — archive.org/cheiroslanguageo00hamo",

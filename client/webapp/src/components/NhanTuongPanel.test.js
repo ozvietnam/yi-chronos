@@ -896,7 +896,7 @@ describe("NhanTuongPanel", () => {
     expect(thanhAmDrawer.open).toBe(false);
     expect(thanhAmDrawer.textContent).toContain("Bản đồ Thanh × Âm");
     const submitBtn = host.querySelector('button[type="submit"].nt-btn-primary');
-    expect(submitBtn.textContent.trim()).toBe("Phân tích: Hình < Khí < Thần < Tâm");
+    expect(submitBtn.textContent.trim()).toBe("Phân tích theo thứ tự: Hình → Khí → Thần → Tâm");
   });
 
   it("hiện ThuocTuSoi4NacCard kèm Hình ảnh dễ liên tưởng ngay cả khi chưa đính kèm lá số (provided: false)", async () => {

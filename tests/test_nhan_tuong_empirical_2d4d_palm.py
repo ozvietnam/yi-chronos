@@ -41,3 +41,18 @@ def test_synthetic_palm_audits_emit_guards_with_zero_leaks():
     assert audits["right_calibrated_band"]["warning_count"] == 0
     assert audits["outlier_ratio"]["warning_count"] == 2
     assert audits["outlier_ratio"]["ratio"] == 1.286
+
+
+def test_palm_channel_user_copy_has_no_english_parentheses():
+    from engine.nhan_tuong.palm_channel import analyze_palm
+    from engine.nhan_tuong.schemas import PalmInput
+
+    out = analyze_palm(PalmInput())
+    blob = " ".join(
+        [
+            *(v["symbol_vi"] for v in out["principal_lines"].values()),
+            out["empirical_disclaimer_vi"],
+        ]
+    )
+    for forbidden in ("Line of Heart", "Line of Head", "Line of Life", "lines of most frequent flexure", "Cheiro"):
+        assert forbidden not in blob, f"Còn cụm tiếng Anh ở lời hiển thị bàn tay: {forbidden}"
