@@ -129,7 +129,7 @@ def _load_matching_wave_rules(question: str, school: str, limit: int) -> list[di
 
         rules = load_wave_rules(school=school, nguyen_van_only=True)
     except Exception as exc:
-        logger.debug("strata12_grounding: không tải được corpus_waves cho %s: %s", school, exc)
+        logger.debug("strata12_grounding: không tải được corpus_waves cho %s: %s", school, type(exc).__name__)
         return []
     q_tokens = {
         tok
