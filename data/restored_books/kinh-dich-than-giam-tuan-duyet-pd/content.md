@@ -14,7 +14,7 @@ Trong lịch sử tư tưởng triết học Hán đại, **Thân Giám** do **T
 | **Toàn tập Đề Yếu + 5 Quyển** | **27.930 ký tự** (27.931 gồm ký tự xuống dòng cuối) | **12.009 ký tự** | 922 dòng · 25.206 chữ Hán (25.135 thông dụng · 46 A · 25 B) | **14 ô khuyết chữ** (chính văn 3 ô) · 0 khu dùng riêng |
 | **Đề Yếu Tứ Khố** (Càn Long 42) | **443 ký tự** | **428 ký tự** | 4 dòng · 412 chữ Hán (409 thông dụng · 2 A · 1 B) | 0 ô khuyết · đính chính 2 chữ *thực/định* và *trị/thành* |
 | **Khối 5 Quyển Nội Dung** | **27.486 ký tự** | **11.580 ký tự** | 918 dòng · 24.794 chữ Hán (24.726 thông dụng · 44 A · 24 B) | **14 ô khuyết chữ** (chính văn 3 ô) |
-| **Quyển 1** (*Chính Thể đệ nhất*) | **6.364 ký tự** | **3.125 ký tự** | 228 dòng · 5.700 chữ Hán | 3 ô khuyết (*Vịnh ca □ vũ*, *Mậu □*, chú *Biện ngũ bách*) |
+| **Quyển 1** (*Chính Thể đệ nhất*) | **6.364 ký tự** | **3.125 ký tự** | 228 dòng · 5.700 chữ Hán | 3 vị trí (húy tự *Huyền* ở *Vịnh ca Huyền vũ*, 2 ô khuyết cổ ở *Cổ Mậu □* & chú *Tiên ngũ bách*) |
 | **Quyển 2** (*Thời Sự đệ nhị*) | **7.394 ký tự** | **2.734 ký tự** | 239 dòng · 6.699 chữ Hán | 1 ô khuyết (chữ *Dâm* trong chú *Hoang dâm việt chế*) |
 | **Quyển 3** (*Tục Hiềm đệ tam*) | **3.523 ký tự** | **1.402 ký tự** | 114 dòng · 3.190 chữ Hán | 1 ô khuyết (chữ *Quỷ* trong chú *Quỷ thần kỳ*) |
 | **Quyển 4** (*Tạp Ngôn Thượng đệ tứ*) | **6.460 ký tự** | **1.960 ký tự** | 203 dòng · 5.854 chữ Hán | 8 ô khuyết (*Quỷ* 1, *Dâm* 1, *Huyễn* 4, *Huyền* 2) |
