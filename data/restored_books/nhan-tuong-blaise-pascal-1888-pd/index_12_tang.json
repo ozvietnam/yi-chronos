@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-blaise-pascal-1888-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ The Thoughts of Blaise Pascal (1888) về giới hạn cảm quan, phẩm giá từ tư duy, hiệu ứng hào quang gắn địa vị lên nét mặt và lời nói giản dị chân thật.",
+  "monographs": [
+    {
+      "slug": "pascal-01-gioi-han-giac-quan",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Giới hạn giác quan khi ánh sáng gắt, tiếng ồn lớn hoặc quá gần",
+      "title_zh": "Thoughts — Two Extremes",
+      "primary_source_url": "https://archive.org/details/thoughtsofblaise00pasc",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Too much noise deafens us, excess of light blinds us, too great distance or nearness equally interfere with our vision",
+      "summary_vi": "Pascal mô tả cực kỳ chính xác lý do ảnh chụp cận mặt (méo khoảng cách gần), đèn gắt hay phòng ồn làm sai lệch hoàn toàn Khí sắc và âm giọng — nhắc người dùng luôn đặt mọi phép đo vào điều kiện ánh sáng và khoảng cách vừa phải.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học phạm vi công cộng (Blaise Pascal, bản dịch C. Kegan Paul, New York 1888, Internet Archive). Chỉ dùng để nhận diện giới hạn cảm quan, chống hiệu ứng hào quang và nuôi sự tỉnh táo khi quan sát — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Mọi thông số đo tạm chỉ mang tính tự tham khảo khi điều kiện chụp đủ sáng và vừa tầm.",
+      "author_context": {
+        "era_vi": "Pháp thế kỷ XVII (bản dịch tiếng Anh C. Kegan Paul, New York, 1888 · Internet Archive)",
+        "authors_vi": "Blaise Pascal (The Thoughts of Blaise Pascal — Pensées)",
+        "foundational_axioms_vi": "Cảm quan con người bị giới hạn bởi ánh sáng quá gắt, tiếng quá ồn và khoảng cách quá gần; trí tưởng tượng dễ phủ hào quang địa vị lên nét mặt nên mọi nhận xét đều phải giữ độ khiêm tốn thực chứng.",
+        "polemical_target_vi": "Ảo giác hào quang từ vẻ bề ngoài, lời hoa mỹ khoa trương và sự tự tin thái quá vào ấn tượng đầu tiên."
+      }
+    },
+    {
+      "slug": "pascal-02-pham-gia-tu-tu-duy",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Phẩm giá con người nằm ở sự điều tiết tâm trí chứ không ở hình khối",
+      "title_zh": "Thoughts — A Thinking Reed",
+      "primary_source_url": "https://archive.org/details/thoughtsofblaise00pasc",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Not from space must I seek my dignity, but from the ruling of my thought",
+      "summary_vi": "Bằng ẩn dụ cây sậy biết tư duy, Pascal khẳng định giá trị con người không do kích thước hay vóc dáng ngoài đời quyết định, mà nằm ở cách điều khiển suy nghĩ và hành vi hằng ngày — củng cố trực tiếp tầng Thần cốt và Tâm & Ngôn hành.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học phạm vi công cộng (Blaise Pascal, bản dịch C. Kegan Paul, New York 1888, Internet Archive). Chỉ dùng để nhận diện giới hạn cảm quan, chống hiệu ứng hào quang và nuôi sự tỉnh táo khi quan sát — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tuyệt đối không chấm điểm đẹp – xấu hay suy diễn giá trị sống từ nét mặt tĩnh.",
+      "author_context": {
+        "era_vi": "Pháp thế kỷ XVII (bản dịch tiếng Anh C. Kegan Paul, New York, 1888 · Internet Archive)",
+        "authors_vi": "Blaise Pascal (The Thoughts of Blaise Pascal — Pensées)",
+        "foundational_axioms_vi": "Cảm quan con người bị giới hạn bởi ánh sáng quá gắt, tiếng quá ồn và khoảng cách quá gần; trí tưởng tượng dễ phủ hào quang địa vị lên nét mặt nên mọi nhận xét đều phải giữ độ khiêm tốn thực chứng.",
+        "polemical_target_vi": "Ảo giác hào quang từ vẻ bề ngoài, lời hoa mỹ khoa trương và sự tự tin thái quá vào ấn tượng đầu tiên."
+      }
+    },
+    {
+      "slug": "pascal-03-tri-tuong-tuong-ban-danh-tieng",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Trí tưởng tượng dễ phủ hào quang lên ấn tượng ban đầu",
+      "title_zh": "Thoughts — Deceptive Powers of the Imagination",
+      "primary_source_url": "https://archive.org/details/thoughtsofblaise00pasc",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "imagination dispenses reputation, assigns respect and veneration to persons, works, laws, and the great",
+      "summary_vi": "Gặp lại 眾惡之必察焉 của Luận Ngữ · Vệ Linh Công (#65), Pascal cảnh báo trí tưởng tượng rất giỏi gán danh tiếng và sự nể phục chỉ từ vài tín hiệu vỏ bọc — biến ấn tượng chủ quan thành định kiến bền dai.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học phạm vi công cộng (Blaise Pascal, bản dịch C. Kegan Paul, New York 1888, Internet Archive). Chỉ dùng để nhận diện giới hạn cảm quan, chống hiệu ứng hào quang và nuôi sự tỉnh táo khi quan sát — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Khen chê lan truyền trên mạng không phải là bằng chứng về năng lực hay nhân phẩm.",
+      "author_context": {
+        "era_vi": "Pháp thế kỷ XVII (bản dịch tiếng Anh C. Kegan Paul, New York, 1888 · Internet Archive)",
+        "authors_vi": "Blaise Pascal (The Thoughts of Blaise Pascal — Pensées)",
+        "foundational_axioms_vi": "Cảm quan con người bị giới hạn bởi ánh sáng quá gắt, tiếng quá ồn và khoảng cách quá gần; trí tưởng tượng dễ phủ hào quang địa vị lên nét mặt nên mọi nhận xét đều phải giữ độ khiêm tốn thực chứng.",
+        "polemical_target_vi": "Ảo giác hào quang từ vẻ bề ngoài, lời hoa mỹ khoa trương và sự tự tin thái quá vào ấn tượng đầu tiên."
+      }
+    },
+    {
+      "slug": "pascal-04-nham-lan-dia-vi-voi-net-mat",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Chúng ta hay nhầm bối cảnh quyền uy với chính gương mặt con người",
+      "title_zh": "Thoughts — Deceptive Powers (Habit & Countenance)",
+      "primary_source_url": "https://archive.org/details/thoughtsofblaise00pasc",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "causes their countenance, when now and then seen alone, and without these accompaniments, to impress respect and terror on their subjects",
+      "summary_vi": "Đoạn phân tích sắc bén của Pascal về hiệu ứng hào quang: quen thấy người quyền cao đi cùng trang phục và tùy tùng khiến ta tưởng nét mặt riêng của họ mang sẵn uy quyền bẩm sinh — bài học giải ảo hoàn hảo trước mọi lời phán tướng sang hèn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học phạm vi công cộng (Blaise Pascal, bản dịch C. Kegan Paul, New York 1888, Internet Archive). Chỉ dùng để nhận diện giới hạn cảm quan, chống hiệu ứng hào quang và nuôi sự tỉnh táo khi quan sát — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Mọi lời gắn nhãn 'mặt sang – mặt hèn' đều thiếu cơ sở khoa học và bị loại bỏ hoàn toàn.",
+      "author_context": {
+        "era_vi": "Pháp thế kỷ XVII (bản dịch tiếng Anh C. Kegan Paul, New York, 1888 · Internet Archive)",
+        "authors_vi": "Blaise Pascal (The Thoughts of Blaise Pascal — Pensées)",
+        "foundational_axioms_vi": "Cảm quan con người bị giới hạn bởi ánh sáng quá gắt, tiếng quá ồn và khoảng cách quá gần; trí tưởng tượng dễ phủ hào quang địa vị lên nét mặt nên mọi nhận xét đều phải giữ độ khiêm tốn thực chứng.",
+        "polemical_target_vi": "Ảo giác hào quang từ vẻ bề ngoài, lời hoa mỹ khoa trương và sự tự tin thái quá vào ấn tượng đầu tiên."
+      }
+    },
+    {
+      "slug": "pascal-05-hung-bien-that-khong-khoe-khoang",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Lời nói thật hay thì chẳng cần phô trương hoa mỹ",
+      "title_zh": "Thoughts — Mathematics, Tact",
+      "primary_source_url": "https://archive.org/details/thoughtsofblaise00pasc",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "True eloquence makes light of eloquence",
+      "summary_vi": "Song hành trọn vẹn với 不以言擧人 của Luận Ngữ · Vệ Linh Công (#65) và trục Âm chủ liễm (音主斂): cách nói chân thành, sáng rõ và vừa đủ thuyết phục bằng sự thật chứ không bằng những thủ thuật nhấn giọng cầu kỳ.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học phạm vi công cộng (Blaise Pascal, bản dịch C. Kegan Paul, New York 1888, Internet Archive). Chỉ dùng để nhận diện giới hạn cảm quan, chống hiệu ứng hào quang và nuôi sự tỉnh táo khi quan sát — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Người nói vấp hoặc giọng địa phương mộc mạc hoàn toàn có thể đưa ra lập luận vững nhất.",
+      "author_context": {
+        "era_vi": "Pháp thế kỷ XVII (bản dịch tiếng Anh C. Kegan Paul, New York, 1888 · Internet Archive)",
+        "authors_vi": "Blaise Pascal (The Thoughts of Blaise Pascal — Pensées)",
+        "foundational_axioms_vi": "Cảm quan con người bị giới hạn bởi ánh sáng quá gắt, tiếng quá ồn và khoảng cách quá gần; trí tưởng tượng dễ phủ hào quang địa vị lên nét mặt nên mọi nhận xét đều phải giữ độ khiêm tốn thực chứng.",
+        "polemical_target_vi": "Ảo giác hào quang từ vẻ bề ngoài, lời hoa mỹ khoa trương và sự tự tin thái quá vào ấn tượng đầu tiên."
+      }
+    },
+    {
+      "slug": "pascal-06-su-nhay-cam-ngoai-quy-tac-cung",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Giữ khoảng tinh tế giữa lý trí lạnh và cảm nhận con người",
+      "title_zh": "Thoughts — Heart & Reason",
+      "primary_source_url": "https://archive.org/details/thoughtsofblaise00pasc",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "The heart has its reasons, which reason knows not, as we feel in a thousand instances",
+      "summary_vi": "Câu nói nổi tiếng nhất của Pascal khép lại cặp 33 (66/66 ấn phẩm): máy móc và bảng quy tắc cứng nhắc không bao giờ đo trọn được chiều sâu cảm xúc con người. Chỉ sự lắng nghe ấm áp đi cùng Tâm & Ngôn hành mới giữ được tính công tâm và nhân hậu.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học phạm vi công cộng (Blaise Pascal, bản dịch C. Kegan Paul, New York 1888, Internet Archive). Chỉ dùng để nhận diện giới hạn cảm quan, chống hiệu ứng hào quang và nuôi sự tỉnh táo khi quan sát — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu văn hóa phục vụ tự phản tư; không dùng để chẩn đoán y khoa hay đoán số phận.",
+      "author_context": {
+        "era_vi": "Pháp thế kỷ XVII (bản dịch tiếng Anh C. Kegan Paul, New York, 1888 · Internet Archive)",
+        "authors_vi": "Blaise Pascal (The Thoughts of Blaise Pascal — Pensées)",
+        "foundational_axioms_vi": "Cảm quan con người bị giới hạn bởi ánh sáng quá gắt, tiếng quá ồn và khoảng cách quá gần; trí tưởng tượng dễ phủ hào quang địa vị lên nét mặt nên mọi nhận xét đều phải giữ độ khiêm tốn thực chứng.",
+        "polemical_target_vi": "Ảo giác hào quang từ vẻ bề ngoài, lời hoa mỹ khoa trương và sự tự tin thái quá vào ấn tượng đầu tiên."
+      }
+    }
+  ]
+}

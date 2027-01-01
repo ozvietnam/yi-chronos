@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-samuel-smiles-1872-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Character (Samuel Smiles, 1872) về sự biến đổi không ngừng của tính cách, tự chủ, thiện chí chủ động và hành vi đẹp hơn hình thức tĩnh.",
+  "monographs": [
+    {
+      "slug": "smiles-01-tinh-cach-luon-chuyen-hoa",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Tính cách và thần thái luôn chuyển động chứ không cố định",
+      "title_zh": "Character — Ch. I",
+      "primary_source_url": "https://archive.org/details/character00smil",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "character is undergoing constant change, for better or for worse",
+      "summary_vi": "Samuel Smiles bác bỏ thẳng quan niệm định mệnh bất biến: từng thói quen suy nghĩ, lời nói và cách phản ứng đang liên tục nâng đỡ hoặc làm mỏi mòn Khí sắc và nhân cách — đúng tinh thần Mệnh là động từ.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu giáo dục văn hóa phạm vi công cộng (Samuel Smiles, Harper & Brothers, 1872, Internet Archive). Chỉ dùng để tự quán sát nếp tự chủ, thái độ hòa nhã chủ động và sự chuyển hóa thói quen — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Không bao giờ dùng bất kỳ dấu hiệu tĩnh nào làm nhãn dán cố định suốt đời.",
+      "author_context": {
+        "era_vi": "Anh thế kỷ XIX (bản in New York, Harper & Brothers, 1872 · Internet Archive)",
+        "authors_vi": "Samuel Smiles (Character — Self-Control, Temper, Manner)",
+        "foundational_axioms_vi": "Tính cách và thần thái không hề bất biến mà thay đổi không ngừng theo thói quen mỗi ngày; một hành vi đẹp quý hơn mọi đường nét hình thức tĩnh.",
+        "polemical_target_vi": "Quan niệm định mệnh cố định và thói trau chuốt vẻ ngoài tách rời sự tự chủ và thiện chí."
+      }
+    },
+    {
+      "slug": "smiles-02-tam-tinh-quyet-dinh-gia-tri",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Thiếu đi sự điềm đạm thì tài năng lớn cũng giảm giá trị",
+      "title_zh": "Character — Ch. I (Temper)",
+      "primary_source_url": "https://archive.org/details/character00smil",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "without this apparently minor gift of temper, the most splendid endowments may be comparatively valueless",
+      "summary_vi": "Điểm nối chặt với 外重者內拙 của Trang Tử · Đạt Sinh (#67): sự nóng nảy kéo dài khiến người giỏi cũng mất sự điềm tĩnh trong lời nói và nét mặt — ngược lại, Âm chủ liễm (音主斂) bảo vệ mọi năng lực thật.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu giáo dục văn hóa phạm vi công cộng (Samuel Smiles, Harper & Brothers, 1872, Internet Archive). Chỉ dùng để tự quán sát nếp tự chủ, thái độ hòa nhã chủ động và sự chuyển hóa thói quen — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Đôi lúc bực bội vì quá tải là phản ứng người thường, không phải khuyết tật cố định.",
+      "author_context": {
+        "era_vi": "Anh thế kỷ XIX (bản in New York, Harper & Brothers, 1872 · Internet Archive)",
+        "authors_vi": "Samuel Smiles (Character — Self-Control, Temper, Manner)",
+        "foundational_axioms_vi": "Tính cách và thần thái không hề bất biến mà thay đổi không ngừng theo thói quen mỗi ngày; một hành vi đẹp quý hơn mọi đường nét hình thức tĩnh.",
+        "polemical_target_vi": "Quan niệm định mệnh cố định và thói trau chuốt vẻ ngoài tách rời sự tự chủ và thiện chí."
+      }
+    },
+    {
+      "slug": "smiles-03-tu-chu-la-tu-do-that",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Làm chủ bản thân là nền tự do vững vàng nhất",
+      "title_zh": "Character — Ch. VI (Self-Control)",
+      "primary_source_url": "https://archive.org/details/character00smil",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "The government of one's self is the only true freedom for the individual",
+      "summary_vi": "Mở đầu chương Self-Control, Smiles trích lời Frederick Perthes để nhắc lại đúng bài học con gà gỗ của Trang Tử · Đạt Sinh (#67): tự do lớn nhất không phải buông thả theo cơn bốc đồng mà là làm chủ được ánh mắt, lời nói và Thần cốt.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu giáo dục văn hóa phạm vi công cộng (Samuel Smiles, Harper & Brothers, 1872, Internet Archive). Chỉ dùng để tự quán sát nếp tự chủ, thái độ hòa nhã chủ động và sự chuyển hóa thói quen — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tự chủ luôn đi cùng sự nghỉ ngơi đầy đủ chứ không ép mình chịu đựng quá sức.",
+      "author_context": {
+        "era_vi": "Anh thế kỷ XIX (bản in New York, Harper & Brothers, 1872 · Internet Archive)",
+        "authors_vi": "Samuel Smiles (Character — Self-Control, Temper, Manner)",
+        "foundational_axioms_vi": "Tính cách và thần thái không hề bất biến mà thay đổi không ngừng theo thói quen mỗi ngày; một hành vi đẹp quý hơn mọi đường nét hình thức tĩnh.",
+        "polemical_target_vi": "Quan niệm định mệnh cố định và thói trau chuốt vẻ ngoài tách rời sự tự chủ và thiện chí."
+      }
+    },
+    {
+      "slug": "smiles-04-nong-nay-khong-phai-manh-me",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Nhiệt huyết mạnh vẫn đi cùng sự dịu dàng bình tĩnh",
+      "title_zh": "Character — Ch. VI (Strong Temper)",
+      "primary_source_url": "https://archive.org/details/character00smil",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "A strong temper is not necessarily a bad temper",
+      "summary_vi": "Một câu phân biệt rất tinh tế: cá tính mạnh và cảm xúc sâu không hề xấu — điều tạo nên Tình thái đáng tin nằm ở khả năng hoãn cuộc tranh luận nóng lại tới sáng hôm sau thay vì bùng nổ ngay lúc mệt mỏi.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu giáo dục văn hóa phạm vi công cộng (Samuel Smiles, Harper & Brothers, 1872, Internet Archive). Chỉ dùng để tự quán sát nếp tự chủ, thái độ hòa nhã chủ động và sự chuyển hóa thói quen — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Không quy chụp người nói thẳng hay giọng vang là người nóng nảy hay khó gần.",
+      "author_context": {
+        "era_vi": "Anh thế kỷ XIX (bản in New York, Harper & Brothers, 1872 · Internet Archive)",
+        "authors_vi": "Samuel Smiles (Character — Self-Control, Temper, Manner)",
+        "foundational_axioms_vi": "Tính cách và thần thái không hề bất biến mà thay đổi không ngừng theo thói quen mỗi ngày; một hành vi đẹp quý hơn mọi đường nét hình thức tĩnh.",
+        "polemical_target_vi": "Quan niệm định mệnh cố định và thói trau chuốt vẻ ngoài tách rời sự tự chủ và thiện chí."
+      }
+    },
+    {
+      "slug": "smiles-05-thien-chi-chu-dong",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Lòng thiện chí là trạng thái chủ động chứ không phải yếu mềm",
+      "title_zh": "Character — Ch. VIII (Temper)",
+      "primary_source_url": "https://archive.org/details/character00smil",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "In its best form, it is not a merely passive but an active condition of being",
+      "summary_vi": "Sự hòa nhã chân chính không phải cam chịu im lặng mà là sức mạnh chủ động giữ cho không khí quanh mình dễ thở — giúp cả mình lẫn người đối diện thả lỏng cơ mặt và trao đổi cởi mở hơn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu giáo dục văn hóa phạm vi công cộng (Samuel Smiles, Harper & Brothers, 1872, Internet Archive). Chỉ dùng để tự quán sát nếp tự chủ, thái độ hòa nhã chủ động và sự chuyển hóa thói quen — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Lòng tử tế vẫn cần ranh giới lành mạnh và sự trung thực với chính mình.",
+      "author_context": {
+        "era_vi": "Anh thế kỷ XIX (bản in New York, Harper & Brothers, 1872 · Internet Archive)",
+        "authors_vi": "Samuel Smiles (Character — Self-Control, Temper, Manner)",
+        "foundational_axioms_vi": "Tính cách và thần thái không hề bất biến mà thay đổi không ngừng theo thói quen mỗi ngày; một hành vi đẹp quý hơn mọi đường nét hình thức tĩnh.",
+        "polemical_target_vi": "Quan niệm định mệnh cố định và thói trau chuốt vẻ ngoài tách rời sự tự chủ và thiện chí."
+      }
+    },
+    {
+      "slug": "smiles-06-hanh-vi-dep-hon-hinh-thuc",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Hành vi đẹp quý hơn mọi đường nét hình thức tĩnh",
+      "title_zh": "Character — Ch. IX (Manner — Art)",
+      "primary_source_url": "https://archive.org/details/character00smil",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "A beautiful behavior is better than a beautiful form; it gives a higher pleasure than statues and pictures",
+      "summary_vi": "Câu dẫn từ Emerson đặt ngay đầu chương Manner khép hoàn mỹ cặp 34 (68/68 ấn phẩm): tượng đẹp và ảnh tĩnh dù cân đối đến mấy cũng không sánh được với một cách ứng xử ấm áp, tôn trọng và chân thành — chuẩn mực tối thượng Tâm & Ngôn hành.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu giáo dục văn hóa phạm vi công cộng (Samuel Smiles, Harper & Brothers, 1872, Internet Archive). Chỉ dùng để tự quán sát nếp tự chủ, thái độ hòa nhã chủ động và sự chuyển hóa thói quen — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu giáo dục văn hóa phục vụ tự phản tư; không thay chẩn đoán y khoa hay đoán vận.",
+      "author_context": {
+        "era_vi": "Anh thế kỷ XIX (bản in New York, Harper & Brothers, 1872 · Internet Archive)",
+        "authors_vi": "Samuel Smiles (Character — Self-Control, Temper, Manner)",
+        "foundational_axioms_vi": "Tính cách và thần thái không hề bất biến mà thay đổi không ngừng theo thói quen mỗi ngày; một hành vi đẹp quý hơn mọi đường nét hình thức tĩnh.",
+        "polemical_target_vi": "Quan niệm định mệnh cố định và thói trau chuốt vẻ ngoài tách rời sự tự chủ và thiện chí."
+      }
+    }
+  ]
+}

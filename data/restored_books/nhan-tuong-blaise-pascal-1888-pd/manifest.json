@@ -1,0 +1,21 @@
+{
+  "book_id": "nhan-tuong-blaise-pascal-1888-pd",
+  "title_vi": "Blaise Pascal · Suy Tưởng & Giải Ảo",
+  "title_orig": "The Thoughts of Blaise Pascal (1888)",
+  "author": "Blaise Pascal (dịch C. Kegan Paul, 1888 · Song ngữ Anh–Việt)",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "en",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-blaise-pascal-1888-v1.0.pdf",
+  "sources_http_200": [
+    "https://archive.org/details/thoughtsofblaise00pasc"
+  ],
+  "monograph_count": 6,
+  "total_pages": 8,
+  "pdf_pages": 8,
+  "pdf_bytes": 352768,
+  "chars": 5872
+}
