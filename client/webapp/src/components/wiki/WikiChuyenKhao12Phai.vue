@@ -258,17 +258,26 @@ const projectionRows = computed(() => {
   }));
 });
 
+function asPlainObj(data) {
+  return data && typeof data === "object" && !Array.isArray(data) ? data : null;
+}
+
 async function loadOverview() {
   loading.value = true;
   error.value = "";
   try {
     const r = await fetch("/api/wiki-12-tang/overview");
     if (!r.ok) throw new Error(`Máy chủ trả mã ${r.status}`);
-    overview.value = await r.json();
-    const first = overview.value.monographs?.[0];
-    if (first) await openMonograph(first.slug);
+    let raw = null;
+    try { raw = await r.json(); } catch { raw = null; }
+    const data = asPlainObj(raw);
+    if (!data) throw new Error("Dữ liệu tổng quan chuyên khảo không hợp lệ.");
+    const monographs = Array.isArray(data.monographs) ? data.monographs : [];
+    overview.value = { ...data, monographs };
+    const first = monographs[0];
+    if (first?.slug) await openMonograph(first.slug);
   } catch (e) {
-    error.value = `Chưa tải được chuyên khảo 12 phái: ${e.message || e}`;
+    error.value = `Chưa tải được chuyên khảo 12 phái: ${e?.message || e}`;
   } finally {
     loading.value = false;
   }
@@ -277,24 +286,31 @@ async function loadOverview() {
 async function openMonograph(slug) {
   const seq = ++detailReqSeq;
   pdfReqSeq += 1;
+  simReqSeq += 1;
   selectedSlug.value = slug;
   loadingDetail.value = true;
+  error.value = "";
   simResult.value = null;
+  simLoading.value = false;
   activeScenarioId.value = "";
   exportingPdf.value = false;
   pdfError.value = "";
   pdfSuccess.value = "";
   try {
     const r = await fetch(`/api/wiki-12-tang/monographs/${encodeURIComponent(slug)}`);
-    if (!r.ok) throw new Error(`Máy chủ trả mã ${r.status}`);
-    const data = await r.json();
     if (seq !== detailReqSeq) return;
+    if (!r.ok) throw new Error(`Máy chủ trả mã ${r.status}`);
+    let raw = null;
+    try { raw = await r.json(); } catch { raw = null; }
+    const data = asPlainObj(raw);
+    if (seq !== detailReqSeq) return;
+    if (!data) throw new Error("Dữ liệu chi tiết chuyên khảo không hợp lệ.");
     detail.value = data;
-    const firstSc = detail.value?.demo_scenarios?.[0];
-    if (firstSc) await runScenario(firstSc);
+    const scenarios = Array.isArray(detail.value.demo_scenarios) ? detail.value.demo_scenarios : [];
+    if (scenarios[0]) await runScenario(scenarios[0]);
   } catch (e) {
     if (seq !== detailReqSeq) return;
-    error.value = `Chưa mở được chi tiết chuyên khảo: ${e.message || e}`;
+    error.value = `Chưa mở được chi tiết chuyên khảo: ${e?.message || e}`;
     detail.value = null;
   } finally {
     if (seq === detailReqSeq) loadingDetail.value = false;
@@ -312,13 +328,17 @@ async function runScenario(sc) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ school: detail.value.school, facts: sc.facts || {} }),
     });
-    if (!r.ok) throw new Error(`Máy chủ trả mã ${r.status}`);
-    const data = await r.json();
     if (seq !== simReqSeq) return;
+    if (!r.ok) throw new Error(`Máy chủ trả mã ${r.status}`);
+    let raw = null;
+    try { raw = await r.json(); } catch { raw = null; }
+    const data = asPlainObj(raw);
+    if (seq !== simReqSeq) return;
+    if (!data) throw new Error("Dữ liệu mô phỏng không hợp lệ.");
     simResult.value = data;
   } catch (e) {
     if (seq !== simReqSeq) return;
-    simResult.value = { tier: "TIER_3_SILENCE", silence_reason: String(e.message || e), tier1_cards: [], retired_atom_ids: [] };
+    simResult.value = { tier: "TIER_3_SILENCE", silence_reason: String(e?.message || e), tier1_cards: [], retired_atom_ids: [] };
   } finally {
     if (seq === simReqSeq) simLoading.value = false;
   }

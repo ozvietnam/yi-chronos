@@ -155,28 +155,37 @@ const groupedBooks = computed(() => {
 
 const visibleBookCount = computed(() => filteredBooks.value.length);
 
+let bookReqSeq = 0;
+let searchReqSeq = 0;
+
+function asPlainObj(data) {
+  return data && typeof data === "object" && !Array.isArray(data) ? data : null;
+}
+
 async function loadList() {
   loadingList.value = true;
   errorList.value = "";
   try {
     const r = await fetch("/api/library/restored-books/list", libFetchOpts());
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
-    const d = await r.json();
-    books.value = d.books || [];
-    categories.value = d.categories || {};
+    const d = asPlainObj(await r.json().catch(() => null));
+    if (!d) throw new Error("Dữ liệu danh mục sách không hợp lệ.");
+    books.value = Array.isArray(d.books) ? d.books : [];
+    categories.value = d.categories && typeof d.categories === "object" && !Array.isArray(d.categories) ? d.categories : {};
     stats.value = {
-      total_books: d.total_books,
-      total_pages: d.total_pages,
-      total_chars: d.total_chars,
+      total_books: Number(d.total_books) || 0,
+      total_pages: Number(d.total_pages) || 0,
+      total_chars: Number(d.total_chars) || 0,
     };
   } catch (e) {
-    errorList.value = String(e.message || e);
+    errorList.value = String(e?.message || e);
   } finally {
     loadingList.value = false;
   }
 }
 
 async function openBook(bid) {
+  const seq = ++bookReqSeq;
   selectedBookId.value = bid;
   bookContent.value = null;
   errorContent.value = "";
@@ -187,33 +196,48 @@ async function openBook(bid) {
   }
   try {
     const r = await fetch(`/api/library/restored-books/${encodeURIComponent(bid)}/content`, libFetchOpts());
+    if (seq !== bookReqSeq) return;
     if (r.status === 403) throw new Error("Sách này thuộc kho nội bộ — chỉ đọc toàn văn khi có quyền quản trị.");
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
-    const d = await r.json();
+    const d = asPlainObj(await r.json().catch(() => null));
+    if (seq !== bookReqSeq) return;
+    if (!d) throw new Error("Dữ liệu nội dung sách không hợp lệ.");
     if (d.status !== "ok") throw new Error(d.reason || "Không mở được nội dung sách");
     bookContent.value = d;
   } catch (e) {
-    errorContent.value = String(e.message || e);
+    if (seq !== bookReqSeq) return;
+    errorContent.value = String(e?.message || e);
   } finally {
-    loadingContent.value = false;
+    if (seq === bookReqSeq) loadingContent.value = false;
   }
 }
 
 async function doSearch() {
+  const seq = ++searchReqSeq;
   const q = search.value.trim();
   if (q.length < 2) {
     searchHits.value = [];
+    searchLoading.value = false;
     return;
   }
   searchLoading.value = true;
   try {
     const r = await fetch(`/api/library/restored-books/search?q=${encodeURIComponent(q)}&max_results=30`, libFetchOpts());
-    const d = await r.json();
-    searchHits.value = d.hits || [];
+    if (seq !== searchReqSeq) return;
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    const d = asPlainObj(await r.json().catch(() => null));
+    if (seq !== searchReqSeq) return;
+    if (!d) {
+      searchHits.value = [];
+      return;
+    }
+    searchHits.value = Array.isArray(d.hits) ? d.hits : [];
   } catch (e) {
+    if (seq !== searchReqSeq) return;
+    searchHits.value = [];
     console.error(e);
   } finally {
-    searchLoading.value = false;
+    if (seq === searchReqSeq) searchLoading.value = false;
   }
 }
 
