@@ -35,6 +35,7 @@ _DROP_KEYS: frozenset[str] = frozenset({
     "book_corpus_id",
     "page_start",
     "page_end",
+    "section_id",
 })
 
 # Khóa mà giá trị chuỗi (hoặc dict lồng trực tiếp dưới nó) là khe nguồn trích dẫn.
