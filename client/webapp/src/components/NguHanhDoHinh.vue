@@ -48,7 +48,9 @@ async function load() {
   error.value = "";
   try {
     const resp = await fetch("/api/tu-vi/do-hinh-co");
-    const d = await resp.json();
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    const d = await resp.json().catch(() => null);
+    if (!d || typeof d !== "object" || Array.isArray(d)) throw new Error("Dữ liệu đồ hình không hợp lệ.");
     if (d.status !== "ok") throw new Error("API " + d.status);
     data.value = d;
   } catch (e) {

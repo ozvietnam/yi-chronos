@@ -1,0 +1,91 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { createApp, h, nextTick } from "vue";
+import { activePersonId, persons } from "../stores/profileStore.js";
+import NguHanhDoHinh from "./NguHanhDoHinh.vue";
+import SachDungToiDau from "./library/SachDungToiDau.vue";
+import GiaDaoPanel from "./GiaDaoPanel.vue";
+
+let app;
+let host;
+afterEach(() => {
+  app?.unmount();
+  app = null;
+  host?.remove();
+  host = null;
+  vi.unstubAllGlobals();
+});
+
+const flush = async () => {
+  for (let i = 0; i < 8; i += 1) {
+    await new Promise((r) => setTimeout(r, 0));
+    await nextTick();
+  }
+};
+
+describe("Đợt 312 — Chặn non-JSON / mảng JSON & race ở NguHanhDoHinh, SachDungToiDau & GiaDaoPanel", () => {
+  it("NguHanhDoHinh báo HTTP 502 và dữ liệu không hợp lệ sạch khi trả HTML / []", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => new Response("<html>Bad Gateway</html>", { status: 502 })));
+    host = document.createElement("div");
+    app = createApp({ render: () => h(NguHanhDoHinh) });
+    app.mount(host);
+    await flush();
+    expect(host.textContent).toContain("HTTP 502");
+
+    app.unmount();
+    vi.stubGlobal("fetch", vi.fn(async () => new Response("[]", { status: 200 })));
+    host = document.createElement("div");
+    app = createApp({ render: () => h(NguHanhDoHinh) });
+    app.mount(host);
+    await flush();
+    expect(host.textContent).toContain("Dữ liệu đồ hình không hợp lệ.");
+  });
+
+  it("SachDungToiDau báo lỗi sạch khi API trả HTTP 200 HTML hoặc thiếu tong/sach", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => new Response("[]", { status: 200 })));
+    host = document.createElement("div");
+    app = createApp({ render: () => h(SachDungToiDau) });
+    app.mount(host);
+    await flush();
+    expect(host.textContent).toContain("Dữ liệu danh mục sách không hợp lệ.");
+  });
+
+  it("GiaDaoPanel runLuanCon bắt HTTP 200 [] & HTTP 500 rõ ràng", async () => {
+    const prevPersons = persons.value;
+    const prevActive = activePersonId.value;
+    try {
+      persons.value = [{ id: "gd-con", person_key: "gd-con", name: "Con mẫu", gender: "nam", birth_datetime_local: "2020-05-10T08:00", timezone: "Asia/Ho_Chi_Minh" }];
+      activePersonId.value = "gd-con";
+      const fetchMock = vi.fn()
+        .mockResolvedValueOnce(new Response("[]", { status: 200 }))
+        .mockResolvedValueOnce(new Response("<html>Err</html>", { status: 500 }));
+      vi.stubGlobal("fetch", fetchMock);
+      host = document.createElement("div");
+      document.body.appendChild(host);
+      app = createApp({ render: () => h(GiaDaoPanel) });
+      app.mount(host);
+      await flush();
+      const conBtn = [...host.querySelectorAll(".gd2-mode button")].find((b) => b.textContent?.includes("Luận lá số con"));
+      expect(conBtn).toBeTruthy();
+      conBtn.click();
+      await flush();
+      const sel = host.querySelector("select.pp-sel");
+      expect(sel).toBeTruthy();
+      sel.value = "gd-con";
+      sel.dispatchEvent(new Event("change"));
+      await flush();
+      const submit = host.querySelector(".gd2-run");
+      expect(submit).toBeTruthy();
+      expect(submit.disabled).toBe(false);
+      submit.click();
+      await flush();
+      expect(host.textContent).toContain("Dữ liệu luận con cái không hợp lệ.");
+
+      submit.click();
+      await flush();
+      expect(host.textContent).toContain("HTTP 500");
+    } finally {
+      persons.value = prevPersons;
+      activePersonId.value = prevActive;
+    }
+  });
+});
