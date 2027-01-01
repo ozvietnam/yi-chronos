@@ -306,7 +306,7 @@ const sk = computed(() => data.value?.suc_khoe_sau);
         <p>{{ monthlyData.monthly_view.summary.tong_quat }}</p>
       </header>
 
-      <article class="hp-card" style="border-left-color: var(--read-han);">
+      <article v-if="monthlyData.monthly_view.summary.loi_khuyen_chien_luoc?.length" class="hp-card" style="border-left-color: var(--read-han);">
         <h3>🎯 Chiến lược cả năm</h3>
         <ul>
           <li v-for="(s, i) in monthlyData.monthly_view.summary.loi_khuyen_chien_luoc" :key="'s'+i">{{ s }}</li>

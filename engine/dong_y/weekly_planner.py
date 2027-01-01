@@ -208,11 +208,11 @@ WEEKDAY_VN: dict[int, str] = {
 
 
 def _compute_day_pillar(year: int, month: int, day: int) -> tuple[str, str]:
-    """Tính can chi ngày từ mốc chuẩn 2026-01-01 = Bính Thân."""
+    """Tính can chi ngày từ mốc chuẩn khớp `engine.bat_tu.extract_tu_tru`: 2026-01-01 = Ất Hợi."""
     heavenly = ["Giáp", "Ất", "Bính", "Đinh", "Mậu", "Kỷ", "Canh", "Tân", "Nhâm", "Quý"]
     earthly = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"]
     delta = (datetime(year, month, day) - datetime(2026, 1, 1)).days
-    return heavenly[(2 + delta) % 10], earthly[(8 + delta) % 12]
+    return heavenly[(1 + delta) % 10], earthly[(11 + delta) % 12]
 
 
 def _level_relation(chi_el: str, dm_el: str) -> tuple[str, str]:

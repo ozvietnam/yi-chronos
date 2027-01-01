@@ -476,7 +476,7 @@ def render_monthly_view_markdown(view: dict) -> str:
     lines = [
         f"# 📅 Lịch Sức Khỏe 12 Tháng — Năm {view['current_year']}\n",
         f"**Bản mệnh (can ngày):** {view['day_master']} ({view['day_master_element']})\n",
-        f"## 🎯 Tổng quát\n{view['summary']['tong_quat']}\n",
+        f"## 🎯 Tổng quan năm\n{view['summary']['tong_quat']}\n",
         "## 📌 Chiến lược cả năm\n",
     ]
     for s in view["summary"]["loi_khuyen_chien_luoc"]:
