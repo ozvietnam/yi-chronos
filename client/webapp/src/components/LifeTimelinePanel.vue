@@ -23,11 +23,11 @@ const BODY_GLYPH = {
 };
 
 const BODY_COLOR = {
-  saturn: "#a07a5a",
-  jupiter: "#d68a4a",
-  uranus: "#4ab0c2",
-  neptune: "#4e8ba8",
-  pluto: "#c25a78"
+  saturn: "var(--astro-earth)",
+  jupiter: "var(--read-green)",
+  uranus: "var(--astro-air)",
+  neptune: "var(--astro-water)",
+  pluto: "var(--read-vermilion-text)"
 };
 
 const ASPECT_VI = {
@@ -101,7 +101,7 @@ const milestoneMarkers = computed(() => {
       ...m,
       x: ageScale.value(m.age_years),
       y: trackY,
-      color: BODY_COLOR[m.transit_body] || "#888",
+      color: BODY_COLOR[m.transit_body] || "var(--read-text-dim)",
       radius: m.importance === "major" ? 8 : m.importance === "medium" ? 5.5 : 3.5,
       glyphLane: 0,
     }))
@@ -259,14 +259,14 @@ function fmtAge(age) {
               :stroke="m.color" stroke-width="0.7" stroke-opacity="0.6" />
 
             <template v-if="m.aspect_type === 'return'">
-              <circle :cx="m.x" :cy="trackY" :r="m.radius" :fill="m.color" stroke="#fff" stroke-opacity="0.4" />
+              <circle :cx="m.x" :cy="trackY" :r="m.radius" :fill="m.color" stroke="var(--read-surface)" stroke-opacity="0.65" />
             </template>
             <template v-else-if="m.aspect_type === 'opposition'">
               <circle :cx="m.x" :cy="trackY" :r="m.radius" fill="none" :stroke="m.color" stroke-width="2" />
             </template>
             <template v-else>
               <rect :x="m.x - m.radius" :y="trackY - m.radius" :width="m.radius * 2" :height="m.radius * 2"
-                :fill="m.color" stroke="#fff" stroke-opacity="0.3" />
+                :fill="m.color" stroke="var(--read-surface)" stroke-opacity="0.55" />
             </template>
 
             <text :x="m.x" :y="m.glyphY" text-anchor="middle" class="marker-glyph"

@@ -31,11 +31,11 @@ const BODY_GLYPH = {
 };
 
 const BODY_COLOR = {
-  jupiter: "#d68a4a",
-  saturn: "#a07a5a",
-  uranus: "#4ab0c2",
-  neptune: "#4e8ba8",
-  pluto: "#c25a78"
+  jupiter: "var(--read-green)",
+  saturn: "var(--astro-earth)",
+  uranus: "var(--astro-air)",
+  neptune: "var(--astro-water)",
+  pluto: "var(--read-vermilion-text)"
 };
 
 const ASPECT_VI = {
@@ -270,13 +270,13 @@ function rowY(natalPoint) {
           aria-label="Timeline transit cuộc đời">
           <g v-for="t in yearTicks" :key="`t-${t.age}`">
             <line :x1="t.x" :y1="PAD_TOP - 4" :x2="t.x" :y2="SVG_HEIGHT - PAD_BOTTOM + 4"
-              stroke="rgba(255,255,255,0.06)" stroke-width="0.6" />
+              stroke="var(--read-border)" stroke-width="0.6" />
             <text :x="t.x" :y="SVG_HEIGHT - 8" text-anchor="middle" class="ax-tick">{{ t.age }}</text>
           </g>
 
           <g v-for="(p, idx) in visibleNatalPoints" :key="`row-${p}`">
             <line :x1="PAD_LEFT" :y1="rowY(p)" :x2="SVG_WIDTH - PAD_RIGHT" :y2="rowY(p)"
-              stroke="rgba(255,255,255,0.06)" stroke-width="0.6" />
+              stroke="var(--read-border)" stroke-width="0.6" />
             <text :x="PAD_LEFT - 8" :y="rowY(p) + 3" text-anchor="end" class="row-label">
               {{ NATAL_POINTS_VI[p] }}
             </text>
@@ -284,7 +284,7 @@ function rowY(natalPoint) {
 
           <g v-if="todayMarker">
             <line :x1="todayMarker.x" :y1="PAD_TOP" :x2="todayMarker.x" :y2="SVG_HEIGHT - PAD_BOTTOM"
-              stroke="rgba(232,201,90,0.5)" stroke-width="1" stroke-dasharray="3 3" />
+              stroke="var(--read-han)" stroke-opacity="0.7" stroke-width="1" stroke-dasharray="3 3" />
             <text :x="todayMarker.x" :y="PAD_TOP - 6" text-anchor="middle" class="today-lbl">hôm nay</text>
           </g>
 
@@ -292,7 +292,7 @@ function rowY(natalPoint) {
             <g v-for="(d, i) in dotsByRow.get(p)" :key="`d-${p}-${i}`" class="dot-g"
               :class="{ selected: selected && selected.date_utc === d.date_utc && selected.transit_body === d.transit_body }"
               @click="selected = d">
-              <circle :cx="d.x" :cy="rowY(p)" :r="d.r" :fill="d.color" stroke="#fff" stroke-opacity="0.25" />
+              <circle :cx="d.x" :cy="rowY(p)" :r="d.r" :fill="d.color" stroke="var(--read-surface)" stroke-opacity="0.55" />
               <title>{{ BODY_VI[d.transit_body] }} {{ ASPECT_VI[d.aspect_type] }} {{ NATAL_POINTS_VI[p] }} · {{ fmtAge(d.age_years) }} · {{ fmtDate(d.date_utc) }}</title>
             </g>
           </g>
