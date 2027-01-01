@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-hoai-nam-tu-thuyen-ngon-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn từ Hoài Nam Tử · Thuyên Ngôn Huấn về giữ tinh thần yên, bốn trụ ngủ–ăn–cảm xúc–vận động, không tô vẽ vỏ bọc và sự chuyên nhất.",
+  "monographs": [
+    {
+      "slug": "hq-01-giu-than-tinh-dang-tu-ngay",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Ôm giữ tinh thần trong sự tĩnh lặng thì dáng vẻ bên ngoài tự nhiên ngay ngắn",
+      "title_zh": "詮言訓 · 抱神以靜形將自正",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=淮南子/詮言訓&oldid=7904511",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "毋視毋聽，抱神以靜，形將自正。",
+      "summary_vi": "Tạm khép lại tiếng ồn và ánh mắt xao động vài phút mỗi ngày; khi tinh thần yên lại, đôi vai hạ xuống, hơi thở sâu hơn và tư thế tự trở nên đĩnh đạc không cần gượng ép.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Hoài Nam Tử · Thuyên Ngôn Huấn, zh.wikisource.org). Chỉ dùng để suy ngẫm về cách giữ thần thái bình tĩnh để tư thế tự ngay ngắn, tự vững mình trước khi hiểu người, điều tiết giấc ngủ–ăn uống–cảm xúc–vận động, không tô vẽ vẻ ngoài làm hại bên trong, giữ tâm phẳng khi hành động và sự chuyên nhất tạo phong thái vững vàng — không thay thế chẩn đoán y khoa hay đoán mệnh. Dành 3 phút nghỉ yên giữa hai ca làm việc trước khi kiểm tra lại vai và dáng ngồi.",
+      "author_context": {
+        "era_vi": "Tây Hán (Lưu An chủ biên · zh.wikisource.org, revid=7904511)",
+        "authors_vi": "Hoài Nam Tử · Thuyên Ngôn Huấn (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Ôm giữ tinh thần trong sự tĩnh lặng thì hình dáng bên ngoài tự khắc ngay ngắn; chưa tự làm chủ và hiểu rõ mình thì không thể hiểu đúng người khác; phép dưỡng thân nằm ở việc điều độ giấc ngủ, ăn uống vừa vặn, điều hòa vui–giận và cân bằng động–tĩnh; quá tô vẽ vẻ ngoài sẽ làm tổn thương bên trong và che lấp chất thật; giữ lòng phẳng lặng và định ý rõ ràng giúp làm việc theo đúng quy luật; phong thái nhất quán bắt nguồn từ tấm lòng kiên định và gắn bó.",
+        "polemical_target_vi": "Cố gồng sửa nét mặt bề ngoài mà bỏ quên giấc ngủ và sự cân bằng bên trong, phán đoán người khác khi chưa hiểu rõ mình, hấp tấp nóng vội khi làm việc và phân tán tâm sức vào quá nhiều thứ rời rạc."
+      }
+    },
+    {
+      "slug": "hq-02-tu-vung-minh-truoc-khi-hieu-nguoi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Chưa tự nắm vững và hiểu rõ bản thân thì chưa bao giờ hiểu đúng người khác",
+      "title_zh": "詮言訓 · 不得之己而能知彼",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=淮南子/詮言訓&oldid=7904511",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "不得之己而能知彼者，未之有也。",
+      "summary_vi": "Cùng chung tinh thần thực tiễn với Booker T. Washington (#238): sự tin cậy bắt đầu từ chính năng lực làm chủ nếp sống và đôi tay của bản thân trước khi bước ra đánh giá thế giới bên ngoài.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Hoài Nam Tử · Thuyên Ngôn Huấn, zh.wikisource.org). Chỉ dùng để suy ngẫm về cách giữ thần thái bình tĩnh để tư thế tự ngay ngắn, tự vững mình trước khi hiểu người, điều tiết giấc ngủ–ăn uống–cảm xúc–vận động, không tô vẽ vẻ ngoài làm hại bên trong, giữ tâm phẳng khi hành động và sự chuyên nhất tạo phong thái vững vàng — không thay thế chẩn đoán y khoa hay đoán mệnh. Khi thấy khó hiểu ai đó, tự soi trước xem hôm nay mình đang thiếu kiên nhẫn ở điểm nào.",
+      "author_context": {
+        "era_vi": "Tây Hán (Lưu An chủ biên · zh.wikisource.org, revid=7904511)",
+        "authors_vi": "Hoài Nam Tử · Thuyên Ngôn Huấn (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Ôm giữ tinh thần trong sự tĩnh lặng thì hình dáng bên ngoài tự khắc ngay ngắn; chưa tự làm chủ và hiểu rõ mình thì không thể hiểu đúng người khác; phép dưỡng thân nằm ở việc điều độ giấc ngủ, ăn uống vừa vặn, điều hòa vui–giận và cân bằng động–tĩnh; quá tô vẽ vẻ ngoài sẽ làm tổn thương bên trong và che lấp chất thật; giữ lòng phẳng lặng và định ý rõ ràng giúp làm việc theo đúng quy luật; phong thái nhất quán bắt nguồn từ tấm lòng kiên định và gắn bó.",
+        "polemical_target_vi": "Cố gồng sửa nét mặt bề ngoài mà bỏ quên giấc ngủ và sự cân bằng bên trong, phán đoán người khác khi chưa hiểu rõ mình, hấp tấp nóng vội khi làm việc và phân tán tâm sức vào quá nhiều thứ rời rạc."
+      }
+    },
+    {
+      "slug": "hq-03-dieu-tiet-ngu-an-cam-xuc-van-dong",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Nuôi dưỡng sức sống từ bốn trụ đời thường: ngủ nghỉ, ăn uống, cảm xúc và vận động",
+      "title_zh": "詮言訓 · 節寢處適飲食和喜怒",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=淮南子/詮言訓&oldid=7904511",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "凡治身養性，節寢處，適飲食，和喜怒，便動靜，使在己者得，而邪氣因而不生，",
+      "summary_vi": "Bốn lời khuyên dưỡng thần thực tế bậc nhất của cổ học Á Đông: chẳng có bí thuật huyền bí nào thay thế được giấc ngủ đúng giờ, bữa ăn vừa vặn, cảm xúc điều hòa và vận động hợp lý.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Hoài Nam Tử · Thuyên Ngôn Huấn, zh.wikisource.org). Chỉ dùng để suy ngẫm về cách giữ thần thái bình tĩnh để tư thế tự ngay ngắn, tự vững mình trước khi hiểu người, điều tiết giấc ngủ–ăn uống–cảm xúc–vận động, không tô vẽ vẻ ngoài làm hại bên trong, giữ tâm phẳng khi hành động và sự chuyên nhất tạo phong thái vững vàng — không thay thế chẩn đoán y khoa hay đoán mệnh. Đánh dấu 1 trụ còn lệch nhất trong tuần này (ngủ, ăn, cảm xúc hoặc vận động) để chỉnh trước.",
+      "author_context": {
+        "era_vi": "Tây Hán (Lưu An chủ biên · zh.wikisource.org, revid=7904511)",
+        "authors_vi": "Hoài Nam Tử · Thuyên Ngôn Huấn (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Ôm giữ tinh thần trong sự tĩnh lặng thì hình dáng bên ngoài tự khắc ngay ngắn; chưa tự làm chủ và hiểu rõ mình thì không thể hiểu đúng người khác; phép dưỡng thân nằm ở việc điều độ giấc ngủ, ăn uống vừa vặn, điều hòa vui–giận và cân bằng động–tĩnh; quá tô vẽ vẻ ngoài sẽ làm tổn thương bên trong và che lấp chất thật; giữ lòng phẳng lặng và định ý rõ ràng giúp làm việc theo đúng quy luật; phong thái nhất quán bắt nguồn từ tấm lòng kiên định và gắn bó.",
+        "polemical_target_vi": "Cố gồng sửa nét mặt bề ngoài mà bỏ quên giấc ngủ và sự cân bằng bên trong, phán đoán người khác khi chưa hiểu rõ mình, hấp tấp nóng vội khi làm việc và phân tán tâm sức vào quá nhiều thứ rời rạc."
+      }
+    },
+    {
+      "slug": "hq-04-khong-to-ve-be-ngoai-ma-hai-ben-trong",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Quá chú trọng tô vẽ vẻ ngoài chỉ làm hao tổn bên trong và che mờ chất thật",
+      "title_zh": "詮言訓 · 飾其外者傷其內",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=淮南子/詮言訓&oldid=7904511",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "飾其外者傷其內，扶其情者害其神，見其文者蔽其質，",
+      "summary_vi": "Phản biện thẳng thắn mọi cách phô trương hình thức: dành hết sức tạo vỏ bọc hào nhoáng khiến cơ thể mỏi mệt, nét mặt gượng gạo và mất đi sự mộc mạc dễ mến.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Hoài Nam Tử · Thuyên Ngôn Huấn, zh.wikisource.org). Chỉ dùng để suy ngẫm về cách giữ thần thái bình tĩnh để tư thế tự ngay ngắn, tự vững mình trước khi hiểu người, điều tiết giấc ngủ–ăn uống–cảm xúc–vận động, không tô vẽ vẻ ngoài làm hại bên trong, giữ tâm phẳng khi hành động và sự chuyên nhất tạo phong thái vững vàng — không thay thế chẩn đoán y khoa hay đoán mệnh. Ưu tiên sự sạch sẽ gọn gàng và chân thành thay vì tốn sức gây ấn tượng bề ngoài.",
+      "author_context": {
+        "era_vi": "Tây Hán (Lưu An chủ biên · zh.wikisource.org, revid=7904511)",
+        "authors_vi": "Hoài Nam Tử · Thuyên Ngôn Huấn (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Ôm giữ tinh thần trong sự tĩnh lặng thì hình dáng bên ngoài tự khắc ngay ngắn; chưa tự làm chủ và hiểu rõ mình thì không thể hiểu đúng người khác; phép dưỡng thân nằm ở việc điều độ giấc ngủ, ăn uống vừa vặn, điều hòa vui–giận và cân bằng động–tĩnh; quá tô vẽ vẻ ngoài sẽ làm tổn thương bên trong và che lấp chất thật; giữ lòng phẳng lặng và định ý rõ ràng giúp làm việc theo đúng quy luật; phong thái nhất quán bắt nguồn từ tấm lòng kiên định và gắn bó.",
+        "polemical_target_vi": "Cố gồng sửa nét mặt bề ngoài mà bỏ quên giấc ngủ và sự cân bằng bên trong, phán đoán người khác khi chưa hiểu rõ mình, hấp tấp nóng vội khi làm việc và phân tán tâm sức vào quá nhiều thứ rời rạc."
+      }
+    },
+    {
+      "slug": "hq-05-binh-tam-dinh-y-moi-ben-vung",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Giữ lòng phẳng lặng và ý định rõ ràng, hành động theo đúng lý lẽ thay vì ham thắng",
+      "title_zh": "詮言訓 · 平心定意捉得其齊",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=淮南子/詮言訓&oldid=7904511",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "平心定意，捉得其齊，行由其理，雖不必勝，得籌必多。",
+      "summary_vi": "Khi thôi bị ám ảnh phải thắng ngay bằng mọi giá, nhịp tay và giọng nói trở nên đều đặn, chính xác hơn nhiều; đó chính là nền tảng tạo nên độ tin cậy lâu dài.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Hoài Nam Tử · Thuyên Ngôn Huấn, zh.wikisource.org). Chỉ dùng để suy ngẫm về cách giữ thần thái bình tĩnh để tư thế tự ngay ngắn, tự vững mình trước khi hiểu người, điều tiết giấc ngủ–ăn uống–cảm xúc–vận động, không tô vẽ vẻ ngoài làm hại bên trong, giữ tâm phẳng khi hành động và sự chuyên nhất tạo phong thái vững vàng — không thay thế chẩn đoán y khoa hay đoán mệnh. Tập trung làm đúng quy trình từng bước thay vì lo lắng quá sớm về kết quả cuối cùng.",
+      "author_context": {
+        "era_vi": "Tây Hán (Lưu An chủ biên · zh.wikisource.org, revid=7904511)",
+        "authors_vi": "Hoài Nam Tử · Thuyên Ngôn Huấn (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Ôm giữ tinh thần trong sự tĩnh lặng thì hình dáng bên ngoài tự khắc ngay ngắn; chưa tự làm chủ và hiểu rõ mình thì không thể hiểu đúng người khác; phép dưỡng thân nằm ở việc điều độ giấc ngủ, ăn uống vừa vặn, điều hòa vui–giận và cân bằng động–tĩnh; quá tô vẽ vẻ ngoài sẽ làm tổn thương bên trong và che lấp chất thật; giữ lòng phẳng lặng và định ý rõ ràng giúp làm việc theo đúng quy luật; phong thái nhất quán bắt nguồn từ tấm lòng kiên định và gắn bó.",
+        "polemical_target_vi": "Cố gồng sửa nét mặt bề ngoài mà bỏ quên giấc ngủ và sự cân bằng bên trong, phán đoán người khác khi chưa hiểu rõ mình, hấp tấp nóng vội khi làm việc và phân tán tâm sức vào quá nhiều thứ rời rạc."
+      }
+    },
+    {
+      "slug": "hq-06-chuyen-nhat-tao-phong-thai-vung-vang",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Phong thái nhất quán ngoài đời bắt nguồn từ một tấm lòng bền bỉ và gắn bó bên trong",
+      "title_zh": "詮言訓 · 其儀一也心如結也",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=淮南子/詮言訓&oldid=7904511",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "淑人君子，其儀一也。其儀一也，心如結也。",
+      "summary_vi": "Khép lại cặp sách #119 cùng sự tự tin từ đôi tay làm việc thật (#238): vẻ điềm đạm không bao giờ rời rạc giả tạo; nó xuất hiện khi tâm trí dành trọn chú ý cho việc mình đang làm.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Hoài Nam Tử · Thuyên Ngôn Huấn, zh.wikisource.org). Chỉ dùng để suy ngẫm về cách giữ thần thái bình tĩnh để tư thế tự ngay ngắn, tự vững mình trước khi hiểu người, điều tiết giấc ngủ–ăn uống–cảm xúc–vận động, không tô vẽ vẻ ngoài làm hại bên trong, giữ tâm phẳng khi hành động và sự chuyên nhất tạo phong thái vững vàng — không thay thế chẩn đoán y khoa hay đoán mệnh. Hoàn tất trọn vẹn 1 việc nhỏ trong ngày trước khi mở thêm việc mới.",
+      "author_context": {
+        "era_vi": "Tây Hán (Lưu An chủ biên · zh.wikisource.org, revid=7904511)",
+        "authors_vi": "Hoài Nam Tử · Thuyên Ngôn Huấn (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Ôm giữ tinh thần trong sự tĩnh lặng thì hình dáng bên ngoài tự khắc ngay ngắn; chưa tự làm chủ và hiểu rõ mình thì không thể hiểu đúng người khác; phép dưỡng thân nằm ở việc điều độ giấc ngủ, ăn uống vừa vặn, điều hòa vui–giận và cân bằng động–tĩnh; quá tô vẽ vẻ ngoài sẽ làm tổn thương bên trong và che lấp chất thật; giữ lòng phẳng lặng và định ý rõ ràng giúp làm việc theo đúng quy luật; phong thái nhất quán bắt nguồn từ tấm lòng kiên định và gắn bó.",
+        "polemical_target_vi": "Cố gồng sửa nét mặt bề ngoài mà bỏ quên giấc ngủ và sự cân bằng bên trong, phán đoán người khác khi chưa hiểu rõ mình, hấp tấp nóng vội khi làm việc và phân tán tâm sức vào quá nhiều thứ rời rạc."
+      }
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-// Danh mục tường minh 236 ấn phẩm PDF cổ điển công cộng (118 Á Đông · 118 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
+// Danh mục tường minh 238 ấn phẩm PDF cổ điển công cộng (119 Á Đông · 119 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
 export const PDF_CATALOG = [
   {
     "id": "nhan-tuong-linh-khu-ngu-sac-pd",
@@ -1415,5 +1415,17 @@ export const PDF_CATALOG = [
     "tradition": "tay",
     "title": "Froebel · Giáo Dục (1887)",
     "sub": "8 tr A5 · Khai mở bản chất, hài hòa bốn mặt & học hai chiều"
+  },
+  {
+    "id": "nhan-tuong-hoai-nam-tu-thuyen-ngon-pd",
+    "tradition": "dong",
+    "title": "Hoài Nam Tử · Thuyên Ngôn Huấn",
+    "sub": "8 tr A5 · Ngủ–ăn–cảm xúc–vận động & không tô vẽ vỏ bọc"
+  },
+  {
+    "id": "nhan-tuong-washington-1904-pd",
+    "tradition": "tay",
+    "title": "Washington · Đôi Tay (1904)",
+    "sub": "8 tr A5 · Tay–trí–tâm gắn kết, phẩm giá lao động & tự trọng"
   }
 ];
