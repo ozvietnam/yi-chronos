@@ -98,6 +98,7 @@ data/
 !data/restored_books/nhan-tuong-luan-ngu-duong-hoa-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-aristotle-rhetoric-1857-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-trang-tu-nhan-gian-the-pd/index_12_tang.json
+!data/restored_books/nhan-tuong-spectator-1894-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-spinoza-ethics-1901-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-bacon-1909-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-mengzi-tan-tam-pd/index_12_tang.json
@@ -111,6 +112,7 @@ data/
 !data/restored_books/nhan-tuong-cicero-1892-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-le-ky-hoc-ky-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-quintilian-1903-pd/index_12_tang.json
+!data/restored_books/nhan-tuong-luan-ngu-ung-da-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-luan-ngu-vi-chinh-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-aristotle-1898-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-jastrow-1900-pd/index_12_tang.json
@@ -310,6 +312,7 @@ data/published/*
 !data/published/nhan-tuong-luan-ngu-shuer-v1.0.pdf
 !data/published/nhan-tuong-luan-ngu-thai-ba-v1.0.pdf
 !data/published/nhan-tuong-luan-ngu-ve-linh-cong-v1.0.pdf
+!data/published/nhan-tuong-luan-ngu-ung-da-v1.0.pdf
 !data/published/nhan-tuong-luan-ngu-vi-chinh-v1.0.pdf
 !data/published/nhan-tuong-linh-khu-ngu-sac-v1.0.pdf
 !data/published/nhan-tuong-ma-y-thai-thanh-v1.0.pdf
@@ -336,6 +339,7 @@ data/published/*
 !data/published/nhan-tuong-quintilian-1903-v1.0.pdf
 !data/published/nhan-tuong-seneca-1889-v1.0.pdf
 !data/published/nhan-tuong-sherrington-1906-v1.0.pdf
+!data/published/nhan-tuong-spectator-1894-v1.0.pdf
 !data/published/nhan-tuong-spinoza-ethics-1901-v1.0.pdf
 !data/published/nhan-tuong-thiet-quan-dao-hua-phu-v1.0.pdf
 !data/published/nhan-tuong-thoreau-walden-1882-v1.0.pdf

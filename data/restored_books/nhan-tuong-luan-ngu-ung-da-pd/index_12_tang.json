@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-luan-ngu-ung-da-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Luận Ngữ · Ung Dã 第六 (zh.wikisource.org revid=11118098) về không trút giận, bền lòng, niềm vui giản dị, văn chất bân bân, niềm vui làm việc và động tĩnh hài hòa.",
+  "monographs": [
+    {
+      "slug": "ud-01-khong-trut-gian",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Không trút cơn giận sang người khác và không lặp lại lỗi cũ",
+      "title_zh": "六之二 · 不遷怒不貳過",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=論語/雍也第六&oldid=11118098",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "不遷怒，不貳過",
+      "summary_vi": "Một bài học giữ Khí sắc sáng rõ mỗi ngày: cơn bực bội từ việc trước dễ đọng lại trên chân mày và giọng nói khi ta gặp người sau. Biết dừng cơn giận đúng chỗ giữ gương mặt dịu lại và lòng nhẹ hẳn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Luận Ngữ · Ung Dã 第六, zh.wikisource.org). Chỉ dùng để tự quán sát sự hài hòa giữa nội tâm và phong thái, tiết chế cơn giận và giữ niềm vui bền bỉ — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Dừng cơn giận không phải nén chịu âm thầm mà là thở chậm lại để xử lý đúng việc cần xử lý.",
+      "author_context": {
+        "era_vi": "Xuân Thu (thế kỷ VI–V TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Ung Dã 第六 · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Không trút giận sang người vô can, không lặp lỗi cũ; nội chất và vẻ ngoài nâng đỡ nhau; người sâu sắc biết giữ cả nhịp động linh hoạt lẫn nhịp tĩnh vững vàng.",
+        "polemical_target_vi": "Sự trau chuốt hào nhoáng rỗng ruột hoặc thô mộc thiếu tôn trọng, và thói quen để cơn nóng nhất thời làm hỏng nét mặt và quan hệ."
+      }
+    },
+    {
+      "slug": "ud-02-ben-long-nhieu-thang",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Nuôi một tấm lòng hiền hòa bền bỉ qua nhiều tháng chứ không chỉ một ngày",
+      "title_zh": "六之五 · 其心三月不違仁",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=論語/雍也第六&oldid=11118098",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "回也，其心三月不違仁。",
+      "summary_vi": "Nối liền với khái niệm Âm chủ liễm (音主斂) trong giọng nói và nếp sống: một buổi sáng dịu dàng rất dễ, nhưng giữ sự tử tế và giọng điệu đều đặn qua nhiều tháng mới tạo thành thần thái riêng khó phai.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Luận Ngữ · Ung Dã 第六, zh.wikisource.org). Chỉ dùng để tự quán sát sự hài hòa giữa nội tâm và phong thái, tiết chế cơn giận và giữ niềm vui bền bỉ — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Đừng đặt mục tiêu hoàn hảo cả năm ngay; bắt đầu từ việc giữ đều trong bảy ngày rồi nối tiếp.",
+      "author_context": {
+        "era_vi": "Xuân Thu (thế kỷ VI–V TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Ung Dã 第六 · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Không trút giận sang người vô can, không lặp lỗi cũ; nội chất và vẻ ngoài nâng đỡ nhau; người sâu sắc biết giữ cả nhịp động linh hoạt lẫn nhịp tĩnh vững vàng.",
+        "polemical_target_vi": "Sự trau chuốt hào nhoáng rỗng ruột hoặc thô mộc thiếu tôn trọng, và thói quen để cơn nóng nhất thời làm hỏng nét mặt và quan hệ."
+      }
+    },
+    {
+      "slug": "ud-03-niem-vui-trong-gian-di",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Sống thanh đạm mà không đánh mất niềm vui tự thân",
+      "title_zh": "六之九 · 不改其樂",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=論語/雍也第六&oldid=11118098",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "一簞食，一瓢飮，在陋巷，人不堪其憂，回也不改其樂。",
+      "summary_vi": "Gặp thẳng góc nhìn của Addison (#96) về niềm vui điềm tĩnh: Tình thái sáng ấm không phụ thuộc vào đồ đạc đắt tiền hay tiếng khen ồn ào, mà nảy ra từ sự an ổn khi sống vừa vặn với mình.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Luận Ngữ · Ung Dã 第六, zh.wikisource.org). Chỉ dùng để tự quán sát sự hài hòa giữa nội tâm và phong thái, tiết chế cơn giận và giữ niềm vui bền bỉ — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Câu cổ nhấn mạnh thái độ tinh thần, không cổ súy cam chịu thiếu an sinh cơ bản.",
+      "author_context": {
+        "era_vi": "Xuân Thu (thế kỷ VI–V TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Ung Dã 第六 · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Không trút giận sang người vô can, không lặp lỗi cũ; nội chất và vẻ ngoài nâng đỡ nhau; người sâu sắc biết giữ cả nhịp động linh hoạt lẫn nhịp tĩnh vững vàng.",
+        "polemical_target_vi": "Sự trau chuốt hào nhoáng rỗng ruột hoặc thô mộc thiếu tôn trọng, và thói quen để cơn nóng nhất thời làm hỏng nét mặt và quan hệ."
+      }
+    },
+    {
+      "slug": "ud-04-van-chat-hai-hoa",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Nội chất và vẻ ngoài nâng đỡ lẫn nhau tạo nên phong thái đĩnh đạc",
+      "title_zh": "六之十六 · 文質彬彬",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=論語/雍也第六&oldid=11118098",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "質勝文則野，文勝質則史。文質彬彬，然後君子。",
+      "summary_vi": "Đoạn chuẩn mực của cả truyền thống Thần cốt Đông phương: quá thô mộc dễ gây hiểu lầm, còn quá bóng bẩy lại thiếu chân thật. Đẹp nhất là bên trong vững chắc và bên ngoài gọn gàng, lịch sự vừa đủ.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Luận Ngữ · Ung Dã 第六, zh.wikisource.org). Chỉ dùng để tự quán sát sự hài hòa giữa nội tâm và phong thái, tiết chế cơn giận và giữ niềm vui bền bỉ — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Không phán xét người nói năng mộc mạc là kém sâu sắc; lắng nghe điều họ làm rồi mới hiểu.",
+      "author_context": {
+        "era_vi": "Xuân Thu (thế kỷ VI–V TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Ung Dã 第六 · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Không trút giận sang người vô can, không lặp lỗi cũ; nội chất và vẻ ngoài nâng đỡ nhau; người sâu sắc biết giữ cả nhịp động linh hoạt lẫn nhịp tĩnh vững vàng.",
+        "polemical_target_vi": "Sự trau chuốt hào nhoáng rỗng ruột hoặc thô mộc thiếu tôn trọng, và thói quen để cơn nóng nhất thời làm hỏng nét mặt và quan hệ."
+      }
+    },
+    {
+      "slug": "ud-05-biet-thich-va-vui-song",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Từ hiểu biết tiến tới yêu thích rồi mới thực sự vui trong việc mình làm",
+      "title_zh": "六之十八 · 知好樂",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=論語/雍也第六&oldid=11118098",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "知之者，不如好之者，好之者，不如樂之者。",
+      "summary_vi": "Ánh mắt sáng và giọng nói có sinh khí nhất luôn xuất hiện khi ta đang làm điều mình thực sự say mê — đó là Tâm & Ngôn hành tự nhiên tỏa sáng mà không cần một mẹo tạo dáng nào.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Luận Ngữ · Ung Dã 第六, zh.wikisource.org). Chỉ dùng để tự quán sát sự hài hòa giữa nội tâm và phong thái, tiết chế cơn giận và giữ niềm vui bền bỉ — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Niềm vui nghề nghiệp đến dần qua rèn luyện; không cần ép mình luôn hào hứng mọi giờ trong ngày.",
+      "author_context": {
+        "era_vi": "Xuân Thu (thế kỷ VI–V TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Ung Dã 第六 · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Không trút giận sang người vô can, không lặp lỗi cũ; nội chất và vẻ ngoài nâng đỡ nhau; người sâu sắc biết giữ cả nhịp động linh hoạt lẫn nhịp tĩnh vững vàng.",
+        "polemical_target_vi": "Sự trau chuốt hào nhoáng rỗng ruột hoặc thô mộc thiếu tôn trọng, và thói quen để cơn nóng nhất thời làm hỏng nét mặt và quan hệ."
+      }
+    },
+    {
+      "slug": "ud-06-dong-nhu-nuoc-tinh-nhu-nui",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Linh hoạt như dòng nước và điềm tĩnh vững vàng như ngọn núi",
+      "title_zh": "六之二一 · 知者樂水仁者樂山",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=論語/雍也第六&oldid=11118098",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "知者樂水，仁者樂山。知者動，仁者靜。知者樂，仁者壽。",
+      "summary_vi": "Câu kết cặp thứ 48 khắc họa hai cực bổ sung của Khí sắc và Thần cốt: lúc suy nghĩ cần chảy linh hoạt không cố chấp, lúc đối đãi với người thân cần vững chãi và lắng sâu để cả hai phía cùng thấy yên lòng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Luận Ngữ · Ung Dã 第六, zh.wikisource.org). Chỉ dùng để tự quán sát sự hài hòa giữa nội tâm và phong thái, tiết chế cơn giận và giữ niềm vui bền bỉ — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu kinh điển phục vụ nghiên cứu văn hóa và tự phản tư; không thay chẩn đoán y khoa hay cam đoan tuổi thọ.",
+      "author_context": {
+        "era_vi": "Xuân Thu (thế kỷ VI–V TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Ung Dã 第六 · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Không trút giận sang người vô can, không lặp lỗi cũ; nội chất và vẻ ngoài nâng đỡ nhau; người sâu sắc biết giữ cả nhịp động linh hoạt lẫn nhịp tĩnh vững vàng.",
+        "polemical_target_vi": "Sự trau chuốt hào nhoáng rỗng ruột hoặc thô mộc thiếu tôn trọng, và thói quen để cơn nóng nhất thời làm hỏng nét mặt và quan hệ."
+      }
+    }
+  ]
+}
