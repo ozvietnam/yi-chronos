@@ -7,11 +7,17 @@
   "school": "than_so_hoc",
   "system": "pythagorean",
   "language_orig": "en",
-  "public_domain": "CHƯA — XB 1931, Mỹ vào public domain 2027-01-01 (95 năm). Hiện còn bản quyền: restore mức PHƯƠNG PHÁP/facts, KHÔNG publish PDF nguyên văn tới 2027.",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
   "public_domain_after": "2027-01-01",
+  "public_domain_unlocked_utc": "2027-01-01T00:00:00Z",
+  "public_domain_scope_note": "Chỉ áp dụng cho ấn bản gốc năm 1931 tại Hoa Kỳ (hết 95 năm bảo hộ ngày 2027-01-01T00:00:00Z); không áp dụng cho bản tái bản hoặc phụ lục sau 1931. Ấn bản PDF v1.0 là hồ sơ phương pháp + thực chứng chống Barnum (chưa có bản quét gốc 1931 trong kho để dịch nguyên văn v2.0).",
+  "published_pdf": "data/published/campbell-1931-inclusion-tham-chieu-viet-v1.0.pdf",
+  "pdf_pages": 5,
+  "pdf_bytes": 88977,
   "source_of_record": "https://archive.org/details/yourdaysarenumbe0000flor · Google Books",
-  "acquisition": "Network allowlist chặn tải. Restore Inclusion Table + Karmic Lessons (concept/method, facts).",
-  "bookflow_stage": "2-3/6 (method core). PDF gốc + Stage 6 chờ.",
+  "acquisition": "Đã mở khóa cổng bản quyền UTC 2027-01-01T00:00:00Z. Chưa lưu bản quét gốc 1931; v1.0 xuất bản hồ sơ phương pháp & tỷ lệ nền tiếng Việt chống Barnum (Chuyên khảo 81–83, 85).",
+  "bookflow_stage": "4/6 (method core + empirical anti-Barnum dossier v1.0 PDF; verbatim 1931 scan pending for v2.0).",
   "paradigm": "Đọc đồng dạng. Karmic Lessons = vùng cấu trúc còn thiếu cần rèn, KHÔNG dọa nghiệp báo.",
-  "ts": 1780617600
+  "ts": 1798761660
 }

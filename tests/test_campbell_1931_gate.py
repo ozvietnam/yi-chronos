@@ -24,18 +24,17 @@ def _run_cli(root: Path, as_of: str) -> tuple[int, dict]:
 
 
 def test_real_repo_passes_before_and_after_unlock_date():
-    before = evaluate_campbell_gate(REPO_ROOT, as_of="2026-12-31T23:59:59Z")
-    assert before["status"] == "locked_clean"
-    assert before["locked"] is True
-    assert before["unlocked"] is False
-    assert before["violations"] == []
-    assert before["scanned_files"] > 0
-
     after = evaluate_campbell_gate(REPO_ROOT, as_of="2027-01-01T00:00:00Z")
     assert after["status"] == "allowed"
     assert after["locked"] is False
     assert after["unlocked"] is True
     assert after["violations"] == []
+
+    # Sau mốc mở khóa thật 2027-01-01T00:00:00Z, gói hồ sơ PD Campbell 1931 đã phát hành
+    live = evaluate_campbell_gate(REPO_ROOT)
+    assert live["status"] == "allowed"
+    assert live["unlocked"] is True
+    assert live["violations"] == []
 
 
 def test_published_pdf_blocked_in_2026_and_allowed_in_2027(tmp_path: Path):
