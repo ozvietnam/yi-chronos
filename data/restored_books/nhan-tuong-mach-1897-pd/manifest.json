@@ -1,0 +1,21 @@
+{
+  "book_id": "nhan-tuong-mach-1897-pd",
+  "title_vi": "Ernst Mach · Phân Tích Cảm Giác (1897)",
+  "title_orig": "Contributions to the Analysis of the Sensations (1897)",
+  "author": "Ernst Mach (C. M. Williams dịch, 1897 · Song ngữ Anh–Việt)",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "en",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-mach-1897-v1.0.pdf",
+  "sources_http_200": [
+    "https://archive.org/details/contributionstoa00machrich"
+  ],
+  "monograph_count": 6,
+  "total_pages": 8,
+  "pdf_pages": 8,
+  "pdf_bytes": 285111,
+  "chars": 6241
+}
