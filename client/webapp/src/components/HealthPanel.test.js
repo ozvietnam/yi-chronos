@@ -176,4 +176,27 @@ describe("nguHanhHinhTuong & HealthPanel (0054)", () => {
     expect(cards[0].textContent).toContain("Hành Mộc");
     expect(cards[1].textContent).toContain("Hành Hỏa");
   });
+
+  it("ẩn thẻ hình tượng khi mắt chưa sẵn sàng (available: false)", async () => {
+    dongYCauNoiSucKhoe.mockResolvedValue({
+      status: "ok",
+      dong_thuan_tang: { khop_tang: false, do_tin: "chưa đủ dữ liệu" },
+      hai_mat: {
+        tu_vi_CAI_GI: { available: false, hanh_tang: "Mộc" },
+        bat_tu_KHI_NAO: { available: false, the_trang: { the_element: "Hoả" } },
+      },
+      cau_noi: [],
+      disclaimer: "Dưỡng phòng.",
+    });
+    const host = document.createElement("div");
+    document.body.appendChild(host);
+    const app = createApp({ render: () => h(HealthPanel) });
+    app.mount(host);
+    mounted.push({ app, host });
+    await nextTick();
+
+    host.querySelector(".hp-btn-bridge").click();
+    await flushPromises();
+    expect(host.querySelector('[data-test="health-dual-imagery"]')).toBeNull();
+  });
 });

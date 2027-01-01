@@ -1,6 +1,7 @@
 <script setup>
 import { computed, ref } from "vue";
 import { postFamilyResonance } from "../lib/api";
+import { layHinhTuongQuai } from "../lib/batQuaiHinhTuong.js";
 import { loiDeHieu } from "../lib/loiDeHieu.js";
 import PersonPicker from "./PersonPicker.vue";
 import {
@@ -19,6 +20,14 @@ const ROLE_OPTIONS = [
   { value: "sibling", label: "Anh chị em" },
   { value: "boss", label: "Cấp trên" },
 ];
+const DERIVED_HEX_LABEL = Object.freeze({
+  chanh: "Chánh",
+  ho: "Hỗ",
+  bien: "Biến",
+  giao: "Giao",
+  phuc: "Phục",
+  bao: "Báo",
+});
 
 const ELEMENT_COLOR = {
   kim: "#c0a878",
@@ -56,6 +65,19 @@ const weddingDatetime = ref(sharedWedding.value || "");
 const data = ref(null);
 const loading = ref(false);
 const errorMsg = ref("");
+const unifiedDualCards = computed(() => {
+  const uh = data.value?.unified_household;
+  if (!uh) return [];
+  const upper = layHinhTuongQuai(uh.upper_trigram);
+  const lower = layHinhTuongQuai(uh.lower_trigram);
+  if (upper && lower && upper.so === lower.so) {
+    return [{ key: "same", role: "Thượng & Hạ cùng quẻ", data: upper }];
+  }
+  const out = [];
+  if (upper) out.push({ key: "upper", role: "Quẻ Thượng", data: upper });
+  if (lower) out.push({ key: "lower", role: "Quẻ Hạ", data: lower });
+  return out;
+});
 
 function addMember(role = "child") {
   members.value.push({ role, name: "", birth_year: 2020, birth_datetime_local: "" });
@@ -230,9 +252,19 @@ const unifiedSig = computed(() => data.value?.unified_household?.member_signatur
           <small>quẻ {{ data.unified_household.primary_king_wen }} · {{ data.unified_household.primary_binary }}</small>
           <div class="derived-row">
             <span v-for="key in ['chanh', 'ho', 'bien', 'giao', 'phuc', 'bao']" :key="key" class="d-cell">
-              <span class="dk">{{ key }}</span>
+              <span class="dk">{{ DERIVED_HEX_LABEL[key] || key }}</span>
               <span class="dn">{{ data.unified_household.derived_hexagrams[key].name_vi }}</span>
             </span>
+          </div>
+          <div v-if="unifiedDualCards.length" class="fs-dual-imagery" data-test="family-dual-imagery">
+            <div v-for="card in unifiedDualCards" :key="card.key" class="fs-dual-card">
+              <p class="fs-dual-kicker">{{ card.role }} · Quẻ {{ card.data.ten }} ({{ card.data.nhan }})</p>
+              <div class="fs-dual-grid">
+                <p><strong>Thiên nhiên:</strong> {{ card.data.thien_nhien }}</p>
+                <p><strong>Đời sống 2027:</strong> {{ card.data.doi_song_2027 }}</p>
+              </div>
+              <p class="fs-dual-lai"><strong>Cách giữ nhịp:</strong> {{ card.data.cam_lai }}</p>
+            </div>
           </div>
         </div>
         <details class="fs-tier3-drawer" data-tier="3" data-test="family-mod-formula-drawer">
@@ -423,6 +455,42 @@ h6 {
   background: var(--read-cite-bg); border: 1px solid var(--read-border);
   border-radius: 6px; padding: 8px 10px;
   display: flex; flex-direction: column; gap: 4px;
+}
+.fs-dual-imagery {
+  margin-top: 8px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 8px;
+}
+.fs-dual-card {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--read-border);
+  border-left: 3px solid var(--read-rule);
+  background: var(--read-bg-soft);
+}
+.fs-dual-card .fs-dual-kicker {
+  margin: 0 0 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--read-heading);
+}
+.fs-dual-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 6px 14px;
+}
+.fs-dual-card p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--read-text-soft);
+}
+.fs-dual-card .fs-dual-lai {
+  margin-top: 6px;
+  color: var(--read-text);
 }
 .unified-result strong { font-size: 1.1rem; color: var(--read-han); }
 .unified-result small { color: var(--read-text-dim); font-size: 0.72rem; }
