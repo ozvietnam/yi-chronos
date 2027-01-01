@@ -118,6 +118,7 @@ describe("LuuVanDashboard — chặn gọi 401 khi khách chưa đăng nhập (Y
         khoi_sinh_vs_vu_tru: fakeRel,
         luu_nien_vs_luu_nguyet: fakeRel,
         luu_nhat_vs_vu_tru: fakeRel,
+        toString: fakeRel,
       },
       patterns: [],
       birth_solar: "1990-03-15 08:00",
@@ -149,6 +150,7 @@ describe("LuuVanDashboard — chặn gọi 401 khi khách chưa đăng nhập (Y
     }
     for (const raw of [
       "khoi sinh vs luu nien",
+      "khoi_sinh_vs_luu_nien",
       "khoi sinh vs luu nguyet",
       "khoi sinh vs luu nhat",
       "khoi sinh vs vu tru",
@@ -156,6 +158,7 @@ describe("LuuVanDashboard — chặn gọi 401 khi khách chưa đăng nhập (Y
       "luu nhat vs vu tru",
       "Thể vs Thể",
       "Dụng vs Dụng",
+      "[object Object]",
     ]) {
       expect(text).not.toContain(raw);
     }

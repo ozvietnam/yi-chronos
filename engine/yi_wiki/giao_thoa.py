@@ -77,7 +77,7 @@ NGU_HANH_PARADIGM_RICH = {
     ("Hỏa","Kim"): "🔥⚡⚔ Hỏa khắc Kim — lửa nung chảy kim. Bạn dùng nhiệt để phá khung cứng.",
     ("Kim","Mộc"): "⚔⚡🌿 Kim khắc Mộc — sắt tỉa cây. Bạn dùng kỷ luật để cắt gọn nhánh thừa.",
     # Bị khắc — A bị B áp
-    ("Thổ","Mộc"): "🌿⚡⛰ Mộc khắc Thổ — phần nền của bạn bị rút bớt sức. Có người hoặc việc đang tiêu hao của bạn.",
+    ("Thổ","Mộc"): "🌿⚡⛰ Mộc khắc Thổ — phần nền của bạn bị rút bớt sức. Có người hoặc việc đang tiêu hao nguồn lực của bạn.",
     ("Thủy","Thổ"): "⛰⚡💧 Thổ khắc Thủy — dòng chảy của bạn bị ngăn lại. Có nút chặn khiến việc chưa trôi.",
     ("Hỏa","Thủy"): "💧⚡🔥 Thủy khắc Hỏa — nhiệt lượng của bạn bị hạ xuống. Có yếu tố bên ngoài làm dịu nhịp.",
     ("Kim","Hỏa"): "🔥⚡⚔ Hỏa khắc Kim — khung cứng của bạn bị nung mềm. Có sức nóng buộc phải điều chỉnh nguyên tắc.",
@@ -155,7 +155,7 @@ def giao_thoa_2_quẻ(quẻ_A: Hexagram, quẻ_B: Hexagram) -> dict:
     3. Toàn bộ: kết hợp 4 chiều
 
     Args:
-        quẻ_A: thường là quẻ Khởi Sinh / Lưu Niên (cấu trúc gốc Anh)
+        quẻ_A: thường là quẻ Khởi Sinh / Lưu Niên (cấu trúc gốc của bạn)
         quẻ_B: thường là quẻ thời điểm (Lưu Nguyệt / Nhật / Vũ trụ)
 
     Returns:
@@ -191,7 +191,7 @@ def giao_thoa_2_quẻ(quẻ_A: Hexagram, quẻ_B: Hexagram) -> dict:
             **ngu_hanh_relation(A_lower, B_upper),
         },
         "paradigm_note": (
-            "⚠️ Đây là CẤU TRÚC Ngũ hành — KHÔNG phải verdict cát/hung. "
-            "Anh đọc paradigm, không phải nhận lệnh."
+            "⚠️ Đây là CẤU TRÚC Ngũ hành — KHÔNG phải phán đoán cát/hung. "
+            "Bạn đọc để tham khảo, không phải nhận lệnh."
         ),
     }
