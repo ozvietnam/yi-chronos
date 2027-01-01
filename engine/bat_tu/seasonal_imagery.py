@@ -216,7 +216,8 @@ def get_seasonal_imagery(day_stem: str, month_branch: str) -> dict[str, Any]:
     month_meta = MONTH_CLIMATE_META[branch]
     regulation_phrase, support_els, scene_vi = _REGULATION_MATRIX[stem][idx]
 
-    title_vi = f"{stem_meta['image']} giữa {month_meta['label']} cần {regulation_phrase}"
+    prep = "vào" if month_meta["label"].startswith(("đầu ", "giữa ", "cuối ")) else "giữa"
+    title_vi = f"{stem_meta['image']} {prep} {month_meta['label']} cần {regulation_phrase}"
     cues_vi = [ELEMENT_CUE_PLAIN[el] for el in support_els if el in ELEMENT_CUE_PLAIN]
     element = STEM_ELEMENT[stem]
 

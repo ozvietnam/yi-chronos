@@ -56,6 +56,9 @@ def test_zero_fortune_telling_zero_snake_case_zero_modern_authors() -> None:
         )
         assert not forbidden_re.search(tier1), f"Forbidden text in {it['day_stem']}-{it['month_branch']}"
         assert not snake_re.search(tier1), f"Snake case in {it['day_stem']}-{it['month_branch']}: {tier1}"
+        assert "giữa giữa" not in it["title_vi"].lower(), it["title_vi"]
+        assert "giữa đầu" not in it["title_vi"].lower(), it["title_vi"]
+        assert "giữa cuối" not in it["title_vi"].lower(), it["title_vi"]
         assert len(it["supporting_elements"]) >= 1
         for el in it["supporting_elements"]:
             assert el in FIVE_ELEMENTS
