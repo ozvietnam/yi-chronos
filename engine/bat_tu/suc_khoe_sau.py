@@ -284,6 +284,7 @@ class SucKhoeSauResult:
 
     dai_van_hoi_phuc: str          # Đại vận hiện tại có thuận hồi phục không
     iron_rule_note: str            # Iron Rule guard
+    day_master_plain: dict | None = None  # Cặp Hình Tượng Kép đời thường 2027 cho hành Nhật chủ
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -303,6 +304,7 @@ def analyze_suc_khoe_sau(
 
     Returns: SucKhoeSauResult
     """
+    from .ngu_hanh_plain import ngu_hanh_plain_pair
     from .phu_uc_route import STEM_ELEMENT, _count_pressure, ELEMENT_RELATION
     from .nguyen_luu_trace import trace_nguyen_luu
     from .thong_can import summarize_day_master_thong_can
@@ -310,6 +312,7 @@ def analyze_suc_khoe_sau(
     pillars = tu_tru["pillars"]
     dm_stem = pillars["day"]["stem"]
     dm_el = STEM_ELEMENT.get(dm_stem, "")
+    dm_plain = ngu_hanh_plain_pair(dm_el) if dm_el else None
 
     # 1. Constitution bẩm sinh (Day Master tạng)
     health = ELEMENT_HEALTH_DEEP.get(dm_el, {})
@@ -352,6 +355,7 @@ def analyze_suc_khoe_sau(
             "tang": constitution_tang,
             "the": constitution_the,
             "element": dm_el,
+            "plain_dual": dm_plain,
             "reason": f"Nhật chủ {dm_el.title()} {constitution_strength} (điểm thông căn {tc_score})",
             "bieu_hien": health.get("khi_yeu_bieu_hien", [])[:4],
         })
@@ -364,6 +368,7 @@ def analyze_suc_khoe_sau(
             "tang": an_health.get("tang", ""),
             "the": an_health.get("the", ""),
             "element": an_el,
+            "plain_dual": ngu_hanh_plain_pair(an_el),
             "reason": f"Ấn ({an_el.title()}) yếu — tạng sinh Nhật chủ không nuôi đủ",
             "bieu_hien": an_health.get("khi_yeu_bieu_hien", [])[:3],
         })
@@ -377,6 +382,7 @@ def analyze_suc_khoe_sau(
                 "tang": blocked_health.get("tang", ""),
                 "the": blocked_health.get("the", ""),
                 "element": nl.chan_tro_element,
+                "plain_dual": ngu_hanh_plain_pair(nl.chan_tro_element),
                 "reason": f"Nguyên Lưu tắc mạch tại {nl.chan_tro_element.title()} — chu trình ngũ hành đứt đoạn",
                 "bieu_hien": blocked_health.get("khi_yeu_bieu_hien", [])[:3],
             })
@@ -460,8 +466,10 @@ def analyze_suc_khoe_sau(
         iron_rule_note=(
             "🪷 Nguyên tắc đọc đồng dạng: Phân tích cấu trúc thân thể theo hệ quy chiếu Đông y "
             "và Bát Tự. Không dự đoán 'sẽ hồi phục năm X'. Hành động vẫn ở bạn: "
-            "ăn điều độ, ngủ đúng giờ và vận động phù hợp."
+            "ăn điều độ, ngủ đúng giờ và vận động phù hợp. "
+            "Nội dung chỉ tham khảo lối sống, không thay thế chẩn đoán hay điều trị y khoa."
         ),
+        day_master_plain=dm_plain,
     )
 
 
@@ -473,9 +481,15 @@ def render_suc_khoe_sau_markdown(result: SucKhoeSauResult) -> str:
         f"- **Nhật chủ:** {result.day_master_element.title()}",
         f"- **Tạng chủ:** {result.constitution_tang}",
         f"- **Thể (chủ về):** {result.constitution_the}",
-        f"- **Cường độ:** {result.constitution_strength.upper()}\n",
-        "## 2. Triệu chứng / chấn thương hiện tại\n",
+        f"- **Cường độ:** {result.constitution_strength.upper()}",
     ]
+    if isinstance(result.day_master_plain, dict):
+        dp = result.day_master_plain
+        if dp.get("tuong_thien_nhien") and dp.get("tuong_doi_song_hien_dai"):
+            lines.append(
+                f"- **Hình tượng đời thường:** {dp['tuong_thien_nhien']} — {dp['tuong_doi_song_hien_dai']}"
+            )
+    lines.append("\n## 2. Triệu chứng / chấn thương hiện tại\n")
     if result.chan_thuong_input:
         lines.append(f"_Thông tin chia sẻ:_ **{result.chan_thuong_input}**\n")
         for m in result.chan_thuong_analysis.get("matches", []):
@@ -489,6 +503,9 @@ def render_suc_khoe_sau_markdown(result: SucKhoeSauResult) -> str:
     for i, w in enumerate(result.weakness_tang_list, 1):
         lines.append(f"### Tạng {i}: **{w['tang']}** (chủ {w['the']}, hành {w['element']})")
         lines.append(f"- _Lý do:_ {w['reason']}")
+        wp = w.get("plain_dual")
+        if isinstance(wp, dict) and wp.get("when_low"):
+            lines.append(f"- _Gợi ý đời thường:_ {wp['when_low']}")
         lines.append("- _Biểu hiện khi yếu:_")
         for b in w.get("bieu_hien", []):
             lines.append(f"  - {b}")
