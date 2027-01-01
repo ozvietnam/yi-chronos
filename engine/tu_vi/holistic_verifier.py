@@ -450,36 +450,29 @@ def align_solar_clock_for_birth(
     - `dt_local_iso`: giờ địa phương gốc (naive ISO) để truyền vào `cast_la_so_from_birth`.
     - `clock_for_solar`: giờ đã hiệu chỉnh lịch sử VN (khi thuộc VN 1943–1975 / UTC+7) để tính Giờ Mặt Trời thật.
     """
-    from datetime import timedelta
-    from datetime import timezone as _tz
-    from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
-
     from core import doi_gio
     from core.true_solar_time import province_mien
 
-    tz_in = str(timezone_name or "Asia/Ho_Chi_Minh").strip()
+    tz_in = str(timezone_name or "").strip() or "Asia/Ho_Chi_Minh"
     if isinstance(birth_datetime_local, datetime):
         parsed = birth_datetime_local
+        raw = parsed.isoformat()
     else:
         raw = str(birth_datetime_local or "").strip().replace(" ", "T")
         if "T" not in raw:
             raise ValueError("Cần truyền đủ ngày và giờ sinh (YYYY-MM-DDTHH:MM).")
-        parsed = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+        raw_iso = (raw[:-1] + "+00:00") if raw.endswith(("Z", "z")) else raw
+        parsed = datetime.fromisoformat(raw_iso)
 
     if parsed.tzinfo is not None:
-        tz_low = tz_in.lower()
-        naive_probe = parsed.replace(tzinfo=None)
-        if tz_low == "etc/gmt-8" and not _is_vn_historical(naive_probe, tz_in):
-            dt_local = parsed.astimezone(_tz(timedelta(hours=8))).replace(tzinfo=None)
-        else:
-            try:
-                dt_local = parsed.astimezone(ZoneInfo(doi_gio.mui_dung(naive_probe, tz_in))).replace(tzinfo=None)
-            except (ZoneInfoNotFoundError, ValueError, KeyError) as exc:
-                raise ValueError(f"Múi giờ không hợp lệ: {tz_in!r}") from exc
+        from engine.tu_vi.from_birth import normalize_aware_birth_local
+
+        dt_local_iso = normalize_aware_birth_local(raw, tz_in)
+        dt_local = datetime.fromisoformat(dt_local_iso).replace(tzinfo=None)
     else:
         dt_local = parsed
+        dt_local_iso = dt_local.isoformat(timespec="seconds")
 
-    dt_local_iso = dt_local.isoformat(timespec="seconds")
     mien = province_mien(birth_province)
     tz_low = tz_in.lower()
     is_vn_hist = _is_vn_historical(dt_local, tz_in)
@@ -513,7 +506,7 @@ def validate_birth_longitude(value: float | None) -> float | None:
 
 def _is_vn_default_tz(timezone_name: str) -> bool:
     """True cho múi giờ Việt Nam/Miền Bắc chuẩn (không gán 105.85°E Hà Nội cho Bangkok/Jakarta/Etc/GMT-8)."""
-    tz_low = str(timezone_name or "Asia/Ho_Chi_Minh").strip().lower()
+    tz_low = (str(timezone_name or "").strip() or "Asia/Ho_Chi_Minh").lower()
     return tz_low in ("asia/ho_chi_minh", "asia/saigon", "etc/gmt-7")
 
 
