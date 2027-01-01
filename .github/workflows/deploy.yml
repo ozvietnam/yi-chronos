@@ -37,7 +37,7 @@ jobs:
     runs-on: ubuntu-latest
     # Giới hạn thời gian cho TỪNG job: workflow này giữ khoá `deploy-production`, nên một job
     # treo (mặc định GitHub cho chạy tới 6 giờ) sẽ chặn mọi lượt deploy sau nó.
-    timeout-minutes: 15
+    timeout-minutes: 25   # đồng bộ ci.yml:15 (bộ test hiện ~13.5–15.2 phút)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
