@@ -1032,7 +1032,9 @@ class WikiStore:
             try:
                 rows = conn.execute(sql, tuple(params)).fetchall()
             except sqlite3.OperationalError:
-                like = f"%{query}%"
+                import unicodedata
+
+                like = f"%{unicodedata.normalize('NFC', query or '')}%"
                 rows = conn.execute(
                     "SELECT * FROM passages WHERE raw_text LIKE ? OR topic LIKE ? "
                     "LIMIT ?", (like, like, limit),
@@ -1056,7 +1058,9 @@ class WikiStore:
                     (match, limit),
                 ).fetchall()
             except sqlite3.OperationalError:
-                like = f"%{query}%"
+                import unicodedata
+
+                like = f"%{unicodedata.normalize('NFC', query or '')}%"
                 rows = conn.execute(
                     "SELECT * FROM concept_index WHERE canonical_vi LIKE ? "
                     "OR aliases LIKE ? OR short_note LIKE ? LIMIT ?",
