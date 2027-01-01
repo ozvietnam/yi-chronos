@@ -544,6 +544,12 @@ async function copyTuTru() {
 }
 
 const orderedDecades = computed(() => haLacData.value?.decade_trajectory || []);
+const MODERN_SOURCE_RE = /xuân\s*cang|nguyễn\s*hiến\s*lê|bát\s*tự\s*hà\s*lạc|tám\s*chữ\s*hà\s*lạc|thiệu\s*vĩ\s*hoa|dự\s*đoán\s*(?:theo\s+)?tứ\s*trụ/i;
+function safeLoiHaoSource(src) {
+  const s = String(src || "").trim();
+  if (!s) return "";
+  return MODERN_SOURCE_RE.test(s) ? "Chu Dịch cổ truyền (tham khảo)" : s;
+}
 const holisticData = ref(null);
 let holisticSeq = 0;
 const plainSummary = computed(() => buildPlainBatTuSummary(batTuData.value));
@@ -1531,6 +1537,12 @@ const doiGio1943Note = computed(() => {
           <div class="traj-info">
             <span class="traj-label">{{ stage.label }}</span>
             <span class="traj-meta">Đại vận thứ {{ stage.stage_index }}<template v-if="stage.is_nguyen_duong"> · hào nguyên đường</template></span>
+            <details v-if="stage.loi_hao?.loi_kinh_nay || stage.loi_hao?.loi_kinh" class="bt-plain-classical" data-test="halac-loi-hao">
+              <summary>Lời hào Kinh Dịch ({{ stage.loi_hao.quai || "quẻ" }} · hào {{ stage.loi_hao.hao || stage.line_position }})</summary>
+              <p v-if="stage.loi_hao.loi_kinh_am"><strong>Âm đọc:</strong> {{ stage.loi_hao.loi_kinh_am }}</p>
+              <p><strong>Nghĩa dễ hiểu:</strong> {{ stage.loi_hao.loi_kinh_nay || stage.loi_hao.loi_kinh }}</p>
+              <p v-if="safeLoiHaoSource(stage.loi_hao.source)"><small>Nguồn: {{ safeLoiHaoSource(stage.loi_hao.source) }}</small></p>
+            </details>
           </div>
         </li>
       </ol>
