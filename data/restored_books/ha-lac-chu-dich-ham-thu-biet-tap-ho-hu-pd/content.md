@@ -5,7 +5,7 @@
 - **Tác giả:** Hồ Hủ (biểu tự Thương Hiểu, hiệu Hiểu Trai, Lễ bộ Thị lang đời Thanh — cùng tác giả với bộ Chu Dịch Hàm Thư Ước Tồn đã nạp ở Đợt 112!)
 - **Niên đại & văn bản:** Đầu thế kỷ 18 (lời tựa *Câu đăng ước chỉ tự* của *Thái Diễn Hoàng* người *Mân Chương* đề mùa thu năm *Ung Chính Giáp Thìn* — **1724**)
 - **Phạm vi nguồn số hóa:** 19 tệp gốc công khai gồm trang gốc 00, tệp 17 Mục lục, tệp 18 *Câu đăng ước chỉ tự* và **16 quyển chính văn** chia rõ **3 đại chuyên luận** (*Dịch Học Tu Tri* Q.1–Q.3, *Dịch Giải Biện Dị* Q.4–Q.6 và *Câu Đăng Ước Chỉ* Q.7–Q.16)
-- **Tổng khối lượng chuẩn đo:** **155.445 chữ Hán thuộc bộ CJK chuẩn và mở rộng A–G / 8.224 dòng sạch** ở 16 quyển chính văn sau tách **14/16 chân trang quyển** (*phát hiện đắt giá:* chân trang **Quyển 7** bị đẩy tràn sang đầu tệp **Quyển 8**, và câu cuối **Quyển 11** bị ngắt đôi nối tiếp sang đầu tệp **Quyển 12** do lệch ranh giới phân trang bản số hóa!); trước tách: **155.562 / 8.238**. Gộp trọn 19 tệp đạt **156.377 chữ / 8.292 dòng sạch** (trước tách: **156.494 / 8.306**; thống kê giữ dòng tiêu đề tệp con đầu mỗi tệp)
+- **Tổng khối lượng chuẩn đo:** **155.445 chữ Hán thuộc bộ CJK chuẩn và mở rộng A–G / 8.224 dòng sạch** ở 16 quyển chính văn sau tách **14/16 chân trang quyển** (*phát hiện đắt giá:* chân trang **Quyển 7** bị đẩy tràn sang dòng thứ 4 đầu tệp **Quyển 8** sau 2 dòng thân bài tràn sang, và câu cuối **Quyển 11** bị ngắt đôi chữ *Bích* / *Ngô* nối tiếp sang đầu tệp **Quyển 12** do lệch ranh giới phân trang bản số hóa!); trước tách: **155.562 / 8.238**. Gộp trọn 19 tệp đạt **156.377 chữ / 8.292 dòng sạch** (trước tách: **156.494 / 8.306**; thống kê giữ dòng tiêu đề tệp con đầu mỗi tệp và đã loại dòng ấn ký *Cảnh ấn Văn Uyên Các Tứ Khố Toàn Thư đệ 0048 sách* dài 11 chữ Hán / 1 dòng ở cuối tệp bìa)
 - **Hệ kệ thư viện:** Hà Lạc, Hoàng Cực và Thiết Bản — kho tàng đồ số, *Thái cực*, *Vô cực*, *Hà Đồ*, *Lạc Thư*, *Tiên — Hậu thiên* đồ sộ bậc nhất đời *Thanh*!
 
 ## Bức tranh lớn của Biệt Tập so với Ước Tồn (Đợt 112)
@@ -101,7 +101,7 @@ Chiếm tới **62,7%** toàn bộ tác phẩm, **10 quyển Câu Đăng Ước 
 
 ## Giải mã lệch ranh giới phân trang giữa Q.7/Q.8 và Q.11/Q.12
 - **Cặp Quyển 7 → Quyển 8:** Dòng cuối tệp *Quyển 7* dừng tại *ngũ hành mạc nghiệm ư Dịch quái học*, và ngay dòng đầu tệp *Quyển 8* lại xuất hiện **dòng chân trang Chu Dịch Hàm Thư biệt tập quyển thất**! Không phải mất chữ mà là **chân trang bị đẩy tràn qua ranh giới tệp**.
-- **Cặp Quyển 11 → Quyển 12:** Câu cuối tệp *Quyển 11* phân tích thơ *Thu hứng bát thủ* của *Đỗ Phủ* đến chữ *Bích*, rồi ngay dòng đầu tệp *Quyển 12* nối liền chữ *Anh vũ lạp Bích ngô thê lão Phượng hoàng chi*! Văn bản **liền mạch 100%**, chỉ bị **cắt đôi ranh giới trang**.
+- **Cặp Quyển 11 → Quyển 12:** Câu cuối tệp *Quyển 11* phân tích thơ *Thu hứng bát thủ* của *Đỗ Phủ* đến chữ *Bích*, rồi ngay dòng nội dung đầu tiên của tệp *Quyển 12* nối liền chữ *Ngô cú dụ cố vị chi phi kỳ nhân dã, cái hương đạo phi phiếm nhiên dưỡng vật giả dã* (ngắt đôi ngay giữa hai chữ *Bích Ngô*; các câu thơ *Anh vũ lạp*, *Bích ngô thê lão*, *Phượng hoàng chi* nằm cách đó 2 đến 4 dòng phía sau)! Văn bản **liền mạch 100%**, chỉ bị **cắt đôi ranh giới trang**.
 
 ---
 
@@ -115,10 +115,10 @@ Toàn bộ con số dưới đây được kiểm đo trực tiếp trên **16 q
 | Nhóm khái niệm | Thuật ngữ | Số lượt đo thật | Ý nghĩa đối sánh |
 | --- | --- | --- | --- |
 | **Vũ trụ bản nguyên** | **Trung / Thái cực / Vô cực** | **1.148 / 422 / 71** | Mật độ *Thái cực* **422** cực cao — xương sống của toàn bộ 16 quyển |
-| **Hai trụ quẻ gốc** | **Càn / Khôn / Chu Dịch** | **611 / 390 / 330** | *Càn — Khôn* đạt tổng **1.001 lượt** |
+| **Hai trụ quẻ gốc** | **Càn / Khôn / Chu Dịch** | **611 / 390 / 316** | *Càn — Khôn* đạt tổng **1.001 lượt**; *Chu Dịch* **316** sau tách chân trang (trước tách: **330** gồm 14 chân trang) |
 | **Hà Lạc đồ số** | **Hà Đồ / Lạc Thư** | **52 / 52** | **Đối xứng tuyệt đối 1 chọi 1!** (*Hà Đồ* gồm cả dị thể cổ chữ *Đồ*) |
 | **Tiên — Hậu thiên** | **Tiên thiên / Hậu thiên** | **169 / 50** | *Tiên thiên* gấp **3,38 lần** *Hậu thiên* — đúng dòng *Phục Hy — Thiệu Ung* |
-| **Tượng — Số — Quái** | **Tượng / Số / Bát quái / Tuần hoàn** | **677 / 233 / 73 / 19** | *Chữ Chính* đạt **330**, nối thẳng lời tựa *Đại Dịch bất ly Chính tự* |
+| **Tượng — Số — Quái** | **Tượng / Số / Bát quái / Tuần hoàn** | **677 / 233 / 73 / 19** | *Chữ Chính* đạt **330**, nối thẳng lời tựa *Đại Dịch bất ly Chính tự*; *Số* kèm **1** chữ giản thể |
 | **Bốc phệ thực hành** | **Chiêm / Bốc / Phệ / Lục hào / Nạp giáp** | **81 / 63 / 45 / 32 / 10** | Gộp *Bốc + Phệ* đạt **108 lượt** — giữ chặt cả đạo lý lẫn phép chiêm! |
 | **Học giả đối chiếu** | **Chu tử / Thiệu tử / Trình tử / Bản nghĩa** | **87 / 30 / 23 / 18** | Đối thoại sâu nhất với *Chu Hy* (tổng tên + sách: **105 lượt**) |
 
@@ -169,7 +169,7 @@ Câu cuối cùng trọn vẹn của **Quyển 16** (*3.585 chữ / 185 dòng*) 
 
 ## Năm nguyên tắc khai thác Chu Dịch Hàm Thư Biệt Tập
 - **Nguyên tắc 1 — Tách bạch 3 đại chuyên luận:** Đọc theo thứ tự *Tu Tri* (Q.1–Q.3, **23.540**) → *Biện Dị* (Q.4–Q.6, **34.509**) → *Câu Đăng Ước Chỉ* (Q.7–Q.16, **97.396**) để không lẫn lý thuyết nền với đối chiếu dị đồng và tâm tính học.
-- **Nguyên tắc 2 — Ghi nhớ lệch ranh giới phân trang giữa Q.7/Q.8 và Q.11/Q.12:** Chân trang *Quyển 7* nằm ở đầu tệp *Quyển 8*; câu thơ *Đỗ Phủ* cuối *Quyển 11* nối liền sang đầu tệp *Quyển 12* (**14/16** chân trang nằm đúng cuối tệp).
+- **Nguyên tắc 2 — Ghi nhớ lệch ranh giới phân trang giữa Q.7/Q.8 và Q.11/Q.12:** Sau tiêu đề *Quyển 8* là 2 dòng thân bài cuối *Quyển 7* rồi đến chân trang *Quyển 7* nằm ở dòng thứ 4; câu cuối *Quyển 11* bị ngắt đôi chữ *Bích / Ngô* nối liền sang đầu tệp *Quyển 12* (**14/16** chân trang nằm đúng cuối tệp).
 - **Nguyên tắc 3 — Hiểu đúng quy mô Hà Đồ 52 — Lạc Thư 52:** Hai đồ thức xuất hiện ngang nhau đúng 52 lần mỗi bên, trong khi *Tiên thiên* (169) gấp **3,38 lần** *Hậu thiên* (50).
 - **Nguyên tắc 4 — Bắt buộc gộp dị tự Âm và Đồ:** Chữ *Âm* có **801/804 (99,6%)** là dị thể; chữ *Đồ* có **97/489 (19,8%)** là dị thể!
 - **Nguyên tắc 5 — Luôn đọc đối trọng với Chu Dịch Bại Sơ:** Phối hợp góc nhìn *đại viên đồ* của *Hồ Hủ* với lăng kính *văn tự và lễ chế cổ* của *Vương Phu Chi*.
@@ -178,5 +178,5 @@ Câu cuối cùng trọn vẹn của **Quyển 16** (*3.585 chữ / 185 dòng*) 
 - **Tác phẩm:** *Chu Dịch Hàm Thư Biệt Tập* (16 quyển *Văn Uyên Các Tứ Khố Toàn Thư*, Kinh bộ 1, Dịch loại, quyển *0048*, **19 tệp** số hóa).
 - **Tác giả:** *Hồ Hủ* (*Thương Hiểu, Hiểu Trai*, *Lễ bộ Thị lang* đời *Thanh*; tựa *Thái Diễn Hoàng* mùa thu năm **1724**).
 - **Quy mô chuẩn sau tách 14/16 chân trang:** **155.445 chữ / 8.224 dòng** ở 16 quyển chính văn (155.562 / 8.238 trước tách); trọn 19 tệp **156.377 / 8.292** (156.494 / 8.306 trước tách).
-- **Tần suất nổi bật:** **Trung 1.148 · Âm 804 · Tượng 677 · Càn 611 · Thái cực 422 · Khôn 390 · Chu Dịch 330 · Chính 330 · Số 233 · Tiên thiên 169 · Chu tử 87 · Chiêm 81 · Vô cực 71 · Bốc 63 · Hà Đồ 52 · Lạc Thư 52 · Hậu thiên 50 · Phệ 45 · Lục hào 32 · Nạp giáp 10**.
+- **Tần suất nổi bật:** **Trung 1.148 · Âm 804 · Tượng 677 · Càn 611 · Thái cực 422 · Khôn 390 · Chính 330 · Chu Dịch 316 (trước tách 330) · Số 233 (+1 giản thể) · Tiên thiên 169 · Chu tử 87 · Chiêm 81 · Vô cực 71 · Bốc 63 · Hà Đồ 52 · Lạc Thư 52 · Hậu thiên 50 · Phệ 45 · Lục hào 32 · Nạp giáp 10**.
 - **Giá trị liên thông kho thư viện:** Cột trụ đồ số — tâm tính đời *Thanh* cực lớn cho kệ **Hà Lạc, Hoàng Cực và Thiết Bản**.

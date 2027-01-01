@@ -5,7 +5,7 @@
 - **Tác giả:** Hàn Chi Hòa (danh y đời Bắc Tống, sống thời Triết Tông, năm Nguyên Hựu Bính Dần 1086; lưu ý Tứ Khố cho biết Tống sử không chép tiểu sử nên quê quán không khảo được)
 - **Xuất xứ phục chế hiếm:** Văn bản gốc đã thất truyền từ lâu; ban Tứ Khố (tháng 9 năm Càn Long thứ 46 — 1781, tổng toản quan Kỷ Quân, Lục Tích Hùng, Tôn Sĩ Nghị) đã **gom nhặt từng điều rải rác trong Vĩnh Lạc Đại Điển** để phục dựng lại thành trọn 2 quyển!
 - **Phạm vi nguồn số hóa:** 6 tệp gốc công khai gồm trang gốc 00, Quyển Thượng, Quyển Hạ, tệp 03 Hậu tự, tệp 04 Đề yếu và tệp 05 Mục lục
-- **Tổng khối lượng chuẩn đo:** **17.514 chữ Hán thuộc bộ CJK chuẩn và mở rộng A–G / 953 dòng sạch** ở 2 quyển chính văn sau tách 2/2 chân trang quyển (trước tách: **17.528 / 955**); gộp trọn cả 6 tệp đạt **18.415 chữ / 1.037 dòng sạch** sau tách thêm 1 dòng tổng hiệu quan Lục Phí Trì ở Đề yếu (trước tách: **18.436 / 1.040**; thống kê giữ dòng tiêu đề tệp con đầu mỗi tệp)
+- **Tổng khối lượng chuẩn đo:** **17.514 chữ Hán thuộc bộ CJK chuẩn và mở rộng A–G / 953 dòng sạch** ở 2 quyển chính văn sau tách 2/2 chân trang quyển (trước tách: **17.528 / 955**); gộp trọn cả 6 tệp đạt **18.415 chữ / 1.037 dòng sạch** sau tách thêm 1 dòng tổng hiệu quan Lục Phí Trì ở Đề yếu (trước tách: **18.436 / 1.040**; thống kê giữ dòng tiêu đề tệp con đầu mỗi tệp và đã loại dòng ấn ký *Cảnh ấn Văn Uyên Các Tứ Khố Toàn Thư đệ 0738 sách* dài 11 chữ Hán / 1 dòng ở cuối tệp bìa)
 - **Hệ kệ thư viện:** Kinh Dịch / trường phái Đông Y Vận Khí — tư liệu sử liệu thương hàn học Bắc Tống, tuyệt đối **không thay thế chẩn đoán hay chỉ định y tế hiện đại**
 
 ## Vì sao bộ sách 15 thiên này là báu vật riêng của Bắc Tống
@@ -52,7 +52,7 @@ Tệp 04 *Đề yếu* (**535 chữ / 34 dòng** sau tách chân trang) không c
 
 ## Phê bình hai chiều của Đề yếu (dòng 16–29)
 - **Điểm yếu cần dè chừng:** Ở *Khả hạ thiên*, tác giả **không lập thang thuốc** mà chỉ răn cấm hạ sớm (*dĩ tảo hạ vi đại giới*). *Đề yếu* bình luận rất tỉnh táo: lời răn đó hợp với người khí chất yếu, còn thực tế vẫn **phải hợp xem mạch chứng xem tà đã vào Dương minh chưa** chứ không nên *sửa quá hóa cong* (*kiểu uổng quá trực*) mà bỏ hẳn cổ phương!
-- **Bốn điểm sáng vượt trội:** (1) *Biện mạch thiên* phản kích *Dương thị* (**7 lượt** nhắc *Dương thị*) dựa trên quy tắc *Quế chi hạ yết dương thịnh nãi tễ, Thừa khí nhập vị âm thịnh nãi vong*; (2) *Khả hãn thiên* chia rõ 3 cửa *Âm thịnh dương hư, Dương thịnh âm hư, Âm dương câu thịnh*; (3) Phối hợp *Hãn — Hạ — Ôn* theo **thời tiết thần khắc**; (4) Phân tích *Dương hoàng* từ *quá hạ vong tân* rất sắc sảo.
+- **Bốn điểm sáng vượt trội:** (1) *Biện mạch thiên* phản kích *Dương thị* (**7 lượt** nhắc *Dương thị*) dựa trên quy tắc *Quế chi hạ yết dương thịnh nãi tệ, Thừa khí nhập vị âm thịnh nãi vong* (*tệ* nghĩa là gục chết, song hành với *vong*); (2) *Khả hãn thiên* chia rõ 3 cửa *Âm thịnh dương hư, Dương thịnh âm hư, Âm dương câu thịnh*; (3) Phối hợp *Hãn — Hạ — Ôn* theo **thời tiết thần khắc**; (4) Phân tích *Dương hoàng* từ *quá hạ vong tân* rất sắc sảo.
 
 ---
 
@@ -74,7 +74,7 @@ Tệp 03 *Hậu tự* (**221 chữ / 13 dòng**) là bản tuyên ngôn khiêm n
 <!-- page 5 -->
 # Đối chiếu trọng tâm Quyển Thượng và Quyển Hạ
 
-- **Quyển Thượng (8.043 chữ / 446 dòng, 8 thiên trong Mục lục; 7 tiêu đề đứng riêng tại d.4, d.56, d.112, d.156, d.178, d.198, d.344; riêng Thương hàn bình mạch thiên không đứng dòng riêng):** Đi trọn trục **từ nguyên nhân → chẩn mạch → phân âm dương → gia giảm → cấm kỵ → hãn / hạ**. Nổi bật nhất là *Biện mạch thiên* (chất vấn *Dương thị*, 7 lượt) và *Khả hạ thiên* (dựng rào cảnh báo hạ sớm, nhưng bị *Đề yếu* nhắc cân bằng lại bằng mạch chứng *Dương minh*).
+- **Quyển Thượng (8.043 chữ / 446 dòng, 8 thiên trong Mục lục; cả 8 tiêu đề đều đứng dòng riêng tại d.4, d.41, d.56, d.112, d.156, d.178, d.198, d.344; lưu ý d.41 ghi Thương hàn bình mạch pháp dùng chữ pháp thay vì thiên như ở Mục lục):** Đi trọn trục **từ nguyên nhân → chẩn mạch → phân âm dương → gia giảm → cấm kỵ → hãn / hạ**. Nổi bật nhất là *Biện mạch thiên* (chất vấn *Dương thị*, 7 lượt) và *Khả hạ thiên* (dựng rào cảnh báo hạ sớm, nhưng bị *Đề yếu* nhắc cân bằng lại bằng mạch chứng *Dương minh*).
 - **Quyển Hạ (9.471 chữ / 507 dòng, đủ 7 tiêu đề đứng riêng tại d.4, d.73, d.107, d.229, d.282, d.366, d.449):** Nặng hơn Quyển Thượng **1.428 chữ**, tập trung vào **hòa giải hậu biến và trọng chứng**: cân lực thuốc hãn/hạ, **Ôn trung thiên**, nhị tiện (*Tiểu tiện đại tiện*), **Súc huyết chứng**, **Âm hoàng chứng** (đối chiếu **13 lượt Âm hoàng** với **1 lượt Dương hoàng**!) và **Lao phục chứng**.
 - **Nhận xét liên hệ với Khí hậu:** Các mốc tiết khí xuất hiện trực tiếp gồm **Lập xuân (12 lượt)**, **Lập thu (9 lượt)**, **Lập hạ (1 lượt)** và **Lập đông (0 lượt)** — cho thấy mối bận tâm thực hành mạnh nhất nằm vào thời điểm chuyển mùa xuân — thu dễ sinh cảm nhiệt lẫn hàn ẩm!
 
