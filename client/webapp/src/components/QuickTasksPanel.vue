@@ -288,10 +288,28 @@ defineExpose({ openTask });
               <h5>Nạp âm</h5>
               <p>{{ mResult.nap_am.a?.name }} · {{ mResult.nap_am.b?.name }}
                 : {{ mResult.nap_am.relation?.narrative || mResult.nap_am.relation?.type }}</p>
+              <p v-if="mResult.nap_am.a?.plain_dual?.plain_label && mResult.nap_am.a?.plain_dual?.tuong_doi_song_hien_dai" class="m-base-rate" data-test="compat-napam-plain-a">
+                <b>A ({{ mResult.nap_am.a.plain_dual.plain_label }}):</b> {{ String(mResult.nap_am.a.plain_dual.tuong_doi_song_hien_dai).replace(/\.+$/, "") }}.
+              </p>
+              <p v-if="mResult.nap_am.b?.plain_dual?.plain_label && mResult.nap_am.b?.plain_dual?.tuong_doi_song_hien_dai" class="m-base-rate" data-test="compat-napam-plain-b">
+                <b>B ({{ mResult.nap_am.b.plain_dual.plain_label }}):</b> {{ String(mResult.nap_am.b.plain_dual.tuong_doi_song_hien_dai).replace(/\.+$/, "") }}.
+              </p>
+              <p v-if="mResult.nap_am.relation_plain?.plain_label && mResult.nap_am.relation_plain?.modern_analogy" class="m-base-rate" data-test="compat-napam-rel-plain">
+                <b>Tương tác đời thường ({{ mResult.nap_am.relation_plain.plain_label }}):</b> {{ String(mResult.nap_am.relation_plain.modern_analogy).replace(/\.+$/, "") }}.
+              </p>
             </div>
             <div v-if="mResult.day_master_compat" class="m-layer">
               <h5>Nhật chủ</h5>
               <p>{{ mResult.day_master_compat.narrative || mResult.day_master_compat.type }}</p>
+              <p v-if="mResult.day_master_compat.a_plain?.plain_label && mResult.day_master_compat.a_plain?.tuong_doi_song_hien_dai" class="m-base-rate" data-test="compat-dm-plain-a">
+                <b>A ({{ mResult.day_master_compat.a_plain.plain_label }}):</b> {{ String(mResult.day_master_compat.a_plain.tuong_doi_song_hien_dai).replace(/\.+$/, "") }}.
+              </p>
+              <p v-if="mResult.day_master_compat.b_plain?.plain_label && mResult.day_master_compat.b_plain?.tuong_doi_song_hien_dai" class="m-base-rate" data-test="compat-dm-plain-b">
+                <b>B ({{ mResult.day_master_compat.b_plain.plain_label }}):</b> {{ String(mResult.day_master_compat.b_plain.tuong_doi_song_hien_dai).replace(/\.+$/, "") }}.
+              </p>
+              <p v-if="mResult.day_master_compat.relation_plain?.plain_label && mResult.day_master_compat.relation_plain?.modern_analogy" class="m-base-rate" data-test="compat-dm-rel-plain">
+                <b>Tương tác đời thường ({{ mResult.day_master_compat.relation_plain.plain_label }}):</b> {{ String(mResult.day_master_compat.relation_plain.modern_analogy).replace(/\.+$/, "") }}.
+              </p>
             </div>
             <div v-if="mResult.cung_phoi" class="m-layer">
               <h5>Cung phối (chi ngày)</h5>
