@@ -124,6 +124,20 @@ describe("MaiHoaCastPanel", () => {
       Object.defineProperty(navigator, "clipboard", { configurable: true, value: origClip });
     }
   });
+
+  it("tái dùng batQuaiHinhTuong hiển thị Cặp Hình Tượng Kép cho cả quẻ Thể và quẻ Dụng (decisions/0054)", async () => {
+    await dung(MaiHoaCastPanel);
+    nut("Gieo quẻ").click(); await cho();
+    const box = host.querySelector('[data-test="mai-hoa-dual-imagery"]');
+    expect(box).toBeTruthy();
+    const txt = box.textContent || "";
+    expect(txt).toContain(`Thể · ${MAU.interpret.bai_doc.the_dung.the}`);
+    expect(txt).toContain(`Dụng · ${MAU.interpret.bai_doc.the_dung.dung}`);
+    expect(txt).toContain("Thiên nhiên:");
+    expect(txt).toContain("Đời sống 2027:");
+    expect(txt).toContain("Cách giữ nhịp:");
+    expect(host.innerHTML.toLowerCase()).not.toMatch(/#6366f1|#8b5cf6|#a855f7|#7c3aed|#c4b5fd/);
+  });
 });
 
 describe("CrossCastPanel", () => {

@@ -9,6 +9,7 @@ import CauMaiHoa from "./CauMaiHoa.vue";
 import { saveCasting, activePerson } from "../../stores/userDataStore.js";
 import { isAuthenticated, isOwner } from "../../stores/authStore.js";
 import { loiDeHieu } from "../../lib/loiDeHieu.js";
+import { layHinhTuongQuai } from "../../lib/batQuaiHinhTuong.js";
 
 // Khách chọn giờ đồng hồ (dương lịch), máy chủ đổi sang âm lịch rồi gieo: sách tính năm, tháng, ngày theo âm lịch.
 function gioLucNay() {
@@ -39,6 +40,8 @@ const cauChu = ref(null);
 const oKetQua = ref(null);
 
 const d = computed(() => kq.value?.bai_doc);
+const theImagery = computed(() => layHinhTuongQuai(d.value?.the_dung?.the));
+const dungImagery = computed(() => layHinhTuongQuai(d.value?.the_dung?.dung));
 const amLich = computed(() => kq.value?.cast.inputs);
 const nhomUng = computed(() => cacUng.value.reduce((m, u) => ((m[u.nhom] ||= []).push(u), m), {}));
 const baQue = computed(() => d.value && [
@@ -228,6 +231,20 @@ lay("/api/yi-wiki/cau-chu", (v) => { cauChu.value = v; });
         <h4>2. Bên bạn và bên việc</h4>
         <p>Nửa quẻ đứng yên là <b>Thể</b>, chỉ {{ d.viec.the || "bên bạn" }}: quẻ {{ d.the_dung.the }}, hành {{ d.the_dung.the_hanh }}<template v-if="d.the_dung.the_suc !== 'thường'">,
           mùa này đang {{ d.the_dung.the_suc }}</template>. Nửa quẻ có hào động là <b>Dụng</b>, chỉ {{ d.viec.dung || "việc đang hỏi" }}: quẻ {{ d.the_dung.dung }}, hành {{ d.the_dung.dung_hanh }}.</p>
+        <div v-if="theImagery || dungImagery" class="mh-dual-row" data-test="mai-hoa-dual-imagery">
+          <div v-if="theImagery" class="mh-dual-card">
+            <p class="mh-dual-kicker">Thể · {{ theImagery.ten }} ({{ theImagery.nhan }})</p>
+            <p><b>Thiên nhiên:</b> {{ theImagery.thien_nhien }}</p>
+            <p><b>Đời sống 2027:</b> {{ theImagery.doi_song_2027 }}</p>
+            <p class="mh-dual-lai"><b>Cách giữ nhịp:</b> {{ theImagery.cam_lai }}</p>
+          </div>
+          <div v-if="dungImagery" class="mh-dual-card">
+            <p class="mh-dual-kicker">Dụng · {{ dungImagery.ten }} ({{ dungImagery.nhan }})</p>
+            <p><b>Thiên nhiên:</b> {{ dungImagery.thien_nhien }}</p>
+            <p><b>Đời sống 2027:</b> {{ dungImagery.doi_song_2027 }}</p>
+            <p class="mh-dual-lai"><b>Cách giữ nhịp:</b> {{ dungImagery.cam_lai }}</p>
+          </div>
+        </div>
         <CauMaiHoa :cau="nhe(d.the_dung.chung)" />
         <table>
           <thead><tr><th>Ứng vào lúc</th><th>Quẻ</th><th>Với Thể, bên bạn</th></tr></thead>
@@ -358,6 +375,34 @@ lay("/api/yi-wiki/cau-chu", (v) => { cauChu.value = v; });
 .mh-tuong { margin: 10px 0; font-size: calc(15px * var(--reading-scale)); line-height: 1.6; }
 .mh-tuong b { display: block; color: var(--read-heading); }
 .mh-tuong i { font-style: normal; color: var(--read-text-dim); }
+.mh-dual-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 10px;
+  margin: 10px 0 12px;
+}
+.mh-dual-card {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--read-border);
+  border-left: 3px solid var(--read-rule);
+  background: var(--read-bg-soft);
+}
+.mh-dual-card p {
+  margin: 3px 0 0;
+  font-size: calc(13.5px * var(--reading-scale));
+  line-height: 1.5;
+  color: var(--read-text-soft);
+}
+.mh-dual-kicker {
+  margin: 0 0 4px;
+  font-size: calc(12px * var(--reading-scale));
+  font-weight: 700;
+  color: var(--read-heading);
+}
+.mh-dual-card .mh-dual-lai {
+  color: var(--read-text);
+}
 .mh-goc { margin-top: 18px; }
 .mh-pdf-box {
   margin-top: 14px; padding: 10px 12px; border-radius: 8px;
