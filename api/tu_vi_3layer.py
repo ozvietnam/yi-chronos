@@ -551,7 +551,7 @@ async def gia_vi_from_birth(birth: ChuDeBirthInput,
 
 class FeedbackInput(BaseModel):
     chu_de: str | None = Field(default=None, max_length=64)
-    atom_id: int | None = Field(default=None, ge=0)
+    atom_id: int | None = Field(default=None, ge=0, le=2**63 - 1)
     sao: str | None = Field(default=None, max_length=64)
     cau_hoi: str | None = Field(default=None, max_length=500)
     answer: Literal["dung", "chua", "khong"] | None = None       # dung | chua | khong
@@ -710,7 +710,7 @@ async def cung_sau_endpoint(inp: CungSauInput) -> dict:
     except HTTPException:
         raise
     except (ValueError, KeyError, TypeError, ZoneInfoNotFoundError) as exc:
-        logger.warning("cung_sau: lỗi dữ liệu đầu vào lập lá số: %s", str(exc)[:160])
+        logger.warning("cung_sau: lỗi dữ liệu đầu vào lập lá số (%s)", type(exc).__name__)
         raise HTTPException(
             status_code=422,
             detail="Không lập được lá số, vui lòng kiểm tra lại thông tin ngày giờ sinh.",

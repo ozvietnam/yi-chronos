@@ -16,7 +16,7 @@ from pydantic import ValidationError
 from api import tu_vi_3layer as L
 
 
-def test_feedback_input_valid_and_nfc_normalization():
+def test_feedback_input_valid_and_normalization():
     fb = L.FeedbackInput(
         chu_de="su_nghiep",
         atom_id=0,
@@ -32,8 +32,8 @@ def test_feedback_input_valid_and_nfc_normalization():
     assert fb_text_only.atom_id is None
 
 
-@pytest.mark.parametrize("bad_atom_id", [True, False, -1])
-def test_feedback_input_rejects_bool_and_negative_atom_id(bad_atom_id):
+@pytest.mark.parametrize("bad_atom_id", [True, False, -1, 10**30])
+def test_feedback_input_rejects_bool_negative_and_overflow_atom_id(bad_atom_id):
     with pytest.raises(ValidationError):
         L.FeedbackInput(atom_id=bad_atom_id)
 
@@ -103,7 +103,7 @@ def test_cung_sau_reraises_http_exception_and_warns_on_bad_input(monkeypatch, ca
     assert ei.value.detail == "Múi giờ sai."
 
     async def boom_value(_birth):
-        raise ValueError("bad date")
+        raise ValueError("bad date 1990-05-15")
 
     monkeypatch.setattr(L, "render_from_birth", boom_value)
     caplog.clear()
@@ -111,10 +111,35 @@ def test_cung_sau_reraises_http_exception_and_warns_on_bad_input(monkeypatch, ca
         with pytest.raises(HTTPException) as ei2:
             asyncio.run(L.cung_sau_endpoint(L.CungSauInput(birth="not-a-date")))
     assert ei2.value.status_code == 422
+    assert "bad date" not in ei2.value.detail
+    assert "1990-05-15" not in caplog.text
     assert any(r.levelno == logging.WARNING for r in caplog.records)
     assert not any(r.levelno >= logging.ERROR for r in caplog.records)
 
+    async def boom_runtime(_birth):
+        raise RuntimeError("server failure")
 
-def test_cung_sau_valid_smoke():
+    monkeypatch.setattr(L, "render_from_birth", boom_runtime)
+    with pytest.raises(RuntimeError, match="server failure"):
+        asyncio.run(L.cung_sau_endpoint(L.CungSauInput(birth="1990-05-15T10:30")))
+
+
+def test_cung_sau_valid_smoke_without_db(monkeypatch):
+    async def fake_render(_birth):
+        return {
+            "la_so_input": {
+                "can": "canh",
+                "chi": "ngo",
+                "menh_palace": "dan",
+                "than_palace": "than",
+                "chinh_tinh_per_palace": {"phuc_duc": ["thien_dong"], "no_boc": ["vu_khuc"]},
+                "phu_tinh_per_palace": {},
+                "fn_to_chi": {"phuc_duc": "thin", "no_boc": "mui"},
+                "tuan_chi": [],
+                "triet_chi": [],
+            }
+        }
+
+    monkeypatch.setattr(L, "render_from_birth", fake_render)
     res = asyncio.run(L.cung_sau_endpoint(L.CungSauInput(birth="1990-05-15T10:30", gender="nam")))
     assert "phuc_duc" in res and "no_boc" in res
