@@ -43,7 +43,7 @@ def test_ty_mao_nhi_hinh_and_clean_chart() -> None:
     assert any(x["label"] == "Tuất–Dậu" for x in combos["luc_hai"])
 
     res = verify_holistic_bat_tu(pillars, include_imagery=False)
-    assert res["verifier_revision"] == 5
+    assert res["verifier_revision"] == 6
     assert res["combo_checks"]["tam_hinh"] == combos["tam_hinh"]
     assert res["combo_checks"]["luc_hai"] == combos["luc_hai"]
 

@@ -30,7 +30,7 @@ def test_v5_detects_luc_pha_and_thien_can_xung_with_harmony_buffer() -> None:
         assert "chết" not in text.lower() and "yểu" not in text.lower()
 
     ver = verify_holistic_bat_tu(pillars, birth_datetime_local="1990-03-15T08:00", timezone="Asia/Ho_Chi_Minh")
-    assert ver["verifier_revision"] == 5
+    assert ver["verifier_revision"] == 6
 
 
 def test_v5_clean_chart_and_tu_hinh_single_source() -> None:

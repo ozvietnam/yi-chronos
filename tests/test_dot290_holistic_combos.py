@@ -62,7 +62,7 @@ def test_verify_holistic_v2_embeds_dual_imagery_bridge_and_combos() -> None:
         "hour": {"stem": "Tân", "branch": "Sửu"},
     }
     res = verify_holistic_bat_tu(pillars, birth_datetime_local="1990-06-15T02:10")
-    assert res["verifier_revision"] == 5
+    assert res["verifier_revision"] == 6
     assert "combo_checks" in res
     assert res["combo_checks"]["adjacent_clashes"]
     assert res["hinh_tuong_mua"]["title_vi"]
