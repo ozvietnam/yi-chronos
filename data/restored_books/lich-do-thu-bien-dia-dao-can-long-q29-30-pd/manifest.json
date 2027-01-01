@@ -1,0 +1,25 @@
+{
+  "book_id": "lich-do-thu-bien-dia-dao-can-long-q29-30-pd",
+  "title_vi": "Đồ Thư Biên (Chương Hoàng · Quyển 29 & 30 · Địa Đạo · Địa Cầu · Tam Đại Cán Long)",
+  "title_orig": "Đồ Thư Biên Quyển 29 và Quyển 30 (Khâm Định Tứ Khố Toàn Thư bản)",
+  "author": "Chương Hoàng (Minh Vạn Lịch)",
+  "author_vi": "Chương Hoàng (1527–1608, người Nam Xương · thu vào Khâm Định Tứ Khố Toàn Thư Tử bộ Loại thư)",
+  "era_vi": "Minh Vạn Lịch (1527–1608) · hiệu đính Tứ Khố Toàn Thư thời Càn Long",
+  "school": "phong_thuy",
+  "subject_id": "lich_phong_thuy",
+  "source_edition": "Khâm Định Tứ Khố Toàn Thư, Tử bộ, Loại thư loại — Quyển 29 (Địa Đạo Phân Dã · Địa Cầu Đồ Thuyết) và Quyển 30 (Tam Đại Cán Long · Sơn Thủy Phú · Nhĩ Nhã)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Đồ Thư Biên Quyển 29 và 30 của Chương Hoàng trên 2 văn bản Tứ Khố đã cắt chân trang công sản (0 ký tự độ rộng bằng không): 39.556 ký tự (14.788 + 24.768) / 640 dòng (331 + 309, gồm 207 dòng mang chữ) / 37.128 chữ Hán thuộc bộ CJK chuẩn và mở rộng A–G, đúng 29 mã chữ hiếm trải 5 vùng A/B/C/D/F (2B387 vùng C x11, 2B74A vùng D x32, 2D966 x8 và 2E97C x1 vùng F). Kết nối Tinh Dã, Địa Cầu Đồ Thuyết và Tam Đại Cán Long của Chu Hy. Kho PD phong_thuy.",
+  "bytes_utf8": 27397
+}

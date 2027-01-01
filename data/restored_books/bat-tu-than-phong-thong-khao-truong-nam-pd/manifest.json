@@ -1,0 +1,25 @@
+{
+  "book_id": "bat-tu-than-phong-thong-khao-truong-nam-pd",
+  "title_vi": "Thần Phong Thông Khảo (Trương Nam · Mệnh Lý Chính Tông)",
+  "title_orig": "Thần Phong Thông Khảo Mệnh Lý Chính Tông (bản khắc Lâm Xuyên đời Minh)",
+  "author": "Trương Nam (hiệu Tây Khê Dật Tẩu · Minh)",
+  "author_vi": "Trương Nam (tự Thần Phong Tử, hiệu Tây Khê Dật Tẩu, người Lâm Xuyên biên soạn bốn mươi năm)",
+  "era_vi": "Minh (hiện tồn bản khắc Giản thể công khai)",
+  "school": "bat_tu",
+  "subject_id": "bat_tu",
+  "source_edition": "Văn bản học thuật công khai trọn bộ Thần Phong Thông Khảo (Mệnh Lý Chính Tông) của Trương Nam đời Minh",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Thần Phong Thông Khảo (Mệnh Lý Chính Tông) của Trương Nam trên 156.760 ký tự (156.761 ký tự gồm xuống dòng cuối) / 6.047 dòng (3.024 dòng mang chữ) / 125.862 chữ Hán thuộc bộ CJK chuẩn và mở rộng A–G (0 ký tự độ rộng bằng không). Hệ thống hóa Động Tĩnh, Cái Đầu, Lục Thân, Bịnh Dược và Bát Pháp Điêu Khô Vượng Nhược – Tổn Ích Sinh Trường, phản bác ngoại cách hình thức và dẫn ca thật Đàm Nhị Hoa, Khâu Phổ Nhất, Đô Hiến họ Cường. Kho PD bat_tu.",
+  "bytes_utf8": 29500
+}
