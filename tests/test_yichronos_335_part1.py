@@ -71,3 +71,34 @@ def test_xong_dat_strips_internal_epistemic_and_license_keys() -> None:
 def test_limit_negative_returns_422(url: str, params: dict) -> None:
     r = client.get(url, params=params)
     assert r.status_code == 422, f"{url} {params} -> {r.status_code}: {r.text}"
+
+
+@pytest.mark.parametrize("symptom", ["đau đầu", "mất ngủ", "đau vai"])
+def test_dong_y_full_metadata_clean_copyright(symptom: str) -> None:
+    import re
+
+    r = client.post(
+        "/api/dong-y/full",
+        json={
+            "birth_datetime_local": "1990-05-15T10:30:00",
+            "gender": "nam",
+            "chan_thuong": symptom,
+        },
+    )
+    assert r.status_code == 200, r.text
+    txt = r.text
+    for bad in (
+        "Lý Ngọc Sơn",
+        "Lý Kiện Dân",
+        "Chữa bệnh theo Chu Dịch",
+        "Source:",
+        "bỏ kính",
+        "khỏi hẳn",
+        "phút khỏi",
+        "mấy phút hết ngứa",
+        "1 ngày khỏi",
+        "cốt từ sách",
+        "(DEFAULT)",
+    ):
+        assert bad not in txt, f"dong-y/full ({symptom}) còn rò {bad!r}"
+    assert not re.search(r"\bcase\s+\d+|\bdòng\s+\d+|\(Q\d+\)", txt, re.I)
