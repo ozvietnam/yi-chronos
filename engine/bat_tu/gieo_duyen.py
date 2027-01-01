@@ -425,7 +425,12 @@ def marriage_years(birth_datetime_local: str, gender: str,
         try:
             from_year = _dt.fromisoformat(birth_datetime_local).year + 25
         except ValueError:
-            from_year = 2026
+            from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+            try:
+                _tz = ZoneInfo(timezone)
+            except ZoneInfoNotFoundError:
+                _tz = ZoneInfo("Asia/Ho_Chi_Minh")
+            from_year = _dt.now(_tz).year
 
     items: list[dict] = []
     for cand in range(from_year, from_year + scan):
