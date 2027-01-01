@@ -1,4 +1,4 @@
-// Danh mục tường minh 228 ấn phẩm PDF cổ điển công cộng (114 Á Đông · 114 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
+// Danh mục tường minh 230 ấn phẩm PDF cổ điển công cộng (115 Á Đông · 115 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
 export const PDF_CATALOG = [
   {
     "id": "nhan-tuong-linh-khu-ngu-sac-pd",
@@ -1367,5 +1367,17 @@ export const PDF_CATALOG = [
     "tradition": "tay",
     "title": "Ellen Key · Giáo Dục (1909)",
     "sub": "8 tr A5 · Mầm thiện, thích nghi chậm, tử tế & tự chủ ý chí"
+  },
+  {
+    "id": "nhan-tuong-quan-tu-tam-thuat-thuong-pd",
+    "tradition": "dong",
+    "title": "Quản Tử · Tâm Thuật Thượng",
+    "sub": "8 tr A5 · Tĩnh lặng, tránh yêu–ghét, tự soi & buông nhẹ"
+  },
+  {
+    "id": "nhan-tuong-john-muir-1909-pd",
+    "tradition": "tay",
+    "title": "John Muir · Thiên Nhiên (1909)",
+    "sub": "8 tr A5 · Hơi thở sâu, bình an thiên nhiên & đàn hồi phục hồi"
   }
 ];

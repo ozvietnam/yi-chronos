@@ -1,0 +1,21 @@
+{
+  "book_id": "nhan-tuong-quan-tu-tam-thuat-thuong-pd",
+  "title_vi": "Quản Tử · Tâm Thuật Thượng",
+  "title_orig": "管子 · 心術上",
+  "author": "Quản Tử · Tâm Thuật Thượng (Song ngữ Hán–Việt)",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "zh",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-quan-tu-tam-thuat-thuong-v1.0.pdf",
+  "sources_http_200": [
+    "https://zh.wikisource.org/w/index.php?title=管子/第36篇心術上&oldid=2326045"
+  ],
+  "monograph_count": 6,
+  "total_pages": 8,
+  "pdf_pages": 8,
+  "pdf_bytes": 332955,
+  "chars": 5093
+}
