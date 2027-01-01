@@ -17,7 +17,9 @@
         <!-- Tầng 1 (mở sẵn): 100% tiếng Việt đời thường, 0 thuật ngữ nghề, 0 trích dẫn sách cổ -->
         <div v-if="c.doi_thuong" class="mhc-t1">
           <div v-if="c.hinh_tuong" class="mhc-ht">
-            <span class="mhc-t1-lbl">Hình ảnh dễ liên tưởng</span>
+            <span class="mhc-t1-lbl">
+              Hình ảnh dễ liên tưởng<template v-if="c.muon_sao"> · nét tham khảo</template><template v-else-if="c.sao?.length > 1"> · nét nổi bật</template>
+            </span>
             <p class="mhc-ht-dong"><b>Thiên nhiên:</b> {{ c.hinh_tuong.tuong_thien_nhien }}</p>
             <p class="mhc-ht-dong"><b>Khi thuận nhịp:</b> {{ c.hinh_tuong.tuong_hien_dai_thuan }}</p>
             <p class="mhc-ht-dong"><b>Khi quá tải:</b> {{ c.hinh_tuong.tuong_hien_dai_qua_tai }}</p>

@@ -23,8 +23,15 @@ def test_muoi_hai_cung_gan_hinh_tuong_doc_lap_voi_doi_thuong(monkeypatch) -> Non
     ra = doc_cung.muoi_hai_cung({}, {"fn_to_chi": fn, "chinh_tinh_per_palace": sao, "gender": "M"}, {"vi_tri": vt})
     assert len(ra) == 12
     by_cung = {c["cung"]: c for c in ra}
-    # Cung có sao chính và cung mượn sao đều có đủ 4 trường hinh_tuong
+    # Cung có sao chính (muon_sao=False) và cung mượn sao thật (muon_sao=True) đều có đủ 4 trường hinh_tuong
     for k in ("menh", "phu_the", "tat_ach"):
+        assert by_cung[k]["muon_sao"] is False, k
+        ht = by_cung[k]["hinh_tuong"]
+        assert isinstance(ht, dict), k
+        for f in TRUONG_BAT_BUOC:
+            assert ht.get(f), (k, f)
+    for k in ("phu_mau", "quan_loc", "thien_di"):
+        assert by_cung[k]["muon_sao"] is True, k
         ht = by_cung[k]["hinh_tuong"]
         assert isinstance(ht, dict), k
         for f in TRUONG_BAT_BUOC:

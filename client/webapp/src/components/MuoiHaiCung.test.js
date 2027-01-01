@@ -168,13 +168,26 @@ describe('Mười hai cung (3 tầng đời thường — decisions/0052)', () =
         cach_cam_lai: 'Nói rõ ranh giới phần mình nhận',
       },
     })])
-    const ht = el.querySelector('.mhc-ht')
+    const t1 = el.querySelector('.mhc-t1')
+    const ht = t1.querySelector('.mhc-ht')
+    const firstItem = t1.querySelector('.mhc-t1-item')
     expect(ht).not.toBeNull()
+    expect(Boolean(ht.compareDocumentPosition(firstItem) & Node.DOCUMENT_POSITION_FOLLOWING)).toBe(true)
     expect(ht.textContent).toContain('Hình ảnh dễ liên tưởng')
     expect(ht.textContent).toContain('Cây cầu đá vững bắc ngang hai bờ sông')
     expect(ht.textContent).toContain('Kiến trúc sư trưởng cầm dấu bảo chứng')
     expect(ht.textContent).toContain('Người đứng giữ cửa nhận hộ việc của mọi phòng ban')
-    // Không có hinh_tuong thì ẩn gọn khối .mhc-ht
+    // Cung mượn sao ghi rõ "nét tham khảo"; không có hinh_tuong thì ẩn gọn
+    const { el: muon } = dung([cung({
+      muon_sao: true,
+      hinh_tuong: {
+        tuong_thien_nhien: 'Dòng sông mạnh',
+        tuong_hien_dai_thuan: 'Trạm thủy điện cao áp',
+        tuong_hien_dai_qua_tai: 'Động cơ chạy vạch đỏ',
+        cach_cam_lai: 'Lên lịch nghỉ xả hơi',
+      },
+    })])
+    expect(muon.querySelector('.mhc-ht').textContent).toContain('nét tham khảo')
     const { el: khong } = dung([cung()])
     expect(khong.querySelector('.mhc-ht')).toBeNull()
   })
