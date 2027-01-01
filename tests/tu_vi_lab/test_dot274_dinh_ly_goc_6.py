@@ -60,9 +60,8 @@ def test_lo_6_dinh_ly_goc_du_khuon_5_tang_va_sach_giong() -> None:
     } == ids
     for d in ds:
         assert d["ten"] and len(d["tom_tat_doi_thuong"]) >= 25
-        if d.get("mon"):
-            for truong_ht in ("tuong_thien_nhien", "tuong_hien_dai_thuan", "tuong_hien_dai_qua_tai"):
-                assert isinstance(d.get(truong_ht), str) and len(d[truong_ht].strip()) >= 18, (d["id"], truong_ht)
+        for truong_ht in ("tuong_thien_nhien", "tuong_hien_dai_thuan", "tuong_hien_dai_qua_tai"):
+            assert isinstance(d.get(truong_ht), str) and len(d[truong_ht].strip()) >= 18, (d["id"], truong_ht)
         for extra in ("ten", "tom_tat_doi_thuong", "tuong_thien_nhien", "tuong_hien_dai_thuan", "tuong_hien_dai_qua_tai"):
             if d.get(extra):
                 assert not _CAM_PHAN_DOAN.search(d[extra]), (d["id"], extra, d[extra])
