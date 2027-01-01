@@ -5,6 +5,7 @@ import { useActivePersonBirth } from "../stores/useActivePersonBirth.js";
 import ActivePersonBar from "./ActivePersonBar.vue";
 import RefBlock from "./RefBlock.vue";
 import { muiCua } from "../lib/dongHo.js";
+import { layHinhTuongHanh } from "../lib/nguHanhHinhTuong.js";
 
 const inputBirth = ref("");
 const inputGender = ref("nam");
@@ -33,6 +34,19 @@ const monthlyYear = ref(Math.max(2026, new Date().getFullYear()));
 const cauNoiData = ref(null);
 const cauNoiLoading = ref(false);
 const cauNoiError = ref("");
+const cauNoiDualCards = computed(() => {
+  const cn = cauNoiData.value;
+  if (!cn) return [];
+  const tv = layHinhTuongHanh(cn.hai_mat?.tu_vi_CAI_GI?.hanh_tang);
+  const bt = layHinhTuongHanh(cn.hai_mat?.bat_tu_KHI_NAO?.the_trang?.the_element);
+  if (tv && bt && tv.ten === bt.ten) {
+    return [{ key: "same", role: "Hai mắt cùng hành", data: tv }];
+  }
+  const out = [];
+  if (tv) out.push({ key: "tv", role: "Tử Vi · Tạng nền", data: tv });
+  if (bt) out.push({ key: "bt", role: "Bát Tự · Thể trạng", data: bt });
+  return out;
+});
 
 async function analyzeCauNoi() {
   if (!inputBirth.value) { cauNoiError.value = "Cần ngày-giờ sinh."; return; }
@@ -252,6 +266,17 @@ const sk = computed(() => data.value?.suc_khoe_sau);
           </template>
           <p v-else class="hp-muted">Mắt Bát Tự chưa mở được.</p>
         </article>
+      </div>
+
+      <div v-if="cauNoiDualCards.length" class="hp-dual-imagery" data-test="health-dual-imagery">
+        <div v-for="card in cauNoiDualCards" :key="card.key" class="hp-dual-card">
+          <p class="hp-dual-kicker">{{ card.role }} · Hành {{ card.data.ten }} ({{ card.data.tang }})</p>
+          <div class="hp-dual-grid">
+            <p><strong>Thiên nhiên:</strong> {{ card.data.thien_nhien }}</p>
+            <p><strong>Đời sống 2027:</strong> {{ card.data.doi_song_2027 }}</p>
+          </div>
+          <p class="hp-dual-lai"><strong>Cách giữ nhịp:</strong> {{ card.data.cam_lai }}</p>
+        </div>
       </div>
 
       <article class="hp-card" style="border-left-color: var(--read-han);">
@@ -814,6 +839,42 @@ const sk = computed(() => data.value?.suc_khoe_sau);
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 2px;
+}
+.hp-dual-imagery {
+  margin: 10px 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 10px;
+}
+.hp-dual-card {
+  padding: 11px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--read-border);
+  border-left: 3px solid var(--read-rule);
+  background: var(--read-bg-soft);
+}
+.hp-dual-card .hp-dual-kicker {
+  margin: 0 0 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--read-heading);
+}
+.hp-dual-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 6px 14px;
+}
+.hp-dual-card p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--read-text-soft);
+}
+.hp-dual-card .hp-dual-lai {
+  margin-top: 6px;
+  color: var(--read-text);
 }
 .hp-base-rate-drawer { margin: 10px 0; }
 .hp-base-rate-drawer > summary {

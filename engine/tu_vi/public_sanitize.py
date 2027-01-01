@@ -53,7 +53,7 @@ _SOURCE_DICT_KEYS: frozenset[str] = frozenset({
 _GENERAL_NON_PD_RULES: tuple[tuple[re.Pattern[str], str], ...] = (
     # Cụm đầy đủ kèm ngoặc tác giả / phụ chú đặt trước để tránh lặp từ kiểu "bản bản cổ truyền".
     (re.compile(r"Tân[ \t]{1,2}Biên\s*\(\s*Vân[ \t]{1,2}Đằng[ \t]{1,2}Thái[ \t]{1,2}Thứ[ \t]{1,2}Lang\s*\)", re.IGNORECASE), "Tư liệu Tử Vi tổng hợp"),
-    (re.compile(r"Trung[ \t]{1,2}Châu\s*\(\s*Vương[ \t]{1,2}Đình[ \t]{1,2}Chi\s*\)", re.IGNORECASE), "Hệ phái cổ truyền"),
+    (re.compile(r"Trung[ \t]{1,2}Châu\s*\(\s*Vương[ \t]{1,2}Đình[ \t]{1,2}Ch[iỉ]\s*\)", re.IGNORECASE), "Hệ phái cổ truyền"),
     (re.compile(r"Trần[ \t]{1,2}Đoàn\s*\(\s*Toàn[ \t]{1,2}Thư\s*[—–-]\s*Vũ[ \t]{1,2}Tài[ \t]{1,2}Lục\s*\)", re.IGNORECASE), "Tử Vi Đẩu Số Toàn Thư (bản cổ)"),
     (re.compile(r"Trần[ \t]{1,2}Đoàn\s*\(\s*TVDSTT[^)]{0,40}\)", re.IGNORECASE), "Tử Vi Đẩu Số Toàn Thư (Q1–Q3)"),
     (re.compile(r"Trần[ \t]{1,2}Đoàn\s*\(\s*Vũ[ \t]{1,2}Tài[ \t]{1,2}Lục\s*\)", re.IGNORECASE), "Tử Vi Đẩu Số Toàn Thư (bản cổ)"),
@@ -71,7 +71,7 @@ _GENERAL_NON_PD_RULES: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"Muốn[ \t]{1,2}Luận[ \t]{1,2}Đoán[ \t]{1,2}Đúng[ \t]{1,2}Số[ \t]{1,2}Tử[ \t]{1,2}Vi", re.IGNORECASE), "tài liệu tham khảo Tử Vi"),
     (re.compile(r"Vân[ \t]{1,2}Đằng[ \t]{1,2}Thái[ \t]{1,2}Thứ[ \t]{1,2}Lang", re.IGNORECASE), "tác giả tư liệu tổng hợp"),
     (re.compile(r"Thái[ \t]{1,2}Thứ[ \t]{1,2}Lang", re.IGNORECASE), "tác giả tư liệu tổng hợp"),
-    (re.compile(r"Vương[ \t]{1,2}Đình[ \t]{1,2}Chi", re.IGNORECASE), "tác giả hệ phái cổ truyền"),
+    (re.compile(r"Vương[ \t]{1,2}Đình[ \t]{1,2}Ch[iỉ]", re.IGNORECASE), "tác giả hệ phái cổ truyền"),
     (re.compile(r"Nguyễn[ \t]{1,2}Phát[ \t]{1,2}Lộc", re.IGNORECASE), "tác giả hệ quy chiếu cổ truyền"),
     (re.compile(r"\bbản[ \t]{1,2}Vũ[ \t]{1,2}Tài[ \t]{1,2}Lục\b", re.IGNORECASE), "bản cổ truyền"),
     (re.compile(r"\bVũ[ \t]{1,2}Tài[ \t]{1,2}Lục\b", re.IGNORECASE), "bản cổ truyền"),

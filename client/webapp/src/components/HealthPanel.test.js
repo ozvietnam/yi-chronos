@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createApp, h, nextTick } from "vue";
-import { dongYFull } from "../lib/api";
+import { dongYCauNoiSucKhoe, dongYFull } from "../lib/api";
+import { layHinhTuongHanh } from "../lib/nguHanhHinhTuong.js";
 import HealthPanel from "./HealthPanel.vue";
 
 vi.mock("../lib/api", () => ({
@@ -107,5 +108,71 @@ describe("HealthPanel — ghi chú tỷ lệ nền Âm Dương Cân Bằng (Đ�
     expect(pdfLink?.textContent).toContain("Đông Y · Sức Khỏe · Hoàng Cực Thực Chứng v1.0");
     expect(pdfLink?.getAttribute("target")).toBe("_blank");
     expect(pdfLink?.getAttribute("rel")).toBe("noopener noreferrer");
+  });
+});
+
+describe("nguHanhHinhTuong & HealthPanel (0054)", () => {
+  it("hỗ trợ đủ 5 hành và cả hai cách đặt dấu Thuỷ/Thủy, Hoả/Hỏa; từ chối prototype keys", () => {
+    expect(layHinhTuongHanh("Thuỷ")?.ten).toBe("Thủy");
+    expect(layHinhTuongHanh("Hoả")?.ten).toBe("Hỏa");
+    expect(layHinhTuongHanh("Mộc")?.ten).toBe("Mộc");
+    expect(layHinhTuongHanh("Kim")?.ten).toBe("Kim");
+    expect(layHinhTuongHanh("Thổ")?.ten).toBe("Thổ");
+    expect(layHinhTuongHanh("toString")).toBeNull();
+    expect(layHinhTuongHanh("__proto__")).toBeNull();
+  });
+
+  it("gộp 1 thẻ khi Tử Vi và Bát Tự cùng hành", async () => {
+    dongYCauNoiSucKhoe.mockResolvedValue({
+      status: "ok",
+      dong_thuan_tang: { khop_tang: true, do_tin: "cao" },
+      hai_mat: {
+        tu_vi_CAI_GI: { available: true, hanh_tang: "Thủy", cung: { vi_tri: "Tý", sao: [] }, tang: "thận", benh_co_nguon: [] },
+        bat_tu_KHI_NAO: { available: true, the_trang: { the_element: "Thuỷ", tang_chu: "thận", manh_yeu: "nhược" }, thang_can_giu: [] },
+      },
+      cau_noi: [],
+      disclaimer: "Dưỡng phòng.",
+    });
+    const host = document.createElement("div");
+    document.body.appendChild(host);
+    const app = createApp({ render: () => h(HealthPanel) });
+    app.mount(host);
+    mounted.push({ app, host });
+    await nextTick();
+
+    host.querySelector(".hp-btn-bridge").click();
+    await flushPromises();
+    const cards = host.querySelectorAll('[data-test="health-dual-imagery"] .hp-dual-card');
+    expect(cards.length).toBe(1);
+    expect(cards[0].textContent).toContain("Hai mắt cùng hành · Hành Thủy");
+    expect(cards[0].textContent).toContain("Thiên nhiên:");
+    expect(cards[0].textContent).toContain("Đời sống 2027:");
+    expect(cards[0].textContent).toContain("Cách giữ nhịp:");
+  });
+
+  it("tách 2 thẻ khi hai mắt chỉ hai hành khác nhau", async () => {
+    dongYCauNoiSucKhoe.mockResolvedValue({
+      status: "ok",
+      dong_thuan_tang: { khop_tang: false, do_tin: "một mắt" },
+      hai_mat: {
+        tu_vi_CAI_GI: { available: true, hanh_tang: "Mộc", cung: { vi_tri: "Dần", sao: [] }, tang: "gan", benh_co_nguon: [] },
+        bat_tu_KHI_NAO: { available: true, the_trang: { the_element: "Hoả", tang_chu: "tim", manh_yeu: "vượng" }, thang_can_giu: [] },
+      },
+      cau_noi: [],
+      disclaimer: "Dưỡng phòng.",
+    });
+    const host = document.createElement("div");
+    document.body.appendChild(host);
+    const app = createApp({ render: () => h(HealthPanel) });
+    app.mount(host);
+    mounted.push({ app, host });
+    await nextTick();
+
+    host.querySelector(".hp-btn-bridge").click();
+    await flushPromises();
+    const cards = host.querySelectorAll('[data-test="health-dual-imagery"] .hp-dual-card');
+    expect(cards.length).toBe(2);
+    expect(cards[0].textContent).toContain("Hành Mộc");
+    expect(cards[1].textContent).toContain("Hành Hỏa");
   });
 });
