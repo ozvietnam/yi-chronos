@@ -1,7 +1,7 @@
 <script setup>
 import { computed, ref } from "vue";
 
-// Mười bốn câu đọc gợi ý dài khoảng 5 giây để người dùng thoải mái khi bấm đo nhịp giọng.
+// Mười bảy câu đọc gợi ý dài khoảng 5 giây để người dùng thoải mái khi bấm đo nhịp giọng.
 // Thuần giao diện tạm trong bộ nhớ: không ghi âm, không lưu trữ, không gửi máy chủ.
 const PROMPTS = [
   {
@@ -112,9 +112,33 @@ const PROMPTS = [
     id: "quintilian",
     label: "Quintilian nghỉ nhịp",
     text: "Dừng nhẹ giữa hai vế câu để hơi thở thư thả và từng chữ tròn sáng.",
-    tip: "Gợi ý theo Quintilian · Cử Chỉ (1903 — nhịp nghỉ tự nhiên nuôi âm sắc rõ ràng).",
+    tip: "Gợi ý theo Quintilian · Cử Chỉ (1903 — nghỉ ngơi điều độ giúp hồi phục sức và giữ giọng tự nhiên).",
     pace: "Thả lỏng cổ họng · Nghỉ đúng 1 nhịp giữa câu · Kết tròn chữ",
     wave: [0.28, 0.6, 0.66, 0.2, 0.62, 0.6, 0.28],
+  },
+  {
+    id: "plutarch",
+    label: "Plutarch dịu giọng",
+    text: "Khi lòng sắp nóng, hãy hạ nhẹ giọng nói và giữ ánh nhìn thật dịu dàng.",
+    tip: "Gợi ý theo Plutarch · Bình Thản & Dịu Nộ (1874 — hạ tông giọng ngược chiều cơn giận).",
+    pace: "Hít chậm 1 giây · Giảm âm lượng nửa nhịp · Dứt chữ mềm",
+    wave: [0.26, 0.56, 0.54, 0.22, 0.52, 0.48, 0.24],
+  },
+  {
+    id: "locke",
+    label: "John Locke nhẹ sáng",
+    text: "Mở đầu buổi sáng bằng hơi thở thong thả và giọng nói êm ái không vội vã.",
+    tip: "Gợi ý theo John Locke · Nếp Sống & Phong Thái (1889 — tránh giọng chói gắt lúc vừa thức dậy).",
+    pace: "Mở vai đón ánh sáng · Đọc đều nhẹ · Thả lỏng cơ hàm",
+    wave: [0.28, 0.54, 0.6, 0.26, 0.58, 0.54, 0.26],
+  },
+  {
+    id: "pascal",
+    label: "Pascal lời mộc",
+    text: "Lời nói thật lòng thì giản dị sáng rõ, chẳng cần phô trương hay ồn ào.",
+    tip: "Gợi ý theo Blaise Pascal · Suy Tưởng & Giải Ảo (1888 — hùng biện chân thật không khoe mẽ).",
+    pace: "Đọc tự nhiên như trò chuyện · Không gồng nhấn · Thu hơi gọn",
+    wave: [0.3, 0.6, 0.62, 0.24, 0.58, 0.52, 0.26],
   },
 ];
 
