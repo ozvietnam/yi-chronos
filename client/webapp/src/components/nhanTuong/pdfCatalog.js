@@ -1,4 +1,4 @@
-// Danh mục tường minh 230 ấn phẩm PDF cổ điển công cộng (115 Á Đông · 115 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
+// Danh mục tường minh 232 ấn phẩm PDF cổ điển công cộng (116 Á Đông · 116 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
 export const PDF_CATALOG = [
   {
     "id": "nhan-tuong-linh-khu-ngu-sac-pd",
@@ -1379,5 +1379,17 @@ export const PDF_CATALOG = [
     "tradition": "tay",
     "title": "John Muir · Thiên Nhiên (1909)",
     "sub": "8 tr A5 · Hơi thở sâu, bình an thiên nhiên & đàn hồi phục hồi"
+  },
+  {
+    "id": "nhan-tuong-quan-tu-tam-thuat-ha-pd",
+    "tradition": "dong",
+    "title": "Quản Tử · Tâm Thuật Hạ",
+    "sub": "8 tr A5 · Tư thế ngay ngắn, nội đức & khí hiền hòa"
+  },
+  {
+    "id": "nhan-tuong-rousseau-1892-pd",
+    "tradition": "tay",
+    "title": "Rousseau · Émile (1892/1918)",
+    "sub": "8 tr A5 · Minh bạch lý lẽ, sống sâu & quan sát kiên nhẫn"
   }
 ];

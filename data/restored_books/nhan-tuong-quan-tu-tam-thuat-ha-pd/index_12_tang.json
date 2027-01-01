@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-quan-tu-tam-thuat-ha-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn từ Quản Tử · Tâm Thuật Hạ về tư thế và tâm an, tránh nhiễu giác quan, giải trừ mê tín bằng sự chuyên chú và khí hiền hòa trong giao tiếp.",
+  "monographs": [
+    {
+      "slug": "g37-01-dang-ngay-ngan-va-tam-tinh",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Dáng ngay ngắn giúp nuôi sự đĩnh đạc, bên trong tinh rõ giúp tâm an định",
+      "title_zh": "心術下 · 形不正者德不來",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=管子/第37篇心術下&oldid=2325769",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "形不正者德不來，中不精者心不治。",
+      "summary_vi": "Một quan sát thực tế rất gần gũi với cơ thể học hiện đại: ngồi còng lưng và thở nông lâu ngày khiến đầu óc nặng nề theo; chỉnh lại tư thế thoải mái và thả lỏng vai giúp tâm trí lập tức sáng hơn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Quản Tử · Tâm Thuật Hạ, zh.wikisource.org). Chỉ dùng để suy ngẫm về mối liên hệ giữa dáng ngay ngắn và tâm sáng tĩnh, bảo vệ giác quan khỏi nhiễu loạn bên ngoài, sức bền từ nguồn khí bên trong, tập trung sâu không dựa mê tín, sự chân thành tự lộ ra ngoài và sức ấm của khí hiền hòa trong giao tiếp — không thay thế chẩn đoán y khoa hay đoán mệnh. Mỗi giờ đứng dậy vươn vai nhẹ 1 phút để trả lại tư thế vững vàng tự nhiên.",
+      "author_context": {
+        "era_vi": "Xuân Thu – Chiến Quốc (học phái Tề Tắc Hạ · zh.wikisource.org, revid=2325769)",
+        "authors_vi": "Quản Tử · Tâm Thuật Hạ (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Dáng vẻ không ngay ngắn thì đức khó bền, bên trong không tinh thuần thì tâm khó yên; không lấy ngoại vật làm rối giác quan, không lấy giác quan làm rối tâm — ấy là nội đức; nghĩ sâu mãi chưa thông rồi chợt sáng tỏ không phải do phép màu bên ngoài mà là cực điểm của tinh khí chuyên chú; lòng chân thành bên trong không giấu được mà tự hiện lên nét mặt và thần sắc; lấy khí hiền hòa đón người thì gần gũi như anh em, lấy khí gay gắt đón người thì tổn hại chẳng khác va chạm; nguồn nước trong không cạn thì trong ngoài thông suốt, tứ chi vững vàng.",
+        "polemical_target_vi": "Để nhiễu loạn bên ngoài kéo trôi sự chú ý, tin vào phép màu huyền bí thay vì sự chuyên chú thực chất, giấu giếm thái độ gay gắt sau vẻ ngoài cứng nhắc và vội vã trong giao tiếp hằng ngày."
+      }
+    },
+    {
+      "slug": "g37-02-khong-de-ngoai-canh-lam-roi-tam",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Không để tiếng ồn bên ngoài làm rối giác quan và không để giác quan làm rối tâm",
+      "title_zh": "心術下 · 無以物亂官毋以官亂心",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=管子/第37篇心術下&oldid=2325769",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "無以物亂官，毋以官亂心，此之謂內德。",
+      "summary_vi": "Hô ứng trực tiếp với lời khuyên giữ gìn lòng tránh lỗi trước khi nhồi thêm kiến thức của Rousseau (#232): tắt bớt thông báo ồn ào và tin tức giật gân là cách dễ nhất để bảo vệ sự trong trẻo của đôi mắt và giọng nói.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Quản Tử · Tâm Thuật Hạ, zh.wikisource.org). Chỉ dùng để suy ngẫm về mối liên hệ giữa dáng ngay ngắn và tâm sáng tĩnh, bảo vệ giác quan khỏi nhiễu loạn bên ngoài, sức bền từ nguồn khí bên trong, tập trung sâu không dựa mê tín, sự chân thành tự lộ ra ngoài và sức ấm của khí hiền hòa trong giao tiếp — không thay thế chẩn đoán y khoa hay đoán mệnh. Bật chế độ không làm phiền trong 45 phút mỗi buổi làm việc cần tập trung sâu.",
+      "author_context": {
+        "era_vi": "Xuân Thu – Chiến Quốc (học phái Tề Tắc Hạ · zh.wikisource.org, revid=2325769)",
+        "authors_vi": "Quản Tử · Tâm Thuật Hạ (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Dáng vẻ không ngay ngắn thì đức khó bền, bên trong không tinh thuần thì tâm khó yên; không lấy ngoại vật làm rối giác quan, không lấy giác quan làm rối tâm — ấy là nội đức; nghĩ sâu mãi chưa thông rồi chợt sáng tỏ không phải do phép màu bên ngoài mà là cực điểm của tinh khí chuyên chú; lòng chân thành bên trong không giấu được mà tự hiện lên nét mặt và thần sắc; lấy khí hiền hòa đón người thì gần gũi như anh em, lấy khí gay gắt đón người thì tổn hại chẳng khác va chạm; nguồn nước trong không cạn thì trong ngoài thông suốt, tứ chi vững vàng.",
+        "polemical_target_vi": "Để nhiễu loạn bên ngoài kéo trôi sự chú ý, tin vào phép màu huyền bí thay vì sự chuyên chú thực chất, giấu giếm thái độ gay gắt sau vẻ ngoài cứng nhắc và vội vã trong giao tiếp hằng ngày."
+      }
+    },
+    {
+      "slug": "g37-03-chuyen-chu-sau-la-nguon-sang-ro",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Nghĩ sâu chợt thông không phải nhờ phép lạ bên ngoài mà do sự tập trung tinh thuần",
+      "title_zh": "心術下 · 非鬼神之力精氣之極",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=管子/第37篇心術下&oldid=2325769",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "思之思之，不得，鬼神教之。非鬼神之力也，其精氣之極也。",
+      "summary_vi": "Một câu giải trừ mê tín xuất sắc từ thời cổ đại: mọi khoảnh khắc sáng ý bất ngờ không phải phép nhiệm màu huyền bí nào — mà là thành quả tự nhiên khi trí óc được nghỉ đủ và tập trung liền mạch.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Quản Tử · Tâm Thuật Hạ, zh.wikisource.org). Chỉ dùng để suy ngẫm về mối liên hệ giữa dáng ngay ngắn và tâm sáng tĩnh, bảo vệ giác quan khỏi nhiễu loạn bên ngoài, sức bền từ nguồn khí bên trong, tập trung sâu không dựa mê tín, sự chân thành tự lộ ra ngoài và sức ấm của khí hiền hòa trong giao tiếp — không thay thế chẩn đoán y khoa hay đoán mệnh. Khi gặp bài toán khó, tạm rời bàn 15 phút đi dạo thay vì cố ép mình nghĩ căng cứng.",
+      "author_context": {
+        "era_vi": "Xuân Thu – Chiến Quốc (học phái Tề Tắc Hạ · zh.wikisource.org, revid=2325769)",
+        "authors_vi": "Quản Tử · Tâm Thuật Hạ (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Dáng vẻ không ngay ngắn thì đức khó bền, bên trong không tinh thuần thì tâm khó yên; không lấy ngoại vật làm rối giác quan, không lấy giác quan làm rối tâm — ấy là nội đức; nghĩ sâu mãi chưa thông rồi chợt sáng tỏ không phải do phép màu bên ngoài mà là cực điểm của tinh khí chuyên chú; lòng chân thành bên trong không giấu được mà tự hiện lên nét mặt và thần sắc; lấy khí hiền hòa đón người thì gần gũi như anh em, lấy khí gay gắt đón người thì tổn hại chẳng khác va chạm; nguồn nước trong không cạn thì trong ngoài thông suốt, tứ chi vững vàng.",
+        "polemical_target_vi": "Để nhiễu loạn bên ngoài kéo trôi sự chú ý, tin vào phép màu huyền bí thay vì sự chuyên chú thực chất, giấu giếm thái độ gay gắt sau vẻ ngoài cứng nhắc và vội vã trong giao tiếp hằng ngày."
+      }
+    },
+    {
+      "slug": "g37-04-tam-chan-thanh-tu-lo-ngoai-net-mat",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Tấm lòng chân thành bên trong không giấu được, tự hiện qua nét mặt và thần sắc",
+      "title_zh": "心術下 · 金心在中不可匿",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=管子/第37篇心術下&oldid=2325769",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "金心在中不可匿，外見於形容，可知於顏色。",
+      "summary_vi": "Ánh mắt vững, cái gật đầu chậm và vẻ thư giãn quanh khóe miệng không giả vờ được lâu dài; khi trong lòng ngay thẳng và thiện ý, khí sắc tự nhiên ấm áp.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Quản Tử · Tâm Thuật Hạ, zh.wikisource.org). Chỉ dùng để suy ngẫm về mối liên hệ giữa dáng ngay ngắn và tâm sáng tĩnh, bảo vệ giác quan khỏi nhiễu loạn bên ngoài, sức bền từ nguồn khí bên trong, tập trung sâu không dựa mê tín, sự chân thành tự lộ ra ngoài và sức ấm của khí hiền hòa trong giao tiếp — không thay thế chẩn đoán y khoa hay đoán mệnh. Chăm lo sự trung thực với chính mình thay vì tìm mẹo tạo biểu cảm giả tạo.",
+      "author_context": {
+        "era_vi": "Xuân Thu – Chiến Quốc (học phái Tề Tắc Hạ · zh.wikisource.org, revid=2325769)",
+        "authors_vi": "Quản Tử · Tâm Thuật Hạ (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Dáng vẻ không ngay ngắn thì đức khó bền, bên trong không tinh thuần thì tâm khó yên; không lấy ngoại vật làm rối giác quan, không lấy giác quan làm rối tâm — ấy là nội đức; nghĩ sâu mãi chưa thông rồi chợt sáng tỏ không phải do phép màu bên ngoài mà là cực điểm của tinh khí chuyên chú; lòng chân thành bên trong không giấu được mà tự hiện lên nét mặt và thần sắc; lấy khí hiền hòa đón người thì gần gũi như anh em, lấy khí gay gắt đón người thì tổn hại chẳng khác va chạm; nguồn nước trong không cạn thì trong ngoài thông suốt, tứ chi vững vàng.",
+        "polemical_target_vi": "Để nhiễu loạn bên ngoài kéo trôi sự chú ý, tin vào phép màu huyền bí thay vì sự chuyên chú thực chất, giấu giếm thái độ gay gắt sau vẻ ngoài cứng nhắc và vội vã trong giao tiếp hằng ngày."
+      }
+    },
+    {
+      "slug": "g37-05-khi-hien-hoa-gan-gui-nhu-anh-em",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Đón người bằng khí hiền hòa thì gần gũi như anh em, khí gay gắt gây tổn thương",
+      "title_zh": "心術下 · 善氣迎人親如弟兄",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=管子/第37篇心術下&oldid=2325769",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "善氣迎人，親如弟兄；惡氣迎人，害於戈兵。",
+      "summary_vi": "Tám chữ đầu tiên gói trọn nghệ thuật giao tiếp hiện đại: cùng một nội dung góp ý, mở đầu bằng giọng ấm và tôn trọng giúp đối phương lắng nghe ngay; mở đầu bằng giọng gắt khiến cả hai lập tức khép lòng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Quản Tử · Tâm Thuật Hạ, zh.wikisource.org). Chỉ dùng để suy ngẫm về mối liên hệ giữa dáng ngay ngắn và tâm sáng tĩnh, bảo vệ giác quan khỏi nhiễu loạn bên ngoài, sức bền từ nguồn khí bên trong, tập trung sâu không dựa mê tín, sự chân thành tự lộ ra ngoài và sức ấm của khí hiền hòa trong giao tiếp — không thay thế chẩn đoán y khoa hay đoán mệnh. Hạ nhẹ âm lượng và làm chậm nhịp câu nói khi bắt đầu một cuộc trao đổi nhạy cảm.",
+      "author_context": {
+        "era_vi": "Xuân Thu – Chiến Quốc (học phái Tề Tắc Hạ · zh.wikisource.org, revid=2325769)",
+        "authors_vi": "Quản Tử · Tâm Thuật Hạ (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Dáng vẻ không ngay ngắn thì đức khó bền, bên trong không tinh thuần thì tâm khó yên; không lấy ngoại vật làm rối giác quan, không lấy giác quan làm rối tâm — ấy là nội đức; nghĩ sâu mãi chưa thông rồi chợt sáng tỏ không phải do phép màu bên ngoài mà là cực điểm của tinh khí chuyên chú; lòng chân thành bên trong không giấu được mà tự hiện lên nét mặt và thần sắc; lấy khí hiền hòa đón người thì gần gũi như anh em, lấy khí gay gắt đón người thì tổn hại chẳng khác va chạm; nguồn nước trong không cạn thì trong ngoài thông suốt, tứ chi vững vàng.",
+        "polemical_target_vi": "Để nhiễu loạn bên ngoài kéo trôi sự chú ý, tin vào phép màu huyền bí thay vì sự chuyên chú thực chất, giấu giếm thái độ gay gắt sau vẻ ngoài cứng nhắc và vội vã trong giao tiếp hằng ngày."
+      }
+    },
+    {
+      "slug": "g37-06-nguon-khi-ben-trong-thong-suot",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Nguồn nước bên trong không cạn thì trong ngoài thông suốt và cơ thể vững vàng",
+      "title_zh": "心術下 · 泉之不竭表裏遂通",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=管子/第37篇心術下&oldid=2325769",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "泉之不竭，表裏遂通；泉之不涸，四支堅固。",
+      "summary_vi": "Khép lại cặp sách cùng hình ảnh sống sâu chứ không chỉ đếm năm của Rousseau (#232): khi giấc ngủ, hơi thở và niềm vui lành mạnh đều đặn như dòng suối mát, sức bền và vẻ tươi tắn tự khắc theo suốt bốn mùa.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Quản Tử · Tâm Thuật Hạ, zh.wikisource.org). Chỉ dùng để suy ngẫm về mối liên hệ giữa dáng ngay ngắn và tâm sáng tĩnh, bảo vệ giác quan khỏi nhiễu loạn bên ngoài, sức bền từ nguồn khí bên trong, tập trung sâu không dựa mê tín, sự chân thành tự lộ ra ngoài và sức ấm của khí hiền hòa trong giao tiếp — không thay thế chẩn đoán y khoa hay đoán mệnh. Bảo vệ 7–8 tiếng ngủ đều như cách giữ dòng suối không bao giờ cạn.",
+      "author_context": {
+        "era_vi": "Xuân Thu – Chiến Quốc (học phái Tề Tắc Hạ · zh.wikisource.org, revid=2325769)",
+        "authors_vi": "Quản Tử · Tâm Thuật Hạ (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Dáng vẻ không ngay ngắn thì đức khó bền, bên trong không tinh thuần thì tâm khó yên; không lấy ngoại vật làm rối giác quan, không lấy giác quan làm rối tâm — ấy là nội đức; nghĩ sâu mãi chưa thông rồi chợt sáng tỏ không phải do phép màu bên ngoài mà là cực điểm của tinh khí chuyên chú; lòng chân thành bên trong không giấu được mà tự hiện lên nét mặt và thần sắc; lấy khí hiền hòa đón người thì gần gũi như anh em, lấy khí gay gắt đón người thì tổn hại chẳng khác va chạm; nguồn nước trong không cạn thì trong ngoài thông suốt, tứ chi vững vàng.",
+        "polemical_target_vi": "Để nhiễu loạn bên ngoài kéo trôi sự chú ý, tin vào phép màu huyền bí thay vì sự chuyên chú thực chất, giấu giếm thái độ gay gắt sau vẻ ngoài cứng nhắc và vội vã trong giao tiếp hằng ngày."
+      }
+    }
+  ]
+}
