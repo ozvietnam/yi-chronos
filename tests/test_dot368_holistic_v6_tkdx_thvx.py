@@ -69,3 +69,22 @@ def test_std_meridian_and_solar_time_wrap_across_antimeridian() -> None:
     # Chiều ngược đường đổi ngày: UTC-11 (-165°), lon=+179°E → delta = -16°, lệch ~-64 phút
     niue_tst = compute_true_solar_time("2020-01-15T10:00", lon_deg=179.0, std_meridian_deg=-165.0)
     assert niue_tst["solar_datetime"].startswith("2020-01-15T08:")
+
+
+def test_verify_holistic_bat_tu_defaults_lon_by_timezone() -> None:
+    pillars = {
+        "year": {"stem": "Giáp", "branch": "Tý"},
+        "month": {"stem": "Bính", "branch": "Dần"},
+        "day": {"stem": "Mậu", "branch": "Thìn"},
+        "hour": {"stem": "Canh", "branch": "Thân"},
+    }
+    vn = verify_holistic_bat_tu(pillars, birth_datetime_local="1995-07-04T10:15", include_imagery=False)
+    assert vn["gio_mat_troi_that"]["lon_deg"] == 105.85
+
+    for tz_s, exp_m in (("Asia/Tokyo", 135.0), ("America/New_York", -75.0), ("Pacific/Auckland", -165.0)):
+        dt_s = "2020-01-15T10:00"
+        res = verify_holistic_bat_tu(pillars, birth_datetime_local=dt_s, timezone=tz_s, include_imagery=False)
+        gm = res["gio_mat_troi_that"]
+        assert gm["std_meridian_deg"] == exp_m
+        assert gm["lon_deg"] == exp_m
+        assert gm["longitude_offset_min"] == 0.0
