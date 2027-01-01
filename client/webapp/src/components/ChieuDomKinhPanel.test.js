@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createApp, nextTick } from "vue";
 
@@ -184,7 +185,7 @@ describe("ChieuDomKinhPanel — sao chép tóm tắt không PII (Đợt 256)", (
   });
 
   it("che mảng detail Pydantic và JSON thô khi bulk API lỗi (không gọi JSON.stringify ra màn hình)", () => {
-    const src = readFileSync(new URL("./ChieuDomKinhPanel.vue", import.meta.url), "utf8");
+    const src = readFileSync(resolve(process.cwd(), "src/components/ChieuDomKinhPanel.vue"), "utf8");
     expect(src).not.toContain("JSON.stringify(data).slice(0, 200)");
     expect(src).toContain("Chưa xử lý được yêu cầu lúc này.");
   });
