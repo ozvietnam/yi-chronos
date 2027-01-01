@@ -298,6 +298,10 @@ BOOK_TITLES = {
     "nhan-tuong-adam-smith-1853-pd": "Adam Smith · Tự Chủ & Cảm Thông (1853 · Internet Archive)",
     "nhan-tuong-luan-ngu-hien-van-pd": "Luận Ngữ · Hiến Vấn — Không Đoán Mò Gian Dối (Wikisource)",
     "nhan-tuong-gracian-1892-pd": "Baltasar Gracián · Chừng Mực & Giải Ảo (1892 · Internet Archive)",
+    "nhan-tuong-luan-ngu-duong-hoa-pd": "Luận Ngữ · Dương Hóa — Tập Quán & Sắc Mặt (Wikisource)",
+    "nhan-tuong-aristotle-rhetoric-1857-pd": "Aristotle · Tu Từ & Thanh Âm (1857 · Internet Archive)",
+    "nhan-tuong-trang-tu-nhan-gian-the-pd": "Trang Tử · Nhân Gian Thế — Tâm Trai & Lắng Nghe (Wikisource)",
+    "nhan-tuong-spinoza-ethics-1901-pd": "Baruch Spinoza · Hiểu Cảm Xúc & An Vui (1901 · Internet Archive)",
     # Tổng tập thực chứng tự chủ (PUBLIC-DOMAIN, 100% nghiên cứu YI-Chronos — 6/6 PDF)
     "bat-tu-thuc-chung-tong-hop": "Bát Tự Thực Chứng — Tổng Tập 40 Chuyên Khảo (v15.0)",
     "trach-nhat-xong-dat-tet-2027": "Trạch Nhật, Xuất Hành & Xông Đất Tết Đinh Mùi 2027 (Thực Chứng)",
@@ -445,6 +449,10 @@ BOOK_CATEGORIES = {
     "nhan-tuong-adam-smith-1853-pd": "Nhân Tướng Học",
     "nhan-tuong-luan-ngu-hien-van-pd": "Nhân Tướng Học",
     "nhan-tuong-gracian-1892-pd": "Nhân Tướng Học",
+    "nhan-tuong-luan-ngu-duong-hoa-pd": "Nhân Tướng Học",
+    "nhan-tuong-aristotle-rhetoric-1857-pd": "Nhân Tướng Học",
+    "nhan-tuong-trang-tu-nhan-gian-the-pd": "Nhân Tướng Học",
+    "nhan-tuong-spinoza-ethics-1901-pd": "Nhân Tướng Học",
     "bat-tu-thuc-chung-tong-hop": "Tứ Trụ — Bát Tự",
     "trach-nhat-xong-dat-tet-2027": "Lịch — Phong Thuỷ",
 }
