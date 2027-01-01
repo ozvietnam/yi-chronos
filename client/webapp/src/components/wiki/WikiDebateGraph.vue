@@ -356,12 +356,18 @@ async function loadGraph(slug) {
   error.value = "";
   try {
     const r = await fetch(`/api/wiki-12-tang/monographs/${encodeURIComponent(slug)}/debate-graph`);
+    if (seq !== reqSeq) return;
     if (!r.ok) {
       throw new Error(`Máy chủ trả mã ${r.status}`);
     }
-    const data = await r.json();
+    let raw = null;
+    try { raw = await r.json(); } catch { raw = null; }
     if (seq !== reqSeq) return;
-    graph.value = data && typeof data === "object" ? data : null;
+    const data = raw && typeof raw === "object" && !Array.isArray(raw) ? raw : null;
+    if (!data) {
+      throw new Error("Dữ liệu bản đồ tranh biện không hợp lệ.");
+    }
+    graph.value = data;
     const firstClaim = Array.isArray(data?.claims) ? data.claims.find(Boolean) : null;
     if (firstClaim?.claim_id) {
       selectedNodeId.value = String(firstClaim.claim_id);
