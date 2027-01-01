@@ -30,9 +30,9 @@ Toàn bộ số liệu dưới đây được đếm thống nhất trên chuỗ
 - **Trục âm dương, khí huyết & y lý:**
   **Khí huyết 555 lượt** (khí 326 + huyết 229) · **Âm dương 147 lượt** (dương 86 + âm 61 gồm 16 dạng chuẩn và 45 dạng cổ) · **Khái thấu 18 lần** (14 + 4 dạng dị thể) · **Thiềm tô 7 lần** · **Đinh sang 5 lần**.
 - **Trục thảo dược cốt lõi:**
-  **Cam thảo 85** · **Sinh khương 72** · **Phụ tử 54** · **Nhân sâm 50** (49 + 1) · **Đương quy 49** · **Bán hạ 39** · **Phục linh 35** · **Hoàng kỳ 31** (25 + 1 + 4 + 1) · **Mộc hương 29** · **Bạch truật 27** · **Thục địa 25** (20 + 5) · **Can khương 22** · **Đan bì 16** (8 + 8) · **Ngưu tất 14** · **Khương hoạt 12** (8 + 4 dạng cổ) · **Sơn dược 11** · **Toan táo nhân 8** (2 + 6 dạng cổ) · **Trạch tả 7** (4 + 3 dạng cổ) · **Xa tiền 6** · **Long nhãn 3**.
+  **Cam thảo 85** · **Sinh khương 72** · **Phụ tử 54** · **Nhân sâm 50** (49 + 1) · **Đương quy 49** · **Bán hạ 39** · **Phục linh 35** · **Hoàng kỳ 31** (25 + 1 + 4 + 1) · **Mộc hương 29** · **Bạch truật 27** · **Thục địa 25** (20 + 5) · **Can khương 22** · **Ngưu tất 14** · **Khương hoạt 12** (8 + 4 dạng cổ) · **Sơn dược 11** · **Đan bì 8** (mẫu đơn bì 8) · **Toan táo nhân 8** (2 + 6 dạng cổ) · **Trạch tả 7** (4 + 3 dạng cổ) · **Xa tiền 6** · **Long nhãn 3**.
 - **Trục phương danh & Đề yếu:**
-  **Nghiêm Dụng Hòa 11** · **Tử Lễ 2** · **Quy Tỳ Thang 2** · **Thận Khí Hoàn 2** · **Tam nhân phương 2** · **Ngô Trừng 1** · **Trần Ngôn 1** · **Lưu Hoàn Tố 1** · **Trương Tòng Chính 1** · **Vĩnh Lạc Đại Điển 1** · **Càn Long 1**.
+  **Nghiêm Dụng Hòa 11** · **Tử Lễ 2** · **Quy Tỳ Thang 2** · **Thận Khí Hoàn 2** · **Tam nhân 2** (1 lần ghi đủ *Tam nhân phương*) · **Ngô Trừng 1** · **Trần Ngôn 1** · **Lưu Hoàn Tố 1** · **Trương Tòng Chính 1** · **Vĩnh Lạc Đại Điển 1** · **Càn Long 1**.
 
 ---
 
@@ -56,10 +56,10 @@ Trong bài tựa cực ngắn mà sáng rực tâm đức, ông kể mình **say
 <!-- page 4 -->
 ## Phần Ba · Bức Tranh Tám Quyển Tế Sinh Phương (Q.1 — Q.8, 37.609 Chữ Hán)
 
-- **Quyển 1 (5.935 chữ Hán — Chế phương luận):** Mở đầu bằng triết lý *âm dương* kinh điển: *nhất âm nhất dương chi vị đạo, thiên âm thiên dương chi vị tật* — mất cân bằng dẫn tới *cố lãnh* (âm độc kết lâu) hoặc *tích nhiệt* (dương độc uất tụ).
+- **Quyển 1 (5.935 chữ Hán — Chế phương luận & Gia Giảm Thận Khí Hoàn):** Mở đầu bằng triết lý *âm dương* kinh điển: *nhất âm nhất dương chi vị đạo, thiên âm thiên dương chi vị tật* — mất cân bằng dẫn tới *cố lãnh* (âm độc kết lâu) hoặc *tích nhiệt* (dương độc uất tụ); cuối quyển lưu giữ bài **Gia Giảm Thận Khí Hoàn** (10 vị có *Ngũ vị tử, Lộc giác, Trầm hương*, kèm chú **Hoàng kỳ thang phương khuyết**!).
 - **Quyển 2 (5.293 chữ Hán — Khái thấu luận):** Khẳng định *ngũ tạng lục phủ đều khiến người ta ho, không riêng phế*, phân rõ ngoại cảm *lục dâm* và nội thương *thất tình*!
 - **Quyển 3 (4.874 chữ Hán — Phong luận & Hậu hàn):** Mở đầu bằng *Khương phụ thang* chữa phong thấp đau nhức mình mẩy *(có lời chú khuyết phần đầu Phong luận và mục Hậu hàn)*.
-- **Quyển 4 (6.210 chữ Hán — quyển lớn nhất! — Thủy thũng, Kiện vong & Tiêu khát):** Nơi lưu giữ **cả bộ đôi bất hủ**: bài gốc **Quy Tỳ Thang** (trị lo nghĩ quá độ tổn thương tâm tỳ gây hay quên hồi hộp!), **Gia Giảm Thận Khí Hoàn** (*Tế Sinh Thận Khí Hoàn*, kèm chú khuyết *Hoàng kỳ thang*), cùng *Đình lịch hoàn*, *Thất bì tán* (7 loại vỏ: *Đại phúc bì, Trần bì, Phục linh bì, Sinh khương bì, Thanh bì, Địa cốt bì, Cam thảo bì*) và *Tỳ ước ma nhân hoàn* *(có chú khuyết phần đầu Thủy thũng luận)*.
+- **Quyển 4 (6.210 chữ Hán — quyển lớn nhất! — Thủy thũng, Kiện vong & Tiêu khát):** Nơi lưu giữ **cả bộ đôi bất hủ**: bài gốc **Quy Tỳ Thang** (trị lo nghĩ quá độ tổn thương tâm tỳ gây hay quên hồi hộp!), **Gia Vị Thận Khí Hoàn** (chính là **Tế Sinh Thận Khí Hoàn** có đủ *Xa tiền tử* và *Xuyên ngưu tất*, đặt ngay sau mục *Thủy thũng* trước *Tích tụ luận*!), cùng *Đình lịch hoàn*, *Thất bì tán* (7 loại vỏ: *Đại phúc bì, Trần bì, Phục linh bì, Sinh khương bì, Thanh bì, Địa cốt bì, Cam thảo bì*) và *Tỳ ước ma nhân hoàn* *(có chú khuyết phần đầu Thủy thũng luận; sau Tiêu khát luận là Hạ lỵ luận)*.
 - **Quyển 5 (4.139 chữ Hán — Mục luận):** Gọi đôi mắt là *hai vầng nhật nguyệt của cơ thể*, tinh hoa của *ngũ tạng lục phủ*, thông qua *ngũ luân* — muốn mắt sáng phải dưỡng khí tồn thần.
 - **Quyển 6 (3.649 chữ Hán — Huyết khí luận):** Giải thích *thất khí* (hỷ, nộ, ưu, tư, bi, khủng, kinh) và *cửu khí* (thêm hàn — nhiệt); khí trệ thì huyết ứ.
 - **Quyển 7 (3.025 chữ Hán — Cầu tử luận):** Bàn về nền tảng *âm dương khí huyết* của gia đình và sinh dục theo *Tố Vấn*.
@@ -81,13 +81,14 @@ Soi thẳng vào nguyên văn **Quyển 4**, công thức **Quy Tỳ Thang** đ�
 ---
 
 <!-- page 6 -->
-## Phần Năm · Gia Giảm Thận Khí Hoàn (Tế Sinh Thận Khí Hoàn) Cũng Ở Quyển 4!
+## Phần Năm · Hai Bản Thận Khí Hoàn Song Hành: Q.1 Gia Giảm & Q.4 Gia Vị!
 
-Ngay sau phần bàn chứng **tiêu khát** (*do thận thủy khô kiệt, tâm hỏa bùng lên*), **Quyển 4** giữ nguyên bản gốc của bài **Gia Giảm Thận Khí Hoàn** (về sau nổi tiếng toàn Đông Á dưới tên *Tế Sinh Thận Khí Hoàn* — đồng thời xuất hiện tham chiếu *Thận khí hoàn* ở **Quyển 1**!):
+Một phát hiện khảo chứng cực quý khi đọc kỹ cả **11 tệp nguồn** là *Tế Sinh Phương* bản *Văn Uyên Các Tứ Khố Toàn Thư* lưu giữ tới **hai bài Thận Khí Hoàn khác nhau** ở **hai quyển riêng biệt**:
 
-- **Khác biệt lớn so với Bát Vị Thận Khí Hoàn gốc của Trương Trọng Cảnh:**
-  Nguyên văn ghi **10 vị** (*Sơn thù du, Bạch phục linh, Mẫu đơn bì, Thục địa hoàng chưng rượu, Ngũ vị tử, Trạch tả, Lộc giác bào, Sơn dược sao* mỗi vị 1 lạng; cộng **Trầm hương** và **Quan quế** không qua lửa mỗi vị nửa lạng!). *Nặng hơn mới gia thêm Phụ tử 1 lạng!*
-- **Ý nghĩa lâm sàng đời sau:** Cho thấy các danh y Tống — Minh (lưu ý bản khắc *Tứ Khố* chưa có *Ngưu tất* và *Xa tiền tử* như bản phổ thông sau này — ở bản này là bài phối *Ngũ vị tử, Lộc giác* và *Trầm hương*!) liên tục biến hóa từ trục cốt lõi *âm dương — thận khí* chứ không sao chép cứng nhắc.
+- **Bài 1 — Gia Giảm Thận Khí Hoàn (Quyển 1, mục lao thương thận kinh):**
+  Gồm **10 vị** (*Sơn thù du, Bạch phục linh, Mẫu đơn bì, Thục địa hoàng chưng rượu, Ngũ vị tử, Trạch tả, Lộc giác bào, Sơn dược sao* mỗi vị 1 lạng; cộng **Trầm hương** và **Quan quế** không qua lửa mỗi vị nửa lạng!). Nặng hơn mới *gia thêm Phụ tử 1 lạng và uống kèm Hoàng kỳ thang* (kèm ghi chú gốc **Hoàng kỳ thang phương khuyết**!).
+- **Bài 2 — Gia Vị Thận Khí Hoàn (Quyển 4, mục Thủy thũng — chính là Tế Sinh Thận Khí Hoàn lừng danh!):**
+  Gồm **10 vị** (Phụ tử bào 2 củ, Bạch phục linh, Trạch tả, Sơn thù du, Sơn dược sao, **Xa tiền tử chưng rượu**, Mẫu đơn bì mỗi vị 1 lạng; cộng **Quan quế, Xuyên ngưu tất tẩm rượu, Thục địa hoàng** mỗi vị nửa lạng!). Bài này trị **thận hư lưng nặng chân phù tiểu ít** — chứng minh rõ bản *Tứ Khố* giữ nguyên đầy đủ cả **Xa tiền tử** lẫn **Xuyên ngưu tất**!
 
 ---
 
@@ -148,10 +149,10 @@ Cụm sách **Đông Y — Vận Khí** (gắn nhãn chuyên ngành trên kệ *
 - **Đình lịch hoàn (Quyển 4):** *Đình lịch tử, Bạch truật, Tang bạch bì, Xích phục linh, Phòng kỷ, Khiên ngưu tử, Khương hoạt, Trần bì, Trạch tả, Úc lý nhân* — trị thủy thũng, trướng bụng.
 - **Tỳ ước ma nhân hoàn (Quyển 4):** Dùng trị phù thũng kèm táo bón nặng, *có lời khen riêng thần nghiệm sau ba liều*!
 - **Quy Tỳ Thang gốc (Quyển 4):** Đúng **8 vị + gừng táo**, chưa thêm *Đương quy* và *Viễn chí*.
-- **Gia Giảm Thận Khí Hoàn gốc (Quyển 4):** Đúng **10 vị** (*có Ngũ vị tử, Lộc giác, Trầm hương*; nặng mới gia *Phụ tử 1 lạng*).
+- **Hai bài Thận Khí Hoàn (Quyển 1 & Quyển 4):** *Gia Giảm Thận Khí Hoàn* ở **Q.1** (*có Ngũ vị tử, Lộc giác, Trầm hương; kèm Hoàng kỳ thang khuyết*) và *Gia Vị Thận Khí Hoàn* ở **Q.4** (*có đủ Xa tiền tử và Xuyên ngưu tất* trị phù thũng thận hư!).
 
-- **Mạch nối truyền thừa giữa ba bộ sách phương thư Nam Tống — Bắc Tống:** Khi đặt *Tế Sinh Phương* (Đợt 132 — 38.313 chữ Hán) cạnh *Tô Thẩm Lương Phương* (Đợt 131 — 32.479 chữ Hán) và *Thương Hàn Kiêm Chứng Tích Nghĩa* (Đợt 123), người đọc nhìn rõ sự tiến hóa thực chất của Đông y từ *chất vấn cơ chế dị ứng — hóa dược* (*Thẩm Quát*) tới *chuẩn hóa các phương thuốc bình bổ bền vững, dễ dùng, ít tác dụng phụ* (*Nghiêm Dụng Hòa*). Chính bài **Quy Tỳ Thang** gốc 8 vị và **Gia Giảm Thận Khí Hoàn** 10 vị ở Quyển 4 đã đặt nền cho hàng trăm biến phương nuôi dưỡng tâm tỳ và thận khí suốt bảy thế kỷ sau!
+- **Mạch nối truyền thừa giữa ba bộ sách phương thư Nam Tống — Bắc Tống:** Khi đặt *Tế Sinh Phương* (Đợt 132 — 38.313 chữ Hán) cạnh *Tô Thẩm Lương Phương* (Đợt 131 — 32.479 chữ Hán) và *Thương Hàn Kiêm Chứng Tích Nghĩa* (Đợt 123), người đọc nhìn rõ sự tiến hóa thực chất của Đông y từ *chất vấn cơ chế dị ứng — hóa dược* (*Thẩm Quát*) tới *chuẩn hóa các phương thuốc bình bổ bền vững, dễ dùng, ít tác dụng phụ* (*Nghiêm Dụng Hòa*). Chính bài **Quy Tỳ Thang** gốc 8 vị ở Quyển 4 cùng cặp **Gia Giảm / Gia Vị Thận Khí Hoàn** (Q.1 & Q.4) đã đặt nền cho hàng trăm biến phương nuôi dưỡng tâm tỳ và thận khí suốt bảy thế kỷ sau!
 
 ### Kết luận phục dựng
 
-Mười trang phục dựng *Tế Sinh Phương* bảo toàn trung thực **38.313 chữ Hán thuộc bộ CJK chuẩn và mở rộng A–G** từ bản *Văn Uyên Các Tứ Khố Toàn Thư*: làm sáng tỏ nguyên bản **Quy Tỳ Thang 8 vị + gừng táo** và **Gia Giảm Thận Khí Hoàn 10 vị** (chứa *Lộc giác, Ngũ vị tử, Trầm hương*), triết lý **bình bổ cẩn trọng** của **Nghiêm Dụng Hòa**, cùng **54 mã chữ hiếm A–F** và cảnh báo an toàn y tế hiện đại!
+Mười trang phục dựng *Tế Sinh Phương* bảo toàn trung thực **38.313 chữ Hán thuộc bộ CJK chuẩn và mở rộng A–G** từ bản *Văn Uyên Các Tứ Khố Toàn Thư*: làm sáng tỏ nguyên bản **Quy Tỳ Thang 8 vị + gừng táo** (Quyển 4) cùng hai bài **Gia Giảm Thận Khí Hoàn** (Quyển 1) và **Gia Vị Thận Khí Hoàn** (Quyển 4, đủ *Xa tiền tử* và *Xuyên ngưu tất*), triết lý **bình bổ cẩn trọng** của **Nghiêm Dụng Hòa**, cùng **54 mã chữ hiếm A–F** và cảnh báo an toàn y tế hiện đại!

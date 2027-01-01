@@ -34,8 +34,8 @@ Kiểm đếm thống nhất trên chuỗi đã nối dòng, bỏ khoảng trắ
   **Vô độc 125** · **Hữu độc 7** · **Vi độc 2** · **Đại độc 1**.
 - **Trục bộ phận thực vật ăn được (4.124 lượt):**
   **Lá (Diệp) 1.793** · **Hoa 554** · **Mầm non (Miêu) 477** · **Hạt (Tử) 413** · **Thân (Hành) 332** · **Rễ (Căn) 257** · **Quả (Thực) 177** · **Vỏ (Bì) 86** · **Chồi (Nha) 35**.
-- **Trục kỹ thuật chế biến khử độc & đắng (1.167 lượt):**
-  **Trần nước sôi (Trấp) 342** · **Vo rửa sạch (Đào) 261** · **Ngâm nước đổi nhiều lần (Tẩm) 246** · **Nấu chín (Chử) 102** · **Hấp (Chưng) 53** · **Làm bột mì (Diện) 46** · **Phơi nắng (Sái) 37** · **Xay (Ma) 31** · **Giã (Đảo) 30** · **Rang (Sao) 19**.
+- **Trục kỹ thuật chế biến khử độc & đắng (1.169 lượt):**
+  **Trần nước sôi (Sáp / Tạc) 342** · **Vo rửa sạch (Đào) 261** · **Ngâm nước đổi nhiều lần (Tẩm) 246** · **Nấu chín (Chử) 102** · **Hấp (Chưng) 53** · **Làm bột mì (Diện) 46** · **Phơi nắng (Sái) 37** · **Giã (Đảo) 32** (30 dạng chuẩn + 2 dị thể mở rộng B mã **22DEC**) · **Xay (Ma) 31** · **Rang (Sao) 19**.
 - **Trục địa danh khảo sát thực địa quanh Hà Nam (109 lượt):**
   **Huy Huyện 35** · **Mật Huyện 24** · **Quân Châu 20** · **Trung Mâu 13** · **Tân Trịnh 13** · **Hà Nam 3** · **Khai Phong 1**.
 
@@ -76,7 +76,7 @@ Bài **Nguyên tự** (590 chữ Hán) do *Phụng nghị đại phu, Chu phủ 
 
 - **Khởi nguồn từ một câu Mạnh Tử:** *Ngũ cốc bất thục bất như di bệ* (lúa thóc mất mùa thì không bằng cỏ lồng vực, cỏ kê) — **Chu Túc** nghĩ tới lúc dân lâm nạn hạn hán lụt lội, chắc chắn ngoài cỏ lồng vực còn vô số loài cây dại nuôi người được!
 - **Quy trình thực nghiệm 4 bước:** Mua cây từ lão nông → **trồng chung một vườn để tự mắt quan sát** (*cung tự duyệt thị*) → chờ ra hoa kết trái mới **mời họa công vẽ tranh** → ghi rõ bộ phận **hoa, quả, rễ, thân, vỏ, lá** nào ăn được!
-- **Tránh nhầm cây độc với rau lành:** Phân biệt rõ *vị đắng vị ngọt* giữa **cải dại lành** (*đồ tễ*) và **cây độc chết người** (*ô uế* / phụ tử dại!).
+- **Tránh nhầm cây độc với rau lành:** Phân biệt rõ *vị đắng vị ngọt* giữa **cải dại lành** (*đồ tễ*) và **cây độc chết người** (*ô hủy / ô vị* — phụ tử dại!).
 - **Tâm thế trị quốc bình an:** *An bất vong nguy* — lúc thái bình no ấm vẫn lo phòng trước cơn đói cho muôn dân (*Thần Nông nếm cỏ chữa bệnh — Chu Vương phân biệt cỏ cứu đói, cùng một tấm lòng nhân!*).
 
 ---
@@ -96,9 +96,9 @@ Cấu trúc chuẩn mỗi mục trong *Cứu Hoang Bản Thảo* cực kỳ khoa
 <!-- page 7 -->
 ## Phần Sáu · Ba Quy Tắc Khoa Học Về Khử Đắng, Khử Chát & An Toàn Sinh Tồn
 
-Đọc tần suất **1.167 lượt từ khóa chế biến** trên toàn bộ 43.638 chữ Hán cho thấy *Cứu Hoang Bản Thảo* tuân thủ nghiêm ngặt **kỹ thuật hóa thực phẩm cổ điển**:
+Đọc tần suất **1.169 lượt từ khóa chế biến** trên toàn bộ 43.638 chữ Hán cho thấy *Cứu Hoang Bản Thảo* tuân thủ nghiêm ngặt **kỹ thuật hóa thực phẩm cổ điển**:
 
-- **Quy tắc 1 — Gia nhiệt trước, rửa ngâm sau:** Tỷ lệ cực cao của **Trấp (trần nước sôi, 342 lần) → Đào (vo sạch, 261 lần) → Tẩm (ngâm đổi nước nhiều lần, 246 lần)** nhằm hòa tan và loại bỏ **chất đắng (alkaloid / tannin hòa tan)** hoặc axit hữu cơ!
+- **Quy tắc 1 — Gia nhiệt trước, rửa ngâm sau:** Tỷ lệ cực cao của **Sáp / Tạc (trần nước sôi, 342 lần) → Đào (vo sạch, 261 lần) → Tẩm (ngâm đổi nước nhiều lần, 246 lần)** nhằm hòa tan và loại bỏ **chất đắng (alkaloid / tannin hòa tan)** hoặc axit hữu cơ!
 - **Quy tắc 2 — Tách bạch bộ phận ăn được và bộ phận độc:** Như mục *Đại kế* ghi rành mạch **lá ăn được nhưng rễ có độc** — phản ánh chính xác kiến thức sinh hóa thực vật hiện đại về sự phân bố độc tố khác nhau giữa lá, thân, củ, hạt!
 - **Quy tắc 3 — Cảnh báo an toàn tuyệt đối:** Rất nhiều độc tố hiện đại (ví dụ *glycoside tim*, *alkaloid kháng nhiệt*, *axit oxalic* nồng độ cao) **KHÔNG tan hết hay mất độc hoàn toàn chỉ nhờ luộc trần và ngâm nước**! Do đó tuyệt đối **cấm áp dụng sách cổ để tự hái cây dại ăn trong thực tế**.
 
@@ -141,7 +141,7 @@ Cụm sách **Đông Y — Vận Khí** (gắn nhãn chuyên ngành trên kệ *
 ### Các ghi chú độc tính cực quý từ chính văn Q.1 — Q.8 (bằng chứng phân biệt cây lành và cây độc!)
 
 - **Loài duy nhất bị gắn nhãn Đại độc (Quyển 7 — Mễ cốc & Quả bộ):** Trong mục về họ khoai (*Bạch vu, Chân vu, Liên thiền vu, Tử vu* ít độc, nấu chín ăn được), bản gốc cảnh báo thẳng tay: **Dã vu (khoai dại) có đại độc, tuyệt đối không ăn được** (*dã vu đại độc bất kham thực dã*)!
-- **Bảy lần cảnh báo Hữu độc trên khắp 8 quyển:** Gồm **rễ Đại kế** (Quyển 1 — lá ăn được nhưng rễ độc), **Thương lục** (Quyển 3 — nhắc kỹ có loài giống hệt tên *Xích xương* tuyệt đối không dùng!), **Quả lâu mọc đất mặn** (Quyển 4), **Cây xuân / Xú xuân** (Quyển 5 — phân biệt rõ cây *xuân* không hoa gỗ thẳng với cây *sư* có hoa), **Ma phấn / hoa gai dầu** (Quyển 7 — phân biệt rõ hạt *ma tử* và hoa *ma phấn* có độc!), **Hạnh nhân sống** (Quyển 7), và **Tỏi rừng / Tiểu toán** (Quyển 8 — ghi rõ hơi độc)!
+- **Bảy lần cảnh báo Hữu độc trên khắp 8 quyển:** Gồm **rễ Đại kế** (Quyển 1 — lá ăn được nhưng rễ độc), **Thương lục** (Quyển 3 — nhắc kỹ có loài giống hệt tên *Xích xương* tuyệt đối không dùng!), **Quả lâu mọc đất mặn** (Quyển 4), **Cây xuân / Xú xuân** (Quyển 5 — ghi rõ *xuân* không hoa gỗ thẳng **hữu độc**, còn *xú xuân / sư* có hoa ghi **hữu tiểu độc** hoặc *nhất vân vô độc*), **Ma phấn / hoa gai dầu** (Quyển 7 — phân biệt rõ hạt *ma tử* và hoa *ma phấn* có độc!), **Hạnh nhân sống** (Quyển 7), và **Tỏi rừng / Tiểu toán** (Quyển 8 — ghi rõ hơi độc)!
 - **Mã xỉ hiện (Rau sam) mang tên Ngũ hành thảo (Quyển 8 — Thái bộ):** Một chi tiết tuyệt đẹp gắn thẳng vào triết lý **Ngũ hành — Đông y vận khí** trên *YI-Chronos*! Chính văn giải thích rau sam được gọi là **Ngũ hành thảo** vì hội đủ năm màu: **lá xanh (Mộc), thân đỏ (Hỏa), hoa vàng (Thổ), rễ trắng (Kim) và hạt đen (Thủy)**!
 - **Kiều mạch miêu (Quyển 7 — Mễ cốc bộ) và Ngự mễ hoa (anh túc cổ, Quyển 7):** Cho thấy sự khảo sát vô cùng cởi mở của đầu thế kỷ XV — đồng thời **nhấn mạnh ranh giới pháp lý & y tế hiện đại**: *anh túc* là loài bị pháp luật nghiêm cấm trồng và sử dụng tự do ngày nay!
 
@@ -167,4 +167,4 @@ Tần suất **109 lượt địa danh** tập trung dày đặc quanh vùng đ�
 
 ### Kết luận phục dựng
 
-Mười trang phục dựng *Cứu Hoang Bản Thảo* bảo toàn trung thực **43.638 chữ Hán thuộc bộ CJK chuẩn và mở rộng A–G** từ bản *Văn Uyên Các Tứ Khố Toàn Thư*: ghi nhận trọn **414 loài thực vật cứu đói** (138 cũ + 276 mới trồng thực nghiệm tại Khai Phong năm **1406**), chiến công đính chính lỗi *Chu Hiến Vương* cho **Lý Thời Trân**, kỹ thuật chế biến **trần — vo — ngâm** (1.167 lượt), **50 mã chữ hiếm A–F**, và cảnh báo an toàn thực vật học hiện đại!
+Mười trang phục dựng *Cứu Hoang Bản Thảo* bảo toàn trung thực **43.638 chữ Hán thuộc bộ CJK chuẩn và mở rộng A–G** từ bản *Văn Uyên Các Tứ Khố Toàn Thư*: ghi nhận trọn **414 loài thực vật cứu đói** (138 cũ + 276 mới trồng thực nghiệm tại Khai Phong năm **1406**), chiến công đính chính lỗi *Chu Hiến Vương* cho **Lý Thời Trân**, kỹ thuật chế biến **trần — vo — ngâm** (1.169 lượt), **50 mã chữ hiếm A–F**, và cảnh báo an toàn thực vật học hiện đại!
