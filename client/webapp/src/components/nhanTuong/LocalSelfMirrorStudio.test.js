@@ -1,5 +1,6 @@
 import { createApp, h, nextTick } from "vue";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import * as voiceMeter from "../../utils/nhanTuongVoiceMeter.js";
 import LocalSelfMirrorStudio from "./LocalSelfMirrorStudio.vue";
 import { clearLocalMirrorSummary, loadLocalMirrorSummary } from "../../utils/localMirrorBridge.js";
 
@@ -39,12 +40,14 @@ describe("LocalSelfMirrorStudio (100% cục bộ · 0 byte tải lên)", () => {
       expect(txt).not.toContain(bad);
     }
 
-    // Chuyển qua cả 3 trạm Mặt / Chỉ Tay / Vân Tay
+    // Chuyển qua cả 4 trạm Mặt / Chỉ Tay / Vân Tay / Thanh Âm
     const tabs = host.querySelectorAll("button[role='tab']");
-    expect(tabs.length).toBe(3);
+    expect(tabs.length).toBe(4);
     tabs[1].click();
     await nextTick();
     tabs[2].click();
+    await nextTick();
+    tabs[3].click();
     await nextTick();
     tabs[0].click();
     await nextTick();
@@ -195,5 +198,87 @@ describe("LocalSelfMirrorStudio (100% cục bộ · 0 byte tải lên)", () => {
       URL.revokeObjectURL = prevRevoke;
       HTMLAnchorElement.prototype.click = prevClick;
     }
+  });
+
+  it("trạm 4 Thanh Âm đo cục bộ 5 giây, tự điền voiceTone, gộp vào Tầng 2 Khí (20%) và hủy signal khi unmount", async () => {
+    const fetchSpy = vi.spyOn(globalThis, "fetch");
+    let capturedSignal = null;
+    vi.spyOn(voiceMeter, "measureMicrophone5s").mockImplementation(async ({ signal }) => {
+      capturedSignal = signal;
+      return {
+        suggestedCode: "trong_vang",
+        suggestedAmDuAm: "thu_gon_deu",
+        thanhScore: 82,
+        amScore: 76,
+        classicalNoteVi: "Thanh sáng và âm lắng đều.",
+        summaryVi: "Nhịp giọng sáng, rõ chữ (không lưu ghi âm).",
+      };
+    });
+
+    const reports = [];
+    host = document.createElement("div");
+    document.body.appendChild(host);
+    app = createApp({
+      render: () => h(LocalSelfMirrorStudio, { onReportReady: (r) => reports.push(r) }),
+    });
+    app.mount(host);
+    await nextTick();
+
+    const tabs = host.querySelectorAll("button[role='tab']");
+    tabs[3].click();
+    await nextTick();
+
+    host.querySelector(".lsm-voice-btn").click();
+    await Promise.resolve();
+    await nextTick();
+    await Promise.resolve();
+    await nextTick();
+
+    expect(capturedSignal).not.toBeNull();
+    expect(host.querySelector(".lsm-voice-metrics")?.textContent).toContain("82");
+    expect(host.querySelector(".lsm-voice-metrics")?.textContent).toContain("76");
+    expect(host.querySelector('select[aria-label="Chọn nhịp giọng nói"]').value).toBe("am_vung");
+
+    const submitBtn = Array.from(host.querySelectorAll("button.lsm-btn-primary")).find((b) =>
+      b.textContent.includes("Xuất luận giải 3 tầng 2027"),
+    );
+    submitBtn.click();
+    await nextTick();
+
+    expect(reports.length).toBe(1);
+    expect(reports[0].channelsUsed).toContain("Thanh âm");
+    expect(reports[0].tier2.layers[1].detail).toContain("Thanh 82");
+    expect(reports[0].tier2.layers[1].detail).toContain("Âm 76");
+    expect(fetchSpy).not.toHaveBeenCalled();
+
+    // Kiểm bấm "Dừng đo" mở khóa lại nút đo ngay (không kẹt disabled) và hủy đo khi unmount
+    let pendingSignal = null;
+    vi.spyOn(voiceMeter, "measureMicrophone5s").mockImplementation(({ signal }) => {
+      pendingSignal = signal;
+      return new Promise(() => {});
+    });
+    const voiceBtn = host.querySelector(".lsm-voice-btn");
+    voiceBtn.click();
+    await nextTick();
+    expect(voiceBtn.disabled).toBe(true);
+    const stopBtn = Array.from(host.querySelectorAll("button")).find((b) =>
+      b.textContent.includes("Dừng đo"),
+    );
+    expect(stopBtn).toBeTruthy();
+    stopBtn.click();
+    await nextTick();
+    expect(pendingSignal?.aborted).toBe(true);
+    expect(voiceBtn.disabled).toBe(false);
+
+    let unmountSignal = null;
+    vi.spyOn(voiceMeter, "measureMicrophone5s").mockImplementation(({ signal }) => {
+      unmountSignal = signal;
+      return new Promise(() => {});
+    });
+    voiceBtn.click();
+    await nextTick();
+    app.unmount();
+    app = null;
+    expect(unmountSignal?.aborted).toBe(true);
   });
 });

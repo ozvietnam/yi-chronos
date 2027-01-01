@@ -22,6 +22,9 @@ import {
 } from "../../utils/nhanTuongLocalAnalyzer.js";
 import { clearLocalMirrorSummary, saveLocalMirrorSummary } from "../../utils/localMirrorBridge.js";
 import { buildSevenDayPlanIcs } from "../../utils/nhanTuongCalendar.js";
+import { measureMicrophone5s } from "../../utils/nhanTuongVoiceMeter.js";
+import VoiceReadingPrompts from "./VoiceReadingPrompts.vue";
+import VoiceBreathGuide from "./VoiceBreathGuide.vue";
 
 const emit = defineEmits(["open-hoi-tu", "report-ready"]);
 
@@ -69,6 +72,60 @@ const sleepHours = ref(7);
 const stressLevel = ref(3);
 const postureSteady = ref(true);
 const voiceTone = ref("chua_ro");
+const voiceMeasuring = ref(false);
+const voiceNotice = ref("");
+const voiceError = ref("");
+const voiceMetrics = ref(null);
+let voiceAbortController = null;
+
+function mapSuggestedVoiceTone(code) {
+  if (code === "trong_vang" || code === "tram_am") return "am_vung";
+  if (code === "nhanh_gap") return "nhanh_cang";
+  if (code === "nho_nhe" || code === "khan_tam_thoi") return "khe_met";
+  return "";
+}
+
+async function runLocalVoiceMeter5s() {
+  if (voiceMeasuring.value) return;
+  voiceMeasuring.value = true;
+  voiceNotice.value = "";
+  voiceError.value = "";
+  voiceMetrics.value = null;
+  const myController = new AbortController();
+  voiceAbortController = myController;
+  try {
+    const res = await measureMicrophone5s({ durationMs: 5000, signal: myController.signal });
+    if (isUnmounted || myController.signal.aborted || voiceAbortController !== myController) return;
+    const mapped = mapSuggestedVoiceTone(res?.suggestedCode);
+    if (mapped) voiceTone.value = mapped;
+    if (res && (res.thanhScore > 0 || res.amScore > 0)) {
+      voiceMetrics.value = {
+        thanhScore: res.thanhScore,
+        amScore: res.amScore,
+        suggestedAmDuAm: res.suggestedAmDuAm || "chua_ro",
+        classicalNoteVi: res.classicalNoteVi || "",
+      };
+    }
+    voiceNotice.value = res?.summaryVi || "Đã đo xong nhịp giọng ngay trên máy (không lưu ghi âm).";
+  } catch (err) {
+    if (err?.name !== "AbortError" && !isUnmounted && !myController.signal.aborted && voiceAbortController === myController) {
+      voiceError.value = "Chưa mở được micro trực tiếp (quyền bị chặn hoặc thiếu thiết bị). Bạn vẫn có thể tự chọn nhịp giọng bên dưới.";
+    }
+  } finally {
+    if (voiceAbortController === myController) {
+      voiceMeasuring.value = false;
+      voiceAbortController = null;
+    }
+  }
+}
+
+function cancelLocalVoiceMeter() {
+  if (voiceAbortController) {
+    voiceAbortController.abort();
+    voiceAbortController = null;
+  }
+  voiceMeasuring.value = false;
+}
 
 const hasLocalImage = reactive({ face: false, palm: false, fp: false });
 const lastStats = reactive({ face: null, palm: null, fp: null });
@@ -436,6 +493,7 @@ function generateLocalReport() {
     stressLevel: stressLevel.value,
     postureSteady: postureSteady.value,
     voiceTone: voiceTone.value,
+    voiceMetrics: voiceMetrics.value,
   });
   built.palmLabel = palmResult.shapeLabel;
   built.fpLabel =
@@ -517,8 +575,13 @@ function downloadLocalIcs() {
 }
 
 function resetEverything() {
+  cancelLocalVoiceMeter();
   clearAllLocalBuffers();
   clearLocalMirrorSummary();
+  voiceMetrics.value = null;
+  voiceNotice.value = "";
+  voiceError.value = "";
+  voiceTone.value = "chua_ro";
   report.value = null;
   sentToHoiTu.value = false;
   copyNotice.value = "";
@@ -528,6 +591,7 @@ function resetEverything() {
 
 onBeforeUnmount(() => {
   isUnmounted = true;
+  cancelLocalVoiceMeter();
   if (copyNoticeTimer) clearTimeout(copyNoticeTimer);
   if (clickSuppressTimer) clearTimeout(clickSuppressTimer);
   clearAllLocalBuffers();
@@ -556,6 +620,9 @@ onBeforeUnmount(() => {
       </button>
       <button type="button" role="tab" :aria-selected="activeStation === 'fp'" :class="['lsm-tab', { 'is-active': activeStation === 'fp' }]" @click="activeStation = 'fp'">
         3. Vân Tay
+      </button>
+      <button type="button" role="tab" :aria-selected="activeStation === 'voice'" :class="['lsm-tab', { 'is-active': activeStation === 'voice' }]" @click="activeStation = 'voice'">
+        4. Thanh Âm
       </button>
     </div>
 
@@ -778,6 +845,35 @@ onBeforeUnmount(() => {
           </label>
         </div>
       </div>
+    </div>
+
+    <!-- Trạm 4: Thanh Âm & Hơi thở (Web Audio API cục bộ — 0 lưu ghi âm) -->
+    <div v-show="activeStation === 'voice'" class="lsm-station lsm-voice-station">
+      <VoiceReadingPrompts />
+      <div class="lsm-btn-row">
+        <button type="button" class="lsm-btn-primary lsm-voice-btn" :disabled="voiceMeasuring" @click="runLocalVoiceMeter5s">
+          {{ voiceMeasuring ? "Đang đo nhịp giọng 5 giây…" : "Đo nhịp giọng 5 giây (không lưu ghi âm)" }}
+        </button>
+        <button v-if="voiceMeasuring" type="button" class="lsm-btn-ghost" @click="cancelLocalVoiceMeter">
+          Dừng đo
+        </button>
+      </div>
+      <p v-if="voiceNotice" class="lsm-ok" role="status">{{ voiceNotice }}</p>
+      <p v-if="voiceError" class="lsm-warn" role="status">{{ voiceError }}</p>
+      <div v-if="voiceMetrics" class="lsm-voice-metrics" aria-label="Chỉ số Thanh và Âm đo tại máy">
+        <div class="lsm-vm-row">
+          <span class="lsm-vm-label">Thanh (lực phát)</span>
+          <div class="lsm-vm-track"><div class="lsm-vm-fill" :style="{ width: `${voiceMetrics.thanhScore}%` }" /></div>
+          <span class="lsm-vm-val">{{ voiceMetrics.thanhScore }}</span>
+        </div>
+        <div class="lsm-vm-row">
+          <span class="lsm-vm-label">Âm (độ lắng)</span>
+          <div class="lsm-vm-track"><div class="lsm-vm-fill is-am" :style="{ width: `${voiceMetrics.amScore}%` }" /></div>
+          <span class="lsm-vm-val">{{ voiceMetrics.amScore }}</span>
+        </div>
+        <p v-if="voiceMetrics.classicalNoteVi" class="lsm-mini-note">{{ voiceMetrics.classicalNoteVi }}</p>
+      </div>
+      <VoiceBreathGuide :suggested="voiceMetrics?.suggestedAmDuAm === 'hut_hoi'" />
     </div>
 
     <!-- Nhịp sinh hoạt hôm nay (ưu tiên cao hơn hình tĩnh) -->
@@ -1007,6 +1103,22 @@ onBeforeUnmount(() => {
 .lsm-action-bar { margin-top: 12px; }
 .lsm-camera-box { margin-bottom: 12px; }
 .lsm-video { width: 100%; max-width: 320px; border-radius: 10px; border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21)); margin-bottom: 8px; }
+.lsm-voice-station { display: flex; flex-direction: column; gap: 10px; }
+.lsm-voice-metrics {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
+  background: var(--read-bg-soft, #16110d);
+}
+.lsm-vm-row { display: grid; grid-template-columns: 118px minmax(0, 1fr) 32px; gap: 8px; align-items: center; font-size: 0.84rem; }
+.lsm-vm-label { color: var(--read-text, #f0e6d5); font-weight: 600; }
+.lsm-vm-track { height: 8px; border-radius: 999px; background: var(--read-note-bg, #221b14); border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21)); overflow: hidden; }
+.lsm-vm-fill { height: 100%; background: var(--read-han, #e8be5a); border-radius: 999px; }
+.lsm-vm-fill.is-am { background: var(--read-jade-soft, #9ecbb3); }
+.lsm-vm-val { text-align: right; font-variant-numeric: tabular-nums; color: var(--read-text-soft, #e0d2bc); }
 .lsm-mini-note { margin: 0; font-size: 0.83rem; color: var(--read-text-soft, #e0d2bc); line-height: 1.4; }
 .lsm-warn { margin: 6px 0; font-size: 0.84rem; color: var(--read-vermilion-text, var(--read-red, #f27e68)); }
 .lsm-ok { margin: 6px 0; font-size: 0.84rem; color: var(--read-green, #9ecbb3); }
