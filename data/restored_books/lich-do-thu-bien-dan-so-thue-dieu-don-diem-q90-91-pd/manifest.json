@@ -1,0 +1,25 @@
+{
+  "book_id": "lich-do-thu-bien-dan-so-thue-dieu-don-diem-q90-91-pd",
+  "title_vi": "Đồ Thư Biên Quyển 90–91 (Nhân Khẩu Hoàng Sách, Nhất Điều Tiên Pháp & Đồn Điền Diêm Pháp)",
+  "title_orig": "Do Thu Bien Quyen 90-91 (Nhan Khau Hoang Sach, Nhat Dieu Tien Phap & Don Dien Diem Phap)",
+  "author": "Chương Hoàng",
+  "author_vi": "Chương Hoàng (Minh) biên soạn · Khâm Định Tứ Khố Toàn Thư",
+  "era_vi": "Minh (Đồ Thư Biên · Tử Bộ Loại Thư Loại)",
+  "school": "phong_thuy",
+  "subject_id": "lich_phong_thuy",
+  "source_edition": "Đồ Thư Biên (Khâm Định Tứ Khố Toàn Thư · Quyển 90–91 · Tử Bộ Loại Thư Loại)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Đồ Thư Biên Quyển 90–91 của Chương Hoàng trên bản Khâm Định Tứ Khố Toàn Thư: gộp chung đạt 45.396 ký tự (45.397 gồm xuống dòng cuối) trên 312 dòng với 44.615 chữ Hán (44.273 thông dụng, 128 A, 210 B, 2 C, 1 D), 9 ô vuông khuyết chữ (thuần văn 38.757 ký tự / 7 ô vuông). Quyển 90 (Lịch Đại Dân Số, Hoàng Sách Hồng Vũ – Hoằng Trị 15 – Gia Tĩnh 21, Thuế Tô Châu – Hoài An, Chu Thầm, Quế Ngạc & Nhất Điều Tiên Pháp Giang Tây) dài 22.378 ký tự / 238 dòng / 21.775 chữ Hán / 3 ô vuông; Quyển 91 (24 Đô Ty Vệ Sở Đồn Điền, Khai Trung vs Hoằng Trị 5 Diệp Kỳ, Hoắc Thao, Quản Hoài Lý, 24 Trường Lư & Thạch Liên Tử, Giải Trì 1571 & Hoa Mã Trì) dài 23.017 ký tự / 74 dòng / 22.840 chữ Hán / 6 ô vuông. Tủ sách Lịch Pháp & Phong Thủy.",
+  "bytes_utf8": 42918
+}
