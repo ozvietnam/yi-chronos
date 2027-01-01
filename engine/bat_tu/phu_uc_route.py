@@ -68,6 +68,7 @@ class PhuUcResult:
     trich_dan: list[dict]        # [{sach, dong, noi_dung}]
     hanh_dong: list[str]         # gợi ý concrete
     sach_nguon: list[str] = field(default_factory=list)
+    plain_dual: dict[str, str] | None = None
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -484,6 +485,8 @@ def route_phu_uc(tu_tru: dict) -> PhuUcResult:
     dung_elements = [resolve_thap_than_element(dt, day_master_element) for dt in path["dung_than"]]
     ky_elements = [resolve_thap_than_element(kt, day_master_element) for kt in path["ky_than"]]
 
+    from .dung_than_plain import dung_than_method_plain_pair
+
     return PhuUcResult(
         day_master_stem=day_master_stem,
         day_master_element=day_master_element,
@@ -502,6 +505,7 @@ def route_phu_uc(tu_tru: dict) -> PhuUcResult:
             "Dự đoán Tứ Trụ (Thiệu Vĩ Hoa)",
             "Dự báo theo Tử Bình",
         ],
+        plain_dual=dung_than_method_plain_pair("phu_uc"),
     )
 
 
@@ -559,4 +563,16 @@ def render_phu_uc_markdown(result: PhuUcResult) -> str:
         "Kết quả đưa ra Hỉ–Kỵ thần theo phép cổ — không dự đoán \"sẽ thành/bại\". "
         "Lá số chỉ phản chiếu cấu trúc khí; hành động thực tế là của bạn."
     )
+    pd = result.plain_dual if isinstance(result.plain_dual, dict) else None
+    if pd and pd.get("tuong_doi_song_hien_dai"):
+        label = pd.get("plain_label") or "Bồi chỗ nhẹ, bớt chỗ tràn"
+        thien_nhien = (pd.get("tuong_thien_nhien") or "").rstrip(".")
+        hien_dai = str(pd["tuong_doi_song_hien_dai"]).rstrip(".")
+        dieu_tiet = pd.get("dieu_tiet") or ""
+        parts = [f"Đời sống 2027: {hien_dai}."]
+        if thien_nhien:
+            parts.insert(0, f"{thien_nhien} ·")
+        if dieu_tiet:
+            parts.append(dieu_tiet)
+        lines.append(f"\n> **Diễn giải đời thường ({label}):** {' '.join(parts)}")
     return "\n".join(lines)
