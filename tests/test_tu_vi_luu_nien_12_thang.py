@@ -166,9 +166,25 @@ def test_api_get_luu_nien_12_thang_happy_and_errors(monkeypatch):
     assert client.get("/api/tu-vi/luu-nien-12-thang", params={"at": "1990-05-15T10:00", "gender": "khac"}).status_code == 422
     assert client.get("/api/tu-vi/luu-nien-12-thang", params={"at": "1990-05-15T10:00", "year": 1800}).status_code == 422
     assert client.get("/api/tu-vi/luu-nien-12-thang", params={"at": "not-a-date"}).status_code == 422
+    assert client.get("/api/tu-vi/luu-nien-12-thang", params={"at": "1990-05-15"}).status_code == 422
     r_tz = client.get("/api/tu-vi/luu-nien-12-thang", params={"at": "1990-05-15T10:00", "tz": "Invalid/No_Such_Zone"})
     assert r_tz.status_code == 422
     assert "Invalid/No_Such_Zone" not in r_tz.text
+    r_tz_long = client.get("/api/tu-vi/luu-nien-12-thang", params={"at": "1990-05-15T10:00", "tz": "A" * 300})
+    assert r_tz_long.status_code == 422
+    assert "AAAA" not in r_tz_long.text
+    r_phai = client.get(
+        "/api/tu-vi/luu-nien-12-thang",
+        params={"at": "1990-05-15T10:00", "tu_hoa_phai": "phai_khong_ton_tai"},
+    )
+    assert r_phai.status_code == 422
+    assert "Phái Tứ Hóa không hợp lệ." in r_phai.text
+    # NFD macOS Unicode gender "nữ" must succeed
+    r_nfd = client.get(
+        "/api/tu-vi/luu-nien-12-thang",
+        params={"at": "1990-05-15T10:00:00", "gender": "n\u01b0\u0303", "year": 2027},
+    )
+    assert r_nfd.status_code == 200
     # Ensure ADR-0040 VN 1965 birth matches direct engine call (no double shift!)
     r_65 = client.get("/api/tu-vi/luu-nien-12-thang", params={"at": "1965-05-15T10:00:00", "year": 2027})
     assert r_65.status_code == 200

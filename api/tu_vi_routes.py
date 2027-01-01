@@ -182,15 +182,23 @@ def tu_vi_luu_nien_12_thang(
 
     Gọi trực tiếp `engine.tu_vi.luu_nien_12_thang.tinh_luu_nien_12_thang_tet` (không gọi đúp
     `doi_gio.gio_chuan` vì `cast_la_so_from_birth` -> `gio_mat_troi` đã xử lý ADR-0040).
+    Các trường văn bản (`ba_tang_*`, `goi_y_*`) dùng `"Cộng Sự"`; khóa/nhãn cấu trúc gốc
+    (`palace`, `cung_luu_nguyet`, `signature_tokens`) giữ nguyên để tương thích bộ test engine.
     """
     from engine.tu_vi.from_birth import nam_am_lich_hien_tai
     from engine.tu_vi.holistic_verifier import validate_birth_longitude
     from engine.tu_vi.luu_nien_12_thang import tinh_luu_nien_12_thang_tet
+    from engine.tu_vi.tu_hoa_phai import chuan_phai
 
     at_clean = at.strip()
+    if "T" not in at_clean.replace(" ", "T"):
+        raise HTTPException(
+            status_code=422,
+            detail="Thời điểm sinh (at) cần có cả ngày và giờ (YYYY-MM-DDTHH:MM).",
+        )
     _validate_iso_datetime(at_clean, "Thời điểm sinh (at)")
 
-    g_raw = gender.strip().lower()
+    g_raw = normalize_gender_nfc(gender)
     if g_raw in ("nam", "male", "m"):
         g_norm = "nam"
     elif g_raw in ("nữ", "nu", "female", "f"):
@@ -216,18 +224,24 @@ def tu_vi_luu_nien_12_thang(
             detail="Tham số year phải nằm trong khoảng 1900 đến 2100.",
         )
 
-    tz_clean = tz.strip() or "Asia/Ho_Chi_Minh"
-    if tz_clean.lower() not in ("asia/ho_chi_minh", "asia/saigon", "etc/gmt-7", "etc/gmt-8"):
-        from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+    try:
+        tz_clean = _validate_timezone(tz)
+    except HTTPException as exc:
+        raise HTTPException(
+            status_code=422,
+            detail="Tham số múi giờ (tz) không hợp lệ.",
+        ) from exc
+
+    phai_clean = tu_hoa_phai.strip() if tu_hoa_phai and tu_hoa_phai.strip() else None
+    if phai_clean is not None:
         try:
-            ZoneInfo(tz_clean)
-        except (ZoneInfoNotFoundError, ValueError, KeyError) as exc:
+            phai_clean = chuan_phai(phai_clean)
+        except ValueError as exc:
             raise HTTPException(
                 status_code=422,
-                detail="Tham số múi giờ (tz) không hợp lệ.",
+                detail="Phái Tứ Hóa không hợp lệ.",
             ) from exc
     prov_clean = province.strip() if province and province.strip() else None
-    phai_clean = tu_hoa_phai.strip() if tu_hoa_phai and tu_hoa_phai.strip() else None
 
     try:
         return tinh_luu_nien_12_thang_tet(
