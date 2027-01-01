@@ -564,8 +564,11 @@ defineExpose({ openTask });
   font-size: 0.875rem;
   box-sizing: border-box;
 }
-.m-row { display: flex; gap: 0.35rem; }
-.m-row input, .m-row select { flex: 1; margin-bottom: 0; }
+.m-row { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; margin-bottom: 0.35rem; }
+.m-person .m-row :deep(.pp) { flex: 1 1 180px; min-width: 0; max-width: 100%; }
+.m-person .m-row :deep(.pp-sel) { flex: 1 1 0; width: auto; min-width: 0; text-overflow: ellipsis; overflow: hidden; margin-bottom: 0; }
+.m-person .m-row > select { flex: 0 0 76px; width: 76px; min-width: 76px; margin-bottom: 0; }
+.m-person .m-row > input { flex: 1 1 0; min-width: 0; margin-bottom: 0; }
 
 .btn-primary, .btn-secondary {
   min-height: 44px;
