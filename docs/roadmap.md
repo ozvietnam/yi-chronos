@@ -9,7 +9,7 @@
 | Trụ đích | Trạng thái đo thật (`5d6c6ab61` / live `BnblVtsl`) | Đích tiếp theo | Bằng chứng |
 | :--- | :--- | :--- | :--- |
 | **1. Kho sách PD (`710` bộ)** | **`710` thư mục `data/restored_books`** · đã về đích **`8/8` lô sách cổ** (`#1939`, `#1957`, `#1986`, `#1968`, `#1974`, `#1981`, `#1985`, `#1980` + **`#2036` W205** — **`348` cuốn / đóng `179` PR lẻ**), **`0` PR `w*-pd-*`** | Duy trì khóa kiểm duyệt & bổ sung 12 môn sạch | `#1939`, `#1957`, `#1968`, `#1974`, `#1980`, `#1981`, `#1985`, `#1986` |
-| **2. Trải nghiệm 3 tầng & Tết 2027** | **Tổng Vận Đinh Mùi 2027** (`#1960/#1965/#1969/#1975/#1987`) + **Lưu Nguyệt 2027** (`#1938/#1958/#1961/#1984/#2017`) đã gộp; mốc cứng `2026→2027` sạch (`stale2026Hits = []`); `#2008` & `#2013` đã gộp (`705f0119d`) | Đưa `#2008/#2013/#2017` lên Wave 43; đã gộp `#2037` (Ca 385B) | `#1937`, `#1954`, `#1987`, `#2008`, `#2013`, `#2017` |
+| **2. Trải nghiệm 3 tầng & Tết 2027** | **Tổng Vận Đinh Mùi 2027** + **Lưu Nguyệt 2027** (`#2017`) + `#2008` + `#2013` đã **LIVE Wave 44**; mốc cứng `2026→2027` sạch (`stale2026Hits = []`); `#2037` (Ca 385B) đã gộp | Đưa `#2031/#2032/#2034/#2036/#2037` lên Wave 45 | `#1987`, `#2008`, `#2013`, `#2017`, `#2037` |
 | **3. Bảo mật, quyền riêng tư & PDF sạch** | `POST /api/nhan-tuong/phan-tich-anh` → **`410`**; **Phòng Tự Soi cục bộ 4 kênh** (`#1946/#1995/#2000`); **`[382-PDF-01]`** (`#1998`) live Wave 42; **`#2030` (`[385-PDF-02]`)** đã **LIVE Wave 44**; `#2031/#2032/#2034` đã gộp | Gộp `#2042` (W206) & `#2044` (385-LN12) | `#1953`, `#1988–#1991`, `#1998`, `#2030` |
 | **4. Kiểm định & hạ tầng** | **`EXPECTED_FILES = 534`** (`tests/gate_files.txt`); `deploy.yml` nâng trần `40` phút (`#2011`); Đông y 5/5 hành & mốc Can Chi `Ất Hợi` (`2027-02-06 = Bính Thìn`) live | Giữ bất biến `_dep_require_ == 2` & `ĐẠT` + CI xanh trước mọi lần gộp | `#1970`, `#1972`, `#2011`, `scripts/ci/gate.sh` |
 
@@ -32,5 +32,5 @@
 - Giữ khóa *Cheiro 1959*, cấm dịch *Kim Thuyết*, giữ khóa `thiet-ban-than-so` (`403`), chặn `ha-lac-xuan-cang` trong `engine/yi_wiki/store.py` (`#1085`). *Campbell 1931* mở từ `2027-01-01T00:00:00Z` (`#1314`).
 
 ## 🟢 0 mục chờ CEO · ⏭️ Việc tiếp theo
-1. Theo dõi **`GHCR Wave 43`** (`35a819962`+) → deploy & tái kiểm `Ca 386` (gồm `#1980`, `#2008`, `#2013`, `#2017`).
-2. Gộp **`#2030`** (`[385-PDF-02]`, đã `ĐẠT 0/0/0/1`) khi CI xanh và đã gộp `#2037` (Ca 385B) / `useBirthShare.js`.
+1. Theo dõi **`GHCR Wave 45`** (`53210333730` @ `6f85e6981`+: `#2031/#2032/#2034/#2036` W205) → deploy & tái kiểm `Ca 387`.
+2. Gộp **`#2042`** (`W206`, `EXPECTED_FILES=535`), **`#2044`** (`[385-LN12]`, đã `ĐẠT`) và **`#2045`** (`LuuNguyet2027Card`) khi CI xanh.

@@ -388,6 +388,7 @@ describe("LuuNguyet2027Card", () => {
     bt.open = true;
     bt.dispatchEvent(new Event("toggle"));
     await flush();
+    expect(bt.querySelector(".ln27-bt-sum")?.textContent?.trim()).toBe("Lời giải 3 tầng đời thường năm 2025");
     expect(bt.textContent).not.toContain("năm năm");
     expect(bt.textContent).not.toContain("Đằng Sơn");
     expect(bt.textContent).toContain("cung Cộng sự");
