@@ -18,7 +18,7 @@ Hai quyển 86 và 87 hợp thành trục **Hộ Tào – Điền Phú** trong �
 | **Riêng Quyển 87** (*Điền Phú · Tỉnh Điền*) | **23.561 ký tự** (23.562) | 95 dòng | **23.318 chữ Hán** (23.251 thông dụng · 39 A · 21 B · 7 D) | 6 ô vuông · 21 dấu neo đồ biểu · 44 tiểu chú |
 | **Thuần văn Quyển 87** | **21.814 ký tự** (21.815) | 84 dòng | **21.715 chữ Hán** (21.658 thông dụng · 34 A · 16 B · 7 D) | 5 ô vuông khuyết chữ |
 
-- **Ghi chú khảo cổ mặt chữ:** Trong tổng cộng **15 ô vuông khuyết chữ** của hai quyển (9 ở Quyển 86, 6 ở Quyển 87), có **14 vị trí** thuộc bản khắc Tứ Khố ghi mô tả nét (*Huyền* 3 lần ở thiên Câu Cổ, *Hương/Dương*, *Ký/Yêu*, *Bác*, *Huyễn*), cùng **1 ô khuyết nguyên bản** nằm ngay trong mục *Đường Quân Điền Pháp* quyển 87 (*nô tỳ phóng lương giả phụ □ hương*).
+- **Ghi chú khảo cổ mặt chữ:** Trong tổng cộng **15 ô vuông khuyết chữ** của hai quyển (9 ở Quyển 86, 6 ở Quyển 87), có **14 vị trí** thuộc bản khắc Tứ Khố ghi mô tả nét (**Quyển 86:** *Huyền* 3 lần tại thiên Câu Cổ, 1 ô khuyết bộ *Địch* ở *Nhung Địch Hoang Phục*, *Dương* 3 lần ở *Hán Thập Tam Bộ* và *Cổ Kim Quận Quốc*, *Qua* 2 lần ở *Qua phân*; **Quyển 87:** 1 ô khuyết bộ *Bỉ* ở *Đô Bỉ*, *Bác* 1 lần và *Huyễn* 1 lần ở *Thủy Tâm Diệp Thích*, 1 ô khuyết chữ *Tỷ* trong *Chu Lễ · Thiên Quan Thái Tể*, *Tràng* 1 lần ở *Tràng Phố*), cùng **1 ô khuyết nguyên bản** nằm ngay trong mục *Đường Quân Điền Pháp* quyển 87 (*nô tỳ phóng lương giả phụ □ hương*).
 
 ---
 
@@ -112,12 +112,12 @@ Chương Hoàng bác bỏ thuyết gượng ép cho rằng *Chu cửu châu rộ
 | **Hoàng Đế · Chuyên Húc · Đế Cốc** | Chia **Cửu Châu** & **Vạn Quốc** | *Ung, Kinh, Dự, Duyện, Lương, Ký, Thanh, Từ* (gặp **1 ô khuyết tự** sau chữ *Duyện*) |
 | **Nghiêu · Thuấn · Hạ** | **Nghiêu Ngũ Phục** · **Thuấn Thập Nhị Châu** · **Hạ Cửu Châu** | Thuấn tách Ký lập **U – Tịnh**, tách Thanh lập **Doanh** thành **12 Châu** (phong 12 Trấn Sơn) |
 | **Nhà Tần (Thủy Hoàng)** | **36 Quận** + **40 Huyện mới** phương Nam & Hà Nam | Ghi đủ 36 tên từ *Tam Xuyên, Hà Nam, Nam Dương* đến *Ba Quận, Thục Quận, Kiềm Trung, Trường Sa, Nội Sử*; mở thêm *Quế Lâm, Nam Hải, Tượng Quận, Mân Trung* |
-| **Tây Hán (Vũ Đế)** | **13 Bộ (Thứ Sử)** · Tăng lên **17 Quận mới** biên viễn | Liệt kê **13 Bộ:** (ô khuyết tự — *Tư Lệ*), **Kinh, Dự, Duyện, Lương, U, Ký, Thanh, Tịnh, Từ Ích, Sóc Phương, Giao Chỉ**; cộng thêm 17 quận mở mang Tây Vực – Lạc Lãng – Huyền Thổ |
+| **Tây Hán (Vũ Đế)** | **13 Bộ (Thứ Sử)** · Tăng lên **17 Quận mới** biên viễn | Liệt kê đủ **13 Bộ:** **Dương** (ô khuyết tự bản Tứ Khố mang tự dạng chữ *Dương*, tức Dương Châu), **Kinh, Dự, Duyện, Lương, U, Ký, Thanh, Tịnh, Từ, Ích** (bản khắc in sát hai chữ *Từ Ích*), **Sóc Phương, Giao Chỉ**; kèm tiểu chú ghi các quận đặt thêm tại vùng Tây Nam Di – Hà Tây – Triều Tiên (*Kiền Vi, Thương Hải, Sóc Phương, Tửu Tuyền, Vũ Uy, Tang Kha, Việt Huề, Nhạn Môn, Thẩm Lê, Vấn Sơn, Vũ Đô, Trương Dịch, Đôn Hoàng, Ích Châu, Lạc Lãng, Lâm Đồn, Huyền Thố, Chân Phiên*) |
 | **Nhà Đường** | **Đường Thập Đạo** tăng thành **Thập Ngũ Đạo** | *Quan Nội, Hà Nam, Hà Đông, Hà Bắc, Sơn Nam, Lũng Hữu, Hoài Nam, Giang Nam, Kiếm Nam, Lĩnh Nam* (sau thêm Kinh Kỳ, Đô Kỳ, Kiềm Trung, chia đôi Sơn Nam & Giang Nam) |
 | **Nhà Tống** | **Tống Tứ Kinh Nhị Thập Tứ Lộ** | *Đông Kinh, Tây Kinh, Nam Kinh, Bắc Kinh* cùng 24 Lộ từ Chiết Tây, Chiết Đông đến Lưỡng Quảng, Hà Đông |
 | **Nhà Nguyên** | **1 Trung Thư Tỉnh + 11 Hành Tỉnh** | Hệ thống Hành Trung Thư Tỉnh đặt nền móng cho tỉnh giới Trung Hoa cận đại |
 
-(Lưu ý: Hai dòng cuối *Cổ Kim Quận Quốc Duyên Cách* bàn chuyện chia đất cắt nước có 2 ô khuyết tự tương đương chữ **Quân** — địa bình quân phân; và suốt đoạn bàn *Thục toàn chế Ba Kiềm* có 1 ô khuyết chữ đứng cạnh từ **Man**).
+(Lưu ý hiệu đính văn bản Quyển 86: trong mục *Cổ Kim Quận Quốc Duyên Cách* ở Dòng 76, câu nguyên văn chép **Thục toàn chế Ba Thục** gồm hai châu Ích – Lương, đồng thời giữ 2 ô khuyết bản Tứ Khố mang tự dạng chữ **Dương** tại cụm *Duyện [Dương]* và *U [Dương] Man*; còn 2 ô khuyết mang tự dạng chữ **Qua** — *qua phân*, nghĩa là chia cắt đất phong như bổ dưa — xuất hiện tại phần nghị luận *Phong Kiến – Quân Huyện* ở Dòng 78 và Dòng 81).
 
 ### 3. Tổng Kết Phong Kiến Quận Huyện Tổng Luận (Chu Hy Phân Tích Liễu Tông Nguyên & Hồ Dần)
 Khép lại Quyển 86, Chương Hoàng dẫn nguyên văn lời **Chu Hy** (*Chu Tử*) đối thoại hai học giả Đường – Tống là **Liễu Tử Hậu (Liễu Tông Nguyên)** bài *Phong Kiến Luận* và **Hồ Minh Trọng (Hồ Dần)** bênh vực *Phong kiến*:
@@ -159,7 +159,7 @@ Dẫn câu kinh điển trong *Mạnh Tử*: *Phương lý nhi tỉnh, tỉnh c�
 ### 2. Tỉnh Điền Tổng Luận — Hai Luồng Phản Biện Thực Tế Của Lão Tuyền Tô Tuân & Thủy Tâm Diệp Thích
 Khác với các Nho sinh lý thuyết chỉ hô hào phục cổ, Chương Hoàng đưa thẳng hai bài nghị luận thực chứng cực mạnh thời Tống vào *Đồ Thư Biên* để cảnh tỉnh nguy cơ giáo điều:
 - **Lão Tuyền Tô Tuân:** Đời nhà Chu giữ *Tỉnh Điền*, từ khi bỏ đi, **người cày thì không có ruộng, người có ruộng thì không cày** (*canh giả chi điền tư ư phú dân*); tá điền chịu cảnh mùa hè nhổ cỏ mùa thu gặt hái rồi nộp **một nửa hoa lợi** cho chủ đất ngồi mát chỉ tay, một chủ hưởng lợi của mười nông dân nên nhà giàu càng giàu mạnh mà nông dân cùng cực bỏ hoang đồng ruộng.
-- **Thủy Tâm Diệp Thích** (*Tiến Quyển*): Tuy đồng cảm với nỗi khổ của nông dân, Diệp Thích chỉ thẳng hai sự thực phũ phàng mà nho sinh bàn sách ít dám nói tới: (1) Nếu không thu hồi hết ruộng đất thiên hạ về tay nhà nước thì **tuyệt đối không thể vẽ Tỉnh Điền**; (2) Kể cả có thu hết ruộng thiên hạ về tay quan phủ đi nữa thì bối cảnh chính trị – binh nông – đê điều đương đại cũng không thể vận hành theo lối cổ Chu Công được nữa. Muốn cứu dân, chỉ nên tìm cách chống kiêm tính và làm nhẹ thuế dịch phù hợp với thực tại xã hội chứ không nên ôm bản đồ vẽ ô vuông trên giấy suông (trong đoạn văn của Diệp Thích xuất hiện **2 ô khuyết tự** tại chữ **Ký/Hựu** và chữ **Huyễn/Khuy**).
+- **Thủy Tâm Diệp Thích** (*Tiến Quyển*): Tuy đồng cảm với nỗi khổ của nông dân, Diệp Thích chỉ thẳng hai sự thực phũ phàng mà nho sinh bàn sách ít dám nói tới: (1) Nếu không thu hồi hết ruộng đất thiên hạ về tay nhà nước thì **tuyệt đối không thể vẽ Tỉnh Điền**; (2) Kể cả có thu hết ruộng thiên hạ về tay quan phủ đi nữa thì bối cảnh chính trị – binh nông – đê điều đương đại cũng không thể vận hành theo lối cổ Chu Công được nữa. Muốn cứu dân, chỉ nên tìm cách chống kiêm tính và làm nhẹ thuế dịch phù hợp với thực tại xã hội chứ không nên ôm bản đồ vẽ ô vuông trên giấy suông (trong đoạn văn của Diệp Thích xuất hiện **2 ô khuyết tự** mang tự dạng chữ **Bác** ở cụm *dụng bác* và chữ **Huyễn** ở cụm *tương huyễn*).
 
 ### 3. Quẻ Sư (Địa Trung Hữu Thủy) & Kinh Dịch Lý Tính Thủy Lợi (Dòng L59)
 Điểm sáng kết nối trực tiếp *Đồ Thư Biên Quyển 87* với **Tủ sách Kinh Dịch & Phong Thủy** nằm ngay tại bài tựa đồ biểu **Dòng L59**:
@@ -181,14 +181,14 @@ Khác với các Nho sinh lý thuyết chỉ hô hào phục cổ, Chương Hoà
 | **Nhất Dịch Chi Địa** (Đất trung bình nghỉ 1 năm cày 1 năm) | Nhà **200 mẫu** | **1 triền + 100 mẫu điền + 100 mẫu thái điền** | **Trung địa:** nhà **6 người**, **2 nhà chung 5 người** làm đất · Thực lấy **1/2** hoa lợi |
 | **Tái Dịch Chi Địa** (Đất xấu nghỉ 2 năm mới cày 1 năm) | Nhà **300 mẫu** | **1 triền + 100 mẫu điền + 200 mẫu thái điền** | **Hạ địa:** nhà **5 người**, có thể ra làm đất **2 người** · Thực lấy **1/3** hoa lợi |
 
-(Biện giải: *Trị Địa Tổng Luận* L66 giải thích gọn vì sao *Thái điền* ở đây là ruộng nghỉ canh luân phiên chứ không phải bãi cỏ; riêng đất đồi xiên góc lệch không đủ 100 mẫu vuông được **hợp toán diện tích nhiều mảnh cộng bù cho tròn 100 mẫu** mà vẫn thông suốt không nghẽn phép; cùng ghi nhận 1 ô khuyết tự ở chữ **Phú/Tế** tại cụm *chức nữ hóa trị ty □* ở dòng 37).
+(Biện giải: *Trị Địa Tổng Luận* L66 giải thích gọn vì sao *Thái điền* ở đây là ruộng nghỉ canh luân phiên chứ không phải bãi cỏ; riêng đất đồi xiên góc lệch không đủ 100 mẫu vuông được **hợp toán diện tích nhiều mảnh cộng bù cho tròn 100 mẫu** mà vẫn thông suốt không nghẽn phép; cùng ghi nhận 1 ô khuyết tự xếp chồng trên dưới ở cụm *tần phụ hóa trị ty □* tại dòng 37 — tức chữ **Tỷ** chỉ nghề dệt tơ gai trong *Chu Lễ · Thiên Quan Thái Tể*).
 
 ### 2. Bảng So Sánh Phép Câu Tuất (Lục Hương Toại · Bộ 10) Và Tỉnh Điền (Đô Bỉ · Bộ 9)
 
 | Chỉ tiêu hình học – thủy lợi | **Phép Câu Tuất** (*Toại Nhân* · Ngoại Giao Bình Nguyên) | **Phép Tỉnh Điền** (*Tượng Nhân* · Đô Bỉ Thái Ấp) |
 | :--- | :--- | :--- |
 | Nguyên tắc đếm số (*Chu Tử Ngữ Lục*) | **Dĩ Thập Vi Số** (10 phu thành 100 phu thành 1.000 phu thành 10.000 phu) | **Dĩ Cửu Vi Số** (9 phu vi Tỉnh, 4 Tỉnh vi Ấp, 900 phu/Thành, 90.000 phu/Đồng) |
-| Bậc 1: **Phu / Toại** (1 hộ) | Giữa các phu có rãnh **Toại** rộng **2 xích**, sâu **2 xích**, trên có đường nhỏ *Kính* | Quanh 1 mẫu đầu có đường nước **Quyến** rộng **1 xích**, sâu **1 xích**; ngoài ranh có đường **Thủ Bội** rộng **2 xích**, sâu **2 xích** |
+| Bậc 1: **Phu / Toại** (1 hộ) | Giữa các phu có rãnh **Toại** rộng **2 xích**, sâu **2 xích**, trên có đường nhỏ *Kính* | Quanh 1 mẫu đầu có đường nước **Quyến** rộng **1 xích**, sâu **1 xích**; tại đầu thửa ruộng (*điền thủ*) đào gấp đôi thành rãnh **Toại** rộng **2 xích**, sâu **2 xích** |
 | Bậc 2: **10 Phu / Tỉnh 9 Phu** | **10 phu** có mương **Câu** rộng **4 xích**, sâu **4 xích**, trên có đường **Chẩn** | **9 phu làm 1 Tỉnh** (vuông **1 dặm**): giữa các Tỉnh rộng **4 xích**, sâu **4 xích** gọi **Câu** |
 | Bậc 3: **100 Phu / Thành 10 Dặm** | **100 phu** có kênh **Tuất** rộng **8 xích**, sâu **8 xích**, trên có đường **Đồ** | **Phương 10 dặm gọi Thành**: giữa các Thành rộng **8 xích**, sâu **8 xích** gọi **Tuất** |
 | Bậc 4: **1.000 Phu / Đồng 100 Dặm** | **1.000 phu** có sông nhỏ **Quái** rộng **2 tầm**, sâu **2 tầm**, trên có đường **Đạo** | **Phương 100 dặm gọi Đồng**: giữa các Đồng rộng **2 tầm** (16 xích), sâu **2 nhận** (16 xích) gọi **Quái**, chảy ra **Xuyên** |
@@ -239,13 +239,13 @@ Khác với các Nho sinh lý thuyết chỉ hô hào phục cổ, Chương Hoà
 | Quyển | Vị trí dòng văn | Ngữ cảnh trước và sau dấu ô vuông | Giá trị tự dạng tra cứu |
 | :--- | :--- | :--- | :--- |
 | Quyển 86 | Dòng 6 (*Vũ Cống – Hán Đường Luận*) | *kế □ chi trực*, *câu tam cổ tứ □ trực ngũ*, *câu cổ □ trực* (3 lần) | Chữ **Huyền** (cạnh huyền tam giác vuông) |
-| Quyển 86 | Dòng 9 (*Chức Phương Cửu Phục*) | *man phục di phục yếu phục nhung □ hoang phục* (1 lần) | Chữ **Phục** hoặc chữ **Dị/Kỵ** nối ngầm giữa *Nhung – Hoang phục* |
-| Quyển 86 | Dòng 69 (*Hán Thập Tam Bộ*) | *□ · Kinh · Dự · Duyện · Lương · U · Ký · Thanh · Tịnh · Từ Ích · Sóc Phương · Giao Chỉ* (1 lần) | Ký hiệu bộ đứng đầu danh sách (**Tư** — *Tư Lệ Hiệu Úy Bộ*) |
-| Quyển 86 | Dòng 76 (*Cổ Kim Quận Quốc Duyên Cách*) | *Duyện □ · Nhật nguyệt sở chiếu* và *Thục toàn chế Ba Kiềm · U □ Man* (2 lần) | Ký hiệu đất Châu/Man (chữ **Dương** hoặc chữ **Hương** theo chú Tứ Khố) |
-| Quyển 86 | Dòng 78 & 81 (*Phong Kiến – Quân Huyện*) | *liệt thổ điền nhi □ phân chi* và *ký □ phân phú tùy chi* (2 lần) | Chữ tương ứng phép quân phân ruộng đất |
+| Quyển 86 | Dòng 9 (*Quốc Ngữ · Chu Ngữ* trong *Cửu Kỳ Cửu Phục*) | *bang nội điện phục, bang ngoại hầu phục, hầu vệ tân phục, man di yêu phục, nhung □ hoang phục* (1 lần) | Ô khuyết bộ trái–phải tương ứng chữ **Địch** (*Nhung Địch Hoang Phục*) |
+| Quyển 86 | Dòng 69 (*Hán Thập Tam Bộ*) | *□ · Kinh · Dự · Duyện · Lương · U · Ký · Thanh · Tịnh · Từ · Ích · Sóc Phương · Giao Chỉ* (1 lần) | Chữ **Dương** (*Dương Châu* đứng đầu *Hán Thập Tam Bộ*; nguồn in sát *Từ Ích* đủ 13 bộ) |
+| Quyển 86 | Dòng 76 (*Cổ Kim Quận Quốc Duyên Cách*) | *Ung · Kinh · Dự · Lương · Ký · Thanh · Từ · Duyện □* và *Thục toàn chế Ba Thục · U □ Man* (2 lần) | Chữ **Dương** (*Dương Châu* và cụm *U Dương Man* theo tự dạng Tứ Khố) |
+| Quyển 86 | Dòng 78 & 81 (*Phong Kiến – Quân Huyện*) | *liệt thổ điền nhi □ phân chi* và *ký □ phân phú tùy chi* (2 lần) | Chữ **Qua** (*Qua phân* — chia cắt đất phong như bổ dưa) |
 | Quyển 87 | Dòng 15 (*Chu Lễ Tỉnh Điền chi Chế*) | *thử vị tạo đô □ dã* (1 lần) | Chữ **Bỉ** (*Tạo Đô Bỉ* — vùng thái ấp ngoài kinh) |
-| Quyển 87 | Dòng 24 (*Thủy Tâm Diệp Thích Tiến Quyển*) | *lực thiểu nhi dụng □* và *hư đàm tương □* (2 lần) | Chữ **Bác** (*dụng bác*) và chữ **Huyễn** |
-| Quyển 87 | Dòng 37 (*Thiện Quan – Cửu Chức*) | *tần phụ hóa trị ty □* (1 lần) | Chữ **Khổ/Nghệ** (dệt gai tơ lụa trong *Chu Lễ*) |
+| Quyển 87 | Dòng 24 (*Thủy Tâm Diệp Thích Tiến Quyển*) | *lực thiểu nhi dụng □* và *hư đàm tương □* (2 lần) | Chữ **Bác** (*dụng bác*) và chữ **Huyễn** (*tương huyễn*) |
+| Quyển 87 | Dòng 37 (*Thiên Quan – Thái Tể Cửu Chức*) | *tần phụ hóa trị ty □* (1 lần) | Ô khuyết cấu trúc chữ xếp dọc, đối chiếu kinh văn là chữ **Tỷ** (*hóa trị ty tỷ* trong *Chu Lễ*) |
 | Quyển 87 | Dòng 74 (*Đường Quân Điền Pháp*) | *nô tỳ phóng lương giả phụ □ hương* (1 lần nguyên bản) | Ô trống khuyết tự nguyên bản trong sổ hộ tịch |
 | Quyển 87 | Dòng 92 (*Vương Kỳ Nhậm Thổ – Tràng Phố*) | *Thi cửu nguyệt trúc □ phố thị dã* (1 lần) | Chữ **Tràng** (*trúc tràng phố*) |
 
