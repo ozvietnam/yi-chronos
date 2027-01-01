@@ -591,7 +591,7 @@ def compose_deep_reading(
     return {
         "method": "Đọc cấu trúc → Khoảng lệch → Gợi ý điều chỉnh",
         "disclaimer": (
-            "Thần Số ở YI MƯỢN khung soi tâm (Balliett/Campbell/Cheiro/Decoz) — "
+            "Phần Thần số học mượn khung đối chiếu tâm lý (Balliett, Campbell, Cheiro, Decoz) — "
             "không phải lời tiên tri. Lá số không thay tu học hay y tế. "
             "Không chẩn bệnh theo số; không tư vấn cá cược / xổ số."
         ),

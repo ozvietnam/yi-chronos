@@ -204,17 +204,8 @@ def _split_base_and_appendix() -> tuple[str, str]:
 
     def _polish(txt: str) -> str:
         txt = _REL_LINK_RE.sub(r"\1", txt)
-        txt = re.sub(r"Đợt\s+(?:7|9|10)\s*—\s*", "", txt)
-        txt = txt.replace("Sau Đợt 7:", "Sau tối ưu chống lặp:")
-        txt = txt.replace("Đợt 7 rút gọn bản rút gọn đối chiếu", "Bản biên tập rút gọn mô tả")
-        txt = txt.replace("Đợt 7 rút gọn `describe_compact`", "Bản biên tập rút gọn mô tả")
         txt = txt.replace("`0` LLM trả phí", "không dùng mô hình ngôn ngữ trả phí")
         txt = txt.replace("0 LLM trả phí", "không dùng mô hình ngôn ngữ trả phí")
-        txt = txt.replace("`describe_compact`", "bản rút gọn đối chiếu")
-        txt = txt.replace("`string_values_only`", "tập chuỗi nội dung")
-        txt = txt.replace("`warning_gt_0_65 = true`", "ngưỡng cảnh báo trùng lặp > 0,65 vẫn bật")
-        txt = txt.replace("`role_matched_warning_gt_0_65 = false`", "không vượt ngưỡng cảnh báo trùng lặp 0,65")
-        txt = txt.replace("`varied_names`", "nhóm 9 tên khác nhau")
         txt = txt.replace("`plain_summary`", "tóm tắt lời thường")
         txt = txt.replace("plain_summary", "tóm tắt lời thường")
         txt = txt.replace("`master_note` trên `bullets`", "ghi chú số chủ trên từng ý")
