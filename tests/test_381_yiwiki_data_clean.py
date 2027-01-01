@@ -199,8 +199,23 @@ def test_authors_endpoint_cleans_internal_notes_years_jargon_and_empty_bio(tmp_p
         assert "CHỌN LỌC" not in resp.json()["author"]["bio_summary"]
 
     assert clean_public_author_era("hiện đại (2024-2026)") == "hiện đại"
+    assert clean_public_author_era("hiện đại (2026)") == "hiện đại"
+    assert clean_public_author_era("Tống (北宋)") == "Tống (北宋)"
     assert clean_public_author_bio("", name_vi="Vô Danh", era="cổ đại") == "Tác giả, học giả (cổ đại)."
     assert clean_public_author_hermeneutic("Phương pháp cổ điển. CẢNH BÁO: ghi chú nội bộ.") == "Phương pháp cổ điển."
+
+
+def test_author_sanitizers_linear_time_on_40k_spaces() -> None:
+    ws = " " * 40_000
+    t0 = time.perf_counter()
+    assert clean_public_author_era(f"a{ws}(2026)!") == f"a{ws}(2026)!"
+    assert clean_public_author_era(f"hiện đại{ws}(2024-2026)") == "hiện đại"
+    assert clean_public_author_era(f"a{ws}({ws}2026{ws})") == "a"
+    assert clean_public_author_hermeneutic(f"x{ws}CẢNH") == "x CẢNH"
+    assert clean_public_author_hermeneutic(f"Phương pháp{ws}CẢNH BÁO: nội bộ") == "Phương pháp"
+    assert clean_public_author_hermeneutic(f"Phương pháp{ws}") == "Phương pháp"
+    elapsed = time.perf_counter() - t0
+    assert elapsed < 0.05, f"Quá chậm: {elapsed:.4f}s"
 
 
 def test_works_reassigns_work_13_to_xuan_cang_and_keeps_copyright_lock(tmp_path: Path) -> None:

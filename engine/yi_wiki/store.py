@@ -524,7 +524,7 @@ def _normalize_public_concept_text(raw: str) -> str:
     return s
 
 
-_AUTHOR_ERA_YEAR_PAREN_RE = re.compile(r"\s*\(\s*20\d{2}(?:\s*[-–]\s*20\d{2})?\s*\)\s*$")
+_AUTHOR_ERA_YEAR_BODY_RE = re.compile(r"20\d{2}(?:\s*[-–]\s*20\d{2})?")
 _AUTHOR_INTERNAL_BIO_SENT_RE = re.compile(
     r"(?:đưa\s+vào\s+hệ\s+chọn\s+lọc|tách\s+school\s+riêng|ứng\s+viên\s+engine|attribution\s+rõ)",
     re.IGNORECASE,
@@ -533,7 +533,7 @@ _AUTHOR_ZERO_JARGON_RE = re.compile(
     r"['\"]?zero\s+kinh\s+dịch,\s*zero\s+cổ\s+văn['\"]?",
     re.IGNORECASE,
 )
-_AUTHOR_INTERNAL_HERM_WARN_RE = re.compile(r"\s*CẢNH\s+BÁO:.*$", re.IGNORECASE | re.DOTALL)
+_AUTHOR_INTERNAL_HERM_WARN_RE = re.compile(r"CẢNH\s+BÁO:", re.IGNORECASE)
 _AUTHOR_EMPTY_BIO_FALLBACKS: dict[str, str] = {
     "lê văn sửu": "Học giả nghiên cứu lý luận Âm Dương và Ngũ Hành hiện đại tại Việt Nam.",
 }
@@ -546,11 +546,17 @@ _WORK_AUTHOR_OVERRIDES_BY_TITLE: dict[str, tuple[str, str]] = {
 
 
 def clean_public_author_era(era: str | None) -> str:
-    """Chuẩn hóa niên đại tác giả hiển thị công khai, bỏ năm cứng kiểu '(2026)'."""
+    """Chuẩn hóa niên đại tác giả hiển thị công khai, bỏ năm cứng kiểu '(2026)' (tuyến tính O(n))."""
     s = str(era or "").strip()
-    if not s:
-        return ""
-    return _AUTHOR_ERA_YEAR_PAREN_RE.sub("", s).strip()
+    if not s or not s.endswith(")"):
+        return s
+    lidx = s.rfind("(")
+    if lidx == -1:
+        return s
+    inner = s[lidx + 1 : -1].strip()
+    if _AUTHOR_ERA_YEAR_BODY_RE.fullmatch(inner):
+        return s[:lidx].rstrip()
+    return s
 
 
 def clean_public_author_bio(
@@ -585,12 +591,15 @@ def clean_public_author_bio(
 
 
 def clean_public_author_hermeneutic(text: str | None) -> str:
-    """Làm sạch mô tả phương pháp luận tác giả công khai, gỡ ghi chú cảnh báo nội bộ."""
+    """Làm sạch mô tả phương pháp luận tác giả công khai, gỡ ghi chú cảnh báo nội bộ (O(n))."""
     s = clean_public_concept_note(text)
     if not s:
         return ""
-    s = _AUTHOR_INTERNAL_HERM_WARN_RE.sub("", s).strip()
-    return re.sub(r"[ \t]{2,}", " ", s)
+    if "cảnh" in s.lower():
+        m = _AUTHOR_INTERNAL_HERM_WARN_RE.search(s)
+        if m is not None:
+            s = s[: m.start()].rstrip()
+    return re.sub(r"[ \t]{2,}", " ", s).strip()
 
 
 def _normalize_work_key(text: object) -> str:
