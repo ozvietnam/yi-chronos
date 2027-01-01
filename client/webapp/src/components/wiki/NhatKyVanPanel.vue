@@ -54,6 +54,7 @@ function asPlainObj(data) {
 
 async function loadEntries() {
   if (!isAuthenticated.value) return;
+  error.value = "";
   loading.value = true;
   try {
     const r = await fetch("/api/yi-wiki/nhat-ky/list", { credentials: "include" });
@@ -61,8 +62,8 @@ async function loadEntries() {
     let raw = null;
     try { raw = await r.json(); } catch { raw = null; }
     const d = asPlainObj(raw);
-    if (!d) { error.value = loiDeHieu(0); return; }
-    entries.value = Array.isArray(d.entries) ? d.entries : [];
+    if (!d || !Array.isArray(d.entries)) { error.value = loiDeHieu(0); return; }
+    entries.value = d.entries;
     stats.value = asPlainObj(d.stats) || {};
   } catch {
     error.value = loiDeHieu(0);
@@ -122,8 +123,9 @@ async function updateOutcome(entry, outcome, sentiment) {
     let raw = null;
     try { raw = await r.json(); } catch { raw = null; }
     const d = asPlainObj(raw);
+    if (!d || !asPlainObj(d.entry)) { error.value = loiDeHieu(0); return; }
     await loadEntries();
-    if (selectedEntry.value?.id === entry.id && asPlainObj(d?.entry)) {
+    if (selectedEntry.value?.id === entry.id) {
       selectedEntry.value = d.entry;
     }
   } catch {

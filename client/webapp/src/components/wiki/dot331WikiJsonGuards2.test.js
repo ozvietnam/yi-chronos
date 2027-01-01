@@ -51,10 +51,23 @@ describe("Đợt 331 — chặn HTTP 200 HTML/mảng & khóa đua cho HaoSpacedR
     host.querySelector("button.ln-nut").click();
     await flush();
     expect(host.textContent).toContain("Chưa lập được lịch tháng.");
+    app.unmount();
+
+    vi.stubGlobal("fetch", vi.fn(async () => new Response("[]", { status: 200 })));
+    const host2 = document.createElement("div");
+    app = createApp({ render: () => h(AuspiciousDayPanel) });
+    app.mount(host2);
+    const d2 = host2.querySelector('input[type="date"]');
+    d2.value = "1990-03-15";
+    d2.dispatchEvent(new Event("input"));
+    await nextTick();
+    host2.querySelector("button.ln-nut").click();
+    await flush();
+    expect(host2.textContent).toContain("Chưa lập được lịch tháng.");
   });
 
-  it("NhatKyVanPanel báo lỗi sạch khi /nhat-ky/list trả HTTP 200 mảng", async () => {
-    vi.stubGlobal("fetch", vi.fn(async () => new Response("[]", { status: 200 })));
+  it("NhatKyVanPanel báo lỗi sạch khi /nhat-ky/list trả mảng/thiếu entries hoặc update-outcome trả HTTP 200 HTML", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ entries: "bad" }), { status: 200 })));
     currentUser.value = { id: 1, role: "user" };
     const host = document.createElement("div");
     app = createApp({ render: () => h(NhatKyVanPanel) });
@@ -63,5 +76,40 @@ describe("Đợt 331 — chặn HTTP 200 HTML/mảng & khóa đua cho HaoSpacedR
     const alert = host.querySelector("[role='alert']");
     expect(alert).not.toBeNull();
     expect(alert.textContent.trim().length).toBeGreaterThan(5);
+    app.unmount();
+
+    currentUser.value = null;
+    let updateCalled = false;
+    vi.stubGlobal("fetch", vi.fn(async (url) => {
+      const u = String(url);
+      if (u.includes("/nhat-ky/list")) {
+        return new Response(JSON.stringify({
+          entries: [{ id: "e1", title: "Mục mẫu", happened_at_iso: "2027-01-01T08:00", body: "Ghi chép", tags: [], sentiment: "chua_ro" }],
+          stats: {},
+        }), { status: 200 });
+      }
+      if (u.includes("/nhat-ky/update-outcome/e1")) {
+        updateCalled = true;
+        return new Response("<html>Bad HTML</html>", { status: 200 });
+      }
+      return new Response("{}", { status: 200 });
+    }));
+    const host2 = document.createElement("div");
+    app = createApp({ render: () => h(NhatKyVanPanel) });
+    app.mount(host2);
+    currentUser.value = { id: 1, role: "user" };
+    await flush();
+    const card = host2.querySelector(".entry-card");
+    expect(card).not.toBeNull();
+    card.click();
+    await flush();
+    const saveBtn = host2.querySelector(".drawer-actions .btn-save");
+    expect(saveBtn).not.toBeNull();
+    saveBtn.click();
+    await flush();
+    expect(updateCalled).toBe(true);
+    const alert2 = host2.querySelector("[role='alert']");
+    expect(alert2).not.toBeNull();
+    expect(alert2.textContent.trim().length).toBeGreaterThan(5);
   });
 });
