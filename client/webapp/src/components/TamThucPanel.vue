@@ -1,7 +1,9 @@
 <script setup>
-import { ref } from "vue";
+import { ref, computed } from "vue";
 import { muiDangNhap } from "../lib/dongHo.js";
 import { loiDeHieu } from "../lib/loiDeHieu.js";
+import { layHinhTuongHanh } from "../lib/nguHanhHinhTuong.js";
+import { layHinhTuongQuai } from "../lib/batQuaiHinhTuong.js";
 import GioDongHo from "./GioDongHo.vue";
 
 const STEMS = ["Giáp", "Ất", "Bính", "Đinh", "Mậu", "Kỷ", "Canh", "Tân", "Nhâm", "Quý"];
@@ -22,6 +24,18 @@ const dlnResult = ref(null);
 const thaiAtResult = ref(null);
 const loading = ref(false);
 const error = ref("");
+const dlnDualCard = computed(() => {
+  const first = dlnResult.value?.tam_truyen?.[0];
+  return first ? layHinhTuongHanh(first.ngu_hanh) : null;
+});
+const thaiAtDualCard = computed(() => {
+  const rawTen = typeof thaiAtResult.value?.thai_at?.ten === "string"
+    ? thaiAtResult.value.thai_at.ten.trim()
+    : "";
+  const token = rawTen ? rawTen.split(/\s|\(/)[0] : "";
+  if (!token || /^[1-8]$/.test(token)) return null;
+  return layHinhTuongQuai(token);
+});
 
 async function runDaiLucNham() {
   loading.value = true;
@@ -149,13 +163,21 @@ async function runThaiAt() {
           <strong>Nguyệt Tướng:</strong> {{ dlnResult.inputs.nguyet_tuong_name }} ·
           <strong>Tuần Không:</strong> {{ (dlnResult.tuan_khong || []).join(", ") }}
         </p>
-        <h4>Tam Truyền (三傳)</h4>
+        <h4>Tam Truyền</h4>
         <div class="tt-chip-row">
           <div v-for="t in dlnResult.tam_truyen" :key="t.bac" class="tt-chip">
             <strong>{{ t.bac }}:</strong> {{ t.chi }} ({{ t.ngu_hanh }} · {{ t.luc_than }}) — {{ t.thien_tuong }}
           </div>
         </div>
-        <h4>Tứ Khóa (四課)</h4>
+        <div v-if="dlnDualCard" class="tt-dual-card" data-test="dln-dual-imagery">
+          <p class="tt-dual-kicker">Sơ Truyền · Hành {{ dlnDualCard.ten }} ({{ dlnDualCard.tang }})</p>
+          <div class="tt-dual-grid">
+            <p><strong>Thiên nhiên:</strong> {{ dlnDualCard.thien_nhien }}</p>
+            <p><strong>Đời sống 2027:</strong> {{ dlnDualCard.doi_song_2027 }}</p>
+          </div>
+          <p class="tt-dual-lai"><strong>Cách giữ nhịp:</strong> {{ dlnDualCard.cam_lai }}</p>
+        </div>
+        <h4>Tứ Khóa</h4>
         <div class="tt-chip-row">
           <div v-for="k in dlnResult.tu_khoa" :key="k.khoa" class="tt-chip">
             <strong>Khóa {{ k.khoa }}:</strong> {{ k.tren }} / {{ k.duoi }} ({{ k.thien_tuong }})
@@ -194,6 +216,14 @@ async function runThaiAt() {
           <div class="tt-chip"><strong>Cục 72:</strong> {{ thaiAtResult.cuc_72 }} / 72 ({{ thaiAtResult.nguyen_5 }})</div>
           <div class="tt-chip"><strong>Cung Thái Ất:</strong> {{ thaiAtResult.thai_at.cung }} — {{ thaiAtResult.thai_at.ten }} (năm {{ thaiAtResult.thai_at.nam_trong_cung }}/3)</div>
           <div class="tt-chip"><strong>Chủ Toán / Khách Toán:</strong> {{ thaiAtResult.toan_so.chu_toan }} / {{ thaiAtResult.toan_so.khach_toan }} ({{ thaiAtResult.toan_so.tuong_quan }})</div>
+        </div>
+        <div v-if="thaiAtDualCard" class="tt-dual-card" data-test="thai-at-dual-imagery">
+          <p class="tt-dual-kicker">Cung Thái Ất · Quẻ {{ thaiAtDualCard.ten }} ({{ thaiAtDualCard.nhan }})</p>
+          <div class="tt-dual-grid">
+            <p><strong>Thiên nhiên:</strong> {{ thaiAtDualCard.thien_nhien }}</p>
+            <p><strong>Đời sống 2027:</strong> {{ thaiAtDualCard.doi_song_2027 }}</p>
+          </div>
+          <p class="tt-dual-lai"><strong>Cách giữ nhịp:</strong> {{ thaiAtDualCard.cam_lai }}</p>
         </div>
         <p class="tt-muted">
           Ghi chú phép tính: {{ formatGhiChuThaiAt(thaiAtResult.toan_so.ghi_chu_phap) }}.
@@ -379,6 +409,37 @@ async function runThaiAt() {
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 2px;
+}
+.tt-dual-card {
+  margin-top: 10px;
+  padding: 11px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--read-border);
+  border-left: 3px solid var(--read-rule);
+  background: var(--read-bg-soft);
+}
+.tt-dual-card .tt-dual-kicker {
+  margin: 0 0 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--read-heading);
+}
+.tt-dual-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 6px 14px;
+}
+.tt-dual-card p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--read-text-soft);
+}
+.tt-dual-card .tt-dual-lai {
+  margin-top: 6px;
+  color: var(--read-text);
 }
 .tt-base-rate-drawer { margin: 10px 0; }
 .tt-base-rate-drawer > summary {

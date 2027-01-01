@@ -76,6 +76,11 @@ it("dựng bàn Đại Lục Nhâm 720 khóa kèm đồng hồ nơi sinh, dùng 
   expect(lapCall?.[1]?.timezone).toBe("Etc/GMT-8");
   expect(host.textContent).toContain("Tặc Khắc (Trọng Thẩm)");
   expect(host.textContent).toContain("Sơ Truyền");
+  const dlnDual = host.querySelector('[data-test="dln-dual-imagery"]');
+  expect(dlnDual?.textContent).toContain("Sơ Truyền · Hành Hỏa");
+  expect(dlnDual?.textContent).toContain("Đời sống 2027:");
+  expect(host.textContent).not.toContain("Tam Truyền (三傳)");
+  expect(host.textContent).not.toContain("Tứ Khóa (四課)");
   expect(host.innerHTML.toLowerCase()).not.toMatch(/#6366f1|#8b5cf6|#a855f7|#7c3aed|#c4b5fd/);
   const src = fs.readFileSync(path.resolve(__dirname, "TamThucPanel.vue"), "utf8");
   expect(src).toContain("muiDangNhap");
@@ -100,6 +105,10 @@ it("chuyển sang Thái Ất Niên Gia và hiển thị đúng cục 55/72 năm 
   expect(host.textContent).toContain("cổ thư phạm vi công cộng");
   expect(host.textContent).not.toContain("PUBLIC-DOMAIN");
   expect(host.textContent).toContain("Vô Thiên / Vô Địa / Vô Nhân — 無天/無地/無人");
+  const taDual = host.querySelector('[data-test="thai-at-dual-imagery"]');
+  expect(taDual?.textContent).toContain("Cung Thái Ất · Quẻ Cấn");
+  expect(taDual?.textContent).toContain("Thiên nhiên:");
+  expect(taDual?.textContent).toContain("Cách giữ nhịp:");
 });
 
 it("hiển thị lưu ý tỷ lệ nền thực chứng cho Đại Lục Nhâm (720 khóa) và Thái Ất (360 năm)", async () => {

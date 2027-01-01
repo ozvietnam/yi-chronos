@@ -199,4 +199,29 @@ describe("nguHanhHinhTuong & HealthPanel (0054)", () => {
     await flushPromises();
     expect(host.querySelector('[data-test="health-dual-imagery"]')).toBeNull();
   });
+
+  it("chỉ hiện 1 thẻ của mắt sẵn sàng khi mắt còn lại available: false", async () => {
+    dongYCauNoiSucKhoe.mockResolvedValue({
+      status: "ok",
+      dong_thuan_tang: { khop_tang: false, do_tin: "một mắt" },
+      hai_mat: {
+        tu_vi_CAI_GI: { available: true, hanh_tang: "Kim", cung: { vi_tri: "Dậu", sao: [] }, tang: "phổi", benh_co_nguon: [] },
+        bat_tu_KHI_NAO: { available: false, the_trang: { the_element: "Hoả" } },
+      },
+      cau_noi: [],
+      disclaimer: "Dưỡng phòng.",
+    });
+    const host = document.createElement("div");
+    document.body.appendChild(host);
+    const app = createApp({ render: () => h(HealthPanel) });
+    app.mount(host);
+    mounted.push({ app, host });
+    await nextTick();
+
+    host.querySelector(".hp-btn-bridge").click();
+    await flushPromises();
+    const cards = host.querySelectorAll('[data-test="health-dual-imagery"] .hp-dual-card');
+    expect(cards.length).toBe(1);
+    expect(cards[0].textContent).toContain("Tử Vi · Tạng nền · Hành Kim");
+  });
 });
