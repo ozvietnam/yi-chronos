@@ -188,8 +188,97 @@ describe("ChieuDomKinhPanel — sao chép tóm tắt không PII (Đợt 256)", (
     const src = readFileSync(resolve(process.cwd(), "src/components/ChieuDomKinhPanel.vue"), "utf8");
     expect(src).not.toContain("JSON.stringify(data).slice(0, 200)");
     expect(src).not.toContain("txt.slice(0, 200)");
+    expect(src).not.toContain("resp.statusText");
     expect(src).toContain("function cdkCleanErrText(data)");
     expect(src).toContain("Chưa xử lý được yêu cầu lúc này.");
     expect(src).not.toMatch(/data\?\.detail\s*\|\|\s*data\?\.message/);
+    expect(src).not.toMatch(/cdkXuBlocked\(data\)\s*\|\|\s*data\.message/);
+  });
+
+  it("chạy thật mocked fetch: lỗi HTTP 422 mảng Pydantic, non-JSON và status error không lộ dữ liệu thô", async () => {
+    const { persons, activePersonId } = await import("../stores/profileStore.js");
+    const prevPersons = persons.value;
+    const prevActive = activePersonId.value;
+    let bulkMode = "pydantic";
+    try {
+      vi.stubGlobal("fetch", vi.fn(async (url) => {
+        const u = String(url);
+        if (u.includes("/chieu-dom-kinh/cast")) {
+          const payload = { status: "ok", menh_branch: "Ngọ", stars: { "Phủ": "Ngọ" } };
+          return { ok: true, status: 200, json: async () => payload, text: async () => JSON.stringify(payload) };
+        }
+        if (u.includes("/luan-toan-bo") || u.includes("/luan-luu-nien") || u.includes("/luan-dai-han")) {
+          if (bulkMode === "pydantic") {
+            const body = { detail: [{ msg: "INTERNAL_PYDANTIC_LEAK" }] };
+            return { ok: false, status: 422, json: async () => body, text: async () => JSON.stringify(body) };
+          }
+          if (bulkMode === "nonjson") {
+            return {
+              ok: false,
+              status: 502,
+              statusText: "RAW_GATEWAY_STATUS",
+              json: async () => { throw new SyntaxError("bad json"); },
+              text: async () => "RAW_GATEWAY_BODY",
+            };
+          }
+          const body = { status: "error", message: { secret: "OBJECT_MSG_LEAK" } };
+          return { ok: true, status: 200, json: async () => body, text: async () => JSON.stringify(body) };
+        }
+        const ok = { status: "ok", cards: [] };
+        return { ok: true, status: 200, json: async () => ok, text: async () => JSON.stringify(ok) };
+      }));
+
+      persons.value = [
+        { id: "cdk-err", role: "self", name: "E", gender: "nam", birth_datetime_local: "1990-05-15T10:00", timezone: "Asia/Ho_Chi_Minh" },
+      ];
+      activePersonId.value = "cdk-err";
+
+      const { default: ChieuDomKinhPanel } = await import("./ChieuDomKinhPanel.vue");
+      const host = document.createElement("div");
+      document.body.appendChild(host);
+      const app = createApp(ChieuDomKinhPanel);
+      app.mount(host);
+      try {
+        await flush();
+        const clickBtn = (re) => {
+          const btn = [...host.querySelectorAll("button")].find((b) => re.test(b.textContent));
+          expect(btn).toBeTruthy();
+          btn.click();
+        };
+
+        // 1) HTTP 422 mảng Pydantic trên bulk
+        bulkMode = "pydantic";
+        clickBtn(/Luận TOÀN BỘ 12 cung/i);
+        await flush();
+        expect(host.textContent).toContain("HTTP 422 — Chưa xử lý được yêu cầu lúc này.");
+        expect(host.textContent).not.toContain("INTERNAL_PYDANTIC_LEAK");
+
+        // 2) Non-JSON 502 trên bulk, Lưu Niên và Đại Hạn (không lộ statusText / body)
+        bulkMode = "nonjson";
+        clickBtn(/Luận TOÀN BỘ 12 cung/i);
+        await flush();
+        clickBtn(/Luận sâu 10 năm Lưu Niên/i);
+        await flush();
+        clickBtn(/Luận sâu 8 vòng Đại Hạn/i);
+        await flush();
+        expect(host.textContent).not.toContain("RAW_GATEWAY_STATUS");
+        expect(host.textContent).not.toContain("RAW_GATEWAY_BODY");
+        expect(host.textContent).toContain("HTTP 502 — chưa nhận được phản hồi hợp lệ từ máy chủ.");
+
+        // 3) HTTP 200 status error với message là object (không lộ [object Object])
+        bulkMode = "objmsg";
+        clickBtn(/Luận TOÀN BỘ 12 cung/i);
+        await flush();
+        expect(host.textContent).not.toContain("OBJECT_MSG_LEAK");
+        expect(host.textContent).not.toContain("[object Object]");
+        expect(host.textContent).toContain("Lỗi không xác định");
+      } finally {
+        app.unmount();
+        host.remove();
+      }
+    } finally {
+      persons.value = prevPersons;
+      activePersonId.value = prevActive;
+    }
   });
 });
