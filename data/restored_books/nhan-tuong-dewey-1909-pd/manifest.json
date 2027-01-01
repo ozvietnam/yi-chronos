@@ -1,0 +1,21 @@
+{
+  "book_id": "nhan-tuong-dewey-1909-pd",
+  "title_vi": "Dewey · Nguyên Lý Đạo Đức (1909)",
+  "title_orig": "Moral Principles in Education (1909)",
+  "author": "John Dewey (1909 · Song ngữ Anh–Việt)",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "en",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-dewey-1909-v1.0.pdf",
+  "sources_http_200": [
+    "https://archive.org/details/moralprinciplesi01dewe"
+  ],
+  "monograph_count": 6,
+  "total_pages": 9,
+  "pdf_pages": 9,
+  "pdf_bytes": 271676,
+  "chars": 5976
+}

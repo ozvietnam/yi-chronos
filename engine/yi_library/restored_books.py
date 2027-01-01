@@ -456,6 +456,8 @@ BOOK_TITLES = {
     "nhan-tuong-froebel-1887-pd": "Friedrich Froebel · Giáo Dục Con Người (©1887 / in 1903 · New York)",
     "nhan-tuong-hoai-nam-tu-thuyen-ngon-pd": "Hoài Nam Tử · Thuyên Ngôn Huấn — Bốn Trụ Dưỡng Thân & Tâm Chuyên Nhất (Wikisource)",
     "nhan-tuong-washington-1904-pd": "Booker T. Washington · Lao Động Bằng Đôi Tay (1904 · Toronto)",
+    "nhan-tuong-hoai-nam-tu-thai-toc-pd": "Hoài Nam Tử · Thái Tộc Huấn — Tích Lũy Năm Tháng & Kiên Nhẫn Kéo Sợi (Wikisource)",
+    "nhan-tuong-dewey-1909-pd": "John Dewey · Nguyên Lý Đạo Đức Trong Giáo Dục (1909 · Boston)",
     # Tổng tập thực chứng tự chủ (PUBLIC-DOMAIN, 100% nghiên cứu YI-Chronos — 6/6 PDF)
     "bat-tu-thuc-chung-tong-hop": "Bát Tự Thực Chứng — Tổng Tập 40 Chuyên Khảo (v15.0)",
     "trach-nhat-xong-dat-tet-2027": "Trạch Nhật, Xuất Hành & Xông Đất Tết Đinh Mùi 2027 (Thực Chứng)",
@@ -761,6 +763,8 @@ BOOK_CATEGORIES = {
     "nhan-tuong-froebel-1887-pd": "Nhân Tướng Học",
     "nhan-tuong-hoai-nam-tu-thuyen-ngon-pd": "Nhân Tướng Học",
     "nhan-tuong-washington-1904-pd": "Nhân Tướng Học",
+    "nhan-tuong-hoai-nam-tu-thai-toc-pd": "Nhân Tướng Học",
+    "nhan-tuong-dewey-1909-pd": "Nhân Tướng Học",
     "bat-tu-thuc-chung-tong-hop": "Tứ Trụ — Bát Tự",
     "trach-nhat-xong-dat-tet-2027": "Lịch — Phong Thuỷ",
 }
