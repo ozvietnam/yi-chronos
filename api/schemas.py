@@ -86,6 +86,10 @@ class LienHoaCastRequest(BaseModel):
     number_right_hand: int = Field(..., ge=1, le=9999)
     number_left_hand: int = Field(..., ge=1, le=9999)
     gender: Literal["nam", "nữ"] = "nam"
+    # Tùy chọn đối chiếu chéo với Bát Tự gốc (v3-roadmap #12/#23, 100% tương thích ngược)
+    birth_datetime_local: str | None = Field(default=None, max_length=32)
+    timezone: str = Field(default="Asia/Ho_Chi_Minh", max_length=64)
+    cast_datetime_local: str | None = Field(default=None, max_length=32)
 
     _norm_gender = field_validator("gender", mode="before")(normalize_gender_nfc)
 

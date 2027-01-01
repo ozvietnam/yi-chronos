@@ -62,16 +62,16 @@ KY_THAN_NGU_TANG: dict[str, dict] = {
     },
     "kim_nhập_mộc": {
         "kỵ_thần": "Kim",
-        "tạng_bệnh": "Gan (Can) + Mật (Đởm)",  # ⭐ FOUNDER
+        "tạng_bệnh": "Gan (Can) + Mật (Đởm)",
         "ý_nghĩa": "Kỵ Kim nhập Mộc — Gan (Can) chịu áp lực do Kim khắc Mộc",
         "phát_ở_mùa": "Thu (Kim vượng)",
         "biểu_hiện": [
-            "GÂN YẾU, dễ chuột rút, đứt gân",  # Founder!
+            "Căng cứng gân cơ khi gắng sức hoặc nghỉ thiếu",
             "Cáu gắt, dễ giận",
             "Mắt khô, kém sáng",
-            "Đau nửa đầu (Đảm kinh chạy 2 bên đầu)",  # Founder!
-            "Đau cổ vai gáy (3 kinh dương)",  # Founder!
-            "Gan nóng sinh Hỏa, Mật hàn mà bệnh",
+            "Dễ căng đầu khi áp lực kéo dài",
+            "Mỏi vùng vai gáy khi ngồi lâu thiếu vận động",
+            "Gan nóng sinh Hỏa, Mật hàn mà dễ mỏi",
         ],
         "phong_ngừa": "Khi nhóm hành cần hạn chế là Kim → tránh đồ cay nóng quá, giữ ẩm đường thở và dưỡng Can (đậu xanh, kỷ tử)",
     },
@@ -234,8 +234,8 @@ def analyze_benh_tat_ttt(day_master_element: str,
 
     tong_quat = (
         f"Bản mệnh hành {day_master_element.title()}, hành cần điều tiết: {' + '.join([k.title() for k in ky_than_elements])}. "
-        f"Phát hiện {len(benh_hung)} cảnh báo bệnh HUNG (kỳ thần nhập ngũ tạng) + "
-        f"{len(benh_nhe)} cảnh báo bệnh NHẸ (khách thần du lục kinh)."
+        f"Ghi nhận {len(benh_hung)} điểm cần chú ý cao (kỵ thần nhập ngũ tạng) + "
+        f"{len(benh_nhe)} điểm nhắc nhẹ (khách thần du lục kinh)."
     )
 
     return BenhTatTTTResult(

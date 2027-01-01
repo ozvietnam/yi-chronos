@@ -403,8 +403,12 @@ tests/test_w184_pd_jufangfahui_tsb116_117.py
 tests/test_w185_pd_jinkui_tsb118_119.py
 tests/test_w186_pd_suhui_tsb120_121.py
 tests/test_w187_pd_nanjing_tsb122_123.py
+tests/test_w188_pd_cishi_tsb124_125.py
+tests/test_w189_pd_machquyet_tsb126_127.py
 tests/test_w18_pd_hongpham_ngochap.py
 tests/test_w190_pd_rumenshiqin_lanshimicang.py
+tests/test_w193_pd_shangshu_waitai.py
+tests/test_w194_pd_nhinha_chule.py
 tests/test_w195_pd_nghile_quangvan.py
 tests/test_w196_pd_congduong_cocluong.py
 tests/test_w197_pd_maoshi_tatruyen.py
@@ -415,6 +419,7 @@ tests/test_w200_pd_leky_quantu.py
 tests/test_w201_pd_lathi_luanhanh.py
 tests/test_w202_pd_luanngu_manhtu.py
 tests/test_w203_pd_hieukinh_tuantu.py
+tests/test_w204_pd_quocngu_sonhaikinh.py
 tests/test_w20_pd_taiyi_heluo.py
 tests/test_w21_pd_yinfu_westcott.py
 tests/test_w22_pd_shenfeng_dili.py

@@ -1,0 +1,25 @@
+{
+  "book_id": "kinh-dich-quoc-ngu-vi-chieu-tu-kho-pd",
+  "title_vi": "Quốc Ngữ Toàn Biên (Khâm Định Tứ Khố · Ngô Vi Chiêu Chú · 21 Quyển)",
+  "title_orig": "Quoc Ngu Toan Bien (Kham Dinh Tu Kho · Ngo Vi Chieu Chu · 21 Quyen)",
+  "author": "Tả Khâu Minh (tác giả truyền thống); Vi Chiêu chú",
+  "author_vi": "Tả Khâu Minh (truyền bản Xuân Thu Ngoại Truyện) · Trịnh Chúng · Giả Quỳ · Ngu Phiên · Đường Cố · Vi Chiêu (Ngô) chú",
+  "era_vi": "Xuân Thu – Chiến Quốc – Tam Quốc Ngô (Vi Chiêu) – Thanh (Càn Long 44 · 1779 · Khâm Định Tứ Khố Toàn Thư)",
+  "school": "chu_dich",
+  "subject_id": "kinh_dich",
+  "source_edition": "Quốc Ngữ 21 Quyển (Khâm Định Tứ Khố Toàn Thư · Sử Bộ Tạp Sử Loại · 24 Tệp Gồm Đề Yếu, Ngự Chế Đọc Tề Ngữ & Tự Vi Chiêu)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Quốc Ngữ trên Khâm Định Tứ Khố Toàn Thư (24 tệp gồm Đề Yếu Càn Long 44, Ngự Chế Đọc Tề Ngữ, Tự Vi Chiêu và trọn 21 quyển Chu · Lỗ · Tề · Tấn · Trịnh · Sở · Ngô · Việt): đạt 5.702 dòng sạch, 176.443 ký tự thô / 175.354 bỏ thẻ / 169.568 không khoảng trắng, 154.941 chữ Hán (154.339 thông dụng, 295 A, 223 B, 84 D), 60 lượt 11 ký hiệu bản khắc, 17 ô vuông và 0 ký tự vùng riêng. Bao quát Phòng Dân Chi Khẩu, Âm Dương Tam Xuyên Chấn, Thất Luật Thuần Hỏa, Kính Khương, Quản Trọng Tứ Dân, Trinh Đồn Hối Dự Giai Bát, Thái Chi Bát Đại Lương Thực Trầm, Hòa Thực Sinh Vật, Tuyệt Địa Thiên Thông và Phạm Lãi. Tủ sách Kinh Dịch & Sử Học Kinh Điển.",
+  "bytes_utf8": 21563
+}

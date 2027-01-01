@@ -41,7 +41,11 @@ def test_build_health_synthesis_all_5_elements_clean_no_jargon() -> None:
         assert len(res.tuong_so_uu_tien) >= 1
         md = render_synthesis_markdown(res)
         raw = json.dumps(res.to_dict(), ensure_ascii=False)
-        for bad in ("Nhật chủ", "650.30.820", "260.30", "200.60"):
+        for bad in ("Nhật chủ", "650.30.820", "260.30", "200.60", "bệnh HUNG", "Bệnh HUNG"):
             assert bad not in raw, (expected_el, bad)
             assert bad not in md, (expected_el, bad)
         assert "Bản mệnh (can ngày):" in md
+    from engine.dong_y.benh_tat_ttt import KY_THAN_NGU_TANG
+    kim_moc_txt = json.dumps(KY_THAN_NGU_TANG["kim_nhập_mộc"], ensure_ascii=False)
+    assert "cổ vai gáy" not in kim_moc_txt
+    assert "đứt gân" not in kim_moc_txt
