@@ -101,10 +101,50 @@ describe("GieoDuyenPanel — ghi chú tỷ lệ nền thực chứng & liên k�
       const runBtn = host.querySelector("button.gd-run");
       expect(runBtn.hasAttribute("disabled")).toBe(false);
       runBtn.click();
-      await new Promise((r) => setTimeout(r, 40));
-      const errText = host.querySelector(".gd-err")?.textContent || "";
-      expect(errText).toContain("Bạn vừa thử khá nhiều lần");
-      expect(errText).not.toMatch(/tuvi_cast|3600s|rate_limited/);
+      await vi.waitFor(() => {
+        const errText = host.querySelector(".gd-err")?.textContent || "";
+        expect(errText).toContain("Bạn vừa thử khá nhiều lần");
+        expect(errText).not.toMatch(/tuvi_cast|3600s|rate_limited/);
+      });
+    } finally {
+      vi.doUnmock("../stores/userDataStore.js");
+      app.unmount();
+      host.remove();
+    }
+  });
+
+  it("dịch lỗi HTTP 502 kèm JSON null an toàn sang câu tiếng Việt thân thiện", async () => {
+    vi.stubGlobal("fetch", vi.fn(async (url) => {
+      if (String(url).includes("/api/tu-vi/duyen")) {
+        return {
+          ok: false,
+          status: 502,
+          json: async () => null,
+        };
+      }
+      return { ok: true, status: 200, json: async () => ({ status: "guest" }) };
+    }));
+    const { nextTick, ref } = await import("vue");
+    vi.doMock("../stores/userDataStore.js", async (importOriginal) => {
+      const actual = await importOriginal();
+      return {
+        ...actual,
+        activeBirthDatetime: ref("1990-05-15T10:30"),
+        activePerson: ref({ name: "Test", gender: "nam" }),
+      };
+    });
+    const { default: GieoDuyenPanel } = await import("./GieoDuyenPanel.vue");
+    const host = document.createElement("div");
+    document.body.appendChild(host);
+    const app = createApp(GieoDuyenPanel);
+    app.mount(host);
+    try {
+      await nextTick();
+      host.querySelector("button.gd-run").click();
+      await vi.waitFor(() => {
+        const errText = host.querySelector(".gd-err")?.textContent || "";
+        expect(errText).toContain("Máy chủ đang bận");
+      });
     } finally {
       vi.doUnmock("../stores/userDataStore.js");
       app.unmount();

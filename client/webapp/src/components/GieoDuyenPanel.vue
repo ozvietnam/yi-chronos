@@ -896,7 +896,11 @@ async function runGieoQue(i) {
     });
     const d = await r.json().catch(() => null);
     if (r.status === 401) { gqErr.value = "Đăng nhập để gieo quẻ."; return; }
-    if (r.status === 422) { gqErr.value = (d && (d.detail || d.error)) || "Thiếu câu hỏi — một câu một quẻ."; return; }
+    if (r.status === 422) {
+      const msg = typeof d?.detail === "string" ? d.detail : (typeof d?.error === "string" ? d.error : "");
+      gqErr.value = msg || "Thiếu câu hỏi — một câu một quẻ.";
+      return;
+    }
     if (!r.ok) { gqErr.value = friendlyGdError(r.status, d, "Không gieo được, thử lại."); return; }
     gqRes.value = d;
     gqResFor.value = i;
@@ -963,12 +967,14 @@ async function runDuyenTho() {
     }
     const d = await r.json().catch(() => ({}));
     if (!r.ok) {
-      dtho.value = r.status === 429 || d?.error === "rate_limited"
+      dtho.value = (r.status === 429 || d?.error === "rate_limited")
         ? loiDeHieu(429)
-        : (d.narrative || "Hiện chưa tạo được lời tâm tình. Vui lòng thử lại sau ít phút.");
+        : (r.status >= 500 || !r.status
+          ? loiDeHieu(r.status)
+          : (d?.narrative || "Hiện chưa tạo được lời tâm tình. Vui lòng thử lại sau ít phút."));
       return;
     }
-    dtho.value = d.narrative || "Hiện chưa tạo được lời tâm tình. Vui lòng thử lại sau ít phút.";
+    dtho.value = d?.narrative || "Hiện chưa tạo được lời tâm tình. Vui lòng thử lại sau ít phút.";
   } catch (e) { dtho.value = "Lỗi kết nối."; } finally { dthoLoading.value = false; }
 }
 
@@ -1003,7 +1009,7 @@ async function runSoSanh() {
       soErr.value = friendlyGdError(r.status, d, "Hiện chưa so sánh được duyên. Vui lòng thử lại sau ít phút.");
       return;
     }
-    if (d.error) soErr.value = friendlyGdError(r.status, d, "Hiện chưa so sánh được duyên. Vui lòng thử lại sau ít phút."); else soRes.value = d;
+    if (d?.error) soErr.value = friendlyGdError(r.status, d, "Hiện chưa so sánh được duyên. Vui lòng thử lại sau ít phút."); else soRes.value = d;
   } catch (e) { soErr.value = "Lỗi kết nối."; } finally { soLoading.value = false; }
 }
 
@@ -1049,7 +1055,7 @@ async function runDuyen() {
       body: JSON.stringify(kemTuHoaPhai(kemMui({ birth: db.value, gender: dg.value }))),
     });
     const d = await r.json().catch(() => ({}));
-    if (!r.ok || d.error) derr.value = friendlyGdError(r.status, d, "Không lập được lá số, vui lòng kiểm tra lại thông tin ngày giờ sinh."); else dres.value = d;
+    if (!r.ok || d?.error) derr.value = friendlyGdError(r.status, d, "Không lập được lá số, vui lòng kiểm tra lại thông tin ngày giờ sinh."); else dres.value = d;
   } catch (e) { derr.value = "Lỗi kết nối, thử lại."; } finally { dloading.value = false; }
 }
 
@@ -1082,7 +1088,7 @@ async function run() {
       }))),
     });
     const d = await r.json().catch(() => ({}));
-    if (!r.ok || d.error) { err.value = friendlyGdError(r.status, d, "Không xem được hợp hôn, vui lòng thử lại sau ít phút."); } else { res.value = d; }
+    if (!r.ok || d?.error) { err.value = friendlyGdError(r.status, d, "Không xem được hợp hôn, vui lòng thử lại sau ít phút."); } else { res.value = d; }
   } catch (e) { err.value = "Lỗi kết nối, thử lại."; } finally { loading.value = false; }
 }
 
@@ -1594,10 +1600,11 @@ const rendered = computed(() => renderMarkdown(manuscript));
   margin: 8px 0 0;
   font-size: 0.9em;
   line-height: 1.5;
+  text-align: center;
   color: var(--read-text-dim);
 }
 .gd-link-btn {
-  padding: 0;
+  padding: 4px 2px;
   border: 0;
   background: transparent;
   color: var(--gd-accent);
@@ -1605,6 +1612,14 @@ const rendered = computed(() => renderMarkdown(manuscript));
   font-weight: 600;
   text-decoration: underline;
   cursor: pointer;
+}
+@media (max-width: 640px) {
+  .gd-link-btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 6px 4px;
+  }
 }
 .gd-link-btn:focus-visible {
   outline: 2px solid var(--gd-accent);
