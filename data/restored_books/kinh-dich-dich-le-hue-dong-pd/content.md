@@ -23,14 +23,14 @@ Nếu *Chu Dịch Thuật* là công trình chú giải trực tiếp của **Hu
 
 Toàn bộ chỉ số dưới đây được đếm thống nhất trên chuỗi đã nối dòng, bỏ khoảng trắng và **gộp đủ mọi dị thể chữ Hán** trên 4 tệp nguồn:
 
-- **Trục Bát quái (800+ lần):**
+- **Trục Bát quái (1.070 lần):**
   **Càn 327** · **Khôn 256** · **Chấn 112** · **Ly 107** · **Khảm 98** · **Tốn 77** · **Đoài 52** (7 dạng phồn + 45 dạng giản) · **Cấn 41**.
 - **Trục Âm — Dương & Triết học Trung hòa:**
   **Âm dương 479 lần** (âm 227 gồm 225 dạng cổ + 2 dạng chuẩn; dương 252) · **Trung hòa 70 lần** · **Nguyên hanh lợi trinh 19 lần** · **Thái cực 15 lần** · **Đại diễn 9 lần** · **Phù dương ức âm 3 lần** (2 + 1) · **Điệp thi 2 lần**.
 - **Trục quy luật Tượng số Hán Dịch:**
   **Bàng thông 26 lần** · **Tiêu tức 22 lần** · **Đắc vị 21 lần** · **Chi chính 12 lần** · **Đương vị 10 lần** · **Lưỡng tượng dịch 8 lần** · **Tham đồng khế 8 lần** · **Thăng giáng 7 lần** · **Phi phục 5 lần** · **Trung chính 4 lần** · **Quái khí 3 lần** · **Bán tượng 3 lần** · **Quái biến 3 lần** · **Nạp giáp 2 lần** · **Quý tiện 2 lần** · **Càn thăng Khôn giáng 3 lần**.
 - **Trục nhân danh đại nho & Đề yếu:**
-  **Ngu Phiên / Trọng Tường 32 lần** (Ngu Phiên 3 + Ngu thị 3 + Trọng Tường 26) · **Tuân Sảng 18 lần** · **Trịnh Huyền / Trịnh chú 16 lần** (Trịnh Khang Thành 2 + Trịnh chú 14) · **Kinh Phòng 15 lần** · **Huệ Đống 4 lần** · **Vương Bật 2 lần** · **Nguyên Hòa 2 lần** · **Dịch vi ngôn 2 lần** · **Chu Dịch thuật 1 lần** · **Triều Dương 1 lần** · **Càn Long 1 lần**.
+  **Ngu Phiên / Trọng Tường 32 lần** (Ngu Phiên 3 + Ngu thị 3 + Trọng Tường 26) · **Trịnh Huyền / Trịnh chú 20 lần** (Trịnh Khang Thành 2 + Trịnh chú 14 dạng phồn + 3 dạng thường + 1 dạng chữ hiếm mã 248E5, chưa kể Trịnh thị 2) · **Tuân Sảng 18 lần** · **Kinh Phòng 15 lần** · **Huệ Đống 4 lần** · **Vương Bật 2 lần** · **Nguyên Hòa 2 lần** · **Dịch vi ngôn 2 lần** · **Chu Dịch thuật 1 lần** · **Triều Dương 1 lần** · **Càn Long 1 lần**.
 
 (Kiểm đếm riêng chữ **Khuyết**: xuất hiện đúng **16 lần**, xác nhận trạng thái bản thảo chưa hoàn tất của Huệ Đống được quan hiệu đính Tứ Khố bảo tồn trung thực!)
 
@@ -56,7 +56,7 @@ Quyển Hạ chiếm hơn nửa dung lượng bộ sách (**15.117 chữ Hán / 
 
 - **Phi phục (Hào hiện & Hào ẩn):** Mở đầu ngay Quyển Hạ — nêu ví dụ các quẻ có khí ẩn nằm bên dưới hào 6–3 (như *Lục tam Mậu Ngọ Hỏa gọi là phục dương!*), nền tảng trực tiếp của môn **Lục Hào / Nạp Giáp** trên *YI-Chronos*!
 - **Quý tiện & Hào đẳng (Thứ bậc xã hội trong 6 hào):** Phân định vị thế hào Sơ (*Nguyên sĩ*), hào Tam (*Tam công* ở quẻ Thăng!), hào Thượng (*Tông miếu*, nên có hình tượng *bàn đái*!).
-- **Dẫn Tham đồng khế của Ngụy Bá Dương:** Xuất hiện tới **8 lần** trong giải nghĩa *nước lấy thổ làm quỷ* (*Thủy dĩ thổ vi quỷ*) — chứng minh Huệ Đống nối thẳng truyền thống **Luyện đan tượng số Hán Ngụy** với Kinh Dịch!
+- **Dẫn Tham đồng khế của Ngụy Bá Dương:** Xuất hiện tới **8 lần** xuyên suốt sách — trong đó một lần nêu *nước lấy thổ làm quỷ* (*Thủy dĩ thổ vi quỷ*), còn bảy lần khác bàn *Nhật nguyệt vi dịch*, *Khảm Ly vi kim đan*, *Sóc đán vi phục*, *Dịch thống thiên tâm* và *tiêm giới bất chính*, chứng minh Huệ Đống nối thẳng truyền thống **Luyện đan tượng số Hán Ngụy** với Kinh Dịch!
 - **Khép lại bằng quy tắc Phụ đạo — Thê đạo — Thần đạo (chốt cuối Quyển Hạ):** Phân tích câu *Khôn Văn ngôn*: **Khôn đối với Càn có đạo vợ, đạo thiếp, đạo tôi, tuyệt nhiên KHÔNG có đạo con** (*tử đạo thuộc về Lục tử!*), và bác bỏ việc áp nhầm lệ *Công Dương truyện* (*thần tử nhất lệ*) của *Xuân Thu* vào *Kinh Dịch*!
 
 ---
@@ -138,7 +138,7 @@ Sau Đợt 131, bộ **Kinh Dịch Hán học** của **Huệ Đống** cùng m�
 
 ### Bảng khảo kê các đề mục tiêu biểu ở cả hai quyển (bảo tồn đúng trật tự bản thảo Huệ Đống)
 
-- **Nhóm đề mục trọng tâm ở Quyển Thượng:** *Thái cực sinh thứ*, *Thái dịch*, *Phục Hy tác Dịch đại nghĩa*, *Đại diễn — Thái cực*, *Trung hòa mạc thượng ư ngũ*, *Nguyên hanh lợi trinh đại nghĩa*, *Tượng ngũ đế thời thư danh*, *Kiêm tam tài*, *Dịch sơ hào*, *Chiêm quái*, *Loạn động bất biến* (quy tắc xem quẻ biến loạn động!), *Âm hào cư trung xưng hoàng*, *Phù dương ức âm*, *Dương đạo bất tuyệt âm đạo tuyệt nghĩa*, *Dương vô tử nghĩa*, sáu mục trùng *Trung hòa* (*Thi, Lễ nhạc, Quân đạo, Kiến quốc, Xuân Thu*), *Dịch khí tòng hạ sinh* (đánh dấu khuyết), **Quái vô tiên thiên** (phản biện trực diện thuyết Tiên Thiên đồ đời Tống!), *Trung chính*, *Thừa thừa* (đánh dấu khuyết), *Ứng* (đánh dấu khuyết), và *Hồn vi quỷ dịch*.
+- **Nhóm đề mục trọng tâm ở Quyển Thượng:** *Thái cực sinh thứ*, *Thái dịch*, *Phục Hy tác Dịch đại nghĩa*, *Đại diễn — Thái cực*, *Trung hòa mạc thượng ư ngũ*, *Nguyên hanh lợi trinh đại nghĩa*, *Tượng ngũ đế thời thư danh*, *Kiêm tam tài*, *Dịch sơ hào*, *Chiêm quái*, *Loạn động bất biến* (quy tắc xem quẻ biến loạn động!), *Âm hào cư trung xưng hoàng*, *Phù dương ức âm*, *Dương đạo bất tuyệt âm đạo tuyệt nghĩa*, *Dương vô tử nghĩa*, sáu mục trùng *Trung hòa* (*Thi, Lễ nhạc, Quân đạo, Kiến quốc, Xuân Thu*), *Dịch khí tòng hạ sinh* (đánh dấu khuyết), **Quái vô tiên thiên** (phản biện trực diện thuyết Tiên Thiên đồ đời Tống!), *Trung chính*, *Thừa thặng* (đánh dấu khuyết), *Ứng* (đánh dấu khuyết), và *Hồn vi quỷ dịch*.
 - **Nhóm đề mục trọng tâm ở Quyển Hạ:** *Phi phục*, *Quý tiện*, *Hào đẳng*, *Trinh hối*, *Tiêu tức*, *Đoài tiêu tức*, *Tứ chính*, *Lưỡng nghi sinh tứ tượng*, *Thập nhị tiêu tức*, *Càn thăng Khôn giáng*, *Vô cữu*, *Thông lệ*, *Dụng cửu dụng lục*, **Giáp tý quái khí khởi Trung Phu** (nối thẳng sang *Dịch Vĩ Kê Lãm Đồ* và *Thông Quái Nghiệm*!), *Cương nhu*, *Thiên đạo thượng cương*, *Quân đạo thượng cương bất thượng nhu* (đánh dấu khuyết), *Thất bát cửu lục*, và đặc biệt mục **Lưỡng tượng dịch** giữ nguyên **ký hiệu 64 quẻ cổ** (*Đại Tráng ↔ Vô Vọng*, *Đại Quá ↔ Trung Phu*!) minh họa phép đảo cặp tượng trên — dưới!
 
 (Lưu ý đối chiếu Hán học Thanh đại: đề mục **Quái vô tiên thiên** ở Quyển Thượng là tuyên ngôn phê bình thẳng đồ hình Tiên Thiên của Thiệu Ung đời Tống — đối lập hoàn toàn với các sách trường phái *Hà Lạc — Hoàng Cực*, giúp người đọc *YI-Chronos* phân biệt rạch ròi hai nhánh **Hán học Ngô phái** và **Lý học Tượng số Tống đại**!)

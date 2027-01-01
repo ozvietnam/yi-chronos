@@ -25,16 +25,16 @@ Hiếm có bộ phương thư cổ nào kết hợp được **tầm vóc khoa h
 
 Kiểm đếm thống nhất trên chuỗi đã nối dòng, bỏ khoảng trắng và **gộp đủ mọi dị thể chữ Hán** trên cả 11 tệp nguồn:
 
-- **Trục dạng bào chế & dược học (1.162 lượt):**
+- **Trục dạng bào chế & dược học (1.246 lượt):**
   **Dược 283** · **Phương 258** · **Hoàn 227** · **Thang 109** · **Tán 102** · **Tiễn (thuốc sắc/cao mềm) 88** · **Ẩm 84** · **Đan 62** · **Cao 33**.
 - **Trục lý luận y lý & Ngũ vận lục khí:**
-  **Khí 141** · **Tâm 92** · **Hỏa 80** · **Huyết 77** · **Phong 66** · **Hàn 64** · **Dương 37** · **Thương hàn 34** · **Tỳ 27** · **Âm 22** · **Gan (Can) 21** · **Mạch 21** (15 dạng chuẩn + 6 dạng cổ) · **Thận 19** · **Thấp 14** · **Thử 6** · **Táo 6** · **Phế 6** · **Ngũ vận lục khí 1** (*tách lẻ: ngũ vận 1, lục khí 1*).
+  **Khí 141** · **Tâm 92** · **Hỏa 80** · **Huyết 77** · **Phong 66** · **Hàn 64** · **Dương 37** · **Âm 36** (22 dạng chuẩn + 14 dạng cổ) · **Thương hàn 34** · **Tỳ 27** · **Gan (Can) 21** · **Mạch 21** (15 dạng chuẩn + 6 dạng cổ) · **Thận 19** · **Thấp 14** · **Thử 6** · **Táo 6** · **Phế 6** · **Ngũ vận lục khí 1** (*tách lẻ: ngũ vận 1, lục khí 1*).
 - **Trục thảo dược cốt lõi:**
-  **Cam thảo 42** · **Quế 33** · **Đương quy 27** · **Phụ tử 25** · **Phục linh 22** · **Nhân sâm 20** · **Can khương 17** · **Sài hồ 12**.
-- **Trục khoáng vật cần cảnh báo độc tính (40 lượt):**
+  **Cam thảo 42** · **Quế 33** · **Đương quy 27** · **Phụ tử 25** · **Phục linh 22** · **Nhân sâm 20** · **Can khương 18** (17 dạng phồn + 1 dạng giản) · **Sài hồ 12**.
+- **Trục khoáng vật cần cảnh báo độc tính (50 lượt):**
   **Chu sa 18** (3 + 15) · **Thủy ngân 12** · **Lưu hoàng 10** · **Hùng hoàng 5** · **Chì (Diên) 2** · **Thạch tín (Tỳ) 2** · **Khinh phấn 1**.
 - **Trục tên bài thuốc & tác giả kinh điển:**
-  **Lương phương 42** · **Ba đậu 23** (14 dạng cổ + 9 dạng chuẩn) · **Tô Thức 12 / Đông Pha 2 / Tử Chiêm 2** · **Thẩm Quát 12 / Tồn Trung 2** · **Thu thạch 8** · **Thánh tán tử 5** · **Thiên kim phương 5** · **Tiểu sài hồ 4** · **Trọng Cảnh 3** · **Bản thảo 3** · **Ngoại đài bí yếu 3** · **Vĩnh Lạc Đại Điển 2** · **Tố Vấn 1** · **Tôn Tư Mạo 1** · **Mộng Khê Bút Đàm 1** · **Dược nghị 1** · **Càn Long 1**.
+  **Lương phương 42** · **Ba đậu 23** (14 dạng cổ + 9 dạng chuẩn) · **Tô Thức 12 / Đông Pha 2 / Tử Chiêm 2** · **Thẩm Quát 12 / Tồn Trung 2** · **Thu thạch 8** · **Thánh tán tử 5** · **Thiên kim 5** (gồm *Thiên kim phương* 1 và *Thiên kim đằng* 1) · **Tiểu sài hồ 4** · **Trọng Cảnh 3** · **Bản thảo 3** · **Ngoại đài 3** (gồm *Ngoại đài bí yếu* 1) · **Vĩnh Lạc Đại Điển 2** · **Tố Vấn 1** · **Tôn Tư Mạo 1** · **Mộng Khê Bút Đàm 1** · **Dược nghị 1** · **Càn Long 1**.
 
 ---
 
@@ -50,7 +50,7 @@ Bài **Nguyên tự** do chính **Thẩm Quát** viết là **một tuyệt tác
   **Dị ứng rượu và sơn ta:** Có kẻ uống quá cả thạch rượu không loạn, có kẻ mới chấm môi đã ngã; có kẻ đụng sơn ta cả ngày không sao, có kẻ chạm nhẹ đã lở loét!
   **Thủy ngân + Lưu huỳnh → Chu sa đỏ** (chính là phản ứng hóa học tạo **HgS đỏ!**), **Thủy ngân + Phàn thạch → trắng như tuyết**!
   **Dấm + Cam bớt chua:** Hai chất chua gặp nhau ngược lại thấy dịu ngọt!
-  **Ba đậu + Đại hoàng giảm tính xổ** (*lợi phản chiết*), còn **Cua + Hồng** ăn chung phát đau ngay lập tức!
+  **Ba đậu + Đại hoàng giảm tính xổ** (*lợi phản chiết*), còn **Cua + Hồng** ăn chung liền phát **nôn mửa** (*bất toàn chủng nhi ẩu*)!
 
 ---
 
@@ -78,7 +78,7 @@ Toàn bộ phần chính văn **8 quyển** bao phủ từ dưỡng sinh, phong 
 - **Quyển 5 (3.475 chữ Hán):** Nhóm bài điều khí, giải thử (*Thần thánh hương nhu tán*, *Quế hương tán*, *Trầm xạ hoàn*, *Dẫn khí đan*, *Chi tử thang*).
 - **Quyển 6 (4.602 chữ Hán):** Nhóm bài ngũ quan, đàm ẩm, đau đầu (*Thiên mân thang*, *Điểm nhãn hùng đởm cao*, *Thiên đầu thống phương*, *Long đởm hoàn*, *Bạch tuyết hoàn*).
 - **Quyển 7 (5.398 chữ Hán — quyển lớn nhất!):** Ngoại khoa, ung nhọt, vết thương lâu lành (*Vân mẫu cao* — bài cao tổng hợp hơn hai mươi vị thảo mộc!, *Bạch cao*, *Tạc diệp thang*, *Sài hồ thang*).
-- **Quyển 8 (3.119 chữ Hán):** Phụ khoa và điều huyết (*Chu bồn hổ phách tán*, *Mạch tiễn tán*, *Trạch lan tán*, *Nhục quế tán*, *Đại hoàng tán*, *Thanh kim đan*).
+- **Quyển 8 (3.119 chữ Hán):** Phụ khoa và điều huyết (*Chu Bôn Hổ Phách Tán*, *Mạch tiễn tán*, *Trạch lan tán*, *Nhục quế tán*, *Đại hoàng tán*, *Thanh kim đan*).
 
 ---
 
@@ -131,7 +131,7 @@ Cụm sách **Đông Y — Vận Khí** (gắn nhãn chuyên ngành trên kệ *
 ### Phân bố chính xác 43 mã chữ hiếm qua SÁU bộ mở rộng Unicode
 
 - **20 mã mở rộng A:** Nổi bật gồm **3D7C** (15 lần), **3A9A** (15 lần), **38F2** (11 lần), **3BFD** (10 lần), **3E03** (10 lần), **44FB** (5 lần), **3A17** (4 lần), **4576** (3 lần), **34DF** (3 lần), **39B8, 3B30, 356E** (mỗi mã 2 lần) cùng tám mã đơn khác.
-- **18 mã mở rộng B:** Nổi bật gồm **20240** (37 lần — chữ *hậu* cổ!), **20EF3** (10 lần), **244F0** (5 lần), **22DEC** (4 lần), **258FB** (3 lần), cùng bảy mã lặp 2 lần (**296FF, 24E8B, 233CC, 2090E, 242CE, 2707E, 26351**) và sáu mã đơn khác.
+- **18 mã mở rộng B:** Nổi bật gồm **20240** (37 lần — chữ *hậu* cổ!), **20EF3** (10 lần), **244F0** (5 lần), **22DEC** (4 lần), **258FB** (3 lần), cùng tám mã lặp 2 lần (**2090E, 233CC, 242CE, 24E8B, 2558E, 26351, 2707E, 296FF**) và năm mã đơn (**21072, 22891, 248E5, 24EE4, 28F06**).
 - **2 mã mở rộng C:** **2B387** (1 lần) và **2B420** (1 lần).
 - **1 mã mở rộng D:** **2B74A** (17 lần!).
 - **1 mã mở rộng E:** **2C0F7** (8 lần!).
@@ -140,16 +140,16 @@ Cụm sách **Đông Y — Vận Khí** (gắn nhãn chuyên ngành trên kệ *
 ### Năm ca bệnh & công thức tiêu biểu trích trực tiếp từ chính văn tám quyển
 
 - **Tứ Thần Đan (Quyển 2 — dưỡng huyết trừ phong):** Phối bốn vị bằng nhau (*Thục can địa hoàng, Huyền sâm, Đương quy, Khương hoạt*), tán bột luyện mật hoàn viên lớn bằng hạt ngô đồng. *Thẩm Quát* còn ghi lại giai thoại lấy từ *Liệt Tiên Truyện* (nhân vật *Sơn Đồ* gãy chân được truyền bốn vị thuốc này) và đem hỏi danh y *Khang Sư Mạnh*!
-- **Bệnh án Tiêu khát ở Mi Sơn (Quyển 4 — bài học chẩn đoán tránh nhầm):** Chàng **Dương Dĩnh Thần** cao bảy thước, tính phóng khoáng, mắc chứng *tiêu khát* (ngày uống nước mấy đấu, ăn gấp đôi, đi tiểu liên tục) chữa hơn một năm ngày càng nặng tưởng chắc phải chết, đã đóng sẵn quan tài dặn dò con cái! Nhờ danh y **Trương Nguyên Ẩn** (đất Thục) bắt mạch cười bảo ông suýt chết oan vì chữa sai — nhắc lại đúng tinh thần **biện tật nan** trong *Nguyên tự*!
+- **Bệnh án Tiêu khát ở Mi Sơn (Quyển 4 — bài học chẩn đoán tránh nhầm):** Chàng **Dương Dĩnh Thần** cao bảy thước, tính phóng khoáng, mắc chứng *tiêu khát* (ngày uống nước mấy đấu, ăn gấp đôi, đi tiểu liên tục) chữa hơn một năm ngày càng nặng tưởng chắc phải chết, đã đóng sẵn quan tài dặn dò con cái! Nhờ **con trai của danh y Trương Nguyên Ẩn** đất Thục (không rõ tên riêng — chữ *ẩn* trong nguồn dùng dạng chữ hiếm mã **28F06**!) bắt mạch cười bảo ông suýt chết oan vì chữa sai — rồi dùng xạ hương hòa rượu viên hoàn kèm nước sắc chỉ cụ tử cứu khỏi bệnh, nhắc lại đúng tinh thần **biện tật nan** trong *Nguyên tự*!
 - **Tứ Thần Tán & Thiên Mân Thang (Quyển 6 — khí huyết & đàm ẩm):** *Tứ Thần Tán* (*Đương quy, Thược dược, Xuyên khung* mỗi vị một lạng, *Can khương* sao nửa lạng) tán mịn uống với rượu ấm trị đau bụng khí huyết phụ nữ; *Thiên Mân Thang* (*Bán hạ Tề châu, Tạo giác, Cam thảo, Sinh khương*) nổi tiếng nhờ khả năng khai đàm cấp tốc!
 - **Tiểu Hoàn Đan (Quyển 7 — bằng chứng độc tính khoáng vật cần tránh!):** Chính văn ghi rõ thành phần gồm **nị phấn (calomel — muối thủy ngân độc!), thủy ngân, lưu huỳnh** (nghiền chung mỗi vị một phân) cùng **bốn mươi hạt ba đậu lớn** đem chưng kín đun lửa than! Đây chính là **dẫn chứng thép** giải thích vì sao *YI-Chronos* luôn gắn cảnh báo y tế hiện đại bắt buộc: tuyệt đối **không tự ý bào chế hay uống theo các bài thuốc khoáng vật thời Tống**!
-- **Hổ Phách Tán (Quyển 8 — phụ khoa điều huyết):** Gồm *Hổ phách, Mộc dược, Mộc hương, Đương quy, Thược dược, Bạch chỉ, Khương hoạt, Can địa hoàng, Diên hồ sách, Xuyên khung, Thổ qua căn, Đan bì, Bạch truật, Quế* — sắc cùng nước và rượu nóng trị chứng huyết phong lao.
+- **Chu Bôn Hổ Phách Tán (Quyển 8 — phụ khoa điều huyết):** Gồm *Hổ phách, Một dược, Mộc hương, Đương quy, Thược dược, Bạch chỉ, Khương hoạt, Can địa hoàng, Diên hồ sách, Xuyên khung, Thổ qua căn, Đan bì, Bạch truật, Quế* — sắc cùng nước và rượu nóng trị chứng huyết phong lao.
 
-(Chú thích khảo dị nhỏ ở Quyển 8: dòng mở đầu tên bài thuốc bị mất hai chữ đầu *Chu Bồn* nên chỉ còn *Phách tán* — trong khi mục lục vẫn giữ nguyên dạng đầy đủ *Chu Bồn Hổ Phách Tán*, cho thấy dấu vết khuyết chữ tự nhiên của bản chép lại từ *Vĩnh Lạc Đại Điển*!)
+(Chú thích đối chiếu Quyển 8: bài thuốc đầu quyển in đầy đủ đủ năm chữ **Chu Bôn Hổ Phách Tán**, ngay sau là *Mạch tiễn tán* chữa cốt chưng lao huyết có ghi nguồn *phương của Ngô quan ở Hoàng Châu*!)
 
 ### Giá trị kép của bộ sách dưới góc nhìn Đông y & Lịch sử Khoa học Bắc Tống
 
-- **Về mặt y lý thực tiễn:** *Cam thảo* (42 lần), *Quế* (33 lần), *Đương quy* (27 lần), *Phụ tử* (25 lần), *Phục linh* (22 lần), *Nhân sâm* (20 lần), *Can khương* (17 lần) và *Sài hồ* (12 lần) phản ánh rõ trục dược học kinh điển thời Bắc Tống — kết hợp chặt chẽ giữa *Thương Hàn luận* của Trương Trọng Cảnh với kinh nghiệm phương thuốc dân gian được kiểm chứng qua nhiều ca bệnh cụ thể (*Tứ Thần Tán*, *Tiểu Sài Hồ Thang*, *Tiểu Kiến Trung Thang*, *Thiên Mân Thang*).
+- **Về mặt y lý thực tiễn:** *Cam thảo* (42 lần), *Quế* (33 lần), *Đương quy* (27 lần), *Phụ tử* (25 lần), *Phục linh* (22 lần), *Nhân sâm* (20 lần), *Can khương* (18 lần) và *Sài hồ* (12 lần) phản ánh rõ trục dược học kinh điển thời Bắc Tống — kết hợp chặt chẽ giữa *Thương Hàn luận* của Trương Trọng Cảnh với kinh nghiệm phương thuốc dân gian được kiểm chứng qua nhiều ca bệnh cụ thể (*Tứ Thần Tán*, *Tiểu Sài Hồ Thang*, *Tiểu Kiến Trung Thang*, *Thiên Mân Thang*).
 - **Về mặt sử liệu xuất bản học:** Việc đối chiếu đồng thời *Tống Sử Nghệ Văn Chí*, *Độc Thư Chí* của Triều Công Vũ, *Thư Lục Giải Đề* của Trần Chấn Tôn và *Nguyên tự* trong *Vĩnh Lạc Đại Điển* giúp bóc tách minh bạch hai lớp tác giả (**Thẩm Quát** soạn gốc *Lương phương* 10 quyển — **Tô Thức** được phụ lục thêm về sau thành *Tô Thẩm Lương Phương* 15 quyển, rồi được *Tứ Khố* biên lại thành 8 quyển!).
 
 ### Kết luận phục dựng
