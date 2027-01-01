@@ -1,0 +1,21 @@
+{
+  "book_id": "nhan-tuong-john-ruskin-1909-pd",
+  "title_vi": "Ruskin · Nghe Kỹ & Đồng Cảm (1909)",
+  "title_orig": "Sesame and Lilies (Lecture I & III, 1909)",
+  "author": "John Ruskin (1909 · Song ngữ Anh–Việt)",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "en",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-john-ruskin-1909-v1.0.pdf",
+  "sources_http_200": [
+    "https://archive.org/details/sesameliliesthre00rusk7"
+  ],
+  "monograph_count": 6,
+  "total_pages": 8,
+  "pdf_pages": 8,
+  "pdf_bytes": 340277,
+  "chars": 5617
+}
