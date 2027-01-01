@@ -81,7 +81,7 @@ _ELEMENT_HEALTH_PLAN: dict[str, dict[str, str]] = {
         "restore_season": "tháng 1–2 âm (Mộc sinh Hỏa)",
         "taste_note": "giữ điều độ vị mặn và đồ quá lạnh hoặc quá cay nóng",
         "habit": "nghỉ mắt giữa giờ, hít thở chậm buổi chiều và hạn chế thức khuya",
-        "weak_code": "260.30 (tượng số tham khảo cho Tâm–Tiểu Trường)",
+        "weak_code": "720.40 (tượng số tham khảo cho Tâm–Tiểu Trường)",
     },
     "thổ": {
         "tang": "Tỳ–Vị",
@@ -97,7 +97,7 @@ _ELEMENT_HEALTH_PLAN: dict[str, dict[str, str]] = {
         "restore_season": "tháng 3, 6, 9, 12 âm (Thổ sinh Kim)",
         "taste_note": "giữ điều độ vị đắng quá mạnh và đồ quá cay khô",
         "habit": "tập thở sâu sáng sớm, giữ ẩm cổ họng và giữ phòng thông thoáng",
-        "weak_code": "200.60 (tượng số tham khảo cho Phế–Đại Trường)",
+        "weak_code": "2000.60 (tượng số tham khảo cho Phế–Đại Trường)",
     },
     "thủy": {
         "tang": "Thận–Bàng Quang",
@@ -105,7 +105,7 @@ _ELEMENT_HEALTH_PLAN: dict[str, dict[str, str]] = {
         "restore_season": "tháng 7–8 âm (Kim sinh Thủy)",
         "taste_note": "giữ điều độ vị ngọt đặc và muối quá mặn",
         "habit": "uống đủ nước ấm rải đều trong ngày, giữ ấm lưng chân và ngủ đủ giấc",
-        "weak_code": "650 (tượng số tham khảo cho Thận–Bàng Quang)",
+        "weak_code": "260 (tượng số tham khảo cho Thận–Bàng Quang)",
     },
 }
 
@@ -167,26 +167,25 @@ def build_health_synthesis(
     # 5. Bệnh tật TTT
     benh_tat = analyze_benh_tat_ttt(dm_el, phu_uc.ky_than_elements or [])
 
-    # 6. Tượng số ưu tiên (tổng quát theo hành Nhật chủ + triệu chứng nhập vào)
+    # 6. Tượng số ưu tiên (đặc thù theo hành bản mệnh + yếu tố nhập vào)
     tuong_so_list = []
-    if phu_uc.strength_tag == "nhược" and dm_el in _ELEMENT_HEALTH_PLAN:
+    if dm_el in _ELEMENT_HEALTH_PLAN:
         tuong_so_list.append(plan["weak_code"])
     if chan_thuong:
         ts = tim_tuong_so(chan_thuong)
         if ts.primary_formula:
             tuong_so_list.append(f"{ts.primary_formula['tuong_so']} ({ts.primary_formula['y_nghia']})")
-    tuong_so_list.append("650.30.820 (tham khảo cân bằng ngũ tạng khi có nhiều yếu tố đi kèm)")
 
-    # 7. Tổng hợp theo hành Nhật chủ & vận khí năm
+    # 7. Tổng hợp theo hành bản mệnh & vận khí năm
     paradigm = (
-        f"Nhật chủ {dm_stem} ({dm_el}) — {phu_uc.strength_tag}. "
+        f"Bản mệnh hành {dm_el.title()} ({dm_stem}) — {phu_uc.strength_tag}. "
         f"Hà Lạc: Tiên Thiên {ha_lac_ta.tien_thien_quai} + Hậu Thiên {ha_lac_ta.hau_thien_quai}. "
         f"Vận khí năm {current_year}: Trung Vận {van_khi.trung_van_hanh}, Khí trời {van_khi.luc_khi_name}."
     )
 
-    # 8. Chiến lược 3 tháng + 1 năm (động theo hành Nhật chủ, không cố định theo một hồ sơ)
+    # 8. Chiến lược 3 tháng + 1 năm (động theo hành bản mệnh, không cố định theo một hồ sơ)
     chien_luoc_3 = (
-        f"Trọng tâm 3 tháng tới cho Nhật chủ {dm_el.title()} (nhóm tạng {plan['tang']}, trạng thái {phu_uc.strength_tag}): "
+        f"Trọng tâm 3 tháng tới cho bản mệnh hành {dm_el.title()} (nhóm tạng {plan['tang']}, trạng thái {phu_uc.strength_tag}): "
         f"{plan['habit']}. Theo dõi thêm khi thời tiết chuyển mùa và {plan['taste_note']}."
     )
     chien_luoc_1y = (
@@ -236,7 +235,7 @@ def render_synthesis_markdown(result: HealthSynthesisResult) -> str:
         "_(Bát Tự + Hà Lạc + Đông Y + Vận Khí)_\n",
         "---\n",
         "## 1. Tổng quan\n",
-        f"- **Nhật chủ:** {result.day_master} ({result.day_master_element})",
+        f"- **Bản mệnh (can ngày):** {result.day_master} ({result.day_master_element})",
         f"- **Hà Lạc Tiên Thiên:** {result.tien_thien_quai}",
         f"- **Hà Lạc Hậu Thiên:** {result.hau_thien_quai}",
         f"- **Năm vận khí:** {result.van_khi_year}",

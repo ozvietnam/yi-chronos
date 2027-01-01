@@ -32,7 +32,7 @@ KY_THAN_NGU_TANG: dict[str, dict] = {
             "Phân lỏng, ăn không ngon",
             "Suy tư quá độ ↔ Tỳ bệnh",
         ],
-        "phong_ngừa": "Khi Nhật chủ kỵ Mộc → tránh căng thẳng + dưỡng Tỳ Vị (gạo lứt, bí đỏ, mật ong)",
+        "phong_ngừa": "Khi nhóm hành cần hạn chế là Mộc → tránh căng thẳng + dưỡng Tỳ Vị (gạo lứt, bí đỏ, mật ong)",
     },
     "hỏa_nhập_kim": {
         "kỵ_thần": "Hỏa",
@@ -45,7 +45,7 @@ KY_THAN_NGU_TANG: dict[str, dict] = {
             "Da khô, viêm họng",
             "Hỏa lên → khí Phế nghịch lên",
         ],
-        "phong_ngừa": "Khi Nhật chủ kỵ Hỏa → tránh đồ cay nóng, dưỡng Phế (lê, mộc nhĩ trắng)",
+        "phong_ngừa": "Khi nhóm hành cần hạn chế là Hỏa → tránh đồ cay nóng, dưỡng Phế (lê, mộc nhĩ trắng)",
     },
     "thổ_nhập_thủy": {
         "kỵ_thần": "Thổ",
@@ -58,7 +58,7 @@ KY_THAN_NGU_TANG: dict[str, dict] = {
             "Bàng quang táo, khô",
             "Sinh khí giảm",
         ],
-        "phong_ngừa": "Khi Nhật chủ kỵ Thổ → tránh đồ mặn ngọt quá, dưỡng Thận (đậu đen, mè đen)",
+        "phong_ngừa": "Khi nhóm hành cần hạn chế là Thổ → tránh đồ mặn ngọt quá, dưỡng Thận (đậu đen, mè đen)",
     },
     "kim_nhập_mộc": {
         "kỵ_thần": "Kim",
@@ -73,7 +73,7 @@ KY_THAN_NGU_TANG: dict[str, dict] = {
             "Đau cổ vai gáy (3 kinh dương)",  # Founder!
             "Gan nóng sinh Hỏa, Mật hàn mà bệnh",
         ],
-        "phong_ngừa": "Khi Nhật chủ Mộc yếu và kỵ Kim → tránh đồ cay nóng quá, dưỡng Can (đậu xanh, kỷ tử) + né gió lùa cổ vai gáy mùa thu",
+        "phong_ngừa": "Khi nhóm hành cần hạn chế là Kim → tránh đồ cay nóng quá, giữ ẩm đường thở và dưỡng Can (đậu xanh, kỷ tử)",
     },
     "thủy_nhập_hỏa": {
         "kỵ_thần": "Thủy",
@@ -86,7 +86,7 @@ KY_THAN_NGU_TANG: dict[str, dict] = {
             "Tim không mở rộng",
             "Tiểu tràng kéo dài",
         ],
-        "phong_ngừa": "Khi Nhật chủ kỵ Thủy → tránh đồ lạnh, dưỡng Tâm (long nhãn, hạt sen, đậu đỏ)",
+        "phong_ngừa": "Khi nhóm hành cần hạn chế là Thủy → tránh đồ lạnh, dưỡng Tâm (long nhãn, hạt sen, đậu đỏ)",
     },
 }
 
@@ -233,7 +233,7 @@ def analyze_benh_tat_ttt(day_master_element: str,
                 })
 
     tong_quat = (
-        f"Nhật chủ {day_master_element.title()}, kỵ thần: {' + '.join([k.title() for k in ky_than_elements])}. "
+        f"Bản mệnh hành {day_master_element.title()}, hành cần điều tiết: {' + '.join([k.title() for k in ky_than_elements])}. "
         f"Phát hiện {len(benh_hung)} cảnh báo bệnh HUNG (kỳ thần nhập ngũ tạng) + "
         f"{len(benh_nhe)} cảnh báo bệnh NHẸ (khách thần du lục kinh)."
     )
