@@ -77,6 +77,9 @@ def bat_tu_holistic(
     from core.true_solar_time import province_longitude, province_mien
     from engine.bat_tu import cast_bat_tu
     from engine.bat_tu.holistic_verifier import std_meridian_for_tz, verify_holistic_bat_tu
+    from engine.bat_tu.special_pattern_plain import special_pattern_plain_pair
+    from engine.bat_tu.than_sat_plain import than_sat_plain_pair
+    from engine.bat_tu.truong_sinh_plain import truong_sinh_plain_pair
 
     explicit_lon = request.birth_longitude
     prov_lon = province_longitude(request.birth_province)
@@ -127,6 +130,26 @@ def bat_tu_holistic(
         lon_deg=lon_deg,
         std_meridian_deg=std_meridian,
         do_vuong_info=dma,
+    )
+    ts_pillars = ((chart.get("truong_sinh") or {}).get("pillars")) or {}
+    holistic["truong_sinh_plain"] = {
+        pos: plain
+        for pos, info in ts_pillars.items()
+        if isinstance(info, dict) and (plain := truong_sinh_plain_pair(info.get("phase"))) is not None
+    }
+    ts_stars = chart.get("than_sat_theo_sao") or chart.get("than_sat") or []
+    than_sat_plain: dict[str, dict[str, str]] = {}
+    for star in ts_stars:
+        if not isinstance(star, dict):
+            continue
+        ma = str(star.get("ma") or "").strip()
+        plain = than_sat_plain_pair(ma) or than_sat_plain_pair(star.get("name"))
+        if plain is not None:
+            than_sat_plain[ma or plain["ma"]] = plain
+    holistic["than_sat_plain"] = than_sat_plain
+    ext = chart.get("extreme_pattern")
+    holistic["special_pattern_plain"] = (
+        special_pattern_plain_pair(ext.get("name")) if isinstance(ext, dict) else None
     )
     return {
         "longitude_source": lon_source,

@@ -517,6 +517,24 @@ const plainSummary = computed(() => buildPlainBatTuSummary(batTuData.value));
 const seasonalPair = computed(() => holisticData.value?.hinh_tuong_mua || null);
 const threeBridge = computed(() => holisticData.value?.cau_noi_ba_mon || null);
 const cachCucDual = computed(() => cachCucDualMetaphor(batTuData.value?.cach_cuc?.cach_name));
+const specialPatternPlain = computed(() => holisticData.value?.special_pattern_plain || null);
+const truongSinhPlainMap = computed(() => holisticData.value?.truong_sinh_plain || {});
+const thanSatPlainMap = computed(() => holisticData.value?.than_sat_plain || {});
+const truongSinhCalmItems = computed(() => {
+  const pillars = batTuData.value?.truong_sinh?.pillars || {};
+  const map = truongSinhPlainMap.value;
+  const seen = new Set();
+  const out = [];
+  for (const [pos, p] of Object.entries(pillars)) {
+    const phase = p?.phase;
+    if (!["Bệnh", "Tử", "Mộ", "Tuyệt"].includes(phase) || seen.has(phase)) continue;
+    const info = map[pos];
+    if (!info) continue;
+    seen.add(phase);
+    out.push(info);
+  }
+  return out;
+});
 
 function cachCucPolarityClass(polarity) {
   if (!polarity) return "neutral";
@@ -924,6 +942,11 @@ const doiGio1943Note = computed(() => {
             <h3>{{ batTuData.extreme_pattern.name }}</h3>
             <span class="cc-polarity">cách đặc biệt</span>
           </header>
+          <div v-if="specialPatternPlain" class="bt-cachcuc-dual" data-test="battu-special-dual">
+            <p class="bt-dual-title"><strong>Lời đời thường:</strong> {{ specialPatternPlain.plain_label }}</p>
+            <p class="bt-dual-line"><strong>Thiên nhiên:</strong> {{ specialPatternPlain.tuong_thien_nhien }}</p>
+            <p class="bt-dual-line"><strong>Đời sống 2027:</strong> {{ specialPatternPlain.tuong_doi_song_hien_dai }} — {{ specialPatternPlain.dieu_tiet }}</p>
+          </div>
           <p class="cc-essence">{{ batTuData.extreme_pattern.essence }}</p>
           <p class="cc-note" v-if="batTuData.extreme_pattern.ten_khac && batTuData.extreme_pattern.ten_khac.length">
             Sách còn gọi lá kiểu này là {{ batTuData.extreme_pattern.ten_khac.join(', ').toLowerCase() }}.
@@ -1101,14 +1124,24 @@ const doiGio1943Note = computed(() => {
         <article v-for="(p, pos) in batTuData.truong_sinh.pillars" :key="pos"
           class="ts-cell wiki-link" data-score="mid"
           @click="openConcept(p.phase)"
-          :title="`Xem giải nghĩa giai đoạn: ${p.phase}`">
+          :title="truongSinhPlainMap[pos] ? `${truongSinhPlainMap[pos].plain_label} — Thiên nhiên: ${truongSinhPlainMap[pos].tuong_thien_nhien}; Đời sống 2027: ${truongSinhPlainMap[pos].tuong_doi_song_hien_dai}.` : `Xem giải nghĩa giai đoạn: ${p.phase}`">
           <header>
             <h6>{{ p.pillar_position_vi }}</h6>
             <small>{{ p.branch }}</small>
           </header>
           <strong>{{ p.phase }}</strong>
+          <small v-if="truongSinhPlainMap[pos]" class="bt-ts-plain" data-test="battu-truongsinh-plain">
+            {{ truongSinhPlainMap[pos].plain_label }}
+          </small>
         </article>
       </div>
+      <p v-if="truongSinhCalmItems.length" class="dv-note" data-test="battu-truongsinh-calm-note">
+        <strong>Đọc tên cổ cho đúng:</strong>
+        <template v-for="(item, idx) in truongSinhCalmItems" :key="item.phase_classical">
+          <template v-if="idx"> · </template>
+          <span><b>{{ item.phase_classical }}</b> = {{ item.plain_label }} ({{ item.meaning_vi }})</span>
+        </template>
+      </p>
       <p class="ts-total">
         Trường sinh của can ngày khởi tại {{ batTuData.truong_sinh.truong_sinh_start_branch }}.
         Sách kê mười hai giai đoạn theo thứ tự: trường sinh, mộc dục, quan đái, lâm quan, đế vượng, suy, bệnh,
@@ -1167,6 +1200,10 @@ const doiGio1943Note = computed(() => {
             <strong class="wiki-link" @click="openConcept(s.name)"
               :title="`Xem giải nghĩa sao: ${s.name}`">{{ s.name }}</strong>
             <span class="ts-polarity">{{ s.polarity }}</span>
+          </div>
+          <div v-if="thanSatPlainMap[s.ma]" class="bt-thansat-plain" data-test="battu-thansat-plain">
+            <p><strong>{{ thanSatPlainMap[s.ma].plain_label }}</strong> — Thiên nhiên: {{ thanSatPlainMap[s.ma].tuong_thien_nhien }} · Đời sống 2027: {{ thanSatPlainMap[s.ma].tuong_doi_song_hien_dai }}</p>
+            <p class="bt-ts-cue">{{ thanSatPlainMap[s.ma].dieu_tiet }}</p>
           </div>
           <p class="ts-where">
             <span v-for="(v, j) in s.vi_tri" :key="j">
@@ -4528,6 +4565,30 @@ const doiGio1943Note = computed(() => {
   font-size: 0.84rem;
   line-height: 1.45;
   color: var(--read-text);
+}
+.bt-ts-plain {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.72rem;
+  line-height: 1.3;
+  color: var(--read-text-dim);
+}
+.bt-thansat-plain {
+  margin: 0.35rem 0;
+  padding: 0.45rem 0.65rem;
+  border-radius: 6px;
+  border: 1px solid var(--read-border);
+  background: var(--read-bg-soft);
+}
+.bt-thansat-plain p {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: var(--read-text);
+}
+.bt-thansat-plain .bt-ts-cue {
+  margin-top: 0.15rem;
+  color: var(--read-text-dim);
 }
 .bt-plain-spectrum {
   margin-top: 0.75rem;
