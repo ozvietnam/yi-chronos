@@ -177,8 +177,17 @@ const con = ref({ birth: "", gender: "nam", bo: "", me: "" });
 const luancon = ref(null); const lloading = ref(false); const lerr = ref("");
 // đổi **đậm** → <b> (loi do server sinh, không phải input user → an toàn v-html)
 function md(s) { return String(s || "").replace(/\*\*(.+?)\*\*/g, "<b>$1</b>"); }
+let phienLuanCon = 0;
+let phienPhuc = 0;
+let phienNha = 0;
+let phienTen = 0;
+async function parseJsonObj(r) {
+  const d = await r.json().catch(() => null);
+  return d && typeof d === "object" && !Array.isArray(d) ? d : null;
+}
 async function runLuanCon() {
   if (!con.value.birth) return;
+  const ma = ++phienLuanCon;
   lloading.value = true; lerr.value = ""; luancon.value = null;
   try {
     const r = await fetch("/api/tu-vi/luan-con", {
@@ -188,21 +197,34 @@ async function runLuanCon() {
         bo_birth: con.value.bo || null, me_birth: con.value.me || null,
       })),
     });
-    const d = await r.json();
-    if (d.error) lerr.value = d.error; else luancon.value = d;
-  } catch (e) { lerr.value = "Lỗi kết nối."; } finally { lloading.value = false; }
+    if (ma !== phienLuanCon) return;
+    const d = await parseJsonObj(r);
+    if (ma !== phienLuanCon) return;
+    if (!r.ok || !d || d.error) {
+      lerr.value = (d && typeof d.detail === "string" ? d.detail : "") || d?.error || (!d && r.ok ? "Dữ liệu luận con cái không hợp lệ." : `HTTP ${r.status}`);
+    } else {
+      luancon.value = d;
+    }
+  } catch (e) { if (ma === phienLuanCon) lerr.value = "Lỗi kết nối."; } finally { if (ma === phienLuanCon) lloading.value = false; }
 }
 async function runPhuc() {
   if (!pbirth.value) return;
+  const ma = ++phienPhuc;
   ploading.value = true; perr.value = ""; phuc.value = null;
   try {
     const r = await fetch("/api/tu-vi/cung-sau", {
       method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify(kemMui({ birth: pbirth.value, gender: pgender.value })),
     });
-    const d = await r.json();
-    if (!r.ok || d.error) perr.value = d?.detail || d?.error || "Không lập được lá số."; else phuc.value = d;
-  } catch (e) { perr.value = "Lỗi kết nối."; } finally { ploading.value = false; }
+    if (ma !== phienPhuc) return;
+    const d = await parseJsonObj(r);
+    if (ma !== phienPhuc) return;
+    if (!r.ok || !d || d.error) {
+      perr.value = (d && typeof d.detail === "string" ? d.detail : "") || d?.error || (!d && r.ok ? "Dữ liệu cung sâu không hợp lệ." : "Không lập được lá số.");
+    } else {
+      phuc.value = d;
+    }
+  } catch (e) { if (ma === phienPhuc) perr.value = "Lỗi kết nối."; } finally { if (ma === phienPhuc) ploading.value = false; }
 }
 
 onMounted(() => {
@@ -212,6 +234,7 @@ onMounted(() => {
 
 async function runNha() {
   if (!h.value.birth || !w.value.birth) return;
+  const ma = ++phienNha;
   loading.value = true; err.value = ""; nha.value = null;
   try {
     const r = await fetch("/api/tu-vi/gia-dao", {
@@ -221,22 +244,35 @@ async function runNha() {
         birth2: w.value.birth, gender2: w.value.gender, ten2: w.value.ten || "Vợ",
       })),
     });
-    const d = await r.json();
-    if (!r.ok || d.error) err.value = typeof d.detail === "string" ? d.detail : (d.error || "Không lập được lá số, vui lòng kiểm tra lại thông tin ngày giờ sinh."); else nha.value = d;
-  } catch (e) { err.value = "Lỗi kết nối."; } finally { loading.value = false; }
+    if (ma !== phienNha) return;
+    const d = await parseJsonObj(r);
+    if (ma !== phienNha) return;
+    if (!r.ok || !d || d.error) {
+      err.value = (d && typeof d.detail === "string" ? d.detail : "") || d?.error || (!d && r.ok ? "Dữ liệu gia đạo không hợp lệ." : "Không lập được lá số, vui lòng kiểm tra lại thông tin ngày giờ sinh.");
+    } else {
+      nha.value = d;
+    }
+  } catch (e) { if (ma === phienNha) err.value = "Lỗi kết nối."; } finally { if (ma === phienNha) loading.value = false; }
 }
 
 async function runTen() {
   if (!cbirth.value) return;
+  const ma = ++phienTen;
   tloading.value = true; terr.value = ""; ten.value = null;
   try {
     const r = await fetch("/api/tu-vi/dat-ten", {
       method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify(kemMui({ birth_con: cbirth.value })),
     });
-    const d = await r.json();
-    if (!r.ok || d.error) terr.value = typeof d.detail === "string" ? d.detail : (d.error || "Không lập được Bát Tự cho bé, vui lòng kiểm tra lại thông tin ngày giờ sinh."); else ten.value = d;
-  } catch (e) { terr.value = "Lỗi kết nối."; } finally { tloading.value = false; }
+    if (ma !== phienTen) return;
+    const d = await parseJsonObj(r);
+    if (ma !== phienTen) return;
+    if (!r.ok || !d || d.error) {
+      terr.value = (d && typeof d.detail === "string" ? d.detail : "") || d?.error || (!d && r.ok ? "Dữ liệu đặt tên không hợp lệ." : "Không lập được Bát Tự cho bé, vui lòng kiểm tra lại thông tin ngày giờ sinh.");
+    } else {
+      ten.value = d;
+    }
+  } catch (e) { if (ma === phienTen) terr.value = "Lỗi kết nối."; } finally { if (ma === phienTen) tloading.value = false; }
 }
 </script>
 
