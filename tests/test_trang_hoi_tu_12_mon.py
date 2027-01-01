@@ -723,3 +723,18 @@ def test_decisions_0054_imagery_and_0053_depth_fields():
         assert needle in g_out["plain_depth"]["action_window_vi"].lower()
 
 
+def test_ca344_tier23_plain_rules() -> None:
+    from engine.cross_paradigm.plain_tiers import _sanitize_citation_text
+
+    s1 = _sanitize_citation_text(
+        "Xuất hiện Kiêu Thần đoạt Thực hoặc Thực Thần suy yếu làm đứt van chế Sát: đọc theo thế rủi ro quá tải; KHÔNG tự ý đổi dụng thần đã tính của máy chủ."
+    )
+    assert "đứt van chế sát" not in s1.lower()
+    assert "máy chủ" not in s1.lower()
+    assert "áp lực bên ngoài" in s1.lower()
+
+    s2 = _sanitize_citation_text("Trụ ngày Ất Dậu, giờ Mão, tỷ lệ lực nâng đỡ bản mệnh 42%.")
+    assert "tỷ lệ lực nâng đỡ bản mệnh" not in s2.lower()
+    assert "mức độ nâng đỡ tổng thể" in s2.lower()
+
+
