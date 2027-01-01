@@ -54,9 +54,13 @@ async function khiMo(e) {
     })
     if (phien !== lanGoi) return
     if (!res.ok) throw new Error(`HTTP ${res.status}`)
-    const data = await res.json()
+    const data = await res.json().catch(() => null)
     if (phien !== lanGoi) return
-    const ds = Array.isArray(data?.cap_truc) ? data.cap_truc : []
+    if (!data || typeof data !== 'object' || Array.isArray(data)) {
+      loi.value = 'Dữ liệu 4 cặp trục chưa hợp lệ. Bạn thử mở lại sau nhé.'
+      return
+    }
+    const ds = Array.isArray(data.cap_truc) ? data.cap_truc : []
     if (!ds.length) {
       loi.value = 'Chưa tổng hợp được 4 cặp trục lúc này. Bạn thử mở lại sau nhé.'
       return
