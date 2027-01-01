@@ -42,6 +42,23 @@ function chonTang(tier) {
 // Chân dung v3 8 lớp của sao đang chọn (l1..l8). null nếu API chưa trả v3.
 const v3 = computed(() => selected.value?.v3 || null);
 
+// Cặp Hình Tượng Đời Sống Hiện Đại 2027 (decisions/0054) — chỉ nhận plain object có ít nhất 1 trường chuỗi.
+const HINH_TUONG_KEYS = [
+  "tuong_thien_nhien",
+  "tuong_hien_dai_thuan",
+  "tuong_hien_dai_qua_tai",
+  "cach_cam_lai",
+];
+const hinhTuong = computed(() => {
+  const ht = selected.value?.hinh_tuong;
+  if (!ht || typeof ht !== "object" || Array.isArray(ht)) return null;
+  const sach = {};
+  for (const k of HINH_TUONG_KEYS) {
+    if (typeof ht[k] === "string" && ht[k].trim()) sach[k] = ht[k].trim();
+  }
+  return Object.keys(sach).length ? sach : null;
+});
+
 // Lớp 5 — nhãn giai đoạn đời người (dict {nho, thieu_nien, trung_nien, ve_gia}).
 const L5_LABELS = {
   nho: "Khi còn nhỏ",
@@ -359,6 +376,23 @@ function openOracle(card) {
                 {{ oracleCardForProfile(selected).interpretation }}
               </p>
             </header>
+          </div>
+
+          <!-- Hình tượng đời sống hiện đại phổ quát 2027 (decisions/0054) -->
+          <div v-if="hinhTuong" class="ctl-hinh-tuong">
+            <span class="ctl-ht-lbl">Hình ảnh ví von đời sống</span>
+            <p v-if="hinhTuong.tuong_thien_nhien" class="ctl-ht-line">
+              <b>Thiên nhiên:</b> {{ hinhTuong.tuong_thien_nhien }}
+            </p>
+            <p v-if="hinhTuong.tuong_hien_dai_thuan" class="ctl-ht-line">
+              <b>Khi thuận nhịp:</b> {{ hinhTuong.tuong_hien_dai_thuan }}
+            </p>
+            <p v-if="hinhTuong.tuong_hien_dai_qua_tai" class="ctl-ht-line">
+              <b>Khi quá tải:</b> {{ hinhTuong.tuong_hien_dai_qua_tai }}
+            </p>
+            <p v-if="hinhTuong.cach_cam_lai" class="ctl-ht-line ctl-ht-lai">
+              <b>Cách cầm lái:</b> {{ hinhTuong.cach_cam_lai }}
+            </p>
           </div>
 
           <!-- ☸ Quán chiếu Ngũ Uẩn — TÁCH LỚP (chân dung v3 8 lớp l1..l8):
@@ -847,6 +881,36 @@ function openOracle(card) {
   color: var(--read-text-soft);
   font-size: 12.5px;
   line-height: 1.55;
+}
+.ctl-hinh-tuong {
+  margin: 0 0 10px 0;
+  padding: 9px 11px;
+  border: 1px solid var(--read-border);
+  border-left: 3px solid var(--read-rule);
+  border-radius: 6px;
+  background: var(--read-surface);
+}
+.ctl-ht-lbl {
+  display: block;
+  margin-bottom: 4px;
+  font-size: calc(10.5px * var(--reading-scale, 1));
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--read-han);
+}
+.ctl-ht-line {
+  margin: 3px 0 0 0;
+  font-size: calc(12.5px * var(--reading-scale, 1));
+  line-height: 1.55;
+  color: var(--read-text-soft);
+}
+.ctl-ht-line b { color: var(--read-heading); }
+.ctl-ht-lai {
+  margin-top: 6px;
+  padding-top: 5px;
+  border-top: 1px dashed var(--read-border);
+  color: var(--read-text);
 }
 .ctl-dinh-vi { margin: 8px 0 4px 0; font-size: 13px; line-height: 1.6; color: var(--read-text); }
 .ctl-odau {

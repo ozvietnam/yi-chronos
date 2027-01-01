@@ -492,10 +492,17 @@ def tu_vi_star_profiles(request: Request, response: Response) -> dict[str, objec
     import unicodedata as _ud
     from pathlib import Path as _Path
 
+    from engine.tinh_hoa.hinh_tuong_hien_dai import TRUONG_BAT_BUOC, lay_hinh_tuong_sao
     from engine.tu_vi import list_chinh_tinh
     from engine.tu_vi import ngu_uan as ngu_uan_mod
     from engine.tu_vi.mieu_vuong_ham import level_at
     from engine.tu_vi.ngu_hanh_nen import HANH_CHI, vong_sinh_khac
+
+    def _hinh_tuong_public(ten_sao: str) -> dict[str, str] | None:
+        raw_ht = lay_hinh_tuong_sao(ten_sao)
+        if not isinstance(raw_ht, dict):
+            return None
+        return {k: str(raw_ht[k]) for k in TRUONG_BAT_BUOC if isinstance(raw_ht.get(k), str) and raw_ht[k].strip()} or None
 
     def _slug(s: str) -> str:
         nfkd = _ud.normalize("NFD", s)
@@ -535,6 +542,7 @@ def tu_vi_star_profiles(request: Request, response: Response) -> dict[str, objec
             "sao_o_dau_thi": ngu_uan_mod.sao_o_dau_thi(s.ten_vi),
             "mieu_ham_12_chi": {chi: level_at(s.ten_vi, chi) for chi in chi_12},
             "luan_giai_sau": _strip_internal_meta(_deep_profile(s.ten_vi)),  # None nếu chưa build
+            "hinh_tuong": _hinh_tuong_public(s.ten_vi),
         })
     # Vô Chính Diệu — "tính cách thứ 15" (chỉ có trong dataset hiện đại)
     vcd = _strip_internal_meta(ngu_uan_mod.get_star_profile("Vô Chính Diệu"))
@@ -548,6 +556,7 @@ def tu_vi_star_profiles(request: Request, response: Response) -> dict[str, objec
             "v3": _strip_internal_meta(ngu_uan_mod.get_star_v3("Vô Chính Diệu")),
             "sao_o_dau_thi": ngu_uan_mod.sao_o_dau_thi("Vô Chính Diệu"),
             "mieu_ham_12_chi": {},
+            "hinh_tuong": None,
         })
     # Phụ tinh có chân dung v3 (Kình Dương, Văn Xương, Lộc Tồn...) — tự động
     # theo dataset (list_phu_tinh_with_v3), KHÔNG hard-code tên. Không có bảng
@@ -570,6 +579,7 @@ def tu_vi_star_profiles(request: Request, response: Response) -> dict[str, objec
             "v3": pv3,
             "sao_o_dau_thi": ngu_uan_mod.sao_o_dau_thi(ten),
             "mieu_ham_12_chi": {},
+            "hinh_tuong": _hinh_tuong_public(ten),
         })
     from engine.hermes_guard import DISCLAIMER
     _set_private_headers(response)
@@ -585,6 +595,7 @@ def tu_vi_star_profiles(request: Request, response: Response) -> dict[str, objec
                 "v3": None,
                 "sao_o_dau_thi": None,
                 "mieu_ham_12_chi": p["mieu_ham_12_chi"],
+                "hinh_tuong": p["hinh_tuong"],
             }
             for p in profiles
         ]

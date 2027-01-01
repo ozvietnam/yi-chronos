@@ -67,4 +67,47 @@ describe("3 bảng thư viện Tử Vi — báo lỗi HTTP 502 sạch thay vì l
     expect(host.textContent).toContain("Tử Vi");
     expect(host.textContent).not.toContain("Không tải được hồ sơ sao");
   });
+
+  it("ChinhTinhLibraryPanel hiện đủ 4 dòng hình tượng kép 2027 khi có hinh_tuong và ẩn gọn khi thiếu/sai kiểu (Đợt 323)", async () => {
+    vi.stubGlobal("fetch", vi.fn(async (url) => {
+      if (String(url).includes("star-profiles")) {
+        return new Response(JSON.stringify({
+          status: "ok",
+          nen_tang: null,
+          profiles: [
+            {
+              co_ban: { ten_vi: "Tử Vi", is_phu_tinh: false },
+              hinh_tuong: {
+                tuong_thien_nhien: "Ngọn núi giữa đồng bằng",
+                tuong_hien_dai_thuan: "Người điều phối dự án vững tay",
+                tuong_hien_dai_qua_tai: "Người ôm đồm mọi khâu không giao việc",
+                cach_cam_lai: "Chọn ba việc cốt lõi và ủy quyền rõ ràng",
+              },
+            },
+            {
+              co_ban: { ten_vi: "Vô Chính Diệu", is_phu_tinh: false },
+              hinh_tuong: ["sai-kieu"],
+            },
+          ],
+        }), { status: 200 });
+      }
+      return new Response(JSON.stringify({ cards: [] }), { status: 200 });
+    }));
+    const host = document.createElement("div");
+    app = createApp({ render: () => h(ChinhTinhLibraryPanel) });
+    app.mount(host);
+    host.querySelector(".ctl-toggle").click();
+    await flush();
+    const card = host.querySelector(".ctl-hinh-tuong");
+    expect(card).not.toBeNull();
+    expect(card.textContent).toContain("Ngọn núi giữa đồng bằng");
+    expect(card.textContent).toContain("Người điều phối dự án vững tay");
+    expect(card.textContent).toContain("Người ôm đồm mọi khâu không giao việc");
+    expect(card.textContent).toContain("Chọn ba việc cốt lõi và ủy quyền rõ ràng");
+
+    const chips = host.querySelectorAll(".ctl-chip");
+    chips[1].click();
+    await flush();
+    expect(host.querySelector(".ctl-hinh-tuong")).toBeNull();
+  });
 });
