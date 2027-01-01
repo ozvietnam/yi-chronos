@@ -13,7 +13,7 @@ from __future__ import annotations
 import json
 import sqlite3
 from pathlib import Path
-from typing import Any
+from typing import Annotated, Any
 
 from fastapi import APIRouter, Body, Depends, HTTPException, Path as FPath, Query
 from pydantic import BaseModel, Field, StrictInt
@@ -132,8 +132,12 @@ def atom_search(
     ]
 
 
+_SQLITE_INT64_MAX = (1 << 63) - 1
+_VERIFY_BULK_MAX = 500
+
+
 @router.get("/atom/{atom_id}")
-def atom_detail(atom_id: int) -> dict:
+def atom_detail(atom_id: int = FPath(..., ge=1, le=_SQLITE_INT64_MAX)) -> dict:
     """Fetch full atom + linked chunk + classification."""
     conn = _open_db()
     try:
@@ -201,10 +205,6 @@ def stats() -> StatsResponse:
         )
     finally:
         conn.close()
-
-
-_SQLITE_INT64_MAX = (1 << 63) - 1
-_VERIFY_BULK_MAX = 500
 
 
 @router.post("/verify/{atom_id}")
@@ -672,14 +672,12 @@ def section_atoms(
 
 @router.post("/verify-bulk")
 def verify_bulk(
-    atom_ids: list[StrictInt] = Body(..., max_length=_VERIFY_BULK_MAX),
+    atom_ids: list[Annotated[StrictInt, Field(ge=1, le=_SQLITE_INT64_MAX)]] = Body(..., max_length=_VERIFY_BULK_MAX),
     verdict: int = Query(..., ge=-1, le=1),
 ) -> dict:
     """Bulk verify. atom_ids: list tối đa 500 số nguyên dương (int64). verdict: 1=correct, -1=wrong, 0=reset."""
     if not atom_ids:
         return {"updated": 0, "verdict": verdict}
-    if any(isinstance(aid, bool) or aid < 1 or aid > _SQLITE_INT64_MAX for aid in atom_ids):
-        raise HTTPException(422, "Danh sách atom_id phải gồm số nguyên dương hợp lệ.")
     unique_ids = list(dict.fromkeys(atom_ids))
     conn = _open_db()
     try:
