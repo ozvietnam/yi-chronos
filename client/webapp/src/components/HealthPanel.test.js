@@ -357,4 +357,43 @@ describe("nguHanhHinhTuong & HealthPanel (0054)", () => {
     const tvText = host.querySelector('[data-test="health-bridge-trungvan"]')?.textContent || "";
     expect(tvText).toContain("trung vận Thủy · Kết nối và thích nghi");
   });
+
+  it("gập trích dẫn cổ thư Cầu nối vào <details class='hp-tier3' data-tier='3'> đóng sẵn (PR #1912 follow-up)", async () => {
+    dongYCauNoiSucKhoe.mockResolvedValue({
+      status: "ok",
+      hai_mat: {
+        tu_vi_CAI_GI: {
+          available: true,
+          cung: { vi_tri: "Mùi", sao: ["Thái Âm"] },
+          hanh_tang: "Thổ",
+          tang: "tỳ-vị",
+          benh_co_nguon: [{ noi_dung: "Lời cổ thư mẫu.", nguon: "Tư liệu cổ truyền" }],
+          thoi_diem_sao: { rule: "THIÊN THƯƠNG (Cộng sự) hội sát." },
+        },
+        bat_tu_KHI_NAO: { available: false },
+      },
+      dong_thuan_tang: { khop_tang: false, do_tin: "một mắt" },
+      cau_noi: [],
+      disclaimer: "Không phải chẩn đoán y khoa.",
+    });
+    const host = document.createElement("div");
+    document.body.appendChild(host);
+    const app = createApp({ render: () => h(HealthPanel) });
+    app.mount(host);
+    mounted.push({ app, host });
+    await nextTick();
+
+    host.querySelector(".hp-btn-bridge")?.click();
+    await flushPromises();
+
+    const drawer = host.querySelector("details.hp-tier3[data-tier='3']");
+    expect(drawer).not.toBeNull();
+    expect(drawer.hasAttribute("open")).toBe(false);
+    expect(drawer.textContent).toContain("Lời cổ thư mẫu.");
+    expect(drawer.textContent).toContain("THIÊN THƯƠNG (Cộng sự) hội sát.");
+
+    const warnInline = host.querySelector(".hp-warn-inline")?.textContent || "";
+    expect(warnInline).toContain("Lá số nền có điểm cần giữ gìn sức khỏe hơn khi vận tới.");
+    expect(warnInline).not.toContain("Nhịp năm này");
+  });
 });

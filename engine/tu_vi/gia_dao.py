@@ -194,10 +194,10 @@ def _doc_cung_tre(ls, fn):
     if not sao:
         return {"cung": CUNG_TRE[fn], "chi": chi, "chinh_tinh": [],
                 "vo_chinh_dieu": True,
-                "khi_chat": "Vô chính diệu — bé chưa lộ nét đậm ở mặt này; "
+                "khi_chat": "Chưa có sao chính — bé chưa lộ nét đậm ở mặt này; "
                             "nét sẽ rõ dần theo môi trường & người bé gần.",
                 "nuoi": "Cho bé hình mẫu rõ ràng để soi (cha mẹ, thầy, sách) — "
-                        "môi trường định hình mạnh ở cung vô chính diệu."}
+                        "môi trường định hình mạnh ở cung chưa có sao chính."}
     return {
         "cung": CUNG_TRE[fn], "chi": chi, "vo_chinh_dieu": False,
         "chinh_tinh": [SAO_TRE[s][0] for s in sao],
