@@ -960,11 +960,11 @@ def doc_batu_10_buoc(
     try:
         cross["nu_menh"] = analyze_nu_menh(bat_tu_state, gender="nu" if _is_nu(gender) else "nam")
     except Exception as e:  # pragma: no cover
-        cross["nu_menh"] = {"error": str(e)}
+        cross["nu_menh"] = {"error": type(e).__name__}
     try:
         cross["hon_nhan"] = analyze_hon_nhan(bat_tu_state)
     except Exception as e:  # pragma: no cover
-        cross["hon_nhan"] = {"error": str(e)}
+        cross["hon_nhan"] = {"error": type(e).__name__}
     try:
         lt = analyze_luc_than(bat_tu_state)
         # chỉ giữ quan hệ chồng/con cho gọn.
@@ -973,7 +973,7 @@ def doc_batu_10_buoc(
             if any(k in (r.get("name", "")) for k in ("Chồng", "Con", "phu", "Phu"))
         ]
     except Exception as e:  # pragma: no cover
-        cross["luc_than_phu_tu"] = {"error": str(e)}
+        cross["luc_than_phu_tu"] = {"error": type(e).__name__}
 
     return {
         "method_id": METHOD_ID,
