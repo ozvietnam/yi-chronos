@@ -167,6 +167,151 @@ def tu_vi_luu_nguyet(
     return _no_boc_to_cong_su(luu_nguyet_rhythm(dt, lat, lon, year_start, year_end))
 
 
+_LN12_TU_HOA_PHAI_PUBLIC: dict[str, dict[str, str]] = {
+    "mac_dinh": {
+        "ten": "Số đông sách (mặc định)",
+        "nguon": "Hệ quy chiếu Tứ Hóa cổ truyền (bản đối chiếu 1)",
+    },
+    "toan_thu_gian_the": {
+        "ten": "Toàn Thư, bản chữ Hán giản thể",
+        "nguon": "Tử Vi Đẩu Số Toàn Thư (bản chữ Hán giản thể)",
+    },
+    "toan_thu_ban_dich": {
+        "ten": "Toàn Thư, bản dịch đầy đủ",
+        "nguon": "Tử Vi Đẩu Số Toàn Thư (bản dịch đối chiếu cổ tịch)",
+    },
+    "trung_chau": {
+        "ten": "Hệ phái cổ truyền",
+        "nguon": "Tài liệu tham khảo truyền thống (phép an Tứ Hóa)",
+    },
+    "thien_luong": {
+        "ten": "Hệ phái đối chiếu cổ truyền",
+        "nguon": "Tài liệu tham khảo truyền thống (bảng an Tứ Hóa)",
+    },
+}
+
+_LN12_CITATION_TITLE_PUBLIC: dict[str, str] = {
+    "toan-thu": "Tử Vi Đẩu Số Toàn Thư (bản Hán / bản dịch đối chiếu)",
+    "tan-bien": "Tài liệu tham khảo truyền thống (bảng cung vị)",
+    "trung-chau": "Tài liệu tham khảo truyền thống (phép an Tứ Hóa)",
+    "dang-son": "Tài liệu tham khảo truyền thống (xử lý tháng nhuận)",
+}
+
+_LN12_MD_EMPH_RE = re.compile(r"\*\*([^*\n]+)\*\*|\*([^*\n]+)\*")
+
+
+def _clean_ln12_text(value: str) -> str:
+    s = value
+    if "*" in s:
+        s = _LN12_MD_EMPH_RE.sub(lambda m: m.group(1) if m.group(1) is not None else m.group(2), s)
+    if "Nô Bộc" in s:
+        s = s.replace("Nô Bộc", "Cộng Sự")
+    return s
+
+
+def _clean_ln12_values(obj: Any) -> Any:
+    if isinstance(obj, str):
+        return _clean_ln12_text(obj)
+    if isinstance(obj, list):
+        return [_clean_ln12_values(x) for x in obj]
+    if isinstance(obj, dict):
+        return {k: _clean_ln12_values(v) for k, v in obj.items()}
+    return obj
+
+
+def _build_ln12_year_note_vi(
+    *,
+    explicit_year: bool,
+    target_year: int,
+    can_chi_nam: str,
+    solar_year: int,
+) -> str:
+    if explicit_year or target_year == solar_year:
+        return ""
+    if target_year < solar_year:
+        from datetime import date
+
+        from engine.tu_vi.luu_nien_12_thang import _scan_lunar_year_meta, _year_can_chi
+
+        next_year = target_year + 1
+        next_stem, next_branch = _year_can_chi(next_year)
+        next_cc = f"{next_stem} {next_branch}"
+        next_tet_iso = _scan_lunar_year_meta(next_year).get("tet_solar_date") if next_year <= 2100 else None
+        if next_tet_iso:
+            tet_dmy = date.fromisoformat(next_tet_iso).strftime("%d/%m/%Y")
+            return (
+                f"Hiện là năm âm lịch {can_chi_nam} {target_year} (trước Tết {next_cc} {tet_dmy}); "
+                f"truyền year={next_year} để xem trước năm {next_cc} {next_year}."
+            )
+        return (
+            f"Hiện là năm âm lịch {can_chi_nam} {target_year} (khác năm dương lịch {solar_year}); "
+            f"truyền year={next_year} để xem trước năm {next_cc} {next_year}."
+        )
+    return f"Đang xem năm âm lịch {can_chi_nam} {target_year} (khác năm dương lịch {solar_year})."
+
+
+def _clean_ln12_public(
+    raw: dict[str, Any],
+    *,
+    explicit_year: bool,
+    solar_year: int,
+) -> dict[str, object]:
+    from engine.tu_vi.public_sanitize import clean_tu_vi_3layer_text
+
+    payload: dict[str, Any] = _clean_ln12_values(raw)
+
+    phai_meta = payload.get("tu_hoa_phai")
+    if isinstance(phai_meta, dict):
+        ma = phai_meta.get("ma")
+        orig_ten = phai_meta.get("ten")
+        pub = _LN12_TU_HOA_PHAI_PUBLIC.get(ma) if isinstance(ma, str) else None
+        if pub:
+            new_ten = pub["ten"]
+            phai_meta["ten"] = new_ten
+            phai_meta["nguon"] = pub["nguon"]
+            if isinstance(orig_ten, str) and orig_ten != new_ten:
+                ln_obj = payload.get("luu_nien")
+                bt_nam = ln_obj.get("ba_tang_nam") if isinstance(ln_obj, dict) else None
+                if isinstance(bt_nam, dict) and isinstance(bt_nam.get("tang_3_nguon_co_hoc"), str):
+                    bt_nam["tang_3_nguon_co_hoc"] = bt_nam["tang_3_nguon_co_hoc"].replace(orig_ten, new_ten)
+        else:
+            if isinstance(phai_meta.get("nguon"), str):
+                phai_meta["nguon"] = clean_tu_vi_3layer_text(phai_meta["nguon"], is_source_field=True)
+            if isinstance(orig_ten, str):
+                cleaned_ten = clean_tu_vi_3layer_text(orig_ten, is_source_field=True)
+                phai_meta["ten"] = cleaned_ten
+                if cleaned_ten != orig_ten:
+                    ln_obj = payload.get("luu_nien")
+                    bt_nam = ln_obj.get("ba_tang_nam") if isinstance(ln_obj, dict) else None
+                    if isinstance(bt_nam, dict) and isinstance(bt_nam.get("tang_3_nguon_co_hoc"), str):
+                        bt_nam["tang_3_nguon_co_hoc"] = bt_nam["tang_3_nguon_co_hoc"].replace(orig_ten, cleaned_ten)
+
+    cits = payload.get("citations")
+    if isinstance(cits, list):
+        clean_cits = []
+        for item in cits:
+            if isinstance(item, dict):
+                cid = item.get("id")
+                if isinstance(cid, str) and cid in _LN12_CITATION_TITLE_PUBLIC:
+                    item = {**item, "title_vi": _LN12_CITATION_TITLE_PUBLIC[cid]}
+                elif isinstance(item.get("title_vi"), str):
+                    item = {**item, "title_vi": clean_tu_vi_3layer_text(item["title_vi"], is_source_field=True)}
+            clean_cits.append(item)
+        payload["citations"] = clean_cits
+
+    pa = payload.get("phuong_an_nhuan")
+    if isinstance(pa, dict) and isinstance(pa.get("nguon_vi"), str):
+        pa["nguon_vi"] = "Tài liệu tham khảo truyền thống: trình bày song song hai phương án trước/sau."
+
+    payload["year_note_vi"] = _build_ln12_year_note_vi(
+        explicit_year=explicit_year,
+        target_year=int(payload["nam_am_lich"]),
+        can_chi_nam=str(payload["can_chi_nam"]),
+        solar_year=solar_year,
+    )
+    return payload
+
+
 @router.get("/luu-nien-12-thang")
 def tu_vi_luu_nien_12_thang(
     at: str,
@@ -181,12 +326,12 @@ def tu_vi_luu_nien_12_thang(
     """Lưu Niên & Vận 12 Tháng Âm Lịch Đón Tết (3 tầng đời thường, không lưu trữ).
 
     Trả khung năm âm lịch (mốc Tết Việt Nam UTC+7), 12 tháng Lưu Nguyệt và phương án
-    song song cho năm nhuận theo cổ thư Đằng Sơn.
+    song song cho năm nhuận theo tài liệu tham khảo truyền thống.
     """
     # Nội bộ: gọi thẳng tinh_luu_nien_12_thang_tet (không gọi đúp doi_gio.gio_chuan vì
     # cast_la_so_from_birth -> gio_mat_troi đã xử lý múi giờ lịch sử VN ADR-0040).
-    # Văn bản ba_tang_*/goi_y_* dùng "Cộng Sự"; khóa cấu trúc giữ nguyên tương thích.
-    from engine.tu_vi.from_birth import nam_am_lich_hien_tai
+    # Văn bản hiển thị dùng "Cộng Sự"; khóa cấu trúc giữ nguyên tương thích.
+    from engine.tu_vi import from_birth
     from engine.tu_vi.holistic_verifier import validate_birth_longitude
     from engine.tu_vi.luu_nien_12_thang import tinh_luu_nien_12_thang_tet
     from engine.tu_vi.tu_hoa_phai import chuan_phai
@@ -218,7 +363,7 @@ def tu_vi_luu_nien_12_thang(
             detail="Tham số lon phải là số hữu hạn trong khoảng -180 đến 180.",
         ) from exc
 
-    target_year = nam_am_lich_hien_tai() if year is None else year
+    target_year = from_birth.nam_am_lich_hien_tai() if year is None else year
     if not (1900 <= target_year <= 2100):
         raise HTTPException(
             status_code=422,
@@ -245,7 +390,7 @@ def tu_vi_luu_nien_12_thang(
     prov_clean = province.strip() if province and province.strip() else None
 
     try:
-        return tinh_luu_nien_12_thang_tet(
+        raw = tinh_luu_nien_12_thang_tet(
             birth_datetime_local=at_clean,
             gender=g_norm,
             nam_am_lich=target_year,
@@ -260,6 +405,11 @@ def tu_vi_luu_nien_12_thang(
             status_code=422,
             detail="Tham số ngày giờ sinh hoặc múi giờ không hợp lệ.",
         ) from exc
+    return _clean_ln12_public(
+        raw,
+        explicit_year=year is not None,
+        solar_year=from_birth._bay_gio_vn().year,
+    )
 
 
 _LVS_MODERN_MARKERS: tuple[str, ...] = ("lê văn sửu", "học thuyết âm dương", "âdnh", "quảng tây")
