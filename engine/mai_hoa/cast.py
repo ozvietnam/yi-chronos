@@ -15,11 +15,14 @@ import re
 from typing import Any
 
 from core.chronos import calculate_chronos_state
+from core.doi_gio import norm_iso_z
 from core.hexagram import compose_hexagram_binary, flip_line
 from core.yi64.derivations.mai_hoa_nntt import derivation_summary
 from engine.bat_tu.ngu_hanh_plain import ngu_hanh_plain_pair, ngu_hanh_relation
+from engine.bat_tu.than_sat import khong_vong_cua_ngay
 from engine.lien_hoa.constants import ELEMENT_CONTROLS, ELEMENT_GENERATES, TRIGRAM_ELEMENT
 from engine.lien_hoa.quai_ops import hexagram_info, ho_binary
+from engine.luc_hao.twentyeight_xiu import primary_xiu_dict
 
 METHOD_ID = "mai_hoa_hourly_v1"
 SOURCE_REF = "Thiệu Khang Tiết — Mai Hoa Dịch Số Toàn Tập (Niên Nguyệt Nhật Thời & Thể Dụng)"
@@ -62,11 +65,35 @@ def _evaluate_the_dung(the_el: str, dung_el: str) -> dict[str, Any]:
     else:
         code = "dung_khac_the"
     rel_plain = ngu_hanh_relation(the_el, dung_el) or ngu_hanh_relation(dung_el, the_el)
+    the_lbl = the_el.title()
+    dung_lbl = dung_el.title()
+    rationale_map = {
+        "bi_hoa": f"Thể ({the_lbl}) và Dụng ({dung_lbl}) cùng hành nên lực đồng pha, ít ma sát chuyển tiếp.",
+        "dung_sinh_the": f"Dụng ({dung_lbl}) sinh Thể ({the_lbl}) nên hoàn cảnh bên ngoài có xu hướng tiếp sức cho bên mình.",
+        "the_sinh_dung": f"Thể ({the_lbl}) sinh Dụng ({dung_lbl}) nên bên mình dễ phải bỏ công sức, thời gian hoặc nguồn lực ra trước.",
+        "the_khac_dung": f"Thể ({the_lbl}) khắc Dụng ({dung_lbl}) nên bên mình giữ vai trò dẫn dắt nhưng cần kiên nhẫn tháo nút từng bước.",
+        "dung_khac_the": f"Dụng ({dung_lbl}) khắc Thể ({the_lbl}) nên hoàn cảnh tạo áp lực ngược chiều, hợp kiểm chứng chậm rãi trước khi chốt.",
+    }
     return {
         "code": code,
         "summary_vi": _RELATION_COPY[code],
+        "rationale_vi": rationale_map[code],
         "relation_plain": rel_plain,
     }
+
+
+def _day_pillar_shift_note(moment_iso: str) -> str | None:
+    """Cảnh báo ranh đổi trụ ngày giờ Tý (23:00 vs 00:00) theo v3-roadmap #24."""
+    try:
+        dt = datetime.fromisoformat(norm_iso_z(moment_iso))
+    except ValueError:
+        return None
+    if dt.hour in (23, 0):
+        return (
+            "Thời điểm rơi vào giờ Tý (23:00–00:59), giáp ranh chuyển ngày — "
+            "các trường phái cổ khác nhau ở mốc đổi trụ ngày (23:00 hoặc 00:00), nên đối chiếu cả hai nếu cần độ chắc chắn."
+        )
+    return None
 
 
 def cast_mai_hoa_hourly(moment_iso: str, *, timezone: str = "Asia/Ho_Chi_Minh") -> dict[str, Any]:
@@ -98,6 +125,24 @@ def cast_mai_hoa_hourly(moment_iso: str, *, timezone: str = "Asia/Ho_Chi_Minh") 
     ho = hexagram_info(ho_bin)
     bien = hexagram_info(bien_bin)
 
+    day_parts = state.ganzhi.day.split()
+    hour_branch = state.ganzhi.hour.split()[-1]
+    void_pair = khong_vong_cua_ngay(day_parts[0], day_parts[1])
+    hour_in_void = hour_branch in void_pair
+    khong_vong = {
+        "void_branches": list(void_pair),
+        "hour_branch": hour_branch,
+        "hour_in_void": hour_in_void,
+        "note_vi": (
+            f"Giờ {hour_branch} rơi vào Không Vong của ngày ({void_pair[0]}, {void_pair[1]}) — "
+            "tín hiệu dễ còn biến số hoặc chưa đủ thông tin, nên xác minh lại trước khi chốt."
+            if hour_in_void
+            else f"Không Vong của ngày nằm ở hai chi {void_pair[0]}, {void_pair[1]}; giờ {hour_branch} không vướng Không Vong."
+        ),
+    }
+    primary_xiu = primary_xiu_dict(int(chanh["king_wen_index"]))
+    shift_note = _day_pillar_shift_note(moment_iso)
+
     return {
         "method_id": METHOD_ID,
         "source_ref": SOURCE_REF,
@@ -115,6 +160,9 @@ def cast_mai_hoa_hourly(moment_iso: str, *, timezone: str = "Asia/Ho_Chi_Minh") 
         "chanh": chanh,
         "ho": ho,
         "bien": bien,
+        "primary_xiu": primary_xiu,
+        "khong_vong": khong_vong,
+        "day_pillar_shift_note": shift_note,
         "the": {
             "side": the_side,
             "trigram": the_trigram,
