@@ -6,27 +6,28 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 PUB_DIR = ROOT / "engine/yi_publishing"
-LOG_METHODS = {"debug", "info", "warning", "error", "critical"}
+LOG_METHODS = {"debug", "info", "warning", "warn", "error", "critical", "fatal", "exception", "log"}
 
 
-def _is_raw_exc_expr(node: ast.AST, exc_name: str) -> bool:
+def _is_safe_type_name(node: ast.AST, exc_name: str) -> bool:
+    return (
+        isinstance(node, ast.Attribute)
+        and node.attr == "__name__"
+        and isinstance(node.value, ast.Call)
+        and isinstance(node.value.func, ast.Name)
+        and node.value.func.id == "type"
+        and len(node.value.args) == 1
+        and isinstance(node.value.args[0], ast.Name)
+        and node.value.args[0].id == exc_name
+    )
+
+
+def _contains_unsafe_exc_ref(node: ast.AST, exc_name: str) -> bool:
+    if _is_safe_type_name(node, exc_name):
+        return False
     if isinstance(node, ast.Name) and node.id == exc_name:
         return True
-    if (
-        isinstance(node, ast.Call)
-        and isinstance(node.func, ast.Name)
-        and node.func.id in ("str", "repr")
-        and node.args
-        and isinstance(node.args[0], ast.Name)
-        and node.args[0].id == exc_name
-    ):
-        return True
-    if isinstance(node, ast.JoinedStr):
-        return any(
-            isinstance(v, ast.FormattedValue) and _is_raw_exc_expr(v.value, exc_name)
-            for v in node.values
-        )
-    return False
+    return any(_contains_unsafe_exc_ref(child, exc_name) for child in ast.iter_child_nodes(node))
 
 
 def test_publishing_zero_raw_exception_in_logger_calls() -> None:
@@ -38,12 +39,14 @@ def test_publishing_zero_raw_exception_in_logger_calls() -> None:
                 continue
             exc_name = node.name
             for sub in ast.walk(node):
-                if (
+                if not (
                     isinstance(sub, ast.Call)
                     and isinstance(sub.func, ast.Attribute)
                     and sub.func.attr in LOG_METHODS
-                    and any(_is_raw_exc_expr(a, exc_name) for a in sub.args)
                 ):
+                    continue
+                exprs = list(sub.args) + [kw.value for kw in sub.keywords]
+                if any(_contains_unsafe_exc_ref(e, exc_name) for e in exprs):
                     offenders.append(f"{fp.relative_to(ROOT)}:{sub.lineno} ({sub.func.attr}, {exc_name})")
 
     assert not offenders, f"Raw exception vars leaked to logger: {offenders}"

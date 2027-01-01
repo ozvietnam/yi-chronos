@@ -324,7 +324,7 @@ def _load_dich_lai_page(book_dir: Path | None, page_num: int) -> tuple[bool, lis
     try:
         data = json.loads(page_file.read_text(encoding="utf-8"))
     except Exception as exc:
-        _log.warning("five_layer_page: lỗi đọc %s (%s)", page_file, type(exc).__name__)
+        _log.warning("five_layer_page: lỗi đọc %s (%s)", page_file.name, type(exc).__name__)
         return (False, [])
     doan = data.get("doan") if isinstance(data, dict) else None
     if not isinstance(doan, list):

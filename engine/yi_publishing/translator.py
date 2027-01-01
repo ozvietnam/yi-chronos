@@ -783,7 +783,7 @@ KHÔNG được trả lại nguyên Trung văn — mỗi ký tự Hán phải Vi
             }
         except Exception as e:
             last_error = e
-            logger.warning(f"Model {m} ({provider}) failed: {type(e).__name__}: {str(e)[:200]}")
+            logger.warning(f"Model {m} ({provider}) failed: {type(e).__name__}")
             continue
 
     raise RuntimeError(f"All translation models failed. Last error: {last_error}")
