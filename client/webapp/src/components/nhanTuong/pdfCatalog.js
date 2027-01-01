@@ -1,4 +1,4 @@
-// Danh mục tường minh 128 ấn phẩm PDF cổ điển công cộng (64 Á Đông · 64 Phương Tây · trọn 20/20 Luận Ngữ).
+// Danh mục tường minh 130 ấn phẩm PDF cổ điển công cộng (65 Á Đông · 65 Phương Tây · trọn 20/20 Luận Ngữ).
 export const PDF_CATALOG = [
   {
     "id": "nhan-tuong-linh-khu-ngu-sac-pd",
@@ -767,5 +767,17 @@ export const PDF_CATALOG = [
     "tradition": "tay",
     "title": "Francis Bacon · Novum Organum (1901)",
     "sub": "8 tr A5 · Bốn ảo ảnh nhận thức, nhãn từ mơ hồ & thiên kiến xác nhận"
+  },
+  {
+    "id": "nhan-tuong-tuan-tu-thien-luan-pd",
+    "tradition": "dong",
+    "title": "Tuân Tử · Thiên Luận",
+    "sub": "8 tr A5 · Quy luật tự nhiên, chăm gốc dưỡng sức & bỏ sợ mê tín"
+  },
+  {
+    "id": "nhan-tuong-plato-1900-pd",
+    "tradition": "tay",
+    "title": "Plato · Tự Vấn & Sống Tử Tế (1900)",
+    "sub": "8 tr A5 · Khiêm tốn trước điều chưa biết, tự soi & sống ngay thẳng"
   }
 ];

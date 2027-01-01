@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-plato-1900-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Dialogues of Plato — Apology & Crito (B. Jowett dịch, London & New York: The Colonial Press, © 1900) về khiêm tốn trước điều chưa biết, chăm lo tâm hồn, đức hạnh trước lợi ích nhỏ, tự soi hằng ngày, vững lòng và sống tử tế.",
+  "monographs": [
+    {
+      "slug": "pl-01-gia-vo-biet-la-nguon-cua-noi-so",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Nỗi sợ trước điều chưa rõ chỉ là vẻ khôn ngoan giả tạo khi ta tưởng mình biết thứ mình chẳng hề biết",
+      "title_zh": "Apology of Socrates (Jowett · 1900)",
+      "primary_source_url": "https://archive.org/details/dialogueofplato00platuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "fear of death is indeed the pretence of wisdom, and not real wisdom, being the appearance of knowing the unknown",
+      "summary_vi": "Song hành trực tiếp với Tuân Tử · Thiên Luận (#129): mọi nỗi lo mơ hồ về điềm báo hay tuổi thọ đều lớn lên từ sự giả vờ biết chắc điều chưa kiểm chứng được. Thành thật nói 'điều này chưa rõ' giải phóng ta khỏi nỗi sợ hãi vô ích.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học cổ điển phạm vi công cộng (Plato, bản dịch Benjamin Jowett, London & New York: The Colonial Press, © 1900, Internet Archive). Chỉ dùng để đối chiếu tinh thần khiêm tốn trước điều chưa biết, chăm lo tâm hồn hơn vẻ ngoài, tự soi lại đời sống hằng ngày và đặt sự ngay thẳng lên trên nỗi sợ vô căn cứ — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Khi băn khoăn về sức khỏe hay tuổi thọ, luôn hỏi bác sĩ thay vì tin lời đồn.",
+      "author_context": {
+        "era_vi": "Hy Lạp cổ (~TK IV TCN); bản dịch Benjamin Jowett in tại London & New York: The Colonial Press, © 1900 (Internet Archive)",
+        "authors_vi": "Plato · Apology & Crito (bản dịch Jowett · © 1900)",
+        "foundational_axioms_vi": "Giả vờ biết điều chưa biết chỉ tạo nỗi sợ vô ích; ưu tiên chăm lo trí tuệ và tâm hồn thay vì vẻ ngoài; đặt đức hạnh và lẽ phải lên trên lợi ích nhất thời; đời sống đáng quý luôn cần tự soi lại mình; sống tử tế quan trọng hơn sống dài.",
+        "polemical_target_vi": "Thói tự tin hời hợt vào lời phán về điều chưa rõ, chạy theo bóng bẩy bên ngoài và quên mất việc tự vấn chính mình mỗi ngày."
+      }
+    },
+    {
+      "slug": "pl-02-cham-lo-su-sang-suot-cua-tam-hon",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Đừng quên đặt trí tuệ, sự thật và sự trưởng thành sâu bên trong lên trước mọi thứ phù phiếm",
+      "title_zh": "Apology of Socrates (Jowett · 1900)",
+      "primary_source_url": "https://archive.org/details/dialogueofplato00platuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "wisdom and truth and the greatest improvement of the soul",
+      "summary_vi": "Lời nhắc vượt hai nghìn năm khớp trọn tinh thần Tâm đứng trên Hình: người ta dễ tốn hàng giờ chỉnh sửa ảnh mặt mà quên hỏi hôm nay trí óc và tấm lòng mình đã nhẹ hơn, sáng hơn và tử tế hơn chưa.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học cổ điển phạm vi công cộng (Plato, bản dịch Benjamin Jowett, London & New York: The Colonial Press, © 1900, Internet Archive). Chỉ dùng để đối chiếu tinh thần khiêm tốn trước điều chưa biết, chăm lo tâm hồn hơn vẻ ngoài, tự soi lại đời sống hằng ngày và đặt sự ngay thẳng lên trên nỗi sợ vô căn cứ — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Sự giản dị chân thành luôn dễ gần và bền lâu hơn vẻ ngoài bóng bẩy gượng ép.",
+      "author_context": {
+        "era_vi": "Hy Lạp cổ (~TK IV TCN); bản dịch Benjamin Jowett in tại London & New York: The Colonial Press, © 1900 (Internet Archive)",
+        "authors_vi": "Plato · Apology & Crito (bản dịch Jowett · © 1900)",
+        "foundational_axioms_vi": "Giả vờ biết điều chưa biết chỉ tạo nỗi sợ vô ích; ưu tiên chăm lo trí tuệ và tâm hồn thay vì vẻ ngoài; đặt đức hạnh và lẽ phải lên trên lợi ích nhất thời; đời sống đáng quý luôn cần tự soi lại mình; sống tử tế quan trọng hơn sống dài.",
+        "polemical_target_vi": "Thói tự tin hời hợt vào lời phán về điều chưa rõ, chạy theo bóng bẩy bên ngoài và quên mất việc tự vấn chính mình mỗi ngày."
+      }
+    },
+    {
+      "slug": "pl-03-pham-hanh-va-sang-suot-truoc-loi-ich-nho",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Hãy tìm đức hạnh và sự sáng suốt trước khi chỉ bận tâm tới lợi ích nhỏ bé của riêng mình",
+      "title_zh": "Apology of Socrates (Jowett · 1900)",
+      "primary_source_url": "https://archive.org/details/dialogueofplato00platuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "seek virtue and wisdom before he looks to his private interests",
+      "summary_vi": "Đặt bên câu trân trọng phần ở chính mình của Tuân Tử (#129): khi ta lấy tính ngay thẳng và sáng suốt làm điểm tựa, ánh mắt bớt toan tính, nét mặt bớt căng và lời nói tự nhiên tỏa ra sự tin cậy.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học cổ điển phạm vi công cộng (Plato, bản dịch Benjamin Jowett, London & New York: The Colonial Press, © 1900, Internet Archive). Chỉ dùng để đối chiếu tinh thần khiêm tốn trước điều chưa biết, chăm lo tâm hồn hơn vẻ ngoài, tự soi lại đời sống hằng ngày và đặt sự ngay thẳng lên trên nỗi sợ vô căn cứ — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Cân bằng chăm lo cuộc sống gia đình đi cùng sự ngay thẳng và tử tế.",
+      "author_context": {
+        "era_vi": "Hy Lạp cổ (~TK IV TCN); bản dịch Benjamin Jowett in tại London & New York: The Colonial Press, © 1900 (Internet Archive)",
+        "authors_vi": "Plato · Apology & Crito (bản dịch Jowett · © 1900)",
+        "foundational_axioms_vi": "Giả vờ biết điều chưa biết chỉ tạo nỗi sợ vô ích; ưu tiên chăm lo trí tuệ và tâm hồn thay vì vẻ ngoài; đặt đức hạnh và lẽ phải lên trên lợi ích nhất thời; đời sống đáng quý luôn cần tự soi lại mình; sống tử tế quan trọng hơn sống dài.",
+        "polemical_target_vi": "Thói tự tin hời hợt vào lời phán về điều chưa rõ, chạy theo bóng bẩy bên ngoài và quên mất việc tự vấn chính mình mỗi ngày."
+      }
+    },
+    {
+      "slug": "pl-04-doi-song-tu-soi-moi-sau-sac",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Một đời sống không bao giờ tự soi lại chính mình thì khó mà đáng sống trọn vẹn",
+      "title_zh": "Apology of Socrates (Jowett · 1900)",
+      "primary_source_url": "https://archive.org/details/dialogueofplato00platuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "the life which is unexamined is not worth living",
+      "summary_vi": "Câu nói nổi tiếng bậc nhất của triết học phương Tây — nền tảng của thước tự soi chuyển hóa: tự soi ở đây không phải tự chê trách, mà là mỗi tối dành hai phút nhìn nhẹ lại mình hôm nay ngủ đủ chưa, nói chuyện êm chưa, có cần chậm lại không.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học cổ điển phạm vi công cộng (Plato, bản dịch Benjamin Jowett, London & New York: The Colonial Press, © 1900, Internet Archive). Chỉ dùng để đối chiếu tinh thần khiêm tốn trước điều chưa biết, chăm lo tâm hồn hơn vẻ ngoài, tự soi lại đời sống hằng ngày và đặt sự ngay thẳng lên trên nỗi sợ vô căn cứ — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Đọc câu cổ đại trong tinh thần khích lệ sống tỉnh thức và yêu thương bản thân hơn.",
+      "author_context": {
+        "era_vi": "Hy Lạp cổ (~TK IV TCN); bản dịch Benjamin Jowett in tại London & New York: The Colonial Press, © 1900 (Internet Archive)",
+        "authors_vi": "Plato · Apology & Crito (bản dịch Jowett · © 1900)",
+        "foundational_axioms_vi": "Giả vờ biết điều chưa biết chỉ tạo nỗi sợ vô ích; ưu tiên chăm lo trí tuệ và tâm hồn thay vì vẻ ngoài; đặt đức hạnh và lẽ phải lên trên lợi ích nhất thời; đời sống đáng quý luôn cần tự soi lại mình; sống tử tế quan trọng hơn sống dài.",
+        "polemical_target_vi": "Thói tự tin hời hợt vào lời phán về điều chưa rõ, chạy theo bóng bẩy bên ngoài và quên mất việc tự vấn chính mình mỗi ngày."
+      }
+    },
+    {
+      "slug": "pl-05-tam-lanh-bot-lo-tai-uong-vo-co",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Hãy vững lòng: điều xấu thực sự không dễ chạm vào một người giữ tâm lành và sống tử tế",
+      "title_zh": "Apology of Socrates (Jowett · 1900)",
+      "primary_source_url": "https://archive.org/details/dialogueofplato00platuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "no evil can happen to a good man, either in life or after death",
+      "summary_vi": "Thuốc trấn an tinh thần cực ấm: khi đối diện thay đổi khó khăn, thứ làm ta bình tâm nhất không phải bùa chú hay quẻ đoán tốt, mà là lương tâm trong sáng và ý nghĩa việc tốt mình đang làm mỗi ngày.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học cổ điển phạm vi công cộng (Plato, bản dịch Benjamin Jowett, London & New York: The Colonial Press, © 1900, Internet Archive). Chỉ dùng để đối chiếu tinh thần khiêm tốn trước điều chưa biết, chăm lo tâm hồn hơn vẻ ngoài, tự soi lại đời sống hằng ngày và đặt sự ngay thẳng lên trên nỗi sợ vô căn cứ — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Câu văn triết học nâng đỡ tinh thần, không phủ nhận những tổn thất thực tế cần sẻ chia.",
+      "author_context": {
+        "era_vi": "Hy Lạp cổ (~TK IV TCN); bản dịch Benjamin Jowett in tại London & New York: The Colonial Press, © 1900 (Internet Archive)",
+        "authors_vi": "Plato · Apology & Crito (bản dịch Jowett · © 1900)",
+        "foundational_axioms_vi": "Giả vờ biết điều chưa biết chỉ tạo nỗi sợ vô ích; ưu tiên chăm lo trí tuệ và tâm hồn thay vì vẻ ngoài; đặt đức hạnh và lẽ phải lên trên lợi ích nhất thời; đời sống đáng quý luôn cần tự soi lại mình; sống tử tế quan trọng hơn sống dài.",
+        "polemical_target_vi": "Thói tự tin hời hợt vào lời phán về điều chưa rõ, chạy theo bóng bẩy bên ngoài và quên mất việc tự vấn chính mình mỗi ngày."
+      }
+    },
+    {
+      "slug": "pl-06-song-tu-te-quan-trong-hon-song-dai",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Điều đáng quý nhất không đơn thuần là tồn tại bao lâu, mà là sống ngay thẳng và tử tế",
+      "title_zh": "Crito (Jowett · 1900)",
+      "primary_source_url": "https://archive.org/details/dialogueofplato00platuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "not life, but a good life, is to be chiefly valued",
+      "summary_vi": "Khép trọn cột mốc 130 ấn phẩm (65 cặp Đông–Tây): ghép cùng chủ động làm chủ nhịp sống của Tuân Tử · Thiên Luận (#129). Đừng đếm tuổi thọ trên đường chỉ tay — hãy chăm chất lượng nếp sống, sức khỏe và tình thương ngay hôm nay.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học cổ điển phạm vi công cộng (Plato, bản dịch Benjamin Jowett, London & New York: The Colonial Press, © 1900, Internet Archive). Chỉ dùng để đối chiếu tinh thần khiêm tốn trước điều chưa biết, chăm lo tâm hồn hơn vẻ ngoài, tự soi lại đời sống hằng ngày và đặt sự ngay thẳng lên trên nỗi sợ vô căn cứ — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu triết học phục vụ nghiên cứu văn hóa và tự phản tư; không thay chẩn đoán y khoa.",
+      "author_context": {
+        "era_vi": "Hy Lạp cổ (~TK IV TCN); bản dịch Benjamin Jowett in tại London & New York: The Colonial Press, © 1900 (Internet Archive)",
+        "authors_vi": "Plato · Apology & Crito (bản dịch Jowett · © 1900)",
+        "foundational_axioms_vi": "Giả vờ biết điều chưa biết chỉ tạo nỗi sợ vô ích; ưu tiên chăm lo trí tuệ và tâm hồn thay vì vẻ ngoài; đặt đức hạnh và lẽ phải lên trên lợi ích nhất thời; đời sống đáng quý luôn cần tự soi lại mình; sống tử tế quan trọng hơn sống dài.",
+        "polemical_target_vi": "Thói tự tin hời hợt vào lời phán về điều chưa rõ, chạy theo bóng bẩy bên ngoài và quên mất việc tự vấn chính mình mỗi ngày."
+      }
+    }
+  ]
+}

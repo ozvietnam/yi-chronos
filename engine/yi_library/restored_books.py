@@ -346,6 +346,8 @@ BOOK_TITLES = {
     "nhan-tuong-descartes-1903-pd": "René Descartes · Phương Pháp Sáng Rõ (1903 · Chicago & London)",
     "nhan-tuong-tuan-tu-chinh-danh-pd": "Tuân Tử · Chính Danh — Gọi Đúng Tên Thật (Wikisource)",
     "nhan-tuong-bacon-novum-organum-1901-pd": "Francis Bacon · Novum Organum (1901 · New York)",
+    "nhan-tuong-tuan-tu-thien-luan-pd": "Tuân Tử · Thiên Luận — Tự Chủ Trước Vận Hạn (Wikisource)",
+    "nhan-tuong-plato-1900-pd": "Plato · Tự Vấn & Sống Tử Tế (1900 · London & New York)",
     # Tổng tập thực chứng tự chủ (PUBLIC-DOMAIN, 100% nghiên cứu YI-Chronos — 6/6 PDF)
     "bat-tu-thuc-chung-tong-hop": "Bát Tự Thực Chứng — Tổng Tập 40 Chuyên Khảo (v15.0)",
     "trach-nhat-xong-dat-tet-2027": "Trạch Nhật, Xuất Hành & Xông Đất Tết Đinh Mùi 2027 (Thực Chứng)",
@@ -541,6 +543,8 @@ BOOK_CATEGORIES = {
     "nhan-tuong-descartes-1903-pd": "Nhân Tướng Học",
     "nhan-tuong-tuan-tu-chinh-danh-pd": "Nhân Tướng Học",
     "nhan-tuong-bacon-novum-organum-1901-pd": "Nhân Tướng Học",
+    "nhan-tuong-tuan-tu-thien-luan-pd": "Nhân Tướng Học",
+    "nhan-tuong-plato-1900-pd": "Nhân Tướng Học",
     "bat-tu-thuc-chung-tong-hop": "Tứ Trụ — Bát Tự",
     "trach-nhat-xong-dat-tet-2027": "Lịch — Phong Thuỷ",
 }
