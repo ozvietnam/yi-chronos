@@ -2,16 +2,16 @@
 
 > Bản đồ tiến độ gọn (`<= 80` dòng / `<= 8 KB`). Lịch sử chi tiết lưu tại [roadmap-den-2026-12-28.md](lich-su/roadmap-den-2026-12-28.md).
 
-**Cập nhật:** 2027-01-01 (`origin/main` @ `cc37b3321`) · **Live `https://kinhdich.online`:** `assets/index-CWMpE3Bl.js` (`BatTuPanel-DvmB_M89.js`, `/api/health` → `200`, `/api/bat-tu/holistic` → `401` chủ đích). **`18/18` điểm kiểm sống (`v5` + Nhật Chủ + Thập Thần từng trụ); `main` đạt `435` mục chuẩn.**
+**Cập nhật:** 2027-01-01 (`origin/main` @ `6ba84e33c`) · **Live `https://kinhdich.online`:** `assets/index-CgpU-olf.js` (`BatTuPanel-CHYthINJ.js`, `/api/health` → `200`, `/api/bat-tu/holistic` → `401` chủ đích). **`20/22` điểm kiểm sống (`dungthan-plain` + 2 dòng chép đã lên); `main` đạt `445` mục chuẩn.**
 
 ## 🎯 Bảng Đích Sứ Mệnh 4 Cột
 
-| Cột đích | Trạng thái đo thật (`cc37b3321` / live `CWMpE3Bl`) | Đích tiếp theo | Bằng chứng |
+| Cột đích | Trạng thái đo thật (`6ba84e33c` / live `CgpU-olf`) | Đích tiếp theo | Bằng chứng |
 | :--- | :--- | :--- | :--- |
-| **1. Sách PDF (`PUBLIC-DOMAIN`)** | **`275` sách `content.md`** · **`225` PDF** trong `data/published` · **`220` dòng `.pdf` trong `Dockerfile`** | Duy trì kiểm PD sạch, tái dựng PDF khi đổi nguồn | `#1448`, `#1464`, `#1474` |
-| **2. Trải nghiệm 3 Tầng Đời Thường (`0052–0056`)** | **`435` mục chuẩn** (`425` Python / `15` bảng + `10` JS Cách cục) · Live **`18/18`** (`v5`) · `main` có thêm **`battu-dungthan-plain`** (`#1581`) & **`classify_van_tue` `plain_dual`** (`#1586`) | Xác minh sống `#1581` & `#1591` sau rollout `deploy.yml` | `#1573`, `#1575`, `#1579`, `#1581`, `#1585`, `#1586` |
-| **3. Bảo mật, API & Dọn rò rỉ** | `POST /api/bat-tu/holistic` giữ `HTTP 401` chủ đích (`ADR-0055`, đủ `10` khóa cộng thêm); `0` vết `43.046.721`; `buildBatTuShareText` Zero-PII | Chốt đóng `339`, `342`, `343` trên live | `#1341`, `#1508`, `#1558`, `#1579` |
-| **4. Kiểm định & Hạ tầng (`350` cổng)** | **`tests/gate_files.txt = 350`** (`EXPECTED_FILES=350`) · **`325` PR luồng `yi-bat-tu`** qua `oz-pr-auditor ĐẠT` (`0` P0/P1/P2) + CI xanh | Gộp `#1591`, `#1593` đang chờ CI | `scripts/ci/gate.sh`, `#1585`, `#1586` |
+| **1. Sách PDF (`PUBLIC-DOMAIN`)** | **`283` sách `content.md`** · **`233` PDF** trong `data/published` · **`228` dòng `.pdf` trong `Dockerfile`** | Duy trì kiểm PD sạch, tái dựng PDF khi đổi nguồn | `#1448`, `#1464`, `#1474` |
+| **2. Trải nghiệm 3 Tầng Đời Thường (`0052–0056`)** | **`445` mục chuẩn** (`435` Python / `16` bảng + `10` JS Cách cục) · Live **`20/22`** (`#1606` chờ `deploy.yml`) | Xác minh sống **`22/22`** & gộp `#1628` (`luc_than_plain` wiring) | `#1605`, `#1606`, `#1614`, `#1619` |
+| **3. Bảo mật, API & Dọn rò rỉ** | `POST /api/bat-tu/holistic` giữ `HTTP 401` (`ADR-0055`, `10` khóa cộng thêm); `0` vết `43.046.721`; `buildBatTuShareText` Zero-PII | Chốt đóng `339`, `342`, `343` trên live | `#1579`, `#1591`, `#1593` |
+| **4. Kiểm định & Hạ tầng (`350` cổng)** | **`tests/gate_files.txt = 350`** (`EXPECTED_FILES=350`) · **`333` PR luồng `yi-bat-tu`** qua `oz-pr-auditor ĐẠT` (`0` P0/P1/P2) + CI xanh | Gộp `#1628` đang chờ CI & kiểm toán | `scripts/ci/gate.sh`, `#1616`, `#1619` |
 
 ## 📚 Khoá bản quyền cứng
 
@@ -20,10 +20,10 @@
 - `school == "ha-lac-xuan-cang"` (98 mục sách 1995) chặn cứng trong `engine/yi_wiki/store.py` (`#1085`).
 
 ## ✅ Chặng đã khép gần nhất
-- [x] **Mốc `325` PR luồng `yi-bat-tu`:** live `index-CWMpE3Bl.js` đạt **`18/18` điểm kiểm** (`v5` + Nhật Chủ + Thập Thần từng trụ); `main` hoàn tất **`435` mục chuẩn** (`layer1_plain_index.py` `#1585`), API/UI `dung_than_plain` (`#1579`, `#1581`), và `classify_van_tue` `plain_dual` (`#1586`).
+- [x] **Mốc `333` PR luồng `yi-bat-tu`:** live `index-CgpU-olf.js` đạt **`20/22` điểm kiểm**; `main` hoàn tất **`445` mục chuẩn** (`layer1_plain_index.py` `#1619`), nối & hiện Tuế–Vận (`#1605`, `#1606`), và khóa tự ẩn (`#1616`).
 
 ## 🟢 0 mục chờ CEO
 
 ## ⏭️ Việc tiếp theo
-1. Gộp `#1591` (2 dòng chép không PII) và `#1593` (vá P3 `#1586`) sau khi CI xanh.
-2. Xác minh sống `battu-dungthan-plain` (`#1581`) và 2 dòng chép (`#1591`) khi `deploy.yml` hoàn tất.
+1. Gộp `#1628` (`luc_than_plain` nối `analyze_luc_than`) sau khi ĐẠT và CI xanh.
+2. Xác minh sống **`22/22`** (`battu-tuevan-plain`, `battu-tinhlam-plain`) khi `deploy.yml` hoàn tất.
