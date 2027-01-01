@@ -5059,6 +5059,87 @@ def yi_library_restored_books_list(request: Request, response: Response) -> dict
     }
 
 
+_RESTORED_LEXICON_DROP_KEYS = frozenset({"sourceFile", "pinStatus", "w01SourceId"})
+
+
+def _clean_public_restored_text_fields(obj: dict, fields: tuple[str, ...], cleaner) -> dict:
+    out = dict(obj)
+    for fk in fields:
+        if isinstance(out.get(fk), str) and out[fk]:
+            out[fk] = cleaner(out[fk])
+    return out
+
+
+def _clean_public_restored_book_content(payload: dict) -> dict:
+    """Làm sạch metadata nội bộ khỏi lexicon_4cot và homonym_warnings ở biên HTTP."""
+    from api.wiki_strata12 import _clean_public_overview_text, clean_public_source_origin
+
+    lex = payload.get("lexicon_4cot")
+    warns = payload.get("homonym_warnings")
+    if not isinstance(lex, list) and not isinstance(warns, list):
+        return payload
+    result = dict(payload)
+    if isinstance(lex, list):
+        cleaned_lex = []
+        for entry in lex:
+            if not isinstance(entry, dict):
+                cleaned_lex.append(entry)
+                continue
+            item = {k: v for k, v in entry.items() if k not in _RESTORED_LEXICON_DROP_KEYS}
+            hc = item.get("hanCo")
+            if isinstance(hc, dict):
+                hc_clean = {k: v for k, v in hc.items() if k != "pinStatus"}
+                su = hc_clean.get("sourceUrn")
+                if isinstance(su, str) and su.startswith("urn:yi:doc_gg:"):
+                    hc_clean.pop("sourceUrn", None)
+                pu = hc_clean.get("primarySourceUrl")
+                if isinstance(pu, str) and (
+                    "github.com/ozvietnam/yi-chronos" in pu.lower() or pu.lower().endswith(".md")
+                ):
+                    hc_clean.pop("primarySourceUrl", None)
+                so = hc_clean.get("sourceOrigin")
+                if isinstance(so, str) and so:
+                    hc_clean["sourceOrigin"] = clean_public_source_origin(so)
+                sq = hc_clean.get("sourceQuote")
+                if isinstance(sq, str) and sq:
+                    hc_clean["sourceQuote"] = _clean_public_overview_text(sq)
+                item["hanCo"] = hc_clean
+            vg = item.get("vietGiaiNghia")
+            if isinstance(vg, dict):
+                item["vietGiaiNghia"] = _clean_public_restored_text_fields(
+                    vg, ("domainMeaningVi", "falseFriendVi", "modernMechanismBridgeVi"), _clean_public_overview_text
+                )
+            hw = item.get("homonymWarning")
+            if isinstance(hw, dict):
+                item["homonymWarning"] = _clean_public_restored_text_fields(
+                    hw, ("titleVi", "boundaryRuleVi", "otherSchoolMeaningVi", "forbiddenConfusionVi"), _clean_public_overview_text
+                )
+            cleaned_lex.append(item)
+        result["lexicon_4cot"] = cleaned_lex
+    if isinstance(warns, list):
+        cleaned_warns = []
+        for w in warns:
+            if not isinstance(w, dict):
+                cleaned_warns.append(w)
+                continue
+            wc = _clean_public_restored_text_fields(
+                w, ("titleVi", "boundaryRuleVi", "forbiddenConfusionVi"), _clean_public_overview_text
+            )
+            for side in ("currentSchool", "otherSchool"):
+                if isinstance(wc.get(side), dict):
+                    sc = _clean_public_restored_text_fields(
+                        wc[side], ("domainMeaningVi", "hanViet", "sourceQuote"), _clean_public_overview_text
+                    )
+                    sc.pop("pinStatus", None)
+                    su = sc.get("sourceUrn")
+                    if isinstance(su, str) and su.startswith("urn:yi:doc_gg:"):
+                        sc.pop("sourceUrn", None)
+                    wc[side] = sc
+            cleaned_warns.append(wc)
+        result["homonym_warnings"] = cleaned_warns
+    return result
+
+
 @app.get("/api/library/restored-books/{book_id}/content")
 def yi_library_restored_book_content(
     book_id: str,
@@ -5073,9 +5154,10 @@ def yi_library_restored_book_content(
     response.headers["Vary"] = _PRIVATE_VARY_HEADERS["Vary"]
     response.headers["Cache-Control"] = "private, no-store" if is_owner else "public, max-age=300, stale-while-revalidate=600"
     try:
-        return get_book_content(book_id, page=page, public_only=not is_owner)
+        data = get_book_content(book_id, page=page, public_only=not is_owner)
     except PermissionError as exc:
         raise HTTPException(status_code=403, detail=str(exc), headers=_PRIVATE_VARY_HEADERS) from exc
+    return _clean_public_restored_book_content(data)
 
 
 @app.get("/api/library/restored-books/{book_id}/export-pdf")
