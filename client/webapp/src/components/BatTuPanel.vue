@@ -160,12 +160,21 @@ const THAP_THAN_COLOR = {
 
 function activeBirthLocation() {
   const p = activePerson.value || {};
+  const profBirth = typeof p.birth_datetime_local === "string" ? p.birth_datetime_local.trim().slice(0, 16) : "";
+  const curBirth = typeof inputBirth.value === "string" ? inputBirth.value.trim().slice(0, 16) : "";
+  if (!profBirth || !curBirth || profBirth !== curBirth) {
+    return { birthProvince: null, birthLongitude: null };
+  }
   const rawProv = p.birth_province || p.birth_place || "";
   const birthProvince = typeof rawProv === "string" && rawProv.trim() ? rawProv.trim() : null;
   const rawLon = p.birth_longitude;
-  const numLon = (rawLon !== null && rawLon !== undefined && rawLon !== "" && typeof rawLon !== "boolean")
-    ? Number(rawLon)
-    : Number.NaN;
+  let numLon = Number.NaN;
+  if (typeof rawLon === "number") {
+    numLon = rawLon;
+  } else if (typeof rawLon === "string") {
+    const trimmed = rawLon.trim();
+    if (trimmed) numLon = Number(trimmed);
+  }
   const birthLongitude = Number.isFinite(numLon) && numLon >= -180 && numLon <= 180 ? numLon : null;
   return { birthProvince, birthLongitude };
 }
