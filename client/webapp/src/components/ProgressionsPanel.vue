@@ -319,7 +319,7 @@ function fmtDate(iso) {
   background: var(--read-overlay-subtle); border-radius: 6px; padding: 8px;
 }
 .bodies-list li {
-  display: grid; grid-template-columns: 70px 1fr 50px 20px;
+  display: grid; grid-template-columns: minmax(108px, auto) 1fr 50px 20px;
   font-size: 0.74rem; color: var(--read-text-soft); padding: 1px 4px;
 }
 .bn { color: var(--read-text-dim); }

@@ -200,7 +200,7 @@ function fmtDateTime(iso) {
   gap: 2px;
 }
 .b-list li {
-  display: grid; grid-template-columns: 70px 1fr 50px 20px;
+  display: grid; grid-template-columns: minmax(108px, auto) 1fr 50px 20px;
   font-size: 0.74rem; padding: 1px 4px;
   background: transparent; border: none; cursor: default;
 }

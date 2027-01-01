@@ -38,10 +38,10 @@ export const ASPECT_VI = Object.freeze({
   trine: "tam hợp",
   square: "vuông góc",
   sextile: "lục hợp",
-  quincunx: "bán lục hợp đối",
+  quincunx: "bất hợp",
   semisextile: "bán lục hợp",
   semisquare: "bán vuông góc",
-  sesquiquadrate: "ba phần tư đối",
+  sesquiquadrate: "một rưỡi vuông góc",
 });
 
 export function bodyVi(name) {

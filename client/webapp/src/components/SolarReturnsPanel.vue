@@ -280,7 +280,7 @@ function toggleExpand(age) {
 .sr-detail .bodies { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 2px; }
 
 .sr-detail .bodies li {
-  display: grid; grid-template-columns: 70px 1fr 50px 20px;
+  display: grid; grid-template-columns: minmax(108px, auto) 1fr 50px 20px;
   font-size: 0.72rem; color: var(--read-text-soft); padding: 1px 4px;
 }
 .bn { color: var(--read-text-dim); }
