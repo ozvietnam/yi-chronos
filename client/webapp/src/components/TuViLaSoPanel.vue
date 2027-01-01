@@ -76,6 +76,7 @@ useActivePersonBirth(inputBirth, { onReady: castChart, genderRef: inputGender })
 let luot = 0;   // đổi người liên tiếp: chỉ nhận lời đáp của lần gọi sau cùng
 async function castChart(tuyChon) {
   if (!inputBirth.value) {
+    reset();
     errorMsg.value = "Chưa có ngày giờ sinh — thêm/chọn hồ sơ ở tab Hồ sơ.";
     return;
   }
@@ -91,12 +92,19 @@ async function castChart(tuyChon) {
       include_interpretation: true,
       target_year: inputTargetYear.value || null,
     });
-    const resp = await fetch("/api/tu-vi/cast", {
+    const raw = await fetch("/api/tu-vi/cast", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
-    }).then((r) => r.json());
+    });
+    const resp = await raw.json().catch(() => null);
     if (so !== luot) return;
+    if (!raw.ok) {
+      throw new Error((typeof resp?.detail === "string" && resp.detail) || `HTTP ${raw.status}`);
+    }
+    if (!resp?.la_so) {
+      throw new Error((typeof resp?.detail === "string" && resp.detail) || resp?.message || "Máy chủ chưa trả lá số hợp lệ.");
+    }
     data.value = resp.la_so;
     nhanLuaChon(resp.tu_hoa_lua_chon);
     hoaLinhCacLoi.value = resp.hoa_linh_cac_loi || [];
@@ -121,13 +129,18 @@ async function castChart(tuyChon) {
       });
     }
   } catch (err) {
-    if (so === luot) errorMsg.value = err?.message || String(err);
+    if (so === luot) {
+      reset();
+      errorMsg.value = err?.message || String(err);
+    }
   } finally {
     if (so === luot) loading.value = false;
   }
 }
 
 function reset() {
+  luot += 1;
+  loading.value = false;
   data.value = null;
   interpretation.value = null;
   luuTru.value = null;

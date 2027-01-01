@@ -24,6 +24,7 @@ async function ensureLoaded() {
   error.value = "";
   try {
     const resp = await fetch("/api/tu-vi/than-menh");
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     const d = await resp.json();
     if (d.status !== "ok") throw new Error("API trả " + d.status);
     dongCung.value = d.dong_cung || null;
