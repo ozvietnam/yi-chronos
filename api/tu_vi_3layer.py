@@ -344,8 +344,8 @@ async def render_from_birth(birth: BirthInput) -> dict:
             )
         else:
             result["dinh_ly_van_hanh"] = []
-    except Exception:
-        logger.warning("tu_vi_3layer: lỗi chọn dinh_ly_van_hanh", exc_info=True)
+    except Exception as exc:
+        logger.warning("tu_vi_3layer: lỗi chọn dinh_ly_van_hanh (%s)", type(exc).__name__)
         result["dinh_ly_van_hanh"] = []
     # Ca 304 + Ca 347 ([YICHRONOS-339-3L]): loại bỏ khóa nội bộ, đường dẫn dev
     # và trung tính hóa toàn bộ tên sách hiện đại/non-PD, video, số trang ở biên HTTP công khai.
@@ -491,7 +491,7 @@ async def chu_de_from_birth(birth: ChuDeBirthInput, request: Request,
         if not any(det.values()):
             raise
         narrative, cached, model = None, False, None
-        print(f"[chu-de] LLM narrative thất bại ({e}) — trả bài đọc deterministic thôi")
+        logger.warning("chu_de: LLM narrative thất bại (%s)", type(e).__name__)
     return {
         "slug": cd["slug"], "ten": cd["ten"], "icon": cd["icon"],
         "narrative": narrative, "cached": cached, "model": model,

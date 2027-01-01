@@ -38,7 +38,10 @@ _SAFETY_PUBLIC_RAW_FIELDS = ("key_phrase_hv", "key_phrase_zh")
 
 def _validate_iso_datetime(value: str, field_name: str = "Ngày giờ sinh") -> datetime:
     try:
-        dt = datetime.fromisoformat(value.strip().replace("Z", "+00:00"))
+        s_val = value.strip()
+        if re.fullmatch(r"\d{4}-\d{2}-\d{2}[Tt ]\d{2}:\d{2}(?::\d{2}(?:[.,]\d+)?)?[Zz]", s_val):
+            s_val = s_val[:-1] + "+00:00"
+        dt = datetime.fromisoformat(s_val)
     except (ValueError, OverflowError):
         raise HTTPException(
             status_code=422,
@@ -648,9 +651,16 @@ def tu_vi_cast(request: TuViCastRequest, caller: dict = Depends(require_caller))
         birth_dt = request.birth_datetime_local.strip()
         _validate_iso_datetime(birth_dt)
         from core.true_solar_time import gio_mat_troi
+        from engine.tu_vi.from_birth import normalize_aware_birth_local
         from engine.yi_wiki.lich_conversion import SolarDateTime, solar_to_lunar
 
-        # Lùi giờ đồng hồ 1943–1975 (ADR-0040), rồi chỉnh giờ mặt trời thật nếu biết nơi sinh (#35).
+        # Chuẩn hóa ISO có offset (Z/z/+09:00...) giữ nguyên mốc +07:00 lịch sử VN, rồi lùi giờ 1943–1975
+        # (ADR-0040) và chỉnh giờ mặt trời thật nếu biết nơi sinh (#35).
+        try:
+            birth_dt = normalize_aware_birth_local(birth_dt, request.timezone)
+        except ValueError as exc:
+            logger.warning("tu_vi_cast loi dau vao (%s)", type(exc).__name__)
+            raise HTTPException(status_code=422, detail="Múi giờ hoặc ngày giờ sinh không hợp lệ.") from exc
         _bdt = gio_mat_troi(birth_dt, request.timezone,
                             birth_longitude=request.birth_longitude, birth_province=request.birth_province)
 
