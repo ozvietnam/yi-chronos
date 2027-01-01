@@ -69,6 +69,126 @@
       "tien_trinh_ngu_uan": "Thấy việc dâng cảm xúc mạnh → tim nhanh, muốn nói/làm ngay (Thọ) → tưởng phải xong ngay mới yên (Tưởng) → nói quá lời hoặc vắt kiệt sức (Hành).",
       "dong_khi_chieu_duyen": "Giữ nhịp ấm áp nhưng có chừng mực giúp người thân và đồng nghiệp thấy an toàn khi ở gần lâu dài.",
       "khe_tinh_thuc": "Khi thấy cả người nóng lên vì tức hay vì quá hưng phấn, uống một ngụm nước mát và đợi năm phút trước khi chốt lời."
+    },
+    {
+      "id": "xuong_khuc",
+      "ten": "Học lý và cảm ý đi cùng nhau (Xương–Khúc)",
+      "tom_tat_doi_thuong": "Mạch lạc trên giấy tờ và tinh tế trong lời nói cần song hành: chỉ có lý dễ khô, chỉ có cảm dễ rối.",
+      "bao_toan": "Cấu trúc chặt giữ cho ý không trượt, còn cảm xúc thật giữ cho lời có sức sống — thiếu một bên thì thông điệp giảm một nửa lực.",
+      "pho_thanh_troc": "Viết rõ đầu đuôi rồi mới trau chuốt giọng văn (thanh). Chăm chút từng dấu phẩy tới mức trễ việc hoặc nói hay mà thiếu dữ kiện (trọc).",
+      "tien_trinh_ngu_uan": "Đọc thấy câu chưa vừa ý → thấy cấn hoặc tự ti (Thọ) → tưởng người khác soi từng chữ (Tưởng) → chỉnh sửa vô tận hoặc ngại gửi (Hành).",
+      "dong_khi_chieu_duyen": "Người nói rõ ràng nhưng vẫn tôn trọng cảm xúc người nghe thường thu hút đối tác làm việc tin cậy lâu dài.",
+      "khe_tinh_thuc": "Trước khi sửa tiếp một bản nháp lần thứ ba, dừng lại hỏi: bản này đã đủ rõ để người kia làm việc ngay chưa?"
+    },
+    {
+      "id": "ta_huu",
+      "ten": "Sức mình mở rộng nhờ biết ghép vai (Tả–Hữu)",
+      "tom_tat_doi_thuong": "Đi một mình đi nhanh, nhưng muốn đi đường dài và giữ được sức thì luôn cần người cùng đỡ việc hai bên.",
+      "bao_toan": "Năng lực một cá nhân có trần cố định; khi chia phần vừa sức với người khác, gánh nặng trên một vai giảm xuống còn độ bền cả nhóm tăng lên.",
+      "pho_thanh_troc": "Giao việc rõ phạm vi và ghi nhận đúng công sức từng người (thanh). Ôm hết vì ngại nhờ hoặc giao mập mờ rồi trách nhau (trọc).",
+      "tien_trinh_ngu_uan": "Thấy việc dồn nhiều → cảm giác nặng vai hoặc sợ người khác làm hỏng (Thọ) → tự nhủ 'mình làm luôn cho nhanh' (Tưởng) → kiệt sức một mình (Hành).",
+      "dong_khi_chieu_duyen": "Biết cảm ơn đúng lúc và nhường chỗ sáng cho đồng đội giúp người giỏi muốn ở lại đồng hành lâu bền.",
+      "khe_tinh_thuc": "Nhìn danh sách việc hôm nay, chọn đúng một việc nhỏ có thể chuyển giao rõ ràng thay vì tự gánh trọn."
+    },
+    {
+      "id": "am_duong",
+      "ten": "Sáng lộ và nuôi sâu cần đổi ca (Âm–Dương)",
+      "tom_tat_doi_thuong": "Ban ngày ra ngoài gánh việc và tối về chăm chút bên trong là hai nửa bắt buộc của cùng một nhịp sống khỏe.",
+      "bao_toan": "Sức tỏa ra ngoài luôn được rút từ phần tích lũy bên trong; thiếu giờ nghỉ sâu thì ánh sáng bên ngoài nhanh chập chờn.",
+      "pho_thanh_troc": "Phát huy nhiệt huyết lúc làm việc và đóng cửa nghỉ yên khi hết giờ (thanh). Sáng vẫn mỏi vì đêm không tắt máy, hoặc thu mình kín quá lâu mất đà tiến (trọc).",
+      "tien_trinh_ngu_uan": "Cuối ngày pin cạn → thấy bứt rứt chưa xong việc (Thọ) → lo bỏ lỡ cơ hội nếu dừng lại (Tưởng) → cố làm thêm xuyên đêm (Hành).",
+      "dong_khi_chieu_duyen": "Biết giữ phần ấm cho người thân sau giờ làm giúp các mối quan hệ bền bỉ thay vì chỉ rực lúc thuận lợi.",
+      "khe_tinh_thuc": "Tối nay đặt điện thoại sang phòng khác trước giờ ngủ ba mươi phút để trả lại ca nghỉ cho cơ thể."
+    },
+    {
+      "id": "tam_hop",
+      "ten": "Ba góc cùng kéo một nhịp sống (Tam Hợp)",
+      "tom_tat_doi_thuong": "Cách bạn nghĩ, cách bạn làm và cách bạn kiếm tiền luôn nối dây ngầm với nhau — lệch một góc thì hai góc kia phải gánh bù.",
+      "bao_toan": "Tổng năng lượng của cả ba mảng vận hành như một tam giác chịu lực: kéo quá mạnh một đỉnh mà bỏ quên hai đỉnh kia thì khung dễ nghiêng.",
+      "pho_thanh_troc": "Phát triển đồng đều kỹ năng, công việc và quỹ an toàn tài chính (thanh). Dồn hết sức vào danh tiếng hay tiền trước mắt rồi làm hổng nền tảng lâu dài (trọc).",
+      "tien_trinh_ngu_uan": "Thấy một mảng tụt nhịp → nảy lo lắng so sánh (Thọ) → lao vào vá nóng một chỗ bằng cách rút sức chỗ khác (Tưởng) → mất cân bằng dây chuyền (Hành).",
+      "dong_khi_chieu_duyen": "Giữ ba góc khớp nhịp giúp người xung quanh cảm nhận bạn đáng tin cả trong lời nói lẫn cách giữ nguồn lực.",
+      "khe_tinh_thuc": "Mỗi cuối tuần tự chấm nhẹ ba góc: sức mình, việc mình, ví mình — góc nào đang tụt thì bù một bước nhỏ ở góc đó."
+    },
+    {
+      "id": "vo_chinh_dieu",
+      "ten": "Khoảng trống linh hoạt không phải thiếu gốc (Vô Chính Diệu)",
+      "tom_tat_doi_thuong": "Một căn phòng chưa kê cố định đồ đạc không phải nghèo nàn, mà cho phép bạn sắp xếp linh hoạt theo từng giai đoạn sống.",
+      "bao_toan": "Không có khung cứng sẵn giúp giảm lực cản khi đổi môi trường, đổi lại đòi hỏi người dùng tự đặt nguyên tắc neo giữ bên trong.",
+      "pho_thanh_troc": "Hấp thu nhanh điểm hay của môi trường tốt và giữ la bàn riêng (thanh). Trôi theo ý kiến đám đông tới mức quên điều mình thật sự cần (trọc).",
+      "tien_trinh_ngu_uan": "Nghe nhiều góc nhìn trái nhau → thấy dao động bối rối (Thọ) → tự gán nhãn 'mình thiếu cá tính' (Tưởng) → đổi hướng liên tục hoặc đóng băng không quyết (Hành).",
+      "dong_khi_chieu_duyen": "Biết chọn môi trường lành mạnh và bạn đồng hành có nền vững giúp sức thích nghi trở thành lợi thế lớn.",
+      "khe_tinh_thuc": "Khi bị nhiều lời khuyên kéo đi nhiều hướng, viết ra giấy đúng một tiêu chí quan trọng nhất của riêng bạn lúc này."
+    },
+    {
+      "id": "dai_van_10_nam",
+      "ten": "Mười năm một chặng, không một mùa mãi (Đại Vận 10 năm)",
+      "tom_tat_doi_thuong": "Đời người đi qua từng chặng dài giống bốn mùa: có chặng để gieo nền âm thầm, có chặng để vươn ra gặt kết quả.",
+      "bao_toan": "Không có chặng nào giữ nguyên một kiểu bài kiểm tra; kinh nghiệm chặng trước chỉ giúp khi chịu chỉnh lại cách làm cho hợp chặng mới.",
+      "pho_thanh_troc": "Chấp nhận đổi kỹ năng và nhịp sống khi bước sang chương mới (thanh). Bám khư khư công thức thành công cũ dù hoàn cảnh đã sang mùa khác (trọc).",
+      "tien_trinh_ngu_uan": "Thấy cách làm quen thuộc bỗng chậm hiệu quả → nảy hoang mang (Thọ) → nghĩ mình tụt dốc so với trước (Tưởng) → cố tăng gấp đôi sức thay vì đổi cách (Hành).",
+      "dong_khi_chieu_duyen": "Hiểu mình đang ở mùa gieo hay mùa thu hoạch giúp chọn đúng nhịp hợp tác mà không so bì với đồng nghiệp khác giai đoạn.",
+      "khe_tinh_thuc": "Thử gọi tên chặng hiện tại bằng một câu giản dị: năm nay là lúc mình xây móng, tăng tốc hay lọc gọn?"
+    },
+    {
+      "id": "hoa_linh",
+      "ten": "Bùng nhanh và ủ lâu cùng cần van xả (Hỏa–Linh)",
+      "tom_tat_doi_thuong": "Nóng bùng ra ngoài giúp xử lý gấp, còn nóng âm ỉ bên trong giúp bền bỉ — nhưng cả hai đều dễ quá nhiệt nếu thiếu chỗ xả lành.",
+      "bao_toan": "Năng lượng dồn nhanh tạo lực đẩy mạnh trong ngắn hạn, và luôn đòi hỏi một khoảng nguội tương ứng để tránh mòn sức hoặc làm tổn thương lời nói.",
+      "pho_thanh_troc": "Chuyển cơn sốt ruột thành hành động gọn rồi xả qua vận động thể chất (thanh). Quát vội lúc tức hoặc giữ uất nghẹn nhiều ngày không nói (trọc).",
+      "tien_trinh_ngu_uan": "Gặp chuyện trái ý → tim đập nhanh, mặt nóng lên (Thọ) → tự kể đi kể lại phần thiệt trong đầu (Tưởng) → bùng nổ hoặc im lặng lạnh nhạt kéo dài (Hành).",
+      "dong_khi_chieu_duyen": "Người biết xả nóng đúng cách trước khi nói chuyện giúp cả nhà và nơi làm việc giữ được sự an toàn tâm lý.",
+      "khe_tinh_thuc": "Khi thấy người nóng bừng, đi bộ mười phút hoặc rửa mặt nước mát trước khi mở lời trao đổi."
+    },
+    {
+      "id": "khong_kiep",
+      "ten": "Khoảng hẫng đột ngột giúp cắt bớt ảo tưởng (Không–Kiếp)",
+      "tom_tat_doi_thuong": "Những cú lệch kế hoạch bất ngờ tuy xót lúc đầu nhưng hay là lúc phơi ra phần nào đang xây trên nền quá mỏng.",
+      "bao_toan": "Kỳ vọng càng phồng cao hơn nền thực tế thì khoảng hẫng khi chỉnh lại càng mạnh; chấp nhận thực tế giúp thu hồi sức lực về chỗ có ích.",
+      "pho_thanh_troc": "Rút nhanh bài học, bỏ ý tưởng không đứng vững và giữ lại năng lực cốt lõi (thanh). Buông xuôi bi quan hoặc tất tay gỡ lại ngay lúc đang choáng (trọc).",
+      "tien_trinh_ngu_uan": "Sự việc trượt khỏi kịch bản → hẫng hụt mạnh (Thọ) → phóng đại thành 'mọi thứ sụp đổ rồi' (Tưởng) → quyết liều để gỡ hoặc đóng cửa thu mình (Hành).",
+      "dong_khi_chieu_duyen": "Sau mỗi lần đứng dậy tỉnh táo, bạn thường giữ lại được những mối quan hệ thật sự đồng cam thay vì bạn vui lúc thịnh.",
+      "khe_tinh_thuc": "Sau một tin không như ý, tạm hoãn mọi quyết định tiền bạc lớn ít nhất hai mươi bốn giờ để cái đầu chạm đất lại."
+    },
+    {
+      "id": "luu_nien_tieu_han",
+      "ten": "Khí nền dài hạn gặp nhịp sóng từng năm (Lưu Niên)",
+      "tom_tat_doi_thuong": "Nền tính cách như chiếc thuyền, còn mỗi năm đi qua giống mặt biển có hôm êm hôm động — hiểu cả hai mới lái nhẹ nhàng.",
+      "bao_toan": "Một năm thuận chỉ khuếch đại phần đã chuẩn bị sẵn; một năm gợn sóng chỉ kiểm tra lại độ chắc của những thói quen đang có.",
+      "pho_thanh_troc": "Lúc gió thuận thì tích lũy nền và mở rộng vừa sức; lúc gió ngược thì sửa chữa và giữ kỷ luật (thanh). Ngủ quên lúc êm hoặc hoảng loạn lúc gặp sóng nhỏ (trọc).",
+      "tien_trinh_ngu_uan": "Thấy một năm có nhiều biến động → nảy lo âu chờ rủi ro (Thọ) → đóng khung cả năm thành 'xấu' (Tưởng) → tự co cụm bỏ lỡ cơ hội học hỏi (Hành).",
+      "dong_khi_chieu_duyen": "Giữ thái độ bình tĩnh qua cả năm sóng lẫn năm lặng khiến người xung quanh luôn tin tưởng khi cần điểm tựa.",
+      "khe_tinh_thuc": "Đầu mỗi tháng, nhìn xem mặt biển hiện tại cần mình tăng tốc, giữ đều hay bảo dưỡng lại chiếc thuyền?"
+    },
+    {
+      "id": "thien_ma",
+      "ten": "Chuyển động đúng hướng mới sinh lực (Thiên Mã)",
+      "tom_tat_doi_thuong": "Đi xa, đổi chỗ, gặp người mới chỉ mở ra bước tiến thật khi bạn rõ mình đi tới đâu thay vì chạy để trốn chuyện cũ.",
+      "bao_toan": "Chuyển động tiêu tốn nhiều năng lượng và chi phí thích nghi; có hướng rõ thì sức đổ ra thành đường xa, không hướng rõ thì thành quay vòng.",
+      "pho_thanh_troc": "Dám rời vùng quen khi đã có mục tiêu và điểm rơi an toàn (thanh). Nhảy việc hoặc di chuyển liên tục vì sốt ruột chưa chịu giải quyết gốc vướng (trọc).",
+      "tien_trinh_ngu_uan": "Thấy bí bách chỗ cũ → muốn thoát ra ngay (Thọ) → tưởng đổi nơi ở hay đổi việc là hết mọi mệt mỏi (Tưởng) → vội rời đi rồi lặp lại đúng kiểu cũ (Hành).",
+      "dong_khi_chieu_duyen": "Sự chủ động xê dịch có mục đích dễ kết nối những môi trường và cộng sự rộng mở ngoài phạm vi quen.",
+      "khe_tinh_thuc": "Trước khi đổi hướng lớn, tự hỏi một câu thẳng: mình đang đi về phía điều mình muốn, hay đang chạy khỏi điều chưa muốn đối diện?"
+    },
+    {
+      "id": "phu_mau_dien_trach",
+      "ten": "Gốc gia đình và nơi hồi sức mỗi ngày (Phụ Mẫu ↔ Điền Trạch)",
+      "tom_tat_doi_thuong": "Cách bạn lớn lên trong mái nhà đầu tiên ảnh hưởng âm thầm tới cách bạn dựng không gian sống và tìm cảm giác an toàn hôm nay.",
+      "bao_toan": "Phần thói quen gia đình luôn truyền xuống cả điểm lành lẫn điểm mỏi; nhận diện rõ giúp giữ lại phần ấm và buông nhẹ phần gò bó.",
+      "pho_thanh_troc": "Dựng nơi ở hôm nay thành chỗ nghỉ thật sự cho mình và người thân (thanh). Vô thức mang nguyên cách kiểm soát hay lo âu cũ vào căn nhà mới (trọc).",
+      "tien_trinh_ngu_uan": "Bước vào nhà thấy lộn xộn hoặc nghe lời nhắc quen tai → bực âm ỉ (Thọ) → tưởng mình không bao giờ thoát khỏi nếp cũ (Tưởng) → cáu gắt với người ở chung (Hành).",
+      "dong_khi_chieu_duyen": "Khi không gian sống yên và gọn, lòng bạn bớt căng và cách trò chuyện với cha mẹ hay người thân cũng tự dịu lại.",
+      "khe_tinh_thuc": "Tối nay dọn gọn đúng một góc nhỏ mình ngồi nhiều nhất và tự chọn một điều ấm áp riêng cho mái nhà của mình."
+    },
+    {
+      "id": "dong_am_tu_thien",
+      "ten": "Nghỉ đúng lúc để đi đường dài (Đồng–Âm / Tật Ách)",
+      "tom_tat_doi_thuong": "Thân thể không phải cỗ máy chạy mãi không hao mòn — lắng nghe dấu hiệu mỏi sớm rẻ hơn rất nhiều so với đợi kiệt sức mới dừng.",
+      "bao_toan": "Giờ nghỉ bị vay mượn hôm nay luôn bị tính lãi bằng giấc ngủ chập chờn và tinh thần cáu gắt ở những ngày sau.",
+      "pho_thanh_troc": "Chăm giấc ngủ, ăn đúng bữa và vận động nhẹ đều đặn (thanh). Coi việc thức khuya gồng mình là bản lĩnh rồi bất ngờ khi cơ thể đòi dừng (trọc).",
+      "tien_trinh_ngu_uan": "Thấy vai gáy căng, mắt mỏi → lờ đi để làm tiếp (Thọ) → tự trấn an 'ráng thêm chút nữa xong rồi nghỉ' (Tưởng) → kéo dài thành kiệt sức (Hành).",
+      "dong_khi_chieu_duyen": "Người biết tự chăm nhịp sinh hoạt thường giữ được sự tỉnh táo và ấm áp bền lâu với người thân xung quanh.",
+      "khe_tinh_thuc": "Ngay khi thấy cơ thể báo mệt nhẹ lần đầu trong ngày, đứng dậy uống một cốc nước và vươn vai năm nhịp thở chậm."
     }
   ]
 }
