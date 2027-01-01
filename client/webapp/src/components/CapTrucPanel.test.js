@@ -153,4 +153,87 @@ describe('CapTrucPanel (decisions/0053 + 0054)', () => {
       phaiTuHoa.value = 'mac_dinh'
     }
   })
+
+  it('đồng bộ birthProvince: không tự gọi khi đóng, đổi tỉnh khi đang mở thì gọi lại ngay và chặn phản hồi trễ', async () => {
+    let thaTre
+    const sent = []
+    const fetchSpy = vi.fn(async (_url, opts) => {
+      const b = JSON.parse(opts.body)
+      sent.push(b)
+      if (!b.birth_province) {
+        return new Promise((r) => {
+          thaTre = () => r(new Response(JSON.stringify({ ...MAU, chan_dung_thong_nhat: 'CHÂN DUNG CŨ' }), { status: 200 }))
+        })
+      }
+      return new Response(JSON.stringify({ ...MAU, chan_dung_thong_nhat: `TỈNH: ${b.birth_province}` }), { status: 200 })
+    })
+    vi.stubGlobal('fetch', fetchSpy)
+
+    const { el, state } = dung({
+      birthDatetimeLocal: '1990-08-14T10:50',
+      gender: 'nam',
+      birthProvince: '',
+    })
+    const drawer = el.querySelector('.ctp-drawer')
+    state.birthProvince = 'Hà Nội'
+    await nextTick()
+    expect(fetchSpy).not.toHaveBeenCalled()
+
+    state.birthProvince = ''
+    await nextTick()
+    drawer.open = true
+    await vi.waitFor(() => expect(fetchSpy).toHaveBeenCalledTimes(1))
+    expect(sent[0]).not.toHaveProperty('birth_province')
+
+    state.birthProvince = 'Phú Yên'
+    await vi.waitFor(() => expect(fetchSpy).toHaveBeenCalledTimes(2))
+    expect(sent[1].birth_province).toBe('Phú Yên')
+    await vi.waitFor(() => expect(el.textContent).toContain('TỈNH: Phú Yên'))
+
+    thaTre()
+    await new Promise((r) => setTimeout(r, 15))
+    await nextTick()
+    expect(el.textContent).not.toContain('CHÂN DUNG CŨ')
+    expect(el.textContent).toContain('TỈNH: Phú Yên')
+
+    // Đổi khoảng trắng tương đương -> không gọi API thừa
+    state.birthProvince = 'Phú Yên '
+    await nextTick()
+    expect(fetchSpy).toHaveBeenCalledTimes(2)
+
+    // Xóa tỉnh ('Phú Yên' -> '') khi đang mở -> gọi lại và bỏ khóa birth_province
+    state.birthProvince = ''
+    await vi.waitFor(() => expect(fetchSpy).toHaveBeenCalledTimes(3))
+    expect(sent[2]).not.toHaveProperty('birth_province')
+  })
+
+  it('báo lỗi khi HTTP 503 lúc đang mở, cho phép đổi tỉnh để thử lại và bỏ qua phản hồi sau unmount', async () => {
+    let thaCuoi
+    let dem = 0
+    const fetchSpy = vi.fn(async () => {
+      dem += 1
+      if (dem === 1) return new Response('{}', { status: 503 })
+      if (dem === 2) return new Response(JSON.stringify({ ...MAU, chan_dung_thong_nhat: 'THỬ LẠI THÀNH CÔNG' }), { status: 200 })
+      return new Promise((r) => { thaCuoi = () => r(new Response(JSON.stringify(MAU), { status: 200 })) })
+    })
+    vi.stubGlobal('fetch', fetchSpy)
+
+    const { el, state } = dung({
+      birthDatetimeLocal: '1990-08-14T10:50',
+      gender: 'nam',
+      birthProvince: 'Hà Nội',
+    })
+    el.querySelector('.ctp-drawer').open = true
+    await vi.waitFor(() => expect(el.querySelector('.ctp-err')?.textContent).toContain('Chưa tải được'))
+
+    state.birthProvince = 'Đà Nẵng'
+    await vi.waitFor(() => expect(el.textContent).toContain('THỬ LẠI THÀNH CÔNG'))
+
+    state.birthProvince = 'Cần Thơ'
+    await vi.waitFor(() => expect(fetchSpy).toHaveBeenCalledTimes(3))
+    app.unmount()
+    app = null
+    thaCuoi()
+    await new Promise((r) => setTimeout(r, 15))
+  })
 })

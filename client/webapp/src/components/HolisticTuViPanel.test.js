@@ -144,7 +144,12 @@ describe('HolisticTuViPanel (Đợt 343)', () => {
       }), { status: 200 })
     }))
 
-    const { el, state } = dung({ birthDatetimeLocal: '1990-08-14T10:50', gender: 'nam' })
+    const emitted = []
+    const { el, state } = dung({
+      birthDatetimeLocal: '1990-08-14T10:50',
+      gender: 'nam',
+      onProvinceChange: (v) => emitted.push(v),
+    })
     const drawer = el.querySelector('.htv-drawer')
     drawer.open = true
     await vi.waitFor(() => expect(el.textContent).toContain('Thanh 62%'))
@@ -157,12 +162,14 @@ describe('HolisticTuViPanel (Đợt 343)', () => {
     sel.dispatchEvent(new Event('change'))
     await vi.waitFor(() => expect(calls.length).toBe(2))
     expect(calls[1].birth_province).toBe('Hồ Chí Minh')
+    expect(emitted).toEqual(['Hồ Chí Minh'])
     await vi.waitFor(() => expect(el.textContent).toContain('Đã hiệu chỉnh theo Hồ Chí Minh'))
 
-    // Đổi người xem phải reset selectedProvince về ''
+    // Đổi người xem phải reset selectedProvince về '' và phát sự kiện ''
     state.birthDatetimeLocal = '1995-03-01T08:00'
     await nextTick()
     expect(sel.value).toBe('')
+    expect(emitted).toEqual(['Hồ Chí Minh', ''])
   })
 
   it('khi 2 trục bằng điểm thì hinhTuongChinh ưu tiên khóa chữ cái giống backend', async () => {
