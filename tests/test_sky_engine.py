@@ -147,3 +147,23 @@ def test_ascendant_matches_eastern_horizon_at_hanoi_equinox():
     sunset = calculate_sky_chart(datetime(2027, 3, 21, 11, 5, tzinfo=timezone.utc), lat=21.03, lon=105.85)
     sun_s = next(b for b in sunset.bodies if b.name == "sun")
     assert _angular_separation(sunset.ascendant.ecliptic_longitude, (sun_s.ecliptic_longitude + 180.0) % 360.0) < 3.0
+
+
+@pytest.mark.parametrize(
+    "local_dt_args",
+    [
+        (2026, 3, 8, 1, 0),    # spring-forward DST crossing in America/New_York
+        (2026, 11, 1, 0, 30),  # fall-back DST crossing in America/New_York
+    ],
+)
+def test_non_utc_zoneinfo_across_dst_matches_utc(local_dt_args):
+    """Mốc ZoneInfo vắt qua đổi giờ hè/đông phải cho cùng vận tốc & timestamp UTC."""
+    from zoneinfo import ZoneInfo
+
+    dt_local = datetime(*local_dt_args, tzinfo=ZoneInfo("America/New_York"))
+    dt_utc = dt_local.astimezone(timezone.utc)
+    chart_local = calculate_sky_chart(dt_local, lat=40.7128, lon=-74.0060)
+    chart_utc = calculate_sky_chart(dt_utc, lat=40.7128, lon=-74.0060)
+    assert chart_local.timestamp_utc.endswith("Z")
+    assert chart_local.to_dict() == chart_utc.to_dict()
+
