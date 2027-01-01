@@ -29,7 +29,9 @@ async function api(path, opts = {}) {
     headers: authHeaders(), credentials: "include", ...opts,
   });
   if (!r.ok) throw new Error(`Lỗi ${r.status}`);
-  return r.json();
+  const d = await r.json().catch(() => null);
+  if (!d || typeof d !== "object") throw new Error("Dữ liệu không hợp lệ.");
+  return d;
 }
 
 const pct = computed(() => {
@@ -73,12 +75,19 @@ const ghimLabel = (k) => GHIM_VI[k] || "";
 const STATUS_VI = { todo: "chưa làm", in_progress: "đang làm", done: "đã trích", verified: "đã duyệt" };
 
 async function loadStats() {
-  try { stats.value = await api("/stats"); } catch (e) { /* noop */ }
+  try {
+    const d = await api("/stats");
+    stats.value = !Array.isArray(d) ? d : null;
+  } catch (e) { /* noop */ }
 }
 async function loadBooks() {
   loading.value = "books"; err.value = "";
-  try { books.value = await api("/books"); }
-  catch (e) { err.value = String(e.message || e); }
+  try {
+    const d = await api("/books");
+    if (!Array.isArray(d)) throw new Error("Danh sách sách không hợp lệ.");
+    books.value = d;
+  }
+  catch (e) { err.value = String(e?.message || e); }
   finally { loading.value = ""; }
 }
 const DISPUTED_GHIMS = new Set(["khong_thay", "mat_neo", "rong"]);
@@ -127,27 +136,40 @@ function applyVerdictDelta(atom, prev, verdict) {
   if (!wasD && nowD) section.value.n_disputed = (section.value.n_disputed || 0) + 1;
 }
 
+let secSeq = 0;
+let atomSeq = 0;
 async function pickBook(b) {
+  const s = ++secSeq;
+  atomSeq += 1;
   book.value = b; section.value = null; atoms.value = []; sections.value = []; selected.value = new Set();
   loading.value = "sections"; err.value = "";
-  try { sections.value = await api(`/books/${encodeURIComponent(b)}/sections`); }
-  catch (e) { err.value = String(e.message || e); }
-  finally { loading.value = ""; }
+  try {
+    const d = await api(`/books/${encodeURIComponent(b)}/sections`);
+    if (s !== secSeq) return;
+    if (!Array.isArray(d)) throw new Error("Danh sách mục không hợp lệ.");
+    sections.value = d;
+  }
+  catch (e) { if (s === secSeq) err.value = String(e?.message || e); }
+  finally { if (s === secSeq) loading.value = ""; }
 }
 async function reloadAtoms() {
   if (!book.value || !section.value) return;
+  const a = ++atomSeq;
   atoms.value = []; selected.value = new Set();
   loading.value = "atoms"; err.value = "";
   const qs = onlyDisputed.value
     ? `?disputed_only=true&limit=${DISPUTED_LIMIT}`
     : `?limit=${DEFAULT_LIMIT}`;
   try {
-    atoms.value = await api(
+    const d = await api(
       `/books/${encodeURIComponent(book.value)}/sections/${encodeURIComponent(section.value.id)}/atoms${qs}`,
     );
+    if (a !== atomSeq) return;
+    if (!Array.isArray(d)) throw new Error("Danh sách atom không hợp lệ.");
+    atoms.value = d;
   }
-  catch (e) { err.value = String(e.message || e); }
-  finally { loading.value = ""; }
+  catch (e) { if (a === atomSeq) err.value = String(e?.message || e); }
+  finally { if (a === atomSeq) loading.value = ""; }
 }
 async function pickSection(s) {
   section.value = s;
