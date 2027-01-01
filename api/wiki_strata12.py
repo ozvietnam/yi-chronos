@@ -612,16 +612,40 @@ def simulate_wiki_12_tang_route(payload: SimulateRouteRequest, request: Request,
     return res
 
 
+_INTERNAL_JSONL_ORIGIN_RE = re.compile(
+    r"[a-z0-9_-]+/[a-z0-9_.-]+\.jsonl\s*\(([^)]+)\)",
+    re.I,
+)
+_BARE_JSONL_RE = re.compile(r"\S+\.jsonl\b", re.I)
+
+
+def _clean_public_lexicon_item(item: dict[str, Any]) -> dict[str, Any]:
+    out = {k: v for k, v in item.items() if k != "waves"}
+    if isinstance(out.get("source_urn"), str) and out["source_urn"].startswith("urn:yi:doc_gg:"):
+        out.pop("source_urn", None)
+    origin = out.get("source_origin")
+    if isinstance(origin, str) and origin:
+        cleaned = _INTERNAL_JSONL_ORIGIN_RE.sub(r"\1", origin)
+        cleaned = _BARE_JSONL_RE.sub("", cleaned).strip(" ()—-")
+        out["source_origin"] = cleaned
+    return out
+
+
 @router.get("/lexicon/search")
 def search_wiki_12_tang_lexicon(
     response: Response,
     q: str = Query(default="", max_length=120),
     school: str = Query(default="", max_length=40),
-    limit: int = 50,
-    offset: int = 0,
+    limit: int = Query(default=50, ge=1, le=200),
+    offset: int = Query(default=0, ge=0),
 ) -> dict[str, Any]:
     """Tìm kiếm 0-LLM trên toàn bộ từ điển 4 cột `PUBLIC-DOMAIN` + tự điển Lục Thư & hư từ cổ văn."""
     res = search_lexicon_4col(query=q, school=school, limit=limit, offset=offset)
+    if isinstance(res.get("items"), list):
+        res["items"] = [
+            _clean_public_lexicon_item(it) if isinstance(it, dict) else it
+            for it in res["items"]
+        ]
     res["char_etymology_matches"] = lookup_char_etymology_safe(q, limit=6)
     res["classical_particles"] = extract_particles_safe(q)
     response.headers["Cache-Control"] = _STATIC_CATALOG_CACHE_CONTROL

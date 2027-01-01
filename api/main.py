@@ -831,6 +831,8 @@ def progressed_chart(
 def progressed_moon_timeline(
     birth_at: str,
     span_years: int = 90,
+    lat: float | None = Query(default=None, ge=-90.0, le=90.0),
+    lon: float | None = Query(default=None, ge=-180.0, le=180.0),
     response: Response = None,  # type: ignore[assignment]
 ) -> dict[str, object]:
     """Progressed Moon's sign across a lifespan."""
@@ -940,6 +942,8 @@ def solar_returns(
 def life_timeline(
     birth_at: str,
     span_years: int = 90,
+    lat: float | None = Query(default=None, ge=-90.0, le=90.0),
+    lon: float | None = Query(default=None, ge=-180.0, le=180.0),
 ) -> dict[str, object]:
     """Compute astrological life milestones from birth.
 
@@ -4272,13 +4276,18 @@ def yi_hermes_modules() -> dict:
 
 
 @app.get("/api/yi-hermes/glossary")
-def yi_hermes_glossary_list(module: str | None = None) -> dict:
+def yi_hermes_glossary_list(
+    module: str | None = None,
+    limit: int | None = Query(default=None, ge=1, le=200),
+) -> dict:
     """List glossary terms, optionally filtered by module."""
     from engine.yi_hermes import get_glossary_store
     from engine.yi_hermes.glossary import clean_public_glossary_dict
 
     store = get_glossary_store()
     terms = store.list_all(module=module)
+    if limit is not None:
+        terms = terms[:limit]
     return {
         "status": "ok",
         "count": len(terms),
@@ -6227,7 +6236,10 @@ def yi_wiki_get_author(author_id: int, request: Request, response: Response) -> 
     s = get_store()
     a = s.get_author(author_id)
     if not a:
-        return {"status": "error", "message": "author not found"}
+        raise HTTPException(
+            status_code=404,
+            detail=f"Không tìm thấy tác giả #{author_id}.",
+        )
     p_rows = s.list_passages(author_id=author_id) if is_owner else []
     return {
         "status": "ok",
@@ -8306,7 +8318,11 @@ def yi_publishing_wiki_all_tuvi(response: Response) -> dict:
 
 
 @app.get("/api/yi-publishing/wiki/search")
-def yi_publishing_wiki_search(response: Response, q: str = "", limit: int = 20) -> dict:
+def yi_publishing_wiki_search(
+    response: Response,
+    q: str = "",
+    limit: int = Query(default=20, ge=1, le=200),
+) -> dict:
     """Full-text search wiki concepts (autocomplete)."""
     import sqlite3
     response.headers["Cache-Control"] = "public, max-age=300, stale-while-revalidate=600"
