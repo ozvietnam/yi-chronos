@@ -1,4 +1,4 @@
-"""Kiểm thử Đợt 274 (decisions/0052): Lô 6 Định Lý Gốc Trung Đạo theo Khuôn 5 Tầng + promotion trung thực các mục `chua_ro` rõ nghĩa trong `goc_khi.json`."""
+"""Kiểm thử Định Lý Gốc Trung Đạo (42 quy luật) theo Khuôn 5 Tầng + promotion trung thực `chua_ro` trong `goc_khi.json`."""
 from __future__ import annotations
 
 import re

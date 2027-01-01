@@ -122,4 +122,83 @@ describe('DinhLyGocPanel (decisions/0052)', () => {
     await vi.waitFor(() => expect(el.querySelectorAll('.dlg-card').length).toBe(1))
     expect(el.querySelector('.dlg-ht')).toBeNull()
   })
+
+  it('hiện khối .dlg-ht ngay cả khi chỉ có 1 trường tuong_thien_nhien (khóa điều kiện ||)', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({
+      status: 'ok',
+      dinh_ly: [{
+        id: 'thu_nghiem_1_truong',
+        ten: 'Quy luật thử một trường',
+        tom_tat_doi_thuong: 'Chỉ cần một trường hình tượng vẫn hiển thị gọn.',
+        tuong_thien_nhien: 'Mây che mặt trăng rồi cũng trôi qua.',
+        bao_toan: 'Giữ nhịp quan sát.',
+        pho_thanh_troc: 'Bớt vội kết luận.',
+        tien_trinh_ngu_uan: 'Thấy lạ -> tò mò -> tạm dừng.',
+        dong_khi_chieu_duyen: 'Dễ nghe người khác.',
+        khe_tinh_thuc: 'Đếm ba nhịp thở.',
+      }],
+    }), { status: 200 })))
+    const el = dung()
+    el.querySelector('.dlg-drawer').open = true
+    await vi.waitFor(() => expect(el.querySelector('.dlg-ht')).not.toBeNull())
+    expect(el.querySelector('.dlg-ht').textContent).toContain('Mây che mặt trăng rồi cũng trôi qua.')
+    expect(el.querySelector('.dlg-ht').textContent).not.toContain('Khi thuận nhịp:')
+    expect(el.querySelector('.dlg-filters')).toBeNull()
+  })
+
+  it('lọc nhanh theo môn khi dữ liệu có từ 2 nhãn môn trở lên và khóa aria-pressed đầy đủ', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({
+      status: 'ok',
+      dinh_ly: [
+        ...MAU_API.dinh_ly,
+        {
+          id: 'bat_tu_dieu_hau',
+          mon: 'Bát Tự',
+          ten: 'Cân bằng nóng lạnh theo mùa',
+          tom_tat_doi_thuong: 'Thiếu nghỉ thì dễ căng quá mức.',
+          bao_toan: 'Giữ cân bằng nhiệt.',
+          pho_thanh_troc: 'Nói vừa đủ.',
+          tien_trinh_ngu_uan: 'Mệt -> nóng ruột -> đổi nhịp.',
+          dong_khi_chieu_duyen: 'Thở nhẹ với người nhà.',
+          khe_tinh_thuc: 'Uống một ngụm nước ấm.',
+        },
+        {
+          id: 'ky_mon_mon_cua_sang',
+          mon: 'Kỳ Môn',
+          ten: 'Luôn còn một lối mở khác',
+          tom_tat_doi_thuong: 'Đừng dồn sức vào cửa đang kẹt.',
+          bao_toan: 'Giữ linh hoạt.',
+          pho_thanh_troc: 'Xoay góc nhìn.',
+          tien_trinh_ngu_uan: 'Bí -> bực -> tìm đường khác.',
+          dong_khi_chieu_duyen: 'Nhóm dễ phối hợp.',
+          khe_tinh_thuc: 'Ghi hai cách nhỏ.',
+        },
+      ],
+    }), { status: 200 })))
+    const el = dung()
+    el.querySelector('.dlg-drawer').open = true
+    await vi.waitFor(() => expect(el.querySelectorAll('.dlg-card').length).toBe(3))
+
+    const chips = [...el.querySelectorAll('.dlg-chip')]
+    expect(chips.map((c) => c.textContent.replace(/\s+/g, ' ').trim())).toEqual([
+      'Tất cả 3',
+      'Tử Vi 1',
+      'Bát Tự 1',
+      'Kỳ Môn 1',
+    ])
+    expect(chips.map((c) => c.getAttribute('aria-pressed'))).toEqual(['true', 'false', 'false', 'false'])
+
+    chips[2].click()
+    await nextTick()
+    expect(el.querySelectorAll('.dlg-card').length).toBe(1)
+    expect(el.querySelector('.dlg-card-title').textContent).toContain('Cân bằng nóng lạnh theo mùa')
+    expect(el.querySelector('.dlg-mon-tag').textContent).toBe('Bát Tự')
+    expect(chips.map((c) => c.getAttribute('aria-pressed'))).toEqual(['false', 'false', 'true', 'false'])
+
+    chips[0].click()
+    await nextTick()
+    expect(el.querySelectorAll('.dlg-card').length).toBe(3)
+    expect(el.querySelector('.dlg-mon-tag').textContent).toBe('Tử Vi')
+    expect(chips.map((c) => c.getAttribute('aria-pressed'))).toEqual(['true', 'false', 'false', 'false'])
+  })
 })
