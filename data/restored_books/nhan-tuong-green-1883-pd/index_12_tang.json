@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-green-1883-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Thomas Hill Green · Prolegomena to Ethics (Oxford University Press, 1883) về tự phản tư, nguồn gốc đạo đức, bác bỏ cưỡng ép cơ học, tách phản xạ cơ thể khỏi nhân cách và tương tác giữa hoàn cảnh với lựa chọn.",
+  "monographs": [
+    {
+      "slug": "gr-01-tu-phan-tu-de-hieu-dong-co",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Tự phản tư là nền tảng để hiểu rõ động cơ phía sau hành động",
+      "title_zh": "Prolegomena to Ethics · Self-Reflection",
+      "primary_source_url": "https://archive.org/details/prolegomenatoe00greeuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "It must be plainly admitted, then, that self-reflection is the basis of the view here given in regard to the distinctive character of the motives which moral actions represent.",
+      "summary_vi": "Đoạn văn nối thẳng với lời khuyên tự sửa mình trong Ngư Phủ: thay vì đoán mò động cơ của người ngoài qua ánh mắt, điểm tựa đáng tin nhất là tự soi lại động cơ thật của chính mình trước mỗi quyết định.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học đạo đức phạm vi công cộng (T. H. Green, Oxford University Press, 1883, Internet Archive). Chỉ dùng để hiểu vai trò của tự phản tư, động cơ bên trong hành động, tính tự chủ vượt khỏi cưỡng ép cơ học, tách phản xạ vô ý khỏi nhân cách và mối tương tác giữa hoàn cảnh với lựa chọn — không thay thế chẩn đoán y khoa hay đoán mệnh. Dùng để rèn tự nhận thức, không dùng suy đoán ý đồ người khác từ ảnh tĩnh.",
+      "author_context": {
+        "era_vi": "Ấn bản Oxford / London: Henry Frowde, Oxford University Press, 1883 (A. C. Bradley biên tập; Internet Archive)",
+        "authors_vi": "Thomas Hill Green (1883 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Tự phản tư là nền tảng để hiểu động cơ thật phía sau mỗi hành động; giá trị đạo đức nằm ở nhân cách bên trong chứ không phải cử động cơ học; hành động biểu lộ nhân cách mang tính lựa chọn tự do chứ không bị ép buộc vật lý; phản xạ vô thức như hắt hơi hay co cơ không đại diện cho nhân cách; hoàn cảnh luôn tương tác hai chiều với nhân cách con người.",
+        "polemical_target_vi": "Đánh đồng phản xạ cơ thể với tính cách đạo đức, coi hành động con người bị số phận hay cơ học khóa cứng và bỏ qua vai trò của tự phản tư cùng hoàn cảnh sống."
+      }
+    },
+    {
+      "slug": "gr-02-gia-tri-nam-o-nhan-cach",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Phẩm chất đạo đức của hành động bắt nguồn từ nhân cách người làm",
+      "title_zh": "Prolegomena to Ethics · Moral Quality",
+      "primary_source_url": "https://archive.org/details/prolegomenatoe00greeuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "It is true that the moral quality of this act, its virtue or its vice, depends on the character of the agent.",
+      "summary_vi": "Cùng một cử chỉ bề ngoài nhưng xuất phát từ thiện ý chân thành hay tính toán ép buộc lại mang ý nghĩa hoàn toàn khác. Vì thế ta luôn cần nhìn chuỗi hành vi dài hạn chứ không dừng ở một động tác lẻ.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học đạo đức phạm vi công cộng (T. H. Green, Oxford University Press, 1883, Internet Archive). Chỉ dùng để hiểu vai trò của tự phản tư, động cơ bên trong hành động, tính tự chủ vượt khỏi cưỡng ép cơ học, tách phản xạ vô ý khỏi nhân cách và mối tương tác giữa hoàn cảnh với lựa chọn — không thay thế chẩn đoán y khoa hay đoán mệnh. Cấm suy luận đạo đức hay lòng trung thực từ hình dáng khuôn mặt hay bàn tay.",
+      "author_context": {
+        "era_vi": "Ấn bản Oxford / London: Henry Frowde, Oxford University Press, 1883 (A. C. Bradley biên tập; Internet Archive)",
+        "authors_vi": "Thomas Hill Green (1883 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Tự phản tư là nền tảng để hiểu động cơ thật phía sau mỗi hành động; giá trị đạo đức nằm ở nhân cách bên trong chứ không phải cử động cơ học; hành động biểu lộ nhân cách mang tính lựa chọn tự do chứ không bị ép buộc vật lý; phản xạ vô thức như hắt hơi hay co cơ không đại diện cho nhân cách; hoàn cảnh luôn tương tác hai chiều với nhân cách con người.",
+        "polemical_target_vi": "Đánh đồng phản xạ cơ thể với tính cách đạo đức, coi hành động con người bị số phận hay cơ học khóa cứng và bỏ qua vai trò của tự phản tư cùng hoàn cảnh sống."
+      }
+    },
+    {
+      "slug": "gr-03-hanh-dong-khong-bi-ep-co-hoc",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Hành động thể hiện nhân cách không bị khóa cứng như cưỡng ép vật lý",
+      "title_zh": "Prolegomena to Ethics · Free Choice",
+      "primary_source_url": "https://archive.org/details/prolegomenatoe00greeuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "An action which expresses character has no must, in the physical sense, about it.",
+      "summary_vi": "Một tuyên ngôn sáng rõ chống lại lối nghĩ định mệnh: không có đường nét hay hoàn cảnh sinh lý nào bắt buộc con người phải trở nên tốt hay xấu. Ta luôn giữ quyền chọn cách phản hồi tốt hơn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học đạo đức phạm vi công cộng (T. H. Green, Oxford University Press, 1883, Internet Archive). Chỉ dùng để hiểu vai trò của tự phản tư, động cơ bên trong hành động, tính tự chủ vượt khỏi cưỡng ép cơ học, tách phản xạ vô ý khỏi nhân cách và mối tương tác giữa hoàn cảnh với lựa chọn — không thay thế chẩn đoán y khoa hay đoán mệnh. Bác bỏ hoàn toàn mọi lời phán số phận bất biến dựa trên ngoại hình.",
+      "author_context": {
+        "era_vi": "Ấn bản Oxford / London: Henry Frowde, Oxford University Press, 1883 (A. C. Bradley biên tập; Internet Archive)",
+        "authors_vi": "Thomas Hill Green (1883 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Tự phản tư là nền tảng để hiểu động cơ thật phía sau mỗi hành động; giá trị đạo đức nằm ở nhân cách bên trong chứ không phải cử động cơ học; hành động biểu lộ nhân cách mang tính lựa chọn tự do chứ không bị ép buộc vật lý; phản xạ vô thức như hắt hơi hay co cơ không đại diện cho nhân cách; hoàn cảnh luôn tương tác hai chiều với nhân cách con người.",
+        "polemical_target_vi": "Đánh đồng phản xạ cơ thể với tính cách đạo đức, coi hành động con người bị số phận hay cơ học khóa cứng và bỏ qua vai trò của tự phản tư cùng hoàn cảnh sống."
+      }
+    },
+    {
+      "slug": "gr-04-tach-phan-xa-khoi-nhan-cach",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Phản xạ vô ý như cái hắt hơi hay co cơ không đại diện cho nhân cách",
+      "title_zh": "Prolegomena to Ethics · Reflex vs Character",
+      "primary_source_url": "https://archive.org/details/prolegomenatoe00greeuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Where it has any true application the action is not determined by character, any more than is a sneeze, or a twitching produced by a galvanic battery.",
+      "summary_vi": "Lời nhắc thực chứng cực kỳ hữu ích: nét mặt nhíu lại vì chói nắng, mí mắt giật do thiếu ngủ hay giọng khàn vì cảm lạnh đều là phản xạ cơ thể thuần túy — tuyệt đối không phải dấu hiệu tính cách.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học đạo đức phạm vi công cộng (T. H. Green, Oxford University Press, 1883, Internet Archive). Chỉ dùng để hiểu vai trò của tự phản tư, động cơ bên trong hành động, tính tự chủ vượt khỏi cưỡng ép cơ học, tách phản xạ vô ý khỏi nhân cách và mối tương tác giữa hoàn cảnh với lựa chọn — không thay thế chẩn đoán y khoa hay đoán mệnh. Luôn kiểm tra ánh sáng, giấc ngủ và sức khỏe trước khi nhận xét nét mặt.",
+      "author_context": {
+        "era_vi": "Ấn bản Oxford / London: Henry Frowde, Oxford University Press, 1883 (A. C. Bradley biên tập; Internet Archive)",
+        "authors_vi": "Thomas Hill Green (1883 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Tự phản tư là nền tảng để hiểu động cơ thật phía sau mỗi hành động; giá trị đạo đức nằm ở nhân cách bên trong chứ không phải cử động cơ học; hành động biểu lộ nhân cách mang tính lựa chọn tự do chứ không bị ép buộc vật lý; phản xạ vô thức như hắt hơi hay co cơ không đại diện cho nhân cách; hoàn cảnh luôn tương tác hai chiều với nhân cách con người.",
+        "polemical_target_vi": "Đánh đồng phản xạ cơ thể với tính cách đạo đức, coi hành động con người bị số phận hay cơ học khóa cứng và bỏ qua vai trò của tự phản tư cùng hoàn cảnh sống."
+      }
+    },
+    {
+      "slug": "gr-05-hoan-canh-tuong-tac-nhan-cach",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Hoàn cảnh khi gặp nhân cách liền biến đổi thành tình huống mới",
+      "title_zh": "Prolegomena to Ethics · Character & Circumstances",
+      "primary_source_url": "https://archive.org/details/prolegomenatoe00greeuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "The circumstances which in combination with character affect moral action, just because they are so combined, are no longer what they would be merely as circumstances.",
+      "summary_vi": "Hai người cùng gặp áp lực nhưng cách đáp lại rất khác nhau tùy nền tảng rèn luyện. Quan sát công bằng cần đọc đồng thời cả sức ép hoàn cảnh lẫn lựa chọn thực tế của con người trong hoàn cảnh đó.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học đạo đức phạm vi công cộng (T. H. Green, Oxford University Press, 1883, Internet Archive). Chỉ dùng để hiểu vai trò của tự phản tư, động cơ bên trong hành động, tính tự chủ vượt khỏi cưỡng ép cơ học, tách phản xạ vô ý khỏi nhân cách và mối tương tác giữa hoàn cảnh với lựa chọn — không thay thế chẩn đoán y khoa hay đoán mệnh. Không quy chụp tính cách tách rời hoàn cảnh khó khăn người ta đang trải qua.",
+      "author_context": {
+        "era_vi": "Ấn bản Oxford / London: Henry Frowde, Oxford University Press, 1883 (A. C. Bradley biên tập; Internet Archive)",
+        "authors_vi": "Thomas Hill Green (1883 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Tự phản tư là nền tảng để hiểu động cơ thật phía sau mỗi hành động; giá trị đạo đức nằm ở nhân cách bên trong chứ không phải cử động cơ học; hành động biểu lộ nhân cách mang tính lựa chọn tự do chứ không bị ép buộc vật lý; phản xạ vô thức như hắt hơi hay co cơ không đại diện cho nhân cách; hoàn cảnh luôn tương tác hai chiều với nhân cách con người.",
+        "polemical_target_vi": "Đánh đồng phản xạ cơ thể với tính cách đạo đức, coi hành động con người bị số phận hay cơ học khóa cứng và bỏ qua vai trò của tự phản tư cùng hoàn cảnh sống."
+      }
+    },
+    {
+      "slug": "gr-06-tu-do-va-trach-nhiem",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Nhìn hành động từ sự lựa chọn tự chủ giúp tách khỏi bản năng cưỡng ép",
+      "title_zh": "Prolegomena to Ethics · Freedom & Responsibility",
+      "primary_source_url": "https://archive.org/details/prolegomenatoe00greeuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Rightly understood, the ascription of an action to character as, in respect to circumstances, its cause, is just that which effectually distinguishes it as free or moral from any compulsory or merely natural action.",
+      "summary_vi": "Đoạn kết khẳng định phẩm giá của mỗi người: con người không bị giam trong khuôn mẫu bẩm sinh hay cơn bốc đồng nhất thời, mà trưởng thành qua từng lựa chọn có ý thức và trách nhiệm trước hoàn cảnh sống.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học đạo đức phạm vi công cộng (T. H. Green, Oxford University Press, 1883, Internet Archive). Chỉ dùng để hiểu vai trò của tự phản tư, động cơ bên trong hành động, tính tự chủ vượt khỏi cưỡng ép cơ học, tách phản xạ vô ý khỏi nhân cách và mối tương tác giữa hoàn cảnh với lựa chọn — không thay thế chẩn đoán y khoa hay đoán mệnh. Giữ tinh thần nhân văn và tôn trọng năng lực tự đổi mới của mọi người.",
+      "author_context": {
+        "era_vi": "Ấn bản Oxford / London: Henry Frowde, Oxford University Press, 1883 (A. C. Bradley biên tập; Internet Archive)",
+        "authors_vi": "Thomas Hill Green (1883 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Tự phản tư là nền tảng để hiểu động cơ thật phía sau mỗi hành động; giá trị đạo đức nằm ở nhân cách bên trong chứ không phải cử động cơ học; hành động biểu lộ nhân cách mang tính lựa chọn tự do chứ không bị ép buộc vật lý; phản xạ vô thức như hắt hơi hay co cơ không đại diện cho nhân cách; hoàn cảnh luôn tương tác hai chiều với nhân cách con người.",
+        "polemical_target_vi": "Đánh đồng phản xạ cơ thể với tính cách đạo đức, coi hành động con người bị số phận hay cơ học khóa cứng và bỏ qua vai trò của tự phản tư cùng hoàn cảnh sống."
+      }
+    }
+  ]
+}

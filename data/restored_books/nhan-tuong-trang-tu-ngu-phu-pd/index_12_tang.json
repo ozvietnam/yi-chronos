@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-trang-tu-ngu-phu-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Trang Tử · Ngư Phủ (zh.wikisource.org, revid=11117719) về giá trị của sự chân thành tự nhiên, biểu cảm gượng ép không lay động, thần thái tỏa từ nội tâm, dừng nghỉ đúng lúc, tự sửa mình và bỏ thói tự phụ.",
+  "monographs": [
+    {
+      "slug": "yf-01-chan-la-tinh-thanh",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Chân thật là sự thành tâm trọn vẹn, không thành chẳng lay động ai",
+      "title_zh": "漁父 · 精誠之至",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/漁父&oldid=11117719",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "眞者，精誠之至也。不精不誠，不能動人。",
+      "summary_vi": "Ông lão đánh cá mở thẳng định nghĩa kinh điển về thần thái: sức thuyết phục lớn nhất của gương mặt và giọng nói không đến từ kỹ xảo trang điểm hay cử chỉ luyện tập máy móc, mà từ sự chân thành nhất quán bên trong.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Ngư Phủ, zh.wikisource.org). Chỉ dùng để tự quán sát giá trị của sự chân thành tự nhiên so với gượng ép bề ngoài, giữ tâm tĩnh để bớt mệt mỏi, chăm chút bản thân trước khi đòi hỏi người khác và tránh thói kiêu căng đóng cửa — không thay thế chẩn đoán y khoa hay đoán mệnh. Không dùng chuẩn 'đẹp–xấu' bề mặt để đo mức độ chân thành của ai.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Trang Chu, Tạp Thiên · zh.wikisource.org, revid=11117719)",
+        "authors_vi": "Trang Tử · Ngư Phủ (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Chân thật là đỉnh cao của lòng thành nên không thành thì không lay động nổi người khác; gượng cười hay gượng tỏ vẻ thân thiết đều dễ lộ nét gượng; khi lòng thực sự ấm áp thì chưa cười đã dễ chịu; biết dừng nghỉ nơi tĩnh lặng giúp buông bỏ mỏi mệt; chăm chút giữ gìn phần chân thật ở mình trước; tránh thói kiêu ngạo chỉ nghe người giống ý mình.",
+        "polemical_target_vi": "Gồng mình diễn vai gượng ép trên nét mặt, chạy trốn âu lo bằng cách càng rối càng vội, đòi hỏi người khác thay vì tự sửa mình và đánh giá lệch lạc vì tự ái."
+      }
+    },
+    {
+      "slug": "yf-02-guong-ep-khong-lay-dong",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Gượng khóc không buồn, gượng giận không uy, gượng cười không ấm",
+      "title_zh": "漁父 · 强親雖笑不和",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/漁父&oldid=11117719",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "故强哭者，雖悲，不哀。强怒者，雖嚴，不威。强親者，雖笑，不和。",
+      "summary_vi": "Ba câu ngắn mà sắc như dao: dù cố tạo đủ biểu cảm trên cơ mặt nhưng thiếu tâm ý thật đi kèm thì người đối diện vẫn cảm thấy gượng gạo. Điều này lý giải vì sao một nụ cười chụp vội không bao giờ thay thế được cách ứng xử chân thành.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Ngư Phủ, zh.wikisource.org). Chỉ dùng để tự quán sát giá trị của sự chân thành tự nhiên so với gượng ép bề ngoài, giữ tâm tĩnh để bớt mệt mỏi, chăm chút bản thân trước khi đòi hỏi người khác và tránh thói kiêu căng đóng cửa — không thay thế chẩn đoán y khoa hay đoán mệnh. Nhắc tự buông bớt gồng diễn khi mệt, không dùng để buộc tội người khác giả tạo.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Trang Chu, Tạp Thiên · zh.wikisource.org, revid=11117719)",
+        "authors_vi": "Trang Tử · Ngư Phủ (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Chân thật là đỉnh cao của lòng thành nên không thành thì không lay động nổi người khác; gượng cười hay gượng tỏ vẻ thân thiết đều dễ lộ nét gượng; khi lòng thực sự ấm áp thì chưa cười đã dễ chịu; biết dừng nghỉ nơi tĩnh lặng giúp buông bỏ mỏi mệt; chăm chút giữ gìn phần chân thật ở mình trước; tránh thói kiêu ngạo chỉ nghe người giống ý mình.",
+        "polemical_target_vi": "Gồng mình diễn vai gượng ép trên nét mặt, chạy trốn âu lo bằng cách càng rối càng vội, đòi hỏi người khác thay vì tự sửa mình và đánh giá lệch lạc vì tự ái."
+      }
+    },
+    {
+      "slug": "yf-03-chan-o-trong-than-dong-ra",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Lòng thân thật chưa cười đã ấm, điều thật bên trong tự tỏa thần thái",
+      "title_zh": "漁父 · 神動於外",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/漁父&oldid=11117719",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "眞親，未笑而和。眞在內者，神動於外，是所以貴眞也。",
+      "summary_vi": "Đây chính là câu chốt rực rỡ của thứ bậc Hình < Khí < Thần < Tâm: khi nội tâm an ổn và thiện chí, thần thái dịu dàng tự toát ra ngay cả lúc gương mặt đang bình thản. Muốn sửa nét mặt, hãy bắt đầu từ sửa nhịp sống và tâm ý.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Ngư Phủ, zh.wikisource.org). Chỉ dùng để tự quán sát giá trị của sự chân thành tự nhiên so với gượng ép bề ngoài, giữ tâm tĩnh để bớt mệt mỏi, chăm chút bản thân trước khi đòi hỏi người khác và tránh thói kiêu căng đóng cửa — không thay thế chẩn đoán y khoa hay đoán mệnh. Luôn đặt hành động và sự đồng hành dài hạn cao hơn ấn tượng gương mặt thoáng qua.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Trang Chu, Tạp Thiên · zh.wikisource.org, revid=11117719)",
+        "authors_vi": "Trang Tử · Ngư Phủ (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Chân thật là đỉnh cao của lòng thành nên không thành thì không lay động nổi người khác; gượng cười hay gượng tỏ vẻ thân thiết đều dễ lộ nét gượng; khi lòng thực sự ấm áp thì chưa cười đã dễ chịu; biết dừng nghỉ nơi tĩnh lặng giúp buông bỏ mỏi mệt; chăm chút giữ gìn phần chân thật ở mình trước; tránh thói kiêu ngạo chỉ nghe người giống ý mình.",
+        "polemical_target_vi": "Gồng mình diễn vai gượng ép trên nét mặt, chạy trốn âu lo bằng cách càng rối càng vội, đòi hỏi người khác thay vì tự sửa mình và đánh giá lệch lạc vì tự ái."
+      }
+    },
+    {
+      "slug": "yf-04-o-trong-bong-ram-nghi-chan",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Biết ngồi nơi bóng râm để bóng nghỉ, giữ tĩnh để dấu chân dừng",
+      "title_zh": "漁父 · 處陰休影",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/漁父&oldid=11117719",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "不知處陰以休影，處靜以息迹，愚亦甚矣！",
+      "summary_vi": "Ngụ ngôn người chạy trốn cái bóng của chính mình phản chiếu rất đúng tâm lý căng thẳng thời nay: càng vội vã xoay xở khi kiệt sức càng sinh nhiều rối rắm. Chỉ cần dừng lại nghỉ ngơi, hít thở sâu và ngủ đủ giấc, thần sắc sẽ dịu lại tự nhiên.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Ngư Phủ, zh.wikisource.org). Chỉ dùng để tự quán sát giá trị của sự chân thành tự nhiên so với gượng ép bề ngoài, giữ tâm tĩnh để bớt mệt mỏi, chăm chút bản thân trước khi đòi hỏi người khác và tránh thói kiêu căng đóng cửa — không thay thế chẩn đoán y khoa hay đoán mệnh. Xem mỏi mệt là tín hiệu cần chăm sóc sức khỏe, không phải nhãn tính cách.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Trang Chu, Tạp Thiên · zh.wikisource.org, revid=11117719)",
+        "authors_vi": "Trang Tử · Ngư Phủ (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Chân thật là đỉnh cao của lòng thành nên không thành thì không lay động nổi người khác; gượng cười hay gượng tỏ vẻ thân thiết đều dễ lộ nét gượng; khi lòng thực sự ấm áp thì chưa cười đã dễ chịu; biết dừng nghỉ nơi tĩnh lặng giúp buông bỏ mỏi mệt; chăm chút giữ gìn phần chân thật ở mình trước; tránh thói kiêu ngạo chỉ nghe người giống ý mình.",
+        "polemical_target_vi": "Gồng mình diễn vai gượng ép trên nét mặt, chạy trốn âu lo bằng cách càng rối càng vội, đòi hỏi người khác thay vì tự sửa mình và đánh giá lệch lạc vì tự ái."
+      }
+    },
+    {
+      "slug": "yf-05-tu-than-giu-chan",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Cẩn trọng sửa mình, giữ phần chân thật rồi trả chuyện ngoài cho đời",
+      "title_zh": "漁父 · 謹脩而身",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/漁父&oldid=11117719",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "謹脩而身，愼守其眞，還以物與人，則无所累矣。",
+      "summary_vi": "Phương pháp thực hành gọn gàng bậc nhất: thay vì phí sức soi xét từng lời bình phẩm bên ngoài, hãy quay về sửa thói quen ăn ngủ, lời nói và lời hứa của chính mình. Khi phần gốc vững thì lòng nhẹ nhõm, gương mặt cũng thanh thản.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Ngư Phủ, zh.wikisource.org). Chỉ dùng để tự quán sát giá trị của sự chân thành tự nhiên so với gượng ép bề ngoài, giữ tâm tĩnh để bớt mệt mỏi, chăm chút bản thân trước khi đòi hỏi người khác và tránh thói kiêu căng đóng cửa — không thay thế chẩn đoán y khoa hay đoán mệnh. Dùng để tự soi bản thân hằng tuần, không dùng để áp đặt người khác.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Trang Chu, Tạp Thiên · zh.wikisource.org, revid=11117719)",
+        "authors_vi": "Trang Tử · Ngư Phủ (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Chân thật là đỉnh cao của lòng thành nên không thành thì không lay động nổi người khác; gượng cười hay gượng tỏ vẻ thân thiết đều dễ lộ nét gượng; khi lòng thực sự ấm áp thì chưa cười đã dễ chịu; biết dừng nghỉ nơi tĩnh lặng giúp buông bỏ mỏi mệt; chăm chút giữ gìn phần chân thật ở mình trước; tránh thói kiêu ngạo chỉ nghe người giống ý mình.",
+        "polemical_target_vi": "Gồng mình diễn vai gượng ép trên nét mặt, chạy trốn âu lo bằng cách càng rối càng vội, đòi hỏi người khác thay vì tự sửa mình và đánh giá lệch lạc vì tự ái."
+      }
+    },
+    {
+      "slug": "yf-06-tam-benh-va-bon-luu-y",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Giống mình mới chịu, khác mình thì dù đúng cũng chê là kiêu ngạo",
+      "title_zh": "漁父 · 四患之矜",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/漁父&oldid=11117719",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "人同於己則可，不同於己，雖善不善，謂之矜。",
+      "summary_vi": "Trong danh sách bốn thói quen xấu gây hại cho cả việc lẫn người, thiên Ngư Phủ nêu rõ thói tự phụ: hễ ai làm khác phong cách mình thì dù hay vẫn gạt bỏ. Mở rộng lòng đón nhận sự khác biệt giúp ta đánh giá công bằng và bớt va chạm.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Ngư Phủ, zh.wikisource.org). Chỉ dùng để tự quán sát giá trị của sự chân thành tự nhiên so với gượng ép bề ngoài, giữ tâm tĩnh để bớt mệt mỏi, chăm chút bản thân trước khi đòi hỏi người khác và tránh thói kiêu căng đóng cửa — không thay thế chẩn đoán y khoa hay đoán mệnh. Luôn kiểm chứng thông tin và kết quả thực tế thay vì thiên vị theo cảm tình.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Trang Chu, Tạp Thiên · zh.wikisource.org, revid=11117719)",
+        "authors_vi": "Trang Tử · Ngư Phủ (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Chân thật là đỉnh cao của lòng thành nên không thành thì không lay động nổi người khác; gượng cười hay gượng tỏ vẻ thân thiết đều dễ lộ nét gượng; khi lòng thực sự ấm áp thì chưa cười đã dễ chịu; biết dừng nghỉ nơi tĩnh lặng giúp buông bỏ mỏi mệt; chăm chút giữ gìn phần chân thật ở mình trước; tránh thói kiêu ngạo chỉ nghe người giống ý mình.",
+        "polemical_target_vi": "Gồng mình diễn vai gượng ép trên nét mặt, chạy trốn âu lo bằng cách càng rối càng vội, đòi hỏi người khác thay vì tự sửa mình và đánh giá lệch lạc vì tự ái."
+      }
+    }
+  ]
+}
