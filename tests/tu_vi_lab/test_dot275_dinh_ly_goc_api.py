@@ -19,15 +19,15 @@ def test_get_dinh_ly_goc_tren_app_that_va_du_6_muc() -> None:
     assert body["status"] == "ok"
     assert body["khuon_5_tang"] == list(KHUON_5_TANG)
     ds = body["dinh_ly"]
-    assert len(ds) == 6
-    assert {x["id"] for x in ds} == {
+    assert len(ds) == 18
+    assert {
         "khoi_viet_ky",
         "loc_kinh_da",
         "tu_hoa_tong_khong",
         "tuan_triet",
         "tu_phu_sat_pha",
         "thuy_hoa_ky_te",
-    }
+    }.issubset({x["id"] for x in ds})
     for item in ds:
         assert item["ten"] and item["tom_tat_doi_thuong"]
         for tang in KHUON_5_TANG:
@@ -45,4 +45,4 @@ def test_get_dinh_ly_goc_chay_duoc_khi_chi_co_embedded_data(tmp_path, monkeypatc
     client = TestClient(app)
     r = client.get("/api/tu-vi/dinh-ly-goc")
     assert r.status_code == 200
-    assert len(r.json()["dinh_ly"]) == 6
+    assert len(r.json()["dinh_ly"]) == 18
