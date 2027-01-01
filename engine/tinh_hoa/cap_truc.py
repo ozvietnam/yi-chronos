@@ -15,6 +15,10 @@ from typing import Any
 
 from engine.cross_paradigm._common import is_strict_int
 from engine.hermes_guard import DISCLAIMER
+from engine.tinh_hoa.hinh_tuong_hien_dai import (
+    lay_hinh_tuong_cap_truc,
+    lay_hinh_tuong_sao,
+)
 
 # Nét đời thường của 14 sao chính (KHÔNG dùng thuật ngữ Hán–Việt nghề ở Tầng 1)
 _NET_SAO: dict[str, dict[str, str]] = {
@@ -145,7 +149,7 @@ def _hoa_at_palace(
     borrowed: bool,
     aux_stars: list[str],
 ) -> tuple[list[str], list[str]]:
-    """Trả `(hoa_chinh_hoac_phu_tai_cho, hoa_theo_sao_muon)` đã sắp xếp."""
+    """Trả `(hoa_chinh_hoac_phu_tai_cho, hoa_theo_sao_muon)` theo thứ tự dict `tu_hoa`."""
     own_set = set(aux_stars) if borrowed else (set(chinh_stars) | set(aux_stars))
     borrowed_set = set(chinh_stars) if borrowed else set()
     own_hoa = [hoa for hoa, star in tu_hoa.items() if star in own_set]
@@ -276,8 +280,10 @@ def tong_hop_cap_truc(la_so: dict[str, Any]) -> dict[str, Any]:
     than_idx = _require_branch_idx(la_so.get("than_index"), "than_index")
     than_palace_name = next(
         (name for name, p in palaces.items() if p["branch_index"] == than_idx),
-        "Mệnh",
+        None,
     )
+    if than_palace_name is None:
+        raise ValueError(f"than_index={than_idx} không khớp cung nào trong la_so.palaces")
 
     cap_truc: list[dict[str, Any]] = []
     for truc_id, ten_dt, p1_name, p2_key, mo_ta_truc, khe in _TRUC_META:
@@ -329,6 +335,8 @@ def tong_hop_cap_truc(la_so: dict[str, Any]) -> dict[str, Any]:
             "ten_doi_thuong": ten_dt,
             "mo_ta_ngan": mo_ta_truc,
             "tang_1": {
+                "hinh_tuong": lay_hinh_tuong_cap_truc(truc_id),
+                "hinh_tuong_sao_dau": lay_hinh_tuong_sao(s1[0]) if s1 else None,
                 "tom_tat": tom_tat,
                 "diem_cang": diem_cang,
                 "mot_viec_hom_nay": viec,
@@ -361,6 +369,7 @@ def tong_hop_cap_truc(la_so: dict[str, Any]) -> dict[str, Any]:
     return {
         "status": "ok",
         "disclaimer": DISCLAIMER,
+        "hinh_tuong_chu_dao": lay_hinh_tuong_sao(menh_s[0]) if menh_s else None,
         "chan_dung_thong_nhat": chan_dung,
         "cap_truc": cap_truc,
     }

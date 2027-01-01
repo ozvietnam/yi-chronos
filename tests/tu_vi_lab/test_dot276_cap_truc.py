@@ -12,6 +12,11 @@ from engine.tinh_hoa.cap_truc import (
     _VAI_CUNG_THAN,
     tong_hop_cap_truc,
 )
+from engine.tinh_hoa.hinh_tuong_hien_dai import (
+    TRUONG_BAT_BUOC,
+    doc_hinh_tuong_hien_dai,
+    lay_hinh_tuong_sao,
+)
 from engine.tu_vi.an_sao import cast_la_so
 
 # Danh sách từ nghề Hán–Việt tuyệt đối cấm lọt ra Tầng 1 đời thường
@@ -157,3 +162,44 @@ def test_toan_bo_bang_chu_doi_thuong_sach_tu_cam() -> None:
     for ten, v in _VAI_CUNG_THAN.items():
         assert not _TU_NGHE_TANG_1.search(v), (ten, v)
         assert not paradigm_violations(v), (ten, v)
+
+
+def test_kho_hinh_tuong_hien_dai_decisions_0054_va_embedded_data(tmp_path, monkeypatch) -> None:
+    import shutil
+
+    import engine.tu_vi._data_path as dp
+    from engine.tinh_hoa import hinh_tuong_hien_dai as ht
+
+    cam_phong_kien = re.compile(
+        r"(?<!\w)(?:hàn nho|tể phụ|bách quan|triều củng|thê thiếp|quan phủ|đế tọa|ngôi vua|cung đình|"
+        r"sẽ|chắc chắn|nhất định|chết yểu|kiếp trước)(?!\w)",
+        re.I,
+    )
+    kho = doc_hinh_tuong_hien_dai()
+    assert len(kho["chinh_tinh"]) == 14
+    assert len(kho["phu_tinh_bien_so"]) == 13
+    assert set(kho["cap_truc"]) == {"menh_than_chu", "tai_phuc", "menh_cong_su", "quan_phu_the"}
+    for nhom, bang in kho.items():
+        for ma, muc in bang.items():
+            for truong in TRUONG_BAT_BUOC:
+                txt = muc[truong]
+                assert isinstance(txt, str) and len(txt) >= 18, (nhom, ma, truong)
+                assert not cam_phong_kien.search(txt), (nhom, ma, truong, txt)
+                assert not paradigm_violations(txt), (nhom, ma, truong, txt)
+
+    # Đảm bảo đầu ra cap_truc gắn thẳng hình tượng hiện đại ở Tầng 1
+    ls = _sample_charts()[0]
+    kq = tong_hop_cap_truc(ls)
+    assert kq["hinh_tuong_chu_dao"] is not None
+    assert all(c["tang_1"]["hinh_tuong"] is not None for c in kq["cap_truc"])
+    assert lay_hinh_tuong_sao("Hóa Kỵ") is not None
+
+    # Ưu tiên embedded_data/tu_vi/ trước data/tu_vi/ và chống sửa cache
+    src = dp.PROJECT_ROOT / "data" / "tu_vi" / ht.TEN_TEP
+    emb = tmp_path / "embedded_data" / "tu_vi"
+    emb.mkdir(parents=True)
+    shutil.copy2(src, emb / ht.TEN_TEP)
+    monkeypatch.setattr(dp, "PROJECT_ROOT", tmp_path)
+    loaded = ht.doc_hinh_tuong_hien_dai()
+    loaded["chinh_tinh"]["Tử Vi"]["tuong_thien_nhien"] = "BI_SUA"
+    assert ht.doc_hinh_tuong_hien_dai()["chinh_tinh"]["Tử Vi"]["tuong_thien_nhien"] != "BI_SUA"
