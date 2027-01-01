@@ -1,7 +1,7 @@
 <script setup>
 import { computed, ref } from "vue";
 
-// Ba mươi tư câu đọc gợi ý dài khoảng 5 giây để người dùng thoải mái khi bấm đo nhịp giọng.
+// Ba mươi tám câu đọc gợi ý dài khoảng 5 giây để người dùng thoải mái khi bấm đo nhịp giọng.
 // Thuần giao diện tạm trong bộ nhớ: không ghi âm, không lưu trữ, không gửi máy chủ.
 const PROMPTS = [
   {
@@ -275,6 +275,38 @@ const PROMPTS = [
     tip: "Gợi ý theo Robert Louis Stevenson · Virginibus Puerisque (London: C. Kegan Paul, 1881).",
     pace: "Tươi tắn thong dong · Nghỉ 1 nhịp giữa câu · Thu gọn nhẹ nhàng",
     wave: [0.26, 0.56, 0.62, 0.22, 0.58, 0.56, 0.22],
+  },
+  {
+    id: "chesterton",
+    label: "Chesterton mắt mới",
+    text: "Chậm lại một nhịp nhìn kỹ người bên cạnh, ta mới thấy rõ điều vẫn lướt qua mỗi ngày.",
+    tip: "Gợi ý theo G. K. Chesterton · Tremendous Trifles (London: Methuen & Co., 1909).",
+    pace: "Thư thả ấm áp · Chậm rõ giữa câu · Kết lắng nhẹ",
+    wave: [0.26, 0.54, 0.6, 0.24, 0.56, 0.52, 0.24],
+  },
+  {
+    id: "hume",
+    label: "Hume điềm tĩnh",
+    text: "Tính khí dịu mát và điềm tĩnh bền lâu hơn mọi cơn phấn khích thất thường.",
+    tip: "Gợi ý theo David Hume · Essays, Moral, Political, and Literary Vol. I (London: Longmans, 1889).",
+    pace: "Đều giọng trầm ấm · Ngắt nhẹ sau 'điềm tĩnh' · Thu hơi êm",
+    wave: [0.28, 0.58, 0.58, 0.22, 0.54, 0.5, 0.24],
+  },
+  {
+    id: "chesterfield",
+    label: "Chesterfield nói êm",
+    text: "Giọng nói rõ chữ, vai thả lỏng tự nhiên; làm nhanh mà chớ cuống quýt vội vàng.",
+    tip: "Gợi ý theo Lord Chesterfield · Letters to His Son Vol. I (bản quyền 1901).",
+    pace: "Tròn chữ rõ ràng · Nghỉ 1 nhịp ngắn · Hạ giọng nhẹ cuối câu",
+    wave: [0.26, 0.6, 0.62, 0.24, 0.58, 0.52, 0.22],
+  },
+  {
+    id: "ruskin",
+    label: "Ruskin nghe kỹ",
+    text: "Muốn hiểu đúng phải nghe kỹ từng lời; nói ít mà rõ ràng tự khắc có trọng lượng.",
+    tip: "Gợi ý theo John Ruskin · Sesame and Lilies (Boston: D. C. Heath & Co., 1909 — bài giảng I & III).",
+    pace: "Chậm chắc từng chữ · Ngắt đều giữa câu · Giữ dư âm gọn",
+    wave: [0.28, 0.56, 0.62, 0.24, 0.6, 0.56, 0.24],
   },
 ];
 
