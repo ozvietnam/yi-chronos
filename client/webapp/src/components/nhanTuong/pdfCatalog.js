@@ -1,4 +1,4 @@
-// Danh mục tường minh 72 ấn phẩm PDF cổ điển công cộng (36 Á Đông · 36 Phương Tây).
+// Danh mục tường minh 80 ấn phẩm PDF cổ điển công cộng (40 Á Đông · 40 Phương Tây).
 export const PDF_CATALOG = [
   {
     "id": "nhan-tuong-linh-khu-ngu-sac-pd",
@@ -431,5 +431,53 @@ export const PDF_CATALOG = [
     "tradition": "tay",
     "title": "Lubbock · Niềm Vui Sống (1895–1896)",
     "sub": "8 tr A5 · Tự chủ từng bước, bớt lo quá mức & làm việc vừa sức"
+  },
+  {
+    "id": "nhan-tuong-trang-tu-duong-sinh-chu-pd",
+    "tradition": "dong",
+    "title": "Trang Tử · Dưỡng Sinh Chủ",
+    "sub": "8 tr A5 · Cân bằng sinh lực, du nhẫn thong dong & an thời xử thuận"
+  },
+  {
+    "id": "nhan-tuong-osler-aequanimitas-1906-pd",
+    "tradition": "tay",
+    "title": "Osler · Aequanimitas (1906)",
+    "sub": "8 tr A5 · Bình tĩnh giữa áp lực, làm chủ thần kinh & lòng nhân hậu"
+  },
+  {
+    "id": "nhan-tuong-tuan-tu-khuyen-hoc-pd",
+    "tradition": "dong",
+    "title": "Tuân Tử · Khuyến Học",
+    "sub": "8 tr A5 · Tự rà mỗi ngày, học thấm vào bốn chi & chuyên tâm"
+  },
+  {
+    "id": "nhan-tuong-franklin-tu-truyen-1859-pd",
+    "tradition": "tay",
+    "title": "Franklin · 13 Đức Tính (1859)",
+    "sub": "8 tr A5 · Điều độ, tiết lời, bình thản & rèn từng thói quen một"
+  },
+  {
+    "id": "nhan-tuong-le-ky-bieu-ky-pd",
+    "tradition": "dong",
+    "title": "Lễ Ký · Biểu Ký",
+    "sub": "8 tr A5 · Tam bất thất (chân, sắc, miệng), trang kính & lòng thật"
+  },
+  {
+    "id": "nhan-tuong-adam-smith-1853-pd",
+    "tradition": "tay",
+    "title": "Adam Smith · Cảm Thông (1853)",
+    "sub": "8 tr A5 · Tự chủ cảm xúc, gương công bằng & lòng cảm thông"
+  },
+  {
+    "id": "nhan-tuong-luan-ngu-hien-van-pd",
+    "tradition": "dong",
+    "title": "Luận Ngữ · Hiến Vấn",
+    "sub": "8 tr A5 · Lời đi đôi việc làm & không đoán mò gian dối"
+  },
+  {
+    "id": "nhan-tuong-gracian-1892-pd",
+    "tradition": "tay",
+    "title": "Gracián · Chừng Mực (1892)",
+    "sub": "8 tr A5 · Trung dung, tiết lời & vượt qua ấn tượng đầu tiên"
   }
 ];
