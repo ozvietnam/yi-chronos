@@ -33,7 +33,7 @@
           </p>
         </div>
         <p v-else class="mhc-phu">
-          Mở hai ngăn bên dưới để xem giải thích sâu và phần sách cổ cho mảng {{ c.noi_ve }}.
+          Mở phần bên dưới để xem giải thích sâu và tài liệu sách cổ cho mảng {{ c.noi_ve }}.
         </p>
 
         <p v-if="coTuHai(c)" class="mhc-giup">
@@ -447,7 +447,6 @@ const nhomKhac = c => Object.entries(VI_SAO)
 .mhc-tier > summary:hover { color: var(--read-han); }
 .mhc-tier > summary:focus-visible { outline: 2px solid var(--read-rule); outline-offset: 2px; }
 .mhc-tier-body { padding: 6px 0 4px 2px; }
-.mhc-giup-inline { margin-top: 6px; }
 .mhc-soi {
   margin: 16px 0 0;
   padding-top: 10px;

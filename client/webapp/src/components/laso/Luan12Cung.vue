@@ -1,5 +1,5 @@
 <script setup>
-/** Luận mười hai cung: mỗi cung một dòng, bấm thì mở nền ngũ hành và phần tự soi. Nghĩa chung của sao nằm ở Thư viện. */
+/** Luận mười hai cung (3 tầng đời thường — decisions/0052): Tầng 1 thuần đời thường mở sẵn, Tầng 2 nền năng lượng & giải thích sâu mặc định đóng, Tầng 3 nguyên văn sách cổ & thư viện mặc định đóng. */
 import { ref } from "vue";
 import { hoiTheoNguoi, khoaNguoi, useTheoLaSo } from "./useTheoLaSo.js";
 
@@ -13,17 +13,89 @@ const { ketQua: cungReading } = useTheoLaSo(() => props.laSo, async () => {
   return luu.status === "ok" ? luu : hoiTheoNguoi("/api/tu-vi/analyze/cung_reading");
 });
 
-// ☸ Ngũ Uẩn — chọn 1 dòng "hướng tu tập" cho phần tóm gọn (v3 duong_ra → fallback v2)
+const CHU_DE_DOI_THUONG = {
+  "Mệnh": "tính cách gốc và cách bạn tự ra quyết định",
+  "Phụ Mẫu": "cha mẹ, bề trên và chuyện học hành giấy tờ",
+  "Phúc Đức": "nếp nghĩ, giấc ngủ và sự an yên trong lòng",
+  "Điền Trạch": "nhà cửa, nơi nghỉ ngơi và tích lũy lâu dài",
+  "Quan Lộc": "công việc, vai trò và đường nghề bền vững",
+  "Nô Bộc": "bạn bè, đồng nghiệp và người cùng làm",
+  "Thiên Di": "việc đi xa, ra ngoài và gặp gỡ người mới",
+  "Tật Ách": "thân thể, nhịp sinh hoạt và chăm sóc sức khỏe",
+  "Tài Bạch": "cách kiếm tiền, chi tiêu và giữ tiền",
+  "Tử Tức": "con cái và điều bạn muốn trao lại",
+  "Phu Thê": "người đồng hành và chuyện gắn bó lứa đôi",
+  "Huynh Đệ": "anh chị em và người ngang vai quanh mình",
+};
+
+const CAU_HOI_TU_SOI = {
+  "Mệnh": "Khi tự quyết việc lớn, mình thường lắng nghe điều gì trước tiên?",
+  "Phụ Mẫu": "Điều gì mình vẫn làm theo ý bề trên mà chưa từng hỏi lại bản thân?",
+  "Phúc Đức": "Lúc rảnh rỗi không phải lo cho ai, lòng mình yên hay bồn chồn?",
+  "Điền Trạch": "Nơi mình đang sống giúp mình hồi sức hay khiến mình thêm mỏi?",
+  "Quan Lộc": "Phần việc nào cho mình hứng thú bền lâu, phần nào đang bào sức?",
+  "Nô Bộc": "Ai ở bên khiến mình thấy nhẹ lòng và rõ ràng trong công việc?",
+  "Thiên Di": "Khi rời khỏi chỗ quen, cách mình cư xử thay đổi ra sao?",
+  "Tật Ách": "Lần gần nhất cơ thể báo mệt, mình đã chịu nghỉ đúng lúc chưa?",
+  "Tài Bạch": "Khi có khoản tiền dư, điều đầu tiên mình nghĩ tới là gì?",
+  "Tử Tức": "Mình mong người nhỏ nhớ điều gì nhất về cách mình ở bên?",
+  "Phu Thê": "Điều mình cần nhất ở người bên cạnh, mình đã nói rõ bằng lời chưa?",
+  "Huynh Đệ": "Trong nhóm người ngang vai, mình đang tự nhận vai nào từ lâu?",
+};
+
+const _TU_NGHE_CAM = /(miếu|vượng|hãm|tứ hóa|hóa khí|sát tinh|cát tinh|hung tinh|vô chính diệu|tam hợp|xung chiếu|bát chánh đạo|bắc đẩu|nam đẩu|thọ uẩn|tham sân si|đế tọa|bách quan|tử vi bôn ba|video để ngỏ|chẩn-nhân-dứt-đạo|kiêu thần|thực thần|dụng thần|phú quý khả kỳ)/i;
+
+function tomTatDoiThuong(r) {
+  const chuDe = CHU_DE_DOI_THUONG[r.palace_name] || "đời sống hằng ngày của bạn";
+  if (r.polarity_tag === "favorable") {
+    return `Mảng ${chuDe} đang khá thuận nhịp — dễ phát huy sở trường khi giữ đều thói quen tốt.`;
+  }
+  if (r.polarity_tag === "challenging") {
+    return `Mảng ${chuDe} là chỗ đòi hỏi nhiều kiên nhẫn — đi chậm, nói rõ và giữ nhịp nghỉ sẽ nhẹ hơn.`;
+  }
+  if (r.polarity_tag === "mixed") {
+    return `Mảng ${chuDe} có cả điểm tựa lẫn điểm căng xen kẽ — biết chọn ưu tiên thì mọi việc gọn gàng hơn.`;
+  }
+  return `Mảng ${chuDe} khá linh hoạt, thay đổi theo hoàn cảnh và những người bạn đồng hành.`;
+}
+
+function goiYHomNay(r) {
+  if (r.polarity_tag === "challenging") {
+    return "Hôm nay chọn đúng một điểm đang căng nhất và làm gọn một bước nhỏ, không ôm hết cùng lúc.";
+  }
+  if (r.polarity_tag === "favorable") {
+    return "Hôm nay chia sẻ bớt kinh nghiệm hoặc giữ đều một thói quen lành mạnh đang mang lại kết quả tốt.";
+  }
+  return "Hôm nay viết ra một điều bạn muốn ưu tiên nhất trong mảng này để tránh phân tán sức lực.";
+}
+
+function tuSoiSach(r) {
+  const goc = r.ngu_uan?.cau_hoi_tu_soi || "";
+  if (goc && !_TU_NGHE_CAM.test(goc)) return goc;
+  return CAU_HOI_TU_SOI[r.palace_name] || "Điều gì trong mảng này đang cần bạn chậm lại lắng nghe?";
+}
+
+// Chỉ dùng bên trong Tầng 2 (mặc định đóng) — không hiển thị thô ở Tầng 1.
 function nuDuongRa(nu) {
   if (!nu) return "";
   if (nu.duong_ra) return nu.duong_ra;
   if ((nu.can_de_phat_huy || []).length) return nu.can_de_phat_huy.join(" ");
-  return nu.nhac_paradigm || "";
+  return "";
+}
+
+function coTang2(r) {
+  return Boolean(
+    r.main_reading
+    || (r.ngu_hanh && r.ngu_hanh.length)
+    || r.ngu_uan?.goc_tham
+    || r.ngu_uan?.boi_canh
+    || nuDuongRa(r.ngu_uan),
+  );
 }
 </script>
 
 <template>
-  <!-- ── Interpretation — 12 cung readings ───────────────────── -->
+  <!-- ── Interpretation — 12 cung readings (3 tầng đời thường) ── -->
   <template v-if="interpretation">
     <h4 class="section-h">
       Luận giải 12 cung
@@ -52,48 +124,63 @@ function nuDuongRa(nu) {
             : r.polarity_tag === 'challenging' ? '⚒ Bài khó'
             : r.polarity_tag === 'mixed' ? '⇆ Đan xen'
             : '○ Mở' }}</span>
-          <small class="interp-stars">{{ r.chinh_tinh.join(', ') || '(không chính tinh)' }}</small>
+          <small class="interp-stars">{{ r.chinh_tinh.join(', ') || 'mảng linh hoạt' }}</small>
         </header>
-        <p class="interp-reading">{{ r.main_reading }}</p>
-        <!-- Tầng 1 (mở sẵn): tóm gọn đời thường + khe tự soi -->
-        <div v-if="expandedPalace === r.palace_name && r.ngu_uan" class="ngu-uan-block" @click.stop>
+        <!-- Tầng 1 (mở sẵn trên mọi dòng): 100% tiếng Việt đời thường -->
+        <p class="interp-reading">{{ tomTatDoiThuong(r) }}</p>
+
+        <!-- Tầng 1 mở rộng khi bấm cung -->
+        <div v-if="expandedPalace === r.palace_name" class="ngu-uan-block l12-t1" @click.stop>
           <h6 class="nu-title">Hiểu mình trong mảng {{ r.palace_name }}</h6>
           <div class="nu-summary">
-            <p v-if="r.ngu_uan.goc_tham || r.ngu_uan.boi_canh" class="nu-goctham">
-              <span class="nu-lbl">Nếp quen dễ vướng</span>
-              {{ r.ngu_uan.goc_tham || r.ngu_uan.boi_canh }}
+            <p class="nu-duongra">
+              <span class="nu-lbl nu-lbl-out">Một việc nhỏ hôm nay</span>
+              {{ goiYHomNay(r) }}
             </p>
-            <p v-if="nuDuongRa(r.ngu_uan)" class="nu-duongra">
-              <span class="nu-lbl nu-lbl-out">Một việc nhỏ để nhẹ lòng</span>
-              {{ nuDuongRa(r.ngu_uan) }}
+            <p class="nu-khe">
+              <span class="nu-lbl">Khe tỉnh thức</span>
+              Trước khi phản ứng vội trong chuyện này, dừng một nhịp thở và tự hỏi: mình đang hành động vì thật sự cần hay vì thói quen cũ?
             </p>
           </div>
-          <p v-if="r.ngu_uan.cau_hoi_tu_soi" class="nu-cauhoi">Tự soi: {{ r.ngu_uan.cau_hoi_tu_soi }}</p>
+          <p class="nu-cauhoi">Tự soi: {{ tuSoiSach(r) }}</p>
         </div>
 
-        <!-- Tầng 2 (mặc định đóng): nền năng lượng sao–cung -->
-        <details v-if="expandedPalace === r.palace_name && r.ngu_hanh && r.ngu_hanh.length"
+        <!-- Tầng 2 (mặc định đóng): giải thích sâu & nền năng lượng sao–cung -->
+        <details v-if="expandedPalace === r.palace_name && coTang2(r)"
                  class="l12-tier l12-t2" @click.stop>
           <summary>Vì sao nền năng lượng vận hành như vậy?</summary>
-          <div class="ngu-hanh-block">
-            <div v-for="nh in r.ngu_hanh" :key="nh.sao" class="nh-row">
-              <div class="nh-badges">
-                <span class="nh-badge" :data-hanh="nh.hanh_sao">
-                  {{ nh.sao }} · {{ nh.am_duong_sao }} {{ nh.hanh_sao }}<template v-if="nh.hanh_phu"> /{{ nh.hanh_phu }}</template>
-                </span>
-                <span class="nh-arrow">{{ nh.quan_he.arrow }}</span>
-                <span class="nh-badge" :data-hanh="nh.hanh_cung">
-                  đất {{ nh.cung_chi }} · {{ nh.am_duong_cung }} {{ nh.hanh_cung }}
-                </span>
-                <span v-if="nh.hoa_khi" class="nh-hoakhi">khí gốc: {{ nh.hoa_khi }}</span>
-              </div>
-              <p class="nh-nhandinh">{{ nh.nhan_dinh }}</p>
-              <p v-if="nh.ghi_chu_lech" class="nh-lech">⚖ {{ nh.ghi_chu_lech }}</p>
-              <p v-if="nh.hoa_giai" class="nh-hoagiai">
-                🌿 Lối cân bằng — chế: <b :data-hanh="nh.hoa_giai.che">{{ nh.hoa_giai.che }}</b> ·
-                hóa (thông quan): <b :data-hanh="nh.hoa_giai.hoa">{{ nh.hoa_giai.hoa }}</b>.
-                <span class="nh-hg-mota">Thế khắc không bế tắc — để ý sao/cung mang hai hành này làm đòn bẩy cân bằng.</span>
+          <div class="l12-tier-body">
+            <p v-if="r.main_reading" class="l12-deep-main">{{ r.main_reading }}</p>
+            <div v-if="r.ngu_uan?.goc_tham || r.ngu_uan?.boi_canh || nuDuongRa(r.ngu_uan)" class="nu-deep-box">
+              <p v-if="r.ngu_uan?.goc_tham || r.ngu_uan?.boi_canh" class="nu-goctham">
+                <span class="nu-lbl">Nếp quen gốc</span>
+                {{ r.ngu_uan.goc_tham || r.ngu_uan.boi_canh }}
               </p>
+              <p v-if="nuDuongRa(r.ngu_uan)" class="nu-duongra">
+                <span class="nu-lbl nu-lbl-out">Hướng điều chỉnh sâu</span>
+                {{ nuDuongRa(r.ngu_uan) }}
+              </p>
+            </div>
+            <div v-if="r.ngu_hanh && r.ngu_hanh.length" class="ngu-hanh-block">
+              <div v-for="nh in r.ngu_hanh" :key="nh.sao" class="nh-row">
+                <div class="nh-badges">
+                  <span class="nh-badge" :data-hanh="nh.hanh_sao">
+                    {{ nh.sao }} · {{ nh.am_duong_sao }} {{ nh.hanh_sao }}<template v-if="nh.hanh_phu"> /{{ nh.hanh_phu }}</template>
+                  </span>
+                  <span class="nh-arrow">{{ nh.quan_he.arrow }}</span>
+                  <span class="nh-badge" :data-hanh="nh.hanh_cung">
+                    đất {{ nh.cung_chi }} · {{ nh.am_duong_cung }} {{ nh.hanh_cung }}
+                  </span>
+                  <span v-if="nh.hoa_khi" class="nh-hoakhi">khí gốc: {{ nh.hoa_khi }}</span>
+                </div>
+                <p class="nh-nhandinh">{{ nh.nhan_dinh }}</p>
+                <p v-if="nh.ghi_chu_lech" class="nh-lech">⚖ {{ nh.ghi_chu_lech }}</p>
+                <p v-if="nh.hoa_giai" class="nh-hoagiai">
+                  🌿 Lối cân bằng — chế: <b :data-hanh="nh.hoa_giai.che">{{ nh.hoa_giai.che }}</b> ·
+                  hóa (thông quan): <b :data-hanh="nh.hoa_giai.hoa">{{ nh.hoa_giai.hoa }}</b>.
+                  <span class="nh-hg-mota">Thế khắc không bế tắc — để ý sao/cung mang hai hành này làm đòn bẩy cân bằng.</span>
+                </p>
+              </div>
             </div>
           </div>
         </details>
@@ -388,4 +475,23 @@ function nuDuongRa(nu) {
 }
 .l12-tier > summary:hover { color: var(--read-han); }
 .l12-tier-body { margin-top: 6px; }
+.l12-deep-main {
+  margin: 0 0 8px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--read-text-soft);
+}
+.nu-deep-box {
+  margin: 0 0 8px;
+  padding: 8px 10px;
+  background: var(--read-bg-soft);
+  border-left: 2px solid var(--read-rule);
+  border-radius: 4px;
+}
+.nu-khe {
+  margin: 6px 0 0;
+  font-size: calc(12.5px * var(--reading-scale, 1));
+  line-height: 1.55;
+  color: var(--read-heading);
+}
 </style>

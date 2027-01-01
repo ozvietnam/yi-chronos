@@ -54,17 +54,19 @@ describe('Mười hai cung (3 tầng đời thường — decisions/0052)', () =
     expect(t3.querySelector('summary').textContent).toContain('Xem nguyên văn sách cổ')
 
     // Mở Tầng 3 vẫn xem đủ câu, nguyên văn & nút Xem thêm
-    expect(mot.querySelectorAll('li')).toHaveLength(5)
-    expect(mot.textContent).toContain('Nguyên văn 1')
+    t3.open = true
+    await nextTick()
+    expect(t3.querySelectorAll('li')).toHaveLength(5)
+    expect(t3.textContent).toContain('Nguyên văn 1')
     mot.querySelector('.mhc-them').click()
     await nextTick()
-    expect(mot.querySelectorAll('li')).toHaveLength(7)
+    expect(t3.querySelectorAll('li')).toHaveLength(7)
   })
 
   it('vẫn hiển thị gọn khi API cũ chưa có doi_thuong', () => {
     const { el } = dung([cung({ doi_thuong: null })])
     expect(el.querySelector('.mhc-t1')).toBeNull()
-    expect(el.querySelector('.mhc-than').textContent).toContain('Mở hai ngăn bên dưới')
+    expect(el.querySelector('.mhc-than').textContent).toContain('Mở phần bên dưới')
   })
 
   it('đổi lá số thì thu gọn lại như lúc đầu', async () => {

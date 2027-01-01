@@ -134,24 +134,32 @@ _DOI_THUONG_SAO: dict[str, dict[str, str]] = {
 
 def _tao_doi_thuong(cung: str, noi_ve: str, sao_ma: list[str], muon: bool) -> dict[str, str]:
     """Dựng 3 ý đời thường + khe tỉnh thức cho Tầng 1 mở sẵn (`<= 30s`, 0 thuật ngữ nghề, 0 giọng phán)."""
+    chu_de = noi_ve.removesuffix(" của mình")
     muc = [_DOI_THUONG_SAO[s] for s in sao_ma if s in _DOI_THUONG_SAO]
     if not muc:
         return {
-            "van_hanh": f"Mảng {noi_ve} của bạn rất linh hoạt, thay đổi theo môi trường sống và những người bạn đồng hành.",
+            "van_hanh": f"Mảng {chu_de} của bạn rất linh hoạt, thay đổi theo môi trường sống và những người bạn đồng hành.",
             "diem_cang": "Dễ bối rối hoặc bị cuốn theo ý kiến xung quanh khi chưa tự đặt rõ điều mình ưu tiên.",
-            "viec_hom_nay": f"Dành 5 phút viết ra một điều bạn thật sự coi trọng nhất trong mảng {noi_ve} lúc này.",
+            "viec_hom_nay": f"Dành 5 phút viết ra một điều bạn thật sự coi trọng nhất trong mảng {chu_de} lúc này.",
             "khe_tinh_thuc": "Khi thấy lung lay theo nhận xét của người ngoài, dừng một nhịp thở rồi quay về hỏi điều mình đang cần.",
         }
     dau = muc[0]
     if len(muc) == 1:
-        van_hanh = f"Trong mảng {noi_ve}, bạn {dau['van_hanh']}."
-        diem_cang = f"Chỗ dễ mỏi là {dau['diem_cang']}."
+        van_hanh = (
+            f"Mảng {chu_de} vốn mềm dẻo, tùy hoàn cảnh mà đổi sắc; tham khảo nét mượn: bạn {dau['van_hanh']}."
+            if muon
+            else f"Trong mảng {chu_de}, bạn {dau['van_hanh']}."
+        )
+        cang_txt = dau["diem_cang"]
+        diem_cang = f"Chỗ dễ mỏi: {cang_txt[0].upper() + cang_txt[1:]}."
     else:
         hai = muc[1]
-        van_hanh = f"Trong mảng {noi_ve}, bạn {dau['van_hanh']}; đồng thời cũng {hai['van_hanh']}."
+        van_hanh = (
+            f"Mảng {chu_de} vốn mềm dẻo, tùy hoàn cảnh mà đổi sắc; tham khảo nét mượn: bạn {dau['van_hanh']}, đồng thời {hai['van_hanh']}."
+            if muon
+            else f"Trong mảng {chu_de}, bạn {dau['van_hanh']}; đồng thời cũng {hai['van_hanh']}."
+        )
         diem_cang = f"Hai nét này dễ kéo qua lại: vừa {dau['diem_cang']}, vừa {hai['diem_cang']}."
-    if muon:
-        van_hanh = f"Mảng {noi_ve} vốn mềm dẻo, tùy hoàn cảnh mà đổi sắc; nét mượn để tham khảo là: {van_hanh[0].lower() + van_hanh[1:]}"
     viec = dau["viec_hom_nay"]
     return {
         "van_hanh": van_hanh,
@@ -159,6 +167,8 @@ def _tao_doi_thuong(cung: str, noi_ve: str, sao_ma: list[str], muon: bool) -> di
         "viec_hom_nay": viec[0].upper() + viec[1:] + ("" if viec.endswith(".") else "."),
         "khe_tinh_thuc": dau["khe_tinh_thuc"],
     }
+
+
 _CHU = re.compile(r"\w+")
 _TEN_SAO = re.compile(r"(?<!\w)(" + "|".join(sorted({*TEN_VN.values(), *_SAO_NHO}, key=len, reverse=True)) + r")(?!\w)")
 
