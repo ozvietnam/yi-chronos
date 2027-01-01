@@ -45,21 +45,31 @@ function cssRgba(blk, name) {
   return { hex, alpha: Number(m[4]) };
 }
 
-describe("LaSoFullChart.vue Tuần Không (.tuan-row / .tuan-marker) WCAG AA >= 4.5:1", () => {
-  it("dùng --read-vermilion-text thay --hanh-hoa trên cả 3 cảnh đọc", () => {
+describe("LaSoFullChart.vue Tuần Không (.tuan-row / .tuan-marker) & .is-highlight WCAG AA >= 4.5:1", () => {
+  it("dùng --read-vermilion-text, nền đặc .is-highlight và z-index: 1 cho marker trên cả 3 cảnh đọc", () => {
     const src = read("LaSoFullChart.vue");
     expect(src).toContain(".meta-row.tuan-row { color: var(--read-vermilion-text); }");
     expect(src).toMatch(/\.tuan-marker\s*\{[^}]*color:\s*var\(--read-vermilion-text\);/);
+    expect(src).toMatch(
+      /\.cung-cell\.is-highlight\s*\{[^}]*background:\s*linear-gradient\(var\(--read-note-bg\),\s*var\(--read-note-bg\)\),\s*var\(--read-surface\);/,
+    );
+    expect(src).toMatch(/\.triet-marker,\s*\.tuan-marker\s*\{[^}]*z-index:\s*1;/);
     const css = read("../styles/main.css");
     for (const sel of [":root", '[data-reading="dark"]', '[data-reading="paper"]']) {
       const blk = themeBlock(css, sel);
       const surf = cssHex(blk, "--read-surface");
+      const elev = cssHex(blk, "--read-surface-elevated");
+      const noteBg = cssRgba(blk, "--read-note-bg");
       const ov = cssRgba(blk, "--read-overlay-subtle");
       const ci = cssRgba(blk, "--read-cite-bg");
+      const ve = cssRgba(blk, "--read-vermilion-soft");
       const vTxt = cssHex(blk, "--read-vermilion-text");
-      expect(cr(vTxt, surf), `${sel} .tuan-row`).toBeGreaterThanOrEqual(4.5);
+      const hlSurf = blend(noteBg.hex, noteBg.alpha, surf);
+      expect(cr(vTxt, elev), `${sel} .tuan-row (.meta-center)`).toBeGreaterThanOrEqual(4.5);
       expect(cr(vTxt, blend(ci.hex, ci.alpha, surf)), `${sel} .tuan-marker surf`).toBeGreaterThanOrEqual(4.5);
       expect(cr(vTxt, blend(ci.hex, ci.alpha, blend(ov.hex, ov.alpha, surf))), `${sel} .tuan-marker ov_ci`).toBeGreaterThanOrEqual(4.5);
+      expect(cr(vTxt, blend(ci.hex, ci.alpha, hlSurf)), `${sel} .tuan-marker on .is-highlight`).toBeGreaterThanOrEqual(4.5);
+      expect(cr(vTxt, blend(ve.hex, ve.alpha, hlSurf)), `${sel} .triet-marker on .is-highlight`).toBeGreaterThanOrEqual(4.5);
     }
   });
 });

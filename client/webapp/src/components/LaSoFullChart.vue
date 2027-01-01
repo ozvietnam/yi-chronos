@@ -261,7 +261,7 @@ const meta = computed(() => ({
   pointer-events: none;
 }
 .cung-cell.is-highlight {
-  background: var(--read-note-bg);
+  background: linear-gradient(var(--read-note-bg), var(--read-note-bg)), var(--read-surface);
   border: 1.5px solid var(--read-jade);
   box-shadow: 0 0 0 1px var(--read-border-strong);
 }
@@ -340,6 +340,7 @@ const meta = computed(() => ({
 
 .triet-marker, .tuan-marker {
   position: absolute;
+  z-index: 1;
   bottom: 4px;
   right: 4px;
   font-size: 0.74em;
