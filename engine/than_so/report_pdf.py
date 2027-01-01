@@ -1,4 +1,4 @@
-"""Báo cáo PDF lá số Thần Số Học Pythagoras (Decoz).
+"""Báo cáo PDF lá số Thần Số Học Pythagoras.
 
 PDF = artifact chính thức.
 Ưu tiên WeasyPrint (HTML layout); fallback fpdf2 + DejaVu nếu WeasyPrint lỗi.
@@ -14,6 +14,7 @@ from fpdf import FPDF
 from fpdf.enums import XPos, YPos
 
 from .cast import cast_than_so
+from .public_clean import format_relationship_type_vi, sanitize_than_so_obj, sanitize_than_so_text
 
 FONT_DIR = Path("/usr/share/fonts/truetype/dejavu")
 FONT_REG = FONT_DIR / "DejaVuSans.ttf"
@@ -25,11 +26,11 @@ class ThanSoPDF(FPDF):
         self.set_y(-12)
         self.set_font("DejaVu", size=8)
         self.set_text_color(120, 120, 120)
-        self.cell(0, 8, f"YI-CHRONOS · Thần Số Pythagoras · {self.page_no()}/{{nb}}", align="C")
+        self.cell(0, 8, f"Thần Số Pythagoras · {self.page_no()}/{{nb}}", align="C")
 
 
 def _safe(text: str) -> str:
-    return (text or "").replace("\u00a0", " ").strip()
+    return sanitize_than_so_text((text or "").replace("\u00a0", " ")).strip()
 
 
 def _p(pdf: ThanSoPDF, text: str, size: int = 10, bold: bool = False, align: str = "L") -> None:
@@ -81,6 +82,7 @@ def generate_compatibility_pdf(report: dict) -> bytes:
 
 
 def _generate_compatibility_pdf_fpdf(report: dict) -> bytes:
+    report = sanitize_than_so_obj(report)
     pdf = ThanSoPDF(format="A4")
     pdf.alias_nb_pages()
     pdf.set_auto_page_break(auto=True, margin=16)
@@ -93,6 +95,7 @@ def _generate_compatibility_pdf_fpdf(report: dict) -> bytes:
     overall = report.get("overall") or {}
     _p(pdf, "Báo cáo tương hợp Thần Số Pythagoras", size=16, bold=True, align="C")
     _p(pdf, f"{a.get('name')} × {b.get('name')}", size=11, align="C")
+    _p(pdf, f"loại: {format_relationship_type_vi(report.get('relationship_type'))}", size=9, align="C")
     pdf.ln(2)
     _p(pdf, report.get("paradigm_note", ""), size=9)
     _p(pdf, f"Tổng hợp: {overall.get('percent')}/100 — {overall.get('label_vi')}", size=12, bold=True)
@@ -117,6 +120,7 @@ def _generate_compatibility_pdf_fpdf(report: dict) -> bytes:
 
 def _generate_than_so_pdf_fpdf(chart: dict) -> bytes:
     """Fallback fpdf2 — lá số đầy đủ + luận READ/GAP/IMPROVE."""
+    chart = sanitize_than_so_obj(chart)
     pdf = ThanSoPDF(format="A4")
     pdf.alias_nb_pages()
     pdf.set_auto_page_break(auto=True, margin=16)
@@ -185,9 +189,9 @@ def _generate_than_so_pdf_fpdf(chart: dict) -> bytes:
     if ext.get("cornerstone") or ext.get("capstone"):
         _p(
             pdf,
-            f"Cornerstone {ext.get('cornerstone', {}).get('letter', '—')} · "
-            f"Capstone {ext.get('capstone', {}).get('letter', '—')} · "
-            f"First Vowel {ext.get('first_vowel', {}).get('letter', '—')}",
+            f"Chữ đầu {ext.get('cornerstone', {}).get('letter', '—')} · "
+            f"Chữ cuối {ext.get('capstone', {}).get('letter', '—')} · "
+            f"Nguyên âm đầu {ext.get('first_vowel', {}).get('letter', '—')}",
             size=10,
         )
     planes = (ext.get("planes_of_expression") or {}).get("planes") or {}
@@ -208,8 +212,8 @@ def _generate_than_so_pdf_fpdf(chart: dict) -> bytes:
     )
     _p(
         pdf,
-        f"Essence tuổi {cy['age']}: {cy['essence']['value']} · "
-        f"Duality {cy['duality']['essence']}×{cy['duality']['personal_year']}",
+        f"Nhịp năm tuổi {cy['age']}: {cy['essence']['value']} · "
+        f"Song hành {cy['duality']['essence']}×{cy['duality']['personal_year']}",
         size=10,
     )
     for p in cy["pinnacles"]:
@@ -282,14 +286,14 @@ def _generate_than_so_pdf_fpdf(chart: dict) -> bytes:
                 _p(pdf, f"• {act}", size=8)
 
     pdf.ln(3)
-    _p(pdf, "VII. Transit / Essence (9 tuổi tới)", size=12, bold=True)
+    _p(pdf, "VII. Hành trình chữ cái (9 tuổi tới)", size=12, bold=True)
     for row in (cy.get("transit_timeline") or [])[:9]:
         _p(
             pdf,
             f"Tuổi {row['age']}: P={row['physical'] and row['physical'].get('letter')} "
             f"M={row['mental'] and row['mental'].get('letter')} "
             f"S={row['spiritual'] and row['spiritual'].get('letter')} "
-            f"→ Essence {row['essence']}",
+            f"→ Nhịp năm {row['essence']}",
             size=9,
         )
 
@@ -301,7 +305,7 @@ def _generate_than_so_pdf_fpdf(chart: dict) -> bytes:
         da = audit.get("decoz_method_a") or {}
         _p(
             pdf,
-            f"Decoz A: {da.get('value')} · Rút gọn: "
+            f"Cách chuẩn A: {da.get('value')} · Rút gọn: "
             f"{(audit.get('shortcut_digit_string') or {}).get('value')} / "
             f"{(audit.get('shortcut_unit_sum') or {}).get('value')}",
             size=9,
@@ -315,14 +319,14 @@ def _generate_than_so_pdf_fpdf(chart: dict) -> bytes:
             flat = expr_audit.get("flat_full_name_shortcut") or {}
             _p(
                 pdf,
-                f"Decoz từng phần: {de.get('value')} · Rút gọn phẳng: {flat.get('value')}",
+                f"Cộng từng phần: {de.get('value')} · Rút gọn phẳng: {flat.get('value')}",
                 size=9,
             )
             for pt in de.get("parts") or []:
                 kd = f" (nợ {pt['karmic_debt']})" if pt.get("karmic_debt") else ""
                 _p(pdf, f"  {pt.get('part')}: {pt.get('raw')} → {pt.get('reduced')}{kd}", size=8)
             if expr_audit.get("diverged") or expr_audit.get("master_hidden_by_flat"):
-                _p(pdf, "Rút gọn phẳng bị lệch hoặc ẩn số chính — giữ cách cộng từng phần theo Decoz.", size=8)
+                _p(pdf, "Rút gọn phẳng bị lệch hoặc ẩn số chính — giữ cách cộng từng phần theo chuẩn.", size=8)
 
     letters = chart.get("core", {}).get("breakdown") or []
     if letters:
@@ -335,7 +339,7 @@ def _generate_than_so_pdf_fpdf(chart: dict) -> bytes:
     pdf.set_text_color(100, 100, 100)
     _p(
         pdf,
-        f"Phương pháp Decoz · phiên bản {chart.get('schema_version')} · "
+        f"Phương pháp Pythagoras chuẩn · "
         f"xuất ngày {datetime.now().strftime('%Y-%m-%d %H:%M')}",
         size=8,
     )
