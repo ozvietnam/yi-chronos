@@ -10,24 +10,18 @@ function rgb(hex) {
   const clean = hex.replace("#", "");
   return [0, 2, 4].map((i) => parseInt(clean.slice(i, i + 2), 16));
 }
-function blend(fgHex, alpha, bgHex) {
-  const [fr, fg, fb] = rgb(fgHex);
-  const [br, bg, bb] = rgb(bgHex);
-  return `#${[
-    Math.round(fr * alpha + br * (1 - alpha)),
-    Math.round(fg * alpha + bg * (1 - alpha)),
-    Math.round(fb * alpha + bb * (1 - alpha)),
-  ].map((x) => x.toString(16).padStart(2, "0")).join("")}`;
+function blendRgb(fgRgb, alpha, bgRgb) {
+  return [0, 1, 2].map((i) => fgRgb[i] * alpha + bgRgb[i] * (1 - alpha));
 }
-function relLum(hex) {
-  const [r, g, b] = rgb(hex).map((c) => {
+function relLumRgb([r, g, b]) {
+  const [rl, gl, bl] = [r, g, b].map((c) => {
     const x = c / 255;
     return x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4;
   });
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  return 0.2126 * rl + 0.7152 * gl + 0.0722 * bl;
 }
-function cr(a, b) {
-  const [l1, l2] = [relLum(a), relLum(b)].sort((x, y) => y - x);
+function crRgb(a, b) {
+  const [l1, l2] = [relLumRgb(a), relLumRgb(b)].sort((x, y) => y - x);
   return (l1 + 0.05) / (l2 + 0.05);
 }
 function themeBlock(css, selector) {
@@ -41,25 +35,46 @@ function cssHex(blk, name) {
 function cssRgba(blk, name) {
   const m = blk.match(new RegExp(`(?<![\\w-])${name}:\\s*rgba\\((\\d+),\\s*(\\d+),\\s*(\\d+),\\s*([0-9.]+)\\)`));
   if (!m) return null;
-  const hex = `#${[m[1], m[2], m[3]].map((x) => Number(x).toString(16).padStart(2, "0")).join("")}`;
-  return { hex, alpha: Number(m[4]) };
+  return { rgb: [Number(m[1]), Number(m[2]), Number(m[3])], alpha: Number(m[4]) };
 }
 
-describe("LaSoFullChart.vue Tuần Không (.tuan-row / .tuan-marker) WCAG AA >= 4.5:1", () => {
-  it("dùng --read-vermilion-text thay --hanh-hoa trên cả 3 cảnh đọc", () => {
+describe("LaSoFullChart.vue Tuần/Triệt & .is-highlight WCAG AA >= 4.5:1", () => {
+  it("dùng nền đặc cho .is-highlight và 2 badge .triet-marker/.tuan-marker, z-index: 1 phủ trên pseudo-element chéo", () => {
     const src = read("LaSoFullChart.vue");
     expect(src).toContain(".meta-row.tuan-row { color: var(--read-vermilion-text); }");
-    expect(src).toMatch(/\.tuan-marker\s*\{[^}]*color:\s*var\(--read-vermilion-text\);/);
+    expect(src).toMatch(
+      /\.cung-cell\.is-highlight\s*\{[^}]*background:\s*linear-gradient\(var\(--read-note-bg\),\s*var\(--read-note-bg\)\),\s*var\(--read-surface\);/,
+    );
+    expect(src).toMatch(
+      /\.triet-marker\s*\{[^}]*background:\s*linear-gradient\(var\(--read-vermilion-soft\),\s*var\(--read-vermilion-soft\)\),\s*var\(--read-surface\);[^}]*color:\s*var\(--read-vermilion-text\);/,
+    );
+    expect(src).toMatch(
+      /\.tuan-marker\s*\{[^}]*background:\s*linear-gradient\(var\(--read-cite-bg\),\s*var\(--read-cite-bg\)\),\s*var\(--read-surface\);[^}]*color:\s*var\(--read-vermilion-text\);/,
+    );
+    expect(src).toMatch(/\.triet-marker,\s*\.tuan-marker\s*\{[^}]*z-index:\s*1;/);
+    expect(src).toMatch(/\.cung-header\s*\{[^}]*position:\s*relative;[^}]*z-index:\s*1;/);
+    expect(src).toMatch(/\.cung-stars\s*\{[^}]*position:\s*relative;[^}]*z-index:\s*1;/);
+    expect(src.match(/\.cung-cell\.is-triet::after\s*\{[^}]*\}/)?.[0] || "").not.toMatch(/z-index\s*:/);
+    expect(src.match(/\.cung-cell\.is-tuan::before\s*\{[^}]*\}/)?.[0] || "").not.toMatch(/z-index\s*:/);
+
     const css = read("../styles/main.css");
     for (const sel of [":root", '[data-reading="dark"]', '[data-reading="paper"]']) {
       const blk = themeBlock(css, sel);
-      const surf = cssHex(blk, "--read-surface");
-      const ov = cssRgba(blk, "--read-overlay-subtle");
+      const surf = rgb(cssHex(blk, "--read-surface"));
+      const elev = rgb(cssHex(blk, "--read-surface-elevated"));
+      const noteBg = cssRgba(blk, "--read-note-bg");
       const ci = cssRgba(blk, "--read-cite-bg");
-      const vTxt = cssHex(blk, "--read-vermilion-text");
-      expect(cr(vTxt, surf), `${sel} .tuan-row`).toBeGreaterThanOrEqual(4.5);
-      expect(cr(vTxt, blend(ci.hex, ci.alpha, surf)), `${sel} .tuan-marker surf`).toBeGreaterThanOrEqual(4.5);
-      expect(cr(vTxt, blend(ci.hex, ci.alpha, blend(ov.hex, ov.alpha, surf))), `${sel} .tuan-marker ov_ci`).toBeGreaterThanOrEqual(4.5);
+      const ve = cssRgba(blk, "--read-vermilion-soft");
+      const vTxt = rgb(cssHex(blk, "--read-vermilion-text"));
+      const heading = rgb(cssHex(blk, "--read-heading"));
+      const hlSurf = blendRgb(noteBg.rgb, noteBg.alpha, surf);
+      // Badge nền đặc chặn dải chéo .is-triet::after / .is-tuan::before ở mọi trạng thái.
+      const tuanBadgeBg = blendRgb(ci.rgb, ci.alpha, surf);
+      const trietBadgeBg = blendRgb(ve.rgb, ve.alpha, surf);
+      expect(crRgb(vTxt, elev), `${sel} .tuan-row (.meta-center)`).toBeGreaterThanOrEqual(4.5);
+      expect(crRgb(vTxt, tuanBadgeBg), `${sel} .tuan-marker opaque`).toBeGreaterThanOrEqual(4.5);
+      expect(crRgb(vTxt, trietBadgeBg), `${sel} .triet-marker opaque`).toBeGreaterThanOrEqual(4.5);
+      expect(crRgb(heading, hlSurf), `${sel} .star.primary on .is-highlight`).toBeGreaterThanOrEqual(4.5);
     }
   });
 });

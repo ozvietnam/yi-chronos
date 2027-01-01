@@ -261,12 +261,14 @@ const meta = computed(() => ({
   pointer-events: none;
 }
 .cung-cell.is-highlight {
-  background: var(--read-note-bg);
+  background: linear-gradient(var(--read-note-bg), var(--read-note-bg)), var(--read-surface);
   border: 1.5px solid var(--read-jade);
   box-shadow: 0 0 0 1px var(--read-border-strong);
 }
 
 .cung-header {
+  position: relative;
+  z-index: 1;
   display: flex;
   justify-content: space-between;
   align-items: baseline;
@@ -286,6 +288,8 @@ const meta = computed(() => ({
 }
 
 .cung-stars {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -340,6 +344,7 @@ const meta = computed(() => ({
 
 .triet-marker, .tuan-marker {
   position: absolute;
+  z-index: 1;
   bottom: 4px;
   right: 4px;
   font-size: 0.74em;
@@ -348,11 +353,11 @@ const meta = computed(() => ({
   border-radius: 2px;
 }
 .triet-marker {
-  background: var(--read-vermilion-soft);
+  background: linear-gradient(var(--read-vermilion-soft), var(--read-vermilion-soft)), var(--read-surface);
   color: var(--read-vermilion-text);
 }
 .tuan-marker {
-  background: var(--read-cite-bg);
+  background: linear-gradient(var(--read-cite-bg), var(--read-cite-bg)), var(--read-surface);
   color: var(--read-vermilion-text);
   bottom: 22px;
 }
