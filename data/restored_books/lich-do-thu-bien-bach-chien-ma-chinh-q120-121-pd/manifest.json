@@ -1,0 +1,25 @@
+{
+  "book_id": "lich-do-thu-bien-bach-chien-ma-chinh-q120-121-pd",
+  "title_vi": "Đồ Thư Biên Quyển 120–121 (Bách Chiến Kỳ Pháp Trọn 100 Chiến Thế, Chiến Pháp Tổng Luận & Lịch Đại Mã Chính – Trà Mã Khảo)",
+  "title_orig": "Do Thu Bien Quyen 120-121 (Bach Chien Ky Phap Tron 100 Chien The, Chien Phap Tong Luan & Lich Dai Ma Chinh - Tra Ma Khao)",
+  "author": "Chương Hoàng",
+  "author_vi": "Chương Hoàng (Minh) biên soạn · Khâm Định Tứ Khố Toàn Thư",
+  "era_vi": "Minh (Đồ Thư Biên · Tử Bộ Loại Thư Loại)",
+  "school": "phong_thuy",
+  "subject_id": "lich_phong_thuy",
+  "source_edition": "Đồ Thư Biên (Khâm Định Tứ Khố Toàn Thư · Quyển 120–121 · Tử Bộ Loại Thư Loại)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Đồ Thư Biên Quyển 120–121 của Chương Hoàng trên bản Khâm Định Tứ Khố Toàn Thư: gộp chung đạt 39.657 ký tự sạch trên 242 dòng với 38.640 chữ Hán (38.450 thông dụng, 183 A, 7 B), 125 chú thích kẹp lịch sử (104 ở Q.120 và 21 ở Q.121), 60 lượt thẻ bản khắc chính qua 22 mã (gồm 3 húy tự triều Thanh 2959×2 và 3180×1 cùng 57 dị thể) cùng 3 lượt thẻ bổ sung (296 Đổng, 823 Dạng, 398 Đôi), 4 chỗ khuyết chữ thật đều tại Q.120 và 0 ký tự vùng riêng. Quyển 120 (31.500 ký tự / 197 dòng / 30.661 Hán) tổng hợp trọn 100 chiến thế Bách Chiến Kỳ Pháp với trận Đại Nghi Hàn Thế Trung, Thuận Xương Lưu Kỹ, Động Đình Nhạc Phi diệt Dương Yêu 8 ngày và Chiến Pháp Tổng Luận đúc kết 16 mưu lược Kỳ Chính. Quyển 121 (8.156 ký tự / 45 dòng / 7.979 Hán) trình bày Mã Chính Tổng Tự, 12 Nhàn Chu Lễ, Đường 70 vạn chiến mã Trương Vạn Tuế, Thái Bộc Tự nhà Minh, 3 Trà Mã Ty Thao – Hà – Tây Ninh và Bảo Mã Thuyết theo Thuế Lương. Tủ sách Lịch Pháp & Phong Thủy.",
+  "bytes_utf8": 34617
+}
