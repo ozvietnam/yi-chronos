@@ -1400,7 +1400,7 @@ const doiGio1943Note = computed(() => {
       <div class="halac-quai-pair">
         <article class="halac-quai" data-which="tien">
           <header>
-            <h5>Tiên thiên quái (先天卦)</h5>
+            <h5>Tiên thiên quái</h5>
             <small>ứng với tiền vận (sáu đại vận đầu)</small>
           </header>
           <div class="halac-quai-body" @click="openHexagram(haLacData.tien_thien_quai.king_wen_index)" title="Mở chi tiết quẻ">
@@ -1418,7 +1418,7 @@ const doiGio1943Note = computed(() => {
 
         <article class="halac-quai" data-which="hau">
           <header>
-            <h5>Hậu thiên quái (後天卦)</h5>
+            <h5>Hậu thiên quái</h5>
             <small>ứng với hậu vận (sáu đại vận sau)</small>
           </header>
           <div class="halac-quai-body" @click="openHexagram(haLacData.hau_thien_quai.king_wen_index)" title="Mở chi tiết quẻ">
