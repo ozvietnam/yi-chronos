@@ -104,3 +104,40 @@ def test_khong_ro_ban_quyen_slug_quote_markdown_va_jargon():
     assert "Vũ Tài Lục" not in cleaned_ts["nguon"]
     cleaned_ts["hoi_sat"].append("MUTATED")
     assert "MUTATED" not in orig_ts["hoi_sat"]
+
+
+def test_cau_noi_gan_cap_hinh_tuong_kep_ngu_hanh():
+    """Hai mắt, đồng thuận và trung vận đều gắn Cặp Hình Tượng Kép đời thường 2027."""
+    req_keys = ("element", "label_vi", "plain_role", "tuong_thien_nhien", "tuong_doi_song_hien_dai")
+    tv = _R["hai_mat"]["tu_vi_CAI_GI"]
+    bt = _R["hai_mat"]["bat_tu_KHI_NAO"]
+    dt = _R["dong_thuan_tang"]
+
+    for entry in (
+        tv["hanh_tang_plain"],
+        bt["the_trang"]["plain_dual"],
+        dt["tang_tu_vi_plain"],
+        dt["tang_bat_tu_plain"],
+    ):
+        assert isinstance(entry, dict)
+        for k in req_keys:
+            assert entry.get(k), f"Thiếu {k} trong {entry}"
+
+    assert tv["hanh_tang_plain"]["element"] == "thủy"
+    assert bt["the_trang"]["plain_dual"]["element"] == "thủy"
+    assert dt["tang_tu_vi_plain"] == tv["hanh_tang_plain"]
+    assert dt["tang_bat_tu_plain"] == bt["the_trang"]["plain_dual"]
+
+    khi = bt.get("khi_nam") or {}
+    if khi.get("trung_van"):
+        assert isinstance(khi.get("trung_van_plain"), dict)
+        for k in req_keys:
+            assert khi["trung_van_plain"].get(k)
+
+    for w in bt.get("tang_thua_thieu") or []:
+        assert isinstance(w.get("plain_dual"), dict)
+        assert w["plain_dual"].get("tuong_doi_song_hien_dai")
+
+    assert bridge._safe_hanh_plain(None) is None
+    assert bridge._safe_hanh_plain("") is None
+    assert bridge._safe_hanh_plain("không-tồn-tại") is None
