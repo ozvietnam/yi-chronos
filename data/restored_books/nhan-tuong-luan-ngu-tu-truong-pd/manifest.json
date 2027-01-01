@@ -1,0 +1,21 @@
+{
+  "book_id": "nhan-tuong-luan-ngu-tu-truong-pd",
+  "title_vi": "Luận Ngữ · Tử Trương (Ba Sắc Thái & Sửa Lỗi)",
+  "title_orig": "論語 · 子張第十九",
+  "author": "Môn đệ Khổng Tử (Tử Trương · Song ngữ Hán–Việt)",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "zh",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-luan-ngu-tu-truong-v1.0.pdf",
+  "sources_http_200": [
+    "https://zh.wikisource.org/w/index.php?title=論語/子張第十九&oldid=1075051"
+  ],
+  "monograph_count": 6,
+  "total_pages": 8,
+  "pdf_pages": 8,
+  "pdf_bytes": 376368,
+  "chars": 4976
+}
