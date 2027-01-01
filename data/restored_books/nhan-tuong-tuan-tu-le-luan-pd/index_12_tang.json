@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-tuan-tu-le-luan-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Tuân Tử · Lễ Luận Thiên về ranh giới hài hòa, chăm sóc ngũ quan, phép lịch sự xứng tình, nhất quán trước sau và chuẩn mực khách quan.",
+  "monographs": [
+    {
+      "slug": "xll-01-chung-muc-va-ranh-gioi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Nhu cầu thiếu chừng mực dễ sinh tranh giành; biết đặt ranh giới mới hết rối loạn",
+      "title_zh": "禮論篇 · 度量分界",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=荀子/禮論篇&oldid=1392640",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "人生而有欲，欲而不得，則不能無求。求而無度量分界，則不能不爭；爭則亂，亂則窮。",
+      "summary_vi": "Một cái nhìn thực tế và bao dung về bản tính người: mong muốn vốn tự nhiên, chỉ khi thiếu ranh giới và nhịp điệu thì căng thẳng mới tích tụ làm gương mặt và giọng nói trở nên gấp gáp, gay gắt.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Tuân Tử · Lễ Luận Thiên, zh.wikisource.org). Chỉ dùng để hiểu vai trò của chừng mực, nuôi dưỡng giác quan hài hòa, sự nhất quán từ đầu tới cuối, cách đặt thước đo rõ ràng để tránh thiên kiến và sự tôn trọng hợp tình trong giao tiếp — không thay thế chẩn đoán y khoa hay đoán mệnh. Không cổ súy dập tắt mọi mong cầu chính đáng; trọng tâm là sự hài hòa.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Tuân Huống · zh.wikisource.org, revid=1392640)",
+        "authors_vi": "Tuân Tử · Lễ Luận Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Nhu cầu không có giới hạn và chừng mực thì dễ sinh tranh giành rối loạn; lễ nghĩa ra đời để nuôi dưỡng hài hòa nhu cầu và nguồn lực; ăn uống, hương thơm, ánh sáng, âm thanh điều độ đều là cách nuôi dưỡng thân tâm; văn vẻ và quy củ tốt là để chăm sóc cảm xúc đúng mực; khởi đầu kính cẩn và giữ vẹn đến cuối mới là sự nhất quán đáng tin; có dây mực và cân thước rõ ràng thì khó bị đánh lừa bởi lời giả tạo.",
+        "polemical_target_vi": "Chiều theo cảm xúc bốc đồng không giới hạn, đặt nặng hình thức hào nhoáng rỗng ruột, đánh giá người khác thiếu thước đo rõ ràng và khởi đầu hăng hái nhưng bỏ dở giữa chừng."
+      }
+    },
+    {
+      "slug": "xll-02-nuoi-duong-hai-hoa",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Quy củ sinh ra để nuôi dưỡng nhu cầu lành mạnh và cân bằng với khả năng thực tế",
+      "title_zh": "禮論篇 · 兩者相持而長",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=荀子/禮論篇&oldid=1392640",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "故制禮義以分之，以養人之欲，給人之求。使欲必不窮於物，物必不屈於欲。兩者相持而長，是禮之所起也。",
+      "summary_vi": "Cách nhìn rất mới về nề nếp: kỷ luật ngủ nghỉ, làm việc hay giao tiếp không phải để gò bó con người, mà để nuôi dưỡng năng lượng bền lâu không vắt kiệt cơ thể lẫn tâm trí.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Tuân Tử · Lễ Luận Thiên, zh.wikisource.org). Chỉ dùng để hiểu vai trò của chừng mực, nuôi dưỡng giác quan hài hòa, sự nhất quán từ đầu tới cuối, cách đặt thước đo rõ ràng để tránh thiên kiến và sự tôn trọng hợp tình trong giao tiếp — không thay thế chẩn đoán y khoa hay đoán mệnh. Nhắc tự cân đối nhịp sống cá nhân, không áp một khuôn duy nhất cho mọi người.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Tuân Huống · zh.wikisource.org, revid=1392640)",
+        "authors_vi": "Tuân Tử · Lễ Luận Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Nhu cầu không có giới hạn và chừng mực thì dễ sinh tranh giành rối loạn; lễ nghĩa ra đời để nuôi dưỡng hài hòa nhu cầu và nguồn lực; ăn uống, hương thơm, ánh sáng, âm thanh điều độ đều là cách nuôi dưỡng thân tâm; văn vẻ và quy củ tốt là để chăm sóc cảm xúc đúng mực; khởi đầu kính cẩn và giữ vẹn đến cuối mới là sự nhất quán đáng tin; có dây mực và cân thước rõ ràng thì khó bị đánh lừa bởi lời giả tạo.",
+        "polemical_target_vi": "Chiều theo cảm xúc bốc đồng không giới hạn, đặt nặng hình thức hào nhoáng rỗng ruột, đánh giá người khác thiếu thước đo rõ ràng và khởi đầu hăng hái nhưng bỏ dở giữa chừng."
+      }
+    },
+    {
+      "slug": "xll-03-cham-soc-giac-quan",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Ăn thanh, hương dịu, cảnh sáng và âm êm — nề nếp đúng là nuôi dưỡng cả năm giác quan",
+      "title_zh": "禮論篇 · 禮者養也",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=荀子/禮論篇&oldid=1392640",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "故禮者養也。芻豢稻梁，五味調香，所以養口也；椒蘭芬苾，所以養鼻也；雕琢刻鏤，黼黻文章，所以養目也；鐘鼓管磬，琴瑟竽笙，所以養耳也；",
+      "summary_vi": "Tuân Tử hiểu sâu mối liên hệ giữa môi trường và thần thái: ánh sáng dễ chịu, bữa ăn điều độ và âm thanh êm dịu nuôi lại khí sắc từ gốc rất thiết thực mà không cần bất cứ lý thuyết huyền bí nào.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Tuân Tử · Lễ Luận Thiên, zh.wikisource.org). Chỉ dùng để hiểu vai trò của chừng mực, nuôi dưỡng giác quan hài hòa, sự nhất quán từ đầu tới cuối, cách đặt thước đo rõ ràng để tránh thiên kiến và sự tôn trọng hợp tình trong giao tiếp — không thay thế chẩn đoán y khoa hay đoán mệnh. Chỉ mang nghĩa chăm sóc nếp sống lành mạnh, không đòi hỏi xa hoa tốn kém.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Tuân Huống · zh.wikisource.org, revid=1392640)",
+        "authors_vi": "Tuân Tử · Lễ Luận Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Nhu cầu không có giới hạn và chừng mực thì dễ sinh tranh giành rối loạn; lễ nghĩa ra đời để nuôi dưỡng hài hòa nhu cầu và nguồn lực; ăn uống, hương thơm, ánh sáng, âm thanh điều độ đều là cách nuôi dưỡng thân tâm; văn vẻ và quy củ tốt là để chăm sóc cảm xúc đúng mực; khởi đầu kính cẩn và giữ vẹn đến cuối mới là sự nhất quán đáng tin; có dây mực và cân thước rõ ràng thì khó bị đánh lừa bởi lời giả tạo.",
+        "polemical_target_vi": "Chiều theo cảm xúc bốc đồng không giới hạn, đặt nặng hình thức hào nhoáng rỗng ruột, đánh giá người khác thiếu thước đo rõ ràng và khởi đầu hăng hái nhưng bỏ dở giữa chừng."
+      }
+    },
+    {
+      "slug": "xll-04-dung-cam-xuc-lap-nghi-thuc",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Dựa trên tình cảm thật mà lập phép lịch sự — không phải giả tạo bên ngoài",
+      "title_zh": "禮論篇 · 稱情而立文",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=荀子/禮論篇&oldid=1392640",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "稱情而立文，因以飾群",
+      "summary_vi": "Đồng điệu trực tiếp với Gabriel Tarde (#204): nghi thức đẹp nhất luôn bắt nguồn từ thiện ý bên trong đi ra ngoài, chứ không phải lớp mặt nạ bắt chước gượng gạo.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Tuân Tử · Lễ Luận Thiên, zh.wikisource.org). Chỉ dùng để hiểu vai trò của chừng mực, nuôi dưỡng giác quan hài hòa, sự nhất quán từ đầu tới cuối, cách đặt thước đo rõ ràng để tránh thiên kiến và sự tôn trọng hợp tình trong giao tiếp — không thay thế chẩn đoán y khoa hay đoán mệnh. Cấm coi sự vụng về hình thức là thiếu tôn trọng hay thiếu chân thành.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Tuân Huống · zh.wikisource.org, revid=1392640)",
+        "authors_vi": "Tuân Tử · Lễ Luận Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Nhu cầu không có giới hạn và chừng mực thì dễ sinh tranh giành rối loạn; lễ nghĩa ra đời để nuôi dưỡng hài hòa nhu cầu và nguồn lực; ăn uống, hương thơm, ánh sáng, âm thanh điều độ đều là cách nuôi dưỡng thân tâm; văn vẻ và quy củ tốt là để chăm sóc cảm xúc đúng mực; khởi đầu kính cẩn và giữ vẹn đến cuối mới là sự nhất quán đáng tin; có dây mực và cân thước rõ ràng thì khó bị đánh lừa bởi lời giả tạo.",
+        "polemical_target_vi": "Chiều theo cảm xúc bốc đồng không giới hạn, đặt nặng hình thức hào nhoáng rỗng ruột, đánh giá người khác thiếu thước đo rõ ràng và khởi đầu hăng hái nhưng bỏ dở giữa chừng."
+      }
+    },
+    {
+      "slug": "xll-05-nhat-quan-tu-dau-toi-cuoi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Kính trọng từ đầu, giữ trọn đến cuối — sự nhất quán tạo nên uy tín lâu dài",
+      "title_zh": "禮論篇 · 敬始而慎終",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=荀子/禮論篇&oldid=1392640",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "故君子敬始而慎終，終始如一，是君子之道，禮義之文也。",
+      "summary_vi": "Khi chào hỏi niềm nở lúc gặp lần đầu và vẫn tôn trọng nhẹ nhàng khi việc đã xong, ấn tượng đáng tin hằn sâu vào lòng người hơn mọi kỹ thuật trình diễn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Tuân Tử · Lễ Luận Thiên, zh.wikisource.org). Chỉ dùng để hiểu vai trò của chừng mực, nuôi dưỡng giác quan hài hòa, sự nhất quán từ đầu tới cuối, cách đặt thước đo rõ ràng để tránh thiên kiến và sự tôn trọng hợp tình trong giao tiếp — không thay thế chẩn đoán y khoa hay đoán mệnh. Đánh giá con người cần thời gian đủ dài, không vội khen–chê qua lần đầu.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Tuân Huống · zh.wikisource.org, revid=1392640)",
+        "authors_vi": "Tuân Tử · Lễ Luận Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Nhu cầu không có giới hạn và chừng mực thì dễ sinh tranh giành rối loạn; lễ nghĩa ra đời để nuôi dưỡng hài hòa nhu cầu và nguồn lực; ăn uống, hương thơm, ánh sáng, âm thanh điều độ đều là cách nuôi dưỡng thân tâm; văn vẻ và quy củ tốt là để chăm sóc cảm xúc đúng mực; khởi đầu kính cẩn và giữ vẹn đến cuối mới là sự nhất quán đáng tin; có dây mực và cân thước rõ ràng thì khó bị đánh lừa bởi lời giả tạo.",
+        "polemical_target_vi": "Chiều theo cảm xúc bốc đồng không giới hạn, đặt nặng hình thức hào nhoáng rỗng ruột, đánh giá người khác thiếu thước đo rõ ràng và khởi đầu hăng hái nhưng bỏ dở giữa chừng."
+      }
+    },
+    {
+      "slug": "xll-06-thuoc-do-chong-thien-kien",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Dây mực giăng ra thì không lừa được cong–thẳng; người giữ chuẩn mực khó bị đánh lừa bởi hào nhoáng giả",
+      "title_zh": "禮論篇 · 繩墨衡規矩",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=荀子/禮論篇&oldid=1392640",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "故繩墨誠陳矣，則不可欺以曲直；衡誠縣矣，則不可欺以輕重；規矩誠設矣，則不可欺以方圓；君子審於禮，則不可欺以詐偽。",
+      "summary_vi": "Dụng cụ đo minh bạch xóa bỏ suy đoán cảm tính: khi xem xét thái độ hay đánh giá một tình huống, bám vào dữ kiện lặp lại qua thời gian sẽ bảo vệ ta trước mọi phô diễn màu mè.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Tuân Tử · Lễ Luận Thiên, zh.wikisource.org). Chỉ dùng để hiểu vai trò của chừng mực, nuôi dưỡng giác quan hài hòa, sự nhất quán từ đầu tới cuối, cách đặt thước đo rõ ràng để tránh thiên kiến và sự tôn trọng hợp tình trong giao tiếp — không thay thế chẩn đoán y khoa hay đoán mệnh. Không dùng quy chụp ác ý; tiêu chuẩn rõ ràng là để công bằng cho tất cả.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Tuân Huống · zh.wikisource.org, revid=1392640)",
+        "authors_vi": "Tuân Tử · Lễ Luận Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Nhu cầu không có giới hạn và chừng mực thì dễ sinh tranh giành rối loạn; lễ nghĩa ra đời để nuôi dưỡng hài hòa nhu cầu và nguồn lực; ăn uống, hương thơm, ánh sáng, âm thanh điều độ đều là cách nuôi dưỡng thân tâm; văn vẻ và quy củ tốt là để chăm sóc cảm xúc đúng mực; khởi đầu kính cẩn và giữ vẹn đến cuối mới là sự nhất quán đáng tin; có dây mực và cân thước rõ ràng thì khó bị đánh lừa bởi lời giả tạo.",
+        "polemical_target_vi": "Chiều theo cảm xúc bốc đồng không giới hạn, đặt nặng hình thức hào nhoáng rỗng ruột, đánh giá người khác thiếu thước đo rõ ràng và khởi đầu hăng hái nhưng bỏ dở giữa chừng."
+      }
+    }
+  ]
+}

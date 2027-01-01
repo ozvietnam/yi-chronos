@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-tarde-1903-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Gabriel Tarde · The Laws of Imitation (1903) về lan tỏa cảm xúc từ trong ra ngoài, trí nhớ cơ–thần kinh và độ bền của nề nếp.",
+  "monographs": [
+    {
+      "slug": "td-01-xa-hoi-la-hoc-hoi-lan-nhau",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Xã hội là sự học hỏi lẫn nhau — muốn hiểu nó phải hiểu tâm lý con người",
+      "title_zh": "The Laws of Imitation · Society as Imitation",
+      "primary_source_url": "https://archive.org/details/lawsofimitation00tard",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "What is society? I have answered: Society is imitation. We have still to ask: What is imitation? Here the sociologist should yield to the psychologist.",
+      "summary_vi": "Một lời khiêm tốn hiếm gặp của nhà xã hội học: mọi trào lưu cử chỉ, cách nói hay dáng ngồi của một tập thể đều bắt đầu từ cơ chế tâm lý giản dị trong từng cá nhân biết quan sát và học hỏi nhau.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu xã hội–tâm lý học phạm vi công cộng (Gabriel Tarde, New York: Henry Holt, 1903; bản Pháp gốc 1890/1895, Internet Archive). Chỉ dùng để hiểu quy luật bắt chước đi từ bên trong ra bên ngoài, vai trò của cử chỉ nhỏ trong lây lan cảm xúc, bản chất trí nhớ cơ–thần kinh của thói quen và độ bền của tập tục so với mốt nhất thời — không thay thế chẩn đoán y khoa hay đoán mệnh. Phân biệt học hỏi chọn lọc có tư duy với bắt chước mù quáng theo đám đông.",
+      "author_context": {
+        "era_vi": "Ấn bản New York: Henry Holt and Company, tháng 9/1903 (bản Pháp 1890/1895; Internet Archive)",
+        "authors_vi": "Gabriel Tarde (1903 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Xã hội vận hành bằng sự lan truyền và học hỏi lẫn nhau, và cơ chế đó cần được hiểu từ tâm lý con người; trái với vẻ ngoài thoạt nhìn, sự bắt chước đi từ bên trong ra bên ngoài; một cử chỉ rất nhỏ cũng đủ truyền đi suy nghĩ và cảm xúc mà nó mang theo; thói quen chính là trí nhớ của cả hệ thần kinh lẫn cơ bắp; về lâu dài, nề nếp quen thuộc bền hơn làn sóng mốt nhất thời; ham muốn và niềm tin là hai đại lượng tâm lý tích lũy dần qua trải nghiệm.",
+        "polemical_target_vi": "Sao chép bề ngoài hào nhoáng mà thiếu nền tảng tinh thần bên trong, xem thường sức lây lan của cử chỉ nhỏ hằng ngày và đánh đổi nề nếp bền vững lấy trào lưu nhất thời."
+      }
+    },
+    {
+      "slug": "td-02-tu-ben-trong-ra-ben-ngoai",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Trái với vẻ ngoài thoạt thấy, sự bắt chước luôn đi từ bên trong ra bên ngoài",
+      "title_zh": "The Laws of Imitation · Inner to Outer",
+      "primary_source_url": "https://archive.org/details/lawsofimitation00tard",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "contrary to what we might infer from certain appearances, proceeds from the inner to the outer man.",
+      "summary_vi": "Khớp đến kinh ngạc với xứng tình nhi lập văn của Tuân Tử (#203) và thứ bậc Tâm → Thần → Khí → Hình: ta chỉ thật sự mang được một phong thái đẹp khi đã thấm nhuần thái độ và sự tôn trọng ở bên trong.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu xã hội–tâm lý học phạm vi công cộng (Gabriel Tarde, New York: Henry Holt, 1903; bản Pháp gốc 1890/1895, Internet Archive). Chỉ dùng để hiểu quy luật bắt chước đi từ bên trong ra bên ngoài, vai trò của cử chỉ nhỏ trong lây lan cảm xúc, bản chất trí nhớ cơ–thần kinh của thói quen và độ bền của tập tục so với mốt nhất thời — không thay thế chẩn đoán y khoa hay đoán mệnh. Không chỉ học dáng đi hay nụ cười hình thức mà bỏ quên sự chân thành bên trong.",
+      "author_context": {
+        "era_vi": "Ấn bản New York: Henry Holt and Company, tháng 9/1903 (bản Pháp 1890/1895; Internet Archive)",
+        "authors_vi": "Gabriel Tarde (1903 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Xã hội vận hành bằng sự lan truyền và học hỏi lẫn nhau, và cơ chế đó cần được hiểu từ tâm lý con người; trái với vẻ ngoài thoạt nhìn, sự bắt chước đi từ bên trong ra bên ngoài; một cử chỉ rất nhỏ cũng đủ truyền đi suy nghĩ và cảm xúc mà nó mang theo; thói quen chính là trí nhớ của cả hệ thần kinh lẫn cơ bắp; về lâu dài, nề nếp quen thuộc bền hơn làn sóng mốt nhất thời; ham muốn và niềm tin là hai đại lượng tâm lý tích lũy dần qua trải nghiệm.",
+        "polemical_target_vi": "Sao chép bề ngoài hào nhoáng mà thiếu nền tảng tinh thần bên trong, xem thường sức lây lan của cử chỉ nhỏ hằng ngày và đánh đổi nề nếp bền vững lấy trào lưu nhất thời."
+      }
+    },
+    {
+      "slug": "td-03-cu-chi-nho-lan-toa-cam-xuc",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Một cử chỉ rất khẽ cũng đủ truyền đi suy nghĩ và cảm xúc mà nó mang theo",
+      "title_zh": "The Laws of Imitation · Contagious Gesture",
+      "primary_source_url": "https://archive.org/details/lawsofimitation00tard",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "He need only act; an almost imperceptible gesture is sufficient. This movement, together with the thought and feeling which it expresses, is immediately reproduced.",
+      "summary_vi": "Trong phòng họp hay bữa cơm gia đình, chỉ một cái buông vai thở dài hay một gật đầu ấm áp cũng âm thầm đổi hẳn bầu không khí xung quanh. Giữ được thần thái điềm đạm là món quà trực tiếp cho người đối diện.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu xã hội–tâm lý học phạm vi công cộng (Gabriel Tarde, New York: Henry Holt, 1903; bản Pháp gốc 1890/1895, Internet Archive). Chỉ dùng để hiểu quy luật bắt chước đi từ bên trong ra bên ngoài, vai trò của cử chỉ nhỏ trong lây lan cảm xúc, bản chất trí nhớ cơ–thần kinh của thói quen và độ bền của tập tục so với mốt nhất thời — không thay thế chẩn đoán y khoa hay đoán mệnh. Không thổi phồng ý nghĩa của cử chỉ lẻ tách khỏi lời nói và bối cảnh.",
+      "author_context": {
+        "era_vi": "Ấn bản New York: Henry Holt and Company, tháng 9/1903 (bản Pháp 1890/1895; Internet Archive)",
+        "authors_vi": "Gabriel Tarde (1903 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Xã hội vận hành bằng sự lan truyền và học hỏi lẫn nhau, và cơ chế đó cần được hiểu từ tâm lý con người; trái với vẻ ngoài thoạt nhìn, sự bắt chước đi từ bên trong ra bên ngoài; một cử chỉ rất nhỏ cũng đủ truyền đi suy nghĩ và cảm xúc mà nó mang theo; thói quen chính là trí nhớ của cả hệ thần kinh lẫn cơ bắp; về lâu dài, nề nếp quen thuộc bền hơn làn sóng mốt nhất thời; ham muốn và niềm tin là hai đại lượng tâm lý tích lũy dần qua trải nghiệm.",
+        "polemical_target_vi": "Sao chép bề ngoài hào nhoáng mà thiếu nền tảng tinh thần bên trong, xem thường sức lây lan của cử chỉ nhỏ hằng ngày và đánh đổi nề nếp bền vững lấy trào lưu nhất thời."
+      }
+    },
+    {
+      "slug": "td-04-thoi-quen-la-tri-nho-co-bap",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Thói quen vừa là trí nhớ của hệ thần kinh vừa là trí nhớ của cơ bắp",
+      "title_zh": "The Laws of Imitation · Nervous & Muscular Memory",
+      "primary_source_url": "https://archive.org/details/lawsofimitation00tard",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "habit is both a nervous and a muscular memory.",
+      "summary_vi": "Chỉ mười từ mà giải thích trọn vẹn vì sao tư thế, hơi thở và giọng nói thay đổi bền vững được: mỗi lần ta thả lỏng vai, đứng ngay ngắn và nói chậm rãi là một lần ghi thêm dấu vết tốt vào cả hệ thần kinh lẫn cơ bắp.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu xã hội–tâm lý học phạm vi công cộng (Gabriel Tarde, New York: Henry Holt, 1903; bản Pháp gốc 1890/1895, Internet Archive). Chỉ dùng để hiểu quy luật bắt chước đi từ bên trong ra bên ngoài, vai trò của cử chỉ nhỏ trong lây lan cảm xúc, bản chất trí nhớ cơ–thần kinh của thói quen và độ bền của tập tục so với mốt nhất thời — không thay thế chẩn đoán y khoa hay đoán mệnh. Khẳng định cơ thể luôn sẵn sàng học thói quen lành mạnh mới theo thời gian.",
+      "author_context": {
+        "era_vi": "Ấn bản New York: Henry Holt and Company, tháng 9/1903 (bản Pháp 1890/1895; Internet Archive)",
+        "authors_vi": "Gabriel Tarde (1903 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Xã hội vận hành bằng sự lan truyền và học hỏi lẫn nhau, và cơ chế đó cần được hiểu từ tâm lý con người; trái với vẻ ngoài thoạt nhìn, sự bắt chước đi từ bên trong ra bên ngoài; một cử chỉ rất nhỏ cũng đủ truyền đi suy nghĩ và cảm xúc mà nó mang theo; thói quen chính là trí nhớ của cả hệ thần kinh lẫn cơ bắp; về lâu dài, nề nếp quen thuộc bền hơn làn sóng mốt nhất thời; ham muốn và niềm tin là hai đại lượng tâm lý tích lũy dần qua trải nghiệm.",
+        "polemical_target_vi": "Sao chép bề ngoài hào nhoáng mà thiếu nền tảng tinh thần bên trong, xem thường sức lây lan của cử chỉ nhỏ hằng ngày và đánh đổi nề nếp bền vững lấy trào lưu nhất thời."
+      }
+    },
+    {
+      "slug": "td-05-nep-quen-ben-hon-mot-nhat-thoi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Về lâu dài, sự bền bỉ của nề nếp quen thuộc luôn thắng làn sóng mốt nhất thời",
+      "title_zh": "The Laws of Imitation · Custom vs Fashion",
+      "primary_source_url": "https://archive.org/details/lawsofimitation00tard",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "the exclusive imitation of custom will have to prevail over the proselyting imitation of fashion.",
+      "summary_vi": "Ngoại hình hay cách ăn mặc theo trào lưu luôn đổi sau vài tháng, nhưng sự điềm tĩnh, giờ giấc điều độ và lời nói đáng tin — đúng tinh thần kính thủy thận chung của Tuân Tử — mới là thứ giữ nguyên sức nặng nhiều năm.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu xã hội–tâm lý học phạm vi công cộng (Gabriel Tarde, New York: Henry Holt, 1903; bản Pháp gốc 1890/1895, Internet Archive). Chỉ dùng để hiểu quy luật bắt chước đi từ bên trong ra bên ngoài, vai trò của cử chỉ nhỏ trong lây lan cảm xúc, bản chất trí nhớ cơ–thần kinh của thói quen và độ bền của tập tục so với mốt nhất thời — không thay thế chẩn đoán y khoa hay đoán mệnh. Không phản đối làm đẹp theo sở thích; chỉ đặt trọng số đúng cho nếp sống gốc.",
+      "author_context": {
+        "era_vi": "Ấn bản New York: Henry Holt and Company, tháng 9/1903 (bản Pháp 1890/1895; Internet Archive)",
+        "authors_vi": "Gabriel Tarde (1903 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Xã hội vận hành bằng sự lan truyền và học hỏi lẫn nhau, và cơ chế đó cần được hiểu từ tâm lý con người; trái với vẻ ngoài thoạt nhìn, sự bắt chước đi từ bên trong ra bên ngoài; một cử chỉ rất nhỏ cũng đủ truyền đi suy nghĩ và cảm xúc mà nó mang theo; thói quen chính là trí nhớ của cả hệ thần kinh lẫn cơ bắp; về lâu dài, nề nếp quen thuộc bền hơn làn sóng mốt nhất thời; ham muốn và niềm tin là hai đại lượng tâm lý tích lũy dần qua trải nghiệm.",
+        "polemical_target_vi": "Sao chép bề ngoài hào nhoáng mà thiếu nền tảng tinh thần bên trong, xem thường sức lây lan của cử chỉ nhỏ hằng ngày và đánh đổi nề nếp bền vững lấy trào lưu nhất thời."
+      }
+    },
+    {
+      "slug": "td-06-mong-muon-va-niem-tin",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Mong muốn và niềm tin là hai động lực tâm lý tích lũy dần qua trải nghiệm",
+      "title_zh": "The Laws of Imitation · Desire and Belief",
+      "primary_source_url": "https://archive.org/details/lawsofimitation00tard",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "gain and add to the two psychological quantities of desire and belief.",
+      "summary_vi": "Lời nhắc nhân bản khép lại cặp #102: thay đổi thói quen không chỉ cần kỹ thuật gồng mình mà cần cả niềm tin mình làm được lẫn mong muốn rõ ràng hướng về sự bình yên lâu dài.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu xã hội–tâm lý học phạm vi công cộng (Gabriel Tarde, New York: Henry Holt, 1903; bản Pháp gốc 1890/1895, Internet Archive). Chỉ dùng để hiểu quy luật bắt chước đi từ bên trong ra bên ngoài, vai trò của cử chỉ nhỏ trong lây lan cảm xúc, bản chất trí nhớ cơ–thần kinh của thói quen và độ bền của tập tục so với mốt nhất thời — không thay thế chẩn đoán y khoa hay đoán mệnh. Xây niềm tin bằng bước nhỏ kiểm chứng được mỗi ngày, không tự ám thị phi thực tế.",
+      "author_context": {
+        "era_vi": "Ấn bản New York: Henry Holt and Company, tháng 9/1903 (bản Pháp 1890/1895; Internet Archive)",
+        "authors_vi": "Gabriel Tarde (1903 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Xã hội vận hành bằng sự lan truyền và học hỏi lẫn nhau, và cơ chế đó cần được hiểu từ tâm lý con người; trái với vẻ ngoài thoạt nhìn, sự bắt chước đi từ bên trong ra bên ngoài; một cử chỉ rất nhỏ cũng đủ truyền đi suy nghĩ và cảm xúc mà nó mang theo; thói quen chính là trí nhớ của cả hệ thần kinh lẫn cơ bắp; về lâu dài, nề nếp quen thuộc bền hơn làn sóng mốt nhất thời; ham muốn và niềm tin là hai đại lượng tâm lý tích lũy dần qua trải nghiệm.",
+        "polemical_target_vi": "Sao chép bề ngoài hào nhoáng mà thiếu nền tảng tinh thần bên trong, xem thường sức lây lan của cử chỉ nhỏ hằng ngày và đánh đổi nề nếp bền vững lấy trào lưu nhất thời."
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "book_id": "nhan-tuong-tarde-1903-pd",
+  "title_vi": "Tarde · Quy Luật Bắt Chước (1903)",
+  "title_orig": "The Laws of Imitation (1903)",
+  "author": "Gabriel Tarde (1903 · Song ngữ Anh–Việt)",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "en",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-tarde-1903-v1.0.pdf",
+  "sources_http_200": [
+    "https://archive.org/details/lawsofimitation00tard"
+  ],
+  "monograph_count": 6,
+  "total_pages": 8,
+  "pdf_pages": 8,
+  "pdf_bytes": 268179,
+  "chars": 5940
+}
