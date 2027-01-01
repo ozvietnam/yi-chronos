@@ -1,4 +1,4 @@
-// Danh mục tường minh 146 ấn phẩm PDF cổ điển công cộng (73 Á Đông · 73 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
+// Danh mục tường minh 148 ấn phẩm PDF cổ điển công cộng (74 Á Đông · 74 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
 export const PDF_CATALOG = [
   {
     "id": "nhan-tuong-linh-khu-ngu-sac-pd",
@@ -875,5 +875,17 @@ export const PDF_CATALOG = [
     "tradition": "tay",
     "title": "Goethe & Eckermann (1883)",
     "sub": "8 tr A5 · Giữ chặt hiện tại, thiên nhiên Á Đông & lắng nghe điềm tĩnh"
+  },
+  {
+    "id": "nhan-tuong-trang-tu-son-moc-pd",
+    "tradition": "dong",
+    "title": "Trang Tử · Sơn Mộc",
+    "sub": "8 tr A5 · Thuyền trống, vẻ mộc mạc tự nhiên & phẩm giá độc lập"
+  },
+  {
+    "id": "nhan-tuong-bergson-1911-pd",
+    "tradition": "tay",
+    "title": "Henri Bergson · Tiếng Cười (1911)",
+    "sub": "8 tr A5 · Mềm mại linh hoạt, căng–đàn hồi & bỏ nhãn dán bề mặt"
   }
 ];

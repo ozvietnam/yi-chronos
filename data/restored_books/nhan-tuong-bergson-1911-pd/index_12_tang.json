@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-bergson-1911-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Henri Bergson · Laughter: An Essay on the Meaning of the Comic (Brereton & Rothwell dịch, London: Macmillan, 1911) về tính cứng nhắc máy móc đối lập mềm mại sống động, cân bằng căng–đàn hồi, biểu cảm tự nhiên, nét độc đáo cá nhân và dòng chú ý liên tục tới đời sống.",
+  "monographs": [
+    {
+      "slug": "bg-01-cung-nhac-may-moc-doi-lap-mem-mai-song-dong",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Sự cứng nhắc máy móc lộ ra đúng chỗ ta mong đợi khả năng thích ứng tỉnh táo và vẻ mềm mại sống động của con người",
+      "title_zh": "Laughter (1911) · Chapter I",
+      "primary_source_url": "https://archive.org/details/laughteressayonm1911berg",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "a certain mechanical inelasticity, just where one would expect to find the wide-awake adaptability and the living pliableness of a human being.",
+      "summary_vi": "Định nghĩa kinh điển của Bergson (1911) nối thẳng sang 物物而不物於物 (Trang Tử · Sơn Mộc #147): nét thu hút trên khuôn mặt hay dáng đi không phải đường nét cố định hoàn hảo, mà là sự linh hoạt tỉnh táo và khả năng thích ứng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học – tâm lý phạm vi công cộng (Henri Bergson, Cloudesley Brereton & Fred Rothwell dịch, London: Macmillan, 1911, Internet Archive). Chỉ dùng để đối chiếu sự linh hoạt của con người trước tính cứng nhắc máy móc trong cử chỉ, nét mặt, ngôn ngữ và sự chú ý liên tục tới đời sống — không thay thế chẩn đoán y khoa, không dùng để cười nhạo ngoại hình hay đoán vận mệnh. Đừng cố đóng băng một kiểu cười hay dáng mặt chuẩn hóa.",
+      "author_context": {
+        "era_vi": "Ấn bản tiếng Anh đầu tiên tháng 10/1911 (tái bản tháng 12/1911), London: Macmillan and Co., Ltd. (Internet Archive)",
+        "authors_vi": "Henri Bergson (Brereton & Rothwell dịch, 1911 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Sức sống luôn linh hoạt và thích ứng tỉnh táo; căng và đàn hồi là hai lực bổ sung cho nhau; cứng nhắc máy móc làm mất nét duyên tự nhiên trong cử chỉ và nét mặt; nhãn dán bề mặt bỏ lọt nét độc đáo của từng cá thể; chú ý liên tục vào dòng chảy đời sống.",
+        "polemical_target_vi": "Thói sống cứng nhắc rập khuôn, phản xạ máy móc trong biểu cảm và cách dùng nhãn dán phân loại thay cho quan sát con người thật."
+      }
+    },
+    {
+      "slug": "bg-02-cang-thang-va-dan-hoi-hai-luc-bo-sung-nhau",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Sức căng và độ đàn hồi là hai lực bổ sung cho nhau mà dòng chảy đời sống luôn phối hợp cùng lúc",
+      "title_zh": "Laughter (1911) · Chapter I",
+      "primary_source_url": "https://archive.org/details/laughteressayonm1911berg",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Tension and elasticity are two forces, mutually complementary, which life brings into play.",
+      "summary_vi": "Phản chiếu rất khoa học về nhịp sinh hoạt: ta cần sự tập trung (căng) khi làm việc, nhưng cũng cần đàn hồi (thả lỏng, ngủ đủ, cười nhẹ) để tránh mỏi mệt. Cân bằng hai lực này giúp Thần sáng mà Khí vẫn êm.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học – tâm lý phạm vi công cộng (Henri Bergson, Cloudesley Brereton & Fred Rothwell dịch, London: Macmillan, 1911, Internet Archive). Chỉ dùng để đối chiếu sự linh hoạt của con người trước tính cứng nhắc máy móc trong cử chỉ, nét mặt, ngôn ngữ và sự chú ý liên tục tới đời sống — không thay thế chẩn đoán y khoa, không dùng để cười nhạo ngoại hình hay đoán vận mệnh. Cân bằng làm–nghỉ bền vững hơn mọi nỗ lực gồng mình liên tục.",
+      "author_context": {
+        "era_vi": "Ấn bản tiếng Anh đầu tiên tháng 10/1911 (tái bản tháng 12/1911), London: Macmillan and Co., Ltd. (Internet Archive)",
+        "authors_vi": "Henri Bergson (Brereton & Rothwell dịch, 1911 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Sức sống luôn linh hoạt và thích ứng tỉnh táo; căng và đàn hồi là hai lực bổ sung cho nhau; cứng nhắc máy móc làm mất nét duyên tự nhiên trong cử chỉ và nét mặt; nhãn dán bề mặt bỏ lọt nét độc đáo của từng cá thể; chú ý liên tục vào dòng chảy đời sống.",
+        "polemical_target_vi": "Thói sống cứng nhắc rập khuôn, phản xạ máy móc trong biểu cảm và cách dùng nhãn dán phân loại thay cho quan sát con người thật."
+      }
+    },
+    {
+      "slug": "bg-03-lop-vo-may-moc-bam-len-su-song-tu-nhien",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Cái gượng gạo xuất hiện khi có điều gì đó máy móc bám chặt lên trên sức sống tự nhiên vốn mềm mại",
+      "title_zh": "Laughter (1911) · Chapter I",
+      "primary_source_url": "https://archive.org/details/laughteressayonm1911berg",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "something mechanical encrusted upon the living.",
+      "summary_vi": "Đọc cặp #74 cùng 旣彫旣琢，復歸於朴 (Sơn Mộc #147): sau khi rèn luyện kỹ năng giao tiếp hay tác phong, hãy gột bỏ lớp mặt nạ cứng để trở về vẻ giản dị chân thành — sự sống thật luôn hấp dẫn hơn động tác diễn sẵn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học – tâm lý phạm vi công cộng (Henri Bergson, Cloudesley Brereton & Fred Rothwell dịch, London: Macmillan, 1911, Internet Archive). Chỉ dùng để đối chiếu sự linh hoạt của con người trước tính cứng nhắc máy móc trong cử chỉ, nét mặt, ngôn ngữ và sự chú ý liên tục tới đời sống — không thay thế chẩn đoán y khoa, không dùng để cười nhạo ngoại hình hay đoán vận mệnh. Tập trung nuôi thói quen sống khỏe thay vì thuộc lòng khuôn mặt mẫu.",
+      "author_context": {
+        "era_vi": "Ấn bản tiếng Anh đầu tiên tháng 10/1911 (tái bản tháng 12/1911), London: Macmillan and Co., Ltd. (Internet Archive)",
+        "authors_vi": "Henri Bergson (Brereton & Rothwell dịch, 1911 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Sức sống luôn linh hoạt và thích ứng tỉnh táo; căng và đàn hồi là hai lực bổ sung cho nhau; cứng nhắc máy móc làm mất nét duyên tự nhiên trong cử chỉ và nét mặt; nhãn dán bề mặt bỏ lọt nét độc đáo của từng cá thể; chú ý liên tục vào dòng chảy đời sống.",
+        "polemical_target_vi": "Thói sống cứng nhắc rập khuôn, phản xạ máy móc trong biểu cảm và cách dùng nhãn dán phân loại thay cho quan sát con người thật."
+      }
+    },
+    {
+      "slug": "bg-04-su-cung-nhac-trong-cu-chi-tu-the-va-net-mat",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Khi thiếu sự chú ý linh hoạt, ta dễ trở nên cứng đơ, rập khuôn trong cử chỉ, tư thế và cả biểu cảm khuôn mặt",
+      "title_zh": "Laughter (1911) · Chapter II",
+      "primary_source_url": "https://archive.org/details/laughteressayonm1911berg",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "rigid, ready-made, mechanical in gesture, attitude and even facial expression.",
+      "summary_vi": "Đoạn chạm đúng cốt lõi Nhân Tướng động: Bergson (1911) cảnh báo rằng chính những biểu cảm soạn sẵn (ready-made) mới làm dáng vẻ mất tự nhiên — hoàn toàn đồng điệu với câu 形莫若緣，情莫若率 (Sơn Mộc #147).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học – tâm lý phạm vi công cộng (Henri Bergson, Cloudesley Brereton & Fred Rothwell dịch, London: Macmillan, 1911, Internet Archive). Chỉ dùng để đối chiếu sự linh hoạt của con người trước tính cứng nhắc máy móc trong cử chỉ, nét mặt, ngôn ngữ và sự chú ý liên tục tới đời sống — không thay thế chẩn đoán y khoa, không dùng để cười nhạo ngoại hình hay đoán vận mệnh. Thử thả lỏng trán và quai hàm vài giây trước khi chụp ảnh hay trò chuyện.",
+      "author_context": {
+        "era_vi": "Ấn bản tiếng Anh đầu tiên tháng 10/1911 (tái bản tháng 12/1911), London: Macmillan and Co., Ltd. (Internet Archive)",
+        "authors_vi": "Henri Bergson (Brereton & Rothwell dịch, 1911 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Sức sống luôn linh hoạt và thích ứng tỉnh táo; căng và đàn hồi là hai lực bổ sung cho nhau; cứng nhắc máy móc làm mất nét duyên tự nhiên trong cử chỉ và nét mặt; nhãn dán bề mặt bỏ lọt nét độc đáo của từng cá thể; chú ý liên tục vào dòng chảy đời sống.",
+        "polemical_target_vi": "Thói sống cứng nhắc rập khuôn, phản xạ máy móc trong biểu cảm và cách dùng nhãn dán phân loại thay cho quan sát con người thật."
+      }
+    },
+    {
+      "slug": "bg-05-nhan-dan-be-mat-de-bo-lot-ca-tinh-doc-dao",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Nét độc đáo riêng biệt của từng con người dễ vuột mất khỏi tầm mắt ta khi ta chỉ lướt qua theo tiện lợi phân loại",
+      "title_zh": "Laughter (1911) · Chapter III",
+      "primary_source_url": "https://archive.org/details/laughteressayonm1911berg",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "The individuality of things or of beings escapes us, unless it is materially to our advantage to perceive it",
+      "summary_vi": "Đồng điệu sâu với 貧也，非憊也 (Sơn Mộc #147): mắt thường hay dán nhãn nhanh người đối diện (qua áo quần, vẻ mệt, vài đường nét tĩnh) vì tiện lợi, mà bỏ lỡ cả một cá tính sống động phía sau.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học – tâm lý phạm vi công cộng (Henri Bergson, Cloudesley Brereton & Fred Rothwell dịch, London: Macmillan, 1911, Internet Archive). Chỉ dùng để đối chiếu sự linh hoạt của con người trước tính cứng nhắc máy móc trong cử chỉ, nét mặt, ngôn ngữ và sự chú ý liên tục tới đời sống — không thay thế chẩn đoán y khoa, không dùng để cười nhạo ngoại hình hay đoán vận mệnh. Tôn trọng tính duy nhất của mỗi người; không gắn nhãn định mệnh từ ảnh tĩnh.",
+      "author_context": {
+        "era_vi": "Ấn bản tiếng Anh đầu tiên tháng 10/1911 (tái bản tháng 12/1911), London: Macmillan and Co., Ltd. (Internet Archive)",
+        "authors_vi": "Henri Bergson (Brereton & Rothwell dịch, 1911 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Sức sống luôn linh hoạt và thích ứng tỉnh táo; căng và đàn hồi là hai lực bổ sung cho nhau; cứng nhắc máy móc làm mất nét duyên tự nhiên trong cử chỉ và nét mặt; nhãn dán bề mặt bỏ lọt nét độc đáo của từng cá thể; chú ý liên tục vào dòng chảy đời sống.",
+        "polemical_target_vi": "Thói sống cứng nhắc rập khuôn, phản xạ máy móc trong biểu cảm và cách dùng nhãn dán phân loại thay cho quan sát con người thật."
+      }
+    },
+    {
+      "slug": "bg-06-su-chu-y-lien-tuc-va-tinh-tao-voi-doi-song",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Sự tỉnh táo là nhịp chuyển động của trí tuệ theo sát sự biến đổi của sự vật — dòng chú ý liên tục dành cho đời sống",
+      "title_zh": "Laughter (1911) · Chapter III",
+      "primary_source_url": "https://archive.org/details/laughteressayonm1911berg",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "It is the mobility of the intelligence conforming exactly to the mobility of things. It is the moving continuity of our attention to life.",
+      "summary_vi": "Khép cặp #74 với một hình ảnh sáng rỡ: xem mỗi ngày là cơ hội rèn dòng chú ý liên tục — biết nhận ra lúc nào vai mình gồng, lúc nào giọng mình vội, lúc nào cần nghỉ ngơi để quay lại với vẻ ấm áp và nhân ái.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học – tâm lý phạm vi công cộng (Henri Bergson, Cloudesley Brereton & Fred Rothwell dịch, London: Macmillan, 1911, Internet Archive). Chỉ dùng để đối chiếu sự linh hoạt của con người trước tính cứng nhắc máy móc trong cử chỉ, nét mặt, ngôn ngữ và sự chú ý liên tục tới đời sống — không thay thế chẩn đoán y khoa, không dùng để cười nhạo ngoại hình hay đoán vận mệnh. Tư liệu triết học – tâm lý học để tự phản tư; không chẩn đoán y khoa hay đoán mệnh.",
+      "author_context": {
+        "era_vi": "Ấn bản tiếng Anh đầu tiên tháng 10/1911 (tái bản tháng 12/1911), London: Macmillan and Co., Ltd. (Internet Archive)",
+        "authors_vi": "Henri Bergson (Brereton & Rothwell dịch, 1911 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Sức sống luôn linh hoạt và thích ứng tỉnh táo; căng và đàn hồi là hai lực bổ sung cho nhau; cứng nhắc máy móc làm mất nét duyên tự nhiên trong cử chỉ và nét mặt; nhãn dán bề mặt bỏ lọt nét độc đáo của từng cá thể; chú ý liên tục vào dòng chảy đời sống.",
+        "polemical_target_vi": "Thói sống cứng nhắc rập khuôn, phản xạ máy móc trong biểu cảm và cách dùng nhãn dán phân loại thay cho quan sát con người thật."
+      }
+    }
+  ]
+}

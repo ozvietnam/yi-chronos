@@ -810,6 +810,17 @@ const BRIDGES = [
     westView: "Kiên trì rèn giũa lặng lẽ, gắn bó với thiên nhiên sáng lành và giữ khả năng tự chủ trước cảm xúc nhất thời.",
     action: "Hôm nay thả lỏng nét mặt tự nhiên, nghe trọn một câu chuyện không ngắt lời và làm một việc nhỏ thật trọn vẹn ở hiện tại.",
   },
+  {
+    id: "son-moc-bergson",
+    short: "Linh hoạt & Mộc mạc",
+    eastSource: "Trang Tử · Sơn Mộc",
+    eastQuote: "“Chiếc thuyền trống chạm vào thuyền mình thì chẳng giận; rèn giũa xong lại trở về vẻ mộc mạc, và áo sờn chẳng phải tinh thần suy sụp.”",
+    eastView: "Làm chủ hoàn cảnh thay vì bị vật ngoài kéo đi; giữ tình bạn nhẹ bền như nước trong và dáng vẻ chân thành không gượng ép.",
+    westSource: "Henri Bergson (1911)",
+    westQuote: "“Sự cứng nhắc máy móc xuất hiện đúng chỗ ta mong đợi vẻ mềm mại sống động; sức căng và độ đàn hồi luôn bổ sung cho nhau.”",
+    westView: "Đừng để biểu cảm soạn sẵn hay nhãn dán bề mặt che khuất nét riêng độc đáo của mỗi người; hãy chú ý liên tục tới đời sống.",
+    action: "Hôm nay thả lỏng trán và quai hàm vài giây trước khi nói chuyện, và bớt vội suy diễn ác ý khi gặp một va chạm nhỏ.",
+  },
 ];
 
 const selectedId = ref("fold");
