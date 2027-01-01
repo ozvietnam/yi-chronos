@@ -1857,4 +1857,68 @@ describe("BatTuPanel: năm mục đời sống", () => {
       globalThis.fetch = prevFetch;
     }
   });
+
+  it("hiện Cặp Hình Tượng Kép Hôn nhân (cung phối, sao phối, thần sát) & rào y khoa bảng 12 canh giờ", async () => {
+    const prevFetch = globalThis.fetch;
+    globalThis.fetch = vi.fn(async (url, opts) => {
+      const s = String(url);
+      if (s.includes("/api/bat-tu/hon-nhan")) {
+        const hn = structuredClone(MAU.hon_nhan);
+        hn.cung_phoi.branch_element_plain = { plain_role: "Giữ nền bền", tuong_doi_song_hien_dai: "Hạ tầng ổn định." };
+        hn.partner_star.partner_element_plain = { plain_role: "Rà soát chuẩn", tuong_doi_song_hien_dai: "Kiểm định rõ." };
+        hn.special_stars = {
+          "Cô Thần": {
+            polarity: "cẩn trọng",
+            pillar_vi: "năm",
+            description: "Ghi chú.",
+            nguon: "Sách cổ",
+            plain_dual: { plain_label: "Tự chủ không gian riêng", tuong_doi_song_hien_dai: "Làm việc độc lập sâu.", dieu_tiet: "Chủ động kết nối." },
+          },
+        };
+        const payload = { hon_nhan: hn };
+        return { ok: true, status: 200, headers: new Headers({ "content-type": "application/json" }), json: async () => payload, text: async () => JSON.stringify(payload) };
+      }
+      if (s.includes("/api/bat-tu/khong-gio-sinh")) {
+        const nh = DUONG["/api/bat-tu/khong-gio-sinh"]();
+        nh.hourly_details[0].chi_gio_plain = {
+          clock_range: "23:00–00:59",
+          tuong_doi_song_hien_dai: "Ngủ sâu hồi phục.",
+          medical_disclaimer_vi: "Không thay thế chẩn đoán hay điều trị y khoa.",
+        };
+        return { ok: true, status: 200, headers: new Headers({ "content-type": "application/json" }), json: async () => nh, text: async () => JSON.stringify(nh) };
+      }
+      return prevFetch(url, opts);
+    });
+    const { default: BatTuPanel } = await import("./BatTuPanel.vue");
+    const h = document.createElement("div");
+    document.body.appendChild(h);
+    const a = createApp(BatTuPanel);
+    a.mount(h);
+    try {
+      await cho();
+      const hnBtn = h.querySelector(".hn-trigger-btn");
+      expect(hnBtn).not.toBeNull();
+      hnBtn.click();
+      await cho();
+      expect(h.querySelector('[data-test="battu-honnhan-cung-plain"]')?.textContent).toContain("Giữ nền bền");
+      expect(h.querySelector('[data-test="battu-honnhan-star-plain"]')?.textContent).toContain("Rà soát chuẩn");
+      expect(h.querySelector('[data-test="battu-honnhan-special-plain"]')?.textContent).toContain("Tự chủ không gian riêng");
+      h.querySelector('[data-test="btn-khong-ro-gio"]').click();
+      await cho();
+      h.querySelector('[data-test="btn-quet-12-canh"]').click();
+      await cho();
+      expect(h.querySelector('[data-test="battu-nh-medical-guard"]')?.textContent?.toLowerCase()).toContain("không thay thế chẩn đoán");
+      for (const sel of [
+        '[data-test="battu-honnhan-cung-plain"]',
+        '[data-test="battu-honnhan-star-plain"]',
+        '[data-test="battu-honnhan-special-plain"]',
+      ]) {
+        expect(h.querySelector(sel)?.textContent).not.toContain("..");
+      }
+    } finally {
+      a.unmount();
+      h.remove();
+      globalThis.fetch = prevFetch;
+    }
+  });
 });

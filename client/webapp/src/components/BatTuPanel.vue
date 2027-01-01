@@ -1855,6 +1855,9 @@ const doiGio1943Note = computed(() => {
           ({{ honNhanData.cung_phoi.branch_element }})
         </h5>
         <p>{{ honNhanData.cung_phoi.trait_narrative }}</p>
+        <p v-if="honNhanData.cung_phoi?.branch_element_plain?.plain_role && honNhanData.cung_phoi?.branch_element_plain?.tuong_doi_song_hien_dai" class="lg-paradigm" data-test="battu-honnhan-cung-plain">
+          <b>Đời thường 2027 ({{ honNhanData.cung_phoi.branch_element_plain.plain_role }}):</b> {{ String(honNhanData.cung_phoi.branch_element_plain.tuong_doi_song_hien_dai).replace(/\.+$/, "") }}.
+        </p>
         <div v-if="honNhanData.cung_phoi.tang_can?.length" class="hn-tang-can">
           <small>Can tàng trong chi ngày:</small>
           <span v-for="t in honNhanData.cung_phoi.tang_can" :key="t.stem" class="hn-tang-item">
@@ -1883,6 +1886,9 @@ const doiGio1943Note = computed(() => {
           <ul><li v-for="(pos, i) in honNhanData.partner_star.hidden_positions" :key="i">{{ pos }}</li></ul>
         </div>
         <p v-if="!honNhanData.partner_star.total_count">Lá không có sao này, cả trên can lẫn trong chi.</p>
+        <p v-if="honNhanData.partner_star?.partner_element_plain?.plain_role && honNhanData.partner_star?.partner_element_plain?.tuong_doi_song_hien_dai" class="lg-paradigm" data-test="battu-honnhan-star-plain">
+          <b>Hành tương ứng đời thường 2027 ({{ honNhanData.partner_star.partner_element_plain.plain_role }}):</b> {{ String(honNhanData.partner_star.partner_element_plain.tuong_doi_song_hien_dai).replace(/\.+$/, "") }}.
+        </p>
       </div>
 
       <LoiSachList
@@ -1895,6 +1901,9 @@ const doiGio1943Note = computed(() => {
           <li v-for="(info, name) in honNhanData.special_stars" :key="name">
             <strong class="wiki-link" @click="openConcept(name)">{{ name }}</strong>
             <span> ở trụ {{ info.pillar_vi }}. {{ info.description }} <small>({{ info.nguon }})</small></span>
+            <div v-if="info?.plain_dual?.plain_label && info?.plain_dual?.tuong_doi_song_hien_dai" class="lg-paradigm" data-test="battu-honnhan-special-plain">
+              <b>Đời thường 2027 ({{ info.plain_dual.plain_label }}):</b> {{ String(info.plain_dual.tuong_doi_song_hien_dai).replace(/\.+$/, "") }}.{{ info.plain_dual.dieu_tiet ? ` ${info.plain_dual.dieu_tiet}` : "" }}
+            </div>
           </li>
         </ul>
       </div>
@@ -2410,6 +2419,9 @@ const doiGio1943Note = computed(() => {
               </tbody>
             </table>
           </div>
+          <p v-if="noHourData.hourly_details?.some((r) => r?.chi_gio_plain?.medical_disclaimer_vi)" class="nh-note-sm" data-test="battu-nh-medical-guard">
+            {{ noHourData.hourly_details.find((r) => r?.chi_gio_plain?.medical_disclaimer_vi).chi_gio_plain.medical_disclaimer_vi }}
+          </p>
         </div>
       </div>
     </div>
