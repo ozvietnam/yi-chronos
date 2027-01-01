@@ -173,6 +173,10 @@ async function pollJob(jobId, pSeq = pollSeq) {
 function resumePending() {     // quay lại trang khi job còn chạy → tiếp tục poll, tự hiện
   let saved = null;
   try { saved = JSON.parse(localStorage.getItem(LS_KEY) || "null"); } catch { saved = null; }
+  if (saved && saved.job_id && !saved.person_key) {
+    clearSavedJob();
+    return;
+  }
   if (saved && saved.job_id && saved.person_key === personKey.value) {
     const pSeq = ++pollSeq;
     pollFails = 0;
