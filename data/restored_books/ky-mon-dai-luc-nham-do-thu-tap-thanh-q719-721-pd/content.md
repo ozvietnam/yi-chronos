@@ -19,7 +19,7 @@ Tổng cộng ba quyển đạt **46.412 ký tự**, **2.425 dòng** và **36.21
 Quét tần suất trên chuỗi ký tự đã loại bỏ khoảng trắng của ba tệp nguồn cho thấy sự dịch chuyển trọng tâm rõ rệt từ **tên nguyệt tương đơn lẻ** sang **cấu trúc khóa truyền và không vong**:
 
 - **Khung cốt lõi Khóa – Truyền**: **Tam truyền** vọt lên **105 lần**; **Không vong** **50 lần**; **Phát dụng** (chọn Sơ truyền) **40 lần**; **Tứ khóa** **13 lần**.
-- **Chín tông môn và biến cách**: **Phục ngâm** **22 lần**; **Phản ngâm** **7 lần** (riêng chữ *phản* đơn xuất hiện **17 lần**); **Dao khắc** **5 lần**; **Thiệp hại** **3 lần**; **Tặc khắc** **1 lần**.
+- **Chín tông môn và biến cách**: **Phục ngâm** **22 lần**; **Phản ngâm** **10 lần** (7 lần viết chữ *Phản* bộ Sước và 3 lần viết chữ *Phản* thường; riêng chữ *Phản* bộ Sước đơn xuất hiện **17 lần** và chữ *Phản* thường đơn xuất hiện **48 lần**); **Dao khắc** **8 lần** (5 lần dùng chữ *Khắc* thường và 3 lần dùng tự dạng chữ *Khắc* có bộ Đao); **Thiệp hại** **3 lần**; **Tặc khắc** **1 lần**.
 - **Thần tướng tiêu biểu trong quân sự và cách cục**: **Thiên Cương** **62 lần**; **Quý Nhân** **45 lần**; **Bạch Hổ** **44 lần**; **Huyền Vũ** (chép *Nguyên Vũ* **41 lần**, **0 lần** viết *Huyền Vũ* do kiêng húy vua Khang Hy!) **41 lần**; **Đằng Xà** **23 lần**; **Thanh Long** **22 lần**; **Thái Ất** (nguyệt tương Tị) **10 lần**.
 - **Tên tác phẩm dẫn trong cụm**: **Tất pháp** **6 lần** và **Quân trướng** **2 lần**.
 
@@ -32,7 +32,7 @@ Tập 719 lấy bộ **Chỉ Chưởng phú** làm trục chính, mở đầu b�
 
 ### Hai Quy Tắc Nền Trong Chỉ Chưởng Phú
 
-- **Ngũ khóa phát dụng theo Cửu Tông Môn (L62–L85)**: Tập 719 định nghĩa rành mạch bốn cửa mở đầu **Nguyên thủ** (một thượng khắc hạ — trời chế đất, hợp lẽ thuận), **Trọng thẩm** (một hạ tặc thượng — dưới phạm trên, nghịch thế), **Tri nhất** (hai ba chỗ tặc khắc chọn thần đồng dương hoặc đồng âm), **Thiệp hại** (chia *Kiến cơ* lấy Tứ Mạnh Dần Thân Tị Hợi để tùy thời chế nghi, và *Sát vi* lấy Trọng Quý Tý Ngọ Mão Dậu Thìn Tuất Sửu Mùi để lường việc chưa chớm), cùng **Cao thỉ** (dao khắc). Ngoài ra còn tách rõ: dùng Chi phát dụng là tai họa từ ngoài lấn vào, dùng Can phát dụng là việc từ ta khơi ra.
+- **Ngũ khóa phát dụng theo Cửu Tông Môn**: Tập 719 định nghĩa rành mạch bốn cửa mở đầu **Nguyên thủ** (một thượng khắc hạ — trời chế đất, hợp lẽ thuận), **Trọng thẩm** (một hạ tặc thượng — dưới phạm trên, nghịch thế), **Tri nhất** (hai ba chỗ tặc khắc chọn thần đồng dương hoặc đồng âm), **Thiệp hại** (chia *Kiến cơ* lấy Tứ Mạnh Dần Thân Tị Hợi để tùy thời chế nghi, và *Sát vi* lấy Trọng Quý Tý Ngọ Mão Dậu Thìn Tuất Sửu Mùi để lường việc chưa chớm), cùng **Cao thỉ** (dao khắc). Ngoài ra còn tách rõ: dùng Chi phát dụng là tai họa từ ngoài lấn vào, dùng Can phát dụng là việc từ ta khơi ra.
 - **Loại thần đi kèm đúng chữ khắc – mộ**: bài phú dẫn ví dụ cụ thể cho cách tra cổ truyền — đoán bệnh tật hoặc kiện ngục thì nhìn *Câu Trần* và *Bạch Hổ*, đoán *câm điếc mù lòa* chú ý chữ *Mộ*, đoán *phong tê liệt* chú ý chữ *Hình xung*, nhấn mạnh nguyên tắc **mỗi việc đều phải bám đúng loại thần chuyên trách** (*phàm đoán đương các tòng kỳ loại*).
 - **Tam gián khóa (Thủ – Trung – Mạt cách vị) và Đạp cước không vong**: phần tiếp theo phân tích sâu hai dạng *Liên như* và *Tam gián* (thuận từ Hợi – Sửu – Mão gọi là hướng vào chỗ minh mông tối tăm, nghịch từ Hợi – Dậu – Mùi gọi là *thời độn*), cùng khái niệm nổi tiếng **Đạp cước không vong** (chân dẫm vào tuần không vong — bất lợi khi tiến nhưng có thể đứng yên, hoặc tùy khóa truyền mà phân biệt tiến nghi thoái nghi).
 
@@ -49,8 +49,8 @@ Mở đầu **Quân Trướng phú**, văn bản đặt vấn đề trực diệ
 
 - **Cặp Hùng thần và Thư thần theo bốn mùa**: mùa xuân lấy *Dần* làm hùng và *Thân* làm thư; mùa hạ *Tị* hùng – *Hợi* thư; mùa thu *Thân* hùng – *Dần* thư; mùa đông *Hợi* hùng – *Tị* thư (thực chất chính là **bốn chi Tứ Sinh Dần – Tị – Thân – Hợi** xoay vòng làm *khí vượng đối xung* của mỗi mùa!).
 - **Hoàng Đế sơ chiêm với 12 phân dã cổ đại**: mục chú *Ngô thứ lâm kỳ tuế, Tần cung gia ngẫu nguyệt* dẫn sách cũ ghép cung Sửu (*sao Đẩu Ngưu*, đất Ngô) cho năm dương (*Đại Cát gia tuế chi*) và cung Mùi (*sao Tỉnh Quỷ*, đất Tần) cho năm âm (*Tiểu Cát gia tuế chi*), đối chiếu sang các phân dã Mão (đất Tống), Dậu (đất Triệu).
-- **Nghiệm sứ giả địch tới (L70–L75)**: đặt nguyệt tương lên giờ chiêm khi có sứ giả tới thương thuyết; nếu *Thần thượng thần khắc Can thượng thần* (khách sợ chủ) thì lời nói khả tín, ngược lại *Nhật thượng thần khắc Thần thượng thần* (hoặc Nhật tương gặp Chu Tước + Thiên Không) thì lời nói có trá ngụy.
-- **Tiên cơ quân báo qua Du Đô và Lộ phùng tam xoa**: nếu thấy *Du Đô* lâm cung Mạnh thì tin báo giặc là giả không tới, lâm cung Quý thì giặc tất đến, lâm cung Trọng thì dùng dằng nửa muốn nửa không; còn bài *Lộ phùng tam xoa* dùng vị trí *Thiên Cương* gia Mạnh – Trọng – Quý để phân biệt lối đi đường trái, đường phải hay đường giữa. (Về mặt giá trị hiện đại, đây thuần túy là **tư liệu lịch sử văn hóa quân sự cổ đại** thời chưa có trinh sát và viễn thông, tuyệt đối không có giá trị tác chiến thực tế.)
+- **Nghiệm sứ giả địch tới**: đặt nguyệt tương lên giờ chiêm khi có sứ giả tới thương thuyết; nếu *Thần thượng thần khắc Can thượng thần* (khách sợ chủ) thì lời nói khả tín, ngược lại *Nhật thượng thần khắc Thần thượng thần* (hoặc Nhật tương gặp Chu Tước + Thiên Không) thì lời nói có trá ngụy.
+- **Tiên cơ quân báo qua Du Đô và Lộ phùng tam xoa**: nếu thấy *Du Đô* lâm cung Mạnh thì tin báo giặc là giả không tới, lâm cung Quý thì giặc tất đến, lâm cung Trọng thì dùng dằng nửa muốn nửa không; còn bài *Lộ phùng tam xoa* dùng vị trí *Thiên Cương* gia vào chi để phân biệt đường đi (gia Mạnh thông đường trái, gia Quý thông đường phải, gia Trọng thông đường giữa). (Về mặt giá trị hiện đại, đây thuần túy là **tư liệu lịch sử văn hóa quân sự cổ đại** thời chưa có trinh sát và viễn thông, tuyệt đối không có giá trị tác chiến thực tế.)
 
 <!-- page 5 -->
 ### Quy Tắc Dựng Trại Ban Đêm Trong Binh Trướng Câu Nguyên
@@ -77,7 +77,7 @@ Ngay trong những mục đầu tiên được chép trọn ở Quyển 721, ng�
 - **Thoát thượng phùng thoát phòng hư trá**: cảnh báo hiện tượng khí bị tiết thoát kép dễ sinh mưu kế lừa dối giả tạo.
 - **Mão tinh cách**: dương nhật ngẩng xem tại Dậu (sinh con gái), âm nhật cúi nhìn hổ thị (sinh con trai) — phản ánh rõ nhãn quan quan sát thế *phủ ngưỡng* trên cung Dậu.
 - **Phúc không cách**: xét thiên bàn cung Sửu rơi vào Tuần không hoặc lạc không (người xưa mượn làm tượng *bụng rỗng* trong chiêm sinh nở).
-- **Giao xa khắc** (*Mật lý tỳ — tiếu lý đao*): hai bên can – chi hoán đổi khắc lẫn nhau (như Canh Tý gặp Sửu Canh, Canh Tuất gặp Mão Canh, Canh Tân Mùi gặp Ngọ Tân), ví như **thuốc độc giấu trong mật, dao găm giấu sau nụ cười**.
+- **Giao xa khắc** (*Mật lý tỳ — tiếu lý đao*): hai bên can – chi hoán đổi khắc lẫn nhau (như Canh Tý gặp Sửu Canh, Canh Tuất gặp Mão Canh, Tân Mùi gặp Ngọ Tân), ví như **thuốc độc giấu trong mật, dao găm giấu sau nụ cười**.
 - **Bỉ cầu ngã sự chi truyền can so với Ngã cầu bỉ sự can truyền chi**: hai cách đối xứng kinh điển xác định vai chủ – động của sự việc; Sơ truyền khởi từ Chi rồi Mạt truyền quy về Can là *người tới nhờ ta*, ngược lại Sơ truyền từ Can mà Mạt truyền về Chi là *ta phải đi cầu cạnh người*.
 - **Truyền tài hóa quỷ (Đao thượng mật) và Tài độn quỷ / Tá tiền hoàn trái cách**: cảnh báo thế Tam truyền toàn là Tài nhưng lại sinh khởi Quan Quỷ khắc Nhật Can (ví như *mật dính trên lưỡi dao*, ham lấy lợi trước mắt tất rước họa), khuyên kẻ quân tử tránh tham mà chỉ nên *lấy tài sinh Quý* (dùng Dụng thần cầu bậc trưởng thượng); kế đến *Tá tiền hoàn trái cách* nhắc các ngày can chi tương đồng không lợi cầu tài trực tiếp.
 
@@ -86,7 +86,7 @@ Ngay trong những mục đầu tiên được chép trọn ở Quyển 721, ng�
 
 Một phát hiện sử liệu học cực kỳ đắt giá bật ra ngay khi đọc kỹ dòng chú giải mục **Thoát thượng phùng thoát phòng hư trá** trong Tập 721:
 
-- Nguyên văn lời chú dẫn thẳng sự kiện lịch sử để minh họa cho thế *lừa dối giả vờ*: **Kim dĩ nghị hòa ngu Tống, nhi Tống dĩ nghị hòa tự** (*nhà Kim lấy chiêu nghị hòa để đánh lừa nhà Tống, mà nhà Tống lại tự hại mình vì tin vào nghị hòa*).
+- Nguyên văn lời chú dẫn thẳng sự kiện lịch sử để minh họa cho thế *lừa dối giả vờ*: **Kim dĩ nghị hòa ngu Tống, nhi Tống dĩ nghị hòa tự ngu** (*nhà Kim lấy chiêu nghị hòa để đánh lừa nhà Tống, mà nhà Tống lại tự hại mình vì tin vào nghị hòa*).
 - Câu dẫn chứng lịch sử trực tiếp này là **dấu vân tay thời đại không thể chối cãi**, xác nhận *Tất Pháp phú* (hoặc tầng chú giải cốt lõi đi kèm) được biên soạn **sau biến cố Tĩnh Khang (1127 CN) trong giai đoạn Nam Tống đối đầu nước Kim**, hoàn toàn ăn khớp với truyền thống thư mục gán bộ phú này cho giới sĩ phu thời Nam Tống — chứ không phải *Hoàng Đế* hay *Huyền Nữ* thời Thượng cổ.
 
 Đồng thời, việc các cặp từ khóa **Tam truyền (105 lần)**, **Không vong (50 lần)** và **Phát dụng (40 lần)** đạt mật độ rất cao trong Quyển 721 khẳng định *Tất Pháp phú* chú trọng **quan hệ động giữa ba truyền và tuần không**, thay vì bói tĩnh từng cung rời rạc.
