@@ -4,6 +4,7 @@ import { getTransitHits } from "../lib/api";
 import { useActivePersonBirth } from "../stores/useActivePersonBirth.js";
 import ActivePersonBar from "./ActivePersonBar.vue";
 import { lucSinhThat } from "../lib/dongHo.js";
+import { layHinhTuongCungHoangDao } from "../lib/cungHoangDaoHinhTuong.js";
 
 const NATAL_POINTS_VI = {
   sun: "Mặt Trời",
@@ -11,8 +12,8 @@ const NATAL_POINTS_VI = {
   mercury: "Thủy Tinh",
   venus: "Kim Tinh",
   mars: "Hỏa Tinh",
-  ascendant: "Mọc (Asc)",
-  midheaven: "Đỉnh (MC)"
+  ascendant: "Cung Mọc",
+  midheaven: "Thiên Đỉnh"
 };
 
 const NATAL_POINTS_ORDER = ["sun", "moon", "mercury", "venus", "mars", "ascendant", "midheaven"];
@@ -33,7 +34,7 @@ const BODY_COLOR = {
   jupiter: "#d68a4a",
   saturn: "#a07a5a",
   uranus: "#4ab0c2",
-  neptune: "#9a7ac8",
+  neptune: "#4e8ba8",
   pluto: "#c25a78"
 };
 
@@ -169,6 +170,15 @@ function setPreset(name) {
   else if (name === "danang") { inputLat.value = "16.0544"; inputLon.value = "108.2022"; }
 }
 
+const selectedTransitCard = computed(() =>
+  selected.value ? layHinhTuongCungHoangDao(selected.value.transit_sign) : null
+);
+
+function transitSignLabel(raw) {
+  const card = layHinhTuongCungHoangDao(raw);
+  return card ? `${card.ten} (${card.nguyen_to})` : String(raw || "");
+}
+
 function fmtDate(iso) {
   return new Intl.DateTimeFormat("vi-VN", { year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(iso));
 }
@@ -301,8 +311,16 @@ function rowY(natalPoint) {
         <p class="d-desc">{{ ASPECT_DESC[selected.aspect_type] }}</p>
         <p class="d-meta">
           {{ BODY_VI[selected.transit_body] }} đang ở
-          <b>{{ selected.transit_sign }} {{ selected.transit_degree }}°</b>.
+          <b>{{ transitSignLabel(selected.transit_sign) }} {{ selected.transit_degree }}°</b>.
         </p>
+        <div v-if="selectedTransitCard" class="tt-dual-card" data-test="transit-dual-imagery">
+          <p class="tt-dual-kicker">Cung quá cảnh · {{ selectedTransitCard.ten }} ({{ selectedTransitCard.nguyen_to }})</p>
+          <div class="tt-dual-grid">
+            <p><strong>Thiên nhiên:</strong> {{ selectedTransitCard.thien_nhien }}</p>
+            <p><strong>Đời sống 2027:</strong> {{ selectedTransitCard.doi_song_2027 }}</p>
+          </div>
+          <p class="tt-dual-lai"><strong>Cách giữ nhịp:</strong> {{ selectedTransitCard.cam_lai }}</p>
+        </div>
       </div>
 
       <div class="t-list">
@@ -461,5 +479,36 @@ function rowY(natalPoint) {
   .t-form input { width: 100%; min-width: 0; min-height: 44px; box-sizing: border-box; }
   .t-presets { flex-wrap: wrap; }
   .preset-btn, .apply-btn { min-height: 44px; }
+}
+.tt-dual-card {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--read-border);
+  border-left: 3px solid var(--read-rule);
+  background: var(--read-bg-soft);
+}
+.tt-dual-card .tt-dual-kicker {
+  margin: 0 0 5px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--read-heading);
+}
+.tt-dual-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  gap: 4px 12px;
+}
+.tt-dual-card p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--read-text-soft);
+}
+.tt-dual-card .tt-dual-lai {
+  margin-top: 5px;
+  color: var(--read-text);
 }
 </style>
