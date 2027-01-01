@@ -3209,7 +3209,7 @@
       ],
       "source_quote_zh": "凡數先驗父母兄弟，符合則進，不合則更刻再考。",
       "summary_vi": "Phép đọc Thiết Bản truyền thống dùng dữ kiện quá khứ (cha mẹ, anh chị em) để hiệu chuẩn Khắc sinh trước khi xem các điều văn còn lại; tuy vậy khoa học thực chứng cảnh báo bẫy 'chọn lọc người trúng' nếu số lượng câu chung chung quá lớn.",
-      "source_note_vi": "Đối chiếu cấu trúc bảng điều văn `tabular_verses` (18.767 điều văn) và nguyên lý chống Barnum (PUBLIC-DOMAIN).",
+      "source_note_vi": "Đối chiếu cấu trúc bảng điều văn (18.767 điều văn) và nguyên tắc tránh câu văn chung chung ai đọc cũng thấy đúng (PUBLIC-DOMAIN).",
       "author_context": {
         "era_vi": "Tống – Thanh (truyền thống cổ số Thiệu Ung và bản khắc Thiết Bản)",
         "authors_vi": "Truyền thống Thiệu Ung (Hoàng Cực) và các nhà biên tập bản khắc Thiết Bản",
@@ -3250,7 +3250,7 @@
           "modern_meaning_vi": "Tư duy kiểm nghiệm trước khi diễn giải."
         }
       ],
-      "epistemic_stop_boundary_vi": "Trong kho 18.767 điều văn, nhiều câu mang sắc thái chung chung dễ đúng với số đông; việc khớp 1–2 câu Lục Thân qua nhiều lần thử khắc có nguy cơ khớp ngẫu nhiên (overfitting).",
+      "epistemic_stop_boundary_vi": "Trong kho 18.767 điều văn, nhiều câu mang sắc thái chung chung dễ đúng với số đông; việc khớp 1–2 câu Lục Thân qua nhiều lần thử khắc có nguy cơ khớp ngẫu nhiên quá mức với dữ liệu sẵn có.",
       "discourse_claims": [
         {
           "claim_id": "clm-tb-06-q1",
@@ -3279,7 +3279,7 @@
           "claim_id": "clm-tb-06-ctr1",
           "claim_type": "COUNTER",
           "school": "thiet_ban",
-          "statement_vi": "Nếu thử 96 hoặc 120 khắc rồi chỉ giữ lại khắc 'trúng nhất' mà không đo trên dữ liệu giữ ngoài (holdout), độ chính xác cảm nhận sẽ bị thổi phồng mạnh.",
+          "statement_vi": "Nếu thử 96 hoặc 120 khắc rồi chỉ giữ lại khắc 'trúng nhất' mà không đo trên dữ liệu đối chứng độc lập giữ ngoài, độ chính xác cảm nhận sẽ bị thổi phồng mạnh.",
           "epistemic_tier": "TIER_B_MEASURED_CORPUS"
         },
         {
@@ -3319,7 +3319,7 @@
       "image_schema": {
         "schema_type": "OBSERVER_MIRROR",
         "title_vi": "Kiểm soát bẫy khớp ngẫu nhiên khi Khảo Khắc",
-        "source_image_vi": "Thử 96/120 khung dễ gặp overfitting nếu thiếu kiểm mù",
+        "source_image_vi": "Thử 96/120 khung dễ khớp ngẫu nhiên nếu thiếu kiểm mù",
         "nodes": [
           {
             "label_vi": "120 khắc",
@@ -3330,7 +3330,7 @@
             "role": "hiệu chuẩn"
           },
           {
-            "label_vi": "Bẫy Barnum",
+            "label_vi": "Bẫy văn chung chung",
             "role": "câu chung chung"
           },
           {
@@ -5039,7 +5039,7 @@
           "claim_id": "clm-ts-04-ctr1",
           "claim_type": "COUNTER",
           "school": "than_so",
-          "statement_vi": "Nếu không ghi rõ tỷ lệ nền và khoảng tin cậy, mô tả khéo léo cho mọi năm 1–9 sẽ khiến khách dễ tin theo hiệu ứng Barnum.",
+          "statement_vi": "Nếu không ghi rõ tỷ lệ nền và khoảng tin cậy, mô tả khéo léo cho mọi năm 1–9 sẽ khiến người đọc dễ ngộ nhận do hiệu ứng lời văn chung chung ai đọc cũng thấy đúng.",
           "epistemic_tier": "TIER_B_MEASURED_CORPUS"
         },
         {

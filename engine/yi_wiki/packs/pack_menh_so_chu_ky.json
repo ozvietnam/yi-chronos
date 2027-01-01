@@ -5361,7 +5361,7 @@
       ],
       "source_quote_zh": "父命鼠年生方合。",
       "summary_vi": "Kiểm chứng trên 60/60 Hoa Giáp trụ năm: phép Khảo Khắc (Càn Khôn Lưu Độ) tìm được hào Phụ Mẫu đạt 100% (48/60 hào hiện + 12/60 Phục Thần, 0 thiếu). Kho điều văn thực tế tại wiki.sqlite3 đạt 18.767 điều (12.009 bản chính + 6.758 bản đồ giải), khung 96 sơ khắc (8×12) và 120 tiểu khắc (10×12).",
-      "source_note_vi": "Trích nguyên văn từ tabular_verses (book_corpus_id=thiet-ban-than-so-tujie, seq_no=9003; đồng dạng seq_no=9303: 父命午年生方合。). Lưu ý mẫu 9253 (父命蛇年生方合。) trong engine/thiet_ban/kao_khac.py là dạng tái dựng do bản quét khuyết trang.",
+      "source_note_vi": "Trích nguyên văn từ bảng điều văn (bộ Thiết Bản Thần Số Đồ Giải, mục số 9003; đồng dạng mục số 9303: 父命午年生方合。). Lưu ý mẫu 9253 (父命蛇年生方合。) trong phép Khảo Khắc là dạng tái dựng do bản quét khuyết trang.",
       "author_context": {
         "era_vi": "Thanh – truyền bản Thiết Bản Thần Số & Đồ Giải",
         "authors_vi": "Cổ pháp Khảo Thời Định Khắc (tái dựng có đối chiếu trong yi-chronos)",
@@ -5533,7 +5533,7 @@
       ],
       "source_quote_zh": "元之元，一；元之會，十二；元之運，三百六十；元之世，四千三百二十。",
       "summary_vi": "Quét vét cạn 129.600/129.600 năm từ mốc -67016 xác nhận bất biến phân cấp: 1 Nguyên = 12 Hội = 360 Vận = 4.320 Thế (30 năm/Thế), neo năm 304 CN = Thế 2245. Bảng phẳng nam_que.py giữ đúng biên trung thực 32/32 năm (1988–2019) trả None thay vì suy ngoại.",
-      "source_note_vi": "Trích Hoàng Cực Kinh Thế (PUBLIC-DOMAIN) và kiểm chứng PR #194 (docs/nghien-cuu-6-mon-con-lai/so-lieu-6-mon.json).",
+      "source_note_vi": "Trích Hoàng Cực Kinh Thế (PUBLIC-DOMAIN) và số liệu kiểm chứng phân cấp Nguyên–Hội–Vận–Thế (129.600 năm).",
       "author_context": {
         "era_vi": "Bắc Tống (Thiệu Ung, 1011–1077)",
         "authors_vi": "Thiệu Ung (Thiệu Khang Tiết)",
@@ -5700,7 +5700,7 @@
       ],
       "source_quote_zh": "易有太極，是生兩儀，兩儀生四象，四象生八卦。",
       "summary_vi": "Quét không gian sinh trưởng Hà Lạc Lý Số xác nhận 64 quẻ × 6 hào = 384 trạng thái vận động; tuy nhiên từ công thức khởi quẻ Thiên–Địa số, 4 quẻ (Cách, Khuê, Ly, Đoài) đạt tần suất 0% (bất khả thi về đại số), còn phân phối các quẻ khả thi bị lệch mạnh tới 14,62 lần.",
-      "source_note_vi": "Trích Chu Dịch Hệ Từ (PUBLIC-DOMAIN) kết hợp kết quả thực chứng liên viện yi-bat-tu Đợt 5–6 (0/4 quẻ bất khả thi).",
+      "source_note_vi": "Trích Chu Dịch Hệ Từ (PUBLIC-DOMAIN) kết hợp kết quả thực chứng liên môn về phân phối quẻ Hà Lạc (0/4 quẻ bất khả thi).",
       "author_context": {
         "era_vi": "Tống – Minh (cổ thư Hệ Từ & Hà Lạc Lý Số)",
         "authors_vi": "Hệ Từ (truyền thống Chu Dịch) & đối chiếu thực chứng liên viện",
@@ -5761,7 +5761,7 @@
           "claim_id": "clm-ha-lac-tu-que-bat-kha-thi-va-384-hao-e1",
           "claim_type": "EVIDENCE",
           "school": "ha_lac",
-          "statement_vi": "Kết quả kiểm chứng độc lập từ chuỗi Đợt 5–6 liên viện (yi-bat-tu & hop_hon.py PR #189).",
+          "statement_vi": "Kết quả kiểm chứng độc lập liên môn về phân phối quẻ Hà Lạc và đối chiếu phép ghép đôi.",
           "source_urn": "urn:yi:wikisource:chu-dich:he-tu-thuong:11",
           "source_quote_zh": "易有太極，是生兩儀，兩儀生四象，四象生八卦。",
           "epistemic_tier": "TIER_A_DERIVABLE"

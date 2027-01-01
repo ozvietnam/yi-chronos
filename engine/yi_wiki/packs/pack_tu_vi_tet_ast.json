@@ -3,7 +3,7 @@
   "pack_id": "pack_tu_vi_tet_ast",
   "work_package_id": "W-STRATA-02",
   "axis_id": "TRUC_1_MENH_LY_T0",
-  "title_vi": "Gói Thẻ AST 12 Tầng Tử Vi Đón Tết Đinh Mùi 2027 (Đợt 4 — chuẩn thực chứng)",
+  "title_vi": "Gói tri thức 12 tầng Tử Vi đón Tết Đinh Mùi 2027 (chuẩn thực chứng)",
   "monographs": [
     {
       "slug": "tu-vi-tet-luu-nien-thai-tue-tet",
@@ -731,7 +731,7 @@
       ],
       "source_quote_zh": "",
       "summary_vi": "Trên 161 ô in rõ của Toàn Thư Hán (TT_161), Toàn Thư chỉ khớp nguyên văn với Tân Biên ở 54/161 ô (33,54%, 14 ô đảo sáng↔hãm) nhưng khớp với Trung Châu ở 102/161 ô (63,35%); bản TT_162 ghi nhận 59/162 (36,42%) với Tân Biên.",
-      "source_note_vi": "Số đo trực tiếp từ so-lieu-dot-1.json (báo cáo 01: TT_161) và kiểm nhạy cụm 4 sách ở báo cáo 03 (TT_162); ghi chú riêng 7 ô thiếu/trùng in trong do_sang_toan_thu_zh.json.",
+      "source_note_vi": "Số đo trực tiếp đối chiếu bản 161 ô in rõ (báo cáo 01) và kiểm nhạy cụm 4 sách trên bản 162 ô (báo cáo 03); ghi chú riêng 7 ô thiếu/trùng in trong bảng độ sáng Toàn Thư Hán.",
       "author_context": {
         "era_vi": "Đối chiếu bản in Toàn Thư quyển 2 (Minh) với Trung Châu và Tân Biên (thế kỷ XX)",
         "authors_vi": "Kiểm toán định lượng Viện Tử Vi Thực Chứng trên 3 tệp dữ liệu đã chép tay từ ảnh",
@@ -1602,7 +1602,7 @@
       "slug": "tu-vi-tet-luu-nguyet-jaccard-chong-barnum",
       "kind": "PRINCIPLE",
       "school": "tu_vi",
-      "title_vi": "Kiểm định Jaccard chống lời chúc chung chung",
+      "title_vi": "Kiểm định mức trùng lặp từ vựng chống lời chúc chung chung",
       "title_zh": "去泛化檢驗與雅卡爾度",
       "cts_urn": "urn:yi:repo:docs/nghien-cuu-tu-vi/04-GIAI-PHAU-TO-HOP-SAO-TREN-CUNG-TRONG-LUAN-GIAI.md:L1-L40",
       "primary_source_url": "https://github.com/ozvietnam/yi-chronos/blob/main/docs/nghien-cuu-tu-vi/04-GIAI-PHAU-TO-HOP-SAO-TREN-CUNG-TRONG-LUAN-GIAI.md",
@@ -1615,8 +1615,8 @@
         "TINH_LUOC"
       ],
       "source_quote_zh": "",
-      "summary_vi": "Độ giống từ vựng Jaccard giữa văn bản luận giải của hai hồ sơ khác nhau phải được đo tự động để ngăn hiệu ứng Barnum — tức câu văn quá chung khiến ai đọc cũng thấy đúng với mình.",
-      "source_note_vi": "Tiêu chí đo độ phân hóa từ vựng (Jaccard similarity) kế thừa từ khung kiểm định chống Barnum ở báo cáo 04 (docs/nghien-cuu-tu-vi/04-GIAI-PHAU-TO-HOP-SAO-TREN-CUNG-TRONG-LUAN-GIAI.md).",
+      "summary_vi": "Mức trùng lặp từ vựng giữa văn bản luận giải của hai hồ sơ khác nhau phải được đo tự động để tránh hiệu ứng lời văn chung chung — tức câu chữ quá mơ hồ khiến ai đọc cũng thấy đúng với mình.",
+      "source_note_vi": "Tiêu chí đo độ phân hóa từ vựng (mức trùng lặp từ vựng giữa hai bản luận) kế thừa từ khung kiểm định chống câu văn chung chung trong báo cáo khảo sát tổ hợp sao trên cung.",
       "author_context": {
         "era_vi": "Thống kê văn bản hiện đại & tâm lý học thực nghiệm (Forer 1949) kiểm toán văn bản cổ học",
         "authors_vi": "Nhóm đo kiểm chất lượng diễn giải tại Viện Tử Vi Thực Chứng",
@@ -1634,7 +1634,7 @@
           "han_co": "交集",
           "han_thuong": "詞彙重疊度比",
           "viet_han_viet": "Giao Tập",
-          "viet_giai_nghia": "Phần từ khóa lặp lại giữa hai văn bản — tử số của công thức Jaccard |A ∩ B| / |A ∪ B|."
+          "viet_giai_nghia": "Phần từ khóa lặp lại giữa hai văn bản — tử số của tỷ lệ mức trùng lặp từ vựng |A ∩ B| / |A ∪ B|."
         },
         {
           "han_co": "區辨",
@@ -1657,7 +1657,7 @@
           "modern_meaning_vi": "Đo trước bằng code giúp phát hiện sớm mẫu câu sáo rỗng trước khi tới tay khách."
         }
       ],
-      "epistemic_stop_boundary_vi": "Điểm Jaccard thấp chỉ bảo đảm đầu ra không bị sao chép rập khuôn; nó chưa chứng minh nhận định đó khớp thực tế đời sống người dùng.",
+      "epistemic_stop_boundary_vi": "Mức trùng lặp từ vựng thấp chỉ bảo đảm đầu ra không bị sao chép rập khuôn; nó chưa chứng minh nhận định đó khớp thực tế đời sống người dùng.",
       "discourse_claims": [
         {
           "claim_id": "clm-tvt-10-q",
@@ -1670,14 +1670,14 @@
           "claim_id": "clm-tvt-10-c",
           "claim_type": "CLAIM",
           "school": "tu_vi",
-          "statement_vi": "Độ giống từ vựng Jaccard giữa văn bản luận giải của hai hồ sơ khác nhau phải được đo tự động để ngăn hiệu ứng Barnum — tức câu văn quá chung khiến ai đọc cũng thấy đúng với mình.",
+          "statement_vi": "Mức trùng lặp từ vựng giữa văn bản luận giải của hai hồ sơ khác nhau phải được đo tự động để tránh hiệu ứng lời văn chung chung — tức câu chữ quá mơ hồ khiến ai đọc cũng thấy đúng với mình.",
           "epistemic_tier": "TIER_B_MEASURED_CORPUS"
         },
         {
           "claim_id": "clm-tvt-10-e",
           "claim_type": "EVIDENCE",
           "school": "tu_vi",
-          "statement_vi": "Công thức Jaccard |A ∩ B| / |A ∪ B| đặt ngưỡng cảnh báo 0,15 (chờ số đo hợp nhất đầy đủ trên main sau PR #235).",
+          "statement_vi": "Tỷ lệ mức trùng lặp từ vựng |A ∩ B| / |A ∪ B| đặt ngưỡng cảnh báo 0,15 (sẽ tiếp tục cập nhật khi hoàn tất bộ đo hợp nhất trên kho chính).",
           "source_urn": "urn:yi:repo:docs/nghien-cuu-tu-vi/04-GIAI-PHAU-TO-HOP-SAO-TREN-CUNG-TRONG-LUAN-GIAI.md:L1-L40",
           "source_quote_zh": "",
           "epistemic_tier": "TIER_B_MEASURED_CORPUS"
@@ -1693,7 +1693,7 @@
           "claim_id": "clm-tvt-10-rev",
           "claim_type": "REVERSAL_BOUNDARY",
           "school": "tu_vi",
-          "statement_vi": "Độ trùng từ Jaccard >= 0,15 → bật cờ văn mẫu Barnum để biên tập lại.",
+          "statement_vi": "Mức trùng lặp từ vựng >= 0,15 → bật cờ cảnh báo văn mẫu chung chung để biên tập lại.",
           "epistemic_tier": "TIER_B_MEASURED_CORPUS"
         }
       ],
@@ -1725,7 +1725,7 @@
       ],
       "image_schema": {
         "schema_type": "BALANCE_FULCRUM",
-        "title_vi": "Cổng Jaccard chống hiệu ứng Barnum",
+        "title_vi": "Đo trùng từ vựng chống câu chung chung",
         "source_image_vi": "Độ trùng từ thấp (phân hóa rõ) ↔ Độ trùng từ cao (văn mẫu chung chung)",
         "nodes": [
           {
@@ -1733,7 +1733,7 @@
             "role": "lá số khác nhau"
           },
           {
-            "label_vi": "Tính Jaccard",
+            "label_vi": "Đo trùng lặp từ",
             "role": "|A ∩ B| / |A ∪ B|"
           },
           {
@@ -1741,7 +1741,7 @@
             "role": "cổng kiểm tra"
           },
           {
-            "label_vi": "Cảnh báo Barnum",
+            "label_vi": "Cảnh báo văn mẫu",
             "role": "khi trùng >= 0,15"
           }
         ],
@@ -1764,11 +1764,11 @@
         ],
         "structural_mappings": [
           {
-            "ancient": "Jaccard thấp",
+            "ancient": "Trùng lặp từ thấp",
             "modern": "Thông tin riêng bám sát cung vị"
           },
           {
-            "ancient": "Hiệu ứng Barnum",
+            "ancient": "Lời văn chung chung",
             "modern": "Văn mẫu mơ hồ ai đọc cũng gật"
           }
         ]
@@ -2563,9 +2563,9 @@
         "field": "jaccard_vuot_nguong",
         "value": true
       },
-      "primary_statement_vi": "Khi chỉ số trùng từ Jaccard giữa hai hồ sơ khác lá số nằm dưới ngưỡng 0,15, mỗi bài vận hạn phản ánh được sự khác biệt cấu trúc cung và sao riêng của hồ sơ đó.",
+      "primary_statement_vi": "Khi mức trùng lặp từ vựng giữa hai hồ sơ khác lá số nằm dưới ngưỡng 0,15, mỗi bài vận hạn phản ánh được sự khác biệt cấu trúc cung và sao riêng của hồ sơ đó.",
       "reversed_statement_vi": "Khi chỉ số trùng từ vượt ngưỡng 0,15, phải gắn cờ cảnh báo văn mẫu chung chung và yêu cầu viết lại bám sát tổ hợp cung/sao cụ thể.",
-      "why_root_vi": "Hiệu ứng Forer/Barnum xuất hiện khi entropy thông tin giữa các đầu ra sụp về gần 0: nhiều lá số khác nhau nhưng nhận cùng một gói lời khuyên chung.",
+      "why_root_vi": "Ảo giác thấy lời văn chung chung nói trúng mình xuất hiện khi độ đa dạng thông tin giữa các đầu ra sụp về gần 0: nhiều lá số khác nhau nhưng nhận cùng một gói lời khuyên chung.",
       "replaces_legacy_atom_ids": [],
       "source_license_spdx": "PUBLIC-DOMAIN",
       "exact_span_verified": true,
@@ -2573,7 +2573,7 @@
       "demo_scenarios": [
         {
           "id": "tvt-10-nen",
-          "label_vi": "Jaccard < 0,15 (đầu ra phân hóa tốt)",
+          "label_vi": "Trùng lặp từ vựng < 0,15 (phân hóa tốt)",
           "facts": {
             "school_active": true,
             "jaccard_vuot_nguong": false
@@ -2582,7 +2582,7 @@
         },
         {
           "id": "tvt-10-dao",
-          "label_vi": "Jaccard >= 0,15 (trùng lặp văn mẫu)",
+          "label_vi": "Trùng lặp từ vựng >= 0,15 (văn mẫu)",
           "facts": {
             "school_active": true,
             "jaccard_vuot_nguong": true
