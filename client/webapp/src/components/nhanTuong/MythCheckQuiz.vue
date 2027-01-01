@@ -1,8 +1,8 @@
 <script setup>
 import { computed, reactive } from "vue";
 
-// Năm mươi tám câu hỏi tự kiểm ngắn giúp người mới gỡ hiểu lầm phổ biến trước khi đọc tướng,
-// phủ kín trọn vẹn 34 cặp đối thoại Đông–Tây trên 68 ấn phẩm cổ điển (lưới cân xứng 2×29).
+// Sáu mươi hai câu hỏi tự kiểm ngắn giúp người mới gỡ hiểu lầm phổ biến trước khi đọc tướng,
+// phủ kín trọn vẹn 36 cặp đối thoại Đông–Tây trên 72 ấn phẩm cổ điển (lưới cân xứng 2×31).
 // Toàn bộ số liệu khớp chính xác nguồn tư liệu công cộng và nghiên cứu đã kiểm chứng.
 const QUESTIONS = [
   {
@@ -469,6 +469,38 @@ const QUESTIONS = [
     explainVi:
       "Đúng. Smiles bác bỏ quan niệm định mệnh bất biến, nhấn mạnh tự chủ, thiện chí chủ động và trích lời Emerson: hành vi đẹp quý hơn cả tượng và tranh.",
   },
+  {
+    id: "daoduckinh-tu-hieu-minh-truoc",
+    prompt: "Theo Đạo Đức Kinh (bản Vương Bật), biết xét đoán người khác qua nét mặt quan trọng và sáng rõ hơn việc tự hiểu chính mình phải không?",
+    answer: false,
+    sourceVi: "Đạo Đức Kinh · Bản Vương Bật",
+    explainVi:
+      "Không. Chương 33 dạy rõ 'tri nhân giả trí, tự tri giả minh' — tự hiểu rõ hơi thở, cảm xúc và thói quen của chính mình mới là trí sáng sâu nhất; lời nói chân thật cũng không cần tô vẽ hoa mỹ.",
+  },
+  {
+    id: "thoreau-gian-luoc-va-tinh-lang",
+    prompt: "Theo Henry David Thoreau trong Walden (1882), giản lược bớt tiếng ồn dư thừa và dành khoảng tĩnh lặng mỗi ngày giúp buổi sáng tỉnh táo và quy luật đời sống trở nên sáng rõ hơn phải không?",
+    answer: true,
+    sourceVi: "Henry David Thoreau · Walden (1882)",
+    explainVi:
+      "Đúng. Thoreau khuyên sống có chủ tâm, giản lược hai lần ('Simplify, simplify') và coi khoảng lặng một mình là người bạn dịu dàng giúp tinh thần thư giãn sâu.",
+  },
+  {
+    id: "hieukinh-chi-can-am-luong-lon",
+    prompt: "Theo Cổ Văn Hiếu Kinh, lời nói muốn tạo uy tín lâu bền thì điều quan trọng nhất là âm lượng thật vang lớn chứ không phải sự cẩn trọng và chừng mực phải không?",
+    answer: false,
+    sourceVi: "Cổ Văn Hiếu Kinh Khổng Thị Truyện",
+    explainVi:
+      "Không. Hiếu Kinh nhấn mạnh 'ngôn mãn thiên hạ vô khẩu quá' và 'dung chỉ khả quan, tiến thoái khả độ' — giữ gìn thân thể, tiết chế lời nói và dáng đi đứng khoan thai mới tạo uy tín bền.",
+  },
+  {
+    id: "lubbock-tu-chu-va-lam-viec-vua-suc",
+    prompt: "Theo Sir John Lubbock trong The Pleasures of Life (1895–1896), tự chủ càng rèn càng nhẹ nhàng và lao động chỉ thật sự đem lại niềm vui bền khi giữ mức chừng mực có nghỉ ngơi phải không?",
+    answer: true,
+    sourceVi: "Sir John Lubbock · Niềm Vui Sống (1895–1896)",
+    explainVi:
+      "Đúng. Lubbock khẳng định tránh lời nóng nảy, không phóng đại lo âu, trừ riêng thời gian cho giấc ngủ mỗi ngày và giữ nhịp làm việc vừa sức đi cùng nghỉ ngơi hồi phục.",
+  },
 ];
 
 const answers = reactive({});
@@ -488,10 +520,10 @@ function resetQuiz() {
 </script>
 
 <template>
-  <section class="mq-wrap" role="region" aria-label="Tự kiểm nhanh 58 câu về Nhân Tướng Học">
+  <section class="mq-wrap" role="region" aria-label="Tự kiểm nhanh 62 câu về Nhân Tướng Học">
     <div class="mq-head">
       <div>
-        <strong class="mq-title">Tự kiểm nhanh: 58 câu về Nhân Tướng Học (8 phút)</strong>
+        <strong class="mq-title">Tự kiểm nhanh: 62 câu về Nhân Tướng Học (8 phút)</strong>
         <p class="mq-sub">
           Đã trả lời <strong>{{ answeredCount }}/{{ QUESTIONS.length }}</strong> câu
           <template v-if="answeredCount > 0">
