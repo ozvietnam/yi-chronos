@@ -1812,6 +1812,31 @@ def luc_hao_feedback(request: LucHaoFeedbackRequest, caller: dict = Depends(requ
 
 @app.post("/api/lien-hoa/cast")
 def lien_hoa_cast(request: LienHoaCastRequest) -> dict[str, object]:
+    raw_birth = (request.birth_datetime_local or "").strip()
+    bt_chart = None
+    tz_now = None
+    cast_raw = None
+    if raw_birth:
+        from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+        from core import doi_gio
+        from engine.bat_tu import cast_bat_tu
+
+        tz_birth = (request.timezone or "Asia/Ho_Chi_Minh").strip() or "Asia/Ho_Chi_Minh"
+        try:
+            tz_now = doi_gio.mui_hien_tai(tz_birth)
+            ZoneInfo(doi_gio.mui_hien_tai(tz_birth))
+        except (ZoneInfoNotFoundError, ValueError, KeyError) as exc:
+            raise HTTPException(status_code=422, detail="Múi giờ không hợp lệ.") from exc
+        try:
+            bt_chart = cast_bat_tu(
+                birth_datetime_local=raw_birth,
+                timezone=tz_birth,
+                gender=request.gender,
+            )
+            cast_raw = (request.cast_datetime_local or "").strip() or None
+        except (ValueError, OverflowError, ZoneInfoNotFoundError) as exc:
+            raise HTTPException(status_code=422, detail="Ngày giờ sinh hoặc giờ gieo quẻ không hợp lệ.") from exc
+
     result = cast_lien_hoa(
         number_right_hand=request.number_right_hand,
         number_left_hand=request.number_left_hand,
@@ -1825,30 +1850,16 @@ def lien_hoa_cast(request: LienHoaCastRequest) -> dict[str, object]:
         "ziwei_ruleset_label": ZIWEI_RULESET_LABEL,
         "lien_hoa_state": result,
     }
-    raw_birth = (request.birth_datetime_local or "").strip()
-    if raw_birth:
-        from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
-        from core import doi_gio
-        from engine.bat_tu import cast_bat_tu
+    if bt_chart is not None and tz_now is not None:
+        from zoneinfo import ZoneInfoNotFoundError
         from engine.lien_hoa.cross import cross_check_lien_hoa_bat_tu
 
-        tz_birth = (request.timezone or "Asia/Ho_Chi_Minh").strip() or "Asia/Ho_Chi_Minh"
         try:
-            ZoneInfo(doi_gio.mui_hien_tai(tz_birth))
-        except (ZoneInfoNotFoundError, ValueError, KeyError) as exc:
-            raise HTTPException(status_code=422, detail="Múi giờ không hợp lệ.") from exc
-        try:
-            bt_chart = cast_bat_tu(
-                birth_datetime_local=raw_birth,
-                timezone=tz_birth,
-                gender=request.gender,
-            )
-            cast_raw = (request.cast_datetime_local or "").strip() or None
             resp["bat_tu_cross"] = cross_check_lien_hoa_bat_tu(
                 result,
                 bt_chart,
                 cast_datetime_local=cast_raw,
-                timezone=doi_gio.mui_hien_tai(tz_birth),
+                timezone=tz_now,
             )
         except (ValueError, OverflowError, ZoneInfoNotFoundError) as exc:
             raise HTTPException(status_code=422, detail="Ngày giờ sinh hoặc giờ gieo quẻ không hợp lệ.") from exc

@@ -53,6 +53,7 @@ THEM = {
     "target_year": 2027, "target_month": 3, "start_date": "2027-03-01", "end_date": "2027-03-10", "year": 2027, "include_interpretation": True,
     "chu_de": "su_nghiep", "auto_load_user": False, "now_solar": "2027-03-01 09:00", "span_months": 2, "name_a": "A", "name_b": "B",
     "from_age": 1, "to_age": 5, "year_chi_list": ["Tý", "Mão"], "facing_deg": 180.0,
+    "question_text": "Thử", "number_right_hand": 3, "number_left_hand": 5,
 }
 
 
