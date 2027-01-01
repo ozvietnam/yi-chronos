@@ -124,7 +124,8 @@ def _std_meridian_for_gio(chuan_iso: str, timezone_name: str | None) -> float:
         if tz_low == "etc/gmt-8":
             return 120.0
         try:
-            offset = dt.replace(tzinfo=ZoneInfo(tz)).utcoffset()
+            from core import doi_gio
+            offset = dt.replace(tzinfo=ZoneInfo(doi_gio.mui_dung(dt, tz))).utcoffset()
         except (ZoneInfoNotFoundError, ValueError, KeyError, OverflowError):
             return VN_CIVIL_MERIDIAN
     if offset is None:
