@@ -32,7 +32,8 @@ def _seed_tmp_db(db_path: Path) -> None:
             is_cong_thuc INTEGER DEFAULT 0,
             is_luan_giai INTEGER DEFAULT 0,
             is_to_hop INTEGER DEFAULT 0,
-            is_kinh_nghiem INTEGER DEFAULT 0
+            is_kinh_nghiem INTEGER DEFAULT 0,
+            knowledge_categories_json TEXT
         );
         CREATE TABLE atomic_questions (
             atom_id INTEGER PRIMARY KEY,
@@ -235,9 +236,22 @@ def test_atomization_verify_and_bulk_bounds(tmp_path: Path, monkeypatch) -> None
     _seed_tmp_db(db_path)
     monkeypatch.setattr(atom_mod, "DB_PATH", db_path)
     monkeypatch.setattr(atom_mod, "PROJECT_ROOT", tmp_path)
+
+    # Khóa owner-only trên cả 3 endpoint atom/verify/verify-bulk
+    assert client.get("/api/atomization/atom/10").status_code in (401, 403)
+    assert client.post("/api/atomization/verify/10?verdict=1").status_code in (401, 403)
+    assert client.post("/api/atomization/verify-bulk?verdict=1", json=[10]).status_code in (401, 403)
+
     main_mod.app.dependency_overrides[atom_mod.require_owner] = lambda: {"user_id": 1, "role": "owner"}
     try:
         big = str((1 << 63) + 5)
+        max_int64 = str((1 << 63) - 1)
+        assert client.get(f"/api/atomization/atom/{big}").status_code == 422
+        assert client.get("/api/atomization/atom/0").status_code == 422
+        assert client.get("/api/atomization/atom/-1").status_code == 422
+        assert client.get(f"/api/atomization/atom/{max_int64}").status_code == 404
+        assert client.get("/api/atomization/atom/10").status_code == 200
+
         assert client.post(f"/api/atomization/verify/{big}?verdict=1").status_code == 422
         assert client.post("/api/atomization/verify/0?verdict=1").status_code == 422
         assert client.post("/api/atomization/verify/-5?verdict=1").status_code == 422
@@ -251,8 +265,23 @@ def test_atomization_verify_and_bulk_bounds(tmp_path: Path, monkeypatch) -> None
         assert client.post("/api/atomization/verify-bulk?verdict=1", json=[0]).status_code == 422
         assert client.post("/api/atomization/verify-bulk?verdict=1", json=[1 << 63]).status_code == 422
         assert client.post("/api/atomization/verify-bulk?verdict=1", json=list(range(1, 502))).status_code == 422
+        assert client.post("/api/atomization/verify-bulk?verdict=0", json=list(range(100, 600))).status_code == 200
         assert client.post("/api/atomization/verify-bulk?verdict=-1", json=[10, 10, 12]).json() == {
             "updated": 2, "verdict": -1,
         }
+
+        conn = sqlite3.connect(db_path)
+        try:
+            rows = dict(conn.execute("SELECT atom_id, founder_verified FROM atomic_questions").fetchall())
+            confs = dict(conn.execute("SELECT atom_id, confidence FROM atomic_questions").fetchall())
+        finally:
+            conn.close()
+        assert rows == {10: -1, 11: -1, 12: -1}
+        assert confs[10] == 0.0 and confs[12] == 0.0
+
+        # OpenAPI schema khai báo rõ minimum/maximum cho verify-bulk items
+        bulk_schema = main_mod.app.openapi()["paths"]["/api/atomization/verify-bulk"]["post"]["requestBody"]["content"]["application/json"]["schema"]
+        assert bulk_schema["items"]["minimum"] == 1
+        assert bulk_schema["items"]["maximum"] == (1 << 63) - 1
     finally:
         main_mod.app.dependency_overrides.pop(atom_mod.require_owner, None)
