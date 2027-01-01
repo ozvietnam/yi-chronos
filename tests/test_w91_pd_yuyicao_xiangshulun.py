@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Kiểm thử Wave 91: Ngụ Ý Thảo (4 quyển) & Dịch Học Tượng Số Luận (7 tệp)."""
+"""Kiểm thử Wave 91: Ngụ Ý Thảo Dụ Xương 4Q (Dịch Học Tượng Số Luận giữ bản W32 trong #1968)."""
 from __future__ import annotations
 
 import json
@@ -38,7 +38,6 @@ _HOAGIAP_RE = re.compile(r"\b(" + "|".join(_STEMS) + r")\s+(" + "|".join(_BRANCH
 
 _EXPECTED_W91 = {
     "kinh-dich-ngu-y-thao-du-xuong-pd": ("kinh_dich", "dong_y_van_khi", "dong_y_van_khi", 10),
-    "hoang-cuc-dich-hoc-tuong-so-luan-hoang-tong-hy-pd": ("ha_lac_hoang_cuc", "hoang_cuc", "hoang_cuc", 10),
 }
 
 
@@ -189,23 +188,4 @@ def test_w91_domain_accuracy_and_scholarly_notes() -> None:
     ):
         assert req in yy, f"Missing marker in Yuyicao: {req}"
 
-    xs = (
-        _ROOT / "data" / "restored_books" / "hoang-cuc-dich-hoc-tuong-so-luan-hoang-tong-hy-pd" / "content.md"
-    ).read_text(encoding="utf-8")
-    xs_m = (
-        _ROOT / "data" / "restored_books" / "hoang-cuc-dich-hoc-tuong-so-luan-hoang-tong-hy-pd" / "manifest.json"
-    ).read_text(encoding="utf-8")
-    for req in (
-        "Hoàng Tông Hy",
-        "61.075",
-        "3.528",
-        "Thất tượng chính thống",
-        "Tứ ngụy tượng",
-        "Thương Long",
-        "6.561",
-        "16.796.160.000",
-        "Siêu thần",
-        "Tam thức",
-    ):
-        assert req in xs, f"Missing marker in Xiangshulun: {req}"
-    assert "Dụ Xương" in yy_m and "Hoàng Tông Hy" in xs_m
+    assert "Dụ Xương" in yy_m

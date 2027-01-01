@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Kiểm thử Wave 83: Phụ Nhân Đại Toàn Lương Phương (Trần Tự Minh 24Q) & Lan Thất Bí Tàng (Lý Đông Viên 3Q)."""
+"""Kiểm thử Wave 83: Phụ Nhân Đại Toàn Lương Phương (Trần Tự Minh 24Q; Lan Thất Bí Tàng đã có trên main tại W192/#1939)."""
 from __future__ import annotations
 
 import json
@@ -38,7 +38,6 @@ _HOAGIAP_RE = re.compile(r"\b(" + "|".join(_STEMS) + r")\s+(" + "|".join(_BRANCH
 
 _EXPECTED_W83 = {
     "kinh-dich-phu-nhan-dai-toan-luong-phuong-pd": ("kinh_dich", "dong_y_van_khi", "dong_y_van_khi", 10),
-    "kinh-dich-lan-that-bi-tang-ly-dong-vien-pd": ("kinh_dich", "dong_y_van_khi", "dong_y_van_khi", 10),
 }
 
 
@@ -187,23 +186,4 @@ def test_w83_domain_accuracy_and_scholarly_notes() -> None:
     ):
         assert req in fr, f"Missing marker in Furen: {req}"
 
-    ls = (
-        _ROOT / "data" / "restored_books" / "kinh-dich-lan-that-bi-tang-ly-dong-vien-pd" / "content.md"
-    ).read_text(encoding="utf-8")
-    ls_m = (
-        _ROOT / "data" / "restored_books" / "kinh-dich-lan-that-bi-tang-ly-dong-vien-pd" / "manifest.json"
-    ).read_text(encoding="utf-8")
-    for req in (
-        "Lý Đông Viên",
-        "47.415",
-        "4.231",
-        "La Thiên Ích",
-        "1276",
-        "Hứa Doãn Tông",
-        "Chỉ truật hoàn",
-        "quẻ Chấn",
-        "21 môn",
-        "Sang môn",
-    ):
-        assert req in ls, f"Missing marker in Lanshi: {req}"
-    assert "Trần Tự Minh" in fr_m and "Lý Đông Viên" in ls_m
+    assert "Trần Tự Minh" in fr_m

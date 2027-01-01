@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Kiểm thử Wave 92: Thượng Luận Thiên (12 tệp) & Quan Vật Ngoại Thiên Diễn Nghĩa (11 tệp)."""
+"""Kiểm thử Wave 92: Thượng Luận Thiên Dụ Xương 12 tệp (Quan Vật Ngoại Thiên Diễn Nghĩa giữ bản W44 trong #1968)."""
 from __future__ import annotations
 
 import json
@@ -38,7 +38,6 @@ _HOAGIAP_RE = re.compile(r"\b(" + "|".join(_STEMS) + r")\s+(" + "|".join(_BRANCH
 
 _EXPECTED_W92 = {
     "kinh-dich-thuong-luan-thien-du-xuong-pd": ("kinh_dich", "dong_y_van_khi", "dong_y_van_khi", 10),
-    "hoang-cuc-quan-vat-ngoai-thien-dien-nghia-pd": ("ha_lac_hoang_cuc", "hoang_cuc", "hoang_cuc", 10),
 }
 
 
@@ -189,23 +188,4 @@ def test_w92_domain_accuracy_and_scholarly_notes() -> None:
     ):
         assert req in sl, f"Missing marker in Shanglunpian: {req}"
 
-    wy = (
-        _ROOT / "data" / "restored_books" / "hoang-cuc-quan-vat-ngoai-thien-dien-nghia-pd" / "content.md"
-    ).read_text(encoding="utf-8")
-    wy_m = (
-        _ROOT / "data" / "restored_books" / "hoang-cuc-quan-vat-ngoai-thien-dien-nghia-pd" / "manifest.json"
-    ).read_text(encoding="utf-8")
-    for req in (
-        "Trương Hành Thành",
-        "87.198",
-        "4.729",
-        "Vĩnh Lạc Đại Điển",
-        "Tuyên Dạ",
-        "Cái Thiên",
-        "Hồn Thiên",
-        "Lý Đĩnh Chi",
-        "Bĩ – Thái",
-        "7/10",
-    ):
-        assert req in wy, f"Missing marker in Waiyanyi: {req}"
-    assert "Dụ Xương" in sl_m and "Trương Hành Thành" in wy_m
+    assert "Dụ Xương" in sl_m

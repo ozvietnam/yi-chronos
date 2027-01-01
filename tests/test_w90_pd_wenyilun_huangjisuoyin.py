@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Kiểm thử Wave 90: Ôn Dịch Luận (4 tệp) & Hoàng Cực Kinh Thế Sách Ẩn (4 tệp)."""
+"""Kiểm thử Wave 90: Ôn Dịch Luận Ngô Hữu Tính (Sách Ẩn giữ bản W24/W36 trong #1968)."""
 from __future__ import annotations
 
 import json
@@ -38,7 +38,6 @@ _HOAGIAP_RE = re.compile(r"\b(" + "|".join(_STEMS) + r")\s+(" + "|".join(_BRANCH
 
 _EXPECTED_W90 = {
     "kinh-dich-on-dich-luan-ngo-huu-tinh-pd": ("kinh_dich", "dong_y_van_khi", "dong_y_van_khi", 10),
-    "hoang-cuc-kinh-the-sach-an-truong-hanh-thanh-pd": ("ha_lac_hoang_cuc", "hoang_cuc", "hoang_cuc", 10),
 }
 
 
@@ -189,23 +188,4 @@ def test_w90_domain_accuracy_and_scholarly_notes() -> None:
     ):
         assert req in wy, f"Missing marker in Wenyilun: {req}"
 
-    hj = (
-        _ROOT / "data" / "restored_books" / "hoang-cuc-kinh-the-sach-an-truong-hanh-thanh-pd" / "content.md"
-    ).read_text(encoding="utf-8")
-    hj_m = (
-        _ROOT / "data" / "restored_books" / "hoang-cuc-kinh-the-sach-an-truong-hanh-thanh-pd" / "manifest.json"
-    ).read_text(encoding="utf-8")
-    for req in (
-        "Trương Hành Thành",
-        "1166",
-        "30.902",
-        "1.109",
-        "Vĩnh Lạc Đại Điển",
-        "129.600",
-        "138.240",
-        "122.880",
-        "86.400",
-        "Dĩ vật quan vật",
-    ):
-        assert req in hj, f"Missing marker in Huangjisuoyin: {req}"
-    assert "Ngô Hữu Tính" in wy_m and "Trương Hành Thành" in hj_m
+    assert "Ngô Hữu Tính" in wy_m
