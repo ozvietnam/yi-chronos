@@ -1228,6 +1228,17 @@ const BRIDGES = [
     westView: "Hiểu tận gốc rễ thay vì học vẹt lặp lại và nuôi dần khả năng nhận biết rõ trạng thái cơ thể lẫn nội tâm.",
     action: "Hôm nay dừng 3 lần kiểm tra nhanh: mắt có căng không, lời có dịu chưa và chỗ nào chưa rõ thì thẳng thắn nhận.",
   },
+  {
+    id: "ai-cong-pestalozzi-1894",
+    short: "Sắc không khoe & Nâng đỡ dịu dàng",
+    eastSource: "Tuân Tử · Ai Công Thiên",
+    eastQuote: "“Lòng nhân nghĩa ở bên trong mà sắc mặt không khoe, suy nghĩ sáng rõ mà lời nói không tranh giành.”",
+    eastView: "Kiểm kỹ điều mình biết, nói và làm thay vì ham nhiều; tôn trọng nét riêng từng người và linh hoạt theo hoàn cảnh.",
+    westSource: "Johann Heinrich Pestalozzi (1894)",
+    westQuote: "“Rất nhiều năng lực tưởng như bị lãng quên vẫn có thể nảy nở nhờ sự nâng đỡ và khích lệ dịu dàng.”",
+    westView: "Hòa điệu với quy luật tự nhiên, gắn tình thương với sự tin cậy và kiên nhẫn tiến bộ từng bước nhỏ vững vàng.",
+    action: "Hôm nay gửi một lời khích lệ cụ thể thay vì góp ý gay gắt, và giữ đúng một việc nhỏ cốt lõi trong tầm tay.",
+  },
 ];
 
 const selectedId = ref("fold");

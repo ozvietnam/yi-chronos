@@ -1,4 +1,4 @@
-// Danh mục tường minh 222 ấn phẩm PDF cổ điển công cộng (111 Á Đông · 111 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
+// Danh mục tường minh 224 ấn phẩm PDF cổ điển công cộng (112 Á Đông · 112 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
 export const PDF_CATALOG = [
   {
     "id": "nhan-tuong-linh-khu-ngu-sac-pd",
@@ -1331,5 +1331,17 @@ export const PDF_CATALOG = [
     "tradition": "tay",
     "title": "Comenius · Đại Giáo Huấn (1907)",
     "sub": "8 tr A5 · Hiểu tận gốc, gương sáng, điều độ & tự nhận biết"
+  },
+  {
+    "id": "nhan-tuong-tuan-tu-ai-cong-pd",
+    "tradition": "dong",
+    "title": "Tuân Tử · Ai Công Thiên",
+    "sub": "8 tr A5 · Kiểm kỹ lời nói, sắc không khoe & sống có hướng"
+  },
+  {
+    "id": "nhan-tuong-pestalozzi-1894-pd",
+    "tradition": "tay",
+    "title": "Pestalozzi · Dẫn Lối (1894)",
+    "sub": "8 tr A5 · Nâng đỡ dịu dàng, hòa điệu & từng bước nhỏ"
   }
 ];

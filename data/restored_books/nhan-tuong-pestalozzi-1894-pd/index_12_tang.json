@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-pestalozzi-1894-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn từ How Gertrude Teaches Her Children (1894) về nâng đỡ dịu dàng, hòa điệu với tự nhiên, tình thương–niềm tin và tiến bộ từng bước nhỏ.",
+  "monographs": [
+    {
+      "slug": "ps-01-nang-do-diu-dang-khoi-day-nang-luc",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Rất nhiều năng lực tưởng bị bỏ quên vẫn nảy mầm khi có sự nâng đỡ và khích lệ dịu dàng",
+      "title_zh": "How Gertrude Teaches · Gentle Help & Stimulus",
+      "primary_source_url": "https://archive.org/details/howgertrudeteach00pestuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "how many apparently wasted and neglected powers can be used and increased by gentle help and stimulus.",
+      "summary_vi": "Một lời nhắc tràn đầy thiện ý đối lập hoàn toàn với định kiến cứng: đôi khi một ánh mắt mỏi mệt hay phong thái rụt rè chỉ cần chút khích lệ nhẹ nhàng và môi trường tôn trọng để tỏa sáng lại.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu giáo dục và tâm lý học phát triển phạm vi công cộng (Johann Heinrich Pestalozzi, London: Swan Sonnenschein & Co. / Syracuse: C. W. Bardeen, 1894, Internet Archive). Chỉ dùng để hiểu sức mạnh của sự hỗ trợ dịu dàng, hòa điệu giữa nỗ lực con người và quy luật tự nhiên, tình thương–niềm tin–lòng biết ơn, tiến bộ từng bước nhỏ và gắn kết cảm xúc bên trong với đạo đức công bằng — không thay thế chẩn đoán y khoa hay đoán mệnh. Chọn lời động viên cụ thể và kiên nhẫn thay vì gắn nhãn yếu hay kém.",
+      "author_context": {
+        "era_vi": "Ấn bản London: Swan Sonnenschein & Co. / Syracuse: C. W. Bardeen, 1894 (IA)",
+        "authors_vi": "Johann Heinrich Pestalozzi (1894 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Rất nhiều năng lực tưởng như bị lãng quên có thể hồi sinh và lớn mạnh nhờ sự nâng đỡ, khích lệ dịu dàng; sức mạnh của phương pháp nằm ở sự hòa điệu với vận động tự nhiên; tình thương và sự tin cậy gắn liền nhau để nảy mầm lòng biết ơn; hiểu biết vững vàng lớn lên dần từng bước qua quan sát và thực hành; giữ tâm ý tự nhiên hòa hợp với lẽ công bằng và đạo đức; luôn đi từ nhận thức rõ ràng ở từng việc nhỏ trước khi khái quát rộng.",
+        "polemical_target_vi": "Ép buộc cứng nhắc ngược nhịp tự nhiên, đánh giá vội năng lực người đang cần nâng đỡ, học thuộc từ ngữ trống rỗng thiếu quan sát thật và tách rời tình thương khỏi lẽ công bằng."
+      }
+    },
+    {
+      "slug": "ps-02-hoa-dieu-voi-tu-nhien",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Sức mạnh của phương pháp nằm ở sự hòa điệu với quy luật vận động tự nhiên",
+      "title_zh": "How Gertrude Teaches · Harmony with Nature",
+      "primary_source_url": "https://archive.org/details/howgertrudeteach00pestuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "But the power of the Art depends on the harmony of its results and work, with the essential workings of Nature.",
+      "summary_vi": "Khớp trực tiếp với tinh thần biện hồ vạn vật chi tình tính của Tuân Tử (#223): thói quen rèn luyện tốt luôn đi cùng nhịp ngủ–thở–vận động tự nhiên của cơ thể chứ không gồng ép ngược lại.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu giáo dục và tâm lý học phát triển phạm vi công cộng (Johann Heinrich Pestalozzi, London: Swan Sonnenschein & Co. / Syracuse: C. W. Bardeen, 1894, Internet Archive). Chỉ dùng để hiểu sức mạnh của sự hỗ trợ dịu dàng, hòa điệu giữa nỗ lực con người và quy luật tự nhiên, tình thương–niềm tin–lòng biết ơn, tiến bộ từng bước nhỏ và gắn kết cảm xúc bên trong với đạo đức công bằng — không thay thế chẩn đoán y khoa hay đoán mệnh. Chấp nhận mỗi mùa trong năm và mỗi tuần sức khỏe có nhịp năng lượng khác nhau.",
+      "author_context": {
+        "era_vi": "Ấn bản London: Swan Sonnenschein & Co. / Syracuse: C. W. Bardeen, 1894 (IA)",
+        "authors_vi": "Johann Heinrich Pestalozzi (1894 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Rất nhiều năng lực tưởng như bị lãng quên có thể hồi sinh và lớn mạnh nhờ sự nâng đỡ, khích lệ dịu dàng; sức mạnh của phương pháp nằm ở sự hòa điệu với vận động tự nhiên; tình thương và sự tin cậy gắn liền nhau để nảy mầm lòng biết ơn; hiểu biết vững vàng lớn lên dần từng bước qua quan sát và thực hành; giữ tâm ý tự nhiên hòa hợp với lẽ công bằng và đạo đức; luôn đi từ nhận thức rõ ràng ở từng việc nhỏ trước khi khái quát rộng.",
+        "polemical_target_vi": "Ép buộc cứng nhắc ngược nhịp tự nhiên, đánh giá vội năng lực người đang cần nâng đỡ, học thuộc từ ngữ trống rỗng thiếu quan sát thật và tách rời tình thương khỏi lẽ công bằng."
+      }
+    },
+    {
+      "slug": "ps-03-tinh-thuong-niem-tin-va-biet-on",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Tình thương và sự tin cậy gắn kết nhau để gieo mầm đầu tiên của lòng biết ơn",
+      "title_zh": "How Gertrude Teaches · Love, Trust & Gratitude",
+      "primary_source_url": "https://archive.org/details/howgertrudeteach00pestuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "These actions produce the union of the feelings of love and trust, and develop the first germ of gratitude.",
+      "summary_vi": "Sắc mặt ấm và giọng nói an tâm không tự nhiên mà có: chúng lớn lên trong những cuộc gặp mà người ta cảm thấy được tin cậy, được lắng nghe và biết trân quý nhau.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu giáo dục và tâm lý học phát triển phạm vi công cộng (Johann Heinrich Pestalozzi, London: Swan Sonnenschein & Co. / Syracuse: C. W. Bardeen, 1894, Internet Archive). Chỉ dùng để hiểu sức mạnh của sự hỗ trợ dịu dàng, hòa điệu giữa nỗ lực con người và quy luật tự nhiên, tình thương–niềm tin–lòng biết ơn, tiến bộ từng bước nhỏ và gắn kết cảm xúc bên trong với đạo đức công bằng — không thay thế chẩn đoán y khoa hay đoán mệnh. Nuôi một câu cảm ơn chân thành mỗi ngày trong gia đình và công việc.",
+      "author_context": {
+        "era_vi": "Ấn bản London: Swan Sonnenschein & Co. / Syracuse: C. W. Bardeen, 1894 (IA)",
+        "authors_vi": "Johann Heinrich Pestalozzi (1894 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Rất nhiều năng lực tưởng như bị lãng quên có thể hồi sinh và lớn mạnh nhờ sự nâng đỡ, khích lệ dịu dàng; sức mạnh của phương pháp nằm ở sự hòa điệu với vận động tự nhiên; tình thương và sự tin cậy gắn liền nhau để nảy mầm lòng biết ơn; hiểu biết vững vàng lớn lên dần từng bước qua quan sát và thực hành; giữ tâm ý tự nhiên hòa hợp với lẽ công bằng và đạo đức; luôn đi từ nhận thức rõ ràng ở từng việc nhỏ trước khi khái quát rộng.",
+        "polemical_target_vi": "Ép buộc cứng nhắc ngược nhịp tự nhiên, đánh giá vội năng lực người đang cần nâng đỡ, học thuộc từ ngữ trống rỗng thiếu quan sát thật và tách rời tình thương khỏi lẽ công bằng."
+      }
+    },
+    {
+      "slug": "ps-04-tien-tung-buoc-nho-de-hieu-sau",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Tiến từng bước nhỏ vững vàng không chỉ giúp đoán đúng mà giúp thực sự thấy và hiểu rõ",
+      "title_zh": "How Gertrude Teaches · Step by Step",
+      "primary_source_url": "https://archive.org/details/howgertrudeteach00pestuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "I learnt gradually, step by step, not only to guess its effect upon other branches, but to see and understand it.",
+      "summary_vi": "Đồng điệu với vụ thẩm kỳ sở tri của Tuân Tử (#223): học đều từng nấc nhỏ chậm mà chắc giúp chuyển từ phỏng đoán mơ hồ sang hiểu biết sáng rõ.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu giáo dục và tâm lý học phát triển phạm vi công cộng (Johann Heinrich Pestalozzi, London: Swan Sonnenschein & Co. / Syracuse: C. W. Bardeen, 1894, Internet Archive). Chỉ dùng để hiểu sức mạnh của sự hỗ trợ dịu dàng, hòa điệu giữa nỗ lực con người và quy luật tự nhiên, tình thương–niềm tin–lòng biết ơn, tiến bộ từng bước nhỏ và gắn kết cảm xúc bên trong với đạo đức công bằng — không thay thế chẩn đoán y khoa hay đoán mệnh. Không vội rút ra kết luận lớn khi mới có một mảnh quan sát nhỏ.",
+      "author_context": {
+        "era_vi": "Ấn bản London: Swan Sonnenschein & Co. / Syracuse: C. W. Bardeen, 1894 (IA)",
+        "authors_vi": "Johann Heinrich Pestalozzi (1894 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Rất nhiều năng lực tưởng như bị lãng quên có thể hồi sinh và lớn mạnh nhờ sự nâng đỡ, khích lệ dịu dàng; sức mạnh của phương pháp nằm ở sự hòa điệu với vận động tự nhiên; tình thương và sự tin cậy gắn liền nhau để nảy mầm lòng biết ơn; hiểu biết vững vàng lớn lên dần từng bước qua quan sát và thực hành; giữ tâm ý tự nhiên hòa hợp với lẽ công bằng và đạo đức; luôn đi từ nhận thức rõ ràng ở từng việc nhỏ trước khi khái quát rộng.",
+        "polemical_target_vi": "Ép buộc cứng nhắc ngược nhịp tự nhiên, đánh giá vội năng lực người đang cần nâng đỡ, học thuộc từ ngữ trống rỗng thiếu quan sát thật và tách rời tình thương khỏi lẽ công bằng."
+      }
+    },
+    {
+      "slug": "ps-05-hoa-hop-cam-xuc-va-cong-bang",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Đưa cảm xúc tự nhiên bên trong hòa hợp với lẽ công bằng và chuẩn mực đạo đức",
+      "title_zh": "How Gertrude Teaches · Inner Feelings & Morality",
+      "primary_source_url": "https://archive.org/details/howgertrudeteach00pestuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "bringing my innate feelings into harmony with my conceptions of civil rights and of morality.",
+      "summary_vi": "Nhân hậu mà thiếu công bằng dễ sinh thiên vị; nguyên tắc mà thiếu tình người dễ thành lạnh lùng. Hòa điệu cả hai giúp ánh nhìn vừa ngay thẳng vừa dịu dàng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu giáo dục và tâm lý học phát triển phạm vi công cộng (Johann Heinrich Pestalozzi, London: Swan Sonnenschein & Co. / Syracuse: C. W. Bardeen, 1894, Internet Archive). Chỉ dùng để hiểu sức mạnh của sự hỗ trợ dịu dàng, hòa điệu giữa nỗ lực con người và quy luật tự nhiên, tình thương–niềm tin–lòng biết ơn, tiến bộ từng bước nhỏ và gắn kết cảm xúc bên trong với đạo đức công bằng — không thay thế chẩn đoán y khoa hay đoán mệnh. Kiểm tra song song: cách nói này có vừa thật, vừa công bằng, vừa dịu không?",
+      "author_context": {
+        "era_vi": "Ấn bản London: Swan Sonnenschein & Co. / Syracuse: C. W. Bardeen, 1894 (IA)",
+        "authors_vi": "Johann Heinrich Pestalozzi (1894 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Rất nhiều năng lực tưởng như bị lãng quên có thể hồi sinh và lớn mạnh nhờ sự nâng đỡ, khích lệ dịu dàng; sức mạnh của phương pháp nằm ở sự hòa điệu với vận động tự nhiên; tình thương và sự tin cậy gắn liền nhau để nảy mầm lòng biết ơn; hiểu biết vững vàng lớn lên dần từng bước qua quan sát và thực hành; giữ tâm ý tự nhiên hòa hợp với lẽ công bằng và đạo đức; luôn đi từ nhận thức rõ ràng ở từng việc nhỏ trước khi khái quát rộng.",
+        "polemical_target_vi": "Ép buộc cứng nhắc ngược nhịp tự nhiên, đánh giá vội năng lực người đang cần nâng đỡ, học thuộc từ ngữ trống rỗng thiếu quan sát thật và tách rời tình thương khỏi lẽ công bằng."
+      }
+    },
+    {
+      "slug": "ps-06-quan-sat-ro-truoc-tu-ngu",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Quan sát trực tiếp bằng giác quan là nền tảng tuyệt đối của mọi hiểu biết",
+      "title_zh": "How Gertrude Teaches · Clear Observation",
+      "primary_source_url": "https://archive.org/details/howgertrudeteach00pestuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "the recognition of sense-impression as the absolute foundation of all knowledge.",
+      "summary_vi": "Câu nói nổi tiếng nhất của Pestalozzi: mọi nhận định sáng suốt về thế giới hay về chính mình đều phải đứng trên quan sát trực tiếp rõ ràng, thay vì lặp lại lời đồn hay nhãn dán cũ.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu giáo dục và tâm lý học phát triển phạm vi công cộng (Johann Heinrich Pestalozzi, London: Swan Sonnenschein & Co. / Syracuse: C. W. Bardeen, 1894, Internet Archive). Chỉ dùng để hiểu sức mạnh của sự hỗ trợ dịu dàng, hòa điệu giữa nỗ lực con người và quy luật tự nhiên, tình thương–niềm tin–lòng biết ơn, tiến bộ từng bước nhỏ và gắn kết cảm xúc bên trong với đạo đức công bằng — không thay thế chẩn đoán y khoa hay đoán mệnh. Luôn tự hỏi: điều này mình trực tiếp thấy hay chỉ nghe người khác kể lại?",
+      "author_context": {
+        "era_vi": "Ấn bản London: Swan Sonnenschein & Co. / Syracuse: C. W. Bardeen, 1894 (IA)",
+        "authors_vi": "Johann Heinrich Pestalozzi (1894 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Rất nhiều năng lực tưởng như bị lãng quên có thể hồi sinh và lớn mạnh nhờ sự nâng đỡ, khích lệ dịu dàng; sức mạnh của phương pháp nằm ở sự hòa điệu với vận động tự nhiên; tình thương và sự tin cậy gắn liền nhau để nảy mầm lòng biết ơn; hiểu biết vững vàng lớn lên dần từng bước qua quan sát và thực hành; giữ tâm ý tự nhiên hòa hợp với lẽ công bằng và đạo đức; luôn đi từ nhận thức rõ ràng ở từng việc nhỏ trước khi khái quát rộng.",
+        "polemical_target_vi": "Ép buộc cứng nhắc ngược nhịp tự nhiên, đánh giá vội năng lực người đang cần nâng đỡ, học thuộc từ ngữ trống rỗng thiếu quan sát thật và tách rời tình thương khỏi lẽ công bằng."
+      }
+    }
+  ]
+}

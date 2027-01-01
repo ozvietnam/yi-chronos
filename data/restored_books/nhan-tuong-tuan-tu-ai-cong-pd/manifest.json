@@ -1,0 +1,21 @@
+{
+  "book_id": "nhan-tuong-tuan-tu-ai-cong-pd",
+  "title_vi": "Tuân Tử · Ai Công Thiên",
+  "title_orig": "荀子 · 哀公篇第三十一",
+  "author": "Tuân Tử · Ai Công Thiên (Song ngữ Hán–Việt)",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "zh",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-tuan-tu-ai-cong-v1.0.pdf",
+  "sources_http_200": [
+    "https://zh.wikisource.org/w/index.php?title=荀子/哀公篇&oldid=1392645"
+  ],
+  "monograph_count": 6,
+  "total_pages": 8,
+  "pdf_pages": 8,
+  "pdf_bytes": 344856,
+  "chars": 4964
+}
