@@ -1,0 +1,25 @@
+{
+  "book_id": "lich-do-thu-bien-son-xuyen-de-vuong-q102-103-pd",
+  "title_vi": "Đồ Thư Biên Quyển 102–103 (Nhạc Trấn Hải Độc, Thành Hoàng, Ngũ Tự, Tế Lệ, Kỳ Đạo & Lịch Đại Đế Vương Miếu)",
+  "title_orig": "Do Thu Bien Quyen 102–103 (Nhac Tran Hai Doc, Thanh Hoang, Ngu Tu, Te Le, Ky Dao & Lich Dai De Vuong Mieu)",
+  "author": "Chương Hoàng",
+  "author_vi": "Chương Hoàng (Minh Vạn Lịch) biên soạn · Khâm Định Tứ Khố Toàn Thư (Đồ Thư Biên · Tử Bộ Loại Thư Loại)",
+  "era_vi": "Minh (Gia Tĩnh – Vạn Lịch) · Bản Khâm Định Tứ Khố Toàn Thư",
+  "school": "phong_thuy",
+  "subject_id": "lich_phong_thuy",
+  "source_edition": "Đồ Thư Biên (Khâm Định Tứ Khố Toàn Thư · Tử Bộ Loại Thư Loại · Quyển 102 và Quyển 103)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Đồ Thư Biên Quyển 102 và Quyển 103 (Chương Hoàng, Khâm Định Tứ Khố Toàn Thư): hợp nhất đạt 13.837 ký tự trên 81 dòng với 13.309 chữ Hán (13.256 thông dụng, 31 A, 16 B, 4 C, 2 F) và 13.137 ký tự thuần văn bỏ 74 đoạn chú nhỏ (12.905 chữ Hán), giữ 0 ô khuyết ở Q.102 và bảo lưu đúng 1 ô khuyết chữ ở Q.103 dòng 14 (Đậu tứ tinh thư lộc □ cần thư hải hài), 0 ký tự vùng riêng và đúng 8 thẻ húy tự Tứ Khố thuộc 7 mã số (3389 Quán 2, 3307 Qua 1, 3951 Dương 1, 3614 Cựu 1, 2721 Khanh 1, 2724 Giải 1, 3090 Diệp 1). Bao quát Ngũ Nhạc – Tứ Trấn – Tứ Độc, truy sử Thành Hoàng từ Đông Ngô Xích Ô 2 năm Vu Hồ, Sơn Xuyên Đàn đổi thành Thiên Thần Địa Kỳ Đàn (chỉ quan văn chủ tế), Tế Lệ 5 cấp cùng văn cáo, Tế Kỳ Đạo (chỉ quan võ chủ tế), Lục Tông 7 thuyết, Tư Hàn tế băng, Đại Sạ – Lạp 8 thần, Cửu Cung Quý Thần Phi Kỳ, 9 tế điển Gia Tĩnh bãi năm Long Khánh 1, cùng toàn bộ Lịch Đại Đế Vương Miếu (Tam Hoàng đến Tống Thái Tổ, bãi Nguyên Thế Tổ Gia Tĩnh 24) và 7 nhạc chương Ngũ Hòa Minh Thái Tổ ngự chế. Tủ sách Lịch Pháp & Phong Thủy.",
+  "bytes_utf8": 44923
+}
