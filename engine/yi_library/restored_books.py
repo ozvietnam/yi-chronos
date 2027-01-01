@@ -406,6 +406,8 @@ BOOK_TITLES = {
     "nhan-tuong-bosanquet-1897-pd": "Bernard Bosanquet · Tâm Lý Tự Thân Đạo Đức (1897 · Macmillan)",
     "nhan-tuong-trang-tu-ngu-ngon-pd": "Trang Tử · Ngụ Ngôn — Bớt Thiên Kiến & Ánh Nhìn Khiêm Nhường (Wikisource)",
     "nhan-tuong-clifford-1901-pd": "W. K. Clifford · Diễn Thuyết & Tiểu Luận (1901 / gốc 1879 · Macmillan)",
+    "nhan-tuong-trang-tu-ngu-phu-pd": "Trang Tử · Ngư Phủ — Thần Động Ở Ngoài & Quý Điều Chân Thật (Wikisource)",
+    "nhan-tuong-green-1883-pd": "Thomas Hill Green · Khởi Thảo Đạo Đức Học (1883 · Oxford)",
     # Tổng tập thực chứng tự chủ (PUBLIC-DOMAIN, 100% nghiên cứu YI-Chronos — 6/6 PDF)
     "bat-tu-thuc-chung-tong-hop": "Bát Tự Thực Chứng — Tổng Tập 40 Chuyên Khảo (v15.0)",
     "trach-nhat-xong-dat-tet-2027": "Trạch Nhật, Xuất Hành & Xông Đất Tết Đinh Mùi 2027 (Thực Chứng)",
@@ -661,6 +663,8 @@ BOOK_CATEGORIES = {
     "nhan-tuong-bosanquet-1897-pd": "Nhân Tướng Học",
     "nhan-tuong-trang-tu-ngu-ngon-pd": "Nhân Tướng Học",
     "nhan-tuong-clifford-1901-pd": "Nhân Tướng Học",
+    "nhan-tuong-trang-tu-ngu-phu-pd": "Nhân Tướng Học",
+    "nhan-tuong-green-1883-pd": "Nhân Tướng Học",
     "bat-tu-thuc-chung-tong-hop": "Tứ Trụ — Bát Tự",
     "trach-nhat-xong-dat-tet-2027": "Lịch — Phong Thuỷ",
 }

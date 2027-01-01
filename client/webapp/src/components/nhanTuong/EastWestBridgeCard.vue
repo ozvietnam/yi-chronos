@@ -1041,6 +1041,17 @@ const BRIDGES = [
     westView: "Nhìn sự trưởng thành theo hoàn cảnh, biến tri thức thành sức rèn thực tế và kiểm chứng quy luật lặp lại.",
     action: "Hôm nay lắng nghe trọn ý một người khác phong cách trước khi đáp lời, và đổi một ý hay thành một hành động nhỏ.",
   },
+  {
+    id: "ngu-phu-green",
+    short: "Thần thái chân thật & Tách phản xạ",
+    eastSource: "Trang Tử · Ngư Phủ",
+    eastQuote: "“Gượng cười tuy tươi nhưng chẳng ấm; lòng thân thật chưa cười đã hòa — điều thật ở bên trong tự tỏa thần thái ra ngoài.”",
+    eastView: "Biết dừng nghỉ nơi bóng râm cho tâm lắng xuống, chăm chút bản thân trước và tránh thói kiêu căng đóng cửa.",
+    westSource: "Thomas Hill Green (1883)",
+    westQuote: "“Phản xạ vô ý như cái hắt hơi hay co cơ không đại diện cho nhân cách; hành động biểu lộ nhân cách mang tính lựa chọn tự do.”",
+    westView: "Lấy tự phản tư làm gốc để hiểu động cơ thật, và luôn đọc hoàn cảnh song hành cùng lựa chọn trách nhiệm.",
+    action: "Hôm nay bỏ bớt một phút gồng diễn, nghỉ mắt và thở sâu để thần thái thư giãn tự nhiên từ bên trong.",
+  },
 ];
 
 const selectedId = ref("fold");
