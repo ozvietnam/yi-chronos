@@ -5343,6 +5343,15 @@
   "cung_phoi": {
    "branch": "Mão",
    "branch_element": "mộc",
+   "branch_element_plain": {
+    "element": "mộc",
+    "label_vi": "Mộc",
+    "plain_role": "Ươm mầm và mở rộng",
+    "tuong_thien_nhien": "Tán rừng non đón ánh nắng đầu mùa xuân",
+    "tuong_doi_song_hien_dai": "Giai đoạn lên ý tưởng, học mới và mở rộng hướng đi",
+    "when_excess": "Dễ dàn trải nhiều hướng cùng lúc, nên cắt bớt việc phụ.",
+    "when_low": "Dễ thiếu đà khởi động, nên bắt đầu bằng một bước thử nhỏ."
+   },
    "trait_narrative": "Sách lấy chi ngày làm cung phối hôn («ngày là cung phối hôn», tr. 463). Chi ngày của lá là Mão (hành mộc), bản khí Ất là thất sát của can ngày Kỷ.",
    "narrative": "Sách lấy chi ngày làm cung phối hôn («ngày là cung phối hôn», tr. 463). Chi ngày của lá là Mão (hành mộc), bản khí Ất là thất sát của can ngày Kỷ.",
    "tang_can": [
@@ -5376,6 +5385,15 @@
    "ten": "quan sát (sao chồng)",
    "loi_sach": "Chính quan hoặc thất sát là chồng, chi ngày là sao chồng.",
    "trang": 464,
+   "partner_element_plain": {
+    "element": "mộc",
+    "label_vi": "Mộc",
+    "plain_role": "Ươm mầm và mở rộng",
+    "tuong_thien_nhien": "Tán rừng non đón ánh nắng đầu mùa xuân",
+    "tuong_doi_song_hien_dai": "Giai đoạn lên ý tưởng, học mới và mở rộng hướng đi",
+    "when_excess": "Dễ dàn trải nhiều hướng cùng lúc, nên cắt bớt việc phụ.",
+    "when_low": "Dễ thiếu đà khởi động, nên bắt đầu bằng một bước thử nhỏ."
+   },
    "narrative": "Sách viết: «Chính quan hoặc thất sát là chồng, chi ngày là sao chồng.» (tr. 464). Lộ trên can: không có. Tàng trong chi: Ất tàng trong chi tháng Mão (thất sát); Ất tàng trong chi ngày Mão (thất sát); Ất tàng trong chi giờ Thìn (thất sát)."
   },
   "loi_sach": [
@@ -5488,18 +5506,43 @@
     "pillar": "hour",
     "pillar_vi": "giờ",
     "description": "Cô thần, quả tú «chủ về nam nữ hôn nhân không thuận». Sách cũng ghi: «nếu trong Tứ trụ phối hợp được tốt, còn có quý thần tương phù thì không đến nỗi nguy hại».",
-    "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 318–319"
+    "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 318–319",
+    "plain_dual": {
+     "ma": "qua_tu",
+     "ten_classical": "Quả Tú",
+     "plain_label": "Nhu cầu không gian riêng",
+     "tuong_thien_nhien": "Gốc thông đứng yên trên triền đồi hướng tây",
+     "tuong_doi_song_hien_dai": "Nạp năng lượng tốt hơn trong không gian yên tĩnh",
+     "dieu_tiet": "Tên cổ không đoán chuyện tình cảm; tập diễn đạt sớm khi cần được lắng nghe."
+    }
    },
    "Đào Hoa": {
     "polarity": "trung tính",
     "pillar": "day",
     "pillar_vi": "ngày",
     "description": "«Phàm người hàm trì thì khéo tay, phong lưu, đẹp, tính nóng nhưng giỏi nhiều nghề». «Vì vậy không nên nói hàm trì là điềm xấu của nam nữ.»",
-    "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 324–325"
+    "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 324–325",
+    "plain_dual": {
+     "ma": "dao_hoa",
+     "ten_classical": "Đào Hoa",
+     "plain_label": "Sức hút giao tiếp tự nhiên",
+     "tuong_thien_nhien": "Cành hoa nở sáng góc bờ sông đầu mùa ấm",
+     "tuong_doi_song_hien_dai": "Khả năng kết nối rộng và tạo thiện cảm nhanh",
+     "dieu_tiet": "Đặt ranh giới rõ ràng để giữ sức cho các mối quan hệ ưu tiên."
+    }
    }
   },
   "timing_suggestions": {
    "partner_element": "mộc",
+   "partner_element_plain": {
+    "element": "mộc",
+    "label_vi": "Mộc",
+    "plain_role": "Ươm mầm và mở rộng",
+    "tuong_thien_nhien": "Tán rừng non đón ánh nắng đầu mùa xuân",
+    "tuong_doi_song_hien_dai": "Giai đoạn lên ý tưởng, học mới và mở rộng hướng đi",
+    "when_excess": "Dễ dàn trải nhiều hướng cùng lúc, nên cắt bớt việc phụ.",
+    "when_low": "Dễ thiếu đà khởi động, nên bắt đầu bằng một bước thử nhỏ."
+   },
    "favorable_cycles": [],
    "loi_sach": "",
    "trang": null,

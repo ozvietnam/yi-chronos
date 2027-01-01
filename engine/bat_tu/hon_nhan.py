@@ -16,7 +16,9 @@ import unicodedata
 
 from .constants import BRANCH_ELEMENT, BRANCH_HIDDEN_STEMS
 from .luu_nien import LUC_HAI, LUC_HOP, LUC_XUNG, TAM_HOP, TAM_HINH_GROUPS
+from .ngu_hanh_plain import ngu_hanh_plain_pair
 from .so_doi_song import SACH, TEN_TRU, BoiCanh, xet_muc
+from .than_sat_plain import than_sat_plain_pair
 from .thap_than import thap_than_of
 
 METHOD_ID = "bat_tu_hon_nhan_v2"
@@ -105,7 +107,8 @@ def _detect_special_stars(than_sat: list[dict]) -> dict:
             found[s["name"]] = {"polarity": s.get("polarity"), "pillar": s.get("found_at_pillar"),
                                 "pillar_vi": TEN_TRU.get(s.get("found_at_pillar"), ""),
                                 "description": s.get("loi_sach") or s.get("description", ""),
-                                "nguon": s.get("nguon", "")}
+                                "nguon": s.get("nguon", ""),
+                                "plain_dual": than_sat_plain_pair(s.get("ma")) or than_sat_plain_pair(s["name"])}
     return found
 
 
@@ -113,7 +116,9 @@ def _van_tam_hop_tai(b: BoiCanh, cycles: list[dict]) -> dict:
     """Mệnh nam: các đại vận mà chi vận cùng hai chi trong lá làm đủ một bộ tam hợp thuộc hành tài (tr. 463)."""
     hanh_tai = b.hanh_nhom["tai"]
     if b.gioi != "nam":
-        return {"partner_element": b.hanh_nhom["quan_sat"], "favorable_cycles": [], "loi_sach": "", "trang": None,
+        return {"partner_element": b.hanh_nhom["quan_sat"],
+                "partner_element_plain": ngu_hanh_plain_pair(b.hanh_nhom["quan_sat"]),
+                "favorable_cycles": [], "loi_sach": "", "trang": None,
                 "narrative": "Chương 15 không có câu nào nói về vận cưới hỏi của mệnh nữ theo kiểu xét được bằng "
                              "phép tính; sách chỉ có «Bảng chọn năm phối hôn» (tr. 487–494)."}
     bo = TAM_HOP.get(hanh_tai)
@@ -134,7 +139,9 @@ def _van_tam_hop_tai(b: BoiCanh, cycles: list[dict]) -> dict:
     else:
         loi = ("Sách viết: «" + LOI_VAN_CUOI + "» (tr. 463). Không đại vận nào của lá làm đủ bộ tam hợp "
                f"{', '.join(sorted(bo))} (hành {hanh_tai}).")
-    return {"partner_element": hanh_tai, "favorable_cycles": ra, "loi_sach": LOI_VAN_CUOI, "trang": 463,
+    return {"partner_element": hanh_tai,
+            "partner_element_plain": ngu_hanh_plain_pair(hanh_tai),
+            "favorable_cycles": ra, "loi_sach": LOI_VAN_CUOI, "trang": 463,
             "narrative": loi}
 
 
@@ -177,6 +184,7 @@ def analyze_hon_nhan(bat_tu_state: dict) -> dict:
         "cung_phoi": {
             "branch": day_branch,
             "branch_element": BRANCH_ELEMENT.get(day_branch),
+            "branch_element_plain": ngu_hanh_plain_pair(BRANCH_ELEMENT.get(day_branch)),
             "trait_narrative": cung_narrative,
             "narrative": cung_narrative,
             "tang_can": tang,
@@ -185,6 +193,9 @@ def analyze_hon_nhan(bat_tu_state: dict) -> dict:
             "dao_hoa_chi": dao_hoa_chi,
         },
         "partner_star": {**partner_star, "ten": ten_sao, "loi_sach": loi_sao, "trang": trang_sao,
+                         "partner_element_plain": ngu_hanh_plain_pair(
+                             b.hanh_nhom["tai"] if gender == "nam" else b.hanh_nhom["quan_sat"]
+                         ),
                          "narrative": (
                              f"Sách viết: «{loi_sao}» (tr. {trang_sao}). Lộ trên can: "
                              + ("; ".join(partner_star["visible_positions"]) or "không có")
