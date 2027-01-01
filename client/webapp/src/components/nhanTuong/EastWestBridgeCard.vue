@@ -381,6 +381,28 @@ const BRIDGES = [
     westView: "Tính cách chuyển hóa mỗi ngày nhờ tự chủ, thiện chí chủ động và thói quen hoãn cơn nóng lại tới hôm sau.",
     action: "Thả lỏng vai và cơ hàm trước một việc quan trọng hôm nay — giảm bận tâm người khác nhìn mình ra sao.",
   },
+  {
+    id: "calm-simple",
+    short: "Hơi mềm & Giản dị",
+    eastSource: "Đạo Đức Kinh · Vương Bật",
+    eastQuote: "“Gom hơi thở mềm mại như trẻ sơ sinh; tự hiểu mình sáng rõ hơn người mải xét người khác.”",
+    eastView: "Giữ khoảng tĩnh sâu, nói gọn thuận tự nhiên và chọn lời trung thực mộc mạc thay cho phô diễn bóng bẩy.",
+    westSource: "Henry David Thoreau (1882)",
+    westQuote: "“Buổi sáng thật sự bắt đầu khi tâm trí thức tỉnh; càng giản lược đời sống, mọi quy luật càng sáng rõ.”",
+    westView: "Chọn giản dị, chủ tâm và dành khoảng lặng một mình như người bạn hiền giúp cơ mặt thư giãn sâu.",
+    action: "Tắt bớt màn hình 10 phút tối nay, ngồi yên thả lỏng vai cổ và thở đều 6 nhịp chậm trước khi đi ngủ.",
+  },
+  {
+    id: "decorum-joy",
+    short: "Dung chỉ & Chừng mực",
+    eastSource: "Cổ Văn Hiếu Kinh",
+    eastQuote: "“Dáng đi đứng khoan thai, tiến lui chừng mực; lời nói chọn lọc đi khắp nơi không để lại lỗi miệng.”",
+    eastView: "Trân quý thân thể sinh khí, giữ cảm xúc chân thật đúng lúc đúng cảnh và rèn mình bền bỉ từ bên trong.",
+    westSource: "Sir John Lubbock (1895–1896)",
+    westQuote: "“Tự chủ lúc đầu khó nhưng càng rèn càng nhẹ nhàng; lao động chỉ thật sự đem niềm vui khi giữ chừng mực.”",
+    westView: "Tránh lời nóng nảy làm u ám cả ngày, không phóng đại lo âu và chừa thời gian cho giấc ngủ hồi phục.",
+    action: "Sáng mai mở lời dịu dàng hơn một nhịp và đặt giờ nghỉ ngắn 5 phút sau mỗi quãng tập trung dài.",
+  },
 ];
 
 const selectedId = ref("fold");

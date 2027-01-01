@@ -1,4 +1,4 @@
-// Danh mục tường minh 68 ấn phẩm PDF cổ điển công cộng (34 Á Đông · 34 Phương Tây).
+// Danh mục tường minh 72 ấn phẩm PDF cổ điển công cộng (36 Á Đông · 36 Phương Tây).
 export const PDF_CATALOG = [
   {
     "id": "nhan-tuong-linh-khu-ngu-sac-pd",
@@ -407,5 +407,29 @@ export const PDF_CATALOG = [
     "tradition": "tay",
     "title": "Samuel Smiles · Bản Lĩnh (1872)",
     "sub": "8 tr A5 · Tính cách chuyển hóa, tự chủ & hành vi đẹp"
+  },
+  {
+    "id": "nhan-tuong-dao-duc-kinh-pd",
+    "tradition": "dong",
+    "title": "Đạo Đức Kinh · Vương Bật",
+    "sub": "8 tr A5 · Hơi thở mềm, tĩnh lặng sâu & lời thật mộc mạc"
+  },
+  {
+    "id": "nhan-tuong-thoreau-walden-1882-pd",
+    "tradition": "tay",
+    "title": "Thoreau · Walden (1882)",
+    "sub": "8 tr A5 · Giản dị, buổi sáng tỉnh táo & khoảng lặng hồi phục"
+  },
+  {
+    "id": "nhan-tuong-hieu-kinh-pd",
+    "tradition": "dong",
+    "title": "Cổ Văn Hiếu Kinh",
+    "sub": "8 tr A5 · Dung chỉ khả quan, tiết chế lời nói & sửa mình"
+  },
+  {
+    "id": "nhan-tuong-lubbock-pleasures-1896-pd",
+    "tradition": "tay",
+    "title": "Lubbock · Niềm Vui Sống (1895–1896)",
+    "sub": "8 tr A5 · Tự chủ từng bước, bớt lo quá mức & làm việc vừa sức"
   }
 ];

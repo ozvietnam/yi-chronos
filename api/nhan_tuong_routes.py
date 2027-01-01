@@ -374,7 +374,7 @@ def nhan_tuong_doi_chieu_t0(req: DoiChieuT0Request, response: Response) -> dict[
     }
 
 
-_CURATED_68_BOOKS: tuple[tuple[str, str, str], ...] = (
+_CURATED_72_BOOKS: tuple[tuple[str, str, str], ...] = (
     ("nhan-tuong-linh-khu-ngu-sac-pd", "dong", "Linh Khu · Ngũ Quan & Khí Sắc"),
     ("nhan-tuong-bang-giam-tam-tuong-tuan-tu", "dong", "Băng Giám · Tâm Tướng · Tuân Tử"),
     ("nhan-tuong-ma-y-toan-bien-thai-thanh", "dong", "Ma Y · Thần Tướng · Thái Thanh"),
@@ -409,6 +409,8 @@ _CURATED_68_BOOKS: tuple[tuple[str, str, str], ...] = (
     ("nhan-tuong-luan-ngu-nhan-uyen-pd", "dong", "Luận Ngữ · Nhan Uyên Đệ Thập Nhị"),
     ("nhan-tuong-luan-ngu-ve-linh-cong-pd", "dong", "Luận Ngữ · Vệ Linh Công Đệ Thập Ngũ"),
     ("nhan-tuong-trang-tu-dat-sinh-pd", "dong", "Trang Tử · Đạt Sinh"),
+    ("nhan-tuong-dao-duc-kinh-pd", "dong", "Đạo Đức Kinh · Bản Vương Bật"),
+    ("nhan-tuong-hieu-kinh-pd", "dong", "Cổ Văn Hiếu Kinh"),
     ("nhan-tuong-tay-phuong-cheiro-galton", "tay", "Galton (1892) · Cheiro (1900)"),
     ("nhan-tuong-darwin-bieu-cam-1872-pd", "tay", "Charles Darwin (1872)"),
     ("nhan-tuong-charles-bell-giai-phau-1844-pd", "tay", "Charles Bell (1844)"),
@@ -443,6 +445,8 @@ _CURATED_68_BOOKS: tuple[tuple[str, str, str], ...] = (
     ("nhan-tuong-john-locke-1889-pd", "tay", "John Locke · Nếp Sống & Phong Thái (1889)"),
     ("nhan-tuong-blaise-pascal-1888-pd", "tay", "Blaise Pascal · Suy Tưởng & Giải Ảo (1888)"),
     ("nhan-tuong-samuel-smiles-1872-pd", "tay", "Samuel Smiles · Bản Lĩnh & Phong Thái (1872)"),
+    ("nhan-tuong-thoreau-walden-1882-pd", "tay", "Thoreau · Walden (1882)"),
+    ("nhan-tuong-lubbock-pleasures-1896-pd", "tay", "John Lubbock · Niềm Vui Sống (1895–1896)"),
 )
 
 
@@ -558,7 +562,7 @@ def nhan_tuong_muc_luc_14_sach(
     book_id: str | None = Query(None, max_length=80),
     keyword: str | None = Query(None, max_length=80),
 ) -> dict[str, Any]:
-    """Trả mục lục các chương song ngữ từ danh sách tường minh 68 bộ sách cổ (34 Đông · 34 Tây; giữ URL cũ tương thích ngược)."""
+    """Trả mục lục các chương song ngữ từ danh sách tường minh 72 bộ sách cổ (36 Đông · 36 Tây; giữ URL cũ tương thích ngược)."""
     response.headers["X-Content-Type-Options"] = "nosniff"
     response.headers["Cache-Control"] = "public, max-age=300"
     books_meta: list[dict[str, Any]] = []
@@ -566,7 +570,7 @@ def nhan_tuong_muc_luc_14_sach(
     kw = (keyword or "").strip().lower()
     target_book = (book_id or "").strip()
 
-    for bid, trad, label_vi in _CURATED_68_BOOKS:
+    for bid, trad, label_vi in _CURATED_72_BOOKS:
         path = _resolve_book_index_path(bid)
         if path is None:
             continue
