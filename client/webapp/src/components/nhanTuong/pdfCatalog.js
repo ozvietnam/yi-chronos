@@ -1,4 +1,4 @@
-// Danh mục tường minh 108 ấn phẩm PDF cổ điển công cộng (54 Á Đông · 54 Phương Tây · trọn 20/20 Luận Ngữ).
+// Danh mục tường minh 112 ấn phẩm PDF cổ điển công cộng (56 Á Đông · 56 Phương Tây · trọn 20/20 Luận Ngữ).
 export const PDF_CATALOG = [
   {
     "id": "nhan-tuong-linh-khu-ngu-sac-pd",
@@ -647,5 +647,29 @@ export const PDF_CATALOG = [
     "tradition": "tay",
     "title": "John Ruskin · Sesame & Lilies (1909)",
     "sub": "8 tr A5 · Nghe kỹ từng âm tiết, nói rõ ràng & làm việc trung thực"
+  },
+  {
+    "id": "nhan-tuong-manh-tu-ly-lau-ha-pd",
+    "tradition": "dong",
+    "title": "Mạnh Tử · Ly Lâu Hạ",
+    "sub": "8 tr A5 · Suối có nguồn, cảnh giác tiếng vang rỗng & tự soi mình"
+  },
+  {
+    "id": "nhan-tuong-john-dewey-1910-pd",
+    "tradition": "tay",
+    "title": "John Dewey · How We Think (1910)",
+    "sub": "8 tr A5 · Chống định kiến vội, gác kết luận & cởi mở học hỏi"
+  },
+  {
+    "id": "nhan-tuong-trang-tu-thu-thuy-pd",
+    "tradition": "dong",
+    "title": "Trang Tử · Thu Thủy",
+    "sub": "8 tr A5 · Giới hạn góc nhìn, đa dạng sở trường & thung dung tự nhiên"
+  },
+  {
+    "id": "nhan-tuong-holmes-1889-pd",
+    "tradition": "tay",
+    "title": "Holmes · Breakfast-Table (1889)",
+    "sub": "9 tr A5 · Ba phiên bản góc nhìn, lắng nghe linh hoạt & lịch thiệp"
   }
 ];

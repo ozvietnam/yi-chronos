@@ -297,7 +297,7 @@ def test_all_explicit_pd_pdfs_listed_in_dockerignore_and_dockerfile() -> None:
     dockerignore = (_ROOT / ".dockerignore").read_text(encoding="utf-8")
     dockerfile = (_ROOT / "Dockerfile").read_text(encoding="utf-8")
     deploy_yml = (_ROOT / ".github/workflows/deploy.yml").read_text(encoding="utf-8")
-    assert len(_EXPECTED_PDFS) == 169
+    assert len(_EXPECTED_PDFS) == 171
     # Cấm glob cho data/published/*.pdf để tránh lọt sách ngoài PD vào Docker
     assert "nhan-tuong-*.pdf" not in dockerfile
     assert "nhan-tuong-*.pdf" not in dockerignore

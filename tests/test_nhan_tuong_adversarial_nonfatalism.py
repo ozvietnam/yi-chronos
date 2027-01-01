@@ -9,7 +9,7 @@ Kiểm tra toàn bộ 8 tổ hợp đầu vào cực đoan trên cả 4 kênh + 
 5. Tỷ lệ ngón trỏ/áp út lệch mạnh khi tự đo (bắt buộc giữ cảnh báo suy giảm độ tin cậy).
 6. Đối chiếu cả 5 hành Bát Tự / Tử Vi (`vượng`, `nhược`, `trung_hòa`) không bao giờ sinh lời phán cố định.
 7. Toàn bộ đầu ra hiển thị người đọc (ngoài các khóa mã hệ thống) sạch thuật ngữ máy & không rò dữ liệu sinh trắc.
-8. Khóa toàn vẹn đối xứng 108/108 ấn phẩm (54 Á Đông · 54 Phương Tây · 701 chương · 20/20 Luận Ngữ).
+8. Khóa toàn vẹn đối xứng 112/112 ấn phẩm (56 Á Đông · 56 Phương Tây · 725 chương · 20/20 Luận Ngữ).
 """
 from __future__ import annotations
 
@@ -151,12 +151,12 @@ def test_adversarial_t0_cross_ref_matrix_15_states_clean(hanh: str, vn: str):
     assert rep["cross_ref_t0_tnow"]["provided"] is True
 
 
-def test_symmetric_108_book_corpus_totals():
+def test_symmetric_112_book_corpus_totals():
     root = _ROOT / "data" / "restored_books"
     indices = sorted(root.glob("nhan-tuong-*/index_12_tang.json"))
-    assert len(indices) == 108
+    assert len(indices) == 112
     total_monos = 0
     for p in indices:
         data = json.loads(p.read_text(encoding="utf-8"))
         total_monos += len(data.get("monographs") or [])
-    assert total_monos == 701
+    assert total_monos == 725

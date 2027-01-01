@@ -326,6 +326,10 @@ BOOK_TITLES = {
     "nhan-tuong-chesterfield-1901-pd": "Lord Chesterfield · Thanh Âm & Chống Định Kiến (1901)",
     "nhan-tuong-luan-ngu-nghieu-viet-pd": "Luận Ngữ · Nghiêu Viết — 20/20 Hiểu Lời Hiểu Người (Wikisource)",
     "nhan-tuong-john-ruskin-1909-pd": "John Ruskin · Nghe Kỹ & Đồng Cảm (1909 · Boston)",
+    "nhan-tuong-manh-tu-ly-lau-ha-pd": "Mạnh Tử · Ly Lâu Hạ — Nền Gốc & Tự Phản Tỉnh (Wikisource)",
+    "nhan-tuong-john-dewey-1910-pd": "John Dewey · Tư Duy Phản Biện (1910 · Boston)",
+    "nhan-tuong-trang-tu-thu-thuy-pd": "Trang Tử · Thu Thủy — Góc Nhìn & Tự Nhiên (Wikisource)",
+    "nhan-tuong-holmes-1889-pd": "Oliver Wendell Holmes · Góc Nhìn & Lắng Nghe (1889 · Boston)",
     # Tổng tập thực chứng tự chủ (PUBLIC-DOMAIN, 100% nghiên cứu YI-Chronos — 6/6 PDF)
     "bat-tu-thuc-chung-tong-hop": "Bát Tự Thực Chứng — Tổng Tập 40 Chuyên Khảo (v15.0)",
     "trach-nhat-xong-dat-tet-2027": "Trạch Nhật, Xuất Hành & Xông Đất Tết Đinh Mùi 2027 (Thực Chứng)",
@@ -501,6 +505,10 @@ BOOK_CATEGORIES = {
     "nhan-tuong-chesterfield-1901-pd": "Nhân Tướng Học",
     "nhan-tuong-luan-ngu-nghieu-viet-pd": "Nhân Tướng Học",
     "nhan-tuong-john-ruskin-1909-pd": "Nhân Tướng Học",
+    "nhan-tuong-manh-tu-ly-lau-ha-pd": "Nhân Tướng Học",
+    "nhan-tuong-john-dewey-1910-pd": "Nhân Tướng Học",
+    "nhan-tuong-trang-tu-thu-thuy-pd": "Nhân Tướng Học",
+    "nhan-tuong-holmes-1889-pd": "Nhân Tướng Học",
     "bat-tu-thuc-chung-tong-hop": "Tứ Trụ — Bát Tự",
     "trach-nhat-xong-dat-tet-2027": "Lịch — Phong Thuỷ",
 }
