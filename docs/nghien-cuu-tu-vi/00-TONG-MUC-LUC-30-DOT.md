@@ -481,5 +481,26 @@ Giữ nguyên các mục `1–4` của mốc `100` PR ở trên để tương th
 - `data/tu_vi/goc_khi.json`: `khong_dan.so = 76` (`chua_ro: 15`, `nguoc: 31`, `so_dem: 19`, `di_kem: 11`) — cả `15` mục `chua_ro` đều thiếu/mỏng nguồn gốc thực tế, không bịa liên kết.
 - `data/tu_vi/hinh_tuong_hien_dai.json`: **`31/31`** mục (`14` chính tinh + `13` phụ tinh/biến số + `4` cặp trục) đủ `cach_cam_lai` và `tuong_thien_nhien`.
 
+## 18. Mốc `294` PR, `85` Chuyên Khảo, `47` Ấn Phẩm PDF A4 (`831` Trang) & `211` PDF Docker (bổ sung `+7` PR `#1506..#1540` — Khóa Kín Race / `!res.ok` / Đổi Người Toàn Bộ Giao Diện Tử Vi)
+
+> **Quy ước kiểm đếm:** `287` (Mục 17) `+ 7` PR chuỗi `yi-tu-vi` đã gộp (`#1506, #1522, #1535, #1536, #1537, #1538, #1540`) `= 294` PR đã gộp (riêng PR điều phối `#1529 @ bcd8ed149` nối `:timezone` trong `App.vue` không tính vào bộ đếm `yi-tu-vi`); **`85`** chuyên khảo (`01..85`); **`47`** ấn phẩm PDF A4 mới (`831` trang, **`17.852.458 B`**). Trên `origin/main @ 256574a74`, Docker nhúng tường minh **`211` PDF công cộng** (đo bằng `_extract_embedded_pdf_copies`, giữ nguyên **`35` layer Stage 2**).
+
+### 18.1. Danh sách `+7` PR mới đã gộp (`#1506..#1540`)
+
+| PR | Đợt | Commit gộp (`main`) | Nội dung chính |
+| ---: | ---: | --- | --- |
+| `#1506` | 292 | `430bf7b12` | Cập nhật Tổng Mục Lục Mục 17 (`287` PR, `199` PDF Docker), tinh chỉnh 3 câu lặp từ P3 `#1488` & khóa `test_dot292_index_287.py`. |
+| `#1522` | 293 | `5def3b253` | Đóng trọn P2/P3 `#1489`: thêm prop `:timezone` + `resolvePersonTimezone` + test mount thật ở `CungPhuTheBacPhaiPanel.vue`; thêm fallback lỗi tiếng Việt + test race ở `TuViVsCDKCompare.vue` *(được `#1529 @ bcd8ed149` nối `:timezone` từ `App.vue`)*. |
+| `#1535` | 294 | `7976d7dc7` | Thêm `watch` đổi người/múi giờ ADR-0040, khóa race `10` hàm tải, reset `cdkDeepInterp` + `cdkSlotKey`, khóa `copyCdkSummary()` & test 2 chiều `BULKMUICU` tại `ChieuDomKinhPanel.vue` (đạt `6/6` bảng Tử Vi). |
+| `#1536` | 295 | `9ca055724` | Khóa race `phien` + `conMoi()` ở `CachCucPanel.vue`, xóa `ketQua` cũ khi lỗi ở `laso/useTheoLaSo.js`, chụp `pk` ở `laso/Luan12Cung.vue`, kiểm `r.ok` ở `GhiChuLaSo.vue` & báo lỗi `HTTP <status>` ở `PheMenhNgan.vue`. |
+| `#1537` | 296 | `9dc9d5d70` | Dọn `result`/feedback, chặn HTTP `200` non-JSON (SPA fallback), khóa race `sendFeedback`/`sendTraiNghiem` (giữ chữ textarea khi HTTP `500`), đồng nhất `res.ok` trên toàn bộ `8` hàm tải tại `TuVi3LayerPanel.vue`. |
+| `#1538` | 297 | `401c45a8e` | Xóa lá cũ + `hoaLinhCacLoi` khi lỗi/bấm **Xoá**, hủy cast treo, hoàn phái Tứ Hóa `phaiHopLe` khi đổi phái lỗi, đọc `reason` tại `TuViLaSoPanel.vue`; thêm `!resp.ok` tại `ThanMenhLibraryPanel.vue` & `VongSaoLibraryPanel.vue`. |
+| `#1540` | 298 | `256574a74` | Gom helper `_parseAnalysisResponse(r, { allow404 })` xử lý an toàn HTTP `404` cache miss, `502` HTML và `200` non-JSON tại `client/webapp/src/stores/tuviPersonStore.js`. |
+
+### 18.2. Kết quả rà soát dữ liệu & nền sau Đợt 298
+- Quét toàn bộ `data/tu_vi/dinh_ly_goc_trung_dao.json` (**`42/42`**) và `data/tu_vi/hinh_tuong_hien_dai.json` (**`31/31`**): `0` ẩn dụ phong kiến, `0` từ khóa phán vận; toàn bộ trường `tuong_thien_nhien`, `tuong_hien_dai_thuan`, `tuong_hien_dai_qua_tai` và `cach_cam_lai` hiển thị đầy đủ trên `DinhLyGocPanel.vue`, `CapTrucPanel.vue` và `MuoiHaiCung.vue`.
+- `data/tu_vi/goc_khi.json`: giữ trung thực `khong_dan.so = 76` (`chua_ro: 15`, `nguoc: 31`, `so_dem: 19`, `di_kem: 11`).
+- Không còn bảng Tử Vi trọng yếu nào thiếu khóa race `phien`/`luot`, watcher đổi người/múi giờ ADR-0040 hoặc kiểm `!res.ok`.
+
 
 
