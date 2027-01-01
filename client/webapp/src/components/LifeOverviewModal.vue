@@ -438,7 +438,7 @@ function printReport() {
   font-weight: 600; font-size: 0.88rem;
   margin: 0.5rem 0.4rem 0 0;
 }
-.btn-primary { background: var(--read-rule); color: var(--read-bg); }
+.btn-primary { background: var(--read-btn-bg); color: var(--read-btn-fg); }
 .btn-secondary { background: var(--read-cite-bg); color: var(--read-link); }
 .err { color: var(--read-vermilion-text); margin: 0.4rem 0 0; }
 
