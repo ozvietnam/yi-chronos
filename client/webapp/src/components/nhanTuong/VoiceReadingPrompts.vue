@@ -1,7 +1,7 @@
 <script setup>
 import { computed, ref } from "vue";
 
-// Mười bảy câu đọc gợi ý dài khoảng 5 giây để người dùng thoải mái khi bấm đo nhịp giọng.
+// Hai mươi câu đọc gợi ý dài khoảng 5 giây để người dùng thoải mái khi bấm đo nhịp giọng.
 // Thuần giao diện tạm trong bộ nhớ: không ghi âm, không lưu trữ, không gửi máy chủ.
 const PROMPTS = [
   {
@@ -139,6 +139,30 @@ const PROMPTS = [
     tip: "Gợi ý theo Blaise Pascal · Suy Tưởng & Giải Ảo (1888 — hùng biện chân thật không khoe mẽ).",
     pace: "Đọc tự nhiên như trò chuyện · Không gồng nhấn · Thu hơi gọn",
     wave: [0.3, 0.6, 0.62, 0.24, 0.58, 0.52, 0.26],
+  },
+  {
+    id: "daoduckinh",
+    label: "Đạo Đức Kinh hơi mềm",
+    text: "Gom hơi thở dịu nhẹ và chọn lời mộc mạc; yên tĩnh thì mọi điều sáng rõ.",
+    tip: "Gợi ý theo Đạo Đức Kinh · Bản Vương Bật (chương 10, 23 & 81 — thở mềm, ít lời tự nhiên).",
+    pace: "Thả lỏng vai cổ · Nhả hơi chậm rãi · Ngắt nhẹ giữa hai vế",
+    wave: [0.24, 0.5, 0.54, 0.2, 0.52, 0.46, 0.22],
+  },
+  {
+    id: "thoreau",
+    label: "Thoreau buổi sáng",
+    text: "Bắt đầu ngày mới thong thả, bớt ồn ào và sống thật với điều giản dị.",
+    tip: "Gợi ý theo Henry David Thoreau · Walden (1882 — tỉnh táo buổi sáng và khoảng lặng hồi phục).",
+    pace: "Hít đều 1 nhịp · Giữ giọng thoáng sáng · Thu hơi êm cuối câu",
+    wave: [0.26, 0.56, 0.62, 0.24, 0.58, 0.52, 0.26],
+  },
+  {
+    id: "lubbock",
+    label: "Lubbock nhịp vừa",
+    text: "Giữ lời hòa nhã, bớt phóng đại lo âu và chừa thời gian cho giấc ngủ đủ.",
+    tip: "Gợi ý theo Sir John Lubbock · Niềm Vui Sống (1895–1896 — làm việc vừa sức và tránh lời nóng nảy).",
+    pace: "Đọc đều khoan thai · Không ép âm lượng · Thư giãn hàm cuối câu",
+    wave: [0.28, 0.58, 0.6, 0.22, 0.6, 0.54, 0.26],
   },
 ];
 
