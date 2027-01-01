@@ -491,8 +491,7 @@ h6 {
     width: 100%;
     min-height: 44px;
   }
-  .fs-row,
-  .unified-block {
+  .fs-row {
     grid-template-columns: 1fr;
   }
 }

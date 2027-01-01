@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createApp, h, nextTick } from "vue";
 import LucHaoResultPage from "./LucHaoResultPage.vue";
@@ -47,17 +48,38 @@ const SAMPLE_RESULT = {
   },
 };
 
+function makeDualResult(upper, lower) {
+  return {
+    ...SAMPLE_RESULT,
+    primary_hexagram: { name_vi: "Thuần Càn", binary: "111111" },
+    transformed_hexagram: { name_vi: "Thiên Hỏa Đồng Nhân", binary: "111101" },
+    moving_lines: [2],
+    mai_hoa_environment: {
+      upper_trigram: upper,
+      lower_trigram: lower,
+      relation: "tương sinh",
+      relation_tag: "favorable",
+      moving_line_num: 2,
+    },
+  };
+}
+
+function mountResult(result) {
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(async () => new Response(JSON.stringify({}), { status: 404 })),
+  );
+  const host = document.createElement("div");
+  document.body.appendChild(host);
+  const app = createApp({ render: () => h(LucHaoResultPage, { result }) });
+  app.mount(host);
+  mounted.push({ app, host });
+  return host;
+}
+
 describe("LucHaoResultPage — ghi chú tỷ lệ nền 3.840 bàn (Đợt 188)", () => {
   it("hiển thị tỷ lệ nền Tuần Không ở Tab 2 và tỷ lệ nền Phục Thần ở Tab 4", async () => {
-    vi.stubGlobal(
-      "fetch",
-      vi.fn(async () => new Response(JSON.stringify({}), { status: 404 })),
-    );
-    const host = document.createElement("div");
-    document.body.appendChild(host);
-    const app = createApp({ render: () => h(LucHaoResultPage, { result: SAMPLE_RESULT }) });
-    app.mount(host);
-    mounted.push({ app, host });
+    const host = mountResult(SAMPLE_RESULT);
     await nextTick();
 
     const tabs = [...host.querySelectorAll(".insight-tabs button")];
@@ -83,19 +105,11 @@ describe("LucHaoResultPage — ghi chú tỷ lệ nền 3.840 bàn (Đợt 188)"
   });
 
   it("copyMarkdown xóa thông báo cũ và gắn role='status'/'alert' đầy đủ khi thành công và khi thiếu clipboard", async () => {
-    vi.stubGlobal(
-      "fetch",
-      vi.fn(async () => new Response(JSON.stringify({}), { status: 404 })),
-    );
     const writeText = vi.fn(async () => {});
     const prevClip = navigator.clipboard;
     Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText } });
     try {
-      const host = document.createElement("div");
-      document.body.appendChild(host);
-      const app = createApp({ render: () => h(LucHaoResultPage, { result: SAMPLE_RESULT }) });
-      app.mount(host);
-      mounted.push({ app, host });
+      const host = mountResult(SAMPLE_RESULT);
       await nextTick();
 
       const copyBtn = [...host.querySelectorAll("button")].find((b) => b.textContent.includes("Copy Markdown"));
@@ -117,5 +131,48 @@ describe("LucHaoResultPage — ghi chú tỷ lệ nền 3.840 bàn (Đợt 188)"
     } finally {
       Object.defineProperty(navigator, "clipboard", { configurable: true, value: prevClip });
     }
+  });
+});
+
+describe("LucHaoResultPage — Cặp Hình Tượng Kép (0054) & Việt hóa Tab 4", () => {
+  it("hiện 2 thẻ Cặp Hình Tượng Kép khi Thượng và Hạ khác quẻ", async () => {
+    const host = mountResult(makeDualResult("Càn", "Khôn"));
+    await nextTick();
+    const box = host.querySelector('[data-test="luc-hao-dual-imagery"]');
+    expect(box).toBeTruthy();
+    const cards = box.querySelectorAll(".luc-hao-dual-card");
+    expect(cards.length).toBe(2);
+    expect(cards[0].textContent).toContain("Quẻ Thượng · Quẻ Càn");
+    expect(cards[0].textContent).toContain("Thiên nhiên:");
+    expect(cards[0].textContent).toContain("Đời sống 2027:");
+    expect(cards[1].textContent).toContain("Quẻ Hạ · Quẻ Khôn");
+  });
+
+  it("gộp 1 thẻ khi Thượng và Hạ cùng quẻ", async () => {
+    const host = mountResult(makeDualResult("Ly", "Ly"));
+    await nextTick();
+    const cards = host.querySelectorAll(".luc-hao-dual-card");
+    expect(cards.length).toBe(1);
+    expect(cards[0].textContent).toContain("Thượng & Hạ cùng quẻ · Quẻ Ly");
+  });
+
+  it("ẩn khối hình tượng khi tên quẻ không hợp lệ (âm tính)", async () => {
+    const host = mountResult(makeDualResult("toString", "__proto__"));
+    await nextTick();
+    expect(host.querySelector('[data-test="luc-hao-dual-imagery"]')).toBeNull();
+  });
+
+  it("Tab 4 hiển thị tiếng Việt Kinh Phòng thay vì chữ Hán thô", async () => {
+    const host = mountResult(makeDualResult("Càn", "Ly"));
+    await nextTick();
+    const tab4 = [...host.querySelectorAll(".insight-tabs button")].find((b) =>
+      b.textContent.includes("Tab 4"),
+    );
+    expect(tab4?.textContent).toContain("Kinh Phòng");
+    expect(tab4?.textContent).not.toContain("京房");
+    tab4.click();
+    await nextTick();
+    expect(host.querySelector(".jingfang-block h3")?.textContent).toBe("Tầng sâu Kinh Phòng");
+    expect(host.querySelector(".jf-intro")?.textContent).toContain("Kinh Phòng Dịch");
   });
 });
