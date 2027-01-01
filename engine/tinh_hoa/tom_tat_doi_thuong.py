@@ -27,6 +27,10 @@ _DOI_THUAT_NGU: tuple[tuple[str, str], ...] = (
     ("nhàn cung", "vị trí phụ"),
     ("phi hóa", "biến chuyển"),
     ("tứ hóa", "bốn chuyển biến chính"),
+    ("hóa lộc", "tăng thuận lợi"),
+    ("hóa quyền", "tăng chủ động"),
+    ("hóa khoa", "tăng hỗ trợ"),
+    ("hóa kỵ", "dễ vướng bận"),
     ("cát tinh", "sao hỗ trợ"),
     ("hung tinh", "sao thử thách"),
     ("sát tinh", "sao thử thách mạnh"),
@@ -36,6 +40,8 @@ _DOI_THUAT_NGU: tuple[tuple[str, str], ...] = (
     ("cung thiên di", "môi trường bên ngoài"),
     ("cung phúc đức", "đời sống tinh thần"),
     ("cung điền trạch", "nhà cửa và tài sản"),
+    ("cung nô bộc", "mảng bạn bè và cộng sự"),
+    ("nô bộc", "cộng sự"),
 )
 
 _TU_TIEN_TRI = re.compile(
@@ -95,6 +101,13 @@ _GOI_Y_VAN_HANH: dict[str, str] = {
     "phu_the": "Chú trọng lắng nghe và nói thẳng với người thương những điều mình mong đợi.",
     "huynh_de": "Phối hợp tốt với anh chị em hoặc bạn thân cùng trang lứa, tiền bạc giấy tờ nên rõ ràng.",
 }
+
+
+def _ten_cung_hien_thi(ma_cung: str) -> str:
+    """Hiển thị tên cung thân thiện trên Tầng 1 (tránh từ phong kiến 'Nô Bộc')."""
+    if ma_cung == "no_boc":
+        return _NHAN_NGAN_CUNG["no_boc"]
+    return vi_palace(ma_cung)
 
 
 def lam_sach_cau(cau: str) -> str:
@@ -267,7 +280,7 @@ def dung_tom_tat(la_so: dict, muoi_hai: list[dict] | None = None) -> dict:
             "tuoi_mu": dv.get("age_mu"),
             "khoang_tuoi": f"{dv['start_age']}–{dv['end_age']} tuổi",
             "cung": cung_dv,
-            "cung_ten": vi_palace(cung_dv),
+            "cung_ten": _ten_cung_hien_thi(cung_dv),
             "chu_de_doi_song": _TEN_MA_HOA_CUNG.get(cung_dv, ""),
             "goi_y_van_hanh": _GOI_Y_VAN_HANH.get(cung_dv, ""),
         }
@@ -306,7 +319,7 @@ def dung_tom_tat(la_so: dict, muoi_hai: list[dict] | None = None) -> dict:
             "ket_thuc": ket_thuc,
             "khoang_tuoi": f"{bat_dau}–{ket_thuc}",
             "cung": ma_cung,
-            "cung_ten": vi_palace(ma_cung),
+            "cung_ten": _ten_cung_hien_thi(ma_cung),
             "nhan_ngan": _NHAN_NGAN_CUNG.get(ma_cung, vi_palace(ma_cung)),
             "chu_de_doi_song": _TEN_MA_HOA_CUNG.get(ma_cung, ""),
             "dang_di": dang_di,

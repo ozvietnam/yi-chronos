@@ -130,4 +130,31 @@ def test_suy_ten_cuc_va_truc_8_chang_dai_van():
     assert len(dang_di) == 1
     assert dang_di[0]["khoang_tuoi"] == "35–44"
     assert dang_di[0]["nhan_ngan"] == "Nhà cửa"
+    no_boc_item = [c for c in tt["cac_chang_dai_van"] if c["cung"] == "no_boc"][0]
+    assert no_boc_item["cung_ten"] == "Cộng sự"
+    assert "Nô Bộc" not in str(tt)
     assert "—" not in tt["loi_nhac"]
+
+    la_so["dai_van_hien_tai"] = {"start_age": 55, "end_age": 64, "age_mu": 58, "fn": "no_boc"}
+    tt_nb = dung_tom_tat(la_so, [])
+    assert tt_nb["dai_van"]["cung_ten"] == "Cộng sự"
+    assert "Nô Bộc" not in str(tt_nb)
+
+    from engine.tinh_hoa.tom_tat_doi_thuong import lam_sach_cau
+    cleaned = lam_sach_cau("Vũ Khúc hóa Kỵ ở cung Nô Bộc kèm hóa Lộc.")
+    assert "dễ vướng bận" in cleaned and "mảng bạn bè và cộng sự" in cleaned and "tăng thuận lợi" in cleaned
+    assert "hóa Kỵ" not in cleaned and "Nô Bộc" not in cleaned
+
+    from api.topup import _dung_van_nam_12_thang
+    vn = _dung_van_nam_12_thang(
+        {"birth_datetime_local": "1990-03-14T08:30", "gender": "nữ", "timezone": "Asia/Ho_Chi_Minh"},
+        2027,
+    )
+    assert vn["cung_nam_ten"] == "Cung Tài Bạch"
+    assert "tiền bạc và tích lũy" in vn["tong_quan"]
+    assert "Tử Vi, Phá Quân" in vn["tong_quan"]
+    assert len(vn["muoi_hai_thang"]) == 12
+    assert all(m["cung_ten"] for m in vn["muoi_hai_thang"])
+    assert any(m["cung_ten"] == "Cộng sự" for m in vn["muoi_hai_thang"])
+    assert all(m["goi_y"] != "Theo dõi nhịp làm việc và giữ cân bằng." for m in vn["muoi_hai_thang"])
+    assert "Nô Bộc" not in str(vn)
