@@ -93,9 +93,11 @@ async function loadCurrentUser() {
     } else {
       // Guest — no person, no fallback (was leaking founder data).
       currentUser.value = null;
-      currentPerson.value = asPlainObj(d?.person);
+      currentPerson.value = null;
       needsProfileSetup.value = false;
-      if (!d) authError.value = "Phản hồi phiên đăng nhập chưa hợp lệ";
+      if (!d || (r.ok && d.status === "ok" && !asPlainObj(d.user))) {
+        authError.value = "Phản hồi phiên đăng nhập chưa hợp lệ";
+      }
     }
   } catch (err) {
     if (seq !== authSeq) return;
@@ -142,13 +144,17 @@ export async function login(email, password) {
     const mePromise = loadCurrentUser();
     seq = authSeq;
     await mePromise;
+    if (seq !== authSeq) return { ok: false, error: "Phiên đăng nhập đã thay đổi" };
     return { ok: true, user: d.user };
   } catch (err) {
     if (seq !== authSeq) return { ok: false, error: "Phiên đăng nhập đã thay đổi" };
     authError.value = err?.message || String(err);
     return { ok: false, error: authError.value };
   } finally {
-    if (seq === authSeq) isLoadingAuth.value = false;
+    if (seq === authSeq) {
+      isLoadingAuth.value = false;
+      if (!authReady.value) authReady.value = true;
+    }
   }
 }
 
@@ -167,6 +173,7 @@ export async function logout() {
   sessionToken.value = null;
   needsProfileSetup.value = false;
   isLoadingAuth.value = false;
+  authReady.value = true;
   _clearPendingJobKeys();
   _persist();
 }
@@ -213,6 +220,7 @@ export async function switchPerson(personId) {
 }
 
 export async function changePassword(currentPassword, newPassword) {
+  const seq = authSeq;
   const r = await fetch("/api/auth/change-password", {
     method: "POST",
     headers: _authHeaders(),
@@ -222,8 +230,8 @@ export async function changePassword(currentPassword, newPassword) {
   const d = asPlainObj(await _readJsonSafe(r));
   if (!r.ok) throw new Error(_readDetail(d, "Đổi mật khẩu thất bại"));
   if (!d) throw new Error("Phản hồi đổi mật khẩu chưa hợp lệ");
-  // Refresh me
-  await loadCurrentUser();
+  // Refresh me only if no newer auth transition superseded this session
+  if (seq === authSeq) await loadCurrentUser();
   return d;
 }
 
@@ -296,13 +304,17 @@ export async function signup(email, displayName, password) {
     _persist();
     // User mới signup → chắc chắn chưa có profile → bật flag
     needsProfileSetup.value = true;
+    authReady.value = true;
     return { ok: true, user: d.user };
   } catch (err) {
     if (seq !== authSeq) return { ok: false, error: "Phiên đăng ký đã thay đổi" };
     authError.value = err?.message || String(err);
     return { ok: false, error: authError.value };
   } finally {
-    if (seq === authSeq) isLoadingAuth.value = false;
+    if (seq === authSeq) {
+      isLoadingAuth.value = false;
+      if (!authReady.value) authReady.value = true;
+    }
   }
 }
 
