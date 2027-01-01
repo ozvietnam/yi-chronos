@@ -61,24 +61,29 @@ def _stars_at(la_so: dict, palace_name: str, key: str = "chinh_tinh") -> list[st
     return [s for s, i in m.items() if i == idx] if isinstance(m, dict) else []
 
 
-def _dir_compat(out: Optional[dict]) -> Optional[str]:
-    """Hướng Bát Tự hợp hôn: hợp/bổ khuyết → thuan; khắc/xung → cang."""
+def _dir_compat_meta(out: Optional[dict]) -> tuple[Optional[str], bool]:
+    """(hướng Bát Tự, cờ hòa trung tính) — giữ tương thích ngược cho _dir_compat()."""
     if not out:
-        return None
+        return None, False
     label = _norm(str((out.get("overall") or {}).get("label", "")))
     if any(k in label for k in _NEG):
-        return "cang"
+        return "cang", False
     if any(k in label for k in _POS):
-        return "thuan"
+        return "thuan", False
     # nhãn trung tính → đếm tương tác chi Cung Phối (căng vs lành)
     inter = (out.get("cung_phoi") or {}).get("interactions") or []
     cang = sum(1 for i in inter if isinstance(i, dict) and "căng" in str(i.get("polarity", "")))
     lanh = sum(1 for i in inter if isinstance(i, dict) and "lành" in str(i.get("polarity", "")))
     if cang > lanh:
-        return "cang"
+        return "cang", False
     if lanh > cang:
-        return "thuan"
-    return "thuan" if out.get("overall") else None
+        return "thuan", False
+    return ("thuan", True) if out.get("overall") else (None, False)
+
+
+def _dir_compat(out: Optional[dict]) -> Optional[str]:
+    """Hướng Bát Tự hợp hôn: hợp/bổ khuyết → thuan; khắc/xung → cang."""
+    return _dir_compat_meta(out)[0]
 
 
 def _pano_net(o: Optional[dict]) -> Optional[float]:
@@ -87,18 +92,28 @@ def _pano_net(o: Optional[dict]) -> Optional[float]:
     return n if isinstance(n, (int, float)) and not isinstance(n, bool) and math.isfinite(n) else None
 
 
-def _dir_phu_the(a_out: Optional[dict], b_out: Optional[dict]) -> Optional[str]:
-    """Hướng Tử Vi: rule 'hit' (mock/legacy) HOẶC panorama net 56 quy luật (lá thật)."""
+def _dir_phu_the_meta(a_out: Optional[dict], b_out: Optional[dict]) -> tuple[Optional[str], bool]:
+    """(hướng Tử Vi, cờ hòa trung tính) — rule 'hit' hoặc panorama net."""
     outs = [o for o in (a_out, b_out) if o]
     if not outs:
-        return None
+        return None, False
     for o in outs:
         if any(isinstance(v, dict) and v.get("hit") for v in o.values()):
-            return "cang"
+            return "cang", False
     nets = [n for n in (_pano_net(o) for o in outs) if n is not None]
     if nets:
-        return "cang" if sum(nets) < 0 else "thuan"
-    return "thuan"
+        total = sum(nets)
+        if total < 0:
+            return "cang", False
+        if total > 0:
+            return "thuan", False
+        return "thuan", True
+    return "thuan", True
+
+
+def _dir_phu_the(a_out: Optional[dict], b_out: Optional[dict]) -> Optional[str]:
+    """Hướng Tử Vi: rule 'hit' (mock/legacy) HOẶC panorama net 56 quy luật (lá thật)."""
+    return _dir_phu_the_meta(a_out, b_out)[0]
 
 
 def _phu_the_reading(a_out: Optional[dict], b_out: Optional[dict]) -> str:
@@ -188,10 +203,11 @@ def _pano_factor(tag: str, o: Optional[dict]) -> Optional[dict]:
     p = (o or {}).get("panorama_hon_nhan") or {}
     if not p.get("summary"):
         return None
-    net = p.get("net")
+    net = _pano_net(o)
+    tone = "lành" if (net is not None and net > 0) else ("căng" if (net is not None and net < 0) else "trung")
     return {"nhom": f"Cấu trúc Phu Thê lá {tag} (56 quy luật Trung Châu)",
             "noi_dung": str(p["summary"]),
-            "tone": "lành" if (net or 0) > 0 else ("căng" if (net or 0) < 0 else "trung")}
+            "tone": tone}
 
 
 def luan_so_doi(*, person_a: dict, person_b: dict) -> dict[str, Any]:
@@ -215,7 +231,7 @@ def luan_so_doi(*, person_a: dict, person_b: dict) -> dict[str, Any]:
     bt_factors = _bat_tu_chi_tiet(bt)
     bt_reading = " · ".join(f.get("noi_dung", "") for f in bt_factors) if bt_factors else \
                  (str((bt.get("overall") or {}).get("narrative", "")) if bt else "")
-    bt_dir = _dir_compat(bt)
+    bt_dir, bt_is_tie = _dir_compat_meta(bt)
     bt_src = [str(bt["source_ref"])] if (bt and bt.get("source_ref")) else []
 
     # ── DỤNG: Tử Vi Phu Thê CHÉO đích danh (A↔B) ─────────────────────────────────
@@ -227,7 +243,7 @@ def luan_so_doi(*, person_a: dict, person_b: dict) -> dict[str, Any]:
         errs.append(f"phu_the_cheo: {e}")
     cheo_parts = [c["reading"] for c in (cheo_ab, cheo_ba) if c]
     tv_reading = " ⇄ ".join(cheo_parts) if cheo_parts else _phu_the_reading(tv_a, tv_b)
-    tv_dir = _dir_phu_the(tv_a, tv_b)
+    tv_dir, tv_is_tie = _dir_phu_the_meta(tv_a, tv_b)
     tv_src = [("Tử Vi Bắc phái Trung Châu (Vương Đình Chi) — chiêm Phu Thê v4 + "
                "kho chân dung chính tinh (dùng chung món Duyên)")] if cheo_parts else []
 
@@ -250,9 +266,10 @@ def luan_so_doi(*, person_a: dict, person_b: dict) -> dict[str, Any]:
     score = 50
     for f in factors:
         score += {"lành": 8, "căng": -8}.get(f.get("tone"), 0)
+    score_without_double_count = max(5, min(95, score))
     nets = [n for n in (_pano_net(tv_a), _pano_net(tv_b)) if n is not None]
-    score += sum(3 * n for n in nets)
-    overall_score = max(5, min(95, score))
+    panorama_net_adjustment = sum(3 * n for n in nets)
+    overall_score = max(5, min(95, score + panorama_net_adjustment))
 
     recommendations: list[str] = []
     for f in factors:
@@ -265,6 +282,14 @@ def luan_so_doi(*, person_a: dict, person_b: dict) -> dict[str, Any]:
                                "thật + vun theo hướng dụng thần chung (nếu có)")
 
     con = _concord(bt_dir, tv_dir)
+    tie_sides = [ten for ten, la_hoa in (("Bát Tự", bt_is_tie), ("Tử Vi", tv_is_tie)) if la_hoa]
+    concord_is_tie_artifact = bt_dir is not None and tv_dir is not None and bool(tie_sides)
+    concord_strict = "trung_tính" if concord_is_tie_artifact else con
+    concord_tie_note_vi = (
+        f"Lưu ý kỹ thuật: {' và '.join(tie_sides)} đang ở mức hòa trung tính (hoặc thiếu net ròng), "
+        "nên hướng mặc định 'thuận' chỉ mang tính giữ chỗ; xem concord_strict='trung_tính' để đọc thận trọng."
+        if concord_is_tie_artifact else ""
+    )
     ok_bt, fl_bt = _reframe_check(bt_reading)
     ok_tv, fl_tv = _reframe_check(tv_reading)
 
@@ -274,18 +299,23 @@ def luan_so_doi(*, person_a: dict, person_b: dict) -> dict[str, Any]:
                      "Tử Vi=DỤNG (Phu Thê chéo); năng lượng hai người VẬN HÀNH thế nào."),
         "bat_tu_hop_hon": {
             "reading": bt_reading or "Chưa đủ dữ kiện có nguồn cho lớp Bát Tự — hệ không suy đoán thêm.",
-            "direction": bt_dir, "sources": bt_src,
+            "direction": bt_dir, "is_neutral_tie": bt_is_tie, "sources": bt_src,
             "chi_tiet": bt_factors or None,
         },
         "tu_vi_phu_the_cheo": {
             "reading": tv_reading or "Chưa đủ dữ kiện có nguồn cho lớp Tử Vi — hệ không suy đoán thêm.",
-            "direction": tv_dir, "sources": tv_src,
+            "direction": tv_dir, "is_neutral_tie": tv_is_tie, "sources": tv_src,
             "a_sang_b": cheo_ab, "b_sang_a": cheo_ba,
         },
         "concord": con,
+        "concord_strict": concord_strict,
+        "concord_is_tie_artifact": concord_is_tie_artifact,
+        "concord_tie_note_vi": concord_tie_note_vi,
         "note": "dị-tham: giữ CẢ HAI quan điểm, thận trọng" if con == CONCORD_DI else "",
         # spec AppChat 3.3
         "overall_score": overall_score,
+        "score_without_double_count": score_without_double_count,
+        "panorama_net_adjustment": panorama_net_adjustment,
         "score_method": ("50 gốc ± 8/tone tín hiệu (lành/căng) + 3×net panorama mỗi lá — "
                          "tổng hợp minh bạch từ tín hiệu có nguồn, không phải 'số phận'"),
         "compatibility_factors": factors,
