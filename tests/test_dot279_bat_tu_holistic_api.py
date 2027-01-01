@@ -79,6 +79,10 @@ def test_api_bat_tu_holistic_contract_and_guards(monkeypatch: pytest.MonkeyPatch
         assert ht.get("title_vi")
         assert ht.get("tuong_doi_song_hien_dai")
         assert ht.get("co_che_can_bang_vi")
+        cn = h.get("cau_noi_ba_mon") or {}
+        assert cn.get("chu_dich", {}).get("full_name_vi")
+        assert cn.get("dong_y_nhip_song", {}).get("medical_guard_vi")
+        assert cn.get("tong_hop_vong_3_vi")
 
         # ISO có hậu tố Z với Etc/GMT-8 ngoài 1943–1975 giữ đúng UTC+8 / 120°E
         resp_g8_z = client.post(

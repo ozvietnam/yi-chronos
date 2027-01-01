@@ -93,6 +93,7 @@ tests/test_dot279_bat_tu_holistic_api.py
 tests/test_dot280_seasonal_imagery.py
 tests/test_dot281_modern_metaphors.py
 tests/test_dot282_unified_imagery.py
+tests/test_dot287_seasonal_bridges.py
 tests/test_dot29_century_invariants.py
 tests/test_dot31_ca301_v4_fixes.py
 tests/test_dot33_dong_y_clean_rest.py
