@@ -580,6 +580,11 @@ const dungThanMethodPlainItems = computed(() => {
       item?.tuong_doi_song_hien_dai,
   );
 });
+const dinhLyVanHanhItems = computed(() => {
+  const list = holisticData.value?.dinh_ly_van_hanh;
+  if (!Array.isArray(list)) return [];
+  return list.filter((dl) => dl && typeof dl === "object" && dl.ten && dl.ly_do_khop);
+});
 const comboChips = computed(() => {
   const cc = holisticData.value?.combo_checks;
   if (!cc) return [];
@@ -911,6 +916,14 @@ const doiGio1943Note = computed(() => {
           </li>
         </ul>
         <p class="bt-plain-note">{{ plainSummary.framingNote }}</p>
+        <details v-if="dinhLyVanHanhItems.length" class="bt-plain-classical" data-test="battu-dinh-ly-goc">
+          <summary>Quy luật nền đang vận hành trên lá này ({{ dinhLyVanHanhItems.length }})</summary>
+          <ul class="bt-glossary-list">
+            <li v-for="(dl, idx) in dinhLyVanHanhItems" :key="dl.id || idx">
+              <strong>{{ dl.ten }}</strong> ({{ dl.mon || "Bát Tự" }}): {{ dl.ly_do_khop }}<template v-if="dl.tom_tat_doi_thuong"> {{ dl.tom_tat_doi_thuong }}</template><template v-if="dl.tuong_thien_nhien"> Thiên nhiên: {{ dl.tuong_thien_nhien }}.</template><template v-if="dl.tuong_hien_dai_thuan"> Khi thuận: {{ dl.tuong_hien_dai_thuan }}.</template><template v-if="dl.tuong_hien_dai_qua_tai"> Khi quá tải: {{ dl.tuong_hien_dai_qua_tai }}.</template><template v-if="dl.khe_tinh_thuc"> Tự soi: {{ dl.khe_tinh_thuc }}</template>
+            </li>
+          </ul>
+        </details>
         <details v-if="plainSummary.classicalGlossary.length" class="bt-plain-classical" data-test="battu-classical-drawer">
           <summary>Tầng 3 · Đối chiếu thuật ngữ Hán–Việt trên lá này</summary>
           <ul class="bt-glossary-list">

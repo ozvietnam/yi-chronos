@@ -4,6 +4,7 @@ Chỉ đọc, tất định 0-LLM, không chạm chuỗi prompt L1, tuân thủ 
 """
 from __future__ import annotations
 
+import logging
 import math
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
@@ -15,6 +16,7 @@ from api.schemas import BatTuCastRequest
 from api.service_auth import require_caller
 from core import doi_gio
 
+logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/api/bat-tu", tags=["bat-tu-holistic"])
 
 
@@ -236,6 +238,42 @@ def bat_tu_holistic(
         ),
         "bridge": dung_than_method_plain_pair("thong_quan") if has_clash else None,
     }
+    try:
+        from engine.tinh_hoa.dinh_ly_matcher import chon_dinh_ly_van_hanh
+
+        dma_dict = dma if isinstance(dma, dict) else {}
+        raw_pct = dma_dict.get("ty_le_phe_minh")
+        if raw_pct is None and isinstance(dma_dict.get("do_vuong"), dict):
+            raw_pct = dma_dict["do_vuong"].get("ty_le_phe_minh")
+        is_pct = (
+            isinstance(raw_pct, (int, float))
+            and not isinstance(raw_pct, bool)
+            and math.isfinite(float(raw_pct))
+        )
+        pct = float(raw_pct) if is_pct else None
+        bt_direction = (
+            None
+            if pct is None
+            else (
+                "can_bang"
+                if 40.0 <= pct <= 55.0
+                else ("can_tiet_giam" if pct > 55.0 else "can_boi_duong")
+            )
+        )
+        holistic["dinh_ly_van_hanh"] = chon_dinh_ly_van_hanh(
+            school_details={
+                "bat_tu": {
+                    "direction": bt_direction,
+                    "adr0042_extreme": pct is not None and pct >= 80.0,
+                    "adr0042_weak_zone": pct is not None and pct < 40.0,
+                }
+            },
+            limit=3,
+            max_per_mon=3,
+        )
+    except Exception as exc:
+        logger.warning("bat_tu_holistic: lỗi chọn dinh_ly_van_hanh (%s)", type(exc).__name__)
+        holistic["dinh_ly_van_hanh"] = []
     return {
         "longitude_source": lon_source,
         "effective_timezone": effective_tz,
