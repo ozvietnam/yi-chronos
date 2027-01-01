@@ -221,6 +221,11 @@ def _clean_reader_pass(md: str) -> str:
         ln = ln.replace("Hệ Quả Chẵn–Lẻ tỷ lệ Âm/Dương:", "Hệ Quả Chẵn–Lẻ Tỷ Lệ Âm/Dương:")
         ln = ln.replace("| độ lệch âm–dương |", "| Độ lệch âm–dương |")
         ln = ln.replace("↔", " đối ")
+        ln = ln.replace("## 3. Khuyến Nghị Kỹ Thuật (Đợt Sau)", "## 3. Lưu Ý Học Thuật & Cách Đọc Hiểu")
+        ln = ln.replace(
+            "1. Cập nhật chú thích cũ cho khớp mã thật (hoặc tách riêng `mộc` và `thổ ẩm` *Sửu/Thìn* khỏi nhóm *nhiệt*).",
+            "1. Ghi chú rõ khi đọc bảng tính chất: nhóm *nhiệt* gồm cả `mộc` và `thổ ẩm` *Sửu/Thìn*, nên đối chiếu từng cột trước khi kết luận.",
+        )
         ln = ln.replace("ĐÃ DIỆT:", "Đã khắc phục:")
         ln = ln.replace("ĐÃ SỬA:", "Đã sửa:")
         ln = ln.replace(" :", ":")
