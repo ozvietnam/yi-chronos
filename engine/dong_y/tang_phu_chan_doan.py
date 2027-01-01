@@ -64,12 +64,12 @@ QUE_TANG_PHU: dict[str, dict] = {
         "hanh": "mộc",
         "tinh_chat": "Động (chấn động, hoạt động)",
         "tang": "Can (Gan)",
-        "co_the": "Chân + gân",  # ⭐ Founder
+        "co_the": "Chân + gân",
         "tu_nhien": "Lôi (Sấm)",
         "gia_toc": "Trưởng nam",
         "khai_khieu": "Mắt, gân, móng",
         "bieu_hien_khoe": "Gân chắc, chân khỏe, móng cứng, mắt nhanh",
-        "bieu_hien_yeu": "Gân yếu, chuột rút, đứt gân, đầu gối yếu, móng giòn, dễ giận",
+        "bieu_hien_yeu": "Gân cơ dễ căng mỏi khi gắng sức, móng giòn, dễ nóng nảy",
     },
     "Tốn": {
         "hieu": "☴",
@@ -206,7 +206,7 @@ def chan_doan_tang_phu(chan_thuong: str) -> TangPhuChanDoanResult:
     """Chẩn đoán tạng phủ liên quan đến chấn thương / triệu chứng input.
 
     Args:
-        chan_thuong: text mô tả (vd "đứt gân đầu gối")
+        chan_thuong: text mô tả tùy chọn (vd "mỏi gân khớp")
 
     Returns: TangPhuChanDoanResult
     """

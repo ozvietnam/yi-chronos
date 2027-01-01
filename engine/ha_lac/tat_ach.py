@@ -45,7 +45,7 @@ TRIGRAM_TANG_PHU: dict[str, dict] = {
         "hieu": "☳", "hanh": "mộc",
         "tang": "Can (gan)", "co_the": "Chân + gân + móng",
         "bieu_hien_khoe": "Gân chắc, chân khỏe, móng cứng",
-        "bieu_hien_yeu": "GÂN YẾU, chuột rút, đứt gân, đầu gối yếu, dễ giận",
+        "bieu_hien_yeu": "Gân cơ dễ căng mỏi khi gắng sức hoặc nghỉ thiếu, dễ nóng nảy",
         "y_nghia_hà_lạc": "Chấn = động (sấm), trưởng nam — bẩm sinh hành động, ra quyết định",
     },
     "Tốn": {
@@ -107,9 +107,9 @@ HAO_NGUYEN_DUONG_HEALTH: dict[int, dict] = {
     },
     5: {
         "vi_tri": "Hào 5 (gần đỉnh)",
-        "co_the_vi_tri": "Cổ, vai gáy, họng",  # ⭐ Founder
+        "co_the_vi_tri": "Cổ, vai gáy, họng",
         "khi_huyet": "Khí huyết qua cổ vai — cửa ngõ lên đầu",
-        "loi_khuyen": "⭐ DƯỠNG CỔ VAI GÁY: quàng khăn khi gió lùa, massage sau gáy mỗi tối, tránh điều hòa thổi trực tiếp",
+        "loi_khuyen": "Dưỡng vùng cổ–vai–họng: giữ ấm khi gió lùa, nghỉ giải lao xoay vai khi ngồi lâu",
     },
     6: {
         "vi_tri": "Hào 6 (đỉnh)",

@@ -254,7 +254,7 @@ def render_benh_tat_ttt_markdown(result: BenhTatTTTResult) -> str:
     lines = [
         "## ⚕️ Bệnh Tật theo Trích Thiên Tủy chương 25\n",
         f"{result.tong_quat}\n",
-        "### ⚠️ Bệnh HUNG (kỳ thần nhập ngũ tạng — sâu, khó chế)",
+        "### ⚠️ Điểm cần chú ý cao (kỵ thần nhập ngũ tạng — tham khảo dưỡng sinh, không thay khám y khoa)",
     ]
     for b in result.benh_hung_canh_bao:
         info = b["info"]
@@ -267,7 +267,7 @@ def render_benh_tat_ttt_markdown(result: BenhTatTTTResult) -> str:
         lines.append(f"- 🛡 Phòng ngừa: _{info['phong_ngừa']}_")
 
     if result.benh_nhe_canh_bao:
-        lines.append("\n### 🟡 Bệnh NHẸ (khách thần du lục kinh)")
+        lines.append("\n### 🟡 Điểm nhắc nhẹ (khách thần du lục kinh)")
         for b in result.benh_nhe_canh_bao:
             lines.append(f"- {b['y_nghia']}")
 
