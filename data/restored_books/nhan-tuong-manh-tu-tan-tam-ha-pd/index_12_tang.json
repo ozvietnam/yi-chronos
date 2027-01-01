@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-manh-tu-tan-tam-ha-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Mạnh Tử · Tận Tâm Hạ (zh.wikisource.org revid=2637012, chương 3, 16, 25, 31, 32, 35) về đọc phản biện, lòng nhân, vẻ đẹp đầy đặn, thiện tâm trong lời nói, ngôn cận chỉ viễn và quả dục dưỡng tâm.",
+  "monographs": [
+    {
+      "slug": "tth-01-doc-sach-phan-bien",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Tin hết vào sách cổ chẳng bằng không đọc sách mà tự quan sát",
+      "title_zh": "盡心下 · Chương 3 · 盡信書",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=孟子/盡心下&oldid=2637012",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "孟子曰：「盡信《書》，則不如無《書》。",
+      "summary_vi": "Kim chỉ nam phản biện của toàn bộ kệ 94 ấn phẩm: đọc tư liệu xưa luôn phải tách điều nhân văn còn sống khỏi thiên kiến thời đại, giữ Tâm & Ngôn hành tỉnh táo khi đối chiếu với thực tế hôm nay.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Mạnh Tử · Tận Tâm Hạ, zh.wikisource.org). Chỉ dùng để tự quán sát thái độ đọc phản biện, dưỡng tâm, lời gần gũi dễ hiểu và rèn nội lực — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Phản biện không phải xem nhẹ di sản xưa mà là đọc kỹ để giữ đúng phần tinh hoa.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (thế kỷ IV TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Mạnh Tử & môn đệ (Mạnh Tử · Tận Tâm Hạ · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Đọc sách phải biết phản biện; đầy đặn bên trong tự khắc rạng sáng; nuôi tâm tốt nhất là bớt ham muốn thừa; lời hay gần gũi mà sâu xa.",
+        "polemical_target_vi": "Thói tin sách mù quáng, bỏ mặc thói quen bản thân để đi chê người khác và dùng lời nói hay im lặng kiểu gài bẫy."
+      }
+    },
+    {
+      "slug": "tth-02-nhan-la-nguoi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Đạo làm người sáng rõ nhất khi ta giữ lòng nhân ái trong cách đối xử",
+      "title_zh": "盡心下 · Chương 16 · 仁也者人也",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=孟子/盡心下&oldid=2637012",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "孟子曰：「仁也者，人也；合而言之，道也。」",
+      "summary_vi": "Mọi kỹ thuật đọc Tình thái hay Khí sắc đều vô nghĩa nếu đánh mất lòng tử tế với con người bằng xương bằng thịt đang đứng trước mặt mình.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Mạnh Tử · Tận Tâm Hạ, zh.wikisource.org). Chỉ dùng để tự quán sát thái độ đọc phản biện, dưỡng tâm, lời gần gũi dễ hiểu và rèn nội lực — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Yêu thương chân thật luôn đi kèm tôn trọng sự tự chủ của người đối diện.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (thế kỷ IV TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Mạnh Tử & môn đệ (Mạnh Tử · Tận Tâm Hạ · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Đọc sách phải biết phản biện; đầy đặn bên trong tự khắc rạng sáng; nuôi tâm tốt nhất là bớt ham muốn thừa; lời hay gần gũi mà sâu xa.",
+        "polemical_target_vi": "Thói tin sách mù quáng, bỏ mặc thói quen bản thân để đi chê người khác và dùng lời nói hay im lặng kiểu gài bẫy."
+      }
+    },
+    {
+      "slug": "tth-03-day-dan-tu-sang",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Đầy đặn bên trong gọi là đẹp, rạng sáng tự nhiên gọi là lớn",
+      "title_zh": "盡心下 · Chương 25 · 充實之謂美",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=孟子/盡心下&oldid=2637012",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "充實之謂美。充實而有光輝之謂大。",
+      "summary_vi": "Chuẩn mực sâu sắc nhất của Thần cốt: vẻ rạng rỡ không vay mượn từ ánh đèn hay tạo dáng bề mặt, mà tự tỏa ra khi đời sống, giấc ngủ và đức hạnh đã đầy đặn từ bên trong.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Mạnh Tử · Tận Tâm Hạ, zh.wikisource.org). Chỉ dùng để tự quán sát thái độ đọc phản biện, dưỡng tâm, lời gần gũi dễ hiểu và rèn nội lực — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Mỗi người có nhịp bồi dưỡng riêng; không ép mình chạy theo một hình mẫu hào nhoáng.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (thế kỷ IV TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Mạnh Tử & môn đệ (Mạnh Tử · Tận Tâm Hạ · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Đọc sách phải biết phản biện; đầy đặn bên trong tự khắc rạng sáng; nuôi tâm tốt nhất là bớt ham muốn thừa; lời hay gần gũi mà sâu xa.",
+        "polemical_target_vi": "Thói tin sách mù quáng, bỏ mặc thói quen bản thân để đi chê người khác và dùng lời nói hay im lặng kiểu gài bẫy."
+      }
+    },
+    {
+      "slug": "tth-04-khong-gai-bay-loi-noi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Đừng dùng lời nói hay sự im lặng như mẹo dò xét để gài người khác",
+      "title_zh": "盡心下 · Chương 31 · 無欲害人之心",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=孟子/盡心下&oldid=2637012",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "人能充『無欲害人』之心，而仁不可勝用也。",
+      "summary_vi": "Một nguyên tắc đạo đức quý cho Âm chủ liễm (音主斂): khi trò chuyện và lắng nghe, giữ thiện tâm không muốn làm hại ai giúp câu nói thẳng thắn, trong trẻo và dễ tin cậy hơn hẳn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Mạnh Tử · Tận Tâm Hạ, zh.wikisource.org). Chỉ dùng để tự quán sát thái độ đọc phản biện, dưỡng tâm, lời gần gũi dễ hiểu và rèn nội lực — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Giữ lòng lành vẫn cần sự sáng suốt tỉnh táo để tự bảo vệ khỏi hành vi thiếu trung thực.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (thế kỷ IV TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Mạnh Tử & môn đệ (Mạnh Tử · Tận Tâm Hạ · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Đọc sách phải biết phản biện; đầy đặn bên trong tự khắc rạng sáng; nuôi tâm tốt nhất là bớt ham muốn thừa; lời hay gần gũi mà sâu xa.",
+        "polemical_target_vi": "Thói tin sách mù quáng, bỏ mặc thói quen bản thân để đi chê người khác và dùng lời nói hay im lặng kiểu gài bẫy."
+      }
+    },
+    {
+      "slug": "tth-05-loi-gan-y-sau",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Lời nói gần gũi mà ý sâu xa; chớ bỏ mặc ruộng mình đi chê ruộng người",
+      "title_zh": "盡心下 · Chương 32 · 言近而指遠",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=孟子/盡心下&oldid=2637012",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "言近而指遠者，善言也",
+      "summary_vi": "Nguyên tắc diễn đạt bình dân chuẩn mực: dùng chữ dễ hiểu ai nghe cũng nắm, nhưng đủ chiều sâu để quay về tự chăm sóc thói quen của chính mình thay vì chỉ đi nhận xét thiên hạ.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Mạnh Tử · Tận Tâm Hạ, zh.wikisource.org). Chỉ dùng để tự quán sát thái độ đọc phản biện, dưỡng tâm, lời gần gũi dễ hiểu và rèn nội lực — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Quan sát người khác vẫn có ích khi giữ tâm khiêm tốn để học hỏi hai chiều.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (thế kỷ IV TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Mạnh Tử & môn đệ (Mạnh Tử · Tận Tâm Hạ · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Đọc sách phải biết phản biện; đầy đặn bên trong tự khắc rạng sáng; nuôi tâm tốt nhất là bớt ham muốn thừa; lời hay gần gũi mà sâu xa.",
+        "polemical_target_vi": "Thói tin sách mù quáng, bỏ mặc thói quen bản thân để đi chê người khác và dùng lời nói hay im lặng kiểu gài bẫy."
+      }
+    },
+    {
+      "slug": "tth-06-it-ham-muon-duong-tam",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Nuôi dưỡng tâm trí tốt nhất là giản lược bớt những ham muốn dư thừa",
+      "title_zh": "盡心下 · Chương 35 · 養心莫善於寡欲",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=孟子/盡心下&oldid=2637012",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "孟子曰：「養心莫善於寡欲。",
+      "summary_vi": "Câu kết cặp thứ 47 sánh đôi cùng Charles Lamb (#94): bớt ồn ào, bớt đua tranh không cần thiết giúp tâm trí nhẹ bẫng, giấc ngủ sâu hơn và Khí sắc ngày một dịu sáng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Mạnh Tử · Tận Tâm Hạ, zh.wikisource.org). Chỉ dùng để tự quán sát thái độ đọc phản biện, dưỡng tâm, lời gần gũi dễ hiểu và rèn nội lực — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu kinh điển phục vụ nghiên cứu văn hóa và tự phản tư; không thay chẩn đoán y khoa.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (thế kỷ IV TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Mạnh Tử & môn đệ (Mạnh Tử · Tận Tâm Hạ · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Đọc sách phải biết phản biện; đầy đặn bên trong tự khắc rạng sáng; nuôi tâm tốt nhất là bớt ham muốn thừa; lời hay gần gũi mà sâu xa.",
+        "polemical_target_vi": "Thói tin sách mù quáng, bỏ mặc thói quen bản thân để đi chê người khác và dùng lời nói hay im lặng kiểu gài bẫy."
+      }
+    }
+  ]
+}

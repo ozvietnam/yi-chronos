@@ -33,6 +33,7 @@ data/
 !data/restored_books/nhan-tuong-than-tuong-thiet-quan-dao-hua-phu/index_12_tang.json
 !data/restored_books/nhan-tuong-tay-phuong-cheiro-galton/index_12_tang.json
 !data/restored_books/nhan-tuong-darwin-bieu-cam-1872-pd/index_12_tang.json
+!data/restored_books/nhan-tuong-charles-lamb-1869-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-charles-bell-giai-phau-1844-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-la-bruyere-1885-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-la-rochefoucauld-1896-pd/index_12_tang.json
@@ -49,6 +50,7 @@ data/
 !data/restored_books/nhan-tuong-alexander-bain-1859-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-trang-tu-duc-sung-phu-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-ribot-1897-pd/index_12_tang.json
+!data/restored_books/nhan-tuong-manh-tu-tan-tam-ha-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-manh-tu-ly-lau-thuong-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-james-sully-1902-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-luan-ngu-shuer-pd/index_12_tang.json
@@ -262,6 +264,7 @@ data/published/*
 !data/published/nhan-tuong-bang-giam-co-dien-v1.0.pdf
 !data/published/nhan-tuong-blaise-pascal-1888-v1.0.pdf
 !data/published/nhan-tuong-carpenter-1881-v1.0.pdf
+!data/published/nhan-tuong-charles-lamb-1869-v1.0.pdf
 !data/published/nhan-tuong-charles-bell-giai-phau-1844-v1.0.pdf
 !data/published/nhan-tuong-cheiro-galton-thuc-chung-v1.0.pdf
 !data/published/nhan-tuong-cicero-1892-v1.0.pdf
@@ -310,6 +313,7 @@ data/published/*
 !data/published/nhan-tuong-luan-ngu-vi-chinh-v1.0.pdf
 !data/published/nhan-tuong-linh-khu-ngu-sac-v1.0.pdf
 !data/published/nhan-tuong-ma-y-thai-thanh-v1.0.pdf
+!data/published/nhan-tuong-manh-tu-tan-tam-ha-v1.0.pdf
 !data/published/nhan-tuong-manh-tu-ly-lau-thuong-v1.0.pdf
 !data/published/nhan-tuong-mantegazza-1890-v1.0.pdf
 !data/published/nhan-tuong-marcus-aurelius-1876-v1.0.pdf
