@@ -511,6 +511,12 @@ def validate_birth_longitude(value: float | None) -> float | None:
     return num
 
 
+def _is_vn_default_tz(timezone_name: str) -> bool:
+    """True cho múi giờ Việt Nam/Miền Bắc chuẩn (không gán 105.85°E Hà Nội cho Bangkok/Jakarta/Etc/GMT-8)."""
+    tz_low = str(timezone_name or "Asia/Ho_Chi_Minh").strip().lower()
+    return tz_low in ("asia/ho_chi_minh", "asia/saigon", "etc/gmt-7")
+
+
 def verify_holistic_tu_vi_from_birth(
     *,
     birth_datetime_local: str,
@@ -539,9 +545,10 @@ def verify_holistic_tu_vi_from_birth(
         timezone,
         birth_province=birth_province,
     )
-    # Chỉ fallback về kinh độ Hà Nội (105.85°E) khi múi giờ chuẩn là UTC+7 (105°E);
-    # múi giờ quốc tế không truyền kinh độ/tỉnh thì neo tại kinh tuyến chuẩn để tránh lệch giả tới ±11 giờ.
-    default_lon = 105.85 if std_meridian == 105.0 else std_meridian
+    # Chỉ fallback về kinh độ Hà Nội (105.85°E) cho Asia/Ho_Chi_Minh, Asia/Saigon, Etc/GMT-7;
+    # các múi UTC+7 ngoài VN (Bangkok, Jakarta, Phnom Penh, Vientiane), Etc/GMT-8 lịch sử (miền Nam ≠ Hà Nội)
+    # và múi quốc tế neo tại kinh tuyến chuẩn để giữ nhất quán ADR-0040 và tránh lệch giả.
+    default_lon = 105.85 if (std_meridian == 105.0 and _is_vn_default_tz(timezone)) else std_meridian
     lon = explicit_lon if explicit_lon is not None else (prov_lon if prov_lon is not None else default_lon)
     la_so = cast_la_so_from_birth(
         birth_datetime_local=dt_local_iso,
