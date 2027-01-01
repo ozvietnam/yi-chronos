@@ -131,4 +131,93 @@ describe("LuuNienPanel — năm mặc định động & Đẩu Quân kèm ngày 
       activePersonId.value = prevActive;
     }
   });
+
+  it("bỏ qua phản hồi Đẩu Quân/Lưu Niên về trễ khi đổi người và nạp lại khi đổi gender hoặc phaiTuHoa (Đợt 288)", async () => {
+    let thaDqCu;
+    const goi = [];
+    vi.stubGlobal("fetch", vi.fn(async (url, opt = {}) => {
+      const body = opt.body ? JSON.parse(opt.body) : {};
+      goi.push({ url: String(url), body });
+      if (String(url).includes("/api/tu-vi/dau-quan")) {
+        if (body.birth_datetime_local === "1990-01-10T08:00") {
+          return new Promise((resolve) => {
+            thaDqCu = () => resolve({
+              ok: true,
+              status: 200,
+              json: async () => ({
+                status: "ok",
+                year: 2027,
+                year_branch: "CŨ",
+                dau_quan_year: { dau_quan_branch: "Tý", palace: "Mệnh", trace: [] },
+              }),
+            });
+          });
+        }
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({
+            status: "ok",
+            year: 2027,
+            year_branch: "MỚI",
+            dau_quan_year: { dau_quan_branch: "Ngọ", palace: "Thiên Di", trace: [] },
+          }),
+        };
+      }
+      return {
+        ok: true,
+        status: 200,
+        json: async () => (body?.tang === "luu_nien_overview"
+          ? { status: "ok", years: [{ year: 2027 }] }
+          : { status: "ok", block: null }),
+      };
+    }));
+
+    const { persons, activePersonId } = await import("../stores/profileStore.js");
+    const { phaiTuHoa } = await import("../composables/useTuHoaPhai.js");
+    const prevPersons = persons.value;
+    const prevActive = activePersonId.value;
+    const prevPhai = phaiTuHoa.value;
+    try {
+      persons.value = [
+        { id: "ln-old", role: "self", name: "A", gender: "nam", birth_datetime_local: "1990-01-10T08:00", timezone: "Asia/Ho_Chi_Minh" },
+        { id: "ln-new", role: "other", name: "B", gender: "nam", birth_datetime_local: "1995-05-20T09:00", timezone: "Asia/Ho_Chi_Minh" },
+      ];
+      activePersonId.value = "ln-old";
+
+      const { default: LuuNienPanel } = await import("./LuuNienPanel.vue");
+      const host = document.createElement("div");
+      document.body.appendChild(host);
+      const app = createApp(LuuNienPanel);
+      app.mount(host);
+      try {
+        await flush();
+        activePersonId.value = "ln-new";
+        await flush();
+        expect(host.textContent).toContain("năm 2027 (MỚI)");
+
+        thaDqCu();
+        await flush();
+        expect(host.textContent).toContain("năm 2027 (MỚI)");
+        expect(host.textContent).not.toContain("(CŨ)");
+
+        goi.length = 0;
+        persons.value = [persons.value[0], { ...persons.value[1], gender: "nữ" }];
+        await flush();
+        expect(goi.some((g) => g.body?.gender === "nữ")).toBe(true);
+
+        goi.length = 0;
+        phaiTuHoa.value = "thien_luong";
+        await flush();
+        expect(goi.some((g) => g.body?.tu_hoa_phai === "thien_luong")).toBe(true);
+      } finally {
+        app.unmount();
+        host.remove();
+      }
+    } finally {
+      phaiTuHoa.value = prevPhai;
+      persons.value = prevPersons;
+      activePersonId.value = prevActive;
+    }
+  });
 });

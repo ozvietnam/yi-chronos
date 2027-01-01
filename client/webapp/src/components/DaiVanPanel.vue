@@ -6,7 +6,7 @@
  */
 import { ref, onMounted, watch } from "vue";
 import { tuviPersonBirth, tuviPersonGender, tuviPersonName } from "../stores/tuviPersonStore.js";
-import { kemTuHoaPhai, tenPhaiDangChon } from "../composables/useTuHoaPhai.js";
+import { kemTuHoaPhai, phaiTuHoa, tenPhaiDangChon } from "../composables/useTuHoaPhai.js";
 import { kemMui, muiCua } from "../lib/dongHo.js";
 import LuatVan from "./LuatVan.vue"
 
@@ -16,6 +16,7 @@ const error = ref("");
 const expanded = ref({});      // cycle_index → grounded block
 const luan = ref({});          // cycle_index → luận text
 const busy = ref({});          // cycle_index → đang tải
+let phien = 0;
 
 const HOA_COLOR = { "Lộc": "loc", "Quyền": "quyen", "Khoa": "khoa", "Kỵ": "ky" };
 
@@ -26,23 +27,36 @@ function palaceIcon(p) {
 }
 
 async function loadOverview() {
-  if (!tuviPersonBirth.value) { error.value = "Chưa có ngày giờ sinh — chọn người ở tab Hồ sơ."; return; }
-  loading.value = true; error.value = ""; cycles.value = []; expanded.value = {}; luan.value = {};
+  const ma = ++phien;
+  cycles.value = []; expanded.value = {}; luan.value = {}; busy.value = {}; error.value = "";
+  if (!tuviPersonBirth.value) {
+    loading.value = false;
+    error.value = "Chưa có ngày giờ sinh — chọn người ở tab Hồ sơ.";
+    return;
+  }
+  loading.value = true;
   try {
     const resp = await fetch("/api/tu-vi/van-han", {
       method: "POST", headers: { "Content-Type": "application/json" }, credentials: "include",
       body: JSON.stringify(kemTuHoaPhai(kemMui({ birth_datetime_local: tuviPersonBirth.value,
         gender: tuviPersonGender.value || "nam", tang: "dai_van_overview" }))),
     });
+    if (ma !== phien) return;
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     const d = await resp.json();
+    if (ma !== phien) return;
     if (d.status !== "ok") throw new Error(d.reason || d.status);
     cycles.value = d.cycles || [];
-  } catch (e) { error.value = "Không tải được Đại Vận: " + (e?.message || e); }
-  finally { loading.value = false; }
+  } catch (e) {
+    if (ma === phien) error.value = "Không tải được Đại Vận: " + (e?.message || e);
+  } finally {
+    if (ma === phien) loading.value = false;
+  }
 }
 
 async function toggleCycle(ci) {
   if (expanded.value[ci]) { expanded.value = { ...expanded.value, [ci]: null }; return; }
+  const ma = phien;
   busy.value = { ...busy.value, [ci]: true };
   try {
     const resp = await fetch("/api/tu-vi/van-han", {
@@ -50,13 +64,20 @@ async function toggleCycle(ci) {
       body: JSON.stringify(kemTuHoaPhai(kemMui({ birth_datetime_local: tuviPersonBirth.value,
         gender: tuviPersonGender.value || "nam", tang: "dai_van", cycle_index: ci, want_llm: false }))),
     });
+    if (ma !== phien) return;
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     const d = await resp.json();
+    if (ma !== phien) return;
     expanded.value = { ...expanded.value, [ci]: d.status === "ok" ? d.block : { error: d.reason } };
-  } catch (e) { expanded.value = { ...expanded.value, [ci]: { error: e.message } }; }
-  finally { busy.value = { ...busy.value, [ci]: false }; }
+  } catch (e) {
+    if (ma === phien) expanded.value = { ...expanded.value, [ci]: { error: e?.message || e } };
+  } finally {
+    if (ma === phien) busy.value = { ...busy.value, [ci]: false };
+  }
 }
 
 async function genLuan(ci) {
+  const ma = phien;
   busy.value = { ...busy.value, ["l" + ci]: true };
   try {
     const resp = await fetch("/api/tu-vi/van-han", {
@@ -64,15 +85,21 @@ async function genLuan(ci) {
       body: JSON.stringify(kemTuHoaPhai(kemMui({ birth_datetime_local: tuviPersonBirth.value,
         gender: tuviPersonGender.value || "nam", tang: "dai_van", cycle_index: ci, want_llm: true }))),
     });
+    if (ma !== phien) return;
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     const d = await resp.json();
+    if (ma !== phien) return;
     luan.value = { ...luan.value, [ci]: d.luan || "(kho sách chưa đủ nguồn để luận — không suy đoán)" };
-  } catch (e) { luan.value = { ...luan.value, [ci]: "Lỗi: " + e.message }; }
-  finally { busy.value = { ...busy.value, ["l" + ci]: false }; }
+  } catch (e) {
+    if (ma === phien) luan.value = { ...luan.value, [ci]: "Lỗi: " + (e?.message || e) };
+  } finally {
+    if (ma === phien) busy.value = { ...busy.value, ["l" + ci]: false };
+  }
 }
 
 function litHoa(blk) { return (blk?.tu_hoa_van || []).filter((h) => !h.cung.startsWith("(")); }
 
-watch([tuviPersonBirth, () => muiCua(tuviPersonBirth.value)], loadOverview);
+watch([tuviPersonBirth, tuviPersonGender, () => muiCua(tuviPersonBirth.value), phaiTuHoa], loadOverview);
 onMounted(loadOverview);
 </script>
 
