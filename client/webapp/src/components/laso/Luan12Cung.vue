@@ -8,9 +8,13 @@ const emit = defineEmits(["mo-thu-vien", "mo-phu"]);
 
 const expandedPalace = ref(null);
 const { ketQua: cungReading } = useTheoLaSo(() => props.laSo, async () => {
-  if (!khoaNguoi()) return null;
-  const luu = await fetch(`/api/tu-vi/analyze/${encodeURIComponent(khoaNguoi())}/cung_reading`).then((r) => r.json());
-  return luu.status === "ok" ? luu : hoiTheoNguoi("/api/tu-vi/analyze/cung_reading");
+  const pk = khoaNguoi();
+  if (!pk) return null;
+  const r = await fetch(`/api/tu-vi/analyze/${encodeURIComponent(pk)}/cung_reading`);
+  const luu = r.ok ? await r.json().catch(() => null) : null;
+  if (luu?.status === "ok") return luu;
+  if (pk !== khoaNguoi()) return null;
+  return hoiTheoNguoi("/api/tu-vi/analyze/cung_reading");
 });
 
 const CHU_DE_DOI_THUONG = {
