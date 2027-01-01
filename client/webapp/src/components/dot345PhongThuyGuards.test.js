@@ -38,6 +38,7 @@ describe("Đợt 345 — PhongThuyPanel chặn JSON HTTP 200 HTML/mảng/thiếu
       html200,
       () => new Response("[]", { status: 200 }),
       () => new Response(JSON.stringify({ la_ban: {}, vat_ly_kien_truc: { metrics: {} }, bat_trach: { cung_phi: {}, du_nien: {} }, phi_tinh: { cells: [null] } }), { status: 200 }),
+      () => new Response(JSON.stringify({ la_ban: {}, vat_ly_kien_truc: { metrics: {} }, bat_trach: { cung_phi: {}, du_nien: {} }, phi_tinh: { cells: [{}] } }), { status: 200 }),
       () => new Response(JSON.stringify({ la_ban: {}, vat_ly_kien_truc: { metrics: {} }, bat_trach: { cung_phi: {}, du_nien: {} }, phi_tinh: { cells: [{ flags: "bad" }] } }), { status: 200 }),
     ]) {
       fetchSpy.mockResolvedValueOnce(bad());
@@ -57,6 +58,13 @@ describe("Đợt 345 — PhongThuyPanel chặn JSON HTTP 200 HTML/mảng/thiếu
     expect(host.querySelector(".pt-error")?.textContent).toContain(EXPECTED_NET_ERR);
 
     fetchSpy.mockResolvedValueOnce(new Response(JSON.stringify({
+      items: [{ lunar: {}, can_chi: {}, tiet_khi: {}, truc: {}, hoang_hac: {}, nhi_thap_bat_tu: {}, flags_ky: null }],
+    }), { status: 200 }));
+    host.querySelector(".pt-btn-primary").click();
+    await flush();
+    expect(host.querySelector(".pt-error")?.textContent).toContain(EXPECTED_NET_ERR);
+
+    fetchSpy.mockResolvedValueOnce(new Response(JSON.stringify({
       items: [{ lunar: {}, can_chi: {}, tiet_khi: {}, truc: {}, hoang_hac: {}, nhi_thap_bat_tu: {}, flags_ky: "bad" }],
     }), { status: 200 }));
     host.querySelector(".pt-btn-primary").click();
@@ -66,7 +74,7 @@ describe("Đợt 345 — PhongThuyPanel chặn JSON HTTP 200 HTML/mảng/thiếu
     // Tab Tết: 4 nút (tet-xuat-hanh, scan10, phong-vi, que)
     host.querySelectorAll(".pt-tab")[2].click();
     await flush();
-    fetchSpy.mockResolvedValueOnce(new Response(JSON.stringify({ lunar: {}, can_chi: {}, truc: {}, hoang_hac: {}, directions: { hac_than: "bad" } }), { status: 200 }));
+    fetchSpy.mockResolvedValueOnce(new Response(JSON.stringify({ date: "2027-02-06", lunar: {}, can_chi: {}, truc: {}, hoang_hac: {}, directions: { hac_than: "bad" } }), { status: 200 }));
     host.querySelector(".pt-btn-primary").click();
     await flush();
     expect(host.querySelector(".pt-error")?.textContent).toContain(EXPECTED_NET_ERR);

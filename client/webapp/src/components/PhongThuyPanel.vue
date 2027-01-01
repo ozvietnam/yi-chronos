@@ -189,7 +189,7 @@ function isValidDuongTrach(d) {
       asPlainObj(d.bat_trach?.du_nien) &&
       asPlainObj(d.phi_tinh) &&
       Array.isArray(d.phi_tinh.cells) &&
-      d.phi_tinh.cells.every((c) => asPlainObj(c) && (c.flags == null || Array.isArray(c.flags))),
+      d.phi_tinh.cells.every((c) => asPlainObj(c) && Array.isArray(c.flags)),
   );
 }
 
@@ -205,7 +205,7 @@ function isValidTrachNhat(d) {
         asPlainObj(it.truc) &&
         asPlainObj(it.hoang_hac) &&
         asPlainObj(it.nhi_thap_bat_tu) &&
-        (it.flags_ky == null || Array.isArray(it.flags_ky)),
+        Array.isArray(it.flags_ky),
       ),
   );
 }
@@ -726,7 +726,7 @@ async function copyXongDatSummary() {
                 <strong>Năm {{ cell.year_star }}</strong>
                 <span>Tháng {{ cell.month_star }}</span>
               </div>
-              <div v-if="cell.flags.length" class="pt-cell-flags">{{ cell.flags.join(" · ") }}</div>
+              <div v-if="cell.flags?.length" class="pt-cell-flags">{{ cell.flags.join(" · ") }}</div>
             </div>
           </div>
           <p class="pt-muted">{{ dtResult.phi_tinh.epistemic_note }}</p>
@@ -787,7 +787,7 @@ async function copyXongDatSummary() {
                 <td :class="it.hoang_hac.is_hoang_dao ? 'pt-good' : 'pt-muted'">{{ it.hoang_hac.ten }}</td>
                 <td>{{ it.nhi_thap_bat_tu.ten_day_du }}</td>
                 <td>
-                  <span v-if="it.flags_ky.length">{{ it.flags_ky.join(", ") }}</span>
+                  <span v-if="it.flags_ky?.length">{{ it.flags_ky.join(", ") }}</span>
                   <span v-else>{{ it.summary_label }}</span>
                 </td>
               </tr>
