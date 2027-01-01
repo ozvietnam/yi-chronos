@@ -148,4 +148,70 @@ describe('TuVi3LayerPanel', () => {
       nhoMui('1970-06-15T01:30', '')
     }
   })
+
+  it('xóa result cũ khi đổi sang người lỗi HTTP 502 / 200 non-JSON và không báo đã lưu khi feedback trả 500 (Đợt 296)', async () => {
+    let cheDo = '502'
+    let goiSau200 = 0
+    const tra = (x, s = 200) => new Response(JSON.stringify(x), { status: s })
+    vi.stubGlobal('fetch', vi.fn(async (u, o) => {
+      const url = String(u), b = o?.body ? JSON.parse(o.body) : null
+      if (url.includes('/from-birth')) {
+        if (b?.birth_datetime_local?.startsWith('1975')) return tra(KQ)
+        return cheDo === '502'
+          ? new Response('<html>Bad Gateway</html>', { status: 502 })
+          : new Response('<html>SPA fallback</html>', { status: 200 })
+      }
+      if (cheDo === '200html' && (url.endsWith('/narrative') || url.includes('/thien-luong'))) goiSau200 += 1
+      if (url.endsWith('/chu-de') && !b) return tra({ chu_de: [{ slug: 'a', ten: 'Mục Một' }] })
+      if (url.endsWith('/chu-de') && b?.chu_de) return tra({ narrative: 'BÀI MỤC MỘT' })
+      if (url.endsWith('/gia-vi')) return tra({ cau_hoi: [{ atom_id: 'at-1', sao_vi: 'Tử Vi', cau_hoi: 'Câu soi mẫu?' }] })
+      if (url.endsWith('/feedback')) return tra({ detail: 'err' }, 500)
+      return tra({ narrative: 'OK' })
+    }))
+
+    const p = reactive({ birthDatetimeLocal: '1975-11-02T14:30', gender: 'nam' })
+    const el = document.createElement('div')
+    const app = createApp({ render: () => h(TuVi3LayerPanel, { ...p }) })
+    app.mount(el)
+    dang.push(app)
+    await vi.waitFor(() => expect(el.textContent).toContain('Cung Điền Trạch (ở Ngọ)'))
+
+    const bam = (t) => vi.waitFor(() => {
+      const n = [...el.querySelectorAll('button')].find((x) => x.textContent.trim() === t)
+      if (!n) throw new Error(t)
+      n.click()
+    })
+    await bam('Mục Một')
+    await vi.waitFor(() => expect(el.textContent).toContain('BÀI MỤC MỘT'))
+    await vi.waitFor(() => {
+      const n = [...el.querySelectorAll('button')].find((x) => x.textContent.includes('Soi mình'))
+      if (!n) throw new Error('Soi mình')
+      n.click()
+    })
+    await vi.waitFor(() => expect(el.textContent).toContain('Câu soi mẫu?'))
+    await bam('Đúng')
+    await vi.waitFor(() => expect(el.textContent).toContain('Chưa lưu được phản hồi'))
+    expect(el.textContent).not.toContain('đã ghi nhận')
+
+    // Giữ nguyên chữ trong ô trải nghiệm khi POST /feedback trả HTTP 500
+    const ta = el.querySelector('textarea')
+    ta.value = 'Ghi chú mẫu chưa gửi được'
+    ta.dispatchEvent(new Event('input'))
+    await nextTick()
+    await bam('Gửi')
+    await vi.waitFor(() => expect(el.textContent).toContain('Chưa gửi được trải nghiệm'))
+    expect(ta.value).toBe('Ghi chú mẫu chưa gửi được')
+
+    // Đổi sang người mới gặp HTTP 502 HTML -> phải xóa sạch state cũ và báo HTTP 502
+    p.birthDatetimeLocal = '1990-01-05T08:00'
+    await vi.waitFor(() => expect(el.textContent).toContain('HTTP 502'))
+    expect(el.textContent).not.toContain('Cung Điền Trạch (ở Ngọ)')
+
+    // Đổi sang người khác gặp HTTP 200 HTML (fallback SPA) -> báo lỗi, không trắng màn hình, không bắn narrative/thien-luong
+    cheDo = '200html'
+    goiSau200 = 0
+    p.birthDatetimeLocal = '1992-03-10T09:00'
+    await vi.waitFor(() => expect(el.textContent).toContain('Dữ liệu lá số không hợp lệ'))
+    expect(goiSau200).toBe(0)
+  })
 })
