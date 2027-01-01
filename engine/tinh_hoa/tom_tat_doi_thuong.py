@@ -42,6 +42,12 @@ _DOI_THUAT_NGU: tuple[tuple[str, str], ...] = (
     ("cung điền trạch", "nhà cửa và tài sản"),
     ("cung nô bộc", "mảng bạn bè và cộng sự"),
     ("nô bộc", "cộng sự"),
+    ("hoạnh phát hoạnh phá", "tăng nhanh nhưng cũng dễ giảm mạnh nếu không giữ nhịp"),
+    ("cẩn phải", "cần phải"),
+    (
+        "dễ dang dở, chia tay hoặc cưới hơn một lần",
+        "chuyện lứa đôi cần thêm kiên nhẫn và sẻ chia để giữ bền lâu",
+    ),
 )
 
 _TU_TIEN_TRI = re.compile(

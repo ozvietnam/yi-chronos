@@ -237,8 +237,8 @@ GLOSSARY: dict[str, ConceptDef] = {
             {
                 "sach": "Trích Thiên Tủy bình chú",
                 "noi_dung": (
-                    "Nhật Chủ thông căn = bồi thân THẬT. Hư phù = thân 'có vẻ' mạnh "
-                    "trên giấy (đếm tỉ kiếp lộ) nhưng thực ra rỗng — gặp khắc dễ vỡ."
+                    "Nhật chủ thông căn = có gốc nâng đỡ thật. Hư phù = thân 'có vẻ' mạnh "
+                    "trên Thiên Can nhưng ít gốc nâng đỡ ở Địa Chi — khi áp lực dồn mạnh dễ mỏi."
                 ),
             },
         ],

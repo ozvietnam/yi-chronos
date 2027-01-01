@@ -56,6 +56,7 @@ PALACE_FOCUS_VI: dict[str, str] = {
     "Điền Trạch": "sắp xếp không gian sống, tài sản cố định hoặc kế hoạch gia đình",
     "Quan Lộc": "ưu tiên đầu việc cốt lõi, kỷ luật tiến độ và chất lượng nghề nghiệp",
     "Nô Bộc": "cân nhắc phân vai phối hợp bạn bè, đồng đội và đối tác hỗ trợ",
+    "Cộng Sự": "cân nhắc phân vai phối hợp bạn bè, đồng đội và đối tác hỗ trợ",
     "Thiên Di": "di chuyển, mở rộng kết nối ngoài phạm vi quen thuộc và quan sát bối cảnh",
     "Tật Ách": "lắng nghe tín hiệu sức khỏe, khám định kỳ thay vì suy diễn cổ thư",
     "Tài Bạch": "rà soát dòng tiền, chi tiêu thực tế và biên dự phòng rủi ro",
@@ -76,6 +77,108 @@ BASE_RATE_NOTE_VI = (
     "và 4 nhãn Tứ Hóa tháng rọi tối đa 4/12 cung (33,33%). Xin đọc như lịch nhắc chú ý "
     "theo kinh nghiệm cổ nhân — không phải tiên tri tốt xấu hay phán định số phận."
 )
+
+
+PALACE_PLAIN_VI: dict[str, str] = {
+    "Mệnh": "nhịp sống và hướng đi cá nhân",
+    "Phụ Mẫu": "người lớn tuổi, cấp trên và giấy tờ",
+    "Phúc Đức": "nghỉ ngơi, tinh thần và chiều sâu nội tâm",
+    "Điền Trạch": "nhà ở, nơi làm việc và tài sản nền",
+    "Quan Lộc": "công việc, tiến độ và nghề nghiệp",
+    "Nô Bộc": "cộng sự, đồng đội và đối tác hỗ trợ",
+    "Cộng Sự": "cộng sự, đồng đội và đối tác hỗ trợ",
+    "Thiên Di": "việc đi lại, mở rộng môi trường bên ngoài",
+    "Tật Ách": "sức khỏe, thể lực và nhịp sinh học",
+    "Tài Bạch": "thu chi, dòng tiền và quỹ dự phòng",
+    "Tử Tức": "dự án mới ấp ủ, người trẻ và gia đình nhỏ",
+    "Phu Thê": "mối quan hệ gắn bó và cam kết song phương",
+    "Huynh Đệ": "anh em, bạn ngang hàng và người đồng hành",
+}
+
+
+def _ten_cung_hien_dai(palace_name: str) -> str:
+    return "Cộng Sự" if palace_name == "Nô Bộc" else palace_name
+
+
+def _plain_palace_focus(palace_name: str) -> str:
+    return PALACE_PLAIN_VI.get(palace_name, "bối cảnh thực tế quanh bạn")
+
+
+def _build_ba_tang_thang(
+    m: int,
+    m_stem: str,
+    m_chi: str,
+    m_pal: str,
+    m_tu_hoa: dict[str, dict[str, Any]],
+    trung_loc: bool,
+    trung_ky: bool,
+) -> dict[str, Any]:
+    pal_disp = _ten_cung_hien_dai(m_pal)
+    loc = m_tu_hoa["Lộc"]
+    ky = m_tu_hoa["Kỵ"]
+    loc_plain = _plain_palace_focus(loc["palace"])
+    ky_plain = _plain_palace_focus(ky["palace"])
+    focus = PALACE_FOCUS_VI.get(m_pal, "quan sát bối cảnh thực tế")
+    extra_plain = ""
+    if trung_loc and trung_ky:
+        extra_plain = " Cơ hội mở và điểm cần rà kỹ cùng dồn về một chỗ, nên đi chậm mà chắc."
+    elif trung_loc:
+        extra_plain = " Điểm mở rơi đúng vào trọng tâm tháng này, thuận sàng lọc việc giá trị."
+    elif trung_ky:
+        extra_plain = " Điểm cần kiểm tra kỹ rơi đúng trọng tâm tháng này, tránh quyết vội."
+    return {
+        "tang_1_doi_thuong": (
+            f"Tháng {m} âm lịch hướng sự chú ý vào {_plain_palace_focus(m_pal)}.{extra_plain}"
+        ),
+        "tang_2_thuc_hanh": {
+            "uu_tien_thang": focus,
+            "mo_co_hoi": f"Quan sát thêm mảng {loc_plain} để chọn đúng việc đáng đầu tư.",
+            "kiem_tra_ky": f"Rà kỹ giả định, điều khoản hoặc kỳ vọng ở mảng {ky_plain}.",
+        },
+        "tang_3_nguon_co_hoc": (
+            f"Tháng {m} ({m_stem} {m_chi}) rọi cung {pal_disp}; "
+            f"Lộc: {loc['star']} ({_ten_cung_hien_dai(loc['palace'])}); "
+            f"Quyền: {m_tu_hoa['Quyền']['star']} ({_ten_cung_hien_dai(m_tu_hoa['Quyền']['palace'])}); "
+            f"Khoa: {m_tu_hoa['Khoa']['star']} ({_ten_cung_hien_dai(m_tu_hoa['Khoa']['palace'])}); "
+            f"Kỵ: {ky['star']} ({_ten_cung_hien_dai(ky['palace'])})."
+        ),
+    }
+
+
+def _build_ba_tang_nam(
+    nam_am_lich: int,
+    ln_stem: str,
+    ln_branch: str,
+    ln_palace: str,
+    ln_tu_hoa: dict[str, dict[str, Any]],
+    phai_ten: str,
+) -> dict[str, Any]:
+    loc = ln_tu_hoa["Lộc"]
+    quyen = ln_tu_hoa["Quyền"]
+    khoa = ln_tu_hoa["Khoa"]
+    ky = ln_tu_hoa["Kỵ"]
+    return {
+        "tang_1_doi_thuong": (
+            f"Năm âm lịch {nam_am_lich} ({ln_stem} {ln_branch}) đặt trọng tâm chú ý vào "
+            f"{_plain_palace_focus(ln_palace)}. Cơ hội dễ mở ở {_plain_palace_focus(loc['palace'])}, "
+            f"còn phần nên rà kỹ nằm ở {_plain_palace_focus(ky['palace'])}."
+        ),
+        "tang_2_thuc_hanh": {
+            "trong_tam_nam": PALACE_FOCUS_VI.get(ln_palace, "chủ động cân bằng ưu tiên"),
+            "mo_co_hoi": f"Chủ động chọn lọc cơ hội ở mảng {_plain_palace_focus(loc['palace'])}.",
+            "dieu_phoi": f"Giữ nhịp rõ ràng, phân vai hợp lý ở mảng {_plain_palace_focus(quyen['palace'])}.",
+            "hoc_sua_sai": f"Học hỏi và hệ thống hóa quy trình ở mảng {_plain_palace_focus(khoa['palace'])}.",
+            "kiem_tra_ky": f"Tránh vội vàng, kiểm chứng thông tin ở mảng {_plain_palace_focus(ky['palace'])}.",
+        },
+        "tang_3_nguon_co_hoc": (
+            f"Lưu Thái Tuế {ln_stem} {ln_branch} tại cung {_ten_cung_hien_dai(ln_palace)} "
+            f"(bảng Tứ Hóa: {phai_ten}); "
+            f"Lộc: {loc['star']} ({_ten_cung_hien_dai(loc['palace'])}); "
+            f"Quyền: {quyen['star']} ({_ten_cung_hien_dai(quyen['palace'])}); "
+            f"Khoa: {khoa['star']} ({_ten_cung_hien_dai(khoa['palace'])}); "
+            f"Kỵ: {ky['star']} ({_ten_cung_hien_dai(ky['palace'])})."
+        ),
+    }
 
 
 def _year_can_chi(nam_am_lich: int) -> tuple[str, str]:
@@ -199,10 +302,13 @@ def tinh_luu_nien_12_thang_tet(
                     "ky_dong_cung": trung_ky,
                 },
                 "goi_y_chu_dong_vi": (
-                    f"Tháng {m} ({m_stem} {m_chi}) rọi cung {m_pal}: "
+                    f"Tháng {m} ({m_stem} {m_chi}) rọi cung {_ten_cung_hien_dai(m_pal)}: "
                     f"{PALACE_FOCUS_VI.get(m_pal, 'quan sát bối cảnh thực tế')}. "
-                    f"Điểm mở: {m_tu_hoa['Lộc']['star']} tại {m_tu_hoa['Lộc']['palace']}; "
-                    f"điểm kiểm kỹ: {m_tu_hoa['Kỵ']['star']} tại {m_tu_hoa['Kỵ']['palace']}."
+                    f"Điểm mở: {m_tu_hoa['Lộc']['star']} tại {_ten_cung_hien_dai(m_tu_hoa['Lộc']['palace'])}; "
+                    f"điểm kiểm kỹ: {m_tu_hoa['Kỵ']['star']} tại {_ten_cung_hien_dai(m_tu_hoa['Kỵ']['palace'])}."
+                ),
+                "ba_tang_thang": _build_ba_tang_thang(
+                    m, m_stem, m_chi, m_pal, m_tu_hoa, trung_loc, trung_ky
                 ),
             }
         )
@@ -259,10 +365,13 @@ def tinh_luu_nien_12_thang_tet(
             "chi_luu_menh": ln_branch,
             "tu_hoa_luu_nien": ln_tu_hoa,
             "goi_y_dau_nam_vi": (
-                f"Năm {ln_stem} {ln_branch} ({nam_am_lich}), Lưu Thái Tuế rọi cung {ln_palace} — "
+                f"Năm {ln_stem} {ln_branch} ({nam_am_lich}), Lưu Thái Tuế rọi cung {_ten_cung_hien_dai(ln_palace)} — "
                 f"{PALACE_FOCUS_VI.get(ln_palace, 'chủ động cân bằng ưu tiên')}. "
-                f"Tứ Hóa năm rọi mở tại {ln_tu_hoa['Lộc']['palace']} ({ln_tu_hoa['Lộc']['star']} Hóa Lộc) "
-                f"và nhắc kiểm tra kỹ tại {ln_tu_hoa['Kỵ']['palace']} ({ln_tu_hoa['Kỵ']['star']} Hóa Kỵ)."
+                f"Tứ Hóa năm rọi mở tại {_ten_cung_hien_dai(ln_tu_hoa['Lộc']['palace'])} ({ln_tu_hoa['Lộc']['star']} Hóa Lộc) "
+                f"và nhắc kiểm tra kỹ tại {_ten_cung_hien_dai(ln_tu_hoa['Kỵ']['palace'])} ({ln_tu_hoa['Kỵ']['star']} Hóa Kỵ)."
+            ),
+            "ba_tang_nam": _build_ba_tang_nam(
+                nam_am_lich, ln_stem, ln_branch, ln_palace, ln_tu_hoa, PHAI[phai_id]["ten"]
             ),
         },
         "van_12_thang": months,

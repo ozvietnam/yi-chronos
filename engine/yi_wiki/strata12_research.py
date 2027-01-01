@@ -982,6 +982,7 @@ def _sanitize_inline_svg(svg_text: Any) -> str:
                 arg = match.group(1).strip().strip("'\"").strip()
                 if not arg.startswith("#") or len(arg) < 2:
                     return ""
+    _ensure_svg_namespace()
     return ET.tostring(root, encoding="unicode")
 
 
@@ -1486,13 +1487,13 @@ def _is_safe_cache_dir(cache_dir: Path) -> bool:
         logger.warning("Không thể kiểm tra thư mục PDF disk cache (%s)", type(exc).__name__)
         return False
     if stat.S_ISLNK(st.st_mode) or not stat.S_ISDIR(st.st_mode):
-        logger.warning("Bỏ qua PDF disk cache vì đường dẫn không phải thư mục an toàn: %s", cache_dir)
+        logger.warning("Bỏ qua PDF disk cache vì đường dẫn không phải thư mục an toàn.")
         return False
     if not _is_owned_by_current_user(st):
-        logger.warning("Bỏ qua PDF disk cache vì sai chủ sở hữu thư mục: %s", cache_dir)
+        logger.warning("Bỏ qua PDF disk cache vì sai chủ sở hữu thư mục.")
         return False
     if _has_group_or_other_perms(st):
-        logger.warning("Bỏ qua PDF disk cache vì quyền thư mục mở cho group/other: %s", cache_dir)
+        logger.warning("Bỏ qua PDF disk cache vì quyền thư mục mở cho group/other.")
         return False
     return True
 
@@ -1511,10 +1512,10 @@ def _ensure_pdf_cache_dir(cache_dir: Path) -> bool:
         logger.warning("Không thể truy cập thư mục PDF disk cache (%s)", type(exc).__name__)
         return False
     if stat.S_ISLNK(st.st_mode) or not stat.S_ISDIR(st.st_mode):
-        logger.warning("Bỏ qua PDF disk cache vì đường dẫn không phải thư mục an toàn: %s", cache_dir)
+        logger.warning("Bỏ qua PDF disk cache vì đường dẫn không phải thư mục an toàn.")
         return False
     if not _is_owned_by_current_user(st):
-        logger.warning("Bỏ qua PDF disk cache vì sai chủ sở hữu thư mục: %s", cache_dir)
+        logger.warning("Bỏ qua PDF disk cache vì sai chủ sở hữu thư mục.")
         return False
     if _has_group_or_other_perms(st):
         try:
@@ -1533,7 +1534,7 @@ def _ensure_pdf_cache_dir(cache_dir: Path) -> bool:
             or not _is_owned_by_current_user(st)
             or _has_group_or_other_perms(st)
         ):
-            logger.warning("Bỏ qua PDF disk cache vì thư mục không đạt chuẩn chủ sở hữu/quyền 0700: %s", cache_dir)
+            logger.warning("Bỏ qua PDF disk cache vì thư mục không đạt chuẩn chủ sở hữu/quyền 0700.")
             return False
     return True
 
@@ -1754,6 +1755,12 @@ def _sanitize_monograph_pair_for_pdf(
     return mono_pub, debate_pub
 
 
+def _ensure_svg_namespace() -> None:
+    """Bảo đảm prefix rỗng của SVG không bị mất do thư viện khác (như WeasyPrint) ghi đè ET._namespace_map."""
+    if ET._namespace_map.get(_SVG_NS_URI) != "":
+        ET.register_namespace("", _SVG_NS_URI)
+
+
 @lru_cache(maxsize=160)
 def _cached_render_pdf(
     slug: str,
@@ -1770,18 +1777,20 @@ def _cached_render_pdf(
     cache_dir = _pdf_cache_dir()
     cached_pdf = _read_pdf_disk_cache(cache_dir, slug, packs_sig)
     if cached_pdf is not None:
+        _ensure_svg_namespace()
         return cached_pdf, f"yi-chronos-{slug}.pdf"
 
     debate = _build_debate_graph_from_mono(mono)
     mono_pub, debate_pub = _sanitize_monograph_pair_for_pdf(mono, debate)
     html_doc = _build_monograph_html(mono_pub, debate_pub)
 
-    try:
-        import weasyprint  # import lười: không chặn khởi động API khi thiếu Pango/Cairo
-    except (ImportError, OSError) as exc:
-        raise RuntimeError(f"Thiếu thư viện dựng PDF WeasyPrint trên máy chủ: {exc}") from exc
-
     with _PDF_RENDER_SEMAPHORE:
+        try:
+            import weasyprint  # import lười: không chặn khởi động API khi thiếu Pango/Cairo
+        except (ImportError, OSError) as exc:
+            raise RuntimeError(f"Thiếu thư viện dựng PDF WeasyPrint trên máy chủ: {exc}") from exc
+        # WeasyPrint ghi đè ET._namespace_map[""] khi import, làm mất prefix rỗng của SVG toàn cục.
+        _ensure_svg_namespace()
         try:
             html_obj = weasyprint.HTML(
                 string=html_doc,

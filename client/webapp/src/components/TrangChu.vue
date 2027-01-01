@@ -253,7 +253,7 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
 
           <div v-if="ketQua" class="tc-dau-star">
             <p class="tc-star-line">
-              <b>Chủ tinh cung Mệnh: {{ chuTinhMenh.phuTinh || chuTinhMenh.ten }}</b>
+              <b>Chủ tinh tâm lá số: {{ chuTinhMenh.phuTinh || chuTinhMenh.ten }}</b>
               <span> — {{ chuTinhMenh.danhHieu }}</span>
             </p>
             <button type="button" class="tc-star-open" @click="tranhDangXem = chuTinhMenh">

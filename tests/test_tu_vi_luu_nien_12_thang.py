@@ -77,3 +77,28 @@ def test_anti_barnum_jaccard_24_profiles_low_overlap():
     assert stats["n_pairs"] == 276
     assert stats["mean_jaccard"] < 0.15, stats
     assert stats["min_jaccard"] == 0.0, stats
+
+
+def test_dinh_mui_2027_ba_tang_doi_thuong_va_sach_no_boc():
+    res = tinh_luu_nien_12_thang_tet(
+        birth_datetime_local="1990-05-15T10:00:00",
+        gender="nam",
+        nam_am_lich=2027,
+    )
+    ln = res["luu_nien"]
+    assert "Nô Bộc" not in ln["goi_y_dau_nam_vi"]
+    bt_nam = ln["ba_tang_nam"]
+    assert set(bt_nam) == {"tang_1_doi_thuong", "tang_2_thuc_hanh", "tang_3_nguon_co_hoc"}
+    assert "Nô Bộc" not in bt_nam["tang_1_doi_thuong"]
+    assert "Nô Bộc" not in bt_nam["tang_3_nguon_co_hoc"]
+    assert "Cộng Sự" in bt_nam["tang_3_nguon_co_hoc"]
+    for bad in ("Hóa Lộc", "Hóa Kỵ", "Lưu Thái Tuế", "sẽ ", "chắc chắn"):
+        assert bad not in bt_nam["tang_1_doi_thuong"], bad
+
+    for m in res["van_12_thang"]:
+        assert "Nô Bộc" not in m["goi_y_chu_dong_vi"]
+        bt = m["ba_tang_thang"]
+        assert set(bt) == {"tang_1_doi_thuong", "tang_2_thuc_hanh", "tang_3_nguon_co_hoc"}
+        assert "Nô Bộc" not in bt["tang_1_doi_thuong"]
+        assert "Nô Bộc" not in bt["tang_3_nguon_co_hoc"]
+        assert "sẽ " not in bt["tang_1_doi_thuong"]

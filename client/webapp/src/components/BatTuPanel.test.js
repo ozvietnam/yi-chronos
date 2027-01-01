@@ -1980,4 +1980,59 @@ describe("BatTuPanel: năm mục đời sống", () => {
       globalThis.fetch = prevFetch;
     }
   });
+
+  it("hiện khối Định lý gốc đang vận hành từ holistic_verifier (Đợt 416) và ẩn khi rỗng", async () => {
+    const prevFetch = globalThis.fetch;
+    const sampleDls = [
+      {
+        id: "bat_tu_dieu_hau",
+        mon: "Bát Tự",
+        ten: "Nhiệt ẩm cân bằng mới phát huy bền",
+        ly_do_khop: "Nhịp năng lượng tương đối cân bằng.",
+        tom_tat_doi_thuong: "Chỉnh đúng độ dễ chịu trước rồi mới tăng tốc.",
+        tuong_thien_nhien: "Hạt giống nảy đều khi đất đủ ấm",
+        tuong_hien_dai_thuan: "Máy chủ đặt trong phòng điều hòa",
+        tuong_hien_dai_qua_tai: "Điện thoại dùng liên tục dưới nắng gắt",
+        khe_tinh_thuc: "Kiểm tra nhanh giấc ngủ hôm nay.",
+      },
+    ];
+    let mode = "full";
+    globalThis.fetch = vi.fn(async (url, opts) => {
+      if (String(url).includes("/api/bat-tu/holistic")) {
+        const payload = {
+          holistic: {
+            dinh_ly_van_hanh: mode === "full" ? sampleDls : [],
+          },
+        };
+        return { ok: true, status: 200, headers: new Headers({ "content-type": "application/json" }), json: async () => payload, text: async () => JSON.stringify(payload) };
+      }
+      return prevFetch(url, opts);
+    });
+    const { default: BatTuPanel } = await import("./BatTuPanel.vue");
+    const h = document.createElement("div");
+    document.body.appendChild(h);
+    let a = createApp(BatTuPanel);
+    a.mount(h);
+    try {
+      await cho();
+      const box = h.querySelector('[data-test="battu-dinh-ly-goc"]');
+      expect(box).not.toBeNull();
+      expect(box.hasAttribute("open")).toBe(false);
+      expect(box.textContent).toContain("Quy luật nền đang vận hành trên lá này (1)");
+      expect(box.textContent).toContain("Nhiệt ẩm cân bằng mới phát huy bền");
+      expect(box.textContent).toContain("Máy chủ đặt trong phòng điều hòa");
+      expect(box.textContent).not.toMatch(/[\u4e00-\u9fff]/);
+      a.unmount();
+
+      mode = "empty";
+      a = createApp(BatTuPanel);
+      a.mount(h);
+      await cho();
+      expect(h.querySelector('[data-test="battu-dinh-ly-goc"]')).toBeNull();
+    } finally {
+      a.unmount();
+      h.remove();
+      globalThis.fetch = prevFetch;
+    }
+  });
 });

@@ -1,0 +1,25 @@
+{
+  "book_id": "kinh-dich-hieu-kinh-chu-so-duong-minh-hoang-hinh-binh-tu-kho-pd",
+  "title_vi": "Hiếu Kinh Chú Sớ Toàn Biên (Khâm Định Tứ Khố · Đường Huyền Tông Ngự Chú · Tống Hình Bính Sớ · 9 Quyển)",
+  "title_orig": "Hieu Kinh Chu So Toan Bien (Kham Dinh Tu Kho · Duong Huyen Tong Ngu Chu · Tong Hinh Binh So · 9 Quyen)",
+  "author": "Đường Huyền Tông ngự chú; Hình Bính sớ",
+  "author_vi": "Khổng Tử & Tằng Tử · Đường Huyền Tông ngự chú (722, 743) · Hình Bính (Tống · 999) sớ · Lý Thanh Thực (Thanh · mất 1744 · bản Vũ Anh Điện đầu Càn Long) khảo chứng",
+  "era_vi": "Xuân Thu – Đường (Huyền Tông) – Bắc Tống (Hình Bính) – Thanh (Càn Long 41 · 1776 · Khâm Định Tứ Khố Toàn Thư)",
+  "school": "chu_dich",
+  "subject_id": "kinh_dich",
+  "source_edition": "Hiếu Kinh Chú Sớ 9 Quyển 18 Chương (Khâm Định Tứ Khố Toàn Thư · Kinh Bộ Hiếu Kinh Loại · 27 Tệp Gồm Khảo Chứng & Truyền Thụ Nhân)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Hiếu Kinh Chú Sớ trên Khâm Định Tứ Khố Toàn Thư (27 tệp gồm Tam Tự, Truyền Thụ Nhân, 9 quyển chính văn 18 chương, 13 tệp Khảo Chứng bản Vũ Anh Điện với Bạt Lý Thanh Thực mất năm 1744 và Đề Yếu tháng 5 năm 1776): đạt 1.692 dòng sạch, 57.903 ký tự thô / 57.375 bỏ thẻ / 55.617 không khoảng trắng, 53.049 chữ Hán (52.893 thông dụng, 69 A, 85 B, 1 C, 1 F), 46 lượt 5 ký hiệu bản khắc, 1 ô vuông (tại 015 dòng 11) và 0 ký tự vùng riêng. Bao quát Thạch Đài Tây An, Kim Cổ Văn Khai Nguyên 719, Ngũ Đẳng Hiếu, Nghiêm Phụ Phối Thiên, Gián Tránh Thất Thần và Lý Nhất Phân Thù. Tủ sách Kinh Dịch & Thập Tam Kinh Chú Sớ.",
+  "bytes_utf8": 17863
+}

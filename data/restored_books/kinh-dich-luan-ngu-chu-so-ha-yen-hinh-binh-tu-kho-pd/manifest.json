@@ -1,0 +1,25 @@
+{
+  "book_id": "kinh-dich-luan-ngu-chu-so-ha-yen-hinh-binh-tu-kho-pd",
+  "title_vi": "Luận Ngữ Chú Sớ Toàn Biên (Khâm Định Tứ Khố · Ngụy Hà Yến Tập Giải · Tống Hình Bính Sớ · 20 Quyển)",
+  "title_orig": "Luan Ngu Chu So Toan Bien (Kham Dinh Tu Kho · Nguy Ha Yen Tap Giai · Tong Hinh Binh So · 20 Quyen)",
+  "author": "Hà Yến tập giải; Lục Đức Minh âm nghĩa; Hình Bính sớ",
+  "author_vi": "Khổng Tử & Môn đệ · Hà Yến (Ngụy) tập giải 8 nhà · Lục Đức Minh (Đường) âm nghĩa · Hình Bính (Tống) chính nghĩa · Tứ Khố (Thanh · 1776) hiệu đính",
+  "era_vi": "Xuân Thu – Hán – Tào Ngụy (Hà Yến) – Đường (Lục Đức Minh) – Tống (Hình Bính · 999) – Thanh (Càn Long 41 · 1776 · Khâm Định Tứ Khố Toàn Thư)",
+  "school": "chu_dich",
+  "subject_id": "kinh_dich",
+  "source_edition": "Luận Ngữ Chú Sớ 20 Quyển (Khâm Định Tứ Khố Toàn Thư · Kinh Bộ Tứ Thư Loại · 41 Tệp Gồm 14 Quyển Khảo Chứng & Truyền Thụ Nhân)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Luận Ngữ Chú Sớ trên Khâm Định Tứ Khố Toàn Thư (41 tệp gồm 5 phần mở đầu và Truyền Thụ Nhân, 20 quyển chính văn Lỗ Luận, 14 quyển Khảo Chứng cùng Chức Danh và Bạt Ngữ Lục Tông Giai): đạt 5.655 dòng sạch, 188.182 ký tự thô / 188.028 bỏ thẻ / 182.275 không khoảng trắng, 173.988 chữ Hán (173.499 thông dụng, 294 A, 194 B, 1 F), 12 lượt 5 ký hiệu bản khắc (toàn bộ 5 mã giải chữ gốc), 6 ô vuông và 0 ký tự vùng riêng. Bao quát Tam Gia Lỗ – Tề – Cổ Luận, Bát Gia Tập Giải, Chính Danh, Tứ Khoa, Khắc Kỷ Phục Lễ và Ngự Chế Biện Độc. Tủ sách Kinh Dịch & Tứ Thư Cổ Huấn.",
+  "bytes_utf8": 21510
+}

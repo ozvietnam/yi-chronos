@@ -15,7 +15,8 @@ _BAD_RE = re.compile(
     r"(Insight|project|feedback loop|AI-led|mentor|leader|organizer|"
     r"Stock crash|underlying|Startup|founding team|hire enterprise|\bCEO\b|\bIPO\b|paradigm|\bscale\b|"
     r"\bnewbie\b|\bsponsor\b|\bpanic\b|\bclique\b|\bfaction\b|\bintern\b|\bguest\b|\bhire\b|"
-    r"\bcommunication\b|\bloyal\b|\bmodern\b|ngươi tin|Góc nhìn cốt lõi chấn động)",
+    r"\bcommunication\b|\bloyal\b|\bmodern\b|ngươi tin|Góc nhìn cốt lõi chấn động|"
+    r"\bscope\b|\bfreelancer\b|\bdemo\b|\brepetition\b)",
     re.I,
 )
 
@@ -41,6 +42,11 @@ def test_all_64_hexagrams_clean_373() -> None:
         if h["slug"] == "lu":
             assert "khách vãng lai" in blob
             assert "thực tập sinh, khách)" not in blob
+            assert "Người làm tự do cho 1 bản thử nhỏ" in blob
+        if h["slug"] == "khue":
+            assert "phạm vi vừa sức" in blob
+        if h["slug"] == "ton-hexagram":
+            assert "Giao tiếp = lặp lại đều đặn" in blob
     assert hits == [], f"Còn rò [373-KD64-01]: {hits[:20]}"
 
 

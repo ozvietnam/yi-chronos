@@ -692,3 +692,27 @@ def test_monograph_html_cleans_svg_when_et_namespace_cleared(monkeypatch):
     html = R._build_monograph_html(mono, R._build_debate_graph_from_mono(mono))
     assert "CONTAINER_BOUNDARY" not in html
     assert "0-LLM SVG" not in html
+
+
+def test_render_monograph_pdf_restores_svg_namespace(monkeypatch, tmp_path):
+    import xml.etree.ElementTree as ET
+
+    cache_dir = tmp_path / "pdf_cache"
+    monkeypatch.setenv("YI_WIKI12_PDF_CACHE_DIR", str(cache_dir))
+    R._cached_render_pdf.cache_clear()
+
+    # 1) Cold render sau khi ET._namespace_map bị xóa (giống trạng thái sau WeasyPrint import)
+    monkeypatch.delitem(ET._namespace_map, R._SVG_NS_URI, raising=False)
+    rendered_cold = R.render_monograph_pdf("bat-tu-trung-hoa-va-dao-chieu-80")
+    assert rendered_cold is not None
+    assert ET._namespace_map.get(R._SVG_NS_URI) == ""
+    svg = R._sanitize_inline_svg(f'<svg xmlns="{R._SVG_NS_URI}" viewBox="0 0 10 10"><rect width="10" height="10"/></svg>')
+    assert svg.startswith("<svg") and "<ns0:" not in svg
+
+    # 2) Warm disk-cache hit sau khi module khác làm bẩn lại ET._namespace_map
+    R._cached_render_pdf.cache_clear()
+    monkeypatch.delitem(ET._namespace_map, R._SVG_NS_URI, raising=False)
+    rendered_warm = R.render_monograph_pdf("bat-tu-trung-hoa-va-dao-chieu-80")
+    assert rendered_warm is not None
+    assert ET._namespace_map.get(R._SVG_NS_URI) == ""
+    R._cached_render_pdf.cache_clear()

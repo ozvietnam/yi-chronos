@@ -189,8 +189,8 @@ def summarize_day_master_thong_can(pillars: dict) -> dict:
         "score": r.score,
         "narrative": r.narrative,
         "paradigm_note": (
-            "Theo Trích Thiên Tủy bình chú: Nhật Chủ thông căn = bồi thân THẬT. "
-            "Hư phù = thân 'có vẻ' mạnh trên giấy (đếm tỉ kiếp lộ) nhưng ít gốc nâng đỡ "
-            "— dễ mỏi khi áp lực dồn mạnh. Cần đối chiếu với cường/nhược thông qua count_elements."
+            "Theo Trích Thiên Tủy bình chú: Nhật chủ thông căn = có gốc nâng đỡ thật. "
+            "Hư phù = thân 'có vẻ' mạnh trên Thiên Can nhưng ít gốc nâng đỡ ở Địa Chi "
+            "— khi áp lực dồn mạnh dễ mỏi. Cần đối chiếu với cường/nhược thông qua count_elements."
         ),
     }

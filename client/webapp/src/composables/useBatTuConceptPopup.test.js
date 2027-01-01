@@ -114,4 +114,35 @@ describe("useBatTuConceptPopup + WikiPopup plain_dual", () => {
     expect(popupConcept.value?.note).toContain("Chưa có giải nghĩa");
     expect(popupConcept.value?.plainDual).toBeNull();
   });
+
+  it("tự xóa promise lỗi khi gặp sự cố mạng hoặc HTTP 503 để lần bấm sau tải lại thành công", async () => {
+    mockGetConceptByName.mockResolvedValue(null);
+    const fetchMock = vi.fn()
+      .mockRejectedValueOnce(new Error("transient"))
+      .mockResolvedValueOnce({ ok: false, status: 503 })
+      .mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({
+          concepts: [{
+            key: "chính_ấn",
+            ten_han_viet: "Chính Ấn",
+            chu_han: "正印",
+            nghia_co_ban: "Nhóm khí sinh trợ Nhật chủ.",
+            plain_dual: null,
+          }],
+        }),
+      });
+    vi.stubGlobal("fetch", fetchMock);
+
+    await openConceptPopup("Chính Ấn");
+    expect(popupConcept.value?.note).toContain("Chưa có giải nghĩa");
+
+    await openConceptPopup("Chính Ấn");
+    expect(popupConcept.value?.note).toContain("Chưa có giải nghĩa");
+
+    await openConceptPopup("Chính Ấn");
+    expect(fetchMock).toHaveBeenCalledTimes(3);
+    expect(popupConcept.value?.vi).toBe("Chính Ấn");
+    expect(popupConcept.value?.note).toContain("Nhóm khí sinh trợ Nhật chủ.");
+  });
 });

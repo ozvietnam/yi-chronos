@@ -1316,6 +1316,17 @@ const BRIDGES = [
     westView: "Trân trọng phẩm giá của lao động chân chính, giữ gọn gàng sạch sẽ và tin vào một ví dụ cụ thể hơn hàng giờ lý thuyết suông.",
     action: "Xếp gọn bàn làm việc cuối ngày, ngủ đúng giờ và hoàn tất trọn vẹn một việc cụ thể bằng tay trong ngày mai.",
   },
+  {
+    id: "thai-toc-dewey-1909",
+    short: "Tích lũy năm tháng & Nhân cách cởi mở",
+    eastSource: "Hoài Nam Tử · Thái Tộc Huấn",
+    eastQuote: "“Tính từng ngày tưởng không nhiều nhưng cộng suốt cả năm lại dư dả; kén tằm không qua bàn tay rút sợi vẫn chẳng thể thành lụa.”",
+    eastView: "Giữ tinh lực bên trong, để tâm đúng chỗ cho toàn thân thuận thông và luôn nuôi dưỡng tiềm năng bằng rèn luyện bền bỉ.",
+    westSource: "John Dewey (1909)",
+    westQuote: "“Cơ thể khỏe, mắt tinh, tay khéo gắn liền với sự kiên trì; một tính cách đáng quý luôn biết cảm thông, linh hoạt và cởi mở.”",
+    westView: "Biết điều đúng chưa bảo đảm sẽ làm đúng; trí thông minh xã hội và hợp tác cùng nhau đưa mọi học hỏi về đích nuôi dưỡng nhân cách.",
+    action: "Chọn 1 thói quen nhỏ dễ làm nhất hôm nay và giữ đều 30 ngày với tinh thần cởi mở, kiên nhẫn và đồng cảm.",
+  },
 ];
 
 const selectedId = ref("fold");

@@ -1,4 +1,4 @@
-// Danh mục tường minh 238 ấn phẩm PDF cổ điển công cộng (119 Á Đông · 119 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
+// Danh mục tường minh 240 ấn phẩm PDF cổ điển công cộng (120 Á Đông · 120 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
 export const PDF_CATALOG = [
   {
     "id": "nhan-tuong-linh-khu-ngu-sac-pd",
@@ -1427,5 +1427,17 @@ export const PDF_CATALOG = [
     "tradition": "tay",
     "title": "Washington · Đôi Tay (1904)",
     "sub": "8 tr A5 · Tay–trí–tâm gắn kết, phẩm giá lao động & tự trọng"
+  },
+  {
+    "id": "nhan-tuong-hoai-nam-tu-thai-toc-pd",
+    "tradition": "dong",
+    "title": "Hoài Nam Tử · Thái Tộc Huấn",
+    "sub": "8 tr A5 · Tích lũy năm tháng, dưỡng tinh & kiên nhẫn kéo sợi"
+  },
+  {
+    "id": "nhan-tuong-dewey-1909-pd",
+    "tradition": "tay",
+    "title": "Dewey · Đạo Đức (1909)",
+    "sub": "9 tr A5 · Thực hành điều đúng, hợp tác & nhân cách cởi mở"
   }
 ];

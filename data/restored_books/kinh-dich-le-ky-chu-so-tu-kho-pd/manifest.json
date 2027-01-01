@@ -1,0 +1,25 @@
+{
+  "book_id": "kinh-dich-le-ky-chu-so-tu-kho-pd",
+  "title_vi": "Lễ Ký Chú Sớ Toàn Biên (Khâm Định Tứ Khố · Hán Trịnh Huyền Chú · Đường Khổng Dĩnh Đạt Sớ · 63 Quyển 49 Thiên)",
+  "title_orig": "Le Ky Chu So Toan Bien (Kham Dinh Tu Kho · Han Trinh Huyen Chu · Duong Khong Dinh Dat So · 63 Quyen 49 Thien)",
+  "author": "Trịnh Huyền chú; Lục Đức Minh âm nghĩa; Khổng Dĩnh Đạt sớ",
+  "author_vi": "Đái Thánh truyền · Trịnh Huyền (Đông Hán) chú · Lục Đức Minh (Đường) thích văn · Khổng Dĩnh Đạt (Đường) sớ · Tề Triệu Nam (Thanh) khảo chứng",
+  "era_vi": "Tiên Tần – Hán (Trịnh Huyền) – Đường (Khổng Dĩnh Đạt) – Thanh (Càn Long · Khâm Định Tứ Khố Toàn Thư)",
+  "school": "chu_dich",
+  "subject_id": "kinh_dich",
+  "source_edition": "Lễ Ký Chú Sớ 63 Quyển 49 Thiên (Khâm Định Tứ Khố Toàn Thư · Kinh Bộ Lễ Loại Tam Lễ Ký Chi Thuộc · 134 Tệp Có Khảo Chứng Đủ Từng Quyển)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Lễ Ký Chú Sớ trên Khâm Định Tứ Khố Toàn Thư (134 tệp gồm 6 phần mở đầu và Ngự Chế, 63 quyển chính văn 49 thiên, 65 tệp Khảo Chứng và Bạt Ngữ): đạt 35.653 dòng sạch, 1.238.602 ký tự thô / 1.233.598 bỏ thẻ / 1.197.654 không khoảng trắng, 1.145.521 chữ Hán (1.142.107 thông dụng, 1.987 Mở rộng A, 1.379 B, 48 chữ cổ hiếm C–G và tương thích), 304 lượt 43 ký hiệu bản khắc, 58 ô vuông (gồm 39 ký âm trống Đầu Hồ Q.58) và 0 ký tự vùng riêng. Tủ sách Kinh Dịch & Lễ Học Ngũ Kinh.",
+  "bytes_utf8": 25747
+}
