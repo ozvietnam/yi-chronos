@@ -1734,7 +1734,13 @@ def tu_vi_cap_truc(req: _AnalyzeRequest, request: Request) -> dict[str, object]:
     """
     from engine.tinh_hoa.cap_truc import tong_hop_cap_truc
     from engine.tu_vi.analyzer import TuViAnalyzer
+    from engine.tu_vi.tu_hoa_phai import chuan_phai
 
     person = _resolve_person_from_request(req, request)
+    try:
+        person.tu_hoa_phai = chuan_phai(req.tu_hoa_phai)
+    except ValueError as e:
+        logger.warning("tu_vi cap_truc tu_hoa_phai loi dau vao: %s", str(e)[:200])
+        raise HTTPException(422, "Phái Tứ Hóa không hợp lệ.")
     la_so = TuViAnalyzer(person).la_so
     return tong_hop_cap_truc(la_so)

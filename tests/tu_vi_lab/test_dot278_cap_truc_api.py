@@ -41,3 +41,22 @@ def test_post_cap_truc_tren_app_that_va_chan_ngay_sai() -> None:
         json={"birth_datetime_local": "khong-phai-ngay", "gender": "nam"},
     )
     assert bad.status_code == 422
+
+    # Tôn trọng tu_hoa_phai (tái hiện trường hợp mặc định vs thien_luong khác hẳn) & chặn mã phái sai -> 422
+    base_payload = {
+        "birth_datetime_local": "1990-05-15T06:30",
+        "timezone": "Asia/Ho_Chi_Minh",
+        "gender": "nam",
+    }
+    r_def = client.post("/api/tu-vi/cap-truc", json=base_payload)
+    r_tl = client.post("/api/tu-vi/cap-truc", json={**base_payload, "tu_hoa_phai": "thien_luong"})
+    assert r_def.status_code == 200 and r_tl.status_code == 200
+    assert r_def.json()["cap_truc"][2]["tang_2"]["vi_sao"] != r_tl.json()["cap_truc"][2]["tang_2"]["vi_sao"]
+    assert "Hóa Kỵ" in r_tl.json()["cap_truc"][2]["tang_2"]["vi_sao"]
+
+    bad_phai = client.post("/api/tu-vi/cap-truc", json={**base_payload, "tu_hoa_phai": "phai_khong_ton_tai"})
+    assert bad_phai.status_code == 422
+
+    # person_key khi chưa đăng nhập bị chặn 401
+    r_unauth = client.post("/api/tu-vi/cap-truc", json={"person_key": "self"})
+    assert r_unauth.status_code == 401

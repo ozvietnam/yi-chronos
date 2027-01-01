@@ -4,7 +4,7 @@
  */
 import { computed, ref, watch } from 'vue'
 import { kemTuHoaPhai, phaiTuHoa } from '../composables/useTuHoaPhai.js'
-import { muiCua } from '../lib/dongHo.js'
+import { resolvePersonTimezone } from '../lib/dongHo.js'
 
 const props = defineProps({
   birthDatetimeLocal: { type: String, default: null },
@@ -19,8 +19,12 @@ const loi = ref('')
 const ketQua = ref(null)
 let lanGoi = 0
 
+const muiHieuLuc = computed(() =>
+  resolvePersonTimezone({ timezone: props.timezone }, props.birthDatetimeLocal),
+)
+
 const khoaLa = computed(() =>
-  `${props.birthDatetimeLocal || ''}|${muiCua(props.birthDatetimeLocal, props.timezone)}|${props.gender || ''}|${phaiTuHoa.value || ''}`,
+  `${props.birthDatetimeLocal || ''}|${muiHieuLuc.value}|${props.gender || ''}|${phaiTuHoa.value || ''}`,
 )
 
 watch(khoaLa, () => {
@@ -40,7 +44,7 @@ async function khiMo(e) {
   try {
     const body = kemTuHoaPhai({
       birth_datetime_local: props.birthDatetimeLocal,
-      timezone: muiCua(props.birthDatetimeLocal, props.timezone),
+      timezone: muiHieuLuc.value,
       gender: props.gender,
     })
     const res = await fetch('/api/tu-vi/cap-truc', {

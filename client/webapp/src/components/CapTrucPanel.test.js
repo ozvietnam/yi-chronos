@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { createApp, h, nextTick, reactive } from 'vue'
 import CapTrucPanel from './CapTrucPanel.vue'
+import { phaiTuHoa } from '../composables/useTuHoaPhai.js'
 
 let app
 function dung(props) {
@@ -102,5 +103,48 @@ describe('CapTrucPanel (decisions/0053 + 0054)', () => {
     drawer.open = true
     await vi.waitFor(() => expect(el.querySelectorAll('.ctp-card').length).toBe(1))
     expect(fetchSpy).toHaveBeenCalledTimes(3)
+  })
+
+  it('gửi đúng timezone nước ngoài và tự reset khi đổi timezone, gender, hoặc phaiTuHoa', async () => {
+    const sent = []
+    vi.stubGlobal('fetch', vi.fn(async (_url, opts) => {
+      sent.push(JSON.parse(opts.body))
+      return new Response(JSON.stringify(MAU), { status: 200 })
+    }))
+
+    const { el, state } = dung({
+      birthDatetimeLocal: '1990-05-15T10:30',
+      timezone: 'Asia/Tokyo',
+      gender: 'nam',
+    })
+    const drawer = el.querySelector('.ctp-drawer')
+    try {
+      drawer.open = true
+      await vi.waitFor(() => expect(sent.length).toBe(1))
+      expect(sent[0].timezone).toBe('Asia/Tokyo')
+
+      state.timezone = 'UTC'
+      await nextTick()
+      expect(drawer.open).toBe(false)
+      drawer.open = true
+      await vi.waitFor(() => expect(sent.length).toBe(2))
+      expect(sent[1].timezone).toBe('UTC')
+
+      state.gender = 'nữ'
+      await nextTick()
+      expect(drawer.open).toBe(false)
+      drawer.open = true
+      await vi.waitFor(() => expect(sent.length).toBe(3))
+      expect(sent[2].gender).toBe('nữ')
+
+      phaiTuHoa.value = 'thien_luong'
+      await nextTick()
+      expect(drawer.open).toBe(false)
+      drawer.open = true
+      await vi.waitFor(() => expect(sent.length).toBe(4))
+      expect(sent[3].tu_hoa_phai).toBe('thien_luong')
+    } finally {
+      phaiTuHoa.value = 'mac_dinh'
+    }
   })
 })
