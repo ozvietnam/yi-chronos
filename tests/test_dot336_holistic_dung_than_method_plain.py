@@ -28,7 +28,7 @@ def test_holistic_endpoint_attaches_dung_than_method_plain() -> None:
         body = resp.json()["holistic"]
         assert "dung_than_plain" in body
         mp = body["dung_than_method_plain"]
-        assert set(mp.keys()) == {"primary", "climate"}
+        assert set(mp.keys()) == {"primary", "climate", "bridge"}
         assert mp["primary"]["code"] == "phu_uc"
         assert mp["climate"]["code"] == "dieu_hau"
         for item in (mp["primary"], mp["climate"]):
@@ -86,7 +86,7 @@ def test_holistic_unknown_method_returns_none(monkeypatch) -> None:
         resp = TestClient(app).post("/api/bat-tu/holistic", json=_payload())
         assert resp.status_code == 200, resp.text
         mp = resp.json()["holistic"]["dung_than_method_plain"]
-        assert mp == {"primary": None, "climate": None}
+        assert mp["primary"] is None and mp["climate"] is None
     finally:
         app.dependency_overrides.pop(require_caller, None)
 
@@ -113,9 +113,7 @@ def test_holistic_guards_unhashable_and_non_dict_dung_than(monkeypatch) -> None:
         try:
             resp = TestClient(app).post("/api/bat-tu/holistic", json=_payload())
             assert resp.status_code == 200, resp.text
-            assert resp.json()["holistic"]["dung_than_method_plain"] == {
-                "primary": None,
-                "climate": None,
-            }
+            mp = resp.json()["holistic"]["dung_than_method_plain"]
+            assert mp["primary"] is None and mp["climate"] is None
         finally:
             app.dependency_overrides.pop(require_caller, None)

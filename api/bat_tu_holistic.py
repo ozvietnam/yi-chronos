@@ -217,6 +217,12 @@ def bat_tu_holistic(
         if isinstance(raw_pp, str)
         else None
     )
+    combo = holistic.get("combo_checks")
+    has_clash = isinstance(combo, dict) and bool(
+        combo.get("adjacent_clashes")
+        or combo.get("non_adjacent_clashes")
+        or combo.get("thien_can_xung")
+    )
     holistic["dung_than_method_plain"] = {
         "primary": dung_than_method_plain_pair(method_code) if method_code else None,
         "climate": (
@@ -224,6 +230,7 @@ def bat_tu_holistic(
             if isinstance(dt_info, dict) and dt_info.get("dieu_hau")
             else None
         ),
+        "bridge": dung_than_method_plain_pair("thong_quan") if has_clash else None,
     }
     return {
         "longitude_source": lon_source,
