@@ -93,4 +93,56 @@ describe('Luan12Cung (3 tầng đời thường — decisions/0052)', () => {
     await nextTick()
     expect(row.querySelector('.l12-t1')).not.toBeNull()
   })
+
+  it('lọc câu hỏi tự soi chứa khẩu ngữ đời thường hoặc chữ nghiệp ở Tầng 1', async () => {
+    const interp = {
+      chart_summary: {
+        verdict: 'Cân bằng',
+        total_polarity_score: 20,
+        favorable_palaces: 0,
+        mixed_palaces: 0,
+        challenging_palaces: 1,
+        empty_palaces: 0,
+      },
+      paradigm_note: '',
+      palace_readings: [
+        {
+          palace_name: 'Phúc Đức',
+          branch: 'Dần',
+          polarity_tag: 'challenging',
+          chinh_tinh: [],
+          main_reading: '',
+          ngu_uan: {
+            cau_hoi_tu_soi: 'Người yêu thì đá, thằng bạn thân nó phản, đến điếu thuốc cuối cùng cũng còn bị ướt — có phải tại cung phúc đức?',
+          },
+        },
+        {
+          palace_name: 'Phụ Mẫu',
+          branch: 'Mão',
+          polarity_tag: 'mixed',
+          chinh_tinh: [],
+          main_reading: '',
+          ngu_uan: {
+            cau_hoi_tu_soi: 'Có phải cái nghiệp từ cha mẹ truyền sang mình?',
+          },
+        },
+      ],
+    }
+
+    const el = dung(interp)
+    const rows = el.querySelectorAll('.interp-row')
+    rows[0].click()
+    await nextTick()
+    const t1Phuc = rows[0].querySelector('.l12-t1').textContent
+    expect(t1Phuc).not.toContain('điếu thuốc')
+    expect(t1Phuc).not.toContain('thằng bạn')
+    expect(t1Phuc).not.toContain('cung phúc đức')
+    expect(t1Phuc).toContain('Lúc rảnh rỗi không phải lo cho ai')
+
+    rows[1].click()
+    await nextTick()
+    const t1Phu = rows[1].querySelector('.l12-t1').textContent
+    expect(t1Phu).not.toContain('cái nghiệp')
+    expect(t1Phu).toContain('Điều gì mình vẫn làm theo ý bề trên')
+  })
 })

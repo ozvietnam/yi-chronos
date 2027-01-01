@@ -43,7 +43,7 @@ const CAU_HOI_TU_SOI = {
   "Huynh Đệ": "Trong nhóm người ngang vai, mình đang tự nhận vai nào từ lâu?",
 };
 
-const _TU_NGHE_CAM = /(miếu|vượng|hãm|tứ hóa|hóa khí|sát tinh|cát tinh|hung tinh|vô chính diệu|tam hợp|xung chiếu|bát chánh đạo|bắc đẩu|nam đẩu|thọ uẩn|tham sân si|đế tọa|bách quan|tử vi bôn ba|video để ngỏ|chẩn-nhân-dứt-đạo|kiêu thần|thực thần|dụng thần|phú quý khả kỳ)/i;
+const _TU_NGHE_CAM = /(miếu|vượng|hãm|tứ hóa|hóa khí|sát tinh|cát tinh|hung tinh|vô chính diệu|tam hợp|xung chiếu|bát chánh đạo|bắc đẩu|nam đẩu|thọ uẩn|tham sân si|đế tọa|bách quan|tử vi bôn ba|video để ngỏ|chẩn-nhân-dứt-đạo|kiêu thần|thực thần|dụng thần|phú quý khả kỳ|điếu thuốc|người yêu thì đá|thằng bạn|cung phúc đức|cái nghiệp)/i;
 
 function tomTatDoiThuong(r) {
   const chuDe = CHU_DE_DOI_THUONG[r.palace_name] || "đời sống hằng ngày của bạn";
