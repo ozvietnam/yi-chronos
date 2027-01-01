@@ -894,7 +894,7 @@ const doiGio1943Note = computed(() => {
         <ul v-if="dungThanMethodPlainItems.length" class="bt-glossary-list" data-test="battu-dungthan-method-plain">
           <li v-for="{ key, prefix, item } in dungThanMethodPlainItems" :key="key">
             <strong>{{ prefix }} — {{ item.plain_label }}{{ item.classical_name ? ` (${item.classical_name})` : "" }}:</strong>
-            {{ item.tuong_thien_nhien ? `${item.tuong_thien_nhien} · ` : "" }}Đời sống 2027: {{ item.tuong_doi_song_hien_dai.replace(/\.+$/, "") }}.{{ item.dieu_tiet ? ` ${item.dieu_tiet}` : "" }}
+            {{ item.tuong_thien_nhien ? `${item.tuong_thien_nhien} · ` : "" }}Đời sống 2027: {{ String(item.tuong_doi_song_hien_dai).replace(/\.+$/, "") }}.{{ item.dieu_tiet ? ` ${item.dieu_tiet}` : "" }}
           </li>
         </ul>
         <p class="bt-plain-note">{{ plainSummary.framingNote }}</p>
@@ -2125,7 +2125,7 @@ const doiGio1943Note = computed(() => {
           <p v-html="renderMd(r.narrative)"></p>
           <p v-if="r.plain_dual?.plain_label && r.plain_dual?.tuong_doi_song_hien_dai" class="dv-note" data-test="battu-lucthan-plain">
             <strong>{{ r.plain_dual.plain_label }}{{ r.plain_dual.classical_name ? ` (${r.plain_dual.classical_name})` : "" }}:</strong>
-            {{ r.plain_dual.tuong_thien_nhien ? `${r.plain_dual.tuong_thien_nhien} · ` : "" }}Đời sống 2027: {{ r.plain_dual.tuong_doi_song_hien_dai.replace(/\.+$/, "") }}.{{ r.plain_dual.dieu_tiet ? ` ${r.plain_dual.dieu_tiet}` : "" }}
+            {{ r.plain_dual.tuong_thien_nhien ? `${r.plain_dual.tuong_thien_nhien} · ` : "" }}Đời sống 2027: {{ String(r.plain_dual.tuong_doi_song_hien_dai).replace(/\.+$/, "") }}.{{ r.plain_dual.dieu_tiet ? ` ${r.plain_dual.dieu_tiet}` : "" }}
           </p>
         </template>
       </div>

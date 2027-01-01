@@ -1655,4 +1655,56 @@ describe("BatTuPanel: năm mục đời sống", () => {
       globalThis.fetch = prevFetch;
     }
   });
+
+  it("không ném lỗi khi tuong_doi_song_hien_dai nhận kiểu không phải chuỗi (đóng P3 #1643)", async () => {
+    const prevFetch = globalThis.fetch;
+    vi.stubGlobal("fetch", vi.fn(async (url) => {
+      const duong = Object.keys(DUONG).find((d) => String(url).endsWith(d));
+      const base = duong ? DUONG[duong]() : {};
+      if (String(url).endsWith("/api/bat-tu/holistic")) {
+        const holPayload = {
+          holistic: {
+            ...(base.holistic || {}),
+            dung_than_method_plain: {
+              primary: {
+                code: "phu_uc",
+                plain_label: "Nhãn số thử",
+                tuong_thien_nhien: "Dòng chảy",
+                tuong_doi_song_hien_dai: 2027,
+              },
+            },
+          },
+        };
+        return {
+          ok: true,
+          status: 200,
+          headers: new Headers({ "content-type": "application/json" }),
+          json: async () => holPayload,
+          text: async () => JSON.stringify(holPayload),
+        };
+      }
+      return {
+        ok: true,
+        status: 200,
+        headers: new Headers({ "content-type": "application/json" }),
+        json: async () => base,
+        text: async () => JSON.stringify(base),
+      };
+    }));
+    const { default: BatTuPanel } = await import("./BatTuPanel.vue");
+    const h = document.createElement("div");
+    document.body.appendChild(h);
+    const a = createApp(BatTuPanel);
+    a.mount(h);
+    try {
+      await cho();
+      const box = h.querySelector('[data-test="battu-dungthan-method-plain"]');
+      expect(box).not.toBeNull();
+      expect(box.textContent).toContain("Đời sống 2027: 2027.");
+    } finally {
+      a.unmount();
+      h.remove();
+      globalThis.fetch = prevFetch;
+    }
+  });
 });
