@@ -553,12 +553,12 @@ WIKI = {
     "tri_nhuan_chabu": {
         "overview": "Khi Phù Đầu cách tiết khí > 9 ngày thì cần 'Trí Nhuận' để chỉnh. Đây là hai phép lập cục chính trong Kỳ Môn Độn Giáp.",
         "chabu_拆補": {
-            "name_vn": "Sách Bổ (拆補)",
+            "name_vn": "Sách Bổ",
             "rule": "Mặc định. Mỗi 5 ngày 1 nguyên, không chèn ngày bổ sung. Phù hợp khi Phù Đầu cách tiết khí < 9 ngày.",
             "library_value": "method='chabu' trong kinqimen (default)",
         },
         "zhirun_置閏": {
-            "name_vn": "Trí Nhuận (置閏 — Đặt nhuận)",
+            "name_vn": "Trí Nhuận (Đặt nhuận)",
             "rule": "Khi Phù Đầu cách tiết khí > 9 ngày, lặp lại 15 ngày (lặp Thượng/Trung/Hạ Nguyên). Siêu Thần → Tiếp Khí.",
             "library_value": "method='zhirun' trong kinqimen",
         },

@@ -32,7 +32,8 @@ def test_kymon_wiki_has_no_dev_notes_or_alarmist_shouting() -> None:
         assert not _LEAK_RE.search(val), f"Rò nội dung ở WIKI{path}: {val}"
     assert "không thay thế thăm khám hay tư vấn y tế" in WIKI["tinh"]["Thiên Tâm"]["desc"]
     assert "không thay thế tư vấn y tế hay pháp lý" in WIKI["tinh"]["Thiên Nhuế"]["desc"]
-    assert WIKI["tri_nhuan_chabu"]["chabu_拆補"]["name_vn"] == "Sách Bổ (拆補)"
+    assert WIKI["tri_nhuan_chabu"]["chabu_拆補"]["name_vn"] == "Sách Bổ"
+    assert WIKI["tri_nhuan_chabu"]["zhirun_置閏"]["name_vn"] == "Trí Nhuận (Đặt nhuận)"
 
 
 def test_kymon_task_profiles_clean() -> None:
