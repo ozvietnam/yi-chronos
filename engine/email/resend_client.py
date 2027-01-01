@@ -74,7 +74,7 @@ def send_email(*, to: str, subject: str, html: str, from_email: Optional[str] = 
     """
     key = get_api_key()
     if not key:
-        logger.warning("Resend chưa cấu hình API key — bỏ qua gửi email tới %s", to)
+        logger.warning("Resend chưa cấu hình API key — bỏ qua gửi email")
         return {"ok": False, "error": "resend_not_configured"}
     try:
         resp = httpx.post(
@@ -85,11 +85,11 @@ def send_email(*, to: str, subject: str, html: str, from_email: Optional[str] = 
         )
         # Chỉ 2xx là đã gửi. httpx không tự đi theo chuyển hướng, nên 3xx cũng là CHƯA gửi.
         if not 200 <= resp.status_code < 300:
-            logger.warning("Resend gửi email lỗi %s: %s", resp.status_code, resp.text[:300])
+            logger.warning("Resend gửi email lỗi HTTP %s", resp.status_code)
             return {"ok": False, "error": f"resend_http_{resp.status_code}"}
         return {"ok": True, "error": None}
     except Exception as e:
-        logger.warning("Resend gửi email exception: %s", e)
+        logger.warning("Resend gửi email exception: %s", type(e).__name__)
         return {"ok": False, "error": str(e)}
 
 
