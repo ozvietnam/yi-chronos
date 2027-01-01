@@ -737,7 +737,7 @@ def verify_holistic_bat_tu(
     *,
     birth_datetime_local: str | datetime | None = None,
     timezone: str = "Asia/Ho_Chi_Minh",
-    lon_deg: float = 105.85,
+    lon_deg: float | None = None,
     std_meridian_deg: float | None = None,
     do_vuong_info: dict[str, Any] | None = None,
     include_imagery: bool = True,
@@ -758,8 +758,13 @@ def verify_holistic_bat_tu(
         if std_meridian_deg is None
         else std_meridian_deg
     )
+    if lon_deg is None:
+        tz_low = str(timezone or "").strip().lower()
+        eff_lon = 105.85 if tz_low in ("asia/ho_chi_minh", "asia/saigon", "etc/gmt-7") else eff_meridian
+    else:
+        eff_lon = lon_deg
     solar = (
-        compute_true_solar_time(birth_datetime_local, lon_deg=lon_deg, std_meridian_deg=eff_meridian)
+        compute_true_solar_time(birth_datetime_local, lon_deg=eff_lon, std_meridian_deg=eff_meridian)
         if birth_datetime_local is not None
         else None
     )
