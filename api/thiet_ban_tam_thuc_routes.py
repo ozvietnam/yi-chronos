@@ -49,9 +49,9 @@ class ThaiAtReq(BaseModel):
 
 
 def _safe_thiet_ban_counts() -> dict:
-    """Đọc số lượng thật từ bảng `tabular_verses` (chỉ-đọc `?mode=ro`), phân biệt thiếu DB vs thiếu bảng."""
+    """Đọc tổng số điều văn công khai (chỉ-đọc `?mode=ro`), không lộ trạng thái tệp hay tên bảng nội bộ."""
     if not _WIKI_DB.exists():
-        return {"db_present": False, "table_present": False, "tong_dieu_van": 0, "chi_tiet_corpus": {}}
+        return {"ready": False, "tong_dieu_van": 0}
     con = None
     try:
         con = sqlite3.connect(f"file:{_WIKI_DB}?mode=ro", uri=True)
@@ -59,16 +59,15 @@ def _safe_thiet_ban_counts() -> dict:
             "SELECT 1 FROM sqlite_master WHERE type='table' AND name='tabular_verses' LIMIT 1"
         ).fetchone() is not None
         if not has_tbl:
-            return {"db_present": True, "table_present": False, "tong_dieu_van": 0, "chi_tiet_corpus": {}}
-        rows = con.execute(
-            "SELECT book_corpus_id, COUNT(*) FROM tabular_verses "
-            "WHERE book_corpus_id IN ('thiet-ban-than-so', 'thiet-ban-than-so-tujie') "
-            "GROUP BY book_corpus_id"
-        ).fetchall()
-        detail = {k: int(v) for k, v in rows}
-        return {"db_present": True, "table_present": True, "tong_dieu_van": sum(detail.values()), "chi_tiet_corpus": detail}
+            return {"ready": False, "tong_dieu_van": 0}
+        row = con.execute(
+            "SELECT COUNT(*) FROM tabular_verses "
+            "WHERE book_corpus_id IN ('thiet-ban-than-so', 'thiet-ban-than-so-tujie')"
+        ).fetchone()
+        total = int(row[0]) if row and row[0] is not None else 0
+        return {"ready": True, "tong_dieu_van": total}
     except sqlite3.Error:
-        return {"db_present": True, "table_present": False, "tong_dieu_van": 0, "chi_tiet_corpus": {}}
+        return {"ready": False, "tong_dieu_van": 0}
     finally:
         if con is not None:
             con.close()

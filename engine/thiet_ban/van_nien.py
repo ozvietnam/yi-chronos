@@ -58,8 +58,13 @@ def _basic_from_birth(birth_dt: str, timezone: str):
 
 
 def _pack(sos, tra):
-    return [{"so": s, "dieu_van": (tra(s) or {}).get("zh"),
-             "vi": (tra(s) or {}).get("vi")} for s in sos]
+    out = []
+    for s in sos:
+        hit = tra(s) or {}
+        nguon = hit.get("nguon")
+        ban_in = "bản đồ giải" if nguon == "图解" else ("bản chính" if nguon == "DB-邵乙" else None)
+        out.append({"so": s, "dieu_van": hit.get("zh"), "vi": hit.get("vi"), "ban_in": ban_in})
+    return out
 
 
 def dai_van_thu_so(birth_dt: str, gender: str = "nam",

@@ -292,7 +292,7 @@ async function runSearch() {
     <div class="tb-stats" v-if="overview">
       <div class="tb-stat-card">
         <span class="tb-stat-label">Điều văn bản chính / tổng kho</span>
-        <strong class="tb-stat-val">{{ overview.total ? `${overview.total} (bản chính)` : (overview.corpus?.db_present && overview.corpus?.table_present && overview.corpus?.tong_dieu_van ? overview.corpus.tong_dieu_van : "—") }}</strong>
+        <strong class="tb-stat-val">{{ overview.total ? `${overview.total} (bản chính)` : (overview.corpus?.ready && overview.corpus?.tong_dieu_van ? overview.corpus.tong_dieu_van : "—") }}</strong>
       </div>
       <div class="tb-stat-card">
         <span class="tb-stat-label">Khung Khảo Khắc</span>

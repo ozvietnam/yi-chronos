@@ -1,5 +1,4 @@
 """Tests engine Thiết Bản tầng A — tra cứu điều văn (đọc DB thật, read-only)."""
-import pytest
 
 from engine.thiet_ban import verses as V
 
@@ -19,6 +18,7 @@ def test_verse_1002_cross_verified():
     assert v is not None
     assert v["zh"] == "寄人廊庙何如自立门户"
     assert v["volume"] == "子集"
+    assert v["ban_in"] == "bản chính"
 
 
 def test_verse_khong_ton_tai():
