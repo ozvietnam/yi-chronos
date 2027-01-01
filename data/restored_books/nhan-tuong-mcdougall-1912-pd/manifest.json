@@ -1,0 +1,21 @@
+{
+  "book_id": "nhan-tuong-mcdougall-1912-pd",
+  "title_vi": "McDougall · Tâm Lý Học Xã Hội (1912)",
+  "title_orig": "An Introduction to Social Psychology (6th ed. 1912 / orig. 1908)",
+  "author": "William McDougall (1912 / gốc 1908 · Song ngữ Anh–Việt)",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "en",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-mcdougall-1912-v1.0.pdf",
+  "sources_http_200": [
+    "https://archive.org/details/introductiontoso00mcdo_0"
+  ],
+  "monograph_count": 6,
+  "total_pages": 9,
+  "pdf_pages": 9,
+  "pdf_bytes": 268114,
+  "chars": 6356
+}

@@ -1140,6 +1140,17 @@ const BRIDGES = [
     westView: "Cúi đầu hay cử động lúng túng chỉ là nét ngại ngùng thoáng qua; lòng đồng cảm trưởng thành mở rộng góc nhìn.",
     action: "Hôm nay nghe vài phút nhạc chậm thư giãn giữa giờ làm và giữ một thói quen nói chậm, rõ nhịp.",
   },
+  {
+    id: "nho-hieu-mcdougall",
+    short: "Thực hành & Động lực lặp lại",
+    eastSource: "Tuân Tử · Nho Hiệu Thiên",
+    eastQuote: "“Nghe không bằng thấy, thấy không bằng hiểu, hiểu không bằng làm; bẩm sinh không chọn được nhưng chuyển hóa được.”",
+    eastView: "Lời nói và việc làm khớp nhau không lệch; chuyên tâm bền bỉ giúp thói quen tốt thành hình vững chắc.",
+    westSource: "William McDougall (1912)",
+    westQuote: "“Hoạt động lặp đi lặp lại càng đều thì thói quen càng trở thành nguồn động lực tự nhiên mạnh mẽ.”",
+    westView: "Hiểu biết về khí chất còn nhiều giới hạn; đừng nhầm cảm xúc dịu dàng bên ngoài với đồng cảm thật.",
+    action: "Chọn một thói quen nhỏ như nói chậm rõ chữ hôm nay và giữ liền suốt bảy ngày để tự kiểm chứng bằng trải nghiệm.",
+  },
 ];
 
 const selectedId = ref("fold");

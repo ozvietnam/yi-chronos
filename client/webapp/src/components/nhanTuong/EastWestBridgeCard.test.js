@@ -5,7 +5,7 @@ import { resolve } from "node:path";
 import EastWestBridgeCard from "./EastWestBridgeCard.vue";
 
 describe("EastWestBridgeCard — Đối chiếu Đông – Tây", () => {
-  it("chuyển đúng 103 cặp phủ kín 206 bộ sách Đông–Tây, không rò mã máy hay tím AI", async () => {
+  it("chuyển đúng 104 cặp phủ kín 208 bộ sách Đông–Tây, không rò mã máy hay tím AI", async () => {
     const host = document.createElement("div");
     document.body.appendChild(host);
     const app = createApp(EastWestBridgeCard);
@@ -13,7 +13,7 @@ describe("EastWestBridgeCard — Đối chiếu Đông – Tây", () => {
     await nextTick();
 
     const tabs = [...host.querySelectorAll("button.ewb-tab")];
-    expect(tabs).toHaveLength(103);
+    expect(tabs).toHaveLength(104);
     expect(tabs[0].getAttribute("aria-pressed")).toBe("true");
     expect(host.textContent).toContain("Darwin (1872 · Ch.VI)");
     expect(host.textContent).toContain("Rãnh mũi–má");
@@ -183,22 +183,22 @@ describe("EastWestBridgeCard — Đối chiếu Đông – Tây", () => {
     expect(src).toContain("min-height: 44px");
     expect(src).toContain("overflow-x: auto");
 
-    expect(host.textContent).toContain("30/103");
+    expect(host.textContent).toContain("30/104");
 
-    // Chuyển tới cặp 67/67 và kiểm tra vòng lặp 103/103 → 1/103 → 103/103
+    // Chuyển tới cặp 67/67 và kiểm tra vòng lặp 104/104 → 1/104 → 104/104
     const tabsAll = [...host.querySelectorAll("button.ewb-tab")];
-    tabsAll[102].click();
+    tabsAll[103].click();
     await nextTick();
-    expect(host.textContent).toContain("103/103");
+    expect(host.textContent).toContain("104/104");
 
     const prevBtn = host.querySelector('button[aria-label="Cặp trước"]');
     const nextBtn = host.querySelector('button[aria-label="Cặp sau"]');
     nextBtn.click();
     await nextTick();
-    expect(host.textContent).toContain("1/103");
+    expect(host.textContent).toContain("1/104");
     prevBtn.click();
     await nextTick();
-    expect(host.textContent).toContain("103/103");
+    expect(host.textContent).toContain("104/104");
 
     // Tìm tiếng Việt không dấu (gồm đ/Đ) và tìm trong nội dung trích dẫn
     const search = host.querySelector("input.ewb-search");
@@ -657,6 +657,12 @@ describe("EastWestBridgeCard — Đối chiếu Đông – Tây", () => {
     expect(host.querySelectorAll("button.ewb-tab")).toHaveLength(1);
     expect(host.textContent).toContain("James Mark Baldwin (1906)");
 
+    search.value = "thuc hanh & dong luc lap lai";
+    search.dispatchEvent(new Event("input"));
+    await nextTick();
+    expect(host.querySelectorAll("button.ewb-tab")).toHaveLength(1);
+    expect(host.textContent).toContain("William McDougall (1912)");
+
     // Trạng thái không khớp và xóa lọc
     search.value = "khongtontai999";
     search.dispatchEvent(new Event("input"));
@@ -666,7 +672,7 @@ describe("EastWestBridgeCard — Đối chiếu Đông – Tây", () => {
     expect(host.textContent).toContain("Không tìm thấy cặp đối chiếu");
     host.querySelector('button[aria-label="Xóa từ khóa tìm kiếm"]').click();
     await nextTick();
-    expect(host.querySelectorAll("button.ewb-tab")).toHaveLength(103);
+    expect(host.querySelectorAll("button.ewb-tab")).toHaveLength(104);
 
     app.unmount();
     host.remove();
