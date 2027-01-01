@@ -78,6 +78,7 @@ tests/test_display.py
 tests/test_doc_sach_gg.py
 tests/test_doc_sau_nen.py
 tests/test_doi_chieu_dieu_van.py
+tests/test_dot173_api_err_no_leak.py
 tests/test_dot177_p2_cleanup.py
 tests/test_dot177_than_so_pdf_route.py
 tests/test_dot178_tu_vi_pdf_route.py
@@ -213,6 +214,7 @@ tests/test_privacy_founder_isolation.py
 tests/test_progressions.py
 tests/test_promo_codes.py
 tests/test_published_pdf_embedded.py
+tests/test_repo_zero_exc_and_tb.py
 tests/test_resend_client.py
 tests/test_restoration_plan.py
 tests/test_restored_books_list.py
