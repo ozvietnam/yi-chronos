@@ -6380,7 +6380,9 @@ def yi_wiki_search(
     is_owner = _is_owner_safe(request)
     response.headers["Cache-Control"] = "private, no-store" if is_owner else "no-store"
 
-    q = (q or "").strip()
+    import unicodedata
+
+    q = unicodedata.normalize("NFC", (q or "").strip())
     if len(q) < 2:
         return {"status": "ok", "results": [], "passages": [], "count": 0,
                 "message": "Từ khóa quá ngắn (tối thiểu 2 ký tự)."}

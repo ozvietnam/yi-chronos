@@ -1002,7 +1002,9 @@ class WikiStore:
     def _fts_query(text: str) -> str:
         """Turn free text into a safe FTS5 OR-query (quote each token, drop FTS
         operators) so user input never triggers a syntax error."""
-        toks = re.findall(r"\w+", text or "", flags=re.UNICODE)
+        import unicodedata
+
+        toks = re.findall(r"\w+", unicodedata.normalize("NFC", text or ""), flags=re.UNICODE)
         return " OR ".join(f'"{t}"' for t in toks if len(t) > 1)
 
     def search_passages(self, query: str, limit: int = 8,
