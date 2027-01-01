@@ -480,11 +480,17 @@ def verify_holistic_tu_vi(
         f"Bức tranh toàn cục Tử Vi: {thanh_troc['label_vi'].split(' (')[0]} · "
         f"nét nổi bật: {temperament['primary_style_vi']}, kết hợp {temperament['secondary_style_vi']}."
     )
-    area_line = (
-        f"Trợ lực và áp lực cùng dồn về {sup_area}, nên đi chậm và kiểm chứng kỹ từng bước."
-        if sup_area == fric_area and sup_area != "phân bố đều giữa các mảng"
-        else f"Mảng nổi trội về trợ lực: {sup_area}. Mảng cần giữ nhịp cẩn trọng: {fric_area}."
-    )
+    even_txt = "phân bố đều giữa các mảng"
+    if sup_area == fric_area and sup_area != even_txt:
+        area_line = f"Trợ lực và áp lực cùng dồn về {sup_area}, nên đi chậm và kiểm chứng kỹ từng bước."
+    elif sup_area == even_txt and fric_area == even_txt:
+        area_line = "Các mảng trợ lực và áp lực phân bố khá đều."
+    elif sup_area == even_txt:
+        area_line = f"Trợ lực phân bố khá đều giữa các mảng. Mảng cần giữ nhịp cẩn trọng: {fric_area}."
+    elif fric_area == even_txt:
+        area_line = f"Mảng nổi trội về trợ lực: {sup_area}. Áp lực phân bố khá đều giữa các mảng."
+    else:
+        area_line = f"Mảng nổi trội về trợ lực: {sup_area}. Mảng cần giữ nhịp cẩn trọng: {fric_area}."
     tier1_lines = [
         tier1_headline,
         f"Tỷ trọng hai trục dẫn: {p1['label_vi']} ({p1['share_pct']}%) — {p1['desc_vi']} "

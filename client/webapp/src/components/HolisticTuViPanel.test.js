@@ -249,4 +249,20 @@ describe('HolisticTuViPanel (Đợt 343)', () => {
     ])
     expect(items.join(' ')).not.toContain('Tam phương Tứ chính')
   })
+
+  it('fallback về signals_vi khi tier1_plain_vi.lines thiếu hoặc chỉ chứa phần trùng/rỗng', async () => {
+    const emptyLines = {
+      ...MAU,
+      tier1_plain_vi: {
+        ...MAU.tier1_plain_vi,
+        lines: ['  ', null, MAU.tier1_plain_vi.headline, MAU.gio_mat_troi_that.summary_vi],
+      },
+    }
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify(emptyLines), { status: 200 })))
+    const { el } = dung({ birthDatetimeLocal: '1990-08-14T10:50', gender: 'nam' })
+    el.querySelector('.htv-drawer').open = true
+    await vi.waitFor(() => expect(el.querySelector('.htv-signals')).not.toBeNull())
+    const items = [...el.querySelectorAll('.htv-signals li')].map((li) => li.textContent.trim())
+    expect(items).toEqual(MAU.thanh_troc.signals_vi)
+  })
 })

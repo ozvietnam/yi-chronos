@@ -120,6 +120,9 @@ const hinhTuongChinh = computed(() => {
   return { axisLabel: top.label_vi, sharePct: top.share_pct, ...HINH_TUONG_TRUC_2027[key] }
 })
 
+const solar = computed(() => asPlainObj(ketQua.value?.gio_mat_troi_that))
+const solarAlert = computed(() => Boolean(solar.value?.shifted_hour_branch || solar.value?.boundary_risk))
+
 const signals = computed(() => {
   const headline = String(ketQua.value?.tier1_plain_vi?.headline || '').trim()
   const solarSum = String(solar.value?.summary_vi || '').trim()
@@ -134,9 +137,6 @@ const signals = computed(() => {
   const raw = thanhTroc.value?.signals_vi
   return Array.isArray(raw) ? raw.filter((s) => typeof s === 'string' && s.trim()) : []
 })
-
-const solar = computed(() => asPlainObj(ketQua.value?.gio_mat_troi_that))
-const solarAlert = computed(() => Boolean(solar.value?.shifted_hour_branch || solar.value?.boundary_risk))
 
 const tier3 = computed(() => asPlainObj(ketQua.value?.tier3_classical))
 const tier3Notes = computed(() => {

@@ -50,9 +50,12 @@ def test_master_index_section_33_matches_live_repo() -> None:
     ):
         assert tok in sec33, f"Missing token {tok!r} in Section 33"
 
+    import re
+
     assert (ROOT / "docs/nghien-cuu-tu-vi/86-KIEM-DINH-DA-BIEN-HOLISTIC-N600-WIKIDATA.md").is_file()
     gate_txt = (ROOT / "scripts/ci/gate.sh").read_text(encoding="utf-8")
-    assert "EXPECTED_FILES=363" in gate_txt or "EXPECTED_FILES=" in gate_txt
+    m_gate = re.search(r"^EXPECTED_FILES=(\d+)$", gate_txt, flags=re.MULTILINE)
+    assert m_gate is not None and int(m_gate.group(1)) >= 363, gate_txt[:400]
 
     pe = _load_embedded_helper()
     df_txt = (ROOT / "Dockerfile").read_text(encoding="utf-8")

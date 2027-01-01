@@ -27,7 +27,7 @@ from engine.tu_vi.an_sao import BRANCHES_TVI
 from engine.tu_vi.hoa_ky import o_van_han
 from engine.tu_vi.tu_hoa_phai import bang_tu_hoa
 
-_WIKI_DB = "data/yi_wiki/wiki.sqlite3"
+_WIKI_DB = str(Path(__file__).resolve().parents[2] / "data" / "yi_wiki" / "wiki.sqlite3")
 
 # Nguyên tắc THỂ-DỤNG có nguồn (không bịa) — nền mọi tầng vận hạn.
 THE_DUNG_PRINCIPLE = {
