@@ -92,8 +92,117 @@ PER_BOOK_EXTRA_FORBIDDEN: dict[str, tuple[str, ...]] = {
         r"EXIT=0",
         r"0-LLM",
         r"Zero-PII",
+        # [385-PDF-02]: khóa hồi quy tên biến/hàm/hằng số Python & ghi chép kỹ thuật
+        r"asymmetry_violations",
+        r"always_solo",
+        r"o_la_goc",
+        r"am_duong_mod2",
+        r"an_dai_han_cdk",
+        r"LOC_QUYEN_WALK",
+        r"STEM_POLARITY_CDK",
+        r"NAP_AM_MAP",
+        r"trung_tinh",
+        r"dong_chi",
+        r"luc_hop",
+        r"luc_xung",
+        r"luc_hai",
+        r"TT_161",
+        r"TB_168",
+        r"TC_168",
+        r"TT_Q2",
+        r"TT_Q3",
+        r"cast_la_so_from_birth",
+        r"build_all_stars",
+        r"missing_tu_hoa_targets_in_luu_tru_star_pos",
+        r"LOPO_ortho_plus_minus_3",
+        r"thuong_su_mismatches",
+        r"phi_hoa_mismatches",
+        r"engine_alias_mismatch",
+        r"source_quote",
+        r"question_text",
+        r"empty_questions_when_needed",
+        r"render_3_layer",
+        r"deep_reading_pdf",
+        r"pack_tu_dien_luc_thu_hu_tu",
+        r"kiem_chung_dot_131",
+        r"kept_all",
+        r"=\s*(?:true|false|none|null)\b",
+        r"\bseed\s*=",
+        r"\bJSON\b",
+        r"\bTODO\b",
+        # [385-PDF-02] P2/P3 khóa lặp cụm & biểu thức thô
+        r"bộ lọc\s+bộ lọc",
+        r"bật đồng thời\s+bật đồng thời",
+        r"chuỗi\s+`?chuỗi bước",
+        r"bố cục\s+`?bố cục",
+        r"vòng\s+`?vòng Tràng Sinh",
+        r"đoạn\s+đoạn",
+        r"mặc định\s+mặc định",
+        r"menh\s*\+\s*tháng âm",
+        r"bản hiện đại\s*=\s*nặng do hãm địa",
+    ),
+    "bat-tu-thuc-chung-tong-hop": (
+        # [385-PDF-02]: khóa hồi quy tên biến/hàm/hằng số Python & ghi chép kỹ thuật
+        r"extract_tu_tru",
+        r"analyze_compatibility",
+        r"all_quai_have_4_cat_4_hung",
+        r"CHO_SACH_LECH_DAC_BIET",
+        r"GOOD_NAME_HEXAGRAMS",
+        r"HAO_KHONG_DANG_VI",
+        r"SAO_DA_GO",
+        r"TANG_CAN_DO",
+        r"NAP_AM_MAP",
+        r"NAP_AM_RING",
+        r"DIA_THRESHOLD",
+        r"TTT_219",
+        r"TTT_json_219",
+        r"SVH_engine_61",
+        r"TY_LE_PHAN_TRAM",
+        r"classical_errata_manifest",
+        r"tn17_life_modules_and_errata",
+        r"full_day_jaccard",
+        r"cast_bat_tu",
+        r"resolve_thap_than_element",
+        r"thap_than_of",
+        r"danh_gia_nhat_chu",
+        r"tinh_do_vuong",
+        r"so_tiet_sxtwl",
+        r"lap_xuan_iso",
+        r"birth_year",
+        r"death_year",
+        r"personal_year",
+        r"adverse_year",
+        r"peak_year",
+        r"summary_score",
+        r"cat_hung_score",
+        r"count_histogram",
+        r"exact_cov_share_pct",
+        r"p_chart_phe_perm",
+        r"p_label_perm",
+        r"p_max_6",
+        r"Ho_Chi_Minh",
+        r"dung_than_element",
+        r"ky_than_elements",
+        r"=\s*(?:true|false|none|null)\b",
+        r"\bseed\s*=",
+        r"\bJSON\b",
+        r"\bTODO\b",
+        # [385-PDF-02] P2/P3 khóa lặp cụm, cú pháp // & seed
+        r"múi giờ\s+`?múi giờ",
+        r"HỆ SỐ\s+`?hệ số độ dốc",
+        r"Bộ lõi\s+\*{0,2}Lõi Bất Biến",
+        r"//",
+        r"\bseed\b",
+        r"Spouse Check",
     ),
 }
+
+_NO_SNAKE_CASE_SLUGS: frozenset[str] = frozenset({
+    "tu-vi-thuc-chung-tong-hop",
+    "bat-tu-thuc-chung-tong-hop",
+})
+_SNAKE_CASE_RE = re.compile(r"\b[A-Za-z][A-Za-z0-9]*(?:_[A-Za-z0-9]+)+\b")
+_URL_RE = re.compile(r"https?://\S+")
 
 _COMMON_RE = re.compile("|".join(f"(?:{p})" for p in COMMON_FORBIDDEN_PATTERNS), re.IGNORECASE)
 
@@ -149,6 +258,13 @@ def test_five_books_content_and_pdf_clean_and_synced(slug: str, pdf_rel: str) ->
         fitz_txt = "\n".join(page.get_text("text") for page in doc)
     fitz_hits = combined_re.findall(fitz_txt)
     assert fitz_hits == [], f"{slug} PDF (fitz) còn chuỗi cấm: {fitz_hits[:10]}"
+
+    if slug in _NO_SNAKE_CASE_SLUGS:
+        for label, txt in (("content.md", content_md), ("PDF (pdftotext)", pdf_txt), ("PDF (fitz)", fitz_txt)):
+            scrubbed = _URL_RE.sub("", txt)
+            sn_hits = _SNAKE_CASE_RE.findall(scrubbed)
+            assert sn_hits == [], f"{slug} {label} còn định danh snake_case/UPPER_SNAKE: {sn_hits[:10]}"
+            assert "_" not in scrubbed, f"{slug} {label} còn ký tự '_' ngoài URL"
 
     client = TestClient(app)
     r_content = client.get(f"/api/library/restored-books/{slug}/content")

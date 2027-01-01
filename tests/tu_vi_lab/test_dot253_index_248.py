@@ -88,7 +88,7 @@ def test_dot253_index_248_prs_81_monographs_43_pdfs() -> None:
         total_bytes += p.stat().st_size
         with fitz.open(p) as doc:
             total_pages += len(doc)
-    assert total_pages == 667, total_pages
+    assert total_pages == 668, total_pages
     assert f"{total_bytes:,}".replace(",", ".") in sec12
 
     proc = subprocess.run(

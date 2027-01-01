@@ -249,7 +249,7 @@ Giữ nguyên các mục `1–4` của mốc `100` PR ở trên để tương th
 
 | STT | Tệp PDF (`data/published/`) | Trang | Dung lượng | PR gộp |
 | ---: | --- | ---: | ---: | --- |
-| 1 | `tu-vi-thuc-chung-tong-hop-v2.0.pdf` | 50 | `1.453.148 B` | `#715` (`a3c88d13`), nối danh mục `#742` (`088eec61`), kết xuất lại `#770` (`f138cf3c`) |
+| 1 | `tu-vi-thuc-chung-tong-hop-v2.0.pdf` | 51 | `1.446.083 B` | `#715` (`a3c88d13`), nối danh mục `#742` (`088eec61`), kết xuất lại `#770` (`f138cf3c`), dọn biến nội bộ `[385-PDF-02]` |
 | 2 | `tu-vi-truong-qua-tinh-tong-v1.0.pdf` | 12 | `323.839 B` | `#725` (`bd2e66f5`) |
 | 3 | `tu-vi-tinh-hoc-dai-thanh-quyen-1-3-v1.0.pdf` | 12 | `251.829 B` | `#725` (`bd2e66f5`) |
 | 4 | `tu-vi-tinh-hoc-dai-thanh-quyen-4-10-v1.0.pdf` | 9 | `233.593 B` | `#725` (`bd2e66f5`) |
@@ -338,9 +338,9 @@ Giữ nguyên các mục `1–4` của mốc `100` PR ở trên để tương th
 
 ## 12. Mốc `248` PR, `81` Chuyên Khảo & `43` Ấn Phẩm PDF A4 Mới Đã Gộp (bổ sung `+11` PR `#874..#910` sau mốc `237`)
 
-> **Quy ước kiểm đếm:** `237` (Mục 11) `+ 11` PR chuỗi `yi-tu-vi` đã gộp (`#874, #876, #878, #881, #888, #893, #901, #902, #903, #906, #910`) `= 248` PR đã gộp; **`81`** chuyên khảo (`01..81`, chưa kể chính tệp mục lục `00-`); **`43`** ấn phẩm PDF A4 mới (`621` trang từ Mục 11 `+ 34 + 12 =` **`667` trang A4**, **`12.557.402 B` = `11,98 MiB`** đo live bằng PyMuPDF sau làm sạch `[382-PDF-01]`). *(Ghi chú các bản vá anh em liên quan: `#883 @ 366c29eba` Pinyin *Linh Khu*/*Tiềm Hư*, `#885 @ 539a283b4` Docker `59/59`, `#890 @ 28a7ce845` làm sạch *Lục Nhâm Q.1–2*, `#892 @ 32e53d4a3` làm sạch *Ngũ Vận Lục Khí*, `#896 @ 3b09ca9e8` đồng bộ `test_dot215`, `#887 @ 3eed0140c` & `#905 @ 54eaef78a` nâng `bat-tu` `v12 → v13`.)*
+> **Quy ước kiểm đếm:** `237` (Mục 11) `+ 11` PR chuỗi `yi-tu-vi` đã gộp (`#874, #876, #878, #881, #888, #893, #901, #902, #903, #906, #910`) `= 248` PR đã gộp; **`81`** chuyên khảo (`01..81`, chưa kể chính tệp mục lục `00-`); **`43`** ấn phẩm PDF A4 mới (`622` trang từ Mục 11 `+ 34 + 12 =` **`668` trang A4**, **`12.549.530 B` = `11,97 MiB`** đo live bằng PyMuPDF sau làm sạch `[382-PDF-01]` & `[385-PDF-02]`). *(Ghi chú các bản vá anh em liên quan: `#883 @ 366c29eba` Pinyin *Linh Khu*/*Tiềm Hư*, `#885 @ 539a283b4` Docker `59/59`, `#890 @ 28a7ce845` làm sạch *Lục Nhâm Q.1–2*, `#892 @ 32e53d4a3` làm sạch *Ngũ Vận Lục Khí*, `#896 @ 3b09ca9e8` đồng bộ `test_dot215`, `#887 @ 3eed0140c` & `#905 @ 54eaef78a` nâng `bat-tu` `v12 → v13`.)*
 
-### 12.1. `2` ấn phẩm PDF A4 mới bổ sung (`46` trang · nâng tổng lên `43` PDF / `667` trang)
+### 12.1. `2` ấn phẩm PDF A4 mới bổ sung (`46` trang · nâng tổng lên `43` PDF / `668` trang)
 
 | STT | Tệp PDF (`data/published/`) | Trang | Dung lượng (hiện hành) | PR gộp |
 | ---: | --- | ---: | ---: | --- |
