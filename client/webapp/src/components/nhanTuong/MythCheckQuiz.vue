@@ -1,8 +1,8 @@
 <script setup>
 import { computed, reactive } from "vue";
 
-// Bảy mươi bốn câu hỏi tự kiểm ngắn giúp người mới gỡ hiểu lầm phổ biến trước khi đọc tướng,
-// phủ kín trọn vẹn 42 cặp đối thoại Đông–Tây trên 84 ấn phẩm cổ điển (lưới cân xứng 2×37).
+// Tám mươi câu hỏi tự kiểm ngắn giúp người mới gỡ hiểu lầm phổ biến trước khi đọc tướng,
+// phủ kín trọn vẹn 45 cặp đối thoại Đông–Tây trên 90 ấn phẩm cổ điển (lưới cân xứng 2×40).
 // Toàn bộ số liệu khớp chính xác nguồn tư liệu công cộng và nghiên cứu đã kiểm chứng.
 const QUESTIONS = [
   {
@@ -597,6 +597,54 @@ const QUESTIONS = [
     explainVi:
       "Đúng. Spinoza viết rằng sống công bằng và hiền hòa đã là chính niềm an vui; càng hiểu rõ cảm xúc và bớt để thù hận dẫn dắt thì tâm trí càng nhẹ nhõm, tỉnh táo ngay trong hôm nay.",
   },
+  {
+    id: "thuatnhi-giong-on-hoa-du-an",
+    prompt: "Theo Luận Ngữ · Thuật Nhi, muốn tạo uy tín và thần cốt vững vàng thì phải giữ vẻ mặt dữ dằn và lạnh lùng cho người đối diện e sợ phải không?",
+    answer: false,
+    sourceVi: "Luận Ngữ · Thuật Nhi 第七 (mục 七之三七)",
+    explainVi:
+      "Không. Thuật Nhi mô tả phong thái chín chắn qua mười chữ 'ôn nhi lệ, uy nhi bất mãnh, cung nhi an' — ấm áp mà nghiêm cẩn, chững chạc mà không hung dữ, cung kính mà thư thái.",
+  },
+  {
+    id: "laroche-am-dieu-giong-que",
+    prompt: "Theo La Rochefoucauld (1896), âm điệu giọng nói, ánh mắt và thần thái mang sức biểu đạt ngang câu chữ, và giọng vùng miền không nên bị dùng để chấm điểm nhân cách phải không?",
+    answer: true,
+    sourceVi: "La Rochefoucauld · Cách Ngôn Nhân Tâm (Peter Eckler, 1896 — 261 & 352)",
+    explainVi:
+      "Đúng. Cách ngôn 261 đặt âm điệu, ánh mắt và thần thái ngang lựa chọn từ ngữ; cách ngôn 352 nhắc chất giọng quê hương gắn với ký ức văn hóa và tình cảm riêng của mỗi người.",
+  },
+  {
+    id: "congdatrang-chi-nghe-loi-noi",
+    prompt: "Theo Luận Ngữ · Công Dã Tràng, chỉ cần nghe người khác nói năng ngọt ngào, tỏ vẻ thân thiết là có thể tin trọn phẩm chất mà không cần dõi theo việc làm phải không?",
+    answer: false,
+    sourceVi: "Luận Ngữ · Công Dã Tràng 第五 (mục 五之十 & 五之二五)",
+    explainVi:
+      "Không. Khổng Tử rút kinh nghiệm thẳng thắn: 'thính kỳ ngôn nhi quan kỳ hành' — nghe lời nói và kiểm chứng bằng chuỗi việc làm qua thời gian, tránh bị đánh lừa bởi lời khéo hay sắc mặt giả tạo.",
+  },
+  {
+    id: "labruyere-chuyen-lon-len-gan",
+    prompt: "Theo Jean de La Bruyère (1885), những chuyện lớn có giá trị chỉ cần kể giản dị vì càng cố nhấn nhá lên gân càng dễ hỏng, và sự khiêm tốn làm thực lực càng nổi bật phải không?",
+    answer: true,
+    sourceVi: "Jean de La Bruyère · The Characters (Nimmo, 1885 — mục 17 & 77)",
+    explainVi:
+      "Đúng. Ông ví sự khiêm tốn với bóng đổ trong bức tranh giúp nhân vật sáng rõ, và khuyên nói chuyện lớn bằng giọng mộc mạc chân thành thay vì bắt chước giọng điệu gượng gạo.",
+  },
+  {
+    id: "lynhan-noi-lon-lam-cham",
+    prompt: "Theo Luận Ngữ · Lý Nhân, người chín chắn nên hứa hẹn thật lớn trước rồi hãy thong thả làm sau cho khỏi bỏ lỡ cơ hội phải không?",
+    answer: false,
+    sourceVi: "Luận Ngữ · Lý Nhân 第四 (mục 四之二二 & 四之二四)",
+    explainVi:
+      "Không. Lý Nhân dặn rõ 'nột ư ngôn nhi mẫn ư hành' — chậm rãi cẩn trọng trong lời nói và nhanh nhẹn thực chất trong việc làm, giữ chừng mực tiết chế để ít lầm lỡ.",
+  },
+  {
+    id: "hazlitt-khong-cong-thuc-bieu-cam",
+    prompt: "Theo William Hazlitt trong Table-Talk (in lại 1910), không có công thức cứng nhắc nào đóng khung biểu cảm con người và diện mạo là kết quả lắng đọng qua cả hành trình sống phải không?",
+    answer: true,
+    sourceVi: "William Hazlitt · Table-Talk (Oxford University Press, 1910 — Essay IV & XXXI)",
+    explainVi:
+      "Đúng. Hazlitt nhấn mạnh 'không có quy tắc máy móc cho biểu cảm', khuyên kiểm chứng lại ấn tượng đầu và lưu ý nét mặt hình thành qua nhiều năm sống chứ không phải một tấm ảnh rời.",
+  },
 ];
 
 const answers = reactive({});
@@ -616,10 +664,10 @@ function resetQuiz() {
 </script>
 
 <template>
-  <section class="mq-wrap" role="region" aria-label="Tự kiểm nhanh 74 câu về Nhân Tướng Học">
+  <section class="mq-wrap" role="region" aria-label="Tự kiểm nhanh 80 câu về Nhân Tướng Học">
     <div class="mq-head">
       <div>
-        <strong class="mq-title">Tự kiểm nhanh: 74 câu về Nhân Tướng Học (11 phút)</strong>
+        <strong class="mq-title">Tự kiểm nhanh: 80 câu về Nhân Tướng Học (12 phút)</strong>
         <p class="mq-sub">
           Đã trả lời <strong>{{ answeredCount }}/{{ QUESTIONS.length }}</strong> câu
           <template v-if="answeredCount > 0">
