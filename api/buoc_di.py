@@ -44,8 +44,8 @@ def ghi_buoc(b: BuocIn, request: Request) -> None:
         return
     try:
         buoc_di.ghi(b.phien, b.buoc, b.may, b.nguon)
-    except sqlite3.Error:
-        logger.warning("không ghi được bước đi", exc_info=True)
+    except sqlite3.Error as exc:
+        logger.warning("không ghi được bước đi: %s", type(exc).__name__)
 
 
 @router.post("/api/gop-y")

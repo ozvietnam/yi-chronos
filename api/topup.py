@@ -273,7 +273,7 @@ def van_nam_nhanh_unlock(req: VanNamNhanhRequest, http_request: Request) -> dict
         payload = _dung_van_nam_12_thang(person, year)
         topup.save_van_nam_unlock(uid, req.person_key, year, payload)
     except Exception as exc:
-        _log.exception("lỗi dựng bài vận năm nhanh %s/%s", uid, year)
+        _log.warning("lỗi dựng bài vận năm nhanh %s/%s: %s", uid, year, type(exc).__name__)
         if price > 0:
             xu_wallet.grant(uid, price, "refund_van_nam", ref=f"refund:{ref}")
         raise HTTPException(status_code=500, detail="Chưa dựng được bài Vận năm nay. Xu (nếu đã trừ) đã được hoàn lại.") from exc
@@ -305,7 +305,7 @@ def hermes_deep_reading_pdf(http_request: Request, person_key: str = "self") -> 
             phe_menh=saved["phe_menh"],
         )
     except Exception as exc:
-        _log.exception("lỗi xuất PDF bài đọc sâu user=%s", uid)
+        _log.warning("lỗi xuất PDF bài đọc sâu user=%s: %s", uid, type(exc).__name__)
         raise HTTPException(status_code=500, detail="Chưa xuất được tệp PDF lúc này. Xin thử lại sau.") from exc
 
     return Response(
