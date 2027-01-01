@@ -8,7 +8,7 @@
  *
  * Hiển thị 2 lớp: Hán-Việt (italic) + Luận giải (main).
  */
-import { ref, onMounted, computed } from "vue";
+import { ref, onMounted, onBeforeUnmount, watch } from "vue";
 import WikiText from "./WikiText.vue";
 import RefBlock from "./RefBlock.vue";
 
@@ -34,23 +34,36 @@ const showLuanGiai = ref(false);
 const showDanDa = ref(true);   // default ON — đây là lớp chính cho người mới
 
 let phien = 0;
+let activeCtrl = null;
+function abortActive() {
+  phien += 1;
+  if (activeCtrl) {
+    activeCtrl.abort();
+    activeCtrl = null;
+  }
+  loading.value = false;
+}
 async function loadPhu() {
-  const so = ++phien;
+  abortActive();
+  const so = phien;
+  const ctrl = typeof AbortController === "function" ? new AbortController() : null;
+  activeCtrl = ctrl;
+  const fetchOpts = ctrl ? { signal: ctrl.signal } : undefined;
   loading.value = true;
   error.value = "";
   passages.value = [];
   try {
     // Try Layer 3 endpoint first (preferred — has all 3 layers)
-    const r3 = await fetch("/api/yi-publishing/phu/phu-thai-vi");
+    const r3 = await fetch("/api/yi-publishing/phu/phu-thai-vi", fetchOpts);
     if (so !== phien) return;
     if (r3.ok) {
       const d = await r3.json().catch(() => null);
       if (so !== phien) return;
-      if (d?.status === "ok" && Array.isArray(d.passages) && d.passages.length) {
+      if (d && typeof d === "object" && !Array.isArray(d) && d.status === "ok" && Array.isArray(d.passages) && d.passages.length) {
         passages.value = d.passages.map((p) => ({
-          hanviet: p.hanviet || "",
-          luangiai: p.luangiai || "",
-          giaithichdande: p.giaithichdande || "",
+          hanviet: p?.hanviet || "",
+          luangiai: p?.luangiai || "",
+          giaithichdande: p?.giaithichdande || "",
         }));
         return;
       }
@@ -58,17 +71,17 @@ async function loadPhu() {
     // Fallback: load 2-layer from raw translation pages
     const out = [];
     for (const pg of [16, 17]) {
-      const r = await fetch(`/api/yi-publishing/pages/tuvidauso-zh/${pg}`);
+      const r = await fetch(`/api/yi-publishing/pages/tuvidauso-zh/${pg}`, fetchOpts);
       if (so !== phien) return;
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       const d = await r.json().catch(() => null);
       if (so !== phien) return;
-      if (!d || typeof d !== "object") throw new Error("Dữ liệu trang Phú Thái Vi không hợp lệ.");
+      if (!d || typeof d !== "object" || Array.isArray(d)) throw new Error("Dữ liệu trang Phú Thái Vi không hợp lệ.");
       if (d.status !== "ok") continue;
-      for (const region of d.regions || []) {
-        if (!["text", "title", "paragraph"].includes(region.type)) continue;
-        for (const line of region.lines || []) {
-          const tr = line.translation || {};
+      for (const region of Array.isArray(d.regions) ? d.regions : []) {
+        if (!region || !["text", "title", "paragraph"].includes(region.type)) continue;
+        for (const line of Array.isArray(region.lines) ? region.lines : []) {
+          const tr = line?.translation || {};
           const hv = tr.text_vi || "";
           const lg = tr.text_vi_luangiai || "";
           if (hv || lg) {
@@ -79,8 +92,10 @@ async function loadPhu() {
     }
     if (so === phien) passages.value = out;
   } catch (e) {
-    if (so === phien) error.value = e?.message || String(e);
+    if (so !== phien || e?.name === "AbortError") return;
+    error.value = e?.message || String(e);
   } finally {
+    if (activeCtrl === ctrl) activeCtrl = null;
     if (so === phien) loading.value = false;
   }
 }
@@ -89,8 +104,15 @@ onMounted(() => {
   if (props.visible) loadPhu();
 });
 
-import { watch } from "vue";
-watch(() => props.visible, (v) => { if (v && !passages.value.length) loadPhu(); });
+onBeforeUnmount(() => abortActive());
+
+watch(() => props.visible, (v) => {
+  if (v) {
+    if (!passages.value.length) loadPhu();
+  } else {
+    abortActive();
+  }
+});
 </script>
 
 <template>

@@ -116,6 +116,41 @@ describe("Đợt 303 — useActivePersonBirth xóa giờ sinh cũ khi chuyển s
     }
   });
 
+  it("giữ nguyên giờ sinh người dùng sửa tay nếu cùng hồ sơ bị xóa trắng giờ sinh (Đợt 308)", async () => {
+    const prevPersons = persons.value;
+    const prevActive = activePersonId.value;
+    const onReady = vi.fn();
+    const onClear = vi.fn();
+    const birthRef = ref("");
+    try {
+      persons.value = [
+        { id: "m-a", name: "A", gender: "nam", birth_datetime_local: "1990-05-15T08:30", timezone: "Asia/Ho_Chi_Minh" },
+      ];
+      activePersonId.value = "m-a";
+      app = createApp({
+        setup() {
+          useActivePersonBirth(birthRef, { onReady, onClear });
+          return () => null;
+        },
+      });
+      app.mount(document.createElement("div"));
+      await flush();
+      expect(birthRef.value).toBe("1990-05-15T08:30");
+
+      // Giả lập người dùng sửa tay ô ngày sinh khác với lastSynced
+      birthRef.value = "2001-01-02T03:04";
+      persons.value = [
+        { id: "m-a", name: "A", gender: "nam", birth_datetime_local: "", timezone: "Asia/Ho_Chi_Minh" },
+      ];
+      await flush();
+      expect(birthRef.value).toBe("2001-01-02T03:04");
+      expect(onClear).not.toHaveBeenCalled();
+    } finally {
+      persons.value = prevPersons;
+      activePersonId.value = prevActive;
+    }
+  });
+
   it("NguCucLibraryPanel báo HTTP 502 rõ ràng khi API trả HTML lỗi", async () => {
     vi.stubGlobal("fetch", vi.fn(async () => new Response("<html>Bad Gateway</html>", { status: 502 })));
     const host = document.createElement("div");
