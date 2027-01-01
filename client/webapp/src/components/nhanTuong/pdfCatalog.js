@@ -1,4 +1,4 @@
-// Danh mục tường minh 234 ấn phẩm PDF cổ điển công cộng (117 Á Đông · 117 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
+// Danh mục tường minh 236 ấn phẩm PDF cổ điển công cộng (118 Á Đông · 118 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
 export const PDF_CATALOG = [
   {
     "id": "nhan-tuong-linh-khu-ngu-sac-pd",
@@ -1403,5 +1403,17 @@ export const PDF_CATALOG = [
     "tradition": "tay",
     "title": "Montessori · Phương Pháp (1912)",
     "sub": "9 tr A5 · Quan sát tôn trọng, tự lập & cử chỉ tự chủ"
+  },
+  {
+    "id": "nhan-tuong-le-ky-kinh-giai-pd",
+    "tradition": "dong",
+    "title": "Lễ Ký · Kinh Giải",
+    "sub": "8 tr A5 · Sáu nét khí chất, thước đo công bằng & thận thủy"
+  },
+  {
+    "id": "nhan-tuong-froebel-1887-pd",
+    "tradition": "tay",
+    "title": "Froebel · Giáo Dục (1887)",
+    "sub": "8 tr A5 · Khai mở bản chất, hài hòa bốn mặt & học hai chiều"
   }
 ];

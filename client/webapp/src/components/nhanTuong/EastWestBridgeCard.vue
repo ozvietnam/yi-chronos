@@ -1294,6 +1294,17 @@ const BRIDGES = [
     westView: "Yên lặng đẹp nhất không đến từ áp đặt; tránh làm đối phương sợ sai để giữ trọn trạng thái tự nhiên và rèn cử chỉ thăng bằng tự chủ.",
     action: "Trong hôm nay, đi chậm hơn một chút, lắng nghe hết câu trước khi góp ý và lùi lại 10 phút im lặng khi tâm trí rối.",
   },
+  {
+    id: "kinh-giai-froebel-1887",
+    short: "Sáu nét khí chất & Hài hòa",
+    eastSource: "Lễ Ký · Kinh Giải",
+    eastQuote: "“Dịu dàng nhân hậu mà không mù quáng; cân và dây mực đặt ngay ngắn thì không thể gian lận nặng nhẹ hay cong thẳng.”",
+    eastView: "Việc học và nghệ thuật nuôi dưỡng sáu nét khí chất cân bằng; cẩn trọng từ bước đầu nhỏ giúp tránh lệch lạc lớn.",
+    westSource: "Friedrich Froebel (1887/1903)",
+    westQuote: "“Sống thống nhất là hài hòa trong cảm xúc, tư duy, ý chí và hành động; học hỏi chân chính luôn diễn ra hai chiều.”",
+    westView: "Môi trường lành mạnh phản chiếu hành vi như tấm gương để tự nhìn rõ hệ quả, nuôi dưỡng sự chủ động và khai mở tiềm năng bên trong.",
+    action: "Cuối ngày tự rà lại 4 mặt cảm–nghĩ–ý–làm xem có đồng điệu không, và mở đầu sáng mai bằng một bước nhỏ thật rõ ràng.",
+  },
 ];
 
 const selectedId = ref("fold");
