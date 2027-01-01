@@ -30,6 +30,7 @@ import {
   clearLocalMirrorSummary,
   loadLocalMirrorSummary,
   localMirrorSummaryRef,
+  requestOpenLocalMirrorTab,
 } from "../utils/localMirrorBridge.js";
 
 const emit = defineEmits(["open-page"]);
@@ -679,6 +680,11 @@ function clearLocalMirror() {
   clearLocalMirrorSummary();
 }
 
+function reopenLocalMirrorStudio() {
+  requestOpenLocalMirrorTab();
+  emit("open-page", "nhan-tuong");
+}
+
 onMounted(() => {
   lastPersonSig = `${personKey.value}|${birthDatetime.value}|${gender.value}`;
   syncLocalMirror();
@@ -742,17 +748,32 @@ onBeforeUnmount(() => {
           Nhân Tướng vừa tự soi tại máy (0 ảnh gửi máy chủ · chỉ lưu tạm trong tab này)
         </span>
         <div class="no-print" style="display: flex; gap: 8px;">
-          <button type="button" class="ht-btn-ghost" @click="emit('open-page', 'nhan-tuong')">Mở lại Phòng Tự Soi</button>
+          <button type="button" class="ht-btn-ghost" @click="reopenLocalMirrorStudio">Mở lại Phòng Tự Soi</button>
           <button type="button" class="ht-btn-ghost" @click="clearLocalMirror">Xóa khỏi phiên</button>
         </div>
       </div>
+      <div v-if="localMirrorSummaryRef.channels_used?.length" class="ht-bridge-chips" aria-label="Các kênh đã tự soi tại máy">
+        <span v-for="ch in localMirrorSummaryRef.channels_used" :key="ch" class="ht-bridge-chip">{{ ch }}</span>
+      </div>
       <p><strong>{{ localMirrorSummaryRef.tier1_headline_vi }}</strong></p>
+      <p
+        v-if="localMirrorSummaryRef.tier1_imagery_nature_vi && localMirrorSummaryRef.tier1_imagery_modern_vi"
+        class="ht-bridge-act"
+      >
+        Ví von gần gũi: giống <em>{{ localMirrorSummaryRef.tier1_imagery_nature_vi }}</em> — tựa <em>{{ localMirrorSummaryRef.tier1_imagery_modern_vi }}</em>.
+      </p>
       <p v-if="localMirrorSummaryRef.tier2_summary_vi" class="ht-bridge-act">
         {{ localMirrorSummaryRef.tier2_summary_vi }}
       </p>
       <p v-if="localMirrorSummaryRef.tier1_action_vi" class="ht-bridge-act">
         <strong>Gợi ý nhỏ:</strong> {{ localMirrorSummaryRef.tier1_action_vi }}
       </p>
+      <details v-if="localMirrorSummaryRef.tier3_habits?.length" class="ht-bridge-habits">
+        <summary>Xem lịch tự rèn 7 ngày ({{ localMirrorSummaryRef.tier3_habits.length }} bước)</summary>
+        <ul>
+          <li v-for="(h, i) in localMirrorSummaryRef.tier3_habits" :key="i">{{ h }}</li>
+        </ul>
+      </details>
     </section>
 
     <div class="no-print ht-controls-panel">
@@ -1539,6 +1560,23 @@ onBeforeUnmount(() => {
   color: var(--read-text);
 }
 .ht-bridge-act { color: var(--read-text-soft); font-size: 0.85rem; }
+.ht-bridge-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+.ht-bridge-chip {
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--read-border);
+  background: var(--read-bg-soft);
+  color: var(--read-text);
+}
+.ht-bridge-habits {
+  margin-top: 4px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--read-rule);
+}
+.ht-bridge-habits summary { cursor: pointer; font-size: 0.82rem; font-weight: 600; color: var(--read-text-soft); }
+.ht-bridge-habits ul { margin: 6px 0 0; padding-left: 18px; font-size: 0.84rem; line-height: 1.48; color: var(--read-text); }
 .ht-tier1-tag {
   font-size: 0.74rem;
   font-weight: 600;

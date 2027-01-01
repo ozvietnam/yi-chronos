@@ -473,17 +473,19 @@ it("hiển thị 2–3 Định Lý Gốc Trung Đạo vận hành trên lá số
   expect(more?.textContent).toContain("Mầm cây có đất tơi.");
 });
 
-it("hiện tóm tắt Nhân Tướng tự soi tại máy (0 gửi máy chủ) và cho phép xóa khỏi phiên", async () => {
-  const { saveLocalMirrorSummary, clearLocalMirrorSummary } = await import("../utils/localMirrorBridge.js");
+it("hiện tóm tắt Nhân Tướng tự soi tại máy (0 gửi máy chủ), mở thẳng lại tab cục bộ và cho phép xóa khỏi phiên", async () => {
+  const { saveLocalMirrorSummary, clearLocalMirrorSummary, consumeOpenLocalMirrorTab } = await import("../utils/localMirrorBridge.js");
   saveLocalMirrorSummary({
     generatedAt: "2027-01-02T00:00:00.000Z",
-    channelsUsed: ["Tướng mặt", "Chỉ tay"],
+    channelsUsed: ["Tướng mặt", "Chỉ tay", "Thanh âm"],
     tier1: {
       headline_vi: "Nhịp hiện tại khá ổn định — chăm nếp sống đều.",
+      imagery_nature_vi: "dải mây sáng buổi sớm",
+      imagery_modern_vi: "bàn làm việc gọn gàng",
       action_now_vi: "Ngủ sớm hơn 30 phút tối nay.",
     },
     tier2: { summaryVi: "Tam Đình 33–34–33% · Vuông vức" },
-    tier3: { habits: ["Ngày 1–2: đón nắng sớm."] },
+    tier3: { habits: ["Ngày 1–2: đón nắng sớm.", "Ngày 3–5: thả lỏng vai."] },
   });
   const opened = await mountPanel();
   const card = host.querySelector('[data-test="ht-local-mirror-bridge"]');
@@ -491,11 +493,21 @@ it("hiện tóm tắt Nhân Tướng tự soi tại máy (0 gửi máy chủ) v�
   expect(card.textContent).toContain("0 ảnh gửi máy chủ");
   expect(card.textContent).toContain("Nhịp hiện tại khá ổn định");
   expect(card.textContent).toContain("Tam Đình 33–34–33%");
+  expect(card.textContent).toContain("dải mây sáng buổi sớm");
+  expect(card.textContent).toContain("bàn làm việc gọn gàng");
+  const chips = Array.from(card.querySelectorAll(".ht-bridge-chip")).map((el) => el.textContent.trim());
+  expect(chips).toEqual(["Tướng mặt", "Chỉ tay", "Thanh âm"]);
+  const habitsDetails = card.querySelector("details.ht-bridge-habits");
+  expect(habitsDetails).not.toBeNull();
+  expect(habitsDetails.hasAttribute("open")).toBe(false);
+  expect(habitsDetails.textContent).toContain("Ngày 3–5: thả lỏng vai.");
 
   const buttons = Array.from(card.querySelectorAll("button"));
   buttons.find((b) => b.textContent.includes("Mở lại Phòng Tự Soi")).click();
   await flush();
   expect(opened).toContain("nhan-tuong");
+  expect(consumeOpenLocalMirrorTab()).toBe(true);
+  expect(consumeOpenLocalMirrorTab()).toBe(false);
 
   buttons.find((b) => b.textContent.includes("Xóa khỏi phiên")).click();
   await flush();

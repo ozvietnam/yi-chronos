@@ -32,6 +32,7 @@ import WhorlOddsExplorer from "./nhanTuong/WhorlOddsExplorer.vue";
 import ThanhAmQuadrant from "./nhanTuong/ThanhAmQuadrant.vue";
 import ThuocTuSoi4NacCard from "./nhanTuong/ThuocTuSoi4NacCard.vue";
 import EverydayBridge15sCard from "./nhanTuong/EverydayBridge15sCard.vue";
+import { consumeOpenLocalMirrorTab } from "../utils/localMirrorBridge.js";
 import LocalSelfMirrorStudio from "./nhanTuong/LocalSelfMirrorStudio.vue";
 import { PDF_CATALOG } from "./nhanTuong/pdfCatalog.js";
 import { foldVi } from "./nhanTuong/foldVi.js";
@@ -181,7 +182,7 @@ const LINE_OPTIONS = [
   { value: "phan_nhanh", label: "Phân nhánh" },
 ];
 
-const inputMode = ref("svg"); // "svg" | "local"
+const inputMode = ref(consumeOpenLocalMirrorTab() ? "local" : "svg"); // "svg" | "local"
 const activeChannel = ref("face"); // "face" | "palm" | "fingerprint" | "demeanor"
 const showNguNhac = ref(true);
 const activeDemoId = ref("");

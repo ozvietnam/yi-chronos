@@ -108,3 +108,16 @@ export function clearLocalMirrorSummary() {
     // Bỏ qua lỗi bộ nhớ phiên
   }
 }
+
+// Cờ mở thẳng tab "Phòng Tự Soi cục bộ" khi người dùng quay lại từ Trang Hội Tụ (chỉ giữ trong RAM tab).
+const pendingOpenLocalMirrorRef = ref(false);
+
+export function requestOpenLocalMirrorTab() {
+  pendingOpenLocalMirrorRef.value = true;
+}
+
+export function consumeOpenLocalMirrorTab() {
+  if (!pendingOpenLocalMirrorRef.value) return false;
+  pendingOpenLocalMirrorRef.value = false;
+  return true;
+}
