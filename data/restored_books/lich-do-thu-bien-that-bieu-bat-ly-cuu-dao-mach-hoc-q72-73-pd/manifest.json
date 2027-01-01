@@ -1,0 +1,25 @@
+{
+  "book_id": "lich-do-thu-bien-that-bieu-bat-ly-cuu-dao-mach-hoc-q72-73-pd",
+  "title_vi": "Đồ Thư Biên Quyển 72–73 (Thất Biểu · Bát Lý · Cửu Đạo Mạch Pháp & Kinh Mạch Vận Khí)",
+  "title_orig": "Do Thu Bien Quyen 72-73 (That Bieu - Bat Ly - Cuu Dao Mach Phap & Kinh Mach Van Khi)",
+  "author": "Chương Hoàng",
+  "author_vi": "Chương Hoàng (Minh) biên soạn · Khâm Định Tứ Khố Toàn Thư",
+  "era_vi": "Minh (Đồ Thư Biên · Tử Bộ Loại Thư Loại)",
+  "school": "phong_thuy",
+  "subject_id": "lich_phong_thuy",
+  "source_edition": "Đồ Thư Biên (Khâm Định Tứ Khố Toàn Thư · Quyển 72–73 · Tử Bộ Loại Thư Loại)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Đồ Thư Biên Quyển 72–73 của Chương Hoàng trên bản Khâm Định Tứ Khố Toàn Thư: gộp chung đạt 25.631 ký tự (25.633 gồm xuống dòng cuối từng tệp) trên 155 dòng với 25.346 chữ Hán (Q.72 dài 13.166 ký tự trên 98 dòng với 12.998 chữ Hán gồm 12.973 thông dụng và 25 mở rộng A, mang 13 ô vuông khuyết chữ ở đầu mục mạch và khuyết hai tiêu đề Huyền – Khẩn; Q.73 dài 12.465 ký tự trên 57 dòng với 12.348 chữ Hán gồm 12.334 thông dụng và 14 mở rộng A, 0 ô vuông khuyết chữ). Bao quát Tam Bộ Cửu Hậu, Thốn Khẩu – Nhân Nghênh – Mạng Môn – Thần Môn, Thất Biểu – Bát Lý – Cửu Đạo Mạch (Vân Kỳ Tử), Kết – Xúc – Đại (Trương Trường Sa), 12 Kinh 15 Lạc 16 trượng 2 xích / 13.500 tức / 50 vòng, Ngũ Vận Lục Khí, Đông Viên – Tiềm Khê dưỡng Tỳ Vị và Hàn Trì Quốc – Minh Đạo quy Tâm. Tủ sách Lịch Pháp – Phong Thủy & Dưỡng Sinh.",
+  "bytes_utf8": 38171
+}

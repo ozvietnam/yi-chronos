@@ -1,0 +1,25 @@
+{
+  "book_id": "kinh-dich-trung-thuyet-van-trung-tu-vuong-thong-pd",
+  "title_vi": "Trung Thuyết (Văn Trung Tử Vương Thông · Trọn 10 Thiên Kèm Tựa Và Tự Thiên)",
+  "title_orig": "Trung Thuyet (Van Trung Tu Vuong Thong · Tron 10 Thien Kem Tua Va Tu Thien)",
+  "author": "Vương Thông",
+  "author_vi": "Vương Thông (Văn Trung Tử) trước tác · Dật tựa · Tiết Thu – Diêu Nghĩa tập · Ngưng biên",
+  "era_vi": "Tùy · Sơ Đường (Dật soạn tựa bản cổ)",
+  "school": "dich_hoc",
+  "subject_id": "kinh_dich",
+  "source_edition": "Văn bản công sản Trung Thuyết (Tựa của Dật, Quyển 1–10 và Tự Thiên)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ bản công sản Trung Thuyết của Văn Trung Tử Vương Thông (gồm Tựa của Dật, trọn 10 thiên từ Vương Đạo đến Quan Lãng và đoạn Tự Thiên): 30.182 ký tự (30.183 ký tự gồm xuống dòng cuối) trên 463 dòng với 22.264 chữ Hán (22.263 thông dụng, 1 mở rộng B), 0 chữ mở rộng A, 0 chữ tương thích, 0 ô vuông khuyết chữ và 0 tiểu chú ngoại lai; bản giữ 12 tiêu đề mục đạt 30.349 ký tự trên 475 dòng. Nội dung hệ thống hóa chữ Trung trên Dịch – Xuân Thu – Thư – Lễ, sáu bộ gia học Đồng Xuyên, hệ thống Tục Kinh và Thập Nhị Sách, dung hợp Tam Giáo qua Hồng Phạm Đãng Nghị, bản thể Khí – Hình – Thức và sách thụ kinh của môn nhân Sơ Đường. Tủ sách Kinh Dịch & Triết học.",
+  "bytes_utf8": 48028
+}
