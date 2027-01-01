@@ -5,13 +5,24 @@ import { hoiTheoNguoi, useTheoLaSo } from "./useTheoLaSo.js";
 const props = defineProps({ laSo: { type: Object, required: true }, hien: { type: Boolean, default: false } });
 const { ketQua: caseStudies, dangTai: caseLoading } = useTheoLaSo(() => props.laSo, () => hoiTheoNguoi("/api/tu-vi/case-studies/match"));
 const POLARITY_LABEL_VI = {
-  "cát": "✦ Cát",
-  ambiguous_warning: "⚠ Luận điểm còn khác biệt",
-  "cát_chí_thánh": "✦ Chí thánh (tham chiếu)",
+  "cát": "✦ Thuận lợi (tham chiếu)",
+  ambiguous_warning: "⚠ Hai chiều cần cân nhắc",
+  "cát_chí_thánh": "✦ Chí thánh (tham chiếu tích cực)",
   "cát_dũng_mãnh": "✦ Dũng mãnh (tham chiếu)",
+};
+const SOURCE_REF_LABEL_VI = {
+  primary: "Nguồn chính",
+  secondary: "Nguồn bổ trợ",
+  related: "Dẫn chiếu liên quan",
+  khang_tiet_ref: "Tham chiếu Khang Tiết",
+  q3_reference: "Tham chiếu Quyển 3",
+  verified_by: "Đối chiếu",
 };
 function nhanCucTinh(m) {
   return POLARITY_LABEL_VI[m.polarity] || m.polarity_label_vi || m.polarity;
+}
+function nhanNguonDan(k) {
+  return SOURCE_REF_LABEL_VI[k] || k;
 }
 </script>
 
@@ -68,7 +79,7 @@ function nhanCucTinh(m) {
         <details class="cpc-source">
           <summary>Nguồn dẫn</summary>
           <ul>
-            <li v-for="(v, k) in m.source_ref" :key="k"><b>{{ k }}:</b> {{ v }}</li>
+            <li v-for="(v, k) in m.source_ref" :key="k"><b>{{ nhanNguonDan(k) }}:</b> {{ v }}</li>
           </ul>
         </details>
       </div>
