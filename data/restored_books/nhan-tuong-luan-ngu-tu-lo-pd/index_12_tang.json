@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-luan-ngu-tu-lo-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Luận Ngữ · Tử Lộ 第十三 (zh.wikisource.org revid=11118102) về gương mẫu thực tế, không nóng vội, cư xử cung kính, hòa nhi bất đồng, thanh thơi không kiêu và mộc mạc gần nhân.",
+  "monographs": [
+    {
+      "slug": "tl-01-tu-chinh-minh-truoc",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Bản thân ngay thẳng thì chẳng cần ra lệnh người quanh vẫn tự tin theo",
+      "title_zh": "十三之六 · 其身正不令而行",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=論語/子路第十三&oldid=11118102",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "其身正，不令而行；其身不正，雖令不從。",
+      "summary_vi": "Nguyên lý cao nhất của Tâm & Ngôn hành: thuyết phục thực sự không nằm ở giọng nói lớn hay tư thế áp đảo, mà ở sự ngay ngắn lặp đi lặp lại trong cách ta giữ lời hẹn và đối xử tử tế.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Luận Ngữ · Tử Lộ 第十三, zh.wikisource.org). Chỉ dùng để tự quán sát nếp sống gương mẫu, sự điềm đạm không nóng vội và tôn trọng khác biệt — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Gương mẫu đi kèm giao tiếp rõ ràng để người phối hợp hiểu đúng mục tiêu chung.",
+      "author_context": {
+        "era_vi": "Xuân Thu (thế kỷ VI–V TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Tử Lộ 第十三 · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Tự sửa mình trước khi mong người đổi thay; không nóng vội trước kết quả; hòa thuận vẫn giữ cá tính riêng; thái độ điềm đạm đáng tin hơn vẻ kiêu căng.",
+        "polemical_target_vi": "Sự vội vã cầu thành tức thì, lời nói ra lệnh mà hành động lệch chuẩn và thói quen chạy theo vẻ ngoài rập khuôn."
+      }
+    },
+    {
+      "slug": "tl-02-khong-nong-voi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Đừng nóng vội muốn nhanh, đừng ham lợi nhỏ trước mắt",
+      "title_zh": "十三之十七 · 無欲速無見小利",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=論語/子路第十三&oldid=11118102",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "無欲速，無見小利。欲速，則不達；見小利，則大事不成。",
+      "summary_vi": "Áp thẳng vào Khí sắc và nhịp sống hiện đại: càng vội vã đốt cháy giai đoạn thiếu ngủ, càng dễ căng thẳng và nói gấp gáp. Chậm một nhịp chắc chắn luôn đưa ta tới đích êm hơn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Luận Ngữ · Tử Lộ 第十三, zh.wikisource.org). Chỉ dùng để tự quán sát nếp sống gương mẫu, sự điềm đạm không nóng vội và tôn trọng khác biệt — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Bình tĩnh không đồng nghĩa với trì hoãn; giữ tiến độ rõ ràng trong giới hạn sức khỏe.",
+      "author_context": {
+        "era_vi": "Xuân Thu (thế kỷ VI–V TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Tử Lộ 第十三 · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Tự sửa mình trước khi mong người đổi thay; không nóng vội trước kết quả; hòa thuận vẫn giữ cá tính riêng; thái độ điềm đạm đáng tin hơn vẻ kiêu căng.",
+        "polemical_target_vi": "Sự vội vã cầu thành tức thì, lời nói ra lệnh mà hành động lệch chuẩn và thói quen chạy theo vẻ ngoài rập khuôn."
+      }
+    },
+    {
+      "slug": "tl-03-ung-xu-ba-goc",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Ở nhà giữ gọn gàng cung kính, làm việc tận tâm, với người giữ trọn lòng chân thành",
+      "title_zh": "十三之十九 · 居處恭執事敬",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=論語/子路第十三&oldid=11118102",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "居處恭，執事敬，與人忠。",
+      "summary_vi": "Ba điểm neo tạo Thần cốt ngay giữa đời thường: kể cả lúc ngồi một mình vẫn gọn gàng thư thái, lúc chạm việc vẫn tập trung trọn vẹn, lúc giao tiếp vẫn thật lòng đáng tin.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Luận Ngữ · Tử Lộ 第十三, zh.wikisource.org). Chỉ dùng để tự quán sát nếp sống gương mẫu, sự điềm đạm không nóng vội và tôn trọng khác biệt — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Cung kính với bản thân là ngủ đủ và ngồi thoải mái, không phải gò bó cứng nhắc.",
+      "author_context": {
+        "era_vi": "Xuân Thu (thế kỷ VI–V TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Tử Lộ 第十三 · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Tự sửa mình trước khi mong người đổi thay; không nóng vội trước kết quả; hòa thuận vẫn giữ cá tính riêng; thái độ điềm đạm đáng tin hơn vẻ kiêu căng.",
+        "polemical_target_vi": "Sự vội vã cầu thành tức thì, lời nói ra lệnh mà hành động lệch chuẩn và thói quen chạy theo vẻ ngoài rập khuôn."
+      }
+    },
+    {
+      "slug": "tl-04-hoa-nhung-khong-hoa-tan",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Sống hài hòa với mọi người nhưng không đánh mất nét riêng chính trực",
+      "title_zh": "十三之二三 · 君子和而不同",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=論語/子路第十三&oldid=11118102",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "君子和而不同，小人同而不和。",
+      "summary_vi": "Kim chỉ nam cho Tình thái trong môi trường đông người: mỉm cười tôn trọng khác biệt tạo ra bầu không khí ấm áp thật, còn giả vờ gật đầu rập khuôn bên ngoài dễ tích tụ bực bội bên trong.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Luận Ngữ · Tử Lộ 第十三, zh.wikisource.org). Chỉ dùng để tự quán sát nếp sống gương mẫu, sự điềm đạm không nóng vội và tôn trọng khác biệt — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Giữ ý kiến riêng đi kèm lắng nghe và sẵn sàng đổi ý nếu bằng chứng mới thuyết phục hơn.",
+      "author_context": {
+        "era_vi": "Xuân Thu (thế kỷ VI–V TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Tử Lộ 第十三 · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Tự sửa mình trước khi mong người đổi thay; không nóng vội trước kết quả; hòa thuận vẫn giữ cá tính riêng; thái độ điềm đạm đáng tin hơn vẻ kiêu căng.",
+        "polemical_target_vi": "Sự vội vã cầu thành tức thì, lời nói ra lệnh mà hành động lệch chuẩn và thói quen chạy theo vẻ ngoài rập khuôn."
+      }
+    },
+    {
+      "slug": "tl-05-thanh-thoi-khong-kieu-ngao",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Vững vàng thanh thơi mà không kiêu căng, khác với vẻ vênh váo mà bất an",
+      "title_zh": "十三之二六 · 泰而不驕",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=論語/子路第十三&oldid=11118102",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "君子泰而不驕；小人驕而不泰。",
+      "summary_vi": "Gặp thẳng nhận xét tinh tế của Robert Louis Stevenson (#100) về gương mặt sống động thật thà: người yên lòng không cần gồng lên tỏ vẻ hơn người; họ thả lỏng vai, mắt sáng hiền và Âm chủ liễm (音主斂).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Luận Ngữ · Tử Lộ 第十三, zh.wikisource.org). Chỉ dùng để tự quán sát nếp sống gương mẫu, sự điềm đạm không nóng vội và tôn trọng khác biệt — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tránh nhìn người ít cười hay rụt rè rồi vội đánh giá họ kiêu ngạo hoặc kém tự tin.",
+      "author_context": {
+        "era_vi": "Xuân Thu (thế kỷ VI–V TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Tử Lộ 第十三 · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Tự sửa mình trước khi mong người đổi thay; không nóng vội trước kết quả; hòa thuận vẫn giữ cá tính riêng; thái độ điềm đạm đáng tin hơn vẻ kiêu căng.",
+        "polemical_target_vi": "Sự vội vã cầu thành tức thì, lời nói ra lệnh mà hành động lệch chuẩn và thói quen chạy theo vẻ ngoài rập khuôn."
+      }
+    },
+    {
+      "slug": "tl-06-cung-coi-moc-mac-gan-nhan",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Vững chãi, bền bỉ, mộc mạc và ít nói sáo rỗng lại gần với lòng nhân ái nhất",
+      "title_zh": "十三之二七 · 剛毅木訥近仁",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=論語/子路第十三&oldid=11118102",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "剛毅木訥，近仁。",
+      "summary_vi": "Lời kết đẹp đẽ cho 50 ấn phẩm Á Đông của kệ sách 100 cuốn: người ăn nói còn vụng về, nét mặt giản dị nhưng làm việc bền bỉ và giữ chữ tín vẫn đáng quý hơn mọi lời hoa mỹ bóng bẩy.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Luận Ngữ · Tử Lộ 第十三, zh.wikisource.org). Chỉ dùng để tự quán sát nếp sống gương mẫu, sự điềm đạm không nóng vội và tôn trọng khác biệt — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu kinh điển phục vụ nghiên cứu văn hóa và tự phản tư; không thay chẩn đoán y khoa.",
+      "author_context": {
+        "era_vi": "Xuân Thu (thế kỷ VI–V TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Tử Lộ 第十三 · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Tự sửa mình trước khi mong người đổi thay; không nóng vội trước kết quả; hòa thuận vẫn giữ cá tính riêng; thái độ điềm đạm đáng tin hơn vẻ kiêu căng.",
+        "polemical_target_vi": "Sự vội vã cầu thành tức thì, lời nói ra lệnh mà hành động lệch chuẩn và thói quen chạy theo vẻ ngoài rập khuôn."
+      }
+    }
+  ]
+}

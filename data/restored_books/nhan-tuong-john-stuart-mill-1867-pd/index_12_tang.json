@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-john-stuart-mill-1867-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ On Liberty (People's Edition, London: Longmans, Green, and Co., 1867) về cảnh giác thói quen, ẩn dụ cái cây sống, năng lượng sống đi cùng tự chủ và tôn trọng khác biệt.",
+  "monographs": [
+    {
+      "slug": "jm-01-thoi-quen-nham-la-ban-tinh",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Thói quen không chỉ là bản tính thứ hai mà còn hay bị nhầm là bản tính đầu tiên",
+      "title_zh": "Chapter I · Introductory (1867)",
+      "primary_source_url": "https://archive.org/details/onliberty00milluoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "a second nature, but is continually mistaken for the first.",
+      "summary_vi": "Đồng điệu với Tử Hãn (#97) về bốn điều tránh định kiến: nhiều khuôn mặt hay cách đi đứng mà ta gọi là bản chất bẩm sinh thực ra chỉ là Tình thái quen mắt của môi trường sống và nghề nghiệp.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học thế kỷ XIX phạm vi công cộng (John Stuart Mill, People's Edition, London: Longmans, Green, and Co., 1867, Internet Archive). Chỉ dùng để tự quán sát tinh thần tôn trọng khác biệt, năng lượng đi cùng tự chủ và chống định kiến áp đặt — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Luôn hỏi lại: điều mình thấy ở ai là tính cách bền vững hay chỉ là thói quen của hoàn cảnh hiện tại?",
+      "author_context": {
+        "era_vi": "Anh thế kỷ XIX — ấn bản People's Edition (London: Longmans, Green, and Co., 1867 · Internet Archive)",
+        "authors_vi": "John Stuart Mill (On Liberty, 1867)",
+        "foundational_axioms_vi": "Con người giống cái cây cần lớn lên từ nội lực riêng chứ không phải cỗ máy đúc cùng một khuôn; thói quen xã hội dễ bị nhầm với bản tính tự nhiên; tôn trọng lối sống khác biệt nuôi dưỡng sức sáng tạo.",
+        "polemical_target_vi": "Thói quen áp một khuôn mẫu ngoại hình hoặc ứng xử duy nhất lên mọi người và sự nhầm lẫn giữa tập quán nhất thời với bản chất con người."
+      }
+    },
+    {
+      "slug": "jm-02-con-nguoi-la-cay-song",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Bản tính con người không phải cỗ máy đúc khuôn mà là cái cây cần lớn lên từ bên trong",
+      "title_zh": "Chapter III · Of Individuality (1867)",
+      "primary_source_url": "https://archive.org/details/onliberty00milluoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Human nature is not a machine to be built after a model, and set to do exactly the work prescribed for it, but a tree, which requires to grow and develop itself on all sides",
+      "summary_vi": "Tuyên ngôn đẹp nhất chống mọi phép đo ngoại hình rập khuôn: mỗi Thần cốt là một cái cây riêng biệt với nhịp lớn khác nhau, không thể ép mọi gương mặt hay dáng bàn tay phải vừa một mẫu chuẩn duy nhất.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học thế kỷ XIX phạm vi công cộng (John Stuart Mill, People's Edition, London: Longmans, Green, and Co., 1867, Internet Archive). Chỉ dùng để tự quán sát tinh thần tôn trọng khác biệt, năng lượng đi cùng tự chủ và chống định kiến áp đặt — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Đa dạng cá tính giúp cộng đồng phong phú hơn, miễn không làm tổn hại người khác.",
+      "author_context": {
+        "era_vi": "Anh thế kỷ XIX — ấn bản People's Edition (London: Longmans, Green, and Co., 1867 · Internet Archive)",
+        "authors_vi": "John Stuart Mill (On Liberty, 1867)",
+        "foundational_axioms_vi": "Con người giống cái cây cần lớn lên từ nội lực riêng chứ không phải cỗ máy đúc cùng một khuôn; thói quen xã hội dễ bị nhầm với bản tính tự nhiên; tôn trọng lối sống khác biệt nuôi dưỡng sức sáng tạo.",
+        "polemical_target_vi": "Thói quen áp một khuôn mẫu ngoại hình hoặc ứng xử duy nhất lên mọi người và sự nhầm lẫn giữa tập quán nhất thời với bản chất con người."
+      }
+    },
+    {
+      "slug": "jm-03-nang-luong-va-luong-tam",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Không có mối liên hệ tự nhiên nào giữa sức sống mạnh mẽ với lương tâm yếu kém",
+      "title_zh": "Chapter III · Of Individuality (1867)",
+      "primary_source_url": "https://archive.org/details/onliberty00milluoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "There is no natural connexion between strong impulses and a weak conscience.",
+      "summary_vi": "Gỡ bỏ định kiến hay gặp khi đọc Khí sắc và giọng nói: người nói to nhiệt huyết không mặc nhiên bốc đồng, còn người nói nhỏ trầm lắng không mặc nhiên rụt rè; điều quyết định vẫn là sự tự chủ và Tâm & Ngôn hành.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học thế kỷ XIX phạm vi công cộng (John Stuart Mill, People's Edition, London: Longmans, Green, and Co., 1867, Internet Archive). Chỉ dùng để tự quán sát tinh thần tôn trọng khác biệt, năng lượng đi cùng tự chủ và chống định kiến áp đặt — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Biết cân bằng năng lượng giúp mình bớt kiệt sức và dễ lắng nghe người khác hơn.",
+      "author_context": {
+        "era_vi": "Anh thế kỷ XIX — ấn bản People's Edition (London: Longmans, Green, and Co., 1867 · Internet Archive)",
+        "authors_vi": "John Stuart Mill (On Liberty, 1867)",
+        "foundational_axioms_vi": "Con người giống cái cây cần lớn lên từ nội lực riêng chứ không phải cỗ máy đúc cùng một khuôn; thói quen xã hội dễ bị nhầm với bản tính tự nhiên; tôn trọng lối sống khác biệt nuôi dưỡng sức sáng tạo.",
+        "polemical_target_vi": "Thói quen áp một khuôn mẫu ngoại hình hoặc ứng xử duy nhất lên mọi người và sự nhầm lẫn giữa tập quán nhất thời với bản chất con người."
+      }
+    },
+    {
+      "slug": "jm-04-xung-luc-la-nang-luong",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Nhiệt huyết mạnh mẽ thực chất chỉ là tên gọi khác của năng lượng sống",
+      "title_zh": "Chapter III · Of Individuality (1867)",
+      "primary_source_url": "https://archive.org/details/onliberty00milluoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Strong impulses are but another name for energy.",
+      "summary_vi": "Nhìn Âm chủ liễm (音主斂) dưới ánh sáng tích cực: mục tiêu rèn giọng và hơi thở không phải dập tắt sự sôi nổi, mà là giữ dòng năng lượng sống đó chảy đúng hướng, rõ chữ và không tự làm mình mỏi.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học thế kỷ XIX phạm vi công cộng (John Stuart Mill, People's Edition, London: Longmans, Green, and Co., 1867, Internet Archive). Chỉ dùng để tự quán sát tinh thần tôn trọng khác biệt, năng lượng đi cùng tự chủ và chống định kiến áp đặt — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Khi mệt mỏi kéo dài, ưu tiên ngủ nghỉ để nạp lại năng lượng trước khi cố gắng thể hiện.",
+      "author_context": {
+        "era_vi": "Anh thế kỷ XIX — ấn bản People's Edition (London: Longmans, Green, and Co., 1867 · Internet Archive)",
+        "authors_vi": "John Stuart Mill (On Liberty, 1867)",
+        "foundational_axioms_vi": "Con người giống cái cây cần lớn lên từ nội lực riêng chứ không phải cỗ máy đúc cùng một khuôn; thói quen xã hội dễ bị nhầm với bản tính tự nhiên; tôn trọng lối sống khác biệt nuôi dưỡng sức sáng tạo.",
+        "polemical_target_vi": "Thói quen áp một khuôn mẫu ngoại hình hoặc ứng xử duy nhất lên mọi người và sự nhầm lẫn giữa tập quán nhất thời với bản chất con người."
+      }
+    },
+    {
+      "slug": "jm-05-khoang-rong-cho-khac-biet",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Thời đại nào mở rộng khoảng trống cho lối sống riêng biệt đều để lại dấu ấn đáng nhớ",
+      "title_zh": "Chapter III · Of Individuality (1867)",
+      "primary_source_url": "https://archive.org/details/onliberty00milluoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "In proportion as this latitude has been exercised in any age, has that age been noteworthy to posterity.",
+      "summary_vi": "Nối thẳng với chữ chí hướng của Tử Hãn (#97): xã hội khỏe mạnh luôn tôn trọng mỗi Tình thái chân thực, không chê bai những người ăn mặc giản dị hay mang nét mặt khác số đông.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học thế kỷ XIX phạm vi công cộng (John Stuart Mill, People's Edition, London: Longmans, Green, and Co., 1867, Internet Archive). Chỉ dùng để tự quán sát tinh thần tôn trọng khác biệt, năng lượng đi cùng tự chủ và chống định kiến áp đặt — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tự do cá nhân luôn đi kèm trách nhiệm tôn trọng quyền lợi và cảm xúc của người xung quanh.",
+      "author_context": {
+        "era_vi": "Anh thế kỷ XIX — ấn bản People's Edition (London: Longmans, Green, and Co., 1867 · Internet Archive)",
+        "authors_vi": "John Stuart Mill (On Liberty, 1867)",
+        "foundational_axioms_vi": "Con người giống cái cây cần lớn lên từ nội lực riêng chứ không phải cỗ máy đúc cùng một khuôn; thói quen xã hội dễ bị nhầm với bản tính tự nhiên; tôn trọng lối sống khác biệt nuôi dưỡng sức sáng tạo.",
+        "polemical_target_vi": "Thói quen áp một khuôn mẫu ngoại hình hoặc ứng xử duy nhất lên mọi người và sự nhầm lẫn giữa tập quán nhất thời với bản chất con người."
+      }
+    },
+    {
+      "slug": "jm-06-vuot-qua-ap-dat-tap-quan",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Sự áp đặt của tập quán cứng nhắc luôn là lực cản lớn đối với bước tiến con người",
+      "title_zh": "Chapter III · Of Individuality (1867)",
+      "primary_source_url": "https://archive.org/details/onliberty00milluoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "The despotism of custom is everywhere the standing hindrance to human advancement",
+      "summary_vi": "Câu kết cặp thứ 49 đối chiếu cùng lập dữ quyền (#97): biết chọn lọc điều nhân văn trong sách cũ và gạt bỏ định kiến ngoại hình lỗi thời chính là cách giúp tri thức tự soi trở nên nhẹ nhàng và khoa học.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học thế kỷ XIX phạm vi công cộng (John Stuart Mill, People's Edition, London: Longmans, Green, and Co., 1867, Internet Archive). Chỉ dùng để tự quán sát tinh thần tôn trọng khác biệt, năng lượng đi cùng tự chủ và chống định kiến áp đặt — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu triết học phục vụ nghiên cứu văn hóa và tự phản tư; không thay chẩn đoán y khoa.",
+      "author_context": {
+        "era_vi": "Anh thế kỷ XIX — ấn bản People's Edition (London: Longmans, Green, and Co., 1867 · Internet Archive)",
+        "authors_vi": "John Stuart Mill (On Liberty, 1867)",
+        "foundational_axioms_vi": "Con người giống cái cây cần lớn lên từ nội lực riêng chứ không phải cỗ máy đúc cùng một khuôn; thói quen xã hội dễ bị nhầm với bản tính tự nhiên; tôn trọng lối sống khác biệt nuôi dưỡng sức sáng tạo.",
+        "polemical_target_vi": "Thói quen áp một khuôn mẫu ngoại hình hoặc ứng xử duy nhất lên mọi người và sự nhầm lẫn giữa tập quán nhất thời với bản chất con người."
+      }
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-luan-ngu-tu-han-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Luận Ngữ · Tử Hãn 第九 (zh.wikisource.org revid=2018157) về bốn điều cần tránh, bồi đắp từng bước, giữ chí hướng, kiên bền qua thử thách, bất hoặc và linh hoạt.",
+  "monographs": [
+    {
+      "slug": "th-01-tu-tuyet-dinh-kien",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Bốn điều cần tránh: không suy đoán, không áp đặt, không cố chấp, không vị kỷ",
+      "title_zh": "九之四 · 毋意毋必毋固毋我",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=論語/子罕第九&oldid=2018157",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "毋意，毋必，毋固，毋我。",
+      "summary_vi": "Tuyên ngôn chống thiên kiến khi nhìn người: đừng nhìn một nét mặt rồi võ đoán (ý), đừng đóng đinh kết luận (tất), đừng bám cứng định kiến cũ (cố) và đừng lấy cái tôi làm thước đo duy nhất (ngã). Giữ bốn điều đó giúp Tâm & Ngôn hành sáng suốt.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Luận Ngữ · Tử Hãn 第九, zh.wikisource.org). Chỉ dùng để tự quán sát thái độ mở lòng bớt định kiến, kiên trì rèn luyện và giữ vững bình tĩnh — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Khách quan không có nghĩa là thiếu ranh giới; vẫn cần giữ tỉnh táo trước hành vi lặp lại nhiều lần.",
+      "author_context": {
+        "era_vi": "Xuân Thu (thế kỷ VI–V TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Tử Hãn 第九 · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Tránh võ đoán, áp đặt, cố chấp và tự cho mình là trung tâm; bồi đắp từng giỏ đất nhỏ; qua mùa lạnh mới thấy cây bền sức; trí sáng giúp bớt hoang mang.",
+        "polemical_target_vi": "Sự vội vã quy chụp từ một biểu cảm ngắn hạn và thói quen bỏ dở việc tốt ngay khi gặp chút trở ngại."
+      }
+    },
+    {
+      "slug": "th-02-boi-dap-tung-gio-dat",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Như đắp một ngọn núi: dừng lại là do mình dừng, tiến lên là do mình tiến",
+      "title_zh": "九之十九 · 譬如爲山",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=論語/子罕第九&oldid=2018157",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "譬如爲山，未成一簣，止，吾止也！",
+      "summary_vi": "Lời nhắc thực tiễn cho mọi thói quen nuôi Thần cốt và giấc ngủ: không ai ép ta hoàn hảo ngay hôm nay, nhưng bỏ ngang hay tiếp tục từng bước nhỏ đều nằm trọn trong tay mình.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Luận Ngữ · Tử Hãn 第九, zh.wikisource.org). Chỉ dùng để tự quán sát thái độ mở lòng bớt định kiến, kiên trì rèn luyện và giữ vững bình tĩnh — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Nghỉ ngơi hồi sức có chủ đích khác với bỏ cuộc; mệt quá hãy giảm nhịp rồi đi tiếp.",
+      "author_context": {
+        "era_vi": "Xuân Thu (thế kỷ VI–V TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Tử Hãn 第九 · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Tránh võ đoán, áp đặt, cố chấp và tự cho mình là trung tâm; bồi đắp từng giỏ đất nhỏ; qua mùa lạnh mới thấy cây bền sức; trí sáng giúp bớt hoang mang.",
+        "polemical_target_vi": "Sự vội vã quy chụp từ một biểu cảm ngắn hạn và thói quen bỏ dở việc tốt ngay khi gặp chút trở ngại."
+      }
+    },
+    {
+      "slug": "th-03-khong-the-cuop-chi-huong",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Ba quân có thể mất tướng, nhưng chí hướng của một con người khó ai ép mất",
+      "title_zh": "九之二六 · 匹夫不可奪志",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=論語/子罕第九&oldid=2018157",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "三軍可奪帥也，匹夫不可奪志也。",
+      "summary_vi": "Gặp thẳng tư tưởng tôn trọng cá tính độc lập của John Stuart Mill (#98): dáng người cao thấp hay hoàn cảnh thay đổi theo thời thế, còn điều giữ cho Tình thái không xẹp xuống chính là sự tự chủ bên trong.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Luận Ngữ · Tử Hãn 第九, zh.wikisource.org). Chỉ dùng để tự quán sát thái độ mở lòng bớt định kiến, kiên trì rèn luyện và giữ vững bình tĩnh — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Giữ chí hướng vẫn đi kèm lắng nghe góp ý thật lòng chứ không bảo thủ khép kín.",
+      "author_context": {
+        "era_vi": "Xuân Thu (thế kỷ VI–V TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Tử Hãn 第九 · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Tránh võ đoán, áp đặt, cố chấp và tự cho mình là trung tâm; bồi đắp từng giỏ đất nhỏ; qua mùa lạnh mới thấy cây bền sức; trí sáng giúp bớt hoang mang.",
+        "polemical_target_vi": "Sự vội vã quy chụp từ một biểu cảm ngắn hạn và thói quen bỏ dở việc tốt ngay khi gặp chút trở ngại."
+      }
+    },
+    {
+      "slug": "th-04-mua-lanh-biet-cay-ben",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Khi mùa lạnh về mới nhận rõ cây tùng cây bách xanh bền sau cùng",
+      "title_zh": "九之二八 · 歲寒松柏",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=論語/子罕第九&oldid=2018157",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "歲寒，然後知松柏之後凋也。",
+      "summary_vi": "Bài học dài hạn về Khí sắc: lúc mọi thứ thuận lợi ai cũng tươi tắn; bản chất cứng cáp hay nóng vội chỉ hiện rõ khi công việc nặng và thiếu thời gian nghỉ.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Luận Ngữ · Tử Hãn 第九, zh.wikisource.org). Chỉ dùng để tự quán sát thái độ mở lòng bớt định kiến, kiên trì rèn luyện và giữ vững bình tĩnh — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tránh lấy một buổi kiệt sức vì hoàn cảnh khắc nghiệt để kết luận tính cách dài hạn của ai.",
+      "author_context": {
+        "era_vi": "Xuân Thu (thế kỷ VI–V TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Tử Hãn 第九 · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Tránh võ đoán, áp đặt, cố chấp và tự cho mình là trung tâm; bồi đắp từng giỏ đất nhỏ; qua mùa lạnh mới thấy cây bền sức; trí sáng giúp bớt hoang mang.",
+        "polemical_target_vi": "Sự vội vã quy chụp từ một biểu cảm ngắn hạn và thói quen bỏ dở việc tốt ngay khi gặp chút trở ngại."
+      }
+    },
+    {
+      "slug": "th-05-tri-nhan-dung-vung-vang",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Người sáng suốt bớt hoang mang, người nhân hậu bớt lo buồn, người dũng cảm bớt sợ hãi",
+      "title_zh": "九之二九 · 知者不惑",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=論語/子罕第九&oldid=2018157",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "知者不惑，仁者不憂，勇者不懼。",
+      "summary_vi": "Ba nền tảng giúp Âm chủ liễm (音主斂) tỏa ra tự nhiên: hiểu rõ việc giúp giọng rành mạch không ấp úng, lòng nhân ái giúp giọng ấm không gay gắt, và sự can đảm giúp nhịp thở cuối câu vững chắc.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Luận Ngữ · Tử Hãn 第九, zh.wikisource.org). Chỉ dùng để tự quán sát thái độ mở lòng bớt định kiến, kiên trì rèn luyện và giữ vững bình tĩnh — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Lo lắng hay sợ hãi đôi khi là tín hiệu cảnh báo an toàn tự nhiên cần tôn trọng.",
+      "author_context": {
+        "era_vi": "Xuân Thu (thế kỷ VI–V TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Tử Hãn 第九 · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Tránh võ đoán, áp đặt, cố chấp và tự cho mình là trung tâm; bồi đắp từng giỏ đất nhỏ; qua mùa lạnh mới thấy cây bền sức; trí sáng giúp bớt hoang mang.",
+        "polemical_target_vi": "Sự vội vã quy chụp từ một biểu cảm ngắn hạn và thói quen bỏ dở việc tốt ngay khi gặp chút trở ngại."
+      }
+    },
+    {
+      "slug": "th-06-linh-hoat-tuy-hoan-canh",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Cùng học rồi cùng đi, biết đứng vững rồi còn cần biết uyển chuyển hợp lý",
+      "title_zh": "九之三十 · 立與權",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=論語/子罕第九&oldid=2018157",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "可與共學，未可與適道；可與適道，未可與立；可與立，未可與權。",
+      "summary_vi": "Bậc cao nhất của Tâm & Ngôn hành khi tự soi và hiểu người: không áp công thức cứng đờ lên mọi trường hợp, mà biết cân nhắc từng con người, từng mùa và từng hoàn cảnh thực tế.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Luận Ngữ · Tử Hãn 第九, zh.wikisource.org). Chỉ dùng để tự quán sát thái độ mở lòng bớt định kiến, kiên trì rèn luyện và giữ vững bình tĩnh — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu kinh điển phục vụ nghiên cứu văn hóa và tự phản tư; không thay chẩn đoán y khoa.",
+      "author_context": {
+        "era_vi": "Xuân Thu (thế kỷ VI–V TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Tử Hãn 第九 · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Tránh võ đoán, áp đặt, cố chấp và tự cho mình là trung tâm; bồi đắp từng giỏ đất nhỏ; qua mùa lạnh mới thấy cây bền sức; trí sáng giúp bớt hoang mang.",
+        "polemical_target_vi": "Sự vội vã quy chụp từ một biểu cảm ngắn hạn và thói quen bỏ dở việc tốt ngay khi gặp chút trở ngại."
+      }
+    }
+  ]
+}

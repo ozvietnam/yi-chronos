@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-luan-ngu-bat-dat-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Luận Ngữ · Bát Dật 第三 (zh.wikisource.org revid=2200702) về giản dị chân thành, nền mộc trước tô điểm, khiêm tốn hỏi kỹ, tiết chế cảm xúc, buông việc đã qua và hòa âm.",
+  "monographs": [
+    {
+      "slug": "bd-01-gian-di-hon-xa-hoa",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Lễ nghi thà giản dị chân thành còn hơn xa hoa phô trương",
+      "title_zh": "三之四 · 與其奢也寧儉",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=論語/八佾第三&oldid=2200702",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "禮，與其奢也，寧儉",
+      "summary_vi": "Tư thế và Tình thái đẹp nhất luôn mộc mạc mà đúng mực: chăm chút sạch sẽ vừa đủ để người đối diện thấy ấm áp, không cần gồng lên phô bày hào nhoáng bên ngoài.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Luận Ngữ · Bát Dật 第三, zh.wikisource.org). Chỉ dùng để tự quán sát sự giản dị chân thành, tiết chế cảm xúc, buông việc đã qua và hòa nhịp thanh âm — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Giản dị khác với cẩu thả; giữ sạch sẽ gọn gàng vẫn thể hiện sự tôn trọng người gặp.",
+      "author_context": {
+        "era_vi": "Xuân Thu (thế kỷ VI–V TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Bát Dật 第三 · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Lễ nghi lấy giản dị và lòng thành làm gốc; nét vẽ đẹp phải đi sau nền trắng sạch; vui không buông thả, buồn không gục ngã; việc đã qua không day dứt mãi.",
+        "polemical_target_vi": "Sự xa hoa phô trương bên ngoài mà thiếu lòng thành bên trong, và thái độ tự mãn không chịu hỏi kỹ trước khi phán đoán."
+      }
+    },
+    {
+      "slug": "bd-02-nen-moc-truoc-to-diem",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Nét đẹp nụ cười và ánh mắt luôn dựa trên tấm nền mộc sạch",
+      "title_zh": "三之八 · 繪事後素",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=論語/八佾第三&oldid=2200702",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "巧笑倩兮，美目盼兮，素以爲絢兮。",
+      "summary_vi": "Câu vẽ hoa sau nền trắng trong Bát Dật soi thẳng vào Khí sắc và Thần cốt: trước mọi trang điểm hay lời nói khéo, điều cốt lõi vẫn là giấc ngủ đủ, tâm tính ngay thẳng và ánh mắt sáng tự nhiên.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Luận Ngữ · Bát Dật 第三, zh.wikisource.org). Chỉ dùng để tự quán sát sự giản dị chân thành, tiết chế cảm xúc, buông việc đã qua và hòa nhịp thanh âm — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Không đánh giá ngoại hình ai theo chuẩn đẹp–xấu cứng nhắc; mỗi khuôn mặt mộc đều có nét riêng.",
+      "author_context": {
+        "era_vi": "Xuân Thu (thế kỷ VI–V TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Bát Dật 第三 · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Lễ nghi lấy giản dị và lòng thành làm gốc; nét vẽ đẹp phải đi sau nền trắng sạch; vui không buông thả, buồn không gục ngã; việc đã qua không day dứt mãi.",
+        "polemical_target_vi": "Sự xa hoa phô trương bên ngoài mà thiếu lòng thành bên trong, và thái độ tự mãn không chịu hỏi kỹ trước khi phán đoán."
+      }
+    },
+    {
+      "slug": "bd-03-khiem-ton-hoi-ky",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Bước vào việc mới hãy chịu khó hỏi kỹ từng điều thay vì đoán mò",
+      "title_zh": "三之十五 · 每事問",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=論語/八佾第三&oldid=2200702",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "子入太廟，每事問。",
+      "summary_vi": "Người giữ Tâm & Ngôn hành sáng suốt không ngại bị cho là chưa biết. Càng quan sát con người hay công việc, càng phải hỏi han cẩn thận để tránh định kiến sai.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Luận Ngữ · Bát Dật 第三, zh.wikisource.org). Chỉ dùng để tự quán sát sự giản dị chân thành, tiết chế cảm xúc, buông việc đã qua và hòa nhịp thanh âm — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Hỏi han tinh tế đúng lúc giúp tránh hiểu lầm mà không gây phiền hà cho người đối diện.",
+      "author_context": {
+        "era_vi": "Xuân Thu (thế kỷ VI–V TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Bát Dật 第三 · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Lễ nghi lấy giản dị và lòng thành làm gốc; nét vẽ đẹp phải đi sau nền trắng sạch; vui không buông thả, buồn không gục ngã; việc đã qua không day dứt mãi.",
+        "polemical_target_vi": "Sự xa hoa phô trương bên ngoài mà thiếu lòng thành bên trong, và thái độ tự mãn không chịu hỏi kỹ trước khi phán đoán."
+      }
+    },
+    {
+      "slug": "bd-04-vui-khong-qua-da",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Vui mà không buông thả, buồn mà không tự làm tổn thương mình",
+      "title_zh": "三之二十 · 樂而不淫哀而不傷",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=論語/八佾第三&oldid=2200702",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "子曰：「《關雎》，樂而不淫，哀而不傷。」",
+      "summary_vi": "Định nghĩa kinh điển về cân bằng Tình thái — đối xứng trực tiếp với Samuel Johnson (#92): mọi cảm xúc đều tự nhiên, nhưng giữ được điểm dừng chừng mực giúp nét mặt, giọng nói và sức khỏe giữ trọn sự bình an.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Luận Ngữ · Bát Dật 第三, zh.wikisource.org). Chỉ dùng để tự quán sát sự giản dị chân thành, tiết chế cảm xúc, buông việc đã qua và hòa nhịp thanh âm — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Không kìm nén cảm xúc cực đoan; chừng mực nghĩa là biết quay về nhịp thở đều khi cảm xúc dâng cao.",
+      "author_context": {
+        "era_vi": "Xuân Thu (thế kỷ VI–V TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Bát Dật 第三 · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Lễ nghi lấy giản dị và lòng thành làm gốc; nét vẽ đẹp phải đi sau nền trắng sạch; vui không buông thả, buồn không gục ngã; việc đã qua không day dứt mãi.",
+        "polemical_target_vi": "Sự xa hoa phô trương bên ngoài mà thiếu lòng thành bên trong, và thái độ tự mãn không chịu hỏi kỹ trước khi phán đoán."
+      }
+    },
+    {
+      "slug": "bd-05-buong-viec-da-qua",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Chuyện đã thành không nói mãi, việc đã qua không trách cứ nữa",
+      "title_zh": "三之二一 · 既往不咎",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=論語/八佾第三&oldid=2200702",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "成事不說，遂事不諫，既往不咎。",
+      "summary_vi": "Nhẹ lòng là nền tảng của Thần cốt thư thái: biết khép lại chuyện đã xong thay vì nhai đi nhai lại nỗi tiếc nuối giúp giữ ánh nhìn sáng cho việc ngay trước mắt.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Luận Ngữ · Bát Dật 第三, zh.wikisource.org). Chỉ dùng để tự quán sát sự giản dị chân thành, tiết chế cảm xúc, buông việc đã qua và hòa nhịp thanh âm — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Vẫn rút bài học thực tế từ sai sót cũ; chỉ buông sự trách móc lặp đi lặp lại không ích lợi.",
+      "author_context": {
+        "era_vi": "Xuân Thu (thế kỷ VI–V TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Bát Dật 第三 · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Lễ nghi lấy giản dị và lòng thành làm gốc; nét vẽ đẹp phải đi sau nền trắng sạch; vui không buông thả, buồn không gục ngã; việc đã qua không day dứt mãi.",
+        "polemical_target_vi": "Sự xa hoa phô trương bên ngoài mà thiếu lòng thành bên trong, và thái độ tự mãn không chịu hỏi kỹ trước khi phán đoán."
+      }
+    },
+    {
+      "slug": "bd-06-bon-nhip-hoa-am",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Bốn nhịp âm thanh hài hòa: tụ lại, thuần nhất, sáng rõ, nối liền",
+      "title_zh": "三之二三 · 翕如純如皦如繹如",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=論語/八佾第三&oldid=2200702",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "始作，翕如也。從之，純如也，皦如也，繹如也。以成。",
+      "summary_vi": "Câu kết cặp thứ 46 khắc họa trọn vẹn Âm chủ liễm (音主斂): một giọng nói dễ nghe bắt đầu bằng sự tập trung nhẹ nhàng, giữ âm sắc hài hòa, phát âm rõ chữ và nối các câu êm ái không đứt gãy.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Luận Ngữ · Bát Dật 第三, zh.wikisource.org). Chỉ dùng để tự quán sát sự giản dị chân thành, tiết chế cảm xúc, buông việc đã qua và hòa nhịp thanh âm — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu kinh điển phục vụ nghiên cứu văn hóa và tự phản tư; không thay chẩn đoán y khoa.",
+      "author_context": {
+        "era_vi": "Xuân Thu (thế kỷ VI–V TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Bát Dật 第三 · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Lễ nghi lấy giản dị và lòng thành làm gốc; nét vẽ đẹp phải đi sau nền trắng sạch; vui không buông thả, buồn không gục ngã; việc đã qua không day dứt mãi.",
+        "polemical_target_vi": "Sự xa hoa phô trương bên ngoài mà thiếu lòng thành bên trong, và thái độ tự mãn không chịu hỏi kỹ trước khi phán đoán."
+      }
+    }
+  ]
+}

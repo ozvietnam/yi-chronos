@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-charles-lamb-1869-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn từ The Essays of Elia (Charles Lamb, London: E. Moxon, Son, & Co., 1869) về vẻ vui vẻ tự nguyện, ánh nhìn tin cậy, nơi ở sạch gọn, thành thật giới hạn bản thân, giọng dịu dàng và kiên nhẫn.",
+  "monographs": [
+    {
+      "slug": "cl-01-phong-thai-vui-tuoi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Vẻ tươi vui tự nguyện luôn dễ gần hơn gương mặt cau có khép kín",
+      "title_zh": "The Two Races of Men",
+      "primary_source_url": "https://archive.org/details/essayselia00lambrich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "such a cheerful, voluntary air",
+      "summary_vi": "Một phác họa ngắn ấm áp về Khí sắc và Tình thái: cùng một việc cần làm, làm bằng nét mặt vui vẻ tự nguyện khiến không khí quanh mình nhẹ nhõm hơn hẳn so với vẻ nặng nề cau có.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu văn học thế kỷ XIX phạm vi công cộng (Charles Lamb, London: E. Moxon, Son, & Co., 1869, Internet Archive). Chỉ dùng để tự quán sát nét ấm áp đời thường, giọng điệu khiêm nhường và thái độ đón nhận hiền hòa — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Khi đang mệt, cứ nghỉ ngơi ngắn thay vì ép mình cười gượng kéo dài.",
+      "author_context": {
+        "era_vi": "Anh thế kỷ XIX — ấn bản London: E. Moxon, Son, & Co., 1869 (Internet Archive)",
+        "authors_vi": "Charles Lamb (The Essays of Elia, 1869)",
+        "foundational_axioms_vi": "Sự dịu dàng và khiêm nhường trong giọng nói gắn kết con người bền hơn vẻ nghiêm lạnh; một cái nhìn thân thiện và mái ấm sạch gọn nuôi dưỡng tinh thần thường ngày.",
+        "polemical_target_vi": "Vẻ mặt lạnh nhạt khép kín, lối khoe mẽ ồn ào và việc ép mình tỏ ra rành rẽ ở những lĩnh vực vượt khả năng."
+      }
+    },
+    {
+      "slug": "cl-02-anh-nhin-tin-cay",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Gương mặt quen thuộc và ánh nhìn ấm áp đem lại sự yên tâm trong tình bạn",
+      "title_zh": "New Year's Eve",
+      "primary_source_url": "https://archive.org/details/essayselia00lambrich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "the recognisable face — the \" sweet assurance of a look \"",
+      "summary_vi": "Gặp lại nét nhân hậu của Mạnh Tử (#93): điều ta nhớ nhất ở bạn bè không phải tỷ lệ gương mặt đẹp chuẩn, mà là cảm giác bình an quen thuộc từ ánh mắt thân tình đã đi cùng nhau qua nhiều năm.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu văn học thế kỷ XIX phạm vi công cộng (Charles Lamb, London: E. Moxon, Son, & Co., 1869, Internet Archive). Chỉ dùng để tự quán sát nét ấm áp đời thường, giọng điệu khiêm nhường và thái độ đón nhận hiền hòa — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tình bạn sâu cần thời gian và hành động thật chứ không chỉ cảm xúc thoáng qua.",
+      "author_context": {
+        "era_vi": "Anh thế kỷ XIX — ấn bản London: E. Moxon, Son, & Co., 1869 (Internet Archive)",
+        "authors_vi": "Charles Lamb (The Essays of Elia, 1869)",
+        "foundational_axioms_vi": "Sự dịu dàng và khiêm nhường trong giọng nói gắn kết con người bền hơn vẻ nghiêm lạnh; một cái nhìn thân thiện và mái ấm sạch gọn nuôi dưỡng tinh thần thường ngày.",
+        "polemical_target_vi": "Vẻ mặt lạnh nhạt khép kín, lối khoe mẽ ồn ào và việc ép mình tỏ ra rành rẽ ở những lĩnh vực vượt khả năng."
+      }
+    },
+    {
+      "slug": "cl-03-khong-gian-sach-gon",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Ngọn lửa sáng và gian phòng sạch gọn nâng đỡ tâm thế an hòa",
+      "title_zh": "Mrs. Battle's Opinions on Whist",
+      "primary_source_url": "https://archive.org/details/essayselia00lambrich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "A CLEAR fire, a clean hearth, and the rigour of the game.",
+      "summary_vi": "Môi trường sống và Thần cốt nâng đỡ lẫn nhau: góc ngồi thoáng sạch, ánh sáng đủ rõ và tinh thần tập trung chơi–làm trọn vẹn giúp nét mặt tỉnh táo và ít mệt mỏi.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu văn học thế kỷ XIX phạm vi công cộng (Charles Lamb, London: E. Moxon, Son, & Co., 1869, Internet Archive). Chỉ dùng để tự quán sát nét ấm áp đời thường, giọng điệu khiêm nhường và thái độ đón nhận hiền hòa — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Giữ gọn gàng vừa sức để thấy thoải mái, không biến nó thành áp lực cầu toàn.",
+      "author_context": {
+        "era_vi": "Anh thế kỷ XIX — ấn bản London: E. Moxon, Son, & Co., 1869 (Internet Archive)",
+        "authors_vi": "Charles Lamb (The Essays of Elia, 1869)",
+        "foundational_axioms_vi": "Sự dịu dàng và khiêm nhường trong giọng nói gắn kết con người bền hơn vẻ nghiêm lạnh; một cái nhìn thân thiện và mái ấm sạch gọn nuôi dưỡng tinh thần thường ngày.",
+        "polemical_target_vi": "Vẻ mặt lạnh nhạt khép kín, lối khoe mẽ ồn ào và việc ép mình tỏ ra rành rẽ ở những lĩnh vực vượt khả năng."
+      }
+    },
+    {
+      "slug": "cl-04-that-tha-nhan-gioi-han",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Thật thà thừa nhận giới hạn bản thân tạo thiện cảm bền lâu",
+      "title_zh": "A Chapter on Ears",
+      "primary_source_url": "https://archive.org/details/essayselia00lambrich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "I HAVE no ear. — Mistake me not, reader",
+      "summary_vi": "Cách tự giới thiệu hóm hỉnh mà đáng học của Tâm & Ngôn hành: Charles Lamb vui vẻ nhận mình không có năng khiếu âm nhạc thay vì làm bộ sành sỏi — sự thành thật nhẹ nhàng luôn giải phóng cả người nói lẫn người nghe.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu văn học thế kỷ XIX phạm vi công cộng (Charles Lamb, London: E. Moxon, Son, & Co., 1869, Internet Archive). Chỉ dùng để tự quán sát nét ấm áp đời thường, giọng điệu khiêm nhường và thái độ đón nhận hiền hòa — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Biết điểm yếu của mình để học thêm hoặc phối hợp với người giỏi đúng việc.",
+      "author_context": {
+        "era_vi": "Anh thế kỷ XIX — ấn bản London: E. Moxon, Son, & Co., 1869 (Internet Archive)",
+        "authors_vi": "Charles Lamb (The Essays of Elia, 1869)",
+        "foundational_axioms_vi": "Sự dịu dàng và khiêm nhường trong giọng nói gắn kết con người bền hơn vẻ nghiêm lạnh; một cái nhìn thân thiện và mái ấm sạch gọn nuôi dưỡng tinh thần thường ngày.",
+        "polemical_target_vi": "Vẻ mặt lạnh nhạt khép kín, lối khoe mẽ ồn ào và việc ép mình tỏ ra rành rẽ ở những lĩnh vực vượt khả năng."
+      }
+    },
+    {
+      "slug": "cl-05-giong-dieu-diu-dang",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Giọng nói đầy dịu dàng và sự khiêm nhường biết tiết chế",
+      "title_zh": "A Quakers' Meeting",
+      "primary_source_url": "https://archive.org/details/essayselia00lambrich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "full of tenderness, and a restraining modesty.",
+      "summary_vi": "Hình ảnh tuyệt đẹp của Âm chủ liễm (音主斂): không cần âm lượng lớn hay nhấn nhá ồn ào, giọng nói dịu nhẹ và khiêm tốn lại chạm sâu vào lòng người nghe hơn cả.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu văn học thế kỷ XIX phạm vi công cộng (Charles Lamb, London: E. Moxon, Son, & Co., 1869, Internet Archive). Chỉ dùng để tự quán sát nét ấm áp đời thường, giọng điệu khiêm nhường và thái độ đón nhận hiền hòa — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tôn trọng cả giọng nói trầm lẫn thanh sáng tự nhiên của mỗi cá nhân.",
+      "author_context": {
+        "era_vi": "Anh thế kỷ XIX — ấn bản London: E. Moxon, Son, & Co., 1869 (Internet Archive)",
+        "authors_vi": "Charles Lamb (The Essays of Elia, 1869)",
+        "foundational_axioms_vi": "Sự dịu dàng và khiêm nhường trong giọng nói gắn kết con người bền hơn vẻ nghiêm lạnh; một cái nhìn thân thiện và mái ấm sạch gọn nuôi dưỡng tinh thần thường ngày.",
+        "polemical_target_vi": "Vẻ mặt lạnh nhạt khép kín, lối khoe mẽ ồn ào và việc ép mình tỏ ra rành rẽ ở những lĩnh vực vượt khả năng."
+      }
+    },
+    {
+      "slug": "cl-06-tam-tinh-kien-nhan",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Sự sáng suốt kiên nhẫn làm dịu mọi cách cư xử hằng ngày",
+      "title_zh": "Christ's Hospital Five-and-Thirty Years Ago",
+      "primary_source_url": "https://archive.org/details/essayselia00lambrich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "with that patient sagacity which tempered all his conduct",
+      "summary_vi": "Câu kết cặp thứ 47 nối liền với bớt ham muốn thừa dưỡng tâm của Mạnh Tử (#93): trí sáng đi cùng lòng kiên nhẫn làm dịu lại mọi vội vã, giúp cuộc sống và sắc diện luôn giữ nét thư thái bền bỉ.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu văn học thế kỷ XIX phạm vi công cộng (Charles Lamb, London: E. Moxon, Son, & Co., 1869, Internet Archive). Chỉ dùng để tự quán sát nét ấm áp đời thường, giọng điệu khiêm nhường và thái độ đón nhận hiền hòa — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu văn học cổ điển phục vụ tự phản tư; không thay thế chẩn đoán y khoa hay trị liệu tâm lý.",
+      "author_context": {
+        "era_vi": "Anh thế kỷ XIX — ấn bản London: E. Moxon, Son, & Co., 1869 (Internet Archive)",
+        "authors_vi": "Charles Lamb (The Essays of Elia, 1869)",
+        "foundational_axioms_vi": "Sự dịu dàng và khiêm nhường trong giọng nói gắn kết con người bền hơn vẻ nghiêm lạnh; một cái nhìn thân thiện và mái ấm sạch gọn nuôi dưỡng tinh thần thường ngày.",
+        "polemical_target_vi": "Vẻ mặt lạnh nhạt khép kín, lối khoe mẽ ồn ào và việc ép mình tỏ ra rành rẽ ở những lĩnh vực vượt khả năng."
+      }
+    }
+  ]
+}

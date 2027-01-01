@@ -5,9 +5,15 @@ from datetime import datetime
 from html import escape
 from typing import Any
 
+from .public_clean import (
+    format_relationship_type_vi,
+    sanitize_than_so_obj,
+    sanitize_than_so_text,
+)
+
 
 def _e(text: Any) -> str:
-    return escape(str(text or ""), quote=True)
+    return escape(sanitize_than_so_text(str(text or "")), quote=True)
 
 
 def _css() -> str:
@@ -35,6 +41,7 @@ def _css() -> str:
 
 
 def chart_to_html(chart: dict) -> str:
+    chart = sanitize_than_so_obj(chart)
     core = chart.get("core") or {}
     ext = chart.get("extended") or {}
     cy = chart.get("cycles") or {}
@@ -86,9 +93,9 @@ def chart_to_html(chart: dict) -> str:
             for p in (expr_audit.get("decoz_per_part") or {}).get("parts") or []
         )
         expr_html = (
-            f"<h2>Kiểm chứng Expression</h2><p class='disc'>{_e(expr_audit.get('note'))}</p>"
-            f"<p>Decoz: <strong>{_e((expr_audit.get('decoz_per_part') or {}).get('value'))}</strong> · "
-            f"Flat: {_e((expr_audit.get('flat_full_name_shortcut') or {}).get('value'))}</p>"
+            f"<h2>Kiểm chứng Sứ Mệnh</h2><p class='disc'>{_e(expr_audit.get('note'))}</p>"
+            f"<p>Cộng từng phần: <strong>{_e((expr_audit.get('decoz_per_part') or {}).get('value'))}</strong> · "
+            f"Rút gọn phẳng: {_e((expr_audit.get('flat_full_name_shortcut') or {}).get('value'))}</p>"
             f"<ul>{parts}</ul>"
         )
 
@@ -119,14 +126,15 @@ def chart_to_html(chart: dict) -> str:
     <table><thead><tr><th>Ngày</th><th>Năm/Tháng/Ngày CN</th></tr></thead><tbody>{day_rows}</tbody></table>
     <h2>VII. Kiểm chứng Đường Đời</h2>
     <p class="disc">{_e(audit.get('note'))}</p>
-    <p>Decoz A: <strong>{_e((audit.get('decoz_method_a') or {}).get('value'))}</strong></p>
+    <p>Cách chuẩn A: <strong>{_e((audit.get('decoz_method_a') or {}).get('value'))}</strong></p>
     {expr_html}
-    <p class="footer">YI-CHRONOS · Decoz Method A · schema {_e(chart.get('schema_version'))} ·
+    <p class="footer">Thần Số Học Pythagoras · cách tính chuẩn ·
     {_e(datetime.now().strftime('%Y-%m-%d %H:%M'))}</p>
     </body></html>"""
 
 
 def compatibility_to_html(report: dict) -> str:
+    report = sanitize_than_so_obj(report)
     a = report.get("person_a") or {}
     b = report.get("person_b") or {}
     overall = report.get("overall") or {}
@@ -147,7 +155,7 @@ def compatibility_to_html(report: dict) -> str:
     <h1>Báo cáo tương hợp Thần Số Pythagoras</h1>
     <p class="sub">{_e(a.get('name'))} × {_e(b.get('name'))}</p>
     <p class="sub">{_e(a.get('birth_date'))} · {_e(b.get('birth_date'))} ·
-       loại: {_e(report.get('relationship_type'))}</p>
+       loại: {_e(format_relationship_type_vi(report.get('relationship_type')))}</p>
     <div class="note">{_e(report.get('paradigm_note'))}</div>
     <p class="disc">{_e(report.get('disclaimer'))}</p>
     <div class="score">{_e(overall.get('percent'))}/100</div>
@@ -164,7 +172,7 @@ def compatibility_to_html(report: dict) -> str:
     <h2>Năm cá nhân</h2>
     <p>{_e((report.get('personal_year') or {}).get('read'))}</p>
     <p><strong>Việc nhỏ:</strong> {_e((report.get('personal_year') or {}).get('improve'))}</p>
-    <p class="footer">YI-CHRONOS · tương hợp Pythagoras ·
+    <p class="footer">Tương hợp Thần Số Học Pythagoras ·
     {_e(datetime.now().strftime('%Y-%m-%d %H:%M'))}</p>
     </body></html>"""
 

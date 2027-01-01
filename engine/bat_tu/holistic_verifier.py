@@ -1,0 +1,409 @@
+"""Khung kiểm chứng toàn cục Bát Tự chống Đoạn kiến (`decisions/0052`).
+
+Ba lớp kiểm định tất định (0-LLM, `PUBLIC-DOMAIN`: *Trích Thiên Tủy*, *Tam Mệnh Thông Hội*):
+1. **Giờ Mặt Trời thật (`gio_mat_troi_that`)**: hiệu chỉnh kinh độ địa phương & phương trình thời gian
+   (Spencer 1971) so với kinh tuyến chuẩn UTC+7 (105°E), phát hiện ca lệch qua ranh giờ lẻ 2 tiếng.
+2. **Chỉ số Thanh–Trọc toàn cục (`thanh_troc`)**: xét trọn 4 trụ + Tàng Can (`TANG_CAN_DO`) +
+   toàn bộ cặp Lục Xung / Lục Hợp + phân bố 5 hành (tuyệt đối không kết luận từ 1 chữ lẻ).
+3. **Tách phổ tài năng (`pho_tai_nang`)**: gom 5 nhóm khí chất đời thường có tổng tỷ trọng = 100%,
+   đưa thuật ngữ Hán–Việt xuống Tầng 3; không chấm điểm tốt–xấu hay đoán vận (`ADR-0037`).
+"""
+from __future__ import annotations
+
+import math
+from datetime import datetime, timedelta
+from itertools import combinations
+from typing import Any
+
+from .constants import EARTHLY_BRANCHES, ELEMENT_CONTROLS, ELEMENT_GENERATES, FIVE_ELEMENTS, STEM_ELEMENT
+from .do_vuong import TANG_CAN_DO
+from .luu_nien import LUC_HOP, LUC_XUNG
+from .thap_than import thap_than_of
+
+CAC_TRU = ("year", "month", "day", "hour")
+TEN_TRU_VI = {"year": "năm", "month": "tháng", "day": "ngày", "hour": "giờ"}
+
+_TALENT_GROUPS: tuple[dict[str, Any], ...] = (
+    {
+        "key": "tu_chu",
+        "label_vi": "Tự chủ & bám trụ",
+        "desc_vi": "Xu hướng tự quyết, giữ nhịp riêng và chủ động gánh việc.",
+        "classical_terms": ("Tỷ Kiên", "Kiếp Tài"),
+    },
+    {
+        "key": "bieu_dat",
+        "label_vi": "Biểu đạt & sáng tạo",
+        "desc_vi": "Xu hướng tạo ra ý tưởng, diễn đạt rõ ràng và thích làm ra thành phẩm cụ thể.",
+        "classical_terms": ("Thực Thần", "Thương Quan"),
+    },
+    {
+        "key": "nguon_luc",
+        "label_vi": "Tổ chức & nguồn lực",
+        "desc_vi": "Xu hướng chú ý tính thực tế, sắp xếp nguồn lực và cân đối hiệu quả.",
+        "classical_terms": ("Chính Tài", "Thiên Tài"),
+    },
+    {
+        "key": "ky_luat",
+        "label_vi": "Kỷ luật & điều phối",
+        "desc_vi": "Xu hướng bám nguyên tắc, rõ trách nhiệm và chịu được áp lực mục tiêu.",
+        "classical_terms": ("Chính Quan", "Thất Sát"),
+    },
+    {
+        "key": "hoc_hoi",
+        "label_vi": "Học hỏi & nền tảng",
+        "desc_vi": "Xu hướng nghiền ngẫm, tích lũy kiến thức và giữ chỗ dựa tinh thần ổn định.",
+        "classical_terms": ("Chính Ấn", "Thiên Ấn"),
+    },
+)
+
+_TERM_TO_GROUP: dict[str, str] = {
+    term: group["key"]
+    for group in _TALENT_GROUPS
+    for term in group["classical_terms"]
+}
+
+_ELEMENT_VI: dict[str, str] = {
+    "mộc": "Mộc (tăng trưởng, linh hoạt)",
+    "hỏa": "Hỏa (nhiệt huyết, lan tỏa)",
+    "thổ": "Thổ (ổn định, bao bọc)",
+    "kim": "Kim (sắc gọn, quy củ)",
+    "thủy": "Thủy (lắng sâu, thích ứng)",
+}
+
+_ANTI_DOAN_KIEN_NOTE = (
+    "Đây là khung đọc cấu trúc toàn cục của 4 trụ theo cổ thư phạm vi công cộng "
+    "(Trích Thiên Tủy, Tam Mệnh Thông Hội) — không dựa vào một chữ lẻ và không phải lời đoán định mệnh."
+)
+
+
+def _require_finite(value: float, name: str, *, lo: float | None = None, hi: float | None = None) -> float:
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise ValueError(f"{name} phải là số hữu hạn hợp lệ: {value!r}")
+    try:
+        num = float(value)
+    except OverflowError as exc:
+        raise ValueError(f"{name} phải là số hữu hạn hợp lệ: {value!r}") from exc
+    if not math.isfinite(num):
+        raise ValueError(f"{name} phải là số hữu hạn hợp lệ: {value!r}")
+    if lo is not None and num < lo:
+        raise ValueError(f"{name} phải >= {lo}: {value!r}")
+    if hi is not None and num > hi:
+        raise ValueError(f"{name} phải <= {hi}: {value!r}")
+    return num
+
+
+def _hour_branch_of(dt: datetime) -> str:
+    """Quy giờ [0..23] sang chi giờ (23:00–00:59 là Tý)."""
+    idx = ((dt.hour + 1) // 2) % 12
+    return EARTHLY_BRANCHES[idx]
+
+
+def _extract_stem_branch(pillar: Any) -> tuple[str, str]:
+    if isinstance(pillar, dict):
+        stem = str(pillar.get("stem", "")).strip()
+        branch = str(pillar.get("branch", "")).strip()
+    else:
+        stem = str(getattr(pillar, "stem", "")).strip()
+        branch = str(getattr(pillar, "branch", "")).strip()
+    if stem not in STEM_ELEMENT or branch not in TANG_CAN_DO:
+        raise ValueError(f"Trụ không hợp lệ (can={stem!r}, chi={branch!r}).")
+    return stem, branch
+
+
+def _normalize_pillars(pillars: dict[str, Any]) -> dict[str, tuple[str, str]]:
+    if not isinstance(pillars, dict):
+        raise ValueError("pillars phải là dict gồm đủ 4 khóa: year, month, day, hour.")
+    out: dict[str, tuple[str, str]] = {}
+    for pos in CAC_TRU:
+        if pos not in pillars:
+            raise ValueError(f"Thiếu trụ {pos!r} khi kiểm chứng toàn cục.")
+        out[pos] = _extract_stem_branch(pillars[pos])
+    return out
+
+
+def compute_true_solar_time(
+    birth_datetime_local: str | datetime,
+    *,
+    lon_deg: float = 105.85,
+    std_meridian_deg: float = 105.0,
+) -> dict[str, Any]:
+    """Hiệu chỉnh giờ đồng hồ sang Giờ Mặt Trời thật (Spencer 1971 + kinh độ địa phương)."""
+    lon = _require_finite(lon_deg, "lon_deg", lo=-180.0, hi=180.0)
+    meridian = _require_finite(std_meridian_deg, "std_meridian_deg", lo=-180.0, hi=180.0)
+    if isinstance(birth_datetime_local, datetime):
+        dt = birth_datetime_local.replace(tzinfo=None)
+    else:
+        raw = str(birth_datetime_local or "").strip().replace(" ", "T")
+        try:
+            dt = datetime.fromisoformat(raw).replace(tzinfo=None)
+        except ValueError as exc:
+            raise ValueError(f"Ngày giờ sinh không hợp lệ: {birth_datetime_local!r}") from exc
+
+    doy = dt.timetuple().tm_yday
+    # Spencer (1971) approximation of Equation of Time in minutes
+    b = 2.0 * math.pi * (doy - 1) / 365.0
+    eot_min = 229.18 * (
+        0.000075
+        + 0.001868 * math.cos(b)
+        - 0.032077 * math.sin(b)
+        - 0.014615 * math.cos(2.0 * b)
+        - 0.040849 * math.sin(2.0 * b)
+    )
+    lon_offset_min = (lon - meridian) * 4.0
+    total_offset_min = lon_offset_min + eot_min
+    solar_dt = dt + timedelta(minutes=total_offset_min)
+
+    clock_branch = _hour_branch_of(dt)
+    solar_branch = _hour_branch_of(solar_dt)
+    shifted = clock_branch != solar_branch
+    # Khoảng cách tới ranh giờ lẻ gần nhất (01:00, 03:00, ..., 23:00) tính theo phút
+    mins_in_slot = ((dt.hour * 60 + dt.minute) + 60) % 120
+    dist_to_boundary = min(mins_in_slot, 120 - mins_in_slot)
+
+    if shifted:
+        summary_vi = (
+            f"Giờ Mặt Trời thật ({solar_dt:%H:%M}) lệch {total_offset_min:+.1f} phút nên chuyển khung giờ sinh "
+            f"từ {clock_branch} sang {solar_branch} — nên đối chiếu cả hai khung khi đọc kỹ."
+        )
+    elif dist_to_boundary <= 15:
+        summary_vi = (
+            f"Giờ sinh sát ranh chuyển khung (chỉ cách ranh {dist_to_boundary} phút; lệch mặt trời "
+            f"{total_offset_min:+.1f} phút) — nên thận trọng nếu nhớ giờ ước chừng."
+        )
+    else:
+        summary_vi = (
+            f"Giờ Mặt Trời thật ({solar_dt:%H:%M}, lệch {total_offset_min:+.1f} phút) "
+            f"giữ nguyên khung giờ {clock_branch}."
+        )
+
+    return {
+        "clock_datetime": dt.strftime("%Y-%m-%dT%H:%M"),
+        "solar_datetime": solar_dt.strftime("%Y-%m-%dT%H:%M"),
+        "lon_deg": round(lon, 4),
+        "std_meridian_deg": round(meridian, 4),
+        "longitude_offset_min": round(lon_offset_min, 2),
+        "equation_of_time_min": round(eot_min, 2),
+        "total_offset_min": round(total_offset_min, 2),
+        "clock_hour_branch": clock_branch,
+        "solar_hour_branch": solar_branch,
+        "shifted_hour_branch": shifted,
+        "minutes_to_nearest_boundary": dist_to_boundary,
+        "boundary_risk": shifted or dist_to_boundary <= 15,
+        "summary_vi": summary_vi,
+    }
+
+
+def _weighted_element_and_talent(norm_pillars: dict[str, tuple[str, str]]) -> tuple[dict[str, float], dict[str, float]]:
+    """Tổng trọng số 5 hành (4 can + 4 chi tàng can) và 5 nhóm tài năng (3 can ngoài nhật chủ + 4 chi tàng can)."""
+    day_stem, _ = norm_pillars["day"]
+    el_weights: dict[str, float] = {el: 0.0 for el in FIVE_ELEMENTS}
+    group_weights: dict[str, float] = {g["key"]: 0.0 for g in _TALENT_GROUPS}
+
+    for pos in CAC_TRU:
+        stem, branch = norm_pillars[pos]
+        el_weights[STEM_ELEMENT[stem]] += 36.0
+        if pos != "day":
+            group_weights[_TERM_TO_GROUP[thap_than_of(day_stem, stem)]] += 36.0
+        for hidden_stem, deg in TANG_CAN_DO[branch]:
+            el_weights[STEM_ELEMENT[hidden_stem]] += float(deg)
+            group_weights[_TERM_TO_GROUP[thap_than_of(day_stem, hidden_stem)]] += float(deg)
+
+    return el_weights, group_weights
+
+
+def compute_thanh_troc(
+    pillars: dict[str, Any],
+    *,
+    do_vuong_info: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Đánh giá độ mạch lạc toàn cục (Thanh / Hỗn / Trọc) từ đủ 4 trụ, Tàng Can & xung–hợp."""
+    norm = _normalize_pillars(pillars)
+    el_weights, _ = _weighted_element_and_talent(norm)
+    total_w = sum(el_weights.values()) or 1.0
+    shares = {el: el_weights[el] / total_w for el in FIVE_ELEMENTS}
+
+    day_stem, _ = norm["day"]
+    day_el = STEM_ELEMENT[day_stem]
+    # Kiểm độ mạch lạc dòng sinh liên hoàn và độ cân bằng tỷ trọng 5 hành
+    present_count = sum(1 for v in shares.values() if v >= 0.08)
+    max_share = max(shares.values())
+
+    clash_pairs: list[tuple[str, str, str, str]] = []
+    comb_pairs: list[tuple[str, str, str, str, str]] = []
+    for p1, p2 in combinations(CAC_TRU, 2):
+        b1, b2 = norm[p1][1], norm[p2][1]
+        pair = frozenset((b1, b2))
+        if pair in LUC_XUNG:
+            clash_pairs.append((p1, p2, b1, b2))
+        if pair in LUC_HOP:
+            comb_pairs.append((p1, p2, b1, b2, LUC_HOP[pair]))
+
+    # Điểm Thanh toàn cục (0..100, thuần quy chiếu cấu trúc — KHÔNG xếp hạng giá trị con người)
+    score = 62.0
+    score += (present_count - 3) * 6.0
+    if max_share > 0.45:
+        score -= (max_share - 0.45) * 80.0
+    elif max_share <= 0.34:
+        score += 8.0
+    # Xung đơn lẻ có thể mở đường; nhiều xung chồng chéo hoặc xung lẫn hợp dễ tạo thế đan xen
+    if len(clash_pairs) == 0:
+        score += 8.0
+    elif len(clash_pairs) == 1:
+        score -= 4.0
+    else:
+        score -= 10.0 * (len(clash_pairs) - 1) + 4.0
+    if clash_pairs and comb_pairs:
+        score -= 6.0
+    # Có hành nuôi dưỡng và hành đầu ra cân đối giúp khí lưu thông
+    gen_el = next((e for e, child in ELEMENT_GENERATES.items() if child == day_el), None)
+    out_el = ELEMENT_GENERATES[day_el]
+    ctrl_el = ELEMENT_CONTROLS[day_el]
+    if gen_el and shares[gen_el] >= 0.08 and shares[out_el] >= 0.08:
+        score += 8.0
+    if shares[ctrl_el] >= 0.08:
+        score += 3.0
+
+    # Cho phép tham chiếu thêm tỷ lệ phe mình từ do_vuong nếu caller truyền vào
+    phe_minh_pct = None
+    if isinstance(do_vuong_info, dict) and isinstance(do_vuong_info.get("ty_le_phe_minh"), (int, float)):
+        raw_pm = do_vuong_info["ty_le_phe_minh"]
+        if not isinstance(raw_pm, bool) and math.isfinite(float(raw_pm)):
+            phe_minh_pct = round(float(raw_pm), 1)
+            if 35.0 <= phe_minh_pct <= 60.0:
+                score += 6.0
+            elif phe_minh_pct < 20.0 or phe_minh_pct > 75.0:
+                score -= 6.0
+
+    score = round(max(0.0, min(100.0, score)), 1)
+    if score >= 68.0:
+        level = "thanh"
+        label_vi = "Mạch rõ, cân đối (Thanh)"
+    elif score >= 45.0:
+        level = "hon"
+        label_vi = "Đan xen, cần điều tiết (Hỗn)"
+    else:
+        level = "troc"
+        label_vi = "Nhiều lực đối chọi, cần thông khí (Trọc)"
+
+    signals_vi: list[str] = [
+        f"Phân bố đủ ý {present_count}/5 hành (hành trội nhất chiếm {max_share * 100:.1f}% tổng trọng số 4 trụ và tàng can)."
+    ]
+    if clash_pairs:
+        desc = ", ".join(f"{TEN_TRU_VI[a]}–{TEN_TRU_VI[b]}" for a, b, _, _ in clash_pairs)
+        signals_vi.append(f"Có {len(clash_pairs)} cặp lực kéo đối nghịch giữa các trụ ({desc}).")
+    else:
+        signals_vi.append("Không có cặp đối nghịch trực tiếp giữa 4 địa chi gốc.")
+    if comb_pairs:
+        desc = ", ".join(f"{TEN_TRU_VI[a]}–{TEN_TRU_VI[b]}" for a, b, _, _, _ in comb_pairs)
+        signals_vi.append(f"Có {len(comb_pairs)} cặp gắn kết hỗ trợ giữa các trụ ({desc}).")
+    if phe_minh_pct is not None:
+        signals_vi.append(f"Lực tự thân toàn cục ở mức {phe_minh_pct:.1f}%.")
+
+    classical_notes = [
+        f"Lục Xung: {b1}–{b2} ({TEN_TRU_VI[a]}/{TEN_TRU_VI[b]})" for a, b, b1, b2 in clash_pairs
+    ] + [
+        f"Lục Hợp: {b1}–{b2} → {el} ({TEN_TRU_VI[a]}/{TEN_TRU_VI[b]})" for a, b, b1, b2, el in comb_pairs
+    ]
+
+    return {
+        "level": level,
+        "score": score,
+        "label_vi": label_vi,
+        "present_elements": present_count,
+        "dominant_element_share_pct": round(max_share * 100.0, 1),
+        "clash_count": len(clash_pairs),
+        "combination_count": len(comb_pairs),
+        "phe_minh_pct": phe_minh_pct,
+        "element_shares_pct": {el: round(shares[el] * 100.0, 1) for el in FIVE_ELEMENTS},
+        "element_labels_vi": {el: _ELEMENT_VI[el] for el in FIVE_ELEMENTS},
+        "signals_vi": signals_vi,
+        "classical_terms_tier3": classical_notes,
+        "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+        "anti_doan_kien_note": _ANTI_DOAN_KIEN_NOTE,
+    }
+
+
+def separate_talent_spectrum(pillars: dict[str, Any]) -> dict[str, Any]:
+    """Tách phổ 5 nhóm tài năng/khí chất đời thường (tổng = 100%), đưa thuật ngữ xuống Tầng 3."""
+    norm = _normalize_pillars(pillars)
+    _, raw_groups = _weighted_element_and_talent(norm)
+    total = sum(raw_groups.values()) or 1.0
+
+    # Chia phần trăm làm tròn 1 chữ số và hiệu chỉnh nhóm lớn nhất để tổng luôn đúng 100.0%
+    items: list[dict[str, Any]] = []
+    pcts: list[float] = []
+    for g in _TALENT_GROUPS:
+        pct = round((raw_groups[g["key"]] / total) * 100.0, 1)
+        pcts.append(pct)
+        items.append({
+            "key": g["key"],
+            "label_vi": g["label_vi"],
+            "desc_vi": g["desc_vi"],
+            "share_pct": pct,
+            "classical_terms": list(g["classical_terms"]),
+        })
+    if items:
+        diff = round(100.0 - sum(pcts), 1)
+        top_idx = max(range(len(items)), key=lambda i: items[i]["share_pct"])
+        items[top_idx]["share_pct"] = round(items[top_idx]["share_pct"] + diff, 1)
+
+    ranked = sorted(items, key=lambda x: (-x["share_pct"], x["key"]))
+    return {
+        "axes": items,
+        "primary_style_vi": ranked[0]["label_vi"],
+        "secondary_style_vi": ranked[1]["label_vi"],
+        "sum_pct": round(sum(x["share_pct"] for x in items), 1),
+        "note_vi": (
+            "Phổ này chỉ mô tả xu hướng cách tiếp cận công việc và đời sống từ đủ 4 trụ + tàng can; "
+            "nhóm thấp không phải khiếm khuyết và không chấm điểm hơn–kém."
+        ),
+        "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+    }
+
+
+def verify_holistic_bat_tu(
+    pillars: dict[str, Any],
+    *,
+    birth_datetime_local: str | datetime | None = None,
+    lon_deg: float = 105.85,
+    std_meridian_deg: float = 105.0,
+    do_vuong_info: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Chạy trọn 3 lớp kiểm chứng toàn cục chống Đoạn kiến (`decisions/0052`)."""
+    solar = (
+        compute_true_solar_time(birth_datetime_local, lon_deg=lon_deg, std_meridian_deg=std_meridian_deg)
+        if birth_datetime_local is not None
+        else None
+    )
+    thanh_troc = compute_thanh_troc(pillars, do_vuong_info=do_vuong_info)
+    talent = separate_talent_spectrum(pillars)
+
+    tier1_headline = (
+        f"Bức tranh tổng thể: {thanh_troc['label_vi'].split(' (')[0]} · "
+        f"nét nổi bật: {talent['primary_style_vi']} & {talent['secondary_style_vi']}."
+    )
+    tier1_lines = [tier1_headline, *thanh_troc["signals_vi"]]
+    if solar is not None:
+        tier1_lines.append(solar["summary_vi"])
+
+    return {
+        "schema_version": "holistic_verifier_v1",
+        "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+        "anti_doan_kien_note": _ANTI_DOAN_KIEN_NOTE,
+        "tier1_plain_vi": {
+            "headline": tier1_headline,
+            "lines": tier1_lines,
+            "talent_axes": [
+                {"key": ax["key"], "label_vi": ax["label_vi"], "desc_vi": ax["desc_vi"], "share_pct": ax["share_pct"]}
+                for ax in talent["axes"]
+            ],
+        },
+        "tier3_classical": {
+            "sources": ["Trích Thiên Tủy (phạm vi công cộng)", "Tam Mệnh Thông Hội (phạm vi công cộng)"],
+            "thanh_troc_notes": thanh_troc["classical_terms_tier3"],
+            "talent_term_map": {ax["label_vi"]: ax["classical_terms"] for ax in talent["axes"]},
+        },
+        "gio_mat_troi_that": solar,
+        "thanh_troc": thanh_troc,
+        "pho_tai_nang": talent,
+    }

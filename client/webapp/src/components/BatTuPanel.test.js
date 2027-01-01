@@ -814,4 +814,34 @@ describe("BatTuPanel: năm mục đời sống", () => {
       globalThis.fetch = prevFetch;
     }
   });
+
+  it("hiện thẻ Tầng 1 đời thường (ADR-0052) với phổ 5 trục tổng đúng 100%, nhãn dễ hiểu đứng trước và ngăn kéo Tầng 3", () => {
+    const card = host.querySelector('[data-test="battu-plain-vi-card"]');
+    expect(card).not.toBeNull();
+    expect(card.textContent).toContain("Đọc nhanh · lời đời thường");
+    expect(card.textContent).toContain("Nền khí chất chính: Kỷ");
+    expect(card.textContent).toContain("Hành giúp cân bằng");
+    expect(card.textContent).toContain("Hành hỗ trợ thêm");
+    expect(card.textContent).toContain("Hành dễ quá tải");
+
+    const pcts = [...host.querySelectorAll('[data-test="battu-plain-spectrum"] .bt-axis-pct')]
+      .map((el) => Number.parseInt(el.textContent.replace("%", ""), 10));
+    expect(pcts).toHaveLength(5);
+    expect(pcts.reduce((s, n) => s + n, 0)).toBe(100);
+
+    // Nhãn đời thường đứng trước thuật ngữ Hán–Việt trên thẻ trụ
+    const firstPillarPlain = host.querySelector(".pillar-thapthan .tt-plain");
+    expect(firstPillarPlain?.textContent?.trim()).toBeTruthy();
+
+    // Ngăn kéo Tầng 3 mặc định đóng, chứa danh mục Hán–Việt thực tế trên lá
+    const drawer = host.querySelector('[data-test="battu-classical-drawer"]');
+    expect(drawer).not.toBeNull();
+    expect(drawer.hasAttribute("open")).toBe(false);
+    expect(drawer.textContent).toContain("Tầng 3 · Đối chiếu thuật ngữ Hán–Việt");
+    expect(drawer.querySelectorAll(".bt-glossary-btn").length).toBeGreaterThan(0);
+
+    // Tiêu đề Dụng thần đảo sang đời thường
+    expect(host.textContent).toContain("Hành giúp cân bằng");
+    expect(canhBao, canhBao.join("\n")).toEqual([]);
+  });
 });

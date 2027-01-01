@@ -53,7 +53,7 @@ const age = computed(() => (birthYear.value ? nowYear - Number(birthYear.value) 
 const doNamUrl = computed(() => {
   const bd = activePerson.value?.birth_datetime_local;
   if (!bd) return null;
-  const g = activePerson.value?.gender || "nam";
+  const g = _normalizeGender(activePerson.value?.gender);
   return `/api/hoang-cuc/do-nam.svg?birth=${encodeURIComponent(bd)}&gender=${encodeURIComponent(g)}&year=${year.value}&timezone=${encodeURIComponent(muiCua(bd))}`;
 });
 const loadingViTri = ref(false);

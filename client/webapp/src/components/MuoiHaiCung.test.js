@@ -6,8 +6,16 @@ const cau = (i, them = {}) => ({
   loi: `Lời thường số ${i}.`, nguyen_van: `Nguyên văn ${i}`, nguon: [`Trung Châu, trang ${i}`], sao: 'Thiên Tướng',
   rieng: false, chua_chac: '', nhan: '', atom_id: i, ...them,
 })
+const doiThuong = (them = {}) => ({
+  van_hanh: 'Trong mảng tính cách, bạn thực tế và giữ chữ tín.',
+  diem_cang: 'Chỗ dễ mỏi là ngại nhờ vả khi quá tải.',
+  viec_hom_nay: 'Chọn một việc nhỏ giao cho người đáng tin.',
+  khe_tinh_thuc: 'Trước khi gật đầu, dừng một nhịp thở và hỏi lại mình.',
+  ...them,
+})
 const cung = (them = {}) => ({
   cung: 'menh', ten: 'Mệnh', noi_ve: 'tính cách', sao: ['Thiên Tướng'], muon_sao: false, nhac: '', hien: 5,
+  doi_thuong: doiThuong(),
   tu_soi: 'Mình dựa vào điều gì?', cau: [1, 2, 3, 4, 5, 6, 7].map(i => cau(i)), khac: [], ...them,
 })
 
@@ -21,17 +29,44 @@ function dung(ds) {
 }
 afterEach(() => app?.unmount())
 
-describe('Mười hai cung', () => {
-  it('mở sẵn cung đầu, hiện vài câu rồi mới cho xem thêm; nguyên văn mở ra được', async () => {
-    const { el } = dung([cung(), cung({ cung: 'phu_the', ten: 'Phu Thê' })])
+describe('Mười hai cung (3 tầng đời thường — decisions/0052)', () => {
+  it('mở sẵn cung đầu ở Tầng 1 đời thường; Tầng 2 và Tầng 3 mặc định đóng', async () => {
+    const { el } = dung([cung({
+      dong_dang: [{ y: 'ngay thẳng', phai: ['Trung Châu', 'Hàm Số'], trich: [], khac: null }],
+    }), cung({ cung: 'phu_the', ten: 'Phu Thê' })])
     const [mot, hai] = el.querySelectorAll('.mhc-cung')
     expect(mot.open).toBe(true)
     expect(hai.open).toBe(false)
-    expect(mot.querySelectorAll('li')).toHaveLength(5)
-    expect(mot.textContent).toContain('Nguyên văn 1')
+
+    // Tầng 1 mở sẵn với đủ 3 ý + Khe tỉnh thức + Tự soi
+    const t1 = mot.querySelector('.mhc-t1')
+    expect(t1).not.toBeNull()
+    expect(t1.textContent).toContain('Vận hành ngoài đời')
+    expect(t1.textContent).toContain('Chỗ dễ căng hoặc dễ vấp')
+    expect(t1.textContent).toContain('Một việc nhỏ làm ngay hôm nay')
+    expect(t1.textContent).toContain('Khe tỉnh thức:')
+
+    // Tầng 2 & Tầng 3 mặc định đóng
+    const t2 = mot.querySelector('.mhc-t2')
+    const t3 = mot.querySelector('.mhc-t3')
+    expect(t2.open).toBe(false)
+    expect(t3.open).toBe(false)
+    expect(t3.querySelector('summary').textContent).toContain('Xem nguyên văn sách cổ')
+
+    // Mở Tầng 3 vẫn xem đủ câu, nguyên văn & nút Xem thêm
+    t3.open = true
+    await nextTick()
+    expect(t3.querySelectorAll('li')).toHaveLength(5)
+    expect(t3.textContent).toContain('Nguyên văn 1')
     mot.querySelector('.mhc-them').click()
     await nextTick()
-    expect(mot.querySelectorAll('li')).toHaveLength(7)
+    expect(t3.querySelectorAll('li')).toHaveLength(7)
+  })
+
+  it('vẫn hiển thị gọn khi API cũ chưa có doi_thuong', () => {
+    const { el } = dung([cung({ doi_thuong: null })])
+    expect(el.querySelector('.mhc-t1')).toBeNull()
+    expect(el.querySelector('.mhc-than').textContent).toContain('Mở phần bên dưới')
   })
 
   it('đổi lá số thì thu gọn lại như lúc đầu', async () => {

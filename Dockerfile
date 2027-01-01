@@ -145,7 +145,7 @@ COPY \
     data/published/kinh-dich-kinh-truyen-thich-tu-v1.0.pdf \
     data/published/kinh-dich-thuyet-van-giai-tu-v1.0.pdf \
     ./embedded_data/published/
-# Nhóm PDF tường minh 2/3 (79 tệp, 0 glob)
+# Nhóm PDF tường minh 2/3 (87 tệp, 0 glob)
 COPY \
     data/published/kinh-thi-dich-truyen-bat-cung-v1.0.pdf \
     data/published/ky-mon-don-giap-dien-nghia-v1.0.pdf \
@@ -166,6 +166,7 @@ COPY \
     data/published/nhan-tuong-bang-giam-co-dien-v1.0.pdf \
     data/published/nhan-tuong-blaise-pascal-1888-v1.0.pdf \
     data/published/nhan-tuong-carpenter-1881-v1.0.pdf \
+    data/published/nhan-tuong-charles-lamb-1869-v1.0.pdf \
     data/published/nhan-tuong-charles-bell-giai-phau-1844-v1.0.pdf \
     data/published/nhan-tuong-cheiro-galton-thuc-chung-v1.0.pdf \
     data/published/nhan-tuong-cicero-1892-v1.0.pdf \
@@ -185,6 +186,7 @@ COPY \
     data/published/nhan-tuong-john-locke-1889-v1.0.pdf \
     data/published/nhan-tuong-james-sully-1902-v1.0.pdf \
     data/published/nhan-tuong-jastrow-1900-v1.0.pdf \
+    data/published/nhan-tuong-john-stuart-mill-1867-v1.0.pdf \
     data/published/nhan-tuong-la-bruyere-1885-v1.0.pdf \
     data/published/nhan-tuong-la-rochefoucauld-1896-v1.0.pdf \
     data/published/nhan-tuong-lavater-pocket-1817-v1.0.pdf \
@@ -201,6 +203,7 @@ COPY \
     data/published/nhan-tuong-lubbock-pleasures-1896-v1.0.pdf \
     data/published/nhan-tuong-luan-ngu-duong-hoa-v1.0.pdf \
     data/published/nhan-tuong-luan-ngu-hien-van-v1.0.pdf \
+    data/published/nhan-tuong-luan-ngu-bat-dat-v1.0.pdf \
     data/published/nhan-tuong-luan-ngu-cong-da-trang-v1.0.pdf \
     data/published/nhan-tuong-luan-ngu-hoc-nhi-v1.0.pdf \
     data/published/nhan-tuong-luan-ngu-huong-dang-v1.0.pdf \
@@ -210,8 +213,12 @@ COPY \
     data/published/nhan-tuong-luan-ngu-shuer-v1.0.pdf \
     data/published/nhan-tuong-luan-ngu-thai-ba-v1.0.pdf \
     data/published/nhan-tuong-luan-ngu-ve-linh-cong-v1.0.pdf \
+    data/published/nhan-tuong-luan-ngu-tu-han-v1.0.pdf \
+    data/published/nhan-tuong-luan-ngu-tu-lo-v1.0.pdf \
+    data/published/nhan-tuong-luan-ngu-ung-da-v1.0.pdf \
     data/published/nhan-tuong-luan-ngu-vi-chinh-v1.0.pdf \
     data/published/nhan-tuong-ma-y-thai-thanh-v1.0.pdf \
+    data/published/nhan-tuong-manh-tu-tan-tam-ha-v1.0.pdf \
     data/published/nhan-tuong-manh-tu-ly-lau-thuong-v1.0.pdf \
     data/published/nhan-tuong-mantegazza-1890-v1.0.pdf \
     data/published/nhan-tuong-marcus-aurelius-1876-v1.0.pdf \
@@ -224,10 +231,11 @@ COPY \
     data/published/nhan-tuong-nguyet-ba-dong-trung-ky-v1.0.pdf \
     data/published/nhan-tuong-osler-aequanimitas-1906-v1.0.pdf \
     data/published/nhan-tuong-ribot-1897-v1.0.pdf \
+    data/published/nhan-tuong-samuel-johnson-1903-v1.0.pdf \
     data/published/nhan-tuong-samuel-smiles-1872-v1.0.pdf \
     data/published/nhan-tuong-scripture-1902-v1.0.pdf \
     ./embedded_data/published/
-# Nhóm PDF tường minh 3/3 (45 tệp, 0 glob)
+# Nhóm PDF tường minh 3/3 (47 tệp, 0 glob)
 COPY \
     data/published/nhan-tuong-nhan-luan-dai-thong-phu-v1.0.pdf \
     data/published/nhan-tuong-nhan-vat-chi-v1.0.pdf \
@@ -236,7 +244,9 @@ COPY \
     data/published/nhan-tuong-quintilian-1903-v1.0.pdf \
     data/published/nhan-tuong-seneca-1889-v1.0.pdf \
     data/published/nhan-tuong-sherrington-1906-v1.0.pdf \
+    data/published/nhan-tuong-spectator-1894-v1.0.pdf \
     data/published/nhan-tuong-spinoza-ethics-1901-v1.0.pdf \
+    data/published/nhan-tuong-stevenson-1881-v1.0.pdf \
     data/published/nhan-tuong-thiet-quan-dao-hua-phu-v1.0.pdf \
     data/published/nhan-tuong-thoreau-walden-1882-v1.0.pdf \
     data/published/nhan-tuong-titchener-1896-v1.0.pdf \
