@@ -896,4 +896,47 @@ describe("BatTuPanel: năm mục đời sống", () => {
       globalThis.fetch = prevFetch;
     }
   });
+
+  it("ẩn êm khối hình tượng khi /api/bat-tu/holistic lỗi 500 và dọn sạch khi bấm reset", async () => {
+    const prevFetch = globalThis.fetch;
+    vi.stubGlobal("fetch", vi.fn(async (url) => {
+      if (String(url).endsWith("/api/bat-tu/holistic")) {
+        return {
+          ok: false,
+          status: 500,
+          headers: new Headers({ "content-type": "application/json" }),
+          json: async () => ({ detail: "boom" }),
+          text: async () => JSON.stringify({ detail: "boom" }),
+        };
+      }
+      const duong = Object.keys(DUONG).find((d) => String(url).endsWith(d));
+      const payload = duong ? DUONG[duong]() : {};
+      return {
+        ok: true,
+        status: 200,
+        headers: new Headers({ "content-type": "application/json" }),
+        json: async () => payload,
+        text: async () => JSON.stringify(payload),
+      };
+    }));
+    const { default: BatTuPanel } = await import("./BatTuPanel.vue");
+    const h = document.createElement("div");
+    document.body.appendChild(h);
+    const a = createApp(BatTuPanel);
+    a.mount(h);
+    try {
+      await cho();
+      expect(h.querySelector('[data-test="battu-plain-vi-card"]')).not.toBeNull();
+      expect(h.querySelector('[data-test="battu-holistic-imagery"]')).toBeNull();
+      // Kiểm tra race reset(): bấm Luận lại xóa sạch thẻ
+      const resetBtn = [...h.querySelectorAll("button")].find((b) => b.textContent.includes("Luận lại"));
+      resetBtn?.click();
+      await cho();
+      expect(h.querySelector('[data-test="battu-plain-vi-card"]')).toBeNull();
+    } finally {
+      a.unmount();
+      h.remove();
+      globalThis.fetch = prevFetch;
+    }
+  });
 });

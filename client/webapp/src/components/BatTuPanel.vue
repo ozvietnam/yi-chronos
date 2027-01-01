@@ -220,6 +220,8 @@ async function castAll() {
 function reset() {
   batTuData.value = null;
   haLacData.value = null;
+  holisticData.value = null;
+  holisticSeq += 1;
   luanGiaiData.value = null;
   luanGiaiError.value = "";
   luuNienData.value = null;
@@ -697,7 +699,7 @@ const doiGio1943Note = computed(() => {
             <span v-if="seasonalPair.scene_vi"> {{ seasonalPair.scene_vi }}</span>
           </p>
           <p v-if="seasonalPair?.tuong_doi_song_hien_dai" class="bt-img-modern">
-            <strong>Đối chiếu đời sống 2027:</strong> {{ seasonalPair.tuong_doi_song_hien_dai }} — {{ seasonalPair.co_che_can_bang_vi }}
+            <strong>Đối chiếu đời sống 2027:</strong> {{ seasonalPair.tuong_doi_song_hien_dai }}<template v-if="seasonalPair.co_che_can_bang_vi"> — {{ seasonalPair.co_che_can_bang_vi }}</template>
           </p>
           <p v-if="holisticData?.gio_mat_troi_that?.summary_vi" class="bt-img-solar">
             <strong>Giờ Mặt Trời thật:</strong> {{ holisticData.gio_mat_troi_that.summary_vi }}
