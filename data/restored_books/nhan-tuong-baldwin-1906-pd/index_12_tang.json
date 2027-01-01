@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-baldwin-1906-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ James Mark Baldwin · Social and Ethical Interpretations (1906 / gốc 1897) về cái tôi thói quen, hai yếu tố khí chất–môi trường và tự chủ.",
+  "monographs": [
+    {
+      "slug": "bw-01-cai-toi-cua-thoi-quen",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Cái tôi của thói quen là phần quen thuộc nhất mà ta tự bồi đắp mỗi ngày",
+      "title_zh": "Social and Ethical Interpretations · Habitual Self",
+      "primary_source_url": "https://archive.org/details/cu31924032558128",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Let us now call this the ' self of habit,' or the 'habitual self,' — terms which are common and which carry their ordinary meaning.",
+      "summary_vi": "Một khái niệm gần gũi mà giàu sức giải thích: nét mặt thư thái, giọng nói điềm đạm hay cách phản ứng khi bị góp ý đều phản chiếu 'cái tôi thói quen' — thứ mình lặp lại hàng trăm lần chứ không phải vận số xa xôi.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học phát triển phạm vi công cộng (James Mark Baldwin, Macmillan, ấn bản thứ tư tháng 11/1906, bản gốc tháng 9/1897, Internet Archive). Chỉ dùng để hiểu vai trò của 'cái tôi thói quen', tương tác giữa khí chất tự nhiên với môi trường xã hội, sự cân bằng giữa học hỏi với tự chủ và biểu hiện cơ thể thoáng qua khi ngại ngùng — không thay thế chẩn đoán y khoa hay đoán mệnh. Khuyến khích tự điều chỉnh từng thói quen nhỏ khả thi thay vì tự gán nhãn cố định.",
+      "author_context": {
+        "era_vi": "Ấn bản thứ tư New York: Macmillan, 11/1906 (bản gốc 9/1897; Internet Archive)",
+        "authors_vi": "James Mark Baldwin (1906 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Cái tôi của thói quen là phần nhân cách quen thuộc tích lũy mỗi ngày; kết quả phát triển luôn đến từ hai yếu tố cùng lúc là khí chất tự nhiên và môi trường xã hội; việc học hỏi bắt chước luôn cần được bổ sung bằng tự chủ, tư duy độc lập và lập trường cá nhân; cảm giác ngại ngùng biểu lộ tạm thời qua tư thế nghiêng đầu, đỏ mặt và cử động lúng túng; lòng đồng cảm trưởng thành giúp mở rộng khả năng hiểu nhân cách người khác; trẻ nhỏ đi qua giai đoạn quan sát phóng chiếu để hiểu chính mình.",
+        "polemical_target_vi": "Quy hết hành vi cho bẩm sinh hay hoàn cảnh một chiều, bắt chước thiếu tự chủ tư duy và gán cử chỉ lúng túng thoáng qua thành bản chất yếu kém cố định."
+      }
+    },
+    {
+      "slug": "bw-02-khi-chat-va-moi-truong",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Mọi kết quả đều là sự hòa trộn của hai yếu tố: khí chất tự nhiên và môi trường xã hội",
+      "title_zh": "Social and Ethical Interpretations · Two Factors",
+      "primary_source_url": "https://archive.org/details/cu31924032558128",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "the outcome is always the outcome of the two factors, — natural temperament and social heredity.",
+      "summary_vi": "Câu nói xóa tan mọi tranh cãi cực đoan giữa 'bẩm sinh' và 'rèn luyện': đường nét tự nhiên chỉ là một nửa, nửa còn lại nằm trọn ở gia đình, bạn bè, văn hóa và nề nếp sống mà ta chọn tiếp xúc.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học phát triển phạm vi công cộng (James Mark Baldwin, Macmillan, ấn bản thứ tư tháng 11/1906, bản gốc tháng 9/1897, Internet Archive). Chỉ dùng để hiểu vai trò của 'cái tôi thói quen', tương tác giữa khí chất tự nhiên với môi trường xã hội, sự cân bằng giữa học hỏi với tự chủ và biểu hiện cơ thể thoáng qua khi ngại ngùng — không thay thế chẩn đoán y khoa hay đoán mệnh. Cấm xếp hạng cao–thấp giữa các kiểu khí chất hướng nội hay hướng ngoại.",
+      "author_context": {
+        "era_vi": "Ấn bản thứ tư New York: Macmillan, 11/1906 (bản gốc 9/1897; Internet Archive)",
+        "authors_vi": "James Mark Baldwin (1906 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Cái tôi của thói quen là phần nhân cách quen thuộc tích lũy mỗi ngày; kết quả phát triển luôn đến từ hai yếu tố cùng lúc là khí chất tự nhiên và môi trường xã hội; việc học hỏi bắt chước luôn cần được bổ sung bằng tự chủ, tư duy độc lập và lập trường cá nhân; cảm giác ngại ngùng biểu lộ tạm thời qua tư thế nghiêng đầu, đỏ mặt và cử động lúng túng; lòng đồng cảm trưởng thành giúp mở rộng khả năng hiểu nhân cách người khác; trẻ nhỏ đi qua giai đoạn quan sát phóng chiếu để hiểu chính mình.",
+        "polemical_target_vi": "Quy hết hành vi cho bẩm sinh hay hoàn cảnh một chiều, bắt chước thiếu tự chủ tư duy và gán cử chỉ lúng túng thoáng qua thành bản chất yếu kém cố định."
+      }
+    },
+    {
+      "slug": "bw-03-hoc-hoi-can-tu-chu",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Học hỏi bắt chước phải đi cùng tự chủ, tư duy độc lập và chính kiến vững vàng",
+      "title_zh": "Social and Ethical Interpretations · Imitation & Self-Control",
+      "primary_source_url": "https://archive.org/details/cu31924032558128",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "where the lessons of imitation are not supplemented by those of self-control, independence of mind, and sturdy assertion of personal conviction.",
+      "summary_vi": "Đối chiếu sâu sắc với Hòa mà vẫn có Lý của Tuân Tử (#205): hòa đồng ấm áp với mọi người là điều quý, nhưng phải có sự tự chủ và tiếng nói riêng lành mạnh để không trôi theo đám đông ồn ào.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học phát triển phạm vi công cộng (James Mark Baldwin, Macmillan, ấn bản thứ tư tháng 11/1906, bản gốc tháng 9/1897, Internet Archive). Chỉ dùng để hiểu vai trò của 'cái tôi thói quen', tương tác giữa khí chất tự nhiên với môi trường xã hội, sự cân bằng giữa học hỏi với tự chủ và biểu hiện cơ thể thoáng qua khi ngại ngùng — không thay thế chẩn đoán y khoa hay đoán mệnh. Cân bằng giữa lắng nghe cởi mở và giữ vững nguyên tắc tử tế cá nhân.",
+      "author_context": {
+        "era_vi": "Ấn bản thứ tư New York: Macmillan, 11/1906 (bản gốc 9/1897; Internet Archive)",
+        "authors_vi": "James Mark Baldwin (1906 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Cái tôi của thói quen là phần nhân cách quen thuộc tích lũy mỗi ngày; kết quả phát triển luôn đến từ hai yếu tố cùng lúc là khí chất tự nhiên và môi trường xã hội; việc học hỏi bắt chước luôn cần được bổ sung bằng tự chủ, tư duy độc lập và lập trường cá nhân; cảm giác ngại ngùng biểu lộ tạm thời qua tư thế nghiêng đầu, đỏ mặt và cử động lúng túng; lòng đồng cảm trưởng thành giúp mở rộng khả năng hiểu nhân cách người khác; trẻ nhỏ đi qua giai đoạn quan sát phóng chiếu để hiểu chính mình.",
+        "polemical_target_vi": "Quy hết hành vi cho bẩm sinh hay hoàn cảnh một chiều, bắt chước thiếu tự chủ tư duy và gán cử chỉ lúng túng thoáng qua thành bản chất yếu kém cố định."
+      }
+    },
+    {
+      "slug": "bw-04-cu-chi-ngai-ngung-thoang-qua",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Cúi đầu, đỏ mặt hay cử động lúng túng chỉ là phản xạ tạm thời khi cảm thấy ngại ngùng",
+      "title_zh": "Social and Ethical Interpretations · Shyness Posture",
+      "primary_source_url": "https://archive.org/details/cu31924032558128",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "turning away of head and body, bowing of head and hiding of face, awkward movements of trunk and legs",
+      "summary_vi": "Một lời nhắc cực kỳ nhân văn khi xem ảnh hay quay clip: xoay mặt đi, cúi đầu hay tay chân hơi cứng thường chỉ là nét ngại ngùng hoàn toàn bình thường trước người lạ hoặc ống kính — tuyệt đối không phải thiếu trung thực.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học phát triển phạm vi công cộng (James Mark Baldwin, Macmillan, ấn bản thứ tư tháng 11/1906, bản gốc tháng 9/1897, Internet Archive). Chỉ dùng để hiểu vai trò của 'cái tôi thói quen', tương tác giữa khí chất tự nhiên với môi trường xã hội, sự cân bằng giữa học hỏi với tự chủ và biểu hiện cơ thể thoáng qua khi ngại ngùng — không thay thế chẩn đoán y khoa hay đoán mệnh. Cấm gán dấu hiệu ngại ngùng hay hướng nội thành thiếu tự tin bẩm sinh hay gian dối.",
+      "author_context": {
+        "era_vi": "Ấn bản thứ tư New York: Macmillan, 11/1906 (bản gốc 9/1897; Internet Archive)",
+        "authors_vi": "James Mark Baldwin (1906 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Cái tôi của thói quen là phần nhân cách quen thuộc tích lũy mỗi ngày; kết quả phát triển luôn đến từ hai yếu tố cùng lúc là khí chất tự nhiên và môi trường xã hội; việc học hỏi bắt chước luôn cần được bổ sung bằng tự chủ, tư duy độc lập và lập trường cá nhân; cảm giác ngại ngùng biểu lộ tạm thời qua tư thế nghiêng đầu, đỏ mặt và cử động lúng túng; lòng đồng cảm trưởng thành giúp mở rộng khả năng hiểu nhân cách người khác; trẻ nhỏ đi qua giai đoạn quan sát phóng chiếu để hiểu chính mình.",
+        "polemical_target_vi": "Quy hết hành vi cho bẩm sinh hay hoàn cảnh một chiều, bắt chước thiếu tự chủ tư duy và gán cử chỉ lúng túng thoáng qua thành bản chất yếu kém cố định."
+      }
+    },
+    {
+      "slug": "bw-05-dong-cam-mo-rong-tam-nhin",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Khi lòng đồng cảm trưởng thành, góc nhìn của ta về con người trở nên rộng mở hơn",
+      "title_zh": "Social and Ethical Interpretations · Developed Sympathy",
+      "primary_source_url": "https://archive.org/details/cu31924032558128",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "The further generalization of the idea of personality, to which developed sympathy attaches, gives the emotion a broader reference.",
+      "summary_vi": "Đúng tinh thần nhân văn thực chứng: hiểu mình hơn giúp ta bớt khắt khe khi nhìn nét mặt mệt mỏi hay câu nói vụng của người khác, nhờ đó giao tiếp nhẹ nhàng và bao dung hơn nhiều.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học phát triển phạm vi công cộng (James Mark Baldwin, Macmillan, ấn bản thứ tư tháng 11/1906, bản gốc tháng 9/1897, Internet Archive). Chỉ dùng để hiểu vai trò của 'cái tôi thói quen', tương tác giữa khí chất tự nhiên với môi trường xã hội, sự cân bằng giữa học hỏi với tự chủ và biểu hiện cơ thể thoáng qua khi ngại ngùng — không thay thế chẩn đoán y khoa hay đoán mệnh. Đồng cảm luôn đi cùng ranh giới lành mạnh và tôn trọng sự thật khách quan.",
+      "author_context": {
+        "era_vi": "Ấn bản thứ tư New York: Macmillan, 11/1906 (bản gốc 9/1897; Internet Archive)",
+        "authors_vi": "James Mark Baldwin (1906 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Cái tôi của thói quen là phần nhân cách quen thuộc tích lũy mỗi ngày; kết quả phát triển luôn đến từ hai yếu tố cùng lúc là khí chất tự nhiên và môi trường xã hội; việc học hỏi bắt chước luôn cần được bổ sung bằng tự chủ, tư duy độc lập và lập trường cá nhân; cảm giác ngại ngùng biểu lộ tạm thời qua tư thế nghiêng đầu, đỏ mặt và cử động lúng túng; lòng đồng cảm trưởng thành giúp mở rộng khả năng hiểu nhân cách người khác; trẻ nhỏ đi qua giai đoạn quan sát phóng chiếu để hiểu chính mình.",
+        "polemical_target_vi": "Quy hết hành vi cho bẩm sinh hay hoàn cảnh một chiều, bắt chước thiếu tự chủ tư duy và gán cử chỉ lúng túng thoáng qua thành bản chất yếu kém cố định."
+      }
+    },
+    {
+      "slug": "bw-06-giai-doan-quan-sat-dau-doi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Từ thuở nhỏ, ta đã học hiểu bản thân thông qua giai đoạn quan sát gương mặt người quanh mình",
+      "title_zh": "Social and Ethical Interpretations · Projective Stage",
+      "primary_source_url": "https://archive.org/details/cu31924032558128",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "call the 'projective stage' in the growth of the child's personal consciousness.",
+      "summary_vi": "Khép lại bộ ba xã hội–tâm lý học đầu thế kỷ XX (Cooley 1902 · Tarde 1903 · Baldwin 1906): con người trưởng thành trong tấm gương giao tiếp lẫn nhau — mỗi nụ cười hiền và giọng nói ấm ta trao đi đều góp phần nuôi dưỡng thần thái bình an cho cả cộng đồng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học phát triển phạm vi công cộng (James Mark Baldwin, Macmillan, ấn bản thứ tư tháng 11/1906, bản gốc tháng 9/1897, Internet Archive). Chỉ dùng để hiểu vai trò của 'cái tôi thói quen', tương tác giữa khí chất tự nhiên với môi trường xã hội, sự cân bằng giữa học hỏi với tự chủ và biểu hiện cơ thể thoáng qua khi ngại ngùng — không thay thế chẩn đoán y khoa hay đoán mệnh. Tôn trọng tốc độ phát triển riêng biệt của từng cá nhân trong mọi giai đoạn.",
+      "author_context": {
+        "era_vi": "Ấn bản thứ tư New York: Macmillan, 11/1906 (bản gốc 9/1897; Internet Archive)",
+        "authors_vi": "James Mark Baldwin (1906 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Cái tôi của thói quen là phần nhân cách quen thuộc tích lũy mỗi ngày; kết quả phát triển luôn đến từ hai yếu tố cùng lúc là khí chất tự nhiên và môi trường xã hội; việc học hỏi bắt chước luôn cần được bổ sung bằng tự chủ, tư duy độc lập và lập trường cá nhân; cảm giác ngại ngùng biểu lộ tạm thời qua tư thế nghiêng đầu, đỏ mặt và cử động lúng túng; lòng đồng cảm trưởng thành giúp mở rộng khả năng hiểu nhân cách người khác; trẻ nhỏ đi qua giai đoạn quan sát phóng chiếu để hiểu chính mình.",
+        "polemical_target_vi": "Quy hết hành vi cho bẩm sinh hay hoàn cảnh một chiều, bắt chước thiếu tự chủ tư duy và gán cử chỉ lúng túng thoáng qua thành bản chất yếu kém cố định."
+      }
+    }
+  ]
+}

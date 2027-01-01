@@ -1,0 +1,21 @@
+{
+  "book_id": "nhan-tuong-tuan-tu-nhac-luan-pd",
+  "title_vi": "Tuân Tử · Nhạc Luận Thiên",
+  "title_orig": "荀子 · 樂論篇",
+  "author": "Tuân Tử · Nhạc Luận Thiên (Song ngữ Hán–Việt)",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "zh",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-tuan-tu-nhac-luan-v1.0.pdf",
+  "sources_http_200": [
+    "https://zh.wikisource.org/w/index.php?title=荀子/樂論篇&oldid=367117"
+  ],
+  "monograph_count": 6,
+  "total_pages": 8,
+  "pdf_pages": 8,
+  "pdf_bytes": 355163,
+  "chars": 4928
+}
