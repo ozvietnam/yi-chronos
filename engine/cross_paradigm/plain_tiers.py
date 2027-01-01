@@ -331,6 +331,9 @@ def attach_plain_tiers(out: dict[str, Any]) -> dict[str, Any]:
 
         result["dinh_ly_van_hanh"] = chon_dinh_ly_van_hanh(school_details_raw, overview)
     except Exception:
+        import logging
+
+        logging.getLogger(__name__).warning("Không gắn được dinh_ly_van_hanh vào Trang Hội Tụ", exc_info=True)
         result["dinh_ly_van_hanh"] = []
     return result
 

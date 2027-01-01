@@ -56,7 +56,7 @@ def test_attach_plain_tiers_populates_dinh_ly_van_hanh_without_pii() -> None:
         "overview": {"dominant_tempo_vi": "hợp tiết giảm", "concordance_tied": True},
         "school_details": {
             "tu_vi": {"menh_stars": ["Cự Môn"], "sat_count_at_menh": 0},
-            "bat_tu": {"adr0042_extreme": True, "direction": "tiet_giam"},
+            "bat_tu": {"adr0042_extreme": True, "direction": "can_tiet_giam"},
         },
     })
     dls = out.get("dinh_ly_van_hanh")
@@ -64,3 +64,56 @@ def test_attach_plain_tiers_populates_dinh_ly_van_hanh_without_pii() -> None:
     joined = str(dls)
     assert "1990-05-15" not in joined
     assert "bat_tu_thap_than_can_bang" in [d["id"] for d in dls]
+
+
+def test_no_false_khong_kiep_and_matches_real_trang_hoi_tu_directions() -> None:
+    # Regression P1 #1: ", không có Lục Sát" in summary_vi must NOT trigger khong_kiep
+    res_no_sat = chon_dinh_ly_van_hanh(
+        {
+            "tu_vi": {
+                "menh_stars": ["Thiên Phủ"],
+                "sat_at_menh": [],
+                "sat_count_at_menh": 0,
+                "summary_vi": "Mệnh (Dần) tọa Thiên Phủ, Thủy Nhị Cục, không có Lục Sát",
+            },
+            "bat_tu": {"adr0042_extreme": False, "direction": "can_tiet_giam"},
+            "ha_lac": {"menh_hop_cach": "trung_binh"},
+        },
+        {},
+    )
+    ids_no_sat = [r["id"] for r in res_no_sat]
+    assert "khong_kiep" not in ids_no_sat
+    assert "bat_tu_thap_than_can_bang" in ids_no_sat
+
+    # Real sat_at_menh containing Địa Không MUST match khong_kiep
+    res_with_kk = chon_dinh_ly_van_hanh(
+        {"tu_vi": {"menh_stars": ["Thiên Phủ"], "sat_at_menh": ["Địa Không"], "sat_count_at_menh": 1}},
+        {},
+    )
+    assert "khong_kiep" in [r["id"] for r in res_with_kk]
+
+    # Thái Âm matches co_nguyet_dong_luong & can_boi_duong matches bat_tu_dung_than
+    res_thai_am = chon_dinh_ly_van_hanh(
+        {
+            "tu_vi": {"menh_stars": ["Thái Âm"], "sat_at_menh": [], "sat_count_at_menh": 0},
+            "bat_tu": {"adr0042_weak_zone": False, "direction": "can_boi_duong"},
+        },
+        {},
+    )
+    ids_ta = [r["id"] for r in res_thai_am]
+    assert "co_nguyet_dong_luong" in ids_ta
+    assert "bat_tu_dung_than" in ids_ta
+
+
+def test_edge_cases_bool_personal_year_and_invalid_limits() -> None:
+    res_bool = chon_dinh_ly_van_hanh({"than_so": {"personal_year": {"value": True}}}, {})
+    assert "than_so_chu_ky_chin_nam" not in [r["id"] for r in res_bool]
+    res_bool_raw = chon_dinh_ly_van_hanh({"than_so": {"personal_year": True}}, {})
+    assert "than_so_chu_ky_chin_nam" not in [r["id"] for r in res_bool_raw]
+
+    assert chon_dinh_ly_van_hanh({}, {}, limit=0) == []
+    assert chon_dinh_ly_van_hanh({}, {}, limit=False) == []
+    assert len(chon_dinh_ly_van_hanh({}, {}, limit=None)) == 3  # type: ignore[arg-type]
+    assert len(chon_dinh_ly_van_hanh({}, {}, limit=float("nan"))) == 3  # type: ignore[arg-type]
+    assert len(chon_dinh_ly_van_hanh({}, {}, limit=float("inf"))) == 3  # type: ignore[arg-type]
+    assert len(chon_dinh_ly_van_hanh({}, {}, limit="abc")) == 3  # type: ignore[arg-type]

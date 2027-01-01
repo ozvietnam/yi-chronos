@@ -67,8 +67,8 @@ def _collect_candidates(
     if tv:
         raw_stars = tv.get("menh_stars")
         stars_txt = _join_lower(raw_stars)
+        sat_txt = _join_lower(tv.get("sat_at_menh"))
         sat_cnt = _as_num(tv.get("sat_count_at_menh"))
-        tv_summary = str(tv.get("summary_vi") or "").lower()
 
         if isinstance(raw_stars, list) and len(raw_stars) == 0:
             candidates.append((
@@ -82,7 +82,7 @@ def _collect_candidates(
                 90,
                 "Cấu trúc hiện có lực đẩy đổi mới mạnh hoặc nhiều sao cảnh giác, cần giữ trục nền đi song song với bước xoay.",
             ))
-        if any(k in stars_txt for k in ("cơ", "nguyệt", "đồng", "lương")):
+        if any(k in stars_txt for k in ("thiên cơ", "thái âm", "thiên đồng", "thiên lương", "nguyệt")):
             candidates.append((
                 "co_nguyet_dong_luong",
                 84,
@@ -100,17 +100,17 @@ def _collect_candidates(
                 80,
                 "Năng lượng mong muốn mở rộng đang sáng; đặt trước điểm dừng tỉnh táo giúp đi xa mà không quá đà.",
             ))
-        if "tuần" in tv_summary or "triệt" in tv_summary:
-            candidates.append((
-                "tuan_triet",
-                78,
-                "Có tín hiệu khoảng chững lọc lại để điều chỉnh hướng đi cho gọn gàng hơn.",
-            ))
-        if "không" in tv_summary or "kiếp" in tv_summary:
+        if "địa không" in sat_txt or "địa kiếp" in sat_txt:
             candidates.append((
                 "khong_kiep",
                 76,
                 "Có nhịp nhắc bỏ bớt kỳ vọng dàn trải để tập trung vào phần thật sự chắc tay.",
+            ))
+        if "hỏa tinh" in sat_txt or "linh tinh" in sat_txt:
+            candidates.append((
+                "hoa_linh",
+                75,
+                "Năng lượng bật nhanh hoặc ủ lâu đều cần một van xả lành mạnh để khỏi căng ngầm.",
             ))
         candidates.append((
             "tu_hoa_tong_khong",
@@ -121,13 +121,13 @@ def _collect_candidates(
     # ── Bát Tự ──
     if bt:
         bt_dir = str(bt.get("direction") or "")
-        if bt.get("adr0042_extreme") is True or bt_dir == "tiet_giam":
+        if bt.get("adr0042_extreme") is True or bt_dir in ("can_tiet_giam", "tiet_giam"):
             candidates.append((
                 "bat_tu_thap_than_can_bang",
                 92,
                 "Năng lượng nền đang ở ngưỡng cao, ưu tiên van xả và làm gọn việc chính để giữ sức bền.",
             ))
-        elif bt.get("adr0042_weak_zone") is True or bt_dir == "boi_duong":
+        elif bt.get("adr0042_weak_zone") is True or bt_dir in ("can_boi_duong", "boi_duong"):
             candidates.append((
                 "bat_tu_dung_than",
                 92,
@@ -181,7 +181,11 @@ def _collect_candidates(
     if ts:
         py = ts.get("personal_year")
         py_val = py.get("value") if isinstance(py, dict) else py
-        if py_val in (1, 9, "1", "9"):
+        is_cycle_edge = (
+            not isinstance(py_val, bool)
+            and (py_val in (1, 9) or (isinstance(py_val, str) and py_val.strip() in ("1", "9")))
+        )
+        if is_cycle_edge:
             candidates.append((
                 "than_so_chu_ky_chin_nam",
                 81,
@@ -249,7 +253,20 @@ def chon_dinh_ly_van_hanh(
     """Chọn tất định 2–3 Định Lý Gốc khác nhóm môn sát nhất với cấu trúc lá số."""
     sd = _as_dict(school_details)
     ov = _as_dict(overview)
-    cap = max(1, min(int(limit), MAX_THEOREMS))
+    if isinstance(limit, bool) or limit is None:
+        cap = 0 if limit is False else MAX_THEOREMS
+    elif isinstance(limit, (int, float)):
+        if not math.isfinite(limit):
+            cap = MAX_THEOREMS
+        else:
+            cap = min(int(limit), MAX_THEOREMS)
+    else:
+        try:
+            cap = min(int(limit), MAX_THEOREMS)
+        except (TypeError, ValueError):
+            cap = MAX_THEOREMS
+    if cap <= 0:
+        return []
 
     by_id = {d["id"]: d for d in doc_dinh_ly_goc() if isinstance(d, dict) and d.get("id")}
     if not by_id:
