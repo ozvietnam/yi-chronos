@@ -140,13 +140,24 @@ def analyze_compatibility(
     blessings = []
 
     # ─── LỚP 1: NẠP ÂM ───────────────────────────────────
+    from engine.bat_tu.nap_am_plain import nap_am_plain_pair
+    from engine.bat_tu.ngu_hanh_plain import ngu_hanh_relation
+    from engine.bat_tu.thap_than_plain import thien_can_plain_pair
+
     na_rel_type, na_desc = _ngu_hanh_relation(pa.nap_am_hanh, pb.nap_am_hanh)
     na_score = {"tỉ_hoà": 5, "sinh_thuận": 8, "sinh_nghịch": 4,
                 "khắc_xuôi": -3, "khắc_nghịch": -3, "unknown": 0}[na_rel_type]
     total += na_score
+    na_rel_plain = (
+        ngu_hanh_relation(pa.nap_am_hanh, pb.nap_am_hanh)
+        or ngu_hanh_relation(pb.nap_am_hanh, pa.nap_am_hanh)
+    )
     nap_am_relation = {
         "person_a_napam": f"{pa.nap_am_name} ({pa.nap_am_hanh})",
         "person_b_napam": f"{pb.nap_am_name} ({pb.nap_am_hanh})",
+        "person_a_plain": nap_am_plain_pair(pa.nap_am_name),
+        "person_b_plain": nap_am_plain_pair(pb.nap_am_name),
+        "relation_plain": na_rel_plain,
         "relation_type": na_rel_type,
         "description": na_desc,
         "score": na_score,
@@ -203,9 +214,13 @@ def analyze_compatibility(
     nc_score = {"tỉ_hoà": 3, "sinh_thuận": 6, "sinh_nghịch": 3,
                 "khắc_xuôi": -2, "khắc_nghịch": -2, "unknown": 0}[nc_rel_type]
     total += nc_score
+    nc_rel_plain = ngu_hanh_relation(ha, hb) or ngu_hanh_relation(hb, ha)
     nhat_chu_relation = {
         "person_a_day": f"{pa.day_stem} ({ha})",
         "person_b_day": f"{pb.day_stem} ({hb})",
+        "person_a_plain": thien_can_plain_pair(pa.day_stem),
+        "person_b_plain": thien_can_plain_pair(pb.day_stem),
+        "relation_plain": nc_rel_plain,
         "relation_type": nc_rel_type,
         "description": nc_desc,
         "score": nc_score,
