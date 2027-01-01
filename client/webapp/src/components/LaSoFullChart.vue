@@ -267,6 +267,8 @@ const meta = computed(() => ({
 }
 
 .cung-header {
+  position: relative;
+  z-index: 1;
   display: flex;
   justify-content: space-between;
   align-items: baseline;
@@ -286,6 +288,8 @@ const meta = computed(() => ({
 }
 
 .cung-stars {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -349,11 +353,11 @@ const meta = computed(() => ({
   border-radius: 2px;
 }
 .triet-marker {
-  background: var(--read-vermilion-soft);
+  background: linear-gradient(var(--read-vermilion-soft), var(--read-vermilion-soft)), var(--read-surface);
   color: var(--read-vermilion-text);
 }
 .tuan-marker {
-  background: var(--read-cite-bg);
+  background: linear-gradient(var(--read-cite-bg), var(--read-cite-bg)), var(--read-surface);
   color: var(--read-vermilion-text);
   bottom: 22px;
 }
