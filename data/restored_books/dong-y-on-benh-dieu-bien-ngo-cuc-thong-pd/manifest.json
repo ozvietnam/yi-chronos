@@ -1,0 +1,25 @@
+{
+  "book_id": "dong-y-on-benh-dieu-bien-ngo-cuc-thong-pd",
+  "title_vi": "Ôn Bệnh Điều Biện Toàn Biên (Thanh · Hoài Âm Ngô Đường Cúc Thông Soạn · 6 Quyển & Nguyên Bệnh Thiên)",
+  "title_orig": "On Benh Dieu Bien Toan Bien (Thanh · Hoai Am Ngo Duong Cuc Thong Soan · 6 Quyen & Nguyen Benh Thien)",
+  "author": "Ngô Đường (Ngô Cúc Thông) soạn",
+  "author_vi": "Ngô Đường tức Ngô Cúc Thông (Hoài Âm · nhà Thanh) soạn · bản lưu hành năm Gia Khánh thứ 3 Mậu Ngọ (1798)",
+  "era_vi": "Thanh (Gia Khánh thứ 3 Mậu Ngọ · 1798) · Bản Phạm Vi Công Cộng",
+  "school": "dong_y_van_khi",
+  "subject_id": "kinh_dich",
+  "source_edition": "Ôn Bệnh Điều Biện (Bản Phạm Vi Công Cộng Văn Kho Mở sạch · 8 phần: Tự tự, Nguyên Bệnh Thiên 19 điều, Thượng – Trung – Hạ Tiêu 246 điều, Tạp Thuyết 18 luận, Giải Sản Nan 17 luận, Giải Nhi Nan 24 thiên)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Ôn Bệnh Điều Biện (Hoài Âm Ngô Cúc Thông soạn năm 1798) theo bản Phạm Vi Công Cộng: hợp nhất 8 phần đạt 2.255 dòng sạch, 121.384 ký tự bản thô / 117.329 không khoảng trắng, 95.555 chữ Hán (95.553 thông dụng, 2 Mở rộng A), 0 ký hiệu bản khắc, 0 ô vuông và 0 ký tự vùng riêng. Bao quát Nguyên Bệnh Thiên (19 điều Nội Kinh), biện chứng Tam Tiêu (Thượng Tiêu 66 điều, Trung Tiêu 102 điều, Hạ Tiêu 78 điều), Tạp Thuyết (Trị Thượng Tiêu như vũ, Trung như hành, Hạ như quyền), Giải Sản Nan (Tam Đại Chứng & Kỳ Kinh) và Giải Nhi Nan (Thuần Dương biện trĩ dương vị sung trĩ âm vị trường). Tủ sách Y Dịch & Đông Y Cổ Điển.",
+  "bytes_utf8": 24007
+}
