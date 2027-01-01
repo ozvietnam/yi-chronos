@@ -158,7 +158,7 @@ def detect_benh_thuoc(tu_tru: dict) -> BenhThuocResult:
             benh_severity="nặng" if pressure["tỷ"] >= 4.0 else "vừa",
             benh_evidence=(
                 f"Tỷ Kiếp áp lực {pressure['tỷ']:.1f} >= 3.0 + có Tài {pressure['tài']:.1f}. "
-                "Anh em tranh ăn của mình."
+                "Lực đồng hành mạnh dễ làm phân tán dòng tài lực."
             ),
             thuoc_thần="Quan Sát (chế Tỷ Kiếp)",
             thuoc_element=thuoc_el,
@@ -182,7 +182,7 @@ def detect_benh_thuoc(tu_tru: dict) -> BenhThuocResult:
             benh_severity="nặng",
             benh_evidence=(
                 f"Điểm thông căn = 0, Ấn+Tỷ tổng {support_total:.1f} < 2.0. "
-                "Nhật chủ rỗng, gặp khắc dễ vỡ."
+                "Nhật chủ ít gốc nâng đỡ, dễ mỏi khi áp lực dồn mạnh."
             ),
             thuoc_thần=f"Ấn ({thuoc_el_an}) + Tỷ Kiếp ({thuoc_el_ty})",
             thuoc_element=f"{thuoc_el_an} + {thuoc_el_ty}",
@@ -238,7 +238,7 @@ def detect_benh_thuoc(tu_tru: dict) -> BenhThuocResult:
 
     if benh_count == 0:
         grade = "khó_đoán"  # vô bệnh vô thuốc — TTT chương 18: hoạ phúc khó đoán
-        grade_text = "Vô bệnh vô thuốc — hoạ phúc khó đoán (Trích Thiên Tủy ch.18)"
+        grade_text = "Không có điểm lệch nổi bật — nhịp cấu trúc cân bằng hơn (sách cổ gọi 'vô bệnh vô thuốc', Trích Thiên Tủy ch.18)"
     elif co_thuoc == benh_count:
         grade = "quý"
         grade_text = "Hữu bệnh + đủ thuốc = QUÝ (theo nguyên tắc Trích Thiên Tủy ch.18)"

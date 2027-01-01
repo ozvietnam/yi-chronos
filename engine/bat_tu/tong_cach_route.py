@@ -79,7 +79,7 @@ PATH_TONG_SAT = {
     "ky_than": ["Chính Ấn", "Thiên Ấn", "Tỷ Kiên", "Kiếp Tài"],
     "ly_do_sach": (
         "Nhật chủ quá yếu không cứu được, Quan Sát mạnh đến mức Ấn tới cũng không "
-        "hóa nổi (vì Ấn còn bị Tài khắc trước). Đành tòng theo Sát — thuận theo quyền lực. "
+        "hóa nổi (vì Ấn còn bị Tài khắc trước). Đành tòng theo Sát — thuận theo khung kỷ luật. "
         "Dụng Tài sinh Sát + Sát làm dụng. Cần tiết chế Ấn (vì kéo ngược dòng thuận khi "
         "Nhật chủ đang đi theo lực áp lực chính) + Tỷ Kiếp (dễ tạo va chạm trực diện không hiệu quả)."
     ),
