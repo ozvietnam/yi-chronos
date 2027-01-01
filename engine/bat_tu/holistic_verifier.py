@@ -416,6 +416,16 @@ _TAM_HOI_FRAMES: tuple[tuple[frozenset[str], str, str], ...] = (
 
 _CARDINAL_BRANCHES: frozenset[str] = frozenset({"Tý", "Mão", "Ngọ", "Dậu"})
 
+_NGU_HOP_CAN_PAIRS: tuple[tuple[frozenset[str], str, str], ...] = (
+    (frozenset({"Giáp", "Kỷ"}), "thổ", "Giáp–Kỷ"),
+    (frozenset({"Ất", "Canh"}), "kim", "Ất–Canh"),
+    (frozenset({"Bính", "Tân"}), "thủy", "Bính–Tân"),
+    (frozenset({"Đinh", "Nhâm"}), "mộc", "Đinh–Nhâm"),
+    (frozenset({"Mậu", "Quý"}), "hỏa", "Mậu–Quý"),
+)
+
+_TU_HINH_BRANCHES: frozenset[str] = frozenset({"Thìn", "Ngọ", "Dậu", "Hợi"})
+
 
 def evaluate_global_combos(pillars: dict[str, Any]) -> dict[str, Any]:
     """Kiểm chứng tổ hợp toàn cục trên trọn 4 trụ chống Đoạn kiến (`decisions/0052–0054`)."""
@@ -468,6 +478,43 @@ def evaluate_global_combos(pillars: dict[str, Any]) -> dict[str, Any]:
         if len(pos_list) >= 2
     ]
 
+    luc_hop: list[dict[str, str | bool]] = []
+    ngu_hop_can: list[dict[str, str | bool]] = []
+    for p1, p2 in combinations(CAC_TRU, 2):
+        adjacent = abs(pos_idx[p1] - pos_idx[p2]) == 1
+        b1, b2 = norm[p1][1], norm[p2][1]
+        hop_el = LUC_HOP.get(frozenset({b1, b2}))
+        if hop_el is not None:
+            luc_hop.append({
+                "positions": f"{TEN_TRU_VI[p1]}–{TEN_TRU_VI[p2]}",
+                "label": f"{b1}–{b2}",
+                "element": hop_el,
+                "element_vi": _ELEMENT_VI[hop_el],
+                "adjacent": adjacent,
+            })
+        s1, s2 = norm[p1][0], norm[p2][0]
+        for pair, el, label in _NGU_HOP_CAN_PAIRS:
+            if frozenset({s1, s2}) == pair:
+                ngu_hop_can.append({
+                    "positions": f"{TEN_TRU_VI[p1]}–{TEN_TRU_VI[p2]}",
+                    "label": label,
+                    "element": el,
+                    "element_vi": _ELEMENT_VI[el],
+                    "adjacent": adjacent,
+                })
+                break
+
+    branch_counts: dict[str, list[str]] = {}
+    for p in CAC_TRU:
+        b = norm[p][1]
+        if b in _TU_HINH_BRANCHES:
+            branch_counts.setdefault(b, []).append(TEN_TRU_VI[p])
+    tu_hinh = [
+        {"branch": b, "positions": pos_list, "count": len(pos_list)}
+        for b, pos_list in branch_counts.items()
+        if len(pos_list) >= 2
+    ]
+
     duong_count = sum(1 for s in stems if STEM_POLARITY.get(s) == "dương")
     am_count = len(stems) - duong_count
     if duong_count == 4:
@@ -506,16 +553,37 @@ def evaluate_global_combos(pillars: dict[str, Any]) -> dict[str, Any]:
         desc = ", ".join(f"{r['pillar']} ({' & '.join(r['positions'])})" for r in repeated_pillars)
         signals_vi.append(f"Có cặp trụ lặp y nguyên ({desc}) — dễ lặp mô-típ thói quen qua các giai đoạn.")
         classical_notes.extend(f"Phục Ngâm: {r['pillar']} ({'–'.join(r['positions'])})" for r in repeated_pillars)
+    if luc_hop:
+        els = ", ".join(dict.fromkeys(str(x["element_vi"]) for x in luc_hop))
+        signals_vi.append(f"Có {len(luc_hop)} cặp chi phối hợp êm hướng về hành {els} (tạo đệm giảm xóc khi có xung).")
+        classical_notes.extend(f"Lục Hợp: {x['positions']} ({x['label']} → {x['element_vi']})" for x in luc_hop)
+    if ngu_hop_can:
+        els = ", ".join(dict.fromkeys(str(x["element_vi"]) for x in ngu_hop_can))
+        signals_vi.append(f"Có {len(ngu_hop_can)} cặp thiên can kết nối hướng về hành {els} (giúp các trụ phối nhịp mềm hơn).")
+        classical_notes.extend(f"Thiên Can Ngũ Hợp: {x['positions']} ({x['label']} → {x['element_vi']})" for x in ngu_hop_can)
+    if tu_hinh:
+        desc = ", ".join(f"{t['branch']} ({' & '.join(t['positions'])})" for t in tu_hinh)
+        signals_vi.append(f"Có nhịp tự lặp chi ({desc}) — dễ tự đặt tiêu chuẩn chặt, nên buông bớt cầu toàn.")
+        classical_notes.extend(f"Tự Hình: {t['branch']} ({'–'.join(t['positions'])})" for t in tu_hinh)
     signals_vi.append(pol_label + ".")
 
+    has_harmony = bool(luc_hop or ngu_hop_can)
     if tam_hop or tam_hoi:
         summary_vi = "Tổ hợp toàn cục có mạch hội tụ 3 trụ rõ nét — tránh tách lẻ từng chữ khi đọc."
+    elif adjacent_clashes and has_harmony:
+        summary_vi = "Tổ hợp có cả lực kéo ngược lẫn cặp hòa giải đi kèm — tránh đọc riêng một cặp xung mà bỏ qua nhịp cân bằng."
     elif adjacent_clashes and repeated_pillars:
         summary_vi = "Tổ hợp có cả lực kéo liền kề lẫn nhịp lặp giữa các trụ — nên giữ nhịp nghỉ và ranh việc rõ."
     elif adjacent_clashes:
         summary_vi = "Tổ hợp có cặp trụ liền kề kéo ngược nhau — dễ đổi hướng nhanh, cần điểm tựa ổn định."
     elif repeated_pillars:
         summary_vi = "Tổ hợp có trụ lặp nguyên — xu hướng tính cách nhất quán nhưng dễ cứng lối cũ."
+    elif has_harmony and tu_hinh:
+        summary_vi = "Tổ hợp có kết nối hòa hợp đan xen nhịp tự lặp chi — hợp giữ kỷ luật mềm thay vì siết quá tay."
+    elif has_harmony:
+        summary_vi = "Tổ hợp có cặp phối hợp kết nối giữa các trụ — dễ tìm nhịp dung hòa khi phối việc."
+    elif tu_hinh:
+        summary_vi = "Tổ hợp có nhịp tự lặp chi — nên chừa khoảng thở để tránh tự gây áp lực."
     else:
         summary_vi = "Tổ hợp 4 trụ phân bố khá êm, không dồn cực về một phía hay xung gắt liền kề."
 
@@ -523,6 +591,9 @@ def evaluate_global_combos(pillars: dict[str, Any]) -> dict[str, Any]:
         "tam_hop": tam_hop,
         "tam_hoi": tam_hoi,
         "ban_tam_hop": ban_tam_hop,
+        "luc_hop": luc_hop,
+        "ngu_hop_can": ngu_hop_can,
+        "tu_hinh": tu_hinh,
         "adjacent_clashes": adjacent_clashes,
         "non_adjacent_clashes": non_adjacent_clashes,
         "repeated_pillars": repeated_pillars,
@@ -594,7 +665,7 @@ def verify_holistic_bat_tu(
 
     out: dict[str, Any] = {
         "schema_version": "holistic_verifier_v1",
-        "verifier_revision": 2,
+        "verifier_revision": 3,
         "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
         "anti_doan_kien_note": _ANTI_DOAN_KIEN_NOTE,
         "tier1_plain_vi": {
