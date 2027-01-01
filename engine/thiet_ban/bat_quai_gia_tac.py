@@ -100,8 +100,8 @@ def tien_hau_thien_gia_tac(birth_dt: str, gender: str = "nam",
         "tien_thien_base": tt_q["so"], "hau_thien_base": ht_q["so"],
         "dieu_van_tien_thien": pack(_pm96(tt_q["so"], True)),    # +96×4
         "dieu_van_hau_thien": pack(_pm96(ht_q["so"], False)),    # −96×4
-        "_phap": "先后天卦八卦加则法 — 先天卦/后天卦 (河洛真数) → 八卦加则 → ±96×4. "
-                 "Cơ chế đối chiếu cặp kiểm sách; quẻ tiên/hậu thiên từ phép Hà Lạc.",
+        "_phap": "Phép Tiên hậu thiên quái · Bát quái gia tắc — quẻ Tiên/Hậu thiên (Hà Lạc chân số) "
+                 "chuyển sang Bát quái gia tắc rồi dịch ±96×4. Quẻ lấy từ phép Hà Lạc.",
     }
 
 
@@ -161,7 +161,7 @@ def luc_hao_can_chi_thu_so(birth_dt: str, gender: str = "nam",
     return {"tien_thien_que": tt.get("name_vi"), "base": base,
             "dieu_van": [{"so": s, "dieu_van": (tra_dieu_van(s, prefer_tujie=True) or {}).get("zh"),
                           "vi": (tra_dieu_van(s, prefer_tujie=True) or {}).get("vi")} for s in sos],
-            "_phap": "六爻干支和数法 #9 — 先天卦 纳甲 太玄和 → base → ±96×4."}
+            "_phap": "Phép Lục hào can chi hòa số — quẻ Tiên thiên nạp giáp theo Thái Huyền → số gốc → ±96×4."}
 
 
 def _co_so_hu(binary: str, so_map: dict) -> int:
@@ -199,7 +199,7 @@ def tien_hau_thien_thu_so(birth_dt: str, gender: str = "nam",
             "tien_thien_base": tt_base, "hau_thien_base": ht_base,
             "dieu_van_tien_thien": pack(_pm48(tt_base)),
             "dieu_van_hau_thien": pack(_pm48(ht_base)),
-            "_phap": "先后天卦取数法 #10 — 先天卦/后天卦 + 互卦 → 2 基数 → ±48×{2,4,8,16}."}
+            "_phap": "Phép Tiên hậu thiên quái thủ số — quẻ Tiên/Hậu thiên kèm quẻ hỗ → 2 số gốc → ±48×{2,4,8,16}."}
 
 
 def nhat_chu_hoa_que(birth_dt: str, timezone: str = "Asia/Ho_Chi_Minh") -> dict:
@@ -213,7 +213,7 @@ def nhat_chu_hoa_que(birth_dt: str, timezone: str = "Asia/Ho_Chi_Minh") -> dict:
     return {"que": q["que"], "base": q["so"],
             "dieu_van": [{"so": s, "dieu_van": (tra_dieu_van(s) or {}).get("zh"),
                           "vi": (tra_dieu_van(s) or {}).get("vi")} for s in sos],
-            "_phap": "日主化卦取数法 — chỉ 日柱 → 八卦加则 → ±96×4 (8 条文)."}
+            "_phap": "Phép Nhật chủ hóa quái thủ số — từ trụ ngày lập quẻ Bát quái gia tắc → ±96×4 (8 điều văn)."}
 
 
 def thap_nhi_tich_hoa_que(birth_dt: str, timezone: str = "Asia/Ho_Chi_Minh") -> dict:
@@ -226,7 +226,7 @@ def thap_nhi_tich_hoa_que(birth_dt: str, timezone: str = "Asia/Ho_Chi_Minh") -> 
     v = tra_dieu_van(q["so"]) or {}
     return {"nguyet_chi": m["branch"], "tich_que": q["que"], "so": q["so"],
             "dieu_van": v.get("zh"), "vi": v.get("vi"),
-            "_phap": "十二辟卦化卦取数 — nguyệt chi → 辟卦 → 八卦加则."}
+            "_phap": "Phép Thập nhị tích quái hóa quái — từ chi tháng lập quẻ tích → Bát quái gia tắc."}
 
 
 def truoc_sau_que(birth_dt: str, timezone: str = "Asia/Ho_Chi_Minh") -> dict:
@@ -250,7 +250,7 @@ def truoc_sau_que(birth_dt: str, timezone: str = "Asia/Ho_Chi_Minh") -> dict:
     return {"truoc_que": s["truoc_que"], "sau_que": s["sau_que"],
             "truoc_base": s["truoc_base"], "sau_base": s["sau_base"],
             "dieu_van_truoc": pack(s["truoc_sos"]), "dieu_van_sau": pack(s["sau_sos"]),
-            "_phap": "前后卦取数法 — 年月→前卦(+96×4), 日时→后卦(−96×4). Cặp kiểm 1478/1387."}
+            "_phap": "Phép Tiền hậu quái thủ số — năm·tháng lập Tiền quái (+96×4), ngày·giờ lập Hậu quái (−96×4)."}
 
 
 def bat_quai_gia_tac_tu_tru(pillars: dict) -> list:
@@ -274,8 +274,8 @@ def bat_quai_gia_tac(birth_dt: str, timezone: str = "Asia/Ho_Chi_Minh") -> dict:
         r["dieu_van"] = v.get("zh")
         r["vi"] = v.get("vi")
         r["nguon"] = v.get("nguon")
-    return {"bat_tu": " ".join(f"{p[pk]['stem']}{p[pk]['branch']}"
+    return {"bat_tu": " ".join(f"{p[pk]['stem']} {p[pk]['branch']}"
                                for pk in ("year", "month", "day", "hour")),
             "quai": rows,
-            "_phap": "八卦加则法 (biến thể 1, đối chiếu cặp kiểm 2472/3384). "
-                     "Mỗi trụ → 1 quẻ → 1 điều văn. Đọc cái đã định, không bói."}
+            "_phap": "Phép Bát quái gia tắc — mỗi trụ lập 1 quẻ tương ứng 1 điều văn. "
+                     "Đọc cấu trúc nền, không phán đoán."}

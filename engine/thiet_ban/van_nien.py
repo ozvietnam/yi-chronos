@@ -84,11 +84,11 @@ def dai_van_thu_so(birth_dt: str, gender: str = "nam",
     rows = []
     for c in cycles:
         sos = _van_dieu_van(base, c["stem"], c["branch"])
-        rows.append({"van": f"{c['stem']}{c['branch']}", "tuoi": c.get("start_age"),
+        rows.append({"van": f"{c['stem']} {c['branch']}", "tuoi": c.get("start_age"),
                      "dieu_van": _pack(sos, tra)})
     return {"basic_so": base, "dai_van": rows,
-            "_phap": "大运取数法 — 基本数(月日时年干) + mỗi đại vận(干支) → 2 条文. "
-                     "Đọc khung VẬN (THỂ), không phán."}
+            "_phap": "Phép Đại vận thủ số — số cơ bản (can tháng, ngày, giờ, năm) "
+                     "cộng can chi từng đại vận → 2 điều văn mỗi vận. Đọc khung vận (thể), không phán đoán."}
 
 
 def luu_nien_thu_so(birth_dt: str, from_age: int = 1, to_age: int = 60,
@@ -107,7 +107,7 @@ def luu_nien_thu_so(birth_dt: str, from_age: int = 1, to_age: int = 60,
         year = birth_year + age - 1
         yc, yz = year_can_chi(year)
         sos = _van_dieu_van(base, yc, yz)
-        rows.append({"tuoi": age, "nam": year, "can_chi": f"{yc}{yz}",
+        rows.append({"tuoi": age, "nam": year, "can_chi": f"{yc} {yz}",
                      "dieu_van": _pack(sos, tra)})
     return {"basic_so": base, "birth_year_lap_xuan": birth_year, "luu_nien": rows,
-            "_phap": "流年取数法 — 基本数 + mỗi năm(干支) → 2 条文. Khung NIÊN (THỂ)."}
+            "_phap": "Phép Lưu niên thủ số — số cơ bản cộng can chi từng năm → 2 điều văn mỗi năm. Khung niên (thể)."}
