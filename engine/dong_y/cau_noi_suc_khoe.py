@@ -16,8 +16,35 @@ CAO khi hai mắt CÙNG chỉ một tạng. Iron #9: đọc để DƯỠNG–PH�
 from __future__ import annotations
 
 import logging
+import re
 
 logger = logging.getLogger(__name__)
+
+_INTERNAL_BOOK_SLUG_RE = re.compile(r"\btuvifull-[a-z0-9-]+\b", re.IGNORECASE)
+_PUBLIC_TU_VI_SOURCE = "Tư liệu Tử Vi cổ truyền (đối chiếu cấu trúc)"
+
+
+def _clean_public_nguon(raw: object) -> str:
+    """Làm sạch tên nguồn/slug nội bộ non-PD trước khi trả ra tuyến công khai."""
+    text = str(raw or "").strip()
+    if not text:
+        return _PUBLIC_TU_VI_SOURCE
+    if _INTERNAL_BOOK_SLUG_RE.search(text):
+        return _PUBLIC_TU_VI_SOURCE
+    from engine.tu_vi.public_sanitize import clean_tu_vi_3layer_text
+
+    cleaned = clean_tu_vi_3layer_text(text, is_source_field=True)
+    return cleaned or _PUBLIC_TU_VI_SOURCE
+
+
+def _clean_thoi_diem_sao(raw: object) -> dict | None:
+    """Giữ cảnh báo cấu trúc Thiên Thương/Sứ nhưng bỏ quote_goc & nguồn non-PD."""
+    if not isinstance(raw, dict):
+        return None
+    out = {k: v for k, v in raw.items() if k != "quote_goc"}
+    if "nguon" in out:
+        out["nguon"] = _clean_public_nguon(out["nguon"])
+    return out
 
 
 
@@ -41,9 +68,9 @@ def mat_tu_vi(birth_datetime_local: str, gender: str = "nam", timezone: str = "A
         "cung": {"vi_tri": blk["vi_tri"], "sao": blk["sao"]},
         "hanh_tang": _norm_hanh(tnh.get("hanh", "")),
         "tang": tnh.get("tang", ""),
-        "benh_co_nguon": [{"noi_dung": g["dich"], "nguon": g["nguon"]}
+        "benh_co_nguon": [{"noi_dung": g["dich"], "nguon": _clean_public_nguon(g.get("nguon"))}
                           for g in blk.get("sao_nguon", [])[:3]],
-        "thoi_diem_sao": blk.get("thuong_su_canh_bao"),   # Thiên Thương/Sứ hội sát (nếu động)
+        "thoi_diem_sao": _clean_thoi_diem_sao(blk.get("thuong_su_canh_bao")),   # Thiên Thương/Sứ hội sát (nếu động)
     }
 
 
@@ -122,13 +149,13 @@ def cau_noi_suc_khoe(*, birth_datetime_local: str, gender: str = "nam",
                or "(chưa có mô tả bệnh có nguồn)"
         if bt.get("available") and bt.get("thang_can_giu"):
             khi = ", ".join(bt["thang_can_giu"][:3])
-            cau_noi.append(f"CÁI GÌ (Tử Vi): giữ **{tang}** — biểu hiện dõi theo: {benh}.")
+            cau_noi.append(f"CÁI GÌ (Tử Vi): giữ {tang} — biểu hiện dõi theo: {benh}.")
             cau_noi.append(f"KHI NÀO (Bát Tự): các kỳ áp lực trong {year} → {khi}.")
             cau_noi.append(f"→ CẦU NỐI: vào các kỳ trên, chú ý {tang.split(',')[0]}"
                            + (f" (hai mắt cùng chỉ tạng {tang_tv} — độ tin cao)." if khop
                               else "; đối chiếu thêm thể trạng Bát Tự."))
         else:
-            cau_noi.append(f"CÁI GÌ (Tử Vi): giữ **{tang}** — {benh}. (Mắt Bát Tự chưa mở "
+            cau_noi.append(f"CÁI GÌ (Tử Vi): giữ {tang} — {benh}. (Mắt Bát Tự chưa mở "
                            "được để ghép thời điểm.)")
     # bổ sung: hành lệch ngưỡng Bát Tự như lớp đối chiếu (khớp schema kieu/loi_sach của suc_khoe v2)
     for w in (bt.get("tang_thua_thieu") or [])[:2]:
@@ -144,5 +171,5 @@ def cau_noi_suc_khoe(*, birth_datetime_local: str, gender: str = "nam",
         "disclaimer": ("Hai mắt để SOI cho DƯỠNG–PHÒNG (giữ gìn + khám đúng lúc), KHÔNG "
                        "đoán ngày dữ / tử vong / gọi tên tai họa, KHÔNG thay khám–thuốc. "
                        "Tử Vi (sao) và Bát Tự (khí) là hai phái độc lập, ở đây đối chiếu "
-                       "chéo — khớp thì tin cao, lệch thì flag để xét thêm."),
+                       "chéo — khớp thì tin cao, lệch thì đánh dấu để xem lại thêm."),
     }

@@ -46,3 +46,34 @@ def test_mat_bat_tu_nham_van_tra_mat_tu_vi():
     r = bridge.cau_noi_suc_khoe(birth_datetime_local="1988-06-05T23:30", gender="nam", year=2030)
     assert r["status"] == "ok"
     assert r["hai_mat"]["tu_vi_CAI_GI"]["available"]
+
+
+def test_khong_ro_ban_quyen_slug_quote_markdown_va_jargon():
+    """Chặn rò Vũ Tài Lục / tuvifull-* / quote_goc / '**' / 'flag để xét thêm' (YICHRONOS-351-SK-01)."""
+    import json
+
+    blob = json.dumps(_R, ensure_ascii=False)
+    for bad in (
+        "Vũ Tài Lục",
+        "tuvifull-",
+        "quote_goc",
+        "dao-tao-sau-giao-trinh",
+        "**",
+        "flag để xét thêm",
+    ):
+        assert bad not in blob, f"Rò chuỗi cấm: {bad}"
+
+    assert bridge._clean_public_nguon("tuvifull-tuvidausotoanthu-ban-full-dich") == (
+        "Tư liệu Tử Vi cổ truyền (đối chiếu cấu trúc)"
+    )
+    assert "tuvifull-" not in bridge._clean_public_nguon(
+        "tuvifull-trung-chau-phai-tu-vi-dau-so-dao-tao-sau-giao-trinh-ha-conve"
+    )
+    assert "Vũ Tài Lục" not in bridge._clean_public_nguon("Tử Vi Đẩu Số Toàn Thư (Vũ Tài Lục)")
+    cleaned_ts = bridge._clean_thoi_diem_sao({
+        "sao_thoi_diem": ["Thiên Sứ"],
+        "nguon": "Tử Vi Đẩu Số Toàn Thư (Vũ Tài Lục)",
+        "quote_goc": "Đoạn trích gốc không được xuất công khai.",
+    })
+    assert "quote_goc" not in cleaned_ts
+    assert "Vũ Tài Lục" not in cleaned_ts["nguon"]
