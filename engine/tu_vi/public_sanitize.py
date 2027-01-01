@@ -51,7 +51,21 @@ _SOURCE_DICT_KEYS: frozenset[str] = frozenset({
 
 # Quy tắc lọc chung áp dụng cả trong lời đọc lẫn khe nguồn (KHÔNG chạm sao Thiên Lương hay từ thường).
 _GENERAL_NON_PD_RULES: tuple[tuple[re.Pattern[str], str], ...] = (
+    # Mã kho nội bộ `tuvifull-*` và slug sách `sao_noi_dung` (đặt trước quy tắc chung để không lọt slug thô hay sót hậu tố `-2`).
+    (re.compile(r"(?<![a-zA-Z0-9_-])tuvifull-trung-chau-phai-tu-vi-dau-so-dao-tao-sau-giao-trinh-ha-conve(?![a-zA-Z0-9_-])", re.IGNORECASE), "Hệ phái cổ truyền"),
+    (re.compile(r"(?<![a-zA-Z0-9_-])tuvifull-tu-vi-dau-so-tuong-te(?![a-zA-Z0-9_-])", re.IGNORECASE), "Tử Vi Đẩu Số Tường Tế"),
+    (re.compile(r"(?<![a-zA-Z0-9_-])tuvifull-luan-giai-cac-chinh-tinh(?![a-zA-Z0-9_-])", re.IGNORECASE), "Luận giải các chính tinh"),
+    (re.compile(r"(?<![a-zA-Z0-9_-])tuvifull-tuvidausotoanthu-ban-full-dich(?![a-zA-Z0-9_-])", re.IGNORECASE), "Tử Vi Đẩu Số Toàn Thư"),
+    (re.compile(r"(?<![a-zA-Z0-9_-])tuvifull-[a-z0-9_-]+", re.IGNORECASE), "Tư liệu Tử Vi"),
+    (re.compile(r"(?<![a-zA-Z0-9_-])trung-chau-tu-vi-dau-so-2(?![a-zA-Z0-9_-])", re.IGNORECASE), "Hệ phái cổ truyền"),
+    (re.compile(r"(?<![a-zA-Z0-9_-])tu-vi-ham-so(?![a-zA-Z0-9_-])", re.IGNORECASE), "Hệ quy chiếu cổ truyền"),
+    (re.compile(r"(?<![a-zA-Z0-9_-])tu-vi-dau-so-toan-thu-vu-tai-luc(?![a-zA-Z0-9_-])", re.IGNORECASE), "Tử Vi Đẩu Số Toàn Thư (bản cổ)"),
+    (re.compile(r"(?<![a-zA-Z0-9_-])tu-vi-nghiem-ly-toan-thu-thien-luong(?![a-zA-Z0-9_-])", re.IGNORECASE), "Hệ phái đối chiếu cổ truyền"),
+    (re.compile(r"(?<![a-zA-Z0-9_-])tuvi-toan-thu-lht-zh(?![a-zA-Z0-9_-])", re.IGNORECASE), "Tử Vi Đẩu Số Toàn Thư (bản Hán)"),
+    (re.compile(r"(?<![a-zA-Z0-9_-])can-chi-thong-luan(?![a-zA-Z0-9_-])", re.IGNORECASE), "Can Chi Thống Luận"),
+    (re.compile(r"(?<![a-zA-Z0-9_-])ly-thuyet-tuong-so-hoang-tuan(?![a-zA-Z0-9_-])", re.IGNORECASE), "Tư liệu tướng số cổ truyền"),
     # Cụm đầy đủ kèm ngoặc tác giả / phụ chú đặt trước để tránh lặp từ kiểu "bản bản cổ truyền".
+    (re.compile(r"\bcổ[ \t]+pháp[ \t]+Trung[ \t]{1,2}Châu\b", re.IGNORECASE), "cổ pháp truyền thống"),
     (re.compile(r"Tân[ \t]{1,2}Biên\s*\(\s*Vân[ \t]{1,2}Đằng[ \t]{1,2}Thái[ \t]{1,2}Thứ[ \t]{1,2}Lang\s*\)", re.IGNORECASE), "Tư liệu Tử Vi tổng hợp"),
     (re.compile(r"Trung[ \t]{1,2}Châu\s*\(\s*Vương[ \t]{1,2}Đình[ \t]{1,2}Ch[iỉ]\s*\)", re.IGNORECASE), "Hệ phái cổ truyền"),
     (re.compile(r"Trần[ \t]{1,2}Đoàn\s*\(\s*Toàn[ \t]{1,2}Thư\s*[—–-]\s*Vũ[ \t]{1,2}Tài[ \t]{1,2}Lục\s*\)", re.IGNORECASE), "Tử Vi Đẩu Số Toàn Thư (bản cổ)"),
