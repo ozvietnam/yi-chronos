@@ -112,7 +112,7 @@ const ELEMENT_COLOR = {
 };
 
 const presetChanThuong = [
-  "Đứt gân đầu gối — mổ rồi đang hồi phục",
+  "Mỏi gân cơ, đang hồi phục sau vận động",
   "Đau lưng kéo dài",
   "Mất ngủ, lo nghĩ nhiều",
   "Tiêu hóa kém, ăn không ngon",
