@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from engine.yi_wiki.life_overview import generate_life_overview
+from engine.yi_wiki.life_overview import _dai_van, generate_life_overview
 
 
 def test_life_overview_attaches_plain_duals_and_seasonal_bridge() -> None:
@@ -22,3 +22,32 @@ def test_life_overview_attaches_plain_duals_and_seasonal_bridge() -> None:
     dt_pd = rep["section_3_dung_than"]["plain_dual"]
     assert dt_pd["code"] == "dung"
     assert dt_pd["plain_label"] == "Hành giữ nhịp cân bằng chính"
+
+    vans = rep["section_4_dai_van"]["vans"]
+    assert len(vans) == 8
+    for v in vans:
+        assert v["stem_plain"]["plain_label"]
+        assert v["stem_plain"]["tuong_doi_song_hien_dai"]
+        assert v["nap_am_plain"]["plain_label"]
+        assert v["nap_am_plain"]["tuong_doi_song_hien_dai"]
+
+
+def test_dai_van_omits_missing_or_invalid_plain_keys() -> None:
+    bt = {
+        "dung_than": {"all_roles": {"mộc": "self"}},
+        "dai_van": {
+            "cycles": [
+                {
+                    "stem": "Giáp",
+                    "branch": "Tý",
+                    "start_age": 10,
+                    "end_age": 19,
+                    "stem_plain": "invalid",
+                }
+            ]
+        },
+    }
+    vans = _dai_van(bt, 12)
+    assert len(vans) == 1
+    assert "stem_plain" not in vans[0]
+    assert "nap_am_plain" not in vans[0]
