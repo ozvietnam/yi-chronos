@@ -860,3 +860,26 @@ Giữ nguyên các mục `1–4` của mốc `100` PR ở trên để tương th
 - **Cổng chặn CI (`scripts/ci/gate.sh`):** **`EXPECTED_FILES=363`** gồm đủ `tests/test_repo_zero_exc_and_tb.py` và `tests/test_dot173_api_err_no_leak.py` (quét `>= 600` tệp `.py` trong `api/`, `engine/`, `core/`).
 - **Kho tri thức & hiển thị:** **`86`** chuyên khảo (`01..86`); **`63/63`** Định Lý Gốc (`14` nhãn, `min=3`); **`31/31`** Hình Tượng Hiện Đại (`14` + `13` + `4`); `goc_khi.json` giữ trung thực **`71`** mục chưa dẫn (`chua_ro=10, nguoc=31, so_dem=19, di_kem=11`); **`GIU = {}`**.
 - **Giao diện trực tiếp:** `#1920` đã xác nhận hoạt động trên `kinhdich.online` (`ChieuDomKinhPanel-jw71Cgg8.js`, không còn `statusText` thô).
+
+## 34. Mốc `444` PR, `86` Chuyên Khảo & Khép Trọn 4 Trụ `decisions/0057`
+
+> **Quy ước kiểm đếm:** `435` (Mục 33) `+ 9` PR chuỗi `yi-tu-vi` đã gộp (`#1961, #1973, #1976, #1977, #1978, #1979, #1982, #1983, #1984`) `= 444` PR đã gộp; **`86`** chuyên khảo (`01..86`); **`47`** ấn phẩm PDF A4 mới (`831` trang, **`17.852.458 B`** — kế thừa từ Mục 14–33). Trên `origin/main @ 2060f4ee0`, cổng CI đạt **`EXPECTED_FILES=393`** và Docker nhúng tường minh **`299` PDF công cộng** (`_extract_embedded_pdf_copies`, giữ nguyên **`35` layer Stage 2**; phần tăng `363 → 393` và `291 → 299` đến từ lô anh em `#1957` `3711caadc` nằm ngoài bộ đếm `+9` của `yi-tu-vi`).
+
+### 34.1. Danh sách `+9` PR mới đã gộp (`#1961..#1984`)
+
+| PR | Commit gộp (`main`) | Nội dung chính |
+| ---: | --- | --- |
+| `#1961` | `fbf843fb2` | Khép đầu-cuối Đinh Mùi 2027: cổng `GET /api/tu-vi/luu-nien-12-thang` (khóa `_validate_timezone`, `normalize_gender_nfc`, chặn ngày thiếu giờ), `getLuuNien12Thang()` & ngăn 3 tầng đời thường trong `LuuNguyet2027Card.vue` (`GIU = {}`). |
+| `#1973` | `221bedab6` | Che `{exc}` WeasyPrint ở `engine/yi_library/restored_books.py` và gỡ lỗi ngẫu nhiên chuỗi hex `"1990"` trong `TrangChu.test.js`. |
+| `#1976` | `657d09697` | **`holistic_verifier` V2** (`verifier_revision: 2`): cân bằng mật độ sao nhóm `Thực tế & kỷ luật` (`16/600 → 103/600`), nâng entropy (`2,1206 → 2,2896` bit), hạ Jaccard Tầng 1 trên `N = 600` từ **`0,6754 → 0,4432`** (`-34,4%`, trùng y hệt `3,773% → 0,163%`, `0` từ chuyên môn/tiên tri). |
+| `#1977` | `1265c8db1` | Cập nhật Tổng Mục Lục Mục 33 mốc `435` PR & `86` chuyên khảo (`#1931..#1967`) & khóa `test_dot435_index_435.py`. |
+| `#1978` | `a0d919102` | `HolisticTuViPanel.vue`: ưu tiên hiển thị `tier1_plain_vi.lines` chống Barnum (lọc trùng `headline` và `solar.summary_vi`, lùi về `thanh_troc.signals_vi` khi thiếu). |
+| `#1979` | `0a711c912` | Dựng `client/webapp/src/lib/namAmLich.js` (`146` mốc Tết Việt Nam `UTC+7` từ `1900..2045`, dịch `+1h` giờ `Tý` `23:00`, đối chiếu `438/438` khớp `solar_to_lunar`), gắn vào `ChieuDomKinhPanel.vue` & `TuViLaSoPanel.vue`. |
+| `#1982` | `d814184a8` | Dọn `5` điểm `P2/P3` sau `#1976..#1978` (câu `area_line` mượt, phủ đủ `14/14` chính tinh trong `test_dot432`, nới `EXPECTED_FILES >= 363` ở `test_dot435`, đường dẫn tuyệt đối `_WIKI_DB` ở `engine/tu_vi/van_han.py`). |
+| `#1983` | `ca9338b88` | Đồng bộ `namAmLichHienTai()` (`UTC+7`) thay năm dương lịch tại `DangSonPanel.vue` & `HoangCucPanel.vue`. |
+| `#1984` | `2060f4ee0` | Truyền `:gender="activePerson?.gender || 'nam'"` từ dải Tết Đinh Mùi 2027 trên `TrangChu.vue` vào `<LuuNguyet2027Card>`. |
+
+### 34.2. Khép trọn 4 trụ `decisions/0057` & bất biến dữ liệu
+- **4 trụ thực chiến:** **(1)** `goc_khi.json` giảm trung thực `76 → 71` (`chua_ro: 15 → 10`, không bịa trích dẫn, `#1933`); **(2)** kiểm định đa biến chống Barnum `N = 600` (`#1962`) + `holistic_verifier` V2 (`#1976`, `#1978`, `#1982`); **(3)** `321` thẻ biên dịch qua đủ `12/12` môn & bí danh `"cung cộng sự"` (`#1942`); **(4)** Vận Năm Đinh Mùi 2027 & 12 tháng Lưu Nguyệt 3 tầng đời thường đầu-cuối (`#1951`, `#1961`, `#1979`, `#1983`, `#1984`).
+- **Cổng CI & bất biến trên `origin/main @ 2060f4ee0`:** **`EXPECTED_FILES=393`** (`3` bất biến AST Zero-PII toàn kho); **`299` PDF công cộng Docker** (`35` layer Stage 2); **`86`** chuyên khảo (`01..86`); **`63/63`** Định Lý Gốc (`14` nhãn, `min=3`); **`31/31`** Hình Tượng Hiện Đại (`14` + `13` + `4`); **`goc_khi.json = 71`** (`chua_ro=10, nguoc=31, so_dem=19, di_kem=11`); **`GIU = {}`**.
+- **Lưu ý kiểm chứng sống:** tại thời điểm mở Mục 34 (`2060f4ee0`), `kinhdich.online` đang phục vụ gói `assets/index-Cn1HfB-4.js`; cổng `/api/tu-vi/luu-nien-12-thang` trả `404` do Coolify chưa dựng xong bản sau `#1961` — sẽ rà lại sau khi triển khai hoàn tất.
