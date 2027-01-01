@@ -1,0 +1,24 @@
+{
+  "book_id": "ha-lac-cuu-chuong-toan-thuat-luu-huy-pd",
+  "title_vi": "Cửu Chương Toán Thuật (Lưu Huy · Lý Thuần Phong Chú — 9 Quyển)",
+  "title_orig": "九章算術 (劉徽 · 李淳風注本)",
+  "author": "Trương Thương · Cảnh Thọ Xương (Hán); Lưu Huy chú (Ngụy 263); Lý Thuần Phong thích (Đường)",
+  "year": 263,
+  "subject_id": "ha_lac_hoang_cuc",
+  "subject": "ha_lac_hoang_cuc",
+  "school": "ha_lac",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E4%B9%9D%E7%AB%A0%E7%AE%97%E8%A1%93",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 28614,
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Cửu Chương Toán Thuật (9 quyển · 246 bài toán — Lưu Huy chú năm 263, Lý Thuần Phong chú thích thời Đường, Bào Hoán Chi hậu tự năm 1200, Lý Tịch Âm Nghĩa & Tứ Khố Toàn Thư Đề Yếu 1784): Tề Đồng Thuật, Cát Viên Thuật (3,1416), Mâu Hợp Phương Cái, Dương Mã - Miết Nhu, Doanh Bất Túc, Phương Trình Chính Phụ Thuật, Câu Cổ Trùng Sai và Từ điển 4 cột. Kho PD ha_lac_hoang_cuc / ha_lac."
+}
