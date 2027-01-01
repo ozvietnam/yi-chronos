@@ -4,6 +4,7 @@ import { getLifeTimeline } from "../lib/api";
 import { useActivePersonBirth } from "../stores/useActivePersonBirth.js";
 import ActivePersonBar from "./ActivePersonBar.vue";
 import { lucSinhThat } from "../lib/dongHo.js";
+import { layHinhTuongCungHoangDao } from "../lib/cungHoangDaoHinhTuong.js";
 
 const BODY_VI = {
   saturn: "Thổ Tinh",
@@ -25,7 +26,7 @@ const BODY_COLOR = {
   saturn: "#a07a5a",
   jupiter: "#d68a4a",
   uranus: "#4ab0c2",
-  neptune: "#9a7ac8",
+  neptune: "#4e8ba8",
   pluto: "#c25a78"
 };
 
@@ -43,6 +44,14 @@ const ASPECT_DESC = {
 
 const inputBirth = ref("");
 useActivePersonBirth(inputBirth, { onReady: loadTimeline }); // nhập 1 lần → tự vẽ; đổi profile → vẽ lại
+
+function milestoneSignLabel(raw) {
+  const card = layHinhTuongCungHoangDao(raw);
+  return card ? `${card.ten} (${card.nguyen_to})` : (typeof raw === "string" ? raw : "");
+}
+const selectedMilestoneCard = computed(() =>
+  selectedMilestone.value ? layHinhTuongCungHoangDao(selectedMilestone.value.transit_sign) : null
+);
 const inputSpan = ref(90);
 const data = ref(null);
 const loading = ref(false);
@@ -279,9 +288,17 @@ function fmtAge(age) {
         <p class="detail-desc">{{ ASPECT_DESC[selectedMilestone.aspect_type] }}</p>
         <p class="detail-meta">
           {{ BODY_VI[selectedMilestone.transit_body] }} đang ở
-          <b>{{ selectedMilestone.transit_sign }} {{ selectedMilestone.transit_degree }}°</b>
+          <b>{{ milestoneSignLabel(selectedMilestone.transit_sign) }} {{ selectedMilestone.transit_degree }}°</b>
           khi sự kiện xảy ra.
         </p>
+        <div v-if="selectedMilestoneCard" class="lt-dual-card" data-test="life-timeline-dual-imagery">
+          <p class="lt-dual-kicker">Cung quá cảnh · {{ selectedMilestoneCard.ten }} ({{ selectedMilestoneCard.nguyen_to }})</p>
+          <div class="lt-dual-grid">
+            <p><strong>Thiên nhiên:</strong> {{ selectedMilestoneCard.thien_nhien }}</p>
+            <p><strong>Đời sống 2027:</strong> {{ selectedMilestoneCard.doi_song_2027 }}</p>
+          </div>
+          <p class="lt-dual-lai"><strong>Cách giữ nhịp:</strong> {{ selectedMilestoneCard.cam_lai }}</p>
+        </div>
       </div>
 
       <div class="decade-list">
@@ -613,4 +630,19 @@ function fmtAge(age) {
     box-sizing: border-box;
   }
 }
+.lt-dual-card {
+  margin-top: 8px; padding: 10px 12px; border-radius: 8px;
+  border: 1px solid var(--read-border); border-left: 3px solid var(--read-rule);
+  background: var(--read-bg-soft);
+}
+.lt-dual-card .lt-dual-kicker {
+  margin: 0 0 5px; font-size: 11px; font-weight: 700;
+  letter-spacing: 0.03em; text-transform: uppercase; color: var(--read-heading);
+}
+.lt-dual-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  gap: 4px 12px;
+}
+.lt-dual-card p { margin: 0; font-size: 12.5px; line-height: 1.45; color: var(--read-text-soft); }
+.lt-dual-card .lt-dual-lai { margin-top: 5px; color: var(--read-text); }
 </style>

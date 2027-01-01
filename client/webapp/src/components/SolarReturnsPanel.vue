@@ -5,6 +5,30 @@ import { useActivePersonBirth } from "../stores/useActivePersonBirth.js";
 import ActivePersonBar from "./ActivePersonBar.vue";
 import { lucSinhThat } from "../lib/dongHo.js";
 import { aspectVi, bodyVi } from "../lib/astroVi.js";
+import { layHinhTuongCungHoangDao } from "../lib/cungHoangDaoHinhTuong.js";
+
+function signVi(sign) {
+  if (typeof sign !== "string") return "";
+  const key = sign.trim().toLowerCase();
+  return Object.hasOwn(SIGN_VI, key) ? SIGN_VI[key] : sign;
+}
+function signGlyph(sign) {
+  if (typeof sign !== "string") return "";
+  const key = sign.trim().toLowerCase();
+  return Object.hasOwn(SIGN_GLYPH, key) ? SIGN_GLYPH[key] : "";
+}
+function solarDualCards(chart) {
+  if (!chart) return [];
+  const moon = layHinhTuongCungHoangDao(chart.moon_sign);
+  const asc = layHinhTuongCungHoangDao(chart.ascendant?.sign);
+  if (moon && asc && moon.ma === asc.ma) {
+    return [{ key: `same-${moon.ma}`, kicker: `Mặt Trăng & Cung Mọc cùng cung · ${moon.ten} (${moon.nguyen_to})`, card: moon }];
+  }
+  const out = [];
+  if (moon) out.push({ key: `moon-${moon.ma}`, kicker: `Mặt Trăng · ${moon.ten} (${moon.nguyen_to})`, card: moon });
+  if (asc) out.push({ key: `asc-${asc.ma}`, kicker: `Cung Mọc · ${asc.ten} (${asc.nguyen_to})`, card: asc });
+  return out;
+}
 
 const SIGN_VI = {
   aries: "Bạch Dương", taurus: "Kim Ngưu", gemini: "Song Tử",
@@ -142,11 +166,11 @@ function toggleExpand(age) {
           <div class="sr-card-body">
             <div class="line">
               <span class="lbl">Trăng</span>
-              <span class="val">{{ SIGN_GLYPH[r.chart.moon_sign] }} {{ SIGN_VI[r.chart.moon_sign] }}</span>
+              <span class="val">{{ signGlyph(r.chart.moon_sign) }} {{ signVi(r.chart.moon_sign) }}</span>
             </div>
             <div v-if="r.chart.ascendant" class="line">
               <span class="lbl">Mọc</span>
-              <span class="val">{{ SIGN_GLYPH[r.chart.ascendant.sign] }} {{ SIGN_VI[r.chart.ascendant.sign] }}</span>
+              <span class="val">{{ signGlyph(r.chart.ascendant.sign) }} {{ signVi(r.chart.ascendant.sign) }}</span>
             </div>
             <div class="line element">
               <span class="lbl">Trội</span>
@@ -159,12 +183,24 @@ function toggleExpand(age) {
           <div v-if="expanded === r.age" class="sr-detail">
             <p class="moment">Khoảnh khắc UTC: <code>{{ r.date_utc }}</code></p>
             <p class="moment">Giờ VN: <b>{{ fmtTime(r.date_utc) }}</b></p>
+            <template v-for="cards in [solarDualCards(r.chart)]" :key="'sr-dual-' + r.age">
+              <div v-if="cards.length" class="sr-dual-imagery" data-test="solar-return-dual-imagery" @click.stop>
+                <article v-for="item in cards" :key="item.key" class="sr-dual-card">
+                  <p class="sr-dual-kicker">{{ item.kicker }}</p>
+                  <div class="sr-dual-grid">
+                    <p><strong>Thiên nhiên:</strong> {{ item.card.thien_nhien }}</p>
+                    <p><strong>Đời sống 2027:</strong> {{ item.card.doi_song_2027 }}</p>
+                  </div>
+                  <p class="sr-dual-lai"><strong>Cách giữ nhịp:</strong> {{ item.card.cam_lai }}</p>
+                </article>
+              </div>
+            </template>
 
             <h5>Vị trí thiên thể</h5>
             <ul class="bodies">
               <li v-for="b in r.chart.bodies" :key="b.name">
                 <span class="bn">{{ bodyVi(b.name) }}</span>
-                <span class="bs">{{ SIGN_GLYPH[b.sign] }} {{ SIGN_VI[b.sign] }}</span>
+                <span class="bs">{{ signGlyph(b.sign) }} {{ signVi(b.sign) }}</span>
                 <span class="bd">{{ b.sign_degree.toFixed(1) }}°</span>
                 <span v-if="b.is_retrograde" class="retro">℞</span>
               </li>
@@ -308,4 +344,23 @@ function toggleExpand(age) {
   .sr-presets { flex-wrap: wrap; }
   .preset-btn, .apply-btn { min-height: 44px; }
 }
+.sr-dual-imagery {
+  margin: 8px 0; display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 8px;
+}
+.sr-dual-card {
+  padding: 10px 12px; border-radius: 8px;
+  border: 1px solid var(--read-border); border-left: 3px solid var(--read-rule);
+  background: var(--read-bg-soft);
+}
+.sr-dual-card .sr-dual-kicker {
+  margin: 0 0 5px; font-size: 11px; font-weight: 700;
+  letter-spacing: 0.03em; text-transform: uppercase; color: var(--read-heading);
+}
+.sr-dual-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  gap: 4px 12px;
+}
+.sr-dual-card p { margin: 0; font-size: 12.5px; line-height: 1.45; color: var(--read-text-soft); }
+.sr-dual-card .sr-dual-lai { margin-top: 5px; color: var(--read-text); }
 </style>
