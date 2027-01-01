@@ -1,0 +1,25 @@
+{
+  "book_id": "lich-do-thu-bien-dia-du-tong-luan-q34-35-pd",
+  "title_vi": "Đồ Thư Biên (Chương Hoàng · Quyển 34–35 · Dư Địa Tổng Luận & Nam Bắc Lưỡng Đô Hình Thắng)",
+  "title_orig": "Do Thu Bien Quyen 34 va 35 (Kham Dinh Tu Kho Toan Thu ban)",
+  "author": "Chương Hoàng (Minh Vạn Lịch)",
+  "author_vi": "Chương Hoàng (1527–1608, người Nam Xương · thu vào Khâm Định Tứ Khố Toàn Thư Tử bộ Loại thư)",
+  "era_vi": "Minh Vạn Lịch (1527–1608) · hiệu đính Tứ Khố Toàn Thư thời Càn Long",
+  "school": "phong_thuy",
+  "subject_id": "lich_phong_thuy",
+  "source_edition": "Khâm Định Tứ Khố Toàn Thư, Tử bộ, Loại thư loại — Quyển 34 (Dư Địa Tổng Luận · Lưỡng Giới · Tam Cán · Xuyên Thiểm – Giang Hoài) và Quyển 35 (Tam Long Đế Đô · Bắc Trực · Kinh Đông Thủy Lợi)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Đồ Thư Biên Quyển 34 và 35 của Chương Hoàng trên nguồn Tứ Khố sạch (86 thẻ chữ khuyết ảnh khắc mộc bản gồm 50 ở Q.34 + 36 ở Q.35 và 229 mục tiểu chú Tứ Khố gồm 58 ở Q.34 + 171 ở Q.35 bóc tách sạch): 35.377 ký tự (Q.34 20.732 + Q.35 14.644) / 81 đoạn / 34.819 chữ Hán thuộc bộ CJK chuẩn và mở rộng A–G (2 mã hiếm vùng B là 2239E x5 và 248E5 x4). Khảo cứu Nhất Hành Lưỡng Giới, Ngô Thảo Lư Tam Cán, Tam Long Đế Đô (Bắc Kinh thuận kết vs Nam Kinh Hồi Long cố tổ), Nguyễn An dựng Bắc Bình và nghị luận 10 lợi – 10 hại Kinh Đông Thủy Lợi. Tủ sách phong_thuy.",
+  "bytes_utf8": 36307
+}

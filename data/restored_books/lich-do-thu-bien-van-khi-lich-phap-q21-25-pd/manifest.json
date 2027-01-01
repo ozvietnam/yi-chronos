@@ -1,0 +1,23 @@
+{
+  "book_id": "lich-do-thu-bien-van-khi-lich-phap-q21-25-pd",
+  "title_vi": "Đồ Thư Biên (Tứ Khố Toàn Thư — Quyển 21–25 · Ngũ Vận Lục Khí & Toán Học Lịch Pháp)",
+  "author_vi": "Chương Hoàng (tự Bản Thanh, đời Minh)",
+  "era_vi": "Minh (dẫn lịch Vạn Lịch năm thứ 3 Ất Hợi — 1575 CN; Tứ Khố 1781)",
+  "school": "lich_phong_thuy",
+  "subject_id": "lich_phong_thuy",
+  "source_edition": "Khâm Định Tứ Khố Toàn Thư (Văn Uyên Các), Tử bộ, Loại thư loại, Q.21–Q.25 (5 tệp)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán toán lịch từ Đồ Thư Biên Q.21–Q.25 (Văn Uyên Các Tứ Khố Toàn Thư, 5 tệp nguồn sau cắt thật dòng bản quyền: 102.771 ký tự / 2.207 dòng / 98.516 chữ Hán thuộc bộ CJK chuẩn và mở rộng A–G, đúng 53 mã chữ hiếm qua 5 bộ mở rộng A/B/C/D/F): nguyệt lệnh, khắc lậu, ngũ vận lục khí (đính chính lỗi Chi đức phù Canh Thìn thay Canh Thân), đối chiếu Thái Sơ — Đại Diễn — Thụ Thời và phát hiện 3 lỗi số học lớn ở Q.24 (ngưỡng nhuận dư +100 phần 186.652,09 thay 186.552,09; 194.313 họa gán nhầm 1 năm 12 tháng thay 19 năm; tổng 108.753,40 chép nhầm 80 phần). Kho PD lich_phong_thuy.",
+  "bytes_utf8": 22411
+}

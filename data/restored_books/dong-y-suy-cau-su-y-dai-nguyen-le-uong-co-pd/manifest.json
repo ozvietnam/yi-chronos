@@ -1,0 +1,25 @@
+{
+  "book_id": "dong-y-suy-cau-su-y-dai-nguyen-le-uong-co-pd",
+  "title_vi": "Suy Cầu Sư Ý (Đái Nguyên Lễ · Uông Cơ · Khâm Định Tứ Khố Toàn Thư)",
+  "title_orig": "Suy Cau Su Y (Dai Nguyen Le · Uong Co · Kham Dinh Tu Kho Toan Thu)",
+  "author": "Đái Nguyên Lễ · Uông Cơ (Minh, Tứ Khố Toàn Thư)",
+  "author_vi": "Đái Nguyên Lễ (tự Tư Cung, truyền nhân Chu Đan Khê) · Uông Cơ (tự Tỉnh Chi, 1463–1539) hiệu khắc",
+  "era_vi": "Cuối Nguyên – Minh (Khâm Định Tứ Khố Toàn Thư)",
+  "school": "dong_y_van_khi",
+  "subject_id": "kinh_dich",
+  "source_edition": "Văn bản công sản Khâm Định Tứ Khố Toàn Thư — Suy Cầu Sư Ý (Đề Yếu, Nguyên Tự 1534, Quyển Thượng, Quyển Hạ)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Suy Cầu Sư Ý của Đái Nguyên Lễ do Uông Cơ sưu tầm hiệu khắc tại Hấp Huyện năm Gia Tĩnh Giáp Ngọ (1534) trên bản Khâm Định Tứ Khố Toàn Thư: 24.039 ký tự / 1.198 dòng / 22.644 chữ Hán thông dụng cộng 48 chữ mở rộng vùng hiếm thứ nhất, 28 lượt chữ mở rộng vùng hiếm thứ hai và 17 chữ vùng hiếm sâu hơn (tổng 22.737 chữ Hán), giữ nguyên 14 cặp ngoặc tiểu chú, 0 ô vuông khuyết, hai chỗ ghi khuyết chữ ở mục Kinh Khủng và Trung Phong cùng 3 mặt chữ ghép cổ tại 7 vị trí kèm chú đọc. Bao quát Đề Yếu của Kỷ Quân (1778), Nguyên Tự của Uông Cơ (1534), 15 mục Quyển Thượng (chứng Ngược quân-thần-tá-sứ và nhịp giờ Tý-Ngọ-Hợi, Tiêu Khát, Hầu Thống, Trường Ung – Kiên Ung, Lao Sái – Chú bệnh, Khái Huyết, Kinh – Khủng theo Khảm Ly, Ôn bệnh Ngũ Vận Lục Khí, Chỉ Cụ Tử giải độc rượu, phép Thổ thông tiểu tiện và cứu bạo tả bằng hơn 10 cân Nhân Sâm Cao) và toàn bộ Quyển Hạ (Đại Phong, Thống Phong, Sán khí đối xứng Can Trái – Phế Phải, Hội thông Nội Thương Tam Gia, Trung Phong theo chứng Nuy, Thử – Chú Hạ – Thấp – Lục Uất – Đàm Ẩm, Tiểu Nhi Khoa ca mạch – chỉ văn – ban chẩn – 2 án thiếu niên, Phụ Sản – Biến Chưng 576 ngày, ca Lương Khoan Phụ, Tạp hợp tà và phép giữ mức Trung phòng Thái quá). Tủ sách Kinh Dịch & Triết Học · Đông Y Vận Khí.",
+  "bytes_utf8": 38563
+}

@@ -1,0 +1,25 @@
+{
+  "book_id": "lich-do-thu-bien-hoang-hoai-hai-van-chiem-trieu-hai-phong-q55-56-pd",
+  "title_vi": "Đồ Thư Biên Quyển 55–56 (Trị Thủy Hoàng Hoài · Hải Vận 13 Chặng · Khí Tượng Biển · Hải Triều & Hải Phòng)",
+  "title_orig": "Do Thu Bien Quyen 55-56 (Chuong Hoang · Hoang Hoai Hai Van Chiem Trieu & Hai Phong)",
+  "author": "Chương Hoàng (Minh, Tứ Khố Toàn Thư)",
+  "author_vi": "Chương Hoàng (người Minh · bản Khâm Định Tứ Khố Toàn Thư)",
+  "era_vi": "Minh (Khâm Định Tứ Khố Toàn Thư)",
+  "school": "phong_thuy",
+  "subject_id": "lich_phong_thuy",
+  "source_edition": "Văn bản công sản Khâm Định Tứ Khố Toàn Thư — Đồ Thư Biên Quyển 55 và Quyển 56",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Đồ Thư Biên Quyển 55–56 của Chương Hoàng trên bản Khâm Định Tứ Khố Toàn Thư: 21.331 ký tự (Q.55 có 5.804 ký tự trên 13 dòng, Q.56 có 15.526 ký tự trên 58 dòng cộng 1 ngắt dòng nối thành 72 dòng) với 20.936 chữ Hán (20.819 chữ thông dụng cộng 50 chữ vùng hiếm thứ nhất, 66 lượt chữ vùng hiếm thứ hai và 1 chữ vùng hiếm sâu hơn), giữ nguyên 15 cặp ngoặc tiểu chú ở Quyển 56, 0 ô vuông khuyết chữ và 5 vị trí chữ ghép nửa trong bản gốc. Quyển 55 bao quát Lưỡng Hà Tân Trúc Đê Áp Bá Tổng Tự, Sơ Nghị Trị Hà Sớ Lược (cửa biển Vân Thê Quan, Cao Gia Yển, phục hồi đê Bình Giang Bá Trần Tuyên), Lưỡng Hà Công Thành Sớ Lược và Trị Hà Nghị; Quyển 56 hệ thống hóa Hà Vận Hải Vận Tổng Tự, Hải Vận Khảo (Chu Thanh – Trương Tuyên, 13 chặng dài 3.450 dặm), Khí Tượng Hàng Hải (Bát Quái Thì Phong, Chiêm Tình – Phong – Vũ), Tứ Hải, Bột Hải Biện, Nam Hải (Quỳnh Châu, Giao Chỉ), Hải Triều Khảo (Dư An Đạo, Cao Ly Đồ Kinh, Thiệu Khang Tiết, Chu Tử) và Vạn Lý Hải Phòng Tổng Tự. Tủ sách Lịch Pháp – Phong Thủy.",
+  "bytes_utf8": 33994
+}

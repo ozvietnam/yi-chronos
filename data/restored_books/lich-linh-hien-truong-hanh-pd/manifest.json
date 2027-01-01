@@ -1,0 +1,23 @@
+{
+  "book_id": "lich-linh-hien-truong-hanh-pd",
+  "title_vi": "Linh Hiến (Đông Hán — Trương Hành · Vũ Trụ Học Hồn Thiên & Ám Hư)",
+  "author_vi": "Trương Hành (tự Bình Tử, đời Đông Hán)",
+  "era_vi": "Đông Hán (thế kỷ II CN)",
+  "school": "lich_phong_thuy",
+  "subject_id": "lich_phong_thuy",
+  "source_edition": "Nguyên tác Linh Hiến của Trương Hành (lưu trên Wikisource, 1 tệp nguồn)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán thiên văn hiện đại từ Linh Hiến của Trương Hành (1 tệp nguồn sau cắt thật dòng bản quyền: 1.703 ký tự / 27 dòng / 1.372 chữ Hán thuộc bộ CJK chuẩn và mở rộng A–G, 0 mã hiếm): 3 chặng khởi nguyên Minh hĩnh — Bàng hồng — Thái nguyên, định nghĩa Vũ trụ vô cực, cơ chế pha trăng & bóng Trái Đất (Ám hư) gây nguyệt thực, đường kính góc 1/736 (~29,35 phút cung), 2.500 sao nhìn thấy, 11.520 sao mờ (khớp số hào sách Hệ Từ Kinh Dịch) và thiên thạch là đá. Kho PD lich_phong_thuy.",
+  "bytes_utf8": 20934
+}

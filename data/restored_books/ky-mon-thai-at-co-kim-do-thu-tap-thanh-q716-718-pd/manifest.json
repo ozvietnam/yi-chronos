@@ -1,0 +1,23 @@
+{
+  "book_id": "ky-mon-thai-at-co-kim-do-thu-tap-thanh-q716-718-pd",
+  "title_vi": "Cổ Kim Đồ Thư Tập Thành (Quyển 716–718 · Lục Nhâm Kim Khẩu & Đại Lục Nhâm Loại Tập)",
+  "author_vi": "Trần Mộng Lỗi và ban biên soạn (đời Thanh Khang Hy — Ung Chính)",
+  "era_vi": "Thanh (khắc in đầu thế kỷ XVIII, kiêng húy Nguyên Vũ thời Khang Hy)",
+  "school": "dai_luc_nham",
+  "subject_id": "ky_mon_thai_at",
+  "source_edition": "Khâm Định Cổ Kim Đồ Thư Tập Thành, Bác vật vựng biên, Nghệ thuật điển, Q.716–Q.718 (3 tệp)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán định lượng từ Cổ Kim Đồ Thư Tập Thành Q.716–Q.718 (3 tệp nguồn sau cắt thật dòng bản quyền và 35 ký tự độ rộng bằng không: 54.441 ký tự / 3.732 dòng / 41.323 chữ Hán thuộc bộ CJK chuẩn và mở rộng A–G, đúng 1 mã chữ hiếm mở rộng A 3E84): Lục Nhâm Kim Khẩu, Vân Tiêu phú, Tam tài phú, Đại Lục Nhâm Loại Tập, Tâm ấn phú, Thần sát phú, Thiên địa nhân độn ca, định danh 12 nguyệt tương (317 lượt) và 12 thiên tướng (597 lượt, ghi nhận 55 lần kiêng húy Nguyên Vũ). Kho PD ky_mon_thai_at.",
+  "bytes_utf8": 22025
+}

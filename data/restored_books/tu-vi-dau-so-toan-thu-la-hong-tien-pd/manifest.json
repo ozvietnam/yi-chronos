@@ -1,0 +1,25 @@
+{
+  "book_id": "tu-vi-dau-so-toan-thu-la-hong-tien-pd",
+  "title_vi": "Tử Vi Đẩu Số Toàn Thư (Bản La Hồng Tiên Ấn Hành 1550)",
+  "title_orig": "Tử Vi Đẩu Số Toàn Thư (bản La Hồng Tiên ấn hành, đời Thanh)",
+  "author": "La Hồng Tiên (Minh, 1550)",
+  "author_vi": "La Hồng Tiên biên ấn (hiệu đính hệ thống Hi Di Tiên Sinh)",
+  "era_vi": "Minh (tựa Gia Tĩnh Canh Tuất 1550) · bản công sản đời Thanh",
+  "school": "tu_vi",
+  "subject_id": "tu_vi",
+  "source_edition": "Tử Vi Đẩu Số Toàn Thư (4 văn bản công sản đời Thanh: trang gốc, Quyển Một, Quyển Hai, Quyển Ba)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán nguyên điển từ Tử Vi Đẩu Số Toàn Thư bản La Hồng Tiên (1550) trên 4 văn bản công sản đời Thanh (cắt bỏ chân trang công sản gồm dòng riêng trên trang gốc, 0 ký tự độ rộng bằng không, 0 chữ Hán hiếm mở rộng): 87.684 ký tự / 5.982 dòng / 56.566 chữ Hán thuộc bộ CJK chuẩn và mở rộng A–G (trộn Giản – Phồn thể: 42 Khôi Việt, 102 Lộc Tồn, 93 Kình Dương, 45 Đà La, 46 Hóa Kỵ, 155 Thất Sát, 142 Phá Quân, 148 Tham Lang). Đối chiếu nguyên văn 5 trụ cột: Khôi-Việt/Hóa Kỵ (gồm lỗi khắc miễn/thỏ), Lộc-Kình-Đà & Điệt Tịnh, Tứ Tinh biến hóa (thuật ngữ Tứ Hóa = 0, Canh Nhật Vũ Âm Đồng & Nhâm Lương Tử Phủ Vũ), Tuần Trung & Triệt Lộ, đối cực Tử Phủ vs Sát Phá Tham. Kho PD tu_vi.",
+  "bytes_utf8": 33600
+}

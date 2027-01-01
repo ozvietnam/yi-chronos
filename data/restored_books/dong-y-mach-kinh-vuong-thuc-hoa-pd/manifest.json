@@ -1,0 +1,25 @@
+{
+  "book_id": "dong-y-mach-kinh-vuong-thuc-hoa-pd",
+  "title_vi": "Mạch Kinh (Vương Thúc Hòa · Nhị Thập Tứ Mạch & Tạng Phủ Mạch Chứng)",
+  "title_orig": "Mạch Kinh Quyển 1–10 (Tây Tấn Vương Thúc Hòa · Chu Thị Y Học Tùng Thư bản)",
+  "author": "Vương Thúc Hòa (Tây Tấn)",
+  "author_vi": "Vương Thúc Hòa (Thái y lệnh đời Tây Tấn · hệ thống hóa mạch học Nội Kinh – Nạn Kinh – Trọng Cảnh)",
+  "era_vi": "Tây Tấn (thế kỷ III) · bản Chu Thị Y Học Tùng Thư công sản",
+  "school": "dong_y_van_khi",
+  "subject_id": "kinh_dich",
+  "source_edition": "Văn bản công sản trọn bộ Tựa và Quyển 1–10 Mạch Kinh (Chu Thị Y Học Tùng Thư đối chiếu Thiên Kim Phương)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Mạch Kinh của Vương Thúc Hòa trên 11 văn bản sạch (Lời Tựa + Quyển 1–10): 87.252 ký tự / 1.730 dòng / 67.910 chữ Hán thuộc bộ CJK chuẩn và mở rộng A–G (2 mã mở rộng A là 342C x4 và 46E9 x1). Quy chuẩn Nhị Thập Tứ Mạch, 8 cặp tương loại, Ngũ Thục 3-6-9-12-xương, Thốn Quan Xích (Tả Tâm Can Thận · Hữu Phế Tỳ Mệnh Môn Tam Tiêu), Kỳ Kinh Bát Mạch, Thương Hàn Quyển 7 (19.921 ký tự · 17 mục trị pháp + 7 thiên Nhiệt Bệnh) và Tạp Bệnh – Phụ Sản – Nhi Khoa – 8 mục Quyển 10. Kho PD kinh_dich / dong_y_van_khi.",
+  "bytes_utf8": 25660
+}

@@ -1,0 +1,23 @@
+{
+  "book_id": "kinh-dich-dich-le-hue-dong-pd",
+  "title_vi": "Dịch Lệ (Tứ Khố Toàn Thư — 2 Quyển · Quy Chuẩn Giải Dịch Hán Học)",
+  "author_vi": "Huệ Đống (tự Định Vũ, đời Thanh — lãnh tụ Hán học Ngô phái)",
+  "era_vi": "Thanh (Đề yếu tháng 7 năm Càn Long 43 — 1778, Kinh bộ 1 Dịch loại)",
+  "school": "kinh_dich",
+  "subject_id": "kinh_dich",
+  "source_edition": "Khâm Định Tứ Khố Toàn Thư (Văn Uyên Các), Kinh bộ 1, Dịch loại, trọn 4 tệp nguồn",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có khảo chứng từ Dịch Lệ của Huệ Đống (Văn Uyên Các Tứ Khố Toàn Thư, 4 tệp nguồn sau cắt thật dòng bản quyền: 30.534 ký tự / 1.964 dòng / 27.722 chữ Hán thuộc bộ CJK chuẩn và mở rộng A–G, đúng 17 mã chữ hiếm gồm 10 mở rộng A, 6 mở rộng B và 1 mở rộng D là 2B74A): hệ thống 6 quy tắc Hán Dịch gốc (Tiêu tức, Bàng thông, Chi chính, Càn thăng Khôn giáng, Lưỡng tượng dịch, Phi phục), Đề yếu 1778 (90 loại, 13 khuyết, 9 mục trùng Trung hòa), dẫn Tham đồng khế 8 lần và luận đề Khôn không có đạo con. Kho PD kinh_dich.",
+  "bytes_utf8": 20843
+}

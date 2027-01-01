@@ -1,0 +1,23 @@
+{
+  "book_id": "dong-y-nhan-trai-truc-chi-q1-3-pd",
+  "title_vi": "Nhân Trai Trực Chỉ (Tứ Khố Toàn Thư — Đề Yếu, Nguyên Tự & Quyển 1–3)",
+  "author_vi": "Dương Sĩ Doanh (tự Đăng Phụ, hiệu Nhân Trai, cuối Nam Tống; Chu Sùng Chính phụ di đời Minh)",
+  "era_vi": "Nam Tống (Tự đề năm Cảnh Định Giáp Tý — 1264 CN; khắc lại Gia Tĩnh 1550; Tứ Khố 1777)",
+  "school": "dong_y_van_khi",
+  "subject_id": "kinh_dich",
+  "source_edition": "Khâm Định Tứ Khố Toàn Thư (Văn Uyên Các), Tử bộ 5, Y gia loại, Đề yếu + Nguyên tự + Q.1–Q.3 (5 tệp)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán định lượng từ Nhân Trai Trực Chỉ (Văn Uyên Các Tứ Khố Toàn Thư, 5 tệp nguồn sau cắt thật dòng bản quyền: 58.511 ký tự / 3.808 dòng / 50.786 chữ Hán thuộc bộ CJK chuẩn và mở rộng A–G, đúng 54 mã chữ hiếm qua 5 bộ mở rộng A/B/C/D/F gồm 356E x39 và 2B74A x13): khảo chứng Đề yếu 26 quyển 79 điều (tách lỗi tựa 28 quyển và phụ di 1550), đối chiếu cụm 404 bệnh năm 1264 với Cổ Tam Phần, ngũ tạng sở chủ, thất tình, thổ ký vượng 18 ngày, chứng trị đề cương và phong luận. Kho PD dong_y_van_khi (subject_id: kinh_dich).",
+  "bytes_utf8": 23003
+}

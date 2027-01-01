@@ -1,0 +1,23 @@
+{
+  "book_id": "dong-y-nhan-trai-truc-chi-q4-8-pd",
+  "title_vi": "Nhân Trai Trực Chỉ (Tứ Khố Toàn Thư — Quyển 4–8 · Chư Khí, Tâm Thống, Đàm Diên & Khái Thấu)",
+  "author_vi": "Dương Sĩ Doanh (tự Đăng Phụ, hiệu Nhân Trai, cuối Nam Tống; Chu Sùng Chính phụ di đời Minh)",
+  "era_vi": "Nam Tống (Tự đề năm 1264 CN; khắc lại Gia Tĩnh 1550; Tứ Khố 1777)",
+  "school": "dong_y_van_khi",
+  "subject_id": "kinh_dich",
+  "source_edition": "Khâm Định Tứ Khố Toàn Thư (Văn Uyên Các), Tử bộ 5, Y gia loại, Q.4–Q.8 (5 tệp)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán định lượng từ Nhân Trai Trực Chỉ Q.4–Q.8 (Văn Uyên Các Tứ Khố Toàn Thư, 5 tệp nguồn sau cắt thật dòng bản quyền và 490 ký tự độ rộng bằng không: 72.858 ký tự / 4.931 dòng / 58.581 chữ Hán thuộc bộ CJK chuẩn và mở rộng A–G, đúng 42 mã chữ hiếm qua 4 bộ mở rộng A/B/D/E gồm 2B74A x9 và 2C0F7 x18 đại táo): phong hoãn nuy chứng, Đại bổ nguyên hoàn, Khứ phong hoàn, chư khí mai hạch khí, Gia vị Nhị trần thang, phân biệt Chân tâm thống nguy kịch với cửu chủng tâm thống, Bổ trung ích khí thang (phụ di), đàm diên và khái thấu. Kho PD dong_y_van_khi (subject_id: kinh_dich).",
+  "bytes_utf8": 22795
+}

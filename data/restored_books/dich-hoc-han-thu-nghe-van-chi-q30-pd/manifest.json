@@ -1,0 +1,25 @@
+{
+  "book_id": "dich-hoc-han-thu-nghe-van-chi-q30-pd",
+  "title_vi": "Hán Thư · Nghệ Văn Chí (Ban Cố – Lưu Hâm · Lục Lược · Thuật Số & Phương Kỹ)",
+  "title_orig": "Han Thu Quyen 30 Nghe Van Chi De Thap (Ban Co · Luu Huong · Luu Ham That Luoc)",
+  "author": "Ban Cố (Đông Hán)",
+  "author_vi": "Ban Cố (biên soạn dựa trên Thất Lược của cha con Lưu Hướng – Lưu Hâm thời Tây Hán)",
+  "era_vi": "Đông Hán (thế kỷ I) · bản công sản Hán Thư Quyển 30",
+  "school": "dich_hoc",
+  "subject_id": "kinh_dich",
+  "source_edition": "Văn bản công sản trọn thiên Hán Thư · Quyển 30 · Nghệ Văn Chí Đệ Thập",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Hán Thư Quyển 30 Nghệ Văn Chí trên văn bản sạch công sản: 12.701 ký tự / 272 dòng / 10.201 chữ Hán chuẩn CJK (0 chữ hiếm mở rộng). Lưu trữ đầy đủ 6 đại lược (Lục Nghệ 103 gia, Chư Tử 189 gia, Thi Phú 106 gia, Binh Thư 53 gia, Thuật Số 190 gia 2.528 quyển gồm Thiên văn, Lịch phổ, Ngũ hành, Thi quy, Tạp chiêm, Hình pháp; Phương Kỹ 36 gia 868 quyển gồm Y kinh, Kinh phương, Phòng trung, Thần tiên), tổng kết gốc 6 lược 38 chủng 596 gia 13.269 quyển. Tủ sách kinh_dich / dich_hoc.",
+  "bytes_utf8": 33572
+}

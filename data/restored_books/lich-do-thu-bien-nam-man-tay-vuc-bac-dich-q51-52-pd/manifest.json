@@ -1,0 +1,25 @@
+{
+  "book_id": "lich-do-thu-bien-nam-man-tay-vuc-bac-dich-q51-52-pd",
+  "title_vi": "Đồ Thư Biên Quyển 51–52 (Nam Man · Hải Nam Chư Quốc · Tây Vực · Hồi Hồi · Bắc Địch)",
+  "title_orig": "Do Thu Bien Quyen 51-52 (Chuong Hoang · Nam Man Giao Chi Tay Vuc Hoi Hoi Bac Dich)",
+  "author": "Chương Hoàng (Minh, Tứ Khố Toàn Thư)",
+  "author_vi": "Chương Hoàng (tự Bổn Thanh, 1527–1608 · bản Khâm Định Tứ Khố Toàn Thư)",
+  "era_vi": "Minh (Khâm Định Tứ Khố Toàn Thư)",
+  "school": "phong_thuy",
+  "subject_id": "lich_phong_thuy",
+  "source_edition": "Văn bản công sản Khâm Định Tứ Khố Toàn Thư — Đồ Thư Biên Quyển 51 và Quyển 52",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Đồ Thư Biên Quyển 51–52 của Chương Hoàng trên văn bản sạch Tứ Khố Toàn Thư: 37.745 ký tự (Q.51 33.165 + Q.52 4.580) / 496 dòng / 34.936 chữ Hán thông dụng cộng 146 chữ mở rộng vùng hiếm thứ nhất, 6 lượt chữ mở rộng vùng hiếm thứ hai và 1 chữ Hán tương thích cổ (tổng 35.089 chữ Hán), giữ nguyên 17 cặp ngoặc tiểu chú, 110 ký hiệu chữ khắc hiếm bản Tứ Khố và một ô vuông khuyết chữ trong phần bình luận An Nam sau họ Trần. Quyển 51 bao quát Nam Man (Ngũ Khê – Dạ Lang – Điền Việt – Nam Chiếu – Lê Động), Hải Nam & Đông Nam Á (Xiêm La – Trảo Oa – Chân Lạp – Mãn Lạt Gia – Chiêm Thành – Tam Phật Tề – Tích Lan – Cổ Lý – Hồ Lỗ Mô Tư), An Nam / Giao Chỉ (Đinh – Lê – Lý – Trần – Hồ Quý Ly – Lê Lợi – Mạc Đăng Dung cùng 3 ngả thủy bộ Quảng Tây – Quảng Đông – Vân Nam tiến vào Phú Lương Giang) và Tây Nhung – Tây Vực – Cáp Mật – Thổ Lỗ Phiên – Tát Mã Nhĩ Hãn – Ô Tư Tạng; Quyển 52 tổng thuật Bắc Địch (Hung Nô – Tiên Ti – Đột Quyết – Hồi Hột – Khiết Đan – Mông Cổ) và cảnh báo phòng thủ biên bắc thời Minh. Tủ sách Lịch Pháp – Phong Thủy.",
+  "bytes_utf8": 25603
+}
