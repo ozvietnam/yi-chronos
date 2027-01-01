@@ -163,14 +163,31 @@ async function readPersonalChart() {
 
 function categoryBadge(category) {
   const map = {
-    "đại cát": { color: "var(--read-green)", bg: "var(--read-note-bg)" },
-    "cát": { color: "var(--read-jade-soft)", bg: "var(--read-note-bg)" },
-    "paradox": { color: "var(--read-han)", bg: "var(--read-cite-bg)" },
-    "hung": { color: "var(--read-vermilion-text)", bg: "var(--read-vermilion-soft)" },
-    "đại hung": { color: "var(--read-red)", bg: "var(--read-vermilion-soft)" },
-    "structural": { color: "var(--read-text-soft)", bg: "var(--read-overlay-hover)" },
+    "đại cát": { label: "Đại cát", color: "var(--read-green)", bg: "var(--read-note-bg)" },
+    "cát": { label: "Cát", color: "var(--read-jade-soft)", bg: "var(--read-note-bg)" },
+    "trung bình": { label: "Trung bình", color: "var(--read-text-soft)", bg: "var(--read-overlay-hover)" },
+    "paradox": { label: "Hai mặt", color: "var(--read-han)", bg: "var(--read-cite-bg)" },
+    "hung": { label: "Hung", color: "var(--read-vermilion-text)", bg: "var(--read-vermilion-soft)" },
+    "đại hung": { label: "Đại hung", color: "var(--read-red)", bg: "var(--read-vermilion-soft)" },
+    "structural": { label: "Cấu trúc bàn", color: "var(--read-text-soft)", bg: "var(--read-overlay-hover)" },
   };
   return map[category] || map.structural;
+}
+
+function cachCucUsagePrefix(cc) {
+  const loai = String(cc?.loai || "").toLowerCase();
+  if (loai.includes("hung")) return "Lưu ý:";
+  if (loai === "đại cát" || loai === "cát") return "Nên:";
+  return "";
+}
+
+function formatCachCucDetail(raw) {
+  if (!raw) return "";
+  return String(raw)
+    .replace(/Cung\s+([坎艮震巽離坤兌乾中])/g, (_, ch) => `Cung ${CUNG_HAN_VIET[ch] || ch}`)
+    .replace(/Thiên=([甲乙丙丁戊己庚辛壬癸])/g, (_, ch) => `Thiên bàn ${CAN_HAN_VIET[ch] || ch}`)
+    .replace(/Địa=([甲乙丙丁戊己庚辛壬癸])/g, (_, ch) => `Địa bàn ${CAN_HAN_VIET[ch] || ch}`)
+    .replace(/\s+[甲乙丙丁戊己庚辛壬癸](?=[,)\s]|$)/g, "");
 }
 
 function openCungParadigm(cungVn) {
@@ -457,7 +474,7 @@ const catHungClass = (label) => {
       <strong>Lưu ý:</strong>
       Kỳ Môn Độn Giáp giúp <strong>quan sát sự tương ứng</strong> giữa thời điểm đang xem và hoàn cảnh thực tế —
       <em>không đoán trước tốt xấu cố định</em>. Phương vị tương đối (tùy trung tâm).
-      Một việc xem một lần, không băn khoăn không lập bàn.
+      Một việc chỉ xem một lần; nếu không có điều băn khoăn thì không cần lập bàn.
     </div>
 
     <!-- 📜 Luận lá số sinh theo cổ thư Kỳ Môn -->
@@ -504,7 +521,7 @@ const catHungClass = (label) => {
             <h4 class="km-insight-title">{{ ins.title }}</h4>
             <span class="km-insight-badge"
                   :style="{ background: categoryBadge(ins.category).bg, color: categoryBadge(ins.category).color }">
-              {{ ins.category }}
+              {{ categoryBadge(ins.category).label }}
             </span>
           </header>
 
@@ -521,9 +538,9 @@ const catHungClass = (label) => {
             <p>{{ ins.dam_lien_quote }}</p>
           </blockquote>
 
-          <div class="km-insight-paradigm">
+          <div v-if="ins.goc_nhin || ins.paradigm" class="km-insight-paradigm">
             <strong>🔍 Đọc đồng dạng:</strong>
-            <p>{{ ins.paradigm }}</p>
+            <p>{{ ins.goc_nhin || ins.paradigm }}</p>
           </div>
 
           <div class="km-insight-life">
@@ -569,12 +586,11 @@ const catHungClass = (label) => {
         Cách theo khắc chưa có sách nào trong thư viện để đối chiếu. Bàn lập theo mã nguồn mở kinqimen, bạn xem để tham khảo.
       </p>
       <p class="km-base-rate" data-test="ky-mon-base-rate-note">
-        <b>Lưu ý thực chứng (10.000 mốc giờ · 240 tiết khí 1900–2049):</b> sai số tiết khí so với JPL DE440s
-        trung bình <code>18,72 giây</code> (lớn nhất <code>57,11 giây</code>, <code>100%</code> dưới 1 phút).
+        <b>Lưu ý thực chứng (10.000 mốc giờ · 240 tiết khí 1900–2049):</b> sai số tiết khí so với dữ liệu thiên văn
+        JPL DE440s trung bình <code>18,72 giây</code> (lớn nhất <code>57,11 giây</code>, <code>100%</code> dưới 1 phút).
         Phép Sách Bổ và Trí Nhuận khác cục ở <code>3.935/10.000</code> (<code>39,35%</code>) mốc giờ
-        (<code>649/1.666 = 38,96%</code> quanh Đông/Hạ chí). Cách cục <em>Phi Điểu Trật Huyệt</em> đã khóa đúng
-        về Thiên Bàn Bính / Địa Bàn Mậu (<code>894/10.000 = 8,94%</code>, sửa lỗi cũ từng thổi phồng
-        <code>5,93×</code> lên <code>53,04%</code>).
+        (<code>649/1.666 = 38,96%</code> quanh Đông/Hạ chí). Tần suất xuất hiện cách cục
+        <em>Phi Điểu Trật Huyệt</em> (Thiên Bàn Bính trên Địa Bàn Mậu) là <code>894/10.000</code> (<code>8,94%</code>).
       </p>
       <label class="km-question">Câu hỏi (tuỳ chọn)
         <input type="text" v-model="form.question" placeholder="VD: Khoảnh khắc này phản chiếu điều gì?" />
@@ -641,11 +657,11 @@ const catHungClass = (label) => {
         </div>
 
         <div v-if="state.task_analysis.cach_cuc_relevant.length" class="km-hero-section">
-          <h4>⚡ Cách cục liên quan task</h4>
+          <h4>⚡ Cách cục liên quan việc đang xem</h4>
           <ul class="km-hero-cc-list">
             <li v-for="cc in state.task_analysis.cach_cuc_relevant" :key="cc.name"
                 :class="`km-hero-cc-${cc.task_match}`">
-              <strong>{{ cc.name }}</strong> ({{ cc.loai }})
+              <strong>{{ cc.name }}</strong> ({{ categoryBadge(cc.loai).label.toLowerCase() }})
               — {{ cc.task_match === 'favored' ? '✅ phù hợp' : '⚠️ ngại' }} cho việc
               <em>"{{ state.task_analysis.task_label }}"</em>
             </li>
@@ -680,16 +696,15 @@ const catHungClass = (label) => {
         <div v-for="cc in state.cach_cuc_detected" :key="cc.name" class="km-cc-item" :class="`km-cc-${cc.loai.replace(' ', '-')}`">
           <div class="km-cc-header">
             <strong>{{ cc.name }}</strong>
-            <span class="km-cc-zh">{{ cc.zh }}</span>
-            <span class="km-cc-badge" :class="`km-cc-badge-${cc.loai.replace(' ', '-')}`">{{ cc.loai }}</span>
+            <span class="km-cc-badge" :class="`km-cc-badge-${cc.loai.replace(' ', '-')}`">{{ categoryBadge(cc.loai).label }}</span>
           </div>
           <p class="km-cc-tom">{{ cc.tom }}</p>
-          <p class="km-cc-chitiet"><em>{{ cc.chi_tiet }}</em></p>
-          <p class="km-cc-usage"><strong>Nên:</strong> {{ cc.usage }}</p>
+          <p v-if="cc.chi_tiet" class="km-cc-chitiet"><em>{{ formatCachCucDetail(cc.chi_tiet) }}</em></p>
+          <p v-if="cc.usage" class="km-cc-usage"><template v-if="cachCucUsagePrefix(cc)"><strong>{{ cachCucUsagePrefix(cc) }}</strong>{{ " " }}</template>{{ cc.usage }}</p>
         </div>
         <p class="km-cc-note">
-          <em>Cách cục = combo Thiên-Địa-Môn-Thần đặc thù với rule cát/hung cổ điển.
-          Detect 7 cách cục đơn giản (Thiên+Địa bàn). Full 50+ canon trong wiki backlog.</em>
+          <em>Cách cục là các tổ hợp đặc trưng giữa Thiên bàn và Địa bàn theo cổ thư Kỳ Môn.
+          Hệ thống hiện tự nhận diện các tổ hợp Thiên – Địa bàn cơ bản để bạn tham khảo.</em>
         </p>
       </div>
 
@@ -1039,7 +1054,7 @@ const catHungClass = (label) => {
 .km-insight-title { margin: 0; color: var(--read-heading); font-size: 1.02rem; flex: 1; }
 .km-insight-badge {
   font-size: 0.72rem; padding: 3px 9px; border-radius: 10px;
-  font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em;
+  font-weight: 600; letter-spacing: 0.01em;
 }
 .km-insight-cung {
   font-size: 0.85rem; color: var(--read-text-dim); margin: 4px 0 10px;
@@ -1224,7 +1239,6 @@ const catHungClass = (label) => {
 .km-cc-item.km-cc-đại-hung { border-left: 3px solid var(--read-red); }
 .km-cc-header { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 6px; }
 .km-cc-header strong { color: var(--read-heading); font-size: 0.95rem; }
-.km-cc-zh { color: var(--read-han); font-size: 0.85rem; }
 .km-cc-badge { font-size: 0.7rem; padding: 2px 8px; border-radius: 10px; }
 .km-cc-badge-đại-cát { background: var(--read-note-bg); color: var(--read-green); }
 .km-cc-badge-cát { background: var(--read-note-bg); color: var(--read-jade-soft); }

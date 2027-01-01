@@ -728,6 +728,47 @@ def test_detect_cach_cuc_returns_list():
         assert "Phi Điểu Trật Huyệt" not in [cc["name"] for cc in bad], wrong_dia
 
 
+def test_detect_cach_cuc_chi_tiet_pure_vietnamese():
+    """Hồi quy 381-KM-UI-01: chi_tiet cách cục thuần Việt, không lộ chữ Hán trơ hay dấu '='."""
+    import re
+    from engine.ky_mon.cast import detect_cach_cuc
+
+    pairs = [
+        ({"離": "丙"}, {"離": "戊"}, "Cung Ly: Thiên bàn Bính, Địa bàn Mậu"),
+        ({"坎": "戊"}, {"坎": "丙"}, "Cung Khảm: Thiên bàn Mậu"),
+        ({"震": "乙"}, {"震": "辛"}, "Cung Chấn: Thiên bàn Ất, Địa bàn Tân"),
+        ({"巽": "辛"}, {"巽": "乙"}, "Cung Tốn: Thiên bàn Tân, Địa bàn Ất"),
+        ({"兌": "癸"}, {"兌": "丁"}, "Cung Đoài: Thiên bàn Quý, Địa bàn Đinh"),
+        ({"乾": "丁"}, {"乾": "癸"}, "Cung Càn: Thiên bàn Đinh, Địa bàn Quý"),
+        ({"坤": "庚"}, {"坤": "己"}, "Cung Khôn: Thiên bàn Canh, Địa bàn Kỷ"),
+        ({"艮": "丁"}, {"艮": "丙"}, "Cung Cấn: Thiên bàn Đinh, Địa bàn Bính"),
+    ]
+    for thien, dia, expected in pairs:
+        hits = detect_cach_cuc(thien, dia)
+        assert hits, (thien, dia)
+        for cc in hits:
+            detail = cc["chi_tiet"]
+            assert not re.search(r"[\u4e00-\u9fff]", detail), detail
+            assert "=" not in detail, detail
+        assert any(expected in cc["chi_tiet"] for cc in hits), (expected, hits)
+
+
+def test_api_personal_reading_returns_goc_nhin_key():
+    """Hồi quy 381-KM-UI-01: personal-reading trả goc_nhin đầy đủ trên mọi thẻ (đã đổi tên từ paradigm)."""
+    from api.main import app
+
+    client = TestClient(app)
+    r = client.post("/api/ky-mon/personal-reading", json={
+        "year": 1988, "month": 6, "day": 5, "hour": 23, "minute": 30,
+    })
+    assert r.status_code == 200
+    insights = r.json()["personal_insights"]
+    assert insights
+    for ins in insights:
+        assert "paradigm" not in ins
+        assert isinstance(ins.get("goc_nhin"), str) and ins["goc_nhin"].strip()
+
+
 def test_personal_reading_no_founder_1988_leak():
     """Hồi quy P0 #190 (KM2): người sinh ngày khác KHÔNG bị rò rỉ dữ liệu mẫu 1988."""
     import json

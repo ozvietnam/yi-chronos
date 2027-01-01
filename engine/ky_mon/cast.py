@@ -226,12 +226,16 @@ def detect_cach_cuc(thien_ban_raw: dict, dia_ban_raw: dict, mon_raw: dict | None
         if not thien_can or not dia_can:
             continue
 
+        cung_vn = CUNG_VN.get(cung, cung)
+        thien_vn = CAN_VN.get(thien_can, thien_can)
+        dia_vn = CAN_VN.get(dia_can, dia_can)
+
         # Phi Điểu Trật Huyệt (飛鳥跌穴): Thiên Bàn Bính (丙), Địa Bàn Mậu (戊 — Giáp Tý ẩn).
         # Không mở rộng sang 5 Lục Nghi còn lại (tránh gắn nhầm "Đại cát" cho Kỷ/庚/辛/壬/癸).
         if thien_can == "丙" and dia_can == "戊":
             cc = CACH_CUC_CANON["Phi Điểu Trật Huyệt"].copy()
             cc["cung_phat_hien"] = cung
-            cc["chi_tiet"] = f"Cung {cung}: Thiên={thien_can} (Bính), Địa={dia_can} (Mậu — ẩn Giáp Tý)"
+            cc["chi_tiet"] = f"Cung {cung_vn}: Thiên bàn {thien_vn}, Địa bàn {dia_vn} (ẩn Giáp Tý)"
             matched.append({"name": "Phi Điểu Trật Huyệt", **cc})
 
         # Thanh Long Hồi Thủ / Phản Thủ (青龍回首/返首): Thiên Bàn Mậu (戊 — Giáp Tý ẩn), Địa Bàn Bính (丙).
@@ -239,8 +243,8 @@ def detect_cach_cuc(thien_ban_raw: dict, dia_ban_raw: dict, mon_raw: dict | None
             cc = CACH_CUC_CANON["Thanh Long Hồi Thủ"].copy()
             cc["cung_phat_hien"] = cung
             cc["chi_tiet"] = (
-                f"Cung {cung}: Thiên={thien_can} (Mậu — ẩn Giáp Tý), Địa={dia_can} "
-                "(Bính — Thanh Long Hồi Thủ / Phản Thủ)"
+                f"Cung {cung_vn}: Thiên bàn {thien_vn} (ẩn Giáp Tý), Địa bàn {dia_vn} "
+                "(Thanh Long Hồi Thủ / Phản Thủ)"
             )
             matched.append({"name": "Thanh Long Hồi Thủ", **cc})
 
@@ -248,42 +252,42 @@ def detect_cach_cuc(thien_ban_raw: dict, dia_ban_raw: dict, mon_raw: dict | None
         if thien_can == "乙" and dia_can == "辛":
             cc = CACH_CUC_CANON["Thanh Long Đào Tẩu"].copy()
             cc["cung_phat_hien"] = cung
-            cc["chi_tiet"] = f"Cung {cung}: Thiên Ất 乙, Địa Tân 辛"
+            cc["chi_tiet"] = f"Cung {cung_vn}: Thiên bàn Ất, Địa bàn Tân"
             matched.append({"name": "Thanh Long Đào Tẩu", **cc})
 
         # Bạch Hổ Xương Cuồng: Thiên Bàn Tân, Địa Bàn Ất
         if thien_can == "辛" and dia_can == "乙":
             cc = CACH_CUC_CANON["Bạch Hổ Xương Cuồng"].copy()
             cc["cung_phat_hien"] = cung
-            cc["chi_tiet"] = f"Cung {cung}: Thiên Tân 辛, Địa Ất 乙"
+            cc["chi_tiet"] = f"Cung {cung_vn}: Thiên bàn Tân, Địa bàn Ất"
             matched.append({"name": "Bạch Hổ Xương Cuồng", **cc})
 
         # Đằng Xà Yêu Dược: Thiên Bàn Quý, Địa Bàn Đinh
         if thien_can == "癸" and dia_can == "丁":
             cc = CACH_CUC_CANON["Đằng Xà Yêu Dược"].copy()
             cc["cung_phat_hien"] = cung
-            cc["chi_tiet"] = f"Cung {cung}: Thiên Quý 癸, Địa Đinh 丁"
+            cc["chi_tiet"] = f"Cung {cung_vn}: Thiên bàn Quý, Địa bàn Đinh"
             matched.append({"name": "Đằng Xà Yêu Dược", **cc})
 
         # Chu Tước Đầu Giang: Thiên Bàn Đinh, Địa Bàn Quý
         if thien_can == "丁" and dia_can == "癸":
             cc = CACH_CUC_CANON["Chu Tước Đầu Giang"].copy()
             cc["cung_phat_hien"] = cung
-            cc["chi_tiet"] = f"Cung {cung}: Thiên Đinh 丁, Địa Quý 癸"
+            cc["chi_tiet"] = f"Cung {cung_vn}: Thiên bàn Đinh, Địa bàn Quý"
             matched.append({"name": "Chu Tước Đầu Giang", **cc})
 
         # Hình Cách: Thiên Bàn Canh, Địa Bàn Kỷ
         if thien_can == "庚" and dia_can == "己":
             cc = CACH_CUC_CANON["Hình Cách"].copy()
             cc["cung_phat_hien"] = cung
-            cc["chi_tiet"] = f"Cung {cung}: Thiên Canh 庚, Địa Kỷ 己"
+            cc["chi_tiet"] = f"Cung {cung_vn}: Thiên bàn Canh, Địa bàn Kỷ"
             matched.append({"name": "Hình Cách", **cc})
 
         # Giao Thái: Thiên Ất + Địa Đinh (HOẶC Thiên Đinh + Địa Bính)
         if (thien_can == "乙" and dia_can == "丁") or (thien_can == "丁" and dia_can == "丙"):
             cc = CACH_CUC_CANON["Giao Thái"].copy()
             cc["cung_phat_hien"] = cung
-            cc["chi_tiet"] = f"Cung {cung}: Thiên={thien_can}, Địa={dia_can}"
+            cc["chi_tiet"] = f"Cung {cung_vn}: Thiên bàn {thien_vn}, Địa bàn {dia_vn}"
             matched.append({"name": "Giao Thái", **cc})
 
     # Tam Cơ Thăng Điện: Ất→Chấn, Bính→Ly, Đinh→Đoài (3 cung concurrent)
