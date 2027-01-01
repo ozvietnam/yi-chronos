@@ -1,4 +1,4 @@
-// Danh mục tường minh 50 ấn phẩm PDF cổ điển công cộng (25 Á Đông · 25 Phương Tây).
+// Danh mục tường minh 60 ấn phẩm PDF cổ điển công cộng (30 Á Đông · 30 Phương Tây).
 export const PDF_CATALOG = [
   {
     "id": "nhan-tuong-linh-khu-ngu-sac-pd",
@@ -299,5 +299,113 @@ export const PDF_CATALOG = [
     "tradition": "tay",
     "title": "Seneca · Tâm An (1889)",
     "sub": "8 tr A5 · Trì hoãn cơn giận, giữ nét êm & tự rà cuối ngày"
+  },
+  {
+    "id": "nhan-tuong-le-ky-nho-hanh-pd",
+    "tradition": "dong",
+    "title": "Lễ Ký · Nho Hạnh",
+    "sub": "8 tr A5 · Trang phục giản dị, cử động điềm đạm & ôn lương"
+  },
+  {
+    "id": "nhan-tuong-cicero-1892-pd",
+    "tradition": "tay",
+    "title": "Cicero · Phong Thái (1892)",
+    "sub": "8 tr A5 · Tự nhiên, nhịp bước, giọng rõ êm & nhường lời"
+  },
+  {
+    "id": "nhan-tuong-le-ky-hoc-ky-pd",
+    "tradition": "dong",
+    "title": "Lễ Ký · Học Ký",
+    "sub": "8 tr A5 · Học đi đôi với nghỉ, không gò ép & chờ dư âm"
+  },
+  {
+    "id": "nhan-tuong-quintilian-1903-pd",
+    "tradition": "tay",
+    "title": "Quintilian · Cử Chỉ (1903)",
+    "sub": "8 tr A5 · Cân bằng nghỉ ngơi, tự chủ & hài hòa tay–mắt"
+  },
+  {
+    "id": "nhan-tuong-luan-ngu-vi-chinh-pd",
+    "tradition": "dong",
+    "title": "Luận Ngữ · Vi Chính",
+    "sub": "8 tr A5 · Ba tầng quan sát dài hạn, sắc nan & chữ tín"
+  },
+  {
+    "id": "nhan-tuong-aristotle-1898-pd",
+    "tradition": "tay",
+    "title": "Aristotle · Thói Quen (1898)",
+    "sub": "8 tr A5 · Một cánh én chưa làm xuân & trung dung đúng lúc"
+  },
+  {
+    "id": "nhan-tuong-mengzi-cao-tu-pd",
+    "tradition": "dong",
+    "title": "Mạnh Tử · Cáo Tử",
+    "sub": "8 tr A5 · Khí sắc buổi sớm, rèn đều đặn & thu tâm tĩnh"
+  },
+  {
+    "id": "nhan-tuong-william-james-1900-pd",
+    "tradition": "tay",
+    "title": "James · Thư Giãn (1900)",
+    "sub": "8 tr A5 · Thư giãn cơ mặt, giảm căng quá mức & tập nhỏ"
+  },
+  {
+    "id": "nhan-tuong-luan-ngu-hoc-nhi-pd",
+    "tradition": "dong",
+    "title": "Luận Ngữ · Học Nhi",
+    "sub": "8 tr A5 · Năm đức ứng xử, ba lần tự soi & giữ lòng thật"
+  },
+  {
+    "id": "nhan-tuong-emerson-1908-pd",
+    "tradition": "tay",
+    "title": "Emerson · Phong Thái (1908)",
+    "sub": "8 tr A5 · Ánh mắt, làm chủ lời nói & gieo niềm vui"
+  },
+  {
+    "id": "nhan-tuong-luan-ngu-quy-thi-pd",
+    "tradition": "dong",
+    "title": "Luận Ngữ · Quý Thị",
+    "sub": "8 tr A5 · Tam Hữu, Tam Khiên, Cửu Tư & dừng khi giận"
+  },
+  {
+    "id": "nhan-tuong-plutarch-1874-pd",
+    "tradition": "tay",
+    "title": "Plutarch · Bình Thản (1874)",
+    "sub": "8 tr A5 · Hạ giọng dịu mắt, soi gương & rèn nhiều ngày"
+  },
+  {
+    "id": "nhan-tuong-luan-ngu-nhan-uyen-pd",
+    "tradition": "dong",
+    "title": "Luận Ngữ · Nhan Uyên",
+    "sub": "8 tr A5 · Tứ Vật, lời thận trọng & gốc Sát ngôn quan sắc"
+  },
+  {
+    "id": "nhan-tuong-john-locke-1889-pd",
+    "tradition": "tay",
+    "title": "John Locke · Nếp Sống (1889)",
+    "sub": "8 tr A5 · Giấc ngủ, giọng dịu & phong thái tự nhiên"
+  },
+  {
+    "id": "nhan-tuong-luan-ngu-ve-linh-cong-pd",
+    "tradition": "dong",
+    "title": "Luận Ngữ · Vệ Linh Công",
+    "sub": "8 tr A5 · Kiểm chứng hành vi, công tâm & chống thiên kiến"
+  },
+  {
+    "id": "nhan-tuong-blaise-pascal-1888-pd",
+    "tradition": "tay",
+    "title": "Blaise Pascal · Giải Ảo (1888)",
+    "sub": "8 tr A5 · Giới hạn cảm quan & chống hiệu ứng hào quang"
+  },
+  {
+    "id": "nhan-tuong-trang-tu-dat-sinh-pd",
+    "tradition": "dong",
+    "title": "Trang Tử · Đạt Sinh",
+    "sub": "8 tr A5 · Thần toàn thả lỏng, chú tâm & tĩnh như gà gỗ"
+  },
+  {
+    "id": "nhan-tuong-samuel-smiles-1872-pd",
+    "tradition": "tay",
+    "title": "Samuel Smiles · Bản Lĩnh (1872)",
+    "sub": "8 tr A5 · Tính cách chuyển hóa, tự chủ & hành vi đẹp"
   }
 ];

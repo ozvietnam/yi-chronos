@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-john-locke-1889-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Some Thoughts Concerning Education (John Locke, 1889) về thân tâm hài hòa, đổi thói quen từng bước, giọng dịu, giấc ngủ và phong thái tự nhiên.",
+  "monographs": [
+    {
+      "slug": "locke-01-tam-sang-trong-than-khoe",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Một tâm trí sáng trong một thân thể khỏe mạnh",
+      "title_zh": "Some Thoughts — §1",
+      "primary_source_url": "https://archive.org/details/somethoughtsconc00lockuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Sound Mind in a sound Body, is a short, but full Description of a happy State in this World",
+      "summary_vi": "Câu mở đầu kinh điển của John Locke đặt sức khỏe thân – tâm ngang nhau làm nền tảng đời sống an lạc. Khi cơ thể được nghỉ ngơi đủ và tâm trí không căng thẳng, Khí sắc tự sáng ấm mà không cần bất kỳ mẹo trang điểm hay phán đoán định mệnh nào.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu giáo dục và triết học phạm vi công cộng (John Locke, Cambridge 1889, Internet Archive). Chỉ dùng để tự quán sát giấc ngủ, vận động, nhịp giọng nói và phong thái linh hoạt theo bối cảnh — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Mọi câu viết đều là góc nhìn văn hóa – giáo dục, không thay thế thăm khám y khoa.",
+      "author_context": {
+        "era_vi": "Anh thế kỷ XVII (bản in Cambridge University Press, 1889 · hiệu đính R. H. Quick)",
+        "authors_vi": "John Locke (Some Thoughts Concerning Education)",
+        "foundational_axioms_vi": "Một tâm trí sáng trong một thân thể khỏe mạnh được dựng nên từ không khí thoáng, vận động, giấc ngủ đủ, sự dịu giọng và nếp luyện thói quen từng bước nhỏ — hòa hợp giữa lời nói, ánh mắt và tư thế.",
+        "polemical_target_vi": "Kỷ luật quát mắng thô bạo và lối nhồi quy tắc hình thức tách rời thói quen sống hằng ngày."
+      }
+    },
+    {
+      "slug": "locke-02-thay-doi-tu-tu-khong-ep-gap",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Mọi thay đổi bền vững đều diễn ra chậm và dịu",
+      "title_zh": "Some Thoughts — Alterations",
+      "primary_source_url": "https://archive.org/details/somethoughtsconc00lockuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "the Changes must be made by gentle and insensible Degrees",
+      "summary_vi": "Khác với lối ép mình khắc nghiệt trong vài ngày, Locke khuyên hãy đổi nếp sinh hoạt từng nấc rất nhỏ để thân thể thích nghi nhẹ nhàng không đau đớn — đúng nhịp thực hành Tâm chuyển Tướng qua nhiều tuần bền bỉ.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu giáo dục và triết học phạm vi công cộng (John Locke, Cambridge 1889, Internet Archive). Chỉ dùng để tự quán sát giấc ngủ, vận động, nhịp giọng nói và phong thái linh hoạt theo bối cảnh — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Không tự tạo áp lực hoàn hảo tức thì; mỗi người có nhịp thích nghi khác nhau.",
+      "author_context": {
+        "era_vi": "Anh thế kỷ XVII (bản in Cambridge University Press, 1889 · hiệu đính R. H. Quick)",
+        "authors_vi": "John Locke (Some Thoughts Concerning Education)",
+        "foundational_axioms_vi": "Một tâm trí sáng trong một thân thể khỏe mạnh được dựng nên từ không khí thoáng, vận động, giấc ngủ đủ, sự dịu giọng và nếp luyện thói quen từng bước nhỏ — hòa hợp giữa lời nói, ánh mắt và tư thế.",
+        "polemical_target_vi": "Kỷ luật quát mắng thô bạo và lối nhồi quy tắc hình thức tách rời thói quen sống hằng ngày."
+      }
+    },
+    {
+      "slug": "locke-03-giong-noi-diu-luc-thuc-day",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Không đánh thức vội vã hay bằng giọng nói chói gắt",
+      "title_zh": "Some Thoughts — §21",
+      "primary_source_url": "https://archive.org/details/somethoughtsconc00lockuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "not done hastily, nor with a loud or shrill Voice, or any other sudden violent Noise",
+      "summary_vi": "Lời khuyên cực kỳ thiết thực nối thẳng sang Âm chủ liễm (音主斂): giọng nói gắt hay âm thanh đột ngột lúc vừa tỉnh giấc dễ gây giật mình và căng thẳng kéo dài. Giữ giọng trầm ấm, nhịp chậm lúc đầu ngày bảo vệ cả sự bình tĩnh của mình lẫn người nhà.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu giáo dục và triết học phạm vi công cộng (John Locke, Cambridge 1889, Internet Archive). Chỉ dùng để tự quán sát giấc ngủ, vận động, nhịp giọng nói và phong thái linh hoạt theo bối cảnh — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Âm giọng cao thấp tự nhiên khác nhau giữa từng người; điểm cần giữ là nhịp dịu và không gây giật mình.",
+      "author_context": {
+        "era_vi": "Anh thế kỷ XVII (bản in Cambridge University Press, 1889 · hiệu đính R. H. Quick)",
+        "authors_vi": "John Locke (Some Thoughts Concerning Education)",
+        "foundational_axioms_vi": "Một tâm trí sáng trong một thân thể khỏe mạnh được dựng nên từ không khí thoáng, vận động, giấc ngủ đủ, sự dịu giọng và nếp luyện thói quen từng bước nhỏ — hòa hợp giữa lời nói, ánh mắt và tư thế.",
+        "polemical_target_vi": "Kỷ luật quát mắng thô bạo và lối nhồi quy tắc hình thức tách rời thói quen sống hằng ngày."
+      }
+    },
+    {
+      "slug": "locke-04-bon-tru-cot-sinh-hoat",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Bốn quy tắc giản dị: khí trời, vận động, giấc ngủ và ăn thanh đạm",
+      "title_zh": "Some Thoughts — §30",
+      "primary_source_url": "https://archive.org/details/somethoughtsconc00lockuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Plenty of open Air, Exercise, and Sleep, plain Diet",
+      "summary_vi": "Sau khi bàn kỹ chuyện chăm sóc thân thể, Locke gói lại bằng bốn trụ cột hết sức đời thường: không khí thoáng, vận động đều, ngủ đủ và ăn uống giản dị. Đây cũng là bốn biến số làm đổi thay Khí sắc rõ nhất trong thực tế hằng ngày.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu giáo dục và triết học phạm vi công cộng (John Locke, Cambridge 1889, Internet Archive). Chỉ dùng để tự quán sát giấc ngủ, vận động, nhịp giọng nói và phong thái linh hoạt theo bối cảnh — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Không tự ý dùng thông tin cổ học làm phác đồ dinh dưỡng hay điều trị bệnh.",
+      "author_context": {
+        "era_vi": "Anh thế kỷ XVII (bản in Cambridge University Press, 1889 · hiệu đính R. H. Quick)",
+        "authors_vi": "John Locke (Some Thoughts Concerning Education)",
+        "foundational_axioms_vi": "Một tâm trí sáng trong một thân thể khỏe mạnh được dựng nên từ không khí thoáng, vận động, giấc ngủ đủ, sự dịu giọng và nếp luyện thói quen từng bước nhỏ — hòa hợp giữa lời nói, ánh mắt và tư thế.",
+        "polemical_target_vi": "Kỷ luật quát mắng thô bạo và lối nhồi quy tắc hình thức tách rời thói quen sống hằng ngày."
+      }
+    },
+    {
+      "slug": "locke-05-thoi-quen-tu-chu-nen-tang",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Thói quen tự chủ là nền tảng của năng lực và niềm vui",
+      "title_zh": "Some Thoughts — §45",
+      "primary_source_url": "https://archive.org/details/somethoughtsconc00lockuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "this Habit, as the true Foundation of future Ability and Happiness",
+      "summary_vi": "Gặp lại Luận Ngữ · Nhan Uyên (#63) ở tầng Tâm & Ngôn hành, Locke khẳng định khả năng tự dừng lại trước ham muốn vội vàng và rèn nếp tự chủ mới là nền tảng thật sự của năng lực dài lâu — vượt xa mọi nét tướng bẩm sinh.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu giáo dục và triết học phạm vi công cộng (John Locke, Cambridge 1889, Internet Archive). Chỉ dùng để tự quán sát giấc ngủ, vận động, nhịp giọng nói và phong thái linh hoạt theo bối cảnh — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tự chủ đi kèm sự dịu dàng với bản thân, không phải kìm nén cảm xúc cực đoan.",
+      "author_context": {
+        "era_vi": "Anh thế kỷ XVII (bản in Cambridge University Press, 1889 · hiệu đính R. H. Quick)",
+        "authors_vi": "John Locke (Some Thoughts Concerning Education)",
+        "foundational_axioms_vi": "Một tâm trí sáng trong một thân thể khỏe mạnh được dựng nên từ không khí thoáng, vận động, giấc ngủ đủ, sự dịu giọng và nếp luyện thói quen từng bước nhỏ — hòa hợp giữa lời nói, ánh mắt và tư thế.",
+        "polemical_target_vi": "Kỷ luật quát mắng thô bạo và lối nhồi quy tắc hình thức tách rời thói quen sống hằng ngày."
+      }
+    },
+    {
+      "slug": "locke-06-tong-hoa-loi-noi-anh-mat-tu-the",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Phong thái là sự hài hòa giữa lời nói, ánh mắt, cử động và tư thế",
+      "title_zh": "Some Thoughts — §93",
+      "primary_source_url": "https://archive.org/details/somethoughtsconc00lockuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "a due and free Composure of Language, Looks, Motion, Posture, Place, &c. suited to Persons and Occasions",
+      "summary_vi": "Câu kết tuyệt đẹp của cặp 32 (64/64 ấn phẩm): phong thái tốt không nằm ở vài nghi lễ rập khuôn mà ở sự tự nhiên, thoải mái và hòa hợp đồng bộ của ngôn từ, ánh mắt, bước đi và tư thế tùy đúng người, đúng hoàn cảnh — đúng tinh thần Tình thái.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu giáo dục và triết học phạm vi công cộng (John Locke, Cambridge 1889, Internet Archive). Chỉ dùng để tự quán sát giấc ngủ, vận động, nhịp giọng nói và phong thái linh hoạt theo bối cảnh — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu này chỉ phục vụ nghiên cứu văn hóa và tự rèn nếp sống; không chấm điểm đẹp – xấu hay đoán mệnh.",
+      "author_context": {
+        "era_vi": "Anh thế kỷ XVII (bản in Cambridge University Press, 1889 · hiệu đính R. H. Quick)",
+        "authors_vi": "John Locke (Some Thoughts Concerning Education)",
+        "foundational_axioms_vi": "Một tâm trí sáng trong một thân thể khỏe mạnh được dựng nên từ không khí thoáng, vận động, giấc ngủ đủ, sự dịu giọng và nếp luyện thói quen từng bước nhỏ — hòa hợp giữa lời nói, ánh mắt và tư thế.",
+        "polemical_target_vi": "Kỷ luật quát mắng thô bạo và lối nhồi quy tắc hình thức tách rời thói quen sống hằng ngày."
+      }
+    }
+  ]
+}

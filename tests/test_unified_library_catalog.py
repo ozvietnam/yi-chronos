@@ -262,11 +262,16 @@ def test_copyright_wall_blocks_non_pd_books_for_guests(monkeypatch):
         "kinh-dich-tron-bo-ngo-tat-to",
         "tu-vi-dau-so-toan-thu-vu-tai-luc",
         "trich-thien-tuy-binh-chu-nham-thiet-tieu",
-        "campbell-your-days-are-numbered",
     ]
     for bid in non_pd_ids:
         r = client.get(f"/api/library/restored-books/{bid}/content")
         assert r.status_code == 403, f"Non-PD {bid} phải trả 403 cho khách, nhận {r.status_code}"
+
+    # Campbell 1931 (bản gốc Mỹ 1931) đã mở khóa Public Domain từ 2027-01-01 UTC
+    r_cb = client.get("/api/library/restored-books/campbell-your-days-are-numbered/content")
+    assert r_cb.status_code == 200
+    assert r_cb.json()["public_domain"] is True
+    assert r_cb.json()["source_license_spdx"] == "PUBLIC-DOMAIN"
 
     # /list chỉ trả sách PUBLIC-DOMAIN cho khách
     lst = client.get("/api/library/restored-books/list").json()

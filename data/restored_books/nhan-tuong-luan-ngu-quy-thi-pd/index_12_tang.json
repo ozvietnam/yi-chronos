@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-luan-ngu-quy-thi-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ thiên Quý Thị Đệ Thập Lục (Luận Ngữ) về Tam Hữu, Tam Khiên trong giao tiếp, Tam Giới theo chặng đời và Cửu Tư (nhìn sáng, nghe rõ, dừng khi giận).",
+  "monographs": [
+    {
+      "slug": "jishi-01-ba-kieu-ban-nen-gan",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Ba nét Tình thái đáng tin vượt lên vẻ khéo bề mặt",
+      "title_zh": "十六之四 · 益者三友",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=11118099",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "友直，友諒，友多聞，益矣；友便辟，友善柔，友便佞，損矣",
+      "summary_vi": "Phân biệt người đáng tin cậy không nằm ở dáng mặt hay vần trán mà ở ba hành vi bền bỉ: ngay thẳng (trực), giữ lòng thành tín (lượng) và ham học hiểu rộng (đa văn). Ngược lại, ba kiểu tô vẽ vẻ ngoài là nịnh dáng, giả mềm mỏng và khéo mồm thường làm lệch phán đoán nếu chỉ nhìn lướt.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Luận Ngữ · Quý Thị Đệ Thập Lục, zh.wikisource.org). Chỉ dùng để tự quán sát cách lắng nghe, giữ sắc mặt ôn hòa và dừng lại khi nóng giận — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Không dán nhãn bất kỳ ai qua một buổi gặp; cần quan sát sự nhất quán qua nhiều tình huống.",
+      "author_context": {
+        "era_vi": "Thời Xuân Thu (~TK VI–V TCN · zh.wikisource.org)",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Thiên Quý Thị Đệ Thập Lục)",
+        "foundational_axioms_vi": "Đừng đánh giá bạn bằng vẻ khéo léo bề mặt; biết quan sát sắc diện để nói đúng nhịp (Tam Khiên) và giữ chín điều tự soi (Cửu Tư: sáng mắt, thính tai, sắc ôn, dung cung, lời tín, việc cẩn, hỏi kỹ, giận nghĩ hậu quả).",
+        "polemical_target_vi": "Thói nói vội khi chưa quan sát bối cảnh và lối xu nịnh trau chuốt vẻ ngoài."
+      }
+    },
+    {
+      "slug": "jishi-02-ba-loi-nho-khi-tro-chuyen",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Ba lỗi thường gặp khi nói mà không quan sát bối cảnh",
+      "title_zh": "十六之六 · 侍於君子有三愆",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=11118099",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "言未及之而言，謂之躁；言及之而不言，謂之隱；未見顏色而言，謂之瞽",
+      "summary_vi": "Thiên Quý Thị chỉ rõ ba điểm lệch trong nhịp giao tiếp (Âm chủ liễm): nói chen khi chưa tới lượt là vội (táo), né tránh không nói khi cần rõ ý là giấu (ẩn), và cất lời mà chẳng để ý sắc diện mệt mỏi hay bận rộn của người nghe là thiếu tinh ý (cổ).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Luận Ngữ · Quý Thị Đệ Thập Lục, zh.wikisource.org). Chỉ dùng để tự quán sát cách lắng nghe, giữ sắc mặt ôn hòa và dừng lại khi nóng giận — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Đọc sắc mặt ở đây là để tinh tế lắng nghe, tuyệt đối không phải để đoán bí mật hay suy diễn ác ý.",
+      "author_context": {
+        "era_vi": "Thời Xuân Thu (~TK VI–V TCN · zh.wikisource.org)",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Thiên Quý Thị Đệ Thập Lục)",
+        "foundational_axioms_vi": "Đừng đánh giá bạn bằng vẻ khéo léo bề mặt; biết quan sát sắc diện để nói đúng nhịp (Tam Khiên) và giữ chín điều tự soi (Cửu Tư: sáng mắt, thính tai, sắc ôn, dung cung, lời tín, việc cẩn, hỏi kỹ, giận nghĩ hậu quả).",
+        "polemical_target_vi": "Thói nói vội khi chưa quan sát bối cảnh và lối xu nịnh trau chuốt vẻ ngoài."
+      }
+    },
+    {
+      "slug": "jishi-03-ba-dieu-tu-nhac-theo-tuoi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Ba nhịp điều hòa khí lực qua từng chặng đời",
+      "title_zh": "十六之七 · 君子有三戒",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=11118099",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "少之時，血氣未定，戒之在色；及其壯也，血氣方剛，戒之在鬭；及其老也，血氣既衰，戒之在得",
+      "summary_vi": "Sách cổ nhìn rõ năng lượng sinh lý (huyết khí) thay đổi tự nhiên từ tuổi trẻ, trung niên đến tuổi lớn — vì vậy mỗi chặng đời cần nhắc mình tiết chế một thói quen khác nhau thay vì tin rằng tính khí là bản án cứng nhắc suốt đời.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Luận Ngữ · Quý Thị Đệ Thập Lục, zh.wikisource.org). Chỉ dùng để tự quán sát cách lắng nghe, giữ sắc mặt ôn hòa và dừng lại khi nóng giận — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tuyệt đối không dùng lời cổ để phán đoán sức khỏe, bệnh tật hay tuổi thọ cá nhân.",
+      "author_context": {
+        "era_vi": "Thời Xuân Thu (~TK VI–V TCN · zh.wikisource.org)",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Thiên Quý Thị Đệ Thập Lục)",
+        "foundational_axioms_vi": "Đừng đánh giá bạn bằng vẻ khéo léo bề mặt; biết quan sát sắc diện để nói đúng nhịp (Tam Khiên) và giữ chín điều tự soi (Cửu Tư: sáng mắt, thính tai, sắc ôn, dung cung, lời tín, việc cẩn, hỏi kỹ, giận nghĩ hậu quả).",
+        "polemical_target_vi": "Thói nói vội khi chưa quan sát bối cảnh và lối xu nịnh trau chuốt vẻ ngoài."
+      }
+    },
+    {
+      "slug": "jishi-04-cuu-tu-sang-mat-thinh-tai",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Cửu Tư (phần đầu): rèn đôi mắt sáng và đôi tai lắng nghe",
+      "title_zh": "十六之十 · 視思明聽思聰",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=11118099",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "君子有九思：視思明，聽思聰",
+      "summary_vi": "Hai điều đầu tiên của Cửu Tư đặt kỷ luật quan sát lên trước mọi suy đoán: nhìn sao cho rõ toàn cảnh (thị tư minh) và nghe sao cho trọn ý (thính tư thông). Sai lầm phổ biến nhất là nhìn một chi tiết nhỏ rồi tự dựng lên cả câu chuyện.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Luận Ngữ · Quý Thị Đệ Thập Lục, zh.wikisource.org). Chỉ dùng để tự quán sát cách lắng nghe, giữ sắc mặt ôn hòa và dừng lại khi nóng giận — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Góc chụp gần hay thiếu sáng đều làm lệch đường nét; luôn chừa khoảng hoài nghi khoa học.",
+      "author_context": {
+        "era_vi": "Thời Xuân Thu (~TK VI–V TCN · zh.wikisource.org)",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Thiên Quý Thị Đệ Thập Lục)",
+        "foundational_axioms_vi": "Đừng đánh giá bạn bằng vẻ khéo léo bề mặt; biết quan sát sắc diện để nói đúng nhịp (Tam Khiên) và giữ chín điều tự soi (Cửu Tư: sáng mắt, thính tai, sắc ôn, dung cung, lời tín, việc cẩn, hỏi kỹ, giận nghĩ hậu quả).",
+        "polemical_target_vi": "Thói nói vội khi chưa quan sát bối cảnh và lối xu nịnh trau chuốt vẻ ngoài."
+      }
+    },
+    {
+      "slug": "jishi-05-cuu-tu-sac-on-dung-cung",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Cửu Tư (phần giữa): sắc mặt ấm, dáng tôn trọng và lời tín",
+      "title_zh": "十六之十 · 色思溫貌思恭",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=11118099",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "色思溫，貌思恭，言思忠，事思敬",
+      "summary_vi": "Bốn điều giữa chuyển trực tiếp từ quan sát sang tu dưỡng Thần cốt và Tâm & Ngôn hành: nét mặt hướng tới sự ấm áp, dáng vẻ tỏ lòng tôn trọng, lời nói đặt chữ tín lên đầu và việc làm luôn cẩn trọng chu đáo.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Luận Ngữ · Quý Thị Đệ Thập Lục, zh.wikisource.org). Chỉ dùng để tự quán sát cách lắng nghe, giữ sắc mặt ôn hòa và dừng lại khi nóng giận — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Sắc mặt ấm là kết quả của tâm bình thản chứ không phải nụ cười ép buộc.",
+      "author_context": {
+        "era_vi": "Thời Xuân Thu (~TK VI–V TCN · zh.wikisource.org)",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Thiên Quý Thị Đệ Thập Lục)",
+        "foundational_axioms_vi": "Đừng đánh giá bạn bằng vẻ khéo léo bề mặt; biết quan sát sắc diện để nói đúng nhịp (Tam Khiên) và giữ chín điều tự soi (Cửu Tư: sáng mắt, thính tai, sắc ôn, dung cung, lời tín, việc cẩn, hỏi kỹ, giận nghĩ hậu quả).",
+        "polemical_target_vi": "Thói nói vội khi chưa quan sát bối cảnh và lối xu nịnh trau chuốt vẻ ngoài."
+      }
+    },
+    {
+      "slug": "jishi-06-cuu-tu-phan-tu-nan",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Cửu Tư (phần cuối): hỏi khi nghi và dừng một nhịp khi sắp giận",
+      "title_zh": "十六之十 · 疑思問忿思難",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=11118099",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "疑思問，忿思難，見得思義",
+      "summary_vi": "Ba điều khép lại Cửu Tư nối hoàn mỹ với Plutarch · Bình Thản & Dịu Nộ (#62): chưa rõ thì hỏi thẳng chứ không đoán mò (nghi tư vấn), cơn giận dấy lên thì dừng một nhịp nghĩ đến hậu quả (phẫn tư nạn), và trước lợi ích thì giữ điều đúng đắn (kiến đắc tư nghĩa).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Luận Ngữ · Quý Thị Đệ Thập Lục, zh.wikisource.org). Chỉ dùng để tự quán sát cách lắng nghe, giữ sắc mặt ôn hòa và dừng lại khi nóng giận — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Bản dịch dùng cho nghiên cứu văn hóa và tự soi thói quen; không phán xét số phận hay đạo đức ai.",
+      "author_context": {
+        "era_vi": "Thời Xuân Thu (~TK VI–V TCN · zh.wikisource.org)",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Thiên Quý Thị Đệ Thập Lục)",
+        "foundational_axioms_vi": "Đừng đánh giá bạn bằng vẻ khéo léo bề mặt; biết quan sát sắc diện để nói đúng nhịp (Tam Khiên) và giữ chín điều tự soi (Cửu Tư: sáng mắt, thính tai, sắc ôn, dung cung, lời tín, việc cẩn, hỏi kỹ, giận nghĩ hậu quả).",
+        "polemical_target_vi": "Thói nói vội khi chưa quan sát bối cảnh và lối xu nịnh trau chuốt vẻ ngoài."
+      }
+    }
+  ]
+}

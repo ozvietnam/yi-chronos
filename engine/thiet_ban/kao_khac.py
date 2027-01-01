@@ -129,8 +129,8 @@ def kao_khac_cha_me(year_can: str, year_chi: str) -> dict:
                "vi": f"Mẹ sinh năm {ZODIAC[pm]} mới hợp.",
                "dieu_van_corpus": _flu(ms)},
         "adr_0002_note": _ADR0002_KHAO_KHAC_NOTE,
-        "_phap": "乾坤流度数法 (考刻 初刻). 男命 khớp 乾(cha) trước, 女命 khớp 坤(mẹ) trước. "
-                 "Câu chuẩn tái dựng theo khuôn sách (phần điều văn này khuyết trong bản chụp).",
+        "_phap": "Phép Càn Khôn lưu độ số (khảo khắc sơ khắc). Nam xét Càn (cha) trước, nữ xét Khôn (mẹ) trước; "
+                 "câu chuẩn tái dựng theo khuôn cổ thư.",
     }
 
 

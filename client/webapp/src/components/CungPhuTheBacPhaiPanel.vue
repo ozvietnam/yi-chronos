@@ -209,7 +209,7 @@ function mieuHamLine(reading) {
   <div class="phu-the-panel">
     <header class="panel-header">
       <h2>💑 Cung Phu Thê — Bắc Phái</h2>
-      <div class="school-tag">Trung Châu · Vương Đình Chi</div>
+      <div class="school-tag">Trung Châu phái</div>
     </header>
 
     <div v-if="!canFetch" class="no-chart-hint">

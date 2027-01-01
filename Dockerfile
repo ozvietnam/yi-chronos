@@ -145,7 +145,7 @@ COPY \
     data/published/kinh-dich-kinh-truyen-thich-tu-v1.0.pdf \
     data/published/kinh-dich-thuyet-van-giai-tu-v1.0.pdf \
     ./embedded_data/published/
-# Nhóm PDF tường minh 2/3 (56 tệp, 0 glob)
+# Nhóm PDF tường minh 2/3 (62 tệp, 0 glob)
 COPY \
     data/published/kinh-thi-dich-truyen-bat-cung-v1.0.pdf \
     data/published/ky-mon-don-giap-dien-nghia-v1.0.pdf \
@@ -162,6 +162,7 @@ COPY \
     data/published/nhan-tuong-aristotle-1898-v1.0.pdf \
     data/published/nhan-tuong-bacon-1909-v1.0.pdf \
     data/published/nhan-tuong-bang-giam-co-dien-v1.0.pdf \
+    data/published/nhan-tuong-blaise-pascal-1888-v1.0.pdf \
     data/published/nhan-tuong-carpenter-1881-v1.0.pdf \
     data/published/nhan-tuong-charles-bell-giai-phau-1844-v1.0.pdf \
     data/published/nhan-tuong-cheiro-galton-thuc-chung-v1.0.pdf \
@@ -174,6 +175,7 @@ COPY \
     data/published/nhan-tuong-helmholtz-1895-v1.0.pdf \
     data/published/nhan-tuong-hippocrates-1849-v1.0.pdf \
     data/published/nhan-tuong-hoai-nam-tu-tinh-than-v1.0.pdf \
+    data/published/nhan-tuong-john-locke-1889-v1.0.pdf \
     data/published/nhan-tuong-james-sully-1902-v1.0.pdf \
     data/published/nhan-tuong-jastrow-1900-v1.0.pdf \
     data/published/nhan-tuong-lavater-pocket-1817-v1.0.pdf \
@@ -188,7 +190,10 @@ COPY \
     data/published/nhan-tuong-le-ky-thieu-nghi-v1.0.pdf \
     data/published/nhan-tuong-luan-ngu-hoc-nhi-v1.0.pdf \
     data/published/nhan-tuong-luan-ngu-huong-dang-v1.0.pdf \
+    data/published/nhan-tuong-luan-ngu-nhan-uyen-v1.0.pdf \
+    data/published/nhan-tuong-luan-ngu-quy-thi-v1.0.pdf \
     data/published/nhan-tuong-luan-ngu-thai-ba-v1.0.pdf \
+    data/published/nhan-tuong-luan-ngu-ve-linh-cong-v1.0.pdf \
     data/published/nhan-tuong-luan-ngu-vi-chinh-v1.0.pdf \
     data/published/nhan-tuong-ma-y-thai-thanh-v1.0.pdf \
     data/published/nhan-tuong-manh-tu-ly-lau-thuong-v1.0.pdf \
@@ -202,18 +207,21 @@ COPY \
     data/published/nhan-tuong-ngoc-quan-chieu-than-cuc-v1.0.pdf \
     data/published/nhan-tuong-nguyet-ba-dong-trung-ky-v1.0.pdf \
     data/published/nhan-tuong-ribot-1897-v1.0.pdf \
+    data/published/nhan-tuong-samuel-smiles-1872-v1.0.pdf \
     data/published/nhan-tuong-scripture-1902-v1.0.pdf \
     ./embedded_data/published/
-# Nhóm PDF tường minh 3/3 (38 tệp, 0 glob)
+# Nhóm PDF tường minh 3/3 (40 tệp, 0 glob)
 COPY \
     data/published/nhan-tuong-nhan-luan-dai-thong-phu-v1.0.pdf \
     data/published/nhan-tuong-nhan-vat-chi-v1.0.pdf \
+    data/published/nhan-tuong-plutarch-1874-v1.0.pdf \
     data/published/nhan-tuong-quan-tu-noi-nghiep-v1.0.pdf \
     data/published/nhan-tuong-quintilian-1903-v1.0.pdf \
     data/published/nhan-tuong-seneca-1889-v1.0.pdf \
     data/published/nhan-tuong-sherrington-1906-v1.0.pdf \
     data/published/nhan-tuong-thiet-quan-dao-hua-phu-v1.0.pdf \
     data/published/nhan-tuong-titchener-1896-v1.0.pdf \
+    data/published/nhan-tuong-trang-tu-dat-sinh-v1.0.pdf \
     data/published/nhan-tuong-trang-tu-duc-sung-phu-v1.0.pdf \
     data/published/nhan-tuong-tuan-tu-tu-than-v1.0.pdf \
     data/published/nhan-tuong-van-vuong-quan-nhan-v1.0.pdf \

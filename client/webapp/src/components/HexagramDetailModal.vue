@@ -67,7 +67,7 @@ const copied = ref(false);
       <button class="close-btn" type="button" @click="close" aria-label="Đóng">×</button>
 
       <p v-if="loading" class="status">Đang tải quẻ…</p>
-      <p v-if="errorMsg" class="status error">{{ errorMsg }}</p>
+      <p v-if="errorMsg" class="status error" role="alert">{{ errorMsg }}</p>
 
       <template v-if="record">
         <header class="modal-head">

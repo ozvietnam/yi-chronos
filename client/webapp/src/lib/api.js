@@ -734,6 +734,24 @@ export function thanSoGlossary() {
  * Tải PDF lá số Thần Số Pythagoras.
  * @returns {Promise<string>} object URL để download
  */
+async function _pdfErrorFromResponse(r) {
+  const text = await r.text().catch(() => "");
+  let parsedDetail = null;
+  try {
+    const body = text ? JSON.parse(text) : null;
+    if (body && typeof body === "object") {
+      parsedDetail = typeof body.detail === "string"
+        ? body.detail
+        : (typeof body.message === "string" ? body.message : null);
+    }
+  } catch {
+    /* plain text or HTML body */
+  }
+  const err = new Error(loiDeHieu(r.status, parsedDetail));
+  err.status = r.status;
+  return err;
+}
+
 export function thanSoReportPdf({
   name,
   birthDate,
@@ -753,10 +771,7 @@ export function thanSoReportPdf({
     }),
   }).then(async (r) => {
     if (!r.ok) {
-      const text = await r.text().catch(() => "");
-      const err = new Error(text || `HTTP ${r.status}`);
-      err.status = r.status;
-      throw err;
+      throw await _pdfErrorFromResponse(r);
     }
     const blob = await r.blob();
     return URL.createObjectURL(blob);
@@ -816,10 +831,7 @@ export function thanSoCompatibilityPdf({
     }),
   }).then(async (r) => {
     if (!r.ok) {
-      const text = await r.text().catch(() => "");
-      const err = new Error(text || `HTTP ${r.status}`);
-      err.status = r.status;
-      throw err;
+      throw await _pdfErrorFromResponse(r);
     }
     const blob = await r.blob();
     return URL.createObjectURL(blob);

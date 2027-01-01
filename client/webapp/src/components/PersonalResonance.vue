@@ -199,7 +199,7 @@ async function runCompareBasic() {
       </div>
     </div>
 
-    <p v-if="localError" class="status-message error">{{ localError }}</p>
+    <p v-if="localError" class="status-message error" role="alert">{{ localError }}</p>
 
     <div class="calendar-tool">
       <div class="panel-title">

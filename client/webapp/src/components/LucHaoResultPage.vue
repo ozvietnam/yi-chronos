@@ -521,7 +521,7 @@ function downloadMarkdown() {
 
       <div v-if="activeInsightTab === 'advice'" class="analysis-block">
         <h4>Diễn giải 5 tầng (Tam Thiên v2)</h4>
-        <p v-if="interpretationV2Error" class="err-msg">{{ interpretationV2Error }}</p>
+        <p v-if="interpretationV2Error" class="err-msg" role="alert">{{ interpretationV2Error }}</p>
         <div v-else-if="interpretationV2" class="timing-candidate-list">
           <div class="timing-head">
             Quẻ {{ interpretationV2.name_vi }} · #{{ interpretationV2.king_wen_index }}

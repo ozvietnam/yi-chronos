@@ -69,7 +69,7 @@ def thiet_ban_kao_khac(req: KaoKhacRequest) -> dict:
     Đây là phép LỤC THÂN — đọc cái ĐÃ ĐỊNH, KHÔNG bói; sơ-khắc lệch thì cần dò ±khắc."""
     from engine.thiet_ban.kao_khac import kao_khac_from_birth
     r = _run_thiet_ban("khảo khắc", lambda: kao_khac_from_birth(req.birth_datetime_local, req.cha_chi, req.me_chi, req.timezone))
-    return {"status": "ok", "method": "考时定刻·乾坤流度数法", "source": SOURCE_REF, **r}
+    return {"status": "ok", "method": "Khảo thời định khắc · Càn Khôn lưu độ số", "source": SOURCE_REF, **r}
 
 
 class BirthOnlyRequest(BaseModel):
@@ -83,7 +83,7 @@ def thiet_ban_bat_quai_gia_tac(req: BirthOnlyRequest) -> dict:
     后天数×1000 + tổng địa-chi-số 6 hào − 下卦后天数. Cặp kiểm sách 2472/3384 ✓."""
     from engine.thiet_ban.bat_quai_gia_tac import bat_quai_gia_tac
     r = _run_thiet_ban("Bát quái gia tắc", lambda: bat_quai_gia_tac(req.birth_datetime_local, req.timezone))
-    return {"status": "ok", "method": "八卦加则法", "source": SOURCE_REF, **r}
+    return {"status": "ok", "method": "Bát quái gia tắc", "source": SOURCE_REF, **r}
 
 
 @router.post("/dai-van-so")
@@ -91,7 +91,7 @@ def thiet_ban_dai_van(req: LapSoRequest) -> dict:
     """大运取数法: 基本数(月日时年干) + mỗi đại vận(干支) → 2 条文/vận (8 đại vận)."""
     from engine.thiet_ban.van_nien import dai_van_thu_so
     r = _run_thiet_ban("Đại vận thủ số", lambda: dai_van_thu_so(req.birth_datetime_local, req.gender, req.timezone))
-    return {"status": "ok", "method": "大运取数法", "source": SOURCE_REF, **r}
+    return {"status": "ok", "method": "Đại vận thủ số", "source": SOURCE_REF, **r}
 
 
 class LuuNienSoRequest(BaseModel):
@@ -106,7 +106,7 @@ def thiet_ban_luu_nien_so(req: LuuNienSoRequest) -> dict:
     """流年取数法: 基本数 + mỗi năm(干支) → 2 条文/năm (theo tuổi mụ)."""
     from engine.thiet_ban.van_nien import luu_nien_thu_so
     r = _run_thiet_ban("Lưu niên thủ số", lambda: luu_nien_thu_so(req.birth_datetime_local, req.from_age, req.to_age, req.timezone))
-    return {"status": "ok", "method": "流年取数法", "source": SOURCE_REF, **r}
+    return {"status": "ok", "method": "Lưu niên thủ số", "source": SOURCE_REF, **r}
 
 
 class _DieuVanItem(BaseModel):
@@ -146,7 +146,7 @@ def thiet_ban_truoc_sau(req: BirthOnlyRequest) -> dict:
     Cặp kiểm sách 1478/1387 ✓."""
     from engine.thiet_ban.bat_quai_gia_tac import truoc_sau_que
     r = _run_thiet_ban("Tiền hậu quái", lambda: truoc_sau_que(req.birth_datetime_local, req.timezone))
-    return {"status": "ok", "method": "前后卦取数法", "source": SOURCE_REF, **r}
+    return {"status": "ok", "method": "Tiền hậu quái thủ số", "source": SOURCE_REF, **r}
 
 
 @router.post("/tien-hau-thien")
@@ -155,7 +155,7 @@ def thiet_ban_tien_hau_thien(req: LapSoRequest) -> dict:
     Cơ chế ±96 đối chiếu cặp kiểm sách; quẻ tiên/hậu thiên từ Hà Lạc."""
     from engine.thiet_ban.bat_quai_gia_tac import tien_hau_thien_gia_tac
     r = _run_thiet_ban("Tiên hậu thiên gia tắc", lambda: tien_hau_thien_gia_tac(req.birth_datetime_local, req.gender, req.timezone))
-    return {"status": "ok", "method": "先后天卦八卦加则法", "source": SOURCE_REF, **r}
+    return {"status": "ok", "method": "Tiên hậu thiên quái · Bát quái gia tắc", "source": SOURCE_REF, **r}
 
 
 @router.post("/luc-hao-can-chi")
@@ -164,7 +164,7 @@ def thiet_ban_luc_hao_can_chi(req: LapSoRequest) -> dict:
     Cặp kiểm sách: 山雷颐 → base 4245."""
     from engine.thiet_ban.bat_quai_gia_tac import luc_hao_can_chi_thu_so
     r = _run_thiet_ban("Lục hào can chi hòa số", lambda: luc_hao_can_chi_thu_so(req.birth_datetime_local, req.gender, req.timezone))
-    return {"status": "ok", "method": "六爻干支和数法", "source": SOURCE_REF, **r}
+    return {"status": "ok", "method": "Lục hào can chi hòa số", "source": SOURCE_REF, **r}
 
 
 @router.post("/tien-hau-thien-thu-so")
@@ -173,7 +173,7 @@ def thiet_ban_tien_hau_thu_so(req: LapSoRequest) -> dict:
     Cặp kiểm sách: 先天基数 2111 (夬→互乾), 后天基数 9719 (睽→互既济)."""
     from engine.thiet_ban.bat_quai_gia_tac import tien_hau_thien_thu_so
     r = _run_thiet_ban("Tiên hậu thiên thủ số", lambda: tien_hau_thien_thu_so(req.birth_datetime_local, req.gender, req.timezone))
-    return {"status": "ok", "method": "先后天卦取数法", "source": SOURCE_REF, **r}
+    return {"status": "ok", "method": "Tiên hậu thiên quái thủ số", "source": SOURCE_REF, **r}
 
 
 @router.post("/nhat-chu-hoa-que")
@@ -181,7 +181,7 @@ def thiet_ban_nhat_chu(req: BirthOnlyRequest) -> dict:
     """日主化卦取数法: chỉ 日柱 → 八卦加则 → base ±96×4 = 8 条文. Cặp kiểm 壬午→6471."""
     from engine.thiet_ban.bat_quai_gia_tac import nhat_chu_hoa_que
     r = _run_thiet_ban("Nhật chủ hóa quái", lambda: nhat_chu_hoa_que(req.birth_datetime_local, req.timezone))
-    return {"status": "ok", "method": "日主化卦取数法", "source": SOURCE_REF, **r}
+    return {"status": "ok", "method": "Nhật chủ hóa quái thủ số", "source": SOURCE_REF, **r}
 
 
 @router.post("/thap-nhi-tich")
@@ -189,7 +189,7 @@ def thiet_ban_thap_nhi_tich(req: BirthOnlyRequest) -> dict:
     """十二辟卦化卦取数: nguyệt chi → 辟卦 (消息) → 八卦加则 → 条文."""
     from engine.thiet_ban.bat_quai_gia_tac import thap_nhi_tich_hoa_que
     r = _run_thiet_ban("Thập nhị tích quái", lambda: thap_nhi_tich_hoa_que(req.birth_datetime_local, req.timezone))
-    return {"status": "ok", "method": "十二辟卦化卦取数", "source": SOURCE_REF, **r}
+    return {"status": "ok", "method": "Thập nhị tích quái hóa quái", "source": SOURCE_REF, **r}
 
 
 @router.post("/quai-trung")
@@ -197,7 +197,7 @@ def thiet_ban_quai_trung(req: BirthOnlyRequest) -> dict:
     """卦中取数法 (太玄): 年月→quẻ1, 日时→quẻ2 (先天 mod-8) → 4 条文 (图解 cặp kiểm 4/4)."""
     from engine.thiet_ban.bat_quai_lan import quai_trung_thu_so
     rows = _run_thiet_ban("Quái trung thủ số", lambda: quai_trung_thu_so(req.birth_datetime_local, req.timezone))
-    return {"status": "ok", "method": "卦中取数法 (太玄)", "source": SOURCE_REF, "dieu_van": rows}
+    return {"status": "ok", "method": "Quái trung thủ số (Thái Huyền)", "source": SOURCE_REF, "dieu_van": rows}
 
 
 class NguyenHoiRequest(BaseModel):
@@ -213,7 +213,7 @@ def thiet_ban_nguyen_hoi(req: NguyenHoiRequest) -> dict:
     qua 考刻 (±30 đối chiếu đời). Đọc cái ĐÃ ĐỊNH, KHÔNG bói."""
     from engine.thiet_ban.nguyen_hoi_van_the import nguyen_hoi_van_the
     r = _run_thiet_ban("Nguyên hội vận thế", lambda: nguyen_hoi_van_the(req.birth_datetime_local, req.timezone))
-    return {"status": "ok", "method": "元会运世法(一)", "source": SOURCE_REF, **r}
+    return {"status": "ok", "method": "Nguyên hội vận thế (một)", "source": SOURCE_REF, **r}
 
 
 _PUBLIC_CONF_LABELS = {

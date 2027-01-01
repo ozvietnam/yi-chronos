@@ -1,0 +1,21 @@
+{
+  "book_id": "nhan-tuong-john-locke-1889-pd",
+  "title_vi": "John Locke · Nếp Sống & Phong Thái",
+  "title_orig": "Some Thoughts Concerning Education (Cambridge, 1889)",
+  "author": "John Locke (bản hiệu đính R. H. Quick, 1889 · Song ngữ Anh–Việt)",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "en",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-john-locke-1889-v1.0.pdf",
+  "sources_http_200": [
+    "https://archive.org/details/somethoughtsconc00lockuoft"
+  ],
+  "monograph_count": 6,
+  "total_pages": 8,
+  "pdf_pages": 8,
+  "pdf_bytes": 312544,
+  "chars": 5677
+}

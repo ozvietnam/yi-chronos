@@ -149,7 +149,7 @@ function fmtDate(iso) {
       <button class="apply-btn" @click="loadAll" :disabled="loading">{{ loading ? "..." : "Vẽ" }}</button>
     </div>
 
-    <p v-if="errorMsg" class="status-message error">{{ errorMsg }}</p>
+    <p v-if="errorMsg" class="status-message error" role="alert">{{ errorMsg }}</p>
 
     <template v-if="phasesData">
       <h4 class="sec-title">Mặt Trăng tiến triển — chương cảm xúc</h4>
