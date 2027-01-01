@@ -932,6 +932,28 @@ describe("BatTuPanel: năm mục đời sống", () => {
                 tuong_doi_song_hien_dai: "Phòng thử nghiệm ý tưởng",
               },
             },
+            dung_than_plain: {
+              dung: {
+                element: "mộc",
+                label_vi: "Mộc",
+                role: {
+                  plain_label: "Hành giữ nhịp cân bằng chính",
+                  tuong_thien_nhien: "Cánh gió mát giữa trưa oi",
+                  tuong_doi_song_hien_dai: "Nút chỉnh nhiệt trung tâm",
+                  dieu_tiet: "Ưu tiên thói quen nuôi dưỡng phần còn thiếu.",
+                },
+              },
+              ky: {
+                element: "kim",
+                label_vi: "Kim",
+                role: {
+                  plain_label: "Hành đang dư nên tiết chế",
+                  tuong_thien_nhien: "Nước mưa tràn thêm vào đập đầy",
+                  tuong_doi_song_hien_dai: "Thói quen làm quá tải một khâu đang kẹt",
+                  dieu_tiet: "Tín hiệu cân lại, không phải xui xẻo cố định.",
+                },
+              },
+            },
           },
         };
         return {
@@ -984,6 +1006,10 @@ describe("BatTuPanel: năm mục đời sống", () => {
       ]);
       const ttPlain = [...h.querySelectorAll('[data-test="battu-pillar-tt-plain"]')].map((el) => el.textContent.trim());
       expect(ttPlain).toEqual(["Dòng thác rẽ lối mới · Phòng thử nghiệm ý tưởng"]);
+      const dtList = h.querySelector('[data-test="battu-dungthan-plain"]');
+      expect(dtList).not.toBeNull();
+      expect(dtList.textContent).toContain("Hành giữ nhịp cân bằng chính (Mộc)");
+      expect(dtList.textContent).toContain("không phải xui xẻo cố định");
 
       // Nhãn đời thường Vòng Trường Sinh + chú thích trấn an không trùng lặp cho "Bệnh"
       const tsLabels = [...h.querySelectorAll('[data-test="battu-truongsinh-plain"]')].map((el) => el.textContent.trim());
