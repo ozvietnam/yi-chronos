@@ -1,0 +1,21 @@
+{
+  "book_id": "nhan-tuong-xenophon-1899-pd",
+  "title_vi": "Xenophon · Ánh Mắt & Tự Soi (1899)",
+  "title_orig": "The Memorabilia of Socrates (1899)",
+  "author": "Xenophon (J. S. Watson dịch, 1899 · Song ngữ Anh–Việt)",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "en",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-xenophon-1899-v1.0.pdf",
+  "sources_http_200": [
+    "https://archive.org/details/gri_33125007255181"
+  ],
+  "monograph_count": 6,
+  "total_pages": 8,
+  "pdf_pages": 8,
+  "pdf_bytes": 265477,
+  "chars": 5869
+}

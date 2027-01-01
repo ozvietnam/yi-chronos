@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-xenophon-1899-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ The Memorabilia of Socrates (Philadelphia: David McKay, 1899) về đối thoại Socrates với Parrhasius & Cleito (ánh mắt, cử chỉ động, hình tải tâm), sự giản dị và tự biết mình.",
+  "monographs": [
+    {
+      "slug": "xn-01-tam-y-chieu-qua-doi-mat",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Ánh mắt có thể phản chiếu nét thân thiện hay xa cách của tâm trí",
+      "title_zh": "Book III, Chapter X · Dialogue with Parrhasius (1899)",
+      "primary_source_url": "https://archive.org/details/gri_33125007255181",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Is it not often observable in a man that he regards others with a friendly or unfriendly look ?",
+      "summary_vi": "Một trong những đoạn hội thoại cổ xưa nhất phương Tây đặt nền cho Thần > Hình: khi họa sĩ Parrhasius nói tâm trí vô hình sao vẽ được, Socrates chỉ thẳng vào đôi mắt — sự thân thiện, niềm vui hay nỗi buồn của bạn bè đều chiếu ngay lên ánh nhìn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học Hy Lạp cổ đại bản dịch công cộng (Xenophon, J. S. Watson dịch, Philadelphia: David McKay, 1899, Internet Archive). Chỉ dùng để đối chiếu quan điểm kinh điển về tinh thần chiếu qua ánh mắt, tư thế cử chỉ, sự giản dị và tự quán sát chính mình — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Ánh mắt luôn đổi theo giấc ngủ và môi trường, không dùng một khung hình tĩnh để kết luận đạo đức.",
+      "author_context": {
+        "era_vi": "Hy Lạp cổ đại (thế kỷ IV TCN) — bản dịch tiếng Anh Philadelphia: David McKay, 1899 (Internet Archive)",
+        "authors_vi": "Xenophon (The Memorabilia of Socrates — J. S. Watson dịch, 1899)",
+        "foundational_axioms_vi": "Tâm ý chiếu rõ qua ánh mắt và nét mặt; hình dáng diễn đạt chuyển động nội tâm; tự soi mình trước khi vội nhận xét người khác; giản dị ít nhu cầu giữ lòng thanh thản.",
+        "polemical_target_vi": "Lối chỉ vẽ hoặc chấm đường nét bề ngoài rời rạc mà bỏ quên ánh sáng tinh thần bên trong và thói chủ quan nghĩ mình đã tự hiểu hết bản thân."
+      }
+    },
+    {
+      "slug": "xn-02-khi-chat-qua-hinh-thai-dong",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Điệu bộ khi đứng yên hay bước đi phản ánh thái độ ứng xử đang diễn ra",
+      "title_zh": "Book III, Chapter X · Dialogue with Parrhasius (1899)",
+      "primary_source_url": "https://archive.org/details/gri_33125007255181",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "show themselves both in the looks, and gesture of men, whether they stand or move.",
+      "summary_vi": "Gặp thẳng góc nhìn trưng ư sắc, phát ư thanh của Mạnh Tử · Cáo Tử Hạ (#113): Socrates không bàn tỷ lệ xương mặt tĩnh mà nhấn mạnh cử chỉ động khi con người đứng, bước đi và đối đãi với người xung quanh.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học Hy Lạp cổ đại bản dịch công cộng (Xenophon, J. S. Watson dịch, Philadelphia: David McKay, 1899, Internet Archive). Chỉ dùng để đối chiếu quan điểm kinh điển về tinh thần chiếu qua ánh mắt, tư thế cử chỉ, sự giản dị và tự quán sát chính mình — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Đọc lời nói cổ trong tinh thần tôn trọng bình đẳng, không gán nhãn giai tầng hay ngoại hình bẩm sinh.",
+      "author_context": {
+        "era_vi": "Hy Lạp cổ đại (thế kỷ IV TCN) — bản dịch tiếng Anh Philadelphia: David McKay, 1899 (Internet Archive)",
+        "authors_vi": "Xenophon (The Memorabilia of Socrates — J. S. Watson dịch, 1899)",
+        "foundational_axioms_vi": "Tâm ý chiếu rõ qua ánh mắt và nét mặt; hình dáng diễn đạt chuyển động nội tâm; tự soi mình trước khi vội nhận xét người khác; giản dị ít nhu cầu giữ lòng thanh thản.",
+        "polemical_target_vi": "Lối chỉ vẽ hoặc chấm đường nét bề ngoài rời rạc mà bỏ quên ánh sáng tinh thần bên trong và thói chủ quan nghĩ mình đã tự hiểu hết bản thân."
+      }
+    },
+    {
+      "slug": "xn-03-hinh-dien-dat-chuyen-dong-noi-tam",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Nghệ thuật chân thực là biểu đạt chuyển động của tâm trí qua hình thể sống động",
+      "title_zh": "Book III, Chapter X · Dialogue with Cleito (1899)",
+      "primary_source_url": "https://archive.org/details/gri_33125007255181",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "A statuary, therefore,\" concluded Socrates, \" must express the workings of the mind by the form.",
+      "summary_vi": "Trong xưởng tạc tượng Cleito, Socrates chốt câu then chốt cho cả mỹ thuật lẫn nhân tướng học cổ điển: hình thể chỉ thật sự có hồn khi nối liền với chuyển động nội tâm bên trong — tách rời khỏi tâm trí, nét mặt chỉ là khối đá lạnh.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học Hy Lạp cổ đại bản dịch công cộng (Xenophon, J. S. Watson dịch, Philadelphia: David McKay, 1899, Internet Archive). Chỉ dùng để đối chiếu quan điểm kinh điển về tinh thần chiếu qua ánh mắt, tư thế cử chỉ, sự giản dị và tự quán sát chính mình — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Mọi diễn giải phải giữ thứ bậc từ Tâm và Hành vi đi xuống Hình dáng.",
+      "author_context": {
+        "era_vi": "Hy Lạp cổ đại (thế kỷ IV TCN) — bản dịch tiếng Anh Philadelphia: David McKay, 1899 (Internet Archive)",
+        "authors_vi": "Xenophon (The Memorabilia of Socrates — J. S. Watson dịch, 1899)",
+        "foundational_axioms_vi": "Tâm ý chiếu rõ qua ánh mắt và nét mặt; hình dáng diễn đạt chuyển động nội tâm; tự soi mình trước khi vội nhận xét người khác; giản dị ít nhu cầu giữ lòng thanh thản.",
+        "polemical_target_vi": "Lối chỉ vẽ hoặc chấm đường nét bề ngoài rời rạc mà bỏ quên ánh sáng tinh thần bên trong và thói chủ quan nghĩ mình đã tự hiểu hết bản thân."
+      }
+    },
+    {
+      "slug": "xn-04-suc-song-cua-co-the-co-gian",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Sức sống hiện ra nơi sự co giãn, căng thẳng hay thả lỏng tự nhiên của thân thể",
+      "title_zh": "Book III, Chapter X · Dialogue with Cleito (1899)",
+      "primary_source_url": "https://archive.org/details/gri_33125007255181",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "drawn up or drawn down, compressed or spread out, stretched or relaxed, by the gesture ?",
+      "summary_vi": "Mô tả quan sát cơ sinh học rất sắc nét từ thế kỷ IV TCN: đôi vai gồng lên hay buông xuống, ngực mở rộng hay thu lại, cơ mặt căng hay thả lỏng — đó chính là những tín hiệu động mà ta có thể tự điều chỉnh ngay hôm nay qua hơi thở.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học Hy Lạp cổ đại bản dịch công cộng (Xenophon, J. S. Watson dịch, Philadelphia: David McKay, 1899, Internet Archive). Chỉ dùng để đối chiếu quan điểm kinh điển về tinh thần chiếu qua ánh mắt, tư thế cử chỉ, sự giản dị và tự quán sát chính mình — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Chỉ dùng để tự thả lỏng cơ thể hàng ngày, không thay thế thăm khám y khoa.",
+      "author_context": {
+        "era_vi": "Hy Lạp cổ đại (thế kỷ IV TCN) — bản dịch tiếng Anh Philadelphia: David McKay, 1899 (Internet Archive)",
+        "authors_vi": "Xenophon (The Memorabilia of Socrates — J. S. Watson dịch, 1899)",
+        "foundational_axioms_vi": "Tâm ý chiếu rõ qua ánh mắt và nét mặt; hình dáng diễn đạt chuyển động nội tâm; tự soi mình trước khi vội nhận xét người khác; giản dị ít nhu cầu giữ lòng thanh thản.",
+        "polemical_target_vi": "Lối chỉ vẽ hoặc chấm đường nét bề ngoài rời rạc mà bỏ quên ánh sáng tinh thần bên trong và thói chủ quan nghĩ mình đã tự hiểu hết bản thân."
+      }
+    },
+    {
+      "slug": "xn-05-song-gian-di-it-vong-cau",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Giảm bớt ham cầu thừa giúp tinh thần thanh thản và tự chủ bền hơn",
+      "title_zh": "Book I, Chapter VI · Dialogue with Antiphon (1899)",
+      "primary_source_url": "https://archive.org/details/gri_33125007255181",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "to want as little as possible is to make the nearest approach to the gods",
+      "summary_vi": "Song hành thẳng với tinh thần sinh ư ưu hoạn của Mạnh Tử (#113): khi Antiphon chê lối sống mộc mạc của Socrates, ông mỉm cười đáp rằng càng ít bị kéo bởi nhu cầu phô trương thì tâm trí càng rảnh rang và ánh nhìn càng bình ổn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học Hy Lạp cổ đại bản dịch công cộng (Xenophon, J. S. Watson dịch, Philadelphia: David McKay, 1899, Internet Archive). Chỉ dùng để đối chiếu quan điểm kinh điển về tinh thần chiếu qua ánh mắt, tư thế cử chỉ, sự giản dị và tự quán sát chính mình — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Giản dị là chọn điều thật sự cần thiết chứ không phải tự kham khổ khắc nghiệt.",
+      "author_context": {
+        "era_vi": "Hy Lạp cổ đại (thế kỷ IV TCN) — bản dịch tiếng Anh Philadelphia: David McKay, 1899 (Internet Archive)",
+        "authors_vi": "Xenophon (The Memorabilia of Socrates — J. S. Watson dịch, 1899)",
+        "foundational_axioms_vi": "Tâm ý chiếu rõ qua ánh mắt và nét mặt; hình dáng diễn đạt chuyển động nội tâm; tự soi mình trước khi vội nhận xét người khác; giản dị ít nhu cầu giữ lòng thanh thản.",
+        "polemical_target_vi": "Lối chỉ vẽ hoặc chấm đường nét bề ngoài rời rạc mà bỏ quên ánh sáng tinh thần bên trong và thói chủ quan nghĩ mình đã tự hiểu hết bản thân."
+      }
+    },
+    {
+      "slug": "xn-06-hay-tu-biet-chinh-minh",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Tự quán sát để hiểu rõ chính mình trước khi vội nhận xét người xung quanh",
+      "title_zh": "Book IV, Chapter II · Know Thyself (1899)",
+      "primary_source_url": "https://archive.org/details/gri_33125007255181",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "try to examine yourself, to ascertain what sort of character you are?",
+      "summary_vi": "Khép cặp thứ 57 bằng câu hỏi bất hủ trên tường đền Delphi: rất nhiều người nghĩ mình rành rõ bản thân lẫn người khác, nhưng lại chưa từng dành năm phút yên lặng để tự soi nếp ngủ, cách nói và phản ứng thật của chính mình.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học Hy Lạp cổ đại bản dịch công cộng (Xenophon, J. S. Watson dịch, Philadelphia: David McKay, 1899, Internet Archive). Chỉ dùng để đối chiếu quan điểm kinh điển về tinh thần chiếu qua ánh mắt, tư thế cử chỉ, sự giản dị và tự quán sát chính mình — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu triết học phục vụ nghiên cứu văn hóa và tự phản tư; không thay chẩn đoán y khoa.",
+      "author_context": {
+        "era_vi": "Hy Lạp cổ đại (thế kỷ IV TCN) — bản dịch tiếng Anh Philadelphia: David McKay, 1899 (Internet Archive)",
+        "authors_vi": "Xenophon (The Memorabilia of Socrates — J. S. Watson dịch, 1899)",
+        "foundational_axioms_vi": "Tâm ý chiếu rõ qua ánh mắt và nét mặt; hình dáng diễn đạt chuyển động nội tâm; tự soi mình trước khi vội nhận xét người khác; giản dị ít nhu cầu giữ lòng thanh thản.",
+        "polemical_target_vi": "Lối chỉ vẽ hoặc chấm đường nét bề ngoài rời rạc mà bỏ quên ánh sáng tinh thần bên trong và thói chủ quan nghĩ mình đã tự hiểu hết bản thân."
+      }
+    }
+  ]
+}

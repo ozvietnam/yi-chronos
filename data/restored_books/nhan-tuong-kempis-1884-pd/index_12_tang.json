@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-kempis-1884-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Of the Imitation of Christ (Boston: James R. Osgood & Co., 1884) tại Book I Ch. III & V và Book II Ch. I–IV về tự hiểu mình, nghe nội dung thật, đời sống nội tâm, lương tâm thanh thản, tự bình an và giản dị trong sáng.",
+  "monographs": [
+    {
+      "slug": "kp-01-khiem-nhuong-tu-hieu-minh",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Khiêm nhường tự hiểu mình vững vàng hơn việc mải đuổi theo tri thức bên ngoài",
+      "title_zh": "Book I, Chapter III · Of the Doctrine of Truth (1884)",
+      "primary_source_url": "https://archive.org/details/ofimitationofchr00thom_4",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "A humble knowledge of thyself is a surer way to God than a deep search after learning.",
+      "summary_vi": "Tương thông trực tiếp với lời cảnh tỉnh về nước sâu chở thuyền lớn của Trang Tử · Tiêu Dao Du (#115): học hỏi rất quý, nhưng nếu thiếu sự tự biết mình một cách khiêm nhường thì càng tích nhiều khái niệm, tâm càng xáo trộn và nét mặt càng dễ căng gồng vì so sánh.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu chiêm nghiệm kinh điển phương Tây bản in công cộng (Thomas à Kempis, Boston: James R. Osgood & Co., 1884, Internet Archive). Chỉ dùng để đối chiếu quan điểm cổ điển về tự hiểu mình khiêm nhường, nghe nội dung thay vì danh tiếng, giữ bình an nội tâm và ý niệm trong sáng — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Đọc lời khuyên trong tinh thần trân trọng tri thức kết hợp với tự quán sát trung thực.",
+      "author_context": {
+        "era_vi": "Thế kỷ XV (Châu Âu) — bản in tiếng Anh Boston: James R. Osgood & Co., 1884 (Internet Archive)",
+        "authors_vi": "Thomas à Kempis (Of the Imitation of Christ · bản in 1884)",
+        "foundational_axioms_vi": "Khiêm nhường hiểu rõ bản thân hơn khoe chữ nghĩa; lắng nghe điều được nói thay vì ai đang nói; quay về chiều sâu bên trong; tự bình an trước rồi mới giúp người khác yên ổn; giữ ý định giản dị và trong sáng.",
+        "polemical_target_vi": "Thói chạy theo vỏ bọc bên ngoài, sự thích tranh cãi phô trương học thức, tâm trí bị khen chê xô lệch và sự vội vàng áp đặt bình an lên người khác khi chính mình đang rối."
+      }
+    },
+    {
+      "slug": "kp-02-nghe-dieu-duoc-noi-thay-vi-ai-noi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Đừng bận tâm ai là người nói câu ấy, hãy chú ý xem điều được nói có thật đúng không",
+      "title_zh": "Book I, Chapter V · Of Reading the Holy Scriptures (1884)",
+      "primary_source_url": "https://archive.org/details/ofimitationofchr00thom_4",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Inquire not who spoke this or that, but mark what is spoken.",
+      "summary_vi": "Cú phản biện sáng suốt cho cả thói quen đọc tướng lẫn giao tiếp hằng ngày: danh xưng hay ngoại hình hào nhoáng không làm một lời nói tự nhiên đúng hơn. Đặt trọn sự chú ý vào nội dung chân thực sẽ giảm hẳn thiên kiến.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu chiêm nghiệm kinh điển phương Tây bản in công cộng (Thomas à Kempis, Boston: James R. Osgood & Co., 1884, Internet Archive). Chỉ dùng để đối chiếu quan điểm cổ điển về tự hiểu mình khiêm nhường, nghe nội dung thay vì danh tiếng, giữ bình an nội tâm và ý niệm trong sáng — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Vẫn lắng nghe bối cảnh của người nói để thấu hiểu thiện ý và hoàn cảnh thực tế.",
+      "author_context": {
+        "era_vi": "Thế kỷ XV (Châu Âu) — bản in tiếng Anh Boston: James R. Osgood & Co., 1884 (Internet Archive)",
+        "authors_vi": "Thomas à Kempis (Of the Imitation of Christ · bản in 1884)",
+        "foundational_axioms_vi": "Khiêm nhường hiểu rõ bản thân hơn khoe chữ nghĩa; lắng nghe điều được nói thay vì ai đang nói; quay về chiều sâu bên trong; tự bình an trước rồi mới giúp người khác yên ổn; giữ ý định giản dị và trong sáng.",
+        "polemical_target_vi": "Thói chạy theo vỏ bọc bên ngoài, sự thích tranh cãi phô trương học thức, tâm trí bị khen chê xô lệch và sự vội vàng áp đặt bình an lên người khác khi chính mình đang rối."
+      }
+    },
+    {
+      "slug": "kp-03-quay-ve-chieu-sau-ben-trong",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Bớt chạy theo hào nhoáng bên ngoài để dành tâm sức cho chiều sâu bên trong",
+      "title_zh": "Book II, Chapter I · Of the Inward Life (1884)",
+      "primary_source_url": "https://archive.org/details/ofimitationofchr00thom_4",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Learn to despise outward things, and to give thyself to things inward",
+      "summary_vi": "Gặp thẳng mệnh đề định hồ nội ngoại chi phân của Trang Tử (#115): câu chữ cổ nghe dứt khoát nhưng ý cốt lõi rất dịu dàng — đừng để nhận xét bề nổi hay vẻ ngoài bóng bẩy chi phối hết sức lực, hãy dành năng lượng chăm sóc tâm thế bên trong.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu chiêm nghiệm kinh điển phương Tây bản in công cộng (Thomas à Kempis, Boston: James R. Osgood & Co., 1884, Internet Archive). Chỉ dùng để đối chiếu quan điểm cổ điển về tự hiểu mình khiêm nhường, nghe nội dung thay vì danh tiếng, giữ bình an nội tâm và ý niệm trong sáng — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Giữ cân bằng với đời sống bên ngoài thay vì xa lánh công việc hay gia đình.",
+      "author_context": {
+        "era_vi": "Thế kỷ XV (Châu Âu) — bản in tiếng Anh Boston: James R. Osgood & Co., 1884 (Internet Archive)",
+        "authors_vi": "Thomas à Kempis (Of the Imitation of Christ · bản in 1884)",
+        "foundational_axioms_vi": "Khiêm nhường hiểu rõ bản thân hơn khoe chữ nghĩa; lắng nghe điều được nói thay vì ai đang nói; quay về chiều sâu bên trong; tự bình an trước rồi mới giúp người khác yên ổn; giữ ý định giản dị và trong sáng.",
+        "polemical_target_vi": "Thói chạy theo vỏ bọc bên ngoài, sự thích tranh cãi phô trương học thức, tâm trí bị khen chê xô lệch và sự vội vàng áp đặt bình an lên người khác khi chính mình đang rối."
+      }
+    },
+    {
+      "slug": "kp-04-luong-tam-trong-sach-giu-vung-than-thai",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Giữ lòng thanh thản không áy náy thì chẳng cần gồng lên trước lời bàn ra tán vào",
+      "title_zh": "Book II, Chapter II · Of Humble Submission (1884)",
+      "primary_source_url": "https://archive.org/details/ofimitationofchr00thom_4",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Have a good conscience, and God will well defend thee.",
+      "summary_vi": "Một nguồn gốc thực tế của ánh nhìn định tĩnh và giọng nói ấm rõ: khi không phải che giấu hay chống chế cho điều sai trái, cơ mặt tự buông lỏng, nhịp thở đều và sự an ổn tỏa ra tự nhiên mà không cần tỏ vẻ.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu chiêm nghiệm kinh điển phương Tây bản in công cộng (Thomas à Kempis, Boston: James R. Osgood & Co., 1884, Internet Archive). Chỉ dùng để đối chiếu quan điểm cổ điển về tự hiểu mình khiêm nhường, nghe nội dung thay vì danh tiếng, giữ bình an nội tâm và ý niệm trong sáng — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Giữ thái độ khiêm tốn và vẫn sẵn lòng lắng nghe góp ý để hoàn thiện mình.",
+      "author_context": {
+        "era_vi": "Thế kỷ XV (Châu Âu) — bản in tiếng Anh Boston: James R. Osgood & Co., 1884 (Internet Archive)",
+        "authors_vi": "Thomas à Kempis (Of the Imitation of Christ · bản in 1884)",
+        "foundational_axioms_vi": "Khiêm nhường hiểu rõ bản thân hơn khoe chữ nghĩa; lắng nghe điều được nói thay vì ai đang nói; quay về chiều sâu bên trong; tự bình an trước rồi mới giúp người khác yên ổn; giữ ý định giản dị và trong sáng.",
+        "polemical_target_vi": "Thói chạy theo vỏ bọc bên ngoài, sự thích tranh cãi phô trương học thức, tâm trí bị khen chê xô lệch và sự vội vàng áp đặt bình an lên người khác khi chính mình đang rối."
+      }
+    },
+    {
+      "slug": "kp-05-tu-binh-an-truoc-khi-giup-nguoi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Trước tiên hãy giữ mình trong bình an, rồi mới có thể mang bình an đến cho người khác",
+      "title_zh": "Book II, Chapter III · Of a Good and Peaceable Man (1884)",
+      "primary_source_url": "https://archive.org/details/ofimitationofchr00thom_4",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "keep thyself in peace and then shalt thou be able to make peace among others.",
+      "summary_vi": "Nguyên tắc thực hành vàng trong gia đình lẫn công việc: khi tâm mình còn nóng vội và hơi thở ngắn, ta rất dễ kéo cuộc trò chuyện sang căng thẳng. Dừng một phút tự ổn định khí & thần giúp chính lời nói dịu đi và xoa nhẹ không khí chung.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu chiêm nghiệm kinh điển phương Tây bản in công cộng (Thomas à Kempis, Boston: James R. Osgood & Co., 1884, Internet Archive). Chỉ dùng để đối chiếu quan điểm cổ điển về tự hiểu mình khiêm nhường, nghe nội dung thay vì danh tiếng, giữ bình an nội tâm và ý niệm trong sáng — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Bình an không có nghĩa là né tránh các trao đổi cần thiết hay nhẫn nhịn vô hạn.",
+      "author_context": {
+        "era_vi": "Thế kỷ XV (Châu Âu) — bản in tiếng Anh Boston: James R. Osgood & Co., 1884 (Internet Archive)",
+        "authors_vi": "Thomas à Kempis (Of the Imitation of Christ · bản in 1884)",
+        "foundational_axioms_vi": "Khiêm nhường hiểu rõ bản thân hơn khoe chữ nghĩa; lắng nghe điều được nói thay vì ai đang nói; quay về chiều sâu bên trong; tự bình an trước rồi mới giúp người khác yên ổn; giữ ý định giản dị và trong sáng.",
+        "polemical_target_vi": "Thói chạy theo vỏ bọc bên ngoài, sự thích tranh cãi phô trương học thức, tâm trí bị khen chê xô lệch và sự vội vàng áp đặt bình an lên người khác khi chính mình đang rối."
+      }
+    },
+    {
+      "slug": "kp-06-don-gian-trong-y-dinh-va-trong-sang-trong-tinh-cam",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Hai đôi cánh nâng tâm trí nhẹ nhõm là sự giản dị trong ý định và sự trong sáng trong tình cảm",
+      "title_zh": "Book II, Chapter IV · Of a Pure Mind and a Simple Intention (1884)",
+      "primary_source_url": "https://archive.org/details/ofimitationofchr00thom_4",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "two wings a man is lifted up from things earthly, namely, by Simplicity and Purity.",
+      "summary_vi": "Khép cặp thứ 58 bằng hình ảnh thơ mộng gần sát tinh thần kỳ thần ngưng của Trang Tử (#115): bớt toan tính vòng vo và giữ tình cảm chân thành giúp tâm không bị xé lẻ — khuôn mặt nhờ vậy sáng nhẹ, ánh mắt hiền hòa và bước đi thong dong hơn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu chiêm nghiệm kinh điển phương Tây bản in công cộng (Thomas à Kempis, Boston: James R. Osgood & Co., 1884, Internet Archive). Chỉ dùng để đối chiếu quan điểm cổ điển về tự hiểu mình khiêm nhường, nghe nội dung thay vì danh tiếng, giữ bình an nội tâm và ý niệm trong sáng — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu văn hóa phục vụ nghiên cứu và tự phản tư; không thay chẩn đoán y khoa.",
+      "author_context": {
+        "era_vi": "Thế kỷ XV (Châu Âu) — bản in tiếng Anh Boston: James R. Osgood & Co., 1884 (Internet Archive)",
+        "authors_vi": "Thomas à Kempis (Of the Imitation of Christ · bản in 1884)",
+        "foundational_axioms_vi": "Khiêm nhường hiểu rõ bản thân hơn khoe chữ nghĩa; lắng nghe điều được nói thay vì ai đang nói; quay về chiều sâu bên trong; tự bình an trước rồi mới giúp người khác yên ổn; giữ ý định giản dị và trong sáng.",
+        "polemical_target_vi": "Thói chạy theo vỏ bọc bên ngoài, sự thích tranh cãi phô trương học thức, tâm trí bị khen chê xô lệch và sự vội vàng áp đặt bình an lên người khác khi chính mình đang rối."
+      }
+    }
+  ]
+}

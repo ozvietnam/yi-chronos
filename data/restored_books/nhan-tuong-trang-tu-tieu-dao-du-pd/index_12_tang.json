@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-trang-tu-tieu-dao-du-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Trang Tử · Tiêu Dao Du (zh.wikisource.org revid=12969977) về nền tảng sâu dày, tầm nhìn rộng hẹp, định hồ nội ngoại, danh giả thực tân, kỳ thần ngưng và sở dụng chi dị.",
+  "monographs": [
+    {
+      "slug": "tdd-01-nen-mong-day-moi-do-duoc-lon",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Nước tích không sâu thì không đủ sức chở con thuyền lớn",
+      "title_zh": "逍遙遊 · 水之積也不厚",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/逍遙遊&oldid=12969977",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "且夫水之積也不厚，則負大舟也无力。",
+      "summary_vi": "Ẩn dụ đầu tiên của Tiêu Dao Du giải thích chính xác vì sao khí lượng và sức bền tinh thần không đến từ mẹo vặt bề ngoài: nội lực phải bồi đắp đều đặn như mặt nước sâu thì mới nâng nổi những trách nhiệm lớn mà không chao đảo.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Tiêu Dao Du, zh.wikisource.org). Chỉ dùng để tự quán sát tầm nhìn rộng hẹp, phân định trong ngoài, tiết chế hư danh, tinh thần gom tụ và cách nhìn giá trị con người không bó hẹp trong khuôn mẫu — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Xây dựng nền tảng từ từ mỗi ngày bền hơn mọi cách gồng mình nhất thời.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (thế kỷ IV TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Trang Tử (Tiêu Dao Du · Nội Thiên thứ nhất · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Tầm chứa không dày thì không đỡ nổi thuyền lớn; phân rõ trong ngoài, khen chê không lay; danh chỉ là khách của thực; tinh thần lắng tụ; đừng dùng thước hẹp đo điều lớn.",
+        "polemical_target_vi": "Thói vội lấy khuôn mẫu nhỏ hẹp để cười chê người khác nhịp sống, sự chạy theo lời khen chê bên ngoài và lối gắn nhãn vô dụng cho điều chưa hợp công năng quen tay."
+      }
+    },
+    {
+      "slug": "tdd-02-tam-hieu-biet-nho-hep",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Thước đo nhỏ khó bao quát điều lớn, trải nghiệm ngắn khó hiểu nhịp dài",
+      "title_zh": "逍遙遊 · 小知不及大知",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/逍遙遊&oldid=12969977",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "小知不及大知，小年不及大年。",
+      "summary_vi": "Lời nhắc khiêm tốn cho mọi người đọc nhân tướng: một khung hình chụp trong vài giây là 'nhịp ngắn' — không bao giờ đủ để kết luận tính cách hay chặng đường cả một đời người. Giữ lòng mở rộng giúp ta nhìn thấy chiều sâu theo thời gian.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Tiêu Dao Du, zh.wikisource.org). Chỉ dùng để tự quán sát tầm nhìn rộng hẹp, phân định trong ngoài, tiết chế hư danh, tinh thần gom tụ và cách nhìn giá trị con người không bó hẹp trong khuôn mẫu — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Không dùng một đặc điểm thoáng qua để chốt giá trị hay tương lai của bất kỳ ai.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (thế kỷ IV TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Trang Tử (Tiêu Dao Du · Nội Thiên thứ nhất · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Tầm chứa không dày thì không đỡ nổi thuyền lớn; phân rõ trong ngoài, khen chê không lay; danh chỉ là khách của thực; tinh thần lắng tụ; đừng dùng thước hẹp đo điều lớn.",
+        "polemical_target_vi": "Thói vội lấy khuôn mẫu nhỏ hẹp để cười chê người khác nhịp sống, sự chạy theo lời khen chê bên ngoài và lối gắn nhãn vô dụng cho điều chưa hợp công năng quen tay."
+      }
+    },
+    {
+      "slug": "tdd-03-phan-ro-trong-ngoai-khen-che",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Cả đời khen cũng chẳng kiêu, cả đời chê cũng không nản — phân rõ trong ngoài",
+      "title_zh": "逍遙遊 · 定乎內外之分",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/逍遙遊&oldid=12969977",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "舉世而譽之，而不加勸，舉世而非之，而不加沮，定乎內外之分，辯乎榮辱之境，斯已矣。",
+      "summary_vi": "Trụ cột sáng rõ của Thần > Hình: người có thần thái ổn định không để ánh mắt khen hay chê bên ngoài kéo lệch nhịp thở. Tự hiểu đâu là việc bên trong mình chăm được, đâu là lời bàn bên ngoài giúp khuôn mặt nhẹ và ánh nhìn tự tin hơn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Tiêu Dao Du, zh.wikisource.org). Chỉ dùng để tự quán sát tầm nhìn rộng hẹp, phân định trong ngoài, tiết chế hư danh, tinh thần gom tụ và cách nhìn giá trị con người không bó hẹp trong khuôn mẫu — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Giữ vững lập trường vẫn cần lắng nghe phản hồi xây dựng một cách tỉnh táo.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (thế kỷ IV TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Trang Tử (Tiêu Dao Du · Nội Thiên thứ nhất · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Tầm chứa không dày thì không đỡ nổi thuyền lớn; phân rõ trong ngoài, khen chê không lay; danh chỉ là khách của thực; tinh thần lắng tụ; đừng dùng thước hẹp đo điều lớn.",
+        "polemical_target_vi": "Thói vội lấy khuôn mẫu nhỏ hẹp để cười chê người khác nhịp sống, sự chạy theo lời khen chê bên ngoài và lối gắn nhãn vô dụng cho điều chưa hợp công năng quen tay."
+      }
+    },
+    {
+      "slug": "tdd-04-danh-la-khach-cua-thuc",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Danh tiếng chỉ là phần khách đi kèm của năng lực thật",
+      "title_zh": "逍遙遊 · 名者實之賓也",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/逍遙遊&oldid=12969977",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "名者，實之賓也，吾將爲賓乎？",
+      "summary_vi": "Đối thoại tuyệt đẹp với Thomas à Kempis (1884 · #116): càng chạy theo vỏ bọc bên ngoài và lời tán dương thì tâm càng mệt mỏi, nét mặt càng căng gồng. Khi quay về làm tốt phần thực bên trong, sự tin cậy tự khắc tìm đến nhẹ nhàng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Tiêu Dao Du, zh.wikisource.org). Chỉ dùng để tự quán sát tầm nhìn rộng hẹp, phân định trong ngoài, tiết chế hư danh, tinh thần gom tụ và cách nhìn giá trị con người không bó hẹp trong khuôn mẫu — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Không phủ nhận uy tín chính đáng; chỉ đặt phần thực lên trước vẻ ngoài.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (thế kỷ IV TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Trang Tử (Tiêu Dao Du · Nội Thiên thứ nhất · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Tầm chứa không dày thì không đỡ nổi thuyền lớn; phân rõ trong ngoài, khen chê không lay; danh chỉ là khách của thực; tinh thần lắng tụ; đừng dùng thước hẹp đo điều lớn.",
+        "polemical_target_vi": "Thói vội lấy khuôn mẫu nhỏ hẹp để cười chê người khác nhịp sống, sự chạy theo lời khen chê bên ngoài và lối gắn nhãn vô dụng cho điều chưa hợp công năng quen tay."
+      }
+    },
+    {
+      "slug": "tdd-05-tinh-than-gom-tu-yen-lang",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Khi tinh thần lắng tụ trọn vẹn, năng lượng không tản mác trước sóng gió",
+      "title_zh": "逍遙遊 · 其神凝",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/逍遙遊&oldid=12969977",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "其神凝，使物不疵癘，而年穀熟。",
+      "summary_vi": "Biểu tượng cổ xưa kỳ thần ngưng mô tả rất sát trạng thái định thần mà các sách tướng cổ kính trọng: không cần phép màu hay bí thuật, chỉ cần tâm không bị xé lẻ bởi quá nhiều lo nghĩ cùng lúc, ánh mắt tự nhiên sâu và giọng nói ấm lại.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Tiêu Dao Du, zh.wikisource.org). Chỉ dùng để tự quán sát tầm nhìn rộng hẹp, phân định trong ngoài, tiết chế hư danh, tinh thần gom tụ và cách nhìn giá trị con người không bó hẹp trong khuôn mẫu — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Đọc hình tượng cổ theo nghĩa ẩn dụ tinh thần, không thần thánh hóa sức khỏe thể chất.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (thế kỷ IV TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Trang Tử (Tiêu Dao Du · Nội Thiên thứ nhất · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Tầm chứa không dày thì không đỡ nổi thuyền lớn; phân rõ trong ngoài, khen chê không lay; danh chỉ là khách của thực; tinh thần lắng tụ; đừng dùng thước hẹp đo điều lớn.",
+        "polemical_target_vi": "Thói vội lấy khuôn mẫu nhỏ hẹp để cười chê người khác nhịp sống, sự chạy theo lời khen chê bên ngoài và lối gắn nhãn vô dụng cho điều chưa hợp công năng quen tay."
+      }
+    },
+    {
+      "slug": "tdd-06-khong-co-thu-vo-dung-neu-dat-dung-cho",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Cùng một thứ hay cùng một nét riêng, đổi cách đặt chỗ thì giá trị đổi hẳn",
+      "title_zh": "逍遙遊 · 則所用之異也",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/逍遙遊&oldid=12969977",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "能不龜手，一也；或以封，或不免於洴澼絖，則所用之異也。",
+      "summary_vi": "Khép thiên Tiêu Dao Du bằng góc nhìn giải phóng khỏi mọi định kiến ngoại hình và tính cách: dáng vẻ điềm trầm hay nhanh nhẹn đều chỉ là đặc điểm trung tính — điều quyết định sự bình an và hiệu quả là ta có biết đặt đúng môi trường hay không.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Tiêu Dao Du, zh.wikisource.org). Chỉ dùng để tự quán sát tầm nhìn rộng hẹp, phân định trong ngoài, tiết chế hư danh, tinh thần gom tụ và cách nhìn giá trị con người không bó hẹp trong khuôn mẫu — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu triết học phục vụ nghiên cứu văn hóa và tự phản tư; không thay chẩn đoán y khoa.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (thế kỷ IV TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Trang Tử (Tiêu Dao Du · Nội Thiên thứ nhất · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Tầm chứa không dày thì không đỡ nổi thuyền lớn; phân rõ trong ngoài, khen chê không lay; danh chỉ là khách của thực; tinh thần lắng tụ; đừng dùng thước hẹp đo điều lớn.",
+        "polemical_target_vi": "Thói vội lấy khuôn mẫu nhỏ hẹp để cười chê người khác nhịp sống, sự chạy theo lời khen chê bên ngoài và lối gắn nhãn vô dụng cho điều chưa hợp công năng quen tay."
+      }
+    }
+  ]
+}

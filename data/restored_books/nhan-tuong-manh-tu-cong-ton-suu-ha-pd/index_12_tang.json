@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-manh-tu-cong-ton-suu-ha-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Mạnh Tử · Công Tôn Sửu Hạ (zh.wikisource.org revid=8750853) về nhân hòa, đạt tôn tam, tinh thần trách nhiệm, sửa sai như nhật thực, hạnh hạnh nhiên hiện ư diện và hỏi rõ bất dự sắc.",
+  "monographs": [
+    {
+      "slug": "ctsh-01-thien-thoi-khong-bang-nhan-hoa",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Lợi thế thời điểm không bằng địa thế, địa thế không bằng lòng người hòa hợp",
+      "title_zh": "公孫丑下 · 天時不如地利",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=孟子/公孫丑下&oldid=8750853",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "天時不如地利，地利不如人和。",
+      "summary_vi": "Mối nối mở đầu cặp thứ 59 gặp thẳng tinh thần hỗ trợ lẫn nhau trong Peter Kropotkin (1902) (#118): nhân hòa — khả năng lắng nghe, hợp tác và giữ niềm tin chung — luôn bền vững hơn mọi ưu thế hình thức bên ngoài.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Mạnh Tử · Công Tôn Sửu Hạ, zh.wikisource.org). Chỉ dùng để tự quán sát sức mạnh đồng lòng, ba chuẩn tôn trọng bình đẳng, trách nhiệm hành động, dũng khí sửa sai và cách cơn giận hay nỗi lo hiện lên sắc mặt — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Đồng lòng luôn đi kèm công bằng, minh bạch và tôn trọng tiếng nói khác biệt.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (thế kỷ IV TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Mạnh Tử & môn đệ (Công Tôn Sửu Hạ · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Lòng người đồng thuận quý hơn lợi thế nhất thời; giữ thế cân bằng giữa vị thế, tuổi tác và đức hạnh; sửa sai minh bạch như nhật thực; quan sát sắc mặt phải hỏi rõ bối cảnh.",
+        "polemical_target_vi": "Thói ỷ vào vị thế xem nhẹ tuổi tác hay phẩm chất, lối đổ lỗi thoái thác trách nhiệm và cách đọc thoáng sắc mặt người khác mà thiếu câu hỏi lắng nghe."
+      }
+    },
+    {
+      "slug": "ctsh-02-ba-dieu-dang-kinh-khong-lay-mot-de-xem-nhe-hai",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Đời có ba thước đo đáng trọng: vai trò, tuổi tác và đức hạnh — không lấy một để khinh hai",
+      "title_zh": "公孫丑下 · 天下有達尊三",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=孟子/公孫丑下&oldid=8750853",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "天下有達尊三：爵一，齒一，德一。",
+      "summary_vi": "Lời cảnh tỉnh chống mọi bảng xếp hạng con người phiến diện: dù xét vai trò xã hội, kinh nghiệm sống hay phẩm hạnh, không ai được cầm một tiêu chí đơn lẻ để hạ thấp giá trị của người đối diện.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Mạnh Tử · Công Tôn Sửu Hạ, zh.wikisource.org). Chỉ dùng để tự quán sát sức mạnh đồng lòng, ba chuẩn tôn trọng bình đẳng, trách nhiệm hành động, dũng khí sửa sai và cách cơn giận hay nỗi lo hiện lên sắc mặt — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Đặt mọi cách nhìn vào sự tôn trọng bình đẳng giữa các thế hệ và vai trò.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (thế kỷ IV TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Mạnh Tử & môn đệ (Công Tôn Sửu Hạ · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Lòng người đồng thuận quý hơn lợi thế nhất thời; giữ thế cân bằng giữa vị thế, tuổi tác và đức hạnh; sửa sai minh bạch như nhật thực; quan sát sắc mặt phải hỏi rõ bối cảnh.",
+        "polemical_target_vi": "Thói ỷ vào vị thế xem nhẹ tuổi tác hay phẩm chất, lối đổ lỗi thoái thác trách nhiệm và cách đọc thoáng sắc mặt người khác mà thiếu câu hỏi lắng nghe."
+      }
+    },
+    {
+      "slug": "ctsh-03-nhan-viec-thi-co-trach-nhiem",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Nhận chăm đàn trâu dê cho người thì ắt phải lo tìm đồng cỏ và rơm rạ",
+      "title_zh": "公孫丑下 · 則必為之求牧與芻",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=孟子/公孫丑下&oldid=8750853",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "今有受人之牛羊而為之牧之者，則必為之求牧與芻矣。",
+      "summary_vi": "Thước đo hành vi sắc nét nhất cho Tâm & Ngôn hành: lời nói êm ái hay dáng vẻ đĩnh đạc chẳng có nghĩa nếu không đi cùng hành động chăm lo trọn trách nhiệm khi gặp khó khăn thật.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Mạnh Tử · Công Tôn Sửu Hạ, zh.wikisource.org). Chỉ dùng để tự quán sát sức mạnh đồng lòng, ba chuẩn tôn trọng bình đẳng, trách nhiệm hành động, dũng khí sửa sai và cách cơn giận hay nỗi lo hiện lên sắc mặt — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Khi vượt khả năng cá nhân, trung thực báo rõ để cùng chia sẻ trách nhiệm.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (thế kỷ IV TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Mạnh Tử & môn đệ (Công Tôn Sửu Hạ · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Lòng người đồng thuận quý hơn lợi thế nhất thời; giữ thế cân bằng giữa vị thế, tuổi tác và đức hạnh; sửa sai minh bạch như nhật thực; quan sát sắc mặt phải hỏi rõ bối cảnh.",
+        "polemical_target_vi": "Thói ỷ vào vị thế xem nhẹ tuổi tác hay phẩm chất, lối đổ lỗi thoái thác trách nhiệm và cách đọc thoáng sắc mặt người khác mà thiếu câu hỏi lắng nghe."
+      }
+    },
+    {
+      "slug": "ctsh-04-loi-nhu-nhat-thuc-sua-xong-lai-sang",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Sai sót của người ngay thẳng rõ như nhật thực nguyệt thực, lúc sửa lại ai cũng ngước nhìn",
+      "title_zh": "公孫丑下 · 其過也如日月之食",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=孟子/公孫丑下&oldid=8750853",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "古之君子，其過也如日月之食，民皆見之；及其更也，民皆仰之。",
+      "summary_vi": "Một hình ảnh dịu dàng nhưng cực kỳ giải thoát: không ai tránh khỏi lúc nóng nảy hay nhầm lẫn. Chính sự thẳng thắn nhận sai và sửa lại khiến ánh mắt người đó thêm sáng rõ, còn hơn cố che giấu rồi mặt nặng lòng lo.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Mạnh Tử · Công Tôn Sửu Hạ, zh.wikisource.org). Chỉ dùng để tự quán sát sức mạnh đồng lòng, ba chuẩn tôn trọng bình đẳng, trách nhiệm hành động, dũng khí sửa sai và cách cơn giận hay nỗi lo hiện lên sắc mặt — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tôn trọng bản thân khi lỡ sai giúp chuyển năng lượng từ mặc cảm sang hành động.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (thế kỷ IV TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Mạnh Tử & môn đệ (Công Tôn Sửu Hạ · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Lòng người đồng thuận quý hơn lợi thế nhất thời; giữ thế cân bằng giữa vị thế, tuổi tác và đức hạnh; sửa sai minh bạch như nhật thực; quan sát sắc mặt phải hỏi rõ bối cảnh.",
+        "polemical_target_vi": "Thói ỷ vào vị thế xem nhẹ tuổi tác hay phẩm chất, lối đổ lỗi thoái thác trách nhiệm và cách đọc thoáng sắc mặt người khác mà thiếu câu hỏi lắng nghe."
+      }
+    },
+    {
+      "slug": "ctsh-05-con-gian-nho-lo-ngay-tren-sac-mat",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Kẻ hẹp lượng vừa góp ý không được liền bực tức, nét giận hằn ngay trên gương mặt",
+      "title_zh": "公孫丑下 · 悻悻然見於其面",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=孟子/公孫丑下&oldid=8750853",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "諫於其君而不受，則怒，悻悻然見於其面",
+      "summary_vi": "Bằng chứng quan sát trực tiếp từ Mạnh Tử về mối liên hệ cảm xúc ↔ nét mặt: sự khó chịu, hậm hực bộc phát ngay ra cơ mặt tức thời. Quan sát điều này để tự dừng một nhịp thở mỗi khi mình sắp phản ứng nóng nảy.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Mạnh Tử · Công Tôn Sửu Hạ, zh.wikisource.org). Chỉ dùng để tự quán sát sức mạnh đồng lòng, ba chuẩn tôn trọng bình đẳng, trách nhiệm hành động, dũng khí sửa sai và cách cơn giận hay nỗi lo hiện lên sắc mặt — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Mọi biểu cảm căng thẳng nhất thời đều có thể dịu lại qua nghỉ ngơi và tự điều tiết.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (thế kỷ IV TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Mạnh Tử & môn đệ (Công Tôn Sửu Hạ · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Lòng người đồng thuận quý hơn lợi thế nhất thời; giữ thế cân bằng giữa vị thế, tuổi tác và đức hạnh; sửa sai minh bạch như nhật thực; quan sát sắc mặt phải hỏi rõ bối cảnh.",
+        "polemical_target_vi": "Thói ỷ vào vị thế xem nhẹ tuổi tác hay phẩm chất, lối đổ lỗi thoái thác trách nhiệm và cách đọc thoáng sắc mặt người khác mà thiếu câu hỏi lắng nghe."
+      }
+    },
+    {
+      "slug": "ctsh-06-nhin-sac-lo-phai-hoi-lai-boi-canh",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Học trò thấy nét mặt thoáng trầm liền hỏi thẳng — nghe câu đáp mới rõ lòng thầy không oán",
+      "title_zh": "公孫丑下 · 夫子若有不豫色然",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=孟子/公孫丑下&oldid=8750853",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "夫子若有不豫色然。前日虞聞諸夫子曰：『君子不怨天，不尤人。』",
+      "summary_vi": "Khép cặp thứ 59 bằng bài học giao tiếp cực chuẩn cho người đọc tướng: thấy ai đó có nét trầm xuống, đừng tự suy đoán họ bi quan hay bất mãn — hãy hỏi nhẹ để nghe bối cảnh thật, giống cách Sung Ngu hỏi thẳng Mạnh Tử.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Mạnh Tử · Công Tôn Sửu Hạ, zh.wikisource.org). Chỉ dùng để tự quán sát sức mạnh đồng lòng, ba chuẩn tôn trọng bình đẳng, trách nhiệm hành động, dũng khí sửa sai và cách cơn giận hay nỗi lo hiện lên sắc mặt — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu kinh điển phục vụ nghiên cứu văn hóa và tự phản tư; không thay chẩn đoán y khoa.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (thế kỷ IV TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Mạnh Tử & môn đệ (Công Tôn Sửu Hạ · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Lòng người đồng thuận quý hơn lợi thế nhất thời; giữ thế cân bằng giữa vị thế, tuổi tác và đức hạnh; sửa sai minh bạch như nhật thực; quan sát sắc mặt phải hỏi rõ bối cảnh.",
+        "polemical_target_vi": "Thói ỷ vào vị thế xem nhẹ tuổi tác hay phẩm chất, lối đổ lỗi thoái thác trách nhiệm và cách đọc thoáng sắc mặt người khác mà thiếu câu hỏi lắng nghe."
+      }
+    }
+  ]
+}

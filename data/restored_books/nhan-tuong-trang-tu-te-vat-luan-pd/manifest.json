@@ -1,0 +1,21 @@
+{
+  "book_id": "nhan-tuong-trang-tu-te-vat-luan-pd",
+  "title_vi": "Trang Tử · Tề Vật Luận (Cân Bằng & Thành Kiến)",
+  "title_orig": "莊子 · 齊物論",
+  "author": "Trang Tử (Nội Thiên thứ hai · Song ngữ Hán–Việt)",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "zh",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-trang-tu-te-vat-luan-v1.0.pdf",
+  "sources_http_200": [
+    "https://zh.wikisource.org/w/index.php?title=莊子/齊物論&oldid=11117685"
+  ],
+  "monograph_count": 6,
+  "total_pages": 8,
+  "pdf_pages": 8,
+  "pdf_bytes": 308299,
+  "chars": 5439
+}

@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-trang-tu-te-vat-luan-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Trang Tử · Tề Vật Luận (zh.wikisource.org revid=11117685) về ngô tang ngã, đại tri nhàn nhàn, tùy kỳ thành tâm, lưỡng hành thiên quân, thiên địa tịnh sinh và hòa chi dĩ thiên nghê.",
+  "monographs": [
+    {
+      "slug": "tvl-01-quen-cai-toi-de-lang-nghe-hoi-tho",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Ngồi tựa bàn buông bỏ cái tôi cố chấp mới nghe được hơi thở yên lắng của trời đất",
+      "title_zh": "齊物論 · 今者吾喪我",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/齊物論&oldid=11117685",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "今者吾喪我，汝知之乎？汝聞人籟而未聞地籟，汝聞地籟而未聞天籟夫！",
+      "summary_vi": "Khởi đầu tuyệt đẹp cho tự soi thần khí: Tử Kỳ tựa bàn thở dài buông bỏ lớp phòng thủ quen tay (ngô tang ngã). Khi bớt gồng giữ hình ảnh bản thân, ta mới nghe rõ nhịp thở, giọng nói thật và cảm xúc bên trong mà không bị tiếng ồn che lấp.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học cổ điển phạm vi công cộng (Trang Tử · Tề Vật Luận, zh.wikisource.org). Chỉ dùng để tự quán sát thành kiến sẵn có, trạng thái lắng tâm, sự khác nhau giữa trí rộng và trí vụn, nghệ thuật nghe cân bằng hai phía và giữ lòng hòa hợp — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Buông bớt cố chấp giúp tỉnh táo lắng nghe chứ không đánh mất ý thức trách nhiệm.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (thế kỷ IV TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Trang Tử (Tề Vật Luận · Nội Thiên thứ hai · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Quên bớt cái tôi cố chấp để nghe được hơi thở tự nhiên; trí lớn khoan thai còn trí hẹp hay soi mói; nhận ra thành kiến sẵn có trước khi phán xét; dung hòa hai góc nhìn để giữ sự bình ổn.",
+        "polemical_target_vi": "Thói nắm khư khư định kiến ban đầu rồi tưởng đó là chân lý duy nhất, sự đấu trí hơn thua làm mỏi tinh thần và sắc mặt, và lối dùng nhãn dán phải–trái cứng nhắc lên con người."
+      }
+    },
+    {
+      "slug": "tvl-02-tri-lon-khoan-thai-tri-hep-soi-moi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Trí lớn thong thả rộng mở, trí nhỏ hay xé lẻ so đo từng chuyện vụn vặt",
+      "title_zh": "齊物論 · 大知閑閑小知間間",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/齊物論&oldid=11117685",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "大知閑閑，小知間間。大言炎炎，小言詹詹。",
+      "summary_vi": "Chân dung sắc nét về cách tâm trạng thể hiện qua thần thái và lời nói: tâm sáng rộng thì dáng đi khoan thai, ánh mắt thư thái (nhàn nhàn); tâm hẹp vì so đo liên tục thì giọng dễ lắt nhắt, nét mặt luôn căng vì soi tiểu tiết.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học cổ điển phạm vi công cộng (Trang Tử · Tề Vật Luận, zh.wikisource.org). Chỉ dùng để tự quán sát thành kiến sẵn có, trạng thái lắng tâm, sự khác nhau giữa trí rộng và trí vụn, nghệ thuật nghe cân bằng hai phía và giữ lòng hòa hợp — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Ai cũng có lúc rơi vào vụn vặt khi thiếu ngủ hay căng thẳng; nhận ra để thở chậm lại.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (thế kỷ IV TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Trang Tử (Tề Vật Luận · Nội Thiên thứ hai · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Quên bớt cái tôi cố chấp để nghe được hơi thở tự nhiên; trí lớn khoan thai còn trí hẹp hay soi mói; nhận ra thành kiến sẵn có trước khi phán xét; dung hòa hai góc nhìn để giữ sự bình ổn.",
+        "polemical_target_vi": "Thói nắm khư khư định kiến ban đầu rồi tưởng đó là chân lý duy nhất, sự đấu trí hơn thua làm mỏi tinh thần và sắc mặt, và lối dùng nhãn dán phải–trái cứng nhắc lên con người."
+      }
+    },
+    {
+      "slug": "tvl-03-can-trong-voi-thanh-kien-san-co",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Cứ đi theo định kiến sẵn trong lòng làm thầy thì ai mà chẳng có một định kiến riêng",
+      "title_zh": "齊物論 · 隨其成心而師之",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/齊物論&oldid=11117685",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "夫隨其成心而師之，誰獨且无師乎？",
+      "summary_vi": "Gặp thẳng góc nhìn của Boethius (1897) (#120) về sự yếu ớt nơi đôi mắt người nhìn: nhiều khi ta chấm nét mặt hay tính cách người khác không dựa vào sự thật, mà chỉ đang soi qua tấm kính định kiến sẵn có (thành tâm) của chính mình.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học cổ điển phạm vi công cộng (Trang Tử · Tề Vật Luận, zh.wikisource.org). Chỉ dùng để tự quán sát thành kiến sẵn có, trạng thái lắng tâm, sự khác nhau giữa trí rộng và trí vụn, nghệ thuật nghe cân bằng hai phía và giữ lòng hòa hợp — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Nhận diện định kiến là bước đầu tiên để đối xử công bằng với mọi người xung quanh.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (thế kỷ IV TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Trang Tử (Tề Vật Luận · Nội Thiên thứ hai · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Quên bớt cái tôi cố chấp để nghe được hơi thở tự nhiên; trí lớn khoan thai còn trí hẹp hay soi mói; nhận ra thành kiến sẵn có trước khi phán xét; dung hòa hai góc nhìn để giữ sự bình ổn.",
+        "polemical_target_vi": "Thói nắm khư khư định kiến ban đầu rồi tưởng đó là chân lý duy nhất, sự đấu trí hơn thua làm mỏi tinh thần và sắc mặt, và lối dùng nhãn dán phải–trái cứng nhắc lên con người."
+      }
+    },
+    {
+      "slug": "tvl-04-dung-hoa-hai-chieu-khong-ep-mot-khuon",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Người sáng suốt dung hòa phải trái rồi dừng ở thế cân bằng tự nhiên — gọi là hai lối song hành",
+      "title_zh": "齊物論 · 和之以是非",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/齊物論&oldid=11117685",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "聖人和之以是非，而休乎天均，是之謂兩行。",
+      "summary_vi": "Nguyên tắc quý báu khi đọc song song Đông–Tây hay lá số–hiện tại: không cần phủ nhận một góc nhìn để giữ góc nhìn kia. Lưỡng hành là đặt hai dữ kiện cạnh nhau trong sự tôn trọng rồi tìm điểm cân bằng bình tĩnh giữa đời sống thật.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học cổ điển phạm vi công cộng (Trang Tử · Tề Vật Luận, zh.wikisource.org). Chỉ dùng để tự quán sát thành kiến sẵn có, trạng thái lắng tâm, sự khác nhau giữa trí rộng và trí vụn, nghệ thuật nghe cân bằng hai phía và giữ lòng hòa hợp — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Dung hòa hai phía vẫn giữ vững ranh giới đạo đức và sự trung thực.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (thế kỷ IV TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Trang Tử (Tề Vật Luận · Nội Thiên thứ hai · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Quên bớt cái tôi cố chấp để nghe được hơi thở tự nhiên; trí lớn khoan thai còn trí hẹp hay soi mói; nhận ra thành kiến sẵn có trước khi phán xét; dung hòa hai góc nhìn để giữ sự bình ổn.",
+        "polemical_target_vi": "Thói nắm khư khư định kiến ban đầu rồi tưởng đó là chân lý duy nhất, sự đấu trí hơn thua làm mỏi tinh thần và sắc mặt, và lối dùng nhãn dán phải–trái cứng nhắc lên con người."
+      }
+    },
+    {
+      "slug": "tvl-05-ket-noi-rong-mo-cung-dat-troi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Trời đất cùng ta sinh trưởng, muôn vật và ta vốn không tách rời xa lạ",
+      "title_zh": "齊物論 · 天地與我並生",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/齊物論&oldid=11117685",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "天地與我並生，（而）萬物與我爲一。",
+      "summary_vi": "Bầu không khí giải phóng tâm lý tuyệt đẹp khi áp lực so sánh kéo xuống: con người không phải món đồ bị chấm điểm cao thấp trên bảng xếp hạng ngoại hình, mà luôn nối liền với nhịp ngày đêm, bốn mùa và cộng đồng xung quanh.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học cổ điển phạm vi công cộng (Trang Tử · Tề Vật Luận, zh.wikisource.org). Chỉ dùng để tự quán sát thành kiến sẵn có, trạng thái lắng tâm, sự khác nhau giữa trí rộng và trí vụn, nghệ thuật nghe cân bằng hai phía và giữ lòng hòa hợp — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Đọc hình ảnh triết học như lời nhắc sống chan hòa, giữ vững ý thức chăm sóc sức khỏe cá nhân.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (thế kỷ IV TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Trang Tử (Tề Vật Luận · Nội Thiên thứ hai · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Quên bớt cái tôi cố chấp để nghe được hơi thở tự nhiên; trí lớn khoan thai còn trí hẹp hay soi mói; nhận ra thành kiến sẵn có trước khi phán xét; dung hòa hai góc nhìn để giữ sự bình ổn.",
+        "polemical_target_vi": "Thói nắm khư khư định kiến ban đầu rồi tưởng đó là chân lý duy nhất, sự đấu trí hơn thua làm mỏi tinh thần và sắc mặt, và lối dùng nhãn dán phải–trái cứng nhắc lên con người."
+      }
+    },
+    {
+      "slug": "tvl-06-uon-theo-nhip-bien-doi-tu-nhien",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Hòa giải mọi đối lập bằng ranh giới tự nhiên để tâm trí thong dong giữa biến chuyển",
+      "title_zh": "齊物論 · 和之以天倪",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/齊物論&oldid=11117685",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "和之以天倪，因之以曼衍，所以窮年也。",
+      "summary_vi": "Khép tròn cột mốc 120 ấn phẩm (60 Đông · 60 Tây): thay vì đóng khung một con người trong bức ảnh tĩnh suốt đời, Tề Vật Luận mời ta đi cùng nhịp chuyển hóa của năm tháng — để giấc ngủ, hơi thở và lòng tử tế dần làm sáng rõ khí sắc.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học cổ điển phạm vi công cộng (Trang Tử · Tề Vật Luận, zh.wikisource.org). Chỉ dùng để tự quán sát thành kiến sẵn có, trạng thái lắng tâm, sự khác nhau giữa trí rộng và trí vụn, nghệ thuật nghe cân bằng hai phía và giữ lòng hòa hợp — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu triết học phục vụ nghiên cứu văn hóa và tự phản tư; không thay chẩn đoán y khoa.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (thế kỷ IV TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Trang Tử (Tề Vật Luận · Nội Thiên thứ hai · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Quên bớt cái tôi cố chấp để nghe được hơi thở tự nhiên; trí lớn khoan thai còn trí hẹp hay soi mói; nhận ra thành kiến sẵn có trước khi phán xét; dung hòa hai góc nhìn để giữ sự bình ổn.",
+        "polemical_target_vi": "Thói nắm khư khư định kiến ban đầu rồi tưởng đó là chân lý duy nhất, sự đấu trí hơn thua làm mỏi tinh thần và sắc mặt, và lối dùng nhãn dán phải–trái cứng nhắc lên con người."
+      }
+    }
+  ]
+}
