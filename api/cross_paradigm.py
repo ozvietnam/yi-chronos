@@ -15,7 +15,7 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from pydantic import BaseModel
 from sqlalchemy import text
 
-from api.service_auth import require_caller
+from api.service_auth import optional_caller, rate_limit_caller, require_caller
 from engine.db import session_scope
 
 router = APIRouter(tags=["cross-paradigm"])
@@ -227,3 +227,68 @@ def hoi_tu_mot_trang_self(req: HoiTuMotTrangRequest,
         )
     except (ValueError, ZoneInfoNotFoundError) as exc:
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, str(exc))
+
+
+class TongVan2027Request(BaseModel):
+    birth_datetime_local: str
+    gender: str = "nam"
+    timezone: str = "Asia/Ho_Chi_Minh"
+    birth_province: Optional[str] = None
+    birth_longitude: Optional[float] = None
+    birth_mien: Optional[str] = None
+
+
+@router.post("/api/cross-paradigm/tong-van-2027")
+def post_tong_van_2027(
+    req: TongVan2027Request,
+    caller: dict = Depends(optional_caller),
+) -> dict:
+    """Dựng Tổng Vận Đinh Mùi 2027 liên thông Bát Tự – Hà Lạc – Mai Hoa (0-LLM, Zero-PII)."""
+    import time
+    import unicodedata
+    from datetime import datetime as _dt
+    from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+    from core import doi_gio
+    from engine.cross_paradigm.tong_van_2027 import build_tong_van_dinh_mui_2027
+
+    t0 = time.perf_counter()
+    rate_limit_caller(caller, bucket="tong-van-2027", limit=60, window_sec=60)
+    bdt = str(req.birth_datetime_local or "").strip()
+    if len(bdt) < 10 or len(bdt) > 32:
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "Định dạng giờ sinh không hợp lệ.")
+    try:
+        _dt.fromisoformat(bdt.replace("Z", "+00:00"))
+    except ValueError as exc:
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "Định dạng giờ sinh không hợp lệ.") from exc
+
+    tz_name = str(req.timezone or "Asia/Ho_Chi_Minh").strip() or "Asia/Ho_Chi_Minh"
+    try:
+        ZoneInfo(doi_gio.mui_hien_tai(tz_name))
+    except (ZoneInfoNotFoundError, ValueError, KeyError) as exc:
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, f"Múi giờ không hợp lệ: {tz_name}") from exc
+
+    norm_g = unicodedata.normalize("NFC", str(req.gender or "")).strip().lower()
+    if norm_g in ("nam", "male", "m"):
+        gender_norm = "nam"
+    elif norm_g in ("nữ", "nu", "female", "f"):
+        gender_norm = "nữ"
+    else:
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, f"Giới tính không hợp lệ: {req.gender!r}")
+
+    if req.birth_longitude is not None and not (-180.0 <= req.birth_longitude <= 180.0):
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "Kinh độ ngoài biên [-180, 180].")
+
+    try:
+        out = build_tong_van_dinh_mui_2027(
+            birth_datetime_local=bdt,
+            gender=gender_norm,
+            timezone=tz_name,
+            birth_province=(req.birth_province or None),
+            birth_longitude=req.birth_longitude,
+            birth_mien=(req.birth_mien or None),
+        )
+    except ValueError as exc:
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, str(exc)) from exc
+    out["status"] = "ok"
+    out["latency_ms"] = round((time.perf_counter() - t0) * 1000.0, 2)
+    return out

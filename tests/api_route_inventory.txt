@@ -129,6 +129,7 @@ POST /api/cross-paradigm/tinh-duyen
 POST /api/cross-paradigm/tinh-duyen/gieo-que
 POST /api/cross-paradigm/tinh-duyen/narrate
 POST /api/cross-paradigm/tinh-duyen/phac-hoa
+POST /api/cross-paradigm/tong-van-2027
 POST /api/cross-paradigm/trang-hoi-tu
 GET /api/cross-paradigm/trang-hoi-tu/ung-nghiem
 POST /api/cross-paradigm/trang-hoi-tu/ung-nghiem
