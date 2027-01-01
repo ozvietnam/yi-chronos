@@ -865,6 +865,22 @@ describe("BatTuPanel: năm mục đời sống", () => {
               tuong_doi_song_hien_dai: "Trạm thủy điện cao áp nắng đứng",
               co_che_can_bang_vi: "Bơm hồi lưu nghỉ sâu giúp hồ chứa không tụt mực.",
             },
+            truong_sinh_plain: {
+              year: { phase_classical: "Lâm Quan", plain_label: "Đủ lực gánh việc", tuong_thien_nhien: "Cây trưởng thành", tuong_doi_song_hien_dai: "Dây chuyền chuẩn", meaning_vi: "Chủ động thực thi." },
+              month: { phase_classical: "Bệnh", plain_label: "Cần bảo dưỡng nhịp", tuong_thien_nhien: "Đoạn sông chậm", tuong_doi_song_hien_dai: "Đèn báo bảo trì", meaning_vi: "Tên cổ chỉ năng lượng chùng; không phải chẩn đoán y khoa." },
+              day: { phase_classical: "Bệnh", plain_label: "Cần bảo dưỡng nhịp", tuong_thien_nhien: "Đoạn sông chậm", tuong_doi_song_hien_dai: "Đèn báo bảo trì", meaning_vi: "Tên cổ chỉ năng lượng chùng; không phải chẩn đoán y khoa." },
+              hour: { phase_classical: "Suy", plain_label: "Hạ nhịp sau đỉnh", tuong_thien_nhien: "Nắng xế dịu", tuong_doi_song_hien_dai: "Giảm tải sau chiến dịch", meaning_vi: "Nhịp chậm lại để giữ bền." },
+            },
+            than_sat_plain: {
+              thien_at: {
+                ma: "thien_at",
+                ten_classical: "Thiên Ất Quý Nhân",
+                plain_label: "Điểm tựa trợ lực",
+                tuong_thien_nhien: "Bãi cỏ phẳng giúp dòng lũ tản êm",
+                tuong_doi_song_hien_dai: "Người hướng dẫn xuất hiện đúng lúc cần gỡ rối",
+                dieu_tiet: "Chủ động nhờ góp ý sớm thay vì ôm việc một mình.",
+              },
+            },
           },
         };
         return {
@@ -898,6 +914,20 @@ describe("BatTuPanel: năm mục đời sống", () => {
       expect(box.textContent).toContain("Trạm thủy điện cao áp nắng đứng");
       expect(box.textContent).toContain("Giờ Mặt Trời thật giữ nguyên khung giờ Thìn.");
       expect(box.textContent).toContain("Tổ hợp 4 trụ:");
+
+      // Nhãn đời thường Vòng Trường Sinh + chú thích trấn an không trùng lặp cho "Bệnh"
+      const tsLabels = [...h.querySelectorAll('[data-test="battu-truongsinh-plain"]')].map((el) => el.textContent.trim());
+      expect(tsLabels).toEqual(["Đủ lực gánh việc", "Cần bảo dưỡng nhịp", "Cần bảo dưỡng nhịp", "Hạ nhịp sau đỉnh"]);
+      const calmNote = h.querySelector('[data-test="battu-truongsinh-calm-note"]');
+      expect(calmNote).not.toBeNull();
+      expect(calmNote.textContent.match(/Bệnh/g)).toHaveLength(1);
+      expect(calmNote.textContent).toContain("không phải chẩn đoán y khoa");
+
+      // Cặp hình tượng kép Thần Sát (thien_at)
+      const tsStar = h.querySelector('[data-test="battu-thansat-plain"]');
+      expect(tsStar).not.toBeNull();
+      expect(tsStar.textContent).toContain("Điểm tựa trợ lực");
+      expect(tsStar.textContent).toContain("Người hướng dẫn xuất hiện đúng lúc cần gỡ rối");
     } finally {
       a.unmount();
       h.remove();
