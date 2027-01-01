@@ -883,16 +883,23 @@ def build_trang_hoi_tu(
     if isinstance(nhan_tuong_profile, Mapping) and nhan_tuong_profile:
         def _run_nhan_tuong() -> dict[str, Any]:
             from engine.nhan_tuong.cross_ref import (
+                build_everyday_t0_bridge_15s,
                 evaluate_strata12_cards,
                 summarize_profile_for_convergence,
             )
 
             nt_profile = dict(nhan_tuong_profile)
             nt_cards = evaluate_strata12_cards(nt_profile)
+            nt_bridge = build_everyday_t0_bridge_15s(
+                nt_profile,
+                birth_element=(bt_sum or {}).get("dm_element"),
+                birth_balance=(bt_sum or {}).get("direction"),
+            )
             citations_by_school["nhan_tuong_hoc"] = _pull_citations("nhan_tuong_hoc", nt_profile, limit=1)
             return {
                 "cards_matched": len(nt_cards),
                 "summary_vi": summarize_profile_for_convergence(nt_profile, nt_cards),
+                "doi_chieu_doi_thuong_15s": nt_bridge,
             }
 
         nt_sum = _run_school("nhan_tuong_hoc", _run_nhan_tuong, errors)
@@ -1288,10 +1295,15 @@ def build_trang_hoi_tu(
             "axes_active": axes_active,
             "axes_active_labels_vi": [_AXIS_LABELS_VI.get(a, a) for a in axes_active],
             "nhan_tuong_status": "included" if "nhan_tuong_hoc" in school_details else "opt_in_required",
+            "nhan_tuong_doi_chieu_15s": (
+                (school_details.get("nhan_tuong_hoc") or {}).get("doi_chieu_doi_thuong_15s")
+                if "nhan_tuong_hoc" in school_details
+                else None
+            ),
             "nhan_tuong_note_vi": (
                 None
                 if "nhan_tuong_hoc" in school_details
-                else "Chưa nhập quan sát hiện trường — mở mục Nhân Tướng Học để tự soi thêm (không lưu ảnh hay dữ liệu cá nhân)."
+                else "Chưa có quan sát hôm nay — soi nhanh 15 giây sắc mặt, ánh mắt và giọng nói (không lưu ảnh hay dữ liệu riêng)."
             ),
         },
         "domains": domains,

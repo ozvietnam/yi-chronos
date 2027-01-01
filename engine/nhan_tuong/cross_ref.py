@@ -86,18 +86,222 @@ def evaluate_strata12_cards(facts: dict[str, Any]) -> list[dict[str, Any]]:
     return result
 
 
+_EVERYDAY_SEED_META: dict[str, tuple[str, str]] = {
+    "mộc": ("người thích vươn lên và mở lối mới", "nét tính thích vươn lên lúc sinh"),
+    "moc": ("người thích vươn lên và mở lối mới", "nét tính thích vươn lên lúc sinh"),
+    "wood": ("người thích vươn lên và mở lối mới", "nét tính thích vươn lên lúc sinh"),
+    "hỏa": ("người giàu nhiệt huyết và dễ lan tỏa", "nét tính giàu nhiệt huyết lúc sinh"),
+    "hoa": ("người giàu nhiệt huyết và dễ lan tỏa", "nét tính giàu nhiệt huyết lúc sinh"),
+    "fire": ("người giàu nhiệt huyết và dễ lan tỏa", "nét tính giàu nhiệt huyết lúc sinh"),
+    "thổ": ("người vững vàng, thích xây nền chắc", "nét tính vững vàng lúc sinh"),
+    "tho": ("người vững vàng, thích xây nền chắc", "nét tính vững vàng lúc sinh"),
+    "earth": ("người vững vàng, thích xây nền chắc", "nét tính vững vàng lúc sinh"),
+    "kim": ("người rành mạch, coi trọng chuẩn mực", "nét tính rành mạch lúc sinh"),
+    "metal": ("người rành mạch, coi trọng chuẩn mực", "nét tính rành mạch lúc sinh"),
+    "thủy": ("người uyển chuyển, sâu sắc và dễ thích nghi", "nét tính linh hoạt lúc sinh"),
+    "thuy": ("người uyển chuyển, sâu sắc và dễ thích nghi", "nét tính linh hoạt lúc sinh"),
+    "water": ("người uyển chuyển, sâu sắc và dễ thích nghi", "nét tính linh hoạt lúc sinh"),
+}
+
+_EVERYDAY_BALANCE_NUANCE: dict[str, str] = {
+    "can_boi_duong": "rất cần được tiếp sức bằng nghỉ ngơi đều",
+    "can_tiet_giam": "dễ quá sức nếu ôm nhiều việc cùng lúc",
+    "can_bang": "dễ giữ thế cân bằng khi sinh hoạt điều độ",
+}
+
+
+def _normalize_balance_direction(raw_direction: str | None) -> str:
+    txt = str(raw_direction or "").strip().lower().replace("_", " ")
+    if txt in {"can boi duong", "boi duong"} or any(k in txt for k in ("nhược", "nhuoc", "yếu", "yeu")):
+        return "can_boi_duong"
+    if txt in {"can tiet giam", "tiet giam"} or any(k in txt for k in ("vượng", "vuong", "mạnh", "manh", "dư")):
+        return "can_tiet_giam"
+    if txt in {"can bang", "trung hòa", "trung hoa"} or any(k in txt for k in ("cân bằng", "can bang", "trung hòa", "trung hoa")):
+        return "can_bang"
+    return ""
+
+
+def build_everyday_t0_bridge_15s(
+    profile: Mapping[str, Any] | None = None,
+    *,
+    birth_element: str | None = None,
+    birth_balance: str | None = None,
+) -> dict[str, Any]:
+    """Dựng dòng đối chiếu đời thường <= 15 giây giữa hôm nay và hạt giống lúc sinh.
+
+    Thuần xác định, 0-LLM, không lưu trữ hay lộ dữ liệu cá nhân, không dùng thuật ngữ Hán Việt nghề.
+    """
+    p = profile if isinstance(profile, Mapping) else {}
+    raw_state = str(p.get("self_reported_state") or "").strip().lower()
+    lighting = str(p.get("lighting_quality") or "").strip().lower()
+    gaze = str(p.get("gaze_steadiness") or "").strip().lower()
+    posture = str(p.get("posture") or "").strip().lower()
+    voice = str(p.get("voice_rhythm") or "").strip().lower()
+    dist_cm = p.get("capture_distance_cm")
+
+    el_key = str(birth_element or "").strip().lower()
+    seed_full, seed_short = _EVERYDAY_SEED_META.get(
+        el_key, ("người mang hạt giống tính cách riêng từ lúc sinh", "hạt giống tính cách lúc sinh")
+    )
+    bal_dir = _normalize_balance_direction(birth_balance)
+    bal_nuance = _EVERYDAY_BALANCE_NUANCE.get(bal_dir, "")
+    hat_giong_vi = (
+        f"Lúc mới sinh, bạn thiên về {seed_full}, {bal_nuance}."
+        if bal_nuance
+        else f"Lúc mới sinh, bạn thiên về {seed_full}."
+    )
+
+    is_bad_light = lighting in {"nguoc_sang", "thieu_sang", "toi", "chay_sang"}
+    is_close_shot = (
+        isinstance(dist_cm, (int, float))
+        and not isinstance(dist_cm, bool)
+        and math.isfinite(dist_cm)
+        and 0 < dist_cm <= 40
+    )
+    is_tired = raw_state in {"thieu_ngu", "met_moi", "tired", "sleep_deprived"}
+    is_stressed = raw_state in {"cang_thang", "lo_au", "stressed"}
+    is_calm = raw_state in {"on_dinh", "tinh_tao", "calm", "steady"}
+    is_voice_strained = voice in {"hut_hoi", "gap", "nhanh", "run", "khan_tam_thoi"}
+
+    if is_bad_light:
+        khi_sac_vi = "Ảnh bị lệch sáng nên tạm gác nhận xét sắc mặt."
+    elif is_tired:
+        khi_sac_vi = "Sắc mặt dễ mệt tạm thời do thiếu ngủ hoặc quá sức."
+    elif is_stressed:
+        khi_sac_vi = "Vẻ mặt dễ căng nhẹ do áp lực trong ngày."
+    elif is_calm:
+        khi_sac_vi = "Sắc mặt tương đối thư thái, nghỉ ngơi đủ."
+    else:
+        khi_sac_vi = "Chưa ghi rõ giấc ngủ và ánh sáng hôm nay."
+
+    if is_close_shot:
+        than_thai_vi = "Ảnh chụp quá gần dễ làm méo nét mặt; hãy nhìn ánh mắt trực tiếp."
+    elif gaze == "vung" and posture == "ngay_ngan":
+        than_thai_vi = "Ánh mắt vững, dáng ngồi thẳng nên thần thái sáng rõ."
+    elif gaze == "vung":
+        than_thai_vi = "Ánh mắt khá vững và tập trung."
+    elif gaze == "phan_tan":
+        than_thai_vi = "Ánh mắt còn phân tán, nên cho mắt nghỉ ngắn."
+    elif posture == "ngay_ngan":
+        than_thai_vi = "Tư thế gọn gàng giúp tinh thần tỉnh táo hơn."
+    else:
+        than_thai_vi = "Giữ lưng thẳng và thả lỏng vai để ánh mắt tự nhiên."
+
+    if voice == "deu_am":
+        giong_noi_vi = "Giọng đều, rõ chữ và hơi thở ổn định."
+    elif voice == "hut_hoi":
+        giong_noi_vi = "Cuối câu hơi ngắn; thở chậm lại sẽ thấy dễ chịu hơn."
+    elif voice == "khan_tam_thoi":
+        giong_noi_vi = "Giọng đang khàn tạm thời; uống nước ấm và nói chậm, ít lại."
+    elif is_voice_strained:
+        giong_noi_vi = "Nhịp nói hơi gấp; hạ tốc độ giúp lòng lắng lại."
+    else:
+        giong_noi_vi = "Chưa ghi nhận giọng nói hôm nay; thử nói một câu chậm và rõ."
+
+    positive_cnt = int(is_calm) + int(gaze == "vung") + int(posture == "ngay_ngan") + int(voice == "deu_am")
+    strain_cnt = int(is_tired) + int(is_stressed) + int(gaze == "phan_tan") + int(is_voice_strained)
+
+    if strain_cnt >= 1:
+        status_code = "can_nghi_hoi_suc"
+        status_label = "Nên nghỉ để sáng lại"
+        if is_tired:
+            sentence = f"Hôm nay cơ thể đang mỏi nên vẻ ngoài dễ mờ tạm thời; nghỉ đủ sẽ làm {seed_short} sáng lại."
+            action_vi = "Ngủ bù sớm hơn tối nay 30–60 phút rồi mới tự đánh giá lại sắc mặt."
+        elif voice == "khan_tam_thoi" and not is_stressed and gaze != "phan_tan":
+            sentence = f"Giọng đang khàn tạm thời nên đừng vội tự đánh giá; giữ ấm cổ họng để {seed_short} sáng lại."
+            action_vi = "Uống nước ấm, nói chậm ít lại hôm nay rồi kiểm tra lại giọng khi cổ họng dịu."
+        elif is_stressed or is_voice_strained:
+            sentence = f"Hôm nay nhịp đang căng nên vẻ ngoài dễ mờ tạm thời; thở chậm sẽ làm {seed_short} sáng lại."
+            action_vi = "Thả lỏng vai, thở ra chậm dài 5 nhịp trước khi trả lời cuộc trò chuyện tiếp theo."
+        else:
+            sentence = f"Ánh mắt hôm nay dễ mệt tạm thời; nghỉ ngắn sẽ giúp {seed_short} sáng rõ hơn."
+            action_vi = "Rời màn hình 5 phút, nhìn xa và uống một ly nước ấm để ánh mắt dịu lại."
+    elif is_bad_light or is_close_shot:
+        status_code = "tam_nhieu_anh_sang"
+        status_label = "Tạm gác do ánh sáng / góc chụp"
+        sentence = "Ánh sáng hoặc góc chụp gần đang làm sai lệch hình ảnh; hãy xem lại lúc đủ sáng để thấy đúng mình."
+        action_vi = "Đứng cạnh cửa sổ sáng đều, giữ máy xa khoảng một sải tay nếu muốn tự soi lại."
+    elif positive_cnt >= 2:
+        status_code = "dang_lam_trong"
+        status_label = "Đang làm sáng rõ"
+        sentence = f"Sắc mặt, ánh mắt và giọng nói hôm nay đang nâng đỡ và làm sáng rõ {seed_short}."
+        action_vi = "Giữ nguyên nhịp ngủ và cách nói chậm rõ này suốt hôm nay để thói quen tốt bám rễ."
+    elif positive_cnt == 1:
+        status_code = "dang_lam_trong"
+        status_label = "Đang dần sáng rõ"
+        sentence = f"Một thói quen tốt hôm nay đã bắt đầu giúp {seed_short} trở nên sáng rõ và vững hơn."
+        action_vi = "Ghép thêm một việc nhỏ dễ làm: ngồi thẳng lưng và thở chậm 3 nhịp trước bữa ăn."
+    else:
+        status_code = "dang_trung_tinh"
+        status_label = "Nhịp cân bằng — giữ đều"
+        sentence = f"Hãy chọn một thói quen nhỏ về giấc ngủ, hơi thở và giọng nói để nuôi sáng {seed_short}."
+        action_vi = "Tối nay đi ngủ đúng giờ và nói một câu ngắn, rõ chữ khi trao đổi việc chính."
+
+    return {
+        "tieu_de_15s": "Hôm nay bạn đang làm trong hay làm đục hạt giống lúc sinh?",
+        "trang_thai_lam_trong_hay_duc": status_code,
+        "nhan_trang_thai_vi": status_label,
+        "hat_giong_luc_sinh_vi": hat_giong_vi,
+        "hom_nay_3_dau_hieu": {
+            "khi_sac": khi_sac_vi,
+            "than_thai": than_thai_vi,
+            "giong_noi": giong_noi_vi,
+        },
+        "mot_cau_doi_chieu_15s": sentence,
+        "mot_viec_hom_nay_vi": action_vi,
+        "an_toan_khong_du_lieu_rieng": True,
+    }
+
+
 def build_cross_ref_t0_tnow(
     t0: T0ProfileRef | None,
     demeanor: dict[str, Any],
     face: dict[str, Any],
 ) -> dict[str, Any]:
     """Đối chiếu mô tả đồng dạng giữa cấu trúc khởi sinh `t_0` (nếu có) và hiện trường `t_now`."""
+    flags = demeanor["derived_flags"]
+    derived_state = (
+        "thieu_ngu"
+        if flags.get("thieu_ngu")
+        else ("cang_thang" if flags.get("chi_la_thoi_thai") else ("on_dinh" if flags.get("than_khi_on_dinh") else ""))
+    )
+    raw_voice = demeanor.get("thanh_am")
+    voice_code = str((raw_voice.get("code") if isinstance(raw_voice, Mapping) else raw_voice) or "").strip().lower()
+    raw_tail = demeanor.get("am_du_am")
+    tail_code = str((raw_tail.get("code") if isinstance(raw_tail, Mapping) else raw_tail) or "").strip().lower()
+    if tail_code == "hut_hoi":
+        mapped_voice = "hut_hoi"
+    elif voice_code == "nhanh_gap":
+        mapped_voice = "gap"
+    elif voice_code == "khan_tam_thoi":
+        mapped_voice = "khan_tam_thoi"
+    elif voice_code in {"trong_vang", "tram_am"} or tail_code == "thu_gon_deu":
+        mapped_voice = "deu_am"
+    else:
+        mapped_voice = ""
+    light_flag = "thieu_sang" if face.get("anh_sang_kem") else ""
+    selfie_warn = face.get("selfie_distortion_warning") or {}
+    bridge_profile: dict[str, Any] = {
+        "self_reported_state": derived_state,
+        "gaze_steadiness": "vung" if flags.get("than_khi_on_dinh") else "",
+        "posture": "ngay_ngan" if flags.get("than_khi_on_dinh") else "",
+        "voice_rhythm": mapped_voice,
+        "lighting_quality": light_flag,
+        "capture_distance_cm": 28 if selfie_warn.get("detected") else None,
+    }
+    bridge_15s = build_everyday_t0_bridge_15s(
+        bridge_profile,
+        birth_element=t0.nhat_chu_hanh if t0 is not None else None,
+        birth_balance=t0.vuong_nhuoc if t0 is not None else None,
+    )
+
     if t0 is None:
         return {
             "provided": False,
             "note_vi": "Chưa đính kèm hồ sơ Tử Vi / Bát Tự. Hệ thống đang đọc độc lập trạng thái hiện tại.",
             "bridges": [],
             "adr0042_guard": None,
+            "doi_chieu_doi_thuong_15s": bridge_15s,
         }
 
     bridges: list[str] = []
@@ -138,6 +342,7 @@ def build_cross_ref_t0_tnow(
         "bridges": bridges,
         "adr0042_guard": adr0042_guard,
         "principle_vi": "Đa trường phái độc lập: đối chiếu để mở góc nhìn đồng dạng, không ép Tử Vi hay Bát Tự thành kết luận sinh trắc.",
+        "doi_chieu_doi_thuong_15s": bridge_15s,
     }
 
 
@@ -432,10 +637,9 @@ def summarize_profile_for_convergence(
 
     if not parts:
         return (
-            f"Đã tham chiếu {len(cards)} điểm đọc theo thứ bậc Hình < Khí < Thần < Tâm "
-            "cùng nếp sinh hoạt hiện tại."
+            f"Đã ghi nhận {len(cards)} góc nhìn tham khảo, ưu tiên giấc ngủ, ánh mắt, giọng nói rồi mới tới đường nét."
         )
 
     lead = "; ".join(parts)
-    return f"{lead[0].upper()}{lead[1:]}. (Đối chiếu {len(cards)} điển tịch theo Hình < Khí < Thần < Tâm.)"
+    return f"{lead[0].upper()}{lead[1:]}. (Ưu tiên sắc mặt, ánh mắt, giọng nói và nếp sống — {len(cards)} góc nhìn.)"
 
