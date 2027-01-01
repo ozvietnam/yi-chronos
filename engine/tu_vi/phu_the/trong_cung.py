@@ -328,8 +328,9 @@ def luat_trong_cung(la_so: dict) -> dict[str, Any]:
     # Quy luật 8: Đại Vận + Lưu Niên Phu Thê
     from ..dai_van_luu_nien_phu_the import cung_phu_the_dai_van, luu_nien_phu_the_markers
     dai_van_chain = cung_phu_the_dai_van(la_so)
-    # Lưu niên markers cho 10 năm tới
-    cur_year = 2026  # fixed reference; UI có thể truyền year_range qua API
+    # Lưu niên markers cho 10 năm tới theo năm âm lịch hiện tại
+    from ..from_birth import nam_am_lich_hien_tai
+    cur_year = nam_am_lich_hien_tai()
     markers = luu_nien_phu_the_markers(la_so, (cur_year - 2, cur_year + 10))
 
     # Phân loại Tử-Tham bias (nếu là Tử-Tham)

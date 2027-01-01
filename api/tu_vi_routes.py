@@ -808,10 +808,10 @@ class _AnalyzeRequest(BaseModel):
     timezone: str = "Asia/Ho_Chi_Minh"
     # peek=True: CHỈ dò bản đã lưu (không sinh mới, không trừ xu) — cho UI tự hiện kết quả cũ.
     peek: bool = False
-    # Analysis options
-    luu_nien_start: int = 2026
-    luu_nien_end: int = 2030
-    luu_nguyet_year: int = 2026
+    # Analysis options (None = mặc định theo năm âm lịch hiện tại)
+    luu_nien_start: Optional[int] = None
+    luu_nien_end: Optional[int] = None
+    luu_nguyet_year: Optional[int] = None
     phu_top_n: int = 5
     force: bool = False  # bypass cache
     tu_hoa_phai: Optional[str] = None   # bảng Tứ Hóa khách chọn; chỉ bài đọc sâu và đọc theo chủ đề dùng
@@ -926,9 +926,14 @@ def yi_tuvi_analyze(kind: str, req: _AnalyzeRequest, request: Request) -> dict:
         elif kind == "dai_van":
             return {"status": "ok", "kind": kind, **analyzer.dai_van_annotate()}
         elif kind == "luu_nien":
-            return {"status": "ok", "kind": kind, **analyzer.luu_nien(req.luu_nien_start, req.luu_nien_end)}
+            from engine.tu_vi.from_birth import nam_am_lich_hien_tai
+            _ln_s = nam_am_lich_hien_tai() if req.luu_nien_start is None else req.luu_nien_start
+            _ln_e = (_ln_s + 4) if req.luu_nien_end is None else req.luu_nien_end
+            return {"status": "ok", "kind": kind, **analyzer.luu_nien(_ln_s, _ln_e)}
         elif kind == "luu_nguyet":
-            return {"status": "ok", "kind": kind, **analyzer.luu_nguyet(req.luu_nguyet_year)}
+            from engine.tu_vi.from_birth import nam_am_lich_hien_tai
+            _ln_y = nam_am_lich_hien_tai() if req.luu_nguyet_year is None else req.luu_nguyet_year
+            return {"status": "ok", "kind": kind, **analyzer.luu_nguyet(_ln_y)}
         elif kind == "phu_match":
             return {"status": "ok", "kind": kind, **analyzer.phu_match()}
         elif kind == "phu_reading":
@@ -944,9 +949,14 @@ def yi_tuvi_analyze(kind: str, req: _AnalyzeRequest, request: Request) -> dict:
                 )
             return {"status": "ok", "kind": kind, **res}
         else:  # kind == "all"
+            from engine.tu_vi.from_birth import nam_am_lich_hien_tai
+            _cur_ln = nam_am_lich_hien_tai()
+            _ln_s = _cur_ln if req.luu_nien_start is None else req.luu_nien_start
+            _ln_e = (_ln_s + 4) if req.luu_nien_end is None else req.luu_nien_end
+            _ln_y = _cur_ln if req.luu_nguyet_year is None else req.luu_nguyet_year
             raw = analyzer.run_all(
-                luu_nien_years=(req.luu_nien_start, req.luu_nien_end),
-                luu_nguyet_year=req.luu_nguyet_year,
+                luu_nien_years=(_ln_s, _ln_e),
+                luu_nguyet_year=_ln_y,
                 phu_top_n=req.phu_top_n,
             )
             user = get_current_user(request)
@@ -1674,8 +1684,10 @@ def yi_tuvi_dau_quan(req: _AnalyzeRequest, request: Request) -> dict:
     from engine.tu_vi.analyzer import TuViAnalyzer
     from core.chronos import calculate_chronos_state, gio_lap_la
 
+    from engine.tu_vi.from_birth import nam_am_lich_hien_tai, thang_an_sao
+
     # Validate year before expensive chart computation
-    year = 2026 if req.luu_nguyet_year is None else req.luu_nguyet_year
+    year = nam_am_lich_hien_tai() if req.luu_nguyet_year is None else req.luu_nguyet_year
     if not (1850 <= year <= 2149):
         raise HTTPException(
             status_code=422,
@@ -1689,7 +1701,6 @@ def yi_tuvi_dau_quan(req: _AnalyzeRequest, request: Request) -> dict:
     # Need lunar_month + hour_branch from birth
     chronos = calculate_chronos_state(person.birth_datetime_local, person.timezone)
     d_str, m_str, _ = chronos.almanac.lunar_date.split("/")
-    from engine.tu_vi.from_birth import thang_an_sao
     lunar_month = thang_an_sao(int(m_str), int(d_str), chronos.almanac.lunar_is_leap_month)
 
     hour = gio_lap_la(person.birth_datetime_local, person.timezone).hour
