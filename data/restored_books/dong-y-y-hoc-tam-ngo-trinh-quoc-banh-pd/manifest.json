@@ -1,0 +1,25 @@
+{
+  "book_id": "dong-y-y-hoc-tam-ngo-trinh-quoc-banh-pd",
+  "title_vi": "Y Học Tâm Ngộ (Trình Quốc Bành · Đủ 5 Quyển Công Sản)",
+  "title_orig": "Y Hoc Tam Ngo (Trinh Quoc Banh · Thanh Ung Chinh Nham Ty)",
+  "author": "Trình Quốc Bành (Thanh Ung Chính)",
+  "author_vi": "Trình Quốc Bành (tự Chung Linh, hiệu Thiên Đô Phổ Minh Tử · Thanh Ung Chính thứ 10)",
+  "era_vi": "Thanh Ung Chính",
+  "school": "dong_y_van_khi",
+  "subject_id": "kinh_dich",
+  "source_edition": "Văn bản công sản Y Học Tâm Ngộ (Tựa, Tự Tựa, Phàm Lệ và Quyển 1–5 đủ 597 đề mục)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Y Học Tâm Ngộ của Trình Quốc Bành (Nhiêu Triệu Hùng Tựa và Tự Tựa năm Ung Chính thứ 10 Nhâm Tý, chín điều Phàm Lệ và năm quyển đủ 597 đề mục: 142.039 ký tự / 4.134 dòng / 110.299 chữ Hán), làm sáng tỏ Y Môn Bát Pháp (Hãn, Hòa, Hạ, Tiêu, Thổ, Thanh, Ôn, Bổ), Tử Hỏa đối Tặc Hỏa, Bát Cương, Thương Hàn Tứ Tự Luận, Mạch Pháp Vị Thần Căn cùng Thập Sản Luận và Ngoại Khoa Thập Pháp. Tủ sách kinh_dich / dong_y_van_khi.",
+  "bytes_utf8": 34826
+}
