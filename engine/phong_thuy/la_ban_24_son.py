@@ -67,9 +67,15 @@ DIRECTION_VI_BY_QUAI: dict[str, str] = {
 
 
 def _require_finite_deg(value: float, name: str) -> float:
-    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(float(value)):
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
         raise ValueError(f"{name} phải là số hữu hạn hợp lệ: {value!r}")
-    return float(value)
+    try:
+        num = float(value)
+    except OverflowError as exc:
+        raise ValueError(f"{name} phải là số hữu hạn hợp lệ: {value!r}") from exc
+    if not math.isfinite(num):
+        raise ValueError(f"{name} phải là số hữu hạn hợp lệ: {value!r}")
+    return num
 
 
 def normalize_deg(deg: float) -> float:

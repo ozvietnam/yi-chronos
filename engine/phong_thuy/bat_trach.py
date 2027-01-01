@@ -98,6 +98,8 @@ def evaluate_bat_trach(
     trung_cung_mode: str = "classical",
 ) -> dict[str, Any]:
     """Đánh giá tương hợp hướng nhà (`facing_deg`) theo Cung Phi Bát Trạch của gia chủ."""
+    if isinstance(year_or_birth, bool):
+        raise ValueError(f"year_or_birth không được là bool: {year_or_birth!r}")
     gender_norm = unicodedata.normalize("NFC", str(gender or "")).strip().casefold()
     if gender_norm not in _VALID_GENDERS:
         raise ValueError(f"Giới tính không hợp lệ: {gender!r}")
