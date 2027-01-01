@@ -545,6 +545,13 @@ const chiGioPlain = computed(() => holisticData.value?.chi_gio_plain || null);
 const dayMasterPlain = computed(() => holisticData.value?.day_master_plain || null);
 const dayElementPlain = computed(() => holisticData.value?.day_element_plain || null);
 const pillarsThapThanPlain = computed(() => holisticData.value?.pillars_thap_than_plain || {});
+const dungThanPlainItems = computed(() => {
+  const map = holisticData.value?.dung_than_plain;
+  if (!map || typeof map !== "object") return [];
+  return ["dung", "hy", "ky"]
+    .map((code) => ({ code, item: map[code] }))
+    .filter(({ item }) => item?.label_vi && item?.role?.plain_label && item?.role?.tuong_thien_nhien && item?.role?.tuong_doi_song_hien_dai);
+});
 const comboChips = computed(() => {
   const cc = holisticData.value?.combo_checks;
   if (!cc) return [];
@@ -858,6 +865,11 @@ const doiGio1943Note = computed(() => {
             <strong>{{ item.element }}</strong>
           </div>
         </div>
+        <ul v-if="dungThanPlainItems.length" class="bt-glossary-list" data-test="battu-dungthan-plain">
+          <li v-for="{ code, item } in dungThanPlainItems" :key="code">
+            <strong>{{ item.role.plain_label }} ({{ item.label_vi }}):</strong> {{ item.role.tuong_thien_nhien }} · Đời sống 2027: {{ item.role.tuong_doi_song_hien_dai }}. {{ item.role.dieu_tiet }}
+          </li>
+        </ul>
         <p class="bt-plain-note">{{ plainSummary.framingNote }}</p>
         <details v-if="plainSummary.classicalGlossary.length" class="bt-plain-classical" data-test="battu-classical-drawer">
           <summary>Tầng 3 · Đối chiếu thuật ngữ Hán–Việt trên lá này</summary>
