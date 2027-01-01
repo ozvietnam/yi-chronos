@@ -92,6 +92,7 @@ const llmMeta = ref(null);
 async function callLLMTongDoc() {
   llmError.value = "";
   llmNarrative.value = "";
+  llmMeta.value = null;
   if (authReady.value && !isAuthenticated.value) {
     llmError.value = "Bạn cần đăng nhập để mở phần đọc liền thành một bài.";
     return;

@@ -511,7 +511,7 @@ Hào động ngày {v4.moving_line}: {_hao_line('vong_4_luu_nhat')}
 
 **Quẻ Vũ trụ** (chung mọi người): {_q_intro('vong_6_vu_tru')}
 
-**Cộng hưởng** (anh × vũ trụ): {_q_intro('vong_7_cong_huong')}
+**Cộng hưởng** (bạn × vũ trụ): {_q_intro('vong_7_cong_huong')}
 
 **Giao thoa Khởi Sinh ↔ Vũ trụ giờ này**:
 - Thể: {gt_khoi_vu_tru['the_vs_the']['label_vi']}
