@@ -156,10 +156,13 @@ def test_w146_domain_accuracy_and_scholarly_notes() -> None:
         "Lữ Phục",
         "Thiếu Xung",
         "Thủy Phân",
-        "Thiện Ngạc" if False else "Thận kinh",
-        "Ngũ Yến" if False else "Dương Kiểu",
-        "Trùng Cốt" if False else "Xung Mạch",
+        "Thận kinh",
+        "Dương Kiểu",
+        "Xung Mạch",
         "Trung Quản",
+        "Phế chủ **Phế**",
+        "Tâm Bào chủ **Mạch**",
+        "Tam Tiêu chủ **Khí**",
     ):
         assert token in ss, f"Shisijing Fahui missing: {token}"
 
