@@ -1,0 +1,262 @@
+<script setup>
+/**
+ * Khối xem nhanh 12 tháng Lưu Nguyệt năm Đinh Mùi 2027 (chỉ gọi API khi người xem bấm mở).
+ * Dùng chung bảng màu Sơn Mài – Giấy Dó (`--read-*`), lời Việt đời thường, 0 LLM, 0 lưu trữ.
+ */
+import { computed, ref, watch } from "vue";
+import { loiDeHieu } from "../lib/loiDeHieu.js";
+
+const props = defineProps({
+  birthDatetimeLocal: { type: String, default: "" },
+  targetYear: { type: Number, default: 2027 },
+});
+
+const dangMo = ref(false);
+const dangTai = ref(false);
+const loi = ref("");
+const duLieu = ref(null);
+let daTaiCho = "";
+let dangTaiCho = "";
+let luot = 0;
+
+const NHAN_CUNG = {
+  "Mệnh": "Bản thân",
+  "Phụ Mẫu": "Học vấn · Cha mẹ",
+  "Phúc Đức": "Nội tâm",
+  "Điền Trạch": "Nhà cửa",
+  "Quan Lộc": "Công việc",
+  "Nô Bộc": "Cộng sự",
+  "Cộng sự": "Cộng sự",
+  "Thiên Di": "Mở mang",
+  "Tật Ách": "Sức khỏe",
+  "Tài Bạch": "Tiền bạc",
+  "Tử Tức": "Con cái",
+  "Phu Thê": "Đôi lứa",
+  "Huynh Đệ": "Anh em",
+};
+
+const NHAN_BIEN = [
+  { key: "Lộc", nhan: "Thuận lợi", cls: "ln27-loc" },
+  { key: "Quyền", nhan: "Chủ động", cls: "ln27-quyen" },
+  { key: "Khoa", nhan: "Hỗ trợ", cls: "ln27-khoa" },
+  { key: "Kỵ", nhan: "Cần giữ nhịp", cls: "ln27-ky" },
+];
+
+const birthIso = computed(() => {
+  const s = String(props.birthDatetimeLocal || "").trim();
+  const m = /^(\d{4}-\d{2}-\d{2}T\d{2}:\d{2})(?::(\d{2}))?/.exec(s);
+  return m ? `${m[1]}:${m[2] || "00"}` : "";
+});
+
+const dsThang = computed(() => {
+  const ys = Array.isArray(duLieu.value?.years) ? duLieu.value.years : [];
+  const row = ys.find((y) => Number(y?.year) === props.targetYear) || ys[0];
+  return Array.isArray(row?.months) ? row.months : [];
+});
+
+function tenCung(raw) {
+  const s = String(raw || "").trim();
+  return NHAN_CUNG[s] || s || "Chung";
+}
+
+async function tai() {
+  if (!birthIso.value) {
+    loi.value = "Nhập ngày và giờ sinh ở trên để xem 12 tháng Lưu Nguyệt của riêng bạn.";
+    return;
+  }
+  const key = `${birthIso.value}|${props.targetYear}`;
+  if ((daTaiCho === key && dsThang.value.length) || dangTaiCho === key) return;
+  const cuaLuot = ++luot;
+  dangTaiCho = key;
+  dangTai.value = true;
+  loi.value = "";
+  try {
+    const url = `/api/tu-vi/luu-nguyet?at=${encodeURIComponent(birthIso.value)}&year_start=${props.targetYear}&year_end=${props.targetYear}`;
+    const r = await fetch(url);
+    const d = await r.json().catch(() => ({}));
+    if (cuaLuot !== luot) return;
+    if (!r.ok || !Array.isArray(d?.years)) {
+      loi.value = loiDeHieu(r.ok ? 500 : r.status, d?.detail);
+      return;
+    }
+    duLieu.value = d;
+    daTaiCho = key;
+  } catch {
+    if (cuaLuot === luot) loi.value = loiDeHieu(0);
+  } finally {
+    if (cuaLuot === luot) {
+      dangTai.value = false;
+      dangTaiCho = "";
+    }
+  }
+}
+
+function onToggle(ev) {
+  dangMo.value = Boolean(ev?.target?.open);
+  if (dangMo.value) tai();
+}
+
+watch(birthIso, (moi, cu) => {
+  if (moi !== cu) {
+    luot += 1;
+    duLieu.value = null;
+    daTaiCho = "";
+    dangTaiCho = "";
+    dangTai.value = false;
+    loi.value = "";
+    if (dangMo.value && moi) tai();
+  }
+});
+</script>
+
+<template>
+  <details class="ln27" data-test="luu-nguyet-2027" @toggle="onToggle">
+    <summary class="ln27-sum">
+      Xem 12 tháng Lưu Nguyệt Đinh Mùi {{ targetYear }} (lời Việt dễ hiểu)
+    </summary>
+
+    <div class="ln27-body">
+      <p v-if="!birthIso" class="ln27-hint" data-test="ln27-empty">
+        Nhập ngày và giờ sinh ở khung đầu trang để xem từng tháng âm lịch {{ targetYear }} xoay quanh mảng nào trong cuộc sống.
+      </p>
+      <p v-else-if="dangTai" class="ln27-hint" role="status">
+        Đang xếp nhịp 12 tháng âm lịch {{ targetYear }}…
+      </p>
+      <p v-else-if="loi" class="ln27-err" role="alert">
+        {{ loi }}
+        <button type="button" class="ln27-retry" @click="tai">Thử lại</button>
+      </p>
+      <div v-else-if="dsThang.length" class="ln27-grid" data-test="ln27-grid">
+        <article
+          v-for="m in dsThang"
+          :key="m.month"
+          class="ln27-card"
+          :data-month="m.month"
+        >
+          <header class="ln27-card-head">
+            <strong class="ln27-num">Tháng {{ m.month }}</strong>
+            <span class="ln27-cc">{{ m.month_can_chi }}</span>
+          </header>
+          <dl class="ln27-dl">
+            <template v-for="b in NHAN_BIEN" :key="b.key">
+              <div v-if="m.hoa && m.hoa[b.key]" class="ln27-row" :class="b.cls">
+                <dt>{{ b.nhan }}</dt>
+                <dd>{{ tenCung(m.hoa[b.key].palace) }}</dd>
+              </div>
+            </template>
+          </dl>
+        </article>
+      </div>
+      <p class="ln27-note">
+        Tham khảo nhịp vận từng tháng âm lịch để chủ động sắp xếp thời gian và công sức — không phán định cứng.
+      </p>
+    </div>
+  </details>
+</template>
+
+<style scoped>
+.ln27 {
+  border: 1px solid var(--read-border-strong);
+  border-radius: 10px;
+  background: var(--read-surface-elevated);
+  color: var(--read-text);
+  overflow: hidden;
+}
+.ln27-sum {
+  cursor: pointer;
+  padding: 12px 16px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--read-heading);
+  list-style-position: inside;
+  transition: background-color 160ms var(--ease-out-quart, ease-out);
+}
+.ln27-sum:hover {
+  background: var(--read-vermilion-soft);
+}
+.ln27-body {
+  padding: 0 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.ln27-hint,
+.ln27-err,
+.ln27-note {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--read-text-soft);
+}
+.ln27-err {
+  color: var(--read-vermilion);
+}
+.ln27-retry {
+  margin-left: 8px;
+  padding: 3px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--read-border-strong);
+  background: var(--read-surface);
+  color: var(--read-heading);
+  font-weight: 600;
+  cursor: pointer;
+}
+.ln27-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 10px;
+}
+.ln27-card {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--read-border);
+  background: var(--read-surface);
+}
+.ln27-card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 8px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--read-border);
+}
+.ln27-num {
+  font-size: 0.9rem;
+  color: var(--read-heading);
+  font-variant-numeric: tabular-nums;
+}
+.ln27-cc {
+  font-size: 0.78rem;
+  color: var(--read-text-dim);
+}
+.ln27-dl {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.ln27-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
+.ln27-row dt {
+  color: var(--read-text-dim);
+}
+.ln27-row dd {
+  margin: 0;
+  font-weight: 600;
+  color: var(--read-text);
+  text-align: right;
+}
+.ln27-ky dt {
+  color: var(--read-vermilion);
+}
+.ln27-note {
+  font-size: 0.8rem;
+  color: var(--read-text-dim);
+}
+</style>
