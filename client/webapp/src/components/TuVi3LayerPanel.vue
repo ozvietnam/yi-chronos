@@ -397,9 +397,10 @@ async function loadThienLuong() {
         ...(props.timezone && props.timezone !== 'Asia/Ho_Chi_Minh' ? { timezone: props.timezone } : {}),
       })),
     })
+    if (!r.ok) return
     const d = await r.json()
     if (cuaLuot !== luot) return
-    if (r.ok && d.bac_tuoi) thienLuong.value = d   // trả lời lỗi mà gán vào thì cả trang ngừng vẽ
+    if (d?.bac_tuoi) thienLuong.value = d   // trả lời lỗi mà gán vào thì cả trang ngừng vẽ
   } catch { /* để trống nếu lỗi */ }
 }
 
@@ -517,7 +518,7 @@ async function sendTraiNghiem() {
     if (!conXem()) return
     if (res.status === 401) { feedbackNeedLogin.value = true; return }
     if (!res.ok) { feedbackErr.value = 'Chưa gửi được trải nghiệm, anh/chị thử lại sau ít phút.'; return }
-    traiNghiem.value = ''
+    if (traiNghiem.value.trim() === text) traiNghiem.value = ''
   } catch { if (conXem()) feedbackErr.value = 'Chưa gửi được trải nghiệm, anh/chị thử lại sau ít phút.' }
 }
 
@@ -787,7 +788,10 @@ async function load() {
     if (!res.ok) {
       throw new Error((typeof data?.detail === 'string' && data.detail) || `HTTP ${res.status}`)
     }
-    if (data?.detail) throw new Error(typeof data.detail === 'string' ? data.detail : JSON.stringify(data.detail))
+    if (!data || typeof data !== 'object') {
+      throw new Error('Dữ liệu lá số không hợp lệ.')
+    }
+    if (data.detail) throw new Error(typeof data.detail === 'string' ? data.detail : JSON.stringify(data.detail))
     result.value = data
     // Bài luận mượt là MẶC ĐỊNH — tự chạy ngay sau khi có lá số
     loadNarrative(); loadThienLuong()
