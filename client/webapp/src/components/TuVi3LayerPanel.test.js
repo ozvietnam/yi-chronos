@@ -305,4 +305,16 @@ describe('TuVi3LayerPanel', () => {
     await vi.waitFor(() => expect(el2.querySelector('.cc-summary')).toBeTruthy())
     expect(el2.querySelector('[data-test="tu-vi-dinh-ly-van-hanh"]')).toBeNull()
   })
+
+  it('che mảng detail Pydantic thô (không JSON.stringify ra màn hình người dùng)', async () => {
+    vi.stubGlobal('fetch', vi.fn(async (u) => String(u).includes('from-birth')
+      ? new Response(JSON.stringify({ detail: [{ msg: 'Invalid', input: 'CANARY_1990_05_15_PII' }] }), { status: 200 })
+      : new Response(JSON.stringify({ detail: 'skip' }), { status: 422 })))
+    const el = document.createElement('div')
+    const app = createApp({ render: () => h(TuVi3LayerPanel, { birthDatetimeLocal: '1975-11-02T14:30', gender: 'nam' }) })
+    app.mount(el)
+    dang.push(app)
+    await vi.waitFor(() => expect(el.textContent).toContain('Chưa tải được lá số, vui lòng kiểm tra lại ngày giờ sinh.'))
+    expect(el.textContent).not.toContain('CANARY_1990_05_15_PII')
+  })
 })

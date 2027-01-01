@@ -861,12 +861,14 @@ async function load() {
     if (!data || typeof data !== 'object' || Array.isArray(data)) {
       throw new Error('Dữ liệu lá số không hợp lệ.')
     }
-    if (data.detail) throw new Error(typeof data.detail === 'string' ? data.detail : JSON.stringify(data.detail))
+    if (data.detail) {
+      throw new Error(typeof data.detail === 'string' && data.detail.trim() ? data.detail : 'Chưa tải được lá số, vui lòng kiểm tra lại ngày giờ sinh.')
+    }
     result.value = data
     // Bài luận mượt là MẶC ĐỊNH — tự chạy ngay sau khi có lá số
     loadNarrative(); loadThienLuong()
   } catch (e) {
-    if (cuaLuot === luot) error.value = `Lỗi: ${e.message}`
+    if (cuaLuot === luot) error.value = `Lỗi: ${e?.message || 'Không thể tải lá số lúc này.'}`
   } finally {
     if (cuaLuot === luot) loading.value = false
   }
