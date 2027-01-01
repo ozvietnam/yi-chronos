@@ -141,6 +141,55 @@ describe("MaiHoaCastPanel", () => {
     expect(txt).toContain(BAT_QUAI_HINH_TUONG[td.dung].doi_song_2027);
     expect(txt).toContain("Cách giữ nhịp:");
   });
+
+  it("nạp lười bảng 12 canh giờ Mai Hoa khi mở <details> (không gọi lúc mount, xử lý lỗi rõ ràng) (Đợt 432)", async () => {
+    const det = host.querySelector('[data-test="mai-hoa-day-hours"]');
+    expect(det?.tagName).toBe("DETAILS");
+    expect(det?.hasAttribute("open")).toBe(false);
+    expect(goi.filter(([u]) => u.includes("/api/mai-hoa/day-hours"))).toHaveLength(0);
+
+    const sampleHours = [
+      "Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ",
+      "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi",
+    ].map((chi, i) => ({
+      hour_branch: chi,
+      moving_line: (i % 6) + 1,
+      chanh: { name_vi: `Quẻ Chính ${i + 1}` },
+      ho: { name_vi: `Quẻ Hổ ${i + 1}` },
+      bien: { name_vi: `Quẻ Biến ${i + 1}` },
+      the: { trigram: "Ly", element: "hỏa" },
+      dung: { trigram: "Càn", element: "kim" },
+      the_dung_relation: { summary_vi: "Thể khắc Dụng — cần cân nhắc nhịp." },
+      framing_note_vi: "Đọc đồng dạng cấu trúc quẻ giờ theo Mai Hoa Dịch Số.",
+    }));
+    const origFetch = globalThis.fetch;
+    globalThis.fetch = vi.fn(async (url, opt) => {
+      goi.push([url, opt?.body && JSON.parse(opt.body)]);
+      if (url.includes("/api/mai-hoa/day-hours")) {
+        return { ok: true, status: 200, json: async () => ({ status: "ok", hours: sampleHours }) };
+      }
+      return origFetch(url, opt);
+    });
+
+    det.open = true;
+    det.dispatchEvent(new Event("toggle"));
+    await cho();
+
+    const calls = goi.filter(([u]) => u.includes("/api/mai-hoa/day-hours"));
+    expect(calls).toHaveLength(1);
+    expect(det.querySelectorAll("tbody tr")).toHaveLength(12);
+    expect(det.textContent).toContain("Tý");
+    expect(det.textContent).toContain("Hợi");
+    expect(det.textContent).not.toMatch(/undefined|\[object|thầy thuốc|đại cát|đại hung/i);
+    expect(det.textContent).not.toMatch(/[\u4e00-\u9fff]/);
+    // Đóng mở lại cùng ngày không gọi lại API
+    det.open = false;
+    det.dispatchEvent(new Event("toggle"));
+    det.open = true;
+    det.dispatchEvent(new Event("toggle"));
+    await cho();
+    expect(goi.filter(([u]) => u.includes("/api/mai-hoa/day-hours"))).toHaveLength(1);
+  });
 });
 
 describe("CrossCastPanel", () => {

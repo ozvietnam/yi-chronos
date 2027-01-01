@@ -206,6 +206,7 @@ POST /api/luc-hao/cast
 POST /api/luc-hao/feedback
 POST /api/luc-hao/save-case
 GET /api/lunar-returns
+GET /api/mai-hoa/day-hours
 GET /api/natal-universe
 POST /api/nhan-tuong/doi-chieu-t0
 GET /api/nhan-tuong/meta
