@@ -104,6 +104,16 @@
           <p class="gd2-mini">Nhật chủ bé: <b>{{ luancon.bat_tu.nhat_chu }}</b> ({{ luancon.bat_tu.nhat_chu_hanh }})
             · thân {{ luancon.bat_tu.than }} · hành con cần: <b>{{ luancon.bat_tu.hanh_con_can.join(', ') }}</b></p>
           <p class="gd2-mini">{{ luancon.bat_tu.huong_nuoi }}</p>
+          <div v-if="conDualCards.length" class="gd2-dual-imagery" data-test="gia-dao-con-dual-imagery">
+            <article v-for="item in conDualCards" :key="item.key" class="gd2-dual-card">
+              <p class="gd2-dual-kicker">{{ item.kicker }}</p>
+              <div class="gd2-dual-grid">
+                <p><strong>Thiên nhiên:</strong> {{ item.card.thien_nhien }}</p>
+                <p><strong>Đời sống 2027:</strong> {{ item.card.doi_song_2027 }}</p>
+              </div>
+              <p class="gd2-dual-lai"><strong>Cách giữ nhịp:</strong> {{ item.card.cam_lai }}</p>
+            </article>
+          </div>
         </div>
 
         <div v-if="luancon.truong_bo_me" class="gd2-box">
@@ -149,6 +159,16 @@
         <div class="gd2-box">
           <p class="gd2-mini">Nhật chủ bé: <b>{{ ten.nhat_chu }}</b> ({{ ten.nhat_chu_hanh }}) · thân {{ ten.than }} · thiếu nhất: <b>{{ ten.hanh_thieu_nhat }}</b></p>
           <p class="gd2-mini">Hành nên bổ (dụng thần): <b>{{ ten.hanh_nen_bo.join(', ') }}</b></p>
+          <div v-if="tenDualCards.length" class="gd2-dual-imagery" data-test="gia-dao-ten-dual-imagery">
+            <article v-for="item in tenDualCards" :key="item.key" class="gd2-dual-card">
+              <p class="gd2-dual-kicker">{{ item.kicker }}</p>
+              <div class="gd2-dual-grid">
+                <p><strong>Thiên nhiên:</strong> {{ item.card.thien_nhien }}</p>
+                <p><strong>Đời sống 2027:</strong> {{ item.card.doi_song_2027 }}</p>
+              </div>
+              <p class="gd2-dual-lai"><strong>Cách giữ nhịp:</strong> {{ item.card.cam_lai }}</p>
+            </article>
+          </div>
         </div>
         <div v-for="(g,i) in ten.goi_y_ten" :key="i" class="gd2-box gd2-hanh">
           <h5>{{ g.hanh }} — {{ g.y_nghia }}</h5>
@@ -163,7 +183,8 @@
 
 <script setup>
 import { kemMui } from "../lib/dongHo.js";
-import { ref, onMounted } from "vue";
+import { layHinhTuongHanh } from "../lib/nguHanhHinhTuong.js";
+import { computed, ref, onMounted } from "vue";
 import { activeBirthDatetime } from "../stores/userDataStore.js";
 import PersonPicker from "./PersonPicker.vue";
 
@@ -175,6 +196,45 @@ const cbirth = ref(""); const ten = ref(null); const tloading = ref(false); cons
 const pbirth = ref(""); const pgender = ref("nam"); const phuc = ref(null); const ploading = ref(false); const perr = ref("");
 const con = ref({ birth: "", gender: "nam", bo: "", me: "" });
 const luancon = ref(null); const lloading = ref(false); const lerr = ref("");
+
+function buildHanhDualCards(baseHanh, needList, needRole) {
+  const out = [];
+  const seen = new Set();
+  const baseCard = layHinhTuongHanh(baseHanh);
+  const needs = Array.isArray(needList) ? needList : [];
+  const needCards = [];
+  for (const hanh of needs) {
+    const c = layHinhTuongHanh(hanh);
+    if (c && !seen.has(c.ten)) {
+      seen.add(c.ten);
+      needCards.push(c);
+    }
+  }
+  if (baseCard && seen.has(baseCard.ten)) {
+    out.push({ key: `same-${baseCard.ten}`, kicker: `Hành nền & ${needRole} · Hành ${baseCard.ten}`, card: baseCard });
+    for (const c of needCards) {
+      if (c.ten !== baseCard.ten) out.push({ key: `need-${c.ten}`, kicker: `${needRole} · Hành ${c.ten}`, card: c });
+    }
+    return out;
+  }
+  if (baseCard) {
+    out.push({ key: `base-${baseCard.ten}`, kicker: `Hành nền của bé · Hành ${baseCard.ten}`, card: baseCard });
+  }
+  for (const c of needCards) {
+    out.push({ key: `need-${c.ten}`, kicker: `${needRole} · Hành ${c.ten}`, card: c });
+  }
+  return out;
+}
+
+const conDualCards = computed(() => {
+  const bt = luancon.value?.bat_tu;
+  if (!bt) return [];
+  return buildHanhDualCards(bt.nhat_chu_hanh, bt.hanh_con_can, "Hành cần bồi đắp");
+});
+const tenDualCards = computed(() => {
+  if (!ten.value) return [];
+  return buildHanhDualCards(ten.value.nhat_chu_hanh, ten.value.hanh_nen_bo, "Hành nên bổ");
+});
 // đổi **đậm** → <b> (loi do server sinh, không phải input user → an toàn v-html)
 function md(s) { return String(s || "").replace(/\*\*(.+?)\*\*/g, "<b>$1</b>"); }
 let phienLuanCon = 0;
@@ -301,6 +361,12 @@ async function runTen() {
 .gd2-box h5 { margin: 0 0 8px; color: var(--read-jade-soft); }
 .gd2-box ol { margin: 0; padding-left: 20px; } .gd2-box li { margin: 6px 0; font-size: 0.9em; line-height: 1.55; color: var(--read-text); }
 .gd2-mini { margin: 4px 0; font-size: 0.9em; color: var(--read-text-soft); } .gd2-mini b { color: var(--read-jade-soft); }
+.gd2-dual-imagery { display: grid; gap: 8px; margin-top: 10px; }
+.gd2-dual-card { padding: 10px 12px; border: 1px solid var(--read-border); border-radius: 8px; background: var(--read-surface); }
+.gd2-dual-card .gd2-dual-kicker { margin: 0 0 6px; font-size: 0.78em; font-weight: 700; color: var(--read-heading); }
+.gd2-dual-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 6px 12px; }
+.gd2-dual-card p { margin: 0; font-size: 0.86em; line-height: 1.5; color: var(--read-text); }
+.gd2-dual-card .gd2-dual-lai { margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--read-rule); font-size: 0.82em; color: var(--read-text-soft); }
 .gd2-note { margin: 8px 0 0; font-size: 0.82em; font-style: italic; color: var(--read-text-faint); line-height: 1.5; }
 .gd2-years { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0; }
 .gd2-year { padding: 5px 12px; background: var(--read-note-bg); border: 1px solid color-mix(in srgb, var(--read-jade) 34%, transparent); border-radius: 16px; font-size: 0.88em; color: var(--read-text); } .gd2-year b { color: var(--read-jade-soft); }
