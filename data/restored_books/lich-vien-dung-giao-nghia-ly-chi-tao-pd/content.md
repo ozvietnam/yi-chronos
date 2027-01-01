@@ -24,7 +24,7 @@ Trong hệ thống lịch pháp, thiên văn và toán học ứng dụng Đông
 Một phát hiện văn bản học quan trọng khi đối chiếu trực tiếp phần Đề yếu Tứ Khố với Lời tựa gốc của Lý Chi Tảo nằm ở mốc năm sáng tác và năm tái bản:
 
 - **Đề yếu Tứ Khố (Càn Long năm thứ 46, tháng 12 âm lịch, tức năm 1781):** Viết rõ sách do Lý Chi Tảo soạn, Lợi Mã Đậu truyền dạy, phía trước có lời tựa của Lý Chi Tảo đề năm **Vạn Lịch Giáp Dần** (tức năm 1614).
-- **Chính văn Lời tựa trong bản Văn Uyên Các:** Ở đoạn cuối trước khi khép lại lời tựa, Lý Chi Tảo chép rõ lúc dịch xong mười ngày thành sách, bản khắc được in lần đầu tại kinh đô nhờ công Bật công đúng vào dịp ông nhận mệnh ra trấn thủ đất Đàn vào tháng 11 năm **Mậu Thân** (tức năm **1608**). Về sau, người bạn là Uông Mạnh Phác khi hiệu đính bộ *Đồng Văn Toán Chỉ* mới đem sách này khắc lại để phổ biến cho đồng chí. Như vậy, bản in năm 1608 có trước bản khắc kèm *Đồng Văn Toán Chỉ* năm 1614 đúng sáu năm; việc Đề yếu ghi chung mốc Giáp Dần nhiều khả năng do nhìn theo bản khắc gộp hoặc bản có lời bạt đời sau.
+- **Chính văn Lời tựa trong bản Văn Uyên Các:** Ở đoạn cuối trước khi khép lại lời tựa, Lý Chi Tảo chép rõ lúc dịch xong mười ngày thành sách, bản khắc được in lần đầu tại kinh đô nhờ công **Tất công** đúng vào dịp ông nhận mệnh ra trấn thủ đất Đàn vào tháng 11 năm **Mậu Thân** (tức năm **1608**). Về sau, người bạn là Uông Mạnh Phác (bản khắc chép nhầm thành *cận phản nhân*, thực ra là *cận hữu nhân*) khi hiệu đính bộ *Toán Chỉ* (tức *Đồng Văn Toán Chỉ*) mới đem sách này khắc lại để phổ biến cho đồng chí. Như vậy, bản in năm 1608 có trước bản khắc kèm *Toán Chỉ* năm 1614 đúng sáu năm; việc Đề yếu ghi chung mốc Giáp Dần nhiều khả năng do nhìn theo bản khắc gộp hoặc bản có lời bạt đời sau.
 - **Nhắc tới Hình Vân Lộ (Hình Công):** Đề yếu Tứ Khố có nhắc câu tự thuật của Lý Chi Tảo rằng trước kia theo học **Hình Công** để nghiên cứu thể trời (thiên thể), trong khi chính văn Lời tựa gốc ngay trên cùng trang nguồn lại viết rõ **Lợi Công** (tức Lợi Mã Đậu). Sự khác nhau một chữ giữa bản chép trong Đề yếu và bản chép trong chính văn Lời tựa là bằng chứng điển hình cho thấy các quan biên soạn Tứ Khố khi tóm tắt Đề yếu đôi khi chép nhầm họ nhân vật.
 
 ---
@@ -51,9 +51,9 @@ Kiểm kê trực tiếp trên toàn bộ chính văn sạch 11.074 ký tự (kh
 - **Chữ thể (khối thể):** Dùng thống nhất dạng phồn thể chuẩn (**37 lần**), giản thể xuất hiện **0 lần**.
 - **Chữ chứng và chữ biệt:** Dạng dị thể *chứng* (bộ ngôn giản lược) xuất hiện **3 lần** (dạng chuẩn 0 lần); dạng dị thể *biệt* xuất hiện **4 lần** (dạng chuẩn 0 lần).
 - **Chữ thuyết (giải thích):** Dạng dị thể cổ xuất hiện **2 lần**, dạng chuẩn xuất hiện **1 lần**.
-- **Chữ tham và chữ liên:** *Tham* chia đều **1 lần** dạng chuẩn và **1 lần** dạng cổ; *liên* dùng toàn bộ dạng cổ (**3 lần**).
-- **Chữ thiết (tiếp xúc):** Dạng chuẩn xuất hiện **24 lần**, xen lẫn **1 chữ** hiếm thuộc bộ mở rộng B (mã 2D0C4) trong phần chú giải của Đệ thập ngũ đề.
-- **Tám chữ hiếm thuộc bộ mở rộng A và B:** Toàn văn sạch chỉ chứa đúng **8 mã chữ hiếm** (gồm mã 386C, 3873, 38F2, 3E03, 41FF, 248E5, 2CEFB, 2D0C4), khẳng định độ sạch cực cao của bản điện tử này so với nhiều quyển Tứ Khố toán học khác.
+- **Chữ tham và chữ liên:** *Tham* chia đều **1 lần** dạng chuẩn và **1 lần** dạng cổ; chữ *liên* dị thể bộ nhĩ (biểu thị *liên kết*) dùng **3 lần** (dạng chuẩn 0 lần), bên cạnh **1 lần** chữ *liên* bộ sước trong cụm *cửu liên chi hoàn* ở Lời tựa.
+- **Chữ thiết (tiếp xúc):** Dạng chuẩn xuất hiện **24 lần**, xen lẫn **1 chữ** hiếm thuộc **bộ mở rộng F** (mã 2D0C4) trong phần chú giải của Đệ thập ngũ đề.
+- **Tám chữ hiếm thuộc bộ mở rộng A, B và F:** Toàn văn sạch chỉ chứa đúng **8 mã chữ hiếm**, gồm **5 mã mở rộng A** (386C, 3873, 38F2, 3E03, 41FF), **1 mã mở rộng B** (248E5) và **2 mã mở rộng F** (2CEFB, 2D0C4), khẳng định độ sạch cực cao của bản điện tử này so với nhiều quyển Tứ Khố toán học khác.
 
 ---
 
@@ -99,7 +99,7 @@ Trước khi lập năm giới thuyết và mười tám đề luận chặt ch�
 
 Thống kê trên toàn văn sạch 11.074 ký tự phản ánh đúng cấu trúc toán học chặt chẽ của tác phẩm:
 
-- **Góc (giác):** **305 lần** · **Bằng nhau (đẳng):** **244 lần** · **Đường thẳng (tuyến):** **182 lần** · **Cạnh (biên):** **169 lần** (+8 dị thể) · **Chu vi (chu):** **90 lần** · **Tam giác (tam giác):** **70 lần** · **Đáy (để):** **49 lần** (+2 dị thể) · **Hình vuông (phương):** **46 lần** · **Mặt phẳng (diện):** **45 lần** · **Đường kính (kính):** **30 lần** · **Tỷ lệ:** **30 lần** · **Cạnh đều (đẳng biên):** **29 lần** · **Góc tròn / hình nón tròn (viên giác):** **23 lần** · **Thước chữ nhật / tích chữ nhật (củ):** **21 lần** · **Khối cầu (hồn viên):** **20 lần** · **Cùng chu vi (đồng chu):** **17 lần** · **Chữ nhật tích (củ nội):** **17 lần** · **Hình hợp pháp đều (hữu pháp hình):** **15 lần** · **Khối tròn đứng (lập viên):** **6 lần**.
+- **Góc (giác):** **305 lần** · **Bằng nhau (đẳng):** **244 lần** · **Đường thẳng (tuyến):** **182 lần** · **Cạnh (biên):** **169 lần** (+8 dị thể) · **Chu vi (chu):** **90 lần** · **Tam giác (tam giác):** **70 lần** · **Đáy (để):** **49 lần** (+2 dị thể) · **Hình vuông (phương):** **46 lần** · **Mặt phẳng (diện):** **45 lần** · **Đường kính (kính):** **30 lần** · **Tỷ lệ:** **30 lần** · **Cạnh đều (đẳng biên):** **29 lần** chuẩn (+1 lần dị thể bộ sước, tổng **30 lần**) · **Góc tròn / hình nón tròn (viên giác):** **23 lần** · **Thước chữ nhật / tích chữ nhật (củ):** **21 lần** · **Khối cầu (hồn viên):** **20 lần** · **Cùng chu vi (đồng chu):** **17 lần** · **Chữ nhật tích (củ nội):** **17 lần** · **Hình hợp pháp đều (hữu pháp hình):** **15 lần** · **Khối tròn đứng (lập viên):** **6 lần**.
 
 ---
 
@@ -118,7 +118,7 @@ Toàn bộ tòa nhà chứng minh mười tám đề luận của *Viên Dung Gi
 
 Đếm trực tiếp số lần viện dẫn quyển sách gốc trên toàn bộ chính văn sạch cho thấy Lý Chi Tảo đặt *Viên Dung Giảo Nghĩa* lên ba trụ cột kinh điển:
 
-- **Hình học Nguyên bản (Kỷ Hà Nguyên Bản):** Dẫn trực tiếp **quyển 1 (41 lần)**, **quyển 3 (4 lần)**, **quyển 4 (2 lần)**, **quyển 5 (8 lần)**, **quyển 6 (9 lần)** và **quyển 12 (6 lần)**! Đặc biệt lưu ý sách chỉ ghi tên đầy đủ *Kỷ Hà Nguyên Bản* đúng **1 lần** ở đầu phần dẫn nhập (quyển 1 đề 8), còn tất cả các trích dẫn sau đều rút gọn thành số quyển và số đề.
+- **Hình học Nguyên bản (Kỷ Hà Nguyên Bản):** Chuỗi con *nhất quyển* xuất hiện tổng cộng **41 lần** trong văn bản thô nhưng tách rạch ròi thành: **34 lần** dẫn *Hình học Nguyên bản* quyển 1, **1 lần** dẫn *quyển 11 đề 3* (ở Đệ thập ngũ đề), **5 lần** dẫn *Viên Thư* quyển 1, và **1 lần** ghi *Viên Dung Giảo Nghĩa nhất quyển* ngay đầu Đề yếu. Các quyển khác của *Hình học Nguyên bản* gồm **quyển 3 (4 lần)**, **quyển 4 (2 lần)**, **quyển 5 (8 lần)**, **quyển 6 (9 lần)** và **quyển 12 (6 lần)**. Đặc biệt lưu ý sách chỉ ghi tên đầy đủ *Kỷ Hà Nguyên Bản* đúng **1 lần** ở đầu phần dẫn nhập (quyển 1 đề 8), còn tất cả các trích dẫn sau đều rút gọn thành số quyển và số đề.
 - **Viên Thư (Hoặc Luận Cầu & Trụ của Archimedes qua bản dịch/bình chú Latin):** Xuất hiện **5 lần** (các đề 1, 22, 29, 31, 32 của quyển 1), là cơ sở then chốt để chuyển từ đa giác phẳng sang mặt cầu và hình nón ở đề 4 và đề 18.
 - **Chu Bể Toán Kinh:** Nhắc **1 lần** trong Đề yếu Tứ Khố (dẫn câu vòng tròn sinh từ vuông, vuông sinh từ thước củ).
 
@@ -208,10 +208,10 @@ Nắm vững mười tám đề luận này giúp giải mã mạch tư duy hìn
 
 ### Các chi tiết khảo dị quan trọng ghi nhận trực tiếp từ bản nguồn Văn Uyên Các
 
-- **Chênh lệch mốc năm Lời tựa:** Đề yếu ghi *Vạn Lịch Giáp Dần* (1614); chính văn Lời tựa ghi *Mậu Thân thập nhất nguyệt* (tháng 11 năm 1608, bản khắc của Bật công tại kinh sư), kèm ghi chú tái bản bởi Uông Mạnh Phác khi hiệu đính *Toán Chỉ*.
+- **Chênh lệch mốc năm Lời tựa:** Đề yếu ghi *Vạn Lịch Giáp Dần* (1614); chính văn Lời tựa ghi *Mậu Thân thập nhất nguyệt* (tháng 11 năm 1608, bản khắc của Tất công tại kinh sư), kèm ghi chú tái bản bởi Uông Mạnh Phác (bản khắc nhầm *phản* thay vì *hữu*) khi hiệu đính *Toán Chỉ*.
 - **Chênh lệch nhân danh thầy dạy:** Đề yếu chép *Hình Công* (có thể nhầm sang Hình Vân Lộ), chính văn Lời tựa chép rõ *Lợi Công* (Lợi Mã Đậu).
 - **Lệch số đề tham chiếu ở Đệ thập tam đề:** Chú giải cuối Đệ thập tam đề dẫn ngược về *Đệ ngũ đề* khi nhắc mệnh đề đa giác nhiều cạnh lớn hơn ít cạnh; thực tế mệnh đề đó là **Đệ lục đề**, còn Đệ ngũ đề là bổ đề tỷ lệ góc nhọn.
-- **Ký tự hình học lỗi nhỏ ở Đệ thập ngũ đề:** Chính văn dùng một mã chữ hiếm thuộc bộ mở rộng B (mã 2D0C4) thay cho chữ *thiết* (tiếp xúc), trong khi 24 chỗ khác dùng chữ *thiết* bình thường.
+- **Ký tự hình học lỗi nhỏ ở Đệ thập ngũ đề:** Chính văn dùng một mã chữ hiếm thuộc **bộ mở rộng F** (mã 2D0C4) thay cho chữ *thiết* (tiếp xúc), trong khi 24 chỗ khác dùng chữ *thiết* bình thường.
 - **Ký tự viên (tròn) gần như thuần nhất dạng cổ:** 204 chữ *viên* cổ so với 3 chữ *viên* chuẩn — dấu ấn nhà in Tứ Khố thời Càn Long khi khắc các sách thuộc tủ *Thiên văn toán pháp loại*.
 - **Tên gọi Đệ thập lục đề:** Không xuống dòng tách riêng tiêu đề như 17 đề khác mà viết nối liền ngay sau nhãn *Đệ thập lục đề*. Phải kiểm soát kỹ khi đếm tự động tránh bỏ sót.
 

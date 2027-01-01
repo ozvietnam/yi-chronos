@@ -21,7 +21,7 @@ Quan điểm chống mê tín vào ca quyết truyền miệng, kiên trì đố
 
 ## Hồ sơ khảo dị văn bản đặc biệt — Bảy chữ Huyền bị khuyết trong bản nguồn
 
-Quá trình kiểm đếm trực tiếp từng dòng văn bản Văn Uyên Các Tứ Khố Toàn Thư phát hiện một lỗi in ấn / rớt nét cực kỳ hiếm gặp tập trung tại riêng mục **Huyền mạch** (dòng 248–259 của chính văn):
+Quá trình kiểm đếm trực tiếp từng dòng văn bản thô Văn Uyên Các Tứ Khố Toàn Thư (lưu ý mọi số dòng dẫn chứng trong sách này đều tính theo tệp thô; riêng chính văn sạch sau khi bỏ dòng liên kết mở đầu sẽ lệch trừ 1 dòng) phát hiện một lỗi in ấn hay rớt nét cực kỳ hiếm gặp tập trung tại riêng mục **Huyền mạch** (dòng thô 248–259), đồng thời chính **Đề yếu** (dòng 16–18) tuy ghi đủ **27 loại mạch** nhưng khi liệt kê tên lại bỏ sót chữ *Huyền* (chỉ còn đúng **26 tên mạch**):
 
 - **Bảy chỗ mất chữ Huyền liên tiếp:** Dòng 248 tiêu đề chỉ còn chữ *Dương trung Âm* (khuyết chữ đầu tên mạch); dòng 251 khuyết trước chữ *mạch tại quái vi Chấn*; dòng 252 khuyết trước chữ *nhi nhuyễn kỳ bệnh khinh*; dòng 255 câu thơ mở đầu *Thể trạng thi* mất chữ chủ ngữ trước *mạch điều điều đoan trực trường*; dòng 257 *Tương loại thi* mất chữ đầu câu trước *lai đoan trực tự ty*; dòng 258 mất trước chữ *ngôn tượng*; và dòng 259 câu thơ mở đầu *Chủ bệnh thi* chỉ còn *ứng Đông phương Can Đởm kinh*. Toàn sách chỉ còn lại **28 lần** xuất hiện chữ *Huyền* cổ (bộ mịch bên cạnh) và **0 lần** dạng chuẩn.
 - **Lỗi chữ đơn lẻ ở Nhược mạch (dòng 304):** Câu thơ viết *Dương hãm nhân Âm* (chữ *nhân* là người — khắc nhầm từ chữ *nhập* nghĩa là đi vào âm phận).
@@ -49,14 +49,14 @@ Kiểm đếm không tính khoảng trắng cho thấy dấu ấn chính tả nh
 - **Chữ hư và chữ thực:** Hư dùng dị thể **130 lần** (chuẩn 2 lần); Thực dùng chuẩn **67 lần**.
 - **Chữ trạng (trong Thể trạng thi):** Dị thể ngắn xuất hiện **39 lần**, dạng chuẩn đúng **1 lần** (riêng tại bài *Trì mạch*).
 - **Chữ trầm, trì, sáp, tả:** Trầm dùng dạng chuẩn **140 lần** và dạng cổ *thẩm* **2 lần**; Trì chuẩn **70 lần**; Sáp dạng cổ **48 lần** (chuẩn 1 lần); Tả chia đều **2 lần** chuẩn và **2 lần** dạng mở rộng A (mã 3D7C).
-- **Các chữ thường gặp khác:** Nội 23 (chuẩn 0), Hoàng 6 (chuẩn 0), Chứng 17 (dị thể 1), Vi 71 (dị thể 1), Khẩn 55 (dị thể 1), Nhuyễn (dùng chữ cổ bộ nhi) **25 lần** (chuẩn 0), Tuyệt **21 lần** dạng cổ (chuẩn 0), Biệt **15 lần** (chuẩn 0), Thuyết **12 lần** (chuẩn 0), Cường **11 lần** (chuẩn 0), Khán **10 lần** dạng cổ (chuẩn 0), Biên **7 lần** dạng cổ (chuẩn 0), Chỉ **3 lần** dạng cổ (chuẩn 0), Khảo 4 (dị thể *khảo* cổ 2), Ôn 5 (chuẩn 0), Lương 2 (chuẩn 0), Hung 2 (dị thể 2).
+- **Các chữ thường gặp khác:** Nội 23 (chuẩn 0), Hoàng 6 (chuẩn 0), Chứng 17 (dị thể 1), Vi 71 (dị thể 1), Khẩn 55 (dị thể 1), Nhuyễn (dùng chữ cổ bộ nhi) **25 lần** (chuẩn 0), Tuyệt **21 lần** dạng cổ (chuẩn 0), Biệt **15 lần** (chuẩn 0), Thuyết **12 lần** (chuẩn 0), Cường **11 lần** (chuẩn 0), Khán **10 lần** dạng cổ (chuẩn 0), Biên **7 lần** dạng cổ (chuẩn 0), Chỉ **3 lần** dạng cổ (chuẩn 0), Khảo 4 (dị thể *khảo* cổ 2), Ôn 5 (chuẩn 0), Lương 2 (chuẩn 0), Hung **2 lần** dạng chuẩn và **2 lần** dị thể mở rộng A mã 34D9 (tổng 4 lần).
 - **Mười chín mã chữ hiếm thuộc bộ mở rộng A và B:** Toàn văn sạch ghi nhận 19 loại ký tự hiếm (tiêu biểu gồm mã 3479 xuất hiện 4 lần, 3AC1 xuất hiện 6 lần, 3E14 xuất hiện 10 lần, 20240 xuất hiện 13 lần thay chữ *hậu*, 2123D xuất hiện 3 lần thay chữ *thổ*, 260B3, 27E1B).
 
 ### Tần suất viện dẫn kinh điển và y gia
 
 - **Mạch Kinh (Vương Thúc Hòa):** **45 lần** dạng dị thể + **1 lần** dạng chuẩn = **46 lần**; **Thúc Hòa** nhắc **17 lần** (trong đó ghi đầy đủ **Vương Thúc Hòa** **4 lần**).
 - **Tố Vấn:** **17 lần** · **Trọng Cảnh:** **13 lần** · **Nạn Kinh:** **5 lần**.
-- **Đới Đồng Phụ (Đới Khởi Tông):** *Đới Đồng Phụ* **7 lần**, *Đới Khởi Tông* **2 lần** (+*Khởi Tông* đứng riêng 3 lần), *Đới Khởi Tông viết dị thể chữ Khởi* **2 lần** (+đứng riêng 2 lần).
+- **Đới Đồng Phụ (Đới Khởi Tông):** *Đới Đồng Phụ* **7 lần**; dạng viết chữ *Khởi* bộ phộc gồm **Đới Khởi Tông 2 lần** và *Khởi Tông* đứng riêng **1 lần** (tổng **3 lần**); dạng viết chữ *Khởi* bộ tẩu gồm **Đới Khởi Tông 2 lần** và **0 lần** đứng riêng (tổng **2 lần**).
 - **Cao Dương Sinh:** **4 lần** · **Lý Thời Trân:** **4 lần** · **Thôi Gia Ngạn / Thôi Tử Hư / Thôi thị:** **2 / 1 / 3 lần** · **Nguyệt Trì / Lý Ngôn Văn / Tứ Chẩn Phát Minh:** **2 / 1 / 2 lần** · **Bản Thảo Cương Mục:** **1 lần** · **Kỳ Kinh Bát Mạch:** **2 lần**.
 
 ---
@@ -75,7 +75,7 @@ Trước khi đi sâu từng nhóm mạch, cần làm rõ cấu trúc bài ca (*
 Ngay trong phần phụ lục (dòng 650–651), Lý Thời Trân giải thích rõ vì sao ông lập ra con số **27 mạch** chứ không phải **24 mạch**:
 
 - **Mạch Kinh (Vương Thúc Hòa):** Chỉ nêu **24 loại mạch**, không có hai mạch **Trường** và **Đoản**.
-- **Mạch Quyết (Cao Dương Sinh):** Cũng xếp **24 loại mạch** (bịa thêm lệ *Thất biểu, Bát lý, Cửu đạo* — mỗi thuật ngữ xuất hiện **6 lần** trong chính văn), thêm *Trường* và *Đoản* nhưng lại tự ý bỏ mất hai mạch rất trọng yếu là **Sác** và **Tán**!
+- **Mạch Quyết (Cao Dương Sinh):** Cũng xếp **24 loại mạch** (bịa thêm lệ *Thất biểu* xuất hiện **7 lần**, trong đó có 1 chỗ ghép *Thất biểu Bát lý* không kèm *Cửu đạo*, còn *Bát lý* và *Cửu đạo* mỗi cụm xuất hiện **6 lần** trong chính văn), thêm *Trường* và *Đoản* nhưng lại tự ý bỏ mất hai mạch rất trọng yếu là **Sác** và **Tán**.
 - **Tần Hồ Mạch Học (Lý Thời Trân):** Phục hồi đủ **24 mạch** của *Mạch Kinh*, bổ sung **Trường, Đoản** và thêm **Lao** (tách bạch rõ ràng *Cách* với *Lao* vốn hay bị trộn lẫn trong sách cũ), nâng tổng số chuẩn xác lên **27 mạch**.
 
 ---
@@ -190,7 +190,9 @@ Sau trọn bộ 27 mạch, sách phụ lục trọn bài ca bốn chữ **Tứ N
 - **Bản chất sinh lý của mạch:** Mở đầu bằng câu kinh điển *Mạch nãi huyết phái, khí huyết chi tiên* — mạch là đường ống của máu, phản ứng theo nhịp thở, bắt nguồn từ Thận và sinh dưỡng từ Vị khí, phối hợp cùng doanh vệ.
 - **Tứ thời bình mạch (nhịp bình thường theo bốn mùa):** Mùa Xuân ứng mạch Huyền, mùa Hạ ứng mạch Hồng, mùa Thu ứng mạch Mao (phù nhẹ), mùa Đông ứng mạch Thạch (trầm chặt), và bốn giao mùa (tứ quý) đều có vẻ hòa hoãn (*thị vị bình mạch*).
 - **Chẩn đoán phối hợp Tam bộ Cửu hậu & Nam — Nữ:** Phân rõ thốn, quan, xích cùng phép ấn nông, vừa, sâu; xét khí sắc và thể chất từng mùa, từng giới mà không rập khuôn máy móc.
-- **Chân tạng mạch (bảy dấu hiệu tuyệt mạch nguy hiểm ở cuối bài):** Khép lại bằng nhóm câu thơ cô đọng về dấu hiệu nguy kịch khi **dạ dày đã hết vị khí** (*Vị dĩ vô khí*):
+- **Chân tạng mạch (sáu dấu hiệu tuyệt mạch nguy hiểm ở cuối bài, dòng thô 587–591):** Khép lại bằng nhóm câu thơ cô đọng về dấu hiệu nguy kịch khi **dạ dày đã hết vị khí** (*Vị dĩ vô khí*):
+- **Can tuyệt:** Như vuốt lưỡi dao sắc bén gấp gáp (*tuần đao trách trách*).
+- **Tâm tuyệt:** Như hạt đậu lăn chuyển dồn dập (*chuyển đậu táo tật*).
 - **Tỳ tuyệt:** Như chim sẻ mổ hạt, như mái nhà dột, như nước chảy tuôn, như chén úp.
 - **Phế tuyệt:** Như lông tơ bay, rời rạc không gốc, lăn như hạt vừng nổi trên sóng.
 - **Thận tuyệt:** Đến như khách vắng hiếm khi ghé, tới như đá bật, đi như sợi dây sổ tung.
@@ -210,7 +212,7 @@ Phần cuối sách (dòng 593 đến dòng 724, gồm **117 dòng** không rỗ
 - **Liễu Quán (Đông Dương):** Vương Thúc Hòa sống thời Tây Tấn, lúc ấy chưa hề có thể thơ ca quyết *Mạch Quyết*; chính người thời giữa nhà Tống mới làm giả để dễ học thuộc lòng.
 - **Tạ Tấn Ông (Lư Lăng):** Đầu đời Tống Hi Ninh khi hiệu đính *Mạch Kinh* vẫn chưa hề có cuốn *Mạch Quyết*; đến Trần Khổng Thạc mới bắt đầu than phiền *Mạch Quyết* xuất hiện làm lu mờ *Mạch Kinh*. Riêng Trần Vô Trạch trong *Tam Nhân Phương* chỉ rõ tác giả ngụy thư là **Cao Dương Sinh** đời Ngũ Đại.
 - **Ngô Trừng (Thảo Lư):** Chê trách thói quen đời sau nhầm *Mạch Quyết* là *Mạch Kinh* và làm sáng tỏ nguyên lý *cả ba bộ đều thuộc Phế kinh* (căn cứ từ câu *Ngũ tạng lục phủ chi khí giai quy ư thủ thái âm* trong *Nội Kinh*).
-- **Trừ Vịnh, Đới Khởi Tông và Triệu Kế Tông:** Thảo luận phản biện kịch liệt sai lầm của thuyết *đảo ngược tạng phủ trái phải hay kích thước xích thốn giữa nam và nữ* (*nam nữ điên đảo*). Lý Thời Trân chốt lại ở đoạn cuối: **tay trái tay phải phân biệt bộ vị bắt nguồn từ Tố Vấn và Nạn Kinh, chẳng phải do Thúc Hòa bịa ra**, nhưng chính thuyết *Mệnh môn tức Thận* cũng là chỗ lầm của *Nạn Kinh* mà ông đã dành riêng hơn hai ngàn chữ biện luận trong *Mệnh Môn Khảo*.
+- **Trữ Vịnh, Đới Khởi Tông và Triệu Kế Tông:** Thảo luận phản biện kịch liệt sai lầm của thuyết *đảo ngược tạng phủ trái phải hay kích thước xích thốn giữa nam và nữ* (*nam nữ điên đảo*). Lý Thời Trân chốt lại ở đoạn cuối: **tay trái tay phải phân biệt bộ vị bắt nguồn từ Tố Vấn và Nạn Kinh, chẳng phải do Thúc Hòa bịa ra**, nhưng chính thuyết *Mệnh môn tức Thận* cũng là chỗ lầm của *Nạn Kinh* mà ông đã dành riêng hơn hai ngàn chữ biện luận trong *Mệnh Môn Khảo*.
 
 ### Giá trị thực tiễn và lằn ranh an toàn khi đọc sách cổ
 
