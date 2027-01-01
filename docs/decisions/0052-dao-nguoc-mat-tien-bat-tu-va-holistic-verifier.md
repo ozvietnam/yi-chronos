@@ -1,7 +1,7 @@
 # ADR-0052 — Đảo ngược mặt tiền Bát Tự đời thường 100% & dựng `holistic_verifier` chống Đoạn kiến
 
 - **Ngày:** 2027-01-01
-- **Trạng thái:** Đã hoàn tất & gộp `main` (`#1371`, `#1374`, `#1388`, `#1398`, `#1409` — 2027-01-01)
+- **Trạng thái:** Đã hoàn tất & gộp `main` (`#1371`, `#1374`, `#1388`, `#1398`, `#1409`, `#1461` `verifier_revision: 2` — 2027-01-01)
 - **Phạm vi:** `engine/bat_tu/holistic_verifier.py` (tất định 0-LLM, `PUBLIC-DOMAIN`) và lớp trình bày Tầng 1 của `BatTuPanel.vue` ở các đợt nối tiếp.
 
 ## Bối cảnh
