@@ -296,8 +296,8 @@ def process_q1(
                     total_cost += r["cost"]["deepseek"] + r["cost"]["minimax"]
                 logger.info(f"p{p:04d} done: {len(r.get('cach_cuc', []))} cách, {len(r.get('concepts', []))} concepts")
             except Exception as e:
-                logger.exception(f"p{p:04d} failed: {e}")
-                results[p] = {"page": p, "error": str(e)}
+                logger.warning("p%04d failed: %s", p, type(e).__name__)
+                results[p] = {"page": p, "error": type(e).__name__}
 
     duration = round(time.time() - t0, 1)
     summary = {

@@ -225,8 +225,8 @@ def process_range(start: int, end: int, workers: int = 4, force: bool = False) -
                 concepts = len(r.get("concepts", []))
                 logger.info(f"p{p:04d} done: {methods} methods, {concepts} concepts")
             except Exception as e:
-                logger.exception(f"p{p:04d} failed")
-                results[p] = {"page": p, "error": str(e)}
+                logger.warning("p%04d failed: %s", p, type(e).__name__)
+                results[p] = {"page": p, "error": type(e).__name__}
     return {
         "pages": len(results),
         "total_cost_usd": round(total_cost, 4),
