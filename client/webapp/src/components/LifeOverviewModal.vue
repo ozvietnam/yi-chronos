@@ -107,6 +107,22 @@ const hieuVach = computed(() => {
   const chang = report.value?.section_5_ha_lac?.chang;
   return Array.isArray(chang) ? chang.find((c) => c && typeof c === "object" && c.dang_di) : undefined;
 });
+const holisticV6 = computed(() => {
+  const raw = report.value?.holistic_summary;
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+  const headline = typeof raw.headline === "string" ? raw.headline.trim().replace(/\.+$/, "") : "";
+  const summaryVi = typeof raw.summary_vi === "string" ? raw.summary_vi.trim().replace(/\.+$/, "") : "";
+  const tkdxLabels = Array.isArray(raw.thien_khac_dia_xung)
+    ? raw.thien_khac_dia_xung.map((x) => (typeof x?.label === "string" ? x.label.trim() : "")).filter(Boolean)
+    : [];
+  const thvxLabels = Array.isArray(raw.tham_hop_vong_xung)
+    ? raw.tham_hop_vong_xung
+        .filter((x) => typeof x?.position === "string" && x.position.trim() && typeof x?.branch === "string" && x.branch.trim())
+        .map((x) => `${x.position.trim()} (${x.branch.trim()})`)
+    : [];
+  if (!headline && !summaryVi && !tkdxLabels.length && !thvxLabels.length) return null;
+  return { headline, summaryVi, tkdxLabels, thvxLabels };
+});
 
 function printReport() {
   window.print();
@@ -231,6 +247,13 @@ function printReport() {
               <span v-for="h in report.section_1_tu_tru.thua_hanh" :key="h" class="hanh-pill bad">{{ h }}</span>
             </p>
             <p><b>Con giáp năm sinh:</b> {{ report.section_1_tu_tru.con_giap }}</p>
+            <p v-if="holisticV6" class="lo-source" data-test="lifeoverview-holistic-v6">
+              <b>Tổng quan tổ hợp 4 trụ (chống Đoạn kiến):</b>
+              <template v-if="holisticV6.headline"> {{ holisticV6.headline }}.</template>
+              <template v-if="holisticV6.summaryVi"> {{ holisticV6.summaryVi }}.</template>
+              <template v-if="holisticV6.tkdxLabels.length"> <span data-test="lifeoverview-holistic-tkdx">Ngược cả can chi: {{ holisticV6.tkdxLabels.join(", ") }}.</span></template>
+              <template v-if="holisticV6.thvxLabels.length"> <span data-test="lifeoverview-holistic-thvx">Hợp dịu xung: {{ holisticV6.thvxLabels.join(", ") }}.</span></template>
+            </p>
           </section>
 
           <!-- SECTION 2: Nhật chủ -->

@@ -105,6 +105,13 @@ it("hiện các khối Cặp Hình Tượng Kép, Đại Vận, Hôn nhân & li�
       nap_am_plain: { plain_label: "Nội lực ẩn sâu", tuong_doi_song_hien_dai: "Quỹ dự phòng giữ kín." },
     },
   ];
+  rep.holistic_summary = {
+    verifier_revision: 6,
+    headline: "Bức tranh tổng thể: Mạch khí tương đối thông · nét nổi bật: Phân tích & Điều phối.",
+    summary_vi: "Tổ hợp có cả lực kéo ngược lẫn cặp hòa giải đi kèm.",
+    thien_khac_dia_xung: [{ positions: "Trụ năm–Trụ ngày", label: "Giáp Tý–Canh Ngọ" }],
+    tham_hop_vong_xung: [{ position: "Trụ tháng", branch: "Sửu" }],
+  };
   rep.section_7_marriage.marriage = {
     person_b: {
       name: "B",
@@ -136,6 +143,9 @@ it("hiện các khối Cặp Hình Tượng Kép, Đại Vận, Hôn nhân & li�
   await flush();
 
   expect(host.querySelector('[data-test="lifeoverview-napam-plain"]')?.textContent).toContain("Đất ven đường bền bỉ");
+  expect(host.querySelector('[data-test="lifeoverview-holistic-v6"]')?.textContent).toContain("Tổng quan tổ hợp 4 trụ");
+  expect(host.querySelector('[data-test="lifeoverview-holistic-tkdx"]')?.textContent).toContain("Ngược cả can chi: Giáp Tý–Canh Ngọ.");
+  expect(host.querySelector('[data-test="lifeoverview-holistic-thvx"]')?.textContent).toContain("Hợp dịu xung: Trụ tháng (Sửu).");
   expect(host.querySelector('[data-test="lifeoverview-dm-plain"]')?.textContent).toContain("Cầu nối sắc gọn");
   expect(host.querySelector('[data-test="lifeoverview-bridge"]')?.textContent).toContain("Lôi Thiên Đại Tráng");
   expect(host.querySelector('[data-test="lifeoverview-dungthan-plain"]')?.textContent).toContain("Hành giữ nhịp cân bằng chính");
@@ -174,6 +184,9 @@ it("tự ẩn êm các khối plain_dual khi API chưa trả khóa mới", async
 
   for (const key of [
     "lifeoverview-napam-plain",
+    "lifeoverview-holistic-v6",
+    "lifeoverview-holistic-tkdx",
+    "lifeoverview-holistic-thvx",
     "lifeoverview-dm-plain",
     "lifeoverview-bridge",
     "lifeoverview-dungthan-plain",
