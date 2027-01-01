@@ -490,7 +490,7 @@ it("PhongThuyPanel ưu tiên cung_phi.quai và chặn chữ số Lạc Thư 1..8
       metrics: { climate_score: 82.0, climate_grade: "Tốt", afternoon_heat_risk: 20.0, cool_breeze_score: 80.0 },
       ideal_summer_overhang_ratio: 0.45,
     },
-    bat_trach: { cung_phi: { quai: "6", label: "6 (Lạc Thư)" }, du_nien: { ten: "Diên Niên", goi_y: "Hợp." }, base_rate_note: "55,56%." },
+    bat_trach: { cung_phi: { quai: "6", label: "Khảm (Đông Tứ Mệnh)" }, du_nien: { ten: "Diên Niên", goi_y: "Hợp." }, base_rate_note: "55,56%." },
     phi_tinh: { van: 9, year: 2027, year_branch: "Mùi", cells: [], epistemic_note: "Ghi chú." },
   })));
   host.querySelector(".pt-btn-primary").click();

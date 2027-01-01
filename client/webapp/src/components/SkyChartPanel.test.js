@@ -42,6 +42,14 @@ describe("cungHoangDaoHinhTuong & SkyChartPanel (0054)", () => {
   it("đủ 12 cung đóng băng và tra cứu không phân biệt hoa thường", () => {
     expect(Object.keys(CUNG_HOANG_DAO_HINH_TUONG).length).toBe(12);
     expect(Object.isFrozen(CUNG_HOANG_DAO_HINH_TUONG)).toBe(true);
+    for (const [key, item] of Object.entries(CUNG_HOANG_DAO_HINH_TUONG)) {
+      expect(Object.isFrozen(item)).toBe(true);
+      expect(item.ma).toBe(key);
+      expect(typeof item.ten).toBe("string");
+      expect(typeof item.thien_nhien).toBe("string");
+      expect(typeof item.doi_song_2027).toBe("string");
+      expect(typeof item.cam_lai).toBe("string");
+    }
     expect(layHinhTuongCungHoangDao(" Aries ")?.ten).toBe("Bạch Dương");
     expect(layHinhTuongCungHoangDao("__proto__")).toBeNull();
     expect(layHinhTuongCungHoangDao("constructor")).toBeNull();
@@ -68,7 +76,11 @@ describe("cungHoangDaoHinhTuong & SkyChartPanel (0054)", () => {
     expect(host.textContent).toContain("Cung Mọc");
     expect(host.textContent).toContain("1 góc lớn");
     expect(host.textContent).not.toContain(" Sun · ");
+    expect(host.textContent).not.toContain("Moon");
+    expect(host.textContent).not.toContain("Ephemeris");
+    expect(host.textContent).not.toContain("Asc");
     expect(host.textContent).not.toContain("aspect");
+    expect(host.querySelector(".asc-label")?.textContent).toBe("Mọc");
   });
 
   it("gộp 1 thẻ khi Mặt Trời và Mặt Trăng cùng cung", async () => {

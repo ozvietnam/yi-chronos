@@ -306,7 +306,9 @@ function bodyLabel(name) {
 }
 
 function signLabel(sign) {
-  return SIGN_VI[sign] || sign;
+  if (typeof sign !== "string") return sign;
+  const key = sign.trim().toLowerCase();
+  return Object.hasOwn(SIGN_VI, key) ? SIGN_VI[key] : sign;
 }
 
 onMounted(() => {
@@ -318,7 +320,7 @@ onMounted(() => {
   <section class="panel sky-panel">
     <div class="panel-title">
       <span>Bầu trời chiêm tinh phương Tây</span>
-      <small>{{ sky?.ephemeris_source || "JPL DE421" }}</small>
+      <small>{{ sky?.ephemeris_source || "JPL DE440s" }}</small>
     </div>
 
     <div class="sky-toolbar">

@@ -148,6 +148,15 @@ def luc_hao_base_tu_que(binary: str) -> int:
     return upper * 100 + lower
 
 
+def _pack_dieu_van(sos: list, tra_dieu_van, prefer_tujie: bool = False) -> list:
+    out = []
+    for s in sos:
+        v = tra_dieu_van(s, prefer_tujie=prefer_tujie) if prefer_tujie else tra_dieu_van(s)
+        v = v or {}
+        out.append({"so": s, "dieu_van": v.get("zh"), "vi": v.get("vi")})
+    return out
+
+
 def luc_hao_can_chi_thu_so(birth_dt: str, gender: str = "nam",
                            timezone: str = "Asia/Ho_Chi_Minh") -> dict:
     """先后天卦六爻干支和数法 #9 — 先天卦 纳甲太玄和 → base → +96×4 ∪ −96×4 = 8 条文."""
@@ -159,8 +168,7 @@ def luc_hao_can_chi_thu_so(birth_dt: str, gender: str = "nam",
     base = luc_hao_base_tu_que(binary)
     sos = _pm96(base, True) + _pm96(base, False)
     return {"tien_thien_que": tt.get("name_vi"), "base": base,
-            "dieu_van": [{"so": s, "dieu_van": (tra_dieu_van(s, prefer_tujie=True) or {}).get("zh"),
-                          "vi": (tra_dieu_van(s, prefer_tujie=True) or {}).get("vi")} for s in sos],
+            "dieu_van": _pack_dieu_van(sos, tra_dieu_van, prefer_tujie=True),
             "_phap": "Phép Lục hào can chi hòa số — quẻ Tiên thiên nạp giáp theo Thái Huyền → số gốc → ±96×4."}
 
 
@@ -191,14 +199,10 @@ def tien_hau_thien_thu_so(birth_dt: str, gender: str = "nam",
     tt_base = _co_so_hu(tt_bin, TT_SO)              # 先天基数 (先天数)
     ht_base = _co_so_hu(ht_bin, HAU_THIEN_SO)       # 后天基数 (后天数)
 
-    def pack(sos):
-        return [{"so": s, "dieu_van": (tra_dieu_van(s, prefer_tujie=True) or {}).get("zh"),
-                 "vi": (tra_dieu_van(s, prefer_tujie=True) or {}).get("vi")} for s in sos]
-
     return {"tien_thien_que": tt.get("name_vi"), "hau_thien_que": ht.get("name_vi"),
             "tien_thien_base": tt_base, "hau_thien_base": ht_base,
-            "dieu_van_tien_thien": pack(_pm48(tt_base)),
-            "dieu_van_hau_thien": pack(_pm48(ht_base)),
+            "dieu_van_tien_thien": _pack_dieu_van(_pm48(tt_base), tra_dieu_van, prefer_tujie=True),
+            "dieu_van_hau_thien": _pack_dieu_van(_pm48(ht_base), tra_dieu_van, prefer_tujie=True),
             "_phap": "Phép Tiên hậu thiên quái thủ số — quẻ Tiên/Hậu thiên kèm quẻ hỗ → 2 số gốc → ±48×{2,4,8,16}."}
 
 
@@ -211,8 +215,7 @@ def nhat_chu_hoa_que(birth_dt: str, timezone: str = "Asia/Ho_Chi_Minh") -> dict:
     q = gia_tac_mot_que(d["stem"], d["branch"])
     sos = _pm96(q["so"], True) + _pm96(q["so"], False)         # +96×4 ∪ −96×4
     return {"que": q["que"], "base": q["so"],
-            "dieu_van": [{"so": s, "dieu_van": (tra_dieu_van(s) or {}).get("zh"),
-                          "vi": (tra_dieu_van(s) or {}).get("vi")} for s in sos],
+            "dieu_van": _pack_dieu_van(sos, tra_dieu_van),
             "_phap": "Phép Nhật chủ hóa quái thủ số — từ trụ ngày lập quẻ Bát quái gia tắc → ±96×4 (8 điều văn)."}
 
 
@@ -243,13 +246,10 @@ def truoc_sau_que(birth_dt: str, timezone: str = "Asia/Ho_Chi_Minh") -> dict:
     (yc, yz), (mc, mz), (dc, dz), (hc, hz) = tx("year"), tx("month"), tx("day"), tx("hour")
     s = truoc_sau_que_tu_taixuan(yc, yz, mc, mz, dc, dz, hc, hz)
 
-    def pack(sos):
-        return [{"so": x, "dieu_van": (tra_dieu_van(x, prefer_tujie=True) or {}).get("zh"),
-                 "vi": (tra_dieu_van(x, prefer_tujie=True) or {}).get("vi")} for x in sos]
-
     return {"truoc_que": s["truoc_que"], "sau_que": s["sau_que"],
             "truoc_base": s["truoc_base"], "sau_base": s["sau_base"],
-            "dieu_van_truoc": pack(s["truoc_sos"]), "dieu_van_sau": pack(s["sau_sos"]),
+            "dieu_van_truoc": _pack_dieu_van(s["truoc_sos"], tra_dieu_van, prefer_tujie=True),
+            "dieu_van_sau": _pack_dieu_van(s["sau_sos"], tra_dieu_van, prefer_tujie=True),
             "_phap": "Phép Tiền hậu quái thủ số — năm·tháng lập Tiền quái (+96×4), ngày·giờ lập Hậu quái (−96×4)."}
 
 
