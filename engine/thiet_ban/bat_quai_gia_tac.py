@@ -88,18 +88,11 @@ def tien_hau_thien_gia_tac(birth_dt: str, gender: str = "nam",
     tt_q = _tac_que(tt["upper_trigram"], tt["lower_trigram"])
     ht_q = _tac_que(ht["upper_trigram"], ht["lower_trigram"])
 
-    def pack(sos):
-        out = []
-        for s in sos:
-            v = tra_dieu_van(s, prefer_tujie=True) or {}
-            out.append({"so": s, "dieu_van": v.get("zh"), "vi": v.get("vi")})
-        return out
-
     return {
         "tien_thien_que": tt.get("name_vi"), "hau_thien_que": ht.get("name_vi"),
         "tien_thien_base": tt_q["so"], "hau_thien_base": ht_q["so"],
-        "dieu_van_tien_thien": pack(_pm96(tt_q["so"], True)),    # +96×4
-        "dieu_van_hau_thien": pack(_pm96(ht_q["so"], False)),    # −96×4
+        "dieu_van_tien_thien": _pack_dieu_van(_pm96(tt_q["so"], True), tra_dieu_van, prefer_tujie=True),    # +96×4
+        "dieu_van_hau_thien": _pack_dieu_van(_pm96(ht_q["so"], False), tra_dieu_van, prefer_tujie=True),    # −96×4
         "_phap": "Phép Tiên hậu thiên quái · Bát quái gia tắc — quẻ Tiên/Hậu thiên (Hà Lạc chân số) "
                  "chuyển sang Bát quái gia tắc rồi dịch ±96×4. Quẻ lấy từ phép Hà Lạc.",
     }

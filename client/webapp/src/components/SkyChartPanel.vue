@@ -311,6 +311,12 @@ function signLabel(sign) {
   return Object.hasOwn(SIGN_VI, key) ? SIGN_VI[key] : sign;
 }
 
+function signGlyph(sign) {
+  if (typeof sign !== "string") return "";
+  const key = sign.trim().toLowerCase();
+  return Object.hasOwn(SIGN_GLYPH, key) ? SIGN_GLYPH[key] : "";
+}
+
 onMounted(() => {
   loadSky();
 });
@@ -456,11 +462,11 @@ onMounted(() => {
           <div class="sky-summary">
             <div class="summary-cell">
               <span>Mặt Trời</span>
-              <strong>{{ signLabel(sky.sun_sign) }} {{ SIGN_GLYPH[sky.sun_sign] }}</strong>
+              <strong>{{ signLabel(sky.sun_sign) }} {{ signGlyph(sky.sun_sign) }}</strong>
             </div>
             <div class="summary-cell">
               <span>Mặt Trăng</span>
-              <strong>{{ signLabel(sky.moon_sign) }} {{ SIGN_GLYPH[sky.moon_sign] }}</strong>
+              <strong>{{ signLabel(sky.moon_sign) }} {{ signGlyph(sky.moon_sign) }}</strong>
             </div>
             <div class="summary-cell">
               <span>Nguyên tố trội</span>
@@ -476,7 +482,7 @@ onMounted(() => {
             <div class="planet-row" v-for="b in sky.bodies" :key="b.name">
               <span class="body-glyph">{{ BODY_GLYPH[b.name] }}</span>
               <strong>{{ bodyLabel(b.name) }}</strong>
-              <em>{{ SIGN_GLYPH[b.sign] }} {{ signLabel(b.sign) }}</em>
+              <em>{{ signGlyph(b.sign) }} {{ signLabel(b.sign) }}</em>
               <b>{{ fmtDeg(b.sign_degree) }}°</b>
               <small v-if="b.is_retrograde || b.dignity">
                 {{ b.is_retrograde ? "℞" : "" }}

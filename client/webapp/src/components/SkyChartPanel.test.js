@@ -46,6 +46,7 @@ describe("cungHoangDaoHinhTuong & SkyChartPanel (0054)", () => {
       expect(Object.isFrozen(item)).toBe(true);
       expect(item.ma).toBe(key);
       expect(typeof item.ten).toBe("string");
+      expect(typeof item.nguyen_to).toBe("string");
       expect(typeof item.thien_nhien).toBe("string");
       expect(typeof item.doi_song_2027).toBe("string");
       expect(typeof item.cam_lai).toBe("string");
@@ -109,5 +110,27 @@ describe("cungHoangDaoHinhTuong & SkyChartPanel (0054)", () => {
     await nextTick();
 
     expect(host.querySelector('[data-test="sky-dual-imagery"]')).toBeNull();
+  });
+
+  it("rơi về nhãn dự phòng JPL DE440s và chuẩn hóa hoa thường/khoảng trắng cho signLabel/signGlyph", async () => {
+    const { ephemeris_source: _omit, ...withoutSource } = BASE_SKY;
+    getSkyNow.mockResolvedValueOnce({
+      ...withoutSource,
+      sun_sign: " Capricorn ",
+      moon_sign: "__proto__",
+    });
+    const host = document.createElement("div");
+    document.body.appendChild(host);
+    const app = createApp({ render: () => h(SkyChartPanel) });
+    app.mount(host);
+    mounted.push({ app, host });
+    await flushPromises();
+    await nextTick();
+
+    expect(host.querySelector(".panel-title small")?.textContent).toBe("JPL DE440s");
+    expect(host.querySelector(".sky-summary strong")?.textContent?.trim()).toBe("Ma Kết ♑");
+    expect(host.textContent).toContain("Mặt Trời Ma Kết · Mặt Trăng __proto__");
+    expect(host.textContent).not.toContain("[native code]");
+    expect(host.textContent).not.toContain("function");
   });
 });

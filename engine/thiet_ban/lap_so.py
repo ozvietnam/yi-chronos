@@ -42,10 +42,35 @@ def _tables() -> dict:
 _CORPUS_DB = ("thiet-ban-than-so", "thiet-ban-than-so-tujie")
 _CORPUS_TUJIE = ("thiet-ban-than-so-tujie", "thiet-ban-than-so")
 _ZH_PUNCT_RE = re.compile(r"[\s，。、；：！？,.;:!?\-—()（）「」『』·]+")
+_DIGITS_RE = re.compile(r"\d+")
 
 
 def _norm_zh_match(text: str | None) -> str:
     return _ZH_PUNCT_RE.sub("", unicodedata.normalize("NFC", text or ""))
+
+
+def _age_digits(text: str | None) -> str:
+    return "".join(_DIGITS_RE.findall(text or ""))
+
+
+def _can_borrow_vi(
+    primary_zh: str,
+    primary_age: str | None,
+    alt_zh: str,
+    alt_vi: str | None,
+    alt_age: str | None,
+) -> bool:
+    if not (isinstance(alt_vi, str) and alt_vi.strip()):
+        return False
+    norm_primary = _norm_zh_match(primary_zh)
+    if not norm_primary or _norm_zh_match(alt_zh) != norm_primary:
+        return False
+    p_digits = _age_digits(primary_age)
+    a_digits = _age_digits(alt_age)
+    # Tránh rò bản dịch gắn sẵn con số tuổi/số hiệu lệch (vd #2916, #5540).
+    if p_digits and a_digits and p_digits != a_digits and _DIGITS_RE.search(alt_vi):
+        return False
+    return True
 
 
 def tra_dieu_van(seq_no: int, prefer_tujie: bool = False) -> dict | None:
@@ -55,7 +80,8 @@ def tra_dieu_van(seq_no: int, prefer_tujie: bool = False) -> dict | None:
     prefer_tujie=True (phép 图解: 卦中/八卦滚) → 图解 trước, DB fallback.
     Số nào bản đứng trước để trống (zh rỗng) thì lấy bản sau, `nguon` nói rõ là bản nào.
     Nếu bản đứng trước có `zh` nhưng thiếu `vi`, chỉ mượn `vi` của bản kia khi nguyên văn
-    `zh` sau chuẩn hóa dấu câu/khoảng trắng khớp tuyệt đối (giữ nghiêm Iron Rule #3).
+    `zh` sau chuẩn hóa dấu câu/khoảng trắng khớp tuyệt đối và không lệch số tuổi gắn sẵn
+    trong bản dịch (giữ nghiêm Iron Rule #3).
     Trả thêm `nguon` + `do_tin` (seq_confidence) + `age_marks`."""
     if not _DB_PATH.exists():
         return None
@@ -70,17 +96,15 @@ def tra_dieu_van(seq_no: int, prefer_tujie: bool = False) -> dict | None:
             if row:
                 vi = row[3]
                 if not (isinstance(vi, str) and vi.strip()):
-                    norm_primary = _norm_zh_match(row[2])
-                    if norm_primary:
-                        other = corpora[1 - idx]
-                        alt = c.execute(
-                            "SELECT zh, vi FROM tabular_verses "
-                            "WHERE book_corpus_id=? AND seq_no=? "
-                            "AND vi IS NOT NULL AND trim(vi) <> '' LIMIT 1",
-                            (other, seq_no),
-                        ).fetchone()
-                        if alt and _norm_zh_match(alt[0]) == norm_primary:
-                            vi = alt[1]
+                    other = corpora[1 - idx]
+                    alt = c.execute(
+                        "SELECT zh, vi, age_marks_raw FROM tabular_verses "
+                        "WHERE book_corpus_id=? AND seq_no=? "
+                        "AND vi IS NOT NULL AND trim(vi) <> '' LIMIT 1",
+                        (other, seq_no),
+                    ).fetchone()
+                    if alt and _can_borrow_vi(row[2], row[5], alt[0], alt[1], alt[2]):
+                        vi = alt[1]
                 return {"so": row[1], "volume": row[0], "zh": row[2], "vi": vi,
                         "nguon": "图解" if corpus.endswith("tujie") else "DB-邵乙",
                         "do_tin": row[4], "age_marks": row[5]}
