@@ -799,6 +799,17 @@ const BRIDGES = [
     westView: "Rèn thói quen tư duy tổng thể, điềm tĩnh và công bằng; tránh tin đồn thổi để giữ tâm sáng nhẹ.",
     action: "Hôm nay ngồi ngay ngắn, thả lỏng vai khi nói chuyện và chọn cách hiểu thiện lành nhất cho một người đang ít cười.",
   },
+  {
+    id: "thien-van-goethe",
+    short: "Hiện tại & Lắng nghe",
+    eastSource: "Trang Tử · Thiên Vận",
+    eastQuote: "“Bắt chước một nét nhăn mặt bên ngoài chẳng làm đẹp thêm; ánh nhìn bình tĩnh lan tỏa sự êm dịu, và thời gian chẳng dừng lại.”",
+    eastView: "Hãy cho bản thân không gian sống thoáng như cá giữa sông hồ, biết đủ trước tiếng khen và sống tỉnh táo với nhịp đổi thay.",
+    westSource: "Goethe & Eckermann (1883)",
+    westQuote: "“Hãy giữ chặt hiện tại: mỗi khoảnh khắc đều mang giá trị vô hạn; biết giới hạn điều có thể hiểu và lắng nghe trong điềm tĩnh.”",
+    westView: "Kiên trì rèn giũa lặng lẽ, gắn bó với thiên nhiên sáng lành và giữ khả năng tự chủ trước cảm xúc nhất thời.",
+    action: "Hôm nay thả lỏng nét mặt tự nhiên, nghe trọn một câu chuyện không ngắt lời và làm một việc nhỏ thật trọn vẹn ở hiện tại.",
+  },
 ];
 
 const selectedId = ref("fold");

@@ -1,0 +1,21 @@
+{
+  "book_id": "nhan-tuong-goethe-1883-pd",
+  "title_vi": "Goethe & Eckermann · Đối Thoại (1883)",
+  "title_orig": "Conversations of Goethe with Eckermann and Soret (1883)",
+  "author": "Goethe & Eckermann (Oxenford dịch, 1883 · Song ngữ Anh–Việt)",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "en",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-goethe-1883-v1.0.pdf",
+  "sources_http_200": [
+    "https://archive.org/details/conversationsofg00goetrich"
+  ],
+  "monograph_count": 6,
+  "total_pages": 8,
+  "pdf_pages": 8,
+  "pdf_bytes": 273540,
+  "chars": 6293
+}
