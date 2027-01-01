@@ -662,6 +662,10 @@ def evaluate_global_combos(pillars: dict[str, Any]) -> dict[str, Any]:
         summary_vi = "Tổ hợp có nhịp tự lặp chi — nên chừa khoảng thở để tránh tự gây áp lực."
     elif luc_hai:
         summary_vi = "Tổ hợp khá cân bằng, chỉ có vài cặp vênh nhịp nhẹ — chú ý diễn đạt rõ ý khi trao đổi."
+    elif thien_can_xung:
+        summary_vi = "Tổ hợp có cặp thiên can ngược hướng rõ — nên chốt thứ tự ưu tiên trước khi tách việc."
+    elif luc_pha:
+        summary_vi = "Tổ hợp khá cân bằng, chỉ có cặp dễ đứt quãng nhịp nhỏ — chia mốc rõ giúp giữ mạch đều."
     else:
         summary_vi = "Tổ hợp 4 trụ phân bố khá êm, không dồn cực về một phía hay xung gắt liền kề."
 
