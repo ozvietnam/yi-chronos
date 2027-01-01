@@ -1,0 +1,23 @@
+{
+  "book_id": "dong-y-thuong-han-thiet-giam-truong-dang-pd",
+  "title_vi": "Thương Hàn Thiệt Giám (Tứ Khố Toàn Thư — 1 Quyển · Chẩn Đoán Rêu Lưỡi)",
+  "author_vi": "Trương Đăng (đời Thanh, tự Đản Tiên, con trai Trương Lộ)",
+  "era_vi": "Nhà Thanh (Đề yếu tháng 4/1781)",
+  "school": "dong_y_van_khi",
+  "subject_id": "kinh_dich",
+  "source_edition": "Khâm Định Tứ Khố Toàn Thư (Văn Uyên Các), Tử bộ 5, Y gia loại, ấn bản 0783 (trang ảnh 706–737), trọn 1 quyển",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm chứng từ Thương Hàn Thiệt Giám của Trương Đăng (Văn Uyên Các Tứ Khố Toàn Thư, ấn bản 0783, 1 tệp nguồn sau cắt thật dòng bản quyền cuối trang gồm 172 dòng / 2.353 ký tự / 1.725 chữ Hán, chứa 23 dòng liên kết ảnh djvu thay cho 120 đồ hình lưỡi gốc; bỏ thêm liên kết ảnh và dòng đầu còn 1.644 ký tự / 94 dòng có chữ / 1.533 chữ Hán thuộc bộ CJK chuẩn và mở rộng A–G): đủ 9 bài Tổng luận (Bạch, Hoàng, Hắc, Khôi, Hồng, Tử, Mi tương sắc, Lam và Nhâm thần thương hàn), phát hiện Đề yếu 4/1781 viết bát chủng nhưng liệt kê sót màu Hoàng, kèm lịch sử thiệt chẩn (36 → 137 → 120 đồ hình), 3 mã chữ hiếm bộ mở rộng A (1), B (1), D (1) và cảnh báo an toàn y khoa hiện đại. Kệ kinh_dich / trường phái dong_y_van_khi.",
+  "bytes_utf8": 20617
+}

@@ -1,0 +1,23 @@
+{
+  "book_id": "kinh-dich-tan-ho-mach-hoc-ly-thoi-tran-pd",
+  "title_vi": "Tần Hồ Mạch Học (Tứ Khố Toàn Thư — 1 Quyển)",
+  "author_vi": "Lý Thời Trân (biểu tự Đông Bích, hiệu Tần Hồ, đời Minh; theo Tứ Chẩn Phát Minh của Lý Ngôn Văn)",
+  "era_vi": "Nhà Minh (Lời tựa thượng nguyên năm Gia Tĩnh Giáp Tý 1564; Đề yếu 3/1779)",
+  "school": "dong_y_van_khi",
+  "subject_id": "kinh_dich",
+  "source_edition": "Khâm Định Tứ Khố Toàn Thư (Văn Uyên Các), Tử bộ 5, Y gia loại, trọn 1 quyển trên 1 trang nguồn",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Tần Hồ Mạch Học (Văn Uyên Các Tứ Khố Toàn Thư, Tử bộ 5 Y gia loại, 1 trang nguồn duy nhất; thô 13.748 ký tự / 727 dòng / 11.986 chữ Hán; chính văn sạch sau loại dòng liên kết mở đầu, ký tự khoảng trắng không độ rộng và 3 dòng bản quyền là 13.566 ký tự / 723 dòng / 11.938 chữ Hán thuộc bộ CJK chuẩn và mở rộng A–G): 27 mạch đầy đủ (27 bài Thể trạng, 26 tiêu đề Tương loại gồm 6 gộp / 12 rời / 8 tham chiếu chéo và duy nhất Động mạch khuyết Tương loại, 27 bài Chủ bệnh), 165 dòng Tứ Ngôn Cử Yếu, 117 dòng Mạch Quyết Khảo Chứng. Ghi nhận trung thực 7 chữ Huyền khuyết nét (dòng 248–259), lỗi nhân/nhập ở Nhược mạch (dòng 304) và dị thể áp đảo (mạch 461/5, quan 68/1, âm 136/0). Kho PD kinh_dich / dong_y_van_khi.",
+  "bytes_utf8": 33909
+}

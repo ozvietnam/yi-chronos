@@ -1,0 +1,23 @@
+{
+  "book_id": "lich-nong-chinh-toan-thu-tu-quang-khai-pd",
+  "title_vi": "Nông Chính Toàn Thư (Tứ Khố Toàn Thư — 60 Quyển)",
+  "author_vi": "Từ Quang Khải (hiệu Huyền Hỗ tiên sinh, đời Minh)",
+  "era_vi": "Cuối nhà Minh (thế kỷ 17; Đề yếu 3/1781)",
+  "school": "lich_phong_thuy",
+  "subject_id": "lich_phong_thuy",
+  "source_edition": "Khâm Định Tứ Khố Toàn Thư (Văn Uyên Các), Tử bộ 4, Nông gia loại, 61 tệp",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Nông Chính Toàn Thư (Văn Uyên Các Tứ Khố Toàn Thư, 61 tệp, 396.664 chữ Hán thuộc dải chuẩn / 19.428 dòng sạch): 12 bộ môn, 309 lượt Huyền Hỗ, 18 quyển Hoang chính, đính chính Thái Tây thủy pháp thực tế chỉ ở Q.19–20 (không phải 6 quyển như Đề yếu d.205), Tề Dân Yếu Thuật 134, Vương Trinh 79, mộc miên 59, Nông Tang Tập Yếu 26, khoai lang 14 (9 cam thử + 5 dị tự phiên thử). Kho PD lich_phong_thuy / lich_phong_thuy.",
+  "bytes_utf8": 20556
+}

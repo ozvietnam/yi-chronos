@@ -1,0 +1,23 @@
+{
+  "book_id": "ha-lac-dich-vi-can-nguyen-tu-che-ky-pd",
+  "title_vi": "Dịch Vĩ Càn Nguyên Tự Chế Ký (Tứ Khố Toàn Thư — 1 Quyển)",
+  "author_vi": "Trịnh Khang Thành chú (đời Hán; phục dựng từ Vĩnh Lạc Đại Điển)",
+  "era_vi": "Lưỡng Hán (xuất bản trong Tứ Khố Toàn Thư, Kinh bộ 1 Dịch loại phụ lục)",
+  "school": "ha_lac",
+  "subject_id": "ha_lac_hoang_cuc",
+  "source_edition": "Khâm Định Tứ Khố Toàn Thư (Văn Uyên Các), Kinh bộ 1, Dịch loại phụ lục, trọn 1 quyển trên 1 trang nguồn",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có khảo chứng từ Dịch Vĩ Càn Nguyên Tự Chế Ký (Văn Uyên Các Tứ Khố Toàn Thư, 1 trang nguồn duy nhất; thô 3.323 ký tự / 142 dòng / 2.929 chữ Hán; chính văn sạch dòng 2–138 sau loại dòng liên kết, ký tự khoảng trắng không độ rộng và bản quyền còn 3.207 ký tự / 137 dòng / 2.882 chữ Hán thuộc bộ CJK chuẩn và mở rộng A–G): trọn bảng 24 hào Tứ Chính (Khảm — Chấn — Ly — Đoài) phối đúng 24/24 tiết khí và 8/8 luồng gió Bát phong; ghi nhận 3 lớp văn bản trộn lẫn (Thị Loại Mưu d.14, Lạc Thư Vĩ d.115, Khôn Linh Đồ d.122), chữ hào = 0, Trịnh Khang Thành 2, 5 mã chữ hiếm bộ mở rộng A (3), B (1), D (1). Kho PD ha_lac_hoang_cuc.",
+  "bytes_utf8": 21484
+}

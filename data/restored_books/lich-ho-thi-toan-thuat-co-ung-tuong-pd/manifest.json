@@ -1,0 +1,23 @@
+{
+  "book_id": "lich-ho-thi-toan-thuat-co-ung-tuong-pd",
+  "title_vi": "Hồ Thỉ Toán Thuật (Tứ Khố Toàn Thư — 1 Quyển · Toán Học Cung Tròn)",
+  "author_vi": "Cố Ứng Tường (đời Minh; theo Hồ Thỉ Luận của Đường Thuận Chi và Quách Thủ Kính)",
+  "era_vi": "Nhà Minh (Gia Tĩnh Nhâm Tý 1552)",
+  "school": "lich_phong_thuy",
+  "subject_id": "lich_phong_thuy",
+  "source_edition": "Khâm Định Tứ Khố Toàn Thư (Văn Uyên Các), Tử bộ 6, Thiên văn toán pháp loại 2 (Toán thư), trọn 1 quyển trên 1 trang nguồn",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm chứng lượng giác từ Hồ Thỉ Toán Thuật (Văn Uyên Các Tứ Khố Toàn Thư, 1 trang nguồn duy nhất; thô 16.802 ký tự / 1.920 dòng / 14.217 chữ Hán; chính văn sạch sau loại ký tự khoảng trắng không độ rộng và bản quyền còn 16.597 ký tự / 1.917 dòng nếu tính dòng trống thứ 1917, hoặc 16.596 ký tự / 1.916 dòng nếu bỏ dòng trống, đúng 14.181 chữ Hán thuộc bộ CJK chuẩn và mở rộng A–G): lời tựa 1552, Hồ Thỉ Luận Thuyết của Đường Thuận Chi, ma trận 14 bài toán cung — mũi tên — diện tích — chu vi còn lại (phương trình bậc bốn), 7 bài toán tròn cùng 3 tỷ lệ số Pi (Cổ thuật 3, Huy thuật 157/50, Mật thuật 22/7). Phát hiện lỗi rớt toàn bộ mặt chữ huyền (dây cung) trên tệp nguồn (0/0/0 ở dòng thô 90, 92, 223, 495, 718, 828); Quách Thủ Kính 2 nối dòng / 1 dòng đơn; chỉ 3 mã chữ hiếm bộ mở rộng A (2), B (1). Kho PD lich_phong_thuy.",
+  "bytes_utf8": 23550
+}

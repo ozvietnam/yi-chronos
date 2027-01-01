@@ -1,0 +1,23 @@
+{
+  "book_id": "kinh-dich-y-quan-trieu-hien-kha-pd",
+  "title_vi": "Y Quán — Triệu Hiến Khả (6 Quyển, 39 Chuyên Luận)",
+  "author_vi": "Triệu Hiến Khả (biểu tự Dưỡng Quỳ, hiệu Y Vô Tướng, đời Minh)",
+  "era_vi": "Nhà Minh (cuối thế kỷ 16 — đầu thế kỷ 17, 1573–1644)",
+  "school": "dong_y_van_khi",
+  "subject_id": "kinh_dich",
+  "source_edition": "Y Quán bản phổ thông số hóa công cộng (chữ giản — phồn xen kẽ), 6 tệp",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Y Quán (6 tệp số hóa công cộng, 65.034 chữ Hán thuộc dải chuẩn / 587 dòng sạch gồm 38 dòng mục lục (64.892/549 bỏ mục lục; 65.048/593 lọc cơ bản): trục Thận 370, Uất 124, Âm hư 82, Tỳ vị 69, Tương hỏa 56, Bát vị hoàn 54 (bỏ mục lục 53), Thủy hỏa 51, Bổ trung ích khí 46, Mệnh môn 44, Lục vị hoàn 21, Đông Viên 55, Trọng Cảnh 48, Đan Khê/Chấn Hanh/Ngạn Tu 35. Kho PD kinh_dich / dong_y_van_khi.",
+  "bytes_utf8": 20753
+}

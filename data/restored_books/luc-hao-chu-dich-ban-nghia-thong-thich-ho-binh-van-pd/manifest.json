@@ -1,0 +1,23 @@
+{
+  "book_id": "luc-hao-chu-dich-ban-nghia-thong-thich-ho-binh-van-pd",
+  "title_vi": "Chu Dịch Bản Nghĩa Thông Thích (Tứ Khố Toàn Thư — 12 Quyển)",
+  "author_vi": "Hồ Bính Văn (biểu tự Trọng Hổ, hiệu Vân Phong, người Vụ Nguyên, đời Nguyên)",
+  "era_vi": "Nhà Nguyên (thế kỷ 13–14; Đề yếu 9/1781)",
+  "school": "luc_hao",
+  "subject_id": "mai_hoa_luc_hao",
+  "source_edition": "Khâm Định Tứ Khố Toàn Thư (Văn Uyên Các), Kinh bộ 1, Dịch loại, quyển 0024, 15 tệp",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Chu Dịch Bản Nghĩa Thông Thích (Văn Uyên Các Tứ Khố Toàn Thư quyển 0024, 15 tệp, 142.284 chữ Hán thuộc bộ CJK chuẩn và mở rộng A–G / 8.391 dòng 12 quyển sau tách 12/12 chân trang; 142.382/8.403 trước tách; trọn 15 tệp 142.804/8.443): giữ cổ bản Kinh 2 Truyện 10, đủ 64/64 quẻ theo lời quẻ và nhãn bát quái (chỉ rõ 4 lỗi gõ ký hiệu quẻ Q.2 d.1328/1421/1849/2327 và lỗi tiêu đề Q.10 d.5), Thông viết 775, Bản nghĩa 256, Tượng 1.183, Chiêm 626, Cát 856, Hung 435, Vô cữu 361, Bốc phệ 20, Hà Đồ 11 (dị thể), Lạc Thư 3. Kho PD mai_hoa_luc_hao / luc_hao.",
+  "bytes_utf8": 31050
+}

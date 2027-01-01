@@ -1,0 +1,23 @@
+{
+  "book_id": "kinh-dich-ban-thao-cuong-muc-ly-thoi-tran-pd",
+  "title_vi": "Bản Thảo Cương Mục (Tứ Khố Toàn Thư — 52 Quyển)",
+  "author_vi": "Lý Thời Trân (biểu tự Đông Bích, người Kỳ Châu, đời Minh)",
+  "era_vi": "Nhà Minh (thế kỷ 16; Đề yếu 6/1778)",
+  "school": "dong_y_van_khi",
+  "subject_id": "kinh_dich",
+  "source_edition": "Khâm Định Tứ Khố Toàn Thư (Văn Uyên Các), Tử bộ 5, Y gia loại, 104 tệp",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Bản Thảo Cương Mục (Văn Uyên Các Tứ Khố Toàn Thư, 104 tệp gồm 4 tiền văn, 9 Đồ quyển và 91 tệp phủ trọn 52 quyển, 1.433.993 chữ Hán thuộc dải chuẩn / 91.405 dòng sạch): 16 bộ 62 loại, ghi nhận chênh lệch 1.882 (Tổng mục — Đề yếu) đối chiếu 1.892 (phép cộng Nguyên tự), Thời Trân viết 3.738, chủ trị 2.988, khí vị 2.204, phụ phương 1.408, tập giải 1.391, thích danh 1.323, Thiên kim 1.083 (đã gộp cặp liền & lọc tên cây), phát minh 961, Đồ kinh 574, Trửu hậu 688 (gồm dị tự chữ Hậu). Kho PD kinh_dich / dong_y_van_khi.",
+  "bytes_utf8": 21161
+}

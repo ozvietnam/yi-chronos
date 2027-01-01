@@ -1,0 +1,23 @@
+{
+  "book_id": "dong-y-danh-y-biet-luc-dao-hoang-canh-pd",
+  "title_vi": "Danh Y Biệt Lục (3 Quyển · Thượng — Trung — Hạ Phẩm · 802 Vị Thuốc)",
+  "author_vi": "Đào Hoằng Cảnh (đời Nam Bắc Triều — Lương)",
+  "era_vi": "Nam Bắc Triều — Lương (thế kỷ V–VI)",
+  "school": "dong_y_van_khi",
+  "subject_id": "kinh_dich",
+  "source_edition": "Văn bản nguồn mở 4 tệp (trang mục lục gốc + Q.1 Thượng phẩm + Q.2 Trung phẩm + Q.3 Hạ phẩm)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm đếm định lượng từ Danh Y Biệt Lục của Đào Hoằng Cảnh (4 tệp nguồn sạch sau loại ghi chú bản quyền: 57.327 ký tự / 3.224 dòng / 40.619 chữ Hán thuộc bộ CJK chuẩn và mở rộng A–G, 0 mã chữ hiếm): đúng 802 mục thuốc (Thượng phẩm 230, Trung phẩm 270, Hạ phẩm 302) và 356 lần dẫn nguyên văn Thần Nông Bản Kinh; thống kê rõ đường cong độc tính tăng mạnh từ Thượng (174 vô độc / 6 hữu độc / 0 có đại độc) xuống Hạ phẩm (141 vô độc / 73 hữu độc / 11 vị ghi trực tiếp có đại độc), cùng ngũ vị tứ khí (cam 298, khổ 268, tân 206, hàm 108, toan 100, hàn 613, nhiệt 481 với đại nhiệt 34 tính cả phồn giản, ôn 300, bình 265), đạo địa Giao Chỉ (Hậu phác) và cảnh báo an toàn y khoa hiện đại. Kệ kinh_dich / trường phái dong_y_van_khi.",
+  "bytes_utf8": 22151
+}

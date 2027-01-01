@@ -1,0 +1,23 @@
+{
+  "book_id": "lich-cau-co-dan-mong-tran-hua-pd",
+  "title_vi": "Câu Cổ Dẫn Mông (Tứ Khố Toàn Thư — 5 Quyển · Toán Học Câu Cổ & Bát Tuyến)",
+  "author_vi": "Trần Hứa (đời Thanh, tự Ngôn Dương, người Hải Ninh)",
+  "era_vi": "Nhà Thanh (Khang Hy 61 Nhâm Dần 1722; Đề yếu 12/1781)",
+  "school": "lich_phong_thuy",
+  "subject_id": "lich_phong_thuy",
+  "source_edition": "Khâm Định Tứ Khố Toàn Thư (Văn Uyên Các), Tử bộ 6, Thiên văn toán pháp loại 2 (Toán thư), ấn bản 0802, trọn 8 tệp nguồn",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm chứng toán học từ Câu Cổ Dẫn Mông của Trần Hứa (Văn Uyên Các Tứ Khố Toàn Thư, ấn bản 0802, 8 tệp nguồn sau cắt thật dòng bản quyền cuối trang: 34.614 ký tự / 2.691 dòng / 29.582 chữ Hán thuộc bộ CJK chuẩn và mở rộng A–G): tổng hợp 5 trường phái toán Trung–Tây (Đồng Văn Toán Chỉ, Mai Văn Đỉnh, Trình Đại Vị, Đường Thuận Chi, Lý Chi Tảo), đủ 5 quyển (Bút toán/Trù toán, Khai phương, Câu cổ, Tam giác Bát tuyến R=100.000, và Quyển 5 bảng góc phụ nhau kèm 7 liên kết ảnh), kiểm chứng 4 phản biện định lý của Đề yếu 12/1781 trên tam giác 3-4-5; rớt chữ huyền phồn thể (0/1), 11 mã chữ hiếm bộ mở rộng A (7), B (2), C (1), E (1). Kho PD lich_phong_thuy.",
+  "bytes_utf8": 20818
+}

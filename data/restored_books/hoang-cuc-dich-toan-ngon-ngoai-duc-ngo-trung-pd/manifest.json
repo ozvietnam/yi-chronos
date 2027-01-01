@@ -1,0 +1,23 @@
+{
+  "book_id": "hoang-cuc-dich-toan-ngon-ngoai-duc-ngo-trung-pd",
+  "title_vi": "Dịch Toản Ngôn Ngoại Dực (Tứ Khố Toàn Thư — 8 Quyển, gốc 12 Thiên)",
+  "author_vi": "Ngô Trừng (1249–1333, tự Ấu Thanh, hiệu Thảo Lư, đời Nguyên)",
+  "era_vi": "Đời Nguyên (1249–1333; Đề yếu 09/1781)",
+  "school": "hoang_cuc",
+  "subject_id": "ha_lac_hoang_cuc",
+  "source_edition": "Khâm Định Tứ Khố Toàn Thư (Văn Uyên Các), Kinh bộ 1, Dịch loại, 10 tệp",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Dịch Toản Ngôn Ngoại Dực (Văn Uyên Các Tứ Khố Toàn Thư, phục hồi từ Vĩnh Lạc Đại Điển, Đề yếu 09/1781, 10 tệp, tổng 47.986 chữ Hán thuộc dải chuẩn kể cả chữ Hán mở rộng / 3.025 dòng sạch): Quái thống, Quái đối, Quái chủ, từ điển Tượng lệ Q.2–4, Chiêm lệ Q.5, Từ lệ Q.6, Thệ nghi 18 biến Q.7 và Hoàng Cực Kinh Thế Q.8. Kho PD ha_lac_hoang_cuc / hoang_cuc.",
+  "bytes_utf8": 21518
+}

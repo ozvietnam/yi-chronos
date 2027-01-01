@@ -1,0 +1,23 @@
+{
+  "book_id": "ha-lac-dich-vi-bien-chung-bi-pd",
+  "title_vi": "Dịch Vĩ Biện Chung Bị (Tứ Khố Toàn Thư — 1 Quyển · Quyển 4 Dịch Vĩ)",
+  "author_vi": "Trịnh Khang Thành chú (đời Hán; phục dựng từ Vĩnh Lạc Đại Điển)",
+  "era_vi": "Lưỡng Hán (xuất bản trong Tứ Khố Toàn Thư, Kinh bộ 1 Dịch loại phụ lục)",
+  "school": "ha_lac",
+  "subject_id": "ha_lac_hoang_cuc",
+  "source_edition": "Khâm Định Tứ Khố Toàn Thư (Văn Uyên Các), Kinh bộ 1, Dịch loại phụ lục, trọn 1 quyển trên 1 trang nguồn",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có khảo chứng từ Dịch Vĩ Biện Chung Bị (Văn Uyên Các Tứ Khố Toàn Thư, 1 trang nguồn sau cắt thật dòng bản quyền: 1.315 ký tự / 67 dòng / 1.155 chữ Hán thuộc bộ CJK chuẩn và mở rộng A–G): quyển thứ 4 trong 7 quyển Dịch Vĩ chú bởi Trịnh Khang Thành (hoàn thiện bộ ba Q.4–Q.5–Q.6 cùng Thị Loại Mưu Đợt 126 và Càn Nguyên Tự Chế Ký Đợt 124), giữ trọn chu kỳ 76 năm Bộ (27.759 ngày = 940 tháng) và 1.520 năm Kỷ (phát hiện rớt chữ ngũ), mảnh trích Sử Ký Chính Nghĩa quẻ Đại Súc (Khổng Tử — Thương Cù, dấu vết kỵ húy Cảnh/Bính đời Đường), câu niên đại hậu nhân thêm năm 136 CN (409.389 năm), 1 ô vuông và 5 mã chữ hiếm bộ mở rộng A (3), B (1), F (1). Kho PD ha_lac_hoang_cuc.",
+  "bytes_utf8": 20517
+}

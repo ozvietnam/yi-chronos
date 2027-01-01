@@ -1,0 +1,23 @@
+{
+  "book_id": "ha-lac-ngu-che-so-ly-tinh-uan-pd",
+  "title_vi": "Ngự Chế Số Lý Tinh Uẩn (Tứ Khố Toàn Thư — 48 Tệp Hiện Có)",
+  "author_vi": "Khâm định thời Khang Hy (chủ biên theo chiếu năm 1713)",
+  "era_vi": "Nhà Thanh (Khang Hy thứ 52, 1713; Đề yếu 9/1781)",
+  "school": "ha_lac_hoang_cuc",
+  "subject_id": "ha_lac_hoang_cuc",
+  "source_edition": "Khâm Định Tứ Khố Toàn Thư (Văn Uyên Các), Tử bộ 6, Thiên văn toán pháp loại, 48 tệp",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Ngự Chế Số Lý Tinh Uẩn (Văn Uyên Các Tứ Khố Toàn Thư, 48 tệp hiện có gồm Đề yếu, đủ 5 quyển Thượng biên, đủ 40 quyển Hạ biên và 2/8 quyển Biểu, 631.373 chữ Hán thuộc dải chuẩn / 43.965 dòng sạch): phát hiện lỗi đảo số Pi trong Đề yếu d.21 (3,14159625) đối chiếu trị số chuẩn 3,14159265 trong Hạ biên Q.15/Q.20 và Biểu; tỷ lệ 1.931, câu cổ 1.413, kỷ hà 992, khai phương 401, cải cách phương trình 4 dạng Q.10. Kho PD ha_lac_hoang_cuc / ha_lac_hoang_cuc.",
+  "bytes_utf8": 20745
+}

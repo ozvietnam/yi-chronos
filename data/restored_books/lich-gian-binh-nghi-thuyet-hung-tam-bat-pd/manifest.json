@@ -1,0 +1,23 @@
+{
+  "book_id": "lich-gian-binh-nghi-thuyet-hung-tam-bat-pd",
+  "title_vi": "Giản Bình Nghi Thuyết (Tứ Khố Toàn Thư — 1 Quyển · Đĩa Thiên Văn Hai Tầng)",
+  "author_vi": "Hùng Tam Bạt (đời Minh; kèm Lời tựa năm 1611 của Từ Quang Khải)",
+  "era_vi": "Nhà Minh (năm Vạn Lịch Tân Hợi 1611; Đề yếu ghép chung 10/1781)",
+  "school": "lich_phong_thuy",
+  "subject_id": "lich_phong_thuy",
+  "source_edition": "Khâm Định Tứ Khố Toàn Thư (Văn Uyên Các), Tử bộ 6, Thiên văn toán pháp loại 1 (Thôi bộ), trọn 1 quyển trên 1 trang nguồn",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm chứng thiên văn cầu từ Giản Bình Nghi Thuyết (Văn Uyên Các Tứ Khố Toàn Thư, 1 trang nguồn duy nhất; thô 9.446 ký tự / 596 dòng / 8.725 chữ Hán; chính văn sạch 9.297 ký tự / 592 dòng / 8.689 chữ Hán thuộc bộ CJK chuẩn và mở rộng A–G, tách chân trang 4 chữ còn 8.685): Lời tựa thu 1611 của Từ Quang Khải, Danh số thập nhị tắc (d.56–117), 13 phép đo và luận thuyết (đo vĩ độ, phê phán sai số Đại Thống lịch theo vĩ độ, vùng cực ngày đêm 96 khắc, nắng tường bắc mùa hè, bốn kiểu bóng nắng địa lý với Quảng Châu Phủ 23 độ Bắc tách riêng khỏi Cao Châu Phủ 22 độ Bắc 54/42 khắc); kiểm chứng khớp góc mọc lặn 31 độ tại Bắc Kinh và 13,5 giờ nắng tại 22 độ Bắc; 8 mã chữ hiếm bộ mở rộng A (5), B (3). Kho PD lich_phong_thuy.",
+  "bytes_utf8": 21398
+}

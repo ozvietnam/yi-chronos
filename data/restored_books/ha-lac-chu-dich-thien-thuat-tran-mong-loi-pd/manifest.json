@@ -1,0 +1,23 @@
+{
+  "book_id": "ha-lac-chu-dich-thien-thuat-tran-mong-loi-pd",
+  "title_vi": "Chu Dịch Thiển Thuật (Tứ Khố Toàn Thư — 8 Quyển & 30 Đồ Thuyết)",
+  "author_vi": "Trần Mộng Lôi (biểu tự Tỉnh Trai, người Mân Huyện, đời Thanh)",
+  "era_vi": "Nhà Thanh (1694; Đề yếu 9/1781)",
+  "school": "ha_lac_hoang_cuc",
+  "subject_id": "ha_lac_hoang_cuc",
+  "source_edition": "Khâm Định Tứ Khố Toàn Thư (Văn Uyên Các), Kinh bộ 1, Dịch loại, 11 tệp",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Chu Dịch Thiển Thuật (Văn Uyên Các Tứ Khố Toàn Thư, 11 tệp, 177.795 chữ Hán thuộc dải chuẩn / 10.298 dòng sạch): trọn 64 quẻ (Q.1–Q.6), Thập dực (Q.7–Q.8) và 30 đồ thuyết Dương Đạo Thanh (tệp Đồ 9.102/471); tách 8/8 chân trang quyển (còn 167.476/9.752 chính văn), Âm dương 175, Bản nghĩa/Chu tử 150, Bát quái 66, Trình truyện 48, Nhân sự 40, Đại toàn 32, Lai chú 30, Vương chú 14, Tô Thức 13, Quái biến 10, Thác tổng 7. Kho PD ha_lac_hoang_cuc / ha_lac_hoang_cuc.",
+  "bytes_utf8": 21143
+}

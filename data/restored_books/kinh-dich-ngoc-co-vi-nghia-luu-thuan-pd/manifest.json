@@ -1,0 +1,23 @@
+{
+  "book_id": "kinh-dich-ngoc-co-vi-nghia-luu-thuan-pd",
+  "title_vi": "Ngọc Cơ Vi Nghĩa (Tứ Khố Toàn Thư — 50 Quyển)",
+  "author_vi": "Từ Dụng Thành & Lưu Thuần (đời Minh)",
+  "era_vi": "Đầu nhà Minh (thế kỷ 14–15; Đề yếu 10/1781)",
+  "school": "dong_y_van_khi",
+  "subject_id": "kinh_dich",
+  "source_edition": "Khâm Định Tứ Khố Toàn Thư (Văn Uyên Các), Tử bộ 5, Y gia loại, 52 tệp",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Ngọc Cơ Vi Nghĩa (Văn Uyên Các Tứ Khố Toàn Thư, 52 tệp, 267.521 chữ Hán thuộc dải chuẩn / 18.008 dòng sạch): 17 môn gốc Từ Dụng Thành + 33 môn bổ sung Lưu Thuần = 50 môn, 136 lượt Cẩn án, đính chính Dương Sĩ Kỳ gộp nhầm phả hệ Đông Viên — Đan Khê, Trọng Cảnh 212, Đông Viên 182 (đã chống đếm lặp), Cục phương 171, Đan Khê 137, Tử Hòa 81, Hà Gian 68 (đã chống đếm lặp). Kho PD kinh_dich / dong_y_van_khi.",
+  "bytes_utf8": 21159
+}

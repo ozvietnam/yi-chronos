@@ -1,0 +1,23 @@
+{
+  "book_id": "kinh-dich-chung-tri-chuan-thang-vuong-khang-duong-pd",
+  "title_vi": "Chứng Trị Chuẩn Thằng (Tứ Khố Toàn Thư — 120 Quyển)",
+  "author_vi": "Vương Khẳng Đường (biểu tự Vũ Thái, hiệu Niệm Tây cư sĩ, đời Minh)",
+  "era_vi": "Nhà Minh (1597–1607; Đề yếu 9/1781)",
+  "school": "dong_y_van_khi",
+  "subject_id": "kinh_dich",
+  "source_edition": "Khâm Định Tứ Khố Toàn Thư (Văn Uyên Các), Tử bộ 5, Y gia loại, 122 tệp",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Chứng Trị Chuẩn Thằng (Văn Uyên Các Tứ Khố Toàn Thư, 122 tệp, 1.953.324 chữ Hán thuộc dải chuẩn / 146.191 dòng sạch — lớn nhất kệ Đông y): 6 tiểu bộ Tạp chứng (18), Loại phương (20), Thương hàn (15), Nữ khoa (17), Ấu khoa (29, phát hiện Q.81 khắc nhầm nhãn Ngoại khoa), Dương y (21); tách 120/120 tên quyển cuối tệp, Nội kinh 711 (Tố vấn/Linh khu 311, dị tự Nội kinh 405 gốc), Trọng Cảnh 675, Đông Viên 508, Đan Khê 407, Thiên kim/Tôn Chân Nhân 309, Tiền Ất 276, Hải Tạng 196, Tiết Lập Trai 82, Cảnh Nhạc 0. Kho PD kinh_dich / dong_y_van_khi.",
+  "bytes_utf8": 21500
+}

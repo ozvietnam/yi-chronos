@@ -1,0 +1,23 @@
+{
+  "book_id": "lich-ngu-kinh-toan-thuat-chan-loan-pd",
+  "title_vi": "Ngũ Kinh Toán Thuật (Tứ Khố Toàn Thư — 2 Quyển · Toán Kinh Thập Thư)",
+  "author_vi": "Chân Loan (Bắc Chu) và Lý Thuần Phong chú (đời Đường)",
+  "era_vi": "Bắc Chu / Đường (Đề yếu tháng 9/1780)",
+  "school": "lich_phong_thuy",
+  "subject_id": "lich_phong_thuy",
+  "source_edition": "Khâm Định Tứ Khố Toàn Thư (Văn Uyên Các), Tử bộ 6, Thiên văn toán pháp loại 2 (Toán thư), ấn bản 0797, trọn 4 tệp nguồn",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm chứng toán học từ Ngũ Kinh Toán Thuật (Văn Uyên Các Tứ Khố Toàn Thư, ấn bản 0797, 4 tệp nguồn gồm 19.395 chữ Hán thuộc bộ CJK chuẩn và mở rộng A–G / 2.236 dòng; 2 quyển chính văn sau tách 2/2 chân trang đạt 18.056/2.002): đủ phép 19 năm 7 nhuận, Chu Dịch sách số pháp (11.520 sách), đo lường 5 kinh, Hoàng chung luật quản, và chuỗi kiểm toán lịch nhuận Xuân Thu Tả Truyện (Hi Công, Văn Công, Tương Công tái thất nhuận, Giáng Huyện 445 Giáp Tý, Ai Công tháng 12 hữu chung); Chân Loan 23 (21 viết liền nối dòng / 20 dòng đơn + 2 nhan đề toàn giác; Chân Loan án 19 nối dòng / 18 dòng đơn), Lý Thuần Phong 5 nối dòng / 4 dòng đơn (riêng Thuần Phong 38, cụm Thần Thuần Phong đẳng cẩn án 29), Nhuận 113, chỉ 4 mã chữ hiếm bộ mở rộng A. Kho PD lich_phong_thuy.",
+  "bytes_utf8": 26019
+}

@@ -1,0 +1,23 @@
+{
+  "book_id": "kinh-dich-cham-cuu-tu-sinh-kinh-vuong-chap-trung-pd",
+  "title_vi": "Châm Cứu Tư Sinh Kinh (Tứ Khố Toàn Thư — 7 Quyển)",
+  "author_vi": "Vương Chấp Trung (tự Thúc Quyền, người Đông Gia, đời Nam Tống)",
+  "era_vi": "Nam Tống (Gia Định 1220; Thiệu Định 1231; Đề yếu 10/1781)",
+  "school": "dong_y_van_khi",
+  "subject_id": "kinh_dich",
+  "source_edition": "Khâm Định Tứ Khố Toàn Thư (Văn Uyên Các), Tử bộ 5, Y gia loại, 11 tệp",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Châm Cứu Tư Sinh Kinh (Văn Uyên Các Tứ Khố Toàn Thư, Đề yếu 10/1781, tựa 1220 và 1231, 11 tệp, tổng 108.955 chữ Hán thuộc dải chuẩn kể cả chữ Hán mở rộng / 5.868 dòng sạch): 360 huyệt vị theo cấu trúc kinh vĩ tương tư hai chiều, Châm cứu tu dược Q.2, phá án biểu ghép nhầm từ Hòa Tễ Cục Phương. Kho PD dong_y_van_khi / kinh_dich.",
+  "bytes_utf8": 20699
+}

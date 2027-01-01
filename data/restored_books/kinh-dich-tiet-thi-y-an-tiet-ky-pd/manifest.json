@@ -1,0 +1,23 @@
+{
+  "book_id": "kinh-dich-tiet-thi-y-an-tiet-ky-pd",
+  "title_vi": "Tiết Thị Y Án (Tứ Khố Toàn Thư — 77 Quyển, 16 Bộ Sách)",
+  "author_vi": "Tiết Kỷ (biểu tự Tân Phủ, hiệu Lập Trai, đời Minh)",
+  "era_vi": "Nhà Minh (thế kỷ 16; Đề yếu 3/1779)",
+  "school": "dong_y_van_khi",
+  "subject_id": "kinh_dich",
+  "source_edition": "Khâm Định Tứ Khố Toàn Thư (Văn Uyên Các), Tử bộ 5, Y gia loại, 78 tệp",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Tiết Thị Y Án (Văn Uyên Các Tứ Khố Toàn Thư, 78 tệp, 817.558 chữ Hán thuộc dải chuẩn / 50.211 dòng sạch): 16 bộ sách (9 tự soạn 19 quyển + 7 hiệu đính 58 quyển = 77 quyển trọn), tách 77/77 tên quyển cuối tệp, Bổ trung ích khí thang 1.317, Lục vị hoàn 969 (gồm 411 dạng đầy đủ), Tiêu dao tán 801, Quy tỳ thang 524, Bát vị hoàn 468 (gồm 32 dạng đầy đủ), Tỳ vị 1.389, Khí huyết 911, Đông Viên 230, Đan Khê 132, Tiền Ất 90, Trọng Cảnh 49. Kho PD kinh_dich / dong_y_van_khi.",
+  "bytes_utf8": 22056
+}

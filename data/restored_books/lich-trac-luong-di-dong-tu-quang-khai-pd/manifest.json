@@ -1,0 +1,23 @@
+{
+  "book_id": "lich-trac-luong-di-dong-tu-quang-khai-pd",
+  "title_vi": "Trắc Lượng Dị Đồng (Tứ Khố Toàn Thư — 1 Quyển · Đối Chiếu Cửu Chương & Euclid)",
+  "author_vi": "Từ Quang Khải (đời Minh)",
+  "era_vi": "Nhà Minh (đầu thế kỷ XVII)",
+  "school": "lich_phong_thuy",
+  "subject_id": "lich_phong_thuy",
+  "source_edition": "Khâm Định Tứ Khố Toàn Thư (Văn Uyên Các), Tử bộ 6, Thiên văn toán pháp loại 2 (Toán thư), trọn 1 quyển trên 1 trang nguồn",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm chứng toán học từ Trắc Lượng Dị Đồng của Từ Quang Khải (Văn Uyên Các Tứ Khố Toàn Thư, 1 trang nguồn sau cắt thật ghi chú bản quyền: 1.763 ký tự / 148 dòng / 1.581 chữ Hán thuộc bộ CJK chuẩn và mở rộng A–G, 0 mã chữ hiếm): đủ 6 bài toán đo đạc kinh điển đối chiếu song song Cửu Chương Toán Thuật với Kỷ Hà Nguyên Bản (Euclid: Lục quyển 4, Nhất quyển 34, Lục quyển 32) kèm Bổ luận tính xa trọng biểu; phát hiện lỗi sao chép 2.200 thay vì 2.300 ở Bài 3 (đáp số vẫn đúng 5 trượng 7 thước 5 thốn). Kho PD lich_phong_thuy.",
+  "bytes_utf8": 20467
+}
