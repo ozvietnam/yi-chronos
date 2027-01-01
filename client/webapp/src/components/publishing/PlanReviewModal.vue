@@ -243,7 +243,7 @@ onMounted(loadPlan);
             <pre class="md-preview md-collapsed">{{ plan.translation_plan_markdown }}</pre>
           </section>
 
-          <p v-if="error" class="error-msg">⚠ {{ error }}</p>
+          <p v-if="error" class="error-msg" role="alert">⚠ {{ error }}</p>
         </template>
       </div>
 

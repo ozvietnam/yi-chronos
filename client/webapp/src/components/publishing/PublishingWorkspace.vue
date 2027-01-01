@@ -599,7 +599,7 @@ onMounted(async () => {
           · {{ autoTranslateResult.elapsed_seconds?.toFixed(1) }}s
         </span>
         <span v-if="loading" class="pw-loading">Đang tải...</span>
-        <span v-if="error" class="pw-error">{{ error }}</span>
+        <span v-if="error" class="pw-error" role="alert">{{ error }}</span>
         <div class="pw-view-toggle">
           <button :class="{ active: viewMode === 'five-layer' }" @click="viewMode = 'five-layer'"
                   title="Đọc sách 5 lớp đối chiếu nguyên bản">📖 Đọc 5 lớp</button>
