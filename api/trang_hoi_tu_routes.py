@@ -315,7 +315,7 @@ def post_trang_hoi_tu(
             try:
                 saved = _list_saved(uid, limit=20, person_key=req.person_key)
             except Exception as exc:
-                logger.warning("Không nạp được Dấu Ấn Ứng Nghiệm cho caller=%s: %s", uid, exc)
+                logger.warning("Không nạp được Dấu Ấn Ứng Nghiệm cho caller=%s: %s", uid, type(exc).__name__)
                 saved = []
 
     if authed_uid:
