@@ -1,0 +1,25 @@
+{
+  "book_id": "kinh-dich-thich-danh-luu-hy-tu-kho-pd",
+  "title_vi": "Thích Danh Toàn Biên (Khâm Định Tứ Khố · Đông Hán Lưu Hy · 8 Quyển 27 Thiên)",
+  "title_orig": "Thich Danh Toan Bien (Kham Dinh Tu Kho · Dong Han Luu Hy · 8 Quyen 27 Thien)",
+  "author": "Lưu Hy (Đông Hán)",
+  "author_vi": "Lưu Hy (Thành Quốc · Bắc Hải · Đông Hán)",
+  "era_vi": "Đông Hán – Thanh (Càn Long 46 · 1781 · Khâm Định Tứ Khố Toàn Thư)",
+  "school": "chu_dich",
+  "subject_id": "kinh_dich",
+  "source_edition": "Thích Danh 8 Quyển 27 Thiên (Khâm Định Tứ Khố Toàn Thư · Kinh Bộ Tiểu Học Loại · 10 Tệp Gồm Đề Yếu & Tự Gốc Lưu Hy)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Thích Danh trên Khâm Định Tứ Khố Toàn Thư (10 tệp gồm Đề Yếu Càn Long 46, Tự gốc Lưu Hy và 8 quyển chính văn 27 thiên): đạt 1.217 dòng sạch, 25.399 ký tự thô / 25.007 bỏ thẻ / 22.491 không khoảng trắng, 22.443 chữ Hán (22.297 thông dụng, 91 A, 52 B, 3 F), 32 lượt 12 ký hiệu bản khắc, 16 ô vuông và 0 ký tự vùng riêng. Bao quát phương pháp Đồng Thanh Tương Hài, phương ngôn Dự – Tư đối Thanh – Từ, chứng minh đủ 27 thiên đúng Tự gốc Lưu Hy, cổ âm Xa = Cư của Vi Chiêu, Thư Khế Đệ 19 Bút Nghiên Mực Giấy và Thích Thuyền. Tủ sách Kinh Dịch & Thanh Huấn Tiểu Học.",
+  "bytes_utf8": 16903
+}

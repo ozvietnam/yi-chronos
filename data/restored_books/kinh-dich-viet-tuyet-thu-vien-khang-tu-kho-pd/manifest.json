@@ -1,0 +1,25 @@
+{
+  "book_id": "kinh-dich-viet-tuyet-thu-vien-khang-tu-kho-pd",
+  "title_vi": "Việt Tuyệt Thư Toàn Biên (Khâm Định Tứ Khố · Viên Khang & Ngô Bình · 15 Quyển)",
+  "title_orig": "Viet Tuyet Thu Toan Bien (Kham Dinh Tu Kho · Vien Khang & Ngo Binh · 15 Quyen)",
+  "author": "Viên Khang soạn; Ngô Bình định",
+  "author_vi": "Viên Khang (Đông Hán Cối Kê · soạn) · Ngô Bình (Ngô Quân Cao · hiệu định)",
+  "era_vi": "Đông Hán (Kiến Vũ thứ 28 · 52 CN) – Nguyên (Đại Đức Bính Ngọ 1306) – Thanh (Càn Long 46 · 1781 · Khâm Định Tứ Khố Toàn Thư)",
+  "school": "chu_dich",
+  "subject_id": "kinh_dich",
+  "source_edition": "Việt Tuyệt Thư 15 Quyển (Khâm Định Tứ Khố Toàn Thư · Sử Bộ Tải Ký Loại · 17 Tệp Gồm Đề Yếu & Ngoại Truyện Bản Sự)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Việt Tuyệt Thư trên Khâm Định Tứ Khố Toàn Thư (17 tệp gồm Đề Yếu Càn Long 46, 15 quyển chính và Ngoại Truyện Bản Sự): đạt 1.716 dòng sạch, 34.158 ký tự thô / 33.926 bỏ thẻ / 32.134 không khoảng trắng, 32.073 chữ Hán (31.963 thông dụng, 69 A, 25 B, 16 D), 13 lượt 6 ký hiệu bản khắc, 1 ô vuông (003 dòng 109) và 0 ký tự vùng riêng. Bao quát Giải mã câu đố tác giả Q.15, Thuyết Trì Doanh, Kế Nghê Nội Kinh chu kỳ Thái Âm 12 năm và giá thóc 30–80, Chiêm Mộng Công Tôn Thánh, Giám định Ngũ Kiếm – 4 kỷ binh khí, Cửu Thuật Phá Ngô – Vọng Khí 12 Phân Dã và Chẩm Trung Thiên Chi Tam Biểu. Tủ sách Kinh Dịch & Sử Học Kinh Điển.",
+  "bytes_utf8": 24086
+}

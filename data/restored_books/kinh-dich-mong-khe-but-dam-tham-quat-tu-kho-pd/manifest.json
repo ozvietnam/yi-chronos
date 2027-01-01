@@ -1,0 +1,25 @@
+{
+  "book_id": "kinh-dich-mong-khe-but-dam-tham-quat-tu-kho-pd",
+  "title_vi": "Mộng Khê Bút Đàm Toàn Biên (Khâm Định Tứ Khố · Bắc Tống Thẩm Quát · 26 Quyển Kèm Bổ Bút Đàm)",
+  "title_orig": "Mong Khe But Dam Toan Bien (Kham Dinh Tu Kho · Bac Tong Tham Quat · 26 Quyen Kem Bo But Dam)",
+  "author": "Thẩm Quát",
+  "author_vi": "Thẩm Quát (Tồn Trung · Bắc Tống)",
+  "era_vi": "Bắc Tống (Gia Hựu – Hy Ninh – Nguyên Hựu) – Thanh (Càn Long 46 · 1781 · Khâm Định Tứ Khố Toàn Thư)",
+  "school": "chu_dich",
+  "subject_id": "kinh_dich",
+  "source_edition": "Mộng Khê Bút Đàm 26 Quyển Kèm Bổ Bút Đàm & Tự (Khâm Định Tứ Khố Toàn Thư · Tử Bộ Tạp Gia Loại · 30 Tệp)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Mộng Khê Bút Đàm trên Khâm Định Tứ Khố Toàn Thư (30 tệp gồm Đề Yếu Càn Long 46, Tự Ngôn Thẩm Quát, 26 quyển chính văn 17 Môn cùng Bổ Bút Đàm Thượng – Hạ): đạt 5.458 dòng sạch, 110.350 ký tự thô / 109.572 bỏ thẻ / 103.861 không khoảng trắng, 103.229 chữ Hán (102.902 thông dụng, 196 A, 121 B, 6 C, 1 E, 2 F, 1 Tương thích), 46 lượt 13 ký hiệu bản khắc, 20 ô vuông và 0 ký tự vùng riêng. Bao quát Hoạt Bản Tất Thăng, Kim Chỉ Nam Thiên Đông, Thạch Du Phu Diên, Hỗn Nghi Hoàng Đạo, Thập Nhị Khí Lịch, Khích Tích Thuật, Nạp Giáp Nạp Âm Quá Thiếp Chu Dịch và Dược Nghị. Tủ sách Kinh Dịch & Khoa Học Cổ Điển.",
+  "bytes_utf8": 19666
+}

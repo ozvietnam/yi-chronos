@@ -1,0 +1,25 @@
+{
+  "book_id": "kinh-dich-phong-tuc-thong-nghia-ung-thieu-tu-kho-pd",
+  "title_vi": "Phong Tục Thông Nghĩa Toàn Biên (Khâm Định Tứ Khố · Đông Hán Ưng Thiệu · 10 Quyển)",
+  "title_orig": "Phong Tuc Thong Nghia Toan Bien (Kham Dinh Tu Kho · Dong Han Ung Thieu · 10 Quyen)",
+  "author": "Ưng Thiệu",
+  "author_vi": "Ưng Thiệu (Trọng Viễn · Đông Hán)",
+  "era_vi": "Đông Hán (Kiến An) – Thanh (Khâm Định Tứ Khố Toàn Thư)",
+  "school": "chu_dich",
+  "subject_id": "kinh_dich",
+  "source_edition": "Phong Tục Thông Nghĩa 10 Quyển (Khâm Định Tứ Khố Toàn Thư · Tử Bộ Tạp Gia Loại · 10 Tệp Trọn Bộ)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Phong Tục Thông Nghĩa trên Khâm Định Tứ Khố Toàn Thư (10 tệp từ Hoàng Bá Đệ 1 tới Sơn Trạch Đệ 10): đạt 326 dòng sạch, 35.263 ký tự thô / 35.078 bỏ thẻ / 34.652 không khoảng trắng, 34.643 chữ Hán (34.492 thông dụng, 108 A, 41 B, 1 D, 1 Tương thích), 13 lượt 8 ký hiệu bản khắc, 1 chỉ thị ghép tự nguyên bản, 0 ô vuông và 0 ký tự vùng riêng. Bao quát Tam Hoàng Ngũ Đế, Chính Thất Quỳ Nhất Túc Tam Thỉ, Thập Nhị Luật, Tôn Khanh Thập Ngũ Du Học, Tự Điển Chống Dâm Tự, Quái Thần và Sơn Trạch Thông Khí. Tủ sách Kinh Dịch & Khảo Biện Thời Hán.",
+  "bytes_utf8": 16680
+}

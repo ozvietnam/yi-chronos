@@ -1,0 +1,25 @@
+{
+  "book_id": "kinh-dich-ngo-viet-xuan-thu-trieu-diep-tu-kho-pd",
+  "title_vi": "Ngô Việt Xuân Thu Toàn Biên (Khâm Định Tứ Khố · Đông Hán Triệu Diệp · Từ Thiên Hựu Chú · 6 Quyển 10 Thiên)",
+  "title_orig": "Ngo Viet Xuan Thu Toan Bien (Kham Dinh Tu Kho · Dong Han Trieu Diep · Tu Thien Huu Chu · 6 Quyen 10 Thien)",
+  "author": "Triệu Diệp (Đông Hán); Từ Thiên Hựu (Nguyên) chú",
+  "author_vi": "Triệu Diệp (Sơn Âm · Đông Hán) soạn · Từ Thiên Hựu (Nguyên · Đại Đức 10 Bính Ngọ 1306) âm chú",
+  "era_vi": "Đông Hán – Nguyên (Đại Đức 10 Bính Ngọ · 1306) – Thanh (Càn Long 46 · 1781 · Khâm Định Tứ Khố Toàn Thư)",
+  "school": "chu_dich",
+  "subject_id": "kinh_dich",
+  "source_edition": "Ngô Việt Xuân Thu 6 Quyển 10 Thiên (Khâm Định Tứ Khố Toàn Thư · Sử Bộ Tải Ký Loại · Bản Đại Đức Bính Ngọ 7 Tệp)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Ngô Việt Xuân Thu trên Khâm Định Tứ Khố Toàn Thư (7 tệp gồm Đề Yếu Càn Long 46 và 6 quyển đủ 10 thiên Ngô Nội Truyện 1–5 cùng Việt Ngoại Truyện 6–10 bản Từ Thiên Hựu năm 1306): đạt 2.231 dòng sạch, 55.529 ký tự thô / 54.977 bỏ thẻ / 52.686 không khoảng trắng, 51.226 chữ Hán (50.955 thông dụng, 182 A, 71 B, 1 C, 15 D, 1 F, 1 Tương thích), 37 lượt 13 ký hiệu bản khắc, 8 ô vuông và 0 ký tự vùng riêng. Bao quát Liên Sơn Dịch, Phong thủy thành Cô Tô Ngũ Tử Tư, Chuyên Chư Ngư Trường Kiếm, Can Tương Mạc Tà, Hoàng Tước Đường Lang, Lục Nhâm Phạm Lãi Mậu Dần, Lục Giáp Cô Hư Pháp, Việt Nữ Kiếm Âm Dương và Văn Chủng Âm Lục Dương Tam. Tủ sách Kinh Dịch & Lục Nhâm Sử Ký.",
+  "bytes_utf8": 17099
+}
