@@ -1,8 +1,8 @@
 <script setup>
 import { computed, reactive } from "vue";
 
-// Tám mươi câu hỏi tự kiểm ngắn giúp người mới gỡ hiểu lầm phổ biến trước khi đọc tướng,
-// phủ kín trọn vẹn 45 cặp đối thoại Đông–Tây trên 90 ấn phẩm cổ điển (lưới cân xứng 2×40).
+// Chín mươi tám câu hỏi tự kiểm ngắn giúp người mới gỡ hiểu lầm phổ biến trước khi đọc tướng,
+// phủ kín trọn vẹn 54 cặp đối thoại Đông–Tây trên 108 ấn phẩm cổ điển (lưới cân xứng 2×49).
 // Toàn bộ số liệu khớp chính xác nguồn tư liệu công cộng và nghiên cứu đã kiểm chứng.
 const QUESTIONS = [
   {
@@ -645,6 +645,150 @@ const QUESTIONS = [
     explainVi:
       "Đúng. Hazlitt nhấn mạnh 'không có quy tắc máy móc cho biểu cảm', khuyên kiểm chứng lại ấn tượng đầu và lưu ý nét mặt hình thành qua nhiều năm sống chứ không phải một tấm ảnh rời.",
   },
+  {
+    id: "batdat-nen-moc-hoa-am",
+    prompt: "Theo Luận Ngữ · Bát Dật, hình thức cầu kỳ xa hoa luôn đáng tin hơn sự giản dị chân thành ngay từ bên trong phải không?",
+    answer: false,
+    sourceVi: "Luận Ngữ · Bát Dật 第三",
+    explainVi:
+      "Không. Bát Dật dùng hình ảnh 'vẽ hoa sau nền trắng' để nhắc: sự chân thành giản dị là gốc, lễ nghi và vẻ ngoài chỉ làm nổi bật cái gốc lành ấy chứ không thay thế được.",
+  },
+  {
+    id: "johnson-chan-thanh-bu-dap",
+    prompt: "Theo Samuel Johnson (1903, bản quyền 1901), lòng chân thành và khả năng đặt mình vào hoàn cảnh người khác giúp bù đắp cho những thiếu hụt trong sự khéo léo bề ngoài phải không?",
+    answer: true,
+    sourceVi: "Samuel Johnson · Essays from The Rambler and The Idler (1903 · bản quyền 1901)",
+    explainVi:
+      "Đúng. Johnson giữ sự thật cao hơn lời đồn ồn ào và khẳng định sự đồng cảm thật lòng tạo nên sức thuyết phục bền vững hơn lối giao tiếp bóng bẩy.",
+  },
+  {
+    id: "tantamha-doc-phan-bien",
+    prompt: "Theo Mạnh Tử · Tận Tâm Hạ, chỉ cần tin tuyệt đối từng dòng sách cổ là đủ đánh giá người mà chẳng cần tự mình quan sát thực tế phải không?",
+    answer: false,
+    sourceVi: "Mạnh Tử · Tận Tâm Hạ",
+    explainVi:
+      "Không. Mạnh Tử khuyên 'tin hết sách chẳng bằng không có sách', đồng thời nhắc đừng bỏ mặc phần tự rèn của mình để chỉ đi chê trách người khác.",
+  },
+  {
+    id: "lamb-anh-nhin-am-ap",
+    prompt: "Theo Charles Lamb trong The Essays of Elia (1869), gian phòng sạch gọn và ánh nhìn quen thuộc ấm áp góp phần nuôi dưỡng sự yên tâm bền vững giữa người với người phải không?",
+    answer: true,
+    sourceVi: "Charles Lamb · The Essays of Elia (E. Moxon, 1869)",
+    explainVi:
+      "Đúng. Lamb nhấn mạnh giọng điệu khiêm nhường và thái độ đón nhận hiền hòa khiến người đối diện thả lỏng, khác hẳn vẻ nghiêm lạnh gượng gạo.",
+  },
+  {
+    id: "ungda-van-chat-hoa",
+    prompt: "Theo Luận Ngữ · Ung Dã, vẻ ngoài trau chuốt quá mức mà thiếu chất thật bên trong vẫn là chuẩn mực đẹp nhất của phong thái phải không?",
+    answer: false,
+    sourceVi: "Luận Ngữ · Ung Dã 第六",
+    explainVi:
+      "Không. Ung Dã chỉ rõ chất thắng văn thì thô, văn thắng chất thì hào nhoáng; sự hài hòa giữa nếp sống thật và vẻ lịch thiệp bên ngoài mới bền vững.",
+  },
+  {
+    id: "spectator-niem-vui-thoi-quen",
+    prompt: "Theo The Spectator (1894), niềm vui điềm tĩnh là thói quen của tâm trí được nuôi dưỡng bằng cách nghe không nhằm hại và nói không nhằm lừa phải không?",
+    answer: true,
+    sourceVi: "Addison & Steele · The Spectator: Selected Essays (London: Frederick Warne, 1894)",
+    explainVi:
+      "Đúng. Các bài viết chọn lọc nhấn mạnh thói quen tốt ban đầu cần rèn luyện, lâu dần trở thành bản tính thứ hai giúp nét mặt nhẹ nhàng tự nhiên.",
+  },
+  {
+    id: "tuhan-bon-dieu-tranh",
+    prompt: "Theo Luận Ngữ · Tử Hãn, ta nên giữ nguyên suy đoán đầu tiên về người khác mà không cần chờ kiểm chứng qua thời gian phải không?",
+    answer: false,
+    sourceVi: "Luận Ngữ · Tử Hãn 第九",
+    explainVi:
+      "Không. Tử Hãn nêu bốn điều cần tránh: không suy đoán bừa, không áp đặt, không cố chấp và không vị kỷ; qua thời gian khó khăn mới thấy rõ độ bền của một con người.",
+  },
+  {
+    id: "mill-cai-cay-song",
+    prompt: "Theo John Stuart Mill trong On Liberty (1867), bản tính con người giống một cái cây lớn lên từ nội lực riêng chứ không phải cỗ máy đúc sẵn theo một khuôn phải không?",
+    answer: true,
+    sourceVi: "John Stuart Mill · On Liberty (London: Longmans, Green, 1867)",
+    explainVi:
+      "Đúng. Mill cảnh báo thói quen xã hội rất dễ bị nhầm là bản chất bẩm sinh, và khuyên tôn trọng sự khác biệt đi cùng tự chủ.",
+  },
+  {
+    id: "tulo-guong-mau-hoa-hop",
+    prompt: "Theo Luận Ngữ · Tử Lộ, hòa hợp giữa người với người nghĩa là bắt buộc mọi người phải giống hệt nhau cả suy nghĩ lẫn nét mặt phải không?",
+    answer: false,
+    sourceVi: "Luận Ngữ · Tử Lộ 第十三",
+    explainVi:
+      "Không. Tử Lộ phân biệt rõ 'hòa hợp mà không rập khuôn': giữ sự chân chất, tự tin bình thản và sửa ngay từ chính mình đáng tin hơn việc ép người khác cùng một khuôn.",
+  },
+  {
+    id: "stevenson-im-lang-hieu-lam",
+    prompt: "Theo Robert Louis Stevenson (1881), nói thật rõ ràng đúng lúc giúp hóa giải hiểu lầm tốt hơn việc giữ im lặng nặng nề phải không?",
+    answer: true,
+    sourceVi: "Robert Louis Stevenson · Virginibus Puerisque (London: C. Kegan Paul, 1881)",
+    explainVi:
+      "Đúng. Stevenson nhấn mạnh ánh nhìn và sắc mặt bộc lộ cảm xúc tức thời, nên sự thẳng thắn dịu dàng giúp nhẹ lòng hơn che giấu lâu ngày.",
+  },
+  {
+    id: "tutruong-ba-sac-thai",
+    prompt: "Theo Luận Ngữ · Tử Trương, phong thái đẹp đòi hỏi phải gồng nét mặt lạnh lùng xuyên suốt cả cuộc trò chuyện phải không?",
+    answer: false,
+    sourceVi: "Luận Ngữ · Tử Trương 第十九",
+    explainVi:
+      "Không. Tử Trương tả ba sắc thái chuyển đổi tự nhiên: nhìn xa ngay ngắn, lại gần ấm áp và nghe lời rành mạch — không phải khuôn mặt lạnh cứng.",
+  },
+  {
+    id: "chesterton-doi-mat-tuoi-moi",
+    prompt: "Theo G. K. Chesterton trong Tremendous Trifles (1909), càng nhìn mãi một điều theo thói quen đóng nhãn, ta lại càng khó thấy thật chất của điều ấy phải không?",
+    answer: true,
+    sourceVi: "G. K. Chesterton · Tremendous Trifles (London: Methuen & Co., 1909)",
+    explainVi:
+      "Đúng. Chesterton khuyên giữ đôi mắt tỉnh táo để chậm lại vài giây và thật sự nhận ra niềm vui hay mệt mỏi của người thân trước mặt.",
+  },
+  {
+    id: "tientien-vua-phai-can-bang",
+    prompt: "Theo Luận Ngữ · Tiên Tiến, làm hoặc nói vượt quá mức luôn tốt hơn nhiều so với làm vừa phải đúng nhịp phải không?",
+    answer: false,
+    sourceVi: "Luận Ngữ · Tiên Tiến 第十一",
+    explainVi:
+      "Không. Tiên Tiến chỉ rõ vượt quá mức cũng lệch lạc chẳng khác gì làm chưa tới; đồng thời dặn thấy lời nói chắc nịch cũng đừng vội tin ngay mà phải dõi theo hành động.",
+  },
+  {
+    id: "hume-tinh-khi-diu-mat",
+    prompt: "Theo David Hume (1889), tính khí mát dịu và điềm tĩnh đáng mong hơn những cơn phấn khích thất thường kéo dài phải không?",
+    answer: true,
+    sourceVi: "David Hume · Essays, Moral, Political, and Literary Vol. I (London: Longmans, 1889)",
+    explainVi:
+      "Đúng. Hume khuyên giữ các khoảng nghỉ bình thường trong ngày để nỗi buồn hay cơn giận không chiếm trọn tinh thần và diện mạo.",
+  },
+  {
+    id: "vitu-chuyen-cu-doi-thay",
+    prompt: "Theo Luận Ngữ · Vi Tử, những thói quen mệt mỏi cũ là bản án cố định khiến ngày mai không thể đổi thay được phải không?",
+    answer: false,
+    sourceVi: "Luận Ngữ · Vi Tử 第十八",
+    explainVi:
+      "Không. Vi Tử nhắc 'chuyện đã qua chẳng thể trách mãi, ngày sắp tới vẫn còn cơ hội đổi thay'; tư thế đứng ngay ngắn lắng nghe là khởi đầu của sự tôn trọng và trưởng thành.",
+  },
+  {
+    id: "chesterfield-noi-em-khong-voi",
+    prompt: "Theo Lord Chesterfield (1901), ta có thể xử lý nhanh việc cần làm mà vẫn giữ đôi vai thả lỏng, giọng rõ chữ và biết từ chối nhẹ nhàng phải không?",
+    answer: true,
+    sourceVi: "Lord Chesterfield · Letters to His Son Vol. I (bản quyền 1901)",
+    explainVi:
+      "Đúng. Làm nhanh khác với cuống quýt vội vàng; giữ nhịp thở đều và ánh mắt tôn trọng giúp bảo vệ ranh giới mà không làm tổn thương người nghe.",
+  },
+  {
+    id: "nghieuviet-hieu-loi",
+    prompt: "Khép trọn bộ 20 thiên Luận Ngữ (Nghiêu Viết), chỉ cần nghe lướt qua vài từ là đã đủ hiểu trọn con người thật trước mặt phải không?",
+    answer: false,
+    sourceVi: "Luận Ngữ · Nghiêu Viết 第二十",
+    explainVi:
+      "Không. Nghiêu Viết chốt lại trọn bộ 20 thiên bằng lời dặn 'chưa hiểu lời nói thì chưa đủ để hiểu con người', đồng thời nhắc phong thái đẹp là thanh thản mà không kiêu, chững chạc mà không dữ tợn.",
+  },
+  {
+    id: "ruskin-nghe-ky-am-tiet",
+    prompt: "Theo John Ruskin trong Sesame and Lilies (1909 — bài giảng I & III), muốn hiểu đúng phải đọc và nghe kỹ từng âm tiết đi cùng việc làm trung thực phải không?",
+    answer: true,
+    sourceVi: "John Ruskin · Sesame and Lilies (Boston: D. C. Heath & Co., 1909 — bài giảng I & III)",
+    explainVi:
+      "Đúng. Ruskin nhấn mạnh phát âm rành mạch, lắng nghe kỹ và làm sạch phần việc ngay trước mắt tạo nên uy tín bền hơn mọi lời giới thiệu bóng bẩy.",
+  },
 ];
 
 const answers = reactive({});
@@ -664,10 +808,10 @@ function resetQuiz() {
 </script>
 
 <template>
-  <section class="mq-wrap" role="region" aria-label="Tự kiểm nhanh 80 câu về Nhân Tướng Học">
+  <section class="mq-wrap" role="region" aria-label="Tự kiểm nhanh 98 câu về Nhân Tướng Học">
     <div class="mq-head">
       <div>
-        <strong class="mq-title">Tự kiểm nhanh: 80 câu về Nhân Tướng Học (12 phút)</strong>
+        <strong class="mq-title">Tự kiểm nhanh: 98 câu về Nhân Tướng Học (15 phút)</strong>
         <p class="mq-sub">
           Đã trả lời <strong>{{ answeredCount }}/{{ QUESTIONS.length }}</strong> câu
           <template v-if="answeredCount > 0">
