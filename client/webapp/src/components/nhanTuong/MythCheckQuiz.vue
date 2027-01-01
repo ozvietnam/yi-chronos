@@ -1,8 +1,8 @@
 <script setup>
 import { computed, reactive } from "vue";
 
-// Bảy mươi câu hỏi tự kiểm ngắn giúp người mới gỡ hiểu lầm phổ biến trước khi đọc tướng,
-// phủ kín trọn vẹn 40 cặp đối thoại Đông–Tây trên 80 ấn phẩm cổ điển (lưới cân xứng 2×35).
+// Bảy mươi bốn câu hỏi tự kiểm ngắn giúp người mới gỡ hiểu lầm phổ biến trước khi đọc tướng,
+// phủ kín trọn vẹn 42 cặp đối thoại Đông–Tây trên 84 ấn phẩm cổ điển (lưới cân xứng 2×37).
 // Toàn bộ số liệu khớp chính xác nguồn tư liệu công cộng và nghiên cứu đã kiểm chứng.
 const QUESTIONS = [
   {
@@ -565,6 +565,38 @@ const QUESTIONS = [
     explainVi:
       "Đúng. Châm ngôn CXXXVIII khuyên chờ bình tĩnh tự lắng, CLX nhắc luôn có thể nói thêm nhưng không bao giờ rút lại được lời đã buông, và CCXXVII khuyên tránh kết luận vội ở lần gặp hay lời kể đầu tiên.",
   },
+  {
+    id: "duonghoa-tin-don-da-thinh",
+    prompt: "Theo Luận Ngữ · Dương Hóa, hễ nghe một nhận xét chưa kiểm chứng ở đầu đường là có thể vội kể lại cuối phố mà không ảnh hưởng gì tới phẩm chất người nói phải không?",
+    answer: false,
+    sourceVi: "Luận Ngữ · Dương Hóa Đệ Thập Thất",
+    explainVi:
+      "Không. Dương Hóa nhắc thẳng 'đạo thính nhi đồ thuyết, đức chi khí dã' — truyền tay tin chưa rõ làm rơi mất sự tin cậy, và khuyên rèn năm nết cung, khoan, tín, mẫn, huệ thay vì chuộng vẻ mặt dữ dằn.",
+  },
+  {
+    id: "aristotle-rhet-ba-truc-giong",
+    prompt: "Theo Aristotle · Tu Từ Học (Buckley dịch, Bohn 1857), giọng nói rõ ràng cần phối hợp ba trục âm lượng, độ hài hòa âm sắc và nhịp điệu, còn vẻ đẹp đầu tiên của lời nói là sáng rõ phải không?",
+    answer: true,
+    sourceVi: "Aristotle · Tu Từ Học (Buckley dịch, Bohn 1857 — III.I & III.II)",
+    explainVi:
+      "Đúng. Quyển III chương I nêu rõ ba trục âm lượng, sự hài hòa của âm sắc và nhịp điệu; quyển III chương II (tr. 207) xác định vẻ đẹp cốt lõi của cách diễn đạt là sáng rõ và đúng mực.",
+  },
+  {
+    id: "nhangianthe-loi-phong-dai",
+    prompt: "Theo Trang Tử · Nhân Gian Thế, muốn cuộc trò chuyện dễ bình an thì nên thêm thắt lời phóng đại cho hấp dẫn hơn sự thật thường ngày phải không?",
+    answer: false,
+    sourceVi: "Trang Tử · Nhân Gian Thế",
+    explainVi:
+      "Không. Thiên này dặn 'truyền kỳ thường tình, vô truyền kỳ dật ngôn' — kể đúng sự thật bình thường không thổi phồng kịch tính, và hai bên cùng bực tức rất dễ buông lời quá đà làm tổn thương nhau.",
+  },
+  {
+    id: "spinoza-an-vui-ngay-hom-nay",
+    prompt: "Theo Baruch Spinoza · Đạo Đức Học (bản dịch 1901), an vui không phải phần thưởng ở xa mà nằm ngay trong chính cách sống đẹp và sự thấu hiểu cảm xúc phải không?",
+    answer: true,
+    sourceVi: "Baruch Spinoza · Đạo Đức Học (Elwes dịch, 1901 — V.XLII)",
+    explainVi:
+      "Đúng. Spinoza viết rằng sống công bằng và hiền hòa đã là chính niềm an vui; càng hiểu rõ cảm xúc và bớt để thù hận dẫn dắt thì tâm trí càng nhẹ nhõm, tỉnh táo ngay trong hôm nay.",
+  },
 ];
 
 const answers = reactive({});
@@ -584,10 +616,10 @@ function resetQuiz() {
 </script>
 
 <template>
-  <section class="mq-wrap" role="region" aria-label="Tự kiểm nhanh 70 câu về Nhân Tướng Học">
+  <section class="mq-wrap" role="region" aria-label="Tự kiểm nhanh 74 câu về Nhân Tướng Học">
     <div class="mq-head">
       <div>
-        <strong class="mq-title">Tự kiểm nhanh: 70 câu về Nhân Tướng Học (10 phút)</strong>
+        <strong class="mq-title">Tự kiểm nhanh: 74 câu về Nhân Tướng Học (11 phút)</strong>
         <p class="mq-sub">
           Đã trả lời <strong>{{ answeredCount }}/{{ QUESTIONS.length }}</strong> câu
           <template v-if="answeredCount > 0">

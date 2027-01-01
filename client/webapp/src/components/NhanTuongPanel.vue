@@ -1736,7 +1736,7 @@ onBeforeUnmount(() => {
           </div>
         </div>
         <details class="nt-mini-details nt-quiz-drawer">
-          <summary>Tự kiểm nhanh: 70 câu về Nhân Tướng Học (10 phút)</summary>
+          <summary>Tự kiểm nhanh: 74 câu về Nhân Tướng Học (11 phút)</summary>
           <MythCheckQuiz />
         </details>
       </section>
