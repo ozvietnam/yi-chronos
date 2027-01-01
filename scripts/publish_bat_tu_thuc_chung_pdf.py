@@ -9,6 +9,7 @@ Chạy:
 """
 from __future__ import annotations
 
+import json
 import re
 import subprocess
 import sys
@@ -22,6 +23,8 @@ if str(ROOT) not in sys.path:
 from scripts.build_pd_research_library_editions import _clean_md_for_reader  # noqa: E402
 SRC_DIR = ROOT / "docs/nghien-cuu-bat-tu"
 OUT_PDF = ROOT / "data/published/bat-tu-thuc-chung-tong-hop-v15.0.pdf"
+BOOK_ID = "bat-tu-thuc-chung-tong-hop"
+BOOK_DIR = ROOT / "data/restored_books" / BOOK_ID
 EDITION_DATE = "12/2026"
 
 CHAPTERS: tuple[tuple[str, str], ...] = (
@@ -61,7 +64,7 @@ CHAPTERS: tuple[tuple[str, str], ...] = (
     ("33-DAU-TRUONG-4-QUY-TAC-SACH-CUM-VA-THU-TU-TIEU-SU.md", "Chương 33 — Đấu Trường 4 Quy Tắc Sạch Cụm & Thứ Tự Tiểu Sử"),
     ("34-GIAI-MA-NGHICH-LY-DIEU-HAU-VA-DINH-LY-XUNG-NGUYET-LENH.md", "Chương 34 — Giải Mã Nghịch Lý Điều Hầu & Va Chạm Nguyệt Lệnh"),
     ("35-DOI-SANH-CUNG-THONG-BAO-GIAM-VA-DINH-LY-518400-BO.md", "Chương 35 — Đối Sánh Cùng Thông Bảo Giám & Định Lý 518.400 Bộ"),
-    ("36-KIEM-TOAN-3-MO-DUN-SONG-VA-61-LA-THIEU-VI-HOA.md", "Chương 36 — Kiểm Toán 3 Mô-đun Sống & 61 Lá Thiệu Vĩ Hoa"),
+    ("36-KIEM-TOAN-3-MO-DUN-SONG-VA-61-LA-THIEU-VI-HOA.md", "Chương 36 — Kiểm Toán 3 Mô-đun Sống & 61 Lá Mẫu Đối Chiếu"),
     ("37-KIEM-TOAN-PHU-UC-ROUTE-VA-NGUYEN-LUU-TRACE.md", "Chương 37 — Kiểm Toán Lộ Trình Phù Ức & Nguyên Lưu"),
     ("38-KIEM-DINH-CAI-DAU-TIET-CUOC-TQGQ-QSHT-VA-SUC-DUNG-THAN.md", "Chương 38 — Kiểm Định Cái Đầu/Tiết Cước, TQGQ/QSHT & Độ Có Lực Dụng Thần"),
     ("39-KIEM-TOAN-CACH-CUC-LAY-CUNG-VA-DOI-CHIEU-TONG-CACH.md", "Chương 39 — Kiểm Toán Cách Cục, Thai Nguyên · Cung Mệnh & Đối Chiếu Tòng Cách"),
@@ -254,8 +257,35 @@ def main() -> int:
         from weasyprint import HTML
 
         HTML(filename=str(html_path), url_fetcher=_blocked_url_fetcher).write_pdf(str(OUT_PDF))
-        size_kb = OUT_PDF.stat().st_size // 1024
-        print(f"OK PDF: {OUT_PDF} ({size_kb} KB)")
+        print(f"OK PDF: {OUT_PDF} ({OUT_PDF.stat().st_size // 1024} KB)")
+
+    # Đồng bộ content.md + manifest.json từ chính master_md đã làm sạch
+    BOOK_DIR.mkdir(parents=True, exist_ok=True)
+    content_body = re.sub(r"^---\n.*?\n---\n+", "", master_md, count=1, flags=re.DOTALL).rstrip("\n")
+    content_body = re.sub(r'<div class="colophon">(.*?)</div>', r"\n*\1*\n", content_body, flags=re.DOTALL)
+    content_md = "# Bát Tự Thực Chứng — Tổng Tập 40 Chuyên Khảo (v15.0)\n\n" + content_body.strip() + "\n"
+    content_bytes = content_md.encode("utf-8")
+    (BOOK_DIR / "content.md").write_bytes(content_bytes)
+    manifest = {
+        "book_id": BOOK_ID,
+        "title_vi": "Bát Tự Thực Chứng — Tổng Tập 40 Chuyên Khảo (v15.0)",
+        "author": "Viện Bát Tự Thực Chứng · YI-Chronos",
+        "year": 2026,
+        "school": "bat_tu",
+        "language_orig": "vi",
+        "public_domain": True,
+        "source_license_spdx": "PUBLIC-DOMAIN",
+        "extractor": "lop_chu",
+        "bookflow_stage": "6/6 (xuất bản trực tiếp trên Thư viện web + export-pdf WeasyPrint)",
+        "paradigm": "Thực chứng thiên văn JPL DE440s, tỷ lệ nền Wilson 95% & kiểm định bác bỏ — không tiên tri cứng.",
+        "bytes_utf8": len(content_bytes),
+        "published_pdf": f"data/published/{OUT_PDF.name}",
+    }
+    (BOOK_DIR / "manifest.json").write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    print(f"OK MD: {BOOK_DIR / 'content.md'} ({len(content_bytes):,} B)")
     return 0
 
 

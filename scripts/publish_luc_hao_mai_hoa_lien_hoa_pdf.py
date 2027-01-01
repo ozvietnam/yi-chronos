@@ -209,6 +209,8 @@ def _clean_reader_pass(md: str) -> str:
             ("`pos = 7`", "vị trí 7"),
             ("`(number_right_hand, number_left_hand)`", "(số tay phải, số tay trái)"),
             ("`completed = true`", "hoàn thành trọn chuỗi"),
+            ("(`128` đợt `1`, `128` đợt `2`, `128` đợt `3`)", "(`128` loại 1 lượt gieo, `128` loại 2 lượt gieo, `128` loại 3 lượt gieo)"),
+            ("(Đợt Sau)", "(Bản Kế Tiếp)"),
             ("`if menh_lt == \"TA\" and truoc_menh == \"TA\":`", "nếu cả cung Mệnh lẫn cung trước Mệnh đều mang nhãn chủ:"),
             ("`truoc_menh`", "cung trước Mệnh"),
             ("`menh_lt`", "cung Mệnh"),
@@ -229,6 +231,7 @@ def _clean_reader_pass(md: str) -> str:
         ):
             ln = ln.replace(src_tok, dst_tok)
         ln = re.sub(r"\b([a-z0-9_-]+)\.(?:py|json|vue)\b", r"\1", ln)
+        ln = ln.replace("bảng nền bảng tra", "bảng tra nền")
         ln = ln.replace("tỷ lệ nền (tỷ lệ nền)", "tỷ lệ nền")
         ln = ln.replace("cùng phía phía chủ", "cùng phía chủ")
         ln = ln.replace("ứng kỳ bộ ứng kỳ", "bộ ứng kỳ")

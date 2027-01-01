@@ -1,0 +1,162 @@
+"""Kiểm thử khóa hồi quy [382-PDF-01]: đồng bộ `/content` vs `/export-pdf` và sạch chuỗi nội bộ/tác giả bản quyền trên 5 tập biên khảo."""
+from __future__ import annotations
+
+import json
+import re
+import shutil
+import subprocess
+from pathlib import Path
+
+import pytest
+from fastapi.testclient import TestClient
+
+from api.main import app
+
+ROOT = Path(__file__).resolve().parents[1]
+
+FIVE_BOOKS: tuple[tuple[str, str], ...] = (
+    ("tu-vi-thuc-chung-tong-hop", "data/published/tu-vi-thuc-chung-tong-hop-v2.0.pdf"),
+    ("bat-tu-thuc-chung-tong-hop", "data/published/bat-tu-thuc-chung-tong-hop-v15.0.pdf"),
+    ("so-tay-phep-an-tu-vi", "data/published/so-tay-phep-an-tu-vi-v1.0.pdf"),
+    ("thiet-ban-ky-mon-thuc-chung-tong-hop", "data/published/thiet-ban-ky-mon-thuc-chung-tong-hop-v1.0.pdf"),
+    ("luc-hao-mai-hoa-lien-hoa-thuc-chung-tong-hop", "data/published/luc-hao-mai-hoa-lien-hoa-thuc-chung-tong-hop-v1.0.pdf"),
+)
+
+COMMON_FORBIDDEN_PATTERNS: tuple[str, ...] = (
+    r"W2-0[1-9]",
+    r"tuan_khong",
+    r"triet_khong",
+    r"tan_bien_cung",
+    r"\ban_sao\b",
+    r"bat_tu\.compatibility",
+    r"q4_phu_thi_corpus",
+    r"di_ban_toan_thu",
+    r"sao_noi_dung",
+    r"tu_hoa_nguon",
+    r"van_han_nguon",
+    r"de440s\.bsp",
+    r"de421\.bsp",
+    r"Chỉ Đạo độc giả",
+    r"28/12/2026",
+    r"tim_gio\._nam_am_nay",
+    r"\bphe_minh\b",
+    r"\bBANG_DIEU_HAU\b",
+    r"Bảng Phân Loại 3 Cột cho ban biên tập",
+    r"ban biên tập",
+    r"5 Khuyến Nghị Bàn Giao Cho YI-Chronos",
+    r"Bàn Giao Cho YI-Chronos",
+    r"Kho dữ liệu cục bộ",
+    r"\bAUROC\b",
+    r"\bBonferroni\b",
+    r"\bBonf\b",
+    r"α_Bonf",
+    r"\bLOOCV\b",
+    r"\bp_Bonf\b",
+    r"Vân Đằng Thái Thứ Lang",
+    r"Vương Đình Chi",
+    r"Thiệu Vĩ Hoa",
+    r"Thiệu Vỹ Hoa",
+    r"Xuân Cang",
+    r"Tử Vi Hàm Số",
+    r"Tử Vi Đẩu Số Tân Biên",
+    r"Tân Biên",
+    r"Đằng Sơn",
+    r"dang_son",
+    r"Tử Vi Hoàn Toàn Khoa Học",
+    r"Tạ Phồn Trị",
+    r"Hứa Hưng Trí",
+    r"Dự Đoán Theo Tứ Trụ",
+    r"Lục Bân Triệu",
+    r"Hà Lạc Dã Phu",
+    r"Nguyễn Phát Lộc",
+    r"Dịch Lý Huyền Cơ",
+    r"Cụ Thiên Lương Nghiệm Lý",
+    r"đợt\s+[123]",
+    r"bảng nền bảng tra",
+    r"lịch thiên văn\s+[`*_\s]{0,6}lịch thiên văn",
+    r"hiệu chỉnh\s+[`*_\s]{0,6}(?:ngưỡng\s+)?hiệu chỉnh",
+    r"bảng\s+[`*_\s]{0,6}bảng Điều hầu",
+    r"\b(?:cach_cuc_toan_thu|toan_thu_q2|toan_thu_q3|toan_thu_q3_sau|toan_thu_gian_the|toan_thu_ban_dich|la_so_mau_12_o_toan_thu_quyen4|trung_chau|thien_luong|mac_dinh|early_zi|late_zi|metaphor_not_proof|phu_uc_route|suc_dung_than|nguyen_luu_trace|tong_cach_route|vuong_suy_dao_nghich|n_full|mc_p|first_202|p_raw)\b",
+)
+
+PER_BOOK_EXTRA_FORBIDDEN: dict[str, tuple[str, ...]] = {
+    "so-tay-phep-an-tu-vi": (
+        r"Thiên Lương cũng vậy",
+        r"Tử Vi Áo Bí",
+        r"Tử Vi Thực Hành",
+    ),
+    "tu-vi-thuc-chung-tong-hop": (
+        r"Thái Thứ Lang",
+        r"A ∩ B",
+        r"/goal",
+        r"EXIT=0",
+        r"0-LLM",
+        r"Zero-PII",
+    ),
+}
+
+_COMMON_RE = re.compile("|".join(f"(?:{p})" for p in COMMON_FORBIDDEN_PATTERNS), re.IGNORECASE)
+
+
+def _extract_pdf_text(pdf_path: Path) -> str:
+    if shutil.which("pdftotext") is not None:
+        return subprocess.check_output(["pdftotext", str(pdf_path), "-"], text=True)
+    fitz = pytest.importorskip("fitz")
+    with fitz.open(str(pdf_path)) as doc:
+        return "\x0c".join(page.get_text("text") for page in doc)
+
+
+@pytest.mark.parametrize(("slug", "pdf_rel"), FIVE_BOOKS)
+def test_five_books_content_and_pdf_clean_and_synced(slug: str, pdf_rel: str) -> None:
+    book_dir = ROOT / "data" / "restored_books" / slug
+    manifest_path = book_dir / "manifest.json"
+    content_path = book_dir / "content.md"
+    pdf_path = ROOT / pdf_rel
+
+    assert manifest_path.is_file(), manifest_path
+    assert content_path.is_file(), content_path
+    assert pdf_path.is_file(), pdf_path
+
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    content_bytes = content_path.read_bytes()
+    content_md = content_bytes.decode("utf-8")
+    assert manifest["public_domain"] is True
+    assert manifest["source_license_spdx"] == "PUBLIC-DOMAIN"
+    assert manifest["published_pdf"] == pdf_rel
+    assert manifest["bytes_utf8"] == len(content_bytes)
+
+    pdf_txt = _extract_pdf_text(pdf_path)
+    ratio = len(pdf_txt) / max(1, len(content_md))
+    assert 0.85 <= ratio <= 1.05, (
+        f"{slug}: lệch độ dài PDF/content.md ratio={ratio:.2f} "
+        f"(pdf={len(pdf_txt):,}, md={len(content_md):,})"
+    )
+
+    extras = PER_BOOK_EXTRA_FORBIDDEN.get(slug, ())
+    combined_re = (
+        re.compile(_COMMON_RE.pattern + "|" + "|".join(f"(?:{p})" for p in extras), re.IGNORECASE)
+        if extras
+        else _COMMON_RE
+    )
+
+    md_hits = combined_re.findall(content_md)
+    pdf_hits = combined_re.findall(pdf_txt)
+    assert md_hits == [], f"{slug} content.md còn chuỗi cấm: {md_hits[:10]}"
+    assert pdf_hits == [], f"{slug} PDF (pdftotext) còn chuỗi cấm: {pdf_hits[:10]}"
+
+    fitz = pytest.importorskip("fitz")
+    with fitz.open(str(pdf_path)) as doc:
+        fitz_txt = "\n".join(page.get_text("text") for page in doc)
+    fitz_hits = combined_re.findall(fitz_txt)
+    assert fitz_hits == [], f"{slug} PDF (fitz) còn chuỗi cấm: {fitz_hits[:10]}"
+
+    client = TestClient(app)
+    r_content = client.get(f"/api/library/restored-books/{slug}/content")
+    assert r_content.status_code == 200
+    assert r_content.json()["chars"] == len(content_md)
+    assert combined_re.findall(r_content.json()["content_md"]) == []
+
+    r_pdf = client.get(f"/api/library/restored-books/{slug}/export-pdf")
+    assert r_pdf.status_code == 200
+    assert r_pdf.headers["content-type"].startswith("application/pdf")
+    assert r_pdf.content == pdf_path.read_bytes()

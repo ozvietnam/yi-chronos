@@ -35,7 +35,7 @@ def _clean_text(txt: str) -> str:
         ),
         (
             "Chép nguyên bảng của «Tân Biên»; hình của «Toàn Thư» giữ để đối chiếu",
-            "Áp dụng bảng năm mức của «Tân Biên» làm chuẩn quy chiếu; hình của «Toàn Thư» dùng để đối chiếu riêng",
+            "Áp dụng bảng năm mức của bản hiện đại đối chiếu làm chuẩn quy chiếu; hình của «Toàn Thư» dùng để đối chiếu riêng",
         ),
         (
             "xem data/tu_vi/do_sang_toan_thu_zh.json.",
@@ -57,6 +57,26 @@ def _clean_text(txt: str) -> str:
             "em ngờ bản in lẫn hai chữ, chưa có bản khác để chắc.",
             "có thể do bản khắc lẫn hai chữ này, cần thêm dị bản để khẳng định.",
         ),
+        # Ca 382: làm sạch tên tác giả & sách hiện đại có bản quyền (giữ nguyên tên sao Thiên Lương)
+        ("Canh ở Mão, Tân ở Thìn; Thiên Lương cũng vậy.", "Canh ở Mão, Tân ở Thìn; tài liệu đối chiếu khác cũng vậy."),
+        ("Lục Bân Triệu và Vương Đình Chi", "hai tài liệu đối chiếu phái Trung Châu"),
+        ("Vương Đình Chi theo", "Tài liệu đối chiếu phái Trung Châu theo"),
+        ("Vương Đình Chi:", "Tài liệu đối chiếu phái Trung Châu:"),
+        ("Vương Đình Chi", "học giả phái Trung Châu"),
+        ("Lục Bân Triệu", "tài liệu đối chiếu"),
+        ("Vân Đằng Thái Thứ Lang", "học giả hiện đại"),
+        ("Hà Lạc Dã Phu", "học giả hiện đại"),
+        ("Nguyễn Phát Lộc", "học giả hiện đại"),
+        ("Dịch Lý Huyền Cơ", "học giả hiện đại"),
+        ("Đằng Sơn", "học giả hiện đại"),
+        ("Tử Vi Đẩu Số Tân Biên", "bản hiện đại đối chiếu"),
+        ("Tân Biên", "bản hiện đại đối chiếu"),
+        ("Tử Vi Hàm Số", "tài liệu đối chiếu (HS)"),
+        ("Tử Vi Áo Bí biện chứng học", "tài liệu đối chiếu (AB)"),
+        ("Tử Vi Thực Hành", "tài liệu đối chiếu (TH)"),
+        ("Tử Vi Hoàn Toàn Khoa Học", "tài liệu đối chiếu (DS)"),
+        ("Trung Châu Tử Vi Đẩu Số, Tam Hợp phái", "tài liệu đối chiếu Tam Hợp phái"),
+        ("Tử Vi Đẩu Số quyển thượng, Mệnh lý", "tài liệu đối chiếu Mệnh lý quyển thượng"),
     ]
     for old, new in replacements:
         s = s.replace(old, new)
@@ -92,7 +112,7 @@ def _fmt_tinh(tinh: dict | None) -> str:
     if "rieng" in tinh:
         rieng_notes = {
             "tu_hoa": "Bảng quy ước theo 10 thiên can năm sinh và theo trường phái (không in gộp toàn bộ bảng trong sổ tay tóm lược).",
-            "do_sang": "Ma trận 14 chính tinh × 12 địa chi theo bảng 5 mức Tân Biên (đối chiếu riêng hình Toàn Thư Q2).",
+            "do_sang": "Ma trận 14 chính tinh × 12 địa chi theo bảng 5 mức bản hiện đại đối chiếu (đối chiếu riêng hình Toàn Thư Q2).",
             "muoi_hai_cung": "Khởi cung Mệnh rồi đếm nghịch cố định 12 cung: Mệnh, Huynh Đệ, Phu Thê, Tử Tức, Tài Bạch, Tật Ách, Thiên Di, Nô Bộc, Quan Lộc, Điền Trạch, Phúc Đức, Phụ Mẫu.",
             "can_cung": "Ngũ Hổ Độn theo can năm sinh: Giáp/Kỷ khởi Bính Dần; Ất/Canh khởi Mậu Dần; Bính/Tân khởi Canh Dần; Đinh/Nhâm khởi Nhâm Dần; Mậu/Quý khởi Giáp Dần; đếm thuận 12 cung.",
             "cuc": "Lấy Nạp Âm của (can cung Mệnh, chi cung Mệnh): Thủy nhị cục (2), Mộc tam cục (3), Kim tứ cục (4), Thổ ngũ cục (5), Hỏa lục cục (6).",
@@ -102,7 +122,7 @@ def _fmt_tinh(tinh: dict | None) -> str:
             "truong_sinh": "Thủy/Thổ khởi Thân; Mộc khởi Hợi; Kim khởi Tỵ; Hỏa khởi Dần. Dương nam âm nữ thuận, âm nam dương nữ nghịch qua 12 vị trí.",
             "dai_han": "Khởi từ cung Mệnh ở tuổi bằng số Cục, mỗi cung 10 năm; dương nam âm nữ thuận, âm nam dương nữ nghịch.",
             "tieu_han": "Dần/Ngọ/Tuất khởi Thìn; Thân/Tý/Thìn khởi Tuất; Tỵ/Dậu/Sửu khởi Mùi; Hợi/Mão/Mùi khởi Sửu. Nam thuận, nữ nghịch.",
-            "cung_thang": "Từ cung chi năm hạn kể tháng Giêng, nghịch tới tháng sinh, tại đó kể giờ Tý rồi thuận tới giờ sinh để định Đẩu Quân (tháng Giêng của năm hạn); sau đó đếm thuận mỗi tháng 1 cung (TT/TC; riêng Tân Biên khởi từ cung Tiểu Hạn).",
+            "cung_thang": "Từ cung chi năm hạn kể tháng Giêng, nghịch tới tháng sinh, tại đó kể giờ Tý rồi thuận tới giờ sinh để định Đẩu Quân (tháng Giêng của năm hạn); sau đó đếm thuận mỗi tháng 1 cung (TT/TC; riêng bản hiện đại đối chiếu khởi từ cung Tiểu Hạn).",
             "sao_luu": "Lập 5 sao lưu theo can năm hạn (Lộc Tồn, Kình Dương, Đà La, Thiên Khôi, Thiên Việt) bằng chính bảng tra can năm ở mục #26–#30, thay can năm sinh bằng can năm đang xem.",
         }
         return rieng_notes.get(tinh["rieng"], "")
@@ -189,7 +209,7 @@ def build_content() -> str:
         "",
         f"## Chương 1. Ký hiệu {len(sach_map)} nguồn sách đối chiếu",
         "",
-        "| Mã | Tên sách & tác giả / bản khắc | Ghi chú |",
+        "| Mã | Tên sách / tài liệu đối chiếu | Ghi chú |",
         "| --- | --- | --- |",
     ]
 
@@ -286,6 +306,7 @@ def main() -> None:
         "bookflow_stage": "6/6 (xuất bản trực tiếp trên Thư viện web + export-pdf WeasyPrint)",
         "paradigm": "Sổ tay đối chiếu 86 công thức an sao xác định (kèm bảng tra công thức can/chi/vòng) và 23 điểm khác biệt quy ước giữa 8 nguồn thư mục — không sao chép văn xuôi bản quyền, không tiên tri cứng.",
         "bytes_utf8": len(md.encode("utf-8")),
+        "published_pdf": f"data/published/{BOOK_ID}-v1.0.pdf",
     }
     (OUT_DIR / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"WROTE {content_path} bytes={manifest['bytes_utf8']} lines={len(md.splitlines())}")
