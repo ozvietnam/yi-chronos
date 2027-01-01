@@ -1746,7 +1746,11 @@ def yi_tuvi_dau_quan(req: _AnalyzeRequest, request: Request) -> dict:
     Returns Đẩu Quân năm + 12 tháng + diễn giải per palace.
     """
     from engine.tu_vi.dau_quan import (
-        compute_dau_quan, compute_dau_quan_for_months, interpret_dau_quan, BRANCHES
+        compute_dau_quan,
+        compute_dau_quan_for_months,
+        display_dau_quan_palace,
+        interpret_dau_quan,
+        BRANCHES,
     )
     from engine.tu_vi.analyzer import TuViAnalyzer
     from core.chronos import calculate_chronos_state, gio_lap_la
@@ -1787,12 +1791,13 @@ def yi_tuvi_dau_quan(req: _AnalyzeRequest, request: Request) -> dict:
     # Annotate each month with palace + interpretation
     for m in dq_months:
         bi = m["dau_quan_branch_index"]
-        palace = palace_at_branch.get(bi, "?")
+        raw_palace = palace_at_branch.get(bi, "?")
+        palace = display_dau_quan_palace(raw_palace)
         m["palace"] = palace
         # Default to cát interpretation — UI shows both
-        interp = interpret_dau_quan(palace, has_cat=True)
+        interp = interpret_dau_quan(raw_palace, has_cat=True)
         m["interp_cat"] = interp["interpretation"]
-        interp_h = interpret_dau_quan(palace, has_cat=False)
+        interp_h = interpret_dau_quan(raw_palace, has_cat=False)
         m["interp_hung"] = interp_h["interpretation"]
         m["source_ref"] = interp["source"]
 
@@ -1804,7 +1809,7 @@ def yi_tuvi_dau_quan(req: _AnalyzeRequest, request: Request) -> dict:
         "hour_branch_birth": hour_branch,
         "dau_quan_year": {
             **dq_year,
-            "palace": palace_at_branch.get(dq_year["dau_quan_branch_index"], "?"),
+            "palace": display_dau_quan_palace(palace_at_branch.get(dq_year["dau_quan_branch_index"], "?")),
         },
         "dau_quan_months": dq_months,
         "paradigm_note": "Đẩu Quân (Quyển 3) — đi qua cung X, gặp cát/hung tinh tại đó tham chiếu xu hướng của tháng/năm. Không đọc cứng — chỉ là 1 lớp trong nhiều lớp (Đại Vận, Lưu Niên, Tiểu Hạn, Đẩu Quân).",
