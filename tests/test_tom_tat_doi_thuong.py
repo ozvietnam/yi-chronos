@@ -145,6 +145,14 @@ def test_suy_ten_cuc_va_truc_8_chang_dai_van():
     assert "dễ vướng bận" in cleaned and "mảng bạn bè và cộng sự" in cleaned and "tăng thuận lợi" in cleaned
     assert "hóa Kỵ" not in cleaned and "Nô Bộc" not in cleaned
 
+    cleaned_377 = lam_sach_cau("Bản thân cẩn phải chú ý dấu hiệu hoạnh phát hoạnh phá.")
+    assert "cần phải" in cleaned_377 and "cẩn phải" not in cleaned_377
+    assert "hoạnh phát hoạnh phá" not in cleaned_377
+    assert "tăng nhanh nhưng cũng dễ giảm mạnh" in cleaned_377
+    cleaned_hon = lam_sach_cau("Dễ dang dở, chia tay hoặc cưới hơn một lần.")
+    assert "chia tay hoặc cưới hơn một lần" not in cleaned_hon
+    assert "kiên nhẫn và sẻ chia" in cleaned_hon
+
     from api.topup import _dung_van_nam_12_thang
     vn = _dung_van_nam_12_thang(
         {"birth_datetime_local": "1990-03-14T08:30", "gender": "nữ", "timezone": "Asia/Ho_Chi_Minh"},

@@ -66,7 +66,7 @@ onBeforeUnmount(() => {
           <div class="hts-body">
             <p class="hts-eyebrow">
               <span class="hts-dot" aria-hidden="true"></span>
-              <span>{{ tranh.cungTen ? `Cung ${tranh.cungTen}` : "Họa đồ tinh bàn" }}</span>
+              <span>{{ tranh.cungTen === "Mệnh" ? "Gốc bản thân" : tranh.cungTen === "Nô Bộc" ? "Cộng sự" : tranh.cungTen ? `Góc ${tranh.cungTen}` : "Họa đồ tinh bàn" }}</span>
               <span v-if="tranh.muonSao" class="hts-tag">Mượn sao cung đối diện</span>
             </p>
             <h3 class="hts-title">{{ tranh.ten }}</h3>
@@ -186,10 +186,9 @@ onBeforeUnmount(() => {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  font-size: 0.78rem;
+  font-size: 0.82rem;
   font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  letter-spacing: 0.04em;
   color: var(--read-han);
 }
 .hts-dot {
