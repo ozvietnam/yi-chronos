@@ -1,25 +1,33 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { createApp, nextTick } from "vue";
+import { createApp, nextTick, reactive } from "vue";
 import LuuNguyet2027Card from "./LuuNguyet2027Card.vue";
 
-function makeYear2027() {
+function makeYear(year = 2027, firstPalace = "Nô Bộc") {
   return {
     years: [
       {
-        year: 2027,
+        year,
         year_stem: "Đinh",
         months: Array.from({ length: 12 }, (_, idx) => ({
           month: idx + 1,
           month_can_chi: `Tháng ${idx + 1} âm`,
           hoa: {
-            "Lộc": { star: "Thiên Lương", branch: "Tỵ", palace: idx === 0 ? "Nô Bộc" : "Quan Lộc" },
-            "Quyền": { star: "Tử Vi", branch: "Thìn", palace: "Điền Trạch" },
+            "Lộc": { star: "Thiên Lương", branch: "Tỵ", palace: idx === 0 ? firstPalace : "Quan Lộc" },
+            "Quyền": { star: "Tử Vi", branch: "Thìn", palace: idx === 0 ? "(phụ tinh)" : "Điền Trạch" },
             "Khoa": { star: "Tả Phù", branch: "Mùi", palace: "Thiên Di" },
             "Kỵ": { star: "Vũ Khúc", branch: "Tý", palace: "Tài Bạch" },
           },
         })),
       },
     ],
+  };
+}
+
+function jsonResp(body, ok = true, status = 200) {
+  return {
+    ok,
+    status,
+    text: async () => JSON.stringify(body),
   };
 }
 
@@ -36,11 +44,7 @@ describe("LuuNguyet2027Card", () => {
     document.body.innerHTML = "";
     host = document.createElement("div");
     document.body.appendChild(host);
-    fetchSpy = vi.fn(async () => ({
-      ok: true,
-      status: 200,
-      json: async () => makeYear2027(),
-    }));
+    fetchSpy = vi.fn(async () => jsonResp(makeYear(2027)));
     vi.stubGlobal("fetch", fetchSpy);
   });
 
@@ -49,8 +53,8 @@ describe("LuuNguyet2027Card", () => {
     vi.unstubAllGlobals();
   });
 
-  it("không gọi API khi chưa mở ngăn; khi mở với ngày sinh thì hiện đủ 12 tháng và đổi Nô Bộc thành Cộng sự", async () => {
-    app = createApp(LuuNguyet2027Card, { birthDatetimeLocal: "1990-05-17T08:30" });
+  it("không gọi API khi chưa mở; mở thì hiện 12 tháng, đổi Nô Bộc/phụ tinh, không gọi lặp khi đóng mở lại", async () => {
+    app = createApp(LuuNguyet2027Card, { birthDatetimeLocal: "1990-05-17 08:30" });
     app.mount(host);
     await flush();
     expect(fetchSpy).not.toHaveBeenCalled();
@@ -66,8 +70,35 @@ describe("LuuNguyet2027Card", () => {
     expect(host.querySelectorAll(".ln27-card")).toHaveLength(12);
     expect(host.textContent).toContain("Cộng sự");
     expect(host.textContent).not.toContain("Nô Bộc");
+    expect(host.textContent).toContain("Sao phụ");
+    expect(host.textContent).not.toContain("(phụ tinh)");
     expect(host.textContent).toContain("Thuận lợi");
+    expect(host.textContent).toContain("Chủ động");
+    expect(host.textContent).toContain("Hỗ trợ");
     expect(host.textContent).toContain("Cần giữ nhịp");
+
+    // Đóng rồi mở lại: không gọi API lần 2
+    det.open = false;
+    det.dispatchEvent(new Event("toggle"));
+    det.open = true;
+    det.dispatchEvent(new Event("toggle"));
+    await flush();
+    expect(fetchSpy).toHaveBeenCalledTimes(1);
+  });
+
+  it("hỗ trợ trường hợp backend trả sẵn 'Cộng sự' và gửi tham số mui ADR-0040 cho năm 1970", async () => {
+    fetchSpy.mockResolvedValue(jsonResp(makeYear(2027, "Cộng sự")));
+    const { nhoMui } = await import("../lib/dongHo.js");
+    nhoMui("1970-06-15T07:00", "Etc/GMT-8");
+    app = createApp(LuuNguyet2027Card, { birthDatetimeLocal: "1970-06-15T07:00" });
+    app.mount(host);
+    const det = host.querySelector('[data-test="luu-nguyet-2027"]');
+    det.open = true;
+    det.dispatchEvent(new Event("toggle"));
+    await flush();
+
+    expect(fetchSpy.mock.calls[0][0]).toContain("mui=Etc%2FGMT-8");
+    expect(host.textContent).toContain("Cộng sự");
   });
 
   it("chưa có ngày sinh thì hướng dẫn rõ và không gọi mạng", async () => {
@@ -82,17 +113,63 @@ describe("LuuNguyet2027Card", () => {
     expect(host.querySelector('[data-test="ln27-empty"]')).not.toBeNull();
   });
 
-  it("khi API lỗi thì báo câu dễ hiểu không lộ mã HTTP", async () => {
-    fetchSpy.mockResolvedValue({ ok: false, status: 500, json: async () => ({ detail: "boom" }) });
+  it("lỗi 500 không lộ mã HTTP, bấm Thử lại phục hồi được dữ liệu", async () => {
+    fetchSpy
+      .mockResolvedValueOnce(jsonResp({ detail: "boom" }, false, 500))
+      .mockResolvedValueOnce(jsonResp(makeYear(2027)));
     app = createApp(LuuNguyet2027Card, { birthDatetimeLocal: "1990-05-17T08:30" });
     app.mount(host);
     const det = host.querySelector('[data-test="luu-nguyet-2027"]');
     det.open = true;
-    det.dispatchEvent(new Event("toggle"));
     await flush();
 
     const err = host.querySelector('[role="alert"]').textContent;
     expect(err).not.toContain("500");
     expect(err).not.toContain("boom");
+
+    host.querySelector(".ln27-retry").click();
+    await flush();
+    expect(host.querySelectorAll(".ln27-card")).toHaveLength(12);
+    expect(fetchSpy).toHaveBeenCalledTimes(2);
+  });
+
+  it("phản hồi 200 nhưng mảng years rỗng thì hiện thông báo rõ", async () => {
+    fetchSpy.mockResolvedValue(jsonResp({ years: [] }));
+    app = createApp(LuuNguyet2027Card, { birthDatetimeLocal: "1990-05-17T08:30" });
+    app.mount(host);
+    const det = host.querySelector('[data-test="luu-nguyet-2027"]');
+    det.open = true;
+    await flush();
+    expect(host.querySelector('[data-test="ln27-no-data"]')).not.toBeNull();
+  });
+
+  it("đổi birthDatetimeLocal hoặc targetYear khi đang mở thì gọi lại API và đổi nhãn năm", async () => {
+    let resolveFirst;
+    fetchSpy
+      .mockImplementationOnce(() => new Promise((r) => { resolveFirst = r; }))
+      .mockImplementationOnce(async () => jsonResp(makeYear(2028, "Tài Bạch")));
+
+    const state = reactive({ birth: "1990-05-17T08:30", year: 2027 });
+    app = createApp({
+      components: { LuuNguyet2027Card },
+      setup: () => ({ state }),
+      template: '<LuuNguyet2027Card :birth-datetime-local="state.birth" :target-year="state.year" />',
+    });
+    app.mount(host);
+    const det = host.querySelector('[data-test="luu-nguyet-2027"]');
+    det.open = true;
+    await flush();
+
+    state.year = 2028;
+    await flush();
+    expect(host.querySelector(".ln27-sum").textContent).toContain("năm 2028");
+    expect(host.querySelector(".ln27-sum").textContent).not.toContain("Đinh Mùi");
+
+    // Phản hồi cũ về muộn phải bị bỏ qua (luot)
+    resolveFirst(jsonResp(makeYear(2027, "Nô Bộc")));
+    await flush();
+    expect(host.querySelectorAll(".ln27-card")).toHaveLength(12);
+    expect(host.textContent).toContain("Tiền bạc");
+    expect(host.textContent).not.toContain("Cộng sự");
   });
 });

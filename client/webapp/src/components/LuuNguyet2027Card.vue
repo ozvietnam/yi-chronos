@@ -1,9 +1,10 @@
 <script setup>
 /**
- * Khối xem nhanh 12 tháng Lưu Nguyệt năm Đinh Mùi 2027 (chỉ gọi API khi người xem bấm mở).
- * Dùng chung bảng màu Sơn Mài – Giấy Dó (`--read-*`), lời Việt đời thường, 0 LLM, 0 lưu trữ.
+ * Khối xem nhanh 12 tháng Lưu Nguyệt (tải lười khi người xem mở ngăn).
+ * Dùng chung `getLuuNguyet` (đủ `mui` ADR-0040 và `VITE_API_BASE`), bảng màu `--read-*`, 0 LLM, 0 lưu trữ.
  */
 import { computed, ref, watch } from "vue";
+import { getLuuNguyet } from "../lib/api.js";
 import { loiDeHieu } from "../lib/loiDeHieu.js";
 
 const props = defineProps({
@@ -13,6 +14,7 @@ const props = defineProps({
 
 const dangMo = ref(false);
 const dangTai = ref(false);
+const daTai = ref(false);
 const loi = ref("");
 const duLieu = ref(null);
 let daTaiCho = "";
@@ -33,6 +35,7 @@ const NHAN_CUNG = {
   "Tử Tức": "Con cái",
   "Phu Thê": "Đôi lứa",
   "Huynh Đệ": "Anh em",
+  "(phụ tinh)": "Sao phụ",
 };
 
 const NHAN_BIEN = [
@@ -43,14 +46,16 @@ const NHAN_BIEN = [
 ];
 
 const birthIso = computed(() => {
-  const s = String(props.birthDatetimeLocal || "").trim();
+  const s = String(props.birthDatetimeLocal || "").trim().replace(" ", "T");
   const m = /^(\d{4}-\d{2}-\d{2}T\d{2}:\d{2})(?::(\d{2}))?/.exec(s);
   return m ? `${m[1]}:${m[2] || "00"}` : "";
 });
 
+const nhanNam = computed(() => (props.targetYear === 2027 ? "Đinh Mùi 2027" : `năm ${props.targetYear}`));
+
 const dsThang = computed(() => {
   const ys = Array.isArray(duLieu.value?.years) ? duLieu.value.years : [];
-  const row = ys.find((y) => Number(y?.year) === props.targetYear) || ys[0];
+  const row = ys.find((y) => Number(y?.year) === props.targetYear);
   return Array.isArray(row?.months) ? row.months : [];
 });
 
@@ -60,10 +65,7 @@ function tenCung(raw) {
 }
 
 async function tai() {
-  if (!birthIso.value) {
-    loi.value = "Nhập ngày và giờ sinh ở trên để xem 12 tháng Lưu Nguyệt của riêng bạn.";
-    return;
-  }
+  if (!birthIso.value) return;
   const key = `${birthIso.value}|${props.targetYear}`;
   if ((daTaiCho === key && dsThang.value.length) || dangTaiCho === key) return;
   const cuaLuot = ++luot;
@@ -71,18 +73,23 @@ async function tai() {
   dangTai.value = true;
   loi.value = "";
   try {
-    const url = `/api/tu-vi/luu-nguyet?at=${encodeURIComponent(birthIso.value)}&year_start=${props.targetYear}&year_end=${props.targetYear}`;
-    const r = await fetch(url);
-    const d = await r.json().catch(() => ({}));
+    const d = await getLuuNguyet({
+      at: birthIso.value,
+      yearStart: props.targetYear,
+      yearEnd: props.targetYear,
+    });
     if (cuaLuot !== luot) return;
-    if (!r.ok || !Array.isArray(d?.years)) {
-      loi.value = loiDeHieu(r.ok ? 500 : r.status, d?.detail);
+    if (!Array.isArray(d?.years)) {
+      loi.value = loiDeHieu(500);
       return;
     }
     duLieu.value = d;
     daTaiCho = key;
-  } catch {
-    if (cuaLuot === luot) loi.value = loiDeHieu(0);
+    daTai.value = true;
+  } catch (err) {
+    if (cuaLuot === luot) {
+      loi.value = err?.status ? err.message : loiDeHieu(0);
+    }
   } finally {
     if (cuaLuot === luot) {
       dangTai.value = false;
@@ -96,15 +103,16 @@ function onToggle(ev) {
   if (dangMo.value) tai();
 }
 
-watch(birthIso, (moi, cu) => {
-  if (moi !== cu) {
+watch([birthIso, () => props.targetYear], ([moiSinh, moiNam], [cuSinh, cuNam]) => {
+  if (moiSinh !== cuSinh || moiNam !== cuNam) {
     luot += 1;
     duLieu.value = null;
     daTaiCho = "";
     dangTaiCho = "";
+    daTai.value = false;
     dangTai.value = false;
     loi.value = "";
-    if (dangMo.value && moi) tai();
+    if (dangMo.value && moiSinh) tai();
   }
 });
 </script>
@@ -112,7 +120,7 @@ watch(birthIso, (moi, cu) => {
 <template>
   <details class="ln27" data-test="luu-nguyet-2027" @toggle="onToggle">
     <summary class="ln27-sum">
-      Xem 12 tháng Lưu Nguyệt Đinh Mùi {{ targetYear }} (lời Việt dễ hiểu)
+      Xem 12 tháng Lưu Nguyệt {{ nhanNam }} (lời Việt dễ hiểu)
     </summary>
 
     <div class="ln27-body">
@@ -147,6 +155,10 @@ watch(birthIso, (moi, cu) => {
           </dl>
         </article>
       </div>
+      <p v-else-if="daTai" class="ln27-hint" data-test="ln27-no-data">
+        Chưa có dữ liệu Lưu Nguyệt cho năm {{ targetYear }}.
+        <button type="button" class="ln27-retry" @click="daTaiCho = ''; tai()">Thử lại</button>
+      </p>
       <p class="ln27-note">
         Tham khảo nhịp vận từng tháng âm lịch để chủ động sắp xếp thời gian và công sức — không phán định cứng.
       </p>
@@ -189,7 +201,7 @@ watch(birthIso, (moi, cu) => {
   color: var(--read-text-soft);
 }
 .ln27-err {
-  color: var(--read-vermilion);
+  color: var(--read-vermilion-text);
 }
 .ln27-retry {
   margin-left: 8px;
@@ -253,7 +265,7 @@ watch(birthIso, (moi, cu) => {
   text-align: right;
 }
 .ln27-ky dt {
-  color: var(--read-vermilion);
+  color: var(--read-vermilion-text);
 }
 .ln27-note {
   font-size: 0.8rem;
