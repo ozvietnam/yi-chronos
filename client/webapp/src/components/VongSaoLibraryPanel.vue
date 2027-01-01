@@ -26,6 +26,17 @@ const filtered = computed(() => {
   );
 });
 
+const searchPlaceholder = computed(() => {
+  const examples = stars.value
+    .slice(0, 2)
+    .map((s) => String(s?.sao_vi || "").trim())
+    .filter(Boolean)
+    .join(", ");
+  return examples
+    ? `Tìm trong ${stars.value.length} phụ/vòng sao (vd ${examples})…`
+    : `Tìm trong ${stars.value.length} phụ/vòng sao…`;
+});
+
 const selectedTotalCount = computed(() => {
   if (!selected.value) return 0;
   return (
@@ -74,7 +85,7 @@ async function toggle() {
       <template v-else-if="stars.length">
         <p class="vsl-disclaimer">{{ disclaimer }}</p>
         <input v-model="kw" class="vsl-search" type="search"
-          :placeholder="stars.length ? `Tìm trong ${stars.length} phụ/vòng sao (vd ${stars.slice(0, 2).map((s) => s.sao_vi).filter(Boolean).join(', ')})…` : 'Tìm phụ/vòng sao…'" />
+          :placeholder="searchPlaceholder" />
 
         <div class="vsl-grid">
           <button
