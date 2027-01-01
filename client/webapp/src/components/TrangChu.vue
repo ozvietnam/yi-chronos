@@ -313,7 +313,10 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
         >Tải cẩm nang Tết 2027 (PDF)</a>
       </div>
       <div class="tc-tet-luu-nguyet">
-        <LuuNguyet2027Card :birth-datetime-local="activePerson?.birth_datetime_local?.slice(0, 16) || ''" />
+        <LuuNguyet2027Card
+          :birth-datetime-local="activePerson?.birth_datetime_local?.slice(0, 16) || ''"
+          :gender="activePerson?.gender || 'nam'"
+        />
       </div>
     </section>
 
