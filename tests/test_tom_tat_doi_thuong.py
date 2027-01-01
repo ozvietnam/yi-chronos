@@ -130,4 +130,7 @@ def test_suy_ten_cuc_va_truc_8_chang_dai_van():
     assert len(dang_di) == 1
     assert dang_di[0]["khoang_tuoi"] == "35–44"
     assert dang_di[0]["nhan_ngan"] == "Nhà cửa"
+    no_boc_item = [c for c in tt["cac_chang_dai_van"] if c["cung"] == "no_boc"][0]
+    assert no_boc_item["cung_ten"] == "Cộng sự"
+    assert "Nô Bộc" not in str(tt)
     assert "—" not in tt["loi_nhac"]

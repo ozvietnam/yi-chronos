@@ -97,6 +97,13 @@ _GOI_Y_VAN_HANH: dict[str, str] = {
 }
 
 
+def _ten_cung_hien_thi(ma_cung: str) -> str:
+    """Hiển thị tên cung thân thiện trên Tầng 1 (tránh từ phong kiến 'Nô Bộc')."""
+    if ma_cung == "no_boc":
+        return _NHAN_NGAN_CUNG["no_boc"]
+    return vi_palace(ma_cung)
+
+
 def lam_sach_cau(cau: str) -> str:
     s = re.sub(r"\s+", " ", (cau or "").strip())
     if not s:
@@ -267,7 +274,7 @@ def dung_tom_tat(la_so: dict, muoi_hai: list[dict] | None = None) -> dict:
             "tuoi_mu": dv.get("age_mu"),
             "khoang_tuoi": f"{dv['start_age']}–{dv['end_age']} tuổi",
             "cung": cung_dv,
-            "cung_ten": vi_palace(cung_dv),
+            "cung_ten": _ten_cung_hien_thi(cung_dv),
             "chu_de_doi_song": _TEN_MA_HOA_CUNG.get(cung_dv, ""),
             "goi_y_van_hanh": _GOI_Y_VAN_HANH.get(cung_dv, ""),
         }
@@ -306,7 +313,7 @@ def dung_tom_tat(la_so: dict, muoi_hai: list[dict] | None = None) -> dict:
             "ket_thuc": ket_thuc,
             "khoang_tuoi": f"{bat_dau}–{ket_thuc}",
             "cung": ma_cung,
-            "cung_ten": vi_palace(ma_cung),
+            "cung_ten": _ten_cung_hien_thi(ma_cung),
             "nhan_ngan": _NHAN_NGAN_CUNG.get(ma_cung, vi_palace(ma_cung)),
             "chu_de_doi_song": _TEN_MA_HOA_CUNG.get(ma_cung, ""),
             "dang_di": dang_di,

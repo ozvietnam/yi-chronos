@@ -206,7 +206,12 @@ _CUNG_LA_GI = {
     "thien_di": "ra ngoài, giao tiếp", "tat_ach": "sức khỏe", "tai_bach": "tiền bạc", "tu_tuc": "con cái",
     "phu_the": "vợ chồng", "huynh_de": "anh chị em",
 }
-_HOA_VI = {"hoa_loc": "hóa Lộc", "hoa_quyen": "hóa Quyền", "hoa_khoa": "hóa Khoa", "hoa_ky": "hóa Kỵ"}
+_HOA_VI = {
+    "hoa_loc": "tăng thuận lợi",
+    "hoa_quyen": "tăng chủ động",
+    "hoa_khoa": "tăng hỗ trợ",
+    "hoa_ky": "dễ vướng bận",
+}
 
 
 def _loi_mo_dau(la_so: dict, xung: str) -> str:
@@ -241,13 +246,13 @@ def _loi_mo_dau(la_so: dict, xung: str) -> str:
         dong += ["", cau]
     ba = [(f, fn_to_chi.get(f)) for f in ("tai_bach", "quan_loc", "thien_di") if fn_to_chi.get(f)]
     if ba:
-        dong += ["", "**Ba cung cùng nhìn về Mệnh** (sách gọi là tam phương tứ chính — phải đọc cùng với Mệnh):"]
+        dong += ["", "**Ba mặt đời sống luôn nhìn về bản thân** (phải đọc liền mạch cùng nhau):"]
         dong += [f"- {vi_palace(f)} ({_CUNG_LA_GI[f]}) ở {vi_chi(c)}: {sao_o(c)}" for f, c in ba]
     hoa = [h for h in (la_so.get("tu_hoa") or []) if isinstance(h, dict) and h.get("star")]
     if hoa:
         ds = [f"{vi_star(h['star'])} {_HOA_VI.get(h.get('hoa'), h.get('hoa'))}"
               + (f" (ở cung {vi_palace(h['palace_fn'])})" if h.get("palace_fn") else "") for h in hoa]
-        dong += ["", f"**Bốn sao đổi tính theo năm sinh** (Tứ Hóa của năm {vi_can(la_so['can'])}): " + "; ".join(ds) + "."]
+        dong += ["", f"**Bốn sắc thái đổi tính theo năm sinh** (năm {vi_can(la_so['can'])}): " + "; ".join(ds) + "."]
     dv = la_so.get("dai_van_hien_tai") or {}
     if dv.get("start_age") is not None and dv.get("age_mu"):
         cung = dv.get("fn") or chi_to_fn.get(dv.get("chi"))
