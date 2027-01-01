@@ -153,8 +153,9 @@ def std_meridian_for_tz(timezone: str | None, *, at_dt: datetime | None = None) 
         if offset is None:
             return 105.0
         meridian = (offset.total_seconds() / 3600.0) * 15.0
-        if math.isfinite(meridian) and -180.0 <= meridian <= 180.0:
-            return round(meridian, 4)
+        if math.isfinite(meridian):
+            wrapped = ((meridian + 180.0) % 360.0) - 180.0
+            return round(wrapped, 4)
     except (ZoneInfoNotFoundError, ValueError, OverflowError):
         pass
     return 105.0
@@ -188,7 +189,8 @@ def compute_true_solar_time(
         - 0.014615 * math.cos(2.0 * b)
         - 0.040849 * math.sin(2.0 * b)
     )
-    lon_offset_min = (lon - meridian) * 4.0
+    delta_deg = ((lon - meridian + 180.0) % 360.0) - 180.0
+    lon_offset_min = delta_deg * 4.0
     total_offset_min = lon_offset_min + eot_min
     solar_dt = dt + timedelta(minutes=total_offset_min)
 

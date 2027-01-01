@@ -50,3 +50,22 @@ def test_quiet_chart_returns_empty_v6_lists() -> None:
     res = evaluate_global_combos(neutral_pillars)
     assert res["thien_khac_dia_xung"] == []
     assert res["tham_hop_vong_xung"] == []
+
+
+def test_std_meridian_and_solar_time_wrap_across_antimeridian() -> None:
+    from datetime import datetime
+    from engine.bat_tu.holistic_verifier import compute_true_solar_time, std_meridian_for_tz
+
+    # Pacific/Auckland mùa hè (UTC+13 → 195°E quấn vòng thành -165.0°)
+    auck_m = std_meridian_for_tz("Pacific/Auckland", at_dt=datetime(2020, 1, 15, 10, 0))
+    assert auck_m == -165.0
+    auck_tst = compute_true_solar_time("2020-01-15T10:00", lon_deg=174.76, std_meridian_deg=auck_m)
+    assert auck_tst["solar_datetime"].startswith("2020-01-15T08:3")
+    assert auck_tst["solar_hour_branch"] == "Thìn"
+
+    # Pacific/Kiritimati (UTC+14 → 210°E quấn vòng thành -150.0°)
+    assert std_meridian_for_tz("Pacific/Kiritimati", at_dt=datetime(2020, 1, 15, 10, 0)) == -150.0
+
+    # Chiều ngược đường đổi ngày: UTC-11 (-165°), lon=+179°E → delta = -16°, lệch ~-64 phút
+    niue_tst = compute_true_solar_time("2020-01-15T10:00", lon_deg=179.0, std_meridian_deg=-165.0)
+    assert niue_tst["solar_datetime"].startswith("2020-01-15T08:")
