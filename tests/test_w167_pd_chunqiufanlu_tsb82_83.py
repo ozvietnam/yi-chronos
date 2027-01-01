@@ -195,8 +195,17 @@ def test_w167_domain_accuracy_and_scholarly_notes() -> None:
         "Bính Ngọ",
         "Tân Hợi",
         "Thọ giả, Thù dã",
+        "Tuân Tức",
+        "án nước Tấn",
+        "30 dặm",
+        "20 dặm",
+        "15 dặm",
+        "Xuân Từ",
+        "chữ Nhiệm",
     ):
         assert req in cq, f"Missing marker in Xuân Thu Phồn Lộ: {req}"
+    for bad in ("Khổng Tức", "Trận Trịnh Tấn", "7,5 dặm", "Xuân Thược"):
+        assert bad not in cq, f"Stale error in Xuân Thu Phồn Lộ: {bad}"
 
     tsb = (
         _ROOT
@@ -223,6 +232,7 @@ def test_w167_domain_accuracy_and_scholarly_notes() -> None:
         "800",
         "Chu Thầm",
         "Lư Bỉnh An",
+        "Vương Ngao",
         "81.000+",
         "1.700+",
         "3.199",
@@ -230,5 +240,12 @@ def test_w167_domain_accuracy_and_scholarly_notes() -> None:
         "3.200.000+",
         "Chu Khắc Dụng",
         "sĩ khí",
+        "Thanh miêu",
+        "Tôn Bàng",
+        "Phủng Nhật Thiên Vũ",
+        "Dương Thận Căng",
+        "2 phủ",
     ):
         assert req in tsb, f"Missing marker in Đồ Thư Biên Q.82-83: {req}"
+    for bad in ("Thanh miao", "Vương Cao", "Vũ Xưng Huy Nhật", "Dương Mẫn Căng", "Bình Nguyên Gia", "2 đấu/người"):
+        assert bad not in tsb, f"Stale error in Đồ Thư Biên Q.82-83: {bad}"
