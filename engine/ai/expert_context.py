@@ -69,7 +69,7 @@ def _retriever():
             return None
         return ChunkAtomRetriever(p)
     except Exception as e:
-        logger.info("expert_context: retriever init lỗi → tắt RAG: %s", str(e)[:80])
+        logger.info("expert_context: retriever init lỗi → tắt RAG: %s", type(e).__name__)
         return None
 
 
@@ -176,7 +176,7 @@ def build_expert_context(
             from engine.yi_wiki.strata12_grounding import build_strata12_grounding_block
             return build_strata12_grounding_block(question, agent_id, chart_data=chart_data, limit=limit)
         except Exception as e:
-            logger.info("expert_context strata12 skip (%s): %s", agent_id, str(e)[:80])
+            logger.info("expert_context strata12 skip (%s): %s", agent_id, type(e).__name__)
             return ""
 
     strata_school = _STRATA12_SCHOOL_BY_AGENT.get(agent_id)
@@ -211,7 +211,7 @@ def build_expert_context(
                         co = {a.atom_id for a in han}
                         atoms = han + [a for a in atoms if a.atom_id not in co]
                     except Exception as e:
-                        logger.info("expert_context: bỏ qua bản chữ Hán: %s", str(e)[:80])
+                        logger.info("expert_context: bỏ qua bản chữ Hán: %s", type(e).__name__)
 
                 body = _fmt(atoms, limit)
                 if body:
@@ -224,7 +224,7 @@ def build_expert_context(
                         "KHÔNG gọi là lời sách)\n" + body
                     )
         except Exception as e:
-            logger.info("expert_context skip (%s): %s", agent_id, str(e)[:80])
+            logger.info("expert_context skip (%s): %s", agent_id, type(e).__name__)
 
     s12_block = ""
     if strata_school:
@@ -237,7 +237,7 @@ def build_expert_context(
                 limit=min(2, max(1, limit)) if fts_block else limit,
             )
         except Exception as e:
-            logger.info("expert_context strata12 skip (%s): %s", agent_id, str(e)[:80])
+            logger.info("expert_context strata12 skip (%s): %s", agent_id, type(e).__name__)
 
     # Ưu tiên giữ trọn khối FTS5 (đúng ngân sách 6.000 ký tự của 4 môn cũ), chỉ ghép s12 nếu còn chỗ — tránh cắt giữa dòng.
     if fts_block and s12_block:
