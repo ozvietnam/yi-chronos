@@ -24,7 +24,16 @@ import re
 from datetime import datetime, timedelta, timezone
 
 _GMT7 = timezone(timedelta(hours=7))
-_ISO_Z_RE = re.compile(r"\A\d{4}-\d{2}-\d{2}[Tt ]\d{2}:\d{2}(?::\d{2}(?:[.,]\d+)?)?[Zz]\Z")
+_ISO_Z_RE = re.compile(r"\A\d{4}-\d{2}-\d{2}[Tt ]\d{2}:\d{2}(?::\d{2}(?:[.,]\d+)?)?[Zz]\Z", re.ASCII)
+ISO_Z_RE = _ISO_Z_RE
+
+
+def norm_iso_z(raw: object) -> str:
+    """Chỉ đổi hậu tố `Z`/`z` sang `+00:00` khi khớp đúng ISO datetime ASCII hợp lệ (chặn quirk Python 3.14)."""
+    if not isinstance(raw, str):
+        return ""
+    s = raw.strip()
+    return f"{s[:-1]}+00:00" if ISO_Z_RE.match(s) else s
 MIEN = ("bac", "nam")  # ranh là vĩ tuyến 17: từ Vĩnh Linh trở ra là "bac"
 
 _D = datetime
@@ -180,9 +189,7 @@ def _doc(chuoi) -> datetime | None:
     """Đọc ngày KÈM giờ. Chỉ có ngày, hay chữ không đọc được: None (nơi gọi tự báo lỗi như trước)."""
     if not isinstance(chuoi, str) or len(chuoi.strip()) <= 10:
         return None
-    s = chuoi.strip()
-    if _ISO_Z_RE.match(s):
-        s = s[:-1] + "+00:00"
+    s = norm_iso_z(chuoi)
     try:
         return datetime.fromisoformat(s)
     except ValueError:
