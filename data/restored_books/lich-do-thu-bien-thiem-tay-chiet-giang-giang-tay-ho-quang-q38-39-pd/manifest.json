@@ -1,0 +1,25 @@
+{
+  "book_id": "lich-do-thu-bien-thiem-tay-chiet-giang-giang-tay-ho-quang-q38-39-pd",
+  "title_vi": "Đồ Thư Biên Quyển 38–39 (Thiểm Tây · Chiết Giang · Giang Tây · Hồ Quảng)",
+  "title_orig": "Do Thu Bien Quyen 38-39 (Chuong Hoang · Thiem Tay Chiet Giang Giang Tay Ho Quang Do Tu)",
+  "author": "Chương Hoàng (Minh, Tứ Khố Toàn Thư)",
+  "author_vi": "Chương Hoàng (soạn giả Đồ Thư Biên thời Minh · bản Khâm Định Tứ Khố Toàn Thư)",
+  "era_vi": "Minh (Khâm Định Tứ Khố Toàn Thư)",
+  "school": "phong_thuy",
+  "subject_id": "lich_phong_thuy",
+  "source_edition": "Văn bản công sản Khâm Định Tứ Khố Toàn Thư — Đồ Thư Biên Quyển 38 và Quyển 39",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Đồ Thư Biên Quyển 38–39 của Chương Hoàng trên văn bản sạch Tứ Khố Toàn Thư: 28.651 ký tự (Q.38 16.861 + Q.39 11.789) / 124 dòng / 27.259 chữ Hán gồm chữ mở rộng Ext-B 2239E (4 lượt) và 248E5 (1 lượt) cùng 615 cặp ngoặc tiểu chú nguyên bản. Bao quát tứ đại tỉnh trọng yếu là Thiểm Tây (Bình Lương, Cố Nguyên, Tam Biên và Trà Mã Ty), Chiết Giang (Hàng Gia Hồ, Định Hải phòng Oa, hải vận và Tam Giang – Thái Hồ), Giang Tây (Cửu Giang – Hồ Khẩu – Bà Dương – Nam Cống) và Hồ Quảng (15 phủ, Linh Lăng – Kinh Tương – Trấn Cấp và đồn điền quân dân). Tủ sách lich_phong_thuy / phong_thuy.",
+  "bytes_utf8": 38572
+}

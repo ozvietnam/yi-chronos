@@ -1,0 +1,25 @@
+{
+  "book_id": "dong-y-thap-tu-kinh-phat-huy-hoat-tho-pd",
+  "title_vi": "Thập Tứ Kinh Phát Huy (Hoạt Thọ · Hệ Thống 14 Kinh Lạc & 657 Huyệt Vị)",
+  "title_orig": "Thap Tu Kinh Phat Huy (Nguyen Hoat Tho 1341 · 12 Chinh Kinh + Nham Doc + Ky Kinh Bat Mach)",
+  "author": "Hoạt Thọ (Hoạt Bá Nhân, Nguyên 1341)",
+  "author_vi": "Hoạt Thọ (tự Bá Nhân, hiệu Anh Ninh Sinh, quê Hứa Xương; kèm Tựa Thịnh Ứng Dương 1528, Tống Liêm và Lữ Phục 1364)",
+  "era_vi": "Nguyên Chí Chính nguyên niên (1341) · Bản san khắc Gia Tĩnh 1528",
+  "school": "dong_y_van_khi",
+  "subject_id": "kinh_dich",
+  "source_edition": "Văn bản công sản trọn 3 quyển kèm 4 bài Tựa, Phàm lệ 5 điều và ca quyết 14 kinh mạch",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Thập Tứ Kinh Phát Huy của Hoạt Thọ trên văn bản sạch công sản: 25.029 ký tự / 111 dòng / 20.304 chữ Hán chuẩn CJK (0 chữ mở rộng hiếm). Hệ thống hóa 12 Chính Kinh (606 huyệt hai bên) hợp cùng Đốc Mạch (27 huyệt) và Nhâm Mạch (24 huyệt) thành 657 huyệt toàn thân, đối chiếu Kim Lan Tuần Kinh và bình giải Sáu Kỳ Kinh còn lại (Âm Dương Kiều, Âm Dương Duy, Xung, Đới). Tủ sách kinh_dich / dong_y_van_khi.",
+  "bytes_utf8": 47181
+}
