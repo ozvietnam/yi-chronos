@@ -160,6 +160,24 @@ describe("Đợt 312 — Chặn non-JSON / mảng JSON & race ở NguHanhDoHinh,
       expect(tenCards[0].textContent).toContain("Thiên nhiên:");
       expect(tenCards[0].textContent).toContain("Đời sống 2027:");
       expect(tenCards[0].textContent).toContain("Cách giữ nhịp:");
+      expect(conCards[0].textContent + conCards[1].textContent + tenCards[0].textContent + tenCards[1].textContent).not.toMatch(/khung họp|sau giờ làm|khung 90 phút/i);
+      expect(conCards[0].textContent).toContain("giờ đọc");
+      expect(tenCards[0].textContent).toContain("giờ ngủ");
+
+      vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({
+        bat_tu: { nhat_chu: "Giáp", nhat_chu_hanh: "Mộc", than: "vượng", hanh_con_can: null, huong_nuoi: "Cân đối." },
+        cung: [],
+        paradigm: "Tham khảo.",
+      }), { status: 200 })));
+      conBtn.click();
+      await flush();
+      const selCon2 = host.querySelector("select.pp-sel");
+      selCon2.value = "gd-0054";
+      selCon2.dispatchEvent(new Event("change"));
+      await flush();
+      host.querySelector(".gd2-run").click();
+      await flush();
+      expect(host.querySelectorAll('[data-test="gia-dao-con-dual-imagery"] .gd2-dual-card').length).toBe(1);
     } finally {
       persons.value = prevPersons;
       activePersonId.value = prevActive;
