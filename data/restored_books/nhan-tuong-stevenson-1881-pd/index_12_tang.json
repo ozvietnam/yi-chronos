@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-stevenson-1881-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Virginibus Puerisque, and Other Papers (London: C. Kegan Paul & Co., 1881) về sự thật trong giao tiếp, ánh nhìn và sắc mặt tự nhiên, sức nặng của im lặng và niềm vui hành trình.",
+  "monographs": [
+    {
+      "slug": "rl-01-su-that-can-tim-va-noi-ro",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Sự thật cần được tìm hiểu kỹ rồi mới diễn đạt chính xác",
+      "title_zh": "IV · Truth of Intercourse (1881)",
+      "primary_source_url": "https://archive.org/details/buspuerisstevvirginirich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "truth is one ; it has first to be discovered, then justly and exactly uttered.",
+      "summary_vi": "Tư duy khoa học ngay trong giao tiếp đời thường: muốn Tâm & Ngôn hành trung thực, ta phải chậm lại kiểm chứng sự việc thật trước khi cất lời, thay vì vội nói theo cảm xúc nhất thời.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu văn học thế kỷ XIX phạm vi công cộng (Robert Louis Stevenson, London: C. Kegan Paul & Co., 1881, Internet Archive). Chỉ dùng để tự quán sát sự chân thật trong giao tiếp, ánh nhìn biểu cảm và niềm vui lao động — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Diễn đạt chính xác cũng cần biết thừa nhận phần mình chưa biết rõ.",
+      "author_context": {
+        "era_vi": "Scotland / Anh thế kỷ XIX — ấn bản đầu London: C. Kegan Paul & Co., 1881 (Internet Archive)",
+        "authors_vi": "Robert Louis Stevenson (Virginibus Puerisque, and Other Papers, 1881)",
+        "foundational_axioms_vi": "Nói sự thật là kỹ năng cần tìm hiểu kỹ trước khi phát biểu; cử chỉ và ánh nhìn truyền cảm chân thật hơn lời sáo rỗng; đi đường với hy vọng quý hơn điểm đến cuối cùng.",
+        "polemical_target_vi": "Sự im lặng hờn dỗi gây hiểu lầm, vẻ mặt cứng đờ khép kín và tâm lý chạy gấp tới đích mà quên sống trọn từng chặng."
+      }
+    },
+    {
+      "slug": "rl-02-anh-nhin-va-sac-mat",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Ánh nhìn, cử chỉ và sắc hồng hay tái trên mặt thường nói thật hơn lời dài",
+      "title_zh": "IV · Truth of Intercourse (1881)",
+      "primary_source_url": "https://archive.org/details/buspuerisstevvirginirich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Groans and tears, looks and gestures, a flush or a paleness, are often the most clear reporters of the heart",
+      "summary_vi": "Câu văn gặp thẳng Khí sắc hiện trường: sắc mặt nóng bừng hay tái đi, nhịp thở sâu hay nén lại là những dấu hiệu ngắn hạn báo rõ cảm xúc đang lên — để ta biết lắng nghe nhẹ nhàng hơn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu văn học thế kỷ XIX phạm vi công cộng (Robert Louis Stevenson, London: C. Kegan Paul & Co., 1881, Internet Archive). Chỉ dùng để tự quán sát sự chân thật trong giao tiếp, ánh nhìn biểu cảm và niềm vui lao động — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Sắc mặt nhợt hay đỏ cũng dễ do thời tiết, ánh sáng hoặc thiếu ngủ — tuyệt đối không quy chụp tâm địa.",
+      "author_context": {
+        "era_vi": "Scotland / Anh thế kỷ XIX — ấn bản đầu London: C. Kegan Paul & Co., 1881 (Internet Archive)",
+        "authors_vi": "Robert Louis Stevenson (Virginibus Puerisque, and Other Papers, 1881)",
+        "foundational_axioms_vi": "Nói sự thật là kỹ năng cần tìm hiểu kỹ trước khi phát biểu; cử chỉ và ánh nhìn truyền cảm chân thật hơn lời sáo rỗng; đi đường với hy vọng quý hơn điểm đến cuối cùng.",
+        "polemical_target_vi": "Sự im lặng hờn dỗi gây hiểu lầm, vẻ mặt cứng đờ khép kín và tâm lý chạy gấp tới đích mà quên sống trọn từng chặng."
+      }
+    },
+    {
+      "slug": "rl-03-guong-mat-song-dong",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Một gương mặt sống động đáp nhịp với cảm xúc chân thật đáng quý hơn vẻ cứng đờ",
+      "title_zh": "IV · Truth of Intercourse (1881)",
+      "primary_source_url": "https://archive.org/details/buspuerisstevvirginirich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "to have a lively and not a stolid countenance ; to have looks to correspond with every feeling",
+      "summary_vi": "Đối xứng đẹp với Luận Ngữ · Tử Lộ (#99): Tình thái tự nhiên không phải nét mặt hoàn hảo đứng yên như tượng, mà là sự chân thành khi ánh mắt dịu lại cùng lời nói ấm áp.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu văn học thế kỷ XIX phạm vi công cộng (Robert Louis Stevenson, London: C. Kegan Paul & Co., 1881, Internet Archive). Chỉ dùng để tự quán sát sự chân thật trong giao tiếp, ánh nhìn biểu cảm và niềm vui lao động — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Một số người ít biểu cảm tự nhiên vì tính trầm hoặc mệt; không ép ai phải diễn nét mặt vui.",
+      "author_context": {
+        "era_vi": "Scotland / Anh thế kỷ XIX — ấn bản đầu London: C. Kegan Paul & Co., 1881 (Internet Archive)",
+        "authors_vi": "Robert Louis Stevenson (Virginibus Puerisque, and Other Papers, 1881)",
+        "foundational_axioms_vi": "Nói sự thật là kỹ năng cần tìm hiểu kỹ trước khi phát biểu; cử chỉ và ánh nhìn truyền cảm chân thật hơn lời sáo rỗng; đi đường với hy vọng quý hơn điểm đến cuối cùng.",
+        "polemical_target_vi": "Sự im lặng hờn dỗi gây hiểu lầm, vẻ mặt cứng đờ khép kín và tâm lý chạy gấp tới đích mà quên sống trọn từng chặng."
+      }
+    },
+    {
+      "slug": "rl-04-loi-noi-doi-trong-im-lang",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Những sự che giấu nặng nề nhất đôi khi nằm ngay trong sự im lặng",
+      "title_zh": "IV · Truth of Intercourse (1881)",
+      "primary_source_url": "https://archive.org/details/buspuerisstevvirginirich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "The cruellest lies are often told in silence.",
+      "summary_vi": "Lời nhắc sắc sảo về Âm chủ liễm (音主斂): im lặng lắng nghe để hiểu thì quý, nhưng im lặng hờn dỗi khiến người thương phải đoán mò chỉ làm không khí nặng nề hơn. Một câu nói rõ ràng đúng lúc hóa giải cả trăm hiểu lầm.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu văn học thế kỷ XIX phạm vi công cộng (Robert Louis Stevenson, London: C. Kegan Paul & Co., 1881, Internet Archive). Chỉ dùng để tự quán sát sự chân thật trong giao tiếp, ánh nhìn biểu cảm và niềm vui lao động — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Nói rõ không có nghĩa là nói lúc đang nóng; có thể hẹn lại khi bình tĩnh hơn để trao đổi.",
+      "author_context": {
+        "era_vi": "Scotland / Anh thế kỷ XIX — ấn bản đầu London: C. Kegan Paul & Co., 1881 (Internet Archive)",
+        "authors_vi": "Robert Louis Stevenson (Virginibus Puerisque, and Other Papers, 1881)",
+        "foundational_axioms_vi": "Nói sự thật là kỹ năng cần tìm hiểu kỹ trước khi phát biểu; cử chỉ và ánh nhìn truyền cảm chân thật hơn lời sáo rỗng; đi đường với hy vọng quý hơn điểm đến cuối cùng.",
+        "polemical_target_vi": "Sự im lặng hờn dỗi gây hiểu lầm, vẻ mặt cứng đờ khép kín và tâm lý chạy gấp tới đích mà quên sống trọn từng chặng."
+      }
+    },
+    {
+      "slug": "rl-05-mat-va-ban-tay-ke-chuyen",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Trong mắt người họa sĩ, gương mặt và đôi bàn tay luôn kể chuyện rõ ràng",
+      "title_zh": "Some Portraits by Raeburn (1881)",
+      "primary_source_url": "https://archive.org/details/buspuerisstevvirginirich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "a face or a hand was something plain and legible.",
+      "summary_vi": "Góc nhìn nghệ thuật về Thần cốt — nối lại 4 kênh Mặt, Tay, Giọng, Tâm: bàn tay quen làm việc và ánh mắt quen tập trung luôn giữ dấu ấn của thói quen sống lâu ngày hơn mọi lời quảng cáo.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu văn học thế kỷ XIX phạm vi công cộng (Robert Louis Stevenson, London: C. Kegan Paul & Co., 1881, Internet Archive). Chỉ dùng để tự quán sát sự chân thật trong giao tiếp, ánh nhìn biểu cảm và niềm vui lao động — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Nghệ thuật chân dung nhìn để thấu hiểu nhân văn, không dùng để bói toán giàu nghèo hay tuổi thọ.",
+      "author_context": {
+        "era_vi": "Scotland / Anh thế kỷ XIX — ấn bản đầu London: C. Kegan Paul & Co., 1881 (Internet Archive)",
+        "authors_vi": "Robert Louis Stevenson (Virginibus Puerisque, and Other Papers, 1881)",
+        "foundational_axioms_vi": "Nói sự thật là kỹ năng cần tìm hiểu kỹ trước khi phát biểu; cử chỉ và ánh nhìn truyền cảm chân thật hơn lời sáo rỗng; đi đường với hy vọng quý hơn điểm đến cuối cùng.",
+        "polemical_target_vi": "Sự im lặng hờn dỗi gây hiểu lầm, vẻ mặt cứng đờ khép kín và tâm lý chạy gấp tới đích mà quên sống trọn từng chặng."
+      }
+    },
+    {
+      "slug": "rl-06-len-duong-voi-hy-vong",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Lên đường với niềm hy vọng còn đẹp hơn chạm đích, và thành công thật là biết bền lòng làm việc",
+      "title_zh": "El Dorado (1881)",
+      "primary_source_url": "https://archive.org/details/buspuerisstevvirginirich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "to travel hopefully is a better thing than to arrive, and the true success is to labour.",
+      "summary_vi": "Lời kết lịch sử cho mốc tròn 100 ấn phẩm Đông–Tây (50 Đông · 50 Tây): hiểu người và rèn mình không có vạch đích cuối cùng để ngồi yên. Niềm vui nằm ngay trong từng ngày ngủ đủ, thở sâu, nói thật và làm việc tử tế.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu văn học thế kỷ XIX phạm vi công cộng (Robert Louis Stevenson, London: C. Kegan Paul & Co., 1881, Internet Archive). Chỉ dùng để tự quán sát sự chân thật trong giao tiếp, ánh nhìn biểu cảm và niềm vui lao động — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu văn học phục vụ nghiên cứu văn hóa và tự phản tư; không thay chẩn đoán y khoa.",
+      "author_context": {
+        "era_vi": "Scotland / Anh thế kỷ XIX — ấn bản đầu London: C. Kegan Paul & Co., 1881 (Internet Archive)",
+        "authors_vi": "Robert Louis Stevenson (Virginibus Puerisque, and Other Papers, 1881)",
+        "foundational_axioms_vi": "Nói sự thật là kỹ năng cần tìm hiểu kỹ trước khi phát biểu; cử chỉ và ánh nhìn truyền cảm chân thật hơn lời sáo rỗng; đi đường với hy vọng quý hơn điểm đến cuối cùng.",
+        "polemical_target_vi": "Sự im lặng hờn dỗi gây hiểu lầm, vẻ mặt cứng đờ khép kín và tâm lý chạy gấp tới đích mà quên sống trọn từng chặng."
+      }
+    }
+  ]
+}

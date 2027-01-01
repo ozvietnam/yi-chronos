@@ -145,7 +145,7 @@ COPY \
     data/published/kinh-dich-kinh-truyen-thich-tu-v1.0.pdf \
     data/published/kinh-dich-thuyet-van-giai-tu-v1.0.pdf \
     ./embedded_data/published/
-# Nhóm PDF tường minh 2/3 (87 tệp, 0 glob)
+# Nhóm PDF tường minh 2/3 (89 tệp, 0 glob)
 COPY \
     data/published/kinh-thi-dich-truyen-bat-cung-v1.0.pdf \
     data/published/ky-mon-don-giap-dien-nghia-v1.0.pdf \
@@ -214,6 +214,7 @@ COPY \
     data/published/nhan-tuong-luan-ngu-thai-ba-v1.0.pdf \
     data/published/nhan-tuong-luan-ngu-ve-linh-cong-v1.0.pdf \
     data/published/nhan-tuong-luan-ngu-tu-han-v1.0.pdf \
+    data/published/nhan-tuong-luan-ngu-tu-lo-v1.0.pdf \
     data/published/nhan-tuong-luan-ngu-ung-da-v1.0.pdf \
     data/published/nhan-tuong-luan-ngu-vi-chinh-v1.0.pdf \
     data/published/nhan-tuong-ma-y-thai-thanh-v1.0.pdf \
@@ -245,6 +246,7 @@ COPY \
     data/published/nhan-tuong-sherrington-1906-v1.0.pdf \
     data/published/nhan-tuong-spectator-1894-v1.0.pdf \
     data/published/nhan-tuong-spinoza-ethics-1901-v1.0.pdf \
+    data/published/nhan-tuong-stevenson-1881-v1.0.pdf \
     data/published/nhan-tuong-thiet-quan-dao-hua-phu-v1.0.pdf \
     data/published/nhan-tuong-thoreau-walden-1882-v1.0.pdf \
     data/published/nhan-tuong-titchener-1896-v1.0.pdf \
