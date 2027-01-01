@@ -84,6 +84,8 @@ def _sanitize_gio_sinh_text(text: str) -> str:
     s = re.sub(r",[ \t]*([.,;:]|$)", r"\1", s)
     s = _MULTI_SPACE_RE.sub(" ", s)
     s = _SENTENCE_LOWER_RE.sub(r"\1Tư liệu Tử Vi cổ truyền", s)
+    if "Nô Bộc" in s:
+        s = s.replace("Nô Bộc", "Cộng sự")
     return s.strip()
 
 
