@@ -105,12 +105,12 @@ def generate_redraw_gemini(
                 img_bytes = part.inline_data.data
                 output_path.write_bytes(img_bytes)
                 saved = True
-                logger.info(f"Saved {len(img_bytes)} bytes → {output_path}")
+                logger.info(f"Saved {len(img_bytes)} bytes → {output_path.name}")
 
     if not saved:
-        # Log response for debugging
-        logger.error(f"No image in Gemini response. Text: {output_text[:300]}")
-        raise RuntimeError(f"Gemini returned no image. Text response: {output_text[:300]}")
+        # Log length only (never dump upstream text into logs or exception messages)
+        logger.error("No image in Gemini response (text_len=%d)", len(output_text))
+        raise RuntimeError(f"Gemini returned no image (text_len={len(output_text)})")
 
     return {
         "output_path": str(output_path),
@@ -164,12 +164,11 @@ def generate_image_gemini(
                 img_bytes = part.inline_data.data
                 output_path.write_bytes(img_bytes)
                 saved = True
-                logger.info(f"Saved {len(img_bytes)} bytes → {output_path}")
+                logger.info(f"Saved {len(img_bytes)} bytes → {output_path.name}")
 
     if not saved:
-        logger.error(f"No image in Gemini text2img response. Text: {output_text[:300]}")
-        raise RuntimeError(
-            f"Gemini returned no image. Text response: {output_text[:300]}")
+        logger.error("No image in Gemini text2img response (text_len=%d)", len(output_text))
+        raise RuntimeError(f"Gemini returned no image (text_len={len(output_text)})")
 
     return {
         "output_path": str(output_path),

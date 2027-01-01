@@ -36,7 +36,7 @@ def analyze_duong_trach(
     *,
     year_or_birth: int | str = 1988,
     gender: str = "nam",
-    survey_year: int = 2026,
+    survey_year: int | None = None,
     solar_month_index: int = 1,
     lat_deg: float = 21.03,
     lon_deg: float = 105.85,
@@ -45,6 +45,11 @@ def analyze_duong_trach(
     trung_cung_mode: str = "classical",
 ) -> dict[str, Any]:
     """Phân tích tổng hợp 1 căn nhà: La bàn 24 sơn · Bát Trạch · Phi Tinh · Vật lý kiến trúc."""
+    if survey_year is None:
+        from datetime import datetime
+        from zoneinfo import ZoneInfo
+
+        survey_year = datetime.now(ZoneInfo("Asia/Ho_Chi_Minh")).year
     la_ban = la_ban_lookup(facing_deg, magnetic_declination_deg=magnetic_declination_deg)
     true_deg = la_ban["true_north_deg"]
     bt = evaluate_bat_trach(year_or_birth, gender, true_deg, trung_cung_mode=trung_cung_mode)

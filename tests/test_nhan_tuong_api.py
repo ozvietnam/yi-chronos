@@ -46,6 +46,11 @@ def test_meta_svg_va_sach_12_tang():
     meta = r.json()
     assert meta["hierarchy_order"] == "Hình < Khí < Thần < Tâm"
     assert meta["zero_storage_policy"]["disk_persisted"] is False
+    assert meta["zero_storage_policy"]["server_image_upload_enabled"] is False
+    assert meta["zero_storage_policy"]["local_only_mode"] is True
+    assert "multipart_parser" not in meta["zero_storage_policy"]
+    assert "max_image_bytes" not in meta["zero_storage_policy"]
+    assert "supported_mimes" not in meta["zero_storage_policy"]
     assert set(meta["svg_guides"]) == {"tam-dinh", "ban-tay", "van-tay", "thap-hinh-khi-than-tam"}
 
     rs = client.get("/api/nhan-tuong/svg/van-tay")

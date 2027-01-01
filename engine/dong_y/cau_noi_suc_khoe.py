@@ -105,9 +105,23 @@ def mat_tu_vi(birth_datetime_local: str, gender: str = "nam", timezone: str = "A
     }
 
 
+def _default_solar_year(timezone: str = "Asia/Ho_Chi_Minh") -> int:
+    from datetime import datetime
+    from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+    from core import doi_gio
+
+    try:
+        tz = ZoneInfo(doi_gio.mui_hien_tai(timezone))
+    except (ZoneInfoNotFoundError, ValueError, KeyError):
+        tz = ZoneInfo("Asia/Ho_Chi_Minh")
+    return datetime.now(tz).year
+
+
 # ── MẮT 2 — BÁT TỰ / ĐÔNG Y: KHI NÀO (+ thể trạng đối chiếu) ─────────────────
 def mat_bat_tu(birth_datetime_local: str, gender: str = "nam", *,
-               timezone: str = "Asia/Ho_Chi_Minh", year: int = 2026) -> dict:
+               timezone: str = "Asia/Ho_Chi_Minh", year: int | None = None) -> dict:
+    if year is None:
+        year = _default_solar_year(timezone)
     out: dict = {"available": False, "year": year}
     try:
         from engine.bat_tu import analyze_suc_khoe, cast_bat_tu, extract_tu_tru
@@ -161,8 +175,11 @@ def mat_bat_tu(birth_datetime_local: str, gender: str = "nam", *,
 
 # ── CẦU NỐI — ghép hai mắt ────────────────────────────────────────────────────
 def cau_noi_suc_khoe(*, birth_datetime_local: str, gender: str = "nam",
-                     timezone: str = "Asia/Ho_Chi_Minh", year: int = 2026) -> dict:
+                     timezone: str = "Asia/Ho_Chi_Minh", year: int | None = None) -> dict:
     from engine.bat_tu.public_sanitize import sanitize_bat_tu_public
+
+    if year is None:
+        year = _default_solar_year(timezone)
 
     tv = mat_tu_vi(birth_datetime_local, gender, timezone)
     bt = sanitize_bat_tu_public(mat_bat_tu(birth_datetime_local, gender, timezone=timezone, year=year))

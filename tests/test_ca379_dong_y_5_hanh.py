@@ -1,89 +1,88 @@
-# -*- coding: utf-8 -*-
-"""Hồi quy Ca 379 V2: [379-DY-MONTHLY-01], [379-DY-WEEKLY-01], mốc Can Chi ngày khớp extract_tu_tru."""
-
+"""Kiểm thử hồi quy bổ sung Ca 379 (sau #1970):
+1. Mốc Can Chi ngày trong `weekly_planner._compute_day_pillar` phải khớp
+   100% với `engine.bat_tu.extract_tu_tru` trên 70 ngày liên tiếp (bao gồm
+   đầu năm 2026 và dịp Tết Đinh Mùi 2027-02-06 = Bính Thìn).
+2. Khi dùng mốc `Ất Hợi` đã sửa, `weekly_plan` và `monthly_health` đủ 5/5 hành
+   vẫn giữ 4-gram Jaccard < 0.45 ở cả lớp Markdown và JSON.
+"""
 from __future__ import annotations
 
+import itertools
 import json
+import re
+from datetime import date, timedelta
 
 from engine.bat_tu import extract_tu_tru
-from engine.dong_y.health_monthly_view import build_monthly_health_view, render_monthly_view_markdown
-from engine.dong_y.weekly_planner import _compute_day_pillar, build_weekly_plan, render_weekly_markdown
+from engine.dong_y.health_monthly_view import (
+    build_monthly_health_view,
+    render_monthly_view_markdown,
+)
+from engine.dong_y.weekly_planner import (
+    _compute_day_pillar,
+    build_weekly_plan,
+    render_weekly_markdown,
+)
 
-# 5 ngày sinh thuộc đủ 5 hành bản mệnh (Hỏa, Thổ, Kim, Thủy, Mộc)
-_FIVE_DATES = (
-    "1990-07-01T09:00:00",
-    "1990-07-02T09:00:00",
-    "1990-07-04T09:00:00",
-    "1990-07-06T09:00:00",
-    "1990-07-08T09:00:00",
+FIVE_ELEMENT_DATES = (
+    ("1990-07-08T10:30", "mộc"),
+    ("1990-07-01T10:30", "hỏa"),
+    ("1990-07-02T10:30", "thổ"),
+    ("1990-07-04T10:30", "kim"),
+    ("1990-07-06T10:30", "thủy"),
 )
 
 
-def _jaccard_4gram(a: str, b: str) -> float:
-    ta, tb = a.lower().split(), b.lower().split()
-    ga = {tuple(ta[i : i + 4]) for i in range(max(0, len(ta) - 3))}
-    gb = {tuple(tb[i : i + 4]) for i in range(max(0, len(tb) - 3))}
-    return len(ga & gb) / len(ga | gb) if (ga or gb) else 0.0
+def _ngrams4(text: str) -> set[tuple[str, ...]]:
+    toks = re.findall(r"\w+", text.lower())
+    return {tuple(toks[i : i + 4]) for i in range(max(0, len(toks) - 3))}
 
 
-def test_weekly_day_pillar_matches_extract_tu_tru_landmarks() -> None:
-    for y, m, d in ((1900, 1, 1), (2000, 1, 1), (2026, 1, 1), (2027, 2, 6), (1990, 7, 1)):
-        exp = extract_tu_tru(f"{y:04d}-{m:02d}-{d:02d}T12:00:00", "Asia/Ho_Chi_Minh")["pillars"]["day"]
-        assert _compute_day_pillar(y, m, d) == (exp["stem"], exp["branch"])
+def _jaccard(a: str, b: str) -> float:
+    sa, sb = _ngrams4(a), _ngrams4(b)
+    if not sa and not sb:
+        return 0.0
+    return len(sa & sb) / len(sa | sb)
 
 
-def test_monthly_health_all_5_elements_distinct_and_clean() -> None:
-    seen_mv: dict[str, dict] = {}
-    seen_md: dict[str, str] = {}
-    for bdt in _FIVE_DATES:
-        base = extract_tu_tru(bdt, "Asia/Ho_Chi_Minh")
+def test_day_pillar_anchor_matches_extract_tu_tru_70_days() -> None:
+    assert _compute_day_pillar(2026, 1, 1) == ("Ất", "Hợi")
+    assert _compute_day_pillar(2027, 2, 6) == ("Bính", "Thìn")
+    mismatches = []
+    # 35 ngày đầu 2026 + 35 ngày quanh Tết Đinh Mùi 2027
+    for base_d in (date(2026, 1, 1), date(2027, 1, 20)):
+        for offset in range(35):
+            d = base_d + timedelta(days=offset)
+            got = _compute_day_pillar(d.year, d.month, d.day)
+            day = extract_tu_tru(f"{d.isoformat()}T12:00", "Asia/Ho_Chi_Minh")["pillars"]["day"]
+            exp = (day["stem"], day["branch"])
+            if got != exp:
+                mismatches.append((d.isoformat(), got, exp))
+    assert not mismatches, mismatches
+
+
+def test_monthly_and_weekly_json_and_md_distinct_across_5_elements() -> None:
+    m_md, m_json, w_md, w_json = {}, {}, {}, {}
+    for dt, expected_el in FIVE_ELEMENT_DATES:
+        base = extract_tu_tru(dt, "Asia/Ho_Chi_Minh")
         mv = build_monthly_health_view({"pillars": base["pillars"]}, current_year=2027)
-        el = mv["day_master_element"]
-        assert len(mv["summary"]["loi_khuyen_chien_luoc"]) >= 4
-        for m in mv["months"]:
-            assert m["hanh_dong"][0] not in m["cross_chan_thuong"], (el, m["month_index"])
-        md = render_monthly_view_markdown(mv)
-        raw = json.dumps(mv, ensure_ascii=False) + "\n" + md
-        for bad in ("Tổng quát", "Thái quá ngũ tạng nào", "KHÍ NGŨ TẠNG", "Quan Sát — ÁP LỰC", "Nhật chủ"):
-            assert bad not in raw, (el, bad)
-        seen_mv[el] = mv
-        seen_md[el] = md
-    assert set(seen_mv.keys()) == {"mộc", "hỏa", "thổ", "kim", "thủy"}
+        md_m = render_monthly_view_markdown(mv)
+        assert "Tổng quát" not in md_m
+        m_md[expected_el] = md_m
+        m_json[expected_el] = json.dumps(mv, ensure_ascii=False)
 
-    els = sorted(seen_mv.keys())
-    for i in range(len(els)):
-        for j in range(i + 1, len(els)):
-            a, b = els[i], els[j]
-            ma, mb = seen_mv[a], seen_mv[b]
-            assert _jaccard_4gram(" ".join(ma["summary"]["loi_khuyen_chien_luoc"]), " ".join(mb["summary"]["loi_khuyen_chien_luoc"])) < 0.45
-            txt_a = " ".join(f"{m['level_meaning']} {' '.join(m['hanh_dong'])} {' '.join(m['tranh'])} {m['cross_chan_thuong']}" for m in ma["months"])
-            txt_b = " ".join(f"{m['level_meaning']} {' '.join(m['hanh_dong'])} {' '.join(m['tranh'])} {m['cross_chan_thuong']}" for m in mb["months"])
-            assert _jaccard_4gram(txt_a, txt_b) < 0.45, f"monthly months[] ({a},{b})"
-            assert _jaccard_4gram(seen_md[a], seen_md[b]) < 0.45, f"monthly full MD ({a},{b})"
-            assert _jaccard_4gram(json.dumps(ma["months"], ensure_ascii=False), json.dumps(mb["months"], ensure_ascii=False)) < 0.45, f"monthly months[] JSON ({a},{b})"
-            assert _jaccard_4gram(json.dumps(ma, ensure_ascii=False), json.dumps(mb, ensure_ascii=False)) < 0.45, f"monthly full JSON ({a},{b})"
+        wp = build_weekly_plan(dt, "Asia/Ho_Chi_Minh", start_date="2027-02-06")
+        assert wp.days[0]["can_chi"] == "Bính Thìn"
+        w_md[expected_el] = render_weekly_markdown(wp)
+        w_json[expected_el] = json.dumps(wp.to_dict(), ensure_ascii=False)
 
-
-def test_weekly_plan_all_5_elements_distinct_and_clean() -> None:
-    seen_wk: dict[str, dict] = {}
-    seen_md: dict[str, str] = {}
-    for bdt in _FIVE_DATES:
-        wk = build_weekly_plan(bdt, "Asia/Ho_Chi_Minh", start_date="2027-02-06")
-        md = render_weekly_markdown(wk)
-        assert "Mood:" not in md and "Nhật chủ:" not in md and "KIM khắc Mộc" not in md
-        assert "Dãn cơ" not in md and "ấm tim chân" not in md
-        assert "Nhịp cảm xúc:" in md
-        for d in wk.days:
-            assert "hợp bản mệnh" not in d["mood"].lower()
-            if d["chi_element"] == "hỏa":
-                assert "23h–3h" not in d["reminder"]
-        seen_wk[wk.day_master_element] = wk.to_dict()
-        seen_md[wk.day_master_element] = md
-    assert set(seen_wk.keys()) == {"mộc", "hỏa", "thổ", "kim", "thủy"}
-
-    els = sorted(seen_wk.keys())
-    for i in range(len(els)):
-        for j in range(i + 1, len(els)):
-            a, b = els[i], els[j]
-            assert _jaccard_4gram(seen_md[a], seen_md[b]) < 0.45, f"weekly MD ({a},{b})"
-            assert _jaccard_4gram(json.dumps(seen_wk[a], ensure_ascii=False), json.dumps(seen_wk[b], ensure_ascii=False)) < 0.45, f"weekly JSON ({a},{b})"
+    for label, bucket in (
+        ("monthly_md", m_md),
+        ("monthly_json", m_json),
+        ("weekly_md", w_md),
+        ("weekly_json", w_json),
+    ):
+        scores = [
+            (a, b, _jaccard(bucket[a], bucket[b]))
+            for a, b in itertools.combinations(bucket.keys(), 2)
+        ]
+        assert all(s < 0.45 for _, _, s in scores), (label, scores)

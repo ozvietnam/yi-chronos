@@ -1,0 +1,261 @@
+{
+  "schema_version": "tu_vi_dot430_n600_holistic.v1",
+  "zero_llm": true,
+  "zero_pii": true,
+  "seed": 20270102,
+  "mc_perms": 20000,
+  "elapsed_s": 16.13,
+  "cohort_meta": {
+    "source_file": "docs/nghien-cuu-tu-vi/cohort-lich-su-600-wikidata.json",
+    "n_total": 600,
+    "n_quan_chinh_khoa": 300,
+    "n_van_nghe": 300,
+    "n_with_peak_year": 566,
+    "disjoint_from_cohort_100": true,
+    "excludes_jan1_placeholders": true,
+    "year_stem_count": 10
+  },
+  "m1_anti_barnum_jaccard": {
+    "structural_signature": {
+      "n_pairs": 179700,
+      "mean_jaccard": 0.2676,
+      "median_jaccard": 0.25,
+      "p90_jaccard": 0.4091,
+      "max_jaccard": 1.0,
+      "min_jaccard": 0.05,
+      "exact_duplicate_pair_pct": 0.025,
+      "vocab_size": 98
+    },
+    "tier1_plain_text_words": {
+      "n_pairs": 179700,
+      "mean_jaccard": 0.6754,
+      "median_jaccard": 0.6562,
+      "p90_jaccard": 0.8939,
+      "max_jaccard": 1.0,
+      "min_jaccard": 0.2632,
+      "exact_duplicate_pair_pct": 3.773,
+      "vocab_size": 104
+    }
+  },
+  "m2_base_rate": {
+    "anchor_hour_branch": "Ngọ",
+    "mode_counts": {
+      "can_bang_dan_xen": 274,
+      "tro_luc_troi": 209,
+      "ma_sat_troi": 117
+    },
+    "mode_entropy_bits": 1.5063,
+    "primary_style_counts": {
+      "Nâng đỡ & cân bằng": 157,
+      "Chủ động & định hướng": 130,
+      "Bứt phá & hành động": 152,
+      "Phân tích & linh hoạt": 145,
+      "Thực tế & kỷ luật": 16
+    },
+    "primary_style_entropy_bits": 2.1206,
+    "thanh_ratio_mean": 0.6307,
+    "thanh_ratio_sd": 0.1506,
+    "troc_ratio_mean": 0.3693,
+    "vo_chinh_dieu_menh_pct": 17.33,
+    "has_counterbalance_pct": 93.0,
+    "axes_mean_pct": {
+      "tu_chu": 19.36,
+      "muu_luoc": 25.81,
+      "hanh_dong": 18.35,
+      "thuc_te": 11.96,
+      "ket_noi": 24.52
+    },
+    "axes_sd_pct": {
+      "tu_chu": 24.98,
+      "muu_luoc": 28.58,
+      "hanh_dong": 24.85,
+      "thuc_te": 15.21,
+      "ket_noi": 27.43
+    }
+  },
+  "m3_domain_permutation_fdr": {
+    "strata": "era x year_mod_10 (50 strata)",
+    "results": [
+      {
+        "feature": "thanh_ratio",
+        "auroc": 0.4903,
+        "mean_quan_chinh_khoa": 0.6279,
+        "mean_van_nghe": 0.6335,
+        "perm_p_two_sided": 0.678416,
+        "bh_fdr_q": 0.99925,
+        "sig_fdr_005": false
+      },
+      {
+        "feature": "axis_tu_chu",
+        "auroc": 0.4942,
+        "mean_quan_chinh_khoa": 19.0533,
+        "mean_van_nghe": 19.67,
+        "perm_p_two_sided": 0.79161,
+        "bh_fdr_q": 0.99925,
+        "sig_fdr_005": false
+      },
+      {
+        "feature": "axis_muu_luoc",
+        "auroc": 0.4891,
+        "mean_quan_chinh_khoa": 25.3033,
+        "mean_van_nghe": 26.3233,
+        "perm_p_two_sided": 0.620219,
+        "bh_fdr_q": 0.99925,
+        "sig_fdr_005": false
+      },
+      {
+        "feature": "axis_hanh_dong",
+        "auroc": 0.5175,
+        "mean_quan_chinh_khoa": 19.3133,
+        "mean_van_nghe": 17.3867,
+        "perm_p_two_sided": 0.418329,
+        "bh_fdr_q": 0.99925,
+        "sig_fdr_005": false
+      },
+      {
+        "feature": "axis_thuc_te",
+        "auroc": 0.5,
+        "mean_quan_chinh_khoa": 11.9667,
+        "mean_van_nghe": 11.9433,
+        "perm_p_two_sided": 0.99925,
+        "bh_fdr_q": 0.99925,
+        "sig_fdr_005": false
+      },
+      {
+        "feature": "axis_ket_noi",
+        "auroc": 0.4976,
+        "mean_quan_chinh_khoa": 24.3633,
+        "mean_van_nghe": 24.6767,
+        "perm_p_two_sided": 0.911254,
+        "bh_fdr_q": 0.99925,
+        "sig_fdr_005": false
+      },
+      {
+        "feature": "multivariate_5axis_loeo_centroid",
+        "auroc": 0.4451,
+        "mean_quan_chinh_khoa": -0.1784,
+        "mean_van_nghe": 0.0666,
+        "perm_p_two_sided": 0.076046,
+        "bh_fdr_q": 0.532323,
+        "sig_fdr_005": false
+      }
+    ],
+    "any_sig_fdr_005": false,
+    "peak_age_spearman_thanh": {
+      "n": 566,
+      "rho": -0.0146,
+      "p_two_sided": 0.728028
+    }
+  },
+  "m4_hour_uncertainty_sweep": {
+    "n_charts_swept": 7200,
+    "within_person_thanh_sd": 0.1476,
+    "between_person_thanh_mean_sd": 0.0739,
+    "signal_to_hour_noise_ratio": 0.5006,
+    "primary_style_flips_pct": 100.0,
+    "mean_unique_primary_styles_per_person": 3.978,
+    "thanh_auroc_by_hour": {
+      "Tý": 0.4817,
+      "Sửu": 0.5045,
+      "Dần": 0.4842,
+      "Mão": 0.4818,
+      "Thìn": 0.5137,
+      "Tỵ": 0.4775,
+      "Ngọ": 0.4903,
+      "Mùi": 0.4957,
+      "Thân": 0.4772,
+      "Dậu": 0.5179,
+      "Tuất": 0.4919,
+      "Hợi": 0.439
+    },
+    "thanh_auroc_min": 0.439,
+    "thanh_auroc_max": 0.5179,
+    "thanh_auroc_mean": 0.488,
+    "axis_auroc_by_hour": {
+      "Tý": {
+        "tu_chu": 0.5185,
+        "muu_luoc": 0.504,
+        "hanh_dong": 0.5058,
+        "thuc_te": 0.5132,
+        "ket_noi": 0.476
+      },
+      "Sửu": {
+        "tu_chu": 0.4673,
+        "muu_luoc": 0.5171,
+        "hanh_dong": 0.499,
+        "thuc_te": 0.4688,
+        "ket_noi": 0.5229
+      },
+      "Dần": {
+        "tu_chu": 0.5007,
+        "muu_luoc": 0.501,
+        "hanh_dong": 0.4979,
+        "thuc_te": 0.5137,
+        "ket_noi": 0.499
+      },
+      "Mão": {
+        "tu_chu": 0.5088,
+        "muu_luoc": 0.5064,
+        "hanh_dong": 0.4888,
+        "thuc_te": 0.4906,
+        "ket_noi": 0.5036
+      },
+      "Thìn": {
+        "tu_chu": 0.497,
+        "muu_luoc": 0.494,
+        "hanh_dong": 0.498,
+        "thuc_te": 0.5128,
+        "ket_noi": 0.5027
+      },
+      "Tỵ": {
+        "tu_chu": 0.5053,
+        "muu_luoc": 0.4987,
+        "hanh_dong": 0.5078,
+        "thuc_te": 0.5139,
+        "ket_noi": 0.4847
+      },
+      "Ngọ": {
+        "tu_chu": 0.4942,
+        "muu_luoc": 0.4891,
+        "hanh_dong": 0.5175,
+        "thuc_te": 0.5,
+        "ket_noi": 0.4976
+      },
+      "Mùi": {
+        "tu_chu": 0.5175,
+        "muu_luoc": 0.4991,
+        "hanh_dong": 0.4844,
+        "thuc_te": 0.5158,
+        "ket_noi": 0.4942
+      },
+      "Thân": {
+        "tu_chu": 0.5152,
+        "muu_luoc": 0.5057,
+        "hanh_dong": 0.4795,
+        "thuc_te": 0.488,
+        "ket_noi": 0.5109
+      },
+      "Dậu": {
+        "tu_chu": 0.4986,
+        "muu_luoc": 0.5173,
+        "hanh_dong": 0.4793,
+        "thuc_te": 0.4803,
+        "ket_noi": 0.5127
+      },
+      "Tuất": {
+        "tu_chu": 0.5297,
+        "muu_luoc": 0.4753,
+        "hanh_dong": 0.5188,
+        "thuc_te": 0.5024,
+        "ket_noi": 0.4847
+      },
+      "Hợi": {
+        "tu_chu": 0.5012,
+        "muu_luoc": 0.4964,
+        "hanh_dong": 0.4984,
+        "thuc_te": 0.4946,
+        "ket_noi": 0.507
+      }
+    }
+  }
+}

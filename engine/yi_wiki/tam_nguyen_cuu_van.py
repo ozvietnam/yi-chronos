@@ -49,8 +49,13 @@ def get_full_cycle() -> list[dict]:
     return data["thuong_nguyen"] + data["trung_nguyen"] + data["ha_nguyen"]
 
 
-def build_context(year: int = 2026) -> str:
+def build_context(year: int | None = None) -> str:
     """Build context cho LLM phê mệnh sâu — cite cung vận hiện tại."""
+    if year is None:
+        from datetime import datetime
+        from zoneinfo import ZoneInfo
+
+        year = datetime.now(ZoneInfo("Asia/Ho_Chi_Minh")).year
     cycle = get_cung_van_for_year(year)
     if not cycle:
         return ""

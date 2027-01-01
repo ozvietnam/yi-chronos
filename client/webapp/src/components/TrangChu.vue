@@ -21,6 +21,7 @@ import GioDongHo from "./GioDongHo.vue";
 import GopY from "./GopY.vue";
 import HopTranhSao from "./HopTranhSao.vue";
 import LaSoLuoi from "./LaSoLuoi.vue";
+import LuuNguyet2027Card from "./LuuNguyet2027Card.vue";
 import MuoiHaiCung from "./MuoiHaiCung.vue";
 import ONgaySinh from "./ONgaySinh.vue";
 import PheuMoKhoa from "./PheuMoKhoa.vue";
@@ -310,6 +311,9 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
           target="_blank"
           rel="noopener noreferrer"
         >Tải cẩm nang Tết 2027 (PDF)</a>
+      </div>
+      <div class="tc-tet-luu-nguyet">
+        <LuuNguyet2027Card :birth-datetime-local="activePerson?.birth_datetime_local?.slice(0, 16) || ''" />
       </div>
     </section>
 
@@ -956,6 +960,10 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
 .tc-tet-pdf:hover {
   border-color: var(--read-rule);
   color: var(--read-heading);
+}
+.tc-tet-luu-nguyet {
+  flex: 1 1 100%;
+  min-width: 0;
 }
 @media (max-width: 560px) {
   .tc-tet-actions {

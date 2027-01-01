@@ -759,11 +759,14 @@ def admin_rerun_pipeline(user_id: int, request: Request) -> dict:
 
     def _bg():
         try:
+            from engine.tu_vi.from_birth import nam_am_lich_hien_tai
+
+            nam_nay = nam_am_lich_hien_tai()
             an = TuViAnalyzer(person, force=True)
             an.discover_cach_cuc()
             an.dai_van_annotate()
-            an.luu_nien(2026, 2030)
-            an.luu_nguyet(2026)
+            an.luu_nien(nam_nay, nam_nay + 4)
+            an.luu_nguyet(nam_nay)
             logger.info(f"admin rerun-pipeline done for user_id={user_id}")
         except Exception as e:
             logger.warning("admin rerun-pipeline failed for user_id=%s: %s", user_id, type(e).__name__)

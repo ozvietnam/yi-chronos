@@ -58,7 +58,7 @@ def _validate_gender(gender: str) -> str:
 
 
 def _current_year_vn() -> int:
-    return max(2026, datetime.now(ZoneInfo("Asia/Ho_Chi_Minh")).year)
+    return max(2027, datetime.now(ZoneInfo("Asia/Ho_Chi_Minh")).year)
 
 
 class DuongTrachRequest(BaseModel):
