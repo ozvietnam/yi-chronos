@@ -131,6 +131,8 @@ function cancelLocalVoiceMeter() {
 const hasLocalImage = reactive({ face: false, palm: false, fp: false });
 const lastStats = reactive({ face: null, palm: null, fp: null });
 
+const NGU_NHAC_KEYS = ["nam", "dong", "trung", "tay", "bac"];
+
 const stationReady = computed(() => ({
   face:
     hasLocalImage.face ||
@@ -138,6 +140,11 @@ const stationReady = computed(() => ({
     lines.brow !== DEFAULT_TAM_DINH_LINES.brow ||
     lines.noseBase !== DEFAULT_TAM_DINH_LINES.noseBase ||
     lines.chin !== DEFAULT_TAM_DINH_LINES.chin ||
+    NGU_NHAC_KEYS.some(
+      (k) =>
+        Math.abs(nguNhac[k].x - DEFAULT_NGU_NHAC_POINTS[k].x) > 1e-4 ||
+        Math.abs(nguNhac[k].y - DEFAULT_NGU_NHAC_POINTS[k].y) > 1e-4,
+    ) ||
     distanceCm.value !== 150,
   palm:
     hasLocalImage.palm ||

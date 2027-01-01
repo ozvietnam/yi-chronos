@@ -332,13 +332,14 @@ describe("LocalSelfMirrorStudio (100% cục bộ · 0 byte tải lên)", () => {
     expect(tabs[0].querySelector(".lsm-tab-dot")).toBeNull();
     expect(host.textContent).not.toContain("dễ làm mũi trông rộng");
 
-    // Tab 2 Chỉ Tay: chọn dáng tay -> hiện chấm -> đặt lại xóa chấm
+    // Tab 2 Chỉ Tay: chọn dáng tay hợp lệ -> hiện chấm -> đặt lại xóa chấm
     tabs[1].click();
     await nextTick();
     const palmSel = host.querySelector('select[aria-label="Chọn dáng bàn tay"]');
-    palmSel.value = "vuong";
+    palmSel.value = "square";
     palmSel.dispatchEvent(new Event("change"));
     await nextTick();
+    expect(palmSel.value).toBe("square");
     expect(tabs[1].querySelector(".lsm-tab-dot")).toBeTruthy();
     host.querySelector(".lsm-reset-palm-btn").click();
     await nextTick();
