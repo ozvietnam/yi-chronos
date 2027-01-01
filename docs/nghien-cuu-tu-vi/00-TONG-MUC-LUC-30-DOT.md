@@ -635,3 +635,27 @@ Giữ nguyên các mục `1–4` của mốc `100` PR ở trên để tương th
 - So sánh theo lĩnh vực (ngưỡng nền `n=300`: `mean=0.59, p25=0.49, p75=0.70`): `van_nghe (n=48) mean=0.6567 (sd=0.1756)` vs `quan_chinh_khoa (n=43) mean=0.6529 (sd=0.2034)` (`tro_luc_troi=40, can_bang_dan_xen=34, ma_sat_troi=17`).
 - Rà soát trung thực `data/tu_vi/goc_khi.json`: **`76`** mục chưa dẫn (`chua_ro=15, nguoc=31, so_dem=19, di_kem=11`); kiểm nguyên văn `tu-vi-toan-thu-han` trong `wiki.sqlite3 ?mode=ro` không đủ chứng cứ để hạ bất kỳ mục `chua_ro` nào nên giữ nguyên `15/15`.
 - Ngoài các tệp thuộc đội anh em (`BatTuPanel`, `NhanTuongPanel`, `TrangHoiTuPanel`, `LuuVanDashboard`; cùng các điểm có sẵn `try/catch` bao ngoài ở `HoangCucPanel`, `MaiHoaClock3D`, `wiki/LuuNguyetTimeline`, `nhanTuong/ClassicalMonographShelf`) và `lib/dongHo.js` (đã `.catch()`), không còn lệnh `.json()` trần trong toàn bộ cụm do `yi-tu-vi` phụ trách.
+
+## 25. Mốc `353` PR, Tái Lập Nền `n=1000`, Chọn Tỉnh/Thành Giờ Mặt Trời, Khóa Biên 3-Layer & Đồng Bộ Bộ Test `tu_vi_lab`
+
+> **Quy ước kiểm đếm:** `343` (Mục 24) `+ 10` PR chuỗi `yi-tu-vi` đã gộp (`#1713, #1715, #1721, #1728, #1734, #1737, #1742, #1743, #1744, #1747`) `= 353` PR đã gộp; **`85`** chuyên khảo (`01..85`); **`47`** ấn phẩm PDF A4 mới (`831` trang, **`17.852.458 B`** — kế thừa từ Mục 14–24). Trên `origin/main @ dbf01e922`, Docker nhúng tường minh **`257` PDF công cộng** (`_extract_embedded_pdf_copies`, giữ nguyên **`35` layer Stage 2**). *(Các PR anh em `#1712` @ `893c463dd` và `#1733` @ `2187ef8ea` nằm ngoài bộ đếm chuỗi `yi-tu-vi`.)*
+
+### 25.1. Danh sách `+10` PR mới đã gộp (`#1713..#1747`)
+
+| PR | Đợt | Commit gộp (`main`) | Nội dung chính |
+| ---: | ---: | --- | --- |
+| `#1713` | 348 | `59d03bf15` | Cập nhật Tổng Mục Lục Mục 24 (mốc `343` PR, Cohort 100 `80/91`, `243` PDF Docker) & khóa `test_dot348_index_343.py`. |
+| `#1715` | 349 | `bd780c74b` | Siết P2/P3 hiển thị & kiểu số chặt tại `HolisticTuViPanel.vue` (`thanh_ratio` trong `[0,1]`, ẩn badge rỗng), `AdminPanel.vue` (`xu_vnd`/`xu`), `WikiText.vue` (không lưu đệm kết quả rỗng `[{}]`). |
+| `#1721` | 350 | `d7e422318` | Thêm kịch bản tái lập nền dân số `scripts/tu_vi_lab/tai_lap_nguong_thanh_troc.py` (`n=1000, seed=2027, 1950..2020`, `0-LLM`, Zero-PII) & `test_dot350_nguong_thanh_troc.py`. |
+| `#1728` | 351 | `581a4217e` | Chuẩn hóa nhãn giả định kinh độ trung thực `default_none_for_cast_105.85E_display` trong `tai_lap_nguong_thanh_troc.py` và `do_holistic_cohort_100.py`. |
+| `#1734` | 352 | `d165412f4` | Khóa biên `TuViCastRequest.birth_longitude` (`[-180, 180]`, chặn `bool`, `NaN`, `Inf`) trong `api/schemas.py` & `test_dot352_cast_longitude_guard.py`. |
+| `#1737` | 353 | `65f8294c6` | Thêm chọn 20 tỉnh/thành hiệu chỉnh Giờ Mặt Trời thật (`{ label: 'TP. Hồ Chí Minh', value: 'Hồ Chí Minh' }`) & Cặp Hình Tượng Kép 2027 (`HINH_TUONG_TRUC_2027`) ở `HolisticTuViPanel.vue`, chuyển `birth_province` qua `_HolisticVerifyRequest`. |
+| `#1742` | 354 | `5211e4f26` | Khóa biên Pydantic trong `api/tu_vi_3layer.py` (`FeedbackInput` `max_length`, `atom_id` `[0, 2^63-1]` chặn `bool`, `answer` `{"dung","chua","khong"}`, `others <= 20`, `birth* <= 64`, `ten* <= 100`) & chuẩn hóa `HTTP 422` + log Zero-PII ở `cung_sau_endpoint`. |
+| `#1743` | 355 | `2fb0bef20` | Gỡ nhãn nội bộ `0-LLM` khỏi docstring OpenAPI của `POST /api/tu-vi/holistic-verify`, mở xanh `tests/test_dot78_openapi_zero_leaks_full.py`. |
+| `#1744` | 356 | `ff11e7d84` | Sửa `core/true_solar_time.py:_norm()` (xử lý `[-–—.,/]+` trước `.encode("ascii", "ignore")`, bỏ tiền tố hành chính, thêm alias `"hcm"`), nâng độ phủ tra cứu tên tỉnh/thành chính thức từ `1/16` lên `16/16` (giữ `Tỉnh Quảng Trị` miền `None`). |
+| `#1747` | 357 | `dbf01e922` | Đồng bộ 3 dòng trạng thái cũ của PR đã gộp (`#913` `b3cfec7e8`, `#1024` `e285f4ac0`, `#1328` `842da39ef`) & hạ ngưỡng PDF `#856` (`84.818 B`, 10 trang sạch) trong `test_dot191_pd_star_pdfs.py` để xanh 7 test `tests/tu_vi_lab/`. |
+
+### 25.2. Số liệu tái lập & trạng thái sau Đợt 357 (`origin/main @ dbf01e922`)
+- **Nền dân số `n=1000` (`tai_lap_nguong_thanh_troc.py`, `seed=2027`, `1950-01-01..2020-12-31`, `default_none_for_cast_105.85E_display`):** `mean_thanh_ratio=0.5929`, `sd=0.1655`, `p25=0.4956`, `p50=0.5928`, `p75=0.7065`, `counterbalance_pct=90.8%`, `vo_chinh_dieu_menh_pct=16.8%`, `tuan_triet_menh_pct=27.2%`.
+- **`data/tu_vi/goc_khi.json`:** giữ trung thực **`76`** mục chưa dẫn (`chua_ro=15, nguoc=31, so_dem=19, di_kem=11`); **`63/63`** Định Lý Gốc (`14` nhãn, `min=3`); **`31/31`** Hình Tượng Hiện Đại (`14` + `13` + `4`); **`GIU = {}`**.
+- **Độ sạch kiểm thử:** `0` dòng trạng thái tạm của PR cũ tồn đọng trong toàn tệp; `tests/test_dot78_openapi_zero_leaks_full.py` xanh trở lại; `3` snapshot lịch sử cũ (`dot_4`, `dot_49`, `dot_98`) giữ nguyên làm chứng cứ mốc trước (chênh lệch thực tế đều theo hướng cải thiện: `goc_khi` `465 -> 487`, `cuc_delta_missed` `4 -> 0`).
