@@ -43,8 +43,22 @@ def test_cast_mai_hoa_day_hours_covers_all_12_branches() -> None:
 
 
 def test_cast_mai_hoa_day_hours_rejects_bad_date() -> None:
-    with pytest.raises(ValueError):
-        cast_mai_hoa_day_hours("2027-13-99")
+    for bad in ("2027-13-99", "2027-03-01xyz", "2027-3-1", "2027-03-01T12:00:00", ""):
+        with pytest.raises(ValueError):
+            cast_mai_hoa_day_hours(bad)
+
+
+def test_cast_mai_hoa_day_hours_covers_both_lower_and_upper_moving_lines() -> None:
+    rows = cast_mai_hoa_day_hours("2027-03-01", timezone="Asia/Ho_Chi_Minh")
+    low = [r for r in rows if r["moving_line"] <= 3]
+    high = [r for r in rows if r["moving_line"] >= 4]
+    assert low and high
+    for r in low:
+        assert r["dung"]["side"] == "lower"
+        assert r["the"]["side"] == "upper"
+    for r in high:
+        assert r["dung"]["side"] == "upper"
+        assert r["the"]["side"] == "lower"
 
 
 def test_cast_mai_hoa_hourly_respects_timezone() -> None:
