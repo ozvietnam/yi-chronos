@@ -9,11 +9,9 @@ Thuần tất định, 0 LLM, không đột biến dữ liệu đầu vào, gi�
 
 from __future__ import annotations
 
-from datetime import datetime
 from typing import Any
 
 from core.chronos import calculate_chronos_state
-from core.doi_gio import norm_iso_z
 from engine.bat_tu.constants import (
     BRANCH_ELEMENT,
     ELEMENT_CONTROLS,
@@ -65,14 +63,9 @@ def _el_rationale_vi(code: str, src: str, dst: str) -> str:
     }.get(code, "Chưa đủ hành Quẻ Chủ hoặc Dụng Thần để giải thích tương tác.")
 
 
-def _day_pillar_shift_note(cast_datetime_local: str | None) -> str | None:
-    if not cast_datetime_local:
-        return None
-    try:
-        dt = datetime.fromisoformat(norm_iso_z(cast_datetime_local))
-    except ValueError:
-        return None
-    if dt.hour in (23, 0):
+def _day_pillar_shift_note(cast_hour_branch: str | None) -> str | None:
+    """Cảnh báo ranh đổi trụ ngày giờ Tý (23:00–00:59) theo `cast_hour_branch` đã quy đổi múi giờ."""
+    if cast_hour_branch == "Tý":
         return (
             "Giờ gieo nằm trong khung giờ Tý (23:00–00:59), giáp ranh chuyển ngày — "
             "các trường phái cổ khác nhau ở mốc đổi trụ ngày (23:00 hoặc 00:00), nên đối chiếu cả hai nếu cần."
@@ -168,6 +161,7 @@ def cross_check_lien_hoa_bat_tu(
 
     interactions: list[dict[str, str]] = []
     cast_pillars: dict[str, str] | None = None
+    cast_hour_branch: str | None = None
     khong_vong: dict[str, Any] | None = None
     if cast_datetime_local:
         cs = calculate_chronos_state(cast_datetime_local, timezone)
@@ -229,7 +223,7 @@ def cross_check_lien_hoa_bat_tu(
         "branch_interactions": {
             "cast_pillars": cast_pillars,
             "khong_vong": khong_vong,
-            "day_pillar_shift_note": _day_pillar_shift_note(cast_datetime_local),
+            "day_pillar_shift_note": _day_pillar_shift_note(cast_hour_branch),
             "day_master_strength": strength or None,
             "day_master_weak": day_master_weak,
             "count": len(interactions),

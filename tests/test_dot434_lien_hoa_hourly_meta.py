@@ -33,8 +33,16 @@ def test_dot434_lien_hoa_cross_rationale_khong_vong_and_ty_shift() -> None:
     early = cross_check_lien_hoa_bat_tu(
         spread, chart, cast_datetime_local="2027-02-07T00:15:00", timezone="Asia/Ho_Chi_Minh"
     )
+    utc_is_ty = cross_check_lien_hoa_bat_tu(
+        spread, chart, cast_datetime_local="2027-02-06T16:30:00Z", timezone="Asia/Ho_Chi_Minh"
+    )
+    utc_not_ty = cross_check_lien_hoa_bat_tu(
+        spread, chart, cast_datetime_local="2027-02-06T23:30:00Z", timezone="Asia/Ho_Chi_Minh"
+    )
     assert late["branch_interactions"]["day_pillar_shift_note"] and "23:00" in late["branch_interactions"]["day_pillar_shift_note"]
     assert early["branch_interactions"]["day_pillar_shift_note"] and "00:00" in early["branch_interactions"]["day_pillar_shift_note"]
+    assert utc_is_ty["branch_interactions"]["day_pillar_shift_note"] is not None
+    assert utc_not_ty["branch_interactions"]["day_pillar_shift_note"] is None
 
     # Không có cast_datetime_local → khong_vong & day_pillar_shift_note đều None
     no_cast = cross_check_lien_hoa_bat_tu(spread, chart)
