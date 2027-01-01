@@ -1037,4 +1037,61 @@ describe("BatTuPanel: năm mục đời sống", () => {
       globalThis.fetch = prevFetch;
     }
   });
+
+  it("chặn birth_longitude toàn khoảng trắng và không mượn tỉnh hồ sơ khi đổi tay sang ngày sinh khác", async () => {
+    const { activePerson } = await import("../stores/userDataStore.js");
+    const origPerson = activePerson.value;
+    const sentBodies = [];
+    activePerson.value = {
+      ...origPerson,
+      birth_province: "Điện Biên",
+      birth_longitude: "   ",
+    };
+    const prevFetch = globalThis.fetch;
+    vi.stubGlobal("fetch", vi.fn(async (url, opt = {}) => {
+      const u = String(url);
+      if (u.endsWith("/api/bat-tu/cast") || u.endsWith("/api/bat-tu/holistic")) {
+        sentBodies.push({ u, body: JSON.parse(opt.body || "{}") });
+      }
+      const duong = Object.keys(DUONG).find((d) => u.endsWith(d));
+      const payload = duong ? DUONG[duong]() : {};
+      return {
+        ok: true,
+        status: 200,
+        headers: new Headers({ "content-type": "application/json" }),
+        json: async () => payload,
+        text: async () => JSON.stringify(payload),
+      };
+    }));
+    const { default: BatTuPanel } = await import("./BatTuPanel.vue");
+    const h = document.createElement("div");
+    document.body.appendChild(h);
+    const a = createApp(BatTuPanel);
+    a.mount(h);
+    try {
+      await cho();
+      const firstCast = sentBodies.find((x) => x.u.endsWith("/api/bat-tu/cast"));
+      expect(firstCast?.body?.birth_province).toBe("Điện Biên");
+      expect(firstCast?.body).not.toHaveProperty("birth_longitude");
+
+      sentBodies.length = 0;
+      activePerson.value = {
+        person_key: "other",
+        relationship: "other",
+        display_name: "Người thứ hai",
+        birth_datetime_local: "1995-07-04T10:15",
+        gender: "nam",
+      };
+      await cho();
+      const secondCast = sentBodies.find((x) => x.u.endsWith("/api/bat-tu/cast"));
+      expect(secondCast?.body?.birth_datetime_local).toBe("1995-07-04T10:15");
+      expect(secondCast?.body).not.toHaveProperty("birth_province");
+      expect(secondCast?.body).not.toHaveProperty("birth_longitude");
+    } finally {
+      activePerson.value = origPerson;
+      a.unmount();
+      h.remove();
+      globalThis.fetch = prevFetch;
+    }
+  });
 });
