@@ -36,9 +36,10 @@ const cotCachDualCard = computed(() => {
 });
 const thanSoDualCard = computed(() => {
   const val = cd.value?.than_so?.life_path?.value;
-  if (val == null || val === "" || typeof val === "boolean") return null;
+  if (typeof val !== "number" && typeof val !== "string") return null;
+  if (typeof val === "string" && !val.trim()) return null;
   const card = layHinhTuongThanSo(val);
-  return card ? { value: val, card } : null;
+  return card ? { value: typeof val === "string" ? val.trim() : val, card } : null;
 });
 const METHOD_LABEL = {
   hermes_council: "Hội Đồng", hermes_quick: "Hỏi nhanh", mai_hoa: "Mai Hoa",

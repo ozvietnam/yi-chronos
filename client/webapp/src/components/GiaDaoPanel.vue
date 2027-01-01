@@ -25,7 +25,7 @@
       <p v-if="perr" class="gd2-err" role="alert">{{ perr }}</p>
       <div v-if="phuc" class="gd2-result">
         <div class="gd2-box" v-for="(blk,key) in {'🏮 Phúc Đức (phúc ấm tổ tiên)':phuc.phuc_duc, '🤝 Nô Bộc (cộng sự / bạn bè / lứa đôi)':phuc.no_boc}" :key="key">
-          <h5>{{ key }} — {{ blk.chinh_tinh.join(', ') || 'vô chính diệu' }}</h5>
+          <h5>{{ key }} — {{ Array.isArray(blk.chinh_tinh) && blk.chinh_tinh.length ? blk.chinh_tinh.join(', ') : 'vô chính diệu' }}</h5>
           <ul><li v-for="(l,i) in blk.luan_co_van" :key="i">{{ l }}</li></ul>
           <div class="gd2-viet">
             <b>🇻🇳 Góc dân gian Việt:</b> {{ blk.goc_dan_gian_viet.noi_dung }}
@@ -66,7 +66,7 @@
         <div class="gd2-box">
           <h5>🍼 Năm thuận đón con ({{ nha.nam_sinh_con.tu_nam }}–{{ nha.nam_sinh_con.den_nam }})</h5>
           <div v-if="nha.nam_sinh_con.nam.length" class="gd2-years">
-            <span v-for="(y,i) in nha.nam_sinh_con.nam" :key="i" class="gd2-year"><b>{{ y.nam }}</b> <small>({{ y.cung.join('/') }} · {{ y.sao }})</small></span>
+            <span v-for="(y,i) in nha.nam_sinh_con.nam" :key="i" class="gd2-year"><b>{{ y.nam }}</b> <small>({{ Array.isArray(y.cung) ? y.cung.join('/') : '' }} · {{ y.sao }})</small></span>
           </div>
           <p v-else class="gd2-note">Không có năm sao hỉ nổi bật — cứ thuận theo sức khỏe & kế hoạch của hai vợ chồng.</p>
           <p class="gd2-note">{{ nha.nam_sinh_con.ghi_chu }}</p>
@@ -102,7 +102,7 @@
         <div v-if="luancon.bat_tu && luancon.bat_tu.nhat_chu" class="gd2-box gd2-hanh">
           <h5>🌱 Hướng nuôi dưỡng (theo Bát Tự bé)</h5>
           <p class="gd2-mini">Nhật chủ bé: <b>{{ luancon.bat_tu.nhat_chu }}</b> ({{ luancon.bat_tu.nhat_chu_hanh }})
-            · thân {{ luancon.bat_tu.than }} · hành con cần: <b>{{ Array.isArray(luancon.bat_tu.hanh_con_can) ? luancon.bat_tu.hanh_con_can.join(', ') : '' }}</b></p>
+            · thân {{ luancon.bat_tu.than }}<template v-if="Array.isArray(luancon.bat_tu.hanh_con_can) && luancon.bat_tu.hanh_con_can.length"> · hành con cần: <b>{{ luancon.bat_tu.hanh_con_can.join(', ') }}</b></template></p>
           <p class="gd2-mini">{{ luancon.bat_tu.huong_nuoi }}</p>
           <div v-if="conDualCards.length" class="gd2-dual-imagery" data-test="gia-dao-con-dual-imagery">
             <article v-for="item in conDualCards" :key="item.key" class="gd2-dual-card">
@@ -128,7 +128,7 @@
 
         <div v-for="(c,i) in luancon.cung" :key="i" class="gd2-box">
           <h5>{{ c.cung }}
-            <small v-if="!c.vo_chinh_dieu">— {{ c.chinh_tinh.join(', ') }}</small>
+            <small v-if="!c.vo_chinh_dieu && Array.isArray(c.chinh_tinh)">— {{ c.chinh_tinh.join(', ') }}</small>
             <small v-else>— vô chính diệu</small>
           </h5>
           <p class="gd2-mini"><b>Khí chất:</b> {{ c.khi_chat }}</p>
@@ -158,7 +158,7 @@
       <div v-if="ten" class="gd2-result">
         <div class="gd2-box">
           <p class="gd2-mini">Nhật chủ bé: <b>{{ ten.nhat_chu }}</b> ({{ ten.nhat_chu_hanh }}) · thân {{ ten.than }} · thiếu nhất: <b>{{ ten.hanh_thieu_nhat }}</b></p>
-          <p class="gd2-mini">Hành nên bổ (dụng thần): <b>{{ Array.isArray(ten.hanh_nen_bo) ? ten.hanh_nen_bo.join(', ') : '' }}</b></p>
+          <p v-if="Array.isArray(ten.hanh_nen_bo) && ten.hanh_nen_bo.length" class="gd2-mini">Hành nên bổ (dụng thần): <b>{{ ten.hanh_nen_bo.join(', ') }}</b></p>
           <div v-if="tenDualCards.length" class="gd2-dual-imagery" data-test="gia-dao-ten-dual-imagery">
             <article v-for="item in tenDualCards" :key="item.key" class="gd2-dual-card">
               <p class="gd2-dual-kicker">{{ item.kicker }}</p>
