@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Khóa nhúng đủ 118 ấn phẩm PDF công cộng (tên tường minh, không glob) vào Docker."""
+"""Khóa nhúng đủ 119 ấn phẩm PDF công cộng (tên tường minh, không glob) vào Docker."""
 from __future__ import annotations
 
 import json
@@ -13,6 +13,7 @@ _EXPECTED_PDFS = (
     "balliett-philosophy-of-numbers-v2.0.pdf",
     "bat-tu-thuc-chung-tong-hop-v15.0.pdf",
     "cach-cuc-toan-thu-q1-v1.0.pdf",
+    "campbell-1931-inclusion-tham-chieu-viet-v1.0.pdf",
     "chieu-dom-nhap-cot-q4-v1.0.pdf",
     "chu-dich-luoc-le-vuong-bat-v1.0.pdf",
     "chu-dich-tham-dong-khe-v1.0.pdf",
@@ -244,7 +245,7 @@ def test_all_explicit_pd_pdfs_listed_in_dockerignore_and_dockerfile() -> None:
     dockerignore = (_ROOT / ".dockerignore").read_text(encoding="utf-8")
     dockerfile = (_ROOT / "Dockerfile").read_text(encoding="utf-8")
     deploy_yml = (_ROOT / ".github/workflows/deploy.yml").read_text(encoding="utf-8")
-    assert len(_EXPECTED_PDFS) == 118
+    assert len(_EXPECTED_PDFS) == 119
     # Cấm glob cho data/published/*.pdf để tránh lọt sách ngoài PD vào Docker
     assert "nhan-tuong-*.pdf" not in dockerfile
     assert "nhan-tuong-*.pdf" not in dockerignore

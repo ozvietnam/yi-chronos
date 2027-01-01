@@ -86,8 +86,8 @@ def test_pack_mui3_campbell_1931_lock_and_zero_trap_urls():
     for trap in _TRAP_URLS:
         assert trap.lower() not in low, f"Trap URL detected: {trap}"
 
-    gate = evaluate_campbell_gate(REPO_ROOT, as_of="2026-12-31T23:59:59Z")
-    assert gate["status"] == "locked_clean"
+    gate = evaluate_campbell_gate(REPO_ROOT, as_of="2027-01-01T00:00:00Z")
+    assert gate["status"] == "allowed"
     assert gate["violations"] == []
 
 
