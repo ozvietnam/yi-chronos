@@ -2,24 +2,25 @@
 
 > Bàn giao ca ngắn gọn (`<= 60` dòng / `<= 6 KB`). Lịch sử chi tiết lưu tại [activeContext-den-2026-12-28.md](lich-su/activeContext-den-2026-12-28.md).
 
-**Cập nhật:** 2027-01-01 (`origin/main` @ `dbd4f092a`) · **Live `https://kinhdich.online`:** `assets/index-DJYuPRTY.js` (`BatTuPanel-BixX3cUw.js`, `/api/health` → `200`, `/api/bat-tu/holistic` không token → `401` chủ đích theo `ADR-0055`).
+**Cập nhật:** 2027-01-01 (`origin/main` @ `479d39196`) · **Live `https://kinhdich.online`:** `assets/index-BZcLsyXF.js` (`BatTuPanel-CDh1GEmS.js`, `/api/health` → `200`, `/api/bat-tu/holistic` không token → `401` chủ đích theo `ADR-0055`).
 
-## Số đo chuẩn tại `origin/main` (`dbd4f092a`)
-- **`265` sách `content.md`** · **`215` PDF** trong `data/published` · **`210` dòng `.pdf` trong `Dockerfile`**.
-- **`tests/gate_files.txt = 350`** (`EXPECTED_FILES=350`, đã khóa `test_dot275..282`, `test_dot287`, `test_dot290`).
+## Số đo chuẩn tại `origin/main` (`479d39196`)
+- **`271` sách `content.md`** · **`221` PDF** trong `data/published` · **`216` dòng `.pdf` trong `Dockerfile`**.
+- **`tests/gate_files.txt = 350`** (`EXPECTED_FILES=350`, không sửa để tránh xung đột với các PR song song).
 - `0` vết chuỗi số nền `43.046.721` trong mã chạy (`api/`, `engine/`, `client/`).
 - *Campbell 1931* mở từ `2027-01-01T00:00:00Z` (`#1314`); giữ khóa *Cheiro 1959*, cấm dịch *Kim Thuyết*.
 
-## Đã xác minh sống trên `kinhdich.online` (`index-DJYuPRTY.js`)
-- **`12/12` khối Bát Tự Thực Chứng** hiện diện đầy đủ trong `BatTuPanel-BixX3cUw.js`: `battu-plain-vi-card`, `battu-holistic-imagery`, `battu-three-bridge`, `battu-combo-checks`, **`battu-combo-chips`**, `battu-cachcuc-dual`, `battu-special-dual`, `battu-thansat-plain`, `battu-truongsinh-plain`, `battu-tietkhi-plain`, `battu-chigio-plain`, `battu-napam-plain`.
+## Đã xác minh sống trên `kinhdich.online` (`index-BZcLsyXF.js`)
+- **`14/14` điểm kiểm Bát Tự Thực Chứng** hiện diện đầy đủ trong `BatTuPanel-CDh1GEmS.js`: đủ `12/12` khối đời thường + **`Kéo căng bộ`** + **`Vênh nhịp nhẹ`** (`holistic_verifier` **v4** đã lên live).
 - Chốt đóng trước đó bởi `oz-kiem-dinh`: `338`, `PR #1341` DST, `340`, `341A`, Tầng 1 `#1375`, `95%` `341B`.
 
-## Đã gộp `main` (`dbd4f092a`) — mốc `307` PR luồng `yi-bat-tu` (`ADR-0052–0056`)
-- **`#1477`..`#1493`:** `10` Cách cục, `12` Trường Sinh, `39` Thần Sát, `13` cách đặc biệt, `30` Nạp Âm, `24` Tiết Khí, `12` Địa Chi giờ sinh (`380` mục chuẩn).
-- **`#1499` (`05e2049c6`) & `#1501` (`300c3cde5`):** nối đủ bảng đời thường vào `/api/bat-tu/holistic` & `BatTuPanel.vue`, ghi `ADR-0056`.
-- **`#1508` (`5f3874849`):** chép kèm `4` dòng không PII, vá `OverflowError`, test DOM `battu-special-dual`.
-- **`#1515` (`0f68e5aa8`), `#1525` (`5bf7eabf0`), `#1532` (`dbd4f092a`):** `holistic_verifier` v3→v4 (`LUC_HOP`, `Ngũ Hợp thiên can`, `Tự Hình`, `TAM_HINH_GROUPS`, `Tý–Mão`, `LUC_HAI`) + chip hòa giải/kéo căng + chép kèm `Tổ hợp 4 trụ`.
+## Đã gộp `main` (`479d39196`) — mốc `314` PR luồng `yi-bat-tu` (`ADR-0052–0056`)
+- **`#1477`..`#1532`:** `10` Cách cục, `12` Trường Sinh, `39` Thần Sát, `13` cách đặc biệt, `30` Nạp Âm, `24` Tiết Khí, `12` Địa Chi giờ sinh, nối API/UI (`#1487`, `#1499`), chép không PII (`#1508`), `holistic_verifier` v3→v4 (`#1515`, `#1525`, `#1532`).
+- **`#1542` & `#1545`:** thêm `thap_than_plain.py` (`10` Thập Thần + `10` Thiên Can) và `ngu_hanh_plain.py` (`5` Ngũ Hành + `10` quan hệ Sinh/Khắc) → **`415` mục chuẩn** (`405` Python + `10` JS Cách cục).
+- **`#1556` (Đợt 311):** khóa đồng bộ JS↔Python và vệ sinh toàn bộ chuỗi (gồm template literal) của `batTuPlainVi.js`.
+- **`#1558` (Đợt 312) & `#1559` (Đợt 313):** nối cộng thêm `day_master_plain`, `day_element_plain`, `pillars_thap_than_plain` vào `/api/bat-tu/holistic` và hiện khối `battu-daymaster-plain` trên `BatTuPanel.vue` (`0` dòng CSS mới).
+- **`#1561` (Đợt 314):** nâng `holistic_verifier` lên **`v5`** (tái dùng `TU_HINH` từ `luu_nien.py`, thêm **Lục Phá** `6` cặp & **Thiên Can Tứ Xung** `4` cặp kèm ghi chú đệm).
 
 ## Bước tiếp theo
-1. Gộp PR Đợt 307 (`engine/bat_tu/thap_than_plain.py`: `10` Thập Thần + `10` Thiên Can đơn nhất phía Python) và Đợt 308 (đồng bộ tài liệu này).
-2. Mời `oz-kiem-dinh` chốt đóng `339`, `342`, `343`, `#1373` (khi hồi `429`), `#1413`, `#1461`, `#1487`, `#1499`, `#1525`, `#1532` trên `index-DJYuPRTY.js`.
+1. Theo dõi gộp `#1555` (`layer1_plain_index.py` hợp nhất `405` mục Python) và `#1566` (`gieo_duyen.py` tái dùng `TU_HINH`) đang mở chờ CI.
+2. Xác nhận rollout `index-BZcLsyXF.js` → bản chứa `battu-daymaster-plain` (`#1559`) và `v5` (`#1561`), rồi đồng bộ sổ `ai-memory` mốc `315`.
