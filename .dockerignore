@@ -87,6 +87,8 @@ data/
 !data/restored_books/nhan-tuong-gracian-1892-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-luan-ngu-duong-hoa-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-aristotle-rhetoric-1857-pd/index_12_tang.json
+!data/restored_books/nhan-tuong-trang-tu-nhan-gian-the-pd/index_12_tang.json
+!data/restored_books/nhan-tuong-spinoza-ethics-1901-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-bacon-1909-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-mengzi-tan-tam-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-marcus-aurelius-1876-pd/index_12_tang.json
@@ -314,12 +316,14 @@ data/published/*
 !data/published/nhan-tuong-quintilian-1903-v1.0.pdf
 !data/published/nhan-tuong-seneca-1889-v1.0.pdf
 !data/published/nhan-tuong-sherrington-1906-v1.0.pdf
+!data/published/nhan-tuong-spinoza-ethics-1901-v1.0.pdf
 !data/published/nhan-tuong-thiet-quan-dao-hua-phu-v1.0.pdf
 !data/published/nhan-tuong-thoreau-walden-1882-v1.0.pdf
 !data/published/nhan-tuong-titchener-1896-v1.0.pdf
 !data/published/nhan-tuong-trang-tu-dat-sinh-v1.0.pdf
 !data/published/nhan-tuong-trang-tu-duc-sung-phu-v1.0.pdf
 !data/published/nhan-tuong-trang-tu-duong-sinh-chu-v1.0.pdf
+!data/published/nhan-tuong-trang-tu-nhan-gian-the-v1.0.pdf
 !data/published/nhan-tuong-tuan-tu-khuyen-hoc-v1.0.pdf
 !data/published/nhan-tuong-tuan-tu-tu-than-v1.0.pdf
 !data/published/nhan-tuong-van-vuong-quan-nhan-v1.0.pdf

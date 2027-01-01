@@ -1,0 +1,21 @@
+{
+  "book_id": "nhan-tuong-trang-tu-nhan-gian-the-pd",
+  "title_vi": "Trang Tử · Nhân Gian Thế",
+  "title_orig": "莊子 · 人間世",
+  "author": "Trang Chu (Nhân Gian Thế · Song ngữ Hán–Việt)",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "zh",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-trang-tu-nhan-gian-the-v1.0.pdf",
+  "sources_http_200": [
+    "https://zh.wikisource.org/w/index.php?oldid=12873855"
+  ],
+  "monograph_count": 6,
+  "total_pages": 8,
+  "pdf_pages": 8,
+  "pdf_bytes": 339627,
+  "chars": 4920
+}

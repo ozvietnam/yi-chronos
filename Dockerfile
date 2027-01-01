@@ -221,7 +221,7 @@ COPY \
     data/published/nhan-tuong-samuel-smiles-1872-v1.0.pdf \
     data/published/nhan-tuong-scripture-1902-v1.0.pdf \
     ./embedded_data/published/
-# Nhóm PDF tường minh 3/3 (43 tệp, 0 glob)
+# Nhóm PDF tường minh 3/3 (45 tệp, 0 glob)
 COPY \
     data/published/nhan-tuong-nhan-luan-dai-thong-phu-v1.0.pdf \
     data/published/nhan-tuong-nhan-vat-chi-v1.0.pdf \
@@ -230,12 +230,14 @@ COPY \
     data/published/nhan-tuong-quintilian-1903-v1.0.pdf \
     data/published/nhan-tuong-seneca-1889-v1.0.pdf \
     data/published/nhan-tuong-sherrington-1906-v1.0.pdf \
+    data/published/nhan-tuong-spinoza-ethics-1901-v1.0.pdf \
     data/published/nhan-tuong-thiet-quan-dao-hua-phu-v1.0.pdf \
     data/published/nhan-tuong-thoreau-walden-1882-v1.0.pdf \
     data/published/nhan-tuong-titchener-1896-v1.0.pdf \
     data/published/nhan-tuong-trang-tu-dat-sinh-v1.0.pdf \
     data/published/nhan-tuong-trang-tu-duc-sung-phu-v1.0.pdf \
     data/published/nhan-tuong-trang-tu-duong-sinh-chu-v1.0.pdf \
+    data/published/nhan-tuong-trang-tu-nhan-gian-the-v1.0.pdf \
     data/published/nhan-tuong-tuan-tu-khuyen-hoc-v1.0.pdf \
     data/published/nhan-tuong-tuan-tu-tu-than-v1.0.pdf \
     data/published/nhan-tuong-van-vuong-quan-nhan-v1.0.pdf \
