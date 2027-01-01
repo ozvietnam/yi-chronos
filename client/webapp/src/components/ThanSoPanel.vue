@@ -410,7 +410,7 @@ const ARC = {
           <p class="ts-hero-label">Số Đường Đời</p>
           <p class="ts-hero-arch">{{ result.reading.core.life_path?.archetype_vi }}</p>
           <p v-if="lifePathPlain" class="ts-hero-plain">{{ lifePathPlain }}</p>
-          <div v-if="lifePathImagery" class="ts-dual-imagery" data-test="than-so-dual-imagery">
+          <div v-if="lifePathImagery" class="ts-dual-imagery" data-test="than-so-dual-imagery" @click.stop>
             <p class="ts-dual-kicker">Hình ảnh dễ liên tưởng · {{ lifePathImagery.nhan }}</p>
             <div class="ts-dual-grid">
               <p><strong>Thiên nhiên:</strong> {{ lifePathImagery.thien_nhien }}</p>
@@ -1336,6 +1336,9 @@ const ARC = {
   color: var(--read-text-soft);
   max-width: 36rem;
 }
+.ts-hero-body {
+  min-width: 0;
+}
 .ts-hero-name {
   margin: 0.3rem 0 0;
   font-size: 0.78rem;
@@ -1346,8 +1349,9 @@ const ARC = {
   padding: 0.85rem 1rem;
   border-radius: 10px;
   border: 1px solid var(--read-border);
-  border-left: 3px solid var(--ts-gold-soft, var(--read-rule));
+  border-left: 3px solid var(--read-rule);
   background: var(--read-bg-soft);
+  cursor: default;
 }
 .ts-dual-kicker {
   margin: 0 0 0.4rem;
@@ -1355,11 +1359,11 @@ const ARC = {
   font-weight: 700;
   letter-spacing: 0.03em;
   text-transform: uppercase;
-  color: var(--ts-gold-soft, var(--read-heading));
+  color: var(--read-heading);
 }
 .ts-dual-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
   gap: 0.45rem 1rem;
 }
 .ts-dual-imagery p {

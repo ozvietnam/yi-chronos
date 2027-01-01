@@ -607,6 +607,7 @@ describe("ThanSoPanel — P0 UI, Việt hóa & token --read-*", () => {
     expect(keys.sort((a, b) => a - b)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 22, 33]);
     for (const num of keys) {
       const item = layHinhTuongThanSo(num);
+      expect(item?.nhan.length).toBeGreaterThan(2);
       expect(item?.thien_nhien.length).toBeGreaterThan(10);
       expect(item?.doi_song_2027.length).toBeGreaterThan(10);
       expect(item?.cam_lai.length).toBeGreaterThan(10);
@@ -629,6 +630,7 @@ describe("ThanSoPanel — P0 UI, Việt hóa & token --read-*", () => {
 
     const card = host.querySelector('[data-test="than-so-dual-imagery"]');
     expect(card).toBeTruthy();
+    expect(host.querySelector(".ts-hero .ts-hero-body")?.contains(card)).toBe(true);
     expect(card.textContent).toContain("Người truyền cảm hứng");
     expect(card.textContent).toContain("Thiên nhiên:");
     expect(card.textContent).toContain("Đời sống 2027:");

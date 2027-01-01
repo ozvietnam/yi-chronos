@@ -82,5 +82,5 @@ export const THAN_SO_HINH_TUONG = Object.freeze({
 export function layHinhTuongThanSo(num) {
   const n = Number(num);
   if (!Number.isFinite(n)) return null;
-  return THAN_SO_HINH_TUONG[n] || null;
+  return Object.hasOwn(THAN_SO_HINH_TUONG, n) ? THAN_SO_HINH_TUONG[n] : null;
 }
