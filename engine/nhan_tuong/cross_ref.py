@@ -288,11 +288,22 @@ def build_cross_ref_t0_tnow(
         "voice_rhythm": mapped_voice,
         "lighting_quality": light_flag,
         "capture_distance_cm": 28 if selfie_warn.get("detected") else None,
+        "hanh_vi_nhat_quan": bool(flags.get("hanh_vi_nhat_quan")),
+        "co_ky_luat_chu_mat": bool(flags.get("co_ky_luat_chu_mat")),
     }
+    from engine.nhan_tuong.thuoc_chuyen_hoa_4_nac import build_thuoc_chuyen_hoa_4_nac
+
+    birth_el = t0.nhat_chu_hanh if t0 is not None else None
+    birth_bal = t0.vuong_nhuoc if t0 is not None else None
     bridge_15s = build_everyday_t0_bridge_15s(
         bridge_profile,
-        birth_element=t0.nhat_chu_hanh if t0 is not None else None,
-        birth_balance=t0.vuong_nhuoc if t0 is not None else None,
+        birth_element=birth_el,
+        birth_balance=birth_bal,
+    )
+    ruler_4_nac = build_thuoc_chuyen_hoa_4_nac(
+        bridge_profile,
+        birth_element=birth_el,
+        birth_balance=birth_bal,
     )
 
     if t0 is None:
@@ -302,6 +313,7 @@ def build_cross_ref_t0_tnow(
             "bridges": [],
             "adr0042_guard": None,
             "doi_chieu_doi_thuong_15s": bridge_15s,
+            "thuoc_chuyen_hoa_4_nac": ruler_4_nac,
         }
 
     bridges: list[str] = []
@@ -343,6 +355,7 @@ def build_cross_ref_t0_tnow(
         "adr0042_guard": adr0042_guard,
         "principle_vi": "Đa trường phái độc lập: đối chiếu để mở góc nhìn đồng dạng, không ép Tử Vi hay Bát Tự thành kết luận sinh trắc.",
         "doi_chieu_doi_thuong_15s": bridge_15s,
+        "thuoc_chuyen_hoa_4_nac": ruler_4_nac,
     }
 
 
