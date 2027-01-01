@@ -35,6 +35,7 @@ def test_admin_report_pdf_sets_nosniff_and_hides_exception_details(tmp_path: Pat
     fake_db.execute.return_value.fetchone.return_value = ("owner@example.com",)
 
     with (
+        patch("api.auth.require_owner", return_value={"user_id": 1, "role": "owner"}),
         patch("api.admin.require_owner", return_value={"user_id": 1, "role": "owner"}),
         patch("api.admin._connect", return_value=fake_db),
         patch("api.admin._record_audit"),
@@ -46,6 +47,7 @@ def test_admin_report_pdf_sets_nosniff_and_hides_exception_details(tmp_path: Pat
     assert resp.headers.get("content-disposition") == 'attachment; filename="admin-bao-cao-uid42.pdf"'
 
     with (
+        patch("api.auth.require_owner", return_value={"user_id": 1, "role": "owner"}),
         patch("api.admin.require_owner", return_value={"user_id": 1, "role": "owner"}),
         patch("api.admin._connect", return_value=fake_db),
         patch("engine.tu_vi.report_pdf.generate_pdf", side_effect=RuntimeError("/Users/secret/boom.py")),
@@ -64,6 +66,7 @@ def test_admin_export_csv_sets_nosniff_and_csv_type() -> None:
         (1, "user@example.com", "Nguoi Dung", "user", 1700000000, 1700000100, 2, 1),
     ]
     with (
+        patch("api.auth.require_owner", return_value={"user_id": 1, "role": "owner"}),
         patch("api.admin.require_owner", return_value={"user_id": 1, "role": "owner"}),
         patch("api.admin._connect", return_value=fake_db),
     ):
