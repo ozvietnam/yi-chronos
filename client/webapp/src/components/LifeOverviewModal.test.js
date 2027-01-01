@@ -94,6 +94,17 @@ it("hiện 4 khối Cặp Hình Tượng Kép & liên thông 3 môn khi API tr�
     tuong_doi_song_hien_dai: "Nút chỉnh nhiệt dễ chịu.",
     dieu_tiet: "Ưu tiên môi trường nuôi dưỡng.",
   };
+  rep.section_4_dai_van.vans = [
+    {
+      tu: 10,
+      den: 19,
+      can_chi: "Giáp Tý",
+      dang_di: true,
+      loi: "Chặng mở đầu.",
+      stem_plain: { plain_label: "Đà khởi đầu" },
+      nap_am_plain: { plain_label: "Nội lực ẩn sâu", tuong_doi_song_hien_dai: "Quỹ dự phòng giữ kín." },
+    },
+  ];
   vi.stubGlobal("fetch", vi.fn(async () => ({
     ok: true,
     status: 200,
@@ -112,6 +123,8 @@ it("hiện 4 khối Cặp Hình Tượng Kép & liên thông 3 môn khi API tr�
   expect(host.querySelector('[data-test="lifeoverview-dm-plain"]')?.textContent).toContain("Cầu nối sắc gọn");
   expect(host.querySelector('[data-test="lifeoverview-bridge"]')?.textContent).toContain("Lôi Thiên Đại Tráng");
   expect(host.querySelector('[data-test="lifeoverview-dungthan-plain"]')?.textContent).toContain("Hành giữ nhịp cân bằng chính");
+  expect(host.querySelector('[data-test="lifeoverview-daivan-plain"]')?.textContent).toContain("Đà khởi đầu · Nội lực ẩn sâu — Quỹ dự phòng giữ kín.");
+  expect(host.querySelector('[data-test="lifeoverview-health-guard"]')?.textContent).toContain("không thay thế tư vấn, chẩn đoán hay điều trị y khoa");
   expect(host.textContent).not.toContain("..");
 });
 
@@ -135,7 +148,9 @@ it("tự ẩn êm 4 khối mới khi API chưa trả plain_dual / seasonal_bridg
     "lifeoverview-dm-plain",
     "lifeoverview-bridge",
     "lifeoverview-dungthan-plain",
+    "lifeoverview-daivan-plain",
   ]) {
     expect(host.querySelector(`[data-test="${key}"]`)).toBeNull();
   }
+  expect(host.querySelector('[data-test="lifeoverview-health-guard"]')).not.toBeNull();
 });
