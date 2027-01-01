@@ -23,7 +23,7 @@ Tổng cộng năm quyển đạt **72.858 ký tự**, **4.931 dòng** và **58.
 - **Bốn trục bệnh lý nội sinh và ngoại cảm**: **Khí** đứng áp đảo với **915 lần**, **Đàm** **288 lần**, **Huyết** **211 lần**; ở nhóm lục dâm ngoại tà: **Nhiệt** **346 lần**, **Phong** **315 lần**, **Hàn** **314 lần**, **Thấp** **101 lần**.
 - **Ngũ tạng lục phủ**: **Tâm** **305 lần**, **Vị** **294 lần**, **Tỳ** **209 lần**, **Phế** **166 lần**, **Thận** **79 lần**, **Can** **42 lần** (tổng **1.095 lần** — phản ánh rõ chủ đề ba tập 6, 7, 8 xoay quanh Tâm, Vị, Tỳ và Phế).
 - **Chứng trạng tiêu biểu và dấu vết phụ di**: **Khái thấu** **37 lần**, **Tích tụ** **16 lần**, **Trưng hà** **5 lần**, **Mai hạch khí** **4 lần**, **Phụ di** **5 lần**.
-- **Mười vị thuốc nền tảng được gọi nhiều nhất**: **Cam thảo** **206 lần**, **Bán hạ** **162 lần**, **Nhân sâm** **137 lần**, **Phục linh** **129 lần**, **Trần bì** **104 lần**, **Mộc hương** **101 lần**, **Đương quy** **89 lần**, **Sinh khương** **82 lần**, **Đại táo** (**77 lần** gồm **59 lần chữ chuẩn** cộng **18 lần dị thể vùng mở rộng E mã 2C0F7**).
+- **Mười vị thuốc nền tảng được gọi nhiều nhất**: **Cam thảo** **206 lần**, **Bán hạ** **162 lần**, **Nhân sâm** **137 lần**, **Phục linh** **129 lần**, **Trần bì** **104 lần**, **Bạch truật** **103 lần**, **Mộc hương** **101 lần**, **Đương quy** **89 lần**, **Sinh khương** **82 lần**, **Táo** (gồm **59 lần chữ chuẩn** cộng **18 lần dị thể vùng mở rộng E mã 2C0F7**, tổng **77 lần**; riêng cụm ghép *đại táo* là **9 lần** gồm 4 chữ chuẩn và 5 mã 2C0F7, phần còn lại chủ yếu là *phiến táo*, *khương táo*, *bắc táo*, *thập táo*). (Ngoài ra còn *Hoàng liên* **74 lần** và *Chỉ xác* **73 lần**).
 
 ### Hai Mã Chữ Hiếm Nổi Bật Ở Vùng Mở Rộng Cao
 
@@ -41,12 +41,14 @@ Mở đầu tập thứ tư, Dương Sĩ Doanh bàn về **Phong hoãn** (tình 
 - **Bệnh ở dương kinh**: khí hành chậm khiến khớp cơ buông lỏng (*túng*).
 - **Bệnh ở âm kinh**: khí hành nhanh khiến khớp cơ co rúm (*thu*).
 
-Điểm tinh tế nhất nằm ở hướng tiếp cận hai tầng tạng phủ: **Tỳ chủ cơ nhục tứ chi**, **Vị là bể chứa thủy cốc**, nên hễ Tỳ Vị hư thì tứ chi mất dinh dưỡng khiến phong tà thừa cơ đi từ bì phu vào cơ nhục rồi sâu tới Tỳ Vị. Đồng thời **Can chủ cân, Thận chủ cốt**, khi Can Thận khí hư bị phong tà lấn tới cũng sinh chân tay yếu mềm. ### Minh Họa Hai Phương Thuốc Nền Ở Tập 4: Đại Bổ Nguyên Hoàn và Khứ Phong Hoàn
+Điểm tinh tế nhất nằm ở hướng tiếp cận hai tầng tạng phủ: **Tỳ chủ cơ nhục tứ chi**, **Vị là bể chứa thủy cốc**, nên hễ Tỳ Vị hư thì tứ chi mất dinh dưỡng khiến phong tà thừa cơ đi từ bì phu vào cơ nhục rồi sâu tới Tỳ Vị. Đồng thời **Can chủ cân, Thận chủ cốt**, khi Can Thận khí hư bị phong tà lấn tới cũng sinh chân tay yếu mềm.
+
+### Minh Họa Hai Phương Thuốc Nền Ở Tập 4: Đại Bổ Nguyên Hoàn và Khứ Phong Hoàn
 
 Bên cạnh phần phương luận, Tập 4 lưu lại nhiều bài thuốc tiêu biểu thuộc nhóm vừa bồi dưỡng nguyên khí vừa khu phong thông lạc (thường nằm ở phần phụ di bổ sung đời Minh nối sau chính văn Tống):
 
-- **Đại bổ nguyên hoàn**: phối hợp song song nhóm bổ khí – bổ huyết – bổ thận âm gồm *Nhân sâm* (khử lô 2 lượng), *Hoàng kỳ* (4 lượng), *Bạch truật* (4 lượng tẩm nước gạo), *Đương quy* (2 lượng rửa rượu), *Sinh địa hoàng* (3 lượng), *Trần bì* (2 lượng), *Bạch thược* (1 lượng), *Hoàng bá* và *Tri mẫu* (mỗi vị 2 lượng sao rượu), *Sơn dược*, *Sơn thù du*, *Câu kỷ tử*, *Ngưu tất* (mỗi vị 2 lượng), *Đỗ trọng* (1 lượng 5 tiền sao nước gừng). Cấu trúc này cho thấy quan niệm bổ tỳ thận đi cùng tư âm giáng hỏa để trị chứng *nuy* (chân tay mềm liệt).
-- **Khứ phong hoàn**: quy tụ dày đặc thuốc khu phong tán hàn và hoạt huyết gồm *Phòng phong*, *Phòng kỷ*, *Kinh giới*, *Đương quy*, *Xuyên khung*, *Sinh địa*, *Trần bì*, *Bạch truật*, *Tang ký sinh*, *Ý dĩ nhân*, *Chi tử*, *Nha tạo*, *Hà thủ ô*, *Xuyên ô*, *Bạch thược*, *Khương hoạt*, *Độc hoạt* — phản ánh rõ phương pháp công bổ kiêm thi đối với các ca phong tà xâm nhập sâu vào kinh lạc.
+- **Đại bổ nguyên hoàn** (trích 14 vị tiêu biểu trong tổng số 20 vị của phương): phối hợp song song nhóm bổ khí – bổ huyết – bổ thận âm gồm *Nhân sâm* (khử lô 2 lượng), *Hoàng kỳ* (4 lượng), *Bạch truật* (4 lượng tẩm nước gạo), *Đương quy* (2 lượng rửa rượu), *Sinh địa hoàng* (3 lượng), *Trần bì* (2 lượng), *Bạch thược* (1 lượng), *Hoàng bá* và *Tri mẫu* (mỗi vị 2 lượng sao rượu), *Sơn dược*, *Sơn thù du*, *Câu kỷ tử*, *Ngưu tất* (mỗi vị 2 lượng), *Đỗ trọng* (1 lượng 5 tiền sao nước gừng). Cấu trúc này cho thấy quan niệm bổ tỳ thận đi cùng tư âm giáng hỏa để trị chứng *nuy* (chân tay mềm liệt).
+- **Khứ phong hoàn** (trích 17 vị tiêu biểu trong tổng số 27 vị của phương): quy tụ dày đặc thuốc khu phong tán hàn và hoạt huyết gồm *Phòng phong*, *Phòng kỷ*, *Kinh giới*, *Đương quy*, *Xuyên khung*, *Sinh địa*, *Trần bì*, *Bạch truật*, *Tang ký sinh*, *Ý dĩ nhân*, *Chi tử*, *Nha tạo*, *Hà thủ ô*, *Xuyên ô*, *Bạch thược*, *Khương hoạt*, *Độc hoạt* — phản ánh rõ phương pháp công bổ kiêm thi đối với các ca phong tà xâm nhập sâu vào kinh lạc.
 
 Đồng thời, bài *Độc hoạt thang* và *Chu xa hoàn* cũng được dẫn lại để so sánh mức độ công phạt theo thể trạng người bệnh.
 
@@ -78,10 +80,10 @@ Trái lại, phần lớn các cơn đau vùng thượng vị – trước ngự
 
 ### Dấu Ấn Lý Đông Viên Trong Phần Phụ Di Của Tập 6
 
-Một phát hiện văn bản học rất thú vị khi đọc sâu Tập 6 là sự hiện diện của hai bài thuốc lừng danh thuộc trường phái **Bổ thổ của Lý Đông Viên** (thời Kim – Nguyên) và *Chu sa an bổ hoàn*:
+Một phát hiện văn bản học rất thú vị khi đọc sâu Tập 6 là sự hiện diện của hai bài thuốc lừng danh thuộc trường phái **Bổ thổ của Lý Đông Viên** (thời Kim – Nguyên) và *Chu sa an thần hoàn* (bản in Văn Uyên Các có một dòng tiêu đề chép nhầm thành *Chu sa an bổ hoàn*):
 
-- **Bổ trung ích khí thang**: *Hoàng kỳ* (1 tiền nếu lao dịch sốt nhiều), *Cam thảo chích* (5 phân), *Nhân sâm* (khử lô), *Thăng ma*, *Sài hồ*, *Quất bì*, *Đương quy thân* (rửa rượu), *Bạch truật* (mỗi vị 3 phân), sắc cạn từ 2 chén còn 1 chén uống ấm sau bữa sáng. Lời giải thích *lập phương bản chỉ* kèm ngay bên dưới nêu rõ gốc bệnh: do ăn uống lao nhọc làm tâm hỏa kháng thịnh lấn tỳ thổ, rồi phế khí chịu tà. (Lưu ý: ngay trong bản in Văn Uyên Các xuất hiện dòng tiêu đề chép lặp cụt chữ *Trung ích khí thang* đứng sát ngay trước *Bổ trung ích khí thang* — một lỗi khắc nhỏ rất dễ thấy khi kiểm tra nguyên văn).
-- **Cát hoa giải tinh thang**: đặt cạnh nhóm phương giải uất tiêu thực trị chứng thương tửu, khẳng định phần **phụ di đời Minh (1550)** đã tích hợp thêm nhiều thành tựu y học Kim – Nguyên vào bộ sách Nam Tống của Dương Sĩ Doanh.
+- **Bổ trung ích khí thang**: *Hoàng kỳ* (mặc định 5 phân, nếu lao dịch sốt nhiều dùng 1 tiền), *Cam thảo chích* (5 phân), *Nhân sâm* (khử lô), *Thăng ma*, *Sài hồ*, *Quất bì*, *Đương quy thân* (rửa rượu), *Bạch truật* (mỗi vị 3 phân), sắc cạn từ 2 chén còn 1 chén uống ấm sau bữa sáng. Lời giải thích *lập phương bản chỉ* kèm ngay bên dưới nêu rõ gốc bệnh: do ăn uống lao nhọc làm tâm hỏa kháng thịnh lấn tỳ thổ, rồi phế khí chịu tà. (Ghi chú khảo dị dòng ngắt: cụm *Trung ích khí thang* đứng trước tiêu đề là phần ngắt dòng nối từ câu dẫn *kim lập Bổ / trung ích khí thang* của đoạn văn liền trên).
+- **Cát hoa giải trình thang** (tránh đọc nhầm *trình* là say rượu thành *tinh/tỉnh*): đặt cạnh nhóm phương giải uất tiêu thực trị chứng thương tửu, khẳng định phần **phụ di đời Minh (1550)** đã tích hợp thêm nhiều thành tựu y học Kim – Nguyên vào bộ sách Nam Tống của Dương Sĩ Doanh.
 
 <!-- page 6 -->
 ## Tập 7: Đàm Diên — Học Thuyết Trăm Bệnh Đều Do Đàm Phiên Bản Nam Tống
@@ -101,8 +103,8 @@ Từ góc nhìn cổ y, sự đa dạng biểu hiện của đàm giải thích 
 Tập 7 ghi chép hệ thống phương hóa đàm rất phong phú, tiêu biểu nhất là ba công thức cổ điển:
 
 - **Đại bán hạ thang** (trị đàm ẩm): gồm *Bán hạ chế*, *Phục linh* và *Sinh khương* bằng lượng nhau; nếu đàm nhiệt thêm chút *Cam thảo*, nếu vị không hòa thì bỏ *Cam thảo* thêm *Trần bì*.
-- **Đạo đàm thang**: kết hợp *Nam tinh bào*, *Quất hồng* (bỏ cùi trắng), *Xích phục linh*, *Chỉ xác* (sao cám), *Cam thảo chích* (nửa lượng) và *Bán hạ* (4 lượng), sắc với 5 lát gừng tươi uống trước bữa ăn — trở thành khuôn mẫu kinh điển cho phép trừ đàm phong.
-- **Phục linh hoàn** (ghi chú xuất xứ phương đầu trong *Thiên kim*): phối *Bán hạ* (4 lượng), *Phục linh* (2 lượng), *Chỉ xác* (1 lượng) và *Phong hóa tiêu* (nửa lượng), vê thành viên cỡ hạt ngô đồng bằng hồ nước gừng và thần khúc.
+- **Đạo đàm thang**: kết hợp *Nam tinh bào*, *Quất hồng* (bỏ cùi trắng), *Xích phục linh*, *Chỉ xác* (sao cám), *Cam thảo chích* (bản in Văn Uyên Các ghi rối *chích bán lượng các nhất lượng* cần đối chiếu bản gốc) và *Bán hạ* (4 lượng), sắc với 5 lát gừng tươi uống trước bữa ăn — trở thành khuôn mẫu kinh điển cho phép trừ đàm phong.
+- **Phục linh hoàn** (ghi chú xuất xứ phương đầu trong *Thiên kim*): phối *Bán hạ* (4 lượng), *Phục linh* (2 lượng), *Chỉ xác* (1 lượng) và *Phong hóa tiêu* (nửa lượng), vê thành viên cỡ hạt ngô đồng bằng bánh hấp (*chưng bính*) hoặc hồ nước gừng và thần khúc.
 
 Ngoài ra, các bài *Bạch truật hòa vị hoàn*, *Chỉ thực tiêu bĩ hoàn*, *Quất liên chỉ truật hoàn*, *Hoàng liên thanh hóa hoàn* và *Việt khúc hoàn* đều hiện diện trong Tập 7, cho thấy biên độ mở rộng từ hóa đàm đơn thuần sang tiêu thực, thanh nhiệt và giải uất khí.
 
@@ -123,7 +125,7 @@ Phế được định danh là **kiều tạng** (tạng mềm yếu nhạy c�
 <!-- page 8 -->
 ## Phân Tích Tổ Hợp Dược Liệu Đặc Trưng Trong Quyển 4–8
 
-Nhìn vào bảng tần suất **10 vị thuốc đứng đầu** trong năm quyển (*Cam thảo 206, Bán hạ 162, Nhân sâm 137, Phục linh 129, Trần bì 104, Mộc hương 101, Đương quy 89, Sinh khương 82, Đại táo 77*), ta thấy nổi bật **cấu trúc lõi của hai phương cổ kinh điển**:
+Nhìn vào bảng tần suất **10 vị thuốc đứng đầu** trong năm quyển (*Cam thảo 206, Bán hạ 162, Nhân sâm 137, Phục linh 129, Trần bì 104, Bạch truật 103, Mộc hương 101, Đương quy 89, Sinh khương 82, Táo 77 gồm 59 chuẩn và 18 mã 2C0F7*), ta thấy nổi bật **cấu trúc lõi của hai phương cổ kinh điển**:
 
 - **Khung Nhị Trần Thang (trừ đàm lý khí)**: *Bán hạ (162) + Trần bì (104) + Phục linh (129) + Cam thảo (206)* (gia *Sinh khương 82*). Sự áp đảo của cụm bốn vị này chứng minh **triết lý trị đàm – kiện Tỳ** thấm xuyên suốt từ *Chư khí* sang *Tâm thống*, *Đàm diên* và *Khái thấu*.
 - **Khung Tứ Quân Tử và bổ huyết hành khí**: *Nhân sâm (137) + Phục linh (129) + Cam thảo (206)* phối *Mộc hương (101)* và *Đương quy (89)*, cùng **Đại táo (77 lần gồm cả mã 2C0F7)** điều hòa tỳ vị.

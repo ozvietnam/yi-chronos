@@ -7,7 +7,7 @@ Cụm phục dựng kiểm toán này nối tiếp trực tiếp Quyển 1–5 (
 
 Toàn bộ ba tệp nguồn đã được cắt sạch dòng chú thích bản quyền cuối trang và kiểm toán theo đúng từng bảng mã Unicode:
 
-- **Tập 26 của bộ sách** (*Toàn cơ ngọc hành*, *Hồn thiên nghi* ba tầng, đối thoại *Chu Hy* về thiên đạo tả tuyền): **17.659 ký tự**, **319 dòng**, **17.126 chữ Hán thuộc bộ CJK chuẩn và mở rộng A–G**.
+- **Tập 26 của bộ sách** (*Toàn cơ ngọc hành*, *Hồn thiên nghi* ba tầng, đối thoại *Chu Hy* về thiên đạo tả toàn): **17.659 ký tự**, **319 dòng**, **17.126 chữ Hán thuộc bộ CJK chuẩn và mở rộng A–G**.
 - **Tập 27 của bộ sách** (*Tây Hán lịch pháp*, *Đông Hán lịch pháp*, *Tấn lịch*, *Đường lịch pháp*, chuỗi phát minh từ Lưu Hồng tới Nhất Hành): **17.779 ký tự**, **205 dòng**, **17.352 chữ Hán thuộc bộ CJK chuẩn và mở rộng A–G**.
 - **Tập 28 của bộ sách** (*Thiên viên địa phương đồ*, dẫn *Hoàng Đế Nội Kinh Tố Vấn* và *Chính Mông* của Trương Tải): **12.880 ký tự**, **145 dòng**, **12.620 chữ Hán thuộc bộ CJK chuẩn và mở rộng A–G**.
 
@@ -18,14 +18,14 @@ Tổng cộng ba quyển đạt **48.318 ký tự**, **669 dòng** và **47.098 
 
 Đếm trên chuỗi ký tự đã loại bỏ khoảng trắng của ba tệp nguồn xác nhận rõ trọng tâm kỹ thuật khí cụ và sử học lịch pháp:
 
-- **Hệ Hồn thiên và Toàn cơ ngọc hành**: chữ **Hồn thiên** **79 lần**, **Hồn thiên nghi** **30 lần**, **Lục hợp nghi** **10 lần**, **Tam thần nghi** **8 lần**, **Tứ du nghi** **2 lần**, **Toàn cơ** (gộp hai dạng phồn) **15 lần** (12 cộng 3), **Ngọc hành** **18 lần**, **Xích đạo** **51 lần**, **Hoàng đạo** (gộp dị thể) **85 lần** (1 cộng 84), **Bắc cực** **33 lần**, **Nam cực** **17 lần**.
+- **Hệ Hồn thiên và Toàn cơ ngọc hành**: chữ **Hồn thiên** **79 lần**, **Hồn thiên nghi** **30 lần**, **Lục hợp nghi** **10 lần**, **Tam thần nghi** **8 lần**, **Tứ du nghi** (gộp hai dị thể chữ *du*) **5 lần** (3 cộng 2), **Toàn cơ** (gộp hai dạng phồn) **15 lần** (12 cộng 3), **Ngọc hành** **18 lần**, **Xích đạo** **51 lần**, **Hoàng đạo** (gộp dị thể) **85 lần** (1 cộng 84), **Bắc cực** **33 lần**, **Nam cực** **17 lần**.
 - **Lịch đại và các nhà thiên văn**: chữ **Lịch** (viết thống nhất bằng dị thể Văn Uyên Các) **340 lần**, **Tứ phân** **56 lần**, **Thái Sơ** (gộp hai dị thể) **31 lần** (12 cộng 19), **Tam Thống** **21 lần**, **Trương Hành** **20 lần**, **Lạc Hạ Hoành** **10 lần**, **Đặng Bình** **3 lần**, **Lưu Hâm** **2 lần**, **Lưu Hướng** **1 lần**.
-- **Vũ trụ học Tập 28**: **Trương Tử** (Trương Tải) **6 lần**, **Kỳ Bá** **5 lần**, **Đại khí cử chi** **3 lần**, **Chu Hy** **1 lần**.
+- **Vũ trụ học Tập 28**: **Trương Tử** (Trương Tải) **6 lần**, **Kỳ Bá** **5 lần**, **Đại khí cử chi** **3 lần**, **Chu Hy** **1 lần** (riêng cách gọi **Chu Tử** xuất hiện **12 lần**: 1 lần ở Tập 26 và 11 lần ở Tập 28).
 
 ### Ba Mã Chữ Hiếm Ở Các Vùng Mở Rộng Cao
 
 - **Mở rộng C (1 mã)**: mã **2B387** (1 lần, chữ *mông* trong tên sách *Chính Mông* của Trương Tải).
-- **Mở rộng D (1 mã)**: mã **2B74A** (**4 lần**, dị thể chữ *truyện* trong đoạn dẫn *Trịnh truyện* thời Vương Phan).
+- **Mở rộng D (1 mã)**: mã **2B74A** (**4 lần**, gồm dị thể chữ *truyện* trong đoạn dẫn *Trịnh truyện* thời Vương Phan và cả một chỗ dùng thay họ *Phó* trong tên **Phó Nhân Quân** ở Tập 27, bên cạnh 2 lần viết chữ *Phó* chuẩn).
 - **Mở rộng F (1 mã)**: mã **2D966** (**3 lần**, dị thể chữ *Mão* trong mục tiết Tiểu mãn Mặt Trời ở *Mão thập độ*).
 
 <!-- page 3 -->
@@ -41,14 +41,14 @@ Tập 26 mở đầu bằng câu kinh điển trong *Thuấn điển*: **Toàn c
 - **Tầng giữa — Tam thần nghi** (quay tự do quanh trục cực): nhỏ hơn Lục hợp nghi, gồm vòng đôi đen gắn đồng trục Bắc – Nam, vòng đơn đỏ **Xích đạo** quay theo trời, vòng đơn vàng **Hoàng đạo** nghiêng theo xích vĩ Mặt Trời, và một **vòng trắng** gia cường chống rung lắc lệch nghiêng. Tổng cộng năm vòng tạo nên khung đo vị trí Mặt Trời, Mặt Trăng và năm hành tinh.
 - **Tầng trong — Tứ du nghi** (kính ngắm cơ khí hai bậc tự do): nhỏ nhất trong ba tầng, mang hai thanh dọc (*trực cự*) đỡ ống ngắm **hành quản dài 8 thước** có thể **nghiêng lên xuống theo hướng Bắc – Nam** đồng thời **quay theo hướng Đông – Tây**, giúp người quan trắc chĩa thẳng vào bất kỳ ngôi sao nào trên bầu trời. Bên ngoài trục Nam còn nối **bánh xe nước** dẫn động quay đều đúng **một vòng mỗi ngày đêm**.
 
-### Lỗi Khắc Chép Nhỏ Bắt Được Trong Tập 26
+### Ghi Chú Ngữ Nghĩa Cụm Tỷ Vi Trong Tập 26
 
-Đọc sát nguyên văn Tập 26 phát hiện **bốn chỗ liên tiếp in nhầm chữ tỷ (so sánh) thành chữ thử (này)** ngay trong phần mô tả *Lục hợp nghi* (tỷ vi thiên tích, tỷ vi bắc cực, cùng chỗ dùng *tỷ* thay *tượng trưng/làm thành*) — trong toàn tệp Q.26 có **4 lần** viết nhầm dạng này và **0 lần** viết đúng *thử vi*. Khi biên dịch kỹ thuật cần chú rõ để người học không hiểu nhầm thành phép *so sánh tỷ lệ*.
+Đọc sát nguyên văn Tập 26 ghi nhận **bốn chỗ dùng cụm tỷ vi** ngay trong phần mô tả *Lục hợp nghi* (*tỷ vi thiên tích*, *tỷ vi bắc cực*, *tỷ vi xích đạo*, *tỷ vi tinh tượng*), đi cặp trực tiếp với cụm *dĩ tỷ nam cực* ngay sát đó (0 lần dùng *thử vi*). Đây là cách viết cổ văn chủ ý dùng chữ **tỷ** theo nghĩa **ví làm / mô phỏng làm** (vòng đồng mô phỏng thiên cực, xích đạo, tinh tượng), không phải lỗi khắc in nhầm sang chữ *thử*.
 
 <!-- page 4 -->
 ## Cuộc Tranh Luận Về Chiều Quay Thiên Cầu và Đĩa Nhật – Nguyệt – Tinh
 
-Tiếp sau phần khí cụ, Tập 26 thuật lại cuộc hỏi đáp kinh điển với **Chu Hy** về chiều quay biểu kiến của vòm trời: người học hỏi *tại sao thiên đạo quay trái (tả tuyền) còn Mặt Trời, Mặt Trăng và năm sao lại quay phải (hữu chuyển)*. Chu Hy đề xuất mô hình trực quan dễ hiểu: thực ra không có cái gì tự lùi sang phải mà **tất cả đều bị vòm trời kéo quay sang trái cực nhanh**; mỗi ngày vòm trời quay trọn một vòng dư một chút, Mặt Trời đi chậm hơn nên **tụt lại 1 độ**, Mặt Trăng chậm hơn nữa nên **tụt lại khoảng 12 độ** (thực tế chính xác gần **13,2 độ** mỗi ngày so với nền sao), còn sao thì tụt ít hơn.
+Tiếp sau phần khí cụ, Tập 26 thuật lại cuộc hỏi đáp kinh điển với **Chu Hy** về chiều quay biểu kiến của vòm trời: người học hỏi *tại sao thiên đạo quay trái (tả toàn) còn Mặt Trời, Mặt Trăng và năm sao lại quay phải (hữu chuyển)*. Chu Hy đề xuất mô hình trực quan dễ hiểu: thực ra không có cái gì tự lùi sang phải mà **tất cả đều bị vòm trời kéo quay sang trái cực nhanh**; mỗi ngày vòm trời quay trọn một vòng dư một chút, Mặt Trời đi chậm hơn nên **tụt lại 1 độ**, Mặt Trăng chậm hơn nữa nên **tụt lại khoảng 12 độ** (thực tế chính xác gần **13,2 độ** mỗi ngày so với nền sao), còn sao thì tụt ít hơn.
 
 Nhận xét từ vật lý hiện đại: về mặt **động học tương đối biểu kiến** (quy chiếu trên Trái Đất), cách giải thích của Chu Hy **hoàn toàn nhất quán về mặt toán học** (tổng hợp vectơ quay ngược chiều và chậm hơn cho ra cùng tốc độ góc dịch chuyển về phía đông trên nền sao so với chuyển động trực tiếp sang đông). Đồng thời nó giúp người học cổ dễ hình dung độ dài tháng giao hội và năm mặt trời chỉ bằng một hình ảnh đồng trục.
 
@@ -61,7 +61,7 @@ Tập 27 lưu lại **một trong những biên niên sử khoa học thực ngh
 
 - **Chu kỳ tháng giao hội**: **29 ngày cộng 43/81 ngày**, quy đổi thập phân bằng **29,530864 ngày**. So với giá trị thiên văn trung bình hiện đại (**29,530589 ngày**), sai số chỉ **+23,78 giây mỗi tháng**! (Lịch *Tứ phân* sau đó dùng **29 cộng 499/940 ngày = 29,530851 ngày**, sai số **+22,64 giây**, nhỉnh hơn chút xíu).
 - **Chu kỳ Nguyên lớn**: **4.617 năm** (kiểm toán **3 Thống nhân 1.539 năm bằng đúng 4.617 năm**), khởi từ đêm Đông chí tháng 11 khi nhật nguyệt như hợp bích, ngũ tinh như liên châu.
-- **Cuộc sát hạch khoa học sáu năm (Nguyên Phượng năm thứ 3 đến thứ 6)**: khi thái sử thừa **Trương Thọ Vương** tố cáo lịch mới sai trái, triều đình không dùng quyền lực áp đặt mà sai **Tiên Vu Vọng Nhân** cùng hơn hai mươi quan viên **đo thực nghiệm suốt 6 năm trời giữa 11 trường phái lịch pháp** tại Thanh Đài vườn Thượng Lâm. Kết quả: Trương Thọ Vương sai xa nhất, còn *Thái Sơ lịch* của Đặng Bình và Từ Vạn Thả, Từ Vũ đứng **hạng nhất**. Đây là một mẫu hình **kiểm chứng đối đầu thực nghiệm (benchmarking)** đáng kinh ngạc ngay từ thế kỷ thứ nhất trước Công nguyên!
+- **Cuộc sát hạch khoa học sáu năm (Nguyên Phượng năm thứ 3 đến thứ 6)**: khi thái sử thừa **Trương Thọ Vương** tố cáo lịch mới sai trái, triều đình không dùng quyền lực áp đặt mà sai **Tiên Vu Vọng Nhân** cùng hơn hai mươi quan viên **đo thực nghiệm suốt 6 năm trời giữa 11 trường phái lịch pháp** tại Thanh Đài vườn Thượng Lâm. Kết quả: Trương Thọ Vương sai xa nhất, còn *Thái Sơ lịch* của Đặng Bình và Từ Vạn Thả, Từ Vũ đứng **hạng nhất**. Đây là một mẫu hình **kiểm chứng đối đầu thực nghiệm** đáng kinh ngạc ngay từ thế kỷ thứ nhất trước Công nguyên!
 
 <!-- page 6 -->
 ## Chuỗi Mười Bước Đột Phá Thiên Văn Từ Đông Hán Đến Đường (Tập 27)
@@ -74,7 +74,7 @@ Tập 27 lưu lại **một trong những biên niên sử khoa học thực ngh
 - **Hà Thừa Thiên (Nguyên Gia lịch, Lưu Tống)**: dùng **bóng nắng trắc đạc** để hiệu chỉnh tiết khí và lập quy tắc định sóc vọng theo độ dư lớn nhỏ.
 - **Tổ Xung Chi (Đại Minh lịch, Nam triều)**: chính thức đưa **tuế sai** vào phép làm lịch và phát hiện **sao cực Bắc không trùng hoàn toàn trục bất động** (lệch hơn 1 độ).
 - **Trương Tử Tín (Bắc Tề)**: sau ba mươi năm ẩn cư quan trắc trên đảo, phát hiện **hai độ nghiêng giao đạo nhật nguyệt** và quy luật **trì – tật – lưu – nghịch** của năm hành tinh.
-- **Trương Trụ Huyền (Đại Nghiệp lịch, Tùy)**: lập **phép gia giảm ngũ tinh nhập khí** và xét hiện tượng **nhật thực đúng số mà không thấy**.
+- **Trương Trụ Huyền (Đại Nghiệp lịch, Tùy)**: lập **phép gia giảm ngũ tinh nhập khí** và xét hiện tượng **nguyệt thực đúng số mà không thấy** (*nguyệt ưng thực bất thực thuật*).
 - **Lưu Chước (Hoàng Cực lịch, Tùy)**: phát hiện **Mặt Trời di chuyển nhanh chậm không đều** (*nhật hành hữu doanh súc* — độ lệch tâm quỹ đạo Trái Đất!) và lập bảng **Hoàng đạo – Nguyệt đạo**.
 - **Phó Nhân Quân (Mậu Dần nguyên lịch, sơ Đường)**: kế thừa hiệu chỉnh lịch mới.
 - **Tăng Nhất Hành (Đại Diễn lịch, Khai Nguyên đời Đường)**: tổng hợp 23 nhà lịch từ *Thái Sơ* đến *Lân Đức*, xây dựng hệ thống lịch trên cấu trúc **số đại diễn Kinh Dịch** và hiệu nghiệm lại suốt 7 năm với toàn bộ ghi chép kinh sử.
@@ -120,4 +120,4 @@ Ba quyển 26, 27 và 28 của *Đồ Thư Biên* khép lại mạch phục dự
 
 - **Thiết bị chính xác tạo nên lý thuyết đúng**: không có hệ **Hồn thiên nghi** ba tầng và độ nghiêng **36 độ**, cổ nhân không thể tách biệt chuẩn xác kinh độ xích đạo với đường hoàng đạo.
 - **Cải cách lịch pháp bắt buộc dựa vào đối chứng thực nghiệm**: cả câu *Quân tử dĩ trị lịch minh thời* của quẻ **Cách** lẫn cuộc thi **11 nhà lịch suốt 6 năm** thời Hán đều nhấn mạnh một kỷ luật duy nhất — **khi lý thuyết lệch dữ liệu bầu trời, phải sửa lý thuyết theo trời**.
-- **Cảnh báo khảo dị cẩn trọng**: đã phát hiện và chú rõ **4 chỗ in nhầm chữ tỷ thành chữ thử** trong mô tả *Lục hợp nghi* (Tập 26), đồng thời lưu giữ rành mạch ranh giới giữa **di sản thiên văn kiểm chứng được** và **biểu tượng vũ trụ học cổ truyền**.
+- **Cảnh báo khảo dị cẩn trọng**: đã giải thích đúng ngữ nghĩa cổ văn **4 chỗ dùng tỷ vi (ví làm / mô phỏng làm)** đi cặp với *dĩ tỷ nam cực* trong mô tả *Lục hợp nghi* (Tập 26), đồng thời lưu giữ rành mạch ranh giới giữa **di sản thiên văn kiểm chứng được** và **biểu tượng vũ trụ học cổ truyền**.

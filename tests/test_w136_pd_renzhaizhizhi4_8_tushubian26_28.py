@@ -91,6 +91,7 @@ def test_w136_pd_renzhaizhizhi4_8_and_tushubian26_28() -> None:
             assert not re.match(r"^\s*\d+\.\s+", ln), (bid, lno, ln)
             assert not re.match(r"^Quyển\s+\d+", ln.strip()), (bid, lno, ln)
             assert not re.match(r"^#{1,6}\s+.*\*", ln), (bid, lno, ln)
+            assert not re.search(r"\S\s+#{1,6}\s+", ln), (bid, lno, ln)
             assert all("*" not in seg for seg in ln.split("**")[1::2]), (bid, lno, ln)
             assert not (not ln.strip().startswith("<!--") and "->" in ln), (bid, lno, ln)
             assert not ln.startswith("#### "), (bid, lno, ln)
