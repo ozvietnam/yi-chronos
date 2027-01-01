@@ -146,6 +146,9 @@ def attach_plain_tiers(out: dict[str, Any]) -> dict[str, Any]:
     tv_raw = school_details_raw.get("tu_vi") if isinstance(school_details_raw.get("tu_vi"), dict) else {}
     hl_raw = school_details_raw.get("ha_lac") if isinstance(school_details_raw.get("ha_lac"), dict) else {}
     km_raw = school_details_raw.get("ky_mon") if isinstance(school_details_raw.get("ky_mon"), dict) else {}
+    ts_raw = school_details_raw.get("than_so") if isinstance(school_details_raw.get("than_so"), dict) else {}
+    pt_raw = school_details_raw.get("phong_thuy") if isinstance(school_details_raw.get("phong_thuy"), dict) else {}
+    dy_raw = school_details_raw.get("dong_y_van_khi") if isinstance(school_details_raw.get("dong_y_van_khi"), dict) else {}
 
     if bt_raw.get("adr0042_extreme") is True:
         imagery_nature = "dòng sông lớn đầy nước chảy giữa hai vách núi"
@@ -251,27 +254,162 @@ def attach_plain_tiers(out: dict[str, Any]) -> dict[str, Any]:
             f"để mở thêm góc soi thời điểm hành động.{hl_clause}{day_clause}"
         )
 
+    # ── [378-BARNUM-01] Cá nhân hóa Tầng 1 theo dữ kiện thật từng lá số (Jaccard 4-gram < 0.45) ──
+    _py_theme = {
+        1: ("mở nhịp mới và tự chủ", "khởi động một mục tiêu mới gọn rõ"),
+        2: ("hợp tác chậm rãi và lắng nghe", "ưu tiên phối hợp ăn ý thay vì tự làm một mình"),
+        3: ("trình bày ý tưởng và kết nối", "viết rõ đề xuất, chia sẻ sớm để nhận góp ý"),
+        4: ("xếp lại nề nếp và quy trình", "dựng thói quen đều và chuẩn hóa từng bước"),
+        5: ("linh hoạt thử nghiệm có giới hạn", "thử cái mới ở quy mô nhỏ trước khi mở rộng"),
+        6: ("chăm lo gia đình và trách nhiệm gần", "giữ cam kết rõ với người thân và cộng sự ruột"),
+        7: ("đào sâu học hỏi và rà kỹ số liệu", "dành giờ yên tĩnh kiểm chứng trước khi quyết"),
+        8: ("gọn việc và quản trị nguồn lực", "chốt sổ rõ ràng, đo hiệu quả trước khi đầu tư thêm"),
+        9: ("khép việc dở và dọn nhẹ đầu óc", "hoàn tất các cam kết cũ để nhẹ gánh bước tiếp"),
+    }
+    _el_finance = {
+        "Kim": "chuẩn hóa quy tắc chi tiêu và chốt trần rõ ràng",
+        "Mộc": "nuôi dần các nguồn thu bền và học thêm kỹ năng sinh lời",
+        "Thủy": "giữ dòng tiền linh hoạt và tránh kẹt vốn ở một chỗ",
+        "Hỏa": "chặn quyết định mua bán vội theo hứng nhất thời",
+        "Thổ": "tích lũy đều từng khoản nhỏ vào nơi an toàn, dễ kiểm",
+    }
+    _el_care = {
+        "Kim": "giữ ẩm cổ họng, tập thở sâu và tránh không khí quá khô nóng",
+        "Mộc": "thư giãn mắt định kỳ, vận động giãn cơ và tránh thức khuya dồn căng",
+        "Thủy": "giữ ấm lưng bàn chân, uống đủ nước ấm và ngủ đều giấc",
+        "Hỏa": "hạ nhịp vào buổi tối, bớt đồ cay nóng và nghỉ ngắn giữa ngày",
+        "Thổ": "ăn đúng bữa, tránh để bụng quá đói hay quá no và đi bộ nhẹ sau ăn",
+    }
+    _cung_dir = {
+        "Khảm": "Đông Nam hoặc Chính Đông — hợp bàn quay ra chỗ thoáng, tránh gió lùa thẳng lưng",
+        "Ly": "Chính Đông hoặc Đông Nam — ưu tiên ánh sáng dịu buổi sáng để giữ đầu óc tỉnh táo",
+        "Chấn": "Chính Nam hoặc Chính Bắc — hợp góc ngồi chắc lưng, bàn gọn để dễ chốt việc khó",
+        "Tốn": "Chính Bắc hoặc Chính Nam — chọn nơi yên tiếng ồn để làm sâu từng đầu việc",
+        "Càn": "Tây Bắc hoặc Tây Nam — tránh xếp quá nhiều đồ trước mặt gây rối tầm mắt",
+        "Khôn": "Đông Bắc hoặc Chính Tây — hợp không gian ấm áp, dời họp quan trọng sang sáng sớm",
+        "Cấn": "Tây Nam hoặc Tây Bắc — giữ lối đi thông thoáng quanh bàn làm việc để bớt ì",
+        "Đoài": "Tây Bắc hoặc Đông Bắc — ưu tiên chỗ đủ sáng chiều và tắt bớt đèn gắt ban đêm",
+    }
+    _branch_rel = {
+        "Tý": "mở lời sớm khi còn nhẹ, tránh giữ kín tới lúc mỏi lòng",
+        "Sửu": "giữ nhịp hẹn đều và nói thẳng phần mình lo thay vì chịu đựng im",
+        "Dần": "giảm bớt giọng thúc giục, chừa khoảng cho người kia tự sắp xếp",
+        "Mão": "nói rõ ranh giới nhẹ nhàng để khỏi gật đầu chiều theo rồi bức xúc",
+        "Thìn": "hỏi lại ý người đối diện trước khi chốt chung cho cả hai bên",
+        "Tỵ": "bớt suy đoán sâu khi thiếu dữ kiện, hỏi trực tiếp một câu ngắn",
+        "Ngọ": "hạ nhịp giọng lúc đang hăng say để câu nói dễ vào tai hơn",
+        "Mùi": "nói rõ điều mình cần giúp thay vì chờ người thân tự nhận ra",
+        "Thân": "giữ lời hứa nhỏ đều đặn quan trọng hơn giải thích dài dòng",
+        "Dậu": "tách góp ý công việc khỏi tình cảm để câu nói bớt sắc cạnh",
+        "Tuất": "kiểm chứng lại kỳ vọng hai bên trước khi gánh trách nhiệm chung",
+        "Hợi": "chọn giờ cả hai rảnh thật sự để trò chuyện thay vì trao đổi vội",
+    }
+    _hour_care = {
+        "Tý": "ngủ trước khuya, tránh xem màn hình sát giờ nghỉ",
+        "Sửu": "dành nhịp giãn vai gáy và giữ ấm vùng bụng dưới",
+        "Dần": "ăn sáng đủ chất và vươn vai nhẹ lúc mới dậy",
+        "Mão": "uống ly nước ấm đầu ngày và tránh bỏ bữa sáng",
+        "Thìn": "bớt đồ dầu mỡ buổi trưa để giữ đầu óc nhẹ nhàng",
+        "Tỵ": "nghỉ mắt năm phút mỗi giờ làm việc sát máy tính",
+        "Ngọ": "chợp mắt ngắn giữa trưa thay vì nạp thêm trà đặc",
+        "Mùi": "bổ sung rau xanh bữa tối và tránh ăn muộn",
+        "Thân": "đứng dậy đi lại nhẹ cuối chiều để giải tỏa căng thẳng",
+        "Dậu": "hạ ánh sáng phòng và giảm việc gấp sau bữa tối",
+        "Tuất": "tập thở chậm vài nhịp trước khi nằm xuống ngủ",
+        "Hợi": "giữ giờ tắt đèn ổn định và hạn chế thức bù cuối tuần",
+    }
+    _el_tension = {
+        "Kim": "Dễ cầu toàn quá kỹ ở chi tiết phụ làm chậm khâu chốt cuối.",
+        "Mộc": "Dễ ôm nhiều nhánh sáng kiến mới trước khi nhánh cũ kịp chín.",
+        "Thủy": "Dễ nghĩ xoay vòng nhiều kịch bản khiến tay chân ngại bắt đầu.",
+        "Hỏa": "Dễ bật tốc độ nhanh ở đầu chặng rồi tụt hơi nửa sau.",
+        "Thổ": "Dễ nán lại quá lâu ở nếp quen dù tình hình đã đổi khác.",
+    }
+    _el_action = {
+        "Kim": "Khóa một danh sách kiểm gọn và giao xong trước hạn thay vì sửa mãi.",
+        "Mộc": "Chọn một hướng sinh giá trị nhất tháng này, tạm cất các ý phụ vào sổ.",
+        "Thủy": "Viết ra đúng một bước thử trong ngày hôm nay để chuyển từ nghĩ sang làm.",
+        "Hỏa": "Đặt nhịp nghỉ ngắn xen giữa từng phiên làm để giữ đều sức tới cuối tuần.",
+        "Thổ": "Rà lại một thói quen cũ không còn hợp và đổi sang cách làm gọn hơn.",
+    }
+    _lp_focus = {
+        1: "tự quyết dứt khoát nhưng vẫn hỏi thêm một góc phản biện",
+        2: "dung hòa các bên mà không bỏ quên ranh giới của mình",
+        3: "biến ý tưởng sáng thành đầu việc hoàn chỉnh có ngày xong",
+        4: "kiên trì giữ kỷ luật nền trước khi tăng tốc",
+        5: "lựa chọn đúng một hướng đổi mới thay vì rẽ nhiều nhánh",
+        6: "chia việc rõ với người quanh để đỡ nặng vai một mình",
+        7: "chốt điểm dừng kiểm tra thay vì phân tích mãi không kết thúc",
+        8: "cân bằng kết quả ngắn hạn với độ bền dài hạn",
+        9: "ưu tiên khép gọn cam kết cũ và trao quyền phần phù hợp",
+    }
+
+    py_raw = ts_raw.get("personal_year")
+    py_num = int(py_raw) if isinstance(py_raw, int) and not isinstance(py_raw, bool) and 1 <= py_raw <= 9 else 0
+    lp_raw = ts_raw.get("life_path")
+    lp_num = int(lp_raw) if isinstance(lp_raw, int) and not isinstance(lp_raw, bool) and 1 <= lp_raw <= 9 else 0
+    dm_el = str(bt_raw.get("dm_element") or "").strip()
+    dt_el = str(bt_raw.get("dung_than_element") or "").strip()
+    cp_name = str(pt_raw.get("cung_phi") or "").strip()
+    menh_br = str(tv_raw.get("menh_branch") or "").strip()
+    ngay_am = str(tv_raw.get("ngay_am") or "").strip()
+    day_pil = str(bt_raw.get("day_pillar") or "").strip()
+    hr_pil = str(bt_raw.get("hour_pillar") or "").strip()
+    day_br = day_pil.split()[-1] if day_pil else ""
+    hr_br = hr_pil.split()[-1] if hr_pil else ""
+    hl_tt = str(hl_raw.get("tien_thien") or "").strip()
+    hl_ht = str(hl_raw.get("hau_thien") or "").strip()
+    dy_tv = str(dy_raw.get("trung_van") or "").strip()
+    target_yr = ts_raw.get("target_year") or 2027
+
+    if py_num in _py_theme:
+        py_tag, py_act = _py_theme[py_num]
+        headline = f"Năm {target_yr} nghiêng về {py_tag} — {headline[0].lower()}{headline[1:]}"
+        if dt_el:
+            tempo_plain = f"Trọng tâm năm {target_yr} hợp {py_act}; nương theo nhịp {dt_el.lower()} giúp đỡ hao sức."
+    if dt_el in _el_tension:
+        tension_plain = f"{_el_tension[dt_el]}{' ' + _el_action[dt_el] if dt_el in _el_action else ''}"
+    if lp_num in _lp_focus:
+        action_now = f"Việc nên làm ngay: {_lp_focus[lp_num]}."
+    if day_pil and dt_el:
+        imagery_vi = f"{imagery_vi} Dấu riêng {day_pil} kết hợp nhịp {py_num or ''} nhắc giữ cân bằng thay vì chạy vội.".replace("  ", " ")
+    if hl_tt and hl_ht:
+        hl_pair_txt = f" từ nền {hl_tt} sang nhịp {hl_ht},"
+    else:
+        hl_pair_txt = ""
+    fin_el_txt = _el_finance.get(dt_el, "giữ nhịp chi tiêu rõ ràng và tích lũy đều")
+    lp_txt = _lp_focus.get(lp_num, "tập trung làm chắc từng bước nhỏ")
+    care_hr_txt = _hour_care.get(hr_br, _el_care.get(dm_el, "giữ giờ ngủ đều và vận động nhẹ theo mùa"))
+    care_el_hint = f" (nhắc thêm: {dt_el.lower()} điều tiết)" if dt_el else ""
+    rel_br_txt = _branch_rel.get(day_br, "nói rõ điều mình cần bằng giọng điềm đạm")
+    space_txt = _cung_dir.get(cp_name, "góc làm việc thoáng sáng, sắp xếp việc lớn vào ngày rảnh chủ động")
+    am_clause = f" (mốc âm {ngay_am})" if ngay_am else ""
+    pil_clause = f" nhịp riêng {day_pil} · {hr_pil} gợi ý" if day_pil and hr_pil else " nên"
+    branch_clause = f" tại nền {menh_br}" if menh_br else ""
+    py_work_clause = f" ({_py_theme[py_num][1]})" if py_num in _py_theme else ""
+    dy_clause = f"Theo khí năm thiên {dy_tv.lower()} ({hr_br or dm_el})" if (dy_tv and (hr_br or dm_el)) else "Theo thời tiết hiện tại"
+
     plain_by_mode: dict[str, dict[str, str]] = {
         "tiet_giam": {
-            "su_nghiep": "Thu gọn đầu việc còn 1–2 mục tiêu then chốt để làm chắc tay, hạn chế mở thêm việc phụ song song.",
-            "tai_chinh": "Rà soát các khoản chi lặp lại, cắt phần chưa cần thiết và ưu tiên giữ dòng tiền mặt an toàn.",
-            "tinh_cam_gia_dao": "Giảm bớt tranh luận chuyện nhỏ; trao đổi ngắn gọn, thẳng thắn và dành thêm khoảng lặng lắng nghe.",
-            "suc_khoe": "Cắt giảm thức khuya và áp lực dồn cuối ngày; nếu cơ thể báo mệt kéo dài, hãy đi khám bác sĩ.",
-            "thoi_diem_phuong_vi": f"Ưu tiên góc làm việc gọn thoáng và dời việc lớn sang ngày bạn rảnh chủ động.{day_clause}",
+            "su_nghiep": f"Thu gọn còn 1–2 mục tiêu chính{py_work_clause};{hl_pair_txt} {lp_txt}.",
+            "tai_chinh": f"Rà khoản chi lặp lại, ưu tiên {fin_el_txt}, giữ tiền mặt an toàn{am_clause}.",
+            "tinh_cam_gia_dao": f"Bớt tranh chuyện nhỏ;{pil_clause} {rel_br_txt}.",
+            "suc_khoe": f"{dy_clause}, ưu tiên {care_hr_txt}{care_el_hint}. Mệt kéo dài nên đi khám.",
+            "thoi_diem_phuong_vi": f"Hướng {space_txt}.{day_clause}",
         },
         "boi_duong": {
-            "su_nghiep": "Dành nhịp học thêm kỹ năng nền và hoàn thiện quy trình sẵn có thay vì vội ôm dự án lớn mới.",
-            "tai_chinh": "Ưu tiên bồi đắp quỹ dự phòng và tích lũy đều, tránh đặt cược lớn khi chưa có biên an toàn.",
-            "tinh_cam_gia_dao": "Hâm nóng sự gắn kết bằng những cuộc trò chuyện chậm rãi và sự quan tâm cụ thể mỗi ngày.",
-            "suc_khoe": "Ngủ đủ giấc, ăn ấm bụng và vận động nhẹ đều đặn; nếu có dấu hiệu bất thường kéo dài, hãy đi khám bác sĩ.",
-            "thoi_diem_phuong_vi": f"Chọn không gian yên tĩnh, đủ ánh sáng tự nhiên để nạp lại sức tập trung.{day_clause}",
+            "su_nghiep": f"Học thêm kỹ năng nền{py_work_clause};{hl_pair_txt} {lp_txt} trước khi nhận việc lớn.",
+            "tai_chinh": f"Bồi quỹ dự phòng, ưu tiên {fin_el_txt}, tránh đặt cược quá sức{am_clause}.",
+            "tinh_cam_gia_dao": f"Giữ hơi ấm gần gũi;{pil_clause} {rel_br_txt}.",
+            "suc_khoe": f"{dy_clause}, chú ý {care_hr_txt}{care_el_hint}. Có dấu hiệu lạ nên đi khám.",
+            "thoi_diem_phuong_vi": f"Hướng {space_txt}.{day_clause}",
         },
         "can_bang": {
-            "su_nghiep": "Tập trung hoàn thiện 1–2 đầu việc cốt lõi để tạo kết quả nhìn thấy được, tránh phân tán sức lực.",
-            "tai_chinh": "Giữ quỹ dự phòng rõ ràng, rà lại khoản chi định kỳ và cân nhắc kỹ trước khi cam kết dài hạn.",
-            "tinh_cam_gia_dao": "Nói rõ mong muốn bằng lời nhẹ nhàng, lắng nghe trọn ý và tránh suy đoán từ một vài tín hiệu lẻ.",
-            "suc_khoe": "Giữ giờ ngủ đều, ăn uống vừa phải và vận động nhẹ theo mùa; nếu có dấu hiệu bất thường kéo dài, hãy đi khám bác sĩ.",
-            "thoi_diem_phuong_vi": f"Ưu tiên không gian thoáng sáng và sắp xếp việc lớn vào ngày rảnh chủ động.{day_clause}",
+            "su_nghiep": f"Làm đều các việc cốt lõi{py_work_clause};{hl_pair_txt} {lp_txt}{branch_clause}.",
+            "tai_chinh": f"Giữ quỹ dự phòng rõ, chú trọng {fin_el_txt}{am_clause}.",
+            "tinh_cam_gia_dao": f"Giữ nhịp sẻ chia đều;{pil_clause} {rel_br_txt}.",
+            "suc_khoe": f"{dy_clause}, duy trì {care_hr_txt}{care_el_hint}. Mệt kéo dài nên đi khám.",
+            "thoi_diem_phuong_vi": f"Hướng {space_txt}.{day_clause}",
         },
     }
     plain_by_domain = plain_by_mode[tempo_mode]

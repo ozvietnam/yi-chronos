@@ -138,7 +138,7 @@ function _buildTetDayEvents(tetResult, stamp) {
   return events;
 }
 
-export function buildTetDayIcs(tetResult, nowDate = new Date("2026-12-31T00:00:00Z")) {
+export function buildTetDayIcs(tetResult, nowDate = new Date()) {
   if (!tetResult?.date) throw new Error("Thiếu ngày để xuất lịch .ics");
   const isoDate = String(tetResult.date).trim();
   const stampDate = nowDate instanceof Date && !Number.isNaN(nowDate.getTime()) ? nowDate : new Date();
@@ -160,7 +160,7 @@ export function buildTetDayIcs(tetResult, nowDate = new Date("2026-12-31T00:00:0
 
 export function buildTetMultiDayIcs(
   tetResults,
-  nowDate = new Date("2026-12-31T00:00:00Z"),
+  nowDate = new Date(),
   calName = "Lịch Xuất hành Tết Đinh Mùi 2027",
 ) {
   const valid = (Array.isArray(tetResults) ? tetResults : []).filter((item) => item && item.date);
