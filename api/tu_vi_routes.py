@@ -178,13 +178,14 @@ def tu_vi_luu_nien_12_thang(
     tu_hoa_phai: str | None = Query(None),
     early_zi: bool | None = Query(None),
 ) -> dict[str, object]:
-    """Lưu Niên & Vận 12 Tháng Âm Lịch Đón Tết (`0-LLM`, `Zero-PII`, 3 tầng đời thường).
+    """Lưu Niên & Vận 12 Tháng Âm Lịch Đón Tết (3 tầng đời thường, không lưu trữ).
 
-    Gọi trực tiếp `engine.tu_vi.luu_nien_12_thang.tinh_luu_nien_12_thang_tet` (không gọi đúp
-    `doi_gio.gio_chuan` vì `cast_la_so_from_birth` -> `gio_mat_troi` đã xử lý ADR-0040).
-    Các trường văn bản (`ba_tang_*`, `goi_y_*`) dùng `"Cộng Sự"`; khóa/nhãn cấu trúc gốc
-    (`palace`, `cung_luu_nguyet`, `signature_tokens`) giữ nguyên để tương thích bộ test engine.
+    Trả khung năm âm lịch (mốc Tết Việt Nam UTC+7), 12 tháng Lưu Nguyệt và phương án
+    song song cho năm nhuận theo cổ thư Đằng Sơn.
     """
+    # Nội bộ: gọi thẳng tinh_luu_nien_12_thang_tet (không gọi đúp doi_gio.gio_chuan vì
+    # cast_la_so_from_birth -> gio_mat_troi đã xử lý múi giờ lịch sử VN ADR-0040).
+    # Văn bản ba_tang_*/goi_y_* dùng "Cộng Sự"; khóa cấu trúc giữ nguyên tương thích.
     from engine.tu_vi.from_birth import nam_am_lich_hien_tai
     from engine.tu_vi.holistic_verifier import validate_birth_longitude
     from engine.tu_vi.luu_nien_12_thang import tinh_luu_nien_12_thang_tet
