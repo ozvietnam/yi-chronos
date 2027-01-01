@@ -367,14 +367,29 @@ describe("LocalSelfMirrorStudio (100% cục bộ · 0 byte tải lên)", () => {
 
     const quickBtns = host.querySelectorAll("button.lsm-quick-btn");
     expect(quickBtns).toHaveLength(3);
+    // Chọn trước góc chụp gần (~30 cm) rồi bấm thử nhanh -> tự reset về ~1,5 m (không rò cảnh báo méo mũi)
+    const nearBtn = Array.from(host.querySelectorAll("button.lsm-chip")).find((b) =>
+      b.textContent.includes("~30 cm"),
+    );
+    nearBtn.click();
+    await nextTick();
+    expect(host.querySelector(".lsm-warn")?.textContent).toContain("~30 cm");
+
     quickBtns[2].click();
     await nextTick();
     expect(quickBtns[2].classList.contains("is-selected")).toBe(true);
     expect(host.querySelector(".lsm-report")?.textContent).toContain("vân xoáy");
+    expect(host.querySelector(".lsm-report")?.textContent).not.toContain("góc máy gần");
     expect(host.querySelector(".lsm-print-only")?.textContent).toContain("Ngày xuất:");
 
     const tabList = host.querySelector('[role="tablist"]');
     const tabs = host.querySelectorAll('button[role="tab"]');
+    expect(tabs[0].getAttribute("aria-selected")).toBe("true");
+    tabList.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true }));
+    await nextTick();
+    expect(tabs[3].getAttribute("aria-selected")).toBe("true");
+    tabList.dispatchEvent(new KeyboardEvent("keydown", { key: "Home", bubbles: true }));
+    await nextTick();
     expect(tabs[0].getAttribute("aria-selected")).toBe("true");
     tabList.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }));
     await nextTick();
@@ -384,6 +399,11 @@ describe("LocalSelfMirrorStudio (100% cục bộ · 0 byte tải lên)", () => {
     tabList.dispatchEvent(new KeyboardEvent("keydown", { key: "End", bubbles: true }));
     await nextTick();
     expect(tabs[3].getAttribute("aria-selected")).toBe("true");
+
+    // Nút "Đo nhịp giọng 5 giây" nằm trước khung gợi ý câu đọc để nổi ngay màn hình đầu điện thoại
+    const voiceBtn = host.querySelector(".lsm-voice-btn");
+    const promptBox = host.querySelector(".vrp-box");
+    expect(voiceBtn.compareDocumentPosition(promptBox) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
 
     const resetBtn = Array.from(host.querySelectorAll("button.lsm-btn-ghost")).find((b) =>
       b.textContent.includes("Xóa sạch phiên"),
