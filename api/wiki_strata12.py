@@ -198,8 +198,18 @@ _PUBLIC_INTERNAL_REPLACEMENTS: tuple[tuple[str, str], ...] = (
     ("Trong trang gốc W03 Tam Mệnh Thông Hội quyển ba (mục luận Ám Kim Đích Sát, không phải mục từ điển W03)", "Trong Tam Mệnh Thông Hội quyển ba (mục luận Ám Kim Đích Sát)"),
     ("Đối chiếu liên đợt: W01 Tăng San Bốc Dịch (luc-hao-luc-hop: tĩnh gặp hợp khởi, động gặp hợp bán); W02 Hoàng Kim Sách (luc-hao-luc-hop-hks: khởi dựng ưa hợp); W02 Kỳ Môn (ky-mon-luc-hop: một thần trong Bát thần đi trước Trực phù ba cung).", "Đối chiếu liên môn: Tăng San Bốc Dịch (tĩnh gặp hợp khởi, động gặp hợp bán); Hoàng Kim Sách (khởi dựng ưa hợp); Kỳ Môn (một thần trong Bát thần đi trước Trực phù ba cung)."),
     ("(Liên thông đối chiếu Bát Tự W03: bat-tu-truong-sinh).", "(Liên thông đối chiếu Bát Tự)."),
-    (" (Tử Vi Đẩu Số W01)", " (Tử Vi Đẩu Số)"),
     ("Tử Vi Đẩu Số W01)", "Tử Vi Đẩu Số)"),
+    ("Phân giới chéo đợt", "Phân biệt theo từng môn"),
+    (" rev 2099804", ""),
+    (" (bát tự W03)", " (Bát Tự)"),
+)
+_CROSS_WAVE_SLUG_PAREN_RE = re.compile(
+    r"\((?:luc-hao|ky-mon|trach-nhat|bat-tu|phong-thuy)-[a-z0-9-]+(?:(?:,\s*|\s+)W0[1-9])?"
+    r"(?:,\s*(?:luc-hao|ky-mon|trach-nhat|bat-tu|phong-thuy)-[a-z0-9-]+(?:(?:,\s*|\s+)W0[1-9])?)*\)",
+    re.IGNORECASE,
+)
+_SCHOOL_TAG_PAREN_RE = re.compile(
+    r"\((?:phong_thuy|bat_tu|chu_dich|luc_hao|ky_mon|trach_nhat|tu_vi)\)"
 )
 _EDITORIAL_PAREN_OPEN_RE = re.compile(
     r"\(\s*(?:Chuyên khảo sâu 12 tầng mở rộng từ quy luật gốc|Kế thừa nguyên văn)",
@@ -256,6 +266,11 @@ def _clean_public_overview_text(text: str) -> str:
         s = _STANDALONE_FILE_RE.sub("", s)
     s = _SO_LIEU_ID_RE.sub("hồ sơ số liệu nội bộ", s)
     s = _HOMONYM_ID_RE.sub("", s)
+    if "(" in s:
+        if "-" in s:
+            s = _CROSS_WAVE_SLUG_PAREN_RE.sub("", s)
+        if "_" in s:
+            s = _SCHOOL_TAG_PAREN_RE.sub("", s)
     s = _CAP_CONST_RE.sub("ngưỡng cấu hình", s)
     s = _CAP_BACH_RE.sub("cấp bách", s)
     for old, new in _PUBLIC_INTERNAL_REPLACEMENTS:
