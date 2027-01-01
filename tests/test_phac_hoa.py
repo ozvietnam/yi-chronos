@@ -179,6 +179,62 @@ def test_disclaimer_paradigm_co_mat():
     assert "tiên đoán" in d or "cát/hung" in d
 
 
+def test_gemini_image_no_image_error_and_log_zero_leak(monkeypatch, caplog, tmp_path):
+    """Không có ảnh -> log & RuntimeError không rò text thô; có ảnh -> log không rò đường dẫn thư mục."""
+    import logging
+    import sys
+    import types
+    import pytest
+    import engine.yi_publishing.image_redraw_gemini as G
+
+    sentinel = "PRIVATE_USER_PROMPT_ECHO_9981"
+    fake_part = types.SimpleNamespace(text=sentinel, inline_data=None)
+    fake_resp = types.SimpleNamespace(
+        candidates=[types.SimpleNamespace(content=types.SimpleNamespace(parts=[fake_part]))]
+    )
+    fake_client = types.SimpleNamespace(
+        models=types.SimpleNamespace(generate_content=lambda **kw: fake_resp)
+    )
+    monkeypatch.setattr(G, "get_client", lambda: fake_client)
+
+    out_file = tmp_path / "secret_dir_name" / "out.png"
+    with caplog.at_level(logging.ERROR, logger=G.__name__):
+        with pytest.raises(RuntimeError) as exc_t2i:
+            G.generate_image_gemini("test prompt", output_path=out_file)
+    assert sentinel not in str(exc_t2i.value)
+    assert f"text_len={len(sentinel)}" in str(exc_t2i.value)
+    assert sentinel not in caplog.text
+
+    caplog.clear()
+    src_file = tmp_path / "src.png"
+    src_file.write_bytes(b"\x89PNG\r\n\x1a\n")
+    fake_img = types.SimpleNamespace(mode="RGB", size=(10, 10))
+    fake_pil = types.SimpleNamespace(Image=types.SimpleNamespace(open=lambda p: fake_img))
+    monkeypatch.setitem(sys.modules, "PIL", fake_pil)
+    with caplog.at_level(logging.ERROR, logger=G.__name__):
+        with pytest.raises(RuntimeError) as exc_i2i:
+            G.generate_redraw_gemini("test prompt", src_file, output_path=out_file)
+    assert sentinel not in str(exc_i2i.value)
+    assert f"text_len={len(sentinel)}" in str(exc_i2i.value)
+    assert sentinel not in caplog.text
+
+    # Success path logs filename only (no full directory path)
+    caplog.clear()
+    ok_resp = types.SimpleNamespace(
+        candidates=[types.SimpleNamespace(content=types.SimpleNamespace(parts=[
+            types.SimpleNamespace(text="", inline_data=types.SimpleNamespace(data=b"\x89PNG_ok"))
+        ]))]
+    )
+    monkeypatch.setattr(
+        G, "get_client",
+        lambda: types.SimpleNamespace(models=types.SimpleNamespace(generate_content=lambda **kw: ok_resp)),
+    )
+    with caplog.at_level(logging.INFO, logger=G.__name__):
+        G.generate_image_gemini("test prompt", output_path=out_file)
+    assert "secret_dir_name" not in caplog.text
+    assert "out.png" in caplog.text
+
+
 # ── 5) route đăng ký ─────────────────────────────────────────────────────────
 def test_route_phac_hoa_dang_ky():
     from api.cross_paradigm import router as cp_router
