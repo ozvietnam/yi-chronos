@@ -82,7 +82,7 @@ describe("LuuNienPanel — năm mặc định động & Đẩu Quân kèm ngày 
           person_key: "ln-test-id",
           luu_nguyet_year: 2027,
         });
-        expect(host.textContent).toContain("Đẩu Quân (斗君) năm 2027 (Mùi)");
+        expect(host.textContent).toContain("Đẩu Quân năm 2027 (Mùi)");
 
         // Đổi múi giờ ADR-0040 trong phiên cho cùng ngày sinh → tự tải lại Đẩu Quân & Lưu Niên
         goi.length = 0;
