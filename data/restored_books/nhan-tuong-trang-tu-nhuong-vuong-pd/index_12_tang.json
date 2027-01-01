@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-trang-tu-nhuong-vuong-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Trang Tử · Nhượng Vương về nhịp làm–nghỉ, cân nhắc nhẹ–nặng bảo vệ thân thể, xét động cơ hành vi và sự điềm đạm biết đủ.",
+  "monographs": [
+    {
+      "slug": "nvu-01-nhip-sinh-hoat-tu-tai",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Mặt trời mọc thì làm, lặn thì nghỉ — nhịp đều đặn nuôi dưỡng lòng tự tại",
+      "title_zh": "讓王 · 善卷自得",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/讓王&oldid=11117716",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "日出而作，日入而息，逍遙於天地之間，而心意自得。",
+      "summary_vi": "Bốn câu ngắn của ẩn sĩ Thiện Quyển như bản kê đơn khí sắc vượt thời gian: làm việc đúng giờ sáng và buông nghỉ khi tối xuống giúp nhịp thở, ánh mắt và nét mặt ổn định bền hơn bất kỳ mẹo làm đẹp hay phấn khích nhất thời nào.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Nhượng Vương, zh.wikisource.org). Chỉ dùng để tự quán sát nếp sinh hoạt điều độ, bảo vệ sinh lực thân tâm khỏi tham vọng lệch nhịp, cân nhắc nặng nhẹ trong hành động và giữ sự tự tại khi ít vật chất — không thay thế chẩn đoán y khoa hay đoán mệnh. Gợi ý giữ nhịp ngủ–thức đều đặn, không dùng cổ vũ tách khỏi trách nhiệm cộng đồng.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Trang Chu, Tạp Thiên · zh.wikisource.org, revid=11117716)",
+        "authors_vi": "Trang Tử · Nhượng Vương (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Mặt trời mọc làm việc, mặt trời lặn nghỉ ngơi thì lòng tự thảnh thơi; biết quý thân mình hơn vật ngoài và hai cánh tay quý hơn địa vị; không lấy phương tiện nuôi sống để làm hại chính sự sống; mọi cử động đều cần xét mục đích đi đến đâu và vì điều gì; thiếu tiền gọi là nghèo nhưng học mà không làm được mới là bệnh; biết đủ thì không bị lợi lộc trói buộc và mất cũng không sợ.",
+        "polemical_target_vi": "Đổi sức khỏe và sự bình yên lấy danh vị bên ngoài, chạy theo lợi lộc quên mất gốc sống, hoặc đánh đồng cảnh thiếu thốn vật chất với phẩm giá hay năng lực."
+      }
+    },
+    {
+      "slug": "nvu-02-quy-than-hon-danh-vi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Đôi tay quý hơn cả thiên hạ, và thân mình còn quý hơn cả đôi tay",
+      "title_zh": "讓王 · 知輕重",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/讓王&oldid=11117716",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "兩臂重於天下也，身亦重於兩臂。",
+      "summary_vi": "Tử Hoa Tử nhắc người cầm quyền nhìn đúng tỷ trọng giá trị: nếu mệt mỏi, căng vai hay kiệt sức chỉ vì những thứ nhỏ hơn chính sức khỏe mình, gương mặt sẽ hiện ngay nét hao mòn mà không chức danh nào che nổi.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Nhượng Vương, zh.wikisource.org). Chỉ dùng để tự quán sát nếp sinh hoạt điều độ, bảo vệ sinh lực thân tâm khỏi tham vọng lệch nhịp, cân nhắc nặng nhẹ trong hành động và giữ sự tự tại khi ít vật chất — không thay thế chẩn đoán y khoa hay đoán mệnh. Nhắc cân bằng sức khỏe và mục tiêu, không dùng phủ nhận giá trị lao động.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Trang Chu, Tạp Thiên · zh.wikisource.org, revid=11117716)",
+        "authors_vi": "Trang Tử · Nhượng Vương (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Mặt trời mọc làm việc, mặt trời lặn nghỉ ngơi thì lòng tự thảnh thơi; biết quý thân mình hơn vật ngoài và hai cánh tay quý hơn địa vị; không lấy phương tiện nuôi sống để làm hại chính sự sống; mọi cử động đều cần xét mục đích đi đến đâu và vì điều gì; thiếu tiền gọi là nghèo nhưng học mà không làm được mới là bệnh; biết đủ thì không bị lợi lộc trói buộc và mất cũng không sợ.",
+        "polemical_target_vi": "Đổi sức khỏe và sự bình yên lấy danh vị bên ngoài, chạy theo lợi lộc quên mất gốc sống, hoặc đánh đồng cảnh thiếu thốn vật chất với phẩm giá hay năng lực."
+      }
+    },
+    {
+      "slug": "nvu-03-dung-lay-vat-nuoi-hai-song",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Không lấy thứ dùng để nuôi sống mà làm tổn hại chính sự sống của mình",
+      "title_zh": "讓王 · 尊生",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/讓王&oldid=11117716",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "能尊生者，雖貴富，不以養傷身，雖貧賤，不以利累形。",
+      "summary_vi": "Câu nói chạm thẳng vào đời sống hiện đại: ăn uống quá độ, thức khuya cày việc hay lo âu vì con số đều là lấy 'phương tiện sống' quay ngược lại 'làm hao thân'. Giữ được nếp điều độ thì lúc sung túc hay lúc khó đều vững vàng như nhau.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Nhượng Vương, zh.wikisource.org). Chỉ dùng để tự quán sát nếp sinh hoạt điều độ, bảo vệ sinh lực thân tâm khỏi tham vọng lệch nhịp, cân nhắc nặng nhẹ trong hành động và giữ sự tự tại khi ít vật chất — không thay thế chẩn đoán y khoa hay đoán mệnh. Không quy lỗi hoàn cảnh nghèo–giàu cho cá nhân hay gắn sang hèn lên ngoại hình.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Trang Chu, Tạp Thiên · zh.wikisource.org, revid=11117716)",
+        "authors_vi": "Trang Tử · Nhượng Vương (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Mặt trời mọc làm việc, mặt trời lặn nghỉ ngơi thì lòng tự thảnh thơi; biết quý thân mình hơn vật ngoài và hai cánh tay quý hơn địa vị; không lấy phương tiện nuôi sống để làm hại chính sự sống; mọi cử động đều cần xét mục đích đi đến đâu và vì điều gì; thiếu tiền gọi là nghèo nhưng học mà không làm được mới là bệnh; biết đủ thì không bị lợi lộc trói buộc và mất cũng không sợ.",
+        "polemical_target_vi": "Đổi sức khỏe và sự bình yên lấy danh vị bên ngoài, chạy theo lợi lộc quên mất gốc sống, hoặc đánh đồng cảnh thiếu thốn vật chất với phẩm giá hay năng lực."
+      }
+    },
+    {
+      "slug": "nvu-04-xet-ky-muc-dich-hanh-dong",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Mọi cử động đều phải xét xem đi về đâu và hành động vì lý do gì",
+      "title_zh": "讓王 · 察其所以",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/讓王&oldid=11117716",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "凡聖人之動作也，必察其所以之，與其所以爲。",
+      "summary_vi": "Đúng nguyên lý đọc tầng động: một cái gật đầu, nét cười hay câu nói nhanh đều cần hiểu trong mục tiêu và hoàn cảnh đằng sau, chứ không cắt riêng một khoảnh khắc mặt tĩnh để chụp mũ tính cách ai đó.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Nhượng Vương, zh.wikisource.org). Chỉ dùng để tự quán sát nếp sinh hoạt điều độ, bảo vệ sinh lực thân tâm khỏi tham vọng lệch nhịp, cân nhắc nặng nhẹ trong hành động và giữ sự tự tại khi ít vật chất — không thay thế chẩn đoán y khoa hay đoán mệnh. Phòng chống đọc vội nét mặt tách rời khỏi lời nói và bối cảnh thực.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Trang Chu, Tạp Thiên · zh.wikisource.org, revid=11117716)",
+        "authors_vi": "Trang Tử · Nhượng Vương (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Mặt trời mọc làm việc, mặt trời lặn nghỉ ngơi thì lòng tự thảnh thơi; biết quý thân mình hơn vật ngoài và hai cánh tay quý hơn địa vị; không lấy phương tiện nuôi sống để làm hại chính sự sống; mọi cử động đều cần xét mục đích đi đến đâu và vì điều gì; thiếu tiền gọi là nghèo nhưng học mà không làm được mới là bệnh; biết đủ thì không bị lợi lộc trói buộc và mất cũng không sợ.",
+        "polemical_target_vi": "Đổi sức khỏe và sự bình yên lấy danh vị bên ngoài, chạy theo lợi lộc quên mất gốc sống, hoặc đánh đồng cảnh thiếu thốn vật chất với phẩm giá hay năng lực."
+      }
+    },
+    {
+      "slug": "nvu-05-ngheo-vat-chat-khac-benh-tam",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Thiếu tiền gọi là nghèo, nhưng học điều đúng mà chẳng làm được mới là bệnh",
+      "title_zh": "讓王 · 貧非病",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/讓王&oldid=11117716",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "无財謂之貧，學而不能行謂之病。",
+      "summary_vi": "Lời đáp thẳng thắn của Nguyên Hiến phá tan thói nhìn áo quần đoán tầm vóc: thiếu tiện nghi vật chất không hề làm kém đi phẩm chất con người; khoảng cách giữa điều mình biết hay và điều mình thực sự sống theo mới đáng tự soi lại.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Nhượng Vương, zh.wikisource.org). Chỉ dùng để tự quán sát nếp sinh hoạt điều độ, bảo vệ sinh lực thân tâm khỏi tham vọng lệch nhịp, cân nhắc nặng nhẹ trong hành động và giữ sự tự tại khi ít vật chất — không thay thế chẩn đoán y khoa hay đoán mệnh. Nghiêm cấm đánh giá năng lực hay giá trị một người qua trang phục hay tài sản.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Trang Chu, Tạp Thiên · zh.wikisource.org, revid=11117716)",
+        "authors_vi": "Trang Tử · Nhượng Vương (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Mặt trời mọc làm việc, mặt trời lặn nghỉ ngơi thì lòng tự thảnh thơi; biết quý thân mình hơn vật ngoài và hai cánh tay quý hơn địa vị; không lấy phương tiện nuôi sống để làm hại chính sự sống; mọi cử động đều cần xét mục đích đi đến đâu và vì điều gì; thiếu tiền gọi là nghèo nhưng học mà không làm được mới là bệnh; biết đủ thì không bị lợi lộc trói buộc và mất cũng không sợ.",
+        "polemical_target_vi": "Đổi sức khỏe và sự bình yên lấy danh vị bên ngoài, chạy theo lợi lộc quên mất gốc sống, hoặc đánh đồng cảnh thiếu thốn vật chất với phẩm giá hay năng lực."
+      }
+    },
+    {
+      "slug": "nvu-06-biet-du-khong-bi-troi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Người biết đủ không bị lợi lộc trói mình; tự vững lòng thì mất cũng chẳng hoảng",
+      "title_zh": "讓王 · 知足自得",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/讓王&oldid=11117716",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "知足者，不以利自累也。審自得者，失之而不懼。",
+      "summary_vi": "Khi không để bản thân bị kéo đi bởi so sánh vô tận, cơ mặt thả lỏng, giọng nói bớt gấp và ánh mắt có chiều sâu bình tĩnh rõ rệt — ngay cả khi gặp biến động chưa như ý.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Nhượng Vương, zh.wikisource.org). Chỉ dùng để tự quán sát nếp sinh hoạt điều độ, bảo vệ sinh lực thân tâm khỏi tham vọng lệch nhịp, cân nhắc nặng nhẹ trong hành động và giữ sự tự tại khi ít vật chất — không thay thế chẩn đoán y khoa hay đoán mệnh. Không dùng cổ súy thụ động trước mục tiêu chính đáng hay bỏ mặc an sinh gia đình.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Trang Chu, Tạp Thiên · zh.wikisource.org, revid=11117716)",
+        "authors_vi": "Trang Tử · Nhượng Vương (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Mặt trời mọc làm việc, mặt trời lặn nghỉ ngơi thì lòng tự thảnh thơi; biết quý thân mình hơn vật ngoài và hai cánh tay quý hơn địa vị; không lấy phương tiện nuôi sống để làm hại chính sự sống; mọi cử động đều cần xét mục đích đi đến đâu và vì điều gì; thiếu tiền gọi là nghèo nhưng học mà không làm được mới là bệnh; biết đủ thì không bị lợi lộc trói buộc và mất cũng không sợ.",
+        "polemical_target_vi": "Đổi sức khỏe và sự bình yên lấy danh vị bên ngoài, chạy theo lợi lộc quên mất gốc sống, hoặc đánh đồng cảnh thiếu thốn vật chất với phẩm giá hay năng lực."
+      }
+    }
+  ]
+}
