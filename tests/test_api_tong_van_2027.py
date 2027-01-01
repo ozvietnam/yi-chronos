@@ -64,3 +64,11 @@ def test_tong_van_2027_endpoint_rejects_bad_inputs() -> None:
     ):
         res = _client.post("/api/cross-paradigm/tong-van-2027", json=bad)
         assert res.status_code == 422, f"Mong 422 cho {bad}, nhận {res.status_code}"
+
+    for raw_lon in ("NaN", "Infinity", "-Infinity"):
+        res = _client.post(
+            "/api/cross-paradigm/tong-van-2027",
+            content=f'{{"birth_datetime_local":"1990-05-17T08:30:00","gender":"nam","birth_longitude":{raw_lon}}}',
+            headers={"Content-Type": "application/json"},
+        )
+        assert res.status_code == 422, f"Mong 422 cho birth_longitude={raw_lon}, nhận {res.status_code}"

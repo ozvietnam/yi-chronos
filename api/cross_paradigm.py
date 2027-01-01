@@ -236,7 +236,7 @@ class TongVan2027Request(BaseModel):
     gender: str = Field(default="nam", max_length=20)
     timezone: str = Field(default="Asia/Ho_Chi_Minh", max_length=64)
     birth_province: Optional[str] = Field(default=None, max_length=80)
-    birth_longitude: Optional[float] = Field(default=None, strict=True, ge=-180.0, le=180.0)
+    birth_longitude: Optional[float] = Field(default=None, strict=True)
     birth_mien: Optional[str] = Field(default=None, max_length=16)
 
 
