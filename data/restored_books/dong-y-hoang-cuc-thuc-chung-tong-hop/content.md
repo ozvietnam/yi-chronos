@@ -98,9 +98,9 @@ Trên trọn `60/60` Hoa Giáp, Thiên Can và Địa Chi luôn cùng cực tín
 
 ---
 
-## 3. Khuyến Nghị Kỹ Thuật (Đợt Sau)
+## 3. Lưu Ý Học Thuật & Cách Đọc Hiểu
 
-1. Cập nhật chú thích cũ cho khớp mã thật (hoặc tách riêng `mộc` và `thổ ẩm` *Sửu/Thìn* khỏi nhóm *nhiệt*).
+1. Ghi chú rõ khi đọc bảng tính chất: nhóm *nhiệt* gồm cả `mộc` và `thổ ẩm` *Sửu/Thìn*, nên đối chiếu từng cột trước khi kết luận.
 2. Ghi rõ tỷ lệ nền hoặc điều chỉnh thang điểm khi hiển thị cho người dùng để tránh hiểu nhầm *thiên nhiệt* `19,75%` vs *thiên hàn* `1,23%` hay *lệch âm/dương* `62,50%` là dấu hiệu bệnh lý.
 
 <div class="colophon">Ấn bản nghiên cứu thực chứng độc lập · Viện Nghiên Cứu Thực Chứng · YI-Chronos · Số liệu tất định 100%, không dùng mô hình ngôn ngữ trả phí, không chứa dữ liệu cá nhân. Nội dung chỉ phục vụ học thuật và tham khảo dưỡng–phòng; tuyệt đối không thay thế tư vấn hay chẩn đoán y khoa.</div>
