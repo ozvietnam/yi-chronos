@@ -1737,28 +1737,8 @@ def tu_vi_dinh_ly_goc() -> dict[str, object]:
     }
 
 
-@router.post("/cap-truc")
-def tu_vi_cap_truc(req: _AnalyzeRequest, request: Request) -> dict[str, object]:
-    """Tổng hợp chân dung thống nhất qua 4 cặp trục đời thường + hình tượng hiện đại 2027 (`decisions/0053`, `0054`).
-
-    Thuần tính toán tất định, không gọi AI, không lưu dữ liệu cá nhân.
-    """
-    from engine.tinh_hoa.cap_truc import tong_hop_cap_truc
-    from engine.tu_vi.analyzer import TuViAnalyzer
-    from engine.tu_vi.tu_hoa_phai import chuan_phai
-
-    person = _resolve_person_from_request(req, request)
-    try:
-        person.tu_hoa_phai = chuan_phai(req.tu_hoa_phai)
-    except ValueError as e:
-        logger.warning("tu_vi cap_truc tu_hoa_phai loi dau vao: %s", str(e)[:200])
-        raise HTTPException(422, "Phái Tứ Hóa không hợp lệ.")
-    la_so = TuViAnalyzer(person).la_so
-    return tong_hop_cap_truc(la_so)
-
-
-class _HolisticVerifyRequest(_AnalyzeRequest):
-    """Yêu cầu kiểm chứng toàn cục Tử Vi, thêm kinh độ tùy chọn (mặc định Hà Nội 105.85°E)."""
+class _BirthGeoRequest(_AnalyzeRequest):
+    """Yêu cầu phân tích Tử Vi theo ngày sinh kèm kinh độ/tỉnh thành tùy chọn để đồng bộ Giờ Mặt Trời thật."""
 
     birth_longitude: Optional[float] = Field(default=None, ge=-180.0, le=180.0, allow_inf_nan=False)
     birth_province: Optional[str] = Field(default=None, max_length=64)
@@ -1773,8 +1753,47 @@ class _HolisticVerifyRequest(_AnalyzeRequest):
         return value
 
 
+@router.post("/cap-truc")
+def tu_vi_cap_truc(req: _BirthGeoRequest, request: Request) -> dict[str, object]:
+    """Tổng hợp chân dung thống nhất qua 4 cặp trục đời thường + hình tượng hiện đại 2027 (`decisions/0053`, `0054`).
+
+    Thuần tính toán tất định, không gọi AI, không lưu dữ liệu cá nhân.
+    """
+    from engine.tinh_hoa.cap_truc import tong_hop_cap_truc
+    from engine.tu_vi.from_birth import cast_la_so_from_birth
+    from engine.tu_vi.holistic_verifier import align_solar_clock_for_birth
+    from engine.tu_vi.tu_hoa_phai import chuan_phai
+
+    person = _resolve_person_from_request(req, request)
+    try:
+        phai = chuan_phai(req.tu_hoa_phai)
+    except ValueError as e:
+        logger.warning("tu_vi cap_truc tu_hoa_phai loi dau vao (%s)", type(e).__name__)
+        raise HTTPException(422, "Phái Tứ Hóa không hợp lệ.")
+    prov = (req.birth_province or "").strip() or None
+    tz = person.timezone or "Asia/Ho_Chi_Minh"
+    try:
+        dt_local_iso, _, _, _ = align_solar_clock_for_birth(
+            person.birth_datetime_local,
+            tz,
+            birth_province=prov,
+        )
+        la_so = cast_la_so_from_birth(
+            birth_datetime_local=dt_local_iso,
+            timezone=tz,
+            gender=person.gender,
+            birth_longitude=req.birth_longitude,
+            birth_province=prov,
+            tu_hoa_phai=phai,
+        )
+    except ValueError as e:
+        logger.warning("tu_vi cap_truc loi dau vao (%s)", type(e).__name__)
+        raise HTTPException(422, "Ngày giờ sinh, múi giờ hoặc kinh độ sinh không hợp lệ.")
+    return tong_hop_cap_truc(la_so)
+
+
 @router.post("/holistic-verify")
-def tu_vi_holistic_verify(req: _HolisticVerifyRequest, request: Request) -> dict[str, object]:
+def tu_vi_holistic_verify(req: _BirthGeoRequest, request: Request) -> dict[str, object]:
     """Kiểm chứng toàn cục lá số Tử Vi bằng quy tắc tất định, không suy diễn rời từng sao và không lưu dữ liệu cá nhân."""
     from engine.tu_vi.holistic_verifier import verify_holistic_tu_vi_from_birth
     from engine.tu_vi.tu_hoa_phai import chuan_phai
@@ -1783,7 +1802,7 @@ def tu_vi_holistic_verify(req: _HolisticVerifyRequest, request: Request) -> dict
     try:
         phai = chuan_phai(req.tu_hoa_phai)
     except ValueError as e:
-        logger.warning("tu_vi holistic_verify tu_hoa_phai loi dau vao: %s", str(e)[:200])
+        logger.warning("tu_vi holistic_verify tu_hoa_phai loi dau vao (%s)", type(e).__name__)
         raise HTTPException(422, "Phái Tứ Hóa không hợp lệ.")
     try:
         return verify_holistic_tu_vi_from_birth(
@@ -1795,5 +1814,5 @@ def tu_vi_holistic_verify(req: _HolisticVerifyRequest, request: Request) -> dict
             tu_hoa_phai=phai,
         )
     except ValueError as e:
-        logger.warning("tu_vi holistic_verify loi dau vao: %s", str(e)[:200])
+        logger.warning("tu_vi holistic_verify loi dau vao (%s)", type(e).__name__)
         raise HTTPException(422, "Ngày giờ sinh, múi giờ hoặc kinh độ sinh không hợp lệ.")
