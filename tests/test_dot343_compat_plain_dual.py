@@ -49,6 +49,16 @@ def test_analyze_compatibility_attaches_additive_plain_dual() -> None:
     assert dm["b_plain"]["tuong_doi_song_hien_dai"]
     assert "relation_plain" in dm
 
+    # Khóa chiều nghịch B sinh A / B khắc A (đóng P3 #1656):
+    # Đổi thứ tự (chart_b, chart_a) vẫn giữ nguyên relation_plain khác None khi khác hành.
+    rev = analyze_compatibility(chart_b, chart_a, "hôn nhân")
+    if nap_am["a"]["element"] != nap_am["b"]["element"]:
+        assert nap_am["relation_plain"] is not None
+        assert rev["nap_am"]["relation_plain"] == nap_am["relation_plain"]
+    if chart_a["tu_tru"]["day_master"]["element"] != chart_b["tu_tru"]["day_master"]["element"]:
+        assert dm["relation_plain"] is not None
+        assert rev["day_master_compat"]["relation_plain"] == dm["relation_plain"]
+
 
 def test_compatibility_api_keeps_401_and_exposes_plain_dual() -> None:
     app.dependency_overrides.pop(require_caller, None)
