@@ -1,0 +1,25 @@
+{
+  "book_id": "dong-y-ban-thao-bi-yeu-uong-ngang-pd",
+  "title_vi": "Bản Thảo Bị Yếu (Uông Ngang · 481 Vị Thuốc 8 Bộ & Dược Tính Tổng Nghĩa)",
+  "title_orig": "Ban Thao Bi Yeu (Thanh Uong Ngang 1694 · Tang Bo Ban Thao Bi Yeu 8 Bo 481 Vi Duoc)",
+  "author": "Uông Ngang (Thanh 1694)",
+  "author_vi": "Uông Ngang (Hưu Ninh Diên Hy Đường, bản tăng bổ năm Khang Hy Giáp Tuất 1694; kèm Tựa Trần Phong và Tựa Đồng Liêm 1845)",
+  "era_vi": "Thanh Khang Hy Giáp Tuất (1694) · Bản trùng san Đạo Quang 25 (1845)",
+  "school": "dong_y_van_khi",
+  "subject_id": "kinh_dich",
+  "source_edition": "Văn bản công sản trọn bộ Tăng Bổ Bản Thảo Bị Yếu gồm 4 bài Tựa, Phàm lệ 18 điều, Dược Tính Tổng Nghĩa và 8 Bộ 481 vị thuốc",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Tăng Bổ Bản Thảo Bị Yếu của Uông Ngang trên văn bản sạch công sản: 141.173 ký tự / 2.292 dòng / 107.627 chữ Hán chuẩn CJK (0 chữ mở rộng hiếm), bao gồm 4 bài Tựa, Phàm lệ 18 điều, thiên Dược Tính Tổng Nghĩa (Ngũ Vị, Ngũ Sắc, Khí Vị Âm Dương, Thăng Giáng Phù Trầm, Thập Tế, Ngũ Hành Bổ Tả, Bào Chế) và trọn vẹn 481 vị thuốc chia 8 Bộ (Thảo 192, Mộc 83, Quả 31, Cốc Thái 40, Kim Thạch Thủy Thổ 59, Cầm Thú 26, Lân Giới Ngư Trùng 41, Nhân 9). Tủ sách kinh_dich / dong_y_van_khi.",
+  "bytes_utf8": 36263
+}
