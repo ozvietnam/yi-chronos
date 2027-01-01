@@ -43,6 +43,17 @@ def test_dot433_day_pillar_shift_note_only_in_ty_boundary() -> None:
     late = cast_mai_hoa_hourly("2027-02-06T23:15:00", timezone="Asia/Ho_Chi_Minh")
     early = cast_mai_hoa_hourly("2027-02-07T00:30:00", timezone="Asia/Ho_Chi_Minh")
     mid = cast_mai_hoa_hourly("2027-02-07T14:00:00", timezone="Asia/Ho_Chi_Minh")
+    before_ty = cast_mai_hoa_hourly("2027-02-06T22:59:00", timezone="Asia/Ho_Chi_Minh")
+    after_ty = cast_mai_hoa_hourly("2027-02-07T01:00:00", timezone="Asia/Ho_Chi_Minh")
+    # Kiểm chứng chuỗi ISO có Z / +00:00 quy đổi đúng sang giờ Việt Nam (UTC+7)
+    utc_is_ty = cast_mai_hoa_hourly("2027-02-06T16:15:00Z", timezone="Asia/Ho_Chi_Minh")
+    utc_offset_is_ty = cast_mai_hoa_hourly("2027-02-06T17:30:00+00:00", timezone="Asia/Ho_Chi_Minh")
+    utc_not_ty = cast_mai_hoa_hourly("2027-02-06T23:15:00Z", timezone="Asia/Ho_Chi_Minh")
     assert late["day_pillar_shift_note"] and "23:00" in late["day_pillar_shift_note"]
     assert early["day_pillar_shift_note"] and "00:00" in early["day_pillar_shift_note"]
     assert mid["day_pillar_shift_note"] is None
+    assert before_ty["day_pillar_shift_note"] is None
+    assert after_ty["day_pillar_shift_note"] is None
+    assert utc_is_ty["day_pillar_shift_note"] is not None
+    assert utc_offset_is_ty["day_pillar_shift_note"] is not None
+    assert utc_not_ty["day_pillar_shift_note"] is None

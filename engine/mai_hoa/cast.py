@@ -15,7 +15,6 @@ import re
 from typing import Any
 
 from core.chronos import calculate_chronos_state
-from core.doi_gio import norm_iso_z
 from core.hexagram import compose_hexagram_binary, flip_line
 from core.yi64.derivations.mai_hoa_nntt import derivation_summary
 from engine.bat_tu.ngu_hanh_plain import ngu_hanh_plain_pair, ngu_hanh_relation
@@ -82,13 +81,9 @@ def _evaluate_the_dung(the_el: str, dung_el: str) -> dict[str, Any]:
     }
 
 
-def _day_pillar_shift_note(moment_iso: str) -> str | None:
-    """Cảnh báo ranh đổi trụ ngày giờ Tý (23:00 vs 00:00) theo v3-roadmap #24."""
-    try:
-        dt = datetime.fromisoformat(norm_iso_z(moment_iso))
-    except ValueError:
-        return None
-    if dt.hour in (23, 0):
+def _day_pillar_shift_note(hour_branch: str) -> str | None:
+    """Cảnh báo ranh đổi trụ ngày giờ Tý (23:00–00:59) theo v3-roadmap #24, bám `hour_branch` đã quy đổi múi giờ."""
+    if hour_branch == "Tý":
         return (
             "Thời điểm rơi vào giờ Tý (23:00–00:59), giáp ranh chuyển ngày — "
             "các trường phái cổ khác nhau ở mốc đổi trụ ngày (23:00 hoặc 00:00), nên đối chiếu cả hai nếu cần độ chắc chắn."
@@ -141,7 +136,7 @@ def cast_mai_hoa_hourly(moment_iso: str, *, timezone: str = "Asia/Ho_Chi_Minh") 
         ),
     }
     primary_xiu = primary_xiu_dict(int(chanh["king_wen_index"]))
-    shift_note = _day_pillar_shift_note(moment_iso)
+    shift_note = _day_pillar_shift_note(hour_branch)
 
     return {
         "method_id": METHOD_ID,
