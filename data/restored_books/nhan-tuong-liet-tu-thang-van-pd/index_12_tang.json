@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-liet-tu-thang-van-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Liệt Tử · Thang Vấn Thiên (zh.wikisource.org, revid=2608932) về Ngu Công kiên trì, Sư Văn tu tâm trước khi gảy đàn, Hàn Nga dư âm, Bá Nha – Chung Tử Kỳ lắng nghe sâu và Kỷ Xương rèn ánh nhìn tĩnh tại.",
+  "monographs": [
+    {
+      "slug": "tw-01-kien-tri-tung-buoc-nho-khong-nan-long",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Con cháu nối tiếp chẳng dứt mà ngọn núi chẳng cao thêm — việc gì khó cũng làm được nhờ bền bỉ từng bước",
+      "title_zh": "湯問篇 · 子子孫孫無窮匱",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=列子/湯問篇&oldid=2608932",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "子子孫孫無窮匱",
+      "summary_vi": "Điển tích Ngu Công dời núi truyền cảm hứng suốt nghìn năm: đổi một thói quen lớn (ngủ sớm, điềm tĩnh, giữ giọng ấm) không xảy ra trong một tối, mà bồi đắp dần từng ngày — hễ đều đặn thì chẳng áp lực nào còn quá lớn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Liệt Tử · Thang Vấn Thiên, zh.wikisource.org). Chỉ dùng để tự quán sát lòng kiên trì từng bước, bồi dưỡng nội tâm trước khi cất tiếng, dư âm giọng nói chân thành, nghệ thuật lắng nghe thấu hiểu, rèn ánh nhìn ổn định và chú tâm quan sát tinh tế — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh. Chọn một thói quen nhỏ đủ dễ để giữ liên tục suốt 30 ngày.",
+      "author_context": {
+        "era_vi": "Chiến Quốc / Ngụy Tấn (Liệt Ngự Khấu, zh.wikisource.org, revid=2608932)",
+        "authors_vi": "Liệt Tử · Thang Vấn Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Kiên trì từng bước nhỏ bền lâu; cảm nhận rõ trong lòng rồi mới phát ra lời/tiếng; giọng chân thành để lại dư âm ấm áp; biết lắng nghe sâu ý người nói; rèn ánh nhìn vững vàng không hấp tấp; quan sát chi tiết nhỏ bằng sự tỉnh táo.",
+        "polemical_target_vi": "Nóng vội muốn thấy kết quả ngay, phát âm/phát ngôn máy móc không có cảm xúc thật, nghe hời hợt vội phán xét và ánh nhìn vội vàng thiếu chú tâm."
+      }
+    },
+    {
+      "slug": "tw-02-trong-long-vung-truoc-roi-moi-cat-tieng",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Điều tôi giữ chẳng nằm ở dây đàn, chẳng nằm ở tiếng vang; trong lòng chưa cảm được thì chưa dám vội động tay",
+      "title_zh": "湯問篇 · 文所存者不在弦，所志者不在聲",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=列子/湯問篇&oldid=2608932",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "文所存者不在弦，所志者不在聲",
+      "summary_vi": "Lời cốt lõi cho giọng nói và biểu đạt: Sư Văn học đàn 3 năm chưa vội thành bài vì muốn tâm thế bên trong hòa khớp với hơi thở trước. Khi lòng thật sự vững và ấm, giọng nói tự có chiều sâu (natural style, Coleridge 1817/1907 #156).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Liệt Tử · Thang Vấn Thiên, zh.wikisource.org). Chỉ dùng để tự quán sát lòng kiên trì từng bước, bồi dưỡng nội tâm trước khi cất tiếng, dư âm giọng nói chân thành, nghệ thuật lắng nghe thấu hiểu, rèn ánh nhìn ổn định và chú tâm quan sát tinh tế — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh. Dừng một nhịp thở sâu trước khi mở lời ở cuộc trò chuyện quan trọng.",
+      "author_context": {
+        "era_vi": "Chiến Quốc / Ngụy Tấn (Liệt Ngự Khấu, zh.wikisource.org, revid=2608932)",
+        "authors_vi": "Liệt Tử · Thang Vấn Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Kiên trì từng bước nhỏ bền lâu; cảm nhận rõ trong lòng rồi mới phát ra lời/tiếng; giọng chân thành để lại dư âm ấm áp; biết lắng nghe sâu ý người nói; rèn ánh nhìn vững vàng không hấp tấp; quan sát chi tiết nhỏ bằng sự tỉnh táo.",
+        "polemical_target_vi": "Nóng vội muốn thấy kết quả ngay, phát âm/phát ngôn máy móc không có cảm xúc thật, nghe hời hợt vội phán xét và ánh nhìn vội vàng thiếu chú tâm."
+      }
+    },
+    {
+      "slug": "tw-03-giong-noi-chan-thanh-de-lai-du-am-dai-lau",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Hàn Nga đã rời đi mà dư âm tiếng hát vẫn như còn vương quanh xà nhà ba ngày chẳng tắt",
+      "title_zh": "湯問篇 · 既去而餘音繞梁欐",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=列子/湯問篇&oldid=2608932",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "既去而餘音繞梁欐",
+      "summary_vi": "Hình ảnh tuyệt đẹp về năng lượng giao tiếp (Thanh Âm): một câu nói có chân tình, rõ ràng và biết ngắt nghỉ luôn để lại dư âm ấm áp rất lâu trong trí nhớ người nghe — mạnh hơn hẳn âm lượng lớn hay lời hoa mỹ.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Liệt Tử · Thang Vấn Thiên, zh.wikisource.org). Chỉ dùng để tự quán sát lòng kiên trì từng bước, bồi dưỡng nội tâm trước khi cất tiếng, dư âm giọng nói chân thành, nghệ thuật lắng nghe thấu hiểu, rèn ánh nhìn ổn định và chú tâm quan sát tinh tế — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh. Âm điệu chân thành mang sức lan tỏa bền hơn mọi mẹo nói khéo.",
+      "author_context": {
+        "era_vi": "Chiến Quốc / Ngụy Tấn (Liệt Ngự Khấu, zh.wikisource.org, revid=2608932)",
+        "authors_vi": "Liệt Tử · Thang Vấn Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Kiên trì từng bước nhỏ bền lâu; cảm nhận rõ trong lòng rồi mới phát ra lời/tiếng; giọng chân thành để lại dư âm ấm áp; biết lắng nghe sâu ý người nói; rèn ánh nhìn vững vàng không hấp tấp; quan sát chi tiết nhỏ bằng sự tỉnh táo.",
+        "polemical_target_vi": "Nóng vội muốn thấy kết quả ngay, phát âm/phát ngôn máy móc không có cảm xúc thật, nghe hời hợt vội phán xét và ánh nhìn vội vàng thiếu chú tâm."
+      }
+    },
+    {
+      "slug": "tw-04-lang-nghe-sau-de-thau-hieu-y-nguoi-noi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Bá Nha khéo gảy đàn, Chung Tử Kỳ khéo lắng nghe — nghe trọn cả ý cao như núi lẫn dòng chảy êm ái",
+      "title_zh": "湯問篇 · 伯牙善鼓琴，鍾子期善聽",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=列子/湯問篇&oldid=2608932",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "伯牙善鼓琴，鍾子期善聽",
+      "summary_vi": "Điển tích tri âm bất hủ: muốn hiểu một con người không chỉ cần kỹ năng quan sát mà cần lòng thiện chí muốn nghe hết ý người ta. Đọc cặp #78 cùng quy tắc vàng khi đọc sách của Coleridge (1817/1907) (#156).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Liệt Tử · Thang Vấn Thiên, zh.wikisource.org). Chỉ dùng để tự quán sát lòng kiên trì từng bước, bồi dưỡng nội tâm trước khi cất tiếng, dư âm giọng nói chân thành, nghệ thuật lắng nghe thấu hiểu, rèn ánh nhìn ổn định và chú tâm quan sát tinh tế — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh. Trong một cuộc đối thoại, hãy lắng nghe để hiểu chứ đừng vội đáp trả.",
+      "author_context": {
+        "era_vi": "Chiến Quốc / Ngụy Tấn (Liệt Ngự Khấu, zh.wikisource.org, revid=2608932)",
+        "authors_vi": "Liệt Tử · Thang Vấn Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Kiên trì từng bước nhỏ bền lâu; cảm nhận rõ trong lòng rồi mới phát ra lời/tiếng; giọng chân thành để lại dư âm ấm áp; biết lắng nghe sâu ý người nói; rèn ánh nhìn vững vàng không hấp tấp; quan sát chi tiết nhỏ bằng sự tỉnh táo.",
+        "polemical_target_vi": "Nóng vội muốn thấy kết quả ngay, phát âm/phát ngôn máy móc không có cảm xúc thật, nghe hời hợt vội phán xét và ánh nhìn vội vàng thiếu chú tâm."
+      }
+    },
+    {
+      "slug": "tw-05-ren-anh-nhin-binh-tinh-khong-cuong-quyt",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Muốn học bắn cung tinh thạo thì trước hết hãy luyện đôi mắt bình tĩnh chẳng chớp loạn vì chuyện nhỏ",
+      "title_zh": "湯問篇 · 先學不瞬",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=列子/湯問篇&oldid=2608932",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "先學不瞬",
+      "summary_vi": "Phi Vệ dạy Kỷ Xương luyện Thần trước khi luyện kỹ thuật: đôi mắt không đảo lo lắng hay chớp cuống giúp giữ tâm thế điềm đạm (calmness and self-possession, Coleridge 1817/1907 #156) trong mọi tình huống giao tiếp.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Liệt Tử · Thang Vấn Thiên, zh.wikisource.org). Chỉ dùng để tự quán sát lòng kiên trì từng bước, bồi dưỡng nội tâm trước khi cất tiếng, dư âm giọng nói chân thành, nghệ thuật lắng nghe thấu hiểu, rèn ánh nhìn ổn định và chú tâm quan sát tinh tế — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh. Ánh mắt thư giãn và đều đặn quan trọng hơn việc cố nhìn chằm chằm.",
+      "author_context": {
+        "era_vi": "Chiến Quốc / Ngụy Tấn (Liệt Ngự Khấu, zh.wikisource.org, revid=2608932)",
+        "authors_vi": "Liệt Tử · Thang Vấn Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Kiên trì từng bước nhỏ bền lâu; cảm nhận rõ trong lòng rồi mới phát ra lời/tiếng; giọng chân thành để lại dư âm ấm áp; biết lắng nghe sâu ý người nói; rèn ánh nhìn vững vàng không hấp tấp; quan sát chi tiết nhỏ bằng sự tỉnh táo.",
+        "polemical_target_vi": "Nóng vội muốn thấy kết quả ngay, phát âm/phát ngôn máy móc không có cảm xúc thật, nghe hời hợt vội phán xét và ánh nhìn vội vàng thiếu chú tâm."
+      }
+    },
+    {
+      "slug": "tw-06-quan-sat-tinh-te-chi-tiet-nho-ma-khong-voi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Nhìn vật nhỏ thấy rõ như vật lớn, nhìn nét mờ thấy sáng như nét rõ rồi mới hãy bắt đầu hành động",
+      "title_zh": "湯問篇 · 視小如大，視微如著",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=列子/湯問篇&oldid=2608932",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "視小如大，視微如著",
+      "summary_vi": "Khép cặp #78 với bài học về sự tinh tế của đôi mắt quan sát: những thay đổi rất nhỏ — vai hơi rụt, giọng hơi hụt hơi, trán hơi nhăn vì thiếu ngủ — thường nói lên nhu cầu cần nghỉ ngơi sớm rõ hơn mọi phán đoán mơ hồ.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Liệt Tử · Thang Vấn Thiên, zh.wikisource.org). Chỉ dùng để tự quán sát lòng kiên trì từng bước, bồi dưỡng nội tâm trước khi cất tiếng, dư âm giọng nói chân thành, nghệ thuật lắng nghe thấu hiểu, rèn ánh nhìn ổn định và chú tâm quan sát tinh tế — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh. Tư liệu triết học cổ để tự phản tư; không thay thế y khoa hay đoán mệnh.",
+      "author_context": {
+        "era_vi": "Chiến Quốc / Ngụy Tấn (Liệt Ngự Khấu, zh.wikisource.org, revid=2608932)",
+        "authors_vi": "Liệt Tử · Thang Vấn Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Kiên trì từng bước nhỏ bền lâu; cảm nhận rõ trong lòng rồi mới phát ra lời/tiếng; giọng chân thành để lại dư âm ấm áp; biết lắng nghe sâu ý người nói; rèn ánh nhìn vững vàng không hấp tấp; quan sát chi tiết nhỏ bằng sự tỉnh táo.",
+        "polemical_target_vi": "Nóng vội muốn thấy kết quả ngay, phát âm/phát ngôn máy móc không có cảm xúc thật, nghe hời hợt vội phán xét và ánh nhìn vội vàng thiếu chú tâm."
+      }
+    }
+  ]
+}

@@ -854,6 +854,17 @@ const BRIDGES = [
     westView: "Cẩn trọng trước nhãn tên gọn bỏ sót chi tiết thành phần; nhịp điệu giọng nói quan trọng hơn cao độ và góc nhìn ảnh hưởng cảm nhận đối xứng.",
     action: "Hôm nay soi ánh sáng tự nhiên trước khi tự nhận xét, và chọn một thói quen nhỏ giữ đều cả tuần.",
   },
+  {
+    id: "thang-van-coleridge",
+    short: "Tri âm & Tươi mới",
+    eastSource: "Liệt Tử · Thang Vấn Thiên",
+    eastQuote: "“Bá Nha khéo gảy đàn, Chung Tử Kỳ khéo lắng nghe; trong lòng chưa vững thì chưa vội động tay, và rèn ánh nhìn tĩnh tại trước.”",
+    eastView: "Kiên trì bền bỉ từng bước nhỏ; giọng chân thành để lại dư âm ấm áp và quan sát tinh tế chi tiết nhỏ mà không vội phán.",
+    westSource: "S. T. Coleridge (1817 / 1907)",
+    westQuote: "“Ưu tiên phong cách tự nhiên giản dị; cảm giác tươi mới luôn đi cùng sự hồi phục cả tinh thần lẫn thể chất.”",
+    westView: "Giữ bình tĩnh tự chủ trước chỉ trích, khiêm tốn lắng nghe trước khi phê phán và nuôi tri giác sống động chủ động.",
+    action: "Hôm nay dừng một nhịp thở trước khi trả lời, lắng nghe hết câu của người đối diện và giữ một nét tò mò vui vẻ.",
+  },
 ];
 
 const selectedId = ref("fold");
