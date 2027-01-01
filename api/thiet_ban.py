@@ -20,9 +20,20 @@ router = APIRouter(prefix="/api/thiet-ban", tags=["thiet-ban"])
 _T = TypeVar("_T")
 
 
+def _strip_internal_thiet_ban_keys(obj):
+    if isinstance(obj, dict):
+        return {
+            ("phap" if k == "_phap" else k): _strip_internal_thiet_ban_keys(v)
+            for k, v in obj.items()
+        }
+    if isinstance(obj, list):
+        return [_strip_internal_thiet_ban_keys(v) for v in obj]
+    return obj
+
+
 def _run_thiet_ban(label: str, fn: Callable[[], _T]) -> _T:
     try:
-        return fn()
+        return _strip_internal_thiet_ban_keys(fn())
     except (ValueError, ZoneInfoNotFoundError, KeyError, OverflowError):
         raise HTTPException(status_code=400, detail=f"Tham số không hợp lệ cho {label}.")
     except Exception:

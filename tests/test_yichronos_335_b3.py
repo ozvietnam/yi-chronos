@@ -61,8 +61,10 @@ def test_thiet_ban_endpoints_vietnamese_method_phap_and_spaced_can_chi() -> None
             assert bad not in txt, f"{ep} leaked {bad!r}"
         method_val = str(data.get("method", ""))
         assert not _SIMPLIFIED_RE.search(method_val), method_val
-        if "_phap" in data:
-            assert not _SIMPLIFIED_RE.search(str(data["_phap"])), data["_phap"]
+        assert "_phap" not in data, f"{ep} leaked _phap"
+        if "phap" in data:
+            assert not _SIMPLIFIED_RE.search(str(data["phap"])), data["phap"]
+        assert '"_phap"' not in txt, f"{ep} leaked nested _phap"
         if "bat_tu" in data:
             assert _SPACED_BAT_TU_RE.match(str(data["bat_tu"])), data["bat_tu"]
 
@@ -70,3 +72,29 @@ def test_thiet_ban_endpoints_vietnamese_method_phap_and_spaced_can_chi() -> None
     assert dv and all(_SPACED_CAN_CHI_RE.match(x["van"]) for x in dv)
     ln = _CLIENT.post("/api/thiet-ban/luu-nien-so", json=base).json()["luu_nien"]
     assert ln and all(_SPACED_CAN_CHI_RE.match(x["can_chi"]) for x in ln)
+
+
+def test_suc_khoe_sau_and_dong_y_reject_invalid_gender() -> None:
+    for path in ("/api/bat-tu/suc-khoe-sau", "/api/dong-y/full"):
+        for bad_gender in ("khac", "nu"):
+            r = _CLIENT.post(
+                path,
+                json={"birth_datetime_local": "1990-05-15T10:30:00", "gender": bad_gender},
+            )
+            assert r.status_code == 422, f"{path} gender={bad_gender!r} -> {r.status_code}: {r.text}"
+        for ok_gender in ("nam", "nữ", "nu\u031b\u0303"):
+            r = _CLIENT.post(
+                path,
+                json={"birth_datetime_local": "1990-05-15T10:30:00", "gender": ok_gender},
+            )
+            assert r.status_code == 200, f"{path} gender={ok_gender!r} -> {r.status_code}: {r.text}"
+
+
+def test_hoang_cuc_nam_que_returns_vietnamese_names() -> None:
+    r = _CLIENT.get("/api/hoang-cuc/nam-que", params={"year": 2027})
+    assert r.status_code == 200, r.text
+    nq = r.json()["nam_que"]
+    for key in ("value_que", "van_que", "the_que"):
+        val = str(nq.get(key, ""))
+        assert val and not _SIMPLIFIED_RE.search(val), f"{key}={val!r}"
+        assert nq.get(f"{key}_han"), f"missing {key}_han"

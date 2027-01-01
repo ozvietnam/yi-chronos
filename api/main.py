@@ -7,7 +7,7 @@ import re
 import time
 from contextlib import asynccontextmanager
 from datetime import datetime, timedelta, timezone
-from typing import Optional
+from typing import Literal, Optional
 from uuid import uuid4
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError, available_timezones
 
@@ -2684,7 +2684,7 @@ def bat_tu_glossary_lookup(key: str) -> dict[str, object]:
 class DongYRequest(BaseModel):
     birth_datetime_local: str
     timezone: str = "Asia/Ho_Chi_Minh"
-    gender: str = "nam"
+    gender: Literal["nam", "nữ"] = "nam"
     chan_thuong: str = ""
 
     _norm_gender = field_validator("gender", mode="before")(normalize_gender_nfc)
@@ -3145,7 +3145,7 @@ def dong_y_full_analysis(request: DongYRequest) -> dict[str, object]:
 class SucKhoeSauRequest(BaseModel):
     birth_datetime_local: str
     timezone: str = "Asia/Ho_Chi_Minh"
-    gender: str = "nam"
+    gender: Literal["nam", "nữ"] = "nam"
     chan_thuong: str = ""
     current_age: int | None = None
 

@@ -13,7 +13,7 @@ from fastapi import APIRouter, HTTPException, Query, Response
 
 from engine.hoang_cuc import METHOD_ID, SOURCE_REF
 from engine.hoang_cuc.cast import cast_hoang_cuc
-from engine.hoang_cuc.khoi_so import year_que_method
+from engine.hoang_cuc.khoi_so import viet_of, year_que_method
 from engine.hoang_cuc.nam_que_svg import nam_que_strip_svg
 from engine.hoang_cuc.nguyen_hoi_van_the import timeline
 
@@ -60,7 +60,15 @@ def hoang_cuc_timeline(start: int = Query(...), end: int = Query(...)) -> dict:
 def hoang_cuc_nam_que(year: int = Query(..., ge=1, le=9999)) -> dict:
     """Quẻ năm theo phép Hoàng Cực Kinh Thế cổ truyền (mọi năm 1..9999)."""
     try:
-        return {"status": "ok", "year": year, "nam_que": year_que_method(year)}
+        nq = dict(year_que_method(year))
+        for key in ("value_que", "van_que", "the_que"):
+            raw = nq.get(key)
+            if isinstance(raw, str) and raw:
+                nq[f"{key}_han"] = raw
+                vi = viet_of(raw)
+                if vi:
+                    nq[key] = vi
+        return {"status": "ok", "year": year, "nam_que": nq}
     except ValueError:
         logger.warning("hoang_cuc_nam_que invalid year=%s", year)
         raise HTTPException(status_code=400, detail="Năm không hợp lệ để lập quẻ năm.")
