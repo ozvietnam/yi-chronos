@@ -70,7 +70,7 @@ function finish() {
           <input v-model="skipLlm" type="checkbox" />
           Bỏ qua LLM (chỉ đọc filename + manifest, nhanh nhưng không phân loại sâu)
         </label>
-        <p v-if="error" class="error">{{ error }}</p>
+        <p v-if="error" class="error" role="alert">{{ error }}</p>
         <div class="step-actions">
           <button class="btn-primary" @click="analyze">🔍 Phân tích</button>
           <button class="btn-ghost" @click="emit('close')">Huỷ</button>
@@ -87,7 +87,7 @@ function finish() {
       <!-- Step 3: review proposal -->
       <div v-else-if="step === 3" class="step">
         <h4>📋 Đề xuất phân loại</h4>
-        <div v-if="proposal?.errors?.length" class="error-block">
+        <div v-if="proposal?.errors?.length" class="error-block" role="alert">
           <strong>⚠️ Lỗi:</strong>
           <ul><li v-for="e in proposal.errors" :key="e">{{ e }}</li></ul>
         </div>

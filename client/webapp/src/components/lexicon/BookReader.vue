@@ -341,7 +341,7 @@ onMounted(async () => {
             Vui lòng mua sách gốc của <em>{{ overview.book.author }}</em> để ủng hộ tác giả.
           </span>
         </div>
-        <div v-if="error" class="status error inline">{{ error }}</div>
+        <div v-if="error" class="status error inline" role="alert">{{ error }}</div>
         <div v-if="pageContent.needs_review" class="review-flag">
           ⚠️ Trang này LLM đánh dấu cần review (confidence {{ (pageContent.confidence * 100).toFixed(0) }}%).
         </div>

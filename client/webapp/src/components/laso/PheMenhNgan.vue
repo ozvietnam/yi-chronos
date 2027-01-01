@@ -60,7 +60,7 @@ async function loadPheMenh(force = false) {
       ⏳ Đang chọn câu sách và viết lời giải... (khoảng một phút)
     </p>
 
-    <p v-if="pheMenh?.error" class="pm-error">⚠ {{ pheMenh.error }}</p>
+    <p v-if="pheMenh?.error" class="pm-error" role="alert">⚠ {{ pheMenh.error }}</p>
 
     <div v-if="pheMenh?.phe_menh && !pheMenh.error" class="pm-content">
       <article v-if="pheMenh.phe_menh.khai_de" class="pm-section pm-khai-de">

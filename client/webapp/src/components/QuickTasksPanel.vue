@@ -272,7 +272,7 @@ defineExpose({ openTask });
         <button class="btn-primary" @click="submitMarriage" :disabled="mLoading">
           {{ mLoading ? "Đang xem…" : "Xem hợp tuổi" }}
         </button>
-        <p v-if="mError" class="err">{{ mError }}</p>
+        <p v-if="mError" class="err" role="alert">{{ mError }}</p>
 
         <!-- Result (deep engine — đọc cấu hình khí, không verdict cứng) -->
         <div v-if="mResult" class="m-result">

@@ -136,7 +136,7 @@ onUnmounted(stopTimers);
     </div>
     <p v-if="loading" class="hh-progress">Đang mở sách và đọc theo từng môn, cần <b>vài phút</b>.
       Bạn có thể xem mục khác rồi quay lại, câu trả lời sẽ <b>tự hiện</b>.</p>
-    <p v-if="err" class="hh-err">⚠ {{ err }}</p>
+    <p v-if="err" class="hh-err" role="alert">⚠ {{ err }}</p>
 
     <!-- Kết quả -->
     <div v-if="result" class="hh-result">

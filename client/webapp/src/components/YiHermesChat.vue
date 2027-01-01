@@ -233,7 +233,7 @@ function intentBadge(intent) {
           </div>
         </div>
 
-        <p v-if="errorMsg" class="error-msg">{{ errorMsg }}</p>
+        <p v-if="errorMsg" class="error-msg" role="alert">{{ errorMsg }}</p>
 
         <div class="hermes-input-row">
           <textarea

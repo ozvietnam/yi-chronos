@@ -152,7 +152,7 @@ useActivePersonBirth(birthSolar, { onReady: loadTimeline });
       </span>
     </div>
 
-    <div v-if="error" class="lvd-error">{{ error }}</div>
+    <div v-if="error" class="lvd-error" role="alert">{{ error }}</div>
 
     <!-- Grid 12 × N -->
     <div v-if="data?.rows?.length" class="lnt-grid-wrap">
@@ -197,7 +197,7 @@ useActivePersonBirth(birthSolar, { onReady: loadTimeline });
       </div>
       <div class="ld-body">
         <div v-if="drawerHexagram?.loading" class="ld-status">Đang tải...</div>
-        <div v-if="drawerHexagram?.error" class="ld-error">{{ drawerHexagram.error }}</div>
+        <div v-if="drawerHexagram?.error" class="ld-error" role="alert">{{ drawerHexagram.error }}</div>
         <div v-if="drawerHexagram?.body_markdown" v-html="renderMd(drawerHexagram.body_markdown.slice(0, 4000))"></div>
       </div>
     </aside>

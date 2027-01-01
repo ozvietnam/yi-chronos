@@ -128,7 +128,7 @@ watch(() => props.visible, (v) => { if (v && !passages.value.length) loadPhu(); 
       </div>
 
       <div v-if="loading" class="ptv-loading">Đang tải Phú...</div>
-      <div v-if="error" class="ptv-error">Lỗi: {{ error }}</div>
+      <div v-if="error" class="ptv-error" role="alert">Lỗi: {{ error }}</div>
 
       <div v-if="passages.length" class="ptv-passages">
         <div v-for="(p, idx) in passages" :key="idx" class="ptv-passage">
