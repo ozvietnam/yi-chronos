@@ -25,9 +25,9 @@ Quét tần suất trên chuỗi ký tự đã loại bỏ khoảng trắng củ
 - **Truyền Tống (Thân)**: **34 lần**.
 - **Thắng Quang (Ngọ)**: **30 lần**.
 - **Đăng Minh (Hợi)**: **28 lần**; **Tòng Khôi (Dậu)**: **28 lần**.
-- **Tiểu Cát (Mùi)**: **23 lần**; **Thái Ất (Tị)**: **23 lần**; **Thần Hậu (Tý)**: **23 lần**.
+- **Tiểu Cát (Mùi)**: **23 lần**; **Thái Ất (Tị)**: **23 lần**; **Thần Hậu (Tý)**: **23 lần** (chỉ tính dạng chuẩn dùng làm nguyệt tương; 1 cụm đứng sau Quý nhân là danh từ vị trí nên không gộp).
 - **Thiên Cương (Thìn)**: **22 lần**.
-- **Hà Khôi (Tuất)**: **13 lần**; **Thái Xung (Mão)**: **13 lần**.
+- **Hà Khôi (Tuất)**: **13 lần**; **Thái Xung (Mão)**: **13 lần** (nếu gộp thêm 1 lượt viết dị thể chữ *Xung* bộ thủy ở Tập 718 trong bài *Mã thượng Thái Xung* thì thành **14 lần**, nâng tổng 12 nguyệt tương lên **318 lượt**).
 
 Lưu ý học thuật quan trọng: trong hệ **Đại Lục Nhâm**, chữ **Thái Ất** (23 lần trong ba quyển này) là **tên nguyệt tương cư ở cung Tị** (ứng địa chi *Tị*, hành Hỏa), **không phải** chỉ riêng môn *Thái Ất thần số*. Tương tự, **Tam truyền** xuất hiện **88 lần**, **Tứ khóa** **39 lần**, và **Nguyệt tương** **22 lần**.
 
@@ -71,18 +71,19 @@ Với độc giả hiện đại, các mục *trị bệnh, gia súc hay kiện 
 <!-- page 5 -->
 ## Tập 717: Đại Lục Nhâm Loại Tập — Tám Cửa Đoán (Liễu Liễu Ca) và Địa Bàn Thức
 
-Sang Tập 717, *Cổ Kim Đồ Thư Tập Thành* mở hẳn bộ **Đại Lục Nhâm Loại Tập** với mục lục cực kỳ bài bản: *Cục ngoại hành tàng*, *Kim khoa ngọc luật quyết*, *Thập nhị nguyệt tương*, *Địa bàn thức*, *Gia thiên bàn thức*, *Quý nhân vận pháp*, *Ngũ hành sinh vượng tử tuyệt pháp*, *Nhị lục tiềm thần bí quyết*, *Bát pháp linh nguyên*, *Thiên địa nhân độn ca*, *Thần sát phú*, *Trửu hậu thần thư* và *Bách sự phân loại trách thần ca*.
+Sang Tập 717, *Cổ Kim Đồ Thư Tập Thành* mở hẳn bộ **Đại Lục Nhâm Loại Tập** với mục lục cực kỳ bài bản: *Cục ngoại hành tàng*, *Kim khoa ngọc luật quyết*, *Thập nhị nguyệt tương*, *Địa bàn thức*, *Gia thiên bàn thức*, *Quý thần khởi lệ*, *Gia quý thần thức*, *Tứ khóa khởi lệ*, *Tam truyền khởi lệ Cửu tông môn*, *Lục giáp khởi hành niên pháp*, *Hành niên tiểu vận pháp*, *Ngũ hành sinh vượng tử tuyệt pháp*, *Nhị lục tiềm thần bí quyết*, *Bát pháp linh nguyên*, *Thiên địa nhân độn ca*, *Thần sát phú*, *Trửu hậu thần thư* và *Bách sự phân loại trách thần ca*.
 
-### Quy Tắc Tám Vị Trí Quyết Đoán (Lục Xử và Bát Xử)
+### Quy Tắc Tám Cửa – Sáu Cửa (Liễu Liễu Ca) và Thức Cửu Phản Ngâm
 
-Mở đầu Tập 717 bằng đoạn triết lý ngắn **Cục ngoại hành tàng** (*Nhâm bản đạo thuật, bị cực tinh thuần; đại quan lục vũ, tế sát vi trần*), nêu cao lý tưởng người học giữ tâm trong sáng thanh tĩnh khi khảo cứu tượng số. Tiếp đến, phần tổng quyết nêu nguyên tắc **khởi nguồn từ Hoàng Đế Hiên Viên** (thuộc truyền thuyết truy tổ nghề cổ) rồi trình bày công thức vận hành cốt lõi:
+Mở đầu Tập 717 bằng đoạn triết lý ngắn **Cục ngoại hành tàng** (*Nhâm bản đạo thuật, bị cực tinh thuần; đại quan lục vũ, tế sát vi trần*), nêu cao lý tưởng người học giữ tâm trong sáng thanh tĩnh khi khảo cứu tượng số. Tiếp đến, phần tổng quyết khởi từ **Hoàng Đế Hiên Viên** (truyền thuyết truy tổ nghề cổ) và phân rõ **ba dòng chọn điểm quyết đoán**:
 
-- **Lục xử (sáu cửa nền tảng)**: gồm **Can ngày và Chi ngày (2 vị trí)** cộng **Tam truyền (Sơ, Trung, Mạt — 3 vị trí)** cộng thêm **hành niên/bản mệnh** để xét đại cục.
-- **Bát xử (tám cửa đầy đủ)**: bổ sung thêm **giờ chiêm (chính thời)** và **thần thiên bàn trên giờ chiêm (thiên thượng thời)**, hợp lại thành khung tám điểm tham chiếu mà bài **Liễu Liễu ca** tóm lược.
+- **Lục xử cổ điển** (theo *Tâm kính*, *Trung hoàng*, *Tất pháp*): gồm **Can và Chi ngày (2 vị trí)** cộng **Tam truyền (Sơ, Trung, Mạt — 3 vị trí)** cộng **niên mệnh** thành 6 cửa (thực tế niên và mệnh là hai vị trí nên sách ghi chi tiết thành 7 vị trí).
+- **Bát xử (tám cửa đầy đủ, theo Thông Thần Tập và Đoạn Kinh)**: bổ sung thêm **giờ chiêm (chính thời)** và **thần thiên bàn trên giờ chiêm (thiên thượng thời)** cạnh nhật thần, tam truyền và bản mệnh.
+- **Lục xử thực hành của Liễu Liễu ca**: dùng riêng **Can ngày, Chi ngày, Tuế chi, Nguyệt kiến, Lai nhân phương vị và Dụng thần** (6 điểm, bỏ qua niên mệnh cùng trung truyền và mạt truyền).
 
 Ở phần **Thập nhị nguyệt tương**, Tập 717 gắn chặt mười hai cung địa bàn với vị trí Mặt Trời thực tế trên nền nhị thập bát tú: tháng Giêng Mặt Trời ở cung Tý (sao *Nguy nguyệt yến* 8 độ, sau tiết Vũ thủy 4 ngày 8 giờ, đến 13 độ nhập cung Hợi trước Kinh trập 10 ngày); tháng hai ở cung Hợi (sao *Bích thủy du* 4 độ — chính nơi xuất hiện **mã chữ hiếm duy nhất 3E84** trong ba quyển — sau Xuân phân 6 ngày 10 giờ, rồi sang sao *Khuê mộc lang* 2 độ nhập cung Tuất). Cách ghi này cho thấy sự giao thoa trực tiếp giữa **lịch pháp tiết khí thiên văn** với **phép chọn nguyệt tương** trong *Đại Lục Nhâm* đầu đời Thanh.
 
-Ở phần **Khẩu quyết thiên tướng**, câu *Sửu vị đồng can Đinh Tị Tân, Sửu nhật Đăng Minh Mùi Thái Ất* nhắc lại bảng **khởi Quý nhân ngày – đêm** theo truyền thống cổ (lưu ý: trong lịch sử *Lục Nhâm* tồn tại nhiều dị bản bảng khởi Quý nhân giữa *Ngưu* và *Vị* tùy trường phái đời Tống – Minh – Thanh).
+Ở mục **Cửu Phản Ngâm** (phần *Tam truyền khởi lệ Cửu tông môn*, gọi riêng là **Tỉnh lan danh** cho **6 ngày không có tương khắc**: *Đinh Sửu, Đinh Mùi, Kỷ Sửu, Kỷ Mùi, Tân Sửu, Tân Mùi*), bài ca dẫn khẩu quyết *Sửu Mùi đồng can Đinh Tị Tân, Sửu nhật Đăng Minh Mùi Thái Ất*. Phát hiện khảo dị rất sắc ngay trong nguyên văn Tập 717: câu thơ in nhầm chữ **Kỷ** thành **Tị** (*Đinh Tị Tân*), nhưng ngay bên dưới phần **Thích nghĩa** đã tự đính chính rành mạch đúng sáu ngày **Đinh Sửu, Đinh Mùi, Kỷ Sửu, Kỷ Mùi, Tân Sửu, Tân Mùi** — ngày Sửu lấy *Đăng Minh (Hợi)* làm Sơ truyền, ngày Mùi lấy *Thái Ất (Tị)* làm Sơ truyền, Trung truyền tại Chi, Mạt truyền tại Nhật.
 
 <!-- page 6 -->
 ## Thiên Địa Nhân Độn Ca, Thần Sát Phú và Hệ Biểu Tượng Kỳ – Độn
@@ -90,7 +91,8 @@ Mở đầu Tập 717 bằng đoạn triết lý ngắn **Cục ngoại hành t�
 Ba bài ca phú cuối Tập 717 kết nối chặt chẽ giữa **Đại Lục Nhâm** với ngôn ngữ của **Kỳ Môn Độn Giáp**:
 
 - **Thiên địa nhân độn ca**: mở đầu bằng câu *Lục nhâm cơ phát tại mục tiền, ứng biến viễn trì thiên lý gian*, nhấn mạnh việc quan sát **Tam truyền** phối hợp **thần sát** để nắm nhanh biến chuyển cát hung. Tên gọi *Thiên độn, Địa độn, Nhân độn* chính là điểm giao thoa từ vựng với các cục **Tam kỳ Độn giáp**.
-- **Thần sát phú**: mở đầu bằng câu răn đạo đức nghề nghiệp quen thuộc trong cổ thư thuật số (*Lục nhâm bí pháp thức trung tầm, số ngữ chân cơ bất vọng trần, nhược ngộ phỉ nhân nan tận thuyết*), sau đó xếp loại hàng chục thần sát theo mùa tiết để phân biệt thần giúp việc và thần cản trở.
+- **Thần sát phú**: mở đầu bằng câu *Tam truyền cát hung hữu hồ nghi, toàn bằng sát đáo giải tâm mê*, trình bày cách dùng hai thần *Đức* và *Giải* (*Đức giải nhị thần năng giải họa, Nghi kỳ sinh khí diệc như chi*) để hóa giải hung sát theo từng tháng.
+- **Trửu hậu thần thư**: mở đầu bằng lời răn truyền thừa bí pháp (*Lục nhâm bí pháp thức trung tầm, số ngữ chân cơ bất vọng trần, nhược ngộ phỉ nhân nan tận thụ* — chữ cuối là **thụ** nghĩa là truyền trao, không phải *thuyết*), rồi phân định quy tắc chủ khách và dụng thần.
 - **Bách sự phân loại trách thần ca**: bảng đối chiếu theo chủ đề đời sống (công danh, hôn nhân, cầu tài, xuất hành, bệnh tật, thời tiết) để xác định **loại thần chuyên trách (dụng thần / trách thần)** trước khi đọc cát hung của Tam truyền.
 
 ### Lưu Ý So Sánh Với Tài Liệu Nghiên Cứu Lục Nhâm Hiện Đại
@@ -104,7 +106,7 @@ Tập 718 hoàn thiện bộ *Đại Lục Nhâm Loại Tập* với năm chuyê
 
 ### Khẩu Quyết Khởi Điểm Của Tâm Ấn Phú
 
-Bài phú nổi tiếng **Tâm ấn phú** tóm gọn thao tác cốt lõi của toàn bộ môn học ngay ở câu mở đầu: **Lục nhâm như nhập, tiên minh nhật thần, dĩ nguyệt tương gia chiêm thời chi thượng, thị âm dương vi dụng** — muốn bước vào cửa *Lục nhâm*, trước hết phải phân minh **can ngày và chi ngày**, đặt **nguyệt tương** lên **giờ chiêm**, rồi xét **âm dương khắc chế** để tìm *Phát dụng* (Sơ truyền). Đáng chú ý là câu *Đăng Minh trưng triệu, Thái Ất phi tai* xuất hiện lặp lại nguyên vẹn ở cả *Tam tài phú* (Tập 716) lẫn *Tâm ấn phú* (Tập 718), chứng tỏ bộ câu nhớ này đã là **chuẩn chung xuyên suốt nhiều dòng truyền thừa**.
+Bài phú nổi tiếng **Tâm ấn phú** tóm gọn thao tác cốt lõi của toàn bộ môn học ngay ở câu mở đầu: **Lục nhâm như nhập, tiên minh nhật thần, dĩ nguyệt tương gia chiêm thời chi thượng, thị âm dương vi tứ khóa chi phân, tặc khắc vi sơ dụng chi thủy** — muốn bước vào cửa *Lục nhâm*, trước hết phải phân minh **can ngày và chi ngày**, đặt **nguyệt tương** lên **giờ chiêm**, xem âm dương để chia thành **Tứ khóa**, lấy **tặc khắc** (dưới khắc trên, trên khắc dưới) làm khởi điểm chọn **Sơ truyền**, rồi nối tiếp *tương nhân* làm Trung truyền và Mạt truyền. Đáng chú ý là câu *Đăng Minh trưng triệu, Thái Ất phi tai* xuất hiện lặp lại nguyên vẹn ở cả *Tam tài phú* (Tập 716) lẫn *Tâm ấn phú* (Tập 718), chứng tỏ bộ câu nhớ này đã là **chuẩn chung xuyên suốt nhiều dòng truyền thừa**.
 
 ### Quy Tắc Định Thời Hạn (Kỳ Ứng) Qua Bài Cổ Ca
 

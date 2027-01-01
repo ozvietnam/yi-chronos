@@ -44,7 +44,7 @@ Dù sách cũ ghi *Quỷ Cốc tử soạn, Lý Hư Trung (đời Đường) ch�
 
 ### Ngọc Chiếu Định Chân Kinh, Lạc Lục Tử Phú và Tam Mệnh Chỉ Mê Phú
 
-Cùng cụm *Chính biên* Bát tự đời Tống – Kim – Nguyên còn ghi rõ các trụ cột **Ngọc chiếu định chân kinh** (1 quyển), **Tinh mệnh tố nguyên** (5 quyển, bản *Thiên Nhất Các*, có chú giải của Trịnh Hy Thành đời Nguyên), **Từ thị Lạc Lục tử phú chú** (2 quyển), **Lạc Lục tử tam mệnh tiêu tức phú chú** (2 quyển), **Tam mệnh chỉ mê phú** (1 quyển) và **Tinh mệnh tổng quát** (3 quyển) — toàn bộ đều rút từ kho *Vĩnh Lạc Đại Điển*.
+Cùng cụm *Chính biên* Bát tự đời Tống – Kim – Nguyên còn ghi rõ các trụ cột **Ngọc chiếu định chân kinh** (1 quyển), **Tinh mệnh tố nguyên** (5 quyển, bản *Thiên Nhất Các*, có chú giải của Trịnh Hy Thành đời Nguyên), **Từ thị Lạc Lục tử phú chú** (2 quyển), **Lạc Lục tử tam mệnh tiêu tức phú chú** (2 quyển), **Tam mệnh chỉ mê phú** (1 quyển) và **Tinh mệnh tổng quát** (3 quyển) — năm trên sáu bộ đều rút từ kho *Vĩnh Lạc Đại Điển*, riêng *Tinh mệnh tố nguyên* thuộc bản tàng thư *Thiên Nhất Các*.
 
 <!-- page 4 -->
 ## Phát Hiện Đúp Lỗi Sử Liệu Ở Tam Mệnh Thông Hội và Tinh Học Đại Thành (Tập 109)
