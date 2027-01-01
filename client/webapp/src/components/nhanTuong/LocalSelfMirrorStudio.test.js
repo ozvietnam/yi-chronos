@@ -211,6 +211,7 @@ describe("LocalSelfMirrorStudio (100% cục bộ · 0 byte tải lên)", () => {
       } finally {
         window.print = prevPrint;
       }
+      expect(host.querySelector(".lsm-png-btn")?.textContent).toContain("PNG");
       expect(fetchSpy).not.toHaveBeenCalled();
     } finally {
       vi.useRealTimers();
