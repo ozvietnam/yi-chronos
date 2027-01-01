@@ -605,3 +605,33 @@ Giữ nguyên các mục `1–4` của mốc `100` PR ở trên để tương th
 - **`63/63` Định Lý Gốc** (`24` Tử Vi + `39` liên môn, `14` nhãn, `min=3`); **`31/31` Hình Tượng Hiện Đại** (`14` chính tinh + `13` phụ tinh/biến số + `4` cặp trục); `goc_khi.json` giữ trung thực **`76`** mục chưa dẫn (`chua_ro=15, nguoc=31, so_dem=19, di_kem=11`).
 - Hoàn tất cụm `9` bảng Wiki do `yi-tu-vi` phụ trách (`#1645` `4` + `#1646` `3` + `#1648` `2`); các tệp còn `.json()` ngoài cụm này thuộc `mai-hoa` (`MaiHoaCastPanel`, `LuuVanDashboard`), `LuuNguyetTimeline` (đội khác) và `WikiLexiconSearch` (đã có `.catch(() => null)` ở `#1589`).
 - `0` PR `yi-tu-vi` mở tồn sau khi gộp `#1648`.
+
+## 24. Mốc `343` PR, Chống Đoạn Kiến Toàn Cục (`holistic_verifier` + Cohort 100 `80/91`), Gia Cố Bảo Mật Job & Khép Sạch Phòng Thủ JSON Webapp
+
+> **Quy ước kiểm đếm:** `328` (Mục 23) `+ 15` PR chuỗi `yi-tu-vi` đã gộp (`#1659, #1662, #1669, #1671, #1672, #1673, #1675, #1680, #1681, #1684, #1685, #1686, #1697, #1698, #1701`) `= 343` PR đã gộp; **`85`** chuyên khảo (`01..85`); **`47`** ấn phẩm PDF A4 mới (`831` trang); **`63/63`** Định Lý Gốc (`24` Tử Vi + `39` liên môn); **`31/31`** Hình Tượng Hiện Đại; **`243` PDF công cộng Docker** (`35` layer Stage 2). *(Ghi chú: PR `#1696` `d0108e932` từ luồng anh em `agy/tuvi3layer-dinh-ly-goc` và các PR nhúng PDF `#1637`/`#1695` nằm ngoài bộ đếm `+15` của `yi-tu-vi`.)*
+
+### 24.1. Danh sách `+15` PR mới đã gộp (`#1659..#1701`)
+
+| PR | Đợt | Commit gộp (`main`) | Nội dung chính |
+| ---: | ---: | --- | --- |
+| `#1659` | 333 | `babe06f7c` | Cập nhật Tổng Mục Lục Mục 23 (mốc `328` PR, `63/63` Định Lý Gốc, `235` PDF Docker) & khóa `test_dot333_index_328.py`. |
+| `#1662` | 334 | `9edcd2f2d` | `HoiHermesPanel.vue`: chặn rò bài hội đồng chéo hồ sơ, `404`/`MAX_POLL_FAILS = 3`, `encodeURIComponent(jobId)`. |
+| `#1669` | 335 | `2de66bb4d` | Bảo mật `engine/tasks/celery_app.py` (`result_extended=True`) + `api/main.py` (khóa chủ sở hữu Celery job fail-closed, UTF-8 + `hmac.compare_digest` bytes) + `authStore.js` xóa job key ở `logout`/`login`/`signup`. |
+| `#1671` | 336 | `ed1fa9d83` | Chặn HTTP `200` HTML/mảng & khóa đua cho `NapXuQrModal`, `WalletModal`, `UserBadge`, `ONgaySinh`. |
+| `#1672` | 337 | `61941d633` | Chặn HTTP `200` HTML/mảng & giữ biểu mẫu lỗi OCR ở `4` modal xuất bản (`OcrJobModal`, `AddBookModal`, `EditMetadataModal`, `PlanReviewModal`). |
+| `#1673` | 338 | `bec64ac52` | Chặn HTTP `200` HTML/mảng & mã hóa URL ở `LibraryView` và `PublishingWorkspace`. |
+| `#1675` | 339 | `63ab60948` | Chặn HTTP `200` HTML/mảng ở `userDataStore`, `RedeemCodeWidget`, `MyPublicationsPanel` (`isSyncing` reset khi đăng xuất giữa chừng). |
+| `#1680` | 340 | `48cf25aa0` | Chặn HTTP `200` HTML/mảng & khóa đua cho `useSettings`, `useWiki`, `useYiResearch`, `TamThucPanel`. |
+| `#1681` | 341 | `6b719d740` | Chặn HTTP `200` HTML/mảng & khóa đua thống nhất ở `KyMonPanel` và `ThietBanPanel`. |
+| `#1684` | 342 | `3df129e31` | Dựng bộ kiểm chứng toàn cục chống Đoạn kiến `engine/tu_vi/holistic_verifier.py` (`0-LLM`, Zero-PII), cổng `POST /api/tu-vi/holistic-verify` (đồng bộ `birth_longitude` + ADR-0040 + chặn `bool`/`NaN`/`Inf`), và `scripts/tu_vi_lab/do_holistic_cohort_100.py`. |
+| `#1685` | 344 | `34d24d034` | Siết `11/11` `.json()` + `_load()` ở `authStore.js` kèm `authSeq` và sửa P1 khóa chết `authReady` khi ngắt `/me` khởi động. |
+| `#1686` | 345 | `321f69e51` | Siết `7/7` luồng gọi API + `flags`/`flags_ky` ở `PhongThuyPanel.vue`. |
+| `#1697` | 346 | `27578a4d7` | Siết `23/23` `.json()`, `userDetail`, `xuOverview`, `Content-Type` PDF/CSV và `try/catch` VIP ở `AdminPanel.vue`. |
+| `#1698` | 347 | `bafceb2dc` | Siết `4` điểm `.json()` cuối (`wikiTermsStore`, `WikiText`, `QuickTasksPanel`, `LifeOverviewModal`) + `isValidLifeOverview`. |
+| `#1701` | 343 | `b0b345cd3` | Nối giao diện `HolisticTuViPanel.vue` vào `TuVi3LayerPanel.vue` (mặc định đóng gọn, thanh Thanh–Trọc, `5` trục `100%`, cảnh báo Giờ Mặt Trời thật, Tầng 3 gập gọn, `0` tím AI) & xóa tạm giữ `GIU` (`GIU = {}`). |
+
+### 24.2. Số đo thực chứng Chống Đoạn kiến (`origin/main @ bafceb2dc`)
+- **Cohort 100 Liên Viện (`0-LLM`, Zero-PII, `death_year <= 2015`, mặc định kinh độ Hà Nội `105.85°E`):** `91` có giờ sinh ghi nhận, `9` thiếu giờ loại trung thực; **đối trọng Thanh–Trọc đồng thời `80/91 (87.9%)`**; `tuan_triet_menh=24`, `vo_chinh_dieu_menh=17`, `solar_shifted_hour_branch=3`, `solar_boundary_risk=10`.
+- So sánh theo lĩnh vực (ngưỡng nền `n=300`: `mean=0.59, p25=0.49, p75=0.70`): `van_nghe (n=48) mean=0.6567 (sd=0.1756)` vs `quan_chinh_khoa (n=43) mean=0.6529 (sd=0.2034)` (`tro_luc_troi=40, can_bang_dan_xen=34, ma_sat_troi=17`).
+- Rà soát trung thực `data/tu_vi/goc_khi.json`: **`76`** mục chưa dẫn (`chua_ro=15, nguoc=31, so_dem=19, di_kem=11`); kiểm nguyên văn `tu-vi-toan-thu-han` trong `wiki.sqlite3 ?mode=ro` không đủ chứng cứ để hạ bất kỳ mục `chua_ro` nào nên giữ nguyên `15/15`.
+- Ngoài các tệp thuộc đội anh em (`BatTuPanel`, `NhanTuongPanel`, `TrangHoiTuPanel`, `LuuVanDashboard`; cùng các điểm có sẵn `try/catch` bao ngoài ở `HoangCucPanel`, `MaiHoaClock3D`, `wiki/LuuNguyetTimeline`, `nhanTuong/ClassicalMonographShelf`) và `lib/dongHo.js` (đã `.catch()`), không còn lệnh `.json()` trần trong toàn bộ cụm do `yi-tu-vi` phụ trách.
