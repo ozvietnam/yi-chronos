@@ -109,7 +109,7 @@ def tra_dieu_van(seq_no: int, prefer_tujie: bool = False) -> dict | None:
                         (other, seq_no),
                     ).fetchone()
                     if alt and _can_borrow_vi(row[2], row[5], alt[0], alt[1], alt[2]):
-                        vi = alt[1]
+                        vi = ap_dung_ban_dich(row[1], alt[1], corpus=other, zh=alt[0])
                 return {"so": row[1], "volume": row[0], "zh": clean_display_zh(row[2]),
                         "vi": ap_dung_ban_dich(row[1], vi, corpus=corpus, zh=row[2]),
                         "nguon": "图解" if corpus.endswith("tujie") else "DB-邵乙",

@@ -15,7 +15,6 @@ from typing import Any
 _JSON_PATH = Path(__file__).with_name("ban_dich_bo_sung.json")
 _RE_PUNCT_WS = re.compile(r"[\s，。、；！？：,.!?;:「」『』（）()]+")
 _RE_OCR_LEAD = re.compile(r"^(?:[A-Za-z0-9]{1,2}|[电少]) {2,}")
-_RE_OCR_TRAIL = re.compile(r" {5,}\S{1,2}$")
 
 
 def chuan_hoa_zh(raw: str | None) -> str:
@@ -30,8 +29,12 @@ def clean_display_zh(raw: str | None) -> str:
     if not isinstance(raw, str) or "  " not in raw:
         return raw if isinstance(raw, str) else ""
     out = _RE_OCR_LEAD.sub("", raw)
+    # Tách hậu tố OCR O(n) (không dùng regex tránh ReDoS trên chuỗi khoảng trắng dài)
     if "     " in out:
-        out = _RE_OCR_TRAIL.sub("", out)
+        stripped = out.rstrip(" ")
+        head, sep, tail = stripped.rpartition("     ")
+        if sep and 1 <= len(tail) <= 2 and " " not in tail:
+            out = head
     return out.strip()
 
 

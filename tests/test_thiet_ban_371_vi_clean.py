@@ -28,17 +28,56 @@ def test_ban_dich_bo_sung_371_clean_and_strict() -> None:
         assert ap_dung_ban_dich(seq_no, "GOC", corpus=other_corpus, zh="KHAC") == "GOC"
         assert ap_dung_ban_dich(seq_no, "GOC", corpus=corpus, zh="SAI") == "GOC"
 
-    # Kiểm riêng các ca lỗi dịch/chính tả/câu cứng được nêu trong Ca 371
+    # Kiểm riêng các ca lỗi dịch/chính tả/câu cứng/điển cố được nêu trong Ca 371 & audit
     assert "Tam huynh đệ" not in data["thiet-ban-than-so:1483"]["vi"]
+    assert "ba người" in data["thiet-ban-than-so:1483"]["vi"].lower()
     assert "đáo thâu" not in data["thiet-ban-than-so:3023"]["vi"].lower()
+    assert "năm tý" in data["thiet-ban-than-so:3023"]["vi"].lower()
     assert "tử ựu ương" not in data["thiet-ban-than-so:9718"]["vi"].lower()
     assert "hoạt phông" not in data["thiet-ban-than-so:12294"]["vi"].lower()
     assert "người mất định ở tháng tám" not in data["thiet-ban-than-so:2472"]["vi"].lower()
     assert "không coi là điều cố định" in data["thiet-ban-than-so:2472"]["vi"].lower()
     assert "khí hạo nhiên" in data["thiet-ban-than-so-tujie:2479"]["vi"].lower()
+    assert "người dẫn đường" in data["thiet-ban-than-so-tujie:2735"]["vi"].lower()
+    assert "chẳng thấy dấu" not in data["thiet-ban-than-so-tujie:2735"]["vi"].lower()
+    assert "vắng vẻ" in data["thiet-ban-than-so-tujie:4905"]["vi"].lower()
+
+
+def test_tra_dieu_van_borrowed_vi_applies_source_corpus_override(tmp_path: Path, monkeypatch) -> None:
+    import sqlite3
+    from engine.thiet_ban import lap_so
+
+    db = tmp_path / "tb.sqlite3"
+    con = sqlite3.connect(db)
+    con.execute(
+        "CREATE TABLE tabular_verses ("
+        "book_corpus_id TEXT, volume TEXT, seq_no INT, zh TEXT, vi TEXT, "
+        "seq_confidence TEXT, age_marks_raw TEXT)"
+    )
+    con.executemany(
+        "INSERT INTO tabular_verses VALUES (?, ?, ?, ?, ?, ?, ?)",
+        [
+            ("thiet-ban-than-so", "子", 2472, "其人之亡定在八月", "người mất định ở tháng tám", "vi-tri-2", None),
+            ("thiet-ban-than-so-tujie", "子", 2472, "其人之亡，定在八月。", None, "vi-tri-2", None),
+            ("thiet-ban-than-so", "子", 1483, "兄弟四人三死非命", "Tam huynh đệ tứ nhân, tam tử phi mệnh", "vi-tri-2", None),
+            ("thiet-ban-than-so-tujie", "子", 1483, "兄弟四人，三死非命。", None, "vi-tri-2", None),
+        ],
+    )
+    con.commit()
+    con.close()
+    monkeypatch.setattr(lap_so, "_DB_PATH", db)
+
+    r2472 = lap_so.tra_dieu_van(2472, prefer_tujie=True)
+    r1483 = lap_so.tra_dieu_van(1483, prefer_tujie=True)
+    assert r2472 and "người mất định ở tháng tám" not in r2472["vi"].lower()
+    assert r2472 and "không coi là điều cố định" in r2472["vi"].lower()
+    assert r1483 and "tam huynh đệ" not in r1483["vi"].lower()
+    assert r1483 and "ba người" in r1483["vi"].lower()
 
 
 def test_clean_display_zh_strips_ocr_noise_without_breaking_clean_text() -> None:
+    import time
+
     assert clean_display_zh("C       快乐又无边，风月春光满目前。") == "快乐又无边，风月春光满目前。"
     assert clean_display_zh("2   子死妻亡实可伤，临门二孝断肝肠。") == "子死妻亡实可伤，临门二孝断肝肠。"
     assert clean_display_zh("电   未出胎而亡父，抱天之恨。") == "未出胎而亡父，抱天之恨。"
@@ -48,3 +87,6 @@ def test_clean_display_zh_strips_ocr_noise_without_breaking_clean_text() -> None
     assert clean_display_zh("再养浩然之气且加克己之功") == "再养浩然之气且加克己之功"
     assert clean_display_zh("奇谋奇策千般遂，于橐万贯金。") == "奇谋奇策千般遂，于橐万贯金。"
     assert clean_display_zh(None) == ""
+    t0 = time.perf_counter()
+    assert clean_display_zh("句。" + " " * 40000 + "xy") == "句。"
+    assert (time.perf_counter() - t0) < 0.05
