@@ -756,3 +756,30 @@ Giữ nguyên các mục `1–4` của mốc `100` PR ở trên để tương th
 ### 29.2. Bất biến dữ liệu & lưu ý kiểm chứng sống
 - **Bất biến:** **`63/63`** Định Lý Gốc (`14` nhãn, `min=3`, `62` mục không dấu ngoặc + `tu_hoa_tong_khong` chỉ giữ `(tổng bù trừ = 0)`); **`31/31`** Hình Tượng Hiện Đại (`14` + `13` + `4`); `goc_khi.json` giữ trung thực **`76`** mục chưa dẫn (`chua_ro=15, nguoc=31, so_dem=19, di_kem=11`); **`GIU = {}`**.
 - **Lưu ý xác thực sống `kinhdich.online`:** `/api/health` trả `200`, frontend mới `assets/index-KxYuMSHr.js` đã lên; `POST /api/tu-vi/duyen` đang tạm chạm trần `tuvi_cast` `120` lần/`3600s` (HTTP `429`), cần kiểm tra lại sau khi cửa sổ reset để xác nhận `1990-05-15` trả `tuoi_mu: 37, tu_nam: 2026`.
+
+## 30. Mốc `400` PR, Sạch `.exception()` Toàn `engine/tu_vi/` & Xác Thực Sống `#1830`/`#1849`
+
+> **Quy ước kiểm đếm:** `388` (Mục 29) `+ 12` PR chuỗi `yi-tu-vi` đã gộp (`#1854, #1855, #1856, #1857, #1858, #1864, #1865, #1866, #1867, #1868, #1873, #1874`) `= 400` PR đã gộp; **`85`** chuyên khảo (`01..85`); **`47`** ấn phẩm PDF A4 mới (`831` trang, **`17.852.458 B`** — kế thừa từ Mục 14–29). Trên `origin/main @ f8b76e336`, Docker nhúng tường minh **`285` PDF công cộng** (`_extract_embedded_pdf_copies`, giữ nguyên **`35` layer Stage 2**).
+
+### 30.1. Danh sách `+12` PR mới đã gộp (`#1854..#1874`)
+
+| PR | Commit gộp (`main`) | Nội dung chính |
+| ---: | --- | --- |
+| `#1854` | `76f2b9742` | Xóa biến lỗi thô ở `hermes_council_enqueue` (`api/main.py:4108`) sang `type(e).__name__` (Đợt 394). |
+| `#1855` | `2eecdc634` | Cập nhật Tổng Mục Lục Mục 29 (mốc `388` PR, `281` PDF Docker) & khóa `test_dot393_index_388.py` (Đợt 393). |
+| `#1856` | `c4ef47697` | Xóa `6` lời gọi `logger.exception` ở `api/admin.py`, `api/hoang_cuc.py`, `api/thiet_ban.py`, `api/wiki_strata12.py` và sửa `tests/test_dot99_thiet_ban_error_hide.py` (Đợt 395). |
+| `#1857` | `ba69fe550` | Che mảng `detail` Pydantic thô thay vì `JSON.stringify` trên `TuVi3LayerPanel.vue` (Đợt 397). |
+| `#1858` | `f5163f46e` | Xóa `str(e)` còn sót ở `engine/tinh_duyen/batu_process.py`, `engine/atomization/` và `engine/tinh_hoa/soan.py` (Đợt 396). |
+| `#1864` | `258cc7a65` | Xóa `2` lời gọi `_log.exception` ở `api/topup.py:276,308` và `exc_info=True` ở `api/buoc_di.py:48`, kèm AST gate chặt. |
+| `#1865` | `30faa36d8` | Xóa biến lỗi thô `{e}` & `person_id!r` khỏi `4` cảnh báo `logger.warning` ở `api/auth.py:478,600,1079,1085`. |
+| `#1866` | `99383db14` | Bỏ địa chỉ email `to`, `resp.text[:300]` và biến lỗi thô khỏi nhật ký `engine/email/resend_client.py:77,88,92`. |
+| `#1867` | `b35b066f1` | Xóa biến lỗi thô & đường dẫn khỏi `4` cảnh báo `api/admin.py:430,622,769,803` và sửa `tests/test_dot92_download_nosniff.py` xanh `3/3`. |
+| `#1868` | `a681cf289` | Cắt `.trim()` thông báo lỗi khoảng trắng ở `TuVi3LayerPanel.vue` và bo góc nhãn `HolisticTuViPanel.vue` (`border-radius: 10px`, `line-height: 1.35`). |
+| `#1873` | `2454f9579` | Xóa biến lỗi thô, `tu_hoa_phai` thô & `.exception()` ở `6` nhật ký khách hàng trên `api/main.py` (`4064,4075,4197,6874,6915,6921`). |
+| `#1874` | `f8b76e336` | Xóa điểm `.exception()` cuối cùng trong toàn bộ `engine/tu_vi/` tại `engine/tu_vi/cach_cuc_named.py:301` (`0` `.exception`/`exc_info`/`traceback` còn lại). |
+
+### 30.2. Xác thực sống trên `https://kinhdich.online` (`2027-01-01`) & bất biến
+- **`POST /api/tu-vi/duyen` (`#1830` sống):** `birth="1990-05-15T10:00"` (`Asia/Ho_Chi_Minh`) trả `tuoi_mu: 37` (đã hết lệch `+1` tuổi); `birth="1990-01-15T10:00"` (trước Tết Canh Ngọ) trả `tuoi_mu: 38`.
+- **Frontend live `assets/index-BJxeRvCC.js` / `TuVi3LayerPanel-F-HNslVc.js` (`#1849` sống):** đã hiện giải nghĩa `ô Bản mệnh không có sao chính` và `nhịp chững & lọc lại`.
+- **Quét sạch Zero-PII mốc `400` PR:** `engine/tu_vi/` đạt **`0`** `.exception()` / `exc_info` / `stack_info` / `format_exc` / `print_exc`; toàn bộ `api/*.py` ngoài `api/main.py` đạt **`0`** `.exception()` / `exc_info=True`.
+- **Bất biến:** **`63/63`** Định Lý Gốc (`14` nhãn, `min=3`, `62` mục không dấu ngoặc + `tu_hoa_tong_khong` chỉ giữ `(tổng bù trừ = 0)`); **`31/31`** Hình Tượng Hiện Đại (`14` + `13` + `4`); `goc_khi.json` giữ trung thực **`76`** mục chưa dẫn (`chua_ro=15, nguoc=31, so_dem=19, di_kem=11`); **`GIU = {}`**.
