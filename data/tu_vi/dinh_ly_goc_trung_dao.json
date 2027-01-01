@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0.0",
+  "quyet_dinh": "decisions/0052",
+  "mo_ta": "Lô 6 Định Lý Gốc Trung Đạo theo Khuôn 5 Tầng (Bảo toàn -> Phổ Thanh–Trọc -> Tiến trình tâm Ngũ Uẩn -> Đồng khí chiêu Duyên -> Khe tỉnh thức Thọ -> Hành). Mọi mục trình bày bằng tiếng Việt đời thường cho Tầng 2 ('Vì sao?'), không phán định mệnh.",
+  "khuon_5_tang": [
+    "bao_toan",
+    "pho_thanh_troc",
+    "tien_trinh_ngu_uan",
+    "dong_khi_chieu_duyen",
+    "khe_tinh_thuc"
+  ],
+  "dinh_ly": [
+    {
+      "id": "khoi_viet_ky",
+      "ten": "Nâng đỡ và điểm nghẽn đi cùng nhau (Khôi–Việt & Kỵ)",
+      "tom_tat_doi_thuong": "Chỗ bạn dễ gặp người mở cửa giúp mình thường cũng đi sát với chỗ bạn nhạy cảm và dễ tự vướng lòng nhất.",
+      "bao_toan": "Cơ hội nâng đỡ không đến miễn phí; mỗi cửa mở ra đều kéo theo một phần trách nhiệm hoặc áp lực tinh thần tương xứng để giữ cân bằng.",
+      "pho_thanh_troc": "Khi tâm sáng và rõ mục tiêu (thanh), lời góp ý hay sự giúp đỡ biến thành bệ phóng. Khi tâm gấp gáp và sợ mất thể diện (trọc), chính lời góp ý đó lại bị nghe thành sự soi mói.",
+      "tien_trinh_ngu_uan": "Tiếp xúc sự giúp đỡ → nảy cảm giác biết ơn hoặc ngại ngùng (Thọ) → tự vẽ thêm kỳ vọng phải đền đáp hoàn hảo (Tưởng) → gồng mình quá sức (Hành).",
+      "dong_khi_chieu_duyen": "Người biết cảm ơn rõ ràng và giữ ranh giới thẳng thắn thường gặp người hỗ trợ lành mạnh, ít vướng nợ ân tình mập mờ.",
+      "khe_tinh_thuc": "Trước khi nhận lời nhờ hay lời giúp lớn, dừng một nhịp thở và tự hỏi: điều này giúp hai bên cùng rõ hơn hay tạo thêm gánh nặng im lặng?"
+    },
+    {
+      "id": "loc_kinh_da",
+      "ten": "Đà thuận luôn đi kèm ma sát trước và sau (Lộc–Kình–Đà)",
+      "tom_tat_doi_thuong": "Lúc có nguồn lực hay cơ hội dễ dàng, bên cạnh đó luôn có một bên thúc đẩy nóng vội và một bên trì kéo dây dưa.",
+      "bao_toan": "Nơi nào có sức hút lợi ích thì nơi đó đồng thời sinh ra cạnh tranh thẳng mặt (đẩy nhanh) và cản trở âm ỉ (kéo chậm) — tổng lực đòi hỏi người giữ tay lái tỉnh táo.",
+      "pho_thanh_troc": "Dùng sự quyết đoán để chốt việc cần làm và sự chậm rãi để soát kỹ rủi ro (thanh). Để nóng nảy lấn át gây va chạm hoặc chần chừ lấn át làm lỡ nhịp (trọc).",
+      "tien_trinh_ngu_uan": "Thấy cơ hội lợi ích → nảy ham muốn nắm ngay hoặc lo mất (Thọ) → thổi phồng nỗi sợ thua thiệt (Tưởng) → lao đi vội hoặc do dự quá lâu (Hành).",
+      "dong_khi_chieu_duyen": "Biết giữ nhịp đều, minh bạch phần hơn phần thiệt thường hút cộng sự bền bỉ thay vì những mối hợp tác chớp nhoáng rồi đứt.",
+      "khe_tinh_thuc": "Mỗi khi thấy một cơ hội quá hấp dẫn hoặc bỗng bực vì chậm tiến độ, đếm chậm ba hơi thở rồi kiểm tra lại kế hoạch dự phòng."
+    },
+    {
+      "id": "tu_hoa_tong_khong",
+      "ten": "Bốn chiều biến chuyển luôn tự bù trừ (Tứ Hóa tổng = 0)",
+      "tom_tat_doi_thuong": "Được thêm ở một mảng đời sống thì cùng lúc cần trả giá bằng thời gian, kỷ luật hoặc sự nhường nhịn ở một mảng khác.",
+      "bao_toan": "Không có giai đoạn nào toàn mở rộng không tiêu hao: mở ra (đón cơ hội), cầm lái (quyền quyết), làm sáng (hiểu biết) và thu gom (điểm nghẽn) luôn tồn tại song hành để tổng hệ cân bằng.",
+      "pho_thanh_troc": "Dùng cơ hội để tích lũy năng lực thật và dùng điểm nghẽn để nhìn lại thói quen (thanh). Mải mê hưởng phần nổi mà đổ lỗi cho hoàn cảnh khi phần chìm đòi trả giá (trọc).",
+      "tien_trinh_ngu_uan": "Gặp biến động mới → thấy hứng thú hoặc nặng nề (Thọ) → gán nhãn 'vận may' hay 'vận xui' cố định (Tưởng) → buông lơi hoặc thu mình đóng cửa (Hành).",
+      "dong_khi_chieu_duyen": "Khi chấp nhận được–mất đi cùng nhau, cách bạn đối xử với người xung quanh bớt cực đoan và dễ tạo niềm tin dài hạn.",
+      "khe_tinh_thuc": "Khi vừa có tin vui lớn, tự hỏi nhẹ một câu: mình đang rút sức hoặc thời gian từ mảng nào để nuôi niềm vui này?"
+    },
+    {
+      "id": "tuan_triet",
+      "ten": "Khoảng chững để đổi hướng và lọc lại (Tuần–Triệt)",
+      "tom_tat_doi_thuong": "Những chỗ bị chững lại, phải làm lại từ đầu thường không phải ngõ cụt mà là khoảng dừng để bớt đi quá đà.",
+      "bao_toan": "Khi một dòng năng lượng bị chặn hoặc chậm lại, phần cường độ thừa được giảm xuống — mặt hanh thông chững lại nhưng mặt va đập gay gắt cũng dịu đi tương ứng.",
+      "pho_thanh_troc": "Dùng lúc chậm để rà lại nền móng, sửa cách làm và bỏ bớt mục tiêu ảo (thanh). Cố húc mạnh khi đường chưa thông làm cạn sức và sinh cay cú (trọc).",
+      "tien_trinh_ngu_uan": "Gặp cản trở ngoài kế hoạch → thấy hụt hẫng hoặc bực bội (Thọ) → kết luận 'mình kém' hay 'đường hỏng hẳn' (Tưởng) → bỏ cuộc sớm hoặc cố chấp ép buộc (Hành).",
+      "dong_khi_chieu_duyen": "Người biết đi chậm đúng lúc thường sàng lọc được những mối quan hệ và công việc chỉ tồn tại lúc thuận gió.",
+      "khe_tinh_thuc": "Khi gặp việc bị dừng lại giữa chừng, tạm hoãn quyết định lớn 1 ngày và tự hỏi: khoảng dừng này đang ngăn mình khỏi sai lầm nào?"
+    },
+    {
+      "id": "tu_phu_sat_pha",
+      "ten": "Trục giữ nền luôn đối mặt trục phá lối cũ (Tử–Phủ ⟷ Sát–Phá)",
+      "tom_tat_doi_thuong": "Ai thiên về giữ ổn định, bài bản luôn phải làm việc với sự đổi mới mạnh từ bên ngoài; người thích bứt phá cũng cần điểm neo vững để khỏi tán sức.",
+      "bao_toan": "Giữ gìn và đổi mới là hai cực không tách rời: vòng bảo toàn (đứng đầu, cất giữ, giữ lời) luôn đối xứng với vòng xoay chuyển (mở đường, đổi cũ, trải nghiệm mới).",
+      "pho_thanh_troc": "Đổi mới có nền móng giữ vững (thanh). Giữ cứng tới mức ì ạch hoặc phá bỏ vội vã khi chưa có chỗ tựa thay thế (trọc).",
+      "tien_trinh_ngu_uan": "Thấy người khác đi kiểu ngược mình → nảy khó chịu hoặc chê bai (Thọ) → đóng khung 'họ sai, mình đúng' (Tưởng) → kéo căng tranh cãi không cần thiết (Hành).",
+      "dong_khi_chieu_duyen": "Người giữ nền thường hút người bứt phá tới bổ khuyết (và ngược lại) — học cách tôn trọng nhịp ngược nhau giúp cả hai đi xa.",
+      "khe_tinh_thuc": "Trước khi gạt bỏ ý kiến trái nhịp, dừng một hơi và hỏi: mình đang cần họ giữ phần ổn định hay mở phần đổi mới thay mình?"
+    },
+    {
+      "id": "thuy_hoa_ky_te",
+      "ten": "Nhiệt huyết và tỉnh táo cần đặt đúng vị trí (Thủy–Hỏa Ký Tế)",
+      "tom_tat_doi_thuong": "Mọi việc bền lâu khi lòng hăng hái nâng lên vừa đủ và cái đầu mát giữ ở trên để điều tiết.",
+      "bao_toan": "Nóng (tốc độ, cảm xúc, thúc đẩy) và nguội (quan sát, giới hạn, nghỉ ngơi) luôn cần cân nhau; lệch hẳn về bên nào cũng làm đứt nhịp sinh hoạt.",
+      "pho_thanh_troc": "Cảm xúc ấm làm động lực, lý trí tỉnh giữ hướng đi (thanh). Bốc đồng không phanh hoặc nguội lạnh quá mức mất hẳn sức sống (trọc).",
+      "tien_trinh_ngu_uan": "Thấy việc dâng cảm xúc mạnh → tim nhanh, muốn nói/làm ngay (Thọ) → tưởng phải xong ngay mới yên (Tưởng) → nói quá lời hoặc vắt kiệt sức (Hành).",
+      "dong_khi_chieu_duyen": "Giữ nhịp ấm áp nhưng có chừng mực giúp người thân và đồng nghiệp thấy an toàn khi ở gần lâu dài.",
+      "khe_tinh_thuc": "Khi thấy cả người nóng lên vì tức hay vì quá hưng phấn, uống một ngụm nước mát và đợi năm phút trước khi chốt lời."
+    }
+  ]
+}
