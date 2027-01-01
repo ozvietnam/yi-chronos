@@ -24,7 +24,7 @@ import re
 from datetime import datetime, timedelta, timezone
 
 _GMT7 = timezone(timedelta(hours=7))
-_ISO_Z_RE = re.compile(r"^\d{4}-\d{2}-\d{2}[Tt ]\d{2}:\d{2}(?::\d{2}(?:[.,]\d+)?)?[Zz]$")
+_ISO_Z_RE = re.compile(r"\A\d{4}-\d{2}-\d{2}[Tt ]\d{2}:\d{2}(?::\d{2}(?:[.,]\d+)?)?[Zz]\Z")
 MIEN = ("bac", "nam")  # ranh là vĩ tuyến 17: từ Vĩnh Linh trở ra là "bac"
 
 _D = datetime
@@ -181,7 +181,7 @@ def _doc(chuoi) -> datetime | None:
     if not isinstance(chuoi, str) or len(chuoi.strip()) <= 10:
         return None
     s = chuoi.strip()
-    if _ISO_Z_RE.fullmatch(s):
+    if _ISO_Z_RE.match(s):
         s = s[:-1] + "+00:00"
     try:
         return datetime.fromisoformat(s)
