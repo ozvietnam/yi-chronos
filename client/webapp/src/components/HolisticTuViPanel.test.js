@@ -144,7 +144,7 @@ describe('HolisticTuViPanel (Đợt 343)', () => {
       }), { status: 200 })
     }))
 
-    const { el } = dung({ birthDatetimeLocal: '1990-08-14T10:50', gender: 'nam' })
+    const { el, state } = dung({ birthDatetimeLocal: '1990-08-14T10:50', gender: 'nam' })
     const drawer = el.querySelector('.htv-drawer')
     drawer.open = true
     await vi.waitFor(() => expect(el.textContent).toContain('Thanh 62%'))
@@ -153,10 +153,35 @@ describe('HolisticTuViPanel (Đợt 343)', () => {
 
     const sel = el.querySelector('#htv-province')
     expect(sel).not.toBeNull()
-    sel.value = 'Phú Yên'
+    sel.value = 'Hồ Chí Minh'
     sel.dispatchEvent(new Event('change'))
     await vi.waitFor(() => expect(calls.length).toBe(2))
-    expect(calls[1].birth_province).toBe('Phú Yên')
-    await vi.waitFor(() => expect(el.textContent).toContain('Đã hiệu chỉnh theo Phú Yên'))
+    expect(calls[1].birth_province).toBe('Hồ Chí Minh')
+    await vi.waitFor(() => expect(el.textContent).toContain('Đã hiệu chỉnh theo Hồ Chí Minh'))
+
+    // Đổi người xem phải reset selectedProvince về ''
+    state.birthDatetimeLocal = '1995-03-01T08:00'
+    await nextTick()
+    expect(sel.value).toBe('')
+  })
+
+  it('khi 2 trục bằng điểm thì hinhTuongChinh ưu tiên khóa chữ cái giống backend', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({
+      ...MAU,
+      tier1_plain_vi: {
+        headline: 'Hòa điểm',
+        temperament_axes: [
+          { key: 'tu_chu', label_vi: 'Tự chủ', share_pct: 30 },
+          { key: 'hanh_dong', label_vi: 'Hành động', share_pct: 30 },
+          { key: 'ket_noi', label_vi: 'Kết nối', share_pct: 40 - 20 },
+          { key: 'muu_luoc', label_vi: 'Mưu lược', share_pct: 10 },
+          { key: 'thuc_te', label_vi: 'Thực tế', share_pct: 10 },
+        ],
+      },
+    }), { status: 200 })))
+    const { el } = dung({ birthDatetimeLocal: '1990-05-15T10:30', gender: 'nam' })
+    el.querySelector('.htv-drawer').open = true
+    await vi.waitFor(() => expect(el.querySelector('.htv-metaphor')).not.toBeNull())
+    expect(el.querySelector('.htv-metaphor')?.textContent).toContain('Dòng suối mở lối nhanh qua khe đá mới')
   })
 })

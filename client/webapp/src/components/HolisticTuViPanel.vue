@@ -14,10 +14,11 @@ const props = defineProps({
 
 const TINH_THANH_OPTIONS = [
   'Điện Biên', 'Lào Cai', 'Sơn La', 'Cà Mau', 'Cần Thơ',
-  'Hà Nội', 'Thanh Hóa', 'Nghệ An', 'Hải Phòng', 'TP. Hồ Chí Minh',
+  'Hà Nội', 'Thanh Hóa', 'Nghệ An', 'Hải Phòng',
+  { label: 'TP. Hồ Chí Minh', value: 'Hồ Chí Minh' },
   'Bình Dương', 'Đồng Nai', 'Thừa Thiên Huế', 'Lâm Đồng',
   'Đắk Lắk', 'Đà Nẵng', 'Quảng Ngãi', 'Khánh Hòa', 'Bình Định', 'Phú Yên',
-]
+].map((item) => (typeof item === 'string' ? { label: item, value: item } : item))
 
 const HINH_TUONG_TRUC_2027 = {
   tu_chu: {
@@ -101,7 +102,7 @@ const axes = computed(() => {
 
 const hinhTuongChinh = computed(() => {
   if (!axes.value.length) return null
-  const top = [...axes.value].sort((a, b) => b.share_pct - a.share_pct)[0]
+  const top = [...axes.value].sort((a, b) => (b.share_pct - a.share_pct) || a.key.localeCompare(b.key))[0]
   const key = top?.key
   if (!key || !Object.hasOwn(HINH_TUONG_TRUC_2027, key)) return null
   return { axisLabel: top.label_vi, sharePct: top.share_pct, ...HINH_TUONG_TRUC_2027[key] }
@@ -216,8 +217,8 @@ async function doiTinh() {
       <div class="htv-prov-row">
         <label class="htv-prov-label" for="htv-province">Tỉnh/thành nơi sinh (hiệu chỉnh Giờ Mặt Trời thật):</label>
         <select id="htv-province" v-model="selectedProvince" class="htv-prov-select" :disabled="dangTai" @change="doiTinh">
-          <option value="">Mặc định (giờ dân sự · minh họa 105,85°E)</option>
-          <option v-for="tinh in TINH_THANH_OPTIONS" :key="tinh" :value="tinh">{{ tinh }}</option>
+          <option value="">Mặc định (lập lá giờ dân sự · hiển thị 105,85°E Hà Nội)</option>
+          <option v-for="tinh in TINH_THANH_OPTIONS" :key="tinh.value" :value="tinh.value">{{ tinh.label }}</option>
         </select>
       </div>
       <p v-if="dangTai" class="htv-note">Đang đối chiếu cả Tam phương Tứ chính và giờ Mặt Trời thật…</p>
