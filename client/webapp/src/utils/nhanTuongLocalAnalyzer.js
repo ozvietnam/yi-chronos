@@ -481,9 +481,9 @@ export function buildThreeLayer2027Report(input = {}) {
   } else if (activeFp === "loop") {
     tamReflect = "Với nét vân móc (chỉ là ẩn dụ tự soi), linh hoạt theo bối cảnh nên nhớ giữ 1 ranh giới ưu tiên rõ.";
   } else if (activePalmShape === "philosophic" || activePalmShape === "square") {
-    tamReflect = "Thói quen cân nhắc kỹ rất quý — đừng ngại chốt sớm 1 bước nhỏ để hành động đi cùng suy xét.";
+    tamReflect = "Với dáng tay cân nhắc (chỉ là gợi ý tự soi), nhớ chốt sớm 1 bước nhỏ song song suy xét.";
   } else if (activePalmShape === "conic" || activePalmShape === "psychic") {
-    tamReflect = "Độ nhạy cảm tinh tế cần neo vào lịch ngủ nghỉ và 1 việc cụ thể mỗi sáng.";
+    tamReflect = "Với nét nhạy cảm (chỉ là gợi ý tự soi), nên neo vào lịch ngủ nghỉ và 1 việc rõ mỗi sáng.";
   }
 
   const tamDetail = [

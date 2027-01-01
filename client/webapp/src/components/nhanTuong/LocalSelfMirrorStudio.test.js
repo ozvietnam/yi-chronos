@@ -356,4 +356,42 @@ describe("LocalSelfMirrorStudio (100% cục bộ · 0 byte tải lên)", () => {
     await nextTick();
     expect(tabs[2].querySelector(".lsm-tab-dot")).toBeTruthy();
   });
+
+  it("hỗ trợ 3 kịch bản thử nhanh 1 chạm (0 fetch) và điều hướng bàn phím trên 4 tab", async () => {
+    const fetchSpy = vi.spyOn(globalThis, "fetch");
+    host = document.createElement("div");
+    document.body.appendChild(host);
+    app = createApp(LocalSelfMirrorStudio);
+    app.mount(host);
+    await nextTick();
+
+    const quickBtns = host.querySelectorAll("button.lsm-quick-btn");
+    expect(quickBtns).toHaveLength(3);
+    quickBtns[2].click();
+    await nextTick();
+    expect(quickBtns[2].classList.contains("is-selected")).toBe(true);
+    expect(host.querySelector(".lsm-report")?.textContent).toContain("vân xoáy");
+    expect(host.querySelector(".lsm-print-only")?.textContent).toContain("Ngày xuất:");
+
+    const tabList = host.querySelector('[role="tablist"]');
+    const tabs = host.querySelectorAll('button[role="tab"]');
+    expect(tabs[0].getAttribute("aria-selected")).toBe("true");
+    tabList.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }));
+    await nextTick();
+    expect(tabs[1].getAttribute("aria-selected")).toBe("true");
+    expect(tabs[1].getAttribute("tabindex")).toBe("0");
+    expect(tabs[0].getAttribute("tabindex")).toBe("-1");
+    tabList.dispatchEvent(new KeyboardEvent("keydown", { key: "End", bubbles: true }));
+    await nextTick();
+    expect(tabs[3].getAttribute("aria-selected")).toBe("true");
+
+    const resetBtn = Array.from(host.querySelectorAll("button.lsm-btn-ghost")).find((b) =>
+      b.textContent.includes("Xóa sạch phiên"),
+    );
+    resetBtn.click();
+    await nextTick();
+    expect(quickBtns[2].classList.contains("is-selected")).toBe(false);
+    expect(host.querySelector(".lsm-report")).toBeNull();
+    expect(fetchSpy).not.toHaveBeenCalled();
+  });
 });

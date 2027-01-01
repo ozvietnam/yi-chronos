@@ -631,6 +631,81 @@ const doneHabitCount = computed(() => {
   return doneHabits.value.filter((i) => i >= 0 && i < total).length;
 });
 
+const STATION_ORDER = ["face", "palm", "fp", "voice"];
+const QUICK_DEMOS = [
+  {
+    id: "fresh",
+    label: "Ngủ đủ, tinh thần sáng",
+    sleepHours: 7.5,
+    stressLevel: 2,
+    postureSteady: true,
+    voiceTone: "am_vung",
+    manualPalmShape: "square",
+    manualFpPattern: "arch",
+  },
+  {
+    id: "tired",
+    label: "Thiếu ngủ & căng nhẹ",
+    sleepHours: 5.5,
+    stressLevel: 4,
+    postureSteady: false,
+    voiceTone: "khe_met",
+    manualPalmShape: "conic",
+    manualFpPattern: "loop",
+  },
+  {
+    id: "rushed",
+    label: "Giọng nhanh, vai gồng",
+    sleepHours: 6.5,
+    stressLevel: 3,
+    postureSteady: false,
+    voiceTone: "nhanh_cang",
+    manualPalmShape: "philosophic",
+    manualFpPattern: "whorl",
+  },
+];
+const activeQuickDemo = ref("");
+const tabListRef = ref(null);
+
+function applyQuickDemo(demo) {
+  cancelLocalVoiceMeter();
+  voiceMetrics.value = null;
+  voiceNotice.value = "";
+  voiceError.value = "";
+  sleepHours.value = demo.sleepHours;
+  stressLevel.value = demo.stressLevel;
+  postureSteady.value = demo.postureSteady;
+  voiceTone.value = demo.voiceTone;
+  manualPalmShape.value = demo.manualPalmShape;
+  manualFpPattern.value = demo.manualFpPattern;
+  activeQuickDemo.value = demo.id;
+  generateLocalReport();
+}
+
+function onTabListKeydown(event) {
+  const curIdx = STATION_ORDER.indexOf(activeStation.value);
+  if (curIdx < 0) return;
+  let nextIdx = -1;
+  if (event.key === "ArrowRight") nextIdx = (curIdx + 1) % STATION_ORDER.length;
+  else if (event.key === "ArrowLeft") nextIdx = (curIdx - 1 + STATION_ORDER.length) % STATION_ORDER.length;
+  else if (event.key === "Home") nextIdx = 0;
+  else if (event.key === "End") nextIdx = STATION_ORDER.length - 1;
+  else return;
+  event.preventDefault();
+  activeStation.value = STATION_ORDER[nextIdx];
+  nextTick(() => {
+    const btns = tabListRef.value?.querySelectorAll('button[role="tab"]');
+    btns?.[nextIdx]?.focus?.();
+  });
+}
+
+const printedDateLabel = computed(() => {
+  const raw = report.value?.generatedAt;
+  const d = raw ? new Date(raw) : new Date();
+  if (Number.isNaN(d.getTime())) return "";
+  return d.toLocaleDateString("vi-VN");
+});
+
 function printLocalCard() {
   if (typeof window !== "undefined" && typeof window.print === "function") {
     window.print();
@@ -641,6 +716,7 @@ function resetEverything() {
   cancelLocalVoiceMeter();
   clearAllLocalBuffers();
   clearLocalMirrorSummary();
+  activeQuickDemo.value = "";
   voiceMetrics.value = null;
   voiceNotice.value = "";
   voiceError.value = "";
@@ -675,17 +751,28 @@ onBeforeUnmount(() => {
       <span class="lsm-badge">Chạy 100% tại máy</span>
     </header>
 
-    <div class="lsm-tabs" role="tablist" aria-label="Chọn khu vực tự soi">
-      <button type="button" role="tab" :aria-selected="activeStation === 'face'" :aria-label="stationReady.face ? '1. Tướng Mặt (đã thiết lập)' : '1. Tướng Mặt'" :class="['lsm-tab', { 'is-active': activeStation === 'face' }]" @click="activeStation = 'face'">
+    <div class="lsm-quick-row lsm-no-print" role="group" aria-label="Thử nhanh không cần ảnh">
+      <span class="lsm-mini-note">Chưa có ảnh? Thử nhanh 1 chạm:</span>
+      <button
+        v-for="demo in QUICK_DEMOS"
+        :key="demo.id"
+        type="button"
+        :class="['lsm-chip', 'lsm-quick-btn', { 'is-selected': activeQuickDemo === demo.id }]"
+        @click="applyQuickDemo(demo)"
+      >{{ demo.label }}</button>
+    </div>
+
+    <div ref="tabListRef" class="lsm-tabs" role="tablist" aria-label="Chọn khu vực tự soi" @keydown="onTabListKeydown">
+      <button type="button" role="tab" :tabindex="activeStation === 'face' ? 0 : -1" :aria-selected="activeStation === 'face'" :aria-label="stationReady.face ? '1. Tướng Mặt (đã thiết lập)' : '1. Tướng Mặt'" :class="['lsm-tab', { 'is-active': activeStation === 'face' }]" @click="activeStation = 'face'">
         1. Tướng Mặt<span v-if="stationReady.face" class="lsm-tab-dot" aria-hidden="true"></span>
       </button>
-      <button type="button" role="tab" :aria-selected="activeStation === 'palm'" :aria-label="stationReady.palm ? '2. Chỉ Tay (đã thiết lập)' : '2. Chỉ Tay'" :class="['lsm-tab', { 'is-active': activeStation === 'palm' }]" @click="activeStation = 'palm'">
+      <button type="button" role="tab" :tabindex="activeStation === 'palm' ? 0 : -1" :aria-selected="activeStation === 'palm'" :aria-label="stationReady.palm ? '2. Chỉ Tay (đã thiết lập)' : '2. Chỉ Tay'" :class="['lsm-tab', { 'is-active': activeStation === 'palm' }]" @click="activeStation = 'palm'">
         2. Chỉ Tay<span v-if="stationReady.palm" class="lsm-tab-dot" aria-hidden="true"></span>
       </button>
-      <button type="button" role="tab" :aria-selected="activeStation === 'fp'" :aria-label="stationReady.fp ? '3. Vân Tay (đã thiết lập)' : '3. Vân Tay'" :class="['lsm-tab', { 'is-active': activeStation === 'fp' }]" @click="activeStation = 'fp'">
+      <button type="button" role="tab" :tabindex="activeStation === 'fp' ? 0 : -1" :aria-selected="activeStation === 'fp'" :aria-label="stationReady.fp ? '3. Vân Tay (đã thiết lập)' : '3. Vân Tay'" :class="['lsm-tab', { 'is-active': activeStation === 'fp' }]" @click="activeStation = 'fp'">
         3. Vân Tay<span v-if="stationReady.fp" class="lsm-tab-dot" aria-hidden="true"></span>
       </button>
-      <button type="button" role="tab" :aria-selected="activeStation === 'voice'" :aria-label="stationReady.voice ? '4. Thanh Âm (đã thiết lập)' : '4. Thanh Âm'" :class="['lsm-tab', { 'is-active': activeStation === 'voice' }]" @click="activeStation = 'voice'">
+      <button type="button" role="tab" :tabindex="activeStation === 'voice' ? 0 : -1" :aria-selected="activeStation === 'voice'" :aria-label="stationReady.voice ? '4. Thanh Âm (đã thiết lập)' : '4. Thanh Âm'" :class="['lsm-tab', { 'is-active': activeStation === 'voice' }]" @click="activeStation = 'voice'">
         4. Thanh Âm<span v-if="stationReady.voice" class="lsm-tab-dot" aria-hidden="true"></span>
       </button>
     </div>
@@ -1041,6 +1128,9 @@ onBeforeUnmount(() => {
         <span v-if="copyNotice" class="lsm-ok" role="status">{{ copyNotice }}</span>
         <span v-if="sentToHoiTu" class="lsm-ok">Đã chuyển bản tóm tắt phi định danh sang Trang Hội Tụ (chỉ trong tab này).</span>
       </div>
+      <p class="lsm-print-only">
+        Bản tự soi cá nhân (không gửi ảnh lên máy chủ)<template v-if="printedDateLabel"> · Ngày xuất: {{ printedDateLabel }}</template>.
+      </p>
     </article>
   </section>
 </template>
@@ -1246,11 +1336,14 @@ onBeforeUnmount(() => {
 .lsm-habit-item { align-items: flex-start; line-height: 1.45; font-size: 0.86rem; }
 .lsm-habit-item input[type="checkbox"] { margin-top: 2px; }
 .lsm-habit-item.is-done span { color: var(--read-text-soft, #bfa98b); text-decoration: line-through; }
+.lsm-quick-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 10px; }
+.lsm-print-only { display: none; }
 @media (max-width: 680px) {
   .lsm-stage-grid { grid-template-columns: 1fr; }
   .lsm-stage-box { max-width: 300px; margin: 0 auto; }
 }
 @media print {
+  .lsm-quick-row,
   .lsm-tabs,
   .lsm-station,
   .lsm-camera-box,
@@ -1286,6 +1379,12 @@ onBeforeUnmount(() => {
     background: #fff !important;
   }
   .lsm-habit-item.is-done span {
+    color: #5c5347 !important;
+  }
+  .lsm-print-only {
+    display: block !important;
+    margin: 4px 0 0 !important;
+    font-size: 0.78rem !important;
     color: #5c5347 !important;
   }
 }
