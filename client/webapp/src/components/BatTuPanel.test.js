@@ -1524,8 +1524,68 @@ describe("BatTuPanel: năm mục đời sống", () => {
       expect(lnBtn).not.toBeNull();
       lnBtn.click();
       await cho();
+      expect(h.querySelector(".ln-vs-dv")).not.toBeNull();
       expect(h.querySelector('[data-test="battu-tuevan-plain"]')).toBeNull();
       expect(h.querySelector('[data-test="battu-tinhlam-plain"]')).toBeNull();
+    } finally {
+      a.unmount();
+      h.remove();
+      globalThis.fetch = prevFetch;
+    }
+  });
+
+  it("hiện Cặp Hình Tượng Kép Lục Thân & Bốn cung trung lập giới khi API có plain_dual", async () => {
+    const prevFetch = globalThis.fetch;
+    vi.stubGlobal("fetch", vi.fn(async (url) => {
+      const duong = Object.keys(DUONG).find((d) => String(url).endsWith(d));
+      const base = duong ? DUONG[duong]() : {};
+      if (String(url).endsWith("/api/bat-tu/luc-than")) {
+        const cloned = JSON.parse(JSON.stringify(base));
+        cloned.luc_than.pillar_overview[0].plain_dual = {
+          plain_label: "Gốc rễ & nền văn hóa đầu đời",
+          tuong_doi_song_hien_dai: "Môi trường gia đình mở rộng và thói quen gốc",
+        };
+        cloned.luc_than.relations[0].plain_dual = {
+          classical_name: "Cha",
+          plain_label: "Điểm tựa định hướng & nguồn lực",
+          tuong_thien_nhien: "Dãy núi xa chắn gió",
+          tuong_doi_song_hien_dai: "Người dẫn đường thực tế",
+          dieu_tiet: "Tự chọn nhịp đi riêng.",
+        };
+        return {
+          ok: true,
+          status: 200,
+          headers: new Headers({ "content-type": "application/json" }),
+          json: async () => cloned,
+          text: async () => JSON.stringify(cloned),
+        };
+      }
+      return {
+        ok: true,
+        status: 200,
+        headers: new Headers({ "content-type": "application/json" }),
+        json: async () => base,
+        text: async () => JSON.stringify(base),
+      };
+    }));
+    const { default: BatTuPanel } = await import("./BatTuPanel.vue");
+    const h = document.createElement("div");
+    document.body.appendChild(h);
+    const a = createApp(BatTuPanel);
+    a.mount(h);
+    try {
+      await cho();
+      const ltBtn = h.querySelector(".lt-trigger-btn");
+      expect(ltBtn).not.toBeNull();
+      ltBtn.click();
+      await cho();
+      const bc = h.querySelector('[data-test="battu-boncung-plain"]');
+      const lt = h.querySelector('[data-test="battu-lucthan-plain"]');
+      expect(bc).not.toBeNull();
+      expect(bc.textContent).toContain("Gốc rễ & nền văn hóa đầu đời");
+      expect(lt).not.toBeNull();
+      expect(lt.textContent).toContain("Điểm tựa định hướng & nguồn lực (Cha)");
+      expect(lt.textContent).toContain("Người dẫn đường thực tế");
     } finally {
       a.unmount();
       h.remove();
