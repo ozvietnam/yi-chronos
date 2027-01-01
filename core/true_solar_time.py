@@ -104,13 +104,22 @@ def equation_of_time_minutes(dt: datetime) -> float:
     return 9.87 * math.sin(2 * b) - 7.53 * math.cos(b) - 1.5 * math.sin(b)
 
 
+_ISO_Z_RE = re.compile(r"^\d{4}-\d{2}-\d{2}[Tt ]\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?[Zz]$")
+
+
+def _norm_iso_z(raw: object) -> str:
+    """Chỉ đổi hậu tố `Z`/`z` sang `+00:00` khi khớp đúng ISO datetime hợp lệ (chặn quirk Python 3.14)."""
+    if not isinstance(raw, str):
+        return ""
+    s = raw.strip()
+    return f"{s[:-1]}+00:00" if _ISO_Z_RE.fullmatch(s) else s
+
+
 def _std_meridian_for_gio(chuan_iso: str, timezone_name: str | None) -> float:
     """Kinh tuyến chuẩn (°E) ứng với `chuan_iso` và `timezone_name` (giữ 105°E cho VN & ADR-0040)."""
     from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
-    iso = str(chuan_iso or "").strip()
-    if iso.endswith(("Z", "z")):
-        iso = iso[:-1] + "+00:00"
+    iso = _norm_iso_z(chuan_iso)
     try:
         dt = datetime.fromisoformat(iso)
     except ValueError:
@@ -158,9 +167,7 @@ def adjust_datetime(
     """
     if longitude is None:
         return birth_datetime_local
-    raw_dt = str(birth_datetime_local or "").strip()
-    if raw_dt.endswith(("Z", "z")):
-        raw_dt = raw_dt[:-1] + "+00:00"
+    raw_dt = _norm_iso_z(birth_datetime_local)
     try:
         dt = datetime.fromisoformat(raw_dt)
     except ValueError:
