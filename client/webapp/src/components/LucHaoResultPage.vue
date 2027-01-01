@@ -1,6 +1,7 @@
 <script setup>
 import { computed, ref, watch } from "vue";
 import { getHexagramInterpretationV2, isAuthError, saveLucHaoCase, submitLucHaoFeedback } from "../lib/api";
+import { layHinhTuongQuai } from "../lib/batQuaiHinhTuong.js";
 
 const props = defineProps({
   result: {
@@ -46,6 +47,19 @@ const quickMaiHoaConclusion = computed(() =>
 const integratedAdviceItems = computed(() => buildIntegratedAdvice(props.result));
 const rulerConfidenceMeta = computed(() => {
   return rulerConfidenceMetaFn(props.result?.ruler_profile?.confidence);
+});
+const envDualCards = computed(() => {
+  const env = props.result?.mai_hoa_environment;
+  if (!env) return [];
+  const upper = layHinhTuongQuai(env.upper_trigram);
+  const lower = layHinhTuongQuai(env.lower_trigram);
+  if (upper && lower && upper.so === lower.so) {
+    return [{ key: "same", role: "Thượng & Hạ cùng quẻ", data: upper }];
+  }
+  const out = [];
+  if (upper) out.push({ key: "upper", role: "Quẻ Thượng", data: upper });
+  if (lower) out.push({ key: "lower", role: "Quẻ Hạ", data: lower });
+  return out;
 });
 
 // Label helpers extracted to ../utils/lucHaoLabels.js (see tests there).
@@ -203,7 +217,7 @@ function downloadMarkdown() {
           Tab 3 - Lời khuyên
         </button>
         <button type="button" :class="{ active: activeInsightTab === 'jingfang' }" @click="activeInsightTab = 'jingfang'" v-if="result.jingfang_scaffold">
-          Tab 4 - 京房 (8 Cung · Nạp Giáp · Phục Thần)
+          Tab 4 - Kinh Phòng (8 Cung · Nạp Giáp · Phục Thần)
         </button>
       </div>
 
@@ -222,6 +236,16 @@ function downloadMarkdown() {
             <span>Quan hệ ngũ hành</span>
             <strong>{{ result.mai_hoa_environment.relation }}</strong>
           </article>
+        </div>
+        <div v-if="envDualCards.length" class="luc-hao-dual-imagery" data-test="luc-hao-dual-imagery">
+          <div v-for="card in envDualCards" :key="card.key" class="luc-hao-dual-card">
+            <p class="luc-hao-dual-kicker">{{ card.role }} · Quẻ {{ card.data.ten }} ({{ card.data.nhan }})</p>
+            <div class="luc-hao-dual-grid">
+              <p><strong>Thiên nhiên:</strong> {{ card.data.thien_nhien }}</p>
+              <p><strong>Đời sống 2027:</strong> {{ card.data.doi_song_2027 }}</p>
+            </div>
+            <p class="luc-hao-dual-lai"><strong>Cách giữ nhịp:</strong> {{ card.data.cam_lai }}</p>
+          </div>
         </div>
       </div>
 
@@ -588,11 +612,11 @@ function downloadMarkdown() {
         <p v-if="feedbackError" class="err-msg" role="alert">{{ feedbackError }}</p>
       </div>
 
-      <!-- Tab 4 — 京房 scaffold (8 Cung · Nạp Giáp · Lục thân theo Cung · Phục thần) -->
+      <!-- Tab 4 — Kinh Phòng scaffold (8 Cung · Nạp Giáp · Lục thân theo Cung · Phục thần) -->
       <div v-if="activeInsightTab === 'jingfang' && result.jingfang_scaffold" class="analysis-block jingfang-block">
-        <h3>京房 — Tầng sâu Kinh Phòng</h3>
+        <h3>Tầng sâu Kinh Phòng</h3>
         <p class="jf-intro">
-          Đây là tầng <b>京房 易</b> — phân loại quẻ theo <b>8 cung</b>, gán <b>Nạp Giáp</b> (Thiên Can + Địa Chi)
+          Đây là tầng <b>Kinh Phòng Dịch</b> — phân loại quẻ theo <b>8 cung</b>, gán <b>Nạp Giáp</b> (Thiên Can + Địa Chi)
           cho từng hào, từ đó tính <b>Lục thân theo cung</b> (TA = nguyên tố cung). <b>Phục thần</b> là các lục thân
           vắng mặt trong quẻ Chánh, tra ngược về <em>thuần quẻ</em> của cung — đây là yếu tố quyết định nhiều
           phán đoán sâu trong Văn Vương dòng Kinh Phòng.
@@ -1198,6 +1222,42 @@ h3 {
 .xiu-pill.spirit   { background: var(--read-cite-bg); color: var(--read-han, #e8c95a); border-color: var(--read-border); }
 .xiu-pill.element  { background: var(--read-vermilion-soft); color: var(--read-han); border-color: color-mix(in srgb, var(--read-vermilion) 36%, transparent); }
 .xiu-pill.animal   { background: var(--read-note-bg); color: var(--read-jade-soft); border-color: color-mix(in srgb, var(--read-jade) 34%, transparent); }
+.luc-hao-dual-imagery {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 10px;
+}
+.luc-hao-dual-card {
+  padding: 11px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--read-border);
+  border-left: 3px solid var(--read-rule);
+  background: var(--read-bg-soft);
+}
+.luc-hao-dual-card .luc-hao-dual-kicker {
+  margin: 0 0 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--read-heading);
+}
+.luc-hao-dual-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 6px 14px;
+}
+.luc-hao-dual-card p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--read-text-soft);
+}
+.luc-hao-dual-card .luc-hao-dual-lai {
+  margin-top: 6px;
+  color: var(--read-text);
+}
 .lh-base-rate {
   margin: 10px 0 0;
   padding: 8px 10px;
