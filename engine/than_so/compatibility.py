@@ -240,10 +240,9 @@ def analyze_compatibility(
     }.get(relationship_type, "Quan sát cả bốn lớp số; đừng chỉ nhìn một con số.")
 
     br = _exact_base_rate_summary()
-    total_vi = f"{br['total_combinations']:,}".replace(",", ".")
     base_rate_note = (
-        f"Ngữ cảnh tỷ lệ nền (tích chập chính xác toàn bộ 9^8 = {total_vi} "
-        f"tổ hợp đều theo trọng số hiện hành): thang điểm trải từ {br['min_pct']} đến {br['max_pct']} "
+        f"Góc nhìn tham chiếu (trên toàn bộ phân bố lý thuyết của bảng trọng số hiện hành): "
+        f"thang điểm trải từ {br['min_pct']} đến {br['max_pct']} "
         f"(trung bình {_fmt_vn_dec(br['mean_pct'])}/100; "
         f"{_fmt_vn_dec(br['high_pct'])}% Thuận khí · "
         f"{_fmt_vn_dec(br['medium_pct'])}% Cần quan sát · "

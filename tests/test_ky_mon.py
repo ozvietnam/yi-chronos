@@ -136,8 +136,9 @@ def test_he_kmdg_two_systems():
     from engine.ky_mon import WIKI
 
     he = WIKI["he_kmdg"]
-    assert "Chuyển bàn 轉盤" in he
-    assert "Phi bàn 飛盤" in he
+    assert "Chuyển bàn" in he
+    assert "Phi bàn" in he
+    assert all(not any("\u4e00" <= ch <= "\u9fff" for ch in key) for key in he)
 
 
 def test_co_thu_canon_5_books():

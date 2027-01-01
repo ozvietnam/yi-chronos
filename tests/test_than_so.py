@@ -326,10 +326,15 @@ def test_analyze_compatibility_structure():
     assert "41,7% Thuận khí" in report["overall"]["base_rate_note"]
     assert "46,9% Cần quan sát" in report["overall"]["base_rate_note"]
     assert "11,5% Ma sát hữu ích" in report["overall"]["base_rate_note"]
+    assert "43.046.721" not in report["overall"]["base_rate_note"]
+    assert "9^8" not in report["overall"]["base_rate_note"]
+    assert "tích chập" not in report["overall"]["base_rate_note"].lower()
     assert report["composite_life_path"]["value"]
     from engine.than_so.report_html import compatibility_to_html
     html = compatibility_to_html(report)
     assert "71,2/100" in html
+    assert "43.046.721" not in html
+    assert "9^8" not in html
     assert "GAP:" not in html and "IMPROVE:" not in html
     assert "Chỗ lệch:" in html and "Việc nhỏ:" in html
     from engine.than_so.cast import cast_than_so

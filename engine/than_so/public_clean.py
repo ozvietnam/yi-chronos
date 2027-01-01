@@ -74,7 +74,6 @@ _EXACT_REPLACEMENTS: tuple[tuple[str, str], ...] = (
     ("cảm thông series", "cảm thông cùng cặp"),
     ("(four_eight_care)", "(cân bằng cặp 4–8)"),
     ("four_eight_care", "cân bằng cặp 4–8"),
-    ("tích chập chính xác toàn bộ 9^8 = ", "tính đầy đủ trên toàn bộ "),
     ("Duality (Essence × Personal Year)", "Song hành (Nhịp năm × Năm cá nhân)"),
     ("Nguyên âm đầu (First Vowel)", "Nguyên âm đầu"),
     ("Timeline Transit/Essence 9 tuổi tới", "Hành trình chữ cái 9 tuổi tới"),
@@ -110,6 +109,14 @@ _CLEAN_RES: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"\bDuality\b"), "Song hành"),
     (re.compile(r"\bTransit\b"), "Hành trình chữ"),
     (re.compile(r"\bExpression\b"), "Sứ Mệnh"),
+    (
+        re.compile(
+            r"(?:tích chập chính xác|tính đầy đủ trên)\s+toàn bộ\s+(?:9\^8\s*=\s*)?(?:43\.046\.721\s+)?tổ hợp đều",
+            re.IGNORECASE,
+        ),
+        "toàn bộ phân bố lý thuyết",
+    ),
+    (re.compile(r"tích chập chính xác toàn bộ 9\^8\s*=\s*", re.IGNORECASE), "toàn bộ "),
     (re.compile(r"\bmissing_ocr\b"), "chưa rõ bản quét"),
     (re.compile(r"\(\s*\)"), ""),
     (re.compile(r"[ \t]{2,}"), " "),

@@ -75,7 +75,7 @@ def test_yichronos_341b_than_so_public_endpoints_and_html_clean() -> None:
     bad_re = re.compile(
         r"campbell|decoz|worldnumerology|lynsreadings|affinitynumerology|tracuuthansohoc|"
         r"yi-chronos|schema v\d+|method a|method facts|không publish|"
-        r"moon[–-]neptune|sun[–-]uranus|series 2–7|series 1–4|tích chập|"
+        r"moon[–-]neptune|sun[–-]uranus|series 2–7|series 1–4|tích chập|43\.046\.721|9\^8|tổ hợp đều|"
         r"chuẩn yi|main line|cornerstone|capstone|first vowel|essence|duality|missing_ocr|"
         r"\(~L\d+\)|jordan|goodwin",
         re.IGNORECASE,

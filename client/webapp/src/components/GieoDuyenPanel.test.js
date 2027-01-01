@@ -8,7 +8,7 @@ afterEach(() => {
 });
 
 describe("GieoDuyenPanel — ghi chú tỷ lệ nền thực chứng & liên kết PDF (Đợt 229)", () => {
-  it("hiển thị ghi chú đối xứng 10.000 cặp, tỷ lệ nền L4–L5 và liên kết PDF an toàn", async () => {
+  it("hiển thị ghi chú đối xứng 10.000 cặp, tỷ lệ nền không lộ mã L4–L5 và liên kết PDF an toàn", async () => {
     vi.stubGlobal("fetch", vi.fn(async () => ({
       ok: true,
       status: 200,
@@ -29,6 +29,7 @@ describe("GieoDuyenPanel — ghi chú tỷ lệ nền thực chứng & liên k�
       expect(note).toContain("35,67%");
       expect(note).toContain("214/600");
       expect(note).toContain("một phía");
+      expect(note).not.toContain("L4–L5");
 
       const link = host.querySelector('[data-test="gieo-duyen-pdf-link"]');
       expect(link?.getAttribute("href")).toBe(
