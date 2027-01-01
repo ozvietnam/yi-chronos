@@ -1,6 +1,5 @@
 <script setup>
 /** Dải đại vận mười năm và bảng lưu sao của năm đang xem. */
-import { HOA_COLOR } from "./hangSo.js";
 
 const HOA_CLASS = { 'Lộc': 'hoa-loc', 'Quyền': 'hoa-quyen', 'Khoa': 'hoa-khoa', 'Kỵ': 'hoa-ky' };
 const hoaClass = (h) => HOA_CLASS[h] || '';

@@ -1,4 +1,4 @@
-/** Hằng số vẽ lá số: vị trí mười hai chi trên lưới, màu ngũ hành, màu Tứ Hóa. */
+/** Hằng số vẽ lá số: vị trí mười hai chi trên lưới, ngũ hành địa chi/chính tinh, Thiên Mã. */
 // Branch index → (row, col) in 4×4 grid (clockwise from Tỵ at top-left).
 export const BRANCH_TO_GRID = {
   5:  [0, 0],   // Tỵ
@@ -16,18 +16,11 @@ export const BRANCH_TO_GRID = {
 };
 
 export const HOA_TAT = { "Lộc": "L", "Quyền": "Q", "Khoa": "Kh", "Kỵ": "Kỵ" };   // Khoa và Kỵ cùng chữ đầu
-export const HOA_COLOR = Object.freeze({
-  "Lộc":  "#5ab07a",
-  "Quyền": "#e8c95a",
-  "Khoa": "#5be5d3",
-  "Kỵ":   "#d65a4a",
-});
 
 export const BRANCH_NAMES = ['Tý','Sửu','Dần','Mão','Thìn','Tỵ','Ngọ','Mùi','Thân','Dậu','Tuất','Hợi'];
 
 // Ngũ hành của 12 địa chi
 export const BRANCH_ELEMENT = ['Thủy','Thổ','Mộc','Mộc','Thổ','Hỏa','Hỏa','Thổ','Kim','Kim','Thổ','Thủy'];
-export const ELEMENT_COLOR  = { 'Thủy':'#60a5fa','Mộc':'#4ade80','Hỏa':'#f87171','Kim':'#fbbf24','Thổ':'#d97706' };
 
 // Ngũ hành chính tinh (dùng để tô màu tên sao)
 export const CHINH_TINH_HANH = {

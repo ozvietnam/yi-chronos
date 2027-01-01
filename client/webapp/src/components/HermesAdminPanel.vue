@@ -245,14 +245,14 @@ onMounted(loadRoster);
 .ha-tabs { display: flex; gap: .4rem; flex-wrap: wrap; margin: .8rem 0; }
 .ha-tabs button { padding: .35rem .8rem; border: 1px solid var(--read-border, #ccc);
   background: transparent; border-radius: 6px; cursor: pointer; color: inherit; }
-.ha-tabs button.on { background: var(--read-accent, #6b4); color: #fff; border-color: transparent; }
-.ha-err { color: #c33; background: var(--read-err-bg, #fee); padding: .4rem .6rem; border-radius: 6px; }
+.ha-tabs button.on { background: var(--read-btn-bg); color: var(--read-btn-fg); border-color: transparent; }
+.ha-err { color: var(--read-vermilion-text); background: linear-gradient(var(--read-vermilion-soft), var(--read-vermilion-soft)), var(--read-surface); padding: .4rem .6rem; border-radius: 6px; }
 .ha-chua { margin-top: .8rem; }
 .ha-chua-sum { display: flex; gap: .4rem; flex-wrap: wrap; margin-bottom: .6rem; }
-.ha-flag { border-color: #d97706 !important; background: rgba(217,119,6,.07); }
-.badge.flag { border-color: #d97706; color: #d97706; }
+.ha-flag { border-color: var(--read-han) !important; background: var(--read-cite-bg); }
+.badge.flag { border-color: var(--read-han); color: var(--read-han); }
 .ha-sample { font-size: .9rem; margin: .3rem 0; line-height: 1.55; }
-.ha-issues { font-size: .85rem; color: #c2410c; margin: .25rem 0; }
+.ha-issues { font-size: .85rem; color: var(--read-vermilion-text); margin: .25rem 0; }
 .ha-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
 .ha-table th, .ha-table td { text-align: left; padding: .35rem .4rem;
   border-bottom: 1px solid var(--read-border, #eee); vertical-align: top; }
