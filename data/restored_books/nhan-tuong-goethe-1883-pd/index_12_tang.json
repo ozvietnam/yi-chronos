@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-goethe-1883-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Conversations of Goethe with Eckermann and Soret (John Oxenford dịch, London: George Bell & Sons, 1883) về giá trị từng khoảnh khắc hiện tại, giới hạn hiểu biết, kiên trì lặng lẽ, giao lưu thiên nhiên Á Đông, lắng nghe điềm tĩnh và tự chủ.",
+  "monographs": [
+    {
+      "slug": "ge-01-moi-khoanh-khac-hien-tai-deu-vo-gia",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Hãy giữ chặt hiện tại: mọi hoàn cảnh, thậm chí từng khoảnh khắc nhỏ đều mang giá trị vô hạn",
+      "title_zh": "Conversations of Goethe · 1823 (ed. 1883)",
+      "primary_source_url": "https://archive.org/details/conversationsofg00goetrich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Only persist in this, and hold fast by the present. Every situation — nay, every moment — is of infinite worth ; for it is the representative of a whole eternity.",
+      "summary_vi": "Câu nói rực sáng của Goethe (1823) nối thẳng sang 時不可止 (Trang Tử · Thiên Vận #145): tương lai không nằm chết trong một lời bói, mà được tạo nên từ những lựa chọn nhỏ ngay trong khoảnh khắc hôm nay — một giấc ngủ đủ, một hơi thở sâu, một lời tử tế.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu văn học – đối thoại phạm vi công cộng (Goethe / Eckermann, John Oxenford dịch, London: George Bell & Sons, 1883, Internet Archive). Chỉ dùng để đối chiếu giá trị từng khoảnh khắc hiện tại, giới hạn hiểu biết, kiên trì làm việc lặng lẽ, gắn kết con người với thiên nhiên, khả năng tự chủ và thái độ lắng nghe điềm tĩnh — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Mệnh là động từ: hiện tại luôn mở ra cơ hội chăm lại bản thân.",
+      "author_context": {
+        "era_vi": "Ghi chép 1823–1830; bản dịch John Oxenford, London: George Bell & Sons, 1883 (Internet Archive)",
+        "authors_vi": "Goethe & Eckermann (John Oxenford dịch, 1883 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Mỗi khoảnh khắc hiện tại mang giá trị vô hạn; biết rõ giới hạn điều có thể hiểu; kiên trì rèn giũa lặng lẽ; thiên nhiên tươi sáng luôn gắn liền với đời sống con người; lắng nghe điềm tĩnh và giữ tự chủ cảm xúc.",
+        "polemical_target_vi": "Thói lo xa đánh mất hiện tại, sự tự phụ muốn giải mọi bí ẩn tuyệt đối, tâm lý nóng vội muốn thành công nhanh và lối phản ứng thiếu bình tĩnh."
+      }
+    },
+    {
+      "slug": "ge-02-hieu-ro-gioi-han-dieu-co-the-do-dem",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Con người sinh ra không phải để giải sạch mọi bí ẩn vũ trụ, mà để biết ranh giới điều mình hiểu và dừng đúng chỗ",
+      "title_zh": "Conversations of Goethe · 1825 (ed. 1883)",
+      "primary_source_url": "https://archive.org/details/conversationsofg00goetrich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Man is born not to solve the problems of the universe, but to find out where the problem begins, and then to restrain himself within the limits of the comprehensible.",
+      "summary_vi": "Triết lý khiêm tốn nhận thức chuẩn mực: ta hoàn toàn đo được ánh sáng phòng, khoảng cách chụp ảnh hay nhịp nói chậm–nhanh, nhưng biết dừng lại thay vì cố suy đoán trọn vẹn số phận hay tuổi thọ từ những dữ kiện ấy.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu văn học – đối thoại phạm vi công cộng (Goethe / Eckermann, John Oxenford dịch, London: George Bell & Sons, 1883, Internet Archive). Chỉ dùng để đối chiếu giá trị từng khoảnh khắc hiện tại, giới hạn hiểu biết, kiên trì làm việc lặng lẽ, gắn kết con người với thiên nhiên, khả năng tự chủ và thái độ lắng nghe điềm tĩnh — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Biết giới hạn giúp việc tự quan sát trở nên minh bạch và an toàn.",
+      "author_context": {
+        "era_vi": "Ghi chép 1823–1830; bản dịch John Oxenford, London: George Bell & Sons, 1883 (Internet Archive)",
+        "authors_vi": "Goethe & Eckermann (John Oxenford dịch, 1883 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Mỗi khoảnh khắc hiện tại mang giá trị vô hạn; biết rõ giới hạn điều có thể hiểu; kiên trì rèn giũa lặng lẽ; thiên nhiên tươi sáng luôn gắn liền với đời sống con người; lắng nghe điềm tĩnh và giữ tự chủ cảm xúc.",
+        "polemical_target_vi": "Thói lo xa đánh mất hiện tại, sự tự phụ muốn giải mọi bí ẩn tuyệt đối, tâm lý nóng vội muốn thành công nhanh và lối phản ứng thiếu bình tĩnh."
+      }
+    },
+    {
+      "slug": "ge-03-kien-tri-ren-giua-lang-le-khong-on-ao",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Dũng khí, lòng kiên trì và tài năng để làm việc lặng lẽ giúp ta chạm tới sự tinh thạo bền lâu",
+      "title_zh": "Conversations of Goethe · 1825 (ed. 1883)",
+      "primary_source_url": "https://archive.org/details/conversationsofg00goetrich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "courage, perseverance, and talent to work quietly for the attainment of a similar mastery.",
+      "summary_vi": "Đồng điệu trực tiếp với câu 名，公器也，不可多取 (Thiên Vận #145): bớt ồn ào tìm kiếm lời khen tức thời, dành năng lượng bồi đắp tay nghề và nếp sống êm đều từng ngày. Sự tự tin sâu sắc luôn đi cùng vẻ mặt nhẹ nhàng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu văn học – đối thoại phạm vi công cộng (Goethe / Eckermann, John Oxenford dịch, London: George Bell & Sons, 1883, Internet Archive). Chỉ dùng để đối chiếu giá trị từng khoảnh khắc hiện tại, giới hạn hiểu biết, kiên trì làm việc lặng lẽ, gắn kết con người với thiên nhiên, khả năng tự chủ và thái độ lắng nghe điềm tĩnh — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Kiên nhẫn bồi nội lực là nền tảng của thần thái đĩnh đạc.",
+      "author_context": {
+        "era_vi": "Ghi chép 1823–1830; bản dịch John Oxenford, London: George Bell & Sons, 1883 (Internet Archive)",
+        "authors_vi": "Goethe & Eckermann (John Oxenford dịch, 1883 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Mỗi khoảnh khắc hiện tại mang giá trị vô hạn; biết rõ giới hạn điều có thể hiểu; kiên trì rèn giũa lặng lẽ; thiên nhiên tươi sáng luôn gắn liền với đời sống con người; lắng nghe điềm tĩnh và giữ tự chủ cảm xúc.",
+        "polemical_target_vi": "Thói lo xa đánh mất hiện tại, sự tự phụ muốn giải mọi bí ẩn tuyệt đối, tâm lý nóng vội muốn thành công nhanh và lối phản ứng thiếu bình tĩnh."
+      }
+    },
+    {
+      "slug": "ge-04-goethe-doc-van-hoc-a-dong-thien-nhien-va-con-nguoi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Khi đọc tác phẩm Á Đông, Goethe ngợi ca sự gắn bó êm đẹp giữa thiên nhiên tươi sáng với bóng dáng con người",
+      "title_zh": "Conversations of Goethe · 1827 (ed. 1883)",
+      "primary_source_url": "https://archive.org/details/conversationsofg00goetrich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "external nature is always associated with the human figures. You always hear the goldfish splashing in the pond, the birds are always singing on the bough",
+      "summary_vi": "Một khoảnh khắc giao lưu Đông–Tây tuyệt đẹp năm 1827: chính Goethe cảm nhận được hơi thở tiếng cá quẫy ao, chim hót cành cây luôn hòa vào đời sống con người. Đây cũng là tinh thần dùng hình ảnh thiên nhiên gần gũi để hiểu chính mình nhẹ nhàng hơn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu văn học – đối thoại phạm vi công cộng (Goethe / Eckermann, John Oxenford dịch, London: George Bell & Sons, 1883, Internet Archive). Chỉ dùng để đối chiếu giá trị từng khoảnh khắc hiện tại, giới hạn hiểu biết, kiên trì làm việc lặng lẽ, gắn kết con người với thiên nhiên, khả năng tự chủ và thái độ lắng nghe điềm tĩnh — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Ra ngoài đón ánh sáng và không khí thoáng mỗi ngày giúp sắc diện tươi tỉnh.",
+      "author_context": {
+        "era_vi": "Ghi chép 1823–1830; bản dịch John Oxenford, London: George Bell & Sons, 1883 (Internet Archive)",
+        "authors_vi": "Goethe & Eckermann (John Oxenford dịch, 1883 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Mỗi khoảnh khắc hiện tại mang giá trị vô hạn; biết rõ giới hạn điều có thể hiểu; kiên trì rèn giũa lặng lẽ; thiên nhiên tươi sáng luôn gắn liền với đời sống con người; lắng nghe điềm tĩnh và giữ tự chủ cảm xúc.",
+        "polemical_target_vi": "Thói lo xa đánh mất hiện tại, sự tự phụ muốn giải mọi bí ẩn tuyệt đối, tâm lý nóng vội muốn thành công nhanh và lối phản ứng thiếu bình tĩnh."
+      }
+    },
+    {
+      "slug": "ge-05-lang-nghe-trong-su-diem-tinh-va-thu-thai",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Trong cuộc trao đổi thẳng thắn, Goethe vẫn lắng nghe với sự điềm tĩnh và thư thái trọn vẹn",
+      "title_zh": "Conversations of Goethe · 1830 (ed. 1883)",
+      "primary_source_url": "https://archive.org/details/conversationsofg00goetrich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Goethe listened with the same perfect calmness and composure.",
+      "summary_vi": "Phản chiếu tuyệt đẹp của câu 眸子不運而風化 (Thiên Vận #145): đỉnh cao của thần thái giao tiếp không nằm ở việc nói thật nhanh hay sắc sảo hơn người, mà ở khả năng ngồi yên lắng nghe trọn vẹn bằng ánh mắt ấm áp và vai thả lỏng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu văn học – đối thoại phạm vi công cộng (Goethe / Eckermann, John Oxenford dịch, London: George Bell & Sons, 1883, Internet Archive). Chỉ dùng để đối chiếu giá trị từng khoảnh khắc hiện tại, giới hạn hiểu biết, kiên trì làm việc lặng lẽ, gắn kết con người với thiên nhiên, khả năng tự chủ và thái độ lắng nghe điềm tĩnh — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Lắng nghe điềm tĩnh là thói quen ai cũng rèn thêm được mỗi ngày.",
+      "author_context": {
+        "era_vi": "Ghi chép 1823–1830; bản dịch John Oxenford, London: George Bell & Sons, 1883 (Internet Archive)",
+        "authors_vi": "Goethe & Eckermann (John Oxenford dịch, 1883 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Mỗi khoảnh khắc hiện tại mang giá trị vô hạn; biết rõ giới hạn điều có thể hiểu; kiên trì rèn giũa lặng lẽ; thiên nhiên tươi sáng luôn gắn liền với đời sống con người; lắng nghe điềm tĩnh và giữ tự chủ cảm xúc.",
+        "polemical_target_vi": "Thói lo xa đánh mất hiện tại, sự tự phụ muốn giải mọi bí ẩn tuyệt đối, tâm lý nóng vội muốn thành công nhanh và lối phản ứng thiếu bình tĩnh."
+      }
+    },
+    {
+      "slug": "ge-06-kha-nang-tu-chu-va-su-sang-suot-tham-tram",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Khả năng tự chủ của ông rất lớn — bắt nguồn từ sự cân nhắc sâu lắng giúp điều tiết mọi cảm xúc nhất thời",
+      "title_zh": "Conversations of Goethe · Preface to Vol. III (1847 / ed. 1883)",
+      "primary_source_url": "https://archive.org/details/conversationsofg00goetrich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "His self-control was great",
+      "summary_vi": "Khép cặp #73 với chiếc neo chung của cả 146 ấn phẩm Đông–Tây: không ai tránh khỏi lúc mệt hay cáu giận, nhưng khả năng tự nhận biết và điều tiết nhẹ nhàng giúp ta quay về vẻ tự nhiên đáng mến — không cần bắt chước khuôn mẫu nào như bài học Tây Thi (#145).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu văn học – đối thoại phạm vi công cộng (Goethe / Eckermann, John Oxenford dịch, London: George Bell & Sons, 1883, Internet Archive). Chỉ dùng để đối chiếu giá trị từng khoảnh khắc hiện tại, giới hạn hiểu biết, kiên trì làm việc lặng lẽ, gắn kết con người với thiên nhiên, khả năng tự chủ và thái độ lắng nghe điềm tĩnh — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu văn học – đối thoại để tự phản tư; không đoán mệnh hay chẩn đoán y khoa.",
+      "author_context": {
+        "era_vi": "Ghi chép 1823–1830; bản dịch John Oxenford, London: George Bell & Sons, 1883 (Internet Archive)",
+        "authors_vi": "Goethe & Eckermann (John Oxenford dịch, 1883 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Mỗi khoảnh khắc hiện tại mang giá trị vô hạn; biết rõ giới hạn điều có thể hiểu; kiên trì rèn giũa lặng lẽ; thiên nhiên tươi sáng luôn gắn liền với đời sống con người; lắng nghe điềm tĩnh và giữ tự chủ cảm xúc.",
+        "polemical_target_vi": "Thói lo xa đánh mất hiện tại, sự tự phụ muốn giải mọi bí ẩn tuyệt đối, tâm lý nóng vội muốn thành công nhanh và lối phản ứng thiếu bình tĩnh."
+      }
+    }
+  ]
+}

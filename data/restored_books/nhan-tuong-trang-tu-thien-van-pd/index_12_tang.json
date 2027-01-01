@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-trang-tu-thien-van-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Trang Tử · Thiên Vận (zh.wikisource.org, revid=11117700) về điển tích Tây Thi chống sao chép vỏ ngoài, không gian sống rộng mở, khiêm tốn trước danh tiếng, ánh mắt điềm tĩnh và sống trọn nhịp hiện tại.",
+  "monographs": [
+    {
+      "slug": "tv-01-dien-tich-tay-thi-va-bai-hoc-ve-net-mat",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Tây Thi đau lòng nên nhăn mày về làng — bắt chước nét nhăn ấy không tạo được vẻ đẹp thật sự",
+      "title_zh": "天運 · 西施病心而矉其里",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/天運&oldid=11117700",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "故西施病心而矉其里",
+      "summary_vi": "Điển tích nổi tiếng nhất Đông Á chống khuôn mẫu ngoại hình: một cô gái trong làng thấy Tây Thi ôm ngực nhăn mày liền về bắt chước theo, không ngờ càng gượng ép càng mất duyên. Một nét mặt không tự có nghĩa cố định — cảm xúc và sự chân thành phía sau mới tạo nên sức hút.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Thiên Vận, zh.wikisource.org). Chỉ dùng để tự quán sát sự vô ích của việc bắt chước nét mặt bề ngoài (điển tích Tây Thi), lòng tự tại như cá trong sông hồ rộng, giữ khiêm tốn trước tiếng khen và sống đúng hoàn cảnh hiện tại — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Mỗi gương mặt đẹp nhất khi thoải mái là chính mình.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (~thế kỷ IV–III TCN) — Ngoại Thiên Trang Tử trên zh.wikisource.org",
+        "authors_vi": "Trang Tử · Thiên Vận (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Đừng bắt chước một nét nhăn mặt bề ngoài mà quên gốc cảm xúc; tự do buông căng thẳng như cá giữa sông hồ; tiếng tăm là tài sản chung không nên giành quá nhiều; hiểu hoàn cảnh hiện tại để điều chỉnh linh hoạt; dùng nhân ái và công bằng làm điểm dừng chứ không cố chấp vỏ ngoài.",
+        "polemical_target_vi": "Thói sao chép rập khuôn vẻ bề ngoài của người khác, tham vọng ôm giữ danh tiếng và cách hiểu giáo điều về quy luật đổi thay."
+      }
+    },
+    {
+      "slug": "tv-02-buong-gang-guong-nhu-ca-quen-nhau-giua-song-ho",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Cá mắc cạn mới phải nhả ẩm cứu nhau; tốt đẹp hơn cả là thong dong giữa sông hồ rộng mở mà quên hết âu lo",
+      "title_zh": "天運 · 相忘於江湖",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/天運&oldid=11117700",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "相忘於江湖",
+      "summary_vi": "Một hình ảnh tuyệt đẹp về môi trường sống khỏe: thay vì đợi đến khi kiệt sức mới cố gồng sửa nét mặt, hãy cho bản thân không gian sống đủ rộng (giấc ngủ, khí trời trong lành, tình bạn ấm áp) để tinh thần tự khắc nhẹ nhõm như cá bơi.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Thiên Vận, zh.wikisource.org). Chỉ dùng để tự quán sát sự vô ích của việc bắt chước nét mặt bề ngoài (điển tích Tây Thi), lòng tự tại như cá trong sông hồ rộng, giữ khiêm tốn trước tiếng khen và sống đúng hoàn cảnh hiện tại — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Môi trường dịu dàng giúp khí sắc sáng tự nhiên hơn mọi mẹo ngắn hạn.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (~thế kỷ IV–III TCN) — Ngoại Thiên Trang Tử trên zh.wikisource.org",
+        "authors_vi": "Trang Tử · Thiên Vận (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Đừng bắt chước một nét nhăn mặt bề ngoài mà quên gốc cảm xúc; tự do buông căng thẳng như cá giữa sông hồ; tiếng tăm là tài sản chung không nên giành quá nhiều; hiểu hoàn cảnh hiện tại để điều chỉnh linh hoạt; dùng nhân ái và công bằng làm điểm dừng chứ không cố chấp vỏ ngoài.",
+        "polemical_target_vi": "Thói sao chép rập khuôn vẻ bề ngoài của người khác, tham vọng ôm giữ danh tiếng và cách hiểu giáo điều về quy luật đổi thay."
+      }
+    },
+    {
+      "slug": "tv-03-danh-tieng-la-tai-san-chung-dung-tham-om",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Tiếng tăm là vật dùng chung giữa đời, chẳng nên cố giành lấy quá nhiều cho riêng mình",
+      "title_zh": "天運 · 名公器也不可多取",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/天運&oldid=11117700",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "名，公器也，不可多取。",
+      "summary_vi": "Lời khuyên hạ nhiệt áp lực mạng xã hội thời hiện đại: mải chạy theo lời khen hay lượt thích dễ khiến ta mỏi mắt và lo âu thường trực. Giữ sự khiêm tốn và chừng mực giúp ánh nhìn bình thản hơn, đồng điệu với Goethe (1883) (#146).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Thiên Vận, zh.wikisource.org). Chỉ dùng để tự quán sát sự vô ích của việc bắt chước nét mặt bề ngoài (điển tích Tây Thi), lòng tự tại như cá trong sông hồ rộng, giữ khiêm tốn trước tiếng khen và sống đúng hoàn cảnh hiện tại — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Đo giá trị bản thân bằng sự vững vàng thật thay vì tiếng ồn khen–chê.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (~thế kỷ IV–III TCN) — Ngoại Thiên Trang Tử trên zh.wikisource.org",
+        "authors_vi": "Trang Tử · Thiên Vận (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Đừng bắt chước một nét nhăn mặt bề ngoài mà quên gốc cảm xúc; tự do buông căng thẳng như cá giữa sông hồ; tiếng tăm là tài sản chung không nên giành quá nhiều; hiểu hoàn cảnh hiện tại để điều chỉnh linh hoạt; dùng nhân ái và công bằng làm điểm dừng chứ không cố chấp vỏ ngoài.",
+        "polemical_target_vi": "Thói sao chép rập khuôn vẻ bề ngoài của người khác, tham vọng ôm giữ danh tiếng và cách hiểu giáo điều về quy luật đổi thay."
+      }
+    },
+    {
+      "slug": "tv-04-dung-long-nhan-ai-lam-duong-di-ben-vung",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Người sáng suốt mượn đường nhân ái, nghỉ nhờ nơi công bằng để bước qua đổi thay nhẹ nhàng",
+      "title_zh": "天運 · 假道於仁託宿於義",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/天運&oldid=11117700",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "古之至人，假道於仁，託宿於義",
+      "summary_vi": "Nhắc khéo rằng quy tắc hay nghi lễ bên ngoài chỉ là phương tiện, còn điểm tựa thật sự là lòng nhân hậu và sự công bằng. Khi nhìn nhận ai, luôn giữ thái độ tôn trọng thay vì gán nhãn cứng theo vẻ bề mặt.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Thiên Vận, zh.wikisource.org). Chỉ dùng để tự quán sát sự vô ích của việc bắt chước nét mặt bề ngoài (điển tích Tây Thi), lòng tự tại như cá trong sông hồ rộng, giữ khiêm tốn trước tiếng khen và sống đúng hoàn cảnh hiện tại — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Quan sát đi kèm lòng tử tế luôn mang lại giá trị lâu dài.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (~thế kỷ IV–III TCN) — Ngoại Thiên Trang Tử trên zh.wikisource.org",
+        "authors_vi": "Trang Tử · Thiên Vận (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Đừng bắt chước một nét nhăn mặt bề ngoài mà quên gốc cảm xúc; tự do buông căng thẳng như cá giữa sông hồ; tiếng tăm là tài sản chung không nên giành quá nhiều; hiểu hoàn cảnh hiện tại để điều chỉnh linh hoạt; dùng nhân ái và công bằng làm điểm dừng chứ không cố chấp vỏ ngoài.",
+        "polemical_target_vi": "Thói sao chép rập khuôn vẻ bề ngoài của người khác, tham vọng ôm giữ danh tiếng và cách hiểu giáo điều về quy luật đổi thay."
+      }
+    },
+    {
+      "slug": "tv-05-anh-nhin-khong-can-dao-dong-van-truyen-su-em",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Đôi chim trắng nhìn nhau lặng lẽ, ánh mắt chẳng cuống quýt đảo qua lại mà vẫn hiểu ý nhau",
+      "title_zh": "天運 · 眸子不運而風化",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/天運&oldid=11117700",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "夫白鶂之相視，眸子不運而風化",
+      "summary_vi": "Quan sát rất tinh về ngôn ngữ ánh mắt (Thần): người thật sự an tâm không đảo mắt dò xét lo âu; chỉ một ánh nhìn bình tĩnh và chân thành đã đủ tạo cảm giác tin cậy sâu sắc hơn bao lời giới thiệu dài.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Thiên Vận, zh.wikisource.org). Chỉ dùng để tự quán sát sự vô ích của việc bắt chước nét mặt bề ngoài (điển tích Tây Thi), lòng tự tại như cá trong sông hồ rộng, giữ khiêm tốn trước tiếng khen và sống đúng hoàn cảnh hiện tại — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Ánh nhìn bình tĩnh phản ánh sự nghỉ ngơi tốt và tâm thế không vội.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (~thế kỷ IV–III TCN) — Ngoại Thiên Trang Tử trên zh.wikisource.org",
+        "authors_vi": "Trang Tử · Thiên Vận (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Đừng bắt chước một nét nhăn mặt bề ngoài mà quên gốc cảm xúc; tự do buông căng thẳng như cá giữa sông hồ; tiếng tăm là tài sản chung không nên giành quá nhiều; hiểu hoàn cảnh hiện tại để điều chỉnh linh hoạt; dùng nhân ái và công bằng làm điểm dừng chứ không cố chấp vỏ ngoài.",
+        "polemical_target_vi": "Thói sao chép rập khuôn vẻ bề ngoài của người khác, tham vọng ôm giữ danh tiếng và cách hiểu giáo điều về quy luật đổi thay."
+      }
+    },
+    {
+      "slug": "tv-06-thoi-gian-khong-dung-lai-nen-song-tron-hien-tai",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Tính nền có lúc khó đổi ngay, hoàn cảnh có lúc chưa xoay kịp và thời gian thì chẳng dừng lại — hãy biết điều chỉnh theo nhịp",
+      "title_zh": "天運 · 時不可止",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/天運&oldid=11117700",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "性不可易，命不可變，時不可止",
+      "summary_vi": "Đọc cặp #73 cùng câu nói nổi tiếng năm 1823 của Goethe (1883) (#146): mỗi khoảnh khắc đều mang giá trị vô hạn (every moment is of infinite worth). Ta không dừng được dòng thời gian, nhưng luôn chọn được cách chăm sóc mình ngay lúc này.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Thiên Vận, zh.wikisource.org). Chỉ dùng để tự quán sát sự vô ích của việc bắt chước nét mặt bề ngoài (điển tích Tây Thi), lòng tự tại như cá trong sông hồ rộng, giữ khiêm tốn trước tiếng khen và sống đúng hoàn cảnh hiện tại — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu triết học cổ để tự phản tư; không đoán mệnh hay thay chẩn đoán y khoa.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (~thế kỷ IV–III TCN) — Ngoại Thiên Trang Tử trên zh.wikisource.org",
+        "authors_vi": "Trang Tử · Thiên Vận (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Đừng bắt chước một nét nhăn mặt bề ngoài mà quên gốc cảm xúc; tự do buông căng thẳng như cá giữa sông hồ; tiếng tăm là tài sản chung không nên giành quá nhiều; hiểu hoàn cảnh hiện tại để điều chỉnh linh hoạt; dùng nhân ái và công bằng làm điểm dừng chứ không cố chấp vỏ ngoài.",
+        "polemical_target_vi": "Thói sao chép rập khuôn vẻ bề ngoài của người khác, tham vọng ôm giữ danh tiếng và cách hiểu giáo điều về quy luật đổi thay."
+      }
+    }
+  ]
+}
