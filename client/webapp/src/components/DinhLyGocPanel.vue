@@ -25,7 +25,12 @@ async function khiMo(e) {
     const res = await fetch('/api/tu-vi/dinh-ly-goc')
     if (!res.ok) throw new Error(`HTTP ${res.status}`)
     const data = await res.json()
-    danhSach.value = Array.isArray(data?.dinh_ly) ? data.dinh_ly : []
+    const list = Array.isArray(data?.dinh_ly) ? data.dinh_ly : []
+    if (!list.length) {
+      loi.value = 'Chưa có dữ liệu quy luật lúc này. Bạn thử mở lại sau nhé.'
+      return
+    }
+    danhSach.value = list
     daTai.value = true
   } catch {
     loi.value = 'Chưa tải được phần giải thích quy luật lúc này. Bạn thử mở lại sau nhé.'
@@ -51,7 +56,7 @@ async function khiMo(e) {
           </summary>
           <dl class="dlg-tiers">
             <template v-for="[khoa, nhan] in NHAN_5_TANG" :key="khoa">
-              <div class="dlg-tier" :class="{ 'dlg-tier-khe': khoa === 'khe_tinh_thuc' }">
+              <div v-if="item[khoa]" class="dlg-tier" :class="{ 'dlg-tier-khe': khoa === 'khe_tinh_thuc' }">
                 <dt>{{ nhan }}</dt>
                 <dd>{{ item[khoa] }}</dd>
               </div>
