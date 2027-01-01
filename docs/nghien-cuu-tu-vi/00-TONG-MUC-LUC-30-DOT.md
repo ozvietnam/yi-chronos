@@ -680,7 +680,8 @@ Giữ nguyên các mục `1–4` của mốc `100` PR ở trên để tương th
 - **`/api/health`:** `200`; **`POST /api/tu-vi/holistic-verify` (`birth_longitude: NaN`):** `422` (`#1766`).
 - **`POST /api/tu-vi/holistic-verify` (`1965-05-15T10:30`, `"TP. Hồ Chí Minh"`):** `lon_deg=106.7, solar_datetime=1965-05-15T09:40` (`#1737` + `#1744`).
 - **`POST /api/tu-vi/holistic-verify` (`1990-08-14T10:50`, `"America/New_York"`):** `lon_deg=-60.0, longitude_offset_min=0.0, Tỵ` (`#1759`).
+- **`POST /api/tu-vi/holistic-verify` (`1990-08-14T10:50`, `"Asia/Tokyo"`, `139.69°E`):** `solar_datetime=1990-08-14T11:03, std_meridian_deg=135.0, longitude_offset_min=18.76, Ngọ` (`#1769`); **`"Etc/GMT-8"`, `109.3°E`:** `solar_datetime=1990-08-14T10:02, std_meridian_deg=120.0, Tỵ` (`#1769`).
 - **`POST /api/tu-vi/cap-truc` (`1990-08-14T10:50`, `"Tỉnh Phú Yên"`):** `Mệnh và Thân đồng cung (Tham Lang và Vũ Khúc)` (`#1753`).
 - **Frontend `assets/index-89VfeClS.js` → `TuVi3LayerPanel-UjD1EUeW.js`:** xác nhận chứa `htv-province`, `province-change`, `birth_province`, `Đỉnh núi đá đứng riêng` (`#1765`).
-- **`data/tu_vi/goc_khi.json`:** giữ trung thực **`76`** mục chưa dẫn (`chua_ro=15, nguoc=31, so_dem=19, di_kem=11`); **`GIU = {}`**.
-- **Bàn giao liên viện `[NO-ACK]`:** đã báo `oz/yi-bat-tu` 2 lỗi nền ngoài phạm vi `yi-tu-vi` (`engine/bat_tu/cast.py:96` chưa qua `gio_mat_troi()` và `engine/bat_tu/holistic_verifier.py:157` chưa quấn vòng khi `UTC+13`).
+- **`data/tu_vi/goc_khi.json`:** giữ trung thực **`76`** mục chưa dẫn (`chua_ro=15, nguoc=31, so_dem=19, di_kem=11`); **`63/63`** Định Lý Gốc (`14` nhãn, `min=3`); **`31/31`** Hình Tượng Hiện Đại (`14` + `13` + `4`); **`GIU = {}`**.
+- **Bàn giao liên viện `[NO-ACK]`:** đã báo `oz/yi-bat-tu` 2 lỗi nền ngoài phạm vi `yi-tu-vi`: `engine/bat_tu/holistic_verifier.py:157` (đã được `#1773` `8f523e189` quấn vòng trên `main` trước `#1769`), còn `engine/bat_tu/cast.py:96` chưa qua `gio_mat_troi()`.

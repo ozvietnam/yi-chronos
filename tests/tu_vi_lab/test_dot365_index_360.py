@@ -42,7 +42,10 @@ def test_master_index_section_26_matches_live_repo() -> None:
         "#1765", "4b7f145e2",
         "#1766", "c98dfa2c8",
         "#1769", "0e26ee13f",
+        "#1773", "8f523e189",
         "kinhdich.online",
+        "139.69", "109.3",
+        "63/63", "31/31", "17.852.458", "GIU = {}",
         "chua_ro=15", "nguoc=31", "so_dem=19", "di_kem=11",
     ):
         assert tok in sec26, f"Thiếu mốc trong Mục 26: {tok}"
