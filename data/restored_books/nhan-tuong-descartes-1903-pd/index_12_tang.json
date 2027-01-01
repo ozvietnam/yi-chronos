@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-descartes-1903-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Discourse on the Method (dịch bởi John Veitch, Chicago: Open Court / London: Kegan Paul, 1903) về năng lực xét đoán bình đẳng, 4 quy tắc tránh vội vàng – tách lớp – tuần tự – rà soát đủ và tự làm chủ chính mình.",
+  "monographs": [
+    {
+      "slug": "dc-01-ai-cung-co-kha-nang-phan-biet-dung-sai",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Khả năng xét đoán đúng sai vốn được chia đều tự nhiên cho mọi con người",
+      "title_zh": "Discourse on the Method · Part I (1903)",
+      "primary_source_url": "https://archive.org/details/discourseonmetho00descrich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "the power of judging aright and of distinguishing Truth from Error, which is properly what is called Good Sense or Reason, is by nature equal in all men",
+      "summary_vi": "Tuyên ngôn bình đẳng mở đầu đối chiếu thẳng với Tuân Tử (#125): khác nhau giữa người nhìn sáng và người hay phán nhầm không nằm ở đặc quyền bẩm sinh, mà ở cách ta giữ phương pháp quan sát công bằng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học phương pháp luận phạm vi công cộng (René Descartes, bản dịch John Veitch, Chicago: Open Court & London: Kegan Paul, 1903, Internet Archive). Chỉ dùng để đối chiếu 4 bước quan sát thận trọng: tránh vội vàng định kiến, tách nhỏ vấn đề, đi từ dễ đến khó, kiểm tra đủ yếu tố và tự rèn chính mình — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Dùng lý trí đi cùng lòng trắc ẩn và sẵn lòng kiểm chứng lại chính mình.",
+      "author_context": {
+        "era_vi": "Nguyên tác Pháp 1637; bản dịch tiếng Anh của John Veitch in lại tại Chicago: Open Court / London: Kegan Paul, 1903 (Internet Archive)",
+        "authors_vi": "René Descartes (Discourse on the Method · ấn bản 1903)",
+        "foundational_axioms_vi": "Ai cũng có khả năng phán đoán đúng–sai nếu rèn đúng cách; tránh vội vàng và định kiến; tách nhỏ bài toán phức tạp; đi từ đơn giản đến sâu sắc; kiểm tra đầy đủ; ưu tiên tự sửa mình thay vì trách số phận.",
+        "polemical_target_vi": "Thói tin vội theo ấn tượng bề mặt, nhảy cóc kết luận khi chưa đủ bằng chứng và tâm lý phó mặc cho hoàn cảnh hay định mệnh bên ngoài."
+      }
+    },
+    {
+      "slug": "dc-02-tranh-voi-vang-va-dinh-kien-truoc-khi-ket-luan",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Quy tắc thứ nhất: cẩn thận tránh sự vội vàng và mọi định kiến có sẵn",
+      "title_zh": "Discourse on the Method · Part II, Rule 1 (1903)",
+      "primary_source_url": "https://archive.org/details/discourseonmetho00descrich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "carefully to avoid precipitancy and prejudice",
+      "summary_vi": "Gặp thẳng từng chữ thiên Giải Tế của Tuân Tử (#125): hai kẻ thù lớn nhất khi nhìn người là vội vàng (chốt ngay từ một ảnh chụp 3 giây) và định kiến (để thiện cảm hay thành kiến cũ dẫn dắt mắt nhìn).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học phương pháp luận phạm vi công cộng (René Descartes, bản dịch John Veitch, Chicago: Open Court & London: Kegan Paul, 1903, Internet Archive). Chỉ dùng để đối chiếu 4 bước quan sát thận trọng: tránh vội vàng định kiến, tách nhỏ vấn đề, đi từ dễ đến khó, kiểm tra đủ yếu tố và tự rèn chính mình — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Chậm lại một nhịp để kiểm tra thực tế luôn ít sai lầm hơn phán đoán tức thì.",
+      "author_context": {
+        "era_vi": "Nguyên tác Pháp 1637; bản dịch tiếng Anh của John Veitch in lại tại Chicago: Open Court / London: Kegan Paul, 1903 (Internet Archive)",
+        "authors_vi": "René Descartes (Discourse on the Method · ấn bản 1903)",
+        "foundational_axioms_vi": "Ai cũng có khả năng phán đoán đúng–sai nếu rèn đúng cách; tránh vội vàng và định kiến; tách nhỏ bài toán phức tạp; đi từ đơn giản đến sâu sắc; kiểm tra đầy đủ; ưu tiên tự sửa mình thay vì trách số phận.",
+        "polemical_target_vi": "Thói tin vội theo ấn tượng bề mặt, nhảy cóc kết luận khi chưa đủ bằng chứng và tâm lý phó mặc cho hoàn cảnh hay định mệnh bên ngoài."
+      }
+    },
+    {
+      "slug": "dc-03-tach-nho-bai-toan-phuc-tap-de-soi-ro",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Quy tắc thứ hai: chia mỗi vấn đề phức tạp thành nhiều phần nhỏ vừa sức",
+      "title_zh": "Discourse on the Method · Part II, Rule 2 (1903)",
+      "primary_source_url": "https://archive.org/details/discourseonmetho00descrich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "to divide each of the difficulties under examination into as many parts as possible",
+      "summary_vi": "Nền móng logic cho cấu trúc tách 4 tầng đọc của Nhân Tướng Thực Chứng: thay vì trộn lẫn ánh sáng, nét mặt mệt mỏi, giọng nói và hành vi thành một lời phán mơ hồ, hãy bóc riêng từng lớp để nhìn rành mạch.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học phương pháp luận phạm vi công cộng (René Descartes, bản dịch John Veitch, Chicago: Open Court & London: Kegan Paul, 1903, Internet Archive). Chỉ dùng để đối chiếu 4 bước quan sát thận trọng: tránh vội vàng định kiến, tách nhỏ vấn đề, đi từ dễ đến khó, kiểm tra đủ yếu tố và tự rèn chính mình — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tách lớp để hiểu rõ hơn, sau đó vẫn ghép lại thành bức tranh con người toàn vẹn.",
+      "author_context": {
+        "era_vi": "Nguyên tác Pháp 1637; bản dịch tiếng Anh của John Veitch in lại tại Chicago: Open Court / London: Kegan Paul, 1903 (Internet Archive)",
+        "authors_vi": "René Descartes (Discourse on the Method · ấn bản 1903)",
+        "foundational_axioms_vi": "Ai cũng có khả năng phán đoán đúng–sai nếu rèn đúng cách; tránh vội vàng và định kiến; tách nhỏ bài toán phức tạp; đi từ đơn giản đến sâu sắc; kiểm tra đầy đủ; ưu tiên tự sửa mình thay vì trách số phận.",
+        "polemical_target_vi": "Thói tin vội theo ấn tượng bề mặt, nhảy cóc kết luận khi chưa đủ bằng chứng và tâm lý phó mặc cho hoàn cảnh hay định mệnh bên ngoài."
+      }
+    },
+    {
+      "slug": "dc-04-quan-sat-tuan-tu-tu-de-den-sau-sac",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Quy tắc thứ ba: sắp xếp suy nghĩ theo thứ tự, đi từ điều đơn giản nhất lên phức tạp",
+      "title_zh": "Discourse on the Method · Part II, Rule 3 (1903)",
+      "primary_source_url": "https://archive.org/details/discourseonmetho00descrich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "to conduct my thoughts in such order that, by commencing with objects the simplest and easiest to know",
+      "summary_vi": "Quy tắc này chống lại thói nhảy cóc suy diễn: bắt đầu từ những dấu hiệu dễ kiểm chứng nhất (giấc ngủ, tư thế ngồi, nhịp thở) rồi mới từ từ bước tới cách ứng xử và giá trị sống dài hạn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học phương pháp luận phạm vi công cộng (René Descartes, bản dịch John Veitch, Chicago: Open Court & London: Kegan Paul, 1903, Internet Archive). Chỉ dùng để đối chiếu 4 bước quan sát thận trọng: tránh vội vàng định kiến, tách nhỏ vấn đề, đi từ dễ đến khó, kiểm tra đủ yếu tố và tự rèn chính mình — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Điều giản dị thường rõ nhất và dễ sửa nhất ngay trong tuần đầu tiên.",
+      "author_context": {
+        "era_vi": "Nguyên tác Pháp 1637; bản dịch tiếng Anh của John Veitch in lại tại Chicago: Open Court / London: Kegan Paul, 1903 (Internet Archive)",
+        "authors_vi": "René Descartes (Discourse on the Method · ấn bản 1903)",
+        "foundational_axioms_vi": "Ai cũng có khả năng phán đoán đúng–sai nếu rèn đúng cách; tránh vội vàng và định kiến; tách nhỏ bài toán phức tạp; đi từ đơn giản đến sâu sắc; kiểm tra đầy đủ; ưu tiên tự sửa mình thay vì trách số phận.",
+        "polemical_target_vi": "Thói tin vội theo ấn tượng bề mặt, nhảy cóc kết luận khi chưa đủ bằng chứng và tâm lý phó mặc cho hoàn cảnh hay định mệnh bên ngoài."
+      }
+    },
+    {
+      "slug": "dc-05-ra-soat-day-du-de-khong-bo-sot-yeu-to",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Quy tắc thứ tư: kiểm kê đầy đủ và rà soát tổng thể để không bỏ sót điều quan trọng",
+      "title_zh": "Discourse on the Method · Part II, Rule 4 (1903)",
+      "primary_source_url": "https://archive.org/details/discourseonmetho00descrich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "enumerations so complete, and reviews so general",
+      "summary_vi": "Đối trọng trực tiếp với câu bế ư nhất khúc (chỉ nhìn một góc nhỏ) của Tuân Tử (#125): trước khi tự nhận xét mình hay ai, hãy kiểm lại xem đã xem đủ bối cảnh công việc, nghỉ ngơi, giọng nói và hành động thực chưa.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học phương pháp luận phạm vi công cộng (René Descartes, bản dịch John Veitch, Chicago: Open Court & London: Kegan Paul, 1903, Internet Archive). Chỉ dùng để đối chiếu 4 bước quan sát thận trọng: tránh vội vàng định kiến, tách nhỏ vấn đề, đi từ dễ đến khó, kiểm tra đủ yếu tố và tự rèn chính mình — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Chấp nhận bỏ ngỏ những phần chưa đủ chứng cứ là dấu hiệu của tư duy trung thực.",
+      "author_context": {
+        "era_vi": "Nguyên tác Pháp 1637; bản dịch tiếng Anh của John Veitch in lại tại Chicago: Open Court / London: Kegan Paul, 1903 (Internet Archive)",
+        "authors_vi": "René Descartes (Discourse on the Method · ấn bản 1903)",
+        "foundational_axioms_vi": "Ai cũng có khả năng phán đoán đúng–sai nếu rèn đúng cách; tránh vội vàng và định kiến; tách nhỏ bài toán phức tạp; đi từ đơn giản đến sâu sắc; kiểm tra đầy đủ; ưu tiên tự sửa mình thay vì trách số phận.",
+        "polemical_target_vi": "Thói tin vội theo ấn tượng bề mặt, nhảy cóc kết luận khi chưa đủ bằng chứng và tâm lý phó mặc cho hoàn cảnh hay định mệnh bên ngoài."
+      }
+    },
+    {
+      "slug": "dc-06-uu-tien-tu-sua-minh-thay-vi-trach-so-phan",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Tự làm chủ chính mình và điều chỉnh mong muốn thay vì đòi hỏi may rủi bên ngoài",
+      "title_zh": "Discourse on the Method · Part III, Maxim 3 (1903)",
+      "primary_source_url": "https://archive.org/details/discourseonmetho00descrich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "endeavour always to conquer myself rather than fortune, and change my desires rather than the order of the world",
+      "summary_vi": "Khép cặp thứ 63 bằng tuyên ngôn Mệnh là động từ của phương Tây: gặp thẳng tinh thần sống sáng rõ ngay lúc này của Tuân Tử · Giải Tế (#125). Thay vì ngồi lo vận mệnh may rủi, hãy nhẹ nhàng chỉnh thói quen, giấc ngủ và phản ứng của chính mình.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học phương pháp luận phạm vi công cộng (René Descartes, bản dịch John Veitch, Chicago: Open Court & London: Kegan Paul, 1903, Internet Archive). Chỉ dùng để đối chiếu 4 bước quan sát thận trọng: tránh vội vàng định kiến, tách nhỏ vấn đề, đi từ dễ đến khó, kiểm tra đủ yếu tố và tự rèn chính mình — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu triết học phục vụ nghiên cứu văn hóa và tự phản tư; không thay chẩn đoán y khoa.",
+      "author_context": {
+        "era_vi": "Nguyên tác Pháp 1637; bản dịch tiếng Anh của John Veitch in lại tại Chicago: Open Court / London: Kegan Paul, 1903 (Internet Archive)",
+        "authors_vi": "René Descartes (Discourse on the Method · ấn bản 1903)",
+        "foundational_axioms_vi": "Ai cũng có khả năng phán đoán đúng–sai nếu rèn đúng cách; tránh vội vàng và định kiến; tách nhỏ bài toán phức tạp; đi từ đơn giản đến sâu sắc; kiểm tra đầy đủ; ưu tiên tự sửa mình thay vì trách số phận.",
+        "polemical_target_vi": "Thói tin vội theo ấn tượng bề mặt, nhảy cóc kết luận khi chưa đủ bằng chứng và tâm lý phó mặc cho hoàn cảnh hay định mệnh bên ngoài."
+      }
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-tuan-tu-giai-te-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Tuân Tử · Giải Tế (zh.wikisource.org revid=1392641) về điểm mù một góc, sự chú tâm, mười thiên lệch thường gặp, hư–nhất–tĩnh, hoãn phán đoán khi chưa rõ và sống tỉnh táo ngay hiện tại.",
+  "monographs": [
+    {
+      "slug": "jt-01-mac-ket-mot-goc-che-khuat-toan-cuc",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Nỗi khổ chung của con người là bị che mắt bởi một góc nhỏ mà mờ trước bức tranh lớn",
+      "title_zh": "解蔽 · 蔽於一曲闇於大理",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=荀子/解蔽篇&oldid=1392641",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "凡人之患，蔽於一曲，而闇於大理。",
+      "summary_vi": "Câu mở đầu kinh điển giúp chặn đứng lối xem tướng manh mún: nhìn một nốt ruồi, một góc chụp lệch hay một câu nói lỡ miệng rồi chụp mũ cả con người chính là bị che bởi một khúc nhỏ. Đứng lùi lại nhìn toàn cảnh mới không sai lệch.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Tuân Tử · Giải Tế, zh.wikisource.org). Chỉ dùng để tự quán sát điểm mù nhận thức, giảm thói vội phán từ một góc nhìn nhỏ, rèn tâm rộng mở – tập trung – bình tĩnh trước khi đưa ra đánh giá — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Mọi nhận định đúng đều bắt đầu từ nhận biết giới hạn góc nhìn của chính mình.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (~thế kỷ III TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Tuân Tử · Giải Tế (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Mắc kẹt ở một góc hẹp làm che khuất bức tranh lớn; thiếu chú tâm thì nhìn rõ cũng thành bỏ sót; tâm rộng mở, tập trung và bình tĩnh mới soi tỏ sự thật; đang ngờ hoặc rối lòng tuyệt đối chưa kết luận.",
+        "polemical_target_vi": "Thói võ đoán thiên lệch theo yêu–ghét hay ấn tượng ban đầu và lối nhìn một mặt rồi vội quy chụp tổng thể con người."
+      }
+    },
+    {
+      "slug": "jt-02-tam-lo-dang-mat-mo-cung-chang-thay",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Tâm không đặt vào việc nhìn thì trắng đen ngay trước mắt vẫn chẳng thấy",
+      "title_zh": "解蔽 · 心不使焉目不見",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=荀子/解蔽篇&oldid=1392641",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "心不使焉，則白黑在前而目不見，雷鼓在側而耳不聞",
+      "summary_vi": "Lời nhắc trực tiếp về độ tỉnh táo khi quan sát: hai mắt và đôi tai chỉ thu nhận tín hiệu, còn người thực sự lắng nghe và nhận diện là tâm thế chú tâm. Lúc đang vội vã hay bận lo âu, rất dễ nhìn sai nét mặt người đối diện.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Tuân Tử · Giải Tế, zh.wikisource.org). Chỉ dùng để tự quán sát điểm mù nhận thức, giảm thói vội phán từ một góc nhìn nhỏ, rèn tâm rộng mở – tập trung – bình tĩnh trước khi đưa ra đánh giá — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Nên nghỉ ngắn và thở đều vài nhịp trước khi đọc hay trao đổi việc quan trọng.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (~thế kỷ III TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Tuân Tử · Giải Tế (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Mắc kẹt ở một góc hẹp làm che khuất bức tranh lớn; thiếu chú tâm thì nhìn rõ cũng thành bỏ sót; tâm rộng mở, tập trung và bình tĩnh mới soi tỏ sự thật; đang ngờ hoặc rối lòng tuyệt đối chưa kết luận.",
+        "polemical_target_vi": "Thói võ đoán thiên lệch theo yêu–ghét hay ấn tượng ban đầu và lối nhìn một mặt rồi vội quy chụp tổng thể con người."
+      }
+    },
+    {
+      "slug": "jt-03-muoi-diem-mu-thuong-gap-cua-cam-tinh",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Yêu, ghét, mới đầu, lúc cuối, gần hay xa — đều dễ biến thành tấm màn che mắt",
+      "title_zh": "解蔽 · 欲惡始終遠近為蔽",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=荀子/解蔽篇&oldid=1392641",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "故為蔽：欲為蔽，惡為蔽，始為蔽，終為蔽，遠為蔽，近為蔽",
+      "summary_vi": "Danh sách tự soi thiên lệch vượt thời gian: hễ thích sẵn ta dễ tô hồng, hễ không ưa ta dễ soi lỗi, ấn tượng đầu hay lúc vội chia tay đều dễ bóp méo thực tế. Câu này gặp thẳng lời khuyên tránh vội vàng và định kiến của Descartes (1903) (#126).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Tuân Tử · Giải Tế, zh.wikisource.org). Chỉ dùng để tự quán sát điểm mù nhận thức, giảm thói vội phán từ một góc nhìn nhỏ, rèn tâm rộng mở – tập trung – bình tĩnh trước khi đưa ra đánh giá — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Hãy tự hỏi: mình đang nhìn người thật hay đang nhìn cảm xúc sẵn có của mình?",
+      "author_context": {
+        "era_vi": "Chiến Quốc (~thế kỷ III TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Tuân Tử · Giải Tế (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Mắc kẹt ở một góc hẹp làm che khuất bức tranh lớn; thiếu chú tâm thì nhìn rõ cũng thành bỏ sót; tâm rộng mở, tập trung và bình tĩnh mới soi tỏ sự thật; đang ngờ hoặc rối lòng tuyệt đối chưa kết luận.",
+        "polemical_target_vi": "Thói võ đoán thiên lệch theo yêu–ghét hay ấn tượng ban đầu và lối nhìn một mặt rồi vội quy chụp tổng thể con người."
+      }
+    },
+    {
+      "slug": "jt-04-tam-rong-mo-tap-trung-va-binh-tinh",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Muốn nhìn rõ lẽ thật, hãy giữ lòng rộng mở, tập trung và bình tĩnh",
+      "title_zh": "解蔽 · 虛壹而靜",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=荀子/解蔽篇&oldid=1392641",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "人何以知道？曰：心。心何以知？曰：虛壹而靜。",
+      "summary_vi": "Ba chìa khóa dưỡng tâm thực dụng nhất trong cổ học Á Đông: rộng mở (không để định kiến cũ khóa chặt điều mới), chuyên nhất (giữ tập trung từng việc một) và tĩnh tại (không để lo âu viển vông khuấy đục phán đoán).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Tuân Tử · Giải Tế, zh.wikisource.org). Chỉ dùng để tự quán sát điểm mù nhận thức, giảm thói vội phán từ một góc nhìn nhỏ, rèn tâm rộng mở – tập trung – bình tĩnh trước khi đưa ra đánh giá — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tĩnh lặng ở đây là tỉnh táo rõ ràng chứ không phải thụ động hay dồn nén cảm xúc.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (~thế kỷ III TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Tuân Tử · Giải Tế (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Mắc kẹt ở một góc hẹp làm che khuất bức tranh lớn; thiếu chú tâm thì nhìn rõ cũng thành bỏ sót; tâm rộng mở, tập trung và bình tĩnh mới soi tỏ sự thật; đang ngờ hoặc rối lòng tuyệt đối chưa kết luận.",
+        "polemical_target_vi": "Thói võ đoán thiên lệch theo yêu–ghét hay ấn tượng ban đầu và lối nhìn một mặt rồi vội quy chụp tổng thể con người."
+      }
+    },
+    {
+      "slug": "jt-05-dang-ngo-va-roi-long-dung-voi-phan-xet",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Khi quan sát mà lòng còn nghi hoặc bất định thì đừng vội chốt đúng hay sai",
+      "title_zh": "解蔽 · 中心不定外物不清",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=荀子/解蔽篇&oldid=1392641",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "凡觀物有疑，中心不定，則外物不清。吾慮不清，未可定然否也。",
+      "summary_vi": "Nguyên tắc khoa học ngay giữa thiên cổ văn: Tuân Tử lần lượt dẫn ví dụ đứng trên núi nhìn bò hóa dê, mặt nước gợn làm bóng rung lắc rồi kết luận thẳng thừng — lúc ánh sáng kém, góc xa hay lòng chưa yên thì tạm hoãn kết luận là khôn ngoan.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Tuân Tử · Giải Tế, zh.wikisource.org). Chỉ dùng để tự quán sát điểm mù nhận thức, giảm thói vội phán từ một góc nhìn nhỏ, rèn tâm rộng mở – tập trung – bình tĩnh trước khi đưa ra đánh giá — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Kiểm tra điều kiện ánh sáng, khoảng cách và tâm trạng trước khi nhìn nhận bất cứ ai.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (~thế kỷ III TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Tuân Tử · Giải Tế (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Mắc kẹt ở một góc hẹp làm che khuất bức tranh lớn; thiếu chú tâm thì nhìn rõ cũng thành bỏ sót; tâm rộng mở, tập trung và bình tĩnh mới soi tỏ sự thật; đang ngờ hoặc rối lòng tuyệt đối chưa kết luận.",
+        "polemical_target_vi": "Thói võ đoán thiên lệch theo yêu–ghét hay ấn tượng ban đầu và lối nhìn một mặt rồi vội quy chụp tổng thể con người."
+      }
+    },
+    {
+      "slug": "jt-06-khong-nuoi-tiec-qua-khu-sang-ro-ngay-luc-nay",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Không vướng mãi chuyện đã qua, không hoảng trước điều chưa tới — việc đến đâu sáng rõ đến đó",
+      "title_zh": "解蔽 · 不慕往不閔來",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=荀子/解蔽篇&oldid=1392641",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "不慕往，不閔來，無邑憐之心，當時則動，物至而應",
+      "summary_vi": "Khép thiên Giải Tế bằng tinh thần hiện diện nhẹ nhõm: gỡ bỏ màn che định kiến và bớt lo xa giúp gương mặt giãn ra, ánh mắt sáng tĩnh và lời nói gọn gàng. Đó cũng là nền tảng của quan điểm chủ động rèn mình thay vì đổ lỗi cho may rủi (#126).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Tuân Tử · Giải Tế, zh.wikisource.org). Chỉ dùng để tự quán sát điểm mù nhận thức, giảm thói vội phán từ một góc nhìn nhỏ, rèn tâm rộng mở – tập trung – bình tĩnh trước khi đưa ra đánh giá — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu kinh điển phục vụ nghiên cứu văn hóa và tự phản tư; không thay chẩn đoán y khoa.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (~thế kỷ III TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Tuân Tử · Giải Tế (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Mắc kẹt ở một góc hẹp làm che khuất bức tranh lớn; thiếu chú tâm thì nhìn rõ cũng thành bỏ sót; tâm rộng mở, tập trung và bình tĩnh mới soi tỏ sự thật; đang ngờ hoặc rối lòng tuyệt đối chưa kết luận.",
+        "polemical_target_vi": "Thói võ đoán thiên lệch theo yêu–ghét hay ấn tượng ban đầu và lối nhìn một mặt rồi vội quy chụp tổng thể con người."
+      }
+    }
+  ]
+}

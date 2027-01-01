@@ -1,4 +1,4 @@
-// Danh mục tường minh 124 ấn phẩm PDF cổ điển công cộng (62 Á Đông · 62 Phương Tây · trọn 20/20 Luận Ngữ).
+// Danh mục tường minh 126 ấn phẩm PDF cổ điển công cộng (63 Á Đông · 63 Phương Tây · trọn 20/20 Luận Ngữ).
 export const PDF_CATALOG = [
   {
     "id": "nhan-tuong-linh-khu-ngu-sac-pd",
@@ -743,5 +743,17 @@ export const PDF_CATALOG = [
     "tradition": "tay",
     "title": "George H. Palmer · Ngôn Từ (1897)",
     "sub": "8 tr A5 · Chăm lời nói mỗi ngày, gọi đúng tên & nhớ người nghe"
+  },
+  {
+    "id": "nhan-tuong-tuan-tu-giai-te-pd",
+    "tradition": "dong",
+    "title": "Tuân Tử · Giải Tế",
+    "sub": "8 tr A5 · Gỡ điểm mù một góc, hư–nhất–tĩnh & hoãn kết luận vội"
+  },
+  {
+    "id": "nhan-tuong-descartes-1903-pd",
+    "tradition": "tay",
+    "title": "René Descartes · Phương Pháp (1903)",
+    "sub": "8 tr A5 · Tránh định kiến, tách lớp, rà soát đủ & tự sửa mình"
   }
 ];

@@ -342,6 +342,8 @@ BOOK_TITLES = {
     "nhan-tuong-wagner-1901-pd": "Charles Wagner · Đời Sống Giản Dị (1901 · New York)",
     "nhan-tuong-le-ky-le-van-pd": "Lễ Ký · Lễ Vận — Thất Tình & Tu Dưỡng (Wikisource)",
     "nhan-tuong-palmer-1897-pd": "George H. Palmer · Tự Rèn Ngôn Từ (1897 · New York & Boston)",
+    "nhan-tuong-tuan-tu-giai-te-pd": "Tuân Tử · Giải Tế — Gỡ Điểm Mù Nhận Thức (Wikisource)",
+    "nhan-tuong-descartes-1903-pd": "René Descartes · Phương Pháp Sáng Rõ (1903 · Chicago & London)",
     # Tổng tập thực chứng tự chủ (PUBLIC-DOMAIN, 100% nghiên cứu YI-Chronos — 6/6 PDF)
     "bat-tu-thuc-chung-tong-hop": "Bát Tự Thực Chứng — Tổng Tập 40 Chuyên Khảo (v15.0)",
     "trach-nhat-xong-dat-tet-2027": "Trạch Nhật, Xuất Hành & Xông Đất Tết Đinh Mùi 2027 (Thực Chứng)",
@@ -533,6 +535,8 @@ BOOK_CATEGORIES = {
     "nhan-tuong-wagner-1901-pd": "Nhân Tướng Học",
     "nhan-tuong-le-ky-le-van-pd": "Nhân Tướng Học",
     "nhan-tuong-palmer-1897-pd": "Nhân Tướng Học",
+    "nhan-tuong-tuan-tu-giai-te-pd": "Nhân Tướng Học",
+    "nhan-tuong-descartes-1903-pd": "Nhân Tướng Học",
     "bat-tu-thuc-chung-tong-hop": "Tứ Trụ — Bát Tự",
     "trach-nhat-xong-dat-tet-2027": "Lịch — Phong Thuỷ",
 }
