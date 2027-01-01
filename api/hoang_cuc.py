@@ -23,7 +23,7 @@ router = APIRouter(prefix="/api/hoang-cuc", tags=["hoang-cuc"])
 
 
 def _current_year_vn() -> int:
-    return max(2026, datetime.now(ZoneInfo("Asia/Ho_Chi_Minh")).year)
+    return max(2027, datetime.now(ZoneInfo("Asia/Ho_Chi_Minh")).year)
 
 _SVG_HEADERS = {
     "X-Content-Type-Options": "nosniff",

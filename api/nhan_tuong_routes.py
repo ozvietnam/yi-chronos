@@ -6,8 +6,8 @@ Nguyên tắc vận hành & bảo mật:
   (`from api.nhan_tuong_routes import router as nhan_tuong_router` + `app.include_router(nhan_tuong_router)`).
 - Mở cho khách (stateless, 0-LLM, không ghi DB, không ghi đĩa, không log dữ liệu ảnh/sinh trắc).
 - Mọi endpoint phân tích đều gắn `Cache-Control: no-store`.
-- `/phan-tich-anh` tự tách `multipart/form-data` hoàn toàn trong `bytearray` RAM (KHÔNG dùng
-  `UploadFile` / `SpooledTemporaryFile` của Starlette vì Starlette tự tràn xuống `/tmp` ở > 1 MB!).
+- `/phan-tich-anh` đã ngừng hoạt động vĩnh viễn (`HTTP 410 Gone`) theo ADR-0057: mọi thao tác xem ảnh
+  chỉ chạy 100% cục bộ trên trình duyệt khách (0 byte ảnh gửi lên máy chủ).
 """
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ from pathlib import Path
 from typing import Any
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
-from fastapi.responses import Response as RawResponse
+from fastapi.responses import JSONResponse, Response as RawResponse
 from pydantic import BaseModel, Field, ValidationError
 
 from api.service_auth import optional_caller, rate_limit_caller
@@ -32,7 +32,6 @@ from engine.nhan_tuong.privacy import (
     MAX_IMAGE_BYTES,
     PrivacyValidationError,
     audit_ephemeral_biometric_payload,
-    zeroize_buffer,
 )
 from engine.nhan_tuong.schemas import DemeanorInput, FaceInput, NhanTuongRequest, T0ProfileRef
 from engine.nhan_tuong.service import phan_tich_nhan_tuong
@@ -54,12 +53,6 @@ def _resolve_svg_dir() -> Path:
         return embedded
     return _SVG_DIR
 
-_MAX_MULTIPART_BYTES = 3 * MAX_IMAGE_BYTES + 256 * 1024  # 3 ảnh × 5 MB + overhead header/JSON
-_MAX_PAYLOAD_JSON_BYTES = 64 * 1024
-_BOUNDARY_RE = re.compile(r'boundary=(?:"([^"]+)"|([^;\s]+))', re.IGNORECASE)
-_NAME_RE = re.compile(rb'(?:^|[;\s])name="([^"]+)"', re.IGNORECASE)
-_ALLOWED_FILE_FIELDS = frozenset({"face_image", "palm_image", "fingerprint_image"})
-
 _SVG_ALLOWLIST: dict[str, str] = {
     "tam-dinh": "tam-dinh-ngu-quan.svg",
     "ban-tay": "long-ban-tay-cheiro.svg",
@@ -78,84 +71,10 @@ def _han_muc(caller: dict = Depends(optional_caller)) -> None:
     rate_limit_caller(caller, bucket="nhan_tuong", limit=90, window_sec=3600)
 
 
-def _han_muc_anh(caller: dict = Depends(optional_caller)) -> None:
-    rate_limit_caller(caller, bucket="nhan_tuong_anh", limit=30, window_sec=3600)
-
-
 def _set_no_store(response: Response) -> None:
     response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
     response.headers["Pragma"] = "no-cache"
     response.headers["X-Content-Type-Options"] = "nosniff"
-
-
-def _parse_multipart_ram(raw: bytearray, content_type: str) -> tuple[str, dict[str, bytearray]]:
-    """Tách `multipart/form-data` bằng con trỏ `raw.find()` + `memoryview` (0 bản sao segment thừa!)."""
-    m = _BOUNDARY_RE.search(content_type or "")
-    if not m:
-        raise PrivacyValidationError("Thiếu boundary trong header multipart/form-data.")
-    boundary_str = m.group(1) or m.group(2)
-    try:
-        boundary = b"--" + boundary_str.encode("latin-1")
-    except UnicodeEncodeError as exc:
-        raise PrivacyValidationError("Header boundary không hợp lệ.") from exc
-
-    payload_json = "{}"
-    files: dict[str, bytearray] = {}
-    b_len = len(boundary)
-    n = len(raw)
-    pos = raw.find(boundary, 0)
-    if pos < 0:
-        return payload_json, files
-
-    mv = memoryview(raw)
-    try:
-        while pos >= 0:
-            part_start = pos + b_len
-            if part_start + 2 <= n and mv[part_start : part_start + 2].tobytes() == b"--":
-                break
-            if part_start + 2 <= n and mv[part_start : part_start + 2].tobytes() == b"\r\n":
-                part_start += 2
-            elif part_start < n and raw[part_start] == 10:
-                part_start += 1
-
-            next_pos = raw.find(boundary, part_start)
-            if next_pos < 0:
-                break
-            part_end = next_pos
-            if part_end >= 2 and raw[part_end - 2] == 13 and raw[part_end - 1] == 10:
-                part_end -= 2
-            elif part_end >= 1 and raw[part_end - 1] == 10:
-                part_end -= 1
-
-            sep_idx = raw.find(b"\r\n\r\n", part_start, part_end)
-            sep_len = 4
-            if sep_idx < 0:
-                sep_idx = raw.find(b"\n\n", part_start, part_end)
-                sep_len = 2
-            if sep_idx >= 0:
-                header_bytes = bytes(mv[part_start:sep_idx])
-                body_start = sep_idx + sep_len
-                body_len = part_end - body_start
-                nm = _NAME_RE.search(header_bytes)
-                if nm:
-                    field_name = nm.group(1).decode("utf-8", errors="ignore")
-                    if field_name == "payload_json":
-                        if body_len > _MAX_PAYLOAD_JSON_BYTES:
-                            raise PrivacyValidationError("payload_json vượt giới hạn kích thước cho phép.")
-                        payload_json = mv[body_start:part_end].tobytes().decode("utf-8", errors="strict")
-                    elif field_name in _ALLOWED_FILE_FIELDS:
-                        if body_len > MAX_IMAGE_BYTES:
-                            raise PrivacyValidationError(
-                                f"Ảnh {field_name} vượt giới hạn {MAX_IMAGE_BYTES // (1024 * 1024)} MB."
-                            )
-                        if body_len > 0:
-                            if field_name in files:
-                                zeroize_buffer(files[field_name])
-                            files[field_name] = bytearray(mv[body_start:part_end])
-            pos = next_pos
-    finally:
-        mv.release()
-    return payload_json, files
 
 
 @lru_cache(maxsize=4)
@@ -312,58 +231,25 @@ async def nhan_tuong_phan_tich(request: Request, response: Response) -> dict[str
         raise HTTPException(status_code=400, detail=str(exc)) from None
 
 
-@router.post("/phan-tich-anh", dependencies=[Depends(_han_muc_anh)])
-async def nhan_tuong_phan_tich_anh(request: Request, response: Response) -> dict[str, Any]:
-    """Phân tích ảnh RAM tạm (opt-in): tách multipart thuần RAM, hủy byte tức thì (0 tràn `/tmp`)."""
-    _set_no_store(response)
-    content_type = request.headers.get("content-type", "")
-    if "multipart/form-data" not in content_type.lower():
-        raise HTTPException(status_code=400, detail="Yêu cầu multipart/form-data khi gửi ảnh bộ nhớ tạm.")
-
-    raw_buf = bytearray()
-    files: dict[str, bytearray] = {}
-    try:
-        cl_header = request.headers.get("content-length")
-        if cl_header:
-            try:
-                if int(cl_header) > _MAX_MULTIPART_BYTES:
-                    raise PrivacyValidationError("Tổng dung lượng tải lên vượt giới hạn an toàn.")
-            except ValueError:
-                pass
-
-        async for chunk in request.stream():
-            if len(raw_buf) + len(chunk) > _MAX_MULTIPART_BYTES:
-                raise PrivacyValidationError("Tổng dung lượng tải lên vượt giới hạn an toàn.")
-            raw_buf.extend(chunk)
-
-        payload_json, files = _parse_multipart_ram(raw_buf, content_type)
-        zeroize_buffer(raw_buf)
-
-        try:
-            raw_payload = json.loads(payload_json or "{}")
-            if not isinstance(raw_payload, dict):
-                raise ValueError("payload_json phải là đối tượng JSON.")
-            audit_ephemeral_biometric_payload(raw_payload)
-            req = NhanTuongRequest(**raw_payload)
-        except PrivacyValidationError as exc:
-            raise HTTPException(status_code=400, detail=str(exc)) from None
-        except (json.JSONDecodeError, ValidationError, ValueError, UnicodeDecodeError):
-            raise HTTPException(status_code=422, detail="Dữ liệu payload_json chưa đúng lược đồ cho phép.") from None
-
-        report = phan_tich_nhan_tuong(
-            req,
-            face_image_bytes=files.get("face_image"),
-            palm_image_bytes=files.get("palm_image"),
-            fingerprint_image_bytes=files.get("fingerprint_image"),
-        )
-        return report.model_dump()
-    except PrivacyValidationError as exc:
-        raise HTTPException(status_code=400, detail=str(exc)) from None
-    finally:
-        zeroize_buffer(raw_buf)
-        for fb in files.values():
-            zeroize_buffer(fb)
-        files.clear()
+@router.post("/phan-tich-anh")
+async def nhan_tuong_phan_tich_anh() -> JSONResponse:
+    """Ngừng nhận ảnh lên máy chủ vĩnh viễn (ADR-0057): không đọc body, trả 410 Gone tức thì."""
+    return JSONResponse(
+        status_code=410,
+        headers={
+            "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
+            "Pragma": "no-cache",
+            "X-Content-Type-Options": "nosniff",
+        },
+        content={
+            "detail": (
+                "Kênh gửi ảnh lên máy chủ đã ngừng hoạt động để bảo vệ riêng tư tuyệt đối. "
+                "Vui lòng dùng Phòng Tự Soi cục bộ ngay trên trình duyệt của bạn (không gửi ảnh đi)."
+            ),
+            "retired_endpoint": "/api/nhan-tuong/phan-tich-anh",
+            "local_only_mode": True,
+        },
+    )
 
 
 @router.post("/doi-chieu-t0", dependencies=[Depends(_han_muc)])

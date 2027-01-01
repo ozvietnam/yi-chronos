@@ -15,7 +15,7 @@ async def _run(job_id: str) -> int:
         print(f"[runner] Job {job_id} not found", flush=True)
         return 1
 
-    print(f"[runner] START · job={job.job_id} · query='{job.query}'", flush=True)
+    print(f"[runner] START · job={job.job_id} · query_len={len(job.query or '')}", flush=True)
     job.progress_log.append(f"{time.strftime('%H:%M:%S')} START")
     save_job(job)
 

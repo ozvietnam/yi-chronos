@@ -66,7 +66,7 @@ def test_meta_svg_va_sach_12_tang():
     assert "galton" in body["monographs"][0]["slug"]
 
 
-def test_phan_tich_json_no_store_va_phan_tich_anh_ram():
+def test_phan_tich_json_no_store_va_phan_tich_anh_410_gone():
     client = _make_client()
     r = client.post(
         "/api/nhan-tuong/phan-tich",
@@ -85,46 +85,43 @@ def test_phan_tich_json_no_store_va_phan_tich_anh_ram():
     assert len(data["strata12_cards_matched"]) >= 1
     assert all("active_statement_vi" in c and c["active_statement_vi"] for c in data["strata12_cards_matched"])
 
-    # Multipart upload RAM tạm
+    # ADR-0057: mọi yêu cầu tới /phan-tich-anh đều bị từ chối tức thì bằng 410 Gone (không đọc ảnh, không 200/422)
     raw = _png_bytes()
     ru = client.post(
         "/api/nhan-tuong/phan-tich-anh",
         data={"payload_json": json.dumps({"face": {"camera_distance_cm": 150}})},
         files={"face_image": ("mat.png", raw, "image/png")},
     )
-    assert ru.status_code == 200
+    assert ru.status_code == 410
     assert "no-store" in ru.headers.get("cache-control", "")
-    rc = ru.json()["zero_storage_receipt"]
-    assert rc["bytes_received"] == len(raw)
-    assert rc["bytes_zeroized"] is True
-    assert rc["storage_persisted"] is False
-    assert rc["biometric_vector_persisted"] is False
+    assert ru.headers.get("x-content-type-options") == "nosniff"
+    assert ru.json()["local_only_mode"] is True
 
-    # Từ chối tệp giả mạo content-type image/jpeg
+    # Tệp giả mạo content-type image/jpeg cũng trả 410 Gone
     r_bad = client.post(
         "/api/nhan-tuong/phan-tich-anh",
         data={"payload_json": "{}"},
         files={"face_image": ("fake.jpg", b"hello-not-jpeg", "image/jpeg")},
     )
-    assert r_bad.status_code == 400
+    assert r_bad.status_code == 410
 
-    # Từ chối payload không phải multipart/form-data
+    # Payload không phải multipart/form-data cũng trả 410 Gone
     r_non_mp = client.post(
         "/api/nhan-tuong/phan-tich-anh",
         data={"payload_json": "{}"},
     )
-    assert r_non_mp.status_code == 400
+    assert r_non_mp.status_code == 410
 
-    # Từ chối payload JSON sai định dạng trong multipart
-    r_422 = client.post(
+    # JSON sai định dạng trong multipart cũng trả 410 Gone (tuyệt đối không trả 422)
+    r_malformed = client.post(
         "/api/nhan-tuong/phan-tich-anh",
         data={"payload_json": "{bad json"},
         files={"face_image": ("ok.png", raw, "image/png")},
     )
-    assert r_422.status_code == 422
+    assert r_malformed.status_code == 410
 
 
-def test_upload_anh_lon_hon_1mb_khong_tran_ra_tmp(monkeypatch):
+def test_upload_anh_lon_hon_1mb_tra_410_khong_tran_tmp(monkeypatch):
     import tempfile
 
     def _forbid_spool(*_args, **_kwargs):
@@ -139,13 +136,10 @@ def test_upload_anh_lon_hon_1mb_khong_tran_ra_tmp(monkeypatch):
         data={"payload_json": json.dumps({"face": {"camera_distance_cm": 150}})},
         files={"face_image": ("big.png", raw_big, "image/png")},
     )
-    assert r.status_code == 200
+    assert r.status_code == 410
     assert "no-store" in r.headers.get("cache-control", "")
     assert r.headers.get("x-content-type-options") == "nosniff"
-    rc = r.json()["zero_storage_receipt"]
-    assert rc["bytes_received"] == len(raw_big)
-    assert rc["bytes_zeroized"] is True
-    assert rc["storage_persisted"] is False
+    assert r.json()["local_only_mode"] is True
 
 
 def test_doi_chieu_t0_endpoint():
@@ -184,7 +178,7 @@ def test_phan_tich_json_chan_base64_va_landmark_tho():
         data={"payload_json": json.dumps({"face": {"embedding": [0.1, 0.2]}})},
         files={"face_image": ("ok.png", _png_bytes(), "image/png")},
     )
-    assert r3.status_code == 400
+    assert r3.status_code == 410
 
     # Chặn dict quá 32 khóa (ngu_quan_notes)
     r4 = client.post(

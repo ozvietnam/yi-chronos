@@ -52,7 +52,7 @@ def _bat_tu(birth_iso: str, gender: str, name: str, tz: str = "Asia/Ho_Chi_Minh"
         }
         return cot_cach, huong_dan
     except Exception as e:
-        logger.info("chan_dung bat_tu lỗi: %s", str(e)[:120])
+        logger.info("chan_dung bat_tu lỗi: %s", type(e).__name__)
         return {}, {}
 
 
@@ -107,7 +107,7 @@ def _tu_vi_menh(birth_iso: str, gender: str, tz: str, tu_hoa_phai: str | None = 
                         for k in cach_cuc_sach.ghep(ls) if not k["bi_pha"]][:6]
             dai_van = lsi.get("dai_van_hien_tai")
         except Exception as e:
-            logger.info("chan_dung cách cục lỗi: %s", str(e)[:120])
+            logger.info("chan_dung cách cục lỗi: %s", type(e).__name__)
         return {
             "menh_cung": ls.get("menh_branch"),
             "than_cung": ls.get("than_branch"),
@@ -127,7 +127,7 @@ def _tu_vi_menh(birth_iso: str, gender: str, tz: str, tu_hoa_phai: str | None = 
             "dai_van_hien_tai": dai_van,
         }
     except Exception as e:
-        logger.info("chan_dung tu_vi lỗi: %s", str(e)[:120])
+        logger.info("chan_dung tu_vi lỗi: %s", type(e).__name__)
         return {}
 
 
@@ -166,7 +166,7 @@ def _noi_tam(birth_iso: str, gender: str, tz: str) -> dict:
             "paradigm": cd.get("paradigm_note"),
         }
     except Exception as e:
-        logger.info("chan_dung noi_tam lỗi: %s", str(e)[:120])
+        logger.info("chan_dung noi_tam lỗi: %s", type(e).__name__)
         return {}
 
 
@@ -188,7 +188,7 @@ def _ha_lac(birth_iso: str, gender: str, tz: str, age: int) -> dict:
             "closing": hl.get("closing"),
         }
     except Exception as e:
-        logger.info("chan_dung ha_lac lỗi: %s", str(e)[:120])
+        logger.info("chan_dung ha_lac lỗi: %s", type(e).__name__)
         return {}
 
 
@@ -213,7 +213,7 @@ def _duyen(birth_iso: str, gender: str, tz: str, age: int, tu_hoa_phai: str | No
             "cach_van_hanh": ca.get("cach_van_hanh"),
         }
     except Exception as e:
-        logger.info("chan_dung duyen lỗi: %s", str(e)[:120])
+        logger.info("chan_dung duyen lỗi: %s", type(e).__name__)
         return {}
 
 
@@ -256,7 +256,7 @@ def _than_so(name: str, birth_iso: str) -> dict:
             }
         return out
     except Exception as e:
-        logger.info("chan_dung than_so lỗi: %s", str(e)[:120])
+        logger.info("chan_dung than_so lỗi: %s", type(e).__name__)
         return {}
 
 

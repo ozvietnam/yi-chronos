@@ -14,16 +14,19 @@ def test_runner_zero_raw_exception_in_progress_log() -> None:
     txt = RUNNER_PATH.read_text(encoding="utf-8")
     assert "Catalog sync failed: {e}" not in txt
     assert "Catalog sync failed: {type(e).__name__}" in txt
+    assert "query='{job.query}'" not in txt
+    assert "job.error = type(e).__name__" in txt
     assert "ERROR: {job.error}" in txt
 
 
-def test_runner_catalog_sync_masks_exception_message(monkeypatch) -> None:
+def test_runner_catalog_sync_masks_exception_message(monkeypatch, capsys) -> None:
     sentinel = "SECRET_DB_TOKEN_NEVER_LEAK"
+    query_sentinel = "PRIVATE_USER_QUERY_NEVER_LOG"
     saved = []
 
     fake_job = SimpleNamespace(
         job_id="synthetic-job-1",
-        query="synthetic query",
+        query=query_sentinel,
         provider="fake",
         model="fake",
         retriever="fake",
@@ -56,3 +59,8 @@ def test_runner_catalog_sync_masks_exception_message(monkeypatch) -> None:
     joined = "\n".join(fake_job.progress_log)
     assert "Catalog sync failed: RuntimeError" in joined
     assert sentinel not in joined
+    assert saved and "Catalog sync failed: RuntimeError" in "\n".join(saved[-1])
+    assert sentinel not in "\n".join(saved[-1])
+    captured = capsys.readouterr()
+    assert query_sentinel not in captured.out
+    assert f"query_len={len(query_sentinel)}" in captured.out

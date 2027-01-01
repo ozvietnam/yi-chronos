@@ -11,20 +11,19 @@ Tái sử dụng trọn vẹn:
 from __future__ import annotations
 
 from datetime import datetime
+import re
 from typing import Any
 
 from core.chronos import calculate_chronos_state
 from core.hexagram import compose_hexagram_binary, flip_line
 from core.yi64.derivations.mai_hoa_nntt import derivation_summary
 from engine.bat_tu.ngu_hanh_plain import ngu_hanh_plain_pair, ngu_hanh_relation
-from engine.lien_hoa.constants import TRIGRAM_ELEMENT
+from engine.lien_hoa.constants import ELEMENT_CONTROLS, ELEMENT_GENERATES, TRIGRAM_ELEMENT
 from engine.lien_hoa.quai_ops import hexagram_info, ho_binary
 
 METHOD_ID = "mai_hoa_hourly_v1"
 SOURCE_REF = "Thiệu Khang Tiết — Mai Hoa Dịch Số Toàn Tập (Niên Nguyệt Nhật Thời & Thể Dụng)"
-
-_SINH = {"mộc": "hỏa", "hỏa": "thổ", "thổ": "kim", "kim": "thủy", "thủy": "mộc"}
-_KHAC = {"mộc": "thổ", "thổ": "thủy", "thủy": "hỏa", "hỏa": "kim", "kim": "mộc"}
+_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 # 12 mốc giờ đại diện cho 12 địa chi (Tý bắt đầu 00:30, Sửu 02:00 ... Hợi 22:00).
 _CANH_GIO_MAU: tuple[tuple[str, str], ...] = (
@@ -54,11 +53,11 @@ _RELATION_COPY: dict[str, str] = {
 def _evaluate_the_dung(the_el: str, dung_el: str) -> dict[str, Any]:
     if the_el == dung_el:
         code = "bi_hoa"
-    elif _SINH.get(dung_el) == the_el:
+    elif ELEMENT_GENERATES.get(dung_el) == the_el:
         code = "dung_sinh_the"
-    elif _SINH.get(the_el) == dung_el:
+    elif ELEMENT_GENERATES.get(the_el) == dung_el:
         code = "the_sinh_dung"
-    elif _KHAC.get(the_el) == dung_el:
+    elif ELEMENT_CONTROLS.get(the_el) == dung_el:
         code = "the_khac_dung"
     else:
         code = "dung_khac_the"
@@ -142,7 +141,9 @@ def cast_mai_hoa_hourly(moment_iso: str, *, timezone: str = "Asia/Ho_Chi_Minh") 
 
 def cast_mai_hoa_day_hours(date_iso: str, *, timezone: str = "Asia/Ho_Chi_Minh") -> list[dict[str, Any]]:
     """Lập trọn 12 quẻ Mai Hoa cho 12 canh giờ (Tý → Hợi) của ngày `YYYY-MM-DD`."""
-    d_str = str(date_iso or "").strip()[:10]
+    d_str = str(date_iso or "").strip()
+    if not _DATE_RE.fullmatch(d_str):
+        raise ValueError("Ngày phải đúng định dạng YYYY-MM-DD.")
     datetime.strptime(d_str, "%Y-%m-%d")
     results: list[dict[str, Any]] = []
     for chi, hhmmss in _CANH_GIO_MAU:
