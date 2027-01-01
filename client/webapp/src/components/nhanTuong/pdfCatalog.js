@@ -1,4 +1,4 @@
-// Danh mục tường minh 84 ấn phẩm PDF cổ điển công cộng (42 Á Đông · 42 Phương Tây).
+// Danh mục tường minh 90 ấn phẩm PDF cổ điển công cộng (45 Á Đông · 45 Phương Tây).
 export const PDF_CATALOG = [
   {
     "id": "nhan-tuong-linh-khu-ngu-sac-pd",
@@ -503,5 +503,41 @@ export const PDF_CATALOG = [
     "tradition": "tay",
     "title": "Spinoza · Hiểu Cảm Xúc & An Vui (1901)",
     "sub": "8 tr A5 · Hóa giải thù hận, nhận diện cảm xúc & sống tỉnh táo"
+  },
+  {
+    "id": "nhan-tuong-luan-ngu-shuer-pd",
+    "tradition": "dong",
+    "title": "Luận Ngữ · Thuật Nhi",
+    "sub": "8 tr A5 · Dáng vẻ lúc nhàn cư, lắng nghe hòa giọng & ôn hòa nghiêm cẩn"
+  },
+  {
+    "id": "nhan-tuong-la-rochefoucauld-1896-pd",
+    "tradition": "tay",
+    "title": "La Rochefoucauld · Cách Ngôn (1896)",
+    "sub": "8 tr A5 · Vẻ khoan thai, âm điệu ánh mắt & nói đủ điều cần nói"
+  },
+  {
+    "id": "nhan-tuong-luan-ngu-cong-da-trang-pd",
+    "tradition": "dong",
+    "title": "Luận Ngữ · Công Dã Tràng",
+    "sub": "8 tr A5 · Nghe lời xem việc làm, khiêm tốn & tránh sắc mặt giả vờ"
+  },
+  {
+    "id": "nhan-tuong-la-bruyere-1885-pd",
+    "tradition": "tay",
+    "title": "La Bruyère · Quan Sát Nhân Tâm (1885)",
+    "sub": "8 tr A5 · Khiêm tốn làm nền thực lực, giọng tự nhiên & kể giản dị"
+  },
+  {
+    "id": "nhan-tuong-luan-ngu-ly-nhan-pd",
+    "tradition": "dong",
+    "title": "Luận Ngữ · Lý Nhân",
+    "sub": "8 tr A5 · Lòng trung thứ, chậm lời nhanh việc & tiết chế bền lâu"
+  },
+  {
+    "id": "nhan-tuong-hazlitt-1910-pd",
+    "tradition": "tay",
+    "title": "Hazlitt · Quan Sát Nhân Tâm (1910)",
+    "sub": "8 tr A5 · Biểu cảm tự nhiên, khoảng lặng & dấu ấn năm tháng"
   }
 ];
