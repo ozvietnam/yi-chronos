@@ -127,7 +127,7 @@ const matTroi = computed(() => diem(gocVongNam(props.luc.mat_troi.kinh_do), 60))
         <text x="0" y="186" class="trai">Kỳ Môn</text>
         <g v-for="(o, i) in ba.kyMon" :key="`k${i}`">
           <rect :x="f(x2(o.dau))" y="192" :width="f(x2(o.cuoi - o.dau) - 1)" height="18" rx="3" :fill="mau('ky_mon')" :opacity="o.nhan === 'Dương độn' ? 0.75 : 0.2" />
-          <text :x="x2((o.dau + o.cuoi) / 2)" y="205" class="tren">{{ o.nhan }}</text>
+          <text :x="x2((o.dau + o.cuoi) / 2)" y="205" :class="o.nhan === 'Dương độn' ? 'tren-duong' : 'tren'">{{ o.nhan }}</text>
         </g>
         <text x="0" y="227" class="trai">Hạ chí</text>
         <text :x="x2(180)" y="227" class="chon">Đông chí</text>
@@ -263,6 +263,10 @@ const matTroi = computed(() => diem(gocVongNam(props.luc.mat_troi.kinh_do), 60))
 }
 .hinh .tren {
   fill: var(--read-text);
+}
+.hinh .tren-duong {
+  fill: #140f0a;
+  font-weight: 600;
 }
 .tia {
   stroke: var(--read-han);

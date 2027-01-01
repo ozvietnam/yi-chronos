@@ -92,67 +92,69 @@ const moTa = computed(
   display: block;
 }
 .o {
-  fill: rgba(255, 255, 255, 0.035);
-  stroke: rgba(10, 17, 24, 0.9);
+  fill: var(--read-overlay-subtle);
+  stroke: var(--read-border);
   stroke-width: 1.5;
 }
 .o.hien-tai {
-  fill: rgba(31, 122, 109, 0.28);
+  fill: color-mix(in srgb, var(--read-jade) 24%, transparent);
+  stroke: var(--read-jade);
 }
 .chi {
-  fill: var(--text-secondary);
+  fill: var(--read-text-soft);
   font-size: 13.5px;
 }
 .chi.hien-tai {
-  fill: #d9fffa;
+  fill: var(--read-heading);
   font-weight: 700;
   font-size: 15px;
 }
 .moc-gio {
-  fill: var(--text-muted);
+  fill: var(--read-text-dim);
   font-size: 12.5px;
 }
 .dem {
   fill: none;
-  stroke: rgba(120, 140, 190, 0.38);
+  stroke: var(--read-text-dim);
+  stroke-opacity: 0.65;
   stroke-width: 5;
 }
 .ngay {
   fill: none;
-  stroke: #e8c95a;
+  stroke: var(--read-han);
   stroke-width: 5;
   stroke-linecap: round;
 }
 .moc-lan {
-  fill: #e8c95a;
-  stroke: #0a1118;
+  fill: var(--read-han);
+  stroke: var(--read-bg);
   stroke-width: 1.5;
 }
 .chu-giai line {
-  stroke: #e8c95a;
+  stroke: var(--read-han);
   stroke-width: 5;
   stroke-linecap: round;
 }
 .chu-giai text {
-  fill: var(--text-secondary);
+  fill: var(--read-text-soft);
   font-size: 12.5px;
 }
 .kim {
-  stroke: rgba(31, 122, 109, 0.72);
+  stroke: var(--read-jade);
   stroke-width: 1.4;
   stroke-dasharray: 2 4;
 }
 .dau-kim {
-  stroke: #0a1118;
+  stroke: var(--read-heading);
   stroke-width: 2;
 }
 .tam-lon {
-  fill: #c5f8f1;
+  fill: var(--read-heading);
   font-size: 26px;
   font-weight: 700;
 }
 .tam-nho {
-  fill: var(--text-secondary);
+  fill: var(--read-text-soft);
   font-size: 13.5px;
 }
 </style>
