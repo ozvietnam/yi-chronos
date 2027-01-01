@@ -5,7 +5,7 @@ import { resolve } from "node:path";
 import VoiceReadingPrompts from "./VoiceReadingPrompts.vue";
 
 describe("VoiceReadingPrompts", () => {
-  it("hiện sẵn 56 gợi ý câu đọc 5 giây kèm sơ đồ nhịp SVG và đổi nội dung khi chọn", async () => {
+  it("hiện sẵn 60 gợi ý câu đọc 5 giây kèm sơ đồ nhịp SVG và đổi nội dung khi chọn", async () => {
     const host = document.createElement("div");
     document.body.appendChild(host);
     const app = createApp(VoiceReadingPrompts);
@@ -13,7 +13,7 @@ describe("VoiceReadingPrompts", () => {
     await nextTick();
 
     const buttons = [...host.querySelectorAll("button.vrp-chip")];
-    expect(buttons).toHaveLength(56);
+    expect(buttons).toHaveLength(60);
     expect(host.querySelectorAll("svg.vrp-svg rect.vrp-bar")).toHaveLength(7);
     expect(buttons[0].getAttribute("aria-pressed")).toBe("true");
     expect(host.querySelector(".vrp-quote")?.textContent).toContain("tâm tôi bình tĩnh");
