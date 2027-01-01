@@ -76,9 +76,9 @@ THAP_THAN_FAMILY: dict[str, str] = {
     "Thực Thần": "Con cái / cấp dưới",
     "Thương Quan": "Con cái / cấp dưới",
     "Thiên Tài": "Cha / tài phụ",
-    "Chính Tài": "Vợ chính / tài chính ổn định",
-    "Thất Sát":  "Quyền / kẻ địch",
+    "Chính Tài": "Bạn đời / tài chính ổn định",
+    "Thất Sát":  "Áp lực / thử thách",
     "Chính Quan": "Chồng / cấp trên",
-    "Thiên Ấn":  "Mẹ kế / quý nhân",
+    "Thiên Ấn":  "Hỗ trợ gián tiếp / góc nhìn riêng",
     "Chính Ấn":  "Mẹ ruột / học vấn",
 }

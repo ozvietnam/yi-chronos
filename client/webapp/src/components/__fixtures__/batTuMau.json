@@ -2216,15 +2216,15 @@
   },
   "thap_than_meanings": {
    "Tỷ Kiên": "Anh em ngang vai, đồng nghiệp, cạnh tranh trực diện",
-   "Kiếp Tài": "Người cướp của, đối thủ ngầm, hao tổn tài lộc",
+   "Kiếp Tài": "Cạnh tranh, chia sẻ nguồn lực, cần giữ ranh giới tài chính",
    "Thực Thần": "Tài năng sáng tạo, hưởng thụ, nuôi dưỡng",
-   "Thương Quan": "Phá cách, nổi loạn, tài năng vượt khuôn khổ",
-   "Thiên Tài": "Tài lộc bất ngờ, đầu cơ, đào hoa",
+   "Thương Quan": "Phá cách, phản biện, tài năng vượt khuôn khổ",
+   "Thiên Tài": "Cơ hội tài chính linh hoạt, nguồn thu biến động",
    "Chính Tài": "Tài chính ổn định, lương cứng, vợ chính (Nam)",
-   "Thất Sát": "Quyền lực, áp lực dữ dội, tướng quân, đối thủ mạnh",
-   "Chính Quan": "Chức tước chính thống, kỷ luật, chồng (Nữ)",
-   "Thiên Ấn": "Quý nhân ngầm, mẹ kế, trí tuệ phi truyền thống",
-   "Chính Ấn": "Mẹ ruột, học vấn chính quy, ấn tín bảo hộ"
+   "Thất Sát": "Chịu áp lực lớn, quyết đoán, xử lý thử thách mạnh",
+   "Chính Quan": "Kỷ luật, vai trò chuẩn mực, chồng (Nữ)",
+   "Thiên Ấn": "Trí tuệ phi truyền thống, góc nhìn riêng, hỗ trợ gián tiếp",
+   "Chính Ấn": "Mẹ ruột, học vấn chính quy, nguồn nâng đỡ bền"
   },
   "thap_than_family_map": {
    "Tỷ Kiên": "Huynh đệ",
@@ -2232,10 +2232,10 @@
    "Thực Thần": "Con cái / cấp dưới",
    "Thương Quan": "Con cái / cấp dưới",
    "Thiên Tài": "Cha / tài phụ",
-   "Chính Tài": "Vợ chính / tài chính ổn định",
-   "Thất Sát": "Quyền / kẻ địch",
+   "Chính Tài": "Bạn đời / tài chính ổn định",
+   "Thất Sát": "Áp lực / thử thách",
    "Chính Quan": "Chồng / cấp trên",
-   "Thiên Ấn": "Mẹ kế / quý nhân",
+   "Thiên Ấn": "Hỗ trợ gián tiếp / góc nhìn riêng",
    "Chính Ấn": "Mẹ ruột / học vấn"
   },
   "thap_than_distribution": {
