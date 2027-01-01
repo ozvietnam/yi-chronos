@@ -3090,7 +3090,7 @@
       "demo_scenarios": [
         {
           "id": "so-sanh-phan-bo",
-          "label_vi": "So phân bố hình thái A/L/W",
+          "label_vi": "So phân bố vân cung, vân móc, vân xoáy",
           "facts": {
             "school_active": true,
             "doi_suy_dien_van_menh": false
