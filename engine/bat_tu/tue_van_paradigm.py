@@ -27,6 +27,17 @@ from __future__ import annotations
 import unicodedata
 
 from .constants import STEM_ELEMENT, BRANCH_ELEMENT
+from .tue_van_plain import tue_van_plain_pair
+
+_RELATION_TO_PLAIN_CODE: dict[str, str] = {
+    "chien_van_khac_tue": "chien",
+    "chien_tue_khac_van": "chien",
+    "xung": "xung",
+    "hoa": "hoa",
+    "tot_can_trung": "dong",
+    "tot_chi_trung": "dong",
+    "tot_hanh_dong": "dong",
+}
 
 
 # 10 Thiên Can — ngũ hành
@@ -186,9 +197,15 @@ def classify_van_tue(van_stem: str, van_branch: str, tue_stem: str, tue_branch: 
     priority_order = ["chien_van_khac_tue", "chien_tue_khac_van", "xung", "hoa", "tot_can_trung", "tot_chi_trung", "tot_hanh_dong"]
     relations.sort(key=lambda r: priority_order.index(r["type"]) if r["type"] in priority_order else 999)
 
+    primary = relations[0]
+    plain_code = _RELATION_TO_PLAIN_CODE.get(primary["type"])
+    is_tinh_lam = bool(van_stem and van_branch and van_stem == tue_stem and van_branch == tue_branch)
+
     return {
-        "primary": relations[0],
+        "primary": primary,
         "all_relations": relations,
+        "plain_dual": tue_van_plain_pair(plain_code) if plain_code else None,
+        "tinh_lam_plain": tue_van_plain_pair("tue_van_tinh_lam") if is_tinh_lam else None,
         "source": "Trích Thiên Tủy bình chú — Nhậm Thiết Tiều, Chương 28 Tuế Vận",
         "paradigm_guard": (
             "⚠️ Đây là ĐỘNG LỰC KHÍ giữa Đại Vận và Lưu Niên — không khẳng định kết quả cố định. "
