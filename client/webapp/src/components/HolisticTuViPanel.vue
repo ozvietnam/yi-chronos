@@ -115,7 +115,16 @@ async function khiMo(e) {
     const tt = asPlainObj(data?.thanh_troc)
     const t1 = asPlainObj(data?.tier1_plain_vi)
     const rawAxes = Array.isArray(t1?.temperament_axes) ? t1.temperament_axes.filter(asPlainObj) : []
-    if (!data || !tt || !t1 || rawAxes.length === 0 || !Number.isFinite(Number(tt.thanh_ratio))) {
+    if (
+      !data ||
+      !tt ||
+      !t1 ||
+      rawAxes.length === 0 ||
+      typeof tt.thanh_ratio !== 'number' ||
+      !Number.isFinite(tt.thanh_ratio) ||
+      tt.thanh_ratio < 0 ||
+      tt.thanh_ratio > 1
+    ) {
       loi.value = 'Dữ liệu kiểm chứng toàn cục chưa hợp lệ. Bạn thử mở lại sau nhé.'
       return
     }
@@ -144,7 +153,7 @@ async function khiMo(e) {
           {{ ketQua.tier1_plain_vi.headline }}
         </p>
 
-        <div class="htv-badges">
+        <div v-if="thanhTroc.has_counterbalance || thanhTroc.vo_chinh_dieu_menh || thanhTroc.has_tuan_triet_menh" class="htv-badges">
           <span v-if="thanhTroc.has_counterbalance" class="htv-badge htv-badge-balance">
             Đan xen cả lực đỡ &amp; lực ma sát
           </span>
@@ -166,7 +175,7 @@ async function khiMo(e) {
             <div class="htv-bar-troc" :style="{ width: `${trocPct}%` }"></div>
           </div>
           <p class="htv-sub">
-            {{ thanhTroc.label_vi }} · Mốc nền trung bình mẫu tham chiếu: ~{{ baselinePct }}%.
+            <template v-if="thanhTroc.label_vi">{{ thanhTroc.label_vi }} · </template>Mốc nền trung bình mẫu tham chiếu: ~{{ baselinePct }}%.
           </p>
         </section>
 

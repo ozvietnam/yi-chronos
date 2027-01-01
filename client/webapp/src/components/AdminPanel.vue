@@ -659,7 +659,8 @@ function isValidXuOverview(o) {
     o &&
       o.status === "ok" &&
       asPlainObj(o.by_category) &&
-      Number.isFinite(Number(o.xu_vnd)) &&
+      typeof o.xu_vnd === "number" &&
+      Number.isFinite(o.xu_vnd) &&
       asPlainObj(o.fees),
   );
 }
@@ -704,7 +705,7 @@ async function createPromo() {
     if (!alive) return;
     if (!r.ok) { promoMsg.value = errMsg(d, `Lỗi ${r.status}`); return; }
     const created = asPlainObj(d?.code);
-    if (!created || typeof created.code !== "string" || !created.code) { promoMsg.value = "Phản hồi tạo mã chưa hợp lệ."; return; }
+    if (!created || typeof created.code !== "string" || !created.code || typeof created.xu !== "number" || !Number.isFinite(created.xu)) { promoMsg.value = "Phản hồi tạo mã chưa hợp lệ."; return; }
     promoMsg.value = `Đã tạo mã ${created.code} (+${created.xu} xu).`;
     promoForm.value = { code: "", xu: 50, campaign: "", per_user_once: true, max_total: null };
     await loadXuTab();
