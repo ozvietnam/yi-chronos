@@ -958,4 +958,83 @@ describe("BatTuPanel: năm mục đời sống", () => {
     expect(tier3.querySelector('[data-test="suc-dung-than"]')).not.toBeNull();
     expect(tier3.querySelector('[data-test="dung-than-doc-hai"]')).not.toBeNull();
   });
+
+  it("gửi đúng birth_province/birth_longitude từ hồ sơ vào castBatTu + batTuHolistic và chép kèm hình tượng không PII", async () => {
+    const { activePerson } = await import("../stores/userDataStore.js");
+    const origPerson = activePerson.value;
+    const origClip = navigator.clipboard;
+    const copied = [];
+    const sentBodies = [];
+    activePerson.value = {
+      ...origPerson,
+      birth_place: "Điện Biên",
+      birth_longitude: Number.NaN,
+    };
+    const prevFetch = globalThis.fetch;
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText: vi.fn(async (t) => { copied.push(t); }) },
+    });
+    vi.stubGlobal("fetch", vi.fn(async (url, opt = {}) => {
+      const u = String(url);
+      if (u.endsWith("/api/bat-tu/cast") || u.endsWith("/api/bat-tu/holistic")) {
+        sentBodies.push({ u, body: JSON.parse(opt.body || "{}") });
+      }
+      if (u.endsWith("/api/bat-tu/holistic")) {
+        const holPayload = {
+          holistic: {
+            gio_mat_troi_that: { summary_vi: "Giờ Mặt Trời thật tại Điện Biên." },
+            hinh_tuong_mua: {
+              title_vi: "Đất ẩm vườn nhà vào giữa xuân tươi rộ cần tia nắng đều",
+              tuong_doi_song_hien_dai: "Bếp trung tâm chuẩn bị thực đơn",
+              co_che_can_bang_vi: "Cắt gọn đầu việc trùng lặp để ca làm luôn mượt.",
+            },
+          },
+        };
+        return {
+          ok: true,
+          status: 200,
+          headers: new Headers({ "content-type": "application/json" }),
+          json: async () => holPayload,
+          text: async () => JSON.stringify(holPayload),
+        };
+      }
+      const duong = Object.keys(DUONG).find((d) => u.endsWith(d));
+      const payload = duong ? DUONG[duong]() : {};
+      return {
+        ok: true,
+        status: 200,
+        headers: new Headers({ "content-type": "application/json" }),
+        json: async () => payload,
+        text: async () => JSON.stringify(payload),
+      };
+    }));
+    const { default: BatTuPanel } = await import("./BatTuPanel.vue");
+    const h = document.createElement("div");
+    document.body.appendChild(h);
+    const a = createApp(BatTuPanel);
+    a.mount(h);
+    try {
+      await cho();
+      const castReq = sentBodies.find((x) => x.u.endsWith("/api/bat-tu/cast"));
+      const holReq = sentBodies.find((x) => x.u.endsWith("/api/bat-tu/holistic"));
+      expect(castReq?.body?.birth_province).toBe("Điện Biên");
+      expect(castReq?.body).not.toHaveProperty("birth_longitude");
+      expect(holReq?.body?.birth_province).toBe("Điện Biên");
+      expect(holReq?.body).not.toHaveProperty("birth_longitude");
+
+      h.querySelector('[data-test="btn-copy-tu-tru"]').click();
+      await cho();
+      expect(copied.length).toBe(1);
+      expect(copied[0]).toContain("Hình tượng theo mùa: Đất ẩm vườn nhà");
+      expect(copied[0]).toContain("Đối chiếu đời sống 2027: Bếp trung tâm chuẩn bị thực đơn");
+      expect(copied[0]).not.toMatch(/1990-03-15|1990|08:20|Điện Biên|Lá mẫu/);
+    } finally {
+      activePerson.value = origPerson;
+      Object.defineProperty(navigator, "clipboard", { configurable: true, value: origClip });
+      a.unmount();
+      h.remove();
+      globalThis.fetch = prevFetch;
+    }
+  });
 });
