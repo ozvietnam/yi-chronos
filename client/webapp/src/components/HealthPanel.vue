@@ -261,7 +261,7 @@ const sk = computed(() => data.value?.suc_khoe_sau);
               ({{ cauNoiData.hai_mat.bat_tu_KHI_NAO.the_trang.manh_yeu }})</p>
             <p v-if="cauNoiData.hai_mat.bat_tu_KHI_NAO.khi_nam"><b>Khí năm:</b>
               {{ cauNoiData.hai_mat.bat_tu_KHI_NAO.khi_nam.luc_khi }}
-              <small>(trung vận {{ cauNoiData.hai_mat.bat_tu_KHI_NAO.khi_nam.trung_van }})</small></p>
+              <small data-test="health-bridge-trungvan">(trung vận {{ cauNoiData.hai_mat.bat_tu_KHI_NAO.khi_nam.trung_van }}<template v-if="cauNoiData.hai_mat.bat_tu_KHI_NAO.khi_nam.trung_van_plain?.plain_role"> · {{ cauNoiData.hai_mat.bat_tu_KHI_NAO.khi_nam.trung_van_plain.plain_role }}</template>)</small></p>
             <p><b>Kỳ cần giữ:</b></p>
             <ul>
               <li v-for="(t, i) in cauNoiData.hai_mat.bat_tu_KHI_NAO.thang_can_giu" :key="'t' + i">{{ t }}</li>
@@ -479,6 +479,9 @@ const sk = computed(() => data.value?.suc_khoe_sau);
             <strong :data-strength="sk.constitution_strength">{{ sk.constitution_strength.toUpperCase() }}</strong>
           </div>
         </div>
+        <p v-if="sk.day_master_plain?.tuong_thien_nhien && sk.day_master_plain?.tuong_doi_song_hien_dai" class="hp-muted" data-test="health-sk-dm-plain">
+          <strong>Hình tượng đời thường:</strong> {{ sk.day_master_plain.tuong_thien_nhien }} — {{ sk.day_master_plain.tuong_doi_song_hien_dai }}
+        </p>
       </article>
 
       <!-- Chấn thương analysis -->
@@ -501,6 +504,9 @@ const sk = computed(() => data.value?.suc_khoe_sau);
           :style="{ borderLeftColor: ELEMENT_COLOR[w.element] }">
           <h4>{{ w.tang }} <small>(chủ {{ w.the }})</small></h4>
           <p class="hp-reason">{{ w.reason }}</p>
+          <p v-if="w.plain_dual?.when_low" class="hp-muted" data-test="health-sk-weak-plain">
+            <strong>Gợi ý đời thường:</strong> {{ w.plain_dual.when_low }}
+          </p>
           <ul class="hp-bieu-hien">
             <li v-for="(b, j) in w.bieu_hien" :key="j">{{ b }}</li>
           </ul>

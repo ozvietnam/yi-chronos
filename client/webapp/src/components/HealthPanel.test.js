@@ -283,5 +283,78 @@ describe("nguHanhHinhTuong & HealthPanel (0054)", () => {
     expect(h3).toBe("Tạng phủ bẩm sinh");
     expect(h4).toContain("Phế");
     expect(/[\u4e00-\u9fff]/.test(h3 + h4)).toBe(false);
+    expect(host.querySelector('[data-test="health-sk-dm-plain"]')).toBeNull();
+    expect(host.querySelector('[data-test="health-sk-weak-plain"]')).toBeNull();
+  });
+
+  it("hiện Cặp Hình Tượng Kép 2027 ở Sức khỏe sâu & vai trung vận Cầu nối khi API trả về (Đợt 385)", async () => {
+    batTuSucKhoeSau.mockResolvedValue({
+      suc_khoe_sau: {
+        day_master_element: "thủy",
+        day_master_plain: {
+          tuong_thien_nhien: "Dòng sông mềm chảy vòng qua nhiều địa hình",
+          tuong_doi_song_hien_dai: "Mạng lưới luân chuyển thông tin và phản hồi linh hoạt",
+        },
+        constitution_tang: "Thận",
+        constitution_the: "xương tủy",
+        constitution_strength: "yếu",
+        chan_thuong_input: "",
+        weakness_tang_list: [
+          {
+            element: "kim",
+            tang: "Phế",
+            the: "da lông",
+            reason: "Mẫu",
+            bieu_hien: ["Khô da"],
+            plain_dual: { when_low: "Dễ thiếu ranh kết thúc, nên chốt danh sách ưu tiên gọn." },
+          },
+        ],
+        dietary_duong: ["Uống đủ nước"],
+        dietary_tranh: ["Đồ lạnh"],
+        lifestyle: ["Ngủ trước 23h"],
+        dai_van_hoi_phuc: "Ổn định.",
+        iron_rule_note: "Nội dung chỉ tham khảo lối sống, không thay thế chẩn đoán hay điều trị y khoa.",
+      },
+      markdown: "",
+    });
+    dongYCauNoiSucKhoe.mockResolvedValue({
+      status: "ok",
+      dong_thuan_tang: { khop_tang: true, do_tin: "cao" },
+      hai_mat: {
+        tu_vi_CAI_GI: { available: false },
+        bat_tu_KHI_NAO: {
+          available: true,
+          the_trang: { tang_chu: "Thận", manh_yeu: "nhược", the_element: "Thủy" },
+          khi_nam: {
+            luc_khi: "Thiếu Âm",
+            trung_van: "Thủy",
+            trung_van_plain: { plain_role: "Kết nối và thích nghi" },
+          },
+          thang_can_giu: ["Tháng 11"],
+        },
+      },
+      cau_noi: [],
+      disclaimer: "Dưỡng phòng.",
+    });
+    const host = document.createElement("div");
+    document.body.appendChild(host);
+    const app = createApp({ render: () => h(HealthPanel) });
+    app.mount(host);
+    mounted.push({ app, host });
+    await nextTick();
+
+    host.querySelector(".hp-btn")?.click();
+    await flushPromises();
+    const dmPlain = host.querySelector('[data-test="health-sk-dm-plain"]')?.textContent || "";
+    const weakPlain = host.querySelector('[data-test="health-sk-weak-plain"]')?.textContent || "";
+    expect(dmPlain).toContain("Dòng sông mềm chảy vòng qua nhiều địa hình");
+    expect(dmPlain).toContain("Mạng lưới luân chuyển thông tin và phản hồi linh hoạt");
+    expect(weakPlain).toContain("Dễ thiếu ranh kết thúc, nên chốt danh sách ưu tiên gọn.");
+    expect(/[\u4e00-\u9fff]/.test(dmPlain + weakPlain)).toBe(false);
+
+    host.querySelector(".hp-btn-bridge")?.click();
+    await flushPromises();
+    const tvText = host.querySelector('[data-test="health-bridge-trungvan"]')?.textContent || "";
+    expect(tvText).toContain("trung vận Thủy · Kết nối và thích nghi");
   });
 });
