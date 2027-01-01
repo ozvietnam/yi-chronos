@@ -3,7 +3,7 @@
 Kết hợp:
 1. Bát Tự Lưu Nguyệt — 12 can chi tháng + tương tác ngũ hành với bản mệnh
 2. Đông y Tạng phủ — giờ vượng kinh của từng địa chi tháng
-3. Gợi ý dưỡng sinh thường ngày theo đúng từng hành (không dùng mẫu cứng riêng một người)
+3. Gợi ý dưỡng sinh cá nhân hóa theo cặp (hành tháng × hành bản mệnh), không dùng mẫu cứng riêng một người
 
 Lưu ý đọc đồng dạng: lịch phản ánh nhịp khí theo tháng để chủ động điều chỉnh
 sinh hoạt, không dự đoán ngày cụ thể phát sinh bệnh.
@@ -22,43 +22,42 @@ _KHAC = {"mộc": "thổ", "thổ": "thủy", "thủy": "hỏa", "hỏa": "kim",
 
 _ROLE_LABELS: dict[str, dict[str, tuple[str, str]]] = {
     "mộc": {
-        "nuoi": ("🟢", "Tháng nuôi dưỡng — hợp hồi sức và nạp nền"),
-        "dong": ("🟢", "Tháng đồng hành — dễ chủ động bắt tay làm"),
-        "tiet": ("🟡", "Tháng tiêu năng lượng — nên chia nhịp nghỉ"),
-        "hao": ("🟠", "Tháng dễ tốn sức — ưu tiên giữ đều bữa ăn"),
-        "ap": ("🔴", "Tháng chịu sức ép — giữ ấm cổ vai và giảm tải"),
+        "nuoi": ("🟢", "Nuôi dưỡng gân gan — hợp hồi sức"),
+        "dong": ("🟢", "Đồng hành — dễ chủ động bắt tay làm"),
+        "tiet": ("🟡", "Tỏa nhiệt nhanh — nên chia nhịp nghỉ"),
+        "hao": ("🟠", "Tiêu sức giữ nhịp — giữ đều bữa ăn"),
+        "ap": ("🔴", "Chịu sức ép — che ấm cổ vai, giảm tải"),
     },
     "hỏa": {
-        "nuoi": ("🟢", "Tháng tiếp thêm lực — hợp lấy lại độ bền"),
-        "dong": ("🟢", "Tháng sáng rõ — dễ đẩy việc cần nhiệt huyết"),
-        "tiet": ("🟡", "Tháng xả lực ra ngoài — bớt ôm việc phụ"),
-        "hao": ("🟠", "Tháng dễ cạn hơi — chừa giờ lắng buổi chiều"),
-        "ap": ("🔴", "Tháng dễ lạnh trong — giữ ấm lưng và ngủ sớm"),
+        "nuoi": ("🟢", "Tiếp lực ấm — thuận lấy lại độ bền"),
+        "dong": ("🟢", "Sáng rõ — hợp thúc việc cần nhiệt huyết"),
+        "tiet": ("🟡", "Xả lực ra ngoài — bớt ôm việc phụ"),
+        "hao": ("🟠", "Dễ cạn hơi — chừa giờ lắng buổi chiều"),
+        "ap": ("🔴", "Dễ lạnh trong — giữ ấm lưng, ngủ sớm"),
     },
     "thổ": {
-        "nuoi": ("🟢", "Tháng bồi nền — hợp ổn định nhịp ăn ngủ"),
-        "dong": ("🟢", "Tháng vững vàng — thuận dựng thói quen dài"),
-        "tiet": ("🟡", "Tháng rút sức đều — chú ý đường thở sạch"),
-        "hao": ("🟠", "Tháng dễ hao sức — tránh thức khuya dài ngày"),
-        "ap": ("🔴", "Tháng dễ căng cơ — thả lỏng vai lưng thường xuyên"),
+        "nuoi": ("🟢", "Bồi nền chắc — thuận ổn định ăn ngủ"),
+        "dong": ("🟢", "Vững vàng — hợp dựng thói quen dài"),
+        "tiet": ("🟡", "Rút sức đều — giữ đường thở sạch"),
+        "hao": ("🟠", "Hao lực bền — tránh thức khuya dài ngày"),
+        "ap": ("🔴", "Dễ căng cơ bụng — thả lỏng vai thường xuyên"),
     },
     "kim": {
-        "nuoi": ("🟢", "Tháng nâng đỡ — thuận sắp lại nề nếp sống"),
-        "dong": ("🟢", "Tháng gọn rõ — hợp chốt kế hoạch vừa sức"),
-        "tiet": ("🟡", "Tháng dễ khô mệt — bổ sung nước ấm rải đều"),
-        "hao": ("🟠", "Tháng hao lực bền — hạn chế chạy đua tiến độ"),
-        "ap": ("🔴", "Tháng dễ nóng trong — hạ nhịp tối, bớt đồ cay"),
+        "nuoi": ("🟢", "Nâng đỡ nề nếp — thuận sắp gọn sinh hoạt"),
+        "dong": ("🟢", "Gọn rõ — dễ chốt kế hoạch vừa sức"),
+        "tiet": ("🟡", "Dễ khô mệt — uống nước ấm rải đều"),
+        "hao": ("🟠", "Mệt do gánh việc — hạn chế đua tiến độ"),
+        "ap": ("🔴", "Dễ nóng trong — hạ nhịp tối, bớt cay"),
     },
     "thủy": {
-        "nuoi": ("🟢", "Tháng tích lực — hợp nghỉ ngơi và đọc sâu"),
-        "dong": ("🟢", "Tháng thuận dòng — dễ thích ứng việc mới"),
-        "tiet": ("🟡", "Tháng tỏa sức dần — giữ giờ nghỉ ngắn xen kẽ"),
-        "hao": ("🟠", "Tháng dễ mỏi mắt — giảm màn hình sát giờ ngủ"),
-        "ap": ("🔴", "Tháng dễ nặng bụng — ăn thanh đạm, đúng giờ"),
+        "nuoi": ("🟢", "Tích lực sâu — thuận nghỉ ngơi đọc chậm"),
+        "dong": ("🟢", "Thuận dòng — dễ thích ứng việc mới"),
+        "tiet": ("🟡", "Tỏa sức dần — xen giờ nghỉ ngắn"),
+        "hao": ("🟠", "Dễ mỏi mắt — giảm màn hình sát ngủ"),
+        "ap": ("🔴", "Dễ nặng bụng — ăn thanh đạm đúng giờ"),
     },
 }
 
-# Tương thích các mã tra cứu cũ (đã chuyển 100% sang tiếng Việt thường, đủ 5 hành)
 DM_MONTH_PARADIGM: dict[str, dict[str, str]] = {}
 for _dm_el, _roles in _ROLE_LABELS.items():
     _row: dict[str, str] = {}
@@ -78,123 +77,154 @@ for _dm_el, _roles in _ROLE_LABELS.items():
         _row[f"{_rk}_meaning"] = _m
     DM_MONTH_PARADIGM[_dm_el] = _row
 
-# Gợi ý dưỡng sinh theo hành tháng × vai trò đối với bản mệnh (0 nhánh rỗng "Tổng quát")
-ELEMENT_HEALTH_GUIDE: dict[str, dict] = {
-    "thủy": {
-        "tang_dac_biet": "Thận · Bàng quang",
-        "tuong_so_goi_y": "650.070 (giữ ấm thận khí)",
-        "hanh_dong": [
-            "Tăng đậu đen, mè đen, canh hầm ấm buổi tối",
-            "Ngủ trước 23h và giữ ấm gan bàn chân",
-            "Đi bộ thong thả, hít thở sâu bằng bụng",
-        ],
-        "tranh": ["Ăn quá mặn", "Ngồi lạnh lâu không xoay người"],
-    },
-    "mộc": {
-        "tang_dac_biet": "Gan · Mật · Gân cơ",
-        "tuong_so_goi_y": "640 (dịu gan, giãn gân)",
-        "hanh_dong": [
-            "Ưu tiên rau lá xanh đậm, đậu xanh, táo đỏ",
-            "Vươn vai và giãn cơ nhẹ mỗi buổi sáng",
-            "Đi bộ trên mặt phẳng, tránh bật nhảy đột ngột",
-        ],
-        "tranh": ["Rượu bia mạnh", "Cà phê đặc sau 15h", "Nén bực tức kéo dài"],
-    },
-    "hỏa": {
-        "tang_dac_biet": "Tim · Tiểu trường",
-        "tuong_so_goi_y": "640.30.80 (hạ nhịp, ngủ êm)",
-        "hanh_dong": [
-            "Dùng trà sen nhạt, đậu đỏ hoặc hạt sen ấm",
-            "Thư giãn mắt và thở chậm 15 phút buổi tối",
-            "Chia nhỏ việc căng thành các chặng ngắn",
-        ],
-        "tranh": ["Tranh luận gay gắt sát giờ nghỉ", "Đồ cay nóng liên tục", "Thức khuya"],
-    },
-    "thổ": {
-        "tang_dac_biet": "Tỳ · Dạ dày",
-        "tuong_so_goi_y": "650.30.820 (ổn định tiêu hóa)",
-        "hanh_dong": [
-            "Ăn gạo lứt, bí đỏ, khoai lang và cháo ấm",
-            "Giữ đúng giờ ăn sáng trước 8h30",
-            "Xoa bụng nhẹ theo chiều kim đồng hồ sau bữa",
-        ],
-        "tranh": ["Đồ lạnh sống buổi tối", "Bỏ bữa sáng", "Vừa ăn vừa làm việc gấp"],
-    },
-    "kim": {
-        "tang_dac_biet": "Phổi · Đại trường · Vùng cổ vai",
-        "tuong_so_goi_y": "80.20 (thông thoáng hô hấp)",
-        "hanh_dong": [
-            "Ăn lê hấp, củ cải trắng, mộc nhĩ trắng ấm",
-            "Đeo khăn mỏng khi gặp gió lạnh hoặc máy lạnh",
-            "Tập thở bụng chậm 10 nhịp mỗi sáng sớm",
-        ],
-        "tranh": ["Gió lùa thẳng gáy", "Nói lớn kéo dài nơi khô lạnh", "Ôm việc quá sức"],
-    },
+# Thực đơn & tượng số nền theo hành tháng
+_MONTH_ELEMENT_BASE: dict[str, dict] = {
+    "thủy": {"tang": "Thận · Bàng quang", "code": "650.070", "food": "đậu đen, mè đen"},
+    "mộc": {"tang": "Gan · Mật · Gân cơ", "code": "640", "food": "rau lá xanh, đậu xanh"},
+    "hỏa": {"tang": "Tim · Tiểu trường", "code": "640.30.80", "food": "đậu đỏ, hạt sen"},
+    "thổ": {"tang": "Tỳ · Dạ dày", "code": "650.30.820", "food": "gạo lứt, bí đỏ"},
+    "kim": {"tang": "Phổi · Đại trường", "code": "80.20", "food": "lê hấp, củ cải trắng"},
 }
 
-_DM_ELEMENT_CARE_NOTE: dict[str, dict[str, str]] = {
+# Hành động, điều tránh và tương tác cá nhân hóa sâu theo ĐÚNG hành bản mệnh (5×5 khác biệt thật)
+_DM_MONTHLY_PROFILE: dict[str, dict] = {
     "mộc": {
-        "🟢": "Bản mệnh Mộc được tiếp nhựa tốt: tranh thủ rèn sức bền bằng đi bộ sớm và ngủ đúng giờ.",
-        "🟡": "Bản mệnh Mộc dễ tỏa sức nhanh: xen nghỉ ngắn để mắt và cổ vai không bị mỏi âm ỉ.",
-        "🟠": "Bản mệnh Mộc tiêu lực giữ nhịp: ăn ấm, đúng bữa để tránh nặng bụng chiều.",
-        "🔴": "Kim ép Mộc: che gió vùng gáy, bớt lịch họp sát giờ và giãn vai mỗi 2 tiếng.",
+        "code_suffix": "mềm gân",
+        "actions": {
+            "🟢": "Tập đi bộ nhanh buổi sớm cùng bữa {food}; vươn sườn nhẹ.",
+            "🟡": "Ngồi yên nhắm mắt mười lăm phút tối, thêm {food} ấm.",
+            "🟠": "Ăn sáng đúng giờ với {food}, xoa bụng theo vòng tròn.",
+            "🔴": "Đeo khăn cổ tránh gió máy lạnh; tối ăn {food} ấm bụng.",
+        },
+        "avoid": {
+            "🟢": ["Rượu bia mạnh", "Gắng sức đột ngột ở gân chân"],
+            "🟡": ["Tranh luận gắt khuya", "Cà phê đặc sau 15h"],
+            "🟠": ["Bỏ bữa sáng", "Nước đá lạnh buổi tối"],
+            "🔴": ["Gió lùa trực tiếp gáy", "Ôm việc ngoài lịch tuần"],
+        },
+        "cross": {
+            "🟢": "Nhựa Mộc đang đầy: giữ thói quen khởi động sớm để bền sức cả quý.",
+            "🟡": "Cẩn trọng mỏi mắt do ánh sáng màn hình khi làm việc liên tục.",
+            "🟠": "Dễ chướng hơi lúc trưa nếu ăn vội ngay cạnh bàn làm việc.",
+            "🔴": "Kim ép Mộc: giảm họp nối tiếp và xoay vai đều mỗi hai giờ.",
+        },
     },
     "hỏa": {
-        "🟢": "Bản mệnh Hỏa sáng ấm vừa vặn: giữ giờ ngủ đều để không hụt hơi cuối tuần.",
-        "🟡": "Bản mệnh Hỏa dễ xả nhiệt nhiều: giảm bớt đồ chiên cay và tăng nước ấm nhẹ.",
-        "🟠": "Bản mệnh Hỏa hao lực bền: bớt nhận thêm mục tiêu gấp trong tháng này.",
-        "🔴": "Thủy lấn Hỏa: giữ ấm thắt lưng và cổ chân, ưu tiên vận động dịu trong nhà.",
+        "code_suffix": "đều tâm",
+        "actions": {
+            "🟢": "Đạp xe chậm hoặc bơi nhẹ giờ mát, bổ sung {food}.",
+            "🟡": "Đọc sách giấy giảm ánh đèn gắt, nhâm nhi {food} nhạt.",
+            "🟠": "Nghỉ trưa hai mươi phút nơi râm thoáng, dùng {food}.",
+            "🔴": "Giữ ấm thắt lưng và cổ chân chiều lạnh, ưu tiên {food}.",
+        },
+        "avoid": {
+            "🟢": ["Vận động quá ngưỡng giữa nắng", "Căng cảm xúc đột ngột"],
+            "🟡": ["Đồ chiên cay nóng liên tục", "Chơi game khuya kích nhịp tim"],
+            "🟠": ["Chạy nhiều việc gấp song song", "Trà đặc lúc bụng đói"],
+            "🔴": ["Tắm khuya nước lạnh", "Mặc phong phanh khi trở gió"],
+        },
+        "cross": {
+            "🟢": "Hỏa ấm đều nhịp: rất hợp duy trì thể thao nhẹ bốn buổi mỗi tuần.",
+            "🟡": "Tránh tích nhiệt buổi chiều bằng nước ấm từng ngụm nhỏ.",
+            "🟠": "Chừa một buổi tối trống hẳn lịch mỗi tuần để tim mạch lắng lại.",
+            "🔴": "Thủy lấn Hỏa: sưởi ấm bàn tay chân và giảm thức quá nửa đêm.",
+        },
     },
     "thổ": {
-        "🟢": "Bản mệnh Thổ thêm nền chắc: rất hợp chỉnh lại giờ ăn và tập kéo giãn nhẹ.",
-        "🟡": "Bản mệnh Thổ dễ khô đường thở: tăng canh rau củ và tập hít thở sâu.",
-        "🟠": "Bản mệnh Thổ tốn sức xoay vòng: hạn chế ăn khuya, giữ bụng nhẹ trước ngủ.",
-        "🔴": "Mộc khắc Thổ: giảm bực dọc khi làm việc dồn, ưu tiên nghỉ trưa 20 phút.",
+        "code_suffix": "êm vị",
+        "actions": {
+            "🟢": "Duy trì bữa trưa ấm có {food}; đi bộ đều nửa giờ.",
+            "🟡": "Hít thở chậm sâu mỗi sớm bên cửa thoáng, dùng {food}.",
+            "🟠": "Nấu cháo loãng hoặc món hấp {food} thay đồ dầu mỡ.",
+            "🔴": "Thả lỏng vai hàm sau bữa chiều, thêm {food} dễ tiêu.",
+        },
+        "avoid": {
+            "🟢": ["Ăn quá no vào sát giờ nằm", "Ngồi gù lưng kéo dài"],
+            "🟡": ["Không khí phòng khô thiếu thoáng", "Nước ngọt có ga lạnh"],
+            "🟠": ["Bữa phụ khuya sau 21h", "Vừa đi vừa ăn qua loa"],
+            "🔴": ["Món chua cay gắt bụng", "Bê vác nặng khi đang mỏi"],
+        },
+        "cross": {
+            "🟢": "Nền Thổ vững chắc: thuận cố định một khung giờ ngủ dậy xuyên suốt.",
+            "🟡": "Chú ý giữ ẩm cổ họng bằng nước ấm vào khung giờ sáng sớm.",
+            "🟠": "Cắt bớt đường tinh luyện giúp buổi chiều tỉnh táo nhẹ nhàng hơn.",
+            "🔴": "Mộc khắc Thổ: tách rõ bữa ăn khỏi cuộc trao đổi căng thẳng.",
+        },
     },
     "kim": {
-        "🟢": "Bản mệnh Kim sáng rõ gọn gàng: giữ thói quen đi bộ ngoài trời lúc nắng dịu.",
-        "🟡": "Bản mệnh Kim dễ hao độ ẩm: uống nước ấm từng ngụm nhỏ thay đồ uống đá.",
-        "🟠": "Bản mệnh Kim mệt do gánh việc: khóa gọn đầu mục mỗi ngày và rời bàn đúng giờ.",
-        "🔴": "Hỏa nung Kim: tránh thức đêm, giảm cà phê và hạ ánh sáng phòng sau 21h.",
+        "code_suffix": "thông phế",
+        "actions": {
+            "🟢": "Hít sâu đón nắng mai kèm bữa {food} thanh nhẹ.",
+            "🟡": "Giãn cổ tay và uống từng ngụm nước ấm cùng {food}.",
+            "🟠": "Khép màn hình đúng giờ, ăn tối nhẹ nhàng có {food}.",
+            "🔴": "Tắt thiết bị sáng gắt sau 21h, thêm canh mát {food}.",
+        },
+        "avoid": {
+            "🟢": ["Không gian bụi bí thiếu khí tươi", "Nói liên tục mất hơi"],
+            "🟡": ["Đồ uống đá lạnh sát sáng", "Quên nghỉ mắt sau một giờ"],
+            "🟠": ["Gánh cùng lúc quá hai hạn gấp", "Siết chuẩn cầu toàn khuya"],
+            "🔴": ["Thức đêm qua 24h liên tiếp", "Gia vị cay nồng buổi tối"],
+        },
+        "cross": {
+            "🟢": "Khí Kim sáng rõ: hợp sắp lịch kiểm tra sức khỏe định kỳ gọn gàng.",
+            "🟡": "Chú ý độ ẩm không khí phòng điều hòa tránh khô rát mũi họng.",
+            "🟠": "Chia nhỏ đầu mục lớn giúp vai gáy đỡ gồng suốt cả ngày.",
+            "🔴": "Hỏa nung Kim: hạ âm thanh, giảm đèn trắng và hít thở êm trước ngủ.",
+        },
     },
     "thủy": {
-        "🟢": "Bản mệnh Thủy tích lực sâu: rất thuận bồi ngủ sớm và thả lỏng cơ lưng.",
-        "🟡": "Bản mệnh Thủy tỏa sức dần: chia rõ khung giờ làm sâu và khung giờ nghỉ ngơi.",
-        "🟠": "Bản mệnh Thủy dễ mỏi mắt: giữ khoảng cách màn hình và chớp mắt thư giãn.",
-        "🔴": "Thổ chặn Thủy: ăn thanh đạm, nhai chậm, tránh ngồi ì một chỗ quá 90 phút.",
+        "code_suffix": "bền thận",
+        "actions": {
+            "🟢": "Kéo giãn lưng dưới nhẹ nhàng, dùng {food} ấm nóng.",
+            "🟡": "Chia rõ giờ tập trung và nghỉ xa màn hình, ăn {food}.",
+            "🟠": "Ngâm chân nước ấm mười phút tối, bổ sung {food}.",
+            "🔴": "Ăn chín nhai chậm với {food}; đứng dậy mỗi chín mươi phút.",
+        },
+        "avoid": {
+            "🟢": ["Ngồi lì một tư thế quá lâu", "Đồ ăn quá mặn buổi tối"],
+            "🟡": ["Ôm nhiều dự án phụ lan man", "Đọc tin tức dồn dập khuya"],
+            "🟠": ["Làm việc sát màn hình thiếu sáng", "Uống nhiều cà phê sáng đói"],
+            "🔴": ["Thực phẩm béo khó tiêu tối", "Nước lạnh khi bụng đang đói"],
+        },
+        "cross": {
+            "🟢": "Nguồn Thủy dồi dào: tận dụng ngủ sâu trước khuya nạp lại dự trữ.",
+            "🟡": "Lập ba mục thiết yếu mỗi sáng giúp đầu óc khỏi phân tán năng lượng.",
+            "🟠": "Chớp mắt thư giãn và nhìn xa cửa sổ sau mỗi năm mươi phút.",
+            "🔴": "Thổ chặn Thủy: đi lại quanh phòng nhẹ nhàng hỗ trợ tuần hoàn bụng.",
+        },
     },
 }
 
 _DM_STRATEGY_TEMPLATES: dict[str, dict[str, str]] = {
     "mộc": {
-        "green": "Dành {n} tháng xanh (Thủy–Mộc) để phát triển sức bền gân cơ và khởi động việc mới có kế hoạch.",
-        "red": "Giữ nhịp chậm ở tháng {ms} (Kim ép Mộc): che ấm vùng cổ vai, cắt bớt đầu việc phát sinh ngoài kế hoạch.",
-        "yellow": "Tháng vàng (Hỏa) dễ cạn sức mắt và đầu: thêm 15 phút nghỉ yên mỗi tối.",
-        "orange": "Tháng cam (Thổ) dễ rối nhịp ăn: giữ bữa sáng ấm và ăn tối trước 19h30.",
+        "green": "Dành {n} tháng xanh (Thủy–Mộc) rèn sức bền gân cơ và khởi động việc mới có kế hoạch.",
+        "red": "Giữ nhịp chậm ở tháng {ms} (Kim ép Mộc): che ấm cổ vai, cắt đầu việc phát sinh.",
+        "yellow": "Tháng vàng (Hỏa) dễ mỏi mắt đầu: thêm mười lăm phút nghỉ yên mỗi tối.",
+        "orange": "Tháng cam (Thổ) dễ rối bữa: giữ bữa sáng ấm và dùng tối sớm.",
     },
     "hỏa": {
-        "green": "Tận dụng {n} tháng xanh (Mộc–Hỏa) để xây độ bền tim mạch bằng vận động đều vừa sức.",
-        "red": "Chú trọng giữ ấm ở tháng {ms} (Thủy lấn Hỏa): mang áo khoác nhẹ khi đổi gió, ngủ trước khuya.",
-        "yellow": "Tháng vàng (Thổ) dễ nặng mình: đi bộ thong thả 20 phút sau bữa chiều.",
-        "orange": "Tháng cam (Kim) dễ khô rát họng: uống nước ấm rải đều và hạ âm lượng lúc nói nhiều.",
+        "green": "Tận dụng {n} tháng xanh (Mộc–Hỏa) xây độ bền tim mạch bằng vận động vừa sức.",
+        "red": "Chú trọng giữ ấm ở tháng {ms} (Thủy lấn Hỏa): mang áo khoác nhẹ, ngủ trước khuya.",
+        "yellow": "Tháng vàng (Thổ) dễ nặng mình: dạo bộ thong thả hai mươi phút chiều.",
+        "orange": "Tháng cam (Kim) dễ rát họng: uống ấm rải đều và hạ giọng lúc nói nhiều.",
     },
     "thổ": {
-        "green": "Nhân {n} tháng xanh (Hỏa–Thổ) để cố định khung giờ sinh hoạt, chuẩn hóa thói quen ăn uống lành mạnh.",
-        "red": "Tháng {ms} (Mộc khắc Thổ) nên giữ bụng êm: giảm đồ chua cay, ưu tiên chợp mắt ngắn buổi trưa.",
-        "yellow": "Tháng vàng (Kim) dễ hao hơi: tập thở sâu buổi sáng để phổi thông thoáng.",
-        "orange": "Tháng cam (Thủy) dễ lạnh tay chân: tránh đồ đá và ngâm chân nước ấm tối.",
+        "green": "Nhân {n} tháng xanh (Hỏa–Thổ) cố định khung giờ sinh hoạt và chuẩn hóa ăn uống.",
+        "red": "Tháng {ms} (Mộc khắc Thổ) giữ bụng êm: giảm chua cay, chợp mắt trưa ngắn.",
+        "yellow": "Tháng vàng (Kim) dễ hao hơi: tập thở sâu sớm để phổi thông thoáng.",
+        "orange": "Tháng cam (Thủy) dễ lạnh tay chân: tránh đồ đá và ngâm chân ấm tối.",
     },
     "kim": {
-        "green": "Chọn {n} tháng xanh (Thổ–Kim) để rà soát lịch khám định kỳ và gom nếp sống thật gọn.",
-        "red": "Ở tháng {ms} (Hỏa nung Kim), hạ nhiệt buổi tối bằng cách tắt thiết bị sớm và ăn thêm canh mát.",
-        "yellow": "Tháng vàng (Thủy) dễ mỏi lưng: tránh ngồi vẹo tư thế, xen đứng giãn cơ mỗi giờ.",
-        "orange": "Tháng cam (Mộc) dễ căng vai: đừng gánh cùng lúc quá hai dự án hạn gấp.",
+        "green": "Chọn {n} tháng xanh (Thổ–Kim) rà soát lịch khám định kỳ và gom nếp sống gọn.",
+        "red": "Tháng {ms} (Hỏa nung Kim): hạ nhiệt tối bằng cách tắt thiết bị sớm, ăn canh mát.",
+        "yellow": "Tháng vàng (Thủy) dễ mỏi lưng: giữ thẳng tư thế và đứng giãn cơ mỗi giờ.",
+        "orange": "Tháng cam (Mộc) dễ căng vai: đừng gánh quá hai dự án hạn gấp.",
     },
     "thủy": {
-        "green": "Gom lực trong {n} tháng xanh (Kim–Thủy) qua ngủ đủ giấc, đọc chậm và giữ ấm vùng lưng dưới.",
-        "red": "Tháng {ms} (Thổ chặn Thủy) cần giữ nhẹ đường ruột: ăn chín uống ấm, tránh thức ăn nhiều dầu.",
-        "yellow": "Tháng vàng (Mộc) dễ mở quá nhiều việc: viết lại danh sách ba mục thiết yếu mỗi sáng.",
-        "orange": "Tháng cam (Hỏa) dễ bồn chồn tối: giảm trà đặc chiều và tắt đèn sáng gắt sau 21h.",
+        "green": "Gom lực trong {n} tháng xanh (Kim–Thủy) qua ngủ đủ, đọc chậm, ấm lưng dưới.",
+        "red": "Tháng {ms} (Thổ chặn Thủy) giữ nhẹ ruột: ăn chín uống ấm, bớt dầu mỡ.",
+        "yellow": "Tháng vàng (Mộc) dễ tản ý: viết lại đúng ba mục thiết yếu mỗi sáng.",
+        "orange": "Tháng cam (Hỏa) dễ bồn chồn tối: giảm trà đặc chiều và tắt đèn gắt.",
     },
 }
 
@@ -239,7 +269,6 @@ class MonthHealthForecast:
 
 
 def _level_for_element(dm_element: str, target_element: str) -> tuple[str, str]:
-    """Trả về (level, meaning) tiếng Việt thường cho hành tháng so với bản mệnh."""
     dm_low = str(dm_element or "").strip().lower()
     tgt_low = str(target_element or "").strip().lower()
     tk = _ASCII_MAP.get(tgt_low, tgt_low)
@@ -248,34 +277,31 @@ def _level_for_element(dm_element: str, target_element: str) -> tuple[str, str]:
 
 
 def _guide_for_level(level: str, element: str, dm_element: str = "") -> dict:
-    """Trả hướng dẫn dưỡng sinh cụ thể cho ĐỦ 5 hành (0 fallback 'Tổng quát')."""
+    """Trả hướng dẫn cá nhân hóa theo cặp (hành tháng × hành bản mệnh), không trùng chéo."""
     el_low = str(element or "").strip().lower()
-    base = ELEMENT_HEALTH_GUIDE.get(el_low) or ELEMENT_HEALTH_GUIDE["thổ"]
     dm_low = str(dm_element or "").strip().lower()
-    note = _DM_ELEMENT_CARE_NOTE.get(dm_low, {}).get(level, "")
-    actions = list(base["hanh_dong"])
-    if note:
-        actions.insert(0, note)
+    base = _MONTH_ELEMENT_BASE.get(el_low) or _MONTH_ELEMENT_BASE["thổ"]
+    prof = _DM_MONTHLY_PROFILE.get(dm_low) or _DM_MONTHLY_PROFILE["thổ"]
+    lvl_key = level if level in prof["actions"] else "🟡"
+    action_main = prof["actions"][lvl_key].format(food=base["food"])
     return {
-        "tang_dac_biet": base["tang_dac_biet"],
-        "tuong_so_goi_y": base["tuong_so_goi_y"],
-        "hanh_dong": actions,
-        "tranh": list(base["tranh"]),
+        "tang_dac_biet": base["tang"],
+        "tuong_so_goi_y": f"{base['code']} ({prof['code_suffix']})",
+        "hanh_dong": [action_main],
+        "tranh": list(prof["avoid"][lvl_key]),
     }
 
 
 def _cross_chan_thuong_for_month(level: str, element: str, dm_element: str) -> str:
-    """Gợi ý dưỡng sinh theo tương tác thực giữa hành tháng và hành bản mệnh (đủ 5 hành)."""
+    """Gợi ý tương tác ngắn gọn, không lặp lại `hanh_dong[0]`."""
     dm_low = str(dm_element or "").strip().lower()
     el_low = str(element or "").strip().lower()
-    note = _DM_ELEMENT_CARE_NOTE.get(dm_low, {}).get(level, "")
-    if not note:
-        return ""
-    return f"Tháng hành {el_low.title()}: {note}"
+    prof = _DM_MONTHLY_PROFILE.get(dm_low) or _DM_MONTHLY_PROFILE["thổ"]
+    lvl_key = level if level in prof["cross"] else "🟡"
+    return f"Tương tác {el_low.title()}–{dm_low.title() or 'bản mệnh'}: {prof['cross'][lvl_key]}"
 
 
 def _build_strategy(dm_element: str, green_months: list, red_months: list) -> list[str]:
-    """Lời khuyên chiến lược cả năm cho ĐỦ 5 hành bản mệnh."""
     dm_low = str(dm_element or "").strip().lower()
     tpl = _DM_STRATEGY_TEMPLATES.get(dm_low) or _DM_STRATEGY_TEMPLATES["thổ"]
     ms = ", ".join(str(f.month_index) for f in red_months) if red_months else "cao điểm"

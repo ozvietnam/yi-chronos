@@ -97,7 +97,7 @@ _DM_MOVEMENT: dict[str, dict[str, str]] = {
     "kim": {
         "🟢": "Tập thở sâu kết hợp chạy bộ nhẹ ngoài nắng sớm.",
         "🟡": "Duỗi lưng và cổ tay giữa mỗi phiên ngồi dài.",
-        "🟠": "Dãn cơ nhẹ tại chỗ, rời máy tính đúng giờ chiều.",
+        "🟠": "Giãn cơ nhẹ tại chỗ, rời máy tính đúng giờ chiều.",
         "🔴": "Hạ cường độ vận động, chọn bài tập mềm dịu buổi tối.",
     },
     "thủy": {
@@ -136,7 +136,7 @@ _DM_NUM_CODES: dict[str, dict[str, tuple[str, str]]] = {
     "thủy": {
         "🟢": ("650.070 (tích lực bền)", "20.650 (thư giãn lưng)"),
         "🟡": ("640.650 (mượt nhịp làm)", "40.650 (nghỉ mắt tối)"),
-        "🟠": ("30.650 (ấm tim chân)", "650.30 (lắng đầu óc)"),
+        "🟠": ("30.650 (ấm tay chân)", "650.30 (lắng đầu óc)"),
         "🔴": ("820.650 (nhẹ tiêu hóa)", "650.070 (ổn định giấc)"),
     },
 }
@@ -149,12 +149,20 @@ _DM_PRESSURE_REMINDER: dict[str, str] = {
     "thủy": "Thổ chặn Thủy: ăn thanh đạm, nhai chậm, đứng lên vận động nhẹ mỗi 90 phút.",
 }
 
-_DM_REST_REMINDER: dict[str, str] = {
-    "mộc": "Khung đêm 23h–3h dưỡng gan mật — rời màn hình sớm để mắt hồi phục.",
-    "hỏa": "Buổi tối bớt tranh luận căng, dành mười phút hít thở đều trước giờ ngủ.",
-    "thổ": "Không ăn vặt sát khuya để bụng nhẹ suốt đêm nay.",
-    "kim": "Mở hé cửa sổ thoáng gió nhẹ và giữ phòng yên tĩnh khi nghỉ ngơi.",
-    "thủy": "Ngâm chân nước ấm 10 phút giúp lưng dưới dễ chịu và dễ ngủ sâu.",
+_DM_FIRE_DAY_REMINDER: dict[str, str] = {
+    "mộc": "Ngày Hỏa dễ khô mắt: chớp mắt đều và giảm bớt trà cà phê buổi chiều.",
+    "hỏa": "Ngày Hỏa trùng bản mệnh: hạ nhịp nói chuyện chiều, uống nước ấm từng ngụm.",
+    "thổ": "Ngày Hỏa sinh Thổ: bữa tối vừa phải để bụng nhẹ nhàng trước khi nghỉ.",
+    "kim": "Ngày Hỏa nung Kim: tránh đồ cay nóng và giữ phòng mát thoáng ban đêm.",
+    "thủy": "Ngày Hỏa hao Thủy: bổ sung nước ấm rải đều trong ngày, tránh thức khuya.",
+}
+
+_MOOD_TONE_BY_LEVEL: dict[str, dict[str, str]] = {
+    "mộc": {"🟢": "thuận đà mở bước", "🟡": "giữ nhịp êm mắt", "🟠": "dưỡng sức ăn uống", "🔴": "giảm tải giữ cổ vai"},
+    "hỏa": {"🟢": "nhiệt huyết vừa vặn", "🟡": "hạ nhiệt chiều muộn", "🟠": "chừa khoảng lặng trưa", "🔴": "giữ ấm lưng chân"},
+    "thổ": {"🟢": "vững vàng nề nếp", "🟡": "thở sâu nhẹ bụng", "🟠": "ăn chậm đúng bữa", "🔴": "dịu bụng bớt căng"},
+    "kim": {"🟢": "gọn gàng sáng rõ", "🟡": "đủ ẩm đường thở", "🟠": "khép việc đúng giờ", "🔴": "giảm nóng buông áp"},
+    "thủy": {"🟢": "sâu lắng tích lực", "🟡": "tách bạch nghỉ làm", "🟠": "bảo vệ mắt lưng", "🔴": "đi nhẹ ăn thanh"},
 }
 
 WEEKDAY_VN: dict[int, str] = {
@@ -205,12 +213,12 @@ class WeeklyPlannerResult:
 
 
 def _compute_day_pillar(year: int, month: int, day: int) -> tuple[str, str]:
-    """Tính can chi ngày dựa trên mốc chuẩn đã kiểm chứng 2026-01-01 = Bính Thân."""
+    """Tính can chi ngày từ mốc chuẩn khớp `engine.bat_tu.extract_tu_tru`: 2026-01-01 = Ất Hợi."""
     heavenly = ["Giáp", "Ất", "Bính", "Đinh", "Mậu", "Kỷ", "Canh", "Tân", "Nhâm", "Quý"]
     earthly = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"]
     anchor = datetime(2026, 1, 1)
     delta = (datetime(year, month, day) - anchor).days
-    return heavenly[(2 + delta) % 10], earthly[(8 + delta) % 12]
+    return heavenly[(1 + delta) % 10], earthly[(11 + delta) % 12]
 
 
 def _level_relation(chi_el: str, dm_el: str) -> tuple[str, str]:
@@ -267,13 +275,16 @@ def build_weekly_plan(
 
         if level == "🔴":
             reminder = _DM_PRESSURE_REMINDER[dm_el]
-        elif chi in ("Sửu", "Tý") or chi_el == "hỏa":
-            reminder = _DM_REST_REMINDER[dm_el]
+        elif chi in ("Sửu", "Tý"):
+            reminder = "Khung đêm 23h–3h dưỡng gan mật — rời màn hình sớm để ngủ sâu."
+        elif chi_el == "hỏa":
+            reminder = _DM_FIRE_DAY_REMINDER[dm_el]
         else:
             reminder = ""
 
         mood_base = info.get("mood", "Nhịp nhẹ nhàng")
-        mood_vi = f"{mood_base} (hợp bản mệnh {dm_el.title()} mức {relation.split('—')[0].strip().lower()})"
+        mood_tone = _MOOD_TONE_BY_LEVEL[dm_el].get(level, "cân nhịp vừa sức")
+        mood_vi = f"{mood_base} — {mood_tone}"
 
         days.append(DayPlan(
             date_str=d.strftime("%Y-%m-%d"),
