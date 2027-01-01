@@ -202,7 +202,7 @@ async def _send_message(
                 timeout=15,
             )
         except httpx.HTTPError as e:
-            LOGGER.warning(f"Failed to send to {chat_id}: {e}")
+            LOGGER.warning("Failed to send message: %s", type(e).__name__)
             # Retry without markdown (in case of formatting issues)
             try:
                 await client.post(
@@ -283,8 +283,8 @@ async def _process_message(
             ])
             _trim_history(tg_user_id)
         except Exception as e:
-            LOGGER.exception(f"Chat error: {e}")
-            reply = f"⚠️ Lỗi nội bộ: {str(e)[:200]}"
+            LOGGER.warning("Chat error: %s", type(e).__name__)
+            reply = "⚠️ Hiện chưa xử lý được tin nhắn lúc này. Vui lòng thử lại sau."
 
     await _send_message(client, config.token, chat_id, reply)
 
@@ -307,7 +307,7 @@ async def _poll_loop(config: TelegramConfig) -> None:
                 return
             LOGGER.info(f"Bot OK: @{bot_info['result']['username']}")
         except httpx.HTTPError as e:
-            LOGGER.error(f"Cannot reach Telegram API: {e}")
+            LOGGER.error("Cannot reach Telegram API: %s", type(e).__name__)
             return
 
         # Drop pending updates from before bridge start (avoid replay storms).
@@ -337,11 +337,11 @@ async def _poll_loop(config: TelegramConfig) -> None:
                 )
                 data = resp.json()
             except httpx.HTTPError as e:
-                LOGGER.warning(f"Poll error: {e}")
+                LOGGER.warning("Poll error: %s", type(e).__name__)
                 await asyncio.sleep(3)
                 continue
             except Exception as e:
-                LOGGER.exception(f"Unexpected poll error: {e}")
+                LOGGER.warning("Unexpected poll error: %s", type(e).__name__)
                 await asyncio.sleep(5)
                 continue
 
@@ -358,7 +358,7 @@ async def _poll_loop(config: TelegramConfig) -> None:
                     try:
                         await _process_message(client, config, msg)
                     except Exception as e:
-                        LOGGER.exception(f"Message processing error: {e}")
+                        LOGGER.warning("Message processing error: %s", type(e).__name__)
 
 
 def run_bridge() -> int:

@@ -434,9 +434,9 @@ def session_snapshot(
     if auto_distill and complete:
         try:
             distill_fired = _maybe_fire_auto_distill(session.root_id)
-        except Exception:
+        except Exception as exc:
             import logging
-            logging.exception(f"auto-distill claim failed for {session.root_id}")
+            logging.warning("auto-distill claim failed for %s: %s", session.root_id, type(exc).__name__)
 
     return {
         "session": session.to_dict(),
@@ -548,9 +548,9 @@ def _run_distill_thread(root_id: str) -> None:
             concepts=result.concepts_added,
             mappings=result.mappings_added,
         )
-    except Exception:
+    except Exception as exc:
         import logging
-        logging.exception(f"auto-distill failed for {root_id}")
+        logging.warning("auto-distill failed for %s: %s", root_id, type(exc).__name__)
         _mark_distill_result(root_id, status="failed")
 
 
