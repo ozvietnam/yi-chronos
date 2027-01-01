@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import logging
 import os
+import re
 import time
 from contextlib import asynccontextmanager
 from datetime import datetime, timedelta, timezone
@@ -3013,12 +3014,56 @@ def dong_y_paradigm_overview() -> dict[str, object]:
     }
 
 
+_DONG_Y_BAD_LINE_RE = re.compile(
+    r"(?:case\s+\d+|dòng\s+\d+|bỏ\s+kính|khỏi\s+hẳn|phút\s+khỏi|mấy\s+phút\s*→)",
+    re.I,
+)
+_DONG_Y_INTERNAL_TAG_RE = re.compile(r"\s*\((?:Q\d+|DEFAULT)\)", re.I)
+_DONG_Y_SRC_FOOTER_RE = re.compile(
+    r"_Source:\s*['\"]?Chữa bệnh theo Chu Dịch['\"]?.*?_",
+    re.S | re.I,
+)
+
+
+def _sanitize_dong_y_text(text: str) -> str:
+    text = _DONG_Y_SRC_FOOTER_RE.sub(
+        "_Nguồn tham khảo: Hoàng Đế Nội Kinh & cơ sở tượng số Bát Quái "
+        "(hệ quy chiếu cổ điển phạm vi công cộng)._",
+        text,
+    )
+    text = _DONG_Y_INTERNAL_TAG_RE.sub("", text)
+    text = text.replace("Chữa bệnh theo Chu Dịch", "tượng số Bát Quái cổ truyền")
+    text = re.sub(r"\bLý\s+Ngọc\s+Sơn\b|\bLý\s+Kiện\s+Dân\b", "hệ quy chiếu cổ truyền", text)
+    clean_lines: list[str] = []
+    for line in text.splitlines():
+        if _DONG_Y_BAD_LINE_RE.search(line):
+            continue
+        clean_lines.append(line)
+    return "\n".join(clean_lines)
+
+
+def _sanitize_dong_y_obj(obj: object, *, key: str = "") -> object:
+    if isinstance(obj, str):
+        if key in ("trich_sach", "case") and _DONG_Y_BAD_LINE_RE.search(obj):
+            return "Tư liệu tham khảo văn hóa – dưỡng sinh cổ truyền (không khẳng định chữa khỏi bệnh)."
+        return _sanitize_dong_y_text(obj)
+    if isinstance(obj, list):
+        out = []
+        for item in obj:
+            if isinstance(item, str) and _DONG_Y_BAD_LINE_RE.search(item):
+                continue
+            out.append(_sanitize_dong_y_obj(item, key=key))
+        return out
+    if isinstance(obj, dict):
+        return {k: _sanitize_dong_y_obj(v, key=str(k)) for k, v in obj.items()}
+    return obj
+
+
 @app.post("/api/dong-y/full")
 def dong_y_full_analysis(request: DongYRequest) -> dict[str, object]:
     """Đông Y full — Tạng phủ + Kinh lạc + Âm dương + Liệu pháp tượng số.
 
-    Anh duyệt 2026-06-02: trang sức khỏe + đọc 'Chữa bệnh theo Chu Dịch'.
-    4 module mới: tang_phu_chan_doan + kinh_lac + am_duong + lieu_phap_tuong_so.
+    4 module: tang_phu_chan_doan + kinh_lac + am_duong + lieu_phap_tuong_so.
     🪷 Iron Rule #4+6: KHÔNG predict, chỉ đọc cấu trúc thân thể.
     """
     from engine.bat_tu import extract_tu_tru
@@ -3048,22 +3093,22 @@ def dong_y_full_analysis(request: DongYRequest) -> dict[str, object]:
     return {
         "algorithm_version": ALGORITHM_VERSION,
         "tu_tru": base,
-        "tang_phu_chan_doan": {
+        "tang_phu_chan_doan": _sanitize_dong_y_obj({
             "result": tang_phu.to_dict(),
             "markdown": render_tang_phu_markdown(tang_phu),
-        },
-        "kinh_lac": {
+        }),
+        "kinh_lac": _sanitize_dong_y_obj({
             "result": kinh_lac.to_dict() if kinh_lac else None,
             "markdown": render_kinh_lac_markdown(kinh_lac) if kinh_lac else "_(Không tra được kinh)_",
-        },
-        "am_duong": {
+        }),
+        "am_duong": _sanitize_dong_y_obj({
             "result": am_duong.to_dict(),
             "markdown": render_am_duong_markdown(am_duong),
-        },
-        "lieu_phap_tuong_so": {
+        }),
+        "lieu_phap_tuong_so": _sanitize_dong_y_obj({
             "result": tuong_so.to_dict(),
             "markdown": render_tuong_so_markdown(tuong_so),
-        },
+        }),
         "iron_rule_note": (
             "🪷 Nguyên tắc đọc đồng dạng: 4 phần đọc cấu trúc thân thể theo góc nhìn "
             "Bát Quái, Hoàng Đế Nội Kinh và tượng số cổ truyền (tham khảo dưỡng sinh). "

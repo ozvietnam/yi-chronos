@@ -73,17 +73,29 @@ def test_limit_negative_returns_422(url: str, params: dict) -> None:
     assert r.status_code == 422, f"{url} {params} -> {r.status_code}: {r.text}"
 
 
-def test_dong_y_full_metadata_clean_copyright() -> None:
+@pytest.mark.parametrize("symptom", ["đau đầu", "mất ngủ", "đau vai"])
+def test_dong_y_full_metadata_clean_copyright(symptom: str) -> None:
+    import re
+
     r = client.post(
         "/api/dong-y/full",
         json={
             "birth_datetime_local": "1990-05-15T10:30:00",
             "gender": "nam",
-            "chan_thuong": "đau đầu",
+            "chan_thuong": symptom,
         },
     )
     assert r.status_code == 200, r.text
-    body = r.json()
-    meta_txt = f"{body.get('iron_rule_note', '')} {body.get('sources', [])}"
-    for bad in ("Lý Ngọc Sơn", "Lý Kiện Dân", "Chữa bệnh theo Chu Dịch"):
-        assert bad not in meta_txt, f"dong-y/full còn rò {bad!r}"
+    txt = r.text
+    for bad in (
+        "Lý Ngọc Sơn",
+        "Lý Kiện Dân",
+        "Chữa bệnh theo Chu Dịch",
+        "Source:",
+        "bỏ kính",
+        "khỏi hẳn",
+        "phút khỏi",
+        "(DEFAULT)",
+    ):
+        assert bad not in txt, f"dong-y/full ({symptom}) còn rò {bad!r}"
+    assert not re.search(r"\bcase\s+\d+|\bdòng\s+\d+|\(Q\d+\)", txt, re.I)
