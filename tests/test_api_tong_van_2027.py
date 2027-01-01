@@ -1,7 +1,9 @@
 # -*- coding: utf-8 -*-
-"""Kiểm thử API POST /api/cross-paradigm/tong-van-2027 (0-LLM, Zero-PII, ADR-0040)."""
+"""Kiểm thử API POST /api/cross-paradigm/tong-van-2027 (0-LLM, Zero-PII, ADR-0040, biên 422)."""
 
 from __future__ import annotations
+
+import json
 
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
@@ -25,8 +27,8 @@ def test_tong_van_2027_endpoint_valid_and_zero_pii() -> None:
     assert d1["status"] == "ok"
     assert d1["target_year"] == 2027
     assert d1["synthesis"]["schools_linked"] == ["bat_tu", "ha_lac", "mai_hoa"]
-    summary = d1["synthesis"]["plain_summary_vi"]
-    assert "1990" not in summary and "05-17" not in summary and "08:30" not in summary
+    dump = json.dumps(d1, ensure_ascii=False)
+    assert "1990" not in dump and "05-17" not in dump and "08:30" not in dump
     assert isinstance(d1["latency_ms"], float)
 
     r2 = _client.post("/api/cross-paradigm/tong-van-2027", json={**payload, "gender": "nữ"})
@@ -41,22 +43,24 @@ def test_tong_van_2027_endpoint_valid_and_zero_pii() -> None:
     assert r3.status_code == 200
     assert r3.json()["timezone"] == "Asia/Ho_Chi_Minh"
 
+    # Hỗ trợ hậu tố chữ thường z qua doi_gio.norm_iso_z
+    rz = _client.post(
+        "/api/cross-paradigm/tong-van-2027",
+        json={"birth_datetime_local": "1990-05-17T01:30:00z", "gender": "nam", "timezone": "Asia/Ho_Chi_Minh"},
+    )
+    assert rz.status_code == 200
+
 
 def test_tong_van_2027_endpoint_rejects_bad_inputs() -> None:
-    bad_tz = _client.post(
-        "/api/cross-paradigm/tong-van-2027",
-        json={"birth_datetime_local": "1990-05-17T08:30:00", "gender": "nam", "timezone": "Mars/Phobos"},
-    )
-    assert bad_tz.status_code == 422
-
-    bad_gender = _client.post(
-        "/api/cross-paradigm/tong-van-2027",
-        json={"birth_datetime_local": "1990-05-17T08:30:00", "gender": "unknown"},
-    )
-    assert bad_gender.status_code == 422
-
-    bad_birth = _client.post(
-        "/api/cross-paradigm/tong-van-2027",
-        json={"birth_datetime_local": "not-a-date", "gender": "nam"},
-    )
-    assert bad_birth.status_code == 422
+    for bad in (
+        {"birth_datetime_local": "1990-05-17T08:30:00", "gender": "nam", "timezone": "Mars/Phobos"},
+        {"birth_datetime_local": "1990-05-17T08:30:00", "gender": "unknown"},
+        {"birth_datetime_local": "not-a-date", "gender": "nam"},
+        {"birth_datetime_local": "0001-01-01T00:00:00", "gender": "nam"},
+        {"birth_datetime_local": "9999-12-31T23:59:59", "gender": "nam"},
+        {"birth_datetime_local": "1990-05-17T08:30:00", "gender": "nam", "birth_mien": "trung"},
+        {"birth_datetime_local": "1990-05-17T08:30:00", "gender": "nam", "birth_longitude": 181.0},
+        {"birth_datetime_local": "1990-05-17T08:30:00", "gender": "nam", "birth_longitude": True},
+    ):
+        res = _client.post("/api/cross-paradigm/tong-van-2027", json=bad)
+        assert res.status_code == 422, f"Mong 422 cho {bad}, nhận {res.status_code}"
