@@ -96,9 +96,13 @@ def test_public_concept_dict_attaches_16_plain_dual_entries_cleanly() -> None:
 
 
 def test_glossary_tier1_definitions_remove_feudal_stigma() -> None:
-    feudal_terms = ("vợ lẽ", "vợ chính", "MẸ KẾ", "MẸ ĐẺ", "chim cú", "cướp ăn của con", "hợp lễ", "kẻ cường")
-    for key in ("chính_ấn", "thiên_ấn", "kiếp_tài", "quan_sát", "tài"):
+    feudal_terms = (
+        "vợ lẽ", "vợ chính", "MẸ KẾ", "MẸ ĐẺ", "chim cú", "cướp ăn của con",
+        "hợp lễ", "kẻ cường", "lên chức", "như vua", "SUY BỆNH", "Phải tránh",
+    )
+    for key in ("chính_ấn", "thiên_ấn", "kiếp_tài", "quan_sát", "tài", "lâm_quan", "đế_vượng", "bệnh", "hỉ_thần", "kỵ_thần"):
         cd = GLOSSARY[key]
         text = f"{cd.nghia_co_ban} {cd.han_viet_explained}"
         for bad in feudal_terms:
             assert bad not in text, (key, bad, text)
+    assert "không phải chẩn đoán bệnh lý y khoa" in GLOSSARY["bệnh"].nghia_co_ban
