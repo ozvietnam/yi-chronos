@@ -58,7 +58,7 @@ function dotsFor(num) {
   const isYang = num % 2 === 1;
   return {
     color: isYang ? "#fef3c7" : "#1c1917",
-    stroke: isYang ? "#7c2d12" : "#1c1917",
+    stroke: "var(--read-text-dim)",
     label: isYang ? `${num} (lẻ-dương)` : `${num} (chẵn-âm)`,
   };
 }
@@ -115,13 +115,13 @@ function dotsLayout(num, x, y, cellSize) {
   <svg :width="size" :height="showLabel ? size + 50 : size"
        :viewBox="`0 0 ${size} ${showLabel ? size + 50 : size}`"
        xmlns="http://www.w3.org/2000/svg">
-    <rect :width="size" :height="size" rx="10" fill="#fef3c7" opacity="0.4" />
+    <rect :width="size" :height="size" rx="10" fill="var(--read-surface)" stroke="var(--read-border)" />
 
     <!-- Compass -->
-    <text :x="cx" :y="size * 0.06" text-anchor="middle" fill="#a16207" font-size="11" font-weight="600">南 Nam</text>
-    <text :x="cx" :y="size * 0.99" text-anchor="middle" fill="#a16207" font-size="11" font-weight="600">北 Bắc</text>
-    <text :x="size * 0.04" :y="cy + 4" text-anchor="start" fill="#a16207" font-size="11" font-weight="600">東 Đông</text>
-    <text :x="size * 0.96" :y="cy + 4" text-anchor="end" fill="#a16207" font-size="11" font-weight="600">西 Tây</text>
+    <text :x="cx" :y="size * 0.06" text-anchor="middle" fill="var(--read-text-dim)" font-size="11" font-weight="600">南 Nam</text>
+    <text :x="cx" :y="size * 0.99" text-anchor="middle" fill="var(--read-text-dim)" font-size="11" font-weight="600">北 Bắc</text>
+    <text :x="size * 0.04" :y="cy + 4" text-anchor="start" fill="var(--read-text-dim)" font-size="11" font-weight="600">東 Đông</text>
+    <text :x="size * 0.96" :y="cy + 4" text-anchor="end" fill="var(--read-text-dim)" font-size="11" font-weight="600">西 Tây</text>
 
     <!-- 9 ô + chấm bên trong -->
     <template v-for="sq in SQUARES" :key="sq.num">
@@ -129,8 +129,8 @@ function dotsLayout(num, x, y, cellSize) {
             :y="sq.y - sq.cellSize/2"
             :width="sq.cellSize"
             :height="sq.cellSize"
-            fill="rgba(255,255,255,0.4)"
-            stroke="#a16207"
+            fill="var(--read-overlay-subtle)"
+            stroke="var(--read-border-strong)"
             stroke-width="1"
             rx="2" />
       <!-- Dots -->
@@ -144,18 +144,17 @@ function dotsLayout(num, x, y, cellSize) {
       <!-- Number label corner -->
       <text :x="sq.x - sq.cellSize/2 + 4"
             :y="sq.y - sq.cellSize/2 + 12"
-            fill="#7c2d12"
+            fill="var(--read-text-soft)"
             font-size="9"
-            font-weight="600"
-            opacity="0.7">{{ sq.num }}</text>
+            font-weight="600">{{ sq.num }}</text>
     </template>
 
     <text v-if="showLabel" :x="cx" :y="size + 22" text-anchor="middle"
-          fill="#7c2d12" font-size="14" font-weight="700">
+          fill="var(--read-heading)" font-size="14" font-weight="700">
       Lạc Thư 洛書
     </text>
     <text v-if="showLabel" :x="cx" :y="size + 40" text-anchor="middle"
-          fill="#a16207" font-size="10" font-style="italic">
+          fill="var(--read-text-dim)" font-size="10" font-style="italic">
       Tổng 45 · Magic Square 3×3 (mọi hàng/cột/chéo = 15) · 5 ở giữa = Thái Cực
     </text>
   </svg>

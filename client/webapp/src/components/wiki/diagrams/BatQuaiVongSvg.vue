@@ -107,15 +107,15 @@ const positions = computed(() => {
 <template>
   <svg :width="size" :height="size + 40" :viewBox="`0 0 ${size} ${size + 40}`"
        xmlns="http://www.w3.org/2000/svg">
-    <rect :width="size" :height="size" rx="10" fill="#fef3c7" opacity="0.35" />
+    <rect :width="size" :height="size" rx="10" fill="var(--read-surface)" stroke="var(--read-border)" />
 
     <!-- Outer circle -->
-    <circle :cx="cx" :cy="cy" :r="size * 0.46" fill="none" stroke="#a16207" stroke-width="1.2" opacity="0.5" />
-    <circle :cx="cx" :cy="cy" :r="size * 0.26" fill="none" stroke="#a16207" stroke-width="0.6" opacity="0.3" />
+    <circle :cx="cx" :cy="cy" :r="size * 0.46" fill="none" stroke="var(--read-border-strong)" stroke-width="1.2" />
+    <circle :cx="cx" :cy="cy" :r="size * 0.26" fill="none" stroke="var(--read-border)" stroke-width="0.8" />
 
     <!-- Taijitu (âm dương) ở giữa -->
     <g :transform="`translate(${cx}, ${cy})`">
-      <circle r="40" fill="#fef3c7" stroke="#7c2d12" stroke-width="1.5" />
+      <circle r="40" fill="#fef3c7" stroke="var(--read-text-dim)" stroke-width="1.5" />
       <path d="M 0 -40 A 40 40 0 0 1 0 40 A 20 20 0 0 1 0 0 A 20 20 0 0 0 0 -40 Z"
             fill="#1c1917" />
       <circle cx="0" cy="-20" r="5" fill="#fef3c7" />
@@ -130,9 +130,8 @@ const positions = computed(() => {
       <!-- Direction label outer -->
       <text :x="pos.x" :y="pos.y - TRIGRAM_SIZE - 4"
             text-anchor="middle"
-            fill="#a16207"
-            font-size="9"
-            opacity="0.7">{{ pos.label }}</text>
+            fill="var(--read-text-dim)"
+            font-size="9">{{ pos.label }}</text>
 
       <!-- Foreignobject để render TrigramSvg component -->
       <foreignObject :x="pos.x - TRIGRAM_SIZE / 2"
@@ -147,7 +146,7 @@ const positions = computed(() => {
       <!-- Trigram name -->
       <text :x="pos.x" :y="pos.y + TRIGRAM_SIZE / 2 + 11"
             text-anchor="middle"
-            fill="#7c2d12"
+            fill="var(--read-heading)"
             font-size="11"
             font-weight="600">
         {{ pos.que }}
@@ -156,7 +155,7 @@ const positions = computed(() => {
 
     <!-- Title -->
     <text :x="cx" :y="size + 28" text-anchor="middle"
-          fill="#7c2d12" font-size="13" font-weight="700">
+          fill="var(--read-han)" font-size="13" font-weight="700">
       {{ titleText }}
     </text>
   </svg>

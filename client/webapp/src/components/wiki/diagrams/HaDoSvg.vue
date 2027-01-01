@@ -44,7 +44,7 @@ function dotsFor(num) {
   const out = [];
   const isYang = num % 2 === 1;
   const color = isYang ? "#fef3c7" : "#1c1917";  // trắng (dương) / đen (âm)
-  const stroke = isYang ? "#7c2d12" : "#1c1917";
+  const stroke = "var(--read-text-dim)";
   // Layout dots: vertical column
   for (let i = 0; i < num; i++) {
     out.push({ idx: i, color, stroke });
@@ -77,14 +77,14 @@ function renderDotsGroup(num, x, y, vertical = true) {
        :viewBox="`0 0 ${size} ${showLabel ? size + 50 : size}`"
        xmlns="http://www.w3.org/2000/svg">
     <!-- Background -->
-    <rect :width="size" :height="size" rx="10" fill="#fef3c7" opacity="0.4" />
-    <circle :cx="cx" :cy="cy" :r="size * 0.45" fill="none" stroke="#a16207" stroke-width="0.8" opacity="0.4" />
+    <rect :width="size" :height="size" rx="10" fill="var(--read-surface)" stroke="var(--read-border)" />
+    <circle :cx="cx" :cy="cy" :r="size * 0.45" fill="none" stroke="var(--read-border-strong)" stroke-width="0.9" />
 
     <!-- Compass marks (Nam-trên) -->
-    <text :x="cx" :y="size * 0.06" text-anchor="middle" fill="#a16207" font-size="11" font-weight="600">南 Nam</text>
-    <text :x="cx" :y="size * 0.99" text-anchor="middle" fill="#a16207" font-size="11" font-weight="600">北 Bắc</text>
-    <text :x="size * 0.04" :y="cy + 4" text-anchor="start" fill="#a16207" font-size="11" font-weight="600">東 Đông</text>
-    <text :x="size * 0.96" :y="cy + 4" text-anchor="end" fill="#a16207" font-size="11" font-weight="600">西 Tây</text>
+    <text :x="cx" :y="size * 0.06" text-anchor="middle" fill="var(--read-text-dim)" font-size="11" font-weight="600">南 Nam</text>
+    <text :x="cx" :y="size * 0.99" text-anchor="middle" fill="var(--read-text-dim)" font-size="11" font-weight="600">北 Bắc</text>
+    <text :x="size * 0.04" :y="cy + 4" text-anchor="start" fill="var(--read-text-dim)" font-size="11" font-weight="600">東 Đông</text>
+    <text :x="size * 0.96" :y="cy + 4" text-anchor="end" fill="var(--read-text-dim)" font-size="11" font-weight="600">西 Tây</text>
 
     <!-- Render 5 positions: số sinh (trong) + số thành (ngoài) -->
     <template v-for="(pos, name) in POSITIONS" :key="name">
@@ -110,21 +110,20 @@ function renderDotsGroup(num, x, y, vertical = true) {
       <text :x="cx + pos[0] * 1.18"
             :y="cy + pos[1] * 1.22 + 4"
             text-anchor="middle"
-            fill="#7c2d12"
+            fill="var(--read-text-soft)"
             font-size="9"
-            font-style="italic"
-            opacity="0.8">
+            font-style="italic">
         {{ pos[4] }} {{ pos[2] }}+{{ pos[3] }}
       </text>
     </template>
 
     <!-- Title -->
     <text v-if="showLabel" :x="cx" :y="size + 22" text-anchor="middle"
-          fill="#7c2d12" font-size="14" font-weight="700">
+          fill="var(--read-heading)" font-size="14" font-weight="700">
       Hà Đồ 河圖
     </text>
     <text v-if="showLabel" :x="cx" :y="size + 40" text-anchor="middle"
-          fill="#a16207" font-size="10" font-style="italic">
+          fill="var(--read-text-dim)" font-size="10" font-style="italic">
       Tổng 55 = 25 (số trời) + 30 (số đất) · 5 cặp sinh thành
     </text>
   </svg>
