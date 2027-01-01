@@ -108,8 +108,11 @@ def _std_meridian_for_gio(chuan_iso: str, timezone_name: str | None) -> float:
     """Kinh tuyến chuẩn (°E) ứng với `chuan_iso` và `timezone_name` (giữ 105°E cho VN & ADR-0040)."""
     from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
+    iso = str(chuan_iso or "").strip()
+    if iso.endswith(("Z", "z")):
+        iso = iso[:-1] + "+00:00"
     try:
-        dt = datetime.fromisoformat(chuan_iso.replace("Z", "+00:00"))
+        dt = datetime.fromisoformat(iso)
     except ValueError:
         return VN_CIVIL_MERIDIAN
     if dt.tzinfo is not None:
@@ -155,8 +158,11 @@ def adjust_datetime(
     """
     if longitude is None:
         return birth_datetime_local
+    raw_dt = str(birth_datetime_local or "").strip()
+    if raw_dt.endswith(("Z", "z")):
+        raw_dt = raw_dt[:-1] + "+00:00"
     try:
-        dt = datetime.fromisoformat(birth_datetime_local)
+        dt = datetime.fromisoformat(raw_dt)
     except ValueError:
         return birth_datetime_local
     shifted = dt + timedelta(minutes=round(solar_offset_minutes(longitude, dt, std_meridian=std_meridian)))
