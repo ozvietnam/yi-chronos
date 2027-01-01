@@ -22,7 +22,7 @@
         "CU_DAU_DA_NGHIA"
       ],
       "source_quote_zh": "",
-      "summary_vi": "Bản La Hồng Tiên (1550) đặt cặp quý tinh Thiên Khôi – Thiên Việt đối cực với Hóa Kỵ (đa quản chi thần), đồng thời giúp phát hiện và đính chính hai lỗi khắc chữ ở khẩu quyết tuổi Nhâm Quý để giữ đúng vị trí Mão – Tỵ.",
+      "summary_vi": "Bản La Hồng Tiên (1550) đặt cặp quý tinh Thiên Khôi – Thiên Việt đối cực với Hóa Kỵ (đa quản chi thần), đồng thời giúp đính chính lỗi khắc chữ thỏ thành miễn ở câu khẩu quyết tuổi Nhâm Quý (giữ đúng vị trí Mão – Tỵ) cùng lỗi tự dạng chữ đề ở dòng chú kế bên.",
       "source_note_vi": "Đối chiếu trực tiếp từ bản phục dựng công cộng Tử Vi Đẩu Số Toàn Thư (La Hồng Tiên, 1550), mục Đối Chiếu Nguyên Điển 1 (dòng 38–45).",
       "author_context": {
         "era_vi": "Minh (tựa Gia Tĩnh Canh Tuất 1550) · bản công sản đời Thanh",
@@ -59,7 +59,7 @@
         },
         {
           "operator": "CU_DAU_DA_NGHIA",
-          "han_snippet": "Nhâm Quý thỏ xà tàng (bản khắc nhầm miễn thành thỏ)",
+          "han_snippet": "Nhâm Quý thỏ xà tàng (bản khắc nhầm thỏ thành miễn)",
           "implicit_premise_vi": "Lỗi khắc tự gần nét làm sai địa chi nếu không kiểm đối chiếu bảng chi.",
           "modern_meaning_vi": "Mọi khẩu quyết cổ đều cần kiểm chứng văn bản học trước khi chuyển thành quy tắc tính."
         }
@@ -93,7 +93,7 @@
           "claim_id": "clm-lht-01-ctr",
           "claim_type": "COUNTER",
           "school": "tu_vi",
-          "statement_vi": "Không thể xem Khôi – Việt là tấm bùa miễn nhiễm rủi ro: cổ thư nêu rõ khi hội sát thấu và Kỵ đồng cung thì công danh vẫn gập ghềnh.",
+          "statement_vi": "Không thể xem Khôi – Việt là tấm bùa miễn nhiễm rủi ro: Quyển Ba cảnh báo khi Khôi – Việt gặp sát thấu dễ vướng nhiều trở ngại dai dẳng, còn Quyển Một nêu rõ hội Kỵ kèm Tứ Sát thì công danh chẳng trọn.",
           "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
         },
         {
@@ -808,7 +808,7 @@
           "claim_id": "clm-lht-05-rev",
           "claim_type": "REVERSAL_BOUNDARY",
           "school": "tu_vi",
-          "statement_vi": "Khi Thất Sát gặp cát tinh đồng đạo (Tử, Tướng, Lộc Tồn hoặc nhiều cát phụ), thế đột phá chuyển hóa thành năng lực điều hành bền vững.",
+          "statement_vi": "Khi Thất Sát hội cát tinh phù hợp (Quyển Một dẫn Khôi – Việt – Tả – Hữu – Văn Xương; bộ đo thực nghiệm kèm tiêu chí Tử, Tướng, Lộc Tồn từ Quyển Ba mục Điệt Tịnh), thế đột phá chuyển hóa thành năng lực điều hành bền vững.",
           "epistemic_tier": "TIER_A_DERIVABLE"
         }
       ],
@@ -1099,7 +1099,7 @@
         "value": true
       },
       "primary_statement_vi": "Tam hợp cố định Thất Sát – Phá Quân – Tham Lang thiên về đổi mới và mở đường mạnh; bản 1550 đặt đối cực rõ với Tử Phủ giữ nền bằng Phụ Bật nên không thể gán nhãn hung một chiều.",
-      "reversed_statement_vi": "Khi Thất Sát hội đủ cát tinh đồng đạo (như Tử, Tướng, Lộc Tồn hoặc nhiều cát phụ), xung lực khai phá chuyển hóa thành năng lực dựng và giữ cơ nghiệp vững.",
+      "reversed_statement_vi": "Khi Thất Sát hội đủ cát tinh đồng đạo (Quyển Một nêu Khôi – Việt – Tả – Hữu – Văn Xương; bộ kiểm thực nghiệm kết hợp Tử, Tướng, Lộc Tồn từ Quyển Ba mục Điệt Tịnh), xung lực khai phá chuyển hóa thành năng lực dựng và giữ cơ nghiệp vững.",
       "why_root_vi": "Hai hệ vận hành giữ nền và mở lối đòi hỏi bộ điều hướng khác nhau để tránh kiệt sức hoặc đóng khung.",
       "replaces_legacy_atom_ids": [],
       "source_license_spdx": "PUBLIC-DOMAIN",

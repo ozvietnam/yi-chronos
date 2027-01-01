@@ -3,8 +3,12 @@ from __future__ import annotations
 
 import json
 import re
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
+from fastapi.testclient import TestClient
+
+from api.main import app
 from engine.yi_wiki.strata12 import evaluate_rule_ast
 from engine.yi_wiki.strata12_packs import get_merged_monographs, load_all_published_cards
 from engine.yi_wiki.strata12_ratchet import audit_strata12_packs
@@ -13,7 +17,12 @@ ROOT = Path(__file__).resolve().parents[2]
 PACK_PATH = ROOT / "engine/yi_wiki/packs/pack_tu_vi_la_hong_tien_pd.json"
 SRC_PATH = ROOT / "data/restored_books/tu-vi-dau-so-toan-thu-la-hong-tien-pd/content.md"
 
-_LEAK_RE = re.compile(r"0-LLM|ADR-\d+|PR\s*#\d+|W0[1-9]\b|Iron Rule|Nô Bộc|#7c3aed|#534ab7", re.I)
+_LEAK_RE = re.compile(
+    r"0-LLM|ADR-\d+|PR\s*#\d+|Iron Rule|Nô Bộc|#7c3aed|#534ab7"
+    r"|thập sinh cửu tử|táng mệnh|yểu chiết|lộ thượng mai thi|thủy trung tác trủng",
+    re.I,
+)
+_WAVE_ID_RE = re.compile(r"\bW\d+\b")
 
 
 def test_lht_1550_pack_diamond_complete_clean_and_grounded() -> None:
@@ -21,7 +30,11 @@ def test_lht_1550_pack_diamond_complete_clean_and_grounded() -> None:
     assert pack["pack_id"] == "pack_tu_vi_la_hong_tien_pd"
     assert len(pack["monographs"]) == 5
     assert len(pack["rule_cards"]) == 5
-    assert not _LEAK_RE.search(json.dumps(pack, ensure_ascii=False))
+    pack_text = json.dumps(pack, ensure_ascii=False)
+    assert not _LEAK_RE.search(pack_text)
+    assert not _WAVE_ID_RE.search(pack_text)
+    assert "bản khắc nhầm thỏ thành miễn" in pack_text
+    assert "bản khắc nhầm miễn thành thỏ" not in pack_text
 
     src_lines = SRC_PATH.read_text(encoding="utf-8").splitlines()
     for m in pack["monographs"]:
@@ -39,7 +52,8 @@ def test_lht_1550_pack_diamond_complete_clean_and_grounded() -> None:
     assert set(monos) == slugs
     for slug, mono in monos.items():
         assert mono["is_diamond_complete"] is True, slug
-        assert mono["rendered_svg"] and "<svg" in mono["rendered_svg"], slug
+        assert mono["rendered_svg"], slug
+        ET.fromstring(mono["rendered_svg"])
         assert mono["rule_cards_count"] == 1, slug
 
     cards = [c for c in load_all_published_cards() if c.get("pack_id") == "pack_tu_vi_la_hong_tien_pd"]
@@ -54,6 +68,15 @@ def test_lht_1550_pack_diamond_complete_clean_and_grounded() -> None:
     report = audit_strata12_packs()
     assert report["ok"] is True
     assert report["violations"] == []
+
+    client = TestClient(app)
+    r = client.get("/api/wiki-12-tang/monographs/tu-vi-lht-tu-tinh-bien-hoa-khong-phi-tinh")
+    assert r.status_code == 200
+    body = r.json()
+    assert body["slug"] == "tu-vi-lht-tu-tinh-bien-hoa-khong-phi-tinh"
+    body_text = json.dumps(body, ensure_ascii=False)
+    assert not _LEAK_RE.search(body_text)
+    assert not _WAVE_ID_RE.search(body_text)
 
 
 def test_lht_1550_base_rates_measured_without_fail_closed() -> None:
