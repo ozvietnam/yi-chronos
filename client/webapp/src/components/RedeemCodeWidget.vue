@@ -18,6 +18,8 @@ const REASON = {
   empty: "Nhập mã đã.",
 };
 
+const asPlainObj = (v) => (v && typeof v === "object" && !Array.isArray(v) ? v : null);
+
 async function redeem() {
   if (!code.value.trim() || busy.value) return;
   busy.value = true; msg.value = ""; ok.value = false;
@@ -28,17 +30,25 @@ async function redeem() {
       method: "POST", headers: h, credentials: "include",
       body: JSON.stringify({ code: code.value.trim() }),
     });
-    const d = await r.json();
     if (r.status === 401) { msg.value = "Cần đăng nhập để nhập mã."; return; }
+    let raw = null;
+    try { raw = await r.json(); } catch { raw = null; }
+    const d = asPlainObj(raw);
+    if (!r.ok || !d) {
+      const detail = typeof d?.detail === "string" && d.detail ? d.detail : "";
+      msg.value = detail || "Chưa đổi được mã quà, xin thử lại sau.";
+      return;
+    }
     if (d.status === "ok") {
       ok.value = true;
       msg.value = `🎉 +${d.xu} xu! Số dư: ${d.balance} xu.`;
       code.value = "";
       emit("redeemed", d);
     } else {
-      msg.value = REASON[d.reason] || `Không đổi được mã (${d.reason || "lỗi"}).`;
+      const reason = typeof d.reason === "string" ? d.reason : "";
+      msg.value = Object.hasOwn(REASON, reason) ? REASON[reason] : `Không đổi được mã (${reason || "lỗi"}).`;
     }
-  } catch (e) { msg.value = String(e.message || e); }
+  } catch { msg.value = "Chưa kết nối được máy chủ, xin thử lại sau."; }
   finally { busy.value = false; }
 }
 </script>
