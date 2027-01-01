@@ -268,10 +268,10 @@ GLOSSARY: dict[str, ConceptDef] = {
         ten_han_viet="Lâm Quan",
         chu_han="临官",
         nghia_co_ban=(
-            "Vị trí 12 Trường Sinh — khí của Can đạt đến vị trí 'lên chức', RẤT MẠNH. "
-            "Còn gọi LỘC."
+            "Giai đoạn trong vòng 12 Trường Sinh khi năng lượng của Can bước vào độ chín vững, "
+            "đủ lực gánh việc đều đặn. Còn gọi là LỘC."
         ),
-        han_viet_explained="**Lâm (临)** = đến. **Quan (官)** = chức — khí đạt chức cao.",
+        han_viet_explained="**Lâm (临)** = bước tới. **Quan (官)** = vai trò vững — cách gọi cổ chỉ lúc khí đủ độ chín.",
         trich_sach=[
             {
                 "sach": "Dự báo theo Tử Bình",
@@ -289,8 +289,8 @@ GLOSSARY: dict[str, ConceptDef] = {
         key="đế_vượng",
         ten_han_viet="Đế Vượng",
         chu_han="帝旺",
-        nghia_co_ban="Vị trí 12 Trường Sinh — khí của Can ở ĐỈNH CAO. Mạnh nhất.",
-        han_viet_explained="**Đế (帝)** = vua. **Vượng (旺)** = thịnh — khí đỉnh cao như vua.",
+        nghia_co_ban="Giai đoạn năng lượng của Can đạt độ sung mãn cao nhất trong vòng 12 Trường Sinh.",
+        han_viet_explained="**Đế (帝)** = đỉnh cao (ẩn dụ cổ). **Vượng (旺)** = thịnh, sung mãn.",
         related_concepts=["lâm_quan", "12_trường_sinh"],
     ),
 
@@ -298,8 +298,11 @@ GLOSSARY: dict[str, ConceptDef] = {
         key="bệnh",
         ten_han_viet="Bệnh",
         chu_han="病",
-        nghia_co_ban="Vị trí 12 Trường Sinh — khí của Can SUY BỆNH, yếu.",
-        han_viet_explained="**Bệnh (病)** = ốm, khí đang suy yếu.",
+        nghia_co_ban=(
+            "Giai đoạn chùng nhịp, cần giảm tải và nghỉ ngơi trong vòng 12 Trường Sinh "
+            "(ký hiệu chu kỳ năng lượng, không phải chẩn đoán bệnh lý y khoa)."
+        ),
+        han_viet_explained="**Bệnh (病)** = chùng xuống, báo hiệu cần bảo trì nhịp sinh hoạt.",
         related_concepts=["tử", "tuyệt", "12_trường_sinh"],
     ),
 
@@ -321,8 +324,8 @@ GLOSSARY: dict[str, ConceptDef] = {
         key="hỉ_thần",
         ten_han_viet="Hỉ Thần",
         chu_han="喜神",
-        nghia_co_ban="Thần hỗ trợ Dụng Thần. Cát.",
-        han_viet_explained="**Hỉ (喜)** = mừng.",
+        nghia_co_ban="Nhóm khí hỗ trợ Dụng Thần giúp cân bằng nhịp lá số thuận lợi hơn.",
+        han_viet_explained="**Hỉ (喜)** = thuận, hưởng ứng.",
         related_concepts=["dụng_thần", "kỵ_thần"],
     ),
 
@@ -330,8 +333,11 @@ GLOSSARY: dict[str, ConceptDef] = {
         key="kỵ_thần",
         ten_han_viet="Kỵ Thần",
         chu_han="忌神",
-        nghia_co_ban="Thần phá Dụng Thần. Hung. Phải tránh.",
-        han_viet_explained="**Kỵ (忌)** = kiêng.",
+        nghia_co_ban=(
+            "Nhóm khí kéo ngược Dụng Thần — hiểu là lực làm lệch nhịp cần tiết chế, "
+            "không phải điềm xấu cố định."
+        ),
+        han_viet_explained="**Kỵ (忌)** = cần tiết chế, tránh đẩy quá đà.",
         related_concepts=["dụng_thần", "hỉ_thần"],
     ),
 
