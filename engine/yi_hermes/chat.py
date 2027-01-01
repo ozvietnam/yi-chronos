@@ -561,7 +561,7 @@ class HermesChat:
                 "tokens_used": resp.total_tokens,
             }
         except ProviderError as e:
-            logger.warning("Hermes chat không gọi được máy nào: %s", e)
+            logger.warning("Hermes chat không gọi được máy nào: %s", type(e).__name__)
             return {
                 "intent": "question_fallback",
                 "content": "Em đang không kết nối được máy trả lời. Anh/chị thử lại sau ít phút nhé.",
