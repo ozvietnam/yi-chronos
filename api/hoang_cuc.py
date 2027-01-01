@@ -111,8 +111,8 @@ def hoang_cuc_do_nam(birth: str = Query(..., description="YYYY-MM-DD HH:MM"),
     target_year = _current_year_vn() if year is None else year
     try:
         svg = do_nam_svg(str(birth).replace("T", " "), gender or "nam", target_year, timezone)
-    except Exception:
-        logger.exception("hoang_cuc_do_nam failed")
+    except Exception as exc:
+        logger.warning("hoang_cuc_do_nam failed (%s)", type(exc).__name__)
         raise HTTPException(status_code=400, detail="Không thể vẽ Đồ Năm, vui lòng kiểm tra ngày giờ sinh và múi giờ.")
     return Response(
         content=svg,

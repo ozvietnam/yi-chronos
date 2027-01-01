@@ -863,7 +863,7 @@ def export_wiki_12_tang_monograph_pdf(slug: str) -> Response:
     except PermissionError as exc:
         raise HTTPException(status_code=403, detail=str(exc)) from exc
     except RuntimeError as exc:
-        logger.exception("Lỗi kết xuất PDF chuyên khảo slug=%s", slug)
+        logger.warning("Lỗi kết xuất PDF chuyên khảo slug=%s (%s)", slug, type(exc).__name__)
         raise HTTPException(
             status_code=503,
             detail="Máy chủ tạm thời chưa thể dựng bản PDF chuyên khảo.",
