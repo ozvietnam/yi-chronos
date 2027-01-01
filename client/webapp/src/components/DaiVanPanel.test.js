@@ -160,4 +160,77 @@ describe("DaiVanPanel — khóa race response về trễ & nạp lại khi đổ
       activePersonId.value = prevActive;
     }
   });
+
+  it("đổi nhãn 'Nô Bộc' sang 'Cộng sự', chịu được tu_hoa_van lệch kiểu và che mã HTTP 500", async () => {
+    vi.stubGlobal("fetch", vi.fn(async (_url, opt = {}) => {
+      const body = opt.body ? JSON.parse(opt.body) : {};
+      if (body.tang === "dai_van_overview") {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({
+            status: "ok",
+            cycles: [{ cycle_index: 0, cung_the: "Nô Bộc", start_age: 12, end_age: 21, branch: "Tý", sao: ["Tử Vi"] }],
+          }),
+        };
+      }
+      if (body.tang === "dai_van") {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({
+            status: "ok",
+            block: {
+              dien_giai_the_dung: "Đọc cấu trúc đại vận.",
+              tu_hoa_van: [
+                null,
+                { hoa: "Lộc", sao: "Thiên Lương", cung: "Nô Bộc", nghia: "Thuận" },
+                { hoa: "Kỵ", sao: "Vũ Khúc", cung: "(phụ tinh)", nghia: "Giữ nhịp" },
+              ],
+              sao_nguon: [],
+            },
+          }),
+        };
+      }
+      return { ok: true, status: 200, json: async () => ({ status: "ok" }) };
+    }));
+
+    const { persons, activePersonId } = await import("../stores/profileStore.js");
+    const prevPersons = persons.value;
+    const prevActive = activePersonId.value;
+    try {
+      persons.value = [{ id: "p-cs", role: "self", name: "A", gender: "nam", birth_datetime_local: "1992-03-15T10:00", timezone: "Asia/Ho_Chi_Minh" }];
+      activePersonId.value = "p-cs";
+
+      const { default: DaiVanPanel } = await import("./DaiVanPanel.vue");
+      const host = document.createElement("div");
+      document.body.appendChild(host);
+      const app = createApp(DaiVanPanel);
+      app.mount(host);
+      try {
+        await flush();
+        expect(host.querySelector(".dv-palace")?.textContent).toContain("🤝 Cộng sự");
+        expect(host.textContent).not.toContain("Nô Bộc");
+
+        host.querySelector(".dv-head-row").click();
+        await flush();
+        expect(host.querySelector(".dv-hoa")?.textContent).toContain("Cộng sự");
+        expect(host.textContent).not.toContain("Nô Bộc");
+
+        // HTTP 500 trên overview không được lộ chuỗi 'HTTP 500'
+        vi.stubGlobal("fetch", vi.fn(async () => ({ ok: false, status: 500, json: async () => ({}) })));
+        host.querySelector(".dv-refresh").click();
+        await flush();
+        const err = host.querySelector('[role="alert"]')?.textContent || "";
+        expect(err).not.toContain("HTTP 500");
+        expect(err).toContain("Máy chủ");
+      } finally {
+        app.unmount();
+        host.remove();
+      }
+    } finally {
+      persons.value = prevPersons;
+      activePersonId.value = prevActive;
+    }
+  });
 });
