@@ -326,13 +326,13 @@ const ARC = {
 
     <ActivePersonBar />
     <p v-if="laTenTamTuUrl" class="ts-url-hint" role="note">
-      <b>Khách (từ URL)</b> chỉ là nhãn hồ sơ tạm cho ngày sinh lấy từ đường dẫn.
+      <b>Hồ sơ từ liên kết</b> chỉ là nhãn hồ sơ tạm cho ngày sinh lấy từ đường dẫn chia sẻ.
       Vui lòng nhập <b>Họ tên khai sinh</b> thật vào ô bên dưới để tính đúng số chữ cái.
     </p>
 
     <form class="ts-form" @submit.prevent="submit">
       <label class="ts-field ts-field-wide">
-        <span>Họ tên khai sinh <em class="ts-opt">{{ laTenTamTuUrl ? "tên thật trên giấy tờ — khác nhãn Khách (từ URL)" : "dùng để tính số chữ cái" }}</em></span>
+        <span>Họ tên khai sinh <em class="ts-opt">{{ laTenTamTuUrl ? "tên thật trên giấy tờ — khác nhãn Hồ sơ từ liên kết" : "dùng để tính số chữ cái" }}</em></span>
         <input v-model="form.name" type="text" placeholder="Ví dụ: Nguyễn Văn An" autocomplete="off" />
       </label>
       <label class="ts-field ts-field-wide">

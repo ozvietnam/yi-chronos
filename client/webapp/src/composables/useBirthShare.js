@@ -26,7 +26,7 @@ import {
   updatePerson,
 } from "../stores/profileStore.js";
 
-export const URL_DRIVEN_PERSON_NAME = "👤 Khách (từ URL)";
+export const URL_DRIVEN_PERSON_NAME = "👤 Hồ sơ từ liên kết";
 
 function _normalizeGender(raw) {
   if (!raw || typeof raw !== "string") return null;
