@@ -475,6 +475,10 @@ function buildBatTuShareText(bt, hl, holistic = null) {
   }
   if (bt?.cach_cuc?.cach_name) {
     lines.push(`Cách cục (theo sách): ${bt.cach_cuc.cach_name}`);
+    const ccDual = cachCucDualMetaphor(bt.cach_cuc.cach_name);
+    if (ccDual) {
+      lines.push(`Hình tượng Cách cục: ${ccDual.plainTitle} — ${ccDual.nature} / ${ccDual.modern}`);
+    }
   }
   const tt = hl?.tien_thien_quai;
   const ht = hl?.hau_thien_quai;
@@ -493,6 +497,18 @@ function buildBatTuShareText(bt, hl, holistic = null) {
   }
   if (cn?.dong_y_nhip_song?.routine_vi) {
     lines.push(`Nhịp sinh hoạt theo mùa: ${cn.dong_y_nhip_song.routine_vi} (không thay thế y khoa)`);
+  }
+  const tk = holistic?.tiet_khi_plain;
+  if (tk?.name_vi && tk?.tuong_doi_song_hien_dai) {
+    lines.push(`Tiết khí sinh (${tk.name_vi}): ${tk.tuong_doi_song_hien_dai} (không thay thế y khoa)`);
+  }
+  const cg = holistic?.chi_gio_plain;
+  if (cg?.branch && cg?.clock_range && cg?.nhip_dieu_tiet) {
+    lines.push(`Nhịp giờ sinh (${cg.branch} · ${cg.clock_range}): ${cg.nhip_dieu_tiet} (không thay thế y khoa)`);
+  }
+  const na = holistic?.nap_am_plain;
+  if (na?.canonical_name && na?.plain_label) {
+    lines.push(`Nạp Âm năm (tham khảo): ${na.canonical_name} — ${na.plain_label}`);
   }
   lines.push("Tra cứu tại kinhdich.online — đọc đồng dạng theo sách cổ, không đoán vận.");
   return lines.join("\n");
