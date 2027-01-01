@@ -3015,7 +3015,7 @@ def dong_y_paradigm_overview() -> dict[str, object]:
 
 
 _DONG_Y_BAD_LINE_RE = re.compile(
-    r"(?:case\s+\d+|dòng\s+\d+|bỏ\s+kính|khỏi\s+hẳn|phút\s+khỏi|mấy\s+phút\s*→)",
+    r"(?:case\s+\d+|dòng\s+\d+|bỏ\s+kính|khỏi\s+hẳn|(?:phút|giờ|ngày)\s+(?:khỏi|hết)|mấy\s+phút\s*→)",
     re.I,
 )
 _DONG_Y_INTERNAL_TAG_RE = re.compile(r"\s*\((?:Q\d+|DEFAULT)\)", re.I)
@@ -3034,10 +3034,26 @@ def _sanitize_dong_y_text(text: str) -> str:
     text = _DONG_Y_INTERNAL_TAG_RE.sub("", text)
     text = text.replace("Chữa bệnh theo Chu Dịch", "tượng số Bát Quái cổ truyền")
     text = re.sub(r"\bLý\s+Ngọc\s+Sơn\b|\bLý\s+Kiện\s+Dân\b", "hệ quy chiếu cổ truyền", text)
+    text = text.replace(
+        "### 📋 6 Lưu ý khi niệm (cốt từ sách)",
+        "### 📋 Lưu ý tham khảo khi niệm",
+    )
     clean_lines: list[str] = []
+    in_notes = False
+    note_idx = 0
     for line in text.splitlines():
         if _DONG_Y_BAD_LINE_RE.search(line):
             continue
+        if line.startswith("### 📋 Lưu ý tham khảo khi niệm"):
+            in_notes = True
+            note_idx = 0
+            clean_lines.append(line)
+            continue
+        if in_notes and line.startswith("### "):
+            in_notes = False
+        if in_notes and re.match(r"^\d+\.\s+", line):
+            note_idx += 1
+            line = re.sub(r"^\d+\.\s+", f"{note_idx}. ", line)
         clean_lines.append(line)
     return "\n".join(clean_lines)
 

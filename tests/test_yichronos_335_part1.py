@@ -95,6 +95,9 @@ def test_dong_y_full_metadata_clean_copyright(symptom: str) -> None:
         "bỏ kính",
         "khỏi hẳn",
         "phút khỏi",
+        "mấy phút hết ngứa",
+        "1 ngày khỏi",
+        "cốt từ sách",
         "(DEFAULT)",
     ):
         assert bad not in txt, f"dong-y/full ({symptom}) còn rò {bad!r}"
