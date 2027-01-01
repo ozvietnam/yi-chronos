@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-liet-tu-thien-thuy-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Liệt Tử · Thiên Thụy Thiên (zh.wikisource.org, revid=2269059) về chuyển hóa không ngừng, chấp nhận giới hạn tự nhiên, hơi thở hòa nhã, quan sát tĩnh lặng, tiến bộ từng bước và trung thực với điều chưa biết.",
+  "monographs": [
+    {
+      "slug": "tr-01-van-vat-chuyen-hoa-khong-ngung",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Điều thường sinh và thường hóa thì không một khoảnh khắc nào đứng yên bất biến",
+      "title_zh": "天瑞篇 · 常生常化者，無時不生，無時不化",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=列子/天瑞篇&oldid=2269059",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "常生常化者，無時不生，無時不化",
+      "summary_vi": "Mở đầu trọn bộ Liệt Tử với quy luật chuyển động không ngừng: khí sắc, ánh mắt và dáng vẻ con người biến đổi theo từng giờ nghỉ ngơi, mùa khí hậu và cách ta đối đãi với bản thân — đối chiếu cùng cách quan sát theo mùa của Gilbert White (1890) (#162).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Liệt Tử · Thiên Thụy Thiên, zh.wikisource.org). Chỉ dùng để tự quán sát quy luật biến đổi liên tục của thân–tâm, nhận rõ giới hạn của mỗi người, giữ hơi thở yên dịu, tâm trí cởi mở, hiểu biến chuyển đến từng bước nhỏ và giữ lòng khiêm tốn trước điều chưa biết — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Mọi nhận xét tướng mạo chỉ đúng tại một lát cắt thời gian.",
+      "author_context": {
+        "era_vi": "Chiến Quốc / Ngụy Tấn (Liệt Ngự Khấu, zh.wikisource.org, revid=2269059)",
+        "authors_vi": "Liệt Tử · Thiên Thụy Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Vạn vật luôn chuyển hóa không ngừng; mỗi người và mỗi sự vật đều có điểm mạnh riêng lẫn giới hạn riêng; hơi thở tập trung và tâm trí yên tĩnh tạo nét hòa nhã; sự thay đổi hình thái và thần sắc diễn ra từng ngày chứ không đột ngột; biết nhận giới hạn hiểu biết giúp bớt lo âu vô căn cứ.",
+        "polemical_target_vi": "Coi nét mặt tĩnh như định số bất biến, đòi hỏi sự hoàn hảo phi thực tế, vội kết luận từ một khoảnh khắc lẻ và hoang mang vì các nỗi sợ chưa có bằng chứng."
+      }
+    },
+    {
+      "slug": "tr-02-khong-ai-tron-ven-tat-ca-moi-vat-co-gioi-han",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Trời đất chẳng đủ mọi công, bậc hiền chẳng giỏi mọi việc, vạn vật đều có sở trường và giới hạn riêng",
+      "title_zh": "天瑞篇 · 天地無全功，聖人無全能，萬物無全用",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=列子/天瑞篇&oldid=2269059",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "天地無全功，聖人無全能，萬物無全用",
+      "summary_vi": "Lời giải áp lực so sánh ngoại hình: chẳng có ai hoàn hảo ở mọi nét mặt hay mọi vai trò. Hiểu rõ mỗi người mang một nét mạnh riêng và một giới hạn tự nhiên giúp ta nhìn bản thân nhẹ nhàng, tôn trọng sự đa dạng của từng cá nhân.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Liệt Tử · Thiên Thụy Thiên, zh.wikisource.org). Chỉ dùng để tự quán sát quy luật biến đổi liên tục của thân–tâm, nhận rõ giới hạn của mỗi người, giữ hơi thở yên dịu, tâm trí cởi mở, hiểu biến chuyển đến từng bước nhỏ và giữ lòng khiêm tốn trước điều chưa biết — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tôn trọng sự khác biệt tự nhiên thay vì áp một chuẩn đẹp duy nhất.",
+      "author_context": {
+        "era_vi": "Chiến Quốc / Ngụy Tấn (Liệt Ngự Khấu, zh.wikisource.org, revid=2269059)",
+        "authors_vi": "Liệt Tử · Thiên Thụy Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Vạn vật luôn chuyển hóa không ngừng; mỗi người và mỗi sự vật đều có điểm mạnh riêng lẫn giới hạn riêng; hơi thở tập trung và tâm trí yên tĩnh tạo nét hòa nhã; sự thay đổi hình thái và thần sắc diễn ra từng ngày chứ không đột ngột; biết nhận giới hạn hiểu biết giúp bớt lo âu vô căn cứ.",
+        "polemical_target_vi": "Coi nét mặt tĩnh như định số bất biến, đòi hỏi sự hoàn hảo phi thực tế, vội kết luận từ một khoảnh khắc lẻ và hoang mang vì các nỗi sợ chưa có bằng chứng."
+      }
+    },
+    {
+      "slug": "tr-03-hoi-tho-chuyen-va-tam-thoi-em-diu",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Hơi thở đều đặn, chí hướng thu gọn và sự hài hòa dịu nhẹ giúp tinh thần tự nhiên yên ổn",
+      "title_zh": "天瑞篇 · 其在嬰孩，氣專志一，和之至也",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=列子/天瑞篇&oldid=2269059",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "其在嬰孩，氣專志一，和之至也",
+      "summary_vi": "Giống như trẻ nhỏ lúc mới ngủ dậy: nhịp thở sâu, không lo âu vẩn vơ tạo nên gương mặt sáng và thư giãn nhất. Đây chính là gốc của Khí sắc khỏe khoắn — giản dị và ai cũng tự nuôi lại được mỗi ngày.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Liệt Tử · Thiên Thụy Thiên, zh.wikisource.org). Chỉ dùng để tự quán sát quy luật biến đổi liên tục của thân–tâm, nhận rõ giới hạn của mỗi người, giữ hơi thở yên dịu, tâm trí cởi mở, hiểu biến chuyển đến từng bước nhỏ và giữ lòng khiêm tốn trước điều chưa biết — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Thần sắc sáng trước hết đến từ giấc ngủ và nhịp thở yên.",
+      "author_context": {
+        "era_vi": "Chiến Quốc / Ngụy Tấn (Liệt Ngự Khấu, zh.wikisource.org, revid=2269059)",
+        "authors_vi": "Liệt Tử · Thiên Thụy Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Vạn vật luôn chuyển hóa không ngừng; mỗi người và mỗi sự vật đều có điểm mạnh riêng lẫn giới hạn riêng; hơi thở tập trung và tâm trí yên tĩnh tạo nét hòa nhã; sự thay đổi hình thái và thần sắc diễn ra từng ngày chứ không đột ngột; biết nhận giới hạn hiểu biết giúp bớt lo âu vô căn cứ.",
+        "polemical_target_vi": "Coi nét mặt tĩnh như định số bất biến, đòi hỏi sự hoàn hảo phi thực tế, vội kết luận từ một khoảnh khắc lẻ và hoang mang vì các nỗi sợ chưa có bằng chứng."
+      }
+    },
+    {
+      "slug": "tr-04-tam-tinh-va-coi-mo-truoc-khi-quan-sat",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Giữ lòng tĩnh lặng và cởi mở giúp ta nhìn sự việc rõ ràng, không vướng định kiến có sẵn",
+      "title_zh": "天瑞篇 · 莫如靜，莫如虛",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=列子/天瑞篇&oldid=2269059",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "莫如靜，莫如虛",
+      "summary_vi": "Trước khi lắng nghe hay quan sát ai đó, hãy gác bớt sự vội vàng và thành kiến. Song song với thái độ quan sát trực tiếp từ đối tượng thật của Gilbert White (Letter XXV, #162): tĩnh lặng tạo không gian cho sự thật tự hiện ra.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Liệt Tử · Thiên Thụy Thiên, zh.wikisource.org). Chỉ dùng để tự quán sát quy luật biến đổi liên tục của thân–tâm, nhận rõ giới hạn của mỗi người, giữ hơi thở yên dịu, tâm trí cởi mở, hiểu biến chuyển đến từng bước nhỏ và giữ lòng khiêm tốn trước điều chưa biết — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Quan sát điềm tĩnh giúp giảm hẳn thiên kiến ấn tượng đầu.",
+      "author_context": {
+        "era_vi": "Chiến Quốc / Ngụy Tấn (Liệt Ngự Khấu, zh.wikisource.org, revid=2269059)",
+        "authors_vi": "Liệt Tử · Thiên Thụy Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Vạn vật luôn chuyển hóa không ngừng; mỗi người và mỗi sự vật đều có điểm mạnh riêng lẫn giới hạn riêng; hơi thở tập trung và tâm trí yên tĩnh tạo nét hòa nhã; sự thay đổi hình thái và thần sắc diễn ra từng ngày chứ không đột ngột; biết nhận giới hạn hiểu biết giúp bớt lo âu vô căn cứ.",
+        "polemical_target_vi": "Coi nét mặt tĩnh như định số bất biến, đòi hỏi sự hoàn hảo phi thực tế, vội kết luận từ một khoảnh khắc lẻ và hoang mang vì các nỗi sợ chưa có bằng chứng."
+      }
+    },
+    {
+      "slug": "tr-05-thay-doi-den-tu-tung-buoc-nho-moi-ngay",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Một hơi khí chẳng tăng vụt trong chốc lát, một hình dáng chẳng đổi đột ngột mà chuyển dần theo thời gian",
+      "title_zh": "天瑞篇 · 凡一氣不頓進，一形不頓虧",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=列子/天瑞篇&oldid=2269059",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "凡一氣不頓進，一形不頓虧",
+      "summary_vi": "Câu kinh điển cho triết lý rèn thói quen bền bỉ: thần sắc và tác phong không biến đổi chỉ sau một đêm, mà tích lũy từ từng bữa ngủ ngon, từng buổi đi bộ và lời nói tử tế mỗi ngày — đúng tinh thần ghi chép nhiều năm của White (1890) (#162).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Liệt Tử · Thiên Thụy Thiên, zh.wikisource.org). Chỉ dùng để tự quán sát quy luật biến đổi liên tục của thân–tâm, nhận rõ giới hạn của mỗi người, giữ hơi thở yên dịu, tâm trí cởi mở, hiểu biến chuyển đến từng bước nhỏ và giữ lòng khiêm tốn trước điều chưa biết — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Theo dõi xu hướng nhiều tuần đáng tin hơn nhìn một lần đơn lẻ.",
+      "author_context": {
+        "era_vi": "Chiến Quốc / Ngụy Tấn (Liệt Ngự Khấu, zh.wikisource.org, revid=2269059)",
+        "authors_vi": "Liệt Tử · Thiên Thụy Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Vạn vật luôn chuyển hóa không ngừng; mỗi người và mỗi sự vật đều có điểm mạnh riêng lẫn giới hạn riêng; hơi thở tập trung và tâm trí yên tĩnh tạo nét hòa nhã; sự thay đổi hình thái và thần sắc diễn ra từng ngày chứ không đột ngột; biết nhận giới hạn hiểu biết giúp bớt lo âu vô căn cứ.",
+        "polemical_target_vi": "Coi nét mặt tĩnh như định số bất biến, đòi hỏi sự hoàn hảo phi thực tế, vội kết luận từ một khoảnh khắc lẻ và hoang mang vì các nỗi sợ chưa có bằng chứng."
+      }
+    },
+    {
+      "slug": "tr-06-khiem-ton-truoc-dieu-chua-biet-giam-lo-au",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Bền hay tan đều vượt ngoài suy đoán chắc chắn — biết giữ lòng khiêm tốn thì bớt hẳn nỗi lo vô căn cứ",
+      "title_zh": "天瑞篇 · 壞與不壞，吾所不能知也",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=列子/天瑞篇&oldid=2269059",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "壞與不壞，吾所不能知也",
+      "summary_vi": "Bài học chống gieo hoang mang từ câu chuyện người nước Kỷ lo trời sập: trước những câu hỏi tương lai chưa có bằng chứng, trả lời thẳng là ta chưa biết vừa trung thực khoa học vừa giúp người đọc nhẹ nhõm quay về chăm sóc hiện tại.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Liệt Tử · Thiên Thụy Thiên, zh.wikisource.org). Chỉ dùng để tự quán sát quy luật biến đổi liên tục của thân–tâm, nhận rõ giới hạn của mỗi người, giữ hơi thở yên dịu, tâm trí cởi mở, hiểu biến chuyển đến từng bước nhỏ và giữ lòng khiêm tốn trước điều chưa biết — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu triết học cổ để tự phản tư; không thay thế y khoa hay đoán mệnh.",
+      "author_context": {
+        "era_vi": "Chiến Quốc / Ngụy Tấn (Liệt Ngự Khấu, zh.wikisource.org, revid=2269059)",
+        "authors_vi": "Liệt Tử · Thiên Thụy Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Vạn vật luôn chuyển hóa không ngừng; mỗi người và mỗi sự vật đều có điểm mạnh riêng lẫn giới hạn riêng; hơi thở tập trung và tâm trí yên tĩnh tạo nét hòa nhã; sự thay đổi hình thái và thần sắc diễn ra từng ngày chứ không đột ngột; biết nhận giới hạn hiểu biết giúp bớt lo âu vô căn cứ.",
+        "polemical_target_vi": "Coi nét mặt tĩnh như định số bất biến, đòi hỏi sự hoàn hảo phi thực tế, vội kết luận từ một khoảnh khắc lẻ và hoang mang vì các nỗi sợ chưa có bằng chứng."
+      }
+    }
+  ]
+}
