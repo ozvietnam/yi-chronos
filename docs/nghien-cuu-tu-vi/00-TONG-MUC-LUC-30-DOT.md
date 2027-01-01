@@ -755,6 +755,7 @@ Giữ nguyên các mục `1–4` của mốc `100` PR ở trên để tương th
 
 ### 29.2. Bất biến dữ liệu & lưu ý kiểm chứng sống
 - **Bất biến:** **`63/63`** Định Lý Gốc (`14` nhãn, `min=3`, `62` mục không dấu ngoặc + `tu_hoa_tong_khong` chỉ giữ `(tổng bù trừ = 0)`); **`31/31`** Hình Tượng Hiện Đại (`14` + `13` + `4`); `goc_khi.json` giữ trung thực **`76`** mục chưa dẫn (`chua_ro=15, nguoc=31, so_dem=19, di_kem=11`); **`GIU = {}`**.
+- **Lưu ý xác thực sống `kinhdich.online`:** `/api/health` trả `200`, frontend mới `assets/index-KxYuMSHr.js` đã lên; `POST /api/tu-vi/duyen` đang tạm chạm trần `tuvi_cast` `120` lần/`3600s` (HTTP `429`), cần kiểm tra lại sau khi cửa sổ reset để xác nhận `1990-05-15` trả `tuoi_mu: 37, tu_nam: 2026`.
 
 ## 30. Mốc `400` PR, Sạch `.exception()` Toàn `engine/tu_vi/` & Xác Thực Sống `#1830`/`#1849`
 
