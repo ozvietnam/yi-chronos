@@ -362,6 +362,43 @@ describe("LuuNguyet2027Card", () => {
     expect(btCalls).toBe(callsBeforeClear);
   });
 
+  it("maps 'Cộng Sự', fixes 'năm năm' typo, and uses neutral leap-month wording without 'Đằng Sơn'", async () => {
+    fetchSpy.mockImplementation(async (url) => {
+      if (String(url).includes("/api/tu-vi/luu-nien-12-thang")) {
+        return jsonResp({
+          luu_nien: {
+            ba_tang_nam: {
+              tang_1_doi_thuong: "Tóm tắt năm 2025.",
+              tang_3_nguon_co_hoc: "Hệ quy chiếu cổ truyền.",
+            },
+          },
+          phuong_an_nhuan: {
+            thang_nhuan: 6,
+            gan_thang_truoc: { cung_luu_nguyet: "Cộng Sự" },
+            gan_thang_sau: { cung_luu_nguyet: "Quan Lộc" },
+          },
+          van_12_thang: [],
+        });
+      }
+      return jsonResp(makeYear(2025));
+    });
+    app = createApp(LuuNguyet2027Card, { birthDatetimeLocal: "1990-05-15T10:30:00", gender: "nam", targetYear: 2025 });
+    app.mount(host);
+    const det = host.querySelector('[data-test="luu-nguyet-2027"]');
+    det.open = true;
+    det.dispatchEvent(new Event("toggle"));
+    await flush();
+    const bt = host.querySelector('[data-test="ln27-ba-tang"]');
+    bt.open = true;
+    bt.dispatchEvent(new Event("toggle"));
+    await flush();
+    expect(bt.querySelector(".ln27-bt-sum")?.textContent?.trim()).toBe("Lời giải 3 tầng đời thường năm 2025");
+    expect(bt.textContent).not.toContain("năm năm");
+    expect(bt.textContent).not.toContain("Đằng Sơn");
+    expect(bt.textContent).toContain("cung Cộng sự");
+    expect(bt.textContent).toContain("cung Công việc");
+  });
+
   it("cung_luu_nguyet chỉ chứa khoảng trắng không hiện 'cung Chung' và ẩn ghi chú khi phuong_an_nhuan=null", async () => {
     fetchSpy.mockImplementation(async (url) => {
       if (String(url).includes("/api/tu-vi/luu-nien-12-thang")) {
@@ -385,7 +422,7 @@ describe("LuuNguyet2027Card", () => {
     expect(bt.querySelector('[data-test="ln27-nhuan-note"]')).toBeNull();
     app.unmount();
 
-    // Trường hợp cung chỉ có khoảng trắng -> rơi về câu Đằng Sơn chung, không bịa "cung Chung"
+    // Trường hợp cung chỉ có khoảng trắng -> rơi về câu quy ước truyền thống chung, không bịa "cung Chung"
     fetchSpy.mockImplementation(async (url) => {
       if (String(url).includes("/api/tu-vi/luu-nien-12-thang")) {
         return jsonResp({
@@ -413,6 +450,7 @@ describe("LuuNguyet2027Card", () => {
     const note = bt2.querySelector('[data-test="ln27-nhuan-note"]')?.textContent || "";
     expect(note).toContain("tháng 6 nhuận");
     expect(note).toContain("tham khảo song song");
+    expect(note).not.toContain("Đằng Sơn");
     expect(note).not.toContain("cung Chung");
   });
 });
