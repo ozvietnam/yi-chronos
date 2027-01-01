@@ -1,8 +1,8 @@
 <script setup>
 import { computed, reactive } from "vue";
 
-// Một trăm hai mươi bốn câu hỏi tự kiểm ngắn giúp người mới gỡ hiểu lầm phổ biến trước khi đọc tướng,
-// phủ kín trọn vẹn 67 cặp đối thoại Đông–Tây trên 134 ấn phẩm cổ điển · trọn 7/7 Nội Thiên Trang Tử (lưới cân xứng 2×62).
+// Một trăm ba mươi hai câu hỏi tự kiểm ngắn giúp người mới gỡ hiểu lầm phổ biến trước khi đọc tướng,
+// phủ kín trọn vẹn 71 cặp đối thoại Đông–Tây trên 142 ấn phẩm cổ điển · trọn 7/7 Nội Thiên Trang Tử (lưới cân xứng 2×66).
 // Toàn bộ số liệu khớp chính xác nguồn tư liệu công cộng và nghiên cứu đã kiểm chứng.
 const QUESTIONS = [
   {
@@ -997,6 +997,70 @@ const QUESTIONS = [
     explainVi:
       "Đúng. Chăm giấc ngủ, giữ hơi thở đều và sống ấm áp với người xung quanh chính là nguồn sáng bền bỉ nhất.",
   },
+  {
+    id: "khacy-nhin-nuoc-u-dong",
+    prompt: "Theo Trang Tử · Khắc Ý, cứ đóng kín lòng và ngồi im mãi không giao lưu vận động là cách tốt nhất để tinh thần trong sáng phải không?",
+    answer: false,
+    sourceVi: "Trang Tử · Khắc Ý (第十五)",
+    explainVi:
+      "Không. Thiên sách chỉ rõ nước bị bịt kín chẳng chảy cũng không trong; cần cân bằng giữa nghỉ ngơi tĩnh lặng với vận động, sẻ chia và học hỏi.",
+  },
+  {
+    id: "tyndall-physics-brain-mind",
+    prompt: "Theo John Tyndall (1871), ta không thể nhảy tắt từ dữ kiện vật lý của cơ thể để kết luận trọn vẹn về trải nghiệm ý thức bên trong phải không?",
+    answer: true,
+    sourceVi: "John Tyndall · Fragments of Science (New York: D. Appleton, 1871 — Essay VI)",
+    explainVi:
+      "Đúng. Dữ kiện bề mặt chỉ chạm tới một phần nhỏ; chiều sâu nội tâm cần được lắng nghe qua thời gian, lời nói và việc làm thực tế.",
+  },
+  {
+    id: "thientinh-do-vat-quyet-dinh",
+    prompt: "Theo Trang Tử · Thiện Tính, dùng món đồ đắt tiền hay chạy theo trào lưu bề mặt là con đường bền vững để giữ niềm vui nội tại phải không?",
+    answer: false,
+    sourceVi: "Trang Tử · Thiện Tính (第十六)",
+    explainVi:
+      "Không. Thiện Tính gọi việc đánh mất chính mình trong đồ vật và trào lưu là sống lộn ngược; sự bình an bền lâu đến từ hiểu biết đi cùng bình tâm.",
+  },
+  {
+    id: "berkeley-hanh-dong-thuc",
+    prompt: "Theo George Berkeley (1878), ta không đọc trực tiếp được tâm trí người khác mà chủ yếu hiểu họ thông qua những việc làm thực tế của họ phải không?",
+    answer: true,
+    sourceVi: "George Berkeley · Principles of Human Knowledge (Philadelphia: Lippincott, 1878 — Part I, §145)",
+    explainVi:
+      "Đúng. Mọi phán đoán từ một khung hình tĩnh đều chỉ là suy luận tạm; hành động nhất quán mới cho ta hiểu đúng về một con người.",
+  },
+  {
+    id: "thiendao-sach-vo-thay-trai-nghiem",
+    prompt: "Theo điển tích bác thợ Luân Biển trong Trang Tử · Thiên Đạo, chỉ cần học thuộc sách vở là thay thế hoàn toàn được kỹ năng thực hành đời sống phải không?",
+    answer: false,
+    sourceVi: "Trang Tử · Thiên Đạo (第十三)",
+    explainVi:
+      "Không. Luân Biển nhắc nhịp vừa vặn 'không nhanh quá, không chậm quá' phải tập thật qua đôi tay và đối chiếu bằng trải nghiệm sống.",
+  },
+  {
+    id: "huxley-trung-thuc-bang-chung",
+    prompt: "Theo Thomas H. Huxley (1898), trung thực trong suy nghĩ lẫn hành động và kiểm chứng bằng quan sát, lẽ thường giúp cuộc sống nhẹ nhàng hơn phải không?",
+    answer: true,
+    sourceVi: "Thomas H. Huxley · Method and Results (New York: D. Appleton, 1898 — Autobiography & Essay II)",
+    explainVi:
+      "Đúng. Huxley khuyến khích không tin mù theo uy quyền thiếu bằng chứng, giữ nếp sạch sẽ và thử nghiệm nhỏ có cơ sở.",
+  },
+  {
+    id: "thiendia-ngoai-canh-be-gay-y-chi",
+    prompt: "Theo Trang Tử · Thiên Địa, một lời khen chê bề ngoài hay hoàn cảnh nhất thời đủ để định nghĩa trọn vẹn giá trị con người phải không?",
+    answer: false,
+    sourceVi: "Trang Tử · Thiên Địa (第十二)",
+    explainVi:
+      "Không. Thiên Địa khẳng định 'không để vật ngoài làm nhụt chí mới là người trọn vẹn'; hình thể nuôi tinh thần, còn nhân cách giữ phương hướng.",
+  },
+  {
+    id: "aristotle-poetics-chan-dung",
+    prompt: "Theo Aristotle trong Thi Pháp (bản dịch 1895), chân dung hay lời nhận xét tốt cần trung thực với nét riêng mà vẫn tôn trọng và diễn đạt sáng rõ phải không?",
+    answer: true,
+    sourceVi: "Aristotle · The Poetics (S. H. Butcher dịch, London: Macmillan, 1895 — Chapter XV & XXII)",
+    explainVi:
+      "Đúng. Quan sát chân thật luôn đi kèm lòng nhân hậu và ngôn từ rõ ràng dễ hiểu — không phóng đại khuyết điểm để gây lo lắng.",
+  },
 ];
 
 const answers = reactive({});
@@ -1016,10 +1080,10 @@ function resetQuiz() {
 </script>
 
 <template>
-  <section class="mq-wrap" role="region" aria-label="Tự kiểm nhanh 124 câu về Nhân Tướng Học">
+  <section class="mq-wrap" role="region" aria-label="Tự kiểm nhanh 132 câu về Nhân Tướng Học">
     <div class="mq-head">
       <div>
-        <strong class="mq-title">Tự kiểm nhanh: 124 câu về Nhân Tướng Học (20 phút)</strong>
+        <strong class="mq-title">Tự kiểm nhanh: 132 câu về Nhân Tướng Học (21 phút)</strong>
         <p class="mq-sub">
           Đã trả lời <strong>{{ answeredCount }}/{{ QUESTIONS.length }}</strong> câu
           <template v-if="answeredCount > 0">

@@ -1,7 +1,7 @@
 <script setup>
 import { computed, ref } from "vue";
 
-// Năm mươi sáu câu đọc gợi ý dài khoảng 5 giây để người dùng thoải mái khi bấm đo nhịp giọng.
+// Sáu mươi câu đọc gợi ý dài khoảng 5 giây để người dùng thoải mái khi bấm đo nhịp giọng.
 // Thuần giao diện tạm trong bộ nhớ: không ghi âm, không lưu trữ, không gửi máy chủ.
 const PROMPTS = [
   {
@@ -451,6 +451,38 @@ const PROMPTS = [
     tip: "Gợi ý theo Michael Faraday · The Chemical History of a Candle (London: Chatto & Windus, 1908).",
     pace: "Ấm áp dịu dàng · Ngắt nhẹ dấu chấm phẩy · Hơi ra êm",
     wave: [0.24, 0.54, 0.62, 0.24, 0.56, 0.52, 0.22],
+  },
+  {
+    id: "khacy",
+    label: "Trang Tử nước trong",
+    text: "Lòng không pha tạp thì trong, không xao động thì phẳng; nghỉ ngơi đúng lúc giúp tinh thần bền.",
+    tip: "Gợi ý theo Trang Tử · Khắc Ý (bản cổ điển công cộng).",
+    pace: "Êm phẳng vừa phải · Ngắt rõ dấu chấm phẩy · Hơi ra nhẹ",
+    wave: [0.24, 0.52, 0.58, 0.22, 0.56, 0.52, 0.22],
+  },
+  {
+    id: "tyndall",
+    label: "Tyndall điềm tĩnh",
+    text: "Tâm trí có quãng nghe hữu hạn; tự kiềm nét nóng nảy giúp giọng nói trở nên bình thản hơn.",
+    tip: "Gợi ý theo John Tyndall · Fragments of Science (New York: D. Appleton, 1871).",
+    pace: "Khoan thai sáng rõ · Nghỉ 1 nhịp sau dấu chấm phẩy · Kết êm",
+    wave: [0.26, 0.54, 0.6, 0.24, 0.56, 0.52, 0.22],
+  },
+  {
+    id: "thiendao",
+    label: "Trang Tử nhịp vừa",
+    text: "Nước đứng yên soi rõ mọi nét thật; chậm quá thì lỏng, gấp quá thì căng, vừa nhịp mới bền.",
+    tip: "Gợi ý theo Trang Tử · Thiên Đạo — điển tích Luân Biển (bản cổ điển công cộng).",
+    pace: "Vừa vặn không vội · Ngắt nhẹ dấu phẩy · Dư âm tròn",
+    wave: [0.24, 0.54, 0.6, 0.22, 0.58, 0.54, 0.22],
+  },
+  {
+    id: "poetics",
+    label: "Aristotle Thi Pháp",
+    text: "Lời hay trước hết phải sáng rõ dễ hiểu; nhận xét chân thật luôn đi kèm lòng tôn trọng.",
+    tip: "Gợi ý theo Aristotle · The Poetics (S. H. Butcher dịch, London: Macmillan, 1895).",
+    pace: "Tròn chữ rõ ràng · Ngắt đều nhịp giữa câu · Giọng ấm",
+    wave: [0.26, 0.56, 0.6, 0.24, 0.58, 0.52, 0.24],
   },
 ];
 
