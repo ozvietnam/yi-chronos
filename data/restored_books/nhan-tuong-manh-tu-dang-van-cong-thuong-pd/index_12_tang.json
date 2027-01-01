@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-manh-tu-dang-van-cong-thuong-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn phổ quát từ Mạnh Tử · Đằng Văn Công Thượng (zh.wikisource.org revid=2636984) về hữu vi giả diệc nhược thị, phản hồi thẳng thắn, nhan sắc chân thật, hằng tâm, vật chi bất tề và trung tâm đạt ư diện mục. Đã chủ động lược bỏ phần phân tầng lao động thời cổ.",
+  "monographs": [
+    {
+      "slug": "dvct-01-nguoi-chiu-ren-deu-tien-bo",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Bậc hiền ngày trước là ai, ta là ai — người chịu bắt tay làm đều có thể vươn tới",
+      "title_zh": "滕文公上 · 有為者亦若是",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=孟子/滕文公上&oldid=2636984",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "舜何人也？予何人也？有為者亦若是。",
+      "summary_vi": "Câu nói mở khóa trọn vẹn tinh thần Tâm chuyển Tướng: không có nét mặt hay vạch chỉ tay nào đóng đinh trần khả năng của một con người. Khi bắt tay rèn ngủ đủ, ngồi ngay ngắn và giữ lời hứa nhỏ, thần thái tự đổi khác.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Mạnh Tử · Đằng Văn Công Thượng, zh.wikisource.org). Đã chủ động lược bỏ phần phân tầng lao động thời cổ đại. Chỉ dùng để tự quán sát tiềm năng rèn luyện, giá trị lời góp ý thẳng thắn, biểu cảm chân thật, sự đa dạng tự nhiên giữa con người và nền sống bình ổn — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Mỗi người trưởng thành theo nhịp riêng; không dùng thành tích người khác để gây áp lực.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (thế kỷ IV TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Mạnh Tử & môn đệ (Đằng Văn Công Thượng · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Người chịu bắt tay rèn luyện đều có thể tiến bộ; nếp sinh hoạt ổn định giữ lòng vững vàng; vạn vật vốn khác nhau một cách tự nhiên; tình cảm chân thành từ trong lòng hiện thẳng lên sắc mặt.",
+        "polemical_target_vi": "Tư tưởng tự ti đổ lỗi cho xuất thân hay dáng vẻ bẩm sinh, lối ép mọi người vào cùng một khuôn giá trị cứng nhắc và thói diễn xuất bề ngoài thay vì sống chân thật."
+      }
+    },
+    {
+      "slug": "dvct-02-loi-thang-than-giup-sang-ra",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Phản hồi trung thực đôi khi khiến ta thoáng chùng xuống, nhưng chính thế mới hết mệt kéo dài",
+      "title_zh": "滕文公上 · 若藥不瞑眩",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=孟子/滕文公上&oldid=2636984",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "若藥不瞑眩，厥疾不瘳。",
+      "summary_vi": "Ẩn dụ cổ xưa cực sát thực tế tự soi: nghe nhận xét chân thành về thói quen nói vội hay thức khuya ban đầu hơi khó chịu, nhưng nếu bình tĩnh sửa đúng chỗ thì sắc mặt và giấc ngủ nhẹ hẳn sau vài tuần.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Mạnh Tử · Đằng Văn Công Thượng, zh.wikisource.org). Đã chủ động lược bỏ phần phân tầng lao động thời cổ đại. Chỉ dùng để tự quán sát tiềm năng rèn luyện, giá trị lời góp ý thẳng thắn, biểu cảm chân thật, sự đa dạng tự nhiên giữa con người và nền sống bình ổn — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Ẩn dụ văn học chỉ dùng cho tự phản tư thói quen, không thay thế điều trị y khoa.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (thế kỷ IV TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Mạnh Tử & môn đệ (Đằng Văn Công Thượng · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Người chịu bắt tay rèn luyện đều có thể tiến bộ; nếp sinh hoạt ổn định giữ lòng vững vàng; vạn vật vốn khác nhau một cách tự nhiên; tình cảm chân thành từ trong lòng hiện thẳng lên sắc mặt.",
+        "polemical_target_vi": "Tư tưởng tự ti đổ lỗi cho xuất thân hay dáng vẻ bẩm sinh, lối ép mọi người vào cùng một khuôn giá trị cứng nhắc và thói diễn xuất bề ngoài thay vì sống chân thật."
+      }
+    },
+    {
+      "slug": "dvct-03-sac-mat-va-tieng-noi-chan-that",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Nét buồn chân thật hiện lên sắc mặt và tiếng thở — chẳng cần gồng diễn cho ai xem",
+      "title_zh": "滕文公上 · 顏色之戚哭泣之哀",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=孟子/滕文公上&oldid=2636984",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "顏色之戚，哭泣之哀，弔者大悅。",
+      "summary_vi": "Đối chiếu thẳng tinh thần giản dị của Charles Wagner (1901) (#122): khi một người bộc lộ cảm xúc chân thật và đúng hoàn cảnh, nét mặt cùng giọng nói đồng điệu tự nhiên khiến người đối diện tin tưởng và đồng cảm ngay.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Mạnh Tử · Đằng Văn Công Thượng, zh.wikisource.org). Đã chủ động lược bỏ phần phân tầng lao động thời cổ đại. Chỉ dùng để tự quán sát tiềm năng rèn luyện, giá trị lời góp ý thẳng thắn, biểu cảm chân thật, sự đa dạng tự nhiên giữa con người và nền sống bình ổn — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Cho phép mình có lúc mệt hoặc buồn tự nhiên thay vì luôn ép bản thân mỉm cười.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (thế kỷ IV TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Mạnh Tử & môn đệ (Đằng Văn Công Thượng · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Người chịu bắt tay rèn luyện đều có thể tiến bộ; nếp sinh hoạt ổn định giữ lòng vững vàng; vạn vật vốn khác nhau một cách tự nhiên; tình cảm chân thành từ trong lòng hiện thẳng lên sắc mặt.",
+        "polemical_target_vi": "Tư tưởng tự ti đổ lỗi cho xuất thân hay dáng vẻ bẩm sinh, lối ép mọi người vào cùng một khuôn giá trị cứng nhắc và thói diễn xuất bề ngoài thay vì sống chân thật."
+      }
+    },
+    {
+      "slug": "dvct-04-nen-sinh-hoat-on-dinh-giu-tam-vung",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Có nếp sống ổn định thì giữ được tâm trí vững vàng; đổi mới từ việc cũ ngay hôm nay",
+      "title_zh": "滕文公上 · 有恒產者有恒心",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=孟子/滕文公上&oldid=2636984",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "有恒產者有恒心，無恒產者無恒心。",
+      "summary_vi": "Góc nhìn rất thực tế về đời sống ↔ thần thái: đừng chỉ khuyên ai đó 'hãy bình tĩnh tươi tắn' khi giấc ngủ, bữa ăn và nhịp công việc của họ còn rối bời. Một nền sinh hoạt đều đặn mới là chiếc neo giữ lòng yên ổn bền lâu.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Mạnh Tử · Đằng Văn Công Thượng, zh.wikisource.org). Đã chủ động lược bỏ phần phân tầng lao động thời cổ đại. Chỉ dùng để tự quán sát tiềm năng rèn luyện, giá trị lời góp ý thẳng thắn, biểu cảm chân thật, sự đa dạng tự nhiên giữa con người và nền sống bình ổn — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Luôn đặt sự chăm lo đời sống vật chất và nghỉ ngơi song song với rèn luyện tinh thần.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (thế kỷ IV TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Mạnh Tử & môn đệ (Đằng Văn Công Thượng · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Người chịu bắt tay rèn luyện đều có thể tiến bộ; nếp sinh hoạt ổn định giữ lòng vững vàng; vạn vật vốn khác nhau một cách tự nhiên; tình cảm chân thành từ trong lòng hiện thẳng lên sắc mặt.",
+        "polemical_target_vi": "Tư tưởng tự ti đổ lỗi cho xuất thân hay dáng vẻ bẩm sinh, lối ép mọi người vào cùng một khuôn giá trị cứng nhắc và thói diễn xuất bề ngoài thay vì sống chân thật."
+      }
+    },
+    {
+      "slug": "dvct-05-van-vat-von-khac-nhau-tu-nhien",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Muôn vật vốn không đồng đều — đó là lẽ tự nhiên; ép tất cả giống nhau chỉ sinh giả tạo",
+      "title_zh": "滕文公上 · 夫物之不齊物之情也",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=孟子/滕文公上&oldid=2636984",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "夫物之不齊，物之情也。",
+      "summary_vi": "Một trong những câu chống định kiến mạnh mẽ nhất cổ học Á Đông: mỗi khuôn mặt, mỗi chất giọng và mỗi kiểu bàn tay đều khác nhau một cách tự nhiên. Cố đo tất cả bằng một khuôn mẫu duy nhất chỉ làm con người gồng mình và kém vui.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Mạnh Tử · Đằng Văn Công Thượng, zh.wikisource.org). Đã chủ động lược bỏ phần phân tầng lao động thời cổ đại. Chỉ dùng để tự quán sát tiềm năng rèn luyện, giá trị lời góp ý thẳng thắn, biểu cảm chân thật, sự đa dạng tự nhiên giữa con người và nền sống bình ổn — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Đa dạng không cản trở hợp tác công bằng và sự tôn trọng lẫn nhau.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (thế kỷ IV TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Mạnh Tử & môn đệ (Đằng Văn Công Thượng · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Người chịu bắt tay rèn luyện đều có thể tiến bộ; nếp sinh hoạt ổn định giữ lòng vững vàng; vạn vật vốn khác nhau một cách tự nhiên; tình cảm chân thành từ trong lòng hiện thẳng lên sắc mặt.",
+        "polemical_target_vi": "Tư tưởng tự ti đổ lỗi cho xuất thân hay dáng vẻ bẩm sinh, lối ép mọi người vào cùng một khuôn giá trị cứng nhắc và thói diễn xuất bề ngoài thay vì sống chân thật."
+      }
+    },
+    {
+      "slug": "dvct-06-tam-long-chieu-thang-ra-khuon-mat",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Vệt mồ hôi ấy chẳng làm ra để cho người xem — tự sâu trong lòng chiếu thẳng lên nét mặt",
+      "title_zh": "滕文公上 · 中心達於面目",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=孟子/滕文公上&oldid=2636984",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "夫泚也，非為人泚，中心達於面目。",
+      "summary_vi": "Khép cặp thứ 61 bằng câu kinh điển tuyệt đẹp nối Đông sang Tây: khi một người động lòng chân thành, biểu hiện tự trồi lên gương mặt không thể giả vờ. Vì vậy cách làm sáng diện mạo nhanh và bền nhất vẫn luôn là sống thật từ bên trong.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Mạnh Tử · Đằng Văn Công Thượng, zh.wikisource.org). Đã chủ động lược bỏ phần phân tầng lao động thời cổ đại. Chỉ dùng để tự quán sát tiềm năng rèn luyện, giá trị lời góp ý thẳng thắn, biểu cảm chân thật, sự đa dạng tự nhiên giữa con người và nền sống bình ổn — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu kinh điển phục vụ nghiên cứu văn hóa và tự phản tư; không thay chẩn đoán y khoa.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (thế kỷ IV TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Mạnh Tử & môn đệ (Đằng Văn Công Thượng · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Người chịu bắt tay rèn luyện đều có thể tiến bộ; nếp sinh hoạt ổn định giữ lòng vững vàng; vạn vật vốn khác nhau một cách tự nhiên; tình cảm chân thành từ trong lòng hiện thẳng lên sắc mặt.",
+        "polemical_target_vi": "Tư tưởng tự ti đổ lỗi cho xuất thân hay dáng vẻ bẩm sinh, lối ép mọi người vào cùng một khuôn giá trị cứng nhắc và thói diễn xuất bề ngoài thay vì sống chân thật."
+      }
+    }
+  ]
+}

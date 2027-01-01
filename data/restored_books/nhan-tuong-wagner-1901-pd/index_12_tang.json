@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-wagner-1901-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ The Simple Life (New York: McClure, Phillips & Co., © 1901) tại Chapter I–IV, VI và XI về sống giản dị, chân thành, tiết độ nhu cầu và phân biệt vẻ đẹp thật. Đã tránh các đoạn thiên lệch giới tính lỗi thời.",
+  "monographs": [
+    {
+      "slug": "wg-01-phuc-tap-thua-khong-lam-nguoi-vui-hon",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Thế giới ngày càng rối rắm thêm — nhưng sự rối rắm đó chẳng làm con người vui hơn",
+      "title_zh": "Chapter I · Our Complex Life (1901)",
+      "primary_source_url": "https://archive.org/details/simplelife00wagn",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "the world is growing too complex ; and it does not make people happier",
+      "summary_vi": "Một lời chẩn đoán đời sống năm 1901 nghe y như viết cho năm 2027: càng ôm nhiều lịch hẹn, thông báo và áp lực hình thức, hơi thở càng gấp và nét mặt càng căng mệt. Bớt bớt việc thừa chính là cách dưỡng khí sắc hiện đại nhất.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu đạo đức – đời sống công cộng (Charles Wagner, Mary Louise Hendee dịch, New York: McClure, Phillips & Co., © 1901, Internet Archive). Chỉ dùng để đối chiếu quan điểm kinh điển về sống giản dị, trung thực trong lời nói, tiết độ nhu cầu và phân biệt vẻ đẹp thật với vỏ bọc hào nhoáng — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Giản dị không phải làm ít trách nhiệm mà là bỏ những ồn ào không nuôi giá trị thật.",
+      "author_context": {
+        "era_vi": "Đầu thế kỷ XX — bản quyền 1901, New York: McClure, Phillips & Co. (bản in lại thứ 13, Internet Archive)",
+        "authors_vi": "Charles Wagner (The Simple Life · Mary Louise Hendee dịch, © 1901)",
+        "foundational_axioms_vi": "Phức tạp thừa không làm người ta vui hơn; giản dị là sống thành thật và tự nhiên; sự chân thành giữ vững niềm tin chung; đừng lẫn vẻ đẹp thật với thứ chỉ mang danh vẻ đẹp.",
+        "polemical_target_vi": "Guồng quay ồn ào chạy theo phô trương, thói giả vờ hào nhoáng khiến tâm trí mệt mỏi và sự lẫn lộn giữa vẻ ngoài đắt tiền với khí sắc thanh nhã thật."
+      }
+    },
+    {
+      "slug": "wg-02-gian-di-la-song-thanh-that-va-tu-nhien",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Sống giản dị là khi mối bận tâm lớn nhất của ta là sống trung thực và tự nhiên",
+      "title_zh": "Chapter II · The Essence of Simplicity (1901)",
+      "primary_source_url": "https://archive.org/details/simplelife00wagn",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "A man is simple when his chief care is the wish to be what he ought to be, that is, honestly and naturally human.",
+      "summary_vi": "Đối thoại tuyệt đẹp với vật chi bất tề của Mạnh Tử · Đằng Văn Công Thượng (#121): giản dị không có nghĩa là ăn mặc sơ sài, mà là không phải đeo mặt nạ chạy theo khuôn người khác — tự nhiên làm đúng phần người chân thành của mình.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu đạo đức – đời sống công cộng (Charles Wagner, Mary Louise Hendee dịch, New York: McClure, Phillips & Co., © 1901, Internet Archive). Chỉ dùng để đối chiếu quan điểm kinh điển về sống giản dị, trung thực trong lời nói, tiết độ nhu cầu và phân biệt vẻ đẹp thật với vỏ bọc hào nhoáng — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tôn trọng bản chất tự nhiên của mỗi người vẫn đi cùng kỷ luật lắng nghe và học hỏi.",
+      "author_context": {
+        "era_vi": "Đầu thế kỷ XX — bản quyền 1901, New York: McClure, Phillips & Co. (bản in lại thứ 13, Internet Archive)",
+        "authors_vi": "Charles Wagner (The Simple Life · Mary Louise Hendee dịch, © 1901)",
+        "foundational_axioms_vi": "Phức tạp thừa không làm người ta vui hơn; giản dị là sống thành thật và tự nhiên; sự chân thành giữ vững niềm tin chung; đừng lẫn vẻ đẹp thật với thứ chỉ mang danh vẻ đẹp.",
+        "polemical_target_vi": "Guồng quay ồn ào chạy theo phô trương, thói giả vờ hào nhoáng khiến tâm trí mệt mỏi và sự lẫn lộn giữa vẻ ngoài đắt tiền với khí sắc thanh nhã thật."
+      }
+    },
+    {
+      "slug": "wg-03-le-phai-gian-di-tich-luy-qua-nam-thang",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Sự sáng suốt bình thường là kho báu được bồi đắp chậm rãi qua nhiều năm tháng lao động",
+      "title_zh": "Chapter III · Simplicity of Thought (1901)",
+      "primary_source_url": "https://archive.org/details/simplelife00wagn",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Good sense is a fund slowly and painfully accumulated by the labor of centuries.",
+      "summary_vi": "Gặp thẳng tinh thần hữu vi giả diệc nhược thị của Mạnh Tử (#121): tâm trí tỉnh táo và ổn định chẳng phải phép màu sinh ra đã có, mà được gom góp dần từ những trải nghiệm thật, sửa sai nhỏ và nếp suy nghĩ lành mạnh.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu đạo đức – đời sống công cộng (Charles Wagner, Mary Louise Hendee dịch, New York: McClure, Phillips & Co., © 1901, Internet Archive). Chỉ dùng để đối chiếu quan điểm kinh điển về sống giản dị, trung thực trong lời nói, tiết độ nhu cầu và phân biệt vẻ đẹp thật với vỏ bọc hào nhoáng — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Giữ lòng khiêm tốn học thêm từ tri thức mới song song với kinh nghiệm thực tiễn.",
+      "author_context": {
+        "era_vi": "Đầu thế kỷ XX — bản quyền 1901, New York: McClure, Phillips & Co. (bản in lại thứ 13, Internet Archive)",
+        "authors_vi": "Charles Wagner (The Simple Life · Mary Louise Hendee dịch, © 1901)",
+        "foundational_axioms_vi": "Phức tạp thừa không làm người ta vui hơn; giản dị là sống thành thật và tự nhiên; sự chân thành giữ vững niềm tin chung; đừng lẫn vẻ đẹp thật với thứ chỉ mang danh vẻ đẹp.",
+        "polemical_target_vi": "Guồng quay ồn ào chạy theo phô trương, thói giả vờ hào nhoáng khiến tâm trí mệt mỏi và sự lẫn lộn giữa vẻ ngoài đắt tiền với khí sắc thanh nhã thật."
+      }
+    },
+    {
+      "slug": "wg-04-su-chan-thanh-giu-vung-niem-tin",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Niềm tin được giữ bằng sự chân thành của mỗi người — thiếu chân thành, lòng tin yếu ngay",
+      "title_zh": "Chapter IV · Simplicity of Speech (1901)",
+      "primary_source_url": "https://archive.org/details/simplelife00wagn",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "this trust is maintained by each man's sincerity. Once sincerity diminishes, confidence is weakened",
+      "summary_vi": "Trụ cột của Thanh âm & Ngôn hành: cùng một câu nói, lời thật mộc mạc có sức nặng hơn hẳn lời bóng bẩy che đậy. Khi nói thẳng, êm và đúng việc, giọng tự vang vững và khiến người nghe an tâm ngay.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu đạo đức – đời sống công cộng (Charles Wagner, Mary Louise Hendee dịch, New York: McClure, Phillips & Co., © 1901, Internet Archive). Chỉ dùng để đối chiếu quan điểm kinh điển về sống giản dị, trung thực trong lời nói, tiết độ nhu cầu và phân biệt vẻ đẹp thật với vỏ bọc hào nhoáng — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Nói chân thành luôn đi kèm cách diễn đạt tế nhị và tôn trọng cảm xúc người nghe.",
+      "author_context": {
+        "era_vi": "Đầu thế kỷ XX — bản quyền 1901, New York: McClure, Phillips & Co. (bản in lại thứ 13, Internet Archive)",
+        "authors_vi": "Charles Wagner (The Simple Life · Mary Louise Hendee dịch, © 1901)",
+        "foundational_axioms_vi": "Phức tạp thừa không làm người ta vui hơn; giản dị là sống thành thật và tự nhiên; sự chân thành giữ vững niềm tin chung; đừng lẫn vẻ đẹp thật với thứ chỉ mang danh vẻ đẹp.",
+        "polemical_target_vi": "Guồng quay ồn ào chạy theo phô trương, thói giả vờ hào nhoáng khiến tâm trí mệt mỏi và sự lẫn lộn giữa vẻ ngoài đắt tiền với khí sắc thanh nhã thật."
+      }
+    },
+    {
+      "slug": "wg-05-nhu-cau-vua-du-va-tiet-do",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Ánh sáng đủ, hơi ấm vừa vặn, bữa ăn lành và sự tiết độ giữ thân tâm cân bằng",
+      "title_zh": "Chapter VI · Simple Needs (1901)",
+      "primary_source_url": "https://archive.org/details/simplelife00wagn",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "light, normal heat, classic cookery, and, in moderation",
+      "summary_vi": "Song hành hoàn hảo với hằng sản hữu hằng tâm của Mạnh Tử (#121): nền sinh hoạt căn bản đủ sáng, đủ ấm và vừa độ chính là điểm tựa giản dị nhất nuôi dưỡng sắc mặt tươi tỉnh mà chẳng cần bí quyết xa xỉ nào.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu đạo đức – đời sống công cộng (Charles Wagner, Mary Louise Hendee dịch, New York: McClure, Phillips & Co., © 1901, Internet Archive). Chỉ dùng để đối chiếu quan điểm kinh điển về sống giản dị, trung thực trong lời nói, tiết độ nhu cầu và phân biệt vẻ đẹp thật với vỏ bọc hào nhoáng — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Chỉ dùng làm gợi ý lối sống cân bằng, không thay thế tư vấn dinh dưỡng hay y khoa.",
+      "author_context": {
+        "era_vi": "Đầu thế kỷ XX — bản quyền 1901, New York: McClure, Phillips & Co. (bản in lại thứ 13, Internet Archive)",
+        "authors_vi": "Charles Wagner (The Simple Life · Mary Louise Hendee dịch, © 1901)",
+        "foundational_axioms_vi": "Phức tạp thừa không làm người ta vui hơn; giản dị là sống thành thật và tự nhiên; sự chân thành giữ vững niềm tin chung; đừng lẫn vẻ đẹp thật với thứ chỉ mang danh vẻ đẹp.",
+        "polemical_target_vi": "Guồng quay ồn ào chạy theo phô trương, thói giả vờ hào nhoáng khiến tâm trí mệt mỏi và sự lẫn lộn giữa vẻ ngoài đắt tiền với khí sắc thanh nhã thật."
+      }
+    },
+    {
+      "slug": "wg-06-khong-lan-ve-dep-that-voi-danh-xung",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Đừng mắc sai lầm đánh đồng vẻ đẹp thật với thứ chỉ mượn mỗi cái tên hào nhoáng",
+      "title_zh": "Chapter XI · Simple Beauty (1901)",
+      "primary_source_url": "https://archive.org/details/simplelife00wagn",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "we must not fall into the gross error of confounding true beauty with that which has only the name.",
+      "summary_vi": "Khép cặp thứ 61 đối xứng cùng trung tâm đạt ư diện mục của Mạnh Tử (#121): vẻ đẹp bền lâu của khuôn mặt không nằm ở lớp hào nhoáng bề nổi hay lời tâng bốc theo mốt, mà chiếu thẳng ra từ ánh mắt tỉnh táo và lòng tử tế bên trong.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu đạo đức – đời sống công cộng (Charles Wagner, Mary Louise Hendee dịch, New York: McClure, Phillips & Co., © 1901, Internet Archive). Chỉ dùng để đối chiếu quan điểm kinh điển về sống giản dị, trung thực trong lời nói, tiết độ nhu cầu và phân biệt vẻ đẹp thật với vỏ bọc hào nhoáng — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu văn hóa phục vụ nghiên cứu và tự phản tư; không thay chẩn đoán y khoa.",
+      "author_context": {
+        "era_vi": "Đầu thế kỷ XX — bản quyền 1901, New York: McClure, Phillips & Co. (bản in lại thứ 13, Internet Archive)",
+        "authors_vi": "Charles Wagner (The Simple Life · Mary Louise Hendee dịch, © 1901)",
+        "foundational_axioms_vi": "Phức tạp thừa không làm người ta vui hơn; giản dị là sống thành thật và tự nhiên; sự chân thành giữ vững niềm tin chung; đừng lẫn vẻ đẹp thật với thứ chỉ mang danh vẻ đẹp.",
+        "polemical_target_vi": "Guồng quay ồn ào chạy theo phô trương, thói giả vờ hào nhoáng khiến tâm trí mệt mỏi và sự lẫn lộn giữa vẻ ngoài đắt tiền với khí sắc thanh nhã thật."
+      }
+    }
+  ]
+}
