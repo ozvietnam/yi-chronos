@@ -54,7 +54,7 @@
 
 > 莫如靜，莫如虛
 
-**Dẫn đọc & Dịch ý tiếng Việt:** Trước khi lắng nghe hay quan sát ai đó, hãy **gác bớt sự vội vàng và thành kiến**. Song song với thái độ quan sát trực tiếp từ đối tượng thật của *Gilbert White* (*Letter XXIV*, #162): tĩnh lặng tạo không gian cho sự thật tự hiện ra.
+**Dẫn đọc & Dịch ý tiếng Việt:** Trước khi lắng nghe hay quan sát ai đó, hãy **gác bớt sự vội vàng và thành kiến**. Song song với thái độ quan sát trực tiếp từ đối tượng thật của *Gilbert White* (*Letter XXV*, #162): tĩnh lặng tạo không gian cho sự thật tự hiện ra.
 
 **Từ điển 4 cột**
 
