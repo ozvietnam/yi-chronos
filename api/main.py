@@ -3963,6 +3963,93 @@ def hermes_council_ask(req: HermesCouncilRequest, http_request: Request) -> dict
                        user_id=user["user_id"], explicit_agents=req.agents)
 
 
+_CELERY_JOB_ID_RE = re.compile(r"\A[A-Za-z0-9_-]{1,128}\Z")
+_CELERY_JOB_OWNER_TTL = 25 * 3600  # >= result_expires (24h) + 1h du dia tinh tu luc enqueue
+
+
+def _job_owner_ttl() -> int:
+    try:
+        from engine.tasks.celery_app import celery_app
+        exp = int(celery_app.conf.get("result_expires") or 0)
+        return max(exp, 24 * 3600) + 3600
+    except Exception:
+        return _CELERY_JOB_OWNER_TTL
+
+
+def _decode_owner_str(raw: object) -> str | None:
+    if raw is None:
+        return None
+    if isinstance(raw, (bytes, bytearray)):
+        try:
+            return raw.decode("utf-8")
+        except UnicodeDecodeError:
+            return ""
+    if isinstance(raw, str):
+        return raw
+    return ""
+
+
+def _owner_matches(a: str, b: str) -> bool:
+    import hmac as _hmac
+
+    if not a or not b:
+        return False
+    return _hmac.compare_digest(a.encode("utf-8"), b.encode("utf-8"))
+
+
+def _record_celery_job_owner(job_id: str, user_id: int | str) -> None:
+    if not _CELERY_JOB_ID_RE.match(str(job_id)):
+        raise ValueError("invalid celery job id")
+    from engine.tasks.celery_app import celery_app
+    celery_app.backend.client.setex(
+        f"yi:job_owner:{job_id}", _job_owner_ttl(), str(user_id),
+    )
+
+
+def _enqueue_owned_celery_job(task, kwargs: dict, user_id: int | str) -> str:
+    """Ghi chủ sở hữu TRƯỚC khi đẩy job at-most-once để tránh race và job mồ côi khi Redis lỗi."""
+    import uuid as _uuid
+
+    if "user_id" in kwargs and str(kwargs["user_id"]) != str(user_id):
+        raise ValueError("job owner mismatch")
+    job_id = str(_uuid.uuid4())
+    _record_celery_job_owner(job_id, user_id)
+    task.apply_async(kwargs=kwargs, task_id=job_id)
+    return job_id
+
+
+def _check_celery_job_owner(job_id: str, user_id: int | str) -> object:
+    """Fail-closed ownership check for web async Hermes / DeepReading jobs."""
+    if not _CELERY_JOB_ID_RE.match(str(job_id)):
+        raise HTTPException(404, "Không tìm thấy phiên đọc.")
+    from engine.tasks.celery_app import celery_app
+
+    uid_str = str(user_id)
+    try:
+        raw_owner = celery_app.backend.client.get(f"yi:job_owner:{job_id}")
+    except Exception as exc:
+        logging.getLogger(__name__).warning("failed to read job owner for %s: %s", job_id, exc)
+        raise HTTPException(503, "Chưa kiểm tra được quyền truy cập phiên đọc.")
+
+    owner_str = _decode_owner_str(raw_owner)
+    if owner_str is not None and not _owner_matches(owner_str, uid_str):
+        raise HTTPException(404, "Không tìm thấy phiên đọc.")
+
+    try:
+        res = celery_app.AsyncResult(job_id)
+        res_kwargs = getattr(res, "kwargs", None)
+    except Exception as exc:
+        logging.getLogger(__name__).warning("failed to read job meta for %s: %s", job_id, exc)
+        raise HTTPException(503, "Chưa kiểm tra được quyền truy cập phiên đọc.")
+
+    kw_uid = res_kwargs.get("user_id") if isinstance(res_kwargs, dict) else None
+    if kw_uid is not None and not _owner_matches(str(kw_uid), uid_str):
+        raise HTTPException(404, "Không tìm thấy phiên đọc.")
+    if owner_str is None and kw_uid is None:
+        raise HTTPException(404, "Không tìm thấy phiên đọc.")
+    return res
+
+
 @app.post("/api/hermes/council/enqueue", dependencies=[Depends(_dep_require_user)])
 def hermes_council_enqueue(req: HermesCouncilRequest, http_request: Request) -> dict:
     """Hỏi Hermes ASYNC — luận SÂU chạy NGẦM (3 vòng Socratic, nhiều phút). Enqueue → job_id;
@@ -3977,9 +4064,13 @@ def hermes_council_enqueue(req: HermesCouncilRequest, http_request: Request) -> 
     try:
         from engine.hermes_service import bay_gio_vn
         from engine.tasks.jobs import hermes_council_run
-        res = hermes_council_run.delay(question=req.question, person_key=req.person_key,
-                                       user_id=user["user_id"], explicit_agents=req.agents, luc_hoi=bay_gio_vn())
-        return {"status": "processing", "job_id": res.id}
+        job_id = _enqueue_owned_celery_job(
+            hermes_council_run,
+            {"question": req.question, "person_key": req.person_key,
+             "user_id": user["user_id"], "explicit_agents": req.agents, "luc_hoi": bay_gio_vn()},
+            user["user_id"],
+        )
+        return {"status": "processing", "job_id": job_id}
     except Exception as e:
         logging.getLogger(__name__).warning("council enqueue failed (broker?): %s", e)
         raise HTTPException(503, "Máy đọc tạm chưa sẵn sàng. Bạn thử lại sau ít phút, ví chưa bị trừ xu.")
@@ -3987,12 +4078,10 @@ def hermes_council_enqueue(req: HermesCouncilRequest, http_request: Request) -> 
 
 @app.get("/api/hermes/council/job/{job_id}")
 def hermes_council_job(job_id: str, http_request: Request) -> dict:
-    """Trạng thái job Hội Đồng (web, login). Poll tới state=SUCCESS → result (voices + synthesis).
-    PENDING/STARTED = đang luận; SUCCESS = xong; FAILURE = lỗi."""
+    """Trạng thái job Hội Đồng (web, login, đúng chủ job). Poll tới state=SUCCESS → result."""
     from api.auth import require_user
-    require_user(http_request)
-    from engine.tasks.celery_app import celery_app
-    res = celery_app.AsyncResult(job_id)
+    user = require_user(http_request)
+    res = _check_celery_job_owner(job_id, user["user_id"])
     out: dict = {"job_id": job_id, "state": res.state}
     if res.successful():
         out["result"] = res.result
@@ -4020,9 +4109,12 @@ def hermes_deep_reading_enqueue(req: DeepReadingWebRequest, http_request: Reques
                 "need": pc.get("need"), "have": pc.get("have")}
     try:
         from engine.tasks.jobs import deepread_run
-        res = deepread_run.delay(user_id=user["user_id"], person_key=req.person_key,
-                                 force=req.force)
-        return {"status": "processing", "job_id": res.id}
+        job_id = _enqueue_owned_celery_job(
+            deepread_run,
+            {"user_id": user["user_id"], "person_key": req.person_key, "force": req.force},
+            user["user_id"],
+        )
+        return {"status": "processing", "job_id": job_id}
     except Exception as e:
         logging.getLogger(__name__).warning("deep-reading enqueue failed (broker?): %s", e)
         raise HTTPException(503, "Máy viết bài tạm chưa sẵn sàng. Bạn thử lại sau ít phút, ví chưa bị trừ xu.")
@@ -4030,11 +4122,10 @@ def hermes_deep_reading_enqueue(req: DeepReadingWebRequest, http_request: Reques
 
 @app.get("/api/hermes/deep-reading/job/{job_id}")
 def hermes_deep_reading_job(job_id: str, http_request: Request) -> dict:
-    """Trạng thái job Luận Sâu (web, login). Poll tới state=SUCCESS → result (phe_menh)."""
+    """Trạng thái job Luận Sâu (web, login, đúng chủ job). Poll tới state=SUCCESS → result."""
     from api.auth import require_user
-    require_user(http_request)
-    from engine.tasks.celery_app import celery_app
-    res = celery_app.AsyncResult(job_id)
+    user = require_user(http_request)
+    res = _check_celery_job_owner(job_id, user["user_id"])
     out: dict = {"job_id": job_id, "state": res.state}
     if res.successful():
         out["result"] = res.result
