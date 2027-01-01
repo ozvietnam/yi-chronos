@@ -20,7 +20,7 @@ from core import doi_gio
 
 from .constants import EARTHLY_BRANCHES, ELEMENT_CONTROLS, ELEMENT_GENERATES, FIVE_ELEMENTS, STEM_ELEMENT, STEM_POLARITY
 from .do_vuong import TANG_CAN_DO
-from .luu_nien import LUC_HAI, LUC_HOP, LUC_XUNG, TAM_HINH_GROUPS
+from .luu_nien import LUC_HAI, LUC_HOP, LUC_XUNG, TAM_HINH_GROUPS, TU_HINH
 from .thap_than import thap_than_of
 
 CAC_TRU = ("year", "month", "day", "hour")
@@ -424,7 +424,25 @@ _NGU_HOP_CAN_PAIRS: tuple[tuple[frozenset[str], str, str], ...] = (
     (frozenset({"Mậu", "Quý"}), "hỏa", "Mậu–Quý"),
 )
 
-_TU_HINH_BRANCHES: frozenset[str] = frozenset({"Thìn", "Ngọ", "Dậu", "Hợi"})
+_LUC_PHA_PAIRS: frozenset[frozenset[str]] = frozenset(
+    {
+        frozenset({"Tý", "Dậu"}),
+        frozenset({"Sửu", "Thìn"}),
+        frozenset({"Dần", "Hợi"}),
+        frozenset({"Mão", "Ngọ"}),
+        frozenset({"Tỵ", "Thân"}),
+        frozenset({"Mùi", "Tuất"}),
+    }
+)
+
+_THIEN_CAN_XUNG_PAIRS: frozenset[frozenset[str]] = frozenset(
+    {
+        frozenset({"Giáp", "Canh"}),
+        frozenset({"Ất", "Tân"}),
+        frozenset({"Bính", "Nhâm"}),
+        frozenset({"Đinh", "Quý"}),
+    }
+)
 
 
 def evaluate_global_combos(pillars: dict[str, Any]) -> dict[str, Any]:
@@ -507,7 +525,7 @@ def evaluate_global_combos(pillars: dict[str, Any]) -> dict[str, Any]:
     branch_counts: dict[str, list[str]] = {}
     for p in CAC_TRU:
         b = norm[p][1]
-        if b in _TU_HINH_BRANCHES:
+        if b in TU_HINH:
             branch_counts.setdefault(b, []).append(TEN_TRU_VI[p])
     tu_hinh = [
         {"branch": b, "positions": pos_list, "count": len(pos_list)}
@@ -524,13 +542,30 @@ def evaluate_global_combos(pillars: dict[str, Any]) -> dict[str, Any]:
         tam_hinh.append({"label": "Tý–Mão", "kind": "nhi_hinh"})
 
     luc_hai: list[dict[str, str | bool]] = []
+    luc_pha: list[dict[str, str | bool]] = []
+    thien_can_xung: list[dict[str, str | bool]] = []
     for p1, p2 in combinations(CAC_TRU, 2):
+        adjacent = abs(pos_idx[p1] - pos_idx[p2]) == 1
         b1, b2 = norm[p1][1], norm[p2][1]
-        if frozenset({b1, b2}) in LUC_HAI:
+        b_pair = frozenset({b1, b2})
+        if b_pair in LUC_HAI:
             luc_hai.append({
                 "positions": f"{TEN_TRU_VI[p1]}–{TEN_TRU_VI[p2]}",
                 "label": f"{b1}–{b2}",
-                "adjacent": abs(pos_idx[p1] - pos_idx[p2]) == 1,
+                "adjacent": adjacent,
+            })
+        if b_pair in _LUC_PHA_PAIRS:
+            luc_pha.append({
+                "positions": f"{TEN_TRU_VI[p1]}–{TEN_TRU_VI[p2]}",
+                "label": f"{b1}–{b2}",
+                "adjacent": adjacent,
+            })
+        s1, s2 = norm[p1][0], norm[p2][0]
+        if frozenset({s1, s2}) in _THIEN_CAN_XUNG_PAIRS:
+            thien_can_xung.append({
+                "positions": f"{TEN_TRU_VI[p1]}–{TEN_TRU_VI[p2]}",
+                "label": f"{s1}–{s2}",
+                "adjacent": adjacent,
             })
 
     duong_count = sum(1 for s in stems if STEM_POLARITY.get(s) == "dương")
@@ -593,6 +628,15 @@ def evaluate_global_combos(pillars: dict[str, Any]) -> dict[str, Any]:
         labels = ", ".join(str(h["label"]) for h in luc_hai)
         signals_vi.append(f"Có {len(luc_hai)} cặp vênh nhịp nhẹ ({labels}) — dễ hiểu lệch ý nhỏ khi trao đổi vội.")
         classical_notes.extend(f"Lục Hại: {h['positions']} ({h['label']})" for h in luc_hai)
+    if luc_pha:
+        labels = ", ".join(str(x["label"]) for x in luc_pha)
+        signals_vi.append(f"Có {len(luc_pha)} cặp dễ đứt quãng nhịp nhỏ ({labels}) — nên chia mốc rõ để giữ mạch đều.")
+        classical_notes.extend(f"Lục Phá: {x['positions']} ({x['label']})" for x in luc_pha)
+    if thien_can_xung:
+        labels = ", ".join(str(x["label"]) for x in thien_can_xung)
+        note_buf = " (đồng thời có cặp can kết nối làm đệm)" if ngu_hop_can else ""
+        signals_vi.append(f"Có {len(thien_can_xung)} cặp thiên can ngược hướng rõ ({labels}){note_buf} — nên chốt ưu tiên trước khi tách việc.")
+        classical_notes.extend(f"Thiên Can Tứ Xung: {x['positions']} ({x['label']})" for x in thien_can_xung)
     signals_vi.append(pol_label + ".")
 
     has_harmony = bool(luc_hop or ngu_hop_can)
@@ -630,6 +674,8 @@ def evaluate_global_combos(pillars: dict[str, Any]) -> dict[str, Any]:
         "tu_hinh": tu_hinh,
         "tam_hinh": tam_hinh,
         "luc_hai": luc_hai,
+        "luc_pha": luc_pha,
+        "thien_can_xung": thien_can_xung,
         "adjacent_clashes": adjacent_clashes,
         "non_adjacent_clashes": non_adjacent_clashes,
         "repeated_pillars": repeated_pillars,
@@ -701,7 +747,7 @@ def verify_holistic_bat_tu(
 
     out: dict[str, Any] = {
         "schema_version": "holistic_verifier_v1",
-        "verifier_revision": 4,
+        "verifier_revision": 5,
         "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
         "anti_doan_kien_note": _ANTI_DOAN_KIEN_NOTE,
         "tier1_plain_vi": {
