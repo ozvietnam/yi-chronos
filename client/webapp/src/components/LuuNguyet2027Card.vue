@@ -72,14 +72,22 @@ const dsThangBaTang = computed(() => {
   if (!Array.isArray(list)) return [];
   return list.filter(
     (m) => m && typeof m === "object" && !Array.isArray(m)
+      && Number.isInteger(m.thang_am) && m.thang_am >= 1 && m.thang_am <= 12
       && m.ba_tang_thang && typeof m.ba_tang_thang === "object" && !Array.isArray(m.ba_tang_thang),
   );
 });
 
 const ghiChuNhuan = computed(() => {
   const p = baTangData.value?.phuong_an_nhuan;
-  if (!p || typeof p !== "object" || !Number.isInteger(p.thang_nhuan)) return "";
-  return `Năm ${props.targetYear} có tháng ${p.thang_nhuan} nhuận — theo cổ thư Đằng Sơn trình bày song song hai cách gán tháng trước/sau.`;
+  if (!p || typeof p !== "object" || !Number.isInteger(p.thang_nhuan) || p.thang_nhuan < 1 || p.thang_nhuan > 12) {
+    return "";
+  }
+  const cTruoc = typeof p.gan_thang_truoc?.cung_luu_nguyet === "string" ? tenCung(p.gan_thang_truoc.cung_luu_nguyet) : "";
+  const cSau = typeof p.gan_thang_sau?.cung_luu_nguyet === "string" ? tenCung(p.gan_thang_sau.cung_luu_nguyet) : "";
+  if (cTruoc && cSau) {
+    return `Năm ${props.targetYear} có tháng ${p.thang_nhuan} nhuận (cổ thư Đằng Sơn): gán theo tháng trước → cung ${cTruoc}; gán theo tháng sau → cung ${cSau}.`;
+  }
+  return `Năm ${props.targetYear} có tháng ${p.thang_nhuan} nhuận — theo cổ thư Đằng Sơn tham khảo song song tháng trước và tháng sau.`;
 });
 
 function tenCung(raw) {
@@ -255,7 +263,7 @@ watch([birthIso, () => props.targetYear, () => props.gender], ([moiSinh, moiNam,
               <div class="ln27-bt-grid">
                 <article
                   v-for="(tm, idx) in dsThangBaTang"
-                  :key="`${tm.thang_am ?? idx}`"
+                  :key="`${tm.thang_am}-${idx}`"
                   class="ln27-bt-card"
                   :data-bt-month="tm.thang_am"
                 >

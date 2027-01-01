@@ -127,9 +127,16 @@ describe("LuuNguyet2027Card", () => {
               tang_3_nguon_co_hoc: "Lưu Thái Tuế Đinh Mùi tại cung Quan Lộc; Kỵ: Vũ Khúc (Cộng Sự).",
             },
           },
-          phuong_an_nhuan: { thang_nhuan: 6 },
+          phuong_an_nhuan: {
+            thang_nhuan: 6,
+            gan_thang_truoc: { thang_am: 6, cung_luu_nguyet: "Nô Bộc" },
+            gan_thang_sau: { thang_am: 7, cung_luu_nguyet: "Quan Lộc" },
+          },
           van_12_thang: [
             null,
+            [],
+            { thang_am: 99, ba_tang_thang: {} },
+            { thang_am: 1, ba_tang_thang: [] },
             ...Array.from({ length: 12 }, (_, idx) => ({
               thang_am: idx + 1,
               can_chi_thang: `Canh ${idx + 1}`,
@@ -170,9 +177,15 @@ describe("LuuNguyet2027Card", () => {
     expect(bt.textContent).not.toContain("Nô Bộc");
 
     // Ghi chú năm nhuận & lưới 12 tháng 3 tầng (từ cùng 1 lần gọi API, không gọi thêm request)
-    expect(bt.querySelector('[data-test="ln27-nhuan-note"]')?.textContent).toContain("tháng 6 nhuận");
+    const nhuanText = bt.querySelector('[data-test="ln27-nhuan-note"]')?.textContent || "";
+    expect(nhuanText).toContain("tháng 6 nhuận");
+    expect(nhuanText).toContain("cung Cộng sự");
+    expect(nhuanText).toContain("cung Công việc");
+    expect(nhuanText).not.toContain("Nô Bộc");
+    expect(nhuanText).not.toContain("Quan Lộc");
     const mDet = bt.querySelector('[data-test="ln27-bt-months"]');
     expect(mDet).not.toBeNull();
+    expect(mDet.open).toBe(false);
     expect(mDet.querySelectorAll(".ln27-bt-card")).toHaveLength(12);
     expect(mDet.textContent).toContain("Tháng 1 hướng chú ý vào công việc thực tế.");
     expect(mDet.textContent).toContain("Mở cơ hội:");
