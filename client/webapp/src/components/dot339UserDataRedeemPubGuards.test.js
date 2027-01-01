@@ -6,6 +6,7 @@ import {
   apiActivePersonKey,
   apiPersons,
   deleteMyPerson,
+  isSyncing,
   loadMyPersons,
   syncError,
 } from "../stores/userDataStore.js";
@@ -40,10 +41,11 @@ afterEach(() => {
 
 describe("Đợt 339 — chắn JSON HTTP 200 HTML/mảng & khóa đua cho userDataStore / RedeemCodeWidget / MyPublicationsPanel", () => {
   it("userDataStore chắn persons sai kiểu, lọc null, chặn response cũ sau đăng xuất & encode id", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ persons: "bad" }), { status: 200 })));
     currentUser.value = { user_id: 1, display_name: "An" };
     sessionToken.value = "tok";
+    await flush();
     apiPersons.value = [{ person_key: "old", name: "Cũ" }];
-    vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ persons: "bad" }), { status: 200 })));
     await loadMyPersons();
     expect(syncError.value).toContain("chưa hợp lệ");
     expect(apiPersons.value).toEqual([{ person_key: "old", name: "Cũ" }]);
@@ -61,11 +63,14 @@ describe("Đợt 339 — chắn JSON HTTP 200 HTML/mảng & khóa đua cho userD
       resolveStale = () => r(new Response(JSON.stringify({ persons: [{ person_key: "leak" }] }), { status: 200 }));
     })));
     const p = loadMyPersons();
+    expect(isSyncing.value).toBe(true);
     currentUser.value = null;
     await flush();
+    expect(isSyncing.value).toBe(false);
     resolveStale();
     await p;
     expect(apiPersons.value).toEqual([]);
+    expect(isSyncing.value).toBe(false);
 
     // FastAPI 422 array detail + encodeURIComponent id
     const seenUrls = [];
@@ -84,6 +89,7 @@ describe("Đợt 339 — chắn JSON HTTP 200 HTML/mảng & khóa đua cho userD
     vi.stubGlobal("fetch", vi.fn(async () => {
       if (mode === "html") return new Response("<html>502</html>", { status: 200 });
       if (mode === "arr") return new Response("[]", { status: 200 });
+      if (mode === "proto") return new Response(JSON.stringify({ status: "err", reason: "toString" }), { status: 200 });
       return new Response(JSON.stringify({ status: "ok", xu: 20, balance: 120 }), { status: 200 });
     }));
     const m = mount(RedeemCodeWidget, { onRedeemed: (d) => emitted.push(d) });
@@ -102,6 +108,14 @@ describe("Đợt 339 — chắn JSON HTTP 200 HTML/mảng & khóa đua cho userD
     m.host.querySelector(".rw-btn").click();
     await flush();
     expect(emitted).toEqual([]);
+    expect(m.host.querySelector(".rw-msg")?.textContent).toContain("Chưa đổi được mã quà");
+    expect(m.host.querySelector(".rw-msg")?.textContent).not.toContain("(lỗi)");
+
+    mode = "proto";
+    m.host.querySelector(".rw-btn").click();
+    await flush();
+    expect(m.host.querySelector(".rw-msg")?.textContent).toContain("Không đổi được mã");
+    expect(m.host.querySelector(".rw-msg")?.textContent).not.toContain("function");
 
     mode = "ok";
     m.host.querySelector(".rw-btn").click();
@@ -118,6 +132,12 @@ describe("Đợt 339 — chắn JSON HTTP 200 HTML/mảng & khóa đua cho userD
     expect(m1.host.querySelector(".pub-error")?.textContent).toContain("Chưa tải được danh sách bài luận");
     expect(m1.host.querySelector(".pub-error")?.textContent).not.toContain("Unexpected token");
     m1.app.unmount();
+
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ publications: "bad" }), { status: 200 })));
+    const mBadPubs = mount(MyPublicationsPanel);
+    await flush();
+    expect(mBadPubs.host.querySelector(".pub-error")?.textContent).toContain("Chưa tải được danh sách bài luận");
+    mBadPubs.app.unmount();
 
     vi.stubGlobal("fetch", vi.fn(async (url, opts) => {
       if (url.includes("/shares/mine")) {

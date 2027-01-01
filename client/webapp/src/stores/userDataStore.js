@@ -103,6 +103,7 @@ export async function loadMyPersons() {
       headers: _headers(),
       credentials: "include",
     });
+    if (seq !== loadPersonsSeq || !isAuthenticated.value) return;
     if (!r.ok) throw new Error(`loadMyPersons: ${r.status}`);
     let raw = null;
     try { raw = await r.json(); } catch { raw = null; }
@@ -119,7 +120,7 @@ export async function loadMyPersons() {
       apiActivePersonKey.value = (self || apiPersons.value[0]).person_key;
     }
   } catch (err) {
-    if (seq === loadPersonsSeq) syncError.value = "Chưa tải được danh sách hồ sơ. Xin thử lại.";
+    if (seq === loadPersonsSeq && isAuthenticated.value) syncError.value = "Chưa tải được danh sách hồ sơ. Xin thử lại.";
   } finally {
     if (seq === loadPersonsSeq) isSyncing.value = false;
   }
@@ -226,6 +227,8 @@ watch(currentUser, (val) => {
     loadMyPersons();
   } else {
     loadPersonsSeq += 1;
+    isSyncing.value = false;
+    syncError.value = "";
     apiPersons.value = [];
     apiActivePersonKey.value = null;
   }

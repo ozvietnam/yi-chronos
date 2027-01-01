@@ -46,7 +46,7 @@ async function redeem() {
       emit("redeemed", d);
     } else {
       const reason = typeof d.reason === "string" ? d.reason : "";
-      msg.value = REASON[reason] || `Không đổi được mã (${reason || "lỗi"}).`;
+      msg.value = Object.hasOwn(REASON, reason) ? REASON[reason] : `Không đổi được mã (${reason || "lỗi"}).`;
     }
   } catch { msg.value = "Chưa kết nối được máy chủ, xin thử lại sau."; }
   finally { busy.value = false; }

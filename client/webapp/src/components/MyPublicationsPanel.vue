@@ -64,13 +64,13 @@ async function loadAll() {
     try { raw = await r.json(); } catch { raw = null; }
     if (!alive || seq !== loadSeq) return;
     const d = asPlainObj(raw);
-    if (!d) {
+    if (!d || !Array.isArray(d.publications)) {
       error.value = "Chưa tải được danh sách bài luận. Xin thử lại.";
       return;
     }
     data.value = {
       ...d,
-      publications: Array.isArray(d.publications) ? d.publications.filter(asPlainObj) : [],
+      publications: d.publications.filter(asPlainObj),
     };
     const sr = await fetch('/api/user/publications/shares/mine', { headers: authHeaders(), credentials: 'include' });
     if (!alive || seq !== loadSeq) return;
@@ -154,9 +154,10 @@ async function createShare() {
   });
   let raw = null;
   try { raw = await r.json(); } catch { raw = null; }
+  if (!alive) return;
   const d = asPlainObj(raw);
-  if (r.ok && d?.ok && typeof d.token === "string" && d.token) {
-    const fullUrl = `${origin.value}/api/share/${encodeURIComponent(d.token)}`;
+  if (r.ok && d?.ok && typeof d.token === "string" && d.token.trim()) {
+    const fullUrl = `${origin.value}/api/share/${encodeURIComponent(d.token.trim())}`;
     lastShareLink.value = fullUrl;
     loadAll();
   } else {
@@ -186,6 +187,11 @@ function copyLink(url) {
   navigator.clipboard.writeText(url)
     .then(() => showNotice("Đã sao chép đường dẫn chia sẻ."))
     .catch(() => showNotice("Trình duyệt không cho sao chép tự động.", true));
+}
+
+function fmtCost(v) {
+  const n = Number(v);
+  return Number.isFinite(n) ? n.toFixed(4) : "0";
 }
 
 function formatDate(unix) {
@@ -251,7 +257,7 @@ onBeforeUnmount(() => {
       </div>
       <div v-if="isOwner" class="pub-stat-card">
         <small>Tổng chi phí</small>
-        <strong>${{ Number(data.stats.total_cost_usd || 0).toFixed(4) }}</strong>
+        <strong>${{ fmtCost(data.stats.total_cost_usd) }}</strong>
       </div>
       <div class="pub-stat-card">
         <small>Người được luận</small>
@@ -286,7 +292,7 @@ onBeforeUnmount(() => {
             <h3>{{ pub.title }}</h3>
             <small>
               {{ personDisplayLabel(pub.person_key) }} ·
-              {{ formatBytes(pub.total_chars || 0) }}<template v-if="isOwner"> · ${{ (pub.cost_usd || 0).toFixed(4) }}</template>
+              {{ formatBytes(pub.total_chars || 0) }}<template v-if="isOwner"> · ${{ fmtCost(pub.cost_usd) }}</template>
             </small>
           </div>
           <span v-if="pub.pub_type === 'master'" class="pub-master-badge">BẢN TỔNG HỢP</span>
