@@ -606,16 +606,16 @@ def evaluate_global_combos(pillars: dict[str, Any]) -> dict[str, Any]:
         summary_vi = "Tổ hợp có cặp trụ liền kề kéo ngược nhau — dễ đổi hướng nhanh, cần điểm tựa ổn định."
     elif repeated_pillars:
         summary_vi = "Tổ hợp có trụ lặp nguyên — xu hướng tính cách nhất quán nhưng dễ cứng lối cũ."
+    elif tam_hinh and has_harmony:
+        summary_vi = "Tổ hợp có cả nhóm kéo căng lẫn cặp hòa giải đi kèm — nên đọc cân bằng, tránh chỉ nhìn một góc."
+    elif tam_hinh:
+        summary_vi = "Tổ hợp có nhóm kéo căng giữa các chi — thống nhất quy ước sớm giúp phối nhịp êm hơn."
     elif has_harmony and tu_hinh:
         summary_vi = "Tổ hợp có kết nối hòa hợp đan xen nhịp tự lặp chi — hợp giữ kỷ luật mềm thay vì siết quá tay."
     elif has_harmony:
         summary_vi = "Tổ hợp có cặp phối hợp kết nối giữa các trụ — dễ tìm nhịp dung hòa khi phối việc."
     elif tu_hinh:
         summary_vi = "Tổ hợp có nhịp tự lặp chi — nên chừa khoảng thở để tránh tự gây áp lực."
-    elif tam_hinh and has_harmony:
-        summary_vi = "Tổ hợp có cả nhóm kéo căng lẫn cặp hòa giải đi kèm — nên đọc cân bằng, tránh chỉ nhìn một góc."
-    elif tam_hinh:
-        summary_vi = "Tổ hợp có nhóm kéo căng giữa các chi — thống nhất quy ước sớm giúp phối nhịp êm hơn."
     elif luc_hai:
         summary_vi = "Tổ hợp khá cân bằng, chỉ có vài cặp vênh nhịp nhẹ — chú ý diễn đạt rõ ý khi trao đổi."
     else:
