@@ -4,6 +4,7 @@ import { isOwner } from "../stores/authStore.js";
 import { activePerson } from "../stores/userDataStore.js";
 import { muiDangNhap } from "../lib/dongHo.js";
 import { loiDeHieu } from "../lib/loiDeHieu.js";
+import { layHinhTuongMon } from "../lib/kyMonHinhTuong.js";
 import GioDongHo from "./GioDongHo.vue";
 
 const now = new Date();
@@ -347,6 +348,11 @@ function formatTinhCung(pair) {
   return parts.join(" → ");
 }
 
+const triSuHinhTuong = computed(() => {
+  const pair = state.value?.tri_phu_tri_su?.tri_su_mon_cung;
+  return Array.isArray(pair) && pair.length ? layHinhTuongMon(pair[0]) : null;
+});
+
 function formatMonCung(pair) {
   const [mon, cung] = pair || [];
   const parts = [];
@@ -532,6 +538,14 @@ const catHungClass = (label) => {
           Sao chép tóm tắt bàn Kỳ Môn
         </button>
         <span v-if="copyStatus" class="km-copy-status" role="status" aria-live="polite" data-test="km-copy-status">{{ copyStatus }}</span>
+      </div>
+      <div v-if="triSuHinhTuong" class="km-dual-imagery" data-test="ky-mon-dual-imagery">
+        <div class="km-dual-kicker">Hình ảnh dễ liên tưởng · Cửa chủ nhịp ({{ triSuHinhTuong.nhan }})</div>
+        <div class="km-dual-grid">
+          <p><strong>Thiên nhiên:</strong> {{ triSuHinhTuong.thien_nhien }}</p>
+          <p><strong>Đời sống 2027:</strong> {{ triSuHinhTuong.doi_song_2027 }}</p>
+        </div>
+        <p class="km-dual-lai"><strong>Cách giữ nhịp:</strong> {{ triSuHinhTuong.cam_lai }}</p>
       </div>
       <!-- 🎯 HERO INSIGHT CARD — Task-oriented analysis -->
       <div v-if="state.task_analysis" class="km-hero">
@@ -1086,6 +1100,37 @@ const catHungClass = (label) => {
 }
 .km-copy-btn:hover { background: var(--read-cite-bg); border-color: var(--read-border-strong, var(--read-border)); }
 .km-copy-status { font-size: 0.82rem; color: var(--read-text-dim); }
+.km-dual-imagery {
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--read-border);
+  border-left: 3px solid var(--read-rule);
+  background: var(--read-bg-soft);
+}
+.km-dual-kicker {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--read-heading);
+  margin-bottom: 6px;
+}
+.km-dual-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 8px 16px;
+}
+.km-dual-imagery p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--read-text-soft);
+}
+.km-dual-imagery .km-dual-lai {
+  margin-top: 6px;
+  color: var(--read-text);
+}
 .km-hero-note {
   margin-top: 14px; padding: 10px 12px;
   background: var(--read-cite-bg); border-radius: 6px;

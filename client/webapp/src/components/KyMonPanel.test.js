@@ -243,3 +243,43 @@ it("sao chép tóm tắt bàn Kỳ Môn không kèm câu hỏi riêng tư, có a
     Object.defineProperty(navigator, "clipboard", { configurable: true, value: origClip });
   }
 });
+
+it("hiển thị Cặp Hình Tượng Kép (decisions/0054) cho Bát Môn Trị Sử khi lập bàn và phủ đủ 8 cửa", async () => {
+  const { BAT_MON_HINH_TUONG, layHinhTuongMon } = await import("../lib/kyMonHinhTuong.js");
+  const keys = Object.keys(BAT_MON_HINH_TUONG);
+  expect(keys).toHaveLength(8);
+  for (const zh of ["開", "休", "生", "傷", "杜", "景", "死", "驚"]) {
+    const item = layHinhTuongMon(zh);
+    expect(item).toBeTruthy();
+    expect(item.thien_nhien.length).toBeGreaterThan(10);
+    expect(item.doi_song_2027.length).toBeGreaterThan(10);
+    expect(item.cam_lai.length).toBeGreaterThan(10);
+    const joined = `${item.nhan} ${item.thien_nhien} ${item.doi_song_2027} ${item.cam_lai}`.toLowerCase();
+    expect(joined).not.toMatch(/chết chóc|tai họa|đại hung|trăm trận|vương gia|triều đình|chắc chắn/);
+  }
+  expect(layHinhTuongMon("")).toBeNull();
+
+  vi.stubGlobal("fetch", vi.fn((url) => {
+    if (String(url) === "/api/ky-mon/cast") {
+      return tra({
+        ky_mon_state: {
+          tiet_khi_vn: "Đông Chí",
+          bai_cuc: { duong_am: "Dương", cuc_so: 1, nguyen: "Thượng nguyên" },
+          tri_phu_tri_su: { tri_su_mon_cung: ["死", "離"] },
+        },
+      });
+    }
+    return tra({});
+  }));
+  await dung();
+  const castBtn = [...host.querySelectorAll("button")].find((b) => b.textContent.includes("An cục KMDG"));
+  castBtn.click();
+  await cho();
+  const card = host.querySelector('[data-test="ky-mon-dual-imagery"]');
+  expect(card).toBeTruthy();
+  expect(card.textContent).toContain("Cửa Dừng");
+  expect(card.textContent).toContain("Thiên nhiên:");
+  expect(card.textContent).toContain("Đời sống 2027:");
+  expect(card.textContent).toContain("Cách giữ nhịp:");
+  expect(host.innerHTML.toLowerCase()).not.toMatch(/#6366f1|#8b5cf6|#a855f7|#7c3aed|#c4b5fd/);
+});
