@@ -359,5 +359,53 @@ export const PDF_CATALOG = [
     "tradition": "tay",
     "title": "Emerson · Phong Thái (1908)",
     "sub": "8 tr A5 · Ánh mắt, làm chủ lời nói & gieo niềm vui"
+  },
+  {
+    "id": "nhan-tuong-luan-ngu-quy-thi-pd",
+    "tradition": "dong",
+    "title": "Luận Ngữ · Quý Thị",
+    "sub": "8 tr A5 · Tam Hữu, Tam Khiên, Cửu Tư & dừng khi giận"
+  },
+  {
+    "id": "nhan-tuong-plutarch-1874-pd",
+    "tradition": "tay",
+    "title": "Plutarch · Bình Thản (1874)",
+    "sub": "8 tr A5 · Hạ giọng dịu mắt, soi gương & rèn nhiều ngày"
+  },
+  {
+    "id": "nhan-tuong-luan-ngu-nhan-uyen-pd",
+    "tradition": "dong",
+    "title": "Luận Ngữ · Nhan Uyên",
+    "sub": "8 tr A5 · Tứ Vật, lời thận trọng & gốc Sát ngôn quan sắc"
+  },
+  {
+    "id": "nhan-tuong-john-locke-1889-pd",
+    "tradition": "tay",
+    "title": "John Locke · Nếp Sống (1889)",
+    "sub": "8 tr A5 · Giấc ngủ, giọng dịu & phong thái tự nhiên"
+  },
+  {
+    "id": "nhan-tuong-luan-ngu-ve-linh-cong-pd",
+    "tradition": "dong",
+    "title": "Luận Ngữ · Vệ Linh Công",
+    "sub": "8 tr A5 · Kiểm chứng hành vi, công tâm & chống thiên kiến"
+  },
+  {
+    "id": "nhan-tuong-blaise-pascal-1888-pd",
+    "tradition": "tay",
+    "title": "Blaise Pascal · Giải Ảo (1888)",
+    "sub": "8 tr A5 · Giới hạn cảm quan & chống hiệu ứng hào quang"
+  },
+  {
+    "id": "nhan-tuong-trang-tu-dat-sinh-pd",
+    "tradition": "dong",
+    "title": "Trang Tử · Đạt Sinh",
+    "sub": "8 tr A5 · Thần toàn thả lỏng, chú tâm & tĩnh như gà gỗ"
+  },
+  {
+    "id": "nhan-tuong-samuel-smiles-1872-pd",
+    "tradition": "tay",
+    "title": "Samuel Smiles · Bản Lĩnh (1872)",
+    "sub": "8 tr A5 · Tính cách chuyển hóa, tự chủ & hành vi đẹp"
   }
 ];
