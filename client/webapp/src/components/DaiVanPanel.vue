@@ -35,10 +35,16 @@ function _errMsg(e) {
   return m || loiDeHieu(0);
 }
 
+function _reasonMsg(d, fallback) {
+  const r = typeof d?.reason === "string" ? d.reason.trim() : "";
+  return r || fallback;
+}
+
 function palaceIcon(p) {
+  const s = String(p || "").trim();
   return { "Mệnh": "🎯", "Phụ Mẫu": "👴", "Phúc Đức": "✨", "Điền Trạch": "🏛",
     "Quan Lộc": "💼", "Nô Bộc": "🤝", "Cộng sự": "🤝", "Thiên Di": "🚀", "Tật Ách": "🩺",
-    "Tài Bạch": "💰", "Tử Tức": "🧒", "Phu Thê": "💍", "Huynh Đệ": "👫" }[p] || "•";
+    "Tài Bạch": "💰", "Tử Tức": "🧒", "Phu Thê": "💍", "Huynh Đệ": "👫" }[s] || "•";
 }
 
 async function loadOverview() {
@@ -62,7 +68,7 @@ async function loadOverview() {
     const d = await resp.json().catch(() => null);
     if (ma !== phien) return;
     if (!d || typeof d !== "object" || Array.isArray(d)) throw new Error("Dữ liệu Đại Vận không hợp lệ.");
-    if (d.status !== "ok") throw new Error(d.reason || d.status);
+    if (d.status !== "ok") throw new Error(_reasonMsg(d, "Máy chủ chưa trả về dữ liệu Đại Vận."));
     cycles.value = Array.isArray(d.cycles) ? d.cycles : [];
   } catch (e) {
     if (ma === phien) error.value = "Không tải được Đại Vận: " + _errMsg(e);
@@ -93,7 +99,12 @@ async function toggleCycle(ci) {
     if (ma !== phien || maC !== phienCycle[ci]) return;
     if (!d || typeof d !== "object" || Array.isArray(d)) throw new Error("Dữ liệu Đại Vận không hợp lệ.");
     const okBlock = d.block && typeof d.block === "object" && !Array.isArray(d.block) ? d.block : null;
-    expanded.value = { ...expanded.value, [ci]: d.status === "ok" && okBlock ? okBlock : { error: d.reason || (d.status === "ok" ? "Dữ liệu đại vận trống." : d.status) } };
+    expanded.value = {
+      ...expanded.value,
+      [ci]: d.status === "ok" && okBlock
+        ? okBlock
+        : { error: _reasonMsg(d, d.status === "ok" ? "Dữ liệu đại vận trống." : "Máy chủ chưa trả về dữ liệu Đại Vận.") },
+    };
   } catch (e) {
     if (ma === phien && maC === phienCycle[ci]) expanded.value = { ...expanded.value, [ci]: { error: _errMsg(e) } };
   } finally {
@@ -125,7 +136,7 @@ async function genLuan(ci) {
 
 function litHoa(blk) {
   return (Array.isArray(blk?.tu_hoa_van) ? blk.tu_hoa_van : [])
-    .filter((h) => h && typeof h.cung === "string" && !h.cung.startsWith("("));
+    .filter((h) => h && typeof h.cung === "string" && h.cung.trim() && !h.cung.trim().startsWith("("));
 }
 
 watch([activePersonKey, tuviPersonBirth, tuviPersonGender, () => muiCua(tuviPersonBirth.value), phaiTuHoa], loadOverview);

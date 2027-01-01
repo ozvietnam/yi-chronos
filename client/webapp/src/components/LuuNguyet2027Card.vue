@@ -82,8 +82,12 @@ const ghiChuNhuan = computed(() => {
   if (!p || typeof p !== "object" || !Number.isInteger(p.thang_nhuan) || p.thang_nhuan < 1 || p.thang_nhuan > 12) {
     return "";
   }
-  const cTruoc = typeof p.gan_thang_truoc?.cung_luu_nguyet === "string" ? tenCung(p.gan_thang_truoc.cung_luu_nguyet) : "";
-  const cSau = typeof p.gan_thang_sau?.cung_luu_nguyet === "string" ? tenCung(p.gan_thang_sau.cung_luu_nguyet) : "";
+  const cTruoc = typeof p.gan_thang_truoc?.cung_luu_nguyet === "string" && p.gan_thang_truoc.cung_luu_nguyet.trim()
+    ? tenCung(p.gan_thang_truoc.cung_luu_nguyet)
+    : "";
+  const cSau = typeof p.gan_thang_sau?.cung_luu_nguyet === "string" && p.gan_thang_sau.cung_luu_nguyet.trim()
+    ? tenCung(p.gan_thang_sau.cung_luu_nguyet)
+    : "";
   if (cTruoc && cSau) {
     return `Năm ${props.targetYear} có tháng ${p.thang_nhuan} nhuận (cổ thư Đằng Sơn): gán theo tháng trước → cung ${cTruoc}; gán theo tháng sau → cung ${cSau}.`;
   }

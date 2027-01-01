@@ -143,4 +143,70 @@ describe("AtomVerifyPanel — vách bản quyền, huy hiệu ghim, lọc tranh 
     expect(host.querySelectorAll(".av-sec")[1].textContent).toContain("0✓/1");
     app.unmount();
   });
+
+  it("khóa double-click từng dòng khi verify() đang bay và bỏ qua /stats cũ về trễ", async () => {
+    let statsCalls = 0;
+    let resolveFirstStats;
+    let verifyCalls = 0;
+    let resolveVerify;
+    vi.stubGlobal("fetch", vi.fn(async (url) => {
+      const u = String(url);
+      if (u.includes("/stats")) {
+        statsCalls += 1;
+        if (statsCalls === 1) {
+          return new Promise((r) => {
+            resolveFirstStats = () => r({ ok: true, json: async () => ({ n_atomic_questions: 10, founder_verified_count: 1, founder_rejected_count: 0 }) });
+          });
+        }
+        return { ok: true, json: async () => ({ n_atomic_questions: 10, founder_verified_count: 6, founder_rejected_count: 0 }) };
+      }
+      if (u.endsWith("/books")) {
+        return { ok: true, json: async () => [{ book: "sach-a", title_vi: "Sách A", license_scope: "PUBLIC-DOMAIN", n_atoms: 1, n_sections: 1, n_disputed: 0 }] };
+      }
+      if (u.includes("/sections") && !u.includes("/atoms")) {
+        return { ok: true, json: async () => [{ id: "s1", title: "Mục 1", n_atoms: 1, n_verified: 0, n_rejected: 0, n_disputed: 0, status: "done" }] };
+      }
+      if (u.includes("/verify/10?")) {
+        verifyCalls += 1;
+        return new Promise((r) => {
+          resolveVerify = () => r({ ok: true, json: async () => ({ ok: true }) });
+        });
+      }
+      return { ok: true, json: async () => [{ atom_id: 10, question_text: "Atom 10", founder_verified: 0 }] };
+    }));
+
+    const host = document.createElement("div");
+    document.body.appendChild(host);
+    const app = createApp(AtomVerifyPanel);
+    app.mount(host);
+    await flush();
+
+    host.querySelector(".av-book").click();
+    await flush();
+    host.querySelector(".av-sec").click();
+    await flush();
+
+    // Tắt "chỉ hiện chưa duyệt" để nút vẫn giữ trên DOM trong khi kiểm tra khóa disabled
+    const checkboxes = host.querySelectorAll('.av-toggles input[type="checkbox"]');
+    checkboxes[1].click();
+    await nextTick();
+
+    const okBtn = host.querySelector(".av-atom-acts .av-ok");
+    okBtn.click();
+    okBtn.click();
+    await nextTick();
+    expect(verifyCalls).toBe(1);
+    expect(okBtn.disabled).toBe(true);
+
+    resolveVerify();
+    await flush();
+    expect(statsCalls).toBe(2);
+    expect(host.querySelector(".av-stats")?.textContent).toContain("6 đúng");
+
+    // /stats lần 1 (cũ) về trễ không được ghi đè số mới (6 đúng -> 1 đúng)
+    resolveFirstStats();
+    await flush();
+    expect(host.querySelector(".av-stats")?.textContent).toContain("6 đúng");
+    app.unmount();
+  });
 });
