@@ -49,7 +49,7 @@ def _safe_call(fn, **kwargs):
     try:
         return fn(**kwargs)
     except Exception as e:
-        return {"_error": str(e)[:200]}
+        return {"_error": type(e).__name__}
 
 
 def _compute_menh_hop_cach(
@@ -107,7 +107,7 @@ def _compute_menh_hop_cach(
         )
         return result.to_dict()
     except Exception as e:
-        return {"_error": str(e)[:200]}
+        return {"_error": type(e).__name__}
 
 
 def _so_tiet_khi(birth_datetime_local: str, timezone: str) -> int:
