@@ -57,3 +57,18 @@ def test_gio_chuan_historical_vn_lowercase_and_whitespace_and_z() -> None:
     assert g["clock_datetime"] == "1970-06-15T06:30"
     assert g["solar_hour_branch"] == "Mão"
     assert ls["hour_branch"] == "Mão"
+
+
+def test_doi_gio_empty_whitespace_boundaries_and_malformed_z() -> None:
+    for empty in (None, "", "   "):
+        assert doi_gio.o_viet_nam(empty) is True
+        assert doi_gio.gio_chuan("1970-06-15T07:30:00", empty, "nam") == "1970-06-15T06:30:00+07:00"
+
+    assert doi_gio.gio_chuan("1942-12-31T16:30z", "Asia/Ho_Chi_Minh") == "1942-12-31T23:30:00+07:00"
+    assert doi_gio.gio_chuan("1975-12-31T17:30z", "Asia/Ho_Chi_Minh") == "1976-01-01T00:30:00+07:00"
+    assert doi_gio.gio_chuan("1970-06-15T00:30:00,123456z", "etc/gmt-8") == "1970-06-15T07:30:00.123456+07:00"
+    assert doi_gio.gio_chuan("1970-06-15T00:30:00z", "Asia/Bangkok") == "1970-06-15T00:30:00z"
+
+    for bad in ("1970-06-15T00:30:00zz", "1970-06-15T00:30:00 z", "1970-06-15z", "1970-06-15Z"):
+        assert doi_gio._doc(bad) is None
+        assert doi_gio.gio_chuan(bad, "Asia/Ho_Chi_Minh") == bad
