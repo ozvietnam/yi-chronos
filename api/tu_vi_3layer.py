@@ -653,8 +653,8 @@ async def hop_hon(inp: HopHonInput) -> dict:
     try:
         from engine.tu_vi.from_birth import nam_am_lich, nam_am_lich_hien_tai
         from engine.tu_vi.hop_hon import nam_hop_cuoi
-        by1 = nam_am_lich(inp.birth1, inp.mui1)
-        by2 = nam_am_lich(inp.birth2, inp.mui2)
+        by1 = nam_am_lich(inp.birth1.strip(), inp.mui1)
+        by2 = nam_am_lich(inp.birth2.strip(), inp.mui2)
         kq["nam_hop_cuoi"] = nam_hop_cuoi(ls1, by1, ls2, by2, nam_am_lich_hien_tai(), 10)
     except Exception:
         kq["nam_hop_cuoi"] = None
@@ -740,7 +740,7 @@ async def duyen_ca_nhan_endpoint(inp: DuyenInput) -> dict:
     try:
         base = await render_from_birth(BirthInput(
             birth_datetime_local=inp.birth, timezone=inp.timezone, gender=g, tu_hoa_phai=inp.tu_hoa_phai))
-        by = nam_am_lich(inp.birth, inp.timezone)
+        by = nam_am_lich(inp.birth.strip(), inp.timezone)
     except HTTPException:
         raise
     except (ValueError, KeyError, TypeError, ZoneInfoNotFoundError) as exc:
@@ -787,14 +787,12 @@ async def gia_dao(inp: GiaDaoInput) -> dict:
     # năm sinh con: tính cho người NỮ (mẹ); nếu không có nữ → người 1
     if g2 == "nữ":
         me_birth, me_tz = inp.birth2, inp.mui2
-    elif g1 == "nữ":
-        me_birth, me_tz = inp.birth1, inp.mui1
     else:
         me_birth, me_tz = inp.birth1, inp.mui1
     try:
         b1 = await render_from_birth(BirthInput(birth_datetime_local=inp.birth1, timezone=inp.mui1, gender=g1, tu_hoa_phai=inp.tu_hoa_phai))
         b2 = await render_from_birth(BirthInput(birth_datetime_local=inp.birth2, timezone=inp.mui2, gender=g2, tu_hoa_phai=inp.tu_hoa_phai))
-        by_me = nam_am_lich(me_birth, me_tz)
+        by_me = nam_am_lich(me_birth.strip(), me_tz)
     except HTTPException:
         raise
     except (ValueError, KeyError, TypeError, ZoneInfoNotFoundError) as exc:

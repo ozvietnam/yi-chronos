@@ -20,15 +20,16 @@ def _pin_now(monkeypatch: pytest.MonkeyPatch, iso_vn: str) -> None:
 
 def _stub_render_from_birth(monkeypatch: pytest.MonkeyPatch) -> None:
     async def _fake_render(inp: L.BirthInput) -> dict:
+        s = inp.birth_datetime_local.strip()
         ls = fb.cast_la_so_from_birth(
-            birth_datetime_local=inp.birth_datetime_local,
+            birth_datetime_local=s,
             gender=inp.gender,
             timezone=inp.timezone,
             tu_hoa_phai=inp.tu_hoa_phai,
         )
         # Cố tình đặt birth_year dương lệch 1 năm (như production quanh Tết) để chứng minh
         # endpoint lấy năm âm lịch thay vì đọc la_so_input["birth_year"] hay cắt [:4].
-        lsi = build_la_so_input(ls, inp.gender, birth_year=int(inp.birth_datetime_local[:4]))
+        lsi = build_la_so_input(ls, inp.gender, birth_year=int(s[:4]))
         return {"la_so_input": lsi}
 
     monkeypatch.setattr(L, "render_from_birth", _fake_render)
@@ -38,7 +39,7 @@ def test_duyen_truoc_sau_tet_va_nam_am_hien_tai(monkeypatch: pytest.MonkeyPatch)
     _stub_render_from_birth(monkeypatch)
     # 2027-01-01 dương lịch vẫn là năm âm 2026 (Bính Ngọ), chưa sang Tết Đinh Mùi.
     _pin_now(monkeypatch, "2027-01-01T22:00")
-    truoc_tet = asyncio.run(L.duyen_ca_nhan_endpoint(L.DuyenInput(birth="1990-01-15T10:00", gender="nam")))
+    truoc_tet = asyncio.run(L.duyen_ca_nhan_endpoint(L.DuyenInput(birth=" 1990-01-15T10:00 ", gender="nam")))
     sau_tet = asyncio.run(L.duyen_ca_nhan_endpoint(L.DuyenInput(birth="1990-05-15T10:00", gender="nam")))
 
     assert truoc_tet["tuoi_mu"] == 38  # 2026 - 1989 + 1
@@ -92,6 +93,21 @@ def test_gia_dao_dung_nam_am_va_mui_gio_me(monkeypatch: pytest.MonkeyPatch) -> N
     assert res2["nam_sinh_con"]["tu_nam"] == 2026
     assert res2["nam_sinh_con"]["nam"][0]["tuoi_mu"] == res2["nam_sinh_con"]["nam"][0]["nam"] - 1989 + 1
 
+    # nam+nam -> chọn người 1 (mui1), nữ+nữ -> chọn người 2 (mui2)
+    captured.clear()
+    asyncio.run(L.gia_dao(L.GiaDaoInput(
+        birth1=" 1990-01-15T10:00 ", gender1="nam", timezone1="Asia/Tokyo",
+        birth2="1992-05-10T09:00", gender2="nam", timezone2="Asia/Ho_Chi_Minh",
+    )))
+    assert ("1990-01-15T10:00", "Asia/Tokyo") in captured
+
+    captured.clear()
+    asyncio.run(L.gia_dao(L.GiaDaoInput(
+        birth1="1992-05-10T09:00", gender1="nữ", timezone1="Asia/Ho_Chi_Minh",
+        birth2=" 1990-01-15T10:00 ", gender2="nữ", timezone2="America/New_York",
+    )))
+    assert ("1990-01-15T10:00", "America/New_York") in captured
+
 
 def test_hop_hon_dung_nam_am_cho_nam_hop_cuoi(monkeypatch: pytest.MonkeyPatch) -> None:
     _stub_render_from_birth(monkeypatch)
@@ -124,21 +140,36 @@ def test_hop_hon_dung_nam_am_cho_nam_hop_cuoi(monkeypatch: pytest.MonkeyPatch) -
     assert res["nam_hop_cuoi"]["den_nam"] == 2035
 
 
-def test_duyen_va_gia_dao_nam_am_lich_value_error_tra_422(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_duyen_va_gia_dao_nam_am_lich_value_error_tra_422(
+    monkeypatch: pytest.MonkeyPatch,
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    import logging
+
     _stub_render_from_birth(monkeypatch)
     monkeypatch.setattr(fb, "nam_am_lich", lambda *_a, **_kw: (_ for _ in ()).throw(ValueError("CANARY_PII")))
-    with pytest.raises(HTTPException) as exc1:
-        asyncio.run(L.duyen_ca_nhan_endpoint(L.DuyenInput(birth="1990-05-15T10:00", gender="nam")))
+    with caplog.at_level(logging.WARNING):
+        with pytest.raises(HTTPException) as exc1:
+            asyncio.run(L.duyen_ca_nhan_endpoint(L.DuyenInput(birth="1990-05-15T10:00", gender="nam")))
     assert exc1.value.status_code == 422
     assert "CANARY_PII" not in str(exc1.value.detail)
 
-    with pytest.raises(HTTPException) as exc2:
-        asyncio.run(L.gia_dao(L.GiaDaoInput(
+    with caplog.at_level(logging.WARNING):
+        with pytest.raises(HTTPException) as exc2:
+            asyncio.run(L.gia_dao(L.GiaDaoInput(
+                birth1="1990-05-15T10:00", gender1="nam",
+                birth2="1991-06-20T08:00", gender2="nữ",
+            )))
+    assert exc2.value.status_code == 422
+    assert "CANARY_PII" not in str(exc2.value.detail)
+
+    with caplog.at_level(logging.WARNING):
+        res_hh = asyncio.run(L.hop_hon(L.HopHonInput(
             birth1="1990-05-15T10:00", gender1="nam",
             birth2="1991-06-20T08:00", gender2="nữ",
         )))
-    assert exc2.value.status_code == 422
-    assert "CANARY_PII" not in str(exc2.value.detail)
+    assert res_hh["nam_hop_cuoi"] is None
+    assert "CANARY_PII" not in "\n".join(r.getMessage() for r in caplog.records)
 
 
 def test_khong_con_cat_4_ky_tu_hay_datetime_now_year() -> None:
