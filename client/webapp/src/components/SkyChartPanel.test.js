@@ -1,0 +1,101 @@
+// @vitest-environment jsdom
+import { createApp, h, nextTick } from "vue";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { layHinhTuongCungHoangDao, CUNG_HOANG_DAO_HINH_TUONG } from "../lib/cungHoangDaoHinhTuong.js";
+
+const getSkyNow = vi.hoisted(() => vi.fn());
+vi.mock("../lib/api", () => ({ getSkyNow }));
+
+import SkyChartPanel from "./SkyChartPanel.vue";
+
+const mounted = [];
+
+function flushPromises() {
+  return new Promise((resolve) => setTimeout(resolve, 0));
+}
+
+afterEach(() => {
+  for (const item of mounted.splice(0)) {
+    item.app.unmount();
+    item.host.remove();
+  }
+  getSkyNow.mockReset();
+});
+
+const BASE_SKY = {
+  timestamp_utc: "2027-01-01T08:00:00Z",
+  ephemeris_source: "JPL DE421",
+  dominant_element: "earth",
+  sun_sign: "capricorn",
+  moon_sign: "libra",
+  ascendant: { sign: "taurus", sign_degree: 12.34, ecliptic_longitude: 42.34 },
+  bodies: [
+    { name: "sun", sign: "capricorn", sign_degree: 10.5, ecliptic_longitude: 280.5, is_retrograde: false, dignity: null },
+    { name: "moon", sign: "libra", sign_degree: 4.2, ecliptic_longitude: 184.2, is_retrograde: false, dignity: null },
+  ],
+  aspects: [
+    { body_a: "sun", body_b: "moon", aspect_type: "square", orb_deg: 1.5, applying: true },
+  ],
+};
+
+describe("cungHoangDaoHinhTuong & SkyChartPanel (0054)", () => {
+  it("đủ 12 cung đóng băng và tra cứu không phân biệt hoa thường", () => {
+    expect(Object.keys(CUNG_HOANG_DAO_HINH_TUONG).length).toBe(12);
+    expect(Object.isFrozen(CUNG_HOANG_DAO_HINH_TUONG)).toBe(true);
+    expect(layHinhTuongCungHoangDao(" Aries ")?.ten).toBe("Bạch Dương");
+    expect(layHinhTuongCungHoangDao("__proto__")).toBeNull();
+    expect(layHinhTuongCungHoangDao("constructor")).toBeNull();
+    expect(layHinhTuongCungHoangDao("")).toBeNull();
+    expect(layHinhTuongCungHoangDao(null)).toBeNull();
+  });
+
+  it("hiện 2 thẻ Mặt Trời / Mặt Trăng khi khác cung và Việt hóa nhãn tiếng Anh", async () => {
+    getSkyNow.mockResolvedValueOnce(BASE_SKY);
+    const host = document.createElement("div");
+    document.body.appendChild(host);
+    const app = createApp({ render: () => h(SkyChartPanel) });
+    app.mount(host);
+    mounted.push({ app, host });
+    await flushPromises();
+    await nextTick();
+
+    const cards = host.querySelectorAll('[data-test="sky-dual-imagery"] .sky-dual-card');
+    expect(cards.length).toBe(2);
+    expect(cards[0].textContent).toContain("Mặt Trời · Ma Kết (Thổ)");
+    expect(cards[0].textContent).toContain("Đời sống 2027:");
+    expect(cards[1].textContent).toContain("Mặt Trăng · Thiên Bình (Phong)");
+    expect(host.textContent).toContain("Mặt Trời Ma Kết · Mặt Trăng Thiên Bình");
+    expect(host.textContent).toContain("Cung Mọc");
+    expect(host.textContent).toContain("1 góc lớn");
+    expect(host.textContent).not.toContain(" Sun · ");
+    expect(host.textContent).not.toContain("aspect");
+  });
+
+  it("gộp 1 thẻ khi Mặt Trời và Mặt Trăng cùng cung", async () => {
+    getSkyNow.mockResolvedValueOnce({ ...BASE_SKY, sun_sign: "pisces", moon_sign: "pisces" });
+    const host = document.createElement("div");
+    document.body.appendChild(host);
+    const app = createApp({ render: () => h(SkyChartPanel) });
+    app.mount(host);
+    mounted.push({ app, host });
+    await flushPromises();
+    await nextTick();
+
+    const cards = host.querySelectorAll('[data-test="sky-dual-imagery"] .sky-dual-card');
+    expect(cards.length).toBe(1);
+    expect(cards[0].textContent).toContain("Mặt Trời & Mặt Trăng cùng cung · Song Ngư (Thủy)");
+  });
+
+  it("ẩn gọn khối hình tượng khi thiếu cung hợp lệ", async () => {
+    getSkyNow.mockResolvedValueOnce({ ...BASE_SKY, sun_sign: "unknown", moon_sign: "" });
+    const host = document.createElement("div");
+    document.body.appendChild(host);
+    const app = createApp({ render: () => h(SkyChartPanel) });
+    app.mount(host);
+    mounted.push({ app, host });
+    await flushPromises();
+    await nextTick();
+
+    expect(host.querySelector('[data-test="sky-dual-imagery"]')).toBeNull();
+  });
+});
