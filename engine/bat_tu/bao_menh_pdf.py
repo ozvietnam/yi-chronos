@@ -259,6 +259,84 @@ def _compose_cover(birth: str, gender: str, tu_tru: dict) -> str:
 """
 
 
+def _compose_plain_dual_block(state: dict) -> str:
+    """Trang đọc nhanh đời thường 2027 (Tầng 1, thuần tất định, 0 LLM, thoát HTML an toàn)."""
+    from .compatibility import NAP_AM_NAMES
+    from .dung_than_plain import dung_than_method_plain_pair, dung_than_role_plain_pair
+    from .nap_am_plain import nap_am_plain_pair
+    from .ngu_hanh_plain import ngu_hanh_plain_pair
+    from .thap_than_plain import thien_can_plain_pair
+
+    tu_tru = state.get("tu_tru") if isinstance(state.get("tu_tru"), dict) else {}
+    pillars = tu_tru.get("pillars") if isinstance(tu_tru.get("pillars"), dict) else {}
+    dm = tu_tru.get("day_master") if isinstance(tu_tru.get("day_master"), dict) else {}
+    yr = pillars.get("year") if isinstance(pillars.get("year"), dict) else {}
+    dt = state.get("dung_than") if isinstance(state.get("dung_than"), dict) else {}
+
+    items: list[str] = []
+    dm_pair = thien_can_plain_pair(dm.get("stem"))
+    if dm_pair:
+        items.append(
+            f'<div class="section-block"><b>Nhật Chủ · {_safe_text(dm_pair["plain_label"])} '
+            f'({_safe_text(dm_pair["canonical_name"])})</b><br>'
+            f'{_safe_text(dm_pair["tuong_thien_nhien"])} · Đời sống 2027: '
+            f'{_safe_text(str(dm_pair["tuong_doi_song_hien_dai"]).rstrip("."))}. '
+            f'{_safe_text(dm_pair["dieu_tiet"])}</div>'
+        )
+
+    na_name = NAP_AM_NAMES.get((yr.get("stem"), yr.get("branch")))
+    na_pair = nap_am_plain_pair(na_name)
+    if na_pair:
+        items.append(
+            f'<div class="section-block"><b>Nạp Âm năm sinh · {_safe_text(na_pair["plain_label"])} '
+            f'({_safe_text(na_pair["canonical_name"])})</b><br>'
+            f'{_safe_text(na_pair["tuong_thien_nhien"])} · Đời sống 2027: '
+            f'{_safe_text(str(na_pair["tuong_doi_song_hien_dai"]).rstrip("."))}. '
+            f'{_safe_text(na_pair["dieu_tiet"])}</div>'
+        )
+
+    for code, field in (
+        ("dung", "dung_than_element"),
+        ("hy", "hy_than_element"),
+        ("ky", "ky_than_element"),
+    ):
+        role = dung_than_role_plain_pair(code)
+        el = ngu_hanh_plain_pair(dt.get(field))
+        if role and el:
+            items.append(
+                f'<div class="section-block"><b>{_safe_text(role["plain_label"])} '
+                f'({_safe_text(el["label_vi"])})</b><br>'
+                f'{_safe_text(role["tuong_thien_nhien"])} · Đời sống 2027: '
+                f'{_safe_text(str(role["tuong_doi_song_hien_dai"]).rstrip("."))}. '
+                f'{_safe_text(role["dieu_tiet"])}</div>'
+            )
+
+    raw_pp = dt.get("phuong_phap") if isinstance(dt, dict) else None
+    mcode = (
+        {"cách đặc biệt": "chuyen_vuong_tong", "cách phổ thông": "phu_uc"}.get(raw_pp)
+        if isinstance(raw_pp, str)
+        else None
+    )
+    mp = dung_than_method_plain_pair(mcode) if mcode else None
+    if mp:
+        items.append(
+            f'<div class="section-block"><b>Phép cân bằng chính · {_safe_text(mp["plain_label"])} '
+            f'({_safe_text(mp["classical_name"])})</b><br>'
+            f'{_safe_text(mp["tuong_thien_nhien"])} · Đời sống 2027: '
+            f'{_safe_text(str(mp["tuong_doi_song_hien_dai"]).rstrip("."))}. '
+            f'{_safe_text(mp["dieu_tiet"])}</div>'
+        )
+
+    if not items:
+        return ""
+    return (
+        '<h2>0. Đọc nhanh bằng ngôn ngữ đời thường 2027</h2>'
+        '<div class="paradigm-note">Các hình tượng dưới đây giúp đọc cấu trúc lá số dễ hiểu — '
+        'không đoán cứng số phận, không phải bùa chú hay chẩn đoán y khoa.</div>'
+        + "\n".join(items)
+    )
+
+
 def _compose_luan_giai_section(luan: dict) -> str:
     """Compose luận giải tổng hợp section."""
     parts = ["<h2>I. Bài luận cấu trúc Tứ Trụ</h2>"]
@@ -512,6 +590,7 @@ def compose_bao_menh_html(
     # Compose body
     body_parts = [
         _compose_cover(birth_datetime_local, gender, state["tu_tru"]),
+        _compose_plain_dual_block(state),
         _compose_luan_giai_section(luan),
         _compose_luu_nien_section(luu_nien),
         _compose_life_domain_section(
