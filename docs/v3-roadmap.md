@@ -10,15 +10,15 @@ The items below are **deferred to v3** — they require larger engineering effor
 
 ## v3 Priority Buckets
 
-### 🟥 HIGH (do first)
+### 🟥 HIGH (đã hoàn tất 5/5 — cập nhật 2027-01-02)
 
-| ID | Module | Effort | Description |
+| ID | Module | Trạng thái | Bằng chứng |
 |---|---|---|---|
-| #5 | `engine.ha_lac.cast` | 2-3 days | Inject Kinh Dịch text (Hán + Việt) per decade-trajectory stage. Requires building a hexagram-text corpus (64 quẻ × 6 hào). |
-| #12 | `engine.lien_hoa.cross` | 1 day | Cross-reference với Bát Tự đại vận hiện tại trong KTS interpretation. |
-| #13/#20 | `engine.mai_hoa.cast` | 2 days | Hourly quẻ generation (Quẻ Chánh / Hổ / Biến / hào động per hour). Requires NNTT cast for arbitrary moments + chuẩn hóa I/O. |
-| #23 | `engine.lien_hoa.cast` | 1 day | Xung/hình/hại cross-check giữa Bát Tự gốc và ngày-giờ cast (đặc biệt cho Day Master nhược). |
-| #28 | `engine.bat_tu.dung_than` | 2-3 days | **Dụng Thần v3** — thông căn (通根 xuyên thấu can-chi) + Tòng Cách + Hóa Khí Cách patterns. |
+| #5 | `engine.ha_lac.loi_hao` | ✅ Xong (`384/384` PD) | PR `#1941` — chữ Hán Chu Dịch cổ + Ngô Tất Tố (1893–1954) + `loi_nay.json`, `0` Xuân Cang/NHL |
+| #12 | `engine.lien_hoa.cross` | ✅ Xong | PR `#1935` — đối chiếu chéo Đại Vận & Dụng Thần Bát Tự |
+| #13/#20 | `engine.mai_hoa.cast` | ✅ Xong | PR `#1934`, `#1948` — gieo quẻ theo giờ & 12 canh giờ chuẩn hóa |
+| #23 | `engine.lien_hoa.cross` | ✅ Xong | PR `#1935` — đối chiếu Xung/Hình/Hại với Bát Tự gốc |
+| #28 | `engine.bat_tu.{thong_can,tong_cach_route}` | ✅ Xong | `thong_can.py`, `tong_cach_route.py`, `special_pattern_plain.py` (`#1482`, `#1641`, `#1863`, `#1880`) |
 
 ### 🟨 MEDIUM
 

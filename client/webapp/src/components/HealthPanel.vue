@@ -470,7 +470,7 @@ const sk = computed(() => data.value?.suc_khoe_sau);
         <h3>Tạng phủ bẩm sinh</h3>
         <div class="hp-snapshot-grid">
           <div>
-            <small>Nhật chủ</small>
+            <small>Bản mệnh</small>
             <strong>{{ sk.day_master_element.toUpperCase() }}</strong>
           </div>
           <div>
