@@ -326,6 +326,12 @@ def attach_plain_tiers(out: dict[str, Any]) -> dict[str, Any]:
         "inner_mirror_vi": inner_mirror_vi,
         "action_window_vi": action_window_vi,
     }
+    try:
+        from engine.tinh_hoa.dinh_ly_matcher import chon_dinh_ly_van_hanh
+
+        result["dinh_ly_van_hanh"] = chon_dinh_ly_van_hanh(school_details_raw, overview)
+    except Exception:
+        result["dinh_ly_van_hanh"] = []
     return result
 
 

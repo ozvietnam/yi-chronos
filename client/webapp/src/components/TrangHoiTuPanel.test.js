@@ -434,3 +434,41 @@ it("decisions/0054 & 0053 Vòng 2: hiện thẻ 'Hình ảnh dễ liên tưởng
   expect(host.querySelector('[data-test="ht-imagery-card"]').textContent).toContain("hai bản đồ song song");
   expect(host.textContent).not.toContain("[object Object]");
 });
+
+it("hiển thị 2–3 Định Lý Gốc Trung Đạo vận hành trên lá số bên trong Tầng 2 (mặc định đóng)", async () => {
+  vi.stubGlobal("fetch", vi.fn(() => tra({
+    ...MOCK_REPORT,
+    dinh_ly_van_hanh: [
+      {
+        id: "bat_tu_dung_than",
+        mon: "Bát Tự",
+        ten: "Đúng điểm đỡ giúp bớt gồng",
+        ly_do_khop: "Nền lực đang cần nâng đỡ đúng điểm.",
+        tom_tat_doi_thuong: "Tựa đúng chỗ sẽ nhẹ sức hơn.",
+        tuong_thien_nhien: "Mầm cây có đất tơi.",
+        tuong_hien_dai_thuan: "Đúng công cụ làm nhẹ việc.",
+        tuong_hien_dai_qua_tai: "Ôm thêm việc khi pin yếu.",
+        khe_tinh_thuc: "Hôm nay việc nào đang gồng quá mức?",
+      },
+      {
+        id: "vo_chinh_dieu",
+        mon: "Tử Vi",
+        ten: "Khoảng trống linh hoạt không phải thiếu gốc",
+        ly_do_khop: "Cung chính không có chính tinh cố định.",
+      },
+    ],
+  })));
+  await mountPanel();
+  const tier2 = host.querySelector('details[data-tier="2"]');
+  expect(tier2?.hasAttribute("open")).toBe(false);
+  const section = tier2?.querySelector('[data-test="hoi-tu-dinh-ly-van-hanh"]');
+  expect(section).not.toBeNull();
+  const cards = section.querySelectorAll(".ht-theorem-card");
+  expect(cards.length).toBe(2);
+  expect(cards[0].textContent).toContain("Bát Tự");
+  expect(cards[0].textContent).toContain("Đúng điểm đỡ giúp bớt gồng");
+  expect(cards[0].textContent).toContain("Nền lực đang cần nâng đỡ đúng điểm.");
+  const more = cards[0].querySelector("details.ht-theorem-more");
+  expect(more?.hasAttribute("open")).toBe(false);
+  expect(more?.textContent).toContain("Mầm cây có đất tơi.");
+});
