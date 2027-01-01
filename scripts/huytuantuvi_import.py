@@ -261,13 +261,12 @@ def import_db(dataset: dict) -> None:
         cur.execute(
             """INSERT INTO authors (name_vi, name_zh, tier_in_lineage, era, worldview_school,
                hermeneutic_style, works, bio_summary, created_at)
-               VALUES (?, NULL, 5, 'hiện đại (2026)', ?, ?, ?, ?, ?)""",
+               VALUES (?, NULL, 5, 'hiện đại', ?, ?, ?, ?, ?)""",
             (AUTHOR_NAME, SCHOOL,
-             "Tử Vi Trung Châu phái hiện đại VN: nặng kỹ thuật cách cục/Tứ Hóa/miếu-hãm, chống mê tín. "
-             "CẢNH BÁO: paradigm gốc nghiêng predict/định mệnh — hệ chỉ dùng lớp kỹ thuật + tinh thần aligned.",
-             "Kênh TikTok @huytuantuvi — 77 video (2025-2026)",
+             "Tử Vi Trung Châu phái hiện đại VN: nặng kỹ thuật cách cục/Tứ Hóa/miếu-hãm, chống mê tín.",
+             "Kênh TikTok @huytuantuvi — 77 video",
              "Trường phái Tử Vi hiện đại VN. Mạnh về cách cục cổ điển + đính chính an sao + lý ngũ hành "
-             "địa chi. Đưa vào hệ CHỌN LỌC 4 lớp, tách school riêng, attribution rõ.",
+             "địa chi.",
              int(time.time())),
         )
         author_id = cur.lastrowid

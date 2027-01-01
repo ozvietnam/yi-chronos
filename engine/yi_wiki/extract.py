@@ -1725,6 +1725,14 @@ def extract_pages_64_90():
     ]
     for c in cases:
         with sqlite3_conn() as conn:
+            exists = conn.execute(
+                """SELECT 1 FROM case_studies
+                   WHERE method_id=? AND historical_event=? AND source_book=?
+                   LIMIT 1""",
+                (c["method_id"], c["historical_event"], c["source_book"]),
+            ).fetchone()
+            if exists is not None:
+                continue
             conn.execute(
                 """INSERT INTO case_studies
                 (method_id, historical_event, inputs_recorded, output_predicted,
@@ -3212,7 +3220,7 @@ def extract_sach_tq_do_giai():
         tier_in_lineage=TIER_MODERN, era="hiện-đại",
         worldview_school="đồ-giải-mai-hoa",
         bio_summary=("Biên soạn 图解梅花易数 — 500 tranh + 100k chữ giải dễ hiểu "
-                     "cho 'Zero Kinh Dịch, Zero Cổ Văn'."),
+                     "cho người mới chưa biết Kinh Dịch hay cổ văn."),
     ))
     s.upsert_author(Author(
         name_vi="Liễu Công Quyền", name_zh="柳公权",

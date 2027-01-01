@@ -6429,24 +6429,30 @@ def yi_wiki_list_authors(limit: int | None = Query(default=None, ge=1, le=200)) 
     """List toàn bộ Author trong lineage 5-tier."""
     from engine.yi_wiki import get_store
     from engine.yi_wiki.models import TIER_NAMES
-    from engine.yi_wiki.store import _clean_json_str_list, clean_public_concept_note
+    from engine.yi_wiki.store import (
+        _clean_json_str_list,
+        clean_public_author_bio,
+        clean_public_author_era,
+        clean_public_concept_note,
+    )
     s = get_store()
     authors = s.list_authors()
     if limit is not None:
         authors = authors[:limit]
     out = []
     for a in authors:
+        era = clean_public_author_era(a.era)
         out.append({
             "author_id": a.author_id,
             "name_vi": a.name_vi,
             "name_zh": a.name_zh,
             "tier": a.tier_in_lineage,
             "tier_name": TIER_NAMES.get(a.tier_in_lineage, "?"),
-            "era": a.era,
+            "era": era,
             "birth_year": a.birth_year,
             "death_year": a.death_year,
             "worldview_school": clean_public_concept_note(a.worldview_school),
-            "bio_summary": clean_public_concept_note(a.bio_summary),
+            "bio_summary": clean_public_author_bio(a.bio_summary, name_vi=a.name_vi, era=era),
             "foundational_axioms": _clean_json_str_list(a.foundational_axioms),
         })
     return {"status": "ok", "authors": out}
@@ -6460,7 +6466,14 @@ def yi_wiki_get_author(author_id: int, request: Request, response: Response) -> 
     is_owner = _is_owner_safe(request)
     from engine.yi_wiki import get_store
     from engine.yi_wiki.models import TIER_NAMES
-    from engine.yi_wiki.store import _clean_json_str_list, _clean_public_passage_rows, clean_public_concept_note
+    from engine.yi_wiki.store import (
+        _clean_json_str_list,
+        _clean_public_passage_rows,
+        clean_public_author_bio,
+        clean_public_author_era,
+        clean_public_author_hermeneutic,
+        clean_public_concept_note,
+    )
     s = get_store()
     a = s.get_author(author_id)
     if not a:
@@ -6469,6 +6482,7 @@ def yi_wiki_get_author(author_id: int, request: Request, response: Response) -> 
             detail=f"Không tìm thấy tác giả #{author_id}.",
         )
     p_rows = s.list_passages(author_id=author_id) if is_owner else []
+    era = clean_public_author_era(a.era)
     return {
         "status": "ok",
         "author": {
@@ -6477,13 +6491,13 @@ def yi_wiki_get_author(author_id: int, request: Request, response: Response) -> 
             "name_zh": a.name_zh,
             "tier": a.tier_in_lineage,
             "tier_name": TIER_NAMES.get(a.tier_in_lineage, "?"),
-            "era": a.era,
+            "era": era,
             "birth_year": a.birth_year,
             "death_year": a.death_year,
             "worldview_school": clean_public_concept_note(a.worldview_school),
-            "bio_summary": clean_public_concept_note(a.bio_summary),
+            "bio_summary": clean_public_author_bio(a.bio_summary, name_vi=a.name_vi, era=era),
             "foundational_axioms": _clean_json_str_list(a.foundational_axioms),
-            "hermeneutic_style": clean_public_concept_note(a.hermeneutic_style),
+            "hermeneutic_style": clean_public_author_hermeneutic(a.hermeneutic_style),
         },
         "works": (
             s.list_works(author_id)
@@ -6547,7 +6561,7 @@ def yi_wiki_list_concepts(
 @app.get("/api/yi-wiki/case-studies")
 def yi_wiki_list_cases(request: Request, response: Response) -> dict:
     from engine.yi_wiki import get_store
-    from engine.yi_wiki.store import _dec
+    from engine.yi_wiki.store import _dec, dedupe_case_studies
     response.headers["Vary"] = _PRIVATE_VARY_HEADERS["Vary"]
     is_owner = _is_owner_safe(request)
     response.headers["Cache-Control"] = "private, no-store" if is_owner else "no-store"
@@ -6557,12 +6571,13 @@ def yi_wiki_list_cases(request: Request, response: Response) -> dict:
             "SELECT * FROM case_studies ORDER BY case_id"
         ).fetchall()
     out = []
-    for r in rows:
-        d = dict(r)
-        d["inputs_recorded"] = _dec(d["inputs_recorded"], {})
+    for d in dedupe_case_studies([dict(r) for r in rows]):
+        d["inputs_recorded"] = _dec(d.get("inputs_recorded"), {})
         if not is_owner and isinstance(d.get("source_book"), str) and "thieu-khang-tiet-tq" in d["source_book"]:
             d["source_book"] = ""
         out.append(d)
+    if not is_owner:
+        out = dedupe_case_studies(out)
     return {"status": "ok", "case_studies": out}
 
 
