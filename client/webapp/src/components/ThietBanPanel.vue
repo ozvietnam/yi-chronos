@@ -349,7 +349,7 @@ async function runSearch() {
         <p class="tb-base-rate" data-test="thiet-ban-lap-so-base-rate">
           <b>Lưu ý tỷ lệ nền (Lập Số):</b> bảng gốc có <code>750</code> mã Bản Mệnh (<code>181–930</code>) và
           <code>1.500</code> ô Sơ/Chính Khắc (<code>1.499</code> ô nguyên bản + <code>1</code> ô bù đối xứng
-          <code>正刻|700 → 遁</code>; <code>749/749</code> cặp đảo 6 hào). Có <code>256/288</code> (<code>88,89%</code>)
+          <code>Chính khắc · mã 700 → quẻ Độn</code>; <code>749/749</code> cặp đảo 6 hào). Có <code>256/288</code> (<code>88,89%</code>)
           nhóm độ lệch đủ 4 hạng mục (<code>32/288 = 11,11%</code> thiếu: tài năng <code>18</code>, tài vận
           <code>8</code>, huynh đệ <code>6</code>).
         </p>

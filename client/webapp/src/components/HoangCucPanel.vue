@@ -449,7 +449,7 @@ watch(activePerson, () => { syncBirthFromPerson(); syncTbBirthFromPerson(); loca
             <span class="hc-dv-muc">{{ m.que }} · {{ m.nhan }}</span>
             <span class="hc-dv-zh">
               <span v-if="m.vi" class="hc-dv-vi">{{ m.vi }}</span>
-              <span :class="m.vi ? 'hc-dv-orig' : ''">{{ m.dieu_van || (m.vi ? "" : "—") }}</span>
+              <span :class="m.vi ? 'hc-dv-orig' : ''">{{ m.dieu_van || (m.vi ? "" : "Chưa có trong bản gốc") }}</span>
             </span>
             <span class="hc-conf">#{{ m.so }}</span>
           </div>
@@ -460,7 +460,7 @@ watch(activePerson, () => { syncBirthFromPerson(); syncTbBirthFromPerson(); loca
             <span class="hc-dv-muc">{{ m.tru }} · {{ m.que }}</span>
             <span class="hc-dv-zh">
               <span v-if="m.vi" class="hc-dv-vi">{{ m.vi }}</span>
-              <span :class="m.vi ? 'hc-dv-orig' : ''">{{ m.dieu_van || (m.vi ? "" : "—") }}</span>
+              <span :class="m.vi ? 'hc-dv-orig' : ''">{{ m.dieu_van || (m.vi ? "" : "Chưa có trong bản gốc") }}</span>
             </span>
             <span class="hc-conf">#{{ m.so }}</span>
           </div>
@@ -470,7 +470,7 @@ watch(activePerson, () => { syncBirthFromPerson(); syncTbBirthFromPerson(); loca
           <div v-for="(m,i) in [...tbMulti.nguyen_hoi.dieu_van_nguyen_hoi, ...tbMulti.nguyen_hoi.dieu_van_van_the]" :key="'nh'+i" class="hc-dv-row">
             <span class="hc-dv-zh">
               <span v-if="m.vi" class="hc-dv-vi">{{ m.vi }}</span>
-              <span :class="m.vi ? 'hc-dv-orig' : ''">{{ m.dieu_van || (m.vi ? "" : "—") }}</span>
+              <span :class="m.vi ? 'hc-dv-orig' : ''">{{ m.dieu_van || (m.vi ? "" : "Chưa có trong bản gốc") }}</span>
             </span>
             <span class="hc-conf">#{{ m.so }}</span>
           </div>
@@ -480,7 +480,7 @@ watch(activePerson, () => { syncBirthFromPerson(); syncTbBirthFromPerson(); loca
           <div v-for="(m,i) in [...tbMulti.truoc_sau.dieu_van_truoc, ...tbMulti.truoc_sau.dieu_van_sau]" :key="'ts'+i" class="hc-dv-row">
             <span class="hc-dv-zh">
               <span v-if="m.vi" class="hc-dv-vi">{{ m.vi }}</span>
-              <span :class="m.vi ? 'hc-dv-orig' : ''">{{ m.dieu_van || (m.vi ? "" : "—") }}</span>
+              <span :class="m.vi ? 'hc-dv-orig' : ''">{{ m.dieu_van || (m.vi ? "" : "Chưa có trong bản gốc") }}</span>
             </span>
             <span class="hc-conf">#{{ m.so }}</span>
           </div>
@@ -490,7 +490,7 @@ watch(activePerson, () => { syncBirthFromPerson(); syncTbBirthFromPerson(); loca
           <div v-for="(m,i) in [...tbMulti.tien_hau.dieu_van_tien_thien, ...tbMulti.tien_hau.dieu_van_hau_thien]" :key="'tht'+i" class="hc-dv-row">
             <span class="hc-dv-zh">
               <span v-if="m.vi" class="hc-dv-vi">{{ m.vi }}</span>
-              <span :class="m.vi ? 'hc-dv-orig' : ''">{{ m.dieu_van || (m.vi ? "" : "—") }}</span>
+              <span :class="m.vi ? 'hc-dv-orig' : ''">{{ m.dieu_van || (m.vi ? "" : "Chưa có trong bản gốc") }}</span>
             </span>
             <span class="hc-conf">#{{ m.so }}</span>
           </div>
@@ -500,7 +500,7 @@ watch(activePerson, () => { syncBirthFromPerson(); syncTbBirthFromPerson(); loca
           <div v-for="(m,i) in tbMulti.nhat_chu.dieu_van" :key="'nc'+i" class="hc-dv-row">
             <span class="hc-dv-zh">
               <span v-if="m.vi" class="hc-dv-vi">{{ m.vi }}</span>
-              <span :class="m.vi ? 'hc-dv-orig' : ''">{{ m.dieu_van || (m.vi ? "" : "—") }}</span>
+              <span :class="m.vi ? 'hc-dv-orig' : ''">{{ m.dieu_van || (m.vi ? "" : "Chưa có trong bản gốc") }}</span>
             </span>
             <span class="hc-conf">#{{ m.so }}</span>
           </div>
@@ -510,7 +510,7 @@ watch(activePerson, () => { syncBirthFromPerson(); syncTbBirthFromPerson(); loca
           <div class="hc-dv-row">
             <span class="hc-dv-zh">
               <span v-if="tbMulti.thap_nhi.vi" class="hc-dv-vi">{{ tbMulti.thap_nhi.vi }}</span>
-              <span :class="tbMulti.thap_nhi.vi ? 'hc-dv-orig' : ''">{{ tbMulti.thap_nhi.dieu_van || (tbMulti.thap_nhi.vi ? "" : "—") }}</span>
+              <span :class="tbMulti.thap_nhi.vi ? 'hc-dv-orig' : ''">{{ tbMulti.thap_nhi.dieu_van || (tbMulti.thap_nhi.vi ? "" : "Chưa có trong bản gốc") }}</span>
             </span>
             <span class="hc-conf">#{{ tbMulti.thap_nhi.so }}</span>
           </div>
@@ -520,7 +520,7 @@ watch(activePerson, () => { syncBirthFromPerson(); syncTbBirthFromPerson(); loca
           <div v-for="(m,i) in [...tbMulti.tien_hau_so.dieu_van_tien_thien, ...tbMulti.tien_hau_so.dieu_van_hau_thien]" :key="'ths'+i" class="hc-dv-row">
             <span class="hc-dv-zh">
               <span v-if="m.vi" class="hc-dv-vi">{{ m.vi }}</span>
-              <span :class="m.vi ? 'hc-dv-orig' : ''">{{ m.dieu_van || (m.vi ? "" : "—") }}</span>
+              <span :class="m.vi ? 'hc-dv-orig' : ''">{{ m.dieu_van || (m.vi ? "" : "Chưa có trong bản gốc") }}</span>
             </span>
             <span class="hc-conf">#{{ m.so }}</span>
           </div>
@@ -530,7 +530,7 @@ watch(activePerson, () => { syncBirthFromPerson(); syncTbBirthFromPerson(); loca
           <div v-for="(m,i) in tbMulti.luc_hao.dieu_van" :key="'lh'+i" class="hc-dv-row">
             <span class="hc-dv-zh">
               <span v-if="m.vi" class="hc-dv-vi">{{ m.vi }}</span>
-              <span :class="m.vi ? 'hc-dv-orig' : ''">{{ m.dieu_van || (m.vi ? "" : "—") }}</span>
+              <span :class="m.vi ? 'hc-dv-orig' : ''">{{ m.dieu_van || (m.vi ? "" : "Chưa có trong bản gốc") }}</span>
             </span>
             <span class="hc-conf">#{{ m.so }}</span>
           </div>
@@ -569,7 +569,7 @@ watch(activePerson, () => { syncBirthFromPerson(); syncTbBirthFromPerson(); loca
           <span class="hc-dv-muc">Tuổi cha/mẹ hóa quẻ</span>
           <span class="hc-dv-zh">
             <span v-if="tbKaoKhac.phu_mau_hoa_que.vi" class="hc-dv-vi">{{ tbKaoKhac.phu_mau_hoa_que.vi }}</span>
-            <span :class="tbKaoKhac.phu_mau_hoa_que.vi ? 'hc-dv-orig' : ''">{{ tbKaoKhac.phu_mau_hoa_que.dieu_van || (tbKaoKhac.phu_mau_hoa_que.vi ? "" : "—") }}</span>
+            <span :class="tbKaoKhac.phu_mau_hoa_que.vi ? 'hc-dv-orig' : ''">{{ tbKaoKhac.phu_mau_hoa_que.dieu_van || (tbKaoKhac.phu_mau_hoa_que.vi ? "" : "Chưa có trong bản gốc") }}</span>
           </span>
           <span class="hc-conf">#{{ tbKaoKhac.phu_mau_hoa_que.so }}</span>
         </div>
@@ -600,7 +600,7 @@ watch(activePerson, () => { syncBirthFromPerson(); syncTbBirthFromPerson(); loca
               <span class="hc-dv-muc">{{ v.van }} · {{ v.tuoi }}t</span>
               <span class="hc-dv-zh">
                 <span v-if="m.vi" class="hc-dv-vi">{{ m.vi }}</span>
-                <span :class="m.vi ? 'hc-dv-orig' : ''">{{ m.dieu_van || (m.vi ? "" : "—") }}</span>
+                <span :class="m.vi ? 'hc-dv-orig' : ''">{{ m.dieu_van || (m.vi ? "" : "Chưa có trong bản gốc") }}</span>
               </span>
               <span class="hc-conf">#{{ m.so }}</span>
               <div v-if="tbDich[m.so]" class="hc-dv-luan">
@@ -617,7 +617,7 @@ watch(activePerson, () => { syncBirthFromPerson(); syncTbBirthFromPerson(); loca
               <span class="hc-dv-muc">{{ x.tuoi }}t · {{ x.nam }} {{ x.can_chi }}</span>
               <span class="hc-dv-zh">
                 <span v-if="m.vi" class="hc-dv-vi">{{ m.vi }}</span>
-                <span :class="m.vi ? 'hc-dv-orig' : ''">{{ m.dieu_van || (m.vi ? "" : "—") }}</span>
+                <span :class="m.vi ? 'hc-dv-orig' : ''">{{ m.dieu_van || (m.vi ? "" : "Chưa có trong bản gốc") }}</span>
               </span>
               <span class="hc-conf">#{{ m.so }}</span>
               <div v-if="tbDich[m.so]" class="hc-dv-luan">

@@ -195,3 +195,44 @@ def test_so_sach_de_trong_thi_tra_ban_khac(kho, monkeypatch):
     c.close()
     v = lap_so.tra_dieu_van(2015)
     assert v["zh"] == "桃花流水" and v["nguon"] != lap_so.tra_dieu_van(2016)["nguon"]
+
+
+def test_muon_ban_dich_viet_chi_khi_khop_nguyen_van_zh(kho, monkeypatch):
+    from engine.thiet_ban import lap_so
+    monkeypatch.setattr(lap_so, "_DB_PATH", kho)
+    c = sqlite3.connect(kho)
+    c.execute(
+        "CREATE TABLE IF NOT EXISTS tabular_verses "
+        "(book_corpus_id TEXT, volume TEXT, seq_no INTEGER, zh TEXT, vi TEXT, seq_confidence REAL, age_marks_raw TEXT)"
+    )
+    # 4534: 图解 thiếu vi nhưng nguyên văn zh khớp tuyệt đối DB (bỏ dấu câu/khoảng trắng) → mượn vi an toàn
+    c.execute(
+        "INSERT INTO tabular_verses (book_corpus_id, seq_no, zh, vi) VALUES (?, 4534, '慷慨热心肠，为人无鄙吝。', NULL)",
+        ("thiet-ban-than-so-tujie",),
+    )
+    c.execute(
+        "INSERT INTO tabular_verses (book_corpus_id, seq_no, zh, vi) VALUES (?, 4534, '慷慨热心肠为人无鄙吝', 'Rộng rãi nhiệt tình, sống không hẹp hòi.')",
+        ("thiet-ban-than-so",),
+    )
+    # 4827: lệch 1 chữ ('绿' vs '绿衣') → tuyệt đối KHÔNG mượn vi (Iron Rule #3)
+    c.execute(
+        "INSERT INTO tabular_verses (book_corpus_id, seq_no, zh, vi) VALUES (?, 4827, '草色萋萋，东风吹绿。', '')",
+        ("thiet-ban-than-so-tujie",),
+    )
+    c.execute(
+        "INSERT INTO tabular_verses (book_corpus_id, seq_no, zh, vi) VALUES (?, 4827, '草色萋萋东风吹绿衣', 'Cỏ xanh gió đông thổi áo xanh.')",
+        ("thiet-ban-than-so",),
+    )
+    c.commit()
+    c.close()
+
+    matched = lap_so.tra_dieu_van(4534, prefer_tujie=True)
+    assert matched is not None
+    assert matched["nguon"] == "图解"
+    assert matched["zh"] == "慷慨热心肠，为人无鄙吝。"
+    assert matched["vi"] == "Rộng rãi nhiệt tình, sống không hẹp hòi."
+
+    mismatched = lap_so.tra_dieu_van(4827, prefer_tujie=True)
+    assert mismatched is not None
+    assert mismatched["nguon"] == "图解"
+    assert not mismatched["vi"]
