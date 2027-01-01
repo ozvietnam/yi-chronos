@@ -13,7 +13,7 @@ from engine.yi_library import restored_books, unified_catalog
 
 _ROOT = Path(__file__).resolve().parents[1]
 _CJK_RE = re.compile(
-    r"[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uac00-\ud7af\ue000-\uf8ff\U00020000-\U000323af\U0001d300-\U0001d35f]"
+    r"[\u3000-\u303f\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uac00-\ud7af\ue000-\uf8ff\U00020000-\U000323af\U0001d300-\U0001d35f]"
 )
 _CAMPBELL_RE = re.compile(r"campbell|your[-_ ]days[-_ ]are[-_ ]numbered", re.IGNORECASE)
 _DEV_LEAK_RE = re.compile(
@@ -123,6 +123,12 @@ def test_w176_pd_jiayu_and_tsb100_101() -> None:
                 assert s not in seen_hdrs, (bid, lno, seen_hdrs[s], s)
                 seen_hdrs[s] = lno
 
+        page_nums = [int(m) for m in re.findall(r"<!-- page (\d+) -->", md_text)]
+        assert page_nums == list(range(1, expected_pages + 1)), (bid, page_nums)
+        if bid == "kinh-dich-khong-tu-gia-ngu-pd":
+            assert "Càn Long 46" in manifest.get("notes_vi", ""), bid
+            assert "Càn Long 44" not in manifest.get("notes_vi", ""), bid
+            assert "Càn Long 55" not in manifest.get("notes_vi", ""), bid
         chunks = re.split(r"<!-- page \d+ -->", md_text)
         assert len(chunks) == expected_pages + 1, bid
         assert not chunks[0].strip(), bid
@@ -182,7 +188,7 @@ def test_w176_domain_accuracy_and_scholarly_notes() -> None:
         "82.010 ký tự",
         "66.823 ký tự",
         "5 ô khuyết chữ",
-        "38 thẻ húy tự",
+        "38 thẻ bản khắc Tứ Khố",
         "3932",
         "3951",
         "3500",
@@ -221,7 +227,7 @@ def test_w176_domain_accuracy_and_scholarly_notes() -> None:
         "16.140 ký tự",
         "15.929 chữ Hán",
         "15.340 ký tự",
-        "13 thẻ húy tự",
+        "13 thẻ bản khắc",
         "3614",
         "2628",
         "2632",
@@ -245,3 +251,38 @@ def test_w176_domain_accuracy_and_scholarly_notes() -> None:
         "Hồng Vũ",
     ):
         assert req in tsb, f"Missing marker in Đồ Thư Biên Q.100-101: {req}"
+
+    for bad_jy in (
+        "Sử Ký Hồng Vương Bách",
+        "Sử Thế Chu Bản Kỷ",
+        "Ngũ Hiến Ngũ Trụ",
+        "Đổng Công Tây Xích",
+        "Mả Liệp Phong",
+        "nhà Câm",
+        "Cáo Già",
+        "Khẩu Khuyển",
+        "Đô Thị Xích",
+        "bỏ tiền chuộc hai tướng cướp",
+        "ở Chu Lỗ",
+        "Tỉnh Phí",
+        "mặc Nghịch Tự",
+        "Quắc Tướng",
+        "〈",
+    ):
+        assert bad_jy not in jy, f"Hallucinated/garbled text in Gia Ngữ: {bad_jy}"
+    assert "Tán dẫn xướng nghệ Quán tẩy sở" in tsb
+    assert "Hộ Bộ Thượng Thư" in tsb
+    for bad_tsb in (
+        "Xã Tắc Tứ Hải Thổ Đàn",
+        "Thù Hòa",
+        "Ngũ Kính",
+        "hái 5 rổ",
+        "hái 3 rổ",
+        "giao hẳn Bộ Lễ",
+        "Dẫn Tán Lễ dẫn khiển quan",
+    ):
+        assert bad_tsb not in tsb, f"Hallucinated/garbled text in Đồ Thư Biên Q.100-101: {bad_tsb}"
+
+    client = TestClient(app)
+    r_missing = client.get("/api/library/restored-books/khong-ton-tai-w176-pd/content")
+    assert r_missing.status_code in (400, 404, 422), r_missing.text
