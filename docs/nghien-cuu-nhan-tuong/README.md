@@ -115,7 +115,7 @@
 | 107 | `nhan-tuong-luan-ngu-nghieu-viet-v1.0.pdf` | *Luận Ngữ · Nghiêu Viết 第二十 · 20/20 (Wikisource)* | 8 | 373.140 | `nhan-tuong-luan-ngu-nghieu-viet-pd` | 6 |
 | 108 | `nhan-tuong-john-ruskin-1909-v1.0.pdf` | *John Ruskin · Sesame & Lilies I & III (1909 · Internet Archive)* | 8 | 340.277 | `nhan-tuong-john-ruskin-1909-pd` | 6 |
 
-> **Đang mở PR hoàn thiện mốc `90/90`:** `#1366` (`voice-29`), `#1367` (`quiz-80`, `2×40`). Cặp `#46–#47` hướng **`94/94`** (`153` PDF) đã qua kiểm toán độc lập `ĐẠT`.
+> **Đang mở PR hoàn thiện mốc `108/108`:** `#1385` (`decisions/0053 + 0054` backend), `#1396` (dọn micro-leak gói 12 tầng), `#1399` (`decisions/0054` UI), `#1400` (`voice-38`), `#1402` (`quiz-98`, `2×49`). Cặp `#55–#56` hướng **`112/112`** (`171` PDF) đã qua kiểm toán độc lập `ĐẠT`.
 
 ## 2. Giao diện tương tác (`client/webapp/src/components/nhanTuong/`)
 
