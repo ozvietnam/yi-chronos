@@ -23,25 +23,25 @@ CON_GIAP = {"Tý":"Chuột","Sửu":"Trâu","Dần":"Hổ","Mão":"Mèo","Thìn"
 # Mô tả tính cách 10 Thiên Can
 STEM_PROFILE = {
     "Giáp": {"label": "Giáp Mộc (大樹)", "image": "Cây đại thụ",
-             "personality": "Lãnh đạo bẩm sinh, thẳng tính, có lý tưởng, dáng cao chính trực. Khuyết: cứng nhắc, khó uốn."},
+             "personality": "Thẳng tính, có lý tưởng, chủ động dẫn nhịp. Cần cân bằng: bớt cứng nhắc, linh hoạt hơn khi đổi bối cảnh."},
     "Ất": {"label": "Ất Mộc (花草)", "image": "Hoa cỏ",
-           "personality": "Mềm dẻo, biết uốn theo hoàn cảnh, nghệ sĩ, nhân hậu. Khuyết: thiếu quyết đoán, dễ bị tổn thương."},
+           "personality": "Mềm dẻo, biết thích nghi, tinh tế và giàu thiện cảm. Cần cân bằng: chốt quyết định dứt khoát và giữ ranh giới rõ."},
     "Bính": {"label": "Bính Hoả (太陽)", "image": "Mặt trời",
-             "personality": "Sáng rực, nhiệt huyết, hào sảng, công khai. Khuyết: nóng tính, hao tài, dễ kiệt sức."},
+             "personality": "Sáng rực, nhiệt huyết, hào sảng, minh bạch. Cần cân bằng: điều tiết nhịp nghỉ để tránh nóng vội hay quá tải."},
     "Đinh": {"label": "Đinh Hoả (燈火)", "image": "Đèn nến",
-             "personality": "Tinh tế, ánh sáng nhỏ nhưng bền, nội tâm sâu. Khuyết: dễ tự ti, cảm xúc thay đổi."},
+             "personality": "Tinh tế, bền bỉ, nội tâm sâu và chú ý chi tiết. Cần cân bằng: nuôi sự tự tin và ổn định nhịp cảm xúc."},
     "Mậu": {"label": "Mậu Thổ (高山)", "image": "Núi cao",
-            "personality": "Vững chắc, tín nghĩa, kiên định, có khả năng tổ chức. Khuyết: cứng đầu, chậm thay đổi."},
+            "personality": "Vững chắc, giữ chữ tín, kiên định và giỏi tổ chức. Cần cân bằng: cởi mở hơn khi cần điều chỉnh cách làm."},
     "Kỷ": {"label": "Kỷ Thổ (田土)", "image": "Đất ruộng",
-           "personality": "Khiêm tốn, kiên nhẫn, nuôi dưỡng người khác. Khuyết: thiếu chủ động, dễ bị lợi dụng."},
+           "personality": "Khiêm tốn, kiên nhẫn, biết chăm lo và vun đắp. Cần cân bằng: chủ động nêu nhu cầu và đặt ranh giới công bằng."},
     "Canh": {"label": "Canh Kim (鋼鐵)", "image": "Sắt thép",
-             "personality": "Kỷ luật, công bằng, mạnh mẽ, phù hợp công sự. Khuyết: quá cứng, khó mềm mỏng."},
+             "personality": "Kỷ luật, công bằng, mạnh mẽ và rõ nguyên tắc. Cần cân bằng: thêm độ mềm khi trao đổi trong đội nhóm."},
     "Tân": {"label": "Tân Kim (珠寶)", "image": "Vàng bạc châu báu",
-            "personality": "Tinh tế, có gu thẩm mỹ, quý phái, sắc bén. Khuyết: kiêu ngạo, nhạy cảm với phê bình."},
+            "personality": "Tinh tế, có gu thẩm mỹ, chuẩn mực và sắc bén. Cần cân bằng: đón nhận góp ý bình tĩnh, bớt cầu toàn quá tay."},
     "Nhâm": {"label": "Nhâm Thuỷ (江河)", "image": "Sông lớn",
-             "personality": "Linh hoạt, trí tuệ, thích nghi nhanh, mở rộng. Khuyết: dễ phân tâm, khó tập trung."},
+             "personality": "Linh hoạt, trí tuệ, thích nghi nhanh và tầm nhìn rộng. Cần cân bằng: gom ưu tiên để tránh phân tán."},
     "Quý": {"label": "Quý Thuỷ (雨露)", "image": "Mưa móc",
-            "personality": "Khôn ngoan, kín đáo, tinh thông học vấn. Khuyết: lưỡng lự, dễ buồn."},
+            "personality": "Tinh ý, kín đáo, chịu khó tìm hiểu sâu. Cần cân bằng: bớt do dự và chia sẻ góc nhìn kịp lúc."},
 }
 
 # Hành thiên hướng sự nghiệp
@@ -49,7 +49,7 @@ CAREER_BY_HANH = {
     "Mộc": ["Giáo dục", "Xuất bản", "Gỗ + nội thất", "Nông nghiệp", "Thuốc + y tế", "Văn hoá", "Thời trang"],
     "Hoả": ["Truyền thông", "Điện tử + công nghệ", "Năng lượng", "Quảng cáo", "Nghệ thuật biểu diễn", "Nấu nướng"],
     "Thổ": ["Bất động sản", "Xây dựng", "Nông sản", "Bảo hiểm", "Hành chính công", "Khoáng sản"],
-    "Kim": ["Tài chính ngân hàng", "Cơ khí", "Vũ khí + quân sự", "Trang sức", "Hải quan + chính quy", "Vận tải"],
+    "Kim": ["Tài chính ngân hàng", "Cơ khí chính xác", "Quản lý chất lượng", "Trang sức", "Hải quan + chính quy", "Vận tải"],
     "Thuỷ": ["Logistics + vận chuyển", "Du lịch", "Đồ uống", "Thủy sản", "Truyền thông số", "Ngoại giao"],
 }
 
@@ -83,11 +83,11 @@ _TEN_HANH = {"kim": "Kim", "mộc": "Mộc", "thủy": "Thuỷ", "thuỷ": "Thu�
 
 # Năm quan hệ giữa một hành với hành của ngày sinh, theo bảng thập thần của engine.bat_tu.
 VAI = {
-    "self": "cùng hành với bạn: anh em, bạn bè, sức của chính mình",
-    "output": "hành bạn sinh ra: tài năng, lời nói, con cái, người dưới",
-    "wealth": "hành bạn chế được: tiền bạc và những việc phải lo liệu",
+    "self": "cùng hành với bạn: bạn bè, đồng đội, sức của chính mình",
+    "output": "hành bạn sinh ra: tài năng, lời nói, sản phẩm và cộng sự đồng hành",
+    "wealth": "hành bạn chế được: nguồn lực và những việc phải lo liệu",
     "pressure": "hành chế bạn: chức trách, kỷ luật, áp lực",
-    "seal": "hành sinh ra bạn: học hành, giấy tờ, người che chở",
+    "seal": "hành sinh ra bạn: học hành, giấy tờ, nguồn nâng đỡ",
 }
 _MANH_YEU = {"strong": "đang mạnh", "weak": "đang yếu"}
 
