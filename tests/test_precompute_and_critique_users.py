@@ -504,3 +504,68 @@ def test_audit_round2_adr0042_school_details_birth_place_and_pii_boundaries():
     })
     age_err = [e["detail"] for e in l1_age["errors"] if e["code"] == "L1_TUOI_MU"][0]
     assert "99" not in age_err and "39" not in age_err
+
+
+def test_vong4_plain_tiers_attached_rendered_and_audited():
+    from scripts.precompute_and_critique_registered_users import (
+        ALGO_VERSION,
+        _audit_plain_tier_records,
+        _compute_profile_bundle,
+        _render_markdown,
+    )
+
+    assert "0052_0054" in ALGO_VERSION
+    bundle = _compute_profile_bundle(
+        {
+            "user_id": 1,
+            "person_key": "v4_demo",
+            "gender": "nam",
+            "birth_datetime_local": "1990-05-15T10:30:00",
+            "timezone": "Asia/Ho_Chi_Minh",
+        },
+        case_id="case_v4",
+        as_of="2027-01-01T09:00:00",
+        zi_convention="auto",
+    )
+    payload = bundle["payload"]
+    assert payload.get("plain_overview", {}).get("headline_vi")
+    assert payload.get("plain_overview", {}).get("imagery_vi")
+    assert payload.get("plain_depth", {}).get("inner_mirror_vi")
+    assert payload.get("plain_depth", {}).get("action_window_vi")
+
+    clean_audit = _audit_plain_tier_records([bundle])
+    assert clean_audit["all_plain_clean"] is True
+    assert clean_audit["plain_ready_count"] == 1
+    assert clean_audit["imagery_ready_count"] == 1
+    assert clean_audit["depth_ready_count"] == 1
+    assert clean_audit["leak_count"] == 0
+
+    md = _render_markdown(payload, {"critique_verdict": "4L_PASS"})
+    assert "## Tầng 1 · Đọc nhanh đời thường" in md
+    assert "Hình ảnh dễ liên tưởng:" in md
+    assert "## Chiều sâu bổ trợ" in md
+
+    bad_audit = _audit_plain_tier_records([{
+        "case_id": "case_bad",
+        "payload": {
+            "plain_overview": {
+                "headline_vi": "Lỗi ma\u0301y chu\u0309 nội bộ ADR-0042",
+                "tension_vi": "Chiếm 50,3% độ lệch",
+                "action_now_vi": "Giữ nhịp.",
+            },
+            "plain_depth": {},
+            "domains": {
+                "su_nghiep": {"plain_summary_vi": "Bị lộ máy chủ ở 12,5%"},
+            },
+        },
+    }])
+    assert bad_audit["all_plain_clean"] is False
+    assert bad_audit["bad_case_ids"] == ["case_bad"]
+    reasons = {i["reason"] for i in bad_audit["issues"]}
+    fields = {i["field"] for i in bad_audit["issues"]}
+    assert {"server_term", "adr_ref", "decimal_percent", "missing_required_fields"}.issubset(reasons)
+    assert "plain_overview.imagery_vi" in fields
+    assert "plain_depth" in fields
+    assert "domains.su_nghiep.plain_summary_vi" in fields
+    assert "50,3%" not in json.dumps(bad_audit, ensure_ascii=False)
+    assert "12,5%" not in json.dumps(bad_audit, ensure_ascii=False)
