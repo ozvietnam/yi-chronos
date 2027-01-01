@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-le-ky-le-van-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Lễ Ký · Lễ Vận (zh.wikisource.org revid=13034173) về giảng tín tu mục, bảy cảm xúc tự nhiên, nhân tàng kỳ tâm bất kiến kỳ sắc, phẩm giá con người, rèn luyện như men ủ chín và mở lòng thiện ý.",
+  "monographs": [
+    {
+      "slug": "lv-01-chu-tin-va-hoa-thuan-chung",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Khi đường lớn vận hành, người ta trọng lòng tin và gìn giữ sự hòa thuận cho nhau",
+      "title_zh": "禮運 · 大道之行講信脩睦",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=禮記/禮運&oldid=13034173",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "大道之行也，天下爲公，選賢與能，講信脩睦。",
+      "summary_vi": "Tầm nhìn mở đầu thiên Lễ Vận đặt nền cho mọi tương tác người–người: chữ tín và sự hòa nhã tạo ra bầu không khí an tâm, khiến mọi ánh mắt khi gặp nhau bớt đề phòng và giọng nói tự khắc mềm rõ hơn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Lễ Ký · Lễ Vận, zh.wikisource.org). Chỉ dùng để tự quán sát lòng tin hòa thuận, 7 cảm xúc tự nhiên, giới hạn của việc đoán lòng qua sắc mặt, nếp rèn luyện từng ngày và sự mở lòng chân thành — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Mọi cộng đồng bền vững đều cần lắng nghe công bằng và tôn trọng ranh giới cá nhân.",
+      "author_context": {
+        "era_vi": "Tiền Hán – Hán (~thế kỷ II–I TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Lễ Ký · Lễ Vận (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Giữ chữ tín và hòa thuận chung; hiểu 7 cảm xúc tự nhiên của con người; không thể nhìn một nét mặt mà đo hết lòng người; rèn nếp sống bền như men ủ chín.",
+        "polemical_target_vi": "Thói võ đoán nội tâm người khác chỉ từ sắc mặt thoáng qua và lối tách rời việc tu dưỡng hằng ngày khỏi cách đối đãi trong cộng đồng."
+      }
+    },
+    {
+      "slug": "lv-02-bay-cam-xuc-tu-nhien-cua-con-nguoi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Vui, giận, buồn, sợ, yêu, ghét, muốn — bảy cảm xúc ấy chẳng cần học ai cũng có sẵn",
+      "title_zh": "禮運 · 喜怒哀懼愛惡欲",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=禮記/禮運&oldid=13034173",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "何謂人情？喜、怒、哀、懼、愛、惡、欲，七者弗學而能。",
+      "summary_vi": "Nền tảng quan sát tự nhiên đi cùng tâm lý học hiện đại: cả bảy cảm xúc cơ bản đều là phản ứng sống bình thường thoáng hiện lên cơ mặt và nhịp hơi. Hiểu điều này giúp ta không tự trách khi nét mặt lộ lúc mệt hay lo.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Lễ Ký · Lễ Vận, zh.wikisource.org). Chỉ dùng để tự quán sát lòng tin hòa thuận, 7 cảm xúc tự nhiên, giới hạn của việc đoán lòng qua sắc mặt, nếp rèn luyện từng ngày và sự mở lòng chân thành — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Cảm xúc thoáng qua cần được nhận diện và điều tiết nhẹ nhàng chứ không đè nén.",
+      "author_context": {
+        "era_vi": "Tiền Hán – Hán (~thế kỷ II–I TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Lễ Ký · Lễ Vận (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Giữ chữ tín và hòa thuận chung; hiểu 7 cảm xúc tự nhiên của con người; không thể nhìn một nét mặt mà đo hết lòng người; rèn nếp sống bền như men ủ chín.",
+        "polemical_target_vi": "Thói võ đoán nội tâm người khác chỉ từ sắc mặt thoáng qua và lối tách rời việc tu dưỡng hằng ngày khỏi cách đối đãi trong cộng đồng."
+      }
+    },
+    {
+      "slug": "lv-03-khong-the-nhin-sac-mat-do-het-long-nguoi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Con người giấu tấm lòng sâu kín khó lường — điều tốt xấu ở trong lòng chứ chẳng lộ hết lên sắc mặt",
+      "title_zh": "禮運 · 人藏其心不可測度",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=禮記/禮運&oldid=13034173",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "人藏其心，不可測度也。美惡皆在其心，不見其色也",
+      "summary_vi": "Câu nói khóa chặt mọi lạm dụng xem tướng phán người trong cổ học: nội tâm vốn không hiển thị trọn vẹn lên da mặt. Đừng bao giờ cầm một khung hình tĩnh để kết luận lòng tốt hay động cơ thật của ai đó.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Lễ Ký · Lễ Vận, zh.wikisource.org). Chỉ dùng để tự quán sát lòng tin hòa thuận, 7 cảm xúc tự nhiên, giới hạn của việc đoán lòng qua sắc mặt, nếp rèn luyện từng ngày và sự mở lòng chân thành — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Luôn kết hợp lắng nghe dài hạn qua hành vi lặp lại trước khi đưa ra đánh giá.",
+      "author_context": {
+        "era_vi": "Tiền Hán – Hán (~thế kỷ II–I TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Lễ Ký · Lễ Vận (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Giữ chữ tín và hòa thuận chung; hiểu 7 cảm xúc tự nhiên của con người; không thể nhìn một nét mặt mà đo hết lòng người; rèn nếp sống bền như men ủ chín.",
+        "polemical_target_vi": "Thói võ đoán nội tâm người khác chỉ từ sắc mặt thoáng qua và lối tách rời việc tu dưỡng hằng ngày khỏi cách đối đãi trong cộng đồng."
+      }
+    },
+    {
+      "slug": "lv-04-giu-gin-pham-gia-tu-nhien-cua-con-nguoi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Con người mang nét tinh túy hài hòa của đất trời — không ai đáng bị coi nhẹ qua vẻ ngoài",
+      "title_zh": "禮運 · 人者其天地之德",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=禮記/禮運&oldid=13034173",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "故人者，其天地之德，陰陽之交，鬼神之會，五行之秀氣也。",
+      "summary_vi": "Lời khẳng định trang trọng về phẩm giá tự nhiên của mỗi cá nhân: đọc khái niệm cổ âm dương / ngũ hành như ẩn dụ cân bằng giữa nghỉ ngơi và hoạt động — mỗi người sinh ra đều mang sẵn vẻ đẹp nguyên vẹn đáng tôn trọng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Lễ Ký · Lễ Vận, zh.wikisource.org). Chỉ dùng để tự quán sát lòng tin hòa thuận, 7 cảm xúc tự nhiên, giới hạn của việc đoán lòng qua sắc mặt, nếp rèn luyện từng ngày và sự mở lòng chân thành — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Đọc biểu tượng triết học cổ trong tinh thần nhân văn và khoa học hiện đại.",
+      "author_context": {
+        "era_vi": "Tiền Hán – Hán (~thế kỷ II–I TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Lễ Ký · Lễ Vận (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Giữ chữ tín và hòa thuận chung; hiểu 7 cảm xúc tự nhiên của con người; không thể nhìn một nét mặt mà đo hết lòng người; rèn nếp sống bền như men ủ chín.",
+        "polemical_target_vi": "Thói võ đoán nội tâm người khác chỉ từ sắc mặt thoáng qua và lối tách rời việc tu dưỡng hằng ngày khỏi cách đối đãi trong cộng đồng."
+      }
+    },
+    {
+      "slug": "lv-05-ren-nep-song-nhu-men-u-chin",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Nếp tu dưỡng với con người cũng giống như men lành trong rượu — ủ dần mới thành chất sâu",
+      "title_zh": "禮運 · 禮之於人猶酒之有糵",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=禮記/禮運&oldid=13034173",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "故禮之於人也，猶酒之有糵也，君子以厚，小人以薄。",
+      "summary_vi": "Mối nối cực đẹp gặp thẳng thói quen rèn luyện ngôn từ hằng ngày của George Herbert Palmer (1897) (#124): sự điềm tĩnh trong dáng đi và rõ ràng trong giọng nói không bật sáng sau một đêm, mà ngấm dần nhờ nếp rèn mỗi ngày.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Lễ Ký · Lễ Vận, zh.wikisource.org). Chỉ dùng để tự quán sát lòng tin hòa thuận, 7 cảm xúc tự nhiên, giới hạn của việc đoán lòng qua sắc mặt, nếp rèn luyện từng ngày và sự mở lòng chân thành — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Kiên nhẫn bồi đắp từng việc nhỏ mỗi tuần bền hơn mọi nỗ lực gượng ép ngắn hạn.",
+      "author_context": {
+        "era_vi": "Tiền Hán – Hán (~thế kỷ II–I TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Lễ Ký · Lễ Vận (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Giữ chữ tín và hòa thuận chung; hiểu 7 cảm xúc tự nhiên của con người; không thể nhìn một nét mặt mà đo hết lòng người; rèn nếp sống bền như men ủ chín.",
+        "polemical_target_vi": "Thói võ đoán nội tâm người khác chỉ từ sắc mặt thoáng qua và lối tách rời việc tu dưỡng hằng ngày khỏi cách đối đãi trong cộng đồng."
+      }
+    },
+    {
+      "slug": "lv-06-mo-long-chan-thanh-khong-giau-thien-y",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Khi con người không giấu đi thiện ý chân thành, đời sống chung tự nhiên nhẹ nhõm",
+      "title_zh": "禮運 · 人不愛其情",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=禮記/禮運&oldid=13034173",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "天不愛其道，地不愛其寶，人不愛其情。",
+      "summary_vi": "Khép cặp thứ 62 bằng hình ảnh rộng mở: chữ ái ở đây nghĩa cổ là giữ khư khư, tiếc chẳng sẻ chia — khi biết mở lòng chân thành, nói lời rõ nghĩa và đón nhận nhau nhẹ nhàng, thần thái tự khắc tỏa ấm.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Lễ Ký · Lễ Vận, zh.wikisource.org). Chỉ dùng để tự quán sát lòng tin hòa thuận, 7 cảm xúc tự nhiên, giới hạn của việc đoán lòng qua sắc mặt, nếp rèn luyện từng ngày và sự mở lòng chân thành — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu kinh điển phục vụ nghiên cứu văn hóa và tự phản tư; không thay chẩn đoán y khoa.",
+      "author_context": {
+        "era_vi": "Tiền Hán – Hán (~thế kỷ II–I TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Lễ Ký · Lễ Vận (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Giữ chữ tín và hòa thuận chung; hiểu 7 cảm xúc tự nhiên của con người; không thể nhìn một nét mặt mà đo hết lòng người; rèn nếp sống bền như men ủ chín.",
+        "polemical_target_vi": "Thói võ đoán nội tâm người khác chỉ từ sắc mặt thoáng qua và lối tách rời việc tu dưỡng hằng ngày khỏi cách đối đãi trong cộng đồng."
+      }
+    }
+  ]
+}

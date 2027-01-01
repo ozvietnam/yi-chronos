@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-palmer-1897-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Self-Cultivation in English (New York & Boston: Thomas Y. Crowell & Co., © 1897) về chăm chút lời nói hằng ngày, kiên nhẫn tích lũy, thói quen định nghĩa rõ và nhớ tới người nghe.",
+  "monographs": [
+    {
+      "slug": "pl-01-cham-chut-loi-noi-hang-ngay",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Lời khuyên đầu tiên giản dị nhất: hãy chăm chút thật kỹ cách mình nói chuyện hằng ngày",
+      "title_zh": "Self-Cultivation in English · First Precept (1897)",
+      "primary_source_url": "https://archive.org/details/cu31924026633705",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Look well to your speech.",
+      "summary_vi": "Một trụ cột thực tế của kênh Thanh âm: thần thái phát ra qua tiếng nói không đợi đến buổi phát biểu lớn mới rèn được — nó hình thành từ từng câu hỏi thăm, từng câu trả lời rõ chữ lúc ăn cơm hay họp ngắn mỗi sáng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu giáo dục ngôn từ và tự rèn luyện công cộng (George Herbert Palmer, New York & Boston: Thomas Y. Crowell & Co., © 1897, Internet Archive). Chỉ dùng để đối chiếu quan điểm kinh điển về thói quen nói rõ ràng mỗi ngày, kiên nhẫn tích lũy, định nghĩa chính xác và nghĩ tới người nghe — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Không cần gượng ép giọng nói cứng nhắc; hãy giữ nhịp thở tự nhiên và rõ ý.",
+      "author_context": {
+        "era_vi": "Cuối thế kỷ XIX — bản quyền 1897, New York & Boston: Thomas Y. Crowell & Co. (Cornell Univ. scan, Internet Archive)",
+        "authors_vi": "George Herbert Palmer (Self-Cultivation in English · © 1897)",
+        "foundational_axioms_vi": "Chăm chút cách nói hằng ngày vì ta nói nhiều gấp trăm lần viết; sự chính xác chống lại thói lười diễn đạt; kiên nhẫn gom thêm từ mới mỗi tuần; mỗi lời nói luôn chạm tới cả người nghe.",
+        "polemical_target_vi": "Ảo tưởng cho rằng tài ăn nói chỉ là năng khiếu bẩm sinh, lối nói vội vàng cẩu thả và thói phát biểu mà quên mất tâm thế của người ngồi đối diện."
+      }
+    },
+    {
+      "slug": "pl-02-ta-noi-gap-tram-lan-ta-viet",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Ta cất tiếng nói gấp trăm lần mỗi lần đặt bút viết ra câu chữ",
+      "title_zh": "Self-Cultivation in English · Daily Practice (1897)",
+      "primary_source_url": "https://archive.org/details/cu31924026633705",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "We speak a hundred times for every once we write.",
+      "summary_vi": "Phép tính ngắn gọn lý giải vì sao chữ tín và hòa khí trong Lễ Ký · Lễ Vận (#123) bắt đầu từ cửa miệng mỗi ngày: gần như toàn bộ ấn tượng ấm hay lạnh mà ta gửi cho người quanh mình đều đi qua âm giọng nhiều hơn qua giấy tờ.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu giáo dục ngôn từ và tự rèn luyện công cộng (George Herbert Palmer, New York & Boston: Thomas Y. Crowell & Co., © 1897, Internet Archive). Chỉ dùng để đối chiếu quan điểm kinh điển về thói quen nói rõ ràng mỗi ngày, kiên nhẫn tích lũy, định nghĩa chính xác và nghĩ tới người nghe — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Dành một giây im lặng trước khi đáp khi đang mệt giúp giảm hẳn lời nóng vội.",
+      "author_context": {
+        "era_vi": "Cuối thế kỷ XIX — bản quyền 1897, New York & Boston: Thomas Y. Crowell & Co. (Cornell Univ. scan, Internet Archive)",
+        "authors_vi": "George Herbert Palmer (Self-Cultivation in English · © 1897)",
+        "foundational_axioms_vi": "Chăm chút cách nói hằng ngày vì ta nói nhiều gấp trăm lần viết; sự chính xác chống lại thói lười diễn đạt; kiên nhẫn gom thêm từ mới mỗi tuần; mỗi lời nói luôn chạm tới cả người nghe.",
+        "polemical_target_vi": "Ảo tưởng cho rằng tài ăn nói chỉ là năng khiếu bẩm sinh, lối nói vội vàng cẩu thả và thói phát biểu mà quên mất tâm thế của người ngồi đối diện."
+      }
+    },
+    {
+      "slug": "pl-03-kien-nhan-va-sap-xep-loi-gon-gang",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Vẻ đẹp của lời nói gọn gàng đi cùng khát khao học hỏi và sự kiên nhẫn khi gặp vấp váp",
+      "title_zh": "Self-Cultivation in English · Simple Agencies (1897)",
+      "primary_source_url": "https://archive.org/details/cu31924026633705",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "A recognition of the beauty of well-ordered words, a strong desire, patience under discouragements",
+      "summary_vi": "Đối xứng trực tiếp với ẩn dụ men ủ chín dần của Lễ Ký · Lễ Vận (#123): không ai nói năng lưu loát ngay từ đầu. Kiên nhẫn trước những lần nói vấp giúp giọng mình giữ được độ tự tin ấm áp thay vì căng cứng sợ sai.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu giáo dục ngôn từ và tự rèn luyện công cộng (George Herbert Palmer, New York & Boston: Thomas Y. Crowell & Co., © 1897, Internet Archive). Chỉ dùng để đối chiếu quan điểm kinh điển về thói quen nói rõ ràng mỗi ngày, kiên nhẫn tích lũy, định nghĩa chính xác và nghĩ tới người nghe — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tập trung vào ý rõ ràng hơn là phô trương câu chữ hoa mỹ.",
+      "author_context": {
+        "era_vi": "Cuối thế kỷ XIX — bản quyền 1897, New York & Boston: Thomas Y. Crowell & Co. (Cornell Univ. scan, Internet Archive)",
+        "authors_vi": "George Herbert Palmer (Self-Cultivation in English · © 1897)",
+        "foundational_axioms_vi": "Chăm chút cách nói hằng ngày vì ta nói nhiều gấp trăm lần viết; sự chính xác chống lại thói lười diễn đạt; kiên nhẫn gom thêm từ mới mỗi tuần; mỗi lời nói luôn chạm tới cả người nghe.",
+        "polemical_target_vi": "Ảo tưởng cho rằng tài ăn nói chỉ là năng khiếu bẩm sinh, lối nói vội vàng cẩu thả và thói phát biểu mà quên mất tâm thế của người ngồi đối diện."
+      }
+    },
+    {
+      "slug": "pl-04-thoi-quen-dinh-nghia-chong-su-mo-ho",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Sự sai lệch không thể đứng vững trước thói quen gọi đúng tên điều mình muốn nói",
+      "title_zh": "Self-Cultivation in English · Habit of Definition (1897)",
+      "primary_source_url": "https://archive.org/details/cu31924026633705",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Inaccuracy will not stand up against the habit of definition.",
+      "summary_vi": "Bài thuốc giải tỏa hiểu lầm trong cả tự soi lẫn đối thoại: nhiều lúc nét mặt căng hay giọng gắt chỉ vì ta đang nói mơ hồ. Gọi đúng cảm xúc ('hôm nay mình hơi thiếu ngủ') thay vì gắn nhãn chung ('tính mình tệ') làm nhẹ hẳn không khí.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu giáo dục ngôn từ và tự rèn luyện công cộng (George Herbert Palmer, New York & Boston: Thomas Y. Crowell & Co., © 1897, Internet Archive). Chỉ dùng để đối chiếu quan điểm kinh điển về thói quen nói rõ ràng mỗi ngày, kiên nhẫn tích lũy, định nghĩa chính xác và nghĩ tới người nghe — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Rõ nghĩa vẫn đi cùng sự dịu dàng, không dùng lời sắc lạnh để làm tổn thương ai.",
+      "author_context": {
+        "era_vi": "Cuối thế kỷ XIX — bản quyền 1897, New York & Boston: Thomas Y. Crowell & Co. (Cornell Univ. scan, Internet Archive)",
+        "authors_vi": "George Herbert Palmer (Self-Cultivation in English · © 1897)",
+        "foundational_axioms_vi": "Chăm chút cách nói hằng ngày vì ta nói nhiều gấp trăm lần viết; sự chính xác chống lại thói lười diễn đạt; kiên nhẫn gom thêm từ mới mỗi tuần; mỗi lời nói luôn chạm tới cả người nghe.",
+        "polemical_target_vi": "Ảo tưởng cho rằng tài ăn nói chỉ là năng khiếu bẩm sinh, lối nói vội vàng cẩu thả và thói phát biểu mà quên mất tâm thế của người ngồi đối diện."
+      }
+    },
+    {
+      "slug": "pl-05-moi-tuan-hoc-them-hai-tu-moi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Hãy tập dùng thêm hai từ mới mỗi tuần — thế giới phong phú dần hiện rõ trong giọng nói và tâm trí",
+      "title_zh": "Self-Cultivation in English · Growing Vocabulary (1897)",
+      "primary_source_url": "https://archive.org/details/cu31924026633705",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "resolve to adopt two new words each week.",
+      "summary_vi": "Một bài tập cực kỳ nhẹ mà hiệu quả cho năm 2027: mở rộng vốn từ giúp ta diễn đạt chính xác cả bảy cảm xúc tự nhiên (Lễ Vận, #123) thay vì chỉ nói 'ổn' hoặc 'bực', từ đó giảm hẳn sự bí bách dồn nén trên nét mặt.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu giáo dục ngôn từ và tự rèn luyện công cộng (George Herbert Palmer, New York & Boston: Thomas Y. Crowell & Co., © 1897, Internet Archive). Chỉ dùng để đối chiếu quan điểm kinh điển về thói quen nói rõ ràng mỗi ngày, kiên nhẫn tích lũy, định nghĩa chính xác và nghĩ tới người nghe — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Chọn từ giản dị dùng đúng ngữ cảnh đời sống thay vì từ khó gây xa cách.",
+      "author_context": {
+        "era_vi": "Cuối thế kỷ XIX — bản quyền 1897, New York & Boston: Thomas Y. Crowell & Co. (Cornell Univ. scan, Internet Archive)",
+        "authors_vi": "George Herbert Palmer (Self-Cultivation in English · © 1897)",
+        "foundational_axioms_vi": "Chăm chút cách nói hằng ngày vì ta nói nhiều gấp trăm lần viết; sự chính xác chống lại thói lười diễn đạt; kiên nhẫn gom thêm từ mới mỗi tuần; mỗi lời nói luôn chạm tới cả người nghe.",
+        "polemical_target_vi": "Ảo tưởng cho rằng tài ăn nói chỉ là năng khiếu bẩm sinh, lối nói vội vàng cẩu thả và thói phát biểu mà quên mất tâm thế của người ngồi đối diện."
+      }
+    },
+    {
+      "slug": "pl-06-moi-loi-noi-deu-thuoc-ve-hai-nguoi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Lời khuyên thứ ba luôn đáng nhớ: mỗi câu nói ra đều thực sự liên quan tới hai con người",
+      "title_zh": "Self-Cultivation in English · Third Precept (1897)",
+      "primary_source_url": "https://archive.org/details/cu31924026633705",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "every utterance really concerns two",
+      "summary_vi": "Khép cặp thứ 62 nối liền bất ái kỳ tình (mở lòng sẻ chia) của Lễ Ký · Lễ Vận (#123): giao tiếp chưa bao giờ là màn độc thoại khoe giọng. Khi biết nghĩ tới người đang lắng nghe, âm giọng tự động dịu xuống, ấm lên và truyền đi sự tôn trọng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu giáo dục ngôn từ và tự rèn luyện công cộng (George Herbert Palmer, New York & Boston: Thomas Y. Crowell & Co., © 1897, Internet Archive). Chỉ dùng để đối chiếu quan điểm kinh điển về thói quen nói rõ ràng mỗi ngày, kiên nhẫn tích lũy, định nghĩa chính xác và nghĩ tới người nghe — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu giáo dục phục vụ nghiên cứu văn hóa và tự phản tư; không thay chẩn đoán y khoa.",
+      "author_context": {
+        "era_vi": "Cuối thế kỷ XIX — bản quyền 1897, New York & Boston: Thomas Y. Crowell & Co. (Cornell Univ. scan, Internet Archive)",
+        "authors_vi": "George Herbert Palmer (Self-Cultivation in English · © 1897)",
+        "foundational_axioms_vi": "Chăm chút cách nói hằng ngày vì ta nói nhiều gấp trăm lần viết; sự chính xác chống lại thói lười diễn đạt; kiên nhẫn gom thêm từ mới mỗi tuần; mỗi lời nói luôn chạm tới cả người nghe.",
+        "polemical_target_vi": "Ảo tưởng cho rằng tài ăn nói chỉ là năng khiếu bẩm sinh, lối nói vội vàng cẩu thả và thói phát biểu mà quên mất tâm thế của người ngồi đối diện."
+      }
+    }
+  ]
+}

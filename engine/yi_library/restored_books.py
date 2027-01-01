@@ -340,6 +340,8 @@ BOOK_TITLES = {
     "nhan-tuong-boethius-1897-pd": "Boethius · An Ủi Của Triết Học (1897 · London)",
     "nhan-tuong-manh-tu-dang-van-cong-thuong-pd": "Mạnh Tử · Đằng Văn Công Thượng — Đa Dạng & Chân Thực (Wikisource)",
     "nhan-tuong-wagner-1901-pd": "Charles Wagner · Đời Sống Giản Dị (1901 · New York)",
+    "nhan-tuong-le-ky-le-van-pd": "Lễ Ký · Lễ Vận — Thất Tình & Tu Dưỡng (Wikisource)",
+    "nhan-tuong-palmer-1897-pd": "George H. Palmer · Tự Rèn Ngôn Từ (1897 · New York & Boston)",
     # Tổng tập thực chứng tự chủ (PUBLIC-DOMAIN, 100% nghiên cứu YI-Chronos — 6/6 PDF)
     "bat-tu-thuc-chung-tong-hop": "Bát Tự Thực Chứng — Tổng Tập 40 Chuyên Khảo (v15.0)",
     "trach-nhat-xong-dat-tet-2027": "Trạch Nhật, Xuất Hành & Xông Đất Tết Đinh Mùi 2027 (Thực Chứng)",
@@ -529,6 +531,8 @@ BOOK_CATEGORIES = {
     "nhan-tuong-boethius-1897-pd": "Nhân Tướng Học",
     "nhan-tuong-manh-tu-dang-van-cong-thuong-pd": "Nhân Tướng Học",
     "nhan-tuong-wagner-1901-pd": "Nhân Tướng Học",
+    "nhan-tuong-le-ky-le-van-pd": "Nhân Tướng Học",
+    "nhan-tuong-palmer-1897-pd": "Nhân Tướng Học",
     "bat-tu-thuc-chung-tong-hop": "Tứ Trụ — Bát Tự",
     "trach-nhat-xong-dat-tet-2027": "Lịch — Phong Thuỷ",
 }

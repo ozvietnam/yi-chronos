@@ -1,4 +1,4 @@
-// Danh mục tường minh 122 ấn phẩm PDF cổ điển công cộng (61 Á Đông · 61 Phương Tây · trọn 20/20 Luận Ngữ).
+// Danh mục tường minh 124 ấn phẩm PDF cổ điển công cộng (62 Á Đông · 62 Phương Tây · trọn 20/20 Luận Ngữ).
 export const PDF_CATALOG = [
   {
     "id": "nhan-tuong-linh-khu-ngu-sac-pd",
@@ -731,5 +731,17 @@ export const PDF_CATALOG = [
     "tradition": "tay",
     "title": "Charles Wagner · Giản Dị (1901)",
     "sub": "8 tr A5 · Bớt rối rắm thừa, chân thành lời nói & vẻ đẹp thật"
+  },
+  {
+    "id": "nhan-tuong-le-ky-le-van-pd",
+    "tradition": "dong",
+    "title": "Lễ Ký · Lễ Vận",
+    "sub": "8 tr A5 · 7 cảm xúc tự nhiên, giới hạn sắc mặt & men ủ tu dưỡng"
+  },
+  {
+    "id": "nhan-tuong-palmer-1897-pd",
+    "tradition": "tay",
+    "title": "George H. Palmer · Ngôn Từ (1897)",
+    "sub": "8 tr A5 · Chăm lời nói mỗi ngày, gọi đúng tên & nhớ người nghe"
   }
 ];

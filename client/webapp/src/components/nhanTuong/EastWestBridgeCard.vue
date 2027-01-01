@@ -678,6 +678,17 @@ const BRIDGES = [
     westView: "Bớt phức tạp thừa, giữ lời nói chân thành và sống đúng nhịp tự nhiên giúp ánh nhìn nhẹ nhõm, đáng tin.",
     action: "Hôm nay bỏ bớt một áp lực hình thức không cần thiết để giữ trọn sự nghỉ ngơi và nét chân thành.",
   },
+  {
+    id: "le-van-palmer",
+    short: "Thất tình & Ngôn từ",
+    eastSource: "Lễ Ký · Lễ Vận",
+    eastQuote: "“Vui, giận, buồn, sợ, yêu, ghét, muốn — bảy cảm xúc chẳng cần học ai cũng có; điều tốt xấu ở trong lòng chứ chẳng lộ hết lên sắc mặt.”",
+    eastView: "Rèn nếp sống bền như men ủ chín; không võ đoán lòng người từ một ánh nhìn thoáng qua.",
+    westSource: "George H. Palmer (1897)",
+    westQuote: "“Ta nói gấp trăm lần ta viết; mỗi câu nói ra đều thực sự liên quan tới hai con người — người nói và người nghe.”",
+    westView: "Chăm chút lời nói hằng ngày, gọi đúng tên cảm xúc và kiên nhẫn gom thêm vốn từ giúp giao tiếp sáng ấm.",
+    action: "Hôm nay gọi đúng tên một cảm xúc tạm thời thay vì nói chung chung, rồi để một giây lắng trước khi đáp.",
+  },
 ];
 
 const selectedId = ref("fold");
