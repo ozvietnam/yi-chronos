@@ -12,7 +12,7 @@
   "dinh_ly": [
     {
       "id": "khoi_viet_ky",
-      "ten": "Nâng đỡ và điểm nghẽn đi cùng nhau (Khôi–Việt & Kỵ)",
+      "ten": "Nâng đỡ và điểm nghẽn đi cùng nhau",
       "tom_tat_doi_thuong": "Chỗ bạn dễ gặp người mở cửa giúp mình thường cũng đi sát với chỗ bạn nhạy cảm và dễ tự vướng lòng nhất.",
       "bao_toan": "Cơ hội nâng đỡ không đến miễn phí; mỗi cửa mở ra đều kéo theo một phần trách nhiệm hoặc áp lực tinh thần tương xứng để giữ cân bằng.",
       "pho_thanh_troc": "Khi tâm sáng và rõ mục tiêu (thanh), lời góp ý hay sự giúp đỡ biến thành bệ phóng. Khi tâm gấp gáp và sợ mất thể diện (trọc), chính lời góp ý đó lại bị nghe thành sự soi mói.",
@@ -25,7 +25,7 @@
     },
     {
       "id": "loc_kinh_da",
-      "ten": "Đà thuận luôn đi kèm ma sát trước và sau (Lộc–Kình–Đà)",
+      "ten": "Đà thuận luôn đi kèm ma sát trước và sau",
       "tom_tat_doi_thuong": "Lúc có nguồn lực hay cơ hội dễ dàng, bên cạnh đó luôn có một bên thúc đẩy nóng vội và một bên trì kéo dây dưa.",
       "bao_toan": "Nơi nào có sức hút lợi ích thì nơi đó đồng thời sinh ra cạnh tranh thẳng mặt (đẩy nhanh) và cản trở âm ỉ (kéo chậm) — tổng lực đòi hỏi người giữ tay lái tỉnh táo.",
       "pho_thanh_troc": "Dùng sự quyết đoán để chốt việc cần làm và sự chậm rãi để soát kỹ rủi ro (thanh). Để nóng nảy lấn át gây va chạm hoặc chần chừ lấn át làm lỡ nhịp (trọc).",
@@ -51,7 +51,7 @@
     },
     {
       "id": "tuan_triet",
-      "ten": "Khoảng chững để đổi hướng và lọc lại (Tuần–Triệt)",
+      "ten": "Khoảng chững để đổi hướng và lọc lại",
       "tom_tat_doi_thuong": "Những chỗ bị chững lại, phải làm lại từ đầu thường không phải ngõ cụt mà là khoảng dừng để bớt đi quá đà.",
       "bao_toan": "Khi một dòng năng lượng bị chặn hoặc chậm lại, phần cường độ thừa được giảm xuống — mặt hanh thông chững lại nhưng mặt va đập gay gắt cũng dịu đi tương ứng.",
       "pho_thanh_troc": "Dùng lúc chậm để rà lại nền móng, sửa cách làm và bỏ bớt mục tiêu ảo (thanh). Cố húc mạnh khi đường chưa thông làm cạn sức và sinh cay cú (trọc).",
@@ -64,7 +64,7 @@
     },
     {
       "id": "tu_phu_sat_pha",
-      "ten": "Trục giữ nền luôn đối mặt trục phá lối cũ (Tử–Phủ ⟷ Sát–Phá)",
+      "ten": "Trục giữ nền luôn đối mặt trục phá lối cũ",
       "tom_tat_doi_thuong": "Ai thiên về giữ ổn định, bài bản luôn phải làm việc với sự đổi mới mạnh từ bên ngoài; người thích bứt phá cũng cần điểm neo vững để khỏi tán sức.",
       "bao_toan": "Giữ gìn và đổi mới là hai cực không tách rời: vòng bảo toàn (đứng đầu, cất giữ, giữ lời) luôn đối xứng với vòng xoay chuyển (mở đường, đổi cũ, trải nghiệm mới).",
       "pho_thanh_troc": "Đổi mới có nền móng giữ vững (thanh). Giữ cứng tới mức ì ạch hoặc phá bỏ vội vã khi chưa có chỗ tựa thay thế (trọc).",
@@ -77,7 +77,7 @@
     },
     {
       "id": "thuy_hoa_ky_te",
-      "ten": "Nhiệt huyết và tỉnh táo cần đặt đúng vị trí (Thủy–Hỏa Ký Tế)",
+      "ten": "Nhiệt huyết và tỉnh táo cần đặt đúng vị trí",
       "tom_tat_doi_thuong": "Mọi việc bền lâu khi lòng hăng hái nâng lên vừa đủ và cái đầu mát giữ ở trên để điều tiết.",
       "bao_toan": "Nóng (tốc độ, cảm xúc, thúc đẩy) và nguội (quan sát, giới hạn, nghỉ ngơi) luôn cần cân nhau; lệch hẳn về bên nào cũng làm đứt nhịp sinh hoạt.",
       "pho_thanh_troc": "Cảm xúc ấm làm động lực, lý trí tỉnh giữ hướng đi (thanh). Bốc đồng không phanh hoặc nguội lạnh quá mức mất hẳn sức sống (trọc).",
@@ -90,7 +90,7 @@
     },
     {
       "id": "xuong_khuc",
-      "ten": "Học lý và cảm ý đi cùng nhau (Xương–Khúc)",
+      "ten": "Học lý và cảm ý đi cùng nhau",
       "tom_tat_doi_thuong": "Mạch lạc trên giấy tờ và tinh tế trong lời nói cần song hành: chỉ có lý dễ khô, chỉ có cảm dễ rối.",
       "bao_toan": "Cấu trúc chặt giữ cho ý không trượt, còn cảm xúc thật giữ cho lời có sức sống — thiếu một bên thì thông điệp giảm một nửa lực.",
       "pho_thanh_troc": "Viết rõ đầu đuôi rồi mới trau chuốt giọng văn (thanh). Chăm chút từng dấu phẩy tới mức trễ việc hoặc nói hay mà thiếu dữ kiện (trọc).",
@@ -103,7 +103,7 @@
     },
     {
       "id": "ta_huu",
-      "ten": "Sức mình mở rộng nhờ biết ghép vai (Tả–Hữu)",
+      "ten": "Sức mình mở rộng nhờ biết ghép vai",
       "tom_tat_doi_thuong": "Đi một mình đi nhanh, nhưng muốn đi đường dài và giữ được sức thì luôn cần người cùng đỡ việc hai bên.",
       "bao_toan": "Năng lực một cá nhân có trần cố định; khi chia phần vừa sức với người khác, gánh nặng trên một vai giảm xuống còn độ bền cả nhóm tăng lên.",
       "pho_thanh_troc": "Giao việc rõ phạm vi và ghi nhận đúng công sức từng người (thanh). Ôm hết vì ngại nhờ hoặc giao mập mờ rồi trách nhau (trọc).",
@@ -116,7 +116,7 @@
     },
     {
       "id": "am_duong",
-      "ten": "Sáng lộ và nuôi sâu cần đổi ca (Âm–Dương)",
+      "ten": "Sáng lộ và nuôi sâu cần đổi ca",
       "tom_tat_doi_thuong": "Ban ngày ra ngoài gánh việc và tối về chăm chút bên trong là hai nửa bắt buộc của cùng một nhịp sống khỏe.",
       "bao_toan": "Sức tỏa ra ngoài luôn được rút từ phần tích lũy bên trong; thiếu giờ nghỉ sâu thì ánh sáng bên ngoài nhanh chập chờn.",
       "pho_thanh_troc": "Phát huy nhiệt huyết lúc làm việc và đóng cửa nghỉ yên khi hết giờ (thanh). Sáng vẫn mỏi vì đêm không tắt máy, hoặc thu mình kín quá lâu mất đà tiến (trọc).",
@@ -129,7 +129,7 @@
     },
     {
       "id": "tam_hop",
-      "ten": "Ba góc cùng kéo một nhịp sống (Tam Hợp)",
+      "ten": "Ba góc cùng kéo một nhịp sống",
       "tom_tat_doi_thuong": "Cách bạn nghĩ, cách bạn làm và cách bạn kiếm tiền luôn nối dây ngầm với nhau — lệch một góc thì hai góc kia phải gánh bù.",
       "bao_toan": "Tổng năng lượng của cả ba mảng vận hành như một tam giác chịu lực: kéo quá mạnh một đỉnh mà bỏ quên hai đỉnh kia thì khung dễ nghiêng.",
       "pho_thanh_troc": "Phát triển đồng đều kỹ năng, công việc và quỹ an toàn tài chính (thanh). Dồn hết sức vào danh tiếng hay tiền trước mắt rồi làm hổng nền tảng lâu dài (trọc).",
@@ -155,7 +155,7 @@
     },
     {
       "id": "dai_van_10_nam",
-      "ten": "Mười năm một chặng, không một mùa mãi (Đại Vận 10 năm)",
+      "ten": "Mười năm một chặng, không một mùa mãi",
       "tom_tat_doi_thuong": "Đời người đi qua từng chặng dài giống bốn mùa: có chặng để gieo nền âm thầm, có chặng để vươn ra gặt kết quả.",
       "bao_toan": "Không có chặng nào giữ nguyên một kiểu bài kiểm tra; kinh nghiệm chặng trước chỉ giúp khi chịu chỉnh lại cách làm cho hợp chặng mới.",
       "pho_thanh_troc": "Chấp nhận đổi kỹ năng và nhịp sống khi bước sang chương mới (thanh). Bám khư khư công thức thành công cũ dù hoàn cảnh đã sang mùa khác (trọc).",
@@ -168,7 +168,7 @@
     },
     {
       "id": "hoa_linh",
-      "ten": "Bùng nhanh và ủ lâu cùng cần van xả (Hỏa–Linh)",
+      "ten": "Bùng nhanh và ủ lâu cùng cần van xả",
       "tom_tat_doi_thuong": "Nóng bùng ra ngoài giúp xử lý gấp, còn nóng âm ỉ bên trong giúp bền bỉ — nhưng cả hai đều dễ quá nhiệt nếu thiếu chỗ xả lành.",
       "bao_toan": "Năng lượng dồn nhanh tạo lực đẩy mạnh trong ngắn hạn, và luôn đòi hỏi một khoảng nguội tương ứng để tránh mòn sức hoặc làm tổn thương lời nói.",
       "pho_thanh_troc": "Chuyển cơn sốt ruột thành hành động gọn rồi xả qua vận động thể chất (thanh). Quát vội lúc tức hoặc giữ uất nghẹn nhiều ngày không nói (trọc).",
@@ -181,7 +181,7 @@
     },
     {
       "id": "khong_kiep",
-      "ten": "Khoảng hẫng đột ngột giúp cắt bớt ảo tưởng (Không–Kiếp)",
+      "ten": "Khoảng hẫng đột ngột giúp cắt bớt ảo tưởng",
       "tom_tat_doi_thuong": "Những cú lệch kế hoạch bất ngờ tuy xót lúc đầu nhưng hay là lúc phơi ra phần nào đang xây trên nền quá mỏng.",
       "bao_toan": "Kỳ vọng càng phồng cao hơn nền thực tế thì khoảng hẫng khi chỉnh lại càng mạnh; chấp nhận thực tế giúp thu hồi sức lực về chỗ có ích.",
       "pho_thanh_troc": "Rút nhanh bài học, bỏ ý tưởng không đứng vững và giữ lại năng lực cốt lõi (thanh). Buông xuôi bi quan hoặc tất tay gỡ lại ngay lúc đang choáng (trọc).",
@@ -194,7 +194,7 @@
     },
     {
       "id": "luu_nien_tieu_han",
-      "ten": "Khí nền dài hạn gặp nhịp sóng từng năm (Lưu Niên)",
+      "ten": "Khí nền dài hạn gặp nhịp sóng từng năm",
       "tom_tat_doi_thuong": "Nền tính cách như chiếc thuyền, còn mỗi năm đi qua giống mặt biển có hôm êm hôm động — hiểu cả hai mới lái nhẹ nhàng.",
       "bao_toan": "Một năm thuận chỉ khuếch đại phần đã chuẩn bị sẵn; một năm gợn sóng chỉ kiểm tra lại độ chắc của những thói quen đang có.",
       "pho_thanh_troc": "Lúc gió thuận thì tích lũy nền và mở rộng vừa sức; lúc gió ngược thì sửa chữa và giữ kỷ luật (thanh). Ngủ quên lúc êm hoặc hoảng loạn lúc gặp sóng nhỏ (trọc).",
@@ -207,7 +207,7 @@
     },
     {
       "id": "thien_ma",
-      "ten": "Chuyển động đúng hướng mới sinh lực (Thiên Mã)",
+      "ten": "Chuyển động đúng hướng mới sinh lực",
       "tom_tat_doi_thuong": "Đi xa, đổi chỗ, gặp người mới chỉ mở ra bước tiến thật khi bạn rõ mình đi tới đâu thay vì chạy để trốn chuyện cũ.",
       "bao_toan": "Chuyển động tiêu tốn nhiều năng lượng và chi phí thích nghi; có hướng rõ thì sức đổ ra thành đường xa, không hướng rõ thì thành quay vòng.",
       "pho_thanh_troc": "Dám rời vùng quen khi đã có mục tiêu và điểm rơi an toàn (thanh). Nhảy việc hoặc di chuyển liên tục vì sốt ruột chưa chịu giải quyết gốc vướng (trọc).",
@@ -220,7 +220,7 @@
     },
     {
       "id": "phu_mau_dien_trach",
-      "ten": "Gốc gia đình và nơi hồi sức mỗi ngày (Phụ Mẫu ↔ Điền Trạch)",
+      "ten": "Gốc gia đình và nơi hồi sức mỗi ngày",
       "tom_tat_doi_thuong": "Cách bạn lớn lên trong mái nhà đầu tiên ảnh hưởng âm thầm tới cách bạn dựng không gian sống và tìm cảm giác an toàn hôm nay.",
       "bao_toan": "Phần thói quen gia đình luôn truyền xuống cả điểm lành lẫn điểm mỏi; nhận diện rõ giúp giữ lại phần ấm và buông nhẹ phần gò bó.",
       "pho_thanh_troc": "Dựng nơi ở hôm nay thành chỗ nghỉ thật sự cho mình và người thân (thanh). Vô thức mang nguyên cách kiểm soát hay lo âu cũ vào căn nhà mới (trọc).",
@@ -233,7 +233,7 @@
     },
     {
       "id": "dong_am_tu_thien",
-      "ten": "Nghỉ đúng lúc để đi đường dài (Đồng–Âm / Tật Ách)",
+      "ten": "Nghỉ đúng lúc để đi đường dài",
       "tom_tat_doi_thuong": "Thân thể không phải cỗ máy chạy mãi không hao mòn — lắng nghe dấu hiệu mỏi sớm rẻ hơn rất nhiều so với đợi kiệt sức mới dừng.",
       "bao_toan": "Giờ nghỉ bị vay mượn hôm nay luôn bị tính lãi bằng giấc ngủ chập chờn và tinh thần cáu gắt ở những ngày sau.",
       "pho_thanh_troc": "Chăm giấc ngủ, ăn đúng bữa và vận động nhẹ đều đặn (thanh). Coi việc thức khuya gồng mình là bản lĩnh rồi bất ngờ khi cơ thể đòi dừng (trọc).",
@@ -246,7 +246,7 @@
     },
     {
       "id": "dao_hong_duyen_canh",
-      "ten": "Sức hút và ranh giới rõ ràng (Đào Hoa – Hồng Loan)",
+      "ten": "Sức hút và ranh giới rõ ràng",
       "tom_tat_doi_thuong": "Dễ được người khác quý mến là lợi thế lớn, nhưng nếu thiếu ranh giới rõ ràng thì chính sự dễ gần đó lại gây hiểu lầm và mỏi lòng.",
       "bao_toan": "Mỗi ánh nhìn và lời hẹn mập mờ giữ lại cho vui đều lấy đi sự tin cậy bền vững ở mối quan hệ bạn thật sự trân trọng.",
       "pho_thanh_troc": "Dùng sự duyên dáng để kết nối ấm áp, công bằng và minh bạch (thanh). Giữ nhiều mối mập mờ nhằm thấy mình được cần đến rồi vướng rắc rối (trọc).",
@@ -259,7 +259,7 @@
     },
     {
       "id": "co_nguyet_dong_luong",
-      "ten": "Đi bền từng nấc nhỏ (Cơ – Nguyệt – Đồng – Lương)",
+      "ten": "Đi bền từng nấc nhỏ",
       "tom_tat_doi_thuong": "Không phải ai cũng hợp lao nhanh kiểu nước rút — nhiều người tỏa sáng mạnh nhất khi làm kỹ, giữ nhịp đều và xây uy tín lâu dài.",
       "bao_toan": "Tốc độ chậm hơn ở đoạn khởi đầu được bù lại bằng độ chắc tay và ít phải sửa sai khi dự án đi vào đường dài.",
       "pho_thanh_troc": "Biến sự cẩn trọng thành quy trình rõ ràng, bàn giao đúng hạn (thanh). Do dự mãi chờ đủ hoàn hảo mới chịu bấm gửi bản đầu tiên (trọc).",
@@ -272,7 +272,7 @@
     },
     {
       "id": "cu_nhat_ngon_tu",
-      "ten": "Lời sắc cần đi cùng lòng êm (Cự Môn – Thái Dương)",
+      "ten": "Lời sắc cần đi cùng lòng êm",
       "tom_tat_doi_thuong": "Nhìn ra lỗi nhanh và nói rõ là tài năng quý, nhưng cùng một sự thật, lời góp ý có thiện ý giúp người nghe sửa được mà giọng gay gắt chỉ khiến họ đóng cửa.",
       "bao_toan": "Lời nói găm vào lòng người khác khó lấy lại dù lý lẽ của bạn đúng đến đâu; nói êm giúp tiết kiệm cả thời gian tranh cãi lẫn sức lực đôi bên.",
       "pho_thanh_troc": "Nêu thẳng vấn đề kèm gợi ý cách gỡ để mọi người cùng tiến (thanh). Bóc lỗi giữa đông người để chứng tỏ mình sắc sảo rồi làm mất đồng minh (trọc).",
@@ -285,7 +285,7 @@
     },
     {
       "id": "tham_liem_kiem_soat",
-      "ten": "Ham muốn rộng và điểm dừng tỉnh (Liêm Trinh – Tham Lang)",
+      "ten": "Ham muốn rộng và điểm dừng tỉnh",
       "tom_tat_doi_thuong": "Khát khao trải nghiệm và mở rộng mối quan hệ tạo nên sức sống rất mạnh, nhưng không có điểm dừng thì càng thêm nhiều lại càng thấy trống.",
       "bao_toan": "Mỗi cuộc vui hoặc cơ hội nhận thêm đều đổi bằng thời gian ngủ, sự tập trung và phần bình yên của gia đình.",
       "pho_thanh_troc": "Đưa niềm đam mê vào kỹ năng cụ thể, nghệ thuật hay mục tiêu có mốc rõ (thanh). Chạy theo cảm giác mới mẻ liên tục để lấp khoảng trống mệt mỏi (trọc).",
@@ -298,7 +298,7 @@
     },
     {
       "id": "phuc_duc_quan_loc",
-      "ten": "Chỗ dựa tinh thần và việc làm ngoài đời (Phúc Đức ↔ Quan Lộc)",
+      "ten": "Chỗ dựa tinh thần và việc làm ngoài đời",
       "tom_tat_doi_thuong": "Cách bạn đối xử với bản thân lúc ở một mình lặng lẽ định hình chất lượng quyết định bạn đưa ra giữa công việc đông người.",
       "bao_toan": "Một tâm trí thường xuyên bất an khó làm ra thành quả bền; dành giờ lắng dịu bên trong thực ra là khoản đầu tư thẳng cho hiệu suất công việc.",
       "pho_thanh_troc": "Nuôi thói quen tĩnh tâm, đọc sâu và giữ lương tâm sáng trước khi quyết việc lớn (thanh). Lao đầu vào tăng ca liên miên để né tránh đối diện cảm giác trống rỗng bên trong (trọc).",
@@ -311,7 +311,7 @@
     },
     {
       "id": "giai_than_thao_nut",
-      "ten": "Tháo nút nhẹ tay hơn đập bỏ (Giải Thần – Thiên Không)",
+      "ten": "Tháo nút nhẹ tay hơn đập bỏ",
       "tom_tat_doi_thuong": "Khi một kế hoạch trục trặc, phản xạ đập bỏ làm lại từ đầu tốn kém hơn nhiều so với dừng lại tìm đúng điểm nghẽn để tháo nhẹ.",
       "bao_toan": "Năng lượng tiêu vào trách móc quá khứ không sửa được phần đã qua; chỉ phần nhìn thẳng bài học mới biến vấp ngã thành tay nghề.",
       "pho_thanh_troc": "Chấp nhận phần chưa khớp, giữ lại những gì còn dùng tốt và điều chỉnh từng mảnh (thanh). Coi mọi kế hoạch trễ nhịp là thất bại toàn bộ rồi buông xuôi hoặc đập phá (trọc).",
