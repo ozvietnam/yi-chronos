@@ -670,3 +670,13 @@ def test_packs_content_sig_ignores_mtime_reset(tmp_path: Path):
     sig3 = R._packs_content_sig_cached(str(tmp_path), R._dir_sig(tmp_path, "*.json"))
     assert sig3 != sig1
     assert R._pdf_cache_filename("demo", sig3) != R._pdf_cache_filename("demo", sig1)
+
+
+def test_pdf_cache_filename_invalidates_on_renderer_change(monkeypatch):
+    sig = (("pack_demo.json", "abc123"),)
+    name1 = R._pdf_cache_filename("demo", sig)
+    assert len(R._PDF_RENDERER_DIGEST) == 12
+    assert name1 == R._pdf_cache_filename("demo", sig)
+    monkeypatch.setattr(R, "_PDF_RENDERER_DIGEST", "deadbeef0000")
+    name2 = R._pdf_cache_filename("demo", sig)
+    assert name2 != name1
