@@ -101,9 +101,13 @@ def tiet_khi_for_longitude(lon_deg: float | int | None) -> dict[str, str | int] 
 
     if isinstance(lon_deg, bool) or not isinstance(lon_deg, (int, float)):
         return None
-    if not math.isfinite(lon_deg):
+    try:
+        lon_f = float(lon_deg)
+    except OverflowError:
         return None
-    idx = int((lon_deg % 360.0) // 15.0) % 24
+    if not math.isfinite(lon_f):
+        return None
+    idx = int((lon_f % 360.0) // 15.0) % 24
     entry = _ENTRIES[idx]
     out: dict[str, str | int] = asdict(entry)
     out["medical_disclaimer_vi"] = MEDICAL_DISCLAIMER_VI

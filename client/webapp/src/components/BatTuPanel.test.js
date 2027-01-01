@@ -1195,6 +1195,19 @@ describe("BatTuPanel: năm mục đời sống", () => {
                 medical_guard_vi: "Không thay thế chẩn đoán hay điều trị y khoa.",
               },
             },
+            tiet_khi_plain: {
+              name_vi: "Kinh trập",
+              tuong_doi_song_hien_dai: "Tín hiệu bắt đầu hành động thật trên bản kế hoạch đã phác",
+            },
+            chi_gio_plain: {
+              branch: "Thìn",
+              clock_range: "07:00–08:59",
+              nhip_dieu_tiet: "Ăn sáng đủ chất và chốt ngay một mục tiêu trọng tâm.",
+            },
+            nap_am_plain: {
+              canonical_name: "Lộ Bàng Thổ",
+              plain_label: "Nền dẫn kết nối đời thường",
+            },
           },
         };
         return {
@@ -1240,12 +1253,87 @@ describe("BatTuPanel: năm mục đời sống", () => {
         expect(copied.length).toBe(1);
         expect(copied[0]).toContain("Chu Dịch (quẻ tháng): ䷫ Thiên Phong Cấu");
         expect(copied[0]).toContain("Nhịp sinh hoạt theo mùa: Chợp mắt trưa ngắn, uống đủ nước ấm mát đều. (không thay thế y khoa)");
+        expect(copied[0]).toContain("Hình tượng Cách cục: Phản ứng nhanh dưới áp lực cao");
+        expect(copied[0]).toContain("Tiết khí sinh (Kinh trập): Tín hiệu bắt đầu hành động thật");
+        expect(copied[0]).toContain("Nhịp giờ sinh (Thìn · 07:00–08:59): Ăn sáng đủ chất");
+        expect(copied[0]).toContain("Nạp Âm năm (tham khảo): Lộ Bàng Thổ — Nền dẫn kết nối đời thường");
         expect(copied[0]).not.toMatch(/1990-03-15|1990|08:20|Đà Nẵng|Lá mẫu/);
       } finally {
         Object.defineProperty(navigator, "clipboard", { configurable: true, value: origClip });
       }
     } finally {
       activePerson.value = origPerson;
+      a.unmount();
+      h.remove();
+      globalThis.fetch = prevFetch;
+    }
+  });
+
+  it("hiện thẻ Cặp Hình Tượng Kép cho cách đặc biệt (battu-special-dual) khi có extreme_pattern", async () => {
+    const prevFetch = globalThis.fetch;
+    vi.stubGlobal("fetch", vi.fn(async (url) => {
+      const u = String(url);
+      if (u.endsWith("/api/bat-tu/holistic")) {
+        const holPayload = {
+          holistic: {
+            special_pattern_plain: {
+              canonical_name: "Cách khúc trực (mộc độc vượng)",
+              plain_label: "Thế vươn lên liền mạch",
+              tuong_thien_nhien: "Cả rừng cây xanh nối tán đón ánh nắng sớm",
+              tuong_doi_song_hien_dai: "Đội ngũ cùng mở rộng sản phẩm theo một hướng duy nhất",
+              dieu_tiet: "Giữ đường mở để sáng tạo thoát ra.",
+            },
+          },
+        };
+        return {
+          ok: true,
+          status: 200,
+          headers: new Headers({ "content-type": "application/json" }),
+          json: async () => holPayload,
+          text: async () => JSON.stringify(holPayload),
+        };
+      }
+      const duong = Object.keys(DUONG).find((d) => u.endsWith(d));
+      const base = duong ? DUONG[duong]() : {};
+      if (u.endsWith("/api/bat-tu/cast")) {
+        const cloned = JSON.parse(JSON.stringify(base));
+        const target = cloned.bat_tu_state || cloned;
+        target.extreme_pattern = {
+          name: "Cách khúc trực (mộc độc vượng)",
+          essence: "Cả lá dồn về một hành mộc.",
+          nguon: "Sách cổ",
+          dieu_kien: [],
+          notes: "Đối chiếu song song.",
+        };
+        return {
+          ok: true,
+          status: 200,
+          headers: new Headers({ "content-type": "application/json" }),
+          json: async () => cloned,
+          text: async () => JSON.stringify(cloned),
+        };
+      }
+      return {
+        ok: true,
+        status: 200,
+        headers: new Headers({ "content-type": "application/json" }),
+        json: async () => base,
+        text: async () => JSON.stringify(base),
+      };
+    }));
+    const { default: BatTuPanel } = await import("./BatTuPanel.vue");
+    const h = document.createElement("div");
+    document.body.appendChild(h);
+    const a = createApp(BatTuPanel);
+    a.mount(h);
+    try {
+      await cho();
+      const card = h.querySelector('[data-test="battu-special-dual"]');
+      expect(card).not.toBeNull();
+      expect(card.textContent).toContain("Thế vươn lên liền mạch");
+      expect(card.textContent).toContain("Cả rừng cây xanh nối tán đón ánh nắng sớm");
+      expect(card.textContent).toContain("Đội ngũ cùng mở rộng sản phẩm theo một hướng duy nhất");
+    } finally {
       a.unmount();
       h.remove();
       globalThis.fetch = prevFetch;

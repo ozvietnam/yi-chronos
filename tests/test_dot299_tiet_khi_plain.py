@@ -56,7 +56,7 @@ def test_lookup_tone_nfd_disclaimer_and_longitude() -> None:
     assert tiet_khi_for_longitude(-15)["name_vi"] == "Kinh trập"
     assert tiet_khi_for_longitude(359.9)["name_vi"] == "Kinh trập"
 
-    for bad in (None, True, False, math.nan, math.inf, -math.inf, "315"):
+    for bad in (None, True, False, math.nan, math.inf, -math.inf, 10**400, "315"):
         assert tiet_khi_for_longitude(bad) is None  # type: ignore[arg-type]
 
     for bad_name in ("", "   ", "Tiết không có", None, 123):
