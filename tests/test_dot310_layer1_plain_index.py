@@ -36,7 +36,7 @@ _MEDICAL_CURE_RE = re.compile(
     re.IGNORECASE,
 )
 _MODERN_COPYRIGHT_RE = re.compile(
-    r"\b(thiệu vỹ hoa|đoàn kiến nghiệp|lý cư minh|vương đình chi|lâm thế đức)\b",
+    r"\b(thiệu v[ĩỹ] hoa|đoàn kiến nghiệp|lý cư minh|vương đình chi|lâm thế đức|xuân cang|nguyễn văn mậu|dự đoán theo tứ trụ)\b",
     re.IGNORECASE,
 )
 
