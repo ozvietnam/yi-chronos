@@ -150,6 +150,9 @@ function onToggleBaTang(ev) {
 }
 
 watch([birthIso, () => props.targetYear, () => props.gender], ([moiSinh, moiNam, moiGioi], [cuSinh, cuNam, cuGioi]) => {
+  if (!moiSinh) {
+    baTangMo.value = false;
+  }
   if (moiSinh !== cuSinh || moiNam !== cuNam) {
     luot += 1;
     duLieu.value = null;
