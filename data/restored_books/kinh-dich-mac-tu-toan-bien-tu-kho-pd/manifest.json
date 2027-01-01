@@ -1,0 +1,25 @@
+{
+  "book_id": "kinh-dich-mac-tu-toan-bien-tu-kho-pd",
+  "title_vi": "Mặc Tử Toàn Biên (Khâm Định Tứ Khố · Mặc Địch · 15 Quyển · 53 Thiên Còn & 8 Thiên Khuyết)",
+  "title_orig": "Mac Tu Toan Bien (Kham Dinh Tu Kho · Mac Dich · 15 Quyen · 53 Thien Con & 8 Thien Khuyet)",
+  "author": "Mặc Địch; Môn đồ Mặc gia",
+  "author_vi": "Mặc Địch (Mặc Tử · Chiến Quốc) & môn đồ biên tập · Khâm Định Tứ Khố Toàn Thư (Tử Bộ · Tạp Gia Loại)",
+  "era_vi": "Tiên Tần (Chiến Quốc) · Bản Khâm Định Tứ Khố Toàn Thư (Thanh)",
+  "school": "chu_dich",
+  "subject_id": "kinh_dich",
+  "source_edition": "Mặc Tử (Khâm Định Tứ Khố Toàn Thư · Tử Bộ Tạp Gia Loại Tạp Học Chi Thuộc · 15 Quyển Q.1–Q.15)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Mặc Tử trên Khâm Định Tứ Khố Toàn Thư (15 quyển Q.1–Q.15, gồm 53 thiên còn văn, 8 tiêu đề ghi Khuyết trong khung 1–71): hợp nhất 15 quyển sạch đạt 245 dòng (77.072 ký tự thô / 76.753 ký tự bỏ thẻ / 76.314 ký tự không khoảng trắng), 76.213 chữ Hán (76.087 thông dụng, 68 Mở rộng A, 56 B, 2 C), 56 ký tự mô tả cấu trúc chữ cổ còn sót của bản số hóa, 22 lượt gọi 9 mã bản khắc Tứ Khố (2959 Huyền x11, 3951 Dương x3, 3511 Phược x2), 21 ô vuông khuyết chữ trên 8 dòng và 0 ký tự vùng riêng. Bao quát Sở Nhiễm, Thượng Hiền, Thượng Đồng, Kiêm Ái, Phi Công, Tiết Dụng, Phi Mệnh, Mặc Biện (Kinh – Thuyết – Đại/Tiểu Thủ, quang học & đòn bẩy), Công Thâu phá Sở, binh pháp thủ thành 7 thiên và Tứ Đàn Nghênh Địch Từ Ngũ Hành (Q.15). Tủ sách Kinh Dịch & Triết học.",
+  "bytes_utf8": 23104
+}

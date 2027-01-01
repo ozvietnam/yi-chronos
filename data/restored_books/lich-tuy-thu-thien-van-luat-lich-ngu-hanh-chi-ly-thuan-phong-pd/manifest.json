@@ -1,0 +1,25 @@
+{
+  "book_id": "lich-tuy-thu-thien-van-luat-lich-ngu-hanh-chi-ly-thuan-phong-pd",
+  "title_vi": "Tùy Thư Luật Lịch · Thiên Văn · Ngũ Hành Chí Toàn Biên (Khâm Định Tứ Khố · Đường Trưởng Tôn Vô Kỵ & Lý Thuần Phong · 8 Quyển Q.16–Q.23 & Khảo Chứng)",
+  "title_orig": "Tuy Thu Luat Lich · Thien Van · Ngu Hanh Chi Toan Bien (Kham Dinh Tu Kho · Duong Truong Ton Vo Ky & Ly Thuan Phong · 8 Quyen Q.16-Q.23 & Khao Chung)",
+  "author": "Trưởng Tôn Vô Kỵ; Lý Thuần Phong; Ngụy Trưng",
+  "author_vi": "Trưởng Tôn Vô Kỵ lĩnh hàm giám tu · Lý Thuần Phong chủ soạn Luật Lịch & Thiên Văn Chí (Đường) · Tống Hoãn, Trương Quan, Hoàng Giám hiệu bản Tống · Tề Triệu Nam & Ánh Đẩu (Thanh) Khảo Chứng · Khâm Định Tứ Khố Toàn Thư",
+  "era_vi": "Đường sơ (Hiển Khánh nguyên niên 656) – Tống (Thiên Thánh) – Thanh (Võ Anh Điện Khảo Chứng) · Bản Khâm Định Tứ Khố Toàn Thư",
+  "school": "trach_nhat",
+  "subject_id": "lich_phong_thuy",
+  "source_edition": "Tùy Thư Luật Lịch · Thiên Văn · Ngũ Hành Chí (Khâm Định Tứ Khố Toàn Thư · Sử Bộ Chính Sử Loại · Đề Yếu + 8 Quyển Chính Q.16–Q.23 + 8 Thiên Khảo Chứng + Tống Bản Nguyên Bạt + Khảo Chứng Bạt Ngữ)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Tùy Thư Luật Lịch · Thiên Văn · Ngũ Hành Chí trên Khâm Định Tứ Khố Toàn Thư (Võ Anh Điện: Đề Yếu, Tống Bản Nguyên Bạt, Khảo Chứng Bạt Ngữ, 8 quyển chính Q.16–Q.23 tức Chí đệ 11–18 và 8 thiên Khảo Chứng Tề Triệu Nam – Ánh Đẩu): hợp nhất 19 phần sạch đạt 7.076 dòng (116.742 ký tự thô / 116.688 ký tự bỏ thẻ / 108.168 ký tự không khoảng trắng), 107.654 chữ Hán (107.333 thông dụng, 133 Mở rộng A, 173 B, 6 D, 9 F), 44 lượt gọi 5 mã bản khắc Tứ Khố (2959 Huyền x30, 3500 chữ Huyền bộ mịch thiếu chấm cuối x6, 2684 Trủng x5, 3392 Huyễn x2, 3180 Hoằng x1), 8 ô vuông khuyết chữ trên 8 dòng và 0 ký tự vùng riêng. Bao quát số pi 355/113 Tổ Xung Chi, 15 bậc thước cổ, Giáp Tý Nguyên Lịch, Hoàng Cực Lịch & nội suy bậc hai Lưu Chước, Tam Gia Thiên Thể, Cửu Cung Lục Nhâm (Q.21 L290), Giao Châu Lý Khải (505) và Hồng Phạm Ngũ Hành – Ngũ Sự. Tủ sách Lịch & Thiên văn.",
+  "bytes_utf8": 26679
+}
