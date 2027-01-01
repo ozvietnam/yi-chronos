@@ -28,7 +28,8 @@ def test_master_index_section_14_matches_live_repo() -> None:
     txt = INDEX_PATH.read_text(encoding="utf-8")
     marker = "## 14. Mốc `266` PR"
     assert marker in txt
-    sec14 = txt[txt.index(marker):]
+    end = txt.index("## 15.") if "## 15." in txt else len(txt)
+    sec14 = txt[txt.index(marker):end]
 
     for tok in (
         "266", "85", "47", "831", "17.853.586 B", "127", "35",

@@ -253,7 +253,7 @@
     {"cung": "phu_the", "y": "nên cưới muộn, hoặc duyên đến muộn", "bac": "suy", "ly": "sức bị nén đi với ông tướng quen một mình, nên chưa chịu buộc vào ai sớm", "khi": "khi đi cùng Thất Sát", "dk": "co:that_sat", "cap": "that_sat"},
     {"cung": "tu_tuc", "y": "con sau này có tiếng, có nghề", "bac": "suy", "ly": "sức bị nén mà có kho giữ thì để dành được, về sau thành việc", "khi": "khi đi cùng Thiên Phủ", "dk": "co:thien_phu", "cap": "thien_phu"},
     {"cung": "tu_tuc", "y": "con sau này có tiếng, có nghề", "bac": "suy", "ly": "sức bị nén được con dấu đặt vào khuôn phép thì thành uy", "khi": "khi đi cùng Thiên Tướng", "dk": "co:thien_tuong", "cap": "thien_tuong"},
-    {"cung": "tai_bach", "y": "giữ được tiền, tích lũy dần", "bac": "suy", "ly": "sức nén giữ lại mà đi cùng kho chứa vững (không hội Vũ Khúc, Phá Quân) thì tiền giữ được, tích dần", "khi": "khi đi cùng Thiên Phủ", "dk": "co:thien_phu", "cap": "thien_phu"}
+    {"cung": "tai_bach", "y": "giữ được tiền, tích lũy dần", "bac": "suy", "ly": "sức nén giữ lại mà đi cùng kho chứa vững (không hội đồng thời Vũ Khúc và Phá Quân) thì tiền giữ được, tích dần", "khi": "khi đi cùng Thiên Phủ", "dk": "co:thien_phu", "cap": "thien_phu"}
    ],
    "hanh": "Hỏa",
    "dau": "Bắc"

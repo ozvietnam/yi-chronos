@@ -419,4 +419,28 @@ Giữ nguyên các mục `1–4` của mốc `100` PR ở trên để tương th
 - *Florence Campbell 1931* (chỉ bản gốc Mỹ 1931) đã **mở khóa sống** từ `2027-01-01T00:00:00Z` (`scripts/check_campbell_1931_gate.py --json`: `status: "allowed" | unlocked: true | violations: []`; `tests/test_unified_library_catalog.py` xác nhận khách truy cập trả `200`, `public_domain: true`).
 - **PR `#1328`** (Đợt 270, `281ec51c6`: chặn `bool`/`nan`/`inf` ở `hon_nhan_song_phai._asp2_chat_luong` & chuẩn hóa NFC ở `narrate.py:384`) đã đạt kiểm toán độc lập `ĐẠT (0/0/0)` và đang chờ CI xanh (chưa tính vào tổng `266` cho tới khi gộp xong).
 
+## 15. Mốc `276` PR, `85` Chuyên Khảo, `47` Ấn Phẩm PDF A4 (`831` Trang) & `171` PDF Docker (bổ sung `+10` PR `#1328..#1407` — trọn bộ `0052 / 0053 / 0054`)
+
+> **Quy ước kiểm đếm:** `266` (Mục 14) `+ 10` PR chuỗi `yi-tu-vi` đã gộp (`#1328, #1333, #1357, #1373, #1377, #1378, #1386, #1395, #1405, #1407`) `= 276` PR đã gộp; **`85`** chuyên khảo (`01..85`); **`47`** ấn phẩm PDF A4 mới (`831` trang, **`17.853.586 B`**). Trên `origin/main @ 22a447bf4`, Docker nhúng tường minh **`171` PDF công cộng** (giữ nguyên **`35` layer Stage 2**).
+
+### 15.1. Danh sách `+10` PR mới đã gộp (`#1328..#1407`)
+
+| PR | Đợt | Commit gộp (`main`) | Nội dung chính |
+| ---: | ---: | --- | --- |
+| `#1328` | 270 | `842da39ef` | Chặn `bool`/`nan`/`inf` ở `hon_nhan_song_phai._asp2_chat_luong` & chuẩn hóa NFC ở `narrate.py:384`. |
+| `#1333` | 271 | `cc5542d5d` | Cập nhật Tổng Mục Lục Mục 14 mốc `266` PR, *Campbell 1931* mở khóa sống. |
+| `#1357` | 272 | `46d63c62c` | Gom helper `is_finite_num`/`is_strict_int` trong `engine/cross_paradigm/_common.py`, khóa `bool`/`nan`/`inf` & tràn `float` (đóng P2 `#1327`). |
+| `#1373` | 273 | `d9b58bc66` | Đảo ngược `MuoiHaiCung.vue`, `Luan12Cung.vue`, `doc_cung.py` sang **3 Tầng Đời Thường** + *Khe tỉnh thức* + lọc khẩu ngữ `Phúc Đức`/`"cái nghiệp"`. |
+| `#1377` | 274 | `1802c2839` | **Lô 6 Định Lý Gốc Trung Đạo** (Khuôn 5 Tầng, ưu tiên `embedded_data/tu_vi/` via `resolve_tu_vi_data`) + chuyển trung thực `17` mục `chua_ro` (`goc_khi.json`: `khong_dan.so 97→80`, `chua_ro 35→18`). |
+| `#1378` | 275 | `689d0f57d` | Tuyến công khai `GET /api/tu-vi/dinh-ly-goc` (cập nhật `api_route_inventory.txt`) + ngăn kéo đóng sẵn tải lười `DinhLyGocPanel.vue` trong `TuVi3LayerPanel.vue`. |
+| `#1386` | 276 | `ae5034cce` | **Bộ tổng hợp 4 Cặp Trục Đời Thường** (`engine/tinh_hoa/cap_truc.py`) + kho `data/tu_vi/hinh_tuong_hien_dai.json` (`14` chính tinh + `13` phụ tinh/biến số + `4` trục, `0` ẩn dụ phong kiến, ưu tiên `embedded_data/tu_vi/`). |
+| `#1395` | 277 | `e0b280a07` | Gắn thẻ **“Hình ảnh dễ liên tưởng”** 2027 (kèm nhãn *nét tham khảo* / *nét nổi bật*) lên đầu Tầng 1 `MuoiHaiCung.vue` & trường song song `hinh_tuong` trong `doc_cung.py`. |
+| `#1405` | 278 | `5db92dc49` | Tuyến `POST /api/tu-vi/cap-truc` (tôn trọng `tu_hoa_phai`, chặn `422` mã sai, `401` khi `person_key` chưa đăng nhập) + ngăn kéo đóng sẵn tải lười `CapTrucPanel.vue` (`resolvePersonTimezone`). |
+| `#1407` | 279 | `22a447bf4` | Bổ sung trung thực `4` lối dẫn `bac: "suy"` trong `goc_khi.json` (`khong_dan.so 80→76`, `chua_ro 18→15`, `nguoc 32→31`). |
+
+### 15.2. Số liệu `goc_khi.json` & chất lượng nền sau Đợt 279–280
+- `khong_dan.so`: **`97 → 76`** (`chua_ro`: `35 → 15`, `nguoc`: `32 → 31`, `so_dem`: `19`, `di_kem`: `11`; giữ trung thực `co_than`, `qua_tu`, `thien_dong|tat_ach|dạ dày, tiêu hóa` và `31` mục `nguoc` không điều kiện).
+- Khắc phục trùng số trang nguồn (`"trang 29 và 29"` → `"trang 29"`) trong `engine/tinh_hoa/goc_khi.py` và làm rõ `"không hội đồng thời Vũ Khúc và Phá Quân"` ở `liem_trinh|tai_bach` tại Đợt 280.
+
+
 

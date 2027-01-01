@@ -83,7 +83,8 @@ def vi_sao(sao: str, cung: str, y: str, la: dict | None = None, o: int | None = 
     elif d.get("cap"):          # gốc nằm ở hai sao gặp nhau, không ở riêng sao này (ADR-0038)
         ban = bang()[d["cap"]]
         loi = f"Sách gốc gọi {sao} bằng chữ “{s['khi']}” ({s['nghia']}), gọi {TEN_VN[d['cap']]} bằng chữ “{ban['khi']}” ({ban['nghia']}). {ly}"
-        nguon += f" và {ban['trang']}"
+        if ban["trang"] != (d.get("trang") or s["trang"]):
+            nguon += f" và {ban['trang']}"
     elif s.get("phu"):
         loi = f"Sách gốc nói về {sao}: “{s['loi']}”, tức là {s['nghia']}. {ly}"
     else:
