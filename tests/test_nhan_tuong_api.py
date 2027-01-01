@@ -304,3 +304,17 @@ def test_phan_tich_json_chan_base64_va_landmark_tho():
     assert rk.json()["total_monographs"] >= 5
 
 
+def test_sach_12_tang_clean_http200_and_drop_null_source_urn():
+    from fastapi.testclient import TestClient
+    from api.main import app
+
+    client = TestClient(app)
+    for scope in ("core", "all"):
+        r = client.get(f"/api/nhan-tuong/sach-12-tang?scope={scope}&limit=40")
+        assert r.status_code == 200, scope
+        assert "HTTP 200" not in r.text, scope
+        assert '"source_urn":null' not in r.text.replace(" ", ""), scope
+        for m in r.json().get("monographs") or []:
+            assert "source_urn" not in m or m["source_urn"] is not None
+
+
