@@ -192,11 +192,20 @@ def test_w198_tuichi_mactu_factual_grounding() -> None:
         "2959 Huyền",
         "Q.18 ×25",
         "8 ô vuông",
+        "10.126",
+        "15.017",
+        "14.115",
+        "17.077",
+        "13.596",
+        "14.830",
+        "9.916",
+        "8.849",
     ):
         assert req in sc, req
 
     for bad_stale in (
         "116.742",
+        "14.832",
         "Tống Hoãn",
         "Hoàng Giám",
         "84 điệu",

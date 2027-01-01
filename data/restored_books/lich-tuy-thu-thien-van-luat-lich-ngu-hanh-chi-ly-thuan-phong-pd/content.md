@@ -83,7 +83,7 @@
 <!-- page 7 -->
 ## VII. Quyển 21 (Thiên Văn Chí Hạ · 780 Dòng): Thập Huy, Cửu Cung Lục Nhâm & Mốc Giao Châu Lý Khải (505)
 
-**Quyển 21** (*Chí đệ 16 · Thiên Văn Hạ · 780 dòng · 14.832 chữ Hán*) gắn lý thuyết quang khí mặt trời và chiêm đoán quân sự vào **biên niên thiên tượng Ngũ Đại** suốt thế kỷ VI–VII:
+**Quyển 21** (*Chí đệ 16 · Thiên Văn Hạ · 780 dòng · 14.830 chữ Hán*) gắn lý thuyết quang khí mặt trời và chiêm đoán quân sự vào **biên niên thiên tượng Ngũ Đại** suốt thế kỷ VI–VII:
 
 - **Thập Huy** (*Chu Lễ Thị Tẩm Thị · L6–45*): Định danh mười hiện tượng quầng sáng và sắc mây nhật nguyệt gồm *Tẩm, Tượng, Huề, Giám, Ám, Mộng, Di, Tự, Tễ, Tưởng* (*nhật nhĩ, bão, đới, bối, bàng khí* — giúp tách hiện tượng quang học khí quyển khỏi sao lạ).
 - **Khẩu Quyết Giao Thoa Cửu Cung & Lục Nhâm Tại L290** (*L194–305*): Khi quan sát khí trận địa (*ưu tiên các ngày Giáp Kỷ và Canh Tý, Thìn, Tuất, Ngọ, Mùi, Hợi hay 18 tháng 8*, *L287*), sử quan ghi rõ khẩu quyết hiếm có tại **Q.21 L290**: *Phàm chiêm tai dị, tiên suy Cửu Cung Phân Dã, Lục Nhâm Nhật Nguyệt, bất ứng âm vụ phong vũ nhi âm vụ giả, nãi khả chiêm* — cho thấy ngay trước đời Đường, giới thiên văn thuật số đã phối hợp **Cửu Cung** (*Thái Ất / Kỳ Môn*) cùng **Lục Nhâm Nhật Nguyệt** và ngũ sắc **Vượng Tướng – Tù Tử** (*L293*) trong thực chiến!
