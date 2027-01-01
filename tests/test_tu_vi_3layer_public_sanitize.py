@@ -19,7 +19,7 @@ _FORBIDDEN_RE = re.compile(
     r"Trung Châu|Bôn Ba|Tân Biên|Vũ Tài Lục|Hàm Số|Nguyệt Đồ|Huy Tuấn|"
     r"Vương Đình Chi|Nguyễn Phát Lộc|Thái Thứ Lang|Lê Văn Sửu|"
     r"(?i:video(?:\s+số)?\s*\d+|quyển\s*\d+|trang(?:\s+(?:in|tệp))?\s*\d+|tr\.\s*\d+|"
-    r"founder_verified|iron_rule_warning|book_corpus_id|page_start)|Nghiệm Lý",
+    r"founder_verified|iron_rule_warning|book_corpus_id|page_start|section_id)|Nghiệm Lý",
 )
 
 
@@ -100,6 +100,7 @@ def test_sanitize_ca347_real_payload_and_keep_prose_meanings() -> None:
             "atoms": [
                 {
                     "atom_id": 4023,
+                    "section_id": "tdts.S5a",
                     "book_corpus_id": "tu-vi-dau-so-toan-thu-vu-tai-luc",
                     "page_start": 71,
                     "cho_trong": "quyển 1, trang tệp 236",
