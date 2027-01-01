@@ -71,6 +71,15 @@ def _norm_hanh(e: str) -> str:
     return (e or "").strip().capitalize()
 
 
+def _safe_hanh_plain(raw: object) -> dict | None:
+    """Lấy Cặp Hình Tượng Kép đời thường 2027 cho một Ngũ Hành (an toàn khi thiếu)."""
+    if not isinstance(raw, str) or not raw.strip():
+        return None
+    from engine.bat_tu.ngu_hanh_plain import ngu_hanh_plain_pair
+
+    return ngu_hanh_plain_pair(raw)
+
+
 # ── MẮT 1 — TỬ VI: CÁI GÌ (tạng + bệnh đích danh) ────────────────────────────
 def mat_tu_vi(birth_datetime_local: str, gender: str = "nam", timezone: str = "Asia/Ho_Chi_Minh") -> dict:
     from engine.tu_vi import van_han as vh
@@ -81,10 +90,12 @@ def mat_tu_vi(birth_datetime_local: str, gender: str = "nam", timezone: str = "A
         return {"available": False}
     blk = vh._the_dung_block(la_so, tat["branch_index"], "Nguyên cục")
     tnh = blk.get("tang_ngu_hanh") or {}
+    hanh_tang = _norm_hanh(tnh.get("hanh", ""))
     return {
         "available": True,
         "cung": {"vi_tri": blk["vi_tri"], "sao": blk["sao"]},
-        "hanh_tang": _norm_hanh(tnh.get("hanh", "")),
+        "hanh_tang": hanh_tang,
+        "hanh_tang_plain": _safe_hanh_plain(hanh_tang),
         "tang": tnh.get("tang", ""),
         "benh_co_nguon": [
             {"noi_dung": _clean_public_prose(g.get("dich")), "nguon": _clean_public_nguon(g.get("nguon"))}
@@ -112,10 +123,13 @@ def mat_bat_tu(birth_datetime_local: str, gender: str = "nam", *,
         st = cast_bat_tu(birth_datetime_local=birth_datetime_local, timezone=timezone, gender=gender)
         sk = analyze_suc_khoe(st)
         con = sk.get("constitution", {})
-        out["the_trang"] = {"the_element": _norm_hanh(con.get("element", "")),
+        the_el = _norm_hanh(con.get("element", ""))
+        con_plain = con.get("plain_dual") if isinstance(con.get("plain_dual"), dict) else _safe_hanh_plain(the_el)
+        out["the_trang"] = {"the_element": the_el,
                             "tang_chu": con.get("primary_tang", ""),
                             "manh_yeu": con.get("tag", ""),
-                            "narrative": con.get("narrative", "")}
+                            "narrative": con.get("narrative", ""),
+                            "plain_dual": con_plain}
         out["tang_thua_thieu"] = sk.get("tang_phu_warnings", [])
 
         tt = extract_tu_tru(birth_datetime_local, timezone)
@@ -135,6 +149,7 @@ def mat_bat_tu(birth_datetime_local: str, gender: str = "nam", *,
                                     day_master_element=SE.get(dm_stem, ""))
         rd = r.to_dict() if hasattr(r, "to_dict") else r
         out["khi_nam"] = {"trung_van": rd.get("trung_van_hanh"),
+                          "trung_van_plain": _safe_hanh_plain(rd.get("trung_van_hanh")),
                           "luc_khi": rd.get("luc_khi_name"),
                           "canh_bao": rd.get("luc_dam_canh_bao")}
         out["available"] = True
@@ -158,7 +173,10 @@ def cau_noi_suc_khoe(*, birth_datetime_local: str, gender: str = "nam",
     khop = bool(tang_tv) and tang_tv == tang_bt
     dong_thuan = {
         "khop_tang": khop,
-        "tang_tu_vi": tang_tv, "tang_bat_tu": tang_bt,
+        "tang_tu_vi": tang_tv,
+        "tang_tu_vi_plain": _safe_hanh_plain(tang_tv),
+        "tang_bat_tu": tang_bt,
+        "tang_bat_tu_plain": _safe_hanh_plain(tang_bt),
         "do_tin": "cao (hai mắt đồng thuận)" if khop else
                   ("một mắt" if (tang_tv or tang_bt) else "chưa đủ dữ liệu"),
     }
