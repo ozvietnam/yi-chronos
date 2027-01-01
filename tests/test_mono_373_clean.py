@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 
-from api.wiki_strata12 import _clean_public_obj
+from api.wiki_strata12 import _clean_public_obj, _clean_public_overview_text
 from engine.yi_wiki import strata12_research as R
 from engine.yi_wiki.strata12_packs import get_merged_monographs, get_monograph_detail
 
@@ -60,5 +60,31 @@ def test_monograph_html_svg_and_author_clean_373() -> None:
     ):
         mono = _clean_public_obj(get_monograph_detail(slug))
         html = R._build_monograph_html(mono, R._build_debate_graph_from_mono(mono))
-        for bad in ("CEO", "Anh Thắng", "Đèn Đỏ", "tuan_khong", "triet_khong", "W2-07", "CONTAINER_BOUNDARY", "0-LLM SVG"):
+        for bad in ("CEO", "Anh Thắng", "Đèn Đỏ", "tuan_khong", "triet_khong", "W2-07", "CONTAINER_BOUNDARY", "0-LLM SVG", "hiệu chỉnh hiệu chỉnh"):
             assert bad not in html, f"{slug} còn rò {bad!r}"
+        if slug == "tu-vi-am-chat-tu-than-doi-chieu-van":
+            assert "ở hiệu chỉnh đa kiểm định &lt; 0.01" in html
+
+
+def test_raw_monograph_html_cleans_svg_directly_373() -> None:
+    raw = get_monograph_detail("tu-vi-khong-vong-hai-chieu-tuan-triet")
+    assert raw is not None
+    html = R._build_monograph_html(raw, R._build_debate_graph_from_mono(raw))
+    assert "CONTAINER_BOUNDARY" not in html
+    assert "0-LLM SVG" not in html
+
+
+def test_word_boundary_no_substring_collision_373() -> None:
+    assert _clean_public_overview_text("TRANG_HOI_TU") == "TRANG_HOI_TU"
+    assert _clean_public_overview_text("HOI_TU_STATE") == "HOI_TU_STATE"
+    assert _clean_public_overview_text("MY_ROOT_CYCLE") == "MY_ROOT_CYCLE"
+    assert _clean_public_overview_text("CONTAINER_BOUNDARY_BOX") == "CONTAINER_BOUNDARY_BOX"
+    assert _clean_public_overview_text("W2-070") == "W2-070"
+    assert _clean_public_overview_text("0-LLM SVGX") == "0-LLM SVGX"
+    assert _clean_public_overview_text("đèn đỏ giao thông") == "đèn đỏ giao thông"
+    assert _clean_public_overview_text("ROOT_CYCLE") == "chu kỳ"
+    assert _clean_public_overview_text("HOI_TU") == "hội tụ"
+    assert _clean_public_overview_text("CONTAINER_BOUNDARY") == "ranh giới"
+    assert _clean_public_overview_text("W2-07") == "khảo sát lịch sử"
+    assert _clean_public_overview_text("0-LLM SVG") == "sơ đồ tự động"
+    assert _clean_public_overview_text("nhóm Đèn Đỏ") == "nhóm câu cần rà soát"

@@ -110,9 +110,25 @@ _INTERNAL_CODE_TOKEN_VI: dict[str, str] = {
     "t_now": "thời điểm xét",
     "ha_lac": "Hà Lạc",
     "hoang_cuc": "Hoàng Cực",
+    "ROOT_FIVE_PHASES": "ngũ hành",
+    "ROOT_FRACTAL_SCALE": "tỷ lệ tự đồng dạng",
+    "ROOT_D12_MOD60": "tổ hợp 12×60",
+    "ROOT_BRANCH_FLOW": "gốc – ngọn",
+    "ROOT_POLARITY": "âm dương",
+    "ROOT_CYCLE": "chu kỳ",
+    "ROOT_BINARY": "nhị phân",
+    "CONTAINER_BOUNDARY": "ranh giới",
+    "HOI_TU": "hội tụ",
 }
 _INTERNAL_CODE_TOKEN_RE = re.compile(
     r"\b(?:" + "|".join(_INTERNAL_CODE_TOKEN_VI.keys()) + r")\b"
+)
+_BOUNDED_INTERNAL_REPLACEMENTS: tuple[tuple[re.Pattern[str], str], ...] = (
+    (re.compile(r"\b0-LLM SVG\b"), "sơ đồ tự động"),
+    (re.compile(r"\b0-LLM\b(?!\s+SVG)"), "tự động không dùng AI"),
+    (re.compile(r"\bW2-07\b"), "khảo sát lịch sử"),
+    (re.compile(r"\bCEO Anh Thắng\b"), ""),
+    (re.compile(r"\bĐèn Đỏ\b"), "câu cần rà soát"),
 )
 _PUBLIC_INTERNAL_REPLACEMENTS: tuple[tuple[str, str], ...] = (
     ("& Khung ADR-0002", "& Khung đối chiếu đa nguồn"),
@@ -130,22 +146,7 @@ _PUBLIC_INTERNAL_REPLACEMENTS: tuple[tuple[str, str], ...] = (
     ("(0-LLM, tái lập hoàn toàn bằng Python thuần, TIER_A_DERIVABLE)", "(tái lập tự động bằng Python thuần)"),
     ("(TIER_A_DERIVABLE, 0-LLM)", ""),
     ("TIER_A_DERIVABLE", "suy diễn toán học kiểm chứng được"),
-    ("0-LLM SVG", "sơ đồ tự động"),
-    ("0-LLM", "tự động không dùng AI"),
-    ("ROOT_FIVE_PHASES", "ngũ hành"),
-    ("ROOT_FRACTAL_SCALE", "tỷ lệ tự đồng dạng"),
-    ("ROOT_D12_MOD60", "tổ hợp 12×60"),
-    ("ROOT_BRANCH_FLOW", "gốc – ngọn"),
-    ("ROOT_POLARITY", "âm dương"),
-    ("ROOT_CYCLE", "chu kỳ"),
-    ("ROOT_BINARY", "nhị phân"),
-    ("CONTAINER_BOUNDARY", "ranh giới"),
-    ("HOI_TU", "hội tụ"),
     ("(CEO Anh Thắng 28/12/2026)", ""),
-    ("CEO Anh Thắng", ""),
-    ("Đèn Đỏ", "câu cần rà soát"),
-    ("đèn đỏ", "câu cần rà soát"),
-    ("W2-07", "khảo sát lịch sử"),
     ("Đông Y W01 Nội Kinh", "Đông Y Nội Kinh"),
     ("Đông Y W02 Nội Kinh", "Đông Y Nội Kinh"),
     ("Đông Y W03 Nội Kinh", "Đông Y Nội Kinh"),
@@ -304,6 +305,8 @@ def _clean_public_overview_text(text: str) -> str:
     for old, new in _PUBLIC_INTERNAL_REPLACEMENTS:
         if old in s:
             s = s.replace(old, new)
+    for pat, repl in _BOUNDED_INTERNAL_REPLACEMENTS:
+        s = pat.sub(repl, s)
     s = _INTERNAL_CODE_TOKEN_RE.sub(lambda m: _INTERNAL_CODE_TOKEN_VI[m.group(0)], s)
     s = _ADR_INLINE_RE.sub("theo chuẩn đa trường phái", s)
     s = _ADR_REF_RE.sub("", s)
