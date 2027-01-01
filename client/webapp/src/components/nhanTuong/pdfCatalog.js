@@ -1,4 +1,4 @@
-// Danh mục tường minh 162 ấn phẩm PDF cổ điển công cộng (81 Á Đông · 81 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
+// Danh mục tường minh 164 ấn phẩm PDF cổ điển công cộng (82 Á Đông · 82 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
 export const PDF_CATALOG = [
   {
     "id": "nhan-tuong-linh-khu-ngu-sac-pd",
@@ -971,5 +971,17 @@ export const PDF_CATALOG = [
     "tradition": "tay",
     "title": "Gilbert White · Selborne (1890)",
     "sub": "8 tr A5 · Quan sát thực tế, giọng dịu dàng & theo dõi nhiều năm"
+  },
+  {
+    "id": "nhan-tuong-liet-tu-chu-muc-vuong-pd",
+    "tradition": "dong",
+    "title": "Liệt Tử · Chu Mục Vương Thiên",
+    "sub": "8 tr A5 · Tỉnh–mộng, nới nhịp sống & chống bói toán"
+  },
+  {
+    "id": "nhan-tuong-reid-1823-pd",
+    "tradition": "tay",
+    "title": "Thomas Reid · Tâm Trí (1823)",
+    "sub": "8 tr A5 · Nét mặt–giọng nói–tư thế & sự chính trực kiểm chứng"
   }
 ];

@@ -380,6 +380,8 @@ BOOK_TITLES = {
     "nhan-tuong-santayana-1896-pd": "George Santayana · Cái Đẹp (1896 · New York)",
     "nhan-tuong-liet-tu-thien-thuy-pd": "Liệt Tử · Thiên Thụy Thiên — Thường Hóa & Quan Sát Tĩnh Lặng (Wikisource)",
     "nhan-tuong-white-1890-pd": "Gilbert White · Tự Nhiên Học Selborne (1890 · London)",
+    "nhan-tuong-liet-tu-chu-muc-vuong-pd": "Liệt Tử · Chu Mục Vương Thiên — Tỉnh Mộng & Tâm Biến Sắc Mặt (Wikisource)",
+    "nhan-tuong-reid-1823-pd": "Thomas Reid · Tìm Hiểu Tâm Trí Con Người (1823 · London)",
     # Tổng tập thực chứng tự chủ (PUBLIC-DOMAIN, 100% nghiên cứu YI-Chronos — 6/6 PDF)
     "bat-tu-thuc-chung-tong-hop": "Bát Tự Thực Chứng — Tổng Tập 40 Chuyên Khảo (v15.0)",
     "trach-nhat-xong-dat-tet-2027": "Trạch Nhật, Xuất Hành & Xông Đất Tết Đinh Mùi 2027 (Thực Chứng)",
@@ -609,6 +611,8 @@ BOOK_CATEGORIES = {
     "nhan-tuong-santayana-1896-pd": "Nhân Tướng Học",
     "nhan-tuong-liet-tu-thien-thuy-pd": "Nhân Tướng Học",
     "nhan-tuong-white-1890-pd": "Nhân Tướng Học",
+    "nhan-tuong-liet-tu-chu-muc-vuong-pd": "Nhân Tướng Học",
+    "nhan-tuong-reid-1823-pd": "Nhân Tướng Học",
     "bat-tu-thuc-chung-tong-hop": "Tứ Trụ — Bát Tự",
     "trach-nhat-xong-dat-tet-2027": "Lịch — Phong Thuỷ",
 }

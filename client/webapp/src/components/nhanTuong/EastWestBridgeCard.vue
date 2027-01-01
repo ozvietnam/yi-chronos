@@ -898,6 +898,17 @@ const BRIDGES = [
     westView: "Mùa khí hậu, ánh sáng và môi trường định hình nhịp sống; ánh nhìn chăm chú và nhật ký dài hạn đáng tin hơn một lần gặp lẻ.",
     action: "Hôm nay ghi lại ngắn 1 dòng về giấc ngủ, hơi thở và bầu không khí quanh mình để theo dõi thay đổi qua nhiều tuần.",
   },
+  {
+    id: "chu-muc-vuong-reid",
+    short: "Tỉnh mộng & Ba kênh tự nhiên",
+    eastSource: "Liệt Tử · Chu Mục Vương Thiên",
+    eastQuote: "“Nới nhẹ nhịp việc và giảm lo nghĩ giúp thân–tâm dịu lại; việc đời không do bói toán đoán định, còn niềm tin trong lòng lập tức hiện lên nét mặt.”",
+    eastView: "Tỉnh táo phân biệt thật–ảo và phản biện định kiến đám đông thay vì chạy theo lời truyền miệng.",
+    westSource: "Thomas Reid (1823)",
+    westQuote: "“Suy nghĩ và tâm thế hiện qua ba kênh tự nhiên là nét mặt, âm điệu giọng nói và tư thế cơ thể; nhưng lòng tin bền chỉ đặt vào sự chính trực đã kiểm chứng.”",
+    westView: "Nhờ thận trọng và khiêm tốn tránh ảo tưởng; nụ cười dịu và lời ấm áp làm dịu người đối diện ngay tức thì.",
+    action: "Hôm nay khi lắng nghe ai đó, chú ý đồng thời giọng điệu và sự thả lỏng của vai trước khi phán đoán từ vẻ mặt tĩnh.",
+  },
 ];
 
 const selectedId = ref("fold");

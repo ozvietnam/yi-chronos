@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-reid-1823-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Thomas Reid · An Inquiry into the Human Mind (London: Thomas Tegg, 1823) về thận trọng khiêm tốn, phân biệt mơ–tỉnh, ngôn ngữ tự nhiên đa kênh (nét mặt, giọng nói, cử chỉ), nụ cười xoa dịu và niềm tin từ chính trực thực tế.",
+  "monographs": [
+    {
+      "slug": "trd-01-than-trong-va-khiem-ton-de-tranh-ao-tuong",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Có thể nhờ sự thận trọng và lòng khiêm tốn mà tránh khỏi những sai lầm và ảo tưởng",
+      "title_zh": "Inquiry into the Human Mind (1823) · Chap. I, Sect. II",
+      "primary_source_url": "https://archive.org/details/inquiryintohuman00reidiala",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "by caution and humility, to avoid error and delusion.",
+      "summary_vi": "Tuyên ngôn phương pháp luận của triết gia Scotland Thomas Reid: mọi hiểu biết về tâm lý con người đều phức tạp, nên càng thận trọng và khiêm tốn bao nhiêu càng ít rơi vào dán nhãn sai bấy nhiêu — song hành cùng cảnh báo thiên kiến đám đông trong Liệt Tử · Chu Mục Vương (#163).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học nhận thức phạm vi công cộng (Thomas Reid, London: Thomas Tegg, 1823, Internet Archive). Chỉ dùng để đối chiếu sự thận trọng và khiêm tốn tránh ảo tưởng, phân tách trạng thái mơ–tỉnh, ngôn ngữ tự nhiên của nét mặt–giọng nói–cử chỉ và niềm tin dựa trên sự chính trực đã kiểm chứng — không thay thế chẩn đoán y khoa hay đoán mệnh. Khiêm tốn là lá chắn tốt nhất trước mọi sai lầm trong đọc tướng.",
+      "author_context": {
+        "era_vi": "Ấn bản London: Thomas Tegg, 1823 (Internet Archive · inquiryintohuman00reidiala)",
+        "authors_vi": "Thomas Reid (1823 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Thận trọng và khiêm tốn giúp tránh sai lầm ảo tưởng; trạng thái mê sảng hay mộng mị dễ làm lẫn lộn thực–hư; ngôn ngữ tự nhiên gồm nét mặt, giọng nói và cử chỉ cơ thể hoạt động trước cả quy ước lời nói; nét mặt dữ hay nụ cười dịu lập tức tác động tới người đối diện; sự tin tưởng bền vững phải xây trên chính trực và trung thực đã kiểm nghiệm qua thời gian.",
+        "polemical_target_vi": "Phán đoán kiêu ngạo thiếu thận trọng, bỏ qua ngữ điệu và thái độ cơ thể khi giao tiếp, và đánh giá lòng tin chỉ bằng vẻ ngoài nhất thời thay vì hành vi đã kiểm chứng."
+      }
+    },
+    {
+      "slug": "trd-02-mo-mi-va-tinh-tao-khac-nhau-can-phan-biet",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Trong lúc mơ mị hay mê sảng, con người rất dễ nhầm lẫn giữa cảm giác tưởng tượng với thực tại",
+      "title_zh": "Inquiry into the Human Mind (1823) · Chap. II, Sect. V",
+      "primary_source_url": "https://archive.org/details/inquiryintohuman00reidiala",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "in a delirium, or in dreaming, men are apt to mistake one for the other.",
+      "summary_vi": "Bắt cặp trực tiếp với 一覺一寐 (Chu Mục Vương #163): chỉ khi đầu óc tỉnh táo, đủ giấc và khách quan, ta mới phân biệt rõ đâu là điều đang diễn ra thật, đâu là nỗi sợ hay định kiến do chính mình phóng ra.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học nhận thức phạm vi công cộng (Thomas Reid, London: Thomas Tegg, 1823, Internet Archive). Chỉ dùng để đối chiếu sự thận trọng và khiêm tốn tránh ảo tưởng, phân tách trạng thái mơ–tỉnh, ngôn ngữ tự nhiên của nét mặt–giọng nói–cử chỉ và niềm tin dựa trên sự chính trực đã kiểm chứng — không thay thế chẩn đoán y khoa hay đoán mệnh. Tránh tự phán hay quyết định vội lúc đang mệt mỏi, căng thẳng.",
+      "author_context": {
+        "era_vi": "Ấn bản London: Thomas Tegg, 1823 (Internet Archive · inquiryintohuman00reidiala)",
+        "authors_vi": "Thomas Reid (1823 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Thận trọng và khiêm tốn giúp tránh sai lầm ảo tưởng; trạng thái mê sảng hay mộng mị dễ làm lẫn lộn thực–hư; ngôn ngữ tự nhiên gồm nét mặt, giọng nói và cử chỉ cơ thể hoạt động trước cả quy ước lời nói; nét mặt dữ hay nụ cười dịu lập tức tác động tới người đối diện; sự tin tưởng bền vững phải xây trên chính trực và trung thực đã kiểm nghiệm qua thời gian.",
+        "polemical_target_vi": "Phán đoán kiêu ngạo thiếu thận trọng, bỏ qua ngữ điệu và thái độ cơ thể khi giao tiếp, và đánh giá lòng tin chỉ bằng vẻ ngoài nhất thời thay vì hành vi đã kiểm chứng."
+      }
+    },
+    {
+      "slug": "trd-03-dau-hieu-tu-nhien-hieu-nhau-truoc-quy-uoc",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Có những dấu hiệu mang ý nghĩa mà mỗi người tự hiểu theo bản chất tự nhiên, trước cả mọi quy ước lời nói",
+      "title_zh": "Inquiry into the Human Mind (1823) · Chap. IV, Sect. II",
+      "primary_source_url": "https://archive.org/details/inquiryintohuman00reidiala",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "have a meaning which every man understands by the principles of his nature.",
+      "summary_vi": "Reid phân tách rõ ký hiệu nhân tạo (từ ngữ quy ước) và dấu hiệu tự nhiên (nét mặt, ánh mắt, âm điệu khi vui buồn) — giúp ta hiểu vì sao nhiều khi không cần dịch ngôn ngữ ta vẫn cảm nhận được sự căng thẳng hay ấm áp.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học nhận thức phạm vi công cộng (Thomas Reid, London: Thomas Tegg, 1823, Internet Archive). Chỉ dùng để đối chiếu sự thận trọng và khiêm tốn tránh ảo tưởng, phân tách trạng thái mơ–tỉnh, ngôn ngữ tự nhiên của nét mặt–giọng nói–cử chỉ và niềm tin dựa trên sự chính trực đã kiểm chứng — không thay thế chẩn đoán y khoa hay đoán mệnh. Dấu hiệu tự nhiên giúp hiểu cảm xúc hiện tại, không đo giá trị trọn đời.",
+      "author_context": {
+        "era_vi": "Ấn bản London: Thomas Tegg, 1823 (Internet Archive · inquiryintohuman00reidiala)",
+        "authors_vi": "Thomas Reid (1823 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Thận trọng và khiêm tốn giúp tránh sai lầm ảo tưởng; trạng thái mê sảng hay mộng mị dễ làm lẫn lộn thực–hư; ngôn ngữ tự nhiên gồm nét mặt, giọng nói và cử chỉ cơ thể hoạt động trước cả quy ước lời nói; nét mặt dữ hay nụ cười dịu lập tức tác động tới người đối diện; sự tin tưởng bền vững phải xây trên chính trực và trung thực đã kiểm nghiệm qua thời gian.",
+        "polemical_target_vi": "Phán đoán kiêu ngạo thiếu thận trọng, bỏ qua ngữ điệu và thái độ cơ thể khi giao tiếp, và đánh giá lòng tin chỉ bằng vẻ ngoài nhất thời thay vì hành vi đã kiểm chứng."
+      }
+    },
+    {
+      "slug": "trd-04-ba-kenh-tu-nhien-net-mat-giong-noi-tu-the",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Suy nghĩ, mục đích và tâm thế có dấu hiệu tự nhiên nơi nét mặt, âm điệu giọng nói cùng dáng chuyển động cơ thể",
+      "title_zh": "Inquiry into the Human Mind (1823) · Chap. V, Sect. III",
+      "primary_source_url": "https://archive.org/details/inquiryintohuman00reidiala",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "the thoughts, purposes, and dispositions of the mind have their natural signs in the features of the face, the modulation of the voice, and the motion and attitude of the body",
+      "summary_vi": "Câu trích lõi bậc nhất nối thẳng với cấu trúc đa kênh của Viện: không chỉ nhìn nét mặt tĩnh, Reid nhắc ta đọc đồng thời cả giọng nói (modulation of the voice) lẫn dáng vẻ chuyển động (motion and attitude of the body) — khớp đúng câu 愀然變容 (Chu Mục Vương #163).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học nhận thức phạm vi công cộng (Thomas Reid, London: Thomas Tegg, 1823, Internet Archive). Chỉ dùng để đối chiếu sự thận trọng và khiêm tốn tránh ảo tưởng, phân tách trạng thái mơ–tỉnh, ngôn ngữ tự nhiên của nét mặt–giọng nói–cử chỉ và niềm tin dựa trên sự chính trực đã kiểm chứng — không thay thế chẩn đoán y khoa hay đoán mệnh. Đọc đa kênh động luôn chính xác hơn nhìn chằm chằm một ảnh tĩnh.",
+      "author_context": {
+        "era_vi": "Ấn bản London: Thomas Tegg, 1823 (Internet Archive · inquiryintohuman00reidiala)",
+        "authors_vi": "Thomas Reid (1823 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Thận trọng và khiêm tốn giúp tránh sai lầm ảo tưởng; trạng thái mê sảng hay mộng mị dễ làm lẫn lộn thực–hư; ngôn ngữ tự nhiên gồm nét mặt, giọng nói và cử chỉ cơ thể hoạt động trước cả quy ước lời nói; nét mặt dữ hay nụ cười dịu lập tức tác động tới người đối diện; sự tin tưởng bền vững phải xây trên chính trực và trung thực đã kiểm nghiệm qua thời gian.",
+        "polemical_target_vi": "Phán đoán kiêu ngạo thiếu thận trọng, bỏ qua ngữ điệu và thái độ cơ thể khi giao tiếp, và đánh giá lòng tin chỉ bằng vẻ ngoài nhất thời thay vì hành vi đã kiểm chứng."
+      }
+    },
+    {
+      "slug": "trd-05-nu-cuoi-diu-dang-co-suc-lam-an-long-ngay",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Một em bé có thể sợ hãi trước gương mặt giận dữ, rồi lại dịu ngay khi thấy nụ cười và lời vỗ về ấm áp",
+      "title_zh": "Inquiry into the Human Mind (1823) · Chap. V, Sect. III",
+      "primary_source_url": "https://archive.org/details/inquiryintohuman00reidiala",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "An infant may be put into a fright by an angry countenance, and soothed again by smiles and blandishments.",
+      "summary_vi": "Nhắc ta về trách nhiệm cảm xúc với người đối diện: gương mặt, giọng nói của mình không chỉ phản ánh tâm thế bên trong mà còn lan tỏa trực tiếp sang sự an tâm của người xung quanh — nhất là trẻ nhỏ và người thân.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học nhận thức phạm vi công cộng (Thomas Reid, London: Thomas Tegg, 1823, Internet Archive). Chỉ dùng để đối chiếu sự thận trọng và khiêm tốn tránh ảo tưởng, phân tách trạng thái mơ–tỉnh, ngôn ngữ tự nhiên của nét mặt–giọng nói–cử chỉ và niềm tin dựa trên sự chính trực đã kiểm chứng — không thay thế chẩn đoán y khoa hay đoán mệnh. Chỉnh nét mặt và giọng nói dịu lại là món quà tử tế mỗi ngày.",
+      "author_context": {
+        "era_vi": "Ấn bản London: Thomas Tegg, 1823 (Internet Archive · inquiryintohuman00reidiala)",
+        "authors_vi": "Thomas Reid (1823 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Thận trọng và khiêm tốn giúp tránh sai lầm ảo tưởng; trạng thái mê sảng hay mộng mị dễ làm lẫn lộn thực–hư; ngôn ngữ tự nhiên gồm nét mặt, giọng nói và cử chỉ cơ thể hoạt động trước cả quy ước lời nói; nét mặt dữ hay nụ cười dịu lập tức tác động tới người đối diện; sự tin tưởng bền vững phải xây trên chính trực và trung thực đã kiểm nghiệm qua thời gian.",
+        "polemical_target_vi": "Phán đoán kiêu ngạo thiếu thận trọng, bỏ qua ngữ điệu và thái độ cơ thể khi giao tiếp, và đánh giá lòng tin chỉ bằng vẻ ngoài nhất thời thay vì hành vi đã kiểm chứng."
+      }
+    },
+    {
+      "slug": "trd-06-tin-tuong-xay-tren-su-chinh-truc-da-kiem-nghiem",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Dành niềm tin từ sự suy xét cho những ai mà ta đã từng trải nghiệm rõ sự chính trực và trung thực của họ",
+      "title_zh": "Inquiry into the Human Mind (1823) · Chap. VI, Sect. XX",
+      "primary_source_url": "https://archive.org/details/inquiryintohuman00reidiala",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "to give that credit, from reflection, to those of whose integrity and veracity I have had experience",
+      "summary_vi": "Khép trọn cặp #82 (164/164 ấn phẩm!) bằng tầng cao nhất — Tâm & Ngôn hành: dù nét mặt và giọng nói có giá trị gợi mở đến đâu, sự tin cậy lâu dài chỉ xây dựng được qua thời gian nhờ hành vi giữ lời và lòng trung thực thật.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học nhận thức phạm vi công cộng (Thomas Reid, London: Thomas Tegg, 1823, Internet Archive). Chỉ dùng để đối chiếu sự thận trọng và khiêm tốn tránh ảo tưởng, phân tách trạng thái mơ–tỉnh, ngôn ngữ tự nhiên của nét mặt–giọng nói–cử chỉ và niềm tin dựa trên sự chính trực đã kiểm chứng — không thay thế chẩn đoán y khoa hay đoán mệnh. Tư liệu triết học để tự phản tư; không thay thế y khoa hay đoán mệnh.",
+      "author_context": {
+        "era_vi": "Ấn bản London: Thomas Tegg, 1823 (Internet Archive · inquiryintohuman00reidiala)",
+        "authors_vi": "Thomas Reid (1823 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Thận trọng và khiêm tốn giúp tránh sai lầm ảo tưởng; trạng thái mê sảng hay mộng mị dễ làm lẫn lộn thực–hư; ngôn ngữ tự nhiên gồm nét mặt, giọng nói và cử chỉ cơ thể hoạt động trước cả quy ước lời nói; nét mặt dữ hay nụ cười dịu lập tức tác động tới người đối diện; sự tin tưởng bền vững phải xây trên chính trực và trung thực đã kiểm nghiệm qua thời gian.",
+        "polemical_target_vi": "Phán đoán kiêu ngạo thiếu thận trọng, bỏ qua ngữ điệu và thái độ cơ thể khi giao tiếp, và đánh giá lòng tin chỉ bằng vẻ ngoài nhất thời thay vì hành vi đã kiểm chứng."
+      }
+    }
+  ]
+}
