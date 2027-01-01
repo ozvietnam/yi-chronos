@@ -2,16 +2,16 @@
 
 > Bản đồ tiến độ gọn (`<= 80` dòng / `<= 8 KB`). Lịch sử chi tiết lưu tại [roadmap-den-2026-12-28.md](lich-su/roadmap-den-2026-12-28.md).
 
-**Cập nhật:** 2027-01-01 (`origin/main` @ `578d725e5`) · **Live `https://kinhdich.online`:** `assets/index-zHVfRZYW.js` (`BatTuPanel-Bl4nl45Z.js`, `/api/health` → `200`, `/api/bat-tu/holistic` → `401` chủ đích). **`#1419` & `#1420` đã gộp; `ADR-0052–0055` đã hoàn tất Vòng 1→4 (`#1461`, `#1469`).**
+**Cập nhật:** 2027-01-01 (`origin/main` @ `c3fbd100a`) · **Live `https://kinhdich.online`:** `assets/index-Cd99jCBl.js` (`BatTuPanel-DcudV8tt.js`, `/api/health` → `200`, `/api/bat-tu/holistic` → `401` chủ đích). **`ADR-0052–0056` xong mốc Đợt 300 (`301` PR luồng `yi-bat-tu`, `380` mục Cặp Hình Tượng Kép Bát Tự).**
 
 ## 🎯 Bảng Đích Sứ Mệnh 4 Cột
 
-| Cột đích | Trạng thái đo thật (`578d725e5` / live `zHVfRZYW`) | Đích tiếp theo | Bằng chứng |
+| Cột đích | Trạng thái đo thật (`c3fbd100a` / live `Cd99jCBl`) | Đích tiếp theo | Bằng chứng |
 | :--- | :--- | :--- | :--- |
-| **1. Sách PDF (`PUBLIC-DOMAIN`)** | **`247` sách `content.md`** · **`197` PDF** trong `data/published` · **`192` dòng `.pdf` trong `Dockerfile`** · Nhân Tướng nối **`132/132` ấn phẩm** (`191` PDF) | Duy trì kiểm PD sạch, tái dựng PDF khi đổi nguồn | `#1337`, `#1441`, `#1443`, `#1448` |
-| **2. Trải nghiệm 3 Tầng Đời Thường (`0052–0055`)** | **Live `zHVfRZYW`:** `battu-plain-vi-card`, `battu-holistic-imagery`, `battu-three-bridge` đã chạy sống · **Trên `main`:** `holistic_verifier v2` tổ hợp toàn cục (`#1461`), `plain_tiers.py` (`#1419`), `42` Định Lý Gốc (`#1455`), `YICHRONOS-343` (`#1471`) | Gộp `#1477` (Cặp Hình Tượng Kép 10/10 Cách cục phổ thông), xác nhận `battu-combo-checks` & `battu-cachcuc-dual` lên live | `#1371`, `#1374`, `#1383`, `#1391`, `#1419`, `#1436`, `#1444`, `#1456`, `#1461`, `#1477` |
-| **3. Bảo mật, API & Dọn rò rỉ** | `POST /api/bat-tu/holistic` giữ biên `HTTP 401` chủ đích (`ADR-0055`); `#1420` lược URN nội bộ 12 chuyên khảo `tu-vi-tet-*`; `0` còn chuỗi `43.046.721` trong mã nguồn | Chốt đóng `339`, `342`, `343` trên live sau rollout `578d725e5+` | `#1341`, `#1384`, `#1401`, `#1411`, `#1420`, `#1436`, `#1471` |
-| **4. Kiểm định & Hạ tầng (`350` cổng)** | **`tests/gate_files.txt = 350`** (`EXPECTED_FILES=350`) · Toàn bộ PR Bát Tự (`#1363..#1469`) đạt `oz-pr-auditor ĐẠT` + CI xanh trên `head_sha` | Xác nhận `deploy.yml` (`53090351986`+) đưa `battu-combo-checks` ra CDN/web | `scripts/ci/gate.sh`, `#1416`, `#1444`, `#1469` |
+| **1. Sách PDF (`PUBLIC-DOMAIN`)** | **`253` sách `content.md`** · **`203` PDF** trong `data/published` · **`198` dòng `.pdf` trong `Dockerfile`** | Duy trì kiểm PD sạch, tái dựng PDF khi đổi nguồn | `#1448`, `#1464`, `#1474` |
+| **2. Trải nghiệm 3 Tầng Đời Thường (`0052–0056`)** | **Live `Cd99jCBl`:** **`5/5` khối** (`battu-plain-vi-card`, `battu-holistic-imagery`, `battu-three-bridge`, `battu-combo-checks`, `battu-cachcuc-dual`) · **Trên `main`:** đủ **`380` mục chuẩn** (`#1479/#1480/#1482/#1487/#1490/#1491/#1493`) | Gộp `#1499` (nối nốt Nạp Âm/Tiết Khí/Địa Chi giờ sinh lên UI & API), xác nhận rollout sống | `#1461`, `#1477`, `#1487`, `#1490`, `#1491`, `#1493`, `#1499` |
+| **3. Bảo mật, API & Dọn rò rỉ** | `POST /api/bat-tu/holistic` giữ `HTTP 401` chủ đích (`ADR-0055`); `0` vết `43.046.721` trong mã chạy (`api/`, `engine/`, `client/`); `#1420` lược URN nội bộ | Chốt đóng `339`, `342`, `343` trên live sau rollout `c3fbd100a+` | `#1341`, `#1401`, `#1420`, `#1436`, `#1471` |
+| **4. Kiểm định & Hạ tầng (`350` cổng)** | **`tests/gate_files.txt = 350`** (`EXPECTED_FILES=350`) · **`301` PR luồng `yi-bat-tu`** qua `oz-pr-auditor ĐẠT` (`0` P0/P1/P2) + CI xanh | Xác nhận `deploy.yml` đẩy `#1487` & `#1499` ra `kinhdich.online` | `scripts/ci/gate.sh`, `#1469`, `ADR-0056` |
 
 ## 📚 Khoá bản quyền cứng
 
@@ -20,12 +20,11 @@
 - `school == "ha-lac-xuan-cang"` (98 mục sách 1995) chặn cứng trong `engine/yi_wiki/store.py` (`#1085`).
 
 ## ✅ Chặng đã khép gần nhất
-- [x] **Vòng 1→4 Bát Tự Thực Chứng (`ADR-0052–0055`):** `#1371`, `#1374`, `#1383`, `#1388`, `#1391`, `#1398`, `#1409`, `#1416`, `#1426`, `#1432`, `#1436`, `#1444`, `#1456`, `#1461`, `#1469` (khóa `350` cổng CI).
-- [x] **Liên môn & vệ sinh (`main`):** `#1419` (`plain_tiers.py`), `#1420` (lược URN), `#1448` (Nhân Tướng `132/132`), `#1455/#1458/#1465/#1468` (Tử Vi), `#1471` (`YICHRONOS-343`).
+- [x] **Mốc Đợt 300 (`301` PR luồng `yi-bat-tu`, `ADR-0052–0056`):** phủ kín **`380` mục Cặp Hình Tượng Kép** (`#1477..#1493`), nối `#1487` vào `/api/bat-tu/holistic` & `BatTuPanel.vue`, live xác nhận `5/5` khối (`#1499` Đợt 301 đang mở chờ CI/gộp).
 
 ## 🟢 0 mục chờ CEO
 
 ## ⏭️ Việc tiếp theo
-1. Gộp `#1477` (Đợt 292 · Cặp Hình Tượng Kép Cách cục, đã `ĐẠT 0/0/0/0`) khi CI xanh.
-2. Theo dõi rollout `578d725e5+` lên `https://kinhdich.online`, xác nhận `battu-combo-checks` & `battu-cachcuc-dual` sống thật.
-3. Mời `oz-kiem-dinh` chốt đóng `339`, `342`, `343`, `#1373` (khi hồi `429`), `#1413` và `#1461`.
+1. Gộp `#1499` (Đợt 301, đã `ĐẠT 0/0/0/1`) khi CI xanh.
+2. Theo dõi rollout `#1487` & `#1499` lên `https://kinhdich.online`, xác nhận đủ `10/10` khối đời thường chạy sống.
+3. Mời `oz-kiem-dinh` chốt đóng `339`, `342`, `343`, `#1373` (khi hồi `429`), `#1413`, `#1461`, `#1477`, `#1487`, `#1499`.
