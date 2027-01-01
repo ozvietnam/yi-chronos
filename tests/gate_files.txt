@@ -331,6 +331,7 @@ tests/test_w202_pd_luanngu_manhtu.py
 tests/test_w203_pd_hieukinh_tuantu.py
 tests/test_w21_pd_yinfu_westcott.py
 tests/test_w27_pd_meihua3_cuiguanpian.py
+tests/test_w34_pd_taiqing_qimeng.py
 tests/test_w3b_pd_masterworks_6books.py
 tests/test_w6_pd_linhky_luocle.py
 tests/test_w7_pd_lyhutrung_lacluctu.py
