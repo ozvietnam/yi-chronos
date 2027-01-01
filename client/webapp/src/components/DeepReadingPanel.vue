@@ -22,10 +22,21 @@ const pdfErr = ref("");
 ghiBuoc("mo_bai_xu");
 const LS_KEY = "yi_deep_reading_job";   // nhớ job đang chạy → quay lại tự hiện
 let pollTimer = null, tickTimer = null;
+let loadSeq = 0;
+let pollSeq = 0;
+let pollFails = 0;
+const MAX_POLL_FAILS = 3;
 
 function stopTimers() {
   if (pollTimer) { clearTimeout(pollTimer); pollTimer = null; }
   if (tickTimer) { clearInterval(tickTimer); tickTimer = null; }
+}
+async function parseJsonObj(r) {
+  const d = await r.json().catch(() => null);
+  return d && typeof d === "object" && !Array.isArray(d) ? d : null;
+}
+function clearSavedJob() {
+  try { localStorage.removeItem(LS_KEY); } catch { /* noop */ }
 }
 
 const personName = computed(() => (activePerson.value ? personLabel(activePerson.value) : "người đang xem"));
@@ -68,65 +79,107 @@ function authHeaders() {
 
 // Nạp bản ĐÃ LƯU (miễn phí) khi mở panel / đổi người → không phải luận lại + trả xu lần nữa.
 async function loadLatest() {
+  const seq = ++loadSeq;
   if (!hasBirth.value) return;
   try {
     const r = await fetch(`/api/hermes/deep-reading/latest?person_key=${encodeURIComponent(personKey.value)}`,
       { headers: authHeaders(), credentials: "include" });
-    const d = await r.json();
-    if (d && d.status === "done" && d.phe_menh) result.value = d;
+    if (seq !== loadSeq || !r.ok) return;
+    const d = await parseJsonObj(r);
+    if (seq !== loadSeq || !d) return;
+    if (d.status === "done" && d.phe_menh) result.value = d;
   } catch { /* im lặng — chỉ là nạp sẵn */ }
 }
 
 async function runDeep(force = false) {
   if (!hasBirth.value) { err.value = "Người đang xem chưa có giờ sinh — chọn người có giờ sinh để luận."; return; }
+  const pk = personKey.value;
+  const seq = ++loadSeq;
+  const pSeq = ++pollSeq;
+  pollFails = 0;
   loading.value = true; err.value = ""; result.value = null; elapsed.value = 0;
   stopTimers();
   tickTimer = setInterval(() => { elapsed.value += 1; }, 1000);
   try {
     const r = await fetch("/api/hermes/deep-reading/enqueue", {
       method: "POST", headers: authHeaders(), credentials: "include",
-      body: JSON.stringify({ person_key: personKey.value, force }),
+      body: JSON.stringify({ person_key: pk, force }),
     });
-    const d = await r.json();
-    if (!r.ok) { err.value = d.detail || `Lỗi ${r.status}`; loading.value = false; stopTimers(); return; }
+    if (seq !== loadSeq) return;
+    const d = await parseJsonObj(r);
+    if (seq !== loadSeq) return;
+    if (!r.ok) {
+      err.value = (d && typeof d.detail === "string" && d.detail) || `Lỗi ${r.status}`;
+      loading.value = false; stopTimers(); return;
+    }
+    if (!d) {
+      err.value = "Dữ liệu bài đọc sâu không hợp lệ.";
+      loading.value = false; stopTimers(); return;
+    }
     if (d.status !== "processing") {     // precheck fail (not_synced/missing_birth/denied) → hiện luôn
       result.value = d; loading.value = false; stopTimers(); return;
     }
-    try { localStorage.setItem(LS_KEY, JSON.stringify({ job_id: d.job_id })); } catch { /* noop */ }
-    pollJob(d.job_id);
-  } catch (e) { err.value = String(e.message || e); loading.value = false; stopTimers(); }
+    if (!d.job_id) {
+      err.value = "Máy chủ không trả mã tác vụ đọc sâu.";
+      loading.value = false; stopTimers(); return;
+    }
+    try { localStorage.setItem(LS_KEY, JSON.stringify({ job_id: d.job_id, person_key: pk })); } catch { /* noop */ }
+    if (pSeq !== pollSeq) return;
+    pollJob(d.job_id, pSeq);
+  } catch (e) {
+    if (seq === loadSeq) { err.value = String(e?.message || e); loading.value = false; stopTimers(); }
+  }
 }
 
-async function pollJob(jobId) {
+async function pollJob(jobId, pSeq = pollSeq) {
+  if (pSeq !== pollSeq) return;
   try {
-    const r = await fetch(`/api/hermes/deep-reading/job/${jobId}`, { headers: authHeaders(), credentials: "include" });
-    const d = await r.json();
+    const r = await fetch(`/api/hermes/deep-reading/job/${encodeURIComponent(jobId)}`, { headers: authHeaders(), credentials: "include" });
+    if (pSeq !== pollSeq) return;
+    if (r.status === 404) {
+      err.value = "Không tìm thấy tiến trình bài đọc sâu. Bạn thử mở lại sau nhé.";
+      loading.value = false; stopTimers(); clearSavedJob();
+      return;
+    }
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    const d = await parseJsonObj(r);
+    if (pSeq !== pollSeq) return;
+    if (!d) throw new Error("non_json");
+    pollFails = 0;
     if (d.state === "SUCCESS") {
       if (d.result?.phe_menh) ghiBuoc("nhan_bai_xu");
-      result.value = d.result || {}; loading.value = false; stopTimers();
-      try { localStorage.removeItem(LS_KEY); } catch { /* noop */ }
+      result.value = d.result && typeof d.result === "object" && !Array.isArray(d.result) ? d.result : {};
+      loading.value = false; stopTimers(); clearSavedJob();
       return;
     }
     if (d.state === "FAILURE") {
       err.value = "Hệ thống gặp trục trặc khi soạn bài. Bạn thử lại sau ít phút nhé (nếu đã trừ xu sẽ được hoàn lại).";
-      loading.value = false; stopTimers();
-      try { localStorage.removeItem(LS_KEY); } catch { /* noop */ }
+      loading.value = false; stopTimers(); clearSavedJob();
       return;
     }
-    pollTimer = setTimeout(() => pollJob(jobId), 5000);     // PENDING/STARTED → chờ tiếp
+    pollTimer = setTimeout(() => pollJob(jobId, pSeq), 5000);     // PENDING/STARTED → chờ tiếp
   } catch {
-    pollTimer = setTimeout(() => pollJob(jobId), 8000);     // lỗi mạng tạm → thử lại
+    if (pSeq !== pollSeq) return;
+    pollFails += 1;
+    if (pollFails >= MAX_POLL_FAILS) {
+      err.value = "Không kiểm tra được tiến trình bài đọc sâu. Bạn thử tải lại trang sau ít phút.";
+      loading.value = false; stopTimers();
+      return;
+    }
+    pollTimer = setTimeout(() => pollJob(jobId, pSeq), 8000);     // lỗi mạng tạm → thử lại có trần
   }
 }
 
 function resumePending() {     // quay lại trang khi job còn chạy → tiếp tục poll, tự hiện
   let saved = null;
   try { saved = JSON.parse(localStorage.getItem(LS_KEY) || "null"); } catch { saved = null; }
-  if (saved && saved.job_id) {
+  if (saved && saved.job_id && saved.person_key === personKey.value) {
+    const pSeq = ++pollSeq;
+    pollFails = 0;
     loading.value = true; elapsed.value = 0;
     stopTimers();
     tickTimer = setInterval(() => { elapsed.value += 1; }, 1000);
-    pollJob(saved.job_id);
+    pollJob(saved.job_id, pSeq);
   }
 }
 
@@ -167,9 +220,18 @@ function onNapXong() {
 }
 
 onMounted(() => { loadLatest(); resumePending(); });
-// Đổi người đang xem → xóa kết quả cũ + nạp bản đã lưu của người mới (nếu có).
-watch(personKey, () => { result.value = null; err.value = ""; loadLatest(); });
-onUnmounted(stopTimers);
+// Đổi người đang xem → hủy mọi phiên đọc/poll cũ + nạp bản đã lưu của người mới (nếu có).
+watch(personKey, () => {
+  loadSeq += 1;
+  pollSeq += 1;
+  pollFails = 0;
+  stopTimers();
+  loading.value = false;
+  result.value = null;
+  err.value = "";
+  loadLatest();
+});
+onUnmounted(() => { loadSeq += 1; pollSeq += 1; stopTimers(); });
 </script>
 
 <template>
