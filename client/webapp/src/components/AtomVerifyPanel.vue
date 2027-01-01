@@ -18,7 +18,16 @@ const onlyDisputed = ref(false);
 const licenseFilter = ref("all"); // all | PUBLIC-DOMAIN | NOI-BO
 const loading = ref("");
 const bulkBusy = ref(false);
+const busyAtoms = ref(new Set());
 const err = ref("");
+let statsSeq = 0;
+
+function setAtomBusy(id, on) {
+  const s = new Set(busyAtoms.value);
+  if (on) s.add(id);
+  else s.delete(id);
+  busyAtoms.value = s;
+}
 
 function authHeaders() {
   const h = { "Content-Type": "application/json" };
@@ -76,8 +85,10 @@ const ghimLabel = (k) => GHIM_VI[k] || "";
 const STATUS_VI = { todo: "chưa làm", in_progress: "đang làm", done: "đã trích", verified: "đã duyệt" };
 
 async function loadStats() {
+  const sq = ++statsSeq;
   try {
     const d = await api("/stats");
+    if (sq !== statsSeq) return;
     stats.value = !Array.isArray(d) ? d : null;
   } catch (e) { /* noop */ }
 }
@@ -180,9 +191,11 @@ async function pickSection(s) {
   await reloadAtoms();
 }
 async function verify(atom, verdict) {
+  if (bulkBusy.value || busyAtoms.value.has(atom.atom_id)) return;
   const prev = atom.founder_verified;
   const targetSec = section.value;
   const targetSeq = atomSeq;
+  setAtomBusy(atom.atom_id, true);
   atom.founder_verified = verdict;           // optimistic
   try {
     await api(`/verify/${atom.atom_id}?verdict=${verdict}`, { method: "POST" });
@@ -191,6 +204,8 @@ async function verify(atom, verdict) {
   } catch (e) {
     atom.founder_verified = prev;            // rollback nếu lỗi
     if (atomSeq === targetSeq) err.value = String(e.message || e);
+  } finally {
+    setAtomBusy(atom.atom_id, false);
   }
 }
 // Chọn nhiều + duyệt HÀNG LOẠT (ui-ux-pro-max §Data Entry: duyệt từng cái mệt →
@@ -203,7 +218,7 @@ function toggleSel(id) {
 }
 async function bulkVerify(verdict) {
   if (bulkBusy.value) return;
-  const ids = [...selected.value];
+  const ids = [...selected.value].filter((id) => !busyAtoms.value.has(id));
   if (!ids.length) return;
   const idSet = new Set(ids);
   const targetSec = section.value;
@@ -340,9 +355,9 @@ onMounted(() => { loadStats(); loadBooks(); });
         </details>
         <p v-if="a.iron_rule_warning" class="av-atom-warn">⚠ {{ a.iron_rule_warning }}</p>
         <div class="av-atom-acts">
-          <button class="av-ok" :class="{ active: a.founder_verified === 1 }" @click="verify(a, 1)">✓ Đúng</button>
-          <button class="av-no" :class="{ active: a.founder_verified === -1 }" @click="verify(a, -1)">✕ Sai</button>
-          <button v-if="a.founder_verified !== 0" class="av-reset" @click="verify(a, 0)">↺</button>
+          <button type="button" class="av-ok" :class="{ active: a.founder_verified === 1 }" :disabled="bulkBusy || busyAtoms.has(a.atom_id)" @click="verify(a, 1)">✓ Đúng</button>
+          <button type="button" class="av-no" :class="{ active: a.founder_verified === -1 }" :disabled="bulkBusy || busyAtoms.has(a.atom_id)" @click="verify(a, -1)">✕ Sai</button>
+          <button v-if="a.founder_verified !== 0" type="button" class="av-reset" :disabled="bulkBusy || busyAtoms.has(a.atom_id)" @click="verify(a, 0)">↺</button>
         </div>
       </article>
     </div>

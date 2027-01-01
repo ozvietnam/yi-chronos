@@ -233,4 +233,99 @@ describe("DaiVanPanel — khóa race response về trễ & nạp lại khi đổ
       activePersonId.value = prevActive;
     }
   });
+
+  it("cắt khoảng trắng cho icon/lọc phụ tinh, che mã status thô, lọc lỗi 500 toggleCycle và nạp lại khi đổi hồ sơ trùng ngày sinh", async () => {
+    let overviewCalls = 0;
+    let failDetail = true;
+    vi.stubGlobal("fetch", vi.fn(async (_url, opt = {}) => {
+      const body = opt.body ? JSON.parse(opt.body) : {};
+      if (body.tang === "dai_van_overview") {
+        overviewCalls += 1;
+        if (overviewCalls === 2) {
+          return { ok: true, status: 200, json: async () => ({ status: "internal_err", reason: "   " }) };
+        }
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({
+            status: "ok",
+            cycles: [{ cycle_index: 0, cung_the: " Nô Bộc ", start_age: 12, end_age: 21, branch: "Tý", sao: ["Tử Vi"] }],
+          }),
+        };
+      }
+      if (body.tang === "dai_van") {
+        if (failDetail) return { ok: false, status: 500, json: async () => ({}) };
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({
+            status: "ok",
+            block: {
+              dien_giai_the_dung: "Chi tiết sạch.",
+              tu_hoa_van: [
+                { hoa: "Lộc", sao: "Thiên Lương", cung: "   ", nghia: "Rỗng" },
+                { hoa: "Kỵ", sao: "Vũ Khúc", cung: " (phụ tinh)", nghia: "Lọc" },
+                { hoa: "Khoa", sao: "Tả Phù", cung: " Nô Bộc ", nghia: "Hỗ trợ" },
+              ],
+            },
+          }),
+        };
+      }
+      return { ok: true, status: 200, json: async () => ({ status: "ok" }) };
+    }));
+
+    const { persons, activePersonId } = await import("../stores/profileStore.js");
+    const prevPersons = persons.value;
+    const prevActive = activePersonId.value;
+    try {
+      persons.value = [
+        { id: "p-t1", role: "self", name: "Song sinh 1", gender: "nam", birth_datetime_local: "1992-03-15T10:00", timezone: "Asia/Ho_Chi_Minh" },
+        { id: "p-t2", role: "other", name: "Song sinh 2", gender: "nam", birth_datetime_local: "1992-03-15T10:00", timezone: "Asia/Ho_Chi_Minh" },
+      ];
+      activePersonId.value = "p-t1";
+
+      const { default: DaiVanPanel } = await import("./DaiVanPanel.vue");
+      const host = document.createElement("div");
+      document.body.appendChild(host);
+      const app = createApp(DaiVanPanel);
+      app.mount(host);
+      try {
+        await flush();
+        expect(host.querySelector(".dv-palace")?.textContent).toContain("🤝 Cộng sự");
+
+        // Đổi sang hồ sơ trùng ngày giờ sinh -> tự nạp lại; status="internal_err" không được lộ thô
+        activePersonId.value = "p-t2";
+        await flush();
+        expect(overviewCalls).toBe(2);
+        const errOverview = host.querySelector('[role="alert"]')?.textContent || "";
+        expect(errOverview).not.toContain("internal_err");
+        expect(errOverview).toContain("Máy chủ chưa trả về dữ liệu Đại Vận");
+
+        // Tải lại thành công rồi mở chi tiết bị 500 -> che HTTP 500
+        host.querySelector(".dv-refresh").click();
+        await flush();
+        host.querySelector(".dv-head-row").click();
+        await flush();
+        const errDetail = host.querySelector('[role="alert"]')?.textContent || "";
+        expect(errDetail).not.toContain("HTTP 500");
+        expect(errDetail).toContain("Máy chủ");
+
+        // Đóng rồi mở lại khi API OK -> lọc "   " và " (phụ tinh)", chỉ giữ "Cộng sự"
+        host.querySelector(".dv-head-row").click();
+        await nextTick();
+        failDetail = false;
+        host.querySelector(".dv-head-row").click();
+        await flush();
+        const hoas = host.querySelectorAll(".dv-hoa");
+        expect(hoas).toHaveLength(1);
+        expect(hoas[0].textContent).toContain("Cộng sự");
+      } finally {
+        app.unmount();
+        host.remove();
+      }
+    } finally {
+      persons.value = prevPersons;
+      activePersonId.value = prevActive;
+    }
+  });
 });

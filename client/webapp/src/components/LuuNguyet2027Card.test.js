@@ -88,8 +88,9 @@ describe("LuuNguyet2027Card", () => {
 
   it("hỗ trợ trường hợp backend trả sẵn 'Cộng sự' và gửi tham số mui ADR-0040 cho năm 1970", async () => {
     fetchSpy.mockResolvedValue(jsonResp(makeYear(2027, "Cộng sự")));
-    const { nhoMui } = await import("../lib/dongHo.js");
-    nhoMui("1970-06-15T07:00", "Etc/GMT-8");
+  const { nhoMui } = await import("../lib/dongHo.js");
+  nhoMui("1970-06-15T07:00", "Etc/GMT-8");
+  try {
     app = createApp(LuuNguyet2027Card, { birthDatetimeLocal: "1970-06-15T07:00" });
     app.mount(host);
     const det = host.querySelector('[data-test="luu-nguyet-2027"]');
@@ -99,6 +100,9 @@ describe("LuuNguyet2027Card", () => {
 
     expect(fetchSpy.mock.calls[0][0]).toContain("mui=Etc%2FGMT-8");
     expect(host.textContent).toContain("Cộng sự");
+  } finally {
+    nhoMui("1970-06-15T07:00", "");
+  }
   });
 
   it("chưa có ngày sinh thì hướng dẫn rõ và không gọi mạng", async () => {
@@ -356,5 +360,59 @@ describe("LuuNguyet2027Card", () => {
     state.birth = "1991-06-18T09:00";
     await flush();
     expect(btCalls).toBe(callsBeforeClear);
+  });
+
+  it("cung_luu_nguyet chỉ chứa khoảng trắng không hiện 'cung Chung' và ẩn ghi chú khi phuong_an_nhuan=null", async () => {
+    fetchSpy.mockImplementation(async (url) => {
+      if (String(url).includes("/api/tu-vi/luu-nien-12-thang")) {
+        return jsonResp({
+          luu_nien: { ba_tang_nam: { tang_1_doi_thuong: "Năm không nhuận.", tang_3_nguon_co_hoc: "Đinh Mùi" } },
+          phuong_an_nhuan: null,
+        });
+      }
+      return jsonResp(makeYear(2027));
+    });
+    app = createApp(LuuNguyet2027Card, { birthDatetimeLocal: "1990-05-17T08:30" });
+    app.mount(host);
+    const det = host.querySelector('[data-test="luu-nguyet-2027"]');
+    det.open = true;
+    det.dispatchEvent(new Event("toggle"));
+    await flush();
+    const bt = host.querySelector('[data-test="ln27-ba-tang"]');
+    bt.open = true;
+    bt.dispatchEvent(new Event("toggle"));
+    await flush();
+    expect(bt.querySelector('[data-test="ln27-nhuan-note"]')).toBeNull();
+    app.unmount();
+
+    // Trường hợp cung chỉ có khoảng trắng -> rơi về câu Đằng Sơn chung, không bịa "cung Chung"
+    fetchSpy.mockImplementation(async (url) => {
+      if (String(url).includes("/api/tu-vi/luu-nien-12-thang")) {
+        return jsonResp({
+          luu_nien: { ba_tang_nam: { tang_1_doi_thuong: "Năm có tháng nhuận.", tang_3_nguon_co_hoc: "Đinh Mùi" } },
+          phuong_an_nhuan: {
+            thang_nhuan: 6,
+            gan_thang_truoc: { thang_am: 6, cung_luu_nguyet: "   " },
+            gan_thang_sau: { thang_am: 7, cung_luu_nguyet: "   " },
+          },
+        });
+      }
+      return jsonResp(makeYear(2027));
+    });
+    host.innerHTML = "";
+    app = createApp(LuuNguyet2027Card, { birthDatetimeLocal: "1990-05-17T08:30" });
+    app.mount(host);
+    const det2 = host.querySelector('[data-test="luu-nguyet-2027"]');
+    det2.open = true;
+    det2.dispatchEvent(new Event("toggle"));
+    await flush();
+    const bt2 = host.querySelector('[data-test="ln27-ba-tang"]');
+    bt2.open = true;
+    bt2.dispatchEvent(new Event("toggle"));
+    await flush();
+    const note = bt2.querySelector('[data-test="ln27-nhuan-note"]')?.textContent || "";
+    expect(note).toContain("tháng 6 nhuận");
+    expect(note).toContain("tham khảo song song");
+    expect(note).not.toContain("cung Chung");
   });
 });
