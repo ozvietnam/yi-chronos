@@ -5,30 +5,30 @@
 > Nguồn thư mục: Internet Archive / Google Books.
 
 ✅ **Trạng thái bản quyền (cập nhật `2027-01-01T00:00:00Z`):** Ấn bản gốc năm **1931** tại Hoa Kỳ
-đã hoàn tất thời hạn bảo hộ 95 năm và bước vào **phạm vi công cộng Hoa Kỳ** (xác minh sống bởi
-`scripts/check_campbell_1931_gate.py --json`: `status = "allowed"`). Phạm vi này **không** áp dụng
+đã hoàn tất thời hạn bảo hộ 95 năm và bước vào **phạm vi công cộng Hoa Kỳ** (đã xác minh tự động
+theo giờ UTC thật sau mốc mở khóa). Phạm vi này **không** áp dụng
 cho các bản tái bản hoặc phụ lục biên tập sau năm 1931.
 
 > **Trung thực nguồn tư liệu:** Kho lưu trữ hiện **chưa chứa bản quét gốc in năm 1931**. Ấn bản
-> PDF `v1.0` (`campbell-1931-inclusion-tham-chieu-viet-v1.0.pdf`, 5 trang A4) là **hồ sơ phương pháp
+> PDF `v1.0` (5 trang A4) là **hồ sơ phương pháp
 > và kiểm định tỷ lệ nền tiếng Việt chống hiệu ứng Barnum** — không bịa trích dẫn nguyên văn từ
 > bản in chưa xác thực.
 
 ---
 
-## I. Inclusion Table (Bảng Bao Hàm) — cống hiến đặc trưng
+## I. Bảng Bao Hàm (Inclusion Table) — cống hiến đặc trưng
 
 Campbell phổ biến **Bảng Bao Hàm**: đếm **mỗi chữ số 1–9 xuất hiện bao nhiêu lần** trong
 tên đầy đủ. Bức tranh tần suất này cho thấy:
 
-- **Số trội** (xuất hiện nhiều) = năng lực/chủ đề nổi bật → gốc của **Hidden Passion**.
-- **Số thiếu** (không xuất hiện) = **Karmic Lessons (Bài Học Nghiệp)** — kỹ năng ít gặp, gợi ý chủ động rèn.
+- **Số trội** (xuất hiện nhiều) = năng lực/chủ đề nổi bật → gốc của **Đam Mê Ẩn** (*Hidden Passion*).
+- **Số thiếu** (không xuất hiện) = **Bài Học Rèn Luyện** (*Karmic Lessons*) — kỹ năng ít gặp, gợi ý chủ động rèn.
 
-→ Engine YI-Chronos đã có `inclusion_table`, `karmic_lessons`, `hidden_passion` và `subconscious_self`.
+→ Hệ thống Thần Số Học của YI-Chronos đã tích hợp đủ bảng tần suất 1–9, bài học số thiếu, đam mê ẩn và chỉ số tự ứng biến.
 
-## II. Karmic Lessons vs Karmic Debt (đừng nhầm)
+## II. Bài Học Rèn Luyện vs Nợ Rèn Luyện (đừng nhầm)
 
-| | Karmic Lessons (Campbell) | Karmic Debt (13/14/16/19) |
+| | Bài Học Rèn Luyện (Campbell) | Nợ Rèn Luyện (13/14/16/19) |
 |---|---|---|
 | Nguồn | Số 1–9 **thiếu** trong tên | Bước trung gian = 13/14/16/19 |
 | Nghĩa | Phẩm chất ít gặp, cần rèn | Mất cân bằng cần quan sát |
@@ -43,6 +43,6 @@ tên đầy đủ. Bức tranh tần suất này cho thấy:
 
 ## IV. Trạng thái phát hành (2027-01-01)
 
-- ✅ Cổng kiểm khóa `scripts/check_campbell_1931_gate.py --json`: `allowed` (`violations = []`).
-- ✅ Hồ sơ PDF A4 `v1.0`: `data/published/campbell-1931-inclusion-tham-chieu-viet-v1.0.pdf` (5 trang, 88.977 B).
+- ✅ Kiểm định bản quyền tự động theo giờ UTC thật: **đã mở khóa hợp lệ** (0 vi phạm).
+- ✅ Hồ sơ PDF A4 `v1.0`: **5 trang** đã xuất bản trong Thư viện công cộng.
 - [ ] Gắn bản quét gốc ấn bản in `1931` xác thực để dịch nguyên văn và nâng lên `v2.0`.
