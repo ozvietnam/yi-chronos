@@ -767,7 +767,8 @@ def _dinh_thoi(la_so: dict, age: int, phu_the_idx: int) -> dict:
     luu_nien_gan: list[dict] = []
     try:
         from engine.tu_vi.dai_van_luu_nien_phu_the import luu_nien_phu_the_markers
-        cur_year = datetime.now().year
+        from engine.tu_vi.from_birth import nam_am_lich_hien_tai
+        cur_year = nam_am_lich_hien_tai()
         luu_nien_gan = luu_nien_phu_the_markers(la_so, year_range=(cur_year, cur_year + 3))
     except Exception:  # noqa: BLE001 — thiếu module/field không được sập định thời
         luu_nien_gan = []
