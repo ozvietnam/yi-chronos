@@ -5364,7 +5364,7 @@
       "source_note_vi": "Trích nguyên văn từ bảng điều văn (bộ Thiết Bản Thần Số Đồ Giải, mục số 9003; đồng dạng mục số 9303: 父命午年生方合。). Lưu ý mẫu 9253 (父命蛇年生方合。) trong phép Khảo Khắc là dạng tái dựng do bản quét khuyết trang.",
       "author_context": {
         "era_vi": "Thanh – truyền bản Thiết Bản Thần Số & Đồ Giải",
-        "authors_vi": "Cổ pháp Khảo Thời Định Khắc (tái dựng có đối chiếu trong yi-chronos)",
+        "authors_vi": "Cổ pháp Khảo Thời Định Khắc (tái dựng có đối chiếu)",
         "foundational_axioms_vi": "Phép Hà Lạc phối số trụ năm lập quẻ lấy hào Phụ Mẫu đối chiếu sinh tiêu cha/mẹ.",
         "polemical_target_vi": "Tránh bỏ sót 12/60 trụ năm khuyết hào Phụ Mẫu hiện khi không tra Phục Thần."
       },
@@ -5532,7 +5532,7 @@
         "DOI_NGAU_BIEN_PHAP"
       ],
       "source_quote_zh": "元之元，一；元之會，十二；元之運，三百六十；元之世，四千三百二十。",
-      "summary_vi": "Quét vét cạn 129.600/129.600 năm từ mốc -67016 xác nhận bất biến phân cấp: 1 Nguyên = 12 Hội = 360 Vận = 4.320 Thế (30 năm/Thế), neo năm 304 CN = Thế 2245. Bảng phẳng nam_que.py giữ đúng biên trung thực 32/32 năm (1988–2019) trả None thay vì suy ngoại.",
+      "summary_vi": "Quét vét cạn 129.600/129.600 năm từ mốc -67016 xác nhận bất biến phân cấp: 1 Nguyên = 12 Hội = 360 Vận = 4.320 Thế (30 năm/Thế), neo năm 304 CN = Thế 2245. Bảng phẳng phép tính năm-quẻ giữ đúng biên trung thực 32/32 năm (1988–2019) trả None thay vì suy ngoại.",
       "source_note_vi": "Trích Hoàng Cực Kinh Thế (PUBLIC-DOMAIN) và số liệu kiểm chứng phân cấp Nguyên–Hội–Vận–Thế (129.600 năm).",
       "author_context": {
         "era_vi": "Bắc Tống (Thiệu Ung, 1011–1077)",
@@ -5587,7 +5587,7 @@
           "claim_id": "clm-hoang-cuc-nguyen-hoi-van-the-129600-c1",
           "claim_type": "CLAIM",
           "school": "hoang_cuc",
-          "statement_vi": "Đạt bất biến tuyệt đối 129.600/129.600 năm (12 Hội, 360 Vận, 4.320 Thế); riêng bảng nam_que.py trả None đủ 32/32 năm 1988–2019.",
+          "statement_vi": "Đạt bất biến tuyệt đối 129.600/129.600 năm (12 Hội, 360 Vận, 4.320 Thế); riêng bảng phép tính năm-quẻ trả None đủ 32/32 năm 1988–2019.",
           "epistemic_tier": "TIER_B_MEASURED_CORPUS"
         },
         {
@@ -5610,7 +5610,7 @@
           "claim_id": "clm-hoang-cuc-nguyen-hoi-van-the-129600-rev1",
           "claim_type": "REVERSAL_BOUNDARY",
           "school": "hoang_cuc",
-          "statement_vi": "Khi năm cần tra rơi vào vùng khuyết 1988–2019 của nam_que.py hoặc ngoài biên Nguyên, trả None / ValueError thay vì tự bịa quẻ.",
+          "statement_vi": "Khi năm cần tra rơi vào vùng khuyết 1988–2019 của phép tính năm-quẻ hoặc ngoài biên Nguyên, trả None / ValueError thay vì tự bịa quẻ.",
           "epistemic_tier": "TIER_B_MEASURED_CORPUS"
         }
       ],

@@ -1634,7 +1634,7 @@
           "han_co": "交集",
           "han_thuong": "詞彙重疊度比",
           "viet_han_viet": "Giao Tập",
-          "viet_giai_nghia": "Phần từ khóa lặp lại giữa hai văn bản — tử số của tỷ lệ mức trùng lặp từ vựng |A ∩ B| / |A ∪ B|."
+          "viet_giai_nghia": "Phần từ khóa lặp lại giữa hai văn bản — tử số của tỷ lệ trùng lặp từ vựng |A ∩ B| / |A ∪ B|."
         },
         {
           "han_co": "區辨",
@@ -1677,7 +1677,7 @@
           "claim_id": "clm-tvt-10-e",
           "claim_type": "EVIDENCE",
           "school": "tu_vi",
-          "statement_vi": "Tỷ lệ mức trùng lặp từ vựng |A ∩ B| / |A ∪ B| đặt ngưỡng cảnh báo 0,15 (sẽ tiếp tục cập nhật khi hoàn tất bộ đo hợp nhất trên kho chính).",
+          "statement_vi": "Tỷ lệ trùng lặp từ vựng |A ∩ B| / |A ∪ B| đặt ngưỡng cảnh báo 0,15 (sẽ tiếp tục cập nhật khi hoàn tất bộ đo hợp nhất).",
           "source_urn": "urn:yi:repo:docs/nghien-cuu-tu-vi/04-GIAI-PHAU-TO-HOP-SAO-TREN-CUNG-TRONG-LUAN-GIAI.md:L1-L40",
           "source_quote_zh": "",
           "epistemic_tier": "TIER_B_MEASURED_CORPUS"
