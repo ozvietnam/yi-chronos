@@ -30,19 +30,19 @@ const DERIVED_HEX_LABEL = Object.freeze({
 });
 
 const ELEMENT_COLOR = {
-  kim: "#c0a878",
-  hỏa: "#d65a4a",
-  mộc: "#5ab07a",
-  thủy: "#3a6cb0",
-  thổ: "#9a7b4a",
+  kim: "var(--hanh-kim)",
+  hỏa: "var(--read-vermilion-text)",
+  mộc: "var(--read-green)",
+  thủy: "var(--astro-water)",
+  thổ: "var(--astro-earth)",
 };
 
 const INTERACTION_COLOR = {
-  "đồng chi": "#9adfe5",
-  "lục hợp": "#5ab07a",
-  "tam hợp": "#5ab07a",
-  "xung": "#d65a4a",
-  "trung tính": "#888",
+  "đồng chi": "var(--astro-air)",
+  "lục hợp": "var(--read-green)",
+  "tam hợp": "var(--read-green)",
+  "xung": "var(--read-vermilion-text)",
+  "trung tính": "var(--read-text-dim)",
 };
 
 const CLASH_LABEL = {

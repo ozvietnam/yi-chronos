@@ -18,12 +18,12 @@ import { useActivePersonBirth } from "../stores/useActivePersonBirth.js";
 import ActivePersonBar from "./ActivePersonBar.vue";
 
 const DOMAIN_COLOR = {
-  decision:  "#e8c95a",
-  work:      "#9a7b4a",
-  finance:   "#c0a878",
-  relations: "#3a6cb0",
-  health:    "#5ab07a",
-  creative:  "#d65a4a",
+  decision:  "var(--read-han)",
+  work:      "var(--astro-air)",
+  finance:   "var(--hanh-kim)",
+  relations: "var(--astro-water)",
+  health:    "var(--read-green)",
+  creative:  "var(--read-vermilion-text)",
 };
 
 const DOMAIN_LABEL_VI = {
