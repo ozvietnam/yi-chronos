@@ -707,3 +707,27 @@ Giữ nguyên các mục `1–4` của mốc `100` PR ở trên để tương th
 ### 27.2. Trạng thái bất biến & bàn giao liên viện
 - **`data/tu_vi/goc_khi.json`:** giữ trung thực **`76`** mục chưa dẫn (`chua_ro=15, nguoc=31, so_dem=19, di_kem=11`); **`63/63`** Định Lý Gốc (`14` nhãn, `min=3`); **`31/31`** Hình Tượng Hiện Đại (`14` + `13` + `4`); **`GIU = {}`**.
 - **Bàn giao liên viện `[NO-ACK]`:** đã báo `oz/yi-bat-tu` lỗi `api/bat_tu_holistic.py:103` fallback cứng `105.85°E` cho mọi múi giờ (`01a2d179-227a-70b1-b937-9c033c6afa8b`), song song ghi nhận `engine/bat_tu/cast.py:96`.
+
+## 28. Mốc `376` PR, Đồng Nhất `ISO_Z_RE` (`re.ASCII`), Canary Zero-PII & Xác Thực Sống `kinhdich.online`
+
+> **Quy ước kiểm đếm:** `369` (Mục 27) `+ 7` PR chuỗi `yi-tu-vi` đã gộp (`#1801, #1807, #1808, #1809, #1819, #1820, #1821`) `= 376` PR đã gộp; **`85`** chuyên khảo (`01..85`); **`47`** ấn phẩm PDF A4 mới (`831` trang, **`17.852.458 B`** — kế thừa từ Mục 14–27). Trên `origin/main @ 9471fd022`, Docker nhúng tường minh **`275` PDF công cộng** (`_extract_embedded_pdf_copies`, giữ nguyên **`35` layer Stage 2**).
+
+### 28.1. Danh sách `+7` PR mới đã gộp (`#1801..#1821`)
+
+| PR | Đợt | Commit gộp (`main`) | Nội dung chính |
+| ---: | ---: | --- | --- |
+| `#1801` | 373 | `af7499ea9` | Siết `_ISO_Z_RE` (`\A...\Z`, `[.,]`) dùng `.match()` trong `core/doi_gio.py`, chặn quirk Python 3.14 và tránh trùng chuỗi con `"llm"` trong `test_khong_goi_may_viet`. |
+| `#1807` | 375 | `6053b20d2` | Xóa sạch `7` lời gọi `logger.exception(...)` cuối cùng rò traceback/PII ở `api/tu_vi_3layer.py` (`5`) & `api/tu_vi_routes.py` (`2`); siết cổng AST `test_dot367`. |
+| `#1808` | 376 | `25e574b18` | Đồng bộ `_ISO_Z_RE` (`\A...\Z`, `[.,]`) ở `core/true_solar_time.py` và siết `test_dot372` dùng `Etc/GMT-8` bắt hồi quy naive-parse. |
+| `#1809` | 377 | `b20151f03` | Cập nhật Tổng Mục Lục Mục 27 (mốc `369` PR, `269` PDF Docker) & khóa `test_dot377_index_369.py`. |
+| `#1819` | 378 | `a31ca8ad1` | Gom **một hằng duy nhất** `ISO_Z_RE` (`re.ASCII`, `\A...\Z`, `[.,]`) + `norm_iso_z()` tại `core/doi_gio.py` dùng chung 4 tệp (`doi_gio`, `true_solar_time`, `from_birth`, `api/tu_vi_routes`). |
+| `#1820` | 379 | `4574e9939` | Khóa kiểm thử canary runtime vĩnh viễn cho `yi_tuvi_cdk_luan_noi_tam` Zero-PII (`HTTP 422`, `exc_info is None`) và cập nhật docstring `test_dot183_safety_and_api_polish.py`. |
+| `#1821` | 380 | `9471fd022` | Nhãn mặc định tỉnh/thành động theo múi giờ ở `HolisticTuViPanel.vue` (chỉ hiện `105,85°E Hà Nội` cho múi VN) và bỏ hậu tố `(Vô Chính Diệu)` khỏi tiêu đề T1 `vo_chinh_dieu`. |
+
+### 28.2. Xác thực sống trên `https://kinhdich.online` & khép bàn giao liên viện
+- **`Asia/Bangkok`, `1990-08-14T10:50`:** `lon_deg=105.0, longitude_offset_min=0.0, solar_datetime=1990-08-14T10:44` (`#1782` sống).
+- **`Asia/Ho_Chi_Minh`, `1970-06-15T07:30+07:00`:** `clock_datetime=1970-06-15T07:30, solar_datetime=1970-06-15T07:33, Thìn` (`#1799` sống).
+- **`Etc/GMT-8`, `1975-06-13T00:30+08:00`:** `clock_datetime=1975-06-12T23:30, solar_datetime=1975-06-12T23:30, Tý` (`#1799` sống).
+- **`Asia/Ho_Chi_Minh`, `1990-08-14T03:50:00z`:** `clock_datetime=1990-08-14T10:50, solar_datetime=1990-08-14T10:48, Tỵ`; chuỗi lỗi `03:50:00zz` & `1990-08-14z` trả `HTTP 422` (`#1783/#1797/#1800/#1801/#1802/#1808` sống).
+- **Khép bàn giao liên viện `[NO-ACK]`:** cả 2 mục báo sang `oz/yi-bat-tu` ở Mục 27 đã được sửa trên `main` (`engine/bat_tu/cast.py:96` qua `#1779` `a25139806`; `api/bat_tu_holistic.py:103` qua `#1784` `14225721e`).
+- **Bất biến:** **`63/63`** Định Lý Gốc (`14` nhãn, `min=3`); **`31/31`** Hình Tượng Hiện Đại (`14` + `13` + `4`); `goc_khi.json` giữ trung thực **`76`** mục chưa dẫn (`chua_ro=15, nguoc=31, so_dem=19, di_kem=11`); **`GIU = {}`**.
