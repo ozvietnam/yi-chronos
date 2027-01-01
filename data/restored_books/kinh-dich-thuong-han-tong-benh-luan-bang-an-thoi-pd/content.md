@@ -52,7 +52,7 @@ Hiếm có bộ sách y học nào mang giá trị sử học — văn học đ�
 
 ## Khí chất y đức của Bàng An Thường qua ngòi bút Hoàng Đình Kiên
 - *Hoàng Đình Kiên* phác họa *Bàng An Thường* cực kỳ sống động: thuở trẻ hào hiệp, mê gà chọi cờ vây, đến trung niên bỗng **khép cửa nghiền ngẫm Thần Nông, Hoàng Đế, Biển Thước, Bát thập nhất nan kinh, Hoàng Phủ Mật Giáp Ất**; chữa bệnh **không phân giàu nghèo, coi nhẹ tiền bạc như phân đất, nhẫn nại như mẹ hiền**, chăm sóc từng bữa ăn giấc ngủ cho người bệnh.
-- *Đề yếu* dòng 26–35 dẫn thêm lời khen của *Trương Lỗi*: người *Hoài Nam* ca ngợi *An Thường* giỏi đến mức **có thể nói chuyện trực tiếp với bệnh Thương Hàn** (*năng dữ Thương Hàn thuyết thoại*) — và bóc trần việc *Diệp Mộng Đắc* chê ông trong *Tị thử lục thoại* có khả năng xuất phát từ **thành kiến phe phái Thái Kinh đối với bạn cũ của Tô — Hoàng**!
+- *Đề yếu* dòng 26–36 dẫn thêm lời khen của *Trương Lỗi*: người *Hoài Nam* ca ngợi *An Thường* giỏi đến mức **có thể nói chuyện trực tiếp với bệnh Thương Hàn** (*năng dữ Thương Hàn thuyết thoại*) — và bóc trần việc *Diệp Mộng Đắc* chê ông trong *Tị thử lục thoại* có khả năng xuất phát từ **thành kiến phe phái Thái Kinh đối với bạn cũ của Tô — Hoàng**!
 
 ---
 
@@ -83,7 +83,7 @@ Nếu ba quyển đầu bám chặt trục *Trương Trọng Cảnh*, thì ba qu
 <!-- page 6 -->
 # Hai phụ lục độc đáo: Âm Huấn (866 chữ) và Tu Trị Dược Pháp (1.622 chữ)
 
-Nhiều bản trích lược chỉ giữ 6 quyển chính văn mà cắt bỏ hai tệp phụ do học trò *Đổng Bỉnh* phụ biên năm *1113*. Trong bản phục chế này, cả hai đều được **giữ nguyên và tách bạch số liệu**.
+Nhiều bản trích lược chỉ giữ 6 quyển chính văn mà cắt bỏ hai tệp phụ do học trò *Đổng Bỉnh* phụ biên năm *1113* (lưu ý cuối *Tu Trị Dược Pháp* đề họ *Ngụy Bỉnh*, khác với *Đổng Bỉnh* trong *Đề yếu* và trang đầu). Trong bản phục chế này, cả hai đều được **giữ nguyên và tách bạch số liệu**.
 
 ## Tệp 01 — Thương Hàn Luận Âm Huấn (866 chữ / 43 dòng)
 - Là một **bảng từ điển giải âm kiểu phiên thiết** ngắn gọn nhưng cực chuẩn xác cho các chữ khó ngay trong *Tự luận* và *Thương Hàn Luận* (*Tí, Bác, Chướng, Thúy, Thoát, Gian, Đạn, Hạc, Chiêm, Tiết*).
@@ -121,8 +121,8 @@ Toàn bộ con số dưới đây được kiểm đo trực tiếp trên **6 qu
 | **Sài hồ / Tứ nghịch / Thừa khí** | **40 / 33 / 28** | Nhóm hòa giải, hồi dương và công hạ phân bổ rất cân đối |
 | **Ngũ linh / Bạch hổ** | **14 / 12** | Vừa đủ dùng cho thủy nhiệt và Dương minh nhiệt thịnh |
 | **Tố Vấn / Trọng Cảnh** | **16 / 11** | Hai nguồn gốc cao nhất trong 6 quyển chính văn |
-| **Tôn Chân Nhân & Thiên Kim** | **7** | Kế thừa kho phương đời *Đường* |
-| **Vương Thúc Hòa / Hoa Đà / Nan kinh** | **4 / 4 / 2** | **Nội kinh** và **Linh khu** đều **0** lượt trực tiếp; **Tô Thức** chỉ xuất hiện ở *Nguyên tự* và *Đề yếu* (**0** trong 6 quyển) |
+| **Tôn Chân Nhân & Thiên Kim** | **6** (loại 1 thành ngữ *Thiên kim bất truyền*) | Kế thừa kho phương đời *Đường* (3 *Tôn Chân Nhân*, 1 *Tôn Tư Mạc*, 2 *Thiên Kim*) |
+| **Vương Thúc Hòa / Hoa Đà / Nan kinh** | **4 / 6** (4+2 dị thể) **/ 2** | **Nội kinh** và **Linh khu** đều **0** lượt trực tiếp; **Tô Thức** chỉ xuất hiện ở *Nguyên tự* và *Đề yếu* (**0** trong 6 quyển) |
 
 ---
 
@@ -141,7 +141,7 @@ Toàn bộ con số dưới đây được kiểm đo trực tiếp trên **6 qu
 | **Mạch** (mạch tượng) | **132** | **175** | **307** | Mất **57%** nếu bỏ dạng dị thể |
 | **Chứng** (triệu chứng) | **208** | **1** | **209** | Gần như **99,5%** dùng chữ chính thể |
 | **Tán** (bột thuốc) | **126** | 0 | **126** | **0** dị thể cổ |
-| **Tả** (tiêu chảy / tả hỏa) | **28** | 0 | **28** | **0** dị thể cổ |
+| **Tả** (tiêu chảy / tả hỏa) | **8** | **20** | **28** | Dị thể cổ chiếm **71,4%** (*lưu ý bắt buộc gộp khi tìm*) |
 
 ## Nhận xét kỹ thuật đối với chữ Tô Thức và Hoàng Đình Kiên
 Cả *Nguyên tự* lẫn *Đề yếu* kể rất kỹ quan hệ với *Tô Thức*, nhưng bên trong 6 quyển chính văn chữ **Tô Thức / Đông Pha** đạt **0** lượt — nhắc lại kỷ luật đọc sách chuẩn: **mọi nhận định phải ghi rõ phạm vi nằm ở tệp phụ hay trong 6 quyển chính văn**!

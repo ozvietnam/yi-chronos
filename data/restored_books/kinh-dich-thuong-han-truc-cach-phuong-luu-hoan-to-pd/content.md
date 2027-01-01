@@ -37,7 +37,7 @@ Khi kiểm kê nguồn *Văn Uyên Các Tứ Khố Toàn Thư*, danh mục con d
 | **Tệp 04 — Tự** | 361 chữ / 19 dòng | 361 chữ / 19 dòng | Lời tựa ghi gặp *Lưu Thủ Chân*, phê bình *Chu Hoằng* |
 | **Tệp 05 — Đề yếu (1781)** | 358 chữ / 25 dòng | **351 chữ / 24 dòng** | Đã tách 1 dòng tổng hiệu quan *Lục Phí Trì* (7 chữ) |
 | **Tổng 3 quyển chính văn** | 29.733 chữ / 1.681 dòng | **29.712 chữ / 1.678 dòng** | Tách đủ 3/3 dòng tiêu đề lặp cuối quyển (21 chữ / 3 dòng) |
-| **Tổng 6 tệp nội dung thực** | 30.510 chữ / 1.737 dòng | **30.482 chữ / 1.733 dòng** | Mốc chuẩn sau tách 4 dòng chân trang (28 chữ) |
+| **Tổng 6 tệp nội dung thực** | 30.510 chữ / 1.737 dòng | **30.482 chữ / 1.733 dòng** | Mốc chuẩn sau tách 4 dòng chân trang (28 chữ; thống kê giữ từng dòng riêng không nối qua xuống dòng) |
 | **2 tệp con trỏ chuyển hướng** | *Đã loại khỏi bộ đếm* | *0 chữ chính văn mới* | Trỏ thẳng sang *Quyển Thượng* và *Quyển Hạ* của bộ *Tiêu Bản* (Đợt 118) |
 
 ## Nhận xét cấu trúc mất cân xứng của 3 quyển
@@ -120,7 +120,7 @@ So với bộ *Tiêu Bản*, bộ *Trực Cách Phương* cho thấy **tỷ tr�
 | **Quế chi** | **30** | Kinh phương giải cơ phát hãn |
 | **Sài hồ** | **20** | Điều hòa bán biểu bán lý |
 | **Ma hoàng** | **17** | Gộp cả chính thể và giản thể chữ *hoàng* |
-| **Lương cách** | **12** | Phương thanh thượng tiết hạ của dòng *Hà Gian* |
+| **Lương cách** | **19** (12 chính + 7 dị thể) | Phương thanh thượng tiết hạ của dòng *Hà Gian* (riêng *Lương cách tán* là 12) |
 | **Giải độc / Ngũ linh** | **11 / 11** | Hai trục thanh tam tiêu và lợi thủy |
 | **Thiên thủy / Bạch hổ** | **10 / 10** | Thanh thử lợi tiểu và thanh Dương minh khí nhiệt |
 | **Tứ nghịch** | **9** | Cân bằng âm dương quyết nghịch |
@@ -199,5 +199,5 @@ Việc ghép **Lưu Hoàn Tố** (*Kim*, cực thịnh hàn lương) chung đợ
 - **Tác phẩm:** *Thương Hàn Trực Cách Phương* (3 quyển *Văn Uyên Các Tứ Khố Toàn Thư*, Tử bộ 5, Y gia loại, quyển *0744*, **6 tệp nội dung thực**, đã loại 2 con trỏ chuyển hướng).
 - **Tác giả đề danh:** *Lưu Hoàn Tố* (*Thủ Chân, Hà Gian*, đời *Kim*; *Đề yếu* 12/1781 nêu thêm *Cát Ung* và *Địch Công*).
 - **Quy mô chuẩn sau tách chân trang:** **29.712 chữ / 1.678 dòng** ở 3 quyển chính văn; **30.482 / 1.733** ở 6 tệp thực (30.510 / 1.737 trước tách).
-- **Tần suất nổi bật:** **Nhiệt 755 · Hàn 362 · Hạ 360 · Hãn 226 · Táo 128 · Phong 91 · Thấp 86 · Thừa khí 79 · Hỏa 64 · Thổ 57 · Quế chi 30 · Sài hồ 20 · Ma hoàng 17 · Lương cách 12 · Kháng tắc hại 4**.
+- **Tần suất nổi bật:** **Nhiệt 755 · Hàn 362 · Hạ 360 · Hãn 226 · Táo 128 · Phong 91 · Thấp 86 · Thừa khí 79 · Hỏa 64 · Thổ 57 · Quế chi 30 · Sài hồ 20 · Ma hoàng 17 · Lương cách 19 · Kháng tắc hại 4**.
 - **Giá trị liên thông kho thư viện:** Mảnh ghép then chốt của phái *Hà Gian* trong cụm *Đông Y Vận Khí*, đối thoại trực tiếp với *Tiêu Bản* (Đợt 118) và *Tổng Bệnh Luận* (Đợt 120).
