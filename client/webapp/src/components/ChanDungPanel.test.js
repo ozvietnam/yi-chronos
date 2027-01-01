@@ -163,4 +163,27 @@ describe("ChanDungPanel — dọn history, kiểm ok !== true, HTTP 200 non-JSON
     expect(host.querySelector('[data-test="chan-dung-thanso-dual"]')).toBeNull();
     expect(host.textContent).not.toContain("[object Object]");
   });
+
+  it("hiển thị cung no_boc là 'Cộng sự' thay vì 'Nô Bộc'", async () => {
+    vi.stubGlobal("fetch", vi.fn(async (url) => {
+      if (String(url).includes("/api/chan-dung")) {
+        return new Response(JSON.stringify({
+          ...cdPayload("Nhật chủ A"),
+          menh: {
+            menh_cung: "Dần",
+            cuc: "Thủy nhị cục",
+            menh_chu: "Lộc Tồn",
+            than_chu: "Thiên Tướng",
+            dai_van_hien_tai: { start_age: 32, end_age: 41, fn: "no_boc" },
+          },
+        }), { status: 200 });
+      }
+      return new Response(JSON.stringify({ castings: [] }), { status: 200 });
+    }));
+    app = createApp({ render: () => h(ChanDungPanel) });
+    app.mount(host);
+    await flush();
+    expect(host.querySelector(".cd-daivan")?.textContent).toContain("vận cung Cộng sự");
+    expect(host.textContent).not.toContain("Nô Bộc");
+  });
 });

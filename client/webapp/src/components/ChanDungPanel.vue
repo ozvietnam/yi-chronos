@@ -63,7 +63,7 @@ function stripMd(s) { return (s || "").replace(/\*\*/g, "").replace(/^#+\s*/gm, 
 
 const PALACE_VI = {
   menh: "Mệnh", huynh_de: "Huynh Đệ", phu_the: "Phu Thê", tu_tuc: "Tử Tức", tai_bach: "Tài Bạch",
-  tat_ach: "Tật Ách", thien_di: "Thiên Di", no_boc: "Nô Bộc", quan_loc: "Quan Lộc",
+  tat_ach: "Tật Ách", thien_di: "Thiên Di", no_boc: "Cộng sự", quan_loc: "Quan Lộc",
   dien_trach: "Điền Trạch", phuc_duc: "Phúc Đức", phu_mau: "Phụ Mẫu",
 };
 function fnLabel(fn) { return PALACE_VI[fn] || fn || ""; }
