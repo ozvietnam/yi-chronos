@@ -88,6 +88,27 @@ describe("3 bảng thư viện Tử Vi — báo lỗi HTTP 502 sạch thay vì l
               co_ban: { ten_vi: "Vô Chính Diệu", is_phu_tinh: false },
               hinh_tuong: ["sai-kieu"],
             },
+            {
+              co_ban: { ten_vi: "Thiên Cơ", is_phu_tinh: false },
+              hinh_tuong: null,
+            },
+            {
+              co_ban: { ten_vi: "Thái Dương", is_phu_tinh: false },
+              hinh_tuong: 123,
+            },
+            {
+              co_ban: { ten_vi: "Vũ Khúc", is_phu_tinh: false },
+              hinh_tuong: {},
+            },
+            {
+              co_ban: { ten_vi: "Thiên Đồng", is_phu_tinh: false },
+              hinh_tuong: {
+                tuong_thien_nhien: "   ",
+                tuong_hien_dai_thuan: "\t",
+                tuong_hien_dai_qua_tai: "",
+                cach_cam_lai: " \n ",
+              },
+            },
           ],
         }), { status: 200 });
       }
@@ -106,8 +127,11 @@ describe("3 bảng thư viện Tử Vi — báo lỗi HTTP 502 sạch thay vì l
     expect(card.textContent).toContain("Chọn ba việc cốt lõi và ủy quyền rõ ràng");
 
     const chips = host.querySelectorAll(".ctl-chip");
-    chips[1].click();
-    await flush();
-    expect(host.querySelector(".ctl-hinh-tuong")).toBeNull();
+    expect(chips.length).toBe(6);
+    for (let i = 1; i < chips.length; i += 1) {
+      chips[i].click();
+      await flush();
+      expect(host.querySelector(".ctl-hinh-tuong")).toBeNull();
+    }
   });
 });

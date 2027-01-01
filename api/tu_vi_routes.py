@@ -502,7 +502,7 @@ def tu_vi_star_profiles(request: Request, response: Response) -> dict[str, objec
         raw_ht = lay_hinh_tuong_sao(ten_sao)
         if not isinstance(raw_ht, dict):
             return None
-        return {k: str(raw_ht[k]) for k in TRUONG_BAT_BUOC if isinstance(raw_ht.get(k), str) and raw_ht[k].strip()} or None
+        return {k: raw_ht[k].strip() for k in TRUONG_BAT_BUOC if isinstance(raw_ht.get(k), str) and raw_ht[k].strip()} or None
 
     def _slug(s: str) -> str:
         nfkd = _ud.normalize("NFD", s)
