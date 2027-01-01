@@ -12,7 +12,7 @@
 import { kemTuHoaPhai, phaiTuHoa } from "../composables/useTuHoaPhai.js";
 import { computed, onMounted, ref, watch } from "vue";
 import { activePerson } from "../stores/userDataStore.js";
-import { kemMui } from "../lib/dongHo.js";
+import { kemMui, muiCua } from "../lib/dongHo.js";
 
 const props = defineProps({
   birthDatetimeLocal: { type: String, default: "" },
@@ -30,35 +30,49 @@ const gioiTinh = computed(() => props.gender || activePerson.value?.gender || "n
 
 async function loadList() {
   try {
-    const d = await fetch("/api/tu-vi/chu-de/danh-sach").then((r) => r.json());
-    if (d.status === "ok") list.value = d.chu_de || [];
+    const r = await fetch("/api/tu-vi/chu-de/danh-sach");
+    if (!r.ok) return;
+    const d = await r.json().catch(() => null);
+    if (d?.status === "ok" && Array.isArray(d.chu_de)) list.value = d.chu_de;
   } catch { /* im lặng */ }
 }
 
 let luot = 0;   // câu trả lời về trễ của người trước thì bỏ
 async function pick(slug) {
   const cuaLuot = ++luot;
-  if (!birth.value) { err.value = "Chưa có ngày giờ sinh — thêm/chọn hồ sơ ở tab Hồ sơ."; return; }
+  if (!birth.value) {
+    loading.value = false;
+    blk.value = null;
+    err.value = "Chưa có ngày giờ sinh — thêm/chọn hồ sơ ở tab Hồ sơ.";
+    return;
+  }
   chosen.value = slug;
   loading.value = true; err.value = ""; blk.value = null;
   try {
-    const d = await fetch("/api/tu-vi/chu-de/doi-tam", {
+    const r = await fetch("/api/tu-vi/chu-de/doi-tam", {
       method: "POST", headers: { "Content-Type": "application/json" }, credentials: "include",
       body: JSON.stringify(kemTuHoaPhai(kemMui({
         birth_datetime_local: birth.value, gender: gioiTinh.value,
         person_key: activePerson.value?.person_key || undefined, chu_de: slug,
       }))),
-    }).then((r) => r.json());
+    });
+    const d = await r.json().catch(() => null);
     if (cuaLuot !== luot) return;
-    if (d.status !== "ok") throw new Error((typeof d.detail === "string" ? d.detail : null) || d.message || "Không đọc được");
+    if (!r.ok) throw new Error((typeof d?.detail === "string" && d.detail) || `HTTP ${r.status}`);
+    if (!d || typeof d !== "object" || Array.isArray(d) || d.status !== "ok") {
+      throw new Error((typeof d?.detail === "string" && d.detail) || (typeof d?.message === "string" && d.message) || "Không đọc được");
+    }
     blk.value = d;
   } catch (e) {
     if (cuaLuot === luot) err.value = String(e.message || e);
   } finally { if (cuaLuot === luot) loading.value = false; }
 }
 
-// Đổi người → xoá kết quả cũ, đọc lại chủ đề đang chọn
-watch([() => activePerson.value?.person_key, phaiTuHoa], () => { if (chosen.value) pick(chosen.value); else blk.value = null; });
+// Đổi người / ngày sinh / giới tính / múi giờ ADR-0040 / phái Tứ Hóa → xoá kết quả cũ, đọc lại chủ đề đang chọn
+watch(
+  [() => activePerson.value?.person_key, birth, gioiTinh, () => muiCua(birth.value), phaiTuHoa],
+  () => { if (chosen.value) pick(chosen.value); else { luot += 1; loading.value = false; blk.value = null; err.value = ""; } },
+);
 onMounted(loadList);
 
 const tam = computed(() => blk.value?.tam || null);
