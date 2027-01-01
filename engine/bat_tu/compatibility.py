@@ -357,12 +357,19 @@ def analyze_compatibility(chart_a: dict, chart_b: dict,
     a_napam_el, a_napam_name = _nap_am(a_year_stem, a_year_branch)
     b_napam_el, b_napam_name = _nap_am(b_year_stem, b_year_branch)
     napam_relation = _element_relation(a_napam_el, b_napam_el)
+    from .nap_am_plain import nap_am_plain_pair
+    from .ngu_hanh_plain import ngu_hanh_relation
+    from .thap_than_plain import thien_can_plain_pair
+
     napam_section = {
         "a": {"name": a_napam_name, "element": a_napam_el,
-              "ganzhi": f"{a_year_stem} {a_year_branch}"},
+              "ganzhi": f"{a_year_stem} {a_year_branch}",
+              "plain_dual": nap_am_plain_pair(a_napam_name)},
         "b": {"name": b_napam_name, "element": b_napam_el,
-              "ganzhi": f"{b_year_stem} {b_year_branch}"},
+              "ganzhi": f"{b_year_stem} {b_year_branch}",
+              "plain_dual": nap_am_plain_pair(b_napam_name)},
         "relation": napam_relation,
+        "relation_plain": ngu_hanh_relation(a_napam_el, b_napam_el),
     }
 
     # 2. Day Master compatibility
@@ -377,6 +384,9 @@ def analyze_compatibility(chart_a: dict, chart_b: dict,
                 f"Nhật chủ 2 bên = {a_dm} + {b_dm} → Ngũ hợp Can, "
                 f"hợp thành khí {hoa_el.title()}. Cấu hình tâm hợp ý."
             ),
+            "a_plain": thien_can_plain_pair(a_dm),
+            "b_plain": thien_can_plain_pair(b_dm),
+            "relation_plain": ngu_hanh_relation(a_dm_el, b_dm_el),
         }
     else:
         dm_element_rel = _element_relation(a_dm_el, b_dm_el)
@@ -385,6 +395,9 @@ def analyze_compatibility(chart_a: dict, chart_b: dict,
             "a_dm": a_dm, "a_el": a_dm_el,
             "b_dm": b_dm, "b_el": b_dm_el,
             **dm_element_rel,
+            "a_plain": thien_can_plain_pair(a_dm),
+            "b_plain": thien_can_plain_pair(b_dm),
+            "relation_plain": ngu_hanh_relation(a_dm_el, b_dm_el),
         }
 
     # 3. Cung Phối
