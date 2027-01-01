@@ -12,16 +12,16 @@
 | **Q.10–Q.11: Mặc Biện Logic & Vật Lý Cổ** | **2 quyển** | **7 thiên** (*40–46*) | **7 còn · 0 mất** (*Kinh Thượng/Hạ, Kinh Thuyết Thượng/Hạ, Đại Thủ, Tiểu Thủ bảy phép biện luận, Canh Trụ*) |
 | **Q.12–Q.13: Đối Thoại & Phản Chiến Công Thâu** | **2 quyển** | **4 thiên** (*47–50*) | **4 còn · 0 mất** (*Quý Nghĩa, Công Mạnh, Lỗ Vấn, Công Thâu đi bộ 10 ngày đêm tới Dĩnh phá kế Sở đánh Tống*) |
 | **Q.14–Q.15: Công Thành Chiến & Tứ Đàn Ngũ Hành** | **2 quyển** | **11 thiên** (*52–71*) | **11 còn · 10 thất truyền ngoài mục đề** (*51, 54–55, 57, 59–60, 64–67*; giữ *Bị Thành Môn → Tạp Thủ*) |
-| **Tổng hợp toàn tập (bỏ 5 thẻ phân loại mục lục)** | **15 quyển** | **61 tiêu đề** (*71 số khung*) | **245 dòng** · **76.753 ký tự bỏ thẻ / 76.314 không khoảng trắng** · **76.213 chữ Hán** · **22 lượt (9 mã)** · **21 ô vuông** |
+| **Tổng hợp toàn tập (bỏ 5 thẻ phân loại mục lục)** | **15 quyển** | **61 tiêu đề** (*71 số khung*) | **245 dòng** · **77.072 thô / 76.753 bỏ thẻ / 76.314 không khoảng trắng** · **76.213 chữ Hán** · **22 lượt (9 mã)** · **21 ô vuông** |
 
 - **Kiểm toán chữ cổ & bản khắc (76.213 chữ Hán):** gồm **76.087 thông dụng**, **68 Mở rộng A**, **56 Mở rộng B**, **2 Mở rộng C** (*từ Mông chữ cổ Q.14 L24 và Q.15 L28*), cùng **56 ký tự ghép mảnh mô tả cấu trúc** (*dấu tích bản số hóa tại các chữ cổ khó khắc Q.1, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15*), **22 lượt gọi 9 mã bản khắc Tứ Khố**, **21 ô vuông khuyết chữ trên 8 dòng**, **0 ký tự vùng riêng**. Đã lọc sạch **5 dòng thẻ mục lục điện tử** khỏi *Q.2, 5, 7, 9, 13*.
 
 ---
 
 <!-- page 2 -->
-## II. Quyển 1–3 (Thiên 1–13 · 14.523 Chữ Hán): Sở Nhiễm Ngũ Sắc, Thất Hoạn & Trục Thượng Hiền – Thượng Đồng
+## II. Quyển 1–3 (Thiên 1–13 · 14.512 Chữ Hán): Sở Nhiễm Ngũ Sắc, Thất Hoạn & Trục Thượng Hiền – Thượng Đồng
 
-Ba quyển mở đầu (**Q.1** · 17 dòng · 4.726 chữ; **Q.2** · 9 dòng · 4.695 chữ; **Q.3** · 9 dòng · 5.102 chữ) thiết lập học thuyết đạo đức công dụng và mô hình bộ máy chính quyền trọng tài năng của **Mặc Tử**:
+Ba quyển mở đầu (**Q.1** · 17 dòng · 4.726 chữ; **Q.2** · 9 dòng · 4.684 chữ; **Q.3** · 9 dòng · 5.102 chữ) thiết lập học thuyết đạo đức công dụng và mô hình bộ máy chính quyền trọng tài năng của **Mặc Tử**:
 
 | Thiên mục (*Q.1–Q.3*) | Trọng tâm học thuyết (*13 thiên còn trọn*) | Giá trị so sánh trong tư tưởng Tiên Tần |
 | :--- | :--- | :--- |
@@ -34,9 +34,9 @@ Ba quyển mở đầu (**Q.1** · 17 dòng · 4.726 chữ; **Q.2** · 9 dòng �
 ---
 
 <!-- page 3 -->
-## III. Quyển 4–5 (Thiên 14–19 · 8.364 Chữ Hán): Kiêm Ái Tam Thiên & Phản Chiến Chiến Lược Phi Công
+## III. Quyển 4–5 (Thiên 14–19 · 8.353 Chữ Hán): Kiêm Ái Tam Thiên & Phản Chiến Chiến Lược Phi Công
 
-**Quyển 4** (*11 dòng · 4.614 chữ Hán*) và **Quyển 5** (*9 dòng · 3.750 chữ Hán*) dựng hai học thuyết xã hội trứ danh nhất của Mặc gia là **Kiêm Ái** (*thương đồng không thiên vị*) và **Phi Công** (*lên án chiến tranh xâm lược*):
+**Quyển 4** (*11 dòng · 4.614 chữ Hán*) và **Quyển 5** (*9 dòng · 3.739 chữ Hán*) dựng hai học thuyết xã hội trứ danh nhất của Mặc gia là **Kiêm Ái** (*thương đồng không thiên vị*) và **Phi Công** (*lên án chiến tranh xâm lược*):
 
 - **Chẩn Đoán Nguồn Loạn & Phép Thử Kiêm Quân** (*Q.4 · Thiên 14–16*): Mặc Tử mở *Kiêm Ái Thượng* bằng ví dụ thầy thuốc: phải tìm ra *loạn từ đâu mà khởi sinh* — *cha con, vua tôi, nước này nước nọ chỉ biết tự ái mình mà hại người* (*bất tương ái*). Để chứng minh tính thực tế, *Kiêm Ái Hạ* (*Q.4 L10*) lập thí nghiệm tư tưởng giữa **Kiêm Quân** (*lo cho vạn dân như thân mình*) và **Biệt Quân** (*coi thường thân dân*): ngay cả những kẻ miệng luôn chê Kiêm Ái, khi phải đi đánh trận hay đi xa cũng đều đem vợ con gửi gắm cho **Kiêm Quân** chứ chẳng ai tin giao cho **Biệt Quân**!
 - **Nghịch Lý Đạo Đức Chiến Tranh** (*Q.5 · Thiên 17–19*): *Phi Công Thượng* (*L4*) dẫn loạt suy luận nấc thang không thể chối cãi: ăn cắp quả đào trái mận ai cũng trách; bắt trộm chó lợn thì bất nghĩa nặng hơn; vào chuồng cướp trâu ngựa lại nặng hơn; giết một người vô tội phải đền một mạng; thế mà đi đánh chiếm cả nước người, giết vạn sinh linh thì đời lại khen là nghĩa — đó là sự mù lòa danh phân!
@@ -45,25 +45,25 @@ Ba quyển mở đầu (**Q.1** · 17 dòng · 4.726 chữ; **Q.2** · 9 dòng �
 ---
 
 <!-- page 4 -->
-## IV. Quyển 6–9 (Thiên 20–39 · 19.949 Chữ Hán): Tiết Dụng, Tiết Táng, Thiên Chí, Minh Quỷ & Phi Nho – Phi Mệnh
+## IV. Quyển 6–9 (Thiên 20–39 · 20.902 Chữ Hán): Tiết Dụng, Tiết Táng, Thiên Chí, Minh Quỷ & Phi Nho – Phi Mệnh
 
 Bốn quyển trung tâm (**Q.6–Q.9**) bao quát tám chủ trương cải cách còn lại, đồng thời là đoạn sách lưu toàn bộ **8 thiên ghi thẻ Khuyết** trong bản Khâm Định Tứ Khố:
 
 | Quyển & Số chữ | Thiên còn nguyên văn (*11 thiên*) | Thiên ghi *Khuyết* (*8 thiên*) | Luận đề cải cách kinh tế – triết học |
 | :--- | :--- | :--- | :--- |
 | **Q.6** (*21 dòng · 4.036 chữ*) | *Tiết Dụng Thượng (20) · Trung (21)*, **Tiết Táng Hạ (25)** | *Tiết Dụng Hạ (22)*, *Tiết Táng Thượng (23) · Trung (24)* | Cắt bỏ xa xỉ trong nhà cửa – xe cộ; chống *hậu táng*, tang chế 3 năm làm đình trệ nông tang và giảm sinh sản (*L20 có 1 ô vuông*) |
-| **Q.7** (*9 dòng · 6.000 chữ*) | *Thiên Chí Thượng (26) · Trung (27) · Hạ (28)* | — (*trọn đủ 3 thiên*) | Ví **Ý Trời** như **cái quy của thợ bánh xe, cái củ của thợ mộc**: Thiên Tử làm trái vẫn bị Trời phạt |
-| **Q.8** (*25 dòng · 5.012 chữ*) | **Minh Quỷ Hạ (31)**, *Phi Nhạc Thượng (32)* | *Minh Quỷ Thượng (29) · Trung (30)*, *Phi Nhạc Trung (33)* | Dùng điển sử Tam Đại bảo vệ cơ chế răn đe tinh thần; phê phán nhạc lễ xa hoa (*L13: 3112 Năng; L17, 19: 3951 Dương*) |
-| **Q.9** (*23 dòng · 5.901 chữ*) | *Phi Mệnh Thượng (35) · Trung (36) · Hạ (37)*, **Phi Nho Hạ (39)** | *Phi Nhạc Hạ (34)*, *Phi Nho Thượng (38)* | Nêu **Tam Biểu** (*Bản · Nguyên · Dụng*) đả phá thuyết *Hữu Mệnh* lười biếng; tranh luận lễ nhạc với Nho gia (*L13: 3064 Khu; L21: 2959 Huyền*) |
+| **Q.7** (*9 dòng · 5.989 chữ*) | *Thiên Chí Thượng (26) · Trung (27) · Hạ (28)* | — (*trọn đủ 3 thiên*) | Ví **Ý Trời** như **cái quy của thợ bánh xe, cái củ của thợ mộc**: Thiên Tử làm trái vẫn bị Trời phạt |
+| **Q.8** (*25 dòng · 4.991 chữ*) | **Minh Quỷ Hạ (31)**, *Phi Nhạc Thượng (32)* | *Minh Quỷ Thượng (29) · Trung (30)*, *Phi Nhạc Trung (33)* | Dùng điển sử Tam Đại bảo vệ cơ chế răn đe tinh thần; phê phán nhạc lễ xa hoa (*L13: 3112 Năng; L17, 19: 3951 Dương*) |
+| **Q.9** (*23 dòng · 5.886 chữ*) | *Phi Mệnh Thượng (35) · Trung (36) · Hạ (37)*, **Phi Nho Hạ (39)** | *Phi Nhạc Hạ (34)*, *Phi Nho Thượng (38)* | Nêu **Tam Biểu** (*Bản · Nguyên · Dụng*) đả phá thuyết *Hữu Mệnh* lười biếng; tranh luận lễ nhạc với Nho gia (*L13: 3064 Khu; L21: 2959 Huyền*) |
 
 **Ghi chú văn bản học:** Bốn quyển **Q.6–Q.9** còn giữ dấu vết **Tam Biểu Thực Chứng** — mọi học thuyết muốn đứng vững phải kiểm bằng ba thước đo: nguồn gốc cổ thánh (*Bản*), chứng thực tai mắt trăm dân (*Nguyên*), và hiệu quả thực tế cho nước dân (*Dụng*).
 
 ---
 
 <!-- page 5 -->
-## V. Quyển 10 (Thiên 40–43 · 5.731 Chữ Hán): Kinh & Kinh Thuyết — Tiên Đề Logic, Hình Học, Quang Học & Cơ Học
+## V. Quyển 10 (Thiên 40–43 · 5.726 Chữ Hán): Kinh & Kinh Thuyết — Tiên Đề Logic, Hình Học, Quang Học & Cơ Học
 
-**Quyển 10** (*21 dòng · 5.731 chữ Hán*) hợp nhất bốn thiên **Kinh Thượng (40), Kinh Hạ (41), Kinh Thuyết Thượng (42), Kinh Thuyết Hạ (43)** — đỉnh cao khoa học lý thuyết Trung Hoa cổ đại trước thời Tần Thủy Hoàng, giữ **6 ô vuông** (*L4 ×2, L20 ×4*), **3 ký hiệu 2959**, cùng *3578* và *3902*.
+**Quyển 10** (*21 dòng · 5.726 chữ Hán*) hợp nhất bốn thiên **Kinh Thượng (40), Kinh Hạ (41), Kinh Thuyết Thượng (42), Kinh Thuyết Hạ (43)** — đỉnh cao khoa học lý thuyết Trung Hoa cổ đại trước thời Tần Thủy Hoàng, giữ **6 ô vuông** (*L4 ×2, L20 ×4*), **3 ký hiệu 2959**, cùng *3578* và *3902*.
 
 - **Tiên Đề Nhân Quả & Hình Học Sơ Khai** (*Kinh Thượng L4 · Kinh Thuyết Thượng L12*): Định nghĩa *Cố* tách làm **Tiểu Cố** (*có nó chưa chắc thành, không có nó ắt không thành* — tức điều kiện cần) và **Đại Cố** (*có nó ắt thành* — tức điều kiện đủ). Về không gian – hình học, định nghĩa **Đoan** (*điểm bất khả phân*), **Viên** (*tròn một tâm cùng bán kính*: *Viên, nhất trung đồng trường dã*), **Phương** (*vuông bốn góc bốn cạnh đều*: *Phương, trụ ngung tứ hoàn dã*), **Cửu** (*thời gian*) và **Vũ** (*không gian*).
 - **Quang Học Hình Học & Ảnh Lộn Qua Lỗ Nhỏ** (*Kinh Hạ L10 · Kinh Thuyết Hạ L20*): Mô tả chính xác quy luật tia sáng đi thẳng tạo **ảnh lộn ngược qua giao điểm lỗ nhỏ** (*Cảnh đáo tại ngọ, hữu đoan dữ cảnh trường, thuyết tại đoan* — chữ *Ngọ* chỉ giao điểm chùm tia!), hiệu ứng hai bóng (*Cảnh nhị*), và tỷ lệ kích thước bóng theo khoảng cách gần xa (*Cảnh chi tiểu đại thuyết tại địa canh viễn cận*).
@@ -72,9 +72,9 @@ Bốn quyển trung tâm (**Q.6–Q.9**) bao quát tám chủ trương cải cá
 ---
 
 <!-- page 6 -->
-## VI. Quyển 11–13 (Thiên 44–50 · 12.886 Chữ Hán): Đại Thủ · Tiểu Thủ (Bảy Phép Biện Luận) & Công Thâu Phá Chiến
+## VI. Quyển 11–13 (Thiên 44–50 · 12.860 Chữ Hán): Đại Thủ · Tiểu Thủ (Bảy Phép Biện Luận) & Công Thâu Phá Chiến
 
-Ba quyển **Q.11** (*13 dòng · 4.857 chữ*), **Q.12** (*13 dòng · 4.394 chữ*) và **Q.13** (*7 dòng · 3.635 chữ*) hoàn thiện logic mệnh đề Mặc gia rồi chuyển sang ký sự thực hành:
+Ba quyển **Q.11** (*13 dòng · 4.845 chữ*), **Q.12** (*13 dòng · 4.391 chữ*) và **Q.13** (*7 dòng · 3.624 chữ*) hoàn thiện logic mệnh đề Mặc gia rồi chuyển sang ký sự thực hành:
 
 | Thiên mục (*Q.11–Q.13*) | Luận lý & Sự kiện tiêu biểu | Ý nghĩa triết học & thực tiễn |
 | :--- | :--- | :--- |
@@ -86,9 +86,9 @@ Ba quyển **Q.11** (*13 dòng · 4.857 chữ*), **Q.12** (*13 dòng · 4.394 ch
 ---
 
 <!-- page 7 -->
-## VII. Quyển 14 (Thiên 52–63 · 6.494 Chữ Hán): 12 Kế Công Thành & Bảy Thiên Thủ Thành Cơ Giới
+## VII. Quyển 14 (Thiên 52–63 · 6.490 Chữ Hán): 12 Kế Công Thành & Bảy Thiên Thủ Thành Cơ Giới
 
-**Quyển 14** (*25 dòng · 6.494 chữ Hán*, chứa **12 ô vuông** tại *L4, 14, 22* và **4 ký hiệu 2959**) trình bày cuộc vấn đáp kỹ thuật giữa **Mặc Tử** và đại đệ tử **Cầm Hoạt Ly** (*theo hầu ba năm tay chân chai sạn, mặt sạm đen*, *L16*) về cách phá **12 chiến thuật công thành** (*Lâm, Câu, Xung, Thê, Nhân, Thủy, Huyệt, ô khuyết, Không Đỗng, Nghĩ Phụ, Phần Ôn, Hiên Xa*, *L4*).
+**Quyển 14** (*25 dòng · 6.490 chữ Hán*, chứa **12 ô vuông** tại *L4, 14, 22* và **4 ký hiệu 2959**) trình bày cuộc vấn đáp kỹ thuật giữa **Mặc Tử** và đại đệ tử **Cầm Hoạt Ly** (*theo hầu ba năm tay chân chai sạn, mặt sạm đen*, *L16*) về cách phá **12 chiến thuật công thành** (*Lâm, Câu, Xung, Thê, Nhân, Thủy, Huyệt, ô khuyết, Không Đỗng, Nghĩ Phụ, Phần Ôn, Hiên Xa*, *L4*).
 
 | Thiên thủ thành (*Q.14*) | Đối tượng chống đỡ & Kỹ thuật cơ giới (*7 thiên còn văn trên khung 52–63*) | Thông số kỹ nghệ tiêu biểu trong nguyên văn |
 | :--- | :--- | :--- |
@@ -103,18 +103,18 @@ Ba quyển **Q.11** (*13 dòng · 4.857 chữ*), **Q.12** (*13 dòng · 4.394 ch
 ---
 
 <!-- page 8 -->
-## VIII. Quyển 15 (Thiên 68–71 · 7.373 Chữ Hán): Tứ Đàn Nghênh Địch Từ Hà Đồ – Ngũ Hành & Tạp Thủ Phong Hỏa
+## VIII. Quyển 15 (Thiên 68–71 · 7.370 Chữ Hán): Tứ Đàn Nghênh Địch Từ Hà Đồ – Ngũ Hành & Tạp Thủ Phong Hỏa
 
-**Quyển 15** (*33 dòng · 7.373 chữ Hán*) khép toàn bộ sách với bốn thiên (*68–71*), vừa bảo tồn nghi thức **Ngũ Hành – Sinh Số Hà Đồ (8–7–9–6)** tại **Nghênh Địch Từ**, vừa chốt hệ mật mã **cờ hiệu – phong hỏa 5 bậc** và chuẩn **lương thực cứu đói 90 ngày**.
+**Quyển 15** (*33 dòng · 7.370 chữ Hán*) khép toàn bộ sách với bốn thiên (*68–71*), vừa bảo tồn nghi thức **Ngũ Hành – Sinh Số Hà Đồ (8–7–9–6)** tại **Nghênh Địch Từ**, vừa chốt hệ mật mã **cờ hiệu – phong hỏa 5 bậc** và chuẩn **lương thực cứu đói 90 ngày**.
 
 | Hướng địch kéo tới (*Q.15 L4*) | Đàn cao & Chu vi | Chủ tế & Tuổi | Cờ & Thần sắc (*nguyên văn Q.15 L4*) | Nỏ & Số phát bắn | Chiến bào & Lễ vật |
 | :--- | :---: | :---: | :--- | :---: | :--- |
-| **Đông Phương** (*Mộc · 3+5=8*) | **Đông Đàn · 8 xích** (*Đường mật 8*) | **8** bậc **80** tuổi | **Thanh kỳ · Thanh thần** (*dài 8 xích, 8 cây*) | **8** nỏ · **8** phát dừng | Áo **Thanh** · Lễ vật **Gà** |
-| **Nam Phương** (*Hỏa · 2+5=7*) | **Nam Đàn · 7 xích** (*Đường mật 7*) | **7** bậc **70** tuổi | **Xích kỳ · Xích thần** (*dài 7 xích, 7 cây*) | **7** nỏ · **7** phát dừng | Áo **Xích** · Lễ vật **Chó** |
-| **Tây Phương** (*Kim · 4+5=9*) | **Tây Đàn · 9 xích** (*Đường mật 9*) | **9** bậc **90** tuổi | **Bạch kỳ · Tố thần** (*dài 9 xích, 9 cây*) | **9** nỏ · **9** phát dừng | Áo **Bạch** · Lễ vật **Dê** |
-| **Bắc Phương** (*Thủy · 1+5=6*) | **Bắc Đàn · 6 xích** (*Đường mật 6*) | **6** bậc **60** tuổi | **Hắc kỳ · Hắc thần** (*dài 6 xích, 6 cây*) | **6** nỏ · **6** phát dừng | Áo **Hắc** · Lễ vật **Lợn** |
+| **Đông Phương** (*Mộc · 3+5=8*) | **Đông Đàn · 8 xích** (*Đường mật 8*) | **8** người **80** tuổi | **Thanh kỳ · Thanh thần** (*dài 8 xích, 8 cây*) | **8** nỏ · **8** phát dừng | Áo **Thanh** · Lễ vật **Gà** |
+| **Nam Phương** (*Hỏa · 2+5=7*) | **Nam Đàn · 7 xích** (*Đường mật 7*) | **7** người **70** tuổi | **Xích kỳ · Xích thần** (*dài 7 xích, 7 cây*) | **7** nỏ · **7** phát dừng | Áo **Xích** · Lễ vật **Chó** |
+| **Tây Phương** (*Kim · 4+5=9*) | **Tây Đàn · 9 xích** (*Đường mật 9*) | **9** người **90** tuổi | **Bạch kỳ · Tố thần** (*dài 9 xích, 9 cây*) | **9** nỏ · **9** phát dừng | Áo **Bạch** · Lễ vật **Dê** |
+| **Bắc Phương** (*Thủy · 1+5=6*) | **Bắc Đàn · 6 xích** (*Đường mật 6*) | **6** người **60** tuổi | **Hắc kỳ · Hắc thần** (*dài 6 xích, 6 cây*) | **6** nỏ · **6** phát dừng | Áo **Hắc** · Lễ vật **Lợn** |
 
-- **Vọng Khí, Kỳ Xí, Hiệu Lệnh & Tạp Thủ** (*L4–33*): Sau nghi thức bốn đàn, **Nghênh Địch Từ** quy định phân tích **Ngũ Khí** (*Đại Tướng · Tiểu Tướng · Vãng · Lai · Bại*) và cấm vu khống gây hoảng loạn dân quân. Tiếp đó **Kỳ Xí (69)** gán biểu tượng từng binh chủng (*Đồng, Thê Mạt, Cẩu, Vũ, Long, Điểu*, giữ *1 ký hiệu 2613 Thố*); **Hiệu Lệnh (70)** quản con tin tướng sĩ (*giữ 2 ký hiệu 3511 Phược và 3 đoạn Khuyết*); còn **Tạp Thủ (71)** ấn định **5 bậc báo hiệu Phong Hỏa** (*thấy giặc 1 phong; vào biên 2 phong; xạ thê 3 phong 1 lam; hợp quách 4 phong 2 lam; vây thành 5 phong 5 lam*) kèm thang chia lương cứu đói **2 / 3 / 4 thăng trong 20 / 30 / 40 ngày cộng thành 90 ngày**, lưu *1 đoạn chú Nguyên bản không* (*L30*).
+- **Vọng Khí, Kỳ Xí, Hiệu Lệnh & Tạp Thủ** (*L4–33*): Sau nghi thức bốn đàn, **Nghênh Địch Từ** quy định phân tích **Ngũ Khí** (*Đại Tướng · Tiểu Tướng · Vãng · Lai · Bại*) và cấm vu khống gây hoảng loạn dân quân. Tiếp đó **Kỳ Xí (69)** gán biểu tượng từng binh chủng (*Đồng, Thê Mạt, Cẩu, Vũ, Lũng, Điểu*, giữ *1 ký hiệu 2613 Thố*); **Hiệu Lệnh (70)** quản con tin tướng sĩ (*giữ 2 ký hiệu 3511 Phược và 3 đoạn Khuyết*); còn **Tạp Thủ (71)** ấn định **5 bậc báo hiệu Phong Hỏa** (*thấy giặc 1 phong; vào biên 2 phong; xạ thê 3 phong 1 lam; hợp quách 4 phong 2 lam; vây thành 5 phong 5 lam*) kèm thang chia lương cứu đói **2 / 3 / 4 thăng trong 20 / 30 / 40 ngày cộng thành 90 ngày**, lưu *1 đoạn chú Nguyên bản không* (*L30*).
 
 ---
 
@@ -123,7 +123,7 @@ Ba quyển **Q.11** (*13 dòng · 4.857 chữ*), **Q.12** (*13 dòng · 4.394 ch
 
 Toàn bộ văn tự Tứ Khố của **Mặc Tử** giữ nguyên vết mộc bản cùng những chữ khuyết để bảo đảm tính xác thực văn bản học trước khi các học giả đời sau như *Tất Nguyên* và *Tôn Di Nhượng* hiệu đính:
 
-- **Bảng kê 9 mã chữ bản khắc (22 lượt từ Q.8 → Q.15):** **2959 Huyền (11 lượt)**: Q.9 (*L21*), Q.10 (*L15, 17, 19*), Q.12 (*L5, 9, 11*), Q.14 (*L7, 9, 11, 13*); **3951 Dương (3 lượt)**: Q.8 (*L17, 19*) và Q.11 (*L11*); **3511 Phược (2 lượt)**: Q.15 (*L11, 13*); và **6 mã xuất hiện 1 lượt**: **3112 Năng** (*Q.8 L13*), **3064 Khu** (*Q.9 L13*), **3578 Minh** (*Q.10 L5*), **3902 Phố** (*Q.10 L9*), **3281 Hưởng** (*Q.11 L9*), **2613 Thố** (*Q.15 L7*).
+- **Bảng kê 9 mã chữ bản khắc (22 lượt từ Q.8 → Q.15):** **2959 Huyền (11 lượt)**: Q.9 (*L21*), Q.10 (*L15, 17, 19*), Q.12 (*L5, 9, 11*), Q.14 (*L7, 9, 11, 13*); **3951 Dương (3 lượt)**: Q.8 (*L17, 19*) và Q.11 (*L11*); **3511 Phược (2 lượt)**: Q.15 (*L11, 13*); và **6 mã xuất hiện 1 lượt**: **3112 Năng** (*Q.8 L13*), **3064 Khu** (*Q.9 L13*), **3578 Manh** (*Q.10 L5*, dị thể bộ Thảo trên chữ Minh đọc *Manh*), **3902 Phố** (*Q.10 L9*), **3281 Phanh** (*Q.11 L9*, dị thể chữ Phanh, vạc tự nấu chín tế Côn Ngô), **2613 Thố** (*Q.15 L7*).
 - **21 Ô vuông khuyết chữ trên 8 dòng:** *Q.6 L20* (**1** ô), *Q.10 L4* (**2** ô) & *L20* (**4** ô), *Q.14 L4* (**7** ô), *L14* (**1** ô) & *L22* (**4** ô), *Q.15 L4* (**1** ô) & *L28* (**1** ô). Kết hợp **56 ký tự mô tả cấu trúc** (*tất cả còn sót nguyên từ bản số hóa điện tử tại các chữ cổ khó khắc*) và **0 ký tự vùng riêng**.
 - **Giao thoa học thuật trên KinhDich.Online:** Thuyết **Quyền (chọn lợi lớn, giảm hại)** trong *Đại Thủ Q.11* soi chiếu trực diện lý luận **Hành Quyền** của *Tế Trọng* trong *Công Dương Q.5*; phần **Tứ Đàn Nghênh Địch Từ Q.15** nối thẳng **Hà Đồ sinh thành 6–7–8–9** với nghi thức ngũ hành trong *Lễ Ký – Chu Lễ*; còn **Mặc Biện Q.10–11** bổ sung nửa **logic – quang – cơ học** cho trục toán lịch phương Đông (*Cửu Chương – Tùy Chí*).
 

@@ -156,18 +156,21 @@ def test_w198_tuichi_mactu_factual_grounding() -> None:
     ).read_text(encoding="utf-8")
     for req in (
         "7.076 dòng",
-        "116.742",
+        "117.220",
         "116.688",
         "108.168",
         "107.654",
         "19 phần",
         "Lý Thuần Phong",
         "Trưởng Tôn Vô Kỵ",
+        "Tống Thụ",
+        "Hoàng Lãm",
         "Tề Triệu Nam",
         "Ánh Đẩu",
         "Tổ Xung Chi",
         "355",
         "3,1415926",
+        "8 thốn 1/7",
         "Hoàng Cực Lịch",
         "Lưu Chước",
         "Đẳng Sai Phân",
@@ -177,15 +180,42 @@ def test_w198_tuichi_mactu_factual_grounding() -> None:
         "1.957.104",
         "790.099",
         "Tổ Hằng",
+        "Kinh Phòng Tập Tinh Chương",
+        "Thư Tự",
+        "Nhĩ Nhã",
+        "Q.81–83",
         "Cửu Cung Phân Dã",
         "Lục Nhâm Nhật Nguyệt",
         "Q.21 L290",
         "Lý Khải",
         "Hồng Phạm",
         "2959 Huyền",
+        "Q.18 ×25",
         "8 ô vuông",
     ):
         assert req in sc, req
+
+    for bad_stale in (
+        "116.742",
+        "Tống Hoãn",
+        "Hoàng Giám",
+        "84 điệu",
+        "Tô Quỳ",
+        "8 thốn 7 phân 1/10",
+        "Q.81–82",
+        "Tiết Xương",
+        "Nam Sử",
+        "Q.18 ×24",
+    ):
+        assert bad_stale not in sc, bad_stale
+
+    # Kiem toan cong tong chong lech so Tùy Thư
+    assert 162 + 6732 + 182 == 7076
+    assert 2139 + 112667 + 2414 == 117220
+    assert 2139 + 112146 + 2403 == 116688
+    assert 1973 + 103974 + 2221 == 108168
+    assert 1949 + 103526 + 2179 == 107654
+    assert 10126 + 15017 + 14115 + 17077 + 13596 + 14830 + 9916 + 8849 == 103526
 
     sc_low = sc.lower()
     for bad in ("thẻ sk", "mã sk", "trach_nhat", "lich_phong_thuy", "cjk"):
@@ -200,9 +230,14 @@ def test_w198_tuichi_mactu_factual_grounding() -> None:
     ).read_text(encoding="utf-8")
     for req in (
         "245 dòng",
+        "77.072",
         "76.753",
         "76.314",
         "76.213",
+        "14.512",
+        "8.353",
+        "20.902",
+        "12.860",
         "15 quyển",
         "53 Thiên Còn",
         "8 thiên ghi thẻ Khuyết",
@@ -219,11 +254,30 @@ def test_w198_tuichi_mactu_factual_grounding() -> None:
         "Cầm Hoạt Ly",
         "Nghênh Địch Từ",
         "Tạp Thủ",
+        "Lũng",
+        "3578 Manh",
+        "3281 Phanh",
         "56 ký tự",
         "21 ô vuông",
         "2959 Huyền",
     ):
         assert req in mz, req
+
+    for bad_stale in (
+        "19.949",
+        "14.523",
+        "8.364",
+        "12.886",
+        "3578 Minh",
+        "3281 Hưởng",
+    ):
+        assert bad_stale not in mz, bad_stale
+
+    assert 14512 + 8353 + 20902 + 5726 + 12860 + 6490 + 7370 == 76213
+    assert 4726 + 4684 + 5102 == 14512
+    assert 4614 + 3739 == 8353
+    assert 4036 + 5989 + 4991 + 5886 == 20902
+    assert 4845 + 4391 + 3624 == 12860
 
     mz_low = mz.lower()
     for bad in ("thẻ sk", "mã sk", "chu_dich", "kinh_dich", "cjk"):
