@@ -1,4 +1,4 @@
-// Danh mục tường minh 194 ấn phẩm PDF cổ điển công cộng (97 Á Đông · 97 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
+// Danh mục tường minh 196 ấn phẩm PDF cổ điển công cộng (98 Á Đông · 98 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
 export const PDF_CATALOG = [
   {
     "id": "nhan-tuong-linh-khu-ngu-sac-pd",
@@ -1163,5 +1163,17 @@ export const PDF_CATALOG = [
     "tradition": "tay",
     "title": "Stout · Tâm Lý Học (1899)",
     "sub": "8 tr A5 · Hơi thở bên trong, tổng thể & thói quen giao tiếp"
+  },
+  {
+    "id": "nhan-tuong-trang-tu-tai-huu-pd",
+    "tradition": "dong",
+    "title": "Trang Tử · Tại Hựu",
+    "sub": "8 tr A5 · Khoảng thở bao dung, điều hòa & giữ thần tĩnh"
+  },
+  {
+    "id": "nhan-tuong-butler-1910-pd",
+    "tradition": "tay",
+    "title": "Butler · Thói Quen (1910)",
+    "sub": "8 tr A5 · Hơi thở tự nhiên, dáng đi & thuần thục nhẹ nhàng"
   }
 ];

@@ -1074,6 +1074,17 @@ const BRIDGES = [
     westView: "Thói quen tốt rèn dần từ chú tâm lặp lại, biểu cảm chỉ là mầm hành động động và quan sát để kịp thời nâng đỡ.",
     action: "Hôm nay để ý xem người thân có mệt qua giọng nói và hơi thở để hỏi thăm nhẹ nhàng thay vì nhận xét bề ngoài.",
   },
+  {
+    id: "tai-huu-butler",
+    short: "Giữ thần tĩnh & Hơi thở tự nhiên",
+    eastSource: "Trang Tử · Tại Hựu",
+    eastQuote: "“Giữ thần trong tĩnh lặng thì dáng hình tự ngay ngắn; mừng quá hay giận quá đều làm lệch nhịp và tổn hại thân thể.”",
+    eastView: "Chừa khoảng thở tự tại cho người quanh mình, lắng sâu như vực nước và tuyệt đối tránh lời nói khuấy rối lo âu.",
+    westSource: "Samuel Butler (1910)",
+    westQuote: "“Ta có thể ép thở nhanh hay nín thở chốc lát nhưng không giữ mãi được; dáng đi và chữ viết đều là tổng hòa của thói quen.”",
+    westView: "Mỗi người thuần thục ở một nhịp khác nhau; luyện quen mỗi ngày biến việc khó thành phong thái tự nhiên không gồng.",
+    action: "Tối nay bớt kiểm soát quá mức, dành năm phút thở chậm tự nhiên và đi bộ thong thả cho vai buông lỏng.",
+  },
 ];
 
 const selectedId = ref("fold");

@@ -412,6 +412,8 @@ BOOK_TITLES = {
     "nhan-tuong-sidgwick-1907-pd": "Henry Sidgwick · Các Phương Pháp Đạo Đức Học (1907 / gốc 1874 · Macmillan)",
     "nhan-tuong-trang-tu-thien-ha-pd": "Trang Tử · Thiên Hạ — Tổng Hòa Đa Góc & Tĩnh Như Mặt Gương (Wikisource)",
     "nhan-tuong-stout-1899-pd": "G. F. Stout · Cẩm Nang Tâm Lý Học (1899 · University Tutorial)",
+    "nhan-tuong-trang-tu-tai-huu-pd": "Trang Tử · Tại Hựu — Giữ Thần Trong Tĩnh & Chừa Khoảng Thở (Wikisource)",
+    "nhan-tuong-butler-1910-pd": "Samuel Butler · Đời Sống & Thói Quen (1910 / gốc 1877 · London)",
     # Tổng tập thực chứng tự chủ (PUBLIC-DOMAIN, 100% nghiên cứu YI-Chronos — 6/6 PDF)
     "bat-tu-thuc-chung-tong-hop": "Bát Tự Thực Chứng — Tổng Tập 40 Chuyên Khảo (v15.0)",
     "trach-nhat-xong-dat-tet-2027": "Trạch Nhật, Xuất Hành & Xông Đất Tết Đinh Mùi 2027 (Thực Chứng)",
@@ -673,6 +675,8 @@ BOOK_CATEGORIES = {
     "nhan-tuong-sidgwick-1907-pd": "Nhân Tướng Học",
     "nhan-tuong-trang-tu-thien-ha-pd": "Nhân Tướng Học",
     "nhan-tuong-stout-1899-pd": "Nhân Tướng Học",
+    "nhan-tuong-trang-tu-tai-huu-pd": "Nhân Tướng Học",
+    "nhan-tuong-butler-1910-pd": "Nhân Tướng Học",
     "bat-tu-thuc-chung-tong-hop": "Tứ Trụ — Bát Tự",
     "trach-nhat-xong-dat-tet-2027": "Lịch — Phong Thuỷ",
 }

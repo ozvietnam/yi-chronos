@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-trang-tu-tai-huu-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Trang Tử · Tại Hựu (zh.wikisource.org, revid=11117697) về khoảng thở tự tại, cân bằng cảm xúc, im lặng lắng sâu, cấm lời hù dọa, giữ thần tĩnh để dáng ngay ngắn và nghỉ ngơi hồi phục.",
+  "monographs": [
+    {
+      "slug": "zyu-01-tai-huu-de-nguoi-yen",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Cho thiên hạ khoảng thở rộng rãi và tự tại tốt hơn là gò ép sửa trị",
+      "title_zh": "在宥 · 在宥天下",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/在宥&oldid=11117697",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "聞在宥天下，不聞治天下也。",
+      "summary_vi": "Hai chữ Tại Hựu (giữ cho tự nhiên và bao dung rộng rãi) mở đầu bài học lớn về quan hệ: khi ta bớt soi mói, bớt uốn nắn người quanh mình theo ý riêng, cả mình lẫn họ đều thả lỏng được vai và thở đều hơn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Tại Hựu, zh.wikisource.org). Chỉ dùng để tự quán sát cách giữ không gian tự do thư thái, tiết chế cảm xúc cực đoan bảo vệ thân thể, giữ tĩnh để dáng vẻ tự ngay ngắn và tránh khuấy rối tâm trí lẫn nhau — không thay thế chẩn đoán y khoa hay đoán mệnh. Dùng để nhắc tôn trọng không gian riêng, không dùng né tránh kỷ luật lành mạnh.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Trang Chu, Ngoại Thiên · zh.wikisource.org, revid=11117697)",
+        "authors_vi": "Trang Tử · Tại Hựu (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Để mỗi người tự tại phát triển tốt hơn là gò ép áp đặt; mừng quá hay giận quá đều làm lệch âm dương và tổn hại thân thể; khi ngồi yên lắng sâu thì thần khí tự vững và rõ; chớ khuấy động lo âu trong lòng người; giữ thần trong tĩnh lặng thì dáng hình tự ngay ngắn; vạn vật đều có nhịp trở về gốc rễ nghỉ ngơi.",
+        "polemical_target_vi": "Kiểm soát gò bó quá mức, kích động cảm xúc cực đoan kéo dài, làm nhọc thân xác không cho tinh thần lắng nghỉ và hù dọa làm bất an người đối diện."
+      }
+    },
+    {
+      "slug": "zyu-02-qua-vui-qua-gian-hai-than",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Quá phấn khích hay quá giận dữ đều làm lệch nhịp và tổn hại hình thể",
+      "title_zh": "在宥 · 傷人之形",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/在宥&oldid=11117697",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "人大喜，邪毗於陽；大怒，邪毗於陰。陰陽并毗，四時不至，寒暑之和不成，其反傷人之形乎！",
+      "summary_vi": "Cầu nối sâu sắc giữa cảm xúc và sức khỏe thân thể: biên độ mừng–giận quá gắt kéo dài làm giấc ngủ chao đảo, nét mặt căng mỏi và hơi thở gấp. Điều hòa vừa phải là cách chăm sóc khí sắc bền nhất.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Tại Hựu, zh.wikisource.org). Chỉ dùng để tự quán sát cách giữ không gian tự do thư thái, tiết chế cảm xúc cực đoan bảo vệ thân thể, giữ tĩnh để dáng vẻ tự ngay ngắn và tránh khuấy rối tâm trí lẫn nhau — không thay thế chẩn đoán y khoa hay đoán mệnh. Gợi ý giữ nhịp sinh hoạt điều độ, không thay thế tư vấn y tế chuyên khoa.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Trang Chu, Ngoại Thiên · zh.wikisource.org, revid=11117697)",
+        "authors_vi": "Trang Tử · Tại Hựu (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Để mỗi người tự tại phát triển tốt hơn là gò ép áp đặt; mừng quá hay giận quá đều làm lệch âm dương và tổn hại thân thể; khi ngồi yên lắng sâu thì thần khí tự vững và rõ; chớ khuấy động lo âu trong lòng người; giữ thần trong tĩnh lặng thì dáng hình tự ngay ngắn; vạn vật đều có nhịp trở về gốc rễ nghỉ ngơi.",
+        "polemical_target_vi": "Kiểm soát gò bó quá mức, kích động cảm xúc cực đoan kéo dài, làm nhọc thân xác không cho tinh thần lắng nghỉ và hù dọa làm bất an người đối diện."
+      }
+    },
+    {
+      "slug": "zyu-03-tinh-nhu-vuc-sau",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Ngồi tĩnh mà sáng rõ, im lặng như vực sâu mà lời cất lên có trọng lượng",
+      "title_zh": "在宥 · 淵默雷聲",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/在宥&oldid=11117697",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "尸居而龍見，淵默而雷聲，神動而天隨",
+      "summary_vi": "Hình ảnh tuyệt đẹp về sức mạnh của sự điềm đạm: người ít phô trương nhưng bên trong lắng sâu thì chỉ một câu nói ngắn đúng lúc cũng đủ rõ ràng và thuyết phục hơn trăm lời ồn ào.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Tại Hựu, zh.wikisource.org). Chỉ dùng để tự quán sát cách giữ không gian tự do thư thái, tiết chế cảm xúc cực đoan bảo vệ thân thể, giữ tĩnh để dáng vẻ tự ngay ngắn và tránh khuấy rối tâm trí lẫn nhau — không thay thế chẩn đoán y khoa hay đoán mệnh. Không quy chụp người nói ít hay nói nhiều là 'tốt hơn' trong mọi tình huống.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Trang Chu, Ngoại Thiên · zh.wikisource.org, revid=11117697)",
+        "authors_vi": "Trang Tử · Tại Hựu (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Để mỗi người tự tại phát triển tốt hơn là gò ép áp đặt; mừng quá hay giận quá đều làm lệch âm dương và tổn hại thân thể; khi ngồi yên lắng sâu thì thần khí tự vững và rõ; chớ khuấy động lo âu trong lòng người; giữ thần trong tĩnh lặng thì dáng hình tự ngay ngắn; vạn vật đều có nhịp trở về gốc rễ nghỉ ngơi.",
+        "polemical_target_vi": "Kiểm soát gò bó quá mức, kích động cảm xúc cực đoan kéo dài, làm nhọc thân xác không cho tinh thần lắng nghỉ và hù dọa làm bất an người đối diện."
+      }
+    },
+    {
+      "slug": "zyu-04-dung-khuay-long-nguoi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Hãy cẩn trọng đừng khuấy rối nỗi lo trong lòng người khác",
+      "title_zh": "在宥 · 愼无攖人心",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/在宥&oldid=11117697",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "汝愼无攖人心。",
+      "summary_vi": "Một lời răn đạo đức cực kỳ sắc bén cho bất kỳ ai chia sẻ kiến thức về tướng mạo: tuyệt đối không gieo nỗi sợ, lời phán xui xẻo hay nhãn dán nặng nề khiến người nghe hoang mang bất an.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Tại Hựu, zh.wikisource.org). Chỉ dùng để tự quán sát cách giữ không gian tự do thư thái, tiết chế cảm xúc cực đoan bảo vệ thân thể, giữ tĩnh để dáng vẻ tự ngay ngắn và tránh khuấy rối tâm trí lẫn nhau — không thay thế chẩn đoán y khoa hay đoán mệnh. Cấm hoàn toàn ngôn từ hù dọa, đoán vận xấu hoặc kỳ thị diện mạo.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Trang Chu, Ngoại Thiên · zh.wikisource.org, revid=11117697)",
+        "authors_vi": "Trang Tử · Tại Hựu (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Để mỗi người tự tại phát triển tốt hơn là gò ép áp đặt; mừng quá hay giận quá đều làm lệch âm dương và tổn hại thân thể; khi ngồi yên lắng sâu thì thần khí tự vững và rõ; chớ khuấy động lo âu trong lòng người; giữ thần trong tĩnh lặng thì dáng hình tự ngay ngắn; vạn vật đều có nhịp trở về gốc rễ nghỉ ngơi.",
+        "polemical_target_vi": "Kiểm soát gò bó quá mức, kích động cảm xúc cực đoan kéo dài, làm nhọc thân xác không cho tinh thần lắng nghỉ và hù dọa làm bất an người đối diện."
+      }
+    },
+    {
+      "slug": "zyu-05-om-than-trong-tinh",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Giữ thần trong tĩnh lặng thì dáng hình tự ngay ngắn; chớ làm nhọc thân tâm",
+      "title_zh": "在宥 · 抱神以靜",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/在宥&oldid=11117697",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "抱神以靜，形將自正。必靜必清，无勞汝形，无搖汝精",
+      "summary_vi": "Lời dạy kinh điển của Quảng Thành Tử khẳng định trọn vẹn thứ bậc Hình < Khí < Thần < Tâm: khi tâm thần được nghỉ ngơi trong lành, bờ vai, ánh mắt và tư thế tự động ngay ngắn thư thái mà chẳng phải gồng ép.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Tại Hựu, zh.wikisource.org). Chỉ dùng để tự quán sát cách giữ không gian tự do thư thái, tiết chế cảm xúc cực đoan bảo vệ thân thể, giữ tĩnh để dáng vẻ tự ngay ngắn và tránh khuấy rối tâm trí lẫn nhau — không thay thế chẩn đoán y khoa hay đoán mệnh. Thực hành như thói quen nghỉ ngơi–thở sâu, không hứa hẹn chữa bệnh hay trường sinh.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Trang Chu, Ngoại Thiên · zh.wikisource.org, revid=11117697)",
+        "authors_vi": "Trang Tử · Tại Hựu (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Để mỗi người tự tại phát triển tốt hơn là gò ép áp đặt; mừng quá hay giận quá đều làm lệch âm dương và tổn hại thân thể; khi ngồi yên lắng sâu thì thần khí tự vững và rõ; chớ khuấy động lo âu trong lòng người; giữ thần trong tĩnh lặng thì dáng hình tự ngay ngắn; vạn vật đều có nhịp trở về gốc rễ nghỉ ngơi.",
+        "polemical_target_vi": "Kiểm soát gò bó quá mức, kích động cảm xúc cực đoan kéo dài, làm nhọc thân xác không cho tinh thần lắng nghỉ và hù dọa làm bất an người đối diện."
+      }
+    },
+    {
+      "slug": "zyu-06-nuoi-tam-cho-tu-hoa",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Mọi biến động ồn ào rồi đều quay về nghỉ ở gốc rễ ban đầu",
+      "title_zh": "在宥 · 各復其根",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/在宥&oldid=11117697",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "萬物云云，各復其根",
+      "summary_vi": "Khép lại thiên sách bằng nhịp cân bằng tự nhiên: sau một ngày làm việc, nói năng và giao tiếp dày đặc, ai cũng cần một khoảng lặng buổi tối để thu lại năng lượng và trở về sự bình yên ban đầu.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Tại Hựu, zh.wikisource.org). Chỉ dùng để tự quán sát cách giữ không gian tự do thư thái, tiết chế cảm xúc cực đoan bảo vệ thân thể, giữ tĩnh để dáng vẻ tự ngay ngắn và tránh khuấy rối tâm trí lẫn nhau — không thay thế chẩn đoán y khoa hay đoán mệnh. Tôn trọng nhu cầu nghỉ ngơi định kỳ của chính mình và người xung quanh.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Trang Chu, Ngoại Thiên · zh.wikisource.org, revid=11117697)",
+        "authors_vi": "Trang Tử · Tại Hựu (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Để mỗi người tự tại phát triển tốt hơn là gò ép áp đặt; mừng quá hay giận quá đều làm lệch âm dương và tổn hại thân thể; khi ngồi yên lắng sâu thì thần khí tự vững và rõ; chớ khuấy động lo âu trong lòng người; giữ thần trong tĩnh lặng thì dáng hình tự ngay ngắn; vạn vật đều có nhịp trở về gốc rễ nghỉ ngơi.",
+        "polemical_target_vi": "Kiểm soát gò bó quá mức, kích động cảm xúc cực đoan kéo dài, làm nhọc thân xác không cho tinh thần lắng nghỉ và hù dọa làm bất an người đối diện."
+      }
+    }
+  ]
+}
