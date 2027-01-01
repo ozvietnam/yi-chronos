@@ -95,3 +95,27 @@ def test_tong_van_2027_preserves_adr0040_historical_etc_gmt8() -> None:
     assert res["ha_lac"]["tien_thien_quai"] == "Nhu"
     assert res["timezone"] == "Asia/Ho_Chi_Minh"
     assert "1968-06-15" not in res["synthesis"]["plain_summary_vi"]
+
+
+def test_tong_van_2027_thu_thach_label_and_birth_mien_ha_lac() -> None:
+    r_nam = build_tong_van_dinh_mui_2027(
+        birth_datetime_local="1970-06-15T07:00:00",
+        gender="nam",
+        timezone="Asia/Ho_Chi_Minh",
+        birth_mien="nam",
+    )
+    r_gmt8 = build_tong_van_dinh_mui_2027(
+        birth_datetime_local="1970-06-15T07:00:00",
+        gender="nam",
+        timezone="Etc/GMT-8",
+    )
+    assert r_nam["ha_lac"]["tien_thien_quai"] == r_gmt8["ha_lac"]["tien_thien_quai"]
+    assert r_nam["bat_tu"]["phe_minh_pct"] == r_gmt8["bat_tu"]["phe_minh_pct"]
+
+    r_1990 = build_tong_van_dinh_mui_2027(
+        birth_datetime_local="1990-05-17T08:30:00",
+        gender="nam",
+        timezone="Asia/Ho_Chi_Minh",
+    )
+    assert r_1990["bat_tu"]["verdict"] == "thử thách"
+    assert "kỵ thần" in r_1990["bat_tu"]["verdict_label_vi"]
