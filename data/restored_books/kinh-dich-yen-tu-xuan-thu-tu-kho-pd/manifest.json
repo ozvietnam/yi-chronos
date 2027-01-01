@@ -1,0 +1,25 @@
+{
+  "book_id": "kinh-dich-yen-tu-xuan-thu-tu-kho-pd",
+  "title_vi": "Yến Tử Xuân Thu Toàn Biên (Khâm Định Tứ Khố · Bản Miên Miểu Các · 8 Quyển Đủ Nội Ngoại Thiên)",
+  "title_orig": "Yen Tu Xuan Thu Toan Bien (Kham Dinh Tu Kho · Ban Mien Mieu Cac · 8 Quyen Du Noi Ngoai Thien)",
+  "author": "Yến Anh (Xuân Thu); học giả đất Tề biên soạn",
+  "author_vi": "Yến Anh (Yến Bình Trọng · Xuân Thu) & Học giả Mặc Gia – Nho Gia đất Tề (biên tập)",
+  "era_vi": "Xuân Thu – Chiến Quốc – Minh (Miên Miểu Các họ Quý) – Thanh (Càn Long 45 · 1780 · Khâm Định Tứ Khố Toàn Thư)",
+  "school": "chu_dich",
+  "subject_id": "kinh_dich",
+  "source_edition": "Yến Tử Xuân Thu 8 Quyển (Khâm Định Tứ Khố Toàn Thư · Sử Bộ Truyện Ký Loại · Bản Minh Quý Thị Miên Miểu Các 9 Tệp)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Yến Tử Xuân Thu trên Khâm Định Tứ Khố Toàn Thư (9 tệp gồm Đề Yếu Càn Long 45, 6 quyển Nội Thiên và 2 quyển Ngoại Thiên theo bản Minh Quý Thị Miên Miểu Các): đạt 1.987 dòng sạch, 41.011 ký tự thô / 40.875 bỏ thẻ / 38.863 không khoảng trắng, 38.863 chữ Hán (38.743 thông dụng, 82 A, 25 B, 7 D, 6 F), 8 lượt 5 ký hiệu bản khắc, 0 ô vuông và 0 ký tự vùng riêng. Bao quát giám định Liễu Tông Nguyên, Nhị Đào Sát Tam Sĩ, Mật Đàm Thúc Hướng Điền Thị, Chuộc Việt Thạch Phụ, Quất Sinh Hoài Nam Vi Quất Hoài Bắc Vi Chỉ, Hòa Dữ Đồng và Xã Thử Bất Khả Huân Khứ. Tủ sách Kinh Dịch & Xuân Thu Truyện Ký.",
+  "bytes_utf8": 17741
+}
