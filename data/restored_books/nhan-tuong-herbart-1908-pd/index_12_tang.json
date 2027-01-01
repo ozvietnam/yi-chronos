@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-herbart-1908-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn từ The Science of Education (D. C. Heath & Co., 1908) về sức mạnh nhân cách, quan tâm cân bằng, sự sáng rõ và gắn tri thức với đồng cảm.",
+  "monographs": [
+    {
+      "slug": "hb-01-suc-manh-dao-duc-nhan-cach",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Đích đến của rèn luyện là sức mạnh đạo đức của nhân cách: bền bỉ tiến về điều lành",
+      "title_zh": "The Science of Education · Moral Strength",
+      "primary_source_url": "https://archive.org/details/scienceofeducati00herbuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "The aim of discipline is moral strength of character, that is steadfastness in progress to virtue.",
+      "summary_vi": "Hô ứng trực tiếp với hình ảnh viên ngọc rắn chắc không khuất trong Tuân Tử (#219): kỷ luật lành mạnh không nhằm gò ép máy móc mà để nuôi sự vững chãi bền bỉ theo thời gian.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu giáo dục và tâm lý học phạm vi công cộng (Johann Friedrich Herbart, bản dịch Henry M. & Emmie Felkin, Boston: D. C. Heath & Co., 1908, Internet Archive). Chỉ dùng để hiểu mục tiêu bền vững của rèn luyện nhân cách, sự cân bằng đa diện trong mối quan tâm, tầm quan trọng của sự rõ ràng trước khi sắp xếp hệ thống, phần chủ động định hình trong nhân cách, vai trò của giáo dục và đồng cảm — không thay thế chẩn đoán y khoa hay đoán mệnh. Rèn kỷ luật bằng nhịp nhỏ dễ chịu để xây độ bền lâu dài.",
+      "author_context": {
+        "era_vi": "Ấn bản Boston: D. C. Heath & Co., 1908 (Internet Archive)",
+        "authors_vi": "Johann Friedrich Herbart (1908 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Mục tiêu của rèn luyện kỷ luật là sức mạnh đạo đức của nhân cách, tức sự bền bỉ tiến về điều tốt lành; đích gần của việc học là xây dựng mối quan tâm cân bằng và đa diện; không thể có trật tự hay liên kết đúng nếu từng chi tiết ban đầu thiếu sự sáng rõ; phần chủ quan của nhân cách là phần biết chủ động quyết định, còn phần khách quan là nếp sống được rèn thành; công việc giáo dục gắn tri thức sáng với lòng đồng cảm ấm; trật tự tư duy lành mạnh đi từ sáng rõ đến liên kết, hệ thống và phương pháp.",
+        "polemical_target_vi": "Rèn luyện phiến diện thiếu cân bằng, xây dựng kết luận hệ thống trên các chi tiết mơ hồ, tách tri thức khỏi lòng đồng cảm và buông lỏng tính chủ động tự định hình nhân cách."
+      }
+    },
+    {
+      "slug": "hb-02-quan-tam-can-bang-da-dien",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Học hỏi lành mạnh hướng tới mối quan tâm cân bằng và đa diện",
+      "title_zh": "The Science of Education · Balanced Interest",
+      "primary_source_url": "https://archive.org/details/scienceofeducati00herbuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "The more immediate aim of instruction on its way to its ultimate aim is a balanced, many-sided interest.",
+      "summary_vi": "Người giữ được tâm thế cởi mở với nhiều khía cạnh — sức khỏe, nghề nghiệp, nghệ thuật, gia đình — tự nhiên có ánh mắt sáng và bớt rơi vào căng thẳng cực đoan một chiều.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu giáo dục và tâm lý học phạm vi công cộng (Johann Friedrich Herbart, bản dịch Henry M. & Emmie Felkin, Boston: D. C. Heath & Co., 1908, Internet Archive). Chỉ dùng để hiểu mục tiêu bền vững của rèn luyện nhân cách, sự cân bằng đa diện trong mối quan tâm, tầm quan trọng của sự rõ ràng trước khi sắp xếp hệ thống, phần chủ động định hình trong nhân cách, vai trò của giáo dục và đồng cảm — không thay thế chẩn đoán y khoa hay đoán mệnh. Mỗi ngày dành vài phút cho một sở thích nhẹ nhàng giúp tinh thần cân bằng.",
+      "author_context": {
+        "era_vi": "Ấn bản Boston: D. C. Heath & Co., 1908 (Internet Archive)",
+        "authors_vi": "Johann Friedrich Herbart (1908 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Mục tiêu của rèn luyện kỷ luật là sức mạnh đạo đức của nhân cách, tức sự bền bỉ tiến về điều tốt lành; đích gần của việc học là xây dựng mối quan tâm cân bằng và đa diện; không thể có trật tự hay liên kết đúng nếu từng chi tiết ban đầu thiếu sự sáng rõ; phần chủ quan của nhân cách là phần biết chủ động quyết định, còn phần khách quan là nếp sống được rèn thành; công việc giáo dục gắn tri thức sáng với lòng đồng cảm ấm; trật tự tư duy lành mạnh đi từ sáng rõ đến liên kết, hệ thống và phương pháp.",
+        "polemical_target_vi": "Rèn luyện phiến diện thiếu cân bằng, xây dựng kết luận hệ thống trên các chi tiết mơ hồ, tách tri thức khỏi lòng đồng cảm và buông lỏng tính chủ động tự định hình nhân cách."
+      }
+    },
+    {
+      "slug": "hb-03-sang-ro-truoc-he-thong",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Không thể có hệ thống hay liên kết vững nếu từng chi tiết ban đầu chưa sáng rõ",
+      "title_zh": "The Science of Education · Clearness First",
+      "primary_source_url": "https://archive.org/details/scienceofeducati00herbuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "But there can be no system, no order, no relationship without clearness in single things.",
+      "summary_vi": "Nguyên lý sắt của tư duy khoa học lẫn giao tiếp: trước khi kết luận tổng quát về một người hay một vấn đề, cần làm rõ từng quan sát nhỏ trong đúng bối cảnh.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu giáo dục và tâm lý học phạm vi công cộng (Johann Friedrich Herbart, bản dịch Henry M. & Emmie Felkin, Boston: D. C. Heath & Co., 1908, Internet Archive). Chỉ dùng để hiểu mục tiêu bền vững của rèn luyện nhân cách, sự cân bằng đa diện trong mối quan tâm, tầm quan trọng của sự rõ ràng trước khi sắp xếp hệ thống, phần chủ động định hình trong nhân cách, vai trò của giáo dục và đồng cảm — không thay thế chẩn đoán y khoa hay đoán mệnh. Phân tách rõ giữa điều mình thấy trực tiếp và điều mình đang phỏng đoán.",
+      "author_context": {
+        "era_vi": "Ấn bản Boston: D. C. Heath & Co., 1908 (Internet Archive)",
+        "authors_vi": "Johann Friedrich Herbart (1908 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Mục tiêu của rèn luyện kỷ luật là sức mạnh đạo đức của nhân cách, tức sự bền bỉ tiến về điều tốt lành; đích gần của việc học là xây dựng mối quan tâm cân bằng và đa diện; không thể có trật tự hay liên kết đúng nếu từng chi tiết ban đầu thiếu sự sáng rõ; phần chủ quan của nhân cách là phần biết chủ động quyết định, còn phần khách quan là nếp sống được rèn thành; công việc giáo dục gắn tri thức sáng với lòng đồng cảm ấm; trật tự tư duy lành mạnh đi từ sáng rõ đến liên kết, hệ thống và phương pháp.",
+        "polemical_target_vi": "Rèn luyện phiến diện thiếu cân bằng, xây dựng kết luận hệ thống trên các chi tiết mơ hồ, tách tri thức khỏi lòng đồng cảm và buông lỏng tính chủ động tự định hình nhân cách."
+      }
+    },
+    {
+      "slug": "hb-04-chu-dong-dinh-hinh-nhan-cach",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Phần chủ động trong nhân cách là phần tự quyết; phần khách quan là nếp sống được rèn thành",
+      "title_zh": "The Science of Education · Subjective & Objective Character",
+      "primary_source_url": "https://archive.org/details/scienceofeducati00herbuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "The subjective part of character is that which determines; the objective part is that which is determined.",
+      "summary_vi": "Song chiếu trực tiếp với lời dạy tự soi lại mình của Tuân Tử (#219): từng lựa chọn chủ động hôm nay dần định hình nên tác phong ổn định ngày mai.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu giáo dục và tâm lý học phạm vi công cộng (Johann Friedrich Herbart, bản dịch Henry M. & Emmie Felkin, Boston: D. C. Heath & Co., 1908, Internet Archive). Chỉ dùng để hiểu mục tiêu bền vững của rèn luyện nhân cách, sự cân bằng đa diện trong mối quan tâm, tầm quan trọng của sự rõ ràng trước khi sắp xếp hệ thống, phần chủ động định hình trong nhân cách, vai trò của giáo dục và đồng cảm — không thay thế chẩn đoán y khoa hay đoán mệnh. Nhận trách nhiệm ở phần mình quyết định được, buông bớt việc ngoài tầm kiểm soát.",
+      "author_context": {
+        "era_vi": "Ấn bản Boston: D. C. Heath & Co., 1908 (Internet Archive)",
+        "authors_vi": "Johann Friedrich Herbart (1908 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Mục tiêu của rèn luyện kỷ luật là sức mạnh đạo đức của nhân cách, tức sự bền bỉ tiến về điều tốt lành; đích gần của việc học là xây dựng mối quan tâm cân bằng và đa diện; không thể có trật tự hay liên kết đúng nếu từng chi tiết ban đầu thiếu sự sáng rõ; phần chủ quan của nhân cách là phần biết chủ động quyết định, còn phần khách quan là nếp sống được rèn thành; công việc giáo dục gắn tri thức sáng với lòng đồng cảm ấm; trật tự tư duy lành mạnh đi từ sáng rõ đến liên kết, hệ thống và phương pháp.",
+        "polemical_target_vi": "Rèn luyện phiến diện thiếu cân bằng, xây dựng kết luận hệ thống trên các chi tiết mơ hồ, tách tri thức khỏi lòng đồng cảm và buông lỏng tính chủ động tự định hình nhân cách."
+      }
+    },
+    {
+      "slug": "hb-05-tri-thuc-di-cung-dong-cam",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Giáo dục chân chính nuôi cả tri thức sáng suốt lẫn lòng đồng cảm ấm áp",
+      "title_zh": "The Science of Education · Knowledge & Sympathy",
+      "primary_source_url": "https://archive.org/details/scienceofeducati00herbuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "It is the teacher's work to create from the former knowledge, from the latter sympathy, by means of an educating instruction.",
+      "summary_vi": "Một câu ngắn kết nối lý trí và tình người: học biết nhiều mà thiếu đồng cảm dễ hóa khô khan; có cảm xúc mà thiếu hiểu biết rõ ràng dễ trượt theo cảm tính.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu giáo dục và tâm lý học phạm vi công cộng (Johann Friedrich Herbart, bản dịch Henry M. & Emmie Felkin, Boston: D. C. Heath & Co., 1908, Internet Archive). Chỉ dùng để hiểu mục tiêu bền vững của rèn luyện nhân cách, sự cân bằng đa diện trong mối quan tâm, tầm quan trọng của sự rõ ràng trước khi sắp xếp hệ thống, phần chủ động định hình trong nhân cách, vai trò của giáo dục và đồng cảm — không thay thế chẩn đoán y khoa hay đoán mệnh. Trong mọi lời góp ý, ghép 1 phần rõ ràng với 1 phần tôn trọng hoàn cảnh.",
+      "author_context": {
+        "era_vi": "Ấn bản Boston: D. C. Heath & Co., 1908 (Internet Archive)",
+        "authors_vi": "Johann Friedrich Herbart (1908 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Mục tiêu của rèn luyện kỷ luật là sức mạnh đạo đức của nhân cách, tức sự bền bỉ tiến về điều tốt lành; đích gần của việc học là xây dựng mối quan tâm cân bằng và đa diện; không thể có trật tự hay liên kết đúng nếu từng chi tiết ban đầu thiếu sự sáng rõ; phần chủ quan của nhân cách là phần biết chủ động quyết định, còn phần khách quan là nếp sống được rèn thành; công việc giáo dục gắn tri thức sáng với lòng đồng cảm ấm; trật tự tư duy lành mạnh đi từ sáng rõ đến liên kết, hệ thống và phương pháp.",
+        "polemical_target_vi": "Rèn luyện phiến diện thiếu cân bằng, xây dựng kết luận hệ thống trên các chi tiết mơ hồ, tách tri thức khỏi lòng đồng cảm và buông lỏng tính chủ động tự định hình nhân cách."
+      }
+    },
+    {
+      "slug": "hb-06-sau-sac-tu-duy-tu-ro-den-phuong-phap",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Bốn bước mạch lạc của nhận thức: sáng rõ, liên kết, hệ thống và phương pháp",
+      "title_zh": "The Science of Education · Four Steps",
+      "primary_source_url": "https://archive.org/details/scienceofeducati00herbuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "productive in order of clearness, association, system, and method.",
+      "summary_vi": "Lời khép lại chuẩn mực cho cả 220 ấn phẩm: đọc cổ thư hay đối chiếu khoa học đều đi theo nhịp sáng rõ từng câu, nối ghép Đông–Tây, dựng khung thứ bậc và áp dụng thành thói quen nhỏ hằng ngày.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu giáo dục và tâm lý học phạm vi công cộng (Johann Friedrich Herbart, bản dịch Henry M. & Emmie Felkin, Boston: D. C. Heath & Co., 1908, Internet Archive). Chỉ dùng để hiểu mục tiêu bền vững của rèn luyện nhân cách, sự cân bằng đa diện trong mối quan tâm, tầm quan trọng của sự rõ ràng trước khi sắp xếp hệ thống, phần chủ động định hình trong nhân cách, vai trò của giáo dục và đồng cảm — không thay thế chẩn đoán y khoa hay đoán mệnh. Luôn kiểm chứng phương pháp qua trải nghiệm thực tế nhẹ nhàng của riêng mình.",
+      "author_context": {
+        "era_vi": "Ấn bản Boston: D. C. Heath & Co., 1908 (Internet Archive)",
+        "authors_vi": "Johann Friedrich Herbart (1908 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Mục tiêu của rèn luyện kỷ luật là sức mạnh đạo đức của nhân cách, tức sự bền bỉ tiến về điều tốt lành; đích gần của việc học là xây dựng mối quan tâm cân bằng và đa diện; không thể có trật tự hay liên kết đúng nếu từng chi tiết ban đầu thiếu sự sáng rõ; phần chủ quan của nhân cách là phần biết chủ động quyết định, còn phần khách quan là nếp sống được rèn thành; công việc giáo dục gắn tri thức sáng với lòng đồng cảm ấm; trật tự tư duy lành mạnh đi từ sáng rõ đến liên kết, hệ thống và phương pháp.",
+        "polemical_target_vi": "Rèn luyện phiến diện thiếu cân bằng, xây dựng kết luận hệ thống trên các chi tiết mơ hồ, tách tri thức khỏi lòng đồng cảm và buông lỏng tính chủ động tự định hình nhân cách."
+      }
+    }
+  ]
+}

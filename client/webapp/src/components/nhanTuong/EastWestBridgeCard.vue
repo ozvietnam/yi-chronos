@@ -1206,6 +1206,17 @@ const BRIDGES = [
     westView: "Hiểu sâu một người cần có đồng cảm; sau mọi tri thức vẫn cần khiêm cung lắng đọng và sự cần mẫn lặng lẽ.",
     action: "Hôm nay làm trọn một việc nhỏ hữu ích mà không cần khoe, và lắng nghe trọn ý người đối diện trước khi góp lời.",
   },
+  {
+    id: "phap-hanh-herbart-1908",
+    short: "Ngọc ấm & Nhân cách bền bỉ",
+    eastSource: "Tuân Tử · Pháp Hành Thiên",
+    eastQuote: "“Ngọc ấm nhuần là nhân, săn chắc có lý là trí; tiếng vang trong rồi ngắt gọn là lời rõ, tự soi lại mình trước khi trách người.”",
+    eastView: "Giữ lòng ngay thẳng và bao dung như cửa thầy thuốc; trẻ học, lớn truyền dạy và khi dư dả thì sẻ chia.",
+    westSource: "Johann Friedrich Herbart (1908)",
+    westQuote: "“Đích đến của rèn luyện là sức mạnh đạo đức của nhân cách, tức sự bền bỉ tiến về điều tốt lành.”",
+    westView: "Mọi liên kết vững đều khởi từ từng chi tiết sáng rõ, kết hợp tri thức mạch lạc với lòng đồng cảm ấm áp.",
+    action: "Trong cuộc trao đổi hôm nay, tách rõ điều mình tự điều chỉnh được, giữ lời gọn rõ và ghép tri thức với thiện ý.",
+  },
 ];
 
 const selectedId = ref("fold");
