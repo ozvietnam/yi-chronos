@@ -106,9 +106,9 @@
         <select v-model="soMe.gender" class="gd-in"><option value="nam">Nam</option><option value="nữ">Nữ</option></select>
       </div>
       <div v-for="(o,i) in soOthers" :key="i" class="gd-other-row">
-        <input v-model="o.ten" :placeholder="'Người '+(i+1)" class="gd-in" style="flex:1" />
+        <input v-model="o.ten" :placeholder="'Người '+(i+1)" class="gd-in gd-other-name" />
         <PersonPicker v-model="o.birth" label="Chọn hồ sơ" @picked="p => { o.ten = p.name || o.ten; o.gender = p.gender || o.gender; }" />
-        <select v-model="o.gender" class="gd-in"><option value="nam">Nam</option><option value="nữ">Nữ</option></select>
+        <select v-model="o.gender" class="gd-in gd-other-gender"><option value="nam">Nam</option><option value="nữ">Nữ</option></select>
         <button type="button" class="gd-x" aria-label="Xóa người này" @click="rmOther(i)" v-if="soOthers.length>1">✕</button>
       </div>
       <button class="gd-add" @click="addOther" v-if="soOthers.length<8">+ Thêm người</button>
@@ -127,9 +127,9 @@
       </div>
     </section>
 
-    <!-- CHẾ ĐỘ TÌNH DUYÊN (nữ mệnh) — đọc đồng dạng trên lá số của chính bạn -->
+    <!-- CHẾ ĐỘ TÌNH DUYÊN — đọc đồng dạng trên lá số của chính bạn -->
     <section v-if="mode === 'tinh'" class="gd-tool">
-      <h3>💍 Nữ mệnh — Tình duyên</h3>
+      <h3>{{ tdHeading }}</h3>
       <p class="gd-tool-sub">
         Soi đường tình duyên trên <b>lá số của chính bạn</b> — hợp nhất Tử Vi và Bát Tự, đọc theo từng
         chặng đời. Mệnh là động từ: lá số cho biết <em>TÍNH</em> (nguyên liệu trời ban), còn cách
@@ -672,8 +672,13 @@ import { activeBirthDatetime, activePerson } from "../stores/userDataStore.js";
 import RefBlock from "./RefBlock.vue";
 import PersonPicker from "./PersonPicker.vue";
 import { kemTuHoaPhai, tenPhaiDangChon } from "../composables/useTuHoaPhai.js";
-import { authReady, isAuthenticated, sessionToken } from "../stores/authStore.js";
-import { tuviPersonName, tuviPersonBirth, tuviPersonGender } from "../stores/tuviPersonStore.js";
+import { authReady, currentPerson, isAuthenticated, sessionToken } from "../stores/authStore.js";
+import { parseBirthSlug } from "../composables/useBirthShare.js";
+import { tuviPersonName, tuviPersonBirth } from "../stores/tuviPersonStore.js";
+
+const props = defineProps({
+  gender: { type: String, default: "" },
+});
 
 const mode = ref("tim");  // 'tim' | 'cap' | 'so' | 'tinh'
 
@@ -720,14 +725,43 @@ function _authHeaders() {
   return h;
 }
 
-// ── Chế độ TÌNH DUYÊN (nữ mệnh) — đọc trên lá số của chính bạn ──
+// ── Chế độ TÌNH DUYÊN — đọc trên lá số của chính bạn ──
 const tdLoading = ref(false); const tdRes = ref(null); const tdErr = ref("");
 const tdNarr = ref(""); const tdNarrLoading = ref(false);
 const tdWho = computed(() => tuviPersonName?.value || "");
 const tdBirth = computed(() => (tuviPersonBirth?.value || "").slice(0, 16).replace("T", " "));
+
+function _normalizeTdGender(raw) {
+  const g = String(raw || "").normalize("NFC").trim().toLowerCase();
+  if (g === "nữ" || g === "nu" || g === "f" || g === "female") return "nữ";
+  if (g === "nam" || g === "m" || g === "male") return "nam";
+  return "";
+}
+
+function _genderFromUrl() {
+  if (typeof window === "undefined") return "";
+  try {
+    const params = new URLSearchParams(window.location.search || "");
+    const direct = _normalizeTdGender(params.get("gender"));
+    if (direct) return direct;
+    const birthRaw = params.get("birth");
+    if (birthRaw) return _normalizeTdGender(parseBirthSlug(birthRaw, null)?.gender);
+  } catch (_) {}
+  return "";
+}
+
 const tdGender = computed(() => {
-  const g = tuviPersonGender?.value;
-  return g === "nữ" || g === "nu" || g === "F" ? "nữ" : g === "nam" || g === "M" ? "nam" : "";
+  const fromProp = _normalizeTdGender(props.gender);
+  if (fromProp) return fromProp;
+  if (activePerson?.value) return _normalizeTdGender(activePerson.value.gender);
+  if (currentPerson?.value) return _normalizeTdGender(currentPerson.value.gender);
+  return _genderFromUrl();
+});
+
+const tdHeading = computed(() => {
+  if (tdGender.value === "nam") return "💍 Nam mệnh — Tình duyên";
+  if (tdGender.value === "nữ") return "💍 Nữ mệnh — Tình duyên";
+  return "💍 Tình duyên";
 });
 
 function fmtNguon(n) {
@@ -1301,8 +1335,56 @@ const rendered = computed(() => renderMarkdown(manuscript));
 .gd-tho { white-space: pre-wrap; text-align: left; line-height: 1.85; color: var(--read-text,#3a3a38); font-size: 0.95em; margin-top: 8px; }
 .gd-share { text-align: center; margin: 12px 0; }
 /* So nhiều người */
-.gd-other-row { display: flex; gap: 8px; margin-bottom: 8px; align-items: center; }
-.gd-x { padding: 6px 10px; border: 1px solid var(--gd-border); border-radius: 8px; background: var(--gd-card-bg); color: var(--gd-err); cursor: pointer; }
+.gd-other-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; align-items: center; }
+.gd-other-row .gd-other-name { flex: 1 1 150px; width: auto; min-width: 120px; margin-top: 0; box-sizing: border-box; }
+.gd-other-row :deep(.pp) { flex: 1 1 220px; min-width: 0; max-width: 100%; }
+.gd-other-row :deep(.pp-sel) { flex: 1 1 0%; width: auto; min-width: 0; max-width: 100%; margin-top: 0; min-height: 38px; box-sizing: border-box; }
+.gd-other-row :deep(.pp-add) { flex: none; }
+.gd-other-row .gd-other-gender { flex: 0 0 92px; width: auto; min-width: 84px; margin-top: 0; box-sizing: border-box; }
+.gd-x { flex: none; min-width: 38px; min-height: 38px; padding: 6px 10px; border: 1px solid var(--gd-border); border-radius: 8px; background: var(--gd-card-bg); color: var(--gd-err); cursor: pointer; }
+@media (max-width: 640px) {
+  .gd-other-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+    padding: 10px;
+    background: var(--gd-surface);
+    border: 1px solid var(--gd-border);
+    border-radius: 10px;
+  }
+  .gd-other-row .gd-other-name {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+  }
+  .gd-other-row :deep(.pp) {
+    grid-column: 1 / -1;
+    display: flex;
+    width: 100%;
+    min-width: 0;
+  }
+  .gd-other-row :deep(.pp-sel) {
+    flex: 1 1 0%;
+    width: auto;
+    min-width: 0;
+    min-height: 44px;
+  }
+  .gd-other-row .gd-other-gender {
+    grid-column: 1;
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+  }
+  .gd-other-row .gd-other-gender:last-child {
+    grid-column: 1 / -1;
+  }
+  .gd-other-row .gd-x {
+    grid-column: 2;
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
 .gd-add { display: block; margin: 4px 0 0; padding: 6px 14px; border: 1px dashed var(--gd-accent-soft); border-radius: 16px; background: transparent; color: var(--gd-accent); font: inherit; font-size: 0.85em; cursor: pointer; }
 .gd-rank { display: flex; gap: 12px; align-items: flex-start; padding: 12px; margin: 8px 0; background: var(--gd-surface); border: 1px solid var(--gd-border); border-radius: 12px; }
 .gd-rank-no { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--gd-accent); color: var(--gd-on-accent); display: flex; align-items: center; justify-content: center; font-weight: 700; }
@@ -1398,7 +1480,7 @@ const rendered = computed(() => renderMarkdown(manuscript));
 .gd-sp-skel { opacity: 0.5; }
 .gd-sp-open { margin-top: 6px; }
 
-/* 💍 Tình duyên (nữ mệnh) */
+/* 💍 Tình duyên */
 .gd-td { font-size: var(--reading-scale, 1em); }
 .gd-td-who { text-align: center; margin: 4px 0 12px; font-size: 0.88em; color: var(--read-text-faint, #7d4357); }
 .gd-td-who b { color: var(--gd-accent); }
