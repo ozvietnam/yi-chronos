@@ -53,6 +53,12 @@ const ELEMENT_COLOR = {
   air: "var(--astro-air)",
   water: "var(--astro-water)"
 };
+function signColor(sign) {
+  if (typeof sign !== "string") return "";
+  const key = sign.trim().toLowerCase();
+  const el = Object.hasOwn(SIGN_ELEMENT, key) ? SIGN_ELEMENT[key] : "";
+  return Object.hasOwn(ELEMENT_COLOR, el) ? ELEMENT_COLOR[el] : "";
+}
 
 const inputBirth = ref("");
 useActivePersonBirth(inputBirth, { onReady: loadAll }); // nhập 1 lần → tự vẽ; đổi profile → vẽ lại
@@ -84,7 +90,7 @@ const phaseRibbons = computed(() => {
       ...p,
       x: start,
       width: Math.max(end - start, 1),
-      color: ELEMENT_COLOR[SIGN_ELEMENT[p.sign]]
+      color: signColor(p.sign)
     };
   });
 });
@@ -209,7 +215,7 @@ function fmtDate(iso) {
       <ul class="phase-list">
         <li v-for="p in phasesData.phases" :key="`p-${p.age_start}`">
           <span class="age">{{ p.age_start.toFixed(1) }}–{{ p.age_end !== null ? p.age_end.toFixed(1) : "..." }}t</span>
-          <span class="sign" :style="{ color: ELEMENT_COLOR[SIGN_ELEMENT[p.sign]] }">
+          <span class="sign" :style="{ color: signColor(p.sign) }">
             {{ signGlyph(p.sign) }} {{ signVi(p.sign) }}
           </span>
           <span class="dt">{{ fmtDate(p.date_start_utc) }} → {{ fmtDate(p.date_end_utc) }}</span>

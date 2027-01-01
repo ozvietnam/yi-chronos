@@ -91,11 +91,11 @@ const ASPECT_DESC = {
 };
 
 const ASPECT_COLOR = {
-  conjunction: "#e8c95a",
-  opposition: "#d65a4a",
-  trine: "#5ab07a",
-  square: "#d65a4a",
-  sextile: "#5ab07a"
+  conjunction: "var(--read-han)",
+  opposition: "var(--read-vermilion-text)",
+  trine: "var(--read-green)",
+  square: "var(--read-vermilion-text)",
+  sextile: "var(--read-green)"
 };
 
 const DIGNITY_VI = {
@@ -394,7 +394,7 @@ onMounted(() => {
                 :d="seg.path"
                 :fill="seg.color"
                 fill-opacity="0.16"
-                stroke="rgba(255,255,255,0.18)"
+                stroke="var(--read-border-strong)"
                 stroke-width="0.6"
               />
               <text
@@ -419,7 +419,7 @@ onMounted(() => {
                 :y2="line.y2"
                 :stroke="line.color"
                 stroke-width="1"
-                stroke-opacity="0.52"
+                stroke-opacity="0.82"
               >
                 <title>{{ ASPECT_VI[line.type] }} · {{ bodyLabel(line.bodyA) }} – {{ bodyLabel(line.bodyB) }} · sai số {{ fmtDeg(line.orb) }}°</title>
               </line>
@@ -444,7 +444,7 @@ onMounted(() => {
 
               <g v-if="ascendantMarker">
                 <line :x1="CENTER" :y1="CENTER" :x2="ascendantMarker.x" :y2="ascendantMarker.y"
-                  stroke="#e8c95a" stroke-width="1.5" stroke-dasharray="4 3" />
+                  stroke="var(--read-han)" stroke-width="1.5" stroke-dasharray="4 3" />
                 <text :x="ascendantMarker.x" :y="ascendantMarker.y - 4" class="asc-label" text-anchor="middle">Mọc</text>
               </g>
             </svg>

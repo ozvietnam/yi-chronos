@@ -55,7 +55,7 @@
   --hanh-kim: #d6cbb8;
   --hanh-thuy: #6fa1b8;
 
-  /* Khoáng sắc Tứ Nguyên Tố Chiêm Tinh (đạt WCAG AA >= 4.8:1 trên cả 3 cảnh đọc) */
+  /* Khoáng sắc Tứ Nguyên Tố Chiêm Tinh (đạt WCAG AA >= 4.78:1 kể cả nền hover/elevated trên cả 3 cảnh đọc) */
   --astro-fire: #ee7b66;
   --astro-earth: #deb04c;
   --astro-air: #79bfd1;
@@ -116,7 +116,7 @@
   --hanh-tho: #dfb456;
   --hanh-kim: #d4d6d1;
   --hanh-thuy: #73a6bf;
-  --astro-fire: #f0826d;
+  --astro-fire: #f48e7a;
   --astro-earth: #dfb456;
   --astro-air: #7cc2d4;
   --astro-water: #85b5e6;
