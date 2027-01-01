@@ -12,6 +12,7 @@ def test_population_baseline_reproduces_calibrated_thresholds() -> None:
     ref = verify_holistic_tu_vi_from_birth(birth_datetime_local="1990-08-14T10:30", gender="nam")
     assert stats["n"] == 400
     assert stats["seed"] == 2027
+    assert "default_none_for_cast_105.85E_display" in stats["longitude_assumption"]
     # Kiểm chứng các mốc 0.59 / 0.49 / 0.70 không bị lệch xa phân bố nền thực nghiệm
     assert stats["mean_thanh_ratio"] == pytest.approx(ref["thanh_troc"]["baseline_mean"], abs=0.03)
     assert stats["p25"] == pytest.approx(0.49, abs=0.035)

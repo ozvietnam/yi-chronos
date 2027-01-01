@@ -51,7 +51,7 @@ def compute_population_baseline(*, n: int = 1000, seed: int = 2027) -> dict:
         "n": n,
         "seed": seed,
         "range": f"{START_DATE.isoformat()}..{END_DATE.isoformat()}",
-        "longitude_assumption": "default_hanoi_105.85E",
+        "longitude_assumption": "default_none_for_cast_105.85E_display (birth_longitude=None keeps civil clock after gio_chuan for cast_la_so_from_birth; 105.85E is used for gio_mat_troi_that display only)",
         "mean_thanh_ratio": round(statistics.mean(ratios_sorted), 4),
         "sd_thanh_ratio": round(statistics.stdev(ratios_sorted), 4),
         "p25": round(q[0], 4),
