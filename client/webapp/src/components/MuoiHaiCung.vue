@@ -42,7 +42,7 @@
           </p>
         </div>
         <p v-else class="mhc-phu">
-          Mở phần bên dưới để xem giải thích sâu và tài liệu sách cổ cho mảng {{ c.noi_ve }}.
+          Mở phần bên dưới để xem giải thích sâu và tài liệu sách cổ cho mảng {{ hienTenCung(c.noi_ve) }}.
         </p>
 
         <p v-if="coTuHai(c)" class="mhc-giup">

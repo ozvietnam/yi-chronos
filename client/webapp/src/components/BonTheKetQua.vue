@@ -62,9 +62,10 @@ function tachDam(text) {
 function tachY(text) {
   const s = hienTenCung(text);
   const m = /^([^,;:]{3,36})([,;:]\s*)(.+)$/.exec(s);
-  return m
-    ? { dau: (m[1] + m[2]).replace(/\*\*([^\n]+?)\*\*/g, "$1"), sau: m[3] }
-    : { dau: "", sau: s };
+  if (!m || ((m[1].match(/\*\*/g) || []).length % 2 !== 0)) {
+    return { dau: "", sau: s };
+  }
+  return { dau: (m[1] + m[2]).replace(/\*\*([^\n]+?)\*\*/g, "$1"), sau: m[3] };
 }
 </script>
 

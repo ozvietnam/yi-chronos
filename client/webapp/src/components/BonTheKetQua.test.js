@@ -80,4 +80,21 @@ describe("BonTheKetQua", () => {
     expect(boldTexts.some((t) => t.includes("Thiên Tướng"))).toBe(true);
     expect(boldTexts).toContain("Cự Môn");
   });
+
+  it("không cắt ngang cặp **...** khi bên trong có dấu phẩy/chấm phẩy/hai chấm", async () => {
+    const tomTat = baseTomTat();
+    tomTat.bon_the[0] = {
+      ...tomTat.bon_the[0],
+      tom_tat: ["**Thiên Cơ, Cự Môn** vốn nhạy bén và phân tích sâu."],
+    };
+    host = document.createElement("div");
+    document.body.appendChild(host);
+    app = createApp(BonTheKetQua, { tomTat, ten: "Minh Lan", sinh: "14/03/1990 · 08:00" });
+    app.mount(host);
+    await nextTick();
+
+    const firstItem = host.querySelector(".btk-list li");
+    expect(firstItem?.textContent).not.toContain("**");
+    expect(firstItem?.querySelector("strong")?.textContent).toBe("Thiên Cơ, Cự Môn");
+  });
 });

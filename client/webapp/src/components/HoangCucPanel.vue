@@ -418,9 +418,9 @@ watch(activePerson, () => { syncBirthFromPerson(); syncTbBirthFromPerson(); loca
             <em>(phép Kinh Thế · thế quẻ {{ namQue.the_que }})</em></div>
           <div class="hc-pos-line hc-pending" v-else>Năm-quẻ: chưa có trong nguồn (ngoài 304–313 &amp; 2020–2103) — không suy diễn</div>
           <div v-if="namQueDualCards.length" class="hc-dual-imagery" data-test="hoang-cuc-dual-imagery">
-            <p v-if="activeQueYear !== currentSolarYear" class="hc-dual-scope">
+            <p v-if="activeQueYear !== currentSolarYear && currentSolarYear === 2027" class="hc-dual-scope">
               <template v-if="chuThichNamDangXem">
-                Quẻ trên đang tính theo <strong>{{ chuThichNamDangXem }}</strong>; mục “Đời sống 2027” là ví dụ minh họa bối cảnh năm dương {{ currentSolarYear }}.
+                Quẻ trên đang tính theo <strong>{{ chuThichNamDangXem }}</strong>; mục “Đời sống 2027” là ví dụ minh họa bối cảnh năm dương 2027.
               </template>
               <template v-else>
                 Quẻ trên đang xem năm <strong>{{ activeQueYear }}</strong>; mục “Đời sống 2027” là ví dụ minh họa hiện đại.

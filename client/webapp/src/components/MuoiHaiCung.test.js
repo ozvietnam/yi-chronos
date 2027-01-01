@@ -216,4 +216,11 @@ describe('Mười hai cung (3 tầng đời thường — decisions/0052)', () =
     expect(strongs).toContain('Cự Môn')
     expect(strongs).toContain('Liêm Trinh')
   })
+
+  it('nhánh thiếu doi_thuong (v-else) cũng đổi Nô Bộc sang Cộng sự', () => {
+    const { el } = dung([cung({ doi_thuong: null, noi_ve: 'Nô Bộc' })])
+    const phu = el.querySelector('.mhc-than .mhc-phu')
+    expect(phu?.textContent).toContain('mảng Cộng sự')
+    expect(phu?.textContent).not.toContain('Nô Bộc')
+  })
 })
