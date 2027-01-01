@@ -903,3 +903,24 @@ Giữ nguyên các mục `1–4` của mốc `100` PR ở trên để tương th
 - **Cổng CI & Docker:** **`EXPECTED_FILES=474`** (timeout job `gate` trên `deploy.yml` đã nâng `15 → 25` phút tại `#1997` `5847f3626`); **`299` PDF công cộng Docker** (`35` layer Stage 2).
 - **Kho tri thức & hiển thị:** **`86`** chuyên khảo (`01..86`); **`63/63`** Định Lý Gốc (`14` nhãn, `min=3`); **`31/31`** Hình Tượng Hiện Đại (`14` + `13` + `4`); **`goc_khi.json = 71`** (`chua_ro=10, nguoc=31, so_dem=19, di_kem=11`); **`GIU = {}`**.
 - **Lưu ý kiểm chứng sống:** tại thời điểm mở Mục 35 (`1fb69b0bd`), `kinhdich.online` đang phục vụ `assets/index-Cn1HfB-4.js`; cổng `/api/tu-vi/luu-nien-12-thang` trả `404` do các PR anh em liên tục gộp làm hủy chồng workflow dựng image — tiếp tục rà lại sau khi lượt deploy hoàn tất.
+
+## 36. Mốc `455` PR, Xác Thực Sống `kinhdich.online` (`12` Tháng 3 Tầng), `AtomVerifyPanel` & Mở Xanh OpenAPI
+
+> **Quy ước kiểm đếm:** `450` (Mục 35) `+ 5` PR chuỗi `yi-tu-vi` đã gộp (`#2005, #2011, #2017, #2029, #2035`) `= 455` PR đã gộp; **`86`** chuyên khảo (`01..86`); **`47`** ấn phẩm PDF A4 mới (`831` trang, **`17.852.458 B`** — kế thừa từ Mục 14–35). Trên `origin/main @ ad5800cfa`, cổng CI đạt **`EXPECTED_FILES=534`** (tăng `474 → 534`, `+60` từ 4 lô sách cổ anh em `#1981` `e8d186f85` `+27`, `#1985` `a04234f2d` `+5`, `#1980` `35a819962` `+27`, `#2036` `ad5800cfa` `+1`, ngoài bộ đếm `+5`) và Docker nhúng tường minh **`299` PDF công cộng** (`_extract_embedded_pdf_copies`, **`35 layer Stage 2`**).
+
+### 36.1. Danh sách `+5` PR mới đã gộp (`#2005..#2035`)
+
+| PR | Commit gộp (`main`) | Nội dung chính |
+| ---: | --- | --- |
+| `#2005` | `4e51dcff9` | Cập nhật Tổng Mục Lục Mục 35 mốc `450` PR (`#1992..#2002`) & khóa `test_dot450_index_450.py`. |
+| `#2011` | `7e680b9d4` | Nâng `timeout-minutes` của cả `ci.yml:15` & `deploy.yml:40` từ **`25 → 40` phút** (cứu `#2029` xanh ở phút `26` khi `gate.sh` vượt `500` tệp). |
+| `#2017` | `e6c1da0fc` | Hiển thị trọn **`12` tháng Lưu Nguyệt 3 tầng đời thường** (`van_12_thang[*].ba_tang_thang`) & ghi chú tháng nhuận (`gan_thang_truoc`/`gan_thang_sau` qua `tenCung()`) ngay trong `LuuNguyet2027Card.vue` (**0 gọi thêm API, 0 LLM, thuần `--read-*`**). |
+| `#2029` | `a817b1a0b` | `AtomVerifyPanel.vue`: sửa tên dịch giả `"Vũ Tài Lộc" → "Vũ Tài Lục"` (`0` sót toàn kho), chốt `targetSec`/`targetSeq` chống cộng nhầm bộ đếm khi đổi mục, cờ `bulkBusy`, `role="group"` + `:aria-pressed`. |
+| `#2035` | `bdefbeefd` | `api/atomization.py`: khóa biên `int64`, `list[StrictInt]` (`max_length=500`), short-circuit `[]`, khử trùng `dict.fromkeys` trên `verify_atom`/`verify_bulk` (chặn `HTTP 500` SQLite); `api/tu_vi_routes.py:181`: gỡ `0-LLM`/`ADR-` khỏi docstring OpenAPI, mở xanh lại `55/55` route `test_dot78_openapi_zero_leaks_full.py`. |
+
+### 36.2. Xác thực sống `https://kinhdich.online` & bất biến sau Mục 36
+- **Live `assets/index-D_fccbcR.js` (`#2017`):** `ln27-bt-months=1`, `phuong_an_nhuan=1`.
+- **Live API `#1951`/`#1961`:** `GET /api/tu-vi/luu-nien-12-thang?at=1990-05-15T10:00:00&gender=nam&year=2027` → **`200`**, `nam_am_lich=2027`, `can_chi_nam="Đinh Mùi"`, `tet_solar_date="2027-02-06"`, đủ `ba_tang_nam` + `12` tháng `van_12_thang`, `0` `"Nô Bộc"` trong văn xuôi; `tz="A"*256 → 422`, `at=1990-05-15 → 422`.
+- **Live API `#1976`/`#1978`:** `POST /api/tu-vi/holistic-verify` → **`verifier_revision=2`**, `tier1_plain_vi.lines=6`.
+- **Live chunks trước `#2017`:** `namAmLich-BbsY6NMi.js` (`2027-02-06=1`), `DangSonPanel-BR8Fk4P6.js` (`Cộng sự=1`), `ChanDungPanel-CxVF-o2Z.js` (`Cộng sự=1`, `Nô Bộc=0`).
+- **Bất biến trên `origin/main @ ad5800cfa`:** **`EXPECTED_FILES=534`** (`40m` timeout); **`299` PDF công cộng Docker** (`35 layer Stage 2`); **`86`** chuyên khảo (`01..86`); **`63/63`** Định Lý Gốc (`14` nhãn, `min=3`); **`31/31`** Hình Tượng Hiện Đại (`14` + `13` + `4`); **`goc_khi.json = 71`** (`chua_ro=10, nguoc=31, so_dem=19, di_kem=11`); **`GIU = {}`**.
