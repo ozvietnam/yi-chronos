@@ -1,5 +1,5 @@
 <script setup>
-/** Bộ 36 Định Lý Gốc Trung Đạo theo Khuôn 5 Tầng (`decisions/0052`, `0054`).
+/** Trọn bộ 42 Định Lý Gốc Trung Đạo theo Khuôn 5 Tầng (`decisions/0052`, `0054`).
  * Mặc định đóng gọn trên giao diện, chỉ tải dữ liệu tĩnh khi người đọc bấm mở.
  */
 import { ref } from 'vue'
@@ -43,10 +43,10 @@ async function khiMo(e) {
 <template>
   <details class="dlg-drawer" @toggle="khiMo">
     <summary class="dlg-summary">
-      Vì sao mọi việc trong đời thường đi thành cặp? · {{ danhSach.length || 36 }} quy luật gốc
+      Vì sao mọi việc trong đời thường đi thành cặp? · {{ danhSach.length || 42 }} quy luật gốc
     </summary>
     <div class="dlg-body">
-      <p v-if="dangTai" class="dlg-note">Đang mở 36 quy luật gốc…</p>
+      <p v-if="dangTai" class="dlg-note">Đang mở 42 quy luật gốc…</p>
       <p v-else-if="loi" class="dlg-err">{{ loi }}</p>
       <div v-else-if="danhSach.length" class="dlg-list">
         <details v-for="item in danhSach" :key="item.id" class="dlg-card">
@@ -54,9 +54,9 @@ async function khiMo(e) {
             <strong class="dlg-card-title">{{ item.ten }}</strong>
             <span class="dlg-card-short">{{ item.tom_tat_doi_thuong }}</span>
           </summary>
-          <div v-if="item.tuong_hien_dai_thuan" class="dlg-ht">
+          <div v-if="item.tuong_thien_nhien || item.tuong_hien_dai_thuan || item.tuong_hien_dai_qua_tai" class="dlg-ht">
             <p v-if="item.tuong_thien_nhien"><b>Thiên nhiên:</b> {{ item.tuong_thien_nhien }}</p>
-            <p><b>Khi thuận nhịp:</b> {{ item.tuong_hien_dai_thuan }}</p>
+            <p v-if="item.tuong_hien_dai_thuan"><b>Khi thuận nhịp:</b> {{ item.tuong_hien_dai_thuan }}</p>
             <p v-if="item.tuong_hien_dai_qua_tai"><b>Khi quá tải:</b> {{ item.tuong_hien_dai_qua_tai }}</p>
           </div>
           <dl class="dlg-tiers">

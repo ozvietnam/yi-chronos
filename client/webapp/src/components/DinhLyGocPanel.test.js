@@ -41,7 +41,7 @@ describe('DinhLyGocPanel (decisions/0052)', () => {
     const drawer = el.querySelector('.dlg-drawer')
     expect(drawer.open).toBe(false)
     expect(fetchSpy).not.toHaveBeenCalled()
-    expect(drawer.querySelector('.dlg-summary').textContent).toContain('36 quy luật gốc')
+    expect(drawer.querySelector('.dlg-summary').textContent).toContain('42 quy luật gốc')
 
     drawer.open = true
     drawer.dispatchEvent(new Event('toggle'))
@@ -100,5 +100,26 @@ describe('DinhLyGocPanel (decisions/0052)', () => {
     drawer.open = true
     await vi.waitFor(() => expect(el.querySelectorAll('.dlg-card').length).toBe(1))
     expect(fetchSpy).toHaveBeenCalledTimes(3)
+  })
+
+  it('ẩn khối .dlg-ht gọn gàng khi mục không có hình tượng 2027', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({
+      status: 'ok',
+      dinh_ly: [{
+        id: 'tuan_triet',
+        ten: 'Khoảng chững để lọc lại',
+        tom_tat_doi_thuong: 'Chững lại để bớt đi quá đà.',
+        bao_toan: 'Giảm cường độ thừa.',
+        pho_thanh_troc: 'Rà lại nền móng.',
+        tien_trinh_ngu_uan: 'Gặp cản trở -> thấy hụt -> dừng lại.',
+        dong_khi_chieu_duyen: 'Sàng lọc mối quan hệ.',
+        khe_tinh_thuc: 'Tạm hoãn quyết định lớn 1 ngày.',
+      }],
+    }), { status: 200 })))
+    const el = dung()
+    const drawer = el.querySelector('.dlg-drawer')
+    drawer.open = true
+    await vi.waitFor(() => expect(el.querySelectorAll('.dlg-card').length).toBe(1))
+    expect(el.querySelector('.dlg-ht')).toBeNull()
   })
 })

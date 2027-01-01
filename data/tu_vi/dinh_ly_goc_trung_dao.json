@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "quyet_dinh": "decisions/0052",
-  "mo_ta": "36 Định Lý Gốc Trung Đạo xuyên 8 môn (24 Tử Vi + 12 liên môn: Bát Tự, Chu Dịch, Mai Hoa, Lục Hào, Đông Y, Phong Thủy, Nhân Tướng) theo Khuôn 5 Tầng kèm hình tượng đời sống 2027 (decisions/0054). Không phán định mệnh.",
+  "mo_ta": "Trọn bộ 42 Định Lý Gốc Trung Đạo (24 Tử Vi + 18 liên môn: Bát Tự, Chu Dịch, Mai Hoa, Lục Hào, Đông Y, Phong Thủy, Nhân Tướng, Hoàng Cực, Thiết Bản, Kỳ Môn, Hà Lạc, Thần Số, Liên Môn) theo Khuôn 5 Tầng kèm hình tượng đời sống 2027 (decisions/0054). Không phán định mệnh.",
   "khuon_5_tang": [
     "bao_toan",
     "pho_thanh_troc",
@@ -417,6 +417,90 @@
       "tien_trinh_ngu_uan": "Thấy người lạ có nét mặt nghiêm → nảy cảm giác dè chừng (Thọ) → tự kết luận tính cách họ khó gần (Tưởng) → đóng cửa không cho cơ hội hiểu nhau (Hành).",
       "dong_khi_chieu_duyen": "Giữ ánh mắt chân thành và hơi thở nhẹ khiến người đối diện tự thấy an toàn và mở lòng thật hơn.",
       "khe_tinh_thuc": "Trước cuộc gặp quan trọng hôm nay, thả lỏng hai vai và thở ra chậm một hơi dài để gương mặt dịu lại tự nhiên."
+    },
+    {
+      "id": "hoang_cuc_nguyen_hoi_van_the",
+      "mon": "Hoàng Cực",
+      "ten": "Nhịp ngắn luôn nằm trong chu kỳ lớn (Hoàng Cực · Nguyên–Hội–Vận–Thế)",
+      "tom_tat_doi_thuong": "Một ngày chững lại hay một tháng căng thẳng chỉ là một nốt nhỏ trong bản nhạc dài nhiều năm — đứng lùi ra xa mới thấy đúng tỷ lệ.",
+      "tuong_thien_nhien": "Một cơn mưa rào buổi chiều không làm đổi hướng cả mùa nắng kéo dài",
+      "tuong_hien_dai_thuan": "Thu nhỏ biểu đồ từ khung 5 phút sang khung 5 năm để thấy rõ xu hướng thật",
+      "tuong_hien_dai_qua_tai": "Phóng to một biến động nhỏ trong buổi sáng rồi hoảng hốt hủy bỏ kế hoạch cả năm",
+      "bao_toan": "Mỗi chu kỳ nhỏ chỉ chiếm một phần nhỏ sức nặng của chu kỳ lớn; phóng đại chuyện ngắn hạn làm tốn sức cho cả chặng dài.",
+      "pho_thanh_troc": "Xử gọn việc hôm nay nhưng giữ tầm nhìn theo năm và thập kỷ (thanh). Lấy một ngày mệt để kết luận toàn bộ con đường của mình (trọc).",
+      "tien_trinh_ngu_uan": "Gặp một tuần trễ tiến độ → cảm giác thất vọng (Thọ) → suy rộng thành 'mình đi sai hướng lâu dài' (Tưởng) → vội bỏ ngang nền tảng đang tốt (Hành).",
+      "dong_khi_chieu_duyen": "Giữ tầm nhìn dài hạn giúp bạn kiên nhẫn với người đồng hành và bớt tạo áp lực vụn vặt mỗi ngày.",
+      "khe_tinh_thuc": "Khi một việc làm bạn rối lòng hôm nay, tự hỏi: ba năm nữa nhìn lại, chuyện này lớn tới mức nào?"
+    },
+    {
+      "id": "thiet_ban_luong_chinh_goc",
+      "mon": "Thiết Bản",
+      "ten": "Khớp dữ kiện thật trước khi bàn chuyện xa (Thiết Bản · Lập chuẩn)",
+      "tom_tat_doi_thuong": "Đừng xây lập luận hay dự đoán lên trên một thông tin còn mờ — kiểm kỹ điểm xuất phát luôn tiết kiệm gấp đôi thời gian sửa.",
+      "tuong_thien_nhien": "Người thợ mộc đo lại thước chuẩn trước khi xẻ khúc gỗ quý",
+      "tuong_hien_dai_thuan": "Hiệu chỉnh cảm biến và đối chiếu số gốc trước khi chạy mô hình phân tích",
+      "tuong_hien_dai_qua_tai": "Chạy nhanh hết quy trình trên một bảng số bị nhập sai ngày từ dòng đầu tiên",
+      "bao_toan": "Sai lệch ở bước nhập đầu tiên luôn được nhân lên qua mọi bước sau; độ tin cậy cuối cùng không vượt quá độ rõ của dữ kiện gốc.",
+      "pho_thanh_troc": "Xác minh thẳng sự việc, ngày giờ và điều kiện thực tế trước khi luận sâu (thanh). Tin ngay vào lời kể truyền tai rồi bàn tán thêm (trọc).",
+      "tien_trinh_ngu_uan": "Nghe một nhận định hấp dẫn → háo hức tin ngay (Thọ) → ghép thêm suy diễn cho khớp ý mình (Tưởng) → chốt quyết định trên nền rỗng (Hành).",
+      "dong_khi_chieu_duyen": "Thói quen đối chiếu thẳng dữ kiện giúp bạn thu hút những người làm việc nghiêm túc, rõ ràng.",
+      "khe_tinh_thuc": "Trước khi kết luận một việc quan trọng, kiểm tra lại một câu: điều nào mình tận mắt thấy, điều nào mình đang đoán?"
+    },
+    {
+      "id": "ky_mon_mon_cua_sang",
+      "mon": "Kỳ Môn",
+      "ten": "Cùng một bối cảnh vẫn luôn còn một cửa sáng (Kỳ Môn · Cửa sáng)",
+      "tom_tat_doi_thuong": "Khi cánh cửa trực diện đang kẹt, dừng lao đầu vào giữa mà quan sát vòng quanh — hầu hết tình huống đều chừa một lối mở gọn hơn.",
+      "tuong_thien_nhien": "Nước gặp tảng đá không húc gãy đá mà nhẹ nhàng lách qua khe trống đi tiếp",
+      "tuong_hien_dai_thuan": "Bản đồ giao thông tự gợi tuyến phụ thông thoáng khi trục chính vừa tắc",
+      "tuong_hien_dai_qua_tai": "Đứng bấm còi liên tục ngay chỗ kẹt xe vì khăng khăng chỉ chịu đi một đường duy nhất",
+      "bao_toan": "Tổng cơ hội không mất đi khi một hướng đóng lại; nguồn lực chỉ bị kẹt nếu ta cứ dồn vào đúng chỗ đang tắc.",
+      "pho_thanh_troc": "Bình tĩnh đổi góc tiếp cận và chọn phương án nhỏ khả thi nhất lúc này (thanh). Cố chấp đập vào đúng bức tường đang khóa chặt (trọc).",
+      "tien_trinh_ngu_uan": "Đường quen bị chặn → nảy bực dọc hoặc bế tắc (Thọ) → nghĩ chỉ còn đúng cách cũ mới xong (Tưởng) → cạn sức mà không nhích thêm bước nào (Hành).",
+      "dong_khi_chieu_duyen": "Sự linh hoạt không nóng vội khiến cộng sự luôn tìm tới bạn mỗi khi nhóm vướng nút thắt khó.",
+      "khe_tinh_thuc": "Đang bí ở một đầu việc, viết ra hai cách khác hoàn toàn dù nhỏ xíu để mở lại lựa chọn."
+    },
+    {
+      "id": "ha_lac_tien_hau_thien",
+      "mon": "Hà Lạc",
+      "ten": "Nền vốn có gặp rèn luyện mới thành hình (Hà Lạc · Tiên–Hậu thiên)",
+      "tom_tat_doi_thuong": "Điểm mạnh bẩm sinh chỉ là nguyên liệu thô — thói quen hằng ngày và môi trường sống mới quyết định nó thành sản phẩm ra sao.",
+      "tuong_thien_nhien": "Viên ngọc trong đá cần bàn tay mài giũa đều mới hiện nét sáng trong",
+      "tuong_hien_dai_thuan": "Chiếc máy tốt kết hợp quy trình vận hành gọn tạo ra chất lượng ổn định mỗi ngày",
+      "tuong_hien_dai_qua_tai": "Ỷ vào lợi thế nhanh nhạy ban đầu mà bỏ qua tập luyện kỷ luật tới khi tụt nhịp",
+      "bao_toan": "Khởi điểm tốt giảm chi phí học bước đầu nhưng không thay thế được phần tích lũy bền bỉ qua năm tháng.",
+      "pho_thanh_troc": "Trân trọng năng khiếu tự nhiên nhưng vẫn giữ nếp học đều và nhận góp ý thật (thanh). Tự mãn hoặc đổ lỗi hoàn toàn cho xuất phát điểm (trọc).",
+      "tien_trinh_ngu_uan": "So xuất phát điểm với người khác → tự mãn hoặc tự ti (Thọ) → tưởng kết quả đã chốt sẵn (Tưởng) → lơ là tập luyện hoặc bỏ cuộc sớm (Hành).",
+      "dong_khi_chieu_duyen": "Người có nền khiêm tốn và chịu học bền luôn dễ gặp người hướng dẫn giỏi sẵn lòng truyền kinh nghiệm.",
+      "khe_tinh_thuc": "Hôm nay dành hai mươi phút rèn một kỹ năng nền mà bạn muốn mang theo suốt năm năm tới."
+    },
+    {
+      "id": "than_so_chi_so_doi_thuong",
+      "mon": "Thần Số",
+      "ten": "Chỉ số phản ánh thói quen ưu tiên, không đóng khung con người (Thần Số · Nhịp số)",
+      "tom_tat_doi_thuong": "Một chỉ số giúp bạn gọi tên xu hướng quen tay chứ không phải bản án cố định — biết rõ để điều tiết chứ không để tự giới hạn.",
+      "tuong_thien_nhien": "Bản đồ thời tiết cho biết dễ có gió chứ không bắt bạn ngừng ra đường",
+      "tuong_hien_dai_thuan": "Bảng thông báo gợi ý lộ trình giúp bạn chủ động mang áo khoác và chọn giờ đi hợp",
+      "tuong_hien_dai_qua_tai": "Đọc một nhãn tính cách rồi tự nhủ 'mình vốn vậy nên khỏi cần sửa thói quen xấu'",
+      "bao_toan": "Nhận diện thói quen ưu tiên giúp tiết kiệm công thử sai, nhưng đổi lại phải cảnh giác với bẫy tự dán nhãn cứng nhắc.",
+      "pho_thanh_troc": "Dùng bản đồ xu hướng như gương soi để mở rộng thêm kỹ năng còn thiếu (thanh). Đóng hộp bản thân hoặc người thân vào một con số duy nhất (trọc).",
+      "tien_trinh_ngu_uan": "Nghe mô tả trúng một nét → thấy thích thú hoặc bị chạm (Thọ) → bám chặt vào nhãn đó làm lý do bao biện (Tưởng) → ngừng lớn thêm (Hành).",
+      "dong_khi_chieu_duyen": "Không đóng khung người khác giúp các mối quan hệ luôn còn khoảng thở để hai bên cùng thay đổi tích cực.",
+      "khe_tinh_thuc": "Có nhãn nào bạn từng tự gắn cho mình mà hôm nay sẵn sàng thử làm khác đi một chút không?"
+    },
+    {
+      "id": "lien_mon_hoi_tu_da_chieu",
+      "mon": "Liên Môn",
+      "ten": "Nhiều góc nhìn gặp nhau mới đáng dừng lại kiểm chứng (Liên Môn · Hội tụ đa chiều)",
+      "tom_tat_doi_thuong": "Đừng quyết định việc lớn chỉ vì một nguồn nói nghe xuôi tai — đặt nhiều góc nhìn độc lập cạnh nhau mới lọc được nhiễu.",
+      "tuong_thien_nhien": "Nhìn ngọn núi từ ba sườn khác nhau mới biết đường nào dốc, đường nào bằng",
+      "tuong_hien_dai_thuan": "Kiểm tra chéo từ nhiều nguồn độc lập trước khi chốt quyết định lớn",
+      "tuong_hien_dai_qua_tai": "Chọn nghe đúng một ý kiến vừa lòng nhất rồi lờ đi mọi dấu hiệu trái chiều xung quanh",
+      "bao_toan": "Mỗi hệ thống tri thức đều có vùng nhìn rõ và vùng mù riêng; ghép nhiều lăng kính giúp giảm điểm mù mà không cần thần thánh hóa lăng kính nào.",
+      "pho_thanh_troc": "Lắng nghe cả điểm trùng lẫn điểm trái giữa các góc nhìn để tự cân nhắc (thanh). Gom tin chỉ để củng cố định kiến có sẵn (trọc).",
+      "tien_trinh_ngu_uan": "Gặp nhận định trái chiều → thấy khó chịu muốn gạt bỏ (Thọ) → nghĩ họ không hiểu mình (Tưởng) → chỉ chọn đọc lại ý kiến giống mình (Hành).",
+      "dong_khi_chieu_duyen": "Người chịu nghe đa chiều luôn được đồng nghiệp và gia đình tôn trọng khi cần bàn bạc chuyện hệ trọng.",
+      "khe_tinh_thuc": "Trước khi chốt một lựa chọn quan trọng, hỏi thêm một người có góc nhìn khác hẳn mình xem họ đang thấy điều gì."
     }
   ]
 }
