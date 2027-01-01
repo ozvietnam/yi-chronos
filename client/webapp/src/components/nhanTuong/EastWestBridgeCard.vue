@@ -755,6 +755,17 @@ const BRIDGES = [
     westView: "Tâm trí có quãng đo hữu hạn; tự kiềm nét nóng nảy giúp sống bình thản và tránh để định kiến bóp méo quan sát.",
     action: "Hôm nay nghỉ giải lao 5 phút rời màn hình, vươn vai thả lỏng và hít thở chậm mỗi khi thấy vai căng hay đầu rối.",
   },
+  {
+    id: "thien-tinh-berkeley",
+    short: "Bức màn & Bản sắc",
+    eastSource: "Trang Tử · Thiện Tính",
+    eastQuote: "“Vẻ tô vẽ quá mức làm mờ chất thật; đánh mất chính mình trong đồ vật và trào lưu là sống lộn ngược.”",
+    eastView: "Lấy bình tâm nuôi hiểu biết, bám rễ sâu ở sức khỏe và kỹ năng thật thay vì chạy theo nhãn mác bên ngoài.",
+    westSource: "George Berkeley (1878)",
+    westQuote: "“Ta chỉ cần kéo bỏ bức màn từ ngữ để thấy tri thức thiết thực; chỉ hiểu người khác qua việc làm thực tế của họ.”",
+    westView: "Chủ thể tỉnh táo khác hẳn ấn tượng thoáng qua; thức ăn nuôi dưỡng, giấc ngủ hồi sức và gieo trồng đúng mùa.",
+    action: "Hôm nay ưu tiên 1 việc giản dị: ăn đúng bữa, ngủ sớm hơn 30 phút và nói một câu chân thành thay vì lời hoa mỹ.",
+  },
 ];
 
 const selectedId = ref("fold");

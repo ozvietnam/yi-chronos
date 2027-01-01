@@ -1,0 +1,21 @@
+{
+  "book_id": "nhan-tuong-berkeley-1878-pd",
+  "title_vi": "George Berkeley · Nguyên Lý Tri Thức (1878)",
+  "title_orig": "A Treatise Concerning the Principles of Human Knowledge (1878)",
+  "author": "George Berkeley (ấn bản 1878 · Song ngữ Anh–Việt)",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "en",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-berkeley-1878-v1.0.pdf",
+  "sources_http_200": [
+    "https://archive.org/details/treatiseconcerni00berkrich"
+  ],
+  "monograph_count": 6,
+  "total_pages": 8,
+  "pdf_pages": 8,
+  "pdf_bytes": 278697,
+  "chars": 6431
+}

@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-berkeley-1878-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn chính văn cốt lõi từ A Treatise Concerning the Principles of Human Knowledge (George Berkeley, Philadelphia: J. B. Lippincott & Co., 1878 / © 1873) về lọc bỏ ngôn từ rối rắm, chủ thể tỉnh táo, chăm nếp ăn ngủ và chỉ hiểu tâm trí người khác qua hành động.",
+  "monographs": [
+    {
+      "slug": "bk-01-keo-buc-man-tu-ngu-de-thay-su-that",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Ta chỉ cần kéo bỏ bức màn ngôn từ dày đặc để thấy rõ tri thức thiết thực nằm ngay trong tầm tay",
+      "title_zh": "Principles · Introduction §24 (1878)",
+      "primary_source_url": "https://archive.org/details/treatiseconcerni00berkrich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "we need only draw the curtain of words, to behold the fairest tree of knowledge, whose fruit is excellent, and within the reach of our hand.",
+      "summary_vi": "Cặp hình ảnh hoàn hảo với câu 文滅質 (vẻ hoa mỹ làm mờ chất thật) của Trang Tử · Thiện Tính (#137): gỡ bỏ thuật ngữ rườm rà và nhãn dán huyền bí giúp mọi hướng dẫn về chăm giấc ngủ, hơi thở hay thần thái trở nên dễ hiểu và dùng được ngay.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học phạm vi công cộng (George Berkeley, ấn bản Philadelphia: J. B. Lippincott & Co., 1878 / © 1873, Internet Archive). Chỉ dùng để đối chiếu tinh thần gỡ lớp từ ngữ rối rắm, phân biệt người quan sát với ấn tượng thoáng qua, nuôi dưỡng nếp sống thực tế và hiểu người khác qua hành động thật — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Ưu tiên ngôn ngữ bình dị, rõ ràng khi chia sẻ kết quả quan sát.",
+      "author_context": {
+        "era_vi": "Nguyên tác 1710/1734; ấn bản Philadelphia: J. B. Lippincott & Co., 1878 (Internet Archive)",
+        "authors_vi": "George Berkeley (Principles of Human Knowledge · ấn bản 1878)",
+        "foundational_axioms_vi": "Kéo bỏ bức màn từ ngữ rối rắm để thấy thẳng sự thật; phân biệt rõ ấn tượng giác quan với chủ thể đang tri nhận; kinh nghiệm lặp lại dạy ta chăm nếp sống (ăn, ngủ, gieo gặt); chỉ hiểu được tâm trí người khác thông qua việc làm thực tế của họ.",
+        "polemical_target_vi": "Thói bị che mắt bởi từ ngữ khó hiểu, sự nhầm lẫn giữa hình ảnh thoáng qua với bản chất con người và lối kết luận vội không nhìn hành động."
+      }
+    },
+    {
+      "slug": "bk-02-go-roi-ngon-tu-de-khoi-cang-suy-cang-lac",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Nếu không lọc sạch sự rối rắm của từ ngữ ngay từ đầu, càng suy luận dài ta càng dễ lạc xa sự thật",
+      "title_zh": "Principles · Introduction §25 (1878)",
+      "primary_source_url": "https://archive.org/details/treatiseconcerni00berkrich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "we may make infinite reasonings upon them to no purpose; we may draw consequences from consequences, and be never the wiser.",
+      "summary_vi": "Lời cảnh tỉnh sắc bén trước mọi hệ thống diễn giải quá rối: nếu tiền đề ban đầu (đoán số phận từ một đường nét ảnh tĩnh) đã thiếu cơ sở, thì dù lập luận nghe dài và khéo đến đâu cũng không giúp hiểu người thật hơn chút nào.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học phạm vi công cộng (George Berkeley, ấn bản Philadelphia: J. B. Lippincott & Co., 1878 / © 1873, Internet Archive). Chỉ dùng để đối chiếu tinh thần gỡ lớp từ ngữ rối rắm, phân biệt người quan sát với ấn tượng thoáng qua, nuôi dưỡng nếp sống thực tế và hiểu người khác qua hành động thật — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Luôn kiểm tra tiền đề gốc trước khi tin vào chuỗi kết luận phức tạp.",
+      "author_context": {
+        "era_vi": "Nguyên tác 1710/1734; ấn bản Philadelphia: J. B. Lippincott & Co., 1878 (Internet Archive)",
+        "authors_vi": "George Berkeley (Principles of Human Knowledge · ấn bản 1878)",
+        "foundational_axioms_vi": "Kéo bỏ bức màn từ ngữ rối rắm để thấy thẳng sự thật; phân biệt rõ ấn tượng giác quan với chủ thể đang tri nhận; kinh nghiệm lặp lại dạy ta chăm nếp sống (ăn, ngủ, gieo gặt); chỉ hiểu được tâm trí người khác thông qua việc làm thực tế của họ.",
+        "polemical_target_vi": "Thói bị che mắt bởi từ ngữ khó hiểu, sự nhầm lẫn giữa hình ảnh thoáng qua với bản chất con người và lối kết luận vội không nhìn hành động."
+      }
+    },
+    {
+      "slug": "bk-03-ba-nguon-hinh-thanh-an-tuong-trong-tam-tri",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Hiểu biết của con người bắt nguồn từ giác quan, từ việc tự soi hoạt động tâm trí và từ ký ức kết nối",
+      "title_zh": "Principles · Part I, §1 (1878)",
+      "primary_source_url": "https://archive.org/details/treatiseconcerni00berkrich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "they are either ideas actually imprinted on the senses ; or else such as are perceived by attending to the passions and operations of the mind",
+      "summary_vi": "Đồng điệu trực tiếp với câu 知與恬交相養 (#137): cảm nhận bên ngoài (ánh sáng, nét mặt, giọng nói) cần đi cùng sự tự quan sát cảm xúc bên trong. Khi biết mình đang mệt hay căng, ta đọc được chính xác hơn cả mình lẫn người đối diện.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học phạm vi công cộng (George Berkeley, ấn bản Philadelphia: J. B. Lippincott & Co., 1878 / © 1873, Internet Archive). Chỉ dùng để đối chiếu tinh thần gỡ lớp từ ngữ rối rắm, phân biệt người quan sát với ấn tượng thoáng qua, nuôi dưỡng nếp sống thực tế và hiểu người khác qua hành động thật — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Nhận biết trạng thái cảm xúc của người nhìn giúp giảm thiên lệch khi đánh giá.",
+      "author_context": {
+        "era_vi": "Nguyên tác 1710/1734; ấn bản Philadelphia: J. B. Lippincott & Co., 1878 (Internet Archive)",
+        "authors_vi": "George Berkeley (Principles of Human Knowledge · ấn bản 1878)",
+        "foundational_axioms_vi": "Kéo bỏ bức màn từ ngữ rối rắm để thấy thẳng sự thật; phân biệt rõ ấn tượng giác quan với chủ thể đang tri nhận; kinh nghiệm lặp lại dạy ta chăm nếp sống (ăn, ngủ, gieo gặt); chỉ hiểu được tâm trí người khác thông qua việc làm thực tế của họ.",
+        "polemical_target_vi": "Thói bị che mắt bởi từ ngữ khó hiểu, sự nhầm lẫn giữa hình ảnh thoáng qua với bản chất con người và lối kết luận vội không nhìn hành động."
+      }
+    },
+    {
+      "slug": "bk-04-chu-the-tinh-tao-khac-voi-nhung-hinh-anh-thoang-qua",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Ngoài vô số ấn tượng thay đổi liên tục, luôn có một chủ thể tỉnh táo đang nhận biết, nhớ và lựa chọn",
+      "title_zh": "Principles · Part I, §2 (1878)",
+      "primary_source_url": "https://archive.org/details/treatiseconcerni00berkrich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "This perceiving, active being is what I call mind, spirit, soul, or myself.",
+      "summary_vi": "Cốt lõi chống đồng nhất mình với ngoại hình: một tấm ảnh hay một lời nhận xét chỉ là ấn tượng thoáng qua, còn con người thật là chủ thể đang chủ động sống, học hỏi và điều chỉnh. Giữ ranh giới ấy giúp ta không đánh mất bản sắc (Trang Tử #137).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học phạm vi công cộng (George Berkeley, ấn bản Philadelphia: J. B. Lippincott & Co., 1878 / © 1873, Internet Archive). Chỉ dùng để đối chiếu tinh thần gỡ lớp từ ngữ rối rắm, phân biệt người quan sát với ấn tượng thoáng qua, nuôi dưỡng nếp sống thực tế và hiểu người khác qua hành động thật — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Gìn giữ quyền tự chủ thay vì để một bức ảnh hay lời phán định nghĩa mình.",
+      "author_context": {
+        "era_vi": "Nguyên tác 1710/1734; ấn bản Philadelphia: J. B. Lippincott & Co., 1878 (Internet Archive)",
+        "authors_vi": "George Berkeley (Principles of Human Knowledge · ấn bản 1878)",
+        "foundational_axioms_vi": "Kéo bỏ bức màn từ ngữ rối rắm để thấy thẳng sự thật; phân biệt rõ ấn tượng giác quan với chủ thể đang tri nhận; kinh nghiệm lặp lại dạy ta chăm nếp sống (ăn, ngủ, gieo gặt); chỉ hiểu được tâm trí người khác thông qua việc làm thực tế của họ.",
+        "polemical_target_vi": "Thói bị che mắt bởi từ ngữ khó hiểu, sự nhầm lẫn giữa hình ảnh thoáng qua với bản chất con người và lối kết luận vội không nhìn hành động."
+      }
+    },
+    {
+      "slug": "bk-05-kinh-nghiem-day-cham-an-ngu-va-gieo-gat",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Quy luật tự nhiên dạy ta biết rằng thức ăn nuôi dưỡng, giấc ngủ hồi sức và gieo trồng đúng mùa thì gặt quả lành",
+      "title_zh": "Principles · Part I, §31 (1878)",
+      "primary_source_url": "https://archive.org/details/treatiseconcerni00berkrich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "That food nourishes, sleep refreshes, and fire warms us ; that to sow in the seed-time is the way to reap in the harvest",
+      "summary_vi": "Đoạn văn ấm áp và thực tế nhất của Berkeley — khẳng định giá trị của những việc đời thường đều đặn: ăn lành, ngủ sâu, sưởi ấm và kiên trì rèn luyện. Đó là con đường tự nhiên nhất để thần thái tươi sáng lên qua từng tháng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học phạm vi công cộng (George Berkeley, ấn bản Philadelphia: J. B. Lippincott & Co., 1878 / © 1873, Internet Archive). Chỉ dùng để đối chiếu tinh thần gỡ lớp từ ngữ rối rắm, phân biệt người quan sát với ấn tượng thoáng qua, nuôi dưỡng nếp sống thực tế và hiểu người khác qua hành động thật — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Chăm sinh hoạt cơ bản luôn mang lại chuyển biến thực tế và an toàn nhất.",
+      "author_context": {
+        "era_vi": "Nguyên tác 1710/1734; ấn bản Philadelphia: J. B. Lippincott & Co., 1878 (Internet Archive)",
+        "authors_vi": "George Berkeley (Principles of Human Knowledge · ấn bản 1878)",
+        "foundational_axioms_vi": "Kéo bỏ bức màn từ ngữ rối rắm để thấy thẳng sự thật; phân biệt rõ ấn tượng giác quan với chủ thể đang tri nhận; kinh nghiệm lặp lại dạy ta chăm nếp sống (ăn, ngủ, gieo gặt); chỉ hiểu được tâm trí người khác thông qua việc làm thực tế của họ.",
+        "polemical_target_vi": "Thói bị che mắt bởi từ ngữ khó hiểu, sự nhầm lẫn giữa hình ảnh thoáng qua với bản chất con người và lối kết luận vội không nhìn hành động."
+      }
+    },
+    {
+      "slug": "bk-06-hieu-tam-tri-nguoi-khac-qua-hanh-dong-thuc",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Ta không thể nhìn thẳng vào tâm trí người khác mà chỉ hiểu họ thông qua chính những việc làm thực tế của họ",
+      "title_zh": "Principles · Part I, §145 (1878)",
+      "primary_source_url": "https://archive.org/details/treatiseconcerni00berkrich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "we cannot know the existence of other spirits otherwise than by their operations, or the ideas by them excited in us.",
+      "summary_vi": "Khép trọn cặp #69 với một câu chốt đắt giá cho thứ bậc Hình < Khí < Thần < Tâm & Ngôn hành: dù nhìn mặt hay nghe giọng kỹ đến đâu, ta không đọc trực tiếp được nội tâm ai — cách đáng tin nhất để hiểu một người vẫn là nhìn cách họ đối đãi và hành động lâu dài.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học phạm vi công cộng (George Berkeley, ấn bản Philadelphia: J. B. Lippincott & Co., 1878 / © 1873, Internet Archive). Chỉ dùng để đối chiếu tinh thần gỡ lớp từ ngữ rối rắm, phân biệt người quan sát với ấn tượng thoáng qua, nuôi dưỡng nếp sống thực tế và hiểu người khác qua hành động thật — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu triết học phục vụ tự phản tư; không đoán mệnh hay thay chẩn đoán y khoa.",
+      "author_context": {
+        "era_vi": "Nguyên tác 1710/1734; ấn bản Philadelphia: J. B. Lippincott & Co., 1878 (Internet Archive)",
+        "authors_vi": "George Berkeley (Principles of Human Knowledge · ấn bản 1878)",
+        "foundational_axioms_vi": "Kéo bỏ bức màn từ ngữ rối rắm để thấy thẳng sự thật; phân biệt rõ ấn tượng giác quan với chủ thể đang tri nhận; kinh nghiệm lặp lại dạy ta chăm nếp sống (ăn, ngủ, gieo gặt); chỉ hiểu được tâm trí người khác thông qua việc làm thực tế của họ.",
+        "polemical_target_vi": "Thói bị che mắt bởi từ ngữ khó hiểu, sự nhầm lẫn giữa hình ảnh thoáng qua với bản chất con người và lối kết luận vội không nhìn hành động."
+      }
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-trang-tu-thien-tinh-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Trang Tử · Thiện Tính (zh.wikisource.org, revid=11117702) về sự nuôi dưỡng lẫn nhau giữa hiểu biết và bình tâm, tránh hoa mỹ che mờ chất thật, bám rễ sâu chờ thời và đặt bản sắc bên trong trên hào nhoáng tạm thời.",
+  "monographs": [
+    {
+      "slug": "tt-01-hieu-biet-va-binh-tam-nuoi-lan-nhau",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Lấy sự điềm tĩnh nuôi hiểu biết, lấy hiểu biết nuôi lại điềm tĩnh thì hài hòa và sáng suốt tự nảy nở",
+      "title_zh": "繕性 · 知與恬交相養",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/繕性&oldid=11117702",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "知與恬交相養，而和理出其性。",
+      "summary_vi": "Định nghĩa rất hiện đại về chú ý bền vững: học thật nhiều mà thiếu tĩnh tâm thì dễ rối; ngồi yên mãi mà không suy xét thì dễ mơ hồ. Khi biết quan sát đi kèm lòng bình thản, ánh mắt và lời nói tự nhiên hài hòa.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Thiện Tính, zh.wikisource.org). Chỉ dùng để tự quán sát sự cân bằng giữa hiểu biết và bình tâm, tránh bị hoa mỹ hay trào lưu bên ngoài lấn át bản chất thật, sống trọn niềm vui nội tại — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Kết hợp tự quan sát điềm tĩnh với kiểm chứng thực tế giúp tránh phán vội.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (~thế kỷ IV–III TCN) — Ngoại Thiên Trang Tử trên zh.wikisource.org",
+        "authors_vi": "Trang Tử · Thiện Tính (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Hiểu biết và bình tâm nuôi lẫn nhau thì sự hài hòa tự nảy nở; vỏ bọc hoa mỹ quá mức làm mờ chất thật; người vững vàng không lấy hào nhoáng vay mượn làm thước đo hạnh phúc; giữ bản sắc giữa dòng trào lưu dễ thay đổi.",
+        "polemical_target_vi": "Thói chạy theo trào lưu bề mặt đánh mất bản sắc, sự tô vẽ quá đà che khuất sự thật và nỗi bất an khi giao phó niềm vui cho thứ đến đi bên ngoài."
+      }
+    },
+    {
+      "slug": "tt-02-vo-boc-hoa-my-qua-muc-lam-mo-chat-that",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Vẻ ngoài tô vẽ quá mức sẽ nuốt chửng chất thật, kiến thức chất đống thiếu lọc sẽ nhấn chìm lòng người",
+      "title_zh": "繕性 · 文滅質博溺心",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/繕性&oldid=11117702",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "文滅質，博溺心，然後民始惑亂",
+      "summary_vi": "Câu nói sắc như dao gặp thẳng George Berkeley (1878) (#138) khi ông kêu gọi kéo bức màn ngôn từ dày đặc để nhìn thẳng vào sự thật. Quá nhiều lớp từ hoa mỹ hay tiêu chuẩn bề mặt khiến ta quên mất câu hỏi đơn giản nhất: mình đang khỏe và ổn chưa?",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Thiện Tính, zh.wikisource.org). Chỉ dùng để tự quán sát sự cân bằng giữa hiểu biết và bình tâm, tránh bị hoa mỹ hay trào lưu bên ngoài lấn át bản chất thật, sống trọn niềm vui nội tại — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Lời giải thích càng gọn, càng đời thường thì càng giúp ích cho người đọc.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (~thế kỷ IV–III TCN) — Ngoại Thiên Trang Tử trên zh.wikisource.org",
+        "authors_vi": "Trang Tử · Thiện Tính (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Hiểu biết và bình tâm nuôi lẫn nhau thì sự hài hòa tự nảy nở; vỏ bọc hoa mỹ quá mức làm mờ chất thật; người vững vàng không lấy hào nhoáng vay mượn làm thước đo hạnh phúc; giữ bản sắc giữa dòng trào lưu dễ thay đổi.",
+        "polemical_target_vi": "Thói chạy theo trào lưu bề mặt đánh mất bản sắc, sự tô vẽ quá đà che khuất sự thật và nỗi bất an khi giao phó niềm vui cho thứ đến đi bên ngoài."
+      }
+    },
+    {
+      "slug": "tt-03-thoi-chua-gap-thi-bam-re-sau-cho-ngay-sang",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Khi chưa gặp thời để mở rộng ảnh hưởng thì bám rễ sâu, giữ trọn nền tảng yên vững và bình tĩnh đợi dịp",
+      "title_zh": "繕性 · 深根寧極而待",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/繕性&oldid=11117702",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "不當時命而大窮乎天下，則深根寧極而待。",
+      "summary_vi": "Một lời động viên rất ấm trong những giai đoạn chững lại: thời điểm khó khăn không phải là lúc cuống cuồng sửa bề ngoài hay bi quan, mà là dịp củng cố sức khỏe, giấc ngủ, tay nghề và mối quan hệ tin cậy quanh mình.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Thiện Tính, zh.wikisource.org). Chỉ dùng để tự quán sát sự cân bằng giữa hiểu biết và bình tâm, tránh bị hoa mỹ hay trào lưu bên ngoài lấn át bản chất thật, sống trọn niềm vui nội tại — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Giá trị nội tại tích lũy âm thầm luôn bền hơn kết quả phô trương nhanh chóng.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (~thế kỷ IV–III TCN) — Ngoại Thiên Trang Tử trên zh.wikisource.org",
+        "authors_vi": "Trang Tử · Thiện Tính (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Hiểu biết và bình tâm nuôi lẫn nhau thì sự hài hòa tự nảy nở; vỏ bọc hoa mỹ quá mức làm mờ chất thật; người vững vàng không lấy hào nhoáng vay mượn làm thước đo hạnh phúc; giữ bản sắc giữa dòng trào lưu dễ thay đổi.",
+        "polemical_target_vi": "Thói chạy theo trào lưu bề mặt đánh mất bản sắc, sự tô vẽ quá đà che khuất sự thật và nỗi bất an khi giao phó niềm vui cho thứ đến đi bên ngoài."
+      }
+    },
+    {
+      "slug": "tt-04-dung-dung-meo-vat-hay-tri-tue-vun-lam-ton-hai-long-minh",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Đạo lớn không dựa vào mẹo vặt nhỏ nhen; trí khôn vụn làm tổn thương đức, tiểu xảo làm hỏng hướng đi",
+      "title_zh": "繕性 · 小識傷德小行傷道",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/繕性&oldid=11117702",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "道固不小行，德固不小識；小識傷德，小行傷道。",
+      "summary_vi": "Nhắc nhở rõ ràng đối lập với lối soi mói vụn vặt: đánh giá một con người chỉ từ một nốt ruồi, một nếp nhăn hay một khung hình mờ chính là tiểu thức — nhìn thật nhỏ nên làm sai lệch bức tranh lớn về lòng người và quá trình nỗ lực.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Thiện Tính, zh.wikisource.org). Chỉ dùng để tự quán sát sự cân bằng giữa hiểu biết và bình tâm, tránh bị hoa mỹ hay trào lưu bên ngoài lấn át bản chất thật, sống trọn niềm vui nội tại — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Luôn đọc toàn cảnh Hình < Khí < Thần < Tâm, không bám một nét rời rạc.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (~thế kỷ IV–III TCN) — Ngoại Thiên Trang Tử trên zh.wikisource.org",
+        "authors_vi": "Trang Tử · Thiện Tính (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Hiểu biết và bình tâm nuôi lẫn nhau thì sự hài hòa tự nảy nở; vỏ bọc hoa mỹ quá mức làm mờ chất thật; người vững vàng không lấy hào nhoáng vay mượn làm thước đo hạnh phúc; giữ bản sắc giữa dòng trào lưu dễ thay đổi.",
+        "polemical_target_vi": "Thói chạy theo trào lưu bề mặt đánh mất bản sắc, sự tô vẽ quá đà che khuất sự thật và nỗi bất an khi giao phó niềm vui cho thứ đến đi bên ngoài."
+      }
+    },
+    {
+      "slug": "tt-05-niem-vui-khong-bi-vui-buon-vay-muon-chi-phoi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Không vì hào quang bên ngoài mà buông thả, không vì lúc thiếu thốn mà chạy theo thói thường",
+      "title_zh": "繕性 · 不為軒冕肆志",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/繕性&oldid=11117702",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "故不爲軒冕肆志，不爲窮約趨俗，其樂，彼與此同，故无憂而已矣。",
+      "summary_vi": "Tương phản tuyệt đẹp với tâm lý phụ thuộc lời khen chê: khi sự bình an không đặt trọn vào vẻ ngoài hay danh hiệu, dù ở hoàn cảnh thuận lợi hay giản dị, thần thái vẫn đều đặn, ấm áp và vững chãi.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Thiện Tính, zh.wikisource.org). Chỉ dùng để tự quán sát sự cân bằng giữa hiểu biết và bình tâm, tránh bị hoa mỹ hay trào lưu bên ngoài lấn át bản chất thật, sống trọn niềm vui nội tại — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Trạng thái vững vàng trước khen–chê thể hiện rất rõ qua ánh nhìn và nhịp nói.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (~thế kỷ IV–III TCN) — Ngoại Thiên Trang Tử trên zh.wikisource.org",
+        "authors_vi": "Trang Tử · Thiện Tính (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Hiểu biết và bình tâm nuôi lẫn nhau thì sự hài hòa tự nảy nở; vỏ bọc hoa mỹ quá mức làm mờ chất thật; người vững vàng không lấy hào nhoáng vay mượn làm thước đo hạnh phúc; giữ bản sắc giữa dòng trào lưu dễ thay đổi.",
+        "polemical_target_vi": "Thói chạy theo trào lưu bề mặt đánh mất bản sắc, sự tô vẽ quá đà che khuất sự thật và nỗi bất an khi giao phó niềm vui cho thứ đến đi bên ngoài."
+      }
+    },
+    {
+      "slug": "tt-06-dung-de-vat-ngoai-va-trao-luu-lam-mat-chinh-minh",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Đánh mất chính mình trong đồ vật và đánh mất bản chất trong trào lưu thì gọi là người sống lộn ngược",
+      "title_zh": "繕性 · 喪己於物失性於俗",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/繕性&oldid=11117702",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "喪己於物，失性於俗者，謂之倒置之民。",
+      "summary_vi": "Đúc kết cặp #69 song hành George Berkeley (1878) (#138): thước đo ngoại hình đổi liên tục theo mùa, nhưng sự chân thành, sức khỏe và hành động tử tế luôn ở lại. Đặt ưu tiên đúng chiều (Tâm & Ngôn hành trên Hình tĩnh) chính là thoát khỏi cảnh lộn ngược.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Thiện Tính, zh.wikisource.org). Chỉ dùng để tự quán sát sự cân bằng giữa hiểu biết và bình tâm, tránh bị hoa mỹ hay trào lưu bên ngoài lấn át bản chất thật, sống trọn niềm vui nội tại — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu triết học cổ để tự phản tư; không đoán mệnh hay thay chẩn đoán y khoa.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (~thế kỷ IV–III TCN) — Ngoại Thiên Trang Tử trên zh.wikisource.org",
+        "authors_vi": "Trang Tử · Thiện Tính (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Hiểu biết và bình tâm nuôi lẫn nhau thì sự hài hòa tự nảy nở; vỏ bọc hoa mỹ quá mức làm mờ chất thật; người vững vàng không lấy hào nhoáng vay mượn làm thước đo hạnh phúc; giữ bản sắc giữa dòng trào lưu dễ thay đổi.",
+        "polemical_target_vi": "Thói chạy theo trào lưu bề mặt đánh mất bản sắc, sự tô vẽ quá đà che khuất sự thật và nỗi bất an khi giao phó niềm vui cho thứ đến đi bên ngoài."
+      }
+    }
+  ]
+}

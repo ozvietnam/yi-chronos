@@ -1,4 +1,4 @@
-// Danh mục tường minh 136 ấn phẩm PDF cổ điển công cộng (68 Á Đông · 68 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
+// Danh mục tường minh 138 ấn phẩm PDF cổ điển công cộng (69 Á Đông · 69 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
 export const PDF_CATALOG = [
   {
     "id": "nhan-tuong-linh-khu-ngu-sac-pd",
@@ -815,5 +815,17 @@ export const PDF_CATALOG = [
     "tradition": "tay",
     "title": "John Tyndall · Khoa Học (1871)",
     "sub": "8 tr A5 · Giới hạn đo đạc, tự kiềm nóng nảy & tránh định kiến có sẵn"
+  },
+  {
+    "id": "nhan-tuong-trang-tu-thien-tinh-pd",
+    "tradition": "dong",
+    "title": "Trang Tử · Thiện Tính",
+    "sub": "8 tr A5 · Cân bằng hiểu biết–bình tâm, tránh hoa mỹ & giữ bản sắc"
+  },
+  {
+    "id": "nhan-tuong-berkeley-1878-pd",
+    "tradition": "tay",
+    "title": "George Berkeley · Tri Thức (1878)",
+    "sub": "8 tr A5 · Kéo màn từ ngữ, chăm nếp ăn ngủ & hiểu người qua hành động"
   }
 ];
