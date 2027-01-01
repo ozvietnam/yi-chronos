@@ -191,4 +191,24 @@ describe('HolisticTuViPanel (Đợt 343)', () => {
     await vi.waitFor(() => expect(el.querySelector('.htv-metaphor')).not.toBeNull())
     expect(el.querySelector('.htv-metaphor')?.textContent).toContain('Dòng suối mở lối nhanh qua khe đá mới')
   })
+
+  it('hiển thị đúng nhãn mặc định 105,85°E Hà Nội cho múi VN và kinh tuyến chuẩn cho múi ngoài VN', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify(MAU), { status: 200 })))
+    const { el, state } = dung({ birthDatetimeLocal: '1990-08-14T10:50', timezone: 'Asia/Ho_Chi_Minh', gender: 'nam' })
+    const defaultOpt = () => el.querySelector('#htv-province option[value=""]')?.textContent || ''
+    expect(defaultOpt()).toContain('105,85°E Hà Nội')
+
+    state.timezone = 'Asia/Tokyo'
+    await nextTick()
+    expect(defaultOpt()).toContain('kinh tuyến chuẩn')
+    expect(defaultOpt()).not.toContain('Hà Nội')
+
+    state.timezone = 'Asia/Bangkok'
+    await nextTick()
+    expect(defaultOpt()).toContain('kinh tuyến chuẩn')
+
+    state.timezone = 'Etc/GMT-7'
+    await nextTick()
+    expect(defaultOpt()).toContain('105,85°E Hà Nội')
+  })
 })

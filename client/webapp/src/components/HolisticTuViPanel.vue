@@ -77,6 +77,17 @@ const muiHieuLuc = computed(() =>
   resolvePersonTimezone({ timezone: props.timezone }, props.birthDatetimeLocal),
 )
 
+const isVnDefaultTz = computed(() => {
+  const tz = String(muiHieuLuc.value || '').trim().toLowerCase()
+  return !tz || tz === 'asia/ho_chi_minh' || tz === 'asia/saigon' || tz === 'etc/gmt-7'
+})
+
+const defaultProvinceLabel = computed(() =>
+  isVnDefaultTz.value
+    ? 'Mặc định (lập lá giờ dân sự · hiển thị 105,85°E Hà Nội)'
+    : 'Mặc định (neo theo kinh tuyến chuẩn của múi giờ đang chọn)',
+)
+
 const khoaLa = computed(() =>
   `${props.birthDatetimeLocal || ''}|${muiHieuLuc.value}|${props.gender || ''}|${phaiTuHoa.value || ''}`,
 )
@@ -220,7 +231,7 @@ async function doiTinh() {
       <div class="htv-prov-row">
         <label class="htv-prov-label" for="htv-province">Tỉnh/thành nơi sinh (hiệu chỉnh Giờ Mặt Trời thật):</label>
         <select id="htv-province" v-model="selectedProvince" class="htv-prov-select" :disabled="dangTai" @change="doiTinh">
-          <option value="">Mặc định (lập lá giờ dân sự · hiển thị 105,85°E Hà Nội)</option>
+          <option value="">{{ defaultProvinceLabel }}</option>
           <option v-for="tinh in TINH_THANH_OPTIONS" :key="tinh.value" :value="tinh.value">{{ tinh.label }}</option>
         </select>
       </div>
