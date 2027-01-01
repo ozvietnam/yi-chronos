@@ -94,19 +94,21 @@ onMounted(async () => {
       let raw = null;
       try { raw = await wikiR.json(); } catch { raw = null; }
       const d = asPlainObj(raw);
-      if (alive && d?.wiki) wiki.value = d.wiki;
+      const w = asPlainObj(d?.wiki);
+      if (alive && w) wiki.value = w;
     }
     if (tasksR.ok) {
       let raw = null;
       try { raw = await tasksR.json(); } catch { raw = null; }
       const d = asPlainObj(raw);
-      if (alive && d?.tasks) tasks.value = d.tasks;
+      if (alive && Array.isArray(d?.tasks)) tasks.value = d.tasks.filter(asPlainObj);
     }
     if (founderR.ok) {
       let raw = null;
       try { raw = await founderR.json(); } catch { raw = null; }
       const d = asPlainObj(raw);
-      if (alive && d?.data) founderBirth.value = d.data;
+      const fb = asPlainObj(d?.data);
+      if (alive && fb) founderBirth.value = fb;
     }
   } catch (e) {
     // best-effort fetch
@@ -146,7 +148,10 @@ async function readPersonalChart() {
     if (!j || !asPlainObj(j.ky_mon_state) || !Array.isArray(j.personal_insights)) throw new Error(loiDeHieu(0));
     personalInsights.value = {
       state: j.ky_mon_state,
-      insights: j.personal_insights,
+      insights: j.personal_insights.filter(asPlainObj).map((ins) => ({
+        ...ins,
+        elements: Array.isArray(ins.elements) ? ins.elements.filter((el) => Array.isArray(el)) : [],
+      })),
       birth: birth,
     };
   } catch (e) {
@@ -231,7 +236,7 @@ function kmIcon(kind, name) {
 
 const cungGrid = computed(() => {
   if (!state.value) return [];
-  const lookup = (arr, key) => Object.fromEntries((arr || []).map(c => [c.cung_vn, c]));
+  const lookup = (arr) => Object.fromEntries((Array.isArray(arr) ? arr.filter(asPlainObj) : []).map(c => [c.cung_vn, c]));
   const thien = lookup(state.value.thien_ban);
   const dia = lookup(state.value.dia_ban);
   const mon = lookup(state.value.mon);
@@ -281,7 +286,23 @@ async function cast() {
     const j = asPlainObj(raw);
     if (!r.ok) throw new Error(loiDeHieu(r.status, typeof j?.detail === "string" ? j.detail : ""));
     if (!j || !asPlainObj(j.ky_mon_state)) throw new Error(loiDeHieu(0));
-    state.value = j.ky_mon_state;
+    const st = j.ky_mon_state;
+    const normTask = asPlainObj(st.task_analysis) ? {
+      ...st.task_analysis,
+      huong_tot: Array.isArray(st.task_analysis.huong_tot) ? st.task_analysis.huong_tot.filter(asPlainObj) : [],
+      huong_tranh: Array.isArray(st.task_analysis.huong_tranh) ? st.task_analysis.huong_tranh.filter(asPlainObj) : [],
+      cach_cuc_relevant: Array.isArray(st.task_analysis.cach_cuc_relevant) ? st.task_analysis.cach_cuc_relevant.filter(asPlainObj) : [],
+    } : null;
+    state.value = {
+      ...st,
+      task_analysis: normTask,
+      cach_cuc_detected: Array.isArray(st.cach_cuc_detected)
+        ? st.cach_cuc_detected.filter(asPlainObj).map((cc) => ({
+            ...cc,
+            loai: typeof cc.loai === "string" ? cc.loai : "structural",
+          }))
+        : [],
+    };
     showDetailBan.value = false; // reset collapsed mỗi lần cast mới
   } catch (e) {
     if (alive && seq === castSeq) error.value = e instanceof TypeError ? loiDeHieu(0) : e.message;
@@ -372,11 +393,11 @@ function glossCanChi(token) {
 }
 
 function formatTriPhuCan(list) {
-  return (list || []).map(glossCanChi).join(", ");
+  return (Array.isArray(list) ? list : []).map(glossCanChi).join(", ");
 }
 
 function formatTinhCung(pair) {
-  const [tinh, cung] = pair || [];
+  const [tinh, cung] = Array.isArray(pair) ? pair : [];
   const parts = [];
   if (tinh) parts.push(TINH_HAN_VIET[tinh] ? `${TINH_HAN_VIET[tinh]} (${tinh})` : tinh);
   if (cung) parts.push(CUNG_HAN_VIET[cung] ? `${CUNG_HAN_VIET[cung]} (${cung})` : cung);
@@ -389,7 +410,7 @@ const triSuHinhTuong = computed(() => {
 });
 
 function formatMonCung(pair) {
-  const [mon, cung] = pair || [];
+  const [mon, cung] = Array.isArray(pair) ? pair : [];
   const parts = [];
   if (mon) parts.push(MON_HAN_VIET[mon] ? `${MON_HAN_VIET[mon]} (${mon})` : mon);
   if (cung) parts.push(CUNG_HAN_VIET[cung] ? `${CUNG_HAN_VIET[cung]} (${cung})` : cung);

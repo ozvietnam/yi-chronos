@@ -173,34 +173,34 @@ const banMenhMuc = computed(() => {
 });
 
 const asPlainObj = (v) => (v && typeof v === "object" && !Array.isArray(v) ? v : null);
-let lapSoSeq = 0;
-let kaoKhacSeq = 0;
-let giaTacSeq = 0;
+let actionSeq = 0;
 let verseSeq = 0;
 let searchSeq = 0;
+let alive = true;
 
 onBeforeUnmount(() => {
-  lapSoSeq += 1;
-  kaoKhacSeq += 1;
-  giaTacSeq += 1;
+  alive = false;
+  actionSeq += 1;
   verseSeq += 1;
   searchSeq += 1;
 });
 onMounted(async () => {
   try {
     const r = await fetch("/api/thiet-ban/stats");
+    if (!alive) return;
     if (r.ok) {
       let raw = null;
       try { raw = await r.json(); } catch { raw = null; }
       const d = asPlainObj(raw);
-      if (d) overview.value = d;
+      if (alive && d) overview.value = d;
     } else {
       const r2 = await fetch("/api/tam-thuc-thiet-ban/thiet-ban/overview");
+      if (!alive) return;
       if (r2.ok) {
         let raw = null;
         try { raw = await r2.json(); } catch { raw = null; }
         const d = asPlainObj(raw);
-        if (d) overview.value = d;
+        if (alive && d) overview.value = d;
       }
     }
   } catch {
@@ -209,7 +209,7 @@ onMounted(async () => {
 });
 
 async function runLapSo() {
-  const seq = ++lapSoSeq;
+  const seq = ++actionSeq;
   loading.value = true;
   error.value = "";
   lapSo.value = null;
@@ -227,20 +227,20 @@ async function runLapSo() {
     });
     let raw = null;
     try { raw = await r.json(); } catch { raw = null; }
-    if (seq !== lapSoSeq) return;
+    if (!alive || seq !== actionSeq) return;
     const d = asPlainObj(raw);
     if (!r.ok) throw new Error(loiDeHieu(r.status, typeof d?.detail === "string" ? d.detail : ""));
     if (!d) throw new Error(loiDeHieu(0));
     lapSo.value = d;
   } catch (e) {
-    if (seq === lapSoSeq) error.value = e instanceof TypeError ? loiDeHieu(0) : e.message;
+    if (alive && seq === actionSeq) error.value = e instanceof TypeError ? loiDeHieu(0) : e.message;
   } finally {
-    if (seq === lapSoSeq) loading.value = false;
+    if (alive && seq === actionSeq) loading.value = false;
   }
 }
 
 async function runKaoKhac() {
-  const seq = ++kaoKhacSeq;
+  const seq = ++actionSeq;
   loading.value = true;
   error.value = "";
   kaoKhac.value = null;
@@ -257,20 +257,20 @@ async function runKaoKhac() {
     });
     let raw = null;
     try { raw = await r.json(); } catch { raw = null; }
-    if (seq !== kaoKhacSeq) return;
+    if (!alive || seq !== actionSeq) return;
     const d = asPlainObj(raw);
     if (!r.ok) throw new Error(loiDeHieu(r.status, typeof d?.detail === "string" ? d.detail : ""));
     if (!d) throw new Error(loiDeHieu(0));
     kaoKhac.value = d;
   } catch (e) {
-    if (seq === kaoKhacSeq) error.value = e instanceof TypeError ? loiDeHieu(0) : e.message;
+    if (alive && seq === actionSeq) error.value = e instanceof TypeError ? loiDeHieu(0) : e.message;
   } finally {
-    if (seq === kaoKhacSeq) loading.value = false;
+    if (alive && seq === actionSeq) loading.value = false;
   }
 }
 
 async function runGiaTac() {
-  const seq = ++giaTacSeq;
+  const seq = ++actionSeq;
   loading.value = true;
   error.value = "";
   giaTac.value = null;
@@ -285,15 +285,18 @@ async function runGiaTac() {
     });
     let raw = null;
     try { raw = await r.json(); } catch { raw = null; }
-    if (seq !== giaTacSeq) return;
+    if (!alive || seq !== actionSeq) return;
     const d = asPlainObj(raw);
     if (!r.ok) throw new Error(loiDeHieu(r.status, typeof d?.detail === "string" ? d.detail : ""));
     if (!d) throw new Error(loiDeHieu(0));
-    giaTac.value = d;
+    giaTac.value = {
+      ...d,
+      quai: Array.isArray(d.quai) ? d.quai.filter(asPlainObj) : [],
+    };
   } catch (e) {
-    if (seq === giaTacSeq) error.value = e instanceof TypeError ? loiDeHieu(0) : e.message;
+    if (alive && seq === actionSeq) error.value = e instanceof TypeError ? loiDeHieu(0) : e.message;
   } finally {
-    if (seq === giaTacSeq) loading.value = false;
+    if (alive && seq === actionSeq) loading.value = false;
   }
 }
 
@@ -310,13 +313,13 @@ async function lookupVerse() {
     const r = await fetch(`/api/thiet-ban/verse/${no}`);
     let raw = null;
     try { raw = await r.json(); } catch { raw = null; }
-    if (seq !== verseSeq) return;
+    if (!alive || seq !== verseSeq) return;
     const j = asPlainObj(raw);
     if (!r.ok) throw new Error(loiDeHieu(r.status, typeof j?.detail === "string" ? j.detail : ""));
-    if (!j) throw new Error(loiDeHieu(0));
-    verseResult.value = asPlainObj(j.verse) || null;
+    if (!j || !asPlainObj(j.verse)) throw new Error(loiDeHieu(0));
+    verseResult.value = j.verse;
   } catch (e) {
-    if (seq === verseSeq) error.value = e instanceof TypeError ? loiDeHieu(0) : e.message;
+    if (alive && seq === verseSeq) error.value = e instanceof TypeError ? loiDeHieu(0) : e.message;
   }
 }
 
@@ -330,13 +333,13 @@ async function runSearch() {
     const r = await fetch(`/api/thiet-ban/search?q=${encodeURIComponent(q)}&limit=15`);
     let raw = null;
     try { raw = await r.json(); } catch { raw = null; }
-    if (seq !== searchSeq) return;
+    if (!alive || seq !== searchSeq) return;
     const j = asPlainObj(raw);
     if (!r.ok) throw new Error(loiDeHieu(r.status, typeof j?.detail === "string" ? j.detail : ""));
-    if (!j) throw new Error(loiDeHieu(0));
-    searchResults.value = Array.isArray(j.results) ? j.results.filter(asPlainObj) : [];
+    if (!j || !Array.isArray(j.results)) throw new Error(loiDeHieu(0));
+    searchResults.value = j.results.filter(asPlainObj);
   } catch (e) {
-    if (seq === searchSeq) error.value = e instanceof TypeError ? loiDeHieu(0) : e.message;
+    if (alive && seq === searchSeq) error.value = e instanceof TypeError ? loiDeHieu(0) : e.message;
   }
 }
 </script>
