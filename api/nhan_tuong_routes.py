@@ -551,6 +551,13 @@ def _clean_reader_vi(val: Any) -> str:
         (r"\s*\(Cheiromancy\)", ""),
         (r"\bCheiromancy\b", "Chỉ tay"),
         (r"\bcheiromancy\b", "chỉ tay"),
+        (r"(?i)^HTTP\s*200\s+tư liệu công cộng\b", "Tư liệu công cộng"),
+        (r"(?i)\bđã kiểm\s+HTTP\s*200\b", "đã xác minh nguồn công khai"),
+        (r"(?i)[ \t]*\([ \t]*HTTP\s*200[ \t]*\)", ""),
+        (r"(?i)[ \t]*,[ \t]*HTTP\s*200(?=[ \t]*[.,;:]|[ \t]*$)", ""),
+        (r"(?i)[ \t]+\bHTTP\s*200\b[ \t]*,[ \t]*", " "),
+        (r"(?i)[ \t]+\bHTTP\s*200\b(?=[ \t]*[.,;:]|[ \t]*$)", ""),
+        (r"(?i)\bHTTP\s*200\b[ \t]*", ""),
         (r"\*\*", ""),
     ):
         text = re.sub(pat, repl, text)
@@ -574,6 +581,7 @@ def _sanitize_reader_obj(val: Any) -> Any:
                 )
             )
             for k, v in val.items()
+            if not (k == "source_urn" and v is None)
         }
     return val
 
