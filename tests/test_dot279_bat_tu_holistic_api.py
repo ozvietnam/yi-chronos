@@ -157,6 +157,34 @@ def test_api_bat_tu_holistic_contract_and_guards(monkeypatch: pytest.MonkeyPatch
         assert resp_z.status_code == 200
         assert resp_z.json()["holistic"]["gio_mat_troi_that"]["clock_datetime"].startswith("1995-07-04T10:15")
 
+        # Thiếu tọa độ/tỉnh: chỉ VN mới rơi về 105.85°E (default_hanoi); múi giờ khác neo std_meridian (Đợt 389)
+        resp_vn_def = client.post(
+            "/api/bat-tu/holistic",
+            json={"birth_datetime_local": "1995-07-04T10:15", "timezone": "Asia/Ho_Chi_Minh", "gender": "nam"},
+        )
+        assert resp_vn_def.status_code == 200
+        assert resp_vn_def.json()["longitude_source"] == "default_hanoi"
+        assert resp_vn_def.json()["holistic"]["gio_mat_troi_that"]["lon_deg"] == 105.85
+
+        for dt_s, tz_s, exp_m in (
+            ("1995-07-04T10:15", "Asia/Bangkok", 105.0),
+            ("1995-07-04T10:15", "Asia/Tokyo", 135.0),
+            ("1995-01-15T10:15", "America/New_York", -75.0),
+            ("1995-07-04T10:15", "UTC", 0.0),
+            ("2020-01-15T10:00", "Pacific/Auckland", -165.0),
+        ):
+            r_def = client.post(
+                "/api/bat-tu/holistic",
+                json={"birth_datetime_local": dt_s, "timezone": tz_s, "gender": "nam"},
+            )
+            assert r_def.status_code == 200, (tz_s, r_def.text)
+            body_def = r_def.json()
+            assert body_def["longitude_source"] == "default_tz_meridian", tz_s
+            assert body_def["std_meridian_deg"] == exp_m, (tz_s, body_def["std_meridian_deg"])
+            gm = body_def["holistic"]["gio_mat_troi_that"]
+            assert gm["lon_deg"] == exp_m, (tz_s, gm["lon_deg"])
+            assert gm["longitude_offset_min"] == 0.0, (tz_s, gm["longitude_offset_min"])
+
         # Các trường hợp đầu vào sai phải trả 422 (gồm bool JSON và chuỗi chỉ có ngày)
         assert (
             client.post(
