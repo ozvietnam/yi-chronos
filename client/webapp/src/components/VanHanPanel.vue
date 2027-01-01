@@ -228,7 +228,7 @@ async function loadMonthsOverview() {
     if (!resp.ok) return;
     const d = await resp.json().catch(() => null);
     if (maH !== phienHoSo || maM !== phienMonths) return;
-    if (d && typeof d === "object" && !Array.isArray(d) && d.status === "ok") { monthsOverview.value = Array.isArray(d.months) ? d.months : []; leapNote.value = d.thang_nhuan_note || ""; }
+    if (d && typeof d === "object" && !Array.isArray(d) && d.status === "ok") { monthsOverview.value = Array.isArray(d.months) ? d.months : []; leapNote.value = typeof d.thang_nhuan_note === "string" ? d.thang_nhuan_note : ""; }
   } catch (e) { /* im lặng — strip là phụ trợ */ }
 }
 

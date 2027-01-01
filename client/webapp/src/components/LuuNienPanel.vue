@@ -90,7 +90,7 @@ async function loadYears(maHoSo = phienHoSo) {
   try {
     const d = await vanHan({ tang: "luu_nien_overview", year: startYear, year_end: startYear + 4 });
     if (maHoSo !== phienHoSo) return;
-    if (d.status === "ok") years.value = d.years || [];
+    if (d.status === "ok") years.value = Array.isArray(d.years) ? d.years : [];
     else {
       years.value = [];
       yearsError.value = "Không tải được danh sách năm: " + (d.reason || d.status);
@@ -174,7 +174,7 @@ onMounted(init);
     <p v-if="tenPhaiDangChon">Tứ Hóa theo bảng: <b>{{ tenPhaiDangChon }}</b></p>
 
     <!-- Đẩu Quân banner (tất định) -->
-    <div v-if="dauQuanData" class="dq-banner">
+    <div v-if="dauQuanData?.dau_quan_year" class="dq-banner">
       <div class="dq-head">
         <span class="dq-title">⭐ Đẩu Quân (斗君) năm {{ dauQuanData.year }} ({{ dauQuanData.year_branch }})</span>
         <span class="dq-source">Q2 p0088</span>

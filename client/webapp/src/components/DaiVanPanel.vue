@@ -78,7 +78,8 @@ async function toggleCycle(ci) {
     const d = await resp.json().catch(() => null);
     if (ma !== phien || maC !== phienCycle[ci]) return;
     if (!d || typeof d !== "object" || Array.isArray(d)) throw new Error("Dữ liệu Đại Vận không hợp lệ.");
-    expanded.value = { ...expanded.value, [ci]: d.status === "ok" ? d.block : { error: d.reason || d.status } };
+    const okBlock = d.block && typeof d.block === "object" && !Array.isArray(d.block) ? d.block : null;
+    expanded.value = { ...expanded.value, [ci]: d.status === "ok" && okBlock ? okBlock : { error: d.reason || (d.status === "ok" ? "Dữ liệu đại vận trống." : d.status) } };
   } catch (e) {
     if (ma === phien && maC === phienCycle[ci]) expanded.value = { ...expanded.value, [ci]: { error: e?.message || e } };
   } finally {
