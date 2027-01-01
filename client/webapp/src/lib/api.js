@@ -184,6 +184,24 @@ export function getLuuNguyet({ at, lat = null, lon = null, tzHours = 7, yearStar
   return request(`/api/tu-vi/luu-nguyet?${params.toString()}`);
 }
 
+export function getLuuNien12Thang({
+  at,
+  gender = "nam",
+  year = null,
+  tz = null,
+  lon = null,
+  province = null,
+  tuHoaPhai = null,
+}) {
+  const params = new URLSearchParams({ at, gender: gender || "nam" });
+  if (year !== null && year !== "") params.set("year", String(year));
+  params.set("tz", tz || muiCua(at));
+  if (lon !== null && lon !== "") params.set("lon", String(lon));
+  if (province) params.set("province", String(province));
+  if (tuHoaPhai) params.set("tu_hoa_phai", String(tuHoaPhai));
+  return request(`/api/tu-vi/luu-nien-12-thang?${params.toString()}`);
+}
+
 export function getLifeTimeline({ birthAt, spanYears = 90 }) {
   const params = new URLSearchParams({ birth_at: birthAt, span_years: String(spanYears) });
   return request(`/api/life-timeline?${params.toString()}`);

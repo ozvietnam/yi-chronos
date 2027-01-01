@@ -4,12 +4,13 @@
  * Dùng chung `getLuuNguyet` (đủ `mui` ADR-0040 và `VITE_API_BASE`), bảng màu `--read-*`, 0 LLM, 0 lưu trữ.
  */
 import { computed, ref, watch } from "vue";
-import { getLuuNguyet } from "../lib/api.js";
+import { getLuuNguyet, getLuuNien12Thang } from "../lib/api.js";
 import { loiDeHieu } from "../lib/loiDeHieu.js";
 
 const props = defineProps({
   birthDatetimeLocal: { type: String, default: "" },
   targetYear: { type: Number, default: 2027 },
+  gender: { type: String, default: "nam" },
 });
 
 const dangMo = ref(false);
@@ -17,9 +18,15 @@ const dangTai = ref(false);
 const daTai = ref(false);
 const loi = ref("");
 const duLieu = ref(null);
+const baTangMo = ref(false);
+const baTangTai = ref(false);
+const baTangLoi = ref("");
+const baTangData = ref(null);
 let daTaiCho = "";
 let dangTaiCho = "";
 let luot = 0;
+let baTangDaTaiCho = "";
+let baTangLuot = 0;
 
 const NHAN_CUNG = {
   "Mệnh": "Bản thân",
@@ -103,7 +110,41 @@ function onToggle(ev) {
   if (dangMo.value) tai();
 }
 
-watch([birthIso, () => props.targetYear], ([moiSinh, moiNam], [cuSinh, cuNam]) => {
+async function taiBaTang() {
+  if (!birthIso.value) return;
+  const key = `${birthIso.value}|${props.targetYear}|${props.gender}`;
+  if (baTangDaTaiCho === key && baTangData.value) return;
+  const cuaLuot = ++baTangLuot;
+  baTangTai.value = true;
+  baTangLoi.value = "";
+  try {
+    const d = await getLuuNien12Thang({
+      at: birthIso.value,
+      gender: props.gender,
+      year: props.targetYear,
+    });
+    if (cuaLuot !== baTangLuot) return;
+    if (!d?.luu_nien?.ba_tang_nam) {
+      baTangLoi.value = loiDeHieu(500);
+      return;
+    }
+    baTangData.value = d;
+    baTangDaTaiCho = key;
+  } catch (err) {
+    if (cuaLuot === baTangLuot) {
+      baTangLoi.value = err?.status ? err.message : loiDeHieu(0);
+    }
+  } finally {
+    if (cuaLuot === baTangLuot) baTangTai.value = false;
+  }
+}
+
+function onToggleBaTang(ev) {
+  baTangMo.value = Boolean(ev?.target?.open);
+  if (baTangMo.value) taiBaTang();
+}
+
+watch([birthIso, () => props.targetYear, () => props.gender], ([moiSinh, moiNam, moiGioi], [cuSinh, cuNam, cuGioi]) => {
   if (moiSinh !== cuSinh || moiNam !== cuNam) {
     luot += 1;
     duLieu.value = null;
@@ -113,6 +154,14 @@ watch([birthIso, () => props.targetYear], ([moiSinh, moiNam], [cuSinh, cuNam]) =
     dangTai.value = false;
     loi.value = "";
     if (dangMo.value && moiSinh) tai();
+  }
+  if (moiSinh !== cuSinh || moiNam !== cuNam || moiGioi !== cuGioi) {
+    baTangLuot += 1;
+    baTangData.value = null;
+    baTangDaTaiCho = "";
+    baTangTai.value = false;
+    baTangLoi.value = "";
+    if (baTangMo.value && moiSinh) taiBaTang();
   }
 });
 </script>
@@ -159,6 +208,27 @@ watch([birthIso, () => props.targetYear], ([moiSinh, moiNam], [cuSinh, cuNam]) =
         Chưa có dữ liệu Lưu Nguyệt cho năm {{ targetYear }}.
         <button type="button" class="ln27-retry" @click="daTaiCho = ''; tai()">Thử lại</button>
       </p>
+      <details v-if="birthIso" class="ln27-ba-tang" data-test="ln27-ba-tang" @toggle="onToggleBaTang">
+        <summary class="ln27-bt-sum">Lời giải 3 tầng đời thường năm {{ nhanNam }}</summary>
+        <div class="ln27-bt-body">
+          <p v-if="baTangTai" class="ln27-hint" role="status">Đang lập bản đồ 3 tầng…</p>
+          <p v-else-if="baTangLoi" class="ln27-err" role="alert">
+            {{ baTangLoi }}
+            <button type="button" class="ln27-retry" @click="taiBaTang">Thử lại</button>
+          </p>
+          <template v-else-if="baTangData?.luu_nien?.ba_tang_nam">
+            <p class="ln27-bt-t1">{{ baTangData.luu_nien.ba_tang_nam.tang_1_doi_thuong }}</p>
+            <p v-if="baTangData.luu_nien.ba_tang_nam.tang_2_thuc_hanh?.mo_co_hoi" class="ln27-hint">
+              {{ baTangData.luu_nien.ba_tang_nam.tang_2_thuc_hanh.mo_co_hoi }}
+            </p>
+            <p v-if="baTangData.luu_nien.ba_tang_nam.tang_2_thuc_hanh?.kiem_tra_ky" class="ln27-hint">
+              {{ baTangData.luu_nien.ba_tang_nam.tang_2_thuc_hanh.kiem_tra_ky }}
+            </p>
+            <p class="ln27-bt-t3">{{ baTangData.luu_nien.ba_tang_nam.tang_3_nguon_co_hoc }}</p>
+          </template>
+        </div>
+      </details>
+
       <p class="ln27-note">
         Tham khảo nhịp vận từng tháng âm lịch để chủ động sắp xếp thời gian và công sức — không phán định cứng.
       </p>
@@ -266,6 +336,35 @@ watch([birthIso, () => props.targetYear], ([moiSinh, moiNam], [cuSinh, cuNam]) =
 }
 .ln27-ky dt {
   color: var(--read-vermilion-text);
+}
+.ln27-ba-tang {
+  border-top: 1px dashed var(--read-border-strong);
+  padding-top: 10px;
+}
+.ln27-bt-sum {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--read-heading);
+  list-style-position: inside;
+}
+.ln27-bt-body {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ln27-bt-t1 {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--read-text);
+}
+.ln27-bt-t3 {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--read-text-dim);
 }
 .ln27-note {
   font-size: 0.8rem;
