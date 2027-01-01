@@ -106,6 +106,10 @@ describe("LienHoaPanel — ghi chú tỷ lệ nền 192 trạng thái gieo tay (
     host.querySelector(".apply-btn").click();
     await flushPromises();
 
+    const drawer = host.querySelector('[data-test="lien-hoa-base-rate-drawer"]');
+    expect(drawer?.tagName).toBe("DETAILS");
+    expect(drawer?.getAttribute("data-tier")).toBe("3");
+    expect(drawer?.hasAttribute("open")).toBe(false);
     const note = host.querySelector('[data-test="lien-hoa-base-rate-note"]');
     expect(note).not.toBeNull();
     expect(note.textContent).toContain("192 trạng thái gieo tay");
@@ -116,6 +120,27 @@ describe("LienHoaPanel — ghi chú tỷ lệ nền 192 trạng thái gieo tay (
     expect(note.textContent).toContain("62/192 (32,29%)");
     expect(note.textContent).toContain("28/192 (14,58%)");
     expect(note.textContent).toContain("không phải kết luận định mệnh");
+
+    const { BAT_QUAI_HINH_TUONG, layHinhTuongQuai } = await import("../lib/batQuaiHinhTuong.js");
+    expect(Object.keys(BAT_QUAI_HINH_TUONG)).toHaveLength(8);
+    for (let i = 1; i <= 8; i += 1) {
+      const q = layHinhTuongQuai(i);
+      expect(q?.so).toBe(i);
+      expect(q.thien_nhien.length).toBeGreaterThan(10);
+      expect(q.doi_song_2027.length).toBeGreaterThan(10);
+      expect(q.cam_lai.length).toBeGreaterThan(10);
+      expect(`${q.nhan} ${q.thien_nhien} ${q.doi_song_2027} ${q.cam_lai}`.toLowerCase()).not.toMatch(/chết chóc|tai họa|đại hung|chắc chắn|đoán vận/);
+    }
+    expect(layHinhTuongQuai("Đoài".normalize("NFD"))?.ten).toBe("Đoài");
+    expect(layHinhTuongQuai("toString")).toBeNull();
+    expect(layHinhTuongQuai(9)).toBeNull();
+    const card = host.querySelector('[data-test="lien-hoa-dual-imagery"]');
+    expect(card).not.toBeNull();
+    expect(card.textContent).toContain("Quẻ Ly");
+    expect(card.textContent).toContain("Thiên nhiên:");
+    expect(card.textContent).toContain("Đời sống 2027:");
+    expect(card.textContent).toContain("Cách giữ nhịp:");
+    expect(host.innerHTML.toLowerCase()).not.toMatch(/#6366f1|#8b5cf6|#a855f7|#7c3aed|#c4b5fd/);
     const pdfLink = host.querySelector('a[href="/api/library/restored-books/luc-hao-mai-hoa-lien-hoa-thuc-chung-tong-hop/export-pdf"]');
     expect(pdfLink?.textContent).toContain("Lục Hào · Mai Hoa · Liên Hoa Thực Chứng v1.0");
     expect(pdfLink?.getAttribute("target")).toBe("_blank");
