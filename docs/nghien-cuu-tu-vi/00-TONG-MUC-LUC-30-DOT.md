@@ -395,7 +395,7 @@ Giữ nguyên các mục `1–4` của mốc `100` PR ở trên để tương th
 
 ## 14. Mốc `266` PR, `85` Chuyên Khảo, `47` Ấn Phẩm PDF A4 (`831` Trang) & Mở Khóa *Campbell 1931* (`127/127` PDF Docker · bổ sung `+9` PR `#1024..#1327` sau mốc `257`)
 
-> **Quy ước kiểm đếm:** `257` (Mục 13) `+ 9` PR chuỗi `yi-tu-vi` đã gộp (`#1024, #1029, #1049, #1053, #1067, #1318, #1314, #1326, #1327`) `= 266` PR đã gộp; **`85`** chuyên khảo (`01..85`, chưa kể tệp mục lục `00-`); **`47`** ấn phẩm PDF A4 mới (`805` trang / `17.595.372 B` từ Mục 13 `+ 26` trang / `258.214 B` = **`831` trang A4**, **`17.853.586 B` = `17,03 MiB`**). Trên `origin/main @ 335b8562d`, Docker nhúng tường minh **`127` PDF công cộng** (`0` glob `data/published/`, giữ nguyên **`35` layer Stage 2**; đã bao gồm `68/68` ấn phẩm `nhan-tuong` từ `#1315 @ f50097418`).
+> **Quy ước kiểm đếm:** `257` (Mục 13) `+ 9` PR chuỗi `yi-tu-vi` đã gộp (`#1024, #1029, #1049, #1053, #1067, #1318, #1314, #1326, #1327`) `= 266` PR đã gộp; **`85`** chuyên khảo (`01..85`, chưa kể tệp mục lục `00-`); **`47`** ấn phẩm PDF A4 mới (`805` trang / `17.595.372 B` từ Mục 13 `+ 26` trang / `257.086 B` = **`831` trang A4**, **`17.852.458 B` = `17,03 MiB`**). Trên `origin/main @ 335b8562d`, Docker nhúng tường minh **`127` PDF công cộng** (`0` glob `data/published/`, giữ nguyên **`35` layer Stage 2**; đã bao gồm `68/68` ấn phẩm `nhan-tuong` từ `#1315 @ f50097418`).
 
 ### 14.1. `3` ấn phẩm PDF A4 mới bổ sung (`+26` trang · nâng tổng lên `47` PDF / `831` trang)
 
@@ -403,7 +403,7 @@ Giữ nguyên các mục `1–4` của mốc `100` PR ở trên để tương th
 | ---: | --- | ---: | ---: | --- | --- |
 | 45 | `hoang-de-am-phu-kinh-giang-nghia-v1.0.pdf` | 10 | `76.419 B` | *Hoàng Đế Âm Phù Kinh Giảng Nghĩa* (Wave 21, 1226) — bản A4 cân trang, SHA-256 `97bdee09c555ab48…` | `#1067` (`aee14ce41`) |
 | 46 | `huyen-vi-con-so-westcott-1911-v1.0.pdf` | 11 | `92.818 B` | *Huyền Vi Con Số* (Westcott 1911, Wave 21) — bản A4 cân trang, SHA-256 `e47e151e51cf32d9…` | `#1067` (`aee14ce41`) |
-| 47 | `campbell-1931-inclusion-tham-chieu-viet-v1.0.pdf` | 5 | `88.977 B` | Hồ sơ mở khóa *Florence Campbell 1931* đúng mốc `2027-01-01T00:00:00Z`: dữ kiện phương pháp + tỷ lệ nền thực nghiệm chống *Barnum* (`m81/m82/m83/m85`), 0 trích dẫn giả, kèm checklist 6 bước cho `v2.0`; SHA-256 `c5ca5fda2c5bf8b3…` | `#1314` (`5c58310a9`) |
+| 47 | `campbell-1931-inclusion-tham-chieu-viet-v1.0.pdf` | 5 | `87.849 B` | Hồ sơ mở khóa *Florence Campbell 1931* đúng mốc `2027-01-01T00:00:00Z`: dữ kiện phương pháp + tỷ lệ nền thực nghiệm chống *Barnum* (`m81/m82/m83/m85`), 0 trích dẫn giả, kèm checklist 6 bước cho `v2.0`; SHA-256 `ebc9d21b91d1884d…` | `#1314` (`5c58310a9`) |
 
 ### 14.2. `7` PR hạ tầng, chuẩn hóa Unicode NFD & minh bạch hóa hội tụ (`#1024..#1327`)
 
@@ -421,7 +421,7 @@ Giữ nguyên các mục `1–4` của mốc `100` PR ở trên để tương th
 
 ## 15. Mốc `276` PR, `85` Chuyên Khảo, `47` Ấn Phẩm PDF A4 (`831` Trang) & `171` PDF Docker (bổ sung `+10` PR `#1328..#1407` — trọn bộ `0052 / 0053 / 0054`)
 
-> **Quy ước kiểm đếm:** `266` (Mục 14) `+ 10` PR chuỗi `yi-tu-vi` đã gộp (`#1328, #1333, #1357, #1373, #1377, #1378, #1386, #1395, #1405, #1407`) `= 276` PR đã gộp; **`85`** chuyên khảo (`01..85`); **`47`** ấn phẩm PDF A4 mới (`831` trang, **`17.853.586 B`**). Trên `origin/main @ 22a447bf4`, Docker nhúng tường minh **`171` PDF công cộng** (giữ nguyên **`35` layer Stage 2**).
+> **Quy ước kiểm đếm:** `266` (Mục 14) `+ 10` PR chuỗi `yi-tu-vi` đã gộp (`#1328, #1333, #1357, #1373, #1377, #1378, #1386, #1395, #1405, #1407`) `= 276` PR đã gộp; **`85`** chuyên khảo (`01..85`); **`47`** ấn phẩm PDF A4 mới (`831` trang, **`17.852.458 B`**). Trên `origin/main @ 22a447bf4`, Docker nhúng tường minh **`171` PDF công cộng** (giữ nguyên **`35` layer Stage 2**).
 
 ### 15.1. Danh sách `+10` PR mới đã gộp (`#1328..#1407`)
 
@@ -444,7 +444,7 @@ Giữ nguyên các mục `1–4` của mốc `100` PR ở trên để tương th
 
 ## 16. Mốc `282` PR, `85` Chuyên Khảo, `47` Ấn Phẩm PDF A4 (`831` Trang) & `189` PDF Docker (bổ sung `+6` PR `#1423..#1458` — `42` Định Lý Gốc & *Cách Cầm Lái* `31/31`)
 
-> **Quy ước kiểm đếm:** `276` (Mục 15) `+ 6` PR chuỗi `yi-tu-vi` đã gộp (`#1429, #1423, #1437, #1447, #1455, #1458`) `= 282` PR đã gộp; **`85`** chuyên khảo (`01..85`); **`47`** ấn phẩm PDF A4 mới (`831` trang, **`17.853.586 B`**). Trên `origin/main @ c60d029f6`, Docker nhúng tường minh **`189` PDF công cộng** (giữ nguyên **`35` layer Stage 2**).
+> **Quy ước kiểm đếm:** `276` (Mục 15) `+ 6` PR chuỗi `yi-tu-vi` đã gộp (`#1429, #1423, #1437, #1447, #1455, #1458`) `= 282` PR đã gộp; **`85`** chuyên khảo (`01..85`); **`47`** ấn phẩm PDF A4 mới (`831` trang, **`17.852.458 B`**). Trên `origin/main @ c60d029f6`, Docker nhúng tường minh **`189` PDF công cộng** (giữ nguyên **`35` layer Stage 2**).
 
 ### 16.1. Danh sách `+6` PR mới đã gộp (`#1423..#1458`)
 
@@ -464,7 +464,7 @@ Giữ nguyên các mục `1–4` của mốc `100` PR ở trên để tương th
 
 ## 17. Mốc `287` PR, `85` Chuyên Khảo, `47` Ấn Phẩm PDF A4 (`831` Trang) & `199` PDF Docker (bổ sung `+5` PR `#1465..#1489` — `42/42` Hình Tượng 2027 & Khóa Race `5/5` Bảng Tử Vi)
 
-> **Quy ước kiểm đếm:** `282` (Mục 16) `+ 5` PR chuỗi `yi-tu-vi` đã gộp (`#1465, #1468, #1470, #1488, #1489`) `= 287` PR đã gộp; **`85`** chuyên khảo (`01..85`); **`47`** ấn phẩm PDF A4 mới (`831` trang, **`17.853.586 B`**). Trên `origin/main @ d69b4d737`, Docker nhúng tường minh **`199` PDF công cộng** (giữ nguyên **`35` layer Stage 2**).
+> **Quy ước kiểm đếm:** `282` (Mục 16) `+ 5` PR chuỗi `yi-tu-vi` đã gộp (`#1465, #1468, #1470, #1488, #1489`) `= 287` PR đã gộp; **`85`** chuyên khảo (`01..85`); **`47`** ấn phẩm PDF A4 mới (`831` trang, **`17.852.458 B`**). Trên `origin/main @ d69b4d737`, Docker nhúng tường minh **`199` PDF công cộng** (giữ nguyên **`35` layer Stage 2**).
 
 ### 17.1. Danh sách `+5` PR mới đã gộp (`#1465..#1489`)
 

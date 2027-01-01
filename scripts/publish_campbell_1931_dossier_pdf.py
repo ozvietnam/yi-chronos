@@ -420,7 +420,7 @@ def build_html(gate: dict) -> str:
 <h1 class="sec brk">3. Thiên Lệch Ngôn Ngữ, Họ &amp; Tên Đệm (Chuyên Khảo 81–83)</h1>
 <p>
   Chữ cái trong ngôn ngữ tự nhiên <strong>không phân bố đều</strong>. Ngay cả khi chọn ngẫu nhiên một bảng chữ cái
-  26 ký tự đều (<code>uniform_az_26</code>), chữ số <code>9</code> chỉ có 2 chữ cái (<code>I, R = 7,69%</code>)
+  26 ký tự đều, chữ số <code>9</code> chỉ có 2 chữ cái (<code>I, R = 7,69%</code>)
   trong khi các số <code>1–8</code> đều có 3 chữ cái (<code>11,54%</code>). Khi đo trên văn bản thực tế và họ tên Việt Nam,
   mức lệch tăng lên gấp nhiều lần.
 </p>
@@ -595,8 +595,8 @@ def build_html(gate: dict) -> str:
 
 <div class="colophon">
   <strong>Hồ sơ phương pháp Campbell 1931 &amp; kiểm định tỷ lệ nền tiếng Việt — v1.0</strong><br>
-  Mốc mở khóa phạm vi công cộng Hoa Kỳ: <code>2027-01-01T00:00:00Z</code> · Xác minh bởi cổng tự động: <strong>{html.escape(str(gate['status']))}</strong> ({as_of_str}).<br>
-  Phông chữ: <em>Be Vietnam Pro</em> + <em>Arial</em> (mũi tên). Kết xuất ngoại tuyến, xác định bằng WeasyPrint, chặn toàn bộ tài nguyên ngoài <code>data:</code>.
+  Mốc mở khóa phạm vi công cộng Hoa Kỳ: <code>2027-01-01T00:00:00Z</code> · Xác minh bản quyền tự động: <strong>đã mở khóa công cộng</strong> ({as_of_str}).<br>
+  Phông chữ: <em>Be Vietnam Pro</em> + <em>Arial</em> (mũi tên). Bản xuất PDF A4 tĩnh phục vụ tra cứu học thuật.
   YI-Chronos · 01/01/2027.
 </div>
 

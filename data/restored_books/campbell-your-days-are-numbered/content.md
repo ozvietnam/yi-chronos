@@ -9,7 +9,7 @@
 theo giờ UTC thật sau mốc mở khóa). Phạm vi này **không** áp dụng
 cho các bản tái bản hoặc phụ lục biên tập sau năm 1931.
 
-> **Trung thực nguồn tư liệu:** Kho lưu trữ hiện **chưa chứa bản quét gốc in năm 1931**. Ấn bản
+> **Trung thực nguồn tư liệu:** Kho lưu trữ hiện **chưa chứa bản quét gốc năm 1931**. Ấn bản
 > PDF `v1.0` (5 trang A4) là **hồ sơ phương pháp
 > và kiểm định tỷ lệ nền tiếng Việt chống hiệu ứng Barnum** — không bịa trích dẫn nguyên văn từ
 > bản in chưa xác thực.
@@ -36,10 +36,10 @@ tên đầy đủ. Bức tranh tần suất này cho thấy:
 
 ## III. Tỷ lệ nền tiếng Việt chống hiệu ứng Barnum (Chuyên khảo 81–83 & 85)
 
-- **Văn xuôi Việt vs Anh (`86` tệp · `182.389` chữ):** Chữ cái tự nhiên không đều; ngay cả `A–Z` đều có số `9` chỉ `7,69%`.
+- **Văn xuôi Việt vs Anh (`86` tệp · `185.341` chữ):** Chữ cái tự nhiên không đều; ngay cả `A–Z` đều có số `9` chỉ `7,69%`.
 - **14 họ phổ biến (`89,1%`):** Riêng họ `Nguyễn = [5,7,3,7,5,5]` đẩy số `5` lên `37,16%` và số `7` lên `24,43%`.
 - **Đệm `Văn` vs `Thị`:** `VĂN = {1,4,5}` rời hẳn `THỊ = {2,8,9}` (`TVD = 0,2500`, `N = 35`).
-- **`1.120` tổ hợp tên Việt mô phỏng:** **`97,49%–100,00%`** thiếu `≥ 1` chữ số; thiếu số `6` ở `66,50%` mọi nhóm; số `5` nổi trội ở `67,24%–84,99%`.
+- **`1.120` tổ hợp tên Việt mô phỏng:** **`97,49%–100,00%`** thiếu `≥ 1` chữ số (tổ hợp nam có `Văn`: **`99,42%`**); thiếu số `6` ở `66,50%` mọi nhóm; số `5` nổi trội ở `67,24%–84,99%`.
 
 ## IV. Trạng thái phát hành (2027-01-01)
 
