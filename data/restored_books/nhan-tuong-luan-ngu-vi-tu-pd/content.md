@@ -39,7 +39,7 @@
 
 > 子路拱而立。
 
-**Dẫn đọc & Dịch ý tiếng Việt:** Chỉ bốn chữ tả trọn **Tình thái** đẹp: tư thế đứng yên vững vàng, hai tay chắp nhẹ và thái độ không chen ngang đã nói thay hàng trăm lời chào hoa mỹ — gặp thẳng tinh thần lịch thiệp của *Chesterfield* (#106).
+**Dẫn đọc & Dịch ý tiếng Việt:** Chỉ năm chữ tả trọn **Tình thái** đẹp: tư thế đứng yên vững vàng, hai tay chắp nhẹ và thái độ không chen ngang đã nói thay hàng trăm lời chào hoa mỹ — gặp thẳng tinh thần lịch thiệp của *Chesterfield* (#106).
 
 **Từ điển 4 cột**
 
