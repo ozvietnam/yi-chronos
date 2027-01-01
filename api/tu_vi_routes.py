@@ -1709,3 +1709,18 @@ def yi_tuvi_case_studies_match(req: _AnalyzeRequest, request: Request) -> dict:
     la_so = analyzer.la_so
     result = match_cases(la_so, top_n=3)
     return {"status": "ok", **result}
+
+
+@router.get("/dinh-ly-goc")
+def tu_vi_dinh_ly_goc() -> dict[str, object]:
+    """Lô 6 Định Lý Gốc Trung Đạo theo Khuôn 5 Tầng (`decisions/0052`).
+
+    Dữ liệu tĩnh thuần tiếng Việt đời thường cho ngăn mở rộng 'Vì sao?', không gọi AI, không chứa dữ liệu cá nhân.
+    """
+    from engine.tinh_hoa.dinh_ly_goc import KHUON_5_TANG, doc_dinh_ly_goc
+
+    return {
+        "status": "ok",
+        "khuon_5_tang": list(KHUON_5_TANG),
+        "dinh_ly": doc_dinh_ly_goc(),
+    }

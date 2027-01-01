@@ -1,0 +1,100 @@
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { createApp, h, nextTick } from 'vue'
+import DinhLyGocPanel from './DinhLyGocPanel.vue'
+
+let app
+function dung() {
+  const el = document.createElement('div')
+  app = createApp({ render: () => h(DinhLyGocPanel) })
+  app.mount(el)
+  return el
+}
+
+const MAU_API = {
+  status: 'ok',
+  dinh_ly: [{
+    id: 'tu_hoa_tong_khong',
+    ten: 'Bốn chiều biến chuyển luôn tự bù trừ',
+    tom_tat_doi_thuong: 'Được thêm ở một mảng thì cần trả giá ở một mảng khác.',
+    bao_toan: 'Không có giai đoạn nào toàn mở rộng.',
+    pho_thanh_troc: 'Dùng cơ hội để tích lũy năng lực thật.',
+    tien_trinh_ngu_uan: 'Gặp biến động -> thấy hứng thú -> gán nhãn.',
+    dong_khi_chieu_duyen: 'Chấp nhận được-mất đi cùng nhau.',
+    khe_tinh_thuc: 'Tự hỏi nhẹ: mình đang rút sức từ mảng nào?',
+  }],
+}
+
+afterEach(() => {
+  app?.unmount()
+  vi.unstubAllGlobals()
+})
+
+describe('DinhLyGocPanel (decisions/0052)', () => {
+  it('mặc định đóng và không gọi mạng khi mới dựng; mở ra tải lười đúng 1 lần và hiển thị 5 tầng đời thường', async () => {
+    const fetchSpy = vi.fn(async () => new Response(JSON.stringify(MAU_API), { status: 200 }))
+    vi.stubGlobal('fetch', fetchSpy)
+
+    const el = dung()
+    const drawer = el.querySelector('.dlg-drawer')
+    expect(drawer.open).toBe(false)
+    expect(fetchSpy).not.toHaveBeenCalled()
+    expect(drawer.querySelector('.dlg-summary').textContent).toContain('6 quy luật gốc')
+
+    drawer.open = true
+    drawer.dispatchEvent(new Event('toggle'))
+    await vi.waitFor(() => expect(el.querySelectorAll('.dlg-card').length).toBe(1))
+    expect(fetchSpy).toHaveBeenCalledTimes(1)
+    expect(fetchSpy).toHaveBeenCalledWith('/api/tu-vi/dinh-ly-goc')
+
+    const card = el.querySelector('.dlg-card')
+    card.open = true
+    await nextTick()
+    expect(card.open).toBe(true)
+
+    const txt = card.textContent
+    expect(txt).toContain('Được thêm ở một mảng thì cần trả giá ở một mảng khác.')
+    expect(txt).toContain('Khe tỉnh thức')
+    expect(txt).toContain('Tự hỏi nhẹ: mình đang rút sức từ mảng nào?')
+
+    // Đóng rồi mở lại không gọi API lần 2
+    drawer.open = false
+    drawer.dispatchEvent(new Event('toggle'))
+    await nextTick()
+    drawer.open = true
+    drawer.dispatchEvent(new Event('toggle'))
+    await nextTick()
+    expect(fetchSpy).toHaveBeenCalledTimes(1)
+  })
+
+  it('báo lỗi nhẹ nhàng khi API lỗi 503 hoặc trả mảng rỗng, và cho thử lại ở lần mở sau', async () => {
+    const responses = [
+      () => new Response('{}', { status: 503 }),
+      () => new Response(JSON.stringify({ status: 'ok', dinh_ly: [] }), { status: 200 }),
+      () => new Response(JSON.stringify(MAU_API), { status: 200 }),
+    ]
+    let idx = 0
+    const fetchSpy = vi.fn(async () => responses[Math.min(idx++, responses.length - 1)]())
+    vi.stubGlobal('fetch', fetchSpy)
+
+    const el = dung()
+    const drawer = el.querySelector('.dlg-drawer')
+    // Lần 1: 503 (happy-dom tự phát sự kiện toggle khi đổi drawer.open)
+    drawer.open = true
+    await vi.waitFor(() => expect(el.querySelector('.dlg-err')?.textContent).toContain('Chưa tải được'))
+    expect(fetchSpy).toHaveBeenCalledTimes(1)
+
+    // Lần 2: mảng rỗng [] vẫn không khóa daTai=true
+    drawer.open = false
+    await nextTick()
+    drawer.open = true
+    await vi.waitFor(() => expect(el.querySelector('.dlg-err')?.textContent).toContain('Chưa có dữ liệu'))
+    expect(fetchSpy).toHaveBeenCalledTimes(2)
+
+    // Lần 3: thử lại thành công
+    drawer.open = false
+    await nextTick()
+    drawer.open = true
+    await vi.waitFor(() => expect(el.querySelectorAll('.dlg-card').length).toBe(1))
+    expect(fetchSpy).toHaveBeenCalledTimes(3)
+  })
+})

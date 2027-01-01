@@ -343,6 +343,9 @@
         </div><!-- /v-show showAtoms -->
       </section>
 
+      <!-- 6 quy luật gốc (5 tầng đời thường, mặc định đóng — decisions/0052) -->
+      <DinhLyGocPanel />
+
       <!-- Metadata footer -->
       <footer class="metadata">
         <p>📊 {{ result.metadata.atoms_pulled }} câu sách, từ {{ result.metadata.schools_count }} hệ phái</p>
@@ -355,6 +358,7 @@
 import { ref, computed, onMounted, watch } from 'vue'
 import { renderMarkdown, escapeHtml } from '../utils/tuviMarkdown.js'  // XSS-safe (escape-first)
 import MuoiHaiCung from './MuoiHaiCung.vue'
+import DinhLyGocPanel from './DinhLyGocPanel.vue'
 import { kemTuHoaPhai, phaiTuHoa, tenPhaiDangChon } from '../composables/useTuHoaPhai.js'
 import { kemMui, muiCua } from '../lib/dongHo.js'
 
