@@ -329,6 +329,11 @@ def separate_tu_vi_temperament(la_so: dict[str, Any]) -> dict[str, Any]:
             w *= 0.85
         weights[grp] += w
 
+    # Chuẩn hóa theo mật độ sao nền (nhóm thuc_te chỉ có 2 chính tinh vs 3 sao ở 4 nhóm khác;
+    # Chuyên khảo 86 đo trước vá: thuc_te chỉ chiếm 16/600 = 2,67% nhãn nổi bật).
+    for g in _TEMPERAMENT_GROUPS:
+        weights[g["key"]] /= float(len(g["stars"]))
+
     # Đảm bảo không bao giờ chia 0 (fallback nền đều nếu lá giả thiếu chính tinh trong Tam phương)
     total_w = sum(weights.values())
     if total_w <= 0:
@@ -363,29 +368,75 @@ def separate_tu_vi_temperament(la_so: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def _plain_tier1_signal(text: str) -> str:
-    """Chuyển trọn câu tín hiệu kỹ thuật sang ngôn ngữ đời thường cho `tier1_plain_vi` ([371-TV-02])."""
-    mapping = {
-        "Tam phương Tứ chính có cả sao trợ lực lẫn sao ma sát đi kèm — tuyệt đối tránh đọc tách riêng một sao để gán nhãn.": (
-            "Bức tranh tổng thể có cả yếu tố trợ lực lẫn yếu tố tạo áp lực đi kèm — nên nhìn toàn cục, tránh đọc rời một nét để gán nhãn."
-        ),
-        "Cung Mệnh không có chính tinh đóng trực tiếp (Vô Chính Diệu) — bắt buộc mượn trục đối cung Thiên Di và Tam phương để đọc trọn.": (
-            "Cung trung tâm không có sao chính đóng trực tiếp — nên đọc kết hợp các cung liên quan và cung đối diện để có góc nhìn trọn vẹn."
-        ),
-        "Có Tuần/Triệt đóng tại Mệnh — đóng vai trò bộ hãm và điều chỉnh nhịp sớm, nên đọc chung với độ sáng chính tinh thay vì coi là xấu.": (
-            "Có nhịp hãm và điều chỉnh sớm ngay ở cung trung tâm — nên đọc cùng độ sáng tổng thể thay vì vội coi là bất lợi."
-        ),
-        "Có Tuần/Triệt chạm một góc Tam phương — tạo độ chậm lại để rà soát ở khía cạnh tương ứng.": (
-            "Có nhịp chậm lại để rà soát kỹ ở một góc liên quan."
-        ),
-        "Cung Thân nằm ngay trong Tam phương Tứ chính — trục hành động và bản chất dễ đồng pha.": (
-            "Cách hành động và nền tính cách dễ đi cùng nhịp với nhau."
-        ),
-        "Các lực trợ và lực ma sát trong Tam phương phân bố tương đối đều.": (
-            "Các yếu tố hỗ trợ và áp lực phân bố tương đối đều."
-        ),
-    }
-    return mapping.get(text, text)
+_PALACE_PLAIN_VI: dict[str, str] = {
+    "menh": "nhịp sống cá nhân",
+    "tai_bach": "thu chi và quỹ dự phòng",
+    "quan_loc": "công việc và tiến độ nghề nghiệp",
+    "thien_di": "đi lại và môi trường bên ngoài",
+}
+
+_STAR_TRAIT_PLAIN_VI: dict[str, str] = {
+    "Tử Vi": "ưa cầm nhịp tổng thể, đặt chuẩn cao cho tập thể",
+    "Thiên Tướng": "coi trọng chữ tín, giữ vai trò điều phối ôn hòa",
+    "Thiên Phủ": "vững vàng, ưu tiên tích lũy và quản lý nguồn lực bền",
+    "Thiên Cơ": "xoay trở linh hoạt, hay cân nhắc nhiều phương án song song",
+    "Cự Môn": "đào sâu bản chất, thích kiểm chứng và phản biện rõ ràng",
+    "Thái Âm": "tinh tế, chú ý chi tiết hậu trường và kế hoạch dài hạn",
+    "Thất Sát": "dứt khoát, chịu va chạm khi cần chốt việc nhanh",
+    "Phá Quân": "muốn làm mới cách cũ, sẵn sàng thử nghiệm bước ngoặt",
+    "Tham Lang": "đa dạng hứng thú, nhạy với cơ hội giao tiếp mới",
+    "Vũ Khúc": "thực tế, đo hiệu quả bằng kết quả cụ thể",
+    "Liêm Trinh": "giữ nguyên tắc và ranh giới rõ trong phối hợp",
+    "Thái Dương": "nhiệt tình, dễ đứng ra chia sẻ và lan tỏa định hướng",
+    "Thiên Đồng": "trọng sự dễ chịu, thích học qua trải nghiệm tự nhiên",
+    "Thiên Lương": "chín chắn, hay nhìn vấn đề theo kinh nghiệm đường dài",
+}
+
+
+def _top_area_plain(hits: list[dict[str, Any]], tp: dict[str, int]) -> str:
+    if not hits:
+        return "phân bố đều giữa các mảng"
+    br_to_key = {_branch_label(idx): key for key, idx in tp.items()}
+    counts: dict[str, int] = {}
+    for h in hits:
+        k = br_to_key.get(str(h.get("cung") or ""))
+        if k:
+            counts[k] = counts.get(k, 0) + 1
+    if not counts:
+        return "phân bố đều giữa các mảng"
+    top_key = sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))[0][0]
+    return _PALACE_PLAIN_VI.get(top_key, "nhịp sống cá nhân")
+
+
+def _anchor_trait_lines(la_so: dict[str, Any], menh_idx: int) -> list[str]:
+    chinh = la_so.get("chinh_tinh") or {}
+    in_menh = sorted(
+        str(s) for s, idx in chinh.items()
+        if isinstance(idx, int) and not isinstance(idx, bool) and idx == menh_idx and str(s) in _STAR_TRAIT_PLAIN_VI
+    )
+    if in_menh:
+        traits = [_STAR_TRAIT_PLAIN_VI[s] for s in in_menh[:2]]
+        lines = [f"Nền hành xử lõi: {'; '.join(traits)}."]
+    else:
+        opp_idx = (menh_idx + 6) % 12
+        in_opp = sorted(
+            str(s) for s, idx in chinh.items()
+            if isinstance(idx, int) and not isinstance(idx, bool) and idx == opp_idx and str(s) in _STAR_TRAIT_PLAIN_VI
+        )
+        if in_opp:
+            traits = [_STAR_TRAIT_PLAIN_VI[s] for s in in_opp[:2]]
+            lines = [f"Trung tâm để mở, mượn nét từ môi trường bên ngoài: {'; '.join(traits)}."]
+        else:
+            lines = ["Trung tâm để mở, cần đọc kèm bối cảnh công việc và tài chính để đủ dữ kiện."]
+    # Bổ sung một nét đặc thù ở trục công việc để giảm lặp khung câu giữa các lá khác nhau
+    quan_idx = (menh_idx + 4) % 12
+    in_quan = sorted(
+        str(s) for s, idx in chinh.items()
+        if isinstance(idx, int) and not isinstance(idx, bool) and idx == quan_idx and str(s) in _STAR_TRAIT_PLAIN_VI
+    )
+    if in_quan:
+        lines.append(f"Trong công việc, nét dễ thấy: {_STAR_TRAIT_PLAIN_VI[in_quan[0]]}.")
+    return lines
 
 
 def verify_holistic_tu_vi(
@@ -419,18 +470,38 @@ def verify_holistic_tu_vi(
     )
     thanh_troc = compute_tu_vi_thanh_troc(la_so)
     temperament = separate_tu_vi_temperament(la_so)
+    menh_idx = thanh_troc["tam_phuong_indices"]["menh"]
+    ranked_axes = sorted(temperament["axes"], key=lambda ax: (-ax["share_pct"], ax["key"]))
+    p1, p2 = ranked_axes[0], ranked_axes[1]
+    sup_area = _top_area_plain(thanh_troc["thanh_hits"], thanh_troc["tam_phuong_indices"])
+    fric_area = _top_area_plain(thanh_troc["troc_hits"], thanh_troc["tam_phuong_indices"])
 
     tier1_headline = (
         f"Bức tranh toàn cục Tử Vi: {thanh_troc['label_vi'].split(' (')[0]} · "
         f"nét nổi bật: {temperament['primary_style_vi']}, kết hợp {temperament['secondary_style_vi']}."
     )
-    tier1_lines = [tier1_headline, *(_plain_tier1_signal(s) for s in thanh_troc["signals_vi"])]
+    area_line = (
+        f"Trợ lực và áp lực cùng dồn về {sup_area}, nên đi chậm và kiểm chứng kỹ từng bước."
+        if sup_area == fric_area and sup_area != "phân bố đều giữa các mảng"
+        else f"Mảng nổi trội về trợ lực: {sup_area}. Mảng cần giữ nhịp cẩn trọng: {fric_area}."
+    )
+    tier1_lines = [
+        tier1_headline,
+        f"Tỷ trọng hai trục dẫn: {p1['label_vi']} ({p1['share_pct']}%) — {p1['desc_vi']} "
+        f"Bổ trợ: {p2['label_vi']} ({p2['share_pct']}%).",
+        *_anchor_trait_lines(la_so, menh_idx),
+        area_line,
+    ]
+    if thanh_troc["has_tuan_triet_menh"]:
+        tier1_lines.append("Khởi đầu có nhịp rà soát chậm để điều chỉnh trước khi tăng tốc.")
+    if thanh_troc["than_in_tam_phuong"]:
+        tier1_lines.append("Cách hành động và nền tính cách đi cùng nhịp.")
     if solar is not None:
         tier1_lines.append(solar["summary_vi"])
 
     return {
         "schema_version": "tu_vi_holistic_verifier_v1",
-        "verifier_revision": 1,
+        "verifier_revision": 2,
         "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
         "anti_doan_kien_note": _ANTI_DOAN_KIEN_NOTE,
         "tier1_plain_vi": {
