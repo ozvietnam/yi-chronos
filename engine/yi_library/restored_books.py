@@ -368,6 +368,8 @@ BOOK_TITLES = {
     "nhan-tuong-bergson-1911-pd": "Henri Bergson · Tiếng Cười (Brereton & Rothwell dịch, 1911 · London)",
     "nhan-tuong-trang-tu-dien-tu-phuong-pd": "Trang Tử · Điền Tử Phương — Mục Kích & Giải Y Bàn Bạc (Wikisource)",
     "nhan-tuong-pater-1888-pd": "Walter Pater · Thời Phục Hưng (1888 · London)",
+    "nhan-tuong-trang-tu-ngoai-vat-pd": "Trang Tử · Ngoại Vật — Tâm Có Thiên Du & Đắc Ý Vong Ngôn (Wikisource)",
+    "nhan-tuong-arnold-1875-pd": "Matthew Arnold · Tiểu Luận Phê Bình (1875 · Oxford/London)",
     # Tổng tập thực chứng tự chủ (PUBLIC-DOMAIN, 100% nghiên cứu YI-Chronos — 6/6 PDF)
     "bat-tu-thuc-chung-tong-hop": "Bát Tự Thực Chứng — Tổng Tập 40 Chuyên Khảo (v15.0)",
     "trach-nhat-xong-dat-tet-2027": "Trạch Nhật, Xuất Hành & Xông Đất Tết Đinh Mùi 2027 (Thực Chứng)",
@@ -585,6 +587,8 @@ BOOK_CATEGORIES = {
     "nhan-tuong-bergson-1911-pd": "Nhân Tướng Học",
     "nhan-tuong-trang-tu-dien-tu-phuong-pd": "Nhân Tướng Học",
     "nhan-tuong-pater-1888-pd": "Nhân Tướng Học",
+    "nhan-tuong-trang-tu-ngoai-vat-pd": "Nhân Tướng Học",
+    "nhan-tuong-arnold-1875-pd": "Nhân Tướng Học",
     "bat-tu-thuc-chung-tong-hop": "Tứ Trụ — Bát Tự",
     "trach-nhat-xong-dat-tet-2027": "Lịch — Phong Thuỷ",
 }

@@ -1,4 +1,4 @@
-// Danh mục tường minh 150 ấn phẩm PDF cổ điển công cộng (75 Á Đông · 75 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
+// Danh mục tường minh 152 ấn phẩm PDF cổ điển công cộng (76 Á Đông · 76 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
 export const PDF_CATALOG = [
   {
     "id": "nhan-tuong-linh-khu-ngu-sac-pd",
@@ -899,5 +899,17 @@ export const PDF_CATALOG = [
     "tradition": "tay",
     "title": "Walter Pater · Phục Hưng (1888)",
     "sub": "8 tr A5 · Nhìn đúng chính nó, thanh thản & trân trọng nét riêng"
+  },
+  {
+    "id": "nhan-tuong-trang-tu-ngoai-vat-pd",
+    "tradition": "dong",
+    "title": "Trang Tử · Ngoại Vật",
+    "sub": "8 tr A5 · Hơi thở đều, khoảng mở tâm trí & đắc ý vong ngôn"
+  },
+  {
+    "id": "nhan-tuong-arnold-1875-pd",
+    "tradition": "tay",
+    "title": "Matthew Arnold · Phê Bình (1875)",
+    "sub": "8 tr A5 · Tâm cởi mở, sáng rõ dịu dàng & nếp sống giản dị"
   }
 ];
