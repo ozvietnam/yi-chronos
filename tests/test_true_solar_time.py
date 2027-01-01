@@ -68,7 +68,29 @@ def test_mien_theo_tinh():
     assert province_mien("Sài Gòn") == "nam" and province_mien("Huế") == "nam" and province_mien("Cà Mau") == "nam"
     assert province_mien("Hà Nội") == "bac" and province_mien("Quảng Bình") == "bac"
     assert province_mien("Quảng Trị") is None      # vĩ tuyến 17 cắt đôi tỉnh này: không đoán
+    assert province_mien("Tỉnh Quảng Trị") is None and province_longitude("Tỉnh Quảng Trị") == 107.19
     assert province_mien(None) is None and province_mien("không-tồn-tại") is None
+
+
+def test_province_admin_prefix_and_hyphen_normalization():
+    for name in ("TP. Hồ Chí Minh", "TP Hồ Chí Minh", "TP.HCM", "TP HCM", "HCM", "Ho\u0302\u0300 Chi\u0301 Minh"):
+        assert province_longitude(name) == 106.70, name
+        assert province_mien(name) == "nam", name
+    for name in ("Bà Rịa - Vũng Tàu", "Bà Rịa–Vũng Tàu"):
+        assert province_longitude(name) == 107.08, name
+        assert province_mien(name) == "nam", name
+    assert province_longitude("Thừa Thiên - Huế") == 107.58 and province_mien("Thừa Thiên - Huế") == "nam"
+    assert province_longitude("Thành phố Đà Nẵng") == 108.22 and province_mien("Thành phố Đà Nẵng") == "nam"
+    assert province_longitude("TP. Đà Nẵng") == 108.22 and province_mien("TP. Đà Nẵng") == "nam"
+    assert province_longitude("Tỉnh Phú Yên") == 109.30 and province_mien("Tỉnh Phú Yên") == "nam"
+    assert province_longitude("TP. Cần Thơ") == 105.78 and province_mien("TP. Cần Thơ") == "nam"
+    assert province_longitude("TP. Hải Phòng") == 106.69 and province_mien("TP. Hải Phòng") == "bac"
+    assert province_longitude("TP. Hà Nội") == 105.85 and province_mien("TP. Hà Nội") == "bac"
+    for bad in ("TP. Tokyo", "Tỉnh ", "TP.", "---"):
+        assert province_longitude(bad) is None, bad
+        assert province_mien(bad) is None, bad
+    # Đảm bảo ADR-0040 chạy đúng khi truyền tên hành chính đầy đủ "TP. Hồ Chí Minh"
+    assert gio_mat_troi("1965-05-15T10:30", birth_province="TP. Hồ Chí Minh").startswith("1965-05-15T09:")
 
 
 def test_sai_gon_1970_dong_ho_som_mot_gio():
