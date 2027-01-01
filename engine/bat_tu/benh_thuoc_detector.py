@@ -313,8 +313,8 @@ def render_benh_thuoc_markdown(result: BenhThuocResult) -> str:
     pd = result.plain_dual if isinstance(result.plain_dual, dict) else None
     if pd and pd.get("tuong_doi_song_hien_dai"):
         label = pd.get("plain_label") or "Gỡ đúng điểm nghẽn cấu trúc"
-        thien_nhien = pd.get("tuong_thien_nhien") or ""
-        hien_dai = pd["tuong_doi_song_hien_dai"]
+        thien_nhien = str(pd.get("tuong_thien_nhien") or "").rstrip(".")
+        hien_dai = str(pd["tuong_doi_song_hien_dai"]).rstrip(".")
         dieu_tiet = pd.get("dieu_tiet") or ""
         parts = [f"Đời sống 2027: {hien_dai}."]
         if thien_nhien:

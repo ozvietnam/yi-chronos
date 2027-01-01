@@ -208,12 +208,13 @@ def bat_tu_holistic(
                     "element_plain": el_pair,
                 }
     holistic["dung_than_plain"] = dung_than_plain
+    raw_pp = dt_info.get("phuong_phap") if isinstance(dt_info, dict) else None
     method_code = (
         {
             "cách đặc biệt": "chuyen_vuong_tong",
             "cách phổ thông": "phu_uc",
-        }.get(dt_info.get("phuong_phap"))
-        if isinstance(dt_info, dict)
+        }.get(raw_pp)
+        if isinstance(raw_pp, str)
         else None
     )
     holistic["dung_than_method_plain"] = {

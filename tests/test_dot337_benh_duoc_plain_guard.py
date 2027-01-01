@@ -65,6 +65,25 @@ def test_render_benh_thuoc_handles_missing_plain_dual() -> None:
     assert "Mẫu thử" in md
     assert "Diễn giải đời thường" not in md
 
+    dot_res = BenhThuocResult(
+        benh_list=[],
+        benh_count=0,
+        co_thuoc_count=0,
+        vo_thuoc_count=0,
+        overall_grade="khó_đoán",
+        narrative="Mẫu thử",
+        trich_dan=[],
+        plain_dual={
+            "plain_label": "Gỡ điểm nghẽn",
+            "tuong_thien_nhien": "Suối thông.",
+            "tuong_doi_song_hien_dai": "Ví dụ.",
+            "dieu_tiet": "Rào phi y khoa.",
+        },
+    )
+    dot_md = render_benh_thuoc_markdown(dot_res)
+    assert "Suối thông · Đời sống 2027: Ví dụ. Rào phi y khoa." in dot_md
+    assert ".." not in dot_md
+
 
 def test_benh_thuoc_api_exposes_plain_dual_and_markdown_guard() -> None:
     resp = TestClient(app).post(
