@@ -165,22 +165,44 @@ const cleanNote = (txt) => String(txt || "")
 
 const plainOverview = computed(() => {
   const po = report.value?.plain_overview;
-  if (po && po.headline_vi && po.tempo_vi && po.tension_vi && po.action_now_vi) {
-    return {
-      headline_vi: cleanNote(po.headline_vi),
-      tempo_vi: cleanNote(po.tempo_vi),
-      tension_vi: cleanNote(po.tension_vi),
-      action_now_vi: cleanNote(po.action_now_vi),
-    };
-  }
   const tempoRaw = String(report.value?.overview?.dominant_tempo_vi || "").toLowerCase();
   const topDay = report.value?.auspicious_windows?.[0]?.date
     ? formatDateVi(report.value.auspicious_windows[0].date)
     : "";
   const dayClause = topDay ? ` Gợi ý ngày thuận gần nhất: ${topDay}.` : "";
+  const defaultImagery = tempoRaw.includes("tiết giảm")
+    ? {
+      imagery_vi: "Giống con đê cần xả bớt áp lực nước — tựa trình duyệt mở quá nhiều cửa sổ làm máy nóng: đóng bớt những việc chưa cấp thiết là đầu óc sáng và mọi việc chạy mượt ngay.",
+      imagery_nature_vi: "con đê cần mở cửa xả bớt nước lũ",
+      imagery_modern_vi: "trình duyệt mở quá nhiều cửa sổ chạy nền",
+    }
+    : tempoRaw.includes("bồi dưỡng")
+      ? {
+        imagery_vi: "Giống hồ tích nước đang chờ đầy dòng — tựa viên pin cần sạc đầy trước chặng dài: hãy ưu tiên nghỉ ngơi và bồi lại nền sức khỏe thay vì vội bật thêm dự án nặng.",
+        imagery_nature_vi: "hồ tích nước cuối mùa khô chờ đầy dòng",
+        imagery_modern_vi: "viên pin dưới ngưỡng an toàn cần cắm sạc lại",
+      }
+      : {
+        imagery_vi: "Giống dòng sông chảy êm giữa hai bờ kè vững — tựa đài kiểm soát giữ nhịp đều từng chặng: thuận nhất khi đi ổn định, dễ vấp khi phanh gấp hoặc tăng ga theo cảm xúc.",
+        imagery_nature_vi: "dòng sông chảy êm giữa hai bờ kè vững",
+        imagery_modern_vi: "đài kiểm soát giữ nhịp đều các luồng di chuyển",
+      };
+
+  if (po && po.headline_vi && po.tempo_vi && po.tension_vi && po.action_now_vi) {
+    return {
+      headline_vi: cleanNote(po.headline_vi),
+      imagery_vi: po.imagery_vi ? cleanNote(po.imagery_vi) : defaultImagery.imagery_vi,
+      imagery_nature_vi: po.imagery_nature_vi ? cleanNote(po.imagery_nature_vi) : defaultImagery.imagery_nature_vi,
+      imagery_modern_vi: po.imagery_modern_vi ? cleanNote(po.imagery_modern_vi) : defaultImagery.imagery_modern_vi,
+      tempo_vi: cleanNote(po.tempo_vi),
+      tension_vi: cleanNote(po.tension_vi),
+      action_now_vi: cleanNote(po.action_now_vi),
+    };
+  }
   if (tempoRaw.includes("tiết giảm")) {
     return {
       headline_vi: "Thời điểm này hợp làm gọn việc chính và giữ sức bền.",
+      ...defaultImagery,
       tempo_vi: "Ưu tiên hoàn tất 1–2 việc quan trọng nhất, giảm bớt cam kết dàn trải để không bị quá tải.",
       tension_vi: "Dễ ôm dồn nhiều việc cùng lúc hoặc tự tạo áp lực phải chốt nhanh khi thông tin chưa đủ.",
       action_now_vi: `Chọn đúng một việc ưu tiên trong tuần, cắt bớt hai đầu việc chưa cấp thiết và giữ giờ nghỉ đều.${dayClause}`,
@@ -189,6 +211,7 @@ const plainOverview = computed(() => {
   if (tempoRaw.includes("bồi dưỡng")) {
     return {
       headline_vi: "Thời điểm này hợp bồi dưỡng nền tảng và giảm tải.",
+      ...defaultImagery,
       tempo_vi: "Ưu tiên nghỉ ngơi đủ, củng cố sức khỏe và rèn lại các việc căn bản trước khi nhận thêm trách nhiệm mới.",
       tension_vi: "Dễ mệt mỏi âm ỉ vì cố gánh thêm việc khi năng lượng dự trữ chưa kịp hồi phục.",
       action_now_vi: `Sắp xếp lại lịch ngủ nghỉ sớm hơn, tạm hoãn một việc chưa gấp và dành thời gian hồi sức thật sự.${dayClause}`,
@@ -196,9 +219,31 @@ const plainOverview = computed(() => {
   }
   return {
     headline_vi: "Thời điểm này hợp giữ nhịp ổn định và củng cố nền tảng.",
+    ...defaultImagery,
     tempo_vi: "Không cần đổi hướng gấp; tập trung làm đều đặn những việc đã có kết quả và rà lại kẽ hở.",
     tension_vi: "Dễ phân tâm trước nhiều luồng ý kiến trái chiều hoặc chờ đợi quá lâu trước khi bắt tay làm.",
     action_now_vi: `Rà soát lại lịch tuần, chốt một mốc kiểm tra rõ ràng và giữ thói quen làm việc sâu mỗi ngày.${dayClause}`,
+  };
+});
+
+const plainDepth = computed(() => {
+  const pd = report.value?.plain_depth;
+  if (pd && pd.inner_mirror_vi && pd.action_window_vi) {
+    return {
+      inner_mirror_vi: cleanNote(pd.inner_mirror_vi),
+      action_window_vi: cleanNote(pd.action_window_vi),
+    };
+  }
+  const topDay = report.value?.auspicious_windows?.[0]?.date
+    ? formatDateVi(report.value.auspicious_windows[0].date)
+    : "";
+  const dayClause = topDay ? ` Gợi ý ngày thuận gần nhất: ${topDay}.` : "";
+  const hasQuery = (report.value?.overview?.axes_active || []).includes("t_query");
+  return {
+    inner_mirror_vi: "Nền nội tâm đang khá đều; chỗ dễ làm bạn xao nhãng nhất là những lo xa chưa xảy ra. Mỗi khi thấy đầu óc rối, quay về hoàn tất một việc nhỏ ngay trước mắt sẽ lấy lại nhịp rất nhanh.",
+    action_window_vi: hasQuery
+      ? `Câu hỏi bạn vừa đặt đã có khung đối chiếu thời điểm hiện tại — hãy thử một bước kiểm chứng nhỏ trong phạm vi kiểm soát trước khi cam kết dài.${dayClause}`
+      : `Nếu đang đứng trước một quyết định cụ thể, hãy gõ câu hỏi ngắn ở ô phía trên để mở thêm góc soi thời điểm hành động.${dayClause}`,
   };
 });
 
@@ -730,6 +775,14 @@ onBeforeUnmount(() => {
           <h3>{{ plainOverview.headline_vi }}</h3>
           <span class="ht-tier1-tag">Tóm tắt đời thường</span>
         </div>
+        <figure class="ht-imagery-card" data-test="ht-imagery-card" aria-label="Hình ảnh dễ liên tưởng">
+          <figcaption class="ht-imagery-kicker">Hình ảnh dễ liên tưởng</figcaption>
+          <p class="ht-imagery-text">{{ plainOverview.imagery_vi }}</p>
+          <div class="ht-imagery-pair">
+            <span><strong>Thiên nhiên:</strong> {{ plainOverview.imagery_nature_vi }}</span>
+            <span><strong>Đời sống nay:</strong> {{ plainOverview.imagery_modern_vi }}</span>
+          </div>
+        </figure>
         <div class="ht-tier1-grid">
           <div class="ht-tier1-card">
             <span class="ht-tier1-kicker">1 · Nhịp thực tế lúc này</span>
@@ -742,6 +795,16 @@ onBeforeUnmount(() => {
           <div class="ht-tier1-card ht-tier1-card-action">
             <span class="ht-tier1-kicker">3 · Một việc làm ngay</span>
             <p>{{ plainOverview.action_now_vi }}</p>
+          </div>
+        </div>
+        <div class="ht-depth-grid" data-test="ht-depth-grid">
+          <div class="ht-depth-card">
+            <span class="ht-tier1-kicker">Nội tâm sâu · Tự soi phản ứng</span>
+            <p>{{ plainDepth.inner_mirror_vi }}</p>
+          </div>
+          <div class="ht-depth-card">
+            <span class="ht-tier1-kicker">Cửa sáng hành động · Thời điểm mở bước</span>
+            <p>{{ plainDepth.action_window_vi }}</p>
           </div>
         </div>
       </section>
@@ -1230,6 +1293,64 @@ onBeforeUnmount(() => {
 .ht-tier1-hero {
   border-color: var(--read-border-strong);
   background: var(--read-surface-elevated);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.ht-imagery-card {
+  margin: 0;
+  padding: 12px 15px;
+  border-radius: 10px;
+  border: 1px solid var(--read-border-strong);
+  border-left: 3px solid var(--read-han);
+  background: var(--read-cite-bg);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.ht-imagery-kicker {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--read-han);
+}
+.ht-imagery-text {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  line-height: 1.5;
+  color: var(--read-heading);
+}
+.ht-imagery-pair {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 0.79rem;
+  color: var(--read-text-soft);
+}
+.ht-depth-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+@media (max-width: 720px) {
+  .ht-depth-grid { grid-template-columns: 1fr; }
+}
+.ht-depth-card {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px dashed var(--read-border-strong);
+  background: var(--read-bg-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.ht-depth-card p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--read-text-soft);
 }
 .ht-tier1-tag {
   font-size: 0.74rem;

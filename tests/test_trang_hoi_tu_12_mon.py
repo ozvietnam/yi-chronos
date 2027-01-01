@@ -659,3 +659,32 @@ def test_decisions_0052_plain_tiers_and_prompt_leak_sanitization(monkeypatch):
     assert _attach_plain_tiers({"domains": ["bad"]})["plain_overview"]["headline_vi"]
 
 
+def test_decisions_0054_imagery_and_0053_depth_fields():
+    from api.trang_hoi_tu_routes import _attach_plain_tiers
+
+    feudal_banned = ("hàn nho", "tể phụ", "bách quan", "triều củng", "thê thiếp", "quan phủ", "máy chủ")
+    cases = [
+        {"overview": {"dominant_tempo_vi": "Nhịp tiết giảm"}, "school_details": {"bat_tu": {"adr0042_extreme": True}}, "expected": "thủy điện cao áp"},
+        {"overview": {"dominant_tempo_vi": "Nhịp bồi dưỡng"}, "school_details": {"bat_tu": {"adr0042_weak_zone": True}}, "expected": "tiết kiệm pin"},
+        {"overview": {"dominant_tempo_vi": "Nhịp tiết giảm"}, "school_details": {}, "expected": "trình duyệt"},
+        {"overview": {"dominant_tempo_vi": "Nhịp bồi dưỡng"}, "school_details": {}, "expected": "pin"},
+        {"overview": {"dominant_tempo_vi": "Nhịp cân bằng", "axes_active": ["t_0", "t_now", "t_query"]}, "auspicious_windows": [{"date": "2027-01-05"}], "school_details": {"tu_vi": {"sat_count_at_menh": 2}}, "expected": "đài kiểm soát"},
+    ]
+    for case in cases:
+        out = _attach_plain_tiers(case)
+        po = out["plain_overview"]
+        pd = out["plain_depth"]
+        assert case["expected"] in po["imagery_vi"].lower()
+        assert po["imagery_nature_vi"] and po["imagery_modern_vi"]
+        assert pd["inner_mirror_vi"] and pd["action_window_vi"]
+        blob = " ".join([po["imagery_vi"], pd["inner_mirror_vi"], pd["action_window_vi"]]).lower()
+        assert "%" not in blob
+        for b in feudal_banned:
+            assert b not in blob
+    # Ca sat_count_at_menh >= 2 + t_query active + date DD/MM/YYYY
+    last = _attach_plain_tiers(cases[-1])
+    assert "cảnh giác cao" in last["plain_depth"]["inner_mirror_vi"].lower()
+    assert "05/01/2027" in last["plain_depth"]["action_window_vi"]
+    assert "bước kiểm chứng nhỏ" in last["plain_depth"]["action_window_vi"].lower()
+
+
