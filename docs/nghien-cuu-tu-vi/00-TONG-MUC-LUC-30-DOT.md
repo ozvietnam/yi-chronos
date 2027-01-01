@@ -391,3 +391,32 @@ Giữ nguyên các mục `1–4` của mốc `100` PR ở trên để tương th
 - *Florence Campbell 1931* vẫn **khóa sạch** tới `2027-01-01T00:00:00Z` (`scripts/check_campbell_1931_gate.py --json`: `locked_clean | scanned_files=151 | violations=[]`).
 - **PR `#1024`** (Đợt 261, đồng bộ chặn `bool`/`nan`/`inf`/`None` & nhãn `một_phía` trong `engine/cross_paradigm/ban_hoi_tu_1_trang.py`) đã đạt kiểm toán độc lập `ĐẠT (0/0/0)` và đang chờ CI hoàn tất (chưa tính vào tổng `257` cho tới khi gộp xong).
 
+---
+
+## 14. Mốc `266` PR, `85` Chuyên Khảo, `47` Ấn Phẩm PDF A4 (`831` Trang) & Mở Khóa *Campbell 1931* (`127/127` PDF Docker · bổ sung `+9` PR `#1024..#1327` sau mốc `257`)
+
+> **Quy ước kiểm đếm:** `257` (Mục 13) `+ 9` PR chuỗi `yi-tu-vi` đã gộp (`#1024, #1029, #1049, #1053, #1067, #1318, #1314, #1326, #1327`) `= 266` PR đã gộp; **`85`** chuyên khảo (`01..85`, chưa kể tệp mục lục `00-`); **`47`** ấn phẩm PDF A4 mới (`805` trang / `17.595.372 B` từ Mục 13 `+ 26` trang / `258.214 B` = **`831` trang A4**, **`17.853.586 B` = `17,03 MiB`**). Trên `origin/main @ 335b8562d`, Docker nhúng tường minh **`127` PDF công cộng** (`0` glob `data/published/`, giữ nguyên **`35` layer Stage 2**; đã bao gồm `68/68` ấn phẩm `nhan-tuong` từ `#1315 @ f50097418`).
+
+### 14.1. `3` ấn phẩm PDF A4 mới bổ sung (`+26` trang · nâng tổng lên `47` PDF / `831` trang)
+
+| STT | Tệp PDF (`data/published/`) | Trang | Dung lượng | Nội dung chính | PR gộp |
+| ---: | --- | ---: | ---: | --- | --- |
+| 45 | `hoang-de-am-phu-kinh-giang-nghia-v1.0.pdf` | 10 | `76.419 B` | *Hoàng Đế Âm Phù Kinh Giảng Nghĩa* (Wave 21, 1226) — bản A4 cân trang, SHA-256 `97bdee09c555ab48…` | `#1067` (`aee14ce41`) |
+| 46 | `huyen-vi-con-so-westcott-1911-v1.0.pdf` | 11 | `92.818 B` | *Huyền Vi Con Số* (Westcott 1911, Wave 21) — bản A4 cân trang, SHA-256 `e47e151e51cf32d9…` | `#1067` (`aee14ce41`) |
+| 47 | `campbell-1931-inclusion-tham-chieu-viet-v1.0.pdf` | 5 | `88.977 B` | Hồ sơ mở khóa *Florence Campbell 1931* đúng mốc `2027-01-01T00:00:00Z`: dữ kiện phương pháp + tỷ lệ nền thực nghiệm chống *Barnum* (`m81/m82/m83/m85`), 0 trích dẫn giả, kèm checklist 6 bước cho `v2.0`; SHA-256 `c5ca5fda2c5bf8b3…` | `#1314` (`5c58310a9`) |
+
+### 14.2. `7` PR hạ tầng, chuẩn hóa Unicode NFD & minh bạch hóa hội tụ (`#1024..#1327`)
+
+- `#1024` (Đợt 261, `e285f4ac0`): đồng bộ chặn `bool`/`nan`/`inf`/`None` & nhãn `một_phía` trong `engine/cross_paradigm/ban_hoi_tu_1_trang.py`.
+- `#1029` (Đợt 262, `5a55cc4fa`): cập nhật Tổng Mục Lục Mục 13 mốc `257` PR, `85` chuyên khảo & `44` PDF A4 (`805` trang).
+- `#1049` (Đợt 263, `3e714ea35`): chuẩn hóa Unicode NFD cho giới tính (`"nữ"`) tại `engine/cross_paradigm/{_common,trang_hoi_tu,service}.py` và `engine/tu_vi/an_sao.py`.
+- `#1053` (Đợt 264, `8a6ed70c3`): chuẩn hóa Unicode NFD cho giới tính ở Chiếu Đởm Kinh (`engine/tu_vi/chieu_dom_kinh_an_sao.py`), chặn đảo chiều Đại Hạn 80 năm.
+- `#1318` (Đợt 267, `564ef73f4`): thêm `engine/tu_vi/_gender.py:norm_gender` (không nhập ngược lên `engine/cross_paradigm/`) và chuẩn hóa 10 module còn sót trong `engine/tu_vi/`.
+- `#1326` (Đợt 268, `b27e22cc3`): khép trọn chuẩn hóa giới tính Unicode NFD/hoa-thường/tab-newline cho 6 module cuối của `engine/tu_vi/` (`an_sao`, `analyzer`, `cross_school`, `khop_la:422–423`, `nguyet_do`, `vong_doi`) và khóa P2-1/P3-1/P3-3 từ `#1318`.
+- `#1327` (Đợt 269, `335b8562d`): minh bạch hóa hòa trung tính & cộng đôi `3×net` ở `engine/cross_paradigm/couple_sync.py` (trường phụ additive, `old_vs_new_diffs = 0` trên 400 cặp chuẩn, tách rõ `149/400` cặp hòa trung tính và biên độ `[-24, +15]` điểm).
+
+### 14.3. Trạng thái *Campbell 1931* sau mốc `2027-01-01` & hàng đợi
+- *Florence Campbell 1931* (chỉ bản gốc Mỹ 1931) đã **mở khóa sống** từ `2027-01-01T00:00:00Z` (`scripts/check_campbell_1931_gate.py --json`: `status: "allowed" | unlocked: true | violations: []`; `tests/test_unified_library_catalog.py` xác nhận khách truy cập trả `200`, `public_domain: true`).
+- **PR `#1328`** (Đợt 270, `281ec51c6`: chặn `bool`/`nan`/`inf` ở `hon_nhan_song_phai._asp2_chat_luong` & chuẩn hóa NFC ở `narrate.py:384`) đã đạt kiểm toán độc lập `ĐẠT (0/0/0)` và đang chờ CI xanh (chưa tính vào tổng `266` cho tới khi gộp xong).
+
+
