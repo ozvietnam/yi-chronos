@@ -27,7 +27,7 @@ def _safe_cast(fn, **kwargs) -> dict | None:
         return fn(**kwargs)
     except Exception as e:  # noqa: BLE001
         log.warning("precast %s failed: %s", fn.__qualname__, type(e).__name__)
-        return {"_precast_error": str(e), "_engine": fn.__qualname__}
+        return {"_precast_error": type(e).__name__, "_engine": fn.__qualname__}
 
 
 # ─── Birth-based sages ───────────────────────────────────────────────────────
@@ -101,7 +101,7 @@ def _precast_tu_vi(birth: dict) -> dict | None:
             )
         except Exception as e:  # noqa: BLE001
             log.warning("tu_vi auto-convert failed: %s", type(e).__name__)
-            return {"_precast_error": str(e), "_engine": "cast_la_so (auto-convert)"}
+            return {"_precast_error": type(e).__name__, "_engine": "cast_la_so (auto-convert)"}
 
     return None
 
@@ -117,7 +117,7 @@ def _precast_lien_hoa(event: dict) -> dict | None:
 
             return _safe_cast(cast_lien_hoa, n1=event["n1"], n2=event["n2"])
         except Exception as e:  # noqa: BLE001
-            return {"_precast_error": str(e), "_engine": "cast_lien_hoa"}
+            return {"_precast_error": type(e).__name__, "_engine": "cast_lien_hoa"}
     return None
 
 
@@ -133,7 +133,7 @@ def _precast_luc_hao(event: dict) -> dict | None:
                 event_datetime_local=event.get("event_datetime_local"),
             )
         except Exception as e:  # noqa: BLE001
-            return {"_precast_error": str(e), "_engine": "cast_luc_hao"}
+            return {"_precast_error": type(e).__name__, "_engine": "cast_luc_hao"}
     return None
 
 
@@ -160,7 +160,7 @@ def _precast_western(birth: dict) -> dict | None:
             timezone=birth.get("timezone", "Asia/Ho_Chi_Minh"),
         )
     except Exception as e:  # noqa: BLE001
-        return {"_precast_error": str(e), "_engine": "get_planet_positions"}
+        return {"_precast_error": type(e).__name__, "_engine": "get_planet_positions"}
 
 
 # ─── Public router ───────────────────────────────────────────────────────────
