@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "quyet_dinh": "decisions/0052",
-  "mo_ta": "Lô 6 Định Lý Gốc Trung Đạo theo Khuôn 5 Tầng (Bảo toàn -> Phổ Thanh–Trọc -> Tiến trình tâm Ngũ Uẩn -> Đồng khí chiêu Duyên -> Khe tỉnh thức Thọ -> Hành). Mọi mục trình bày bằng tiếng Việt đời thường cho Tầng 2 ('Vì sao?'), không phán định mệnh.",
+  "mo_ta": "Bộ 36 Định Lý Gốc Trung Đạo theo Khuôn 5 Tầng (Bảo toàn -> Phổ Thanh–Trọc -> Tiến trình tâm Ngũ Uẩn -> Đồng khí chiêu Duyên -> Khe tỉnh thức Thọ -> Hành). Mọi mục trình bày bằng tiếng Việt đời thường cho Tầng 2 ('Vì sao?'), không phán định mệnh.",
   "khuon_5_tang": [
     "bao_toan",
     "pho_thanh_troc",
@@ -249,6 +249,126 @@
       "tien_trinh_ngu_uan": "Gặp sự cố ngoài dự kiến → hụt hẫng bực dọc (Thọ) → nghĩ công sức trước đó mất trắng hết rồi (Tưởng) → đóng sầm cửa không buồn rà nguyên nhân (Hành).",
       "dong_khi_chieu_duyen": "Người giữ được bình tĩnh lúc gỡ rối dễ gặp người sẵn lòng đồng hành lại, vì làm việc cùng họ ai cũng thấy an tâm khi gặp khó.",
       "khe_tinh_thuc": "Khi việc hỏng lệch kế hoạch, viết đúng hai cột trên giấy: phần vẫn giữ lại dùng được, và đúng một điểm nghẽn cần sửa trước tiên."
+    },
+    {
+      "id": "menh_thien_di_song_chieu",
+      "ten": "Mình lúc riêng tư và mình giữa đám đông (Mệnh ↔ Thiên Di)",
+      "tom_tat_doi_thuong": "Môi trường bên ngoài giống tấm gương phóng to thói quen bên trong — đi xa hay gặp nhiều người mới càng giúp bạn nhìn rõ mình thật sự cần gì.",
+      "bao_toan": "Cố diễn một vai quá khác bản tính khi ra ngoài tốn rất nhiều sức; phần sức hao đó cuối ngày lại trút ngược về sự mệt mỏi khi ở nhà.",
+      "pho_thanh_troc": "Giữ cùng một thái độ chân thành dù ở một mình hay đứng trước tập thể (thanh). Gồng mình làm vừa lòng bên ngoài rồi cạn sạch kiên nhẫn với chính mình (trọc).",
+      "tien_trinh_ngu_uan": "Bước vào cuộc gặp đông người → lo ánh mắt đánh giá (Thọ) → nghĩ mình phải tỏ ra thật khéo mới được đón nhận (Tưởng) → gượng cười nói khác lòng mình (Hành).",
+      "dong_khi_chieu_duyen": "Khi bên trong và bên ngoài ăn khớp, bạn dễ gặp đúng môi trường vừa sức thay vì những cuộc giao tiếp phải cố gồng mới theo nổi.",
+      "khe_tinh_thuc": "Sau một buổi gặp mặt tốn sức, hỏi nhẹ bản thân: khoảnh khắc nào hôm nay mình thấy nhẹ nhõm đúng chất mình nhất?"
+    },
+    {
+      "id": "tai_bach_phuc_duc_goc_ngon",
+      "ten": "Cách kiếm giữ tiền và độ yên trong lòng (Tài Bạch ↔ Phúc Đức)",
+      "tom_tat_doi_thuong": "Tâm trạng lúc cầm tiền quyết định cách tiêu tiền bền hơn bất kỳ mẹo tiết kiệm nào — lòng càng bất an thì càng dễ mua vội hoặc liều vội.",
+      "bao_toan": "Khoản chi bốc đồng để xoa dịu cảm xúc tạm thời thường để lại nỗi lo dài hơn gấp nhiều lần niềm vui thoáng qua ban đầu.",
+      "pho_thanh_troc": "Kiếm và tiêu theo giá trị thật, giữ quỹ dự phòng rõ ràng giúp ngủ ngon (thanh). Dùng mua sắm hoặc mạo hiểm quá mức để khỏa lấp áp lực tinh thần (trọc).",
+      "tien_trinh_ngu_uan": "Thấy căng thẳng hoặc so sánh thu nhập với bạn bè → chạnh lòng bồn chồn (Thọ) → tin rằng phải chốt ngay thương vụ mới hoặc mua món đắt mới thấy đủ (Tưởng) → quyết chi nóng vội (Hành).",
+      "dong_khi_chieu_duyen": "Thái độ bình tĩnh trước tiền bạc thường kéo về những đối tác rõ ràng, sòng phẳng và biết tính đường dài thay vì chạy theo lợi nhanh.",
+      "khe_tinh_thuc": "Với mọi khoản chi ngoài kế hoạch, chờ qua một giấc ngủ rồi hỏi lại: mình cần món này cho việc thật hay chỉ muốn đỡ mệt trong năm phút?"
+    },
+    {
+      "id": "phu_the_quan_loc_can_bang",
+      "ten": "Xây sự nghiệp mà vẫn giữ ấm mái nhà (Phu Thê ↔ Quan Lộc)",
+      "tom_tat_doi_thuong": "Công việc và người bạn đời không phải hai phe kéo co — cả hai dùng chung một nguồn thời gian, sức khỏe và sự dịu dàng mỗi ngày của bạn.",
+      "bao_toan": "Tăng ca vô hạn có thể mua thêm kết quả ngắn hạn ngoài công ty, nhưng hóa đơn trễ thường xuất hiện dưới dạng khoảng cách nguội lạnh trong bữa cơm tối.",
+      "pho_thanh_troc": "Trao đổi thẳng về lịch cao điểm công việc và dành khoảng giờ thật sự không màn hình cho người thương (thanh). Mang nguyên giọng điều hành căng thẳng về nói chuyện với gia đình (trọc).",
+      "tien_trinh_ngu_uan": "Deadline dồn sát giờ về nhà → đầu óc vẫn sôi sục (Thọ) → nghe người thân hỏi han lại thấy bị làm phiền (Tưởng) → đáp cộc lốc gây tủi thân không đáng có (Hành).",
+      "dong_khi_chieu_duyen": "Một điểm tựa gia đình hiểu và yên tâm giúp bạn sáng suốt hơn trước áp lực công việc, thay vì phải gánh cùng lúc hai mặt trận căng.",
+      "khe_tinh_thuc": "Trước khi mở cửa bước vào nhà, dừng ba mươi giây hít thở sâu và để tạm việc dang dở ngoài ngưỡng cửa đến sáng mai."
+    },
+    {
+      "id": "huynh_de_no_boc_ban_dong_hanh",
+      "ten": "Người sát cánh và cộng đồng xung quanh (Huynh Đệ ↔ Nô Bộc)",
+      "tom_tat_doi_thuong": "Số lượng người quen rộng giúp mở thêm tin tức, nhưng vài người đồng hành tin cậy sát cánh lúc khó mới là chỗ dựa thật sự đi cùng đường dài.",
+      "bao_toan": "Rải thời gian quá mỏng cho hàng chục nhóm xã giao dễ lấy mất sự chăm chút dành cho vài tình bạn và đồng nghiệp sâu sắc quanh mình.",
+      "pho_thanh_troc": "Giữ vòng thân rõ ranh giới, nói thật khi phối hợp và trân trọng người cùng gánh việc (thanh). Đếm giá trị bản thân bằng độ đông của danh bạ nhưng ngại mở lời khi gặp khó (trọc).",
+      "tien_trinh_ngu_uan": "Thấy tin nhắn nhóm báo nhiều cuộc hẹn cuối tuần → sợ bỏ lỡ (Thọ) → nghĩ từ chối một bữa là xa cách mọi người (Tưởng) → đi họp mặt trong mệt mỏi và bỏ quên người thân thiết (Hành).",
+      "dong_khi_chieu_duyen": "Khi bạn đối xử sòng phẳng và giữ chữ tín với nhóm nhỏ cạnh mình, tiếng lành tự lan ra cộng đồng rộng một cách tự nhiên.",
+      "khe_tinh_thuc": "Tuần này chủ động nhắn một câu hỏi thăm thật lòng tới một người bạn hoặc đồng nghiệp đã lâu mình chưa nghe chuyện."
+    },
+    {
+      "id": "tu_tuc_dien_trach_nuoi_duong",
+      "ten": "Thứ mình tạo ra và nơi mình gieo hạt (Tử Tức ↔ Điền Trạch)",
+      "tom_tat_doi_thuong": "Một đứa trẻ, một ý tưởng hay một dự án nhỏ đều lớn lên tốt nhất khi nền đất bên dưới yên ổn và được chăm đều từng ngày.",
+      "bao_toan": "Nôn nóng đòi kết quả sớm khi nền móng chưa vững giống như nhổ cây lên xem rễ — vừa chậm đường dài vừa mệt người trồng.",
+      "pho_thanh_troc": "Tạo không gian học hỏi an toàn, chấp nhận sai sót nhỏ để nuôi sáng tạo bền (thanh). Áp kỳ vọng hoàn hảo ngay từ đầu rồi trách mình hoặc người bên cạnh khi tiến chậm (trọc).",
+      "tien_trinh_ngu_uan": "Thấy dự án hay thói quen mới chưa trổ quả → sốt ruột hụt hẫng (Thọ) → vội kết luận mảnh đất này không hợp với mình (Tưởng) → bỏ dở trước khi kịp bén rễ (Hành).",
+      "dong_khi_chieu_duyen": "Sự kiên nhẫn chăm nền lâu dài tạo ra môi trường lành mạnh, thu hút thêm những người trân trọng quá trình thay vì chỉ đòi thành quả tức thì.",
+      "khe_tinh_thuc": "Chọn một việc nhỏ đang muốn nuôi lớn và đặt nhịp chăm cố định mười lăm phút mỗi ngày, chưa vội chấm kết quả trong tuần đầu."
+    },
+    {
+      "id": "phu_mau_tat_ach_di_san_than_tam",
+      "ten": "Thói quen từ gia đình và sức khỏe dài hạn (Phụ Mẫu ↔ Tật Ách)",
+      "tom_tat_doi_thuong": "Nhiều phản xạ lo âu, gồng gánh hay bỏ bữa không tự nhiên xuất hiện — chúng thường là bản sao thói quen ta nhìn thấy từ nhỏ và mang theo tới nay.",
+      "bao_toan": "Không nhìn lại nếp cũ thì cơ thể vẫn tiếp tục gánh thay những căng thẳng lặp lại qua nhiều năm bằng mất ngủ hoặc đau mỏi dai dẳng.",
+      "pho_thanh_troc": "Biết ơn phần tốt cha mẹ trao, đồng thời chủ động cập nhật giờ ngủ nghỉ và cách ăn uống lành mạnh hơn (thanh). Quen chịu đựng âm thầm giống nếp cũ và ngại đi khám sớm (trọc).",
+      "tien_trinh_ngu_uan": "Thấy người trong nhà nhắc tới áp lực → phản xạ gồng cứng vai ngực (Thọ) → tưởng mình phải chịu hết mới là tròn vai (Tưởng) → nén mệt trong lòng kéo dài (Hành).",
+      "dong_khi_chieu_duyen": "Khi bạn biết chăm cơ thể mình dịu dàng hơn, người lớn lẫn người nhỏ trong nhà cũng dễ học theo nhịp sống nhẹ nhõm đó.",
+      "khe_tinh_thuc": "Chọn một thói quen chăm thân tốt hơn nếp cũ — chẳng hạn đi ngủ sớm ba mươi phút — và duy trì liên tục suốt bảy ngày."
+    },
+    {
+      "id": "vu_khuc_thien_tuong_chu_tin",
+      "ten": "Cứng rắn với việc và mềm mỏng với người (Vũ Khúc – Thiên Tướng)",
+      "tom_tat_doi_thuong": "Giữ nguyên tắc rõ ràng giúp công việc chạy chuẩn, còn giữ thái độ tôn trọng giúp người làm cùng muốn đồng hành thay vì đối phó.",
+      "bao_toan": "Nguyên tắc quá cứng thiếu lòng thông cảm dễ gãy khi biến cố ập tới; ngược lại, nể nang thiếu chuẩn mực lại làm rối việc và mất công bằng.",
+      "pho_thanh_troc": "Rõ ràng về số liệu, tiến độ nhưng lắng nghe hoàn cảnh trước khi phán xét (thanh). Quá lạnh lùng coi người như công cụ, hoặc cả nể bỏ qua lỗi lặp lại (trọc).",
+      "tien_trinh_ngu_uan": "Thấy đồng nghiệp làm lệch chuẩn đã thống nhất → bực bội mất kiên nhẫn (Thọ) → nghĩ họ cố ý xem thường quy tắc (Tưởng) → siết chặt giám sát gây căng cả nhóm (Hành).",
+      "dong_khi_chieu_duyen": "Chữ tín đi kèm sự công tâm giúp bạn tạo dựng tập thể tự giác, giảm hẳn công sức nhắc nhở lắt nhắt mỗi ngày.",
+      "khe_tinh_thuc": "Khi cần nhắc một sai sót quy trình, bắt đầu bằng việc hỏi vướng mắc ở khâu nào rồi mới chốt lại mốc khắc phục rõ ràng."
+    },
+    {
+      "id": "that_sat_pha_quan_doi_moi",
+      "ten": "Phá nếp cũ để dựng nếp mới vững hơn (Thất Sát – Phá Quân)",
+      "tom_tat_doi_thuong": "Dám buông cách làm lỗi thời là bản lĩnh quý, nhưng đổi mới có bản vẽ tạm khác hẳn việc tháo bỏ sạch sẽ khi chưa có chỗ thay thế.",
+      "bao_toan": "Mỗi bước dỡ bỏ vội vàng đều trả giá bằng thời gian gián đoạn và sự hoang mang của người đang bám vào guồng máy cũ.",
+      "pho_thanh_troc": "Thử nghiệm song song mô hình mới ở phạm vi nhỏ, thấy chạy ổn rồi mới thay dần (thanh). Chán nếp cũ là lập tức cắt phăng không chuẩn bị đường lùi (trọc).",
+      "tien_trinh_ngu_uan": "Nhìn thấy sự trì trệ lặp đi lặp lại → sốt ruột ngột ngạt (Thọ) → muốn xóa hết làm lại ngay trong tuần (Tưởng) → gây đứt gãy cả những phần đang chạy tốt (Hành).",
+      "dong_khi_chieu_duyen": "Người đổi mới có kế hoạch chuyển tiếp gọn gàng dễ thuyết phục đồng đội ủng hộ thay vì phản kháng vì bất an.",
+      "khe_tinh_thuc": "Trước khi dừng hẳn một cách làm cũ, giữ chạy thử phương án mới trên một mẫu nhỏ ít nhất hai tuần để kiểm độ ổn định."
+    },
+    {
+      "id": "thien_co_cu_mon_phan_bien",
+      "ten": "Soi kỹ chi tiết mà không mắc kẹt nghi ngờ (Thiên Cơ – Cự Môn)",
+      "tom_tat_doi_thuong": "Đầu óc sắc bén giúp nhận ra kẽ hở người khác bỏ qua, nhưng nghĩ vòng quá lâu không thử kiểm chứng dễ biến sự cẩn trọng thành tự trói chân.",
+      "bao_toan": "Giữ mãi một câu hỏi suy đoán trong đầu hao năng lượng ngang với làm thật mà không sinh thêm dữ kiện mới nào.",
+      "pho_thanh_troc": "Đặt câu hỏi phản biện rồi đi tìm một bằng chứng cụ thể để khép lại thắc mắc (thanh). Xoay đi xoay lại hàng chục kịch bản xấu chưa từng xảy ra rồi đứng yên (trọc).",
+      "tien_trinh_ngu_uan": "Nghe một kế hoạch còn chỗ chưa khít → nảy ra đủ khả năng rủi ro (Thọ) → tự tin giả định xấu nhất kiểu gì cũng tới (Tưởng) → chần chừ không dám thử bước đầu (Hành).",
+      "dong_khi_chieu_duyen": "Sự tỉnh táo có kiểm chứng giúp bạn trở thành người gỡ nút đáng tin cậy trong nhóm thay vì người chỉ nêu lo lắng.",
+      "khe_tinh_thuc": "Khi bắt gặp mình phân tích cùng một nỗi lo lần thứ ba, viết ra một phép thử nhỏ làm xong trong ngày để thay suy đoán bằng sự thật."
+    },
+    {
+      "id": "loc_ma_giao_tri_dong_tinh",
+      "ten": "Cơ hội chuyển động và bệ đỡ ở yên (Lộc Tồn – Thiên Mã)",
+      "tom_tat_doi_thuong": "Muốn đón cơ hội xa cần dám bước ra ngoài, nhưng để giữ được thành quả mang về vẫn cần một gốc tích lũy và thói quen ở yên vững chãi.",
+      "bao_toan": "Chạy liên tục không tích lũy khiến thu nhập tan nhanh vào chi phí đi lại và sức lực; chỉ giữ yên không bước ra lại dễ bỏ lỡ luồng gió mới.",
+      "pho_thanh_troc": "Kết hợp những đợt mở rộng có mục tiêu với chặng thu gọn, chốt sổ và nghỉ hồi sức (thanh). Di chuyển dồn dập vì thấy người khác chạy, hoặc bó cứng trong góc quen vì sợ tốn kém (trọc).",
+      "tien_trinh_ngu_uan": "Vừa xong một đợt bận rộn có kết quả → hưng phấn muốn bật tiếp chuyến mới ngay (Thọ) → nghĩ nghỉ một nhịp là mất đà (Tưởng) → kiệt sức làm giảm chất lượng chặng sau (Hành).",
+      "dong_khi_chieu_duyen": "Nhịp mở – gom hài hòa giúp bạn vừa có trải nghiệm rộng vừa giữ được nền tài chính và sức khỏe đủ dày cho đường dài.",
+      "khe_tinh_thuc": "Sau mỗi đợt bứt tốc hoặc chuyến đi xa, khóa cứng tối thiểu một ngày trống lịch để tổng kết bài học và nạp lại năng lượng."
+    },
+    {
+      "id": "hoa_quyen_chu_dong_linh_hoat",
+      "ten": "Tự tin cầm lái và nhường chỗ cho đồng đội (Hóa Quyền)",
+      "tom_tat_doi_thuong": "Tinh thần gánh vác giúp việc khó có người chốt đầu mối, nhưng ôm hết quyền quyết lại biến người giỏi quanh mình thành thụ động chờ lệnh.",
+      "bao_toan": "Phần kiểm soát chặt quá mức hôm nay đổi lại gánh nặng phải tự xử lý từng chi tiết nhỏ vào ngày mai khi ai cũng ngại tự quyết.",
+      "pho_thanh_troc": "Chốt rõ mục tiêu và ranh giới an toàn rồi giao không gian cho người phụ trách tự chủ (thanh). Muốn tự tay sửa mọi bản nháp theo đúng ý mình rồi kiệt sức vì không ai thay được (trọc).",
+      "tien_trinh_ngu_uan": "Thấy người khác làm khác cách mình quen → lo chất lượng hụt chuẩn (Thọ) → nghĩ mình tự làm cho nhanh khỏi sai (Tưởng) → giành lại việc khiến đồng đội mất động lực (Hành).",
+      "dong_khi_chieu_duyen": "Người biết chia sẻ quyền chủ động xây được đội ngũ biết tự xoay xở khi có biến, giúp cả tập thể nhẹ vai và đi xa hơn.",
+      "khe_tinh_thuc": "Trong tuần này, chọn một đầu việc ít rủi ro để giao trọn cách làm và chỉ hẹn một mốc xem kết quả cuối cùng."
+    },
+    {
+      "id": "hoa_khoa_hoc_hoi_tu_sua",
+      "ten": "Danh tiếng đi cùng thực học và sửa mình (Hóa Khoa)",
+      "tom_tat_doi_thuong": "Lời khen và sự nể trọng mang lại khởi đầu thuận lợi, nhưng chỉ việc chịu học tiếp và dám nhận chỗ chưa biết mới giữ được uy tín bền lâu.",
+      "bao_toan": "Cố bảo vệ hình ảnh hoàn hảo luôn tốn sức che đậy hơn rất nhiều so với nói thẳng mình đang học và cập nhật dần.",
+      "pho_thanh_troc": "Xem sự ghi nhận là lời nhắc giữ chuẩn mực, cởi mở đón phản hồi để tiến bộ thật (thanh). Sợ mất mặt nên ngại hỏi lại và né những bài toán vượt khỏi vùng mình đã giỏi (trọc).",
+      "tien_trinh_ngu_uan": "Nghe góp ý chạm tới điểm chưa rành → thoáng ngượng và nóng tai (Thọ) → tưởng nhận sai là giảm uy tín tích lũy bấy lâu (Tưởng) → giải thích vòng vo thay vì sửa nhanh (Hành).",
+      "dong_khi_chieu_duyen": "Thái độ khiêm tốn mà chắc kiến thức dễ gặp người thầy giỏi và bạn đồng hành thật lòng chia sẻ kinh nghiệm sâu.",
+      "khe_tinh_thuc": "Ghi lại một câu hỏi chuyên môn mình còn mơ hồ tuần này và chủ động hỏi thẳng người có kinh nghiệm hơn."
     }
   ]
 }

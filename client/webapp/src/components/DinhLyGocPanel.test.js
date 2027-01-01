@@ -38,7 +38,7 @@ describe('DinhLyGocPanel (decisions/0052)', () => {
     const drawer = el.querySelector('.dlg-drawer')
     expect(drawer.open).toBe(false)
     expect(fetchSpy).not.toHaveBeenCalled()
-    expect(drawer.querySelector('.dlg-summary').textContent).toContain('24 quy luật gốc')
+    expect(drawer.querySelector('.dlg-summary').textContent).toContain('36 quy luật gốc')
 
     drawer.open = true
     drawer.dispatchEvent(new Event('toggle'))
