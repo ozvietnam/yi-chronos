@@ -9,7 +9,7 @@ PARADIGM CỐT:
 4. Khách thần du lục kinh = điểm cần lưu ý nhẹ (ngoài, dễ điều tiết)
 5. Ngũ vị hại tạng nếu ăn QUÁ ĐÀ
 
-⭐ Paradigm số 1 cho Anh:
+Điểm nhấn số 1:
 "Tâm đức là số 1, phong thủy là số 2, mệnh cách là thứ 3"
 (TTT chương 26, dòng 7019)
 """
@@ -157,7 +157,7 @@ class BenhTatTTTResult:
     day_master_element: str
     ky_than_elements: list[str]
     benh_hung_canh_bao: list[dict]   # Kỵ thần nhập ngũ tạng
-    benh_nhe_canh_bao: list[dict]    # KHÁCH THẦN du lục kinh
+    benh_nhe_canh_bao: list[dict]    # Khách thần du lục kinh
     ngu_vi_advice: list[dict]        # Cảnh báo ngũ vị
     paradigm_tam_duc: dict
     tong_quat: str

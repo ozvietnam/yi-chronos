@@ -5,6 +5,8 @@ trong `loi_hao_source` của Tổng Vận Đinh Mùi 2027 — chỉ giữ nguồ
 """
 from __future__ import annotations
 
+import unicodedata
+
 from engine.cross_paradigm.tong_van_2027 import _safe_loi_hao_source, build_tong_van_dinh_mui_2027
 
 _PD_LABEL = "Chu Dịch (nguyên bản chữ Hán cổ, phạm vi công cộng)"
@@ -15,7 +17,7 @@ def test_dot436_safe_loi_hao_source_masks_modern_and_keeps_pd() -> None:
     assert _safe_loi_hao_source(khon_raw) == _PD_LABEL
     assert _safe_loi_hao_source("Nguyễn Hiến Lê, chú giải") == _PD_LABEL
     # Tổ hợp NFD vẫn phải nhận diện được
-    assert _safe_loi_hao_source("Xuân Cang".encode("utf-8").decode("utf-8").replace("â", "a\u0302")) == _PD_LABEL
+    assert _safe_loi_hao_source(unicodedata.normalize("NFD", "Xuân Cang")) == _PD_LABEL
     ntt = "Chu Dịch (chữ Hán cổ) · Ngô Tất Tố, «Kinh Dịch trọn bộ» tr. 379"
     assert _safe_loi_hao_source(ntt) == _PD_LABEL
     assert _safe_loi_hao_source(_PD_LABEL) == _PD_LABEL

@@ -546,7 +546,7 @@ async function copyTuTru() {
 const orderedDecades = computed(() => haLacData.value?.decade_trajectory || []);
 const MODERN_SOURCE_RE = /xuân\s*cang|nguyễn\s*hiến\s*lê|bát\s*tự\s*hà\s*lạc|tám\s*chữ\s*hà\s*lạc|thiệu\s*vĩ\s*hoa|dự\s*đoán\s*(?:theo\s+)?tứ\s*trụ/i;
 function safeLoiHaoSource(src) {
-  const s = String(src || "").trim();
+  const s = String(src || "").normalize("NFC").trim();
   if (!s) return "";
   return MODERN_SOURCE_RE.test(s) ? "Chu Dịch cổ truyền (tham khảo)" : s;
 }
