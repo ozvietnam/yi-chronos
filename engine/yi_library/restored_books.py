@@ -408,6 +408,8 @@ BOOK_TITLES = {
     "nhan-tuong-clifford-1901-pd": "W. K. Clifford · Diễn Thuyết & Tiểu Luận (1901 / gốc 1879 · Macmillan)",
     "nhan-tuong-trang-tu-ngu-phu-pd": "Trang Tử · Ngư Phủ — Thần Động Ở Ngoài & Quý Điều Chân Thật (Wikisource)",
     "nhan-tuong-green-1883-pd": "Thomas Hill Green · Khởi Thảo Đạo Đức Học (1883 · Oxford)",
+    "nhan-tuong-trang-tu-liet-ngu-khau-pd": "Trang Tử · Liệt Ngự Khấu — Cửu Trưng & Giữ Tâm Cân Bằng (Wikisource)",
+    "nhan-tuong-sidgwick-1907-pd": "Henry Sidgwick · Các Phương Pháp Đạo Đức Học (1907 / gốc 1874 · Macmillan)",
     # Tổng tập thực chứng tự chủ (PUBLIC-DOMAIN, 100% nghiên cứu YI-Chronos — 6/6 PDF)
     "bat-tu-thuc-chung-tong-hop": "Bát Tự Thực Chứng — Tổng Tập 40 Chuyên Khảo (v15.0)",
     "trach-nhat-xong-dat-tet-2027": "Trạch Nhật, Xuất Hành & Xông Đất Tết Đinh Mùi 2027 (Thực Chứng)",
@@ -665,6 +667,8 @@ BOOK_CATEGORIES = {
     "nhan-tuong-clifford-1901-pd": "Nhân Tướng Học",
     "nhan-tuong-trang-tu-ngu-phu-pd": "Nhân Tướng Học",
     "nhan-tuong-green-1883-pd": "Nhân Tướng Học",
+    "nhan-tuong-trang-tu-liet-ngu-khau-pd": "Nhân Tướng Học",
+    "nhan-tuong-sidgwick-1907-pd": "Nhân Tướng Học",
     "bat-tu-thuc-chung-tong-hop": "Tứ Trụ — Bát Tự",
     "trach-nhat-xong-dat-tet-2027": "Lịch — Phong Thuỷ",
 }

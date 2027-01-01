@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-trang-tu-liet-ngu-khau-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Trang Tử · Liệt Ngự Khấu (zh.wikisource.org, revid=11117720) về bớt phô khéo, bề ngoài khó đoán nội tâm, chín phép quan sát hành vi thực tế (bỏ thử rượu khi áp dụng hiện đại), dáng khiêm tốn, giới hạn 8 ưu thế ngoại hình và giữ tâm công bằng.",
+  "monographs": [
+    {
+      "slug": "lk-01-xao-lao-tri-uu",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Kẻ quá khéo dễ nhọc, kẻ hay tính toán dễ lo âu",
+      "title_zh": "列禦寇 · 巧者勞知者憂",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/列禦寇&oldid=11117720",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "巧者勞，而知者憂，无能者无所求，飽食而遨遊，汎若不繫之舟",
+      "summary_vi": "Đoạn mở đầu hạ nhiệt tâm lý gồng mình gây ấn tượng: phô trương khéo léo chỉ kéo theo mệt mỏi và kỳ vọng quá sức. Nhịp sống thư thái như con thuyền thả nhẹ trên nước giúp bảo toàn thần khí và sự sáng suốt.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Liệt Ngự Khấu, zh.wikisource.org). Chỉ dùng để ghi nhớ giới hạn của vẻ ngoài đối lập tâm ý bên trong, ưu tiên kiểm chứng qua hành động thực tế dài hạn (Cửu Trưng) thay vì đoán qua nét mặt tĩnh, giữ sự khiêm tốn khi được tin cậy, không thần thánh hóa ưu thế ngoại hình và giữ tâm bình đẳng khi quan sát — không thay thế chẩn đoán y khoa hay đoán mệnh. Dùng nhắc cân bằng nghỉ ngơi, không cổ súy buông bỏ trách nhiệm công việc.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Trang Chu, Tạp Thiên · zh.wikisource.org, revid=11117720)",
+        "authors_vi": "Trang Tử · Liệt Ngự Khấu (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Kẻ quá khéo dễ nhọc, kẻ quá tính dễ lo; dung mạo bề ngoài thường che kín nội tâm trái ngược; hiểu người phải qua chín phép quan sát hành vi thực tế theo thời gian chứ không nhìn mặt tĩnh; trách nhiệm càng cao càng nên khiêm nhường; tám lợi thế ngoại hình nếu không kèm bản lĩnh lại hóa trở ngại; tâm người đo lệch lạc thì phép đo cũng lệch lạc.",
+        "polemical_target_vi": "Tin vội vào vẻ mặt bóng bẩy hoặc vụng về bên ngoài, tự mãn vì ngoại hình hay lời khen sớm, và đánh giá người khác bằng thước đo thiên vị thiếu tỉnh táo."
+      }
+    },
+    {
+      "slug": "lk-02-thau-long-mat-day",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Vẻ ngoài dày khó đoán lòng sâu, lắm lúc dáng mộc mà bên trong vững",
+      "title_zh": "列禦寇 · 厚貌深情",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/列禦寇&oldid=11117720",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "人者厚貌深情，故有貌愿而益，有長若不肖，有順懁而達，有堅而縵，有緩而釬",
+      "summary_vi": "Đây là lời cảnh báo nổi tiếng nhất chống lại thói 'trông mặt bắt hình dong': có người trông cục mịch mà rất vững chãi, có người tỏ vẻ cứng cỏi nhưng bên trong dễ lung lay, có người điềm tĩnh mà lại quyết đoán. Ngoại hình không bao giờ là bản đồ thẳng tới tính cách.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Liệt Ngự Khấu, zh.wikisource.org). Chỉ dùng để ghi nhớ giới hạn của vẻ ngoài đối lập tâm ý bên trong, ưu tiên kiểm chứng qua hành động thực tế dài hạn (Cửu Trưng) thay vì đoán qua nét mặt tĩnh, giữ sự khiêm tốn khi được tin cậy, không thần thánh hóa ưu thế ngoại hình và giữ tâm bình đẳng khi quan sát — không thay thế chẩn đoán y khoa hay đoán mệnh. Bắt buộc đối chiếu bằng lời nói và hành động lặp lại thay vì tin ấn tượng đầu.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Trang Chu, Tạp Thiên · zh.wikisource.org, revid=11117720)",
+        "authors_vi": "Trang Tử · Liệt Ngự Khấu (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Kẻ quá khéo dễ nhọc, kẻ quá tính dễ lo; dung mạo bề ngoài thường che kín nội tâm trái ngược; hiểu người phải qua chín phép quan sát hành vi thực tế theo thời gian chứ không nhìn mặt tĩnh; trách nhiệm càng cao càng nên khiêm nhường; tám lợi thế ngoại hình nếu không kèm bản lĩnh lại hóa trở ngại; tâm người đo lệch lạc thì phép đo cũng lệch lạc.",
+        "polemical_target_vi": "Tin vội vào vẻ mặt bóng bẩy hoặc vụng về bên ngoài, tự mãn vì ngoại hình hay lời khen sớm, và đánh giá người khác bằng thước đo thiên vị thiếu tỉnh táo."
+      }
+    },
+    {
+      "slug": "lk-03-chin-phep-quan-sat",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Chín phép quan sát thực tế (Cửu Trưng) lấy hành vi làm chuẩn",
+      "title_zh": "列禦寇 · 九徵",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/列禦寇&oldid=11117720",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "故君子，遠使之而觀其忠，近使之而觀其敬，煩使之而觀其能，卒然問焉而觀其知，急與之期而觀其信，委之以財而觀其仁，告之以危而觀其節，醉之以酒而觀其則，雜之以處而觀其色。",
+      "summary_vi": "Trọng tâm thực chứng của cả thiên sách: chín tiêu chí đều đặt con người vào tình huống thật (xa–gần, việc gấp, hẹn giờ, minh bạch tài chính, lúc khó khăn, giao tiếp tự nhiên) để quan sát sự trung thực và năng lực — hoàn toàn không có phép nào nhìn hình mũi hay lông mày mà đoán nhân cách. Ngày nay ta bỏ phép thử rượu và chỉ giữ việc kiểm chứng tỉnh táo, minh bạch và tôn trọng lẫn nhau.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Liệt Ngự Khấu, zh.wikisource.org). Chỉ dùng để ghi nhớ giới hạn của vẻ ngoài đối lập tâm ý bên trong, ưu tiên kiểm chứng qua hành động thực tế dài hạn (Cửu Trưng) thay vì đoán qua nét mặt tĩnh, giữ sự khiêm tốn khi được tin cậy, không thần thánh hóa ưu thế ngoại hình và giữ tâm bình đẳng khi quan sát — không thay thế chẩn đoán y khoa hay đoán mệnh. Chuyển hóa tinh thần Cửu Trưng sang phối hợp minh bạch, tôn trọng đời tư và không gài bẫy.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Trang Chu, Tạp Thiên · zh.wikisource.org, revid=11117720)",
+        "authors_vi": "Trang Tử · Liệt Ngự Khấu (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Kẻ quá khéo dễ nhọc, kẻ quá tính dễ lo; dung mạo bề ngoài thường che kín nội tâm trái ngược; hiểu người phải qua chín phép quan sát hành vi thực tế theo thời gian chứ không nhìn mặt tĩnh; trách nhiệm càng cao càng nên khiêm nhường; tám lợi thế ngoại hình nếu không kèm bản lĩnh lại hóa trở ngại; tâm người đo lệch lạc thì phép đo cũng lệch lạc.",
+        "polemical_target_vi": "Tin vội vào vẻ mặt bóng bẩy hoặc vụng về bên ngoài, tự mãn vì ngoại hình hay lời khen sớm, và đánh giá người khác bằng thước đo thiên vị thiếu tỉnh táo."
+      }
+    },
+    {
+      "slug": "lk-04-chinh-khao-phu-khiem",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Càng nhận trọng trách cao, Chính Khảo Phụ càng giữ dáng khiêm nhường",
+      "title_zh": "列禦寇 · 正考父",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/列禦寇&oldid=11117720",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "正考父，一命而傴，再命而僂，三命而俯，循牆而走",
+      "summary_vi": "Tư thế cúi nhẹ đi sát chân tường của Chính Khảo Phụ là biểu tượng đối lập với kẻ mới được chút danh đã ngẩng cao ngạo mạn. Thần thái đáng kính luôn gắn liền với sự nhún nhường và cẩn trọng càng tăng theo mức độ trách nhiệm.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Liệt Ngự Khấu, zh.wikisource.org). Chỉ dùng để ghi nhớ giới hạn của vẻ ngoài đối lập tâm ý bên trong, ưu tiên kiểm chứng qua hành động thực tế dài hạn (Cửu Trưng) thay vì đoán qua nét mặt tĩnh, giữ sự khiêm tốn khi được tin cậy, không thần thánh hóa ưu thế ngoại hình và giữ tâm bình đẳng khi quan sát — không thay thế chẩn đoán y khoa hay đoán mệnh. Hiểu dáng đi khiêm tốn như thái độ tự giác, không đánh đồng dáng gù bẩm sinh.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Trang Chu, Tạp Thiên · zh.wikisource.org, revid=11117720)",
+        "authors_vi": "Trang Tử · Liệt Ngự Khấu (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Kẻ quá khéo dễ nhọc, kẻ quá tính dễ lo; dung mạo bề ngoài thường che kín nội tâm trái ngược; hiểu người phải qua chín phép quan sát hành vi thực tế theo thời gian chứ không nhìn mặt tĩnh; trách nhiệm càng cao càng nên khiêm nhường; tám lợi thế ngoại hình nếu không kèm bản lĩnh lại hóa trở ngại; tâm người đo lệch lạc thì phép đo cũng lệch lạc.",
+        "polemical_target_vi": "Tin vội vào vẻ mặt bóng bẩy hoặc vụng về bên ngoài, tự mãn vì ngoại hình hay lời khen sớm, và đánh giá người khác bằng thước đo thiên vị thiếu tỉnh táo."
+      }
+    },
+    {
+      "slug": "lk-05-tam-net-ngoai-hinh",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Tám lợi thế ngoại hình nổi trội nếu thiếu tu dưỡng lại hóa vướng bận",
+      "title_zh": "列禦寇 · 八者俱過人",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/列禦寇&oldid=11117720",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "美、髯、長、大、壯、麗、勇、敢，八者俱過人也，因以是窮。",
+      "summary_vi": "Đoạn văn đập tan huyền thoại 'tướng đẹp ắt thành công': đẹp, cao, to, khỏe hay mạnh bạo đều dễ sinh chủ quan nếu thiếu kỷ luật và lòng lắng nghe. Vì vậy thứ bậc Hình < Khí < Thần < Tâm luôn đặt rèn luyện tâm tính lên cao nhất.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Liệt Ngự Khấu, zh.wikisource.org). Chỉ dùng để ghi nhớ giới hạn của vẻ ngoài đối lập tâm ý bên trong, ưu tiên kiểm chứng qua hành động thực tế dài hạn (Cửu Trưng) thay vì đoán qua nét mặt tĩnh, giữ sự khiêm tốn khi được tin cậy, không thần thánh hóa ưu thế ngoại hình và giữ tâm bình đẳng khi quan sát — không thay thế chẩn đoán y khoa hay đoán mệnh. Không kỳ thị hay tôn sùng bất kỳ dáng người cao thấp đẹp xấu nào.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Trang Chu, Tạp Thiên · zh.wikisource.org, revid=11117720)",
+        "authors_vi": "Trang Tử · Liệt Ngự Khấu (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Kẻ quá khéo dễ nhọc, kẻ quá tính dễ lo; dung mạo bề ngoài thường che kín nội tâm trái ngược; hiểu người phải qua chín phép quan sát hành vi thực tế theo thời gian chứ không nhìn mặt tĩnh; trách nhiệm càng cao càng nên khiêm nhường; tám lợi thế ngoại hình nếu không kèm bản lĩnh lại hóa trở ngại; tâm người đo lệch lạc thì phép đo cũng lệch lạc.",
+        "polemical_target_vi": "Tin vội vào vẻ mặt bóng bẩy hoặc vụng về bên ngoài, tự mãn vì ngoại hình hay lời khen sớm, và đánh giá người khác bằng thước đo thiên vị thiếu tỉnh táo."
+      }
+    },
+    {
+      "slug": "lk-06-can-bang-nguoi-doc",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Dùng lòng thiên lệch để cân thì cân không phẳng, phép kiểm cũng sai",
+      "title_zh": "列禦寇 · 以不平平",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/列禦寇&oldid=11117720",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "以不平平，其平也不平。以不徵徵，其徵也不徵。",
+      "summary_vi": "Lời kết chắt lọc nguyên tắc khoa học khách quan: mọi sai số lớn nhất khi đọc con người thường bắt đầu từ chính định kiến trong mắt người xem. Trước khi đánh giá bất kỳ ai, hãy tự cân phẳng tâm thế của mình.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Liệt Ngự Khấu, zh.wikisource.org). Chỉ dùng để ghi nhớ giới hạn của vẻ ngoài đối lập tâm ý bên trong, ưu tiên kiểm chứng qua hành động thực tế dài hạn (Cửu Trưng) thay vì đoán qua nét mặt tĩnh, giữ sự khiêm tốn khi được tin cậy, không thần thánh hóa ưu thế ngoại hình và giữ tâm bình đẳng khi quan sát — không thay thế chẩn đoán y khoa hay đoán mệnh. Luôn giữ thái độ bình đẳng, tôn trọng và kiểm tra lại giả thuyết từ nhiều nguồn.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Trang Chu, Tạp Thiên · zh.wikisource.org, revid=11117720)",
+        "authors_vi": "Trang Tử · Liệt Ngự Khấu (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Kẻ quá khéo dễ nhọc, kẻ quá tính dễ lo; dung mạo bề ngoài thường che kín nội tâm trái ngược; hiểu người phải qua chín phép quan sát hành vi thực tế theo thời gian chứ không nhìn mặt tĩnh; trách nhiệm càng cao càng nên khiêm nhường; tám lợi thế ngoại hình nếu không kèm bản lĩnh lại hóa trở ngại; tâm người đo lệch lạc thì phép đo cũng lệch lạc.",
+        "polemical_target_vi": "Tin vội vào vẻ mặt bóng bẩy hoặc vụng về bên ngoài, tự mãn vì ngoại hình hay lời khen sớm, và đánh giá người khác bằng thước đo thiên vị thiếu tỉnh táo."
+      }
+    }
+  ]
+}
