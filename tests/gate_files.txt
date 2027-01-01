@@ -323,6 +323,7 @@ tests/test_w19_pd_quycoc_nguhanh.py
 tests/test_w21_pd_yinfu_westcott.py
 tests/test_w27_pd_meihua3_cuiguanpian.py
 tests/test_w3b_pd_masterworks_6books.py
+tests/test_w56_pd_khouyi_haidaotontu.py
 tests/test_w6_pd_linhky_luocle.py
 tests/test_w7_pd_lyhutrung_lacluctu.py
 tests/test_w8_pd_nhanluan_lucnham.py
