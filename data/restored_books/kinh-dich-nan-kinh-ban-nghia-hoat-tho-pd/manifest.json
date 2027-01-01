@@ -1,0 +1,25 @@
+{
+  "book_id": "kinh-dich-nan-kinh-ban-nghia-hoat-tho-pd",
+  "title_vi": "Nạn Kinh Bản Nghĩa Toàn Biên (Khâm Định Tứ Khố · Nguyên Hoạt Thọ Soạn · 2 Quyển 81 Nạn Trọn Bộ)",
+  "title_orig": "Nan Kinh Ban Nghia Toan Bien (Kham Dinh Tu Kho · Nguyen Hoat Tho Soan · 2 Quyen 81 Nan Tron Bo)",
+  "author": "Hoạt Thọ soạn",
+  "author_vi": "Hoạt Thọ (tự Bá Nhân, hiệu Anh Ninh Sinh · cuối Nguyên đầu Minh) biên giải · Khâm Định Tứ Khố Toàn Thư (Tử Bộ 5 Y Gia Loại · Đề Yếu, Phàm Lệ, 4 Tự, Đồ, Vựng Khảo, Quyển Thượng – Hạ & Khuyết Ngộ Tổng Loại)",
+  "era_vi": "Cuối Nguyên – Đầu Minh (Chí Chính 1361–1366 · Đề Yếu Càn Long 46 năm 1781) · Bản Khâm Định Tứ Khố Toàn Thư",
+  "school": "dong_y_van_khi",
+  "subject_id": "kinh_dich",
+  "source_edition": "Nạn Kinh Bản Nghĩa (Khâm Định Tứ Khố Toàn Thư · Tử Bộ Y Gia Loại · Phàm Lệ + Quyển Thượng 1–30 Nạn + Quyển Hạ 31–81 Nạn + Đồ + 4 Tự + Vựng Khảo + Đề Yếu + Khuyết Ngộ Tổng Loại)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Nạn Kinh Bản Nghĩa (Hoạt Thọ · Khâm Định Tứ Khố Toàn Thư · Đề Yếu Càn Long 46 tháng 10 năm 1781 · 4 bài Tự Chí Chính 21–26 · 7 điều Phàm Lệ · Vựng Khảo · Đồ Thuyết · 2 Quyển 81 Nạn · Khuyết Ngộ Tổng Loại 19 mục): tổng cộng 11 phân mục đạt 42.954 ký tự trên 2.312 dòng (42.808 thuần văn bỏ chú) với 42.799 chữ Hán (42.560 thông dụng, 177 Mở rộng A, 59 Mở rộng B, 3 Mở rộng C–G), bảo lưu đúng 9 ô khuyết chữ (6 ở Quyển Thượng, 2 ở Quyển Hạ, 1 ở Vựng Khảo), 0 ký tự vùng riêng, và 42 thẻ bản khắc Tứ Khố thuộc 12 mã số (2959 Huyền 25, 3392 Huyễn 5, 2686 Lăng 2, 3001 Bác 2, và 8 mã đơn 3220, 3887, 3951, 3435, 3090, 3099, 3946, 3368). Trọng tâm mạch học Thốn Khẩu, 7 Nạn Ngũ Vận Lục Khí 60 ngày, Kỳ Kinh Bát Mạch, Thất Xung Môn, Bát Hội Huyệt, Ngũ Tích – Ngũ Tiết, 12 Nguyên Huyệt, Hư Bổ Mẫu – Thực Tả Tử và Tả Nam Bổ Bắc (75 Nạn). Tủ sách Kinh Dịch & Triết học.",
+  "bytes_utf8": 58995
+}
