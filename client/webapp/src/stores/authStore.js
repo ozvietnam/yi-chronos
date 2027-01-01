@@ -18,6 +18,24 @@ const isLoadingAuth = ref(false);
 export const authReady = ref(false);
 const authError = ref("");
 
+let authSeq = 0;
+
+function asPlainObj(v) {
+  return v && typeof v === "object" && !Array.isArray(v) ? v : null;
+}
+
+function _readDetail(d, fallback) {
+  return typeof d?.detail === "string" && d.detail.trim() ? d.detail : fallback;
+}
+
+async function _readJsonSafe(r) {
+  try {
+    return await r.json();
+  } catch {
+    return null;
+  }
+}
+
 function _clearPendingJobKeys() {
   if (typeof window === "undefined") return;
   try {
@@ -39,7 +57,9 @@ function _load() {
   if (typeof window === "undefined") return null;
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
-    return raw ? JSON.parse(raw) : null;
+    if (!raw) return null;
+    const obj = asPlainObj(JSON.parse(raw));
+    return obj && typeof obj.token === "string" && obj.token.trim() ? obj : null;
   } catch {
     return null;
   }
@@ -55,6 +75,7 @@ function _authHeaders() {
 }
 
 async function loadCurrentUser() {
+  const seq = ++authSeq;
   isLoadingAuth.value = true;
   authError.value = "";
   try {
@@ -62,27 +83,38 @@ async function loadCurrentUser() {
       headers: _authHeaders(),
       credentials: "include",
     });
-    const d = await r.json();
-    if (d.status === "ok") {
+    if (seq !== authSeq) return;
+    const d = asPlainObj(await _readJsonSafe(r));
+    if (seq !== authSeq) return;
+    if (r.ok && d && d.status === "ok" && asPlainObj(d.user)) {
       currentUser.value = d.user;
-      currentPerson.value = d.person;
+      currentPerson.value = asPlainObj(d.person);
       needsProfileSetup.value = !!d.needs_profile_setup;
     } else {
       // Guest — no person, no fallback (was leaking founder data).
       currentUser.value = null;
-      currentPerson.value = d.person || null;
+      currentPerson.value = null;
       needsProfileSetup.value = false;
+      if (!d || (r.ok && d.status === "ok" && !asPlainObj(d.user))) {
+        authError.value = "Phản hồi phiên đăng nhập chưa hợp lệ";
+      }
     }
   } catch (err) {
+    if (seq !== authSeq) return;
     authError.value = err?.message || String(err);
     currentUser.value = null;
+    currentPerson.value = null;
+    needsProfileSetup.value = false;
   } finally {
-    isLoadingAuth.value = false;
-    authReady.value = true;
+    if (seq === authSeq) {
+      isLoadingAuth.value = false;
+      authReady.value = true;
+    }
   }
 }
 
 export async function login(email, password) {
+  let seq = ++authSeq;
   isLoadingAuth.value = true;
   authError.value = "";
   try {
@@ -92,28 +124,42 @@ export async function login(email, password) {
       credentials: "include",
       body: JSON.stringify({ email, password }),
     });
-    const d = await r.json();
+    if (seq !== authSeq) return { ok: false, error: "Phiên đăng nhập đã thay đổi" };
+    const d = asPlainObj(await _readJsonSafe(r));
+    if (seq !== authSeq) return { ok: false, error: "Phiên đăng nhập đã thay đổi" };
     if (!r.ok) {
-      authError.value = d?.detail || "Đăng nhập thất bại";
+      authError.value = _readDetail(d, "Đăng nhập thất bại");
+      return { ok: false, error: authError.value };
+    }
+    if (!d || !asPlainObj(d.user) || typeof d.session_token !== "string" || !d.session_token.trim()) {
+      authError.value = "Phản hồi đăng nhập chưa hợp lệ";
       return { ok: false, error: authError.value };
     }
     currentUser.value = d.user;
-    currentPerson.value = d.person;
+    currentPerson.value = asPlainObj(d.person);
     sessionToken.value = d.session_token;
     _clearPendingJobKeys();
     _persist();
     // After login refetch /me to know if onboarding still needed
-    await loadCurrentUser();
+    const mePromise = loadCurrentUser();
+    seq = authSeq;
+    await mePromise;
+    if (seq !== authSeq) return { ok: false, error: "Phiên đăng nhập đã thay đổi" };
     return { ok: true, user: d.user };
   } catch (err) {
+    if (seq !== authSeq) return { ok: false, error: "Phiên đăng nhập đã thay đổi" };
     authError.value = err?.message || String(err);
     return { ok: false, error: authError.value };
   } finally {
-    isLoadingAuth.value = false;
+    if (seq === authSeq) {
+      isLoadingAuth.value = false;
+      if (!authReady.value) authReady.value = true;
+    }
   }
 }
 
 export async function logout() {
+  authSeq += 1;
   try {
     await fetch("/api/auth/logout", {
       method: "POST",
@@ -121,9 +167,13 @@ export async function logout() {
       credentials: "include",
     });
   } catch {}
+  authSeq += 1;
   currentUser.value = null;
   currentPerson.value = null;
   sessionToken.value = null;
+  needsProfileSetup.value = false;
+  isLoadingAuth.value = false;
+  authReady.value = true;
   _clearPendingJobKeys();
   _persist();
 }
@@ -134,7 +184,9 @@ export async function listUsers() {
     credentials: "include",
   });
   if (!r.ok) throw new Error(`listUsers: ${r.status}`);
-  return r.json();
+  const raw = await _readJsonSafe(r);
+  if (!Array.isArray(raw) && !asPlainObj(raw)) throw new Error("listUsers: invalid payload");
+  return raw;
 }
 
 export async function listPersons() {
@@ -143,36 +195,43 @@ export async function listPersons() {
     credentials: "include",
   });
   if (!r.ok) throw new Error(`listPersons: ${r.status}`);
-  return r.json();
+  const raw = await _readJsonSafe(r);
+  if (!Array.isArray(raw) && !asPlainObj(raw)) throw new Error("listPersons: invalid payload");
+  return raw;
 }
 
 export async function switchPerson(personId) {
+  const seq = authSeq;
   const r = await fetch("/api/auth/switch-person", {
     method: "POST",
     headers: _authHeaders(),
     credentials: "include",
     body: JSON.stringify({ person_id: personId }),
   });
+  const d = asPlainObj(await _readJsonSafe(r));
   if (!r.ok) {
-    const d = await r.json().catch(() => ({}));
-    throw new Error(d.detail || `switchPerson: ${r.status}`);
+    throw new Error(_readDetail(d, `switchPerson: ${r.status}`));
   }
-  const d = await r.json();
-  currentPerson.value = d.person;
+  if (!d || !asPlainObj(d.person)) {
+    throw new Error("Phản hồi đổi hồ sơ chưa hợp lệ");
+  }
+  if (seq === authSeq) currentPerson.value = d.person;
   return d;
 }
 
 export async function changePassword(currentPassword, newPassword) {
+  const seq = authSeq;
   const r = await fetch("/api/auth/change-password", {
     method: "POST",
     headers: _authHeaders(),
     credentials: "include",
     body: JSON.stringify({ current_password: currentPassword, new_password: newPassword }),
   });
-  const d = await r.json();
-  if (!r.ok) throw new Error(d.detail || "Đổi mật khẩu thất bại");
-  // Refresh me
-  await loadCurrentUser();
+  const d = asPlainObj(await _readJsonSafe(r));
+  if (!r.ok) throw new Error(_readDetail(d, "Đổi mật khẩu thất bại"));
+  if (!d) throw new Error("Phản hồi đổi mật khẩu chưa hợp lệ");
+  // Refresh me only if no newer auth transition superseded this session
+  if (seq === authSeq) await loadCurrentUser();
   return d;
 }
 
@@ -184,8 +243,9 @@ export async function registerUser(payload) {
     credentials: "include",
     body: JSON.stringify(payload),
   });
-  const d = await r.json();
-  if (!r.ok) throw new Error(d.detail || "Tạo user thất bại");
+  const d = asPlainObj(await _readJsonSafe(r));
+  if (!r.ok) throw new Error(_readDetail(d, "Tạo user thất bại"));
+  if (!d) throw new Error("Phản hồi tạo user chưa hợp lệ");
   return d;
 }
 
@@ -193,21 +253,26 @@ export const needsProfileSetup = ref(false);
 
 export async function setupProfile(payload) {
   /* payload: { name?, gender, birth_datetime_local, timezone?, birth_place? } */
+  const seq = authSeq;
   const r = await fetch("/api/auth/setup-profile", {
     method: "POST",
     headers: _authHeaders(),
     credentials: "include",
     body: JSON.stringify(payload),
   });
-  const d = await r.json();
-  if (!r.ok) throw new Error(d.detail || "Setup profile thất bại");
-  currentPerson.value = d.person;
-  needsProfileSetup.value = false;
+  const d = asPlainObj(await _readJsonSafe(r));
+  if (!r.ok) throw new Error(_readDetail(d, "Setup profile thất bại"));
+  if (!d || !asPlainObj(d.person)) throw new Error("Phản hồi thiết lập hồ sơ chưa hợp lệ");
+  if (seq === authSeq) {
+    currentPerson.value = d.person;
+    needsProfileSetup.value = false;
+  }
   return d;
 }
 
 export async function signup(email, displayName, password) {
   /* Public self-signup — no email verification, auto-login on success. */
+  const seq = ++authSeq;
   isLoadingAuth.value = true;
   authError.value = "";
   try {
@@ -221,24 +286,35 @@ export async function signup(email, displayName, password) {
         password,
       }),
     });
-    const d = await r.json();
+    if (seq !== authSeq) return { ok: false, error: "Phiên đăng ký đã thay đổi" };
+    const d = asPlainObj(await _readJsonSafe(r));
+    if (seq !== authSeq) return { ok: false, error: "Phiên đăng ký đã thay đổi" };
     if (!r.ok) {
-      authError.value = d?.detail || "Đăng ký thất bại";
+      authError.value = _readDetail(d, "Đăng ký thất bại");
+      return { ok: false, error: authError.value };
+    }
+    if (!d || !asPlainObj(d.user) || typeof d.session_token !== "string" || !d.session_token.trim()) {
+      authError.value = "Phản hồi đăng ký chưa hợp lệ";
       return { ok: false, error: authError.value };
     }
     currentUser.value = d.user;
-    currentPerson.value = d.person;
+    currentPerson.value = asPlainObj(d.person);
     sessionToken.value = d.session_token;
     _clearPendingJobKeys();
     _persist();
     // User mới signup → chắc chắn chưa có profile → bật flag
     needsProfileSetup.value = true;
+    authReady.value = true;
     return { ok: true, user: d.user };
   } catch (err) {
+    if (seq !== authSeq) return { ok: false, error: "Phiên đăng ký đã thay đổi" };
     authError.value = err?.message || String(err);
     return { ok: false, error: authError.value };
   } finally {
-    isLoadingAuth.value = false;
+    if (seq === authSeq) {
+      isLoadingAuth.value = false;
+      if (!authReady.value) authReady.value = true;
+    }
   }
 }
 
@@ -252,9 +328,10 @@ export async function forgotPassword(email) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ email: email.trim().toLowerCase() }),
     });
-    const d = await r.json();
-    if (!r.ok) return { ok: false, error: d?.detail || "Gửi yêu cầu thất bại" };
-    return { ok: true, message: d.message };
+    const d = asPlainObj(await _readJsonSafe(r));
+    if (!r.ok) return { ok: false, error: _readDetail(d, "Gửi yêu cầu thất bại") };
+    if (!d) return { ok: false, error: "Phản hồi chưa hợp lệ" };
+    return { ok: true, message: typeof d.message === "string" ? d.message : "" };
   } catch (err) {
     return { ok: false, error: err?.message || String(err) };
   }
@@ -268,9 +345,10 @@ export async function resetPassword(token, newPassword) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ token, new_password: newPassword }),
     });
-    const d = await r.json();
-    if (!r.ok) return { ok: false, error: d?.detail || "Đặt lại mật khẩu thất bại" };
-    return { ok: true, message: d.message };
+    const d = asPlainObj(await _readJsonSafe(r));
+    if (!r.ok) return { ok: false, error: _readDetail(d, "Đặt lại mật khẩu thất bại") };
+    if (!d) return { ok: false, error: "Phản hồi chưa hợp lệ" };
+    return { ok: true, message: typeof d.message === "string" ? d.message : "" };
   } catch (err) {
     return { ok: false, error: err?.message || String(err) };
   }
