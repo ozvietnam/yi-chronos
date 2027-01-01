@@ -22,7 +22,7 @@ from .tu_tru import extract_tu_tru
 
 
 METHOD_ID = "bat_tu_tu_tru_v1"
-SOURCE_REF = "子平真詮 + 滴天髓 + 三命通會 (canonical Tử Bình tradition)"
+SOURCE_REF = "Tử Bình Chân Thuyên · Trích Thiên Tủy · Tam Mệnh Thông Hội (truyền thống Tử Bình cổ điển)"
 
 
 from .di_biet_sach import LOI_BAC_NAP_AM, LOI_BAC_THAN_SAT, di_biet_cua_la, dong_dang  # noqa: E402
