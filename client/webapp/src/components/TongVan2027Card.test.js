@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { createApp, nextTick } from "vue";
+import { createApp, nextTick, ref } from "vue";
+import { nhoMui } from "../lib/dongHo.js";
 import TongVan2027Card from "./TongVan2027Card.vue";
 
 describe("TongVan2027Card", () => {
@@ -10,23 +11,26 @@ describe("TongVan2027Card", () => {
       await nextTick();
     }
   };
+  const okResp = (summary = "Tổng vận năm Đinh Mùi 2027 cân đối.") => ({
+    ok: true,
+    status: 200,
+    json: async () => ({
+      status: "ok",
+      target_year: 2027,
+      bat_tu: { year_can_chi: "Đinh Mùi", verdict_label_vi: "nhịp năm trung hòa" },
+      ha_lac: { age_2027: 38, tien_thien_quai: "Quải", hau_thien_quai: "Kiền", active_stage: { quai_name_vi: "Quải", line_position: 3 } },
+      mai_hoa_tet: { chanh_quai: "Dự", bien_quai: "Tấn", moving_line: 2, the_dung_summary_vi: "Thể khắc Dụng" },
+      synthesis: { plain_summary_vi: summary, framing_note_vi: "Khung tham chiếu ba môn." },
+    }),
+  });
 
   beforeEach(() => {
+    localStorage.clear();
+    sessionStorage.clear();
     document.body.innerHTML = "";
     host = document.createElement("div");
     document.body.appendChild(host);
-    fetchMock = vi.fn(async () => ({
-      ok: true,
-      status: 200,
-      json: async () => ({
-        status: "ok",
-        target_year: 2027,
-        bat_tu: { year_can_chi: "Đinh Mùi", verdict_label_vi: "nhịp năm trung hòa" },
-        ha_lac: { age_2027: 38, tien_thien_quai: "Quải", hau_thien_quai: "Kiền", active_stage: { quai_name_vi: "Quải", line_position: 3 } },
-        mai_hoa_tet: { chanh_quai: "Dự", bien_quai: "Tấn", moving_line: 2, the_dung_summary_vi: "Thể khắc Dụng" },
-        synthesis: { plain_summary_vi: "Tổng vận năm Đinh Mùi 2027 cân đối.", framing_note_vi: "Khung tham chiếu ba môn." },
-      }),
-    }));
+    fetchMock = vi.fn(async () => okResp());
     vi.stubGlobal("fetch", fetchMock);
   });
 
@@ -53,10 +57,16 @@ describe("TongVan2027Card", () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
-  it("mở ngăn với đủ ngày sinh thì gọi API và hiển thị 3 môn", async () => {
+  it("mở ngăn với đủ ngày sinh thì gọi API và hiển thị 3 môn, double-toggle chỉ gọi 1 lần", async () => {
     app = createApp(TongVan2027Card, { birthDatetimeLocal: "1990-05-17T08:30", gender: "nữ" });
     app.mount(host);
     const det = host.querySelector('[data-test="tong-van-2027"]');
+    det.open = true;
+    det.dispatchEvent(new Event("toggle"));
+    det.dispatchEvent(new Event("toggle"));
+    await cho();
+    det.open = false;
+    det.dispatchEvent(new Event("toggle"));
     det.open = true;
     det.dispatchEvent(new Event("toggle"));
     await cho();
@@ -78,14 +88,66 @@ describe("TongVan2027Card", () => {
     expect(JSON.parse(fetchMock.mock.calls[0][1].body).gender).toBe("nữ");
   });
 
-  it("lỗi API hiện thông báo dễ hiểu và nút Thử lại", async () => {
-    fetchMock.mockResolvedValue({ ok: false, status: 500, json: async () => ({ detail: "boom" }) });
+  it("lỗi API hiện thông báo dễ hiểu không lộ mã/chi tiết kỹ thuật và bấm Thử lại phục hồi", async () => {
+    let shouldFail = true;
+    fetchMock.mockImplementation(async () =>
+      shouldFail ? { ok: false, status: 500, json: async () => ({ detail: "boom" }) } : okResp("Phục hồi thành công.")
+    );
     app = createApp(TongVan2027Card, { birthDatetimeLocal: "1990-05-17T08:30", gender: "nam" });
     app.mount(host);
     const det = host.querySelector('[data-test="tong-van-2027"]');
     det.open = true;
     det.dispatchEvent(new Event("toggle"));
     await cho();
-    expect(host.querySelector('[role="alert"]').textContent).toContain("Thử lại");
+    const alertText = host.querySelector('[role="alert"]').textContent;
+    expect(alertText).toContain("Thử lại");
+    expect(alertText).not.toMatch(/500|boom/);
+    shouldFail = false;
+    host.querySelector(".tv27-retry").click();
+    await cho();
+    expect(host.querySelector('[data-test="tv27-summary"]').textContent).toContain("Phục hồi thành công.");
+  });
+
+  it("ADR-0040: đổi đồng hồ nơi sinh (nhoMui -> Etc/GMT-8) vô hiệu cache và gọi lại API", async () => {
+    nhoMui("1970-06-15T07:00", "Etc/GMT-7");
+    const sinh = ref("1970-06-15T07:00");
+    app = createApp({
+      components: { TongVan2027Card },
+      setup: () => ({ sinh }),
+      template: '<TongVan2027Card :birth-datetime-local="sinh" gender="nam" />',
+    });
+    app.mount(host);
+    const det = host.querySelector('[data-test="tong-van-2027"]');
+    det.open = true;
+    det.dispatchEvent(new Event("toggle"));
+    await cho();
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body).timezone).toBe("Etc/GMT-7");
+    nhoMui("1970-06-15T07:00", "Etc/GMT-8");
+    await cho();
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(JSON.parse(fetchMock.mock.calls[1][1].body).timezone).toBe("Etc/GMT-8");
+  });
+
+  it("đổi hồ sơ khi đang tải thì bỏ phản hồi cũ (guard luot)", async () => {
+    let resolveCu;
+    fetchMock
+      .mockImplementationOnce(() => new Promise((r) => { resolveCu = r; }))
+      .mockResolvedValueOnce(okResp("Bản mới nhất."));
+    const sinh = ref("1990-05-17T08:30");
+    app = createApp({
+      components: { TongVan2027Card },
+      setup: () => ({ sinh }),
+      template: '<TongVan2027Card :birth-datetime-local="sinh" gender="nam" />',
+    });
+    app.mount(host);
+    const det = host.querySelector('[data-test="tong-van-2027"]');
+    det.open = true;
+    det.dispatchEvent(new Event("toggle"));
+    await nextTick();
+    sinh.value = "1992-08-20T09:00";
+    await cho();
+    resolveCu(okResp("Bản cũ bị bỏ."));
+    await cho();
+    expect(host.querySelector('[data-test="tv27-summary"]').textContent).toBe("Bản mới nhất.");
   });
 });

@@ -12,10 +12,9 @@ const props = defineProps({
   gender: { type: String, default: "nam" },
 });
 
-const API_BASE = (import.meta.env.VITE_API_BASE || "").replace(/\/$/, "");
+const API_BASE = (import.meta.env.VITE_API_BASE || "").trim().replace(/\/+$/, "");
 const dangMo = ref(false);
 const dangTai = ref(false);
-const daTai = ref(false);
 const loi = ref("");
 const duLieu = ref(null);
 let daTaiCho = "";
@@ -32,6 +31,7 @@ const gioiTinh = computed(() => {
   const norm = String(props.gender || "").normalize("NFC").trim().toLowerCase();
   return ["nữ", "nu", "female", "f"].includes(norm) ? "nữ" : "nam";
 });
+const muiGio = computed(() => (birthIso.value ? muiCua(birthIso.value) : "Asia/Ho_Chi_Minh"));
 
 const tomTat = computed(() => duLieu.value?.synthesis || null);
 const batTu = computed(() => duLieu.value?.bat_tu || null);
@@ -40,7 +40,7 @@ const maiHoa = computed(() => duLieu.value?.mai_hoa_tet || null);
 
 async function tai() {
   if (!birthIso.value) return;
-  const key = `${birthIso.value}|${gioiTinh.value}`;
+  const key = `${birthIso.value}|${gioiTinh.value}|${muiGio.value}`;
   if ((daTaiCho === key && tomTat.value) || dangTaiCho === key) return;
   const cuaLuot = ++luot;
   dangTaiCho = key;
@@ -53,7 +53,7 @@ async function tai() {
       body: JSON.stringify({
         birth_datetime_local: birthIso.value,
         gender: gioiTinh.value,
-        timezone: muiCua(birthIso.value),
+        timezone: muiGio.value,
       }),
     });
     const d = await r.json().catch(() => ({}));
@@ -64,7 +64,6 @@ async function tai() {
     }
     duLieu.value = d;
     daTaiCho = key;
-    daTai.value = true;
   } catch {
     if (cuaLuot === luot) loi.value = loiDeHieu(0);
   } finally {
@@ -80,13 +79,12 @@ function onToggle(ev) {
   if (dangMo.value) tai();
 }
 
-watch([birthIso, gioiTinh], ([moiSinh, moiGioi], [cuSinh, cuGioi]) => {
-  if (moiSinh !== cuSinh || moiGioi !== cuGioi) {
+watch([birthIso, gioiTinh, muiGio], ([moiSinh, moiGioi, moiMui], [cuSinh, cuGioi, cuMui]) => {
+  if (moiSinh !== cuSinh || moiGioi !== cuGioi || moiMui !== cuMui) {
     luot += 1;
     duLieu.value = null;
     daTaiCho = "";
     dangTaiCho = "";
-    daTai.value = false;
     dangTai.value = false;
     loi.value = "";
     if (dangMo.value && moiSinh) tai();
@@ -130,16 +128,12 @@ watch([birthIso, gioiTinh], ([moiSinh, moiGioi], [cuSinh, cuGioi]) => {
           </article>
           <article v-if="maiHoa" class="tv27-card">
             <h4>Mai Hoa khai xuân</h4>
-            <p class="tv27-val">{{ maiHoa.chanh_quai }} → {{ maiHoa.bien_quai }}</p>
+            <p class="tv27-val">{{ maiHoa.chanh_quai || "—" }}{{ maiHoa.bien_quai ? ` → ${maiHoa.bien_quai}` : "" }}</p>
             <p class="tv27-desc">{{ maiHoa.the_dung_summary_vi || `Hào động ${maiHoa.moving_line}` }}</p>
           </article>
         </div>
         <p class="tv27-note">{{ tomTat.framing_note_vi }}</p>
       </template>
-      <p v-else-if="daTai" class="tv27-hint" data-test="tv27-no-data">
-        Chưa có dữ liệu Tổng Vận 2027.
-        <button type="button" class="tv27-retry" @click="daTaiCho = ''; tai()">Thử lại</button>
-      </p>
     </div>
   </details>
 </template>
