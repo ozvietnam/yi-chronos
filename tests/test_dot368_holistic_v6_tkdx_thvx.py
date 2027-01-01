@@ -18,7 +18,8 @@ def test_detects_thien_khac_dia_xung_with_harmony_buffer_note() -> None:
     assert tkdx[0]["label"] == "Giáp Tý–Canh Ngọ"
     assert tkdx[0]["adjacent"] is True
     assert any("Thiên Khắc Địa Xung:" in n for n in res["classical_terms_tier3"])
-    assert any("làm đệm" in s for s in res["signals_vi"])
+    assert any("trong lá làm đệm" in s for s in res["signals_vi"])
+    assert not any("kề bên làm đệm" in s for s in res["signals_vi"])
 
     ver = verify_holistic_bat_tu(pillars, include_imagery=False)
     assert ver["verifier_revision"] == 6
