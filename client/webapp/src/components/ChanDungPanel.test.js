@@ -130,4 +130,37 @@ describe("ChanDungPanel — dọn history, kiểm ok !== true, HTTP 200 non-JSON
     await flush();
     expect(host.textContent).toContain("LICH_SU_HOP_LE");
   });
+
+  it("hiện Cặp Hình Tượng Kép (0054) cho Bát Tự cốt cách & Đường đời Thần Số và ẩn an toàn khi dữ liệu lạ", async () => {
+    let payload = {
+      ...cdPayload("Quý Thuỷ (Mưa sương)"),
+      than_so: { life_path: { value: 7, archetype: "Người tìm hiểu" } },
+    };
+    vi.stubGlobal("fetch", vi.fn(async (url) => {
+      const u = String(url);
+      if (u.includes("/api/chan-dung")) return new Response(JSON.stringify(payload), { status: 200 });
+      return new Response(JSON.stringify({ castings: [] }), { status: 200 });
+    }));
+    app = createApp({ render: () => h(ChanDungPanel) });
+    app.mount(host);
+    await flush();
+
+    const btCard = host.querySelector('[data-test="chan-dung-battu-dual"]');
+    const tsCard = host.querySelector('[data-test="chan-dung-thanso-dual"]');
+    expect(btCard?.textContent).toContain("Nhật chủ · Hành Thủy");
+    expect(btCard?.textContent).toContain("Thiên nhiên:");
+    expect(btCard?.textContent).toContain("Đời sống 2027:");
+    expect(btCard?.textContent).toContain("Cách giữ nhịp:");
+    expect(tsCard?.textContent).toContain("Đường đời 7 · Người soi gốc");
+
+    payload = {
+      ...cdPayload("__proto__"),
+      than_so: { life_path: { value: "__proto__", archetype: "" } },
+    };
+    apiActivePersonKey.value = "cd-b";
+    await flush();
+    expect(host.querySelector('[data-test="chan-dung-battu-dual"]')).toBeNull();
+    expect(host.querySelector('[data-test="chan-dung-thanso-dual"]')).toBeNull();
+    expect(host.textContent).not.toContain("[object Object]");
+  });
 });

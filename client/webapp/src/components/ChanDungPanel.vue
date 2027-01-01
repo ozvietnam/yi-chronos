@@ -9,6 +9,8 @@ import { ref, computed, watch, onMounted } from "vue";
 import { lazyPanel } from "../lib/lazyPanel.js";
 import { activePerson, personLabel } from "../stores/userDataStore.js";
 import { sessionToken } from "../stores/authStore.js";
+import { layHinhTuongHanh } from "../lib/nguHanhHinhTuong.js";
+import { layHinhTuongThanSo } from "../lib/thanSoHinhTuong.js";
 import ActivePersonBar from "./ActivePersonBar.vue";
 const BanHoiTuMotTrangCard = lazyPanel(() => import("./BanHoiTuMotTrangCard.vue"));
 
@@ -25,6 +27,19 @@ const personName = computed(() => (activePerson.value ? personLabel(activePerson
 const hasBirth = computed(() => !!activePerson.value?.birth_datetime_local);
 
 const HANH_COLOR = { "Mộc": "var(--hanh-moc)", "Hoả": "var(--hanh-hoa)", "Thổ": "var(--hanh-tho)", "Kim": "var(--hanh-kim)", "Thuỷ": "var(--hanh-thuy)" };
+const ELEMENT_TOKEN_RE = /(?:^|[\s·(,–—-])(kim|mộc|thủy|thuỷ|hỏa|hoả|thổ)(?:$|[\s·),.–—-])/i;
+const cotCachDualCard = computed(() => {
+  const nc = cd.value?.cot_cach?.nhat_chu;
+  if (typeof nc !== "string") return null;
+  const m = ELEMENT_TOKEN_RE.exec(nc.normalize("NFC"));
+  return m ? layHinhTuongHanh(m[1]) : null;
+});
+const thanSoDualCard = computed(() => {
+  const val = cd.value?.than_so?.life_path?.value;
+  if (val == null || val === "" || typeof val === "boolean") return null;
+  const card = layHinhTuongThanSo(val);
+  return card ? { value: val, card } : null;
+});
 const METHOD_LABEL = {
   hermes_council: "Hội Đồng", hermes_quick: "Hỏi nhanh", mai_hoa: "Mai Hoa",
   bat_tu: "Bát Tự", tu_vi: "Tử Vi", luc_hao: "Lục Hào", ha_lac: "Hà Lạc",
@@ -173,6 +188,14 @@ onMounted(load);
           <span v-if="cd.cot_cach.hinh_anh" class="cd-nc-img">{{ cd.cot_cach.hinh_anh }}</span>
         </div>
         <p v-if="cd.cot_cach.tinh_cach" class="cd-tinhcach">{{ cd.cot_cach.tinh_cach }}</p>
+        <div v-if="cotCachDualCard" class="cd-dual-card" data-test="chan-dung-battu-dual">
+          <p class="cd-dual-kicker">Nhật chủ · Hành {{ cotCachDualCard.ten }} ({{ cotCachDualCard.tang }})</p>
+          <div class="cd-dual-grid">
+            <p><strong>Thiên nhiên:</strong> {{ cotCachDualCard.thien_nhien }}</p>
+            <p><strong>Đời sống 2027:</strong> {{ cotCachDualCard.doi_song_2027 }}</p>
+          </div>
+          <p class="cd-dual-lai"><strong>Cách giữ nhịp:</strong> {{ cotCachDualCard.cam_lai }}</p>
+        </div>
         <div v-if="cd.cot_cach.ngu_hanh" class="cd-nguhanh">
           <span v-for="(n, h) in cd.cot_cach.ngu_hanh" :key="h" class="cd-hanh"
             :style="{ '--c': HANH_COLOR[h] || 'var(--read-text-dim)' }">{{ h }} <b>{{ n }}</b></span>
@@ -230,6 +253,14 @@ onMounted(load);
           </div>
         </div>
         <p v-if="cd.than_so.life_path && cd.than_so.life_path.dong_dang" class="cd-ts-dd">{{ cd.than_so.life_path.dong_dang }}</p>
+        <div v-if="thanSoDualCard" class="cd-dual-card" data-test="chan-dung-thanso-dual">
+          <p class="cd-dual-kicker">Đường đời {{ thanSoDualCard.value }} · {{ thanSoDualCard.card.nhan }}</p>
+          <div class="cd-dual-grid">
+            <p><strong>Thiên nhiên:</strong> {{ thanSoDualCard.card.thien_nhien }}</p>
+            <p><strong>Đời sống 2027:</strong> {{ thanSoDualCard.card.doi_song_2027 }}</p>
+          </div>
+          <p class="cd-dual-lai"><strong>Cách giữ nhịp:</strong> {{ thanSoDualCard.card.cam_lai }}</p>
+        </div>
         <button class="cd-detail" @click="emit('open-page', 'pytago')">Xem chi tiết ở trang Thần Số →</button>
       </section>
 
@@ -329,6 +360,11 @@ onMounted(load);
 .cd-nc-label { font-size: 1.4rem; font-weight: 800; color: var(--read-heading); }
 .cd-nc-img { color: var(--read-text-dim); }
 .cd-tinhcach { line-height: 1.7; margin: .5rem 0; color: var(--read-text-soft); }
+.cd-dual-card { margin: .65rem 0; padding: .65rem .8rem; border: 1px solid var(--read-border); border-radius: 8px; background: var(--read-bg-soft); }
+.cd-dual-card .cd-dual-kicker { margin: 0 0 .35rem; font-size: .78rem; font-weight: 700; color: var(--read-heading); }
+.cd-dual-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: .45rem .85rem; }
+.cd-dual-card p { margin: 0; font-size: .86rem; line-height: 1.5; color: var(--read-text); }
+.cd-dual-card .cd-dual-lai { margin-top: .4rem; padding-top: .4rem; border-top: 1px dashed var(--read-rule); font-size: .82rem; color: var(--read-text-soft); }
 .cd-nguhanh { display: flex; gap: .4rem; flex-wrap: wrap; margin: .5rem 0; }
 .cd-hanh { padding: .2rem .6rem; border-radius: 6px; font-size: .85rem;
   border: 1px solid var(--c); color: var(--c); background: var(--read-bg-soft); }
