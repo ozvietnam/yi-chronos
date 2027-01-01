@@ -35,13 +35,13 @@ def test_tong_van_2027_endpoint_valid_and_zero_pii() -> None:
     assert r2.status_code == 200
     assert r2.json()["status"] == "ok"
 
-    # Bảo toàn múi giờ lịch sử Etc/GMT-8 (ADR-0040)
+    # Bảo toàn múi giờ lịch sử Etc/GMT-8 (ADR-0040, khớp hợp đồng test_lui_gio_moi_cong)
     r3 = _client.post(
         "/api/cross-paradigm/tong-van-2027",
         json={"birth_datetime_local": "1970-06-15T07:00:00", "gender": "nam", "timezone": "Etc/GMT-8"},
     )
     assert r3.status_code == 200
-    assert r3.json()["timezone"] == "Asia/Ho_Chi_Minh"
+    assert r3.json()["timezone"] == "Etc/GMT-8"
 
     # Hỗ trợ hậu tố chữ thường z qua doi_gio.norm_iso_z
     rz = _client.post(

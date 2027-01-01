@@ -305,6 +305,7 @@ def post_tong_van_2027(
         )
     except (ValueError, OverflowError) as exc:
         raise HTTPException(code_422, str(exc)) from exc
+    out["timezone"] = tz_name
     out["status"] = "ok"
     out["latency_ms"] = round((time.perf_counter() - t0) * 1000.0, 2)
     return out
