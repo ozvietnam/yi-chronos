@@ -57,7 +57,7 @@ async def _run(job_id: str) -> int:
             )
         except Exception as e:
             job.progress_log.append(
-                f"{time.strftime('%H:%M:%S')} Catalog sync failed: {e}"
+                f"{time.strftime('%H:%M:%S')} Catalog sync failed: {type(e).__name__}"
             )
 
     job.status = "done"
