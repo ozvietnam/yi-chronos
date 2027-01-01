@@ -183,9 +183,17 @@ def _ecliptic_longitude(eph, body_key: str, t):
     return lon.degrees % 360.0, lat.degrees
 
 
+def _to_utc(dt: datetime) -> datetime:
+    """Chuẩn hóa datetime sang UTC để phép +/-12h không lệch do DST."""
+    if dt.tzinfo is None:
+        return dt.replace(tzinfo=timezone.utc)
+    return dt.astimezone(timezone.utc)
+
+
 def _body_speed(eph, ts, body_key: str, dt_utc: datetime) -> float:
     """Approximate ecliptic longitude speed in deg/day using +/-12h sample."""
     from datetime import timedelta
+    dt_utc = _to_utc(dt_utc)
     t_minus = ts.from_datetime(dt_utc - timedelta(hours=12))
     t_plus = ts.from_datetime(dt_utc + timedelta(hours=12))
     lon_minus, _ = _ecliptic_longitude(eph, body_key, t_minus)
@@ -329,8 +337,8 @@ def calculate_sky_chart(
 
     if dt_utc is None:
         dt_utc = datetime.now(tz=timezone.utc)
-    if dt_utc.tzinfo is None:
-        dt_utc = dt_utc.replace(tzinfo=timezone.utc)
+    else:
+        dt_utc = _to_utc(dt_utc)
 
     eph, ts = _load_ephemeris()
     # Tính vị trí Trái Đất đúng 1 lần cho cả 3 mốc (dt, dt-12h, dt+12h) thay vì lặp 30 lần.
