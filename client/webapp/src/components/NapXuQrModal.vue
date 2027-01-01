@@ -25,6 +25,12 @@ const copied = ref(false);
 const paidOk = ref(false);
 const paidBalance = ref(null);
 let pollTimer = null;
+let doneTimer = null;
+let configSeq = 0;
+let pollSeq = 0;
+let alive = true;
+
+const asPlainObj = (v) => (v && typeof v === "object" && !Array.isArray(v) ? v : null);
 
 function authHeaders(json = false) {
   const h = json ? { "Content-Type": "application/json" } : {};
@@ -41,22 +47,46 @@ const goiDeXuat = computed(() => {
 });
 
 function stopPoll() {
+  pollSeq += 1;
   if (pollTimer) { clearTimeout(pollTimer); pollTimer = null; }
 }
 
+function stopDoneTimer() {
+  if (doneTimer) { clearTimeout(doneTimer); doneTimer = null; }
+}
+
+function chonGoiKhac() {
+  if (busy.value) return;
+  stopPoll();
+  stopDoneTimer();
+  errorMsg.value = "";
+  order.value = null;
+}
+
 async function loadConfig() {
+  const seq = ++configSeq;
   loading.value = true;
   errorMsg.value = "";
   try {
     const r = await fetch("/api/topup/config", { headers: authHeaders(), credentials: "include" });
-    const d = await r.json();
-    config.value = d;
+    let raw = null;
+    try { raw = await r.json(); } catch { raw = null; }
+    if (!alive || seq !== configSeq) return;
+    const d = asPlainObj(raw);
+    if (!r.ok || !d) {
+      config.value = null;
+      errorMsg.value = (typeof d?.detail === "string" && d.detail) || "Chưa tải được bảng gói nạp. Xin thử lại.";
+      return;
+    }
+    config.value = { ...d, packages: Array.isArray(d.packages) ? d.packages : [] };
     selectedXu.value = goiDeXuat.value;
     ghiBuoc("mo_nap_qr");
   } catch {
+    if (!alive || seq !== configSeq) return;
+    config.value = null;
     errorMsg.value = "Chưa tải được bảng gói nạp. Xin thử lại.";
   } finally {
-    loading.value = false;
+    if (alive && seq === configSeq) loading.value = false;
   }
 }
 
@@ -66,6 +96,7 @@ async function taoDon() {
   errorMsg.value = "";
   paidOk.value = false;
   stopPoll();
+  stopDoneTimer();
   try {
     const r = await fetch("/api/topup/orders", {
       method: "POST",
@@ -73,65 +104,92 @@ async function taoDon() {
       credentials: "include",
       body: JSON.stringify({ xu_amount: selectedXu.value }),
     });
-    const d = await r.json().catch(() => ({}));
-    if (!r.ok) {
-      errorMsg.value = d.detail || "Chưa tạo được mã QR nạp xu. Xin thử lại.";
+    let raw = null;
+    try { raw = await r.json(); } catch { raw = null; }
+    if (!alive) return;
+    const d = asPlainObj(raw);
+    if (!r.ok || !d || typeof d.order_code !== "string" || !d.order_code.trim()) {
+      errorMsg.value = (typeof d?.detail === "string" && d.detail) || "Chưa tạo được mã QR nạp xu. Xin thử lại.";
       return;
     }
     order.value = d;
     if (!d.is_demo) pollOrder(d.order_code);
   } catch {
-    errorMsg.value = "Mạng bị gián đoạn. Xin thử lại.";
+    if (alive) errorMsg.value = "Mạng bị gián đoạn. Xin thử lại.";
   } finally {
-    busy.value = false;
+    if (alive) busy.value = false;
   }
 }
 
 async function xacNhanDemo() {
   if (!order.value || busy.value) return;
+  const activeOrder = order.value;
   busy.value = true;
   errorMsg.value = "";
   try {
-    const r = await fetch(`/api/topup/orders/${encodeURIComponent(order.value.order_code)}/demo-confirm`, {
+    const r = await fetch(`/api/topup/orders/${encodeURIComponent(activeOrder.order_code)}/demo-confirm`, {
       method: "POST",
       headers: authHeaders(true),
       credentials: "include",
       body: "{}",
     });
-    const d = await r.json().catch(() => ({}));
-    if (!r.ok) {
-      errorMsg.value = d.detail || "Chưa xác nhận được đơn dùng thử.";
+    let raw = null;
+    try { raw = await r.json(); } catch { raw = null; }
+    if (!alive || order.value?.order_code !== activeOrder.order_code) return;
+    const d = asPlainObj(raw);
+    if (!r.ok || !d || (!d.ok && d.status !== "paid")) {
+      errorMsg.value = (typeof d?.detail === "string" && d.detail) || "Chưa xác nhận được đơn dùng thử.";
       return;
     }
     paidOk.value = true;
     paidBalance.value = d.balance ?? null;
     baoViDoi();
     ghiBuoc("nap_thanh_cong");
-    setTimeout(() => emit("done", { xu_amount: order.value.xu_amount, balance: d.balance }), 650);
+    stopDoneTimer();
+    doneTimer = setTimeout(() => {
+      if (alive && order.value?.order_code === activeOrder.order_code) {
+        emit("done", { xu_amount: activeOrder.xu_amount, balance: d.balance });
+      }
+    }, 650);
   } catch {
-    errorMsg.value = "Chưa kết nối được máy chủ. Xin thử lại.";
+    if (alive && order.value?.order_code === activeOrder.order_code) {
+      errorMsg.value = "Chưa kết nối được máy chủ. Xin thử lại.";
+    }
   } finally {
-    busy.value = false;
+    if (alive) busy.value = false;
   }
 }
 
 async function pollOrder(code) {
   stopPoll();
+  if (!alive || !code) return;
+  const seq = pollSeq;
   try {
     const r = await fetch(`/api/topup/orders/${encodeURIComponent(code)}`, {
       headers: authHeaders(),
       credentials: "include",
     });
-    const d = await r.json().catch(() => ({}));
-    if (d.status === "paid") {
+    let raw = null;
+    try { raw = await r.json(); } catch { raw = null; }
+    if (!alive || seq !== pollSeq || order.value?.order_code !== code) return;
+    if (r.status === 401 || r.status === 403 || r.status === 404) {
+      errorMsg.value = "Không còn theo dõi được đơn nạp này. Xin tạo mã mới.";
+      return;
+    }
+    const d = asPlainObj(raw);
+    if (r.ok && d?.status === "paid") {
       paidOk.value = true;
       paidBalance.value = d.balance ?? null;
       baoViDoi();
       ghiBuoc("nap_thanh_cong");
-      setTimeout(() => emit("done", { xu_amount: d.xu_amount, balance: d.balance }), 650);
+      stopDoneTimer();
+      doneTimer = setTimeout(() => {
+        if (alive) emit("done", { xu_amount: d.xu_amount, balance: d.balance });
+      }, 650);
       return;
     }
   } catch { /* thử lại sau */ }
+  if (!alive || seq !== pollSeq || order.value?.order_code !== code) return;
   pollTimer = setTimeout(() => pollOrder(code), 3000);
 }
 
@@ -144,7 +202,11 @@ async function copyNoiDung() {
 }
 
 onMounted(loadConfig);
-onBeforeUnmount(stopPoll);
+onBeforeUnmount(() => {
+  alive = false;
+  stopPoll();
+  stopDoneTimer();
+});
 </script>
 
 <template>
@@ -161,6 +223,10 @@ onBeforeUnmount(stopPoll);
       </header>
 
       <div v-if="loading" class="nqr-state">Đang chuẩn bị gói nạp…</div>
+      <div v-else-if="!config && errorMsg" class="nqr-state">
+        <p class="nqr-err" role="alert">{{ errorMsg }}</p>
+        <button type="button" class="nqr-btn-ghost" @click="loadConfig">Thử lại</button>
+      </div>
       <div v-else-if="config && !config.enabled" class="nqr-state">
         Cổng nạp xu hiện đang tạm đóng. Bạn quay lại sau nhé.
       </div>
@@ -204,7 +270,7 @@ onBeforeUnmount(stopPoll);
 
         <p v-if="errorMsg" class="nqr-err" role="alert">{{ errorMsg }}</p>
 
-        <button type="button" class="nqr-btn-primary" :disabled="busy" @click="taoDon">
+        <button type="button" class="nqr-btn-primary" :disabled="busy || !(config?.packages || []).length" @click="taoDon">
           {{ busy ? "Đang tạo mã…" : `Tạo mã QR (${formatVnd((config?.packages || []).find((p) => p.xu === selectedXu)?.vnd || selectedXu * 1000)})` }}
         </button>
       </template>
@@ -242,7 +308,7 @@ onBeforeUnmount(stopPoll);
           <p v-else class="nqr-wait" role="status">
             Đang chờ ngân hàng xác nhận tự động (thường 5–15 giây sau khi quét)…
           </p>
-          <button type="button" class="nqr-btn-ghost" @click="order = null; stopPoll()">Chọn gói khác</button>
+          <button type="button" class="nqr-btn-ghost" :disabled="busy" @click="chonGoiKhac">Chọn gói khác</button>
         </div>
       </template>
     </div>

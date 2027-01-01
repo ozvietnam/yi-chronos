@@ -22,6 +22,9 @@ const claimBusy = ref(false);
 const claimMsg = ref("");
 const claimOk = ref(false);
 const showTopup = ref(false);
+let loadSeq = 0;
+
+const asPlainObj = (v) => (v && typeof v === "object" && !Array.isArray(v) ? v : null);
 
 function authHeaders(json = false) {
   const h = json ? { "Content-Type": "application/json" } : {};
@@ -29,17 +32,27 @@ function authHeaders(json = false) {
   return h;
 }
 
+async function fetchPlainObj(url) {
+  const r = await fetch(url, { headers: authHeaders(), credentials: "include" });
+  if (!r.ok) return null;
+  let raw = null;
+  try { raw = await r.json(); } catch { raw = null; }
+  return asPlainObj(raw);
+}
+
 async function load() {
+  const seq = ++loadSeq;
   loading.value = true;
   try {
     const [w, t] = await Promise.all([
-      fetch("/api/wallet", { headers: authHeaders(), credentials: "include" }).then((r) => r.ok ? r.json() : null),
-      fetch("/api/wallet/transactions?limit=40", { headers: authHeaders(), credentials: "include" }).then((r) => r.ok ? r.json() : null),
+      fetchPlainObj("/api/wallet").catch(() => null),
+      fetchPlainObj("/api/wallet/transactions?limit=40").catch(() => null),
     ]);
+    if (seq !== loadSeq) return;
     wallet.value = w;
-    tx.value = (t && t.transactions) || [];
+    tx.value = Array.isArray(t?.transactions) ? t.transactions : [];
   } catch (e) { /* giữ im — hiện trạng thái rỗng */ }
-  finally { loading.value = false; }
+  finally { if (seq === loadSeq) loading.value = false; }
 }
 
 async function claimDaily() {
@@ -49,7 +62,13 @@ async function claimDaily() {
     const r = await fetch("/api/wallet/claim-daily", {
       method: "POST", headers: authHeaders(true), credentials: "include", body: "{}",
     });
-    const d = await r.json();
+    let raw = null;
+    try { raw = await r.json(); } catch { raw = null; }
+    const d = asPlainObj(raw);
+    if (!r.ok || !d) {
+      claimMsg.value = (typeof d?.detail === "string" && d.detail) || "Chưa nhận được xu điểm danh, xin thử lại sau.";
+      return;
+    }
     if (d.ok || d.status === "ok" || d.claimed) {
       claimOk.value = true;
       claimMsg.value = d.xu ? `🎉 +${d.xu} xu điểm danh!` : "Đã nhận thưởng hôm nay.";
@@ -58,7 +77,7 @@ async function claimDaily() {
         ? "Hôm nay bạn đã điểm danh rồi — mai quay lại nhé." : (d.reason || "Chưa nhận được, thử lại sau.");
     }
     await load();  // refresh số dư + lịch sử
-  } catch (e) { claimMsg.value = String(e.message || e); }
+  } catch { claimMsg.value = "Chưa kết nối được máy chủ, xin thử lại sau."; }
   finally { claimBusy.value = false; }
 }
 

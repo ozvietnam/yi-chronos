@@ -33,6 +33,7 @@ const loiQuyDoi = ref("");
 const dangDoi = ref(false);
 let luotNhuan = 0;
 let luotDoi = 0;
+const asPlainObj = (v) => (v && typeof v === "object" && !Array.isArray(v) ? v : null);
 
 function tach(v) {
   const k = /^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?/.exec(v || "");
@@ -67,9 +68,11 @@ async function traThangNhuan() {
   try {
     const r = await fetch(`/api/calendar-leap-month?year=${encodeURIComponent(o.y)}`);
     if (!r.ok) return;
-    const d = await r.json();
+    let raw = null;
+    try { raw = await r.json(); } catch { raw = null; }
     if (n !== luotNhuan) return;
-    thangNhuanCuaNam.value = typeof d.leap_month === "number" ? d.leap_month : null;
+    const d = asPlainObj(raw);
+    thangNhuanCuaNam.value = typeof d?.leap_month === "number" ? d.leap_month : null;
     if (+o.m !== thangNhuanCuaNam.value) o.nhuan = false;
   } catch {
     if (n === luotNhuan) thangNhuanCuaNam.value = null;
@@ -99,9 +102,11 @@ async function doiAmSangDuong() {
         timezone: "Asia/Ho_Chi_Minh",
       }),
     });
-    const d = await r.json().catch(() => ({}));
+    let raw = null;
+    try { raw = await r.json(); } catch { raw = null; }
     if (n !== luotDoi) return;
-    if (!r.ok || !d.converted_datetime_local) {
+    const d = asPlainObj(raw);
+    if (!r.ok || !d?.converted_datetime_local) {
       loiQuyDoi.value = r.status === 400
         ? "Ngày âm lịch này không có trong tháng. Xin xem lại ngày, tháng."
         : "Chưa đổi được ngày âm sang dương. Xin thử lại.";
