@@ -318,7 +318,7 @@ function formatSolarDateTime(iso) {
     <Teleport to="body">
       <div v-if="showCachCuc" class="cc-modal-backdrop" @click.self="showCachCuc = false">
         <div class="cc-modal">
-          <button class="cc-modal-close" @click="showCachCuc = false">✕</button>
+          <button type="button" class="cc-modal-close" aria-label="Đóng" @click="showCachCuc = false">✕</button>
           <CachCucPanel />
         </div>
       </div>
@@ -328,7 +328,7 @@ function formatSolarDateTime(iso) {
     <Teleport to="body">
       <div v-if="showDaiVan" class="cc-modal-backdrop" @click.self="showDaiVan = false">
         <div class="cc-modal">
-          <button class="cc-modal-close" @click="showDaiVan = false">✕</button>
+          <button type="button" class="cc-modal-close" aria-label="Đóng" @click="showDaiVan = false">✕</button>
           <DaiVanPanel />
         </div>
       </div>
@@ -338,7 +338,7 @@ function formatSolarDateTime(iso) {
     <Teleport to="body">
       <div v-if="showLuuNien" class="cc-modal-backdrop" @click.self="showLuuNien = false">
         <div class="cc-modal">
-          <button class="cc-modal-close" @click="showLuuNien = false">✕</button>
+          <button type="button" class="cc-modal-close" aria-label="Đóng" @click="showLuuNien = false">✕</button>
           <LuuNienPanel />
         </div>
       </div>
@@ -348,7 +348,7 @@ function formatSolarDateTime(iso) {
     <Teleport to="body">
       <div v-if="showVanHan" class="cc-modal-backdrop" @click.self="showVanHan = false">
         <div class="cc-modal">
-          <button class="cc-modal-close" @click="showVanHan = false">✕</button>
+          <button type="button" class="cc-modal-close" aria-label="Đóng" @click="showVanHan = false">✕</button>
           <VanHanPanel :birth-datetime-local="inputBirth" :gender="inputGender" />
         </div>
       </div>
@@ -358,7 +358,7 @@ function formatSolarDateTime(iso) {
     <Teleport to="body">
       <div v-if="showCompare" class="cc-modal-backdrop" @click.self="showCompare = false">
         <div class="cc-modal">
-          <button class="cc-modal-close" @click="showCompare = false">✕</button>
+          <button type="button" class="cc-modal-close" aria-label="Đóng" @click="showCompare = false">✕</button>
           <TuViVsCDKCompare />
         </div>
       </div>

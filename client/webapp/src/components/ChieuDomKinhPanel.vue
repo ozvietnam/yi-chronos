@@ -1892,7 +1892,7 @@ Tổng đoán: {{ st.meaning.summary }}</title></text>
 
     <div v-if="selectedArtCard" class="cdk-art-lightbox" @click="selectedArtCard = null">
       <figure @click.stop>
-        <button type="button" class="cdk-lightbox-close" @click="selectedArtCard = null">×</button>
+        <button type="button" class="cdk-lightbox-close" aria-label="Đóng" @click="selectedArtCard = null">×</button>
         <img :src="selectedArtCard.full_image || selectedArtCard.image" :alt="selectedArtCard.title" />
         <figcaption>
           <b>{{ selectedArtCard.index }}. {{ selectedArtCard.title }} {{ selectedArtCard.name_zh }}</b>

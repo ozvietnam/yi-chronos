@@ -326,7 +326,7 @@ onBeforeUnmount(() => {
     <Teleport to="body">
       <div v-if="showShareModal" class="pub-modal-bg" @click.self="showShareModal = null">
         <div class="pub-modal">
-          <button class="pub-modal-close" @click="showShareModal = null">✕</button>
+          <button type="button" class="pub-modal-close" aria-label="Đóng" @click="showShareModal = null">✕</button>
           <h3>Chia sẻ: {{ showShareModal.title }}</h3>
           <label>Hết hạn sau (ngày):
             <input type="number" v-model.number="shareExpiresIn" min="0" placeholder="7 (mặc định)" />

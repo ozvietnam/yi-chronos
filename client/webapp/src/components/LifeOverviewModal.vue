@@ -78,7 +78,7 @@ function printReport() {
     <div class="lo-content">
       <!-- Form input -->
       <div v-if="!report" class="lo-form">
-        <button class="lo-close" @click="emit('close')">✕</button>
+        <button type="button" class="lo-close" aria-label="Đóng" @click="emit('close')">✕</button>
         <h2>Báo cáo Bát Tự</h2>
         <p class="lo-hint">
           Mười mục ngắn về con người, công việc, sức khoẻ và các chặng đời, theo hai môn Bát Tự và Hà Lạc.

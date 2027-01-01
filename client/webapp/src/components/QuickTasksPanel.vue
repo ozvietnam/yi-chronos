@@ -230,7 +230,7 @@ defineExpose({ openTask });
     <!-- ─── Modal: Marriage Compat ────────────────────── -->
     <div v-if="activeTask === 'marriage'" class="qt-modal" role="dialog" aria-modal="true" @click.self="closeTask">
       <div class="qt-modal-content">
-        <button class="qt-close" @click="closeTask">✕</button>
+        <button type="button" class="qt-close" aria-label="Đóng" @click="closeTask">✕</button>
         <h2>Hợp tuổi hôn nhân</h2>
         <p class="qt-modal-hint">
           So ngày sinh hai người theo hệ quy chiếu Tứ Trụ cổ truyền: chỗ nào bù cho nhau, chỗ nào dễ va nhau.

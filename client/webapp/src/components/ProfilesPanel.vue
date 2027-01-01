@@ -271,7 +271,7 @@ const stats = computed(() => ({
               :title="p.id === guestActivePersonId ? 'Đang là hồ sơ đang xem' : 'Đặt làm hồ sơ đang xem'">
               {{ p.id === guestActivePersonId ? '★ ĐANG CHỌN' : 'Chọn' }}
             </button>
-            <button class="del-btn" @click="removePerson(p.id)" title="Xoá">×</button>
+            <button type="button" class="del-btn" aria-label="Xóa hồ sơ" @click="removePerson(p.id)" title="Xoá">×</button>
             <GioDongHo class="dong-ho" :sinh="p.birth_datetime_local || ''" />
           </li>
         </ul>
@@ -308,7 +308,7 @@ const stats = computed(() => ({
         <li v-for="f in families" :key="f.id">
           <div class="entity-head">
             <strong>{{ f.name }}</strong>
-            <button class="del-btn" @click="removeFamily(f.id)">×</button>
+            <button type="button" class="del-btn" aria-label="Xóa gia đình" @click="removeFamily(f.id)">×</button>
           </div>
           <div class="entity-body">
             <span><b>{{ f.member_ids.length }} thành viên:</b> {{ memberPreviewNames(f.member_ids) }}</span>
@@ -376,7 +376,7 @@ const stats = computed(() => ({
             <strong>{{ e.title }}</strong>
             <span class="badge">{{ outcomeLabel(e.outcome) }}</span>
             <span v-if="e.confirmed_fact" class="fact-tag">THỰC TẾ</span>
-            <button class="del-btn" @click="removeEvent(e.id)">×</button>
+            <button type="button" class="del-btn" aria-label="Xóa sự kiện" @click="removeEvent(e.id)">×</button>
           </div>
           <div class="entity-body">
             <span><b>Thời điểm:</b> {{ e.datetime_local || '—' }}</span>

@@ -644,7 +644,7 @@ function openOracle(card) {
         :aria-label="`Ảnh lớn ${selectedOracleCard.title}`"
         @click.self="selectedOracleCard = null"
       >
-        <button class="ctl-lightbox-close" type="button" @click="selectedOracleCard = null">×</button>
+        <button class="ctl-lightbox-close" type="button" aria-label="Đóng" @click="selectedOracleCard = null">×</button>
         <figure>
           <img :src="selectedOracleCard.full_image || selectedOracleCard.image" :alt="selectedOracleCard.title" />
           <figcaption>
