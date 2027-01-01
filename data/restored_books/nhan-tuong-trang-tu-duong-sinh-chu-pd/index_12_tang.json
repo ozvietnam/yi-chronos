@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-trang-tu-duong-sinh-chu-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Trang Tử · Dưỡng Sinh Chủ (Bào Đinh giải ngưu) về giữ cân bằng sinh lực, gặp việc khó giữ tỉnh táo, nương theo mạch tự nhiên và biết khép việc để nghỉ ngơi.",
+  "monographs": [
+    {
+      "slug": "ysz-01-duyen-doc-bao-than",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Lấy sự cân bằng giữa hai cực làm trục giữ thân và sinh khí",
+      "title_zh": "養生主 · 緣督以爲經",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=11117686",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "緣督以爲經，可以保身，可以全生，可以養親，可以盡年",
+      "summary_vi": "Mở đầu Dưỡng Sinh Chủ, Trang Tử đặt nguyên lý duyên đốc dĩ vi kinh — đi giữa đường cân bằng, không ép quá cực đoan nào. Đây là nền thực tế nhất cho Khí sắc: giữ trọn sức khỏe mỗi ngày bằng giấc ngủ vừa đủ, ăn uống chừng mực và giảm gánh nặng dư thừa.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học văn hóa phạm vi công cộng (Trang Tử · Dưỡng Sinh Chủ, zh.wikisource.org). Chỉ dùng để tự quán sát nhịp sinh hoạt vừa sức, sự bình tĩnh khi gỡ việc khó và thói quen buông căng thẳng — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Dụ ngôn dưỡng sinh văn hóa cổ; không dùng làm chẩn đoán tuổi thọ hay tình trạng sức khỏe.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc (bản Trang Tử · Nội Thiên · Dưỡng Sinh Chủ đệ tam · zh.wikisource.org)",
+        "authors_vi": "Trang Chu (Trang Tử · Dưỡng Sinh Chủ)",
+        "foundational_axioms_vi": "Nuôi dưỡng sinh lực bền vững bằng cách nương theo mạch sống tự nhiên, gặp việc khó giữ tỉnh táo nhẹ tay, không gồng sức quá đà và an nhiên đón nhận thay đổi của thời thế.",
+        "polemical_target_vi": "Lối gắng sức quá giới hạn làm mòn sinh khí, phản ứng căng cứng trước khó khăn và nỗi lo lắng kéo dài."
+      }
+    },
+    {
+      "slug": "ysz-02-giao-viec-bang-than",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Gặp việc phức tạp bằng tâm thần lắng rõ thay vì mắt nhìn vội",
+      "title_zh": "養生主 · 以神遇而不以目視",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=11117686",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "臣以神遇而不以目視，官知止而神欲行",
+      "summary_vi": "Bào Đinh miêu tả khoảnh khắc đạt độ thuần thục: không còn căng mắt soi từng mảng bề mặt rời rạc mà cảm nhận tổng thể bằng sự tỉnh táo sâu (Thần cốt). Trong việc đọc tướng, nguyên tắc cũng y hệt: đừng soi vụn một nét da tĩnh mà quên mất thần thái và bối cảnh.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học văn hóa phạm vi công cộng (Trang Tử · Dưỡng Sinh Chủ, zh.wikisource.org). Chỉ dùng để tự quán sát nhịp sinh hoạt vừa sức, sự bình tĩnh khi gỡ việc khó và thói quen buông căng thẳng — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Quan sát tổng thể luôn cần sự kiên nhẫn qua nhiều bối cảnh, không vội kết luận từ một ánh nhìn.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc (bản Trang Tử · Nội Thiên · Dưỡng Sinh Chủ đệ tam · zh.wikisource.org)",
+        "authors_vi": "Trang Chu (Trang Tử · Dưỡng Sinh Chủ)",
+        "foundational_axioms_vi": "Nuôi dưỡng sinh lực bền vững bằng cách nương theo mạch sống tự nhiên, gặp việc khó giữ tỉnh táo nhẹ tay, không gồng sức quá đà và an nhiên đón nhận thay đổi của thời thế.",
+        "polemical_target_vi": "Lối gắng sức quá giới hạn làm mòn sinh khí, phản ứng căng cứng trước khó khăn và nỗi lo lắng kéo dài."
+      }
+    },
+    {
+      "slug": "ysz-03-nuong-theo-tu-nhien",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Nương theo quy luật tự nhiên thay vì dùng sức cứng để phá",
+      "title_zh": "養生主 · 依乎天理",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=11117686",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "依乎天理，批大郤，導大窾，因其固然",
+      "summary_vi": "Khi gặp bất đồng hay áp lực, phản ứng gồng cứng và gắt giọng làm hao sức như người thợ liên tục mẻ dao. Biết nương vào khe hở tự nhiên và giữ Âm chủ liễm (音主斂) giúp lời nói êm nhẹ, ít va đập mà vẫn giải quyết trọn việc.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học văn hóa phạm vi công cộng (Trang Tử · Dưỡng Sinh Chủ, zh.wikisource.org). Chỉ dùng để tự quán sát nhịp sinh hoạt vừa sức, sự bình tĩnh khi gỡ việc khó và thói quen buông căng thẳng — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Nương theo tự nhiên không có nghĩa buông xuôi; đó là cách xử trí linh hoạt, đỡ tốn sức.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc (bản Trang Tử · Nội Thiên · Dưỡng Sinh Chủ đệ tam · zh.wikisource.org)",
+        "authors_vi": "Trang Chu (Trang Tử · Dưỡng Sinh Chủ)",
+        "foundational_axioms_vi": "Nuôi dưỡng sinh lực bền vững bằng cách nương theo mạch sống tự nhiên, gặp việc khó giữ tỉnh táo nhẹ tay, không gồng sức quá đà và an nhiên đón nhận thay đổi của thời thế.",
+        "polemical_target_vi": "Lối gắng sức quá giới hạn làm mòn sinh khí, phản ứng căng cứng trước khó khăn và nỗi lo lắng kéo dài."
+      }
+    },
+    {
+      "slug": "ysz-04-giu-khoang-thong-dong",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Rèn sự thông thoáng để lúc gặp việc vẫn dư khoảng thở",
+      "title_zh": "養生主 · 遊必有餘地",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=11117686",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "彼節者有間，而刀刃者无厚，以无厚入有間，恢恢乎其於遊刃必有餘地矣",
+      "summary_vi": "Câu chuyện Bào Đinh soi sáng Tình thái của người không bị dồn nén: khi trong lòng còn dư khoảng thở, nét mặt, vai cổ và bước đi đều thoáng đạt; ngược lại, lịch làm việc kín mít không khoảng nghỉ khiến gương mặt dễ căng cứng và mỏi mệt.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học văn hóa phạm vi công cộng (Trang Tử · Dưỡng Sinh Chủ, zh.wikisource.org). Chỉ dùng để tự quán sát nhịp sinh hoạt vừa sức, sự bình tĩnh khi gỡ việc khó và thói quen buông căng thẳng — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Hãy tự tạo 5–10 phút khoảng đệm giữa các buổi họp hoặc công việc căng thẳng trong ngày.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc (bản Trang Tử · Nội Thiên · Dưỡng Sinh Chủ đệ tam · zh.wikisource.org)",
+        "authors_vi": "Trang Chu (Trang Tử · Dưỡng Sinh Chủ)",
+        "foundational_axioms_vi": "Nuôi dưỡng sinh lực bền vững bằng cách nương theo mạch sống tự nhiên, gặp việc khó giữ tỉnh táo nhẹ tay, không gồng sức quá đà và an nhiên đón nhận thay đổi của thời thế.",
+        "polemical_target_vi": "Lối gắng sức quá giới hạn làm mòn sinh khí, phản ứng căng cứng trước khó khăn và nỗi lo lắng kéo dài."
+      }
+    },
+    {
+      "slug": "ysz-05-xong-viec-thu-dao",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Xong việc biết lau gọn, buông xuống và nghỉ ngơi",
+      "title_zh": "養生主 · 善刀而藏之",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=11117686",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "提刀而立，爲之四顧，爲之躊躇滿志，善刀而藏之",
+      "summary_vi": "Hình ảnh đẹp nhất cuối bài ngụ ngôn: xong việc không giữ lưỡi dao chĩa mãi ra ngoài mà cẩn thận lau sạch cất đi. Trong đời sống hiện đại, đó chính là năng lực khép máy cuối ngày, dừng suy nghĩ miên man để cơ mặt và giọng nói thật sự hồi phục.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học văn hóa phạm vi công cộng (Trang Tử · Dưỡng Sinh Chủ, zh.wikisource.org). Chỉ dùng để tự quán sát nhịp sinh hoạt vừa sức, sự bình tĩnh khi gỡ việc khó và thói quen buông căng thẳng — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu triết học gợi mở thói quen nghỉ ngơi lành mạnh, không mang tính chẩn đoán y khoa.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc (bản Trang Tử · Nội Thiên · Dưỡng Sinh Chủ đệ tam · zh.wikisource.org)",
+        "authors_vi": "Trang Chu (Trang Tử · Dưỡng Sinh Chủ)",
+        "foundational_axioms_vi": "Nuôi dưỡng sinh lực bền vững bằng cách nương theo mạch sống tự nhiên, gặp việc khó giữ tỉnh táo nhẹ tay, không gồng sức quá đà và an nhiên đón nhận thay đổi của thời thế.",
+        "polemical_target_vi": "Lối gắng sức quá giới hạn làm mòn sinh khí, phản ứng căng cứng trước khó khăn và nỗi lo lắng kéo dài."
+      }
+    },
+    {
+      "slug": "ysz-06-an-thoi-xu-thuan",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · An nhiên theo thời thế để lòng không bị cuốn trôi",
+      "title_zh": "養生主 · 安時而處順",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=11117686",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "適來，夫子時也；適去，夫子順也；安時而處順，哀樂不能入也",
+      "summary_vi": "Câu kết cặp thứ 37 đặt trọn nền của Tâm & Ngôn hành song hành hoàn hảo với Aequanimitas của Sir William Osler (#74): đón nhận biến động bằng tâm thế bình thản, không để vui quá hóa vội hay buồn quá làm kiệt quệ tinh thần.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học văn hóa phạm vi công cộng (Trang Tử · Dưỡng Sinh Chủ, zh.wikisource.org). Chỉ dùng để tự quán sát nhịp sinh hoạt vừa sức, sự bình tĩnh khi gỡ việc khó và thói quen buông căng thẳng — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Cảm xúc buồn vui tự nhiên vẫn rất đáng trân trọng; điều cần tránh là để cảm xúc cực đoan nhấn chìm mình.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc (bản Trang Tử · Nội Thiên · Dưỡng Sinh Chủ đệ tam · zh.wikisource.org)",
+        "authors_vi": "Trang Chu (Trang Tử · Dưỡng Sinh Chủ)",
+        "foundational_axioms_vi": "Nuôi dưỡng sinh lực bền vững bằng cách nương theo mạch sống tự nhiên, gặp việc khó giữ tỉnh táo nhẹ tay, không gồng sức quá đà và an nhiên đón nhận thay đổi của thời thế.",
+        "polemical_target_vi": "Lối gắng sức quá giới hạn làm mòn sinh khí, phản ứng căng cứng trước khó khăn và nỗi lo lắng kéo dài."
+      }
+    }
+  ]
+}

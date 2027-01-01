@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-adam-smith-1853-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ The Theory of Moral Sentiments (Adam Smith, Bohn 1853) về tự chủ cảm xúc, lòng cảm thông, người quan sát công bằng và làm chủ nỗi sợ – cơn giận.",
+  "monographs": [
+    {
+      "slug": "sm-01-tu-chu-tao-pham-gia",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Lắng lại và tự chủ tạo nên phẩm giá cho mọi cảm xúc",
+      "title_zh": "Part I · Sect. I · Self-Command",
+      "primary_source_url": "https://archive.org/details/dli.bengal.10689.4837",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "recollection and self-command which constitute the dignity of every passion",
+      "summary_vi": "Ngay phần mở đầu, Adam Smith giải thích vì sao con người cảm thấy dễ chịu trước một Tình thái chừng mực: cảm xúc không bị bóp nghẹt, nhưng được hạ nhịp vừa đủ để người đối diện có thể thấu hiểu và đồng cảm.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học đạo đức phạm vi công cộng (Adam Smith, Bohn's Standard Library, London, Henry G. Bohn, 1853, Internet Archive). Chỉ dùng để tự quán sát khả năng tự chủ cảm xúc, sự cảm thông công bằng và sắc thái giao tiếp tôn trọng — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Mỗi nền văn hóa có cách thể hiện cảm xúc khác nhau; tránh gán nhãn cứng nhắc từ một biểu cảm.",
+      "author_context": {
+        "era_vi": "Scotland – Anh thế kỷ XVIII–XIX (bản in Bohn's Standard Library, London: Henry G. Bohn, 1853 · Internet Archive)",
+        "authors_vi": "Adam Smith (The Theory of Moral Sentiments, tiểu sử dẫn bởi Dugald Stewart)",
+        "foundational_axioms_vi": "Tự chủ cảm xúc không chỉ là một đức tính lớn mà còn làm bừng sáng mọi phẩm chất khác; nhìn hành vi mình dưới ánh mắt người quan sát công bằng giúp ta giữ phong thái hài hòa, dịu dàng và tôn trọng người khác.",
+        "polemical_target_vi": "Phản ứng bộc phát mất kiểm soát, cái nhìn thiên vị chỉ bênh mình và thái độ thờ ơ với cảm xúc của người xung quanh."
+      }
+    },
+    {
+      "slug": "sm-02-cam-thong-va-am-ap",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Cảm nhận nhiều cho người và bớt thiên vị cho chính mình",
+      "title_zh": "Part I · Sect. I · Sympathy",
+      "primary_source_url": "https://archive.org/details/dli.bengal.10689.4837",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "to feel much for others, and little for ourselves",
+      "summary_vi": "Lời nhắc nhân hậu soi thẳng vào tầng Khí sắc: ánh nhìn và giọng nói ấm áp tự nhiên nảy sinh khi ta thật sự quan tâm đến cảm giác người đối thoại, thay vì chỉ lo bảo vệ cái tôi riêng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học đạo đức phạm vi công cộng (Adam Smith, Bohn's Standard Library, London, Henry G. Bohn, 1853, Internet Archive). Chỉ dùng để tự quán sát khả năng tự chủ cảm xúc, sự cảm thông công bằng và sắc thái giao tiếp tôn trọng — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Quan tâm tới người khác luôn cần song hành với tự chăm sóc sức khỏe và ranh giới bản thân.",
+      "author_context": {
+        "era_vi": "Scotland – Anh thế kỷ XVIII–XIX (bản in Bohn's Standard Library, London: Henry G. Bohn, 1853 · Internet Archive)",
+        "authors_vi": "Adam Smith (The Theory of Moral Sentiments, tiểu sử dẫn bởi Dugald Stewart)",
+        "foundational_axioms_vi": "Tự chủ cảm xúc không chỉ là một đức tính lớn mà còn làm bừng sáng mọi phẩm chất khác; nhìn hành vi mình dưới ánh mắt người quan sát công bằng giúp ta giữ phong thái hài hòa, dịu dàng và tôn trọng người khác.",
+        "polemical_target_vi": "Phản ứng bộc phát mất kiểm soát, cái nhìn thiên vị chỉ bênh mình và thái độ thờ ơ với cảm xúc của người xung quanh."
+      }
+    },
+    {
+      "slug": "sm-03-nguoi-quan-sat-cong-bang",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Soi hành vi mình qua ánh mắt người quan sát công bằng",
+      "title_zh": "Part III · Impartial Spectator",
+      "primary_source_url": "https://archive.org/details/dli.bengal.10689.4837",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "endeavour to examine our own conduct as we imagine any other fair and impartial spectator would examine it.",
+      "summary_vi": "Phương pháp tự phản tư sắc sảo của Adam Smith giúp giảm hẳn thiên kiến khi đọc người: trước khi phán xét một câu nói hay nét mặt ai, hãy tự hỏi người đứng ngoài công bằng sẽ nhìn chính cách ứng xử của ta như thế nào.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học đạo đức phạm vi công cộng (Adam Smith, Bohn's Standard Library, London, Henry G. Bohn, 1853, Internet Archive). Chỉ dùng để tự quán sát khả năng tự chủ cảm xúc, sự cảm thông công bằng và sắc thái giao tiếp tôn trọng — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tấm gương công bằng là để tự điều chỉnh dịu dàng, không phải để tự chỉ trích nặng nề.",
+      "author_context": {
+        "era_vi": "Scotland – Anh thế kỷ XVIII–XIX (bản in Bohn's Standard Library, London: Henry G. Bohn, 1853 · Internet Archive)",
+        "authors_vi": "Adam Smith (The Theory of Moral Sentiments, tiểu sử dẫn bởi Dugald Stewart)",
+        "foundational_axioms_vi": "Tự chủ cảm xúc không chỉ là một đức tính lớn mà còn làm bừng sáng mọi phẩm chất khác; nhìn hành vi mình dưới ánh mắt người quan sát công bằng giúp ta giữ phong thái hài hòa, dịu dàng và tôn trọng người khác.",
+        "polemical_target_vi": "Phản ứng bộc phát mất kiểm soát, cái nhìn thiên vị chỉ bênh mình và thái độ thờ ơ với cảm xúc của người xung quanh."
+      }
+    },
+    {
+      "slug": "sm-04-truong-hoc-tu-chu",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Rèn tự chủ là trường học suốt đời, đi từng bước kiên trì",
+      "title_zh": "Part III · Ch. III · School of Self-Command",
+      "primary_source_url": "https://archive.org/details/dli.bengal.10689.4837",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "It thus enters into the great school of self-command ; it studies to be more and more master of itself ;",
+      "summary_vi": "Gặp lại nhịp Trang kính nhật cường của Lễ Ký · Biểu Ký (#77): khả năng làm chủ nét mặt và giọng nói không thể hoàn thiện trong một ngày, nhưng mỗi tình huống đời thường đều là bài tập thực tế giúp Thần cốt thêm vững.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học đạo đức phạm vi công cộng (Adam Smith, Bohn's Standard Library, London, Henry G. Bohn, 1853, Internet Archive). Chỉ dùng để tự quán sát khả năng tự chủ cảm xúc, sự cảm thông công bằng và sắc thái giao tiếp tôn trọng — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Không đánh giá thấp người đang còn lúng túng; ai cũng đang đi trên hành trình học tự chủ.",
+      "author_context": {
+        "era_vi": "Scotland – Anh thế kỷ XVIII–XIX (bản in Bohn's Standard Library, London: Henry G. Bohn, 1853 · Internet Archive)",
+        "authors_vi": "Adam Smith (The Theory of Moral Sentiments, tiểu sử dẫn bởi Dugald Stewart)",
+        "foundational_axioms_vi": "Tự chủ cảm xúc không chỉ là một đức tính lớn mà còn làm bừng sáng mọi phẩm chất khác; nhìn hành vi mình dưới ánh mắt người quan sát công bằng giúp ta giữ phong thái hài hòa, dịu dàng và tôn trọng người khác.",
+        "polemical_target_vi": "Phản ứng bộc phát mất kiểm soát, cái nhìn thiên vị chỉ bênh mình và thái độ thờ ơ với cảm xúc của người xung quanh."
+      }
+    },
+    {
+      "slug": "sm-05-tu-chu-lam-sang-duc-tinh",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Tự chủ làm bừng sáng mọi phẩm chất khác",
+      "title_zh": "Part VI · Sect. III · Self-Command",
+      "primary_source_url": "https://archive.org/details/dli.bengal.10689.4837",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Self-command is not only itself a great virtue, but from it all the other virtues seem to derive their principal lustre.",
+      "summary_vi": "Một trong những nhận định nổi tiếng nhất của triết học Scotland: lòng tốt, sự thông minh hay chân thành chỉ thật sự tỏa sáng qua Âm chủ liễm (音主斂) khi ta giữ được sự bình tĩnh thay vì để cơn vội vã cuốn đi.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học đạo đức phạm vi công cộng (Adam Smith, Bohn's Standard Library, London, Henry G. Bohn, 1853, Internet Archive). Chỉ dùng để tự quán sát khả năng tự chủ cảm xúc, sự cảm thông công bằng và sắc thái giao tiếp tôn trọng — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu triết học văn hóa; không dùng vẻ ngoài điềm tĩnh để gán ghép đạo đức tuyệt đối.",
+      "author_context": {
+        "era_vi": "Scotland – Anh thế kỷ XVIII–XIX (bản in Bohn's Standard Library, London: Henry G. Bohn, 1853 · Internet Archive)",
+        "authors_vi": "Adam Smith (The Theory of Moral Sentiments, tiểu sử dẫn bởi Dugald Stewart)",
+        "foundational_axioms_vi": "Tự chủ cảm xúc không chỉ là một đức tính lớn mà còn làm bừng sáng mọi phẩm chất khác; nhìn hành vi mình dưới ánh mắt người quan sát công bằng giúp ta giữ phong thái hài hòa, dịu dàng và tôn trọng người khác.",
+        "polemical_target_vi": "Phản ứng bộc phát mất kiểm soát, cái nhìn thiên vị chỉ bênh mình và thái độ thờ ơ với cảm xúc của người xung quanh."
+      }
+    },
+    {
+      "slug": "sm-06-lam-chu-noi-so-va-con-gian",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Làm chủ nỗi sợ và cơn giận là sức mạnh cao đẹp bền lâu",
+      "title_zh": "Part VI · Sect. III · Fear and Anger",
+      "primary_source_url": "https://archive.org/details/dli.bengal.10689.4837",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "The command of fear, the command of anger, are always great and noble",
+      "summary_vi": "Câu kết cặp thứ 39 song hành với tình dục tín, từ dục xảo của Lễ Ký · Biểu Ký (#77) và tầng cao nhất Tâm & Ngôn hành: điều khó nhất nhưng đẹp nhất không phải dáng nét bẩm sinh, mà là sự bình hòa khi đối diện nỗi lo và cơn nóng giận.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học đạo đức phạm vi công cộng (Adam Smith, Bohn's Standard Library, London, Henry G. Bohn, 1853, Internet Archive). Chỉ dùng để tự quán sát khả năng tự chủ cảm xúc, sự cảm thông công bằng và sắc thái giao tiếp tôn trọng — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Cảm xúc sợ và giận là tín hiệu tự bảo vệ bình thường; điều đáng rèn là cách phản hồi lành mạnh.",
+      "author_context": {
+        "era_vi": "Scotland – Anh thế kỷ XVIII–XIX (bản in Bohn's Standard Library, London: Henry G. Bohn, 1853 · Internet Archive)",
+        "authors_vi": "Adam Smith (The Theory of Moral Sentiments, tiểu sử dẫn bởi Dugald Stewart)",
+        "foundational_axioms_vi": "Tự chủ cảm xúc không chỉ là một đức tính lớn mà còn làm bừng sáng mọi phẩm chất khác; nhìn hành vi mình dưới ánh mắt người quan sát công bằng giúp ta giữ phong thái hài hòa, dịu dàng và tôn trọng người khác.",
+        "polemical_target_vi": "Phản ứng bộc phát mất kiểm soát, cái nhìn thiên vị chỉ bênh mình và thái độ thờ ơ với cảm xúc của người xung quanh."
+      }
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-luan-ngu-hien-van-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Luận Ngữ · Hiến Vấn về phân biệt lời nói hay với đức thật, giữ lời đi đôi việc làm, học vì mình, tâm không ưu hoảng và không suy đoán ác ý.",
+  "monographs": [
+    {
+      "slug": "xw-01-co-loi-chua-chac-co-duc",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Người có đức ắt có lời đúng, kẻ nói khéo chưa chắc có đức",
+      "title_zh": "憲問 · 有言者不必有德",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=12969978",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "有德者必有言，有言者不必有德",
+      "summary_vi": "Lời cảnh tỉnh sắc bén cho cả người nghe thanh âm lẫn người đọc Âm chủ liễm (音主斂): giọng êm hay lý lẽ lưu loát chưa bao giờ tự nó chứng minh nhân phẩm; hành vi dài ngày mới là phép kiểm thật.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Luận Ngữ · Hiến Vấn Đệ Thập Tứ, zh.wikisource.org). Chỉ dùng để tự quán sát sự cân xứng giữa lời nói và việc làm, tránh suy đoán ác ý và giữ tâm vững vàng — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Mỗi người có phong cách diễn đạt khác nhau; không chê người ít nói hay vội khen người hoạt ngôn.",
+      "author_context": {
+        "era_vi": "Thời Xuân Thu (bản Luận Ngữ · Hiến Vấn thiên đệ thập tứ · zh.wikisource.org)",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Hiến Vấn)",
+        "foundational_axioms_vi": "Người có đức ắt biết nói lời đúng, nhưng kẻ nói hay chưa chắc có đức; học là để tự bồi đắp cho mình chứ không khoe với người ngoài, và không vội nghi ngờ ai khi chưa có căn cứ thật.",
+        "polemical_target_vi": "Sự tin người mù quáng vì lời nói hoa mỹ, thói nói vượt quá việc làm và tâm lý phòng thủ nghi kỵ đoán mò."
+      }
+    },
+    {
+      "slug": "xw-02-xau-ho-khi-loi-vuot-viec",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Đáng ngại nhất là lời nói đi quá xa việc làm thật",
+      "title_zh": "憲問 · 恥其言而過其行",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=12969978",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "君子恥其言而過其行",
+      "summary_vi": "Nguyên tắc giữ Thần cốt sạch gọn: hứa ít nhưng làm tròn luôn tạo cảm giác vững chãi trong ánh mắt và lời đáp, khác hẳn sự loay hoay khi lời hứa vượt quá khả năng thực hiện.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Luận Ngữ · Hiến Vấn Đệ Thập Tứ, zh.wikisource.org). Chỉ dùng để tự quán sát sự cân xứng giữa lời nói và việc làm, tránh suy đoán ác ý và giữ tâm vững vàng — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Ai cũng có lúc lỡ hẹn vì khách quan; điều đáng quý là thái độ thành thật nhận lại và điều chỉnh.",
+      "author_context": {
+        "era_vi": "Thời Xuân Thu (bản Luận Ngữ · Hiến Vấn thiên đệ thập tứ · zh.wikisource.org)",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Hiến Vấn)",
+        "foundational_axioms_vi": "Người có đức ắt biết nói lời đúng, nhưng kẻ nói hay chưa chắc có đức; học là để tự bồi đắp cho mình chứ không khoe với người ngoài, và không vội nghi ngờ ai khi chưa có căn cứ thật.",
+        "polemical_target_vi": "Sự tin người mù quáng vì lời nói hoa mỹ, thói nói vượt quá việc làm và tâm lý phòng thủ nghi kỵ đoán mò."
+      }
+    },
+    {
+      "slug": "xw-03-hoc-vi-minh-khong-khoe",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Xưa học để tự sửa mình, nay dễ sa đà khoe cho người thấy",
+      "title_zh": "憲問 · 古之學者爲己",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=12969978",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "古之學者爲己，今之學者爲人",
+      "summary_vi": "Gặp trực tiếp mục đích của Tình thái: rèn giấc ngủ, tư thế hay giọng nói là để chính mình sống nhẹ nhõm hơn — không phải diễn một vỏ bọc hoàn hảo để lấy lời khen của người xung quanh.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Luận Ngữ · Hiến Vấn Đệ Thập Tứ, zh.wikisource.org). Chỉ dùng để tự quán sát sự cân xứng giữa lời nói và việc làm, tránh suy đoán ác ý và giữ tâm vững vàng — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Mong được công nhận là nhu cầu bình thường; chỉ cần giữ sự chân thật làm gốc.",
+      "author_context": {
+        "era_vi": "Thời Xuân Thu (bản Luận Ngữ · Hiến Vấn thiên đệ thập tứ · zh.wikisource.org)",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Hiến Vấn)",
+        "foundational_axioms_vi": "Người có đức ắt biết nói lời đúng, nhưng kẻ nói hay chưa chắc có đức; học là để tự bồi đắp cho mình chứ không khoe với người ngoài, và không vội nghi ngờ ai khi chưa có căn cứ thật.",
+        "polemical_target_vi": "Sự tin người mù quáng vì lời nói hoa mỹ, thói nói vượt quá việc làm và tâm lý phòng thủ nghi kỵ đoán mò."
+      }
+    },
+    {
+      "slug": "xw-04-nhan-tri-dung-khong-lo-ngai",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Nhân không u sầu, trí không rối loạn, dũng không hoảng sợ",
+      "title_zh": "憲問 · 仁者不憂",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=12969978",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "仁者不憂，知者不惑，勇者不懼",
+      "summary_vi": "Ba nền tảng tinh thần nâng đỡ Khí sắc rạng rỡ nhất: lòng nhân bớt đố kỵ nên nhẹ nhàng, đầu óc sáng bớt bị tin đồn cuốn đi, và bản lĩnh vững giúp gương mặt không co cứng trước thử thách.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Luận Ngữ · Hiến Vấn Đệ Thập Tứ, zh.wikisource.org). Chỉ dùng để tự quán sát sự cân xứng giữa lời nói và việc làm, tránh suy đoán ác ý và giữ tâm vững vàng — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Không dùng tâm trạng lo âu nhất thời để kết luận một người thiếu nhân hậu hay thiếu bản lĩnh.",
+      "author_context": {
+        "era_vi": "Thời Xuân Thu (bản Luận Ngữ · Hiến Vấn thiên đệ thập tứ · zh.wikisource.org)",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Hiến Vấn)",
+        "foundational_axioms_vi": "Người có đức ắt biết nói lời đúng, nhưng kẻ nói hay chưa chắc có đức; học là để tự bồi đắp cho mình chứ không khoe với người ngoài, và không vội nghi ngờ ai khi chưa có căn cứ thật.",
+        "polemical_target_vi": "Sự tin người mù quáng vì lời nói hoa mỹ, thói nói vượt quá việc làm và tâm lý phòng thủ nghi kỵ đoán mò."
+      }
+    },
+    {
+      "slug": "xw-05-khong-lo-nguoi-khong-hieu",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Đừng lo người chưa biết mình, hãy lo mình chưa rèn đủ lực",
+      "title_zh": "憲問 · 患其不能也",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=12969978",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "不患人之不己知，患其不能也",
+      "summary_vi": "Câu nói giản dị giúp giải tỏa ngay nỗi ám ảnh về ấn tượng đầu tiên: thay vì bận lòng về cách người khác đọc gương mặt mình hôm nay, cứ quay về chăm bồi năng lực và thói quen sống đều đặn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Luận Ngữ · Hiến Vấn Đệ Thập Tứ, zh.wikisource.org). Chỉ dùng để tự quán sát sự cân xứng giữa lời nói và việc làm, tránh suy đoán ác ý và giữ tâm vững vàng — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu triết học văn hóa; không thay thế đối thoại thẳng thắn trong công việc.",
+      "author_context": {
+        "era_vi": "Thời Xuân Thu (bản Luận Ngữ · Hiến Vấn thiên đệ thập tứ · zh.wikisource.org)",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Hiến Vấn)",
+        "foundational_axioms_vi": "Người có đức ắt biết nói lời đúng, nhưng kẻ nói hay chưa chắc có đức; học là để tự bồi đắp cho mình chứ không khoe với người ngoài, và không vội nghi ngờ ai khi chưa có căn cứ thật.",
+        "polemical_target_vi": "Sự tin người mù quáng vì lời nói hoa mỹ, thói nói vượt quá việc làm và tâm lý phòng thủ nghi kỵ đoán mò."
+      }
+    },
+    {
+      "slug": "xw-06-khong-doan-gian-doi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Không đoán trước điều gian dối, không phỏng đoán sự thất tín",
+      "title_zh": "憲問 · 不逆詐不億不信",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=12969978",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "不逆詐，不億不信",
+      "summary_vi": "Câu kết của ấn phẩm số 79 (mở cặp thứ 40 — cột mốc lịch sử 80/80) chạm thẳng vào giới hạn đạo đức của tầng Tâm & Ngôn hành và đồng điệu sâu với Gracián (#80): không gán trước ác ý cho ai qua ánh mắt hay nét mặt ban đầu, mà giữ đầu óc tỉnh táo kiểm chứng bằng sự thật.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Luận Ngữ · Hiến Vấn Đệ Thập Tứ, zh.wikisource.org). Chỉ dùng để tự quán sát sự cân xứng giữa lời nói và việc làm, tránh suy đoán ác ý và giữ tâm vững vàng — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu kinh điển phục vụ nghiên cứu văn hóa và tự phản tư; không thay chẩn đoán y khoa.",
+      "author_context": {
+        "era_vi": "Thời Xuân Thu (bản Luận Ngữ · Hiến Vấn thiên đệ thập tứ · zh.wikisource.org)",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Hiến Vấn)",
+        "foundational_axioms_vi": "Người có đức ắt biết nói lời đúng, nhưng kẻ nói hay chưa chắc có đức; học là để tự bồi đắp cho mình chứ không khoe với người ngoài, và không vội nghi ngờ ai khi chưa có căn cứ thật.",
+        "polemical_target_vi": "Sự tin người mù quáng vì lời nói hoa mỹ, thói nói vượt quá việc làm và tâm lý phòng thủ nghi kỵ đoán mò."
+      }
+    }
+  ]
+}

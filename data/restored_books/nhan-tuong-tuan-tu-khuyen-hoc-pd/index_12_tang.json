@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-tuan-tu-khuyen-hoc-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Tuân Tử · Khuyến Học về tự xét mình mỗi ngày, học thấm vào bốn chi và động tĩnh, tích lũy đều đặn, chuyên tâm một việc và lắng nghe trọn vẹn.",
+  "monographs": [
+    {
+      "slug": "qx-01-tu-ra-soat-moi-ngay",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Học rộng và tự xét mình mỗi ngày để hành vi sáng rõ",
+      "title_zh": "勸學 · 日參省乎己",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=12969982",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "君子博學而日參省乎己，則知明而行無過矣",
+      "summary_vi": "Câu mở đầu định rõ gốc của Tình thái và Tâm & Ngôn hành: không chờ ai chấm điểm ngoại hình, mà tự kiểm lại ba điều nhỏ cuối mỗi ngày — giấc ngủ, cách phản ứng lúc bận và lời nói vừa trao đi.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học văn hóa phạm vi công cộng (Tuân Tử · Khuyến Học, zh.wikisource.org). Chỉ dùng để tự quán sát nếp học hỏi rèn mình, sự chuyên tâm, tư thế và lời nói hằng ngày — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tự xét mình để tiến bộ nhẹ nhàng, không dùng để tự trách hay gây áp lực quá mức.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc (bản Tuân Tử · Khuyến Học thiên đệ nhất · zh.wikisource.org)",
+        "authors_vi": "Tuân Huống (Tuân Tử · Khuyến Học)",
+        "foundational_axioms_vi": "Việc học thật không chỉ nằm ở đầu môi mà thấm vào lòng, hiện ra trong dáng vẻ bốn chi và động tĩnh hằng ngày; mỗi ngày tự xét mình một chút sẽ tích thành trí sáng và phong thái vững.",
+        "polemical_target_vi": "Lối học lướt chỉ nghe tai nói miệng, thiếu kiên trì tích lũy từng bước nhỏ và sự phân tán chú ý."
+      }
+    },
+    {
+      "slug": "qx-02-tham-vao-bon-chi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Học thật lắng vào lòng và hiện ra nơi dáng đứng, động tĩnh",
+      "title_zh": "勸學 · 布乎四體",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=12969982",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "君子之學也，入乎耳，箸乎心，布乎四體，形乎動静",
+      "summary_vi": "Một trong những câu kinh điển nhất về mối nối nội tâm – thần thái (Thần cốt & Âm chủ liễm (音主斂)): điều ta thật sự rèn sẽ tự nhiên thấm vào tư thế ngồi, bước chân và nhịp nói mà không cần gồng tạo dáng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học văn hóa phạm vi công cộng (Tuân Tử · Khuyến Học, zh.wikisource.org). Chỉ dùng để tự quán sát nếp học hỏi rèn mình, sự chuyên tâm, tư thế và lời nói hằng ngày — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Phong thái đẹp không cần bắt chước cứng nhắc; sự tự nhiên hài hòa luôn dễ chịu nhất.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc (bản Tuân Tử · Khuyến Học thiên đệ nhất · zh.wikisource.org)",
+        "authors_vi": "Tuân Huống (Tuân Tử · Khuyến Học)",
+        "foundational_axioms_vi": "Việc học thật không chỉ nằm ở đầu môi mà thấm vào lòng, hiện ra trong dáng vẻ bốn chi và động tĩnh hằng ngày; mỗi ngày tự xét mình một chút sẽ tích thành trí sáng và phong thái vững.",
+        "polemical_target_vi": "Lối học lướt chỉ nghe tai nói miệng, thiếu kiên trì tích lũy từng bước nhỏ và sự phân tán chú ý."
+      }
+    },
+    {
+      "slug": "qx-03-tich-thien-than-minh",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Tích lũy việc nhỏ bền bỉ để tinh thần tự sáng rõ",
+      "title_zh": "勸學 · 積善成德",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=12969982",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "積善成德，而神明自得，聖心備焉",
+      "summary_vi": "Không có phép màu nào đổi ngay Khí sắc chỉ sau một buổi sáng; nhưng mỗi ngày góp một thói quen lành — uống đủ nước, ngủ đúng giờ, giữ lời hứa nhỏ — tinh thần tự nhiên tươi tỉnh và ánh nhìn sáng hơn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học văn hóa phạm vi công cộng (Tuân Tử · Khuyến Học, zh.wikisource.org). Chỉ dùng để tự quán sát nếp học hỏi rèn mình, sự chuyên tâm, tư thế và lời nói hằng ngày — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Không dùng nét mặt một ngày mệt để suy ra nhân phẩm hay thành công cả đời.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc (bản Tuân Tử · Khuyến Học thiên đệ nhất · zh.wikisource.org)",
+        "authors_vi": "Tuân Huống (Tuân Tử · Khuyến Học)",
+        "foundational_axioms_vi": "Việc học thật không chỉ nằm ở đầu môi mà thấm vào lòng, hiện ra trong dáng vẻ bốn chi và động tĩnh hằng ngày; mỗi ngày tự xét mình một chút sẽ tích thành trí sáng và phong thái vững.",
+        "polemical_target_vi": "Lối học lướt chỉ nghe tai nói miệng, thiếu kiên trì tích lũy từng bước nhỏ và sự phân tán chú ý."
+      }
+    },
+    {
+      "slug": "qx-04-kien-tri-khong-bo-cuoc",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Nhẫn nại khắc đều thì đá cứng cũng thành hình",
+      "title_zh": "勸學 · 鍥而不舍",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=12969982",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "鍥而不舍，金石可鏤",
+      "summary_vi": "Gặp lại tinh thần của Franklin (#76) khi rèn từng đức tính một mỗi tuần: thay vì nóng vội sửa tất cả thói quen cùng lúc rồi bỏ dở, cứ chọn một việc nhỏ và giữ đều đặn từng ngày.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học văn hóa phạm vi công cộng (Tuân Tử · Khuyến Học, zh.wikisource.org). Chỉ dùng để tự quán sát nếp học hỏi rèn mình, sự chuyên tâm, tư thế và lời nói hằng ngày — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Nhịp độ mỗi người khác nhau; tiến chậm mà đều vẫn bền hơn gắng sức một lần rồi kiệt.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc (bản Tuân Tử · Khuyến Học thiên đệ nhất · zh.wikisource.org)",
+        "authors_vi": "Tuân Huống (Tuân Tử · Khuyến Học)",
+        "foundational_axioms_vi": "Việc học thật không chỉ nằm ở đầu môi mà thấm vào lòng, hiện ra trong dáng vẻ bốn chi và động tĩnh hằng ngày; mỗi ngày tự xét mình một chút sẽ tích thành trí sáng và phong thái vững.",
+        "polemical_target_vi": "Lối học lướt chỉ nghe tai nói miệng, thiếu kiên trì tích lũy từng bước nhỏ và sự phân tán chú ý."
+      }
+    },
+    {
+      "slug": "qx-05-dung-tam-thuan-nhat",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Dùng tâm chuyên nhất thì lực nhỏ vẫn đi sâu",
+      "title_zh": "勸學 · 用心一也",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=12969982",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "蚓無爪牙之利，筋骨之强，上食埃土，下飲黃泉，用心一也",
+      "summary_vi": "Hình ảnh sâu sắc xóa bỏ mặc cảm hình tướng bẩm sinh: không cần vóc dáng cao lớn hay nét mặt đặc biệt; sự chú tâm bền bỉ và cách giao tiếp chân thành (Âm chủ liễm (音主斂)) mới là thế mạnh lớn nhất của mỗi người.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học văn hóa phạm vi công cộng (Tuân Tử · Khuyến Học, zh.wikisource.org). Chỉ dùng để tự quán sát nếp học hỏi rèn mình, sự chuyên tâm, tư thế và lời nói hằng ngày — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Mọi phẩm chất bền đều không phụ thuộc ngoại hình bẩm sinh hay xuất thân.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc (bản Tuân Tử · Khuyến Học thiên đệ nhất · zh.wikisource.org)",
+        "authors_vi": "Tuân Huống (Tuân Tử · Khuyến Học)",
+        "foundational_axioms_vi": "Việc học thật không chỉ nằm ở đầu môi mà thấm vào lòng, hiện ra trong dáng vẻ bốn chi và động tĩnh hằng ngày; mỗi ngày tự xét mình một chút sẽ tích thành trí sáng và phong thái vững.",
+        "polemical_target_vi": "Lối học lướt chỉ nghe tai nói miệng, thiếu kiên trì tích lũy từng bước nhỏ và sự phân tán chú ý."
+      }
+    },
+    {
+      "slug": "qx-06-khong-nhin-nghe-phan-tan",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Mắt không nhìn rõ hai hướng, tai không nghe thấu hai tiếng cùng lúc",
+      "title_zh": "勸學 · 目不能兩視",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=12969982",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "目不能兩視而明，耳不能兩聽而聰",
+      "summary_vi": "Câu kết cặp thứ 38 đặt nền nhận thức cho thời đại nhiều màn hình: muốn quan sát chính xác thái độ hay lắng nghe trọn vẹn Tâm & Ngôn hành của người đối diện, hãy đặt bớt thiết bị xuống và dành trọn sự hiện diện — đồng điệu với Franklin (#76).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học văn hóa phạm vi công cộng (Tuân Tử · Khuyến Học, zh.wikisource.org). Chỉ dùng để tự quán sát nếp học hỏi rèn mình, sự chuyên tâm, tư thế và lời nói hằng ngày — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu triết học văn hóa phục vụ tự phản tư; không thay chẩn đoán y khoa hay thị thính lực.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc (bản Tuân Tử · Khuyến Học thiên đệ nhất · zh.wikisource.org)",
+        "authors_vi": "Tuân Huống (Tuân Tử · Khuyến Học)",
+        "foundational_axioms_vi": "Việc học thật không chỉ nằm ở đầu môi mà thấm vào lòng, hiện ra trong dáng vẻ bốn chi và động tĩnh hằng ngày; mỗi ngày tự xét mình một chút sẽ tích thành trí sáng và phong thái vững.",
+        "polemical_target_vi": "Lối học lướt chỉ nghe tai nói miệng, thiếu kiên trì tích lũy từng bước nhỏ và sự phân tán chú ý."
+      }
+    }
+  ]
+}
