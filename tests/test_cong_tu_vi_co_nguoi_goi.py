@@ -6,7 +6,9 @@ from pathlib import Path
 
 GOC = Path(__file__).resolve().parents[1]
 # Cổng không màn hình nào của trang gọi mà vẫn giữ, kèm lý do. App chat gọi nhóm /api/sync/*, nên nhóm ấy không xét ở đây.
-GIU: dict[str, str] = {}
+GIU: dict[str, str] = {
+    "/api/tu-vi/holistic-verify": "Đợt 343 nối giao diện kiểm chứng toàn cục chống Đoạn kiến ngay sau khi API gộp.",
+}
 
 
 def _goi_o_giao_dien() -> str:

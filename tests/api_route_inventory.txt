@@ -326,6 +326,7 @@ GET /api/tu-vi/do-hinh-co
 POST /api/tu-vi/duyen
 POST /api/tu-vi/duyen-tho
 POST /api/tu-vi/gia-dao
+POST /api/tu-vi/holistic-verify
 POST /api/tu-vi/hop-hon
 POST /api/tu-vi/luan-con
 GET /api/tu-vi/luu-nguyet

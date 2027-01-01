@@ -19,7 +19,7 @@ from typing import Any, Optional
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
-from pydantic import BaseModel, field_validator
+from pydantic import BaseModel, Field, field_validator
 
 from api.schemas import TuViCastRequest, normalize_gender_nfc
 from api.service_auth import require_caller, rate_limit_caller  # (#34 dual-auth)
@@ -1755,3 +1755,43 @@ def tu_vi_cap_truc(req: _AnalyzeRequest, request: Request) -> dict[str, object]:
         raise HTTPException(422, "Phái Tứ Hóa không hợp lệ.")
     la_so = TuViAnalyzer(person).la_so
     return tong_hop_cap_truc(la_so)
+
+
+class _HolisticVerifyRequest(_AnalyzeRequest):
+    """Yêu cầu kiểm chứng toàn cục Tử Vi, thêm kinh độ tùy chọn (mặc định Hà Nội 105.85°E)."""
+
+    birth_longitude: Optional[float] = Field(default=None, ge=-180.0, le=180.0, allow_inf_nan=False)
+
+    @field_validator("birth_longitude", mode="before")
+    @classmethod
+    def _reject_bool_lon(cls, value: object) -> object:
+        if value is None:
+            return None
+        if isinstance(value, bool):
+            raise ValueError("Kinh độ sinh không nhận giá trị boolean.")
+        return value
+
+
+@router.post("/holistic-verify")
+def tu_vi_holistic_verify(req: _HolisticVerifyRequest, request: Request) -> dict[str, object]:
+    """Kiểm chứng toàn cục Tử Vi chống Đoạn kiến (`decisions/0052–0055`, `0-LLM`, Zero-PII)."""
+    from engine.tu_vi.holistic_verifier import verify_holistic_tu_vi_from_birth
+    from engine.tu_vi.tu_hoa_phai import chuan_phai
+
+    person = _resolve_person_from_request(req, request)
+    try:
+        phai = chuan_phai(req.tu_hoa_phai)
+    except ValueError as e:
+        logger.warning("tu_vi holistic_verify tu_hoa_phai loi dau vao: %s", str(e)[:200])
+        raise HTTPException(422, "Phái Tứ Hóa không hợp lệ.")
+    try:
+        return verify_holistic_tu_vi_from_birth(
+            birth_datetime_local=person.birth_datetime_local,
+            gender=person.gender,
+            timezone=person.timezone or "Asia/Ho_Chi_Minh",
+            birth_longitude=req.birth_longitude,
+            tu_hoa_phai=phai,
+        )
+    except ValueError as e:
+        logger.warning("tu_vi holistic_verify loi dau vao: %s", str(e)[:200])
+        raise HTTPException(422, "Ngày giờ sinh, múi giờ hoặc kinh độ sinh không hợp lệ.")

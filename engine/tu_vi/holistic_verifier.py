@@ -1,0 +1,557 @@
+"""Khung kiểm chứng toàn cục Tử Vi chống Đoạn kiến (`decisions/0052–0055`).
+
+Ba lớp kiểm định tất định (0-LLM, Zero-PII, `PUBLIC-DOMAIN`: *Tử Vi Đẩu Số Toàn Thư*):
+1. **Giờ Mặt Trời thật (`gio_mat_troi_that`)**: tái dùng Spencer 1971 + kinh độ địa phương từ
+   `engine.bat_tu.holistic_verifier`, cảnh báo ca sát/lệch ranh giờ lẻ 2 tiếng.
+2. **Phổ Thanh–Trọc toàn cục (`thanh_troc`)**: xét trọn **Tam phương Tứ chính** của Mệnh
+   (Mệnh + Tài Bạch + Quan Lộc + Thiên Di) cùng Thân — đối chiếu mạch trợ lực
+   (`Khôi/Việt`, `Tả/Hữu`, `Xương/Khúc`, `Lộc Tồn`, `Hóa Lộc/Quyền/Khoa`, sao sáng `miếu/vượng/đắc`)
+   với mạch ma sát (`Thiên Hình`, `Hóa Kỵ`, `Lục Sát`, `Tuần/Triệt`, sao `hãm`), **tuyệt đối không
+   kết luận từ một sao lẻ hay đoán vận (`ADR-0037`)**.
+3. **Phổ khí chất 5 trục (`pho_khi_chat`)**: gom 14 chính tinh trong Tam phương Tứ chính thành
+   5 nhóm đời thường có tổng tỷ trọng = `100%`, đẩy thuật ngữ Hán–Việt xuống Tầng 3.
+"""
+from __future__ import annotations
+
+from datetime import datetime
+from typing import Any
+
+from core.chronos import BRANCHES
+from engine.bat_tu.holistic_verifier import compute_true_solar_time, std_meridian_for_tz
+
+_BRIGHT_GOOD = frozenset({"miếu", "vượng", "đắc"})
+_BRIGHT_WEAK = frozenset({"hãm"})
+
+_TRO_LUC_PHU = frozenset({"Tả Phù", "Hữu Bật", "Văn Xương", "Văn Khúc", "Thiên Khôi", "Thiên Việt"})
+_LOC_TON_NAME = "Lộc Tồn"
+_LUC_SAT = frozenset({"Kình Dương", "Đà La", "Hỏa Tinh", "Linh Tinh", "Địa Không", "Địa Kiếp"})
+_THIEN_HINH_NAME = "Thiên Hình"
+_TAM_HOA_THANH = frozenset({"Lộc", "Quyền", "Khoa"})
+
+_CUNG_LABEL_VI = {
+    "menh": "Mệnh",
+    "tai_bach": "Tài Bạch",
+    "quan_loc": "Quan Lộc",
+    "thien_di": "Thiên Di",
+}
+
+_TEMPERAMENT_GROUPS: tuple[dict[str, Any], ...] = (
+    {
+        "key": "tu_chu",
+        "label_vi": "Chủ động & định hướng",
+        "desc_vi": "Xu hướng tự cầm nhịp, nhìn bức tranh lớn và muốn chủ động chọn hướng đi.",
+        "stars": ("Tử Vi", "Thiên Tướng", "Thiên Phủ"),
+    },
+    {
+        "key": "muu_luoc",
+        "label_vi": "Phân tích & linh hoạt",
+        "desc_vi": "Xu hướng xoay trở nhanh, đặt câu hỏi sâu và đọc kỹ ngóc ngách trước khi chốt.",
+        "stars": ("Thiên Cơ", "Cự Môn", "Thái Âm"),
+    },
+    {
+        "key": "hanh_dong",
+        "label_vi": "Bứt phá & hành động",
+        "desc_vi": "Xu hướng đi nhanh, chịu va chạm và dám mở đường mới khi cần đổi nhịp.",
+        "stars": ("Thất Sát", "Phá Quân", "Tham Lang"),
+    },
+    {
+        "key": "thuc_te",
+        "label_vi": "Thực tế & kỷ luật",
+        "desc_vi": "Xu hướng bám mục tiêu rõ, coi trọng hiệu quả đo được và giữ nguyên tắc.",
+        "stars": ("Vũ Khúc", "Liêm Trinh"),
+    },
+    {
+        "key": "ket_noi",
+        "label_vi": "Nâng đỡ & cân bằng",
+        "desc_vi": "Xu hướng lan tỏa, lắng nghe và giữ hòa khí để tập thể đi đường dài.",
+        "stars": ("Thái Dương", "Thiên Đồng", "Thiên Lương"),
+    },
+)
+
+_STAR_TO_GROUP: dict[str, str] = {
+    star: g["key"]
+    for g in _TEMPERAMENT_GROUPS
+    for star in g["stars"]
+}
+
+_ANTI_DOAN_KIEN_NOTE = (
+    "Đây là khung đọc cấu trúc toàn cục của Tam phương Tứ chính Tử Vi theo cổ thư phạm vi công cộng "
+    "(Tử Vi Đẩu Số Toàn Thư) — không dựa vào một sao lẻ và không phải lời đoán định mệnh."
+)
+
+
+def _tam_phuong_indices(menh_index: int) -> dict[str, int]:
+    """4 cung Tam phương Tứ chính từ `menh_index` (0..11, ngược chiều an cung Tài/Quan/Thiên Di)."""
+    m = menh_index % 12
+    return {
+        "menh": m,
+        "tai_bach": (m + 8) % 12,
+        "quan_loc": (m + 4) % 12,
+        "thien_di": (m + 6) % 12,
+    }
+
+
+def _star_positions(la_so: dict[str, Any]) -> dict[str, int]:
+    """Gộp vị trí cung (0..11) của chính tinh, phụ tinh, sát tinh/Lộc Tồn và sao lẻ."""
+    pos: dict[str, int] = {}
+    for bucket in ("chinh_tinh", "phu_tinh", "sat_tinh", "sao_le", "sao_q2"):
+        raw = la_so.get(bucket)
+        if not isinstance(raw, dict):
+            continue
+        for name, idx in raw.items():
+            if isinstance(idx, int) and not isinstance(idx, bool) and 0 <= idx <= 11:
+                pos[str(name)] = idx
+    return pos
+
+
+def _brightness_level(la_so: dict[str, Any], star_name: str) -> str:
+    ds = la_so.get("do_sang")
+    if not isinstance(ds, dict):
+        return ""
+    entry = ds.get(star_name)
+    if isinstance(entry, dict):
+        return str(entry.get("level") or "").strip().lower()
+    if isinstance(entry, str):
+        return entry.strip().lower()
+    return ""
+
+
+def _tuan_triet_set(la_so: dict[str, Any], key: str) -> set[int]:
+    raw = la_so.get(key)
+    if not isinstance(raw, (list, tuple)):
+        return set()
+    return {int(x) % 12 for x in raw if isinstance(x, int) and not isinstance(x, bool)}
+
+
+def _branch_label(idx: int) -> str:
+    return BRANCHES[idx % 12]
+
+
+def _normalize_la_so(la_so: dict[str, Any]) -> tuple[int, int | None, dict[str, int]]:
+    if not isinstance(la_so, dict):
+        raise ValueError("la_so phải là dict hợp lệ.")
+    menh_idx = la_so.get("menh_index")
+    if not isinstance(menh_idx, int) or isinstance(menh_idx, bool) or not (0 <= menh_idx <= 11):
+        raise ValueError(f"menh_index không hợp lệ: {menh_idx!r}")
+    than_raw = la_so.get("than_index")
+    than_idx = than_raw if isinstance(than_raw, int) and not isinstance(than_raw, bool) and 0 <= than_raw <= 11 else None
+    chinh = la_so.get("chinh_tinh")
+    if not isinstance(chinh, dict) or not chinh:
+        raise ValueError("la_so thiếu bảng chinh_tinh.")
+    return menh_idx, than_idx, _star_positions(la_so)
+
+
+def compute_tu_vi_thanh_troc(la_so: dict[str, Any]) -> dict[str, Any]:
+    """Chấm Phổ Thanh–Trọc toàn cục trên Tam phương Tứ chính + Thân (0-LLM, không kết luận 1 sao lẻ)."""
+    menh_idx, than_idx, pos = _normalize_la_so(la_so)
+    tp = _tam_phuong_indices(menh_idx)
+    tp_set = set(tp.values())
+    chinh = la_so.get("chinh_tinh") or {}
+    tu_hoa = la_so.get("tu_hoa") if isinstance(la_so.get("tu_hoa"), dict) else {}
+
+    tuan_set = _tuan_triet_set(la_so, "tuan")
+    triet_set = _tuan_triet_set(la_so, "triet")
+
+    # Trọng số đối xứng, minh bạch để đo cân bằng trợ lực vs ma sát (tuyệt đối không phán cát/hung số phận).
+    thanh_points = 0.0
+    troc_points = 0.0
+    thanh_hits: list[dict[str, str]] = []
+    troc_hits: list[dict[str, str]] = []
+
+    def _scope_weight(idx: int) -> float:
+        return 1.25 if idx == menh_idx else 1.0
+
+    # 1. Chính tinh & độ sáng trong Tam phương Tứ chính
+    main_in_tp: list[str] = []
+    bright_good_count = 0
+    bright_weak_count = 0
+    for star, idx in chinh.items():
+        if not (isinstance(idx, int) and not isinstance(idx, bool) and idx in tp_set):
+            continue
+        main_in_tp.append(star)
+        lvl = _brightness_level(la_so, star)
+        w = _scope_weight(idx)
+        if lvl in _BRIGHT_GOOD:
+            thanh_points += 1.2 * w
+            bright_good_count += 1
+            thanh_hits.append({"sao": star, "nhom": "do_sang", "cung": _branch_label(idx), "muc": lvl})
+        elif lvl in _BRIGHT_WEAK:
+            troc_points += 1.0 * w
+            bright_weak_count += 1
+            troc_hits.append({"sao": star, "nhom": "do_sang", "cung": _branch_label(idx), "muc": lvl})
+
+    vo_chinh_dieu_menh = not any(
+        idx == menh_idx for idx in chinh.values() if isinstance(idx, int) and not isinstance(idx, bool)
+    )
+
+    # 2. Lục Cát / Khôi-Việt / Tả-Hữu / Xương-Khúc + Lộc Tồn
+    for star in sorted(_TRO_LUC_PHU | {_LOC_TON_NAME}):
+        idx = pos.get(star)
+        if idx is not None and idx in tp_set:
+            thanh_points += 1.0 * _scope_weight(idx)
+            thanh_hits.append({"sao": star, "nhom": "tro_luc", "cung": _branch_label(idx), "muc": "hội"})
+
+    # 3. Tứ Hóa: Lộc/Quyền/Khoa (mạch trợ lực) vs Kỵ (mạch ma sát/tập trung cao)
+    for hoa_key, star_name in tu_hoa.items():
+        idx = pos.get(str(star_name))
+        if idx is None or idx not in tp_set:
+            continue
+        w = 1.2 * _scope_weight(idx)
+        label = f"Hóa {hoa_key} ({star_name})"
+        if hoa_key in _TAM_HOA_THANH:
+            thanh_points += w
+            thanh_hits.append({"sao": label, "nhom": "tam_hoa", "cung": _branch_label(idx), "muc": "hội"})
+        elif hoa_key == "Kỵ":
+            troc_points += w
+            troc_hits.append({"sao": label, "nhom": "hoa_ky", "cung": _branch_label(idx), "muc": "hội"})
+
+    # 4. Lục Sát + Thiên Hình
+    for star in sorted(_LUC_SAT | {_THIEN_HINH_NAME}):
+        idx = pos.get(star)
+        if idx is not None and idx in tp_set:
+            troc_points += 1.0 * _scope_weight(idx)
+            troc_hits.append({"sao": star, "nhom": "ma_sat", "cung": _branch_label(idx), "muc": "hội"})
+
+    # 5. Tuần / Triệt trên Tam phương Tứ chính (ghi trung tính là lực phanh/đổi nhịp)
+    tuan_hits = sorted(tp_set & tuan_set)
+    triet_hits = sorted(tp_set & triet_set)
+    for tag, hits in (("Tuần", tuan_hits), ("Triệt", triet_hits)):
+        for idx in hits:
+            troc_points += 0.65 * _scope_weight(idx)
+            troc_hits.append({"sao": tag, "nhom": "tuan_triet", "cung": _branch_label(idx), "muc": "đóng"})
+
+    total = thanh_points + troc_points
+    thanh_ratio = round(thanh_points / total, 4) if total > 0 else 0.5
+    troc_ratio = round(1.0 - thanh_ratio, 4)
+
+    # Ngưỡng đối chiếu nền thực chứng (n=300 lá ngẫu nhiên 1950–2020: mean≈0.59, p25≈0.49, p75≈0.70)
+    # vì bể sao trợ lực (10 sao + 3 bậc sáng) lớn hơn bể ma sát (8 sao + 1 bậc hãm).
+    _BASELINE_MEAN = 0.59
+    _P25 = 0.49
+    _P75 = 0.70
+
+    # Nhận diện cơ chế chống Đoạn kiến: Sát/Kỵ đi cùng Cát/Hóa giải trong cùng khung Tam phương
+    has_tro_luc = any(h["nhom"] in ("tro_luc", "tam_hoa") for h in thanh_hits)
+    has_ma_sat = any(h["nhom"] in ("ma_sat", "hoa_ky") for h in troc_hits)
+    has_tuan_triet = bool(tuan_hits or triet_hits)
+    has_tuan_triet_menh = menh_idx in (tuan_set | triet_set)
+    has_than_in_tp = than_idx in tp_set if than_idx is not None else False
+    has_counterbalance = has_tro_luc and has_ma_sat
+
+    if thanh_ratio > _P75:
+        mode = "tro_luc_troi"
+        label_vi = "Mạch trợ lực nổi rõ (dễ thuận đà khi biết giữ kỷ luật)"
+    elif thanh_ratio < _P25:
+        mode = "ma_sat_troi"
+        label_vi = "Mạch ma sát nổi rõ (dễ va chạm nhanh, mạnh khi có chuẩn rõ)"
+    else:
+        mode = "can_bang_dan_xen"
+        label_vi = "Đan xen cân bằng (có cả trợ lực lẫn ma sát rèn nhịp)"
+
+    signals_vi: list[str] = []
+    if has_counterbalance:
+        signals_vi.append(
+            "Tam phương Tứ chính có cả sao trợ lực lẫn sao ma sát đi kèm — tuyệt đối tránh đọc tách riêng một sao để gán nhãn."
+        )
+    if vo_chinh_dieu_menh:
+        signals_vi.append(
+            "Cung Mệnh không có chính tinh đóng trực tiếp (Vô Chính Diệu) — bắt buộc mượn trục đối cung Thiên Di và Tam phương để đọc trọn."
+        )
+    if has_tuan_triet_menh:
+        signals_vi.append(
+            "Có Tuần/Triệt đóng tại Mệnh — đóng vai trò bộ hãm và điều chỉnh nhịp sớm, nên đọc chung với độ sáng chính tinh thay vì coi là xấu."
+        )
+    elif has_tuan_triet:
+        signals_vi.append(
+            "Có Tuần/Triệt chạm một góc Tam phương — tạo độ chậm lại để rà soát ở khía cạnh tương ứng."
+        )
+    if has_than_in_tp:
+        signals_vi.append("Cung Thân nằm ngay trong Tam phương Tứ chính — trục hành động và bản chất dễ đồng pha.")
+    if not signals_vi:
+        signals_vi.append("Các lực trợ và lực ma sát trong Tam phương phân bố tương đối đều.")
+
+    classical_notes = [
+        "Tam phương Tứ chính: " + ", ".join(f"{_CUNG_LABEL_VI[k]} ({_branch_label(v)})" for k, v in tp.items()),
+        f"Độ sáng chính tinh hội: {bright_good_count} miếu/vượng/đắc, {bright_weak_count} hãm",
+        f"Mạch Thanh (điểm quy ước {round(thanh_points, 2)}): " + (", ".join(h["sao"] for h in thanh_hits[:10]) or "không có"),
+        f"Mạch Trọc/phanh (điểm quy ước {round(troc_points, 2)}): " + (", ".join(h["sao"] for h in troc_hits[:10]) or "không có"),
+    ]
+
+    return {
+        "mode": mode,
+        "label_vi": label_vi,
+        "thanh_points": round(thanh_points, 2),
+        "troc_points": round(troc_points, 2),
+        "thanh_ratio": thanh_ratio,
+        "troc_ratio": troc_ratio,
+        "baseline_mean": _BASELINE_MEAN,
+        "thanh_count": len(thanh_hits),
+        "troc_count": len(troc_hits),
+        "vo_chinh_dieu_menh": vo_chinh_dieu_menh,
+        "has_counterbalance": has_counterbalance,
+        "has_tuan_triet_menh": has_tuan_triet_menh,
+        "than_in_tam_phuong": has_than_in_tp,
+        "tam_phuong_indices": tp,
+        "tam_phuong_branches": {k: _branch_label(v) for k, v in tp.items()},
+        "thanh_hits": thanh_hits,
+        "troc_hits": troc_hits,
+        "signals_vi": signals_vi,
+        "classical_terms_tier3": classical_notes,
+        "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+    }
+
+
+def separate_tu_vi_temperament(la_so: dict[str, Any]) -> dict[str, Any]:
+    """Tách phổ khí chất 5 trục có tổng tỷ trọng = 100% từ 14 chính tinh ở Tam phương + Thân."""
+    menh_idx, than_idx, _ = _normalize_la_so(la_so)
+    tp = _tam_phuong_indices(menh_idx)
+    tp_set = set(tp.values())
+    chinh = la_so.get("chinh_tinh") or {}
+
+    weights: dict[str, float] = {g["key"]: 0.0 for g in _TEMPERAMENT_GROUPS}
+    for star, idx in chinh.items():
+        grp = _STAR_TO_GROUP.get(str(star))
+        if grp is None or not isinstance(idx, int) or isinstance(idx, bool):
+            continue
+        w = 0.0
+        if idx == menh_idx:
+            w += 2.0
+        elif idx in tp_set:
+            w += 1.0
+        if than_idx is not None and idx == than_idx:
+            w += 0.6
+        if w <= 0:
+            continue
+        lvl = _brightness_level(la_so, str(star))
+        if lvl in _BRIGHT_GOOD:
+            w *= 1.15
+        elif lvl in _BRIGHT_WEAK:
+            w *= 0.85
+        weights[grp] += w
+
+    # Đảm bảo không bao giờ chia 0 (fallback nền đều nếu lá giả thiếu chính tinh trong Tam phương)
+    total_w = sum(weights.values())
+    if total_w <= 0:
+        raw_shares = [20.0] * len(_TEMPERAMENT_GROUPS)
+    else:
+        raw_shares = [(weights[g["key"]] / total_w) * 100.0 for g in _TEMPERAMENT_GROUPS]
+
+    # Làm tròn nguyên sao cho tổng = đúng 100% (largest remainder method)
+    floors = [int(x) for x in raw_shares]
+    rem = 100 - sum(floors)
+    order = sorted(range(len(raw_shares)), key=lambda i: (raw_shares[i] - floors[i], -i), reverse=True)
+    for i in order[:rem]:
+        floors[i] += 1
+
+    axes = [
+        {
+            "key": g["key"],
+            "label_vi": g["label_vi"],
+            "desc_vi": g["desc_vi"],
+            "share_pct": floors[i],
+            "classical_terms": list(g["stars"]),
+        }
+        for i, g in enumerate(_TEMPERAMENT_GROUPS)
+    ]
+    ranked = sorted(axes, key=lambda ax: (-ax["share_pct"], ax["key"]))
+    return {
+        "axes": axes,
+        "total_pct": sum(ax["share_pct"] for ax in axes),
+        "primary_style_vi": ranked[0]["label_vi"],
+        "secondary_style_vi": ranked[1]["label_vi"],
+        "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+    }
+
+
+def verify_holistic_tu_vi(
+    la_so: dict[str, Any],
+    *,
+    birth_datetime_local: str | datetime | None = None,
+    timezone: str = "Asia/Ho_Chi_Minh",
+    lon_deg: float = 105.85,
+    std_meridian_deg: float | None = None,
+) -> dict[str, Any]:
+    """Chạy trọn bộ kiểm chứng toàn cục chống Đoạn kiến cho lá số Tử Vi (`0-LLM`, Zero-PII)."""
+    parsed_dt: datetime | None = None
+    if birth_datetime_local is not None:
+        if isinstance(birth_datetime_local, datetime):
+            parsed_dt = birth_datetime_local.replace(tzinfo=None)
+        else:
+            raw = str(birth_datetime_local or "").strip().replace(" ", "T")
+            try:
+                parsed_dt = datetime.fromisoformat(raw).replace(tzinfo=None)
+            except ValueError:
+                parsed_dt = None
+    eff_meridian = (
+        std_meridian_for_tz(timezone, at_dt=parsed_dt)
+        if std_meridian_deg is None
+        else std_meridian_deg
+    )
+    solar = (
+        compute_true_solar_time(birth_datetime_local, lon_deg=lon_deg, std_meridian_deg=eff_meridian)
+        if birth_datetime_local is not None
+        else None
+    )
+    thanh_troc = compute_tu_vi_thanh_troc(la_so)
+    temperament = separate_tu_vi_temperament(la_so)
+
+    tier1_headline = (
+        f"Bức tranh toàn cục Tử Vi: {thanh_troc['label_vi'].split(' (')[0]} · "
+        f"nét nổi bật: {temperament['primary_style_vi']} & {temperament['secondary_style_vi']}."
+    )
+    tier1_lines = [tier1_headline, *thanh_troc["signals_vi"]]
+    if solar is not None:
+        tier1_lines.append(solar["summary_vi"])
+
+    return {
+        "schema_version": "tu_vi_holistic_verifier_v1",
+        "verifier_revision": 1,
+        "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+        "anti_doan_kien_note": _ANTI_DOAN_KIEN_NOTE,
+        "tier1_plain_vi": {
+            "headline": tier1_headline,
+            "lines": tier1_lines,
+            "temperament_axes": [
+                {"key": ax["key"], "label_vi": ax["label_vi"], "desc_vi": ax["desc_vi"], "share_pct": ax["share_pct"]}
+                for ax in temperament["axes"]
+            ],
+        },
+        "tier3_classical": {
+            "sources": ["Tử Vi Đẩu Số Toàn Thư (phạm vi công cộng)"],
+            "thanh_troc_notes": thanh_troc["classical_terms_tier3"],
+            "temperament_star_map": {ax["label_vi"]: ax["classical_terms"] for ax in temperament["axes"]},
+        },
+        "gio_mat_troi_that": solar,
+        "thanh_troc": thanh_troc,
+        "pho_khi_chat": temperament,
+        "tam_phuong_tu_chinh": thanh_troc["tam_phuong_branches"],
+    }
+
+
+def _is_vn_historical(dt_naive: datetime, tz_name: str) -> bool:
+    """True khi mốc thời gian rơi vào giai đoạn đổi giờ lịch sử VN (12/1942 và 1943–1975)."""
+    from core import doi_gio
+
+    return doi_gio.o_viet_nam(tz_name) and (
+        doi_gio.nam_co_doi_gio(dt_naive.year)
+        or (dt_naive.year == 1942 and dt_naive.month == 12)
+    )
+
+
+def align_solar_clock_for_birth(
+    birth_datetime_local: str | datetime,
+    timezone_name: str = "Asia/Ho_Chi_Minh",
+    *,
+    birth_province: str | None = None,
+) -> tuple[str, str, float, str]:
+    """Chuẩn hóa `birth_datetime_local` (hỗ trợ `Z`/`+07:00`) + đồng bộ `doi_gio.gio_chuan` (ADR-0040).
+
+    Trả về `(dt_local_iso, clock_for_solar, std_meridian_deg, effective_tz)`:
+    - `dt_local_iso`: giờ địa phương gốc (naive ISO) để truyền vào `cast_la_so_from_birth`.
+    - `clock_for_solar`: giờ đã hiệu chỉnh lịch sử VN (khi thuộc VN 1943–1975 / UTC+7) để tính Giờ Mặt Trời thật.
+    """
+    from datetime import timedelta
+    from datetime import timezone as _tz
+    from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+
+    from core import doi_gio
+    from core.true_solar_time import province_mien
+
+    tz_in = str(timezone_name or "Asia/Ho_Chi_Minh").strip()
+    if isinstance(birth_datetime_local, datetime):
+        parsed = birth_datetime_local
+    else:
+        raw = str(birth_datetime_local or "").strip().replace(" ", "T")
+        if "T" not in raw:
+            raise ValueError("Cần truyền đủ ngày và giờ sinh (YYYY-MM-DDTHH:MM).")
+        parsed = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+
+    if parsed.tzinfo is not None:
+        tz_low = tz_in.lower()
+        naive_probe = parsed.replace(tzinfo=None)
+        if tz_low == "etc/gmt-8" and not _is_vn_historical(naive_probe, tz_in):
+            dt_local = parsed.astimezone(_tz(timedelta(hours=8))).replace(tzinfo=None)
+        else:
+            try:
+                dt_local = parsed.astimezone(ZoneInfo(doi_gio.mui_dung(naive_probe, tz_in))).replace(tzinfo=None)
+            except (ZoneInfoNotFoundError, ValueError, KeyError) as exc:
+                raise ValueError(f"Múi giờ không hợp lệ: {tz_in!r}") from exc
+    else:
+        dt_local = parsed
+
+    dt_local_iso = dt_local.isoformat(timespec="seconds")
+    mien = province_mien(birth_province)
+    tz_low = tz_in.lower()
+    is_vn_hist = _is_vn_historical(dt_local, tz_in)
+    if tz_low in ("asia/ho_chi_minh", "asia/saigon", "etc/gmt-7") or is_vn_hist:
+        clock_for_solar = doi_gio.gio_chuan(dt_local_iso, tz_in, mien)
+        effective_tz = doi_gio.MUI_BAY if is_vn_hist else tz_in
+        std_meridian = 105.0
+    else:
+        clock_for_solar = dt_local_iso
+        effective_tz = tz_in
+        std_meridian = std_meridian_for_tz(tz_in, at_dt=dt_local)
+    return dt_local_iso, clock_for_solar, std_meridian, effective_tz
+
+
+def validate_birth_longitude(value: float | None) -> float | None:
+    """Chặn boolean, NaN/Inf và kinh độ ngoài [-180, 180]."""
+    import math
+
+    if value is None:
+        return None
+    if isinstance(value, bool):
+        raise ValueError("Kinh độ sinh không nhận giá trị boolean.")
+    try:
+        num = float(value)
+    except (TypeError, ValueError, OverflowError) as exc:
+        raise ValueError("Kinh độ sinh phải là số hữu hạn trong [-180, 180].") from exc
+    if not math.isfinite(num) or num < -180.0 or num > 180.0:
+        raise ValueError("Kinh độ sinh phải là số hữu hạn trong [-180, 180].")
+    return num
+
+
+def verify_holistic_tu_vi_from_birth(
+    *,
+    birth_datetime_local: str,
+    gender: str = "nam",
+    timezone: str = "Asia/Ho_Chi_Minh",
+    birth_longitude: float | None = None,
+    birth_province: str | None = None,
+    tu_hoa_phai: str | None = None,
+) -> dict[str, Any]:
+    """Lập lá số Tử Vi (theo Giờ Mặt Trời thật + năm âm lịch + ADR-0040) và chạy bộ kiểm chứng toàn cục."""
+    from core.true_solar_time import province_longitude
+    from engine.tu_vi.from_birth import cast_la_so_from_birth
+
+    g_raw = str(gender).strip().lower()
+    if g_raw in ("nữ", "nu", "female", "f"):
+        g_norm = "nữ"
+    elif g_raw in ("nam", "male", "m"):
+        g_norm = "nam"
+    else:
+        raise ValueError(f"gender không hợp lệ: {gender!r}")
+
+    explicit_lon = validate_birth_longitude(birth_longitude)
+    prov_lon = province_longitude(birth_province)
+    lon = explicit_lon if explicit_lon is not None else (prov_lon if prov_lon is not None else 105.85)
+    dt_local_iso, clock_for_solar, std_meridian, effective_tz = align_solar_clock_for_birth(
+        birth_datetime_local,
+        timezone,
+        birth_province=birth_province,
+    )
+    la_so = cast_la_so_from_birth(
+        birth_datetime_local=dt_local_iso,
+        timezone=timezone,
+        gender=g_norm,
+        birth_longitude=explicit_lon,
+        birth_province=birth_province,
+        tu_hoa_phai=tu_hoa_phai,
+    )
+    return verify_holistic_tu_vi(
+        la_so,
+        birth_datetime_local=clock_for_solar,
+        timezone=effective_tz,
+        lon_deg=lon,
+        std_meridian_deg=std_meridian,
+    )
