@@ -2,17 +2,21 @@ from __future__ import annotations
 
 import json
 import logging
+import math
 import os
 import re
 import time
 from contextlib import asynccontextmanager
 from datetime import datetime, timedelta, timezone
-from typing import Literal, Optional
+from typing import Any, Literal, Optional
 from uuid import uuid4
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError, available_timezones
 
 from fastapi import FastAPI, Request, Response, HTTPException, Depends, Query
+from fastapi.encoders import jsonable_encoder
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field, field_validator
 
 from api.schemas import (
@@ -234,6 +238,25 @@ async def lifespan(_: FastAPI):
 
 
 app = FastAPI(title="YI-CHRONOS MVP", version=ALGORITHM_VERSION, lifespan=lifespan)
+
+
+def _sanitize_validation_json(obj: Any) -> Any:
+    """Chuyển float không hữu hạn (NaN/Inf) hoặc bytes sang chuỗi để HTTP 422 không nổ ValueError 500."""
+    if isinstance(obj, float):
+        return str(obj) if not math.isfinite(obj) else obj
+    if isinstance(obj, (bytes, bytearray)):
+        return obj.decode("utf-8", errors="replace")
+    if isinstance(obj, dict):
+        return {k: _sanitize_validation_json(v) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return [_sanitize_validation_json(v) for v in obj]
+    return obj
+
+
+@app.exception_handler(RequestValidationError)
+async def _safe_request_validation_handler(_request: Request, exc: RequestValidationError) -> JSONResponse:
+    safe_errors = _sanitize_validation_json(jsonable_encoder(exc.errors()))
+    return JSONResponse(status_code=422, content={"detail": safe_errors})
 _cors_env = os.environ.get("YI_CHRONOS_CORS_ORIGINS", "")
 _CORS_ORIGINS = [o.strip() for o in _cors_env.split(",") if o.strip()] or [
     "http://localhost:5173",
