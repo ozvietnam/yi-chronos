@@ -90,7 +90,7 @@ async function runThaiAt() {
   <section class="tt-panel" aria-label="Tam Thức">
     <header class="tt-header">
       <div>
-        <h2 class="tt-title">Tam Thức (大六壬 · 太乙神數)</h2>
+        <h2 class="tt-title">Tam Thức</h2>
         <p class="tt-subtitle">
           Giải phẫu đại số <strong>720</strong> khóa Đại Lục Nhâm (9 Tông Môn, 12 Thiên Tướng) &
           chu kỳ <strong>72</strong> cục / <strong>360</strong> năm Thái Ất Niên Gia (kết nối Kỳ Môn).

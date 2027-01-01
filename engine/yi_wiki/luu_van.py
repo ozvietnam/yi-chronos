@@ -92,7 +92,7 @@ VONG_PARADIGM = {
         "ten": "Quẻ Vũ trụ",
         "doi_moi_khi": "Mỗi 2 tiếng",
         "phan_anh": "Tượng vũ trụ thuần — không cá nhân hóa",
-        "paradigm": "Chung cho mọi người gieo cùng giờ. KHÔNG dành riêng bạn.",
+        "paradigm": "Chung cho mọi người gieo cùng giờ. KHÔNG dành riêng cho bạn.",
     },
     "cong_huong": {
         "ten": "Quẻ Cộng hưởng Tam Tài",

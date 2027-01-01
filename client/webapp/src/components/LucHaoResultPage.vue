@@ -686,7 +686,7 @@ function downloadMarkdown() {
           </tbody>
         </table>
 
-        <h4>伏神 (Phục thần) — Lục thân ẩn</h4>
+        <h4>Phục thần — Lục thân ẩn</h4>
         <div v-if="!result.jingfang_scaffold.hidden_lines.length" class="jf-empty">
           Quẻ Chánh hiển hiện đầy đủ 5 lục thân — không có Phục thần.
         </div>

@@ -275,7 +275,7 @@ async function runSearch() {
   <section class="tb-panel" aria-label="Thiết Bản Thần Số">
     <header class="tb-header">
       <div>
-        <h2 class="tb-title">Thiết Bản Thần Số (鐵板神數)</h2>
+        <h2 class="tb-title">Thiết Bản Thần Số</h2>
         <p class="tb-subtitle">
           Kho đối chiếu bản in gốc <strong>18.767</strong> điều văn (12.009 bản chính + 6.758 bản đồ giải) ·
           Khung <strong>Khảo Khắc</strong> (96 sơ khắc 8×12 / 120 tiểu khắc 10×12).
@@ -443,7 +443,7 @@ async function runSearch() {
     </div>
 
     <div v-if="activeTab === 'kao-khac' && kaoKhac" class="tb-result">
-      <h3>Kết quả Khảo Khắc (考刻)</h3>
+      <h3>Kết quả Khảo Khắc</h3>
       <p><strong>Trụ năm:</strong> {{ kaoKhac.nam_tru }} · <strong>Quẻ:</strong> {{ kaoKhac.que }} · <strong>Trạng thái:</strong> {{ kaoKhac.ket_qua }}</p>
       <p v-if="kaoKhac.sinh_tieu_du_doan"><strong>Hào Phụ Mẫu dự đoán:</strong> {{ kaoKhac.sinh_tieu_du_doan }} ({{ formatNguonPhuMau(kaoKhac.nguon_phu_mau) }})</p>
       <div v-if="kaoKhac.cha || kaoKhac.me" class="tb-dv-list">
