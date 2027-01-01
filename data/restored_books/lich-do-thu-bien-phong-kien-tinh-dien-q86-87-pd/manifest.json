@@ -1,0 +1,25 @@
+{
+  "book_id": "lich-do-thu-bien-phong-kien-tinh-dien-q86-87-pd",
+  "title_vi": "Đồ Thư Biên Quyển 86–87 (Phong Kiến Cương Chế, Hương Toại & Tỉnh Điền Quân Điền)",
+  "title_orig": "Do Thu Bien Quyen 86-87 (Phong Kien Cuong Che, Huong Toai & Tinh Dien Quan Dien)",
+  "author": "Chương Hoàng",
+  "author_vi": "Chương Hoàng (Minh) biên soạn · Khâm Định Tứ Khố Toàn Thư",
+  "era_vi": "Minh (Đồ Thư Biên · Tử Bộ Loại Thư Loại)",
+  "school": "phong_thuy",
+  "subject_id": "lich_phong_thuy",
+  "source_edition": "Đồ Thư Biên (Khâm Định Tứ Khố Toàn Thư · Quyển 86–87 · Tử Bộ Loại Thư Loại)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Đồ Thư Biên Quyển 86–87 của Chương Hoàng trên bản Khâm Định Tứ Khố Toàn Thư: gộp chung đạt 49.078 ký tự (49.079 gồm xuống dòng cuối) trên 180 dòng với 48.425 chữ Hán (48.259 thông dụng, 96 mở rộng A, 43 mở rộng B, 27 mở rộng D), 15 ô vuông khuyết chữ và 13 thẻ mục lục (thuần văn bỏ thẻ và chú đạt 44.919 ký tự / 164 dòng / 44.635 chữ Hán / 12 ô vuông). Quyển 86 dài 25.516 ký tự / 85 dòng / 25.107 chữ Hán / 9 ô vuông (17 dấu neo đồ biểu, 101 tiểu chú); Quyển 87 dài 23.561 ký tự / 95 dòng / 23.318 chữ Hán / 6 ô vuông (21 dấu neo đồ biểu, 44 tiểu chú). Trình bày trọn Cửu Kỳ Cửu Phục – Tử Vi Viên, Câu Cổ 3-4-5, Tài Sư 9 Đẳng Thổ, Lục Hương Lục Toại 150.000 Hộ, 1.600 Đồng Vương Kỳ, Hoàng Chung – Đại Lữ – Thái Thốc, Tỉnh Điền Bộ 9 – Câu Tuất Bộ 10 gắn Quẻ Sư Địa Trung Hữu Thủy và Ngư Lân Đồ Sách. Tủ sách Lịch Pháp & Phong Thủy.",
+  "bytes_utf8": 46640
+}
