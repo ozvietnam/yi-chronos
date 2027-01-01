@@ -1,0 +1,25 @@
+{
+  "book_id": "kinh-dich-nho-mon-su-than-truong-tong-chinh-pd",
+  "title_vi": "Nho Môn Sự Thân (Khâm Định Tứ Khố · Trương Tòng Chính · Lục Môn Tam Pháp & 139 Y Án Lâm Sàng)",
+  "title_orig": "Nho Mon Su Than (Kham Dinh Tu Kho · Truong Tong Chinh · Luc Mon Tam Phap & 139 Y An Lam Sang)",
+  "author": "Trương Tòng Chính",
+  "author_vi": "Trương Tòng Chính (Trương Tử Hòa · Kim) biên soạn · Thiệu Phụ viết tự · Khâm Định Tứ Khố Toàn Thư",
+  "era_vi": "Kim – Nguyên (Công Hạ Học Phái · Kim Nguyên Tứ Đại Gia) · Bản Khâm Định Tứ Khố Toàn Thư",
+  "school": "dong_y_van_khi",
+  "subject_id": "kinh_dich",
+  "source_edition": "Nho Môn Sự Thân (Khâm Định Tứ Khố Toàn Thư · Tử Bộ Y Gia Loại · Đề Yếu + Nguyên Tự Thiệu Phụ 1541 + 15 Quyển Chính Văn)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Nho Môn Sự Thân 15 quyển của Trương Tòng Chính (Đới Nhân) trên bản Khâm Định Tứ Khố Toàn Thư (Đề Yếu Càn Long 43 / 1778, Nguyên Tự Thiệu Phụ năm Gia Tĩnh Tân Sửu 1541 và trọn Q.1–Q.15): bóc tách viền điều hướng từ 8.835 dòng tệp nguồn (156.646 ký tự) còn 8.737 dòng nội dung chính đạt 136.668 ký tự văn bản (bỏ thẻ & nhãn chú, gồm nội dung 964 chú nhỏ), gồm 136.660 chữ Hán sạch (135.828 thông dụng, 523 A, 247 B, 1 C, 32 D, 14 E, 15 F), 118 lượt gọi 22 mã bản khắc Tứ Khố, đúng 6 ô vuông khuyết chữ ở Q.1 (2), Q.3 (1), Q.6 (1), Q.15 (2) và 0 ký tự vùng riêng. Bao quát 30 thiên lý luận Q.1–Q.3 (Thất Phương Thập Tễ, Công Lý – Phát Biểu, Tam Pháp Hãn Thổ Hạ, Ngũ Chí Tương Thắng tâm lý trị liệu, Bổ Luận 29 của môn nhân đất Ốc năm Trinh Hựu), đúng 100 mục Thập Hình Tam Liệu (Q.4–Q.5), 139 y án lâm sàng đánh số tới 139 (Q.6–Q.8), Báng Tam Pháp (Q.9), Lục Môn Dược Phương & Ngũ Tiết (Q.10), Tam Tễ Q.12 (439 chú nhỏ), Tam Tiêu Luận của Lưu Hà Gian qua Ma Tri Kỷ – Mục Tử Chiêu (Q.13), Biện 12 Kinh Thủy Hỏa – Thập Bát Phản – Ngũ Khổ Lục Tân (Q.14) và đủ 18 mục ngoại khoa – tịch cốc Q.15 (465 chú nhỏ). Tủ sách Kinh Dịch & Đông Y Ngũ Vận Lục Khí.",
+  "bytes_utf8": 37535
+}

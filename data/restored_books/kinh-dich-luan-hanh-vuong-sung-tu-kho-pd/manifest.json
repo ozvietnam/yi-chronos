@@ -1,0 +1,25 @@
+{
+  "book_id": "kinh-dich-luan-hanh-vuong-sung-tu-kho-pd",
+  "title_vi": "Luận Hành Toàn Biên (Khâm Định Tứ Khố · Vương Sung Soạn · 30 Quyển 85 Thiên)",
+  "title_orig": "Luan Hanh Toan Bien (Kham Dinh Tu Kho · Vuong Sung Soan · 30 Quyen 85 Thien)",
+  "author": "Vương Sung",
+  "author_vi": "Vương Sung (tự Trọng Nhậm · Đông Hán) · Dương Văn Xương (1045) hiệu hậu tự · Khâm Định Tứ Khố Toàn Thư",
+  "era_vi": "Đông Hán (27–97 SCN) – Bắc Tống Khánh Lịch thứ 5 (1045 · Hậu Tự) · Bản Khâm Định Tứ Khố Toàn Thư",
+  "school": "chu_dich",
+  "subject_id": "kinh_dich",
+  "source_edition": "Luận Hành 30 Quyển 85 Thiên (Khâm Định Tứ Khố Toàn Thư · Tử Bộ Tạp Gia Loại · Vương Sung soạn)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ 30 quyển phân mục Luận Hành trên Khâm Định Tứ Khố Toàn Thư (tách riêng tệp tổng hợp cuối kho để chống đếm trùng): 85 thiên mục lục (84 thiên chính văn + thiên Chiêu Trí thất truyền tại Q.15 + Luận Hành Hậu Tự 1045 của Dương Văn Xương), 490 dòng sạch, 213.694 ký tự thô / 213.160 bỏ thẻ / 212.360 không khoảng trắng, 212.190 chữ Hán (211.653 thông dụng, 366 A, 143 B, 23 C, 1 D, 4 F), 40 lượt 12 ký hiệu bản khắc, 0 ô vuông, 3 dòng chứa 4 ký tự cấu trúc ghép chữ cổ và 0 ký tự vùng riêng. Bao quát Mệnh Lộc Bẩm Khí, Chín Thiên Hư Tăng, Đàm Thiên Cửu Châu, Tự Nhiên Nguyên Khí, Cật Thuật Đồ Trạch, Bốc Phệ, Chính Thuyết Hà Đồ Chu Dịch và Tự Kỷ Thiên. Tủ sách Kinh Dịch & Triết học.",
+  "bytes_utf8": 23773
+}

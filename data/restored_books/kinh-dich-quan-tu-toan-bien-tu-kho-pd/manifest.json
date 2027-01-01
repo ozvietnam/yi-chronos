@@ -1,0 +1,25 @@
+{
+  "book_id": "kinh-dich-quan-tu-toan-bien-tu-kho-pd",
+  "title_vi": "Quản Tử Toàn Biên (Khâm Định Tứ Khố · Đường Phòng Huyền Linh Chú · 24 Quyển · 76 Thiên Còn & 10 Thiên Khuyết/Vong)",
+  "title_orig": "Quan Tu Toan Bien (Kham Dinh Tu Kho · Duong Phong Huyen Linh Chu · 24 Quyen · 76 Thien Con & 10 Thien Khuyet/Vong)",
+  "author": "Quản Trọng (đề danh); Phòng Huyền Linh (Doãn Tri Chương) chú",
+  "author_vi": "Quản Trọng (Xuân Thu · nước Tề) & Học cung Tắc Hạ soạn · Doãn Tri Chương / Phòng Huyền Linh (Đường) chú · Lưu Hướng (Hán) hiệu lục · Triệu Dụng Hiền (Minh) trùng san",
+  "era_vi": "Xuân Thu – Chiến Quốc (Tề Tắc Hạ) – Hán (Lưu Hướng) – Đường (chú) – Minh (Triệu Dụng Hiền) – Thanh (Khâm Định Tứ Khố Toàn Thư)",
+  "school": "chu_dich",
+  "subject_id": "kinh_dich",
+  "source_edition": "Quản Tử 24 Quyển 86 Thiên (Khâm Định Tứ Khố Toàn Thư · Tử Bộ Pháp Gia Loại · 29 Tệp Gồm Đề Yếu, Mục Lục, Bạt Trương Nghiệt & Hai Nguyên Tự)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Quản Tử trên Khâm Định Tứ Khố Toàn Thư (29 tệp gồm Đề Yếu, Mục Lục, 24 quyển chính văn 86 thiên — 76 thiên còn văn, 3 thiên Khuyết, 7 thiên Vong — cùng Bạt Trương Nghiệt và hai Nguyên Tự Dương Thầm, Triệu Dụng Hiền): đạt 8.326 dòng sạch, 218.918 ký tự thô / 218.411 bỏ thẻ / 209.333 không khoảng trắng, 197.309 chữ Hán (196.841 thông dụng, 302 Mở rộng A, 149 B, 12 D, 5 F), 25 lượt 10 ký hiệu bản khắc (8 giải chữ, 2 chưa giải hình ảnh), 31 ô vuông và 0 ký tự vùng riêng. Bao quát Tứ Duy, Thừa Mã, Tâm Thuật, Thủy Địa, Nội Nghiệp, Địa Viên và 19 thiên Khinh Trọng. Tủ sách Kinh Dịch & Triết học.",
+  "bytes_utf8": 25790
+}
