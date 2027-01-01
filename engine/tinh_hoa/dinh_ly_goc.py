@@ -1,6 +1,6 @@
 """Bộ nạp Lô 6 Định Lý Gốc Trung Đạo theo Khuôn 5 Tầng (`decisions/0052`).
 
-Không gọi AI, chỉ đọc dữ liệu cấu trúc tĩnh tại `data/tu_vi/dinh_ly_goc_trung_dao.json`.
+Không gọi AI, ưu tiên `embedded_data/tu_vi/` trước `data/tu_vi/` để chạy đúng trong Docker prod.
 """
 from __future__ import annotations
 
@@ -8,7 +8,9 @@ import json
 from functools import lru_cache
 from pathlib import Path
 
-TEP = Path(__file__).resolve().parents[2] / "data" / "tu_vi" / "dinh_ly_goc_trung_dao.json"
+from engine.tu_vi._data_path import resolve_tu_vi_data
+
+TEN_TEP = "dinh_ly_goc_trung_dao.json"
 KHUON_5_TANG = (
     "bao_toan",
     "pho_thanh_troc",
@@ -18,11 +20,16 @@ KHUON_5_TANG = (
 )
 
 
-@lru_cache(maxsize=1)
+@lru_cache(maxsize=4)
+def _doc_theo_duong_dan(tep: Path) -> tuple[dict, ...]:
+    raw = json.loads(tep.read_text(encoding="utf-8"))
+    return tuple(raw.get("dinh_ly") or [])
+
+
 def doc_dinh_ly_goc() -> list[dict]:
-    """Trả danh sách 6 định lý gốc chuẩn Khuôn 5 Tầng."""
-    raw = json.loads(TEP.read_text(encoding="utf-8"))
-    return list(raw.get("dinh_ly") or [])
+    """Trả bản sao danh sách 6 định lý gốc chuẩn Khuôn 5 Tầng (chống sửa cache)."""
+    tep = resolve_tu_vi_data(TEN_TEP)
+    return [dict(d) for d in _doc_theo_duong_dan(tep)]
 
 
 def lay_theo_id(ma: str) -> dict | None:

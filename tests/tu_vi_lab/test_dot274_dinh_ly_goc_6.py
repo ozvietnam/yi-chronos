@@ -7,7 +7,7 @@ from engine.hermes_guard import paradigm_violations
 from engine.tinh_hoa.dinh_ly_goc import KHUON_5_TANG, doc_dinh_ly_goc, lay_theo_id
 from engine.tinh_hoa.goc_khi import bang, vi_sao
 
-_CAM_PHAN_DOAN = re.compile(r"(?<!\w)(?:chắc chắn sẽ|nhất định sẽ|sẽ giàu|chết yểu|tự sát|kiếp trước)(?!\w)", re.I)
+_CAM_PHAN_DOAN = re.compile(r"(?<!\w)(?:sẽ|chắc chắn|nhất định|chết yểu|tự sát|kiếp trước)(?!\w)", re.I)
 
 
 def test_lo_6_dinh_ly_goc_du_khuon_5_tang_va_sach_giong() -> None:
@@ -55,5 +55,23 @@ def test_goc_khi_chua_ro_da_giam_va_dan_suy_hoat_dong() -> None:
     assert vi_sao("Vũ Khúc", "phuc_duc", "hay lo, khó yên lòng", {"vi_tri": {"vu_khuc": 11, "pha_quan": 11}}, 11)["bac"] == "suy"
     assert vi_sao("Vũ Khúc", "phuc_duc", "hay lo, khó yên lòng", {"vi_tri": {"vu_khuc": 0, "thien_phu": 0}}, 0) is None
     assert vi_sao("Thiên Đồng", "phu_the", "lứa đôi bền lâu", {"vi_tri": {"thien_dong": 8, "cu_mon": 6}}, 8)["bac"] == "suy"
-    assert vi_sao("Thiên Đồng", "phu_the", "lứa đôi bền lâu", {"vi_tri": {"thien_dong": 2, "cu_mon": 2}}, 2) is None
+    assert vi_sao("Thiên Đồng", "phu_the", "lứa đôi bền lâu", {"vi_tri": {"thien_dong": 1, "cu_mon": 1}}, 1) is None
     assert "tu_vi" in bang()
+
+
+def test_dinh_ly_goc_uu_tien_embedded_data_va_chong_mutate_cache(tmp_path, monkeypatch) -> None:
+    import shutil
+
+    import engine.tu_vi._data_path as dp
+    from engine.tinh_hoa import dinh_ly_goc as dlg
+
+    src = dp.PROJECT_ROOT / "data" / "tu_vi" / dlg.TEN_TEP
+    emb = tmp_path / "embedded_data" / "tu_vi"
+    emb.mkdir(parents=True)
+    shutil.copy2(src, emb / dlg.TEN_TEP)
+    monkeypatch.setattr(dp, "PROJECT_ROOT", tmp_path)
+
+    ds = dlg.doc_dinh_ly_goc()
+    assert len(ds) == 6
+    ds[0]["ten"] = "BI_SUA"
+    assert dlg.doc_dinh_ly_goc()[0]["ten"] != "BI_SUA"
