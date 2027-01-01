@@ -1,0 +1,21 @@
+{
+  "book_id": "nhan-tuong-chesterfield-1901-pd",
+  "title_vi": "Chesterfield · Thanh Âm & Chống Định Kiến (1901)",
+  "title_orig": "Letters to His Son, Vol. I (1901)",
+  "author": "Lord Chesterfield (1901 · Song ngữ Anh–Việt)",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "en",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-chesterfield-1901-v1.0.pdf",
+  "sources_http_200": [
+    "https://archive.org/details/letterstohissono01chesuoft"
+  ],
+  "monograph_count": 6,
+  "total_pages": 8,
+  "pdf_pages": 8,
+  "pdf_bytes": 338218,
+  "chars": 5805
+}

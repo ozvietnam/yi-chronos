@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-luan-ngu-tien-tien-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Luận Ngữ · Tiên Tiến 第十一 (zh.wikisource.org revid=11118105) về bốn nhóm năng lực, quá do bất cập, cảnh giác sắc trang, bồi thiếu–tiết dư và thư thái tự nhiên.",
+  "monographs": [
+    {
+      "slug": "tt-01-bon-loai-nang-luc",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Con người có nhiều dạng năng lực: đức hạnh, lời nói, tổ chức và học vấn",
+      "title_zh": "十一之二 · 德行言語政事文學",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=論語/先進第十一&oldid=11118105",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "德行：顏淵、閔子騫、冉伯牛、仲弓。言語：宰我、子貢。",
+      "summary_vi": "Nhắc rõ trước khi nhìn Thần cốt hay giọng nói: người ăn nói khéo léo chưa chắc cùng sở trường với người lặng lẽ bền bỉ. Mỗi người sáng lên ở đúng chỗ mạnh của mình.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Luận Ngữ · Tiên Tiến 第十一, zh.wikisource.org). Chỉ dùng để tự quán sát sự cân bằng vừa đủ, không nhìn vẻ mặt nghiêm để võ đoán, bồi thiếu–tiết dư theo tính khí — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Không dùng khả năng hoạt ngôn để đánh giá toàn bộ giá trị hay sự tin cậy của một người.",
+      "author_context": {
+        "era_vi": "Xuân Thu (thế kỷ VI–V TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Tiên Tiến 第十一 · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Thái quá cũng lệch như bất cập; mỗi người mạnh một thế riêng; đừng nhầm vẻ mặt nghiêm với bản lĩnh thật; lời khuyên đúng phải tùy tính khí từng người.",
+        "polemical_target_vi": "Cách áp một lời khuyên cứng nhắc giống hệt nhau cho mọi tính khí khác nhau và thói quen bị đánh lừa bởi vẻ mặt nghiêm nghị bề ngoài."
+      }
+    },
+    {
+      "slug": "tt-02-qua-cung-nhu-thieu",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Vượt quá mức cũng lệch lạc chẳng khác gì làm chưa tới",
+      "title_zh": "十一之十五 · 過猶不及",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=論語/先進第十一&oldid=11118105",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "過猶不及。",
+      "summary_vi": "Nguyên tắc vàng của Khí sắc và cân bằng cảm xúc, song hành trực tiếp cùng David Hume (#104): quá vội vã hay quá rụt rè, nói quá to hay quá nhỏ đều khiến người đối diện khó thoải mái.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Luận Ngữ · Tiên Tiến 第十一, zh.wikisource.org). Chỉ dùng để tự quán sát sự cân bằng vừa đủ, không nhìn vẻ mặt nghiêm để võ đoán, bồi thiếu–tiết dư theo tính khí — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Vừa vặn với người này có thể khác người kia tùy nhịp sinh học và hoàn cảnh sống.",
+      "author_context": {
+        "era_vi": "Xuân Thu (thế kỷ VI–V TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Tiên Tiến 第十一 · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Thái quá cũng lệch như bất cập; mỗi người mạnh một thế riêng; đừng nhầm vẻ mặt nghiêm với bản lĩnh thật; lời khuyên đúng phải tùy tính khí từng người.",
+        "polemical_target_vi": "Cách áp một lời khuyên cứng nhắc giống hệt nhau cho mọi tính khí khác nhau và thói quen bị đánh lừa bởi vẻ mặt nghiêm nghị bề ngoài."
+      }
+    },
+    {
+      "slug": "tt-03-can-trong-voi-ve-nghiem",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Thấy lời nói có vẻ chắc nịch đừng vội tin ngay là bậc ngay thẳng hay chỉ đang làm bộ nghiêm",
+      "title_zh": "十一之二十 · 論篤與色莊",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=論語/先進第十一&oldid=11118105",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "論篤是與，君子者乎？色莊者乎？",
+      "summary_vi": "Một câu giải ảo trực diện về Tình thái: nét mặt nghiêm trang hay giọng trầm rõ không đủ đảm bảo lòng trung thực. Vẫn phải dõi theo hành động thật và sự nhất quán qua thời gian.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Luận Ngữ · Tiên Tiến 第十一, zh.wikisource.org). Chỉ dùng để tự quán sát sự cân bằng vừa đủ, không nhìn vẻ mặt nghiêm để võ đoán, bồi thiếu–tiết dư theo tính khí — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Cũng không nên vội nghi ngờ người mặt nghiêm là giả tạo; hãy bình tĩnh kiểm chứng bằng việc làm.",
+      "author_context": {
+        "era_vi": "Xuân Thu (thế kỷ VI–V TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Tiên Tiến 第十一 · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Thái quá cũng lệch như bất cập; mỗi người mạnh một thế riêng; đừng nhầm vẻ mặt nghiêm với bản lĩnh thật; lời khuyên đúng phải tùy tính khí từng người.",
+        "polemical_target_vi": "Cách áp một lời khuyên cứng nhắc giống hệt nhau cho mọi tính khí khác nhau và thói quen bị đánh lừa bởi vẻ mặt nghiêm nghị bề ngoài."
+      }
+    },
+    {
+      "slug": "tt-04-boi-thieu-tiet-du",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Người hay chùn bước thì khích lệ tiến lên, người quá hăng hái thì nhắc chậm lại",
+      "title_zh": "十一之二一 · 求退由進",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=論語/先進第十一&oldid=11118105",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "求也退，故進之；由也兼人，故退之。",
+      "summary_vi": "Ứng dụng mẫu mực của triết lý bồi chỗ thiếu, tiết chỗ dư trên Tâm & Ngôn hành: cùng một câu hỏi nhưng tùy tính khí đang nghiêng về bên nào mà chọn nhịp dẫn dắt khác nhau.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Luận Ngữ · Tiên Tiến 第十一, zh.wikisource.org). Chỉ dùng để tự quán sát sự cân bằng vừa đủ, không nhìn vẻ mặt nghiêm để võ đoán, bồi thiếu–tiết dư theo tính khí — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tránh áp một khuôn lời khuyên cứng nhắc giống nhau lên mọi giai đoạn cuộc đời.",
+      "author_context": {
+        "era_vi": "Xuân Thu (thế kỷ VI–V TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Tiên Tiến 第十一 · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Thái quá cũng lệch như bất cập; mỗi người mạnh một thế riêng; đừng nhầm vẻ mặt nghiêm với bản lĩnh thật; lời khuyên đúng phải tùy tính khí từng người.",
+        "polemical_target_vi": "Cách áp một lời khuyên cứng nhắc giống hệt nhau cho mọi tính khí khác nhau và thói quen bị đánh lừa bởi vẻ mặt nghiêm nghị bề ngoài."
+      }
+    },
+    {
+      "slug": "tt-05-khong-giong-nhau-de-hoa",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Dịp gặp gỡ thân tình thì nghe mong ước thật của từng người thay vì áp đặt",
+      "title_zh": "十一之二五 · 毋吾以也",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=論語/先進第十一&oldid=11118105",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "以吾一日長乎爾，毋吾以也。",
+      "summary_vi": "Tinh thần tạo không gian an toàn cho Âm chủ liễm (音主斂): khi không bị uy áp hay chê bai, người ngồi trước mặt mới thả lỏng vai, cất giọng thật và để lộ nét sáng tự nhiên nhất.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Luận Ngữ · Tiên Tiến 第十一, zh.wikisource.org). Chỉ dùng để tự quán sát sự cân bằng vừa đủ, không nhìn vẻ mặt nghiêm để võ đoán, bồi thiếu–tiết dư theo tính khí — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Lắng nghe chân thành vẫn đi cùng định hướng nhẹ nhàng khi câu chuyện đi lạc trọng tâm.",
+      "author_context": {
+        "era_vi": "Xuân Thu (thế kỷ VI–V TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Tiên Tiến 第十一 · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Thái quá cũng lệch như bất cập; mỗi người mạnh một thế riêng; đừng nhầm vẻ mặt nghiêm với bản lĩnh thật; lời khuyên đúng phải tùy tính khí từng người.",
+        "polemical_target_vi": "Cách áp một lời khuyên cứng nhắc giống hệt nhau cho mọi tính khí khác nhau và thói quen bị đánh lừa bởi vẻ mặt nghiêm nghị bề ngoài."
+      }
+    },
+    {
+      "slug": "tt-06-gio-xuan-va-tieng-ca",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Tắm mát dòng sông, đón gió lành trên đài múa, thong thả vừa đi vừa ngâm ca về nhà",
+      "title_zh": "十一之二五 · 浴乎沂風乎舞雩",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=論語/先進第十一&oldid=11118105",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "浴乎沂，風乎舞雩，詠而歸。",
+      "summary_vi": "Bức tranh Khí sắc thư thái bậc nhất của Luận Ngữ — sánh đôi với tâm bình thản êm đềm của David Hume (#104): khí sắc đẹp nhất không đến từ việc gồng căng suốt tuần mà từ buổi chiều được thở gió trời và trở về bình an.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Luận Ngữ · Tiên Tiến 第十一, zh.wikisource.org). Chỉ dùng để tự quán sát sự cân bằng vừa đủ, không nhìn vẻ mặt nghiêm để võ đoán, bồi thiếu–tiết dư theo tính khí — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu kinh điển phục vụ nghiên cứu văn hóa và tự phản tư; không thay chẩn đoán y khoa.",
+      "author_context": {
+        "era_vi": "Xuân Thu (thế kỷ VI–V TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Tiên Tiến 第十一 · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Thái quá cũng lệch như bất cập; mỗi người mạnh một thế riêng; đừng nhầm vẻ mặt nghiêm với bản lĩnh thật; lời khuyên đúng phải tùy tính khí từng người.",
+        "polemical_target_vi": "Cách áp một lời khuyên cứng nhắc giống hệt nhau cho mọi tính khí khác nhau và thói quen bị đánh lừa bởi vẻ mặt nghiêm nghị bề ngoài."
+      }
+    }
+  ]
+}

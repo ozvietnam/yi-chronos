@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-luan-ngu-nghieu-viet-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Luận Ngữ · Nghiêu Viết 第二十 (zh.wikisource.org revid=2175814) khép trọn 20/20 thiên Luận Ngữ về doãn chấp kỳ trung, khoan–tín–mẫn–công, uy nhi bất mãnh, chính y quan và tri ngôn tri nhân.",
+  "monographs": [
+    {
+      "slug": "nv-01-giu-the-can-bang",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Lời dặn đầu tiên qua bao thế hệ: thành tâm giữ vững thế cân bằng ở giữa",
+      "title_zh": "二十之一 · 允執其中",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=論語/堯曰第二十&oldid=2175814",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "允執其中！",
+      "summary_vi": "Chốt gọn linh hồn của cả bộ 20 thiên Luận Ngữ trên Khí sắc và thói quen: không gồng quá sức, không buông lỏng cẩu thả — giữ nhịp giữa bình ổn luôn bền vững nhất.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Luận Ngữ · Nghiêu Viết 第二十, zh.wikisource.org). Chỉ dùng để tự quán sát sự cân bằng trung dung, phong thái gọn gàng ngay ngắn, thái độ tôn trọng bình đẳng và lắng nghe kỹ lời nói — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Cân bằng là quá trình điều chỉnh mỗi ngày chứ không phải trạng thái đứng yên bất biến.",
+      "author_context": {
+        "era_vi": "Xuân Thu (thế kỷ VI–V TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Nghiêu Viết 第二十 · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Giữ vững mức cân bằng ở giữa; rộng lượng được lòng người, giữ chữ tín được tin cậy; ngay ngắn gọn gàng mà không dữ tợn; hiểu lời nói là cửa ngõ hiểu lòng người.",
+        "polemical_target_vi": "Sự kiêu căng hách dịch, xem nhẹ người khác khi đông hay ít và thói quen nghe lời qua loa rồi vội phán xét."
+      }
+    },
+    {
+      "slug": "nv-02-bon-net-tao-niem-tin",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Rộng lượng được lòng người, giữ tín được tin cậy, nhanh nhạy có kết quả, công bằng ai cũng vui",
+      "title_zh": "二十之一 · 寬信敏公",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=論語/堯曰第二十&oldid=2175814",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "寬則得眾，信則民任焉，敏則有功，公則說。",
+      "summary_vi": "Bốn trụ cột của Tâm & Ngôn hành ngoài đời: rộng lòng nên nét mặt dễ gần, giữ lời nên giọng nói có trọng lượng, gọn việc nên không rối rắm và công bằng nên mọi người đều thoải mái.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Luận Ngữ · Nghiêu Viết 第二十, zh.wikisource.org). Chỉ dùng để tự quán sát sự cân bằng trung dung, phong thái gọn gàng ngay ngắn, thái độ tôn trọng bình đẳng và lắng nghe kỹ lời nói — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Làm tốt từng bước một; không cần hoàn hảo ngay cả bốn mặt trong cùng một ngày.",
+      "author_context": {
+        "era_vi": "Xuân Thu (thế kỷ VI–V TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Nghiêu Viết 第二十 · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Giữ vững mức cân bằng ở giữa; rộng lượng được lòng người, giữ chữ tín được tin cậy; ngay ngắn gọn gàng mà không dữ tợn; hiểu lời nói là cửa ngõ hiểu lòng người.",
+        "polemical_target_vi": "Sự kiêu căng hách dịch, xem nhẹ người khác khi đông hay ít và thói quen nghe lời qua loa rồi vội phán xét."
+      }
+    },
+    {
+      "slug": "nv-03-thanh-thoi-va-vung-vang",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Thanh thản mà không kiêu căng, chững chạc mà không dữ tợn",
+      "title_zh": "二十之二 · 泰而不驕威而不猛",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=論語/堯曰第二十&oldid=2175814",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "泰而不驕，威而不猛。",
+      "summary_vi": "Bức chân dung chuẩn mực của Thần cốt hòa ái: có bản lĩnh khiến người khác tôn trọng, nhưng không hề tạo cảm giác sợ hãi hay áp bức. Ấm và vững đi liền nhau.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Luận Ngữ · Nghiêu Viết 第二十, zh.wikisource.org). Chỉ dùng để tự quán sát sự cân bằng trung dung, phong thái gọn gàng ngay ngắn, thái độ tôn trọng bình đẳng và lắng nghe kỹ lời nói — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Không đánh giá người nói nhỏ hay rụt rè là thiếu bản lĩnh.",
+      "author_context": {
+        "era_vi": "Xuân Thu (thế kỷ VI–V TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Nghiêu Viết 第二十 · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Giữ vững mức cân bằng ở giữa; rộng lượng được lòng người, giữ chữ tín được tin cậy; ngay ngắn gọn gàng mà không dữ tợn; hiểu lời nói là cửa ngõ hiểu lòng người.",
+        "polemical_target_vi": "Sự kiêu căng hách dịch, xem nhẹ người khác khi đông hay ít và thói quen nghe lời qua loa rồi vội phán xét."
+      }
+    },
+    {
+      "slug": "nv-04-khong-xem-nhe-bat-cu-ai",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Dù đông hay ít, việc lớn hay nhỏ, đều không bao giờ dám khinh suất",
+      "title_zh": "二十之二 · 無眾寡無敢慢",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=論語/堯曰第二十&oldid=2175814",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "君子無眾寡，無小大，無敢慢",
+      "summary_vi": "Gặp thẳng góc nhìn nhân văn về lao động khiêm nhường của John Ruskin (#108): Tình thái chân chính hiện rõ nhất ở cách ta đối xử tôn trọng với một người lạ vừa gặp cũng như với một tập thể lớn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Luận Ngữ · Nghiêu Viết 第二十, zh.wikisource.org). Chỉ dùng để tự quán sát sự cân bằng trung dung, phong thái gọn gàng ngay ngắn, thái độ tôn trọng bình đẳng và lắng nghe kỹ lời nói — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Giữ sự tôn trọng dịu dàng nhưng vẫn phân bổ sức lực hợp lý giữa việc gấp và việc thường.",
+      "author_context": {
+        "era_vi": "Xuân Thu (thế kỷ VI–V TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Nghiêu Viết 第二十 · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Giữ vững mức cân bằng ở giữa; rộng lượng được lòng người, giữ chữ tín được tin cậy; ngay ngắn gọn gàng mà không dữ tợn; hiểu lời nói là cửa ngõ hiểu lòng người.",
+        "polemical_target_vi": "Sự kiêu căng hách dịch, xem nhẹ người khác khi đông hay ít và thói quen nghe lời qua loa rồi vội phán xét."
+      }
+    },
+    {
+      "slug": "nv-05-chinh-te-y-phuc-anh-nhin",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Chỉnh tề áo mũ, ngay ngắn ánh nhìn khiến người gặp tự nhiên kính trọng mà không sợ hãi",
+      "title_zh": "二十之二 · 正衣冠尊瞻視",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=論語/堯曰第二十&oldid=2175814",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "君子正其衣冠，尊其瞻視，儼然人望而畏之，斯不亦威而不猛乎！",
+      "summary_vi": "Đoạn mô tả Thần thái & Trang phục đẹp nhất của Luận Ngữ: chỉ cần gọn gàng sạch sẽ và ánh nhìn thẳng thắn bình tĩnh (không đảo láo liêng hay nhìn xuống né tránh vô cớ) là tổng thể đã sáng rõ.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Luận Ngữ · Nghiêu Viết 第二十, zh.wikisource.org). Chỉ dùng để tự quán sát sự cân bằng trung dung, phong thái gọn gàng ngay ngắn, thái độ tôn trọng bình đẳng và lắng nghe kỹ lời nói — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Người có thói quen tránh giao tiếp mắt do ngại ngùng hay đặc điểm thần kinh vẫn cần được tôn trọng tuyệt đối.",
+      "author_context": {
+        "era_vi": "Xuân Thu (thế kỷ VI–V TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Nghiêu Viết 第二十 · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Giữ vững mức cân bằng ở giữa; rộng lượng được lòng người, giữ chữ tín được tin cậy; ngay ngắn gọn gàng mà không dữ tợn; hiểu lời nói là cửa ngõ hiểu lòng người.",
+        "polemical_target_vi": "Sự kiêu căng hách dịch, xem nhẹ người khác khi đông hay ít và thói quen nghe lời qua loa rồi vội phán xét."
+      }
+    },
+    {
+      "slug": "nv-06-hieu-loi-de-hieu-nguoi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Không hiểu rõ lời nói thì chẳng có cách nào thật sự hiểu được con người",
+      "title_zh": "二十之三 · 不知言無以知人",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=論語/堯曰第二十&oldid=2175814",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "不知言，無以知人也。",
+      "summary_vi": "Câu kết lịch sử khép trọn 20/20 thiên Luận Ngữ và nối thẳng sang Ruskin (#108) về đọc kỹ từng âm tiết từng chữ: Âm chủ liễm (音主斂) không dừng ở âm lượng — ta phải nghe thấu ý định, bối cảnh và độ chân thật sau từng lời nói.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Luận Ngữ · Nghiêu Viết 第二十, zh.wikisource.org). Chỉ dùng để tự quán sát sự cân bằng trung dung, phong thái gọn gàng ngay ngắn, thái độ tôn trọng bình đẳng và lắng nghe kỹ lời nói — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu kinh điển phục vụ nghiên cứu văn hóa và tự phản tư; không thay chẩn đoán y khoa.",
+      "author_context": {
+        "era_vi": "Xuân Thu (thế kỷ VI–V TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Nghiêu Viết 第二十 · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Giữ vững mức cân bằng ở giữa; rộng lượng được lòng người, giữ chữ tín được tin cậy; ngay ngắn gọn gàng mà không dữ tợn; hiểu lời nói là cửa ngõ hiểu lòng người.",
+        "polemical_target_vi": "Sự kiêu căng hách dịch, xem nhẹ người khác khi đông hay ít và thói quen nghe lời qua loa rồi vội phán xét."
+      }
+    }
+  ]
+}

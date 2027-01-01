@@ -1,4 +1,4 @@
-// Danh mục tường minh 100 ấn phẩm PDF cổ điển công cộng (50 Á Đông · 50 Phương Tây).
+// Danh mục tường minh 108 ấn phẩm PDF cổ điển công cộng (54 Á Đông · 54 Phương Tây · trọn 20/20 Luận Ngữ).
 export const PDF_CATALOG = [
   {
     "id": "nhan-tuong-linh-khu-ngu-sac-pd",
@@ -599,5 +599,53 @@ export const PDF_CATALOG = [
     "tradition": "tay",
     "title": "Stevenson · Virginibus Puerisque (1881)",
     "sub": "8 tr A5 · Ánh nhìn biểu cảm, im lặng gây hiểu lầm & lên đường hy vọng"
+  },
+  {
+    "id": "nhan-tuong-luan-ngu-tu-truong-pd",
+    "tradition": "dong",
+    "title": "Luận Ngữ · Tử Trương",
+    "sub": "8 tr A5 · Ba sắc thái phong thái, học gần đời & nhận ra lỗi để sửa"
+  },
+  {
+    "id": "nhan-tuong-chesterton-1909-pd",
+    "tradition": "tay",
+    "title": "Chesterton · Đôi Mắt Tươi Mới (1909)",
+    "sub": "8 tr A5 · Chậm lại nhìn kỹ người thân, bớt đóng nhãn quen thuộc"
+  },
+  {
+    "id": "nhan-tuong-luan-ngu-tien-tien-pd",
+    "tradition": "dong",
+    "title": "Luận Ngữ · Tiên Tiến",
+    "sub": "8 tr A5 · Đa dạng năng lực, vừa phải cân bằng & không vội tin dáng vẻ"
+  },
+  {
+    "id": "nhan-tuong-david-hume-1889-pd",
+    "tradition": "tay",
+    "title": "David Hume · Essays Vol. I (1889)",
+    "sub": "8 tr A5 · Tính khí dịu mát, giữ khoảng nghỉ & bớt lo điều ngoài tầm tay"
+  },
+  {
+    "id": "nhan-tuong-luan-ngu-vi-tu-pd",
+    "tradition": "dong",
+    "title": "Luận Ngữ · Vi Tử",
+    "sub": "8 tr A5 · Hướng về ngày tới, đứng lắng nghe ngay ngắn & bao dung"
+  },
+  {
+    "id": "nhan-tuong-chesterfield-1901-pd",
+    "tradition": "tay",
+    "title": "Chesterfield · Letters Vol. I (1901)",
+    "sub": "8 tr A5 · Giọng rõ chữ, làm nhanh không vội & từ chối nhẹ nhàng"
+  },
+  {
+    "id": "nhan-tuong-luan-ngu-nghieu-viet-pd",
+    "tradition": "dong",
+    "title": "Luận Ngữ · Nghiêu Viết (20/20)",
+    "sub": "8 tr A5 · Giữ cân bằng, thanh thản không kiêu & hiểu lời để hiểu người"
+  },
+  {
+    "id": "nhan-tuong-john-ruskin-1909-pd",
+    "tradition": "tay",
+    "title": "John Ruskin · Sesame & Lilies (1909)",
+    "sub": "8 tr A5 · Nghe kỹ từng âm tiết, nói rõ ràng & làm việc trung thực"
   }
 ];

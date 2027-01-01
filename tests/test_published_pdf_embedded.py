@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Khóa nhúng đủ 159 ấn phẩm PDF công cộng (tên tường minh, không glob) vào Docker."""
+"""Khóa nhúng đủ 167 ấn phẩm PDF công cộng (tên tường minh, không glob) vào Docker."""
 from __future__ import annotations
 
 import json
@@ -54,11 +54,14 @@ _EXPECTED_PDFS = (
     "nhan-tuong-blaise-pascal-1888-v1.0.pdf",
     "nhan-tuong-carpenter-1881-v1.0.pdf",
     "nhan-tuong-charles-lamb-1869-v1.0.pdf",
+    "nhan-tuong-chesterton-1909-v1.0.pdf",
+    "nhan-tuong-chesterfield-1901-v1.0.pdf",
     "nhan-tuong-charles-bell-giai-phau-1844-v1.0.pdf",
     "nhan-tuong-cheiro-galton-thuc-chung-v1.0.pdf",
     "nhan-tuong-cicero-1892-v1.0.pdf",
     "nhan-tuong-dao-duc-kinh-v1.0.pdf",
     "nhan-tuong-darwin-bieu-cam-1872-v1.0.pdf",
+    "nhan-tuong-david-hume-1889-v1.0.pdf",
     "nhan-tuong-duchenne-1862-v1.0.pdf",
     "nhan-tuong-emerson-1908-v1.0.pdf",
     "nhan-tuong-hieu-kinh-v1.0.pdf",
@@ -73,6 +76,7 @@ _EXPECTED_PDFS = (
     "nhan-tuong-john-locke-1889-v1.0.pdf",
     "nhan-tuong-james-sully-1902-v1.0.pdf",
     "nhan-tuong-jastrow-1900-v1.0.pdf",
+    "nhan-tuong-john-ruskin-1909-v1.0.pdf",
     "nhan-tuong-john-stuart-mill-1867-v1.0.pdf",
     "nhan-tuong-la-bruyere-1885-v1.0.pdf",
     "nhan-tuong-la-rochefoucauld-1896-v1.0.pdf",
@@ -95,6 +99,7 @@ _EXPECTED_PDFS = (
     "nhan-tuong-luan-ngu-hoc-nhi-v1.0.pdf",
     "nhan-tuong-luan-ngu-huong-dang-v1.0.pdf",
     "nhan-tuong-luan-ngu-ly-nhan-v1.0.pdf",
+    "nhan-tuong-luan-ngu-nghieu-viet-v1.0.pdf",
     "nhan-tuong-luan-ngu-nhan-uyen-v1.0.pdf",
     "nhan-tuong-luan-ngu-quy-thi-v1.0.pdf",
     "nhan-tuong-luan-ngu-shuer-v1.0.pdf",
@@ -102,8 +107,11 @@ _EXPECTED_PDFS = (
     "nhan-tuong-luan-ngu-ve-linh-cong-v1.0.pdf",
     "nhan-tuong-luan-ngu-tu-han-v1.0.pdf",
     "nhan-tuong-luan-ngu-tu-lo-v1.0.pdf",
+    "nhan-tuong-luan-ngu-tu-truong-v1.0.pdf",
+    "nhan-tuong-luan-ngu-tien-tien-v1.0.pdf",
     "nhan-tuong-luan-ngu-ung-da-v1.0.pdf",
     "nhan-tuong-luan-ngu-vi-chinh-v1.0.pdf",
+    "nhan-tuong-luan-ngu-vi-tu-v1.0.pdf",
     "nhan-tuong-linh-khu-ngu-sac-v1.0.pdf",
     "nhan-tuong-ma-y-thai-thanh-v1.0.pdf",
     "nhan-tuong-manh-tu-tan-tam-ha-v1.0.pdf",
@@ -285,7 +293,7 @@ def test_all_explicit_pd_pdfs_listed_in_dockerignore_and_dockerfile() -> None:
     dockerignore = (_ROOT / ".dockerignore").read_text(encoding="utf-8")
     dockerfile = (_ROOT / "Dockerfile").read_text(encoding="utf-8")
     deploy_yml = (_ROOT / ".github/workflows/deploy.yml").read_text(encoding="utf-8")
-    assert len(_EXPECTED_PDFS) == 159
+    assert len(_EXPECTED_PDFS) == 167
     # Cấm glob cho data/published/*.pdf để tránh lọt sách ngoài PD vào Docker
     assert "nhan-tuong-*.pdf" not in dockerfile
     assert "nhan-tuong-*.pdf" not in dockerignore

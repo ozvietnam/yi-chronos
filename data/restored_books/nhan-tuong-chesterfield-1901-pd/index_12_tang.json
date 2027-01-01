@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-chesterfield-1901-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Letters to His Son, Vol. I (M. Walter Dunne, bản quyền 1901) về giọng hài hòa, bình tĩnh trước việc gấp, từ chối lịch sự, đối thoại cởi mở và chống định kiến nhóm.",
+  "monographs": [
+    {
+      "slug": "lc-01-giong-hai-hoa-va-mat-coi-mo",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Giọng nói hài hòa, nét mặt cởi mở tươi tắn và cách diễn đạt rõ ràng tự nhiên",
+      "title_zh": "Letters to His Son · Vol. I (1901)",
+      "primary_source_url": "https://archive.org/details/letterstohissono01chesuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "an harmonious voice, something open and cheerful in the countenance, but without laughing ; a distinct and properly varied manner of speaking",
+      "summary_vi": "Hội tụ trọn vẹn Âm chủ liễm (音主斂) và Khí sắc: không cần cười ồn ào hay nói thật lớn — giọng rõ chữ, có lên xuống tự nhiên và nét mặt thân thiện đã đủ để người nghe cảm thấy thoải mái.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu thư tín thế kỷ XVIII phạm vi công cộng (Lord Chesterfield, M. Walter Dunne, bản quyền 1901, Internet Archive). Chỉ dùng để rèn giọng nói hài hòa, không vội vàng, từ chối lịch sự và chống định kiến vùng miền — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Chất giọng vùng miền hay bẩm sinh đều đáng trân trọng; chỉ cần nói chậm rõ vừa nghe.",
+      "author_context": {
+        "era_vi": "Anh thế kỷ XVIII — ấn bản Universal Classics Library (Washington & London: M. Walter Dunne, bản quyền 1901)",
+        "authors_vi": "Lord Chesterfield (Letters to His Son, Vol. I, 1901)",
+        "foundational_axioms_vi": "Giọng nói hài hòa, nét mặt cởi mở và cách trình bày rõ ràng tạo thiện cảm bền; tránh vội vàng cuống quýt; tôn trọng khác biệt vùng miền và lắng nghe kiên nhẫn.",
+        "polemical_target_vi": "Lối nói lắp bắp vội vã, đùa cợt định kiến dân tộc và thái độ áp đặt thiếu lắng nghe."
+      }
+    },
+    {
+      "slug": "lc-02-nhanh-nhen-khac-voi-cuong-quyt",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Có thể xử lý nhanh việc cần làm nhưng chớ vội vàng cuống quýt làm hỏng chất lượng",
+      "title_zh": "Letters to His Son · Vol. I (1901)",
+      "primary_source_url": "https://archive.org/details/letterstohissono01chesuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "He may be in haste to dispatch an affair, but he will care not to let that haste hinder his doing it well.",
+      "summary_vi": "Lời nhắc quý cho Thần cốt nơi công sở: người làm nhanh mà vẫn bình tĩnh giữ đôi vai thả lỏng và hơi thở đều; còn người cuống quýt dễ làm rối cả nét mặt lẫn quyết định.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu thư tín thế kỷ XVIII phạm vi công cộng (Lord Chesterfield, M. Walter Dunne, bản quyền 1901, Internet Archive). Chỉ dùng để rèn giọng nói hài hòa, không vội vàng, từ chối lịch sự và chống định kiến vùng miền — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Khi việc quá dày, chia nhỏ từng bước thay vì ép cơ thể chạy liên tục không nghỉ.",
+      "author_context": {
+        "era_vi": "Anh thế kỷ XVIII — ấn bản Universal Classics Library (Washington & London: M. Walter Dunne, bản quyền 1901)",
+        "authors_vi": "Lord Chesterfield (Letters to His Son, Vol. I, 1901)",
+        "foundational_axioms_vi": "Giọng nói hài hòa, nét mặt cởi mở và cách trình bày rõ ràng tạo thiện cảm bền; tránh vội vàng cuống quýt; tôn trọng khác biệt vùng miền và lắng nghe kiên nhẫn.",
+        "polemical_target_vi": "Lối nói lắp bắp vội vã, đùa cợt định kiến dân tộc và thái độ áp đặt thiếu lắng nghe."
+      }
+    },
+    {
+      "slug": "lc-03-kien-nhan-va-tu-choi-lich-su",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Kiên nhẫn lắng nghe và biết từ chối nhẹ nhàng mà không làm người nghe tổn thương",
+      "title_zh": "Letters to His Son · Vol. I (1901)",
+      "primary_source_url": "https://archive.org/details/letterstohissono01chesuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "patience, to hear frivolous, impertinent, and unreasonable applications ; with address enough to refuse, without offending",
+      "summary_vi": "Gặp thẳng Tình thái hòa nhã của Luận Ngữ · Vi Tử (#105): giữ ranh giới vẫn có thể dịu dàng. Một lời từ chối rõ ràng, giọng bình tĩnh và ánh mắt tôn trọng tốt hơn nhiều so với gồng cười hứa bừa.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu thư tín thế kỷ XVIII phạm vi công cộng (Lord Chesterfield, M. Walter Dunne, bản quyền 1901, Internet Archive). Chỉ dùng để rèn giọng nói hài hòa, không vội vàng, từ chối lịch sự và chống định kiến vùng miền — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Ranh giới kiên định giúp ta bảo vệ sức khỏe tinh thần và uy tín lâu dài.",
+      "author_context": {
+        "era_vi": "Anh thế kỷ XVIII — ấn bản Universal Classics Library (Washington & London: M. Walter Dunne, bản quyền 1901)",
+        "authors_vi": "Lord Chesterfield (Letters to His Son, Vol. I, 1901)",
+        "foundational_axioms_vi": "Giọng nói hài hòa, nét mặt cởi mở và cách trình bày rõ ràng tạo thiện cảm bền; tránh vội vàng cuống quýt; tôn trọng khác biệt vùng miền và lắng nghe kiên nhẫn.",
+        "polemical_target_vi": "Lối nói lắp bắp vội vã, đùa cợt định kiến dân tộc và thái độ áp đặt thiếu lắng nghe."
+      }
+    },
+    {
+      "slug": "lc-04-trinh-bay-va-san-long-lang-nghe",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Hãy trình bày ý mình thay vì tuyên án cứng nhắc, và luôn sẵn lòng nghe chiều ngược lại",
+      "title_zh": "Letters to His Son · Vol. I (1901)",
+      "primary_source_url": "https://archive.org/details/letterstohissono01chesuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "represent, but do not pronounce, and, if you would convince others, seem open to conviction yourself.",
+      "summary_vi": "Phương pháp đối thoại lành mạnh của Tâm & Ngôn hành: nói điều mình thấy kèm căn cứ, đồng thời mở tai đón nhận góc nhìn mới — tránh giọng điệu áp đặt khiến người đối diện khép lại.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu thư tín thế kỷ XVIII phạm vi công cộng (Lord Chesterfield, M. Walter Dunne, bản quyền 1901, Internet Archive). Chỉ dùng để rèn giọng nói hài hòa, không vội vàng, từ chối lịch sự và chống định kiến vùng miền — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Mở lòng vẫn đi kèm tư duy kiểm chứng chứ không đồng thuận mù quáng.",
+      "author_context": {
+        "era_vi": "Anh thế kỷ XVIII — ấn bản Universal Classics Library (Washington & London: M. Walter Dunne, bản quyền 1901)",
+        "authors_vi": "Lord Chesterfield (Letters to His Son, Vol. I, 1901)",
+        "foundational_axioms_vi": "Giọng nói hài hòa, nét mặt cởi mở và cách trình bày rõ ràng tạo thiện cảm bền; tránh vội vàng cuống quýt; tôn trọng khác biệt vùng miền và lắng nghe kiên nhẫn.",
+        "polemical_target_vi": "Lối nói lắp bắp vội vã, đùa cợt định kiến dân tộc và thái độ áp đặt thiếu lắng nghe."
+      }
+    },
+    {
+      "slug": "lc-05-khong-cuoi-cot-sai-lam",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Đừng cười cợt hay trừng phạt người hiểu sai chân thành; hãy kiên nhẫn giúp họ thấy rõ hơn",
+      "title_zh": "Letters to His Son · Vol. I (1901)",
+      "primary_source_url": "https://archive.org/details/letterstohissono01chesuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "The blindness of the understanding is as much to be pitied as the blindness of the eye; and there is neither jest nor guilt in a man's losing his way in either case.",
+      "summary_vi": "Gặp thẳng chữ vô cầu bị của Vi Tử (#105): Tình thái khoan dung không chế nhạo người đang lúng túng hay mới học. Một ánh nhìn bình thản khích lệ luôn giúp họ tiến bộ nhanh hơn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu thư tín thế kỷ XVIII phạm vi công cộng (Lord Chesterfield, M. Walter Dunne, bản quyền 1901, Internet Archive). Chỉ dùng để rèn giọng nói hài hòa, không vội vàng, từ chối lịch sự và chống định kiến vùng miền — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tôn trọng hoàn cảnh học tập riêng của mỗi người mà không trịch thượng.",
+      "author_context": {
+        "era_vi": "Anh thế kỷ XVIII — ấn bản Universal Classics Library (Washington & London: M. Walter Dunne, bản quyền 1901)",
+        "authors_vi": "Lord Chesterfield (Letters to His Son, Vol. I, 1901)",
+        "foundational_axioms_vi": "Giọng nói hài hòa, nét mặt cởi mở và cách trình bày rõ ràng tạo thiện cảm bền; tránh vội vàng cuống quýt; tôn trọng khác biệt vùng miền và lắng nghe kiên nhẫn.",
+        "polemical_target_vi": "Lối nói lắp bắp vội vã, đùa cợt định kiến dân tộc và thái độ áp đặt thiếu lắng nghe."
+      }
+    },
+    {
+      "slug": "lc-06-cam-dinh-kien-vung-mien",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Tránh xa mọi lời đùa cợt hay định kiến gắn nhãn lên cả một quốc gia hay vùng miền",
+      "title_zh": "Letters to His Son · Vol. I (1901)",
+      "primary_source_url": "https://archive.org/details/letterstohissono01chesuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Forbear from any national jokes or reflections, which are always improper, and commonly unjust.",
+      "summary_vi": "Câu kết sáng giá cho cặp thứ 53: nguyên tắc đạo đức nền tảng của việc đọc người hiện đại là tuyệt đối không dùng quê quán, màu da hay dáng mặt nhóm người để gán tính cách cho một cá nhân.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu thư tín thế kỷ XVIII phạm vi công cộng (Lord Chesterfield, M. Walter Dunne, bản quyền 1901, Internet Archive). Chỉ dùng để rèn giọng nói hài hòa, không vội vàng, từ chối lịch sự và chống định kiến vùng miền — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu thư tín phục vụ nghiên cứu văn hóa và tự phản tư; không thay chẩn đoán y khoa.",
+      "author_context": {
+        "era_vi": "Anh thế kỷ XVIII — ấn bản Universal Classics Library (Washington & London: M. Walter Dunne, bản quyền 1901)",
+        "authors_vi": "Lord Chesterfield (Letters to His Son, Vol. I, 1901)",
+        "foundational_axioms_vi": "Giọng nói hài hòa, nét mặt cởi mở và cách trình bày rõ ràng tạo thiện cảm bền; tránh vội vàng cuống quýt; tôn trọng khác biệt vùng miền và lắng nghe kiên nhẫn.",
+        "polemical_target_vi": "Lối nói lắp bắp vội vã, đùa cợt định kiến dân tộc và thái độ áp đặt thiếu lắng nghe."
+      }
+    }
+  ]
+}

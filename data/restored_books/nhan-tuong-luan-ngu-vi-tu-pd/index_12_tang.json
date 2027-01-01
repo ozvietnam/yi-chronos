@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-luan-ngu-vi-tu-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Luận Ngữ · Vi Tử 第十八 (zh.wikisource.org revid=1311661) về trực đạo, ngày tới vẫn sửa được, củng nhi lập, lời hợp lý–việc cân nhắc, linh hoạt và vô cầu bị.",
+  "monographs": [
+    {
+      "slug": "vt-01-giu-duong-ngay-thang",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Giữ con đường ngay thẳng để phục vụ, chẳng cần trốn tránh vì vài lần bị hiểu lầm",
+      "title_zh": "十八之二 · 直道而事人",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=論語/微子第十八&oldid=1311661",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "直道而事人，焉往而不三黜？",
+      "summary_vi": "Nội lực cho Thần cốt: khi bị nhận xét sai vài lần, đừng thu mình cay đắng. Người giữ lòng thẳng thắn và công việc sạch sẽ luôn giữ được ánh nhìn tự tin và nhịp sống thanh thản.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Luận Ngữ · Vi Tử 第十八, zh.wikisource.org). Chỉ dùng để tự quán sát thái độ nhìn về phía trước, đứng đúng lễ, lời hợp lý–việc cân nhắc và không đòi hỏi hoàn hảo — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Giữ thẳng thắn vẫn cần khéo léo trong cách trình bày để người nghe dễ đồng thuận.",
+      "author_context": {
+        "era_vi": "Xuân Thu (thế kỷ VI–V TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Vi Tử 第十八 · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Chuyện đã qua không nhắc mãi, tương lai vẫn còn sửa được; giữ tư thế khiêm cung khi gặp người lớn tuổi; không đòi một người phải hoàn hảo đủ mọi mặt.",
+        "polemical_target_vi": "Tâm lý chìm đắm nuối tiếc quá khứ, thái độ cứng nhắc chỉ có một lối và thói quen đòi hỏi cầu toàn tuyệt đối ở người bên cạnh."
+      }
+    },
+    {
+      "slug": "vt-02-qua-roi-thoi-nhac",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Chuyện đã qua chẳng thể trách mãi, ngày sắp tới vẫn còn cơ hội đổi thay",
+      "title_zh": "十八之五 · 往者不可諫",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=論語/微子第十八&oldid=1311661",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "往者不可諫，來者猶可追。",
+      "summary_vi": "Câu nói giải tỏa nặng nề cho Khí sắc: những thói quen cũ làm ta mệt mỏi hôm nay không phải bản án cố định. Chỉ cần quay lại ngủ đúng giờ, thở êm và nói rõ từ tối nay là ngày mai đã sáng lên.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Luận Ngữ · Vi Tử 第十八, zh.wikisource.org). Chỉ dùng để tự quán sát thái độ nhìn về phía trước, đứng đúng lễ, lời hợp lý–việc cân nhắc và không đòi hỏi hoàn hảo — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Nhìn về phía trước vẫn đi kèm rút kinh nghiệm nhẹ nhàng từ sai sót trước đó.",
+      "author_context": {
+        "era_vi": "Xuân Thu (thế kỷ VI–V TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Vi Tử 第十八 · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Chuyện đã qua không nhắc mãi, tương lai vẫn còn sửa được; giữ tư thế khiêm cung khi gặp người lớn tuổi; không đòi một người phải hoàn hảo đủ mọi mặt.",
+        "polemical_target_vi": "Tâm lý chìm đắm nuối tiếc quá khứ, thái độ cứng nhắc chỉ có một lối và thói quen đòi hỏi cầu toàn tuyệt đối ở người bên cạnh."
+      }
+    },
+    {
+      "slug": "vt-03-dung-ngay-ngan-khi-hoi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Gặp bậc lớn tuổi lao động, Tử Lộ chắp tay đứng ngay ngắn lắng nghe",
+      "title_zh": "十八之七 · 子路拱而立",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=論語/微子第十八&oldid=1311661",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "子路拱而立。",
+      "summary_vi": "Chỉ năm chữ tả trọn Tình thái đẹp: tư thế đứng yên vững vàng, hai tay chắp nhẹ và thái độ không chen ngang đã nói thay hàng trăm lời chào hoa mỹ — gặp thẳng tinh thần lịch thiệp của Chesterfield (#106).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Luận Ngữ · Vi Tử 第十八, zh.wikisource.org). Chỉ dùng để tự quán sát thái độ nhìn về phía trước, đứng đúng lễ, lời hợp lý–việc cân nhắc và không đòi hỏi hoàn hảo — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Lịch sự tự nhiên cần sự thoải mái, không cần gồng cứng gượng gạo.",
+      "author_context": {
+        "era_vi": "Xuân Thu (thế kỷ VI–V TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Vi Tử 第十八 · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Chuyện đã qua không nhắc mãi, tương lai vẫn còn sửa được; giữ tư thế khiêm cung khi gặp người lớn tuổi; không đòi một người phải hoàn hảo đủ mọi mặt.",
+        "polemical_target_vi": "Tâm lý chìm đắm nuối tiếc quá khứ, thái độ cứng nhắc chỉ có một lối và thói quen đòi hỏi cầu toàn tuyệt đối ở người bên cạnh."
+      }
+    },
+    {
+      "slug": "vt-04-loi-hop-ly-viec-can-nhac",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Lời nói giữ đúng đạo lý, hành động có cân nhắc kỹ lưỡng trước sau",
+      "title_zh": "十八之八 · 言中倫行中慮",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=論語/微子第十八&oldid=1311661",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "言中倫，行中慮",
+      "summary_vi": "Chuẩn mực kép cho Âm chủ liễm (音主斂) và Tâm & Ngôn hành: nói có thứ tự rõ ràng để người nghe hiểu ngay, còn làm việc thì suy nghĩ trước sau cẩn trọng để không gây hệ lụy cho người khác.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Luận Ngữ · Vi Tử 第十八, zh.wikisource.org). Chỉ dùng để tự quán sát thái độ nhìn về phía trước, đứng đúng lễ, lời hợp lý–việc cân nhắc và không đòi hỏi hoàn hảo — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Không cần nói hoàn hảo mọi câu; chỉ cần thật lòng sửa lại khi nhận ra mình lỡ lời.",
+      "author_context": {
+        "era_vi": "Xuân Thu (thế kỷ VI–V TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Vi Tử 第十八 · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Chuyện đã qua không nhắc mãi, tương lai vẫn còn sửa được; giữ tư thế khiêm cung khi gặp người lớn tuổi; không đòi một người phải hoàn hảo đủ mọi mặt.",
+        "polemical_target_vi": "Tâm lý chìm đắm nuối tiếc quá khứ, thái độ cứng nhắc chỉ có một lối và thói quen đòi hỏi cầu toàn tuyệt đối ở người bên cạnh."
+      }
+    },
+    {
+      "slug": "vt-05-khong-cung-nhac-mot-khuon",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Giữ tâm mở linh hoạt: không nhất định phải thế này hay tuyệt đối cấm thế kia",
+      "title_zh": "十八之八 · 無可無不可",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=論語/微子第十八&oldid=1311661",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "無可無不可。",
+      "summary_vi": "Đỉnh cao nhẹ nhàng của Tình thái: người sâu sắc biết lắng nghe từng hoàn cảnh thực tế để ứng xử thích hợp thay vì bám cứng vào một công thức định sẵn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Luận Ngữ · Vi Tử 第十八, zh.wikisource.org). Chỉ dùng để tự quán sát thái độ nhìn về phía trước, đứng đúng lễ, lời hợp lý–việc cân nhắc và không đòi hỏi hoàn hảo — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Linh hoạt không phải thiếu lập trường; những ranh giới đạo đức cốt lõi vẫn luôn rõ ràng.",
+      "author_context": {
+        "era_vi": "Xuân Thu (thế kỷ VI–V TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Vi Tử 第十八 · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Chuyện đã qua không nhắc mãi, tương lai vẫn còn sửa được; giữ tư thế khiêm cung khi gặp người lớn tuổi; không đòi một người phải hoàn hảo đủ mọi mặt.",
+        "polemical_target_vi": "Tâm lý chìm đắm nuối tiếc quá khứ, thái độ cứng nhắc chỉ có một lối và thói quen đòi hỏi cầu toàn tuyệt đối ở người bên cạnh."
+      }
+    },
+    {
+      "slug": "vt-06-khong-doi-hoan-hao",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Không vội rời bỏ người gắn bó lâu năm và không đòi hỏi một người phải trọn vẹn đủ mọi mặt",
+      "title_zh": "十八之十 · 無求備於一人",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=論語/微子第十八&oldid=1311661",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "無求備於一人。",
+      "summary_vi": "Câu kết ấm áp của thiên Vi Tử — sánh đôi với tinh thần khoan dung của Chesterfield (#106): không có gương mặt hay con người nào hoàn hảo tuyệt đối. Nhận ra cả nét mạnh lẫn nét còn thiếu giúp Khí sắc quan hệ gia đình–đồng nghiệp nhẹ nhàng hơn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Luận Ngữ · Vi Tử 第十八, zh.wikisource.org). Chỉ dùng để tự quán sát thái độ nhìn về phía trước, đứng đúng lễ, lời hợp lý–việc cân nhắc và không đòi hỏi hoàn hảo — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu kinh điển phục vụ nghiên cứu văn hóa và tự phản tư; không thay chẩn đoán y khoa.",
+      "author_context": {
+        "era_vi": "Xuân Thu (thế kỷ VI–V TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Vi Tử 第十八 · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Chuyện đã qua không nhắc mãi, tương lai vẫn còn sửa được; giữ tư thế khiêm cung khi gặp người lớn tuổi; không đòi một người phải hoàn hảo đủ mọi mặt.",
+        "polemical_target_vi": "Tâm lý chìm đắm nuối tiếc quá khứ, thái độ cứng nhắc chỉ có một lối và thói quen đòi hỏi cầu toàn tuyệt đối ở người bên cạnh."
+      }
+    }
+  ]
+}

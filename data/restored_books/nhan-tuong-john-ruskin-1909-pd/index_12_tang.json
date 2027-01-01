@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-john-ruskin-1909-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Sesame and Lilies (Boston: D. C. Heath & Co., 1909 — chỉ trích Lecture I & III, lược bỏ Lecture II Of Queens' Gardens để tránh thiên kiến giới) về lao động trung thực, đọc kỹ từng lời và đồng cảm.",
+  "monographs": [
+    {
+      "slug": "jr-01-cong-viec-thanh-that",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Bất cứ phần việc nào làm bằng sự trung thực và thiện chí đều là tác phẩm thật sự của con người",
+      "title_zh": "Lecture I · Of Kings' Treasuries (1909)",
+      "primary_source_url": "https://archive.org/details/sesameliliesthre00rusk7",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "whatever bit of a wise man's work is honestly and benevolently done, that bit is his book",
+      "summary_vi": "Đồng điệu trực tiếp với chữ mẫn–công–tín của Nghiêu Viết (#107): Tâm & Ngôn hành bền vững không nằm trong lời tự giới thiệu bóng bẩy mà nằm ngay trong phần việc bạn làm kỹ và tử tế hôm nay.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu văn học thế kỷ XIX phạm vi công cộng (John Ruskin, Boston: D. C. Heath & Co., 1909, Internet Archive). Chỉ dùng Lecture I và Lecture III về đọc kỹ lời chữ, phát âm rõ ràng, sự tinh tế cảm thông và tôn trọng người lao động — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Mỗi giai đoạn có giới hạn riêng; điều quý là làm tử tế trong phần việc mình đảm nhận.",
+      "author_context": {
+        "era_vi": "Anh thế kỷ XIX — ấn bản giáo dục Boston: D. C. Heath & Co., 1909 (bản quyền 1909 · Internet Archive)",
+        "authors_vi": "John Ruskin (Sesame and Lilies — Lecture I & III, 1909)",
+        "foundational_axioms_vi": "Đọc kỹ từng chữ từng âm tiết để hiểu thật; nói đúng và rõ điều mình biết; sự thô thiển gốc nằm ở thiếu nhạy cảm đồng cảm; trân trọng bài học từ người lao động khiêm nhường.",
+        "polemical_target_vi": "Lối đọc lướt nghe vội, nói mập mờ và sự vô cảm chai lì trước cảm xúc người xung quanh."
+      }
+    },
+    {
+      "slug": "jr-02-doc-ky-tung-am-tiet",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Muốn hiểu đúng phải đọc và nghe kỹ từng âm tiết, thậm chí từng chữ cái",
+      "title_zh": "Lecture I · Of Kings' Treasuries (1909)",
+      "primary_source_url": "https://archive.org/details/sesameliliesthre00rusk7",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "syllable by syllable — nay, letter by letter.",
+      "summary_vi": "Cầu nối thẳng sang câu kết 20/20 Luận Ngữ (bất tri ngôn vô dĩ tri nhân): nghe vội đoán bừa sinh vô số hiểu lầm. Đọc chậm rõ từng ý giúp Khí sắc cuộc trò chuyện trở nên sáng tỏ và nhẹ nhàng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu văn học thế kỷ XIX phạm vi công cộng (John Ruskin, Boston: D. C. Heath & Co., 1909, Internet Archive). Chỉ dùng Lecture I và Lecture III về đọc kỹ lời chữ, phát âm rõ ràng, sự tinh tế cảm thông và tôn trọng người lao động — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Cẩn trọng ngôn từ không có nghĩa là bắt bẻ câu chữ nhỏ nhặt của người đang xúc động.",
+      "author_context": {
+        "era_vi": "Anh thế kỷ XIX — ấn bản giáo dục Boston: D. C. Heath & Co., 1909 (bản quyền 1909 · Internet Archive)",
+        "authors_vi": "John Ruskin (Sesame and Lilies — Lecture I & III, 1909)",
+        "foundational_axioms_vi": "Đọc kỹ từng chữ từng âm tiết để hiểu thật; nói đúng và rõ điều mình biết; sự thô thiển gốc nằm ở thiếu nhạy cảm đồng cảm; trân trọng bài học từ người lao động khiêm nhường.",
+        "polemical_target_vi": "Lối đọc lướt nghe vội, nói mập mờ và sự vô cảm chai lì trước cảm xúc người xung quanh."
+      }
+    },
+    {
+      "slug": "jr-03-noi-chinh-xac-va-ro-rang",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Biết ngôn ngữ nào thì hiểu chính xác ngôn ngữ ấy, phát âm từ nào thì nói cho rõ ràng ngay ngắn",
+      "title_zh": "Lecture I · Of Kings' Treasuries (1909)",
+      "primary_source_url": "https://archive.org/details/sesameliliesthre00rusk7",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "whatever language he knows, he knows precisely ; whatever word he pronounces, he pronounces rightly",
+      "summary_vi": "Chuẩn mực gọn đẹp cho Âm chủ liễm (音主斂): không cần dùng từ phức tạp xa lạ — nói ít từ thôi nhưng phát âm rành mạch, đúng nghĩa và thu gọn êm cuối câu đã tạo sức thuyết phục lớn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu văn học thế kỷ XIX phạm vi công cộng (John Ruskin, Boston: D. C. Heath & Co., 1909, Internet Archive). Chỉ dùng Lecture I và Lecture III về đọc kỹ lời chữ, phát âm rõ ràng, sự tinh tế cảm thông và tôn trọng người lao động — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tôn trọng mọi giọng địa phương; nói rõ là tốc độ vừa phải chứ không đòi đổi chất giọng gốc.",
+      "author_context": {
+        "era_vi": "Anh thế kỷ XIX — ấn bản giáo dục Boston: D. C. Heath & Co., 1909 (bản quyền 1909 · Internet Archive)",
+        "authors_vi": "John Ruskin (Sesame and Lilies — Lecture I & III, 1909)",
+        "foundational_axioms_vi": "Đọc kỹ từng chữ từng âm tiết để hiểu thật; nói đúng và rõ điều mình biết; sự thô thiển gốc nằm ở thiếu nhạy cảm đồng cảm; trân trọng bài học từ người lao động khiêm nhường.",
+        "polemical_target_vi": "Lối đọc lướt nghe vội, nói mập mờ và sự vô cảm chai lì trước cảm xúc người xung quanh."
+      }
+    },
+    {
+      "slug": "jr-04-goc-cua-su-tho-thien",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Cội rễ của sự thô thiển nằm ở chỗ thiếu đi sự nhạy cảm và đồng cảm với người quanh mình",
+      "title_zh": "Lecture I · Of Kings' Treasuries (1909)",
+      "primary_source_url": "https://archive.org/details/sesameliliesthre00rusk7",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "the essence of all vulgarity lies in want of sensation.",
+      "summary_vi": "Lời nhắc sâu sắc cho Tình thái: nét tinh tế không mua được bằng quần áo sang trọng mà nằm ở việc nhận ra người bên cạnh đang mệt, đang ngại hay đang buồn để hạ giọng nhẹ nhàng đúng lúc.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu văn học thế kỷ XIX phạm vi công cộng (John Ruskin, Boston: D. C. Heath & Co., 1909, Internet Archive). Chỉ dùng Lecture I và Lecture III về đọc kỹ lời chữ, phát âm rõ ràng, sự tinh tế cảm thông và tôn trọng người lao động — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Nhạy cảm lành mạnh vẫn giữ ranh giới cảm xúc để không tự kiệt sức vì lo thay người khác.",
+      "author_context": {
+        "era_vi": "Anh thế kỷ XIX — ấn bản giáo dục Boston: D. C. Heath & Co., 1909 (bản quyền 1909 · Internet Archive)",
+        "authors_vi": "John Ruskin (Sesame and Lilies — Lecture I & III, 1909)",
+        "foundational_axioms_vi": "Đọc kỹ từng chữ từng âm tiết để hiểu thật; nói đúng và rõ điều mình biết; sự thô thiển gốc nằm ở thiếu nhạy cảm đồng cảm; trân trọng bài học từ người lao động khiêm nhường.",
+        "polemical_target_vi": "Lối đọc lướt nghe vội, nói mập mờ và sự vô cảm chai lì trước cảm xúc người xung quanh."
+      }
+    },
+    {
+      "slug": "jr-05-su-te-nhi-cua-than-tam",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Sự tinh tế là khả năng cảm nhận khéo léo bằng cả cơ thể lẫn tấm lòng",
+      "title_zh": "Lecture I · Of Kings' Treasuries (1909)",
+      "primary_source_url": "https://archive.org/details/sesameliliesthre00rusk7",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "\"touch-faculty,\" of body and soul",
+      "summary_vi": "Gặp thẳng Thần cốt hòa hợp: lời tử tế đi cùng dáng ngồi tôn trọng, ánh mắt dịu và khoảng cách vừa phải tạo nên sức chạm tự nhiên khiến cả căn phòng ấm hẳn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu văn học thế kỷ XIX phạm vi công cộng (John Ruskin, Boston: D. C. Heath & Co., 1909, Internet Archive). Chỉ dùng Lecture I và Lecture III về đọc kỹ lời chữ, phát âm rõ ràng, sự tinh tế cảm thông và tôn trọng người lao động — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu đã lọc bỏ cách nói thiên kiến giới cũ để giữ trọn tinh thần đồng cảm bình đẳng.",
+      "author_context": {
+        "era_vi": "Anh thế kỷ XIX — ấn bản giáo dục Boston: D. C. Heath & Co., 1909 (bản quyền 1909 · Internet Archive)",
+        "authors_vi": "John Ruskin (Sesame and Lilies — Lecture I & III, 1909)",
+        "foundational_axioms_vi": "Đọc kỹ từng chữ từng âm tiết để hiểu thật; nói đúng và rõ điều mình biết; sự thô thiển gốc nằm ở thiếu nhạy cảm đồng cảm; trân trọng bài học từ người lao động khiêm nhường.",
+        "polemical_target_vi": "Lối đọc lướt nghe vội, nói mập mờ và sự vô cảm chai lì trước cảm xúc người xung quanh."
+      }
+    },
+    {
+      "slug": "jr-06-hoc-tu-nguoi-lao-dong",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Từ những con người lao động khiêm nhường nhất, ta luôn nhận được bài học sáng rõ về đời sống",
+      "title_zh": "Lecture III · The Mystery of Life and its Arts (1909)",
+      "primary_source_url": "https://archive.org/details/sesameliliesthre00rusk7",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "from these, surely, at least, we may receive some clear message of teaching ; and pierce, for an instant, into the mystery of life",
+      "summary_vi": "Khép cặp thứ 54 bên cạnh vô cảm mạn (#107): đừng chỉ ngắm người nổi bật mà quên nét sáng bền của người lao động thầm lặng. Chính sự đều đặn, đôi tay chai sần và ánh mắt bình tĩnh của họ dạy ta sâu hơn nhiều sách vở.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu văn học thế kỷ XIX phạm vi công cộng (John Ruskin, Boston: D. C. Heath & Co., 1909, Internet Archive). Chỉ dùng Lecture I và Lecture III về đọc kỹ lời chữ, phát âm rõ ràng, sự tinh tế cảm thông và tôn trọng người lao động — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu văn học phục vụ nghiên cứu văn hóa và tự phản tư; không thay chẩn đoán y khoa.",
+      "author_context": {
+        "era_vi": "Anh thế kỷ XIX — ấn bản giáo dục Boston: D. C. Heath & Co., 1909 (bản quyền 1909 · Internet Archive)",
+        "authors_vi": "John Ruskin (Sesame and Lilies — Lecture I & III, 1909)",
+        "foundational_axioms_vi": "Đọc kỹ từng chữ từng âm tiết để hiểu thật; nói đúng và rõ điều mình biết; sự thô thiển gốc nằm ở thiếu nhạy cảm đồng cảm; trân trọng bài học từ người lao động khiêm nhường.",
+        "polemical_target_vi": "Lối đọc lướt nghe vội, nói mập mờ và sự vô cảm chai lì trước cảm xúc người xung quanh."
+      }
+    }
+  ]
+}

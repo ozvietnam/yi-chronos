@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-chesterton-1909-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Tremendous Trifles (London: Methuen & Co., 1909) về giữ đôi mắt tươi mới, chống thói dán nhãn chai lì, biết ơn và khiêm tốn.",
+  "monographs": [
+    {
+      "slug": "gk-01-dieu-ngay-truoc-mat",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Ta ít khi thật sự nghĩ kỹ về những điều đôi mắt vẫn thấy mỗi ngày",
+      "title_zh": "Preface · Tremendous Trifles (1909)",
+      "primary_source_url": "https://archive.org/details/tremendoustrifle00chesuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "None of us think enough of these things, on which the eye rests.",
+      "summary_vi": "Nhắc nhẹ cho cách quan sát Khí sắc gia đình: mỗi sáng ta lướt qua gương mặt người thân mà chẳng để ý hôm nay họ đang mỏi hay nhẹ lòng. Chậm lại một nhịp nhìn kỹ luôn ấm áp hơn mọi công thức xa vời.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu văn học thế kỷ XX phạm vi công cộng (G. K. Chesterton, London: Methuen & Co., 1909, Internet Archive). Chỉ dùng để rèn đôi mắt tươi mới, lòng biết ơn, sự khiêm tốn khỏi định kiến chai lì — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Quan sát tinh tế giúp quan tâm kịp thời chứ không nhằm soi mói khuyết điểm.",
+      "author_context": {
+        "era_vi": "Anh đầu thế kỷ XX — ấn bản Third Edition (London: Methuen & Co., December 1909 · Internet Archive)",
+        "authors_vi": "G. K. Chesterton (Tremendous Trifles, 1909)",
+        "foundational_axioms_vi": "Thói quen nhìn mãi dễ khiến mắt hóa chai lì; rèn luyện sự chú tâm tươi mới giúp ta nhận ra chiều sâu ẩn trong điều bình thường nhất.",
+        "polemical_target_vi": "Sự vô cảm máy móc của thói quen dán nhãn người khác vào một khuôn mẫu quen tay."
+      }
+    },
+    {
+      "slug": "gk-02-ren-doi-mat-tinh-tao",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Hãy tập cho đôi mắt tỉnh táo để nhìn ra điều rõ ràng mà ai cũng đi lướt qua",
+      "title_zh": "Preface · Tremendous Trifles (1909)",
+      "primary_source_url": "https://archive.org/details/tremendoustrifle00chesuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Let us exercise the eye until it learns to see the startling facts that run across the landscape as plain as a painted fence.",
+      "summary_vi": "Cầu nối thẳng tới Luận Ngữ · Tử Trương (#101): Thần cốt không nằm trong nét kỳ lạ hiếm gặp mà lộ ngay qua cách ai đó lắng nghe, chờ đợi và nói chuyện bình thường mỗi ngày.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu văn học thế kỷ XX phạm vi công cộng (G. K. Chesterton, London: Methuen & Co., 1909, Internet Archive). Chỉ dùng để rèn đôi mắt tươi mới, lòng biết ơn, sự khiêm tốn khỏi định kiến chai lì — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Chú tâm nhẹ nhàng mà không biến cuộc trò chuyện thành buổi thẩm định gượng gạo.",
+      "author_context": {
+        "era_vi": "Anh đầu thế kỷ XX — ấn bản Third Edition (London: Methuen & Co., December 1909 · Internet Archive)",
+        "authors_vi": "G. K. Chesterton (Tremendous Trifles, 1909)",
+        "foundational_axioms_vi": "Thói quen nhìn mãi dễ khiến mắt hóa chai lì; rèn luyện sự chú tâm tươi mới giúp ta nhận ra chiều sâu ẩn trong điều bình thường nhất.",
+        "polemical_target_vi": "Sự vô cảm máy móc của thói quen dán nhãn người khác vào một khuôn mẫu quen tay."
+      }
+    },
+    {
+      "slug": "gk-03-nhin-mai-lai-hoa-mu",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Càng nhìn mãi một điều theo thói quen, ta lại càng khó nhìn thấy thật chất của nó",
+      "title_zh": "The Twelve Men (1909)",
+      "primary_source_url": "https://archive.org/details/tremendoustrifle00chesuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "the more a man looks at a thing, the less he can see it",
+      "summary_vi": "Lời cảnh báo sâu sắc cho mọi người tự cho mình rành đọc tướng: khi đã quen đóng nhãn sẵn, ta không còn thấy con người thật đang đứng trước mặt mà chỉ thấy Tình thái trong trí nhớ cũ của mình.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu văn học thế kỷ XX phạm vi công cộng (G. K. Chesterton, London: Methuen & Co., 1909, Internet Archive). Chỉ dùng để rèn đôi mắt tươi mới, lòng biết ơn, sự khiêm tốn khỏi định kiến chai lì — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Cẩn thận với kinh nghiệm lâu năm biến thành phản xạ phán đoán tự động.",
+      "author_context": {
+        "era_vi": "Anh đầu thế kỷ XX — ấn bản Third Edition (London: Methuen & Co., December 1909 · Internet Archive)",
+        "authors_vi": "G. K. Chesterton (Tremendous Trifles, 1909)",
+        "foundational_axioms_vi": "Thói quen nhìn mãi dễ khiến mắt hóa chai lì; rèn luyện sự chú tâm tươi mới giúp ta nhận ra chiều sâu ẩn trong điều bình thường nhất.",
+        "polemical_target_vi": "Sự vô cảm máy móc của thói quen dán nhãn người khác vào một khuôn mẫu quen tay."
+      }
+    },
+    {
+      "slug": "gk-04-biet-on-va-khiem-ton",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Nếu không luôn nhắc mình biết ơn và khiêm tốn, ta dần mất khả năng cảm nhận chiều sâu đời sống",
+      "title_zh": "The Twelve Men (1909)",
+      "primary_source_url": "https://archive.org/details/tremendoustrifle00chesuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "we all go on every day, unless we are continually goading ourselves into gratitude and humility, seeing less and less of the significance of the sky or the stones.",
+      "summary_vi": "Điểm tựa nuôi Âm chủ liễm (音主斂) trong giọng điệu: sự biết ơn và khiêm tốn tự nhiên hạ bớt vẻ kiêu căng, làm giọng nói dịu lại và ánh mắt có độ lắng rất dễ mến.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu văn học thế kỷ XX phạm vi công cộng (G. K. Chesterton, London: Methuen & Co., 1909, Internet Archive). Chỉ dùng để rèn đôi mắt tươi mới, lòng biết ơn, sự khiêm tốn khỏi định kiến chai lì — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Biết ơn không che giấu khó khăn thật; nó giúp ta đối diện bình tĩnh hơn.",
+      "author_context": {
+        "era_vi": "Anh đầu thế kỷ XX — ấn bản Third Edition (London: Methuen & Co., December 1909 · Internet Archive)",
+        "authors_vi": "G. K. Chesterton (Tremendous Trifles, 1909)",
+        "foundational_axioms_vi": "Thói quen nhìn mãi dễ khiến mắt hóa chai lì; rèn luyện sự chú tâm tươi mới giúp ta nhận ra chiều sâu ẩn trong điều bình thường nhất.",
+        "polemical_target_vi": "Sự vô cảm máy móc của thói quen dán nhãn người khác vào một khuôn mẫu quen tay."
+      }
+    },
+    {
+      "slug": "gk-05-thoi-dan-nhan-may-moc",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Lỗi nguy hiểm nhất là quen tay chỉ thấy khuôn mẫu cũ chứ không còn thấy con người thật",
+      "title_zh": "The Twelve Men (1909)",
+      "primary_source_url": "https://archive.org/details/tremendoustrifle00chesuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "it is simply that they have got used to it. Strictly they do not see the prisoner in the dock ; all they see is the usual man in the usual place.",
+      "summary_vi": "Gặp thẳng chữ ai căng vật hỷ của Tử Trương (#101): Tâm & Ngôn hành sáng suốt luôn nhìn mỗi người như một câu chuyện riêng biệt, tuyệt đối không dồn họ vào một nhãn định sẵn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu văn học thế kỷ XX phạm vi công cộng (G. K. Chesterton, London: Methuen & Co., 1909, Internet Archive). Chỉ dùng để rèn đôi mắt tươi mới, lòng biết ơn, sự khiêm tốn khỏi định kiến chai lì — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Đôi lúc ta cần dừng lại một nhịp để tự hỏi mình có đang đánh giá theo cảm tính cũ hay không.",
+      "author_context": {
+        "era_vi": "Anh đầu thế kỷ XX — ấn bản Third Edition (London: Methuen & Co., December 1909 · Internet Archive)",
+        "authors_vi": "G. K. Chesterton (Tremendous Trifles, 1909)",
+        "foundational_axioms_vi": "Thói quen nhìn mãi dễ khiến mắt hóa chai lì; rèn luyện sự chú tâm tươi mới giúp ta nhận ra chiều sâu ẩn trong điều bình thường nhất.",
+        "polemical_target_vi": "Sự vô cảm máy móc của thói quen dán nhãn người khác vào một khuôn mẫu quen tay."
+      }
+    },
+    {
+      "slug": "gk-06-nhin-nhu-buc-tranh-moi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Tập nhìn lại cuộc đời quanh mình như đứng trước một bức tranh mới lần đầu bắt gặp",
+      "title_zh": "The Twelve Men (1909)",
+      "primary_source_url": "https://archive.org/details/tremendoustrifle00chesuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "and see it all as one sees a new picture or a play hitherto unvisited.",
+      "summary_vi": "Khép trọn cặp thứ 51 bên cạnh ngày biết điều chưa biết (#101): giữ được sự ngạc nhiên hiền lành khiến ta luôn lắng nghe kỹ hơn, cười chân thành hơn và sẵn lòng cho mình lẫn người cơ hội làm mới.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu văn học thế kỷ XX phạm vi công cộng (G. K. Chesterton, London: Methuen & Co., 1909, Internet Archive). Chỉ dùng để rèn đôi mắt tươi mới, lòng biết ơn, sự khiêm tốn khỏi định kiến chai lì — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu văn học phục vụ nghiên cứu văn hóa và tự phản tư; không thay chẩn đoán y khoa.",
+      "author_context": {
+        "era_vi": "Anh đầu thế kỷ XX — ấn bản Third Edition (London: Methuen & Co., December 1909 · Internet Archive)",
+        "authors_vi": "G. K. Chesterton (Tremendous Trifles, 1909)",
+        "foundational_axioms_vi": "Thói quen nhìn mãi dễ khiến mắt hóa chai lì; rèn luyện sự chú tâm tươi mới giúp ta nhận ra chiều sâu ẩn trong điều bình thường nhất.",
+        "polemical_target_vi": "Sự vô cảm máy móc của thói quen dán nhãn người khác vào một khuôn mẫu quen tay."
+      }
+    }
+  ]
+}

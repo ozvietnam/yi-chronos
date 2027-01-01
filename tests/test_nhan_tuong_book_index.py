@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Kiểm thử API mục lục chương của 100 bộ sách cổ Nhân Tướng (50 Đông · 50 Tây)."""
+"""Kiểm thử API mục lục chương của 108 bộ sách cổ Nhân Tướng (54 Đông · 54 Tây · trọn 20/20 Luận Ngữ)."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -8,7 +8,7 @@ import re
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from api.nhan_tuong_routes import _CURATED_100_BOOKS, router
+from api.nhan_tuong_routes import _CURATED_108_BOOKS, router
 
 _ROOT = Path(__file__).resolve().parents[1]
 _app = FastAPI()
@@ -25,13 +25,13 @@ _SLUR_RE = re.compile(
 )
 
 
-def test_muc_luc_100_sach_khop_dockerignore_va_sach_thuat_ngu():
+def test_muc_luc_108_sach_khop_dockerignore_va_sach_thuat_ngu():
     dockerignore = (_ROOT / ".dockerignore").read_text(encoding="utf-8")
-    assert len(_CURATED_100_BOOKS) == 100
-    assert sum(1 for _, trad, _ in _CURATED_100_BOOKS if trad == "dong") == 50
-    assert sum(1 for _, trad, _ in _CURATED_100_BOOKS if trad == "tay") == 50
+    assert len(_CURATED_108_BOOKS) == 108
+    assert sum(1 for _, trad, _ in _CURATED_108_BOOKS if trad == "dong") == 54
+    assert sum(1 for _, trad, _ in _CURATED_108_BOOKS if trad == "tay") == 54
     assert "nhan-tuong-*/index_12_tang.json" not in dockerignore
-    for bid, _, _ in _CURATED_100_BOOKS:
+    for bid, _, _ in _CURATED_108_BOOKS:
         assert f"!data/restored_books/{bid}/index_12_tang.json" in dockerignore
 
     resp = _client.get("/api/nhan-tuong/muc-luc-14-sach")
@@ -39,10 +39,10 @@ def test_muc_luc_100_sach_khop_dockerignore_va_sach_thuat_ngu():
     assert resp.headers.get("x-content-type-options") == "nosniff"
     assert "max-age=300" in resp.headers.get("cache-control", "")
     body = resp.json()
-    assert body["total_books"] == 100
-    assert body["dong_books"] == 50
-    assert body["tay_books"] == 50
-    assert body["total_chapters_all"] == 653
+    assert body["total_books"] == 108
+    assert body["dong_books"] == 54
+    assert body["tay_books"] == 54
+    assert body["total_chapters_all"] == 701
     assert body["filtered_chapters"] == body["total_chapters_all"]
 
     for ch in body["chapters"]:
