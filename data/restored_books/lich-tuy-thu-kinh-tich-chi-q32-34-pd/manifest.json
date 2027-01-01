@@ -1,0 +1,25 @@
+{
+  "book_id": "lich-tuy-thu-kinh-tich-chi-q32-34-pd",
+  "title_vi": "Tùy Thư Kinh Tịch Chí (Ngụy Trưng · Quyển 32 & 34 · Kinh Dịch · Kinh Vĩ · Ngũ Hành & Y Phương)",
+  "title_orig": "Tùy Thư Kinh Tịch Chí Quyển 32 và 34 (bản điểm hiệu công sản)",
+  "author": "Ngụy Trưng · Trưởng Tôn Vô Kỵ (Đường)",
+  "author_vi": "Ngụy Trưng, Nhan Sư Cổ, Khổng Dĩnh Đạt biên soạn theo chiếu Đường Thái Tông (hoàn thành 656)",
+  "era_vi": "Đường Trinh Quán – Hiển Khánh (656 SCN) · bộ tổng thư mục Tứ Bộ đầu tiên",
+  "school": "trach_nhat",
+  "subject_id": "lich_phong_thuy",
+  "source_edition": "Tùy Thư · Chí Đệ Nhị Thập Thất Kinh Tịch Nhất (Q.32 Kinh bộ) và Chí Đệ Nhị Thập Cửu Kinh Tịch Tam (Q.34 Tử bộ)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Tùy Thư Kinh Tịch Chí Quyển 32 và 34 trên 2 văn bản sạch: 47.847 ký tự (23.971 + 23.875) / 1.914 dòng (690 + 1.224) / 35.121 chữ Hán thuộc bộ CJK chuẩn và mở rộng A–G, gồm 3 mã chữ hiếm (4C49, 4C79 vùng A; 267A6 vùng B). Thống kê 69 bộ Dịch (94 bộ tính sách mất), 13 bộ Kinh Vĩ (32 bộ), 97 bộ Thiên Văn, 100 bộ Lịch Số (gồm Bà La Môn), 272 bộ Ngũ Hành (Kinh Phòng, Độn Giáp 65, Thái Nhất 26, Lục Nhâm, Tiêu Cát) và 256 bộ Y Phương. Kho PD lich_phong_thuy / trach_nhat.",
+  "bytes_utf8": 21028
+}
