@@ -230,9 +230,9 @@ describe('TuVi3LayerPanel', () => {
       if (url.endsWith('/chu-de') && b?.chu_de) return tra({ narrative: 'BÀI MỤC MỘT' })
       if (url.endsWith('/gia-vi')) {
         lanGiaVi += 1
-        return lanGiaVi === 1
-          ? tra({ detail: 'err' }, 500)
-          : tra({ cau_hoi: [{ atom_id: 'at-2', sao_vi: 'Tử Vi', cau_hoi: 'Câu hỏi lần hai?' }] })
+        if (lanGiaVi === 1) return tra({ detail: 'err' }, 500)
+        if (lanGiaVi === 2) return new Response('<html>SPA</html>', { status: 200 })
+        return tra({ cau_hoi: [{ atom_id: 'at-2', sao_vi: 'Tử Vi', cau_hoi: 'Câu hỏi lần ba?' }] })
       }
       return tra({ detail: 'skip' }, 422)
     }))
@@ -250,7 +250,7 @@ describe('TuVi3LayerPanel', () => {
     })
 
     await bam('Viết lại')
-    await vi.waitFor(() => expect(el.textContent).toContain('Bài viết riêng chưa soạn được lúc này'))
+    await vi.waitFor(() => expect(el.textContent).toContain('Chưa viết lại được bài mới lúc này. Dưới đây là bài cũ.'))
     expect(el.textContent).toContain('BÀI GỐC ĐÃ CÓ')
 
     await bam('Mục Một')
@@ -258,6 +258,8 @@ describe('TuVi3LayerPanel', () => {
     await bam('Soi mình')
     await vi.waitFor(() => expect(el.textContent).toContain('HTTP 500'))
     el.querySelector('.mc-sau-err button')?.click()
-    await vi.waitFor(() => expect(el.textContent).toContain('Câu hỏi lần hai?'))
+    await vi.waitFor(() => expect(el.textContent).toContain('Dữ liệu câu hỏi soi mình không hợp lệ.'))
+    el.querySelector('.mc-sau-err button')?.click()
+    await vi.waitFor(() => expect(el.textContent).toContain('Câu hỏi lần ba?'))
   })
 })

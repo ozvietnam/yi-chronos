@@ -20,12 +20,12 @@
         </div>
         <template v-else-if="narrative">
           <p v-if="narrativeErr" class="narrative-err" role="alert">{{ narrativeErr }}
-            <button class="narrative-btn" @click="loadNarrative">Thử lại</button></p>
+            <button class="narrative-btn" :disabled="narrativeLoading" @click="loadNarrative">Thử lại</button></p>
           <div class="content narrative-text" v-html="renderMarkdown(narrative)"></div>
         </template>
         <template v-else>
           <p v-if="narrativeErr" class="narrative-err">{{ narrativeErr }}
-            <button class="narrative-btn" @click="loadNarrative">Thử lại</button></p>
+            <button class="narrative-btn" :disabled="narrativeLoading" @click="loadNarrative">Thử lại</button></p>
           <div class="content" v-html="renderMarkdown(boTieuDe(result.lop_1_chuyen_ve_anh))"></div>
         </template>
         <small v-if="narrative" class="narrative-meta">✨ Bài do máy viết, dựa trên câu sách trong lá số này</small>
@@ -450,6 +450,7 @@ const traiNghiem = ref('')
 let luot = 0
 let sauSeq = 0
 let giaViSeq = 0
+let chuDeSeq = 0
 
 function _birthBody(extra) {
   return JSON.stringify(kemTuHoaPhai(kemMui({
@@ -459,9 +460,9 @@ function _birthBody(extra) {
 }
 
 async function loadChuDeSau(slug) {
+  if (!props.birthDatetimeLocal || !slug) return
   const cuaLuot = luot, seq = ++sauSeq
   const conXem = () => cuaLuot === luot && chuDeActive.value === slug && seq === sauSeq   // còn đúng người, đúng chủ đề, đúng lượt bấm
-  if (!props.birthDatetimeLocal || !slug) return
   if (sauCache[slug]) { sauErr.value = ''; sauLoading.value = false; sauText.value = sauCache[slug].t; sauNguyenLieu.value = sauCache[slug].n; return }
   sauLoading.value = true; sauText.value = null; sauNguyenLieu.value = []; sauErr.value = ''
   try {
@@ -484,9 +485,9 @@ async function loadChuDeSau(slug) {
 }
 
 async function loadGiaVi(slug) {
+  if (!props.birthDatetimeLocal || !slug) return
   const cuaLuot = luot, seq = ++giaViSeq
   const conXem = () => cuaLuot === luot && chuDeActive.value === slug && seq === giaViSeq   // còn đúng người, đúng chủ đề, đúng lượt bấm
-  if (!props.birthDatetimeLocal || !slug) return
   if (giaViCache[slug]) { giaViErr.value = ''; giaViLoading.value = false; giaViList.value = giaViCache[slug]; return }
   giaViLoading.value = true; giaViList.value = []; giaViErr.value = ''
   try {
@@ -497,14 +498,18 @@ async function loadGiaVi(slug) {
     if (!res.ok) { giaViErr.value = `Chưa tải được câu hỏi soi mình (HTTP ${res.status}).`; return }
     const data = await res.json().catch(() => null)
     if (!conXem()) return
-    giaViList.value = data?.cau_hoi || []; giaViCache[slug] = giaViList.value
+    if (!data || typeof data !== 'object' || Array.isArray(data) || !Array.isArray(data.cau_hoi)) {
+      giaViErr.value = 'Dữ liệu câu hỏi soi mình không hợp lệ.'
+      return
+    }
+    giaViList.value = data.cau_hoi; giaViCache[slug] = giaViList.value
   } catch { if (conXem()) giaViErr.value = 'Lỗi kết nối khi tải câu hỏi soi mình, thử lại.' } finally { if (conXem()) giaViLoading.value = false }
 }
 
 async function sendFeedback(q, answer) {
   if (sendingFeedback.value[q.atom_id]) return
-  const cuaLuot = luot, slug = chuDeActive.value
-  const conXem = () => cuaLuot === luot && chuDeActive.value === slug
+  const cuaLuot = luot, slug = chuDeActive.value, seq = chuDeSeq
+  const conXem = () => cuaLuot === luot && chuDeActive.value === slug && seq === chuDeSeq
   feedbackErr.value = ''
   sendingFeedback.value = { ...sendingFeedback.value, [q.atom_id]: true }
   try {
@@ -530,8 +535,8 @@ async function sendFeedback(q, answer) {
 async function sendTraiNghiem() {
   const text = traiNghiem.value.trim()
   if (!text || sendingTraiNghiem.value) return
-  const cuaLuot = luot, slug = chuDeActive.value
-  const conXem = () => cuaLuot === luot && chuDeActive.value === slug
+  const cuaLuot = luot, slug = chuDeActive.value, seq = chuDeSeq
+  const conXem = () => cuaLuot === luot && chuDeActive.value === slug && seq === chuDeSeq
   feedbackErr.value = ''
   sendingTraiNghiem.value = true
   try {
@@ -554,7 +559,7 @@ async function loadChuDe(slug) {
   const cuaLuot = luot, conXem = () => cuaLuot === luot && chuDeActive.value === slug   // còn đúng người, đúng chủ đề
   if (!props.birthDatetimeLocal) return
   chuDeActive.value = slug
-  sauSeq += 1; giaViSeq += 1
+  sauSeq += 1; giaViSeq += 1; chuDeSeq += 1
   chuDeErr.value = ''
   const m = chuDeList.value.find(x => x.slug === slug)
   chuDeTen.value = m ? m.ten : ''
@@ -599,21 +604,25 @@ async function loadChuDe(slug) {
 async function loadNarrative() {
   const cuaLuot = luot
   if (!props.birthDatetimeLocal) return
+  const daCoBai = !!narrative.value
+  const errMsg = daCoBai
+    ? 'Chưa viết lại được bài mới lúc này. Dưới đây là bài cũ.'
+    : 'Bài viết riêng chưa soạn được lúc này. Dưới đây là phần đọc lá số cơ bản.'
   narrativeLoading.value = true; narrativeErr.value = ''
   try {
     const res = await fetch('/api/tu-vi/3-layer/narrative', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: _birthBody({ force: !!narrative.value }),  // đã có → user bấm lại = viết lại
+      body: _birthBody({ force: daCoBai }),  // đã có → user bấm lại = viết lại
     })
     const data = await res.json().catch(() => null)
     if (cuaLuot !== luot) return
     if (!res.ok || !data?.narrative) {
-      narrativeErr.value = 'Bài viết riêng chưa soạn được lúc này. Dưới đây là phần đọc lá số cơ bản.'
+      narrativeErr.value = errMsg
       return
     }
     narrative.value = data.narrative
-  } catch { if (cuaLuot === luot) narrativeErr.value = 'Bài viết riêng chưa soạn được lúc này. Dưới đây là phần đọc lá số cơ bản.' } finally {
+  } catch { if (cuaLuot === luot) narrativeErr.value = errMsg } finally {
     if (cuaLuot === luot) narrativeLoading.value = false
   }
 }
@@ -801,7 +810,7 @@ async function load() {
   // Quên hết bài của lá trước: bài đào sâu và câu gia vị từng ở lại, người sau thấy bài của người trước.
   for (const nho of [chuDeCache, sauCache, giaViCache]) Object.keys(nho).forEach(k => delete nho[k])
   sauText.value = null; sauNguyenLieu.value = []; giaViList.value = []; giaViErr.value = ''; tuTucReading.value = null; phuTheSignals.value = null
-  sauSeq += 1; giaViSeq += 1
+  sauSeq += 1; giaViSeq += 1; chuDeSeq += 1
   feedbackSent.value = {}; sendingFeedback.value = {}; sendingTraiNghiem.value = false
   feedbackNeedLogin.value = false; feedbackErr.value = ''; traiNghiem.value = ''
   thienLuong.value = null
@@ -1177,13 +1186,15 @@ h3 { margin-top: 0; }
 .quiz-q { font-size: 0.95em; margin-bottom: 6px; color: var(--read-text); }
 .quiz-opts { display: flex; gap: 8px; }
 .quiz-opts button { padding: 4px 14px; border-radius: 14px; border: 1px solid var(--read-border); background: var(--read-bg-soft); color: var(--read-text); font: inherit; font-size: 0.85em; cursor: pointer; }
-.quiz-opts button:hover { background: var(--read-btn-grad); color: var(--read-btn-fg); border-color: var(--read-rule); }
+.quiz-opts button:disabled { opacity: .5; cursor: not-allowed; }
+.quiz-opts button:not(:disabled):hover { background: var(--read-btn-grad); color: var(--read-btn-fg); border-color: var(--read-rule); }
 .quiz-thanks { font-size: 0.85em; color: var(--read-note-accent); }
 .quiz-row.done { opacity: 0.7; }
 .quiz-tn { margin-top: 12px; display: flex; gap: 8px; align-items: flex-end; }
 .quiz-tn textarea { flex: 1; padding: 8px; border-radius: 8px; border: 1px solid var(--read-border); background: var(--read-surface); color: var(--read-text); font: inherit; font-size: 0.88em; resize: vertical; }
 .quiz-tn button { padding: 8px 16px; border-radius: 8px; border: none; background: var(--read-btn-grad); color: var(--read-btn-fg); font: inherit; font-weight: 600; cursor: pointer; }
 .quiz-tn button:disabled { opacity: .5; cursor: not-allowed; }
+.mc-sau-err { margin: 10px 0 0; font-size: 0.9em; color: var(--read-vermilion-text); }
 .quiz-login { margin: 10px 0 0; font-size: 0.85em; color: var(--read-cite-accent); }
 .quiz-err { margin: 10px 0 0; font-size: 0.85em; color: var(--read-vermilion-text); }
 .hl-section { margin: 12px 0; padding: 12px 14px; background: var(--read-cite-bg); border: 1px solid var(--read-rule); border-radius: 8px; }
