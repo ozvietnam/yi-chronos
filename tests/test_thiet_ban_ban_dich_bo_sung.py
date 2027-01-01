@@ -21,7 +21,7 @@ _BAD_PHRASES = (
 def test_ban_dich_bo_sung_clean_and_keyed_by_corpus():
     path = Path(__file__).resolve().parents[1] / "engine" / "thiet_ban" / "ban_dich_bo_sung.json"
     data = json.loads(path.read_text(encoding="utf-8"))
-    assert len(data) == 22
+    assert len(data) >= 71
     for key, entry in data.items():
         corpus, sep, seq_s = key.partition(":")
         assert sep == ":" and corpus in ("thiet-ban-than-so", "thiet-ban-than-so-tujie")

@@ -210,13 +210,13 @@ def test_muon_ban_dich_viet_chi_khi_khop_nguyen_van_zh(kho, monkeypatch):
         "INSERT INTO tabular_verses (book_corpus_id, seq_no, zh, vi) VALUES (?, 4534, '慷慨热心肠为人无鄙吝', 'Rộng rãi nhiệt tình, sống không hẹp hòi.')",
         ("thiet-ban-than-so",),
     )
-    # 4827: lệch 1 chữ ('绿' vs '绿衣') → tuyệt đối KHÔNG mượn vi (Iron Rule #3)
+    # 99998 (mẫu tổng hợp không nằm trong ban_dich_bo_sung.json): lệch 1 chữ ('绿' vs '绿衣') → tuyệt đối KHÔNG mượn vi (Iron Rule #3)
     c.execute(
-        "INSERT INTO tabular_verses (book_corpus_id, seq_no, zh, vi) VALUES (?, 4827, '草色萋萋，东风吹绿。', '')",
+        "INSERT INTO tabular_verses (book_corpus_id, seq_no, zh, vi) VALUES (?, 99998, '草色萋萋，东风吹绿。', '')",
         ("thiet-ban-than-so-tujie",),
     )
     c.execute(
-        "INSERT INTO tabular_verses (book_corpus_id, seq_no, zh, vi) VALUES (?, 4827, '草色萋萋东风吹绿衣', 'Cỏ xanh gió đông thổi áo xanh.')",
+        "INSERT INTO tabular_verses (book_corpus_id, seq_no, zh, vi) VALUES (?, 99998, '草色萋萋东风吹绿衣', 'Cỏ xanh gió đông thổi áo xanh.')",
         ("thiet-ban-than-so",),
     )
     # 2916: cùng zh nhưng age_marks lệch ('(4950)' vs '26') và vi có số nhúng → KHÔNG mượn vi
@@ -246,7 +246,7 @@ def test_muon_ban_dich_viet_chi_khi_khop_nguyen_van_zh(kho, monkeypatch):
     assert matched["zh"] == "慷慨热心肠，为人无鄙吝。"
     assert matched["vi"] == "Rộng rãi nhiệt tình, sống không hẹp hòi."
 
-    mismatched = lap_so.tra_dieu_van(4827, prefer_tujie=True)
+    mismatched = lap_so.tra_dieu_van(99998, prefer_tujie=True)
     assert mismatched is not None
     assert mismatched["nguon"] == "图解"
     assert mismatched["vi"] == ""

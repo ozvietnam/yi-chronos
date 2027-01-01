@@ -9,7 +9,7 @@ import sqlite3
 import unicodedata
 from pathlib import Path
 
-from .ban_dich import ap_dung_ban_dich
+from .ban_dich import ap_dung_ban_dich, clean_display_zh
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DB_PATH = PROJECT_ROOT / "data" / "yi_wiki" / "wiki.sqlite3"
@@ -50,7 +50,7 @@ def _row_to_dict(r: sqlite3.Row) -> dict:
     return {
         "seq_no": r["seq_no"],
         "volume": r["volume"],
-        "zh": r["zh"],
+        "zh": clean_display_zh(r["zh"]),
         "vi": ap_dung_ban_dich(r["seq_no"], r["vi"], corpus=CORPUS, zh=r["zh"]),
         "age_marks": r["age_marks_raw"],
         "confidence": r["seq_confidence"],
