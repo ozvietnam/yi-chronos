@@ -599,6 +599,12 @@ const comboChips = computed(() => {
   for (const cx of cc.thien_can_xung || []) {
     if (cx?.label) chips.push(`Can ngược hướng: ${cx.label}`);
   }
+  for (const tk of cc.thien_khac_dia_xung || []) {
+    if (tk?.label) chips.push(`Ngược cả can chi: ${tk.label}`);
+  }
+  for (const thvx of cc.tham_hop_vong_xung || []) {
+    if (thvx?.position && thvx?.branch) chips.push(`Hợp dịu xung: ${thvx.position} (${thvx.branch})`);
+  }
   return chips;
 });
 const truongSinhCalmItems = computed(() => {
@@ -835,7 +841,7 @@ const doiGio1943Note = computed(() => {
           <p v-if="plainSummary.metaphor" class="bt-plain-metaphor">{{ plainSummary.metaphor }}</p>
         </header>
         <p v-if="plainSummary.balanceLine" class="bt-plain-balance">{{ plainSummary.balanceLine }}</p>
-        <div v-if="seasonalPair || threeBridge || tietKhiPlain || chiGioPlain || dayMasterPlain || dayElementPlain || holisticData?.gio_mat_troi_that" class="bt-plain-imagery" data-test="battu-holistic-imagery">
+        <div v-if="seasonalPair || threeBridge || tietKhiPlain || chiGioPlain || dayMasterPlain || dayElementPlain || holisticData?.gio_mat_troi_that || holisticData?.combo_checks?.summary_vi || comboChips.length" class="bt-plain-imagery" data-test="battu-holistic-imagery">
           <p v-if="dayMasterPlain || dayElementPlain" class="bt-img-napam" data-test="battu-daymaster-plain">
             <template v-if="dayMasterPlain"><strong>Nhật Chủ ({{ dayMasterPlain.canonical_name }} · {{ dayMasterPlain.plain_label }}):</strong> {{ dayMasterPlain.tuong_thien_nhien }} · Đời sống 2027: {{ dayMasterPlain.tuong_doi_song_hien_dai }}. {{ dayMasterPlain.dieu_tiet }}</template>
             <template v-if="dayElementPlain">{{ dayMasterPlain ? ' ' : '' }}<strong>Hành {{ dayElementPlain.label_vi }} ({{ dayElementPlain.plain_role }}):</strong> Khi trội: {{ dayElementPlain.when_excess }} Khi nhẹ: {{ dayElementPlain.when_low }}</template>
