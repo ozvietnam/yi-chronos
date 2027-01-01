@@ -1,0 +1,25 @@
+{
+  "book_id": "lich-do-thu-bien-tong-phien-quan-che-q80-81-pd",
+  "title_vi": "Đồ Thư Biên Quyển 80–81 (Tông Phiên Chi Chế & Lại Tào Chu Quan Lục Khanh Nguyên)",
+  "title_orig": "Do Thu Bien Quyen 80-81 (Tong Phien Chi Che & Lai Tao Chu Quan Luc Khanh Nguyen)",
+  "author": "Chương Hoàng",
+  "author_vi": "Chương Hoàng (Minh) biên soạn · Khâm Định Tứ Khố Toàn Thư",
+  "era_vi": "Minh (Đồ Thư Biên · Tử Bộ Loại Thư Loại)",
+  "school": "phong_thuy",
+  "subject_id": "lich_phong_thuy",
+  "source_edition": "Đồ Thư Biên (Khâm Định Tứ Khố Toàn Thư · Quyển 80–81 · Tử Bộ Loại Thư Loại)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Đồ Thư Biên Quyển 80–81 của Chương Hoàng trên bản Khâm Định Tứ Khố Toàn Thư: gộp chung đạt 22.981 ký tự (22.983 gồm xuống dòng cuối mỗi quyển) trên 93 dòng với 22.690 chữ Hán, 2 ô vuông khuyết chữ và 8 thẻ ngoặc nhọn (thuần văn bỏ thẻ và chú đạt 22.176 ký tự / 85 dòng / 22.012 chữ Hán). Quyển 80 dài 15.865 ký tự / 67 dòng / 15.685 chữ Hán (15.621 thông dụng, 40 mở rộng A, 22 mở rộng B, 2 mở rộng D, 1 ô vuông, 5 thẻ ngoặc nhọn); Quyển 81 dài 7.116 ký tự / 26 dòng / 7.005 chữ Hán (6.986 thông dụng, 6 mở rộng A, 12 mở rộng B, 1 mở rộng D, 1 ô vuông, 3 thẻ ngoặc nhọn). Trình bày trọn Hoàng Minh Đồng Tính Chư Vương, Tông Phiên Điều Lệ Tiết Lược năm Gia Tĩnh 41 (thuế 4 triệu so với lộc 8,53–8,6 triệu thạch, cải chiết 3/7–4/6–2/8, Tông Học lưu quan) và Lại Tào Tổng Tự – Chu Quan Lục Khanh Nguyên – Cửu Mệnh – biên chế 79.625 chức nhân. Tủ sách Lịch Pháp – Phong Thủy & Dưỡng Sinh.",
+  "bytes_utf8": 0
+}
