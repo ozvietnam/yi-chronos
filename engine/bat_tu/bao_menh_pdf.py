@@ -498,6 +498,15 @@ def _compose_luu_nien_section(luu_nien: dict) -> str:
     parts.append(f'<p><span class="tag">{_safe_text(ov.get("nhan", ""))}</span></p>')
     parts.append(f'<p>{_render_md_bold(ov["narrative"])}</p></div>')
 
+    vs_dv = luu_nien.get("vs_dai_van") if isinstance(luu_nien.get("vs_dai_van"), dict) else {}
+    for dv_key, dv_title in (
+        ("tue_van_plain", "Nhịp giao thoa Tuế–Vận đời thường 2027"),
+        ("tinh_lam_plain", "Lưu ý Tuế vận tịnh lâm"),
+    ):
+        dv_note = _plain_dual_note(vs_dv.get(dv_key), dv_title)
+        if dv_note:
+            parts.append(dv_note)
+
     parts.append('<h3>Dấu hiệu «năm hạn» sách kê</h3>')
     parts.append(f'<p>{_safe_text(luu_nien.get("nam_han_ghi_chu", ""))}</p>')
     for h in luu_nien.get("nam_han") or []:
@@ -523,6 +532,22 @@ def _compose_luu_nien_section(luu_nien: dict) -> str:
     return "\n".join(parts)
 
 
+def _plain_dual_note(pd: object, prefix: str = "Đời thường 2027") -> str:
+    """Định dạng an toàn 1 khối Cặp Hình Tượng Kép (`_safe_text`, không tạo `'..'`)."""
+    if not isinstance(pd, dict):
+        return ""
+    label = str(pd.get("plain_label") or pd.get("plain_role") or "").strip()
+    modern = str(pd.get("tuong_doi_song_hien_dai") or pd.get("modern_analogy") or "").strip().rstrip(".")
+    if not (label and modern):
+        return ""
+    dieu_tiet = str(pd.get("dieu_tiet") or "").strip().rstrip(".")
+    extra = f" {_safe_text(dieu_tiet)}." if dieu_tiet else ""
+    return (
+        f'<div class="section-block"><b>{_safe_text(prefix)} ({_safe_text(label)})</b>: '
+        f'{_safe_text(modern)}.{extra}</div>'
+    )
+
+
 def _compose_life_domain_section(title: str, data: dict, sections_layout: list[tuple[str, str]]) -> str:
     """Generic life domain section (hon_nhan / su_nghiep / tai_van / suc_khoe)."""
     parts = [f'<h2>{title}</h2>']
@@ -534,12 +559,19 @@ def _compose_life_domain_section(title: str, data: dict, sections_layout: list[t
         parts.append(f'<h3>{_safe_text(label)}</h3>')
         if isinstance(val, dict) and "narrative" in val:
             parts.append(f'<p>{_render_md_bold(val["narrative"])}</p>')
+            for pkey in ("plain_dual", "branch_element_plain", "partner_element_plain", "hanh_tai_plain"):
+                note = _plain_dual_note(val.get(pkey))
+                if note:
+                    parts.append(note)
         elif isinstance(val, list):
             for item in val[:8]:
                 if isinstance(item, dict) and "narrative" in item:
                     parts.append(f'<div class="section-block">'
                                  f'<b>{_safe_text(item.get("name", ""))}</b><br>'
                                  f'{_render_md_bold(item["narrative"])}</div>')
+                    note = _plain_dual_note(item.get("plain_dual"))
+                    if note:
+                        parts.append(note)
                 elif isinstance(item, str):
                     parts.append(f'<p>• {_render_md_bold(item)}</p>')
         elif isinstance(val, str):
