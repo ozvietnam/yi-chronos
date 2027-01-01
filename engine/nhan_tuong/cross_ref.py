@@ -323,7 +323,7 @@ def build_cross_ref_t0_tnow(
         bridges.append(
             f"Lá số ngày sinh (Bát Tự): Nhật chủ hành {t0.nhat_chu_hanh.title()}"
             + (f" ({t0.vuong_nhuoc})" if t0.vuong_nhuoc else "")
-            + " ↔ Trạng thái hiện tại: xét theo cặp Cương–Nhu (Băng Giám ch.2: thiếu bồi, dư tiết) qua thói quen sống hằng ngày."
+            + " ↔ Trạng thái hiện tại: xét theo phép cân bằng cứng–mềm (phần thiếu thì bồi đắp, phần dư thì tiết chế) qua thói quen sống hằng ngày."
         )
     if t0.menh_chinh_tinh:
         stars = ", ".join(t0.menh_chinh_tinh)
