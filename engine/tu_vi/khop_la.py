@@ -37,6 +37,8 @@ from __future__ import annotations
 import re
 import unicodedata
 
+from engine.tu_vi._gender import norm_gender
+
 KHOP, KHONG_KHOP, TUY_VAN, CHUA_RO = "khop", "khong_khop", "tuy_van", "chua_ro"
 
 DA_THANH_ADR_0002: dict[str, dict] = {
@@ -417,8 +419,8 @@ def la_tu_input(inp: dict) -> dict:
             if khoa in IDX_TO_CHI:
                 for s in ds or []:
                     vi_tri.setdefault(s, IDX_TO_CHI.index(khoa))
-    g = str(inp.get("gender") or "").strip().lower()
-    gioi = "F" if g in ("f", "nu", "nữ", "female") else "M" if g in ("m", "nam", "male") else None
+    g = norm_gender(inp.get("gender"), default="")
+    gioi = "F" if g == "nữ" else "M" if g == "nam" else None
     tu_hoa = {x.get("hoa"): x.get("star") for x in (inp.get("tu_hoa") or []) if isinstance(x, dict)}
     return {"vi_tri": vi_tri, "gioi": gioi, "can": inp.get("can"), "chi": inp.get("chi"), "tu_hoa": tu_hoa, "sao_nho": inp.get("sao_nho") or {},
             "menh": IDX_TO_CHI.index(inp["menh_palace"]) if inp.get("menh_palace") in IDX_TO_CHI else None,

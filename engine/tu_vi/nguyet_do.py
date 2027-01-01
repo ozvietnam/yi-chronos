@@ -22,6 +22,7 @@ from pathlib import Path
 from engine.tu_vi._data_path import resolve_tu_vi_data
 
 from engine.tu_vi.khop_la import _CHINH, IDX_TO_CHI
+from engine.tu_vi._gender import norm_gender
 from engine.tu_vi.viet_names import vi_chi, vi_star
 
 TEP = resolve_tu_vi_data("nguyet_do_dieu_kien.json")
@@ -84,7 +85,7 @@ class La:
         self.can, self.chi_nam = inp.get("can"), inp.get("chi")
         self.hoa_ky = next((h["star"] for h in inp.get("tu_hoa") or [] if isinstance(h, dict) and h.get("hoa") == "hoa_ky"), None)
         self.hoa = {(h["star"], str(h.get("hoa") or "").removeprefix("hoa_")) for h in inp.get("tu_hoa") or [] if isinstance(h, dict) and h.get("star")}
-        self.gioi = "F" if str(inp.get("gender")) in ("F", "nữ", "nu") else "M"
+        self.gioi = "F" if norm_gender(inp.get("gender"), default="") == "nữ" else "M"
         self.cung = {k: IDX_TO_CHI.index(c) for k, c in (inp.get("fn_to_chi") or {}).items() if c in IDX_TO_CHI}
         self.than = IDX_TO_CHI.index(inp["than_palace"]) if inp.get("than_palace") in IDX_TO_CHI else None
 

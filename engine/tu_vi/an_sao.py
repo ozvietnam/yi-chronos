@@ -12,6 +12,8 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass
 from functools import lru_cache
 
+from engine.tu_vi._gender import norm_gender
+
 
 # ─── Constants ────────────────────────────────────────────────────────────────
 
@@ -505,7 +507,7 @@ def trung_phung_check(sao: str, luu_branch_idx: int, natal_branch_idx: int | Non
 def dai_van_direction(year_stem: str, gender: str) -> int:
     """+1 = thuận (Dương Nam / Âm Nữ); -1 = nghịch."""
     yang_year = year_stem in ("Giáp", "Bính", "Mậu", "Canh", "Nhâm")
-    is_male = gender == "nam"
+    is_male = norm_gender(gender, default="") == "nam"
     if (yang_year and is_male) or (not yang_year and not is_male):
         return +1
     return -1
@@ -576,7 +578,7 @@ _TIEU_HAN_START: dict[str, str] = {
 def tieu_han_for_age(year_branch: str, gender: str, age: int) -> int:
     """Return Tiểu Hạn branch index for given age (lunar age, 1-based)."""
     start = B[_TIEU_HAN_START[year_branch]]
-    direction = +1 if gender == "nam" else -1
+    direction = +1 if norm_gender(gender, default="") == "nam" else -1
     return _fix(start + direction * (age - 1))
 
 

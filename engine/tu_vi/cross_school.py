@@ -15,6 +15,8 @@ import sqlite3
 import unicodedata
 from pathlib import Path
 
+from engine.tu_vi._gender import norm_gender
+
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DB_PATH = PROJECT_ROOT / "data" / "yi_wiki" / "wiki.sqlite3"
 
@@ -235,7 +237,8 @@ def luan_sao_cung(star: str, palace: str, limit_per_school: int = 5,
     items = mapping.get((s, p), [])
 
     # PRECISION (2026-06-13): loại case-study + khác giới + mệnh-ở-chi-khác.
-    g = "F" if gender in ("F", "nu", "nữ") else "M" if gender in ("M", "nam") else None
+    g_norm = norm_gender(gender, default="")
+    g = "F" if g_norm == "nữ" else "M" if g_norm == "nam" else None
     filtered = []
     for it in items:
         if it.get("is_case_study"):

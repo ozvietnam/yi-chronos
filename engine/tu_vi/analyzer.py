@@ -26,6 +26,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Optional
 
+from engine.tu_vi._gender import norm_gender
+
 from engine.ai.goi_chuoi import boc_json, goi_chuoi, goi_json, song_song
 from engine.tu_vi.from_birth import nam_am_lich, nam_am_lich_hien_tai, tuoi_mu
 from engine.tu_vi.van_han import _hoa_lit, _month_can, _stars_at, _year_stem_branch
@@ -847,7 +849,7 @@ Mỗi phần 120–220 chữ, chia 2–3 đoạn. Trả về đúng một JSON, 
             pass
 
         ctx = "\n".join(ctx_parts)
-        xung = "chị" if self.person.gender != "nam" else "anh"
+        xung = "chị" if norm_gender(self.person.gender) != "nam" else "anh"
         full_user_prompt = (f"{ctx}\n\nViết lời giải cho 5 phần, gọi người đọc là \"{xung}\". Văn xuôi, lời thường, không thơ phú. "
                             "Mỗi phần 120–220 chữ; dưới 100 chữ là viết thiếu. Viết câu trọn ý, đừng viết tắt.\n"
                             "Chỉ trả về JSON đủ 5 khoá (khai_de, menh_than, dai_van, canh_bao, ket_tam_an), không rào ```.")
@@ -965,7 +967,7 @@ Trả JSON đúng các khoá sau:
 }}"""
 
         he_thong = self.SYSTEM_PHE_MENH_SAU
-        if self.person.gender != "nam":      # lời dặn viết sẵn chữ "anh", nên khách nữ từng bị gọi là anh suốt bài
+        if norm_gender(self.person.gender) != "nam":      # lời dặn viết sẵn chữ "anh", nên khách nữ từng bị gọi là anh suốt bài
             he_thong, dan = (re.sub(r"(?<!\w)[Aa]nh(?!\w)", lambda m: "Chị" if m.group(0)[0] == "A" else "chị", x)
                              for x in (he_thong, user_prompt[len(base_ctx):]))
             user_prompt = base_ctx + dan + '\n\nNgười đọc là nữ: gọi là "chị" suốt bài, không gọi "anh".'

@@ -12,8 +12,9 @@ def norm_gender(gender: object, *, default: str = "nam") -> str:
     g = unicodedata.normalize("NFC", str(gender or "")).strip().lower()
     if not g:
         return default
-    if g in ("nữ", "nu", "female", "f") or g.startswith(("nữ ", "nu ")):
+    parts = g.split()
+    if g in ("nữ", "nu", "female", "f") or (len(parts) >= 2 and parts[0] in ("nữ", "nu")):
         return "nữ"
-    if g in ("nam", "male", "m") or g.startswith("nam "):
+    if g in ("nam", "male", "m") or (len(parts) >= 2 and parts[0] == "nam"):
         return "nam"
     return default
