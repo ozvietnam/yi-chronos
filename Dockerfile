@@ -145,7 +145,7 @@ COPY \
     data/published/kinh-dich-kinh-truyen-thich-tu-v1.0.pdf \
     data/published/kinh-dich-thuyet-van-giai-tu-v1.0.pdf \
     ./embedded_data/published/
-# Nhóm PDF tường minh 2/3 (91 tệp, 0 glob)
+# Nhóm PDF tường minh 2/3 (93 tệp, 0 glob)
 COPY \
     data/published/kinh-thi-dich-truyen-bat-cung-v1.0.pdf \
     data/published/ky-mon-don-giap-dien-nghia-v1.0.pdf \
@@ -168,6 +168,7 @@ COPY \
     data/published/nhan-tuong-carpenter-1881-v1.0.pdf \
     data/published/nhan-tuong-charles-lamb-1869-v1.0.pdf \
     data/published/nhan-tuong-chesterton-1909-v1.0.pdf \
+    data/published/nhan-tuong-chesterfield-1901-v1.0.pdf \
     data/published/nhan-tuong-charles-bell-giai-phau-1844-v1.0.pdf \
     data/published/nhan-tuong-cheiro-galton-thuc-chung-v1.0.pdf \
     data/published/nhan-tuong-cicero-1892-v1.0.pdf \
@@ -221,6 +222,7 @@ COPY \
     data/published/nhan-tuong-luan-ngu-tien-tien-v1.0.pdf \
     data/published/nhan-tuong-luan-ngu-ung-da-v1.0.pdf \
     data/published/nhan-tuong-luan-ngu-vi-chinh-v1.0.pdf \
+    data/published/nhan-tuong-luan-ngu-vi-tu-v1.0.pdf \
     data/published/nhan-tuong-ma-y-thai-thanh-v1.0.pdf \
     data/published/nhan-tuong-manh-tu-tan-tam-ha-v1.0.pdf \
     data/published/nhan-tuong-manh-tu-ly-lau-thuong-v1.0.pdf \
