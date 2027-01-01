@@ -131,8 +131,10 @@ def bat_tu_holistic(
     day_stem = (pillars.get("day") or {}).get("stem")
     month_branch = (pillars.get("month") or {}).get("branch")
     if day_stem and month_branch:
+        from engine.bat_tu.seasonal_bridges import get_seasonal_bridge
         from engine.bat_tu.seasonal_imagery import get_seasonal_imagery
         holistic["hinh_tuong_mua"] = get_seasonal_imagery(day_stem, month_branch)
+        holistic["cau_noi_ba_mon"] = get_seasonal_bridge(day_stem, month_branch)
     return {
         "longitude_source": lon_source,
         "effective_timezone": effective_tz,

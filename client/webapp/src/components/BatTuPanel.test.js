@@ -1094,4 +1094,71 @@ describe("BatTuPanel: năm mục đời sống", () => {
       globalThis.fetch = prevFetch;
     }
   });
+
+  it("hiện dải Chu Dịch (12 Quẻ Tiêu Tức) + Nhịp sinh hoạt Đông Y kèm câu rào y khoa và khớp dấu cách/T", async () => {
+    const { activePerson } = await import("../stores/userDataStore.js");
+    const origPerson = activePerson.value;
+    const sentBodies = [];
+    activePerson.value = {
+      ...origPerson,
+      birth_datetime_local: "1990-03-15 08:20",
+      birth_province: "Đà Nẵng",
+    };
+    const prevFetch = globalThis.fetch;
+    vi.stubGlobal("fetch", vi.fn(async (url, opt = {}) => {
+      const u = String(url);
+      if (u.endsWith("/api/bat-tu/holistic")) {
+        sentBodies.push(JSON.parse(opt.body || "{}"));
+        const holPayload = {
+          holistic: {
+            cau_noi_ba_mon: {
+              chu_dich: {
+                symbol: "䷫",
+                full_name_vi: "Thiên Phong Cấu",
+                lesson_vi: "Một nét dịu vừa nhen dưới nắng đỉnh.",
+              },
+              dong_y_nhip_song: {
+                routine_vi: "Chợp mắt trưa ngắn, uống đủ nước ấm mát đều.",
+                medical_guard_vi: "Không thay thế chẩn đoán hay điều trị y khoa.",
+              },
+            },
+          },
+        };
+        return {
+          ok: true,
+          status: 200,
+          headers: new Headers({ "content-type": "application/json" }),
+          json: async () => holPayload,
+          text: async () => JSON.stringify(holPayload),
+        };
+      }
+      const duong = Object.keys(DUONG).find((d) => u.endsWith(d));
+      const payload = duong ? DUONG[duong]() : {};
+      return {
+        ok: true,
+        status: 200,
+        headers: new Headers({ "content-type": "application/json" }),
+        json: async () => payload,
+        text: async () => JSON.stringify(payload),
+      };
+    }));
+    const { default: BatTuPanel } = await import("./BatTuPanel.vue");
+    const h = document.createElement("div");
+    document.body.appendChild(h);
+    const a = createApp(BatTuPanel);
+    a.mount(h);
+    try {
+      await cho();
+      expect(sentBodies[0]?.birth_province).toBe("Đà Nẵng");
+      const bridge = h.querySelector('[data-test="battu-three-bridge"]');
+      expect(bridge).not.toBeNull();
+      expect(bridge.textContent).toContain("䷫ Thiên Phong Cấu");
+      expect(bridge.textContent).toContain("Không thay thế chẩn đoán hay điều trị y khoa.");
+    } finally {
+      activePerson.value = origPerson;
+      a.unmount();
+      h.remove();
+      globalThis.fetch = prevFetch;
+    }
+  });
 });

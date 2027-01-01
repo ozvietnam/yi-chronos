@@ -160,8 +160,12 @@ const THAP_THAN_COLOR = {
 
 function activeBirthLocation() {
   const p = activePerson.value || {};
-  const profBirth = typeof p.birth_datetime_local === "string" ? p.birth_datetime_local.trim().slice(0, 16) : "";
-  const curBirth = typeof inputBirth.value === "string" ? inputBirth.value.trim().slice(0, 16) : "";
+  const profBirth = typeof p.birth_datetime_local === "string"
+    ? p.birth_datetime_local.trim().replace(" ", "T").slice(0, 16)
+    : "";
+  const curBirth = typeof inputBirth.value === "string"
+    ? inputBirth.value.trim().replace(" ", "T").slice(0, 16)
+    : "";
   if (!profBirth || !curBirth || profBirth !== curBirth) {
     return { birthProvince: null, birthLongitude: null };
   }
@@ -503,6 +507,7 @@ const holisticData = ref(null);
 let holisticSeq = 0;
 const plainSummary = computed(() => buildPlainBatTuSummary(batTuData.value));
 const seasonalPair = computed(() => holisticData.value?.hinh_tuong_mua || null);
+const threeBridge = computed(() => holisticData.value?.cau_noi_ba_mon || null);
 
 function cachCucPolarityClass(polarity) {
   if (!polarity) return "neutral";
@@ -722,7 +727,7 @@ const doiGio1943Note = computed(() => {
           <p v-if="plainSummary.metaphor" class="bt-plain-metaphor">{{ plainSummary.metaphor }}</p>
         </header>
         <p v-if="plainSummary.balanceLine" class="bt-plain-balance">{{ plainSummary.balanceLine }}</p>
-        <div v-if="seasonalPair || holisticData?.gio_mat_troi_that" class="bt-plain-imagery" data-test="battu-holistic-imagery">
+        <div v-if="seasonalPair || threeBridge || holisticData?.gio_mat_troi_that" class="bt-plain-imagery" data-test="battu-holistic-imagery">
           <p v-if="seasonalPair?.title_vi" class="bt-img-nature">
             <strong>Hình tượng theo mùa:</strong> {{ seasonalPair.title_vi }}.
             <span v-if="seasonalPair.scene_vi"> {{ seasonalPair.scene_vi }}</span>
@@ -733,6 +738,15 @@ const doiGio1943Note = computed(() => {
           <p v-if="holisticData?.gio_mat_troi_that?.summary_vi" class="bt-img-solar">
             <strong>Giờ Mặt Trời thật:</strong> {{ holisticData.gio_mat_troi_that.summary_vi }}
           </p>
+          <div v-if="threeBridge" class="bt-three-bridge" data-test="battu-three-bridge">
+            <p v-if="threeBridge.chu_dich?.full_name_vi" class="bt-img-iching">
+              <strong>Chu Dịch (quẻ tháng):</strong>{{ ' ' }}<span v-if="threeBridge.chu_dich.symbol">{{ threeBridge.chu_dich.symbol }}{{ ' ' }}</span>{{ threeBridge.chu_dich.full_name_vi }}<template v-if="threeBridge.chu_dich.lesson_vi"> — {{ threeBridge.chu_dich.lesson_vi }}</template>
+            </p>
+            <p v-if="threeBridge.dong_y_nhip_song?.routine_vi" class="bt-img-dongy">
+              <strong>Nhịp sinh hoạt Đông Y:</strong> {{ threeBridge.dong_y_nhip_song.routine_vi }}
+              <small v-if="threeBridge.dong_y_nhip_song.medical_guard_vi" class="bt-img-guard"> ({{ threeBridge.dong_y_nhip_song.medical_guard_vi }})</small>
+            </p>
+          </div>
         </div>
         <div v-if="plainSummary.spectrum.length" class="bt-plain-spectrum" data-test="battu-plain-spectrum">
           <div v-for="axis in plainSummary.spectrum" :key="axis.key" class="bt-axis-row">
@@ -4472,6 +4486,16 @@ const doiGio1943Note = computed(() => {
   font-size: 0.85rem;
   line-height: 1.45;
   color: var(--read-text);
+}
+.bt-three-bridge {
+  margin-top: 0.25rem;
+  padding-top: 0.45rem;
+  border-top: 1px dashed var(--read-border);
+  display: grid;
+  gap: 0.25rem;
+}
+.bt-img-guard {
+  color: var(--read-text-dim);
 }
 .bt-plain-spectrum {
   margin-top: 0.75rem;

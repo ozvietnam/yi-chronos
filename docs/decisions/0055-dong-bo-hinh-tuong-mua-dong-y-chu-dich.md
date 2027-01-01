@@ -1,7 +1,7 @@
 # ADR-0055 — Đồng bộ `10×12=120` Hình tượng Mùa sang Chu Dịch (12 Quẻ Tiêu Tức) & Đông Y (*Nội Kinh*)
 
 - **Ngày:** 2027-01-01
-- **Trạng thái:** Đang triển khai (Đợt 287: dựng `engine/bat_tu/seasonal_bridges.py` liên thông 3 môn)
+- **Trạng thái:** Đã hoàn tất & gộp `main` (`#1436`, Đợt 288 — nối thẳng API + UI & khóa cổng CI)
 - **Liên kết:** Nối tiếp `ADR-0052`, `ADR-0053`, `ADR-0054`.
 
 ## Quyết định 1 — Giữ nguyên biên bảo mật `HTTP 401` trên `POST /api/bat-tu/holistic`
