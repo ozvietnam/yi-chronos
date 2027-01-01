@@ -430,7 +430,7 @@ def tu_vi_van_han(request: TuViVanHanRequest, caller: dict = Depends(require_cal
                               buoc=request.buoc)
             return {"status": "ok", **arc}
         except (ValueError, KeyError) as e:
-            logger.warning("tu_vi life_arc loi dau vao: %s", str(e)[:200])
+            logger.warning("tu_vi life_arc loi dau vao (%s)", type(e).__name__)
             return {"status": "error", "reason": "Dữ liệu ngày giờ hoặc tham số vận hạn không hợp lệ."}
 
     # Overview skeleton (tất định, 0-LLM) — thay nguồn cached-analyzer ungrounded của UI cũ.
@@ -447,7 +447,7 @@ def tu_vi_van_han(request: TuViVanHanRequest, caller: dict = Depends(require_cal
             start = request.year or 2026
             return {"status": "ok", **vh.luu_nien_overview(la_so, start, request.year_end or start + 4)}
         except (ValueError, KeyError) as e:
-            logger.warning("tu_vi van_han overview loi dau vao: %s", str(e)[:200])
+            logger.warning("tu_vi van_han overview loi dau vao (%s)", type(e).__name__)
             return {"status": "error", "reason": "Dữ liệu ngày giờ hoặc tham số vận hạn không hợp lệ."}
 
     kw: dict = {}
@@ -463,7 +463,7 @@ def tu_vi_van_han(request: TuViVanHanRequest, caller: dict = Depends(require_cal
     try:
         out = vh.van_han_luan(person, request.tang, want_llm=request.want_llm, **kw)
     except (ValueError, KeyError) as e:
-        logger.warning("tu_vi van_han_luan loi dau vao: %s", str(e)[:200])
+        logger.warning("tu_vi van_han_luan loi dau vao (%s)", type(e).__name__)
         return {"status": "error", "reason": "Dữ liệu ngày giờ hoặc tham số vận hạn không hợp lệ."}
     return {"status": "ok", **out}
 
@@ -639,7 +639,7 @@ def tu_vi_cast(request: TuViCastRequest, caller: dict = Depends(require_caller))
     try:
         tu_hoa_phai = chuan_phai(request.tu_hoa_phai)
     except ValueError as e:
-        logger.warning("tu_vi tu_hoa_phai loi dau vao: %s", str(e)[:200])
+        logger.warning("tu_vi tu_hoa_phai loi dau vao (%s)", type(e).__name__)
         return {"status": "error", "reason": "Phái Tứ Hóa không hợp lệ."}
 
     # Resolve inputs.
@@ -1270,7 +1270,7 @@ def tu_vi_chu_de_doi_tam(req: _ChuDeRequest, request: Request) -> dict:
         la_so = cast_la_so_from_birth(birth_datetime_local=person.birth_datetime_local,
                                       gender=person.gender, timezone=person.timezone, tu_hoa_phai=req.tu_hoa_phai)
     except (ValueError, KeyError) as e:
-        logger.warning("tu_vi chu_de doi_tam loi dau vao: %s", str(e)[:200])
+        logger.warning("tu_vi chu_de doi_tam loi dau vao (%s)", type(e).__name__)
         raise HTTPException(status_code=422, detail="Dữ liệu ngày giờ sinh không hợp lệ.") from e
     blk = doc_doi_tam(la_so, req.chu_de)
     return {"status": "ok", **blk, "source_text": doi_tam_source_text(blk)}
@@ -1416,7 +1416,7 @@ def yi_tuvi_cdk_luan_noi_tam(req: _AnalyzeRequest, request: Request) -> dict:
     try:
         luan = cdk_noi_tam.luan(chart)
     except Exception as e:                 # mọi máy viết đều hỏng → KHÔNG tính tiền
-        logger.warning("cdk nội tâm: không viết được: %s", str(e)[:200])
+        logger.warning("cdk nội tâm: không viết được (%s)", type(e).__name__)
         luan = ""
     if len(luan) < 200:
         return {"status": "error", "message": "Chưa viết được bài này, anh/chị thử lại sau ít phút (không trừ xu)."}
@@ -1557,7 +1557,7 @@ def _nguoi_doc_sau(person_key: Optional[str], request: Request, tu_hoa_phai: Opt
     try:
         person.tu_hoa_phai = chuan_phai(tu_hoa_phai)
     except ValueError as e:
-        logger.warning("tu_vi nguoi_doc_sau tu_hoa_phai loi dau vao: %s", str(e)[:200])
+        logger.warning("tu_vi nguoi_doc_sau tu_hoa_phai loi dau vao (%s)", type(e).__name__)
         raise HTTPException(422, "Phái Tứ Hóa không hợp lệ.")
     return user, person
 

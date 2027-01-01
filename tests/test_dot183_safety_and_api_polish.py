@@ -39,10 +39,11 @@ def test_tu_vi_3layer_log_labels_match_routes() -> None:
     ):
         assert stale not in src, f"Còn nhãn log cũ: {stale}"
     for label in (
-        'logger.exception("cung_sau: lỗi lập lá số")',
-        'logger.exception("duyen: lỗi lập lá số")',
-        'logger.exception("gia_dao: lỗi lập lá số")',
-        'logger.exception("dat_ten: lỗi lập Bát Tự bé")',
+        'logger.warning("thien_luong: lỗi dữ liệu đầu vào lập lá số (%s)", type(exc).__name__)',
+        'logger.warning("cung_sau: lỗi dữ liệu đầu vào lập lá số (%s)", type(exc).__name__)',
+        'logger.warning("duyen: lỗi dữ liệu đầu vào lập lá số (%s)", type(exc).__name__)',
+        'logger.warning("gia_dao: lỗi dữ liệu đầu vào lập lá số (%s)", type(exc).__name__)',
+        'logger.warning("dat_ten: lỗi dữ liệu đầu vào lập Bát Tự bé (%s)", type(exc).__name__)',
         'logger.exception("luan_con: lỗi lập lá số bé")',
         'logger.exception("so_sanh_duyen: lỗi lập lá số của bạn")',
     ):
