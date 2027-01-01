@@ -1,0 +1,25 @@
+{
+  "book_id": "kinh-dich-lao-tu-dao-duc-kinh-vuong-bat-chu-pd",
+  "title_vi": "Lão Tử Đạo Đức Kinh Chú (Vương Bật · Hoa Đình Trương Thị Nguyên Bản & Kinh Điển Thích Văn Âm Nghĩa)",
+  "title_orig": "Lao Tu Dao Duc Kinh Chu (Vuong Bat · Hoa Dinh Truong Thi Nguyen Ban & Luc Duc Minh Am Nghia)",
+  "author": "Vương Bật chú · Lục Đức Minh Âm Nghĩa (Ngụy – Đường)",
+  "author_vi": "Vương Bật (Ngụy) chú · Triều Thuyết Chi (Chính Hòa Ất Mùi) & Hùng Khắc (Càn Đạo Canh Dần) bạt · Lục Đức Minh (Đường) Âm Nghĩa",
+  "era_vi": "Tào Ngụy – Tống – Đường (Hoa Đình Trương Thị Nguyên Bản · Kinh Điển Thích Văn)",
+  "school": "dich_hoc",
+  "subject_id": "kinh_dich",
+  "source_edition": "Văn bản công sản Lão Tử Đạo Đức Kinh Chú bản Vương Bật (Hoa Đình Trương Thị Nguyên Bản) kèm Lục Đức Minh Âm Nghĩa",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Lão Tử Đạo Đức Kinh Chú bản Vương Bật (Hoa Đình Trương Thị Nguyên Bản, kèm bạt của Triều Thuyết Chi năm Chính Hòa Ất Mùi và Hùng Khắc năm Càn Đạo Canh Dần cùng Lão Tử Đạo Đức Kinh Âm Nghĩa trong Kinh Điển Thích Văn của Lục Đức Minh): 30.211 ký tự trên 2.047 dòng với 21.761 chữ Hán (21.755 chữ thông dụng cộng 6 chữ vùng hiếm thứ nhất, trong đó chính văn – Vương chú – hai bài bạt đạt 23.190 ký tự, Âm Nghĩa đạt 7.019 ký tự cộng 2 ký tự ngắt dòng thành 30.211 ký tự), bảo toàn trọn vẹn 81 chương Thượng – Hạ Kinh, 4 ô vuông khuyết chữ cổ trong Âm Nghĩa (3 ô liên tiếp ở mục chú Đa Ngôn Sổ Cùng trong Đạo Kinh và 1 ô ở mục chú Điềm Đạm trong Đức Kinh) cùng 3 chữ tổ hợp nét chữ Hán trong Âm Nghĩa theo văn bản gốc. Làm dày nền nguyên điển Trung Đạo, vô vi, thủ trung, phản giả đạo chi động và Huyền học phục vụ tủ sách Kinh Dịch & Triết Học.",
+  "bytes_utf8": 38376
+}
