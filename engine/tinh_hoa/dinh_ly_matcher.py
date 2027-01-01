@@ -249,8 +249,15 @@ def chon_dinh_ly_van_hanh(
     school_details: dict[str, Any] | None = None,
     overview: dict[str, Any] | None = None,
     limit: int = MAX_THEOREMS,
+    *,
+    max_per_mon: int = 1,
 ) -> list[dict[str, Any]]:
-    """Chọn tất định 2–3 Định Lý Gốc khác nhóm môn sát nhất với cấu trúc lá số."""
+    """Chọn tất định 2–3 Định Lý Gốc sát nhất với cấu trúc lá số.
+
+    `max_per_mon=1` (mặc định) giữ đa dạng đa môn trên Trang Hội Tụ; màn chuyên
+    một môn (như Tử Vi 3 lớp) có thể truyền `max_per_mon=3` để tránh rơi về dự
+    phòng tĩnh của môn khác khi chỉ truyền dữ liệu một môn.
+    """
     sd = _as_dict(school_details)
     ov = _as_dict(overview)
     if isinstance(limit, bool) or limit is None:
@@ -268,6 +275,8 @@ def chon_dinh_ly_van_hanh(
     if cap <= 0:
         return []
 
+    per_mon = max(1, int(max_per_mon)) if isinstance(max_per_mon, int) and not isinstance(max_per_mon, bool) else 1
+
     by_id = {d["id"]: d for d in doc_dinh_ly_goc() if isinstance(d, dict) and d.get("id")}
     if not by_id:
         return []
@@ -275,9 +284,9 @@ def chon_dinh_ly_van_hanh(
     ranked = sorted(_collect_candidates(sd, ov), key=lambda item: -item[1])
     picked: list[dict[str, Any]] = []
     used_ids: set[str] = set()
-    used_mons: set[str] = set()
+    mon_counts: dict[str, int] = {}
 
-    # Lượt 1: ưu tiên đa dạng môn (mỗi nhóm môn tối đa 1 định lý)
+    # Lượt 1: tôn trọng trần `max_per_mon` mỗi nhóm môn
     for tid, _score, reason in ranked:
         if len(picked) >= cap:
             break
@@ -285,10 +294,10 @@ def chon_dinh_ly_van_hanh(
         if not raw or tid in used_ids:
             continue
         mon = str(raw.get("mon") or "Tử Vi")
-        if mon in used_mons:
+        if mon_counts.get(mon, 0) >= per_mon:
             continue
         used_ids.add(tid)
-        used_mons.add(mon)
+        mon_counts[mon] = mon_counts.get(mon, 0) + 1
         picked.append(_project_theorem(raw, reason))
 
     # Lượt 2: nếu vẫn thiếu dưới 2 định lý thì bù theo điểm cao nhất còn lại

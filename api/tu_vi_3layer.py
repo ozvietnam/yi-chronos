@@ -323,23 +323,27 @@ async def render_from_birth(birth: BirthInput) -> dict:
             "hoa_tinh": "Hỏa Tinh", "linh_tinh": "Linh Tinh",
             "dia_khong": "Địa Không", "dia_kiep": "Địa Kiếp",
         }
-        _menh_chi = la_so_input["menh_palace"]
-        _menh_stars = [
-            _canon_to_star_vi[s] for s in la_so_input["chinh_tinh_per_palace"].get(_menh_chi, [])
-            if s in _canon_to_star_vi
-        ]
-        _sat_at_menh = [
-            _luc_sat_vi[s] for s in la_so_input["phu_tinh_per_palace"].get(_menh_chi, [])
-            if s in _luc_sat_vi
-        ]
-        result["dinh_ly_van_hanh"] = chon_dinh_ly_van_hanh(
-            {"tu_vi": {
-                "menh_stars": _menh_stars,
-                "sat_at_menh": _sat_at_menh,
-                "sat_count_at_menh": len(_sat_at_menh),
-            }},
-            limit=3,
-        )
+        _menh_chi = la_so_input.get("menh_palace")
+        if _menh_chi in IDX_TO_CHI:
+            _menh_stars = list(dict.fromkeys(
+                _canon_to_star_vi[s] for s in la_so_input["chinh_tinh_per_palace"].get(_menh_chi, [])
+                if s in _canon_to_star_vi
+            ))
+            _sat_at_menh = list(dict.fromkeys(
+                _luc_sat_vi[s] for s in la_so_input["phu_tinh_per_palace"].get(_menh_chi, [])
+                if s in _luc_sat_vi
+            ))
+            result["dinh_ly_van_hanh"] = chon_dinh_ly_van_hanh(
+                {"tu_vi": {
+                    "menh_stars": _menh_stars,
+                    "sat_at_menh": _sat_at_menh,
+                    "sat_count_at_menh": len(_sat_at_menh),
+                }},
+                limit=3,
+                max_per_mon=3,
+            )
+        else:
+            result["dinh_ly_van_hanh"] = []
     except Exception:
         logger.warning("tu_vi_3layer: lỗi chọn dinh_ly_van_hanh", exc_info=True)
         result["dinh_ly_van_hanh"] = []

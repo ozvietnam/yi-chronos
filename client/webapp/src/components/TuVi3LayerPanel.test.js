@@ -292,5 +292,17 @@ describe('TuVi3LayerPanel', () => {
     expect(det.hasAttribute('open')).toBe(false)
     expect(det.textContent).toContain('Vô chính diệu linh hoạt')
     expect(det.textContent).toContain('Mặt hồ phẳng đón gió.')
+    expect(det.textContent).not.toContain('vo_chinh_dieu')
+
+    // Âm tính: thiếu hoặc rỗng dinh_ly_van_hanh thì ẩn hẳn khối
+    vi.stubGlobal('fetch', vi.fn(async (u) => String(u).includes('from-birth')
+      ? new Response(JSON.stringify({ ...KQ, dinh_ly_van_hanh: [] }), { status: 200 })
+      : new Response(JSON.stringify({ detail: 'skip' }), { status: 422 })))
+    const el2 = document.createElement('div')
+    const app2 = createApp({ render: () => h(TuVi3LayerPanel, { birthDatetimeLocal: '1975-11-02T14:30', gender: 'nam' }) })
+    app2.mount(el2)
+    dang.push(app2)
+    await vi.waitFor(() => expect(el2.querySelector('.cc-summary')).toBeTruthy())
+    expect(el2.querySelector('[data-test="tu-vi-dinh-ly-van-hanh"]')).toBeNull()
   })
 })
