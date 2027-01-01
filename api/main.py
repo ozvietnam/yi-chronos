@@ -188,8 +188,8 @@ def _lam_nong() -> None:
     try:
         from api.tu_vi_3layer import BirthInput, render_from_birth
         asyncio.run(render_from_birth(BirthInput(birth_datetime_local="2000-01-01T12:00", gender="nam")))
-    except Exception:
-        logging.getLogger("yi.startup").warning("làm nóng phần đọc lá số hỏng (không ảnh hưởng trang)", exc_info=True)
+    except Exception as exc:
+        logging.getLogger("yi.startup").warning("làm nóng phần đọc lá số hỏng (không ảnh hưởng trang): %s", type(exc).__name__)
 
 
 @asynccontextmanager
@@ -204,31 +204,31 @@ async def lifespan(_: FastAPI):
         from core.sqlite_tune import enable_wal_all
         _n_wal = enable_wal_all(Path(__file__).resolve().parents[1] / "data")
         logging.getLogger("yi.startup").info("SQLite WAL: bật %d file", _n_wal)
-    except Exception:
+    except Exception as exc:
         import logging
-        logging.exception("enable_wal_all() failed at startup (non-fatal)")
+        logging.warning("enable_wal_all() failed at startup (non-fatal): %s", type(exc).__name__)
     # Bootstrap founder Person profile on first startup (idempotent)
     try:
         from engine.yi_hermes.persons import ensure_founder
         ensure_founder()
-    except Exception:
+    except Exception as exc:
         # Don't break app startup if founder profile init fails
         import logging
-        logging.exception("ensure_founder() failed at startup")
+        logging.warning("ensure_founder() failed at startup: %s", type(exc).__name__)
     # Bootstrap YI-Lexicon core seed (idempotent — skips existing concepts)
     try:
         from engine.yi_lexicon.core_seed import seed_all
         seed_all()
-    except Exception:
+    except Exception as exc:
         import logging
-        logging.exception("yi_lexicon seed_all() failed at startup")
+        logging.warning("yi_lexicon seed_all() failed at startup: %s", type(exc).__name__)
     # Seed mã khuyến mãi mặc định (idempotent — OZFREIGHT 50 xu)
     try:
         from engine.promo_codes import seed_default_codes
         seed_default_codes()
-    except Exception:
+    except Exception as exc:
         import logging
-        logging.exception("promo seed_default_codes() failed at startup")
+        logging.warning("promo seed_default_codes() failed at startup: %s", type(exc).__name__)
     # Làm nóng phần đọc lá số: lượt ĐẦU của mỗi tiến trình phải nạp từ điển + kho câu sách, đo trên
     # máy chủ thật là 5 giây so với 0,9 giây. Chạy nền để không làm chậm lúc khởi động.
     if os.environ.get("YI_LAM_NONG", "1") == "1" and not os.environ.get("PYTEST_CURRENT_TEST"):
@@ -6174,8 +6174,8 @@ def yi_research_run(req: ResearchRunRequest, request: Request) -> dict:
     try:
         pid = spawn_research_subprocess(job)
         return {"status": "ok", "job_id": job.job_id, "pid": pid}
-    except Exception:  # noqa: BLE001
-        logger.exception("yi_research_run failed for job_id=%s", job.job_id)
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("yi_research_run failed for job_id=%s: %s", job.job_id, type(exc).__name__)
         return {"status": "error", "job_id": job.job_id, "error": "Failed to start research job"}
 
 
@@ -6220,8 +6220,8 @@ def yi_research_get_report(job_id: str, request: Request) -> dict:
         return {"status": "no_report"}
     try:
         markdown = Path(job.report_path).read_text(encoding="utf-8")
-    except Exception:  # noqa: BLE001
-        logger.exception("yi_research_get_report failed for job_id=%s", job_id)
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("yi_research_get_report failed for job_id=%s: %s", job_id, type(exc).__name__)
         return {"status": "error", "message": "Failed to read report"}
     return {
         "status": "ok",
@@ -6250,8 +6250,8 @@ def yi_research_apply_catalog(job_id: str, request: Request) -> dict:
         md = _P(job.report_path).read_text(encoding="utf-8")
         result = sync_from_report(md, apply=True, verbose=False)
         return {"status": "ok", **result}
-    except Exception:  # noqa: BLE001
-        logger.exception("yi_research_apply_catalog failed for job_id=%s", job_id)
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("yi_research_apply_catalog failed for job_id=%s: %s", job_id, type(exc).__name__)
         return {"status": "error", "message": "Failed to apply catalog sync"}
 
 
@@ -6396,8 +6396,8 @@ def yi_wiki_search(
         concepts = filter_public_concepts(store.search_concepts(q, limit=fetch_limit))[:limit]
         # Chỉ chủ trang mới nhận nguyên văn passages từ wiki.sqlite3 (tránh rò sách ngoài PD).
         passages = store.search_passages_hybrid(q, limit=6) if is_owner else []
-    except Exception:  # noqa: BLE001
-        logger.exception("yi_wiki_search failed")
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("yi_wiki_search failed: %s", type(exc).__name__)
         return {"status": "error", "message": "Không thể tra cứu từ điển lúc này. Vui lòng thử lại sau."}
     results = [
         {
@@ -7943,7 +7943,7 @@ def yi_publishing_books(request: Request, hide_test: bool = False) -> dict:
                     )
                     store.recompute_progress(book_id)
                 except Exception as e:
-                    logger.warning(f"Auto-register {book_id} failed: {e}")
+                    logger.warning("Auto-register %s failed: %s", book_id, type(e).__name__)
 
     books = []
     for b in store.load_books():
