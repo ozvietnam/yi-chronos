@@ -275,6 +275,9 @@ function printReport() {
               <li v-for="v in report.section_4_dai_van.vans" :key="v.tu" :class="{ dang: v.dang_di }">
                 <b>{{ v.tu }} đến {{ v.den }} tuổi</b> · {{ v.can_chi }}<em v-if="v.dang_di"> · chặng bạn đang đi</em>
                 <span>{{ v.loi }}</span>
+                <span v-if="v.stem_plain?.plain_label || v.nap_am_plain?.plain_label" class="lo-source" data-test="lifeoverview-daivan-plain">
+                  {{ [v.stem_plain?.plain_label, v.nap_am_plain?.plain_label].filter(Boolean).join(" · ") }}{{ (v.nap_am_plain?.tuong_doi_song_hien_dai || v.stem_plain?.tuong_doi_song_hien_dai) ? ` — ${String(v.nap_am_plain?.tuong_doi_song_hien_dai || v.stem_plain?.tuong_doi_song_hien_dai).replace(/\.+$/, "")}.` : "" }}
+                </span>
               </li>
             </ul>
           </section>
@@ -334,6 +337,7 @@ function printReport() {
                 <b>{{ h }}:</b> {{ note }}
               </li>
             </ul>
+            <p class="lo-source" data-test="lifeoverview-health-guard">Lưu ý: Mục này chỉ tham khảo theo lối đọc ngũ hành xưa, không thay thế tư vấn, chẩn đoán hay điều trị y khoa.</p>
           </section>
 
           <!-- SECTION 9: Phương hướng + may mắn -->
