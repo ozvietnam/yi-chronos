@@ -37,6 +37,9 @@ from engine.yi_wiki.models import Passage, Work  # noqa: E402
 DB = ROOT / "data/yi_wiki/wiki.sqlite3"
 AUTHOR_ID = 10  # Thiệu Vĩ Hoa (邵伟华) — đã có sẵn
 SCHOOL = "tu_binh_ba_tu"
+BOOK_AUTHOR_OVERRIDES = {
+    "bat-tu-ha-lac-va-quy-dao-doi-nguoi": ("Xuân Cang", "Hà Lạc — Xuân Cang"),
+}
 MAX_CHARS = 4000          # >MAX_CHARS → split theo đoạn
 MIN_REAL_CHARS = 50       # <MIN_REAL_CHARS ký tự thực → trang trống, skip
 
@@ -174,19 +177,36 @@ def existing_pages(store, corpus_id: str) -> set[tuple[int, int]]:
     return {(r["page_start"], r["page_end"]) for r in rows}
 
 
-def ensure_work(store, corpus_id: str, title_vi: str, title_zh: str) -> bool:
+def resolve_book_author(store, corpus_id: str) -> tuple[int, str]:
+    """Trả (author_id, notes) đúng theo tác giả từng cuốn."""
+    override = BOOK_AUTHOR_OVERRIDES.get(corpus_id)
+    if override is None:
+        return AUTHOR_ID, f"Bát Tự — Thiệu Vĩ Hoa (school {SCHOOL})"
+    author_name, notes = override
+    with store._conn() as conn:
+        row = conn.execute(
+            "SELECT author_id FROM authors WHERE name_vi=? ORDER BY author_id LIMIT 1",
+            (author_name,),
+        ).fetchone()
+    if row is None:
+        raise RuntimeError(f"Không tìm thấy tác giả '{author_name}' trong bảng authors cho corpus '{corpus_id}'.")
+    return int(row["author_id"]), notes
+
+
+def ensure_work(store, corpus_id: str, title_vi: str, title_zh: str,
+                *, author_id: int, notes: str) -> bool:
     """Register work nếu chưa có (idempotent). Trả True nếu vừa tạo."""
-    for w in store.list_works(author_id=AUTHOR_ID):
+    for w in store.list_works(author_id=author_id):
         if w.get("corpus_id") == corpus_id:
             return False
     store.upsert_work(Work(
-        author_id=AUTHOR_ID,
+        author_id=author_id,
         title_vi=title_vi,
         title_zh=title_zh,
         role="translation",
         corpus_id=corpus_id,
         is_canonical=True,
-        notes=f"Bát Tự — Thiệu Vĩ Hoa (school {SCHOOL})",
+        notes=notes,
     ))
     return True
 
@@ -198,7 +218,10 @@ def ingest_book(store, slug: str, title_vi: str, title_zh: str,
     if not content_md.exists():
         return {"slug": slug, "error": "content.md not found"}
 
-    created_work = ensure_work(store, slug, title_vi, title_zh)
+    book_author_id, book_notes = resolve_book_author(store, slug)
+    created_work = ensure_work(
+        store, slug, title_vi, title_zh, author_id=book_author_id, notes=book_notes
+    )
     done = existing_pages(store, slug)
     pages = parse_pages(content_md)
 
@@ -227,7 +250,7 @@ def ingest_book(store, slug: str, title_vi: str, title_zh: str,
             cids = scan_concepts(seg, concept_table)
             topic = f"Trang {num}" if len(segments) == 1 else f"Trang {num} (phần)"
             pid = store.insert_passage(Passage(
-                author_id=AUTHOR_ID,
+                author_id=book_author_id,
                 corpus_id=slug,
                 page_start=num,
                 page_end=num,

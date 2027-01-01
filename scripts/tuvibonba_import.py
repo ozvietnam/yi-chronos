@@ -245,9 +245,9 @@ def import_db(dataset: dict) -> None:
         cur.execute(
             """INSERT INTO authors (name_vi, name_zh, tier_in_lineage, era, worldview_school,
                hermeneutic_style, works, bio_summary, created_at)
-               VALUES (?, NULL, 5, 'hiện đại (2026)', 'tu_vi_bon_ba',
+               VALUES (?, NULL, 5, 'hiện đại', 'tu_vi_bon_ba',
                'Tái định nghĩa khái niệm + quán chiếu Ngũ Uẩn (Phật học) vào sao và cung; chống gieo sợ hãi',
-               'Kênh TikTok @tuvibonba — 98 video (2026)',
+               'Kênh TikTok @tuvibonba — 98 video',
                'Trường phái Tử Vi hiện đại VN: lá số là bản đồ sống theo thời gian thực, sao = lực sống không tốt-xấu, cung = bối cảnh sống, miếu hãm = độ khó bài học. Khung phân tích Ngũ Uẩn.',
                ?)""",
             (AUTHOR_NAME, int(time.time())),

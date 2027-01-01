@@ -1,0 +1,268 @@
+"""Hồi quy [381-YW-DATA-01]: khử trùng case-studies, làm sạch authors, sửa tác giả work_id 13."""
+from __future__ import annotations
+
+import json
+import sqlite3
+import time
+from pathlib import Path
+from unittest.mock import patch
+
+from fastapi.testclient import TestClient
+
+import api.main as main_mod
+from engine.yi_wiki.store import (
+    WikiStore,
+    clean_public_author_bio,
+    clean_public_author_era,
+    clean_public_author_hermeneutic,
+    dedupe_case_studies,
+    filter_public_concepts,
+)
+
+client = TestClient(main_mod.app)
+
+
+def _seed_test_db(db_path: Path) -> WikiStore:
+    store = WikiStore(db_path)
+    now = int(time.time())
+    with store._conn() as conn:
+        authors = [
+            (10, "Thiệu Vĩ Hoa", "邵伟华", 5, "hiện-đại", "tu_binh_ba_tu",
+             "Sinh 1936, mất 2020. Đại sư Trung Quốc đương đại về Chu Dịch + Tử Bình.", None, now),
+            (106, "Thang Hành Dịch", "汤行易", 5, "hiện-đại", "đồ-giải-mai-hoa",
+             "Biên soạn 图解梅花易数 — 500 tranh + 100k chữ giải dễ hiểu cho 'Zero Kinh Dịch, Zero Cổ Văn'.",
+             "", now),
+            (139, "Xuân Cang", "春耕", 2, "viet-nam-hien-dai", "ha-lac-viet-nam",
+             "Nhà Hà Lạc Lý Số Việt Nam, kế thừa Học Năng.", None, now),
+            (140, "Hoàng Tuấn", None, 3, "viet-nam-hien-dai", "tuong-so-khoa-hoc",
+             'Đại tá, GS, Giám đốc BV 19-8 Bộ Công an. Tác giả "Lý Thuyết Tượng Số + Phép Tính Số Hà Lạc" (375p). '
+             "Paradigm KHOA HỌC + Y HỌC hiện đại nhìn về Dịch học. Cross-link engine YI-Chronos: Khổng Minh 7 cách.",
+             None, now),
+            (141, "Tử Vi Bôn Ba", None, 5, "hiện đại (2026)", "tu_vi_bon_ba",
+             "Trường phái Tử Vi hiện đại VN: lá số là bản đồ sống theo thời gian thực.",
+             "Tái định nghĩa khái niệm + quán chiếu Ngũ Uẩn vào sao và cung; chống gieo sợ hãi", now),
+            (142, "Lê Văn Sửu", None, 3, "hiện đại VN", None, None, None, now),
+            (143, "Huy Tuấn Tử Vi", None, 5, "hiện đại (2026)", "tu_vi_huy_tuan",
+             "Trường phái Tử Vi hiện đại VN. Mạnh về cách cục cổ điển + đính chính an sao + lý ngũ hành địa chi. "
+             "Đưa vào hệ CHỌN LỌC 4 lớp, tách school riêng, attribution rõ.",
+             "Tử Vi Trung Châu phái hiện đại VN: nặng kỹ thuật cách cục/Tứ Hóa/miếu-hãm, chống mê tín. "
+             "CẢNH BÁO: paradigm gốc nghiêng predict/định mệnh — hệ chỉ dùng lớp kỹ thuật + tinh thần aligned.",
+             now),
+            (144, "Nguyệt Đồ Số Mệnh", None, 5, "hiện đại (2024-2026)", "nguyet_do_so_menh",
+             "Trường phái Tử Vi thực hành hiện đại VN. Giàu cách cục cung Phu Thê + Tử Tức (hôn nhân, con cái, duyên xa). "
+             "Đưa vào hệ CHỌN LỌC, tách school riêng, nhiều cách cục MỚI ứng viên engine.",
+             "Tử Vi cách cục THỰC HÀNH (đậm cung Phu Thê/Tử Tức/Tài) + nạp âm dân gian. "
+             "CẢNH BÁO: nhiều đoạn predict cứng.",
+             now),
+        ]
+        conn.executemany(
+            """INSERT INTO authors
+               (author_id, name_vi, name_zh, tier_in_lineage, era, worldview_school,
+                bio_summary, hermeneutic_style, created_at)
+               VALUES (?,?,?,?,?,?,?,?,?)""",
+            authors,
+        )
+        conn.executemany(
+            """INSERT INTO works
+               (work_id, author_id, title_vi, title_zh, role, corpus_id, is_canonical, notes, created_at)
+               VALUES (?,?,?,?,?,?,?,?,?)""",
+            [
+                (12, 10, "Dự Đoán Theo Tứ Trụ", "四柱預測學", "translation",
+                 "du-doan-tu-tru-thieu-vy-hoa", 1, "Bát Tự — Thiệu Vĩ Hoa (school tu_binh_ba_tu)", now),
+                (13, 10, "Bát Tự Hà Lạc Và Quỹ Đạo Đời Người", "八字河洛與人生軌道", "translation",
+                 "bat-tu-ha-lac-va-quy-dao-doi-nguoi", 1, "Bát Tự — Thiệu Vĩ Hoa (school tu_binh_ba_tu)", now),
+            ],
+        )
+        first_4 = [
+            (88, "Quan Mai Hoa — 2 chim sẻ tranh cành ngã (p.64-66)", '{"year": "Thìn (5)"}',
+             "Cách", "Đúng", 1.0, "Mai Hoa Dịch Số (VN) trang 64-66"),
+            (88, "Mẫu Đơn — hoa nở rực, dự đoán bị huỷ (p.66-68)", '{"year": "Tị (6)"}',
+             "Cấu", "Đúng", 1.0, "Mai Hoa Dịch Số (VN) trang 66-68"),
+            (0, "Hàng xóm gõ cửa đêm đông — mượn búa (p.69-71)", '{"season": "đầu đông"}',
+             "Búa", "Đúng", 1.0, "Mai Hoa Dịch Số (VN) trang 69-71"),
+            (0, "Kim Nhật Động Tĩnh Như Hà — đoán tiệc tối (p.71-73)", '{"trigger": "6 chữ"}',
+             "Thăng", "Đúng", 1.0, "Mai Hoa Dịch Số (VN) trang 71-73"),
+        ]
+        cid = 1
+        for rep in range(12):
+            for mid, ev, inp, pred, act, acc, src in first_4:
+                conn.execute(
+                    """INSERT INTO case_studies
+                       (case_id, method_id, historical_event, inputs_recorded,
+                        output_predicted, output_actual, accuracy_score, source_book, created_at)
+                       VALUES (?,?,?,?,?,?,?,?,?)""",
+                    (cid, mid, ev, inp, pred, act, acc, src, now + rep),
+                )
+                cid += 1
+        # Hai ca cùng tiêu đề nhưng khác trang nguồn phải được giữ nguyên
+        conn.execute(
+            """INSERT INTO case_studies
+               (case_id, method_id, historical_event, inputs_recorded,
+                output_predicted, output_actual, accuracy_score, source_book, created_at)
+               VALUES (?,?,?,?,?,?,?,?,?)""",
+            (cid, 5, "Chim khách kêu báo tin vui", "Chim khách kêu", "Tin vui", "", 0.0,
+             "thieu-khang-tiet-tq:p138", now),
+        )
+        conn.execute(
+            """INSERT INTO case_studies
+               (case_id, method_id, historical_event, inputs_recorded,
+                output_predicted, output_actual, accuracy_score, source_book, created_at)
+               VALUES (?,?,?,?,?,?,?,?,?)""",
+            (cid + 1, 5, "Chim khách kêu báo tin vui", "Chim khách kêu", "Tin vui", "", 0.0,
+             "thieu-khang-tiet-tq:p139", now),
+        )
+        conn.commit()
+    return store
+
+
+def test_case_studies_endpoint_and_store_dedupe_4x12(tmp_path: Path) -> None:
+    store = _seed_test_db(tmp_path / "wiki.sqlite3")
+    assert len(store.list_case_studies()) == 6
+
+    with patch("engine.yi_wiki.get_store", return_value=store):
+        with patch("api.auth.get_current_user", return_value=None):
+            r_guest = client.get("/api/yi-wiki/case-studies")
+        with patch("api.auth.get_current_user", return_value={"user_id": 1, "role": "owner"}):
+            r_owner = client.get("/api/yi-wiki/case-studies")
+    assert r_guest.status_code == 200 and r_owner.status_code == 200
+    guest_cases = r_guest.json()["case_studies"]
+    owner_cases = r_owner.json()["case_studies"]
+    # Chủ trang giữ cả p138 & p139 (khác source_book); khách ẩn source_book nên khử trùng cả bản hiển thị trùng hệt
+    assert len(owner_cases) == 6
+    assert [c["case_id"] for c in owner_cases[:4]] == [1, 2, 3, 4]
+    assert len(guest_cases) == 5
+    assert [c["case_id"] for c in guest_cases[:4]] == [1, 2, 3, 4]
+    assert guest_cases[4]["source_book"] == ""
+    assert "thieu-khang-tiet-tq" not in r_guest.text
+    assert len(dedupe_case_studies(owner_cases)) == len(owner_cases)
+    assert len(dedupe_case_studies(guest_cases)) == len(guest_cases)
+
+
+def test_extract_case_studies_insert_is_idempotent(tmp_path: Path) -> None:
+    src = Path(__file__).resolve().parents[1] / "engine/yi_wiki/extract.py"
+    code = src.read_text(encoding="utf-8")
+    assert "SELECT 1 FROM case_studies" in code
+    assert "Zero Kinh Dịch" not in code
+    assert "Zero Cổ Văn" not in code
+
+    db_path = tmp_path / "wiki.sqlite3"
+    WikiStore(db_path)
+    sample = (88, "Quan Mai Hoa", '{"a": 1}', "Cách", "Đúng", 1.0, "Mai Hoa Dịch Số (VN) trang 64-66")
+    with sqlite3.connect(db_path) as conn:
+        for _ in range(3):
+            exists = conn.execute(
+                "SELECT 1 FROM case_studies WHERE method_id=? AND historical_event=? AND source_book=? LIMIT 1",
+                (sample[0], sample[1], sample[6]),
+            ).fetchone()
+            if exists is None:
+                conn.execute(
+                    """INSERT INTO case_studies
+                       (method_id, historical_event, inputs_recorded, output_predicted,
+                        output_actual, accuracy_score, source_book, created_at)
+                       VALUES (?,?,?,?,?,?,?,?)""",
+                    (*sample, int(time.time())),
+                )
+        conn.commit()
+        assert conn.execute("SELECT COUNT(*) FROM case_studies").fetchone()[0] == 1
+
+
+def test_authors_endpoint_cleans_internal_notes_years_jargon_and_empty_bio(tmp_path: Path) -> None:
+    store = _seed_test_db(tmp_path / "wiki.sqlite3")
+    with (
+        patch("engine.yi_wiki.get_store", return_value=store),
+        patch("api.auth.get_current_user", return_value=None),
+    ):
+        r_list = client.get("/api/yi-wiki/authors")
+        r_143 = client.get("/api/yi-wiki/authors/143")
+        r_144 = client.get("/api/yi-wiki/authors/144")
+
+    assert r_list.status_code == 200
+    by_id = {a["author_id"]: a for a in r_list.json()["authors"]}
+    for aid in (141, 143, 144):
+        assert by_id[aid]["era"] == "hiện đại"
+        assert "2026" not in by_id[aid]["era"]
+
+    for bad in ("CHỌN LỌC", "tách school", "ứng viên engine", "attribution rõ", "Zero Kinh Dịch", "Zero Cổ Văn"):
+        assert bad not in r_list.text, bad
+
+    assert "người mới chưa biết Kinh Dịch hay cổ văn" in by_id[106]["bio_summary"]
+    assert by_id[142]["bio_summary"].strip() != ""
+    for bad_lvs in ("Học Thuyết Âm Dương Ngũ Hành", "ÂDNH", "Quảng Tây"):
+        assert bad_lvs not in by_id[142]["bio_summary"]
+    assert "Paradigm" not in by_id[140]["bio_summary"]
+    assert "YI-Chronos" not in by_id[140]["bio_summary"]
+
+    assert r_143.status_code == 200 and r_144.status_code == 200
+    for resp in (r_143, r_144):
+        herm = resp.json()["author"]["hermeneutic_style"]
+        assert "CẢNH BÁO" not in herm and "predict" not in herm.lower()
+        assert "CHỌN LỌC" not in resp.json()["author"]["bio_summary"]
+
+    assert clean_public_author_era("hiện đại (2024-2026)") == "hiện đại"
+    assert clean_public_author_era("hiện đại (2026)") == "hiện đại"
+    assert clean_public_author_era("Tống (北宋)") == "Tống (北宋)"
+    assert clean_public_author_bio("", name_vi="Vô Danh", era="cổ đại") == "Tác giả, học giả (cổ đại)."
+    assert clean_public_author_hermeneutic("Phương pháp cổ điển. CẢNH BÁO: ghi chú nội bộ.") == "Phương pháp cổ điển."
+
+
+def test_author_sanitizers_linear_time_on_40k_spaces() -> None:
+    ws = " " * 40_000
+    t0 = time.perf_counter()
+    assert clean_public_author_era(f"a{ws}(2026)!") == f"a{ws}(2026)!"
+    assert clean_public_author_era(f"hiện đại{ws}(2024-2026)") == "hiện đại"
+    assert clean_public_author_era(f"a{ws}({ws}2026{ws})") == "a"
+    assert clean_public_author_hermeneutic(f"x{ws}CẢNH") == "x CẢNH"
+    assert clean_public_author_hermeneutic(f"Phương pháp{ws}CẢNH BÁO: nội bộ") == "Phương pháp"
+    assert clean_public_author_hermeneutic(f"Phương pháp{ws}") == "Phương pháp"
+    elapsed = time.perf_counter() - t0
+    assert elapsed < 0.05, f"Quá chậm: {elapsed:.4f}s"
+
+
+def test_works_reassigns_work_13_to_xuan_cang_and_keeps_copyright_lock(tmp_path: Path) -> None:
+    store = _seed_test_db(tmp_path / "wiki.sqlite3")
+    with (
+        patch("engine.yi_wiki.get_store", return_value=store),
+        patch("api.auth.get_current_user", return_value=None),
+    ):
+        r_all = client.get("/api/yi-wiki/works")
+        r_a10 = client.get("/api/yi-wiki/works", params={"author_id": 10})
+        r_a139 = client.get("/api/yi-wiki/works", params={"author_id": 139})
+        r_detail_10 = client.get("/api/yi-wiki/authors/10")
+        r_detail_139 = client.get("/api/yi-wiki/authors/139")
+
+    assert r_all.status_code == 200
+    by_wid = {w["work_id"]: w for w in r_all.json()["works"]}
+    assert by_wid[12]["author_id"] == 10
+    assert by_wid[13]["author_id"] == 139
+    assert by_wid[13]["corpus_id"] is None
+    assert "Thiệu Vĩ Hoa" not in by_wid[13]["notes"]
+    assert "tu_binh_ba_tu" not in by_wid[13]["notes"]
+    assert by_wid[13]["notes"] == "Hà Lạc — Xuân Cang"
+
+    assert [w["work_id"] for w in r_a10.json()["works"]] == [12]
+    assert [w["work_id"] for w in r_a139.json()["works"]] == [13]
+    assert [w["work_id"] for w in r_detail_10.json()["works"]] == [12]
+    assert [w["work_id"] for w in r_detail_139.json()["works"]] == [13]
+
+    # Khóa bản quyền ha-lac-xuan-cang trong filter_public_concepts phải giữ nguyên tuyệt đối
+    blocked = filter_public_concepts([
+        {"concept_id": 1, "school": "ha-lac-xuan-cang", "canonical_vi": "Quẻ Hà Lạc", "short_note": "Nội dung."},
+        {"concept_id": 2, "school": "ha_lac", "canonical_vi": "Mục sạch", "short_note": "Nguồn: Xuân Cang."},
+        {"concept_id": 3, "school": "ha_lac", "canonical_vi": "Mục sạch PBC", "short_note": "Bình tổng quan PBC."},
+        {"concept_id": 4, "school": "tu_vi", "canonical_vi": "Tử Vi", "short_note": "Sao đế tinh."},
+    ])
+    assert [c["concept_id"] for c in blocked] == [4]
+
+    # Đảm bảo JSON công khai của endpoint test không chứa khóa bí mật hay dữ liệu cá nhân giả
+    assert "bat-tu-ha-lac-va-quy-dao-doi-nguoi" not in json.dumps(r_all.json(), ensure_ascii=False)
+
+    # Kiểm tra script ingest gốc không còn gán nhầm bat-tu-ha-lac-va-quy-dao-doi-nguoi cho author_id=10
+    import importlib.util
+
+    script_path = Path(__file__).resolve().parents[1] / "scripts/ingest_bat_tu_thieu_vi_hoa.py"
+    spec = importlib.util.spec_from_file_location("ingest_bat_tu_thieu_vi_hoa", script_path)
+    mod = importlib.util.module_from_spec(spec)
+    assert spec and spec.loader
+    spec.loader.exec_module(mod)
+    assert mod.resolve_book_author(store, "bat-tu-ha-lac-va-quy-dao-doi-nguoi") == (139, "Hà Lạc — Xuân Cang")
+    assert mod.resolve_book_author(store, "du-doan-tu-tru-thieu-vy-hoa")[0] == 10

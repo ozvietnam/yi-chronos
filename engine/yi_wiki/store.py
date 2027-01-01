@@ -524,6 +524,149 @@ def _normalize_public_concept_text(raw: str) -> str:
     return s
 
 
+_AUTHOR_ERA_YEAR_BODY_RE = re.compile(r"20\d{2}(?:\s*[-–]\s*20\d{2})?")
+_AUTHOR_INTERNAL_BIO_SENT_RE = re.compile(
+    r"(?:đưa\s+vào\s+hệ\s+chọn\s+lọc|tách\s+school\s+riêng|ứng\s+viên\s+engine|attribution\s+rõ)",
+    re.IGNORECASE,
+)
+_AUTHOR_ZERO_JARGON_RE = re.compile(
+    r"['\"]?zero\s+kinh\s+dịch,\s*zero\s+cổ\s+văn['\"]?",
+    re.IGNORECASE,
+)
+_AUTHOR_INTERNAL_HERM_WARN_RE = re.compile(r"CẢNH\s+BÁO:", re.IGNORECASE)
+_AUTHOR_EMPTY_BIO_FALLBACKS: dict[str, str] = {
+    "lê văn sửu": "Học giả nghiên cứu lý luận Âm Dương và Ngũ Hành hiện đại tại Việt Nam.",
+}
+_WORK_AUTHOR_OVERRIDES_BY_CORPUS: dict[str, tuple[str, str]] = {
+    "bat-tu-ha-lac-va-quy-dao-doi-nguoi": ("Xuân Cang", "Hà Lạc — Xuân Cang"),
+}
+_WORK_AUTHOR_OVERRIDES_BY_TITLE: dict[str, tuple[str, str]] = {
+    "bát tự hà lạc và quỹ đạo đời người": ("Xuân Cang", "Hà Lạc — Xuân Cang"),
+}
+
+
+def clean_public_author_era(era: str | None) -> str:
+    """Chuẩn hóa niên đại tác giả hiển thị công khai, bỏ năm cứng kiểu '(2026)' (tuyến tính O(n))."""
+    s = str(era or "").strip()
+    if not s or not s.endswith(")"):
+        return s
+    lidx = s.rfind("(")
+    if lidx == -1:
+        return s
+    inner = s[lidx + 1 : -1].strip()
+    if _AUTHOR_ERA_YEAR_BODY_RE.fullmatch(inner):
+        return s[:lidx].rstrip()
+    return s
+
+
+def clean_public_author_bio(
+    bio: str | None,
+    *,
+    name_vi: str = "",
+    era: str = "",
+) -> str:
+    """Làm sạch tiểu sử tác giả công khai, giữ ngữ nghĩa học thuật và tránh chuỗi rỗng."""
+    s = clean_public_concept_note(bio)
+    if s:
+        s = _AUTHOR_ZERO_JARGON_RE.sub("người mới chưa biết Kinh Dịch hay cổ văn", s)
+        kept: list[str] = []
+        for line in s.splitlines():
+            if not _AUTHOR_INTERNAL_BIO_SENT_RE.search(line):
+                kept.append(line)
+                continue
+            sents = [sent for sent in _SENTENCE_SPLIT_RE.split(line) if sent.strip() and not _AUTHOR_INTERNAL_BIO_SENT_RE.search(sent)]
+            if sents:
+                kept.append(" ".join(sents))
+        s = "\n".join(kept).strip()
+        s = re.sub(r"[ \t]{2,}", " ", s)
+    if s:
+        return s
+    key = unicodedata.normalize("NFC", str(name_vi or "")).strip().lower()
+    if key in _AUTHOR_EMPTY_BIO_FALLBACKS:
+        return _AUTHOR_EMPTY_BIO_FALLBACKS[key]
+    clean_era = clean_public_author_era(era)
+    if clean_era:
+        return f"Tác giả, học giả ({clean_era})."
+    return "Tác giả trong kho tư liệu Đông phương học."
+
+
+def clean_public_author_hermeneutic(text: str | None) -> str:
+    """Làm sạch mô tả phương pháp luận tác giả công khai, gỡ ghi chú cảnh báo nội bộ (O(n))."""
+    s = clean_public_concept_note(text)
+    if not s:
+        return ""
+    if "cảnh" in s.lower():
+        m = _AUTHOR_INTERNAL_HERM_WARN_RE.search(s)
+        if m is not None:
+            s = s[: m.start()].rstrip()
+    return re.sub(r"[ \t]{2,}", " ", s).strip()
+
+
+def _normalize_work_key(text: object) -> str:
+    return " ".join(unicodedata.normalize("NFC", str(text or "")).strip().lower().split())
+
+
+def normalize_work_row(
+    row: dict,
+    *,
+    author_ids_by_name: dict[str, int] | None = None,
+) -> dict:
+    """Sửa gán nhầm tác giả cho các đầu sách đã xác định rõ (vd. bat-tu-ha-lac-va-quy-dao-doi-nguoi)."""
+    out = dict(row)
+    corpus = _normalize_work_key(out.get("corpus_id"))
+    override = _WORK_AUTHOR_OVERRIDES_BY_CORPUS.get(corpus)
+    if override is None:
+        title_key = _normalize_work_key(out.get("title_vi"))
+        notes_low = _normalize_work_key(out.get("notes"))
+        if title_key in _WORK_AUTHOR_OVERRIDES_BY_TITLE and (
+            "thiệu vĩ hoa" in notes_low or "tu_binh_ba_tu" in notes_low
+        ):
+            override = _WORK_AUTHOR_OVERRIDES_BY_TITLE[title_key]
+    if override is None:
+        return out
+    target_name, clean_note = override
+    if author_ids_by_name:
+        target_id = author_ids_by_name.get(_normalize_work_key(target_name))
+        if isinstance(target_id, int):
+            out["author_id"] = target_id
+    notes_low = _normalize_work_key(out.get("notes"))
+    if not notes_low or "thiệu vĩ hoa" in notes_low or "tu_binh_ba_tu" in notes_low:
+        out["notes"] = clean_note
+    return out
+
+
+def dedupe_case_studies(rows: list[dict]) -> list[dict]:
+    """Khử trùng các bản ghi case_studies giống hệt nội dung, giữ thứ tự và case_id nhỏ nhất."""
+    out: list[dict] = []
+    seen: set[tuple] = set()
+    for raw in rows:
+        row = dict(raw)
+        inputs = row.get("inputs_recorded")
+        if isinstance(inputs, (dict, list)):
+            inputs_norm = json.dumps(inputs, ensure_ascii=False, sort_keys=True)
+        elif isinstance(inputs, str) and inputs.strip().startswith(("{", "[")):
+            try:
+                inputs_norm = json.dumps(json.loads(inputs), ensure_ascii=False, sort_keys=True)
+            except (json.JSONDecodeError, TypeError):
+                inputs_norm = inputs.strip()
+        else:
+            inputs_norm = str(inputs or "").strip()
+        key = (
+            row.get("method_id"),
+            str(row.get("historical_event") or "").strip(),
+            inputs_norm,
+            str(row.get("output_predicted") or "").strip(),
+            str(row.get("output_actual") or "").strip(),
+            row.get("accuracy_score"),
+            str(row.get("source_book") or "").strip(),
+        )
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append(row)
+    return out
+
+
 _DROP_ALIAS_EXACT = frozenset({"day master"})
 _DROP_TAG_EXACT = frozenset({"dataset", "hoang-tuan"})
 
@@ -918,14 +1061,32 @@ class WikiStore:
             return wid
 
     def list_works(self, author_id: Optional[int] = None) -> list[dict]:
-        sql = "SELECT * FROM works"
-        params: tuple = ()
-        if author_id:
-            sql += " WHERE author_id=?"
-            params = (author_id,)
+        target_names = sorted({
+            _normalize_work_key(name)
+            for name, _note in _WORK_AUTHOR_OVERRIDES_BY_CORPUS.values()
+        })
         with self._conn() as conn:
-            rows = conn.execute(sql, params).fetchall()
-        return [dict(r) for r in rows]
+            rows = conn.execute("SELECT * FROM works ORDER BY work_id").fetchall()
+            author_ids_by_name: dict[str, int] = {}
+            if target_names:
+                for arow in conn.execute("SELECT author_id, name_vi FROM authors").fetchall():
+                    key = _normalize_work_key(arow["name_vi"])
+                    if key in target_names and key not in author_ids_by_name:
+                        author_ids_by_name[key] = arow["author_id"]
+        normalized = [
+            normalize_work_row(dict(r), author_ids_by_name=author_ids_by_name)
+            for r in rows
+        ]
+        if author_id is not None:
+            return [w for w in normalized if w.get("author_id") == author_id]
+        return normalized
+
+    def list_case_studies(self) -> list[dict]:
+        with self._conn() as conn:
+            rows = conn.execute(
+                "SELECT * FROM case_studies ORDER BY case_id"
+            ).fetchall()
+        return dedupe_case_studies([dict(r) for r in rows])
 
     # ─── Methods ───────────────────────────────────────────────────────────
     def upsert_method(self, m: Method) -> int:
