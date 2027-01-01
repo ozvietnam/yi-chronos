@@ -6,8 +6,10 @@
  */
 import { ref, onMounted, watch } from "vue";
 import { tuviPersonBirth, tuviPersonGender, tuviPersonName } from "../stores/tuviPersonStore.js";
+import { activePersonKey } from "../stores/userDataStore.js";
 import { kemTuHoaPhai, phaiTuHoa, tenPhaiDangChon } from "../composables/useTuHoaPhai.js";
 import { kemMui, muiCua } from "../lib/dongHo.js";
+import { loiDeHieu } from "../lib/loiDeHieu.js";
 import LuatVan from "./LuatVan.vue"
 
 const cycles = ref([]);
@@ -20,10 +22,22 @@ let phien = 0;
 let phienCycle = {};
 
 const HOA_COLOR = { "Lộc": "loc", "Quyền": "quyen", "Khoa": "khoa", "Kỵ": "ky" };
+const NHAN_CUNG = { "Nô Bộc": "Cộng sự", "(phụ tinh)": "Sao phụ" };
+
+function tenCung(p) {
+  const s = String(p || "").trim();
+  return NHAN_CUNG[s] || s;
+}
+
+function _errMsg(e) {
+  if (e instanceof TypeError) return loiDeHieu(0);
+  const m = typeof e?.message === "string" ? e.message.trim() : "";
+  return m || loiDeHieu(0);
+}
 
 function palaceIcon(p) {
   return { "Mệnh": "🎯", "Phụ Mẫu": "👴", "Phúc Đức": "✨", "Điền Trạch": "🏛",
-    "Quan Lộc": "💼", "Nô Bộc": "🤝", "Thiên Di": "🚀", "Tật Ách": "🩺",
+    "Quan Lộc": "💼", "Nô Bộc": "🤝", "Cộng sự": "🤝", "Thiên Di": "🚀", "Tật Ách": "🩺",
     "Tài Bạch": "💰", "Tử Tức": "🧒", "Phu Thê": "💍", "Huynh Đệ": "👫" }[p] || "•";
 }
 
@@ -44,14 +58,14 @@ async function loadOverview() {
         gender: tuviPersonGender.value || "nam", tang: "dai_van_overview" }))),
     });
     if (ma !== phien) return;
-    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    if (!resp.ok) throw new Error(loiDeHieu(resp.status));
     const d = await resp.json().catch(() => null);
     if (ma !== phien) return;
     if (!d || typeof d !== "object" || Array.isArray(d)) throw new Error("Dữ liệu Đại Vận không hợp lệ.");
     if (d.status !== "ok") throw new Error(d.reason || d.status);
     cycles.value = Array.isArray(d.cycles) ? d.cycles : [];
   } catch (e) {
-    if (ma === phien) error.value = "Không tải được Đại Vận: " + (e?.message || e);
+    if (ma === phien) error.value = "Không tải được Đại Vận: " + _errMsg(e);
   } finally {
     if (ma === phien) loading.value = false;
   }
@@ -74,14 +88,14 @@ async function toggleCycle(ci) {
         gender: tuviPersonGender.value || "nam", tang: "dai_van", cycle_index: ci, want_llm: false }))),
     });
     if (ma !== phien || maC !== phienCycle[ci]) return;
-    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    if (!resp.ok) throw new Error(loiDeHieu(resp.status));
     const d = await resp.json().catch(() => null);
     if (ma !== phien || maC !== phienCycle[ci]) return;
     if (!d || typeof d !== "object" || Array.isArray(d)) throw new Error("Dữ liệu Đại Vận không hợp lệ.");
     const okBlock = d.block && typeof d.block === "object" && !Array.isArray(d.block) ? d.block : null;
     expanded.value = { ...expanded.value, [ci]: d.status === "ok" && okBlock ? okBlock : { error: d.reason || (d.status === "ok" ? "Dữ liệu đại vận trống." : d.status) } };
   } catch (e) {
-    if (ma === phien && maC === phienCycle[ci]) expanded.value = { ...expanded.value, [ci]: { error: e?.message || e } };
+    if (ma === phien && maC === phienCycle[ci]) expanded.value = { ...expanded.value, [ci]: { error: _errMsg(e) } };
   } finally {
     if (ma === phien && maC === phienCycle[ci]) busy.value = { ...busy.value, [ci]: false };
   }
@@ -97,21 +111,24 @@ async function genLuan(ci) {
         gender: tuviPersonGender.value || "nam", tang: "dai_van", cycle_index: ci, want_llm: true }))),
     });
     if (ma !== phien) return;
-    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    if (!resp.ok) throw new Error(loiDeHieu(resp.status));
     const d = await resp.json().catch(() => null);
     if (ma !== phien) return;
     if (!d || typeof d !== "object" || Array.isArray(d)) throw new Error("Dữ liệu luận Đại Vận không hợp lệ.");
     luan.value = { ...luan.value, [ci]: d.luan || "(kho sách chưa đủ nguồn để luận — không suy đoán)" };
   } catch (e) {
-    if (ma === phien) luan.value = { ...luan.value, [ci]: "Lỗi: " + (e?.message || e) };
+    if (ma === phien) luan.value = { ...luan.value, [ci]: "Lỗi: " + _errMsg(e) };
   } finally {
     if (ma === phien) busy.value = { ...busy.value, ["l" + ci]: false };
   }
 }
 
-function litHoa(blk) { return (blk?.tu_hoa_van || []).filter((h) => !h.cung.startsWith("(")); }
+function litHoa(blk) {
+  return (Array.isArray(blk?.tu_hoa_van) ? blk.tu_hoa_van : [])
+    .filter((h) => h && typeof h.cung === "string" && !h.cung.startsWith("("));
+}
 
-watch([tuviPersonBirth, tuviPersonGender, () => muiCua(tuviPersonBirth.value), phaiTuHoa], loadOverview);
+watch([activePersonKey, tuviPersonBirth, tuviPersonGender, () => muiCua(tuviPersonBirth.value), phaiTuHoa], loadOverview);
 onMounted(loadOverview);
 </script>
 
@@ -139,7 +156,7 @@ onMounted(loadOverview);
           </div>
           <div class="dv-mid">
             <span class="dv-branch">{{ c.branch }}</span>
-            <span class="dv-palace">{{ palaceIcon(c.cung_the) }} {{ c.cung_the }}</span>
+            <span class="dv-palace">{{ palaceIcon(c.cung_the) }} {{ tenCung(c.cung_the) }}</span>
           </div>
           <div class="dv-right">
             <div class="dv-stars">
@@ -158,7 +175,7 @@ onMounted(loadOverview);
             <p class="dv-thedung">{{ expanded[c.cycle_index].dien_giai_the_dung }}</p>
             <div v-if="litHoa(expanded[c.cycle_index]).length" class="dv-hoa-grid">
               <div v-for="h in litHoa(expanded[c.cycle_index])" :key="h.hoa" class="dv-hoa" :data-hoa="HOA_COLOR[h.hoa]">
-                <b>{{ h.hoa }}</b> {{ h.sao }} → {{ h.cung }}<small>{{ h.nghia }}</small>
+                <b>{{ h.hoa }}</b> {{ h.sao }} → {{ tenCung(h.cung) }}<small>{{ h.nghia }}</small>
               </div>
             </div>
             <div class="dv-luan-zone">
