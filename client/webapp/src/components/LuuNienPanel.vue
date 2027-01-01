@@ -53,7 +53,9 @@ async function vanHan(payload) {
     body: JSON.stringify({ ...reqBase(), ...payload }),
   });
   if (!r.ok) throw new Error(`HTTP ${r.status}`);
-  return r.json();
+  const d = await r.json().catch(() => null);
+  if (!d || typeof d !== "object" || Array.isArray(d)) throw new Error("Dữ liệu Lưu Niên không hợp lệ.");
+  return d;
 }
 
 async function loadDauQuan(maHoSo = phienHoSo) {
@@ -70,9 +72,9 @@ async function loadDauQuan(maHoSo = phienHoSo) {
     });
     if (maHoSo !== phienHoSo || maDq !== phienDq) return;
     if (!r.ok) { dauQuanData.value = null; return; }
-    const resp = await r.json();
+    const resp = await r.json().catch(() => null);
     if (maHoSo !== phienHoSo || maDq !== phienDq) return;
-    dauQuanData.value = resp?.status === "ok" ? resp : null;
+    dauQuanData.value = resp && typeof resp === "object" && !Array.isArray(resp) && resp.status === "ok" ? resp : null;
   } catch (e) {
     if (maHoSo === phienHoSo && maDq === phienDq) dauQuanData.value = null;
   }

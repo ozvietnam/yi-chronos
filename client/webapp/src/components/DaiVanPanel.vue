@@ -45,10 +45,11 @@ async function loadOverview() {
     });
     if (ma !== phien) return;
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-    const d = await resp.json();
+    const d = await resp.json().catch(() => null);
     if (ma !== phien) return;
+    if (!d || typeof d !== "object" || Array.isArray(d)) throw new Error("Dữ liệu Đại Vận không hợp lệ.");
     if (d.status !== "ok") throw new Error(d.reason || d.status);
-    cycles.value = d.cycles || [];
+    cycles.value = Array.isArray(d.cycles) ? d.cycles : [];
   } catch (e) {
     if (ma === phien) error.value = "Không tải được Đại Vận: " + (e?.message || e);
   } finally {
@@ -74,8 +75,9 @@ async function toggleCycle(ci) {
     });
     if (ma !== phien || maC !== phienCycle[ci]) return;
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-    const d = await resp.json();
+    const d = await resp.json().catch(() => null);
     if (ma !== phien || maC !== phienCycle[ci]) return;
+    if (!d || typeof d !== "object" || Array.isArray(d)) throw new Error("Dữ liệu Đại Vận không hợp lệ.");
     expanded.value = { ...expanded.value, [ci]: d.status === "ok" ? d.block : { error: d.reason || d.status } };
   } catch (e) {
     if (ma === phien && maC === phienCycle[ci]) expanded.value = { ...expanded.value, [ci]: { error: e?.message || e } };
@@ -95,8 +97,9 @@ async function genLuan(ci) {
     });
     if (ma !== phien) return;
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-    const d = await resp.json();
+    const d = await resp.json().catch(() => null);
     if (ma !== phien) return;
+    if (!d || typeof d !== "object" || Array.isArray(d)) throw new Error("Dữ liệu luận Đại Vận không hợp lệ.");
     luan.value = { ...luan.value, [ci]: d.luan || "(kho sách chưa đủ nguồn để luận — không suy đoán)" };
   } catch (e) {
     if (ma === phien) luan.value = { ...luan.value, [ci]: "Lỗi: " + (e?.message || e) };

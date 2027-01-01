@@ -109,8 +109,9 @@ async function loadArc() {
     });
     if (maH !== phienHoSo || maA !== phienArc) return;
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-    const d = await resp.json();
+    const d = await resp.json().catch(() => null);
     if (maH !== phienHoSo || maA !== phienArc) return;
+    if (!d || typeof d !== "object" || Array.isArray(d)) throw new Error("Dữ liệu đường vận không hợp lệ.");
     if (d.status !== "ok") throw new Error(d.reason || d.status || "lỗi");
     arc.value = d;
   } catch (e) {
@@ -173,8 +174,9 @@ async function loadBlock() {
     });
     if (maH !== phienHoSo || maB !== phienBlock) return;
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-    const d = await resp.json();
+    const d = await resp.json().catch(() => null);
     if (maH !== phienHoSo || maB !== phienBlock) return;
+    if (!d || typeof d !== "object" || Array.isArray(d)) throw new Error("Dữ liệu vận hạn không hợp lệ.");
     if (d.status !== "ok") throw new Error(d.reason || d.status || "lỗi");
     block.value = d.block;
   } catch (e) {
@@ -198,8 +200,9 @@ async function genLuan() {
     });
     if (maH !== phienHoSo || maL !== phienLuan) return;
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-    const d = await resp.json();
+    const d = await resp.json().catch(() => null);
     if (maH !== phienHoSo || maL !== phienLuan) return;
+    if (!d || typeof d !== "object" || Array.isArray(d)) throw new Error("Dữ liệu luận vận hạn không hợp lệ.");
     if (d.status !== "ok") throw new Error(d.reason || "lỗi");
     luan.value = d.luan || "(kho sách chưa đủ nguồn để luận tầng này — không suy đoán bừa)";
   } catch (e) {
@@ -223,9 +226,9 @@ async function loadMonthsOverview() {
     });
     if (maH !== phienHoSo || maM !== phienMonths) return;
     if (!resp.ok) return;
-    const d = await resp.json();
+    const d = await resp.json().catch(() => null);
     if (maH !== phienHoSo || maM !== phienMonths) return;
-    if (d.status === "ok") { monthsOverview.value = d.months || []; leapNote.value = d.thang_nhuan_note || ""; }
+    if (d && typeof d === "object" && !Array.isArray(d) && d.status === "ok") { monthsOverview.value = Array.isArray(d.months) ? d.months : []; leapNote.value = d.thang_nhuan_note || ""; }
   } catch (e) { /* im lặng — strip là phụ trợ */ }
 }
 

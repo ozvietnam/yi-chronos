@@ -55,8 +55,8 @@ export async function fetchAvailablePersons() {
       availablePersons.value = [];
       return;
     }
-    const d = await r.json();
-    availablePersons.value = d.persons || [];
+    const d = await r.json().catch(() => null);
+    availablePersons.value = d && typeof d === "object" && !Array.isArray(d) && Array.isArray(d.persons) ? d.persons : [];
   } catch (e) {
     availablePersons.value = [];
   } finally {
