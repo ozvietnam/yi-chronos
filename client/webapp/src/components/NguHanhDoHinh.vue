@@ -39,9 +39,15 @@ function xy(pos, cx, cy, r) {
 }
 
 const HANH_COLOR = {
-  "mộc": "#5ab07a", "hỏa": "#d6593a", "thổ": "#c0a878",
-  "kim": "#dcdce6", "thủy": "#6ea0dc",
+  "mộc": "var(--read-green)",
+  "hỏa": "var(--read-vermilion-text)",
+  "thổ": "var(--astro-earth)",
+  "kim": "var(--hanh-kim)",
+  "thủy": "var(--astro-water)",
 };
+function hanhFill(hanh, pct = 12) {
+  return `color-mix(in srgb, ${HANH_COLOR[hanh] || "var(--read-text-dim)"} ${pct}%, var(--read-surface))`;
+}
 
 async function load() {
   loading.value = true;
@@ -193,7 +199,7 @@ function clockXY(i, r) {
             <circle cx="120" cy="70" r="16" fill="#e9e4d6" /><!-- điểm trắng trong đen -->
             <circle cx="120" cy="170" r="16" fill="#1c2230" /><!-- điểm đen trong trắng -->
           </g>
-          <circle cx="120" cy="120" r="100" fill="none" stroke="#e8c95a" stroke-width="2" />
+          <circle cx="120" cy="120" r="100" fill="none" stroke="var(--read-han)" stroke-width="2" />
           <text x="120" y="16" text-anchor="middle" class="dh-axis">Dương ▲</text>
           <text x="120" y="236" text-anchor="middle" class="dh-axis">▼ Âm</text>
         </svg>
@@ -209,7 +215,7 @@ function clockXY(i, r) {
       <!-- TIÊN THIÊN -->
       <div v-show="tab === 'tien_thien'" class="dh-pane">
         <svg viewBox="0 0 240 240" class="dh-svg" role="img" aria-label="Tiên thiên bát quái">
-          <circle cx="120" cy="120" r="104" fill="none" stroke="rgba(232,201,90,0.3)" stroke-width="1" />
+          <circle cx="120" cy="120" r="104" fill="none" stroke="var(--read-border-strong)" stroke-width="1" />
           <g v-for="c in tienThien" :key="c.que.ten">
             <g :transform="`translate(${xy(c.pos,120,120,86)[0]},${xy(c.pos,120,120,86)[1]})`"
                class="dh-que" @mouseenter="hovered = c" @mouseleave="hovered = null">
@@ -240,7 +246,7 @@ function clockXY(i, r) {
       <!-- HẬU THIÊN -->
       <div v-show="tab === 'hau_thien'" class="dh-pane">
         <svg viewBox="0 0 240 240" class="dh-svg" role="img" aria-label="Hậu thiên bát quái">
-          <circle cx="120" cy="120" r="104" fill="none" stroke="rgba(232,201,90,0.3)" stroke-width="1" />
+          <circle cx="120" cy="120" r="104" fill="none" stroke="var(--read-border-strong)" stroke-width="1" />
           <g v-for="c in hauThien" :key="c.que.ten">
             <g :transform="`translate(${xy(c.pos,120,120,86)[0]},${xy(c.pos,120,120,86)[1]})`"
                class="dh-que" @mouseenter="hovered = c" @mouseleave="hovered = null">
@@ -274,13 +280,13 @@ function clockXY(i, r) {
           <g v-for="d in haDo" :key="d.phuong">
             <g :transform="`translate(${hadoXY(d.vi_tri)[0]},${hadoXY(d.vi_tri)[1]})`"
                class="dh-hado" @mouseenter="hovered = d" @mouseleave="hovered = null">
-              <circle r="26" :fill="HANH_COLOR[d.hanh] + '22'" :stroke="HANH_COLOR[d.hanh]" stroke-width="1.5" />
+              <circle r="26" :fill="hanhFill(d.hanh, 12)" :stroke="HANH_COLOR[d.hanh]" stroke-width="1.5" />
               <text y="-3" text-anchor="middle" class="dh-hado-num">{{ d.sinh }}<tspan class="dh-hado-sep"> · </tspan>{{ d.thanh }}</text>
               <text y="12" text-anchor="middle" class="dh-hado-hanh">{{ d.hanh }}</text>
             </g>
           </g>
-          <line x1="120" y1="78" x2="120" y2="162" stroke="rgba(232,201,90,0.25)" stroke-dasharray="3 3" />
-          <line x1="78" y1="120" x2="162" y2="120" stroke="rgba(232,201,90,0.25)" stroke-dasharray="3 3" />
+          <line x1="120" y1="78" x2="120" y2="162" stroke="var(--read-border-strong)" stroke-dasharray="3 3" />
+          <line x1="78" y1="120" x2="162" y2="120" stroke="var(--read-border-strong)" stroke-dasharray="3 3" />
         </svg>
         <div class="dh-info">
           <p><b>{{ data.ha_do.ten }}</b></p>
@@ -296,16 +302,16 @@ function clockXY(i, r) {
       <!-- LẠC THƯ — ma phương cửu cung -->
       <div v-show="tab === 'lac_thu'" class="dh-pane">
         <svg viewBox="0 0 240 240" class="dh-svg" role="img" aria-label="Lạc Thư ma phương">
-          <rect x="36" y="36" width="168" height="168" rx="6" fill="none" stroke="rgba(232,201,90,0.3)" />
-          <line x1="92" y1="36" x2="92" y2="204" stroke="rgba(232,201,90,0.18)" />
-          <line x1="148" y1="36" x2="148" y2="204" stroke="rgba(232,201,90,0.18)" />
-          <line x1="36" y1="92" x2="204" y2="92" stroke="rgba(232,201,90,0.18)" />
-          <line x1="36" y1="148" x2="204" y2="148" stroke="rgba(232,201,90,0.18)" />
+          <rect x="36" y="36" width="168" height="168" rx="6" fill="none" stroke="var(--read-border-strong)" />
+          <line x1="92" y1="36" x2="92" y2="204" stroke="var(--read-border)" />
+          <line x1="148" y1="36" x2="148" y2="204" stroke="var(--read-border)" />
+          <line x1="36" y1="92" x2="204" y2="92" stroke="var(--read-border)" />
+          <line x1="36" y1="148" x2="204" y2="148" stroke="var(--read-border)" />
           <g v-for="o in lacThu" :key="o.so"
              :transform="`translate(${lacXY(o.row,o.col)[0]},${lacXY(o.row,o.col)[1]})`"
              class="dh-lac" @mouseenter="hovered = o" @mouseleave="hovered = null">
-            <circle r="20" :fill="o.loai === 'duong' ? 'rgba(232,201,90,0.14)' : 'rgba(110,160,220,0.14)'"
-              :stroke="o.loai === 'duong' ? '#e8c95a' : '#6ea0dc'" stroke-width="1.5" />
+            <circle r="20" :fill="o.loai === 'duong' ? 'color-mix(in srgb, var(--read-han) 12%, var(--read-surface))' : 'color-mix(in srgb, var(--astro-water) 12%, var(--read-surface))'"
+              :stroke="o.loai === 'duong' ? 'var(--read-han)' : 'var(--astro-water)'" stroke-width="1.5" />
             <text y="-1" text-anchor="middle" class="dh-lac-num">{{ o.so }}</text>
             <text y="12" text-anchor="middle" class="dh-lac-sub">{{ o.loai === 'duong' ? 'lẻ·nhiệt' : 'chẵn·ẩm' }}</text>
           </g>
@@ -325,8 +331,8 @@ function clockXY(i, r) {
       <div v-show="tab === 'nhiet_am'" class="dh-pane">
         <svg viewBox="0 0 240 240" class="dh-svg" role="img" aria-label="Ngũ hành tọa độ nhiệt ẩm">
           <!-- trục -->
-          <line x1="40" y1="200" x2="200" y2="200" stroke="rgba(232,201,90,0.35)" />
-          <line x1="40" y1="200" x2="40" y2="40" stroke="rgba(232,201,90,0.35)" />
+          <line x1="40" y1="200" x2="200" y2="200" stroke="var(--read-border-strong)" />
+          <line x1="40" y1="200" x2="40" y2="40" stroke="var(--read-border-strong)" />
           <text x="204" y="204" class="dh-axis">nhiệt →</text>
           <text x="36" y="34" text-anchor="end" class="dh-axis">ẩm ↑</text>
           <text x="40" y="214" text-anchor="middle" class="dh-axis">0</text>
@@ -336,7 +342,7 @@ function clockXY(i, r) {
           <g v-for="d in nhietAm" :key="d.hanh"
              :transform="`translate(${naXY(d.nhiet,d.am)[0]},${naXY(d.nhiet,d.am)[1]})`"
              class="dh-na" @mouseenter="hovered = d" @mouseleave="hovered = null">
-            <circle r="18" :fill="HANH_COLOR[d.hanh] + '22'" :stroke="HANH_COLOR[d.hanh]" stroke-width="2" />
+            <circle r="18" :fill="hanhFill(d.hanh, 12)" :stroke="HANH_COLOR[d.hanh]" stroke-width="2" />
             <text y="-2" text-anchor="middle" class="dh-na-hanh" :fill="HANH_COLOR[d.hanh]">{{ d.hanh }}</text>
             <text y="10" text-anchor="middle" class="dh-na-khi">{{ d.khi }}</text>
           </g>
@@ -356,10 +362,10 @@ function clockXY(i, r) {
         <svg viewBox="0 0 240 240" class="dh-svg" role="img" aria-label="Ngũ giác sinh khắc chế hóa">
           <defs>
             <marker id="ar-sinh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M0,0 L10,5 L0,10 z" fill="#5ab07a" />
+              <path d="M0,0 L10,5 L0,10 z" fill="var(--read-green)" />
             </marker>
             <marker id="ar-khac" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M0,0 L10,5 L0,10 z" fill="#d6593a" />
+              <path d="M0,0 L10,5 L0,10 z" fill="var(--read-vermilion-text)" />
             </marker>
           </defs>
           <template v-if="skchData">
@@ -367,17 +373,17 @@ function clockXY(i, r) {
             <line v-for="(p, i) in skchData.sinh" :key="'s' + i"
               :x1="edge(p[0], p[1], 22).x1" :y1="edge(p[0], p[1], 22).y1"
               :x2="edge(p[0], p[1], 22).x2" :y2="edge(p[0], p[1], 22).y2"
-              stroke="#5ab07a" stroke-width="2" marker-end="url(#ar-sinh)" opacity="0.85" />
+              stroke="var(--read-green)" stroke-width="2" marker-end="url(#ar-sinh)" opacity="0.9" />
             <!-- sao 5 cánh trong = tương khắc -->
             <line v-for="(p, i) in skchData.khac" :key="'k' + i"
               :x1="edge(p[0], p[1], 22).x1" :y1="edge(p[0], p[1], 22).y1"
               :x2="edge(p[0], p[1], 22).x2" :y2="edge(p[0], p[1], 22).y2"
-              stroke="#d6593a" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ar-khac)" opacity="0.7" />
+              stroke="var(--read-vermilion-text)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ar-khac)" opacity="0.85" />
             <!-- 5 đỉnh hành -->
             <g v-for="h in nguGiac" :key="h"
                :transform="`translate(${pentXY(h)[0]},${pentXY(h)[1]})`"
                class="dh-na" @mouseenter="skchHover = h" @mouseleave="skchHover = null">
-              <circle r="20" :fill="HANH_COLOR[h] + '26'" :stroke="HANH_COLOR[h]"
+              <circle r="20" :fill="hanhFill(h, 12)" :stroke="HANH_COLOR[h]"
                 :stroke-width="skchHover === h ? 3 : 2" />
               <text y="4" text-anchor="middle" class="dh-na-hanh" :fill="HANH_COLOR[h]">{{ h }}</text>
             </g>
@@ -421,16 +427,16 @@ function clockXY(i, r) {
       <!-- ĐỒNG HỒ SINH HỌC 12 CANH GIỜ (Thập nhị kinh nạp địa chi) -->
       <div v-show="tab === 'dong_ho'" class="dh-pane">
         <svg viewBox="0 0 240 240" class="dh-svg" role="img" aria-label="Đồng hồ sinh học 12 canh giờ">
-          <circle cx="120" cy="120" r="104" fill="none" stroke="rgba(232,201,90,0.25)" stroke-width="1" />
-          <circle cx="120" cy="120" r="62" fill="none" stroke="rgba(232,201,90,0.12)" stroke-width="1" />
+          <circle cx="120" cy="120" r="104" fill="none" stroke="var(--read-border-strong)" stroke-width="1" />
+          <circle cx="120" cy="120" r="62" fill="none" stroke="var(--read-border)" stroke-width="1" />
           <g v-for="(k, i) in dongHo" :key="k.chi">
             <!-- nan hoa nối tâm -->
             <line :x1="clockXY(i, 62)[0]" :y1="clockXY(i, 62)[1]"
               :x2="clockXY(i, 88)[0]" :y2="clockXY(i, 88)[1]"
-              :stroke="HANH_COLOR[k.hanh]" stroke-width="1" opacity="0.3" />
+              :stroke="HANH_COLOR[k.hanh]" stroke-width="1" opacity="0.45" />
             <g :transform="`translate(${clockXY(i, 88)[0]},${clockXY(i, 88)[1]})`"
                class="dh-na" @mouseenter="dhHover = k" @mouseleave="dhHover = null">
-              <circle r="17" :fill="HANH_COLOR[k.hanh] + '26'" :stroke="HANH_COLOR[k.hanh]"
+              <circle r="17" :fill="hanhFill(k.hanh, 12)" :stroke="HANH_COLOR[k.hanh]"
                 :stroke-width="dhHover && dhHover.chi === k.chi ? 3 : 1.8" />
               <text y="-2" text-anchor="middle" class="dh-dh-chi">{{ k.chi }}</text>
               <text y="9" text-anchor="middle" class="dh-dh-kinh">{{ k.kinh.split(' ')[0] }}</text>
@@ -458,7 +464,7 @@ function clockXY(i, r) {
              class="dh-na" @mouseenter="hovered = t" @mouseleave="hovered = null">
             <line :x1="thanhCell(i)[0] + 8" :y1="thanhCell(i)[1] + 35"
               :x2="thanhCell(i)[0] + 72" :y2="thanhCell(i)[1] + 35"
-              stroke="rgba(232,201,90,0.12)" stroke-dasharray="2 2" />
+              stroke="var(--read-border)" stroke-dasharray="2 2" />
             <polyline :points="thanhPoints(t.pts, thanhCell(i)[0], thanhCell(i)[1])"
               fill="none" :stroke="HANH_COLOR[t.hanh]"
               stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
@@ -470,9 +476,9 @@ function clockXY(i, r) {
           <p><b>{{ data.sau_thanh_tieng_viet.ten }}</b></p>
           <p>{{ data.sau_thanh_tieng_viet.y_nghia }}</p>
           <p class="dh-legend">
-            <span class="lg" style="color:#d6593a;background:rgba(214,89,58,.1)">trắc = dương (dọc)</span>
+            <span class="lg lg-trac">trắc = dương (dọc)</span>
             <span class="lg lg-bang">bằng = âm (ngang)</span>
-            <span class="lg" style="color:#e8c95a;background:rgba(232,201,90,.1)">màu = ngũ hành</span>
+            <span class="lg lg-mau">màu = ngũ hành</span>
           </p>
           <p v-if="hovered && hovered.tu_the" class="dh-hover">
             <b>{{ hovered.ten }}</b> ({{ hovered.dau }}) — hành <b :style="{ color: HANH_COLOR[hovered.hanh] }">{{ hovered.hanh }}</b>,
@@ -505,14 +511,14 @@ function clockXY(i, r) {
              class="dh-na" @mouseenter="thHover = t" @mouseleave="thHover = null">
             <!-- hình thể theo hành -->
             <rect v-if="t.hinh_loai === 'chu_nhat'" :x="taoHinhX(i) - 9" :y="50" width="18" height="38" rx="2"
-              :fill="HANH_COLOR[t.hanh] + '33'" :stroke="HANH_COLOR[t.hanh]" :stroke-width="thHover === t ? 3 : 2" />
+              :fill="hanhFill(t.hanh, 16)" :stroke="HANH_COLOR[t.hanh]" :stroke-width="thHover === t ? 3 : 2" />
             <circle v-else-if="t.hinh_loai === 'tron'" :cx="taoHinhX(i)" :cy="69" r="19"
-              :fill="HANH_COLOR[t.hanh] + '33'" :stroke="HANH_COLOR[t.hanh]" :stroke-width="thHover === t ? 3 : 2" />
+              :fill="hanhFill(t.hanh, 16)" :stroke="HANH_COLOR[t.hanh]" :stroke-width="thHover === t ? 3 : 2" />
             <rect v-else-if="t.hinh_loai === 'vuong'" :x="taoHinhX(i) - 17" :y="52" width="34" height="34" rx="2"
-              :fill="HANH_COLOR[t.hanh] + '33'" :stroke="HANH_COLOR[t.hanh]" :stroke-width="thHover === t ? 3 : 2" />
+              :fill="hanhFill(t.hanh, 16)" :stroke="HANH_COLOR[t.hanh]" :stroke-width="thHover === t ? 3 : 2" />
             <polygon v-else-if="t.hinh_loai === 'tam_giac'"
               :points="`${taoHinhX(i)},50 ${taoHinhX(i) - 18},87 ${taoHinhX(i) + 18},87`"
-              :fill="HANH_COLOR[t.hanh] + '33'" :stroke="HANH_COLOR[t.hanh]" :stroke-width="thHover === t ? 3 : 2" />
+              :fill="hanhFill(t.hanh, 16)" :stroke="HANH_COLOR[t.hanh]" :stroke-width="thHover === t ? 3 : 2" />
             <polyline v-else-if="t.hinh_loai === 'uon_khuc'" :points="wavePts(taoHinhX(i), 69)"
               fill="none" :stroke="HANH_COLOR[t.hanh]" :stroke-width="thHover === t ? 4 : 3"
               stroke-linecap="round" stroke-linejoin="round" />
@@ -646,6 +652,8 @@ function clockXY(i, r) {
 .dh-dh-chi { fill: var(--read-text); font-size: 10px; font-weight: 700; }
 .dh-dh-kinh { fill: var(--read-text-soft); font-size: 7px; }
 .lg-bang { color: var(--read-link) !important; background: var(--read-cite-bg); }
+.lg-trac { color: var(--read-vermilion-text) !important; background: var(--read-vermilion-soft); }
+.lg-mau { color: var(--read-han) !important; background: var(--read-cite-bg); }
 .dh-th-name { fill: var(--read-text); font-size: 9.5px; font-weight: 600; }
 .dh-th-dau { fill: var(--read-text-soft); font-size: 7.5px; }
 .dh-truc { margin: 10px 0 2px 0; font-size: 11.5px; color: var(--read-text-soft); }

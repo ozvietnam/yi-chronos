@@ -25,6 +25,8 @@ const o = computed(() =>
     return { ten, d: oVong(a, a + 30, R_NGOAI, R_TRONG, CX, CY), x: giua.x, y: giua.y, hienTai: ten === props.traiDat.gio_chi };
   }),
 );
+// Vẽ ô hiện tại sau cùng để cả 2 cạnh xuyên tâm xanh ngọc không bị ô kế tiếp (i+1) đè mất (P3 #1722).
+const oSapXep = computed(() => [...o.value].sort((a, b) => Number(a.hienTai) - Number(b.hienTai)));
 
 const MOC_GIO = [
   { gio: 12, chu: "12 giờ trưa" },
@@ -61,7 +63,7 @@ const moTa = computed(
 
 <template>
   <svg class="vong" viewBox="-10 0 420 392" role="img" :aria-label="moTa">
-    <path v-for="x in o" :key="x.ten" :d="x.d" :class="['o', { 'hien-tai': x.hienTai }]" />
+    <path v-for="x in oSapXep" :key="x.ten" :d="x.d" :class="['o', { 'hien-tai': x.hienTai }]" />
     <text v-for="x in o" :key="`t-${x.ten}`" :x="x.x" :y="x.y + 4.5" text-anchor="middle" :class="['chi', { 'hien-tai': x.hienTai }]">{{ x.ten }}</text>
 
     <text v-for="m in mocGio" :key="m.gio" :x="m.x" :y="m.y" :text-anchor="m.neo" class="moc-gio">{{ m.chu }}</text>
