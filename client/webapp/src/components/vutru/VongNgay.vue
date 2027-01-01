@@ -97,7 +97,8 @@ const moTa = computed(
   stroke-width: 1.5;
 }
 .o.hien-tai {
-  fill: var(--read-note-bg);
+  fill: color-mix(in srgb, var(--read-jade) 24%, transparent);
+  stroke: var(--read-jade);
 }
 .chi {
   fill: var(--read-text-soft);
@@ -114,7 +115,8 @@ const moTa = computed(
 }
 .dem {
   fill: none;
-  stroke: var(--read-border-strong);
+  stroke: var(--read-text-dim);
+  stroke-opacity: 0.65;
   stroke-width: 5;
 }
 .ngay {
@@ -143,7 +145,7 @@ const moTa = computed(
   stroke-dasharray: 2 4;
 }
 .dau-kim {
-  stroke: var(--read-bg);
+  stroke: var(--read-heading);
   stroke-width: 2;
 }
 .tam-lon {
