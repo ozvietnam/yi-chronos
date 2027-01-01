@@ -95,3 +95,27 @@ def test_holistic_still_returns_401_without_caller() -> None:
     app.dependency_overrides.pop(require_caller, None)
     resp = TestClient(app).post("/api/bat-tu/holistic", json=_payload())
     assert resp.status_code == 401
+
+
+def test_holistic_guards_unhashable_and_non_dict_dung_than(monkeypatch) -> None:
+    import engine.bat_tu as bat_tu_mod
+
+    orig_cast = bat_tu_mod.cast_bat_tu
+
+    for bad_dt in ({"phuong_phap": ["không-hash-được"], "dieu_hau": None}, None, "bad"):
+        def _fake(_bad=bad_dt, **kwargs):
+            chart = orig_cast(**kwargs)
+            chart["dung_than"] = _bad
+            return chart
+
+        monkeypatch.setattr(bat_tu_mod, "cast_bat_tu", _fake)
+        app.dependency_overrides[require_caller] = _override_caller
+        try:
+            resp = TestClient(app).post("/api/bat-tu/holistic", json=_payload())
+            assert resp.status_code == 200, resp.text
+            assert resp.json()["holistic"]["dung_than_method_plain"] == {
+                "primary": None,
+                "climate": None,
+            }
+        finally:
+            app.dependency_overrides.pop(require_caller, None)
