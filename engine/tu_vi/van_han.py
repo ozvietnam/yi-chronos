@@ -82,7 +82,7 @@ def _db() -> "sqlite3.Connection | None":
     if not p.exists():
         return None
     try:
-        return sqlite3.connect(f"file:{p}?mode=ro", uri=True, check_same_thread=False)
+        return sqlite3.connect(f"{p.resolve().as_uri()}?mode=ro", uri=True, check_same_thread=False)
     except Exception:
         return None
 

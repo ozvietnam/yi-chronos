@@ -26,6 +26,7 @@ let daTaiCho = "";
 let dangTaiCho = "";
 let luot = 0;
 let baTangDaTaiCho = "";
+let baTangDangTaiCho = "";
 let baTangLuot = 0;
 
 const NHAN_CUNG = {
@@ -113,8 +114,9 @@ function onToggle(ev) {
 async function taiBaTang() {
   if (!birthIso.value) return;
   const key = `${birthIso.value}|${props.targetYear}|${props.gender}`;
-  if (baTangDaTaiCho === key && baTangData.value) return;
+  if ((baTangDaTaiCho === key && baTangData.value) || baTangDangTaiCho === key) return;
   const cuaLuot = ++baTangLuot;
+  baTangDangTaiCho = key;
   baTangTai.value = true;
   baTangLoi.value = "";
   try {
@@ -135,7 +137,10 @@ async function taiBaTang() {
       baTangLoi.value = err?.status ? err.message : loiDeHieu(0);
     }
   } finally {
-    if (cuaLuot === baTangLuot) baTangTai.value = false;
+    if (cuaLuot === baTangLuot) {
+      baTangTai.value = false;
+      baTangDangTaiCho = "";
+    }
   }
 }
 
@@ -159,6 +164,7 @@ watch([birthIso, () => props.targetYear, () => props.gender], ([moiSinh, moiNam,
     baTangLuot += 1;
     baTangData.value = null;
     baTangDaTaiCho = "";
+    baTangDangTaiCho = "";
     baTangTai.value = false;
     baTangLoi.value = "";
     if (baTangMo.value && moiSinh) taiBaTang();
