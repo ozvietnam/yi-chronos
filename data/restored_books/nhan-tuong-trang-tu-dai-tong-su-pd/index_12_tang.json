@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-trang-tu-dai-tong-su-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Trang Tử · Đại Tông Sư (zh.wikisource.org revid=11117689) về ranh giới tự nhiên–con người, hơi thở sâu, cảm xúc tự nhiên như bốn mùa, không gian rộng rãi, trân trọng từng chặng đời và chấp nhận quy luật đổi thay.",
+  "monographs": [
+    {
+      "slug": "dts-01-phan-biet-thien-nhien-va-con-nguoi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Hiểu rõ điều gì do tự nhiên làm nên và điều gì thuộc phần con người rèn giũa — đó là cái biết trọn vẹn",
+      "title_zh": "大宗師 · 知天之所爲知人之所爲",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/大宗師&oldid=11117689",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "知天之所爲，知人之所爲者，至矣！",
+      "summary_vi": "Khởi đầu dịu dàng cho tự soi đời sống: màu da, cấu trúc xương hay chu kỳ lớn lên là phần tự nhiên; còn nhịp ngủ, giọng nói ấm và cách đối đãi là phần mình rèn mỗi ngày. Song hành với Lucretius (1880) dùng lý trí quan sát tự nhiên để xua nỗi sợ (#132).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Đại Tông Sư, zh.wikisource.org). Chỉ dùng để tự quán sát hơi thở sâu, biểu cảm tự nhiên theo hoàn cảnh, sự giản dị thư thả và chấp nhận quy luật đổi thay ở từng chặng đời — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Phân định rõ hai phần giúp ta thôi tự trách về ngoại hình bẩm sinh.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (~thế kỷ IV–III TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Trang Tử · Đại Tông Sư (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Phân biệt rõ điều thuộc tự nhiên và điều do người chủ động; hơi thở sâu lắng làm vững thần thái; cảm xúc trôi chảy tự nhiên qua bốn mùa; sự giản dị rộng rãi giải phóng tâm khỏi sợ hãi; mọi chặng đời đều có vẻ đẹp riêng và không có vỏ bọc tĩnh nào đứng yên mãi.",
+        "polemical_target_vi": "Lối thở gấp vì lo âu, cố giữ nét mặt cứng đơ giả tạo và tâm lý bám chặt vào vẻ ngoài không đổi qua thời gian."
+      }
+    },
+    {
+      "slug": "dts-02-hoi-tho-sau-khac-han-hoi-tho-nong",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Người sống chân thật thở sâu xuống tận gót chân, còn lúc rối lo thường chỉ thở nông nơi cổ họng",
+      "title_zh": "大宗師 · 眞人之息以踵",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/大宗師&oldid=11117689",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "眞人之息以踵，衆人之息以喉。",
+      "summary_vi": "Hình ảnh cổ điển nổi tiếng nhất về kênh Hơi thở & Thanh âm: khi căng thẳng, cơ vai co lên, hơi dừng ngắn ở họng khiến giọng mỏng và gắt; lúc thả lỏng, hơi thở êm sâu kéo cả ánh mắt lẫn giọng nói xuống nhịp vững vàng, tự nhiên.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Đại Tông Sư, zh.wikisource.org). Chỉ dùng để tự quán sát hơi thở sâu, biểu cảm tự nhiên theo hoàn cảnh, sự giản dị thư thả và chấp nhận quy luật đổi thay ở từng chặng đời — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tập thở bụng nhẹ nhàng 4–4–6 mỗi khi cảm thấy giọng mình đang gấp.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (~thế kỷ IV–III TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Trang Tử · Đại Tông Sư (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Phân biệt rõ điều thuộc tự nhiên và điều do người chủ động; hơi thở sâu lắng làm vững thần thái; cảm xúc trôi chảy tự nhiên qua bốn mùa; sự giản dị rộng rãi giải phóng tâm khỏi sợ hãi; mọi chặng đời đều có vẻ đẹp riêng và không có vỏ bọc tĩnh nào đứng yên mãi.",
+        "polemical_target_vi": "Lối thở gấp vì lo âu, cố giữ nét mặt cứng đơ giả tạo và tâm lý bám chặt vào vẻ ngoài không đổi qua thời gian."
+      }
+    },
+    {
+      "slug": "dts-03-cam-xuc-troi-chay-nhu-bon-mua",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Nghiêm nghị như thu, ấm áp như xuân — cảm xúc chân thật thông suốt tự nhiên như bốn mùa",
+      "title_zh": "大宗師 · 淒然似秋煖然似春",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/大宗師&oldid=11117689",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "淒然似秋，煖然似春，喜怒通四時",
+      "summary_vi": "Phủ định thẳng lối ép mặt cười giả tạo: biểu cảm khỏe mạnh không đứng im ở một tư thế cố định, mà luân chuyển mềm mại theo hoàn cảnh — như cây cối lớn lên khi gặp mùa thuận lợi trong thơ Lucretius (1880) (#132).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Đại Tông Sư, zh.wikisource.org). Chỉ dùng để tự quán sát hơi thở sâu, biểu cảm tự nhiên theo hoàn cảnh, sự giản dị thư thả và chấp nhận quy luật đổi thay ở từng chặng đời — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Cảm xúc đa dạng theo mùa và hoàn cảnh là dấu hiệu bình thường của tâm trí sống động.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (~thế kỷ IV–III TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Trang Tử · Đại Tông Sư (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Phân biệt rõ điều thuộc tự nhiên và điều do người chủ động; hơi thở sâu lắng làm vững thần thái; cảm xúc trôi chảy tự nhiên qua bốn mùa; sự giản dị rộng rãi giải phóng tâm khỏi sợ hãi; mọi chặng đời đều có vẻ đẹp riêng và không có vỏ bọc tĩnh nào đứng yên mãi.",
+        "polemical_target_vi": "Lối thở gấp vì lo âu, cố giữ nét mặt cứng đơ giả tạo và tâm lý bám chặt vào vẻ ngoài không đổi qua thời gian."
+      }
+    },
+    {
+      "slug": "dts-04-giua-dong-nuoc-rong-cho-nhau-de-tho",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Suối cạn thì cá phải lấy bọt thấm nhau; sao bằng để nhau thong dong giữa sông hồ rộng lớn",
+      "title_zh": "大宗師 · 不如相忘於江湖",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/大宗師&oldid=11117689",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "不如相忘於江湖",
+      "summary_vi": "Câu văn tuyệt đẹp về không gian bình an trong quan hệ: khi hai người bớt soi mói và bớt áp đặt khuôn mẫu cho nhau, cả hai đều nhẹ nhõm — giống niềm vui giản dị nằm trên cỏ mềm bên dòng nước của Lucretius (1880) (#132).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Đại Tông Sư, zh.wikisource.org). Chỉ dùng để tự quán sát hơi thở sâu, biểu cảm tự nhiên theo hoàn cảnh, sự giản dị thư thả và chấp nhận quy luật đổi thay ở từng chặng đời — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tình thân bền vững luôn chừa chỗ cho sự nghỉ ngơi và nét riêng của nhau.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (~thế kỷ IV–III TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Trang Tử · Đại Tông Sư (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Phân biệt rõ điều thuộc tự nhiên và điều do người chủ động; hơi thở sâu lắng làm vững thần thái; cảm xúc trôi chảy tự nhiên qua bốn mùa; sự giản dị rộng rãi giải phóng tâm khỏi sợ hãi; mọi chặng đời đều có vẻ đẹp riêng và không có vỏ bọc tĩnh nào đứng yên mãi.",
+        "polemical_target_vi": "Lối thở gấp vì lo âu, cố giữ nét mặt cứng đơ giả tạo và tâm lý bám chặt vào vẻ ngoài không đổi qua thời gian."
+      }
+    },
+    {
+      "slug": "dts-05-moi-chang-doi-deu-co-ve-dep-rieng",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Đất trời chở ta bằng thân hình, cho ta làm việc khi trẻ, thư thả lúc già và nghỉ ngơi khi hết chặng",
+      "title_zh": "大宗師 · 大塊載我以形",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/大宗師&oldid=11117689",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "夫大塊，載我以形，勞我以生，佚我以老，息我以死",
+      "summary_vi": "Gỡ bỏ nỗi sợ lão hóa trên gương mặt: mỗi nếp nhăn, sợi bạc không phải 'suy giảm vận mệnh' mà là dấu vết của một chặng đường đã sống trọn vẹn — tuổi trẻ có sức khỏe, tuổi lớn có sự điềm tĩnh và chiều sâu.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Đại Tông Sư, zh.wikisource.org). Chỉ dùng để tự quán sát hơi thở sâu, biểu cảm tự nhiên theo hoàn cảnh, sự giản dị thư thả và chấp nhận quy luật đổi thay ở từng chặng đời — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Mọi độ tuổi đều đáng được tôn trọng thay vì so sánh với một hình mẫu trẻ hóa.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (~thế kỷ IV–III TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Trang Tử · Đại Tông Sư (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Phân biệt rõ điều thuộc tự nhiên và điều do người chủ động; hơi thở sâu lắng làm vững thần thái; cảm xúc trôi chảy tự nhiên qua bốn mùa; sự giản dị rộng rãi giải phóng tâm khỏi sợ hãi; mọi chặng đời đều có vẻ đẹp riêng và không có vỏ bọc tĩnh nào đứng yên mãi.",
+        "polemical_target_vi": "Lối thở gấp vì lo âu, cố giữ nét mặt cứng đơ giả tạo và tâm lý bám chặt vào vẻ ngoài không đổi qua thời gian."
+      }
+    },
+    {
+      "slug": "dts-06-khong-co-lop-vo-nao-dung-yen-mai",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Giấu thuyền trong khe núi ngỡ là vững chắc, nhưng nửa đêm sức lớn tự nhiên vẫn dời đi lúc nào không hay",
+      "title_zh": "大宗師 · 藏舟於壑",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/大宗師&oldid=11117689",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "夫藏舟於壑，藏山於澤，謂之固矣，然而夜半有力者負之而走",
+      "summary_vi": "Khép cặp #66 bằng chân lý giản dị gặp thẳng câu thơ vạn vật đều đổi thay của Lucretius (1880) (#132): sắc diện, bàn tay và tính cách đều chuyển động theo thời gian — đừng cố đóng băng một tấm ảnh hôm nay làm bản án cho cả tương lai.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Đại Tông Sư, zh.wikisource.org). Chỉ dùng để tự quán sát hơi thở sâu, biểu cảm tự nhiên theo hoàn cảnh, sự giản dị thư thả và chấp nhận quy luật đổi thay ở từng chặng đời — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu kinh điển phục vụ nghiên cứu văn hóa và tự phản tư; không thay chẩn đoán y khoa.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (~thế kỷ IV–III TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Trang Tử · Đại Tông Sư (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Phân biệt rõ điều thuộc tự nhiên và điều do người chủ động; hơi thở sâu lắng làm vững thần thái; cảm xúc trôi chảy tự nhiên qua bốn mùa; sự giản dị rộng rãi giải phóng tâm khỏi sợ hãi; mọi chặng đời đều có vẻ đẹp riêng và không có vỏ bọc tĩnh nào đứng yên mãi.",
+        "polemical_target_vi": "Lối thở gấp vì lo âu, cố giữ nét mặt cứng đơ giả tạo và tâm lý bám chặt vào vẻ ngoài không đổi qua thời gian."
+      }
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-// Danh mục tường minh 130 ấn phẩm PDF cổ điển công cộng (65 Á Đông · 65 Phương Tây · trọn 20/20 Luận Ngữ).
+// Danh mục tường minh 132 ấn phẩm PDF cổ điển công cộng (66 Á Đông · 66 Phương Tây · trọn 20/20 Luận Ngữ).
 export const PDF_CATALOG = [
   {
     "id": "nhan-tuong-linh-khu-ngu-sac-pd",
@@ -779,5 +779,17 @@ export const PDF_CATALOG = [
     "tradition": "tay",
     "title": "Plato · Tự Vấn & Sống Tử Tế (1900)",
     "sub": "8 tr A5 · Khiêm tốn trước điều chưa biết, tự soi & sống ngay thẳng"
+  },
+  {
+    "id": "nhan-tuong-trang-tu-dai-tong-su-pd",
+    "tradition": "dong",
+    "title": "Trang Tử · Đại Tông Sư",
+    "sub": "8 tr A5 · Hơi thở sâu, cảm xúc theo mùa & bình thản đổi thay"
+  },
+  {
+    "id": "nhan-tuong-lucretius-1880-pd",
+    "tradition": "tay",
+    "title": "Lucretius · Tự Nhiên (1880)",
+    "sub": "8 tr A5 · Tâm tĩnh lặng, lý trí xua sợ hãi & niềm vui giản dị"
   }
 ];
