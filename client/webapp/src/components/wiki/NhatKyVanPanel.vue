@@ -35,9 +35,9 @@ const selectedEntry = ref(null);
 // Sentiment options
 const SENTIMENT_OPTIONS = [
   { value: "chua_ro", label: "Chưa rõ", color: "var(--read-text-dim)" },
-  { value: "thuan",   label: "Thuận",  color: "#10b981" },
+  { value: "thuan",   label: "Thuận",  color: "var(--read-green)" },
   { value: "binh",    label: "Bình",   color: "var(--read-han)" },
-  { value: "nghich",  label: "Nghịch", color: "#f87171" },
+  { value: "nghich",  label: "Nghịch", color: "var(--read-vermilion-text)" },
 ];
 const IMPORTANCE_OPTIONS = [
   { value: 1, label: "1 — nhỏ" },
