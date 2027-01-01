@@ -722,6 +722,17 @@ const BRIDGES = [
     westView: "Thành thật nhận phần chưa biết để bớt sợ hãi vô ích; đặt trí tuệ và tâm hồn lên trước vẻ ngoài phù phiếm.",
     action: "Tối nay dành 2 phút ghi lại 1 điều bạn làm chủ được trong ngày và 1 thói quen nhỏ muốn chỉnh nhẹ ngày mai.",
   },
+  {
+    id: "dai-tong-su-lucretius",
+    short: "Hơi thở & Đổi thay",
+    eastSource: "Trang Tử · Đại Tông Sư",
+    eastQuote: "“Người sống chân thật thở sâu xuống gót chân, lúc rối lo chỉ thở nông nơi họng; cảm xúc trôi tự nhiên như bốn mùa.”",
+    eastView: "Không cố đóng băng một tấm ảnh hôm nay làm bản án; mỗi chặng đời đều mang nét chín chắn và vẻ đẹp riêng.",
+    westSource: "Lucretius (1880)",
+    westQuote: "“Xua bóng tối nỗi sợ bằng lý trí và ngắm nhìn tự nhiên; vạn vật luôn chuyển hóa tiếp nối sự sống.”",
+    westView: "Hiểu mọi kết quả đều có nguyên nhân thật; trân trọng khoảng nghỉ giản dị bên cỏ mềm, dòng nước và ánh sáng sớm.",
+    action: "Hôm nay ra ngoài đón sáng tự nhiên 10 phút và thở chậm sâu xuống bụng 5 nhịp khi thấy vai hơi căng.",
+  },
 ];
 
 const selectedId = ref("fold");

@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-lucretius-1880-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ On the Nature of Things (Watson & Good dịch, London: George Bell and Sons, 1880) về tâm tĩnh lặng, lý trí, nhân–quả tự nhiên, mùa tiết thuận lợi, niềm vui giản dị và sự chuyển hóa liên tục.",
+  "monographs": [
+    {
+      "slug": "lc-01-giu-tam-tinh-giua-thoi-bien-dong",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Giữ một tâm trí tĩnh lặng ngay cả khi thời cuộc xung quanh đang nhiều xáo động",
+      "title_zh": "De Rerum Natura · Book I (Watson · 1880)",
+      "primary_source_url": "https://archive.org/details/onnatureofthings00lucruoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "with tranquil mind, in this untranquil time",
+      "summary_vi": "Tư thế mở đầu nối thẳng sang hơi thở sâu trong Trang Tử · Đại Tông Sư (#131): sự bình ổn trên nét mặt không đợi thế giới ngoài kia yên ắng hết mới có — nó bắt đầu từ việc giữ nhịp thở chậm và tâm trí tĩnh tại ngay giữa ngày bận rộn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học thiên nhiên phạm vi công cộng (Lucretius, bản dịch J. S. Watson & J. M. Good, London: George Bell and Sons, 1880, Internet Archive). Chỉ dùng để đối chiếu tinh thần giữ tâm tĩnh lặng, xua sợ hãi vô căn cứ bằng lý trí, trân trọng niềm vui giản dị và bình thản trước quy luật đổi thay của tự nhiên — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Dành vài phút im lặng mỗi ngày giúp hạ nhịp tim và dịu ánh nhìn.",
+      "author_context": {
+        "era_vi": "La Mã cổ (~TK I TCN); bản dịch tiếng Anh của J. S. Watson & J. M. Good in tại London: George Bell and Sons, 1880 (Internet Archive)",
+        "authors_vi": "Lucretius (On the Nature of Things · ấn bản 1880)",
+        "foundational_axioms_vi": "Giữ tâm tĩnh lặng ngay giữa thời điểm biến động; lý trí và hiểu quy luật tự nhiên xua tan nỗi sợ mơ hồ; mọi sự đều có nguồn gốc tự nhiên thay vì phép màu bí ẩn; mùa tiết thuận lợi nuôi sự sinh trưởng; niềm vui giản dị không đòi xa hoa; vạn vật luôn chuyển hóa.",
+        "polemical_target_vi": "Nỗi sợ hãi trước điềm báo siêu nhiên, thói tin vào nguyên nhân vô căn cứ và sự bám chấp vào xa hoa hay trạng thái đứng yên bất biến."
+      }
+    },
+    {
+      "slug": "lc-02-xua-bong-toi-noi-so-bang-ly-tri",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Xua tan nỗi sợ trong tâm không chỉ nhờ ánh nắng ban ngày, mà bằng lý trí và ngắm nhìn tự nhiên",
+      "title_zh": "De Rerum Natura · Book I (Watson · 1880)",
+      "primary_source_url": "https://archive.org/details/onnatureofthings00lucruoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "reason and the contemplation of nature",
+      "summary_vi": "Song hành trực tiếp với hiểu điều thuộc tự nhiên của Trang Tử (#131): nhiều khi ta hoảng hốt vì một lời phán tướng số hay một dấu nhỏ trên da chỉ vì chưa hiểu cơ chế tự nhiên. Tìm hiểu đúng kiến thức làm nỗi sợ tan nhẹ như sương.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học thiên nhiên phạm vi công cộng (Lucretius, bản dịch J. S. Watson & J. M. Good, London: George Bell and Sons, 1880, Internet Archive). Chỉ dùng để đối chiếu tinh thần giữ tâm tĩnh lặng, xua sợ hãi vô căn cứ bằng lý trí, trân trọng niềm vui giản dị và bình thản trước quy luật đổi thay của tự nhiên — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Mọi thắc mắc về sức khỏe luôn cần hỏi bác sĩ thay vì tự suy diễn.",
+      "author_context": {
+        "era_vi": "La Mã cổ (~TK I TCN); bản dịch tiếng Anh của J. S. Watson & J. M. Good in tại London: George Bell and Sons, 1880 (Internet Archive)",
+        "authors_vi": "Lucretius (On the Nature of Things · ấn bản 1880)",
+        "foundational_axioms_vi": "Giữ tâm tĩnh lặng ngay giữa thời điểm biến động; lý trí và hiểu quy luật tự nhiên xua tan nỗi sợ mơ hồ; mọi sự đều có nguồn gốc tự nhiên thay vì phép màu bí ẩn; mùa tiết thuận lợi nuôi sự sinh trưởng; niềm vui giản dị không đòi xa hoa; vạn vật luôn chuyển hóa.",
+        "polemical_target_vi": "Nỗi sợ hãi trước điềm báo siêu nhiên, thói tin vào nguyên nhân vô căn cứ và sự bám chấp vào xa hoa hay trạng thái đứng yên bất biến."
+      }
+    },
+    {
+      "slug": "lc-03-khong-dieu-gi-tu-dung-sinh-ra-tu-khong",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Không một sự vật nào tự dưng sinh ra từ hư không — mọi kết quả đều có nguồn gốc tự nhiên",
+      "title_zh": "De Rerum Natura · Book I (Watson · 1880)",
+      "primary_source_url": "https://archive.org/details/onnatureofthings00lucruoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "NOTHING CAN BE PRODUCED FROM NOTHING",
+      "summary_vi": "Nguyên lý khoa học nền tảng của cả văn minh phương Tây: nếp nhăn đến từ tuổi tác và co cơ, giọng khàn đến từ thiếu ngủ hay nói quá sức, ánh mắt mệt đến từ thức khuya. Không có 'điềm xui tự dưng rơi xuống' — hiểu gốc mới chăm đúng chỗ.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học thiên nhiên phạm vi công cộng (Lucretius, bản dịch J. S. Watson & J. M. Good, London: George Bell and Sons, 1880, Internet Archive). Chỉ dùng để đối chiếu tinh thần giữ tâm tĩnh lặng, xua sợ hãi vô căn cứ bằng lý trí, trân trọng niềm vui giản dị và bình thản trước quy luật đổi thay của tự nhiên — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Quan sát nguyên nhân lặp lại trong tuần hiệu quả hơn soi một khung ảnh lẻ.",
+      "author_context": {
+        "era_vi": "La Mã cổ (~TK I TCN); bản dịch tiếng Anh của J. S. Watson & J. M. Good in tại London: George Bell and Sons, 1880 (Internet Archive)",
+        "authors_vi": "Lucretius (On the Nature of Things · ấn bản 1880)",
+        "foundational_axioms_vi": "Giữ tâm tĩnh lặng ngay giữa thời điểm biến động; lý trí và hiểu quy luật tự nhiên xua tan nỗi sợ mơ hồ; mọi sự đều có nguồn gốc tự nhiên thay vì phép màu bí ẩn; mùa tiết thuận lợi nuôi sự sinh trưởng; niềm vui giản dị không đòi xa hoa; vạn vật luôn chuyển hóa.",
+        "polemical_target_vi": "Nỗi sợ hãi trước điềm báo siêu nhiên, thói tin vào nguyên nhân vô căn cứ và sự bám chấp vào xa hoa hay trạng thái đứng yên bất biến."
+      }
+    },
+    {
+      "slug": "lc-04-moi-su-lon-len-khi-mua-tiet-thuan-loi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Mọi điều đang lớn lên đều xuất hiện khi mùa tiết thuận lợi và đất đai vững vàng che chở",
+      "title_zh": "De Rerum Natura · Book I (Watson · 1880)",
+      "primary_source_url": "https://archive.org/details/onnatureofthings00lucruoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "whatever is produced appears while the seasons are favourable",
+      "summary_vi": "Gặp thẳng hình ảnh cảm xúc thông suốt như bốn mùa của Trang Tử (#131): có mùa ta năng nổ, có mùa cần chậm lại dưỡng sức — ép mình rực rỡ suốt bốn mùa chỉ làm kiệt thần thái. Tôn trọng nhịp nghỉ là cách nuôi lớn năng lượng bền nhất.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học thiên nhiên phạm vi công cộng (Lucretius, bản dịch J. S. Watson & J. M. Good, London: George Bell and Sons, 1880, Internet Archive). Chỉ dùng để đối chiếu tinh thần giữ tâm tĩnh lặng, xua sợ hãi vô căn cứ bằng lý trí, trân trọng niềm vui giản dị và bình thản trước quy luật đổi thay của tự nhiên — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Mỗi người có nhịp hồi phục riêng, không so sánh tốc độ với người khác.",
+      "author_context": {
+        "era_vi": "La Mã cổ (~TK I TCN); bản dịch tiếng Anh của J. S. Watson & J. M. Good in tại London: George Bell and Sons, 1880 (Internet Archive)",
+        "authors_vi": "Lucretius (On the Nature of Things · ấn bản 1880)",
+        "foundational_axioms_vi": "Giữ tâm tĩnh lặng ngay giữa thời điểm biến động; lý trí và hiểu quy luật tự nhiên xua tan nỗi sợ mơ hồ; mọi sự đều có nguồn gốc tự nhiên thay vì phép màu bí ẩn; mùa tiết thuận lợi nuôi sự sinh trưởng; niềm vui giản dị không đòi xa hoa; vạn vật luôn chuyển hóa.",
+        "polemical_target_vi": "Nỗi sợ hãi trước điềm báo siêu nhiên, thói tin vào nguyên nhân vô căn cứ và sự bám chấp vào xa hoa hay trạng thái đứng yên bất biến."
+      }
+    },
+    {
+      "slug": "lc-05-niem-vui-gian-di-ben-dong-nuoc-co-mem",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Chẳng cần cung điện rực rỡ: nằm nghỉ trên cỏ mềm bên dòng nước dưới bóng cây cao đã đủ êm lòng",
+      "title_zh": "De Rerum Natura · Book II (Watson · 1880)",
+      "primary_source_url": "https://archive.org/details/onnatureofthings00lucruoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "stretched themselves upon the soft grass, near a stream of water, under the boughs of a high tree",
+      "summary_vi": "Đáp ứng trọn vẹn tinh thần sông hồ rộng mở trong Trang Tử (#131): vẻ thư thái trên gương mặt đến từ khoảng thở giản dị bên thiên nhiên và người thương — một buổi đi bộ chiều, một ly nước ấm, vài phút hít thở chậm đều đáng giá.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học thiên nhiên phạm vi công cộng (Lucretius, bản dịch J. S. Watson & J. M. Good, London: George Bell and Sons, 1880, Internet Archive). Chỉ dùng để đối chiếu tinh thần giữ tâm tĩnh lặng, xua sợ hãi vô căn cứ bằng lý trí, trân trọng niềm vui giản dị và bình thản trước quy luật đổi thay của tự nhiên — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Cân bằng công việc với những khoảng nghỉ không màn hình mỗi ngày.",
+      "author_context": {
+        "era_vi": "La Mã cổ (~TK I TCN); bản dịch tiếng Anh của J. S. Watson & J. M. Good in tại London: George Bell and Sons, 1880 (Internet Archive)",
+        "authors_vi": "Lucretius (On the Nature of Things · ấn bản 1880)",
+        "foundational_axioms_vi": "Giữ tâm tĩnh lặng ngay giữa thời điểm biến động; lý trí và hiểu quy luật tự nhiên xua tan nỗi sợ mơ hồ; mọi sự đều có nguồn gốc tự nhiên thay vì phép màu bí ẩn; mùa tiết thuận lợi nuôi sự sinh trưởng; niềm vui giản dị không đòi xa hoa; vạn vật luôn chuyển hóa.",
+        "polemical_target_vi": "Nỗi sợ hãi trước điềm báo siêu nhiên, thói tin vào nguyên nhân vô căn cứ và sự bám chấp vào xa hoa hay trạng thái đứng yên bất biến."
+      }
+    },
+    {
+      "slug": "lc-06-van-vat-luon-chuyen-hoa-khong-ngung",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Cả thế giới tự nhiên đều vận động chuyển hóa: mọi sự vật đổi dạng để tiếp nối sự sống",
+      "title_zh": "De Rerum Natura · Book II (Good verse · 1880)",
+      "primary_source_url": "https://archive.org/details/onnatureofthings00lucruoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Thus all things change to all things",
+      "summary_vi": "Khép trọn cặp thứ 66 cùng hình ảnh giấu thuyền trong khe núi của Trang Tử (#131): từ lá cây, dòng nước đến gương mặt và giọng nói con người đều đang chuyển hóa mỗi ngày. Đón sự đổi thay bằng lòng nhẹ nhàng giúp ta bình an qua mọi chặng đời.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học thiên nhiên phạm vi công cộng (Lucretius, bản dịch J. S. Watson & J. M. Good, London: George Bell and Sons, 1880, Internet Archive). Chỉ dùng để đối chiếu tinh thần giữ tâm tĩnh lặng, xua sợ hãi vô căn cứ bằng lý trí, trân trọng niềm vui giản dị và bình thản trước quy luật đổi thay của tự nhiên — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu triết học phục vụ nghiên cứu văn hóa và tự phản tư; không thay chẩn đoán y khoa.",
+      "author_context": {
+        "era_vi": "La Mã cổ (~TK I TCN); bản dịch tiếng Anh của J. S. Watson & J. M. Good in tại London: George Bell and Sons, 1880 (Internet Archive)",
+        "authors_vi": "Lucretius (On the Nature of Things · ấn bản 1880)",
+        "foundational_axioms_vi": "Giữ tâm tĩnh lặng ngay giữa thời điểm biến động; lý trí và hiểu quy luật tự nhiên xua tan nỗi sợ mơ hồ; mọi sự đều có nguồn gốc tự nhiên thay vì phép màu bí ẩn; mùa tiết thuận lợi nuôi sự sinh trưởng; niềm vui giản dị không đòi xa hoa; vạn vật luôn chuyển hóa.",
+        "polemical_target_vi": "Nỗi sợ hãi trước điềm báo siêu nhiên, thói tin vào nguyên nhân vô căn cứ và sự bám chấp vào xa hoa hay trạng thái đứng yên bất biến."
+      }
+    }
+  ]
+}
