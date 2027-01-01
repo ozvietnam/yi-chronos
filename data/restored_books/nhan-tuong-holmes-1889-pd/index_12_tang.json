@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-holmes-1889-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ The Autocrat of the Breakfast-Table (Boston & New York: Houghton, Mifflin & Co., 1889) về ba phiên bản của mỗi con người, tránh tranh luận sa đà, tự nhiên không gồng, lắng nghe linh hoạt và sự tử tế lịch thiệp.",
+  "monographs": [
+    {
+      "slug": "oh-01-ba-phien-ban-cua-mot-nguoi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Trong mắt mỗi người luôn có ba phiên bản khác nhau của cùng một con người",
+      "title_zh": "Section III · Three Johns & Three Thomases (1889)",
+      "primary_source_url": "https://archive.org/details/89breakfasttable00holmrich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "The real John; known only to his Maker. 2. John's ideal John; never the real one, and often very unlike him. 3. Thomas's ideal John ; never the real John, nor John's John, but often very unlike either.",
+      "summary_vi": "Đoạn văn dí dỏm bậc nhất văn học Mỹ và là cặp song sinh trực tiếp với sở bất tri trong Trang Tử · Thu Thủy (#111): khi hai người ngồi nói chuyện, thực chất có con người thật, hình ảnh tự nghĩ về mình và hình ảnh người kia đang tưởng tượng — nhận ra điều đó giúp ta bớt tự mãn khi đánh giá người qua vẻ ngoài.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu văn học thế kỷ XIX phạm vi công cộng (Oliver Wendell Holmes, Boston & New York: Houghton, Mifflin & Co., 1889, Internet Archive). Chỉ dùng để mở rộng góc nhìn khiêm tốn trong giao tiếp, tránh tranh luận sa đà, nghe bằng sự tinh tế và giữ phong thái tự nhiên không gồng — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Mọi nhận xét qua diện mạo hay lời nói chỉ là một lát cắt tạm thời giữa nhiều góc nhìn.",
+      "author_context": {
+        "era_vi": "Hoa Kỳ thế kỷ XIX — ấn bản Boston & New York: Houghton, Mifflin & Co., 1889 (bản quyền gốc 1858, 1882, 1886, 1889 · Internet Archive)",
+        "authors_vi": "Oliver Wendell Holmes (The Autocrat of the Breakfast-Table, 1889)",
+        "foundational_axioms_vi": "Mỗi cuộc trò chuyện luôn có ít nhất sáu phiên bản góc nhìn; tránh cãi vã vụn vặt khi khác nền tảng gốc; tự nhiên không diễn gồng; người biết lắng nghe làm câu chuyện sống động.",
+        "polemical_target_vi": "Ảo tưởng tự thấy mình tuyệt đối khách quan, thói diễn điệu bộ quá lố và tranh luận kéo dài vì khác gốc quan điểm."
+      }
+    },
+    {
+      "slug": "oh-02-tranh-cai-vu-n-vat-pha-hong-cuoc-noi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Điều phá hỏng các cuộc trò chuyện hay nhất là tranh cãi dai dẳng khi khác hẳn nền tảng gốc",
+      "title_zh": "Section I · Spoil More Good Talks (1889)",
+      "primary_source_url": "https://archive.org/details/89breakfasttable00holmrich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "what I have found spoil more good talks than anything else ; — long arguments on special points between people who differ on the fundamental principles upon which these points depend.",
+      "summary_vi": "Cầu nối thẳng sang tinh thần cầu Hào Lương (#111): trước khi bắt bẻ từng câu chữ, hãy lắng nghe xem hai bên có cùng nhìn về một mục tiêu thiện chí không. Tranh luận hơn thua chỉ kéo Khí sắc căng cứng và giọng nói gắt dần.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu văn học thế kỷ XIX phạm vi công cộng (Oliver Wendell Holmes, Boston & New York: Houghton, Mifflin & Co., 1889, Internet Archive). Chỉ dùng để mở rộng góc nhìn khiêm tốn trong giao tiếp, tránh tranh luận sa đà, nghe bằng sự tinh tế và giữ phong thái tự nhiên không gồng — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Biết dừng đúng lúc cuộc tranh luận vô ích là dấu hiệu của sự chừng mực trưởng thành.",
+      "author_context": {
+        "era_vi": "Hoa Kỳ thế kỷ XIX — ấn bản Boston & New York: Houghton, Mifflin & Co., 1889 (bản quyền gốc 1858, 1882, 1886, 1889 · Internet Archive)",
+        "authors_vi": "Oliver Wendell Holmes (The Autocrat of the Breakfast-Table, 1889)",
+        "foundational_axioms_vi": "Mỗi cuộc trò chuyện luôn có ít nhất sáu phiên bản góc nhìn; tránh cãi vã vụn vặt khi khác nền tảng gốc; tự nhiên không diễn gồng; người biết lắng nghe làm câu chuyện sống động.",
+        "polemical_target_vi": "Ảo tưởng tự thấy mình tuyệt đối khách quan, thói diễn điệu bộ quá lố và tranh luận kéo dài vì khác gốc quan điểm."
+      }
+    },
+    {
+      "slug": "oh-03-tu-nhien-khong-gong-dien",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Vẻ đẹp thật không cần cường điệu, gào lớn hay bước đi kiểu kịch sĩ",
+      "title_zh": "Section I · Natural Grace (1889)",
+      "primary_source_url": "https://archive.org/details/89breakfasttable00holmrich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "who do not think it necessary to mouth, and rant, and stride, like most of our stage heroes and heroines",
+      "summary_vi": "Đồng điệu trực tiếp với phản kỳ chân của Trang Tử · Thu Thủy (#111): phong thái khiến người đối diện dễ chịu nhất luôn là Thần cốt tự nhiên — giọng vừa đủ nghe, cử chỉ nhẹ nhàng, chẳng cần phô diễn quá lố.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu văn học thế kỷ XIX phạm vi công cộng (Oliver Wendell Holmes, Boston & New York: Houghton, Mifflin & Co., 1889, Internet Archive). Chỉ dùng để mở rộng góc nhìn khiêm tốn trong giao tiếp, tránh tranh luận sa đà, nghe bằng sự tinh tế và giữ phong thái tự nhiên không gồng — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Mỗi người có biên độ biểu cảm khác nhau; người hướng nội ít cử chỉ vẫn đầy nhiệt thành.",
+      "author_context": {
+        "era_vi": "Hoa Kỳ thế kỷ XIX — ấn bản Boston & New York: Houghton, Mifflin & Co., 1889 (bản quyền gốc 1858, 1882, 1886, 1889 · Internet Archive)",
+        "authors_vi": "Oliver Wendell Holmes (The Autocrat of the Breakfast-Table, 1889)",
+        "foundational_axioms_vi": "Mỗi cuộc trò chuyện luôn có ít nhất sáu phiên bản góc nhìn; tránh cãi vã vụn vặt khi khác nền tảng gốc; tự nhiên không diễn gồng; người biết lắng nghe làm câu chuyện sống động.",
+        "polemical_target_vi": "Ảo tưởng tự thấy mình tuyệt đối khách quan, thói diễn điệu bộ quá lố và tranh luận kéo dài vì khác gốc quan điểm."
+      }
+    },
+    {
+      "slug": "oh-04-nguoi-noi-nham-nguoi-nghe-linh-hoat",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Hình ảnh đối lập giữa người nói nặng nề và người lắng nghe nhanh nhạy tinh tế",
+      "title_zh": "Section I · Lively Listener (1889)",
+      "primary_source_url": "https://archive.org/details/89breakfasttable00holmrich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "If you ever saw a crow with a king-bird after him, you will get an image of a dull speaker and a lively listener.",
+      "summary_vi": "Gợi mở thực tế cho Tình thái khi giao tiếp: giá trị của cuộc gặp không chỉ nằm ở người phát biểu nhiều nhất mà ở ánh nhìn tỉnh táo, linh hoạt và phản hồi đúng nhịp của người lắng nghe.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu văn học thế kỷ XIX phạm vi công cộng (Oliver Wendell Holmes, Boston & New York: Houghton, Mifflin & Co., 1889, Internet Archive). Chỉ dùng để mở rộng góc nhìn khiêm tốn trong giao tiếp, tránh tranh luận sa đà, nghe bằng sự tinh tế và giữ phong thái tự nhiên không gồng — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Lắng nghe tốt giúp dịu bầu không khí mà không cần chen ngang hay tỏ ra thông thái.",
+      "author_context": {
+        "era_vi": "Hoa Kỳ thế kỷ XIX — ấn bản Boston & New York: Houghton, Mifflin & Co., 1889 (bản quyền gốc 1858, 1882, 1886, 1889 · Internet Archive)",
+        "authors_vi": "Oliver Wendell Holmes (The Autocrat of the Breakfast-Table, 1889)",
+        "foundational_axioms_vi": "Mỗi cuộc trò chuyện luôn có ít nhất sáu phiên bản góc nhìn; tránh cãi vã vụn vặt khi khác nền tảng gốc; tự nhiên không diễn gồng; người biết lắng nghe làm câu chuyện sống động.",
+        "polemical_target_vi": "Ảo tưởng tự thấy mình tuyệt đối khách quan, thói diễn điệu bộ quá lố và tranh luận kéo dài vì khác gốc quan điểm."
+      }
+    },
+    {
+      "slug": "oh-05-tu-te-va-lich-thiep-lam-dep-doi-song",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Sự tử tế và lịch thiệp mới là điều thật sự làm cuộc sống trở nên đẹp đẽ",
+      "title_zh": "Section III · Kindness and Courtesy (1889)",
+      "primary_source_url": "https://archive.org/details/89breakfasttable00holmrich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "in the shape of kindness and courtesy that can make life beautiful",
+      "summary_vi": "Tóm gọn tầng cao nhất Tâm & Ngôn hành của Holmes: vượt lên trên mọi quy tắc hình thức khô cứng, sự tử tế và lịch thiệp mỗi ngày tự nhiên bồi nên ánh mắt ấm và nét mặt dễ gần.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu văn học thế kỷ XIX phạm vi công cộng (Oliver Wendell Holmes, Boston & New York: Houghton, Mifflin & Co., 1889, Internet Archive). Chỉ dùng để mở rộng góc nhìn khiêm tốn trong giao tiếp, tránh tranh luận sa đà, nghe bằng sự tinh tế và giữ phong thái tự nhiên không gồng — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Lịch thiệp chân thành luôn đi kèm sự thẳng thắn ôn hòa khi cần đặt ranh giới.",
+      "author_context": {
+        "era_vi": "Hoa Kỳ thế kỷ XIX — ấn bản Boston & New York: Houghton, Mifflin & Co., 1889 (bản quyền gốc 1858, 1882, 1886, 1889 · Internet Archive)",
+        "authors_vi": "Oliver Wendell Holmes (The Autocrat of the Breakfast-Table, 1889)",
+        "foundational_axioms_vi": "Mỗi cuộc trò chuyện luôn có ít nhất sáu phiên bản góc nhìn; tránh cãi vã vụn vặt khi khác nền tảng gốc; tự nhiên không diễn gồng; người biết lắng nghe làm câu chuyện sống động.",
+        "polemical_target_vi": "Ảo tưởng tự thấy mình tuyệt đối khách quan, thói diễn điệu bộ quá lố và tranh luận kéo dài vì khác gốc quan điểm."
+      }
+    },
+    {
+      "slug": "oh-06-khiem-ton-voi-hieu-biet-cua-minh",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Bớt xem công cụ nhỏ bé của riêng mình là chân lý duy nhất trước biển lớn",
+      "title_zh": "Section VII · Tin Cup by the Ocean (1889)",
+      "primary_source_url": "https://archive.org/details/89breakfasttable00holmrich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Two men are walking by the polyphloesboean ocean, one of them having a small tin cup with which he can scoop up a gill of sea-water when he will",
+      "summary_vi": "Khép cặp thứ 56 bằng hình ảnh khớp như in với ếch ngồi đáy giếng (#111): đứng trước đại dương mênh mông của đời sống con người, hiểu biết của mỗi chúng ta cũng giống chiếc cốc nhỏ múc một ngụm nước biển — càng ý thức điều ấy càng nhẹ lòng và học thêm được nhiều.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu văn học thế kỷ XIX phạm vi công cộng (Oliver Wendell Holmes, Boston & New York: Houghton, Mifflin & Co., 1889, Internet Archive). Chỉ dùng để mở rộng góc nhìn khiêm tốn trong giao tiếp, tránh tranh luận sa đà, nghe bằng sự tinh tế và giữ phong thái tự nhiên không gồng — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu văn học phục vụ nghiên cứu văn hóa và tự phản tư; không thay chẩn đoán y khoa.",
+      "author_context": {
+        "era_vi": "Hoa Kỳ thế kỷ XIX — ấn bản Boston & New York: Houghton, Mifflin & Co., 1889 (bản quyền gốc 1858, 1882, 1886, 1889 · Internet Archive)",
+        "authors_vi": "Oliver Wendell Holmes (The Autocrat of the Breakfast-Table, 1889)",
+        "foundational_axioms_vi": "Mỗi cuộc trò chuyện luôn có ít nhất sáu phiên bản góc nhìn; tránh cãi vã vụn vặt khi khác nền tảng gốc; tự nhiên không diễn gồng; người biết lắng nghe làm câu chuyện sống động.",
+        "polemical_target_vi": "Ảo tưởng tự thấy mình tuyệt đối khách quan, thói diễn điệu bộ quá lố và tranh luận kéo dài vì khác gốc quan điểm."
+      }
+    }
+  ]
+}

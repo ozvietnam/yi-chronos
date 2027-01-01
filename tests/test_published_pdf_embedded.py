@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Khóa nhúng đủ 169 ấn phẩm PDF công cộng (tên tường minh, không glob) vào Docker."""
+"""Khóa nhúng đủ 171 ấn phẩm PDF công cộng (tên tường minh, không glob) vào Docker."""
 from __future__ import annotations
 
 import json
@@ -78,6 +78,7 @@ _EXPECTED_PDFS = (
     "nhan-tuong-jastrow-1900-v1.0.pdf",
     "nhan-tuong-john-ruskin-1909-v1.0.pdf",
     "nhan-tuong-john-dewey-1910-v1.0.pdf",
+    "nhan-tuong-holmes-1889-v1.0.pdf",
     "nhan-tuong-john-stuart-mill-1867-v1.0.pdf",
     "nhan-tuong-la-bruyere-1885-v1.0.pdf",
     "nhan-tuong-la-rochefoucauld-1896-v1.0.pdf",
@@ -102,6 +103,7 @@ _EXPECTED_PDFS = (
     "nhan-tuong-luan-ngu-ly-nhan-v1.0.pdf",
     "nhan-tuong-luan-ngu-nghieu-viet-v1.0.pdf",
     "nhan-tuong-manh-tu-ly-lau-ha-v1.0.pdf",
+    "nhan-tuong-trang-tu-thu-thuy-v1.0.pdf",
     "nhan-tuong-luan-ngu-nhan-uyen-v1.0.pdf",
     "nhan-tuong-luan-ngu-quy-thi-v1.0.pdf",
     "nhan-tuong-luan-ngu-shuer-v1.0.pdf",
