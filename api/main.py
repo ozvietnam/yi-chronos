@@ -4119,7 +4119,8 @@ def hermes_council_job(job_id: str, http_request: Request) -> dict:
     if res.successful():
         out["result"] = res.result
     elif res.failed():
-        out["error"] = str(res.result)[:300]
+        logging.getLogger(__name__).error("council job failed: %s", type(res.result).__name__)
+        out["error"] = "Phiên hỏi đáp gặp sự cố tạm thời. Vui lòng thử lại sau."
     return out
 
 
@@ -4163,7 +4164,8 @@ def hermes_deep_reading_job(job_id: str, http_request: Request) -> dict:
     if res.successful():
         out["result"] = res.result
     elif res.failed():
-        out["error"] = str(res.result)[:300]
+        logging.getLogger(__name__).error("deep-reading job failed: %s", type(res.result).__name__)
+        out["error"] = "Quá trình lập bài đọc sâu gặp sự cố tạm thời. Vui lòng thử lại sau."
     return out
 
 
@@ -6918,7 +6920,7 @@ def yi_wiki_life_overview(req: LifeOverviewRequest) -> dict:
             detail="Chưa lập được báo cáo. Bạn kiểm tra lại ngày giờ sinh rồi thử lại.",
         ) from exc
     except Exception as exc:
-        logging.getLogger("yi.life_overview").warning("không lập được báo cáo Bát Tự: %s", type(exc).__name__)
+        logging.getLogger("yi.life_overview").error("không lập được báo cáo Bát Tự: %s", type(exc).__name__)
         raise HTTPException(
             status_code=500,
             detail="Chưa lập được báo cáo lúc này. Bạn vui lòng thử lại sau.",
