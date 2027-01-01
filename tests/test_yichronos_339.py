@@ -32,11 +32,15 @@ _RESTORED_LEXICON_BAD_RE = re.compile(
     re.IGNORECASE,
 )
 _RESTORED_ID_KEYS = frozenset({"id", "pairId", "lexiconId"})
+_RESTORED_FORBIDDEN_KEYS = frozenset({"sourceFile", "pinStatus", "w01SourceId"})
 
 
 def _walk_restored_hits(obj: object, path: str, out: list[str]) -> None:
     if isinstance(obj, dict):
         for k, v in obj.items():
+            if k in _RESTORED_FORBIDDEN_KEYS:
+                out.append(f"{path}.{k}:FORBIDDEN_KEY")
+                continue
             if k in _RESTORED_ID_KEYS:
                 continue
             _walk_restored_hits(v, f"{path}.{k}", out)
@@ -107,6 +111,23 @@ def test_clean_public_source_origin_cases() -> None:
     assert clean_public_source_origin("mai_hoa/cau_sach.json (梅花易數)") == "梅花易數"
     assert clean_public_source_origin("van_trich_thien_tuy.json (滴天髓闡微, Wikisource)") == "滴天髓闡微, Wikisource"
     assert clean_public_source_origin("trich-thien-tuy-binh-chu (trang.jsonl)") == "Trích Thiên Tủy Bình Chú"
+    assert clean_public_source_origin("trich-thien-tuy-binh-chu") == "Trích Thiên Tủy Bình Chú"
+    assert clean_public_source_origin("https://example.com/path/file.jsonl") == "https://example.com/path/file.jsonl"
+
+
+def test_monograph_role_labels_match_vue_contract() -> None:
+    r = _CLIENT.get("/api/wiki-12-tang/monographs/bat-tu-dai-van-tram-dung-chan")
+    assert r.status_code == 200
+    roles = [n.get("role") for n in r.json().get("image_schema", {}).get("nodes", [])]
+    assert "Đồng dạng" in roles and "DONG_DANG" not in roles and "đồng dạng" not in roles
+    for m in get_merged_monographs():
+        cleaned = _clean_public_obj(get_monograph_detail(m["slug"]))
+        for n in cleaned.get("image_schema", {}).get("nodes", []):
+            role = n.get("role")
+            if isinstance(role, str):
+                assert role not in {"DONG_DANG", "SINH_TA", "KHAC_TA", "TA_SINH", "TA_KHAC"}
+                assert not re.fullmatch(r"ADR-\d+", role, re.IGNORECASE)
+                assert role not in {"đồng dạng", "sinh ta", "khắc ta", "ta sinh", "ta khắc"}
 
 
 def test_restored_book_content_http_clean_and_engine_unchanged() -> None:

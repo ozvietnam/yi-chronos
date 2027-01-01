@@ -5128,8 +5128,9 @@ def _clean_public_restored_book_content(payload: dict) -> dict:
             for side in ("currentSchool", "otherSchool"):
                 if isinstance(wc.get(side), dict):
                     sc = _clean_public_restored_text_fields(
-                        wc[side], ("domainMeaningVi", "hanViet"), _clean_public_overview_text
+                        wc[side], ("domainMeaningVi", "hanViet", "sourceQuote"), _clean_public_overview_text
                     )
+                    sc.pop("pinStatus", None)
                     su = sc.get("sourceUrn")
                     if isinstance(su, str) and su.startswith("urn:yi:doc_gg:"):
                         sc.pop("sourceUrn", None)

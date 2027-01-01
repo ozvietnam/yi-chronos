@@ -67,16 +67,20 @@ _ENGINE_PATH_RE = re.compile(
 )
 _STANDALONE_FILE_RE = re.compile(r"(?<![a-zA-Z0-9_-])[a-zA-Z0-9_-]+\.(?:py|md)(?::L\d+(?:-L\d+)?)?\b")
 _SO_LIEU_ID_RE = re.compile(r"\bso-lieu-[a-z0-9-]+\b", re.IGNORECASE)
-_HOMONYM_ID_RE = re.compile(r"\(\s*homonym-w0[1-9][^)]*\)|\bhomonym-w0[1-9][a-z0-9-]*\b", re.IGNORECASE)
+_HOMONYM_ID_RE = re.compile(r"\(\s*homonym-w0[1-9][a-z0-9-]*\s*\)|\bhomonym-w0[1-9][a-z0-9-]*\b", re.IGNORECASE)
 _INTERNAL_REPO_URL_RE = re.compile(r"https?://github\.com/ozvietnam/yi-chronos[^\s)\"'>]*", re.IGNORECASE)
 _CAP_CONST_RE = re.compile(r"\b_CAP_[A-Z0-9_]+\b")
 _CAP_BACH_RE = re.compile(r"\b_cap_bach\b")
+_ROLE_LABELS_VI: dict[str, str] = {
+    "DONG_DANG": "Đồng dạng",
+    "SINH_TA": "Sinh trợ",
+    "KHAC_TA": "Khắc chế",
+    "TA_SINH": "Sinh xuất",
+    "TA_KHAC": "Tiết khắc",
+}
+_ADR_ONLY_RE = re.compile(r"^ADR-\d+$", re.IGNORECASE)
 _INTERNAL_CODE_TOKEN_VI: dict[str, str] = {
-    "DONG_DANG": "đồng dạng",
-    "SINH_TA": "sinh ta",
-    "KHAC_TA": "khắc ta",
-    "TA_SINH": "ta sinh",
-    "TA_KHAC": "ta khắc",
+    **_ROLE_LABELS_VI,
     "TB_168": "168 ô (Tân Biên)",
     "TC_168": "168 ô (Trung Châu)",
     "YEAR_10": "chu kỳ 10 năm",
@@ -383,6 +387,14 @@ def _clean_public_obj(obj: Any) -> Any:
                 out[k] = _clean_public_svg(v)
             elif k in ("primary_source_url", "source_url") and isinstance(v, str):
                 out[k] = "" if "github.com/ozvietnam/yi-chronos" in v.lower() else v
+            elif k == "role" and isinstance(v, str):
+                stripped = v.strip()
+                if stripped in _ROLE_LABELS_VI:
+                    out[k] = _ROLE_LABELS_VI[stripped]
+                elif _ADR_ONLY_RE.match(stripped):
+                    out[k] = "Nguyên tắc tham chiếu"
+                else:
+                    out[k] = _clean_public_overview_text(v)
             elif k in _SKIP_CLEAN_KEYS:
                 out[k] = v
             else:
@@ -672,6 +684,8 @@ _ORIGIN_SLUG_LABELS_VI: dict[str, str] = {
 
 def clean_public_source_origin(origin: str) -> str:
     """Loại bỏ tên tệp .json/.jsonl nội bộ khỏi chuỗi nguồn tư liệu công khai."""
+    if origin.startswith(("http://", "https://")):
+        return origin
     cleaned = _INTERNAL_JSONL_ORIGIN_RE.sub(r"\1", origin)
     cleaned = _BARE_JSONL_RE.sub("", cleaned)
     if cleaned != origin:
@@ -681,8 +695,7 @@ def clean_public_source_origin(origin: str) -> str:
         if cleaned.startswith("(") and cleaned.endswith(")") and cleaned.count("(") == 1 and cleaned.count(")") == 1:
             cleaned = cleaned[1:-1].strip()
         cleaned = cleaned.strip(" —-,;")
-        return _ORIGIN_SLUG_LABELS_VI.get(cleaned, cleaned)
-    return origin
+    return _ORIGIN_SLUG_LABELS_VI.get(cleaned, cleaned)
 
 
 def _clean_public_lexicon_item(item: dict[str, Any]) -> dict[str, Any]:
