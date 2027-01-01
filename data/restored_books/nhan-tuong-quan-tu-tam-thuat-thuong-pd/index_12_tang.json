@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-quan-tu-tam-thuat-thuong-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn từ Quản Tử · Tâm Thuật Thượng về sự tĩnh lặng sáng rõ, tránh định kiến yêu–ghét, tự soi mình trước khi nhìn người và buông nhẹ sau việc.",
+  "monographs": [
+    {
+      "slug": "g36-01-qua-tai-lam-mo-mat-tai",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Khi tâm trí chất đầy bồn chồn thì mắt không thấy rõ và tai không nghe thấu",
+      "title_zh": "心術上 · 嗜欲充益目不見色",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=管子/第36篇心術上&oldid=2326045",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "嗜欲充益，目不見色，耳不聞聲。",
+      "summary_vi": "Hô ứng trực tiếp với ẩn dụ chiếc đồng hồ phủ đầy bụi của John Muir (#230): lúc đầu óc quá tải thông báo và lo toan, cùng một khuôn mặt hay giọng nói ngay trước mắt cũng bị ta nhìn lướt qua sai lệch.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Quản Tử · Tâm Thuật Thượng, zh.wikisource.org). Chỉ dùng để suy ngẫm về cách sự quá tải làm mờ quan sát, giữ bình tĩnh trước khi kết luận, không bị cuốn theo yêu–ghét thiên lệch, nuôi dưỡng sự tinh rõ bên trong, tự soi lại mình trước khi nhìn người và buông nhẹ sau khi việc qua — không thay thế chẩn đoán y khoa hay đoán mệnh. Khi thấy mình mệt và phân tâm, tạm hoãn mọi nhận xét quan trọng về người đối diện.",
+      "author_context": {
+        "era_vi": "Xuân Thu – Chiến Quốc (học phái Tề Tắc Hạ · zh.wikisource.org, revid=2326045)",
+        "authors_vi": "Quản Tử · Tâm Thuật Thượng (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Khi tham muốn và lo âu chất đầy trong tâm trí thì mắt không thấy sắc, tai không nghe tiếng; đừng vội phản ứng trước khi sự việc hiện rõ quy luật — tĩnh mới thấy chuẩn; không bị mê hoặc bởi điều mình thích cũng không hoảng hốt trước điều mình ngại; càng tĩnh lặng càng tinh thuần, độc lập, sáng rõ và đầy thần khí; nếu không tự rèn và soi lại chính mình thì không thể hiểu thật về người khác; việc đến thì bình tĩnh ứng đáp, việc qua rồi thì buông nhẹ cho tâm lại thông thoáng.",
+        "polemical_target_vi": "Cái nhìn vội vã khi tâm trí quá tải ồn ào, phán xét bị chi phối bởi thích–ghét nhất thời, đòi đọc hiểu người khác khi chưa tự soi mình và giữ mãi căng thẳng sau khi sự việc đã kết thúc."
+      }
+    },
+    {
+      "slug": "g36-02-tinh-lai-truoc-de-thay-quy-luat",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Đừng vội phản ứng trước khi sự việc rõ ràng; giữ yên một nhịp mới thấy đúng quy luật",
+      "title_zh": "心術上 · 毋先物動以觀其則",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=管子/第36篇心術上&oldid=2326045",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "毋先物動，以觀其則。動則失位，靜乃自得。",
+      "summary_vi": "Cái vội là kẻ thù lớn nhất của quan sát trung thực: nhường lại ba giây thở chậm trước khi đáp lời giúp đầu óc giữ đúng vị trí cân bằng và nghe được điều người khác thực sự muốn nói.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Quản Tử · Tâm Thuật Thượng, zh.wikisource.org). Chỉ dùng để suy ngẫm về cách sự quá tải làm mờ quan sát, giữ bình tĩnh trước khi kết luận, không bị cuốn theo yêu–ghét thiên lệch, nuôi dưỡng sự tinh rõ bên trong, tự soi lại mình trước khi nhìn người và buông nhẹ sau khi việc qua — không thay thế chẩn đoán y khoa hay đoán mệnh. Thử chờ 3 giây sau mỗi câu hỏi khó trước khi trả lời hay đánh giá.",
+      "author_context": {
+        "era_vi": "Xuân Thu – Chiến Quốc (học phái Tề Tắc Hạ · zh.wikisource.org, revid=2326045)",
+        "authors_vi": "Quản Tử · Tâm Thuật Thượng (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Khi tham muốn và lo âu chất đầy trong tâm trí thì mắt không thấy sắc, tai không nghe tiếng; đừng vội phản ứng trước khi sự việc hiện rõ quy luật — tĩnh mới thấy chuẩn; không bị mê hoặc bởi điều mình thích cũng không hoảng hốt trước điều mình ngại; càng tĩnh lặng càng tinh thuần, độc lập, sáng rõ và đầy thần khí; nếu không tự rèn và soi lại chính mình thì không thể hiểu thật về người khác; việc đến thì bình tĩnh ứng đáp, việc qua rồi thì buông nhẹ cho tâm lại thông thoáng.",
+        "polemical_target_vi": "Cái nhìn vội vã khi tâm trí quá tải ồn ào, phán xét bị chi phối bởi thích–ghét nhất thời, đòi đọc hiểu người khác khi chưa tự soi mình và giữ mãi căng thẳng sau khi sự việc đã kết thúc."
+      }
+    },
+    {
+      "slug": "g36-03-khong-bi-cuon-boi-yeu-ghet",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Không bị mê hoặc bởi điều mình thích và không bị ép sợ bởi điều mình ngại",
+      "title_zh": "心術上 · 不怵乎好不迫乎惡",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=管子/第36篇心術上&oldid=2326045",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "不怵乎好，不迫乎惡。",
+      "summary_vi": "Mọi thiên lệch khi đọc nét mặt hay đánh giá công việc đều nảy từ hai thái cực: dễ dãi với người mình mến và khắt khe với người mình ngại. Giữ trung lập là bước đầu của công bằng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Quản Tử · Tâm Thuật Thượng, zh.wikisource.org). Chỉ dùng để suy ngẫm về cách sự quá tải làm mờ quan sát, giữ bình tĩnh trước khi kết luận, không bị cuốn theo yêu–ghét thiên lệch, nuôi dưỡng sự tinh rõ bên trong, tự soi lại mình trước khi nhìn người và buông nhẹ sau khi việc qua — không thay thế chẩn đoán y khoa hay đoán mệnh. Tự hỏi: nếu người nói câu này là bạn thân của mình, mình có nhận xét giống vậy không?",
+      "author_context": {
+        "era_vi": "Xuân Thu – Chiến Quốc (học phái Tề Tắc Hạ · zh.wikisource.org, revid=2326045)",
+        "authors_vi": "Quản Tử · Tâm Thuật Thượng (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Khi tham muốn và lo âu chất đầy trong tâm trí thì mắt không thấy sắc, tai không nghe tiếng; đừng vội phản ứng trước khi sự việc hiện rõ quy luật — tĩnh mới thấy chuẩn; không bị mê hoặc bởi điều mình thích cũng không hoảng hốt trước điều mình ngại; càng tĩnh lặng càng tinh thuần, độc lập, sáng rõ và đầy thần khí; nếu không tự rèn và soi lại chính mình thì không thể hiểu thật về người khác; việc đến thì bình tĩnh ứng đáp, việc qua rồi thì buông nhẹ cho tâm lại thông thoáng.",
+        "polemical_target_vi": "Cái nhìn vội vã khi tâm trí quá tải ồn ào, phán xét bị chi phối bởi thích–ghét nhất thời, đòi đọc hiểu người khác khi chưa tự soi mình và giữ mãi căng thẳng sau khi sự việc đã kết thúc."
+      }
+    },
+    {
+      "slug": "g36-04-tinh-moi-tinh-tinh-moi-sang",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Tĩnh lặng đưa tâm về tinh thuần, sáng rõ và tự nhiên tỏa ra thần khí vững vàng",
+      "title_zh": "心術上 · 靜則精精則獨立",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=管子/第36篇心術上&oldid=2326045",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "靜則精，精則獨立矣。獨則明，明則神矣。",
+      "summary_vi": "Bốn bậc chuyển hóa ngắn gọn đặt trọn trong chữ Tĩnh: không gồng cứng cơ mặt hay cố tỏ ra tự tin; nghỉ đủ và yên lòng thì ánh mắt tự sáng, giọng nói tự có lực và điềm đạm.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Quản Tử · Tâm Thuật Thượng, zh.wikisource.org). Chỉ dùng để suy ngẫm về cách sự quá tải làm mờ quan sát, giữ bình tĩnh trước khi kết luận, không bị cuốn theo yêu–ghét thiên lệch, nuôi dưỡng sự tinh rõ bên trong, tự soi lại mình trước khi nhìn người và buông nhẹ sau khi việc qua — không thay thế chẩn đoán y khoa hay đoán mệnh. Giữ 5 phút yên tĩnh đầu ngày không màn hình để thiết lập lại nhịp thở và sự sáng rõ.",
+      "author_context": {
+        "era_vi": "Xuân Thu – Chiến Quốc (học phái Tề Tắc Hạ · zh.wikisource.org, revid=2326045)",
+        "authors_vi": "Quản Tử · Tâm Thuật Thượng (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Khi tham muốn và lo âu chất đầy trong tâm trí thì mắt không thấy sắc, tai không nghe tiếng; đừng vội phản ứng trước khi sự việc hiện rõ quy luật — tĩnh mới thấy chuẩn; không bị mê hoặc bởi điều mình thích cũng không hoảng hốt trước điều mình ngại; càng tĩnh lặng càng tinh thuần, độc lập, sáng rõ và đầy thần khí; nếu không tự rèn và soi lại chính mình thì không thể hiểu thật về người khác; việc đến thì bình tĩnh ứng đáp, việc qua rồi thì buông nhẹ cho tâm lại thông thoáng.",
+        "polemical_target_vi": "Cái nhìn vội vã khi tâm trí quá tải ồn ào, phán xét bị chi phối bởi thích–ghét nhất thời, đòi đọc hiểu người khác khi chưa tự soi mình và giữ mãi căng thẳng sau khi sự việc đã kết thúc."
+      }
+    },
+    {
+      "slug": "g36-05-tu-soi-minh-truoc-khi-hieu-nguoi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Nếu chưa tự rèn và hiểu rõ bên trong mình thì làm sao hiểu thấu được người khác",
+      "title_zh": "心術上 · 不脩之此焉能知彼",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=管子/第36篇心術上&oldid=2326045",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "不脩之此，焉能知彼。",
+      "summary_vi": "Tám chữ nhắc nhở thẳng thắn: muốn đọc đúng khí sắc hay tâm trạng xung quanh, điểm bắt đầu luôn là tự nhận diện xem hôm nay chính mình đang đói, mệt, vội hay mang thành kiến gì.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Quản Tử · Tâm Thuật Thượng, zh.wikisource.org). Chỉ dùng để suy ngẫm về cách sự quá tải làm mờ quan sát, giữ bình tĩnh trước khi kết luận, không bị cuốn theo yêu–ghét thiên lệch, nuôi dưỡng sự tinh rõ bên trong, tự soi lại mình trước khi nhìn người và buông nhẹ sau khi việc qua — không thay thế chẩn đoán y khoa hay đoán mệnh. Kiểm tra giấc ngủ và cảm xúc của bản thân trước khi đưa ra đánh giá trong ngày.",
+      "author_context": {
+        "era_vi": "Xuân Thu – Chiến Quốc (học phái Tề Tắc Hạ · zh.wikisource.org, revid=2326045)",
+        "authors_vi": "Quản Tử · Tâm Thuật Thượng (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Khi tham muốn và lo âu chất đầy trong tâm trí thì mắt không thấy sắc, tai không nghe tiếng; đừng vội phản ứng trước khi sự việc hiện rõ quy luật — tĩnh mới thấy chuẩn; không bị mê hoặc bởi điều mình thích cũng không hoảng hốt trước điều mình ngại; càng tĩnh lặng càng tinh thuần, độc lập, sáng rõ và đầy thần khí; nếu không tự rèn và soi lại chính mình thì không thể hiểu thật về người khác; việc đến thì bình tĩnh ứng đáp, việc qua rồi thì buông nhẹ cho tâm lại thông thoáng.",
+        "polemical_target_vi": "Cái nhìn vội vã khi tâm trí quá tải ồn ào, phán xét bị chi phối bởi thích–ghét nhất thời, đòi đọc hiểu người khác khi chưa tự soi mình và giữ mãi căng thẳng sau khi sự việc đã kết thúc."
+      }
+    },
+    {
+      "slug": "g36-06-den-thi-ung-qua-thi-buong",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Sự việc đến thì bình tĩnh ứng đáp, việc qua rồi thì buông nhẹ để tâm lại thông thoáng",
+      "title_zh": "心術上 · 物至則應過則舍矣",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=管子/第36篇心術上&oldid=2326045",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "故物至則應，過則舍矣。",
+      "summary_vi": "Nối liền với hình ảnh cành cây mùa đông lại bật thẳng lên khi tuyết tan của John Muir (#230): giữ lại vẻ mệt mỏi của chuyện hôm qua trên nét mặt hôm nay chỉ làm hao tổn khí lực; buông đúng lúc là cách dưỡng thân bền nhất.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Quản Tử · Tâm Thuật Thượng, zh.wikisource.org). Chỉ dùng để suy ngẫm về cách sự quá tải làm mờ quan sát, giữ bình tĩnh trước khi kết luận, không bị cuốn theo yêu–ghét thiên lệch, nuôi dưỡng sự tinh rõ bên trong, tự soi lại mình trước khi nhìn người và buông nhẹ sau khi việc qua — không thay thế chẩn đoán y khoa hay đoán mệnh. Cuối mỗi buổi làm việc, hít sâu thở chậm 5 lần để đóng lại việc cũ trước khi về nhà.",
+      "author_context": {
+        "era_vi": "Xuân Thu – Chiến Quốc (học phái Tề Tắc Hạ · zh.wikisource.org, revid=2326045)",
+        "authors_vi": "Quản Tử · Tâm Thuật Thượng (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Khi tham muốn và lo âu chất đầy trong tâm trí thì mắt không thấy sắc, tai không nghe tiếng; đừng vội phản ứng trước khi sự việc hiện rõ quy luật — tĩnh mới thấy chuẩn; không bị mê hoặc bởi điều mình thích cũng không hoảng hốt trước điều mình ngại; càng tĩnh lặng càng tinh thuần, độc lập, sáng rõ và đầy thần khí; nếu không tự rèn và soi lại chính mình thì không thể hiểu thật về người khác; việc đến thì bình tĩnh ứng đáp, việc qua rồi thì buông nhẹ cho tâm lại thông thoáng.",
+        "polemical_target_vi": "Cái nhìn vội vã khi tâm trí quá tải ồn ào, phán xét bị chi phối bởi thích–ghét nhất thời, đòi đọc hiểu người khác khi chưa tự soi mình và giữ mãi căng thẳng sau khi sự việc đã kết thúc."
+      }
+    }
+  ]
+}

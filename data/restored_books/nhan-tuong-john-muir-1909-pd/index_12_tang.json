@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-john-muir-1909-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn từ Our National Parks (1909, bản quyền gốc 1901) về nghỉ ngơi giữa thiên nhiên, hơi thở sâu, làm sạch lo âu và sức phục hồi đàn hồi.",
+  "monographs": [
+    {
+      "slug": "jm-01-tro-ve-thien-nhien-nhu-ve-nha",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Trở về với không gian núi rừng rộng mở cũng giống như tìm lại đường về nhà",
+      "title_zh": "Our National Parks · Going Home",
+      "primary_source_url": "https://archive.org/details/muirnationalpark00muirrich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Thousands of tired, nerve-shaken, over-civilized people are beginning to find out that going to the mountains is going home ;",
+      "summary_vi": "Câu mở đầu vượt thời gian cho nhịp sống đô thị hiện đại: đôi khi nét mặt xám lại và ánh mắt nặng trĩu chẳng liên quan gì tới số mệnh — chỉ là dấu hiệu cơ thể đang thiếu khoảng xanh và giấc nghỉ thật.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu văn học thiên nhiên phạm vi công cộng (John Muir, Boston & New York: Houghton Mifflin Company, bản in lại mở rộng 1909, bản quyền gốc 1901, Internet Archive). Chỉ dùng để suy ngẫm về cách nghỉ ngơi giữa không gian thoáng đãng, hít thở sâu, lau sạch lớp bụi lo âu tích tụ, đón nhận sự bình an từ thiên nhiên, khả năng đàn hồi phục hồi sau áp lực và buông nhẹ ưu phiền — không thay thế chẩn đoán y khoa hay đoán mệnh. Dành một buổi cuối tuần đi bộ chậm dưới bóng cây trước khi tự đánh giá sức bền bản thân.",
+      "author_context": {
+        "era_vi": "Ấn bản Boston & New York: Houghton Mifflin Company, 1909 (bản quyền gốc 1901 · IA)",
+        "authors_vi": "John Muir (1909 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Hàng nghìn người mệt mỏi và căng thẳng thần kinh giữa nhịp sống vội vã đang nhận ra rằng trở về với núi rừng thiên nhiên cũng giống như trở về nhà; hơi thở dài và sâu trong bầu không khí trong lành mang lại sức sống tự nhiên; sự bận rộn quá mức khiến con người phủ đầy lo âu như chiếc đồng hồ kẹt bụi; sự bình an của thiên nhiên sẽ thấm vào ta như ánh nắng thấm vào cây xanh; những cành cây uốn cong dưới tuyết dày sẽ lại bật thẳng khi tuyết tan; gió mới và sinh khí ngoài trời giúp nỗi bận tâm rơi rụng nhẹ nhàng như lá mùa thu.",
+        "polemical_target_vi": "Thói quen ép mình chạy liên tục trong không gian chật hẹp ồn ào cho tới khi thần thái kiệt sức, coi nghỉ ngơi ngoài trời là lãng phí và nhầm sự mệt mỏi tạm thời với bản chất cố định."
+      }
+    },
+    {
+      "slug": "jm-02-hoi-tho-sau-giua-khi-troi-trong",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Niềm vui giản dị khi được hít những hơi thở dài và sâu giữa khí trời trong lành",
+      "title_zh": "Our National Parks · Deep Breaths",
+      "primary_source_url": "https://archive.org/details/muirnationalpark00muirrich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "rejoicing in deep, long-drawn breaths of pure wildness.",
+      "summary_vi": "Hơi thở sâu là cầu nối trực tiếp nhất giữa thân và tâm: vai buông xuống, nhịp tim dịu lại, giọng nói tự ấm và rõ hơn mà không cần bất kỳ kỹ thuật gồng ép nào.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu văn học thiên nhiên phạm vi công cộng (John Muir, Boston & New York: Houghton Mifflin Company, bản in lại mở rộng 1909, bản quyền gốc 1901, Internet Archive). Chỉ dùng để suy ngẫm về cách nghỉ ngơi giữa không gian thoáng đãng, hít thở sâu, lau sạch lớp bụi lo âu tích tụ, đón nhận sự bình an từ thiên nhiên, khả năng đàn hồi phục hồi sau áp lực và buông nhẹ ưu phiền — không thay thế chẩn đoán y khoa hay đoán mệnh. Mỗi giữa buổi mở cửa sổ thoáng khí và hít thở chậm 5 nhịp dài.",
+      "author_context": {
+        "era_vi": "Ấn bản Boston & New York: Houghton Mifflin Company, 1909 (bản quyền gốc 1901 · IA)",
+        "authors_vi": "John Muir (1909 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Hàng nghìn người mệt mỏi và căng thẳng thần kinh giữa nhịp sống vội vã đang nhận ra rằng trở về với núi rừng thiên nhiên cũng giống như trở về nhà; hơi thở dài và sâu trong bầu không khí trong lành mang lại sức sống tự nhiên; sự bận rộn quá mức khiến con người phủ đầy lo âu như chiếc đồng hồ kẹt bụi; sự bình an của thiên nhiên sẽ thấm vào ta như ánh nắng thấm vào cây xanh; những cành cây uốn cong dưới tuyết dày sẽ lại bật thẳng khi tuyết tan; gió mới và sinh khí ngoài trời giúp nỗi bận tâm rơi rụng nhẹ nhàng như lá mùa thu.",
+        "polemical_target_vi": "Thói quen ép mình chạy liên tục trong không gian chật hẹp ồn ào cho tới khi thần thái kiệt sức, coi nghỉ ngơi ngoài trời là lãng phí và nhầm sự mệt mỏi tạm thời với bản chất cố định."
+      }
+    },
+    {
+      "slug": "jm-03-tam-tri-phu-bui-lo-au",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Lo toan chồng chất biến tâm trí ta thành chiếc đồng hồ kẹt đầy bụi mịn",
+      "title_zh": "Our National Parks · Clocks Full of Dust",
+      "primary_source_url": "https://archive.org/details/muirnationalpark00muirrich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "choked with care like clocks full of dust,",
+      "summary_vi": "Đối chiếu hoàn hảo với thị dục sung ích, mục bất kiến sắc của Quản Tử (#229): một chiếc đồng hồ đầy bụi không phải hỏng máy — nó chỉ cần được thổi sạch lo âu để chạy êm và chính xác trở lại.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu văn học thiên nhiên phạm vi công cộng (John Muir, Boston & New York: Houghton Mifflin Company, bản in lại mở rộng 1909, bản quyền gốc 1901, Internet Archive). Chỉ dùng để suy ngẫm về cách nghỉ ngơi giữa không gian thoáng đãng, hít thở sâu, lau sạch lớp bụi lo âu tích tụ, đón nhận sự bình an từ thiên nhiên, khả năng đàn hồi phục hồi sau áp lực và buông nhẹ ưu phiền — không thay thế chẩn đoán y khoa hay đoán mệnh. Viết 3 việc quan trọng nhất ra giấy rồi tạm gác các bận tâm vụn sang ngày mai.",
+      "author_context": {
+        "era_vi": "Ấn bản Boston & New York: Houghton Mifflin Company, 1909 (bản quyền gốc 1901 · IA)",
+        "authors_vi": "John Muir (1909 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Hàng nghìn người mệt mỏi và căng thẳng thần kinh giữa nhịp sống vội vã đang nhận ra rằng trở về với núi rừng thiên nhiên cũng giống như trở về nhà; hơi thở dài và sâu trong bầu không khí trong lành mang lại sức sống tự nhiên; sự bận rộn quá mức khiến con người phủ đầy lo âu như chiếc đồng hồ kẹt bụi; sự bình an của thiên nhiên sẽ thấm vào ta như ánh nắng thấm vào cây xanh; những cành cây uốn cong dưới tuyết dày sẽ lại bật thẳng khi tuyết tan; gió mới và sinh khí ngoài trời giúp nỗi bận tâm rơi rụng nhẹ nhàng như lá mùa thu.",
+        "polemical_target_vi": "Thói quen ép mình chạy liên tục trong không gian chật hẹp ồn ào cho tới khi thần thái kiệt sức, coi nghỉ ngơi ngoài trời là lãng phí và nhầm sự mệt mỏi tạm thời với bản chất cố định."
+      }
+    },
+    {
+      "slug": "jm-04-binh-an-tham-vao-nhu-anh-nang",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Sự bình an của thiên nhiên sẽ thấm vào lòng ta như ánh nắng thấm qua tán cây",
+      "title_zh": "Our National Parks · Nature's Peace",
+      "primary_source_url": "https://archive.org/details/muirnationalpark00muirrich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Climb the mountains and get their good tidings. Nature's peace will flow into you as sunshine flows into trees.",
+      "summary_vi": "Một trong những hình ảnh đẹp nhất về dưỡng thần: sự an tĩnh không đến từ việc đóng chặt cửa cố gắng gồng lên, mà chảy vào êm ái khi ta biết mở lòng trước ánh sáng sớm và không gian thoáng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu văn học thiên nhiên phạm vi công cộng (John Muir, Boston & New York: Houghton Mifflin Company, bản in lại mở rộng 1909, bản quyền gốc 1901, Internet Archive). Chỉ dùng để suy ngẫm về cách nghỉ ngơi giữa không gian thoáng đãng, hít thở sâu, lau sạch lớp bụi lo âu tích tụ, đón nhận sự bình an từ thiên nhiên, khả năng đàn hồi phục hồi sau áp lực và buông nhẹ ưu phiền — không thay thế chẩn đoán y khoa hay đoán mệnh. Đón 10 phút nắng nhẹ buổi sáng mỗi ngày để đánh thức nhịp sinh học tỉnh táo.",
+      "author_context": {
+        "era_vi": "Ấn bản Boston & New York: Houghton Mifflin Company, 1909 (bản quyền gốc 1901 · IA)",
+        "authors_vi": "John Muir (1909 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Hàng nghìn người mệt mỏi và căng thẳng thần kinh giữa nhịp sống vội vã đang nhận ra rằng trở về với núi rừng thiên nhiên cũng giống như trở về nhà; hơi thở dài và sâu trong bầu không khí trong lành mang lại sức sống tự nhiên; sự bận rộn quá mức khiến con người phủ đầy lo âu như chiếc đồng hồ kẹt bụi; sự bình an của thiên nhiên sẽ thấm vào ta như ánh nắng thấm vào cây xanh; những cành cây uốn cong dưới tuyết dày sẽ lại bật thẳng khi tuyết tan; gió mới và sinh khí ngoài trời giúp nỗi bận tâm rơi rụng nhẹ nhàng như lá mùa thu.",
+        "polemical_target_vi": "Thói quen ép mình chạy liên tục trong không gian chật hẹp ồn ào cho tới khi thần thái kiệt sức, coi nghỉ ngơi ngoài trời là lãng phí và nhầm sự mệt mỏi tạm thời với bản chất cố định."
+      }
+    },
+    {
+      "slug": "jm-05-canh-cay-bat-len-sau-tuyet-tan",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Khi tuyết dày tan đi trong vài giờ, những cành cây bị uốn cong lại bật thẳng lên",
+      "title_zh": "Our National Parks · Elastic Recovery",
+      "primary_source_url": "https://archive.org/details/muirnationalpark00muirrich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "The snow melts in a day or two, sometimes in a few hours, the bent branches spring up again,",
+      "summary_vi": "Hô ứng trực tiếp với vật chí tắc ứng, quá tắc xả hĩ của Quản Tử (#229): con người cũng có độ đàn hồi tự nhiên như cành cây sống; khi áp lực tan đi, dáng đứng và nét mặt có thể nhanh chóng nhẹ nhõm trở lại.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu văn học thiên nhiên phạm vi công cộng (John Muir, Boston & New York: Houghton Mifflin Company, bản in lại mở rộng 1909, bản quyền gốc 1901, Internet Archive). Chỉ dùng để suy ngẫm về cách nghỉ ngơi giữa không gian thoáng đãng, hít thở sâu, lau sạch lớp bụi lo âu tích tụ, đón nhận sự bình an từ thiên nhiên, khả năng đàn hồi phục hồi sau áp lực và buông nhẹ ưu phiền — không thay thế chẩn đoán y khoa hay đoán mệnh. Đừng lấy khuôn mặt của ngày chạy tiến độ gắt làm thước đo cố định cho cả năm.",
+      "author_context": {
+        "era_vi": "Ấn bản Boston & New York: Houghton Mifflin Company, 1909 (bản quyền gốc 1901 · IA)",
+        "authors_vi": "John Muir (1909 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Hàng nghìn người mệt mỏi và căng thẳng thần kinh giữa nhịp sống vội vã đang nhận ra rằng trở về với núi rừng thiên nhiên cũng giống như trở về nhà; hơi thở dài và sâu trong bầu không khí trong lành mang lại sức sống tự nhiên; sự bận rộn quá mức khiến con người phủ đầy lo âu như chiếc đồng hồ kẹt bụi; sự bình an của thiên nhiên sẽ thấm vào ta như ánh nắng thấm vào cây xanh; những cành cây uốn cong dưới tuyết dày sẽ lại bật thẳng khi tuyết tan; gió mới và sinh khí ngoài trời giúp nỗi bận tâm rơi rụng nhẹ nhàng như lá mùa thu.",
+        "polemical_target_vi": "Thói quen ép mình chạy liên tục trong không gian chật hẹp ồn ào cho tới khi thần thái kiệt sức, coi nghỉ ngơi ngoài trời là lãng phí và nhầm sự mệt mỏi tạm thời với bản chất cố định."
+      }
+    },
+    {
+      "slug": "jm-06-buong-nhe-uu-phien-nhu-la-thu",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Làn gió mới đem lại sinh khí để những bận tâm rơi xuống nhẹ nhàng như lá mùa thu",
+      "title_zh": "Our National Parks · Cares Drop Off",
+      "primary_source_url": "https://archive.org/details/muirnationalpark00muirrich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "The winds will blow their own freshness into you, and the storms their energy, while cares will drop off like autumn leaves.",
+      "summary_vi": "Khép lại đại cột mốc 230 ấn phẩm Đông–Tây bằng lời nhắc dịu dàng: giống như mùa thu trút lá để cây giữ sức qua đông, biết đặt xuống nỗi bận tâm cũ mới mở được khoảng trống đón sinh khí mới.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu văn học thiên nhiên phạm vi công cộng (John Muir, Boston & New York: Houghton Mifflin Company, bản in lại mở rộng 1909, bản quyền gốc 1901, Internet Archive). Chỉ dùng để suy ngẫm về cách nghỉ ngơi giữa không gian thoáng đãng, hít thở sâu, lau sạch lớp bụi lo âu tích tụ, đón nhận sự bình an từ thiên nhiên, khả năng đàn hồi phục hồi sau áp lực và buông nhẹ ưu phiền — không thay thế chẩn đoán y khoa hay đoán mệnh. Sau mỗi ngày dài, đi bộ 15 phút ngoài trời không cầm điện thoại để thả lỏng tâm trí.",
+      "author_context": {
+        "era_vi": "Ấn bản Boston & New York: Houghton Mifflin Company, 1909 (bản quyền gốc 1901 · IA)",
+        "authors_vi": "John Muir (1909 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Hàng nghìn người mệt mỏi và căng thẳng thần kinh giữa nhịp sống vội vã đang nhận ra rằng trở về với núi rừng thiên nhiên cũng giống như trở về nhà; hơi thở dài và sâu trong bầu không khí trong lành mang lại sức sống tự nhiên; sự bận rộn quá mức khiến con người phủ đầy lo âu như chiếc đồng hồ kẹt bụi; sự bình an của thiên nhiên sẽ thấm vào ta như ánh nắng thấm vào cây xanh; những cành cây uốn cong dưới tuyết dày sẽ lại bật thẳng khi tuyết tan; gió mới và sinh khí ngoài trời giúp nỗi bận tâm rơi rụng nhẹ nhàng như lá mùa thu.",
+        "polemical_target_vi": "Thói quen ép mình chạy liên tục trong không gian chật hẹp ồn ào cho tới khi thần thái kiệt sức, coi nghỉ ngơi ngoài trời là lãng phí và nhầm sự mệt mỏi tạm thời với bản chất cố định."
+      }
+    }
+  ]
+}

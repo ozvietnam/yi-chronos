@@ -1261,6 +1261,17 @@ const BRIDGES = [
     westView: "Từ bỏ ảo tưởng ép sửa đột ngột, giữ không gian đẹp trong ngoài và dùng sự tử tế chân thành để nuôi dưỡng mầm thiện bên trong.",
     action: "Chọn 1 thói quen nhỏ gắn với lý do tích cực, đổi nhẹ môi trường xung quanh và kiên trì 30 ngày không tự trách nóng vội.",
   },
+  {
+    id: "tam-thuat-john-muir-1909",
+    short: "Tĩnh lặng & Phục hồi",
+    eastSource: "Quản Tử · Tâm Thuật Thượng",
+    eastQuote: "“Khi bồn chồn chất đầy thì mắt không thấy rõ, tai không nghe thấu; tĩnh mới tinh rõ, việc qua rồi thì buông nhẹ.”",
+    eastView: "Tự soi lại trạng thái của mình trước khi nhìn người, tách khỏi yêu–ghét thiên lệch và giữ nhịp thở bình tĩnh trước khi đáp lời.",
+    westSource: "John Muir (1909)",
+    westQuote: "“Sự bình an của thiên nhiên sẽ thấm vào bạn như ánh nắng thấm vào cây xanh; nỗi bận tâm rơi xuống nhẹ nhàng như lá mùa thu.”",
+    westView: "Mệt mỏi giữa đô thị như chiếc đồng hồ phủ bụi; bước ra khoảng xanh thở sâu giúp thân và thần khí bật thẳng trở lại như cành cây sau tuyết tan.",
+    action: "Cuối ngày đi bộ 15 phút ngoài trời không nhìn màn hình, thở chậm 5 nhịp để đặt xuống lo âu hôm cũ.",
+  },
 ];
 
 const selectedId = ref("fold");
