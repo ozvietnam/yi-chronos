@@ -1,0 +1,26 @@
+{
+  "book_id": "bat-tu-lan-dai-dieu-tuyen-ma-huy-phu-pd",
+  "title_vi": "Ma Huy Phú & Lan Đài Diệu Tuyển (Cổ Kim Đồ Thư Tập Thành · Quyển 591–592)",
+  "title_orig": "Ma Huy Phu & Lan Dai Dieu Tuyen (Co Kim Do Thu Tap Thanh · Quyen 591–592)",
+  "author": "Cổ nhân Tống–Nguyên · Khâm Định Cổ Kim Đồ Thư Tập Thành (Thanh)",
+  "author_vi": "Cổ nhân Tống–Nguyên · Tổng toản Khâm Định Cổ Kim Đồ Thư Tập Thành (Thanh)",
+  "era_vi": "Tống – Nguyên – Thanh (Khâm Định Cổ Kim Đồ Thư Tập Thành · Tinh Mệnh Bộ · Quyển 591–592)",
+  "school": "bat_tu",
+  "subject_id": "bat_tu",
+  "source_edition": "Khâm Định Cổ Kim Đồ Thư Tập Thành · Bác Vật Hối Biên · Nghệ Thuật Điển · Tinh Mệnh Bộ Hối Khảo 27–28 · Quyển 591–592",
+  "source_url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8F%A4%E4%BB%8A%E5%9C%96%E6%9B%B8%E9%9B%86%E6%88%90/%E5%8D%9A%E7%89%A9%E5%BD%99%E7%B7%A8/%E8%97%9D%E8%A1%93%E5%85%B8/%E7%AC%AC591%E5%8D%B7",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Quyển 591–592 Tinh Mệnh Bộ (Ma Huy Phú và Lan Đài Diệu Tuyển Thượng–Trung–Hạ): 600 dòng sạch, 21.446 ký tự thô / 21.434 bỏ thẻ / 20.739 không trắng, 16.954 chữ Hán thông dụng hoàn toàn, 3 mục khảo chứng và 0 ký tự vùng dùng riêng. Tủ sách Tứ Trụ — Bát Tự.",
+  "bytes_utf8": 18470
+}
