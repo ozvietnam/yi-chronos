@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-royce-1908-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Josiah Royce · The Philosophy of Loyalty (New York: Macmillan, 1908) về tận tâm tự nguyện, tự chủ cảm xúc, không giao phó bổn phận cho uy quyền ngoài, hành động đều đặn và phẩm giá nhân cách trung tín.",
+  "monographs": [
+    {
+      "slug": "ry-01-tan-tam-tu-nguyen-thiet-thuc-va-ben-bi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Lòng gắn bó chân chính là sự tận tâm tự nguyện, thiết thực và trọn vẹn với một mục tiêu có ý nghĩa",
+      "title_zh": "The Philosophy of Loyalty (1908) · Lecture II",
+      "primary_source_url": "https://archive.org/details/philosophyloyal00roycuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "the willing and practical and thoroughgoing devotion of a person to a cause.",
+      "summary_vi": "Định nghĩa kinh điển của Harvard 1908 về Tâm & Ngôn hành: nhân cách không hiện ra trong lời nói hoa mỹ mà trong việc tự nguyện làm bền bỉ từng việc nhỏ có ích — đối chiếu trực tiếp với tình bạn gắn bó trong Liệt Tử · Lực Mệnh (#165).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu đạo đức học phạm vi công cộng (Josiah Royce, New York: Macmillan, 1908, Internet Archive). Chỉ dùng để đối chiếu tinh thần gắn bó bền bỉ với điều tử tế, tự chủ hành vi, xây dựng kế hoạch sống có lý trí và tôn trọng phẩm giá của bản thân lẫn cộng đồng — không thay thế chẩn đoán y khoa hay đoán mệnh. Phẩm giá con người tỏa sáng qua những cam kết tự nguyện có ích.",
+      "author_context": {
+        "era_vi": "Ấn bản đầu 1908 (bài giảng Harvard), New York: The Macmillan Company (Internet Archive)",
+        "authors_vi": "Josiah Royce (1908 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Lòng gắn bó chân chính là sự tận tâm tự nguyện, thiết thực và bền bỉ; không có sự tự chủ thì không có sự vững vàng; mỗi cá nhân tự lý giải kế hoạch sống của riêng mình; hành động kiên trì phục vụ mục tiêu tử tế làm rõ nhân cách; chạy theo hứng thú thoáng qua không tạo ra thành quả bền; phẩm giá cá nhân tỏa sáng từ sự trung tín.",
+        "polemical_target_vi": "Sống thụ động đổ lỗi cho hoàn cảnh hay uy quyền bên ngoài, để cảm xúc nhất thời cuốn đi và đánh giá nhân cách bằng vẻ ngoài thay vì cam kết thực tế."
+      }
+    },
+    {
+      "slug": "ry-02-khong-co-tu-chu-thi-khong-co-vung-vang",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Không có sự tự chủ thì không thể có lòng gắn bó bền vững — người vững vàng không chỉ chạy theo bốc đồng",
+      "title_zh": "The Philosophy of Loyalty (1908) · Lecture I",
+      "primary_source_url": "https://archive.org/details/philosophyloyal00roycuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Loyalty without self-control is impossible.",
+      "summary_vi": "Giữa hoàn cảnh thay đổi thất thường (Lực Mệnh #165), khả năng giữ nhịp cảm xúc và hành động tự chủ (self-control) là điểm tựa rõ nhất làm nên sự bình tĩnh trên nét mặt lẫn sự ổn định trong giọng nói.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu đạo đức học phạm vi công cộng (Josiah Royce, New York: Macmillan, 1908, Internet Archive). Chỉ dùng để đối chiếu tinh thần gắn bó bền bỉ với điều tử tế, tự chủ hành vi, xây dựng kế hoạch sống có lý trí và tôn trọng phẩm giá của bản thân lẫn cộng đồng — không thay thế chẩn đoán y khoa hay đoán mệnh. Rèn tự chủ mỗi ngày là bước trực tiếp nhất nuôi dưỡng thần thái vững vàng.",
+      "author_context": {
+        "era_vi": "Ấn bản đầu 1908 (bài giảng Harvard), New York: The Macmillan Company (Internet Archive)",
+        "authors_vi": "Josiah Royce (1908 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Lòng gắn bó chân chính là sự tận tâm tự nguyện, thiết thực và bền bỉ; không có sự tự chủ thì không có sự vững vàng; mỗi cá nhân tự lý giải kế hoạch sống của riêng mình; hành động kiên trì phục vụ mục tiêu tử tế làm rõ nhân cách; chạy theo hứng thú thoáng qua không tạo ra thành quả bền; phẩm giá cá nhân tỏa sáng từ sự trung tín.",
+        "polemical_target_vi": "Sống thụ động đổ lỗi cho hoàn cảnh hay uy quyền bên ngoài, để cảm xúc nhất thời cuốn đi và đánh giá nhân cách bằng vẻ ngoài thay vì cam kết thực tế."
+      }
+    },
+    {
+      "slug": "ry-03-khong-uy-quyen-nao-thay-ta-chon-ke-hoach-song",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Không một quyền uy bên ngoài nào có thể tự thay ta tìm ra lý do chân thực cho bổn phận và kế hoạch sống của mình",
+      "title_zh": "The Philosophy of Loyalty (1908) · Lecture I",
+      "primary_source_url": "https://archive.org/details/philosophyloyal00roycuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "No outer authority can ever give me the true rea son for my duty.",
+      "summary_vi": "(Lưu ý: giữ nguyên khoảng trắng OCR của bản quét gốc: rea son.) Câu nói chốt hạ triết lý tự chủ: chẳng lời bói hay lời phán bên ngoài nào sống thay được cuộc đời ta — chỉ chính ta mới chịu trách nhiệm chọn điều mình xem là đáng giữ.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu đạo đức học phạm vi công cộng (Josiah Royce, New York: Macmillan, 1908, Internet Archive). Chỉ dùng để đối chiếu tinh thần gắn bó bền bỉ với điều tử tế, tự chủ hành vi, xây dựng kế hoạch sống có lý trí và tôn trọng phẩm giá của bản thân lẫn cộng đồng — không thay thế chẩn đoán y khoa hay đoán mệnh. Cấm giao phó quyết định sống của mình cho bất kỳ lời phán ngoại hình nào.",
+      "author_context": {
+        "era_vi": "Ấn bản đầu 1908 (bài giảng Harvard), New York: The Macmillan Company (Internet Archive)",
+        "authors_vi": "Josiah Royce (1908 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Lòng gắn bó chân chính là sự tận tâm tự nguyện, thiết thực và bền bỉ; không có sự tự chủ thì không có sự vững vàng; mỗi cá nhân tự lý giải kế hoạch sống của riêng mình; hành động kiên trì phục vụ mục tiêu tử tế làm rõ nhân cách; chạy theo hứng thú thoáng qua không tạo ra thành quả bền; phẩm giá cá nhân tỏa sáng từ sự trung tín.",
+        "polemical_target_vi": "Sống thụ động đổ lỗi cho hoàn cảnh hay uy quyền bên ngoài, để cảm xúc nhất thời cuốn đi và đánh giá nhân cách bằng vẻ ngoài thay vì cam kết thực tế."
+      }
+    },
+    {
+      "slug": "ry-04-kien-tri-phuc-vu-muc-tieu-tu-te",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Thể hiện lòng gắn bó bằng cách thiết thực, bền bỉ qua hành động đều đặn phụng sự mục tiêu chung",
+      "title_zh": "The Philosophy of Loyalty (1908) · Lecture I",
+      "primary_source_url": "https://archive.org/details/philosophyloyal00roycuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "acting steadily in the service of his cause.",
+      "summary_vi": "Đồng điệu cùng 以賢下人 (Lực Mệnh #165): sức mạnh của một con người nằm ở độ đều đặn âm thầm — hôm nay làm tốt phần việc nhỏ, tôn trọng người cùng đường, ngày mai tiếp tục như thế.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu đạo đức học phạm vi công cộng (Josiah Royce, New York: Macmillan, 1908, Internet Archive). Chỉ dùng để đối chiếu tinh thần gắn bó bền bỉ với điều tử tế, tự chủ hành vi, xây dựng kế hoạch sống có lý trí và tôn trọng phẩm giá của bản thân lẫn cộng đồng — không thay thế chẩn đoán y khoa hay đoán mệnh. Đánh giá con người qua chuỗi hành động bền bỉ, không qua một bức ảnh lẻ.",
+      "author_context": {
+        "era_vi": "Ấn bản đầu 1908 (bài giảng Harvard), New York: The Macmillan Company (Internet Archive)",
+        "authors_vi": "Josiah Royce (1908 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Lòng gắn bó chân chính là sự tận tâm tự nguyện, thiết thực và bền bỉ; không có sự tự chủ thì không có sự vững vàng; mỗi cá nhân tự lý giải kế hoạch sống của riêng mình; hành động kiên trì phục vụ mục tiêu tử tế làm rõ nhân cách; chạy theo hứng thú thoáng qua không tạo ra thành quả bền; phẩm giá cá nhân tỏa sáng từ sự trung tín.",
+        "polemical_target_vi": "Sống thụ động đổ lỗi cho hoàn cảnh hay uy quyền bên ngoài, để cảm xúc nhất thời cuốn đi và đánh giá nhân cách bằng vẻ ngoài thay vì cam kết thực tế."
+      }
+    },
+    {
+      "slug": "ry-05-hung-thu-thoang-qua-khong-lam-nen-viec-ben",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Kẻ chỉ bị cuốn theo hứng thú thoáng qua sẽ không làm nên được công việc nào vững chãi",
+      "title_zh": "The Philosophy of Loyalty (1908) · Lecture III",
+      "primary_source_url": "https://archive.org/details/philosophyloyal00roycuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "whoever is the mere prey of this passing interest does no steady work.",
+      "summary_vi": "Khi tâm trí nhảy liên tục từ lo âu này sang so sánh khác (Bắc Cung Tử #165), cơ thể mệt và kết quả rời rạc. Chọn ít mục tiêu đáng quý và giữ lâu giúp nét mặt bớt căng, cuộc sống sáng tỏ hơn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu đạo đức học phạm vi công cộng (Josiah Royce, New York: Macmillan, 1908, Internet Archive). Chỉ dùng để đối chiếu tinh thần gắn bó bền bỉ với điều tử tế, tự chủ hành vi, xây dựng kế hoạch sống có lý trí và tôn trọng phẩm giá của bản thân lẫn cộng đồng — không thay thế chẩn đoán y khoa hay đoán mệnh. Giữ nhịp chậm và đều luôn đi xa hơn những cú bứt tốc nóng vội.",
+      "author_context": {
+        "era_vi": "Ấn bản đầu 1908 (bài giảng Harvard), New York: The Macmillan Company (Internet Archive)",
+        "authors_vi": "Josiah Royce (1908 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Lòng gắn bó chân chính là sự tận tâm tự nguyện, thiết thực và bền bỉ; không có sự tự chủ thì không có sự vững vàng; mỗi cá nhân tự lý giải kế hoạch sống của riêng mình; hành động kiên trì phục vụ mục tiêu tử tế làm rõ nhân cách; chạy theo hứng thú thoáng qua không tạo ra thành quả bền; phẩm giá cá nhân tỏa sáng từ sự trung tín.",
+        "polemical_target_vi": "Sống thụ động đổ lỗi cho hoàn cảnh hay uy quyền bên ngoài, để cảm xúc nhất thời cuốn đi và đánh giá nhân cách bằng vẻ ngoài thay vì cam kết thực tế."
+      }
+    },
+    {
+      "slug": "ry-06-pham-gia-ca-nhan-cua-nhan-cach-trung-tin",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Phẩm giá và giá trị riêng của một nhân cách trung tín luôn được nhìn rõ nhất qua các hành vi thực tế",
+      "title_zh": "The Philosophy of Loyalty (1908) · Lecture III",
+      "primary_source_url": "https://archive.org/details/philosophyloyal00roycuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "The personal dignity and worth of a loyal character can best be appre ciated by means of illustrations.",
+      "summary_vi": "(Giữ nguyên khoảng trắng OCR: appre ciated.) Khép trọn cặp #83 (166/166 ấn phẩm!): dù hoàn cảnh ngoài kia không bao giờ hoàn toàn theo ý mình, nhân cách tự chủ, giữ lời và biết thương người luôn là nét tướng đẹp nhất chẳng bao giờ phai.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu đạo đức học phạm vi công cộng (Josiah Royce, New York: Macmillan, 1908, Internet Archive). Chỉ dùng để đối chiếu tinh thần gắn bó bền bỉ với điều tử tế, tự chủ hành vi, xây dựng kế hoạch sống có lý trí và tôn trọng phẩm giá của bản thân lẫn cộng đồng — không thay thế chẩn đoán y khoa hay đoán mệnh. Tư liệu đạo đức học để tự phản tư; không thay thế y khoa hay đoán mệnh.",
+      "author_context": {
+        "era_vi": "Ấn bản đầu 1908 (bài giảng Harvard), New York: The Macmillan Company (Internet Archive)",
+        "authors_vi": "Josiah Royce (1908 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Lòng gắn bó chân chính là sự tận tâm tự nguyện, thiết thực và bền bỉ; không có sự tự chủ thì không có sự vững vàng; mỗi cá nhân tự lý giải kế hoạch sống của riêng mình; hành động kiên trì phục vụ mục tiêu tử tế làm rõ nhân cách; chạy theo hứng thú thoáng qua không tạo ra thành quả bền; phẩm giá cá nhân tỏa sáng từ sự trung tín.",
+        "polemical_target_vi": "Sống thụ động đổ lỗi cho hoàn cảnh hay uy quyền bên ngoài, để cảm xúc nhất thời cuốn đi và đánh giá nhân cách bằng vẻ ngoài thay vì cam kết thực tế."
+      }
+    }
+  ]
+}

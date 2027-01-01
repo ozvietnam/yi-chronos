@@ -1,0 +1,21 @@
+{
+  "book_id": "nhan-tuong-royce-1908-pd",
+  "title_vi": "Josiah Royce · Gắn Bó (1908)",
+  "title_orig": "The Philosophy of Loyalty (1908)",
+  "author": "Josiah Royce (1908 · Song ngữ Anh–Việt)",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "en",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-royce-1908-v1.0.pdf",
+  "sources_http_200": [
+    "https://archive.org/details/philosophyloyal00roycuoft"
+  ],
+  "monograph_count": 6,
+  "total_pages": 8,
+  "pdf_pages": 8,
+  "pdf_bytes": 271751,
+  "chars": 5663
+}

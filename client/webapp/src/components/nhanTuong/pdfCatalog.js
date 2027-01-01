@@ -1,4 +1,4 @@
-// Danh mục tường minh 164 ấn phẩm PDF cổ điển công cộng (82 Á Đông · 82 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
+// Danh mục tường minh 166 ấn phẩm PDF cổ điển công cộng (83 Á Đông · 83 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
 export const PDF_CATALOG = [
   {
     "id": "nhan-tuong-linh-khu-ngu-sac-pd",
@@ -983,5 +983,17 @@ export const PDF_CATALOG = [
     "tradition": "tay",
     "title": "Thomas Reid · Tâm Trí (1823)",
     "sub": "8 tr A5 · Nét mặt–giọng nói–tư thế & sự chính trực kiểm chứng"
+  },
+  {
+    "id": "nhan-tuong-liet-tu-luc-menh-pd",
+    "tradition": "dong",
+    "title": "Liệt Tử · Lực Mệnh Thiên",
+    "sub": "8 tr A5 · Tình bạn thấu hiểu, khiêm cung & điều độ sinh hoạt"
+  },
+  {
+    "id": "nhan-tuong-royce-1908-pd",
+    "tradition": "tay",
+    "title": "Josiah Royce · Gắn Bó (1908)",
+    "sub": "8 tr A5 · Tự chủ, kế hoạch sống chủ động & phẩm giá nhân cách"
   }
 ];
