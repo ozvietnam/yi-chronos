@@ -2,20 +2,29 @@
 """Hồi quy Ca 387 trên `POST /api/cross-paradigm/tong-van-2027`:
 1. `[387-TV27-PD-01]`: `ha_lac.active_stage.loi_hao_source` không dính `Ngô Tất Tố`,
    `Kinh Dịch trọn bộ` hay số trang `tr. `, chỉ giữ nguồn phạm vi công cộng.
-2. `[387-TV27-BARNUM-01]`: 4 hồ sơ đối nghịch P1..P4 đạt `Jaccard 4-gram < 0.35` trên cả 6/6 cặp,
-   `bat_tu.thanh_troc_label_vi` không còn hậu tố `(Hỗn)`/`(Thanh)`/`(Trọc)`,
-   và `bat_tu.thap_than_plain_vi` cung cấp nhãn đời thường không phá key cũ `thap_than_vs_dm`.
+2. `[387-TV27-BARNUM-01]`:
+   - 4 hồ sơ đối nghịch P1..P4 đạt `Jaccard 4-gram < 0.35` trên cả 6/6 cặp;
+   - `N1` nam vs `N4` nữ cùng ngày giờ sinh đạt `Jaccard 4-gram < 0.45` (ưu tiên `< 0.40`)
+     với cùng một khung diễn đạt trung thực;
+   - `bat_tu.thanh_troc_label_vi` không còn hậu tố `(Hỗn)`/`(Thanh)`/`(Trọc)`;
+   - `bat_tu.thap_than_plain_vi` bổ sung nhãn đời thường không phá key cũ `thap_than_vs_dm`;
+   - 60 ngày mẫu (gồm `Thất Sát`: `1967-08-25`, `1989-05-21`, `2000-04-03`, `2011-02-15`)
+     không có lỗi ngữ pháp ghép câu;
+   - Kiểm `active_stage=None` (`1910-01-15`) và ReDoS `< 50 ms` trên 40.000 khoảng trắng.
 """
 from __future__ import annotations
 
 import itertools
 import re
+import time
 import unicodedata
+from datetime import date, timedelta
 
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 from api.cross_paradigm import router
+from engine.cross_paradigm.tong_van_2027 import _clean_thanh_troc_label, build_tong_van_dinh_mui_2027
 
 _app = FastAPI()
 _app.include_router(router)
@@ -30,6 +39,15 @@ _PROFILES = {
 
 _FORBIDDEN_SOURCES = ("ngô tất tố", "kinh dịch trọn bộ", "tr. ")
 _FORBIDDEN_THANH_TROC = ("(hỗn)", "(thanh)", "(trọc)")
+_BAD_GRAMMAR = (
+    "ưu tiên cần",
+    "trọng tâm là cần",
+    "nên cần",
+    "hợp cần",
+    "nổi rõ ở vững vàng",
+    "lực nâng",
+    "đang mở",
+)
 _HAN_RE = re.compile(r"[\u4e00-\u9fff]+")
 _FEAR_RE = re.compile(r"\b(tai họa|đại hung|chết chóc|phá sản)\b", re.IGNORECASE)
 
@@ -80,9 +98,10 @@ def test_387_tv27_pd_source_and_plain_labels() -> None:
 
         summary = body["synthesis"]["plain_summary_vi"]
         assert summary.strip()
+        assert "Đinh Mùi 2027" in summary, (key, summary)
+        assert "Nền Tết 2027 Quải → Đại Tráng" in summary, (key, summary)
         assert not _HAN_RE.search(summary), (key, summary)
         assert not _FEAR_RE.search(summary), (key, summary)
-        # Không lộ ngày/năm sinh
         date_part = payload["birth_datetime_local"].split("T")[0]
         assert date_part not in summary and date_part[:4] not in summary, (key, summary)
         summaries[key] = summary
@@ -93,11 +112,72 @@ def test_387_tv27_pd_source_and_plain_labels() -> None:
         assert score < 0.35, f"{a}-{b}: Jaccard 4-gram = {score:.4f} >= 0.35"
 
 
-def test_387_tv27_thanh_troc_fallback_strips_all_suffixes() -> None:
-    from engine.cross_paradigm.tong_van_2027 import _clean_thanh_troc_label
+def test_387_tv27_same_birth_diff_gender_honest_separation() -> None:
+    n1 = _client.post(
+        "/api/cross-paradigm/tong-van-2027",
+        json={"birth_datetime_local": "1990-05-15T10:30", "gender": "nam"},
+    ).json()["synthesis"]["plain_summary_vi"]
+    n4 = _client.post(
+        "/api/cross-paradigm/tong-van-2027",
+        json={"birth_datetime_local": "1990-05-15T10:30", "gender": "nu"},
+    ).json()["synthesis"]["plain_summary_vi"]
+    score = _jaccard_4gram(n1, n4)
+    assert score < 0.40, f"N1-N4: Jaccard 4-gram = {score:.4f} >= 0.40"
 
+
+def test_387_tv27_60_dates_no_grammar_glitches_and_edge_age() -> None:
+    must_dates = [
+        "1967-08-25T09:00",
+        "1989-05-21T10:30",
+        "2000-04-03T14:00",
+        "2011-02-15T08:15",
+    ]
+    start = date(1970, 1, 1)
+    sample_dates = must_dates + [
+        f"{(start + timedelta(days=i * 197)).isoformat()}T{(i % 24):02d}:{(i * 7 % 60):02d}"
+        for i in range(60 - len(must_dates))
+    ]
+    assert len(sample_dates) == 60
+    saw_that_sat = False
+    for idx, dt in enumerate(sample_dates):
+        gender = "nam" if idx % 2 == 0 else "nữ"
+        out = build_tong_van_dinh_mui_2027(
+            birth_datetime_local=dt,
+            gender=gender,
+            timezone="Asia/Ho_Chi_Minh",
+        )
+        if out["bat_tu"].get("thap_than_vs_dm") == "Thất Sát":
+            saw_that_sat = True
+        summary = out["synthesis"]["plain_summary_vi"]
+        low = summary.lower()
+        for bad in _BAD_GRAMMAR:
+            assert bad not in low, (dt, bad, summary)
+        tt_lbl = (out["bat_tu"].get("thanh_troc_label_vi") or "").lower()
+        for bad in _FORBIDDEN_THANH_TROC:
+            assert bad not in tt_lbl, (dt, bad, tt_lbl)
+        assert not _HAN_RE.search(summary), (dt, summary)
+        assert not _FEAR_RE.search(summary), (dt, summary)
+    assert saw_that_sat, "Danh sách 60 ngày mẫu phải có ít nhất 1 hồ sơ Thất Sát"
+
+    # Biên tuổi ngoài dải chặng mẫu
+    edge = build_tong_van_dinh_mui_2027(
+        birth_datetime_local="1910-01-15T07:00",
+        gender="nam",
+        timezone="Asia/Ho_Chi_Minh",
+    )
+    assert edge["ha_lac"]["active_stage"] is None
+    assert "ngoài dải chặng mẫu" in edge["synthesis"]["plain_summary_vi"]
+
+
+def test_387_tv27_thanh_troc_fallback_and_redos_guard() -> None:
     assert _clean_thanh_troc_label("thanh", "Mạch rõ, cân đối (Thanh)") == "Rõ ràng, thuận nhịp"
     assert _clean_thanh_troc_label("hon", "Đan xen, cần điều tiết (Hỗn)") == "Đan xen, cần điều tiết"
     assert _clean_thanh_troc_label("troc", "Nhiều lực đối chọi, cần thông khí (Trọc)") == "Nhiều lực kéo ngược, cần sắp xếp"
     assert _clean_thanh_troc_label("", "Nhịp vừa phải (Hỗn)") == "Nhịp vừa phải"
     assert _clean_thanh_troc_label(None, None) is None
+
+    evil = "abc" + (" " * 40000) + "x"
+    t0 = time.perf_counter()
+    assert _clean_thanh_troc_label("", evil) == evil
+    elapsed_ms = (time.perf_counter() - t0) * 1000.0
+    assert elapsed_ms < 50.0, f"ReDoS chậm: {elapsed_ms:.2f} ms"

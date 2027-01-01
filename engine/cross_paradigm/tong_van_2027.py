@@ -49,7 +49,7 @@ _THANH_TROC_PLAIN_BY_LEVEL = {
     "troc": "Nhiều lực kéo ngược, cần sắp xếp",
 }
 
-_THANH_TROC_SUFFIX_RE = re.compile(r"\s*\((?:Thanh|Hỗn|Trọc)\)\s*$", re.IGNORECASE)
+_THANH_TROC_SUFFIX_RE = re.compile(r"\((?:Thanh|Hỗn|Trọc)\)$", re.IGNORECASE)
 
 
 def _clean_thanh_troc_label(level: Any, raw_label: Any) -> str | None:
@@ -59,7 +59,7 @@ def _clean_thanh_troc_label(level: Any, raw_label: Any) -> str | None:
     s = unicodedata.normalize("NFC", str(raw_label or "")).strip()
     if not s:
         return None
-    cleaned = _THANH_TROC_SUFFIX_RE.sub("", s).strip()
+    cleaned = _THANH_TROC_SUFFIX_RE.sub("", s).rstrip()
     return cleaned or None
 
 
@@ -211,7 +211,9 @@ def _build_ha_lac_2027(
     if active_stage is not None:
         lh = _dict(active_stage.get("loi_hao"))
         hex_side = active_stage.get("hexagram")
-        stage_quai = tt.get("name_vi") if hex_side == "tien" else ht.get("name_vi")
+        stage_quai_obj = tt if hex_side == "tien" else ht
+        stage_quai = stage_quai_obj.get("name_vi")
+        stage_quai_idx = stage_quai_obj.get("king_wen_index")
         loi_kinh_nay = str(lh.get("loi_kinh_nay") or "").strip()
         stage_summary = {
             "hexagram": hex_side,
@@ -223,13 +225,15 @@ def _build_ha_lac_2027(
             "loi_hao_text": lh.get("loi_kinh") or None,
             "loi_hao_source": _safe_loi_hao_source(lh.get("source")),
         }
+    else:
+        stage_quai_idx = None
     public = {
         "age_2027": age_2027,
         "tien_thien_quai": tt.get("name_vi"),
         "hau_thien_quai": ht.get("name_vi"),
         "active_stage": stage_summary,
     }
-    return public, {"loi_kinh_nay": loi_kinh_nay}
+    return public, {"loi_kinh_nay": loi_kinh_nay, "quai_index": stage_quai_idx}
 
 
 def _build_mai_hoa_tet_2027(tz_name: str, tet_moment_iso: str) -> dict[str, Any]:
@@ -250,6 +254,25 @@ def _build_mai_hoa_tet_2027(tz_name: str, tet_moment_iso: str) -> dict[str, Any]
     }
 
 
+def _hexagram_que_nay(king_wen_index: Any) -> str:
+    if not isinstance(king_wen_index, int) or not (1 <= king_wen_index <= 64):
+        return ""
+    try:
+        from core.loi_kinh import bang
+
+        rec = bang().get(king_wen_index) or {}
+        return str(_dict(rec.get("que")).get("nay") or "").strip()
+    except Exception:
+        return ""
+
+
+def _ensure_period(text: str) -> str:
+    s = str(text or "").strip()
+    if not s:
+        return ""
+    return s if s[-1] in ".!?" else f"{s}."
+
+
 def _compose_plain_summary_vi(
     bt_2027: dict[str, Any],
     bt_ctx: dict[str, Any],
@@ -257,7 +280,13 @@ def _compose_plain_summary_vi(
     hl_ctx: dict[str, Any],
     mh_tet: dict[str, Any],
 ) -> str:
-    """Dựng tóm tắt thuần Việt gắn dữ liệu riêng từng hồ sơ, tránh câu mẫu rập khuôn."""
+    """Dựng tóm tắt thuần Việt trung thực từ dữ liệu riêng của từng hồ sơ.
+
+    - Dùng MỘT khung thống nhất cho quẻ Tết Mai Hoa (không xoay từ đồng nghĩa theo hành).
+    - Khác biệt đến hoàn toàn từ dữ liệu thật của lá số (Nhật chủ, tỷ lệ nội lực,
+      Đại vận, Thập Thần đời thường + lời điều tiết, quẻ/hào Hà Lạc + lời quẻ/lời hào,
+      cân bằng Ngũ Hành riêng).
+    """
     day_el = bt_ctx.get("day_element") or ""
     day_stem = bt_ctx.get("day_stem") or ""
     can_plain = bt_ctx.get("can_plain") or {}
@@ -272,120 +301,91 @@ def _compose_plain_summary_vi(
     balance_txt = _lc_first(bt_2027.get("thanh_troc_label_vi") or "")
     dv = bt_2027.get("current_dai_van") or {}
     dv_span = (
-        f"{dv['stem']} {dv['branch']} ({dv['start_age']}–{dv['end_age']} tuổi)"
+        f"đại vận {dv['stem']} {dv['branch']} ({dv['start_age']}–{dv['end_age']} tuổi)"
         if dv.get("stem") and dv.get("branch") and dv.get("start_age") is not None and dv.get("end_age") is not None
         else ""
     )
     can_label = _lc_first(can_plain.get("plain_label") or "")
     tt_label = _lc_first(tt_plain.get("plain_label") or "")
-    tt_tip = _lc_first(str(tt_plain.get("dieu_tiet") or "").rstrip("."))
+    tt_tip = _ensure_period(str(tt_plain.get("dieu_tiet") or ""))
     verdict_code = str(bt_2027.get("verdict") or "bình").strip().lower()
 
-    # Câu 1: Nền bản chất & cân bằng lực (đổi cách diễn theo hành ngày sinh để giảm trùng cụm)
-    el_openers = {
-        "kim": (
-            f"Bản sắc {day_stem} kim thiên về {can_label}",
-            f"nội lực {pct_txt}" if pct_txt else "",
-            f"nhịp nền {balance_txt}" if balance_txt else "",
-        ),
-        "mộc": (
-            f"Khí chất {day_stem} mộc vốn {can_label}",
-            f"độ tự chủ {pct_txt}" if pct_txt else "",
-            f"bố cục {balance_txt}" if balance_txt else "",
-        ),
-        "hỏa": (
-            f"Nền {day_stem} hỏa mang nét {can_label}",
-            f"lực gốc {pct_txt}" if pct_txt else "",
-            f"thế {balance_txt}" if balance_txt else "",
-        ),
-        "thủy": (
-            f"Đặc trưng {day_stem} thủy hướng tới {can_label}",
-            f"mức tự lực {pct_txt}" if pct_txt else "",
-            f"cấu trúc {balance_txt}" if balance_txt else "",
-        ),
-        "thổ": (
-            f"Chất {day_stem} thổ nổi rõ ở {can_label}",
-            f"tỷ lệ tự thân {pct_txt}" if pct_txt else "",
-            f"mạch {balance_txt}" if balance_txt else "",
-        ),
-    }
-    head, p_part, b_part = el_openers.get(
-        day_el,
-        (
-            f"Nền {day_stem} {day_el}".strip(),
-            f"nội lực {pct_txt}" if pct_txt else "",
-            f"nhịp {balance_txt}" if balance_txt else "",
-        ),
-    )
-    meta = ", ".join(x for x in (p_part, b_part) if x)
+    # Câu 1: Nhật chủ + bản chất + nội lực + tổng thể (một khung thống nhất, rõ chủ ngữ)
+    meta_parts = [
+        f"nội lực {pct_txt}" if pct_txt else "",
+        f"tổng thể: {balance_txt}" if balance_txt else "",
+    ]
+    meta = "; ".join(x for x in meta_parts if x)
+    subject = f"Nhật chủ {day_stem} {day_el}".strip()
+    if can_label:
+        head = f"{subject} mang nét {can_label}" if day_el == "thổ" else f"{subject}: {can_label}"
+    else:
+        head = subject
     s1 = f"{head} ({meta})." if meta else f"{head}."
 
-    # Câu 2: Vai trò riêng & hành cần bồi/giảm tải + hướng hành động
+    # Câu 2: Đại vận hiện tại + Lưu niên Đinh Mùi 2027 (chỉ đổi theo kết luận verdict thực tế)
     matched_dung = dung_el if dung_el in year_els else ""
     matched_hy = hy_el if hy_el in year_els else ""
     matched_ky = ky_el if ky_el in year_els else ""
-    if tt_label:
-        if verdict_code == "thuận" and matched_dung:
-            if day_el == "kim":
-                yr_clause = f"năm mang sắc thái {tt_label}, khớp hướng hành {matched_dung} nên bồi đắp"
-                lead_in = f"Bước vào Đinh Mùi ở quãng {dv_span}," if dv_span else "Bước vào Đinh Mùi,"
-                tip_lead = f"trọng tâm là {tt_tip}" if tt_tip else ""
-            else:
-                yr_clause = f"nổi bật {tt_label} cùng lực nâng {matched_dung} đang mở"
-                lead_in = f"Vào chặng {dv_span}," if dv_span else "Trong kỳ này,"
-                tip_lead = f"nên {tt_tip}" if tt_tip else ""
-        elif verdict_code == "thuận nhẹ" and matched_hy:
-            lead_in = f"Đi cùng {dv_span}," if dv_span else "Qua dịp này,"
-            yr_clause = f"sắc thái {tt_label} được hành {matched_hy} đỡ nhẹ"
-            tip_lead = f"hợp {tt_tip}" if tt_tip else ""
-        elif verdict_code in ("thử thách", "nghịch") and matched_ky:
-            lead_in = f"Giữa chu kỳ {dv_span}," if dv_span else "Giữa nhịp hiện tại,"
-            yr_clause = f"chủ đề {tt_label} chạm vùng {matched_ky} dễ gây tải"
-            tip_lead = f"cách điều phối là {tt_tip}" if tt_tip else ""
-        elif verdict_code == "hỗn tạp":
-            lead_in = f"Ở vận {dv_span}," if dv_span else "Ở nhịp này,"
-            yr_clause = f"màu sắc {tt_label} đan xen cả phần nâng lẫn phần dễ mỏi"
-            tip_lead = f"ưu tiên {tt_tip}" if tt_tip else ""
-        else:
-            lead_in = f"Đứng ở giai đoạn {dv_span}," if dv_span else "Ở thế cân bằng,"
-            yr_clause = f"mọi việc xoay quanh {tt_label} ở mức trung hòa"
-            tip_lead = f"gợi ý ứng xử: {tt_tip}" if tt_tip else ""
+    if verdict_code == "thuận" and matched_dung:
+        rel_txt = f"hành {matched_dung} hỗ trợ trực tiếp mạch năm"
+    elif verdict_code == "thuận nhẹ" and matched_hy:
+        rel_txt = f"hành {matched_hy} nâng đỡ nhẹ mạch năm"
+    elif verdict_code in ("thử thách", "nghịch") and matched_ky:
+        rel_txt = f"hành {matched_ky} dễ tạo tải thêm"
+    elif verdict_code == "hỗn tạp":
+        rel_txt = "mạch năm có cả mặt thuận lợi lẫn mặt dễ quá tải"
     else:
-        lead_in = f"Đứng ở giai đoạn {dv_span}," if dv_span else "Ở thế cân bằng,"
-        yr_clause = _lc_first(bt_2027.get("verdict_label_vi") or "")
-        tip_lead = ""
-    yr_core = f"{lead_in} {yr_clause}".strip()
-    s2 = f"{yr_core}; {tip_lead}." if tip_lead else f"{yr_core}."
+        rel_txt = "mạch năm trung hòa, dễ chủ động điều chỉnh"
+    year_lead = f"Năm {bt_2027.get('year_can_chi') or 'Đinh Mùi'} {TARGET_YEAR}"
+    if dv_span:
+        year_lead = f"{year_lead} trên {dv_span}"
+    if tt_label:
+        s2 = f"{year_lead}: chủ đề {tt_label}, {rel_txt}."
+    else:
+        s2 = f"{year_lead}: {rel_txt}."
+    if tt_tip:
+        # Đặt nguyên văn câu điều tiết thành câu độc lập để không bao giờ sinh "ưu tiên cần..."
+        s2 = f"{s2} {tt_tip}"
 
-    # Câu 3: Chặng Hà Lạc & lời khuyên thực tiễn của chính hào đó
+    # Câu 3: Chặng Hà Lạc thật + lời quẻ gốc & lời hào đời thường (dấu câu chuẩn)
     stage = hl_2027.get("active_stage") or {}
-    gloss = _lc_first(str(hl_ctx.get("loi_kinh_nay") or "").rstrip("."))
+    tt_q = hl_2027.get("tien_thien_quai") or ""
+    ht_q = hl_2027.get("hau_thien_quai") or ""
     if stage.get("quai_name_vi") and stage.get("line_position"):
+        pair_hl = f"{tt_q} → {ht_q}" if (tt_q and ht_q) else stage["quai_name_vi"]
+        side_txt = "nền đầu" if stage.get("hexagram") == "tien" else "nhánh sau"
         span = f"{stage['age_start']}–{stage['age_end']} tuổi"
-        if stage.get("hexagram") == "hau":
-            s3_head = f"Nhánh về sau {stage['quai_name_vi']} hào {stage['line_position']} ({span}) nêu ý"
-        elif day_el in ("mộc", "thổ"):
-            s3_head = f"Chặng {stage['quai_name_vi']} hào {stage['line_position']} ({span}) dặn dò"
-        elif day_el == "thủy":
-            s3_head = f"Đoạn đường {stage['quai_name_vi']} hào {stage['line_position']} ({span}) nhắn"
-        else:
-            s3_head = f"Đoạn Hà Lạc {stage['quai_name_vi']} hào {stage['line_position']} ({span}) gợi nhắc"
-        s3 = f"{s3_head}: {gloss}." if gloss else f"{s3_head}."
+        s3 = f"Hà Lạc {pair_hl}, {side_txt} ở quẻ {stage['quai_name_vi']} hào {stage['line_position']} ({span})."
+        que_nay = _ensure_period(_hexagram_que_nay(hl_ctx.get("quai_index")))
+        hao_nay = _ensure_period(str(hl_ctx.get("loi_kinh_nay") or ""))
+        if que_nay:
+            s3 = f"{s3} Lời quẻ: {que_nay}"
+        if hao_nay:
+            s3 = f"{s3} Lời hào: {hao_nay}"
     else:
         s3 = f"Chặng Hà Lạc (tuổi âm {hl_2027['age_2027']}) đang nằm ngoài dải chặng mẫu."
 
-    # Câu 4: Kết nối ngắn Mai Hoa Tết + hành cân bằng (tránh chép nguyên khối 27 chữ giống hệt nhau)
+    # Câu 4: MỘT khung trung thực duy nhất cho quẻ Tết Mai Hoa + cân bằng Ngũ Hành riêng
     chanh = mh_tet.get("chanh_quai") or ""
     bien = mh_tet.get("bien_quai") or ""
     pair_mh = f"{chanh} → {bien}" if chanh and bien else chanh
-    closers = {
-        "kim": f"Đầu xuân {pair_mh} gợi giữ kỷ luật chắc, bớt phần {ky_el}." if ky_el else f"Đầu xuân {pair_mh} gợi giữ kỷ luật chắc.",
-        "mộc": f"Nền Tết {pair_mh} hợp gom lực đều, hạn chế {ky_el}." if ky_el else f"Nền Tết {pair_mh} hợp gom lực đều.",
-        "hỏa": f"Khí chung {pair_mh} khuyên chậm lại, bồi thêm {dung_el}." if dung_el else f"Khí chung {pair_mh} khuyên chậm lại.",
-        "thủy": f"Nhịp xuân {pair_mh} nên cân bằng, ưu tiên {dung_el} hơn {ky_el}." if (dung_el and ky_el) else f"Nhịp xuân {pair_mh} nên giữ cân bằng.",
-        "thổ": f"Sắc Tết {pair_mh} hợp củng cố nền, dưỡng {dung_el}." if dung_el else f"Sắc Tết {pair_mh} hợp củng cố nền.",
-    }
-    s4 = closers.get(day_el, f"Khí Tết {pair_mh} khuyến khích ổn định mục tiêu." if pair_mh else "")
+    moving = mh_tet.get("moving_line")
+    if pair_mh:
+        mh_head = f"Nền Tết {TARGET_YEAR} {pair_mh}" + (f" (hào {moving} động)" if moving else "")
+        mh_core = (
+            f"{mh_head}: dứt khoát nhưng giữ đường giữa"
+            if chanh == "Quải" and bien == "Đại Tráng"
+            else f"{mh_head}"
+        )
+        el_parts = []
+        if dung_el:
+            el_parts.append(f"bồi đắp {dung_el}")
+        if ky_el:
+            el_parts.append(f"tiết chế {ky_el}")
+        s4 = f"{mh_core}; cân bằng nhờ {' và '.join(el_parts)}." if el_parts else f"{mh_core}."
+    else:
+        s4 = ""
 
     return " ".join(x for x in (s1, s2, s3, s4) if x)
 
