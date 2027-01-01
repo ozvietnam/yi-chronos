@@ -159,8 +159,8 @@ def chay(viec: str, uid: int) -> dict:
     try:
         kq = A.TuViAnalyzer(A.Person(**d["nguoi"]), force=d["viet_lai"]).phe_menh_sau()
         loi = None if kq.get("status") == "ok" else (kq.get("message") or "Chưa viết được bài.") + " Chưa trừ xu."
-    except Exception:
-        logger.exception("bài đọc sâu hỏng, phiếu %s", viec)
+    except Exception as exc:
+        logger.warning("bài đọc sâu hỏng, phiếu %s (%s)", viec, type(exc).__name__)
         loi = "Chưa viết được bài. Chưa trừ xu; xin bấm lại sau ít phút."
     finally:
         dung.set()
@@ -174,7 +174,7 @@ def chay(viec: str, uid: int) -> dict:
         try:
             from engine import xu_wallet
             tru = d["gia"] if xu_wallet.spend(uid, d["gia"], KIND, ref=viec, idempotent=True).get("ok") else 0
-        except Exception:       # khách đã có bài; ví hỏng thì ghi nhật ký để đối soát, không giấu bài
-            logger.exception("không trừ được xu, phiếu %s", viec)
+        except Exception as exc:       # khách đã có bài; ví hỏng thì ghi nhật ký để đối soát, không giấu bài
+            logger.warning("không trừ được xu, phiếu %s (%s)", viec, type(exc).__name__)
     _doi(uid, viec, ("viet",), trang_thai="xong", xu=tru)
     return {"status": "ok", "xu": tru}
