@@ -1,0 +1,25 @@
+{
+  "book_id": "lich-do-thu-bien-cong-tao-thuy-loi-xa-che-q124-125-pd",
+  "title_vi": "Đồ Thư Biên Quyển 124–125 (Công Tào Tổng Tự, 13 Quẻ Chế Khí, Thổ Khuê Đo Đất, Biên Bảo, Thủy Lợi 13 Khí Cụ, Tào Thuyền & Cổ Xa)",
+  "title_orig": "Do Thu Bien Quyen 124–125 (Cong Tao Tong Tu, 13 Que Che Khi, Tho Khue Do Dat, Bien Bao, Thuy Loi 13 Khi Cu, Tao Thuyen & Co Xa)",
+  "author": "Chương Hoàng",
+  "author_vi": "Chương Hoàng (Minh Vạn Lịch) biên soạn · Khâm Định Tứ Khố Toàn Thư (Đồ Thư Biên · Tử Bộ Loại Thư Loại)",
+  "era_vi": "Minh (Hồng Vũ – Long Khánh / Vạn Lịch) · Bản Khâm Định Tứ Khố Toàn Thư",
+  "school": "phong_thuy",
+  "subject_id": "lich_phong_thuy",
+  "source_edition": "Đồ Thư Biên (Khâm Định Tứ Khố Toàn Thư · Tử Bộ Loại Thư Loại · Quyển 124 Công Tào – Thổ Khuê – Biên Bảo và Quyển 125 Thủy Lợi – Tào Vận – Xa Chế)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Đồ Thư Biên Quyển 124 và Quyển 125 (Chương Hoàng · Khâm Định Tứ Khố Toàn Thư): tổng cộng 113 dòng đạt 31.198 ký tự (30.782 thuần văn bỏ thẻ và khoảng trắng; bỏ hẳn tiểu chú còn 28.339 ký tự) với 30.765 chữ Hán (30.644 thông dụng, 54 Mở rộng A, 60 Mở rộng B, 7 Mở rộng C–F), 0 ô khuyết chữ, 0 ký tự vùng riêng, 13 biểu tượng quẻ Dịch chữ chuẩn (Q.124 Ngũ Thánh Chế Khí), 4 ký tự chiết tự Hán tự (Q.125 dòng 8 & 56) và 4 thẻ bản khắc Tứ Khố (2959 Huyền 1, 3951 Dương 2, 2753 Xuy 1). Bao quát Công Tào Tổng Tự, Thiên Tượng Thổ Tư Không – Doanh Thất, 13 Quẻ Chế Khí (Dương Thành Trai), phép 8 thước / 4 trượng biểu & Thổ Khuê 1 thước 5 tấc đo Địa Trung, Đô Ấp 12 dặm & Nhĩ Nhã Thích Cung, Biên Phương Bảo Chế 4 mục (Úng Thành, Nê Phôi, Địch Đài 3 trượng), Trường Thành Tần Chiêu Vương – Triệu – Yên, 13 khí cụ trị thủy (Hoạt Áp & Quát Bản), Trị Hà Chu Dụng & Tam Giang – Ngô Tùng Giang, Kinh Đông Thủy Điền (Từ Trinh Minh), Đồn Điền 300 dặm & 4 Thế Đất Bắc Tống, kiểm kê 11.775 tàu tào vận & chế độ Cổ Xa – Như Ý Xa. Tủ sách Lịch Pháp & Phong Thủy.",
+  "bytes_utf8": 38665
+}

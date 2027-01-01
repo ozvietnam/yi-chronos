@@ -1,0 +1,25 @@
+{
+  "book_id": "kinh-dich-mach-quyet-san-ngo-doi-khai-tong-pd",
+  "title_vi": "Mạch Quyết San Ngộ (Khâm Định Tứ Khố · Nguyên Đới Khải Tông Soạn · Đính Chính Ngụy Thư Cao Dương Sinh & Phụ Lục Uông Cơ)",
+  "title_orig": "Mach Quyet San Ngo (Kham Dinh Tu Kho · Nguyen Dai Khai Tong Soan · Dinh Chinh Nguy Thu Cao Duong Sinh & Phu Luc Uong Co)",
+  "author": "Đới Khải Tông soạn; Uông Cơ san khắc và phụ lục",
+  "author_vi": "Đới Khải Tông (tự Đồng Phụ, người Kim Lăng · Nguyên) biên giải · Uông Cơ (Kỳ Môn · Minh Gia Tĩnh) san khắc & viết Kiểu Thế Hoặc Mạch Luận · Khâm Định Tứ Khố Toàn Thư",
+  "era_vi": "Nguyên (Mạch Quyết San Ngộ Tập Giải 2 quyển) – Minh Gia Tĩnh (Uông Cơ san khắc & Phụ lục) – Đề Yếu Càn Long 46 (1781) · Bản Khâm Định Tứ Khố Toàn Thư",
+  "school": "dong_y_van_khi",
+  "subject_id": "kinh_dich",
+  "source_edition": "Mạch Quyết San Ngộ (Khâm Định Tứ Khố Toàn Thư · Tử Bộ Y Gia Loại · Đề Yếu + Quyển Thượng + Quyển Hạ + Phụ Lục Uông Cơ)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Mạch Quyết San Ngộ của Đới Khải Tông (tự Đồng Phụ, đời Nguyên) kèm Đề Yếu Càn Long 46 (1781) và Phụ Lục của danh y Uông Cơ (Thạch Sơn Kỳ Môn, đời Minh) trên bản Khâm Định Tứ Khố Toàn Thư: tổng cộng 4 phần đạt 52.077 ký tự sạch (văn bản bỏ thẻ và nhãn 44.821 ký tự) trên 2.433 dòng với 44.723 chữ Hán (44.399 thông dụng, 156 Mở rộng A, 155 Mở rộng B, 2 Mở rộng C, 11 Mở rộng D), 438 tiểu chú nguyên văn, 173 lượt gọi 8 mã thẻ bản khắc Tứ Khố (156 húy tự Khang Hy: 2959 Huyền×153, 3392 Huyễn×3 và 17 dị thể nét khắc: 3904 Bác×9, 3951 Dương×3, 3108 Cô×2, 3183 Bác×1, 3295 Điểm×1, 0164 Thoa×1), 0 ô vuông khuyết chữ và 0 ký tự vùng riêng tư. Phá giải trọn vẹn ngụy thư gán tên Vương Thúc Hòa do Cao Dương Sinh tiền Hy Ninh soạn, chỉnh sửa Chẩn Hậu Nhập Thức Ca (bác ghép Hữu Xích cho Mệnh Môn – Tam Tiêu), cải chính lỗi 45 động thành 50 động theo Nạn Kinh 11, lật tẩy khung gượng ép Thất Biểu – Bát Lý – Cửu Đạo, phục hồi hai mạch Tán – Sác, lập đại pháp Ngũ Tự Chân Kinh Phân – Hợp – Ngẫu – Tỷ – Loại, hiệu đính mạch Ngũ Tà – Thương Hàn – Sản Nhi và bảo lưu trọn vẹn Bát Đoạn Cẩm, 6 Quái Mạch cùng thiên Kiểu Thế Hoặc Mạch Luận phá mê tín Thái Tố Mạch. Tủ sách Kinh Dịch & Đông Y Ngũ Vận Lục Khí.",
+  "bytes_utf8": 42801
+}

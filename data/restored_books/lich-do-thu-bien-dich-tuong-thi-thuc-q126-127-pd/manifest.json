@@ -1,0 +1,25 @@
+{
+  "book_id": "lich-do-thu-bien-dich-tuong-thi-thuc-q126-127-pd",
+  "title_vi": "Đồ Thư Biên Quyển 126–127 (Dịch Tượng Loại Biên 64 Đại Tượng, Học Thi Đa Thức & Chương Đấu Tân Tiên Sinh Hành Trạng)",
+  "title_orig": "Do Thu Bien Quyen 126–127 (Dich Tuong Loai Bien 64 Dai Tuong, Hoc Thi Da Thuc & Chuong Dau Tan Tien Sinh Hanh Trang)",
+  "author": "Chương Hoàng",
+  "author_vi": "Chương Hoàng (tự Bản Thanh, hiệu Đấu Tân · Minh Vạn Lịch) soạn Q.126–127 · Vạn Thượng Liệt soạn Phụ lục Hành Trạng (1611) · Khâm Định Tứ Khố Toàn Thư (Đồ Thư Biên · Tử Bộ Loại Thư Loại)",
+  "era_vi": "Minh (Gia Tĩnh 1527 – Vạn Lịch 1611) · Bản Khâm Định Tứ Khố Toàn Thư",
+  "school": "phong_thuy",
+  "subject_id": "lich_phong_thuy",
+  "source_edition": "Đồ Thư Biên (Khâm Định Tứ Khố Toàn Thư · Tử Bộ Loại Thư Loại · Quyển 126 Dịch Tượng Loại Biên và Quyển 127 Học Thi Đa Thức & Chương Đấu Tân Tiên Sinh Hành Trạng)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Đồ Thư Biên Quyển 126 và Quyển 127 (Chương Hoàng · Vạn Thượng Liệt phụ lục · Khâm Định Tứ Khố Toàn Thư): tổng cộng 258 dòng đạt 61.884 ký tự (54.041 văn bản sạch bỏ thẻ/khoảng trắng, đại tự ngoài tiểu chú là 16.509) với 54.029 chữ Hán (53.782 thông dụng, 98 Mở rộng A, 101 Mở rộng B, 46 Mở rộng C–F, 2 Tương thích), 0 ô khuyết chữ, 0 ký tự vùng riêng, 10 ký tự chiết tự (Q.127), 2 vạch Hào Âm (Q.127 Hành Trạng) và 33 thẻ bản khắc (Q.126: 11 thẻ; Q.127: 22 thẻ thuộc tổng 10 mã số 3951 Dương 12, 3299 Diệp 4, 2684 Trủng 4, 3787 Huyền 4, 3389 Quán 2, 2682 Minh 2, 3949 Tràng 2, 2959 Huyền 1, 3612 Nang 1, 3035 Kháng 1). Bao quát Dịch Tượng Tổng Loại, trọn bộ 64 Đại Tượng Quẻ Dịch, từ điển Dịch học 20 chuyên mục, Học Thi Đa Thức (5 chuyên loại + Song Tự + Tổng Luận), cùng tiểu sử toàn diện 82 năm cuộc đời Chương Hoàng (Thử Tẩy Đường, Bạch Lộc Động, Thanh Nguyên Sơn, Long Sa Hội Minh, Cổ Hy Thiên & đo nước Đào Trúc Cảng 10 ngày trước khi tịch). Tủ sách Lịch Pháp & Phong Thủy.",
+  "bytes_utf8": 33943
+}

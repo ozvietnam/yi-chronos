@@ -1,0 +1,25 @@
+{
+  "book_id": "kinh-dich-quach-phac-son-hai-kinh-tu-kho-pd",
+  "title_vi": "Sơn Hải Kinh Toàn Biên (Khâm Định Tứ Khố · Tấn Quách Phác Truyện Chú · 18 Quyển)",
+  "title_orig": "Son Hai Kinh Toan Bien (Kham Dinh Tu Kho · Tan Quach Phac Truyen Chu · 18 Quyen)",
+  "author": "Vô danh (Tiên Tần); Quách Phác truyện chú",
+  "author_vi": "Cổ chí Tiên Tần · Quách Phác (Tấn) truyện chú",
+  "era_vi": "Thượng cổ – Chiến Quốc – Hán – Tấn (Quách Phác) – Thanh (Khâm Định Tứ Khố Toàn Thư)",
+  "school": "chu_dich",
+  "subject_id": "kinh_dich",
+  "source_edition": "Sơn Hải Kinh 18 Quyển (Khâm Định Tứ Khố Toàn Thư · Tử Bộ Tiểu Thuyết Gia Loại · Dị Văn Thuộc · 18 Tệp Trọn Bộ)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Sơn Hải Kinh trên Khâm Định Tứ Khố Toàn Thư (18 tệp gồm Ngũ Tạng Sơn Kinh Q.1–5, Hải Ngoại Tứ Kinh Q.6–9, Hải Nội Tứ Kinh Q.10–13, Đại Hoang Tứ Kinh và Hải Nội Kinh Q.14–18): đạt 741 dòng sạch, 56.846 ký tự thô / 55.986 bỏ thẻ / 55.191 không khoảng trắng, 51.873 chữ Hán (51.337 thông dụng, 247 A, 273 B, 3 C, 2 E, 11 F), 70 lượt 24 ký hiệu bản khắc, 45 chỉ thị ghép tự nguyên bản, 3 ô vuông và 0 ký tự vùng riêng. Bao quát Côn Luân Khai Minh Thú, Tây Vương Mẫu, Tinh Vệ, Hình Thiên, Khoa Phụ, Hoàng Đế Ứng Long Xi Vưu, Hy Hòa, Thường Hy và Cổn Vũ Tức Nhưỡng. Tủ sách Kinh Dịch, Quy Tàng & Cổ Địa Lý Thần Thoại.",
+  "bytes_utf8": 18932
+}

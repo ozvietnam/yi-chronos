@@ -1,0 +1,25 @@
+{
+  "book_id": "kinh-dich-thuong-thu-chu-so-khong-dinh-dat-pd",
+  "title_vi": "Thượng Thư Chú Sớ Toàn Biên (Khâm Định Tứ Khố · Khổng An Quốc Truyền · Lục Đức Minh Âm Nghĩa · Khổng Dĩnh Đạt Sớ · 19 Quyển & 19 Thiên Khảo Chứng)",
+  "title_orig": "Thuong Thu Chu So Toan Bien (Kham Dinh Tu Kho · Khong An Quoc Truyen · Luc Duc Minh Am Nghia · Khong Dinh Dat So · 19 Quyen & 19 Thien Khao Chung)",
+  "author": "Khổng An Quốc truyền; Lục Đức Minh âm nghĩa; Khổng Dĩnh Đạt sớ",
+  "author_vi": "Khổng An Quốc (Hán) truyền · Lục Đức Minh (Đường) soạn Thích Văn Âm Nghĩa · Khổng Dĩnh Đạt (Đường) phụng sắc sớ Chính Nghĩa · Tề Triệu Nam & Thần Hạo (Thanh) Khảo Chứng · Khâm Định Tứ Khố Toàn Thư",
+  "era_vi": "Tiên Tần – Hán (Khổng An Quốc) – Đường (Lục Đức Minh, Khổng Dĩnh Đạt) – Thanh (Võ Anh Điện Khảo Chứng) · Bản Khâm Định Tứ Khố Toàn Thư",
+  "school": "chu_dich",
+  "subject_id": "kinh_dich",
+  "source_edition": "Thượng Thư Chú Sớ (Khâm Định Tứ Khố Toàn Thư · Kinh Bộ Thư Loại · Ngự Chế Thi Văn + 2 Tự + Nguyên Mục + Mục Lục + Truyền Thuật Nhân + 19 Quyển Chính + 19 Thiên Khảo Chứng + Bạt Ngữ)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Thượng Thư Chú Sớ trên Khâm Định Tứ Khố Toàn Thư (bản Võ Anh Điện: 11 phần đầu gồm Ngự Chế Thi Văn, Tự Khổng Dĩnh Đạt, Tự Khổng An Quốc, Nguyên Mục, Mục Lục, Truyền Thuật Nhân của Lục Đức Minh và Bạt Ngữ Tề Triệu Nam, 19 quyển chính văn Ngu Hạ Thương Chu và 19 thiên Khảo Chứng): tổng hợp 49 phần đạt 49.590 dòng sạch (493.996 ký tự gốc có mã / 491.215 ký tự sạch bỏ mã), 423.742 chữ Hán (420.881 thông dụng, 471 Mở rộng A, 803 B, 1.587 C–F), 179 lượt gọi 33 mã bản khắc Tứ Khố (2684 Trủng x34, 3951 Dương x25, 3660 Giải x22, 2959 Huyền x14, 3392 Huyễn x13), đúng 12 ô vuông khuyết chữ nguyên bản và 0 ký tự vùng riêng. Bao quát thiên văn Tứ Trọng – nhuận nguyệt 366 ngày – Tuyền Cơ Ngọc Hành (Q.1–2), 16 chữ Tâm Pháp & Lục Phủ Tam Sự (Q.3–4), địa lý Cửu Châu – Cửu Hà Vũ Cống (Q.5), Hồng Phạm Cửu Trù & Hà Đồ Lạc Thư Ngũ Hành (Q.11), Kim Đằng tam quy (Q.12), Vô Dật (Q.15), Chu Quan Lục Khanh (Q.17) và 3.000 điều Ngũ Hình trong Lữ Hình (Q.18). Tủ sách Kinh Dịch & Triết học.",
+  "bytes_utf8": 29313
+}
