@@ -128,8 +128,11 @@ describe("cungHoangDaoHinhTuong & SkyChartPanel (0054)", () => {
     await nextTick();
 
     expect(host.querySelector(".panel-title small")?.textContent).toBe("JPL DE440s");
-    expect(host.querySelector(".sky-summary strong")?.textContent?.trim()).toBe("Ma Kết ♑");
+    const summaryValues = host.querySelectorAll(".sky-summary strong");
+    expect(summaryValues[0]?.textContent?.trim()).toBe("Ma Kết ♑");
+    expect(summaryValues[1]?.textContent?.trim()).toBe("__proto__");
     expect(host.textContent).toContain("Mặt Trời Ma Kết · Mặt Trăng __proto__");
+    expect(host.textContent).not.toContain("[object Object]");
     expect(host.textContent).not.toContain("[native code]");
     expect(host.textContent).not.toContain("function");
   });

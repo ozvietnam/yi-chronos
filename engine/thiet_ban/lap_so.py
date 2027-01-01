@@ -43,6 +43,7 @@ _CORPUS_DB = ("thiet-ban-than-so", "thiet-ban-than-so-tujie")
 _CORPUS_TUJIE = ("thiet-ban-than-so-tujie", "thiet-ban-than-so")
 _ZH_PUNCT_RE = re.compile(r"[\s，。、；：！？,.;:!?\-—()（）「」『』·]+")
 _DIGITS_RE = re.compile(r"\d+")
+_VN_AGE_WORD_RE = re.compile(r"\b(?:tuổi|mươi|mười)\b", re.I)
 
 
 def _norm_zh_match(text: str | None) -> str:
@@ -67,8 +68,10 @@ def _can_borrow_vi(
         return False
     p_digits = _age_digits(primary_age)
     a_digits = _age_digits(alt_age)
-    # Tránh rò bản dịch gắn sẵn con số tuổi/số hiệu lệch (vd #2916, #5540).
-    if p_digits and a_digits and p_digits != a_digits and _DIGITS_RE.search(alt_vi):
+    # Tránh rò bản dịch gắn sẵn con số tuổi/số hiệu lệch (cả chữ số lẫn từ tuổi tiếng Việt: #2916, #5540, #2527...).
+    if p_digits and a_digits and p_digits != a_digits and (
+        _DIGITS_RE.search(alt_vi) or _VN_AGE_WORD_RE.search(alt_vi)
+    ):
         return False
     return True
 
