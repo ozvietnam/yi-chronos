@@ -1947,6 +1947,9 @@ const doiGio1943Note = computed(() => {
           :data-role="n.vai === 'dụng thần' ? 'dung' : 'hy'">
           <header><strong>{{ n.name }}</strong></header>
           <p>{{ n.narrative }}</p>
+          <p v-if="n.plain_dual?.plain_role && n.plain_dual?.tuong_doi_song_hien_dai" class="lg-paradigm" data-test="battu-sunghiep-plain">
+            <b>Đời thường 2027 ({{ n.plain_dual.plain_role }}):</b> {{ String(n.plain_dual.tuong_doi_song_hien_dai).replace(/\.+$/, "") }}.
+          </p>
         </article>
         <p v-if="suNghiepData.avoid.narrative" class="lg-loi-dan">{{ suNghiepData.avoid.narrative }}</p>
         <div class="ts-hai-cach" v-if="suNghiepData.nghe_cach_doc_thu_hai" data-test="su-nghiep-doc-hai">
@@ -2024,6 +2027,9 @@ const doiGio1943Note = computed(() => {
           <span class="tv-map-stat"><b>Chính tài</b>: {{ taiVanData.tai_map.total_chinh_tai }}</span>
           <span class="tv-map-stat"><b>Thiên tài</b>: {{ taiVanData.tai_map.total_thien_tai }}</span>
         </div>
+        <p v-if="taiVanData.tai_map?.hanh_tai_plain?.plain_role && taiVanData.tai_map?.hanh_tai_plain?.tuong_doi_song_hien_dai" class="lg-paradigm" data-test="battu-taivan-plain">
+          <b>Hành Tài đời thường 2027 ({{ taiVanData.tai_map.hanh_tai_plain.plain_role }}):</b> {{ String(taiVanData.tai_map.hanh_tai_plain.tuong_doi_song_hien_dai).replace(/\.+$/, "") }}.
+        </p>
       </div>
 
       <div class="lg-block">
@@ -2089,8 +2095,14 @@ const doiGio1943Note = computed(() => {
         <article v-for="w in sucKhoeData.tang_phu_warnings" :key="w.element" class="lg-warn">
           <strong>{{ w.name }}</strong>
           <p>{{ w.narrative }}</p>
+          <p v-if="w.plain_dual?.plain_role && w.plain_dual?.tuong_doi_song_hien_dai" class="lg-paradigm" data-test="battu-suckhoe-plain">
+            <b>Nhịp cân bằng 2027 ({{ w.plain_dual.plain_role }}):</b> {{ String(w.plain_dual.tuong_doi_song_hien_dai).replace(/\.+$/, "") }}.
+          </p>
         </article>
         <p>{{ sucKhoeData.constitution.narrative }}</p>
+        <p v-if="sucKhoeData.constitution?.plain_dual?.plain_role && sucKhoeData.constitution?.plain_dual?.tuong_doi_song_hien_dai" class="lg-paradigm" data-test="battu-suckhoe-const-plain">
+          <b>Thể chất đời thường 2027 ({{ sucKhoeData.constitution.plain_dual.plain_role }}):</b> {{ String(sucKhoeData.constitution.plain_dual.tuong_doi_song_hien_dai).replace(/\.+$/, "") }}.
+        </p>
       </div>
 
       <LoiSachList :goi="sucKhoeData" tieu-de="Câu của chương «Bệnh tật» khớp với lá này" />
@@ -2386,7 +2398,10 @@ const doiGio1943Note = computed(() => {
               </thead>
               <tbody>
                 <tr v-for="row in noHourData.hourly_details" :key="row.chi_gio">
-                  <td><b>{{ row.chi_gio }}</b></td>
+                  <td>
+                    <b>{{ row.chi_gio }}</b>
+                    <div v-if="row.chi_gio_plain?.tuong_doi_song_hien_dai" data-test="battu-nh-plain"><small>{{ row.chi_gio_plain.clock_range ? `${row.chi_gio_plain.clock_range} · ` : "" }}{{ String(row.chi_gio_plain.tuong_doi_song_hien_dai).replace(/\.+$/, "") }}</small></div>
+                  </td>
                   <td>{{ row.hour_pillar }}</td>
                   <td>{{ row.strength_tag }}</td>
                   <td>{{ row.dung_than_element }}</td>
