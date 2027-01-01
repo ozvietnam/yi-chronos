@@ -222,7 +222,7 @@
                 <li v-for="atom in atoms" :key="atom.atom_id" class="atom">
                   <div class="quote" v-html="quoteHtml(atom)"></div>
                   <div v-if="atom.viet_thuan" class="paraphrase" v-html="'→ ' + annotateTerms(atom.viet_thuan)"></div>
-                  <div class="meta">📍 {{ atom.cho_trong || `trang ${atom.page_start}` }}</div>
+                  <div v-if="atom.cho_trong || atom.page_start" class="meta">📍 {{ atom.cho_trong || `trang ${atom.page_start}` }}</div>
                 </li>
               </ul>
             </div>
@@ -255,7 +255,7 @@
                 <li v-for="atom in atoms" :key="atom.atom_id" class="atom">
                   <div class="quote" v-html="quoteHtml(atom)"></div>
                   <div v-if="atom.viet_thuan" class="paraphrase" v-html="'→ ' + annotateTerms(atom.viet_thuan)"></div>
-                  <div class="meta">📍 {{ atom.cho_trong || `trang ${atom.page_start}` }}</div>
+                  <div v-if="atom.cho_trong || atom.page_start" class="meta">📍 {{ atom.cho_trong || `trang ${atom.page_start}` }}</div>
                 </li>
               </ul>
             </div>
@@ -290,7 +290,7 @@
                   <span v-for="rel in (atom.relations || [])" :key="rel" class="rel-tag">{{ formatRelation(rel) }}</span>
                   <div class="quote" v-html="quoteHtml(atom)"></div>
                   <div v-if="atom.viet_thuan" class="paraphrase" v-html="'→ ' + annotateTerms(atom.viet_thuan)"></div>
-                  <div class="meta">📍 {{ atom.cho_trong || `trang ${atom.page_start}` }}</div>
+                  <div v-if="atom.cho_trong || atom.page_start" class="meta">📍 {{ atom.cho_trong || `trang ${atom.page_start}` }}</div>
                 </li>
               </ul>
             </div>
@@ -316,7 +316,7 @@
                   <div v-if="atom.dieu_kien_note" class="dieu-kien-note">⚠ {{ atom.dieu_kien_note }}</div>
                   <div class="quote" v-html="quoteHtml(atom)"></div>
                   <div v-if="atom.viet_thuan" class="paraphrase" v-html="'→ ' + annotateTerms(atom.viet_thuan)"></div>
-                  <div class="meta">📍 {{ atom.cho_trong || `trang ${atom.page_start}` }}</div>
+                  <div v-if="atom.cho_trong || atom.page_start" class="meta">📍 {{ atom.cho_trong || `trang ${atom.page_start}` }}</div>
                 </li>
               </ul>
             </div>
@@ -333,7 +333,7 @@
                 <li v-for="atom in atoms" :key="atom.atom_id" class="atom">
                   <div class="quote" v-html="quoteHtml(atom)"></div>
                   <div v-if="atom.viet_thuan" class="paraphrase" v-html="'→ ' + annotateTerms(atom.viet_thuan)"></div>
-                  <div class="meta">📍 {{ atom.cho_trong || `trang ${atom.page_start}` }}</div>
+                  <div v-if="atom.cho_trong || atom.page_start" class="meta">📍 {{ atom.cho_trong || `trang ${atom.page_start}` }}</div>
                 </li>
               </ul>
             </div>
