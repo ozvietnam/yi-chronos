@@ -381,7 +381,8 @@ def narrate_tinh_duyen(person: dict, tinh_duyen_output: dict) -> str:
         tuoi = stage.get("tuoi")
         _gender = ((td.get("input") or {}).get("gender")
                    or (person or {}).get("gender") or "nữ")
-        _gioi = ("nam mệnh" if str(_gender).strip().lower() in
+        import unicodedata
+        _gioi = ("nam mệnh" if unicodedata.normalize("NFC", str(_gender or "")).strip().lower() in
                  ("nam", "male", "m", "trai", "boy") else "nữ mệnh")
         question = (
             f"Hãy đọc TÌNH DUYÊN {_gioi} (tuổi {tuoi}) dựa trên DỮ LIỆU CẤU TRÚC dưới đây. "

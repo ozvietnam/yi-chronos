@@ -16,6 +16,7 @@ quote-or-silence NGƯỜI-ĐỌC-ĐƯỢC (không lộ ghi chú dev, không bị
 """
 from __future__ import annotations
 
+import math
 import unicodedata
 from datetime import datetime
 from typing import Any, Callable, Optional
@@ -228,10 +229,17 @@ def _asp2_chat_luong(ctx) -> dict:
     if pano.get("summary"):
         lead = str(pano["summary"])
         net = pano.get("net")
-        if isinstance(net, (int, float)):
-            lead_dir = "thuan" if net > 0 else ("cang" if net < 0 else
-                       ("thuan" if (pano.get("score_cat") or 0) >= (pano.get("score_hung") or 0)
-                        else "cang"))
+        if isinstance(net, (int, float)) and not isinstance(net, bool) and math.isfinite(net):
+            if net > 0:
+                lead_dir = "thuan"
+            elif net < 0:
+                lead_dir = "cang"
+            else:
+                cat = pano.get("score_cat")
+                hung = pano.get("score_hung")
+                cat_v = cat if isinstance(cat, (int, float)) and not isinstance(cat, bool) and math.isfinite(cat) else 0
+                hung_v = hung if isinstance(hung, (int, float)) and not isinstance(hung, bool) and math.isfinite(hung) else 0
+                lead_dir = "thuan" if cat_v >= hung_v else "cang"
     ov = _g(bt, "overall", default={}) or {}
     cross = _join([ov.get("narrative"),
                    f"nhãn tổng: {ov.get('label')}" if ov.get("label") else ""])
