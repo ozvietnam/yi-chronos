@@ -608,7 +608,7 @@ Giữ nguyên các mục `1–4` của mốc `100` PR ở trên để tương th
 
 ## 24. Mốc `343` PR, Chống Đoạn Kiến Toàn Cục (`holistic_verifier` + Cohort 100 `80/91`), Gia Cố Bảo Mật Job & Khép Sạch Phòng Thủ JSON Webapp
 
-> **Quy ước kiểm đếm:** `328` (Mục 23) `+ 15` PR chuỗi `yi-tu-vi` đã gộp (`#1659, #1662, #1669, #1671, #1672, #1673, #1675, #1680, #1681, #1684, #1685, #1686, #1697, #1698, #1701`) `= 343` PR đã gộp; **`85`** chuyên khảo (`01..85`); **`47`** ấn phẩm PDF A4 mới (`831` trang); **`63/63`** Định Lý Gốc (`24` Tử Vi + `39` liên môn); **`31/31`** Hình Tượng Hiện Đại; **`235` PDF công cộng Docker** (`35` layer Stage 2).
+> **Quy ước kiểm đếm:** `328` (Mục 23) `+ 15` PR chuỗi `yi-tu-vi` đã gộp (`#1659, #1662, #1669, #1671, #1672, #1673, #1675, #1680, #1681, #1684, #1685, #1686, #1697, #1698, #1701`) `= 343` PR đã gộp; **`85`** chuyên khảo (`01..85`); **`47`** ấn phẩm PDF A4 mới (`831` trang); **`63/63`** Định Lý Gốc (`24` Tử Vi + `39` liên môn); **`31/31`** Hình Tượng Hiện Đại; **`243` PDF công cộng Docker** (`35` layer Stage 2). *(Ghi chú: PR `#1696` `d0108e932` từ luồng anh em `agy/tuvi3layer-dinh-ly-goc` và các PR nhúng PDF `#1637`/`#1695` nằm ngoài bộ đếm `+15` của `yi-tu-vi`.)*
 
 ### 24.1. Danh sách `+15` PR mới đã gộp (`#1659..#1701`)
 
@@ -634,4 +634,4 @@ Giữ nguyên các mục `1–4` của mốc `100` PR ở trên để tương th
 - **Cohort 100 Liên Viện (`0-LLM`, Zero-PII, `death_year <= 2015`, mặc định kinh độ Hà Nội `105.85°E`):** `91` có giờ sinh ghi nhận, `9` thiếu giờ loại trung thực; **đối trọng Thanh–Trọc đồng thời `80/91 (87.9%)`**; `tuan_triet_menh=24`, `vo_chinh_dieu_menh=17`, `solar_shifted_hour_branch=3`, `solar_boundary_risk=10`.
 - So sánh theo lĩnh vực (ngưỡng nền `n=300`: `mean=0.59, p25=0.49, p75=0.70`): `van_nghe (n=48) mean=0.6567 (sd=0.1756)` vs `quan_chinh_khoa (n=43) mean=0.6529 (sd=0.2034)` (`tro_luc_troi=40, can_bang_dan_xen=34, ma_sat_troi=17`).
 - Rà soát trung thực `data/tu_vi/goc_khi.json`: **`76`** mục chưa dẫn (`chua_ro=15, nguoc=31, so_dem=19, di_kem=11`); kiểm nguyên văn `tu-vi-toan-thu-han` trong `wiki.sqlite3 ?mode=ro` không đủ chứng cứ để hạ bất kỳ mục `chua_ro` nào nên giữ nguyên `15/15`.
-- Ngoài các tệp thuộc đội anh em (`BatTuPanel`, `NhanTuongPanel`, `TrangHoiTuPanel`, `LuuVanDashboard`) và `lib/dongHo.js` (đã `.catch()`), không còn lệnh `.json()` trần trong toàn bộ cụm do `yi-tu-vi` phụ trách.
+- Ngoài các tệp thuộc đội anh em (`BatTuPanel`, `NhanTuongPanel`, `TrangHoiTuPanel`, `LuuVanDashboard`; cùng các điểm có sẵn `try/catch` bao ngoài ở `HoangCucPanel`, `MaiHoaClock3D`, `wiki/LuuNguyetTimeline`, `nhanTuong/ClassicalMonographShelf`) và `lib/dongHo.js` (đã `.catch()`), không còn lệnh `.json()` trần trong toàn bộ cụm do `yi-tu-vi` phụ trách.
