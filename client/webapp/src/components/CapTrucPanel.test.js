@@ -19,6 +19,7 @@ const MAU = {
     tuong_thien_nhien: 'Dòng sông mạnh cắt thẳng qua hai vách núi đá',
     tuong_hien_dai_thuan: 'Trạm thủy điện cao áp',
     tuong_hien_dai_qua_tai: 'Động cơ chạy vạch đỏ',
+    cach_cam_lai: 'Chốt giờ nghỉ cứng để giảm nhiệt.',
   },
   chan_dung_thong_nhat: 'Chân dung thống nhất rõ ràng.',
   cap_truc: [{
@@ -27,8 +28,10 @@ const MAU = {
     mo_ta_ngan: 'Mối liên hệ tiền bạc và an tâm',
     tang_1: {
       hinh_tuong: {
+        tuong_thien_nhien: 'Hồ nước yên giữ mực ổn định cho cả ruộng',
         tuong_hien_dai_thuan: 'Hệ thống pin sạc cân bằng',
         tuong_hien_dai_qua_tai: 'Bỏ mặc đường làm mát',
+        cach_cam_lai: 'Tách riêng quỹ dự phòng và khoản thử nghiệm.',
       },
       tom_tat: 'Hai mảng kéo nhau trực tiếp.',
       diem_cang: 'Dễ lo ngầm.',
@@ -76,6 +79,9 @@ describe('CapTrucPanel (decisions/0053 + 0054)', () => {
     drawer.open = true
     await vi.waitFor(() => expect(el.textContent).toContain('BẢN NGƯỜI MỚI'))
     expect(el.textContent).toContain('Trạm thủy điện cao áp')
+    expect(el.textContent).toContain('Chốt giờ nghỉ cứng để giảm nhiệt.')
+    expect(el.textContent).toContain('Hồ nước yên giữ mực ổn định cho cả ruộng')
+    expect(el.textContent).toContain('Tách riêng quỹ dự phòng và khoản thử nghiệm.')
     expect(el.textContent).toContain('Chỉ tham khảo tự soi.')
     expect(el.querySelector('.ctp-t2').open).toBe(false)
   })
