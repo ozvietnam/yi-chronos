@@ -5,6 +5,31 @@ import { useActivePersonBirth } from "../stores/useActivePersonBirth.js";
 import ActivePersonBar from "./ActivePersonBar.vue";
 import { lucSinhThat } from "../lib/dongHo.js";
 import { bodyVi, elementVi } from "../lib/astroVi.js";
+import { layHinhTuongCungHoangDao } from "../lib/cungHoangDaoHinhTuong.js";
+
+function signVi(sign) {
+  if (typeof sign !== "string") return "";
+  const key = sign.trim().toLowerCase();
+  return Object.hasOwn(SIGN_VI, key) ? SIGN_VI[key] : sign;
+}
+function signGlyph(sign) {
+  if (typeof sign !== "string") return "";
+  const key = sign.trim().toLowerCase();
+  return Object.hasOwn(SIGN_GLYPH, key) ? SIGN_GLYPH[key] : "";
+}
+const progressedDualCards = computed(() => {
+  const c = chartData.value?.chart;
+  if (!c) return [];
+  const sun = layHinhTuongCungHoangDao(c.sun_sign);
+  const moon = layHinhTuongCungHoangDao(c.moon_sign);
+  if (sun && moon && sun.ma === moon.ma) {
+    return [{ key: `same-${sun.ma}`, kicker: `Mặt Trời & Mặt Trăng tiến triển cùng cung · ${sun.ten} (${sun.nguyen_to})`, card: sun }];
+  }
+  const out = [];
+  if (sun) out.push({ key: `sun-${sun.ma}`, kicker: `Mặt Trời tiến triển · ${sun.ten} (${sun.nguyen_to})`, card: sun });
+  if (moon) out.push({ key: `moon-${moon.ma}`, kicker: `Mặt Trăng tiến triển · ${moon.ten} (${moon.nguyen_to})`, card: moon });
+  return out;
+});
 
 const SIGN_VI = {
   aries: "Bạch Dương", taurus: "Kim Ngưu", gemini: "Song Tử",
@@ -198,17 +223,17 @@ function fmtDate(iso) {
       <div v-if="chartData" class="chart-summary">
         <div class="cs-cell">
           <span>Mặt Trời tiến triển</span>
-          <strong>{{ SIGN_GLYPH[chartData.chart.sun_sign] }} {{ SIGN_VI[chartData.chart.sun_sign] }}</strong>
+          <strong>{{ signGlyph(chartData.chart.sun_sign) }} {{ signVi(chartData.chart.sun_sign) }}</strong>
         </div>
         <div class="cs-cell">
           <span>Mặt Trăng tiến triển</span>
-          <strong>{{ SIGN_GLYPH[chartData.chart.moon_sign] }} {{ SIGN_VI[chartData.chart.moon_sign] }}</strong>
+          <strong>{{ signGlyph(chartData.chart.moon_sign) }} {{ signVi(chartData.chart.moon_sign) }}</strong>
         </div>
         <div v-if="chartData.chart.ascendant" class="cs-cell">
           <span>Mọc tiến triển</span>
           <strong>
-            {{ SIGN_GLYPH[chartData.chart.ascendant.sign] }}
-            {{ SIGN_VI[chartData.chart.ascendant.sign] }}
+            {{ signGlyph(chartData.chart.ascendant.sign) }}
+            {{ signVi(chartData.chart.ascendant.sign) }}
             {{ chartData.chart.ascendant.sign_degree.toFixed(1) }}°
           </strong>
         </div>
@@ -220,10 +245,21 @@ function fmtDate(iso) {
         </div>
       </div>
 
+      <div v-if="progressedDualCards.length" class="pr-dual-imagery" data-test="progressions-dual-imagery">
+        <article v-for="item in progressedDualCards" :key="item.key" class="pr-dual-card">
+          <p class="pr-dual-kicker">{{ item.kicker }}</p>
+          <div class="pr-dual-grid">
+            <p><strong>Thiên nhiên:</strong> {{ item.card.thien_nhien }}</p>
+            <p><strong>Đời sống 2027:</strong> {{ item.card.doi_song_2027 }}</p>
+          </div>
+          <p class="pr-dual-lai"><strong>Cách giữ nhịp:</strong> {{ item.card.cam_lai }}</p>
+        </article>
+      </div>
+
       <ul v-if="chartData" class="bodies-list">
         <li v-for="b in chartData.chart.bodies" :key="b.name">
           <span class="bn">{{ bodyVi(b.name) }}</span>
-          <span class="bs">{{ SIGN_GLYPH[b.sign] }} {{ SIGN_VI[b.sign] }}</span>
+          <span class="bs">{{ signGlyph(b.sign) }} {{ signVi(b.sign) }}</span>
           <span class="bd">{{ b.sign_degree.toFixed(1) }}°</span>
           <span v-if="b.is_retrograde" class="retro">℞</span>
         </li>
@@ -337,4 +373,23 @@ function fmtDate(iso) {
   .pr-presets { flex-wrap: wrap; }
   .preset-btn, .apply-btn { min-height: 44px; }
 }
+.pr-dual-imagery {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 8px;
+}
+.pr-dual-card {
+  padding: 10px 12px; border-radius: 8px;
+  border: 1px solid var(--read-border); border-left: 3px solid var(--read-rule);
+  background: var(--read-bg-soft);
+}
+.pr-dual-card .pr-dual-kicker {
+  margin: 0 0 5px; font-size: 11px; font-weight: 700;
+  letter-spacing: 0.03em; text-transform: uppercase; color: var(--read-heading);
+}
+.pr-dual-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  gap: 4px 12px;
+}
+.pr-dual-card p { margin: 0; font-size: 12.5px; line-height: 1.45; color: var(--read-text-soft); }
+.pr-dual-card .pr-dual-lai { margin-top: 5px; color: var(--read-text); }
 </style>
