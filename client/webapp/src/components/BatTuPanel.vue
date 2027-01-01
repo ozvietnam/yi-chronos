@@ -560,6 +560,19 @@ const dungThanPlainItems = computed(() => {
     .map((code) => ({ code, item: map[code] }))
     .filter(({ item }) => item?.label_vi && item?.role?.plain_label && item?.role?.tuong_thien_nhien && item?.role?.tuong_doi_song_hien_dai);
 });
+const dungThanMethodPlainItems = computed(() => {
+  const map = holisticData.value?.dung_than_method_plain;
+  if (!map || typeof map !== "object") return [];
+  return [
+    { key: "primary", prefix: "Phép cân bằng chính", item: map.primary },
+    { key: "climate", prefix: "Điều hòa theo mùa", item: map.climate },
+  ].filter(
+    ({ item }) =>
+      item?.plain_label &&
+      item?.tuong_thien_nhien &&
+      item?.tuong_doi_song_hien_dai,
+  );
+});
 const comboChips = computed(() => {
   const cc = holisticData.value?.combo_checks;
   if (!cc) return [];
@@ -876,6 +889,12 @@ const doiGio1943Note = computed(() => {
         <ul v-if="dungThanPlainItems.length" class="bt-glossary-list" data-test="battu-dungthan-plain">
           <li v-for="{ code, item } in dungThanPlainItems" :key="code">
             <strong>{{ item.role.plain_label }} ({{ item.label_vi }}):</strong> {{ item.role.tuong_thien_nhien }} · Đời sống 2027: {{ item.role.tuong_doi_song_hien_dai }}. {{ item.role.dieu_tiet }}
+          </li>
+        </ul>
+        <ul v-if="dungThanMethodPlainItems.length" class="bt-glossary-list" data-test="battu-dungthan-method-plain">
+          <li v-for="{ key, prefix, item } in dungThanMethodPlainItems" :key="key">
+            <strong>{{ prefix }} — {{ item.plain_label }}{{ item.classical_name ? ` (${item.classical_name})` : "" }}:</strong>
+            {{ item.tuong_thien_nhien ? `${item.tuong_thien_nhien} · ` : "" }}Đời sống 2027: {{ item.tuong_doi_song_hien_dai.replace(/\.+$/, "") }}.{{ item.dieu_tiet ? ` ${item.dieu_tiet}` : "" }}
           </li>
         </ul>
         <p class="bt-plain-note">{{ plainSummary.framingNote }}</p>
@@ -2095,7 +2114,7 @@ const doiGio1943Note = computed(() => {
         <ul class="hn-stars">
           <li v-for="c in lucThanData.pillar_overview" :key="c.pillar">
             <b>{{ c.label }}</b> ({{ c.stem }} {{ c.branch }}): {{ c.represents.join(", ") }}
-            <small v-if="c.plain_dual?.tuong_doi_song_hien_dai" class="dv-note" data-test="battu-boncung-plain"> — {{ c.plain_dual.plain_label }}: {{ c.plain_dual.tuong_doi_song_hien_dai }}</small>
+            <small v-if="c.plain_dual?.plain_label && c.plain_dual?.tuong_doi_song_hien_dai" class="dv-note" data-test="battu-boncung-plain"> — {{ c.plain_dual.plain_label }}: {{ c.plain_dual.tuong_doi_song_hien_dai }}</small>
           </li>
         </ul>
       </div>
@@ -2104,10 +2123,9 @@ const doiGio1943Note = computed(() => {
         <h5 class="lg-section-title">⭐ Sao của từng người thân đứng ở đâu trong lá</h5>
         <template v-for="r in lucThanData.relations" :key="r.name">
           <p v-html="renderMd(r.narrative)"></p>
-          <p v-if="r.plain_dual?.tuong_doi_song_hien_dai" class="dv-note" data-test="battu-lucthan-plain">
-            <strong>{{ r.plain_dual.plain_label }} ({{ r.plain_dual.classical_name }}):</strong>
-            {{ r.plain_dual.tuong_thien_nhien }} · Đời sống 2027: {{ r.plain_dual.tuong_doi_song_hien_dai }}.
-            {{ r.plain_dual.dieu_tiet }}
+          <p v-if="r.plain_dual?.plain_label && r.plain_dual?.tuong_doi_song_hien_dai" class="dv-note" data-test="battu-lucthan-plain">
+            <strong>{{ r.plain_dual.plain_label }}{{ r.plain_dual.classical_name ? ` (${r.plain_dual.classical_name})` : "" }}:</strong>
+            {{ r.plain_dual.tuong_thien_nhien ? `${r.plain_dual.tuong_thien_nhien} · ` : "" }}Đời sống 2027: {{ r.plain_dual.tuong_doi_song_hien_dai.replace(/\.+$/, "") }}.{{ r.plain_dual.dieu_tiet ? ` ${r.plain_dual.dieu_tiet}` : "" }}
           </p>
         </template>
       </div>
