@@ -682,7 +682,7 @@ onBeforeUnmount(() => {
         :class="['nt-tab', { 'is-active': inputMode === 'local' }]"
         @click="inputMode = 'local'"
       >
-        Phòng Tự Soi cục bộ (0 byte gửi đi)
+        Phòng Tự Soi cục bộ (không gửi ảnh đi)
       </button>
     </div>
 
