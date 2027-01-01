@@ -442,5 +442,25 @@ Giữ nguyên các mục `1–4` của mốc `100` PR ở trên để tương th
 - `khong_dan.so`: **`97 → 76`** (`chua_ro`: `35 → 15`, `nguoc`: `32 → 31`, `so_dem`: `19`, `di_kem`: `11`; giữ trung thực `co_than`, `qua_tu`, `thien_dong|tat_ach|dạ dày, tiêu hóa` và `31` mục `nguoc` không điều kiện).
 - Khắc phục trùng số trang nguồn (`"trang 29 và 29"` → `"trang 29"`) trong `engine/tinh_hoa/goc_khi.py` và làm rõ `"không hội đồng thời Vũ Khúc và Phá Quân"` ở `liem_trinh|tai_bach` tại Đợt 280.
 
+## 16. Mốc `282` PR, `85` Chuyên Khảo, `47` Ấn Phẩm PDF A4 (`831` Trang) & `189` PDF Docker (bổ sung `+6` PR `#1423..#1458` — `42` Định Lý Gốc & *Cách Cầm Lái* `31/31`)
+
+> **Quy ước kiểm đếm:** `276` (Mục 15) `+ 6` PR chuỗi `yi-tu-vi` đã gộp (`#1429, #1423, #1437, #1447, #1455, #1458`) `= 282` PR đã gộp; **`85`** chuyên khảo (`01..85`); **`47`** ấn phẩm PDF A4 mới (`831` trang, **`17.853.586 B`**). Trên `origin/main @ c60d029f6`, Docker nhúng tường minh **`189` PDF công cộng** (giữ nguyên **`35` layer Stage 2**).
+
+### 16.1. Danh sách `+6` PR mới đã gộp (`#1423..#1458`)
+
+| PR | Đợt | Commit gộp (`main`) | Nội dung chính |
+| ---: | ---: | --- | --- |
+| `#1429` | 281 | `bff98a483` | Sửa lỗi CI chập chờn `tests/test_m6_adr0002_polyphonic_cjk.py:362` (`<0.1s` → `<0.5s` sau đo tuyến tính `O(n)`). |
+| `#1423` | 280 | `4956c42ac` | Cập nhật Tổng Mục Lục Mục 15 (`276` PR) & khử lặp `"trang 29 và 29"` ở `engine/tinh_hoa/goc_khi.py`. |
+| `#1437` | 282 | `c20a91476` | Mở rộng Định Lý Gốc Trung Đạo `6 → 18` theo Khuôn 5 Tầng & cập nhật `DinhLyGocPanel.vue`. |
+| `#1447` | V3 | `0b57bb0d0` | Mở rộng Định Lý Gốc Trung Đạo `18 → 24` (`+6` định lý Tử Vi độc lập). |
+| `#1455` | 283–285 | `ea22d3e35` | Gộp nguyên tử `#1450` (`24→36`) + `#1453` (`36→42`) + `#1455`: đủ **42 Định Lý Gốc** (**24** Tử Vi + **18** liên môn kèm hình tượng kép 2027 `decisions/0054`), thêm chip lọc theo môn (`DinhLyGocPanel.vue`, `min-height: 36px`, `aria-pressed`) & đóng trọn P3 `#1453/#1455`. |
+| `#1458` | 286 | `c60d029f6` | Hiển thị **`Cách cầm lái`** (`31/31` mục `hinh_tuong_hien_dai.json`) và **`Thiên nhiên`** (trên 4 thẻ cặp trục) tại `MuoiHaiCung.vue` & `CapTrucPanel.vue`. |
+
+### 16.2. Trạng thái Định Lý Gốc & `goc_khi.json` sau Đợt 286
+- `data/tu_vi/dinh_ly_goc_trung_dao.json`: **`42`** quy luật (`24` Tử Vi + `18` liên môn trải `13` nhãn môn, `0` `paradigm_violations()`, `0` từ khóa phán vận, `100% NFC`).
+- `data/tu_vi/goc_khi.json`: `khong_dan.so = 76` (`chua_ro: 15`, `nguoc: 31`, `so_dem: 19`, `di_kem: 11`) — giữ trung thực 15 mục `chua_ro` chưa có nền nguồn gốc.
+- Lưu ý đối chiếu: `#1450` (`11a53a8a9`) và `#1453` (`bbd1cdb16`) đã đóng kèm chú thích hấp thụ nguyên tử vào `#1455` (`ea22d3e35`) nhằm triển khai 1 lần duy nhất lên `kinhdich.online`.
+
 
 
