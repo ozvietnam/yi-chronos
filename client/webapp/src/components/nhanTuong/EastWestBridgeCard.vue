@@ -887,6 +887,17 @@ const BRIDGES = [
     westView: "Hài hòa với môi trường sống, nhớ rằng tâm thế người nhìn tô màu ấn tượng và vẻ đẹp tĩnh tại tỏa từ sự bình an bên trong.",
     action: "Hôm nay đối thoại bằng thiện ý không toan tính, và dành một khoảnh khắc yên tĩnh thả lỏng trước khi khép lại ngày.",
   },
+  {
+    id: "thien-thuy-white",
+    short: "Quan sát bền bỉ & Mùa khí hậu",
+    eastSource: "Liệt Tử · Thiên Thụy Thiên",
+    eastQuote: "“Vạn vật luôn chuyển hóa không ngừng; mỗi người đều có sở trường lẫn giới hạn riêng, và một hơi khí chẳng thể đổi vọt trong chốc lát.”",
+    eastView: "Giữ lòng tĩnh lặng, cởi mở khi quan sát và trung thực nói chưa biết trước những nỗi lo chưa có bằng chứng.",
+    westSource: "Gilbert White (1890)",
+    westQuote: "“Người quan sát thực địa ghi nhận trực tiếp từ chính sự vật trước mắt, lắng nghe giọng nói khi bình tĩnh và đối chiếu xuyên suốt nhiều năm.”",
+    westView: "Mùa khí hậu, ánh sáng và môi trường định hình nhịp sống; ánh nhìn chăm chú và nhật ký dài hạn đáng tin hơn một lần gặp lẻ.",
+    action: "Hôm nay ghi lại ngắn 1 dòng về giấc ngủ, hơi thở và bầu không khí quanh mình để theo dõi thay đổi qua nhiều tuần.",
+  },
 ];
 
 const selectedId = ref("fold");

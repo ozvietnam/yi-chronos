@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-white-1890-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Gilbert White · The Natural History of Selborne (London: George Bell and Sons, 1890) về quan sát trực tiếp từ đối tượng thật, giọng điệu bình tĩnh, vai trò mùa khí hậu, ánh nhìn chăm chú và ghi chép nhiều năm.",
+  "monographs": [
+    {
+      "slug": "gw-01-noi-nao-quan-sat-ky-nhat-cang-giau-chi-tiet",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Giới tự nhiên phong phú đến mức vùng nào được quan sát kỹ nhất thì càng lộ ra nhiều điều đa dạng",
+      "title_zh": "Natural History of Selborne (1890) · Letter XX",
+      "primary_source_url": "https://archive.org/details/naturalhistoryof1890whit",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "all nature is so full, that that district produces the greatest variety which is the most examined.",
+      "summary_vi": "Triết lý điềm tĩnh quan sát đời thường của Gilbert White: càng để tâm kỹ tới nếp sinh hoạt, giấc ngủ và giọng nói quen thuộc, ta càng nhận ra sự phong phú thay đổi mỗi ngày thay vì gom mọi người vào vài nhãn chung chung.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tự nhiên học phạm vi công cộng (Gilbert White, London: George Bell and Sons, 1890, Internet Archive). Chỉ dùng để đối chiếu phương pháp quan sát tỉ mỉ từ thực tế, giữ bình tĩnh để lắng nghe giọng điệu tự nhiên, nhận thức vai trò của mùa khí hậu và theo dõi xu hướng qua nhiều năm thay vì một khoảnh khắc đơn lẻ — không thay thế chẩn đoán y khoa hay đoán mệnh. Chú tâm quan sát luôn chính xác hơn quy chụp bằng công thức cứng.",
+      "author_context": {
+        "era_vi": "Ấn bản London: George Bell and Sons, 1890 (Internet Archive · naturalhistoryof1890whit)",
+        "authors_vi": "Gilbert White (1890 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Nơi nào được quan sát kỹ càng nhất sẽ lộ ra sự phong phú nhất; quan sát trực tiếp từ đối tượng thật thay vì chép lại lời đồn; sự bình tĩnh giúp giọng nói dịu dàng và giàu sắc thái; mùa khí hậu và không gian định hình nhịp sống; ánh nhìn chăm chú và âm điệu bộc lộ sự quan tâm; ghi chép xuyên nhiều năm đáng tin hơn suy đoán chớp nhoáng.",
+        "polemical_target_vi": "Chỉ lặp lại định kiến cũ từ sách vở, đánh giá vội trong lúc căng thẳng, bỏ quên bối cảnh mùa khí hậu và chốt nhận định từ một lần gặp duy nhất."
+      }
+    },
+    {
+      "slug": "gw-02-lay-quan-sat-tu-doi-tuong-that-thay-vi-loi-don",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Người quan sát thực địa luôn ghi nhận trực tiếp từ chính sự vật trước mắt chứ không chép lại lời truyền miệng",
+      "title_zh": "Natural History of Selborne (1890) · Letter XXIV",
+      "primary_source_url": "https://archive.org/details/naturalhistoryof1890whit",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "one that takes his observations from the subject itself, and not from the writings of others.",
+      "summary_vi": "Nối thẳng cùng 莫如靜，莫如虛 (Liệt Tử · Thiên Thụy #161): đọc tướng có trách nhiệm phải nhìn hành vi và thái độ thật trước mắt, không tin mù vào các câu định kiến truyền miệng chưa kiểm chứng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tự nhiên học phạm vi công cộng (Gilbert White, London: George Bell and Sons, 1890, Internet Archive). Chỉ dùng để đối chiếu phương pháp quan sát tỉ mỉ từ thực tế, giữ bình tĩnh để lắng nghe giọng điệu tự nhiên, nhận thức vai trò của mùa khí hậu và theo dõi xu hướng qua nhiều năm thay vì một khoảnh khắc đơn lẻ — không thay thế chẩn đoán y khoa hay đoán mệnh. Kiểm chứng bằng tiếp xúc thực tế trước khi tin vào bất kỳ nhãn dán nào.",
+      "author_context": {
+        "era_vi": "Ấn bản London: George Bell and Sons, 1890 (Internet Archive · naturalhistoryof1890whit)",
+        "authors_vi": "Gilbert White (1890 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Nơi nào được quan sát kỹ càng nhất sẽ lộ ra sự phong phú nhất; quan sát trực tiếp từ đối tượng thật thay vì chép lại lời đồn; sự bình tĩnh giúp giọng nói dịu dàng và giàu sắc thái; mùa khí hậu và không gian định hình nhịp sống; ánh nhìn chăm chú và âm điệu bộc lộ sự quan tâm; ghi chép xuyên nhiều năm đáng tin hơn suy đoán chớp nhoáng.",
+        "polemical_target_vi": "Chỉ lặp lại định kiến cũ từ sách vở, đánh giá vội trong lúc căng thẳng, bỏ quên bối cảnh mùa khí hậu và chốt nhận định từ một lần gặp duy nhất."
+      }
+    },
+    {
+      "slug": "gw-03-ngoi-yen-tinh-tao-giong-dieu-diu-dang-sau-lang",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Khi đậu yên bình tĩnh và thật lòng cất tiếng, giọng hót trở nên dịu dàng, sâu lắng và giàu cung bậc êm ái",
+      "title_zh": "Natural History of Selborne (1890) · Letter LX",
+      "primary_source_url": "https://archive.org/details/naturalhistoryof1890whit",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "when that bird sits calmly and engages in song in earnest, he pours forth very sweet, but inward melody, and expresses great variety of soft and gentle modulations",
+      "summary_vi": "Một ví dụ sinh động về Thanh âm: cùng một cổ họng, nhưng lúc vội vã thì ngắn gắt, còn khi thả lỏng tư thế và chú tâm (sits calmly), giọng nói lập tức ấm, đều và dễ nghe hơn hẳn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tự nhiên học phạm vi công cộng (Gilbert White, London: George Bell and Sons, 1890, Internet Archive). Chỉ dùng để đối chiếu phương pháp quan sát tỉ mỉ từ thực tế, giữ bình tĩnh để lắng nghe giọng điệu tự nhiên, nhận thức vai trò của mùa khí hậu và theo dõi xu hướng qua nhiều năm thay vì một khoảnh khắc đơn lẻ — không thay thế chẩn đoán y khoa hay đoán mệnh. Rèn giọng nói bằng hơi thở chậm trước khi lo tới hình thức bên ngoài.",
+      "author_context": {
+        "era_vi": "Ấn bản London: George Bell and Sons, 1890 (Internet Archive · naturalhistoryof1890whit)",
+        "authors_vi": "Gilbert White (1890 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Nơi nào được quan sát kỹ càng nhất sẽ lộ ra sự phong phú nhất; quan sát trực tiếp từ đối tượng thật thay vì chép lại lời đồn; sự bình tĩnh giúp giọng nói dịu dàng và giàu sắc thái; mùa khí hậu và không gian định hình nhịp sống; ánh nhìn chăm chú và âm điệu bộc lộ sự quan tâm; ghi chép xuyên nhiều năm đáng tin hơn suy đoán chớp nhoáng.",
+        "polemical_target_vi": "Chỉ lặp lại định kiến cũ từ sách vở, đánh giá vội trong lúc căng thẳng, bỏ quên bối cảnh mùa khí hậu và chốt nhận định từ một lần gặp duy nhất."
+      }
+    },
+    {
+      "slug": "gw-04-mua-va-thoi-tiet-nang-do-khi-sac-doi-nguoi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Những ngày thu quang đãng, êm ả và thanh tĩnh mang tới bầu không khí nhẹ nhõm mà không mùa nào giống được",
+      "title_zh": "Natural History of Selborne (1890) · Letter LXV",
+      "primary_source_url": "https://archive.org/details/naturalhistoryof1890whit",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "cloudless, calm, serene",
+      "summary_vi": "Nhắc ta không quên vai trò của ánh sáng, nhiệt độ và thời tiết lên thần sắc: nét mặt tươi tỉnh hay mỏi mệt thay đổi rõ theo mùa — đồng nhịp cùng 常生常化 (Thiên Thụy #161).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tự nhiên học phạm vi công cộng (Gilbert White, London: George Bell and Sons, 1890, Internet Archive). Chỉ dùng để đối chiếu phương pháp quan sát tỉ mỉ từ thực tế, giữ bình tĩnh để lắng nghe giọng điệu tự nhiên, nhận thức vai trò của mùa khí hậu và theo dõi xu hướng qua nhiều năm thay vì một khoảnh khắc đơn lẻ — không thay thế chẩn đoán y khoa hay đoán mệnh. Luôn đặt nhận xét khí sắc trong bối cảnh ánh sáng và mùa khí hậu.",
+      "author_context": {
+        "era_vi": "Ấn bản London: George Bell and Sons, 1890 (Internet Archive · naturalhistoryof1890whit)",
+        "authors_vi": "Gilbert White (1890 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Nơi nào được quan sát kỹ càng nhất sẽ lộ ra sự phong phú nhất; quan sát trực tiếp từ đối tượng thật thay vì chép lại lời đồn; sự bình tĩnh giúp giọng nói dịu dàng và giàu sắc thái; mùa khí hậu và không gian định hình nhịp sống; ánh nhìn chăm chú và âm điệu bộc lộ sự quan tâm; ghi chép xuyên nhiều năm đáng tin hơn suy đoán chớp nhoáng.",
+        "polemical_target_vi": "Chỉ lặp lại định kiến cũ từ sách vở, đánh giá vội trong lúc căng thẳng, bỏ quên bối cảnh mùa khí hậu và chốt nhận định từ một lần gặp duy nhất."
+      }
+    },
+    {
+      "slug": "gw-05-anh-nhin-kien-dinh-va-chu-tam",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Đôi mắt theo dõi bằng ánh nhìn vững vàng, chăm chú cùng sắc thái giọng nói giàu biến hóa",
+      "title_zh": "Natural History of Selborne (1890) · Letter LXXXIV",
+      "primary_source_url": "https://archive.org/details/naturalhistoryof1890whit",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "watches him with a steady and attentive look",
+      "summary_vi": "Sự tỉnh táo dịu dàng trong giao tiếp: không cần nhìn chằm chằm gay gắt; chỉ cần ánh mắt ổn định, lắng nghe trọn câu và đáp lời chân thành (steady and attentive look) là người đối diện đã cảm thấy an tâm.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tự nhiên học phạm vi công cộng (Gilbert White, London: George Bell and Sons, 1890, Internet Archive). Chỉ dùng để đối chiếu phương pháp quan sát tỉ mỉ từ thực tế, giữ bình tĩnh để lắng nghe giọng điệu tự nhiên, nhận thức vai trò của mùa khí hậu và theo dõi xu hướng qua nhiều năm thay vì một khoảnh khắc đơn lẻ — không thay thế chẩn đoán y khoa hay đoán mệnh. Ánh mắt chăm chú phản ánh sự quan tâm hiện tại, không đo tính cách trọn đời.",
+      "author_context": {
+        "era_vi": "Ấn bản London: George Bell and Sons, 1890 (Internet Archive · naturalhistoryof1890whit)",
+        "authors_vi": "Gilbert White (1890 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Nơi nào được quan sát kỹ càng nhất sẽ lộ ra sự phong phú nhất; quan sát trực tiếp từ đối tượng thật thay vì chép lại lời đồn; sự bình tĩnh giúp giọng nói dịu dàng và giàu sắc thái; mùa khí hậu và không gian định hình nhịp sống; ánh nhìn chăm chú và âm điệu bộc lộ sự quan tâm; ghi chép xuyên nhiều năm đáng tin hơn suy đoán chớp nhoáng.",
+        "polemical_target_vi": "Chỉ lặp lại định kiến cũ từ sách vở, đánh giá vội trong lúc căng thẳng, bỏ quên bối cảnh mùa khí hậu và chốt nhận định từ một lần gặp duy nhất."
+      }
+    },
+    {
+      "slug": "gw-06-ghi-chep-quan-sat-qua-nhieu-nam-thay-vi-mot-lan",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Kiên trì ghi chép những quan sát xuyên suốt qua nhiều năm tháng để đối chiếu rõ ràng",
+      "title_zh": "Natural History of Selborne (1890) · Letter XVI",
+      "primary_source_url": "https://archive.org/details/naturalhistoryof1890whit",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "in noting down his observations in different years.",
+      "summary_vi": "Khép trọn cặp #81 (162/162 ấn phẩm!) cùng 凡一氣不頓進 (Thiên Thụy #161): nhật ký theo dõi qua nhiều tuần, nhiều năm luôn có giá trị hơn gấp bội một bức ảnh chụp vội. Muốn hiểu mình khỏe lên hay mệt đi, hãy quan sát xu hướng dài hạn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tự nhiên học phạm vi công cộng (Gilbert White, London: George Bell and Sons, 1890, Internet Archive). Chỉ dùng để đối chiếu phương pháp quan sát tỉ mỉ từ thực tế, giữ bình tĩnh để lắng nghe giọng điệu tự nhiên, nhận thức vai trò của mùa khí hậu và theo dõi xu hướng qua nhiều năm thay vì một khoảnh khắc đơn lẻ — không thay thế chẩn đoán y khoa hay đoán mệnh. Tư liệu tự nhiên học để rèn thói quen quan sát; không thay thế y khoa hay đoán mệnh.",
+      "author_context": {
+        "era_vi": "Ấn bản London: George Bell and Sons, 1890 (Internet Archive · naturalhistoryof1890whit)",
+        "authors_vi": "Gilbert White (1890 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Nơi nào được quan sát kỹ càng nhất sẽ lộ ra sự phong phú nhất; quan sát trực tiếp từ đối tượng thật thay vì chép lại lời đồn; sự bình tĩnh giúp giọng nói dịu dàng và giàu sắc thái; mùa khí hậu và không gian định hình nhịp sống; ánh nhìn chăm chú và âm điệu bộc lộ sự quan tâm; ghi chép xuyên nhiều năm đáng tin hơn suy đoán chớp nhoáng.",
+        "polemical_target_vi": "Chỉ lặp lại định kiến cũ từ sách vở, đánh giá vội trong lúc căng thẳng, bỏ quên bối cảnh mùa khí hậu và chốt nhận định từ một lần gặp duy nhất."
+      }
+    }
+  ]
+}
