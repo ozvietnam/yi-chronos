@@ -685,6 +685,25 @@ def test_decisions_0054_imagery_and_0053_depth_fields():
     last = _attach_plain_tiers(cases[-1])
     assert "cảnh giác cao" in last["plain_depth"]["inner_mirror_vi"].lower()
     assert "05/01/2027" in last["plain_depth"]["action_window_vi"]
-    assert "bước kiểm chứng nhỏ" in last["plain_depth"]["action_window_vi"].lower()
+    assert "chưa có tín hiệu thúc ép" in last["plain_depth"]["action_window_vi"].lower()
+
+    # Kiểm nối trực tiếp Kỳ Môn + Hà Lạc + edge types (float inf, string "false", dict date)
+    km_hl = _attach_plain_tiers({
+        "overview": {"dominant_tempo_vi": "Nhịp bồi dưỡng", "axes_active": ["t_0", "t_query"], "concordance_tied": True},
+        "auspicious_windows": [{"date": {"y": 2027}}],
+        "school_details": {
+            "bat_tu": {"adr0042_extreme": "false", "direction": "can_boi_duong"},
+            "tu_vi": {"sat_count_at_menh": float("inf"), "direction": "can_boi_duong"},
+            "ha_lac": {"menh_hop_cach": "khong_hop_cach"},
+            "ky_mon": {"cach_cuc_count": 2},
+        },
+    })
+    assert "thủy điện cao áp" not in km_hl["plain_overview"]["imagery_vi"].lower()
+    assert "pin" in km_hl["plain_overview"]["imagery_vi"].lower()
+    assert "hai bản đồ song song" in km_hl["plain_overview"]["imagery_vi"].lower()
+    assert "áp lực lặp lại" in km_hl["plain_depth"]["inner_mirror_vi"].lower()
+    assert "tín hiệu rõ cho bước kiểm chứng đầu" in km_hl["plain_depth"]["action_window_vi"].lower()
+    assert "chưa trùng pha hẳn" in km_hl["plain_depth"]["action_window_vi"].lower()
+    assert "{" not in km_hl["plain_depth"]["action_window_vi"]
 
 

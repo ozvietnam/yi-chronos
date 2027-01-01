@@ -166,27 +166,48 @@ const cleanNote = (txt) => String(txt || "")
 const plainOverview = computed(() => {
   const po = report.value?.plain_overview;
   const tempoRaw = String(report.value?.overview?.dominant_tempo_vi || "").toLowerCase();
-  const topDay = report.value?.auspicious_windows?.[0]?.date
-    ? formatDateVi(report.value.auspicious_windows[0].date)
-    : "";
+  const rawTopDate = report.value?.auspicious_windows?.[0]?.date;
+  const topDay = typeof rawTopDate === "string" && rawTopDate ? formatDateVi(rawTopDate) : "";
   const dayClause = topDay ? ` Gợi ý ngày thuận gần nhất: ${topDay}.` : "";
-  const defaultImagery = tempoRaw.includes("tiết giảm")
+  const bt = report.value?.school_details?.bat_tu;
+  const isExtreme = bt?.adr0042_extreme === true;
+  const isWeak = bt?.adr0042_weak_zone === true;
+  const isTied = report.value?.overview?.concordance_tied === true;
+  const baseImagery = isExtreme
     ? {
-      imagery_vi: "Giống con đê cần xả bớt áp lực nước — tựa trình duyệt mở quá nhiều cửa sổ làm máy nóng: đóng bớt những việc chưa cấp thiết là đầu óc sáng và mọi việc chạy mượt ngay.",
-      imagery_nature_vi: "con đê cần mở cửa xả bớt nước lũ",
-      imagery_modern_vi: "trình duyệt mở quá nhiều cửa sổ chạy nền",
+      imagery_vi: "Giống một dòng sông lớn giữa hai vách núi — tựa trạm thủy điện cao áp chạy gần công suất tối đa: rất khỏe để tạo lực đẩy, nhưng cần mở van xả bớt việc phụ để giữ bờ vững và máy mát.",
+      imagery_nature_vi: "dòng sông lớn đầy nước chảy giữa hai vách núi",
+      imagery_modern_vi: "trạm thủy điện cao áp chạy gần mức tối đa",
     }
-    : tempoRaw.includes("bồi dưỡng")
+    : isWeak
       ? {
-        imagery_vi: "Giống hồ tích nước đang chờ đầy dòng — tựa viên pin cần sạc đầy trước chặng dài: hãy ưu tiên nghỉ ngơi và bồi lại nền sức khỏe thay vì vội bật thêm dự án nặng.",
-        imagery_nature_vi: "hồ tích nước cuối mùa khô chờ đầy dòng",
-        imagery_modern_vi: "viên pin dưới ngưỡng an toàn cần cắm sạc lại",
+        imagery_vi: "Giống dòng suối nhỏ cần giữ nguồn nước — tựa chiếc điện thoại đang bật chế độ tiết kiệm pin: rất hợp làm sâu từng việc một, nhưng dễ hụt hơi nếu ôm dồn nhiều tác vụ nền cùng lúc.",
+        imagery_nature_vi: "dòng suối nhỏ cần mưa nguồn và bờ cỏ giữ nước",
+        imagery_modern_vi: "chiếc điện thoại đang bật chế độ tiết kiệm pin",
       }
-      : {
-        imagery_vi: "Giống dòng sông chảy êm giữa hai bờ kè vững — tựa đài kiểm soát giữ nhịp đều từng chặng: thuận nhất khi đi ổn định, dễ vấp khi phanh gấp hoặc tăng ga theo cảm xúc.",
-        imagery_nature_vi: "dòng sông chảy êm giữa hai bờ kè vững",
-        imagery_modern_vi: "đài kiểm soát giữ nhịp đều các luồng di chuyển",
-      };
+      : tempoRaw.includes("tiết giảm")
+        ? {
+          imagery_vi: "Giống con đê cần xả bớt áp lực nước — tựa trình duyệt mở quá nhiều cửa sổ làm máy nóng: đóng bớt những việc chưa cấp thiết là đầu óc sáng và mọi việc chạy mượt ngay.",
+          imagery_nature_vi: "con đê cần mở cửa xả bớt nước lũ",
+          imagery_modern_vi: "trình duyệt mở quá nhiều cửa sổ chạy nền",
+        }
+        : tempoRaw.includes("bồi dưỡng")
+          ? {
+            imagery_vi: "Giống hồ tích nước đang chờ đầy dòng — tựa viên pin cần sạc đầy trước chặng dài: hãy ưu tiên nghỉ ngơi và bồi lại nền sức khỏe thay vì vội bật thêm dự án nặng.",
+            imagery_nature_vi: "hồ tích nước cuối mùa khô chờ đầy dòng",
+            imagery_modern_vi: "viên pin dưới ngưỡng an toàn cần cắm sạc lại",
+          }
+          : {
+            imagery_vi: "Giống dòng sông chảy êm giữa hai bờ kè vững — tựa đài kiểm soát giữ nhịp đều từng chặng: thuận nhất khi đi ổn định, dễ vấp khi phanh gấp hoặc tăng ga theo cảm xúc.",
+            imagery_nature_vi: "dòng sông chảy êm giữa hai bờ kè vững",
+            imagery_modern_vi: "đài kiểm soát giữ nhịp đều các luồng di chuyển",
+          };
+  const defaultImagery = isTied
+    ? {
+      ...baseImagery,
+      imagery_vi: `${baseImagery.imagery_vi} Hiện các góc nhìn đang ngang nhau như hai bản đồ song song, rất nên tự đối chiếu thực tế.`,
+    }
+    : baseImagery;
 
   if (po && po.headline_vi && po.tempo_vi && po.tension_vi && po.action_now_vi) {
     return {
@@ -234,11 +255,11 @@ const plainDepth = computed(() => {
       action_window_vi: cleanNote(pd.action_window_vi),
     };
   }
-  const topDay = report.value?.auspicious_windows?.[0]?.date
-    ? formatDateVi(report.value.auspicious_windows[0].date)
-    : "";
+  const rawTopDate = report.value?.auspicious_windows?.[0]?.date;
+  const topDay = typeof rawTopDate === "string" && rawTopDate ? formatDateVi(rawTopDate) : "";
   const dayClause = topDay ? ` Gợi ý ngày thuận gần nhất: ${topDay}.` : "";
-  const hasQuery = (report.value?.overview?.axes_active || []).includes("t_query");
+  const axesArr = Array.isArray(report.value?.overview?.axes_active) ? report.value.overview.axes_active : [];
+  const hasQuery = axesArr.includes("t_query");
   return {
     inner_mirror_vi: "Nền nội tâm đang khá đều; chỗ dễ làm bạn xao nhãng nhất là những lo xa chưa xảy ra. Mỗi khi thấy đầu óc rối, quay về hoàn tất một việc nhỏ ngay trước mắt sẽ lấy lại nhịp rất nhanh.",
     action_window_vi: hasQuery
@@ -247,11 +268,24 @@ const plainDepth = computed(() => {
   };
 });
 
+const nhanTuongBridge = computed(() => {
+  const b = report.value?.overview?.nhan_tuong_doi_chieu_15s;
+  if (!b || typeof b !== "object" || typeof b.mot_cau_doi_chieu_15s !== "string") return null;
+  return {
+    tieu_de: cleanNote(b.tieu_de_15s || "Đối chiếu hôm nay với nền ban đầu"),
+    nhan: cleanNote(b.nhan_trang_thai_vi || ""),
+    cau: cleanNote(b.mot_cau_doi_chieu_15s),
+    viec: cleanNote(b.mot_viec_hom_nay_vi || ""),
+  };
+});
+
 function plainDomainSummary(dom) {
   if (dom?.plain_summary_vi) return cleanNote(dom.plain_summary_vi);
   const base = PLAIN_DOMAIN_FALLBACK[dom?.id] || "";
-  if (dom?.id === "thoi_diem_phuong_vi" && report.value?.auspicious_windows?.[0]?.date) {
-    return `${base} Gợi ý ngày thuận gần nhất: ${formatDateVi(report.value.auspicious_windows[0].date)}.`;
+  const rawTopDate = report.value?.auspicious_windows?.[0]?.date;
+  const topDay = typeof rawTopDate === "string" && rawTopDate ? formatDateVi(rawTopDate) : "";
+  if (dom?.id === "thoi_diem_phuong_vi" && topDay) {
+    return `${base} Gợi ý ngày thuận gần nhất: ${topDay}.`;
   }
   return base || "Quan sát thực tế từng bước, ưu tiên sự rõ ràng và giữ nhịp ổn định.";
 }
@@ -297,7 +331,8 @@ const axesList = computed(() => {
   const t0Loaded = t0Schools.filter((s) => included.has(s));
   const tqLoaded = tqSchools.filter((s) => included.has(s));
   const tnLoaded = tnSchools.filter((s) => included.has(s));
-  const tqActive = (report.value?.overview?.axes_active || []).includes("t_query");
+  const tqActive = Array.isArray(report.value?.overview?.axes_active)
+    && report.value.overview.axes_active.includes("t_query");
 
   return [
     {
@@ -581,8 +616,9 @@ function feedbackLabel(state) {
 }
 
 function formatDateVi(iso) {
-  const m = String(iso || "").match(/^(\d{4})-(\d{2})-(\d{2})/);
-  return m ? `${m[3]}/${m[2]}/${m[1]}` : String(iso || "");
+  if (typeof iso !== "string") return "";
+  const m = iso.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  return m ? `${m[3]}/${m[2]}/${m[1]}` : iso;
 }
 
 function formatTimestampVi(iso) {
@@ -806,6 +842,11 @@ onBeforeUnmount(() => {
             <span class="ht-tier1-kicker">Cửa sáng hành động · Thời điểm mở bước</span>
             <p>{{ plainDepth.action_window_vi }}</p>
           </div>
+        </div>
+        <div v-if="nhanTuongBridge" class="ht-bridge-card" data-test="ht-nt-bridge">
+          <span class="ht-tier1-kicker">{{ nhanTuongBridge.tieu_de }}<template v-if="nhanTuongBridge.nhan"> · {{ nhanTuongBridge.nhan }}</template></span>
+          <p>{{ nhanTuongBridge.cau }}</p>
+          <p v-if="nhanTuongBridge.viec" class="ht-bridge-act"><strong>Gợi ý nhỏ:</strong> {{ nhanTuongBridge.viec }}</p>
         </div>
       </section>
 
@@ -1352,6 +1393,22 @@ onBeforeUnmount(() => {
   line-height: 1.5;
   color: var(--read-text-soft);
 }
+.ht-bridge-card {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--read-jade);
+  background: var(--read-note-bg);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.ht-bridge-card p {
+  margin: 0;
+  font-size: 0.89rem;
+  line-height: 1.5;
+  color: var(--read-text);
+}
+.ht-bridge-act { color: var(--read-text-soft); font-size: 0.85rem; }
 .ht-tier1-tag {
   font-size: 0.74rem;
   font-weight: 600;

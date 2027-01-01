@@ -15,6 +15,7 @@ from __future__ import annotations
 import hashlib
 import json
 import logging
+import math
 import os
 import re
 import sqlite3
@@ -335,15 +336,17 @@ def _attach_plain_tiers(out: dict[str, Any]) -> dict[str, Any]:
     school_details_raw = result.get("school_details") if isinstance(result.get("school_details"), dict) else {}
     bt_raw = school_details_raw.get("bat_tu") if isinstance(school_details_raw.get("bat_tu"), dict) else {}
     tv_raw = school_details_raw.get("tu_vi") if isinstance(school_details_raw.get("tu_vi"), dict) else {}
+    hl_raw = school_details_raw.get("ha_lac") if isinstance(school_details_raw.get("ha_lac"), dict) else {}
+    km_raw = school_details_raw.get("ky_mon") if isinstance(school_details_raw.get("ky_mon"), dict) else {}
 
-    if bt_raw.get("adr0042_extreme"):
+    if bt_raw.get("adr0042_extreme") is True:
         imagery_nature = "dòng sông lớn đầy nước chảy giữa hai vách núi"
         imagery_modern = "trạm thủy điện cao áp chạy gần mức tối đa"
         imagery_vi = (
             "Giống một dòng sông lớn giữa hai vách núi — tựa trạm thủy điện cao áp chạy gần công suất tối đa: "
             "rất khỏe để tạo lực đẩy, nhưng cần mở van xả bớt việc phụ để giữ bờ vững và máy mát."
         )
-    elif bt_raw.get("adr0042_weak_zone"):
+    elif bt_raw.get("adr0042_weak_zone") is True:
         imagery_nature = "dòng suối nhỏ cần mưa nguồn và bờ cỏ giữ nước"
         imagery_modern = "chiếc điện thoại đang bật chế độ tiết kiệm pin"
         imagery_vi = (
@@ -371,14 +374,19 @@ def _attach_plain_tiers(out: dict[str, Any]) -> dict[str, Any]:
             "Giống dòng sông chảy êm giữa hai bờ kè vững — tựa đài kiểm soát giữ nhịp đều từng chặng: "
             "thuận nhất khi đi ổn định, dễ vấp khi phanh gấp hoặc tăng ga theo cảm xúc."
         )
-    if overview.get("concordance_tied"):
+    if overview.get("concordance_tied") is True:
         imagery_vi = f"{imagery_vi} Hiện các góc nhìn đang ngang nhau như hai bản đồ song song, rất nên tự đối chiếu thực tế."
 
     # ── decisions/0053 Vòng 2: Nội tâm sâu (Chiếu Đởm) & Cửa sáng hành động (Kỳ Môn / Hà Lạc) ──
     sat_cnt = tv_raw.get("sat_count_at_menh")
-    bt_dir = bt_raw.get("direction")
-    tv_dir = tv_raw.get("direction")
-    if isinstance(sat_cnt, (int, float)) and not isinstance(sat_cnt, bool) and sat_cnt >= 2:
+    sat_num = (
+        float(sat_cnt)
+        if isinstance(sat_cnt, (int, float)) and not isinstance(sat_cnt, bool) and math.isfinite(sat_cnt)
+        else 0.0
+    )
+    bt_dir = bt_raw.get("direction") if isinstance(bt_raw.get("direction"), str) else ""
+    tv_dir = tv_raw.get("direction") if isinstance(tv_raw.get("direction"), str) else ""
+    if sat_num >= 2:
         inner_mirror_vi = (
             "Khi gặp chuyện bất ngờ, bên trong dễ bật chế độ cảnh giác cao hoặc tự ép mình xử lý thật nhanh. "
             "Một nhịp dừng ngắn để thở sâu trước khi trả lời sẽ giúp bạn chọn cách phản hồi bình tĩnh hơn."
@@ -388,6 +396,11 @@ def _attach_plain_tiers(out: dict[str, Any]) -> dict[str, Any]:
             "Bên trong đang có hai nhịp kéo nhẹ ngược chiều: một bên muốn giữ chắc, một bên muốn xoay chuyển nhanh. "
             "Khi còn dao động, hãy viết hai lựa chọn cạnh nhau trên giấy thay vì ép mình chốt vội."
         )
+    elif tempo_mode == "boi_duong" or sat_num >= 1:
+        inner_mirror_vi = (
+            "Bên trong có phần nhạy cảm hơn với áp lực lặp lại hàng ngày. "
+            "Giữ nhịp nghỉ rõ ràng và tách bạch giờ làm với giờ thư giãn sẽ giúp lòng nhẹ và sáng hơn."
+        )
     else:
         inner_mirror_vi = (
             "Nền nội tâm đang khá đều; chỗ dễ làm bạn xao nhãng nhất là những lo xa chưa xảy ra. "
@@ -395,20 +408,37 @@ def _attach_plain_tiers(out: dict[str, Any]) -> dict[str, Any]:
         )
 
     windows = result.get("auspicious_windows")
-    top_day_raw = windows[0].get("date") if isinstance(windows, list) and windows and isinstance(windows[0], dict) else ""
+    raw_top_date = windows[0].get("date") if isinstance(windows, list) and windows and isinstance(windows[0], dict) else ""
+    top_day_raw = raw_top_date if isinstance(raw_top_date, str) else ""
     top_day = _format_date_vi(top_day_raw) if top_day_raw else ""
     day_clause = f" Gợi ý ngày thuận gần nhất: {top_day}." if top_day else ""
 
+    hl_match = hl_raw.get("menh_hop_cach") if isinstance(hl_raw.get("menh_hop_cach"), str) else ""
+    if hl_match == "hop_cach":
+        hl_clause = " Nền dài hạn và nhịp ngắn hạn đang đồng pha, dễ gom lực vào một hướng rõ ràng."
+    elif hl_match == "khong_hop_cach":
+        hl_clause = " Nền dài hạn và nhịp ngắn hạn chưa trùng pha hẳn, nên chia nhỏ từng bước thay vì đặt cược lớn."
+    else:
+        hl_clause = ""
+
     axes_active = overview.get("axes_active") if isinstance(overview.get("axes_active"), list) else []
+    km_cnt = km_raw.get("cach_cuc_count")
+    has_km_pattern = isinstance(km_cnt, int) and not isinstance(km_cnt, bool) and km_cnt >= 1
     if "t_query" in axes_active:
-        action_window_vi = (
-            "Câu hỏi bạn vừa đặt đã có khung đối chiếu thời điểm hiện tại — hãy thử một bước kiểm chứng nhỏ "
-            f"trong phạm vi kiểm soát trước khi cam kết dài.{day_clause}"
-        )
+        if has_km_pattern:
+            action_window_vi = (
+                "Câu hỏi bạn vừa đặt đã hiện tín hiệu rõ cho bước kiểm chứng đầu — hãy thử một bước nhỏ "
+                f"trong phạm vi kiểm soát rồi mở rộng sau.{hl_clause}{day_clause}"
+            )
+        else:
+            action_window_vi = (
+                "Câu hỏi bạn vừa đặt đang ở nhịp mở nhẹ, chưa có tín hiệu thúc ép quá mạnh — hãy thu thập thêm "
+                f"dữ kiện thực tế trước khi cam kết dài.{hl_clause}{day_clause}"
+            )
     else:
         action_window_vi = (
             "Nếu đang đứng trước một quyết định cụ thể, hãy gõ câu hỏi ngắn ở ô phía trên "
-            f"để mở thêm góc soi thời điểm hành động.{day_clause}"
+            f"để mở thêm góc soi thời điểm hành động.{hl_clause}{day_clause}"
         )
 
     plain_by_mode: dict[str, dict[str, str]] = {
