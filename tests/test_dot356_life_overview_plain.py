@@ -84,3 +84,19 @@ def test_life_overview_attaches_holistic_v6_summary() -> None:
     assert hb["verifier_revision"] == 6
     assert hb["thien_khac_dia_xung"] == [{"positions": "tháng–giờ", "label": "Bính Tuất–Nhâm Thìn"}]
     assert hb["tham_hop_vong_xung"] == [{"position": "giờ", "branch": "Thìn"}]
+
+
+def test_life_overview_stem_profile_career_and_vai_clean_2027() -> None:
+    from engine.yi_wiki.life_overview import CAREER_BY_HANH, STEM_PROFILE, VAI
+
+    banned = ("Khuyết:", "dễ bị lợi dụng", "dễ tự ti", "kiêu ngạo", "cứng đầu", "dáng cao", "Vũ khí", "người dưới")
+    blob = " ".join(
+        [
+            *[v["personality"] for v in STEM_PROFILE.values()],
+            *[item for items in CAREER_BY_HANH.values() for item in items],
+            *VAI.values(),
+        ]
+    )
+    for bad in banned:
+        assert bad not in blob, bad
+    assert all("Cần cân bằng:" in v["personality"] for v in STEM_PROFILE.values())
