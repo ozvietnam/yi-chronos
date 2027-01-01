@@ -87,7 +87,7 @@ function qualityRank(b) {
 
 function sourceBadgeLabel(b) {
   const rank = qualityRank(b);
-  if (rank >= 3) return "Lớp chữ gốc";
+  if (rank >= 3) return "Bản văn số hóa";
   if (rank === 2) return "Lớp chữ sạch";
   return "Bản phục chế";
 }
