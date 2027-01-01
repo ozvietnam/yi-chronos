@@ -111,6 +111,7 @@ async function ensureLoaded() {
       fetch("/api/tu-vi/star-profiles"),
       fetch("/oracle-cards/tu-vi/cards.json"),
     ]);
+    if (!profileResp.ok) throw new Error(`HTTP ${profileResp.status}`);
     const d = await profileResp.json();
     if (d.status !== "ok") throw new Error("API trả " + d.status);
     nenTang.value = d.nen_tang;

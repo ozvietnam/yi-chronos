@@ -63,23 +63,39 @@ let loadSeq = 0;
 async function load() {
   const seq = ++loadSeq;
   const pk = personKey.value;
-  if (!hasBirth.value) { cd.value = null; hoiTu1Trang.value = null; return; }
+  if (!hasBirth.value) {
+    loading.value = false;
+    err.value = "";
+    cd.value = null;
+    hoiTu1Trang.value = null;
+    history.value = [];
+    return;
+  }
   loading.value = true; err.value = ""; hoiTu1Trang.value = null;
   try {
     const hoi = new URLSearchParams(kemTuHoaPhai({ person_key: pk }));
     const r = await fetch(`/api/chan-dung?${hoi}`,
       { headers: authHeaders(), credentials: "include" });
-    const d = await r.json();
+    const d = await r.json().catch(() => null);
     if (seq !== loadSeq) return;
-    if (!r.ok || d.ok === false) { err.value = d.reason || d.detail || `Lỗi ${r.status}`; cd.value = null; hoiTu1Trang.value = null; }
-    else { cd.value = d; loadHoiTu1Trang(pk, seq); }
+    if (!r.ok || !d || typeof d !== "object" || Array.isArray(d) || d.ok === false) {
+      const reason = typeof d?.reason === "string" ? d.reason : "";
+      const detail = typeof d?.detail === "string" ? d.detail : "";
+      err.value = reason || detail || (r.ok ? "Dữ liệu chân dung không hợp lệ." : `Lỗi ${r.status}`);
+      cd.value = null;
+      hoiTu1Trang.value = null;
+    } else {
+      cd.value = d;
+      loadHoiTu1Trang(pk, seq);
+    }
   } catch (e) {
     if (seq !== loadSeq) return;
     err.value = String(e.message || e);
+    cd.value = null;
     hoiTu1Trang.value = null;
   }
   finally { if (seq === loadSeq) loading.value = false; }
-  if (seq === loadSeq) loadHistory();
+  if (seq === loadSeq) loadHistory(pk, seq);
 }
 
 async function loadHoiTu1Trang(pk, seq) {
@@ -92,7 +108,7 @@ async function loadHoiTu1Trang(pk, seq) {
     });
     if (seq !== loadSeq) return;
     if (!r.ok) { hoiTu1Trang.value = null; return; }
-    const d = await r.json();
+    const d = await r.json().catch(() => null);
     if (seq !== loadSeq) return;
     hoiTu1Trang.value = d && d.schools_included ? d : null;
   } catch {
@@ -100,12 +116,17 @@ async function loadHoiTu1Trang(pk, seq) {
   }
 }
 
-async function loadHistory() {
+async function loadHistory(pk, seq) {
   try {
     const r = await fetch("/api/auth/my/castings?limit=8", { headers: authHeaders(), credentials: "include" });
-    const d = await r.json();
-    if (r.ok) history.value = (d.castings || []).filter(c => !c.subject_person_key || c.subject_person_key === personKey.value);
-  } catch { history.value = []; }
+    if (seq !== loadSeq) return;
+    if (!r.ok) { history.value = []; return; }
+    const d = await r.json().catch(() => null);
+    if (seq !== loadSeq) return;
+    history.value = (d?.castings || []).filter(c => !c.subject_person_key || c.subject_person_key === pk);
+  } catch {
+    if (seq === loadSeq) history.value = [];
+  }
 }
 
 watch([activePerson, phaiTuHoa], load);
