@@ -17,6 +17,7 @@ import Adr0002PolyphonicCard from "./wiki/Adr0002PolyphonicCard.vue";
 import { useHexagramModal } from "../composables/useHexagramModal";
 import { openConceptPopup } from "../composables/useBatTuConceptPopup.js";
 import { muiCua } from "../lib/dongHo.js";
+import { buildPlainBatTuSummary, DUNG_THAN_PLAIN_LABELS, plainThapThan, plainThapThanHint } from "../lib/batTuPlainVi.js";
 
 // ── State ─────────────────────────────────────────────────────────────────────
 
@@ -459,6 +460,7 @@ async function copyTuTru() {
 }
 
 const orderedDecades = computed(() => haLacData.value?.decade_trajectory || []);
+const plainSummary = computed(() => buildPlainBatTuSummary(batTuData.value));
 
 function cachCucPolarityClass(polarity) {
   if (!polarity) return "neutral";
@@ -670,6 +672,41 @@ const doiGio1943Note = computed(() => {
         nên chọn đúng nơi sinh nếu giờ sinh sát ranh canh giờ lẻ.
       </p>
 
+      <!-- ── Tầng 1 đời thường (ADR-0052) ────────────────────────── -->
+      <section v-if="plainSummary" class="bt-plain-card" data-test="battu-plain-vi-card" aria-label="Tóm tắt đời thường">
+        <header class="bt-plain-head">
+          <span class="bt-plain-badge">Đọc nhanh · lời đời thường</span>
+          <h4 class="bt-plain-title">{{ plainSummary.headline }}</h4>
+          <p v-if="plainSummary.metaphor" class="bt-plain-metaphor">{{ plainSummary.metaphor }}</p>
+        </header>
+        <p v-if="plainSummary.balanceLine" class="bt-plain-balance">{{ plainSummary.balanceLine }}</p>
+        <div v-if="plainSummary.spectrum.length" class="bt-plain-spectrum" data-test="battu-plain-spectrum">
+          <div v-for="axis in plainSummary.spectrum" :key="axis.key" class="bt-axis-row">
+            <span class="bt-axis-label">{{ axis.label }}</span>
+            <div class="bt-axis-track" aria-hidden="true">
+              <div class="bt-axis-fill" :style="{ width: axis.percent + '%' }"></div>
+            </div>
+            <strong class="bt-axis-pct">{{ axis.percent }}%</strong>
+          </div>
+        </div>
+        <div v-if="plainSummary.elementSummary.length" class="bt-plain-elements">
+          <div v-for="item in plainSummary.elementSummary" :key="item.kind" class="bt-plain-el-chip" :data-kind="item.kind">
+            <span class="bt-el-role">{{ item.title }}</span>
+            <strong>{{ item.element }}</strong>
+          </div>
+        </div>
+        <p class="bt-plain-note">{{ plainSummary.framingNote }}</p>
+        <details v-if="plainSummary.classicalGlossary.length" class="bt-plain-classical" data-test="battu-classical-drawer">
+          <summary>Tầng 3 · Đối chiếu thuật ngữ Hán–Việt trên lá này</summary>
+          <ul class="bt-glossary-list">
+            <li v-for="item in plainSummary.classicalGlossary" :key="item.term">
+              <button type="button" class="wiki-link bt-glossary-btn" @click="openConcept(item.term)">{{ item.term }}</button>
+              <span> → <b>{{ item.plain }}</b>: {{ item.hint }}</span>
+            </li>
+          </ul>
+        </details>
+      </section>
+
       <h4 class="section-h">Tứ Trụ — 4 trụ</h4>
       <p v-if="batTuData.nguon_bon_tru" class="ts-nguon">
         Mỗi trụ ứng với ai, thời nào, sách ghi: «{{ batTuData.nguon_bon_tru.cau }}»; «{{ batTuData.nguon_bon_tru.cau_thoi }}»<template v-if="batTuData.nguon_bon_tru.trang"> (tr. {{ batTuData.nguon_bon_tru.trang }})</template>. Chỗ khác sách chép phép cổ: «{{ batTuData.nguon_bon_tru.cau_phep_co }}»<template v-if="batTuData.nguon_bon_tru.trang_phep_co"> (tr. {{ batTuData.nguon_bon_tru.trang_phep_co }})</template>.
@@ -694,16 +731,20 @@ const doiGio1943Note = computed(() => {
             </div>
           </div>
           <div class="pillar-thapthan">
-            <span class="tt-tag wiki-link"
+            <span class="tt-plain" :title="plainThapThanHint(p.stem_thap_than)">
+              {{ plainThapThan(p.stem_thap_than) }}
+            </span>
+            <span class="tt-tag tt-tag-sub wiki-link"
               :style="{ borderColor: THAP_THAN_COLOR[p.stem_thap_than] || 'var(--read-border-strong)', color: THAP_THAN_COLOR[p.stem_thap_than] || 'var(--read-text-dim)' }"
               @click="openConcept(p.stem_thap_than)"
-              :title="`Xem giải nghĩa Thập Thần: ${p.stem_thap_than}`">
+              :title="`Thuật ngữ cổ thư: ${p.stem_thap_than}`">
               {{ p.stem_thap_than }}
             </span>
           </div>
           <ul class="pillar-hidden" v-if="p.hidden_stems_with_thap_than?.length">
             <li v-for="h in p.hidden_stems_with_thap_than" :key="h.stem">
-              <em>{{ h.stem }}</em> → <span class="wiki-link" @click="openConcept(h.thap_than)">{{ h.thap_than }}</span>
+              <em>{{ h.stem }}</em> → {{ plainThapThan(h.thap_than) }}
+              <small class="hidden-hanviet">(<span class="wiki-link" @click="openConcept(h.thap_than)">{{ h.thap_than }}</span>)</small>
             </li>
           </ul>
         </article>
@@ -846,10 +887,10 @@ const doiGio1943Note = computed(() => {
         </article>
       </template>
 
-      <!-- ── Dụng Thần / Hỷ Thần / Kỵ Thần ──────────────────────── -->
+      <!-- ── Hành cân bằng (Dụng Thần / Hỷ Thần / Kỵ Thần) ──────────── -->
       <h4 class="section-h">
-        <span class="wiki-link" @click="openConcept('Dụng Thần')">Dụng thần</span>
-        — vị thuốc của lá số
+        Hành giúp cân bằng
+        <small class="section-h-sub">(<span class="wiki-link" @click="openConcept('Dụng Thần')">Dụng thần</span> — quy chiếu cổ thư)</small>
       </h4>
       <div class="dung-than-card">
         <div class="dt-trio">
@@ -857,7 +898,8 @@ const doiGio1943Note = computed(() => {
             :style="{ background: 'var(--read-cite-bg)', borderColor: ELEMENT_COLOR[batTuData.dung_than.dung_than_element] }"
             @click="openConcept('Dụng Thần')"
             title="Xem giải nghĩa Dụng Thần">
-            <span class="dt-label">★ Dụng thần</span>
+            <span class="dt-label">★ {{ DUNG_THAN_PLAIN_LABELS.dung.title }}</span>
+            <small class="dt-hanviet">({{ DUNG_THAN_PLAIN_LABELS.dung.classical }})</small>
             <strong :style="{ color: ELEMENT_COLOR[batTuData.dung_than.dung_than_element] }">
               {{ ELEMENT_GLYPH[batTuData.dung_than.dung_than_element] }} {{ batTuData.dung_than.dung_than_element }}
             </strong>
@@ -867,21 +909,23 @@ const doiGio1943Note = computed(() => {
             :style="{ background: 'var(--read-note-bg)', borderColor: ELEMENT_COLOR[batTuData.dung_than.hy_than_element] }"
             @click="openConcept('Hỷ Thần')"
             title="Xem giải nghĩa Hỷ Thần">
-            <span class="dt-label">Hỉ thần</span>
+            <span class="dt-label">{{ DUNG_THAN_PLAIN_LABELS.hy.title }}</span>
+            <small class="dt-hanviet">({{ DUNG_THAN_PLAIN_LABELS.hy.classical }})</small>
             <strong :style="{ color: ELEMENT_COLOR[batTuData.dung_than.hy_than_element] }">
               {{ ELEMENT_GLYPH[batTuData.dung_than.hy_than_element] }} {{ batTuData.dung_than.hy_than_element }}
             </strong>
-            <small>{{ batTuData.dung_than.hy_than_role_vi || 'đỡ cho dụng thần' }}</small>
+            <small>{{ batTuData.dung_than.hy_than_role_vi || 'hỗ trợ hướng cân bằng chính' }}</small>
           </div>
           <div class="dt-cell dt-ky wiki-link"
             :style="{ background: 'var(--read-vermilion-soft)', borderColor: 'var(--read-vermilion)' }"
             @click="openConcept('Kỵ Thần')"
             title="Xem giải nghĩa Kỵ Thần">
-            <span class="dt-label">⚠ Kỵ thần</span>
+            <span class="dt-label">⚠ {{ DUNG_THAN_PLAIN_LABELS.ky.title }}</span>
+            <small class="dt-hanviet">({{ DUNG_THAN_PLAIN_LABELS.ky.classical }})</small>
             <strong style="color: var(--read-vermilion-text)">
               {{ ELEMENT_GLYPH[batTuData.dung_than.ky_than_element] }} {{ batTuData.dung_than.ky_than_element }}
             </strong>
-            <small>{{ batTuData.dung_than.ky_than_role_vi || 'làm hại dụng thần' }}</small>
+            <small>{{ batTuData.dung_than.ky_than_role_vi || 'dễ làm tổng thể lệch hơn' }}</small>
           </div>
         </div>
         <p class="dt-reason">{{ batTuData.dung_than.dung_than_reason }}</p>
@@ -4329,5 +4373,132 @@ const doiGio1943Note = computed(() => {
 }
 .bt-pdf-quicklinks a:hover {
   background: var(--read-surface);
+}
+.bt-plain-card {
+  margin: 0.9rem 0 1rem;
+  padding: 0.95rem 1.05rem;
+  border-radius: 10px;
+  border: 1px solid var(--read-border-strong, var(--read-border));
+  background: var(--read-surface);
+  color: var(--read-text);
+}
+.bt-plain-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--read-cite-bg);
+  color: var(--read-heading);
+}
+.bt-plain-title {
+  margin: 0.45rem 0 0.25rem;
+  font-size: 1.05rem;
+  color: var(--read-heading);
+}
+.bt-plain-metaphor,
+.bt-plain-balance {
+  margin: 0.25rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--read-text-soft);
+}
+.bt-plain-spectrum {
+  margin-top: 0.75rem;
+  display: grid;
+  gap: 0.4rem;
+}
+.bt-axis-row {
+  display: grid;
+  grid-template-columns: minmax(135px, 1.2fr) minmax(90px, 2fr) 44px;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.84rem;
+}
+.bt-axis-label { color: var(--read-text); }
+.bt-axis-track {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--read-bg-soft);
+  border: 1px solid var(--read-border);
+  overflow: hidden;
+}
+.bt-axis-fill {
+  height: 100%;
+  background: var(--read-heading);
+  border-radius: 999px;
+}
+.bt-axis-pct {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--read-heading);
+}
+.bt-plain-elements {
+  margin-top: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.bt-plain-el-chip {
+  display: flex;
+  flex-direction: column;
+  padding: 0.35rem 0.65rem;
+  border-radius: 8px;
+  border: 1px solid var(--read-border);
+  background: var(--read-bg-soft);
+  font-size: 0.82rem;
+}
+.bt-plain-el-chip[data-kind="dung"] { background: var(--read-cite-bg); }
+.bt-plain-el-chip[data-kind="ky"] { background: var(--read-vermilion-soft); }
+.bt-el-role { color: var(--read-text-dim); font-size: 0.74rem; }
+.bt-plain-note {
+  margin: 0.65rem 0 0;
+  font-size: 0.79rem;
+  color: var(--read-text-dim);
+}
+.bt-plain-classical {
+  margin-top: 0.6rem;
+  font-size: 0.82rem;
+  color: var(--read-text-soft);
+}
+.bt-plain-classical summary {
+  cursor: pointer;
+  color: var(--read-heading);
+  font-weight: 600;
+}
+.bt-glossary-list {
+  margin: 0.45rem 0 0;
+  padding-left: 1.15rem;
+  display: grid;
+  gap: 0.25rem;
+}
+.bt-glossary-btn {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font: inherit;
+  font-weight: 600;
+  color: var(--read-heading);
+  cursor: pointer;
+}
+.tt-plain {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--read-text);
+  margin-bottom: 0.2rem;
+}
+.tt-tag-sub {
+  font-size: 0.72rem;
+  opacity: 0.85;
+}
+.hidden-hanviet,
+.dt-hanviet,
+.section-h-sub {
+  color: var(--read-text-dim);
+  font-size: 0.74rem;
+  font-weight: 400;
 }
 </style>
