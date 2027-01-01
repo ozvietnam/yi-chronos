@@ -161,7 +161,7 @@ Mặc dù ngày nay ta có máy kinh vĩ điện tử và tia laser đo xa, **s�
 ### Phân tích chi tiết chứng minh Bổ luận của Từ Quang Khải (Đề thứ 4)
 
 - **Hai cặp tam giác đồng dạng nối tiếp:** Từ tỷ lệ giữa hai đoạn *lùi mắt* và khoảng cách hai cột tiêu, Từ Quang Khải đặt hai hình tam giác đồng dạng (*Giáp Thìn Quý — Quý Tân Sửu* và *Giáp Thìn Đinh — Đinh Dần Tỵ*), suy ra tỷ lệ tương ứng của hai cạnh đối diện.
-- **Định lý tỷ lệ trừ (nếu a / b = c / d thì (a − c) / b = (b − d) / d):** Khi trừ hai đoạn lùi mắt cho nhau được **hiệu hai lần đo (Mão Tân = 3 thốn/thước)** và trừ hai khoảng cách tới vật cho nhau được **khoảng cách giữa hai cột tiêu (Quý Đinh = 15 thước)**, lập tức chứng minh được tỷ lệ khoảng cách hoàn toàn tổng quát mà **không cần đi tới chân vật đo**!
+- **Định lý tỷ lệ trừ (Euclid V.17 — nếu a / b = c / d thì (a − b) / b = (c − d) / d):** Khi trừ hai đoạn lùi mắt cho nhau được **hiệu hai lần đo (Mão Tân = 3 thước)** và trừ hai khoảng cách tới vật cho nhau được **khoảng cách giữa hai cột tiêu (Quý Đinh = 15 thước)**, tức (8 − 5) / 5 = (40 − 25) / 25 = 3 / 5, lập tức chứng minh được tỷ lệ khoảng cách hoàn toàn tổng quát mà **không cần đi tới chân vật đo**!
 - **Gắn liền thực tế đo đạc thủy lợi và thiên văn:** Vì Từ Quang Khải vừa biên soạn *Nông Chính Toàn Thư* (Đợt 109) vừa chủ trì cải cách lịch pháp cuối đời Minh, sáu bài toán nhỏ gọn này đóng vai trò **cầu nối thực chiến** giúp quan trắc viên nắm chắc hình học trước khi sử dụng **Giản Bình Nghi** (1611, Đợt 124) và **Biểu Độ** (1614, Đợt 123)!
 
 ### Kết luận phục dựng
