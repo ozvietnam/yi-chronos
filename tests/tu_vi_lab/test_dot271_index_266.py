@@ -32,7 +32,7 @@ def test_master_index_section_14_matches_live_repo() -> None:
     sec14 = txt[txt.index(marker):end]
 
     for tok in (
-        "266", "85", "47", "831", "17.853.586 B", "127", "35",
+        "266", "85", "47", "831", "17.852.458 B", "127", "35",
         "#1024", "e285f4ac0",
         "#1029", "5a55cc4fa",
         "#1049", "3e714ea35",
@@ -45,14 +45,14 @@ def test_master_index_section_14_matches_live_repo() -> None:
         "hoang-de-am-phu-kinh-giang-nghia-v1.0.pdf",
         "huyen-vi-con-so-westcott-1911-v1.0.pdf",
         "campbell-1931-inclusion-tham-chieu-viet-v1.0.pdf",
-        "88.977 B",
+        "87.849 B",
     ):
         assert tok in sec14, f"Thiếu mốc trong Mục 14: {tok}"
 
     expected_pdfs = (
         ("hoang-de-am-phu-kinh-giang-nghia-v1.0.pdf", 10, 76_419),
         ("huyen-vi-con-so-westcott-1911-v1.0.pdf", 11, 92_818),
-        ("campbell-1931-inclusion-tham-chieu-viet-v1.0.pdf", 5, 88_977),
+        ("campbell-1931-inclusion-tham-chieu-viet-v1.0.pdf", 5, 87_849),
     )
     for fname, exp_pages, exp_bytes in expected_pdfs:
         path = ROOT / "data/published" / fname

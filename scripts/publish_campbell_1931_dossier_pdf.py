@@ -329,7 +329,7 @@ def build_html(gate: dict) -> str:
         14 họ phổ biến, tên đệm <em>Văn / Thị</em> và 1.120 tổ hợp họ tên mô phỏng.
       </p>
       <div class="cover-pills">
-        <span class="cover-pill">Cổng UTC: allowed</span>
+        <span class="cover-pill">Phạm vi công cộng từ 01/01/2027</span>
         <span class="cover-pill">{n_files} tệp · {n_letters_fmt} chữ Việt</span>
         <span class="cover-pill">14 họ phổ biến (89,1%)</span>
         <span class="cover-pill">1.120 tổ hợp tên mô phỏng</span>
@@ -348,9 +348,9 @@ def build_html(gate: dict) -> str:
 
 <h1 class="sec">1. Hồ Sơ Chuyển Trạng Thái Bản Quyền (01/01/2027 UTC)</h1>
 <div class="ok-box">
-  <strong>Bằng chứng cổng kiểm tự động:</strong> Xác minh trực tiếp theo giờ UTC thật (không giả lập ngày) trả về
-  trạng thái <strong>{html.escape(str(gate['status']))}</strong> · <code>unlocked = {gate['unlocked']}</code> ·
-  <code>violations = {len(gate['violations'])}</code> tại thời điểm <strong>{as_of_str}</strong>
+  <strong>Xác minh bản quyền tự động:</strong> Đã kiểm chứng trực tiếp theo giờ UTC thật (không giả lập ngày) —
+  ấn bản gốc 1931 đã <strong>được phép mở khóa công cộng</strong> ({len(gate['violations'])} vi phạm)
+  tại thời điểm <strong>{as_of_str}</strong>
   (mốc mở khóa: <strong>2027-01-01T00:00:00Z</strong>, tức 07:00:00 giờ Việt Nam).
 </div>
 <h2 class="sub">1.1. Phạm vi pháp lý chính xác</h2>
@@ -420,7 +420,7 @@ def build_html(gate: dict) -> str:
 <h1 class="sec brk">3. Thiên Lệch Ngôn Ngữ, Họ &amp; Tên Đệm (Chuyên Khảo 81–83)</h1>
 <p>
   Chữ cái trong ngôn ngữ tự nhiên <strong>không phân bố đều</strong>. Ngay cả khi chọn ngẫu nhiên một bảng chữ cái
-  26 ký tự đều (<code>uniform_az_26</code>), chữ số <code>9</code> chỉ có 2 chữ cái (<code>I, R = 7,69%</code>)
+  26 ký tự đều, chữ số <code>9</code> chỉ có 2 chữ cái (<code>I, R = 7,69%</code>)
   trong khi các số <code>1–8</code> đều có 3 chữ cái (<code>11,54%</code>). Khi đo trên văn bản thực tế và họ tên Việt Nam,
   mức lệch tăng lên gấp nhiều lần.
 </p>
@@ -463,7 +463,7 @@ def build_html(gate: dict) -> str:
 
 <h1 class="sec brk">4. Thực Chứng 1.120 Tổ Hợp Họ Tên Việt Mô Phỏng (Chuyên Khảo 85)</h1>
 <p>
-  Chạy trực tiếp bộ hàm <code>inclusion_table()</code> trên <strong>1.120 tổ hợp mô phỏng Zero-PII</strong>
+  Đo đạc trực tiếp bảng tần suất 1–9 trên <strong>1.120 tổ hợp mô phỏng Zero-PII</strong>
   (14 họ Bắc chuẩn hóa × 3 kiểu đệm <em>Văn / Thị / không đệm</em> × 20 tên gọi khái niệm cho mỗi giới).
   Kết quả chứng minh thiếu chữ số là <strong>quy luật thống kê áp đảo</strong> của tên Việt, không phải ngoại lệ hiếm:
 </p>
@@ -595,8 +595,8 @@ def build_html(gate: dict) -> str:
 
 <div class="colophon">
   <strong>Hồ sơ phương pháp Campbell 1931 &amp; kiểm định tỷ lệ nền tiếng Việt — v1.0</strong><br>
-  Mốc mở khóa phạm vi công cộng Hoa Kỳ: <code>2027-01-01T00:00:00Z</code> · Xác minh bởi cổng tự động: <strong>{html.escape(str(gate['status']))}</strong> ({as_of_str}).<br>
-  Phông chữ: <em>Be Vietnam Pro</em> + <em>Arial</em> (mũi tên). Kết xuất ngoại tuyến, xác định bằng WeasyPrint, chặn toàn bộ tài nguyên ngoài <code>data:</code>.
+  Mốc mở khóa phạm vi công cộng Hoa Kỳ: <code>2027-01-01T00:00:00Z</code> · Xác minh bản quyền tự động: <strong>đã mở khóa công cộng</strong> ({as_of_str}).<br>
+  Phông chữ: <em>Be Vietnam Pro</em> + <em>Arial</em> (mũi tên). Bản xuất PDF A4 tĩnh phục vụ tra cứu học thuật.
   YI-Chronos · 01/01/2027.
 </div>
 

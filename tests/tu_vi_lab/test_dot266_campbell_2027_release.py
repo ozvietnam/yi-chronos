@@ -52,11 +52,44 @@ def test_campbell_2027_unlock_manifest_and_pdf() -> None:
     assert "chưa chứa bản quét gốc năm 1931" in joined
     assert "99,42%" in joined and "97,49%" in joined and "66,50%" in joined
     assert "\ufffd" not in joined and " -> " not in joined and "engine/" not in joined
+    for bad in (
+        "check_campbell_1931_gate",
+        "inclusion_table",
+        "violations =",
+        "Cổng UTC",
+        "unlocked =",
+        "allowed",
+        "uniform_az_26",
+        "scripts/",
+        "WeasyPrint",
+        "karmic_lessons",
+        "hidden_passion",
+        "subconscious_self",
+        "data/published",
+    ):
+        assert bad not in joined, f"PDF rò chuỗi nội bộ: {bad}"
 
     # Xác minh API thư viện hiển thị & trả đúng từng byte PDF
     assert any(b.get("book_id") == BOOK_ID for b in list_books(public_only=True))
     content = get_book_content(BOOK_ID, public_only=True)
     assert content["status"] == "ok" and len(content["content_md"]) >= 1000
+    for bad in (
+        "check_campbell_1931_gate",
+        "inclusion_table",
+        "violations =",
+        "Cổng UTC",
+        "unlocked =",
+        "allowed",
+        "uniform_az_26",
+        "scripts/",
+        "Engine YI-Chronos",
+        "karmic_lessons",
+        "hidden_passion",
+        "subconscious_self",
+        "data/published",
+        ".py",
+    ):
+        assert bad not in content["content_md"], f"content_md rò chuỗi nội bộ: {bad}"
     pdf_bytes, fname = render_restored_book_pdf(BOOK_ID)
     assert fname.endswith(".pdf")
     assert pdf_bytes[:5] == b"%PDF-" and len(pdf_bytes) == size
