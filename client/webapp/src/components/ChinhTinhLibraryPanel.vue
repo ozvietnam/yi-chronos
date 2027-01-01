@@ -266,7 +266,7 @@ function openOracle(card) {
           </details>
           <!-- Nguồn gốc học thuyết — bồi từ vòng đọc sâu Lê Văn Sửu (2026-06-13) -->
           <details v-if="nenTang.nguon_goc" class="ctl-nguongoc">
-            <summary>🌱 Nguồn gốc học thuyết (Lê Văn Sửu)</summary>
+            <summary>🌱 Nguồn gốc học thuyết</summary>
             <p class="ctl-nen-line">{{ nenTang.nguon_goc.tom_tat }}</p>
             <p class="ctl-nen-line">{{ nenTang.nguon_goc.bon_quy_luat }}</p>
             <p class="ctl-nen-line">{{ nenTang.nguon_goc.the_dung }}</p>

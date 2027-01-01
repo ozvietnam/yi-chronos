@@ -12,9 +12,9 @@ const props = defineProps({
 const XEM_TRUOC = {
   "tu-vi": {
     nhan: "Xem trước cấu trúc mẫu · Lá số Tử Vi 12 cung",
-    chuDe: "Bạn thấy ngay cách hệ thống đối chiếu cổ thư (Độ sáng Tân Biên · Tứ Hóa theo phái · Song Lá giờ Dạ Tý) trước khi tạo tài khoản:",
+    chuDe: "Bạn thấy ngay cách hệ thống đối chiếu cổ thư (Độ sáng theo phái · Tứ Hóa theo phái · Song Lá giờ Dạ Tý) trước khi tạo tài khoản:",
     the: [
-      { tieu: "Cung Mệnh (mẫu)", nd: "Chính tinh + độ sáng theo Tân Biên, tách bạch lời sách gốc và phần diễn giải dễ hiểu." },
+      { tieu: "Cung Mệnh (mẫu)", nd: "Chính tinh + độ sáng theo bảng phái đang chọn, tách bạch lời sách gốc và phần diễn giải dễ hiểu." },
       { tieu: "Tài Bạch · Quan Lộc", nd: "Đối chiếu tam phương tứ chính, nêu rõ tỷ lệ nền thực nghiệm thay vì phán đoán một chiều." },
       { tieu: "12 Đại Vận & Lưu Niên", nd: "Đánh dấu năm chuyển vận và so sánh song song nếu giờ sinh nằm sát mốc 23:00–00:00." },
     ],
