@@ -699,7 +699,7 @@ KHÔNG được trả lại nguyên Trung văn — mỗi ký tự Hán phải Vi
                         if translations:
                             logger.info(f"JSON repaired: got {len(translations)} translations")
                     except Exception as repair_err:
-                        logger.warning(f"json-repair failed: {repair_err}")
+                        logger.warning(f"json-repair failed: {type(repair_err).__name__}")
                 if not translations:
                     raise json.JSONDecodeError(
                         f"All JSON parse strategies failed. Raw: {content[:200]}",
@@ -783,7 +783,7 @@ KHÔNG được trả lại nguyên Trung văn — mỗi ký tự Hán phải Vi
             }
         except Exception as e:
             last_error = e
-            logger.warning(f"Model {m} ({provider}) failed: {type(e).__name__}: {str(e)[:200]}")
+            logger.warning(f"Model {m} ({provider}) failed: {type(e).__name__}")
             continue
 
     raise RuntimeError(f"All translation models failed. Last error: {last_error}")

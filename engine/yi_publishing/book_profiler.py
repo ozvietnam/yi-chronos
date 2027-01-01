@@ -272,7 +272,7 @@ def spike_ocr_configs(
                 )
             except Exception as e:
                 err_msg = str(e)
-                logger.warning(f"Spike {cfg['name']} page {sp} failed: {e}")
+                logger.warning(f"Spike {cfg['name']} page {sp} failed: {type(e).__name__}")
                 cfg_failed = True
                 break
 

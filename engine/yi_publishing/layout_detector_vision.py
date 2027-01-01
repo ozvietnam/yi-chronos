@@ -118,7 +118,7 @@ def _parse_regions(vl_output: str) -> list[dict]:
     try:
         data = json.loads(text)
     except json.JSONDecodeError as e:
-        log.warning(f"JSON parse fail: {e}; raw: {text[:200]!r}")
+        log.warning(f"JSON parse fail: {type(e).__name__}")
         return []
 
     # Could be list or wrapped object

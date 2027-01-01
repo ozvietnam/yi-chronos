@@ -150,7 +150,7 @@ def detect_page(
             for table in tables:
                 table_bboxes.append(tuple(table.bbox))
         except Exception as e:
-            log.debug(f"Table detection error: {e}")
+            log.debug(f"Table detection error: {type(e).__name__}")
 
     # Build regions
     regions: list[Region] = []
@@ -207,7 +207,7 @@ def detect_page(
                         ocr_engine="pymupdf-images",
                     ))
     except Exception as e:
-        log.debug(f"Image extract error: {e}")
+        log.debug(f"Image extract error: {type(e).__name__}")
 
     doc.close()
 

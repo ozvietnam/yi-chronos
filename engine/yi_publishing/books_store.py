@@ -146,7 +146,7 @@ class BooksStore:
             backup = self.store_path.with_suffix(f".corrupt-{int(time.time())}.json")
             self.store_path.rename(backup)
             logger.error(
-                f"books.json corrupt ({e}); backed up to {backup}, starting fresh"
+                f"books.json corrupt ({type(e).__name__}); backed up to {backup.name}, starting fresh"
             )
             return {"version": self.SCHEMA_VERSION, "books": []}
 
@@ -348,7 +348,7 @@ class BooksStore:
                     data = json.loads(v2_files[0].read_text(encoding="utf-8"))
                     ocr_pages_done = len(data) if isinstance(data, list) else 0
                 except Exception as e:
-                    logger.warning(f"Failed to read MinerU v2 for {book_id}: {e}")
+                    logger.warning(f"Failed to read MinerU v2 for {book_id}: {type(e).__name__}")
             # Total lines from middle.json
             middle_files = list(mineru_root.rglob("*_middle.json"))
             if middle_files:
@@ -360,7 +360,7 @@ class BooksStore:
                         ):
                             translation_lines_total += len(block.get("lines", []))
                 except Exception as e:
-                    logger.warning(f"Failed to read MinerU middle for {book_id}: {e}")
+                    logger.warning(f"Failed to read MinerU middle for {book_id}: {type(e).__name__}")
 
         # If page_count not set, use ocr_pages_done as fallback
         if ocr_pages_total == 0 and ocr_pages_done > 0:
