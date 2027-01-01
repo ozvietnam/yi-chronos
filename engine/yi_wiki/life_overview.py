@@ -252,6 +252,22 @@ def generate_life_overview(
     avoid_hanh = thua_hanh
     avoid_colors = [COLOR_BY_HANH[h] for h in avoid_hanh if h in COLOR_BY_HANH]
 
+    # ─── Cặp Hình Tượng Kép đời thường 2027 (ADR-0053/0054, cộng thêm, 0 LLM) ─
+    from engine.bat_tu.dung_than_plain import dung_than_role_plain_pair
+    from engine.bat_tu.nap_am_plain import nap_am_plain_pair
+    from engine.bat_tu.seasonal_bridges import get_seasonal_bridge
+    from engine.bat_tu.thap_than_plain import thien_can_plain_pair
+
+    month_branch = (pillars.get("month") or {}).get("branch", "")
+    try:
+        seasonal_bridge = (
+            get_seasonal_bridge(nhat_chu, month_branch)
+            if nhat_chu and month_branch
+            else None
+        )
+    except (ValueError, KeyError, TypeError):
+        seasonal_bridge = None
+
     # ─── ASSEMBLE FULL REPORT ──────────────────────────────
     return {
         "meta": {
@@ -268,7 +284,11 @@ def generate_life_overview(
             "title": "I. Bốn trụ của ngày sinh",
             "ganzhi": tt["ganzhi_raw"],
             "pillars": pillars,
-            "nap_am": {"name": nap_am_name, "hanh": nap_am_hanh},
+            "nap_am": {
+                "name": nap_am_name,
+                "hanh": nap_am_hanh,
+                "plain_dual": nap_am_plain_pair(nap_am_name),
+            },
             "hanh_count": hanh_count,
             "thieu_hanh": thieu_hanh,
             "thua_hanh": thua_hanh,
@@ -279,11 +299,14 @@ def generate_life_overview(
             "nhat_chu": nhat_chu,
             "nhat_chu_hanh": nhat_chu_hanh,
             "stem_profile": stem_profile,
+            "plain_dual": thien_can_plain_pair(nhat_chu),
+            "seasonal_bridge": seasonal_bridge,
             "vai": [{"hanh": _TEN_HANH[h], "vai": VAI[v]} for h, v in bt["dung_than"]["all_roles"].items()],
         },
         "section_3_dung_than": {
             "title": "III. Hành nên dựa vào",
             "source_ref": "Thiệu Vĩ Hoa «Dự đoán theo Tứ trụ» (tr. 331–355) & «Cùng Thông Bảo Giám»",
+            "plain_dual": dung_than_role_plain_pair("dung"),
             **dung_than,
         },
         "section_4_dai_van": {
