@@ -42,9 +42,60 @@ from engine.cross_paradigm.phan_bien_ket_qua_user import (
 from engine.tu_vi.from_birth import _bay_gio_vn, cast_la_so_from_birth
 
 PUB_TYPE = "trang_hoi_tu_v2"
-ALGO_VERSION = "trang_hoi_tu_v2_4layer_1.0"
+ALGO_VERSION = "trang_hoi_tu_v2_4layer_0052_0054_2.0"
 _SAFE_PK_RE = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
 _BIRTH_ISO_RE = re.compile(r"^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}(?::\d{2})?$")
+_PLAIN_LEAK_RULES: tuple[tuple[str, re.Pattern[str]], ...] = (
+    ("server_term", re.compile(r"máy chủ", re.I)),
+    ("adr_ref", re.compile(r"\bADR-\d{4}\b", re.I)),
+    ("internal_note_dung_than", re.compile(r"KHÔNG tự ý đổi dụng thần", re.I)),
+    ("internal_note_bat_buoc", re.compile(r"bắt buộc gắn rõ", re.I)),
+    ("decimal_percent", re.compile(r"\d+[.,]\d+\s*%")),
+)
+
+
+def _audit_plain_tier_records(records: list[Mapping[str, Any]]) -> dict[str, Any]:
+    """Kiểm ẩn danh (Zero-PII) chuẩn 3 Tầng Đời Thường (0052–0054) cho toàn bộ lô cache."""
+    plain_ready = 0
+    imagery_ready = 0
+    depth_ready = 0
+    issues: list[dict[str, str]] = []
+    bad_case_ids: set[str] = set()
+    for rec in records:
+        cid = str(rec.get("case_id") or "unknown")
+        payload = rec.get("payload") if isinstance(rec.get("payload"), Mapping) else {}
+        po = payload.get("plain_overview") if isinstance(payload.get("plain_overview"), Mapping) else {}
+        pd = payload.get("plain_depth") if isinstance(payload.get("plain_depth"), Mapping) else {}
+        has_plain = all(isinstance(po.get(k), str) and po.get(k).strip() for k in ("headline_vi", "tension_vi", "action_now_vi"))
+        has_imagery = isinstance(po.get("imagery_vi"), str) and bool(po.get("imagery_vi").strip())
+        has_depth = all(isinstance(pd.get(k), str) and pd.get(k).strip() for k in ("inner_mirror_vi", "action_window_vi"))
+        if has_plain:
+            plain_ready += 1
+        else:
+            bad_case_ids.add(cid)
+            issues.append({"case_id": cid, "field": "plain_overview", "reason": "missing_required_fields"})
+        if has_imagery:
+            imagery_ready += 1
+        if has_depth:
+            depth_ready += 1
+        for section_name, section in (("plain_overview", po), ("plain_depth", pd)):
+            for field_name, val in section.items():
+                if not isinstance(val, str):
+                    continue
+                for rule_code, rx in _PLAIN_LEAK_RULES:
+                    if rx.search(val):
+                        bad_case_ids.add(cid)
+                        issues.append({"case_id": cid, "field": f"{section_name}.{field_name}", "reason": rule_code})
+    return {
+        "total_records": len(records),
+        "plain_ready_count": plain_ready,
+        "imagery_ready_count": imagery_ready,
+        "depth_ready_count": depth_ready,
+        "leak_count": sum(1 for i in issues if i["reason"] != "missing_required_fields"),
+        "all_plain_clean": len(bad_case_ids) == 0,
+        "bad_case_ids": sorted(bad_case_ids),
+        "issues": issues,
+    }
 
 
 def sanitize_person_key(person_key: str) -> str:
@@ -251,6 +302,9 @@ def _compute_profile_bundle(
         "tuoi_mu",
         _tuoi_mu_with_zi(bdt, as_of=as_of, timezone=tz, zi_convention=zi_convention, birth_place=birth_place),
     )
+    from api.trang_hoi_tu_routes import _attach_plain_tiers
+
+    payload = _attach_plain_tiers(payload)
     return {
         "case_id": case_id,
         "user_id": profile["user_id"],
@@ -278,8 +332,31 @@ def _render_markdown(payload: Mapping[str, Any], critique: Mapping[str, Any]) ->
         f"- **Kết luận Phản biện 4 lớp:** `{critique['critique_verdict']}`",
         f"- **Nguyên tắc:** {payload.get('paradigm_guard', '')}",
         "",
-        "## 3 Hành động thực tế",
     ]
+    po = payload.get("plain_overview") if isinstance(payload.get("plain_overview"), Mapping) else {}
+    pd = payload.get("plain_depth") if isinstance(payload.get("plain_depth"), Mapping) else {}
+    if po:
+        lines.extend([
+            "## Tầng 1 · Đọc nhanh đời thường",
+            f"- **Tâm điểm:** {po.get('headline_vi', '')}",
+        ])
+        if po.get("tempo_vi"):
+            lines.append(f"- **Nhịp chính:** {po['tempo_vi']}")
+        if po.get("imagery_vi"):
+            lines.append(f"- **Hình ảnh dễ liên tưởng:** {po['imagery_vi']}")
+        if po.get("tension_vi"):
+            lines.append(f"- **Điểm cần giữ nhịp:** {po['tension_vi']}")
+        if po.get("action_now_vi"):
+            lines.append(f"- **Việc nhỏ nên làm ngay:** {po['action_now_vi']}")
+        lines.append("")
+    if pd and (pd.get("inner_mirror_vi") or pd.get("action_window_vi")):
+        lines.append("## Chiều sâu bổ trợ")
+        if pd.get("inner_mirror_vi"):
+            lines.append(f"- **Nội tâm sâu:** {pd['inner_mirror_vi']}")
+        if pd.get("action_window_vi"):
+            lines.append(f"- **Cửa sáng hành động:** {pd['action_window_vi']}")
+        lines.append("")
+    lines.append("## 3 Hành động thực tế")
     acts = payload.get("hanh_dong_thuc_te") or payload.get("actions") or []
     for a in acts:
         lines.append(f"- **{a.get('so', '?')}. {a.get('can_cu_phai', '')}:** Nên: {a.get('viec_nen_lam', '')} | Tránh: {a.get('viec_nen_tranh', '')}")
@@ -496,6 +573,8 @@ def run_pipeline(
 
     critique_report = phan_bien_4_lop(records, layer4_judge_fn=layer4_judge_fn)
     crit_by_id = {c["case_id"]: c for c in critique_report["records"]}
+    plain_check = _audit_plain_tier_records(records)
+    plain_bad_ids = set(plain_check["bad_case_ids"])
 
     saved: list[dict[str, Any]] = []
     skipped_failed: list[str] = []
@@ -504,7 +583,7 @@ def run_pipeline(
         try:
             for rec in records:
                 crit = crit_by_id[rec["case_id"]]
-                if strict_gate and crit["verdict"] != "PASS":
+                if strict_gate and (crit["verdict"] != "PASS" or rec["case_id"] in plain_bad_ids):
                     skipped_failed.append(rec["case_id"])
                     continue
                 saved.append(
@@ -532,6 +611,7 @@ def run_pipeline(
         "saved_count": len(saved),
         "skipped_failed_case_ids": skipped_failed,
         "isolation_check": isolation,
+        "plain_tier_check": plain_check,
         "critique": critique_report,
     }
     if report_path is not None:
@@ -574,9 +654,18 @@ def main() -> int:
         "failed_count": summary["critique"]["failed_count"],
         "all_passed": summary["critique"]["all_passed"],
         "isolation_passed": summary["isolation_check"]["passed"],
+        "all_plain_clean": summary["plain_tier_check"]["all_plain_clean"],
+        "plain_ready_count": summary["plain_tier_check"]["plain_ready_count"],
+        "imagery_ready_count": summary["plain_tier_check"]["imagery_ready_count"],
+        "depth_ready_count": summary["plain_tier_check"]["depth_ready_count"],
+        "plain_leak_count": summary["plain_tier_check"]["leak_count"],
         "max_jaccard": summary["critique"]["layer_summary"]["layer_3_barnum"]["max_jaccard"],
     }, ensure_ascii=False, indent=2))
-    if args.strict_gate and (not summary["critique"]["all_passed"] or not summary["isolation_check"]["passed"]):
+    if args.strict_gate and (
+        not summary["critique"]["all_passed"]
+        or not summary["isolation_check"]["passed"]
+        or not summary["plain_tier_check"]["all_plain_clean"]
+    ):
         return 1
     return 0
 
