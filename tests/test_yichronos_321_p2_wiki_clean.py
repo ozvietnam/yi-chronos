@@ -256,10 +256,10 @@ def test_concepts_and_by_name_http_endpoints_clean_and_roundtrip() -> None:
     assert r_raw.json()["concept"] == r_clean.json()["concept"]
     assert r_clean.json()["concept"]["canonical_vi"] == "Cụm từ biểu tượng Hà Lạc"
     assert r_clean.json()["concept"]["category"] == "bieu-tuong"
-    assert r_stub.status_code == 200 and r_stub.json() == {"status": "not_found"}
-    assert r_nonpd.status_code == 200 and r_nonpd.json() == {"status": "not_found"}
-    assert r_blank.status_code == 200 and r_blank.json() == {"status": "not_found"}
-    assert r_double.status_code == 200 and r_double.json() == {"status": "not_found"}
+    assert r_stub.status_code == 404
+    assert r_nonpd.status_code == 404
+    assert r_blank.status_code == 404
+    assert r_double.status_code == 404
     assert all(not (p and str(p[0]).endswith(" dataset dataset")) for p in seen_params)
     assert all(not (p and str(p[0]).strip() == "dataset") for p in seen_params)
 

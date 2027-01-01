@@ -2155,7 +2155,7 @@ class CompatibleYearsRequest(BaseModel):
 
 class MarriageYearsRequest(BaseModel):
     birth_datetime_local: str
-    gender: str = "nam"
+    gender: Literal["nam", "nữ"] = "nam"
     timezone: str = "Asia/Ho_Chi_Minh"
     from_year: Optional[int] = Field(default=None, ge=1800, le=2200)
     count: int = Field(default=3, ge=1, le=50)
@@ -2706,6 +2706,11 @@ class MonthlyHealthRequest(BaseModel):
     _norm_gender = field_validator("gender", mode="before")(normalize_gender_nfc)
 
 
+class MonthlyHealthStrictRequest(MonthlyHealthRequest):
+    """Chỉ nhận đúng 'nam' hoặc 'nữ' (NFC) cho các tuyến Đông Y không có hợp đồng 'nu' cũ."""
+    gender: Literal["nam", "nữ"] = "nam"
+
+
 _AVAILABLE_TIMEZONES: frozenset[str] = frozenset(available_timezones())
 
 
@@ -2729,7 +2734,7 @@ def dong_y_cau_noi_suc_khoe(request: MonthlyHealthRequest) -> dict[str, object]:
 
 
 @app.post("/api/dong-y/monthly-health")
-def dong_y_monthly_health(request: MonthlyHealthRequest) -> dict[str, object]:
+def dong_y_monthly_health(request: MonthlyHealthStrictRequest) -> dict[str, object]:
     """Lịch sức khỏe 12 tháng cá nhân — Bát Tự Lưu Nguyệt × Đông Y × chân dung sức khỏe."""
     from engine.bat_tu import extract_tu_tru
     from engine.dong_y.health_monthly_view import build_monthly_health_view, render_monthly_view_markdown
@@ -2750,7 +2755,7 @@ def dong_y_monthly_health(request: MonthlyHealthRequest) -> dict[str, object]:
 class WeeklyPlanRequest(BaseModel):
     birth_datetime_local: str
     timezone: str = "Asia/Ho_Chi_Minh"
-    gender: str = "nam"
+    gender: Literal["nam", "nữ"] = "nam"
     start_date: str | None = None
 
     _norm_gender = field_validator("gender", mode="before")(normalize_gender_nfc)
@@ -2864,7 +2869,7 @@ def dong_y_weekly_plan(request: WeeklyPlanRequest) -> dict[str, object]:
 
 
 @app.post("/api/dong-y/benh-tat-ttt")
-def dong_y_benh_tat_ttt(request: MonthlyHealthRequest) -> dict[str, object]:
+def dong_y_benh_tat_ttt(request: MonthlyHealthStrictRequest) -> dict[str, object]:
     """Bệnh tật theo Trích Thiên Tủy chương 25 (Nhâm Thiết Tiều).
 
     Kỳ thần nhập ngũ tạng = bệnh hung. Khách thần du lục kinh = bệnh nhẹ.
@@ -6454,11 +6459,11 @@ def yi_wiki_concept_by_name(name: str, school: str | None = None) -> dict:
             if row is not None:
                 break
     if not row:
-        return {"status": "not_found"}
+        raise HTTPException(status_code=404, detail=f"Không tìm thấy khái niệm: {name}")
     from engine.yi_wiki.store import filter_public_concepts
     cleaned = filter_public_concepts([dict(row)])
     if not cleaned:
-        return {"status": "not_found"}
+        raise HTTPException(status_code=404, detail=f"Không tìm thấy khái niệm: {name}")
     d = cleaned[0]
     d["aliases"] = _dec(d["aliases"], []) if isinstance(d.get("aliases"), str) else (d.get("aliases") or [])
     return {"status": "ok", "concept": d}

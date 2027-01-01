@@ -102,3 +102,52 @@ def test_dong_y_full_metadata_clean_copyright(symptom: str) -> None:
     ):
         assert bad not in txt, f"dong-y/full ({symptom}) còn rò {bad!r}"
     assert not re.search(r"\bcase\s+\d+|\bdòng\s+\d+|\(Q\d+\)", txt, re.I)
+
+
+def test_yichronos_341_12_gender_routes_reject_khac() -> None:
+    """Đảm bảo 12 tuyến công khai (6 Tử Vi + 5 Đông Y + 1 Bát Tự) chặn gender lạ bằng 422."""
+    cases = [
+        ("/api/tu-vi/duyen", {"birth": "1990-05-15T10:30", "gender": "khac"}),
+        ("/api/tu-vi/hop-hon", {"birth1": "1990-05-15T10:30", "gender1": "khac", "birth2": "1992-03-20T09:00", "gender2": "nữ"}),
+        ("/api/tu-vi/hop-hon", {"birth1": "1990-05-15T10:30", "gender1": "nam", "birth2": "1992-03-20T09:00", "gender2": "khac"}),
+        ("/api/tu-vi/gia-dao", {"birth1": "1990-05-15T10:30", "gender1": "khac", "birth2": "1992-03-20T09:00", "gender2": "nữ"}),
+        ("/api/tu-vi/gia-dao", {"birth1": "1990-05-15T10:30", "gender1": "nam", "birth2": "1992-03-20T09:00", "gender2": "khac"}),
+        ("/api/tu-vi/luan-con", {"birth_con": "2020-03-03T08:00", "gender_con": "khac"}),
+        ("/api/tu-vi/thien-luong", {"birth": "1990-05-15T10:30", "gender": "khac"}),
+        ("/api/tu-vi/cung-sau", {"birth": "1990-05-15T10:30", "gender": "khac"}),
+        ("/api/dong-y/full", {"birth_datetime_local": "1990-05-15T10:30:00", "gender": "khac"}),
+        ("/api/dong-y/monthly-health", {"birth_datetime_local": "1990-05-15T10:30:00", "gender": "khac"}),
+        ("/api/dong-y/monthly-health", {"birth_datetime_local": "1990-05-15T10:30:00", "gender": "nu"}),
+        ("/api/dong-y/benh-tat-ttt", {"birth_datetime_local": "1990-05-15T10:30:00", "gender": "khac"}),
+        ("/api/dong-y/weekly-plan", {"birth_datetime_local": "1990-05-15T10:30:00", "gender": "khac"}),
+        ("/api/dong-y/today-brief", {"birth_datetime_local": "1990-05-15T10:30:00", "gender": "khac"}),
+        ("/api/bat-tu/marriage-years", {"birth_datetime_local": "1990-05-15T10:30:00", "gender": "khac"}),
+    ]
+    for path, body in cases:
+        r = client.post(path, json=body)
+        assert r.status_code == 422, f"{path} {body} -> {r.status_code}: {r.text}"
+
+    # Đảm bảo cầu nối sync chuẩn hóa alias và chặn giá trị lạ bằng 422 (không ném 500)
+    import pytest
+    from fastapi import HTTPException
+    from api.sync import _norm_sync_gender
+
+    assert _norm_sync_gender("nu") == "nữ"
+    assert _norm_sync_gender("FEMALE") == "nữ"
+    assert _norm_sync_gender("nu\u031b\u0303") == "nữ"
+    assert _norm_sync_gender(None) == "nam"
+    with pytest.raises(HTTPException) as exc_info:
+        _norm_sync_gender("khac")
+    assert exc_info.value.status_code == 422
+
+
+def test_yichronos_341_muc_luc_and_nam_que_strip_clean() -> None:
+    r_ml = client.get("/api/nhan-tuong/muc-luc-14-sach")
+    assert r_ml.status_code == 200
+    md_hits = [c["slug"] for c in r_ml.json()["chapters"] if "**" in c.get("summary_vi", "")]
+    assert md_hits == [], f"summary_vi còn dấu ** Markdown: {md_hits[:10]}"
+
+    r_svg = client.get("/api/hoang-cuc/nam-que-strip.svg", params={"birth": 1990})
+    assert r_svg.status_code == 200
+    assert "phép Kinh Thế (Thế quẻ đặt lại mỗi 30 năm)" in r_svg.text
+    assert "经世" not in r_svg.text and "世卦 reset" not in r_svg.text

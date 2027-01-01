@@ -272,8 +272,8 @@ def test_yi_wiki_cau_chu_case_studies_and_concepts_sanitized() -> None:
     }
     with patch("engine.yi_wiki.get_store", return_value=fake_bn_store):
         rbn_priv = client.get("/api/yi-wiki/concepts/by-name", params={"name": "Câu chú 1"})
-    assert rbn_priv.status_code == 200
-    assert rbn_priv.json() == {"status": "not_found"}
+    assert rbn_priv.status_code == 404
+    assert "Không tìm thấy" in str(rbn_priv.json().get("detail", ""))
 
     fake_conn = MagicMock()
     fake_conn.execute.return_value.fetchall.return_value = [

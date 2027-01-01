@@ -1243,6 +1243,18 @@ class DuyenSyncRequest(BaseModel):
     person_key: str = "self"
 
 
+def _norm_sync_gender(raw: object) -> str:
+    """Chuẩn hóa giới tính cho cầu nối sync trước khi dựng Input model (tránh ValidationError 500)."""
+    import unicodedata
+
+    s = unicodedata.normalize("NFC", str(raw or "nam")).strip().lower()
+    if s in ("nam", "m", "male"):
+        return "nam"
+    if s in ("nữ", "nu", "f", "female"):
+        return "nữ"
+    raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "Giới tính chỉ nhận 'nam' hoặc 'nữ'.")
+
+
 @router.post("/duyen")
 async def duyen_bridge(
     req: DuyenSyncRequest,
@@ -1256,7 +1268,7 @@ async def duyen_bridge(
     from engine.tinh_duyen.duyen_display import build_duyen_display
     out = await duyen_ca_nhan_endpoint(DuyenInput(
         birth=person["birth_datetime_local"],
-        gender=person.get("gender") or "nam",
+        gender=_norm_sync_gender(person.get("gender")),
         timezone=person.get("timezone") or "Asia/Ho_Chi_Minh"))
     if isinstance(out, dict) and not out.get("error"):
         out["display"] = build_duyen_display(out)
@@ -1275,7 +1287,7 @@ async def duyen_tho_bridge(
     from engine.atomization.narrative_gen import generate_duyen_narrative
     base = await duyen_ca_nhan_endpoint(DuyenInput(
         birth=person["birth_datetime_local"],
-        gender=person.get("gender") or "nam",
+        gender=_norm_sync_gender(person.get("gender")),
         timezone=person.get("timezone") or "Asia/Ho_Chi_Minh"))
     if base.get("error"):
         return base
@@ -1309,8 +1321,8 @@ async def hop_hon_bridge(
     from api.tu_vi_3layer import HopHonInput, hop_hon
     from engine.tinh_duyen.duyen_display import build_hop_hon_display
     out = await hop_hon(HopHonInput(
-        birth1=person["birth_datetime_local"], gender1=person.get("gender") or "nam", ten1=req.ten_self,
-        birth2=req.partner_birth.datetime_local, gender2=req.partner_birth.gender or "nam", ten2=req.ten_partner,
+        birth1=person["birth_datetime_local"], gender1=_norm_sync_gender(person.get("gender")), ten1=req.ten_self,
+        birth2=req.partner_birth.datetime_local, gender2=_norm_sync_gender(req.partner_birth.gender), ten2=req.ten_partner,
         timezone1=person.get("timezone"), timezone2=req.partner_birth.timezone))
     if isinstance(out, dict) and not out.get("error"):
         out["display"] = build_hop_hon_display(out)
