@@ -1,0 +1,21 @@
+{
+  "book_id": "nhan-tuong-luan-ngu-duong-hoa-pd",
+  "title_vi": "Luận Ngữ · Dương Hóa (Tập Quán & Sắc Mặt)",
+  "title_orig": "論語 · 陽貨第十七",
+  "author": "Khổng Tử & môn đệ (Dương Hóa · Song ngữ Hán–Việt)",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "zh",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-luan-ngu-duong-hoa-v1.0.pdf",
+  "sources_http_200": [
+    "https://zh.wikisource.org/w/index.php?oldid=1075085"
+  ],
+  "monograph_count": 6,
+  "total_pages": 8,
+  "pdf_pages": 8,
+  "pdf_bytes": 340280,
+  "chars": 5107
+}

@@ -1,0 +1,21 @@
+{
+  "book_id": "nhan-tuong-aristotle-rhetoric-1857-pd",
+  "title_vi": "Aristotle · Tu Từ & Thanh Âm (1857)",
+  "title_orig": "Treatise on Rhetoric (Aristotle, Buckley trans., 1857)",
+  "author": "Aristotle (Theodore Buckley dịch, Bohn 1857 · Song ngữ Anh–Việt)",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "en",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-aristotle-rhetoric-1857-v1.0.pdf",
+  "sources_http_200": [
+    "https://archive.org/details/treatiseonrheto00aris"
+  ],
+  "monograph_count": 6,
+  "total_pages": 8,
+  "pdf_pages": 8,
+  "pdf_bytes": 311638,
+  "chars": 5643
+}
