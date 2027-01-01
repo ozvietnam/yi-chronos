@@ -25,13 +25,14 @@ def test_stage_covers_all_64_hexagrams_384_lines_public_domain() -> None:
             assert rec["loi_kinh"]
             assert rec["source"]
             assert set(rec["van_nam"].keys()) == {"quan", "si", "thuong", "nu"}
-            # Fallback Chu Dịch cổ + Ngô Tất Tố (hết hạn bảo hộ) không mượn nhãn Xuân Cang / Nguyễn Hiến Lê
-            if get_loi_hao(h.name_vi, line) is None:
-                src_low = rec["source"].lower()
-                assert "xuân cang" not in src_low
-                assert "nguyễn hiến lê" not in src_low
-                assert "ngô tất tố" in src_low
-                assert rec["loi_kinh_han"]
+            # Toàn bộ 384/384 hào chặng đại vận dùng nguồn Chu Dịch cổ + Ngô Tất Tố (Public Domain),
+            # không lộ Xuân Cang / Nguyễn Hiến Lê kể cả 6 hào Khôn & 6 hào Càn (Đợt 437).
+            src_low = rec["source"].lower()
+            assert "xuân cang" not in src_low, (h.name_vi, line, rec["source"])
+            assert "nguyễn hiến lê" not in src_low, (h.name_vi, line, rec["source"])
+            assert "ngô tất tố" in src_low, (h.name_vi, line, rec["source"])
+            assert rec["nhl_giang"] is None, (h.name_vi, line)
+            assert rec["loi_kinh_han"], (h.name_vi, line)
 
 
 def test_alias_and_invalid_inputs_and_seed_contract_preserved() -> None:

@@ -111,10 +111,11 @@ def get_loi_hao(quai_name: str, hao: int) -> dict | None:
 
 
 def loi_hao_for_stage(quai_name: str, hao: int) -> dict | None:
-    """Bản gọn để nhét vào decade-trajectory stage.
+    """Bản gọn để nhét vào decade-trajectory stage (v3-roadmap #5).
 
-    Ưu tiên seed Hà Lạc (nếu có); với các quẻ còn lại, dùng lời hào Chu Dịch cổ
-    + Ngô Tất Tố (1893–1954) từ `core/loi_kinh.py` để phủ đủ 64 quẻ × 6 hào.
+    Ưu tiên lời hào Chu Dịch cổ + Ngô Tất Tố (1893–1954, Public Domain) từ
+    `core/loi_kinh.py` cho trọn 384/384 hào — tránh lọt `Xuân Cang` / `nhl_giang`
+    (`Nguyễn Hiến Lê`) của 6 hào `Khôn` ra API công khai; chỉ dự phòng seed nếu thiếu.
     """
     if isinstance(hao, bool):
         return None
@@ -122,9 +123,12 @@ def loi_hao_for_stage(quai_name: str, hao: int) -> dict | None:
         hao_int = int(hao)
     except (TypeError, ValueError):
         return None
+    pd_stage = _stage_from_loi_kinh(quai_name, hao_int)
+    if pd_stage is not None:
+        return pd_stage
     rec = get_loi_hao(quai_name, hao_int)
     if rec is None:
-        return _stage_from_loi_kinh(quai_name, hao_int)
+        return None
     return {
         "quai": rec["quai"],
         "hao": rec["hao"],
@@ -137,7 +141,7 @@ def loi_hao_for_stage(quai_name: str, hao: int) -> dict | None:
             "thuong": rec.get("van_nam_thuong"),
             "nu": rec.get("van_nam_nu"),
         },
-        "source": _load()["source"],
+        "source": "Chu Dịch cổ truyền (tham khảo)",
     }
 
 
