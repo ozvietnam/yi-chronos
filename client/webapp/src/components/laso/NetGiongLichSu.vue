@@ -4,6 +4,15 @@ import { hoiTheoNguoi, useTheoLaSo } from "./useTheoLaSo.js";
 
 const props = defineProps({ laSo: { type: Object, required: true }, hien: { type: Boolean, default: false } });
 const { ketQua: caseStudies, dangTai: caseLoading } = useTheoLaSo(() => props.laSo, () => hoiTheoNguoi("/api/tu-vi/case-studies/match"));
+const POLARITY_LABEL_VI = {
+  "cát": "✦ Cát",
+  ambiguous_warning: "⚠ Luận điểm còn khác biệt",
+  "cát_chí_thánh": "✦ Chí thánh (tham chiếu)",
+  "cát_dũng_mãnh": "✦ Dũng mãnh (tham chiếu)",
+};
+function nhanCucTinh(m) {
+  return POLARITY_LABEL_VI[m.polarity] || m.polarity_label_vi || m.polarity;
+}
 </script>
 
 <template>
@@ -23,9 +32,7 @@ const { ketQua: caseStudies, dangTai: caseLoading } = useTheoLaSo(() => props.la
         <header class="cpc-head">
           <div class="cpc-title">
             <span class="cpc-badge" :class="'badge-' + m.polarity">
-              {{ m.polarity === 'cát' ? '✦ Cát'
-                : m.polarity === 'ambiguous_warning' ? '⚠ Luận điểm còn khác biệt'
-                : m.polarity }}
+              {{ nhanCucTinh(m) }}
             </span>
             <strong>{{ m.pattern_name }}</strong>
           </div>
@@ -125,7 +132,7 @@ const { ketQua: caseStudies, dangTai: caseLoading } = useTheoLaSo(() => props.la
   margin: 10px 0;
   border-left: 4px solid var(--read-rule);
 }
-.cpc-cát { border-left-color: var(--read-jade); }
+.cpc-cát, .cpc-cát_chí_thánh, .cpc-cát_dũng_mãnh { border-left-color: var(--read-jade); }
 .cpc-ambiguous_warning { border-left-color: var(--read-rule); }
 .cpc-hung { border-left-color: var(--read-vermilion); }
 
@@ -146,7 +153,7 @@ const { ketQua: caseStudies, dangTai: caseLoading } = useTheoLaSo(() => props.la
   font-size: 10.5px;
   letter-spacing: 0.03em;
 }
-.badge-cát {
+.badge-cát, .badge-cát_chí_thánh, .badge-cát_dũng_mãnh {
   background: var(--read-note-bg);
   border: 1px solid var(--read-jade);
   color: var(--read-green);

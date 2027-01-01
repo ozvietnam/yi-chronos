@@ -363,6 +363,31 @@ def separate_tu_vi_temperament(la_so: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def _plain_tier1_signal(text: str) -> str:
+    """Chuyển trọn câu tín hiệu kỹ thuật sang ngôn ngữ đời thường cho `tier1_plain_vi` ([371-TV-02])."""
+    mapping = {
+        "Tam phương Tứ chính có cả sao trợ lực lẫn sao ma sát đi kèm — tuyệt đối tránh đọc tách riêng một sao để gán nhãn.": (
+            "Bức tranh tổng thể có cả yếu tố trợ lực lẫn yếu tố tạo áp lực đi kèm — nên nhìn toàn cục, tránh đọc rời một nét để gán nhãn."
+        ),
+        "Cung Mệnh không có chính tinh đóng trực tiếp (Vô Chính Diệu) — bắt buộc mượn trục đối cung Thiên Di và Tam phương để đọc trọn.": (
+            "Cung trung tâm không có sao chính đóng trực tiếp — nên đọc kết hợp các cung liên quan và cung đối diện để có góc nhìn trọn vẹn."
+        ),
+        "Có Tuần/Triệt đóng tại Mệnh — đóng vai trò bộ hãm và điều chỉnh nhịp sớm, nên đọc chung với độ sáng chính tinh thay vì coi là xấu.": (
+            "Có nhịp hãm và điều chỉnh sớm ngay ở cung trung tâm — nên đọc cùng độ sáng tổng thể thay vì vội coi là bất lợi."
+        ),
+        "Có Tuần/Triệt chạm một góc Tam phương — tạo độ chậm lại để rà soát ở khía cạnh tương ứng.": (
+            "Có nhịp chậm lại để rà soát kỹ ở một góc liên quan."
+        ),
+        "Cung Thân nằm ngay trong Tam phương Tứ chính — trục hành động và bản chất dễ đồng pha.": (
+            "Cách hành động và nền tính cách dễ đi cùng nhịp với nhau."
+        ),
+        "Các lực trợ và lực ma sát trong Tam phương phân bố tương đối đều.": (
+            "Các yếu tố hỗ trợ và áp lực phân bố tương đối đều."
+        ),
+    }
+    return mapping.get(text, text)
+
+
 def verify_holistic_tu_vi(
     la_so: dict[str, Any],
     *,
@@ -397,9 +422,9 @@ def verify_holistic_tu_vi(
 
     tier1_headline = (
         f"Bức tranh toàn cục Tử Vi: {thanh_troc['label_vi'].split(' (')[0]} · "
-        f"nét nổi bật: {temperament['primary_style_vi']} & {temperament['secondary_style_vi']}."
+        f"nét nổi bật: {temperament['primary_style_vi']}, kết hợp {temperament['secondary_style_vi']}."
     )
-    tier1_lines = [tier1_headline, *thanh_troc["signals_vi"]]
+    tier1_lines = [tier1_headline, *(_plain_tier1_signal(s) for s in thanh_troc["signals_vi"])]
     if solar is not None:
         tier1_lines.append(solar["summary_vi"])
 
