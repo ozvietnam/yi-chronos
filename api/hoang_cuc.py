@@ -13,9 +13,10 @@ from fastapi import APIRouter, HTTPException, Query, Response
 
 from engine.hoang_cuc import METHOD_ID, SOURCE_REF
 from engine.hoang_cuc.cast import cast_hoang_cuc
-from engine.hoang_cuc.khoi_so import viet_of, year_que_method
+from engine.hoang_cuc.khoi_so import XIANTIAN, bits_of, viet_of, year_que_method
 from engine.hoang_cuc.nam_que_svg import nam_que_strip_svg
 from engine.hoang_cuc.nguyen_hoi_van_the import timeline
+from engine.luc_hao.jingfang import _split_trigrams
 
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/api/hoang-cuc", tags=["hoang-cuc"])
@@ -31,7 +32,7 @@ _SVG_HEADERS = {
 
 
 def _localize_nam_que(nam_que: dict) -> dict:
-    """Việt hóa value_que/van_que/the_que ở biên HTTP, giữ bản Hán tại *_han."""
+    """Việt hóa value_que/van_que/the_que và tách quẻ thượng/hạ ở biên HTTP, giữ bản Hán tại *_han."""
     nq = dict(nam_que)
     for key in ("value_que", "van_que", "the_que"):
         raw = nq.get(key)
@@ -40,6 +41,12 @@ def _localize_nam_que(nam_que: dict) -> dict:
             vi = viet_of(raw)
             if vi:
                 nq[key] = vi
+    han = nq.get("han")
+    if isinstance(han, str) and han in XIANTIAN:
+        td_bits = "".join(str(b) for b in reversed(bits_of(han)))
+        upper, lower = _split_trigrams(td_bits)
+        nq["upper_trigram"] = upper
+        nq["lower_trigram"] = lower
     return nq
 
 

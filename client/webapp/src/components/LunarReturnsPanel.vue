@@ -144,7 +144,7 @@ function returnDualCards(chart) {
         </div>
 
         <div v-if="expanded === r.index" class="detail">
-          <div v-for="cards in [returnDualCards(r.chart)]" :key="'lr-dual-' + r.index">
+          <template v-for="cards in [returnDualCards(r.chart)]" :key="'lr-dual-' + r.index">
             <div v-if="cards.length" class="lr-dual-imagery" data-test="lunar-return-dual-imagery" @click.stop>
               <article v-for="item in cards" :key="item.key" class="lr-dual-card">
                 <p class="lr-dual-kicker">{{ item.kicker }}</p>
@@ -155,7 +155,7 @@ function returnDualCards(chart) {
                 <p class="lr-dual-lai"><strong>Cách giữ nhịp:</strong> {{ item.card.cam_lai }}</p>
               </article>
             </div>
-          </div>
+          </template>
           <ul class="b-list">
             <li v-for="b in r.chart.bodies" :key="b.name">
               <span class="bn">{{ bodyVi(b.name) }}</span>

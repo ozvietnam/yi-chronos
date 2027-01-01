@@ -155,3 +155,24 @@ def test_nam_que_strip_svg():
     assert "NAY 2026" in svg and "1988 → 2068" in svg   # CẢ ĐỜI (phép 经世, không clamp)
     assert "2010 → 2090" in nam_que_strip_svg(2010, 2026)
     assert "<svg" in nam_que_strip_svg(2100, 2026)       # đời sau cũng tính được
+
+
+def test_localize_nam_que_trigrams_0054():
+    """Biên HTTP bổ sung đúng upper_trigram / lower_trigram cho cả 64 quẻ Hoàng Cực."""
+    from api.hoang_cuc import _localize_nam_que
+    from engine.hoang_cuc.khoi_so import XIANTIAN
+
+    valid_trigrams = {"Càn", "Đoài", "Ly", "Chấn", "Tốn", "Khảm", "Cấn", "Khôn"}
+    for han in XIANTIAN:
+        out = _localize_nam_que({"han": han, "viet": han, "the_que": han})
+        assert out["upper_trigram"] in valid_trigrams, han
+        assert out["lower_trigram"] in valid_trigrams, han
+
+    cach = _localize_nam_que({"han": "革", "viet": "Cách", "the_que": "革"})
+    assert (cach["upper_trigram"], cach["lower_trigram"]) == ("Đoài", "Ly")
+    khon = _localize_nam_que({"han": "困", "viet": "Khốn", "the_que": "困"})
+    assert (khon["upper_trigram"], khon["lower_trigram"]) == ("Đoài", "Khảm")
+    can = _localize_nam_que({"han": "乾", "viet": "Càn", "the_que": "乾"})
+    assert (can["upper_trigram"], can["lower_trigram"]) == ("Càn", "Càn")
+    unknown = _localize_nam_que({"han": "__proto__", "viet": "Khác"})
+    assert "upper_trigram" not in unknown and "lower_trigram" not in unknown

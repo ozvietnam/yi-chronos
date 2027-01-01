@@ -110,6 +110,7 @@ describe("LunarReturnsPanel (0054)", () => {
     await nextTick();
     const wrap = row.querySelector('[data-test="lunar-return-dual-imagery"]');
     expect(wrap).toBeTruthy();
+    expect(wrap.parentElement?.classList.contains("detail")).toBe(true);
     const cards = wrap.querySelectorAll(".lr-dual-card");
     expect(cards.length).toBe(1);
     expect(cards[0].textContent).toContain("Mặt Trời · Bạch Dương (Hỏa)");
