@@ -71,3 +71,25 @@ def test_p3_polish_tz_cache_short_query_and_delete_auth() -> None:
     assert "tr.66" not in repr(do_hinh_payload())
     r_del = TestClient(main_mod.app).delete("/api/yi-hermes/glossary/term/Aspect")
     assert r_del.status_code == 401, (r_del.status_code, r_del.text)
+
+
+def test_public_concept_dict_attaches_16_plain_dual_entries_cleanly() -> None:
+    from engine.bat_tu.concept_glossary import _GLOSSARY_PLAIN_MAP, public_concept_dict
+    from engine.bat_tu.public_sanitize import clean_bat_tu_public_text
+
+    assert len(_GLOSSARY_PLAIN_MAP) == 16
+    for key in _GLOSSARY_PLAIN_MAP:
+        assert key in GLOSSARY, f"Khóa {key} không có trong GLOSSARY"
+        pub = public_concept_dict(GLOSSARY[key])
+        assert "case_diengiai_fn" not in pub and "iron_rule_link" not in pub
+        pd = pub.get("plain_dual")
+        assert isinstance(pd, dict), key
+        assert pd.get("plain_label"), key
+        assert pd.get("tuong_thien_nhien"), key
+        assert pd.get("tuong_doi_song_hien_dai"), key
+        for v in pd.values():
+            if isinstance(v, str):
+                assert not _FORBIDDEN_RE.search(v), (key, v)
+                assert clean_bat_tu_public_text(v) == v, (key, v)
+    # Khóa nhóm không có ánh xạ 1:1 thì không ép gắn sai
+    assert "plain_dual" not in public_concept_dict(GLOSSARY["ấn_tỷ"])
