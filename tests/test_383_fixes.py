@@ -28,8 +28,49 @@ def test_family_system_panel_uses_plain_remainder_copy() -> None:
 
 
 def test_pack_tu_vi_monographs_have_no_ml_jargon() -> None:
+    import re
+
     raw = (ROOT / "engine/yi_wiki/packs/pack_tu_vi.json").read_text(encoding="utf-8")
     data = json.loads(raw)
     assert data
     for bad in ("TF-IDF", "LOOCV", "Barnum tĩnh"):
         assert bad not in raw, bad
+
+    skip_keys = {
+        "slug",
+        "claim_id",
+        "from_claim_id",
+        "to_claim_id",
+        "monograph_slug",
+        "card_id",
+        "pack_id",
+        "work_package_id",
+        "primary_source_url",
+        "cts_urn",
+    }
+
+    def iter_prose(obj: object) -> list[str]:
+        out: list[str] = []
+        if isinstance(obj, dict):
+            for k, v in obj.items():
+                if k in skip_keys:
+                    continue
+                out.extend(iter_prose(v))
+        elif isinstance(obj, list):
+            for v in obj:
+                out.extend(iter_prose(v))
+        elif isinstance(obj, str):
+            out.append(obj)
+        return out
+
+    prose_pat = re.compile(
+        r"(Đợt\s+\d|yi-tu-vi|yi-bat-tu|bo_phu_tinh|khop_la|_CAP_DONG_CUNG|"
+        r"p_Bonf|Bonferroni|Bonf\b|AUROC|p_Fisher|\bMDE\b|Barnum|SEED=|W-STRATA-02|36/36 pytest)",
+        re.IGNORECASE,
+    )
+    hits = [m.group(0) for s in iter_prose(data) for m in prose_pat.finditer(s)]
+    assert hits == [], f"pack_tu_vi.json prose still leaks: {hits[:10]}"
+    assert "((" not in raw and "))" not in raw, "nested parentheses in pack_tu_vi.json"
+    for node in data["monographs"][17]["image_schema"]["nodes"]:
+        assert len(node["label_vi"]) <= 18, node["label_vi"]
+        assert len(node["role"]) <= 20, node["role"]

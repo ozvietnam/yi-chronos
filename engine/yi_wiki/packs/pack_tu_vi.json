@@ -3,7 +3,7 @@
   "pack_id": "pack_tu_vi",
   "work_package_id": "W-STRATA-02",
   "axis_id": "TRUC_1_MENH_LY_T0",
-  "title_vi": "Gói Kim Cương Trục t_0 — Tử Vi Đẩu Số (15 Quy Luật NGUYEN_VAN & Thực Chứng Đợt 1–4)",
+  "title_vi": "Gói Kim Cương Trục t_0 — Tử Vi Đẩu Số (15 Quy Luật Nguyên Văn & Khảo Cứu Định Lượng)",
   "monographs": [
     {
       "slug": "tu-vi-dac-vien-that-do-va-144-khuon",
@@ -22,7 +22,7 @@
         "TINH_LUOC"
       ],
       "source_quote_zh": "須明其生剋之要，必詳乎得垣失度之分。",
-      "summary_vi": "Sao nhập đúng cung vị tương hợp (đắc viên, nhập miếu) thì phát huy trọn vẹn chức năng vốn có; ngược lại rơi vào cung lệch bản chất (thất độ) thì hiệu lực bị rỗng và phân tán. Thực chứng Đợt 1–2 (yi-tu-vi): 144 khuôn có 456.192 cấu hình (18.72861 bits), công thức đóng khớp 150/150 cặp (ngày, cục); 4 bảng độ sáng tách cụm Cổ Hán (Toàn Thư–Trung Châu 62.96%) và cụm Việt Nam hiện đại (Tân Biên–Luận Giải 99.32%).",
+      "summary_vi": "Sao nhập đúng cung vị tương hợp (đắc viên, nhập miếu) thì phát huy trọn vẹn chức năng vốn có; ngược lại rơi vào cung lệch bản chất (thất độ) thì hiệu lực bị rỗng và phân tán. Kết quả khảo cứu định lượng Tử Vi: 144 khuôn có 456.192 cấu hình (18.72861 bits), công thức đóng khớp 150/150 cặp (ngày, cục); 4 bảng độ sáng tách cụm Cổ Hán (Toàn Thư–Trung Châu 62.96%) và cụm Việt Nam hiện đại (Tân Biên–Luận Giải 99.32%).",
       "source_note_vi": "Trích nguyên văn từ Tử Vi Đẩu Số Toàn Thư (PUBLIC-DOMAIN, đối chiếu gói W01 rule-tu-vi-01; giữ nguyên mã offset và tôn trọng hệ quy chiếu từng tác giả theo ADR-0002).",
       "author_context": {
         "era_vi": "Cuối thời Minh (tập thành sau mốc 1568 CE, kế thừa cổ thư Đạo Tạng 1445 CE)",
@@ -199,12 +199,12 @@
         "CA_QUYET_KHOA_VAN"
       ],
       "source_quote_zh": "星臨廟旺，再觀生剋之機。命坐強宮，細察制化之理。",
-      "summary_vi": "Độ sáng của sao mới là điều kiện nền; kết quả vận hành thực tế còn phụ thuộc quan hệ sinh khắc ngũ hành giữa sao với cung vị và cơ chế tiết chế xung lực. Thực chứng Đợt 1–4: 4 bảng độ sáng có cấu trúc ẩn SVD Rank-2 bảo tồn (61.4%–66.3%) và đối xung +6 ở 12 sao phi nhật nguyệt; nhưng khi ghép nhiều phái cùng một cung có 44.38% cung-lá phát ý đối lập — cần bày tách nguồn từng tác giả.",
+      "summary_vi": "Độ sáng của sao mới là điều kiện nền; kết quả vận hành thực tế còn phụ thuộc quan hệ sinh khắc ngũ hành giữa sao với cung vị và cơ chế tiết chế xung lực. Kết quả khảo cứu định lượng: 4 bảng độ sáng có cấu trúc ẩn SVD Rank-2 bảo tồn (61.4%–66.3%) và đối xung +6 ở 12 sao phi nhật nguyệt; nhưng khi ghép nhiều phái cùng một cung có 44.38% cung-lá phát ý đối lập — cần bày tách nguồn từng tác giả.",
       "source_note_vi": "Trích nguyên văn từ Tử Vi Đẩu Số Toàn Thư (PUBLIC-DOMAIN, đối chiếu gói W01 rule-tu-vi-02; giữ nguyên mã offset và tôn trọng hệ quy chiếu từng tác giả theo ADR-0002).",
       "author_context": {
         "era_vi": "Cuối thời Minh (bản khắc Toàn Thư sau 1568 CE)",
         "authors_vi": "Tiền nhân Tử Vi Đẩu Số Toàn Thư (quyển 1) · tham chiếu chú giải hiện đại Trung Châu và Tân Biên",
-        "foundational_axioms_vi": "Độ sáng chỉ là điều kiện nền; thực chứng Đợt 4 trên 2.929 cặp luật–ý cho thấy riêng điều kiện tổ hợp đi kèm thêm +0.69720 bits thông tin, lớn hơn cả riêng sao chính (+0.65593 bits), và 11.6%–31.0% tổ hợp lật ngược cực nghĩa gốc của sao đơn.",
+        "foundational_axioms_vi": "Độ sáng chỉ là điều kiện nền; kết quả khảo cứu trên 2.929 cặp luật–ý cho thấy riêng điều kiện tổ hợp đi kèm thêm +0.69720 bits thông tin, lớn hơn cả riêng sao chính (+0.65593 bits), và 11.6%–31.0% tổ hợp lật ngược cực nghĩa gốc của sao đơn.",
         "polemical_target_vi": "Phản biện thói quen chỉ nhìn chữ Miếu/Vượng rồi phán ngay là tốt, bỏ quên sinh khắc và cơ chế chế hóa sát tinh cùng Hóa Kỵ."
       },
       "lexicon_4col": [
@@ -381,7 +381,7 @@
       "author_context": {
         "era_vi": "Cuối thời Minh (Toàn Thư quyển 1 và quyển 3)",
         "authors_vi": "Tiền nhân Tử Vi Đẩu Số Toàn Thư · đối chiếu quy ước đồng cung quyển 3",
-        "foundational_axioms_vi": "Thực chứng Đợt 4 trên 43.200 cung-lá chứng minh tỷ lệ cung gặp ít nhất 1 trong 6 sát tinh là 42.24% khi xét đồng cung nhưng vọt lên 87.79% khi xét hội chiếu tam phương tứ chính (loãng 2.078 lần).",
+        "foundational_axioms_vi": "Kết quả khảo cứu trên 43.200 cung-lá chứng minh tỷ lệ cung gặp ít nhất 1 trong 6 sát tinh là 42.24% khi xét đồng cung nhưng vọt lên 87.79% khi xét hội chiếu tam phương tứ chính (loãng 2.078 lần).",
         "polemical_target_vi": "Phản biện lối đọc gắn nhãn sát tinh tràn lan ở cả 4 cung hội chiếu hoặc coi sát tinh luôn xấu mà quên vai trò chế phục, tạo sức bật kỷ luật."
       },
       "lexicon_4col": [
@@ -418,7 +418,7 @@
           "modern_meaning_vi": "Tránh gây hoang mang bằng nhãn sát tinh hội chiếu (vốn chiếm 87.79% cung trên mọi lá số)."
         }
       ],
-      "epistemic_stop_boundary_vi": "Lưu ý kỹ thuật Đợt 4: trong bo_phu_tinh.py, nhãn đồng cung đầy đủ cặp hiện tính cả trường hợp 1 sao ở bản cung và sao kia nằm ở giáp/xung/hội (ví dụ Hỏa–Linh báo 8.33% dù 0/720 thực sự đồng cung theo công thức Bắc Phái). Luôn nói rõ định nghĩa vị trí và trích nguồn cổ thư.",
+      "epistemic_stop_boundary_vi": "Lưu ý phạm vi: trong quy tắc phụ tinh, nhãn đồng cung đầy đủ cặp hiện tính cả trường hợp 1 sao ở bản cung và sao kia nằm ở giáp/xung/hội (ví dụ Hỏa–Linh báo 8.33% dù 0/720 thực sự đồng cung theo công thức Bắc Phái). Luôn nói rõ định nghĩa vị trí và trích nguồn cổ thư.",
       "discourse_claims": [
         {
           "claim_id": "clm-rule-tu-vi-03-q1",
@@ -553,12 +553,12 @@
         "DOI_NGAU_BIEN_PHAP"
       ],
       "source_quote_zh": "若見殺星倒限最凶，福蔭臨之庶幾可解。",
-      "summary_vi": "Sự chồng lấn rủi ro từ nhiều tầng chu kỳ tạo sức ép cực đại lên hệ thống tài chính, công việc hoặc thể trạng trong cùng một giai đoạn. Thực chứng Đợt 3: lệch 1 giờ sinh làm đổi tuổi khởi Đại Vận ở 50% lá và đổi cung Đại Vận tuổi 35 ở 90% lá — luôn ghi rõ biên giờ sinh trước khi bình hạn.",
+      "summary_vi": "Sự chồng lấn rủi ro từ nhiều tầng chu kỳ tạo sức ép cực đại lên hệ thống tài chính, công việc hoặc thể trạng trong cùng một giai đoạn. Kết quả đo kiểm vận hạn: lệch 1 giờ sinh làm đổi tuổi khởi Đại Vận ở 50% lá và đổi cung Đại Vận tuổi 35 ở 90% lá — luôn ghi rõ biên giờ sinh trước khi bình hạn.",
       "source_note_vi": "Trích nguyên văn từ Tử Vi Đẩu Số Toàn Thư (PUBLIC-DOMAIN, đối chiếu gói W01 rule-tu-vi-04; giữ nguyên mã offset và tôn trọng hệ quy chiếu từng tác giả theo ADR-0002).",
       "author_context": {
         "era_vi": "Cuối thời Minh (Toàn Thư quyển 1)",
-        "authors_vi": "Tiền nhân Tử Vi Đẩu Số Toàn Thư · đối chiếu đo kiểm vận hạn Đợt 3 (yi-tu-vi)",
-        "foundational_axioms_vi": "Trên 120.000 nhân-năm (Đợt 3), xếp chồng 3 Thiên Can tự tạo Song Kỵ 28.02%, Song Lộc 28.02%, Lộc–Kỵ xung 40.79%; 90.73% năm có ít nhất 1 cờ cảnh báo, 77.14% có cờ tốt, 71.77% năm báo động kép và 100% thập kỷ có cảnh báo.",
+        "authors_vi": "Tiền nhân Tử Vi Đẩu Số Toàn Thư · đối chiếu đo kiểm vận hạn",
+        "foundational_axioms_vi": "Trên 120.000 nhân-năm, xếp chồng 3 Thiên Can tự tạo Song Kỵ 28.02%, Song Lộc 28.02%, Lộc–Kỵ xung 40.79%; 90.73% năm có ít nhất 1 cờ cảnh báo, 77.14% có cờ tốt, 71.77% năm báo động kép và 100% thập kỷ có cảnh báo.",
         "polemical_target_vi": "Cảnh tỉnh việc dọa người xem bằng chữ đảo hạn hay tử hạn khi chưa công bố tần suất nền rất cao của hiện tượng trùng phùng Tứ Hóa và chưa xét lớp đệm phúc ấm."
       },
       "lexicon_4col": [
@@ -730,11 +730,11 @@
         "HO_VAN"
       ],
       "source_quote_zh": "四正吉星定為貴，三方殺拱少為奇。",
-      "summary_vi": "Bốn cung liên thông cùng hội tụ cát tinh tạo thành mạng lưới cộng hưởng bền vững; ngược lại nếu tam phương hội quá nhiều sát tinh chĩa về sẽ làm suy yếu độ ổn định của trục chính. Khung 14 chính tinh ở cung Mệnh chi phối 72.70%–80.87% thông tin tương hỗ chính tinh của cả 11 cung còn lại (Đợt 2) và chỉ còn 0.87173 bits bất định ngay cả khi chưa biết địa chi.",
+      "summary_vi": "Bốn cung liên thông cùng hội tụ cát tinh tạo thành mạng lưới cộng hưởng bền vững; ngược lại nếu tam phương hội quá nhiều sát tinh chĩa về sẽ làm suy yếu độ ổn định của trục chính. Khung 14 chính tinh ở cung Mệnh chi phối 72.70%–80.87% thông tin tương hỗ chính tinh của cả 11 cung còn lại và chỉ còn 0.87173 bits bất định ngay cả khi chưa biết địa chi.",
       "source_note_vi": "Trích nguyên văn từ Tử Vi Đẩu Số Toàn Thư (PUBLIC-DOMAIN, đối chiếu gói W01 rule-tu-vi-05; giữ nguyên mã offset và tôn trọng hệ quy chiếu từng tác giả theo ADR-0002).",
       "author_context": {
         "era_vi": "Cuối thời Minh (Toàn Thư quyển 1)",
-        "authors_vi": "Tiền nhân Tử Vi Đẩu Số Toàn Thư · đối chiếu kiểm toán tô-pô Đợt 4",
+        "authors_vi": "Tiền nhân Tử Vi Đẩu Số Toàn Thư · đối chiếu phân tích cấu trúc liên cung",
         "foundational_axioms_vi": "Trong 144 ô, chỉ 35/91 cặp chính tinh (38.46%) có thể gặp hoặc chiếu nhau trên Tam Phương Tứ Chính; 56/91 cặp (61.54%) vĩnh viễn không bao giờ nhìn thấy nhau; biết sao Mệnh + địa chi + cờ VCD khóa duy nhất cả 12 cung (0.00000 bits).",
         "polemical_target_vi": "Phản biện cách đọc cắt rời từng ô đơn lẻ mà quên cả mạng lưới 4 cung cộng hưởng (nhất là cung Vô Chính Diệu chiếm 2–4 cung trên 10/12 vị trí Tử Vi)."
       },
@@ -907,11 +907,11 @@
         "DOI_NGAU_BIEN_PHAP"
       ],
       "source_quote_zh": "三夹是劫空火铃羊陀是也。六夹是紫府左右昌曲魁钺科权禄日月是也。",
-      "summary_vi": "Cặp sao tốt kẹp hai bên (Tử Phủ, Tả Hữu, Xương Khúc, Khôi Việt, Khoa Quyền Lộc, Nhật Nguyệt) tạo vùng đệm bảo vệ; cặp sao khắc nghiệt kẹp hai bên (Không Kiếp, Hỏa Linh, Kình Đà) tạo gọng kìm áp lực. Trên 43.200 cung-lá (Đợt 4), tỷ lệ giáp đầy đủ cặp Tả–Hữu là 5.56%, Xương–Khúc 5.57%, Khôi–Việt 3.33%, Kình–Đà 8.33% (trùng khít vị trí Lộc Tồn 1/12 = 8.33%).",
+      "summary_vi": "Cặp sao tốt kẹp hai bên (Tử Phủ, Tả Hữu, Xương Khúc, Khôi Việt, Khoa Quyền Lộc, Nhật Nguyệt) tạo vùng đệm bảo vệ; cặp sao khắc nghiệt kẹp hai bên (Không Kiếp, Hỏa Linh, Kình Đà) tạo gọng kìm áp lực. Trên 43.200 cung-lá, tỷ lệ giáp đầy đủ cặp Tả–Hữu là 5.56%, Xương–Khúc 5.57%, Khôi–Việt 3.33%, Kình–Đà 8.33% (trùng khít vị trí Lộc Tồn 1/12 = 8.33%).",
       "source_note_vi": "Trích nguyên văn từ Tử Vi Đẩu Số Toàn Thư (PUBLIC-DOMAIN, đối chiếu gói W01 rule-tu-vi-06; giữ nguyên mã offset và tôn trọng hệ quy chiếu từng tác giả theo ADR-0002).",
       "author_context": {
         "era_vi": "Cuối thời Minh (Toàn Thư quyển 1)",
-        "authors_vi": "Tiền nhân Tử Vi Đẩu Số Toàn Thư · đối chiếu kiểm chứng đại số Đợt 4",
+        "authors_vi": "Tiền nhân Tử Vi Đẩu Số Toàn Thư · đối chiếu kiểm chứng cấu trúc giáp cung",
         "foundational_axioms_vi": "Quy luật giáp cung là bất biến hình học tuyệt đối: kiểm toán 3.600/3.600 lá số xác nhận Lộc Tồn thủ cung kéo theo Kình Dương – Đà La giáp 2 bên đúng 100.00%.",
         "polemical_target_vi": "Phân tách rạch ròi biên hỗ trợ (Lục giáp cát) và biên áp lực (Tam giáp hung), đồng thời không phóng đại thế giáp khi bỏ quên nội lực chính tinh trong bản cung."
       },
@@ -1089,7 +1089,7 @@
       "author_context": {
         "era_vi": "Cuối thời Minh (Toàn Thư quyển 1)",
         "authors_vi": "Tiền nhân Tử Vi Đẩu Số Toàn Thư",
-        "foundational_axioms_vi": "Trong một lá số thực tế, 48.70% lá tĩnh đồng thời kích hoạt cả cách cục cát lẫn hung/trung (Đợt 2) và 44.38% cung-lá gộp 3 phái chứa cả hai vế đối lập (Đợt 4) — nên mọi cách đọc tuyệt đối một chiều đều lệch.",
+        "foundational_axioms_vi": "Trong một lá số thực tế, 48.70% lá tĩnh đồng thời kích hoạt cả cách cục cát lẫn hung/trung và 44.38% cung-lá gộp 3 phái chứa cả hai vế đối lập — nên mọi cách đọc tuyệt đối một chiều đều lệch.",
         "polemical_target_vi": "Phản biện lối gán nhãn cứng 'sao tốt = chắc chắn tốt, sao xấu = chắc chắn xấu' bất chấp tương quan lực chủ và khách."
       },
       "lexicon_4col": [
@@ -1266,7 +1266,7 @@
       "author_context": {
         "era_vi": "Cuối thời Minh (Toàn Thư quyển 1)",
         "authors_vi": "Tiền nhân Tử Vi Đẩu Số Toàn Thư · đối chiếu Vương Đình Chi (Trung Châu Q1)",
-        "foundational_axioms_vi": "Trên 43.200 cung-lá (Đợt 4), tỷ lệ cung hội đủ cặp Tả–Hữu là 9.72% (đồng) / 5.56% (giáp) / 6.94% (xung) / 5.56% (tam hợp), nên thế cô quân không phải hiếm gặp tuyệt đối nhưng là ẩn dụ tổ chức rất sắc.",
+        "foundational_axioms_vi": "Trên 43.200 cung-lá, tỷ lệ cung hội đủ cặp Tả–Hữu là 9.72% (đồng) / 5.56% (giáp) / 6.94% (xung) / 5.56% (tam hợp), nên thế cô quân không phải hiếm gặp tuyệt đối nhưng là ẩn dụ tổ chức rất sắc.",
         "polemical_target_vi": "Phản biện lối đọc thấy sao Tử Vi là mặc định quyền quý rực rỡ, bỏ quên yêu cầu cộng sự và mạng lưới hỗ trợ thực thi."
       },
       "lexicon_4col": [
@@ -1438,12 +1438,12 @@
         "TA_TUONG_NGON_LY"
       ],
       "source_quote_zh": "日月守不如照合，蔭福聚不怕凶危。",
-      "summary_vi": "Thái Dương, Thái Âm ở thế đối chiếu sáng rực giúp cân bằng giữa tính công khai năng động và tính tích lũy sâu lắng tốt hơn trạng thái chen chúc đồng cung dễ lệch sáng. Khác biệt Nhật–Nguyệt giữa Toàn Thư và Tân Biên cần ghi rõ bảng nguồn; lưu ý ghi chú rõ 24 cặp đồng cung toán học so với 23 cặp _CAP_DONG_CUNG trong khop_la.py.",
+      "summary_vi": "Thái Dương, Thái Âm ở thế đối chiếu sáng rực giúp cân bằng giữa tính công khai năng động và tính tích lũy sâu lắng tốt hơn trạng thái chen chúc đồng cung dễ lệch sáng. Khác biệt Nhật–Nguyệt giữa Toàn Thư và Tân Biên cần ghi rõ bảng nguồn; lưu ý ghi chú rõ 24 cặp đồng cung toán học so với 23 cặp đồng cung mặc định trong bộ đối chiếu lá số.",
       "source_note_vi": "Trích nguyên văn từ Tử Vi Đẩu Số Toàn Thư (PUBLIC-DOMAIN, đối chiếu gói W01 rule-tu-vi-09; giữ nguyên mã offset và tôn trọng hệ quy chiếu từng tác giả theo ADR-0002).",
       "author_context": {
         "era_vi": "Cuối thời Minh (Toàn Thư quyển 1)",
-        "authors_vi": "Tiền nhân Tử Vi Đẩu Số Toàn Thư · đối chiếu phát hiện 24 cặp đồng cung Đợt 4",
-        "foundational_axioms_vi": "Trong 144 ô (Đợt 4), Thái Dương – Thái Âm là cặp thứ 24 có thể đồng cung (tại Sửu/Mùi); 23 cặp còn lại nằm trong khop_la._CAP_DONG_CUNG (cố ý tách Nhật–Nguyệt vì cổ thư thường luận cả khi đối chiếu/tam hợp).",
+        "authors_vi": "Tiền nhân Tử Vi Đẩu Số Toàn Thư · đối chiếu 24 cặp đồng cung",
+        "foundational_axioms_vi": "Trong 144 ô, Thái Dương – Thái Âm là cặp thứ 24 có thể đồng cung (tại Sửu/Mùi); 23 cặp còn lại nằm trong bộ 23 cặp đồng cung mặc định (cố ý tách Nhật–Nguyệt vì cổ thư thường luận cả khi đối chiếu/tam hợp).",
         "polemical_target_vi": "Phản biện lối phán cứng Nhật Nguyệt phản bối là xấu suốt đời — Toàn Thư lưu ý rõ hoàn cảnh đổi môi trường hay rời quê lập nghiệp vẫn phát triển tốt."
       },
       "lexicon_4col": [
@@ -1480,7 +1480,7 @@
           "modern_meaning_vi": "Nền tâm lý và tài lực vững giúp giảm tác động biến cố ngoài ý muốn."
         }
       ],
-      "epistemic_stop_boundary_vi": "Lưu ý thực chứng Đợt 1–2: độ sáng Nhật–Nguyệt không bám góc chiếu Mặt Trời/Mặt Trăng vật lý theo vòng giờ (p_Bonf > 0.05); nên tôn trọng đây là biểu tượng Âm–Dương kinh nghiệm của cổ nhân, không giải thích bằng vật lý thiên văn giả.",
+      "epistemic_stop_boundary_vi": "Lưu ý khảo cứu: độ sáng Nhật–Nguyệt không bám góc chiếu Mặt Trời/Mặt Trăng vật lý theo vòng giờ (p > 0.05 sau hiệu chỉnh đa kiểm định); nên tôn trọng đây là biểu tượng Âm–Dương kinh nghiệm của cổ nhân, không giải thích bằng vật lý thiên văn giả.",
       "discourse_claims": [
         {
           "claim_id": "clm-rule-tu-vi-09-q1",
@@ -1619,7 +1619,7 @@
       "source_note_vi": "Trích nguyên văn từ Tử Vi Đẩu Số Toàn Thư (PUBLIC-DOMAIN, đối chiếu gói W01 rule-tu-vi-10; giữ nguyên mã offset và tôn trọng hệ quy chiếu từng tác giả theo ADR-0002).",
       "author_context": {
         "era_vi": "Cuối thời Minh (Toàn Thư quyển 1)",
-        "authors_vi": "Tiền nhân Tử Vi Đẩu Số Toàn Thư · đối chiếu đo kiểm chu kỳ Đợt 3",
+        "authors_vi": "Tiền nhân Tử Vi Đẩu Số Toàn Thư · đối chiếu đo kiểm chu kỳ",
         "foundational_axioms_vi": "Chu kỳ đóng: Đại Vận 120 năm, Lưu Niên can-chi 60 năm, cung Lưu Niên 12 năm, 5 Lưu tinh & Tứ Hóa lưu 10 năm. Tuổi khởi Đại Vận (Cục 2..6) phân bố đều 103.680 lá/Cục; lệch 1 giờ sinh làm đổi Cục ở 50% lá và đổi cung Đại Vận tuổi 35 ở 90% lá.",
         "polemical_target_vi": "Phản biện lối tách rời Mệnh khỏi Vận (hoặc ngược lại) và nhắc rõ độ nhạy cực lớn của biên giờ sinh trước khi bình đại hạn."
       },
@@ -1792,11 +1792,11 @@
         "TINH_LUOC"
       ],
       "source_quote_zh": "祿逢沖破，吉處藏凶。馬遇空亡，終身奔走。",
-      "summary_vi": "Nguồn lực tưởng như dồi dào lại tiềm ẩn lỗ hổng thất thoát (cát xứ tàng hung), còn động lực dịch chuyển thiếu điểm neo giá trị sẽ dẫn tới bận rộn kéo dài nhưng biên tích lũy mỏng. Thực chứng Đợt 1 & 3: chuỗi Lộc–Quyền chặt (p = 0.00018), Hóa Khoa là quy ước ghép chưa có công thức đại số đơn giản, và Lộc–Kỵ xung lặp ~4 năm/thập kỷ.",
+      "summary_vi": "Nguồn lực tưởng như dồi dào lại tiềm ẩn lỗ hổng thất thoát (cát xứ tàng hung), còn động lực dịch chuyển thiếu điểm neo giá trị sẽ dẫn tới bận rộn kéo dài nhưng biên tích lũy mỏng. Kết quả khảo cứu Tứ Hóa: chuỗi Lộc–Quyền chặt (p = 0.00018), Hóa Khoa là quy ước ghép chưa có công thức đại số đơn giản, và Lộc–Kỵ xung lặp ~4 năm/thập kỷ.",
       "source_note_vi": "Trích nguyên văn từ Tử Vi Đẩu Số Toàn Thư (PUBLIC-DOMAIN, đối chiếu gói W01 rule-tu-vi-11; giữ nguyên mã offset và tôn trọng hệ quy chiếu từng tác giả theo ADR-0002).",
       "author_context": {
         "era_vi": "Cuối thời Minh (Toàn Thư quyển 1)",
-        "authors_vi": "Tiền nhân Tử Vi Đẩu Số Toàn Thư · đối chiếu 26 sách Tứ Hóa (Đợt 3)",
+        "authors_vi": "Tiền nhân Tử Vi Đẩu Số Toàn Thư · đối chiếu 26 sách Tứ Hóa",
         "foundational_axioms_vi": "Trên 26 sách Tứ Hóa (22 trọn bảng + 4 nhắc lẻ), 6 can đồng thuận tuyệt đối và 4 can phân nhánh (Mậu, Canh, Tân, Nhâm). Trên 120.000 nhân-năm, 100% lá có ít nhất 1 cung Tự Hóa (1..6 cung) và 40.79% năm gặp Lộc–Kỵ xung.",
         "polemical_target_vi": "Cảnh giác tâm lý chủ quan khi thấy chữ Lộc hay Mã — nhắc rà lỗ hổng dòng tiền và tránh bận rộn dàn trải thiếu điểm neo giá trị."
       },
@@ -1973,8 +1973,8 @@
       "source_note_vi": "Trích nguyên văn từ Tử Vi Đẩu Số Toàn Thư (PUBLIC-DOMAIN, đối chiếu gói W01 rule-tu-vi-12; giữ nguyên mã offset và tôn trọng hệ quy chiếu từng tác giả theo ADR-0002).",
       "author_context": {
         "era_vi": "Cuối thời Minh (Toàn Thư quyển 1)",
-        "authors_vi": "Tiền nhân Tử Vi Đẩu Số Toàn Thư · đối chiếu kiểm định phi tuyến Đợt 4",
-        "foundational_axioms_vi": "Đo trên 3 trường phái (Đợt 4), khi ghép điều kiện hội cát/sát hoặc hóa, 18.91% luật Toàn Thư, 11.62% Trung Châu và 31.02% Tân Biên lật ngược 180° cực nghĩa của sao gốc — khẳng định không bao giờ được quy chụp một sao là luôn hung.",
+        "authors_vi": "Tiền nhân Tử Vi Đẩu Số Toàn Thư · đối chiếu kiểm định phi tuyến",
+        "foundational_axioms_vi": "Đo trên 3 trường phái, khi ghép điều kiện hội cát/sát hoặc hóa, 18.91% luật Toàn Thư, 11.62% Trung Châu và 31.02% Tân Biên lật ngược 180° cực nghĩa của sao gốc — khẳng định không bao giờ được quy chụp một sao là luôn hung.",
         "polemical_target_vi": "Phản biện thẳng lối đọc cực đoan thấy Thất Sát là sợ hãi, khẳng định câu gốc cấm luận một chiều là hung."
       },
       "lexicon_4col": [
@@ -2008,7 +2008,7 @@
           "operator": "DOI_NGAU_BIEN_PHAP",
           "han_snippet": "轉凶 ↔ 化吉",
           "implicit_premise_vi": "Hai chữ đối lập ghép liền nhấn bản chất động của hệ tổ hợp.",
-          "modern_meaning_vi": "Điều này khớp sát số đo Đợt 4 về tỷ lệ lật cực 11.6%–31.0% khi ghép tổ hợp."
+          "modern_meaning_vi": "Điều này khớp sát số đo khảo cứu về tỷ lệ lật cực 11.6%–31.0% khi ghép tổ hợp."
         }
       ],
       "epistemic_stop_boundary_vi": "Kinh nghiệm cổ nhân nhắc rất rõ tính hai mặt của Thất Sát; giữ trích dẫn nguyên văn và tránh mọi lối đoán cực đoan về tai ương hay bạo lực.",
@@ -2323,12 +2323,12 @@
         "TIEN_HAU_TUONG_PHAN"
       ],
       "source_quote_zh": "生逢敗地，發也虛花。絕處逢生，生花不敗。",
-      "summary_vi": "Khởi đầu ở thế thuận nhưng đặt nền trên vùng hao tán dễ tạo thành quả bề nổi khó bền; trái lại ở vị trí tưởng như cạn lực nhưng có nguồn tương sinh tiếp ứng kịp thời sẽ phục hồi bền bỉ. Hai viện yi-tu-vi và yi-bat-tu xác nhận điểm hội tụ toán học quan trọng nhất nằm ở phép ánh xạ Nạp Âm ↔ Ngũ Hành Cục (0 lỗi trên 120/120 cặp).",
+      "summary_vi": "Khởi đầu ở thế thuận nhưng đặt nền trên vùng hao tán dễ tạo thành quả bề nổi khó bền; trái lại ở vị trí tưởng như cạn lực nhưng có nguồn tương sinh tiếp ứng kịp thời sẽ phục hồi bền bỉ. Hai nhóm nghiên cứu Tử Vi và Bát Tự xác nhận điểm hội tụ toán học quan trọng nhất nằm ở phép ánh xạ Nạp Âm ↔ Ngũ Hành Cục (0 lỗi trên 120/120 cặp).",
       "source_note_vi": "Trích nguyên văn từ Tử Vi Đẩu Số Toàn Thư (PUBLIC-DOMAIN, đối chiếu gói W01 rule-tu-vi-14; giữ nguyên mã offset và tôn trọng hệ quy chiếu từng tác giả theo ADR-0002).",
       "author_context": {
         "era_vi": "Cuối thời Minh (Toàn Thư quyển 1)",
-        "authors_vi": "Tiền nhân Tử Vi Đẩu Số Toàn Thư · đối chiếu song ánh Nạp Âm ↔ Cục (yi-tu-vi & yi-bat-tu)",
-        "foundational_axioms_vi": "Thực chứng liên viện yi-tu-vi & yi-bat-tu xác nhận hàm Nạp Âm 60/60 ánh xạ song ánh 1–1 đúng vào Ngũ Hành Cục Tử Vi (Kim 4, Thủy 2, Hỏa 6, Thổ 5, Mộc 3) — chứng minh hai hệ dùng chung một nền lịch lý.",
+        "authors_vi": "Tiền nhân Tử Vi Đẩu Số Toàn Thư · đối chiếu song ánh Nạp Âm ↔ Cục (Tử Vi & Bát Tự)",
+        "foundational_axioms_vi": "Kết quả đối chiếu liên môn Tử Vi & Bát Tự xác nhận hàm Nạp Âm 60/60 ánh xạ song ánh 1–1 đúng vào Ngũ Hành Cục Tử Vi (Kim 4, Thủy 2, Hỏa 6, Thổ 5, Mộc 3) — chứng minh hai hệ dùng chung một nền lịch lý.",
         "polemical_target_vi": "Phản biện cách nhìn tuyến tính rằng khởi đầu rực rỡ là luôn bền hay rơi vào chỗ cạn lực là hết đường."
       },
       "lexicon_4col": [
@@ -2500,12 +2500,12 @@
         "TA_TUONG_NGON_LY"
       ],
       "source_quote_zh": "阴腾延寿生百福，虽然倒限不遭伤。",
-      "summary_vi": "Toàn Thư dành hẳn thiên Luận Âm Chất Diên Thọ để khẳng định yếu tố nhân sự và phẩm chất hành vi (lợi vật tế nhân, phản thân tu đức) là biến số chủ động giúp vượt qua giai đoạn đảo hạn mà không bị tổn thương nặng. Khép trọn 15/15 quy luật NGUYEN_VAN của gói W-STRATA-02 (Tử Vi), kết hợp hài hòa giữa toán học tổ hợp Đợt 1–4 (36/36 pytest) và tinh thần tôn trọng cổ nhân ADR-0002.",
+      "summary_vi": "Toàn Thư dành hẳn thiên Luận Âm Chất Diên Thọ để khẳng định yếu tố nhân sự và phẩm chất hành vi (lợi vật tế nhân, phản thân tu đức) là biến số chủ động giúp vượt qua giai đoạn đảo hạn mà không bị tổn thương nặng. Khép trọn 15/15 quy luật nguyên văn của môn Tử Vi, kết hợp hài hòa giữa khảo cứu toán học tổ hợp và tinh thần tôn trọng cổ nhân.",
       "source_note_vi": "Trích nguyên văn từ Tử Vi Đẩu Số Toàn Thư (PUBLIC-DOMAIN, đối chiếu gói W01 rule-tu-vi-15; giữ nguyên mã offset và tôn trọng hệ quy chiếu từng tác giả theo ADR-0002).",
       "author_context": {
         "era_vi": "Cuối thời Minh (Toàn Thư quyển 1 — thiên Luận Âm Chất Diên Thọ)",
         "authors_vi": "Tiền nhân Tử Vi Đẩu Số Toàn Thư · đọc tham chiếu đa trường phái",
-        "foundational_axioms_vi": "Ngay chính cổ thư đặt quyền chủ động của con người cao hơn sơ đồ sao; khảo sát lịch sử Chặng 3–4 cũng chưa thấy bằng chứng tiên tri định mệnh cứng trên 40 nhân vật lịch sử (0/6 và 0/7 ở Bonferroni < 0.01, tuy cỡ mẫu N=40 chưa đủ bác bỏ kinh nghiệm xác suất vừa phải cần N≈212–1.951).",
+        "foundational_axioms_vi": "Ngay chính cổ thư đặt quyền chủ động của con người cao hơn sơ đồ sao; khảo sát lịch sử Chặng 3–4 cũng chưa thấy bằng chứng tiên tri định mệnh cứng trên 40 nhân vật lịch sử (0/6 và 0/7 sau hiệu chỉnh đa kiểm định < 0.01, tuy cỡ mẫu N=40 chưa đủ bác bỏ kinh nghiệm xác suất vừa phải cần N≈212–1.951).",
         "polemical_target_vi": "Chống lại hai thái cực sai: cả định mệnh luận bi quan (phó mặc cho sao) lẫn thái độ phủ định vô lễ đối với kho kinh nghiệm quan sát của cổ nhân."
       },
       "lexicon_4col": [
@@ -2848,7 +2848,7 @@
       "source_note_vi": "Trích trực tiếp từ data/tu_vi/di_ban_toan_thu.json và docs/nghien-cuu-tu-vi/so-di-ban-toan-thu-101.json (TN21, PUBLIC-DOMAIN).",
       "author_context": {
         "era_vi": "Minh – bản quét nhiều ấn bản Toàn Thư (1-1, 1-2, 2-1, 2-2, 2-3)",
-        "authors_vi": "Hội đồng khảo dị nội bộ yi-tu-vi (đối chiếu liên bản)",
+        "authors_vi": "Hội đồng khảo dị Tử Vi (đối chiếu liên bản)",
         "foundational_axioms_vi": "Cổ thư mộc bản luôn có tỷ lệ sai khác khi khắc ván và chép lại.",
         "polemical_target_vi": "Phê phán thói quen trích đơn bản không đối chiếu khi diễn giải chữ Hán cực ngắn (吉/凶, 福/祸)."
       },
@@ -2998,7 +2998,7 @@
       "slug": "tu-vi-n600-can-bang-va-khu-barnum",
       "kind": "PRINCIPLE",
       "school": "tu_vi",
-      "title_vi": "Kiểm định cỡ mẫu lớn N=600 cân bằng kép và rào chắn Barnum",
+      "title_vi": "Kiểm định cỡ mẫu lớn N=600 cân bằng kép và rào chắn lời phán chung chung",
       "title_zh": "紫微斗數・實證校驗",
       "cts_urn": "urn:yi:wikisource:tuvidauso-zh:p1:20",
       "primary_source_url": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8",
@@ -3011,13 +3011,13 @@
         "TIEN_HAU_TUONG_PHAN"
       ],
       "source_quote_zh": "以身命推之",
-      "summary_vi": "Trên bộ mẫu lịch sử công cộng độc lập N=600 (Wikidata, cân bằng tuyệt đối 5 thời kỳ × 10 Thiên Can năm sinh, p_Fisher=1.0, 566/600 có năm đỉnh thật, MDE=0.5940), 0/6 phép thử vượt Bonferroni (L1=0.51699, L5=0.49918, L6 Song Phái=0.46467). Ảo ảnh AUROC 0.712–0.756 ở mẫu N=100 tan biến hoàn toàn về mức ngẫu nhiên; đồng thời Hợp Hôn đã hạ Dual Barnum từ 95,92% xuống 33,98% và nối điểm Hà Lạc thật (r=0.16979).",
-      "source_note_vi": "Câu dẫn nguyên văn từ bản in đối chiếu trong data/tu_vi/di_ban_toan_thu.json (Q1-06, trang in 4, ban_in_khac: 以身命推之); số liệu kiểm định lấy từ docs/nghien-cuu-tu-vi/06 (so-lieu-dot-6.json, SEED=20261231, 20.000 hoán vị).",
+      "summary_vi": "Trên bộ mẫu lịch sử công cộng độc lập N=600 (Wikidata, cân bằng đều 5 thời kỳ × 10 Thiên Can năm sinh, p=1.0, 566/600 có năm đỉnh thật, mức hiệu ứng tối thiểu 0.5940), 0/6 phép thử vượt ngưỡng hiệu chỉnh đa kiểm định (L1=0.51699, L5=0.49918, L6 Song Phái=0.46467). Ảo ảnh độ phân biệt 0.712–0.756 ở mẫu N=100 tan biến hoàn toàn về mức ngẫu nhiên; đồng thời Hợp Hôn đã hạ lời phán chung chung kép từ 95,92% xuống 33,98% và nối điểm Hà Lạc thật (r=0.16979).",
+      "source_note_vi": "Câu dẫn nguyên văn từ bản in đối chiếu trong data/tu_vi/di_ban_toan_thu.json (Q1-06, trang in 4, ban_in_khac: 以身命推之); số liệu kiểm định lấy từ bộ dữ liệu kiểm chứng độc lập N=600 (20.000 phép hoán vị).",
       "author_context": {
         "era_vi": "Nghiên cứu thực chứng hiện đại (2026)",
-        "authors_vi": "Viện Tử Vi Thực Chứng (yi-tu-vi)",
-        "foundational_axioms_vi": "Một phép kiểm định chỉ có giá trị khi khử sạch biến nhiễu chọn mẫu (thế kỷ, mod 10) và tách bạch cấu trúc khỏi Barnum.",
-        "polemical_target_vi": "Chặn việc phóng đại các chỉ số AUROC giả từ mẫu nhỏ N<=100 hoặc câu khen–chê nước đôi đồng thời."
+        "authors_vi": "Nhóm Nghiên Cứu Tử Vi Thực Chứng",
+        "foundational_axioms_vi": "Một phép kiểm định chỉ có giá trị khi khử sạch biến nhiễu chọn mẫu (thế kỷ, mod 10) và tách bạch cấu trúc khỏi lời phán chung chung.",
+        "polemical_target_vi": "Chặn việc phóng đại các chỉ số độ phân biệt giả từ mẫu nhỏ N<=100 hoặc câu khen–chê nước đôi đồng thời."
       },
       "lexicon_4col": [
         {
@@ -3034,8 +3034,8 @@
         },
         {
           "han_co": "雙重巴納姆",
-          "han_thuong": "Dual Barnum",
-          "viet_han_viet": "Barnum Đôi",
+          "han_thuong": "雙重泛論",
+          "viet_han_viet": "Song Trùng Phiếm Luận",
           "viet_giai_nghia": "Hiện tượng phát cả lời khen lẫn lời nhắc cho hầu hết cặp ngẫu nhiên."
         }
       ],
@@ -3044,13 +3044,13 @@
           "operator": "TINH_LUOC",
           "han_snippet": "以身命推之",
           "implicit_premise_vi": "Thận trọng kiểm chứng quan trọng hơn suy đoán đẹp tai.",
-          "modern_meaning_vi": "Chạy pillar ablation bắt buộc trước khi tin bất kỳ điểm AUROC nào."
+          "modern_meaning_vi": "Bắt buộc kiểm tra tách từng trụ trước khi tin bất kỳ điểm độ phân biệt nào."
         },
         {
           "operator": "TIEN_HAU_TUONG_PHAN",
           "han_snippet": "N=100 (0.712) ↔ N=600 (0.465)",
           "implicit_premise_vi": "Độ lệch mod 10 ở mẫu nhỏ tạo tín hiệu ảo.",
-          "modern_meaning_vi": "Chỉ khẳng định hiệu ứng khi sống sót qua Bonferroni trên mẫu cân bằng."
+          "modern_meaning_vi": "Chỉ khẳng định hiệu ứng khi sống sót qua ngưỡng hiệu chỉnh đa kiểm định trên mẫu cân bằng."
         }
       ],
       "epistemic_stop_boundary_vi": "Không khẳng định cổ nhân hoàn toàn sai ở vùng tín hiệu siêu nhỏ (<0.55, cần N>=2.119 có giờ sinh hộ tịch); cũng không được quảng bá như tiên tri chính xác.",
@@ -3066,14 +3066,14 @@
           "claim_id": "clm-tu-vi-n600-can-bang-va-khu-barnum-c1",
           "claim_type": "CLAIM",
           "school": "tu_vi",
-          "statement_vi": "Đạt 0/6 phép thử qua Bonferroni: L1=0.51699, L5=0.49918, L6=0.46467, YEAR_10=0.47132 (p_Fisher=1.0).",
+          "statement_vi": "Đạt 0/6 phép thử qua ngưỡng hiệu chỉnh đa kiểm định: L1=0.51699, L5=0.49918, L6=0.46467, YEAR_10=0.47132 (phân bổ cân bằng tuyệt đối, p=1.0).",
           "epistemic_tier": "TIER_B_MEASURED_CORPUS"
         },
         {
           "claim_id": "clm-tu-vi-n600-can-bang-va-khu-barnum-e1",
           "claim_type": "EVIDENCE",
           "school": "tu_vi",
-          "statement_vi": "Kiểm chứng bằng 20.000 hoán vị tự do và khóa tầng era × mod 10 với MDE=0.5940.",
+          "statement_vi": "Kiểm chứng bằng 20.000 hoán vị tự do và khóa tầng era × mod 10 với mức hiệu ứng tối thiểu 0.5940.",
           "source_urn": "urn:yi:wikisource:tuvidauso-zh:p1:20",
           "source_quote_zh": "以身命推之",
           "epistemic_tier": "TIER_B_MEASURED_CORPUS"
@@ -3130,14 +3130,14 @@
           },
           {
             "label_vi": "Khử mod 10",
-            "role": "p_Fisher=1.0"
+            "role": "Cân bằng (p=1.0)"
           },
           {
             "label_vi": "N=600 sạch",
             "role": "L6=0.465"
           },
           {
-            "label_vi": "Barnum đôi",
+            "label_vi": "Lời phán kép",
             "role": "95.9→34.0%"
           }
         ],
@@ -4182,7 +4182,7 @@
         "value": true
       },
       "primary_statement_vi": "Đọc lá số theo tinh thần kinh nghiệm cổ nhân giúp tự quan sát khuynh hướng hành vi và giữ biên cảnh báo sai số giờ sinh.",
-      "reversed_statement_vi": "Khi có kỳ vọng dự báo cứng nghề nghiệp hoặc năm biến cố: N=600 cân bằng kép (p_Fisher=1.0) ghi nhận 0/6 phép thử vượt Bonferroni ở ngưỡng AUROC >= 0.60.",
+      "reversed_statement_vi": "Khi có kỳ vọng dự báo cứng nghề nghiệp hoặc năm biến cố: N=600 cân bằng kép (phân bổ cân bằng tuyệt đối, p=1.0) ghi nhận 0/6 phép thử vượt mức hiệu chỉnh đa kiểm định khi độ phân biệt từ 0.60 trở lên.",
       "why_root_vi": "Tách bạch giá trị chiêm nghiệm cổ thư khỏi xác suất dự báo đo được trên dữ liệu lịch sử.",
       "replaces_legacy_atom_ids": [],
       "source_license_spdx": "PUBLIC-DOMAIN",

@@ -128,8 +128,39 @@ describe("parseBirthSlug", () => {
       source: "iso",
     });
     expect(activePerson.value?.gender).toBe("nữ");
+    expect(activePerson.value?.notes).toContain("liên kết chia sẻ ngày sinh");
+    expect(activePerson.value?.notes).not.toContain("Profiles");
     localStorage.clear();
     window.history.replaceState({}, "", "/");
+  });
+
+  it("reuses and upgrades legacy 'Khách (từ URL)' profile without duplicating", async () => {
+    const { vi } = await import("vitest");
+    vi.resetModules();
+    localStorage.clear();
+    try {
+      const { addPerson, activePersonId, persons, activePerson } = await import("../stores/profileStore.js");
+      const legacy = addPerson({
+        name: "👤 Khách (từ URL)",
+        role: "other",
+        gender: "nam",
+        birth_year: 1990,
+        birth_datetime_local: "1990-05-10T09:00:00",
+        timezone: "Asia/Ho_Chi_Minh",
+      });
+      activePersonId.value = legacy.id;
+      window.history.replaceState({}, "", "/?birth=1990-05-10-09-nu");
+      const { applyBirthFromUrlOnMount, URL_DRIVEN_PERSON_NAME } = await import("./useBirthShare.js");
+      const applied = applyBirthFromUrlOnMount();
+      expect(applied?.gender).toBe("nữ");
+      expect(persons.value.filter((p) => p.birth_datetime_local === "1990-05-10T09:00:00")).toHaveLength(1);
+      expect(activePerson.value?.id).toBe(legacy.id);
+      expect(activePerson.value?.name).toBe(URL_DRIVEN_PERSON_NAME);
+      expect(activePerson.value?.gender).toBe("nữ");
+    } finally {
+      localStorage.clear();
+      window.history.replaceState({}, "", "/");
+    }
   });
 
   it("rejects empty / null", () => {
