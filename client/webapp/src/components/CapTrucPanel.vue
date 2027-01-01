@@ -38,7 +38,10 @@ watch(khoaLa, () => {
   if (drawerRef.value) drawerRef.value.open = false
 })
 
-watch(() => props.birthProvince, () => {
+// Giữ watch(khoaLa) TRƯỚC watch(birthProvince) để khi đổi người cùng tick,
+// drawerRef.open được đóng trước khi watcher tỉnh chạy (tránh gọi API thừa).
+watch(() => props.birthProvince, (nv, ov) => {
+  if (String(nv || '').trim() === String(ov || '').trim()) return
   lanGoi += 1
   daTai.value = false
   dangTai.value = false
