@@ -164,11 +164,17 @@ const tbLap = ref(null);
 const tbLapLoading = ref(false);
 const tbLapErr = ref("");
 
+function _normalizeGender(raw) {
+  const s = String(raw || "").normalize("NFC").trim().toLowerCase();
+  if (s === "nữ" || s === "nu" || s === "f" || s === "female") return "nữ";
+  return "nam";
+}
+
 function syncTbBirthFromPerson() {
   // MỘT NGUỒN: đổi profile → GHI ĐÈ ngày sinh (trước fill-if-empty nên bị kẹt người cũ).
   const bd = activePerson.value?.birth_datetime_local;
   if (bd) tbBirth.value = String(bd).slice(0, 16);
-  if (activePerson.value?.gender) tbGender.value = activePerson.value.gender;
+  if (activePerson.value?.gender) tbGender.value = _normalizeGender(activePerson.value.gender);
 }
 
 async function lapSo() {
