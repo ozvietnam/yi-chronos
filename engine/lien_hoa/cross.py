@@ -21,6 +21,7 @@ from engine.bat_tu.constants import (
 from engine.bat_tu.dung_than_plain import dung_than_role_plain_pair
 from engine.bat_tu.luu_nien import LUC_HAI, LUC_XUNG, TAM_HINH_GROUPS, TU_HINH, TUONG_HINH
 from engine.bat_tu.ngu_hanh_plain import ngu_hanh_plain_pair, ngu_hanh_relation
+from engine.bat_tu.than_sat import khong_vong_cua_ngay
 
 from .cast import LienHoaSpread
 
@@ -47,6 +48,29 @@ def _el_relation_vi(src: str, dst: str) -> tuple[str, str]:
     if ELEMENT_CONTROLS.get(dst) == src:
         return "bi_khac", f"{dst.title()} chế {src.title()}: có lực cản ngược, nên kiểm chứng kỹ nhịp bước."
     return "unknown", "Chưa đủ dữ liệu hành để đối chiếu."
+
+
+def _el_rationale_vi(code: str, src: str, dst: str) -> str:
+    if not src or not dst or code == "unknown":
+        return "Chưa đủ hành Quẻ Chủ hoặc Dụng Thần để giải thích tương tác."
+    s_lbl, d_lbl = src.title(), dst.title()
+    return {
+        "dong_hanh": f"Quẻ Chủ ({s_lbl}) đồng hành Dụng Thần ({d_lbl}) nên nhịp thực thi dễ ăn khớp.",
+        "sinh_ra": f"Quẻ Chủ ({s_lbl}) sinh Dụng Thần ({d_lbl}) nên hành động chủ động giúp nuôi mạch cân bằng gốc.",
+        "duoc_sinh": f"Dụng Thần ({d_lbl}) sinh Quẻ Chủ ({s_lbl}) nên mạch gốc nâng đỡ trực tiếp cho thế hiện tại.",
+        "khac_ra": f"Quẻ Chủ ({s_lbl}) chế Dụng Thần ({d_lbl}) nên đẩy quá nhanh dễ hao hụt yếu tố đang cần bổ.",
+        "bi_khac": f"Dụng Thần ({d_lbl}) chế Quẻ Chủ ({s_lbl}) nên có lực hãm tự nhiên để kiểm chứng lại bước đi.",
+    }.get(code, "Chưa đủ hành Quẻ Chủ hoặc Dụng Thần để giải thích tương tác.")
+
+
+def _day_pillar_shift_note(cast_hour_branch: str | None) -> str | None:
+    """Cảnh báo ranh đổi trụ ngày giờ Tý (23:00–00:59) theo `cast_hour_branch` đã quy đổi múi giờ."""
+    if cast_hour_branch == "Tý":
+        return (
+            "Giờ gieo nằm trong khung giờ Tý (23:00–00:59), giáp ranh chuyển ngày — "
+            "các trường phái cổ khác nhau ở mốc đổi trụ ngày (23:00 hoặc 00:00), nên đối chiếu cả hai nếu cần."
+        )
+    return None
 
 
 def _check_branch_pair(natal_branch: str, cast_branch: str) -> list[str]:
@@ -106,6 +130,7 @@ def cross_check_lien_hoa_bat_tu(
         "ta_vs_dung_than": {
             "code": dt_code,
             "summary_vi": dt_vi,
+            "rationale_vi": _el_rationale_vi(dt_code, ta_el, dt_el),
             "relation_plain": (
                 (ngu_hanh_relation(ta_el, dt_el) or ngu_hanh_relation(dt_el, ta_el))
                 if (ta_el and dt_el)
@@ -136,11 +161,28 @@ def cross_check_lien_hoa_bat_tu(
 
     interactions: list[dict[str, str]] = []
     cast_pillars: dict[str, str] | None = None
+    cast_hour_branch: str | None = None
+    khong_vong: dict[str, Any] | None = None
     if cast_datetime_local:
         cs = calculate_chronos_state(cast_datetime_local, timezone)
-        cast_day_branch = cs.ganzhi.day.split()[-1]
+        cast_day_parts = cs.ganzhi.day.split()
+        cast_day_branch = cast_day_parts[-1]
         cast_hour_branch = cs.ganzhi.hour.split()[-1]
         cast_pillars = {"day_branch": cast_day_branch, "hour_branch": cast_hour_branch}
+        if len(cast_day_parts) == 2:
+            void_pair = khong_vong_cua_ngay(cast_day_parts[0], cast_day_parts[1])
+            in_void = cast_hour_branch in void_pair
+            khong_vong = {
+                "void_branches": list(void_pair),
+                "hour_branch": cast_hour_branch,
+                "hour_in_void": in_void,
+                "note_vi": (
+                    f"Giờ gieo {cast_hour_branch} rơi vào Không Vong của ngày ({void_pair[0]}, {void_pair[1]}) — "
+                    "nên kiểm chứng thêm dữ kiện trước khi chốt quyết định."
+                    if in_void
+                    else f"Không Vong của ngày ở ({void_pair[0]}, {void_pair[1]}); giờ gieo {cast_hour_branch} không vướng Không Vong."
+                ),
+            }
 
         pillars = (
             (bat_tu_chart.get("tu_tru") or {}).get("pillars", {})
@@ -180,6 +222,8 @@ def cross_check_lien_hoa_bat_tu(
         "dai_van_cross": dai_van_cross,
         "branch_interactions": {
             "cast_pillars": cast_pillars,
+            "khong_vong": khong_vong,
+            "day_pillar_shift_note": _day_pillar_shift_note(cast_hour_branch),
             "day_master_strength": strength or None,
             "day_master_weak": day_master_weak,
             "count": len(interactions),
