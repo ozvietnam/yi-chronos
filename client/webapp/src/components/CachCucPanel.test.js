@@ -52,11 +52,17 @@ afterEach(() => {
 });
 
 describe("CachCucPanel — khóa race và lỗi trễ (Đợt 295)", () => {
-  it("bỏ qua phản hồi lỗi về trễ của người A và không tắt loading khi người B đang tải", async () => {
+  it("bỏ qua phản hồi lỗi về trễ ở runAnalysis (nhánh catch) của người A và không tắt loading khi người B đang tải", async () => {
     const resolvers = {};
-    fetch.mockImplementation((url) => {
+    fetch.mockImplementation((url, opts) => {
       if (url.includes("/analyze/cc-a/cach_cuc")) {
-        return new Promise((_res, rej) => { resolvers.a = rej; });
+        return Promise.resolve(okJson({ status: "not_found" }));
+      }
+      if (url.includes("/analyze/cach_cuc") && opts?.method === "POST") {
+        const body = JSON.parse(opts.body || "{}");
+        if (body.person_key === "cc-a") {
+          return new Promise((_res, rej) => { resolvers.a = rej; });
+        }
       }
       if (url.includes("/analyze/cc-b/cach_cuc")) {
         return new Promise((res) => { resolvers.b = res; });
@@ -68,6 +74,7 @@ describe("CachCucPanel — khóa race và lỗi trễ (Đợt 295)", () => {
     app = createApp(CachCucPanel);
     app.mount(host);
     await flush();
+    expect(typeof resolvers.a).toBe("function");
 
     apiActivePersonKey.value = "cc-b";
     await flush();

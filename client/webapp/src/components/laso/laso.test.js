@@ -79,6 +79,40 @@ describe("các khối lá số không giữ bài của người trước", () =>
     await cho();
     expect(o.textContent).toContain("Lỗi máy chủ thử nghiệm");
   });
+
+  it("PheMenhNgan hiện HTTP 502 khi POST trả HTML không phải JSON và useTheoLaSo xóa ketQua khi tai() throw", async () => {
+    const o = document.createElement("div");
+    app = createApp({ render: () => h(PheMenhNgan, { hien: true }) });
+    app.mount(o);
+    fetch.mockImplementation(async (_u, opts) => {
+      if (!opts?.method) return { ok: false, status: 404, json: async () => { throw new Error("not found"); } };
+      return { ok: false, status: 502, json: async () => { throw new Error("Unexpected token <"); } };
+    });
+    o.querySelector(".pm-btn").click();
+    await cho();
+    expect(o.textContent).toContain("HTTP 502");
+    app.unmount();
+
+    const la = ref({ so: 1 });
+    let kq;
+    let loi = false;
+    app = createApp({
+      setup() {
+        kq = useTheoLaSo(la, async () => {
+          if (loi) throw new Error("Mạng đứt");
+          return { status: "ok", cua: "cu" };
+        });
+        return () => null;
+      },
+    });
+    app.mount(document.createElement("div"));
+    await cho();
+    expect(kq.ketQua.value?.cua).toBe("cu");
+    loi = true;
+    la.value = { so: 2 };
+    await cho();
+    expect(kq.ketQua.value).toBe(null);
+  });
 });
 
 describe("ghi chú Hỏa Tinh, Linh Tinh", () => {
