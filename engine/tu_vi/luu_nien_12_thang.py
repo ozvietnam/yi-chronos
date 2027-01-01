@@ -87,7 +87,7 @@ PALACE_PLAIN_VI: dict[str, str] = {
     "Quan Lộc": "công việc, tiến độ và nghề nghiệp",
     "Nô Bộc": "cộng sự, đồng đội và đối tác hỗ trợ",
     "Cộng Sự": "cộng sự, đồng đội và đối tác hỗ trợ",
-    "Thiên Di": "việc đi lại, mở rộng môi trường bên ngoài",
+    "Thiên Di": "đi lại, mở rộng môi trường bên ngoài",
     "Tật Ách": "sức khỏe, thể lực và nhịp sinh học",
     "Tài Bạch": "thu chi, dòng tiền và quỹ dự phòng",
     "Tử Tức": "dự án mới ấp ủ, người trẻ và gia đình nhỏ",
@@ -98,6 +98,11 @@ PALACE_PLAIN_VI: dict[str, str] = {
 
 def _ten_cung_hien_dai(palace_name: str) -> str:
     return "Cộng Sự" if palace_name == "Nô Bộc" else palace_name
+
+
+def _fmt_pal_paren(palace_name: str) -> str:
+    disp = _ten_cung_hien_dai(palace_name)
+    return f" {disp}" if disp.startswith("(") else f" ({disp})"
 
 
 def _plain_palace_focus(palace_name: str) -> str:
@@ -137,10 +142,10 @@ def _build_ba_tang_thang(
         },
         "tang_3_nguon_co_hoc": (
             f"Tháng {m} ({m_stem} {m_chi}) rọi cung {pal_disp}; "
-            f"Lộc: {loc['star']} ({_ten_cung_hien_dai(loc['palace'])}); "
-            f"Quyền: {m_tu_hoa['Quyền']['star']} ({_ten_cung_hien_dai(m_tu_hoa['Quyền']['palace'])}); "
-            f"Khoa: {m_tu_hoa['Khoa']['star']} ({_ten_cung_hien_dai(m_tu_hoa['Khoa']['palace'])}); "
-            f"Kỵ: {ky['star']} ({_ten_cung_hien_dai(ky['palace'])})."
+            f"Lộc: {loc['star']}{_fmt_pal_paren(loc['palace'])}; "
+            f"Quyền: {m_tu_hoa['Quyền']['star']}{_fmt_pal_paren(m_tu_hoa['Quyền']['palace'])}; "
+            f"Khoa: {m_tu_hoa['Khoa']['star']}{_fmt_pal_paren(m_tu_hoa['Khoa']['palace'])}; "
+            f"Kỵ: {ky['star']}{_fmt_pal_paren(ky['palace'])}."
         ),
     }
 
@@ -157,11 +162,20 @@ def _build_ba_tang_nam(
     quyen = ln_tu_hoa["Quyền"]
     khoa = ln_tu_hoa["Khoa"]
     ky = ln_tu_hoa["Kỵ"]
+    if loc["palace"] == ky["palace"]:
+        dong_cung_txt = (
+            f"Cả cơ hội mở lẫn phần cần rà kỹ cùng dồn về mảng {_plain_palace_focus(loc['palace'])}, "
+            "nên sàng lọc từng bước và đi chậm mà chắc."
+        )
+    else:
+        dong_cung_txt = (
+            f"Cơ hội dễ mở ở {_plain_palace_focus(loc['palace'])}, "
+            f"còn phần nên rà kỹ nằm ở {_plain_palace_focus(ky['palace'])}."
+        )
     return {
         "tang_1_doi_thuong": (
             f"Năm âm lịch {nam_am_lich} ({ln_stem} {ln_branch}) đặt trọng tâm chú ý vào "
-            f"{_plain_palace_focus(ln_palace)}. Cơ hội dễ mở ở {_plain_palace_focus(loc['palace'])}, "
-            f"còn phần nên rà kỹ nằm ở {_plain_palace_focus(ky['palace'])}."
+            f"{_plain_palace_focus(ln_palace)}. {dong_cung_txt}"
         ),
         "tang_2_thuc_hanh": {
             "trong_tam_nam": PALACE_FOCUS_VI.get(ln_palace, "chủ động cân bằng ưu tiên"),
@@ -173,10 +187,10 @@ def _build_ba_tang_nam(
         "tang_3_nguon_co_hoc": (
             f"Lưu Thái Tuế {ln_stem} {ln_branch} tại cung {_ten_cung_hien_dai(ln_palace)} "
             f"(bảng Tứ Hóa: {phai_ten}); "
-            f"Lộc: {loc['star']} ({_ten_cung_hien_dai(loc['palace'])}); "
-            f"Quyền: {quyen['star']} ({_ten_cung_hien_dai(quyen['palace'])}); "
-            f"Khoa: {khoa['star']} ({_ten_cung_hien_dai(khoa['palace'])}); "
-            f"Kỵ: {ky['star']} ({_ten_cung_hien_dai(ky['palace'])})."
+            f"Lộc: {loc['star']}{_fmt_pal_paren(loc['palace'])}; "
+            f"Quyền: {quyen['star']}{_fmt_pal_paren(quyen['palace'])}; "
+            f"Khoa: {khoa['star']}{_fmt_pal_paren(khoa['palace'])}; "
+            f"Kỵ: {ky['star']}{_fmt_pal_paren(ky['palace'])}."
         ),
     }
 

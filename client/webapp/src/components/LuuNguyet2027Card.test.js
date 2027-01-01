@@ -113,6 +113,46 @@ describe("LuuNguyet2027Card", () => {
     expect(host.querySelector('[data-test="ln27-empty"]')).not.toBeNull();
   });
 
+  it("mở ngăn 3 tầng đời thường gọi /api/tu-vi/luu-nien-12-thang và hiển thị sạch Cộng Sự", async () => {
+    fetchSpy.mockImplementation(async (url) => {
+      if (String(url).includes("/api/tu-vi/luu-nien-12-thang")) {
+        return jsonResp({
+          luu_nien: {
+            ba_tang_nam: {
+              tang_1_doi_thuong: "Năm âm lịch 2027 đặt trọng tâm vào công việc và tiến độ.",
+              tang_2_thuc_hanh: {
+                mo_co_hoi: "Chủ động chọn lọc cơ hội ở mảng thu chi.",
+                kiem_tra_ky: "Kiểm chứng thông tin ở mảng cộng sự.",
+              },
+              tang_3_nguon_co_hoc: "Lưu Thái Tuế Đinh Mùi tại cung Quan Lộc; Kỵ: Vũ Khúc (Cộng Sự).",
+            },
+          },
+        });
+      }
+      return jsonResp(makeYear(2027));
+    });
+    app = createApp(LuuNguyet2027Card, { birthDatetimeLocal: "1990-05-17T08:30", gender: "nữ" });
+    app.mount(host);
+    const det = host.querySelector('[data-test="luu-nguyet-2027"]');
+    det.open = true;
+    det.dispatchEvent(new Event("toggle"));
+    await flush();
+    expect(fetchSpy).toHaveBeenCalledTimes(1);
+
+    const bt = host.querySelector('[data-test="ln27-ba-tang"]');
+    expect(bt).not.toBeNull();
+    bt.open = true;
+    bt.dispatchEvent(new Event("toggle"));
+    await flush();
+
+    expect(fetchSpy).toHaveBeenCalledTimes(2);
+    expect(fetchSpy.mock.calls[1][0]).toContain("/api/tu-vi/luu-nien-12-thang?");
+    expect(fetchSpy.mock.calls[1][0]).toContain("year=2027");
+    expect(bt.textContent).toContain("Năm âm lịch 2027 đặt trọng tâm vào công việc");
+    expect(bt.textContent).toContain("Cộng Sự");
+    expect(bt.textContent).not.toContain("Nô Bộc");
+  });
+
   it("lỗi 500 không lộ mã HTTP, bấm Thử lại phục hồi được dữ liệu", async () => {
     fetchSpy
       .mockResolvedValueOnce(jsonResp({ detail: "boom" }, false, 500))
