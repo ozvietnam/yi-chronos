@@ -986,6 +986,17 @@ const BRIDGES = [
     westView: "Kỷ luật tự thân bắt đầu từ tự hiểu mình; vội vàng phán xét làm tổn thương cả mình lẫn người khác.",
     action: "Hôm nay hỏi han một người thân quen bằng sự lắng nghe thật lòng thay vì đoán cảm xúc qua nét mặt.",
   },
+  {
+    id: "tu-vo-quy-morley",
+    short: "Bớt điều hại & Trung thực bao dung",
+    eastSource: "Trang Tử · Từ Vô Quỷ",
+    eastQuote: "“Tinh thần ưa hòa dịu hơn xáo trộn; bớt đi điều gây hại thay vì chồng thêm ép buộc, và chớ để vẻ kiêu ngạo in lên nét mặt mình.”",
+    eastView: "Tin cậy sâu giúp đứng yên không mất sắc mặt; tiếng nói chân thành giản dị luôn sưởi ấm lòng người.",
+    westSource: "John Morley (1901)",
+    westQuote: "“Dung hòa sự trung thực vững vàng với lòng quan tâm dịu dàng tới cảm xúc người cần được bao dung — và giữ sức bền để đi cùng sự thật.”",
+    westView: "Dùng lý trí đặt ranh giới rõ cho sự thỏa hiệp hời hợt; phần lớn phẩm chất đẹp vốn có gốc tự nhiên trong ta.",
+    action: "Hôm nay bỏ bớt một thói quen làm mình căng mệt và góp ý điều thật bằng lời lẽ nhẹ nhàng, tôn trọng.",
+  },
 ];
 
 const selectedId = ref("fold");

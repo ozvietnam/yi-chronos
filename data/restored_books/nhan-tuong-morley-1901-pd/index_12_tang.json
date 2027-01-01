@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-morley-1901-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ John Morley · On Compromise (Macmillan, bản in 1901 / gốc 1874) về đặt ranh giới bằng lý trí, dũng khí thực hành, tự trọng, phẩm chất tự nhiên và dung hòa trung thực với lòng bao dung.",
+  "monographs": [
+    {
+      "slug": "jm-01-dung-ly-tri-dat-ranh-gioi-cho-su-thoa-hiep",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Dùng lý trí sáng rõ để đặt ra giới hạn cho mọi sự thỏa hiệp và chiều theo bề ngoài",
+      "title_zh": "On Compromise (ed. 1901) · Ch. I",
+      "primary_source_url": "https://archive.org/details/oncompromise02morlgoog",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "some of the limits that are set by sound reason to the practice of the various arts of accommodation, economy, management, conformity, or compromise.",
+      "summary_vi": "Tuyên ngôn giữ ranh giới sáng rõ: lịch sự và mềm dẻo rất cần thiết, nhưng không vì muốn vừa lòng đám đông mà gật đầu theo định kiến sai lệch về ngoại hình hay giá trị một con người.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu đạo đức – tư tưởng phạm vi công cộng (John Morley, On Compromise, Macmillan, bản in 1901 / gốc 1874, Internet Archive). Chỉ dùng để đối chiếu ranh giới lý trí trước thói chiều theo số đông, dũng khí giữ sự thật, lòng tự trọng, hạt giống phẩm chất tự nhiên và sự dung hòa trung thực với cảm xúc người xung quanh — không thay thế chẩn đoán y khoa hay đoán mệnh. Lịch thiệp đi cùng nguyên tắc luôn tạo ra sự tôn trọng thật.",
+      "author_context": {
+        "era_vi": "Ấn bản in Macmillan & Co., New York & London, 1901 (bản đầu 1886, gốc 1874; Internet Archive)",
+        "authors_vi": "John Morley (1901 / gốc 1874 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Dùng lý trí sáng rõ đặt ranh giới cho sự thỏa hiệp hời hợt; đôi khi ta thiếu dũng khí sống đúng với sự sáng suốt của mình; kiên định và tự trọng nuôi dưỡng niềm tin nội tại; phần lớn phẩm chất đẹp đều có gốc tự nhiên nơi con người; dung hòa trung thực không lay chuyển với lòng tôn trọng cảm xúc người khác; giữ sự thật bền bỉ qua chặng đường khó.",
+        "polemical_target_vi": "Chiều theo định kiến đám đông để yên thân ngắn hạn, nói dối dịu tai làm mất lòng tự trọng, xem thường hạt mầm tử tế tự nhiên nơi con người và thiếu kiên nhẫn với sự thật."
+      }
+    },
+    {
+      "slug": "jm-02-dung-khi-song-dung-voi-dieu-minh-biet-la-dung",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Ý kiến xung quanh thường giàu sự sáng suốt, nhưng chúng ta lại hay thiếu dũng khí để sống đúng với sự sáng suốt ấy",
+      "title_zh": "On Compromise (ed. 1901) · Ch. I",
+      "primary_source_url": "https://archive.org/details/oncompromise02morlgoog",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "we lack the courage of our wisdom.",
+      "summary_vi": "Hầu hết chúng ta đều biết ngủ đủ tốt hơn thức khuya, lắng nghe tốt hơn phán vội, nhưng cần chút dũng khí dịu dàng để thực hành mỗi ngày — đúng lời dặn 脩胷中之誠 (Từ Vô Quỷ #179)!",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu đạo đức – tư tưởng phạm vi công cộng (John Morley, On Compromise, Macmillan, bản in 1901 / gốc 1874, Internet Archive). Chỉ dùng để đối chiếu ranh giới lý trí trước thói chiều theo số đông, dũng khí giữ sự thật, lòng tự trọng, hạt giống phẩm chất tự nhiên và sự dung hòa trung thực với cảm xúc người xung quanh — không thay thế chẩn đoán y khoa hay đoán mệnh. Chuyển hiểu biết thành một thói quen nhỏ mới tạo ra thần thái thật.",
+      "author_context": {
+        "era_vi": "Ấn bản in Macmillan & Co., New York & London, 1901 (bản đầu 1886, gốc 1874; Internet Archive)",
+        "authors_vi": "John Morley (1901 / gốc 1874 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Dùng lý trí sáng rõ đặt ranh giới cho sự thỏa hiệp hời hợt; đôi khi ta thiếu dũng khí sống đúng với sự sáng suốt của mình; kiên định và tự trọng nuôi dưỡng niềm tin nội tại; phần lớn phẩm chất đẹp đều có gốc tự nhiên nơi con người; dung hòa trung thực không lay chuyển với lòng tôn trọng cảm xúc người khác; giữ sự thật bền bỉ qua chặng đường khó.",
+        "polemical_target_vi": "Chiều theo định kiến đám đông để yên thân ngắn hạn, nói dối dịu tai làm mất lòng tự trọng, xem thường hạt mầm tử tế tự nhiên nơi con người và thiếu kiên nhẫn với sự thật."
+      }
+    },
+    {
+      "slug": "jm-03-kien-dinh-va-long-tu-trong-tu-ben-trong",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Truyền thêm sự kiên định và lòng tự trọng, cùng niềm tin vào giá trị việc mình đang làm",
+      "title_zh": "On Compromise (ed. 1901) · Ch. I",
+      "primary_source_url": "https://archive.org/details/oncompromise02morlgoog",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "inspiring them with resoluteness and self-respect, with confidence in the worth of their cause",
+      "summary_vi": "Sức sống của một con người lộ rõ nhất trong lòng tự trọng điềm tĩnh (self-respect) — không tự ti so sánh, cũng không kiêu căng áp đặt (无以汝色驕人 #179).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu đạo đức – tư tưởng phạm vi công cộng (John Morley, On Compromise, Macmillan, bản in 1901 / gốc 1874, Internet Archive). Chỉ dùng để đối chiếu ranh giới lý trí trước thói chiều theo số đông, dũng khí giữ sự thật, lòng tự trọng, hạt giống phẩm chất tự nhiên và sự dung hòa trung thực với cảm xúc người xung quanh — không thay thế chẩn đoán y khoa hay đoán mệnh. Tự trọng lành mạnh khác hẳn sự kiêu ngạo bề ngoài.",
+      "author_context": {
+        "era_vi": "Ấn bản in Macmillan & Co., New York & London, 1901 (bản đầu 1886, gốc 1874; Internet Archive)",
+        "authors_vi": "John Morley (1901 / gốc 1874 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Dùng lý trí sáng rõ đặt ranh giới cho sự thỏa hiệp hời hợt; đôi khi ta thiếu dũng khí sống đúng với sự sáng suốt của mình; kiên định và tự trọng nuôi dưỡng niềm tin nội tại; phần lớn phẩm chất đẹp đều có gốc tự nhiên nơi con người; dung hòa trung thực không lay chuyển với lòng tôn trọng cảm xúc người khác; giữ sự thật bền bỉ qua chặng đường khó.",
+        "polemical_target_vi": "Chiều theo định kiến đám đông để yên thân ngắn hạn, nói dối dịu tai làm mất lòng tự trọng, xem thường hạt mầm tử tế tự nhiên nơi con người và thiếu kiên nhẫn với sự thật."
+      }
+    },
+    {
+      "slug": "jm-04-pham-chat-dep-co-goc-tu-nhien-noi-con-nguoi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Phần lớn những phẩm chất đẹp nơi con người đều có sẵn một cội rễ tự nhiên trong bản chất của chúng ta",
+      "title_zh": "On Compromise (ed. 1901) · Ch. II",
+      "primary_source_url": "https://archive.org/details/oncompromise02morlgoog",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Most excellences in human character have a spontaneous root in our nature.",
+      "summary_vi": "Cánh cửa nhân ái lạc quan của Viện: lòng trung thực, sự ấm áp và tinh thần hợp tác không cần ép buộc giả tạo, chúng sẵn có như hạt mầm chỉ chờ môi trường bình an (好和而惡姦 #179) để lớn lên.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu đạo đức – tư tưởng phạm vi công cộng (John Morley, On Compromise, Macmillan, bản in 1901 / gốc 1874, Internet Archive). Chỉ dùng để đối chiếu ranh giới lý trí trước thói chiều theo số đông, dũng khí giữ sự thật, lòng tự trọng, hạt giống phẩm chất tự nhiên và sự dung hòa trung thực với cảm xúc người xung quanh — không thay thế chẩn đoán y khoa hay đoán mệnh. Chăm môi trường tốt giúp hạt mầm tử tế tự nhiên nảy nở.",
+      "author_context": {
+        "era_vi": "Ấn bản in Macmillan & Co., New York & London, 1901 (bản đầu 1886, gốc 1874; Internet Archive)",
+        "authors_vi": "John Morley (1901 / gốc 1874 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Dùng lý trí sáng rõ đặt ranh giới cho sự thỏa hiệp hời hợt; đôi khi ta thiếu dũng khí sống đúng với sự sáng suốt của mình; kiên định và tự trọng nuôi dưỡng niềm tin nội tại; phần lớn phẩm chất đẹp đều có gốc tự nhiên nơi con người; dung hòa trung thực không lay chuyển với lòng tôn trọng cảm xúc người khác; giữ sự thật bền bỉ qua chặng đường khó.",
+        "polemical_target_vi": "Chiều theo định kiến đám đông để yên thân ngắn hạn, nói dối dịu tai làm mất lòng tự trọng, xem thường hạt mầm tử tế tự nhiên nơi con người và thiếu kiên nhẫn với sự thật."
+      }
+    },
+    {
+      "slug": "jm-05-ket-hop-trung-thuc-voi-su-ton-trong-cam-xuc",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Dung hòa sự trung thực vững vàng với lòng quan tâm công bằng và dịu dàng tới cảm xúc người cần được bao dung",
+      "title_zh": "On Compromise (ed. 1901) · Ch. IV",
+      "primary_source_url": "https://archive.org/details/oncompromise02morlgoog",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "reconcile unflinching honesty with a just and becoming regard for the feelings of those who have claims upon our forbearance",
+      "summary_vi": "Công thức vàng cho nghệ thuật phản hồi của Viện: nói thật không đồng nghĩa nói cay nghiệt. Nói rõ ràng giới hạn của ảnh tĩnh hay thói quen sinh hoạt mà vẫn giữ trọn sự dịu dàng tôn trọng người đọc.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu đạo đức – tư tưởng phạm vi công cộng (John Morley, On Compromise, Macmillan, bản in 1901 / gốc 1874, Internet Archive). Chỉ dùng để đối chiếu ranh giới lý trí trước thói chiều theo số đông, dũng khí giữ sự thật, lòng tự trọng, hạt giống phẩm chất tự nhiên và sự dung hòa trung thực với cảm xúc người xung quanh — không thay thế chẩn đoán y khoa hay đoán mệnh. Trung thực đi kèm bao dung mới là cách giao tiếp sáng suốt nhất.",
+      "author_context": {
+        "era_vi": "Ấn bản in Macmillan & Co., New York & London, 1901 (bản đầu 1886, gốc 1874; Internet Archive)",
+        "authors_vi": "John Morley (1901 / gốc 1874 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Dùng lý trí sáng rõ đặt ranh giới cho sự thỏa hiệp hời hợt; đôi khi ta thiếu dũng khí sống đúng với sự sáng suốt của mình; kiên định và tự trọng nuôi dưỡng niềm tin nội tại; phần lớn phẩm chất đẹp đều có gốc tự nhiên nơi con người; dung hòa trung thực không lay chuyển với lòng tôn trọng cảm xúc người khác; giữ sự thật bền bỉ qua chặng đường khó.",
+        "polemical_target_vi": "Chiều theo định kiến đám đông để yên thân ngắn hạn, nói dối dịu tai làm mất lòng tự trọng, xem thường hạt mầm tử tế tự nhiên nơi con người và thiếu kiên nhẫn với sự thật."
+      }
+    },
+    {
+      "slug": "jm-06-ben-bi-di-cung-su-that-qua-duong-dai",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Giữ sự thật cùng sức bền bỉ đủ để mang nó đi qua những con đường gập ghềnh chưa nhiều người bước tới",
+      "title_zh": "On Compromise (ed. 1901) · Ch. V",
+      "primary_source_url": "https://archive.org/details/oncompromise02morlgoog",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "truth, and endurance enough to bear it along rugged and untrodden ways.",
+      "summary_vi": "Khép trọn đại cột mốc cặp #90 (180/180 ấn phẩm · 90Đ · 90T · 1.133 chương · 239 PDF!): từ 眞人之言 (Từ Vô Quỷ #179) tới truth and endurance (Morley 1901, #180) — xây một thư viện đọc tướng sạch mê tín, sạch định kiến và đầy lòng nhân là chặng đường dài nhưng luôn xứng đáng bền bỉ!",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu đạo đức – tư tưởng phạm vi công cộng (John Morley, On Compromise, Macmillan, bản in 1901 / gốc 1874, Internet Archive). Chỉ dùng để đối chiếu ranh giới lý trí trước thói chiều theo số đông, dũng khí giữ sự thật, lòng tự trọng, hạt giống phẩm chất tự nhiên và sự dung hòa trung thực với cảm xúc người xung quanh — không thay thế chẩn đoán y khoa hay đoán mệnh. Tư liệu đạo đức – tư tưởng để tự phản tư; không thay thế y khoa hay đoán mệnh.",
+      "author_context": {
+        "era_vi": "Ấn bản in Macmillan & Co., New York & London, 1901 (bản đầu 1886, gốc 1874; Internet Archive)",
+        "authors_vi": "John Morley (1901 / gốc 1874 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Dùng lý trí sáng rõ đặt ranh giới cho sự thỏa hiệp hời hợt; đôi khi ta thiếu dũng khí sống đúng với sự sáng suốt của mình; kiên định và tự trọng nuôi dưỡng niềm tin nội tại; phần lớn phẩm chất đẹp đều có gốc tự nhiên nơi con người; dung hòa trung thực không lay chuyển với lòng tôn trọng cảm xúc người khác; giữ sự thật bền bỉ qua chặng đường khó.",
+        "polemical_target_vi": "Chiều theo định kiến đám đông để yên thân ngắn hạn, nói dối dịu tai làm mất lòng tự trọng, xem thường hạt mầm tử tế tự nhiên nơi con người và thiếu kiên nhẫn với sự thật."
+      }
+    }
+  ]
+}

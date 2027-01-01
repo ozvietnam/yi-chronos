@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-trang-tu-tu-vo-quy-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Trang Tử · Từ Vô Quỷ (zh.wikisource.org, revid=11117712) về thần ưa hòa dịu, nuôi lòng chân thành, bớt điều gây hại, tránh kiêu sắc, tin cậy đứng yên không mất sắc (vận cân thành phong) và tiếng nói chân thật.",
+  "monographs": [
+    {
+      "slug": "xwg-01-tinh-than-ua-hoa-diu-va-ghet-su-xao-tron",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Tinh thần của con người tự nhiên ưa sự hòa dịu và mệt mỏi trước những rối ren, ganh đua",
+      "title_zh": "徐無鬼 · 夫神者，好和而惡姦",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/徐無鬼&oldid=11117712",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "夫神者，好和而惡姦",
+      "summary_vi": "Mở đầu đại cột mốc cặp #90 (180/180 ấn phẩm!): đôi mắt và nét mặt sáng tự nhiên khi ta sống trong sự hòa dịu (和), còn gồng mình tính toán hơn–thua chỉ làm Thần kiệt mỏi.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Từ Vô Quỷ, zh.wikisource.org). Chỉ dùng để tự quán sát tinh thần ưa hòa dịu, nuôi lòng chân thành từ bên trong, bỏ bớt điều gây xáo động, giữ gương mặt bình tĩnh khi tin tưởng nhau, tránh kiêu ngạo lộ trên nét mặt và không mang định kiến đóng khung — không thay thế chẩn đoán y khoa hay đoán mệnh. Ưu tiên giảm xáo trộn tinh thần thay vì chỉ chỉnh sửa vẻ ngoài.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Trang Chu, Tạp Thiên · zh.wikisource.org, revid=11117712)",
+        "authors_vi": "Trang Tử · Từ Vô Quỷ (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Tinh thần tự nhiên ưa hòa dịu và ghét sự xáo trộn; nuôi sự chân thành trong lòng để ứng xử thuận hòa; bớt đi những yếu tố gây hại thay vì chồng thêm ép buộc; tin cậy thật tạo nên nét mặt bình tĩnh không hoảng loạn; tránh để sự kiêu ngạo làm cứng ánh nhìn; nhớ rằng tiếng nói chân thành luôn quý giá.",
+        "polemical_target_vi": "Gồng ép bề ngoài ngược tự nhiên, tính toán vụ lợi làm mòn tinh thần, khoe khoang kiêu ngạo trên nét mặt và đánh giá hời hợt thiếu chân thành."
+      }
+    },
+    {
+      "slug": "xwg-02-nuoi-long-chan-thanh-de-ung-xu-thuan-hoa",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Hãy tu dưỡng sự chân thành ngay trong lòng để thuận hòa đón nhận đời sống mà không khuấy động",
+      "title_zh": "徐無鬼 · 脩胷中之誠，以應天地之情，而勿攖",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/徐無鬼&oldid=11117712",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "脩胷中之誠，以應天地之情，而勿攖",
+      "summary_vi": "Đối chiếu trực tiếp cùng John Morley (1901) (#180): lòng trung thực cân bằng (誠) và thái độ tôn trọng giúp ta ứng xử vững vàng mà không cần tới mưu mẹo hay diễn xuất.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Từ Vô Quỷ, zh.wikisource.org). Chỉ dùng để tự quán sát tinh thần ưa hòa dịu, nuôi lòng chân thành từ bên trong, bỏ bớt điều gây xáo động, giữ gương mặt bình tĩnh khi tin tưởng nhau, tránh kiêu ngạo lộ trên nét mặt và không mang định kiến đóng khung — không thay thế chẩn đoán y khoa hay đoán mệnh. Sự chân thành lâu dài tạo nên nét đáng tin tự nhiên nhất.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Trang Chu, Tạp Thiên · zh.wikisource.org, revid=11117712)",
+        "authors_vi": "Trang Tử · Từ Vô Quỷ (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Tinh thần tự nhiên ưa hòa dịu và ghét sự xáo trộn; nuôi sự chân thành trong lòng để ứng xử thuận hòa; bớt đi những yếu tố gây hại thay vì chồng thêm ép buộc; tin cậy thật tạo nên nét mặt bình tĩnh không hoảng loạn; tránh để sự kiêu ngạo làm cứng ánh nhìn; nhớ rằng tiếng nói chân thành luôn quý giá.",
+        "polemical_target_vi": "Gồng ép bề ngoài ngược tự nhiên, tính toán vụ lợi làm mòn tinh thần, khoe khoang kiêu ngạo trên nét mặt và đánh giá hời hợt thiếu chân thành."
+      }
+    },
+    {
+      "slug": "xwg-03-loai-bo-dieu-gay-hai-thay-vi-chong-them-ep-buoc",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Cách chăm đời sống cũng giống cậu bé chăn ngựa: chỉ cần bớt đi điều làm hại đàn ngựa là đủ",
+      "title_zh": "徐無鬼 · 亦去其害馬者而已矣",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/徐無鬼&oldid=11117712",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "亦去其害馬者而已矣",
+      "summary_vi": "Lời đáp mộc mạc của cậu bé chăn ngựa cho Hoàng Đế: muốn khí sắc tốt hơn, đôi khi chẳng cần thêm hàng chục bí quyết phức tạp — chỉ cần bớt thức khuya, bớt lo nghĩ vô ích, bớt nóng vội (去其害馬者)!",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Từ Vô Quỷ, zh.wikisource.org). Chỉ dùng để tự quán sát tinh thần ưa hòa dịu, nuôi lòng chân thành từ bên trong, bỏ bớt điều gây xáo động, giữ gương mặt bình tĩnh khi tin tưởng nhau, tránh kiêu ngạo lộ trên nét mặt và không mang định kiến đóng khung — không thay thế chẩn đoán y khoa hay đoán mệnh. Đôi khi bớt đi một thói quen mệt mỏi hiệu quả hơn thêm mười mẹo mới.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Trang Chu, Tạp Thiên · zh.wikisource.org, revid=11117712)",
+        "authors_vi": "Trang Tử · Từ Vô Quỷ (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Tinh thần tự nhiên ưa hòa dịu và ghét sự xáo trộn; nuôi sự chân thành trong lòng để ứng xử thuận hòa; bớt đi những yếu tố gây hại thay vì chồng thêm ép buộc; tin cậy thật tạo nên nét mặt bình tĩnh không hoảng loạn; tránh để sự kiêu ngạo làm cứng ánh nhìn; nhớ rằng tiếng nói chân thành luôn quý giá.",
+        "polemical_target_vi": "Gồng ép bề ngoài ngược tự nhiên, tính toán vụ lợi làm mòn tinh thần, khoe khoang kiêu ngạo trên nét mặt và đánh giá hời hợt thiếu chân thành."
+      }
+    },
+    {
+      "slug": "xwg-04-dung-de-su-kieu-ngao-lam-cung-net-mat",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Hãy dè chừng nhé — chớ bao giờ để vẻ mặt kiêu căng tự đắc lấn át cách mình đối đãi với mọi người",
+      "title_zh": "徐無鬼 · 嗟乎，无以汝色驕人哉",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/徐無鬼&oldid=11117712",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "嗟乎，无以汝色驕人哉",
+      "summary_vi": "Chuyện Nhan Bất Nghi trở về gột bỏ vẻ kiêu hãnh trên nét mặt (鋤其色): cổ nhân thấy rất rõ thái độ tự cao in thẳng ra khóe mắt và giọng điệu. Khiêm tốn làm cả gương mặt mềm và dễ gần ngay lập tức.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Từ Vô Quỷ, zh.wikisource.org). Chỉ dùng để tự quán sát tinh thần ưa hòa dịu, nuôi lòng chân thành từ bên trong, bỏ bớt điều gây xáo động, giữ gương mặt bình tĩnh khi tin tưởng nhau, tránh kiêu ngạo lộ trên nét mặt và không mang định kiến đóng khung — không thay thế chẩn đoán y khoa hay đoán mệnh. Vẻ điềm đạm khiêm cung bền và đẹp hơn ánh nhìn kiêu căng.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Trang Chu, Tạp Thiên · zh.wikisource.org, revid=11117712)",
+        "authors_vi": "Trang Tử · Từ Vô Quỷ (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Tinh thần tự nhiên ưa hòa dịu và ghét sự xáo trộn; nuôi sự chân thành trong lòng để ứng xử thuận hòa; bớt đi những yếu tố gây hại thay vì chồng thêm ép buộc; tin cậy thật tạo nên nét mặt bình tĩnh không hoảng loạn; tránh để sự kiêu ngạo làm cứng ánh nhìn; nhớ rằng tiếng nói chân thành luôn quý giá.",
+        "polemical_target_vi": "Gồng ép bề ngoài ngược tự nhiên, tính toán vụ lợi làm mòn tinh thần, khoe khoang kiêu ngạo trên nét mặt và đánh giá hời hợt thiếu chân thành."
+      }
+    },
+    {
+      "slug": "xwg-05-tin-cay-sau-tao-nen-net-mat-binh-tinh",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Thợ đá vung rìu nghe tiếng gió gọt sạch vết vôi mỏng như cánh ruồi mà người bạn vẫn đứng yên không hề biến sắc",
+      "title_zh": "徐無鬼 · 匠石運斤成風，聽而斲之，盡堊而鼻不傷，郢人立不失容",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/徐無鬼&oldid=11117712",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "匠石運斤成風，聽而斲之，盡堊而鼻不傷，郢人立不失容",
+      "summary_vi": "Điển tích lừng lẫy nhất của sự tin cậy Đông–Tây (vận cân thành phong): người nước Dĩnh đứng yên không đổi sắc mặt (立不失容) không phải vì vô cảm, mà vì trọn vẹn niềm tin vào sự tinh thông và chân thành giữa hai người tri kỷ!",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Từ Vô Quỷ, zh.wikisource.org). Chỉ dùng để tự quán sát tinh thần ưa hòa dịu, nuôi lòng chân thành từ bên trong, bỏ bớt điều gây xáo động, giữ gương mặt bình tĩnh khi tin tưởng nhau, tránh kiêu ngạo lộ trên nét mặt và không mang định kiến đóng khung — không thay thế chẩn đoán y khoa hay đoán mệnh. An toàn cảm xúc và lòng tin giúp gương mặt thư thái ngay tức khắc.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Trang Chu, Tạp Thiên · zh.wikisource.org, revid=11117712)",
+        "authors_vi": "Trang Tử · Từ Vô Quỷ (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Tinh thần tự nhiên ưa hòa dịu và ghét sự xáo trộn; nuôi sự chân thành trong lòng để ứng xử thuận hòa; bớt đi những yếu tố gây hại thay vì chồng thêm ép buộc; tin cậy thật tạo nên nét mặt bình tĩnh không hoảng loạn; tránh để sự kiêu ngạo làm cứng ánh nhìn; nhớ rằng tiếng nói chân thành luôn quý giá.",
+        "polemical_target_vi": "Gồng ép bề ngoài ngược tự nhiên, tính toán vụ lợi làm mòn tinh thần, khoe khoang kiêu ngạo trên nét mặt và đánh giá hời hợt thiếu chân thành."
+      }
+    },
+    {
+      "slug": "xwg-06-tieng-noi-chan-thanh-luon-dang-quy",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Lâu lắm rồi mới lại có người cất tiếng chân thành ngay bên cạnh để cùng chia sẻ và lắng nghe thật lòng",
+      "title_zh": "徐無鬼 · 久矣夫，莫以眞人之言謦欬吾君之側乎",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/徐無鬼&oldid=11117712",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "久矣夫，莫以眞人之言謦欬吾君之側乎",
+      "summary_vi": "Khép trọn đại cột mốc cặp #90 (180/180 ấn phẩm · 90Đ · 90T · 1.133 chương · 239 PDF!) cùng John Morley (1901) (#180): một lời nói giản dị, chân thật mà đầy trân trọng luôn có sức sưởi ấm lòng người hơn trăm lời tâng bốc sáo rỗng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Từ Vô Quỷ, zh.wikisource.org). Chỉ dùng để tự quán sát tinh thần ưa hòa dịu, nuôi lòng chân thành từ bên trong, bỏ bớt điều gây xáo động, giữ gương mặt bình tĩnh khi tin tưởng nhau, tránh kiêu ngạo lộ trên nét mặt và không mang định kiến đóng khung — không thay thế chẩn đoán y khoa hay đoán mệnh. Tư liệu triết học cổ để tự phản tư; không thay thế y khoa hay đoán mệnh.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Trang Chu, Tạp Thiên · zh.wikisource.org, revid=11117712)",
+        "authors_vi": "Trang Tử · Từ Vô Quỷ (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Tinh thần tự nhiên ưa hòa dịu và ghét sự xáo trộn; nuôi sự chân thành trong lòng để ứng xử thuận hòa; bớt đi những yếu tố gây hại thay vì chồng thêm ép buộc; tin cậy thật tạo nên nét mặt bình tĩnh không hoảng loạn; tránh để sự kiêu ngạo làm cứng ánh nhìn; nhớ rằng tiếng nói chân thành luôn quý giá.",
+        "polemical_target_vi": "Gồng ép bề ngoài ngược tự nhiên, tính toán vụ lợi làm mòn tinh thần, khoe khoang kiêu ngạo trên nét mặt và đánh giá hời hợt thiếu chân thành."
+      }
+    }
+  ]
+}
