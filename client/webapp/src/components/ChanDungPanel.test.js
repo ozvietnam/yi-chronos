@@ -106,4 +106,27 @@ describe("ChanDungPanel — dọn history, kiểm ok !== true, HTTP 200 non-JSON
     await flush();
     expect(host.textContent).toContain("Lỗi 502");
   });
+
+  it("bỏ qua phần tử null trong castings mà vẫn hiện mục lịch sử hợp lệ (Đợt 308)", async () => {
+    vi.stubGlobal("fetch", vi.fn(async (url) => {
+      const u = String(url);
+      if (u.includes("/api/chan-dung")) {
+        return new Response(JSON.stringify(cdPayload("Nhật chủ A")), { status: 200 });
+      }
+      if (u.includes("/api/auth/my/castings")) {
+        return new Response(JSON.stringify({
+          castings: [
+            null,
+            { id: 10, method: "tu_vi", subject_person_key: "cd-a", question: "LICH_SU_HOP_LE", created_at: "2027-01-01T00:00:00Z" },
+          ],
+        }), { status: 200 });
+      }
+      return new Response(JSON.stringify({}), { status: 200 });
+    }));
+
+    app = createApp({ render: () => h(ChanDungPanel) });
+    app.mount(host);
+    await flush();
+    expect(host.textContent).toContain("LICH_SU_HOP_LE");
+  });
 });

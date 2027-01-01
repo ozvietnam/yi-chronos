@@ -112,7 +112,8 @@ async function ensureLoaded() {
       fetch("/oracle-cards/tu-vi/cards.json"),
     ]);
     if (!profileResp.ok) throw new Error(`HTTP ${profileResp.status}`);
-    const d = await profileResp.json();
+    const d = await profileResp.json().catch(() => null);
+    if (!d || typeof d !== "object" || Array.isArray(d)) throw new Error("Dữ liệu hồ sơ sao không hợp lệ.");
     if (d.status !== "ok") throw new Error("API trả " + d.status);
     nenTang.value = d.nen_tang;
     profiles.value = d.profiles || [];
