@@ -14,7 +14,6 @@ tại, Thái Dương/Thái Âm miếu hãm" bằng panel RENDER THỰC với dat
 Source: Trung Châu Tử Vi Đẩu Số 2 (Vương Đình Chi) §5.3 + Quyển 4 phụ lục
 """
 from __future__ import annotations
-from datetime import date
 from typing import Any
 
 from .._gender import norm_gender
@@ -99,12 +98,20 @@ def _td_ta_paradigm(level: str, star: str, role: str) -> str:
 
 
 def _compute_current_age(la_so: dict, birth_year: int | None = None) -> int | None:
-    """Tính tuổi hiện tại (tuổi mụ) từ year sinh."""
+    """Tính tuổi hiện tại (tuổi mụ) theo năm âm lịch hiện tại tại Việt Nam."""
     try:
-        if not birth_year:
-            birth_year = la_so.get("birth", {}).get("year") or la_so.get("birth_year")
-        if birth_year:
-            return date.today().year - int(birth_year) + 1
+        if isinstance(birth_year, bool):
+            return None
+        if birth_year is None or birth_year == 0:
+            raw_birth = la_so.get("birth")
+            birth_year = (raw_birth.get("year") if isinstance(raw_birth, dict) else None) or la_so.get("birth_year")
+        if birth_year is None or isinstance(birth_year, bool):
+            return None
+        y = int(birth_year)
+        if y <= 0:
+            return None
+        from ..from_birth import nam_am_lich_hien_tai
+        return nam_am_lich_hien_tai() - y + 1
     except Exception:
         pass
     return None
@@ -264,7 +271,7 @@ def build_cross_reference(
             ),
         }
     except Exception as e:
-        out["dai_van_hien_tai"] = {"_error": str(e)}
+        out["dai_van_hien_tai"] = {"_error": type(e).__name__}
 
     # ─── 4. Thái Dương / Thái Âm miếu hãm ────────────────────
     ct = la_so.get("chinh_tinh", {}) or {}
