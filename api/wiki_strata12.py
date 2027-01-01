@@ -202,7 +202,7 @@ _SKIP_CLEAN_KEYS = {
     "citation_id", "claim_id", "edge_id", "from_claim_id", "to_claim_id",
     "source_urn", "node_type", "claim_type", "relation", "kind",
     "card_id", "pack_id", "monograph_slug", "root_relation", "root_principle_id",
-    "topic_id", "school_id", "layer_id", "work_package_id", "source_quote_zh", "unless_reversal_ast",
+    "topic_id", "school_id", "layer_id", "work_package_id", "source_quote_zh", "unless_reversal_ast", "when_ast",
 }
 _DROP_PUBLIC_KEYS = {"replaces_legacy_atom_ids"}
 _SVG_SCHEMA_LABELS_VI = {
@@ -703,13 +703,20 @@ def clean_public_source_origin(origin: str) -> str:
     return _ORIGIN_SLUG_LABELS_VI.get(cleaned, cleaned)
 
 
+_INTERNAL_SOURCE_URN_EXT_RE = re.compile(r"\.(?:md|py|jsonl?)\b", re.I)
+
+
+def is_internal_source_urn(value: Any) -> bool:
+    """Trả True nếu sourceUrn/source_urn là mã nội bộ (doc_gg, repo, hoặc tệp .md/.py/.json/.jsonl)."""
+    if not isinstance(value, str):
+        return False
+    su = value.strip().lower()
+    return su.startswith(("urn:yi:doc_gg:", "urn:yi:repo:")) or bool(_INTERNAL_SOURCE_URN_EXT_RE.search(su))
+
+
 def _clean_public_lexicon_item(item: dict[str, Any]) -> dict[str, Any]:
     out = {k: v for k, v in item.items() if k != "waves"}
-    su = out.get("source_urn")
-    if isinstance(su, str) and (
-        su.startswith(("urn:yi:doc_gg:", "urn:yi:repo:"))
-        or re.search(r"\.(?:md|py|jsonl?)\b", su, re.I)
-    ):
+    if is_internal_source_urn(out.get("source_urn")):
         out.pop("source_urn", None)
     origin = out.get("source_origin")
     if isinstance(origin, str) and origin:
