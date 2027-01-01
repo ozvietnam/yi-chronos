@@ -153,7 +153,7 @@ def classify_van_tue(van_stem: str, van_branch: str, tue_stem: str, tue_branch: 
         })
 
     # 4. TỐT/TƯƠNG ĐỒNG — cùng can hoặc chi cùng hành
-    if van_stem == tue_stem:
+    if van_stem and van_stem == tue_stem:
         relations.append({
             "type": "tot_can_trung",
             "label": f"Vận-Tuế can trùng ({van_stem})",
@@ -162,7 +162,7 @@ def classify_van_tue(van_stem: str, van_branch: str, tue_stem: str, tue_branch: 
                 "Cần thông căn vận vượng để cát."
             ),
         })
-    if van_branch == tue_branch:
+    if van_branch and van_branch == tue_branch:
         relations.append({
             "type": "tot_chi_trung",
             "label": f"Vận-Tuế chi trùng ({van_branch})",
@@ -191,7 +191,13 @@ def classify_van_tue(van_stem: str, van_branch: str, tue_stem: str, tue_branch: 
             "label": "Vận-Tuế bình thường",
             "narrative": "Đại Vận và Lưu Niên không có quan hệ Chiến/Xung/Hòa/Tốt rõ rệt. Xét theo Dụng Thần riêng.",
         }
-        return {"primary": primary, "all_relations": [], "source": "Trích Thiên Tủy Ch.28"}
+        return {
+            "primary": primary,
+            "all_relations": [],
+            "plain_dual": None,
+            "tinh_lam_plain": None,
+            "source": "Trích Thiên Tủy Ch.28",
+        }
 
     # Priority: chien > xung > hoa > tot
     priority_order = ["chien_van_khac_tue", "chien_tue_khac_van", "xung", "hoa", "tot_can_trung", "tot_chi_trung", "tot_hanh_dong"]
