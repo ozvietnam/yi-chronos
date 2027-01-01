@@ -209,7 +209,7 @@ def test_w165_domain_accuracy_and_scholarly_notes() -> None:
         "4.780",
         "3.945",
         "Vạn Lịch thứ 27",
-        "Tân Bặc",
+        "Thái Bộc",
         "Nhập Các",
         "Minh Đường",
         "Đông Chí",

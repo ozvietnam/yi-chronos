@@ -122,7 +122,7 @@ Khép lại tác phẩm là **Chung Chế đệ nhị thập** — bản di chú
 - **Bảng Đối Chiếu Cấu Trúc Trọn Bộ 7 Quyển · 20 Thiên (Bản Công Sản Khảo Chính)**:
 
 | Quyển | Các Thiên Thuộc Quyển | Dung Lượng (Ký Tự / Dòng / Chữ Hán) | Mạch Chữ & Giá Trị Học Thuật Trọng Tâm |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | **Quyển 1** | **Tự Trí 1, Giáo Tử 2, Huynh Đệ 3, Hậu Thú 4, Trị Gia 5** | 4.638 ký tự · 77 dòng · 3.735 chữ Hán (4 mở rộng A) | Tuổi thơ ly tán, thai giáo từ ẵm bồng, kỵ tình thiên vị, tránh bi kịch mẹ kế, tự cấp tự túc và bảo quản cổ thư |
 | **Quyển 2** | **Phong Thao 6, Mộ Hiền 7** | 6.025 ký tự · 98 dòng · 4.881 chữ Hán | Chuẩn kỵ húy, lễ xưng hô Nam – Bắc, tục Thí Nhi đầy năm, giữ tiết tang gia, trọng hiền và chống trộm công |
 | **Quyển 3** | **Miễn Học 8** | 6.421 ký tự · 61 dòng · 5.193 chữ Hán (4 mở rộng A) | Phê quý tộc nhà Lương vô học, đọc sách lấy làm người, điều tiết Âm Dương, gương khổ học và vạch lỗi Nhĩ Học |
