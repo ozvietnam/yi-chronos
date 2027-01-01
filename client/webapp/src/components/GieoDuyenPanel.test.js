@@ -1,10 +1,13 @@
+import fs from "node:fs";
+import path from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { createApp } from "vue";
+import { createApp, nextTick } from "vue";
 
 afterEach(() => {
   vi.unstubAllGlobals();
   vi.resetModules();
   document.body.innerHTML = "";
+  window.history.replaceState({}, "", "/");
 });
 
 describe("GieoDuyenPanel — ghi chú tỷ lệ nền thực chứng & liên kết PDF (Đợt 229)", () => {
@@ -153,6 +156,151 @@ describe("GieoDuyenPanel — ghi chú tỷ lệ nền thực chứng & liên k�
         const errText = host.querySelector(".gd-err")?.textContent || "";
         expect(errText).toContain("Máy chủ đang bận");
       });
+    } finally {
+      vi.doUnmock("../stores/userDataStore.js");
+      app.unmount();
+      host.remove();
+    }
+  });
+});
+
+describe("GieoDuyenPanel — Ca 381: responsive .gd-other-row & tiêu đề Tình duyên theo giới tính", () => {
+  it("gắn class riêng cho input tên/select giới tính trong .gd-other-row và override width: 100% ở desktop + grid ở <=640px", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => ({
+      ok: true,
+      status: 200,
+      json: async () => ({ status: "guest" }),
+    })));
+    const { default: GieoDuyenPanel } = await import("./GieoDuyenPanel.vue");
+    const host = document.createElement("div");
+    document.body.appendChild(host);
+    const app = createApp(GieoDuyenPanel);
+    app.mount(host);
+    try {
+      const modeBtns = [...host.querySelectorAll(".gd-mode button")];
+      modeBtns.find((b) => b.textContent.includes("So nhiều người")).click();
+      await nextTick();
+
+      const rows = host.querySelectorAll(".gd-other-row");
+      expect(rows.length).toBeGreaterThanOrEqual(2);
+      for (const row of rows) {
+        const nameInput = row.querySelector("input.gd-other-name");
+        const genderSelect = row.querySelector("select.gd-other-gender");
+        const pickerSel = row.querySelector(".pp .pp-sel");
+        expect(nameInput).not.toBeNull();
+        expect(nameInput.getAttribute("style") || "").not.toContain("flex:1");
+        expect(genderSelect).not.toBeNull();
+        expect(pickerSel).not.toBeNull();
+      }
+
+      const src = fs.readFileSync(path.resolve(process.cwd(), "src/components/GieoDuyenPanel.vue"), "utf8");
+      const styleBlock = src.slice(src.indexOf("<style scoped>"));
+      expect(styleBlock).toMatch(/\.gd-other-row\s*\{[^}]*flex-wrap:\s*wrap/);
+      expect(styleBlock).toMatch(/\.gd-other-row\s+\.gd-other-name\s*\{[^}]*width:\s*auto/);
+      expect(styleBlock).toMatch(/\.gd-other-row\s+\.gd-other-name\s*\{[^}]*min-width:\s*120px/);
+      expect(styleBlock).toMatch(/\.gd-other-row\s+\.gd-other-gender\s*\{[^}]*width:\s*auto/);
+      expect(styleBlock).toMatch(/\.gd-other-row\s+:deep\(\.pp-sel\)\s*\{[^}]*width:\s*auto/);
+      expect(styleBlock).toMatch(/\.gd-other-row\s+:deep\(\.pp-sel\)\s*\{[^}]*min-width:\s*0/);
+      expect(styleBlock).toMatch(/@media\s*\(max-width:\s*640px\)\s*\{[\s\S]*?\.gd-other-row\s*\{[^}]*display:\s*grid/);
+      expect(styleBlock).toMatch(/\.gd-other-gender:last-child\s*\{[^}]*grid-column:\s*1\s*\/\s*-1/);
+    } finally {
+      app.unmount();
+      host.remove();
+    }
+  });
+
+  it("hiển thị tiêu đề tab Tình duyên đúng theo giới tính từ URL, props và hồ sơ (không mặc định Nữ mệnh)", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => ({
+      ok: true,
+      status: 200,
+      json: async () => ({ status: "guest" }),
+    })));
+    const { ref } = await import("vue");
+
+    // 1. Không xác định giới tính -> "💍 Tình duyên"
+    vi.doMock("../stores/userDataStore.js", async (importOriginal) => {
+      const actual = await importOriginal();
+      return { ...actual, activePerson: ref(null), activeBirthDatetime: ref("") };
+    });
+    const { default: PanelUnknown } = await import("./GieoDuyenPanel.vue");
+    let host = document.createElement("div");
+    document.body.appendChild(host);
+    let app = createApp(PanelUnknown);
+    app.mount(host);
+    try {
+      [...host.querySelectorAll(".gd-mode button")].find((b) => b.textContent.includes("Tình duyên")).click();
+      await nextTick();
+      expect(host.querySelector("section.gd-tool h3")?.textContent?.trim()).toBe("💍 Tình duyên");
+    } finally {
+      app.unmount();
+      host.remove();
+    }
+
+    // 2. URL mang ?gender=nam -> "💍 Nam mệnh — Tình duyên"
+    window.history.replaceState({}, "", "/?birth=1990-05-15T10:30&gender=nam");
+    host = document.createElement("div");
+    document.body.appendChild(host);
+    app = createApp(PanelUnknown);
+    app.mount(host);
+    try {
+      [...host.querySelectorAll(".gd-mode button")].find((b) => b.textContent.includes("Tình duyên")).click();
+      await nextTick();
+      expect(host.querySelector("section.gd-tool h3")?.textContent?.trim()).toBe("💍 Nam mệnh — Tình duyên");
+    } finally {
+      app.unmount();
+      host.remove();
+    }
+
+    // 3. URL slug kabala mang -nu -> "💍 Nữ mệnh — Tình duyên"
+    window.history.replaceState({}, "", "/?birth=1992-03-14-08-nu");
+    host = document.createElement("div");
+    document.body.appendChild(host);
+    app = createApp(PanelUnknown);
+    app.mount(host);
+    try {
+      [...host.querySelectorAll(".gd-mode button")].find((b) => b.textContent.includes("Tình duyên")).click();
+      await nextTick();
+      expect(host.querySelector("section.gd-tool h3")?.textContent?.trim()).toBe("💍 Nữ mệnh — Tình duyên");
+    } finally {
+      app.unmount();
+      host.remove();
+    }
+
+    // 4. Props gender="nam" thắng khi hồ sơ trống hoặc khác
+    window.history.replaceState({}, "", "/");
+    host = document.createElement("div");
+    document.body.appendChild(host);
+    app = createApp(PanelUnknown, { gender: "nam" });
+    app.mount(host);
+    try {
+      [...host.querySelectorAll(".gd-mode button")].find((b) => b.textContent.includes("Tình duyên")).click();
+      await nextTick();
+      expect(host.querySelector("section.gd-tool h3")?.textContent?.trim()).toBe("💍 Nam mệnh — Tình duyên");
+    } finally {
+      app.unmount();
+      host.remove();
+    }
+
+    // 5. Hồ sơ activePerson mang gender="nữ" -> "💍 Nữ mệnh — Tình duyên"
+    vi.doUnmock("../stores/userDataStore.js");
+    vi.resetModules();
+    vi.doMock("../stores/userDataStore.js", async (importOriginal) => {
+      const actual = await importOriginal();
+      return {
+        ...actual,
+        activePerson: ref({ name: "Lan", gender: "nữ", birth_datetime_local: "1994-08-20T09:00" }),
+        activeBirthDatetime: ref("1994-08-20T09:00"),
+      };
+    });
+    const { default: PanelFemale } = await import("./GieoDuyenPanel.vue");
+    host = document.createElement("div");
+    document.body.appendChild(host);
+    app = createApp(PanelFemale);
+    app.mount(host);
+    try {
+      [...host.querySelectorAll(".gd-mode button")].find((b) => b.textContent.includes("Tình duyên")).click();
+      await nextTick();
+      expect(host.querySelector("section.gd-tool h3")?.textContent?.trim()).toBe("💍 Nữ mệnh — Tình duyên");
     } finally {
       vi.doUnmock("../stores/userDataStore.js");
       app.unmount();
