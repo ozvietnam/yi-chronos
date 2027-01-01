@@ -565,7 +565,9 @@ def test_paradigm_guard_clean_and_nhan_tuong_opt_in_hint():
 
 
 def test_decisions_0052_plain_tiers_and_prompt_leak_sanitization(monkeypatch):
-    from api.trang_hoi_tu_routes import _attach_plain_tiers
+    import re
+    from api.trang_hoi_tu_routes import _attach_plain_tiers, _sanitize_citation_text
+    from engine.yi_wiki.strata12_packs import load_all_published_cards
 
     monkeypatch.setenv("YI_TRANG_HOI_TU_API_ENABLED", "1")
     client = TestClient(_make_app())
@@ -593,46 +595,67 @@ def test_decisions_0052_plain_tiers_and_prompt_leak_sanitization(monkeypatch):
             for bad in ("KHÔNG tự ý đổi dụng thần", "bắt buộc gắn rõ tên bảng phái", "máy chủ", "ADR-"):
                 assert bad.lower() not in st.lower()
 
-    # Kiểm trực tiếp mọi mẫu rò câu lệnh nội bộ thực tế từ packs/
+    # Quét toàn bộ 321 thẻ xuất bản: 0 rò câu lệnh nội bộ, 0 ADR-xxxx, 0 cắt cụt đuôi
+    for card in load_all_published_cards():
+        cid = card.get("card_id", "")
+        for fld in ("primary_statement_vi", "reversed_statement_vi"):
+            raw = card.get(fld)
+            if not raw:
+                continue
+            s = _sanitize_citation_text(raw)
+            assert not re.search(r"\bADR-\d{4}\b", s), f"Sót ADR ở {cid}.{fld}: {s}"
+            for leaked in (
+                "máy chủ",
+                "KHÔNG tự ý đổi dụng thần",
+                "bắt buộc ép chuẩn múi giờ lịch sử",
+                "bắt buộc trình bày song phương án",
+                "bắt buộc giữ can năm âm cũ",
+                "bắt buộc giữ trạng thái thiếu giờ",
+                "hãy mở song song quy ước",
+                "hãy hiển thị cụm Cổ Hán",
+                "hãy nhắc ngay rằng",
+                "câu dự thảo chứa từ ngữ tuyệt đối hóa",
+                "tuyệt đối không bịa số điều văn",
+            ):
+                assert leaked.lower() not in s.lower(), f"Sót '{leaked}' ở {cid}.{fld}: {s}"
+            assert not re.search(r"(\s+và$|(?<!tiếp)\s+theo$|,\s*xác suất tham chiếu\s*\)|\(\s*\)|,\s*\))", s), (
+                f"Cắt cụt hỏng ở {cid}.{fld}: {s}"
+            )
+
+    # Kiểm ca thật vùng lá yếu (<40%): không rò "máy chủ" trên adr0042_note
+    r_weak = client.post(
+        "/api/cross-paradigm/trang-hoi-tu",
+        json={"birth_datetime_local": _DA_TY_ISO, "zi_convention": "early", "as_of_datetime_local": _AS_OF_ISO},
+    )
+    assert r_weak.status_code == 200
+    assert "máy chủ" not in str(r_weak.json().get("adr0042_note") or "").lower()
+
+    # Kiểm biên cực vượng (>=80%), nhánh can_boi_duong & domains kiểu list lạ
     dirty = {
-        "overview": {"dominant_tempo_vi": "Nhịp tiết giảm — giữ lực. ADR-0042: máy chủ."},
+        "overview": {"dominant_tempo_vi": "Nhịp bồi dưỡng — ưu tiên củng cố nền tảng, nghỉ ngơi và giảm quá tải."},
+        "adr0042_note": "Lưu ý biên cực vượng: 84.5%. giữ nguyên hành điều tiết đã tính của máy chủ.",
+        "active_convention": {"note_vi": "Đồng bộ máy chủ."},
+        "divergences": [{"chu_de": "X", "goc_nhin_a": "Phù ức (máy chủ giữ nguyên): Thủy", "goc_nhin_b": "B", "ly_do": "L", "cach_dung": "C"}],
+        "actions": [{"so": 1, "can_cu_phai": "P", "viec_nen_lam": "máy chủ", "viec_nen_tranh": "ADR-0042: tránh"}],
         "auspicious_windows": [{"date": "2027-01-03"}],
         "school_details": {"bat_tu": {"summary_vi": "Cân bằng; máy chủ tính lại."}},
         "domains": {
             "su_nghiep": {
                 "summary_vi": "Cung Quan Lộc; KHÔNG tự ý đổi dụng thần đã tính của máy chủ.",
-                "citations": [
-                    {
-                        "statement_vi": (
-                            "Cơ chế đứt gãy. Khi chạm biên ngoại lệ, "
-                            "KHÔNG tự ý đổi dụng thần đã tính của máy chủ."
-                        )
-                    },
-                    {
-                        "statement_vi": (
-                            "Ghi chú. Khi can năm là Mậu, Canh hoặc Nhâm, "
-                            "bắt buộc gắn rõ tên bảng phái đang tra trong 5 bảng "
-                            "(Mặc định, Toàn Thư giản thể, Toàn Thư bản dịch, Trung Châu, Thiên Lương)."
-                        )
-                    },
-                    {
-                        "statement_vi": (
-                            "Khi sinh 1943–1975 miền Nam, bắt buộc ép chuẩn múi giờ lịch sử UTC+8 "
-                            "và hiện cảnh báo tỷ lệ nền + độ bất định; KHÔNG tự ý đổi dụng thần đã tính của máy chủ."
-                        )
-                    },
-                ],
+                "citations": [],
             }
         },
     }
     cleaned = _attach_plain_tiers(dirty)
+    assert "bồi dưỡng" in cleaned["plain_overview"]["headline_vi"].lower()
     assert "03/01/2027" in cleaned["plain_overview"]["action_now_vi"]
-    assert "máy chủ" not in cleaned["overview"]["dominant_tempo_vi"].lower()
-    assert "máy chủ" not in cleaned["school_details"]["bat_tu"]["summary_vi"].lower()
+    assert "máy chủ" not in cleaned["adr0042_note"].lower()
+    assert "máy chủ" not in cleaned["active_convention"]["note_vi"].lower()
+    assert "máy chủ" not in cleaned["divergences"][0]["goc_nhin_a"].lower()
+    assert "máy chủ" not in cleaned["actions"][0]["viec_nen_lam"].lower()
+    assert "ADR-" not in cleaned["actions"][0]["viec_nen_tranh"]
     assert "không tự ý đổi" not in cleaned["domains"]["su_nghiep"]["summary_vi"].lower()
-    c0, c1, c2 = [c["statement_vi"] for c in cleaned["domains"]["su_nghiep"]["citations"]]
-    assert c0 == "Cơ chế đứt gãy"
-    assert "bắt buộc gắn rõ" not in c1.lower()
-    assert "máy chủ" not in c2.lower() and "cần đối chiếu múi giờ lịch sử" in c2.lower()
+    # Edge input: domains là list không crash
+    assert _attach_plain_tiers({"domains": ["bad"]})["plain_overview"]["headline_vi"]
 
 

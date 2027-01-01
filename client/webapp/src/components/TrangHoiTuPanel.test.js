@@ -372,4 +372,18 @@ it("decisions/0052: Tầng 1 mở sẵn đời thường (0 Hán Việt nghề/0
   expect(citeText).not.toContain("KHÔNG tự ý đổi dụng thần");
   expect(citeText).not.toContain("máy chủ");
   expect(citeText).not.toContain("ổn định;");
+  app.unmount();
+  host.remove();
+
+  // Kiểm nhánh fallback can_boi_duong & lọc plain_overview cũ
+  vi.stubGlobal("fetch", vi.fn(() => tra({
+    ...MOCK_REPORT,
+    overview: {
+      ...MOCK_REPORT.overview,
+      dominant_tempo_vi: "Nhịp bồi dưỡng — ưu tiên củng cố nền tảng, nghỉ ngơi và giảm quá tải.",
+    },
+  })));
+  await mountPanel();
+  const bdText = host.querySelector(".ht-tier1-hero").textContent;
+  expect(bdText).toContain("bồi dưỡng nền tảng và giảm tải");
 });

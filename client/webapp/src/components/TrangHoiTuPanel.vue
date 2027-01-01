@@ -8,7 +8,7 @@
  *   - Chống tràn mobile 360–390px, focus-visible rõ ràng, @media print 1 trang A4 sạch
  *   - Đồng bộ đồng hồ nơi sinh 1943–1975 qua lib/dongHo.js (ADR-0040)
  */
-import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import {
   BookOpen,
   CalendarCheck,
@@ -108,6 +108,7 @@ const PLAIN_DOMAIN_FALLBACK = {
 const openCitations = ref({});
 const tier2Open = ref(false);
 const printForceOpen = ref(false);
+let isUnmounted = false;
 const feedbackMap = ref({});
 const feedbackStatus = ref({});
 const feedbackSaving = ref({});
@@ -137,21 +138,40 @@ const cleanNote = (txt) => String(txt || "")
   .replace(/早\s*\/\s*晚子/g, "Tý sớm / Tý muộn")
   .replace(/早子/g, "Tý sớm")
   .replace(/晚子/g, "Tý muộn")
+  .replace(/,\s*xác suất tham chiếu\s+ADR-\d{4}\b/gi, "")
+  .replace(/\s*—\s*đa thanh theo\s+ADR-\d{4}\.?/gi, " (đa góc nhìn tham chiếu).")
+  .replace(/\s*\(\s*ADR-\d{4}\s*\)/gi, "")
+  .replace(/Khi chạm biên cực vượng\s*\([^)]*\),\s*nêu song song hai nhà và\s*KHÔNG tự ý đổi dụng thần[^.;]*[.;]?\s*/gi, "Khi chạm biên cực vượng, nên đọc song song hai góc nhìn tham chiếu.")
+  .replace(/;\s*giữ nguyên hành điều tiết(?: đã tính)? của máy chủ[^.;]*[.;]?\s*/gi, "; giữ nguyên cách tính nền và đối chiếu thêm.")
+  .replace(/Giữ nguyên hành điều tiết(?: đã tính)? của máy chủ và đọc song song/gi, "Giữ nguyên cách tính nền và đọc song song")
+  .replace(/\(\s*máy chủ giữ nguyên\s*\)/gi, "(giữ theo cách tính nền)")
   .replace(/Khi chạm biên ngoại lệ,\s*KHÔNG tự ý đổi dụng thần[^.;]*[.;]?\s*/gi, "")
   .replace(/(?:trong mọi trường hợp\s*)?KHÔNG tự ý đổi dụng thần[^.;]*[.;]?\s*/gi, "")
+  .replace(/bắt buộc ép chuẩn múi giờ lịch sử(?:\s*UTC\+8)?\s*và\s*(?:hiện cảnh báo|gắn nhãn)[^.;]*/gi, "cần đối chiếu múi giờ lịch sử (UTC+8 trước 1975 tại miền Nam) và thận trọng trước sai số giờ sinh")
+  .replace(/Khi can năm là Mậu, Canh hoặc Nhâm,\s*bắt buộc gắn rõ tên bảng phái đang tra trong 5 bảng[^.;]*[.;]?\s*/gi, "")
   .replace(/bắt buộc gắn rõ tên bảng phái đang tra trong 5 bảng[^.;]*[.;]?\s*/gi, "")
+  .replace(/tuyệt đối KHÔNG bịa số điều văn[^.;]*[.;]?\s*/gi, "")
+  .replace(/hãy xác định cung Lưu Niên theo đúng địa chi năm mới và\s*/gi, "với mỗi năm âm lịch, ")
   .replace(/\bmáy chủ\b/gi, "hệ thống")
   .replace(/\bADR-0042\s*:\s*/gi, "Lưu ý đối chiếu: ")
   .replace(/\bADR-\d{4}\s*:?\s*/gi, "")
   .replace(/\bTRỤC\s+T_Q\b/gi, (m) => (m === m.toUpperCase() ? "TRỤC CÂU HỎI" : "trục câu hỏi"))
+  .replace(/\(\s*\)/g, "")
+  .replace(/,[ \t]*\)/g, ")")
   .replace(/[ \t]+([.,;:])/g, "$1")
+  .replace(/[ \t]{2,}/g, " ")
   .replace(/[\s;,—-]+$/g, "")
   .trim();
 
 const plainOverview = computed(() => {
   const po = report.value?.plain_overview;
   if (po && po.headline_vi && po.tempo_vi && po.tension_vi && po.action_now_vi) {
-    return po;
+    return {
+      headline_vi: cleanNote(po.headline_vi),
+      tempo_vi: cleanNote(po.tempo_vi),
+      tension_vi: cleanNote(po.tension_vi),
+      action_now_vi: cleanNote(po.action_now_vi),
+    };
   }
   const tempoRaw = String(report.value?.overview?.dominant_tempo_vi || "").toLowerCase();
   const topDay = report.value?.auspicious_windows?.[0]?.date
@@ -166,12 +186,12 @@ const plainOverview = computed(() => {
       action_now_vi: `Chọn đúng một việc ưu tiên trong tuần, cắt bớt hai đầu việc chưa cấp thiết và giữ giờ nghỉ đều.${dayClause}`,
     };
   }
-  if (tempoRaw.includes("mở rộng") || tempoRaw.includes("tăng tốc")) {
+  if (tempoRaw.includes("bồi dưỡng")) {
     return {
-      headline_vi: "Thời điểm này thuận để tiến từng bước chắc chắn.",
-      tempo_vi: "Bạn có đà tốt để thử nghiệm hoặc mở rộng kế hoạch, miễn là chia nhỏ chặng và kiểm tra kết quả.",
-      tension_vi: "Dễ hứng khởi đi nhanh quá đà mà quên đặt giới hạn chi phí hoặc thời gian dự phòng.",
-      action_now_vi: `Bắt đầu một bước thử nhỏ trong 7 ngày, đo phản hồi thực tế rồi mới mở rộng.${dayClause}`,
+      headline_vi: "Thời điểm này hợp bồi dưỡng nền tảng và giảm tải.",
+      tempo_vi: "Ưu tiên nghỉ ngơi đủ, củng cố sức khỏe và rèn lại các việc căn bản trước khi nhận thêm trách nhiệm mới.",
+      tension_vi: "Dễ mệt mỏi âm ỉ vì cố gánh thêm việc khi năng lượng dự trữ chưa kịp hồi phục.",
+      action_now_vi: `Sắp xếp lại lịch ngủ nghỉ sớm hơn, tạm hoãn một việc chưa gấp và dành thời gian hồi sức thật sự.${dayClause}`,
     };
   }
   return {
@@ -331,8 +351,13 @@ function jumpToTab(tabId) {
 async function printOnePage() {
   if (typeof window !== "undefined" && typeof window.print === "function") {
     printForceOpen.value = true;
-    await new Promise((resolve) => setTimeout(resolve, 0));
-    window.print();
+    await nextTick();
+    if (isUnmounted) return;
+    try {
+      window.print();
+    } catch {
+      printForceOpen.value = false;
+    }
   }
 }
 
@@ -563,6 +588,7 @@ onMounted(() => {
 });
 
 onBeforeUnmount(() => {
+  isUnmounted = true;
   reqSeq += 1;
   feedbackEpoch += 1;
   feedbackRunSeq += 1;
