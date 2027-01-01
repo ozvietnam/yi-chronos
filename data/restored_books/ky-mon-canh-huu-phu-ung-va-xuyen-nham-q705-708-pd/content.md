@@ -3,14 +3,14 @@
 
 ## I. Tuyển Tập Kinh Điển Kỳ Môn Độn Giáp Đời Tống – Minh & Kiểm Toán 4 Quyển
 
-Nối tiếp sau bộ *Yên Ba Điếu Tẩu Ca Q.703–704* đã lưu kho, cụm **Quyển 705–708** trong *Bác Vật Vựng Biên · Nghệ Thuật Điển · Thuật Số Bộ Vựng Khảo 19–22* (**Cổ Kim Đồ Thư Tích Thành**) quy tụ bộ tứ kinh điển cốt lõi của **Kỳ Môn Độn Giáp**: *Cảnh Hựu Độn Giáp Phù Ứng Kinh Toản*, *Độn Giáp Xuyên Nhâm*, *Bát Môn Cửu Tinh Chiêm Nghiệm* cùng chuyên luận *Tân Chế Kỳ Tử & Nhuận Kỳ Siêu Thần Tiếp Khí Trực Chỉ*.
+Nối tiếp theo vị trí mục lục sau *Yên Ba Điếu Tẩu Ca* trong **Cổ Kim Đồ Thư Tích Thành**, cụm **Quyển 705–708** trong *Bác Vật Vựng Biên · Nghệ Thuật Điển · Thuật Số Bộ Vựng Khảo 19–22* quy tụ bộ tứ kinh điển cốt lõi của **Kỳ Môn Độn Giáp**: *Cảnh Hựu Độn Giáp Phù Ứng Kinh Toản*, *Độn Giáp Xuyên Nhâm*, *Bát Môn Cửu Tinh Chiêm Nghiệm* cùng chuyên luận *Tân Chế Kỳ Tử & Nhuận Kỳ Siêu Thần Tiếp Khí Trực Chỉ*.
 
 | Cụm Quyển Kỳ Môn Độn Giáp (Tích Thành Q.705–708 · 4 tệp) | Tệp | Dòng sạch | Thô / bỏ thẻ / không trắng | Chữ Hán gốc & Dấu vết bản khắc |
 | :--- | :---: | :---: | :--- | :--- |
-| **Quyển 705 · Cảnh Hựu Độn Giáp Phù Ứng Kinh Toản** | **1** | **516** | **11.818 / 11.818 / 11.119** | **8.958 Hán** (*8.958 thông dụng*) · **0 dấu vết phụ** · **0 ô vuông** |
-| **Quyển 706 · Độn Giáp Xuyên Nhâm Toàn Chương** | **1** | **517** | **13.552 / 13.529 / 12.949** | **10.145 Hán** (*10.129 thông dụng · 14 A · 2 B*) · **2 chữ cổ** (*2 mã*) · **1 khảo chứng** · **0 ô vuông** |
-| **Quyển 707–708 · Bát Môn Chiêm Nghiệm & Siêu Thần Tiếp Khí** | **2** | **1.214** | **27.072 / 27.016 / 25.321** | **20.601 Hán** (*20.600 thông dụng · 1 A*) · **4 đồ hình** · **3 khảo chứng** · **0 ô vuông** |
-| **Toàn khối trọn 4 Quyển (Q.705–708)** | **4** | **2.247** | **52.442 / 52.363 / 49.389** | **39.704 Hán** (*39.687 thông dụng · 15 A · 2 B*) · **2 chữ cổ** (*2 mã*) · **4 đồ hình** · **4 khảo chứng** · **0 ô vuông** |
+| **Quyển 705 · Cảnh Hựu Độn Giáp Phù Ứng Kinh Toản** | **1** | **516** | **11.818 / 11.818 / 11.119** | **8.958 Hán** (*8.958 thông dụng*) · **0 dấu vết phụ** · **0 ký tự vùng riêng** |
+| **Quyển 706 · Độn Giáp Xuyên Nhâm Toàn Chương** | **1** | **517** | **13.552 / 13.529 / 12.949** | **10.145 Hán** (*10.129 thông dụng · 14 A · 2 B*) · **2 chữ cổ** (*2 mã*) · **1 khảo chứng** · **0 ký tự vùng riêng** |
+| **Quyển 707–708 · Bát Môn Chiêm Nghiệm & Siêu Thần Tiếp Khí** | **2** | **1.214** | **27.072 / 27.016 / 25.321** | **20.601 Hán** (*20.600 thông dụng · 1 A*) · **4 đồ hình** · **3 khảo chứng** · **0 ký tự vùng riêng** |
+| **Toàn khối trọn 4 Quyển (Q.705–708)** | **4** | **2.247** | **52.442 / 52.363 / 49.389** | **39.704 Hán** (*39.687 thông dụng · 15 A · 2 B*) · **2 chữ cổ** (*2 mã*) · **4 đồ hình** · **4 khảo chứng** · **0 ký tự vùng riêng** |
 
 ---
 
@@ -85,7 +85,7 @@ Toàn khối **Quyển 705–708** đóng vai trò **bộ đặc tả thuật to
 
 Bộ **Quyển 705–708** khép kín dải kinh điển *Kỳ Môn Độn Giáp* trong *Cổ Kim Đồ Thư Tích Thành*:
 
-- **Nối liền khối Q.703–704 (Yên Ba Điếu Tẩu Ca) đã phát hành:** Tạo mạch liên hoàn từ Quyển 703 đến Quyển 708, đồng thời mở đường kiểm chứng sang *Hoàng Đế Thái Ất Thần Kinh* và *Thái Ất Nhân Đạo Mệnh Pháp Q.697–702* (*W208*) trên cùng kệ **Kỳ Môn & Độn Toán**.
+- **Đối chiếu trục Yên Ba Điếu Tẩu Ca & Độn Giáp Diễn Nghĩa đã phát hành:** Nối tiếp vị trí sau bài ca *Yên Ba Điếu Tẩu* trong Cổ Kim Đồ Thư Tích Thành (*đối chiếu trực tiếp với bộ Kỳ Môn Độn Giáp Thống Tông Yên Ba Điếu Tẩu Ca và Độn Giáp Diễn Nghĩa đang lưu kho*), đồng thời mở đường kiểm chứng sang *Thái Ất Nhân Đạo Mệnh Pháp Q.697–702* trên cùng kệ **Kỳ Môn & Độn Toán**.
 - **Kết nối cùng Đại Lục Nhâm:** Chương *Độn Giáp Xuyên Nhâm Q.706* trao đổi trực tiếp thuật ngữ *Nguyệt Tướng · Tứ Khóa · Tam Truyền* với các sách *Lục Nhâm* trên cùng kệ.
 - **Từ Khóa Bốn Cột:** **Cảnh Hựu Độn Giáp Phù Ứng Kinh**, **Vương Chương Chú Tam Nguyên Kinh**, **Độn Giáp Xuyên Nhâm Ngoại Tam Truyền**, **Bát Quái Tĩnh Động Chủ Chi Ứng**, **Bát Môn Cửu Tinh Khắc Ứng**, **Ngũ Bất Ngộ Thời Lục Bính Bột**, **Cô Hư Pháp Ngũ Đế Vượng Khí**, **Kỳ Môn Nguyên Lãm Thích Nghĩa**, **Tân Chế Kỳ Tử Bốn Đĩa Quay**, **Nhuận Kỳ Siêu Thần Tiếp Khí**, **Thiên Cầm Ký Khôn Nhị Cung**, và **Đình Đình Bạch Gian Chi Tam Tỵ Ngũ**.
 
@@ -98,16 +98,16 @@ Bảng thống kê từng quyển bảo đảm **khớp 100 phần trăm** tổn
 
 | Quyển · Phần | Thiên mục chính | Dòng | Chữ Hán & Dấu vết kiểm toán |
 | :--- | :--- | :---: | :--- |
-| **Quyển 705** | *Cảnh Hựu Độn Giáp Phù Ứng Kinh Toản (55 mục giải thích)* | **516** | **8.958 Hán** · **0 dấu vết phụ** · **0 ô vuông** · *Niên hiệu Cảnh Hựu 1034 · Vương Chương* |
-| **Quyển 706** | *Độn Giáp Xuyên Nhâm (4 chương Tĩnh Động Chủ Chi & 7 mục Ứng)* | **517** | **10.145 Hán** · **2 chữ cổ** (*2 mã*) · **1 khảo chứng** · **0 ô vuông** · *2 chữ cổ · 1 khảo chứng · 14 Mở rộng A · 2 B* |
-| **Quyển 707** | *Bát Môn Cửu Tinh · Tam Kỳ · Chiêm Bách Sự & Nguyên Lãm* | **972** | **15.813 Hán** · **3 khảo chứng** · **0 ô vuông** · *3 khảo chứng · 1 Mở rộng A* |
-| **Quyển 708** | *Phàm Lệ · Tân Chế Kỳ Tử 4 Lớp & Siêu Thần Tiếp Khí Trực Chỉ* | **242** | **4.788 Hán** · **4 đồ hình** · **0 ô vuông** · *4 đồ hình 2416–2419 · Vạn Lịch Kỷ Sửu 1589* |
+| **Quyển 705** | *Cảnh Hựu Độn Giáp Phù Ứng Kinh Toản (55 mục giải thích)* | **516** | **8.958 Hán** · **0 dấu vết phụ** · **0 ký tự vùng riêng** · *Niên hiệu Cảnh Hựu 1034 · Vương Chương* |
+| **Quyển 706** | *Độn Giáp Xuyên Nhâm (4 chương Tĩnh Động Chủ Chi & 7 mục Ứng)* | **517** | **10.145 Hán** · **2 chữ cổ** (*2 mã*) · **1 khảo chứng** · **0 ký tự vùng riêng** · *2 chữ cổ · 1 khảo chứng · 14 Mở rộng A · 2 B* |
+| **Quyển 707** | *Bát Môn Cửu Tinh · Tam Kỳ · Chiêm Bách Sự & Nguyên Lãm* | **972** | **15.813 Hán** · **3 khảo chứng** · **0 ký tự vùng riêng** · *3 khảo chứng · 1 Mở rộng A* |
+| **Quyển 708** | *Phàm Lệ · Tân Chế Kỳ Tử 4 Lớp & Siêu Thần Tiếp Khí Trực Chỉ* | **242** | **4.788 Hán** · **4 đồ hình** · **0 ký tự vùng riêng** · *4 đồ hình 2416–2419 · Vạn Lịch Kỷ Sửu 1589* |
 
 ---
 
 <!-- page 10 -->
 ## X. Tổng Kết Phục Dựng Cụm Kỳ Môn Độn Giáp Quyển 705–708 Trên KinhDich.Online
 
-Toàn bộ cụm kinh điển **Cảnh Hựu Độn Giáp Phù Ứng Kinh · Xuyên Nhâm & Bát Môn** (*Khâm Định Cổ Kim Đồ Thư Tích Thành · Bác Vật Vựng Biên · Nghệ Thuật Điển · Quyển 705–708*) đã được phục dựng trọn vẹn qua **4 tệp**, đạt **2.247 dòng văn bản**, **52.442 ký tự thô / 52.363 bỏ thẻ / 49.389 không khoảng trắng**, tổng cộng **39.704 chữ Hán** (*39.687 thông dụng* cùng 15 Mở rộng A, 2 Mở rộng B), giữ đủ **4 vị trí đồ hình**, **2 chữ cổ** (*2 mã*), **4 dấu Khảo Chứng** và **0 ô vuông**.
+Toàn bộ cụm kinh điển **Cảnh Hựu Độn Giáp Phù Ứng Kinh · Xuyên Nhâm & Bát Môn** (*Khâm Định Cổ Kim Đồ Thư Tích Thành · Bác Vật Vựng Biên · Nghệ Thuật Điển · Quyển 705–708*) đã được phục dựng trọn vẹn qua **4 tệp**, đạt **2.247 dòng văn bản**, **52.442 ký tự thô / 52.363 bỏ thẻ / 49.389 không khoảng trắng**, tổng cộng **39.704 chữ Hán** (*39.687 thông dụng* cùng 15 Mở rộng A, 2 Mở rộng B), giữ đủ **4 vị trí đồ hình**, **2 chữ cổ** (*2 mã*), **4 dấu Khảo Chứng** và **0 ký tự vùng riêng**.
 
 Phát hành vĩnh viễn tại **kinhdich.online** theo chuẩn **Phạm Vi Công Cộng (Mở Hoàn Toàn)**, bộ sách là trụ cột văn bản gốc cho **thuật toán lập cục Kỳ Môn · Xuyên Nhâm và luận đoán Bát Môn Cửu Tinh**.

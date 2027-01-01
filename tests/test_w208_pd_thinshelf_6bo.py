@@ -270,11 +270,18 @@ def test_w208_thinshelf_verified_domain_metrics() -> None:
         "Hàn Khang Bá",
         "19 năm 7 tháng nhuận",
         "Dương Thị Hà Nam",
+        "1.225",
+        "876",
+        "292",
+        "1 ô khuyết chữ",
+        "Thái Uyên",
         "72 Mở rộng A" if "72 Mở rộng A" in b1 else "72 A",
         "3256 Tiềm",
         "1 Mở rộng D",
     ):
         assert req in b1, req
+    for bad in ("0 ô vuông", "870", "tự thừa vẫn ra", "tự thừa chia 25 vẫn ra", "Sái Uyên", "W208"):
+        assert bad not in b1, bad
 
     # B2: Sử Ký Quy Sách & Bốc Phệ Bộ Tổng Luận (Q.542 & Q.558 · 2 tệp)
     b2 = _read_book("luc-hao-su-ky-quy-sach-va-co-luan-boc-phe-q542-558-pd")
@@ -290,6 +297,7 @@ def test_w208_thinshelf_verified_domain_metrics() -> None:
         "Bát Danh Quy",
         "Dự Thư",
         "Vệ Bình",
+        "Giả chi Ngọc Linh Phu Tử",
         "Linh Quy Bốc Chúc",
         "1991 Sách",
         "24 đầu sách",
@@ -300,9 +308,14 @@ def test_w208_thinshelf_verified_domain_metrics() -> None:
         "Chương Tuấn Khanh",
         "Lưu Tĩnh Tu",
         "Hùng Bằng Lai",
+        "0, 1, 3, 5, 6 hào biến",
+        "Thái Mặc",
+        "Sách Ẩn",
         "Chương Hoàng",
     ):
         assert req in b2, req
+    for bad in ("0 ô vuông", "2, 3, 4", "Tác Ẩn", "Sái Mặc", "Quyển 543–548", "Q.549–556", "W208"):
+        assert bad not in b2, bad
 
     # B3: Thái Ất Nhân Đạo Mệnh Pháp (Q.697–702 · 6 tệp)
     b3 = _read_book("ky-mon-thai-at-nhan-dao-menh-phap-q697-702-pd")
@@ -321,14 +334,23 @@ def test_w208_thinshelf_verified_domain_metrics() -> None:
         "Đỗ Tắc Trung Ngũ",
         "Đại Hạn",
         "Sửu 5 · Dậu 6",
+        "Yểm · Tù · Kích · Bức · Cách · Đối · Quan · Tứ Quách Cố · Tứ Quách Đỗ · Đề Hiệp",
         "Thuần Dương (3 · 9)",
         "7 tinh quân đứng đầu",
         "9 tinh quân còn lại",
         "Thuấn Vũ Nhất Đường",
-        "16 Thần lâm Nữ Mệnh",
+        "Tật Ách Cung (dòng 729)",
+        "Tướng Mạo Cung (dòng 778)",
+        "Phụ Mẫu Cung (dòng 802)",
+        "dòng 826",
+        "16 Thần Lâm Nữ Mệnh",
         "Lưu Niên Chư Phi Tinh",
+        "Thái Ất Bí Thư (Vương Tả)",
+        "Thái Ất Kim Kính Thức Kinh (Vương Hi Minh)",
     ):
         assert req in b3, req
+    for bad in ("0 ô vuông", "Ách · Phát", "Thái Ất Cẩm Nang", "Thái Ất Cục", "W208"):
+        assert bad not in b3, bad
 
     # B4: Cảnh Hựu Độn Giáp Phù Ứng Kinh · Xuyên Nhâm & Bát Môn (Q.705–708 · 4 tệp)
     b4 = _read_book("ky-mon-canh-huu-phu-ung-va-xuyen-nham-q705-708-pd")
@@ -352,8 +374,12 @@ def test_w208_thinshelf_verified_domain_metrics() -> None:
         "Tân Chế Kỳ Tử Thể Thức",
         "Vạn Lịch Kỷ Sửu (1589)",
         "Chính Thụ sang Siêu Thần, Nhuận Kỳ rồi Tiếp Khí",
+        "Kỳ Môn Độn Giáp Thống Tông Yên Ba Điếu Tẩu Ca",
+        "Độn Giáp Diễn Nghĩa",
     ):
         assert req in b4, req
+    for bad in ("0 ô vuông", "Q.703–704", "Hoàng Đế Thái Ất Thần Kinh", "W208"):
+        assert bad not in b4, bad
 
     # B5: Ngọc Chiếu Từ Tử Bình Chú & Tinh Mệnh Bộ Tổng Luận (Q.565, 629–630 · 3 tệp)
     b5 = _read_book("bat-tu-ngoc-chieu-tu-binh-va-tinh-menh-tong-luan-q565-630-pd")
@@ -372,17 +398,41 @@ def test_w208_thinshelf_verified_domain_metrics() -> None:
         "Tam Hình Vô Ân Dần – Tỵ – Thân",
         "Hồng Mại Tùy Bút",
         "Tam Mệnh Thông Hội Tự",
+        "Vương Nột",
+        "Thái Trì Chính",
         "Lỗ Trang Công",
+        "Tống Liêm",
+        "Lộc Mệnh Biện",
         "Đô Lợi Duật Tư Kinh",
+        "Huy Chủ Dư Thoại",
+        "Thái Nguyên Độ",
+        "Lộc tận chi tuế",
         "Tô Đông Pha & Hàn Dũ",
+        "Di Trai Bách Trung Kinh",
+        "Tào Đông Dã",
         "Tử Đường Quyết",
+        "Lễ Hải Tập",
         "Dương Nhẫn",
+        "Tinh Thuật Thiên Bàn Thập Nhị Cung",
+        "100 năm 6 tháng",
         "518.400 lá số",
+        "720 cặp năm–tháng",
         "Từ Cư Dịch",
         "Từ Ngạn Thăng",
         "Tựu Nguyệt Lục",
     ):
         assert req in b5, req
+    for bad in (
+        "0 ô vuông",
+        "Vương Xử Nột",
+        "Sái Trì Chính",
+        "Sái Nguyên Độ",
+        "Văn Thiên Tường Biện Đô",
+        "Lãi Hải Tập",
+        "30 ngày × 12 giờ",
+        "W208",
+    ):
+        assert bad not in b5, bad
 
     # B6: Thông Chiêm Đại Tượng Lịch Tinh Kinh (Chính Thống Đạo Tạng · 2 phần trong 1 tệp)
     b6 = _read_book("tu-vi-thong-chiem-dai-tuong-lich-tinh-kinh-pd")
@@ -397,16 +447,34 @@ def test_w208_thinshelf_verified_domain_metrics() -> None:
         "Khuyết một tờ đầu quyển thượng",
         "Tứ Phụ 4 sao",
         "Diệu Quỷ Bảo",
+        "Diệu Phách Bảo",
+        "Đệ 5 Xung",
         "Mẫn Dương",
         "Ngọc Xung",
         "Thái Nhất",
         "Đông Phương Thất Tú, 33 tinh, 75 độ",
+        "Thiên Tú Cung",
+        "Quán Tác vào Vĩ 1 độ",
+        "Thiên Thị Viên bên trái vào Vĩ 1 độ",
         "Thiên Thị Viên 56 sao",
         "Bắc Phương Thất Tú 35 tinh",
+        "Cửu Khảm 9 sao",
         "12 sao Chư Hầu",
         "Đông Bích 2 sao",
         "Vũ Lâm Quân 45 sao",
         "20 dấu chấm tròn",
+        "1 ký tự bộ thủ tại dòng 76",
         "không chép Tây Phương và Nam Phương 14 tú",
     ):
         assert req in b6, req
+    for bad in (
+        "0 ô vuông",
+        "Đệ 5 Hành",
+        "Thiên Túc Cung",
+        "Tân Nữ",
+        "Tam Quân Tinh",
+        "Quán Tác vào Tâm",
+        "0 chữ bị mất dấu",
+        "W208",
+    ):
+        assert bad not in b6, bad

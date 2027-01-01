@@ -7,10 +7,10 @@
 
 | Nhóm tư liệu Khâm Định Tứ Khố (5 tệp) | Tệp | Dòng sạch | Thô / bỏ thẻ / không trắng | Chữ Hán gốc & Dấu vết bản khắc |
 | :--- | :---: | :---: | :--- | :--- |
-| **Đề Yếu & Mục Lục (000–001)** | **2** | **157** | **1.724 / 1.691 / 1.521** | **1.516 Hán** (*1.506 thông dụng · 9 A · 1 B*) · **1 chỉ thị** (*1 mã*) · **0 ô vuông** |
-| **Quyển 1–2 · Nguyên Diễn & Dực Diễn (002–003)** | **2** | **481** | **10.089 / 10.078 / 9.569** | **9.381 Hán** (*9.328 thông dụng · 53 A*) · **1 chỉ thị** (*1 mã*) · **0 ô vuông** |
-| **Quyển 3 · Kê Diễn 57 Nhà (004)** | **1** | **485** | **9.165 / 9.096 / 8.604** | **8.562 Hán** (*8.549 thông dụng · 10 A · 2 B · 1 D*) · **3 chỉ thị** (*1 mã*) · **0 ô vuông** |
-| **Toàn khối Đề Yếu, Mục Lục & 3 Quyển Đủ** | **5** | **1.123** | **20.978 / 20.865 / 19.694** | **19.459 Hán** (*19.383 thông dụng · 72 A · 3 B · 1 D*) · **5 chỉ thị** (*3 mã*) · **0 ô vuông** |
+| **Đề Yếu & Mục Lục (000–001)** | **2** | **157** | **1.724 / 1.691 / 1.521** | **1.516 Hán** (*1.506 thông dụng · 9 A · 1 B*) · **1 chỉ thị** (*1 mã*) · **1 ô khuyết chữ** · **0 ký tự vùng riêng** |
+| **Quyển 1–2 · Nguyên Diễn & Dực Diễn (002–003)** | **2** | **481** | **10.089 / 10.078 / 9.569** | **9.381 Hán** (*9.328 thông dụng · 53 A*) · **1 chỉ thị** (*1 mã*) · **0 ký tự vùng riêng** |
+| **Quyển 3 · Kê Diễn 57 Nhà (004)** | **1** | **485** | **9.165 / 9.096 / 8.604** | **8.562 Hán** (*8.549 thông dụng · 10 A · 2 B · 1 D*) · **3 chỉ thị** (*1 mã*) · **0 ký tự vùng riêng** |
+| **Toàn khối Đề Yếu, Mục Lục & 3 Quyển Đủ** | **5** | **1.123** | **20.978 / 20.865 / 19.694** | **19.459 Hán** (*19.383 thông dụng · 72 A · 3 B · 1 D*) · **5 chỉ thị** (*3 mã*) · **1 ô khuyết chữ** · **0 ký tự vùng riêng** |
 
 ---
 
@@ -41,9 +41,9 @@ Hai tệp mở đầu (**Đề Yếu** *25 dòng* · **Mục Lục** *132 dòng*
 
 **Quyển 2 Dực Diễn** (*dòng 3* đính chính *Dực Hành* thành **Dực Diễn**) mở rộng 29 đồ đối chiếu **Hà Đồ (55 số · 10 vị)** và **Lạc Thư (45 số · 9 vị)** (*dòng 4–13*):
 
-- **Ba con đường chứng minh 50 và 49 (dòng 5–175):** *(Một)* Phối **Hà Đồ 10 vị hợp thành 50** và **Lạc Thư 9 vị hợp thành 49** (*Hà Đồ là Thể · Lạc Thư là Dụng*, dòng 40–42); *(Hai)* Dùng **ngũ số 5–6 trung cung** của Hà Đồ cùng phép nhân 5 vị Thiên số; *(Ba)* Áp dụng **phép nhân tự bình phương rồi chia 2 lần của Dương Thị Hà Nam** (*385 = 55 × 7* và thiên số 25 tự thừa chia 25 vẫn ra **49**, dòng 123–175).
+- **Ba con đường chứng minh 50 và 49 (dòng 5–175):** *(Một)* Phối **Hà Đồ 10 vị hợp thành 50** và **Lạc Thư 9 vị hợp thành 49** (*Hà Đồ là Thể · Lạc Thư là Dụng*, dòng 40–42); *(Hai)* Dùng **ngũ số 5–6 trung cung** của Hà Đồ cùng phép nhân 5 vị Thiên số; *(Ba)* Áp dụng **phép tái tự thừa rồi chia của Dương Thị Hà Nam** (*lấy 55 chia nhân ra 385 = 55 × 7* và lập phương từng thiên số 1, 3, 5, 7, 9 cộng thành **1.225** rồi chia cho **25** vẫn ra **49**, dòng 123–175).
 - **Đại Diễn Tượng Nhuận 19 Năm 7 Nhuận (dòng 190–207):** Kế thừa chú giải của **Hàn Khang Bá**, Đinh Dịch Đông tính tỉ mỉ chu kỳ **Một chương 19 năm 7 tháng nhuận** (*năm thứ 3, thứ 6, thứ 9, thứ 11, thứ 14, thứ 17 và thứ 19* với *năm năm hai nhuận có hai kỳ*), nối quy tắc *Phân Nhị · Quải Nhất · Điệp Tứ · Quy Kỳ Ư Lặc* thẳng vào lịch pháp thực chứng.
-- **Biến Hóa Lạc Thư 81 · 72 & Hồng Phạm Cửu Trù (dòng 208–237):** Dựng ma phương **9 × 9 = 81 vị** và phối **Tiên Thiên Bát Quái vào Cửu Cung** (*8 × 9 = 72, tung hoành đều hợp 870*, dòng 215), cùng **2 đồ hợp Tiên Thiên & Hồng Phạm 100 số hư Cực**. Cuối quyển (*dòng 235–237*) giữ nguyên án ngữ thu hồi **14 đồ cuối** từng bị bản cũ đẩy nhầm sang đầu Quyển 3.
+- **Biến Hóa Lạc Thư 81 · 72 & Hồng Phạm Cửu Trù (dòng 208–237):** Dựng ma phương **9 × 9 = 81 vị** và phối **Tiên Thiên Bát Quái vào Cửu Cung** (*8 × 9 = 72, tung hoành đều hợp **876** vì mỗi cung đạt **292**, nhân 3 hàng dọc ngang đúng 876*, dòng 215–216), cùng **2 đồ hợp Tiên Thiên & Hồng Phạm 100 số hư Cực**. Cuối quyển (*dòng 235–237*) giữ nguyên án ngữ thu hồi **14 đồ cuối** từng bị bản cũ đẩy nhầm sang đầu Quyển 3.
 
 ---
 
@@ -95,18 +95,18 @@ Bảng thống kê kiểm toán từng tệp sạch bên dưới khớp chính x
 
 | Tệp · Quyển | Thiên mục chính | Dòng | Chữ Hán & Dấu vết kiểm toán |
 | :--- | :--- | :---: | :--- |
-| **000 · Đề Yếu** | *Tổng mục giám định Càn Long 46 (tháng 9 năm 1781)* | **25** | **375 Hán** · **0 dấu vết phụ** · **0 ô vuông** · *Đinh Dịch Đông · Kỷ Quân* |
-| **001 · Mục Lục** | *36 đồ Nguyên Diễn · 29 đồ Dực Diễn · 57 nhà Kê Diễn* | **132** | **1.141 Hán** · **1 chỉ thị** (*1 mã*) · **0 ô vuông** · *Giữ mã 3951 Dương Hùng* |
-| **002 · Quyển 1** | *Nguyên Diễn (36 đồ hình phép Đại Diễn 50 dùng 49)* | **244** | **4.664 Hán** · **1 chỉ thị** (*1 mã*) · **0 ô vuông** · *Giữ mã 3112 Năng · phục hồi 7 đồ* |
-| **003 · Quyển 2** | *Dực Diễn (29 đồ Hà Đồ · Lạc Thư · Tượng Nhuận)* | **237** | **4.717 Hán** · **0 dấu vết phụ** · **0 ô vuông** · *Sửa Dực Hành · thu hồi 14 đồ* |
-| **004 · Quyển 3** | *Kê Diễn (bình chú 57 nhà luận số Hán – Tống)* | **485** | **8.562 Hán** · **3 chỉ thị** (*1 mã*) · **0 ô vuông** · *3 lượt 3256 Tiềm · 1 Mở rộng D* |
+| **000 · Đề Yếu** | *Tổng mục giám định Càn Long 46 (tháng 9 năm 1781)* | **25** | **375 Hán** · **0 dấu vết phụ** · **0 ký tự vùng riêng** · *Đinh Dịch Đông · Kỷ Quân* |
+| **001 · Mục Lục** | *36 đồ Nguyên Diễn · 29 đồ Dực Diễn · 57 nhà Kê Diễn* | **132** | **1.141 Hán** · **1 chỉ thị** (*1 mã*) · **1 ô khuyết chữ** · **0 ký tự vùng riêng** · *Giữ mã 3951 Dương Hùng · 1 ô khuyết chữ dòng 125* |
+| **002 · Quyển 1** | *Nguyên Diễn (36 đồ hình phép Đại Diễn 50 dùng 49)* | **244** | **4.664 Hán** · **1 chỉ thị** (*1 mã*) · **0 ký tự vùng riêng** · *Giữ mã 3112 Năng · phục hồi 7 đồ* |
+| **003 · Quyển 2** | *Dực Diễn (29 đồ Hà Đồ · Lạc Thư · Tượng Nhuận)* | **237** | **4.717 Hán** · **0 dấu vết phụ** · **0 ký tự vùng riêng** · *Sửa Dực Hành · thu hồi 14 đồ* |
+| **004 · Quyển 3** | *Kê Diễn (bình chú 57 nhà luận số Hán – Tống)* | **485** | **8.562 Hán** · **3 chỉ thị** (*1 mã*) · **0 ký tự vùng riêng** · *3 lượt 3256 Tiềm · 1 Mở rộng D* |
 
 ---
 
 <!-- page 10 -->
 ## X. Tổng Kết Phục Dựng Chuẩn Công Sản Bộ Đại Diễn Sách Ẩn Trên KinhDich.Online
 
-Trọn bộ **Đại Diễn Sách Ẩn** (*Tống Đinh Dịch Đông soạn · Khâm Định Tứ Khố Toàn Thư Càn Long 46 = 1781*) gồm **5 tệp hoàn chỉnh** (*Đề Yếu, Mục Lục và đủ 3 quyển Nguyên Diễn · Dực Diễn · Kê Diễn*) đã được phục dựng sạch với **1.123 dòng văn bản**, **20.978 ký tự thô / 20.865 bỏ thẻ / 19.694 không khoảng trắng**, đạt **19.459 chữ Hán** (*19.383 thông dụng* cùng 72 Mở rộng A, 3 Mở rộng B, 1 Mở rộng D), bảo toàn **5 lượt 3 mã chỉ thị Tứ Khố**, **0 ô vuông** và **0 ký tự vùng riêng**.
+Trọn bộ **Đại Diễn Sách Ẩn** (*Tống Đinh Dịch Đông soạn · Khâm Định Tứ Khố Toàn Thư Càn Long 46 = 1781*) gồm **5 tệp hoàn chỉnh** (*Đề Yếu, Mục Lục và đủ 3 quyển Nguyên Diễn · Dực Diễn · Kê Diễn*) đã được phục dựng sạch với **1.123 dòng văn bản**, **20.978 ký tự thô / 20.865 bỏ thẻ / 19.694 không khoảng trắng**, đạt **19.459 chữ Hán** (*19.383 thông dụng* cùng 72 Mở rộng A, 3 Mở rộng B, 1 Mở rộng D), bảo toàn **5 lượt 3 mã chỉ thị Tứ Khố**, **1 ô khuyết chữ** (*tại Mục Lục dòng 125 · Thị Giảng Từ Thị khuyết tên*) và **0 ký tự vùng riêng**.
 
 Phát hành vĩnh viễn tại **kinhdich.online** thuộc hệ sinh thái **Phạm Vi Công Cộng (Mở Hoàn Toàn)**, bộ sách là tài liệu gốc chuẩn xác nhất về **số học Đại Diễn 50 dùng 49**, **phép tượng nhuận Hàn Khang Bá 19 năm 7 tháng**, và **lịch sử 57 nhà luận số** trên kệ *Mai Hoa & Lục Hào*, làm nền toán học trực tiếp cho mọi phép khởi quẻ thi và diễn hào Dịch học.
 

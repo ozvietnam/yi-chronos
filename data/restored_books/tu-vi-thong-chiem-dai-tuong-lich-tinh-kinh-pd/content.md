@@ -7,9 +7,9 @@
 
 | Cấu trúc văn bản Chính Thống Đạo Tạng (1 tệp gốc · 2 quyển) | Phần | Dòng sạch | Thô / bỏ thẻ / không trắng | Chữ Hán gốc & Dấu vết bản khắc |
 | :--- | :---: | :---: | :--- | :--- |
-| **Quyển Thượng · Tử Vi Cung 50 Sao & Đông Phương Thất Tú (Dòng 1–96)** | **1** | **96** | **5.675 / 5.675 / 5.579** | **4.508 Hán** (*4.508 thông dụng*) · **0 dấu vết phụ** · **0 ô vuông** |
-| **Quyển Hạ · Thiên Thị Viên · Bắc Phương Thất Tú & Tam Quân Tinh (Dòng 97–192)** | **1** | **96** | **5.730 / 5.730 / 5.634** | **4.498 Hán** (*4.498 thông dụng*) · **0 dấu vết phụ** · **0 ô vuông** |
-| **Toàn văn trọn bộ Thượng Hạ Nhị Quyển (1 tệp gốc)** | **2** | **192** | **11.405 / 11.405 / 11.213** | **9.006 Hán** (*9.006 thông dụng*) · **0 dấu vết phụ** · **0 ô vuông** |
+| **Quyển Thượng · Tử Vi Cung 50 Sao & Đông Phương Thất Tú (Dòng 1–96)** | **1** | **96** | **5.675 / 5.675 / 5.579** | **4.508 Hán** (*4.508 thông dụng*) · **1 bộ thủ bổ sung** · **0 ký tự vùng riêng** |
+| **Quyển Hạ · Thiên Thị Viên · Bắc Phương Thất Tú & Quần Tinh Phụ Tọa (Dòng 97–192)** | **1** | **96** | **5.730 / 5.730 / 5.634** | **4.498 Hán** (*4.498 thông dụng*) · **0 dấu vết phụ** · **0 ký tự vùng riêng** |
+| **Toàn văn trọn bộ Thượng Hạ Nhị Quyển (1 tệp gốc)** | **2** | **192** | **11.405 / 11.405 / 11.213** | **9.006 Hán** (*9.006 thông dụng*) · **1 bộ thủ bổ sung** · **0 ký tự vùng riêng** |
 
 ---
 
@@ -18,8 +18,8 @@
 
 **Quyển Thượng** mở đầu bằng ghi chú *Chính Thống Đạo Tạng · Động Chân Bộ Chúng Thuật Loại* (*dòng 1*) và dấu văn bản học quý báu *(Khuyết một tờ đầu quyển thượng)* tại *dòng 3*, rồi đi thẳng vào lõi **Trung Cung – Tử Vi Viên**:
 
-- **Hộ vệ Bắc Cực & Hậu Cung (dòng 4–24):** Chép vị trí và chủ quản của *Tứ Phụ 4 sao* (ôm Bắc Cực Xu Tinh, chủ quân thần lễ nghi), *Lục Giáp 6 sao* (chia Âm Dương phối tiết hậu), *Câu Trần 6 sao* (chủ hậu cung chính phi và Lục Quân tướng lĩnh), *Thiên Hoàng Đại Đế 1 sao* (thần Diệu Quỷ Bảo theo khắc bản cổ của Diệu Phách Bảo), *Trụ Hạ Sử*, *Ngũ Thượng Thư*, *Nội Trù*, *Thiên Sàng 6 sao*, *Hoa Cái 16 sao*, *Ngũ Đế Nội Tọa*, *Ngự Nữ*, *Thiên Trụ 5 sao*, *Nữ Sử 1 sao* (giữ truyền lậu động tĩnh trong cung, dòng 22), *Âm Đức 2 sao* (chủ cương kỷ ban ân huệ, dòng 23) và *Đại Lý 2 sao* (*chốt tại dòng 24: Tự Bắc Cực dĩ hạ, ngũ thập tinh tịnh tại Tử Vi Cung nội ngoại*).
-- **Bắc Đẩu Thất Tinh — Thất Chính Đế Xa (dòng 14–16, 25–38):** Định rõ **4 sao Khôi gọi Toàn Cơ, 3 sao Tiêu gọi Ngọc Xung** gồm *Đệ 1 Thiên Khu (Thổ tinh · Dương Đức)*, *Đệ 2 Du (Kim · Âm Hình)*, *Đệ 3 Cơ (Mộc)*, *Đệ 4 Quyền (Hỏa · Phạt)*, *Đệ 5 Hành (Thủy · Sát)*, *Đệ 6 Mẫn Dương (Mộc · Thương Khố Ngũ Cốc)*, *Đệ 7 Dao Quang (Kim · Ứng Tinh)* — giải rõ hễ Sao Hỏa hay Sao Chổi nhập Đấu thì binh khởi dân đói (*dòng 15*); đi kèm **Phụ Tinh** (tượng cận thần phụ tá), **Nội Giai 6 sao**, **Văn Xương 7 sao** (*thông chiêm cùng Tam Công · Nhiếp Đề · Hiên Viên*, dòng 29), **Tam Công 3 sao**, **Thiên Trù 6 sao** (*mất thì dân đói bán áo bán vợ con*, dòng 32), **Truyền Xá**, **Thiên Nhất**, **Thái Nhất** (*dưới Thiên Nhất nửa độ, chủ 16 thần gió mưa thủy hạn*, dòng 36–38), và **Thiên Lao 6 sao**.
+- **Hộ vệ Bắc Cực & Hậu Cung (dòng 4–24):** Chép vị trí và chủ quản của *Tứ Phụ 4 sao* (ôm Bắc Cực Xu Tinh, chủ quân thần lễ nghi), *Lục Giáp 6 sao* (chia Âm Dương phối tiết hậu), *Câu Trần 6 sao* (chủ hậu cung chính phi và Lục Quân tướng lĩnh), *Thiên Hoàng Đại Đế 1 sao* (thần *Diệu Quỷ Bảo*, nguyên văn bản Đạo Tạng khắc nhầm *Quỷ* từ chữ chuẩn **Diệu Phách Bảo**), *Trụ Hạ Sử*, *Ngũ Thượng Thư*, *Nội Trù*, *Thiên Sàng 6 sao*, *Hoa Cái 16 sao*, *Ngũ Đế Nội Tọa*, *Ngự Nữ*, *Thiên Trụ 5 sao*, *Nữ Sử 1 sao* (giữ truyền lậu động tĩnh trong cung, dòng 22), *Âm Đức 2 sao* (chủ cương kỷ ban ân huệ, dòng 23) và *Đại Lý 2 sao* (*chốt tại dòng 24: Tự Bắc Cực dĩ hạ, ngũ thập tinh tịnh tại Tử Vi Cung nội ngoại*).
+- **Bắc Đẩu Thất Tinh — Thất Chính Đế Xa (dòng 14–16, 25–38):** Định rõ **4 sao Khôi gọi Toàn Cơ, 3 sao Tiêu gọi Ngọc Xung** gồm *Đệ 1 Thiên Khu (Thổ tinh · Dương Đức)*, *Đệ 2 Du (Kim · Âm Hình)*, *Đệ 3 Cơ (Mộc)*, *Đệ 4 Quyền (Hỏa · Phạt)*, *Đệ 5 Xung (Thủy · Sát, dòng 16)*, *Đệ 6 Mẫn Dương (Mộc · Thương Khố Ngũ Cốc)*, *Đệ 7 Dao Quang (Kim · Ứng Tinh)* — giải rõ hễ Sao Hỏa hay Sao Chổi nhập Đấu thì binh khởi dân đói (*dòng 15*); đi kèm **Phụ Tinh** (tượng cận thần phụ tá), **Nội Giai 6 sao**, **Văn Xương 7 sao** (*thông chiêm cùng Tam Công · Nhiếp Đề · Hiên Viên*, dòng 29), **Tam Công 3 sao**, **Thiên Trù 6 sao** (*mất thì dân đói bán áo bán vợ con*, dòng 32), **Truyền Xá**, **Thiên Nhất**, **Thái Nhất** (*dưới Thiên Nhất nửa độ, chủ 16 thần gió mưa thủy hạn*, dòng 36–38), và **Thiên Lao 6 sao**.
 
 ---
 
@@ -28,7 +28,7 @@
 
 Từ *dòng 39* (**Đông Phương Thất Tú, 33 tinh, 75 độ, tịnh trung ngoại cung phụ tọa đẳng**), kinh văn triển khai năm tú mở đầu của Thanh Long phương Đông cùng các quan tinh hộ vệ:
 
-- **Giác 2 sao · Khang 4 sao · Đê 4 sao (dòng 39–76):** **Giác Tú** (*Thiên Môn · Thọ Tinh · 13 độ*, phân biệt **Hoàng Đạo · Thái Dương Đạo · Âm Đạo** qua khoảng 2 độ Nam – Bắc, chủ nông quan chỉ hướng Thìn để cày cấy); quanh Giác – Khang có *Thiên Lý · Chấp Pháp · Thái Dương Thủ · Tướng Tinh · Bình Đạo 2 sao (coi đường Lạc)* · *Tiến Hiền 1 sao (tiến cử hiền sĩ)* · *Thiên Môn · Thiên Điền · Chu Đỉnh 3 sao · Khố Lâu 28 tinh · Nhiếp Đề 6 sao · Đại Giác 1 sao · Đế Tịch 3 sao · Khang Trì 6 sao · Chiết Uy 7 sao (coi ngục trảm biên tướng)* · *Dương Môn · Trận Xa · Kỵ Quan 27 tinh · Xa Kỵ · Chuyên Húc 2 sao*. **Đê Tú** (*Thiên Túc Cung · Thiên Căn*, chủ Hoàng hậu phi tần).
+- **Giác 2 sao · Khang 4 sao · Đê 4 sao (dòng 39–77):** **Giác Tú** (*Thiên Môn · Thọ Tinh · 13 độ*, phân biệt **Hoàng Đạo · Thái Dương Đạo · Âm Đạo** qua khoảng 2 độ Nam – Bắc, chủ nông quan chỉ hướng Thìn để cày cấy); quanh Giác – Khang có *Thiên Lý · Chấp Pháp · Thái Dương Thủ · Tướng Tinh · Bình Đạo 2 sao (coi đường Lạc)* · *Tiến Hiền 1 sao (tiến cử hiền sĩ)* · *Thiên Môn · Thiên Điền · Chu Đỉnh 3 sao · Khố Lâu 28 tinh · Nhiếp Đề 6 sao · Đại Giác 1 sao · Đế Tịch 3 sao · Khang Trì 6 sao · Chiết Uy 7 sao (coi ngục trảm biên tướng)* · *Dương Môn · Trận Xa · Kỵ Quan 27 tinh · Xa Kỵ · Chuyên Húc 2 sao (dòng 76 giữ 1 bộ thủ bổ sung)*. **Đê Tú** (*Thiên Tú Cung · Thiên Căn*, dòng 77, chủ Hoàng hậu phi tần).
 - **Phòng 4 sao · Tâm 3 sao & Thiên Thị Viên (dòng 77–96):** **Phòng Tú** (*Thiên Phủ · Tứ Biểu Tam Đạo · Tả Hữu Phục Tướng*, chủ xuất binh bốn phương); **Tâm Tú** (*Đại Hỏa · Đại Thần*, sao giữa chiếu đức thiên tử, trước là Thái Tử, sau là Thứ Tử). Đan xen quanh hai tú là *Câu Linh 2 sao · Đông Tây Hàm · Thất Công 7 sao · Phạt 3 sao · Quán Tác 9 sao (nhà ngục kẻ phạm, sao cửa mở thì có xá, sao ra ngoài thì đại xá, dòng 82–83) · Vu Quan · Thiên Phúc · Kiện Bế*, rồi bước vào **Thiên Thị Viên 56 sao** (*dòng 88–95*: *Hậu · Hoạn Tinh · Đẩu 5 sao · Tông Nhân · Tông Chính*) trước khi kết Quyển Thượng tại *dòng 96*.
 
 ---
@@ -58,7 +58,7 @@ Từ *dòng 126* (**Bắc Phương Thất Tú 35 tinh, 98 độ 75 phân 50 mi�
 
 Dưới góc nhìn nghiên cứu thiên văn – tử vi học, **Thông Chiêm Đại Tượng Lịch Tinh Kinh** giữ lại **3 lớp dữ liệu kỹ thuật hiếm**:
 
-- **Độ nhập tú & Độ khử Bắc Thần (Cực độ):** Hàng loạt sao quan trọng đều ghi rõ tọa độ cầu cổ điển như *Bắc Đẩu Khu nhập Trương 1 độ, khử Bắc Thần 18 độ* (*dòng 16*); *Thái Nhất khử Bắc Thần 11 độ*; *Đại Giác nhập Khang 3,5 độ, khử Bắc Thần 59 độ* (*dòng 56*); *Tâm và Thiên Thị vào Vĩ 1 độ*; *Đế Tọa vào Vĩ 15 độ, khử Bắc Thần 71 độ* (*dòng 103*); *Tân Nữ vào Đẩu 4 độ · Cửu Khảm 126 độ · Đằng Xà nhập Thất 1 độ khử Bắc Thần 50 độ*.
+- **Độ nhập tú & Độ khử Bắc Thần (Cực độ):** Hàng loạt sao quan trọng đều ghi rõ tọa độ cầu cổ điển như *Bắc Đẩu Khu nhập Trương 1 độ, khử Bắc Thần 18 độ* (*dòng 16*); *Thái Nhất khử Bắc Thần 11 độ*; *Đại Giác nhập Khang 3,5 độ, khử Bắc Thần 59 độ* (*dòng 56*); *Quán Tác vào Vĩ 1 độ* (*dòng 83*) và *Thiên Thị Viên bên trái vào Vĩ 1 độ* (*dòng 89*); *Đế Tọa vào Vĩ 15 độ, khử Bắc Thần 71 độ* (*dòng 103*); *Cửu Khảm 9 sao ở phía tây vào Đẩu 4 độ, khử Bắc Thần 126 độ* (*dòng 135*); và *Đằng Xà nhập Thất 1 độ, khử Bắc Thần 50 độ* (*dòng 175*).
 - **20 tiêu đề chấm đen bảo toàn nguyên ấn bản Đạo Tạng:** Văn bản giữ đủ **20 dấu chấm tròn phân tiết** (*17 ở Quyển Thượng · 3 ở Quyển Hạ*) từ *Thiên Hoàng · Trụ Hạ · Nội Trù* đến *Đế Tọa · Bắc Lạc · Sách*.
 - **Đối chiếu tinh danh Tử Vi & Thái Ất:** Sự xuất hiện của **Văn Xương · Thiên Phủ (tên khác của Khang/Phòng) · Đế Tọa · Thiên Khôi · Tứ Phụ · Thái Nhất (chủ 16 thần) · Thiên Hình / Đại Lý · Tam Công** cho thấy gốc thiên văn cổ đã nuôi dưỡng bảng tên sao nhân sự về sau.
 
@@ -92,15 +92,15 @@ Bảng thống kê hai quyển bảo đảm **khớp tuyệt đối 100 phần t
 
 | Quyển · Phân Đoạn | Thiên mục chính | Dòng | Chữ Hán & Dấu vết kiểm toán |
 | :--- | :--- | :---: | :--- |
-| **Phần 1 · Quyển Thượng (Dòng 1–96)** | *Khuyết 1 tờ đầu · Tử Vi Cung 50 Sao · Đông Phương Thất Tú* | **96** | **4.508 Hán** · **0 dấu vết phụ** · **0 ô vuông** · *17 mục chấm đen · góc đến tâm* |
-| **Phần 2 · Quyển Hạ (Dòng 97–192)** | *Thiên Thị Viên · Vĩ Cơ · Bắc Phương Thất Tú 35 Sao* | **96** | **4.498 Hán** · **0 dấu vết phụ** · **0 ô vuông** · *3 mục chấm đen · hết Đông Bích* |
+| **Phần 1 · Quyển Thượng (Dòng 1–96)** | *Khuyết 1 tờ đầu · Tử Vi Cung 50 Sao · Đông Phương Thất Tú* | **96** | **4.508 Hán** · **1 bộ thủ bổ sung** · **0 ký tự vùng riêng** · *17 mục chấm tròn · 1 bộ thủ dòng 76* |
+| **Phần 2 · Quyển Hạ (Dòng 97–192)** | *Thiên Thị Viên · Vĩ Cơ · Bắc Phương Thất Tú 35 Sao* | **96** | **4.498 Hán** · **0 dấu vết phụ** · **0 ký tự vùng riêng** · *3 mục chấm đen · hết Đông Bích* |
 
 ---
 
 <!-- page 10 -->
 ## X. Tổng Kết Phục Dựng Chuẩn Công Sản Bộ Thông Chiêm Đại Tượng Lịch Tinh Kinh Trên KinhDich.Online
 
-Toàn bộ kinh văn **Thông Chiêm Đại Tượng Lịch Tinh Kinh** (*Chính Thống Đạo Tạng · Động Chân Bộ Chúng Thuật Loại · Thượng Hạ Nhị Quyển*) đã được phục dựng và kiểm toán xuyên suốt **192 dòng văn bản sạch**, đạt **11.405 ký tự thô / 11.405 bỏ thẻ / 11.213 không khoảng trắng**, tổng cộng **9.006 chữ Hán** (*100 phần trăm chữ Hán thông dụng*, bảo toàn **20 tiêu đề chấm đen**, **0 chữ bị mất dấu** và **0 ô vuông**).
+Toàn bộ kinh văn **Thông Chiêm Đại Tượng Lịch Tinh Kinh** (*Chính Thống Đạo Tạng · Động Chân Bộ Chúng Thuật Loại · Thượng Hạ Nhị Quyển*) đã được phục dựng và kiểm toán xuyên suốt **192 dòng văn bản sạch**, đạt **11.405 ký tự thô / 11.405 bỏ thẻ / 11.213 không khoảng trắng**, tổng cộng **9.006 chữ Hán** (*100 phần trăm chữ Hán thông dụng*, bảo toàn **20 tiêu đề chấm tròn**, **1 ký tự bộ thủ tại dòng 76** và **0 ký tự vùng riêng**).
 
 Phát hành vĩnh viễn tại **kinhdich.online** theo chuẩn **Phạm Vi Công Cộng (Mở Hoàn Toàn)**, bộ kinh thiên văn cổ cung cấp bản đối chiếu nguồn trời thật cho toàn bộ **28 Tú · Tam Viên · Bắc Đẩu · Nam Đẩu** trên kệ *Tử Vi Đẩu Số*, làm rõ ranh giới giữa **tinh độ thiên văn thực chứng** (*50 sao Tử Vi Cung · 14 tú Đông Bắc · 12 sao Chư Hầu*) với hệ thống sao an theo lịch Can Chi.
 

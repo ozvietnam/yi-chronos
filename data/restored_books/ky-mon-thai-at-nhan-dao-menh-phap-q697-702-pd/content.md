@@ -7,10 +7,10 @@
 
 | Cụm Quyển Thái Ất Nhân Đạo Mệnh Pháp (6 tệp) | Tệp | Dòng sạch | Thô / bỏ thẻ / không trắng | Chữ Hán gốc & Dấu vết bản khắc |
 | :--- | :---: | :---: | :--- | :--- |
-| **Quyển 697–698 · Tổ Số · Khởi Lệ & Đồ Hình** | **2** | **880** | **19.182 / 18.944 / 17.175** | **14.250 Hán** (*14.249 thông dụng · 1 A*) · **1 chữ cổ** (*1 mã*) · **20 đồ hình** · **2 khảo chứng** · **0 ô vuông** |
-| **Quyển 699–700 · Thập Lục Thần Tổng Luận (Đủ 16 Sao)** | **2** | **1.688** | **31.619 / 31.619 / 29.741** | **25.233 Hán** (*25.233 thông dụng*) · **0 dấu vết phụ** · **0 ô vuông** |
-| **Quyển 701–702 · Đồng Cung Cách · Hợp Củng & Lưu Niên** | **2** | **1.748** | **34.656 / 34.644 / 32.174** | **26.368 Hán** (*26.368 thông dụng*) · **3 khảo chứng** · **0 ô vuông** |
-| **Toàn khối trọn 6 Quyển (Q.697–702)** | **6** | **4.316** | **85.457 / 85.207 / 79.090** | **65.851 Hán** (*65.850 thông dụng · 1 A*) · **1 chữ cổ** (*1 mã*) · **20 đồ hình** · **5 khảo chứng** · **0 ô vuông** |
+| **Quyển 697–698 · Tổ Số · Khởi Lệ & Đồ Hình** | **2** | **880** | **19.182 / 18.944 / 17.175** | **14.250 Hán** (*14.249 thông dụng · 1 A*) · **1 chữ cổ** (*1 mã*) · **20 đồ hình** · **2 khảo chứng** · **0 ký tự vùng riêng** |
+| **Quyển 699–700 · Thập Lục Thần Tổng Luận (Đủ 16 Sao)** | **2** | **1.688** | **31.619 / 31.619 / 29.741** | **25.233 Hán** (*25.233 thông dụng*) · **0 dấu vết phụ** · **0 ký tự vùng riêng** |
+| **Quyển 701–702 · Đồng Cung Cách · Hợp Củng & Lưu Niên** | **2** | **1.748** | **34.656 / 34.644 / 32.174** | **26.368 Hán** (*26.368 thông dụng*) · **3 khảo chứng** · **0 ký tự vùng riêng** |
+| **Toàn khối trọn 6 Quyển (Q.697–702)** | **6** | **4.316** | **85.457 / 85.207 / 79.090** | **65.851 Hán** (*65.850 thông dụng · 1 A*) · **1 chữ cổ** (*1 mã*) · **20 đồ hình** · **5 khảo chứng** · **0 ký tự vùng riêng** |
 
 ---
 
@@ -31,7 +31,7 @@
 **Quyển 698** là sách hướng dẫn **an bàn & chấm khung cách** (*giữ 18 vị trí đồ hình*, *2 khảo chứng* và *1 chữ cổ 26766* tại dòng 585):
 
 - **An Thiên Bàn & Khởi Đại Hạn không đều (dòng 43–178):** Chú trọng quy tắc *nghịch hành 12 chi* (*đem Nguyệt chi gia vào Thời chi đi ngược* bất kể nam nữ) lập Thiên Bàn 12 cung; đặc biệt bài **Đại Hạn** áp dụng phép lấy chi hợp với giờ sinh (*Giờ Dần khởi Hợi* tại dòng 101) và an **số năm không đều nhau** cho 12 cung (*Sửu 5 · Dậu 6 · Ngọ 7 · Hợi 7 · Dần 11 · Tỵ 4 · Tý 4 · Mão 13 · Thìn 12 · Mùi 6 · Thân 5 · Tuất 5* tại *dòng 105*). Tiếp nối là *Tiểu Hạn mỗi năm một cung*, *60 Giáp Tý Nạp Âm* và *Nhật Thượng Khởi Thời*.
-- **Thập Cách & Tổng Toán 720 (dòng 293–468):** Phân rõ 10 thế sát/cát (*Yểm · Bức · Kích · Quan · Tù · Ách · Phát · Đề Hiệp*), phân biệt **Thuần Dương (3 · 9)** và **Trùng Dương (33 · 39)** với **Tạp Âm · Tạp Dương** (*4 · 8* và *1 · 7*), rồi đưa bảng chuẩn **Thái Ất Nhân Đạo Luận Mệnh Yếu Quyết** (*dòng 419–446*): *Quý Mệnh trước xem Thiên Nguyên Lộc Chủ*, *Phú Mệnh xem cung Mệnh vượng tướng hay Dân Cơ Lộc Chủ*, *Bần Mệnh khi tinh cung hãm vô khí lại gặp hung tại Tài Bạch*.
+- **Thập Cách & Tổng Toán 720 (dòng 293–468):** Phân rõ trọn 10 thế sát/cát (**Thập Cách**, dòng 293–346): **Yểm · Tù · Kích · Bức · Cách · Đối · Quan · Tứ Quách Cố · Tứ Quách Đỗ · Đề Hiệp**, phân biệt **Thuần Dương (3 · 9)** và **Trùng Dương (33 · 39)** với **Tạp Âm · Tạp Dương** (*4 · 8* và *1 · 7*), rồi đưa bảng chuẩn **Thái Ất Nhân Đạo Luận Mệnh Yếu Quyết** (*dòng 419–446*): *Quý Mệnh trước xem Thiên Nguyên Lộc Chủ*, *Phú Mệnh xem cung Mệnh vượng tướng hay Dân Cơ Lộc Chủ*, *Bần Mệnh khi tinh cung hãm vô khí lại gặp hung tại Tài Bạch*.
 - **Hóa Diệu Can Năm & Can Ngày (dòng 547–668):** Lập bài ca khởi **Thiên Nguyên Lộc · Thiên Nguyên Quan · Thiên Nguyên Phúc · Quỷ Tinh · Kỵ Tinh · Phi Lộc · Phi Mã · Không Vong** theo 10 Thiên Can (*dòng 547–587*), đặc biệt cảnh báo *Quỷ Kỵ nhị tinh* nhập cung Thân Mệnh Nhật Thời chủ tính lười nhác có đầu không đuôi hoặc ỷ thông minh không chịu đào sâu (*dòng 583–584*).
 
 ---
@@ -62,7 +62,7 @@
 Hai quyển cuối (**701–702**) là **cẩm nang tra cứu cách cục thực chiến** khi hai hay nhiều thần sát hội tụ đồng cung hoặc tam phương hợp chiếu:
 
 - **Quyển 701 · Nhị Thần Đồng Cung Cách (821 dòng · 1 khảo chứng dòng 231):** Liệt kê từng cặp đồng cung và đối chiếu vượng hãm, từ *Ngũ Phúc + Quân Cơ* (tể phụ công khanh, *Giáp – Kỷ là Lộc chủ, Thìn – Tuất nhập miếu đường*, dòng 19), *Ngũ Phúc + Văn Xương*, *Quân Cơ + Tiểu Du*, tới các cặp hung cách *Ngũ Phúc + Phi Phù* (*hạn thủy hư tổn mắt*, dòng 95) hay *Thiên Ất + Thần Cơ* ở hỏa cung (*dịch bệnh*).
-- **Quyển 702 · Tam · Tứ · Ngũ · Lục Thần & Lưu Niên (927 dòng · 2 khảo chứng dòng 780, 914):** Định danh các quý cách kinh điển như **Thuấn Vũ Nhất Đường** (*Ngũ Phúc · Quân Cơ · Thần Cơ* tam thần đồng cung, dòng 13–14), *Tam Cơ Hợp Củng*, *Ngũ Thần · Lục Thần Hợp Củng*; kế đó là mục **16 Thần lâm Nữ Mệnh Thân Mệnh Nhật Thời** (dòng 778+ thêm *Tướng Mạo Cung · Bệnh Tật*) và cuối quyển là ca quyết **Lưu Niên Chư Phi Tinh Cát Hung Đoán** (*Tài Lộc · Khoa Danh · Hình Ngục · Huyết Quang · Mục Tật*, dòng 907–927).
+- **Quyển 702 · Tam · Tứ · Ngũ · Lục Thần & Lưu Niên (927 dòng · 2 khảo chứng dòng 780, 914):** Định danh các quý cách kinh điển như **Thuấn Vũ Nhất Đường** (*Ngũ Phúc · Quân Cơ · Thần Cơ* tam thần đồng cung, dòng 13–14), *Tam Cơ Hợp Củng*, *Ngũ Thần · Lục Thần Hợp Củng*; kế đó là loạt cung *Tật Ách Cung (dòng 729) · Tướng Mạo Cung (dòng 778) · Phụ Mẫu Cung (dòng 802)*, rồi mở mục **Thập Lục Thần Lâm Nữ Mệnh Thân Mệnh Nhật Thời Đoán** (*từ dòng 826 trở đi*) và cuối quyển là ca quyết **Lưu Niên Chư Phi Tinh Cát Hung Đoán** (*Tài Lộc · Khoa Danh · Hình Ngục · Huyết Quang · Mục Tật*, dòng 907–927).
 
 ---
 
@@ -83,9 +83,9 @@ Bộ 6 quyển **Thái Ất Nhân Đạo Mệnh Pháp** mở ra 4 điểm đối
 
 Bộ **Quyển 697–702** kết nối trực tiếp với thư mục **Kỳ Môn & Độn Toán** trên **kinhdich.online**:
 
-- **Khép cặp cùng Thái Ất Quyển 716–718 đã lưu kho:** Trước đây kệ *Kỳ Môn – Độn Toán* mới có *Thái Ất Cục · Long Thủ Kinh hạ (Q.716–718)* và *Thái Ất Cẩm Nang*; nay **Quyển 697–702** bổ sung hoàn chỉnh nhánh **Nhân Đạo Mệnh Pháp (luận lá số cá nhân theo ngày sinh giờ sinh)**.
-- **Liên kết cùng Đại Diễn Sách Ẩn & Thông Chiêm Đại Tượng Lịch Tinh Kinh:** Phép *Giáp Tý Tổ Số* quyển 697 và tên *Thiên Ất · Thái Nhất · Văn Xương* liên hệ chặt với *Tinh Kinh (W208)* và phép đại diễn *W208*.
-- **Từ Khóa Bốn Cột Chuẩn Tra Cứu:** **Thái Ất Nhân Đạo Mệnh Pháp**, **Thái Ất Chân Quyết Tổ Số**, **Ngũ Nguyên Thất Thập Nhị Cục**, **Đỗ Tắc Trung Ngũ Ký Thìn Tuất Sửu Mùi**, **Thập Lục Thần Thái Ất**, **Đại Hạn Bất Quân Thập Nhị Cung**, **Thuần Dương 39 Trùng Dương 33**, **Yểm Bức Kích Quan Tù Ách Đề Hiệp**, **Nhật Can Năm Can Hóa Diệu**, **Thuấn Vũ Nhất Đường Ngũ Phúc Quân Thần Cơ**, **16 Thần Lâm Nữ Mệnh**, và **Lưu Niên Chư Phi Tinh Thái Ất**.
+- **Khép cặp cùng Thái Ất Bí Thư (Vương Tả) & Thái Ất Kim Kính Thức Kinh (Vương Hi Minh) đã lưu kho:** Trước đây kệ *Kỳ Môn – Độn Toán* đã có hai bộ Thái Ất thiên về quốc gia – binh pháp cùng hai bộ Lục Nhâm (*Lục Nhâm Kim Khẩu & Đại Lục Nhâm Loại Tập Q.716–718* và *Q.719–721*); nay **Quyển 697–702** bổ sung hoàn chỉnh nhánh **Nhân Đạo Mệnh Pháp (luận lá số cá nhân theo ngày sinh giờ sinh)**.
+- **Liên kết cùng Đại Diễn Sách Ẩn & Thông Chiêm Đại Tượng Lịch Tinh Kinh:** Phép *Giáp Tý Tổ Số* quyển 697 và tên *Thiên Ất · Thái Nhất · Văn Xương* liên hệ chặt với *Tinh Kinh* và phép đại diễn cùng đợt.
+- **Từ Khóa Bốn Cột Chuẩn Tra Cứu:** **Thái Ất Nhân Đạo Mệnh Pháp**, **Thái Ất Chân Quyết Tổ Số**, **Ngũ Nguyên Thất Thập Nhị Cục**, **Đỗ Tắc Trung Ngũ Ký Thìn Tuất Sửu Mùi**, **Thập Lục Thần Thái Ất**, **Đại Hạn Bất Quân Thập Nhị Cung**, **Thuần Dương 39 Trùng Dương 33**, **Yểm Tù Kích Bức Cách Đối Quan Tứ Quách Đề Hiệp**, **Nhật Can Năm Can Hóa Diệu**, **Thuấn Vũ Nhất Đường Ngũ Phúc Quân Thần Cơ**, **16 Thần Lâm Nữ Mệnh**, và **Lưu Niên Chư Phi Tinh Thái Ất**.
 
 ---
 
@@ -96,19 +96,19 @@ Bảng kiểm toán từng quyển bảo đảm **khớp 100 phần trăm** tổ
 
 | Quyển · Phần | Thiên mục chính | Dòng | Chữ Hán & Dấu vết kiểm toán |
 | :--- | :--- | :---: | :--- |
-| **Quyển 697 · Phần 1** | *Thái Ất Chân Quyết Tổ Số · 24 Khí · 16 Thần · 72 Cục* | **212** | **4.557 Hán** · **2 đồ hình** · **0 ô vuông** · *2 đồ hình · 1 Mở rộng A* |
-| **Quyển 698 · Phần 2** | *Thiên Địa Bàn · Đại Hạn Bất Quân · Thập Cách · Hóa Diệu* | **668** | **9.693 Hán** · **1 chữ cổ** (*1 mã*) · **18 đồ hình** · **2 khảo chứng** · **0 ô vuông** · *18 đồ hình · 2 khảo chứng · 26766* |
-| **Quyển 699 · Phần 3** | *Thập Lục Thần Phú & 7 Sao Đầu (Ngũ Phúc đến Tiểu Du)* | **855** | **12.787 Hán** · **0 dấu vết phụ** · **0 ô vuông** · *100 phần trăm thông dụng* |
-| **Quyển 700 · Phần 4** | *9 Sao Sau (Chủ Đại Tướng đến Địa Ất) đủ 16 Thần* | **833** | **12.446 Hán** · **0 dấu vết phụ** · **0 ô vuông** · *100 phần trăm thông dụng* |
-| **Quyển 701 · Phần 5** | *Nhị Thần Đồng Cung Cách trọn bộ phối hợp từng cặp* | **821** | **14.849 Hán** · **1 khảo chứng** · **0 ô vuông** · *1 khảo chứng dòng 231* |
-| **Quyển 702 · Phần 6** | *Tam · Tứ · Ngũ · Lục Thần Đồng Cung · Nữ Mệnh · Lưu Niên* | **927** | **11.519 Hán** · **2 khảo chứng** · **0 ô vuông** · *2 khảo chứng dòng 780, 914* |
+| **Quyển 697 · Phần 1** | *Thái Ất Chân Quyết Tổ Số · 24 Khí · 16 Thần · 72 Cục* | **212** | **4.557 Hán** · **2 đồ hình** · **0 ký tự vùng riêng** · *2 đồ hình · 1 Mở rộng A* |
+| **Quyển 698 · Phần 2** | *Thiên Địa Bàn · Đại Hạn Bất Quân · Thập Cách · Hóa Diệu* | **668** | **9.693 Hán** · **1 chữ cổ** (*1 mã*) · **18 đồ hình** · **2 khảo chứng** · **0 ký tự vùng riêng** · *18 đồ hình · 2 khảo chứng · 26766* |
+| **Quyển 699 · Phần 3** | *Thập Lục Thần Phú & 7 Sao Đầu (Ngũ Phúc đến Tiểu Du)* | **855** | **12.787 Hán** · **0 dấu vết phụ** · **0 ký tự vùng riêng** · *100 phần trăm thông dụng* |
+| **Quyển 700 · Phần 4** | *9 Sao Sau (Chủ Đại Tướng đến Địa Ất) đủ 16 Thần* | **833** | **12.446 Hán** · **0 dấu vết phụ** · **0 ký tự vùng riêng** · *100 phần trăm thông dụng* |
+| **Quyển 701 · Phần 5** | *Nhị Thần Đồng Cung Cách trọn bộ phối hợp từng cặp* | **821** | **14.849 Hán** · **1 khảo chứng** · **0 ký tự vùng riêng** · *1 khảo chứng dòng 231* |
+| **Quyển 702 · Phần 6** | *Tam · Tứ · Ngũ · Lục Thần Đồng Cung · Nữ Mệnh · Lưu Niên* | **927** | **11.519 Hán** · **2 khảo chứng** · **0 ký tự vùng riêng** · *2 khảo chứng dòng 780, 914* |
 
 ---
 
 <!-- page 10 -->
 ## X. Tổng Kết Phục Dựng Bộ Thái Ất Nhân Đạo Mệnh Pháp 6 Quyển Trên KinhDich.Online
 
-Toàn bộ **Thái Ất Nhân Đạo Mệnh Pháp** (*Khâm Định Cổ Kim Đồ Thư Tích Thành · Bác Vật Vựng Biên · Nghệ Thuật Điển · Quyển 697–702*) đã được phục dựng và kiểm toán xuyên suốt **6 quyển trọn vẹn**, đạt **4.316 dòng văn bản**, **85.457 ký tự thô / 85.207 bỏ thẻ / 79.090 không khoảng trắng**, **65.851 chữ Hán** (*65.850 thông dụng* cùng 1 Mở rộng A), giữ nguyên **20 vị trí đồ hình**, **1 chữ cổ** (*1 mã*), **5 dấu Khảo Chứng** và **0 ô vuông**.
+Toàn bộ **Thái Ất Nhân Đạo Mệnh Pháp** (*Khâm Định Cổ Kim Đồ Thư Tích Thành · Bác Vật Vựng Biên · Nghệ Thuật Điển · Quyển 697–702*) đã được phục dựng và kiểm toán xuyên suốt **6 quyển trọn vẹn**, đạt **4.316 dòng văn bản**, **85.457 ký tự thô / 85.207 bỏ thẻ / 79.090 không khoảng trắng**, **65.851 chữ Hán** (*65.850 thông dụng* cùng 1 Mở rộng A), giữ nguyên **20 vị trí đồ hình**, **1 chữ cổ** (*1 mã*), **5 dấu Khảo Chứng** và **0 ký tự vùng riêng**.
 
 Phát hành vĩnh viễn tại **kinhdich.online** trong kho **Phạm Vi Công Cộng (Mở Hoàn Toàn)**, bộ kinh điển giúp hoàn thiện mảnh ghép **Tam Thức – Thái Ất Nhân Mệnh** trên kệ *Kỳ Môn & Độn Toán*, bảo đảm tra cứu thông suốt từ công thức tính tích phân thượng trung hạ nguyên ở Quyển 697 đến từng lời đoán cát hung đồng cung ở Quyển 701–702.
 
