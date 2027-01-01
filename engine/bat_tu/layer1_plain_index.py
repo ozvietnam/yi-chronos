@@ -1,6 +1,6 @@
-"""Chỉ mục hợp nhất Tầng 1 Cặp Hình Tượng Kép đời thường cho Bát Tự (Đợt 310, mở rộng Đợt 323).
+"""Chỉ mục hợp nhất Tầng 1 Cặp Hình Tượng Kép đời thường cho Bát Tự (Đợt 310, 323 & 332).
 
-Gom 15 bảng dữ liệu Python (425 mục chuẩn hóa) theo một giao diện tra cứu chỉ-đọc:
+Gom 16 bảng dữ liệu Python (435 mục chuẩn hóa) theo một giao diện tra cứu chỉ-đọc:
 - `seasonal_imagery` (120 tổ hợp 10 Thiên Can × 12 tháng mùa sinh)
 - `seasonal_bridges` (120 cầu nối Chu Dịch × Đông Y nhịp sống)
 - `truong_sinh` (12 giai đoạn vòng Trường Sinh)
@@ -16,9 +16,10 @@ Gom 15 bảng dữ liệu Python (425 mục chuẩn hóa) theo một giao diện
 - `dung_than_role` (4 vai trò Dụng / Hỉ / Kỵ / Nhàn thần)
 - `dung_than_method` (5 phép cân bằng Dụng Thần)
 - `tue_van` (11 khái niệm chu kỳ & quan hệ Tuế–Vận)
+- `luc_than` (10 khái niệm Lục Thân trung lập giới & Bốn cung)
 
 Lưu ý: 10 mục Cách cục (`CACH_CUC_DUAL_METAPHOR_VI`) đặt ở phía giao diện
-`client/webapp/src/lib/batTuPlainVi.js`, nâng tổng độ phủ toàn hệ thống lên 435 mục.
+`client/webapp/src/lib/batTuPlainVi.js`, nâng tổng độ phủ toàn hệ thống lên 445 mục.
 """
 
 from __future__ import annotations
@@ -34,6 +35,7 @@ from engine.bat_tu.dung_than_plain import (
     dung_than_method_plain_pair,
     dung_than_role_plain_pair,
 )
+from engine.bat_tu.luc_than_plain import LUC_THAN_PLAIN, luc_than_plain_pair
 from engine.bat_tu.nap_am_plain import NAP_AM_PLAIN_BY_NAME, nap_am_plain_pair
 from engine.bat_tu.ngu_hanh_plain import (
     NGU_HANH_PLAIN,
@@ -77,6 +79,7 @@ PLAIN_LAYER1_COUNTS: MappingProxyType[str, int] = MappingProxyType(
         "dung_than_role": len(DUNG_THAN_ROLE_PLAIN),
         "dung_than_method": len(DUNG_THAN_METHOD_PLAIN),
         "tue_van": len(TUE_VAN_PLAIN),
+        "luc_than": len(LUC_THAN_PLAIN),
     }
 )
 
@@ -116,6 +119,7 @@ _LOOKUPS: MappingProxyType[str, Callable[[str, str | None], dict[str, Any] | Non
         "dung_than_role": lambda k, _: dung_than_role_plain_pair(k),
         "dung_than_method": lambda k, _: dung_than_method_plain_pair(k),
         "tue_van": lambda k, _: tue_van_plain_pair(k),
+        "luc_than": lambda k, _: luc_than_plain_pair(k),
     }
 )
 
