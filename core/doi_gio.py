@@ -120,6 +120,20 @@ MUI_BAY = "Etc/GMT-7"               # đồng hồ nơi sinh lúc ấy theo múi
 MUI_TAM = "Etc/GMT-8"               # đồng hồ nơi sinh lúc ấy chạy sớm một giờ
 _TRU_CUA_MUI = {MUI_BAY: 0, MUI_TAM: 1}
 _MUI_VIET_NAM = {MUI_CHUNG, "Asia/Saigon"}   # "Asia/Saigon" là tên cũ của cùng một múi, trình duyệt vẫn hay gửi: không nói lên miền nào
+_BI_DANH_VN = {
+    "asia/ho_chi_minh": MUI_CHUNG,
+    "asia/saigon": "Asia/Saigon",
+    "etc/gmt-7": MUI_BAY,
+    "etc/gmt-8": MUI_TAM,
+}
+
+
+def _chuan_mui(mui: str | None) -> str:
+    """Bỏ khoảng trắng thừa và chuẩn hóa hoa-thường cho 4 bí danh múi giờ Việt Nam."""
+    s = str(mui or "").strip()
+    if not s:
+        return MUI_CHUNG
+    return _BI_DANH_VN.get(s.lower(), s)
 
 _VUNG = [("Vùng Pháp kiểm soát: Hà Nội, Sài Gòn và các thành phố", MUI_TAM), ("Vùng kháng chiến", MUI_BAY)]
 _HAI_MIEN = [("Miền Nam, từ vĩ tuyến 17 trở vào", MUI_TAM), ("Miền Bắc, từ vĩ tuyến 17 trở ra", MUI_BAY)]
@@ -135,7 +149,7 @@ def phai_hoi(luc: datetime) -> list[tuple[str, str]]:
 
 def mui_dung(luc: datetime, mui: str | None) -> str:
     """Bỏ câu trả lời về nơi sinh khi nó không hợp với ngày sinh (khách sửa ngày sinh mà múi giờ cũ còn nằm lại)."""
-    mui = mui or MUI_CHUNG
+    mui = _chuan_mui(mui)
     if mui in _TRU_CUA_MUI and mui not in [m for _, m in phai_hoi(luc)]:
         return MUI_CHUNG
     return mui
@@ -143,7 +157,8 @@ def mui_dung(luc: datetime, mui: str | None) -> str:
 
 def mui_hien_tai(mui: str | None) -> str:
     """Múi giờ để tính chuyện HÔM NAY của một người: câu trả lời về đồng hồ năm sinh không áp cho bây giờ."""
-    return MUI_CHUNG if not mui or mui in _TRU_CUA_MUI else mui
+    mui = _chuan_mui(mui)
+    return MUI_CHUNG if mui in _TRU_CUA_MUI else mui
 
 
 def mui_theo_mien(luc: datetime, mui: str | None, mien: str | None) -> str:
@@ -155,15 +170,19 @@ def mui_theo_mien(luc: datetime, mui: str | None, mien: str | None) -> str:
 
 
 def o_viet_nam(mui: str | None) -> bool:
-    return (mui or MUI_CHUNG) in _MUI_VIET_NAM or mui in _TRU_CUA_MUI
+    mui = _chuan_mui(mui)
+    return mui in _MUI_VIET_NAM or mui in _TRU_CUA_MUI
 
 
 def _doc(chuoi) -> datetime | None:
     """Đọc ngày KÈM giờ. Chỉ có ngày, hay chữ không đọc được: None (nơi gọi tự báo lỗi như trước)."""
     if not isinstance(chuoi, str) or len(chuoi.strip()) <= 10:
         return None
+    s = chuoi.strip()
+    if s.endswith(("Z", "z")):
+        s = s[:-1] + "+00:00"
     try:
-        return datetime.fromisoformat(chuoi.strip().replace("Z", "+00:00"))
+        return datetime.fromisoformat(s)
     except ValueError:
         return None
 
