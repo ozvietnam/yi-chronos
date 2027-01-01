@@ -220,3 +220,39 @@ def test_yichronos_339_p2_leftovers_closed() -> None:
         r = _CLIENT.get(f"/api/wiki-12-tang/monographs/{slug}")
         assert r.status_code == 200, slug
         _check_vi_fields(r.json(), banned)
+
+
+def test_wiki_when_ast_preserved_and_internal_source_urn_normalized() -> None:
+    from api.wiki_strata12 import (
+        _clean_public_lexicon_item,
+        _clean_public_obj,
+        is_internal_source_urn,
+    )
+
+    assert is_internal_source_urn("  URN:YI:REPO:docs/a.md  ")
+    assert is_internal_source_urn("urn:yi:doc_gg:123")
+    assert is_internal_source_urn("data/rules.JSONL")
+    assert not is_internal_source_urn("urn:cts:yi:classic.001")
+    assert not is_internal_source_urn(None)
+
+    lex_internal = _clean_public_lexicon_item({"source_urn": "  URN:YI:REPO:engine/a.py ", "waves": [1]})
+    assert "source_urn" not in lex_internal
+    assert "waves" not in lex_internal
+    lex_cts = _clean_public_lexicon_item({"source_urn": "urn:cts:yi:classic.001"})
+    assert lex_cts["source_urn"] == "urn:cts:yi:classic.001"
+
+    cleaned_ast = _clean_public_obj({
+        "when_ast": {"args": [{"field": "cach_cuc_count"}]},
+        "label_vi": "Số cach_cuc_count",
+    })
+    assert cleaned_ast["when_ast"]["args"][0]["field"] == "cach_cuc_count"
+    assert "cach_cuc_count" not in cleaned_ast["label_vi"]
+
+    r = _CLIENT.get("/api/wiki-12-tang/monographs/ky-mon-bat-mon-tam-cat-tu-kinh")
+    assert r.status_code == 200
+    cards = r.json().get("rule_cards") or []
+    assert any(
+        "cach_cuc_count" in str(c.get("when_ast") or "")
+        for c in cards
+        if isinstance(c, dict)
+    )

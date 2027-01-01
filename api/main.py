@@ -5088,7 +5088,11 @@ def _clean_public_restored_text_fields(obj: dict, fields: tuple[str, ...], clean
 
 def _clean_public_restored_book_content(payload: dict) -> dict:
     """Làm sạch metadata nội bộ khỏi lexicon_4cot và homonym_warnings ở biên HTTP."""
-    from api.wiki_strata12 import _clean_public_overview_text, clean_public_source_origin
+    from api.wiki_strata12 import (
+        _clean_public_overview_text,
+        clean_public_source_origin,
+        is_internal_source_urn,
+    )
 
     lex = payload.get("lexicon_4cot")
     warns = payload.get("homonym_warnings")
@@ -5105,11 +5109,7 @@ def _clean_public_restored_book_content(payload: dict) -> dict:
             hc = item.get("hanCo")
             if isinstance(hc, dict):
                 hc_clean = {k: v for k, v in hc.items() if k != "pinStatus"}
-                su = hc_clean.get("sourceUrn")
-                if isinstance(su, str) and (
-                    su.startswith(("urn:yi:doc_gg:", "urn:yi:repo:"))
-                    or re.search(r"\.(?:md|py|jsonl?)\b", su, re.I)
-                ):
+                if is_internal_source_urn(hc_clean.get("sourceUrn")):
                     hc_clean.pop("sourceUrn", None)
                 pu = hc_clean.get("primarySourceUrl")
                 if isinstance(pu, str) and (
@@ -5150,11 +5150,7 @@ def _clean_public_restored_book_content(payload: dict) -> dict:
                         wc[side], ("domainMeaningVi", "hanViet", "sourceQuote"), _clean_public_overview_text
                     )
                     sc.pop("pinStatus", None)
-                    su = sc.get("sourceUrn")
-                    if isinstance(su, str) and (
-                        su.startswith(("urn:yi:doc_gg:", "urn:yi:repo:"))
-                        or re.search(r"\.(?:md|py|jsonl?)\b", su, re.I)
-                    ):
+                    if is_internal_source_urn(sc.get("sourceUrn")):
                         sc.pop("sourceUrn", None)
                     wc[side] = sc
             cleaned_warns.append(wc)
