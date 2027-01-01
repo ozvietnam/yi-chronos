@@ -1,7 +1,7 @@
 <script setup>
 /**
  * Gieo quẻ Mai Hoa và đọc theo thứ tự sách dặn (占卜总诀): lời Kinh, Thể và Dụng, điều nghe thấy, dáng người lúc hỏi. ADR-0044.
- * Mọi câu do máy chủ trả về từ bảng câu sách (engine/yi_wiki/mai_hoa_sach.py). Ở đây không tính thêm và không đặt thêm lời.
+ * Mọi câu cổ thư do máy chủ trả về từ bảng câu sách (engine/yi_wiki/mai_hoa_sach.py); thẻ hình ảnh dễ liên tưởng hiện đại 2027 nạp tất định từ `batQuaiHinhTuong.js` (decisions/0054).
  */
 import { ref, computed, watch, nextTick } from "vue";
 import HexagramSvg from "./diagrams/HexagramSvg.vue";
@@ -232,18 +232,26 @@ lay("/api/yi-wiki/cau-chu", (v) => { cauChu.value = v; });
         <p>Nửa quẻ đứng yên là <b>Thể</b>, chỉ {{ d.viec.the || "bên bạn" }}: quẻ {{ d.the_dung.the }}, hành {{ d.the_dung.the_hanh }}<template v-if="d.the_dung.the_suc !== 'thường'">,
           mùa này đang {{ d.the_dung.the_suc }}</template>. Nửa quẻ có hào động là <b>Dụng</b>, chỉ {{ d.viec.dung || "việc đang hỏi" }}: quẻ {{ d.the_dung.dung }}, hành {{ d.the_dung.dung_hanh }}.</p>
         <div v-if="theImagery || dungImagery" class="mh-dual-row" data-test="mai-hoa-dual-imagery">
-          <div v-if="theImagery" class="mh-dual-card">
-            <p class="mh-dual-kicker">Thể · {{ theImagery.ten }} ({{ theImagery.nhan }})</p>
+          <div v-if="theImagery && dungImagery && theImagery.ten === dungImagery.ten" class="mh-dual-card">
+            <p class="mh-dual-kicker">Thể &amp; Dụng cùng quẻ · {{ theImagery.ten }} ({{ theImagery.nhan }})</p>
             <p><b>Thiên nhiên:</b> {{ theImagery.thien_nhien }}</p>
             <p><b>Đời sống 2027:</b> {{ theImagery.doi_song_2027 }}</p>
             <p class="mh-dual-lai"><b>Cách giữ nhịp:</b> {{ theImagery.cam_lai }}</p>
           </div>
-          <div v-if="dungImagery" class="mh-dual-card">
-            <p class="mh-dual-kicker">Dụng · {{ dungImagery.ten }} ({{ dungImagery.nhan }})</p>
-            <p><b>Thiên nhiên:</b> {{ dungImagery.thien_nhien }}</p>
-            <p><b>Đời sống 2027:</b> {{ dungImagery.doi_song_2027 }}</p>
-            <p class="mh-dual-lai"><b>Cách giữ nhịp:</b> {{ dungImagery.cam_lai }}</p>
-          </div>
+          <template v-else>
+            <div v-if="theImagery" class="mh-dual-card">
+              <p class="mh-dual-kicker">Thể · {{ theImagery.ten }} ({{ theImagery.nhan }})</p>
+              <p><b>Thiên nhiên:</b> {{ theImagery.thien_nhien }}</p>
+              <p><b>Đời sống 2027:</b> {{ theImagery.doi_song_2027 }}</p>
+              <p class="mh-dual-lai"><b>Cách giữ nhịp:</b> {{ theImagery.cam_lai }}</p>
+            </div>
+            <div v-if="dungImagery" class="mh-dual-card">
+              <p class="mh-dual-kicker">Dụng · {{ dungImagery.ten }} ({{ dungImagery.nhan }})</p>
+              <p><b>Thiên nhiên:</b> {{ dungImagery.thien_nhien }}</p>
+              <p><b>Đời sống 2027:</b> {{ dungImagery.doi_song_2027 }}</p>
+              <p class="mh-dual-lai"><b>Cách giữ nhịp:</b> {{ dungImagery.cam_lai }}</p>
+            </div>
+          </template>
         </div>
         <CauMaiHoa :cau="nhe(d.the_dung.chung)" />
         <table>
@@ -394,7 +402,7 @@ lay("/api/yi-wiki/cau-chu", (v) => { cauChu.value = v; });
   line-height: 1.5;
   color: var(--read-text-soft);
 }
-.mh-dual-kicker {
+.mh-dual-card .mh-dual-kicker {
   margin: 0 0 4px;
   font-size: calc(12px * var(--reading-scale));
   font-weight: 700;
