@@ -58,7 +58,7 @@ Ngược lại, khi đọc thẳng chính văn ngay bên dưới, *Thương Hàn
 - **Nguyên tắc phân biệt biểu — lý:** Trong bệnh *Thương hàn* ngày thứ 5–7 mới gặp rêu đen (**biểu chứng tuyệt đối không bao giờ có!**). Nếu bệnh mới 1–2 ngày (*lưỡng cảm*) đã đen rêu thì **tiên lượng cực xấu**.
 - **Hai đường tiến triển khác nhau:** *Từ rêu trắng dần hóa đen ở giữa* là tà nhiệt **Thương hàn** truyền lý; *từ lưỡi đỏ dần hóa đen* là **Ôn dịch** chuyển hoại chứng!
 - **Cơ chế ngũ hành:** *Thủy lai khắc Hỏa, thủy cực tự Hỏa, Hỏa quá thán Hắc* (lửa cháy quá hóa than đen!).
-- **Tiên lượng theo vị trí:** **Đen ở đầu lưỡi còn nhẹ**, **đen ở gốc lưỡi cực nặng**, còn **đen kín cả lưỡi** thì khó cứu chữa (*tuy thần đan diệc nan cứu liễu*).
+- **Tiên lượng theo vị trí:** **Đen ở đầu lưỡi còn nhẹ**, **đen ở gốc lưỡi cực nặng**, còn **đen kín cả lưỡi** thì khó cứu chữa (*túng thần đan diệc nan cứu liệu*).
 
 ### 4. Khôi sắc thiệt tổng luận (rêu lưỡi xám — phân rạch Âm và Dương!)
 
@@ -73,7 +73,7 @@ Ngược lại, khi đọc thẳng chính văn ngay bên dưới, *Thương Hàn
 ### 5. Hồng thiệt tổng luận (lưỡi đỏ — phục nhiệt & ôn dịch)
 
 - **Phân biệt nội — ngoại:** Dẫn câu *Trọng Cảnh*: **Đông thương ư hàn, chí xuân biến vi ôn bệnh, chí hạ biến vi nhiệt bệnh** — phục nhiệt ẩn sâu ở tâm vị từ trong phát ra ngoài khiến lưỡi đỏ rực!
-- **Cảnh báo dịch tễ (Ôn dịch):** Nhận diện sắc nét đặc điểm bệnh dịch (*một vùng cả già trẻ đều phát bệnh giống nhau*) kèm lưỡi đỏ thẫm tích rêu (*nhiệt nội chưng*, phồng rộp lở loét). *(Lưu ý khảo dị: chính văn có **1 ô vuông khuyết chữ** trước cụm tế trường đoản.)*
+- **Cảnh báo dịch tễ (Ôn dịch):** Nhận diện sắc nét đặc điểm bệnh dịch (*một vùng cả già trẻ đều phát bệnh giống nhau*) kèm lưỡi đỏ thẫm tích rêu (*nhiệt nội chưng*, phồng rộp lở loét). Lưu ý khảo dị: chính văn có **1 ô vuông khuyết chữ** trước cụm *tế trường đoản*.
 - **Phép thanh nhiệt giải độc:** Tùy nhẹ nặng dùng **Đại / Tiểu Thừa Khí thang**, **Hoàng Liên Giải Độc thang**, **Tam Hoàng Thạch Cao thang** hoặc chích lể trích huyết đúng chỗ.
 
 ### 6. Tử thiệt tổng luận (lưỡi tím — tửu hậu thương hàn!)
@@ -85,15 +85,15 @@ Ngược lại, khi đọc thẳng chính văn ngay bên dưới, *Thương Hàn
 <!-- page 6 -->
 ## Phần Năm · Mi Tương Sắc, Lam Sắc & Thai Phụ (Ba Nhóm Tiên Lượng Đặc Biệt)
 
-### 7. Mi tương sắc thai thiệt tổng luận (màu tương mốc — hiệp thực thương hàn!)
+### 7. Mi tương sắc thai thiệt tổng luận (màu tương mốc — giáp thực thương hàn!)
 
-- **Nhận diện nguyên nhân:** Gặp ngay trong **1–2 ngày đầu** của chứng **thương hàn kẹp đồ ăn (hiệp thực thương hàn)** — hàn tà phạm *Thái âm*, thức ăn ứ trệ tại vị phủ!
+- **Nhận diện nguyên nhân:** Gặp ngay trong **1–2 ngày đầu** của chứng **thương hàn kẹp đồ ăn (giáp thực thương hàn)** — hàn tà phạm *Thái âm*, thức ăn ứ trệ tại vị phủ!
 - **Phép trị theo mức độ:** Rêu mỏng, đau bụng chưa tiêu chảy dùng **Quế Chi thang gia Quất — Bán — Chỉ — Phác**; đau dữ gia **Đại hoàng**; đồ lạnh không tiêu gia **Can khương — Hậu phác**.
-- **Dấu hiệu chuyển nguy:** Màu tương mốc là **vàng pha đen (*Thổ tà truyền Thủy*)** kèm môi miệng khô khát — dùng phép công hạ mạnh cũng rất khó hồi phục!
+- **Dấu hiệu chuyển nguy:** Màu tương mốc là **vàng pha đen** (*Thổ tà truyền Thủy*) kèm môi miệng khô khát — dùng phép công hạ mạnh cũng rất khó hồi phục!
 
 ### 8. Lam sắc thai thiệt tổng luận (rêu xanh lam — tuyệt hậu ngũ hành!)
 
-- **Cơ chế ngũ hành:** Xanh lam thuần là **sắc Mộc của Can** phát lộ dữ dội khi mồ hôi và hạ tả quá mức làm *vị khí kiệt, tâm hỏa suy, phế không sinh, mộc không sợ kim* — **Kim Mộc tương tính, Hỏa Thổ khí tuyệt!**
+- **Cơ chế ngũ hành:** Xanh lam thuần là **sắc Mộc của Can** phát lộ dữ dội khi mồ hôi và hạ tả quá mức làm *vị khí kiệt, tâm hỏa suy, phế không sinh, mộc không sợ kim* — **Kim Mộc tương tịnh, Hỏa Thổ khí tuyệt!**
 - **Phân định nhẹ — nặng:** *Hơi xanh hoặc thoáng vân xanh* còn cứu được bằng thuốc **ôn vị kiện tỳ điều can ích phế**; nhưng **xanh lam thuần toàn bộ** thì dù chưa lộ triệu chứng nặng khác vẫn **tử chứng**!
 
 ### 9. Nhâm thần thương hàn thiệt tổng luận (phụ lục thai phụ — phép song chẩn mặt & lưỡi!)
@@ -109,7 +109,7 @@ Ngược lại, khi đọc thẳng chính văn ngay bên dưới, *Thương Hàn
 > **Cảnh báo an toàn y khoa tuyệt đối:** *Thương Hàn Thiệt Giám* là **di sản y văn cổ thế kỷ XVII**, phục vụ nghiên cứu lịch sử y học phương Đông — **KHÔNG dùng để tự chẩn đoán hay thay thế cấp cứu hiện đại!**
 
 - **Tình trạng nguy kịch (lưỡi tím tái, xanh đen, mất nước khô nứt, hôn mê, mê sảng, chảy máu):** Trong y học hiện đại, lưỡi xanh tím / đen sạm / khô cứng có thể là dấu hiệu **thiếu oxy máu (cyanosis), sốc nhiễm trùng, suy đa tạng hoặc xuất huyết tiêu hóa nặng** — bắt buộc **đưa tới bệnh viện cấp cứu ngay lập tức**.
-- **Thai phụ sốt cao nhiễm trùng (*Nhâm thần thương hàn*):** Phải theo dõi **sản khoa — truyền nhiễm hiện đại** để bảo vệ an toàn cả mẹ và thai nhi, tuyệt đối không tự dùng bài thuốc cổ truyền công hạ hay *Đại hoàng / Phụ tử*!
+- **Thai phụ sốt cao nhiễm trùng** (*Nhâm thần thương hàn*): Phải theo dõi **sản khoa — truyền nhiễm hiện đại** để bảo vệ an toàn cả mẹ và thai nhi, tuyệt đối không tự dùng bài thuốc cổ truyền công hạ hay *Đại hoàng / Phụ tử*!
 - **Ngừng hoàn toàn thói quen uống rượu nóng giải cảm:** Chính văn cổ từ thế kỷ XVII đã ghi cảnh báo rõ việc dùng *hành gừng rượu nóng* ép mồ hôi làm nặng thêm tình trạng bệnh!
 
 ---
@@ -153,7 +153,7 @@ Ngược lại, khi đọc thẳng chính văn ngay bên dưới, *Thương Hàn
 - **4. Khôi sắc (xám — dòng 105):** Tách đôi rạch ròi giữa *trực trúng Âm kinh không rêu* (ôn kinh tán hàn) và *nhiệt truyền Tam âm rêu khô* (công hạ tiết nhiệt); lặp lại lệnh cấm uống nước lạnh nếu nghi súc huyết.
 - **5. Hồng thiệt (đỏ — dòng 117):** Phục nhiệt từ trong phát ra (*Đông thương ư hàn*) hoặc *Ôn dịch* cả vùng cùng mắc; dẫn *Hoàng Liên Giải Độc, Tam Hoàng Thạch Cao, Thừa Khí thang*.
 - **6. Tử thiệt (tím — dòng 136):** Hội chứng đặc thù *tửu hậu thương hàn* — rượu nhiệt đọng ở *Tâm bào* do uống rượu khi cảm hoặc tự ép mồ hôi bằng *hành gừng rượu nóng*!
-- **7. Mi tương sắc (tương mốc — dòng 146):** Gặp ngay 1–2 ngày đầu do *hiệp thực thương hàn* (*hàn phạm Thái âm, thực trệ vị phủ*); nặng dần thành *Thổ tà truyền Thủy* rất khó hồi phục.
+- **7. Mi tương sắc (tương mốc — dòng 146):** Gặp ngay 1–2 ngày đầu do *giáp thực thương hàn* (*hàn phạm Thái âm, thực trệ vị phủ*); nặng dần thành *Thổ tà truyền Thủy* rất khó hồi phục.
 - **8. Lam sắc (xanh lam — dòng 155):** Sắc *Mộc* của Can phát lộ khi *Hỏa Thổ khí tuyệt*; thoáng vân xanh còn cơ hội điều hòa, nhưng xanh lam thuần toàn bộ là tử chứng.
 - **9. Nhâm thần thương hàn (thai phụ — dòng 163):** Quy tắc song chẩn *diện dĩ hậu mẫu, thiệt dĩ hậu tử* (mặt xem mẹ, lưỡi xem con), lấy sự *tươi nhuận (sắc trạch)* làm thước đo sống còn!
 

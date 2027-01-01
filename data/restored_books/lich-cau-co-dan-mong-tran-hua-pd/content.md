@@ -51,7 +51,7 @@ Các quan *Tứ Khố* (Kỷ Quân, Lục Tích Hùng, Tôn Sĩ Nghị, Lục Ph
 
 Một điểm sáng hiếm có của *Đề yếu* 12/1781 là **tinh thần phản biện toán học trung thực** — các quan *Tứ Khố* không khen mù quáng mà vạch thẳng **4 sai sót định lý** trong phần *Câu cổ* của Trần Hứa:
 
-- **1. Nhầm giữa hiệu bình phương và hiệu độ dài:** Trần Hứa viết lấy bình phương *câu cổ hòa* trừ bình phương *huyền* rồi đem trừ tiếp *tích* sẽ ra *cổ huyền giảo* — *Tứ Khố* bác bỏ ngay: (a + b)^2 - 2ab = (a - b)^2 chỉ cho **bình phương hiệu**, chứ **không phải độ dài hiệu**!
+- **1. Nhầm giữa hiệu bình phương và hiệu độ dài (kèm đính chính chữ huyền bị rớt):** Trần Hứa nêu phép tính lấy hai lần bình phương cạnh huyền trừ bình phương tổng hai cạnh góc vuông (2c^2 - (a + b)^2 = (a - b)^2), tức bản chất cho ra **bình phương hiệu**, chứ **không phải ngay độ dài hiệu** nếu chưa khai căn — riêng trong *Đề yếu*, các quan hiệu đính còn bác bỏ cách chép rút gọn giữa *(a + b)^2* và *2ab* (*tích*) vì *(a + b)^2 - 2ab = a^2 + b^2 = c^2* (tức **chỉ đúng bằng bình phương cạnh huyền**, phải trừ **4ab** mới ra *(a - b)^2*!).
 - **2. Nhầm lẫn vô lý ở công thức hình vuông nội tiếp (Dung phương):** Đã dùng công thức đúng *cạnh hình vuông nội tiếp = (a × b) / (a + b)*, Trần Hứa lại viết rằng chia tích *(a × b)* cho **hiệu (a - b)** cũng ra cạnh hình vuông nội tiếp! *Tứ Khố* phản bác thẳng: cùng một tử số mà chia cho cả tổng lẫn hiệu đều bằng nhau là điều vô lý!
 - **3. Phóng đại diện tích hình vuông nội tiếp so với tam giác vuông:** Khẳng định sai rằng tích *a × b* bằng 4 lần diện tích hình vuông nội tiếp (thực ra với tam giác *3 — 4 — 5*, cạnh dung phương là **12/7 ≈ 1,714**, diện tích **144/49 ≈ 2,939** — chưa đến **1/4** của tích *3 × 4 = 12*, tức kém 1/2 diện tích tam giác 6!).
 - **4. Nhầm chu vi đường tròn nội tiếp (Dung viên):** Cho rằng tổng *câu cổ* luôn gấp đôi chu vi đường tròn nội tiếp — *Tứ Khố* chỉ rõ bán kính tròn nội tiếp là *r = (a × b) / (a + b + c)*, khác hẳn căn gốc phép chia diện tích hình tròn!
@@ -99,7 +99,7 @@ Chuyển đổi mượt mà từ *Câu cổ* cổ truyền sang **lượng giác
 
 ### Quyển 5 — Tượng hạn tuyến độ tổng mục (375 chữ Hán + 7 liên kết ảnh bảng)
 
-Tệp cuối ghi rõ nguyên lý đối xứng của góc phụ nhau (A + B = 90°): **sin(A) = cos(90° - A)** (*bình độ chính tuyến tức cao độ dư tuyến, cao độ chính tuyến tức bình độ dư tuyến*!), liệt kê cặp góc đối chiếu **1° ↔ 88°, 2° ↔ 87°, 3° ↔ 86°, 4° ↔ 85°, 5° ↔ 84°** (phần in lưới số chi tiết được lưu dưới **7 liên kết ảnh djvu trang 675–681** trên bản *Tứ Khố*!).
+Tệp cuối ghi rõ nguyên lý đối xứng của góc phụ nhau (tổng hai góc bằng 90°): **sin(A) = cos(90° - A)** (*bình độ chính tuyến tức cao độ dư tuyến, cao độ chính tuyến tức bình độ dư tuyến*!), liệt kê cặp khoảng góc đối chiếu **1° ↔ 88°, 2° ↔ 87°, 3° ↔ 86°, 4° ↔ 85°, 5° ↔ 84°** (do mỗi dòng đại diện dải *k° đến k°+1°* nên tổng hai đầu *k + (89 - k) = 89°*, chạy tới cặp giữa *44° ↔ 45°*; phần in lưới số chi tiết được lưu dưới **7 liên kết ảnh djvu trang 675–681** trên bản *Tứ Khố*!).
 
 ---
 
@@ -109,7 +109,7 @@ Tệp cuối ghi rõ nguyên lý đối xứng của góc phụ nhau (A + B = 90
 Kiểm chứng trực tiếp bốn phản biện của *Tứ Khố* trên tam giác vuông kinh điển **(a = 3, b = 4, c = 5)**:
 
 - **Câu cổ hòa bình phương trừ huyền bình phương:** (3 + 4)^2 - 5^2 = 49 - 25 = 24 = 2 × (3 × 4) (đúng bằng hai lần tích *a × b*, không phải cạnh huyền hay hiệu!).
-- **Bình phương hiệu:** (3 + 4)^2 - 2 × (3 × 4) = 49 - 24 = 25 — sai, thực tế (4 - 3)^2 = 1 (**Tứ Khố đúng** — và a^2 + b^2 - 2ab = (b - a)^2 = 1, còn (a + b)^2 - 4ab = (b - a)^2 = 1!).
+- **Bình phương hiệu (đối chiếu nguyên văn Q.3 dòng 212–214):** Do bản nguồn rớt chữ *huyền*, cụm *bội thực* của Trần Hứa thực chất là **2c^2 = 2 × 25 = 50**; lấy 50 trừ (3 + 4)^2 = 49 còn **1 = (4 - 3)^2**, khai căn ra hiệu đúng bằng **1**! Trong khi đó (3 + 4)^2 - 2 × (3 × 4) = 49 - 24 = **25 = c^2**, còn (3 + 4)^2 - 4 × (3 × 4) = 49 - 48 = **1 = (4 - 3)^2**!
 - **Hình vuông nội tiếp (Dung phương):** s = (3 × 4) / (3 + 4) = 12/7 ≈ 1,714; diện tích s^2 = 144/49 ≈ 2,939 — nhỏ hơn **1/4** tích 3 × 4 = 12 (2,939 < 3,000!). **Tứ Khố chứng minh hoàn toàn chính xác!**
 - **Đường tròn nội tiếp (Dung viên):** r = (3 × 4) / (3 + 4 + 5) = 12 / 12 = 1; chu vi 2 × pi × 1 ≈ 6,283, nhân 2 = 12,566, khác với a + b = 7 hay a + b + c = 12! **Tứ Khố hoàn toàn chính xác!**
 
@@ -120,9 +120,9 @@ Kiểm chứng trực tiếp bốn phản biện của *Tứ Khố* trên tam gi
 
 *Câu Cổ Dẫn Mông* (**1722, 29.582 chữ Hán**) nối khít hai thế kỷ phát triển hình học — thiên văn trên kệ **Lịch — Phong Thủy**:
 
-- **1. Kế thừa trực tiếp *Hồ Thỉ Toán Thuật* (1552, Đợt 125) & *Viên Dung Giảo Nghĩa* (1608, Đợt 122):** Đưa phép *câu cổ* từ hình cung tròn sang **hệ lượng giác 8 đường hoàn chỉnh**.
-- **2. Nối tiếp *Biểu Độ Thuyết* (1614, Đợt 123) & *Giản Bình Nghi Thuyết* (1611, Đợt 124):** Giải thích trọn vẹn nền tảng toán học đằng sau việc đo góc cao Mặt Trời và tính bóng nắng theo vĩ độ!
-- **3. Khép lại bằng *Bát tuyến* và *Tam tỷ lệ* (*Tam suất*):** Tạo bước đệm dễ hiểu cho người học Việt Nam trước khi bước vào *Số Lý Tinh Uẩn* (Đợt 111).
+- **1. Kế thừa trực tiếp** *Hồ Thỉ Toán Thuật* (1552, Đợt 125) và *Viên Dung Giảo Nghĩa* (1608, Đợt 122): Đưa phép *câu cổ* từ hình cung tròn sang **hệ lượng giác 8 đường hoàn chỉnh**.
+- **2. Nối tiếp** *Biểu Độ Thuyết* (1614, Đợt 123) và *Giản Bình Nghi Thuyết* (1611, Đợt 124): Giải thích trọn vẹn nền tảng toán học đằng sau việc đo góc cao Mặt Trời và tính bóng nắng theo vĩ độ!
+- **3. Khép lại bằng** *Bát tuyến* và *Tam tỷ lệ* (*Tam suất*): Tạo bước đệm dễ hiểu cho người học Việt Nam trước khi bước vào *Số Lý Tinh Uẩn* (Đợt 111).
 
 ---
 
