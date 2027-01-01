@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-la-rochefoucauld-1896-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 cách ngôn (số 68, 115, 178, 261, 262, 352) từ Maxims and Reflections upon Man (New York: Peter Eckler, 1896, Cornell University Library) về dáng vẻ khoan thai, thói quen theo tuổi, giọng điệu–ánh mắt–thần thái, nói vừa đủ ý và trân trọng giọng vùng miền.",
+  "monographs": [
+    {
+      "slug": "lr-01-khoan-thai-va-tinh-tao",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Vẻ khoan thai với thân thể giống sự tỉnh táo với trí óc",
+      "title_zh": "Maxim 68 · Grace & Good Sense",
+      "primary_source_url": "https://archive.org/details/cu31924026375521",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Grace is to the body what good sense is to the mind.",
+      "summary_vi": "Một câu ngắn mà chạm thẳng cốt lõi của Thần cốt: dáng điệu dễ chịu không mọc lên từ vẻ đẹp bẩm sinh cầu kỳ, mà từ sự cân bằng gọn gàng và tỉnh táo bên trong.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu cách ngôn cổ điển phạm vi công cộng (La Rochefoucauld, New York: Peter Eckler, 1896, Cornell University Library, Internet Archive). Chỉ dùng để tự quán sát thái độ, sự tiết chế lời nói, giọng điệu tự nhiên và nếp sống — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Mỗi dáng người có vẻ đẹp riêng; tránh so sánh cứng nhắc một chuẩn thẩm mỹ duy nhất.",
+      "author_context": {
+        "era_vi": "Pháp thế kỷ XVII — bản dịch tiếng Anh xuất bản tại New York (Peter Eckler, 1896 · Cornell University Library)",
+        "authors_vi": "François de La Rochefoucauld (Maxims and Reflections upon Man, 1896)",
+        "foundational_axioms_vi": "Vẻ khoan thai với thân thể giống sự tỉnh táo với trí óc; âm điệu, ánh mắt và thần thái nói lên nhiều không kém từ ngữ; hùng biện thật là nói đủ điều cần nói và dừng đúng lúc.",
+        "polemical_target_vi": "Thói nói dài quá mức, sự lạnh lùng hay định kiến đối với giọng vùng miền, và việc bỏ mặc nếp lệch tâm trí theo năm tháng."
+      }
+    },
+    {
+      "slug": "lr-02-nep-tam-theo-tuoi-tac",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Những nếp lệch của tâm trí hằn sâu theo tuổi như nếp nét mặt",
+      "title_zh": "Maxim 115 · Defects & Age",
+      "primary_source_url": "https://archive.org/details/cu31924026375521",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "The defects of the mind, like those of the countenance, augment with age.",
+      "summary_vi": "Gặp thẳng góc nhìn nhân tướng động của Khí sắc và Tâm & Ngôn hành: thói hay cáu gắt, hẹp hòi hay lo âu lặp lại nhiều năm sẽ dần để dấu rõ trên cách biểu lộ, nên tự chỉnh nếp sống sớm luôn có ý nghĩa.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu cách ngôn cổ điển phạm vi công cộng (La Rochefoucauld, New York: Peter Eckler, 1896, Cornell University Library, Internet Archive). Chỉ dùng để tự quán sát thái độ, sự tiết chế lời nói, giọng điệu tự nhiên và nếp sống — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tuổi tác và nếp nhăn tự nhiên đáng trân trọng; câu này nhắc việc chăm sóc thói quen chứ không chê người lớn tuổi.",
+      "author_context": {
+        "era_vi": "Pháp thế kỷ XVII — bản dịch tiếng Anh xuất bản tại New York (Peter Eckler, 1896 · Cornell University Library)",
+        "authors_vi": "François de La Rochefoucauld (Maxims and Reflections upon Man, 1896)",
+        "foundational_axioms_vi": "Vẻ khoan thai với thân thể giống sự tỉnh táo với trí óc; âm điệu, ánh mắt và thần thái nói lên nhiều không kém từ ngữ; hùng biện thật là nói đủ điều cần nói và dừng đúng lúc.",
+        "polemical_target_vi": "Thói nói dài quá mức, sự lạnh lùng hay định kiến đối với giọng vùng miền, và việc bỏ mặc nếp lệch tâm trí theo năm tháng."
+      }
+    },
+    {
+      "slug": "lr-03-xau-ho-vi-im-lang",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Không lúc nào khó nói bằng khi ta áy náy vì sự im lặng của mình",
+      "title_zh": "Maxim 178 · Silence & Speech",
+      "primary_source_url": "https://archive.org/details/cu31924026375521",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "It is never so difficult to speak as when we are ashamed of our silence.",
+      "summary_vi": "Một quan sát tinh tế về Tình thái trong đối thoại: khi bỏ lỡ cơ hội nói thật đúng lúc, lần sau càng gượng gạo hơn. Nói dịu nhẹ và kịp thời giữ cho cả mình lẫn người đối diện nhẹ lòng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu cách ngôn cổ điển phạm vi công cộng (La Rochefoucauld, New York: Peter Eckler, 1896, Cornell University Library, Internet Archive). Chỉ dùng để tự quán sát thái độ, sự tiết chế lời nói, giọng điệu tự nhiên và nếp sống — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Im lặng nghỉ ngơi lúc mệt vẫn là điều lành; chỉ cần giữ sự chân thành khi thật sự cần trao đổi.",
+      "author_context": {
+        "era_vi": "Pháp thế kỷ XVII — bản dịch tiếng Anh xuất bản tại New York (Peter Eckler, 1896 · Cornell University Library)",
+        "authors_vi": "François de La Rochefoucauld (Maxims and Reflections upon Man, 1896)",
+        "foundational_axioms_vi": "Vẻ khoan thai với thân thể giống sự tỉnh táo với trí óc; âm điệu, ánh mắt và thần thái nói lên nhiều không kém từ ngữ; hùng biện thật là nói đủ điều cần nói và dừng đúng lúc.",
+        "polemical_target_vi": "Thói nói dài quá mức, sự lạnh lùng hay định kiến đối với giọng vùng miền, và việc bỏ mặc nếp lệch tâm trí theo năm tháng."
+      }
+    },
+    {
+      "slug": "lr-04-am-dieu-anh-mat-than-thai",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Âm điệu, ánh mắt và thần thái mang sức biểu đạt ngang câu chữ",
+      "title_zh": "Maxim 261 · Tone, Eyes & Air",
+      "primary_source_url": "https://archive.org/details/cu31924026375521",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "There is as much eloquence in the tone of voice, in the eyes, and in the air of a speaker, as in his choice of words.",
+      "summary_vi": "Câu trung tâm nối thẳng bốn kênh thực chứng của Viện: lời nói hay không nằm riêng trên giấy mà sống trong Âm chủ liễm (音主斂), ánh nhìn yên tĩnh và thái độ tôn trọng người nghe lúc cất tiếng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu cách ngôn cổ điển phạm vi công cộng (La Rochefoucauld, New York: Peter Eckler, 1896, Cornell University Library, Internet Archive). Chỉ dùng để tự quán sát thái độ, sự tiết chế lời nói, giọng điệu tự nhiên và nếp sống — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Cũng vì vậy, một bức ảnh tĩnh không thể thay thế trọn vẹn cuộc trò chuyện sống động.",
+      "author_context": {
+        "era_vi": "Pháp thế kỷ XVII — bản dịch tiếng Anh xuất bản tại New York (Peter Eckler, 1896 · Cornell University Library)",
+        "authors_vi": "François de La Rochefoucauld (Maxims and Reflections upon Man, 1896)",
+        "foundational_axioms_vi": "Vẻ khoan thai với thân thể giống sự tỉnh táo với trí óc; âm điệu, ánh mắt và thần thái nói lên nhiều không kém từ ngữ; hùng biện thật là nói đủ điều cần nói và dừng đúng lúc.",
+        "polemical_target_vi": "Thói nói dài quá mức, sự lạnh lùng hay định kiến đối với giọng vùng miền, và việc bỏ mặc nếp lệch tâm trí theo năm tháng."
+      }
+    },
+    {
+      "slug": "lr-05-noi-vua-du-y",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Hùng biện thật là nói đủ điều cần nói và dừng đúng lúc",
+      "title_zh": "Maxim 262 · Concise Eloquence",
+      "primary_source_url": "https://archive.org/details/cu31924026375521",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "True eloquence consists in saying all that is necessary, and nothing but what is necessary.",
+      "summary_vi": "Sánh đôi trực tiếp với tinh thần tiết chế lời nói Á Đông (Luận Ngữ · Thuật Nhi #85): giữ câu gọn gàng, nói thẳng vào điều cần thiết và tôn trọng khoảng nghỉ giúp cuộc gặp luôn sáng rõ, không gây mệt mỏi.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu cách ngôn cổ điển phạm vi công cộng (La Rochefoucauld, New York: Peter Eckler, 1896, Cornell University Library, Internet Archive). Chỉ dùng để tự quán sát thái độ, sự tiết chế lời nói, giọng điệu tự nhiên và nếp sống — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Trò chuyện thân tình vẫn cần sự ấm áp; ngắn gọn không đồng nghĩa với cộc lốc hay lạnh nhạt.",
+      "author_context": {
+        "era_vi": "Pháp thế kỷ XVII — bản dịch tiếng Anh xuất bản tại New York (Peter Eckler, 1896 · Cornell University Library)",
+        "authors_vi": "François de La Rochefoucauld (Maxims and Reflections upon Man, 1896)",
+        "foundational_axioms_vi": "Vẻ khoan thai với thân thể giống sự tỉnh táo với trí óc; âm điệu, ánh mắt và thần thái nói lên nhiều không kém từ ngữ; hùng biện thật là nói đủ điều cần nói và dừng đúng lúc.",
+        "polemical_target_vi": "Thói nói dài quá mức, sự lạnh lùng hay định kiến đối với giọng vùng miền, và việc bỏ mặc nếp lệch tâm trí theo năm tháng."
+      }
+    },
+    {
+      "slug": "lr-06-giong-vung-mien",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Giọng quê hương đọng trong tâm trí và trái tim như trong lời nói",
+      "title_zh": "Maxim 352 · Native Accent",
+      "primary_source_url": "https://archive.org/details/cu31924026375521",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "The accent of a man's native country dwells in his mind and in his heart as well as in his speech.",
+      "summary_vi": "Câu kết cặp thứ 43 gửi gắm một nguyên tắc công bằng quan trọng khi quan sát thanh âm: chất giọng vùng miền mang theo ký ức và bản sắc văn hóa — tuyệt đối không dùng giọng địa phương để chấm điểm năng lực hay nhân cách ai.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu cách ngôn cổ điển phạm vi công cộng (La Rochefoucauld, New York: Peter Eckler, 1896, Cornell University Library, Internet Archive). Chỉ dùng để tự quán sát thái độ, sự tiết chế lời nói, giọng điệu tự nhiên và nếp sống — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu cách ngôn cổ điển phục vụ tự phản tư; không thay thế chẩn đoán y khoa hay trị liệu giọng nói.",
+      "author_context": {
+        "era_vi": "Pháp thế kỷ XVII — bản dịch tiếng Anh xuất bản tại New York (Peter Eckler, 1896 · Cornell University Library)",
+        "authors_vi": "François de La Rochefoucauld (Maxims and Reflections upon Man, 1896)",
+        "foundational_axioms_vi": "Vẻ khoan thai với thân thể giống sự tỉnh táo với trí óc; âm điệu, ánh mắt và thần thái nói lên nhiều không kém từ ngữ; hùng biện thật là nói đủ điều cần nói và dừng đúng lúc.",
+        "polemical_target_vi": "Thói nói dài quá mức, sự lạnh lùng hay định kiến đối với giọng vùng miền, và việc bỏ mặc nếp lệch tâm trí theo năm tháng."
+      }
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Khóa nhúng đủ 143 ấn phẩm PDF công cộng (tên tường minh, không glob) vào Docker."""
+"""Khóa nhúng đủ 145 ấn phẩm PDF công cộng (tên tường minh, không glob) vào Docker."""
 from __future__ import annotations
 
 import json
@@ -71,6 +71,7 @@ _EXPECTED_PDFS = (
     "nhan-tuong-john-locke-1889-v1.0.pdf",
     "nhan-tuong-james-sully-1902-v1.0.pdf",
     "nhan-tuong-jastrow-1900-v1.0.pdf",
+    "nhan-tuong-la-rochefoucauld-1896-v1.0.pdf",
     "nhan-tuong-lavater-pocket-1817-v1.0.pdf",
     "nhan-tuong-le-ky-nhac-ky-v1.0.pdf",
     "nhan-tuong-le-ky-bieu-ky-v1.0.pdf",
@@ -89,6 +90,7 @@ _EXPECTED_PDFS = (
     "nhan-tuong-luan-ngu-huong-dang-v1.0.pdf",
     "nhan-tuong-luan-ngu-nhan-uyen-v1.0.pdf",
     "nhan-tuong-luan-ngu-quy-thi-v1.0.pdf",
+    "nhan-tuong-luan-ngu-shuer-v1.0.pdf",
     "nhan-tuong-luan-ngu-thai-ba-v1.0.pdf",
     "nhan-tuong-luan-ngu-ve-linh-cong-v1.0.pdf",
     "nhan-tuong-luan-ngu-vi-chinh-v1.0.pdf",
@@ -269,7 +271,7 @@ def test_all_explicit_pd_pdfs_listed_in_dockerignore_and_dockerfile() -> None:
     dockerignore = (_ROOT / ".dockerignore").read_text(encoding="utf-8")
     dockerfile = (_ROOT / "Dockerfile").read_text(encoding="utf-8")
     deploy_yml = (_ROOT / ".github/workflows/deploy.yml").read_text(encoding="utf-8")
-    assert len(_EXPECTED_PDFS) == 143
+    assert len(_EXPECTED_PDFS) == 145
     # Cấm glob cho data/published/*.pdf để tránh lọt sách ngoài PD vào Docker
     assert "nhan-tuong-*.pdf" not in dockerfile
     assert "nhan-tuong-*.pdf" not in dockerignore
