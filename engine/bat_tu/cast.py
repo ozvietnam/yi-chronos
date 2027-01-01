@@ -148,6 +148,7 @@ def cast_bat_tu(
         year_stem=year_stem,
         gender=gender,
         birth_datetime=parsed_birth_dt,
+        timezone=timezone,
     )
 
     # ─── Cách cục, rồi dụng thần (sách: cách đặc biệt xét trước, tr. 356) ───────
