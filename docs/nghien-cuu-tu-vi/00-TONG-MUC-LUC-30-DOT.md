@@ -731,3 +731,28 @@ Giữ nguyên các mục `1–4` của mốc `100` PR ở trên để tương th
 - **`Asia/Ho_Chi_Minh`, `1990-08-14T03:50:00z`:** `clock_datetime=1990-08-14T10:50, solar_datetime=1990-08-14T10:48, Tỵ`; chuỗi lỗi `03:50:00zz` & `1990-08-14z` trả `HTTP 422` (`#1783/#1797/#1800/#1801/#1802/#1808` sống).
 - **Khép bàn giao liên viện `[NO-ACK]`:** cả 2 mục báo sang `oz/yi-bat-tu` ở Mục 27 đã được sửa trên `main` (`engine/bat_tu/cast.py:96` qua `#1779` `a25139806`; `api/bat_tu_holistic.py:103` qua `#1784` `14225721e`).
 - **Bất biến:** **`63/63`** Định Lý Gốc (`14` nhãn, `min=3`); **`31/31`** Hình Tượng Hiện Đại (`14` + `13` + `4`); `goc_khi.json` giữ trung thực **`76`** mục chưa dẫn (`chua_ro=15, nguoc=31, so_dem=19, di_kem=11`); **`GIU = {}`**.
+
+## 29. Mốc `388` PR, Tuổi Mụ Âm Lịch Thật Quanh Tết, Quét Sạch Zero-PII & `63/63` Tiêu Đề Tầng 1
+
+> **Quy ước kiểm đếm:** `376` (Mục 28) `+ 12` PR chuỗi `yi-tu-vi` đã gộp (`#1827, #1828, #1830, #1832, #1833, #1836, #1837, #1838, #1842, #1844, #1847, #1849`; các PR làn QA `ca*` như `#1806`, `#1831` vẫn tách riêng theo quy ước Mục 25–28) `= 388` PR đã gộp; **`85`** chuyên khảo (`01..85`); **`47`** ấn phẩm PDF A4 mới (`831` trang, **`17.852.458 B`** — kế thừa từ Mục 14–28). Trên `origin/main @ 1e31abcf5`, Docker nhúng tường minh **`281` PDF công cộng** (`_extract_embedded_pdf_copies`, giữ nguyên **`35` layer Stage 2**).
+
+### 29.1. Danh sách `+12` PR mới đã gộp (`#1827..#1849`)
+
+| PR | Đợt | Commit gộp (`main`) | Nội dung chính |
+| ---: | ---: | --- | --- |
+| `#1827` | 381 | `167ee3b47` | Cập nhật Tổng Mục Lục Mục 28 (mốc `376` PR, `275` PDF Docker) & khóa `test_dot381_index_376.py`. |
+| `#1828` | 382 | `23a12ea80` | Gỡ `22` hậu tố ngoặc thuật ngữ cổ khỏi tiêu đề T1 Định Lý Gốc Tử Vi (giữ `(tổng bù trừ = 0)` của `tu_hoa_tong_khong`). |
+| `#1830` | 383 | `b4e778fe0` | Chuyển `hop_hon`, `duyen_ca_nhan_endpoint`, `gia_dao` sang `nam_am_lich(birth, tz)` + `nam_am_lich_hien_tai()` (sửa lệch `+1` tuổi và năm bắt đầu trên `2027-01-01`), thêm `.strip()` và `422` Zero-PII. |
+| `#1832` | 384 | `17324c702` | Xóa sạch `logger.exception` (gồm `person_key`), biến lỗi thô và `str(e)` trong `run_all` ở `engine/tu_vi/analyzer.py` & `doc_sau_nen.py`. |
+| `#1833` | 385 | `7164bc31f` | Chuyển `engine/tu_vi/phu_the/cung_lien_quan.py` & `api/tu_vi_routes.py:1211` sang năm âm lịch, chặn `bool` & năm `<= 0`, thêm `.strip()` và đổi `_error` sang `type(e).__name__`. |
+| `#1836` | 386 | `fe2d38d42` | `normalize_aware_birth_local()` trả `clean` đã `.strip()` cho chuỗi naive hợp lệ (bảo toàn `"1990-08-14 10:30"` và chuỗi sai định dạng theo Đợt 368). |
+| `#1837` | 387 | `9a470448d` | Gỡ nốt `39` hậu tố lặp `(Môn · ...)` ở các mục liên môn trong `data/tu_vi/dinh_ly_goc_trung_dao.json` (`63/63` tiêu đề T1 sạch thuật ngữ cổ). |
+| `#1838` | 388 | `23e55ad0b` | Xóa nốt `str(e)` trả ra ở `phe_menh()` (`L864`) & `_phe_menh_sau_batch_call()` (`L980`), thêm cổng AST động theo mọi `ast.ExceptHandler.name`. |
+| `#1842` | 389 | `53a1d153e` | Quét sạch `str(e)` ở `deep_cung.py`, `phu_the/nen.py`, `van_han.py`, `concept_dict.py` và bổ sung `encoding="utf-8"` cho `cdk_cach_cuc_matcher.py`. |
+| `#1844` | 390 | `89c621b9a` | Xóa sạch `6/6` điểm `logger.exception`/biến lỗi thô ở `api/sync.py` (`L322, 611, 669, 836, 879, 1297`), kèm canary `sync_tu_vi_van_han` & `duyen_tho_bridge`. |
+| `#1847` | 391 | `41a09b6aa` | Đổi log `hermes_deep_reading_enqueue` (`api/main.py:4152`) sang `type(e).__name__` và sửa patch `api.auth.require_owner` trong `tests/test_thietban_sync_admin_err_masking.py`. |
+| `#1849` | 392 | `1e31abcf5` | Thêm giải nghĩa đời thường ngay trên 2 nhãn `HolisticTuViPanel.vue` (`Mệnh Vô Chính Diệu (ô Bản mệnh không có sao chính · đọc kèm ô đối diện)` và `Có Tuần/Triệt tại Mệnh (nhịp chững & lọc lại)`). |
+
+### 29.2. Bất biến dữ liệu & lưu ý kiểm chứng sống
+- **Bất biến:** **`63/63`** Định Lý Gốc (`14` nhãn, `min=3`, `62` mục không dấu ngoặc + `tu_hoa_tong_khong` chỉ giữ `(tổng bù trừ = 0)`); **`31/31`** Hình Tượng Hiện Đại (`14` + `13` + `4`); `goc_khi.json` giữ trung thực **`76`** mục chưa dẫn (`chua_ro=15, nguoc=31, so_dem=19, di_kem=11`); **`GIU = {}`**.
+- **Lưu ý xác thực sống `kinhdich.online`:** `/api/health` trả `200`, frontend mới `assets/index-KxYuMSHr.js` đã lên; `POST /api/tu-vi/duyen` đang tạm chạm trần `tuvi_cast` `120` lần/`3600s` (HTTP `429`), cần kiểm tra lại sau khi cửa sổ reset để xác nhận `1990-05-15` trả `tuoi_mu: 37, tu_nam: 2026`.
