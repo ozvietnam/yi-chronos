@@ -4,6 +4,7 @@ import { getSolarReturns } from "../lib/api";
 import { useActivePersonBirth } from "../stores/useActivePersonBirth.js";
 import ActivePersonBar from "./ActivePersonBar.vue";
 import { lucSinhThat } from "../lib/dongHo.js";
+import { aspectVi, bodyVi } from "../lib/astroVi.js";
 
 const SIGN_VI = {
   aries: "Bạch Dương", taurus: "Kim Ngưu", gemini: "Song Tử",
@@ -162,7 +163,7 @@ function toggleExpand(age) {
             <h5>Vị trí thiên thể</h5>
             <ul class="bodies">
               <li v-for="b in r.chart.bodies" :key="b.name">
-                <span class="bn">{{ b.name }}</span>
+                <span class="bn">{{ bodyVi(b.name) }}</span>
                 <span class="bs">{{ SIGN_GLYPH[b.sign] }} {{ SIGN_VI[b.sign] }}</span>
                 <span class="bd">{{ b.sign_degree.toFixed(1) }}°</span>
                 <span v-if="b.is_retrograde" class="retro">℞</span>
@@ -173,7 +174,7 @@ function toggleExpand(age) {
               <h5>Góc sát nhất</h5>
               <ul class="aspects">
                 <li v-for="(a, i) in topAspects(r.chart)" :key="i">
-                  <b>{{ a.body_a }}</b> {{ a.aspect_type }} <b>{{ a.body_b }}</b>
+                  <b>{{ bodyVi(a.body_a) }}</b> {{ aspectVi(a.aspect_type) }} <b>{{ bodyVi(a.body_b) }}</b>
                   <small>(sai số {{ a.orb_deg.toFixed(2) }}°)</small>
                 </li>
               </ul>
@@ -279,7 +280,7 @@ function toggleExpand(age) {
 .sr-detail .bodies { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 2px; }
 
 .sr-detail .bodies li {
-  display: grid; grid-template-columns: 70px 1fr 50px 20px;
+  display: grid; grid-template-columns: minmax(108px, auto) 1fr 50px 20px;
   font-size: 0.72rem; color: var(--read-text-soft); padding: 1px 4px;
 }
 .bn { color: var(--read-text-dim); }

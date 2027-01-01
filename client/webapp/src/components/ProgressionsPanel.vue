@@ -4,6 +4,7 @@ import { getProgressedChart, getProgressedMoonTimeline } from "../lib/api";
 import { useActivePersonBirth } from "../stores/useActivePersonBirth.js";
 import ActivePersonBar from "./ActivePersonBar.vue";
 import { lucSinhThat } from "../lib/dongHo.js";
+import { bodyVi, elementVi } from "../lib/astroVi.js";
 
 const SIGN_VI = {
   aries: "Bạch Dương", taurus: "Kim Ngưu", gemini: "Song Tử",
@@ -130,8 +131,8 @@ function fmtDate(iso) {
     </div>
 
     <p class="pr-note">
-      Mỗi ngày sau sinh tượng trưng cho một năm sống. Tracking <b>Mặt Trăng tiến triển</b>
-      cho biết "chương cảm xúc" anh đang sống — đổi cung mỗi ~2.5 năm.
+      Mỗi ngày sau sinh tượng trưng cho một năm sống. Theo dõi <b>Mặt Trăng tiến triển</b>
+      cho biết "chương cảm xúc" bạn đang sống — đổi cung mỗi ~2,5 năm.
     </p>
 
     <ActivePersonBar />
@@ -214,14 +215,14 @@ function fmtDate(iso) {
         <div class="cs-cell">
           <span>Nguyên tố trội</span>
           <strong :style="{ color: ELEMENT_COLOR[chartData.chart.dominant_element] }">
-            {{ chartData.chart.dominant_element }}
+            {{ elementVi(chartData.chart.dominant_element) }}
           </strong>
         </div>
       </div>
 
       <ul v-if="chartData" class="bodies-list">
         <li v-for="b in chartData.chart.bodies" :key="b.name">
-          <span class="bn">{{ b.name }}</span>
+          <span class="bn">{{ bodyVi(b.name) }}</span>
           <span class="bs">{{ SIGN_GLYPH[b.sign] }} {{ SIGN_VI[b.sign] }}</span>
           <span class="bd">{{ b.sign_degree.toFixed(1) }}°</span>
           <span v-if="b.is_retrograde" class="retro">℞</span>
@@ -318,7 +319,7 @@ function fmtDate(iso) {
   background: var(--read-overlay-subtle); border-radius: 6px; padding: 8px;
 }
 .bodies-list li {
-  display: grid; grid-template-columns: 70px 1fr 50px 20px;
+  display: grid; grid-template-columns: minmax(108px, auto) 1fr 50px 20px;
   font-size: 0.74rem; color: var(--read-text-soft); padding: 1px 4px;
 }
 .bn { color: var(--read-text-dim); }

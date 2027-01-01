@@ -4,6 +4,7 @@ import { getLunarReturns } from "../lib/api";
 import { useActivePersonBirth } from "../stores/useActivePersonBirth.js";
 import ActivePersonBar from "./ActivePersonBar.vue";
 import { lucSinhThat } from "../lib/dongHo.js";
+import { bodyVi } from "../lib/astroVi.js";
 
 const SIGN_VI = {
   aries: "Bạch Dương", taurus: "Kim Ngưu", gemini: "Song Tử",
@@ -77,7 +78,7 @@ function fmtDateTime(iso) {
     </div>
 
     <p class="lr-note">
-      Mỗi 27 ngày, Mặt Trăng quay về vị trí lúc anh sinh. Mỗi return tạo
+      Mỗi 27 ngày, Mặt Trăng quay về vị trí lúc bạn sinh. Mỗi kỳ quay về tạo
       một "tháng cá nhân" với chủ đề riêng. Dùng để lên kế hoạch ngắn hạn.
     </p>
 
@@ -119,7 +120,7 @@ function fmtDateTime(iso) {
         <div v-if="expanded === r.index" class="detail">
           <ul class="b-list">
             <li v-for="b in r.chart.bodies" :key="b.name">
-              <span class="bn">{{ b.name }}</span>
+              <span class="bn">{{ bodyVi(b.name) }}</span>
               <span class="bs">{{ SIGN_GLYPH[b.sign] }} {{ SIGN_VI[b.sign] }}</span>
               <span class="bd">{{ b.sign_degree.toFixed(1) }}°</span>
               <span v-if="b.is_retrograde" class="retro">℞</span>
@@ -199,7 +200,7 @@ function fmtDateTime(iso) {
   gap: 2px;
 }
 .b-list li {
-  display: grid; grid-template-columns: 70px 1fr 50px 20px;
+  display: grid; grid-template-columns: minmax(108px, auto) 1fr 50px 20px;
   font-size: 0.74rem; padding: 1px 4px;
   background: transparent; border: none; cursor: default;
 }
