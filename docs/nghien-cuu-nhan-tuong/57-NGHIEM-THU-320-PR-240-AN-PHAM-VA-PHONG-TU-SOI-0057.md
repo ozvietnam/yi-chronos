@@ -30,7 +30,7 @@
 
 - **PR `#1936` (`08df25dbe`, ĐÃ GỘP):** Dựng `nhanTuongLocalAnalyzer.js`, `localMirrorBridge.js`, `LocalSelfMirrorStudio.vue`, thẻ `ht-local-mirror-bridge` trên `TrangHoiTuPanel.vue`, và `docs/decisions/0057-phong-tu-soi-cuc-bo-va-dung-mo-sach-sau-240.md`.
 - **PR `#1945` (`21eee3c87`, ĐẠT kiểm toán, đang chờ CI):** Nối `<LocalSelfMirrorStudio>` vào `NhanTuongPanel.vue`, nối `@open-page="onOpenPage"` tại `App.vue:1009`, gỡ sạch luồng gửi ảnh cũ (`+96/-777` dòng, `0` `/phan-tich-anh`, `0` `FormData`).
-- **PR `#1946` (`752bd42e1`, đang chờ soát delta & CI):** Kéo-thả cảm ứng Tam Đình/Ngũ Nhạc (đã kiểm trình duyệt thật: `32% → 22%` không nhảy Ngũ Nhạc), hình nền bàn tay SVG, 3 mẫu vân tay SVG, `v-show` giữ ref kính lúp, nút sao chép tóm tắt & tải lịch 7 ngày `.ics`, đổi nhãn tab sang `"Phòng Tự Soi cục bộ (không gửi ảnh đi)"`, vá tương phản 3 đường chỉ tay & cỡ ô checkbox trên cả 3 theme.
+- **PR `#1946` (`752bd42e1`, ĐẠT kiểm toán, đang chờ CI):** Kéo-thả cảm ứng Tam Đình/Ngũ Nhạc (đã kiểm trình duyệt thật: `32% → 22%` không nhảy Ngũ Nhạc), hình nền bàn tay SVG, 3 mẫu vân tay SVG, `v-show` giữ ref kính lúp, nút sao chép tóm tắt & tải lịch 7 ngày `.ics`, đổi nhãn tab sang `"Phòng Tự Soi cục bộ (không gửi ảnh đi)"`, vá tương phản 3 đường chỉ tay & cỡ ô checkbox trên cả 3 theme.
 - **PR `#1953` (`79310ec6d`, ĐẠT kiểm toán, đang chờ CI):** `POST /api/nhan-tuong/phan-tich-anh` ngừng đọc body và trả thẳng **`HTTP 410 Gone`** kèm `Cache-Control: no-store`, `X-Content-Type-Options: nosniff`, `local_only_mode: true` (`47/47` pytest xanh).
 
 ## 3. Ghi chú kiểm chứng & dọn dẹp tiếp theo
