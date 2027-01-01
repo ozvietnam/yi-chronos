@@ -7,7 +7,7 @@
 
 ## Chương 1 · Tin hết vào sách cổ chẳng bằng không đọc sách mà tự quan sát
 
-> 孟子曰：「盡信《書》，則不如無《書》。
+> 盡信《書》，則不如無《書》。
 
 **Dẫn đọc & Dịch ý tiếng Việt:** Kim chỉ nam phản biện của toàn bộ kệ 94 ấn phẩm: đọc tư liệu xưa luôn phải tách điều nhân văn còn sống khỏi thiên kiến thời đại, giữ **Tâm & Ngôn hành** tỉnh táo khi đối chiếu với thực tế hôm nay.
 
@@ -82,7 +82,7 @@
 
 ## Chương 6 · Nuôi dưỡng tâm trí tốt nhất là giản lược bớt những ham muốn dư thừa
 
-> 孟子曰：「養心莫善於寡欲。
+> 養心莫善於寡欲。
 
 **Dẫn đọc & Dịch ý tiếng Việt:** Câu kết cặp thứ 47 sánh đôi cùng *Charles Lamb* (#94): bớt ồn ào, bớt đua tranh không cần thiết giúp tâm trí nhẹ bẫng, giấc ngủ sâu hơn và **Khí sắc** ngày một dịu sáng.
 

@@ -39,7 +39,7 @@
 
 > A CLEAR fire, a clean hearth, and the rigour of the game.
 
-**Dẫn đọc & Dịch ý tiếng Việt:** Môi trường sống và **Thần cốt** nâng đỡ lẫn nhau: góc ngồi thoáng sạch, ánh sáng đủ rõ và tinh thần tập trung chơi–làm trọn vẹn giúp nét mặt sáng táo và ít mệt mỏi.
+**Dẫn đọc & Dịch ý tiếng Việt:** Môi trường sống và **Thần cốt** nâng đỡ lẫn nhau: góc ngồi thoáng sạch, ánh sáng đủ rõ và tinh thần tập trung chơi–làm trọn vẹn giúp nét mặt tỉnh táo và ít mệt mỏi.
 
 **Từ điển 4 cột**
 
