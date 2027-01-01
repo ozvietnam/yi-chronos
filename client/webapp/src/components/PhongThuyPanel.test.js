@@ -467,6 +467,12 @@ it("hiển thị gợi ý độ lệch từ Việt Nam và tỷ lệ nền vùng
   expect(ptNote).toContain("55,56%");
   expect(ptNote).toContain("44,44%");
   expect(ptNote).toContain("22,64%");
+  const dualCards = host.querySelectorAll('[data-test="phong-thuy-dual-imagery"] .pt-dual-card');
+  expect(dualCards.length).toBe(2);
+  expect(dualCards[0].textContent).toContain("Cung hướng nhà · Quẻ Ly");
+  expect(dualCards[0].textContent).toContain("Thiên nhiên:");
+  expect(dualCards[0].textContent).toContain("Đời sống 2027:");
+  expect(dualCards[1].textContent).toContain("Cung phi gia chủ · Quẻ Khảm");
 });
 
 it("bảng quét 10 ngày Tết hiện nút xuất gói .ics và cảnh báo trùng hướng Hạc Thần", async () => {

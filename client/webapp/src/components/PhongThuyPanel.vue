@@ -1,10 +1,26 @@
 <script setup>
 import { ref, computed, watch } from "vue";
 import { loiDeHieu } from "../lib/loiDeHieu.js";
+import { layHinhTuongQuai } from "../lib/batQuaiHinhTuong.js";
 import { buildTetScanShareText, downloadTetDayIcs, downloadTetMultiDayIcs } from "../lib/tetIcsExport.js";
 import { activePerson } from "../stores/userDataStore.js";
 
 const activeTab = ref("duong_trach");
+const ptDualCards = computed(() => {
+  const dt = dtResult.value;
+  if (!dt) return [];
+  const facing = layHinhTuongQuai(dt.la_ban?.quai);
+  const cungLabel = String(dt.bat_trach?.cung_phi?.label || "").trim();
+  const cungToken = cungLabel ? cungLabel.split(/\s|\(/)[0] : "";
+  const kua = layHinhTuongQuai(cungToken);
+  if (facing && kua && facing.so === kua.so) {
+    return [{ key: "same", role: "Hướng nhà & Cung phi cùng quẻ", data: facing }];
+  }
+  const out = [];
+  if (facing) out.push({ key: "facing", role: "Cung hướng nhà", data: facing });
+  if (kua) out.push({ key: "kua", role: "Cung phi gia chủ", data: kua });
+  return out;
+});
 const form = ref({
   facing_deg: 180,
   birth_year: 1988,
@@ -542,6 +558,17 @@ async function copyXongDatSummary() {
             <p class="pt-muted">{{ dtResult.bat_trach.du_nien.goi_y }}</p>
             <p class="pt-muted">{{ dtResult.bat_trach.base_rate_note }}</p>
           </article>
+        </div>
+
+        <div v-if="ptDualCards.length" class="pt-dual-imagery" data-test="phong-thuy-dual-imagery">
+          <div v-for="card in ptDualCards" :key="card.key" class="pt-dual-card">
+            <p class="pt-dual-kicker">{{ card.role }} · Quẻ {{ card.data.ten }} ({{ card.data.nhan }})</p>
+            <div class="pt-dual-grid">
+              <p><strong>Thiên nhiên:</strong> {{ card.data.thien_nhien }}</p>
+              <p><strong>Đời sống 2027:</strong> {{ card.data.doi_song_2027 }}</p>
+            </div>
+            <p class="pt-dual-lai"><strong>Cách giữ nhịp:</strong> {{ card.data.cam_lai }}</p>
+          </div>
         </div>
 
         <article class="pt-card pt-loshu-wrap">
@@ -1097,6 +1124,42 @@ async function copyXongDatSummary() {
 .pt-compass-ptr { fill: var(--read-vermilion, #b8321f); }
 .pt-compass-tail { fill: var(--read-han, #e8be5a); opacity: 0.65; }
 .pt-score { font-size: 1.5rem; font-weight: 700; color: var(--read-jade-soft, #9ecbb3); margin: 4px 0; }
+.pt-dual-imagery {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 10px;
+}
+.pt-dual-card {
+  padding: 11px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
+  border-left: 3px solid var(--read-rule, #d9a944);
+  background: var(--read-bg-soft, #16110d);
+}
+.pt-dual-card .pt-dual-kicker {
+  margin: 0 0 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--read-heading, #fffaf0);
+}
+.pt-dual-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 6px 14px;
+}
+.pt-dual-card p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--read-text-soft, #e0d2bc);
+}
+.pt-dual-card .pt-dual-lai {
+  margin-top: 6px;
+  color: var(--read-text, #f0e6d5);
+}
 .pt-loshu-wrap { margin-top: 12px; }
 .pt-loshu-grid {
   display: grid;
