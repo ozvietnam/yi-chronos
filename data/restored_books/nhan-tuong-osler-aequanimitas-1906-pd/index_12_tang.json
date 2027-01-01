@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-osler-aequanimitas-1906-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Aequanimitas & Teacher and Student (Sir William Osler, London 1906) về sự điềm tĩnh giữa áp lực, rèn luyện đều đặn, làm chủ thần kinh, bớt kỳ vọng cực đoan và giữ khoảng lặng giữa chốn ồn ào.",
+  "monographs": [
+    {
+      "slug": "osler-01-dinh-tinh-giua-bao",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Điềm tĩnh nghĩa là đầu óc sáng rõ giữa lúc sóng gió",
+      "title_zh": "Aequanimitas (1889 / 1906)",
+      "primary_source_url": "https://archive.org/details/b24757779",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Imperturbability means coolness and presence of mind under all circumstances, calmness amid storm, clearness of judgment in moments of grave peril",
+      "summary_vi": "Ngay trang mở đầu bài diễn từ kinh điển, Osler mô tả phẩm chất Thần cốt mà người bệnh và đồng nghiệp tin cậy nhất: không phải gương mặt vô cảm lạnh lùng, mà là sự điềm nhiên sáng suốt giúp mọi người quanh mình bớt hoang mang.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu lịch sử y học – nhân văn phạm vi công cộng (Sir William Osler, London, H. K. Lewis, 1906, Internet Archive). Chỉ dùng để tự quán sát sự điềm tĩnh giữa áp lực, kiên nhẫn với người quanh mình và nếp sống yên ổn — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Điềm tĩnh không đồng nghĩa kìm nén cảm xúc; đó là tạm lùi một nhịp để phán đoán rõ hơn.",
+      "author_context": {
+        "era_vi": "Anh – Bắc Mỹ đầu thế kỷ XX (London: H. K. Lewis, ấn bản 2 năm 1906; bản in đầu 1904 · Internet Archive)",
+        "authors_vi": "Sir William Osler (Aequanimitas & Teacher and Student)",
+        "foundational_axioms_vi": "Sự điềm tĩnh trước biến cố đến từ việc giữ vững nhịp thở và hệ thần kinh, rèn luyện đều đặn qua thực hành, bớt đòi hỏi quá mức nơi người khác và nuôi sự yên tĩnh giữa cuộc sống ồn ào.",
+        "polemical_target_vi": "Thái độ hoảng loạn cuống quýt làm mất niềm tin nơi người đối diện, đòi hỏi hoàn hảo quá mức và tâm lý căng thẳng vì tiếng ồn thường trực."
+      }
+    },
+    {
+      "slug": "osler-02-ren-luyen-deu-dan",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Sự điềm tĩnh có thể bồi đắp qua thực hành và kinh nghiệm",
+      "title_zh": "Aequanimitas (1889 / 1906)",
+      "primary_source_url": "https://archive.org/details/b24757779",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Education, however, will do much ; and with practice and experience the majority of you may expect to attain to a fair measure.",
+      "summary_vi": "Khác hẳn quan điểm định mệnh cứng nhắc của tướng học cũ, Osler khẳng định đại đa số mọi người đều rèn được phong thái vững vàng qua trải nghiệm từng ngày — đặt hành vi học hỏi lên trước mọi nét mặt bẩm sinh.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu lịch sử y học – nhân văn phạm vi công cộng (Sir William Osler, London, H. K. Lewis, 1906, Internet Archive). Chỉ dùng để tự quán sát sự điềm tĩnh giữa áp lực, kiên nhẫn với người quanh mình và nếp sống yên ổn — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Không dùng một phản ứng lúng túng ban đầu để dán nhãn tính cách cả đời.",
+      "author_context": {
+        "era_vi": "Anh – Bắc Mỹ đầu thế kỷ XX (London: H. K. Lewis, ấn bản 2 năm 1906; bản in đầu 1904 · Internet Archive)",
+        "authors_vi": "Sir William Osler (Aequanimitas & Teacher and Student)",
+        "foundational_axioms_vi": "Sự điềm tĩnh trước biến cố đến từ việc giữ vững nhịp thở và hệ thần kinh, rèn luyện đều đặn qua thực hành, bớt đòi hỏi quá mức nơi người khác và nuôi sự yên tĩnh giữa cuộc sống ồn ào.",
+        "polemical_target_vi": "Thái độ hoảng loạn cuống quýt làm mất niềm tin nơi người đối diện, đòi hỏi hoàn hảo quá mức và tâm lý căng thẳng vì tiếng ồn thường trực."
+      }
+    },
+    {
+      "slug": "osler-03-lam-chu-than-kinh",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Bước đầu tiên là giữ hệ thần kinh và hơi thở trong tay mình",
+      "title_zh": "Aequanimitas (1889 / 1906)",
+      "primary_source_url": "https://archive.org/details/b24757779",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "The first essential is to have your nerves well in hand.",
+      "summary_vi": "Một câu ngắn sắc gọn chạm thẳng vào mối nối giữa Khí sắc và Âm chủ liễm (音主斂): khi nhịp tim và hơi thở gấp gáp, giọng dễ cao vút và nét mặt co căng; hạ chậm ba nhịp thở trước khi cất lời là cách giữ thần kinh vững lại nhanh nhất.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu lịch sử y học – nhân văn phạm vi công cộng (Sir William Osler, London, H. K. Lewis, 1906, Internet Archive). Chỉ dùng để tự quán sát sự điềm tĩnh giữa áp lực, kiên nhẫn với người quanh mình và nếp sống yên ổn — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Nếu căng thẳng kéo dài ảnh hưởng giấc ngủ hoặc công việc, nên chia sẻ cùng chuyên gia y tế.",
+      "author_context": {
+        "era_vi": "Anh – Bắc Mỹ đầu thế kỷ XX (London: H. K. Lewis, ấn bản 2 năm 1906; bản in đầu 1904 · Internet Archive)",
+        "authors_vi": "Sir William Osler (Aequanimitas & Teacher and Student)",
+        "foundational_axioms_vi": "Sự điềm tĩnh trước biến cố đến từ việc giữ vững nhịp thở và hệ thần kinh, rèn luyện đều đặn qua thực hành, bớt đòi hỏi quá mức nơi người khác và nuôi sự yên tĩnh giữa cuộc sống ồn ào.",
+        "polemical_target_vi": "Thái độ hoảng loạn cuống quýt làm mất niềm tin nơi người đối diện, đòi hỏi hoàn hảo quá mức và tâm lý căng thẳng vì tiếng ồn thường trực."
+      }
+    },
+    {
+      "slug": "osler-04-khong-ky-vong-qua-muc",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Bí quyết giữ tâm bình hòa: đừng đòi hỏi quá mức nơi người khác",
+      "title_zh": "Aequanimitas (1889 / 1906)",
+      "primary_source_url": "https://archive.org/details/b24757779",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "One of the first essentials in securing a good-natured equanimity is not to expect too much of the people amongst whom you dwell.",
+      "summary_vi": "Lời khuyên đầy nhân hậu soi thẳng vào tầng Tình thái: phần lớn vẻ mặt cau có hay lời gắt gỏng sinh ra khi ta đòi hỏi người xung quanh phải hoàn hảo theo ý mình. Giảm kỳ vọng cực đoan giúp ánh mắt dịu xuống và cuộc trò chuyện dễ thở hơn hẳn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu lịch sử y học – nhân văn phạm vi công cộng (Sir William Osler, London, H. K. Lewis, 1906, Internet Archive). Chỉ dùng để tự quán sát sự điềm tĩnh giữa áp lực, kiên nhẫn với người quanh mình và nếp sống yên ổn — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Kiên nhẫn không có nghĩa chấp nhận sự thiếu tôn trọng; ranh giới rõ ràng luôn cần thiết.",
+      "author_context": {
+        "era_vi": "Anh – Bắc Mỹ đầu thế kỷ XX (London: H. K. Lewis, ấn bản 2 năm 1906; bản in đầu 1904 · Internet Archive)",
+        "authors_vi": "Sir William Osler (Aequanimitas & Teacher and Student)",
+        "foundational_axioms_vi": "Sự điềm tĩnh trước biến cố đến từ việc giữ vững nhịp thở và hệ thần kinh, rèn luyện đều đặn qua thực hành, bớt đòi hỏi quá mức nơi người khác và nuôi sự yên tĩnh giữa cuộc sống ồn ào.",
+        "polemical_target_vi": "Thái độ hoảng loạn cuống quýt làm mất niềm tin nơi người đối diện, đòi hỏi hoàn hảo quá mức và tâm lý căng thẳng vì tiếng ồn thường trực."
+      }
+    },
+    {
+      "slug": "osler-05-kien-nhan-va-nhan-hau",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Kiên nhẫn vô hạn và lòng nhân hậu với những người đồng hành",
+      "title_zh": "Aequanimitas (1889 / 1906)",
+      "primary_source_url": "https://archive.org/details/b24757779",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Hence the need of an infinite patience and of an ever-tender charity",
+      "summary_vi": "Đoạn viết nhắc chúng ta đặt mình vào vị trí người đối diện trước khi vội nhận xét ngoại hình hay thái độ của họ: ai cũng có ngày thiếu ngủ, nỗi lo riêng hay gánh nặng không nói ra được qua một khung hình.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu lịch sử y học – nhân văn phạm vi công cộng (Sir William Osler, London, H. K. Lewis, 1906, Internet Archive). Chỉ dùng để tự quán sát sự điềm tĩnh giữa áp lực, kiên nhẫn với người quanh mình và nếp sống yên ổn — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu nhân văn văn hóa; không dùng làm chuẩn phán xét đạo đức hay bệnh lý.",
+      "author_context": {
+        "era_vi": "Anh – Bắc Mỹ đầu thế kỷ XX (London: H. K. Lewis, ấn bản 2 năm 1906; bản in đầu 1904 · Internet Archive)",
+        "authors_vi": "Sir William Osler (Aequanimitas & Teacher and Student)",
+        "foundational_axioms_vi": "Sự điềm tĩnh trước biến cố đến từ việc giữ vững nhịp thở và hệ thần kinh, rèn luyện đều đặn qua thực hành, bớt đòi hỏi quá mức nơi người khác và nuôi sự yên tĩnh giữa cuộc sống ồn ào.",
+        "polemical_target_vi": "Thái độ hoảng loạn cuống quýt làm mất niềm tin nơi người đối diện, đòi hỏi hoàn hảo quá mức và tâm lý căng thẳng vì tiếng ồn thường trực."
+      }
+    },
+    {
+      "slug": "osler-06-yen-tinh-giua-on-ao",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Khó nhất là giữ lòng yên giữa chốn bận rộn và ồn ào",
+      "title_zh": "Teacher and Student (1906)",
+      "primary_source_url": "https://archive.org/details/b24757779",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "It is so difficult to be still amidst bustle, to be quiet amidst noise",
+      "summary_vi": "Trích từ bài diễn từ Teacher and Student cùng tập sách — điểm gặp trọn vẹn với Trang Tử · Dưỡng Sinh Chủ (#73) và tầng cao nhất Tâm & Ngôn hành: bình yên thật không đợi rời khỏi thành phố, mà đến từ khả năng chừa khoảng lặng nhỏ ngay giữa đời bận.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu lịch sử y học – nhân văn phạm vi công cộng (Sir William Osler, London, H. K. Lewis, 1906, Internet Archive). Chỉ dùng để tự quán sát sự điềm tĩnh giữa áp lực, kiên nhẫn với người quanh mình và nếp sống yên ổn — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu lịch sử y học – triết học sống phục vụ tự phản tư; không thay chẩn đoán y khoa.",
+      "author_context": {
+        "era_vi": "Anh – Bắc Mỹ đầu thế kỷ XX (London: H. K. Lewis, ấn bản 2 năm 1906; bản in đầu 1904 · Internet Archive)",
+        "authors_vi": "Sir William Osler (Aequanimitas & Teacher and Student)",
+        "foundational_axioms_vi": "Sự điềm tĩnh trước biến cố đến từ việc giữ vững nhịp thở và hệ thần kinh, rèn luyện đều đặn qua thực hành, bớt đòi hỏi quá mức nơi người khác và nuôi sự yên tĩnh giữa cuộc sống ồn ào.",
+        "polemical_target_vi": "Thái độ hoảng loạn cuống quýt làm mất niềm tin nơi người đối diện, đòi hỏi hoàn hảo quá mức và tâm lý căng thẳng vì tiếng ồn thường trực."
+      }
+    }
+  ]
+}
