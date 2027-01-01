@@ -5104,7 +5104,10 @@ def _clean_public_restored_book_content(payload: dict) -> dict:
             if isinstance(hc, dict):
                 hc_clean = {k: v for k, v in hc.items() if k != "pinStatus"}
                 su = hc_clean.get("sourceUrn")
-                if isinstance(su, str) and su.startswith("urn:yi:doc_gg:"):
+                if isinstance(su, str) and (
+                    su.startswith(("urn:yi:doc_gg:", "urn:yi:repo:"))
+                    or re.search(r"\.(?:md|py|jsonl?)\b", su, re.I)
+                ):
                     hc_clean.pop("sourceUrn", None)
                 pu = hc_clean.get("primarySourceUrl")
                 if isinstance(pu, str) and (
@@ -5146,7 +5149,10 @@ def _clean_public_restored_book_content(payload: dict) -> dict:
                     )
                     sc.pop("pinStatus", None)
                     su = sc.get("sourceUrn")
-                    if isinstance(su, str) and su.startswith("urn:yi:doc_gg:"):
+                    if isinstance(su, str) and (
+                        su.startswith(("urn:yi:doc_gg:", "urn:yi:repo:"))
+                        or re.search(r"\.(?:md|py|jsonl?)\b", su, re.I)
+                    ):
                         sc.pop("sourceUrn", None)
                     wc[side] = sc
             cleaned_warns.append(wc)
