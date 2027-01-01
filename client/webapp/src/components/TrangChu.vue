@@ -22,6 +22,7 @@ import GopY from "./GopY.vue";
 import HopTranhSao from "./HopTranhSao.vue";
 import LaSoLuoi from "./LaSoLuoi.vue";
 import LuuNguyet2027Card from "./LuuNguyet2027Card.vue";
+import TongVan2027Card from "./TongVan2027Card.vue";
 import MuoiHaiCung from "./MuoiHaiCung.vue";
 import ONgaySinh from "./ONgaySinh.vue";
 import PheuMoKhoa from "./PheuMoKhoa.vue";
@@ -314,6 +315,12 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
       </div>
       <div class="tc-tet-luu-nguyet">
         <LuuNguyet2027Card :birth-datetime-local="activePerson?.birth_datetime_local?.slice(0, 16) || ''" />
+      </div>
+      <div class="tc-tet-tong-van">
+        <TongVan2027Card
+          :birth-datetime-local="activePerson?.birth_datetime_local?.slice(0, 16) || ''"
+          :gender="activePerson?.gender || 'nam'"
+        />
       </div>
     </section>
 
@@ -961,7 +968,8 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
   border-color: var(--read-rule);
   color: var(--read-heading);
 }
-.tc-tet-luu-nguyet {
+.tc-tet-luu-nguyet,
+.tc-tet-tong-van {
   flex: 1 1 100%;
   min-width: 0;
 }
