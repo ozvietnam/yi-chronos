@@ -861,7 +861,7 @@ Mỗi phần 120–220 chữ, chia 2–3 đoạn. Trả về đúng một JSON, 
                  {"role": "user", "content": full_user_prompt}],
                 temperature=0.7, max_tokens=4000)
         except Exception as e:
-            return {"status": "error", "message": str(e)}
+            return {"status": "error", "message": f"Chưa viết được bài ({type(e).__name__})."}
 
         # Không đọc được JSON thì giữ nguyên bài chữ, còn hơn bỏ bài đã viết xong.
         du_kien = self._du_kien()
@@ -977,7 +977,7 @@ Trả JSON đúng các khoá sau:
                  {"role": "user", "content": user_prompt}],
                 temperature=0.5, max_tokens=32000)  # phần nghĩ ẩn ăn nhiều hơn phần viết
         except Exception as e:  # mọi nhà hỏng hoặc trả rỗng
-            return None, None, 0, 0.0, str(e)
+            return None, None, 0, 0.0, type(e).__name__
 
         content = resp.content
         parsed = boc_json(content)
