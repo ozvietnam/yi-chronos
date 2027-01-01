@@ -158,6 +158,18 @@ const THAP_THAN_COLOR = {
 
 // ── Actions ──────────────────────────────────────────────────────────────────
 
+function activeBirthLocation() {
+  const p = activePerson.value || {};
+  const rawProv = p.birth_province || p.birth_place || "";
+  const birthProvince = typeof rawProv === "string" && rawProv.trim() ? rawProv.trim() : null;
+  const rawLon = p.birth_longitude;
+  const numLon = (rawLon !== null && rawLon !== undefined && rawLon !== "" && typeof rawLon !== "boolean")
+    ? Number(rawLon)
+    : Number.NaN;
+  const birthLongitude = Number.isFinite(numLon) && numLon >= -180 && numLon <= 180 ? numLon : null;
+  return { birthProvince, birthLongitude };
+}
+
 async function castAll() {
   if (!inputBirth.value) {
     errorMsg.value = "Cần nhập datetime sinh thần.";
@@ -170,12 +182,15 @@ async function castAll() {
   holisticData.value = null;
   copyTuTruStatus.value = "";
   const seq = (holisticSeq += 1);
+  const { birthProvince, birthLongitude } = activeBirthLocation();
   try {
     const [bt, hl, hol] = await Promise.all([
       castBatTu({
         birthDatetimeLocal: inputBirth.value,
         timezone: inputTimezone.value,
         gender: inputGender.value,
+        birthProvince,
+        birthLongitude,
       }),
       castHaLac({
         birthDatetimeLocal: inputBirth.value,
@@ -186,6 +201,8 @@ async function castAll() {
         birthDatetimeLocal: inputBirth.value,
         timezone: inputTimezone.value,
         gender: inputGender.value,
+        birthProvince,
+        birthLongitude,
       }).catch(() => null),
     ]);
     batTuData.value = bt.bat_tu_state;
@@ -423,7 +440,7 @@ const orderedPillars = computed(() => {
   return ["year", "month", "day", "hour"].map((pos) => ps[pos]);
 });
 
-function buildBatTuShareText(bt, hl) {
+function buildBatTuShareText(bt, hl, holistic = null) {
   const ps = bt?.tu_tru?.pillars;
   if (!ps) return "";
   const fmt = (p) => (p?.stem && p?.branch ? `${p.stem} ${p.branch}` : "");
@@ -453,12 +470,15 @@ function buildBatTuShareText(bt, hl) {
     ht?.name_vi ? `Hậu Thiên ${ht.name_vi}${ht.nguyen_duong_line ? ` (hào ${ht.nguyen_duong_line})` : ""}` : "",
   ].filter(Boolean);
   if (hlParts.length) lines.push(`Hà Lạc: ${hlParts.join(" · ")}`);
+  const htm = holistic?.hinh_tuong_mua;
+  if (htm?.title_vi) lines.push(`Hình tượng theo mùa: ${htm.title_vi}`);
+  if (htm?.tuong_doi_song_hien_dai) lines.push(`Đối chiếu đời sống 2027: ${htm.tuong_doi_song_hien_dai}`);
   lines.push("Tra cứu tại kinhdich.online — đọc đồng dạng theo sách cổ, không đoán vận.");
   return lines.join("\n");
 }
 
 async function copyTuTru() {
-  const text = buildBatTuShareText(batTuData.value, haLacData.value);
+  const text = buildBatTuShareText(batTuData.value, haLacData.value, holisticData.value);
   if (!text) return;
   try {
     if (!navigator.clipboard?.writeText) throw new Error("no clipboard");

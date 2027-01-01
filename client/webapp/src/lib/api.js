@@ -503,25 +503,58 @@ export function getHexagramSlugs() {
   return request(`/api/hexagram-slugs`);
 }
 
-export function castBatTu({ birthDatetimeLocal, timezone = muiCua(birthDatetimeLocal), gender = "nam" }) {
+function withBirthLocation(body, birthProvince, birthLongitude) {
+  const prov = typeof birthProvince === "string" ? birthProvince.trim() : "";
+  if (prov) body.birth_province = prov;
+  if (typeof birthLongitude === "number" && Number.isFinite(birthLongitude) && birthLongitude >= -180 && birthLongitude <= 180) {
+    body.birth_longitude = birthLongitude;
+  }
+  return body;
+}
+
+export function castBatTu({
+  birthDatetimeLocal,
+  timezone = muiCua(birthDatetimeLocal),
+  gender = "nam",
+  birthProvince = null,
+  birthLongitude = null,
+}) {
   return request(`/api/bat-tu/cast`, {
     method: "POST",
-    body: JSON.stringify({
-      birth_datetime_local: birthDatetimeLocal,
-      timezone,
-      gender,
-    }),
+    body: JSON.stringify(
+      withBirthLocation(
+        {
+          birth_datetime_local: birthDatetimeLocal,
+          timezone,
+          gender,
+        },
+        birthProvince,
+        birthLongitude,
+      ),
+    ),
   });
 }
 
-export function batTuHolistic({ birthDatetimeLocal, timezone = muiCua(birthDatetimeLocal), gender = "nam" }) {
+export function batTuHolistic({
+  birthDatetimeLocal,
+  timezone = muiCua(birthDatetimeLocal),
+  gender = "nam",
+  birthProvince = null,
+  birthLongitude = null,
+}) {
   return request(`/api/bat-tu/holistic`, {
     method: "POST",
-    body: JSON.stringify({
-      birth_datetime_local: birthDatetimeLocal,
-      timezone,
-      gender,
-    }),
+    body: JSON.stringify(
+      withBirthLocation(
+        {
+          birth_datetime_local: birthDatetimeLocal,
+          timezone,
+          gender,
+        },
+        birthProvince,
+        birthLongitude,
+      ),
+    ),
   });
 }
 
