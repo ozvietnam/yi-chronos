@@ -181,7 +181,14 @@ def test_w166_domain_accuracy_and_scholarly_notes() -> None:
         "49.866",
         "60 thiên",
         "Thủy Nguyên thứ 6",
-        "Tán Bất Túc",
+        "31 đoạn",
+        "Cổ giả",
+        "Đại nông Diêm thiết thừa Hàm Dương – Khổng Cận",
+        "Mậu Lăng Đường Sinh",
+        "8 vùng đô hội giao thương",
+        "chim Uyên Sồ",
+        "Sáu Thiên Tổng Kết",
+        "Ngô giữ hiểm Tam Giang – Ngũ Hồ",
         "Thủ Hạ 41",
         "Trâu Diễn",
         "Đổng Trọng Thư",
@@ -190,6 +197,8 @@ def test_w166_domain_accuracy_and_scholarly_notes() -> None:
         "Tạp Luận 60",
     ):
         assert req in ytl, f"Missing marker in Diêm Thiết Luận: {req}"
+    for bad in ("Tử Thống Đặng Đô Úy", "Mao Lăng", "Loan Cửu Ngẫu", "Sở Hào Tam Giang", "Tám Chương Tổng Kết"):
+        assert bad not in ytl, f"Stale error still in Diêm Thiết Luận: {bad}"
 
     tsb = (
         _ROOT
@@ -209,10 +218,24 @@ def test_w166_domain_accuracy_and_scholarly_notes() -> None:
         "4.000.000",
         "Diệp Bá Cự",
         "Cao Tường",
+        "Quận Vương 3.000 thạch",
+        "Chí Phiên",
+        "Sủng Ba",
+        "Sủng Ấu",
+        "21 điều khoản",
         "Thiên Quan Trủng Tể",
         "Hồ An Quốc",
         "Tiềm Học Cảo",
+        "Cửu Lưỡng",
+        "Can Chi tử mẫu",
+        "Mục Vương chi Mệnh",
+        "Cửu Ngự",
+        "Cụ Nhân",
+        "Ngữ Nhân",
+        "Thị Liễu",
         "79.625",
         "1.773",
     ):
         assert req in tsb, f"Missing marker in Đồ Thư Biên Q.80-81: {req}"
+    for bad in ("Sùng Kiện", "Kính Ức – Cảo Mệnh", "Ngũ Triều", "Tý Mẫu Giáp Tý", "Niên Giám 6 Bộ", "Trí Phiên"):
+        assert bad not in tsb, f"Stale error still in Đồ Thư Biên Q.80-81: {bad}"
