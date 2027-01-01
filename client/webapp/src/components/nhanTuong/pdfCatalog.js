@@ -1,4 +1,4 @@
-// Danh mục tường minh 214 ấn phẩm PDF cổ điển công cộng (107 Á Đông · 107 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
+// Danh mục tường minh 216 ấn phẩm PDF cổ điển công cộng (108 Á Đông · 108 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
 export const PDF_CATALOG = [
   {
     "id": "nhan-tuong-linh-khu-ngu-sac-pd",
@@ -1283,5 +1283,17 @@ export const PDF_CATALOG = [
     "tradition": "tay",
     "title": "Amiel · Nhật Ký Nội Tâm (1885)",
     "sub": "8 tr A5 · Thói quen sống, nhân cách, kiên nhẫn & sống tử tế"
+  },
+  {
+    "id": "nhan-tuong-trang-tu-thuyet-kiem-pd",
+    "tradition": "dong",
+    "title": "Trang Tử · Thuyết Kiếm Thiên",
+    "sub": "8 tr A5 · Nhận diện căng gắt, trí tuệ & an tọa định khí"
+  },
+  {
+    "id": "nhan-tuong-william-james-talks-1899-pd",
+    "tradition": "tay",
+    "title": "William James · Thực Hành (1899)",
+    "sub": "8 tr A5 · Thói quen đồng minh, tư thế & thả lỏng hơi thở"
   }
 ];
