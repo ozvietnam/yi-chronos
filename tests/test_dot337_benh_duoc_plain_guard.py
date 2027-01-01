@@ -98,3 +98,14 @@ def test_benh_thuoc_api_exposes_plain_dual_and_markdown_guard() -> None:
     body = resp.json()
     assert body["benh_thuoc"]["plain_dual"]["code"] == "benh_duoc"
     assert "không liên quan chẩn đoán hay thuốc y khoa" in body["markdown"].lower()
+
+
+def test_benh_thuoc_and_tong_sat_clean_2027_wording() -> None:
+    from pathlib import Path
+    from engine.bat_tu.tong_cach_route import PATH_TONG_SAT
+
+    bt_src = Path(__file__).resolve().parents[1].joinpath("engine/bat_tu/benh_thuoc_detector.py").read_text(encoding="utf-8")
+    for bad in ("Anh em tranh ăn của mình", "gặp khắc dễ vỡ", "hoạ phúc khó đoán (Trích"):
+        assert bad not in bt_src, bad
+    assert "thuận theo quyền lực" not in PATH_TONG_SAT["ly_do_sach"]
+    assert "thuận theo khung kỷ luật" in PATH_TONG_SAT["ly_do_sach"]
