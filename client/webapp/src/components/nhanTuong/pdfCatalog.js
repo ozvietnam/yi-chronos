@@ -1,4 +1,4 @@
-// Danh mục tường minh 212 ấn phẩm PDF cổ điển công cộng (106 Á Đông · 106 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
+// Danh mục tường minh 214 ấn phẩm PDF cổ điển công cộng (107 Á Đông · 107 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
 export const PDF_CATALOG = [
   {
     "id": "nhan-tuong-linh-khu-ngu-sac-pd",
@@ -1271,5 +1271,17 @@ export const PDF_CATALOG = [
     "tradition": "tay",
     "title": "Lewes · Tâm Lý Học (1879)",
     "sub": "8 tr A5 · Sinh học–xã hội, hai mặt & kiểm chứng thực nghiệm"
+  },
+  {
+    "id": "nhan-tuong-tuan-tu-zheng-lun-pd",
+    "tradition": "dong",
+    "title": "Tuân Tử · Chính Luận Thiên",
+    "sub": "8 tr A5 · Minh bạch, lập chuẩn rõ & nghĩa vinh từ bên trong"
+  },
+  {
+    "id": "nhan-tuong-amiel-1885-pd",
+    "tradition": "tay",
+    "title": "Amiel · Nhật Ký Nội Tâm (1885)",
+    "sub": "8 tr A5 · Thói quen sống, nhân cách, kiên nhẫn & sống tử tế"
   }
 ];

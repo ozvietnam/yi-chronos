@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-tuan-tu-zheng-lun-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Tuân Tử · Chính Luận Thiên về minh bạch, tấm gương hành vi, lập tiêu chuẩn công khai và phân biệt nghĩa vinh với thế vinh.",
+  "monographs": [
+    {
+      "slug": "xzl-01-minh-bach-doan-chinh-cong-bang",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Rõ ràng, chân thành và công bằng khiến lòng người yên ổn và dễ hợp lực",
+      "title_zh": "正論篇 · 上宣明端誠公正",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=荀子/正論篇&oldid=2450260",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "上宣明，則下治辨矣；上端誠，則下愿愨矣；上公正，則下易直矣。",
+      "summary_vi": "Một bài học giao tiếp và lãnh đạo sắc bén: không cần tỏ ra bí hiểm hay gồng mình uy nghiêm; sự sáng rõ trong lời nói, chân thành trong hành vi và công bằng trong cư xử tự nhiên gợi mở sự tin cậy và ngay thẳng ở người xung quanh.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Tuân Tử · Chính Luận Thiên, zh.wikisource.org). Chỉ dùng để tự quán sát tinh thần minh bạch–đoan chính–công bằng trong giao tiếp, sức lan tỏa từ tấm gương hành vi thật, giữ tiêu chuẩn rõ ràng trước khi xét đoán và phân biệt rõ vinh–nhục nội tại do nhân cách với vinh–nhục ngoại tại do hoàn cảnh — không thay thế chẩn đoán y khoa hay đoán mệnh. Áp dụng để tự soi cách truyền đạt của mình thay vì đòi hỏi hoàn hảo ở cấp trên.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Tuân Huống · zh.wikisource.org, revid=2450260)",
+        "authors_vi": "Tuân Tử · Chính Luận Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Người dẫn dắt cần rõ ràng minh bạch, chân thành ngay thẳng và công bằng thay vì úp mở kín kẽ; hành vi của người đứng đầu là nhịp xướng và tấm gương trực tiếp cho tập thể hưởng ứng; mọi nhận định đúng đều phải lập chuẩn rõ trước khi phán đúng–sai; vinh thật xuất phát từ chí hướng rèn giũa, đức hạnh dày và trí tuệ sáng bên trong (nghĩa vinh); nhục thật xuất phát từ buông thả, rối loạn lễ nghĩa và tham cầu bất chính bên trong (nghĩa nhục); hoàn cảnh bên ngoài có thể mang lại thuận lợi hay nghịch cảnh tạm thời nhưng không định giá được nhân cách cốt lõi.",
+        "polemical_target_vi": "Thói úp mở tạo vẻ huyền bí khiến tập thể nghi ngờ, phán xét không có thước đo công khai và đánh đồng danh vọng hay thất thế bên ngoài với giá trị nhân cách bên trong."
+      }
+    },
+    {
+      "slug": "xzl-02-tam-guong-hanh-vi-truc-tiep",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Người đi trước là nhịp xướng và tấm gương sống để mọi người nhìn theo hành động",
+      "title_zh": "正論篇 · 聽唱視儀",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=荀子/正論篇&oldid=2450260",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "主者、民之唱也，上者、下之儀也。彼將聽唱而應，視儀而動",
+      "summary_vi": "Khí sắc và tác phong không đứng một mình trong chân không mà lan truyền trực tiếp trong cộng đồng: người giữ giọng bình tĩnh, rõ ràng và tác phong nhất quán sẽ tự nâng nhịp điềm đạm của cả buổi làm việc.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Tuân Tử · Chính Luận Thiên, zh.wikisource.org). Chỉ dùng để tự quán sát tinh thần minh bạch–đoan chính–công bằng trong giao tiếp, sức lan tỏa từ tấm gương hành vi thật, giữ tiêu chuẩn rõ ràng trước khi xét đoán và phân biệt rõ vinh–nhục nội tại do nhân cách với vinh–nhục ngoại tại do hoàn cảnh — không thay thế chẩn đoán y khoa hay đoán mệnh. Tôn trọng hoàn cảnh đa dạng; mỗi người đều có thể là điểm tựa bình tĩnh cho nhóm nhỏ.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Tuân Huống · zh.wikisource.org, revid=2450260)",
+        "authors_vi": "Tuân Tử · Chính Luận Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Người dẫn dắt cần rõ ràng minh bạch, chân thành ngay thẳng và công bằng thay vì úp mở kín kẽ; hành vi của người đứng đầu là nhịp xướng và tấm gương trực tiếp cho tập thể hưởng ứng; mọi nhận định đúng đều phải lập chuẩn rõ trước khi phán đúng–sai; vinh thật xuất phát từ chí hướng rèn giũa, đức hạnh dày và trí tuệ sáng bên trong (nghĩa vinh); nhục thật xuất phát từ buông thả, rối loạn lễ nghĩa và tham cầu bất chính bên trong (nghĩa nhục); hoàn cảnh bên ngoài có thể mang lại thuận lợi hay nghịch cảnh tạm thời nhưng không định giá được nhân cách cốt lõi.",
+        "polemical_target_vi": "Thói úp mở tạo vẻ huyền bí khiến tập thể nghi ngờ, phán xét không có thước đo công khai và đánh đồng danh vọng hay thất thế bên ngoài với giá trị nhân cách bên trong."
+      }
+    },
+    {
+      "slug": "xzl-03-lap-chuan-ro-truoc-khi-xet-doan",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Mọi nhận định lành mạnh đều phải nêu rõ chuẩn mực trước khi nói đúng–sai",
+      "title_zh": "正論篇 · 議先立隆正",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=荀子/正論篇&oldid=2450260",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "凡議必先立隆正，然後可也。無隆正則是非不分，而辨訟不決",
+      "summary_vi": "Chặn đứng lối phán xét cảm tính về ngoại hình hay giọng nói: trước khi nhận xét bất cứ điều gì, phải nói rõ tiêu chí và giới hạn đánh giá để người nghe tự kiểm chứng được.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Tuân Tử · Chính Luận Thiên, zh.wikisource.org). Chỉ dùng để tự quán sát tinh thần minh bạch–đoan chính–công bằng trong giao tiếp, sức lan tỏa từ tấm gương hành vi thật, giữ tiêu chuẩn rõ ràng trước khi xét đoán và phân biệt rõ vinh–nhục nội tại do nhân cách với vinh–nhục ngoại tại do hoàn cảnh — không thay thế chẩn đoán y khoa hay đoán mệnh. Tránh tranh luận thắng thua; dùng tiêu chuẩn minh bạch để đối chiếu bình tĩnh.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Tuân Huống · zh.wikisource.org, revid=2450260)",
+        "authors_vi": "Tuân Tử · Chính Luận Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Người dẫn dắt cần rõ ràng minh bạch, chân thành ngay thẳng và công bằng thay vì úp mở kín kẽ; hành vi của người đứng đầu là nhịp xướng và tấm gương trực tiếp cho tập thể hưởng ứng; mọi nhận định đúng đều phải lập chuẩn rõ trước khi phán đúng–sai; vinh thật xuất phát từ chí hướng rèn giũa, đức hạnh dày và trí tuệ sáng bên trong (nghĩa vinh); nhục thật xuất phát từ buông thả, rối loạn lễ nghĩa và tham cầu bất chính bên trong (nghĩa nhục); hoàn cảnh bên ngoài có thể mang lại thuận lợi hay nghịch cảnh tạm thời nhưng không định giá được nhân cách cốt lõi.",
+        "polemical_target_vi": "Thói úp mở tạo vẻ huyền bí khiến tập thể nghi ngờ, phán xét không có thước đo công khai và đánh đồng danh vọng hay thất thế bên ngoài với giá trị nhân cách bên trong."
+      }
+    },
+    {
+      "slug": "xzl-04-vinh-that-den-tu-noi-luc",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Chí hướng rèn giũa, đức hạnh dày và trí tuệ sáng mới là vinh dự từ bên trong",
+      "title_zh": "正論篇 · 義榮由中出",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=荀子/正論篇&oldid=2450260",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "志意脩，德行厚，知慮明，是榮之由中出者也，夫是之謂義榮。",
+      "summary_vi": "Đồng điệu trực tiếp với Henri-Frédéric Amiel (#214) khi ông tách khí chất bẩm sinh khỏi nhân cách đạo đức: vẻ ngoài hay địa vị là thứ vay mượn, còn sự vững vàng từ rèn luyện hằng ngày mới là điểm tựa bền thật.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Tuân Tử · Chính Luận Thiên, zh.wikisource.org). Chỉ dùng để tự quán sát tinh thần minh bạch–đoan chính–công bằng trong giao tiếp, sức lan tỏa từ tấm gương hành vi thật, giữ tiêu chuẩn rõ ràng trước khi xét đoán và phân biệt rõ vinh–nhục nội tại do nhân cách với vinh–nhục ngoại tại do hoàn cảnh — không thay thế chẩn đoán y khoa hay đoán mệnh. Dùng tự nâng đỡ lòng tự trọng bền vững, không tự cao hay khinh người kém may mắn.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Tuân Huống · zh.wikisource.org, revid=2450260)",
+        "authors_vi": "Tuân Tử · Chính Luận Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Người dẫn dắt cần rõ ràng minh bạch, chân thành ngay thẳng và công bằng thay vì úp mở kín kẽ; hành vi của người đứng đầu là nhịp xướng và tấm gương trực tiếp cho tập thể hưởng ứng; mọi nhận định đúng đều phải lập chuẩn rõ trước khi phán đúng–sai; vinh thật xuất phát từ chí hướng rèn giũa, đức hạnh dày và trí tuệ sáng bên trong (nghĩa vinh); nhục thật xuất phát từ buông thả, rối loạn lễ nghĩa và tham cầu bất chính bên trong (nghĩa nhục); hoàn cảnh bên ngoài có thể mang lại thuận lợi hay nghịch cảnh tạm thời nhưng không định giá được nhân cách cốt lõi.",
+        "polemical_target_vi": "Thói úp mở tạo vẻ huyền bí khiến tập thể nghi ngờ, phán xét không có thước đo công khai và đánh đồng danh vọng hay thất thế bên ngoài với giá trị nhân cách bên trong."
+      }
+    },
+    {
+      "slug": "xzl-05-canh-tinh-nhuc-tu-hanh-vi-ben-trong",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Điều đáng ngại thật sự là buông thả, rối lễ và kiêu ngạo tham cầu từ bên trong",
+      "title_zh": "正論篇 · 義辱由中出",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=荀子/正論篇&oldid=2450260",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "流淫汙僈，犯分亂理，驕暴貪利，是辱之由中出者也，夫是之謂義辱。",
+      "summary_vi": "Tuân Tử chuyển góc nhìn từ ngoại cảnh vào hành vi chủ động của chính mình: lời chế giễu hay thua thiệt tạm thời không hạ thấp được ai, chỉ sự thiếu tiết chế và bất công do ta tự chọn mới làm phai mờ thần thái.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Tuân Tử · Chính Luận Thiên, zh.wikisource.org). Chỉ dùng để tự quán sát tinh thần minh bạch–đoan chính–công bằng trong giao tiếp, sức lan tỏa từ tấm gương hành vi thật, giữ tiêu chuẩn rõ ràng trước khi xét đoán và phân biệt rõ vinh–nhục nội tại do nhân cách với vinh–nhục ngoại tại do hoàn cảnh — không thay thế chẩn đoán y khoa hay đoán mệnh. Dùng để tự kiểm điểm nhẹ nhàng và sửa mình, không dùng kết tội hay miệt thị người khác.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Tuân Huống · zh.wikisource.org, revid=2450260)",
+        "authors_vi": "Tuân Tử · Chính Luận Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Người dẫn dắt cần rõ ràng minh bạch, chân thành ngay thẳng và công bằng thay vì úp mở kín kẽ; hành vi của người đứng đầu là nhịp xướng và tấm gương trực tiếp cho tập thể hưởng ứng; mọi nhận định đúng đều phải lập chuẩn rõ trước khi phán đúng–sai; vinh thật xuất phát từ chí hướng rèn giũa, đức hạnh dày và trí tuệ sáng bên trong (nghĩa vinh); nhục thật xuất phát từ buông thả, rối loạn lễ nghĩa và tham cầu bất chính bên trong (nghĩa nhục); hoàn cảnh bên ngoài có thể mang lại thuận lợi hay nghịch cảnh tạm thời nhưng không định giá được nhân cách cốt lõi.",
+        "polemical_target_vi": "Thói úp mở tạo vẻ huyền bí khiến tập thể nghi ngờ, phán xét không có thước đo công khai và đánh đồng danh vọng hay thất thế bên ngoài với giá trị nhân cách bên trong."
+      }
+    },
+    {
+      "slug": "xzl-06-ngoai-canh-khong-dinh-gia-nhan-cach",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Hoàn cảnh thuận hay nghịch bên ngoài không thể quyết định phẩm giá bên trong",
+      "title_zh": "正論篇 · 勢辱無害義榮",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=荀子/正論篇&oldid=2450260",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "故君子可以有埶辱，而不可以有義辱；小人可以有埶榮，而不可以有義榮。",
+      "summary_vi": "Tuyên ngôn giải phóng người đọc khỏi nỗi lo sang–hèn từ ngoại hình hay hoàn cảnh nhất thời: gặp lúc chật vật vẫn giữ trọn phong thái đĩnh đạc; có nhiều danh tiếng mà thiếu tu dưỡng thì ánh mắt vẫn thiếu bình an.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Tuân Tử · Chính Luận Thiên, zh.wikisource.org). Chỉ dùng để tự quán sát tinh thần minh bạch–đoan chính–công bằng trong giao tiếp, sức lan tỏa từ tấm gương hành vi thật, giữ tiêu chuẩn rõ ràng trước khi xét đoán và phân biệt rõ vinh–nhục nội tại do nhân cách với vinh–nhục ngoại tại do hoàn cảnh — không thay thế chẩn đoán y khoa hay đoán mệnh. Đọc nhân ái và công bằng: không thần thánh hóa người giàu có hay xem nhẹ người nghèo khó.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Tuân Huống · zh.wikisource.org, revid=2450260)",
+        "authors_vi": "Tuân Tử · Chính Luận Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Người dẫn dắt cần rõ ràng minh bạch, chân thành ngay thẳng và công bằng thay vì úp mở kín kẽ; hành vi của người đứng đầu là nhịp xướng và tấm gương trực tiếp cho tập thể hưởng ứng; mọi nhận định đúng đều phải lập chuẩn rõ trước khi phán đúng–sai; vinh thật xuất phát từ chí hướng rèn giũa, đức hạnh dày và trí tuệ sáng bên trong (nghĩa vinh); nhục thật xuất phát từ buông thả, rối loạn lễ nghĩa và tham cầu bất chính bên trong (nghĩa nhục); hoàn cảnh bên ngoài có thể mang lại thuận lợi hay nghịch cảnh tạm thời nhưng không định giá được nhân cách cốt lõi.",
+        "polemical_target_vi": "Thói úp mở tạo vẻ huyền bí khiến tập thể nghi ngờ, phán xét không có thước đo công khai và đánh đồng danh vọng hay thất thế bên ngoài với giá trị nhân cách bên trong."
+      }
+    }
+  ]
+}
