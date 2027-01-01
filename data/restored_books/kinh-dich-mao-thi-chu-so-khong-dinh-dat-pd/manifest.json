@@ -1,0 +1,25 @@
+{
+  "book_id": "kinh-dich-mao-thi-chu-so-khong-dinh-dat-pd",
+  "title_vi": "Mao Thi Chú Sớ Toàn Biên (Khâm Định Tứ Khố · Hán Mao Hanh Truyền · Trịnh Huyền Tiên · Đường Lục Đức Minh Âm Nghĩa · Khổng Dĩnh Đạt Sớ · 30 Quyển & 33 Thiên Khảo Chứng)",
+  "title_orig": "Mao Thi Chu So Toan Bien (Kham Dinh Tu Kho · Han Mao Hanh Truyen · Trinh Huyen Tien · Duong Luc Duc Minh Am Nghia · Khong Dinh Dat So · 30 Quyen & 33 Thien Khao Chung)",
+  "author": "Mao Hanh truyền; Trịnh Huyền tiên; Lục Đức Minh âm nghĩa; Khổng Dĩnh Đạt sớ",
+  "author_vi": "Mao Hanh (Đại Mao Công · Tây Hán) truyền · Trịnh Huyền (Đông Hán) tiên · Lục Đức Minh (Đường) Âm Nghĩa · Khổng Dĩnh Đạt (Đường) Chính Nghĩa Sớ · Lệ Tông Vạn (Thanh) Khảo Chứng · Khâm Định Tứ Khố Toàn Thư",
+  "era_vi": "Tiên Tần – Hán (Mao Hanh, Trịnh Huyền) – Đường (Lục Đức Minh, Khổng Dĩnh Đạt) – Thanh (Đề Yếu Càn Long 39 / 1774) · Bản Khâm Định Tứ Khố Toàn Thư",
+  "school": "chu_dich",
+  "subject_id": "kinh_dich",
+  "source_edition": "Mao Thi Chú Sớ (Khâm Định Tứ Khố Toàn Thư · Kinh Bộ Thi Loại · 8 phần Thủ Quyển & Mao Thi Phổ 2 phần + 30 Quyển Chính Văn 33 phần + 33 Thiên Khảo Chứng + Bạt Ngữ Lệ Tông Vạn)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Mao Thi Chú Sớ (Mao Thi Chính Nghĩa) trên Khâm Định Tứ Khố Toàn Thư (Võ Anh Điện: 8 phần Thủ Quyển & Mao Thi Phổ 2 phần, 30 quyển Quốc Phong – Nhã – Tụng chia 33 phần, và 34 phần Khảo Chứng cùng Bạt Ngữ Lệ Tông Vạn): tổng hợp 75 phần chuẩn đạt 101.832 dòng sạch (1.144.443 ký tự thô / 1.136.807 ký tự bỏ mã / 1.034.877 ký tự không khoảng trắng), 989.687 chữ Hán (984.951 thông dụng, 1.668 Mở rộng A, 992 B, 2.076 C–F), 359 lượt gọi 41 mã bản khắc Tứ Khố (3951 Dương x110, 3329 Hồ x67, 2959 Huyền x33, 3949 Tràng x22, 0977 Thỏ x15), đúng 65 ô vuông khuyết chữ nguyên bản và 0 ký tự vùng riêng. Bảo quát Ngự Chế Vịnh Thi Lục Nghĩa, biện chính Đại Mao Công Mao Hanh & Trịnh Tiên, lịch pháp Tam Chính Thất Nguyệt (Q.15), nhật thực Tân Mão tháng Mười (Q.19), sử thi Sinh Dân – Công Lưu – Linh Đài (Q.23–25) và Tam Tụng. Tủ sách Kinh Dịch & Triết học.",
+  "bytes_utf8": 20664
+}
