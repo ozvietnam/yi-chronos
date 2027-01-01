@@ -1,8 +1,8 @@
 <script setup>
 import { computed, reactive } from "vue";
 
-// Một trăm mười bốn câu hỏi tự kiểm ngắn giúp người mới gỡ hiểu lầm phổ biến trước khi đọc tướng,
-// phủ kín trọn vẹn 62 cặp đối thoại Đông–Tây trên 124 ấn phẩm cổ điển (lưới cân xứng 2×57).
+// Một trăm hai mươi câu hỏi tự kiểm ngắn giúp người mới gỡ hiểu lầm phổ biến trước khi đọc tướng,
+// phủ kín trọn vẹn 65 cặp đối thoại Đông–Tây trên 130 ấn phẩm cổ điển (lưới cân xứng 2×60).
 // Toàn bộ số liệu khớp chính xác nguồn tư liệu công cộng và nghiên cứu đã kiểm chứng.
 const QUESTIONS = [
   {
@@ -917,6 +917,54 @@ const QUESTIONS = [
     explainVi:
       "Đúng. Chăm chút lời nói hằng ngày, gọi đúng tên cảm xúc và kiên nhẫn nghĩ tới người nghe khiến giọng nói dịu ấm và đáng tin hơn.",
   },
+  {
+    id: "giaite-nhin-mot-goc",
+    prompt: "Theo Tuân Tử · Giải Tế, chỉ cần nhìn một góc nhỏ hoặc cảm giác thoáng qua khi lòng đang rối cũng đủ chốt chắc đúng sai về cả con người phải không?",
+    answer: false,
+    sourceVi: "Tuân Tử · Giải Tế",
+    explainVi:
+      "Không. Giải Tế nhắc 'bị che bởi một góc nhỏ mà mờ trước bức tranh lớn' và khuyên đang nghi hoặc bất định thì tạm hoãn kết luận.",
+  },
+  {
+    id: "descartes-tranh-voi-vang",
+    prompt: "Theo René Descartes trong Discourse on the Method (1903), ta nên cẩn thận tránh vội vàng định kiến, tách nhỏ vấn đề phức tạp và ưu tiên tự sửa mình hơn trách may rủi phải không?",
+    answer: true,
+    sourceVi: "René Descartes · Discourse on the Method (John Veitch dịch, Chicago: Open Court / London: Kegan Paul, 1903)",
+    explainVi:
+      "Đúng. Tách từng lớp dữ kiện, đi từ dễ đến sâu và rà soát đủ bối cảnh giúp giảm hẳn phán xét sai lầm.",
+  },
+  {
+    id: "chinhdanh-nhan-dan-troi-sinh",
+    prompt: "Theo Tuân Tử · Chính Danh, các nhãn dán ngoại hình kiểu sang–hèn vốn có sẵn bất biến tự nhiên chứ không phải do con người ước định giao tiếp phải không?",
+    answer: false,
+    sourceVi: "Tuân Tử · Chính Danh",
+    explainVi:
+      "Không. Chính Danh khẳng định 'tên gọi vốn không cố định sẵn — do con người ước định dùng chung mà thành thích hợp' và dặn nói bằng nhân, nghe bằng học, xét bằng công.",
+  },
+  {
+    id: "bacon-guong-loi-lom",
+    prompt: "Theo Francis Bacon trong Novum Organum (MCMI / 1901), tâm trí dễ giống gương lồi lõm tự pha thêm nét méo và thiên kiến xác nhận khiến ta ép mọi dữ kiện ủng hộ định kiến cũ phải không?",
+    answer: true,
+    sourceVi: "Francis Bacon · Novum Organum (New York: P. F. Collier & Son, MCMI / 1901 — Book I, Aph. XLI & XLVI)",
+    explainVi:
+      "Đúng. Hiểu nguyên nhân thật, cảnh giác từ ngữ mơ hồ và đón nhận cả bằng chứng ngược giúp ta nhìn rõ hơn.",
+  },
+  {
+    id: "thienluan-so-hien-tuong-la",
+    prompt: "Theo Tuân Tử · Thiên Luận, khi gặp hiện tượng hiếm lạ ta nên hoảng sợ coi đó là điềm gở thay vì bình tĩnh tìm hiểu quy luật tự nhiên phải không?",
+    answer: false,
+    sourceVi: "Tuân Tử · Thiên Luận",
+    explainVi:
+      "Không. Thiên Luận nói thẳng 'ngạc nhiên tìm hiểu thì được, chứ hoảng sợ mê tín thì không nên' và khuyên trân trọng phần nằm trong tay mình.",
+  },
+  {
+    id: "plato-doi-song-tu-soi",
+    prompt: "Theo Plato trong Apology & Crito (Jowett dịch, © 1900), đời sống biết tự soi lại mình và sống ngay thẳng tử tế đáng quý hơn vẻ hào nhoáng bề ngoài phải không?",
+    answer: true,
+    sourceVi: "Plato · Dialogues of Plato — Apology & Crito (Benjamin Jowett dịch, The Colonial Press, © 1900)",
+    explainVi:
+      "Đúng. Thành thật nhận điều chưa biết giúp buông bớt nỗi sợ vô ích và chăm lo sâu sắc cho trí tuệ lẫn tâm hồn.",
+  },
 ];
 
 const answers = reactive({});
@@ -936,10 +984,10 @@ function resetQuiz() {
 </script>
 
 <template>
-  <section class="mq-wrap" role="region" aria-label="Tự kiểm nhanh 114 câu về Nhân Tướng Học">
+  <section class="mq-wrap" role="region" aria-label="Tự kiểm nhanh 120 câu về Nhân Tướng Học">
     <div class="mq-head">
       <div>
-        <strong class="mq-title">Tự kiểm nhanh: 114 câu về Nhân Tướng Học (18 phút)</strong>
+        <strong class="mq-title">Tự kiểm nhanh: 120 câu về Nhân Tướng Học (19 phút)</strong>
         <p class="mq-sub">
           Đã trả lời <strong>{{ answeredCount }}/{{ QUESTIONS.length }}</strong> câu
           <template v-if="answeredCount > 0">

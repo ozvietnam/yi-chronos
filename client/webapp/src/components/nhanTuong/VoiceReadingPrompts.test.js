@@ -5,7 +5,7 @@ import { resolve } from "node:path";
 import VoiceReadingPrompts from "./VoiceReadingPrompts.vue";
 
 describe("VoiceReadingPrompts", () => {
-  it("hiện sẵn 46 gợi ý câu đọc 5 giây kèm sơ đồ nhịp SVG và đổi nội dung khi chọn", async () => {
+  it("hiện sẵn 52 gợi ý câu đọc 5 giây kèm sơ đồ nhịp SVG và đổi nội dung khi chọn", async () => {
     const host = document.createElement("div");
     document.body.appendChild(host);
     const app = createApp(VoiceReadingPrompts);
@@ -13,7 +13,7 @@ describe("VoiceReadingPrompts", () => {
     await nextTick();
 
     const buttons = [...host.querySelectorAll("button.vrp-chip")];
-    expect(buttons).toHaveLength(46);
+    expect(buttons).toHaveLength(52);
     expect(host.querySelectorAll("svg.vrp-svg rect.vrp-bar")).toHaveLength(7);
     expect(buttons[0].getAttribute("aria-pressed")).toBe("true");
     expect(host.querySelector(".vrp-quote")?.textContent).toContain("tâm tôi bình tĩnh");
@@ -287,6 +287,36 @@ describe("VoiceReadingPrompts", () => {
     expect(buttons[45].getAttribute("aria-pressed")).toBe("true");
     expect(host.querySelector(".vrp-quote")?.textContent).toContain("chạm tới hai người");
     expect(host.querySelector(".vrp-tip")?.textContent).toContain("George Herbert Palmer");
+
+    buttons[46].click();
+    await nextTick();
+    expect(host.querySelector(".vrp-quote")?.textContent).toContain("nghi hoặc bất định");
+    expect(host.querySelector(".vrp-tip")?.textContent).toContain("Giải Tế");
+
+    buttons[47].click();
+    await nextTick();
+    expect(host.querySelector(".vrp-quote")?.textContent).toContain("Tách nhỏ từng điều");
+    expect(host.querySelector(".vrp-tip")?.textContent).toContain("Descartes");
+
+    buttons[48].click();
+    await nextTick();
+    expect(host.querySelector(".vrp-quote")?.textContent).toContain("lòng nhân hậu");
+    expect(host.querySelector(".vrp-tip")?.textContent).toContain("Chính Danh");
+
+    buttons[49].click();
+    await nextTick();
+    expect(host.querySelector(".vrp-quote")?.textContent).toContain("nhãn dán mơ hồ");
+    expect(host.querySelector(".vrp-tip")?.textContent).toContain("Novum Organum");
+
+    buttons[50].click();
+    await nextTick();
+    expect(host.querySelector(".vrp-quote")?.textContent).toContain("lời đồn lạ");
+    expect(host.querySelector(".vrp-tip")?.textContent).toContain("Thiên Luận");
+
+    buttons[51].click();
+    await nextTick();
+    expect(host.querySelector(".vrp-quote")?.textContent).toContain("ngay thẳng và tử tế");
+    expect(host.querySelector(".vrp-tip")?.textContent).toContain("Plato");
 
     app.unmount();
     host.remove();
