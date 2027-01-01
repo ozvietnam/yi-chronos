@@ -43,6 +43,7 @@ data/
 !data/restored_books/nhan-tuong-william-james-1900-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-duchenne-1862-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-francis-warner-1885-pd/index_12_tang.json
+!data/restored_books/nhan-tuong-hazlitt-1910-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-helmholtz-1895-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-van-vuong-quan-nhan-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-alexander-bain-1859-pd/index_12_tang.json
@@ -71,6 +72,7 @@ data/
 !data/restored_books/nhan-tuong-luan-ngu-hoc-nhi-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-luan-ngu-quy-thi-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-plutarch-1874-pd/index_12_tang.json
+!data/restored_books/nhan-tuong-luan-ngu-ly-nhan-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-luan-ngu-nhan-uyen-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-john-locke-1889-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-luan-ngu-ve-linh-cong-pd/index_12_tang.json
@@ -270,6 +272,7 @@ data/published/*
 !data/published/nhan-tuong-francis-warner-1885-v1.0.pdf
 !data/published/nhan-tuong-franklin-tu-truyen-1859-v1.0.pdf
 !data/published/nhan-tuong-gracian-1892-v1.0.pdf
+!data/published/nhan-tuong-hazlitt-1910-v1.0.pdf
 !data/published/nhan-tuong-helmholtz-1895-v1.0.pdf
 !data/published/nhan-tuong-hippocrates-1849-v1.0.pdf
 !data/published/nhan-tuong-hoai-nam-tu-tinh-than-v1.0.pdf
@@ -295,6 +298,7 @@ data/published/*
 !data/published/nhan-tuong-luan-ngu-cong-da-trang-v1.0.pdf
 !data/published/nhan-tuong-luan-ngu-hoc-nhi-v1.0.pdf
 !data/published/nhan-tuong-luan-ngu-huong-dang-v1.0.pdf
+!data/published/nhan-tuong-luan-ngu-ly-nhan-v1.0.pdf
 !data/published/nhan-tuong-luan-ngu-nhan-uyen-v1.0.pdf
 !data/published/nhan-tuong-luan-ngu-quy-thi-v1.0.pdf
 !data/published/nhan-tuong-luan-ngu-shuer-v1.0.pdf

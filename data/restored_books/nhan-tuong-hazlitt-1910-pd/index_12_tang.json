@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-hazlitt-1910-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn từ Table-Talk: Essays on Men and Manners (William Hazlitt, bản gốc 1821–1822, bản in lại Oxford University Press / Henry Frowde 1910) về thực hành kiểm chứng, tự sửa ấn tượng đầu, không đóng khung biểu cảm, hiểu đúng sự im lặng, vẻ tự nhiên và dấu ấn thói quen dài hạn.",
+  "monographs": [
+    {
+      "slug": "hz-01-ban-tay-va-doi-mat",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Bàn tay đem lại phép kiểm thực tế cho độ chuẩn xác của đôi mắt",
+      "title_zh": "On the Pleasure of Painting",
+      "primary_source_url": "https://archive.org/details/tabletalkessayso00hazluoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "The hand furnishes a practical test of the correctness of the eye",
+      "summary_vi": "Một hình ảnh đẹp về Thần cốt thực hành: nhìn bằng mắt suông dễ tưởng mình hiểu đúng, chỉ khi bắt tay vào làm và kiểm chứng thực tế ta mới thấy rõ giới hạn của cảm nhận ban đầu.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu văn học quan sát nhân tâm phạm vi công cộng (William Hazlitt, Oxford University Press / Henry Frowde, 1910, bản gốc 1821–1822, Internet Archive). Chỉ dùng để tự quán sát thái độ, vẻ tự nhiên và kiểm chứng lại ấn tượng đầu — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Dù tay có vụng hay khéo theo cơ địa, tinh thần chính là luôn kiểm chứng lại điều mình nghĩ.",
+      "author_context": {
+        "era_vi": "Anh thế kỷ XIX (bản gốc 1821–1822) — bản in lại 1910 (Oxford University Press · Henry Frowde)",
+        "authors_vi": "William Hazlitt (Table-Talk: Essays on Men and Manners, 1910)",
+        "foundational_axioms_vi": "Không có công thức cứng nhắc nào cho biểu cảm con người; bàn tay và đôi mắt luôn kiểm chứng lẫn nhau; vẻ mặt là kết quả lắng đọng qua cả hành trình sống chứ không phải một tấm ảnh rời.",
+        "polemical_target_vi": "Thói tin vội vào công thức đoán người đơn giản, đọc sai sự im lặng khi chưa hiểu bối cảnh và chạy theo hào quang vật chất."
+      }
+    },
+    {
+      "slug": "hz-02-thu-lai-an-tuong-dau",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Khi còn chút nghi ngại, hãy kiểm lại và tin sự thật lớn hơn ta",
+      "title_zh": "On Genius and Common Sense",
+      "primary_source_url": "https://archive.org/details/tabletalkessayso00hazluoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "we must try again, and believe that truth is mightier than we.",
+      "summary_vi": "Tinh thần tự sửa mình trong Tâm & Ngôn hành: nếu cảm nhận thoáng qua còn chỗ chưa chắc chắn, đừng cố bảo vệ định kiến cũ — bình tĩnh kiểm tra lại để chạm gần sự thật công bằng hơn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu văn học quan sát nhân tâm phạm vi công cộng (William Hazlitt, Oxford University Press / Henry Frowde, 1910, bản gốc 1821–1822, Internet Archive). Chỉ dùng để tự quán sát thái độ, vẻ tự nhiên và kiểm chứng lại ấn tượng đầu — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Kiểm lại điềm đạm để sáng rõ hơn, không phải lo âu hay nghi ngờ quá đà.",
+      "author_context": {
+        "era_vi": "Anh thế kỷ XIX (bản gốc 1821–1822) — bản in lại 1910 (Oxford University Press · Henry Frowde)",
+        "authors_vi": "William Hazlitt (Table-Talk: Essays on Men and Manners, 1910)",
+        "foundational_axioms_vi": "Không có công thức cứng nhắc nào cho biểu cảm con người; bàn tay và đôi mắt luôn kiểm chứng lẫn nhau; vẻ mặt là kết quả lắng đọng qua cả hành trình sống chứ không phải một tấm ảnh rời.",
+        "polemical_target_vi": "Thói tin vội vào công thức đoán người đơn giản, đọc sai sự im lặng khi chưa hiểu bối cảnh và chạy theo hào quang vật chất."
+      }
+    },
+    {
+      "slug": "hz-03-khong-co-cong-thuc-bieu-cam",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Không có công thức cứng nhắc nào cho biểu cảm con người",
+      "title_zh": "On Genius and Common Sense",
+      "primary_source_url": "https://archive.org/details/tabletalkessayso00hazluoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "There is no rule for expression.",
+      "summary_vi": "Một câu ngắn đáng treo ngay đầu Viện Nhân Tướng Thực Chứng: Tình thái sống động luôn phụ thuộc hoàn cảnh, ánh sáng, giấc ngủ và câu chuyện riêng — không máy móc nào đóng khung cảm xúc bằng một thước đo duy nhất.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu văn học quan sát nhân tâm phạm vi công cộng (William Hazlitt, Oxford University Press / Henry Frowde, 1910, bản gốc 1821–1822, Internet Archive). Chỉ dùng để tự quán sát thái độ, vẻ tự nhiên và kiểm chứng lại ấn tượng đầu — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Câu nói cảnh tỉnh mọi thói quen gán nhãn tính cách chỉ từ một bức ảnh tĩnh.",
+      "author_context": {
+        "era_vi": "Anh thế kỷ XIX (bản gốc 1821–1822) — bản in lại 1910 (Oxford University Press · Henry Frowde)",
+        "authors_vi": "William Hazlitt (Table-Talk: Essays on Men and Manners, 1910)",
+        "foundational_axioms_vi": "Không có công thức cứng nhắc nào cho biểu cảm con người; bàn tay và đôi mắt luôn kiểm chứng lẫn nhau; vẻ mặt là kết quả lắng đọng qua cả hành trình sống chứ không phải một tấm ảnh rời.",
+        "polemical_target_vi": "Thói tin vội vào công thức đoán người đơn giản, đọc sai sự im lặng khi chưa hiểu bối cảnh và chạy theo hào quang vật chất."
+      }
+    },
+    {
+      "slug": "hz-04-dung-doc-sai-su-im-lang",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Đừng vội coi mọi sự tĩnh lặng là bình an hay lạnh lùng",
+      "title_zh": "On Genius and Common Sense",
+      "primary_source_url": "https://archive.org/details/tabletalkessayso00hazluoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Stillness may be the result of a blow too powerful to be resisted",
+      "summary_vi": "Bài học tinh tế cho kênh Âm chủ liễm (音主斂): có người ít nói vì tính điềm đạm, nhưng cũng có lúc một người lặng đi vì mệt mỏi hoặc vừa chịu áp lực lớn. Hãy lắng nghe bằng lòng cảm thông trước khi kết luận.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu văn học quan sát nhân tâm phạm vi công cộng (William Hazlitt, Oxford University Press / Henry Frowde, 1910, bản gốc 1821–1822, Internet Archive). Chỉ dùng để tự quán sát thái độ, vẻ tự nhiên và kiểm chứng lại ấn tượng đầu — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Nếu ai đó đang trầm lắng bất thường, một lời hỏi thăm ấm áp ý nghĩa hơn mọi suy đoán.",
+      "author_context": {
+        "era_vi": "Anh thế kỷ XIX (bản gốc 1821–1822) — bản in lại 1910 (Oxford University Press · Henry Frowde)",
+        "authors_vi": "William Hazlitt (Table-Talk: Essays on Men and Manners, 1910)",
+        "foundational_axioms_vi": "Không có công thức cứng nhắc nào cho biểu cảm con người; bàn tay và đôi mắt luôn kiểm chứng lẫn nhau; vẻ mặt là kết quả lắng đọng qua cả hành trình sống chứ không phải một tấm ảnh rời.",
+        "polemical_target_vi": "Thói tin vội vào công thức đoán người đơn giản, đọc sai sự im lặng khi chưa hiểu bối cảnh và chạy theo hào quang vật chất."
+      }
+    },
+    {
+      "slug": "hz-05-net-mat-hien-hoa-tu-nhien",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Vẻ mặt thiện cảm và phong thái tự nhiên đáng quý hơn xe sang nhà lớn",
+      "title_zh": "On Coffee-House Politicians",
+      "primary_source_url": "https://archive.org/details/tabletalkessayso00hazluoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "whether he has a good expression of countenance, with an unaffected manner",
+      "summary_vi": "Trở về trọng tâm của Khí sắc: điều khiến người đối diện dễ chịu không nằm ở đồ đạc phô trương mà ở gương mặt thư thái, cử chỉ không gồng diễn và sự tôn trọng giản dị.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu văn học quan sát nhân tâm phạm vi công cộng (William Hazlitt, Oxford University Press / Henry Frowde, 1910, bản gốc 1821–1822, Internet Archive). Chỉ dùng để tự quán sát thái độ, vẻ tự nhiên và kiểm chứng lại ấn tượng đầu — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Vẻ mặt hiền hòa cũng cần đi cùng giấc ngủ đủ và tâm trí ít căng thẳng.",
+      "author_context": {
+        "era_vi": "Anh thế kỷ XIX (bản gốc 1821–1822) — bản in lại 1910 (Oxford University Press · Henry Frowde)",
+        "authors_vi": "William Hazlitt (Table-Talk: Essays on Men and Manners, 1910)",
+        "foundational_axioms_vi": "Không có công thức cứng nhắc nào cho biểu cảm con người; bàn tay và đôi mắt luôn kiểm chứng lẫn nhau; vẻ mặt là kết quả lắng đọng qua cả hành trình sống chứ không phải một tấm ảnh rời.",
+        "polemical_target_vi": "Thói tin vội vào công thức đoán người đơn giản, đọc sai sự im lặng khi chưa hiểu bối cảnh và chạy theo hào quang vật chất."
+      }
+    },
+    {
+      "slug": "hz-06-net-mat-la-tac-pham-nam-thang",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Diện mạo là dấu tích lắng đọng của cả hành trình sống qua nhiều năm",
+      "title_zh": "On the Knowledge of Character",
+      "primary_source_url": "https://archive.org/details/tabletalkessayso00hazluoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "A man's look is the work of years, it is stamped on his countenance by the events of his whole life",
+      "summary_vi": "Câu kết cặp thứ 45 (mốc 90/90 ấn phẩm): không phải đường nét bẩm sinh cố định mà chính thói quen sống, niềm vui, gian khó và cách ta phản ứng mỗi ngày mới tạo nên thần thái hôm nay — nên chăm sóc tâm tính luôn là việc đáng làm.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu văn học quan sát nhân tâm phạm vi công cộng (William Hazlitt, Oxford University Press / Henry Frowde, 1910, bản gốc 1821–1822, Internet Archive). Chỉ dùng để tự quán sát thái độ, vẻ tự nhiên và kiểm chứng lại ấn tượng đầu — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu văn học cổ điển phục vụ tự phản tư; không thay thế chẩn đoán y khoa hay trị liệu tâm lý.",
+      "author_context": {
+        "era_vi": "Anh thế kỷ XIX (bản gốc 1821–1822) — bản in lại 1910 (Oxford University Press · Henry Frowde)",
+        "authors_vi": "William Hazlitt (Table-Talk: Essays on Men and Manners, 1910)",
+        "foundational_axioms_vi": "Không có công thức cứng nhắc nào cho biểu cảm con người; bàn tay và đôi mắt luôn kiểm chứng lẫn nhau; vẻ mặt là kết quả lắng đọng qua cả hành trình sống chứ không phải một tấm ảnh rời.",
+        "polemical_target_vi": "Thói tin vội vào công thức đoán người đơn giản, đọc sai sự im lặng khi chưa hiểu bối cảnh và chạy theo hào quang vật chất."
+      }
+    }
+  ]
+}

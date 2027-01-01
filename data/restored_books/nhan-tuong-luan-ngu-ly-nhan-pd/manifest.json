@@ -1,0 +1,21 @@
+{
+  "book_id": "nhan-tuong-luan-ngu-ly-nhan-pd",
+  "title_vi": "Luận Ngữ · Lý Nhân (Trung Thứ & Chừng Mực)",
+  "title_orig": "論語 · 里仁第四",
+  "author": "Khổng Tử & môn đệ (Lý Nhân · Song ngữ Hán–Việt)",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "zh",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-luan-ngu-ly-nhan-v1.0.pdf",
+  "sources_http_200": [
+    "https://zh.wikisource.org/w/index.php?title=論語/里仁第四&oldid=12969981"
+  ],
+  "monograph_count": 6,
+  "total_pages": 8,
+  "pdf_pages": 8,
+  "pdf_bytes": 366307,
+  "chars": 4834
+}

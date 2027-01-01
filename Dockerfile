@@ -145,7 +145,7 @@ COPY \
     data/published/kinh-dich-kinh-truyen-thich-tu-v1.0.pdf \
     data/published/kinh-dich-thuyet-van-giai-tu-v1.0.pdf \
     ./embedded_data/published/
-# Nhóm PDF tường minh 2/3 (77 tệp, 0 glob)
+# Nhóm PDF tường minh 2/3 (79 tệp, 0 glob)
 COPY \
     data/published/kinh-thi-dich-truyen-bat-cung-v1.0.pdf \
     data/published/ky-mon-don-giap-dien-nghia-v1.0.pdf \
@@ -178,6 +178,7 @@ COPY \
     data/published/nhan-tuong-francis-warner-1885-v1.0.pdf \
     data/published/nhan-tuong-franklin-tu-truyen-1859-v1.0.pdf \
     data/published/nhan-tuong-gracian-1892-v1.0.pdf \
+    data/published/nhan-tuong-hazlitt-1910-v1.0.pdf \
     data/published/nhan-tuong-helmholtz-1895-v1.0.pdf \
     data/published/nhan-tuong-hippocrates-1849-v1.0.pdf \
     data/published/nhan-tuong-hoai-nam-tu-tinh-than-v1.0.pdf \
@@ -203,6 +204,7 @@ COPY \
     data/published/nhan-tuong-luan-ngu-cong-da-trang-v1.0.pdf \
     data/published/nhan-tuong-luan-ngu-hoc-nhi-v1.0.pdf \
     data/published/nhan-tuong-luan-ngu-huong-dang-v1.0.pdf \
+    data/published/nhan-tuong-luan-ngu-ly-nhan-v1.0.pdf \
     data/published/nhan-tuong-luan-ngu-nhan-uyen-v1.0.pdf \
     data/published/nhan-tuong-luan-ngu-quy-thi-v1.0.pdf \
     data/published/nhan-tuong-luan-ngu-shuer-v1.0.pdf \
