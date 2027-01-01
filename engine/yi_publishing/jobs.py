@@ -365,7 +365,7 @@ class JobsStore:
                 )
             except Exception as e:
                 err = f"Onboarding failed: {e}"
-                logger.exception(err)
+                logger.warning("Onboarding failed: %s", type(e).__name__)
                 self._append_log(job_id, f"❌ {err}")
                 self._update_job(
                     job_id,
@@ -546,7 +546,7 @@ class JobsStore:
                     )
                 except Exception as e:
                     err_msg = f"OCR chunk {chunk_start}-{chunk_end} failed: {e}"
-                    logger.exception(err_msg)
+                    logger.warning("OCR chunk %s-%s failed: %s", chunk_start, chunk_end, type(e).__name__)
                     self._append_log(job_id, err_msg)
                     self._update_job(
                         job_id,
@@ -786,7 +786,7 @@ class JobsStore:
                 shutil.rmtree(swarm_root, ignore_errors=True)
             except Exception as e:
                 err = f"Merge failed: {e}"
-                logger.exception(err)
+                logger.warning("Merge failed: %s", type(e).__name__)
                 self._update_job(
                     job_id,
                     status=STATUS_FAILED,
