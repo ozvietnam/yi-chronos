@@ -23,6 +23,9 @@ const lastShareLink = ref("");
 const confirmArchiveId = ref(null);
 const confirmRevokeId = ref(null);
 const origin = computed(() => (typeof window !== "undefined" ? window.location.origin : ""));
+let loadSeq = 0;
+let alive = true;
+const asPlainObj = (v) => (v && typeof v === "object" && !Array.isArray(v) ? v : null);
 
 function authHeaders(json = false) {
   const h = json ? { "Content-Type": "application/json" } : {};
@@ -42,6 +45,7 @@ function personDisplayLabel(pk) {
 }
 
 async function loadAll() {
+  const seq = ++loadSeq;
   loading.value = true;
   error.value = "";
   try {
@@ -49,27 +53,43 @@ async function loadAll() {
       ? `/api/user/publications?person_key=${encodeURIComponent(filterPerson.value)}`
       : '/api/user/publications';
     const r = await fetch(url, { headers: authHeaders(), credentials: 'include' });
+    if (!alive || seq !== loadSeq) return;
     if (!r.ok) {
       error.value = r.status === 401
         ? "Phiên đăng nhập chưa hợp lệ hoặc đã hết hạn. Vui lòng đăng nhập lại."
         : `Chưa tải được danh sách bài luận (mã ${r.status}).`;
       return;
     }
-    data.value = await r.json();
-    const sr = await fetch('/api/user/publications/shares/mine', { headers: authHeaders(), credentials: 'include' });
-    if (sr.ok) {
-      const sd = await sr.json();
-      shares.value = sd.shares || [];
+    let raw = null;
+    try { raw = await r.json(); } catch { raw = null; }
+    if (!alive || seq !== loadSeq) return;
+    const d = asPlainObj(raw);
+    if (!d) {
+      error.value = "Chưa tải được danh sách bài luận. Xin thử lại.";
+      return;
     }
-  } catch (e) {
-    error.value = String(e.message || e);
+    data.value = {
+      ...d,
+      publications: Array.isArray(d.publications) ? d.publications.filter(asPlainObj) : [],
+    };
+    const sr = await fetch('/api/user/publications/shares/mine', { headers: authHeaders(), credentials: 'include' });
+    if (!alive || seq !== loadSeq) return;
+    if (sr.ok) {
+      let sRaw = null;
+      try { sRaw = await sr.json(); } catch { sRaw = null; }
+      if (!alive || seq !== loadSeq) return;
+      const sd = asPlainObj(sRaw);
+      if (sd && Array.isArray(sd.shares)) shares.value = sd.shares.filter(asPlainObj);
+    }
+  } catch {
+    if (alive && seq === loadSeq) error.value = "Mạng bị gián đoạn. Xin thử lại.";
   } finally {
-    loading.value = false;
+    if (alive && seq === loadSeq) loading.value = false;
   }
 }
 
 function fileURL(pubId, fmt) {
-  return `/api/user/publications/${pubId}/file/${fmt}`;
+  return `/api/user/publications/${encodeURIComponent(pubId)}/file/${encodeURIComponent(fmt)}`;
 }
 
 async function downloadFile(pubId, fmt) {
@@ -99,7 +119,7 @@ async function archive(pubId) {
     return;
   }
   confirmArchiveId.value = null;
-  const r = await fetch(`/api/user/publications/${pubId}/archive`, {
+  const r = await fetch(`/api/user/publications/${encodeURIComponent(pubId)}/archive`, {
     method: 'POST', headers: authHeaders(), credentials: 'include',
   });
   if (r.ok) {
@@ -132,13 +152,16 @@ async function createShare() {
       note: shareNote.value || null,
     }),
   });
-  const d = await r.json().catch(() => ({}));
-  if (r.ok && d.ok) {
-    const fullUrl = `${origin.value}/api/share/${d.token}`;
+  let raw = null;
+  try { raw = await r.json(); } catch { raw = null; }
+  const d = asPlainObj(raw);
+  if (r.ok && d?.ok && typeof d.token === "string" && d.token) {
+    const fullUrl = `${origin.value}/api/share/${encodeURIComponent(d.token)}`;
     lastShareLink.value = fullUrl;
     loadAll();
   } else {
-    showNotice('Không tạo được đường dẫn chia sẻ: ' + (d.error || d.detail || r.status), true);
+    const msg = (typeof d?.error === "string" && d.error) || (typeof d?.detail === "string" && d.detail) || r.status;
+    showNotice('Không tạo được đường dẫn chia sẻ: ' + msg, true);
   }
 }
 
@@ -148,7 +171,7 @@ async function revokeShare(shareId) {
     return;
   }
   confirmRevokeId.value = null;
-  const r = await fetch(`/api/user/publications/shares/${shareId}`, {
+  const r = await fetch(`/api/user/publications/shares/${encodeURIComponent(shareId)}`, {
     method: 'DELETE', headers: authHeaders(), credentials: 'include',
   });
   if (r.ok) {
@@ -196,6 +219,8 @@ onMounted(() => {
   loadAll();
 });
 onBeforeUnmount(() => {
+  alive = false;
+  loadSeq += 1;
   document.removeEventListener("keydown", onEsc);
 });
 </script>
@@ -226,7 +251,7 @@ onBeforeUnmount(() => {
       </div>
       <div v-if="isOwner" class="pub-stat-card">
         <small>Tổng chi phí</small>
-        <strong>${{ data.stats.total_cost_usd?.toFixed(4) || '0' }}</strong>
+        <strong>${{ Number(data.stats.total_cost_usd || 0).toFixed(4) }}</strong>
       </div>
       <div class="pub-stat-card">
         <small>Người được luận</small>
@@ -272,19 +297,19 @@ onBeforeUnmount(() => {
           <small v-if="pub.version">{{ pub.version }}</small>
         </div>
         <div class="pub-actions">
-          <button v-if="pub.formats.pdf" class="pub-btn pub-btn-pdf"
+          <button v-if="pub.formats?.pdf" class="pub-btn pub-btn-pdf"
                   @click="downloadFile(pub.id, 'pdf')">
             Tải PDF
           </button>
-          <button v-if="pub.formats.docx" class="pub-btn pub-btn-docx"
+          <button v-if="pub.formats?.docx" class="pub-btn pub-btn-docx"
                   @click="downloadFile(pub.id, 'docx')">
             Tải Word
           </button>
-          <button v-if="pub.formats.md" class="pub-btn pub-btn-md"
+          <button v-if="pub.formats?.md" class="pub-btn pub-btn-md"
                   @click="downloadFile(pub.id, 'md')">
             Markdown
           </button>
-          <button v-if="pub.formats.json" class="pub-btn pub-btn-json"
+          <button v-if="pub.formats?.json" class="pub-btn pub-btn-json"
                   @click="downloadFile(pub.id, 'json')">
             JSON
           </button>

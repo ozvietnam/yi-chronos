@@ -21,6 +21,10 @@ export const apiPersons = ref([]);
 export const apiActivePersonKey = ref(null);
 export const isSyncing = ref(false);
 export const syncError = ref("");
+let loadPersonsSeq = 0;
+
+const asPlainObj = (v) => (v && typeof v === "object" && !Array.isArray(v) ? v : null);
+const safeDetail = (d, fallback) => (typeof d?.detail === "string" && d.detail ? d.detail : fallback);
 
 function _headers() {
   const h = { "Content-Type": "application/json" };
@@ -90,6 +94,7 @@ export function relationshipLabel(key) {
 // ─── API operations ──────────────────────────────────────────────────────────
 
 export async function loadMyPersons() {
+  const seq = ++loadPersonsSeq;
   if (!isAuthenticated.value) return;
   isSyncing.value = true;
   syncError.value = "";
@@ -99,17 +104,24 @@ export async function loadMyPersons() {
       credentials: "include",
     });
     if (!r.ok) throw new Error(`loadMyPersons: ${r.status}`);
-    const d = await r.json();
-    apiPersons.value = d.persons || [];
+    let raw = null;
+    try { raw = await r.json(); } catch { raw = null; }
+    if (seq !== loadPersonsSeq || !isAuthenticated.value) return;
+    const d = asPlainObj(raw);
+    if (!d || !Array.isArray(d.persons)) {
+      syncError.value = "Dữ liệu hồ sơ trả về chưa hợp lệ.";
+      return;
+    }
+    apiPersons.value = d.persons.filter(asPlainObj);
     // Set active if not yet set
     if (!apiActivePersonKey.value && apiPersons.value.length) {
       const self = apiPersons.value.find((p) => p.relationship === "self");
       apiActivePersonKey.value = (self || apiPersons.value[0]).person_key;
     }
   } catch (err) {
-    syncError.value = err.message;
+    if (seq === loadPersonsSeq) syncError.value = "Chưa tải được danh sách hồ sơ. Xin thử lại.";
   } finally {
-    isSyncing.value = false;
+    if (seq === loadPersonsSeq) isSyncing.value = false;
   }
 }
 
@@ -121,34 +133,39 @@ export async function addMyPerson(payload) {
     credentials: "include",
     body: JSON.stringify(payload),
   });
-  const d = await r.json();
-  if (!r.ok) throw new Error(d.detail || `addMyPerson: ${r.status}`);
+  let raw = null;
+  try { raw = await r.json(); } catch { raw = null; }
+  const d = asPlainObj(raw);
+  if (!r.ok || !d) throw new Error(safeDetail(d, `addMyPerson: ${r.status}`));
   await loadMyPersons();
   return d;
 }
 
 export async function updateMyPerson(id, patch) {
-  const r = await fetch(`/api/auth/my/persons/${id}`, {
+  const r = await fetch(`/api/auth/my/persons/${encodeURIComponent(id)}`, {
     method: "PATCH",
     headers: _headers(),
     credentials: "include",
     body: JSON.stringify(patch),
   });
-  const d = await r.json();
-  if (!r.ok) throw new Error(d.detail || `updateMyPerson: ${r.status}`);
+  let raw = null;
+  try { raw = await r.json(); } catch { raw = null; }
+  const d = asPlainObj(raw);
+  if (!r.ok || !d) throw new Error(safeDetail(d, `updateMyPerson: ${r.status}`));
   await loadMyPersons();
   return d;
 }
 
 export async function deleteMyPerson(id) {
-  const r = await fetch(`/api/auth/my/persons/${id}`, {
+  const r = await fetch(`/api/auth/my/persons/${encodeURIComponent(id)}`, {
     method: "DELETE",
     headers: _headers(),
     credentials: "include",
   });
   if (!r.ok) {
-    const d = await r.json().catch(() => ({}));
-    throw new Error(d.detail || `deleteMyPerson: ${r.status}`);
+    let raw = null;
+    try { raw = await r.json(); } catch { raw = null; }
+    throw new Error(safeDetail(asPlainObj(raw), `deleteMyPerson: ${r.status}`));
   }
   await loadMyPersons();
 }
@@ -194,7 +211,9 @@ export async function saveCasting(req) {
       body: JSON.stringify(req),
     });
     if (!r.ok) return null;
-    return await r.json();
+    let raw = null;
+    try { raw = await r.json(); } catch { raw = null; }
+    return asPlainObj(raw);
   } catch {
     return null;
   }
@@ -206,6 +225,7 @@ watch(currentUser, (val) => {
   if (val) {
     loadMyPersons();
   } else {
+    loadPersonsSeq += 1;
     apiPersons.value = [];
     apiActivePersonKey.value = null;
   }
