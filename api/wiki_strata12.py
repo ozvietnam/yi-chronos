@@ -613,10 +613,10 @@ def simulate_wiki_12_tang_route(payload: SimulateRouteRequest, request: Request,
 
 
 _INTERNAL_JSONL_ORIGIN_RE = re.compile(
-    r"[a-z0-9_-]+/[a-z0-9_.-]+\.jsonl\s*\(([^)]+)\)",
+    r"(?:[a-z0-9_-]+/)+[a-z0-9_.-]+\.jsonl?\s*\(([^)]+)\)",
     re.I,
 )
-_BARE_JSONL_RE = re.compile(r"\S+\.jsonl\b", re.I)
+_BARE_JSONL_RE = re.compile(r"[a-z0-9_./-]+\.jsonl?\b", re.I)
 
 
 def _clean_public_lexicon_item(item: dict[str, Any]) -> dict[str, Any]:
@@ -626,8 +626,9 @@ def _clean_public_lexicon_item(item: dict[str, Any]) -> dict[str, Any]:
     origin = out.get("source_origin")
     if isinstance(origin, str) and origin:
         cleaned = _INTERNAL_JSONL_ORIGIN_RE.sub(r"\1", origin)
-        cleaned = _BARE_JSONL_RE.sub("", cleaned).strip(" ()—-")
-        out["source_origin"] = cleaned
+        cleaned = _BARE_JSONL_RE.sub("", cleaned)
+        if cleaned != origin:
+            out["source_origin"] = cleaned.strip(" ()—-")
     return out
 
 
@@ -636,7 +637,7 @@ def search_wiki_12_tang_lexicon(
     response: Response,
     q: str = Query(default="", max_length=120),
     school: str = Query(default="", max_length=40),
-    limit: int = Query(default=50, ge=1, le=200),
+    limit: int = Query(default=50, ge=1, le=100),
     offset: int = Query(default=0, ge=0),
 ) -> dict[str, Any]:
     """Tìm kiếm 0-LLM trên toàn bộ từ điển 4 cột `PUBLIC-DOMAIN` + tự điển Lục Thư & hư từ cổ văn."""

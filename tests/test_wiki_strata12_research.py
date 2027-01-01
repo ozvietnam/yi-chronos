@@ -600,8 +600,10 @@ def test_pdf_font_config_singleton_va_fallback(monkeypatch: pytest.MonkeyPatch):
 def test_api_3_endpoints_moi_va_ma_loi(monkeypatch: pytest.MonkeyPatch):
     client = TestClient(app)
 
-    # 1. GET /lexicon/search
-    r_lex = client.get("/api/wiki-12-tang/lexicon/search", params={"q": "dai van", "limit": 999, "offset": -3})
+    # 1. GET /lexicon/search — chặn biên limit/offset (YICHRONOS-338)
+    assert client.get("/api/wiki-12-tang/lexicon/search", params={"q": "dai van", "limit": 999}).status_code == 422
+    assert client.get("/api/wiki-12-tang/lexicon/search", params={"q": "dai van", "offset": -3}).status_code == 422
+    r_lex = client.get("/api/wiki-12-tang/lexicon/search", params={"q": "dai van", "limit": 100, "offset": 0})
     assert r_lex.status_code == 200
     data_lex = r_lex.json()
     assert data_lex["limit"] == 100

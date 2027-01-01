@@ -35,8 +35,13 @@ def test_yi_wiki_author_missing_returns_404_vietnamese() -> None:
     [
         ("/api/yi-hermes/glossary", {"limit": -5}),
         ("/api/yi-hermes/glossary", {"limit": 0}),
+        ("/api/yi-hermes/glossary", {"limit": 201}),
         ("/api/yi-publishing/wiki/search", {"q": "tu", "limit": -5}),
+        ("/api/yi-publishing/wiki/search", {"q": "tu", "limit": 0}),
+        ("/api/yi-publishing/wiki/search", {"q": "tu", "limit": 201}),
         ("/api/wiki-12-tang/lexicon/search", {"q": "tu", "limit": -5}),
+        ("/api/wiki-12-tang/lexicon/search", {"q": "tu", "limit": 0}),
+        ("/api/wiki-12-tang/lexicon/search", {"q": "tu", "limit": 101}),
         ("/api/wiki-12-tang/lexicon/search", {"q": "tu", "offset": -1}),
     ],
 )
@@ -46,10 +51,33 @@ def test_limit_and_offset_negative_return_422(url: str, params: dict) -> None:
 
 
 def test_lexicon_search_hides_jsonl_doc_gg_and_waves() -> None:
+    from api.wiki_strata12 import _clean_public_lexicon_item
+
     r = _CLIENT.get("/api/wiki-12-tang/lexicon/search", params={"q": "tu", "limit": 50})
     assert r.status_code == 200, r.text
     txt = r.text
     assert ".jsonl" not in txt
+    assert ".json" not in txt
     assert "urn:yi:doc_gg:" not in txt
-    for item in r.json().get("items", []):
+    items = r.json().get("items", [])
+    assert len(items) > 0
+    for item in items:
         assert "waves" not in item
+
+    keep = _clean_public_lexicon_item(
+        {"source_origin": "西式手相學・Cheiro (1894/1900)"}
+    )
+    assert keep["source_origin"] == "西式手相學・Cheiro (1894/1900)"
+    cleaned = _clean_public_lexicon_item(
+        {
+            "source_origin": "data/tuvidauso-zh/trang.jsonl (紫微斗數全書)",
+            "source_urn": "urn:yi:doc_gg:tuvidauso-zh:p12:142-148",
+            "waves": ["W01"],
+        }
+    )
+    assert cleaned["source_origin"] == "紫微斗數全書"
+    assert "source_urn" not in cleaned and "waves" not in cleaned
+    cleaned_json = _clean_public_lexicon_item(
+        {"source_origin": "mai_hoa/cau_sach.json (梅花易數)"}
+    )
+    assert cleaned_json["source_origin"] == "梅花易數"
