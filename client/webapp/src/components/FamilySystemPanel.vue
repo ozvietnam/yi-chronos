@@ -52,7 +52,7 @@ const members = ref(
         { role: "spouse", name: "", birth_year: null, birth_datetime_local: "" },
       ],
 );
-const weddingDatetime = sharedWedding;
+const weddingDatetime = ref(sharedWedding.value || "");
 const data = ref(null);
 const loading = ref(false);
 const errorMsg = ref("");
@@ -86,11 +86,14 @@ async function load() {
       errorMsg.value = "Cần ít nhất 1 thành viên có tên + năm sinh";
       return;
     }
-    const filledMembers = members.value.filter(
-      (m) => (m.birth_year && m.name) || m.birth_datetime_local,
-    );
-    if (filledMembers.length > 0) {
-      setFamily(filledMembers.map((m) => ({ ...m })), weddingDatetime.value || "");
+    const validToSave = members.value.filter((m) => m.birth_year && m.name);
+    if (validToSave.length > 0) {
+      setFamily(validToSave.map((m) => ({ ...m })), weddingDatetime.value || "");
+      // Đồng bộ lại _person_id sau khi lưu để bấm Tính nhiều lần không nhân bản hồ sơ (YICHRONOS-344-P2-02).
+      const saved = sharedFamilyMembers.value;
+      validToSave.forEach((m, i) => {
+        if (saved[i]?._person_id) m._person_id = saved[i]._person_id;
+      });
     }
     const wedding = weddingDatetime.value
       ? (weddingDatetime.value.length === 16 ? weddingDatetime.value + ":00" : weddingDatetime.value)

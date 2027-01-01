@@ -121,7 +121,7 @@ export function addPerson(data) {
     notes: data.notes || "",
   };
   persons.value = [...persons.value, person];
-  if (!activePersonId.value && person.role === "self" && person.birth_datetime_local) {
+  if (!activePersonId.value && person.role === "self" && String(person.birth_datetime_local || "").trim()) {
     activePersonId.value = person.id;
   }
   return person;
