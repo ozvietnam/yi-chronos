@@ -66,9 +66,9 @@ class _CoPhai(BaseModel):
 
 
 class BirthInput(_CoPhai):
-    birth_datetime_local: str = Field(..., description="vd 1990-05-15T10:30")
-    timezone: str = Field("Asia/Ho_Chi_Minh")
-    gender: str = Field("nam", description="nam | nữ (nhận cả 'nu', 'M', 'F')")
+    birth_datetime_local: str = Field(..., max_length=64, description="vd 1990-05-15T10:30")
+    timezone: str = Field("Asia/Ho_Chi_Minh", max_length=64)
+    gender: str = Field("nam", max_length=16, description="nam | nữ (nhận cả 'nu', 'M', 'F')")
 
     @field_validator("gender", mode="before")
     @classmethod
@@ -459,7 +459,7 @@ async def list_chu_de() -> dict:
 
 
 class ChuDeBirthInput(BirthInput):
-    chu_de: str
+    chu_de: str = Field(..., max_length=64)
     force: bool = False
 
 
@@ -550,12 +550,29 @@ async def gia_vi_from_birth(birth: ChuDeBirthInput,
 
 
 class FeedbackInput(BaseModel):
-    chu_de: str | None = None
-    atom_id: int | None = None
-    sao: str | None = None
-    cau_hoi: str | None = None
-    answer: str | None = None       # dung | chua | khong
-    free_text: str | None = None    # kể thêm trải nghiệm
+    chu_de: str | None = Field(default=None, max_length=64)
+    atom_id: int | None = Field(default=None, ge=0, le=2**63 - 1)
+    sao: str | None = Field(default=None, max_length=64)
+    cau_hoi: str | None = Field(default=None, max_length=500)
+    answer: Literal["dung", "chua", "khong"] | None = None       # dung | chua | khong
+    free_text: str | None = Field(default=None, max_length=4000) # kể thêm trải nghiệm
+
+    @field_validator("atom_id", mode="before")
+    @classmethod
+    def _reject_bool_atom_id(cls, v: object) -> object:
+        if isinstance(v, bool):
+            raise ValueError("atom_id phải là số nguyên không âm, không phải bool")
+        return v
+
+    @field_validator("answer", mode="before")
+    @classmethod
+    def _norm_answer(cls, v: object) -> object:
+        if v is None:
+            return None
+        if isinstance(v, str):
+            import unicodedata
+            return unicodedata.normalize("NFC", v).strip().lower()
+        return v
 
 
 def _dep_require_user(request: Request) -> dict:
@@ -576,9 +593,9 @@ async def save_user_feedback(fb: FeedbackInput, request: Request) -> dict:
 
 class _HaiNguoi(_CoPhai):
     """Hai người sinh ở hai nơi thì đồng hồ có thể khác nhau (ADR-0040); bỏ trống thì dùng chung `timezone`."""
-    timezone: str = Field("Asia/Ho_Chi_Minh")
-    timezone1: Optional[str] = None
-    timezone2: Optional[str] = None
+    timezone: str = Field("Asia/Ho_Chi_Minh", max_length=64)
+    timezone1: Optional[str] = Field(default=None, max_length=64)
+    timezone2: Optional[str] = Field(default=None, max_length=64)
 
     @property
     def mui1(self) -> str:
@@ -590,12 +607,12 @@ class _HaiNguoi(_CoPhai):
 
 
 class HopHonInput(_HaiNguoi):
-    birth1: str = Field(..., description="Ngày giờ sinh người 1 (ISO local, vd 1990-05-15T10:30)")
+    birth1: str = Field(..., max_length=64, description="Ngày giờ sinh người 1 (ISO local, vd 1990-05-15T10:30)")
     gender1: Literal["nam", "nữ"] = Field("nam", description="nam | nữ")
-    ten1: str = Field("Người 1")
-    birth2: str = Field(..., description="Ngày giờ sinh người 2")
+    ten1: str = Field("Người 1", max_length=100)
+    birth2: str = Field(..., max_length=64, description="Ngày giờ sinh người 2")
     gender2: Literal["nam", "nữ"] = Field("nữ")
-    ten2: str = Field("Người 2")
+    ten2: str = Field("Người 2", max_length=100)
 
     _norm_genders = field_validator("gender1", "gender2", mode="before")(normalize_gender_nfc)
 
@@ -645,9 +662,9 @@ async def hop_hon(inp: HopHonInput) -> dict:
 
 
 class ThienLuongInput(BaseModel):
-    birth: str
+    birth: str = Field(..., max_length=64)
     gender: Literal["nam", "nữ"] = "nam"
-    timezone: str = "Asia/Ho_Chi_Minh"
+    timezone: str = Field("Asia/Ho_Chi_Minh", max_length=64)
 
     _norm_gender = field_validator("gender", mode="before")(normalize_gender_nfc)
 
@@ -674,9 +691,9 @@ async def thien_luong_endpoint(inp: ThienLuongInput) -> dict:
 
 
 class CungSauInput(BaseModel):
-    birth: str
+    birth: str = Field(..., max_length=64)
     gender: Literal["nam", "nữ"] = "nam"
-    timezone: str = "Asia/Ho_Chi_Minh"
+    timezone: str = Field("Asia/Ho_Chi_Minh", max_length=64)
 
     _norm_gender = field_validator("gender", mode="before")(normalize_gender_nfc)
 
@@ -690,20 +707,22 @@ async def cung_sau_endpoint(inp: CungSauInput) -> dict:
     try:
         base = await render_from_birth(BirthInput(
             birth_datetime_local=inp.birth, timezone=inp.timezone, gender=g))
-    except Exception:
-        logger.exception("cung_sau: lỗi lập lá số")
+    except HTTPException:
+        raise
+    except (ValueError, KeyError, TypeError, ZoneInfoNotFoundError) as exc:
+        logger.warning("cung_sau: lỗi dữ liệu đầu vào lập lá số (%s)", type(exc).__name__)
         raise HTTPException(
             status_code=422,
             detail="Không lập được lá số, vui lòng kiểm tra lại thông tin ngày giờ sinh.",
-        )
+        ) from exc
     ls = base["la_so_input"]
     return {"phuc_duc": doc_phuc_duc(ls), "no_boc": doc_no_boc(ls)}
 
 
 class DuyenInput(_CoPhai):
-    birth: str = Field(..., description="Ngày giờ sinh (ISO local)")
+    birth: str = Field(..., max_length=64, description="Ngày giờ sinh (ISO local)")
     gender: Literal["nam", "nữ"] = Field("nam")
-    timezone: str = Field("Asia/Ho_Chi_Minh")
+    timezone: str = Field("Asia/Ho_Chi_Minh", max_length=64)
 
     _norm_gender = field_validator("gender", mode="before")(normalize_gender_nfc)
 
@@ -744,12 +763,12 @@ async def duyen_ca_nhan_endpoint(inp: DuyenInput) -> dict:
 
 
 class GiaDaoInput(_HaiNguoi):
-    birth1: str
+    birth1: str = Field(..., max_length=64)
     gender1: Literal["nam", "nữ"] = "nam"
-    ten1: str = "Chồng"
-    birth2: str
+    ten1: str = Field("Chồng", max_length=100)
+    birth2: str = Field(..., max_length=64)
     gender2: Literal["nam", "nữ"] = "nữ"
-    ten2: str = "Vợ"
+    ten2: str = Field("Vợ", max_length=100)
 
     _norm_genders = field_validator("gender1", "gender2", mode="before")(normalize_gender_nfc)
 
@@ -794,8 +813,8 @@ async def gia_dao(inp: GiaDaoInput) -> dict:
 
 
 class DatTenInput(BaseModel):
-    birth_con: str = Field(..., description="Ngày giờ sinh của bé (ISO local)")
-    timezone: str = "Asia/Ho_Chi_Minh"
+    birth_con: str = Field(..., max_length=64, description="Ngày giờ sinh của bé (ISO local)")
+    timezone: str = Field("Asia/Ho_Chi_Minh", max_length=64)
 
 
 @router.post("/dat-ten", dependencies=[Depends(cast_throttle)])
@@ -817,13 +836,13 @@ async def dat_ten(inp: DatTenInput) -> dict:
 
 
 class LuanConInput(BaseModel):
-    birth_con: str = Field(..., description="Ngày giờ sinh của bé (ISO local)")
+    birth_con: str = Field(..., max_length=64, description="Ngày giờ sinh của bé (ISO local)")
     gender_con: Literal["nam", "nữ"] = Field("nam", description="nam | nữ")
-    bo_birth: Optional[str] = Field(None, description="Ngày sinh của Bố (ISO; giờ tuỳ chọn) — cho đối chiếu trường khí")
-    me_birth: Optional[str] = Field(None, description="Ngày sinh của Mẹ (ISO; giờ tuỳ chọn)")
-    bo_timezone: Optional[str] = None      # bố mẹ hay sinh 1943–1975, đồng hồ khác của con (ADR-0040)
-    me_timezone: Optional[str] = None
-    timezone: str = "Asia/Ho_Chi_Minh"
+    bo_birth: Optional[str] = Field(None, max_length=64, description="Ngày sinh của Bố (ISO; giờ tuỳ chọn) — cho đối chiếu trường khí")
+    me_birth: Optional[str] = Field(None, max_length=64, description="Ngày sinh của Mẹ (ISO; giờ tuỳ chọn)")
+    bo_timezone: Optional[str] = Field(None, max_length=64)      # bố mẹ hay sinh 1943–1975, đồng hồ khác của con (ADR-0040)
+    me_timezone: Optional[str] = Field(None, max_length=64)
+    timezone: str = Field("Asia/Ho_Chi_Minh", max_length=64)
 
     _norm_gender = field_validator("gender_con", mode="before")(normalize_gender_nfc)
 
@@ -879,16 +898,16 @@ async def luan_con(inp: LuanConInput) -> dict:
 
 
 class _PersonIn(BaseModel):
-    birth: str
-    gender: str = "nam"
-    ten: str = ""
-    timezone: Optional[str] = None      # đồng hồ nơi sinh của riêng người này (ADR-0040); bỏ trống thì theo cả nhóm
+    birth: str = Field(..., max_length=64)
+    gender: str = Field("nam", max_length=16)
+    ten: str = Field("", max_length=100)
+    timezone: Optional[str] = Field(None, max_length=64)      # đồng hồ nơi sinh của riêng người này (ADR-0040); bỏ trống thì theo cả nhóm
 
 
 class SoSanhInput(_CoPhai):
     me: _PersonIn
-    others: list[_PersonIn] = Field(default_factory=list)
-    timezone: str = "Asia/Ho_Chi_Minh"
+    others: list[_PersonIn] = Field(default_factory=list, max_length=20)
+    timezone: str = Field("Asia/Ho_Chi_Minh", max_length=64)
 
 
 @router.post("/duyen-tho")
