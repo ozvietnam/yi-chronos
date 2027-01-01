@@ -1780,6 +1780,8 @@ def _cached_render_pdf(
         import weasyprint  # import lười: không chặn khởi động API khi thiếu Pango/Cairo
     except (ImportError, OSError) as exc:
         raise RuntimeError(f"Thiếu thư viện dựng PDF WeasyPrint trên máy chủ: {exc}") from exc
+    # WeasyPrint ghi đè ET._namespace_map[""] khi import, làm mất prefix rỗng của SVG toàn cục.
+    ET.register_namespace("", _SVG_NS_URI)
 
     with _PDF_RENDER_SEMAPHORE:
         try:

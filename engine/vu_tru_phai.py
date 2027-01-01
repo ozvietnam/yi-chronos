@@ -51,9 +51,10 @@ def _tu_vi(luc: datetime) -> list[dict]:
     ra = []
     for i, c in enumerate(dia_ban["cung"]):
         ten = ALL_PALACES[(i - menh) % 12]
+        ten_hien = "Cộng sự" if ten == "Nô Bộc" else ten
         sao = [s["name"] for s in c["chinh_tinh"]]
         o_dau = f"cung Mệnh ở {c['chi']}, " + (f"có {' và '.join(sao)}." if sao else "không có chính tinh.")
-        ra.append(_o(c["lon_center"] - 15, 30, f"{c['chi']} · {ten}", o_dau, sao=sao, la_menh=c["is_menh"]))
+        ra.append(_o(c["lon_center"] - 15, 30, f"{c['chi']} · {ten_hien}", o_dau, sao=sao, la_menh=c["is_menh"]))
     return ra
 
 

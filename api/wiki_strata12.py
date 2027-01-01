@@ -133,6 +133,21 @@ _BOUNDED_INTERNAL_REPLACEMENTS: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"\bW2-07\b"), "khảo sát lịch sử"),
     (re.compile(r"\bCEO Anh Thắng\b"), ""),
     (re.compile(r"\bĐèn Đỏ\b"), "câu cần rà soát"),
+    (
+        re.compile(
+            r"Khi chạm biên cực vượng\s*\([^)]*\),\s*nêu song song hai nhà và\s*KHÔNG tự ý đổi dụng thần[^.;]*[.;]?\s*",
+            re.IGNORECASE,
+        ),
+        "Khi chạm biên cực vượng, nên đọc song song hai góc nhìn tham chiếu.",
+    ),
+    (
+        re.compile(r"Khi chạm biên ngoại lệ,\s*KHÔNG tự ý đổi dụng thần[^.;]*[.;]?\s*", re.IGNORECASE),
+        "",
+    ),
+    (
+        re.compile(r"(?:trong mọi trường hợp\s*)?KHÔNG tự ý đổi dụng thần[^.;]*[.;]?\s*", re.IGNORECASE),
+        "",
+    ),
 )
 _PUBLIC_INTERNAL_REPLACEMENTS: tuple[tuple[str, str], ...] = (
     ("& Khung ADR-0002", "& Khung đối chiếu đa nguồn"),
