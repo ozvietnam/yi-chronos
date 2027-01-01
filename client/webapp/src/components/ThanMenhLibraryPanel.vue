@@ -25,7 +25,8 @@ async function ensureLoaded() {
   try {
     const resp = await fetch("/api/tu-vi/than-menh");
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-    const d = await resp.json();
+    const d = await resp.json().catch(() => null);
+    if (!d || typeof d !== "object" || Array.isArray(d)) throw new Error("Dữ liệu Thân–Mệnh không hợp lệ.");
     if (d.status !== "ok") throw new Error("API trả " + d.status);
     dongCung.value = d.dong_cung || null;
     khacCung.value = d.khac_cung || null;

@@ -26,9 +26,10 @@ async function ensureLoaded() {
   try {
     const resp = await fetch("/api/tu-vi/cuc-list");
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-    const d = await resp.json();
+    const d = await resp.json().catch(() => null);
+    if (!d || typeof d !== "object" || Array.isArray(d)) throw new Error("Dữ liệu Ngũ Cục không hợp lệ.");
     if (d.status !== "ok") throw new Error("API trả " + d.status);
-    items.value = d.items || [];
+    items.value = Array.isArray(d.items) ? d.items : [];
     vaiTro.value = d.vai_tro || "";
     source.value = d.source || "";
     loaded.value = true;
