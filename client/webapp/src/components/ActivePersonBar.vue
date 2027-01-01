@@ -64,8 +64,8 @@ function goProfiles() { window.dispatchEvent(new CustomEvent("yi-nav-tab", { det
       <button type="button" class="apb-link" @click="goProfiles" title="Thêm / sửa hồ sơ ở tab Hồ sơ">
         {{ list.length > 1 ? "+ Hồ sơ" : "Đổi người" }}
       </button>
+      <GioDongHo v-if="hasBirthDatetime" :sinh="activePerson.birth_datetime_local || ''" />
     </template>
-    <GioDongHo v-if="hasBirthDatetime" :sinh="activePerson.birth_datetime_local || ''" />
     <template v-else>
       <span class="apb-name">Chưa có hồ sơ</span>
       <button type="button" class="apb-link" @click="goProfiles">+ Nhập ngày sinh ở tab Hồ sơ</button>

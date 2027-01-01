@@ -145,6 +145,7 @@ describe("Gia đạo & ActivePersonBar — không tạo/chọn/nhân bản hồ 
     expect(txt).toContain("Nguyen Van A");
     expect(txt).toContain("sinh 1988");
     expect(txt).not.toContain("sinh — dương");
+    expect(txt).not.toContain("Chưa có hồ sơ");
     expect(host.querySelector("select.apb-switch")).not.toBeNull();
   });
 });
