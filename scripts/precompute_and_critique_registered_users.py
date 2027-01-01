@@ -23,6 +23,7 @@ import sqlite3
 import sys
 import tempfile
 import time
+import unicodedata
 from datetime import datetime
 from pathlib import Path
 from typing import Any, Callable, Mapping, Optional
@@ -50,7 +51,7 @@ _PLAIN_LEAK_RULES: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("adr_ref", re.compile(r"\bADR-\d{4}\b", re.I)),
     ("internal_note_dung_than", re.compile(r"KHÔNG tự ý đổi dụng thần", re.I)),
     ("internal_note_bat_buoc", re.compile(r"bắt buộc gắn rõ", re.I)),
-    ("decimal_percent", re.compile(r"\d+[.,]\d+\s*%")),
+    ("decimal_percent", re.compile(r"(?<!\d)\d+[.,]\d+[ \t]*%")),
 )
 
 
@@ -76,16 +77,31 @@ def _audit_plain_tier_records(records: list[Mapping[str, Any]]) -> dict[str, Any
             issues.append({"case_id": cid, "field": "plain_overview", "reason": "missing_required_fields"})
         if has_imagery:
             imagery_ready += 1
+        else:
+            bad_case_ids.add(cid)
+            issues.append({"case_id": cid, "field": "plain_overview.imagery_vi", "reason": "missing_required_fields"})
         if has_depth:
             depth_ready += 1
-        for section_name, section in (("plain_overview", po), ("plain_depth", pd)):
-            for field_name, val in section.items():
-                if not isinstance(val, str):
-                    continue
-                for rule_code, rx in _PLAIN_LEAK_RULES:
-                    if rx.search(val):
-                        bad_case_ids.add(cid)
-                        issues.append({"case_id": cid, "field": f"{section_name}.{field_name}", "reason": rule_code})
+        else:
+            bad_case_ids.add(cid)
+            issues.append({"case_id": cid, "field": "plain_depth", "reason": "missing_required_fields"})
+        fields_to_scan: list[tuple[str, Any]] = [
+            (f"plain_overview.{k}", v) for k, v in po.items()
+        ] + [
+            (f"plain_depth.{k}", v) for k, v in pd.items()
+        ]
+        domains = payload.get("domains") if isinstance(payload.get("domains"), Mapping) else {}
+        for dom_key, dom_val in domains.items():
+            if isinstance(dom_val, Mapping) and isinstance(dom_val.get("plain_summary_vi"), str):
+                fields_to_scan.append((f"domains.{dom_key}.plain_summary_vi", dom_val["plain_summary_vi"]))
+        for field_path, val in fields_to_scan:
+            if not isinstance(val, str):
+                continue
+            norm_val = unicodedata.normalize("NFC", val)
+            for rule_code, rx in _PLAIN_LEAK_RULES:
+                if rx.search(norm_val):
+                    bad_case_ids.add(cid)
+                    issues.append({"case_id": cid, "field": field_path, "reason": rule_code})
     return {
         "total_records": len(records),
         "plain_ready_count": plain_ready,
@@ -302,9 +318,9 @@ def _compute_profile_bundle(
         "tuoi_mu",
         _tuoi_mu_with_zi(bdt, as_of=as_of, timezone=tz, zi_convention=zi_convention, birth_place=birth_place),
     )
-    from api.trang_hoi_tu_routes import _attach_plain_tiers
+    from engine.cross_paradigm.plain_tiers import attach_plain_tiers
 
-    payload = _attach_plain_tiers(payload)
+    payload = attach_plain_tiers(payload)
     return {
         "case_id": case_id,
         "user_id": profile["user_id"],

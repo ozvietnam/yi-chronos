@@ -549,15 +549,23 @@ def test_vong4_plain_tiers_attached_rendered_and_audited():
         "case_id": "case_bad",
         "payload": {
             "plain_overview": {
-                "headline_vi": "Lỗi máy chủ nội bộ ADR-0042",
+                "headline_vi": "Lỗi ma\u0301y chu\u0309 nội bộ ADR-0042",
                 "tension_vi": "Chiếm 50,3% độ lệch",
                 "action_now_vi": "Giữ nhịp.",
             },
             "plain_depth": {},
+            "domains": {
+                "su_nghiep": {"plain_summary_vi": "Bị lộ máy chủ ở 12,5%"},
+            },
         },
     }])
     assert bad_audit["all_plain_clean"] is False
     assert bad_audit["bad_case_ids"] == ["case_bad"]
     reasons = {i["reason"] for i in bad_audit["issues"]}
-    assert {"server_term", "adr_ref", "decimal_percent"}.issubset(reasons)
+    fields = {i["field"] for i in bad_audit["issues"]}
+    assert {"server_term", "adr_ref", "decimal_percent", "missing_required_fields"}.issubset(reasons)
+    assert "plain_overview.imagery_vi" in fields
+    assert "plain_depth" in fields
+    assert "domains.su_nghiep.plain_summary_vi" in fields
     assert "50,3%" not in json.dumps(bad_audit, ensure_ascii=False)
+    assert "12,5%" not in json.dumps(bad_audit, ensure_ascii=False)
