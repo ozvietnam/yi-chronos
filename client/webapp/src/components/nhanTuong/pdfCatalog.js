@@ -1,4 +1,4 @@
-// Danh mục tường minh 218 ấn phẩm PDF cổ điển công cộng (109 Á Đông · 109 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
+// Danh mục tường minh 220 ấn phẩm PDF cổ điển công cộng (110 Á Đông · 110 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
 export const PDF_CATALOG = [
   {
     "id": "nhan-tuong-linh-khu-ngu-sac-pd",
@@ -1307,5 +1307,17 @@ export const PDF_CATALOG = [
     "tradition": "tay",
     "title": "Carlyle · Chân Thành (1906)",
     "sub": "8 tr A5 · Chân thành, đồng cảm, khiêm cung & cần mẫn lặng lẽ"
+  },
+  {
+    "id": "nhan-tuong-tuan-tu-phap-hanh-pd",
+    "tradition": "dong",
+    "title": "Tuân Tử · Pháp Hành Thiên",
+    "sub": "8 tr A5 · Ngọc ấm tiếng trong, tự soi mình & sẻ chia"
+  },
+  {
+    "id": "nhan-tuong-herbart-1908-pd",
+    "tradition": "tay",
+    "title": "Herbart · Giáo Dục (1908)",
+    "sub": "8 tr A5 · Sức mạnh nhân cách, cân bằng & tri thức–đồng cảm"
   }
 ];

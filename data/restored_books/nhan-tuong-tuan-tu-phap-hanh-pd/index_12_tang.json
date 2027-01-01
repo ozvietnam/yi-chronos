@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-tuan-tu-phap-hanh-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn từ Tuân Tử · Pháp Hành Thiên về ngọc ấm–thanh rõ, tự soi mình, lòng bao dung và tinh thần học–dạy–sẻ chia.",
+  "monographs": [
+    {
+      "slug": "xfh-01-ngoc-am-ap-mach-lac",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Phẩm chất quý như ngọc: ấm áp nhuần nhã là nhân, mạch lạc là trí, vững vàng là nghĩa",
+      "title_zh": "法行篇 · 玉比德焉",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=荀子/法行篇&oldid=366292",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "溫潤而澤，仁也；栗而理，知也；堅剛而不屈，義也；",
+      "summary_vi": "Một chuẩn mực tuyệt đẹp để tự rèn thần thái: dịu dàng mà không mềm yếu, rõ ràng mà không gay gắt, kiên định mà vẫn ấm áp.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Tuân Tử · Pháp Hành Thiên, zh.wikisource.org). Chỉ dùng để suy ngẫm về phép ví nhân cách với viên ngọc ấm–trong–rõ tiếng, thái độ tự soi lại mình thay vì trách người, lòng bao dung mở rộng như cửa thầy thuốc và tinh thần học–truyền dạy–sẻ chia suốt đời — không thay thế chẩn đoán y khoa hay đoán mệnh. Dùng như bức tranh tự nhắc rèn đức tính bên trong, cấm dùng chấm điểm người khác.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Tuân Huống · zh.wikisource.org, revid=366292)",
+        "authors_vi": "Tuân Tử · Pháp Hành Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Phẩm chất đáng quý ví như viên ngọc: ấm áp nhuần nhã là lòng nhân, săn chắc mạch lạc là trí tuệ, ngay thẳng không khuất phục là lẽ phải; khuyết điểm và ưu điểm cùng hiện minh bạch là chân tình, gõ vào tiếng thanh vang xa rồi dừng gọn là lời nói rõ ràng; gặp điều chưa như ý trước hết tự soi lại mình thay vì oán trách người khác; chính mình vững rồi mở lòng đón nhận không phân biệt như cửa thầy thuốc; trẻ thì lo học, lớn thì truyền lại kinh nghiệm hay, lúc dư dả thì biết sẻ chia.",
+        "polemical_target_vi": "Chạy theo hào nhoáng bề nổi mà thiếu lõi trong sáng, che giấu thiếu sót thay vì thành thật, đổ lỗi cho hoàn cảnh hay người xung quanh và đóng lòng khép kín."
+      }
+    },
+    {
+      "slug": "xfh-02-chan-tinh-va-giong-thanh-ro",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Ưu điểm và thiếu sót đều minh bạch là chân tình; tiếng vang trong rồi ngắt gọn là lời rõ",
+      "title_zh": "法行篇 · 瑕適竝見其聲清揚",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=荀子/法行篇&oldid=366292",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "瑕適竝見，情也；扣之，其聲清揚而遠聞，其止輟然，辭也。",
+      "summary_vi": "Lời mô tả thanh âm kinh điển nhất của Tuân Tử: giọng nói dễ tin cậy là tiếng trong, rõ lực và dừng dứt khoát gọn gàng — còn lòng thật thì không cần tô vẽ che giấu mọi vết xước tự nhiên.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Tuân Tử · Pháp Hành Thiên, zh.wikisource.org). Chỉ dùng để suy ngẫm về phép ví nhân cách với viên ngọc ấm–trong–rõ tiếng, thái độ tự soi lại mình thay vì trách người, lòng bao dung mở rộng như cửa thầy thuốc và tinh thần học–truyền dạy–sẻ chia suốt đời — không thay thế chẩn đoán y khoa hay đoán mệnh. Mỗi người có chất giọng bẩm sinh riêng; điều rèn được là sự rõ chữ và nhịp nghỉ êm.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Tuân Huống · zh.wikisource.org, revid=366292)",
+        "authors_vi": "Tuân Tử · Pháp Hành Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Phẩm chất đáng quý ví như viên ngọc: ấm áp nhuần nhã là lòng nhân, săn chắc mạch lạc là trí tuệ, ngay thẳng không khuất phục là lẽ phải; khuyết điểm và ưu điểm cùng hiện minh bạch là chân tình, gõ vào tiếng thanh vang xa rồi dừng gọn là lời nói rõ ràng; gặp điều chưa như ý trước hết tự soi lại mình thay vì oán trách người khác; chính mình vững rồi mở lòng đón nhận không phân biệt như cửa thầy thuốc; trẻ thì lo học, lớn thì truyền lại kinh nghiệm hay, lúc dư dả thì biết sẻ chia.",
+        "polemical_target_vi": "Chạy theo hào nhoáng bề nổi mà thiếu lõi trong sáng, che giấu thiếu sót thay vì thành thật, đổ lỗi cho hoàn cảnh hay người xung quanh và đóng lòng khép kín."
+      }
+    },
+    {
+      "slug": "xfh-03-sua-minh-thay-vi-oan-trach",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Không bỏ mặc bản thân thiếu sót rồi lại quay sang trách người hay than hoàn cảnh",
+      "title_zh": "法行篇 · 無身不善而怨人",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=荀子/法行篇&oldid=366292",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "無內人之疏而外人之親，無身不善而怨人，無刑己至而呼天。",
+      "summary_vi": "Gắn kết trực tiếp với mục tiêu tự quán sát: trước khi tìm lỗi ở môi trường hay người đối diện, bình tĩnh xem mình đã giữ đủ giấc ngủ, lời hứa và sự tử tế chưa.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Tuân Tử · Pháp Hành Thiên, zh.wikisource.org). Chỉ dùng để suy ngẫm về phép ví nhân cách với viên ngọc ấm–trong–rõ tiếng, thái độ tự soi lại mình thay vì trách người, lòng bao dung mở rộng như cửa thầy thuốc và tinh thần học–truyền dạy–sẻ chia suốt đời — không thay thế chẩn đoán y khoa hay đoán mệnh. Tự soi nhẹ nhàng để sửa tốt hơn, không biến thành tự dằn vặt hay chịu đựng bất công.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Tuân Huống · zh.wikisource.org, revid=366292)",
+        "authors_vi": "Tuân Tử · Pháp Hành Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Phẩm chất đáng quý ví như viên ngọc: ấm áp nhuần nhã là lòng nhân, săn chắc mạch lạc là trí tuệ, ngay thẳng không khuất phục là lẽ phải; khuyết điểm và ưu điểm cùng hiện minh bạch là chân tình, gõ vào tiếng thanh vang xa rồi dừng gọn là lời nói rõ ràng; gặp điều chưa như ý trước hết tự soi lại mình thay vì oán trách người khác; chính mình vững rồi mở lòng đón nhận không phân biệt như cửa thầy thuốc; trẻ thì lo học, lớn thì truyền lại kinh nghiệm hay, lúc dư dả thì biết sẻ chia.",
+        "polemical_target_vi": "Chạy theo hào nhoáng bề nổi mà thiếu lõi trong sáng, che giấu thiếu sót thay vì thành thật, đổ lỗi cho hoàn cảnh hay người xung quanh và đóng lòng khép kín."
+      }
+    },
+    {
+      "slug": "xfh-04-thieu-o-minh-cho-do-nguoi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Khi thấy chưa được tin hay chưa được quý, tự hỏi lại mình trước sẽ sáng rõ ngay",
+      "title_zh": "法行篇 · 失之己而反諸人",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=荀子/法行篇&oldid=366292",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "怨人者窮，怨天者無識。失之己而反諸人，豈不亦迂哉！",
+      "summary_vi": "Đồng điệu sâu sắc với trách nhiệm chủ quan của Johann Friedrich Herbart (#220): muốn mối quan hệ ấm áp và đáng tin hơn, bước đi đầu tiên luôn nằm trong phạm vi mình chủ động được.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Tuân Tử · Pháp Hành Thiên, zh.wikisource.org). Chỉ dùng để suy ngẫm về phép ví nhân cách với viên ngọc ấm–trong–rõ tiếng, thái độ tự soi lại mình thay vì trách người, lòng bao dung mở rộng như cửa thầy thuốc và tinh thần học–truyền dạy–sẻ chia suốt đời — không thay thế chẩn đoán y khoa hay đoán mệnh. Vẫn tỉnh táo phân biệt trách nhiệm của mình với ranh giới và lỗi rõ ràng từ người khác.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Tuân Huống · zh.wikisource.org, revid=366292)",
+        "authors_vi": "Tuân Tử · Pháp Hành Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Phẩm chất đáng quý ví như viên ngọc: ấm áp nhuần nhã là lòng nhân, săn chắc mạch lạc là trí tuệ, ngay thẳng không khuất phục là lẽ phải; khuyết điểm và ưu điểm cùng hiện minh bạch là chân tình, gõ vào tiếng thanh vang xa rồi dừng gọn là lời nói rõ ràng; gặp điều chưa như ý trước hết tự soi lại mình thay vì oán trách người khác; chính mình vững rồi mở lòng đón nhận không phân biệt như cửa thầy thuốc; trẻ thì lo học, lớn thì truyền lại kinh nghiệm hay, lúc dư dả thì biết sẻ chia.",
+        "polemical_target_vi": "Chạy theo hào nhoáng bề nổi mà thiếu lõi trong sáng, che giấu thiếu sót thay vì thành thật, đổ lỗi cho hoàn cảnh hay người xung quanh và đóng lòng khép kín."
+      }
+    },
+    {
+      "slug": "xfh-05-bao-dung-nhu-cua-thay-thuoc",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Giữ mình ngay thẳng rồi mở lòng đón nhận không phân biệt như cửa thầy thuốc",
+      "title_zh": "法行篇 · 良醫之門多病人",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=荀子/法行篇&oldid=366292",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "君子正身以俟，欲來者不距，欲去者不止。且夫良醫之門多病人",
+      "summary_vi": "Thái độ cởi mở đầy nhân ái: không khép cửa sợ bị phiền hay phân biệt cao–thấp; tâm thế vững vàng khiến ai đến cũng thấy dễ thở và ai đi cũng được tôn trọng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Tuân Tử · Pháp Hành Thiên, zh.wikisource.org). Chỉ dùng để suy ngẫm về phép ví nhân cách với viên ngọc ấm–trong–rõ tiếng, thái độ tự soi lại mình thay vì trách người, lòng bao dung mở rộng như cửa thầy thuốc và tinh thần học–truyền dạy–sẻ chia suốt đời — không thay thế chẩn đoán y khoa hay đoán mệnh. Bao dung vẫn giữ ranh giới an toàn và không đồng nghĩa chấp nhận hành vi gây hại.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Tuân Huống · zh.wikisource.org, revid=366292)",
+        "authors_vi": "Tuân Tử · Pháp Hành Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Phẩm chất đáng quý ví như viên ngọc: ấm áp nhuần nhã là lòng nhân, săn chắc mạch lạc là trí tuệ, ngay thẳng không khuất phục là lẽ phải; khuyết điểm và ưu điểm cùng hiện minh bạch là chân tình, gõ vào tiếng thanh vang xa rồi dừng gọn là lời nói rõ ràng; gặp điều chưa như ý trước hết tự soi lại mình thay vì oán trách người khác; chính mình vững rồi mở lòng đón nhận không phân biệt như cửa thầy thuốc; trẻ thì lo học, lớn thì truyền lại kinh nghiệm hay, lúc dư dả thì biết sẻ chia.",
+        "polemical_target_vi": "Chạy theo hào nhoáng bề nổi mà thiếu lõi trong sáng, che giấu thiếu sót thay vì thành thật, đổ lỗi cho hoàn cảnh hay người xung quanh và đóng lòng khép kín."
+      }
+    },
+    {
+      "slug": "xfh-06-hoc-day-va-se-chia-suot-doi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Ba điều đáng nghĩ suốt đời: còn trẻ thì học, trưởng thành thì truyền dạy, dư dả thì sẻ chia",
+      "title_zh": "法行篇 · 君子有三思",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=荀子/法行篇&oldid=366292",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "是故君子少思長則學，老思死則教，有思窮則施也。",
+      "summary_vi": "Khép lại trọn vẹn cặp đại cột mốc #110 (220/220): tri thức cổ điển Đông–Tây chỉ thực sự sống khi được học để vững mình, chia sẻ lại cho người đi sau và giúp những lúc khó khăn quanh ta nhẹ hơn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Tuân Tử · Pháp Hành Thiên, zh.wikisource.org). Chỉ dùng để suy ngẫm về phép ví nhân cách với viên ngọc ấm–trong–rõ tiếng, thái độ tự soi lại mình thay vì trách người, lòng bao dung mở rộng như cửa thầy thuốc và tinh thần học–truyền dạy–sẻ chia suốt đời — không thay thế chẩn đoán y khoa hay đoán mệnh. Bắt đầu từ một việc học nhỏ và một lời động viên chân thành mỗi ngày.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Tuân Huống · zh.wikisource.org, revid=366292)",
+        "authors_vi": "Tuân Tử · Pháp Hành Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Phẩm chất đáng quý ví như viên ngọc: ấm áp nhuần nhã là lòng nhân, săn chắc mạch lạc là trí tuệ, ngay thẳng không khuất phục là lẽ phải; khuyết điểm và ưu điểm cùng hiện minh bạch là chân tình, gõ vào tiếng thanh vang xa rồi dừng gọn là lời nói rõ ràng; gặp điều chưa như ý trước hết tự soi lại mình thay vì oán trách người khác; chính mình vững rồi mở lòng đón nhận không phân biệt như cửa thầy thuốc; trẻ thì lo học, lớn thì truyền lại kinh nghiệm hay, lúc dư dả thì biết sẻ chia.",
+        "polemical_target_vi": "Chạy theo hào nhoáng bề nổi mà thiếu lõi trong sáng, che giấu thiếu sót thay vì thành thật, đổ lỗi cho hoàn cảnh hay người xung quanh và đóng lòng khép kín."
+      }
+    }
+  ]
+}

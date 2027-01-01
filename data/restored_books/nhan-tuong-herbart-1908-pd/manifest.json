@@ -1,0 +1,21 @@
+{
+  "book_id": "nhan-tuong-herbart-1908-pd",
+  "title_vi": "Herbart · Khoa Học Giáo Dục (1908)",
+  "title_orig": "The Science of Education (1908)",
+  "author": "Johann Friedrich Herbart (1908 · Song ngữ Anh–Việt)",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "en",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-herbart-1908-v1.0.pdf",
+  "sources_http_200": [
+    "https://archive.org/details/scienceofeducati00herbuoft"
+  ],
+  "monograph_count": 6,
+  "total_pages": 8,
+  "pdf_pages": 8,
+  "pdf_bytes": 266852,
+  "chars": 5749
+}
