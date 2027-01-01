@@ -415,6 +415,15 @@ function starMeaningFor(starName, branch) {
   };
 }
 
+function cdkSlotKey(person, branch) {
+  if (!person) return `none_${branch}`;
+  const id = person.person_key || person.id || "";
+  const birth = person.birth_datetime_local || "";
+  const gender = person.gender || person.gender_optional || "";
+  const tz = resolvePersonTimezone(person);
+  return `${id}|${birth}|${gender}|${tz}_${branch}`;
+}
+
 let phienHoSo = 0;
 
 function resetPerPersonState() {
@@ -427,6 +436,7 @@ function resetPerPersonState() {
   noiTamLoading.value = false;
   noiTamError.value = "";
   noiTamCached.value = false;
+  cdkDeepInterp.value = {};
   cdkBulkLoading.value = false;
   cdkBulkError.value = null;
   cdkBulkSummary.value = null;
@@ -495,12 +505,13 @@ const hasCdkCopyText = computed(() => Boolean(buildCdkShareText(cdkChart.value))
 async function copyCdkSummary() {
   const text = buildCdkShareText(cdkChart.value);
   if (!text) return;
+  const ma = phienHoSo;
   try {
     if (!navigator.clipboard?.writeText) throw new Error("no clipboard");
     await navigator.clipboard.writeText(text);
-    cdkCopyStatus.value = "Đã sao chép tóm tắt Chiếu Đởm Kinh (không kèm ngày giờ sinh).";
+    if (ma === phienHoSo) cdkCopyStatus.value = "Đã sao chép tóm tắt Chiếu Đởm Kinh (không kèm ngày giờ sinh).";
   } catch {
-    cdkCopyStatus.value = "Trình duyệt chưa cho phép sao chép tự động.";
+    if (ma === phienHoSo) cdkCopyStatus.value = "Trình duyệt chưa cho phép sao chép tự động.";
   }
 }
 
@@ -619,7 +630,7 @@ async function tryLoadCachedBulk12Cung(ma = phienHoSo) {
     if (!allFromCache) return;
     const results = data.results || {};
     for (const [branch, sections] of Object.entries(results)) {
-      const key = `${person.person_key || person.birth_datetime_local}_${branch}`;
+      const key = cdkSlotKey(person, branch);
       cdkDeepInterp.value[key] = {
         loading: false,
         error: null,
@@ -649,7 +660,7 @@ async function reloadForActivePerson() {
 
 watch(
   [
-    () => activePerson.value?.id || activePerson.value?.person_key || "",
+    () => activePerson.value?.person_key || activePerson.value?.id || "",
     () => activePerson.value?.birth_datetime_local || "",
     () => activePerson.value?.gender || activePerson.value?.gender_optional || "",
     () => resolvePersonTimezone(activePerson.value),
@@ -1057,7 +1068,7 @@ async function loadDeepInterpAll(force = false) {
       // Populate cdkDeepInterp cho 12 cung
       const results = data.results || {};
       for (const [branch, sections] of Object.entries(results)) {
-        const key = `${person.person_key || person.birth_datetime_local}_${branch}`;
+        const key = cdkSlotKey(person, branch);
         cdkDeepInterp.value[key] = {
           loading: false,
           error: null,
@@ -1095,7 +1106,7 @@ async function loadDeepInterp(branch, force = false) {
   const base = buildCdkPersonPayload(person);
   if (!base) return;
   const ma = phienHoSo;
-  const key = `${person.person_key || person.birth_datetime_local}_${branch}`;
+  const key = cdkSlotKey(person, branch);
   if (!cdkDeepInterp.value[key]) cdkDeepInterp.value[key] = { loading: false, data: null, error: null };
   const slot = cdkDeepInterp.value[key];
   slot.loading = true;
@@ -1128,7 +1139,8 @@ async function loadDeepInterp(branch, force = false) {
 
 function getDeepInterpSlot(branch) {
   const person = activePerson.value;
-  const key = `${person?.person_key || person?.birth_datetime_local}_${branch}`;
+  if (!person) return { loading: false, data: null, error: null };
+  const key = cdkSlotKey(person, branch);
   return cdkDeepInterp.value[key] || { loading: false, data: null, error: null };
 }
 

@@ -93,20 +93,29 @@ describe("ChieuDomKinhPanel — sao chép tóm tắt không PII (Đợt 256)", (
     }
   });
 
-  it("tự nạp lại và bỏ qua phản hồi cast về trễ khi đổi người hoặc múi giờ ADR-0040 (Đợt 294)", async () => {
+  it("tự nạp lại, xóa cache luận sâu cdkDeepInterp & bỏ qua phản hồi cast về trễ khi đổi người hoặc múi giờ ADR-0040 (Đợt 294)", async () => {
     let thaCu;
+    let daGiu = false;
     const castCalls = [];
     const { persons, activePersonId } = await import("../stores/profileStore.js");
     const { nhoMui } = await import("../lib/dongHo.js");
     const prevPersons = persons.value;
     const prevActive = activePersonId.value;
+    const origClip = navigator.clipboard;
     try {
+      const copied = [];
+      Object.defineProperty(navigator, "clipboard", {
+        configurable: true,
+        value: { writeText: vi.fn(async (t) => { copied.push(t); }) },
+      });
+
       vi.stubGlobal("fetch", vi.fn(async (url, opt = {}) => {
         const u = String(url);
         const b = opt.body ? JSON.parse(opt.body) : {};
         if (u.includes("/chieu-dom-kinh/cast")) {
           castCalls.push(b);
-          if (b.birth_datetime_local === "1970-06-15T01:30" && b.timezone === "Etc/GMT-8") {
+          if (b.birth_datetime_local === "1970-06-15T01:30" && b.timezone === "Etc/GMT-8" && !daGiu) {
+            daGiu = true;
             return new Promise((res) => {
               thaCu = () => {
                 const payload = { status: "ok", menh_branch: "Tý", stars: { "Tử": "Tý" } };
@@ -115,6 +124,13 @@ describe("ChieuDomKinhPanel — sao chép tóm tắt không PII (Đợt 256)", (
             });
           }
           const payload = { status: "ok", menh_branch: "Ngọ", stars: { "Phủ": "Ngọ" } };
+          return { ok: true, status: 200, json: async () => payload, text: async () => JSON.stringify(payload) };
+        }
+        if (u.includes("/luan-toan-bo")) {
+          const isOld = b.timezone === "Etc/GMT-8";
+          const payload = isOld
+            ? { status: "ok", cached_count: 12, fresh_calls: 0, results: { "Ngọ": { ban_chat_cung: "BULK_MUI_CU" } } }
+            : { status: "ok", cached_count: 0, fresh_calls: 1, results: {} };
           return { ok: true, status: 200, json: async () => payload, text: async () => JSON.stringify(payload) };
         }
         const ok = { status: "ok", cards: [] };
@@ -128,13 +144,6 @@ describe("ChieuDomKinhPanel — sao chép tóm tắt không PII (Đợt 256)", (
       activePersonId.value = "cdk-old";
       nhoMui("1970-06-15T01:30", "Etc/GMT-8");
 
-      const origClip = navigator.clipboard;
-      const copied = [];
-      Object.defineProperty(navigator, "clipboard", {
-        configurable: true,
-        value: { writeText: vi.fn(async (t) => { copied.push(t); }) },
-      });
-
       const { default: ChieuDomKinhPanel } = await import("./ChieuDomKinhPanel.vue");
       const host = document.createElement("div");
       document.body.appendChild(host);
@@ -142,7 +151,6 @@ describe("ChieuDomKinhPanel — sao chép tóm tắt không PII (Đợt 256)", (
       app.mount(host);
       try {
         await flush();
-        // Đổi người khi request cũ đang pending → bỏ qua người cũ
         activePersonId.value = "cdk-new";
         await flush();
         thaCu();
@@ -153,19 +161,20 @@ describe("ChieuDomKinhPanel — sao chép tóm tắt không PII (Đợt 256)", (
         expect(copied[0]).toContain("Mệnh Chiếu Đởm Kinh: Ngọ");
         expect(copied[0]).not.toContain("Mệnh Chiếu Đởm Kinh: Tý");
 
-        // Quay lại người cũ rồi đổi múi giờ ADR-0040 → phải tự gọi lại cast với Etc/GMT-7
+        // Quay lại người cũ (Etc/GMT-8 có BULK_MUI_CU) rồi đổi múi giờ sang Etc/GMT-7 → phải tự xóa BULK_MUI_CU và gọi lại cast
         castCalls.length = 0;
         activePersonId.value = "cdk-old";
         await flush();
         nhoMui("1970-06-15T01:30", "Etc/GMT-7");
         await flush();
         expect(castCalls.some((c) => c.timezone === "Etc/GMT-7")).toBe(true);
+        expect(host.textContent).not.toContain("BULK_MUI_CU");
       } finally {
-        Object.defineProperty(navigator, "clipboard", { configurable: true, value: origClip });
         app.unmount();
         host.remove();
       }
     } finally {
+      Object.defineProperty(navigator, "clipboard", { configurable: true, value: origClip });
       nhoMui("1970-06-15T01:30", "");
       persons.value = prevPersons;
       activePersonId.value = prevActive;
