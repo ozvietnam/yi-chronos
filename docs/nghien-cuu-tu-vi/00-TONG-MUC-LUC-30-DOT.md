@@ -783,3 +783,33 @@ Giữ nguyên các mục `1–4` của mốc `100` PR ở trên để tương th
 - **Frontend live `assets/index-BJxeRvCC.js` / `TuVi3LayerPanel-F-HNslVc.js` (`#1849` sống):** đã hiện giải nghĩa `ô Bản mệnh không có sao chính` và `nhịp chững & lọc lại`.
 - **Quét sạch Zero-PII mốc `400` PR:** `engine/tu_vi/` đạt **`0`** `.exception()` / `exc_info` / `stack_info` / `format_exc` / `print_exc`; toàn bộ `api/*.py` ngoài `api/main.py` đạt **`0`** `.exception()` / `exc_info=True`.
 - **Bất biến:** **`63/63`** Định Lý Gốc (`14` nhãn, `min=3`, `62` mục không dấu ngoặc + `tu_hoa_tong_khong` chỉ giữ `(tổng bù trừ = 0)`); **`31/31`** Hình Tượng Hiện Đại (`14` + `13` + `4`); `goc_khi.json` giữ trung thực **`76`** mục chưa dẫn (`chua_ro=15, nguoc=31, so_dem=19, di_kem=11`); **`GIU = {}`**.
+
+## 31. Mốc `416` PR, Khóa Toàn Kho `0` `.exception()` & `0` `traceback.*`, Chuẩn Năm Âm `2026`
+
+> **Quy ước kiểm đếm:** `400` (Mục 30) `+ 16` PR chuỗi `yi-tu-vi` đã gộp (`#1876, #1882, #1884, #1885, #1888, #1890, #1896, #1897, #1898, #1899, #1901, #1905, #1907, #1908, #1909, #1911`) `= 416` PR đã gộp; **`85`** chuyên khảo (`01..85`); **`47`** ấn phẩm PDF A4 mới (`831` trang, **`17.852.458 B`** — kế thừa từ Mục 14–30). Trên `origin/main @ 9311acf7a`, Docker nhúng tường minh **`291` PDF công cộng** (`_extract_embedded_pdf_copies`, giữ nguyên **`35` layer Stage 2**).
+
+### 31.1. Danh sách `+16` PR mới đã gộp (`#1876..#1911`)
+
+| PR | Commit gộp (`main`) | Nội dung chính |
+| ---: | --- | --- |
+| `#1876` | `8a7668ec8` | Xóa biến lỗi thô cuối cùng ngoài `api/main.py` tại `api/trang_hoi_tu_routes.py:318`. |
+| `#1882` | `97c56b8a2` | Che `str(res.result)` ở `2` endpoint job Celery (`api/main.py:4122,4166`) & nâng log 500 `yi_wiki_life_overview`. |
+| `#1884` | `0064a9012` | Cập nhật Tổng Mục Lục Mục 30 mốc `400` PR (`#1854..#1874`) & khóa `test_dot400_index_400.py`. |
+| `#1885` | `2c886f30f` | Che `str(res.result)` ở `3` endpoint poll job Celery trong `api/sync.py:631,689,908`. |
+| `#1888` | `a7145c04b` | Xóa `7` `_log.exception` ở `engine/atomization/output_filler_v2.py` & `exc_info=True` ở `engine/cross_paradigm/plain_tiers.py:336`. |
+| `#1890` | `4e334b41b` | Xóa `.exception()`, lỗi thô & nguy cơ lộ token Telegram trong `kanban_council.py` và `telegram_bridge.py`. |
+| `#1896` | `4cf08dcd5` | Xóa `5` điểm `.exception()` cuối cùng trong `engine/yi_publishing/` (`0` còn lại toàn `engine/` & `core/`). |
+| `#1897` | `d60a698ea` | Xóa `10` điểm `.exception()` / `exc_info` / lỗi thô phần `< 8000` của `api/main.py`. |
+| `#1898` | `801f2bb38` | Tắt `httpx`/`httpcore` `INFO` lộ URL token & bỏ PII/token suffix trong `telegram_bridge.py`. |
+| `#1899` | `0b32cdcf1` | Che `JSON.stringify(data).slice(0, 200)` & mảng `detail` Pydantic khi bulk API lỗi ở `ChieuDomKinhPanel.vue`. |
+| `#1901` | `33898ee58` | Dùng `nam_am_lich_hien_tai()` cho `luu_nien_gan` trong `engine/tinh_duyen/reading.py:770` (hết rớt `2026`). |
+| `#1905` | `2f3562651` | Xóa biến lỗi thô `ProviderError` trong log `engine/yi_hermes/chat.py:564`. |
+| `#1907` | `6de8c27f0` | Xóa `10` `.exception()` cuối cùng toàn kho (`api/main.py` publishing) & khóa AST gate `test_repo_zero_exception_logging.py`. |
+| `#1908` | `405261990` | Gom helper `cdkCleanErrText(data)` & bỏ rò `txt.slice(0, 200)` khi non-JSON trên `ChieuDomKinhPanel.vue`. |
+| `#1909` | `b82c07386` | Xóa `traceback.print_exc()` cuối cùng toàn kho (`engine/yi_research/_runner.py`), sửa `test_dot173_api_err_no_leak.py` & khóa AST gate `test_repo_zero_traceback.py`. |
+| `#1911` | `9311acf7a` | Đổi `_age_now()` và `_asp3_ung_ky()` trong `engine/cross_paradigm/hon_nhan_song_phai.py` sang `tuoi_mu()` & `nam_am_lich_hien_tai()`. |
+
+### 31.2. Khóa toàn kho Zero-PII & bất biến dữ liệu
+- **Khóa AST toàn bộ `api/`, `engine/`, `core/`:** **`0`** lời gọi `.exception()` / `exc_info` / `stack_info` (`test_repo_zero_exception_logging.py`); **`0`** lệnh `import traceback` / `traceback.*` (`test_repo_zero_traceback.py`); **`0`** biến ngoại lệ thô trong `api/*.py` ngoài `api/main.py`.
+- **Chuẩn năm âm lịch trước Tết Đinh Mùi (`2027-01-01` → âm `2026` Bính Ngọ):** đã đồng bộ `engine/tinh_duyen/reading.py` (`#1901`) và `engine/cross_paradigm/hon_nhan_song_phai.py` (`#1911`), giữ đúng tuổi mụ và mốc `2026`.
+- **Bất biến:** **`63/63`** Định Lý Gốc (`14` nhãn, `min=3`, `62` mục không dấu ngoặc + `tu_hoa_tong_khong` chỉ giữ `(tổng bù trừ = 0)`); **`31/31`** Hình Tượng Hiện Đại (`14` + `13` + `4`); `goc_khi.json` giữ trung thực **`76`** mục chưa dẫn (`chua_ro=15, nguoc=31, so_dem=19, di_kem=11`); **`GIU = {}`**.
