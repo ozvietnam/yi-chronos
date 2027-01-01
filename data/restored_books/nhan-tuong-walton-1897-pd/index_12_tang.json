@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-walton-1897-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Izaak Walton · The Compleat Angler (London & New York: John Lane, 1897) về lòng yên ả giãn vầng trán, niềm vui giản dị, biết đủ, chiêm nghiệm yên tĩnh, lòng biết ơn và rèn sự bình tĩnh mỗi ngày.",
+  "monographs": [
+    {
+      "slug": "wa-01-long-yen-nhu-mat-nuoc-lam-diu-vang-tran",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Sự tĩnh lặng của mặt nước nằm trong lồng ngực, và nét phẳng êm sẽ hiện ngay trên vầng trán bạn",
+      "title_zh": "The Compleat Angler (ed. 1897) · Ch. I (Introductory verse)",
+      "primary_source_url": "https://archive.org/details/compleatangler00walt",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "The water s calmness in your breast. And smoothness on your brow shall rest.",
+      "summary_vi": "(Giữ nguyên định dạng OCR bản in: water s.) Câu thơ rất đẹp về Tâm chuyển Tướng: vầng trán không căng nhăn vì số phận, mà giãn mềm tự nhiên khi bên trong lòng phẳng lặng như mặt nước sớm — đúng đôi mắt không ủ dột trong Mạnh Tử · Vạn Chương Hạ (#175).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tùy bút cổ phạm vi công cộng (Izaak Walton, The Compleat Angler, ấn bản London & New York: John Lane, 1897, Internet Archive). Chỉ dùng để đối chiếu sự điềm tĩnh làm giãn vầng trán, niềm vui giản dị, lòng biết đủ, biết ơn, sự chiêm nghiệm tĩnh lặng và lời dặn rèn tâm yên — không thay thế chẩn đoán y khoa hay đoán mệnh. Gương mặt thư giãn bắt đầu từ sự yên ả trong lòng.",
+      "author_context": {
+        "era_vi": "Ấn bản London & New York: John Lane, MDCCCXCVII (1897; nguyên tác Anh 1653)",
+        "authors_vi": "Izaak Walton (1897 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Lòng yên ả như mặt nước phẳng sẽ hiện thành vầng trán thư giãn; niềm vui giản dị yên tĩnh nuôi dưỡng tinh thần; biết hài lòng nhẹ nhõm hơn mãi chạy theo hơn–thua; chiêm nghiệm êm ả làm lắng lại lo toan; lòng biết ơn nâng đỡ hạnh phúc mỗi ngày; học giữ sự yên tĩnh là thói quen quý nhất.",
+        "polemical_target_vi": "Chạy theo ồn ào ganh đua làm nhăn vầng trán, tham vọng bất tận gây mệt mỏi, coi thường khoảng lặng nghỉ ngơi và quên trân trọng điều giản dị đang có."
+      }
+    },
+    {
+      "slug": "wa-02-chon-niem-vui-gian-di-va-yen-tinh",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Tránh xa những thú vui ồn ào tốn kém, hãy trao cho tôi niềm vui giản dị và yên tĩnh",
+      "title_zh": "The Compleat Angler (ed. 1897) · Ch. I (Introductory verse)",
+      "primary_source_url": "https://archive.org/details/compleatangler00walt",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Away with sports of charge and noise. And give me cheap and silent joys",
+      "summary_vi": "Buổi dạo bộ ngoài trời, tách trà ấm, cuộc trò chuyện thật — những niềm vui nhỏ không ồn ào giữ cho thần sắc tươi mà không vắt kiệt năng lượng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tùy bút cổ phạm vi công cộng (Izaak Walton, The Compleat Angler, ấn bản London & New York: John Lane, 1897, Internet Archive). Chỉ dùng để đối chiếu sự điềm tĩnh làm giãn vầng trán, niềm vui giản dị, lòng biết đủ, biết ơn, sự chiêm nghiệm tĩnh lặng và lời dặn rèn tâm yên — không thay thế chẩn đoán y khoa hay đoán mệnh. Chọn niềm vui nhẹ nhàng bền hơn kích thích nhất thời.",
+      "author_context": {
+        "era_vi": "Ấn bản London & New York: John Lane, MDCCCXCVII (1897; nguyên tác Anh 1653)",
+        "authors_vi": "Izaak Walton (1897 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Lòng yên ả như mặt nước phẳng sẽ hiện thành vầng trán thư giãn; niềm vui giản dị yên tĩnh nuôi dưỡng tinh thần; biết hài lòng nhẹ nhõm hơn mãi chạy theo hơn–thua; chiêm nghiệm êm ả làm lắng lại lo toan; lòng biết ơn nâng đỡ hạnh phúc mỗi ngày; học giữ sự yên tĩnh là thói quen quý nhất.",
+        "polemical_target_vi": "Chạy theo ồn ào ganh đua làm nhăn vầng trán, tham vọng bất tận gây mệt mỏi, coi thường khoảng lặng nghỉ ngơi và quên trân trọng điều giản dị đang có."
+      }
+    },
+    {
+      "slug": "wa-03-hanh-phuc-cua-su-biet-du-va-nhe-nhang",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Không cần vay mượn suy nghĩ của ai để thấy mình hạnh phúc — chúng tôi tận hưởng sự hài lòng giản dị",
+      "title_zh": "The Compleat Angler (ed. 1897) · Ch. I",
+      "primary_source_url": "https://archive.org/details/compleatangler00walt",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "stand in no need to borrow their thought to think ourselves so happy. No, no, sir, we enjoy a contentedness",
+      "summary_vi": "Nối thẳng cùng 不挾貴 (Vạn Chương Hạ #175): khi không vay mượn thước đo hơn–thua từ người khác, nụ cười tự nhiên nhẹ nhõm và rất dễ gần.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tùy bút cổ phạm vi công cộng (Izaak Walton, The Compleat Angler, ấn bản London & New York: John Lane, 1897, Internet Archive). Chỉ dùng để đối chiếu sự điềm tĩnh làm giãn vầng trán, niềm vui giản dị, lòng biết đủ, biết ơn, sự chiêm nghiệm tĩnh lặng và lời dặn rèn tâm yên — không thay thế chẩn đoán y khoa hay đoán mệnh. Tự đo hạnh phúc bằng sự bình an của mình thay vì ánh mắt đám đông.",
+      "author_context": {
+        "era_vi": "Ấn bản London & New York: John Lane, MDCCCXCVII (1897; nguyên tác Anh 1653)",
+        "authors_vi": "Izaak Walton (1897 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Lòng yên ả như mặt nước phẳng sẽ hiện thành vầng trán thư giãn; niềm vui giản dị yên tĩnh nuôi dưỡng tinh thần; biết hài lòng nhẹ nhõm hơn mãi chạy theo hơn–thua; chiêm nghiệm êm ả làm lắng lại lo toan; lòng biết ơn nâng đỡ hạnh phúc mỗi ngày; học giữ sự yên tĩnh là thói quen quý nhất.",
+        "polemical_target_vi": "Chạy theo ồn ào ganh đua làm nhăn vầng trán, tham vọng bất tận gây mệt mỏi, coi thường khoảng lặng nghỉ ngơi và quên trân trọng điều giản dị đang có."
+      }
+    },
+    {
+      "slug": "wa-04-chiem-nghiem-tinh-lang-giup-tam-tri-lang-sau",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Niềm vui ngọt ngào của sự biết đủ và khoảng chiêm nghiệm tĩnh lặng lấp đầy tâm trí",
+      "title_zh": "The Compleat Angler (ed. 1897) · Ch. V (Coridon's Song)",
+      "primary_source_url": "https://archive.org/details/compleatangler00walt",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "That quiet contemplation",
+      "summary_vi": "Chỉ vài phút ngồi yên nhìn mây bay hoặc nghe tiếng gió mỗi ngày — khoảng dừng nhỏ giúp hạ nhịp tim và làm dịu ánh nhìn trước khi quay lại công việc.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tùy bút cổ phạm vi công cộng (Izaak Walton, The Compleat Angler, ấn bản London & New York: John Lane, 1897, Internet Archive). Chỉ dùng để đối chiếu sự điềm tĩnh làm giãn vầng trán, niềm vui giản dị, lòng biết đủ, biết ơn, sự chiêm nghiệm tĩnh lặng và lời dặn rèn tâm yên — không thay thế chẩn đoán y khoa hay đoán mệnh. Thêm vài phút tĩnh lặng mỗi ngày luôn có lợi cho cả sức khỏe lẫn giao tiếp.",
+      "author_context": {
+        "era_vi": "Ấn bản London & New York: John Lane, MDCCCXCVII (1897; nguyên tác Anh 1653)",
+        "authors_vi": "Izaak Walton (1897 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Lòng yên ả như mặt nước phẳng sẽ hiện thành vầng trán thư giãn; niềm vui giản dị yên tĩnh nuôi dưỡng tinh thần; biết hài lòng nhẹ nhõm hơn mãi chạy theo hơn–thua; chiêm nghiệm êm ả làm lắng lại lo toan; lòng biết ơn nâng đỡ hạnh phúc mỗi ngày; học giữ sự yên tĩnh là thói quen quý nhất.",
+        "polemical_target_vi": "Chạy theo ồn ào ganh đua làm nhăn vầng trán, tham vọng bất tận gây mệt mỏi, coi thường khoảng lặng nghỉ ngơi và quên trân trọng điều giản dị đang có."
+      }
+    },
+    {
+      "slug": "wa-05-long-biet-on-lam-sau-them-niem-vui-moi-ngay",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Cùng chung lòng biết ơn trước những điều tốt đẹp giản dị khiến niềm vui hiện tại thêm sâu sắc",
+      "title_zh": "The Compleat Angler (ed. 1897) · Ch. XXI",
+      "primary_source_url": "https://archive.org/details/compleatangler00walt",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "join with me in thankfulness to the Giver of every good and perfect gift, for our happiness.",
+      "summary_vi": "Một thói quen chăm Thần thái được khoa học hiện đại xác nhận: nhớ lại 2–3 điều đáng biết ơn mỗi tối giúp giấc ngủ êm hơn và giọng nói ngày hôm sau ấm áp hơn hẳn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tùy bút cổ phạm vi công cộng (Izaak Walton, The Compleat Angler, ấn bản London & New York: John Lane, 1897, Internet Archive). Chỉ dùng để đối chiếu sự điềm tĩnh làm giãn vầng trán, niềm vui giản dị, lòng biết đủ, biết ơn, sự chiêm nghiệm tĩnh lặng và lời dặn rèn tâm yên — không thay thế chẩn đoán y khoa hay đoán mệnh. Lòng biết ơn giữ ánh mắt dịu và nụ cười tự nhiên hơn.",
+      "author_context": {
+        "era_vi": "Ấn bản London & New York: John Lane, MDCCCXCVII (1897; nguyên tác Anh 1653)",
+        "authors_vi": "Izaak Walton (1897 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Lòng yên ả như mặt nước phẳng sẽ hiện thành vầng trán thư giãn; niềm vui giản dị yên tĩnh nuôi dưỡng tinh thần; biết hài lòng nhẹ nhõm hơn mãi chạy theo hơn–thua; chiêm nghiệm êm ả làm lắng lại lo toan; lòng biết ơn nâng đỡ hạnh phúc mỗi ngày; học giữ sự yên tĩnh là thói quen quý nhất.",
+        "polemical_target_vi": "Chạy theo ồn ào ganh đua làm nhăn vầng trán, tham vọng bất tận gây mệt mỏi, coi thường khoảng lặng nghỉ ngơi và quên trân trọng điều giản dị đang có."
+      }
+    },
+    {
+      "slug": "wa-06-hoc-giu-su-yen-tinh-nhu-mot-nep-ren-ben-bi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Hãy học cách giữ sự yên tĩnh làm nếp rèn bền bỉ cho tâm trí mỗi ngày",
+      "title_zh": "The Compleat Angler (ed. 1897) · Ch. XXI (Lời kết)",
+      "primary_source_url": "https://archive.org/details/compleatangler00walt",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Study to be quiet.",
+      "summary_vi": "Ba chữ kết trọn The Compleat Angler và khép cặp #88 (176/176 ấn phẩm!): Study to be quiet — giữ bình tĩnh không phải tự nhiên có ngay mà là điều ta học từng ngày, song hành trọn vẹn cùng 聖之時 và 恭也 (Mạnh Tử #175).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tùy bút cổ phạm vi công cộng (Izaak Walton, The Compleat Angler, ấn bản London & New York: John Lane, 1897, Internet Archive). Chỉ dùng để đối chiếu sự điềm tĩnh làm giãn vầng trán, niềm vui giản dị, lòng biết đủ, biết ơn, sự chiêm nghiệm tĩnh lặng và lời dặn rèn tâm yên — không thay thế chẩn đoán y khoa hay đoán mệnh. Tư liệu tùy bút cổ để tự phản tư; không thay thế y khoa hay đoán mệnh.",
+      "author_context": {
+        "era_vi": "Ấn bản London & New York: John Lane, MDCCCXCVII (1897; nguyên tác Anh 1653)",
+        "authors_vi": "Izaak Walton (1897 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Lòng yên ả như mặt nước phẳng sẽ hiện thành vầng trán thư giãn; niềm vui giản dị yên tĩnh nuôi dưỡng tinh thần; biết hài lòng nhẹ nhõm hơn mãi chạy theo hơn–thua; chiêm nghiệm êm ả làm lắng lại lo toan; lòng biết ơn nâng đỡ hạnh phúc mỗi ngày; học giữ sự yên tĩnh là thói quen quý nhất.",
+        "polemical_target_vi": "Chạy theo ồn ào ganh đua làm nhăn vầng trán, tham vọng bất tận gây mệt mỏi, coi thường khoảng lặng nghỉ ngơi và quên trân trọng điều giản dị đang có."
+      }
+    }
+  ]
+}

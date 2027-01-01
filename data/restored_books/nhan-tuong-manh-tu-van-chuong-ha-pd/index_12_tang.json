@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-manh-tu-van-chuong-ha-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Mạnh Tử · Vạn Chương Hạ (zh.wikisource.org, revid=7912092) về phong thái bao dung dịu hòa, linh hoạt đúng thời, kim thanh ngọc chấn, tình bạn bình đẳng, lòng kính trọng và bình an không oán trách.",
+  "monographs": [
+    {
+      "slug": "wz2-01-hoa-nha-bao-dung-lam-diu-ca-khong-gian",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Nghe phong thái bao dung của Liễu Hạ Huệ, người hẹp hòi hóa rộng rãi, kẻ hời hợt trở nên đôn hậu",
+      "title_zh": "萬章下 · 故聞柳下惠之風者，鄙夫寬，薄夫敦",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=孟子/萬章下&oldid=7912092",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "故聞柳下惠之風者，鄙夫寬，薄夫敦",
+      "summary_vi": "Một hình ảnh tuyệt đẹp về năng lượng lan tỏa: sự điềm tĩnh dịu hòa của một người (Liễu Hạ Huệ) tự làm không khí xung quanh dễ thở hẳn lên — song hành cùng sự an lạc bên dòng nước của Izaak Walton (1897) (#176).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Mạnh Tử · Vạn Chương Hạ, zh.wikisource.org). Chỉ dùng để tự quán sát lòng bao dung dịu hòa, linh hoạt đúng thời, kết bạn không cậy tuổi hay địa vị, ứng xử kính trọng và hài hòa trọn vẹn đầu–cuối — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Nuôi phong thái hiền hòa luôn lan tỏa tốt hơn sự gay gắt.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Mạnh Kha, zh.wikisource.org, revid=7912092)",
+        "authors_vi": "Mạnh Tử · Vạn Chương Hạ (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Lòng bao dung dịu hòa lan tỏa khiến người hẹp hòi trở nên rộng rãi; biết linh hoạt theo đúng thời điểm; kết bạn vì đức hạnh chứ không cậy tuổi hay địa vị; khởi đầu rõ ràng và kết thúc tròn vẹn; tôn trọng người khác làm gốc của giao tiếp.",
+        "polemical_target_vi": "Thái độ cứng nhắc thiếu bao dung, cậy tuổi tác hay địa vị khi kết giao, hấp tấp không hợp thời điểm và giao tiếp thiếu sự kính trọng."
+      }
+    },
+    {
+      "slug": "wz2-02-linh-hoat-dung-thoi-moi-la-dieu-quy-nhat",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Cần nhanh thì nhanh, cần chậm thì chậm, cần nghỉ thì nghỉ, cần làm thì làm — ấy là bậc đúng thời",
+      "title_zh": "萬章下 · 可以速而速，可以久而久，可以處而處，可以仕而仕",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=孟子/萬章下&oldid=7912092",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "可以速而速，可以久而久，可以處而處，可以仕而仕",
+      "summary_vi": "Nghệ thuật giữ nhịp sống và nhịp thở: chẳng ai giữ mãi một tốc độ cứng đờ cả đời. Hiểu khi nào cần tiến, khi nào cần lùi nghỉ ngơi là bí quyết giữ Khí sắc bền và tươi.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Mạnh Tử · Vạn Chương Hạ, zh.wikisource.org). Chỉ dùng để tự quán sát lòng bao dung dịu hòa, linh hoạt đúng thời, kết bạn không cậy tuổi hay địa vị, ứng xử kính trọng và hài hòa trọn vẹn đầu–cuối — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Linh hoạt hợp thời điểm giúp tránh kiệt sức cả thân lẫn tâm.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Mạnh Kha, zh.wikisource.org, revid=7912092)",
+        "authors_vi": "Mạnh Tử · Vạn Chương Hạ (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Lòng bao dung dịu hòa lan tỏa khiến người hẹp hòi trở nên rộng rãi; biết linh hoạt theo đúng thời điểm; kết bạn vì đức hạnh chứ không cậy tuổi hay địa vị; khởi đầu rõ ràng và kết thúc tròn vẹn; tôn trọng người khác làm gốc của giao tiếp.",
+        "polemical_target_vi": "Thái độ cứng nhắc thiếu bao dung, cậy tuổi tác hay địa vị khi kết giao, hấp tấp không hợp thời điểm và giao tiếp thiếu sự kính trọng."
+      }
+    },
+    {
+      "slug": "wz2-03-khoi-dau-rang-ro-va-thu-gon-tron-ven",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Tập hợp điều hay như bản nhạc trọn vẹn: tiếng chuông vàng mở đầu sáng rõ, tiếng khánh ngọc khép lại dư âm êm",
+      "title_zh": "萬章下 · 金聲而玉振之也",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=孟子/萬章下&oldid=7912092",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "金聲而玉振之也",
+      "summary_vi": "Ẩn dụ âm nhạc kinh điển của Thanh âm (kim thanh ngọc chấn): một lời chào, một buổi trò chuyện hay một ngày sống đều đẹp nhất khi mở đầu rành mạch và kết thúc nhẹ nhàng, thu gọn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Mạnh Tử · Vạn Chương Hạ, zh.wikisource.org). Chỉ dùng để tự quán sát lòng bao dung dịu hòa, linh hoạt đúng thời, kết bạn không cậy tuổi hay địa vị, ứng xử kính trọng và hài hòa trọn vẹn đầu–cuối — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Rèn cách mở và khép câu nói giúp giọng điệu dễ mến ngay tức thì.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Mạnh Kha, zh.wikisource.org, revid=7912092)",
+        "authors_vi": "Mạnh Tử · Vạn Chương Hạ (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Lòng bao dung dịu hòa lan tỏa khiến người hẹp hòi trở nên rộng rãi; biết linh hoạt theo đúng thời điểm; kết bạn vì đức hạnh chứ không cậy tuổi hay địa vị; khởi đầu rõ ràng và kết thúc tròn vẹn; tôn trọng người khác làm gốc của giao tiếp.",
+        "polemical_target_vi": "Thái độ cứng nhắc thiếu bao dung, cậy tuổi tác hay địa vị khi kết giao, hấp tấp không hợp thời điểm và giao tiếp thiếu sự kính trọng."
+      }
+    },
+    {
+      "slug": "wz2-04-ket-ban-khong-cay-tuoi-tac-hay-dia-vi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Kết bạn chẳng cậy mình lớn tuổi, chẳng cậy giàu sang, chẳng cậy thế lực — làm bạn là quý ở đức hạnh của nhau",
+      "title_zh": "萬章下 · 不挾長，不挾貴，不挾兄弟而友。友也者，友其德也",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=孟子/萬章下&oldid=7912092",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "不挾長，不挾貴，不挾兄弟而友。友也者，友其德也",
+      "summary_vi": "Bài học tôn trọng bình đẳng: khi bỏ hẳn lớp áo địa vị và vẻ bề trên, gương mặt ta tự nhiên mềm xuống và cuộc trò chuyện trở nên chân thật — đúng tinh thần bình dị giữa những người bạn đi câu ở Walton (1897) (#176).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Mạnh Tử · Vạn Chương Hạ, zh.wikisource.org). Chỉ dùng để tự quán sát lòng bao dung dịu hòa, linh hoạt đúng thời, kết bạn không cậy tuổi hay địa vị, ứng xử kính trọng và hài hòa trọn vẹn đầu–cuối — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Đặt ngoại hình và địa vị xuống mới xây được tình bạn bền vững.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Mạnh Kha, zh.wikisource.org, revid=7912092)",
+        "authors_vi": "Mạnh Tử · Vạn Chương Hạ (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Lòng bao dung dịu hòa lan tỏa khiến người hẹp hòi trở nên rộng rãi; biết linh hoạt theo đúng thời điểm; kết bạn vì đức hạnh chứ không cậy tuổi hay địa vị; khởi đầu rõ ràng và kết thúc tròn vẹn; tôn trọng người khác làm gốc của giao tiếp.",
+        "polemical_target_vi": "Thái độ cứng nhắc thiếu bao dung, cậy tuổi tác hay địa vị khi kết giao, hấp tấp không hợp thời điểm và giao tiếp thiếu sự kính trọng."
+      }
+    },
+    {
+      "slug": "wz2-05-giu-su-kinh-trong-chan-thanh-trong-giao-tiep",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Hỏi gốc rễ của tấm lòng khi giao tiếp qua lại là gì? Đáp gọn một chữ: sự kính trọng",
+      "title_zh": "萬章下 · 敢問交際何心也",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=孟子/萬章下&oldid=7912092",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "敢問交際何心也",
+      "summary_vi": "Mọi kỹ thuật giao tiếp hay dáng đứng đẹp đều rỗng nếu thiếu một chữ 恭 (lòng tôn trọng thật). Có kính trọng thì ánh mắt ấm, lời nói gọn và cả hai đều nhẹ nhõm.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Mạnh Tử · Vạn Chương Hạ, zh.wikisource.org). Chỉ dùng để tự quán sát lòng bao dung dịu hòa, linh hoạt đúng thời, kết bạn không cậy tuổi hay địa vị, ứng xử kính trọng và hài hòa trọn vẹn đầu–cuối — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Sự kính trọng chân thành luôn sáng hơn mọi nghi thức gượng gạo.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Mạnh Kha, zh.wikisource.org, revid=7912092)",
+        "authors_vi": "Mạnh Tử · Vạn Chương Hạ (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Lòng bao dung dịu hòa lan tỏa khiến người hẹp hòi trở nên rộng rãi; biết linh hoạt theo đúng thời điểm; kết bạn vì đức hạnh chứ không cậy tuổi hay địa vị; khởi đầu rõ ràng và kết thúc tròn vẹn; tôn trọng người khác làm gốc của giao tiếp.",
+        "polemical_target_vi": "Thái độ cứng nhắc thiếu bao dung, cậy tuổi tác hay địa vị khi kết giao, hấp tấp không hợp thời điểm và giao tiếp thiếu sự kính trọng."
+      }
+    },
+    {
+      "slug": "wz2-06-gap-nguoi-vung-vang-khong-oan-khong-buon",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Khi gặp chưa thuận thì chẳng oán trách; lúc khó khăn chật vật cũng chẳng để lòng ủ dột chán nản",
+      "title_zh": "萬章下 · 遺佚而不怨，厄窮而不憫",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=孟子/萬章下&oldid=7912092",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "遺佚而不怨，厄窮而不憫",
+      "summary_vi": "Khép trọn cặp #88 (176/176 ấn phẩm!) cùng smoothness on your brow (Walton 1897, #176): không oán giận kéo dài, không tự gục ngã khi trắc trở giữ cho vầng trán và đôi mắt luôn sáng trong, bình an.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Mạnh Tử · Vạn Chương Hạ, zh.wikisource.org). Chỉ dùng để tự quán sát lòng bao dung dịu hòa, linh hoạt đúng thời, kết bạn không cậy tuổi hay địa vị, ứng xử kính trọng và hài hòa trọn vẹn đầu–cuối — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu triết học cổ để tự phản tư; không thay thế y khoa hay đoán mệnh.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Mạnh Kha, zh.wikisource.org, revid=7912092)",
+        "authors_vi": "Mạnh Tử · Vạn Chương Hạ (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Lòng bao dung dịu hòa lan tỏa khiến người hẹp hòi trở nên rộng rãi; biết linh hoạt theo đúng thời điểm; kết bạn vì đức hạnh chứ không cậy tuổi hay địa vị; khởi đầu rõ ràng và kết thúc tròn vẹn; tôn trọng người khác làm gốc của giao tiếp.",
+        "polemical_target_vi": "Thái độ cứng nhắc thiếu bao dung, cậy tuổi tác hay địa vị khi kết giao, hấp tấp không hợp thời điểm và giao tiếp thiếu sự kính trọng."
+      }
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-// Danh mục tường minh 174 ấn phẩm PDF cổ điển công cộng (87 Á Đông · 87 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
+// Danh mục tường minh 176 ấn phẩm PDF cổ điển công cộng (88 Á Đông · 88 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
 export const PDF_CATALOG = [
   {
     "id": "nhan-tuong-linh-khu-ngu-sac-pd",
@@ -1043,5 +1043,17 @@ export const PDF_CATALOG = [
     "tradition": "tay",
     "title": "Herbert Spencer · Giáo Dục (1898)",
     "sub": "8 tr A5 · Tự chủ, sinh–tâm lý, ngữ điệu giọng & ngủ 8 giờ"
+  },
+  {
+    "id": "nhan-tuong-manh-tu-van-chuong-ha-pd",
+    "tradition": "dong",
+    "title": "Mạnh Tử · Vạn Chương Hạ",
+    "sub": "8 tr A5 · Bao dung, đúng thời, âm nhạc giọng nói & bình đẳng"
+  },
+  {
+    "id": "nhan-tuong-walton-1897-pd",
+    "tradition": "tay",
+    "title": "Izaak Walton · An Lạc (1897)",
+    "sub": "8 tr A5 · Lòng yên giãn trán, biết đủ & học giữ yên tĩnh"
   }
 ];
