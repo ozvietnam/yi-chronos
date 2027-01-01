@@ -62,7 +62,12 @@ def _pack(sos, tra):
     for s in sos:
         hit = tra(s) or {}
         nguon = hit.get("nguon")
-        ban_in = "bản đồ giải" if nguon == "图解" else ("bản chính" if nguon == "DB-邵乙" else None)
+        if nguon == "图解":
+            ban_in = "bản đồ giải"
+        elif nguon == "DB-邵乙":
+            ban_in = "dị bản bổ sung" if hit.get("do_tin") == "di-ban" else "bản chính"
+        else:
+            ban_in = None
         out.append({"so": s, "dieu_van": hit.get("zh"), "vi": hit.get("vi"), "ban_in": ban_in})
     return out
 

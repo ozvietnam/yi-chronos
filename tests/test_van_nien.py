@@ -36,10 +36,12 @@ def test_pack_labels_edition_source():
 
     def fake_tra(seq):
         if seq == 9466:
-            return {"zh": "兄妹四人，我居次。", "vi": None, "nguon": "图解"}
+            return {"zh": "兄妹四人，我居次。", "vi": None, "nguon": "图解", "do_tin": "anchored"}
         if seq == 1002:
-            return {"zh": "寄人廊庙何如自立门户", "vi": "Ở nhờ...", "nguon": "DB-邵乙"}
+            return {"zh": "寄人廊庙何如自立门户", "vi": "Ở nhờ...", "nguon": "DB-邵乙", "do_tin": "vi-tri-2"}
+        if seq == 2540:
+            return {"zh": " dị bản", "vi": "...", "nguon": "DB-邵乙", "do_tin": "di-ban"}
         return None
 
-    rows = _pack([9466, 1002, 99999], fake_tra)
-    assert [r["ban_in"] for r in rows] == ["bản đồ giải", "bản chính", None]
+    rows = _pack([9466, 1002, 2540, 99999], fake_tra)
+    assert [r["ban_in"] for r in rows] == ["bản đồ giải", "bản chính", "dị bản bổ sung", None]

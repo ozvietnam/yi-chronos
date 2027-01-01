@@ -19,6 +19,9 @@ def test_verse_1002_cross_verified():
     assert v["zh"] == "寄人廊庙何如自立门户"
     assert v["volume"] == "子集"
     assert v["ban_in"] == "bản chính"
+    v_di_ban = V.get_verse(12991)
+    if v_di_ban and v_di_ban["confidence"] == "di-ban":
+        assert v_di_ban["ban_in"] == "dị bản bổ sung"
 
 
 def test_verse_khong_ton_tai():
