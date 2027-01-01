@@ -1567,7 +1567,7 @@ onBeforeUnmount(() => {
 
       <div class="nt-submit-row">
         <button type="submit" class="nt-btn-primary" :disabled="loading">
-          {{ loading ? "Đang tổng hợp 4 tầng…" : "Phân tích: Hình < Khí < Thần < Tâm" }}
+          {{ loading ? "Đang tổng hợp 4 tầng…" : "Phân tích theo thứ tự: Hình → Khí → Thần → Tâm" }}
         </button>
       </div>
     </form>
