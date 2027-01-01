@@ -1,0 +1,25 @@
+{
+  "book_id": "lich-do-thu-bien-hai-phong-nam-bac-va-truong-giang-q57-58-pd",
+  "title_vi": "Đồ Thư Biên Quyển 57–58 (Hải Phòng Bảy Tỉnh · Ngự Oa Thất Nghị & Vạn Lý Trường Giang – Giang Phòng)",
+  "title_orig": "Do Thu Bien Quyen 57-58 (Chuong Hoang · Hai Phong Bay Tinh & Van Ly Truong Giang)",
+  "author": "Chương Hoàng (Minh, Tứ Khố Toàn Thư)",
+  "author_vi": "Chương Hoàng (người Minh · bản Khâm Định Tứ Khố Toàn Thư)",
+  "era_vi": "Minh (Khâm Định Tứ Khố Toàn Thư)",
+  "school": "phong_thuy",
+  "subject_id": "lich_phong_thuy",
+  "source_edition": "Văn bản công sản Khâm Định Tứ Khố Toàn Thư — Đồ Thư Biên Quyển 57 và Quyển 58",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Đồ Thư Biên Quyển 57–58 của Chương Hoàng trên bản Khâm Định Tứ Khố Toàn Thư: 31.501 ký tự (Q.57 có 17.432 ký tự trên 73 dòng, Q.58 có 14.068 ký tự trên 83 dòng cộng 1 ngắt dòng nối thành 156 dòng) với 30.829 chữ Hán (30.579 chữ thông dụng cộng 204 chữ vùng hiếm thứ nhất, 43 lượt chữ vùng hiếm thứ hai và 3 chữ vùng hiếm mở rộng sâu hơn), giữ nguyên 50 cặp ngoặc tiểu chú ở Quyển 58 (gồm 1 chú Khuyết ở Bắc Ngạn An Khánh Doanh), 0 ô vuông khuyết chữ và 1 chú ghép nét cổ tại dẫn chứng Hán Chí Dự Chương của Chu Tử. Quyển 57 bao quát Hải Phòng 7 vùng duyên hải (Quảng Đông 3 lộ, Phúc Kiến 5 trại, Chiết Giang 3 tầng, Nam Trực Lệ, Giang Bắc, Sơn Đông Đăng Châu Doanh, Liêu Dương), Hải Phòng Tổng Luận – Yếu Hại, lộ trình 12.800 dư dặm từ Lạc Hội tới Áp Lục và Ngự Oa Thất Nghị; Quyển 58 khảo chứng Kim Sa Giang – Lê Thạch Thổ Phiên, 2 thiên du ký Tam Hạp, Hán Thủy, Kinh Dương Chư Thủy, thiên biện Tam Giang Cửu Giang Bành Lễ của Chu Tử, quy chế 4 doanh 1.330 dặm Giang Phòng và 81 trọng điểm Giang Tây. Tủ sách Lịch Pháp – Phong Thủy.",
+  "bytes_utf8": 45690
+}
