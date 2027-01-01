@@ -185,6 +185,20 @@ def test_api_bat_tu_holistic_contract_and_guards(monkeypatch: pytest.MonkeyPatch
             assert gm["lon_deg"] == exp_m, (tz_s, gm["lon_deg"])
             assert gm["longitude_offset_min"] == 0.0, (tz_s, gm["longitude_offset_min"])
 
+        # Etc/GMT-8 lịch sử 1970 (không rõ tỉnh/tọa độ) neo std_meridian 105.0°E, khớp Asia/Bangkok sau khi lùi 1h
+        r_g8_70 = client.post(
+            "/api/bat-tu/holistic",
+            json={"birth_datetime_local": "1970-06-15T07:30:00", "timezone": "Etc/GMT-8", "gender": "nam"},
+        )
+        r_bkk_70 = client.post(
+            "/api/bat-tu/holistic",
+            json={"birth_datetime_local": "1970-06-15T06:30:00", "timezone": "Asia/Bangkok", "gender": "nam"},
+        )
+        assert r_g8_70.status_code == 200 and r_bkk_70.status_code == 200
+        assert r_g8_70.json()["longitude_source"] == "default_tz_meridian"
+        assert r_g8_70.json()["holistic"]["gio_mat_troi_that"]["lon_deg"] == 105.0
+        assert r_g8_70.json()["holistic"]["gio_mat_troi_that"] == r_bkk_70.json()["holistic"]["gio_mat_troi_that"]
+
         # Các trường hợp đầu vào sai phải trả 422 (gồm bool JSON và chuỗi chỉ có ngày)
         assert (
             client.post(

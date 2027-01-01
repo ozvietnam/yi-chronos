@@ -99,8 +99,8 @@ def bat_tu_holistic(
     # hoặc múi giờ vốn đã là UTC+7 Việt Nam; tránh lệch +60 phút cho `Etc/GMT-8` ngoài 1943–1975.
     tz_low = tz_in.lower()
     is_vn_hist = _is_vn_historical(dt_local, tz_in)
-    is_vn_default = tz_low in ("asia/ho_chi_minh", "asia/saigon", "etc/gmt-7") or is_vn_hist
-    if is_vn_default:
+    is_vn_tz = tz_low in ("asia/ho_chi_minh", "asia/saigon", "etc/gmt-7")
+    if is_vn_tz or is_vn_hist:
         clock_for_solar = doi_gio.gio_chuan(dt_local.isoformat(timespec="seconds"), tz_in, mien)
         effective_tz = doi_gio.MUI_BAY if is_vn_hist else tz_in
         std_meridian = 105.0
@@ -117,7 +117,7 @@ def bat_tu_holistic(
     elif prov_lon is not None:
         lon_deg = prov_lon
         lon_source = "province"
-    elif is_vn_default:
+    elif is_vn_tz:
         lon_deg = 105.85
         lon_source = "default_hanoi"
     else:
