@@ -534,12 +534,15 @@ def verify_holistic_tu_vi_from_birth(
 
     explicit_lon = validate_birth_longitude(birth_longitude)
     prov_lon = province_longitude(birth_province)
-    lon = explicit_lon if explicit_lon is not None else (prov_lon if prov_lon is not None else 105.85)
     dt_local_iso, clock_for_solar, std_meridian, effective_tz = align_solar_clock_for_birth(
         birth_datetime_local,
         timezone,
         birth_province=birth_province,
     )
+    # Chỉ fallback về kinh độ Hà Nội (105.85°E) khi múi giờ chuẩn là UTC+7 (105°E);
+    # múi giờ quốc tế không truyền kinh độ/tỉnh thì neo tại kinh tuyến chuẩn để tránh lệch giả tới ±11 giờ.
+    default_lon = 105.85 if std_meridian == 105.0 else std_meridian
+    lon = explicit_lon if explicit_lon is not None else (prov_lon if prov_lon is not None else default_lon)
     la_so = cast_la_so_from_birth(
         birth_datetime_local=dt_local_iso,
         timezone=timezone,
