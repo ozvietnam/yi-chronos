@@ -1,0 +1,25 @@
+{
+  "book_id": "lich-do-thu-bien-nhat-nguyet-ton-mieu-q96-97-pd",
+  "title_vi": "Đồ Thư Biên Quyển 96–97 (Triêu Nhật Tịch Nguyệt, Phong Vũ Tinh Thần, Lục Tông & Tông Miếu Thất Miếu)",
+  "title_orig": "Do Thu Bien Quyen 96-97 (Trieu Nhat Tich Nguyet, Phong Vu Tinh Than, Luc Tong & Tong Mieu That Mieu)",
+  "author": "Chương Hoàng",
+  "author_vi": "Chương Hoàng (Minh) biên soạn · Khâm Định Tứ Khố Toàn Thư",
+  "era_vi": "Minh (Đồ Thư Biên · Tử Bộ Loại Thư Loại)",
+  "school": "phong_thuy",
+  "subject_id": "lich_phong_thuy",
+  "source_edition": "Đồ Thư Biên (Khâm Định Tứ Khố Toàn Thư · Quyển 96–97 · Tử Bộ Loại Thư Loại)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Đồ Thư Biên Quyển 96–97 của Chương Hoàng trên bản Khâm Định Tứ Khố Toàn Thư: gộp chung đạt 16.278 ký tự (thuần văn bỏ chú 15.716 ký tự) trên 44 dòng với 16.014 chữ Hán (15.961 thông dụng, 19 A, 34 B), 0 ô vuông khuyết chữ và 25 lần gọi thẻ húy tự và dị thể bản khắc Tứ Khố trên 13 mã (0 ký tự dùng riêng). Quyển 96 (6.954 ký tự / 32 dòng / 6.766 chữ Hán) trình bày Triêu Nhật Đàn tiết Xuân Phân (năm Can Dương Giáp Bính Mậu Canh Nhâm), Tịch Nguyệt Đàn tiết Thu Phân (năm Tứ Mộ Sửu Thìn Mùi Tuất), Phong Vũ Lôi Tinh Thần theo Can Chi, Lục Tông Theo Chu Hy – Khổng An Quốc và đại biện khôi phục Hợp Tế Nhị Tổ (Thái Tổ – Thành Tổ). Quyển 97 (9.323 ký tự / 12 dòng / 9.248 chữ Hán) trình bày Tông Miếu Thất Miếu Chiêu Mục Chi Tự (Chu Hy bác Lục Điền, Phạm Tổ Vũ Đường Giám), giải hai nút thắt huynh đệ tương truyền (Đường – Tống), Nhĩ Nhã Thích Cung (Áo – Ốc Lậu – Nghiệt 1 cọc), Cửu Hiến Hiếu Hưởng và phê phán tục Thiết Thi. Tủ sách Lịch Pháp & Phong Thủy.",
+  "bytes_utf8": 27554
+}
