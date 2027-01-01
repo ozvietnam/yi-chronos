@@ -621,7 +621,7 @@ const waveBars = computed(() =>
   margin-top: 6px;
   max-height: 220px;
   overflow-y: auto;
-  padding-right: 4px;
+  padding: 3px 4px;
 }
 .vrp-chip {
   min-height: 44px;
