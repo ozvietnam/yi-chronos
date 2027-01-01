@@ -991,6 +991,7 @@ onBeforeUnmount(() => {
   width: 16px;
   height: 16px;
   min-width: 16px;
+  min-height: 0;
   flex-shrink: 0;
   margin: 0;
   accent-color: var(--read-btn-bg, #e5b74c);
