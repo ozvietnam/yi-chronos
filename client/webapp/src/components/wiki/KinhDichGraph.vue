@@ -41,15 +41,21 @@ const tick = ref(0);
 
 async function loadGraph() {
   loading.value = true;
+  error.value = "";
   try {
     const r = await fetch("/api/yi-wiki/kinh-dich/graph");
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
-    const d = await r.json();
+    let raw = null;
+    try { raw = await r.json(); } catch { raw = null; }
+    const d = raw && typeof raw === "object" && !Array.isArray(raw) ? raw : null;
+    if (!d || !Array.isArray(d.nodes) || !Array.isArray(d.edges)) {
+      throw new Error("Dữ liệu sơ đồ quẻ không hợp lệ.");
+    }
     data.value = d;
     // Init positions in spiral
     const N = d.nodes.length;
     nodes.value = d.nodes.map((n, i) => {
-      const angle = (i / N) * Math.PI * 2;
+      const angle = (i / Math.max(N, 1)) * Math.PI * 2;
       const r = 250;
       return {
         ...n,
@@ -65,7 +71,7 @@ async function loadGraph() {
     }));
     startSimulation();
   } catch (e) {
-    error.value = String(e.message || e);
+    error.value = String(e?.message || e);
   } finally {
     loading.value = false;
   }

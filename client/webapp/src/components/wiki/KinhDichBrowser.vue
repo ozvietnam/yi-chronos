@@ -60,22 +60,31 @@ const filteredHexagrams = computed(() => {
   });
 });
 
+let detailReqSeq = 0;
+function asPlainObj(data) {
+  return data && typeof data === "object" && !Array.isArray(data) ? data : null;
+}
+
 async function loadList() {
   loading.value = true;
   error.value = "";
   try {
     const r = await fetch("/api/yi-wiki/kinh-dich/list");
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
-    const d = await r.json();
-    hexagrams.value = d.hexagrams || [];
+    let raw = null;
+    try { raw = await r.json(); } catch { raw = null; }
+    const d = asPlainObj(raw);
+    if (!d || !Array.isArray(d.hexagrams)) throw new Error("Dữ liệu danh sách quẻ không hợp lệ.");
+    hexagrams.value = d.hexagrams;
   } catch (e) {
-    error.value = String(e.message || e);
+    error.value = String(e?.message || e);
   } finally {
     loading.value = false;
   }
 }
 
 async function selectHexagram(slug, number) {
+  const seq = ++detailReqSeq;
   selectedSlug.value = slug;
   selectedHex.value = null;
   detailLoading.value = true;
@@ -83,18 +92,26 @@ async function selectHexagram(slug, number) {
   try {
     // Use number as slug since slugs are not unique (4-Mông và 39-Kiển cùng slug "kien")
     const r = await fetch(`/api/yi-wiki/kinh-dich/que/${number}`);
+    if (seq !== detailReqSeq) return;
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
-    selectedHex.value = await r.json();
+    let raw = null;
+    try { raw = await r.json(); } catch { raw = null; }
+    if (seq !== detailReqSeq) return;
+    const d = asPlainObj(raw);
+    if (!d) throw new Error("Dữ liệu chi tiết quẻ không hợp lệ.");
+    selectedHex.value = d;
   } catch (e) {
-    detailError.value = String(e.message || e);
+    if (seq === detailReqSeq) detailError.value = String(e?.message || e);
   } finally {
-    detailLoading.value = false;
+    if (seq === detailReqSeq) detailLoading.value = false;
   }
 }
 
 function closeDetail() {
+  detailReqSeq += 1;
   selectedSlug.value = null;
   selectedHex.value = null;
+  detailLoading.value = false;
 }
 
 // Lightweight markdown → HTML (no deps; supports headers, blockquote, bold, italic, lists, hr, tables)
