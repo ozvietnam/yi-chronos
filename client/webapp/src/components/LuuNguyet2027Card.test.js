@@ -127,6 +127,22 @@ describe("LuuNguyet2027Card", () => {
               tang_3_nguon_co_hoc: "Lưu Thái Tuế Đinh Mùi tại cung Quan Lộc; Kỵ: Vũ Khúc (Cộng Sự).",
             },
           },
+          phuong_an_nhuan: { thang_nhuan: 6 },
+          van_12_thang: [
+            null,
+            ...Array.from({ length: 12 }, (_, idx) => ({
+              thang_am: idx + 1,
+              can_chi_thang: `Canh ${idx + 1}`,
+              ba_tang_thang: {
+                tang_1_doi_thuong: `Tháng ${idx + 1} hướng chú ý vào công việc thực tế.`,
+                tang_2_thuc_hanh: {
+                  mo_co_hoi: "Chọn việc tạo giá trị bền.",
+                  kiem_tra_ky: "Rà kỹ thỏa thuận với cộng sự.",
+                },
+                tang_3_nguon_co_hoc: `Tháng ${idx + 1} rọi cung Quan Lộc.`,
+              },
+            })),
+          ],
         });
       }
       return jsonResp(makeYear(2027));
@@ -152,6 +168,17 @@ describe("LuuNguyet2027Card", () => {
     expect(bt.textContent).toContain("Năm âm lịch 2027 đặt trọng tâm vào công việc");
     expect(bt.textContent).toContain("Cộng Sự");
     expect(bt.textContent).not.toContain("Nô Bộc");
+
+    // Ghi chú năm nhuận & lưới 12 tháng 3 tầng (từ cùng 1 lần gọi API, không gọi thêm request)
+    expect(bt.querySelector('[data-test="ln27-nhuan-note"]')?.textContent).toContain("tháng 6 nhuận");
+    const mDet = bt.querySelector('[data-test="ln27-bt-months"]');
+    expect(mDet).not.toBeNull();
+    expect(mDet.querySelectorAll(".ln27-bt-card")).toHaveLength(12);
+    expect(mDet.textContent).toContain("Tháng 1 hướng chú ý vào công việc thực tế.");
+    expect(mDet.textContent).toContain("Mở cơ hội:");
+    expect(mDet.textContent).toContain("Kiểm kỹ:");
+    expect(mDet.textContent).toContain("Tháng 12 rọi cung Quan Lộc.");
+    expect(fetchSpy).toHaveBeenCalledTimes(2);
   });
 
   it("ngăn 3 tầng khử trùng request đang bay và phục hồi sau lỗi 500 không lộ mã HTTP", async () => {
