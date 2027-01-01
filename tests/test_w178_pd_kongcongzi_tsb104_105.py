@@ -13,7 +13,7 @@ from engine.yi_library import restored_books, unified_catalog
 
 _ROOT = Path(__file__).resolve().parents[1]
 _CJK_RE = re.compile(
-    r"[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uac00-\ud7af\ue000-\uf8ff\U00020000-\U000323af\U0001d300-\U0001d35f]"
+    r"[\u2e80-\u2eff\u2ff0-\u2fff\u3000-\u303f\u31c0-\u31ef\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uac00-\ud7af\ue000-\uf8ff\U00020000-\U000323af\U0001d300-\U0001d35f]"
 )
 _CAMPBELL_RE = re.compile(r"campbell|your[-_ ]days[-_ ]are[-_ ]numbered", re.IGNORECASE)
 _DEV_LEAK_RE = re.compile(
@@ -130,6 +130,12 @@ def test_w178_pd_kongcongzi_and_tsb104_105() -> None:
                 last_line = before_hr[-1] if before_hr else ""
                 assert not _BAD_PAGE_END_RE.search(last_line), (bid, pno, last_line)
 
+        assert "`" not in md_text, bid
+        emph = restored_books._apply_emphasis_linear(md_text)
+        assert "*" not in emph, bid
+        html = restored_books._markdown_to_safe_pdf_html(manifest["title_vi"], "", md_text)
+        assert not any(t in html for t in ("<em></em>", "<strong></strong>", "<p></p>")), bid
+
         r_c = client.get(f"/api/library/restored-books/{bid}/content")
         assert r_c.status_code == 200, (bid, r_c.text)
         assert r_c.json().get("content_md") == md_text, bid
@@ -172,7 +178,9 @@ def test_w178_domain_accuracy_and_scholarly_notes() -> None:
         "38.222",
         "36.152",
         "6 ô vuông khuyết chữ",
-        "17 vị trí thẻ húy tự",
+        "17 thẻ bản khắc",
+        "3392 (Huyễn)",
+        "2894 (Hước)",
         "Lục Tông",
         "Tuần Biến",
         "Trung Dung 49 thiên",
@@ -186,10 +194,26 @@ def test_w178_domain_accuracy_and_scholarly_notes() -> None:
         "Cật Mặc",
         "Vấn Quân Lễ",
         "Hàn Phi Tử",
-        "Liên Tùng Tử",
+        "Gián Cách Hổ Phú",
+        "Dương Liễu Phú",
+        "Hiệu Phú",
+        "Lục Trùng Phú",
+        "Khổng Quý Ngạn",
+        "Đức Dương Điện",
         "23 thiên",
     ):
         assert req in kc, f"Missing marker in Khổng Tùng Tử: {req}"
+    for bad in (
+        "17 húy tự",
+        "Ngọc Giao Phú",
+        "Vân Thù Phú",
+        "Dư Tự Phú",
+        "Thụy Hà",
+        "Tư Đồ Thôi",
+        "Từ Đốc",
+        "2894 (Hí)",
+    ):
+        assert bad not in kc, f"Unexpected stale marker in Khổng Tùng Tử: {bad}"
 
     tsb = (
         _ROOT
@@ -206,7 +230,9 @@ def test_w178_domain_accuracy_and_scholarly_notes() -> None:
         "18.785",
         "9.161",
         "9.059",
-        "16 vị trí húy tự",
+        "16 thẻ bản khắc",
+        "Thành đức chi Bác",
+        "Thân Trành",
         "Chí Thánh Tiên Sư Khổng Tử",
         "Tứ Phối",
         "Thập Triết",
@@ -225,3 +251,19 @@ def test_w178_domain_accuracy_and_scholarly_notes() -> None:
         "Tam Lão Ngũ Canh",
     ):
         assert req in tsb, f"Missing marker in Đồ Thư Biên Q.104-105: {req}"
+    for bad in (
+        "16 húy tự",
+        "Thân Chấn",
+        "Trịnh Mẫn Chính",
+        "Bác Sĩ",
+    ):
+        assert bad not in tsb, f"Unexpected stale marker in Đồ Thư Biên Q.104-105: {bad}"
+
+    client = TestClient(app)
+    r_missing = client.get("/api/library/restored-books/khong-ton-tai-w178-pd/content")
+    assert r_missing.status_code == 200
+    assert r_missing.json().get("status") == "not_found"
+
+    r_bad_page = client.get("/api/library/restored-books/kinh-dich-khong-tung-tu-pd/content?page=99")
+    assert r_bad_page.status_code == 200
+    assert r_bad_page.json().get("status") == "not_found"
