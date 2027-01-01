@@ -777,6 +777,17 @@ const BRIDGES = [
     westView: "Không tin mù theo uy quyền thiếu bằng chứng; kết hợp quan sát, thử nghiệm nhỏ, sạch sẽ và lẽ thường.",
     action: "Hôm nay chọn 1 điều mình đang lo lắng, ghi ra bằng chứng thật rồi thử đúng 1 thói quen nhỏ trong 7 ngày.",
   },
+  {
+    id: "thien-dia-poetics",
+    short: "Nhà & Chân dung",
+    eastSource: "Trang Tử · Thiên Địa",
+    eastQuote: "“Hình thể che chở tinh thần, mỗi phần đều có quy luật riêng; cất vàng trong núi, giấu ngọc dưới vực.”",
+    eastView: "Không để ngoại cảnh bẻ gãy ý chí; dùng công cụ hỗ trợ tự quan sát chứ không chạy đường tắt phán vội.",
+    westSource: "Aristotle · Thi Pháp (1895)",
+    westQuote: "“Tái hiện đúng nét riêng trung thực mà vẫn tôn lên vẻ đẹp sáng hơn; lời hay trước hết phải sáng rõ.”",
+    westView: "Tính cách hiện qua lựa chọn lúc khó khăn và việc làm thực tế; ví von đúng giúp nhớ lâu và hiểu nhẹ.",
+    action: "Hôm nay gửi một lời nhận xét chân thành, sáng rõ và nâng đỡ tinh thần cho chính mình hoặc người thân.",
+  },
 ];
 
 const selectedId = ref("fold");

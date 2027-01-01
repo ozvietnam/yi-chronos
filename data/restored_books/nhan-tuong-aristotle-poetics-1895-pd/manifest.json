@@ -1,0 +1,21 @@
+{
+  "book_id": "nhan-tuong-aristotle-poetics-1895-pd",
+  "title_vi": "Aristotle · Thi Pháp (bản dịch 1895)",
+  "title_orig": "The Poetics of Aristotle (1895)",
+  "author": "Aristotle (S. H. Butcher dịch, 1895 · Song ngữ Anh–Việt)",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "en",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-aristotle-poetics-1895-v1.0.pdf",
+  "sources_http_200": [
+    "https://archive.org/details/poeticstranslate00arisuoft"
+  ],
+  "monograph_count": 6,
+  "total_pages": 8,
+  "pdf_pages": 8,
+  "pdf_bytes": 270903,
+  "chars": 5842
+}

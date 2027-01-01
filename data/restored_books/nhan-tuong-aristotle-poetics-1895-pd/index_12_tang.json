@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-aristotle-poetics-1895-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ The Poetics of Aristotle (S. H. Butcher dịch, London: Macmillan and Co., 1895) về hài hòa–nhịp điệu, vai trò hành động, tính cách qua lựa chọn, vẽ chân dung trung thực nhân hậu, ngôn ngữ sáng rõ và phép ví von.",
+  "monographs": [
+    {
+      "slug": "ap-01-thien-huong-hai-hoa-va-nhip-dieu",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Trong bản tính con người luôn có sẵn xu hướng yêu thích sự hài hòa và nhịp điệu đều đặn",
+      "title_zh": "Poetics · Chapter IV (1895)",
+      "primary_source_url": "https://archive.org/details/poeticstranslate00arisuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "there is the instinct for harmony and rhythm",
+      "summary_vi": "Cơ sở cổ điển giải thích vì sao ta dễ chịu trước giọng nói êm nhịp, hơi thở đều và cử chỉ thư thái: không phải vì khuôn mặt theo tỷ lệ hiếm, mà vì nhịp điệu cơ thể đang ở trạng thái hài hòa (Hình thể bảo thần ở Trang Tử #141).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học – mỹ học phạm vi công cộng (Aristotle, S. H. Butcher dịch, London: Macmillan and Co., 1895, Internet Archive). Chỉ dùng để đối chiếu bản năng nhịp điệu hài hòa, giá trị của hành động và lựa chọn đạo đức, cách vẽ chân dung trung thực mà nhân hậu, diễn đạt sáng rõ và phép ví von dễ hiểu — không thay thế chẩn đoán y khoa, không đoán vận mệnh từ ngoại hình. Nhịp thở và giọng nói êm tạo thiện cảm mạnh hơn đường nét tĩnh.",
+      "author_context": {
+        "era_vi": "Hy Lạp cổ đại (~335 TCN); bản dịch S. H. Butcher, London: Macmillan and Co., 1895 (Internet Archive)",
+        "authors_vi": "Aristotle (The Poetics · bản dịch S. H. Butcher 1895)",
+        "foundational_axioms_vi": "Con người có thiên hướng tự nhiên với sự hài hòa và nhịp điệu; hạnh phúc hay bất hạnh được tạo nên từ hành động thực; tính cách hiện ra ở điều ta chọn hoặc tránh; người vẽ chân dung giỏi giữ nét riêng trung thực mà vẫn trân trọng vẻ đẹp; lời nói hay trước hết phải rõ ràng; ví von đúng giúp nối liền điều quen và điều sâu.",
+        "polemical_target_vi": "Cách nhìn rập khuôn tách rời khỏi hành động thật, thói khắc họa lạnh lùng thiếu nhân hậu và cách diễn đạt rối rắm khó hiểu."
+      }
+    },
+    {
+      "slug": "ap-02-hanh-phuc-hay-bat-hanh-nam-o-hanh-dong-thuc",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Phẩm chất chỉ nói lên đặc điểm, còn hạnh phúc hay nỗi buồn thật sự đều hiện ra qua chính hành động của con người",
+      "title_zh": "Poetics · Chapter VI (1895)",
+      "primary_source_url": "https://archive.org/details/poeticstranslate00arisuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "characters of men determine their qualities, but it is by their actions that they are happy or the reverse.",
+      "summary_vi": "Khẳng định mạnh mẽ của Aristotle gặp thẳng nguyên tắc Mệnh là động từ: người đọc tướng có thể nhận xét vài xu hướng tạm thời, nhưng điều làm nên đời sống tốt đẹp luôn là việc mình thực sự chọn làm mỗi ngày.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học – mỹ học phạm vi công cộng (Aristotle, S. H. Butcher dịch, London: Macmillan and Co., 1895, Internet Archive). Chỉ dùng để đối chiếu bản năng nhịp điệu hài hòa, giá trị của hành động và lựa chọn đạo đức, cách vẽ chân dung trung thực mà nhân hậu, diễn đạt sáng rõ và phép ví von dễ hiểu — không thay thế chẩn đoán y khoa, không đoán vận mệnh từ ngoại hình. Mọi nhận xét tướng mạo đều đứng sau hành động và nỗ lực của chính bạn.",
+      "author_context": {
+        "era_vi": "Hy Lạp cổ đại (~335 TCN); bản dịch S. H. Butcher, London: Macmillan and Co., 1895 (Internet Archive)",
+        "authors_vi": "Aristotle (The Poetics · bản dịch S. H. Butcher 1895)",
+        "foundational_axioms_vi": "Con người có thiên hướng tự nhiên với sự hài hòa và nhịp điệu; hạnh phúc hay bất hạnh được tạo nên từ hành động thực; tính cách hiện ra ở điều ta chọn hoặc tránh; người vẽ chân dung giỏi giữ nét riêng trung thực mà vẫn trân trọng vẻ đẹp; lời nói hay trước hết phải rõ ràng; ví von đúng giúp nối liền điều quen và điều sâu.",
+        "polemical_target_vi": "Cách nhìn rập khuôn tách rời khỏi hành động thật, thói khắc họa lạnh lùng thiếu nhân hậu và cách diễn đạt rối rắm khó hiểu."
+      }
+    },
+    {
+      "slug": "ap-03-tinh-cach-lo-ra-o-lua-chon-dao-duc",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Tính cách là thứ bộc lộ mục đích đạo đức — qua việc con người chọn làm điều gì và từ chối điều gì khi đứng trước phân vân",
+      "title_zh": "Poetics · Chapter VI (1895)",
+      "primary_source_url": "https://archive.org/details/poeticstranslate00arisuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Character is that which reveals moral",
+      "summary_vi": "Câu trả lời sắc gọn nhất cho câu hỏi “Nhìn đâu để hiểu một người?”: không nằm ở dáng lông mày hay độ rộng mũi, mà nằm ở những lựa chọn lúc khó khăn — họ có chọn trung thực, giữ chữ tín và cư xử tử tế hay không (Bất dĩ vật tỏa chí #141).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học – mỹ học phạm vi công cộng (Aristotle, S. H. Butcher dịch, London: Macmillan and Co., 1895, Internet Archive). Chỉ dùng để đối chiếu bản năng nhịp điệu hài hòa, giá trị của hành động và lựa chọn đạo đức, cách vẽ chân dung trung thực mà nhân hậu, diễn đạt sáng rõ và phép ví von dễ hiểu — không thay thế chẩn đoán y khoa, không đoán vận mệnh từ ngoại hình. Đừng bao giờ suy đoán đạo đức từ ảnh chụp hay nét mặt bẩm sinh.",
+      "author_context": {
+        "era_vi": "Hy Lạp cổ đại (~335 TCN); bản dịch S. H. Butcher, London: Macmillan and Co., 1895 (Internet Archive)",
+        "authors_vi": "Aristotle (The Poetics · bản dịch S. H. Butcher 1895)",
+        "foundational_axioms_vi": "Con người có thiên hướng tự nhiên với sự hài hòa và nhịp điệu; hạnh phúc hay bất hạnh được tạo nên từ hành động thực; tính cách hiện ra ở điều ta chọn hoặc tránh; người vẽ chân dung giỏi giữ nét riêng trung thực mà vẫn trân trọng vẻ đẹp; lời nói hay trước hết phải rõ ràng; ví von đúng giúp nối liền điều quen và điều sâu.",
+        "polemical_target_vi": "Cách nhìn rập khuôn tách rời khỏi hành động thật, thói khắc họa lạnh lùng thiếu nhân hậu và cách diễn đạt rối rắm khó hiểu."
+      }
+    },
+    {
+      "slug": "ap-04-chan-dung-tot-giu-net-rieng-ma-van-nhan-hau",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Người họa sĩ chân dung giỏi tái hiện đúng nét riêng trung thực mà vẫn tôn lên vẻ đẹp sáng hơn của nguyên mẫu",
+      "title_zh": "Poetics · Chapter XV (1895)",
+      "primary_source_url": "https://archive.org/details/poeticstranslate00arisuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "make a likeness which is true to life and yet more beautiful.",
+      "summary_vi": "Chuẩn mực đạo đức hình ảnh tuyệt vời nhất cho sản phẩm đọc tướng: không tô hồng dối trá, cũng chẳng phóng đại khuyết điểm để dọa người — hãy mô tả trung thực nét riêng đồng thời soi thấy tiềm năng lành đẹp nơi mỗi con người.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học – mỹ học phạm vi công cộng (Aristotle, S. H. Butcher dịch, London: Macmillan and Co., 1895, Internet Archive). Chỉ dùng để đối chiếu bản năng nhịp điệu hài hòa, giá trị của hành động và lựa chọn đạo đức, cách vẽ chân dung trung thực mà nhân hậu, diễn đạt sáng rõ và phép ví von dễ hiểu — không thay thế chẩn đoán y khoa, không đoán vận mệnh từ ngoại hình. Quan sát chân thật luôn đi đôi với lòng nhân hậu và tôn trọng.",
+      "author_context": {
+        "era_vi": "Hy Lạp cổ đại (~335 TCN); bản dịch S. H. Butcher, London: Macmillan and Co., 1895 (Internet Archive)",
+        "authors_vi": "Aristotle (The Poetics · bản dịch S. H. Butcher 1895)",
+        "foundational_axioms_vi": "Con người có thiên hướng tự nhiên với sự hài hòa và nhịp điệu; hạnh phúc hay bất hạnh được tạo nên từ hành động thực; tính cách hiện ra ở điều ta chọn hoặc tránh; người vẽ chân dung giỏi giữ nét riêng trung thực mà vẫn trân trọng vẻ đẹp; lời nói hay trước hết phải rõ ràng; ví von đúng giúp nối liền điều quen và điều sâu.",
+        "polemical_target_vi": "Cách nhìn rập khuôn tách rời khỏi hành động thật, thói khắc họa lạnh lùng thiếu nhân hậu và cách diễn đạt rối rắm khó hiểu."
+      }
+    },
+    {
+      "slug": "ap-05-loi-hay-truoc-het-phai-ro-rang-khong-thô",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Vẻ hoàn thiện của cách diễn đạt là sáng rõ dễ hiểu mà vẫn giữ được nét thanh lịch, không thô ráp",
+      "title_zh": "Poetics · Chapter XXII (1895)",
+      "primary_source_url": "https://archive.org/details/poeticstranslate00arisuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "The perfection of style is to be clear without being mean.",
+      "summary_vi": "Kim chỉ nam biên tập của toàn bộ Thư viện & giao diện Nhân Tướng: bỏ hết mã lạnh lùng khó hiểu, dùng tiếng Việt bình dân, trong sáng và ấm áp — để bất kỳ ai mở lên cũng hiểu ngay trong 10 giây mà không thấy bị phán xét.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học – mỹ học phạm vi công cộng (Aristotle, S. H. Butcher dịch, London: Macmillan and Co., 1895, Internet Archive). Chỉ dùng để đối chiếu bản năng nhịp điệu hài hòa, giá trị của hành động và lựa chọn đạo đức, cách vẽ chân dung trung thực mà nhân hậu, diễn đạt sáng rõ và phép ví von dễ hiểu — không thay thế chẩn đoán y khoa, không đoán vận mệnh từ ngoại hình. Rõ ràng và tử tế giúp tri thức cổ chạm gần hơn vào đời sống hôm nay.",
+      "author_context": {
+        "era_vi": "Hy Lạp cổ đại (~335 TCN); bản dịch S. H. Butcher, London: Macmillan and Co., 1895 (Internet Archive)",
+        "authors_vi": "Aristotle (The Poetics · bản dịch S. H. Butcher 1895)",
+        "foundational_axioms_vi": "Con người có thiên hướng tự nhiên với sự hài hòa và nhịp điệu; hạnh phúc hay bất hạnh được tạo nên từ hành động thực; tính cách hiện ra ở điều ta chọn hoặc tránh; người vẽ chân dung giỏi giữ nét riêng trung thực mà vẫn trân trọng vẻ đẹp; lời nói hay trước hết phải rõ ràng; ví von đúng giúp nối liền điều quen và điều sâu.",
+        "polemical_target_vi": "Cách nhìn rập khuôn tách rời khỏi hành động thật, thói khắc họa lạnh lùng thiếu nhân hậu và cách diễn đạt rối rắm khó hiểu."
+      }
+    },
+    {
+      "slug": "ap-06-hinh-anh-vi-von-giup-ket-noi-sau-sac",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Phép ẩn dụ là cách mượn một tên gọi giàu sức gợi để nối liền điều đã quen với điều sâu xa hơn",
+      "title_zh": "Poetics · Chapter XXII (1895)",
+      "primary_source_url": "https://archive.org/details/poeticstranslate00arisuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Metaphor is the application of an alien name by",
+      "summary_vi": "Cầu nối tri thức trực tiếp tới bộ Hình ảnh dễ liên tưởng (thiên nhiên và đời sống hiện đại 2027): giống vàng trong núi, ngọc dưới vực của Trang Tử (#141), một hình ảnh ví von đúng chỗ giúp người đọc nhớ lâu và hiểu nhẹ mà không cần nghe thuật ngữ khô cứng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học – mỹ học phạm vi công cộng (Aristotle, S. H. Butcher dịch, London: Macmillan and Co., 1895, Internet Archive). Chỉ dùng để đối chiếu bản năng nhịp điệu hài hòa, giá trị của hành động và lựa chọn đạo đức, cách vẽ chân dung trung thực mà nhân hậu, diễn đạt sáng rõ và phép ví von dễ hiểu — không thay thế chẩn đoán y khoa, không đoán vận mệnh từ ngoại hình. Tư liệu mỹ học – triết học để tự phản tư; không đoán mệnh hay chẩn đoán y khoa.",
+      "author_context": {
+        "era_vi": "Hy Lạp cổ đại (~335 TCN); bản dịch S. H. Butcher, London: Macmillan and Co., 1895 (Internet Archive)",
+        "authors_vi": "Aristotle (The Poetics · bản dịch S. H. Butcher 1895)",
+        "foundational_axioms_vi": "Con người có thiên hướng tự nhiên với sự hài hòa và nhịp điệu; hạnh phúc hay bất hạnh được tạo nên từ hành động thực; tính cách hiện ra ở điều ta chọn hoặc tránh; người vẽ chân dung giỏi giữ nét riêng trung thực mà vẫn trân trọng vẻ đẹp; lời nói hay trước hết phải rõ ràng; ví von đúng giúp nối liền điều quen và điều sâu.",
+        "polemical_target_vi": "Cách nhìn rập khuôn tách rời khỏi hành động thật, thói khắc họa lạnh lùng thiếu nhân hậu và cách diễn đạt rối rắm khó hiểu."
+      }
+    }
+  ]
+}
