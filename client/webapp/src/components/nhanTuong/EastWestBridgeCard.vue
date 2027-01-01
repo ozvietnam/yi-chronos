@@ -997,6 +997,17 @@ const BRIDGES = [
     westView: "Dùng lý trí đặt ranh giới rõ cho sự thỏa hiệp hời hợt; phần lớn phẩm chất đẹp vốn có gốc tự nhiên trong ta.",
     action: "Hôm nay bỏ bớt một thói quen làm mình căng mệt và góp ý điều thật bằng lời lẽ nhẹ nhàng, tôn trọng.",
   },
+  {
+    id: "canh-tang-so-maeterlinck",
+    short: "Tính cả năm & Tự chủ định mệnh",
+    eastSource: "Trang Tử · Canh Tang Sở",
+    eastQuote: "“Đếm từng ngày thấy chưa đủ, kiên nhẫn nhìn cả năm lại dư dả; thoáng thấy nét lo giữa mày và mi vẫn phải đợi nghe bạn cất lời mới chắc.”",
+    eastView: "Giữ trọn thân thể khỏi lo nghĩ quẩn quanh và nhớ rằng gọi tên rõ chỗ mệt là bước đầu phục hồi.",
+    westSource: "Maurice Maeterlinck (1898)",
+    westQuote: "“Định mệnh ta hay than trách chỉ cầm đúng thứ vũ khí ta tự trao cho nó; hãy đặt ánh nhìn lên sự chân thành, giản dị và sự thật.”",
+    westView: "Mỗi trải nghiệm đều mang hình bóng của nếp nghĩ hằng ngày; trí tuệ thật nuôi niềm vui sống ấm áp chứ chẳng lạnh lùng.",
+    action: "Hôm nay ngưng so đo kết quả sau một ngày ngắn, chọn một thói quen ngủ nghỉ êm và giữ đều cả tháng.",
+  },
 ];
 
 const selectedId = ref("fold");

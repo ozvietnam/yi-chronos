@@ -1,4 +1,4 @@
-// Danh mục tường minh 180 ấn phẩm PDF cổ điển công cộng (90 Á Đông · 90 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
+// Danh mục tường minh 182 ấn phẩm PDF cổ điển công cộng (91 Á Đông · 91 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
 export const PDF_CATALOG = [
   {
     "id": "nhan-tuong-linh-khu-ngu-sac-pd",
@@ -1079,5 +1079,17 @@ export const PDF_CATALOG = [
     "tradition": "tay",
     "title": "John Morley · Chân Thật (1901)",
     "sub": "8 tr A5 · Dũng khí sự thật, tự trọng & bao dung trung thực"
+  },
+  {
+    "id": "nhan-tuong-trang-tu-canh-tang-so-pd",
+    "tradition": "dong",
+    "title": "Trang Tử · Canh Tang Sở",
+    "sub": "8 tr A5 · Tính cả năm, giữ thân bớt lo & đối chiếu lời nói"
+  },
+  {
+    "id": "nhan-tuong-maeterlinck-1898-pd",
+    "tradition": "tay",
+    "title": "Maeterlinck · Trí Tuệ (1898)",
+    "sub": "8 tr A5 · Tự chủ định mệnh, ánh nhìn chân thành & niềm vui"
   }
 ];
