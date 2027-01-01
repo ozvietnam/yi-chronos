@@ -146,4 +146,4 @@ def test_tong_cach_detect_tong_no_dm_score_condition_tokens() -> None:
 def test_nhan_tuong_book_index_cache_maxsize() -> None:
     from api.nhan_tuong_routes import _load_book_index_cached
 
-    assert _load_book_index_cached.cache_info().maxsize == 64
+    assert _load_book_index_cached.cache_info().maxsize == 256
