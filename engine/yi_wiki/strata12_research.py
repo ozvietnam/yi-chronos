@@ -1788,7 +1788,7 @@ def _cached_render_pdf(
         try:
             import weasyprint  # import lười: không chặn khởi động API khi thiếu Pango/Cairo
         except (ImportError, OSError) as exc:
-            raise RuntimeError(f"Thiếu thư viện dựng PDF WeasyPrint trên máy chủ: {exc}") from exc
+            raise RuntimeError(f"Thiếu thư viện dựng PDF WeasyPrint trên máy chủ ({type(exc).__name__}).") from exc
         # WeasyPrint ghi đè ET._namespace_map[""] khi import, làm mất prefix rỗng của SVG toàn cục.
         _ensure_svg_namespace()
         try:
@@ -1802,7 +1802,7 @@ def _cached_render_pdf(
             else:
                 pdf_bytes = html_obj.write_pdf()
         except (OSError, RuntimeError, ValueError) as exc:
-            raise RuntimeError(f"Không thể kết xuất PDF bằng WeasyPrint: {exc}") from exc
+            raise RuntimeError(f"Không thể kết xuất PDF bằng WeasyPrint ({type(exc).__name__}).") from exc
 
     if not isinstance(pdf_bytes, (bytes, bytearray)) or not bytes(pdf_bytes).startswith(b"%PDF-"):
         raise RuntimeError("Kết quả xuất PDF không hợp lệ.")

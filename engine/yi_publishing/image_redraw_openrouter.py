@@ -140,7 +140,7 @@ def generate_redraw_openrouter(
                 img_bytes = base64.b64decode(b64data)
                 output_path.write_bytes(img_bytes)
                 saved = True
-                logger.info(f"Saved {len(img_bytes)} bytes → {output_path}")
+                logger.info("Saved %d bytes → %s", len(img_bytes), output_path.name)
                 break
 
     # Shape B: content has image parts
@@ -167,9 +167,7 @@ def generate_redraw_openrouter(
 
     if not saved:
         raise RuntimeError(
-            f"OpenRouter returned no image. Model={model}. "
-            f"Response: {text_response[:300] if text_response else 'empty'}. "
-            f"Full msg: {msg}"
+            f"OpenRouter returned no image (model={model}, text_len={len(text_response)})."
         )
 
     return {
