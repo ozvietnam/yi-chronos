@@ -97,4 +97,67 @@ describe("DaiVanPanel — khóa race response về trễ & nạp lại khi đổ
       activePersonId.value = prevActive;
     }
   });
+
+  it("bấm lần 2 vào thẻ đại vận đang tải sẽ hủy hiển thị, phản hồi về trễ không tự mở lại thẻ", async () => {
+    let thaChiTiet;
+    let soGoiChiTiet = 0;
+    vi.stubGlobal("fetch", vi.fn(async (_url, opt = {}) => {
+      const body = opt.body ? JSON.parse(opt.body) : {};
+      if (body.tang !== "dai_van") {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => (body.tang === "dai_van_overview"
+            ? { status: "ok", cycles: [{ cycle_index: 0, cung_the: "Mệnh", start_age: 3, end_age: 12, branch: "Tý", sao: ["Tử Vi"] }] }
+            : { status: "ok" }),
+        };
+      }
+      soGoiChiTiet += 1;
+      return new Promise((resolve) => {
+        thaChiTiet = () => resolve({
+          ok: true,
+          status: 200,
+          json: async () => ({
+            status: "ok",
+            block: { dien_giai_the_dung: "NỘI DUNG VỀ TRỄ", tu_hoa_van: [], sao_nguon: [] },
+          }),
+        });
+      });
+    }));
+
+    const { persons, activePersonId } = await import("../stores/profileStore.js");
+    const prevPersons = persons.value;
+    const prevActive = activePersonId.value;
+    try {
+      persons.value = [{ id: "p-dv", role: "self", name: "A", gender: "nam", birth_datetime_local: "1992-03-15T10:00", timezone: "Asia/Ho_Chi_Minh" }];
+      activePersonId.value = "p-dv";
+
+      const { default: DaiVanPanel } = await import("./DaiVanPanel.vue");
+      const host = document.createElement("div");
+      document.body.appendChild(host);
+      const app = createApp(DaiVanPanel);
+      app.mount(host);
+      try {
+        await flush();
+        const row = host.querySelector(".dv-head-row");
+        row.click();
+        await nextTick();
+        expect(soGoiChiTiet).toBe(1);
+        // Bấm lần 2 để hủy trong lúc đang tải (không bắn request thứ 2)
+        row.click();
+        await nextTick();
+        expect(soGoiChiTiet).toBe(1);
+
+        thaChiTiet();
+        await flush();
+        expect(host.textContent).not.toContain("NỘI DUNG VỀ TRỄ");
+      } finally {
+        app.unmount();
+        host.remove();
+      }
+    } finally {
+      persons.value = prevPersons;
+      activePersonId.value = prevActive;
+    }
+  });
 });

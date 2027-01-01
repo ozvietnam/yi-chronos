@@ -220,4 +220,39 @@ describe("LuuNienPanel — năm mặc định động & Đẩu Quân kèm ngày 
       activePersonId.value = prevActive;
     }
   });
+
+  it("giữ nguyên thông báo lỗi loadYears khi luu_nien_overview lỗi 503 nhưng luu_nien trả 200", async () => {
+    vi.stubGlobal("fetch", vi.fn(async (url, opt = {}) => {
+      const body = opt.body ? JSON.parse(opt.body) : {};
+      if (String(url).includes("/api/tu-vi/dau-quan")) {
+        return { ok: true, status: 200, json: async () => ({ status: "ok", year: 2027, year_branch: "Mùi", dau_quan_year: { dau_quan_branch: "Dậu", palace: "Phu Thê", trace: [] } }) };
+      }
+      if (body?.tang === "luu_nien_overview") {
+        return { ok: false, status: 503, json: async () => ({}) };
+      }
+      return { ok: true, status: 200, json: async () => ({ status: "ok", block: null }) };
+    }));
+    const { persons, activePersonId } = await import("../stores/profileStore.js");
+    const prevPersons = persons.value;
+    const prevActive = activePersonId.value;
+    try {
+      persons.value = [{ id: "ln-err", role: "self", name: "A", gender: "nam", birth_datetime_local: "1992-03-15T10:00", timezone: "Asia/Ho_Chi_Minh" }];
+      activePersonId.value = "ln-err";
+      const { default: LuuNienPanel } = await import("./LuuNienPanel.vue");
+      const host = document.createElement("div");
+      document.body.appendChild(host);
+      const app = createApp(LuuNienPanel);
+      app.mount(host);
+      try {
+        await flush();
+        expect(host.querySelector(".ln-error")?.textContent).toContain("Không tải được danh sách năm: HTTP 503");
+      } finally {
+        app.unmount();
+        host.remove();
+      }
+    } finally {
+      persons.value = prevPersons;
+      activePersonId.value = prevActive;
+    }
+  });
 });

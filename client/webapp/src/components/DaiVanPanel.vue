@@ -17,6 +17,7 @@ const expanded = ref({});      // cycle_index → grounded block
 const luan = ref({});          // cycle_index → luận text
 const busy = ref({});          // cycle_index → đang tải
 let phien = 0;
+let phienCycle = {};
 
 const HOA_COLOR = { "Lộc": "loc", "Quyền": "quyen", "Khoa": "khoa", "Kỵ": "ky" };
 
@@ -28,6 +29,7 @@ function palaceIcon(p) {
 
 async function loadOverview() {
   const ma = ++phien;
+  phienCycle = {};
   cycles.value = []; expanded.value = {}; luan.value = {}; busy.value = {}; error.value = "";
   if (!tuviPersonBirth.value) {
     loading.value = false;
@@ -55,8 +57,14 @@ async function loadOverview() {
 }
 
 async function toggleCycle(ci) {
-  if (expanded.value[ci]) { expanded.value = { ...expanded.value, [ci]: null }; return; }
+  if (expanded.value[ci] || busy.value[ci]) {
+    phienCycle[ci] = (phienCycle[ci] || 0) + 1;
+    expanded.value = { ...expanded.value, [ci]: null };
+    busy.value = { ...busy.value, [ci]: false };
+    return;
+  }
   const ma = phien;
+  const maC = (phienCycle[ci] = (phienCycle[ci] || 0) + 1);
   busy.value = { ...busy.value, [ci]: true };
   try {
     const resp = await fetch("/api/tu-vi/van-han", {
@@ -64,15 +72,15 @@ async function toggleCycle(ci) {
       body: JSON.stringify(kemTuHoaPhai(kemMui({ birth_datetime_local: tuviPersonBirth.value,
         gender: tuviPersonGender.value || "nam", tang: "dai_van", cycle_index: ci, want_llm: false }))),
     });
-    if (ma !== phien) return;
+    if (ma !== phien || maC !== phienCycle[ci]) return;
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     const d = await resp.json();
-    if (ma !== phien) return;
-    expanded.value = { ...expanded.value, [ci]: d.status === "ok" ? d.block : { error: d.reason } };
+    if (ma !== phien || maC !== phienCycle[ci]) return;
+    expanded.value = { ...expanded.value, [ci]: d.status === "ok" ? d.block : { error: d.reason || d.status } };
   } catch (e) {
-    if (ma === phien) expanded.value = { ...expanded.value, [ci]: { error: e?.message || e } };
+    if (ma === phien && maC === phienCycle[ci]) expanded.value = { ...expanded.value, [ci]: { error: e?.message || e } };
   } finally {
-    if (ma === phien) busy.value = { ...busy.value, [ci]: false };
+    if (ma === phien && maC === phienCycle[ci]) busy.value = { ...busy.value, [ci]: false };
   }
 }
 

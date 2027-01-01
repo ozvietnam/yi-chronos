@@ -21,6 +21,7 @@ const luan = ref("");
 const loading = ref(false);
 const luanBusy = ref(false);
 const error = ref("");
+const yearsError = ref("");
 
 const HOA_COLOR = { "Lộc": "loc", "Quyền": "quyen", "Khoa": "khoa", "Kỵ": "ky" };
 const litHoa = computed(() => (block.value?.tu_hoa_van || []).filter((h) => !h.cung.startsWith("(")));
@@ -80,17 +81,23 @@ async function loadDauQuan(maHoSo = phienHoSo) {
 async function loadYears(maHoSo = phienHoSo) {
   if (!tuviPersonBirth.value) {
     years.value = [];
-    error.value = "Chưa có ngày giờ sinh — chọn người ở tab Hồ sơ.";
+    yearsError.value = "Chưa có ngày giờ sinh — chọn người ở tab Hồ sơ.";
     return;
   }
-  error.value = "";
+  yearsError.value = "";
   try {
     const d = await vanHan({ tang: "luu_nien_overview", year: startYear, year_end: startYear + 4 });
     if (maHoSo !== phienHoSo) return;
     if (d.status === "ok") years.value = d.years || [];
-    else years.value = [];
+    else {
+      years.value = [];
+      yearsError.value = "Không tải được danh sách năm: " + (d.reason || d.status);
+    }
   } catch (e) {
-    if (maHoSo === phienHoSo) { years.value = []; error.value = "Không tải được danh sách năm: " + (e?.message || e); }
+    if (maHoSo === phienHoSo) {
+      years.value = [];
+      yearsError.value = "Không tải được danh sách năm: " + (e?.message || e);
+    }
   }
 }
 
@@ -139,7 +146,8 @@ async function init() {
   phienDq += 1;
   phienLuan += 1;
   years.value = []; dauQuanData.value = null; block.value = null; luan.value = "";
-  loading.value = false; luanBusy.value = false; error.value = "";
+  luanBusy.value = false; error.value = ""; yearsError.value = "";
+  loading.value = Boolean(tuviPersonBirth.value);
   await Promise.all([loadYears(maHoSo), loadDauQuan(maHoSo)]);
   if (maHoSo !== phienHoSo) return;
   await loadBlock(maHoSo);
@@ -160,7 +168,7 @@ onMounted(init);
       <button class="ln-refresh" @click="init" :disabled="loading">{{ loading ? "⏳" : "🔄" }}</button>
     </header>
 
-    <p v-if="error" class="ln-error" role="alert">{{ error }}</p>
+    <p v-if="error || yearsError" class="ln-error" role="alert">{{ error || yearsError }}</p>
     <p v-if="tenPhaiDangChon">Tứ Hóa theo bảng: <b>{{ tenPhaiDangChon }}</b></p>
 
     <!-- Đẩu Quân banner (tất định) -->
