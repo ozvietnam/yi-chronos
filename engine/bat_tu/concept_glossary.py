@@ -820,6 +820,49 @@ def glossary_explain(key: str, depth: str = "full") -> dict | None:
     return cd.to_dict()
 
 
+_GLOSSARY_PLAIN_MAP: dict[str, tuple[str, str]] = {
+    "chính_ấn": ("thap_than", "Chính Ấn"),
+    "thiên_ấn": ("thap_than", "Thiên Ấn"),
+    "tỷ_kiên": ("thap_than", "Tỷ Kiên"),
+    "kiếp_tài": ("thap_than", "Kiếp Tài"),
+    "dụng_thần": ("dt_role", "dung"),
+    "hỉ_thần": ("dt_role", "hy"),
+    "kỵ_thần": ("dt_role", "ky"),
+    "phù_ức": ("dt_method", "phu_uc"),
+    "thông_quan": ("dt_method", "thong_quan"),
+    "bệnh_thuốc": ("dt_method", "benh_duoc"),
+    "lâm_quan": ("truong_sinh", "Lâm Quan"),
+    "đế_vượng": ("truong_sinh", "Đế Vượng"),
+    "bệnh": ("truong_sinh", "Bệnh"),
+    "mộ": ("truong_sinh", "Mộ"),
+    "tòng_tài": ("special", "Cách tòng tài"),
+    "tòng_sát": ("special", "Cách tòng sát"),
+}
+
+
+def _lookup_plain_dual(key: str) -> dict | None:
+    """Ánh xạ 1:1 từ khóa từ điển sang Cặp Hình Tượng Kép đời thường 2027 (0 LLM)."""
+    spec = _GLOSSARY_PLAIN_MAP.get(str(key or "").strip().lower().replace(" ", "_"))
+    if not spec:
+        return None
+    kind, target = spec
+    from engine.bat_tu import layer1_plain_index as idx
+
+    if kind == "thap_than":
+        res = idx.thap_than_plain_pair(target)
+    elif kind == "dt_role":
+        res = idx.dung_than_role_plain_pair(target)
+    elif kind == "dt_method":
+        res = idx.dung_than_method_plain_pair(target)
+    elif kind == "truong_sinh":
+        res = idx.truong_sinh_plain_pair(target)
+    elif kind == "special":
+        res = idx.special_pattern_plain_pair(target)
+    else:
+        return None
+    return dict(res) if isinstance(res, dict) else None
+
+
 def public_concept_dict(item: ConceptDef | dict) -> dict:
     """Bản công khai của thuật ngữ Bát Tự: ẩn khóa nội bộ và bỏ ký hiệu Markdown `**`."""
     d = item.to_dict() if isinstance(item, ConceptDef) else dict(item)
@@ -829,6 +872,9 @@ def public_concept_dict(item: ConceptDef | dict) -> dict:
         d["han_viet_explained"] = d["han_viet_explained"].replace("**", "")
     if isinstance(d.get("related_concepts"), list):
         d["related_concepts"] = [k for k in d["related_concepts"] if k != "day_master"]
+    plain = _lookup_plain_dual(d.get("key", ""))
+    if plain:
+        d["plain_dual"] = plain
     return d
 
 
