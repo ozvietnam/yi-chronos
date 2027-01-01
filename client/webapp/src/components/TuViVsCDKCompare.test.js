@@ -137,4 +137,55 @@ describe("Đợt 261 — ADR-0040 watch trên TuViVsCDKCompare & năm động ap
       activePersonId.value = prevActive;
     }
   });
+
+  it("chặn bảng trắng khi HTTP 200 thiếu la_so và bỏ qua phản hồi về trễ (loadSeq, Đợt 293)", async () => {
+    let thaCu;
+    vi.stubGlobal("fetch", vi.fn(async (url, opt = {}) => {
+      const b = opt.body ? JSON.parse(opt.body) : null;
+      if (b?.birth_datetime_local === "1990-01-10T08:00") {
+        if (String(url) === "/api/tu-vi/cast") {
+          return new Promise((res) => {
+            thaCu = () => res({ ok: true, status: 200, json: async () => ({ la_so: { menh_branch: "Dần", cuc_name: "CUC_TRE" } }) });
+          });
+        }
+        return { ok: true, status: 200, json: async () => ({ status: "ok", menh_branch: "Mão", matched: [] }) };
+      }
+      if (String(url) === "/api/tu-vi/cast") {
+        return { ok: true, status: 200, json: async () => ({ status: "error", reason: "Lỗi dữ liệu TVĐS thử" }) };
+      }
+      return { ok: true, status: 200, json: async () => ({ status: "ok", menh_branch: "Ngọ", matched: [] }) };
+    }));
+    const { persons, activePersonId } = await import("../stores/profileStore.js");
+    const prevPersons = persons.value;
+    const prevActive = activePersonId.value;
+    try {
+      persons.value = [
+        { id: "r-old", role: "self", name: "A", gender: "nam", birth_datetime_local: "1990-01-10T08:00", timezone: "Asia/Ho_Chi_Minh" },
+        { id: "r-new", role: "other", name: "B", gender: "nữ", birth_datetime_local: "1995-05-20T09:00", timezone: "Asia/Ho_Chi_Minh" },
+      ];
+      activePersonId.value = "r-old";
+      const { default: TuViVsCDKCompare } = await import("./TuViVsCDKCompare.vue");
+      const host = document.createElement("div");
+      document.body.appendChild(host);
+      const app = createApp(TuViVsCDKCompare);
+      app.mount(host);
+      try {
+        await flush();
+        activePersonId.value = "r-new";
+        await flush();
+        expect(host.textContent).toContain("Lỗi dữ liệu TVĐS thử");
+
+        thaCu();
+        await flush();
+        expect(host.textContent).not.toContain("CUC_TRE");
+        expect(host.textContent).toContain("Lỗi dữ liệu TVĐS thử");
+      } finally {
+        app.unmount();
+        host.remove();
+      }
+    } finally {
+      persons.value = prevPersons;
+      activePersonId.value = prevActive;
+    }
+  });
 });

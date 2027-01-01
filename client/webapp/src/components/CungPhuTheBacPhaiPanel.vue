@@ -11,7 +11,7 @@
  */
 import { ref, computed, watch } from "vue";
 import LaSoFullChart from "./LaSoFullChart.vue";
-import { kemMui, muiCua } from "../lib/dongHo.js";
+import { resolvePersonTimezone } from "../lib/dongHo.js";
 
 const PHU_THE_ART_BASE = "/oracle-cards/tu-vi-bac-phai/phu-the-trung-chau";
 const PHU_THE_ART = {
@@ -39,9 +39,14 @@ const PHU_THE_ART = {
 const props = defineProps({
   personKey: { type: String, default: "" },
   birthDatetimeLocal: { type: String, default: "" },
+  timezone: { type: String, default: "" },
   gender: { type: String, default: "" },
   name: { type: String, default: "" },
 });
+
+const muiHieuLuc = computed(() =>
+  resolvePersonTimezone({ timezone: props.timezone }, props.birthDatetimeLocal),
+);
 
 // Phải có ít nhất birth_datetime_local + gender để cast lá số
 const canFetch = computed(
@@ -54,7 +59,7 @@ const result = ref(null);
 let phien = 0;
 
 watch(
-  [() => props.personKey, () => props.birthDatetimeLocal, () => props.gender, () => muiCua(props.birthDatetimeLocal)],
+  [() => props.personKey, () => props.birthDatetimeLocal, () => props.gender, muiHieuLuc],
   () => {
     phien += 1;
     result.value = null;
@@ -127,13 +132,15 @@ async function fetchLuanGiai() {
     const body = {
       person_key: props.personKey,
       birth_datetime_local: props.birthDatetimeLocal,
+      timezone: muiHieuLuc.value,
       gender: props.gender,
       name: props.name || "Người dùng",
     };
     const r = await fetch("/api/tu-vi/cung-phu-the/bac-phai", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(kemMui(body)),
+      credentials: "include",
+      body: JSON.stringify(body),
     });
     if (ma !== phien) return;
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
