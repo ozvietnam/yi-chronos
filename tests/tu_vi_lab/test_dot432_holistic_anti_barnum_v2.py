@@ -9,14 +9,15 @@ from engine.tu_vi.holistic_verifier import verify_holistic_tu_vi
 
 _WORD_RE = re.compile(r"\w+", flags=re.UNICODE)
 _STAR_NAMES = (
-    "Thiên Tướng", "Thiên Phủ", "Thiên Cơ", "Cự Môn", "Thái Âm",
+    "Tử Vi", "Thiên Tướng", "Thiên Phủ", "Thiên Cơ", "Cự Môn", "Thái Âm",
     "Thất Sát", "Phá Quân", "Tham Lang", "Vũ Khúc", "Liêm Trinh",
     "Thái Dương", "Thiên Đồng", "Thiên Lương",
 )
 _BANNED_TIER1 = (
     "Tam phương", "Tứ chính", "Tuần/Triệt", "Vô Chính Diệu",
-    "Hóa Kỵ", "Hóa Lộc", "sẽ ", "chắc chắn",
+    "Hóa Kỵ", "Hóa Lộc", "chắc chắn",
 )
+_SE_WORD_RE = re.compile(r"\bsẽ\b", flags=re.IGNORECASE | re.UNICODE)
 
 
 def _sample_charts() -> list[dict]:
@@ -47,8 +48,10 @@ def test_holistic_v2_balanced_density_and_anti_barnum_jaccard() -> None:
         assert out["pho_khi_chat"]["total_pct"] == 100
         prim[out["pho_khi_chat"]["primary_style_vi"]] += 1
         blob = " ".join(out["tier1_plain_vi"]["lines"])
+        blob_no_prefix = blob.replace("Bức tranh toàn cục Tử Vi:", "")
         for banned in (*_BANNED_TIER1, *_STAR_NAMES):
-            assert banned not in blob, f"Leak {banned!r} in Tầng 1: {blob}"
+            assert banned not in blob_no_prefix, f"Leak {banned!r} in Tầng 1: {blob}"
+        assert not _SE_WORD_RE.search(blob_no_prefix), f"Prophecy word 'sẽ' in Tầng 1: {blob}"
         word_sets.append(set(_WORD_RE.findall(blob.lower())))
 
     # Star-density fix: "Thực tế & kỷ luật" must no longer collapse to ~2.7%
