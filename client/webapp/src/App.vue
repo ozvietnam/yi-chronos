@@ -913,6 +913,7 @@ onBeforeUnmount(() => {
             :gender="activePerson?.gender || 'nam'"
             :name="activePerson ? personLabel(activePerson) : ''"
             :person-key="activePerson?.person_key || ''"
+            :timezone="activePerson?.timezone || ''"
           />
 
           <!-- Thư viện 14 chính tinh DỜI sang tab Thư viện -->
