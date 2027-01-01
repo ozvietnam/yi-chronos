@@ -1,0 +1,21 @@
+{
+  "book_id": "nhan-tuong-dao-duc-kinh-pd",
+  "title_vi": "Đạo Đức Kinh · Bản Vương Bật",
+  "title_orig": "道德經 (王弼本 — Daodejing)",
+  "author": "Lão Tử (bản Vương Bật · Song ngữ Hán–Việt)",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "zh",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-dao-duc-kinh-v1.0.pdf",
+  "sources_http_200": [
+    "https://zh.wikisource.org/w/index.php?oldid=14096719"
+  ],
+  "monograph_count": 6,
+  "total_pages": 8,
+  "pdf_pages": 8,
+  "pdf_bytes": 331260,
+  "chars": 5038
+}

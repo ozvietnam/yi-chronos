@@ -73,6 +73,8 @@ data/
 !data/restored_books/nhan-tuong-blaise-pascal-1888-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-trang-tu-dat-sinh-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-samuel-smiles-1872-pd/index_12_tang.json
+!data/restored_books/nhan-tuong-dao-duc-kinh-pd/index_12_tang.json
+!data/restored_books/nhan-tuong-thoreau-walden-1882-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-bacon-1909-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-mengzi-tan-tam-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-marcus-aurelius-1876-pd/index_12_tang.json
@@ -239,6 +241,7 @@ data/published/*
 !data/published/nhan-tuong-charles-bell-giai-phau-1844-v1.0.pdf
 !data/published/nhan-tuong-cheiro-galton-thuc-chung-v1.0.pdf
 !data/published/nhan-tuong-cicero-1892-v1.0.pdf
+!data/published/nhan-tuong-dao-duc-kinh-v1.0.pdf
 !data/published/nhan-tuong-darwin-bieu-cam-1872-v1.0.pdf
 !data/published/nhan-tuong-duchenne-1862-v1.0.pdf
 !data/published/nhan-tuong-emerson-1908-v1.0.pdf
@@ -290,6 +293,7 @@ data/published/*
 !data/published/nhan-tuong-seneca-1889-v1.0.pdf
 !data/published/nhan-tuong-sherrington-1906-v1.0.pdf
 !data/published/nhan-tuong-thiet-quan-dao-hua-phu-v1.0.pdf
+!data/published/nhan-tuong-thoreau-walden-1882-v1.0.pdf
 !data/published/nhan-tuong-titchener-1896-v1.0.pdf
 !data/published/nhan-tuong-trang-tu-dat-sinh-v1.0.pdf
 !data/published/nhan-tuong-trang-tu-duc-sung-phu-v1.0.pdf

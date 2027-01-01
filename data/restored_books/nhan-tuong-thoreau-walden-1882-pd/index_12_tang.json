@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-thoreau-walden-1882-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Walden (Henry David Thoreau, 1882) về sống giản dị, buổi sáng tỉnh táo, sống có chủ tâm và khoảng tĩnh lặng hồi phục.",
+  "monographs": [
+    {
+      "slug": "walden-01-doi-song-gian-di",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Giản dị, tự chủ và rộng lượng nuôi nét mặt thanh nhã",
+      "title_zh": "Economy",
+      "primary_source_url": "https://archive.org/details/walden00thor",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "a life of simplicity, independence, magnanimity",
+      "summary_vi": "Ngay chương mở đầu, Thoreau chọn ba phẩm chất thay cho mọi sự xa hoa: giản dị, tự chủ và hào phóng. Khi gánh nặng so sánh bên ngoài dịu xuống, Tình thái trở nên thoáng đạt và dễ gần hơn hẳn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu văn học – triết học phạm vi công cộng (Henry David Thoreau, Houghton Mifflin 1882, Internet Archive). Chỉ dùng để tự quán sát nếp sống giản dị, giấc ngủ – buổi sáng tỉnh táo và khoảng lặng nuôi thần — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Giản dị là lựa chọn tinh thần, không gắn với giàu nghèo hay hoàn cảnh xuất thân.",
+      "author_context": {
+        "era_vi": "Mỹ thế kỷ XIX (bản in Boston, Houghton, Mifflin & Co., 1882 · Internet Archive)",
+        "authors_vi": "Henry David Thoreau (Walden — Economy, Where I Lived, Solitude, Conclusion)",
+        "foundational_axioms_vi": "Khi giản lược nhu cầu dư thừa và sống tỉnh táo từng buổi sáng, tâm trí sáng hơn, khoảng lặng trở thành người bạn dịu dàng và ánh mắt nhẹ nhõm tự nhiên.",
+        "polemical_target_vi": "Nhịp sống ồn ào quá tải, chạy theo hình thức hào nhoáng và nỗi sợ khoảng lặng."
+      }
+    },
+    {
+      "slug": "walden-02-buoi-sang-khi-tam-tinh",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Buổi sáng thật bắt đầu khi chính ta thức tỉnh bên trong",
+      "title_zh": "Where I Lived, and What I Lived For",
+      "primary_source_url": "https://archive.org/details/walden00thor",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Morning is when I am awake",
+      "summary_vi": "Đặt song song với bình đán chi khí của Mạnh Tử (#57) và 專氣致柔 của Đạo Đức Kinh (#69), Thoreau nhắc sự tươi mới của Khí sắc không chỉ đến từ giờ đồng hồ mà từ khoảnh khắc tâm trí thật sự tỉnh táo, bớt mỏi mệt.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu văn học – triết học phạm vi công cộng (Henry David Thoreau, Houghton Mifflin 1882, Internet Archive). Chỉ dùng để tự quán sát nếp sống giản dị, giấc ngủ – buổi sáng tỉnh táo và khoảng lặng nuôi thần — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Không dùng nét mặt ngái ngủ buổi sáng để đánh giá năng lực hay tính cách lâu dài.",
+      "author_context": {
+        "era_vi": "Mỹ thế kỷ XIX (bản in Boston, Houghton, Mifflin & Co., 1882 · Internet Archive)",
+        "authors_vi": "Henry David Thoreau (Walden — Economy, Where I Lived, Solitude, Conclusion)",
+        "foundational_axioms_vi": "Khi giản lược nhu cầu dư thừa và sống tỉnh táo từng buổi sáng, tâm trí sáng hơn, khoảng lặng trở thành người bạn dịu dàng và ánh mắt nhẹ nhõm tự nhiên.",
+        "polemical_target_vi": "Nhịp sống ồn ào quá tải, chạy theo hình thức hào nhoáng và nỗi sợ khoảng lặng."
+      }
+    },
+    {
+      "slug": "walden-03-song-co-chu-y",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Sống có chủ tâm để chạm thẳng vào điều cốt lõi",
+      "title_zh": "Where I Lived, and What I Lived For",
+      "primary_source_url": "https://archive.org/details/walden00thor",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "I went to the woods because I wished to live deliberately, to front only the essential facts of life",
+      "summary_vi": "Thay vì trôi theo thói quen vội vàng, Thoreau chọn sống chậm và rõ ý để thấy đúng bản chất sự việc — củng cố tầng Thần cốt: tập trung, tỉnh táo và không dễ dao động trước tin đồn hay nhãn dán bề mặt.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu văn học – triết học phạm vi công cộng (Henry David Thoreau, Houghton Mifflin 1882, Internet Archive). Chỉ dùng để tự quán sát nếp sống giản dị, giấc ngủ – buổi sáng tỉnh táo và khoảng lặng nuôi thần — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Mọi bài đọc tự quán sát đều tránh gán ép định mệnh cố định cho cuộc đời.",
+      "author_context": {
+        "era_vi": "Mỹ thế kỷ XIX (bản in Boston, Houghton, Mifflin & Co., 1882 · Internet Archive)",
+        "authors_vi": "Henry David Thoreau (Walden — Economy, Where I Lived, Solitude, Conclusion)",
+        "foundational_axioms_vi": "Khi giản lược nhu cầu dư thừa và sống tỉnh táo từng buổi sáng, tâm trí sáng hơn, khoảng lặng trở thành người bạn dịu dàng và ánh mắt nhẹ nhõm tự nhiên.",
+        "polemical_target_vi": "Nhịp sống ồn ào quá tải, chạy theo hình thức hào nhoáng và nỗi sợ khoảng lặng."
+      }
+    },
+    {
+      "slug": "walden-04-gian-luoc-gian-luoc",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Giản lược hai lần để giảm hẳn tiếng ồn nội tâm",
+      "title_zh": "Where I Lived, and What I Lived For",
+      "primary_source_url": "https://archive.org/details/walden00thor",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Simplify, simplify.",
+      "summary_vi": "Lời khuyên chỉ hai từ lặp lại song hành hoàn hảo với 希言自然 của Đạo Đức Kinh (#69) và Âm chủ liễm (音主斂): bớt việc thừa, bớt câu thừa, bớt lo lắng thừa — nhờ vậy hơi thở sâu hơn và giọng nói tự nhiên êm chắc.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu văn học – triết học phạm vi công cộng (Henry David Thoreau, Houghton Mifflin 1882, Internet Archive). Chỉ dùng để tự quán sát nếp sống giản dị, giấc ngủ – buổi sáng tỉnh táo và khoảng lặng nuôi thần — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Giản lược tùy hoàn cảnh từng gia đình; không áp đặt khuôn khổ khắc khổ cực đoan.",
+      "author_context": {
+        "era_vi": "Mỹ thế kỷ XIX (bản in Boston, Houghton, Mifflin & Co., 1882 · Internet Archive)",
+        "authors_vi": "Henry David Thoreau (Walden — Economy, Where I Lived, Solitude, Conclusion)",
+        "foundational_axioms_vi": "Khi giản lược nhu cầu dư thừa và sống tỉnh táo từng buổi sáng, tâm trí sáng hơn, khoảng lặng trở thành người bạn dịu dàng và ánh mắt nhẹ nhõm tự nhiên.",
+        "polemical_target_vi": "Nhịp sống ồn ào quá tải, chạy theo hình thức hào nhoáng và nỗi sợ khoảng lặng."
+      }
+    },
+    {
+      "slug": "walden-05-ban-dong-hanh-tinh-lang",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Khoảng tĩnh lặng một mình là người bạn hiền lành nhất",
+      "title_zh": "Solitude",
+      "primary_source_url": "https://archive.org/details/walden00thor",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "never found the companion that was so companionable as solitude",
+      "summary_vi": "Gặp lại 致虛極守靜篤 của Đạo Đức Kinh (#69), Thoreau phân biệt rõ sự cô đơn mỏi mệt với khoảng lặng phục hồi: 10–15 phút yên tĩnh mỗi ngày giúp cơ mặt thả lỏng và giảm rõ sự căng thẳng tích tụ.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu văn học – triết học phạm vi công cộng (Henry David Thoreau, Houghton Mifflin 1882, Internet Archive). Chỉ dùng để tự quán sát nếp sống giản dị, giấc ngủ – buổi sáng tỉnh táo và khoảng lặng nuôi thần — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Nếu có cảm giác cô lập kéo dài, hãy chủ động trò chuyện cùng người thân hoặc chuyên gia.",
+      "author_context": {
+        "era_vi": "Mỹ thế kỷ XIX (bản in Boston, Houghton, Mifflin & Co., 1882 · Internet Archive)",
+        "authors_vi": "Henry David Thoreau (Walden — Economy, Where I Lived, Solitude, Conclusion)",
+        "foundational_axioms_vi": "Khi giản lược nhu cầu dư thừa và sống tỉnh táo từng buổi sáng, tâm trí sáng hơn, khoảng lặng trở thành người bạn dịu dàng và ánh mắt nhẹ nhõm tự nhiên.",
+        "polemical_target_vi": "Nhịp sống ồn ào quá tải, chạy theo hình thức hào nhoáng và nỗi sợ khoảng lặng."
+      }
+    },
+    {
+      "slug": "walden-06-cang-gian-don-cang-sang-ro",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Khi giản lược đời sống, mọi quy luật tự nhiên sáng rõ hơn",
+      "title_zh": "Conclusion",
+      "primary_source_url": "https://archive.org/details/walden00thor",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "In proportion as he simplifies his life, the laws of the universe will appear less complex",
+      "summary_vi": "Câu kết của cặp 35 (mốc 70/70 ấn phẩm): càng bớt đi những suy đoán rối rắm về ngoại hình hay vận hạn, ta càng thấy đời sống đơn giản và dễ thương — đặt trọn trọng tâm về tầng Tâm & Ngôn hành.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu văn học – triết học phạm vi công cộng (Henry David Thoreau, Houghton Mifflin 1882, Internet Archive). Chỉ dùng để tự quán sát nếp sống giản dị, giấc ngủ – buổi sáng tỉnh táo và khoảng lặng nuôi thần — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu văn học phục vụ nghiên cứu văn hóa và tự phản tư; không thay chẩn đoán y khoa.",
+      "author_context": {
+        "era_vi": "Mỹ thế kỷ XIX (bản in Boston, Houghton, Mifflin & Co., 1882 · Internet Archive)",
+        "authors_vi": "Henry David Thoreau (Walden — Economy, Where I Lived, Solitude, Conclusion)",
+        "foundational_axioms_vi": "Khi giản lược nhu cầu dư thừa và sống tỉnh táo từng buổi sáng, tâm trí sáng hơn, khoảng lặng trở thành người bạn dịu dàng và ánh mắt nhẹ nhõm tự nhiên.",
+        "polemical_target_vi": "Nhịp sống ồn ào quá tải, chạy theo hình thức hào nhoáng và nỗi sợ khoảng lặng."
+      }
+    }
+  ]
+}
