@@ -277,7 +277,7 @@ def chiem_phu_the(
                     vi_tri_data, la_so, gender=gender, palace_name="Phu Thê"
                 )
             except Exception as e:
-                personalized = {"matched": [], "unmatched": [], "_error": str(e)}
+                personalized = {"matched": [], "unmatched": [], "_error": type(e).__name__}
 
             luan_giai["vi_tri_paradigm"][star] = {
                 "branch_pair": branch,

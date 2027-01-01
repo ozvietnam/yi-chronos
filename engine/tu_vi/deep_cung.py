@@ -108,7 +108,7 @@ def _grounded_block(birth: str, gender: str, cung_vi: str) -> tuple[str, int]:
         them = _bo_sung(birth, gender, cung_vi, la, o, {sao for sao, _ in cau})[:SO_SAO_PHU]
         chu = bien_tap.chu_cua_sao(cung["sao"], cung["cung"])
     except Exception as e:  # kho nguồn chưa đồng bộ hay lỗi: thà hoàn xu
-        logger.warning("deep_cung: kho nguồn lỗi (%s) → trả rỗng, hoàn xu", str(e)[:100])
+        logger.warning("deep_cung: kho nguồn lỗi (%s) → trả rỗng, hoàn xu", type(e).__name__)
         return "", 0
     so_y = len(cau) + len(them) + len(chu)
     if not cau and not them or so_y < 2:      # một câu lẻ không đủ thành bài: hoàn xu, đừng kéo dài
@@ -143,7 +143,7 @@ def _cau_in_san(birth: str, gender: str, cung_vi: str) -> list[str]:
         return [cau_sach.in_cau(c) for c in ds
                 if all(bien_tap.cau_hop(x, la, cung=cung_vi, o=o) for x in cau_sach._tach_cau(c["loi"]) if x.strip())][:2]
     except Exception as e:
-        logger.info("deep_cung: không lấy được câu in sẵn: %s", str(e)[:100])
+        logger.info("deep_cung: không lấy được câu in sẵn (%s)", type(e).__name__)
         return []
 
 
@@ -180,7 +180,7 @@ def deep_cung_reading(user_id: int, person: dict, cung_key: str) -> dict:
         interp = _generate(person, cung_key)
     except Exception as e:
         xu_wallet.grant(user_id, DEEP_CUNG_XU, f"refund_deep_cung:{cung_key}")
-        logger.info("deep_cung generate lỗi → hoàn xu: %s", str(e)[:120])
+        logger.info("deep_cung generate lỗi → hoàn xu (%s)", type(e).__name__)
         return {"error": "generation_failed"}
     if not interp or len(interp.strip()) < 30:
         xu_wallet.grant(user_id, DEEP_CUNG_XU, f"refund_deep_cung:{cung_key}")
