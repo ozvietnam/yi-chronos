@@ -386,7 +386,7 @@ onMounted(() => {
               </div>
               <small v-if="PROVIDER_DISPLAY[p.name]?.website">
                 Lấy key tại:
-                <a :href="PROVIDER_DISPLAY[p.name].website" target="_blank">
+                <a :href="PROVIDER_DISPLAY[p.name].website" target="_blank" rel="noopener noreferrer">
                   {{ PROVIDER_DISPLAY[p.name].website }}
                 </a>
               </small>
@@ -451,7 +451,7 @@ onMounted(() => {
       <header><h3>📧 Email (Resend) — gửi link đặt lại mật khẩu</h3></header>
       <p class="hint">
         Dùng để gửi email "Quên mật khẩu" cho user. Đăng ký tài khoản miễn phí tại
-        <a href="https://resend.com" target="_blank">resend.com</a>
+        <a href="https://resend.com" target="_blank" rel="noopener noreferrer">resend.com</a>
         (100 email/ngày · 3000/tháng free), lấy API key rồi dán vào đây.
       </p>
 
@@ -479,7 +479,7 @@ onMounted(() => {
                 Lưu key
               </button>
             </div>
-            <small>Lấy key tại: <a href="https://resend.com/api-keys" target="_blank">resend.com/api-keys</a></small>
+            <small>Lấy key tại: <a href="https://resend.com/api-keys" target="_blank" rel="noopener noreferrer">resend.com/api-keys</a></small>
           </label>
         </div>
 

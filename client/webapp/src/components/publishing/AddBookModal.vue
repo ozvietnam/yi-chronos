@@ -301,7 +301,7 @@ function back() {
           </div>
         </div>
 
-        <p v-if="error" class="error-msg">⚠ {{ error }}</p>
+        <p v-if="error" class="error-msg" role="alert">⚠ {{ error }}</p>
       </div>
 
       <footer class="modal-footer">
