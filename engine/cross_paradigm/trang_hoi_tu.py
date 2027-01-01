@@ -19,7 +19,6 @@ from __future__ import annotations
 import hashlib
 import logging
 import re
-import math
 import time
 from collections import Counter
 from datetime import datetime
@@ -27,6 +26,7 @@ from functools import lru_cache
 from typing import Any, Callable, Mapping, Optional
 from zoneinfo import ZoneInfo
 
+from engine.cross_paradigm._common import is_finite_num
 from engine.cross_paradigm._common import norm_gender as _common_norm_gender
 from engine.cross_paradigm._common import reframe_check as _reframe_check
 
@@ -209,7 +209,7 @@ def compute_cache_input_digest(
         if birth_longitude is not None
         else (province_longitude(bp_clean) if bp_clean else None)
     )
-    lon_str = f"{float(eff_lon):.3f}" if isinstance(eff_lon, (int, float)) and not isinstance(eff_lon, bool) else ""
+    lon_str = f"{float(eff_lon):.3f}" if is_finite_num(eff_lon) else ""
     birth_norm = str(birth_datetime_local or "").strip().replace(" ", "T")[:16]
     tz_norm = str(timezone or "").strip()
     canon_gender = _norm_gender(gender)
@@ -311,7 +311,7 @@ def _summarize_bt_short(bt: Mapping[str, Any]) -> dict[str, Any]:
     return {
         "day_pillar": f"{day_p.get('stem', '?')} {day_p.get('branch', '?')}",
         "hour_pillar": f"{hour_p.get('stem', '?')} {hour_p.get('branch', '?')}",
-        "self_party_pct": round(float(pct), 1) if isinstance(pct, (int, float)) and not isinstance(pct, bool) else None,
+        "self_party_pct": round(float(pct), 1) if is_finite_num(pct) else None,
         "dung_than_element": dt_el,
         "convention": (bt.get("tu_tru") or {}).get("day_pillar_convention"),
     }
@@ -470,7 +470,7 @@ def build_trang_hoi_tu(
         dt_el = short["dung_than_element"]
         mua_el = _canon_element((bt_raw.get("dung_than") or {}).get("climate_dung_than"))
         pct = short["self_party_pct"]
-        is_pct = isinstance(pct, (int, float)) and not isinstance(pct, bool) and math.isfinite(pct)
+        is_pct = is_finite_num(pct)
         adr0042_active = is_pct and pct >= 80.0
         adr0042_weak_zone = is_pct and pct < 40.0
         direction: Optional[str] = (
