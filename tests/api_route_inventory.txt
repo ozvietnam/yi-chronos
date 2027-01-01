@@ -308,6 +308,7 @@ POST /api/tu-vi/3-layer/gia-vi
 POST /api/tu-vi/3-layer/narrative
 POST /api/tu-vi/analyze/{kind}
 GET /api/tu-vi/analyze/{person_key}/{kind}
+POST /api/tu-vi/cap-truc
 POST /api/tu-vi/case-studies/match
 POST /api/tu-vi/cast
 POST /api/tu-vi/chart-strength

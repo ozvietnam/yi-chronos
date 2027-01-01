@@ -1724,3 +1724,17 @@ def tu_vi_dinh_ly_goc() -> dict[str, object]:
         "khuon_5_tang": list(KHUON_5_TANG),
         "dinh_ly": doc_dinh_ly_goc(),
     }
+
+
+@router.post("/cap-truc")
+def tu_vi_cap_truc(req: _AnalyzeRequest, request: Request) -> dict[str, object]:
+    """Tổng hợp chân dung thống nhất qua 4 cặp trục đời thường + hình tượng hiện đại 2027 (`decisions/0053`, `0054`).
+
+    Thuần tính toán tất định, không gọi AI, không lưu dữ liệu cá nhân.
+    """
+    from engine.tinh_hoa.cap_truc import tong_hop_cap_truc
+    from engine.tu_vi.analyzer import TuViAnalyzer
+
+    person = _resolve_person_from_request(req, request)
+    la_so = TuViAnalyzer(person).la_so
+    return tong_hop_cap_truc(la_so)
