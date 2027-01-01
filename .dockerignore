@@ -60,6 +60,7 @@ data/
 !data/restored_books/nhan-tuong-goethe-1883-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-bergson-1911-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-pater-1888-pd/index_12_tang.json
+!data/restored_books/nhan-tuong-arnold-1875-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-john-stuart-mill-1867-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-la-bruyere-1885-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-la-rochefoucauld-1896-pd/index_12_tang.json
@@ -123,6 +124,7 @@ data/
 !data/restored_books/nhan-tuong-trang-tu-thien-van-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-trang-tu-son-moc-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-trang-tu-dien-tu-phuong-pd/index_12_tang.json
+!data/restored_books/nhan-tuong-trang-tu-ngoai-vat-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-trang-tu-thu-thuy-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-luan-ngu-nhan-uyen-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-john-locke-1889-pd/index_12_tang.json
@@ -365,6 +367,7 @@ data/published/*
 !data/published/nhan-tuong-goethe-1883-v1.0.pdf
 !data/published/nhan-tuong-bergson-1911-v1.0.pdf
 !data/published/nhan-tuong-pater-1888-v1.0.pdf
+!data/published/nhan-tuong-arnold-1875-v1.0.pdf
 !data/published/nhan-tuong-john-stuart-mill-1867-v1.0.pdf
 !data/published/nhan-tuong-la-bruyere-1885-v1.0.pdf
 !data/published/nhan-tuong-la-rochefoucauld-1896-v1.0.pdf
@@ -408,6 +411,7 @@ data/published/*
 !data/published/nhan-tuong-trang-tu-thien-van-v1.0.pdf
 !data/published/nhan-tuong-trang-tu-son-moc-v1.0.pdf
 !data/published/nhan-tuong-trang-tu-dien-tu-phuong-v1.0.pdf
+!data/published/nhan-tuong-trang-tu-ngoai-vat-v1.0.pdf
 !data/published/nhan-tuong-trang-tu-thu-thuy-v1.0.pdf
 !data/published/nhan-tuong-luan-ngu-nhan-uyen-v1.0.pdf
 !data/published/nhan-tuong-luan-ngu-quy-thi-v1.0.pdf

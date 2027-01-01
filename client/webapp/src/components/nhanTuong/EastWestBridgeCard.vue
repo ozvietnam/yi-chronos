@@ -832,6 +832,17 @@ const BRIDGES = [
     westView: "Nhìn đúng như chính nó, kết hợp lòng tò mò với cảm nhận thẩm mỹ để hình thức và bên trong hòa nhịp thanh thản.",
     action: "Hôm nay quan sát một người thân bằng sự trân trọng nét riêng của họ, và nuôi một niềm tò mò nhỏ làm sáng ánh mắt mình.",
   },
+  {
+    id: "ngoai-vat-arnold",
+    short: "Khoảng mở & Giản dị",
+    eastSource: "Trang Tử · Ngoại Vật",
+    eastQuote: "“Trong lòng có khoảng trời thoáng thì các giác quan hòa nhịp êm; hiểu ý sâu rồi thì buông bớt câu chữ rập khuôn.”",
+    eastView: "Giữ hơi thở thông suốt, chừa khoảng nghỉ trong lịch trình, tìm đến cây xanh và yên tĩnh phục hồi khi mệt mỏi.",
+    westSource: "Matthew Arnold (1875)",
+    westQuote: "“Nhìn sự vật đúng như chính nó; để tâm trí thong dong khám phá, cởi mở linh hoạt và giữ nếp sống giản dị thanh thản.”",
+    westView: "Chọn lọc tri thức sáng rõ nhất từ nhiều nguồn, giữ lời nói dịu dàng và không chạy theo sự phô trương bên ngoài.",
+    action: "Hôm nay chừa 10 phút im lặng không nhìn màn hình, thở sâu ba nhịp và ra ngoài đón ánh sáng tự nhiên.",
+  },
 ];
 
 const selectedId = ref("fold");

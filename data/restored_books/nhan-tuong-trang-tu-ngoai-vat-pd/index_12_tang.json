@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-trang-tu-ngoai-vat-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Trang Tử · Ngoại Vật (zh.wikisource.org, revid=11117714) về hơi thở đều, khoảng mở không gian sống, khoảng trời tâm trí, nghỉ ngơi giữa thiên nhiên, yên tĩnh phục hồi và hiểu ý sâu mà không bám chấp câu chữ.",
+  "monographs": [
+    {
+      "slug": "ww-01-sinh-menh-tinh-tao-nho-hoi-tho-thong-suot",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Mọi sinh vật có tri giác đều nương vào hơi thở; hơi thở chưa đầy đặn thường do chính ta tự làm nghẽn nhịp",
+      "title_zh": "外物 · 物之有知者恃息",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/外物&oldid=11117714",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "物之有知者，恃息",
+      "summary_vi": "Quan sát rất gần khoa học nhịp sinh học: khi căng thẳng hay ngồi gù lâu, lồng ngực bị ép khiến hơi thở nông, kéo theo sắc mặt mỏi mệt. Thông suốt nhịp thở là bước giản dị nhất để trả lại vẻ tươi tỉnh cho ánh mắt và giọng nói.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Ngoại Vật, zh.wikisource.org). Chỉ dùng để tự quán sát hơi thở đều đặn, giữ khoảng mở thoáng đãng cho tâm trí, gần gũi thiên nhiên xanh mát, sự yên tĩnh hỗ trợ phục hồi và không bám chặt vào lời nói bề mặt — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Mỗi giờ đứng dậy thả lỏng vai và thở sâu ba nhịp nhẹ nhàng.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (~thế kỷ IV–III TCN) — Ngoại Thiên Trang Tử trên zh.wikisource.org",
+        "authors_vi": "Trang Tử · Ngoại Vật (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Hơi thở là gốc của sinh khí tỉnh táo; không gian sống và tâm trí cần khoảng trống thoáng rộng; rừng cây thiên nhiên làm dịu tinh thần; tĩnh lặng giúp cơ thể hồi phục; ngôn từ là phương tiện để hiểu nhau chứ không phải xiềng xích.",
+        "polemical_target_vi": "Sự ngột ngạt bí bách do tự giam mình trong áp lực, đánh mất khoảng nghỉ và bám chấp cứng nhắc vào câu chữ nhãn dán."
+      }
+    },
+    {
+      "slug": "ww-02-ngoi-nha-can-khoang-trong-de-het-va-cham",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Căn phòng không có khoảng trống thoáng đãng thì người trong nhà dễ cãi vã va chạm",
+      "title_zh": "外物 · 室无空虛",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/外物&oldid=11117714",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "室无空虛",
+      "summary_vi": "Ẩn dụ rất gần đời sống hiện đại: lịch trình dày đặc không phút nghỉ giống như căn phòng chất kín đồ — chỉ một va chạm nhỏ cũng dễ bật thành nét mặt gắt gỏng. Chừa khoảng trống mỗi ngày giúp giọng điệu êm ái và bao dung hơn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Ngoại Vật, zh.wikisource.org). Chỉ dùng để tự quán sát hơi thở đều đặn, giữ khoảng mở thoáng đãng cho tâm trí, gần gũi thiên nhiên xanh mát, sự yên tĩnh hỗ trợ phục hồi và không bám chặt vào lời nói bề mặt — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Giữ khoảng nghỉ 10 phút giữa các cuộc họp giúp giao tiếp dịu dàng hơn.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (~thế kỷ IV–III TCN) — Ngoại Thiên Trang Tử trên zh.wikisource.org",
+        "authors_vi": "Trang Tử · Ngoại Vật (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Hơi thở là gốc của sinh khí tỉnh táo; không gian sống và tâm trí cần khoảng trống thoáng rộng; rừng cây thiên nhiên làm dịu tinh thần; tĩnh lặng giúp cơ thể hồi phục; ngôn từ là phương tiện để hiểu nhau chứ không phải xiềng xích.",
+        "polemical_target_vi": "Sự ngột ngạt bí bách do tự giam mình trong áp lực, đánh mất khoảng nghỉ và bám chấp cứng nhắc vào câu chữ nhãn dán."
+      }
+    },
+    {
+      "slug": "ww-03-giu-khoang-troi-rong-cho-tam-tri-tu-do",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Trong lòng có khoảng trời thoáng để tâm trí rong chơi thì các giác quan mới hòa nhịp êm dịu",
+      "title_zh": "外物 · 心有天遊",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/外物&oldid=11117714",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "心有天遊",
+      "summary_vi": "Đọc cặp #76 cùng the free play of the mind của Matthew Arnold (1875) (#152): một tâm trí có không gian mở và linh hoạt không vội gắn nhãn cho người đối diện mà đón nhận cuộc trò chuyện bằng sự tò mò nhẹ nhàng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Ngoại Vật, zh.wikisource.org). Chỉ dùng để tự quán sát hơi thở đều đặn, giữ khoảng mở thoáng đãng cho tâm trí, gần gũi thiên nhiên xanh mát, sự yên tĩnh hỗ trợ phục hồi và không bám chặt vào lời nói bề mặt — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tâm trí thoáng mở đi cùng ánh nhìn trong trẻo và linh hoạt.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (~thế kỷ IV–III TCN) — Ngoại Thiên Trang Tử trên zh.wikisource.org",
+        "authors_vi": "Trang Tử · Ngoại Vật (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Hơi thở là gốc của sinh khí tỉnh táo; không gian sống và tâm trí cần khoảng trống thoáng rộng; rừng cây thiên nhiên làm dịu tinh thần; tĩnh lặng giúp cơ thể hồi phục; ngôn từ là phương tiện để hiểu nhau chứ không phải xiềng xích.",
+        "polemical_target_vi": "Sự ngột ngạt bí bách do tự giam mình trong áp lực, đánh mất khoảng nghỉ và bám chấp cứng nhắc vào câu chữ nhãn dán."
+      }
+    },
+    {
+      "slug": "ww-04-rung-xanh-va-thien-nhien-xoa-diu-tinh-than",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Rừng rậm đồi xanh mang lại điều lành cho con người vì ngay cả tinh thần mạnh mẽ cũng cần nơi nâng đỡ",
+      "title_zh": "外物 · 大林丘山之善於人也",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/外物&oldid=11117714",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "大林丘山之善於人也",
+      "summary_vi": "Trang Tử nói rất thực tế: không ai mạnh tới mức không cần nghỉ ngơi giữa thiên nhiên. Một buổi đi bộ dưới bóng cây hay ngắm mảng trời sáng giúp thư giãn thị giác, cải thiện sắc mặt mệt mỏi sau nhiều giờ nhìn màn hình.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Ngoại Vật, zh.wikisource.org). Chỉ dùng để tự quán sát hơi thở đều đặn, giữ khoảng mở thoáng đãng cho tâm trí, gần gũi thiên nhiên xanh mát, sự yên tĩnh hỗ trợ phục hồi và không bám chặt vào lời nói bề mặt — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Chăm môi trường sống là cách bồi dưỡng khí sắc thực tế và bền lâu.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (~thế kỷ IV–III TCN) — Ngoại Thiên Trang Tử trên zh.wikisource.org",
+        "authors_vi": "Trang Tử · Ngoại Vật (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Hơi thở là gốc của sinh khí tỉnh táo; không gian sống và tâm trí cần khoảng trống thoáng rộng; rừng cây thiên nhiên làm dịu tinh thần; tĩnh lặng giúp cơ thể hồi phục; ngôn từ là phương tiện để hiểu nhau chứ không phải xiềng xích.",
+        "polemical_target_vi": "Sự ngột ngạt bí bách do tự giam mình trong áp lực, đánh mất khoảng nghỉ và bám chấp cứng nhắc vào câu chữ nhãn dán."
+      }
+    },
+    {
+      "slug": "ww-05-su-yen-tinh-giup-phuc-hoi-nhung-moi-met",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Yên tĩnh có thể bồi dưỡng lúc mỏi mệt, thả lỏng có thể dừng bớt sự vội vàng hấp tấp",
+      "title_zh": "外物 · 靜然可以補病",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/外物&oldid=11117714",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "靜然可以補病",
+      "summary_vi": "Một lời khuyên giữ gìn sức khỏe tinh thần cổ điển (chỉ đọc như thói quen nghỉ ngơi, không thay thế điều trị y khoa): biết dừng lại im lặng nghỉ ngơi lúc căng thẳng giúp khuôn mặt dịu xuống, song hành cùng clearness, mildness, serenity trong Arnold (1875) (#152).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Ngoại Vật, zh.wikisource.org). Chỉ dùng để tự quán sát hơi thở đều đặn, giữ khoảng mở thoáng đãng cho tâm trí, gần gũi thiên nhiên xanh mát, sự yên tĩnh hỗ trợ phục hồi và không bám chặt vào lời nói bề mặt — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Thói quen nghỉ tĩnh chỉ hỗ trợ phục hồi nhẹ; bệnh lý cần bác sĩ khám.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (~thế kỷ IV–III TCN) — Ngoại Thiên Trang Tử trên zh.wikisource.org",
+        "authors_vi": "Trang Tử · Ngoại Vật (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Hơi thở là gốc của sinh khí tỉnh táo; không gian sống và tâm trí cần khoảng trống thoáng rộng; rừng cây thiên nhiên làm dịu tinh thần; tĩnh lặng giúp cơ thể hồi phục; ngôn từ là phương tiện để hiểu nhau chứ không phải xiềng xích.",
+        "polemical_target_vi": "Sự ngột ngạt bí bách do tự giam mình trong áp lực, đánh mất khoảng nghỉ và bám chấp cứng nhắc vào câu chữ nhãn dán."
+      }
+    },
+    {
+      "slug": "ww-06-hieu-y-sau-thi-dung-bam-chat-cau-chu-nhan-dan",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Lời nói dùng để truyền ý; nắm được ý sâu rồi hãy buông bớt sự bám chấp vào từng chữ rập khuôn",
+      "title_zh": "外物 · 言者所以在意，得意而忘言",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/外物&oldid=11117714",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "言者所以在意，得意而忘言",
+      "summary_vi": "Khép cặp #76 với câu tuyệt mỹ nổi tiếng nhất chương Ngoại Vật: các thuật ngữ tướng học hay biểu đồ chỉ là chiếc nơm bắt cá để giúp ta hiểu chính mình tốt hơn. Hiểu được tinh thần sống khỏe, tử tế và điềm tĩnh rồi thì đừng bám chặt vào bất kỳ nhãn dán cố định nào.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Ngoại Vật, zh.wikisource.org). Chỉ dùng để tự quán sát hơi thở đều đặn, giữ khoảng mở thoáng đãng cho tâm trí, gần gũi thiên nhiên xanh mát, sự yên tĩnh hỗ trợ phục hồi và không bám chặt vào lời nói bề mặt — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu triết học cổ để tự phản tư; không thay thế y khoa hay đoán mệnh.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (~thế kỷ IV–III TCN) — Ngoại Thiên Trang Tử trên zh.wikisource.org",
+        "authors_vi": "Trang Tử · Ngoại Vật (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Hơi thở là gốc của sinh khí tỉnh táo; không gian sống và tâm trí cần khoảng trống thoáng rộng; rừng cây thiên nhiên làm dịu tinh thần; tĩnh lặng giúp cơ thể hồi phục; ngôn từ là phương tiện để hiểu nhau chứ không phải xiềng xích.",
+        "polemical_target_vi": "Sự ngột ngạt bí bách do tự giam mình trong áp lực, đánh mất khoảng nghỉ và bám chấp cứng nhắc vào câu chữ nhãn dán."
+      }
+    }
+  ]
+}

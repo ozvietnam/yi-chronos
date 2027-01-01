@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-arnold-1875-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Matthew Arnold · Essays in Criticism (Third Edition, Macmillan, 1875) về nhìn đúng thực tế, khoảng chơi tự do của tâm trí, chọn lọc tinh hoa tri thức, cởi mở linh hoạt, sự thanh thản dịu dàng (Joubert) và sống giản dị (Marcus Aurelius).",
+  "monographs": [
+    {
+      "slug": "ma-01-nhin-dung-su-vat-trong-thuc-te-hien-tai",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Nhìn sự vật đúng như chính nó trong thực tế — tinh thần trung thực của mọi ngành khoa học và nhận xét",
+      "title_zh": "Essays in Criticism (1875) · The Function of Criticism",
+      "primary_source_url": "https://archive.org/details/criticis00arnoessaysinrich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "to see the object as in itself it really is",
+      "summary_vi": "Câu nói gốc của Matthew Arnold (về sau được Walter Pater 1888 #150 trích lại): dù đọc sách cổ, xem ảnh hay lắng nghe giọng nói, bước đầu tiên luôn là mô tả đúng điều thực sự quan sát được thay vì áp đặt định kiến.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu phê bình – nhân văn phạm vi công cộng (Matthew Arnold, Macmillan, Third Edition, 1875, Internet Archive). Chỉ dùng để đối chiếu quan sát trung thực, sự phóng khoáng của tâm trí, trí tuệ cởi mở linh hoạt, tinh thần trong trẻo dịu dàng và nếp sống giản dị — không thay thế chẩn đoán y khoa, không dùng để chấm điểm ngoại hình hay đoán vận mệnh. Quan sát trung thực là nền tảng an toàn cho mọi cuộc tự phản tư.",
+      "author_context": {
+        "era_vi": "Ấn bản thứ ba mở rộng 1875 (lời tựa đầu 1865), Oxford / London: Macmillan and Co. (Internet Archive)",
+        "authors_vi": "Matthew Arnold (1875 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Nhìn sự vật đúng như chính nó; giữ tâm trí tự do vui khám phá; hướng tới tri thức sáng suốt nhất; cởi mở và linh hoạt trong suy nghĩ; nuôi sự trong trẻo, dịu dàng và thanh thản; sống giản dị không chạy theo phô trương.",
+        "polemical_target_vi": "Thói quen tư duy chật hẹp, định kiến cứng nhắc thiếu sự kiểm chứng thực tế và lối sống phức tạp hóa phô diễn."
+      }
+    },
+    {
+      "slug": "ma-02-tam-tri-tu-do-kham-pha-khong-chat-hep",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Đôi lúc niềm vui lớn nhất là để tâm trí thong dong khám phá mọi chủ đề một cách cởi mở",
+      "title_zh": "Essays in Criticism (1875) · The Function of Criticism",
+      "primary_source_url": "https://archive.org/details/criticis00arnoessaysinrich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "the free play of the mind upon all subjects being a pleasure in itself",
+      "summary_vi": "Phản chiếu trực diện 心有天遊 (Trang Tử · Ngoại Vật #151): tâm trí cần khoảng trống chơi đùa lành mạnh, không biến mọi cuộc trò chuyện thành phán xét hay đo lường khô cứng — đó là bí quyết giữ ánh mắt tươi sáng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu phê bình – nhân văn phạm vi công cộng (Matthew Arnold, Macmillan, Third Edition, 1875, Internet Archive). Chỉ dùng để đối chiếu quan sát trung thực, sự phóng khoáng của tâm trí, trí tuệ cởi mở linh hoạt, tinh thần trong trẻo dịu dàng và nếp sống giản dị — không thay thế chẩn đoán y khoa, không dùng để chấm điểm ngoại hình hay đoán vận mệnh. Cho tâm trí khoảng chơi lành mạnh giúp giảm hẳn nét mặt căng thẳng.",
+      "author_context": {
+        "era_vi": "Ấn bản thứ ba mở rộng 1875 (lời tựa đầu 1865), Oxford / London: Macmillan and Co. (Internet Archive)",
+        "authors_vi": "Matthew Arnold (1875 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Nhìn sự vật đúng như chính nó; giữ tâm trí tự do vui khám phá; hướng tới tri thức sáng suốt nhất; cởi mở và linh hoạt trong suy nghĩ; nuôi sự trong trẻo, dịu dàng và thanh thản; sống giản dị không chạy theo phô trương.",
+        "polemical_target_vi": "Thói quen tư duy chật hẹp, định kiến cứng nhắc thiếu sự kiểm chứng thực tế và lối sống phức tạp hóa phô diễn."
+      }
+    },
+    {
+      "slug": "ma-03-huong-toi-tri-thuc-sang-nhat-de-hoc-hoi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Luôn thử tìm hiểu những điều hay và sáng suốt nhất từng được biết và suy nghĩ trên thế giới",
+      "title_zh": "Essays in Criticism (1875) · The Function of Criticism",
+      "primary_source_url": "https://archive.org/details/criticis00arnoessaysinrich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "try to know the best that is known and thought in the world",
+      "summary_vi": "Đây chính là tinh thần xây dựng kệ 152 ấn phẩm Đông–Tây: không dừng lại ở tin đồn truyền miệng hay lời bói vội, mà đối chiếu chéo tư tưởng sáng nhất, nhân ái nhất của cả hai truyền thống cổ điển.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu phê bình – nhân văn phạm vi công cộng (Matthew Arnold, Macmillan, Third Edition, 1875, Internet Archive). Chỉ dùng để đối chiếu quan sát trung thực, sự phóng khoáng của tâm trí, trí tuệ cởi mở linh hoạt, tinh thần trong trẻo dịu dàng và nếp sống giản dị — không thay thế chẩn đoán y khoa, không dùng để chấm điểm ngoại hình hay đoán vận mệnh. Đọc đa nguồn giúp giữ sự tỉnh táo trước mọi lời phán một chiều.",
+      "author_context": {
+        "era_vi": "Ấn bản thứ ba mở rộng 1875 (lời tựa đầu 1865), Oxford / London: Macmillan and Co. (Internet Archive)",
+        "authors_vi": "Matthew Arnold (1875 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Nhìn sự vật đúng như chính nó; giữ tâm trí tự do vui khám phá; hướng tới tri thức sáng suốt nhất; cởi mở và linh hoạt trong suy nghĩ; nuôi sự trong trẻo, dịu dàng và thanh thản; sống giản dị không chạy theo phô trương.",
+        "polemical_target_vi": "Thói quen tư duy chật hẹp, định kiến cứng nhắc thiếu sự kiểm chứng thực tế và lối sống phức tạp hóa phô diễn."
+      }
+    },
+    {
+      "slug": "ma-04-tam-coi-mo-va-tri-tue-linh-hoat",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Sự cởi mở của tâm trí và độ linh hoạt của trí tuệ giúp ta đón nhận sự đổi thay nhẹ nhàng",
+      "title_zh": "Essays in Criticism (1875) · Literary Influence of Academies",
+      "primary_source_url": "https://archive.org/details/criticis00arnoessaysinrich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Openness of mind and flexibility of intelligence",
+      "summary_vi": "Đồng điệu cùng 室无空虛 và 得意忘言 (Ngoại Vật #151): cởi mở và linh hoạt giúp ta nhận ra khi nào một thói quen cũ không còn phù hợp, từ đó nhẹ nhàng chỉnh lại nhịp sống thay vì giữ khư khư khuôn mẫu cứng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu phê bình – nhân văn phạm vi công cộng (Matthew Arnold, Macmillan, Third Edition, 1875, Internet Archive). Chỉ dùng để đối chiếu quan sát trung thực, sự phóng khoáng của tâm trí, trí tuệ cởi mở linh hoạt, tinh thần trong trẻo dịu dàng và nếp sống giản dị — không thay thế chẩn đoán y khoa, không dùng để chấm điểm ngoại hình hay đoán vận mệnh. Sẵn lòng cập nhật góc nhìn là dấu hiệu của sự trưởng thành tinh thần.",
+      "author_context": {
+        "era_vi": "Ấn bản thứ ba mở rộng 1875 (lời tựa đầu 1865), Oxford / London: Macmillan and Co. (Internet Archive)",
+        "authors_vi": "Matthew Arnold (1875 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Nhìn sự vật đúng như chính nó; giữ tâm trí tự do vui khám phá; hướng tới tri thức sáng suốt nhất; cởi mở và linh hoạt trong suy nghĩ; nuôi sự trong trẻo, dịu dàng và thanh thản; sống giản dị không chạy theo phô trương.",
+        "polemical_target_vi": "Thói quen tư duy chật hẹp, định kiến cứng nhắc thiếu sự kiểm chứng thực tế và lối sống phức tạp hóa phô diễn."
+      }
+    },
+    {
+      "slug": "ma-05-su-trong-treo-diu-dang-va-thanh-than",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Dành tâm cho những điều tràn đầy sự sáng rõ, dịu dàng và thanh thản (Arnold viết về Joubert)",
+      "title_zh": "Essays in Criticism (1875) · Joubert",
+      "primary_source_url": "https://archive.org/details/criticis00arnoessaysinrich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "full of clearness, mildness, serenity,",
+      "summary_vi": "Đối trọng đẹp đẽ với 靜然可以補病 (Ngoại Vật #151): Arnold ngợi ca nét viết của Joseph Joubert vì mang sự trong trẻo, êm dịu và bình an — chính là bầu không khí giúp người đọc thả lỏng đôi vai và sáng nhẹ ánh mắt.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu phê bình – nhân văn phạm vi công cộng (Matthew Arnold, Macmillan, Third Edition, 1875, Internet Archive). Chỉ dùng để đối chiếu quan sát trung thực, sự phóng khoáng của tâm trí, trí tuệ cởi mở linh hoạt, tinh thần trong trẻo dịu dàng và nếp sống giản dị — không thay thế chẩn đoán y khoa, không dùng để chấm điểm ngoại hình hay đoán vận mệnh. Lời lẽ sáng rõ và dịu dàng nuôi dưỡng thần thái bền hơn sự sắc sảo gắt gỏng.",
+      "author_context": {
+        "era_vi": "Ấn bản thứ ba mở rộng 1875 (lời tựa đầu 1865), Oxford / London: Macmillan and Co. (Internet Archive)",
+        "authors_vi": "Matthew Arnold (1875 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Nhìn sự vật đúng như chính nó; giữ tâm trí tự do vui khám phá; hướng tới tri thức sáng suốt nhất; cởi mở và linh hoạt trong suy nghĩ; nuôi sự trong trẻo, dịu dàng và thanh thản; sống giản dị không chạy theo phô trương.",
+        "polemical_target_vi": "Thói quen tư duy chật hẹp, định kiến cứng nhắc thiếu sự kiểm chứng thực tế và lối sống phức tạp hóa phô diễn."
+      }
+    },
+    {
+      "slug": "ma-06-nep-song-gian-di-khong-chay-theo-pho-truong",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Sống giản dị, tách khỏi thói quen phô trương xa xỉ (Arnold trích lại Marcus Aurelius)",
+      "title_zh": "Essays in Criticism (1875) · Marcus Aurelius",
+      "primary_source_url": "https://archive.org/details/criticis00arnoessaysinrich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "simplicity in my way of living, far removed from the habits of the rich",
+      "summary_vi": "Khép cặp #76 bằng chất liệu giản dị xuyên suốt Đông–Tây (Arnold trích dẫn Marcus Aurelius): bớt gồng gánh chạy theo hình ảnh xa hoa giúp ta thở sâu hơn, ngủ yên hơn và giữ ánh nhìn chân thành — chẳng cần nhãn dán hào nhoáng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu phê bình – nhân văn phạm vi công cộng (Matthew Arnold, Macmillan, Third Edition, 1875, Internet Archive). Chỉ dùng để đối chiếu quan sát trung thực, sự phóng khoáng của tâm trí, trí tuệ cởi mở linh hoạt, tinh thần trong trẻo dịu dàng và nếp sống giản dị — không thay thế chẩn đoán y khoa, không dùng để chấm điểm ngoại hình hay đoán vận mệnh. Tư liệu phê bình – nhân văn để tự phản tư; không thay thế y khoa hay đoán mệnh.",
+      "author_context": {
+        "era_vi": "Ấn bản thứ ba mở rộng 1875 (lời tựa đầu 1865), Oxford / London: Macmillan and Co. (Internet Archive)",
+        "authors_vi": "Matthew Arnold (1875 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Nhìn sự vật đúng như chính nó; giữ tâm trí tự do vui khám phá; hướng tới tri thức sáng suốt nhất; cởi mở và linh hoạt trong suy nghĩ; nuôi sự trong trẻo, dịu dàng và thanh thản; sống giản dị không chạy theo phô trương.",
+        "polemical_target_vi": "Thói quen tư duy chật hẹp, định kiến cứng nhắc thiếu sự kiểm chứng thực tế và lối sống phức tạp hóa phô diễn."
+      }
+    }
+  ]
+}
