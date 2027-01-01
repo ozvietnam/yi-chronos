@@ -1,4 +1,4 @@
-"""Kiểm thử Định Lý Gốc Trung Đạo (50 quy luật: 24 Tử Vi + 26 liên môn) theo Khuôn 5 Tầng + promotion trung thực `chua_ro` trong `goc_khi.json`."""
+"""Kiểm thử Định Lý Gốc Trung Đạo (63 quy luật: 24 Tử Vi + 39 liên môn) theo Khuôn 5 Tầng + promotion trung thực `chua_ro` trong `goc_khi.json`."""
 from __future__ import annotations
 
 import re
@@ -12,7 +12,7 @@ _CAM_PHAN_DOAN = re.compile(r"(?<!\w)(?:sẽ|chắc chắn|nhất định|chết
 
 def test_lo_6_dinh_ly_goc_du_khuon_5_tang_va_sach_giong() -> None:
     ds = doc_dinh_ly_goc()
-    assert len(ds) == 50
+    assert len(ds) == 63
     ids = {d["id"] for d in ds}
     assert {
         "khoi_viet_ky",
@@ -65,6 +65,19 @@ def test_lo_6_dinh_ly_goc_du_khuon_5_tang_va_sach_giong() -> None:
         "ha_lac_so_bien_gioi_han",
         "than_so_chu_ky_chin_nam",
         "lien_mon_doi_chieu_thuc_te",
+        "bat_tu_thap_than_can_bang",
+        "chu_dich_khai_ket_co_han",
+        "mai_hoa_ngoai_ung_quan_sat",
+        "luc_hao_khong_vong_doi_ky",
+        "dong_y_tinh_chi_khien_khi",
+        "phong_thuy_anh_sang_thong_khi",
+        "nhan_tuong_anh_mat_tap_trung",
+        "hoang_cuc_binh_do_chuyen_pha",
+        "thiet_ban_doi_chieu_goc_nien",
+        "ky_mon_chuan_bi_hau_can",
+        "ha_lac_vi_tri_dong_vai",
+        "than_so_can_bang_ba_truc",
+        "lien_mon_khong_gian_phuc_hoi",
     } == ids
     for d in ds:
         assert d["ten"] and len(d["tom_tat_doi_thuong"]) >= 25
@@ -83,7 +96,8 @@ def test_lo_6_dinh_ly_goc_du_khuon_5_tang_va_sach_giong() -> None:
     import collections
 
     cnt = collections.Counter(d.get("mon") or "Tử Vi" for d in ds)
-    assert len(cnt) == 14 and min(cnt.values()) >= 2, cnt
+    assert len(cnt) == 14 and min(cnt.values()) >= 3, cnt
+    assert cnt["Tử Vi"] == 24
     assert lay_theo_id("tu_hoa_tong_khong") is not None
     assert lay_theo_id("khong_ton_tai") is None
 
@@ -126,6 +140,6 @@ def test_dinh_ly_goc_uu_tien_embedded_data_va_chong_mutate_cache(tmp_path, monke
     monkeypatch.setattr(dp, "PROJECT_ROOT", tmp_path)
 
     ds = dlg.doc_dinh_ly_goc()
-    assert len(ds) == 50
+    assert len(ds) == 63
     ds[0]["ten"] = "BI_SUA"
     assert dlg.doc_dinh_ly_goc()[0]["ten"] != "BI_SUA"
