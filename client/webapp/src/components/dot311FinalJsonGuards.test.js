@@ -47,12 +47,16 @@ describe("Đợt 311 — Chốt 5 tệp .json() cuối cùng ở CapTruc, DaiVan
     try {
       persons.value = [{ id: "dv-j", name: "A", gender: "nam", birth_datetime_local: "1990-05-15T08:30", timezone: "Asia/Ho_Chi_Minh" }];
       activePersonId.value = "dv-j";
-      vi.stubGlobal("fetch", vi.fn(async () => new Response("<html>SPA</html>", { status: 200 })));
-      host = document.createElement("div");
-      app = createApp({ render: () => h(DaiVanPanel) });
-      app.mount(host);
-      await flush();
-      expect(host.textContent).toContain("Dữ liệu Đại Vận không hợp lệ.");
+      for (const payload of ["<html>SPA</html>", "[]"]) {
+        vi.stubGlobal("fetch", vi.fn(async () => new Response(payload, { status: 200 })));
+        host = document.createElement("div");
+        app = createApp({ render: () => h(DaiVanPanel) });
+        app.mount(host);
+        await flush();
+        expect(host.textContent).toContain("Dữ liệu Đại Vận không hợp lệ.");
+        app.unmount();
+        app = null;
+      }
     } finally {
       persons.value = prevPersons;
       activePersonId.value = prevActive;
@@ -86,7 +90,7 @@ describe("Đợt 311 — Chốt 5 tệp .json() cuối cùng ở CapTruc, DaiVan
     app.mount(host);
     host.querySelector("button")?.click();
     await flush();
-    expect(host.textContent).toMatch(/Dữ liệu (đường vận|vận hạn) không hợp lệ\./);
+    expect(host.textContent).toContain("Dữ liệu vận hạn không hợp lệ.");
   });
 
   it("fetchAvailablePersons không ném lỗi khi /api/auth/persons trả HTTP 200 HTML hoặc persons sai kiểu", async () => {
