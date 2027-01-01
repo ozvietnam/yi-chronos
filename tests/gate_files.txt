@@ -318,8 +318,17 @@ tests/test_w15_pd_phongthuy_luchao.py
 tests/test_w16_pd_linhkhu_tiemhu.py
 tests/test_w17_pd_thuonghan_hoainam.py
 tests/test_w18_pd_hongpham_ngochap.py
+tests/test_w190_pd_rumenshiqin_lanshimicang.py
+tests/test_w195_pd_nghile_quangvan.py
+tests/test_w196_pd_congduong_cocluong.py
+tests/test_w197_pd_maoshi_tatruyen.py
+tests/test_w198_pd_tuichi_mactu.py
 tests/test_w199_pd_hanphi_onbenh.py
 tests/test_w19_pd_quycoc_nguhanh.py
+tests/test_w200_pd_leky_quantu.py
+tests/test_w201_pd_lathi_luanhanh.py
+tests/test_w202_pd_luanngu_manhtu.py
+tests/test_w203_pd_hieukinh_tuantu.py
 tests/test_w21_pd_yinfu_westcott.py
 tests/test_w27_pd_meihua3_cuiguanpian.py
 tests/test_w3b_pd_masterworks_6books.py

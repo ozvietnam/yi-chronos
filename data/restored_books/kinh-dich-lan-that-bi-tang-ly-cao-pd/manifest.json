@@ -1,0 +1,25 @@
+{
+  "book_id": "kinh-dich-lan-that-bi-tang-ly-cao-pd",
+  "title_vi": "Lan Thất Bí Tàng (Khâm Định Tứ Khố · Lý Cảo · Thăng Dương Bổ Tỳ Vị & 21 Môn Y Phương)",
+  "title_orig": "Lan That Bi Tang (Kham Dinh Tu Kho · Ly Cao · Thang Duong Bo Ty Vi & 21 Mon Y Phuong)",
+  "author": "Lý Cảo",
+  "author_vi": "Lý Cảo (Lý Đông Viên · Kim Nguyên) biên soạn · La Thiên Ích truyền thừa · Khâm Định Tứ Khố Toàn Thư",
+  "era_vi": "Kim – Nguyên (Bổ Thổ Học Phái · Kim Nguyên Tứ Đại Gia) · Bản Khâm Định Tứ Khố Toàn Thư",
+  "school": "dong_y_van_khi",
+  "subject_id": "kinh_dich",
+  "source_edition": "Lan Thất Bí Tàng (Khâm Định Tứ Khố Toàn Thư · Tử Bộ Y Gia Loại · Đề Yếu Càn Long 44 + 3 Quyển Thượng Trung Hạ · 21 Môn)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Lan Thất Bí Tàng của Lý Cảo (Đông Viên Lão Nhân) trên bản Khâm Định Tứ Khố Toàn Thư (Đề Yếu tháng 5 năm Càn Long 44 / 1779 nhắc bản gốc 6 quyển do La Thiên Ích nhận lúc Đông Viên lâm chung và đề tựa năm Chí Nguyên Bính Tý): bóc sạch viền điều hướng từ 4.251 dòng tệp nguồn (65.608 ký tự) còn 4.230 dòng nội dung chính đạt 47.419 ký tự văn bản (bỏ thẻ & nhãn chú, gồm nội dung 1.865 chú nhỏ) với 47.418 chữ Hán sạch (47.115 thông dụng, 177 A, 126 B), 43 lượt gọi 10 mã bản khắc Tứ Khố (2959 Huyền x21, 3392 Huyễn x6, 3371 Lịch x5, 3948 Dương x3, 3597 Lịch x3, 2825 Quyển x1, 2733 Cốc x1, 3034 Trảo x1, 3099 Du x1, 3254 Lịch x1), 1 ô vuông khuyết chữ duy nhất tại Quyển Thượng dòng 769 (Tiêu Khát Môn: tất phát [khuyết] thư bối sang) và 0 ký tự vùng riêng. Hệ thống hóa trọn vẹn 21 Môn (Thượng 6 · Trung 6 · Hạ 9), Tỳ Vị Hư Tổn Luận (bài Chỉ Truật Hoàn bọc lá sen tượng quẻ Chấn của Trương Nguyên Tố & 5 đại tội của Khiên Ngưu), Dẫn Kinh Đau Đầu 6 Kinh, Phụ Nhân Ba Luận Kinh Bế – Băng Lậu cùng án Đinh Mùi 1247, Thông U Thang, cặp Thông Quan Hoàn – Thanh Phế Ẩm Tử và Trị Kinh Luận phê Diêm Hiếu Trung. Tủ sách Kinh Dịch & Đông Y Ngũ Vận Lục Khí.",
+  "bytes_utf8": 35838
+}

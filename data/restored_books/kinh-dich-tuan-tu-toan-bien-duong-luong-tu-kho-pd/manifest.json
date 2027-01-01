@@ -1,0 +1,25 @@
+{
+  "book_id": "kinh-dich-tuan-tu-toan-bien-duong-luong-tu-kho-pd",
+  "title_vi": "Tuân Tử Toàn Biên (Khâm Định Tứ Khố · Đường Dương Lượng Chú · 20 Quyển 32 Thiên)",
+  "title_orig": "Tuan Tu Toan Bien (Kham Dinh Tu Kho · Duong Duong Luong Chu · 20 Quyen 32 Thien)",
+  "author": "Tuân Huống; Dương Lượng chú",
+  "author_vi": "Tuân Huống (Tôn Khanh · Chiến Quốc) · Lưu Hướng (Tây Hán hiệu định) · Dương Lượng (Đường · 818) chú",
+  "era_vi": "Chiến Quốc – Tây Hán (Lưu Hướng) – Đường (Nguyên Hòa 13 · 818) – Thanh (Càn Long 41 · 1776 · Khâm Định Tứ Khố Toàn Thư)",
+  "school": "chu_dich",
+  "subject_id": "kinh_dich",
+  "source_edition": "Tuân Tử 20 Quyển 32 Thiên (Khâm Định Tứ Khố Toàn Thư · Tử Bộ Nho Gia Loại · 23 Tệp Gồm Đề Yếu & Tự Dương Lượng)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Tuân Tử trên Khâm Định Tứ Khố Toàn Thư (23 tệp gồm Đề Yếu, Mục Lục, Tự Dương Lượng năm Mậu Tuất 818 và trọn 20 quyển 32 thiên): đạt 5.806 dòng sạch, 176.248 ký tự thô / 175.194 bỏ thẻ / 169.144 không khoảng trắng, 158.717 chữ Hán (158.209 thông dụng, 350 A, 134 B, 5 C, 1 D, 10 F, 8 G), 69 lượt 21 ký hiệu bản khắc, 17 ô vuông và 0 ký tự vùng riêng. Bao quát Khuyến Học, Phi Tướng, Vương Chế, Phú Quốc, Nghị Binh, Thiên Luận Chế Thiên Mệnh, Lễ Luận Tam Bản, Giải Tế Hư Nhất Nhi Tĩnh, Chính Danh, Tính Ác Hóa Tính Khởi Ngụy và Nghiêu Vấn. Tủ sách Kinh Dịch & Chư Tử Bách Gia.",
+  "bytes_utf8": 20553
+}
