@@ -59,29 +59,29 @@ NGU_HANH_PARADIGM_RICH = {
     ("Kim","Kim"): "⚔ 2 hành Kim cùng nhau — đều CƯƠNG TRỰC, cắt gọt. Cẩn thận cứng quá.",
     ("Thủy","Thủy"): "💧 2 hành Thủy cùng nhau — đều CHẢY XUỐNG, thông suốt. Mềm mà vào sâu.",
     # Sinh — A nuôi B (đạo của)
-    ("Mộc","Hỏa"): "🌿→🔥 Mộc nuôi Hỏa — sự phát triển dẫn đến bùng sáng. Anh tạo điều kiện cho cái sáng.",
-    ("Hỏa","Thổ"): "🔥→⛰ Hỏa nuôi Thổ — sự sáng cháy tạo ra đất (tro). Anh đem nhiệt huyết đắp gốc.",
-    ("Thổ","Kim"): "⛰→⚔ Thổ nuôi Kim — đất sinh kim loại. Anh tích đức để nuôi cương trực.",
-    ("Kim","Thủy"): "⚔→💧 Kim nuôi Thủy — kim loại sinh nước (luyện). Anh dùng kỷ luật để mở dòng chảy.",
-    ("Thủy","Mộc"): "💧→🌿 Thủy nuôi Mộc — nước tưới cây. Anh đem mềm để nuôi sự lớn lên.",
+    ("Mộc","Hỏa"): "🌿→🔥 Mộc nuôi Hỏa — sự phát triển dẫn đến bùng sáng. Bạn tạo điều kiện cho cái sáng.",
+    ("Hỏa","Thổ"): "🔥→⛰ Hỏa nuôi Thổ — sự sáng cháy tạo ra đất (tro). Bạn đem nhiệt huyết đắp gốc.",
+    ("Thổ","Kim"): "⛰→⚔ Thổ nuôi Kim — đất sinh kim loại. Bạn vun nền ổn định để nuôi sự dứt khoát.",
+    ("Kim","Thủy"): "⚔→💧 Kim nuôi Thủy — kim loại sinh nước (luyện). Bạn dùng kỷ luật để mở dòng chảy.",
+    ("Thủy","Mộc"): "💧→🌿 Thủy nuôi Mộc — nước tưới cây. Bạn đem sự mềm dẻo để nuôi đà lớn lên.",
     # Bị sinh — A được B nuôi
-    ("Hỏa","Mộc"): "🌿→🔥 Mộc nuôi Hỏa — Anh được nuôi bằng sự phát triển. Có người/việc tạo điều kiện cho Anh bùng lên.",
-    ("Thổ","Hỏa"): "🔥→⛰ Hỏa nuôi Thổ — Anh được sự sáng cháy đắp gốc. Nhận năng lượng từ ngoài.",
-    ("Kim","Thổ"): "⛰→⚔ Thổ nuôi Kim — Anh được đất nuôi cương trực. Có nền tảng tích lũy.",
-    ("Thủy","Kim"): "⚔→💧 Kim nuôi Thủy — Anh được kỷ luật mở dòng. Có khung để chảy.",
-    ("Mộc","Thủy"): "💧→🌿 Thủy nuôi Mộc — Anh được mềm tưới. Có nguồn để lớn lên.",
+    ("Hỏa","Mộc"): "🌿→🔥 Mộc nuôi Hỏa — bạn được nuôi bằng đà phát triển. Có người hoặc việc mở đường cho bạn tỏa sáng.",
+    ("Thổ","Hỏa"): "🔥→⛰ Hỏa nuôi Thổ — bạn được nhiệt huyết đắp gốc, nhận thêm năng lượng từ bên ngoài.",
+    ("Kim","Thổ"): "⛰→⚔ Thổ nuôi Kim — bạn được nền đất vững nuôi sự dứt khoát, có gốc tích lũy.",
+    ("Thủy","Kim"): "⚔→💧 Kim nuôi Thủy — bạn được kỷ luật mở dòng, có khung rõ để chảy.",
+    ("Mộc","Thủy"): "💧→🌿 Thủy nuôi Mộc — bạn được sự mềm dẻo tưới mát, có nguồn để lớn lên.",
     # Khắc — A áp B
-    ("Mộc","Thổ"): "🌿⚡⛰ Mộc khắc Thổ — cây rút chất đất. Anh khai thác/làm hao gốc.",
-    ("Thổ","Thủy"): "⛰⚡💧 Thổ khắc Thủy — đất ngăn nước. Anh chặn dòng chảy / kiềm dòng.",
-    ("Thủy","Hỏa"): "💧⚡🔥 Thủy khắc Hỏa — nước dập lửa. Anh dập nhiệt / hạ năng lượng.",
-    ("Hỏa","Kim"): "🔥⚡⚔ Hỏa khắc Kim — lửa nung chảy kim. Anh dùng nhiệt phá cương.",
-    ("Kim","Mộc"): "⚔⚡🌿 Kim khắc Mộc — sắt chặt cây. Anh dùng cương cắt sinh trưởng.",
+    ("Mộc","Thổ"): "🌿⚡⛰ Mộc khắc Thổ — cây rút chất đất. Bạn đang khai thác hoặc làm hao phần nền.",
+    ("Thổ","Thủy"): "⛰⚡💧 Thổ khắc Thủy — đất ngăn nước. Bạn đang chặn hoặc kiềm bớt dòng chảy.",
+    ("Thủy","Hỏa"): "💧⚡🔥 Thủy khắc Hỏa — nước dập lửa. Bạn đang hạ nhiệt hoặc ghìm năng lượng.",
+    ("Hỏa","Kim"): "🔥⚡⚔ Hỏa khắc Kim — lửa nung chảy kim. Bạn dùng nhiệt để phá khung cứng.",
+    ("Kim","Mộc"): "⚔⚡🌿 Kim khắc Mộc — sắt tỉa cây. Bạn dùng kỷ luật để cắt gọn nhánh thừa.",
     # Bị khắc — A bị B áp
-    ("Thổ","Mộc"): "🌿⚡⛰ Mộc khắc Thổ — Anh bị rút chất / bị hao. Có người/việc khai thác Anh.",
-    ("Thủy","Thổ"): "⛰⚡💧 Thổ khắc Thủy — Anh bị ngăn dòng. Có chỗ chặn không cho chảy.",
-    ("Hỏa","Thủy"): "💧⚡🔥 Thủy khắc Hỏa — Anh bị dập nhiệt. Có nước hạ năng lượng Anh.",
-    ("Kim","Hỏa"): "🔥⚡⚔ Hỏa khắc Kim — Anh bị nung chảy. Có nhiệt phá cương của Anh.",
-    ("Mộc","Kim"): "⚔⚡🌿 Kim khắc Mộc — Anh bị chặt. Có cương cắt sinh trưởng Anh.",
+    ("Thổ","Mộc"): "🌿⚡⛰ Mộc khắc Thổ — phần nền của bạn bị rút bớt sức. Có người hoặc việc đang tiêu hao nguồn lực của bạn.",
+    ("Thủy","Thổ"): "⛰⚡💧 Thổ khắc Thủy — dòng chảy của bạn bị ngăn lại. Có nút chặn khiến việc chưa trôi.",
+    ("Hỏa","Thủy"): "💧⚡🔥 Thủy khắc Hỏa — nhiệt lượng của bạn bị hạ xuống. Có yếu tố bên ngoài làm dịu nhịp.",
+    ("Kim","Hỏa"): "🔥⚡⚔ Hỏa khắc Kim — khung cứng của bạn bị nung mềm. Có sức nóng buộc phải điều chỉnh nguyên tắc.",
+    ("Mộc","Kim"): "⚔⚡🌿 Kim khắc Mộc — đà lớn lên của bạn bị tỉa gọn. Có kỷ luật đặt ranh giới cho bạn.",
 }
 
 
@@ -155,7 +155,7 @@ def giao_thoa_2_quẻ(quẻ_A: Hexagram, quẻ_B: Hexagram) -> dict:
     3. Toàn bộ: kết hợp 4 chiều
 
     Args:
-        quẻ_A: thường là quẻ Khởi Sinh / Lưu Niên (cấu trúc gốc Anh)
+        quẻ_A: thường là quẻ Khởi Sinh / Lưu Niên (cấu trúc gốc của bạn)
         quẻ_B: thường là quẻ thời điểm (Lưu Nguyệt / Nhật / Vũ trụ)
 
     Returns:
@@ -191,7 +191,7 @@ def giao_thoa_2_quẻ(quẻ_A: Hexagram, quẻ_B: Hexagram) -> dict:
             **ngu_hanh_relation(A_lower, B_upper),
         },
         "paradigm_note": (
-            "⚠️ Đây là CẤU TRÚC Ngũ hành — KHÔNG phải verdict cát/hung. "
-            "Anh đọc paradigm, không phải nhận lệnh."
+            "⚠️ Đây là CẤU TRÚC Ngũ hành — KHÔNG phải phán đoán cát/hung. "
+            "Bạn đọc để tham khảo, không phải nhận lệnh."
         ),
     }

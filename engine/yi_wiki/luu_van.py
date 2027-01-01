@@ -85,19 +85,19 @@ VONG_PARADIGM = {
     "luu_thoi": {
         "ten": "Lưu Thời",
         "doi_moi_khi": "Mỗi 2 tiếng (12 chi giờ)",
-        "phan_anh": "Tượng thời điểm vũ trụ chiếu vào Anh",
-        "paradigm": "Khoảnh khắc này Anh phản chiếu cái gì.",
+        "phan_anh": "Tượng thời điểm vũ trụ chiếu vào bạn",
+        "paradigm": "Khoảnh khắc này bạn phản chiếu điều gì.",
     },
     "vu_tru": {
         "ten": "Quẻ Vũ trụ",
         "doi_moi_khi": "Mỗi 2 tiếng",
         "phan_anh": "Tượng vũ trụ thuần — không cá nhân hóa",
-        "paradigm": "Chung cho mọi người gieo cùng giờ. KHÔNG dành riêng Anh.",
+        "paradigm": "Chung cho mọi người gieo cùng giờ. KHÔNG dành riêng bạn.",
     },
     "cong_huong": {
         "ten": "Quẻ Cộng hưởng Tam Tài",
         "doi_moi_khi": "Mỗi 2 tiếng",
-        "phan_anh": "Giao thoa Anh × Vũ trụ",
+        "phan_anh": "Giao thoa Bạn × Vũ trụ",
         "paradigm": "Tổng số khởi sinh + số hiện tại → quẻ thứ 3.",
     },
 }
@@ -208,7 +208,7 @@ def cast_que_cong_huong(birth: BirthInfo, now: NowInfo) -> CastResult:
     ho, _ = ho_quai_cua(chinh, bien)
 
     trace = [
-        "Cộng hưởng paradigm Tam Tài (Anh × Vũ trụ)",
+        "Cộng hưởng Tam Tài (Bạn × Vũ trụ)",
         f"Sinh: {by}({b_y}) + {birth.lunar_month}T + {birth.lunar_day}D + {bh}({b_h}) = {sum_birth + b_h}",
         f"Hiện tại: {ny}({n_y}) + {now.lunar_month}T + {now.lunar_day}D + {nh}({n_h}) = {sum_now + n_h}",
         f"Upper = ({sum_birth} + {sum_now}) mod 8 = {upper_total} mod 8 = {upper_num} → {upper_que}",
@@ -407,7 +407,7 @@ def detect_patterns(vongs: dict) -> list[dict]:
                     "label": f"☯ Khởi Sinh ↔ Vũ trụ hiện tại: TỈ HOÀ ({hanh_birth})",
                     "detail": (
                         f"Vũ trụ giờ này cùng hành {hanh_birth} với Khởi Sinh — "
-                        f"không xung không sinh. Khoảnh khắc bình thuận với Anh."
+                        f"không xung không sinh. Khoảnh khắc bình thuận với bạn."
                     ),
                     "vong_keys": ["vong_1_khoi_sinh", "vong_6_vu_tru"],
                 })
@@ -417,7 +417,7 @@ def detect_patterns(vongs: dict) -> list[dict]:
                     "severity": "medium",
                     "label": f"⚡ Vũ trụ {hanh_vu_tru} khắc Khởi Sinh {hanh_birth}",
                     "detail": (
-                        f"Vũ trụ giờ này áp Anh. {rel.get('paradigm_rich', '')} "
+                        f"Vũ trụ giờ này áp bạn. {rel.get('paradigm_rich', '')} "
                         f"→ Khoảnh khắc cần thận trọng, giữ chính bền."
                     ),
                     "vong_keys": ["vong_1_khoi_sinh", "vong_6_vu_tru"],
@@ -658,7 +658,7 @@ def quan_sat_luu_van(birth: BirthInfo, now: NowInfo) -> dict:
         },
         "_paradigm_note": (
             "Nguyên tắc đọc đồng dạng: Mai Hoa đọc cấu trúc tại thời điểm, không phán đoán cát/hung tĩnh. "
-            "7 vòng quẻ là TƯỢNG CẤU TRÚC tại thời điểm — Anh là người đọc + quyết định, "
+            "7 vòng quẻ là TƯỢNG CẤU TRÚC tại thời điểm — bạn là người đọc và quyết định, "
             "không phải vũ trụ ra lệnh."
         ),
     }

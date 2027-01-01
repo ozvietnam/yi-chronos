@@ -160,6 +160,20 @@ const BIRTH_SOURCE_LABEL = {
   lunar_input: "Ngày giờ âm lịch bạn nhập",
   unknown: "Chưa xác định",
 };
+const GIAO_THOA_LABEL = Object.freeze({
+  khoi_sinh_vs_luu_nien: "Khởi sinh ↔ Lưu niên",
+  khoi_sinh_vs_luu_nguyet: "Khởi sinh ↔ Lưu nguyệt",
+  khoi_sinh_vs_luu_nhat: "Khởi sinh ↔ Lưu nhật",
+  khoi_sinh_vs_vu_tru: "Khởi sinh ↔ Vũ trụ",
+  luu_nien_vs_luu_nguyet: "Lưu niên ↔ Lưu nguyệt",
+  luu_nhat_vs_vu_tru: "Lưu nhật ↔ Vũ trụ",
+});
+
+function formatGiaoThoaKey(k) {
+  if (typeof k === "string" && Object.hasOwn(GIAO_THOA_LABEL, k)) return GIAO_THOA_LABEL[k];
+  return String(k || "").replace(/_/g, " ");
+}
+
 function formatBirthSource(raw) {
   const s = String(raw || "").trim();
   if (!s) return "";
@@ -318,13 +332,13 @@ useActivePersonBirth(birthSolar, { onReady: loadSnapshot });
         <thead>
           <tr>
             <th>Cặp quẻ</th>
-            <th>Thể vs Thể</th>
-            <th>Dụng vs Dụng</th>
+            <th>Thể ↔ Thể</th>
+            <th>Dụng ↔ Dụng</th>
           </tr>
         </thead>
         <tbody>
           <tr v-for="(gt, k) in snapshot.giao_thoa" :key="k">
-            <td><b>{{ k.replace(/_/g, ' ') }}</b><br><small>{{ gt.que_A }} ↔ {{ gt.que_B }}</small></td>
+            <td><b>{{ formatGiaoThoaKey(k) }}</b><br><small>{{ gt.que_A }} ↔ {{ gt.que_B }}</small></td>
             <td>
               <div>
                 <span :style="{color: RELATION_COLOR[gt.the_vs_the.relation]}">●</span>
