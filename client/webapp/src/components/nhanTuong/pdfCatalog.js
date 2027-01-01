@@ -1,4 +1,4 @@
-// Danh mục tường minh 202 ấn phẩm PDF cổ điển công cộng (101 Á Đông · 101 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
+// Danh mục tường minh 204 ấn phẩm PDF cổ điển công cộng (102 Á Đông · 102 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
 export const PDF_CATALOG = [
   {
     "id": "nhan-tuong-linh-khu-ngu-sac-pd",
@@ -1211,5 +1211,17 @@ export const PDF_CATALOG = [
     "tradition": "tay",
     "title": "Cooley · Gương Xã Hội (1902)",
     "sub": "8 tr A5 · Chiếc gương xã hội, nụ cười & thấu cảm tự chủ"
+  },
+  {
+    "id": "nhan-tuong-tuan-tu-le-luan-pd",
+    "tradition": "dong",
+    "title": "Tuân Tử · Lễ Luận Thiên",
+    "sub": "8 tr A5 · Chừng mực, dưỡng giác quan & nhất quán trước sau"
+  },
+  {
+    "id": "nhan-tuong-tarde-1903-pd",
+    "tradition": "tay",
+    "title": "Tarde · Bắt Chước (1903)",
+    "sub": "8 tr A5 · Từ trong ra ngoài, trí nhớ cơ bắp & nề nếp bền"
   }
 ];

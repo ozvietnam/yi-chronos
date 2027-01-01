@@ -1,0 +1,21 @@
+{
+  "book_id": "nhan-tuong-tuan-tu-le-luan-pd",
+  "title_vi": "Tuân Tử · Lễ Luận Thiên",
+  "title_orig": "荀子 · 禮論篇",
+  "author": "Tuân Tử · Lễ Luận Thiên (Song ngữ Hán–Việt)",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "zh",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-tuan-tu-le-luan-v1.0.pdf",
+  "sources_http_200": [
+    "https://zh.wikisource.org/w/index.php?title=荀子/禮論篇&oldid=1392640"
+  ],
+  "monograph_count": 6,
+  "total_pages": 8,
+  "pdf_pages": 8,
+  "pdf_bytes": 372426,
+  "chars": 5063
+}

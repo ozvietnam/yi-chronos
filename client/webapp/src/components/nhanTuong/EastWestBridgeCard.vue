@@ -1118,6 +1118,17 @@ const BRIDGES = [
     westView: "Lòng thấu cảm chỉ bền vững khi đi kèm sự kiên định và tự chủ; một nét nhíu mày chỉ là chuyển động thoáng qua.",
     action: "Hôm nay góp ý một việc khó bằng giọng ấm áp và bớt tự đoán người khác đang phán xét ngoại hình mình.",
   },
+  {
+    id: "le-luan-tarde",
+    short: "Chừng mực & Từ trong ra ngoài",
+    eastSource: "Tuân Tử · Lễ Luận Thiên",
+    eastQuote: "“Dựa trên tình cảm thật mà lập phép lịch sự; kính trọng từ đầu, giữ trọn đến cuối mới là sự nhất quán.”",
+    eastView: "Ăn uống điều độ, ánh sáng dịu và âm thanh êm là cách nuôi dưỡng cả năm giác quan lẫn khí sắc từ gốc.",
+    westSource: "Gabriel Tarde (1903)",
+    westQuote: "“Trái với vẻ ngoài thoạt thấy, sự bắt chước luôn đi từ bên trong ra bên ngoài; thói quen là trí nhớ cơ bắp và thần kinh.”",
+    westView: "Một cử chỉ rất khẽ cũng lan tỏa tâm trạng quanh mình; nề nếp bền vững luôn đi xa hơn làn sóng mốt nhất thời.",
+    action: "Hôm nay giữ vai thả lỏng khi chào hỏi từ đầu đến cuối cuộc gặp và chăm sóc bữa ăn, ánh sáng phòng làm việc.",
+  },
 ];
 
 const selectedId = ref("fold");
