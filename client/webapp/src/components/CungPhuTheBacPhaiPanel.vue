@@ -2085,7 +2085,7 @@ td .muted {
 .xr-level.lvl-vượng { background: var(--read-note-bg); color: var(--read-jade-soft); }
 .xr-level.lvl-đắc   { background: var(--read-cite-bg); color: var(--read-han); }
 .xr-level.lvl-bình  { background: var(--read-overlay-subtle); color: var(--read-text-dim); }
-.xr-level.lvl-lạc   { background: var(--read-cite-bg); color: var(--hanh-hoa); }
+.xr-level.lvl-lạc   { background: var(--read-cite-bg); color: var(--read-vermilion-text); }
 .xr-level.lvl-hãm   { background: var(--read-vermilion-soft); color: var(--read-vermilion-text); }
 
 /* ─── Disclaimer card ─────────────────────────────────────── */

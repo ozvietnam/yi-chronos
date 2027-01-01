@@ -448,7 +448,7 @@ summary {
 .pred-list li {
   background: var(--read-overlay-subtle); padding: 6px 8px; border-radius: 4px;
 }
-.pred-list li.done { opacity: 0.6; }
+.pred-list li.done { background: var(--read-surface); border-left: 2px solid var(--read-border); }
 .p-head {
   display: flex; gap: 8px; align-items: baseline; font-size: 0.78rem;
 }
