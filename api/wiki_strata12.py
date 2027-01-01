@@ -166,6 +166,11 @@ _PUBLIC_INTERNAL_REPLACEMENTS: tuple[tuple[str, str], ...] = (
     ("MDE=", "mức hiệu ứng tối thiểu "),
     ("Z_12", "vòng 12 chi"),
     ("Z_5", "vòng ngũ hành"),
+    ("da_doi_chieu_3_ban=true", "đã đối chiếu đủ 3 bảng"),
+    ("da_doi_chieu_3_ban", "đối chiếu 3 bảng"),
+    ("(cach_cuc_count >= 1)", "(có ít nhất 1 cách cục hình thành)"),
+    ("cach_cuc_count >= 1", "có ít nhất 1 cách cục hình thành"),
+    ("cach_cuc_count", "số cách cục"),
     ("urn:yi:repo:", ""),
 )
 _EDITORIAL_PAREN_OPEN_RE = re.compile(
@@ -700,7 +705,11 @@ def clean_public_source_origin(origin: str) -> str:
 
 def _clean_public_lexicon_item(item: dict[str, Any]) -> dict[str, Any]:
     out = {k: v for k, v in item.items() if k != "waves"}
-    if isinstance(out.get("source_urn"), str) and out["source_urn"].startswith("urn:yi:doc_gg:"):
+    su = out.get("source_urn")
+    if isinstance(su, str) and (
+        su.startswith(("urn:yi:doc_gg:", "urn:yi:repo:"))
+        or re.search(r"\.(?:md|py|jsonl?)\b", su, re.I)
+    ):
         out.pop("source_urn", None)
     origin = out.get("source_origin")
     if isinstance(origin, str) and origin:

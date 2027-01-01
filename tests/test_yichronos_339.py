@@ -179,5 +179,44 @@ def test_restored_book_content_http_clean_and_engine_unchanged() -> None:
             assert not ({"sourceFile", "pinStatus", "w01SourceId"} & set(t.keys())), bid
             hc = t.get("hanCo") or {}
             assert "pinStatus" not in hc, bid
+            su = hc.get("sourceUrn") or ""
+            assert not su.startswith(("urn:yi:doc_gg:", "urn:yi:repo:")), f"{bid}: {su}"
+            assert not re.search(r"\.(?:md|py|jsonl?)\b", su, re.I), f"{bid}: {su}"
             pu = hc.get("primarySourceUrl") or ""
             assert not pu.lower().endswith(".md") and "github.com/ozvietnam/yi-chronos" not in pu.lower(), bid
+
+
+def test_yichronos_339_p2_leftovers_closed() -> None:
+    from api.main import _clean_public_restored_book_content
+
+    cleaned_book = _clean_public_restored_book_content({
+        "lexicon_4cot": [{
+            "hanCo": {"sourceUrn": "urn:yi:repo:engine/tu_vi/an_sao.py:L1-L40", "sourceOrigin": "ok"},
+        }],
+        "homonym_warnings": [{
+            "currentSchool": {"sourceUrn": "docs/AGENTS.md:L1-L5"},
+            "otherSchool": {"sourceUrn": "urn:yi:repo:phai-tu-vi-dang-son.md"},
+        }],
+    })
+    assert "sourceUrn" not in cleaned_book["lexicon_4cot"][0]["hanCo"]
+    assert "sourceUrn" not in cleaned_book["homonym_warnings"][0]["currentSchool"]
+    assert "sourceUrn" not in cleaned_book["homonym_warnings"][0]["otherSchool"]
+
+    def _check_vi_fields(obj: object, banned_tok: str) -> None:
+        if isinstance(obj, dict):
+            for k, v in obj.items():
+                if isinstance(v, str) and (k.endswith("_vi") or k == "label_vi"):
+                    assert banned_tok not in v, f"{k} still contains {banned_tok}: {v}"
+                else:
+                    _check_vi_fields(v, banned_tok)
+        elif isinstance(obj, list):
+            for item in obj:
+                _check_vi_fields(item, banned_tok)
+
+    for slug, banned in (
+        ("tu-vi-tet-ban-do-do-sang-ba-sach", "da_doi_chieu_3_ban"),
+        ("ky-mon-bat-mon-tam-cat-tu-kinh", "cach_cuc_count"),
+    ):
+        r = _CLIENT.get(f"/api/wiki-12-tang/monographs/{slug}")
+        assert r.status_code == 200, slug
+        _check_vi_fields(r.json(), banned)
