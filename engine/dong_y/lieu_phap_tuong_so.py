@@ -133,7 +133,7 @@ CONG_THUC_TUONG_SO: list[dict] = [
         "phan_tich": "6=Khảm/Thận, 4=Chấn/Can, 0=âm khí. Can-Thận đồng nguồn → tư âm dưỡng huyết Can.",
         "chi_dinh": [
             "Gân yếu, chuột rút",
-            "Đứt gân, đầu gối yếu",
+            "Mỏi gân cơ, khớp gối kém linh hoạt",
             "Móng giòn dễ gãy",
             "Chân tay run rẩy",
             "Đau lưng + gối yếu (kèm thận hư)",
@@ -151,7 +151,7 @@ CONG_THUC_TUONG_SO: list[dict] = [
             "Đau khớp gối mạn tính",
             "Đau khớp lan tỏa, hàn thấp",
             "Thoái hóa khớp tuổi trung niên",
-            "Đau khớp sau chấn thương (như đứt gân đã mổ)",
+            "Mỏi khớp sau chấn thương thể thao đang hồi phục",
         ],
         "trich_sach": (
             "Case 71 (dòng 6325): Bà Trương 53t đau 2 khớp gối từ 1992, đã chữa nhiều không khỏi. "
