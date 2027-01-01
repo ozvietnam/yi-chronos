@@ -62,5 +62,7 @@ describe("EverydayBridge15sCard", () => {
     }
     expect(src).toContain("#f27e68");
     expect(src).toContain("#bfa98b");
+    expect(src).not.toContain("--read-gold");
+    expect(src).toContain("var(--read-han, #e8be5a)");
   });
 });

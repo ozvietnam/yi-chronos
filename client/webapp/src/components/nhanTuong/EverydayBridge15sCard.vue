@@ -71,7 +71,7 @@ const signs = computed(() => {
   background: var(--read-bg-soft, #16110d);
   color: var(--read-text, #f0e6d5);
   border: 1px solid var(--read-border, rgba(232, 190, 90, 0.24));
-  border-left: 3px solid var(--read-gold, #c9a252);
+  border-left: 3px solid var(--read-han, #e8be5a);
   border-radius: 12px;
   padding: 14px 16px;
   display: grid;
@@ -87,7 +87,7 @@ const signs = computed(() => {
 }
 
 .eb15-card.is-light {
-  border-left-color: var(--read-gold, #c9a252);
+  border-left-color: var(--read-han, #e8be5a);
 }
 
 .eb15-head {
@@ -119,7 +119,7 @@ const signs = computed(() => {
   font-size: 0.76rem;
   font-weight: 600;
   border: 1px solid var(--read-border, rgba(232, 190, 90, 0.3));
-  color: var(--read-gold, #c9a252);
+  color: var(--read-han, #e8be5a);
   background: transparent;
 }
 
