@@ -11,7 +11,7 @@ import { kemMui, muiCua } from "../lib/dongHo.js";
 import LuatVan from "./LuatVan.vue"
 
 const viewMode = ref("year");      // 'year' | 'month'
-const startYear = Math.max(2026, new Date().getFullYear());
+const startYear = Math.max(2027, new Date().getFullYear());
 const activeYear = ref(startYear);
 const activeMonth = ref(1);
 const years = ref([]);             // luu_nien_overview
