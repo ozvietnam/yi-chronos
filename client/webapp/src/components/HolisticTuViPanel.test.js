@@ -224,4 +224,29 @@ describe('HolisticTuViPanel (Đợt 343)', () => {
     expect(badges).toContain('Mệnh Vô Chính Diệu (ô Bản mệnh không có sao chính · đọc kèm ô đối diện)')
     expect(badges).toContain('Có Tuần/Triệt tại Mệnh (nhịp chững & lọc lại)')
   })
+
+  it('ưu tiên hiển thị tier1_plain_vi.lines chống Barnum, bỏ trùng headline/solar và vẫn fallback về signals_vi khi thiếu', async () => {
+    const withLines = {
+      ...MAU,
+      tier1_plain_vi: {
+        ...MAU.tier1_plain_vi,
+        lines: [
+          MAU.tier1_plain_vi.headline,
+          'Nền hành xử lõi: vững vàng, ưu tiên tích lũy nguồn lực bền.',
+          'Trong công việc, nét dễ thấy: dứt khoát khi chốt việc.',
+          MAU.gio_mat_troi_that.summary_vi,
+        ],
+      },
+    }
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify(withLines), { status: 200 })))
+    const { el } = dung({ birthDatetimeLocal: '1990-08-14T10:50', gender: 'nam' })
+    el.querySelector('.htv-drawer').open = true
+    await vi.waitFor(() => expect(el.querySelector('.htv-signals')).not.toBeNull())
+    const items = [...el.querySelectorAll('.htv-signals li')].map((li) => li.textContent.trim())
+    expect(items).toEqual([
+      'Nền hành xử lõi: vững vàng, ưu tiên tích lũy nguồn lực bền.',
+      'Trong công việc, nét dễ thấy: dứt khoát khi chốt việc.',
+    ])
+    expect(items.join(' ')).not.toContain('Tam phương Tứ chính')
+  })
 })

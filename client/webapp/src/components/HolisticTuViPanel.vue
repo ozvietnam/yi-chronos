@@ -121,6 +121,16 @@ const hinhTuongChinh = computed(() => {
 })
 
 const signals = computed(() => {
+  const headline = String(ketQua.value?.tier1_plain_vi?.headline || '').trim()
+  const solarSum = String(solar.value?.summary_vi || '').trim()
+  const t1Lines = ketQua.value?.tier1_plain_vi?.lines
+  if (Array.isArray(t1Lines)) {
+    const clean = t1Lines
+      .filter((s) => typeof s === 'string' && s.trim())
+      .map((s) => s.trim())
+      .filter((s) => s !== headline && s !== solarSum)
+    if (clean.length) return clean
+  }
   const raw = thanhTroc.value?.signals_vi
   return Array.isArray(raw) ? raw.filter((s) => typeof s === 'string' && s.trim()) : []
 })
