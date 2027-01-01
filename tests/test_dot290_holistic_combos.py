@@ -18,7 +18,9 @@ def test_tam_hop_and_pure_yang_and_zero_feudal_metaphors() -> None:
     assert combos["tam_hop"][0]["element"] == "thủy"
     assert combos["ban_tam_hop"] == []
     assert combos["polarity_balance"]["pure_polarity"] == "thuần_dương"
-    assert combos["non_adjacent_clashes"] == ["ngày–giờ (Thìn–Tuất)"] or len(combos["adjacent_clashes"]) == 1
+    assert "6,25%" in combos["polarity_balance"]["label_vi"]
+    assert combos["adjacent_clashes"] == ["ngày–giờ (Thìn–Tuất)"]
+    assert combos["non_adjacent_clashes"] == []
 
     feudal = re.compile(r"vua|chúa|quan lại|triều đình|thê thiếp|cung tần|trạng nguyên|gia nô|đế vương", re.IGNORECASE)
     snake = re.compile(r"\b[a-z0-9]+_[a-z0-9]+\b")

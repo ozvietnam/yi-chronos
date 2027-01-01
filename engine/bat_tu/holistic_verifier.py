@@ -472,10 +472,10 @@ def evaluate_global_combos(pillars: dict[str, Any]) -> dict[str, Any]:
     am_count = len(stems) - duong_count
     if duong_count == 4:
         pure_polarity = "thuần_dương"
-        pol_label = "Nghiêng hẳn nhịp chủ động – hướng ngoại (4/4 thiên can dương; chiếm 12,5% lá tự nhiên)"
+        pol_label = "Nghiêng hẳn nhịp chủ động – hướng ngoại (4/4 thiên can dương; 6,25% lá tự nhiên, gộp cả hai cực là 12,5%)"
     elif am_count == 4:
         pure_polarity = "thuần_âm"
-        pol_label = "Nghiêng hẳn nhịp quan sát – hướng nội (4/4 thiên can âm; chiếm 12,5% lá tự nhiên)"
+        pol_label = "Nghiêng hẳn nhịp quan sát – hướng nội (4/4 thiên can âm; 6,25% lá tự nhiên, gộp cả hai cực là 12,5%)"
     else:
         pure_polarity = None
         pol_label = f"Nhịp đan xen {duong_count} chủ động / {am_count} trầm lắng"
