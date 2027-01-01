@@ -15,8 +15,8 @@ import sqlite3
 from pathlib import Path
 from typing import Any
 
-from fastapi import APIRouter, Depends, HTTPException, Query
-from pydantic import BaseModel, Field
+from fastapi import APIRouter, Body, Depends, HTTPException, Path as FPath, Query
+from pydantic import BaseModel, Field, StrictInt
 
 from api.auth import require_owner
 
@@ -203,8 +203,15 @@ def stats() -> StatsResponse:
         conn.close()
 
 
+_SQLITE_INT64_MAX = (1 << 63) - 1
+_VERIFY_BULK_MAX = 500
+
+
 @router.post("/verify/{atom_id}")
-def verify_atom(atom_id: int, verdict: int = Query(..., ge=-1, le=1)) -> dict:
+def verify_atom(
+    atom_id: int = FPath(..., ge=1, le=_SQLITE_INT64_MAX),
+    verdict: int = Query(..., ge=-1, le=1),
+) -> dict:
     """Founder verify atom. verdict: 1=correct, -1=wrong, 0=reset."""
     conn = _open_db()
     try:
@@ -664,15 +671,23 @@ def section_atoms(
 
 
 @router.post("/verify-bulk")
-def verify_bulk(atom_ids: list[int], verdict: int = Query(..., ge=-1, le=1)) -> dict:
-    """Bulk verify. atom_ids: list. verdict: 1=correct, -1=wrong, 0=reset."""
+def verify_bulk(
+    atom_ids: list[StrictInt] = Body(..., max_length=_VERIFY_BULK_MAX),
+    verdict: int = Query(..., ge=-1, le=1),
+) -> dict:
+    """Bulk verify. atom_ids: list tối đa 500 số nguyên dương (int64). verdict: 1=correct, -1=wrong, 0=reset."""
+    if not atom_ids:
+        return {"updated": 0, "verdict": verdict}
+    if any(isinstance(aid, bool) or aid < 1 or aid > _SQLITE_INT64_MAX for aid in atom_ids):
+        raise HTTPException(422, "Danh sách atom_id phải gồm số nguyên dương hợp lệ.")
+    unique_ids = list(dict.fromkeys(atom_ids))
     conn = _open_db()
     try:
         conf = 0.98 if verdict == 1 else (0.0 if verdict == -1 else 0.85)
-        placeholders = ",".join("?" * len(atom_ids))
+        placeholders = ",".join("?" * len(unique_ids))
         cur = conn.execute(
             f"UPDATE atomic_questions SET founder_verified=?, confidence=? WHERE atom_id IN ({placeholders})",
-            [verdict, conf] + list(atom_ids),
+            [verdict, conf] + unique_ids,
         )
         conn.commit()
         return {"updated": cur.rowcount, "verdict": verdict}

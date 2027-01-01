@@ -228,3 +228,31 @@ def test_atomization_edge_cases_buckets_mismatch_and_no_ghim(tmp_path: Path, mon
         assert atom_mod._classify_license_scope(atom_mod._parse_json_manifest("hoang-cuc-kinh-the-thuong")) == ("NOI-BO", False)
     finally:
         main_mod.app.dependency_overrides.pop(atom_mod.require_owner, None)
+
+
+def test_atomization_verify_and_bulk_bounds(tmp_path: Path, monkeypatch) -> None:
+    db_path = tmp_path / "verify_bounds.sqlite3"
+    _seed_tmp_db(db_path)
+    monkeypatch.setattr(atom_mod, "DB_PATH", db_path)
+    monkeypatch.setattr(atom_mod, "PROJECT_ROOT", tmp_path)
+    main_mod.app.dependency_overrides[atom_mod.require_owner] = lambda: {"user_id": 1, "role": "owner"}
+    try:
+        big = str((1 << 63) + 5)
+        assert client.post(f"/api/atomization/verify/{big}?verdict=1").status_code == 422
+        assert client.post("/api/atomization/verify/0?verdict=1").status_code == 422
+        assert client.post("/api/atomization/verify/-5?verdict=1").status_code == 422
+        assert client.post("/api/atomization/verify/999?verdict=1").status_code == 404
+        assert client.post("/api/atomization/verify/10?verdict=1").json() == {
+            "atom_id": 10, "verdict": 1, "updated": True,
+        }
+
+        assert client.post("/api/atomization/verify-bulk?verdict=1", json=[]).json() == {"updated": 0, "verdict": 1}
+        assert client.post("/api/atomization/verify-bulk?verdict=1", json=[True]).status_code == 422
+        assert client.post("/api/atomization/verify-bulk?verdict=1", json=[0]).status_code == 422
+        assert client.post("/api/atomization/verify-bulk?verdict=1", json=[1 << 63]).status_code == 422
+        assert client.post("/api/atomization/verify-bulk?verdict=1", json=list(range(1, 502))).status_code == 422
+        assert client.post("/api/atomization/verify-bulk?verdict=-1", json=[10, 10, 12]).json() == {
+            "updated": 2, "verdict": -1,
+        }
+    finally:
+        main_mod.app.dependency_overrides.pop(atom_mod.require_owner, None)
