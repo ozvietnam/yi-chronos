@@ -1,0 +1,25 @@
+{
+  "book_id": "kinh-dich-van-tam-dieu-long-luu-hiep-tu-kho-pd",
+  "title_vi": "Văn Tâm Điêu Long Toàn Biên (Khâm Định Tứ Khố · Lưu Hiệp · 10 Quyển 50 Thiên)",
+  "title_orig": "Van Tam Dieu Long Toan Bien (Kham Dinh Tu Kho · Luu Hiep · 10 Quyen 50 Thien)",
+  "author": "Lưu Hiệp (Nam Tề – Lương)",
+  "author_vi": "Lưu Hiệp (Ngạn Hòa · Đông Hoàn · cuối Nam Tề – đầu Lương)",
+  "era_vi": "Nam Tề – Lương – Thanh (Khâm Định Tứ Khố Toàn Thư Tập Bộ)",
+  "school": "dich_hoc",
+  "subject_id": "kinh_dich",
+  "source_edition": "Văn Tâm Điêu Long 10 Quyển 50 Thiên (Khâm Định Tứ Khố Toàn Thư · Tập Bộ Thi Văn Bình Loại · 11 Tệp Gồm Mục Lục, Đề Yếu & Nguyên Tự)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Văn Tâm Điêu Long trên Khâm Định Tứ Khố Toàn Thư (11 tệp gồm Mục Lục, Đề Yếu, Nguyên Tự và 10 quyển 50 thiên): đạt 280 dòng sạch, 40.382 ký tự thô / 40.232 bỏ thẻ / 39.843 không khoảng trắng, 39.817 chữ Hán, 13 lượt 6 ký hiệu bản khắc, 2 chỉ thị ghép tự, 0 ô vuông và 0 ký tự vùng riêng. Bao quát Đề Yếu xác nhận niên đại Nam Tề, Nguyên Đạo Thái Cực Hà Đồ Lạc Thư, Chính Vĩ, Thông Biến, Sự Loại Ký Tế Minh Di và Tự Chí theo Đại Diễn Chi Số 50.",
+  "bytes_utf8": 16180
+}

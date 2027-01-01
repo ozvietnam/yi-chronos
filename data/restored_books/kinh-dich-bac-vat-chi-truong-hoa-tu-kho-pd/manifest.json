@@ -1,0 +1,25 @@
+{
+  "book_id": "kinh-dich-bac-vat-chi-truong-hoa-tu-kho-pd",
+  "title_vi": "Bác Vật Chí Toàn Biên (Khâm Định Tứ Khố · Tấn Trương Hoa · 10 Quyển Đủ & Đề Yếu)",
+  "title_orig": "Bac Vat Chi Toan Bien (Kham Dinh Tu Kho · Tan Truong Hoa · 10 Quyen Du & De Yeu)",
+  "author": "Trương Hoa (Tây Tấn); Chu Nhật Dụng chú",
+  "author_vi": "Trương Hoa (Mậu Tiên · Tây Tấn) soạn · Chu Nhật Dụng chú",
+  "era_vi": "Tây Tấn – Thanh (Càn Long 46 · 1781 · Khâm Định Tứ Khố Toàn Thư)",
+  "school": "dich_hoc",
+  "subject_id": "kinh_dich",
+  "source_edition": "Bác Vật Chí 10 Quyển (Khâm Định Tứ Khố Toàn Thư · Tử Bộ Tiểu Thuyết Gia Loại · 10 Tệp Gồm Đề Yếu)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Bác Vật Chí trên Khâm Định Tứ Khố Toàn Thư (10 tệp gồm Đề Yếu Càn Long 46 và đủ 10 quyển): đạt 427 dòng sạch, 17.937 ký tự thô / 17.434 bỏ thẻ / 16.880 không khoảng trắng, 16.809 chữ Hán, 33 lượt 10 ký hiệu bản khắc, 1 chỉ thị ghép tự, 0 ô vuông và 0 ký tự vùng riêng. Bao quát Địa Lý Lược, Tam Phẩm Thần Nông Kinh, Ô Đầu – Phụ Tử 4 mùa, Tả Từ – Hoa Đà, Lưỡng Tiểu Nhi Biện Nhật, Thiên Tả Địa Hữu và thuật tính thai nghén Chu Nhật Dụng.",
+  "bytes_utf8": 16193
+}

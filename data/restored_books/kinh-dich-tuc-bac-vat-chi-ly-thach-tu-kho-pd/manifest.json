@@ -1,0 +1,25 @@
+{
+  "book_id": "kinh-dich-tuc-bac-vat-chi-ly-thach-tu-kho-pd",
+  "title_vi": "Tục Bác Vật Chí Toàn Biên (Khâm Định Tứ Khố · Lưỡng Tống Lý Thạch · 10 Quyển Đủ)",
+  "title_orig": "Tuc Bac Vat Chi Toan Bien (Kham Dinh Tu Kho · Luong Tong Ly Thach · 10 Quyen Du)",
+  "author": "Lý Thạch (Lưỡng Tống)",
+  "author_vi": "Lý Thạch (học giả thời Lưỡng Tống) soạn · Uông Sĩ Hán đề tự (1668)",
+  "era_vi": "Lưỡng Tống – Thanh (Khang Hy 1668 & Khâm Định Tứ Khố Toàn Thư)",
+  "school": "dich_hoc",
+  "subject_id": "kinh_dich",
+  "source_edition": "Tục Bác Vật Chí 10 Quyển (Khâm Định Tứ Khố Toàn Thư · Tử Bộ Tiểu Thuyết Gia Loại · 11 Tệp Gồm Đề Yếu & Nguyên Tự)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Tục Bác Vật Chí trên Khâm Định Tứ Khố Toàn Thư (11 tệp gồm Đề Yếu Tứ Khố, Tự Uông Sĩ Hán 1668 và 10 quyển chính văn): đạt 485 dòng sạch, 23.624 ký tự thô / 22.899 bỏ thẻ / 22.367 không khoảng trắng, 22.291 chữ Hán, 56 lượt 18 ký hiệu bản khắc, 2 chỉ thị ghép tự, 0 ô vuông và 0 ký tự vùng riêng. Bao quát 6 thuyết vũ trụ, độ số 28 Tú, 12 Phân Dã, Càn Tạc Độ 7·8 sang 9·6, Bản Thảo tương cảm và Kỵ Thực 12 tháng.",
+  "bytes_utf8": 16941
+}

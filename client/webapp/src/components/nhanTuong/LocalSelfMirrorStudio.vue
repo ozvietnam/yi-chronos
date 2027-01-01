@@ -669,9 +669,12 @@ const tabListRef = ref(null);
 
 function applyQuickDemo(demo) {
   cancelLocalVoiceMeter();
+  localError.value = "";
   voiceMetrics.value = null;
   voiceNotice.value = "";
   voiceError.value = "";
+  resetFaceFrame();
+  Object.assign(palmBox, DEFAULT_PALM_BOX);
   sleepHours.value = demo.sleepHours;
   stressLevel.value = demo.stressLevel;
   postureSteady.value = demo.postureSteady;
@@ -1004,7 +1007,6 @@ onBeforeUnmount(() => {
 
     <!-- Trạm 4: Thanh Âm & Hơi thở (Web Audio API cục bộ — 0 lưu ghi âm) -->
     <div v-show="activeStation === 'voice'" class="lsm-station lsm-voice-station">
-      <VoiceReadingPrompts />
       <div class="lsm-btn-row">
         <button type="button" class="lsm-btn-primary lsm-voice-btn" :disabled="voiceMeasuring" @click="runLocalVoiceMeter5s">
           {{ voiceMeasuring ? "Đang đo nhịp giọng 5 giây…" : "Đo nhịp giọng 5 giây (không lưu ghi âm)" }}
@@ -1028,6 +1030,7 @@ onBeforeUnmount(() => {
         </div>
         <p v-if="voiceMetrics.classicalNoteVi" class="lsm-mini-note">{{ voiceMetrics.classicalNoteVi }}</p>
       </div>
+      <VoiceReadingPrompts />
       <VoiceBreathGuide :suggested="voiceMetrics?.suggestedAmDuAm === 'hut_hoi'" />
     </div>
 
