@@ -55,6 +55,12 @@
   --hanh-kim: #d6cbb8;
   --hanh-thuy: #6fa1b8;
 
+  /* Khoáng sắc Tứ Nguyên Tố Chiêm Tinh (đạt WCAG AA >= 4.8:1 trên cả 3 cảnh đọc) */
+  --astro-fire: #ee7b66;
+  --astro-earth: #deb04c;
+  --astro-air: #79bfd1;
+  --astro-water: #7daee0;
+
   /* Hợp nhất 100% biến legacy sang hệ chất liệu Đông phương (xóa sổ da xanh xám/cyan) */
   color: var(--read-text);
   background: var(--read-bg);
@@ -110,6 +116,10 @@
   --hanh-tho: #dfb456;
   --hanh-kim: #d4d6d1;
   --hanh-thuy: #73a6bf;
+  --astro-fire: #f0826d;
+  --astro-earth: #dfb456;
+  --astro-air: #7cc2d4;
+  --astro-water: #85b5e6;
   --bg-app-gradient:
     var(--read-grain-bg),
     radial-gradient(ellipse 75% 42% at 50% -8%, rgba(109, 168, 154, 0.11), transparent 65%),
@@ -163,6 +173,10 @@
   --hanh-tho: #7a4c0f;
   --hanh-kim: #5c5245;
   --hanh-thuy: #235778;
+  --astro-fire: #9e2919;
+  --astro-earth: #6d4811;
+  --astro-air: #135868;
+  --astro-water: #1b457c;
   --bg-app-gradient:
     var(--read-grain-bg),
     radial-gradient(ellipse 80% 45% at 50% -6%, rgba(255, 250, 235, 0.92), transparent 65%),
