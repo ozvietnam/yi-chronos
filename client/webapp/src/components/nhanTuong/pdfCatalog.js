@@ -1,4 +1,4 @@
-// Danh mục tường minh 60 ấn phẩm PDF cổ điển công cộng (30 Á Đông · 30 Phương Tây).
+// Danh mục tường minh 68 ấn phẩm PDF cổ điển công cộng (34 Á Đông · 34 Phương Tây).
 export const PDF_CATALOG = [
   {
     "id": "nhan-tuong-linh-khu-ngu-sac-pd",

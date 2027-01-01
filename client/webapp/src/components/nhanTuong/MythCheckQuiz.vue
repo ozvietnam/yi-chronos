@@ -1,8 +1,8 @@
 <script setup>
 import { computed, reactive } from "vue";
 
-// Năm mươi câu hỏi tự kiểm ngắn giúp người mới gỡ hiểu lầm phổ biến trước khi đọc tướng,
-// phủ kín trọn vẹn 30 cặp đối thoại Đông–Tây trên 60 ấn phẩm cổ điển (lưới cân xứng 2×25).
+// Năm mươi tám câu hỏi tự kiểm ngắn giúp người mới gỡ hiểu lầm phổ biến trước khi đọc tướng,
+// phủ kín trọn vẹn 34 cặp đối thoại Đông–Tây trên 68 ấn phẩm cổ điển (lưới cân xứng 2×29).
 // Toàn bộ số liệu khớp chính xác nguồn tư liệu công cộng và nghiên cứu đã kiểm chứng.
 const QUESTIONS = [
   {
@@ -405,6 +405,70 @@ const QUESTIONS = [
     explainVi:
       "Đúng. Emerson viết chẳng có cách tô điểm diện mạo nào đẹp hơn lòng tử tế (no beautifier of complexion like the wish to scatter joy), và giữ trọn lời nói điềm tĩnh.",
   },
+  {
+    id: "quythi-noi-chen-bo-qua-sac-mat",
+    prompt: "Theo Luận Ngữ · Quý Thị, nói chen khi chưa đến lượt hay phát biểu mà bỏ qua sắc diện mệt mỏi của người nghe là biểu hiện của sự tinh ý phải không?",
+    answer: false,
+    sourceVi: "Luận Ngữ · Quý Thị Đệ Thập Lục",
+    explainVi:
+      "Không. Thiên Quý Thị gọi đó là hai trong ba lỗi giao tiếp (Tam Khiên: táo và cổ); đồng thời khuyên giữ Cửu Tư — nhìn sáng, nghe rõ, sắc mặt ấm và lúc giận dừng nghĩ đến hậu quả.",
+  },
+  {
+    id: "plutarch-ha-giong-diu-mat",
+    prompt: "Theo Plutarch (hiệu đính 1874), mỗi khi thấy cơn nóng giận mới dấy lên, chủ động hạ giọng nói, giữ nét mặt nhẹ và ánh mắt dịu giúp cơn giận không leo thang phải không?",
+    answer: true,
+    sourceVi: "Plutarch · Bình Thản & Dịu Nộ (W. W. Goodwin, 1874)",
+    explainVi:
+      "Đúng. Plutarch kể Socrates luôn hạ giọng và dịu ánh nhìn ngược chiều cơn giận, đồng thời xem tấm gương tự soi và thói quen tập vài ngày là công cụ quý để rèn bình thản.",
+  },
+  {
+    id: "nhanuyen-sac-thu-nhan-nhi-hanh-vi",
+    prompt: "Trong Luận Ngữ · Nhan Uyên, thành ngữ 'sát ngôn quan sắc' nhằm giúp người ta đoán mò tương lai và giàu nghèo từ ảnh chân dung phải không?",
+    answer: false,
+    sourceVi: "Luận Ngữ · Nhan Uyên Đệ Thập Nhị",
+    explainVi:
+      "Không. Bản gốc nhấn mạnh người đạt phải thẳng thắn, trọng điều đúng, tinh ý lắng nghe lời nói và sắc mặt để khiêm nhường — tách bạch hẳn với vẻ ngoài nhân từ giả tạo.",
+  },
+  {
+    id: "locke-bon-tru-cot-sinh-hoat",
+    prompt: "Theo John Locke (1889), khí trời thoáng, vận động đều, giấc ngủ đủ, ăn thanh đạm và tránh đánh thức bằng giọng chói gắt góp phần dựng nên sự hài hòa thân–tâm phải không?",
+    answer: true,
+    sourceVi: "John Locke · Nếp Sống & Phong Thái (R. H. Quick, 1889)",
+    explainVi:
+      "Đúng. Locke khẳng định mọi thay đổi đều cần đi từng bước nhỏ êm ái, và phong thái nằm ở sự hòa hợp tự nhiên giữa lời nói, ánh mắt, cử động và tư thế tùy hoàn cảnh.",
+  },
+  {
+    id: "velinhcong-dam-dong-cung-khen",
+    prompt: "Theo Luận Ngữ · Vệ Linh Công, hễ cả đám đông cùng khen hay cùng chê một người thì ta có thể tin ngay mà không cần tự kiểm tra lại phải không?",
+    answer: false,
+    sourceVi: "Luận Ngữ · Vệ Linh Công Đệ Thập Ngũ",
+    explainVi:
+      "Không. Khổng Tử căn dặn rõ 'chúng ố chi tất sát yên, chúng hảo chi tất sát yên' — khen ai cũng phải dựa trên thử nghiệm hành vi thật, không đề cao chỉ nhờ lời khéo.",
+  },
+  {
+    id: "pascal-hieu-ung-hao-quang",
+    prompt: "Theo Blaise Pascal (dịch 1888), ánh sáng quá gắt, tiếng ồn lớn hoặc đứng quá gần đều làm lệch cảm quan, và con người dễ nhầm hào quang địa vị với nét mặt riêng phải không?",
+    answer: true,
+    sourceVi: "Blaise Pascal · Suy Tưởng & Giải Ảo (C. Kegan Paul, 1888)",
+    explainVi:
+      "Đúng. Pascal cảnh báo trí tưởng tượng dễ gắn uy quyền lên gương mặt tách rời bối cảnh, đồng thời đặt phẩm giá con người ở sự điều tiết tư duy chứ không ở dáng vóc.",
+  },
+  {
+    id: "datsinh-cang-lo-ben-ngoai-cang-tu-nhien",
+    prompt: "Theo Trang Tử · Đạt Sinh, càng quá coi trọng chuyện thắng thua và lời khen chê bên ngoài thì cử chỉ và nét mặt càng trở nên tự nhiên, linh hoạt phải không?",
+    answer: false,
+    sourceVi: "Trang Tử · Đạt Sinh",
+    explainVi:
+      "Không. Thiên Đạt Sinh đúc kết 'phàm ngoại trọng giả nội chuyết' — càng gồng vì áp lực bên ngoài càng vụng về; sự tĩnh tại như gà gỗ mới giữ trọn tinh thần thư thái.",
+  },
+  {
+    id: "smiles-hanh-vi-dep-hon-hinh-thuc",
+    prompt: "Theo Samuel Smiles (1872), tính cách luôn chuyển hóa theo thói quen mỗi ngày và một hành vi đẹp đem lại niềm vui sâu bền hơn mọi đường nét hình thức tĩnh phải không?",
+    answer: true,
+    sourceVi: "Samuel Smiles · Bản Lĩnh & Phong Thái (1872)",
+    explainVi:
+      "Đúng. Smiles bác bỏ quan niệm định mệnh bất biến, nhấn mạnh tự chủ, thiện chí chủ động và trích lời Emerson: hành vi đẹp quý hơn cả tượng và tranh.",
+  },
 ];
 
 const answers = reactive({});
@@ -424,10 +488,10 @@ function resetQuiz() {
 </script>
 
 <template>
-  <section class="mq-wrap" role="region" aria-label="Tự kiểm nhanh 50 câu về Nhân Tướng Học">
+  <section class="mq-wrap" role="region" aria-label="Tự kiểm nhanh 58 câu về Nhân Tướng Học">
     <div class="mq-head">
       <div>
-        <strong class="mq-title">Tự kiểm nhanh: 50 câu về Nhân Tướng Học (7 phút)</strong>
+        <strong class="mq-title">Tự kiểm nhanh: 58 câu về Nhân Tướng Học (8 phút)</strong>
         <p class="mq-sub">
           Đã trả lời <strong>{{ answeredCount }}/{{ QUESTIONS.length }}</strong> câu
           <template v-if="answeredCount > 0">
