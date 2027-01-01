@@ -1,0 +1,21 @@
+{
+  "book_id": "nhan-tuong-samuel-johnson-1903-pd",
+  "title_vi": "Samuel Johnson · Điềm Tĩnh Trước Khen Chê (1903)",
+  "title_orig": "Essays from The Rambler and The Idler (Johnson, 1903 / c.1901)",
+  "author": "Samuel Johnson (Bliss Perry biên tập, 1903 / c.1901 · Song ngữ Anh–Việt)",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "en",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-samuel-johnson-1903-v1.0.pdf",
+  "sources_http_200": [
+    "https://archive.org/details/essaysfromrambl00johngoog"
+  ],
+  "monograph_count": 6,
+  "total_pages": 8,
+  "pdf_pages": 8,
+  "pdf_bytes": 313758,
+  "chars": 5403
+}
