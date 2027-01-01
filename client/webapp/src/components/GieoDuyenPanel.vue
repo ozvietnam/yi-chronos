@@ -34,6 +34,11 @@
       <button class="gd-run" :disabled="!db || dloading" @click="runDuyen">
         {{ dloading ? '⏳ Đang xem...' : '💗 Xem duyên của tôi' }}
       </button>
+      <p v-if="!db" class="gd-missing-birth" data-test="gieo-duyen-missing-birth">
+        Chọn một hồ sơ ở trên hoặc
+        <button type="button" class="gd-link-btn" @click="sangMuc('profiles')">+ Nhập ngày sinh ở tab Hồ sơ</button>
+        để xem duyên của bạn.
+      </p>
       <p v-if="derr" class="gd-err" role="alert">{{ derr }}</p>
 
       <div v-if="dres" class="gd-result">
@@ -660,6 +665,7 @@
 
 <script setup>
 import { kemMui } from "../lib/dongHo.js";
+import { loiDeHieu, sangMuc } from "../lib/loiDeHieu.js";
 import { computed, ref, h, onMounted } from "vue";
 import manuscript from "../content/gieo-duyen.md?raw";
 import { activeBirthDatetime, activePerson } from "../stores/userDataStore.js";
@@ -698,6 +704,13 @@ function fmtRank(y) {
     return [y.ten_buoc, y.luan_tom].filter(Boolean).join(" — ") || JSON.stringify(y);
   }
   return String(y);
+}
+
+function friendlyGdError(status, d, fallback) {
+  if (status === 429 || d?.error === "rate_limited") return loiDeHieu(429);
+  if (status >= 500 || !status) return loiDeHieu(status);
+  const raw = typeof d?.detail === "string" ? d.detail : (typeof d?.error === "string" ? d.error : "");
+  return raw || fallback;
 }
 
 // Auth headers (cookie session + token), giống tuviPersonStore.
@@ -756,7 +769,7 @@ async function runTinhDuyen() {
       return;
     }
     if (r.status === 422) { tdErr.value = "Cần cập nhật giờ sinh của bạn trước khi xem."; return; }
-    if (!r.ok) { tdErr.value = (d && (d.detail || d.error)) || "Không xem được, thử lại."; return; }
+    if (!r.ok) { tdErr.value = friendlyGdError(r.status, d, "Không xem được, thử lại."); return; }
     tdRes.value = d;
   } catch (e) {
     tdErr.value = "Lỗi kết nối, thử lại.";
@@ -840,7 +853,7 @@ async function runPhacHoa(action) {
       return;
     }
     if (r.status === 422) { phErr.value = "Cần cập nhật giờ sinh của bạn trước khi phác họa."; return; }
-    if (!r.ok) { phErr.value = (d && (d.detail || d.error)) || "Không phác họa được, thử lại."; return; }
+    if (!r.ok) { phErr.value = friendlyGdError(r.status, d, "Không phác họa được, thử lại."); return; }
     phRes.value = d;
     phOpen.value = false;
   } catch (e) {
@@ -884,7 +897,7 @@ async function runGieoQue(i) {
     const d = await r.json().catch(() => null);
     if (r.status === 401) { gqErr.value = "Đăng nhập để gieo quẻ."; return; }
     if (r.status === 422) { gqErr.value = (d && (d.detail || d.error)) || "Thiếu câu hỏi — một câu một quẻ."; return; }
-    if (!r.ok) { gqErr.value = (d && (d.detail || d.error)) || "Không gieo được, thử lại."; return; }
+    if (!r.ok) { gqErr.value = friendlyGdError(r.status, d, "Không gieo được, thử lại."); return; }
     gqRes.value = d;
     gqResFor.value = i;
     gqOpen.value = -1;  // thu ô nhập, hiện kết quả (một việc một lần)
@@ -950,7 +963,9 @@ async function runDuyenTho() {
     }
     const d = await r.json().catch(() => ({}));
     if (!r.ok) {
-      dtho.value = d.narrative || "Hiện chưa tạo được lời tâm tình. Vui lòng thử lại sau ít phút.";
+      dtho.value = r.status === 429 || d?.error === "rate_limited"
+        ? loiDeHieu(429)
+        : (d.narrative || "Hiện chưa tạo được lời tâm tình. Vui lòng thử lại sau ít phút.");
       return;
     }
     dtho.value = d.narrative || "Hiện chưa tạo được lời tâm tình. Vui lòng thử lại sau ít phút.";
@@ -985,10 +1000,10 @@ async function runSoSanh() {
     }
     const d = await r.json().catch(() => ({}));
     if (!r.ok) {
-      soErr.value = d.error || "Hiện chưa so sánh được duyên. Vui lòng thử lại sau ít phút.";
+      soErr.value = friendlyGdError(r.status, d, "Hiện chưa so sánh được duyên. Vui lòng thử lại sau ít phút.");
       return;
     }
-    if (d.error) soErr.value = d.error; else soRes.value = d;
+    if (d.error) soErr.value = friendlyGdError(r.status, d, "Hiện chưa so sánh được duyên. Vui lòng thử lại sau ít phút."); else soRes.value = d;
   } catch (e) { soErr.value = "Lỗi kết nối."; } finally { soLoading.value = false; }
 }
 
@@ -1033,8 +1048,8 @@ async function runDuyen() {
       method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify(kemTuHoaPhai(kemMui({ birth: db.value, gender: dg.value }))),
     });
-    const d = await r.json();
-    if (!r.ok || d.error) derr.value = typeof d.detail === "string" ? d.detail : (d.error || "Không lập được lá số, vui lòng kiểm tra lại thông tin ngày giờ sinh."); else dres.value = d;
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok || d.error) derr.value = friendlyGdError(r.status, d, "Không lập được lá số, vui lòng kiểm tra lại thông tin ngày giờ sinh."); else dres.value = d;
   } catch (e) { derr.value = "Lỗi kết nối, thử lại."; } finally { dloading.value = false; }
 }
 
@@ -1066,8 +1081,8 @@ async function run() {
         birth2: b2.value, gender2: g2.value, ten2: n2.value || "Người 2",
       }))),
     });
-    const d = await r.json();
-    if (d.error) { err.value = d.error; } else { res.value = d; }
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok || d.error) { err.value = friendlyGdError(r.status, d, "Không xem được hợp hôn, vui lòng thử lại sau ít phút."); } else { res.value = d; }
   } catch (e) { err.value = "Lỗi kết nối, thử lại."; } finally { loading.value = false; }
 }
 
@@ -1112,8 +1127,8 @@ async function openSongPhai() {
     if (r.status === 401) { spErr.value = "Đăng nhập để mở luận sâu trên lá số của bạn."; return; }
     if (r.status === 402) { spErr.value = "Không đủ xu (cần 30 xu). Mở ví để điểm danh nhận xu hoặc nhập mã quà."; return; }
     if (r.status === 422) { spErr.value = "Cần cập nhật giờ sinh của bạn trước khi luận."; return; }
-    const d = await r.json();
-    if (!r.ok) { spErr.value = (d && d.detail) || "Không mở được luận, thử lại."; return; }
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) { spErr.value = friendlyGdError(r.status, d, "Không mở được luận, thử lại."); return; }
     spResult.value = d;
   } catch (e) { spErr.value = "Lỗi kết nối, thử lại."; } finally { spLoading.value = false; }
 }
@@ -1574,6 +1589,28 @@ const rendered = computed(() => renderMarkdown(manuscript));
 
 /* cta_gieo_que độc lập */
 .gd-gieo-cta { text-align: left; }
+
+.gd-missing-birth {
+  margin: 8px 0 0;
+  font-size: 0.9em;
+  line-height: 1.5;
+  color: var(--read-text-dim);
+}
+.gd-link-btn {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--gd-accent);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.gd-link-btn:focus-visible {
+  outline: 2px solid var(--gd-accent);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
 
 .gd-base-rate {
   margin: 14px 0;
