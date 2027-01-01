@@ -148,9 +148,60 @@ describe("LuuNguyet2027Card", () => {
     expect(fetchSpy).toHaveBeenCalledTimes(2);
     expect(fetchSpy.mock.calls[1][0]).toContain("/api/tu-vi/luu-nien-12-thang?");
     expect(fetchSpy.mock.calls[1][0]).toContain("year=2027");
+    expect(fetchSpy.mock.calls[1][0]).toContain(`gender=${encodeURIComponent("nữ")}`);
     expect(bt.textContent).toContain("Năm âm lịch 2027 đặt trọng tâm vào công việc");
     expect(bt.textContent).toContain("Cộng Sự");
     expect(bt.textContent).not.toContain("Nô Bộc");
+  });
+
+  it("ngăn 3 tầng khử trùng request đang bay và phục hồi sau lỗi 500 không lộ mã HTTP", async () => {
+    let resolveBaTang;
+    let baTangCalls = 0;
+    fetchSpy.mockImplementation(async (url) => {
+      if (String(url).includes("/api/tu-vi/luu-nien-12-thang")) {
+        baTangCalls += 1;
+        if (baTangCalls === 1) {
+          return new Promise((r) => { resolveBaTang = r; });
+        }
+        return jsonResp({
+          luu_nien: {
+            ba_tang_nam: {
+              tang_1_doi_thuong: "Bản đồ 3 tầng phục hồi ổn định.",
+              tang_2_thuc_hanh: { mo_co_hoi: "Chọn lọc mục tiêu.", kiem_tra_ky: "Rà lại tiến độ." },
+              tang_3_nguon_co_hoc: "Lưu Thái Tuế Đinh Mùi.",
+            },
+          },
+        });
+      }
+      return jsonResp(makeYear(2027));
+    });
+    app = createApp(LuuNguyet2027Card, { birthDatetimeLocal: "1990-05-17T08:30", gender: "nữ" });
+    app.mount(host);
+    const det = host.querySelector('[data-test="luu-nguyet-2027"]');
+    det.open = true;
+    det.dispatchEvent(new Event("toggle"));
+    await flush();
+
+    const bt = host.querySelector('[data-test="ln27-ba-tang"]');
+    bt.open = true;
+    bt.dispatchEvent(new Event("toggle"));
+    bt.open = false;
+    bt.dispatchEvent(new Event("toggle"));
+    bt.open = true;
+    bt.dispatchEvent(new Event("toggle"));
+    await flush();
+    expect(baTangCalls).toBe(1);
+
+    resolveBaTang(jsonResp({ detail: "secret-stack" }, false, 500));
+    await flush();
+    const errText = bt.querySelector('[role="alert"]').textContent;
+    expect(errText).not.toContain("500");
+    expect(errText).not.toContain("secret-stack");
+
+    bt.querySelector(".ln27-retry").click();
+    await flush();
+    expect(baTangCalls).toBe(2);
+    expect(bt.textContent).toContain("Bản đồ 3 tầng phục hồi ổn định.");
   });
 
   it("lỗi 500 không lộ mã HTTP, bấm Thử lại phục hồi được dữ liệu", async () => {

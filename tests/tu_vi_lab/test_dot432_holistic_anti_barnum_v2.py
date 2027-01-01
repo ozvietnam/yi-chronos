@@ -83,3 +83,31 @@ def test_holistic_v2_same_area_merges_sentence() -> None:
     blob = " ".join(out["tier1_plain_vi"]["lines"])
     assert "cùng dồn về nhịp sống cá nhân" in blob
     assert "Mảng nổi trội về trợ lực:" not in blob
+
+
+def test_holistic_v2_even_area_branches() -> None:
+    base = {
+        "menh_index": 0,
+        "than_index": 2,
+        "chinh_tinh": {"Thiên Cơ": 0},
+        "phu_tinh": {},
+        "sat_tinh": {},
+        "tu_hoa": {},
+        "do_sang": {},
+        "tuan": [],
+        "triet": [],
+    }
+    both_even = verify_holistic_tu_vi(base)
+    assert "Các mảng trợ lực và áp lực phân bố khá đều." in both_even["tier1_plain_vi"]["lines"]
+
+    sup_even = verify_holistic_tu_vi({**base, "sat_tinh": {"Kình Dương": 4}})
+    assert (
+        "Trợ lực phân bố khá đều giữa các mảng. Mảng cần giữ nhịp cẩn trọng: công việc và tiến độ nghề nghiệp."
+        in sup_even["tier1_plain_vi"]["lines"]
+    )
+
+    fric_even = verify_holistic_tu_vi({**base, "phu_tinh": {"Thiên Khôi": 8}})
+    assert (
+        "Mảng nổi trội về trợ lực: thu chi và quỹ dự phòng. Áp lực phân bố khá đều giữa các mảng."
+        in fric_even["tier1_plain_vi"]["lines"]
+    )
