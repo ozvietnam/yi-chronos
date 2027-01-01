@@ -931,6 +931,17 @@ const BRIDGES = [
     westView: "Mềm mại khi lắng nghe, ngay thẳng khi giữ nguyên tắc để thân và tâm hòa thành một chỉnh thể thống nhất.",
     action: "Hôm nay buông một áp lực gồng giữ vẻ ngoài và làm một cử chỉ nhỏ dịu dàng, thật lòng với người bên cạnh.",
   },
+  {
+    id: "luong-hue-vuong-1-burke",
+    short: "Cân đo tâm mình & Nếp ứng xử",
+    eastSource: "Mạnh Tử · Lương Huệ Vương Thượng",
+    eastQuote: "“Cân rồi mới biết nặng nhẹ, đo rồi mới rõ dài ngắn; mọi vật đều thế, huống chi chính tấm lòng mình — hãy quay về vun gốc nhân ái và sẻ chia.”",
+    eastView: "Đặt lòng không nỡ làm đau người khác lên trước tính toán vụ lợi thay vì gồng tìm lời giải bên ngoài.",
+    westSource: "Edmund Burke (1823)",
+    westQuote: "“Cách ứng xử hằng ngày để lại dấu ấn rõ nét trên gương mặt; đôi mắt giữ phần lớn sức biểu cảm, còn âm thanh đẹp là giọng trong đều êm ái.”",
+    westView: "Tình bạn ấm áp và sự rèn luyện từng bước giúp óc phán đoán chín chắn hơn hẳn lời phán vội.",
+    action: "Hôm nay trước khi nhận xét ai, tự kiểm lại tâm trạng mình và điều chỉnh giọng nói trong rõ, đều nhịp hơn.",
+  },
 ];
 
 const selectedId = ref("fold");

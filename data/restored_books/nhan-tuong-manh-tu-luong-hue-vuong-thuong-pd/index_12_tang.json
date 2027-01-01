@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-manh-tu-luong-hue-vuong-thuong-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Mạnh Tử · Lương Huệ Vương Thượng (zh.wikisource.org, revid=2642991) về nhân nghĩa hơn vụ lợi, cùng chia niềm vui, lòng không nỡ, cân đo chính tâm mình, tránh trèo cây tìm cá và quay về gốc rễ điều tốt.",
+  "monographs": [
+    {
+      "slug": "lhw1-01-dat-nhan-nghia-len-truoc-tinh-toan-vu-loi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Sao phải mở lời chỉ nhắc chuyện lợi ích? Cốt lõi bền vững vẫn là lòng nhân ái và điều ngay thẳng",
+      "title_zh": "梁惠王上 · 亦有仁義而已矣",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=孟子/梁惠王上&oldid=2642991",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "亦有仁義而已矣",
+      "summary_vi": "Câu mở đầu nổi tiếng cả bộ Mạnh Tử: khi tâm trí chỉ xoay quanh hơn–thua vụ lợi, ánh mắt và giọng nói tự nhiên dè chừng. Giữ lòng thiện chí và công bằng giúp mọi mối quan hệ dịu lại và nhẹ nhàng hơn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Mạnh Tử · Lương Huệ Vương Thượng, zh.wikisource.org). Chỉ dùng để tự quán sát cách đặt nhân nghĩa lên trước vụ lợi, chia sẻ niềm vui với cộng đồng, cân đo tự soi chính tâm mình trước khi nhận xét người khác và giữ lòng trắc ẩn trong hành động — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Thiện ý trong cách cư xử tạo nên sự dễ chịu bền lâu hơn vẻ ngoài khéo léo.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Mạnh Kha, zh.wikisource.org, revid=2642991)",
+        "authors_vi": "Mạnh Tử · Lương Huệ Vương Thượng (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Đặt lòng nhân ái và điều phải lên trước tính toán vụ lợi; niềm vui bền vững là niềm vui biết sẻ chia; lòng không nỡ làm đau kẻ khác là gốc của nhân tâm; mọi vật đều cần cân đo, huống chi chính tâm mình; quay về gốc rễ điều tốt thay vì ép buộc bên ngoài.",
+        "polemical_target_vi": "Tính toán hơn–thua vị kỷ làm căng nét mặt, chỉ hưởng niềm vui riêng, vội kết luận mà thiếu tự soi tâm mình và tìm lời giải từ bên ngoài thay vì vun gốc nhân ái."
+      }
+    },
+    {
+      "slug": "lhw1-02-niem-vui-ben-vung-la-niem-vui-se-chia",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Người xưa biết cùng chung niềm vui với mọi người quanh mình nên niềm vui ấy mới trọn vẹn và bền lâu",
+      "title_zh": "梁惠王上 · 古之人與民偕樂，故能樂也",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=孟子/梁惠王上&oldid=2642991",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "古之人與民偕樂，故能樂也",
+      "summary_vi": "Gặp gỡ ấm áp với Edmund Burke (1823) (#170): gặp gỡ chân thành, trò chuyện vui vẻ và tình bạn dịu dàng làm đầy tâm trí bằng nguồn năng lượng tích cực — phản chiếu thẳng ra ánh mắt tươi sáng của mình.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Mạnh Tử · Lương Huệ Vương Thượng, zh.wikisource.org). Chỉ dùng để tự quán sát cách đặt nhân nghĩa lên trước vụ lợi, chia sẻ niềm vui với cộng đồng, cân đo tự soi chính tâm mình trước khi nhận xét người khác và giữ lòng trắc ẩn trong hành động — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Không khí giao tiếp ấm áp nuôi dưỡng thần sắc tươi tắn nhất.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Mạnh Kha, zh.wikisource.org, revid=2642991)",
+        "authors_vi": "Mạnh Tử · Lương Huệ Vương Thượng (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Đặt lòng nhân ái và điều phải lên trước tính toán vụ lợi; niềm vui bền vững là niềm vui biết sẻ chia; lòng không nỡ làm đau kẻ khác là gốc của nhân tâm; mọi vật đều cần cân đo, huống chi chính tâm mình; quay về gốc rễ điều tốt thay vì ép buộc bên ngoài.",
+        "polemical_target_vi": "Tính toán hơn–thua vị kỷ làm căng nét mặt, chỉ hưởng niềm vui riêng, vội kết luận mà thiếu tự soi tâm mình và tìm lời giải từ bên ngoài thay vì vun gốc nhân ái."
+      }
+    },
+    {
+      "slug": "lhw1-03-khoi-day-long-trac-an-tu-nhung-viec-gan-gui",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Bậc hiền thấy con vật run sợ vô tội còn chẳng nỡ — chính tấm lòng mềm mại ấy đủ làm nên điều thiện lớn",
+      "title_zh": "梁惠王上 · 吾不忍其觳觫，若無罪而就死地",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=孟子/梁惠王上&oldid=2642991",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "吾不忍其觳觫，若無罪而就死地",
+      "summary_vi": "Đoạn truyện Tề Tuyên Vương đổi bò bằng dê: ai cũng có sẵn hạt mầm cảm thông (không nỡ). Nối thẳng sang Burke Part III (#170): chính nét mềm mại, dịu hiền của cách ứng xử mới tạo nên sức hút thật của gương mặt.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Mạnh Tử · Lương Huệ Vương Thượng, zh.wikisource.org). Chỉ dùng để tự quán sát cách đặt nhân nghĩa lên trước vụ lợi, chia sẻ niềm vui với cộng đồng, cân đo tự soi chính tâm mình trước khi nhận xét người khác và giữ lòng trắc ẩn trong hành động — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Đánh giá con người qua lòng trắc ẩn trong việc thật thay vì nét mặt tĩnh.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Mạnh Kha, zh.wikisource.org, revid=2642991)",
+        "authors_vi": "Mạnh Tử · Lương Huệ Vương Thượng (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Đặt lòng nhân ái và điều phải lên trước tính toán vụ lợi; niềm vui bền vững là niềm vui biết sẻ chia; lòng không nỡ làm đau kẻ khác là gốc của nhân tâm; mọi vật đều cần cân đo, huống chi chính tâm mình; quay về gốc rễ điều tốt thay vì ép buộc bên ngoài.",
+        "polemical_target_vi": "Tính toán hơn–thua vị kỷ làm căng nét mặt, chỉ hưởng niềm vui riêng, vội kết luận mà thiếu tự soi tâm mình và tìm lời giải từ bên ngoài thay vì vun gốc nhân ái."
+      }
+    },
+    {
+      "slug": "lhw1-04-can-do-moi-vat-huong-chi-chinh-tam-minh",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Cân lên mới biết nặng nhẹ, đo rồi mới rõ dài ngắn — mọi vật đều thế, huống chi chính tấm lòng mình",
+      "title_zh": "梁惠王上 · 權，然後知輕重；度，然後知長短。物皆然，心為甚",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=孟子/梁惠王上&oldid=2642991",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "權，然後知輕重；度，然後知長短。物皆然，心為甚",
+      "summary_vi": "Một câu kinh điển của phương pháp tự soi: ta hay cân đo từng góc mặt, từng milimet khoảng cách, nhưng Mạnh Tử nhắc hãy cân đo lại chính tâm thế và thiên kiến của mình trước tiên!",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Mạnh Tử · Lương Huệ Vương Thượng, zh.wikisource.org). Chỉ dùng để tự quán sát cách đặt nhân nghĩa lên trước vụ lợi, chia sẻ niềm vui với cộng đồng, cân đo tự soi chính tâm mình trước khi nhận xét người khác và giữ lòng trắc ẩn trong hành động — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Luôn kiểm lại tâm thế người quan sát trước khi đọc dữ kiện ngoại hình.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Mạnh Kha, zh.wikisource.org, revid=2642991)",
+        "authors_vi": "Mạnh Tử · Lương Huệ Vương Thượng (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Đặt lòng nhân ái và điều phải lên trước tính toán vụ lợi; niềm vui bền vững là niềm vui biết sẻ chia; lòng không nỡ làm đau kẻ khác là gốc của nhân tâm; mọi vật đều cần cân đo, huống chi chính tâm mình; quay về gốc rễ điều tốt thay vì ép buộc bên ngoài.",
+        "polemical_target_vi": "Tính toán hơn–thua vị kỷ làm căng nét mặt, chỉ hưởng niềm vui riêng, vội kết luận mà thiếu tự soi tâm mình và tìm lời giải từ bên ngoài thay vì vun gốc nhân ái."
+      }
+    },
+    {
+      "slug": "lhw1-05-khong-cuong-cau-trai-voi-goc-re-tu-nhien",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Dùng cách nóng vội cưỡng ép để đạt mục tiêu xa xôi thì cũng giống như trèo cây mà đi tìm cá vậy",
+      "title_zh": "梁惠王上 · 猶緣木而求魚也",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=孟子/梁惠王上&oldid=2642991",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "猶緣木而求魚也",
+      "summary_vi": "Thành ngữ bất hủ duyên mộc cầu ngư: muốn thần sắc tươi mà lại thức khuya lo âu, muốn được quý mến mà lại gồng mình giả tạo — đều là tìm sai chỗ. Hãy quay về nền tảng ngủ đủ, nghỉ đều và sống chân thành.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Mạnh Tử · Lương Huệ Vương Thượng, zh.wikisource.org). Chỉ dùng để tự quán sát cách đặt nhân nghĩa lên trước vụ lợi, chia sẻ niềm vui với cộng đồng, cân đo tự soi chính tâm mình trước khi nhận xét người khác và giữ lòng trắc ẩn trong hành động — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Chọn đúng gốc rễ sức khỏe và tử tế thay vì vá tạm vẻ bề ngoài.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Mạnh Kha, zh.wikisource.org, revid=2642991)",
+        "authors_vi": "Mạnh Tử · Lương Huệ Vương Thượng (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Đặt lòng nhân ái và điều phải lên trước tính toán vụ lợi; niềm vui bền vững là niềm vui biết sẻ chia; lòng không nỡ làm đau kẻ khác là gốc của nhân tâm; mọi vật đều cần cân đo, huống chi chính tâm mình; quay về gốc rễ điều tốt thay vì ép buộc bên ngoài.",
+        "polemical_target_vi": "Tính toán hơn–thua vị kỷ làm căng nét mặt, chỉ hưởng niềm vui riêng, vội kết luận mà thiếu tự soi tâm mình và tìm lời giải từ bên ngoài thay vì vun gốc nhân ái."
+      }
+    },
+    {
+      "slug": "lhw1-06-quay-ve-goc-re-nhan-ai-trong-moi-hanh-dong",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Hãy quay về chăm lo gốc rễ nhân ái và công bằng để mọi người đều cảm thấy nhẹ nhàng muốn gắn bó",
+      "title_zh": "梁惠王上 · 蓋亦反其本矣",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=孟子/梁惠王上&oldid=2642991",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "蓋亦反其本矣",
+      "summary_vi": "Khép trọn cặp #85 (170/170 ấn phẩm!): đặt 反其本 cạnh cách ứng xử tạo nét mặt hiền hòa của Edmund Burke (1823) (#170) — tâm an, lời nhẹ, việc ngay thẳng luôn là điểm tựa bền nhất của cả Đông lẫn Tây.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Mạnh Tử · Lương Huệ Vương Thượng, zh.wikisource.org). Chỉ dùng để tự quán sát cách đặt nhân nghĩa lên trước vụ lợi, chia sẻ niềm vui với cộng đồng, cân đo tự soi chính tâm mình trước khi nhận xét người khác và giữ lòng trắc ẩn trong hành động — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu triết học cổ để tự phản tư; không thay thế y khoa hay đoán mệnh.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Mạnh Kha, zh.wikisource.org, revid=2642991)",
+        "authors_vi": "Mạnh Tử · Lương Huệ Vương Thượng (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Đặt lòng nhân ái và điều phải lên trước tính toán vụ lợi; niềm vui bền vững là niềm vui biết sẻ chia; lòng không nỡ làm đau kẻ khác là gốc của nhân tâm; mọi vật đều cần cân đo, huống chi chính tâm mình; quay về gốc rễ điều tốt thay vì ép buộc bên ngoài.",
+        "polemical_target_vi": "Tính toán hơn–thua vị kỷ làm căng nét mặt, chỉ hưởng niềm vui riêng, vội kết luận mà thiếu tự soi tâm mình và tìm lời giải từ bên ngoài thay vì vun gốc nhân ái."
+      }
+    }
+  ]
+}
