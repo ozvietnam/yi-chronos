@@ -65,13 +65,27 @@ it("không bịa 18.767 ở thẻ thống kê khi DB chưa nạp", async () => {
   vi.stubGlobal("fetch", vi.fn((url) => {
     if (String(url) === "/api/thiet-ban/stats") return tra({}, false, 404);
     if (String(url) === "/api/tam-thuc-thiet-ban/thiet-ban/overview") {
-      return tra({ corpus: { db_present: false, table_present: false, tong_dieu_van: 0 } });
+      return tra({ corpus: { ready: false, tong_dieu_van: 0 } });
     }
     return tra({});
   }));
   await mountPanel();
   const statVal = host.querySelector(".tb-stat-val")?.textContent?.trim();
   expect(statVal).toBe("—");
+  const src = fs.readFileSync(path.resolve(__dirname, "ThietBanPanel.vue"), "utf8");
+  expect(src).not.toMatch(/db_present|table_present|chi_tiet_corpus/);
+});
+
+it("hiển thị tổng kho khi fallback overview báo ready=true", async () => {
+  vi.stubGlobal("fetch", vi.fn((url) => {
+    if (String(url) === "/api/thiet-ban/stats") return tra({}, false, 404);
+    if (String(url) === "/api/tam-thuc-thiet-ban/thiet-ban/overview") {
+      return tra({ corpus: { ready: true, tong_dieu_van: 18767 } });
+    }
+    return tra({});
+  }));
+  await mountPanel();
+  expect(host.querySelector(".tb-stat-val")?.textContent?.trim()).toBe("18767");
 });
 
 it("chuyển sang Khảo Khắc và gửi đúng sinh tiêu cha mẹ kèm đồng hồ nơi sinh", async () => {
@@ -422,15 +436,14 @@ it("gập lưu ý tỷ lệ nền vào <details> đóng sẵn và ẩn mục đi
   expect(txt).not.toContain("#2180");
 
   // Đổi sang tab Khảo Khắc kiểm ngăn kéo đóng sẵn + data-tier="3"
-  const kkTab = Array.from(host.querySelectorAll("button")).find((b) => b.textContent?.includes("Khảo khắc"));
-  if (kkTab) {
-    kkTab.click();
-    await cho();
-    const kkDrawer = host.querySelector('[data-test="thiet-ban-kao-khac-base-rate-drawer"]');
-    expect(kkDrawer?.tagName).toBe("DETAILS");
-    expect(kkDrawer?.getAttribute("data-tier")).toBe("3");
-    expect(kkDrawer?.hasAttribute("open")).toBe(false);
-  }
+  const kkTab = Array.from(host.querySelectorAll("button")).find((b) => b.textContent?.includes("Khảo Khắc"));
+  expect(kkTab).toBeTruthy();
+  kkTab.click();
+  await cho();
+  const kkDrawer = host.querySelector('[data-test="thiet-ban-kao-khac-base-rate-drawer"]');
+  expect(kkDrawer?.tagName).toBe("DETAILS");
+  expect(kkDrawer?.getAttribute("data-tier")).toBe("3");
+  expect(kkDrawer?.hasAttribute("open")).toBe(false);
 });
 
 it("rơi về ghi_chu khi toàn bộ muc điều văn rỗng/khoảng trắng (không vẽ tb-dv-list rỗng)", async () => {

@@ -85,8 +85,11 @@ def test_standalone_api_router_endpoints():
     ov_j = ov.json()
     assert ov_j["khao_khac_frames"]["so_khac_8x12"] == 96
     assert ov_j["khao_khac_frames"]["tieu_khac_10x12"] == 120
-    assert isinstance(ov_j["corpus"]["db_present"], bool)
-    assert isinstance(ov_j["corpus"]["table_present"], bool)
+    assert isinstance(ov_j["corpus"]["ready"], bool)
+    assert isinstance(ov_j["corpus"]["tong_dieu_van"], int)
+    assert "db_present" not in ov_j["corpus"]
+    assert "table_present" not in ov_j["corpus"]
+    assert "chi_tiet_corpus" not in ov_j["corpus"]
 
     # 3 route Thiết Bản trùng lặp với api/thiet_ban.py đã được gỡ bỏ
     assert client.post("/api/tam-thuc-thiet-ban/thiet-ban/kao-khac", json={"birth_datetime_local": "1984-05-10T08:00"}).status_code == 404

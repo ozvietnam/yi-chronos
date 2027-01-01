@@ -54,6 +54,7 @@ def _row_to_dict(r: sqlite3.Row) -> dict:
         "confidence": r["seq_confidence"],
         "do_tin": DO_TIN.get(r["seq_confidence"], r["seq_confidence"]),
         "page_pdf": r["page_pdf"],
+        "ban_in": "dị bản bổ sung" if r["seq_confidence"] == "di-ban" else "bản chính",
     }
 
 
