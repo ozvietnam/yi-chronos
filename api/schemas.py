@@ -405,9 +405,16 @@ class TuViCastRequest(BaseModel):
     include_interpretation: bool = True
     # True-solar-time correction (#35, optional, backward-compatible).
     birth_province: str | None = None
-    birth_longitude: float | None = None
+    birth_longitude: float | None = Field(default=None, ge=-180.0, le=180.0, allow_inf_nan=False)
 
     _norm_gender = field_validator("gender", mode="before")(normalize_gender_nfc)
+
+    @field_validator("birth_longitude", mode="before")
+    @classmethod
+    def _reject_bool_birth_longitude(cls, value: object) -> object:
+        if isinstance(value, bool):
+            raise ValueError("Kinh độ sinh không nhận giá trị boolean.")
+        return value
 
 
 # ── Birth Hour Quiz v2 schemas ─────────────────────────────────────────
