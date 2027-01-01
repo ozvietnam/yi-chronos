@@ -6,6 +6,7 @@ Ghi chú thực nghiệm: phân biệt Bắc Địa Từ (kim la bàn) và Bắc
 """
 from __future__ import annotations
 
+import math
 from typing import Any
 
 # Thứ tự 24 sơn thuận chiều kim đồng hồ, sơn đầu tiên "Tý" đặt tâm tại 0.0° (Bắc).
@@ -65,8 +66,14 @@ DIRECTION_VI_BY_QUAI: dict[str, str] = {
 }
 
 
+def _require_finite_deg(value: float, name: str) -> float:
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(float(value)):
+        raise ValueError(f"{name} phải là số hữu hạn hợp lệ: {value!r}")
+    return float(value)
+
+
 def normalize_deg(deg: float) -> float:
-    return float(deg) % 360.0
+    return _require_finite_deg(deg, "deg") % 360.0
 
 
 def _round_deg(deg: float) -> float:
@@ -94,7 +101,8 @@ def la_ban_lookup(deg: float, *, magnetic_declination_deg: float = 0.0) -> dict[
     (Hà Nội ~ -1.5°, TP.HCM ~ -0.5°) để quy đổi về Bắc Thiên Văn (True North).
     """
     raw_deg = normalize_deg(deg)
-    true_deg = normalize_deg(raw_deg + magnetic_declination_deg)
+    decl = _require_finite_deg(magnetic_declination_deg, "magnetic_declination_deg")
+    true_deg = normalize_deg(raw_deg + decl)
     shifted = (true_deg + 7.5) % 360.0
     idx = int(shifted // 15.0) % 24
     offset_in_son = (shifted % 15.0) - 7.5  # [-7.5, +7.5) so với tâm sơn

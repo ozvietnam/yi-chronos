@@ -26,6 +26,12 @@ MONSOON_WINDS: tuple[dict[str, Any], ...] = (
 )
 
 
+def _require_finite(value: float, name: str) -> float:
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(float(value)):
+        raise ValueError(f"{name} phải là số hữu hạn hợp lệ: {value!r}")
+    return float(value)
+
+
 def _ang_diff(a: float, b: float) -> float:
     d = abs((a % 360.0) - (b % 360.0))
     return min(d, 360.0 - d)
@@ -33,13 +39,16 @@ def _ang_diff(a: float, b: float) -> float:
 
 def solar_declination_deg(day_of_year: int) -> float:
     """Xích vĩ Mặt Trời δ(doy) xấp xỉ Cooper (±0,5°)."""
+    if isinstance(day_of_year, bool) or not isinstance(day_of_year, int):
+        raise ValueError(f"day_of_year phải là số nguyên: {day_of_year!r}")
     return 23.44 * math.sin(math.radians((360.0 / 365.0) * (day_of_year - 81)))
 
 
 def solar_noon_altitude(lat_deg: float, day_of_year: int) -> dict[str, Any]:
     """Độ cao & phương vị Mặt Trời đúng ngọ thiên văn tại vĩ độ `lat_deg` (Bắc dương)."""
+    lat = _require_finite(lat_deg, "lat_deg")
     delta = solar_declination_deg(day_of_year)
-    diff = lat_deg - delta
+    diff = lat - delta
     alt = 90.0 - abs(diff)
     azimuth_note = "Nam" if diff > 0.2 else ("Bắc" if diff < -0.2 else "Thiên đỉnh")
     return {
@@ -62,7 +71,10 @@ def analyze_building_physics(
     - `lat_deg`: vĩ độ (Hà Nội `21.03`, Đà Nẵng `16.05`, TP.HCM `10.82`).
     - `overhang_ratio`: tỷ lệ vươn mái hiên / chiều cao cửa sổ (mặc định `0.45`).
     """
-    deg = float(facing_deg) % 360.0
+    deg = _require_finite(facing_deg, "facing_deg") % 360.0
+    lat_deg = _require_finite(lat_deg, "lat_deg")
+    lon_deg = _require_finite(lon_deg, "lon_deg")
+    overhang_ratio = _require_finite(overhang_ratio, "overhang_ratio")
 
     # 1. Điểm bức xạ / quá nhiệt nắng chiều (đỉnh xấu quanh 255°–285°, thấp ở 135°–185°)
     dist_west_peak = _ang_diff(deg, 265.0)

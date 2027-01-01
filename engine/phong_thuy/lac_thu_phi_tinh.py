@@ -117,24 +117,34 @@ def count_all_3x3_magic_squares() -> int:
     return count
 
 
+def _require_int(value: Any, name: str) -> int:
+    if isinstance(value, bool) or not isinstance(value, int):
+        raise ValueError(f"{name} phải là số nguyên (không phải bool/chuỗi): {value!r}")
+    return value
+
+
 def van_of_year(year: int) -> int:
     """Tam Nguyên Cửu Vận (chu kỳ 180 năm, mốc Thượng Nguyên Vận 1 = 1864; Vận 9 = 2024–2043)."""
-    offset = (year - 1864) % 180
+    y = _require_int(year, "year")
+    offset = (y - 1864) % 180
     return (offset // 20) + 1
 
 
 def nien_tinh_center(year: int) -> int:
     """Niên tinh nhập Trung Cung theo năm tiết khí (2024=3, 2025=2, 2026=1, 2027=9)."""
-    return ((2027 - year) % 9) or 9
+    y = _require_int(year, "year")
+    return ((2027 - y) % 9) or 9
 
 
 def nguyet_tinh_center(year: int, solar_month_index: int) -> int:
     """Nguyệt tinh nhập Trung Cung. `solar_month_index`: 1=Dần (Lập Xuân) .. 12=Sửu."""
-    if not (1 <= int(solar_month_index) <= 12):
+    y = _require_int(year, "year")
+    m = _require_int(solar_month_index, "solar_month_index")
+    if not (1 <= m <= 12):
         raise ValueError(f"solar_month_index phải nằm trong 1..12: {solar_month_index!r}")
-    bi = (year - 4) % 12
+    bi = (y - 4) % 12
     yin_star = _MONTH_YIN_CENTER_BY_BRANCH_IDX[bi]
-    return ((yin_star - (solar_month_index - 1) - 1) % 9) + 1
+    return ((yin_star - (m - 1) - 1) % 9) + 1
 
 
 def fly_stars(center_star: int, *, reverse: bool = False) -> dict[int, int]:
@@ -148,9 +158,11 @@ def fly_stars(center_star: int, *, reverse: bool = False) -> dict[int, int]:
 
 def phi_tinh_chart(year: int, solar_month_index: int = 1) -> dict[str, Any]:
     """Dựng bàn Cửu Cung Phi Tinh (Vận · Niên · Nguyệt) kèm cờ phương vị tham chiếu."""
-    van = van_of_year(year)
-    yr_center = nien_tinh_center(year)
-    mo_center = nguyet_tinh_center(year, solar_month_index)
+    y = _require_int(year, "year")
+    m = _require_int(solar_month_index, "solar_month_index")
+    van = van_of_year(y)
+    yr_center = nien_tinh_center(y)
+    mo_center = nguyet_tinh_center(y, m)
 
     van_grid = fly_stars(van)
     yr_grid = fly_stars(yr_center)
