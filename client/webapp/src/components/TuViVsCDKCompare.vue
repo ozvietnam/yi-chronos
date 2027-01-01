@@ -35,7 +35,9 @@ const BRANCH_INFO = {
 let loadSeq = 0;
 async function parseJsonOk(resp) {
   if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-  return resp.json();
+  const d = await resp.json().catch(() => null);
+  if (!d || typeof d !== "object" || Array.isArray(d)) throw new Error("Dữ liệu đối chiếu không hợp lệ.");
+  return d;
 }
 async function loadCharts() {
   const seq = ++loadSeq;
