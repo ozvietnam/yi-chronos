@@ -689,6 +689,17 @@ const BRIDGES = [
     westView: "Chăm chút lời nói hằng ngày, gọi đúng tên cảm xúc và kiên nhẫn gom thêm vốn từ giúp giao tiếp sáng ấm.",
     action: "Hôm nay gọi đúng tên một cảm xúc tạm thời thay vì nói chung chung, rồi để một giây lắng trước khi đáp.",
   },
+  {
+    id: "giai-te-descartes",
+    short: "Gỡ điểm mù & Phương pháp",
+    eastSource: "Tuân Tử · Giải Tế",
+    eastQuote: "“Bị che mắt bởi một góc nhỏ mà mờ trước bức tranh lớn; đang ngờ hoặc rối lòng thì chưa vội chốt đúng hay sai.”",
+    eastView: "Giữ lòng rộng mở, tập trung và bình tĩnh; sống sáng rõ ngay lúc này thay vì vướng chuyện cũ hay lo xa.",
+    westSource: "René Descartes (1903)",
+    westQuote: "“Cẩn thận tránh vội vàng và định kiến; ưu tiên làm chủ chính mình thay vì đòi hỏi may rủi bên ngoài.”",
+    westView: "Tách nhỏ vấn đề phức tạp ra từng lớp, đi từ dễ đến sâu và rà soát đủ yếu tố trước khi kết luận.",
+    action: "Trước khi đánh giá bản thân hay ai hôm nay, kiểm đủ 3 điều: ánh sáng/giấc ngủ, ngữ cảnh nói chuyện và hành vi lặp lại.",
+  },
 ];
 
 const selectedId = ref("fold");

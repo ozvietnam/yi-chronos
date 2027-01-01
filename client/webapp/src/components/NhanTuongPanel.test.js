@@ -522,9 +522,9 @@ describe("NhanTuongPanel", () => {
     expect(sent.face.thieu_ngu).toBe(true);
     expect(sent.face.mode).toBe("svg");
 
-    // Đủ 124 liên kết tải PDF công cộng trong phần tài liệu, có bộ lọc Đông/Tây & ô tìm kiếm
+    // Đủ 126 liên kết tải PDF công cộng trong phần tài liệu, có bộ lọc Đông/Tây & ô tìm kiếm
     const pdfLinks = [...host.querySelectorAll(".nt-pdf-quicklinks a")];
-    expect(pdfLinks.length).toBe(124);
+    expect(pdfLinks.length).toBe(126);
     for (const a of pdfLinks) {
       expect(a.querySelector(".nt-pdf-title")?.textContent.trim().length).toBeGreaterThan(5);
       expect(a.querySelector(".nt-pdf-sub")?.textContent.trim().length).toBeGreaterThan(10);
@@ -534,10 +534,10 @@ describe("NhanTuongPanel", () => {
     expect(filterChips.length).toBe(3);
     filterChips[1].click();
     await nextTick();
-    expect(host.querySelectorAll(".nt-pdf-quicklinks a").length).toBe(62);
+    expect(host.querySelectorAll(".nt-pdf-quicklinks a").length).toBe(63);
     filterChips[2].click();
     await nextTick();
-    expect(host.querySelectorAll(".nt-pdf-quicklinks a").length).toBe(62);
+    expect(host.querySelectorAll(".nt-pdf-quicklinks a").length).toBe(63);
     const searchInput = host.querySelector("input.nt-pdf-search");
     searchInput.value = "Wundt";
     searchInput.dispatchEvent(new Event("input"));
@@ -563,7 +563,7 @@ describe("NhanTuongPanel", () => {
     searchInput.dispatchEvent(new Event("input"));
     filterChips[0].click();
     await nextTick();
-    expect(host.querySelectorAll(".nt-pdf-quicklinks a").length).toBe(124);
+    expect(host.querySelectorAll(".nt-pdf-quicklinks a").length).toBe(126);
 
     // Thẻ giải thích khoa học Đợt 6 gọn trong details, sạch mã máy
     const proof = host.querySelector(".nt-science-proof");
