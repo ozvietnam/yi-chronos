@@ -14,7 +14,7 @@ const props = defineProps({
   hideName: { type: Boolean, default: false },
 });
 
-const hasPerson = computed(() => !!activePerson.value);
+const hasPerson = computed(() => !!(activePerson.value && String(activePerson.value.birth_datetime_local || "").trim()));
 const list = computed(() => persons.value || []);
 
 function fmtBirth(bd) {

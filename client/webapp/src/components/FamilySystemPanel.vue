@@ -43,17 +43,16 @@ const CLASH_LABEL = {
   "neutral": "trung tính",
 };
 
-// Use shared store so other panels (PersonalQuai, GPS) pick up the same family.
-const members = sharedFamilyMembers;
+// Dùng bản nháp cục bộ để mở tab Gia đạo không tự tạo hồ sơ rỗng vào localStorage (YICHRONOS-344-P2-02).
+const members = ref(
+  sharedFamilyMembers.value.length > 0
+    ? sharedFamilyMembers.value.map((m) => ({ ...m }))
+    : [
+        { role: "self", name: "", birth_year: null, birth_datetime_local: "" },
+        { role: "spouse", name: "", birth_year: null, birth_datetime_local: "" },
+      ],
+);
 const weddingDatetime = sharedWedding;
-// Initialize with EMPTY skeleton (no hardcoded founder — privacy after 2026-05-27 audit).
-// User fills birth info per-session; data flows from auth-gated /api/auth/persons.
-if (members.value.length === 0) {
-  members.value = [
-    { role: "self", name: "", birth_year: null, birth_datetime_local: "" },
-    { role: "spouse", name: "", birth_year: null, birth_datetime_local: "" },
-  ];
-}
 const data = ref(null);
 const loading = ref(false);
 const errorMsg = ref("");
@@ -86,6 +85,12 @@ async function load() {
     if (cleanMembers.length === 0) {
       errorMsg.value = "Cần ít nhất 1 thành viên có tên + năm sinh";
       return;
+    }
+    const filledMembers = members.value.filter(
+      (m) => (m.birth_year && m.name) || m.birth_datetime_local,
+    );
+    if (filledMembers.length > 0) {
+      setFamily(filledMembers.map((m) => ({ ...m })), weddingDatetime.value || "");
     }
     const wedding = weddingDatetime.value
       ? (weddingDatetime.value.length === 16 ? weddingDatetime.value + ":00" : weddingDatetime.value)
