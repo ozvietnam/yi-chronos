@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-boethius-1897-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ The Consolation of Philosophy (H. R. James dịch, London: Elliot Stock, 1897) tại Book I Prose I–II, Book II Prose IV & VIII, Book III Prose VIII và Book IV Prose III về ánh mắt sáng rõ, tự chủ nội tâm, nghịch cảnh và giới hạn của mắt nhìn.",
+  "monographs": [
+    {
+      "slug": "bt-01-anh-mat-sang-va-khi-sac-tuoi-tinh",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Ánh mắt sáng rõ và sắc mặt đầy sinh khí hiện lên từ sự tỉnh táo nội tâm",
+      "title_zh": "Book I, Prose I (1897)",
+      "primary_source_url": "https://archive.org/details/consolationofphi00boetiala",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Her eyes were bright as fire, and of a more than human keenness ; her complexion was lively",
+      "summary_vi": "Khởi đầu kinh điển của Thần & Khí sắc trong văn học châu Âu: ngay khoảnh khắc Boethius mệt mỏi rũ xuống trong phòng giam, hình tượng Triết học hiện ra không bằng trang sức hào nhoáng mà bằng đôi mắt sáng rõ và sắc mặt tươi tỉnh đầy sức sống.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học cổ điển phương Tây bản dịch công cộng (Boethius, H. R. James dịch, London: Elliot Stock, 1897, Internet Archive). Chỉ dùng để đối chiếu quan điểm kinh điển về ánh mắt sáng rõ, tự nhận ra mình, làm chủ nội tâm, sức bền trước nghịch cảnh và nhìn xuyên vẻ đẹp bề ngoài — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Đây là hình tượng nghệ thuật triết học, không dùng để chấm điểm diện mạo thật.",
+      "author_context": {
+        "era_vi": "Thế kỷ VI (La Mã) — bản dịch tiếng Anh London: Elliot Stock, 1897 (Internet Archive)",
+        "authors_vi": "Boethius (The Consolation of Philosophy · H. R. James dịch, 1897)",
+        "foundational_axioms_vi": "Làm chủ chính mình là thứ không vận may nào lấy đi được; điều ta thấy 'đẹp' bề ngoài nhiều khi chỉ đến từ sự vội vàng của mắt nhìn; nghịch cảnh rèn tỉnh táo; việc thiện tự mang giá trị bền vững.",
+        "polemical_target_vi": "Nỗi chao đảo khi bám vào danh lợi bên ngoài, sự quên mất bản chất điềm tĩnh của chính mình lúc khó khăn và thói say mê vẻ ngoài nhất thời mà bỏ quên nội tâm."
+      }
+    },
+    {
+      "slug": "bt-02-xoa-lop-suong-quen-chinh-minh",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Lo âu làm ta tạm quên mất chính mình — lau sạch lớp sương mù thì trí nhớ sáng lại",
+      "title_zh": "Book I, Prose II (1897)",
+      "primary_source_url": "https://archive.org/details/consolationofphi00boetiala",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "has forgotten himself; he will easily recover his memory",
+      "summary_vi": "Tương thông sâu sắc với ngô tang ngã trong Trang Tử · Tề Vật Luận (#119): khi bị cuốn vào hoảng loạn hay tự trách, ta giống người có đôi mắt phủ sương nên nhìn mọi việc tối đi. Dừng lại thở chậm giúp sự sáng suốt sẵn có quay trở về.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học cổ điển phương Tây bản dịch công cộng (Boethius, H. R. James dịch, London: Elliot Stock, 1897, Internet Archive). Chỉ dùng để đối chiếu quan điểm kinh điển về ánh mắt sáng rõ, tự nhận ra mình, làm chủ nội tâm, sức bền trước nghịch cảnh và nhìn xuyên vẻ đẹp bề ngoài — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Nếu cảm giác mệt mỏi hoặc buồn kéo dài, nên nghỉ ngơi và tìm sự hỗ trợ y tế phù hợp.",
+      "author_context": {
+        "era_vi": "Thế kỷ VI (La Mã) — bản dịch tiếng Anh London: Elliot Stock, 1897 (Internet Archive)",
+        "authors_vi": "Boethius (The Consolation of Philosophy · H. R. James dịch, 1897)",
+        "foundational_axioms_vi": "Làm chủ chính mình là thứ không vận may nào lấy đi được; điều ta thấy 'đẹp' bề ngoài nhiều khi chỉ đến từ sự vội vàng của mắt nhìn; nghịch cảnh rèn tỉnh táo; việc thiện tự mang giá trị bền vững.",
+        "polemical_target_vi": "Nỗi chao đảo khi bám vào danh lợi bên ngoài, sự quên mất bản chất điềm tĩnh của chính mình lúc khó khăn và thói say mê vẻ ngoài nhất thời mà bỏ quên nội tâm."
+      }
+    },
+    {
+      "slug": "bt-03-lam-chu-chinh-minh-khong-gi-cuop-duoc",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Nếu biết làm chủ chính mình, bạn giữ được điều không may rủi nào lấy mất được",
+      "title_zh": "Book II, Prose IV (1897)",
+      "primary_source_url": "https://archive.org/details/consolationofphi00boetiala",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "thou art master of thyself, thou wilt possess that which thou wilt never be willing to lose, and which Fortune cannot take from thee.",
+      "summary_vi": "Câu nói trụ cột của cả cuốn An Ủi Của Triết Học: địa vị, khen chê hay một ngày đẹp–xấu đều có thể thay đổi, nhưng năng lực tự giữ lòng mình bình ổn thì luôn nằm ngay trong tầm tay ta.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học cổ điển phương Tây bản dịch công cộng (Boethius, H. R. James dịch, London: Elliot Stock, 1897, Internet Archive). Chỉ dùng để đối chiếu quan điểm kinh điển về ánh mắt sáng rõ, tự nhận ra mình, làm chủ nội tâm, sức bền trước nghịch cảnh và nhìn xuyên vẻ đẹp bề ngoài — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tự chủ không có nghĩa là kìm nén cảm xúc mà là hiểu và chuyển hóa dịu dàng.",
+      "author_context": {
+        "era_vi": "Thế kỷ VI (La Mã) — bản dịch tiếng Anh London: Elliot Stock, 1897 (Internet Archive)",
+        "authors_vi": "Boethius (The Consolation of Philosophy · H. R. James dịch, 1897)",
+        "foundational_axioms_vi": "Làm chủ chính mình là thứ không vận may nào lấy đi được; điều ta thấy 'đẹp' bề ngoài nhiều khi chỉ đến từ sự vội vàng của mắt nhìn; nghịch cảnh rèn tỉnh táo; việc thiện tự mang giá trị bền vững.",
+        "polemical_target_vi": "Nỗi chao đảo khi bám vào danh lợi bên ngoài, sự quên mất bản chất điềm tĩnh của chính mình lúc khó khăn và thói say mê vẻ ngoài nhất thời mà bỏ quên nội tâm."
+      }
+    },
+    {
+      "slug": "bt-04-nghich-canh-ren-su-tinh-tao",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Thời thuận dễ ru ngủ tâm trí, còn khó khăn rèn người biết tỉnh táo và sâu sắc",
+      "title_zh": "Book II, Prose VIII (1897)",
+      "primary_source_url": "https://archive.org/details/consolationofphi00boetiala",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "sober-minded, alert, and wary, by reason of the very discipline of adversity.",
+      "summary_vi": "Cùng nhịp với góc nhìn sinh ư ưu hoạn Á Đông: những lúc gặp thử thách vừa sức giúp ta bớt lệ thuộc vào lời tâng bốc bề nổi, rèn được ánh mắt tinh anh, vững vàng và biết trân trọng sự chân thành hơn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học cổ điển phương Tây bản dịch công cộng (Boethius, H. R. James dịch, London: Elliot Stock, 1897, Internet Archive). Chỉ dùng để đối chiếu quan điểm kinh điển về ánh mắt sáng rõ, tự nhận ra mình, làm chủ nội tâm, sức bền trước nghịch cảnh và nhìn xuyên vẻ đẹp bề ngoài — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Không lãng mạn hóa sự quá tải; nghỉ ngơi hợp lý luôn đi cùng quá trình học hỏi.",
+      "author_context": {
+        "era_vi": "Thế kỷ VI (La Mã) — bản dịch tiếng Anh London: Elliot Stock, 1897 (Internet Archive)",
+        "authors_vi": "Boethius (The Consolation of Philosophy · H. R. James dịch, 1897)",
+        "foundational_axioms_vi": "Làm chủ chính mình là thứ không vận may nào lấy đi được; điều ta thấy 'đẹp' bề ngoài nhiều khi chỉ đến từ sự vội vàng của mắt nhìn; nghịch cảnh rèn tỉnh táo; việc thiện tự mang giá trị bền vững.",
+        "polemical_target_vi": "Nỗi chao đảo khi bám vào danh lợi bên ngoài, sự quên mất bản chất điềm tĩnh của chính mình lúc khó khăn và thói say mê vẻ ngoài nhất thời mà bỏ quên nội tâm."
+      }
+    },
+    {
+      "slug": "bt-05-ve-dep-thuoc-ve-su-voi-cua-mat-nhin",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Điều khiến một vẻ ngoài có vẻ lộng lẫy lắm khi lại nằm ở giới hạn của đôi mắt đang nhìn",
+      "title_zh": "Book III, Prose VIII (1897)",
+      "primary_source_url": "https://archive.org/details/consolationofphi00boetiala",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "it is not thy own nature that makes thee seem beautiful, but the weakness of the eyes that see thee.",
+      "summary_vi": "Cú đối xứng đỉnh cao với thành tâm của Trang Tử · Tề Vật Luận (#119) khép cặp số 60: đừng đánh đồng giá trị con người với những lời khen chê ngoại hình thoáng qua — thứ ta tưởng 'đẹp hay xấu' trên ảnh tĩnh phần lớn do góc nhìn giới hạn của đôi mắt quan sát.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học cổ điển phương Tây bản dịch công cộng (Boethius, H. R. James dịch, London: Elliot Stock, 1897, Internet Archive). Chỉ dùng để đối chiếu quan điểm kinh điển về ánh mắt sáng rõ, tự nhận ra mình, làm chủ nội tâm, sức bền trước nghịch cảnh và nhìn xuyên vẻ đẹp bề ngoài — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tôn trọng vẻ đẹp tự nhiên riêng biệt của mỗi cá nhân qua từng giai đoạn tuổi tác.",
+      "author_context": {
+        "era_vi": "Thế kỷ VI (La Mã) — bản dịch tiếng Anh London: Elliot Stock, 1897 (Internet Archive)",
+        "authors_vi": "Boethius (The Consolation of Philosophy · H. R. James dịch, 1897)",
+        "foundational_axioms_vi": "Làm chủ chính mình là thứ không vận may nào lấy đi được; điều ta thấy 'đẹp' bề ngoài nhiều khi chỉ đến từ sự vội vàng của mắt nhìn; nghịch cảnh rèn tỉnh táo; việc thiện tự mang giá trị bền vững.",
+        "polemical_target_vi": "Nỗi chao đảo khi bám vào danh lợi bên ngoài, sự quên mất bản chất điềm tĩnh của chính mình lúc khó khăn và thói say mê vẻ ngoài nhất thời mà bỏ quên nội tâm."
+      }
+    },
+    {
+      "slug": "bt-06-viec-thien-tu-la-phan-thuong-ben-vung",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Việc ngay thẳng tự mang sẵn phần thưởng bình an bền bỉ bên trong chính nó",
+      "title_zh": "Book IV, Prose III (1897)",
+      "primary_source_url": "https://archive.org/details/consolationofphi00boetiala",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "goodness never lacks its reward",
+      "summary_vi": "Khép trọn cột mốc 120 ấn phẩm (60 Đông · 60 Tây): sống chân thành và tử tế không cần chờ danh hiệu bên ngoài — chính sự nhẹ lòng đó là nguồn dưỡng khí sắc sáng bền, giọng nói thật và nụ cười an nhiên suốt cả chặng đường dài.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học cổ điển phương Tây bản dịch công cộng (Boethius, H. R. James dịch, London: Elliot Stock, 1897, Internet Archive). Chỉ dùng để đối chiếu quan điểm kinh điển về ánh mắt sáng rõ, tự nhận ra mình, làm chủ nội tâm, sức bền trước nghịch cảnh và nhìn xuyên vẻ đẹp bề ngoài — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu triết học phục vụ nghiên cứu văn hóa và tự phản tư; không thay chẩn đoán y khoa.",
+      "author_context": {
+        "era_vi": "Thế kỷ VI (La Mã) — bản dịch tiếng Anh London: Elliot Stock, 1897 (Internet Archive)",
+        "authors_vi": "Boethius (The Consolation of Philosophy · H. R. James dịch, 1897)",
+        "foundational_axioms_vi": "Làm chủ chính mình là thứ không vận may nào lấy đi được; điều ta thấy 'đẹp' bề ngoài nhiều khi chỉ đến từ sự vội vàng của mắt nhìn; nghịch cảnh rèn tỉnh táo; việc thiện tự mang giá trị bền vững.",
+        "polemical_target_vi": "Nỗi chao đảo khi bám vào danh lợi bên ngoài, sự quên mất bản chất điềm tĩnh của chính mình lúc khó khăn và thói say mê vẻ ngoài nhất thời mà bỏ quên nội tâm."
+      }
+    }
+  ]
+}

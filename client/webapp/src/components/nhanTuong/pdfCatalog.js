@@ -1,4 +1,4 @@
-// Danh mục tường minh 112 ấn phẩm PDF cổ điển công cộng (56 Á Đông · 56 Phương Tây · trọn 20/20 Luận Ngữ).
+// Danh mục tường minh 120 ấn phẩm PDF cổ điển công cộng (60 Á Đông · 60 Phương Tây · trọn 20/20 Luận Ngữ).
 export const PDF_CATALOG = [
   {
     "id": "nhan-tuong-linh-khu-ngu-sac-pd",
@@ -671,5 +671,53 @@ export const PDF_CATALOG = [
     "tradition": "tay",
     "title": "Holmes · Breakfast-Table (1889)",
     "sub": "9 tr A5 · Ba phiên bản góc nhìn, lắng nghe linh hoạt & lịch thiệp"
+  },
+  {
+    "id": "nhan-tuong-manh-tu-cao-tu-ha-pd",
+    "tradition": "dong",
+    "title": "Mạnh Tử · Cáo Tử Hạ",
+    "sub": "8 tr A5 · Xét gốc trước ngọn, đa dạng đường thiện & tâm hiện qua sắc–thanh"
+  },
+  {
+    "id": "nhan-tuong-xenophon-1899-pd",
+    "tradition": "tay",
+    "title": "Xenophon · Ánh Mắt & Tự Soi (1899)",
+    "sub": "8 tr A5 · Ánh mắt chiếu tâm ý, cử chỉ động & lời nhắc tự hiểu mình"
+  },
+  {
+    "id": "nhan-tuong-trang-tu-tieu-dao-du-pd",
+    "tradition": "dong",
+    "title": "Trang Tử · Tiêu Dao Du",
+    "sub": "8 tr A5 · Tích dày nền tảng, phân định trong ngoài & đặt đúng chỗ"
+  },
+  {
+    "id": "nhan-tuong-kempis-1884-pd",
+    "tradition": "tay",
+    "title": "Thomas à Kempis · Noi Gương (1884)",
+    "sub": "8 tr A5 · Khiêm nhường tự biết, giữ bình an & ý định giản dị"
+  },
+  {
+    "id": "nhan-tuong-manh-tu-cong-ton-suu-ha-pd",
+    "tradition": "dong",
+    "title": "Mạnh Tử · Công Tôn Sửu Hạ",
+    "sub": "8 tr A5 · Lòng người đồng thuận, sửa sai minh bạch & đọc sắc mặt"
+  },
+  {
+    "id": "nhan-tuong-kropotkin-1902-pd",
+    "tradition": "tay",
+    "title": "Peter Kropotkin · Tương Trợ (1902)",
+    "sub": "8 tr A5 · Hợp tác bền bỉ, lòng trắc ẩn & sẻ chia cộng đồng"
+  },
+  {
+    "id": "nhan-tuong-trang-tu-te-vat-luan-pd",
+    "tradition": "dong",
+    "title": "Trang Tử · Tề Vật Luận",
+    "sub": "8 tr A5 · Quên cái tôi cố chấp, soi lại định kiến & sống song hành"
+  },
+  {
+    "id": "nhan-tuong-boethius-1897-pd",
+    "tradition": "tay",
+    "title": "Boethius · Triết Học An Ủi (1897)",
+    "sub": "8 tr A5 · Làm chủ chính mình, giới hạn mắt nhìn & việc thiện bền"
   }
 ];

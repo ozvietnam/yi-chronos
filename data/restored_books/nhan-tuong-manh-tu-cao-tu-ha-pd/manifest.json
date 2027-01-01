@@ -1,0 +1,21 @@
+{
+  "book_id": "nhan-tuong-manh-tu-cao-tu-ha-pd",
+  "title_vi": "Mạnh Tử · Cáo Tử Hạ (Gốc Rễ & Sắc–Thanh)",
+  "title_orig": "孟子 · 告子下",
+  "author": "Mạnh Tử & môn đệ (Cáo Tử Hạ · Song ngữ Hán–Việt)",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "zh",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-manh-tu-cao-tu-ha-v1.0.pdf",
+  "sources_http_200": [
+    "https://zh.wikisource.org/w/index.php?title=孟子/告子下&oldid=2637005"
+  ],
+  "monograph_count": 6,
+  "total_pages": 8,
+  "pdf_pages": 8,
+  "pdf_bytes": 316843,
+  "chars": 5395
+}

@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-kropotkin-1902-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Mutual Aid: A Factor of Evolution (New York: McClure, Phillips & Co., 1902) tại Introduction, Chapter I–II, Chapter VII–VIII và Conclusion. Chủ động loại bỏ Chapter III–IV chứa thuật ngữ cổ lỗi thời.",
+  "monographs": [
+    {
+      "slug": "kp1902-01-phan-xa-tinh-dong-loai",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Khi thấy nhà hàng xóm cháy, ta vội xách xô nước chạy sang nhờ bản năng gắn kết con người",
+      "title_zh": "Introduction, p. xiii (1902)",
+      "primary_source_url": "https://archive.org/details/cu31924030243640",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "feeling or instinct of human solidarity and sociability which moves me.",
+      "summary_vi": "Tương thông sâu sắc với thiên thời bất như địa lợi, địa lợi bất như nhân hòa của Mạnh Tử · Công Tôn Sửu Hạ (#117): con người không hành động chỉ vì lợi ích riêng lẻ — sâu bên dưới vẫn luôn có phản xạ gắn kết và sẵn sàng giúp đỡ khi nhìn thấy người bên cạnh gặp khó.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu lịch sử khoa học xã hội công cộng (Peter Kropotkin, New York: McClure, Phillips & Co., 1902, Internet Archive). Đã chủ động loại bỏ hoàn toàn các chương chứa thuật ngữ cổ lỗi thời (Chapter III–IV). Chỉ dùng để đối chiếu góc nhìn kinh điển về tương trợ, hợp tác cộng đồng và lòng trắc ẩn trong đời sống thường nhật — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Lòng tương trợ luôn đẹp nhất khi đi kèm ranh giới tôn trọng và sự tự nguyện.",
+      "author_context": {
+        "era_vi": "Đầu thế kỷ XX — bản in New York: McClure, Phillips & Co., 1902 (Internet Archive)",
+        "authors_vi": "Peter Kropotkin (Mutual Aid: A Factor of Evolution · 1902)",
+        "foundational_axioms_vi": "Tương trợ bền ngang với cạnh tranh; sự gắn kết cộng đồng nuôi dưỡng thói quen tốt và sức sống dài lâu; lòng chia sẻ trong đời thường quan trọng hơn lời nói hoa mỹ.",
+        "polemical_target_vi": "Góc nhìn đơn chiều chỉ thấy tranh giành cá nhân mà bỏ quên mạng lưới hợp tác, sự cảm thông và nếp nâng đỡ lẫn nhau trong tự nhiên lẫn xã hội."
+      }
+    },
+    {
+      "slug": "kp1902-02-tuong-tro-la-quy-luat-ben-bi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Hỗ trợ lẫn nhau cũng là một quy luật sống mạnh mẽ ngang với cạnh tranh cá nhân",
+      "title_zh": "Chapter I · Mutual Aid Among Animals (1902)",
+      "primary_source_url": "https://archive.org/details/cu31924030243640",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "mutual aid is as much a law of animal life as mutual struggle",
+      "summary_vi": "Mở rộng góc nhìn cho người hay căng thẳng vì lo thua thiệt: ngay trong tự nhiên, sự nâng đỡ đồng loại nuôi dưỡng những thói quen bền bỉ nhất. Khi ta bớt sống trong tâm thế phòng thủ liên tục, vai buông nhẹ và ánh mắt bớt sắc lạnh ngay.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu lịch sử khoa học xã hội công cộng (Peter Kropotkin, New York: McClure, Phillips & Co., 1902, Internet Archive). Đã chủ động loại bỏ hoàn toàn các chương chứa thuật ngữ cổ lỗi thời (Chapter III–IV). Chỉ dùng để đối chiếu góc nhìn kinh điển về tương trợ, hợp tác cộng đồng và lòng trắc ẩn trong đời sống thường nhật — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Đọc như tư liệu lịch sử khoa học xã hội đầu thế kỷ XX, cập nhật cùng tri thức hiện đại.",
+      "author_context": {
+        "era_vi": "Đầu thế kỷ XX — bản in New York: McClure, Phillips & Co., 1902 (Internet Archive)",
+        "authors_vi": "Peter Kropotkin (Mutual Aid: A Factor of Evolution · 1902)",
+        "foundational_axioms_vi": "Tương trợ bền ngang với cạnh tranh; sự gắn kết cộng đồng nuôi dưỡng thói quen tốt và sức sống dài lâu; lòng chia sẻ trong đời thường quan trọng hơn lời nói hoa mỹ.",
+        "polemical_target_vi": "Góc nhìn đơn chiều chỉ thấy tranh giành cá nhân mà bỏ quên mạng lưới hợp tác, sự cảm thông và nếp nâng đỡ lẫn nhau trong tự nhiên lẫn xã hội."
+      }
+    },
+    {
+      "slug": "kp1902-03-long-trac-an-trong-tu-nhien",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Nhiều ghi chép tự nhiên cho thấy lòng thương cảm xuất hiện cả ở loài vật sống tự do",
+      "title_zh": "Chapter II · Mutual Aid Among Animals (continued, 1902)",
+      "primary_source_url": "https://archive.org/details/cu31924030243640",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "facts of compassion between wild animals at liberty.",
+      "summary_vi": "Góc nhìn ấm áp nối liền nhân hòa của Mạnh Tử (#117): sự cảm thông không phải lớp mặt nạ xã giao bên ngoài mà bén rễ rất sâu trong đời sống chung — thể hiện rõ nhất qua cách ta đối xử dịu dàng với người yếu thế hơn mình lúc không ai nhìn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu lịch sử khoa học xã hội công cộng (Peter Kropotkin, New York: McClure, Phillips & Co., 1902, Internet Archive). Đã chủ động loại bỏ hoàn toàn các chương chứa thuật ngữ cổ lỗi thời (Chapter III–IV). Chỉ dùng để đối chiếu góc nhìn kinh điển về tương trợ, hợp tác cộng đồng và lòng trắc ẩn trong đời sống thường nhật — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Cảm thông đi đôi với tỉnh táo, không để bị dẫn dắt bởi thông tin chưa kiểm chứng.",
+      "author_context": {
+        "era_vi": "Đầu thế kỷ XX — bản in New York: McClure, Phillips & Co., 1902 (Internet Archive)",
+        "authors_vi": "Peter Kropotkin (Mutual Aid: A Factor of Evolution · 1902)",
+        "foundational_axioms_vi": "Tương trợ bền ngang với cạnh tranh; sự gắn kết cộng đồng nuôi dưỡng thói quen tốt và sức sống dài lâu; lòng chia sẻ trong đời thường quan trọng hơn lời nói hoa mỹ.",
+        "polemical_target_vi": "Góc nhìn đơn chiều chỉ thấy tranh giành cá nhân mà bỏ quên mạng lưới hợp tác, sự cảm thông và nếp nâng đỡ lẫn nhau trong tự nhiên lẫn xã hội."
+      }
+    },
+    {
+      "slug": "kp1902-04-hop-tac-trong-lao-dong-hang-ngay",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Người dân ở nhiều làng quê cùng mua đồng cỏ, cùng làm chung để đời sống nhẹ gánh hơn",
+      "title_zh": "Chapter VII · Mutual Aid Amongst Ourselves (1902)",
+      "primary_source_url": "https://archive.org/details/cu31924030243640",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "agricultural co-operation altogether spreads in Switzerland with the greatest ease.",
+      "summary_vi": "Đặt lý thuyết xuống mặt đất bình dị giống câu chuyện chăn trâu dê tìm cỏ rơm trong Mạnh Tử (#117): uy tín thật không nằm ở dáng vẻ đứng cao, mà hiện rõ qua những công việc chung hằng ngày nơi mỗi người gánh phần mình minh bạch.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu lịch sử khoa học xã hội công cộng (Peter Kropotkin, New York: McClure, Phillips & Co., 1902, Internet Archive). Đã chủ động loại bỏ hoàn toàn các chương chứa thuật ngữ cổ lỗi thời (Chapter III–IV). Chỉ dùng để đối chiếu góc nhìn kinh điển về tương trợ, hợp tác cộng đồng và lòng trắc ẩn trong đời sống thường nhật — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Chỉ trích dẫn ví dụ hợp tác sinh hoạt bình thường từ các chương xã hội cận đại.",
+      "author_context": {
+        "era_vi": "Đầu thế kỷ XX — bản in New York: McClure, Phillips & Co., 1902 (Internet Archive)",
+        "authors_vi": "Peter Kropotkin (Mutual Aid: A Factor of Evolution · 1902)",
+        "foundational_axioms_vi": "Tương trợ bền ngang với cạnh tranh; sự gắn kết cộng đồng nuôi dưỡng thói quen tốt và sức sống dài lâu; lòng chia sẻ trong đời thường quan trọng hơn lời nói hoa mỹ.",
+        "polemical_target_vi": "Góc nhìn đơn chiều chỉ thấy tranh giành cá nhân mà bỏ quên mạng lưới hợp tác, sự cảm thông và nếp nâng đỡ lẫn nhau trong tự nhiên lẫn xã hội."
+      }
+    },
+    {
+      "slug": "kp1902-05-se-chia-tu-nhung-dieu-nho-nhat",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Tinh thần sẻ chia hiện sáng nhất trong từng ổ bánh nhỏ gửi cho hàng xóm lúc khó khăn",
+      "title_zh": "Chapter VIII · Mutual Aid Amongst Ourselves (continued, 1902)",
+      "primary_source_url": "https://archive.org/details/cu31924030243640",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "the last loaf of bread being always shared with neighbours",
+      "summary_vi": "Mối liên hệ sâu sắc giữa nhân cách và khí sắc: những con người quen sẻ chia không chờ đủ đầy mới mở lòng thường giữ được nét mặt gần gũi, dễ mến và ít bị gặm nhấm bởi sự đố kỵ hay lo âu giữ khư khư.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu lịch sử khoa học xã hội công cộng (Peter Kropotkin, New York: McClure, Phillips & Co., 1902, Internet Archive). Đã chủ động loại bỏ hoàn toàn các chương chứa thuật ngữ cổ lỗi thời (Chapter III–IV). Chỉ dùng để đối chiếu góc nhìn kinh điển về tương trợ, hợp tác cộng đồng và lòng trắc ẩn trong đời sống thường nhật — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Giúp đỡ người khác trong phạm vi bền vững để chính mình cũng không kiệt sức.",
+      "author_context": {
+        "era_vi": "Đầu thế kỷ XX — bản in New York: McClure, Phillips & Co., 1902 (Internet Archive)",
+        "authors_vi": "Peter Kropotkin (Mutual Aid: A Factor of Evolution · 1902)",
+        "foundational_axioms_vi": "Tương trợ bền ngang với cạnh tranh; sự gắn kết cộng đồng nuôi dưỡng thói quen tốt và sức sống dài lâu; lòng chia sẻ trong đời thường quan trọng hơn lời nói hoa mỹ.",
+        "polemical_target_vi": "Góc nhìn đơn chiều chỉ thấy tranh giành cá nhân mà bỏ quên mạng lưới hợp tác, sự cảm thông và nếp nâng đỡ lẫn nhau trong tự nhiên lẫn xã hội."
+      }
+    },
+    {
+      "slug": "kp1902-06-thuc-hanh-tuong-tro-nuoi-duong-tien-bo",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Khi việc hỗ trợ lẫn nhau phát triển sâu rộng, cả cộng đồng có thêm điều kiện tiến bước bền lâu",
+      "title_zh": "Conclusion (1902)",
+      "primary_source_url": "https://archive.org/details/cu31924030243640",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "the practice of mutual aid has attained the greatest development",
+      "summary_vi": "Khép cặp thứ 59 bằng lời nhắc thiết thực: dù ở gia đình, lớp học hay nơi làm việc, tập quán tương trợ — lắng nghe bối cảnh trước khi trách móc, minh bạch khi sửa lỗi — chính là môi trường tốt nhất để mọi nét mặt bớt mệt và thêm sáng rõ.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu lịch sử khoa học xã hội công cộng (Peter Kropotkin, New York: McClure, Phillips & Co., 1902, Internet Archive). Đã chủ động loại bỏ hoàn toàn các chương chứa thuật ngữ cổ lỗi thời (Chapter III–IV). Chỉ dùng để đối chiếu góc nhìn kinh điển về tương trợ, hợp tác cộng đồng và lòng trắc ẩn trong đời sống thường nhật — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu lịch sử văn hóa phục vụ nghiên cứu và tự phản tư; không thay chẩn đoán y khoa.",
+      "author_context": {
+        "era_vi": "Đầu thế kỷ XX — bản in New York: McClure, Phillips & Co., 1902 (Internet Archive)",
+        "authors_vi": "Peter Kropotkin (Mutual Aid: A Factor of Evolution · 1902)",
+        "foundational_axioms_vi": "Tương trợ bền ngang với cạnh tranh; sự gắn kết cộng đồng nuôi dưỡng thói quen tốt và sức sống dài lâu; lòng chia sẻ trong đời thường quan trọng hơn lời nói hoa mỹ.",
+        "polemical_target_vi": "Góc nhìn đơn chiều chỉ thấy tranh giành cá nhân mà bỏ quên mạng lưới hợp tác, sự cảm thông và nếp nâng đỡ lẫn nhau trong tự nhiên lẫn xã hội."
+      }
+    }
+  ]
+}

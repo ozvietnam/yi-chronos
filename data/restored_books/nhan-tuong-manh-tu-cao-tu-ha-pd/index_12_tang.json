@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-manh-tu-cao-tu-ha-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Mạnh Tử · Cáo Tử Hạ (zh.wikisource.org revid=2637005) về xét gốc trước ngọn, từ hành hậu trưởng giả, bất đồng đạo nhi đồng nhân, động tâm nhẫn tính và trưng ư sắc phát ư thanh.",
+  "monographs": [
+    {
+      "slug": "cth-01-xet-goc-dung-so-ngon",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Không đo nền gốc mà chỉ so đầu ngọn thì mẩu gỗ một tấc cũng có thể cao hơn lầu",
+      "title_zh": "告子下 · 不揣其本而齊其末",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=孟子/告子下&oldid=2637005",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "不揣其本，而齊其末，方寸之木可使高於岑樓。",
+      "summary_vi": "Nguyên tắc phương pháp sắc bén nhất cho mọi góc nhìn nhân tướng: đừng tách rời một đường nét nhỏ trên mặt hay bàn tay rồi so vội với kết quả lớn. Luôn xét từ nền gốc thói quen, giấc ngủ và hành vi lâu dài trước khi nhận xét chi tiết.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Mạnh Tử · Cáo Tử Hạ, zh.wikisource.org). Chỉ dùng để tự quán sát nền gốc thay vì so tiểu tiết, bước đi chậm rãi tôn trọng, nhiều con đường cùng hướng thiện và cách tâm ý hiện qua sắc mặt giọng nói — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Mọi biểu hiện bề ngoài đều phải đặt trong toàn cảnh hoàn cảnh sống của người đó.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (thế kỷ IV TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Mạnh Tử & môn đệ (Cáo Tử Hạ · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Đừng bỏ gốc so ngọn; bắt tay làm mới thấy mình có sức; khác đường mà cùng tấm lòng nhân; điều nghĩ trong lòng hiện dần lên sắc mặt và giọng nói.",
+        "polemical_target_vi": "Thói cắt khúc tiểu tiết để đánh giá lệch, sự thụ động đổ lỗi do bẩm sinh và lối ép mọi người phải giống hệt nhau một cách cứng nhắc."
+      }
+    },
+    {
+      "slug": "cth-02-buoc-di-cham-va-lam-that",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Đi chậm phía sau bậc lớn tuổi chẳng phải điều không làm được mà do ta có chọn làm không",
+      "title_zh": "告子下 · 徐行後長者",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=孟子/告子下&oldid=2637005",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "徐行後長者，謂之弟；疾行先長者，謂之不弟。夫徐行者，豈人所不能哉？所不為也。",
+      "summary_vi": "Cú đánh thẳng vào lối đổ lỗi cho dáng vẻ bẩm sinh: tư thế đi lại khoan thai, biết nhường bước và lắng nghe trước không cần năng khiếu kỳ lạ gì — đó hoàn toàn là lựa chọn rèn luyện Tình thái hằng ngày.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Mạnh Tử · Cáo Tử Hạ, zh.wikisource.org). Chỉ dùng để tự quán sát nền gốc thay vì so tiểu tiết, bước đi chậm rãi tôn trọng, nhiều con đường cùng hướng thiện và cách tâm ý hiện qua sắc mặt giọng nói — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Kính trọng người lớn tuổi đi cùng sự trân trọng bình đẳng với mọi thế hệ.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (thế kỷ IV TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Mạnh Tử & môn đệ (Cáo Tử Hạ · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Đừng bỏ gốc so ngọn; bắt tay làm mới thấy mình có sức; khác đường mà cùng tấm lòng nhân; điều nghĩ trong lòng hiện dần lên sắc mặt và giọng nói.",
+        "polemical_target_vi": "Thói cắt khúc tiểu tiết để đánh giá lệch, sự thụ động đổ lỗi do bẩm sinh và lối ép mọi người phải giống hệt nhau một cách cứng nhắc."
+      }
+    },
+    {
+      "slug": "cth-03-khac-duong-cung-mot-tam-nhan",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Nhiều con đường sống khác nhau nhưng cùng hướng về lòng nhân — sao bắt phải giống hệt nhau",
+      "title_zh": "告子下 · 君子亦仁而已矣何必同",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=孟子/告子下&oldid=2637005",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "三子者不同道，其趨一也。一者何也？曰仁也。君子亦仁而已矣，何必同？",
+      "summary_vi": "Lời giải phóng tuyệt đẹp trước mọi bảng mẫu ngoại hình hay phong thái cứng nhắc: có người nghiêm tĩnh điềm đạm, có người linh hoạt hòa đồng, miễn giữ lòng nhân và sự trung thực thì mỗi phong cách đều có vẻ đẹp riêng đáng trân trọng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Mạnh Tử · Cáo Tử Hạ, zh.wikisource.org). Chỉ dùng để tự quán sát nền gốc thay vì so tiểu tiết, bước đi chậm rãi tôn trọng, nhiều con đường cùng hướng thiện và cách tâm ý hiện qua sắc mặt giọng nói — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Đa dạng phong cách vẫn cần sự tôn trọng lẫn nhau và giữ cam kết chung.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (thế kỷ IV TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Mạnh Tử & môn đệ (Cáo Tử Hạ · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Đừng bỏ gốc so ngọn; bắt tay làm mới thấy mình có sức; khác đường mà cùng tấm lòng nhân; điều nghĩ trong lòng hiện dần lên sắc mặt và giọng nói.",
+        "polemical_target_vi": "Thói cắt khúc tiểu tiết để đánh giá lệch, sự thụ động đổ lỗi do bẩm sinh và lối ép mọi người phải giống hệt nhau một cách cứng nhắc."
+      }
+    },
+    {
+      "slug": "cth-04-vuot-kho-ren-ban-linh",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Đi qua khó khăn giúp tâm trí vững vàng và mở rộng sức bền vốn chưa thấy trước đó",
+      "title_zh": "告子下 · 動心忍性曾益其所不能",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=孟子/告子下&oldid=2637005",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "所以動心忍性，曾益其所不能。",
+      "summary_vi": "Nhìn lại những giai đoạn vất vả với ánh mắt nhẹ hơn: gian nan vừa phải không phải dấu xấu trên mặt hay số phận cố định, mà là bài tập rèn Thần cốt — giúp ánh mắt sâu lắng và giọng nói chắc chắn hơn sau mỗi lần vượt qua.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Mạnh Tử · Cáo Tử Hạ, zh.wikisource.org). Chỉ dùng để tự quán sát nền gốc thay vì so tiểu tiết, bước đi chậm rãi tôn trọng, nhiều con đường cùng hướng thiện và cách tâm ý hiện qua sắc mặt giọng nói — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Gian nan không thay thế việc chăm sóc giấc ngủ, nghỉ ngơi và tìm sự giúp đỡ khi quá sức.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (thế kỷ IV TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Mạnh Tử & môn đệ (Cáo Tử Hạ · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Đừng bỏ gốc so ngọn; bắt tay làm mới thấy mình có sức; khác đường mà cùng tấm lòng nhân; điều nghĩ trong lòng hiện dần lên sắc mặt và giọng nói.",
+        "polemical_target_vi": "Thói cắt khúc tiểu tiết để đánh giá lệch, sự thụ động đổ lỗi do bẩm sinh và lối ép mọi người phải giống hệt nhau một cách cứng nhắc."
+      }
+    },
+    {
+      "slug": "cth-05-hien-qua-sac-mat-va-tieng-noi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Khi điều nghĩ lắng sâu rồi mới hiện ra sắc mặt, phát ra tiếng nói để người nghe hiểu rõ",
+      "title_zh": "告子下 · 徵於色發於聲而後喻",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=孟子/告子下&oldid=2637005",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "困於心，衡於慮，而後作。徵於色，發於聲，而後喻。",
+      "summary_vi": "Mối nối lịch sử tuyệt vời gặp thẳng cuộc đối thoại giữa Socrates và Parrhasius trong Xenophon (1899) (#114): Tâm ý chuyển động bên trong rồi mới chiếu lên Khí sắc và Thanh âm bên ngoài — luôn đi từ trong ra ngoài chứ không thể cắt ngược.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Mạnh Tử · Cáo Tử Hạ, zh.wikisource.org). Chỉ dùng để tự quán sát nền gốc thay vì so tiểu tiết, bước đi chậm rãi tôn trọng, nhiều con đường cùng hướng thiện và cách tâm ý hiện qua sắc mặt giọng nói — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Chỉ đọc biểu hiện sắc mặt và giọng nói trong bối cảnh cụ thể, tránh suy đoán động cơ xa xôi.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (thế kỷ IV TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Mạnh Tử & môn đệ (Cáo Tử Hạ · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Đừng bỏ gốc so ngọn; bắt tay làm mới thấy mình có sức; khác đường mà cùng tấm lòng nhân; điều nghĩ trong lòng hiện dần lên sắc mặt và giọng nói.",
+        "polemical_target_vi": "Thói cắt khúc tiểu tiết để đánh giá lệch, sự thụ động đổ lỗi do bẩm sinh và lối ép mọi người phải giống hệt nhau một cách cứng nhắc."
+      }
+    },
+    {
+      "slug": "cth-06-tinh-tao-trong-yen-on",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Giữ sự tỉnh thức ngay cả khi mọi việc đang êm ấm để không đánh mất nếp rèn tốt",
+      "title_zh": "告子下 · 生於憂患而死於安樂",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=孟子/告子下&oldid=2637005",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "然後知生於憂患，而死於安樂也。",
+      "summary_vi": "Khép cặp thứ 57 bằng lời nhắc dịu dàng về Tâm & Ngôn hành: lúc thuận lợi đừng buông lỏng giờ ngủ, bỏ thói quen đi bộ hay quên lắng nghe người bên cạnh. Chính sự đều đặn nhẹ nhàng lúc bình yên giữ khí sắc sáng bền qua nhiều năm.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Mạnh Tử · Cáo Tử Hạ, zh.wikisource.org). Chỉ dùng để tự quán sát nền gốc thay vì so tiểu tiết, bước đi chậm rãi tôn trọng, nhiều con đường cùng hướng thiện và cách tâm ý hiện qua sắc mặt giọng nói — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu kinh điển phục vụ nghiên cứu văn hóa và tự phản tư; không thay chẩn đoán y khoa.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (thế kỷ IV TCN) — văn bản Hán cổ trên zh.wikisource.org",
+        "authors_vi": "Mạnh Tử & môn đệ (Cáo Tử Hạ · Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Đừng bỏ gốc so ngọn; bắt tay làm mới thấy mình có sức; khác đường mà cùng tấm lòng nhân; điều nghĩ trong lòng hiện dần lên sắc mặt và giọng nói.",
+        "polemical_target_vi": "Thói cắt khúc tiểu tiết để đánh giá lệch, sự thụ động đổ lỗi do bẩm sinh và lối ép mọi người phải giống hệt nhau một cách cứng nhắc."
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "book_id": "nhan-tuong-kempis-1884-pd",
+  "title_vi": "Thomas à Kempis · Noi Gương Nội Tâm (1884)",
+  "title_orig": "Of the Imitation of Christ (1884)",
+  "author": "Thomas à Kempis (bản in Boston 1884 · Song ngữ Anh–Việt)",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "en",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-kempis-1884-v1.0.pdf",
+  "sources_http_200": [
+    "https://archive.org/details/ofimitationofchr00thom_4"
+  ],
+  "monograph_count": 6,
+  "total_pages": 8,
+  "pdf_pages": 8,
+  "pdf_bytes": 265035,
+  "chars": 5938
+}
