@@ -4149,7 +4149,7 @@ def hermes_deep_reading_enqueue(req: DeepReadingWebRequest, http_request: Reques
         )
         return {"status": "processing", "job_id": job_id}
     except Exception as e:
-        logging.getLogger(__name__).warning("deep-reading enqueue failed (broker?): %s", e)
+        logging.getLogger(__name__).warning("deep-reading enqueue failed (broker?) (%s)", type(e).__name__)
         raise HTTPException(503, "Máy viết bài tạm chưa sẵn sàng. Bạn thử lại sau ít phút, ví chưa bị trừ xu.")
 
 

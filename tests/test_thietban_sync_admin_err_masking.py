@@ -63,6 +63,7 @@ def test_sync_duyen_tho_and_admin_bulk_mask_raw_exceptions() -> None:
         assert sentinel not in res_sync.json()["error"]
 
     with (
+        patch("api.auth.require_owner", return_value={"user_id": 1, "role": "owner"}),
         patch.object(admin_mod, "require_owner", return_value={"user_id": 1, "role": "owner"}),
         patch.object(admin_mod, "admin_suspend_user", side_effect=boom),
         patch.object(admin_mod, "_record_audit", return_value=None),
