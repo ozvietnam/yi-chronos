@@ -44,6 +44,7 @@ def test_bat_tu_thuc_chung_pdf_v2_quality_and_hygiene() -> None:
     md_leaks = _DEV_LEAK_RE.findall(md_text)
     assert md_leaks == [], f"Dev leak in content.md: {md_leaks[:10]}"
     assert re.findall(r"[A-Za-z0-9_./-]+\.py\b", md_text) == [], "Còn tên tệp .py trong content.md"
+    assert re.findall(r"[A-Za-z0-9_./-]+\.md\b", md_text, flags=re.I) == [], "Còn tên tệp .md trong content.md"
 
     if fitz is None:
         return
@@ -81,13 +82,19 @@ def test_bat_tu_thuc_chung_pdf_v2_quality_and_hygiene() -> None:
                 max_tbl_w = d["rect"].width
 
     assert pdf_leaks == [], f"Dev leak in PDF: {pdf_leaks[:10]}"
+    full_text = "\n".join(p.get_text("text") for p in doc)
+    pdf_md_leaks = re.findall(r"[A-Za-z0-9_./-]+\.md\b", full_text, flags=re.I)
+    assert pdf_md_leaks == [], f"Còn tên tệp .md trong PDF: {pdf_md_leaks[:10]}"
+    assert re.findall(r"\.md(?![A-Za-z0-9_])", re.sub(r"\s+", "", full_text), flags=re.I) == [], (
+        "Còn đuôi tệp .md bị ngắt dòng trong PDF"
+    )
     assert file_uris == [], file_uris[:5]
     assert last_resort_fonts == [], last_resort_fonts[:5]
     # Khóa chống hồi quy Menlo / ToUnicode <> / Devanagari-Bengali-Gurmukhi (hậu #736/#780)
     bad_glyph_re = re.compile(
         r"[\x80-\x9f\u00a4\u00ac\u00b6\u00c5\u0162\u0163\u0172\u0780-\u0aff\u25cc\ufffd\ufe0e\ufe0f]"
     )
-    bad_glyphs = bad_glyph_re.findall("\n".join(p.get_text("text") for p in doc))
+    bad_glyphs = bad_glyph_re.findall(full_text)
     assert bad_glyphs == [], f"PDF contains broken glyphs: {bad_glyphs[:10]}"
     empty_touni = 0
     for xref in range(1, doc.xref_length()):
@@ -105,7 +112,6 @@ def test_bat_tu_thuc_chung_pdf_v2_quality_and_hygiene() -> None:
     assert len(doc[-1].get_text().strip()) > 120
 
     # Đảm bảo ấn bản PDF v15.0 có đủ Chuyên khảo 10–40 và 0 tên tệp .py / .json / tzdb / thuật ngữ kỹ thuật nội bộ
-    full_text = "\n".join(page.get_text() for page in doc)
     for required in (
         "Chương 10", "Chương 11", "Chương 12", "Chương 13", "Chương 14", "Chương 15", "Chương 16", "Chương 17",
         "Chương 18", "Chương 19", "Chương 20", "Chương 21", "Chương 22", "Chương 23", "Chương 24",
