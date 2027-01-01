@@ -7,6 +7,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 
 const okResponse = (concepts) => ({
+  ok: true,
   json: async () => ({ status: "ok", concepts }),
 });
 

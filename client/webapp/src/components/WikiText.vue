@@ -105,9 +105,13 @@ async function onHanClick(ch) {
   try {
     const r = await fetch(`/api/wiki-12-tang/lexicon/search?q=${encodeURIComponent(ch)}&limit=1`);
     if (!r.ok || seq !== _hanReqSeq) return;
-    const data = await r.json();
+    let raw = null;
+    try { raw = await r.json(); } catch { raw = null; }
     if (seq !== _hanReqSeq) return;
-    const hit = data?.char_etymology_matches?.[0];
+    const data = raw && typeof raw === "object" && !Array.isArray(raw) ? raw : null;
+    if (!data) return;
+    const matches = Array.isArray(data.char_etymology_matches) ? data.char_etymology_matches : [];
+    const hit = matches[0] && typeof matches[0] === "object" && !Array.isArray(matches[0]) ? matches[0] : null;
     if (hit) {
       const concept = {
         id: `luc-thu:${hit.char}`,
@@ -120,7 +124,8 @@ async function onHanClick(ch) {
       showPopup(concept);
       return;
     }
-    const lex = data?.items?.[0];
+    const items = Array.isArray(data.items) ? data.items : [];
+    const lex = items[0] && typeof items[0] === "object" && !Array.isArray(items[0]) ? items[0] : null;
     if (lex) {
       const concept = {
         id: lex.id || ch,

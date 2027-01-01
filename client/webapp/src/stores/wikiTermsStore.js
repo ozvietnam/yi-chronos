@@ -62,9 +62,12 @@ export async function loadConcepts() {
   const deadline = setTimeout(() => controller.abort(), WIKI_LOAD_TIMEOUT_MS);
   try {
     const r = await fetch("/api/yi-publishing/wiki/all-tuvi", { signal: controller.signal });
-    const d = await r.json();
-    if (d.status === "ok") {
-      concepts.value = d.concepts || [];
+    if (!r.ok) return;
+    let raw = null;
+    try { raw = await r.json(); } catch { raw = null; }
+    const d = raw && typeof raw === "object" && !Array.isArray(raw) ? raw : null;
+    if (d && d.status === "ok" && Array.isArray(d.concepts)) {
+      concepts.value = d.concepts.filter((c) => c && typeof c === "object" && !Array.isArray(c));
       loaded.value = true;
     }
   } catch (e) {

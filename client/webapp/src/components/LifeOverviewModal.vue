@@ -50,9 +50,12 @@ async function generate() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(kemMui(body, muiDangNhap)),
     });
-    const d = await r.json();
-    if (d.status !== "ok") {
-      error.value = (typeof d.detail === "string" ? d.detail : null) || (r.ok && d.message) || loiDeHieu(r.status); return;
+    let raw = null;
+    try { raw = await r.json(); } catch { raw = null; }
+    const d = raw && typeof raw === "object" && !Array.isArray(raw) ? raw : null;
+    if (!r.ok || !d || d.status !== "ok") {
+      error.value = (typeof d?.detail === "string" ? d.detail : null) || (r.ok && typeof d?.message === "string" ? d.message : null) || loiDeHieu(r.status);
+      return;
     }
     report.value = d;
   } catch {
@@ -66,7 +69,10 @@ const haiQue = computed(() => {
   const h = report.value?.section_5_ha_lac;
   return h ? [{ ...h.tien, nhan: "Nửa đời trước" }, { ...h.hau, nhan: "Nửa đời sau" }] : [];
 });
-const hieuVach = computed(() => report.value?.section_5_ha_lac.chang.find((c) => c.dang_di));
+const hieuVach = computed(() => {
+  const chang = report.value?.section_5_ha_lac?.chang;
+  return Array.isArray(chang) ? chang.find((c) => c && typeof c === "object" && c.dang_di) : undefined;
+});
 
 function printReport() {
   window.print();

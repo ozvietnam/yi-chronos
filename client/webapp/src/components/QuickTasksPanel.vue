@@ -80,12 +80,16 @@ async function submitMarriage() {
         relationship_type: "spouse",
       })),
     });
-    const d = await r.json();
-    if (!r.ok || !d.compatibility) {
-      mError.value = r.ok ? d.message || loiDeHieu(500) : loiDeHieu(r.status, d.detail);
+    let raw = null;
+    try { raw = await r.json(); } catch { raw = null; }
+    const d = raw && typeof raw === "object" && !Array.isArray(raw) ? raw : null;
+    const compat = d?.compatibility && typeof d.compatibility === "object" && !Array.isArray(d.compatibility) ? d.compatibility : null;
+    if (!r.ok || !compat) {
+      const msg = r.ok ? (typeof d?.message === "string" && d.message.trim() ? d.message : loiDeHieu(500)) : loiDeHieu(r.status, typeof d?.detail === "string" ? d.detail : undefined);
+      mError.value = msg;
       return;
     }
-    mResult.value = d.compatibility;
+    mResult.value = compat;
   } catch (e) {
     mError.value = loiDeHieu(0);
   } finally {
