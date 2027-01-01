@@ -435,6 +435,56 @@ def _clean_public_phrase(text: str) -> str:
     s = re.sub(r"\brefactor\b", "chỉnh lý", s, flags=re.I)
     s = re.sub(r"\bMaster-Apprentice\b", "đạo thầy trò", s, flags=re.I)
     s = re.sub(r"\bCross-ref\b", "tham chiếu", s, flags=re.I)
+    # Làm sạch nhãn "Insight" & thuật ngữ khởi nghiệp tiếng Anh ([373-KD64-01])
+    s = re.sub(r"\bInsight\s+CỐT\s+NHẤT\b", "Điểm cốt lõi nhất", s, flags=re.I)
+    s = re.sub(r"\bInsight\s+CỐT\b", "Điểm cốt lõi", s, flags=re.I)
+    s = re.sub(r"\bInsight\s+CHẤN\s+ĐỘNG\s+NHẤT\b", "Góc nhìn nổi bật nhất", s, flags=re.I)
+    s = re.sub(r"\bInsight\s+CHẤN\s+ĐỘNG\b", "Góc nhìn nổi bật", s, flags=re.I)
+    s = re.sub(r"\bInsight\s+modern\b", "Góc nhìn hiện đại", s, flags=re.I)
+    s = re.sub(r"\bInsight\s+đắt\s+nhất\b", "Điểm sâu sắc nhất", s)
+    s = re.sub(r"\bInsight\s+ĐẮT\s+NHẤT\b", "Điểm sâu sắc nhất", s)
+    s = re.sub(r"\binsight\s+đắt\s+nhất\b", "điểm sâu sắc nhất", s)
+    s = re.sub(r"\bInsight\s+đắt\b", "Điểm sâu sắc", s)
+    s = re.sub(r"\bInsight\s+ĐẮT\b", "Điểm sâu sắc", s)
+    s = re.sub(r"\binsight\s+đắt\b", "điểm sâu sắc", s)
+    s = re.sub(r"\bInsight\s+tâm-pháp\b", "Tâm pháp cốt lõi", s, flags=re.I)
+    s = re.sub(r"\bInsight\b", "Góc nhìn cốt lõi", s)
+    s = re.sub(r"\binsight\b", "góc nhìn cốt lõi", s)
+    s = re.sub(r"\bStartup\s+phải\s+tan\s+founding\s+team\s+không\s+scale\s*(?:→|->)\s*hire\s+enterprise\s*(?:→|->)\s*lớn\s+hơn\b", "Tổ chức non trẻ khi vượt quy mô ban đầu cần tái sắp xếp đội ngũ sáng lập và tuyển người phù hợp để trưởng thành", s, flags=re.I)
+    s = re.sub(r"\bfounding\s+team\b", "đội ngũ sáng lập", s, flags=re.I)
+    s = re.sub(r"\bhire\s+enterprise\b", "tuyển đội ngũ chuyên nghiệp", s, flags=re.I)
+    s = re.sub(r"\bStartup\b", "tổ chức khởi sự", s, flags=re.I)
+    s = re.sub(r"\bStock\s+crash\b", "Thị trường lao dốc", s, flags=re.I)
+    s = re.sub(r"\bunderlying\s+tốt\b", "nền tảng vững", s, flags=re.I)
+    s = re.sub(r"\bunderlying\b", "nền tảng", s, flags=re.I)
+    s = re.sub(r"\bnguyên\s+tắc\s+feedback\s+loop\s+cốt\b", "nguyên tắc vòng phản hồi cốt lõi", s, flags=re.I)
+    s = re.sub(r"\bfeedback\s+loop\b", "vòng phản hồi", s, flags=re.I)
+    s = re.sub(r"\bproject\s+AI-led\b", "công việc ứng dụng công nghệ", s, flags=re.I)
+    s = re.sub(r"\bproject\s+dài\s+hơi\b", "công việc dài hơi", s, flags=re.I)
+    s = re.sub(r"\bproject\b", "công việc", s, flags=re.I)
+    s = re.sub(r"\(mentor,\s*leader,\s*organizer\)", "(người dẫn dắt, lãnh đạo, tổ chức)", s, flags=re.I)
+    s = re.sub(r"\bmentor\b", "người dẫn dắt", s, flags=re.I)
+    s = re.sub(r"\bleader\b", "người lãnh đạo", s, flags=re.I)
+    s = re.sub(r"\borganizer\b", "người tổ chức", s, flags=re.I)
+    s = re.sub(r"\bNewbie\b", "Người mới", s)
+    s = re.sub(r"\bnewbie\b", "người mới", s)
+    s = re.sub(r"\bngươi\s+tin\b", "người đáng tin", s)
+    s = re.sub(r"\bsponsor\b", "người bảo trợ", s, flags=re.I)
+    s = re.sub(r"\bkhông\s+bán\s+panic\b", "không bán tháo vì hoảng loạn", s, flags=re.I)
+    s = re.sub(r"\bpanic\b", "hoảng loạn", s, flags=re.I)
+    s = re.sub(r"\bclique,\s*faction\b", "phe nhóm, bè phái", s, flags=re.I)
+    s = re.sub(r"\bclique\b", "phe nhóm", s, flags=re.I)
+    s = re.sub(r"\bfaction\b", "bè phái", s, flags=re.I)
+    s = re.sub(r"\bintern\b", "thực tập sinh", s, flags=re.I)
+    s = re.sub(r"\bguest\b", "khách vãng lai", s, flags=re.I)
+    s = re.sub(r"\bđược\s+hire\s+lớn\b", "được mời hợp tác dài hạn", s, flags=re.I)
+    s = re.sub(r"\bhire\b", "tuyển dụng", s, flags=re.I)
+    s = re.sub(r"\bCommunication\b", "Giao tiếp", s)
+    s = re.sub(r"\bcommunication\b", "giao tiếp", s)
+    s = re.sub(r"\bLoyal\b", "Trung thành", s)
+    s = re.sub(r"\bloyal\b", "trung thành", s)
+    s = re.sub(r"\bscale\b", "mở rộng quy mô", s, flags=re.I)
+    s = re.sub(r"\bIPO\b", "niêm yết đại chúng", s, flags=re.I)
     s = re.sub(r" {2,}", " ", s)
     return s.strip()
 
@@ -628,14 +678,14 @@ def extract_loi_kinh_and_hao_brief(upper: str, lower: str, hao_num: int) -> dict
     loi_kinh, loi_kinh_dich = kinh["que"]["han"], kinh["que"]["nay"]
     hao_brief = f"**{TEN_HAO[hao_num].capitalize()}**: {kinh['hao'][hao_num]['nay']} ({kinh['hao'][hao_num]['han']})" if hao_num in TEN_HAO else ""
 
-    # 4) Insight cốt — section bắt đầu "## Insight CỐT" hoặc "→ **Insight cốt"
+    # 4) Insight cốt — section bắt đầu "## Insight CỐT" / "## Điểm cốt lõi" hoặc "→ **Điểm cốt lõi..."
     insight_cot = ""
-    m5 = re.search(r"##\s+Insight\s+(?:CỐT|cốt)[^\n]*\n(.+?)(?=\n##\s|\Z)", body, re.S)
+    m5 = re.search(r"##\s+(?:Insight\s+(?:CỐT|cốt)|Điểm\s+cốt\s+lõi)[^\n]*\n(.+?)(?=\n##\s|\Z)", body, re.S)
     if m5:
         insight_cot = m5.group(1).strip()[:400]
     else:
-        # Fallback: tìm dòng "→ **Insight cốt**" trong body
-        m5b = re.search(r"→\s+\*\*Insight\s+[Cc]ốt[^*]*\*\*[:\s]*(.+?)(?=\n\n|\n→|\Z)", body, re.S)
+        # Fallback: tìm dòng "→ **Insight cốt**" hoặc "→ **Điểm cốt lõi**" trong body
+        m5b = re.search(r"→\s+\*\*(?:Insight\s+[Cc]ốt|Điểm\s+cốt\s+lõi)[^*]*\*\*[:\s]*(.+?)(?=\n\n|\n→|\Z)", body, re.S)
         if m5b:
             insight_cot = m5b.group(1).strip()[:400]
 
