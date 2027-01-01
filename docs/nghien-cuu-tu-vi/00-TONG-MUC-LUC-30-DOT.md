@@ -585,3 +585,23 @@ Giữ nguyên các mục `1–4` của mốc `100` PR ở trên để tương th
 ### 22.2. Trạng thái sau Đợt 326 (`origin/main @ 74130e1b1`)
 - **`63/63` Định Lý Gốc** (`24` Tử Vi + `39` liên môn, `14` nhãn, mỗi nhãn tối thiểu `3` mục); **`31/31` Hình Tượng Hiện Đại** (`14` chính tinh + `13` phụ tinh/biến số + `4` cặp trục) đã hiển thị cả trên `ChinhTinhLibraryPanel`, `CapTrucPanel`, `DinhLyGocPanel`, `MuoiHaiCung`; `goc_khi.json` giữ trung thực **`76`** mục chưa dẫn (`chua_ro=15, nguoc=31, so_dem=19, di_kem=11`); `0` ẩn dụ phong kiến trong lớp hiện đại.
 - Đang theo dõi nối tiếp ngoài mốc `322`: `#1635` (Đợt 327 — dọn trọn P3 của `#1623`: `.strip()`, khóa exact allowlist 6 trường, `Vô Chính Diệu` `None`, nhánh phụ tinh `Hóa Kỵ` và 5 biên sai kiểu trên `TuViLibraryPanels.test.js`) cùng các góp ý P2/P3 nhẹ từ `#1630` (`Luan12Cung.vue` đưa `pk !== khoaNguoi()` lên trước `luu?.status === "ok"`, `TuViLaSoPanel.vue` chặn sớm `so !== luot`).
+
+## 23. Mốc `328` PR, `85` Chuyên Khảo, `47` Ấn Phẩm PDF A4 (`831` Trang), `63/63` Định Lý Gốc & `235` PDF Docker
+
+> **Quy ước kiểm đếm:** `322` (Mục 22) `+ 6` PR chuỗi `yi-tu-vi` đã gộp (`#1635, #1638, #1644, #1645, #1646, #1648`) `= 328` PR đã gộp; **`85`** chuyên khảo (`01..85`); **`47`** ấn phẩm PDF A4 mới (`831` trang, **`17.852.458 B`** — kế thừa từ Mục 14–22, không đổi trong lô này). Trên `origin/main @ 3537f6bd0`, Docker nhúng tường minh **`235` PDF công cộng** (`_extract_embedded_pdf_copies`, giữ nguyên **`35` layer Stage 2**).
+
+### 23.1. Danh sách `+6` PR mới đã gộp (`#1635..#1648`)
+
+| PR | Đợt | Commit gộp (`main`) | Nội dung chính |
+| ---: | ---: | --- | --- |
+| `#1635` | 327 | `0b022f4bc` | Đóng trọn P3 `#1623`: `.strip()` ở `_hinh_tuong_public()`, khóa chính xác allowlist cấp profile ẩn danh `6` trường, ca `Vô Chính Diệu` `None` & phụ tinh `Hóa Kỵ` cắt khóa thừa `ten`, `5` biên sai kiểu trên `TuViLibraryPanels.test.js`. |
+| `#1638` | 328 | `118399803` | Cập nhật Tổng Mục Lục Mục 22 (mốc `322` PR, `63/63` Định Lý Gốc, `231` PDF Docker / `35` layer) & khóa `test_dot328_index_322.py`. |
+| `#1644` | 329 | `9508a6f4d` | Đóng P2/P3 `#1630`: `Luan12Cung.vue` đưa `pk !== khoaNguoi()` lên trước `luu?.status === "ok"` (+ kiểm sau `hoiTheoNguoi`), `TuViLaSoPanel.vue` chặn sớm `so !== luot`, `PheMenhNgan.vue` kiểm `personKey !== khoaNguoi()` & thiếu `phe_menh`, kèm ca đối chứng dương `.cung-lib-link` ở `dot326PheMenhLuan12.test.js`. |
+| `#1645` | 330 | `7aab32fbc` | Chặn HTTP `200` HTML/mảng & khóa đua cho `4` bảng Wiki (`CrossCastPanel`, `DoGiaiPanel`, `KinhDichBrowser` `detailReqSeq`, `KinhDichGraph`) + siết `2` ca P2 trong `dot330WikiJsonGuards.test.js`. |
+| `#1646` | 331 | `85e831c8b` | Chặn HTTP `200` HTML/mảng & khóa đua cho `3` bảng Wiki (`HaoSpacedRepetition`, `AuspiciousDayPanel` `computeReqSeq`, `NhatKyVanPanel` `llmReqSeq` + sửa P2 `updateOutcome` & thiếu `entries`) (+ `dot331WikiJsonGuards2.test.js`). |
+| `#1648` | 332 | `3537f6bd0` | Chặn HTTP `200` HTML/mảng & khóa đua sớm cho `WikiDebateGraph` và `WikiThuyetVanKinhTruyen` (+ `dot332WikiDebateTvGuards.test.js`). |
+
+### 23.2. Trạng thái sau Đợt 332 (`origin/main @ 3537f6bd0`)
+- **`63/63` Định Lý Gốc** (`24` Tử Vi + `39` liên môn, `14` nhãn, `min=3`); **`31/31` Hình Tượng Hiện Đại** (`14` chính tinh + `13` phụ tinh/biến số + `4` cặp trục); `goc_khi.json` giữ trung thực **`76`** mục chưa dẫn (`chua_ro=15, nguoc=31, so_dem=19, di_kem=11`).
+- Hoàn tất cụm `9` bảng Wiki do `yi-tu-vi` phụ trách (`#1645` `4` + `#1646` `3` + `#1648` `2`); các tệp còn `.json()` ngoài cụm này thuộc `mai-hoa` (`MaiHoaCastPanel`, `LuuVanDashboard`), `LuuNguyetTimeline` (đội khác) và `WikiLexiconSearch` (đã có `.catch(() => null)` ở `#1589`).
+- `0` PR `yi-tu-vi` mở tồn sau khi gộp `#1648`.
