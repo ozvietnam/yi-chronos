@@ -18,15 +18,21 @@ async function loadPheMenh(force = false) {
   pheMenhLoading.value = true;
   let ra;
   try {
-    ra = await fetch(`/api/tu-vi/analyze/${encodeURIComponent(personKey)}/phe_menh`).then((r) => r.json());
-    if (ra.status !== "ok" || force) {
-      ra = await fetch("/api/tu-vi/analyze/phe_menh", {
+    const cacheResp = await fetch(`/api/tu-vi/analyze/${encodeURIComponent(personKey)}/phe_menh`);
+    ra = cacheResp.ok ? await cacheResp.json().catch(() => null) : null;
+    if (!ra || ra.status !== "ok" || force) {
+      const postResp = await fetch("/api/tu-vi/analyze/phe_menh", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ person_key: personKey, force }),
-      }).then((r) => r.json());
+      });
+      const body = await postResp.json().catch(() => null);
+      if (!postResp.ok || body?.status !== "ok") {
+        ra = { error: (typeof body?.detail === "string" ? body.detail : null) || body?.message || (!postResp.ok ? `HTTP ${postResp.status}` : "Tạo phê mệnh thất bại") };
+      } else {
+        ra = body;
+      }
     }
-    if (ra.status !== "ok") ra = { error: (typeof ra.detail === "string" ? ra.detail : null) || ra.message || "Tạo phê mệnh thất bại" };
   } catch (e) {
     ra = { error: String(e.message || e) };
   }

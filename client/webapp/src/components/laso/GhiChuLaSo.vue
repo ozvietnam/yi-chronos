@@ -16,8 +16,10 @@ async function taiThienQuan() {
   const hour = props.laSo.hour_branch;      // theo lá số đã lập, không đổi lại từ giờ trên giấy (ADR-0040)
   // Khắc by minute: 0-19 thượng, 20-39 trung, 40-59 hạ
   const khac = mm < 20 ? "thượng" : mm < 40 ? "trung" : "hạ";
-  const d = await fetch(`/api/tu-vi/q4/thien-quan-archetype/${encodeURIComponent(hour)}/${encodeURIComponent(khac)}`).then((r) => r.json());
-  return d.status === "ok" ? { ...d.archetype, hour, khac } : null;
+  const r = await fetch(`/api/tu-vi/q4/thien-quan-archetype/${encodeURIComponent(hour)}/${encodeURIComponent(khac)}`);
+  if (!r.ok) return null;
+  const d = await r.json();
+  return d?.status === "ok" ? { ...d.archetype, hour, khac } : null;
 }
 </script>
 

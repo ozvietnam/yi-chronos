@@ -19,9 +19,12 @@ export function useTheoLaSo(laSo, tai) {
     dangTai.value = true;
     try {
       const d = await tai();
-      if (so === phien && d) ketQua.value = d;
+      if (so === phien) ketQua.value = d || null;
     } catch (e) {
-      console.warn("Không tải được một phần phụ của lá số:", e);
+      if (so === phien) {
+        ketQua.value = null;
+        console.warn("Không tải được một phần phụ của lá số:", e);
+      }
     } finally {
       if (so === phien) dangTai.value = false;
     }
@@ -32,8 +35,10 @@ export function useTheoLaSo(laSo, tai) {
 /** Hỏi máy chủ theo hồ sơ đang xem; chưa có hồ sơ thì thôi. */
 export async function hoiTheoNguoi(url) {
   if (!khoaNguoi()) return null;
-  const d = await fetch(url, {
+  const r = await fetch(url, {
     method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ person_key: khoaNguoi() }),
-  }).then((r) => r.json());
-  return d.status === "ok" ? d : null;
+  });
+  if (!r.ok) return null;
+  const d = await r.json();
+  return d?.status === "ok" ? d : null;
 }

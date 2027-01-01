@@ -23,8 +23,12 @@ const LEVEL_NOTE = {
   "phá cách": "có hình của cách nhưng gặp điều làm cách giảm hoặc mất",
 };
 
+let phien = 0;
+
 async function load() {
+  const so = ++phien;
   const pk = tuviPersonKey.value;
+  const conMoi = () => so === phien && pk === tuviPersonKey.value;
   loading.value = true;
   error.value = "";
   data.value = null;
@@ -32,19 +36,24 @@ async function load() {
   expanded.value = {};
   levelFilter.value = "";
   activeTab.value = "cach_cuc";
+  if (!pk) {
+    loading.value = false;
+    return;
+  }
   try {
     // Đối chiếu điều kiện là phép tính, có ngay và miễn phí: chưa lưu thì tính luôn, không bắt bấm nút.
-    let d = await fetchCachedAnalysis(pk, "cach_cuc");
-    if (d.status !== "ok") d = await runAnalysis(pk, "cach_cuc");
-    if (pk !== tuviPersonKey.value) return;      // đã chuyển sang người khác trong lúc chờ
-    if (d.status !== "ok") throw new Error(d.message || d.detail || "Chưa lấy được cách cục");
+    let d = await fetchCachedAnalysis(pk, "cach_cuc").catch(() => null);
+    if (!conMoi()) return;
+    if (!d || d.status !== "ok") d = await runAnalysis(pk, "cach_cuc");
+    if (!conMoi()) return;      // đã chuyển người hoặc bấm tải lại trong lúc chờ
+    if (!d || d.status !== "ok") throw new Error(d?.message || d?.detail || "Chưa lấy được cách cục");
     data.value = d;
-    const s = await fetchCachedAnalysis(pk, "deep_analysis").catch(() => ({}));
-    if (pk === tuviPersonKey.value && s.status === "ok") synastry.value = s.synastry || null;
+    const s = await fetchCachedAnalysis(pk, "deep_analysis").catch(() => null);
+    if (conMoi() && s?.status === "ok") synastry.value = s.synastry || null;
   } catch (e) {
-    error.value = e.message;
+    if (conMoi()) error.value = e?.message || String(e);
   } finally {
-    loading.value = false;
+    if (conMoi()) loading.value = false;
   }
 }
 
