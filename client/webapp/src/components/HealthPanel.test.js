@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createApp, h, nextTick } from "vue";
-import { dongYCauNoiSucKhoe, dongYFull } from "../lib/api";
+import { batTuSucKhoeSau, dongYCauNoiSucKhoe, dongYFull } from "../lib/api";
 import { layHinhTuongHanh } from "../lib/nguHanhHinhTuong.js";
 import HealthPanel from "./HealthPanel.vue";
 
@@ -248,5 +248,40 @@ describe("nguHanhHinhTuong & HealthPanel (0054)", () => {
     const cards = host.querySelectorAll('[data-test="health-dual-imagery"] .hp-dual-card');
     expect(cards.length).toBe(1);
     expect(cards[0].textContent).toContain("Bát Tự · Thể trạng · Hành Hỏa");
+  });
+
+  it("không hiển thị ký tự Hán ngũ hành trên tiêu đề Tạng phủ bẩm sinh & Tạng cần dưỡng (351-SK-02)", async () => {
+    batTuSucKhoeSau.mockResolvedValue({
+      suc_khoe_sau: {
+        day_master_element: "thủy",
+        constitution_tang: "Thận",
+        constitution_the: "xương tủy",
+        constitution_strength: "vượng",
+        chan_thuong_input: "",
+        weakness_tang_list: [
+          { element: "kim", tang: "Phế", the: "da lông", reason: "Mẫu", bieu_hien: ["Khô da"] },
+        ],
+        dietary_duong: ["Uống đủ nước"],
+        dietary_tranh: ["Đồ lạnh"],
+        lifestyle: ["Ngủ trước 23h"],
+        dai_van_hoi_phuc: "Ổn định.",
+        iron_rule_note: "Chỉ tham khảo.",
+      },
+      markdown: "",
+    });
+    const host = document.createElement("div");
+    document.body.appendChild(host);
+    const app = createApp({ render: () => h(HealthPanel) });
+    app.mount(host);
+    mounted.push({ app, host });
+    await nextTick();
+
+    host.querySelector(".hp-btn")?.click();
+    await flushPromises();
+    const h3 = host.querySelector(".hp-snapshot h3")?.textContent || "";
+    const h4 = host.querySelector(".hp-weakness-item h4")?.textContent || "";
+    expect(h3).toBe("Tạng phủ bẩm sinh");
+    expect(h4).toContain("Phế");
+    expect(/[\u4e00-\u9fff]/.test(h3 + h4)).toBe(false);
   });
 });

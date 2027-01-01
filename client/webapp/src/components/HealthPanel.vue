@@ -106,7 +106,6 @@ async function analyzeDongY() {
   }
 }
 
-const ELEMENT_GLYPH = { mộc: "木", hỏa: "火", thổ: "土", kim: "金", thủy: "水" };
 const ELEMENT_COLOR = {
   mộc: "var(--hanh-moc)", hỏa: "var(--hanh-hoa)", thổ: "var(--hanh-tho)",
   kim: "var(--hanh-kim)", thủy: "var(--hanh-thuy)",
@@ -461,7 +460,7 @@ const sk = computed(() => data.value?.suc_khoe_sau);
     <template v-if="sk">
       <!-- Snapshot -->
       <article class="hp-card hp-snapshot" :style="{ borderLeftColor: ELEMENT_COLOR[sk.day_master_element] }">
-        <h3>{{ ELEMENT_GLYPH[sk.day_master_element] }} Tạng phủ bẩm sinh</h3>
+        <h3>Tạng phủ bẩm sinh</h3>
         <div class="hp-snapshot-grid">
           <div>
             <small>Nhật chủ</small>
@@ -500,7 +499,7 @@ const sk = computed(() => data.value?.suc_khoe_sau);
         <h3>⚠️ Tạng cần dưỡng ({{ sk.weakness_tang_list.length }})</h3>
         <div v-for="(w, i) in sk.weakness_tang_list" :key="i" class="hp-weakness-item"
           :style="{ borderLeftColor: ELEMENT_COLOR[w.element] }">
-          <h4>{{ ELEMENT_GLYPH[w.element] }} {{ w.tang }} <small>(chủ {{ w.the }})</small></h4>
+          <h4>{{ w.tang }} <small>(chủ {{ w.the }})</small></h4>
           <p class="hp-reason">{{ w.reason }}</p>
           <ul class="hp-bieu-hien">
             <li v-for="(b, j) in w.bieu_hien" :key="j">{{ b }}</li>

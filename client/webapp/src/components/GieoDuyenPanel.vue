@@ -639,7 +639,7 @@
     <section class="gd-base-rate" data-test="gieo-duyen-base-rate-note" aria-label="Lưu ý thực chứng ghép cặp">
       <p class="gd-br-copy">
         <em>Lưu ý thực chứng (10.000 cặp &amp; 600 lá):</em> Phép chấm cặp đạt đối xứng tuyệt đối
-        (<code>0,00%</code> lệch khi đổi thứ tự hai người); mức lệch nhịp mạnh (L4–L5) chỉ chiếm
+        (<code>0,00%</code> lệch khi đổi thứ tự hai người); mức lệch nhịp mạnh nhất chỉ chiếm
         <code>2,82%</code> cặp (<code>1,00%</code> nữ, <code>2,00%</code> nam); cờ giáp ranh ở mức
         <code>35,67%</code> (<code>214/600</code> lá). Đối chiếu song phái Bát Tự × Tử Vi báo trung thực
         <em>một phía</em> khi thiếu tín hiệu thay vì gán đồng thuận giả.

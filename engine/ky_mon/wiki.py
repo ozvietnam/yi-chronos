@@ -386,12 +386,12 @@ WIKI = {
 
     # ─── 2 hệ KMDG ───
     "he_kmdg": {
-        "Chuyển bàn 轉盤": {
+        "Chuyển bàn": {
             "desc": "Bàn xoay — Trị Phù + Trị Sử di chuyển theo cục số + nguyên. 4/5 cổ thư canon thuộc hệ này.",
             "popularity": "Phổ biến trong dân gian, ứng dụng nhiều",
             "difficulty": "Khó tìm sách viết nghiêm túc",
         },
-        "Phi bàn 飛盤": {
+        "Phi bàn": {
             "desc": "Bàn bay — 9 cung + 9 tinh + 8 môn 'bay' theo quy luật bố cục riêng. 1/5 cổ thư canon (Pháp Khiếu).",
             "popularity": "Ít phổ biến hơn nhưng hệ thống hơn",
             "difficulty": "Đàm Liên trình bày chi tiết chương 4, 5, 6",
