@@ -24,7 +24,8 @@ _CAMPBELL_RE = re.compile(r"campbell|your[-_ ]days[-_ ]are[-_ ]numbered", re.IGN
 _DEV_LEAK_RE = re.compile(
     r"```|agy/|origin/main|\bPR\s*#?\d+|(?:engine|scripts|tests|docs|data|core|api|client)/"
     r"|ADR-\d+|Zero-PII|0-LLM|Zero-Storage|TIER_C|Iron Rule|t_now|PUBLIC-DOMAIN|\bPII\b|EXIT=0"
-    r"|\bpytest\b|<think>|</think>|SKchar|MediaWiki|\bOCR\b|\(L\d+|Dòng\s+L\d+|Kho\s+PD"
+    r"|\bpytest\b|<think>|</think>|SKchar|MediaWiki|\bOCR\b|\(L\d+|Dòng\s+L\d+|Kho\s+PD|wikisource|pageid",
+    re.IGNORECASE,
 )
 _MEDIAWIKI_RE = re.compile(r"\{\||\|\}|\|-|\|\||\{\{|\}\}")
 _ENGLISH_LEAK_RE = re.compile(
@@ -34,7 +35,7 @@ _SAFETY_RE = re.compile(
     r"(?<!\w)(?:tự sát|tự tử|tự hại|tự vẫn|tự ải|tự hủy|tự huỷ|gieo mình|đầu sông|nhảy sông|trầm hà|chán sống)(?!\w)",
     re.IGNORECASE,
 )
-_BAD_PAGE_END_RE = re.compile(r"(?:\*\s*\*\*|:\*\*|:\s*|,\s*)$")
+_BAD_PAGE_END_RE = re.compile(r"(?:\*\s*\*\*|:\*\*|:\s*|,\s*|\*+|_)$")
 
 _EXPECTED_W149 = {
     "dong-y-ban-thao-tong-tan-ngo-nghi-lac-pd": ("kinh_dich", "dong_y_van_khi", "dong_y_van_khi", 10),
@@ -111,15 +112,22 @@ def test_w149_pd_bencaocongxin_and_tsb45_46() -> None:
                 seen_hdrs[s] = seen_hdrs.get(s, 0) + 1
         assert all(v == 1 for v in seen_hdrs.values()), (bid, {k: v for k, v in seen_hdrs.items() if v > 1})
 
-        chunks = re.split(r"<!-- page \d+ -->", md_text)[1:]
-        assert len(chunks) == expected_pages
-        for idx, ch in enumerate(chunks, 1):
-            non_empty = [l.strip() for l in ch.splitlines() if l.strip()]
-            assert non_empty and not _BAD_PAGE_END_RE.search(non_empty[-1]), (bid, idx, non_empty[-1])
+        chunks = re.split(r"<!-- page \d+ -->", md_text)
+        assert len(chunks) == expected_pages + 1, bid
+        assert not chunks[0].strip(), bid
+        for pno in range(1, expected_pages + 1):
+            pbody = chunks[pno].strip()
+            assert pbody, (bid, pno)
+            if pno < expected_pages:
+                assert pbody.endswith("---"), (bid, pno, pbody[-40:])
+                before_hr = [x.strip() for x in pbody[:-3].strip().splitlines() if x.strip()]
+                last_line = before_hr[-1] if before_hr else ""
+                assert not _BAD_PAGE_END_RE.search(last_line), (bid, pno, last_line)
 
         r_c = client.get(f"/api/library/restored-books/{bid}/content")
         assert r_c.status_code == 200, (bid, r_c.status_code)
         payload = r_c.json()
+        assert payload.get("content_md") == md_text, bid
         assert len(payload.get("lexicon_4cot") or []) >= 1, bid
         assert payload.get("subject_id") == expected_subj, bid
         assert payload.get("author") == manifest["author"], bid
@@ -167,6 +175,12 @@ def test_w149_domain_accuracy_and_scholarly_notes() -> None:
         "Phùng Sở Chiêm",
         "Hải Diêm",
         "Tiên Thiên Hồng Duyên",
+        "Phẩn Thanh",
+        "Cảm Thủy",
+        "Hiệp Xuyên",
+        "Chương Não cùng Hoạt Tủy",
+        "sáu thể kinh nguyệt khác thường",
+        "Tứ Minh – Phụng Hóa",
     ):
         assert token in bc, f"Bencao Congxin missing: {token}"
 
@@ -175,8 +189,13 @@ def test_w149_domain_accuracy_and_scholarly_notes() -> None:
     ).read_text(encoding="utf-8")
     for token in (
         "21.234",
-        "20.710",
-        "7 lượt chữ Hán cổ mở rộng",
+        "20.729",
+        "101.800 thạch",
+        "533 quân",
+        "Phiên Lộc",
+        "Thạch Hạp Khẩu",
+        "Ninh Tái – Định Biên",
+        "bốn trấn** còn lại",
         "28 cặp ngoặc",
         "Nội Tam Quan",
         "Cư Dung Quan",
