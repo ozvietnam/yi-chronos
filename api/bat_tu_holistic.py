@@ -37,6 +37,14 @@ class BatTuHolisticRequest(BatTuCastRequest):
         return num
 
 
+def _is_vn_historical(dt_naive: datetime, tz_name: str) -> bool:
+    """True khi mốc thời gian rơi vào giai đoạn đổi giờ lịch sử VN (gồm tháng 12/1942 và 1943–1975)."""
+    return doi_gio.o_viet_nam(tz_name) and (
+        doi_gio.nam_co_doi_gio(dt_naive.year)
+        or (dt_naive.year == 1942 and dt_naive.month == 12)
+    )
+
+
 def _parse_birth_datetime(raw_input: str, tz_name: str) -> datetime:
     raw = str(raw_input or "").strip().replace(" ", "T")
     if "T" not in raw:
@@ -51,11 +59,7 @@ def _parse_birth_datetime(raw_input: str, tz_name: str) -> datetime:
     if parsed.tzinfo is not None:
         tz_low = tz_name.lower()
         naive_probe = parsed.replace(tzinfo=None)
-        is_hist = doi_gio.o_viet_nam(tz_name) and (
-            doi_gio.nam_co_doi_gio(naive_probe.year)
-            or (naive_probe.year == 1942 and naive_probe.month == 12)
-        )
-        if tz_low == "etc/gmt-8" and not is_hist:
+        if tz_low == "etc/gmt-8" and not _is_vn_historical(naive_probe, tz_name):
             return parsed.astimezone(timezone(timedelta(hours=8))).replace(tzinfo=None)
         try:
             return parsed.astimezone(ZoneInfo(doi_gio.mui_dung(naive_probe, tz_name))).replace(tzinfo=None)
@@ -93,10 +97,7 @@ def bat_tu_holistic(
     # Chỉ ép kinh tuyến chuẩn 105°E khi `gio_chuan` thực sự quy về UTC+7 lịch sử VN (1943–1975)
     # hoặc múi giờ vốn đã là UTC+7; tránh lệch +60 phút cho `Etc/GMT-8` ngoài 1943–1975.
     tz_low = tz_in.lower()
-    is_vn_hist = doi_gio.o_viet_nam(tz_in) and (
-        doi_gio.nam_co_doi_gio(dt_local.year)
-        or (dt_local.year == 1942 and dt_local.month == 12)
-    )
+    is_vn_hist = _is_vn_historical(dt_local, tz_in)
     if tz_low in ("asia/ho_chi_minh", "asia/saigon", "etc/gmt-7") or is_vn_hist:
         clock_for_solar = doi_gio.gio_chuan(dt_local.isoformat(timespec="seconds"), tz_in, mien)
         effective_tz = doi_gio.MUI_BAY if is_vn_hist else tz_in

@@ -1,7 +1,7 @@
 # ADR-0054 — Hình tượng Đời sống Hiện đại 2027 đi cặp với 10 Nhật Chủ × 12 Mùa
 
 - **Ngày:** 2027-01-01
-- **Trạng thái:** Đang triển khai (Đợt 281: dựng mô-đun độc lập `engine/bat_tu/modern_metaphors_2027.py`, sẵn sàng ghép với `engine/bat_tu/seasonal_imagery.py` sau khi `#1383` hạ cánh)
+- **Trạng thái:** Đã hoàn tất & gộp `main` (`#1391`, `#1398`, `#1409` — 2027-01-01)
 - **Liên kết:** Nối tiếp `ADR-0052` và `ADR-0053`.
 
 ## Bối cảnh

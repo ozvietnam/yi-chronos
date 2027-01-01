@@ -1,7 +1,7 @@
 # ADR-0053 — Hình tượng Tự nhiên & Mạch Điều tiết Đời thường cho 10 Nhật Chủ × 12 Mùa
 
 - **Ngày:** 2027-01-01
-- **Trạng thái:** Đang triển khai (Đợt 280: dựng bảng `120/120` tổ hợp tất định `engine/bat_tu/seasonal_imagery.py`)
+- **Trạng thái:** Đã hoàn tất & gộp `main` (`#1383`, `#1398`, `#1409` — 2027-01-01)
 - **Liên kết:** Nối tiếp `ADR-0052` (Đảo ngược mặt tiền Bát Tự đời thường 100% + `holistic_verifier`).
 
 ## Bối cảnh
