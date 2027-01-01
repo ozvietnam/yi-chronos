@@ -30,7 +30,7 @@ Bước sang **Quyển 1–2** (*Thiên 1–9 · 604 dòng*):
 ---
 
 <!-- page 3 -->
-## III. Quyển 3–5 (Thiên 10–19): Thập Quá, Cô Phẫn, Thuyết Nan, Hòa Thị & 45 Mệnh Đề Vong Trưng
+## III. Quyển 3–5 (Thiên 10–19): Thập Quá, Cô Phẫn, Thuyết Nan, Hòa Thị & 47 Mệnh Đề Vong Trưng
 
 Ba quyển **Q.3–Q.5** (*884 dòng*) là phần văn nghị luận chính trị sắc bén và bi tráng nhất đời **Hàn Phi**:
 
@@ -38,7 +38,7 @@ Ba quyển **Q.3–Q.5** (*884 dòng*) là phần văn nghị luận chính tr�
 - **Cô Phẫn** (*Quyển 4 · Q.4 L7–11*): Phơi bày xung đột sinh tử giữa **trí thuật chi sĩ** (*nhìn xa xét tỏ*) với **trọng nhân** (*quyền thần kết đảng che mắt vua*).
 - **Thuyết Nan** (*Quyển 4 · Q.4 L184–185*): Đúc kết bi kịch người đi thuyết khách không khó ở kiến thức hay tài ăn nói mà khó ở việc nắm trúng tâm lý ẩn kín của người nghe — ví quân chủ như **rồng thiêng dưới cổ có nghịch lân đường kính một thước**, ai vô ý chạm phải vảy ngược tất bị giết!
 - **Hòa Thị** (*Quyển 4 · Q.4 L186–195*): Dùng tích **Biện Hòa dâng ngọc bích ở nước Sở** bị chặt hai chân qua hai đời Lệ Vương – Vũ Vương, tới đời Văn Vương mới được mài lộ ngọc quý, để ẩn dụ nỗi oan người giữ **Pháp – Thuật** trước bọn quyền thần.
-- **Quyển 5** (*Thiên 15–19 · Vong Trưng, Tam Thủ, Bị Nội, Nam Diện, Sức Tà*): Thiên **Vong Trưng Đệ Thập Ngũ** thống kê chính xác **45 mệnh đề khả vong** (*tổng hợp dấu hiệu suy vong như coi thường pháp chế, tin vào bói rùa cỏ thi mà bỏ nhân sự, thích cung thất chó ngựa, nữ sắc can chính, quý tộc lấn át dân đen — nhấn mạnh khả vong chứ không hẳn tất vong nếu biết kịp thời sửa trị!*), đồng thời chỉ rõ người cai trị không nên quá tin vào quẻ bói (*Sức Tà · Q.5*) để trốn tránh trách nhiệm dùng người và giữ luật.
+- **Quyển 5** (*Thiên 15–19 · Vong Trưng, Tam Thủ, Bị Nội, Nam Diện, Sức Tà*): Thiên **Vong Trưng Đệ Thập Ngũ** thống kê chính xác **47 mệnh đề khả vong** (*với 48 lượt chữ khả vong dã khi tính cả câu tổng kết: tổng hợp dấu hiệu suy vong như coi thường pháp chế, tin vào bói rùa cỏ thi mà bỏ nhân sự, thích cung thất chó ngựa, nữ sắc can chính, quý tộc lấn át dân đen — nhấn mạnh khả vong chứ không hẳn tất vong nếu biết kịp thời sửa trị!*), đồng thời chỉ rõ người cai trị không nên quá tin vào quẻ bói (*Sức Tà · Q.5*) để trốn tránh trách nhiệm dùng người và giữ luật.
 
 ---
 
@@ -48,7 +48,7 @@ Ba quyển **Q.3–Q.5** (*884 dòng*) là phần văn nghị luận chính tr�
 Ba quyển giữa (**Q.6–Q.8** · *929 dòng*) giữ vị trí đặc biệt trong lịch sử tư tưởng Trung Hoa vì là **bộ chú giải Đạo Đức Kinh xưa nhất còn truyền tới nay**:
 
 - **Quyển 6 · Giải Lão Đệ Nhị Thập** (*Q.6 L184–185*): Hàn Phi không giải *Lão Tử* theo lối huyền bí thoát tục mà quy về **Phép Đọc Lý Tính Khách Quan**, phân biệt **Đạo** (*căn nguyên tự nhiên của muôn loài*) với **Lý** (*đường vân quy luật riêng định hình từng sự vật: Đạo giả vạn vật chi sở nhiên dã, vạn lý chi sở kê dã; Lý giả thành vật chi văn dã*), đặt nền móng cho khái niệm *Thiên Lý – Vật Lý* hậu thế; đồng thời định nghĩa **Đức** (*Đức giả đắc thân dã* — tiết chế dục vọng giữ tâm thanh tịnh).
-- **Quyển 7 · Dụ Lão & Thuyết Lâm Thượng** (*Thiên 21–22*): Dùng truyện lịch sử minh họa *Đạo Đức Kinh* tại **Dụ Lão**: tích **Biển Thước khám bệnh Thái Hoàn Hầu** (*Q.7 L44–53* — bệnh mới phát ở tấu lý không chữa, vào cơ phu, xuống tràng vị, tới tủy xương thì thầy thuốc bỏ chạy, minh chứng nguyên lý trị loạn từ lúc mầm mống nhỏ!), câu **Thiên trượng chi đê dĩ lâu nghĩ chi huyệt hội** (*con đê ngàn trượng vỡ vì lỗ kiến nhỏ — Q.7 L41*), và tích tượng nhân làm lá dâu bằng ngà mất ba năm (*tốn công vô ích làm loạn nhịp tự nhiên*).
+- **Quyển 7 · Dụ Lão & Thuyết Lâm Thượng** (*Thiên 21–22*): Dùng truyện lịch sử minh họa *Đạo Đức Kinh* tại **Dụ Lão**: tích **Biển Thước khám bệnh Thái Hoàn Hầu** (*Q.7 L44–53* — bệnh mới phát ở tấu lý không chữa, vào cơ phu, xuống tràng vị, tới tủy xương thì thầy thuốc bỏ chạy, minh chứng nguyên lý trị loạn từ lúc mầm mống nhỏ!), câu **Thiên trượng chi đê dĩ lâu nghĩ chi huyệt hội** (*con đê ngàn trượng vỡ vì lỗ kiến nhỏ — Q.7 L41*), và tích người nước Tống dùng ngà voi tạc lá cây chử mất ba năm (*Q.7 L85* — *tốn công vô ích làm loạn nhịp tự nhiên*).
 - **Quyển 8** (*Thiên 23–29 · Thuyết Lâm Hạ, Quan Hành, An Nguy, Thủ Đạo, Dụng Nhân, Công Danh, Đại Thể*): Bàn cách giữ an nguy quốc gia dựa trên **lẽ tự nhiên và công danh bất dịch**: *Đổng An Vu tính chậm nên đeo dây cung (ký hiệu 2959 Huyền) để tự nhắc mình mau lẹ* (*Q.8 L157*), còn bậc cầm quyền nhìn đại thể thì *bất thổi lông tìm vết*, biết thuận thời thế và quyền bính khách quan.
 
 ---
@@ -114,7 +114,7 @@ Ba quyển khép bộ (**Q.18–Q.20** · *819 dòng*) là bản tổng kết l�
 
 - **Từ Lý của Giải Lão tới Tượng – Lý của Kinh Dịch:** Khái niệm *Đạo là nguồn cội tự nhiên, Lý là đường vân thành vật* ở *Giải Lão* (Q.6) cộng hưởng trực tiếp với *Tận tính chí mệnh, cùng lý* trong *Thuyết Quái*, đặt cơ sở cho mọi phép biện chứng giữa **quy luật khách quan (Thế · Lý)** và **hành động con người (Thuật · Thời)**.
 - **Tiếp Nối & Phản Biện Mặc Học** (*Tam Biểu – Tham Nghiệm*): Trong *Hiển Học*, Hàn Phi kế thừa tinh thần kiểm chứng thực dụng của *Tam Biểu* nhà Mặc thành phép **Tham Nghiệm** đối chiếu lời nói với hiệu quả công việc thực địa, dù phê phán kịch liệt chủ nghĩa phục cổ Nghiêu Thuấn và tinh thần kiêm ái siêu thực.
-- **Đối Chiếu Sử Liệu Từ Tả Truyện:** Hàng loạt điển cố trong *Thập Quá*, *Thuyết Lâm*, *Trữ Thuyết*, *Nan Nhất–Tứ* (*Tấn Văn Công thoái tị tam xá*, *Trần Thành Tử*, *Tống Tương Công ở Hoằng Thủy*, *Trí Bá vây Tấn Dương*) đối chiếu từng dòng sang **Xuân Thu Tả Truyện Chính Nghĩa**!
+- **Đối Chiếu Sử Liệu Từ Tả Truyện:** Hàng loạt điển cố trong *Thập Quá*, *Thuyết Lâm*, *Trữ Thuyết*, *Nan Nhất–Tứ* (*Tấn Văn Công đánh trận Thành Bộc ở Q.13 L279 và Q.15 L13*, *Điền Thành Tử cướp nước Tề*, *Tống Tương Công thua trận ở Trác Cốc tại Q.11 L248*, *Trí Bá vây Tấn Dương tại Q.16 L122*) đối chiếu sâu sắc với **Xuân Thu Tả Truyện Chính Nghĩa**!
 - **Từ Khóa Bốn Cột:** **Hàn Phi Tử**, **Pháp Gia**, **Pháp Thuật Thế**, **Giải Lão**, **Dụ Lão**, **Thuyết Nan**, **Cô Phẫn**, **Vong Trưng**, **Ngũ Đố**, **Hiển Học**, **Định Pháp**, **Mâu Thuẫn**, **Thủ Chu Đãi Thố**, **Tham Nghiệm**, **Đạo Lý**, và **Vô Vi**.
 
 ---
