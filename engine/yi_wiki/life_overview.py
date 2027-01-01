@@ -283,8 +283,51 @@ def generate_life_overview(
     except (ValueError, KeyError, TypeError):
         seasonal_bridge = None
 
+    # ─── Kiểm chứng tổ hợp toàn cục chống Đoạn kiến (holistic_verifier v6, cộng thêm, 0 LLM) ─
+    holistic_summary = None
+    if isinstance(pillars, dict) and all(
+        isinstance(pillars.get(k), dict) for k in ("year", "month", "day", "hour")
+    ):
+        try:
+            from engine.bat_tu.holistic_verifier import verify_holistic_bat_tu
+            from engine.bat_tu.public_sanitize import clean_bat_tu_public_text
+
+            hv = verify_holistic_bat_tu(pillars, include_imagery=False)
+            combos = hv.get("combo_checks") if isinstance(hv.get("combo_checks"), dict) else {}
+            headline = clean_bat_tu_public_text(
+                str((hv.get("tier1_plain_vi") or {}).get("headline") or "")
+            ).strip()
+            summary_vi = clean_bat_tu_public_text(str(combos.get("summary_vi") or "")).strip()
+            tkdx = [
+                {
+                    "positions": clean_bat_tu_public_text(str(x.get("positions") or "")).strip(),
+                    "label": clean_bat_tu_public_text(str(x.get("label") or "")).strip(),
+                }
+                for x in (combos.get("thien_khac_dia_xung") or [])
+                if isinstance(x, dict) and x.get("label")
+            ]
+            thvx = [
+                {
+                    "position": clean_bat_tu_public_text(str(x.get("position") or "")).strip(),
+                    "branch": clean_bat_tu_public_text(str(x.get("branch") or "")).strip(),
+                }
+                for x in (combos.get("tham_hop_vong_xung") or [])
+                if isinstance(x, dict) and x.get("position") and x.get("branch")
+            ]
+            if headline or summary_vi or tkdx or thvx:
+                holistic_summary = {
+                    "verifier_revision": hv.get("verifier_revision"),
+                    "headline": headline,
+                    "summary_vi": summary_vi,
+                    "thien_khac_dia_xung": tkdx,
+                    "tham_hop_vong_xung": thvx,
+                }
+        except (ValueError, KeyError, TypeError):
+            holistic_summary = None
+
     # ─── ASSEMBLE FULL REPORT ──────────────────────────────
     return {
+        "holistic_summary": holistic_summary,
         "meta": {
             "name": (name or "").strip() or "Bạn",
             "gender": gender,
