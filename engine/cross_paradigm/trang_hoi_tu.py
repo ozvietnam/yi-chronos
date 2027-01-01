@@ -1303,7 +1303,7 @@ def build_trang_hoi_tu(
             "nhan_tuong_note_vi": (
                 None
                 if "nhan_tuong_hoc" in school_details
-                else "Chưa có quan sát hôm nay — soi nhanh 15 giây sắc mặt, ánh mắt và giọng nói ở mục Nhân Tướng Học để xem mình đang làm sáng hay làm mờ nét tính lúc sinh (không lưu ảnh hay dữ liệu cá nhân)."
+                else "Chưa có quan sát hôm nay — soi nhanh 15 giây sắc mặt, ánh mắt và giọng nói (không lưu ảnh hay dữ liệu riêng)."
             ),
         },
         "domains": domains,

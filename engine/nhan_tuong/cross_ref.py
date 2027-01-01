@@ -111,14 +111,12 @@ _EVERYDAY_BALANCE_NUANCE: dict[str, str] = {
 
 
 def _normalize_balance_direction(raw_direction: str | None) -> str:
-    txt = str(raw_direction or "").strip().lower()
-    if txt in _EVERYDAY_BALANCE_NUANCE:
-        return txt
-    if any(k in txt for k in ("nhược", "nhuoc", "yếu", "yeu", "boi_duong")):
+    txt = str(raw_direction or "").strip().lower().replace("_", " ")
+    if txt in {"can boi duong", "boi duong"} or any(k in txt for k in ("nhược", "nhuoc", "yếu", "yeu")):
         return "can_boi_duong"
-    if any(k in txt for k in ("vượng", "vuong", "mạnh", "manh", "dư", "tiet_giam")):
+    if txt in {"can tiet giam", "tiet giam"} or any(k in txt for k in ("vượng", "vuong", "mạnh", "manh", "dư")):
         return "can_tiet_giam"
-    if any(k in txt for k in ("cân bằng", "can_bang", "trung hòa", "trung hoa")):
+    if txt in {"can bang", "trung hòa", "trung hoa"} or any(k in txt for k in ("cân bằng", "can bang", "trung hòa", "trung hoa")):
         return "can_bang"
     return ""
 
@@ -206,12 +204,17 @@ def build_everyday_t0_bridge_15s(
     if strain_cnt >= 1:
         status_code = "can_nghi_hoi_suc"
         status_label = "Nên nghỉ để sáng lại"
-        sentence = f"Hôm nay cơ thể đang mỏi nên vẻ ngoài dễ mờ tạm thời; nghỉ đủ sẽ làm {seed_short} sáng lại."
         if is_tired:
+            sentence = f"Hôm nay cơ thể đang mỏi nên vẻ ngoài dễ mờ tạm thời; nghỉ đủ sẽ làm {seed_short} sáng lại."
             action_vi = "Ngủ bù sớm hơn tối nay 30–60 phút rồi mới tự đánh giá lại sắc mặt."
+        elif voice == "khan_tam_thoi" and not is_stressed and gaze != "phan_tan":
+            sentence = f"Giọng đang khàn tạm thời nên đừng vội tự đánh giá; giữ ấm cổ họng để {seed_short} sáng lại."
+            action_vi = "Uống nước ấm, nói chậm ít lại hôm nay rồi kiểm tra lại giọng khi cổ họng dịu."
         elif is_stressed or is_voice_strained:
+            sentence = f"Hôm nay nhịp đang căng nên vẻ ngoài dễ mờ tạm thời; thở chậm sẽ làm {seed_short} sáng lại."
             action_vi = "Thả lỏng vai, thở ra chậm dài 5 nhịp trước khi trả lời cuộc trò chuyện tiếp theo."
         else:
+            sentence = f"Ánh mắt hôm nay dễ mệt tạm thời; nghỉ ngắn sẽ giúp {seed_short} sáng rõ hơn."
             action_vi = "Rời màn hình 5 phút, nhìn xa và uống một ly nước ấm để ánh mắt dịu lại."
     elif is_bad_light or is_close_shot:
         status_code = "tam_nhieu_anh_sang"

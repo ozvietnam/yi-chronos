@@ -167,6 +167,20 @@ def test_cross_ref_and_phan_tich_service_expose_bridge_15s():
     assert "dễ quá sức" in bridge["hat_giong_luc_sinh_vi"]
     _assert_clean_0052(bridge)
 
+    # Also works cleanly when t0 uses schema enum 'trung_hòa' (with underscore)
+    rep_mid = phan_tich_nhan_tuong(
+        NhanTuongRequest(
+            t0_profile=T0ProfileRef(
+                source_school="bat_tu",
+                nhat_chu_hanh="thổ",
+                vuong_nhuoc="trung_hòa",
+            )
+        )
+    )
+    mid_bridge = rep_mid.cross_ref_t0_tnow["doi_chieu_doi_thuong_15s"]
+    assert "dễ giữ thế cân bằng" in mid_bridge["hat_giong_luc_sinh_vi"]
+    _assert_clean_0052(mid_bridge)
+
     # Also works cleanly when t0 is None
     empty_xref = build_cross_ref_t0_tnow(
         None,
@@ -217,4 +231,5 @@ def test_cross_ref_and_phan_tich_service_expose_bridge_15s():
     )["doi_chieu_doi_thuong_15s"]
     assert voice_hoarse["trang_thai_lam_trong_hay_duc"] == "can_nghi_hoi_suc"
     assert "khàn tạm thời" in voice_hoarse["hom_nay_3_dau_hieu"]["giong_noi"]
+    assert "Giọng đang khàn tạm thời" in voice_hoarse["mot_cau_doi_chieu_15s"]
     _assert_clean_0052(voice_hoarse)
