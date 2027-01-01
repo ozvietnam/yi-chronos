@@ -813,3 +813,27 @@ Giữ nguyên các mục `1–4` của mốc `100` PR ở trên để tương th
 - **Khóa AST toàn bộ `api/`, `engine/`, `core/`:** **`0`** lời gọi `.exception()` / `exc_info` / `stack_info` (`test_repo_zero_exception_logging.py`); **`0`** lệnh `import traceback` / `traceback.*` (`test_repo_zero_traceback.py`); **`0`** biến ngoại lệ thô trong `api/*.py` ngoài `api/main.py`.
 - **Chuẩn năm âm lịch trước Tết Đinh Mùi (`2027-01-01` → âm `2026` Bính Ngọ):** đã đồng bộ `engine/tinh_duyen/reading.py` (`#1901`) và `engine/cross_paradigm/hon_nhan_song_phai.py` (`#1911`), giữ đúng tuổi mụ và mốc `2026`.
 - **Bất biến:** **`63/63`** Định Lý Gốc (`14` nhãn, `min=3`, `62` mục không dấu ngoặc + `tu_hoa_tong_khong` chỉ giữ `(tổng bù trừ = 0)`); **`31/31`** Hình Tượng Hiện Đại (`14` + `13` + `4`); `goc_khi.json` giữ trung thực **`76`** mục chưa dẫn (`chua_ro=15, nguoc=31, so_dem=19, di_kem=11`); **`GIU = {}`**.
+
+## 32. Mốc `426` PR, Sạch Toàn Bộ Log Lỗi Thô & `goc_khi.json` `chua_ro` `15 → 10`
+
+> **Quy ước kiểm đếm:** `416` (Mục 31) `+ 10` PR chuỗi `yi-tu-vi` đã gộp (`#1915, #1916, #1918, #1919, #1920, #1924, #1927, #1928, #1929, #1933`) `= 426` PR đã gộp; **`85`** chuyên khảo (`01..85`); **`47`** ấn phẩm PDF A4 mới (`831` trang, **`17.852.458 B`** — kế thừa từ Mục 14–31).
+
+### 32.1. Danh sách `+10` PR mới đã gộp (`#1915..#1933`)
+
+| PR | Commit gộp (`main`) | Nội dung chính |
+| ---: | --- | --- |
+| `#1915` | `1baee2d74` | Bỏ hardcode `2026` ở `_AnalyzeRequest`, `/api/tu-vi/dau-quan`, `/api/tu-vi/analyze/*` và `engine/tu_vi/phu_the/trong_cung.py`. |
+| `#1916` | `470709592` | Gắn `field(repr=False)` cho `TelegramConfig.token` và khôi phục mức log `httpx`/`httpcore` trong `finally`. |
+| `#1918` | `5e59055c3` | Che biến lỗi thô `{e}` ở nhánh `catalog_sync` trong `engine/yi_research/_runner.py:60`. |
+| `#1919` | `b27036a81` | Cập nhật Tổng Mục Lục Mục 31 mốc `416` PR (`#1876..#1911`) & khóa `test_dot416_index_416.py`. |
+| `#1920` | `e5608b9a6` | Làm sạch `resp.statusText`, `cdkXuBlocked` & `loadDeepInterpAll` kèm kiểm thử runtime mocked `fetch` trên `ChieuDomKinhPanel.vue`. |
+| `#1924` | `3597ece06` | Xóa nốt hardcode `2026` ở `GET /api/tu-vi/luu-nguyet`, `POST /api/tu-vi/van-han` và `TuViAnalyzer.run_all`. |
+| `#1927` | `2fabb9ad1` | Xóa `13` biến ngoại lệ thô trong logger `core/` & đường khách hàng (`digest.py` bỏ `uid`, `trang_hoi_tu.py` bỏ `case_label`, `cau_sach.py:247`). |
+| `#1928` | `9a38e12e9` | Xóa `9` biến ngoại lệ thô & `5` `cache_dir` trong logger `engine/yi_wiki/strata12_{grounding,research}.py`. |
+| `#1929` | `0725a1592` | Xóa `24` biến lỗi thô & `text[:200]` trong logger `engine/yi_publishing/` (`translator.py:786`, `five_layer_page.py:327`, AST đệ quy `DEEP_SCAN_HITS=0`). |
+| `#1933` | `cfa1112e8` | Bổ sung trung thực `5` lối dẫn `bac="suy"` trong `data/tu_vi/goc_khi.json` (`khong_dan.so` `76 → 71`, `chua_ro` `15 → 10`, **0 bịa nguồn**). |
+
+### 32.2. Bất biến dữ liệu sau Mục 32
+- **Chuẩn năm âm lịch `2026` toàn tuyến Tử Vi:** hoàn tất `#1901`, `#1911`, `#1915`, `#1924` (giữ `2026` trước Tết Đinh Mùi `2027-02-06`, tự động sang `2027` sau Tết).
+- **Bảo mật logger `core/` + `engine/` + `api/`:** `0` `.exception()` / `exc_info` / `stack_info` (`#1907`), `0` `traceback.*` (`#1909`), sạch `46` điểm biến lỗi thô (`#1927`, `#1928`, `#1929`).
+- **Bất biến:** **`63/63`** Định Lý Gốc (`14` nhãn, `min=3`, `62` mục không dấu ngoặc + `tu_hoa_tong_khong` chỉ giữ `(tổng bù trừ = 0)`); **`31/31`** Hình Tượng Hiện Đại (`14` + `13` + `4`); `goc_khi.json` giảm trung thực xuống **`71`** mục chưa dẫn (`chua_ro=10, nguoc=31, so_dem=19, di_kem=11`); **`GIU = {}`**.
