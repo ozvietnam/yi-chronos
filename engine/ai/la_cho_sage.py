@@ -134,7 +134,7 @@ def _tu_vi(chart: dict, cau_hoi: str) -> str:
                 phan.append(f"=== ĐỌC KỸ CUNG {ten.upper()} (câu hỏi nhắm tới) ===\n" + nguon
                             + ("\n\nCâu «Tử Vi Đẩu Số Toàn Thư», bản dịch từ chữ Hán (được dẫn y nguyên, đọc trước):\n" + "\n".join(f"- {c}" for c in han) if han else ""))
     except Exception as e:  # thiếu kho sách: vẫn còn bảng 12 cung
-        logger.warning("la_cho_sage: không lấy được câu sách theo cung: %s", str(e)[:120])
+        logger.warning("la_cho_sage: không lấy được câu sách theo cung: %s", type(e).__name__)
     try:
         from engine.tu_vi import van_han
         from engine.tu_vi.from_birth import nam_am_lich_hien_tai, tuoi_mu
@@ -148,7 +148,7 @@ def _tu_vi(chart: dict, cau_hoi: str) -> str:
             if blk.get("available") and blk.get("cung_the"):
                 phan.append("=== VẬN ĐANG ĐI ===\n" + van_han._nguon_gon(blk, la, ls).split("=== NGHĨA CỐ ĐỊNH")[0].strip())
     except Exception as e:
-        logger.warning("la_cho_sage: không tính được vận đang đi: %s", str(e)[:120])
+        logger.warning("la_cho_sage: không tính được vận đang đi: %s", type(e).__name__)
     return "\n\n".join(phan)
 
 
@@ -208,7 +208,7 @@ def _bat_tu(chart: dict, cau_hoi: str) -> str:
                 stmt = _strip_cjk(routed["tier1_cards"][0]["active_statement_vi"])
                 dong.append(f"Lưu ý nguyên lý cực biên (phe mình {ty_le:g}% >= 80%): {stmt}")
         except Exception as e:
-            logger.debug("la_cho_sage _bat_tu strata12 skip: %s", str(e)[:80])
+            logger.debug("la_cho_sage _bat_tu strata12 skip: %s", type(e).__name__)
     return "\n".join(dong)
 
 
@@ -278,7 +278,7 @@ def cho_sage(agent_id: str, chart: dict, cau_hoi: str = "") -> str:
         from engine.tu_vi.bien_tap import chu_de_chep
         return chu_de_chep(ham(chart, cau_hoi))
     except Exception as e:
-        logger.warning("la_cho_sage: %s: %s", agent_id, str(e)[:160])
+        logger.warning("la_cho_sage: %s: %s", agent_id, type(e).__name__)
         return ""
 
 
