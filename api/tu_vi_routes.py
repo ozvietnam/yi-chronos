@@ -39,7 +39,7 @@ _SAFETY_PUBLIC_RAW_FIELDS = ("key_phrase_hv", "key_phrase_zh")
 def _validate_iso_datetime(value: str, field_name: str = "Ngày giờ sinh") -> datetime:
     try:
         s_val = value.strip()
-        if s_val.endswith(("Z", "z")):
+        if re.fullmatch(r"\d{4}-\d{2}-\d{2}[Tt ]\d{2}:\d{2}(?::\d{2}(?:[.,]\d+)?)?[Zz]", s_val):
             s_val = s_val[:-1] + "+00:00"
         dt = datetime.fromisoformat(s_val)
     except (ValueError, OverflowError):
@@ -656,7 +656,11 @@ def tu_vi_cast(request: TuViCastRequest, caller: dict = Depends(require_caller))
 
         # Chuẩn hóa ISO có offset (Z/z/+09:00...) giữ nguyên mốc +07:00 lịch sử VN, rồi lùi giờ 1943–1975
         # (ADR-0040) và chỉnh giờ mặt trời thật nếu biết nơi sinh (#35).
-        birth_dt = normalize_aware_birth_local(birth_dt, request.timezone)
+        try:
+            birth_dt = normalize_aware_birth_local(birth_dt, request.timezone)
+        except ValueError as exc:
+            logger.warning("tu_vi_cast loi dau vao (%s)", type(exc).__name__)
+            raise HTTPException(status_code=422, detail="Múi giờ hoặc ngày giờ sinh không hợp lệ.") from exc
         _bdt = gio_mat_troi(birth_dt, request.timezone,
                             birth_longitude=request.birth_longitude, birth_province=request.birth_province)
 

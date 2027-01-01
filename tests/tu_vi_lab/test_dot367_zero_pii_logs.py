@@ -33,9 +33,10 @@ def test_no_raw_str_exception_in_logger_warning(rel_path: str) -> None:
                 f"Không dùng f-string trong warning tại {rel_path}:{node.lineno}: {src}"
             )
             assert not any(
-                kw.arg == "exc_info" and isinstance(kw.value, ast.Constant) and kw.value.value is True
+                kw.arg == "exc_info"
+                and not (isinstance(kw.value, ast.Constant) and kw.value.value in (False, None, 0))
                 for kw in node.keywords
-            ), f"Không bật exc_info=True trong warning tại {rel_path}:{node.lineno}: {src}"
+            ), f"Không bật exc_info trong warning tại {rel_path}:{node.lineno}: {src}"
 
 
 def test_3layer_endpoints_do_not_log_exception_message(

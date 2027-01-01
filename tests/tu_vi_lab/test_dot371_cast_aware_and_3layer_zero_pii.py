@@ -41,6 +41,28 @@ def test_tu_vi_cast_preserves_historical_vn_plus07() -> None:
     assert r_shifted["la_so"]["hour_branch"] == "Mão"
     assert r_shifted["la_so"]["chinh_tinh"] == r_raw["la_so"]["chinh_tinh"]
 
+    r_hn = routes.tu_vi_cast(
+        TuViCastRequest(
+            birth_datetime_local="1970-06-15T00:30Z",
+            timezone="Asia/Ho_Chi_Minh",
+            birth_province="Hà Nội",
+            gender="nam",
+        )
+    )
+    assert r_hn["la_so"]["hour_branch"] == "Thìn"
+
+    with pytest.raises(HTTPException) as exc_info:
+        routes.tu_vi_cast(
+            TuViCastRequest(birth_datetime_local="1990-08-14T03:50Z", timezone="Invalid/Zone", gender="nam")
+        )
+    assert exc_info.value.status_code == 422
+
+    with pytest.raises(HTTPException) as exc_bad_z:
+        routes.tu_vi_cast(
+            TuViCastRequest(birth_datetime_local="1990-08-14T03:50:00zz", timezone="Asia/Ho_Chi_Minh", gender="nam")
+        )
+    assert exc_bad_z.value.status_code == 422
+
 
 def test_chu_de_llm_failure_uses_zero_pii_warning_not_print(
     monkeypatch: pytest.MonkeyPatch,
