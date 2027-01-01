@@ -1,0 +1,25 @@
+{
+  "book_id": "lich-do-thu-bien-giang-tay-lo-son-tu-xuyen-phuc-kien-q65-66-pd",
+  "title_vi": "Đồ Thư Biên Quyển 65–66 (Giang Tây Lô Sơn · Tứ Xuyên Tam Hiệp Nga Mi & Phúc Kiến Vũ Di)",
+  "title_orig": "Do Thu Bien Quyen 65-66 (Chuong Hoang · Giang Tay Lo Son, Tu Xuyen & Phuc Kien)",
+  "author": "Chương Hoàng (Minh, Tứ Khố Toàn Thư)",
+  "author_vi": "Chương Hoàng (người Minh · bản Khâm Định Tứ Khố Toàn Thư)",
+  "era_vi": "Minh (Khâm Định Tứ Khố Toàn Thư)",
+  "school": "phong_thuy",
+  "subject_id": "lich_phong_thuy",
+  "source_edition": "Văn bản công sản Khâm Định Tứ Khố Toàn Thư — Đồ Thư Biên Quyển 65 và Quyển 66",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Đồ Thư Biên Quyển 65–66 của Chương Hoàng trên bản Khâm Định Tứ Khố Toàn Thư: 33.097 ký tự trên 159 dòng (Q.65 có 16.791 ký tự trên 78 dòng và Q.66 có 16.306 ký tự trên 81 dòng) với 31.962 chữ Hán (31.812 chữ thông dụng cộng 104 chữ vùng hiếm thứ nhất, 45 chữ vùng hiếm mở rộng và 1 chữ vùng tương thích tại bài Kim Tinh Sơn Q.65, 0 chữ vùng hiếm muộn nhất), 413 chú thích tiểu tự, 2 ô vuông khuyết chữ ở Q.65 (Vọng Quân Phong, Cân Tử Thạch; 0 ô ở Q.66) cùng 9 ký hiệu ghép chữ khuyết (6 ở Q.65, 3 ở Q.66). Bao quát Lô Sơn Tổng Tự, 13 phủ Giang Tây (Tây Sơn, Tượng Sơn, Tam Thanh, Hoa Cái, Khuông Lư, Thạch Chung, Bạch Lộc, Vũ Công), Tứ Xuyên 6 phủ 6 châu (Thanh Thành, Đại Độ Hà, Tam Hiệp, Đại Nga, Kiếm Môn) và Phúc Kiến 8 phủ 1 châu (Tam Sơn Ô Thạch, Vân Cốc, Ngọc Hoa, Vũ Di Cửu Khúc). Tủ sách Lịch Pháp – Phong Thủy.",
+  "bytes_utf8": 42683
+}
