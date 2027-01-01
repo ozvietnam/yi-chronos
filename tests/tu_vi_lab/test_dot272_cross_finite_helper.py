@@ -92,16 +92,29 @@ def test_phan_bien_rejects_bool_pct_and_bool_tuoi_mu(monkeypatch) -> None:
     }
     assert "L1_TUOI_MU" in {e["code"] for e in PB.critique_layer_1_math(rec_fb)["errors"]}
 
-    # P2: nếu cast_bat_tu lỡ trả exp_pct=NaN thì vẫn báo L1_BATTU_MISMATCH khi got_pct khác None
-    import engine.bat_tu.cast as bt_cast_mod
+    # P2: nếu cast_bat_tu lỡ trả exp_pct=NaN thì vẫn báo L1_BATTU_MISMATCH khi got_pct hữu hạn khác None
+    import engine.bat_tu as bt_pkg
 
     monkeypatch.setattr(
-        bt_cast_mod,
+        bt_pkg,
         "cast_bat_tu",
         lambda **_kw: {
             "tu_tru": {"day_master": {"stem": "Mậu"}},
             "ngu_hanh": {"day_master_assessment": {"ty_le_phe_minh": math.nan}},
         },
     )
-    res_nan = PB.critique_layer_1_math(rec)
+    rec_nan_exp = {
+        **rec,
+        "payload": {},
+        "bat_tu_state": {
+            "tu_tru": {"day_master": {"stem": "Mậu"}},
+            "ngu_hanh": {"day_master_assessment": {"ty_le_phe_minh": 50.0}},
+        },
+    }
+    res_nan = PB.critique_layer_1_math(rec_nan_exp)
     assert "L1_BATTU_MISMATCH" in {e["code"] for e in res_nan["errors"]}
+    rec_none_got = {
+        **rec_nan_exp,
+        "bat_tu_state": {"tu_tru": {"day_master": {"stem": "Mậu"}}, "ngu_hanh": {}},
+    }
+    assert "L1_BATTU_MISMATCH" not in {e["code"] for e in PB.critique_layer_1_math(rec_none_got)["errors"]}
