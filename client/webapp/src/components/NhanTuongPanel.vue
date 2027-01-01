@@ -32,6 +32,7 @@ import FingerRatioExplorer from "./nhanTuong/FingerRatioExplorer.vue";
 import WhorlOddsExplorer from "./nhanTuong/WhorlOddsExplorer.vue";
 import ThanhAmQuadrant from "./nhanTuong/ThanhAmQuadrant.vue";
 import ThuocTuSoi4NacCard from "./nhanTuong/ThuocTuSoi4NacCard.vue";
+import EverydayBridge15sCard from "./nhanTuong/EverydayBridge15sCard.vue";
 import { PDF_CATALOG } from "./nhanTuong/pdfCatalog.js";
 import { foldVi } from "./nhanTuong/foldVi.js";
 
@@ -1665,6 +1666,11 @@ onBeforeUnmount(() => {
           <li v-for="(tip, idx) in report.practice_suggestions_vi" :key="idx">{{ tip }}</li>
         </ul>
       </details>
+
+      <EverydayBridge15sCard
+        v-if="report.cross_ref_t0_tnow?.doi_chieu_doi_thuong_15s"
+        :bridge="report.cross_ref_t0_tnow.doi_chieu_doi_thuong_15s"
+      />
 
       <ThuocTuSoi4NacCard
         v-if="report.cross_ref_t0_tnow?.thuoc_chuyen_hoa_4_nac"

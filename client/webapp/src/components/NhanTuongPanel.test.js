@@ -906,6 +906,15 @@ describe("NhanTuongPanel", () => {
         provided: false,
         bridges: [],
         adr0042_guard: null,
+        doi_chieu_doi_thuong_15s: {
+          tieu_de_15s: "Hôm nay bạn đang làm trong hay làm đục hạt giống lúc sinh?",
+          trang_thai_lam_trong_hay_duc: "dang_lam_trong",
+          nhan_trang_thai_vi: "Đang làm sáng rõ",
+          hat_giong_luc_sinh_vi: "Lúc mới sinh, bạn có nét ổn định.",
+          hom_nay_3_dau_hieu: { khi_sac: "Tươi tỉnh." },
+          mot_cau_doi_chieu_15s: "Nhịp hôm nay đang nâng đỡ nét riêng của bạn.",
+          mot_viec_hom_nay_vi: "Giữ nhịp ngủ đều tối nay.",
+        },
         thuoc_chuyen_hoa_4_nac: {
           tieu_de_vi: "Thước tự soi 4 nấc chuyển hóa",
           ket_luan_15s_vi: "Đang đủ nhịp rõ ràng.",
@@ -948,6 +957,10 @@ describe("NhanTuongPanel", () => {
       expect(card.textContent).toContain("Hình ảnh dễ liên tưởng");
       expect(card.textContent).toContain("Cây tre gặp gió biết cúi mềm.");
       expect(card.textContent).toContain("Hệ thống điện thông minh tự hạ tải.");
+      const eb = host.querySelector(".eb15-card");
+      expect(eb).not.toBeNull();
+      expect(eb.textContent).toContain("Đang làm sáng rõ");
+      expect(eb.textContent).toContain("Giữ nhịp ngủ đều tối nay.");
     } finally {
       globalThis.fetch = origFetch;
     }
