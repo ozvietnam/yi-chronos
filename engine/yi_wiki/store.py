@@ -15,6 +15,7 @@ import json
 import re
 import sqlite3
 import time
+import unicodedata
 from contextlib import contextmanager
 from pathlib import Path
 from typing import Iterator, Optional
@@ -1002,8 +1003,6 @@ class WikiStore:
     def _fts_query(text: str) -> str:
         """Turn free text into a safe FTS5 OR-query (quote each token, drop FTS
         operators) so user input never triggers a syntax error."""
-        import unicodedata
-
         toks = re.findall(r"\w+", unicodedata.normalize("NFC", text or ""), flags=re.UNICODE)
         return " OR ".join(f'"{t}"' for t in toks if len(t) > 1)
 
@@ -1032,13 +1031,15 @@ class WikiStore:
             try:
                 rows = conn.execute(sql, tuple(params)).fetchall()
             except sqlite3.OperationalError:
-                import unicodedata
-
                 like = f"%{unicodedata.normalize('NFC', query or '')}%"
-                rows = conn.execute(
-                    "SELECT * FROM passages WHERE raw_text LIKE ? OR topic LIKE ? "
-                    "LIMIT ?", (like, like, limit),
-                ).fetchall()
+                fb_sql = "SELECT * FROM passages WHERE (raw_text LIKE ? OR topic LIKE ?)"
+                fb_params: list = [like, like]
+                if corpus_id:
+                    fb_sql += " AND corpus_id = ?"
+                    fb_params.append(corpus_id)
+                fb_sql += " LIMIT ?"
+                fb_params.append(limit)
+                rows = conn.execute(fb_sql, tuple(fb_params)).fetchall()
         return [dict(r) for r in rows]
 
     def search_concepts(self, query: str, limit: int = 20) -> list[dict]:
@@ -1058,8 +1059,6 @@ class WikiStore:
                     (match, limit),
                 ).fetchall()
             except sqlite3.OperationalError:
-                import unicodedata
-
                 like = f"%{unicodedata.normalize('NFC', query or '')}%"
                 rows = conn.execute(
                     "SELECT * FROM concept_index WHERE canonical_vi LIKE ? "
