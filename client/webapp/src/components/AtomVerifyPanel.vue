@@ -111,6 +111,9 @@ function setLicenseFilter(val) {
   licenseFilter.value = val;
   selected.value = new Set();
   if (book.value && !filteredBooks.value.some((b) => b.book === book.value)) {
+    secSeq += 1;
+    atomSeq += 1;
+    loading.value = "";
     book.value = "";
     sections.value = [];
     section.value = null;

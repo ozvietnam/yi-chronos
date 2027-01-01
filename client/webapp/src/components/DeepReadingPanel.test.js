@@ -119,12 +119,22 @@ describe("DeepReadingPanel — khóa race đổi người, chặn non-JSON/mản
       return Promise.resolve(new Response("{}", { status: 200 }));
     }));
 
-    // Không có person_key -> không được resume nhầm
+    // Không có person_key -> không được resume nhầm & xóa luôn bản cũ khỏi localStorage
     localStorage.setItem("yi_deep_reading_job", JSON.stringify({ job_id: "j-legacy" }));
     app = createApp({ render: () => h(DeepReadingPanel) });
     app.mount(host);
     await flush();
     expect(calledUrls.some((u) => u.includes("j-legacy"))).toBe(false);
+    expect(localStorage.getItem("yi_deep_reading_job")).toBeNull();
+    app.unmount();
+
+    // Job của người khác (person_key=dr-b trong khi đang mở dr-a) -> không resume nhầm & giữ nguyên trong localStorage
+    localStorage.setItem("yi_deep_reading_job", JSON.stringify({ job_id: "j-other", person_key: "dr-b" }));
+    app = createApp({ render: () => h(DeepReadingPanel) });
+    app.mount(host);
+    await flush();
+    expect(calledUrls.some((u) => u.includes("j-other"))).toBe(false);
+    expect(localStorage.getItem("yi_deep_reading_job")).toContain("j-other");
     app.unmount();
 
     // Đúng person_key=dr-a -> bắt đầu poll; đổi sang dr-b rồi mới thả poll A -> không được đè lên B

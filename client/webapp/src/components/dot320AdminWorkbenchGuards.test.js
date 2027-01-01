@@ -32,9 +32,39 @@ describe("Đợt 320 — Chặn non-JSON / sai kiểu & khóa race ở AtomVerif
       app.mount(host);
       await flush();
       expect(host.textContent).toMatch(/Dữ liệu không hợp lệ\.|Danh sách sách không hợp lệ\./);
+      expect(host.querySelector(".av-stats")).toBeNull();
       app.unmount();
       app = null;
+      host.remove();
+      host = null;
     }
+  });
+
+  it("AtomVerifyPanel hủy lỗi section về trễ khi setLicenseFilter ẩn sách đang tải (Đợt 322)", async () => {
+    let rejectOld = null;
+    vi.stubGlobal("fetch", vi.fn((url) => {
+      const u = String(url);
+      if (u.includes("/stats")) return Promise.resolve(new Response("{}", { status: 200 }));
+      if (u.includes("/sections")) {
+        return new Promise((_res, rej) => { rejectOld = () => rej(new Error("LOI_SACH_BI_AN")); });
+      }
+      return Promise.resolve(new Response(JSON.stringify([{ book: "noi-bo-1", n_atoms: 1, n_sections: 1, license_scope: "NOI-BO" }]), { status: 200 }));
+    }));
+    host = document.createElement("div");
+    app = createApp({ render: () => h(AtomVerifyPanel) });
+    app.mount(host);
+    await flush();
+    host.querySelector(".av-book")?.click();
+    await flush();
+    expect(typeof rejectOld).toBe("function");
+
+    const pdBtn = [...host.querySelectorAll("button")].find((b) => /Công cộng/.test(b.textContent || ""));
+    expect(pdBtn).toBeTruthy();
+    pdBtn.click();
+    await flush();
+    rejectOld();
+    await flush();
+    expect(host.textContent).not.toContain("LOI_SACH_BI_AN");
   });
 
   it("BuocDiPanel báo lỗi sạch khi trả 200 [] & hủy phản hồi 7 ngày về trễ khi đổi sang 90 ngày", async () => {
