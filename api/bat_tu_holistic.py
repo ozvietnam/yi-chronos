@@ -5,7 +5,7 @@ Chỉ đọc, tất định 0-LLM, không chạm chuỗi prompt L1, tuân thủ 
 from __future__ import annotations
 
 import math
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from fastapi import APIRouter, Depends, HTTPException
@@ -49,8 +49,16 @@ def _parse_birth_datetime(raw_input: str, tz_name: str) -> datetime:
     except (ValueError, TypeError) as exc:
         raise HTTPException(status_code=422, detail="Ngày giờ sinh không hợp lệ.") from exc
     if parsed.tzinfo is not None:
+        tz_low = tz_name.lower()
+        naive_probe = parsed.replace(tzinfo=None)
+        is_hist = doi_gio.o_viet_nam(tz_name) and (
+            doi_gio.nam_co_doi_gio(naive_probe.year)
+            or (naive_probe.year == 1942 and naive_probe.month == 12)
+        )
+        if tz_low == "etc/gmt-8" and not is_hist:
+            return parsed.astimezone(timezone(timedelta(hours=8))).replace(tzinfo=None)
         try:
-            return parsed.astimezone(ZoneInfo(doi_gio.mui_dung(parsed.replace(tzinfo=None), tz_name))).replace(tzinfo=None)
+            return parsed.astimezone(ZoneInfo(doi_gio.mui_dung(naive_probe, tz_name))).replace(tzinfo=None)
         except (ZoneInfoNotFoundError, ValueError, KeyError) as exc:
             raise HTTPException(status_code=422, detail="Múi giờ không hợp lệ.") from exc
     return parsed
@@ -85,7 +93,10 @@ def bat_tu_holistic(
     # Chỉ ép kinh tuyến chuẩn 105°E khi `gio_chuan` thực sự quy về UTC+7 lịch sử VN (1943–1975)
     # hoặc múi giờ vốn đã là UTC+7; tránh lệch +60 phút cho `Etc/GMT-8` ngoài 1943–1975.
     tz_low = tz_in.lower()
-    is_vn_hist = doi_gio.o_viet_nam(tz_in) and doi_gio.nam_co_doi_gio(dt_local.year)
+    is_vn_hist = doi_gio.o_viet_nam(tz_in) and (
+        doi_gio.nam_co_doi_gio(dt_local.year)
+        or (dt_local.year == 1942 and dt_local.month == 12)
+    )
     if tz_low in ("asia/ho_chi_minh", "asia/saigon", "etc/gmt-7") or is_vn_hist:
         clock_for_solar = doi_gio.gio_chuan(dt_local.isoformat(timespec="seconds"), tz_in, mien)
         effective_tz = doi_gio.MUI_BAY if is_vn_hist else tz_in
@@ -107,14 +118,20 @@ def bat_tu_holistic(
         raise HTTPException(status_code=422, detail="Ngày giờ sinh hoặc múi giờ không hợp lệ.") from exc
 
     dma = (chart.get("ngu_hanh") or {}).get("day_master_assessment") or {}
+    pillars = (chart.get("tu_tru") or {}).get("pillars") or {}
     holistic = verify_holistic_bat_tu(
-        (chart.get("tu_tru") or {}).get("pillars") or {},
+        pillars,
         birth_datetime_local=clock_for_solar,
         timezone=effective_tz,
         lon_deg=lon_deg,
         std_meridian_deg=std_meridian,
         do_vuong_info=dma,
     )
+    day_stem = (pillars.get("day") or {}).get("stem")
+    month_branch = (pillars.get("month") or {}).get("branch")
+    if day_stem and month_branch:
+        from engine.bat_tu.seasonal_imagery import get_seasonal_imagery
+        holistic["hinh_tuong_mua"] = get_seasonal_imagery(day_stem, month_branch)
     return {
         "longitude_source": lon_source,
         "effective_timezone": effective_tz,

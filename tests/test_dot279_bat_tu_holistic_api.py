@@ -75,6 +75,24 @@ def test_api_bat_tu_holistic_contract_and_guards(monkeypatch: pytest.MonkeyPatch
         assert h["pho_tai_nang"]["sum_pct"] == 100.0
         assert "tier1_plain_vi" in h and "tier3_classical" in h
         assert "tàng can" not in " ".join(h["tier1_plain_vi"]["lines"]).lower()
+        ht = h.get("hinh_tuong_mua") or {}
+        assert ht.get("title_vi")
+        assert ht.get("tuong_doi_song_hien_dai")
+        assert ht.get("co_che_can_bang_vi")
+
+        # ISO có hậu tố Z với Etc/GMT-8 ngoài 1943–1975 giữ đúng UTC+8 / 120°E
+        resp_g8_z = client.post(
+            "/api/bat-tu/holistic",
+            json={
+                "birth_datetime_local": "1990-03-15T00:20Z",
+                "timezone": "Etc/GMT-8",
+                "gender": "nữ",
+                "birth_longitude": 120.0,
+            },
+        )
+        assert resp_g8_z.status_code == 200
+        assert resp_g8_z.json()["std_meridian_deg"] == 120.0
+        assert resp_g8_z.json()["holistic"]["gio_mat_troi_that"]["clock_datetime"].startswith("1990-03-15T08:20")
 
         # Ngoài VN (Asia/Tokyo) lấy kinh tuyến chuẩn 135°E
         resp_jp = client.post(
