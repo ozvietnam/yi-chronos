@@ -766,6 +766,17 @@ const BRIDGES = [
     westView: "Chủ thể tỉnh táo khác hẳn ấn tượng thoáng qua; thức ăn nuôi dưỡng, giấc ngủ hồi sức và gieo trồng đúng mùa.",
     action: "Hôm nay ưu tiên 1 việc giản dị: ăn đúng bữa, ngủ sớm hơn 30 phút và nói một câu chân thành thay vì lời hoa mỹ.",
   },
+  {
+    id: "thien-dao-huxley",
+    short: "Nước tĩnh & Bằng chứng",
+    eastSource: "Trang Tử · Thiên Đạo",
+    eastQuote: "“Nước đứng yên thì soi rõ cả từng sợi râu mày; không nhanh quá, không chậm quá, vừa vặn nơi tay ứng với lòng.”",
+    eastView: "Vận hành không dồn ứ, mộc mạc chân thành; sách vở là gợi ý để tự trải nghiệm chứ không đóng khung con người.",
+    westSource: "Thomas H. Huxley (1898)",
+    westQuote: "“Không gì giảm nhẹ nỗi khổ cho con người bằng sự trung thực trong suy nghĩ và trong việc làm.”",
+    westView: "Không tin mù theo uy quyền thiếu bằng chứng; kết hợp quan sát, thử nghiệm nhỏ, sạch sẽ và lẽ thường.",
+    action: "Hôm nay chọn 1 điều mình đang lo lắng, ghi ra bằng chứng thật rồi thử đúng 1 thói quen nhỏ trong 7 ngày.",
+  },
 ];
 
 const selectedId = ref("fold");

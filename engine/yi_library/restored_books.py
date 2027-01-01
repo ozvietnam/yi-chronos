@@ -356,6 +356,8 @@ BOOK_TITLES = {
     "nhan-tuong-tyndall-1871-pd": "John Tyndall · Những Mảnh Khoa Học (1871 · New York)",
     "nhan-tuong-trang-tu-thien-tinh-pd": "Trang Tử · Thiện Tính — Điềm Tĩnh & Bản Sắc (Wikisource)",
     "nhan-tuong-berkeley-1878-pd": "George Berkeley · Nguyên Lý Tri Thức (1878 · Philadelphia)",
+    "nhan-tuong-trang-tu-thien-dao-pd": "Trang Tử · Thiên Đạo — Nước Tĩnh & Luân Biển (Wikisource)",
+    "nhan-tuong-huxley-1898-pd": "Thomas H. Huxley · Phương Pháp & Kết Quả (1898 · New York)",
     # Tổng tập thực chứng tự chủ (PUBLIC-DOMAIN, 100% nghiên cứu YI-Chronos — 6/6 PDF)
     "bat-tu-thuc-chung-tong-hop": "Bát Tự Thực Chứng — Tổng Tập 40 Chuyên Khảo (v15.0)",
     "trach-nhat-xong-dat-tet-2027": "Trạch Nhật, Xuất Hành & Xông Đất Tết Đinh Mùi 2027 (Thực Chứng)",
@@ -561,6 +563,8 @@ BOOK_CATEGORIES = {
     "nhan-tuong-tyndall-1871-pd": "Nhân Tướng Học",
     "nhan-tuong-trang-tu-thien-tinh-pd": "Nhân Tướng Học",
     "nhan-tuong-berkeley-1878-pd": "Nhân Tướng Học",
+    "nhan-tuong-trang-tu-thien-dao-pd": "Nhân Tướng Học",
+    "nhan-tuong-huxley-1898-pd": "Nhân Tướng Học",
     "bat-tu-thuc-chung-tong-hop": "Tứ Trụ — Bát Tự",
     "trach-nhat-xong-dat-tet-2027": "Lịch — Phong Thuỷ",
 }
