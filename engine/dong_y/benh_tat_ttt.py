@@ -5,8 +5,8 @@ Source: Trích Thiên Tủy bình chú chương 25 "Bệnh Tật" (dòng 6819-70
 PARADIGM CỐT:
 1. "Ngũ hành hòa thuận, cả đời không họa" — Bát Tự + tạng phủ đều hòa
 2. "Khí huyết loạn, cả đời nhiều bệnh tật" — ngũ hành đảo điên
-3. KỲ THẦN nhập ngũ tạng = bệnh HUNG (sâu, khó chế)
-4. KHÁCH THẦN du lục kinh = bệnh NHẸ (ngoài, dễ chế)
+3. Kỵ thần nhập ngũ tạng = điểm cần chú ý cao (sâu, khó điều tiết)
+4. Khách thần du lục kinh = điểm cần lưu ý nhẹ (ngoài, dễ điều tiết)
 5. Ngũ vị hại tạng nếu ăn QUÁ ĐÀ
 
 ⭐ Paradigm số 1 cho Anh:
@@ -18,7 +18,7 @@ from __future__ import annotations
 from dataclasses import dataclass, asdict
 
 
-# ─── 1. KỲ THẦN nhập ngũ tạng (bệnh HUNG) ────────────────────────────────────
+# ─── 1. Kỵ thần nhập ngũ tạng (điểm cần chú ý cao) ────────────────────────────
 # Verified TTT dòng 6914-6919
 KY_THAN_NGU_TANG: dict[str, dict] = {
     "mộc_nhập_thổ": {
@@ -126,13 +126,13 @@ NGU_VI_HAI_TANG: dict[str, dict] = {
 }
 
 
-# ─── 3. KHÁCH THẦN du lục kinh (bệnh NHẸ) ────────────────────────────────────
+# ─── 3. Khách thần du lục kinh (điểm cần lưu ý nhẹ) ───────────────────────────
 KHACH_THAN_LUC_KINH: dict[str, str] = {
-    "mộc_du_thổ": "Mộc du hành đất Thổ → DẠ DÀY không may (đau bụng nhẹ, ăn không ngon)",
-    "hỏa_du_kim": "Hỏa du hành đất Kim → ĐẠI TRÀNG không may (đại tiện thất thường)",
-    "thổ_du_thủy": "Thổ du hành đất Thủy → BÀNG QUANG có họa (tiểu không thông)",
-    "kim_du_mộc": "Kim du hành đất Mộc → MẬT không may (đắng miệng)",
-    "thủy_du_hỏa": "Thủy du hành đất Hỏa → ĐƯỜNG RUỘT gặp họa (rối loạn tiêu hóa)",
+    "mộc_du_thổ": "Mộc du hành đất Thổ → DẠ DÀY dễ khó chịu (đau bụng nhẹ, ăn không ngon)",
+    "hỏa_du_kim": "Hỏa du hành đất Kim → ĐẠI TRÀNG dễ nhạy cảm (đại tiện thất thường)",
+    "thổ_du_thủy": "Thổ du hành đất Thủy → BÀNG QUANG cần lưu ý nhẹ (tiểu kém thông)",
+    "kim_du_mộc": "Kim du hành đất Mộc → MẬT dễ khó chịu (đắng miệng)",
+    "thủy_du_hỏa": "Thủy du hành đất Hỏa → ĐƯỜNG RUỘT cần lưu ý nhẹ (rối loạn tiêu hóa)",
 }
 
 
@@ -156,7 +156,7 @@ class BenhTatTTTResult:
 
     day_master_element: str
     ky_than_elements: list[str]
-    benh_hung_canh_bao: list[dict]   # KỲ THẦN nhập ngũ tạng
+    benh_hung_canh_bao: list[dict]   # Kỵ thần nhập ngũ tạng
     benh_nhe_canh_bao: list[dict]    # KHÁCH THẦN du lục kinh
     ngu_vi_advice: list[dict]        # Cảnh báo ngũ vị
     paradigm_tam_duc: dict
@@ -166,7 +166,7 @@ class BenhTatTTTResult:
         return asdict(self)
 
 
-# Map element → 5 kỳ thần patterns
+# Map element → 5 mẫu kỵ thần
 KY_THAN_MAP: dict[str, str] = {
     "mộc_khắc_thổ": "mộc_nhập_thổ",
     "hỏa_khắc_kim": "hỏa_nhập_kim",
@@ -189,7 +189,7 @@ def analyze_benh_tat_ttt(day_master_element: str,
         day_master_element: hành Day Master (vd "mộc")
         ky_than_elements: list các kỵ thần (vd ["kim", "thổ"])
     """
-    # 1. Bệnh HUNG: kỳ thần nhập ngũ tạng
+    # 1. Điểm cần chú ý cao: kỵ thần nhập ngũ tạng
     benh_hung = []
     for ky_el in ky_than_elements:
         if ky_el in HANH_KHAC:
@@ -202,8 +202,8 @@ def analyze_benh_tat_ttt(day_master_element: str,
                     "info": info,
                 })
 
-    # 2. Bệnh NHẸ: khách thần du lục kinh
-    # Tất cả kỳ thần đều có thể du hành
+    # 2. Điểm cần lưu ý nhẹ: khách thần du lục kinh
+    # Các hành kỵ thần đều có thể du hành
     benh_nhe = []
     for ky_el in ky_than_elements:
         if ky_el in HANH_KHAC:
