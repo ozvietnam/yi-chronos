@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-le-ky-kinh-giai-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn từ Lễ Ký · Kinh Giải về cách học bồi dưỡng sáu nét khí chất, cân bằng ưu điểm, thước đo công bằng và cẩn trọng từ bước đầu.",
+  "monographs": [
+    {
+      "slug": "ljk-01-khi-chat-diu-dang-thong-suot-rong-mo",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Dịu dàng, thông suốt nhìn xa và rộng mở hiền hòa đều được nuôi dưỡng từ việc học",
+      "title_zh": "經解 · 温柔敦厚疏通知遠",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=禮記/經解&oldid=11117432",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "温柔敦厚，詩教也；疏通知遠，書教也；廣博易良，樂教也；",
+      "summary_vi": "Một cái nhìn cực kỳ hiện đại về khí chất: vẻ ấm áp, tầm nhìn xa hay tính cởi mở không chỉ nằm ở đường nét khuôn mặt lúc sinh ra — chúng thấm dần từ sách ta đọc, âm nhạc ta nghe và môi trường ta sống mỗi ngày.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Lễ Ký · Kinh Giải, zh.wikisource.org). Chỉ dùng để suy ngẫm về cách giáo dục và thói quen đọc–nghe nuôi dưỡng các phẩm chất khí chất khác nhau (dịu dàng, thông suốt, rộng mở, tinh tế, điềm đạm, mạch lạc), cân bằng ưu điểm với điểm lệch cần tránh, giữ thước đo công bằng và cẩn trọng từ những bước đầu nhỏ — không thay thế chẩn đoán y khoa hay đoán mệnh. Chọn thêm 1 cuốn sách hay bản nhạc dịu nhẹ thay cho luồng tin ồn ào cuối ngày.",
+      "author_context": {
+        "era_vi": "Tây Hán biên tập (Lễ Ký · zh.wikisource.org, revid=11117432)",
+        "authors_vi": "Lễ Ký · Kinh Giải (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Sáu lối học bồi dưỡng sáu nét khí chất: dịu dàng nhân hậu từ thi ca, thông suốt nhìn xa từ sử liệu, rộng mở hiền hòa từ âm nhạc, tinh tế sáng rõ từ sự biến hóa, cung kính chừng mực từ lễ nghi, mạch lạc đối chiếu từ ghi chép thực tế; mỗi ưu điểm nếu thái quá đều sinh điểm lệch nên dịu dàng cần đi kèm tỉnh táo; khi cân và dây mực đặt ngay ngắn thì không thể gian lận nặng nhẹ hay cong thẳng; giáo hóa êm ái ngăn lỗi từ lúc chưa thành hình để con người tốt lên mỗi ngày mà không gượng ép; cẩn trọng từ khởi đầu vì sai một ly nhỏ có thể lệch đi rất xa.",
+        "polemical_target_vi": "Đánh giá khí chất con người như bản tính đóng khung không thể học hỏi, cực đoan hóa một phẩm chất tốt thành điểm lệch và bỏ qua vai trò của thước đo công bằng cùng bước khởi đầu nhỏ."
+      }
+    },
+    {
+      "slug": "ljk-02-tinh-te-chung-muc-va-mach-lac",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Tinh tế sâu sắc, điềm đạm chừng mực và mạch lạc đối chiếu từ rèn luyện đều đặn",
+      "title_zh": "經解 · 絜静精微恭儉莊敬",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=禮記/經解&oldid=11117432",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "絜静精微，易教也；恭儉莊敬，禮教也；屬辭比事，春秋教也。",
+      "summary_vi": "Đối chiếu đẹp với sự hài hòa giữa cảm xúc, tư duy, ý chí và hành động của Friedrich Froebel (#236): đủ 6 phẩm chất bổ trợ nhau tạo nên một nhân cách cân bằng thay vì thiên lệch một chiều.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Lễ Ký · Kinh Giải, zh.wikisource.org). Chỉ dùng để suy ngẫm về cách giáo dục và thói quen đọc–nghe nuôi dưỡng các phẩm chất khí chất khác nhau (dịu dàng, thông suốt, rộng mở, tinh tế, điềm đạm, mạch lạc), cân bằng ưu điểm với điểm lệch cần tránh, giữ thước đo công bằng và cẩn trọng từ những bước đầu nhỏ — không thay thế chẩn đoán y khoa hay đoán mệnh. Tập ghi chép lại 1 sự việc trong ngày bằng ngôn từ rõ ràng, không thêm phán xét vội.",
+      "author_context": {
+        "era_vi": "Tây Hán biên tập (Lễ Ký · zh.wikisource.org, revid=11117432)",
+        "authors_vi": "Lễ Ký · Kinh Giải (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Sáu lối học bồi dưỡng sáu nét khí chất: dịu dàng nhân hậu từ thi ca, thông suốt nhìn xa từ sử liệu, rộng mở hiền hòa từ âm nhạc, tinh tế sáng rõ từ sự biến hóa, cung kính chừng mực từ lễ nghi, mạch lạc đối chiếu từ ghi chép thực tế; mỗi ưu điểm nếu thái quá đều sinh điểm lệch nên dịu dàng cần đi kèm tỉnh táo; khi cân và dây mực đặt ngay ngắn thì không thể gian lận nặng nhẹ hay cong thẳng; giáo hóa êm ái ngăn lỗi từ lúc chưa thành hình để con người tốt lên mỗi ngày mà không gượng ép; cẩn trọng từ khởi đầu vì sai một ly nhỏ có thể lệch đi rất xa.",
+        "polemical_target_vi": "Đánh giá khí chất con người như bản tính đóng khung không thể học hỏi, cực đoan hóa một phẩm chất tốt thành điểm lệch và bỏ qua vai trò của thước đo công bằng cùng bước khởi đầu nhỏ."
+      }
+    },
+    {
+      "slug": "ljk-03-diu-dang-can-di-cung-tinh-tao",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Dịu dàng nhân hậu nhưng không ngây thơ mù quáng mới là chiều sâu đích thực",
+      "title_zh": "經解 · 温柔敦厚而不愚",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=禮記/經解&oldid=11117432",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "温柔敦厚而不愚，則深於詩者也；",
+      "summary_vi": "Cảnh báo cân bằng quý giá: bất kỳ nét tính cách đẹp nào nếu đi quá đà đều dễ hóa thành điểm yếu; hiền hòa đi cùng khả năng nhìn rõ thực tế mới bền vững lâu dài.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Lễ Ký · Kinh Giải, zh.wikisource.org). Chỉ dùng để suy ngẫm về cách giáo dục và thói quen đọc–nghe nuôi dưỡng các phẩm chất khí chất khác nhau (dịu dàng, thông suốt, rộng mở, tinh tế, điềm đạm, mạch lạc), cân bằng ưu điểm với điểm lệch cần tránh, giữ thước đo công bằng và cẩn trọng từ những bước đầu nhỏ — không thay thế chẩn đoán y khoa hay đoán mệnh. Giữ ranh giới lịch sự rõ ràng ngay cả khi giao tiếp rất nhẹ nhàng.",
+      "author_context": {
+        "era_vi": "Tây Hán biên tập (Lễ Ký · zh.wikisource.org, revid=11117432)",
+        "authors_vi": "Lễ Ký · Kinh Giải (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Sáu lối học bồi dưỡng sáu nét khí chất: dịu dàng nhân hậu từ thi ca, thông suốt nhìn xa từ sử liệu, rộng mở hiền hòa từ âm nhạc, tinh tế sáng rõ từ sự biến hóa, cung kính chừng mực từ lễ nghi, mạch lạc đối chiếu từ ghi chép thực tế; mỗi ưu điểm nếu thái quá đều sinh điểm lệch nên dịu dàng cần đi kèm tỉnh táo; khi cân và dây mực đặt ngay ngắn thì không thể gian lận nặng nhẹ hay cong thẳng; giáo hóa êm ái ngăn lỗi từ lúc chưa thành hình để con người tốt lên mỗi ngày mà không gượng ép; cẩn trọng từ khởi đầu vì sai một ly nhỏ có thể lệch đi rất xa.",
+        "polemical_target_vi": "Đánh giá khí chất con người như bản tính đóng khung không thể học hỏi, cực đoan hóa một phẩm chất tốt thành điểm lệch và bỏ qua vai trò của thước đo công bằng cùng bước khởi đầu nhỏ."
+      }
+    },
+    {
+      "slug": "ljk-04-thuoc-do-cong-bang-chong-sai-lech",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Cân và dây mực đặt ngay ngắn thì không thể gian lận nặng nhẹ hay cong thẳng",
+      "title_zh": "經解 · 衡誠縣繩墨誠陳",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=禮記/經解&oldid=11117432",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "衡誠縣，不可欺以輕重；繩墨誠陳，不可欺以曲直；",
+      "summary_vi": "Đồng điệu với nguyên tắc phản chiếu hành vi trung thực như mặt gương của Froebel (#236): dùng chung một thước đo rõ ràng và minh bạch giúp mọi nhận định về con người tránh xa cảm tính tùy hứng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Lễ Ký · Kinh Giải, zh.wikisource.org). Chỉ dùng để suy ngẫm về cách giáo dục và thói quen đọc–nghe nuôi dưỡng các phẩm chất khí chất khác nhau (dịu dàng, thông suốt, rộng mở, tinh tế, điềm đạm, mạch lạc), cân bằng ưu điểm với điểm lệch cần tránh, giữ thước đo công bằng và cẩn trọng từ những bước đầu nhỏ — không thay thế chẩn đoán y khoa hay đoán mệnh. Áp dụng cùng 1 tiêu chí trung thực cho cả người mình thích lẫn người mình ít gần gũi.",
+      "author_context": {
+        "era_vi": "Tây Hán biên tập (Lễ Ký · zh.wikisource.org, revid=11117432)",
+        "authors_vi": "Lễ Ký · Kinh Giải (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Sáu lối học bồi dưỡng sáu nét khí chất: dịu dàng nhân hậu từ thi ca, thông suốt nhìn xa từ sử liệu, rộng mở hiền hòa từ âm nhạc, tinh tế sáng rõ từ sự biến hóa, cung kính chừng mực từ lễ nghi, mạch lạc đối chiếu từ ghi chép thực tế; mỗi ưu điểm nếu thái quá đều sinh điểm lệch nên dịu dàng cần đi kèm tỉnh táo; khi cân và dây mực đặt ngay ngắn thì không thể gian lận nặng nhẹ hay cong thẳng; giáo hóa êm ái ngăn lỗi từ lúc chưa thành hình để con người tốt lên mỗi ngày mà không gượng ép; cẩn trọng từ khởi đầu vì sai một ly nhỏ có thể lệch đi rất xa.",
+        "polemical_target_vi": "Đánh giá khí chất con người như bản tính đóng khung không thể học hỏi, cực đoan hóa một phẩm chất tốt thành điểm lệch và bỏ qua vai trò của thước đo công bằng cùng bước khởi đầu nhỏ."
+      }
+    },
+    {
+      "slug": "ljk-05-phong-ngua-tu-som-ma-em-ai",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Dẫn lối êm ái giúp con người hướng thiện mỗi ngày một cách tự nhiên không gượng ép",
+      "title_zh": "經解 · 日徙善遠罪而不自知",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=禮記/經解&oldid=11117432",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "其止邪也於未形，使人日徙善遠罪而不自知也，",
+      "summary_vi": "Những thay đổi sâu bền nhất hiếm khi ồn ào: sửa nhẹ ánh sáng phòng ngủ, thói quen lắng nghe và cách nói cảm ơn giúp khí sắc đổi khác từng ngày một cách tự nhiên.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Lễ Ký · Kinh Giải, zh.wikisource.org). Chỉ dùng để suy ngẫm về cách giáo dục và thói quen đọc–nghe nuôi dưỡng các phẩm chất khí chất khác nhau (dịu dàng, thông suốt, rộng mở, tinh tế, điềm đạm, mạch lạc), cân bằng ưu điểm với điểm lệch cần tránh, giữ thước đo công bằng và cẩn trọng từ những bước đầu nhỏ — không thay thế chẩn đoán y khoa hay đoán mệnh. Dựng môi trường lành mạnh để điều tốt trở thành lựa chọn dễ nhất trong ngày.",
+      "author_context": {
+        "era_vi": "Tây Hán biên tập (Lễ Ký · zh.wikisource.org, revid=11117432)",
+        "authors_vi": "Lễ Ký · Kinh Giải (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Sáu lối học bồi dưỡng sáu nét khí chất: dịu dàng nhân hậu từ thi ca, thông suốt nhìn xa từ sử liệu, rộng mở hiền hòa từ âm nhạc, tinh tế sáng rõ từ sự biến hóa, cung kính chừng mực từ lễ nghi, mạch lạc đối chiếu từ ghi chép thực tế; mỗi ưu điểm nếu thái quá đều sinh điểm lệch nên dịu dàng cần đi kèm tỉnh táo; khi cân và dây mực đặt ngay ngắn thì không thể gian lận nặng nhẹ hay cong thẳng; giáo hóa êm ái ngăn lỗi từ lúc chưa thành hình để con người tốt lên mỗi ngày mà không gượng ép; cẩn trọng từ khởi đầu vì sai một ly nhỏ có thể lệch đi rất xa.",
+        "polemical_target_vi": "Đánh giá khí chất con người như bản tính đóng khung không thể học hỏi, cực đoan hóa một phẩm chất tốt thành điểm lệch và bỏ qua vai trò của thước đo công bằng cùng bước khởi đầu nhỏ."
+      }
+    },
+    {
+      "slug": "ljk-06-than-trong-tu-buoc-dau-nho",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Cẩn trọng ngay từ bước đầu tiên vì sai một ly nhỏ có thể dẫn tới lệch rất xa",
+      "title_zh": "經解 · 君子慎始差若豪氂",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=禮記/經解&oldid=11117432",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "君子慎始。差若豪氂，繆以千里。",
+      "summary_vi": "Khép lại cặp đối chiếu #118 bằng một lời nhắc thực tế cho mọi thói quen mới: chọn đúng hướng nhỏ ngay từ phút đầu — một nhịp thở chậm hay một lời mở đầu tử tế — sẽ mở ra cả ngày nhẹ nhõm hơn hẳn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Lễ Ký · Kinh Giải, zh.wikisource.org). Chỉ dùng để suy ngẫm về cách giáo dục và thói quen đọc–nghe nuôi dưỡng các phẩm chất khí chất khác nhau (dịu dàng, thông suốt, rộng mở, tinh tế, điềm đạm, mạch lạc), cân bằng ưu điểm với điểm lệch cần tránh, giữ thước đo công bằng và cẩn trọng từ những bước đầu nhỏ — không thay thế chẩn đoán y khoa hay đoán mệnh. Mở đầu cuộc họp hay buổi sáng bằng 1 câu hỏi rõ ràng và thiện ý thay vì vội vàng.",
+      "author_context": {
+        "era_vi": "Tây Hán biên tập (Lễ Ký · zh.wikisource.org, revid=11117432)",
+        "authors_vi": "Lễ Ký · Kinh Giải (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Sáu lối học bồi dưỡng sáu nét khí chất: dịu dàng nhân hậu từ thi ca, thông suốt nhìn xa từ sử liệu, rộng mở hiền hòa từ âm nhạc, tinh tế sáng rõ từ sự biến hóa, cung kính chừng mực từ lễ nghi, mạch lạc đối chiếu từ ghi chép thực tế; mỗi ưu điểm nếu thái quá đều sinh điểm lệch nên dịu dàng cần đi kèm tỉnh táo; khi cân và dây mực đặt ngay ngắn thì không thể gian lận nặng nhẹ hay cong thẳng; giáo hóa êm ái ngăn lỗi từ lúc chưa thành hình để con người tốt lên mỗi ngày mà không gượng ép; cẩn trọng từ khởi đầu vì sai một ly nhỏ có thể lệch đi rất xa.",
+        "polemical_target_vi": "Đánh giá khí chất con người như bản tính đóng khung không thể học hỏi, cực đoan hóa một phẩm chất tốt thành điểm lệch và bỏ qua vai trò của thước đo công bằng cùng bước khởi đầu nhỏ."
+      }
+    }
+  ]
+}

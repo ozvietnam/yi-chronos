@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-froebel-1887-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn từ The Education of Man (bản quyền 1887, in 1903) về khai mở bản chất, hài hòa bốn mặt, quan sát tự nhiên và học hỏi hai chiều.",
+  "monographs": [
+    {
+      "slug": "fb-01-khai-mo-ban-chat-tu-ben-trong",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Sứ mệnh của mỗi người là từng bước khai mở và phát triển phần cốt lõi tốt đẹp bên trong",
+      "title_zh": "The Education of Man · Unfolding Essence",
+      "primary_source_url": "https://archive.org/details/educationofman00frbe",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "It is the destiny and life-work of all things to unfold their essence,",
+      "summary_vi": "Một hình ảnh ấm áp như mầm cây bung lá: nhân tướng không phải nhãn dán cố định đóng dấu từ bé, mà là câu chuyện sống động về cách ta nuôi dưỡng và mở rộng năng lực riêng qua năm tháng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học giáo dục phạm vi công cộng (Friedrich Froebel, bản dịch W. N. Hailmann, New York: D. Appleton and Company, 1903, bản quyền 1887, bản gốc tiếng Đức 1826, Internet Archive). Chỉ dùng để suy ngẫm về việc khai mở tiềm năng bên trong, hài hòa cảm xúc–tư duy–ý chí–hành động, quan sát tự nhiên cẩn thận, môi trường phản chiếu trung thực như gương, tự chủ chủ động và tinh thần song hành hai chiều trong học hỏi — không thay thế chẩn đoán y khoa hay đoán mệnh. Xem mỗi giai đoạn sống là một mùa mới để mở thêm kỹ năng thay vì so bì với khuôn mẫu cũ.",
+      "author_context": {
+        "era_vi": "Ấn bản D. Appleton and Company, New York: 1903 (bản quyền 1887 · gốc tiếng Đức 1826 · IA)",
+        "authors_vi": "Friedrich Froebel (1887/1903 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Mục đích sống của muôn loài là từng bước khai mở bản chất tốt đẹp bên trong mình; sự thống nhất cuộc sống có nghĩa là hài hòa trong cảm xúc, suy nghĩ, ý chí và hành động; con người cần kiên nhẫn nhìn ngắm và quan sát thế giới tự nhiên; môi trường phù hợp phản chiếu hành vi rõ ràng như tấm gương giúp mỗi người tự thấy hệ quả hành động; đời sống tinh thần đòi hỏi sự tự hoạt động tự do và khả năng tự quyết định; mọi quá trình giáo dục chân chính đều hai chiều — vừa trao đi vừa tiếp nhận, vừa kết nối vừa phân định rõ.",
+        "polemical_target_vi": "Nhồi nhét một chiều bóp nghẹt sự chủ động, tách rời cảm xúc khỏi suy nghĩ và hành động, áp đặt khuôn mẫu cứng nhắc và quên lắng nghe phản hồi hai chiều trong học hỏi."
+      }
+    },
+    {
+      "slug": "fb-02-hai-hoa-cam-xuc-tu-duy-y-chi-hanh-dong",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Sống thống nhất nghĩa là giữ hài hòa giữa cảm xúc, tư duy, ý chí và hành động",
+      "title_zh": "The Education of Man · Fourfold Harmony",
+      "primary_source_url": "https://archive.org/details/educationofman00frbe",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "harmony in feeling, thinking, willing, and doing ;",
+      "summary_vi": "Đối chiếu trọn vẹn với sáu nét khí chất cân bằng của Lễ Ký · Kinh Giải (#235): khi lòng cảm, đầu nghĩ, ý quyết và tay làm đi chung một hướng, nét mặt và lời nói tự nhiên toát lên vẻ yên ổn rõ ràng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học giáo dục phạm vi công cộng (Friedrich Froebel, bản dịch W. N. Hailmann, New York: D. Appleton and Company, 1903, bản quyền 1887, bản gốc tiếng Đức 1826, Internet Archive). Chỉ dùng để suy ngẫm về việc khai mở tiềm năng bên trong, hài hòa cảm xúc–tư duy–ý chí–hành động, quan sát tự nhiên cẩn thận, môi trường phản chiếu trung thực như gương, tự chủ chủ động và tinh thần song hành hai chiều trong học hỏi — không thay thế chẩn đoán y khoa hay đoán mệnh. Tự kiểm tra cuối ngày: hôm nay điều mình nghĩ và điều mình làm có lệch nhau nhiều không?",
+      "author_context": {
+        "era_vi": "Ấn bản D. Appleton and Company, New York: 1903 (bản quyền 1887 · gốc tiếng Đức 1826 · IA)",
+        "authors_vi": "Friedrich Froebel (1887/1903 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Mục đích sống của muôn loài là từng bước khai mở bản chất tốt đẹp bên trong mình; sự thống nhất cuộc sống có nghĩa là hài hòa trong cảm xúc, suy nghĩ, ý chí và hành động; con người cần kiên nhẫn nhìn ngắm và quan sát thế giới tự nhiên; môi trường phù hợp phản chiếu hành vi rõ ràng như tấm gương giúp mỗi người tự thấy hệ quả hành động; đời sống tinh thần đòi hỏi sự tự hoạt động tự do và khả năng tự quyết định; mọi quá trình giáo dục chân chính đều hai chiều — vừa trao đi vừa tiếp nhận, vừa kết nối vừa phân định rõ.",
+        "polemical_target_vi": "Nhồi nhét một chiều bóp nghẹt sự chủ động, tách rời cảm xúc khỏi suy nghĩ và hành động, áp đặt khuôn mẫu cứng nhắc và quên lắng nghe phản hồi hai chiều trong học hỏi."
+      }
+    },
+    {
+      "slug": "fb-03-kien-nhan-quan-sat-thien-nhien",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Con người cần kiên nhẫn nhìn ngắm và quan sát thế giới tự nhiên quanh mình",
+      "title_zh": "The Education of Man · Observing Nature",
+      "primary_source_url": "https://archive.org/details/educationofman00frbe",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "it is so important that man should consider and observe nature.",
+      "summary_vi": "Quan sát thật bắt đầu từ sự tò mò dịu dàng với cỏ cây, thời tiết và nhịp ngày đêm — thói quen ấy rèn cho đôi mắt sự tinh tế khi nhìn lại sức khỏe và cảm xúc của chính mình.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học giáo dục phạm vi công cộng (Friedrich Froebel, bản dịch W. N. Hailmann, New York: D. Appleton and Company, 1903, bản quyền 1887, bản gốc tiếng Đức 1826, Internet Archive). Chỉ dùng để suy ngẫm về việc khai mở tiềm năng bên trong, hài hòa cảm xúc–tư duy–ý chí–hành động, quan sát tự nhiên cẩn thận, môi trường phản chiếu trung thực như gương, tự chủ chủ động và tinh thần song hành hai chiều trong học hỏi — không thay thế chẩn đoán y khoa hay đoán mệnh. Mỗi ngày để ý 1 chi tiết thay đổi của ánh sáng hay cây xanh gần nơi làm việc.",
+      "author_context": {
+        "era_vi": "Ấn bản D. Appleton and Company, New York: 1903 (bản quyền 1887 · gốc tiếng Đức 1826 · IA)",
+        "authors_vi": "Friedrich Froebel (1887/1903 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Mục đích sống của muôn loài là từng bước khai mở bản chất tốt đẹp bên trong mình; sự thống nhất cuộc sống có nghĩa là hài hòa trong cảm xúc, suy nghĩ, ý chí và hành động; con người cần kiên nhẫn nhìn ngắm và quan sát thế giới tự nhiên; môi trường phù hợp phản chiếu hành vi rõ ràng như tấm gương giúp mỗi người tự thấy hệ quả hành động; đời sống tinh thần đòi hỏi sự tự hoạt động tự do và khả năng tự quyết định; mọi quá trình giáo dục chân chính đều hai chiều — vừa trao đi vừa tiếp nhận, vừa kết nối vừa phân định rõ.",
+        "polemical_target_vi": "Nhồi nhét một chiều bóp nghẹt sự chủ động, tách rời cảm xúc khỏi suy nghĩ và hành động, áp đặt khuôn mẫu cứng nhắc và quên lắng nghe phản hồi hai chiều trong học hỏi."
+      }
+    },
+    {
+      "slug": "fb-04-moi-truong-phan-chieu-nhu-tam-guong",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Môi trường lành mạnh phản chiếu hành vi rõ ràng như tấm gương để tự nhìn thấy hệ quả",
+      "title_zh": "The Education of Man · Mirror of Conduct",
+      "primary_source_url": "https://archive.org/details/educationofman00frbe",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "reflecting his conduct as in a mirror, easily and promptly revealing to him its effects and consequences,",
+      "summary_vi": "Hô ứng trực tiếp với hình ảnh cân và dây mực đặt ngay ngắn (#235): phản hồi trung thực, không chỉ trích cá nhân giúp mỗi người tự điều chỉnh thói quen nhanh hơn bất kỳ lời răn đe gay gắt nào.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học giáo dục phạm vi công cộng (Friedrich Froebel, bản dịch W. N. Hailmann, New York: D. Appleton and Company, 1903, bản quyền 1887, bản gốc tiếng Đức 1826, Internet Archive). Chỉ dùng để suy ngẫm về việc khai mở tiềm năng bên trong, hài hòa cảm xúc–tư duy–ý chí–hành động, quan sát tự nhiên cẩn thận, môi trường phản chiếu trung thực như gương, tự chủ chủ động và tinh thần song hành hai chiều trong học hỏi — không thay thế chẩn đoán y khoa hay đoán mệnh. Đo thay đổi bằng cảm giác tỉnh táo và chất lượng giấc ngủ thay vì lời khen chê mơ hồ.",
+      "author_context": {
+        "era_vi": "Ấn bản D. Appleton and Company, New York: 1903 (bản quyền 1887 · gốc tiếng Đức 1826 · IA)",
+        "authors_vi": "Friedrich Froebel (1887/1903 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Mục đích sống của muôn loài là từng bước khai mở bản chất tốt đẹp bên trong mình; sự thống nhất cuộc sống có nghĩa là hài hòa trong cảm xúc, suy nghĩ, ý chí và hành động; con người cần kiên nhẫn nhìn ngắm và quan sát thế giới tự nhiên; môi trường phù hợp phản chiếu hành vi rõ ràng như tấm gương giúp mỗi người tự thấy hệ quả hành động; đời sống tinh thần đòi hỏi sự tự hoạt động tự do và khả năng tự quyết định; mọi quá trình giáo dục chân chính đều hai chiều — vừa trao đi vừa tiếp nhận, vừa kết nối vừa phân định rõ.",
+        "polemical_target_vi": "Nhồi nhét một chiều bóp nghẹt sự chủ động, tách rời cảm xúc khỏi suy nghĩ và hành động, áp đặt khuôn mẫu cứng nhắc và quên lắng nghe phản hồi hai chiều trong học hỏi."
+      }
+    },
+    {
+      "slug": "fb-05-tu-chu-va-chu-dong-hanh-dong",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Đời sống tinh thần sống động đòi hỏi sự chủ động tự do và quyền tự quyết",
+      "title_zh": "The Education of Man · Self-Activity",
+      "primary_source_url": "https://archive.org/details/educationofman00frbe",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "demands and requires free self -activity and self-determination on the part of man,",
+      "summary_vi": "Vẻ rạng rỡ thật chỉ xuất hiện khi con người được tự tay chọn lựa và thử nghiệm; sự lặp lại máy móc theo lệnh người khác dễ làm ánh mắt mệt mỏi và thiếu lửa.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học giáo dục phạm vi công cộng (Friedrich Froebel, bản dịch W. N. Hailmann, New York: D. Appleton and Company, 1903, bản quyền 1887, bản gốc tiếng Đức 1826, Internet Archive). Chỉ dùng để suy ngẫm về việc khai mở tiềm năng bên trong, hài hòa cảm xúc–tư duy–ý chí–hành động, quan sát tự nhiên cẩn thận, môi trường phản chiếu trung thực như gương, tự chủ chủ động và tinh thần song hành hai chiều trong học hỏi — không thay thế chẩn đoán y khoa hay đoán mệnh. Giữ lại ít nhất 1 khoảng tự chọn trong lịch trình mỗi ngày để nuôi sự hứng khởi.",
+      "author_context": {
+        "era_vi": "Ấn bản D. Appleton and Company, New York: 1903 (bản quyền 1887 · gốc tiếng Đức 1826 · IA)",
+        "authors_vi": "Friedrich Froebel (1887/1903 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Mục đích sống của muôn loài là từng bước khai mở bản chất tốt đẹp bên trong mình; sự thống nhất cuộc sống có nghĩa là hài hòa trong cảm xúc, suy nghĩ, ý chí và hành động; con người cần kiên nhẫn nhìn ngắm và quan sát thế giới tự nhiên; môi trường phù hợp phản chiếu hành vi rõ ràng như tấm gương giúp mỗi người tự thấy hệ quả hành động; đời sống tinh thần đòi hỏi sự tự hoạt động tự do và khả năng tự quyết định; mọi quá trình giáo dục chân chính đều hai chiều — vừa trao đi vừa tiếp nhận, vừa kết nối vừa phân định rõ.",
+        "polemical_target_vi": "Nhồi nhét một chiều bóp nghẹt sự chủ động, tách rời cảm xúc khỏi suy nghĩ và hành động, áp đặt khuôn mẫu cứng nhắc và quên lắng nghe phản hồi hai chiều trong học hỏi."
+      }
+    },
+    {
+      "slug": "fb-06-hoc-hoi-hai-chieu-trao-va-nhan",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Mọi sự học hỏi chân chính đều diễn ra hai chiều: vừa trao đi vừa tiếp nhận",
+      "title_zh": "The Education of Man · Two-Way Education",
+      "primary_source_url": "https://archive.org/details/educationofman00frbe",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "at every moment, in every demand and regulation, be simultaneously double-sided — giving and taking, uniting and dividing,",
+      "summary_vi": "Khép lại cặp sách #118 bằng tinh thần đối thoại cởi mở: đọc sách, trò chuyện hay lắng nghe ai đó luôn là quá trình hai chiều — ta vừa chia sẻ góc nhìn rõ ràng vừa sẵn sàng học lại điều mới.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học giáo dục phạm vi công cộng (Friedrich Froebel, bản dịch W. N. Hailmann, New York: D. Appleton and Company, 1903, bản quyền 1887, bản gốc tiếng Đức 1826, Internet Archive). Chỉ dùng để suy ngẫm về việc khai mở tiềm năng bên trong, hài hòa cảm xúc–tư duy–ý chí–hành động, quan sát tự nhiên cẩn thận, môi trường phản chiếu trung thực như gương, tự chủ chủ động và tinh thần song hành hai chiều trong học hỏi — không thay thế chẩn đoán y khoa hay đoán mệnh. Trong mỗi cuộc trao đổi, hỏi thêm 1 câu mở để hiểu phần mình chưa từng nghĩ tới.",
+      "author_context": {
+        "era_vi": "Ấn bản D. Appleton and Company, New York: 1903 (bản quyền 1887 · gốc tiếng Đức 1826 · IA)",
+        "authors_vi": "Friedrich Froebel (1887/1903 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Mục đích sống của muôn loài là từng bước khai mở bản chất tốt đẹp bên trong mình; sự thống nhất cuộc sống có nghĩa là hài hòa trong cảm xúc, suy nghĩ, ý chí và hành động; con người cần kiên nhẫn nhìn ngắm và quan sát thế giới tự nhiên; môi trường phù hợp phản chiếu hành vi rõ ràng như tấm gương giúp mỗi người tự thấy hệ quả hành động; đời sống tinh thần đòi hỏi sự tự hoạt động tự do và khả năng tự quyết định; mọi quá trình giáo dục chân chính đều hai chiều — vừa trao đi vừa tiếp nhận, vừa kết nối vừa phân định rõ.",
+        "polemical_target_vi": "Nhồi nhét một chiều bóp nghẹt sự chủ động, tách rời cảm xúc khỏi suy nghĩ và hành động, áp đặt khuôn mẫu cứng nhắc và quên lắng nghe phản hồi hai chiều trong học hỏi."
+      }
+    }
+  ]
+}

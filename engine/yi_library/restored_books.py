@@ -452,6 +452,8 @@ BOOK_TITLES = {
     "nhan-tuong-rousseau-1892-pd": "Jean-Jacques Rousseau · Émile (©1892 / in lại 1918 · New York & London)",
     "nhan-tuong-hoai-nam-tu-nguyen-dao-pd": "Hoài Nam Tử · Nguyên Đạo Huấn — Nước Đục Tự Trong, Gương Nước & Không Tranh (Wikisource)",
     "nhan-tuong-montessori-1912-pd": "Maria Montessori · Phương Pháp Montessori (1912 / gốc 1909 · New York)",
+    "nhan-tuong-le-ky-kinh-giai-pd": "Lễ Ký · Kinh Giải — Sáu Nét Khí Chất, Thước Đo Công Bằng & Thận Thủy (Wikisource)",
+    "nhan-tuong-froebel-1887-pd": "Friedrich Froebel · Giáo Dục Con Người (©1887 / in 1903 · New York)",
     # Tổng tập thực chứng tự chủ (PUBLIC-DOMAIN, 100% nghiên cứu YI-Chronos — 6/6 PDF)
     "bat-tu-thuc-chung-tong-hop": "Bát Tự Thực Chứng — Tổng Tập 40 Chuyên Khảo (v15.0)",
     "trach-nhat-xong-dat-tet-2027": "Trạch Nhật, Xuất Hành & Xông Đất Tết Đinh Mùi 2027 (Thực Chứng)",
@@ -753,6 +755,8 @@ BOOK_CATEGORIES = {
     "nhan-tuong-rousseau-1892-pd": "Nhân Tướng Học",
     "nhan-tuong-hoai-nam-tu-nguyen-dao-pd": "Nhân Tướng Học",
     "nhan-tuong-montessori-1912-pd": "Nhân Tướng Học",
+    "nhan-tuong-le-ky-kinh-giai-pd": "Nhân Tướng Học",
+    "nhan-tuong-froebel-1887-pd": "Nhân Tướng Học",
     "bat-tu-thuc-chung-tong-hop": "Tứ Trụ — Bát Tự",
     "trach-nhat-xong-dat-tet-2027": "Lịch — Phong Thuỷ",
 }

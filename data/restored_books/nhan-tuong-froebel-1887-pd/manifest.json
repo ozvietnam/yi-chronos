@@ -1,0 +1,21 @@
+{
+  "book_id": "nhan-tuong-froebel-1887-pd",
+  "title_vi": "Froebel · Giáo Dục Con Người (1887)",
+  "title_orig": "The Education of Man (©1887 / print 1903)",
+  "author": "Friedrich Froebel (1887/1903 · Song ngữ Anh–Việt)",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "en",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-froebel-1887-v1.0.pdf",
+  "sources_http_200": [
+    "https://archive.org/details/educationofman00frbe"
+  ],
+  "monograph_count": 6,
+  "total_pages": 8,
+  "pdf_pages": 8,
+  "pdf_bytes": 270164,
+  "chars": 5843
+}
