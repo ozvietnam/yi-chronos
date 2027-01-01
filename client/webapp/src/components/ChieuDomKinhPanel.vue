@@ -1079,7 +1079,9 @@ async function loadDeepInterpAll(force = false) {
       return;
     }
     if (!resp.ok) {
-      cdkBulkError.value = `HTTP ${resp.status} — ${data?.detail || data?.message || JSON.stringify(data).slice(0, 200)}`;
+      const detailTxt = typeof data?.detail === 'string' ? data.detail.trim() : '';
+      const msgTxt = typeof data?.message === 'string' ? data.message.trim() : '';
+      cdkBulkError.value = `HTTP ${resp.status} — ${detailTxt || msgTxt || 'Chưa xử lý được yêu cầu lúc này.'}`;
       return;
     }
     if (data.status === 'ok') {
