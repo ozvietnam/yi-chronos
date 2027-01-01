@@ -4,6 +4,7 @@ import { activePerson, activeBirthDatetime } from "../stores/userDataStore.js";
 import ActivePersonBar from "./ActivePersonBar.vue";
 import { muiDangNhap } from "../lib/dongHo.js";
 import { loiDeHieu } from "../lib/loiDeHieu.js";
+import { layHinhTuongQuai } from "../lib/batQuaiHinhTuong.js";
 import GioDongHo from "./GioDongHo.vue";
 
 const NGUON_PHU_MAU_LABEL = {
@@ -106,6 +107,25 @@ const overview = ref(null);
 const lapSo = ref(null);
 const kaoKhac = ref(null);
 const giaTac = ref(null);
+const giaTacDualCards = computed(() => {
+  const list = giaTac.value?.quai;
+  if (!Array.isArray(list) || !list.length) return [];
+  const normTru = (v) => (typeof v === "string" ? v.normalize("NFC").trim().toLocaleLowerCase("vi") : "");
+  const row = list.find((q) => normTru(q?.tru) === "ngày") || list[0];
+  const truRaw = typeof row?.tru === "string" ? row.tru.trim() : "";
+  const truLabel = truRaw ? `${truRaw.charAt(0).toLocaleUpperCase("vi")}${truRaw.slice(1)}` : "Trụ chính";
+  const upperRaw = typeof row?.upper === "string" ? row.upper.trim() : "";
+  const lowerRaw = typeof row?.lower === "string" ? row.lower.trim() : "";
+  const upper = upperRaw && !/^[1-8]$/.test(upperRaw) ? layHinhTuongQuai(upperRaw) : null;
+  const lower = lowerRaw && !/^[1-8]$/.test(lowerRaw) ? layHinhTuongQuai(lowerRaw) : null;
+  if (upper && lower && upper.ten === lower.ten) {
+    return [{ key: `same-${upper.ten}`, kicker: `${truLabel} · Thượng & Hạ cùng quẻ · Quẻ ${upper.ten} (${upper.nhan})`, card: upper }];
+  }
+  const out = [];
+  if (upper) out.push({ key: `u-${upper.ten}`, kicker: `${truLabel} · Quẻ Thượng · Quẻ ${upper.ten} (${upper.nhan})`, card: upper });
+  if (lower) out.push({ key: `l-${lower.ten}`, kicker: `${truLabel} · Quẻ Hạ · Quẻ ${lower.ten} (${lower.nhan})`, card: lower });
+  return out;
+});
 const verseResult = ref(null);
 const searchResults = ref([]);
 const loading = ref(false);
@@ -480,6 +500,16 @@ async function runSearch() {
           <span v-if="q.so != null" class="tb-dv-num">#{{ q.so }}</span>
         </div>
       </div>
+      <div v-if="giaTacDualCards.length" class="tb-dual-imagery" data-test="thiet-ban-dual-imagery">
+        <article v-for="item in giaTacDualCards" :key="item.key" class="tb-dual-card">
+          <p class="tb-dual-kicker">{{ item.kicker }}</p>
+          <div class="tb-dual-grid">
+            <p><strong>Thiên nhiên:</strong> {{ item.card.thien_nhien }}</p>
+            <p><strong>Đời sống 2027:</strong> {{ item.card.doi_song_2027 }}</p>
+          </div>
+          <p class="tb-dual-lai"><strong>Cách giữ nhịp:</strong> {{ item.card.cam_lai }}</p>
+        </article>
+      </div>
       <details class="tb-raw-toggle">
         <summary>Xem dữ liệu gốc (dành cho đối chiếu kỹ thuật)</summary>
         <pre class="tb-json">{{ JSON.stringify(giaTac, null, 2) }}</pre>
@@ -742,4 +772,40 @@ async function runSearch() {
   color: var(--read-text-dim); padding: 4px 0;
 }
 .tb-base-rate-drawer > summary:focus-visible { outline: 2px solid var(--read-link); outline-offset: 2px; border-radius: 3px; }
+.tb-dual-imagery {
+  margin: 12px 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 10px;
+}
+.tb-dual-card {
+  padding: 11px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--read-border);
+  border-left: 3px solid var(--read-rule);
+  background: var(--read-bg-soft);
+}
+.tb-dual-card .tb-dual-kicker {
+  margin: 0 0 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--read-heading);
+}
+.tb-dual-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 6px 14px;
+}
+.tb-dual-card p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--read-text-soft);
+}
+.tb-dual-card .tb-dual-lai {
+  margin-top: 6px;
+  color: var(--read-text);
+}
 </style>

@@ -470,3 +470,52 @@ it("rơi về ghi_chu khi toàn bộ muc điều văn rỗng/khoảng trắng (k
   expect(host.querySelector(".tb-dv-list")).toBeNull();
   expect(host.textContent).toContain("Chưa có điều văn đối chiếu.");
 });
+
+it("hiển thị Cặp Hình Tượng Kép (0054) cho trụ ngày (chữ thường đúng backend) ở Bát Quái Gia Tắc", async () => {
+  let step = 0;
+  vi.stubGlobal("fetch", vi.fn(async (url) => {
+    if (String(url) === "/api/thiet-ban/bat-quai-gia-tac") {
+      step += 1;
+      if (step === 1) {
+        return tra({
+          quai: [
+            { tru: "năm", que: "Thuần Càn", upper: "Càn", lower: "Càn", so: 1001, vi: "Mẫu năm" },
+            { tru: "ngày", que: "Thủy Hỏa Ký Tế", upper: "Khảm", lower: "Ly", so: 2472, vi: "Mẫu ngày" },
+          ],
+        });
+      }
+      if (step === 2) {
+        return tra({
+          quai: [
+            { tru: "ngày", que: "Thuần Khôn", upper: "Khôn", lower: "Khôn", so: 3384, vi: "Mẫu gộp" },
+          ],
+        });
+      }
+      return tra({
+        quai: [
+          { tru: "   ", que: "Chặn số", upper: "1", lower: 8, so: 4000, vi: "Số Lạc Thư" },
+        ],
+      });
+    }
+    return tra({});
+  }));
+  await mountPanel();
+  Array.from(host.querySelectorAll("button")).find((b) => b.textContent.includes("Bát Quái Gia Tắc"))?.click();
+  await cho();
+  host.querySelector("button.tb-run-btn")?.click();
+  await cho();
+  let cards = host.querySelectorAll('[data-test="thiet-ban-dual-imagery"] .tb-dual-card');
+  expect(cards.length).toBe(2);
+  expect(cards[0].textContent).toContain("Ngày · Quẻ Thượng · Quẻ Khảm");
+  expect(cards[1].textContent).toContain("Ngày · Quẻ Hạ · Quẻ Ly");
+
+  host.querySelector("button.tb-run-btn")?.click();
+  await cho();
+  cards = host.querySelectorAll('[data-test="thiet-ban-dual-imagery"] .tb-dual-card');
+  expect(cards.length).toBe(1);
+  expect(cards[0].textContent).toContain("Ngày · Thượng & Hạ cùng quẻ · Quẻ Khôn");
+
+  host.querySelector("button.tb-run-btn")?.click();
+  await cho();
+  expect(host.querySelector('[data-test="thiet-ban-dual-imagery"]')).toBeNull();
+});

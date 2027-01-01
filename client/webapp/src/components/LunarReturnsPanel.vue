@@ -5,6 +5,7 @@ import { useActivePersonBirth } from "../stores/useActivePersonBirth.js";
 import ActivePersonBar from "./ActivePersonBar.vue";
 import { lucSinhThat } from "../lib/dongHo.js";
 import { bodyVi } from "../lib/astroVi.js";
+import { layHinhTuongCungHoangDao } from "../lib/cungHoangDaoHinhTuong.js";
 
 const SIGN_VI = {
   aries: "Bạch Dương", taurus: "Kim Ngưu", gemini: "Song Tử",
@@ -68,6 +69,31 @@ function fmtDateTime(iso) {
     hour: "2-digit", minute: "2-digit", timeZone: "Asia/Ho_Chi_Minh"
   }).format(new Date(iso));
 }
+
+function signVi(sign) {
+  if (typeof sign !== "string") return "";
+  const key = sign.trim().toLowerCase();
+  return Object.hasOwn(SIGN_VI, key) ? SIGN_VI[key] : sign;
+}
+
+function signGlyph(sign) {
+  if (typeof sign !== "string") return "";
+  const key = sign.trim().toLowerCase();
+  return Object.hasOwn(SIGN_GLYPH, key) ? SIGN_GLYPH[key] : "";
+}
+
+function returnDualCards(chart) {
+  if (!chart) return [];
+  const sun = layHinhTuongCungHoangDao(chart.sun_sign);
+  const asc = layHinhTuongCungHoangDao(chart.ascendant?.sign);
+  if (sun && asc && sun.ma === asc.ma) {
+    return [{ key: `same-${sun.ma}`, kicker: `Mặt Trời & Cung Mọc cùng cung · ${sun.ten} (${sun.nguyen_to})`, card: sun }];
+  }
+  const out = [];
+  if (sun) out.push({ key: `sun-${sun.ma}`, kicker: `Mặt Trời · ${sun.ten} (${sun.nguyen_to})`, card: sun });
+  if (asc) out.push({ key: `asc-${asc.ma}`, kicker: `Cung Mọc · ${asc.ten} (${asc.nguyen_to})`, card: asc });
+  return out;
+}
 </script>
 
 <template>
@@ -111,17 +137,29 @@ function fmtDateTime(iso) {
           </span>
         </div>
         <div class="body">
-          <span><b>Mặt Trời</b> {{ SIGN_GLYPH[r.chart.sun_sign] }} {{ SIGN_VI[r.chart.sun_sign] }}</span>
+          <span><b>Mặt Trời</b> {{ signGlyph(r.chart.sun_sign) }} {{ signVi(r.chart.sun_sign) }}</span>
           <span v-if="r.chart.ascendant">
-            <b>Mọc</b> {{ SIGN_GLYPH[r.chart.ascendant.sign] }} {{ SIGN_VI[r.chart.ascendant.sign] }}
+            <b>Mọc</b> {{ signGlyph(r.chart.ascendant.sign) }} {{ signVi(r.chart.ascendant.sign) }}
           </span>
         </div>
 
         <div v-if="expanded === r.index" class="detail">
+          <div v-for="cards in [returnDualCards(r.chart)]" :key="'lr-dual-' + r.index">
+            <div v-if="cards.length" class="lr-dual-imagery" data-test="lunar-return-dual-imagery" @click.stop>
+              <article v-for="item in cards" :key="item.key" class="lr-dual-card">
+                <p class="lr-dual-kicker">{{ item.kicker }}</p>
+                <div class="lr-dual-grid">
+                  <p><strong>Thiên nhiên:</strong> {{ item.card.thien_nhien }}</p>
+                  <p><strong>Đời sống 2027:</strong> {{ item.card.doi_song_2027 }}</p>
+                </div>
+                <p class="lr-dual-lai"><strong>Cách giữ nhịp:</strong> {{ item.card.cam_lai }}</p>
+              </article>
+            </div>
+          </div>
           <ul class="b-list">
             <li v-for="b in r.chart.bodies" :key="b.name">
               <span class="bn">{{ bodyVi(b.name) }}</span>
-              <span class="bs">{{ SIGN_GLYPH[b.sign] }} {{ SIGN_VI[b.sign] }}</span>
+              <span class="bs">{{ signGlyph(b.sign) }} {{ signVi(b.sign) }}</span>
               <span class="bd">{{ b.sign_degree.toFixed(1) }}°</span>
               <span v-if="b.is_retrograde" class="retro">℞</span>
             </li>
@@ -218,5 +256,41 @@ function fmtDateTime(iso) {
   .lr-form input { width: 100%; min-width: 0; min-height: 44px; box-sizing: border-box; }
   .lr-presets { flex-wrap: wrap; }
   .preset-btn, .apply-btn { min-height: 44px; }
+}
+.lr-dual-imagery {
+  margin-bottom: 10px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 8px;
+}
+.lr-dual-card {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--read-border);
+  border-left: 3px solid var(--read-rule);
+  background: var(--read-bg-soft);
+}
+.lr-dual-card .lr-dual-kicker {
+  margin: 0 0 5px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--read-heading);
+}
+.lr-dual-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  gap: 4px 12px;
+}
+.lr-dual-card p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--read-text-soft);
+}
+.lr-dual-card .lr-dual-lai {
+  margin-top: 5px;
+  color: var(--read-text);
 }
 </style>
