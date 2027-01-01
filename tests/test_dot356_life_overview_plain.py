@@ -51,3 +51,19 @@ def test_dai_van_omits_missing_or_invalid_plain_keys() -> None:
     assert len(vans) == 1
     assert "stem_plain" not in vans[0]
     assert "nap_am_plain" not in vans[0]
+
+
+def test_life_overview_marriage_and_health_guard_plain_duals() -> None:
+    rep = generate_life_overview(
+        "1988-05-02T08:00:00",
+        gender="nam",
+        name="A",
+        spouse_birth_iso="1990-06-15T14:00:00",
+        spouse_name="B",
+    )
+    m = rep["section_7_marriage"]["marriage"]
+    assert m["person_b"]["nap_am_plain"]["plain_label"]
+    assert m["person_b"]["day_plain"]["tuong_doi_song_hien_dai"]
+    assert "nap_am_relation_plain" in m
+    assert "nhat_chu_relation_plain" in m
+    assert "không thay thế tư vấn, chẩn đoán hay điều trị y khoa" in rep["section_8_health"]["medical_guard_vi"].lower()
