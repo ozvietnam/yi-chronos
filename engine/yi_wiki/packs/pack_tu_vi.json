@@ -1084,7 +1084,7 @@
         "TIEN_HAU_TUONG_PHAN"
       ],
       "source_quote_zh": "主強賓弱可保無虞，主弱賓強凶危立見。",
-      "summary_vi": "Không có yếu tố nào xấu hoàn toàn hay tốt tuyệt đối; nếu lực chủ đạo (bản cung và chính tinh) vững hơn yếu tố nhiễu bên ngoài thì hệ thống giữ được an toàn, ngược lại chủ yếu khách mạnh dễ nảy sinh rủi ro. Kết hợp cùng kiểm chứng Đợt 2 (TF-IDF 14 sao phân biệt 81.56% nhưng Barnum tĩnh 48.70%), cân đối chủ–khách giúp tách rõ nét đặc trưng chính và yếu tố phụ đi kèm.",
+      "summary_vi": "Không có yếu tố nào xấu hoàn toàn hay tốt tuyệt đối; nếu lực chủ đạo (bản cung và chính tinh) vững hơn yếu tố nhiễu bên ngoài thì hệ thống giữ được an toàn, ngược lại chủ yếu khách mạnh dễ nảy sinh rủi ro. Khi đối chiếu lời văn gốc của các chính tinh, việc cân đối chủ–khách giúp tách rõ nét đặc trưng chính và yếu tố phụ đi kèm.",
       "source_note_vi": "Trích nguyên văn từ Tử Vi Đẩu Số Toàn Thư (PUBLIC-DOMAIN, đối chiếu gói W01 rule-tu-vi-07; giữ nguyên mã offset và tôn trọng hệ quy chiếu từng tác giả theo ADR-0002).",
       "author_context": {
         "era_vi": "Cuối thời Minh (Toàn Thư quyển 1)",
@@ -1261,7 +1261,7 @@
         "TINH_LUOC"
       ],
       "source_quote_zh": "無輔弼同行則為孤君，雖美玉不足。",
-      "summary_vi": "Sao trung tâm dù mạnh về tầm nhìn vẫn cần hệ thống trợ lực tin cậy để triển khai thực tế; thiếu phụ tá khiến chủ tinh rơi vào thế cô độc, tự gánh vác mọi khâu mà hiệu quả bị giới hạn. Phép kiểm Đợt 2 chứng minh 14 chính tinh có chữ ký ngữ nghĩa rất riêng (TF-IDF LOOCV 81.56% vs 7.14%); Tử Vi đại diện cực điều phối–trung tâm nên luôn gắn với đề tài tổ chức và ủy quyền.",
+      "summary_vi": "Sao trung tâm dù mạnh về tầm nhìn vẫn cần hệ thống trợ lực tin cậy để triển khai thực tế; thiếu phụ tá khiến chủ tinh rơi vào thế cô độc, tự gánh vác mọi khâu mà hiệu quả bị giới hạn. Vì mỗi chính tinh mang sắc thái biểu tượng riêng biệt, Tử Vi đại diện cực điều phối–trung tâm nên luôn gắn với đề tài tổ chức và ủy quyền.",
       "source_note_vi": "Trích nguyên văn từ Tử Vi Đẩu Số Toàn Thư (PUBLIC-DOMAIN, đối chiếu gói W01 rule-tu-vi-08; giữ nguyên mã offset và tôn trọng hệ quy chiếu từng tác giả theo ADR-0002).",
       "author_context": {
         "era_vi": "Cuối thời Minh (Toàn Thư quyển 1)",

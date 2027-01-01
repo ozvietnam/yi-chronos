@@ -60,7 +60,7 @@ afterEach(() => {
 });
 
 describe("FamilySystemPanel (ngăn phép tính Tầng 3)", () => {
-  it("đặt kết quả Quẻ hợp nhất lên trước và gập mod 8/mod 6 vào <details data-tier='3'> đóng sẵn", async () => {
+  it("đặt kết quả Quẻ hợp nhất lên trước và gập phép chia lấy dư vào <details data-tier='3'> đóng sẵn", async () => {
     const el = document.createElement("div");
     document.body.appendChild(el);
     const app = createApp(FamilySystemPanel);
@@ -91,8 +91,10 @@ describe("FamilySystemPanel (ngăn phép tính Tầng 3)", () => {
     expect(drawer.getAttribute("data-tier")).toBe("3");
     expect(drawer.open).toBe(false);
     expect(resEl.compareDocumentPosition(drawer) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(drawer.textContent).toContain("mod 8");
-    expect(drawer.textContent).toContain("mod 6");
+    expect(drawer.textContent).toContain("chia 8 lấy dư");
+    expect(drawer.textContent).not.toContain("mod 8");
+    expect(drawer.textContent).toContain("chia 6 lấy dư");
+    expect(drawer.textContent).not.toContain("mod 6");
     for (const lbl of ["Chánh", "Hỗ", "Biến", "Giao", "Phục", "Báo"]) {
       expect(resEl.textContent).toContain(lbl);
     }
