@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-ellen-key-1909-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn nghiêm ngặt 6 đoạn từ Chương III (Education) của The Century of the Child (1909) về chuyển hóa thói quen, môi trường dịu dàng, tử tế và tự chủ ý chí.",
+  "monographs": [
+    {
+      "slug": "ek-01-mam-thien-trong-loi-lam",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Hầu hết khuyết điểm chỉ là lớp vỏ cứng bao bọc một hạt mầm tốt lành bên trong",
+      "title_zh": "The Century of the Child · Ch. III — Germ of Virtue",
+      "primary_source_url": "https://archive.org/details/centuryofchild00keyeuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "almost every fault is but a hard shell enclosing the germ of virtue.",
+      "summary_vi": "Một góc nhìn đầy tin cậy chống lại định kiến: một phản ứng nóng nảy hay rụt rè bề ngoài thường che giấu một nhu cầu tích cực như muốn tự lập hoặc muốn được an toàn; hiểu đúng gốc sẽ mở lối chuyển hóa dịu dàng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học giáo dục phạm vi công cộng (Ellen Key, New York & London: G. P. Putnam's Sons, 1909, Chương III: Education, Internet Archive). Chỉ dùng để suy ngẫm về cách nhìn lỗi lầm như hạt mầm có thể chuyển hóa, thích nghi chậm rãi qua môi trường thuận lợi, từ bỏ ảo tưởng sửa đổi đột ngột, sự ấm áp tử tế để lại dấu ấn lâu dài và bồi đắp tự chủ ý chí từ động cơ lành mạnh — không thay thế chẩn đoán y khoa hay đoán mệnh. Trước khi gắn nhãn một thói quen là xấu, thử hỏi nó đang cố bảo vệ nhu cầu nào.",
+      "author_context": {
+        "era_vi": "Ấn bản New York & London: G. P. Putnam's Sons, 1909 (IA)",
+        "authors_vi": "Ellen Key (1909 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Hầu hết khuyết điểm chỉ là lớp vỏ cứng bao bọc bên ngoài một mầm thiện có thể nuôi dưỡng; thông qua tiến hóa dần dần và thích nghi chậm rãi với điều kiện môi trường, các nét chưa tốt đều có thể chuyển hóa; hãy từ bỏ niềm tin vào phép màu của sự can thiệp đột ngột cưỡng ép; giáo dục lành mạnh tạo nên một môi trường đẹp cả bên trong lẫn bên ngoài để con người lớn lên; sự thân thiện bất ngờ và tử tế công bằng để lại dấu ấn sâu không kém những lời phê phán; sự tự chủ ý chí được hình thành chậm rãi nhờ động cơ tốt chứ không nhờ nỗi sợ.",
+        "polemical_target_vi": "Lối gắn nhãn người khác 'hết cách sửa' vì lỗi nhỏ, kỳ vọng ép đổi tính cách tức thì bằng nỗi sợ hay quát mắng và bỏ qua sức mạnh âm thầm của môi trường sống dịu dàng."
+      }
+    },
+    {
+      "slug": "ek-02-thich-nghi-cham-rai",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Qua sự thích nghi chậm rãi với môi trường, các nét chưa lành có thể dần chuyển hóa",
+      "title_zh": "The Century of the Child · Ch. III — Slow Adaptation",
+      "primary_source_url": "https://archive.org/details/centuryofchild00keyeuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "through progressive evolution, by slow adaptation to the conditions of environment they may be transformed.",
+      "summary_vi": "Đồng điệu trực tiếp với ẩn dụ cây xanh lớn lên âm thầm của Hoài Nam Tử (#227): con người không đứng yên như tượng đá; điều chỉnh giấc ngủ, nhịp làm việc và không gian xung quanh sẽ từng bước thay đổi khí sắc.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học giáo dục phạm vi công cộng (Ellen Key, New York & London: G. P. Putnam's Sons, 1909, Chương III: Education, Internet Archive). Chỉ dùng để suy ngẫm về cách nhìn lỗi lầm như hạt mầm có thể chuyển hóa, thích nghi chậm rãi qua môi trường thuận lợi, từ bỏ ảo tưởng sửa đổi đột ngột, sự ấm áp tử tế để lại dấu ấn lâu dài và bồi đắp tự chủ ý chí từ động cơ lành mạnh — không thay thế chẩn đoán y khoa hay đoán mệnh. Đổi 1 điều kiện nhỏ trong môi trường làm việc hoặc góc ngủ thay vì chỉ tự trách.",
+      "author_context": {
+        "era_vi": "Ấn bản New York & London: G. P. Putnam's Sons, 1909 (IA)",
+        "authors_vi": "Ellen Key (1909 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Hầu hết khuyết điểm chỉ là lớp vỏ cứng bao bọc bên ngoài một mầm thiện có thể nuôi dưỡng; thông qua tiến hóa dần dần và thích nghi chậm rãi với điều kiện môi trường, các nét chưa tốt đều có thể chuyển hóa; hãy từ bỏ niềm tin vào phép màu của sự can thiệp đột ngột cưỡng ép; giáo dục lành mạnh tạo nên một môi trường đẹp cả bên trong lẫn bên ngoài để con người lớn lên; sự thân thiện bất ngờ và tử tế công bằng để lại dấu ấn sâu không kém những lời phê phán; sự tự chủ ý chí được hình thành chậm rãi nhờ động cơ tốt chứ không nhờ nỗi sợ.",
+        "polemical_target_vi": "Lối gắn nhãn người khác 'hết cách sửa' vì lỗi nhỏ, kỳ vọng ép đổi tính cách tức thì bằng nỗi sợ hay quát mắng và bỏ qua sức mạnh âm thầm của môi trường sống dịu dàng."
+      }
+    },
+    {
+      "slug": "ek-03-khong-ky-vong-can-thiep-dot-ngot",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Từ bỏ ảo tưởng rằng sự can thiệp đột ngột có thể tạo nên phép màu thay đổi",
+      "title_zh": "The Century of the Child · Ch. III — No Sudden Miracles",
+      "primary_source_url": "https://archive.org/details/centuryofchild00keyeuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "We will then give up all belief in the miraculous effects of sudden interference;",
+      "summary_vi": "Mọi kế hoạch ép đổi toàn bộ thói quen trong một đêm thường dễ gãy vì căng thẳng; giữ nhịp nhỏ, lặp lại đều đặn mới bền hơn mọi lời thúc giục gấp gáp.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học giáo dục phạm vi công cộng (Ellen Key, New York & London: G. P. Putnam's Sons, 1909, Chương III: Education, Internet Archive). Chỉ dùng để suy ngẫm về cách nhìn lỗi lầm như hạt mầm có thể chuyển hóa, thích nghi chậm rãi qua môi trường thuận lợi, từ bỏ ảo tưởng sửa đổi đột ngột, sự ấm áp tử tế để lại dấu ấn lâu dài và bồi đắp tự chủ ý chí từ động cơ lành mạnh — không thay thế chẩn đoán y khoa hay đoán mệnh. Chọn bước thử 10 phút mỗi ngày thay vì đặt mục tiêu lột xác trong 48 giờ.",
+      "author_context": {
+        "era_vi": "Ấn bản New York & London: G. P. Putnam's Sons, 1909 (IA)",
+        "authors_vi": "Ellen Key (1909 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Hầu hết khuyết điểm chỉ là lớp vỏ cứng bao bọc bên ngoài một mầm thiện có thể nuôi dưỡng; thông qua tiến hóa dần dần và thích nghi chậm rãi với điều kiện môi trường, các nét chưa tốt đều có thể chuyển hóa; hãy từ bỏ niềm tin vào phép màu của sự can thiệp đột ngột cưỡng ép; giáo dục lành mạnh tạo nên một môi trường đẹp cả bên trong lẫn bên ngoài để con người lớn lên; sự thân thiện bất ngờ và tử tế công bằng để lại dấu ấn sâu không kém những lời phê phán; sự tự chủ ý chí được hình thành chậm rãi nhờ động cơ tốt chứ không nhờ nỗi sợ.",
+        "polemical_target_vi": "Lối gắn nhãn người khác 'hết cách sửa' vì lỗi nhỏ, kỳ vọng ép đổi tính cách tức thì bằng nỗi sợ hay quát mắng và bỏ qua sức mạnh âm thầm của môi trường sống dịu dàng."
+      }
+    },
+    {
+      "slug": "ek-04-kien-tao-khong-gian-trong-ngoai",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Kiến tạo một thế giới đẹp cả bên ngoài lẫn bên trong để con người tự nhiên lớn lên",
+      "title_zh": "The Century of the Child · Ch. III — Inner & Outer Space",
+      "primary_source_url": "https://archive.org/details/centuryofchild00keyeuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Education is determined to create a beautiful world externally and internally in which the child can grow.",
+      "summary_vi": "Khí sắc dịu dàng hiếm khi nảy sinh giữa ồn ào và căng thẳng kéo dài; một bàn làm việc gọn gàng, ánh sáng dịu và cách nói tôn trọng tạo ra nền tảng tốt cho cả tinh thần lẫn sức khỏe.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học giáo dục phạm vi công cộng (Ellen Key, New York & London: G. P. Putnam's Sons, 1909, Chương III: Education, Internet Archive). Chỉ dùng để suy ngẫm về cách nhìn lỗi lầm như hạt mầm có thể chuyển hóa, thích nghi chậm rãi qua môi trường thuận lợi, từ bỏ ảo tưởng sửa đổi đột ngột, sự ấm áp tử tế để lại dấu ấn lâu dài và bồi đắp tự chủ ý chí từ động cơ lành mạnh — không thay thế chẩn đoán y khoa hay đoán mệnh. Dành 5 phút dọn gọn góc làm việc và tắt bớt thông báo ồn ào trước khi bắt đầu ngày mới.",
+      "author_context": {
+        "era_vi": "Ấn bản New York & London: G. P. Putnam's Sons, 1909 (IA)",
+        "authors_vi": "Ellen Key (1909 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Hầu hết khuyết điểm chỉ là lớp vỏ cứng bao bọc bên ngoài một mầm thiện có thể nuôi dưỡng; thông qua tiến hóa dần dần và thích nghi chậm rãi với điều kiện môi trường, các nét chưa tốt đều có thể chuyển hóa; hãy từ bỏ niềm tin vào phép màu của sự can thiệp đột ngột cưỡng ép; giáo dục lành mạnh tạo nên một môi trường đẹp cả bên trong lẫn bên ngoài để con người lớn lên; sự thân thiện bất ngờ và tử tế công bằng để lại dấu ấn sâu không kém những lời phê phán; sự tự chủ ý chí được hình thành chậm rãi nhờ động cơ tốt chứ không nhờ nỗi sợ.",
+        "polemical_target_vi": "Lối gắn nhãn người khác 'hết cách sửa' vì lỗi nhỏ, kỳ vọng ép đổi tính cách tức thì bằng nỗi sợ hay quát mắng và bỏ qua sức mạnh âm thầm của môi trường sống dịu dàng."
+      }
+    },
+    {
+      "slug": "ek-05-am-ap-va-tu-te-de-lai-dau-an",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Sự thân thiện và tử tế chân thành để lại dấu ấn sâu sắc chẳng kém lời chê trách",
+      "title_zh": "The Century of the Child · Ch. III — Kind Impressions",
+      "primary_source_url": "https://archive.org/details/centuryofchild00keyeuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "unexpected friendliness, kind advances, just indignation, make quite as deep an impression",
+      "summary_vi": "Ánh mắt ấm áp và lời động viên đúng lúc trong cuộc trò chuyện đời thường giúp người đối diện mở lòng và thả lỏng cơ mặt nhanh hơn mọi lời nhận xét khắt khe.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học giáo dục phạm vi công cộng (Ellen Key, New York & London: G. P. Putnam's Sons, 1909, Chương III: Education, Internet Archive). Chỉ dùng để suy ngẫm về cách nhìn lỗi lầm như hạt mầm có thể chuyển hóa, thích nghi chậm rãi qua môi trường thuận lợi, từ bỏ ảo tưởng sửa đổi đột ngột, sự ấm áp tử tế để lại dấu ấn lâu dài và bồi đắp tự chủ ý chí từ động cơ lành mạnh — không thay thế chẩn đoán y khoa hay đoán mệnh. Gửi 1 lời ghi nhận cụ thể và chân thành tới người xung quanh trong hôm nay.",
+      "author_context": {
+        "era_vi": "Ấn bản New York & London: G. P. Putnam's Sons, 1909 (IA)",
+        "authors_vi": "Ellen Key (1909 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Hầu hết khuyết điểm chỉ là lớp vỏ cứng bao bọc bên ngoài một mầm thiện có thể nuôi dưỡng; thông qua tiến hóa dần dần và thích nghi chậm rãi với điều kiện môi trường, các nét chưa tốt đều có thể chuyển hóa; hãy từ bỏ niềm tin vào phép màu của sự can thiệp đột ngột cưỡng ép; giáo dục lành mạnh tạo nên một môi trường đẹp cả bên trong lẫn bên ngoài để con người lớn lên; sự thân thiện bất ngờ và tử tế công bằng để lại dấu ấn sâu không kém những lời phê phán; sự tự chủ ý chí được hình thành chậm rãi nhờ động cơ tốt chứ không nhờ nỗi sợ.",
+        "polemical_target_vi": "Lối gắn nhãn người khác 'hết cách sửa' vì lỗi nhỏ, kỳ vọng ép đổi tính cách tức thì bằng nỗi sợ hay quát mắng và bỏ qua sức mạnh âm thầm của môi trường sống dịu dàng."
+      }
+    },
+    {
+      "slug": "ek-06-tu-chu-y-chi-bang-dong-co-tot",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Sự tự chủ của ý chí lớn lên chậm rãi nhờ động cơ tốt chứ không nhờ nỗi sợ",
+      "title_zh": "The Century of the Child · Ch. III — Self-Mastery of Will",
+      "primary_source_url": "https://archive.org/details/centuryofchild00keyeuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "the other produces slowly the self-mastery of the will, and accomplishes this by a good motive.",
+      "summary_vi": "Khép lại cặp đối chiếu Đông–Tây #114: Tâm vững không đến từ việc gồng cứng hay sợ bị phán xét, mà nảy nở khi ta thấy rõ ý nghĩa tốt đẹp của thói quen mình đang tự nguyện rèn mỗi ngày.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học giáo dục phạm vi công cộng (Ellen Key, New York & London: G. P. Putnam's Sons, 1909, Chương III: Education, Internet Archive). Chỉ dùng để suy ngẫm về cách nhìn lỗi lầm như hạt mầm có thể chuyển hóa, thích nghi chậm rãi qua môi trường thuận lợi, từ bỏ ảo tưởng sửa đổi đột ngột, sự ấm áp tử tế để lại dấu ấn lâu dài và bồi đắp tự chủ ý chí từ động cơ lành mạnh — không thay thế chẩn đoán y khoa hay đoán mệnh. Gắn mỗi thói quen sức khỏe mới với 1 lý do tích cực thay vì dùng sự lo sợ để thúc ép.",
+      "author_context": {
+        "era_vi": "Ấn bản New York & London: G. P. Putnam's Sons, 1909 (IA)",
+        "authors_vi": "Ellen Key (1909 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Hầu hết khuyết điểm chỉ là lớp vỏ cứng bao bọc bên ngoài một mầm thiện có thể nuôi dưỡng; thông qua tiến hóa dần dần và thích nghi chậm rãi với điều kiện môi trường, các nét chưa tốt đều có thể chuyển hóa; hãy từ bỏ niềm tin vào phép màu của sự can thiệp đột ngột cưỡng ép; giáo dục lành mạnh tạo nên một môi trường đẹp cả bên trong lẫn bên ngoài để con người lớn lên; sự thân thiện bất ngờ và tử tế công bằng để lại dấu ấn sâu không kém những lời phê phán; sự tự chủ ý chí được hình thành chậm rãi nhờ động cơ tốt chứ không nhờ nỗi sợ.",
+        "polemical_target_vi": "Lối gắn nhãn người khác 'hết cách sửa' vì lỗi nhỏ, kỳ vọng ép đổi tính cách tức thì bằng nỗi sợ hay quát mắng và bỏ qua sức mạnh âm thầm của môi trường sống dịu dàng."
+      }
+    }
+  ]
+}

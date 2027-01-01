@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-hoai-nam-tu-tu-vu-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn từ Hoài Nam Tử · Tu Vụ Huấn về cảm xúc bên trong biểu lộ ra ngoài, rèn luyện thay vì đổ cho bẩm sinh, thước đo thực chất và sự trưởng thành âm thầm.",
+  "monographs": [
+    {
+      "slug": "hnv-01-cam-xuc-trong-hien-ra-ngoai",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Cảm xúc bên trong tự vang ra giọng nói và nét mặt tùy điều lay động tâm trí",
+      "title_zh": "脩務訓 · 憤于中則應於外",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=淮南子/脩務訓&oldid=7904476",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "夫歌者，樂之徵也；哭者，悲之效也。憤于中則應於外，故在所以感。",
+      "summary_vi": "Một nguyên lý quan sát giản dị và công bằng: ánh mắt căng hay dịu, giọng nói ấm hay gắt chủ yếu phản chiếu trạng thái cảm xúc đang diễn ra bên trong ngay lúc đó — thay vì một tính cách đóng khung suốt đời.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Hoài Nam Tử · Tu Vụ Huấn, zh.wikisource.org). Chỉ dùng để suy ngẫm về cách cảm xúc bên trong biểu lộ ra giọng nói và nét mặt, giá trị của việc học hỏi và mài giũa bền bỉ thay vì đổ lỗi cho bẩm sinh, tiêu chí đánh giá thực chất bên trong hơn là tiếng tăm bề ngoài, cùng sự tiến bộ từng chút một mỗi ngày — không thay thế chẩn đoán y khoa hay đoán mệnh. Trước khi đánh giá nét mặt ai đó đang lạnh hay căng, hãy cân nhắc bối cảnh và sự mệt mỏi lúc ấy.",
+      "author_context": {
+        "era_vi": "Tây Hán (Lưu An chủ biên · zh.wikisource.org, revid=7904476)",
+        "authors_vi": "Hoài Nam Tử · Tu Vụ Huấn (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Tiếng hát là dấu hiệu của niềm vui, tiếng khóc là phản chiếu của nỗi buồn — cảm xúc bên trong luôn hồi đáp ra bên ngoài tùy điều lay động trái tim; dù chất liệu tốt đến đâu khi mới ra khuôn cũng chưa sắc bén cho tới khi được mài giũa; chiếc gương mới đúc còn mờ cho đến lúc đánh bóng mới soi rõ từng đường nét, việc học chính là lớp đánh bóng ấy; có thước đo thật bên trong thì trân trọng điều đúng ở mọi thời thay vì chạy theo nhãn mác xa lạ; sự dẻo dai thuần thục là nhờ thấm dần qua luyện tập lâu dài; cây lớn mỗi ngày không ai thấy nhích lên, nhưng theo năm tháng tự vươn cao vững chãi.",
+        "polemical_target_vi": "Quan niệm thụ động đổ hết cho bẩm sinh không thể thay đổi, coi thường việc học tập rèn luyện hằng ngày và chạy theo nhãn mác hào nhoáng thay vì tự kiểm tra thực chất."
+      }
+    },
+    {
+      "slug": "hnv-02-ren-luyen-nhu-da-mai-sac",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Tiềm năng bẩm sinh khi chưa mài giũa vẫn chưa thành kỹ năng thực thụ",
+      "title_zh": "脩務訓 · 加之以砥礪",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=淮南子/脩務訓&oldid=7904476",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "夫純鉤、魚腸之始下型，擊則不能斷，刺則不能入，及加之以砥礪，摩其鋒鍔，則水斷龍舟，陸剸犀甲。",
+      "summary_vi": "Lấy hình ảnh rèn đồ nghề tinh xảo để phản bác thái độ ỷ lại hay buông xuôi: ngay cả vật liệu tốt nhất mới ra khuôn vẫn cần mài đều từng ngày mới phát huy được giá trị sử dụng thật.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Hoài Nam Tử · Tu Vụ Huấn, zh.wikisource.org). Chỉ dùng để suy ngẫm về cách cảm xúc bên trong biểu lộ ra giọng nói và nét mặt, giá trị của việc học hỏi và mài giũa bền bỉ thay vì đổ lỗi cho bẩm sinh, tiêu chí đánh giá thực chất bên trong hơn là tiếng tăm bề ngoài, cùng sự tiến bộ từng chút một mỗi ngày — không thay thế chẩn đoán y khoa hay đoán mệnh. Đừng vội gán mình hay người khác là 'thiếu năng khiếu' khi chưa dành đủ thời gian rèn đúng cách.",
+      "author_context": {
+        "era_vi": "Tây Hán (Lưu An chủ biên · zh.wikisource.org, revid=7904476)",
+        "authors_vi": "Hoài Nam Tử · Tu Vụ Huấn (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Tiếng hát là dấu hiệu của niềm vui, tiếng khóc là phản chiếu của nỗi buồn — cảm xúc bên trong luôn hồi đáp ra bên ngoài tùy điều lay động trái tim; dù chất liệu tốt đến đâu khi mới ra khuôn cũng chưa sắc bén cho tới khi được mài giũa; chiếc gương mới đúc còn mờ cho đến lúc đánh bóng mới soi rõ từng đường nét, việc học chính là lớp đánh bóng ấy; có thước đo thật bên trong thì trân trọng điều đúng ở mọi thời thay vì chạy theo nhãn mác xa lạ; sự dẻo dai thuần thục là nhờ thấm dần qua luyện tập lâu dài; cây lớn mỗi ngày không ai thấy nhích lên, nhưng theo năm tháng tự vươn cao vững chãi.",
+        "polemical_target_vi": "Quan niệm thụ động đổ hết cho bẩm sinh không thể thay đổi, coi thường việc học tập rèn luyện hằng ngày và chạy theo nhãn mác hào nhoáng thay vì tự kiểm tra thực chất."
+      }
+    },
+    {
+      "slug": "hnv-03-guong-sang-nho-lau-va-hoc",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Chiếc gương mới còn mờ, học hỏi chính là lớp đánh bóng giúp ta nhìn rõ mình",
+      "title_zh": "脩務訓 · 夫學亦人之砥錫也",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=淮南子/脩務訓&oldid=7904476",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "明鏡之始下型，矇然未見形容，及其粉以玄錫，摩以白旃，鬢眉微豪，可得而察。夫學，亦人之砥錫也",
+      "summary_vi": "Ẩn dụ sắc nét nhất của cả thiên sách: ánh nhìn biết quan sát tinh tế không tự nhiên mà có; chính việc tự học và phản tư dịu dàng giúp ta lau sạch lớp sương mờ của thành kiến để nhìn rõ từng chi tiết đời thường.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Hoài Nam Tử · Tu Vụ Huấn, zh.wikisource.org). Chỉ dùng để suy ngẫm về cách cảm xúc bên trong biểu lộ ra giọng nói và nét mặt, giá trị của việc học hỏi và mài giũa bền bỉ thay vì đổ lỗi cho bẩm sinh, tiêu chí đánh giá thực chất bên trong hơn là tiếng tăm bề ngoài, cùng sự tiến bộ từng chút một mỗi ngày — không thay thế chẩn đoán y khoa hay đoán mệnh. Mỗi tuần chọn 1 góc nhìn mới để đối chiếu thay vì giữ mãi ấn tượng cũ về bản thân.",
+      "author_context": {
+        "era_vi": "Tây Hán (Lưu An chủ biên · zh.wikisource.org, revid=7904476)",
+        "authors_vi": "Hoài Nam Tử · Tu Vụ Huấn (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Tiếng hát là dấu hiệu của niềm vui, tiếng khóc là phản chiếu của nỗi buồn — cảm xúc bên trong luôn hồi đáp ra bên ngoài tùy điều lay động trái tim; dù chất liệu tốt đến đâu khi mới ra khuôn cũng chưa sắc bén cho tới khi được mài giũa; chiếc gương mới đúc còn mờ cho đến lúc đánh bóng mới soi rõ từng đường nét, việc học chính là lớp đánh bóng ấy; có thước đo thật bên trong thì trân trọng điều đúng ở mọi thời thay vì chạy theo nhãn mác xa lạ; sự dẻo dai thuần thục là nhờ thấm dần qua luyện tập lâu dài; cây lớn mỗi ngày không ai thấy nhích lên, nhưng theo năm tháng tự vươn cao vững chãi.",
+        "polemical_target_vi": "Quan niệm thụ động đổ hết cho bẩm sinh không thể thay đổi, coi thường việc học tập rèn luyện hằng ngày và chạy theo nhãn mác hào nhoáng thay vì tự kiểm tra thực chất."
+      }
+    },
+    {
+      "slug": "hnv-04-co-thuoc-do-that-khong-chay-theo-nhan",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Có thước đo thật trong lòng thì quý điều đúng chứ không chạy theo danh tiếng xa lạ",
+      "title_zh": "脩務訓 · 有符於中則貴是",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=淮南子/脩務訓&oldid=7904476",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "故有符於中，則貴是而同今古；無以聽其說，則所從來者遠而貴之耳。",
+      "summary_vi": "Cảnh tỉnh thói sính nhãn mác ở mọi thời đại: khi thiếu tiêu chí kiểm chứng riêng, ta rất dễ tin ngay một câu nói chỉ vì nó khoác tên tuổi lớn hay vẻ cổ kính.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Hoài Nam Tử · Tu Vụ Huấn, zh.wikisource.org). Chỉ dùng để suy ngẫm về cách cảm xúc bên trong biểu lộ ra giọng nói và nét mặt, giá trị của việc học hỏi và mài giũa bền bỉ thay vì đổ lỗi cho bẩm sinh, tiêu chí đánh giá thực chất bên trong hơn là tiếng tăm bề ngoài, cùng sự tiến bộ từng chút một mỗi ngày — không thay thế chẩn đoán y khoa hay đoán mệnh. Đánh giá một lời khuyên dựa vào việc nó có giúp đời sống tốt hơn hay không, không dựa vào nhãn mác.",
+      "author_context": {
+        "era_vi": "Tây Hán (Lưu An chủ biên · zh.wikisource.org, revid=7904476)",
+        "authors_vi": "Hoài Nam Tử · Tu Vụ Huấn (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Tiếng hát là dấu hiệu của niềm vui, tiếng khóc là phản chiếu của nỗi buồn — cảm xúc bên trong luôn hồi đáp ra bên ngoài tùy điều lay động trái tim; dù chất liệu tốt đến đâu khi mới ra khuôn cũng chưa sắc bén cho tới khi được mài giũa; chiếc gương mới đúc còn mờ cho đến lúc đánh bóng mới soi rõ từng đường nét, việc học chính là lớp đánh bóng ấy; có thước đo thật bên trong thì trân trọng điều đúng ở mọi thời thay vì chạy theo nhãn mác xa lạ; sự dẻo dai thuần thục là nhờ thấm dần qua luyện tập lâu dài; cây lớn mỗi ngày không ai thấy nhích lên, nhưng theo năm tháng tự vươn cao vững chãi.",
+        "polemical_target_vi": "Quan niệm thụ động đổ hết cho bẩm sinh không thể thay đổi, coi thường việc học tập rèn luyện hằng ngày và chạy theo nhãn mác hào nhoáng thay vì tự kiểm tra thực chất."
+      }
+    },
+    {
+      "slug": "hnv-05-thuan-thuc-nho-tham-dan-moi-ngay",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Vẻ nhẹ nhàng thuần thục không phải phép màu bẩm sinh mà do thấm dần qua luyện tập",
+      "title_zh": "脩務訓 · 淹浸漬漸摩使然也",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=淮南子/脩務訓&oldid=7904476",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "夫鼓舞者非柔縱，而木熙者非眇勁，淹浸漬漸摩使然也。",
+      "summary_vi": "Gặp gỡ trọn vẹn với tâm lý học giáo dục của Ellen Key (#228): những người giữ được dáng vẻ thư thái, hơi thở êm và cử chỉ gọn gàng giữa nhịp sống bận rộn đều đã đi qua quá trình thích nghi chậm rãi mỗi ngày.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Hoài Nam Tử · Tu Vụ Huấn, zh.wikisource.org). Chỉ dùng để suy ngẫm về cách cảm xúc bên trong biểu lộ ra giọng nói và nét mặt, giá trị của việc học hỏi và mài giũa bền bỉ thay vì đổ lỗi cho bẩm sinh, tiêu chí đánh giá thực chất bên trong hơn là tiếng tăm bề ngoài, cùng sự tiến bộ từng chút một mỗi ngày — không thay thế chẩn đoán y khoa hay đoán mệnh. Bắt đầu từ bước vừa sức để cơ thể và tâm trí thích nghi nhẹ nhàng thay vì ép gấp.",
+      "author_context": {
+        "era_vi": "Tây Hán (Lưu An chủ biên · zh.wikisource.org, revid=7904476)",
+        "authors_vi": "Hoài Nam Tử · Tu Vụ Huấn (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Tiếng hát là dấu hiệu của niềm vui, tiếng khóc là phản chiếu của nỗi buồn — cảm xúc bên trong luôn hồi đáp ra bên ngoài tùy điều lay động trái tim; dù chất liệu tốt đến đâu khi mới ra khuôn cũng chưa sắc bén cho tới khi được mài giũa; chiếc gương mới đúc còn mờ cho đến lúc đánh bóng mới soi rõ từng đường nét, việc học chính là lớp đánh bóng ấy; có thước đo thật bên trong thì trân trọng điều đúng ở mọi thời thay vì chạy theo nhãn mác xa lạ; sự dẻo dai thuần thục là nhờ thấm dần qua luyện tập lâu dài; cây lớn mỗi ngày không ai thấy nhích lên, nhưng theo năm tháng tự vươn cao vững chãi.",
+        "polemical_target_vi": "Quan niệm thụ động đổ hết cho bẩm sinh không thể thay đổi, coi thường việc học tập rèn luyện hằng ngày và chạy theo nhãn mác hào nhoáng thay vì tự kiểm tra thực chất."
+      }
+    },
+    {
+      "slug": "hnv-06-lon-dan-am-tham-khong-nan-long",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Cây xanh lớn lên không thấy nhích từng phút, nhưng năm tháng tự làm nó vươn cao",
+      "title_zh": "脩務訓 · 莫見其益有時而修",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=淮南子/脩務訓&oldid=7904476",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "是故生木之長，莫見其益，有時而修；砥礪靡堅，莫見其損，有時而薄。",
+      "summary_vi": "Câu kết dịu dàng chống lại tâm lý nóng vội: việc sửa một thói quen nhỏ như đi ngủ sớm, nói chậm lại hay thở sâu có vẻ chưa đổi gì sau một buổi, nhưng qua nhiều tháng sẽ đổi hẳn thần thái và sự an tĩnh.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Hoài Nam Tử · Tu Vụ Huấn, zh.wikisource.org). Chỉ dùng để suy ngẫm về cách cảm xúc bên trong biểu lộ ra giọng nói và nét mặt, giá trị của việc học hỏi và mài giũa bền bỉ thay vì đổ lỗi cho bẩm sinh, tiêu chí đánh giá thực chất bên trong hơn là tiếng tăm bề ngoài, cùng sự tiến bộ từng chút một mỗi ngày — không thay thế chẩn đoán y khoa hay đoán mệnh. Theo dõi tiến bộ theo chu kỳ 30 ngày thay vì đòi kết quả tức thì sau vài giờ.",
+      "author_context": {
+        "era_vi": "Tây Hán (Lưu An chủ biên · zh.wikisource.org, revid=7904476)",
+        "authors_vi": "Hoài Nam Tử · Tu Vụ Huấn (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Tiếng hát là dấu hiệu của niềm vui, tiếng khóc là phản chiếu của nỗi buồn — cảm xúc bên trong luôn hồi đáp ra bên ngoài tùy điều lay động trái tim; dù chất liệu tốt đến đâu khi mới ra khuôn cũng chưa sắc bén cho tới khi được mài giũa; chiếc gương mới đúc còn mờ cho đến lúc đánh bóng mới soi rõ từng đường nét, việc học chính là lớp đánh bóng ấy; có thước đo thật bên trong thì trân trọng điều đúng ở mọi thời thay vì chạy theo nhãn mác xa lạ; sự dẻo dai thuần thục là nhờ thấm dần qua luyện tập lâu dài; cây lớn mỗi ngày không ai thấy nhích lên, nhưng theo năm tháng tự vươn cao vững chãi.",
+        "polemical_target_vi": "Quan niệm thụ động đổ hết cho bẩm sinh không thể thay đổi, coi thường việc học tập rèn luyện hằng ngày và chạy theo nhãn mác hào nhoáng thay vì tự kiểm tra thực chất."
+      }
+    }
+  ]
+}

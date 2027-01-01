@@ -1,0 +1,21 @@
+{
+  "book_id": "nhan-tuong-hoai-nam-tu-tu-vu-pd",
+  "title_vi": "Hoài Nam Tử · Tu Vụ Huấn",
+  "title_orig": "淮南子 · 脩務訓",
+  "author": "Hoài Nam Tử · Tu Vụ Huấn (Song ngữ Hán–Việt)",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "zh",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-hoai-nam-tu-tu-vu-v1.0.pdf",
+  "sources_http_200": [
+    "https://zh.wikisource.org/w/index.php?title=淮南子/脩務訓&oldid=7904476"
+  ],
+  "monograph_count": 6,
+  "total_pages": 8,
+  "pdf_pages": 8,
+  "pdf_bytes": 374935,
+  "chars": 5268
+}

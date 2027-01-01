@@ -30,7 +30,7 @@ export function formatShareableReading(rep, vm = null) {
   lines.push(
     "",
     "Lưu ý: Không lưu ảnh hay dữ liệu sinh trắc; không thay thế chẩn đoán y khoa.",
-    "Tự đọc thử & tải 226 ấn phẩm cổ điển Nhân Tướng tại https://kinhdich.online",
+    "Tự đọc thử & tải 228 ấn phẩm cổ điển Nhân Tướng tại https://kinhdich.online",
   );
   return lines.join("\n");
 }
