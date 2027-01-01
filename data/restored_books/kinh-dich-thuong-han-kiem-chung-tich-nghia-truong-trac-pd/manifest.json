@@ -1,0 +1,23 @@
+{
+  "book_id": "kinh-dich-thuong-han-kiem-chung-tich-nghia-truong-trac-pd",
+  "title_vi": "Thương Hàn Kiêm Chứng Tích Nghĩa (Tứ Khố Toàn Thư — 1 Quyển)",
+  "author_vi": "Trương Trác (biểu tự Phi Trù, con trai Trương Lộ, đời Thanh)",
+  "era_vi": "Nhà Thanh (đầu đời Thanh; Đề yếu 4/1781)",
+  "school": "dong_y_van_khi",
+  "subject_id": "kinh_dich",
+  "source_edition": "Khâm Định Tứ Khố Toàn Thư (Văn Uyên Các), Tử bộ 5, Y gia loại, trọn 1 quyển trên 1 trang nguồn",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Thương Hàn Kiêm Chứng Tích Nghĩa (Văn Uyên Các Tứ Khố Toàn Thư, Tử bộ 5 Y gia loại, 1 trang nguồn duy nhất; thô 28.813 ký tự / 1.548 dòng / 26.618 chữ Hán; chính văn sạch sau loại ký tự khoảng trắng không độ rộng và 3 dòng bản quyền là 28.547 ký tự / 1.545 dòng / 26.576 chữ Hán thuộc bộ CJK chuẩn và mở rộng A–G): đủ 17 thiên kiêm chứng và phát hiện 4 thiên phụ luận không có trong Đề yếu (Kinh mạch d.1051, Kỳ kinh d.1243, Vận khí d.1333 phê bình Thiên Nguyên Kỷ Đại Luận, Phương nghi d.1460 ngũ phương thủy thổ). Ghi nhận lệch Ngô Giang/Trường Châu, lệch tiêu đề mục 7 & 16, dị thể Mạch 177/1 đối lập Tần Hồ Mạch Học. Kho PD kinh_dich / dong_y_van_khi.",
+  "bytes_utf8": 26826
+}
