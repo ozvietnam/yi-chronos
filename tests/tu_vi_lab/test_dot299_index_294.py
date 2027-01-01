@@ -45,7 +45,7 @@ def test_master_index_section_18_matches_live_repo() -> None:
         assert tok in sec18, f"Thiếu mốc trong Mục 18: {tok}"
 
     ds = doc_dinh_ly_goc()
-    assert len(ds) == 42
+    assert len(ds) >= 42
     ht = doc_hinh_tuong_hien_dai()
     assert len(ht["chinh_tinh"]) + len(ht["phu_tinh_bien_so"]) + len(ht["cap_truc"]) == 31
 

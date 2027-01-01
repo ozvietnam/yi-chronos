@@ -1,4 +1,4 @@
-"""Bộ nạp Định Lý Gốc Trung Đạo (42 quy luật: 24 Tử Vi + 18 liên môn) theo Khuôn 5 Tầng (`decisions/0052`, `0054`).
+"""Bộ nạp Định Lý Gốc Trung Đạo (50 quy luật: 24 Tử Vi + 26 liên môn) theo Khuôn 5 Tầng (`decisions/0052`, `0054`).
 
 Không gọi AI, ưu tiên `embedded_data/tu_vi/` trước `data/tu_vi/` để chạy đúng trong Docker prod.
 """
