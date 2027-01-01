@@ -418,6 +418,8 @@ BOOK_TITLES = {
     "nhan-tuong-bagehot-1873-pd": "Walter Bagehot · Vật Lý & Chính Trị (1873 · New York)",
     "nhan-tuong-tuan-tu-bat-cau-pd": "Tuân Tử · Bất Cẩu Thiên — Chữ Thành & Công Tâm Sáng Suốt (Wikisource)",
     "nhan-tuong-morgan-1903-pd": "C. Lloyd Morgan · Tâm Lý Học So Sánh (1903 / gốc 1894 · London)",
+    "nhan-tuong-tuan-tu-vinh-nhuc-pd": "Tuân Tử · Vinh Nhục Thiên — Lời Lành Ấm Hơn Vải (Wikisource)",
+    "nhan-tuong-cooley-1902-pd": "Charles Horton Cooley · Bản Tính Người & Trật Tự Xã Hội (1902 · New York)",
     # Tổng tập thực chứng tự chủ (PUBLIC-DOMAIN, 100% nghiên cứu YI-Chronos — 6/6 PDF)
     "bat-tu-thuc-chung-tong-hop": "Bát Tự Thực Chứng — Tổng Tập 40 Chuyên Khảo (v15.0)",
     "trach-nhat-xong-dat-tet-2027": "Trạch Nhật, Xuất Hành & Xông Đất Tết Đinh Mùi 2027 (Thực Chứng)",
@@ -685,6 +687,8 @@ BOOK_CATEGORIES = {
     "nhan-tuong-bagehot-1873-pd": "Nhân Tướng Học",
     "nhan-tuong-tuan-tu-bat-cau-pd": "Nhân Tướng Học",
     "nhan-tuong-morgan-1903-pd": "Nhân Tướng Học",
+    "nhan-tuong-tuan-tu-vinh-nhuc-pd": "Nhân Tướng Học",
+    "nhan-tuong-cooley-1902-pd": "Nhân Tướng Học",
     "bat-tu-thuc-chung-tong-hop": "Tứ Trụ — Bát Tự",
     "trach-nhat-xong-dat-tet-2027": "Lịch — Phong Thuỷ",
 }
