@@ -8,7 +8,7 @@
       "id": "tu_phu_dan",
       "name_vi": "Tử Phủ thủ Mệnh tại Dần — cách Thanh Quan Hán",
       "name_zh": "紫府寅守命",
-      "polarity": "cát",
+      "polarity": "thuận lợi (tham chiếu)",
       "chart_pattern": {
         "menh_branch": "Dần",
         "menh_chinh_tinh_required": ["Tử Vi", "Thiên Phủ"],
@@ -17,7 +17,7 @@
         "tam_hop_required": "Dần-Ngọ-Tuất",
         "additional_hints": [
           "Thất Sát triêu củng (tam hợp chiếu Mệnh)",
-          "Thân cung an tịnh hoặc nô bộc tĩnh trung mang"
+          "Thân cung an tịnh hoặc cung cộng sự tĩnh trung mang"
         ]
       },
       "source_ref": {
@@ -85,7 +85,7 @@
       "id": "tu_pha_thin_tuat",
       "name_vi": "Tử Phá đồng cung thủ Mệnh tại Sửu/Mùi (đối chiếu phú Thìn/Tuất) — cách Quân Thần Bất Nghĩa",
       "name_zh": "紫破守命辰戌丑未",
-      "polarity": "ambiguous_warning",
+      "polarity": "hai chiều cần cân nhắc",
       "chart_pattern": {
         "menh_branch_any": ["Sửu", "Mùi"],
         "menh_chinh_tinh_required": ["Tử Vi", "Phá Quân"],
@@ -131,7 +131,7 @@
       "id": "khong_tu_thien_di",
       "name_vi": "Khổng Tử mệnh — Thiên Di Tý/Ngọ có cách Nhật Lệ Trung Thiên",
       "name_zh": "孔子之命",
-      "polarity": "cát_chí_thánh",
+      "polarity": "chí thánh (tham chiếu tích cực)",
       "chart_pattern": {
         "menh_branch_any": ["Tý", "Ngọ"],
         "menh_chinh_tinh_required": [],
@@ -143,14 +143,14 @@
         ]
       },
       "source_ref": {
-        "primary": "Bản chép Q4 Toàn Thư, trang 199–200",
+        "primary": "Bản chép Quyển 4 Toàn Thư, trang 199–200",
         "q3_reference": "Quyển 3, trang 195: 'Phu Tử (Khổng Tử) có văn chương hơn đời'",
-        "verified_by": "Đối chiếu cổ thư Toàn Thư Q3–Q4"
+        "verified_by": "Đối chiếu cổ thư Toàn Thư Quyển 3–4"
       },
       "key_phrase_hv": "Thiên Di Tý Ngọ, Phu Tử có văn chương hơn đời",
       "key_phrase_zh": "天迁子午宫，孔子有文章过世",
       "lesson_short": "Mệnh quân tử thánh hiền — văn chương vượt đời, đức trị lưu vạn cổ.",
-      "lesson_long": "Khổng Tử (孔子, 孔仲尼, ~551-479 BC) — Tổ Nho gia. Bản chép Q4 ghi: 庚戌年十一月初一子时生, 阳男, 土五局 (lưu ý phép tính chuẩn cho Canh Tuất 11/01 giờ Tý cho Hỏa lục cục (6), Mệnh/Thân tại Tý, Thiên Di tại Ngọ — cần kiểm lại ảnh khắc gốc). Q3 phú lệnh nói Thiên Di tại Tý/Ngọ là 'Phu Tử có văn chương hơn đời'. Đặc trưng: chí thánh, đức trị, văn chương vượt thời. Không khẳng định bạn sẽ giống Khổng Tử — chỉ ghi nhận cấu trúc văn chương và giáo hóa.",
+      "lesson_long": "Khổng Tử (孔子, 孔仲尼, khoảng 551–479 TCN) — Tổ Nho gia. Bản chép Quyển 4 ghi năm Canh Tuất, tháng 11 mùng 1 giờ Tý (nam dương, Thổ ngũ cục; lưu ý phép tính chuẩn cho Canh Tuất 11/01 giờ Tý ra Hỏa lục cục (6), Mệnh/Thân tại Tý, Thiên Di tại Ngọ — cần kiểm lại ảnh khắc gốc). Lời phú Quyển 3 nói Thiên Di tại Tý/Ngọ là 'Phu Tử có văn chương hơn đời'. Đặc trưng: chí thánh, đức trị, văn chương vượt thời. Không khẳng định bạn sẽ giống Khổng Tử — chỉ ghi nhận cấu trúc văn chương và giáo hóa.",
       "warning": "Cách chí thánh — KHÔNG dùng để tự tô vẽ. Khổng Tử suốt đời bôn ba, không được trọng dụng — chí thánh không bảo đảm phú quý trần thế.",
       "historical_figures": [
         {
@@ -158,7 +158,7 @@
           "name_zh": "孔子 (孔仲尼)",
           "era": "Xuân Thu Lỗ Quốc (~551-479 BC)",
           "title": "Tổ Nho gia · Vạn Thế Sư Biểu",
-          "lesson": "Suốt đời chu du chư hầu giảng đạo. Hậu thế tôn 'Chí Thánh Tiên Sư'. Bản chép Q4 ghi 庚戌年十一月初一子时, Thổ ngũ cục (phép tính chuẩn: Hỏa lục cục (6)).",
+          "lesson": "Suốt đời chu du chư hầu giảng đạo. Hậu thế tôn 'Chí Thánh Tiên Sư'. Bản chép Quyển 4 ghi năm Canh Tuất, tháng 11 mùng 1 giờ Tý, Thổ ngũ cục (phép tính chuẩn: Hỏa lục cục (6)).",
           "wiki_zh": "孔子"
         }
       ]
@@ -167,7 +167,7 @@
       "id": "tu_lo_dung_manh",
       "name_vi": "Tử Lộ mệnh — Mộc tam cục, Liêm Trinh hội Tướng Quân",
       "name_zh": "子路之命",
-      "polarity": "cát_dũng_mãnh",
+      "polarity": "dũng mãnh (tham chiếu)",
       "chart_pattern": {
         "menh_chinh_tinh_required": ["Liêm Trinh"],
         "supporting_stars_any": ["Tướng Quân"],
@@ -177,14 +177,14 @@
         ]
       },
       "source_ref": {
-        "primary": "Toàn Thư Q4 — bản đồ lá số tr. 199–200 (bản khắc Minh triều, nửa trái)",
-        "q3_reference": "Q3 p0188: 'Trọng Do (Tử Lộ) dũng mãnh, Liêm Trinh nhập miếu hội tướng quân'",
-        "verified_by": "Đối chiếu bản in Q3/Q4 và kiểm toán thuật toán an sao"
+        "primary": "Toàn Thư Quyển 4 — bản đồ lá số tr. 199–200 (bản khắc Minh triều, nửa trái)",
+        "q3_reference": "Quyển 3, tr. 188: 'Trọng Do (Tử Lộ) dũng mãnh, Liêm Trinh nhập miếu hội tướng quân'",
+        "verified_by": "Đối chiếu bản in Quyển 3/4 và kiểm toán thuật toán an sao"
       },
       "key_phrase_hv": "Trọng Do dũng mãnh, Liêm Trinh nhập miếu hội tướng quân",
       "key_phrase_zh": "仲由勇猛，廉贞入庙会将军",
       "lesson_short": "Cách võ dũng + trung nghĩa — cương trực, dám chết vì nghĩa.",
-      "lesson_long": "Tử Lộ (子路, Trọng Do, ~542-480 BC) — học trò Khổng Tử, nổi tiếng dũng mãnh + trung nghĩa. Bản chép Q4 ghi 癸丑年九月初九寅时生, 阴男; phép tính chuẩn cho Mộc tam cục (3, không phải Mộc nhị cục), Mệnh tại Thân có Liêm Trinh đồng cung Tướng Quân (vòng Bác Sĩ, nam mệnh). Q3 phú lệnh nói Liêm Trinh nhập miếu + hội Tướng Quân = cách Tử Lộ. Đặc trưng: cương trực, võ dũng, trung nghĩa nhưng có thể chết vì nghĩa.",
+      "lesson_long": "Tử Lộ (Trọng Do, khoảng 542–480 TCN) — học trò Khổng Tử, nổi tiếng dũng mãnh và trung nghĩa. Bản chép Quyển 4 ghi năm Quý Sửu, tháng 9 mùng 9 giờ Dần (nam âm); phép tính chuẩn cho Mộc tam cục (3, không phải Mộc nhị cục), Mệnh tại Thân có Liêm Trinh đồng cung Tướng Quân (vòng Bác Sĩ, nam mệnh). Lời phú Quyển 3 nói Liêm Trinh nhập miếu hội Tướng Quân là cách Tử Lộ. Đặc trưng: cương trực, võ dũng, trung nghĩa nhưng có thể gặp rủi ro vì giữ nghĩa.",
       "warning": "Cách dũng mãnh dễ gặp hiểm nguy — sử sách chép Tử Lộ mất trong loạn Vệ. Không dự đoán tai nạn cố định; chỉ lưu ý cấu trúc cương dũng nên thận trọng trước hành động liều lĩnh.",
       "historical_figures": [
         {
@@ -192,7 +192,7 @@
           "name_zh": "子路 (仲由)",
           "era": "Xuân Thu Lỗ Quốc (~542-480 BC)",
           "title": "Học trò Khổng Tử · Đại phu Vệ",
-          "lesson": "Dũng cảm, trực ngôn, trung nghĩa. Chết trong loạn Vệ — đội mũ ngay ngắn rồi mới chịu chết ('quân tử tử nhi quan bất miễn'). Lá số Q4: 癸丑年九月初九寅时, Mộc tam cục (3).",
+          "lesson": "Dũng cảm, trực ngôn, trung nghĩa. Chết trong loạn Vệ — đội mũ ngay ngắn rồi mới chịu chết ('quân tử tử nhi quan bất miễn'). Lá số Quyển 4: năm Quý Sửu, tháng 9 mùng 9 giờ Dần, Mộc tam cục (3).",
           "wiki_zh": "仲由"
         }
       ]

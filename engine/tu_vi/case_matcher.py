@@ -100,16 +100,17 @@ def _check_pattern(la_so: dict, pattern: dict) -> dict:
     if required_branch:
         if menh_branch == required_branch:
             score += 5
-            reasons.append(f"Mệnh tại {menh_branch} ✓")
+            reasons.append(f"Cung Mệnh đặt tại {menh_branch}")
         else:
-            gaps.append(f"Mệnh phải tại {required_branch} (hiện tại {menh_branch})")
+            gaps.append(f"Cung Mệnh cần đặt tại {required_branch} (hiện tại {menh_branch})")
             return {"matched": False, "score": 0, "reasons": reasons, "gaps": gaps}
     elif branch_any:
+        group_vi = ", ".join(branch_any)
         if menh_branch in branch_any:
             score += 5
-            reasons.append(f"Mệnh tại {menh_branch} ∈ {branch_any} ✓")
+            reasons.append(f"Cung Mệnh đặt tại {menh_branch} (thuộc nhóm {group_vi})")
         else:
-            gaps.append(f"Mệnh phải ∈ {branch_any} (hiện tại {menh_branch})")
+            gaps.append(f"Cung Mệnh cần thuộc nhóm {group_vi} (hiện tại {menh_branch})")
             return {"matched": False, "score": 0, "reasons": reasons, "gaps": gaps}
 
     # Required chính tinh
@@ -117,11 +118,11 @@ def _check_pattern(la_so: dict, pattern: dict) -> dict:
     menh_star_set = set(menh_stars)
     missing = required - menh_star_set
     if missing:
-        gaps.append(f"Thiếu chính tinh required: {sorted(missing)}")
+        gaps.append(f"Thiếu sao chính bắt buộc: {', '.join(sorted(missing))}")
         return {"matched": False, "score": 0, "reasons": reasons, "gaps": gaps}
     if required:
         score += 5 * len(required)
-        reasons.append(f"Mệnh có {sorted(required)} ✓")
+        reasons.append(f"Cung Mệnh có {', '.join(sorted(required))}")
 
     # Supporting stars (any) — chỉ xét sao tọa Mệnh hoặc hội chiếu Tam Phương Tứ Chính
     supporting = set(pattern.get("supporting_stars_any", []))
@@ -134,7 +135,7 @@ def _check_pattern(la_so: dict, pattern: dict) -> dict:
         matched_support = supporting & visible_stars
         if matched_support:
             score += 2 * len(matched_support)
-            reasons.append(f"Có sao trợ hội chiếu {sorted(matched_support)} ✓")
+            reasons.append(f"Có sao trợ lực hội chiếu: {', '.join(sorted(matched_support))}")
 
     # Tam hợp
     tam_hop_req = pattern.get("tam_hop_required")

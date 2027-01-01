@@ -363,6 +363,39 @@ def separate_tu_vi_temperament(la_so: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def _plain_tier1_signal(text: str) -> str:
+    """Chuyển câu tín hiệu kỹ thuật sang ngôn ngữ đời thường cho `tier1_plain_vi` ([371-TV-02])."""
+    out = text
+    for src, dst in (
+        (
+            "Tam phương Tứ chính có cả sao trợ lực lẫn sao ma sát đi kèm",
+            "Bức tranh tổng thể có cả yếu tố trợ lực lẫn yếu tố tạo áp lực đi kèm",
+        ),
+        (
+            "Cung Mệnh không có chính tinh đóng trực tiếp (Vô Chính Diệu) — bắt buộc mượn trục đối cung Thiên Di và Tam phương để đọc trọn.",
+            "Cung trung tâm không có sao chính đóng trực tiếp — nên đọc kết hợp các cung liên quan và cung đối diện để có góc nhìn trọn vẹn.",
+        ),
+        (
+            "Có Tuần/Triệt đóng tại Mệnh",
+            "Có nhịp hãm và điều chỉnh sớm ngay ở cung trung tâm",
+        ),
+        (
+            "Có Tuần/Triệt chạm một góc Tam phương",
+            "Có nhịp chậm lại để rà soát ở một góc liên quan",
+        ),
+        (
+            "Cung Thân nằm ngay trong Tam phương Tứ chính",
+            "Trục hành động gắn liền với nhóm cung cốt lõi",
+        ),
+        (
+            "trong Tam phương phân bố",
+            "trong nhóm cung cốt lõi phân bố",
+        ),
+    ):
+        out = out.replace(src, dst)
+    return out
+
+
 def verify_holistic_tu_vi(
     la_so: dict[str, Any],
     *,
@@ -397,9 +430,9 @@ def verify_holistic_tu_vi(
 
     tier1_headline = (
         f"Bức tranh toàn cục Tử Vi: {thanh_troc['label_vi'].split(' (')[0]} · "
-        f"nét nổi bật: {temperament['primary_style_vi']} & {temperament['secondary_style_vi']}."
+        f"nét nổi bật: {temperament['primary_style_vi']}, kết hợp {temperament['secondary_style_vi']}."
     )
-    tier1_lines = [tier1_headline, *thanh_troc["signals_vi"]]
+    tier1_lines = [tier1_headline, *(_plain_tier1_signal(s) for s in thanh_troc["signals_vi"])]
     if solar is not None:
         tier1_lines.append(solar["summary_vi"])
 
