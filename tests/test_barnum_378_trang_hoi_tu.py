@@ -34,6 +34,10 @@ def _check_style(res: dict) -> None:
         assert s and s[0].isupper(), f"{dom_key} không viết hoa đầu câu: {s}"
         assert "  " not in s and "ADR-" not in s and "máy chủ" not in s.lower() and "Nô Bộc" not in s and "?" not in s
         assert "; Vận " not in s
+        assert ") (" not in s, f"{dom_key} dính ') (': {s}"
+        assert "ưu tiên ưu tiên" not in s.lower(), f"{dom_key} lặp 'ưu tiên': {s}"
+        assert "gặp chuyên môn" not in s.lower(), f"{dom_key} còn 'gặp chuyên môn': {s}"
+        assert "; giữ rà " not in s and "; giữ trao đổi " not in s, f"{dom_key} lỗi '; giữ <động từ>': {s}"
 
 
 def _sample_charts(seed: int, n: int) -> list[dict]:

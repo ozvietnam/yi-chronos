@@ -402,7 +402,7 @@ def attach_plain_tiers(out: dict[str, Any]) -> dict[str, Any]:
         "Khó ở nhiều ngày cần hỏi bác sĩ.",
         "Nếu suy sức kéo dài thì đi khám.",
         "Có dấu hiệu bất thường hãy khám định kỳ.",
-        "Sức khỏe giảm sút nên gặp chuyên môn.",
+        "Sức khỏe giảm sút nên đi khám chuyên khoa.",
     )
     _rel_bridge_pool = (
         "nhớ",
@@ -710,7 +710,8 @@ def attach_plain_tiers(out: dict[str, Any]) -> dict[str, Any]:
         if (sig_seed + _b_idx(hr_br)) % 2 == 0:
             thoi_diem_by_mode = f"{_cap(td_ctx)}: {space_txt}{td_tail}.{day_short}"
         else:
-            thoi_diem_by_mode = f"Ưu tiên {space_txt} — {td_ctx}{td_tail}.{day_short}"
+            clean_space = re.sub(r"^ưu tiên\s+", "", space_txt, flags=re.IGNORECASE)
+            thoi_diem_by_mode = f"Ưu tiên {clean_space} — {td_ctx}{td_tail}.{day_short}"
     else:
         thoi_diem_by_mode = f"Góc thoáng sáng{mb_seg_dom}, xếp việc lớn ngày rảnh.{day_short}"
 
@@ -736,18 +737,20 @@ def attach_plain_tiers(out: dict[str, Any]) -> dict[str, Any]:
         suc_khoe_txt = _cap(f"{dy_p}giữ giờ ngủ đều và {care_dm_txt}{cuc_seg}{day_care_seg}. {care_end}")
 
     rel_lead = _rel_bridge_pool[(sig_seed + _b_idx(hr_br)) % len(_rel_bridge_pool)]
-    rel_hl = f" ({hl_tt}→{hl_ht})" if (hl_tt and hl_ht) else ""
-    rel_num_bits = [x for x in (f"đường {lp_num}" if lp_num else "", _py_theme[py_num][0] if py_num in _py_theme else "") if x]
-    rel_num_seg = f" ({' · '.join(rel_num_bits)})" if rel_num_bits else ""
+    rel_meta = [x for x in (f"{hl_tt}→{hl_ht}" if (hl_tt and hl_ht) else "", f"đường {lp_num}" if lp_num else "", _py_theme[py_num][0] if py_num in _py_theme else "") if x]
+    rel_meta_seg = f" ({' · '.join(rel_meta)})" if rel_meta else ""
     rel_menh_cue = _branch_rel.get(menh_br, rel_hr_txt)
+    if rel_menh_cue == rel_br_txt:
+        alts = _branch_rel_pool.get(menh_br, ())
+        rel_menh_cue = next((x for x in alts if x != rel_br_txt), rel_hr_txt)
     if pil_label or day_br or menh_br:
         who_base = f"{pil_label}" if pil_label else f"gốc {day_br or dm_el.lower()}"
         if menh_br and (sig_seed + lp_num) % 2 == 0:
-            tinh_cam_txt = _cap(f"{who_base}, mệnh {menh_br}{rel_hl}{rel_num_seg}: {rel_lead} {rel_br_txt}; giữ {rel_menh_cue}.")
+            tinh_cam_txt = _cap(f"{who_base}, mệnh {menh_br}{rel_meta_seg}: {rel_lead} {rel_br_txt}; đồng thời {rel_menh_cue}.")
         elif menh_br:
-            tinh_cam_txt = _cap(f"Mệnh {menh_br}{rel_hl} từ {who_base}{rel_num_seg}: {rel_menh_cue}; khi bàn chung {rel_lead} {rel_br_txt}.")
+            tinh_cam_txt = _cap(f"Mệnh {menh_br} từ {who_base}{rel_meta_seg}: {rel_menh_cue}; mặt khác {rel_lead} {rel_br_txt}.")
         else:
-            tinh_cam_txt = _cap(f"{who_base}{rel_hl}{rel_num_seg}: {rel_lead} {rel_br_txt}; {rel_hr_txt}.")
+            tinh_cam_txt = _cap(f"{who_base}{rel_meta_seg}: {rel_lead} {rel_br_txt}; {rel_hr_txt}.")
     else:
         tinh_cam_txt = _cap(f"Bớt đoán ngầm; {rel_br_txt} và {rel_hr_txt}.")
 
@@ -757,18 +760,18 @@ def attach_plain_tiers(out: dict[str, Any]) -> dict[str, Any]:
         f"{day_pil}{fin_hr}" if day_pil else "",
         f"năm {py_num}" if py_num else "",
         f"đường {lp_num}" if lp_num else "",
+        f"{hl_tt}→{hl_ht}" if (hl_tt and hl_ht) else "",
     ) if x]
     fin_ctx = f" ({', '.join(fin_ctx_parts)})" if fin_ctx_parts else ""
     fin_mb = f" tại {menh_br}" if menh_br else ""
-    fin_hl = f" ({hl_tt}→{hl_ht})" if (hl_tt and hl_ht) else ""
     fin_py_seg = f" · {_py_theme[py_num][0]}" if py_num in _py_theme else ""
     fin_mode_sel = (sig_seed + _b_idx(menh_br) + _b_idx(hr_br)) % 3
     if fin_mode_sel == 0:
-        tai_chinh_body = f"{fin_lead}{fin_ctx}{fin_mb}{fin_hl}{fin_py_seg}: {fin_el_txt}; {fin_dm_txt}."
+        tai_chinh_body = f"{fin_lead}{fin_ctx}{fin_mb}{fin_py_seg}: {fin_el_txt}; {fin_dm_txt}."
     elif fin_mode_sel == 1:
-        tai_chinh_body = f"{_cap(fin_el_txt)} — {fin_lead.lower()}{fin_ctx}{fin_mb}{fin_hl}: {fin_dm_txt}{fin_py_seg}."
+        tai_chinh_body = f"{_cap(fin_el_txt)} — {fin_lead.lower()}{fin_ctx}{fin_mb}: {fin_dm_txt}{fin_py_seg}."
     else:
-        tai_chinh_body = f"Nhịp tiền{fin_mb}{fin_ctx}{fin_py_seg}: {fin_dm_txt}; {fin_lead.lower()} và {fin_el_txt}{fin_hl}."
+        tai_chinh_body = f"Nhịp tiền{fin_mb}{fin_ctx}{fin_py_seg}: {fin_dm_txt}; {fin_lead.lower()} và {fin_el_txt}."
 
     su_lead = {
         "tiet_giam": ("Gom 1–2 việc chính", "Chắt lọc đầu việc cốt lõi"),
@@ -776,13 +779,18 @@ def attach_plain_tiers(out: dict[str, Any]) -> dict[str, Any]:
         "can_bang": ("Giữ nhịp việc cốt lõi", "Đi đều trên mảng thế mạnh"),
     }[tempo_mode][sig_seed % 2]
     su_hl = f"từ {hl_tt} sang {hl_ht}" if (hl_tt and hl_ht) else ""
-    su_ctx_bits = [x for x in (su_hl, f"đường {lp_num}" if lp_num else "", f"mệnh {menh_br}" if menh_br else "") if x]
+    su_ctx_bits = [x for x in (
+        _py_theme[py_num][1] if py_num in _py_theme else "",
+        su_hl,
+        f"đường {lp_num}" if lp_num else "",
+        f"mệnh {menh_br}" if menh_br else "",
+    ) if x]
     su_ctx = f" ({', '.join(su_ctx_bits)})" if su_ctx_bits else ""
     su_frame = (sig_seed + _b_idx(menh_br) + py_num) % 3
     if su_frame == 0:
-        su_txt = f"{su_lead}{py_work_clause}{su_ctx}: {lp_txt}."
+        su_txt = f"{su_lead}{su_ctx}: {lp_txt}."
     elif su_frame == 1:
-        su_txt = f"{_cap(lp_txt)}{su_ctx} — hướng chính là {su_lead.lower()}{py_work_clause}."
+        su_txt = f"{_cap(lp_txt)}{su_ctx} — hướng chính là {su_lead.lower()}."
     else:
         su_py = f"Nhịp năm: {_py_theme[py_num][0]}. " if py_num in _py_theme else ""
         su_txt = f"{su_py}{su_lead}{su_ctx}, ưu tiên {lp_txt}."
