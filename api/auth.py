@@ -475,7 +475,7 @@ def _record_audit(
         finally:
             db.close()
     except Exception as e:
-        logger.warning(f"audit log failed for action={action}: {e}")
+        logger.warning("audit log failed for action=%s: %s", action, type(e).__name__)
 
 
 def _hash_password(password: str, salt: Optional[str] = None) -> tuple[str, str]:
@@ -597,7 +597,7 @@ def _load_person(person_id: str) -> Optional[dict]:
             "relationship_to_founder": row[6],
         }
     except Exception as e:
-        logger.warning(f"_load_person({person_id!r}) error: {e}")
+        logger.warning("_load_person error: %s", type(e).__name__)
         return None
     finally:
         db.close()
@@ -1076,13 +1076,13 @@ def setup_profile(req: SetupProfileRequest, request: Request) -> dict:
                 analyzer.discover_cach_cuc()
                 logger.info(f"auto-pipeline done for user_id={user['user_id']}")
             except Exception as e:
-                logger.warning(f"auto-pipeline failed for user_id={user['user_id']}: {e}")
+                logger.warning("auto-pipeline failed for user_id=%s: %s", user["user_id"], type(e).__name__)
 
         thread = threading.Thread(target=_bg_runall, daemon=True)
         thread.start()
         auto_job_id = f"setup_{user['user_id']}_{int(time.time())}"
     except Exception as e:
-        logger.warning(f"failed to start auto-pipeline: {e}")
+        logger.warning("failed to start auto-pipeline: %s", type(e).__name__)
 
     return {
         "status": "ok",
