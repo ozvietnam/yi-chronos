@@ -662,7 +662,7 @@ def evaluate_global_combos(pillars: dict[str, Any]) -> dict[str, Any]:
         classical_notes.extend(f"Thiên Can Tứ Xung: {x['positions']} ({x['label']})" for x in thien_can_xung)
     if thien_khac_dia_xung:
         labels = ", ".join(str(x["label"]) for x in thien_khac_dia_xung)
-        note_buf = " (có cặp hòa hợp kề bên làm đệm)" if (luc_hop or ngu_hop_can or tam_hop) else ""
+        note_buf = " (có cặp hòa hợp trong lá làm đệm)" if (luc_hop or ngu_hop_can or tam_hop) else ""
         signals_vi.append(f"Có {len(thien_khac_dia_xung)} cặp trụ ngược hướng cả can lẫn chi ({labels}){note_buf} — tránh đọc tách lẻ mà đối chiếu trọn bốn trụ.")
         classical_notes.extend(f"Thiên Khắc Địa Xung: {x['positions']} ({x['label']})" for x in thien_khac_dia_xung)
     if tham_hop_vong_xung:
