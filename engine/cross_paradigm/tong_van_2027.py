@@ -30,6 +30,7 @@ _FRAMING_NOTE_VI = (
 _VERDICT_PLAIN_VI = {
     "thuận": "nhịp năm có hành trùng với nhóm lực cần bồi đắp (dụng/hỉ thần)",
     "nghịch": "nhịp năm có hành gây tải thêm (kỵ thần), hợp giảm nhịp và giữ biên an toàn",
+    "thử thách": "nhịp năm có hành gây tải thêm (kỵ thần), hợp giảm nhịp và giữ biên an toàn",
     "bình": "nhịp năm ở mức trung hòa, dễ chủ động điều chỉnh theo mục tiêu thực tế",
 }
 
@@ -180,8 +181,17 @@ def build_tong_van_dinh_mui_2027(
 
     Không chứa ngày sinh hay thông tin định danh cá nhân trong `synthesis.plain_summary_vi`.
     """
+    from datetime import datetime as _dt
+    from core.true_solar_time import province_mien
+
     tz_birth = str(timezone or "Asia/Ho_Chi_Minh").strip() or "Asia/Ho_Chi_Minh"
     tz_now = doi_gio.mui_hien_tai(tz_birth)
+    resolved_mien = birth_mien if birth_mien is not None else province_mien(birth_province)
+    try:
+        dt_birth = _dt.fromisoformat(doi_gio.norm_iso_z(birth_datetime_local))
+        tz_hl = doi_gio.mui_theo_mien(dt_birth, tz_birth, resolved_mien)
+    except ValueError:
+        tz_hl = tz_birth
     bt_2027 = _build_battu_2027(
         birth_datetime_local=birth_datetime_local,
         gender=gender,
@@ -194,7 +204,7 @@ def build_tong_van_dinh_mui_2027(
     hl_2027 = _build_ha_lac_2027(
         birth_datetime_local=birth_datetime_local,
         gender=gender,
-        tz_name=tz_birth,
+        tz_name=tz_hl,
     )
     mh_tet = _build_mai_hoa_tet_2027(tz_now, tet_moment_iso)
 
