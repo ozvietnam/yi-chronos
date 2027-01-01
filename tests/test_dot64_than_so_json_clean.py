@@ -116,6 +116,14 @@ def test_yichronos_341b_than_so_public_endpoints_and_html_clean() -> None:
     assert ".com" not in sanitize_than_so_text("lynsreadings.com").lower()
     assert ".com" not in sanitize_than_so_text("affinitynumerology.com").lower()
     assert "decoz" not in format_relationship_type_vi("decoz_test").lower()
+    for legacy in (
+        "tích chập chính xác toàn bộ 9^8 = 43.046.721 tổ hợp đều theo trọng số hiện hành",
+        "tích chập chính xác toàn bộ 9^8 = 43.046.721",
+        "tính đầy đủ trên toàn bộ 43.046.721 tổ hợp đều",
+    ):
+        cleaned = sanitize_than_so_text(legacy)
+        assert "43.046.721" not in cleaned and "9^8" not in cleaned and "tích chập" not in cleaned.lower()
+        assert "trên toàn bộ phân bố lý thuyết" in cleaned
 
     r_cast = client.post(
         "/api/than-so/cast",

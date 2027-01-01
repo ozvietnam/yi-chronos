@@ -111,12 +111,11 @@ _CLEAN_RES: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"\bExpression\b"), "Sứ Mệnh"),
     (
         re.compile(
-            r"(?:tích chập chính xác|tính đầy đủ trên)\s+toàn bộ\s+(?:9\^8\s*=\s*)?(?:43\.046\.721\s+)?tổ hợp đều",
+            r"(?:tích chập chính xác|tính đầy đủ trên)\s+toàn bộ\s+(?:9\^8\s*=\s*)?(?:43\.046\.721\s*)?(?:tổ hợp đều)?",
             re.IGNORECASE,
         ),
-        "toàn bộ phân bố lý thuyết",
+        "trên toàn bộ phân bố lý thuyết",
     ),
-    (re.compile(r"tích chập chính xác toàn bộ 9\^8\s*=\s*", re.IGNORECASE), "toàn bộ "),
     (re.compile(r"\bmissing_ocr\b"), "chưa rõ bản quét"),
     (re.compile(r"\(\s*\)"), ""),
     (re.compile(r"[ \t]{2,}"), " "),
