@@ -12,7 +12,49 @@ const props = defineProps({
   gender: { type: String, default: 'nam' },
 })
 
+const TINH_THANH_OPTIONS = [
+  'Điện Biên', 'Lào Cai', 'Sơn La', 'Cà Mau', 'Cần Thơ',
+  'Hà Nội', 'Thanh Hóa', 'Nghệ An', 'Hải Phòng',
+  { label: 'TP. Hồ Chí Minh', value: 'Hồ Chí Minh' },
+  'Bình Dương', 'Đồng Nai', 'Thừa Thiên Huế', 'Lâm Đồng',
+  'Đắk Lắk', 'Đà Nẵng', 'Quảng Ngãi', 'Khánh Hòa', 'Bình Định', 'Phú Yên',
+].map((item) => (typeof item === 'string' ? { label: item, value: item } : item))
+
+const HINH_TUONG_TRUC_2027 = {
+  tu_chu: {
+    thien_nhien: 'Đỉnh núi đá đứng riêng giữ trục gió',
+    thuan: 'Hệ thống điều hành có tiêu chuẩn rõ và tự ra quyết định nhanh',
+    qua_tai: 'Bộ xử lý gánh một mình mọi việc nên dễ cứng nhịp khi cần phối hợp',
+    cam_lai: 'Chốt rõ hai việc phải tự giữ, phần còn lại giao theo chuẩn đo được.',
+  },
+  muu_luoc: {
+    thien_nhien: 'Mặt hồ tĩnh soi rõ bóng mây trước khi đổ mưa',
+    thuan: 'Bản đồ phân tích nhiều kịch bản giúp chọn đường đi ít hao sức',
+    qua_tai: 'Vòng lặp cân nhắc quá lâu làm trễ nhịp hành động thực tế',
+    cam_lai: 'Đặt hạn chót thu thập thông tin rồi thử ngay ở quy mô nhỏ.',
+  },
+  hanh_dong: {
+    thien_nhien: 'Dòng suối mở lối nhanh qua khe đá mới',
+    thuan: 'Đội xung kích thử nghiệm nhanh, biến ý tưởng thành bản chạy thật',
+    qua_tai: 'Xe tăng tốc liên tục mà thiếu khoảng kiểm phanh nên dễ lệch hướng',
+    cam_lai: 'Gắn một mốc rà soát ngắn sau mỗi chặng nước rút.',
+  },
+  thuc_te: {
+    thien_nhien: 'Đất phù sa bồi lớp đều qua nhiều mùa mưa nắng',
+    thuan: 'Chuỗi vận hành bền bỉ, giữ chắc chất lượng và nguồn lực tích lũy',
+    qua_tai: 'Thói quen giữ nguyên lối cũ khiến bỏ lỡ cơ hội điều chỉnh kịp thời',
+    cam_lai: 'Dành một phần nhỏ nguồn lực để thử phương án mới có kiểm soát.',
+  },
+  ket_noi: {
+    thien_nhien: 'Rặng cây đan rễ giữ nhau vững trước gió mùa',
+    thuan: 'Mạng lưới điều phối kết nối đúng người, tạo đồng thuận êm',
+    qua_tai: 'Bộ thu tín hiệu mở quá rộng dễ mệt vì ôm kỳ vọng của mọi phía',
+    cam_lai: 'Nói rõ giới hạn hỗ trợ và giữ khoảng tĩnh định kỳ cho mình.',
+  },
+}
+
 const drawerRef = ref(null)
+const selectedProvince = ref('')
 const daTai = ref(false)
 const dangTai = ref(false)
 const loi = ref('')
@@ -41,7 +83,11 @@ const khoaLa = computed(() =>
 const thanhTroc = computed(() => asPlainObj(ketQua.value?.thanh_troc))
 const thanhPct = computed(() => clampPct((Number(thanhTroc.value?.thanh_ratio) || 0) * 100))
 const trocPct = computed(() => 100 - thanhPct.value)
-const baselinePct = computed(() => clampPct((Number(thanhTroc.value?.baseline_mean) || 0.59) * 100))
+const baselinePct = computed(() => {
+  const raw = thanhTroc.value?.baseline_mean
+  return clampPct((typeof raw === 'number' && Number.isFinite(raw) ? raw : 0.59) * 100)
+})
+const labelViTrimmed = computed(() => (typeof thanhTroc.value?.label_vi === 'string' ? thanhTroc.value.label_vi.trim() : ''))
 
 const axes = computed(() => {
   const raw = ketQua.value?.tier1_plain_vi?.temperament_axes
@@ -52,6 +98,14 @@ const axes = computed(() => {
     desc_vi: String(ax.desc_vi || ''),
     share_pct: clampPct(ax.share_pct),
   }))
+})
+
+const hinhTuongChinh = computed(() => {
+  if (!axes.value.length) return null
+  const top = [...axes.value].sort((a, b) => (b.share_pct - a.share_pct) || a.key.localeCompare(b.key))[0]
+  const key = top?.key
+  if (!key || !Object.hasOwn(HINH_TUONG_TRUC_2027, key)) return null
+  return { axisLabel: top.label_vi, sharePct: top.share_pct, ...HINH_TUONG_TRUC_2027[key] }
 })
 
 const signals = computed(() => {
@@ -74,6 +128,7 @@ const tier3Sources = computed(() => {
 
 watch(khoaLa, () => {
   lanGoi += 1
+  selectedProvince.value = ''
   daTai.value = false
   dangTai.value = false
   loi.value = ''
@@ -86,17 +141,20 @@ onBeforeUnmount(() => {
   lanGoi += 1
 })
 
-async function khiMo(e) {
-  if (!e?.target?.open || daTai.value || dangTai.value || !props.birthDatetimeLocal) return
+async function taiDuLieu() {
+  if (!props.birthDatetimeLocal) return
   const phien = ++lanGoi
   dangTai.value = true
   loi.value = ''
   try {
-    const body = kemTuHoaPhai({
+    const base = {
       birth_datetime_local: props.birthDatetimeLocal,
       timezone: muiHieuLuc.value,
       gender: props.gender,
-    })
+    }
+    const prov = selectedProvince.value.trim()
+    if (prov) base.birth_province = prov
+    const body = kemTuHoaPhai(base)
     const res = await fetch('/api/tu-vi/holistic-verify', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -138,6 +196,16 @@ async function khiMo(e) {
     if (alive && phien === lanGoi) dangTai.value = false
   }
 }
+
+async function khiMo(e) {
+  if (!e?.target?.open || daTai.value || dangTai.value || !props.birthDatetimeLocal) return
+  await taiDuLieu()
+}
+
+async function doiTinh() {
+  daTai.value = false
+  await taiDuLieu()
+}
 </script>
 
 <template>
@@ -146,12 +214,27 @@ async function khiMo(e) {
       Kiểm chứng toàn cục · Cân đối Thanh–Trọc &amp; 5 trục khí chất
     </summary>
     <div class="htv-body">
+      <div class="htv-prov-row">
+        <label class="htv-prov-label" for="htv-province">Tỉnh/thành nơi sinh (hiệu chỉnh Giờ Mặt Trời thật):</label>
+        <select id="htv-province" v-model="selectedProvince" class="htv-prov-select" :disabled="dangTai" @change="doiTinh">
+          <option value="">Mặc định (lập lá giờ dân sự · hiển thị 105,85°E Hà Nội)</option>
+          <option v-for="tinh in TINH_THANH_OPTIONS" :key="tinh.value" :value="tinh.value">{{ tinh.label }}</option>
+        </select>
+      </div>
       <p v-if="dangTai" class="htv-note">Đang đối chiếu cả Tam phương Tứ chính và giờ Mặt Trời thật…</p>
       <p v-else-if="loi" class="htv-err">{{ loi }}</p>
       <template v-else-if="ketQua && thanhTroc">
         <p v-if="ketQua.tier1_plain_vi?.headline" class="htv-headline">
           {{ ketQua.tier1_plain_vi.headline }}
         </p>
+
+        <section v-if="hinhTuongChinh" class="htv-metaphor">
+          <span class="htv-lbl">Hình ảnh đời thường cho nét trội · {{ hinhTuongChinh.axisLabel }} ({{ hinhTuongChinh.sharePct }}%)</span>
+          <p><b>Thiên nhiên:</b> {{ hinhTuongChinh.thien_nhien }}</p>
+          <p><b>Khi thuận nhịp:</b> {{ hinhTuongChinh.thuan }}</p>
+          <p><b>Khi quá tải:</b> {{ hinhTuongChinh.qua_tai }}</p>
+          <p class="htv-cam-lai"><b>Cách cầm lái:</b> {{ hinhTuongChinh.cam_lai }}</p>
+        </section>
 
         <div v-if="thanhTroc.has_counterbalance || thanhTroc.vo_chinh_dieu_menh || thanhTroc.has_tuan_triet_menh" class="htv-badges">
           <span v-if="thanhTroc.has_counterbalance" class="htv-badge htv-badge-balance">
@@ -175,7 +258,7 @@ async function khiMo(e) {
             <div class="htv-bar-troc" :style="{ width: `${trocPct}%` }"></div>
           </div>
           <p class="htv-sub">
-            <template v-if="thanhTroc.label_vi">{{ thanhTroc.label_vi }} · </template>Mốc nền trung bình mẫu tham chiếu: ~{{ baselinePct }}%.
+            <template v-if="labelViTrimmed">{{ labelViTrimmed }} · </template>Mốc nền trung bình mẫu tham chiếu: ~{{ baselinePct }}%.
           </p>
         </section>
 
@@ -240,6 +323,36 @@ async function khiMo(e) {
 .htv-summary::before { content: '▸ '; color: #4d735d; }
 .htv-drawer[open] > .htv-summary::before { content: '▾ '; }
 .htv-body { margin-top: 0.75rem; }
+.htv-prov-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.65rem;
+  margin-bottom: 0.65rem;
+}
+.htv-prov-label { font-size: 0.82rem; font-weight: 600; color: #433a2b; }
+.htv-prov-select {
+  font-size: 0.84rem;
+  padding: 0.28rem 0.55rem;
+  border: 1px solid rgba(138, 106, 53, 0.42);
+  border-radius: 6px;
+  background: #fffdf7;
+  color: #2f2a21;
+}
+.htv-metaphor {
+  padding: 0.55rem 0.8rem;
+  border-left: 3px solid #9a7438;
+  background: #fffdf7;
+  border-radius: 0 8px 8px 0;
+  margin-bottom: 0.7rem;
+}
+.htv-metaphor p { margin: 0.2rem 0 0; font-size: 0.86rem; line-height: 1.45; color: #352d20; }
+.htv-cam-lai {
+  margin-top: 0.3rem;
+  padding-top: 0.25rem;
+  border-top: 1px dashed rgba(180, 150, 95, 0.38);
+  color: #4f3c20;
+}
 .htv-note, .htv-err { font-size: 0.92rem; color: #4f4635; margin: 0.25rem 0; }
 .htv-err { color: #8c3b2b; }
 .htv-headline {
