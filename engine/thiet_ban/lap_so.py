@@ -229,8 +229,10 @@ def lap_thiet_ban_so(birth_dt: str, gender: str,
             for off in rec.get(key, []):
                 seq = rec["base"] + rec["seq"] + off
                 v = tra_dieu_van(seq)
+                if not v or (not v.get("zh") and not v.get("vi")):
+                    continue
                 out_cats.append({"muc": label, "so": seq,
-                                 "dieu_van": (v or {}).get("zh"), "vi": (v or {}).get("vi")})
+                                 "dieu_van": v.get("zh"), "vi": v.get("vi")})
         ban_menh_dieu_van = {"base": rec["base"], "seq_so": rec["seq"], "muc": out_cats}
 
     return {

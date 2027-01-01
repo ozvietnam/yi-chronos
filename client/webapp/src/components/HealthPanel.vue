@@ -376,13 +376,16 @@ const sk = computed(() => data.value?.suc_khoe_sau);
           <div><small>Nhiệt/Hàn</small><strong>{{ dongYData.am_duong.result.nhiet_count }} / {{ dongYData.am_duong.result.han_count }}</strong>
             <em>{{ dongYData.am_duong.result.nhiet_han_balance }}</em></div>
         </div>
-        <p class="hp-ad-base-rate" data-test="am-duong-base-rate-note">
-          <b>Lưu ý tỷ lệ nền (không phải chẩn đoán y khoa):</b> bộ đếm <em>Nhiệt/Hàn</em> hiện chỉ xét 4 Địa Chi
-          (<code>8/12</code> chi ấm/nóng gồm Hỏa, Thổ, Mộc vs <code>4/12</code> chi mát/lạnh gồm Thủy, Kim), nên trên
-          <code>20.736</code> tổ hợp chi, nhãn <em>“thiên nhiệt (nóng)”</em> chiếm <code>19,75%</code> — gấp
-          <code>16,00×</code> nhãn <em>“thiên hàn (lạnh)”</em> (<code>1,23%</code>). Với <em>Âm/Dương</em>, do Can–Chi
-          luôn cùng chẵn–lẻ, có <code>62,50%</code> mẫu lá số 4 trụ mang nhãn lệch (chỉ <code>37,50%</code> cân bằng).
-        </p>
+        <details class="hp-base-rate-drawer" data-tier="3" data-test="am-duong-base-rate-drawer">
+          <summary>📊 Xem lưu ý tỷ lệ nền & phương pháp đo</summary>
+          <p class="hp-ad-base-rate" data-test="am-duong-base-rate-note">
+            <b>Lưu ý tỷ lệ nền (không phải chẩn đoán y khoa):</b> bộ đếm <em>Nhiệt/Hàn</em> hiện chỉ xét 4 Địa Chi
+            (<code>8/12</code> chi ấm/nóng gồm Hỏa, Thổ, Mộc vs <code>4/12</code> chi mát/lạnh gồm Thủy, Kim), nên trên
+            <code>20.736</code> tổ hợp chi, nhãn <em>“thiên nhiệt (nóng)”</em> chiếm <code>19,75%</code> — gấp
+            <code>16,00×</code> nhãn <em>“thiên hàn (lạnh)”</em> (<code>1,23%</code>). Với <em>Âm/Dương</em>, do Can–Chi
+            luôn cùng chẵn–lẻ, có <code>62,50%</code> mẫu lá số 4 trụ mang nhãn lệch (chỉ <code>37,50%</code> cân bằng).
+          </p>
+        </details>
         <p><b>Nguyên âm / Nguyên dương:</b> {{ dongYData.am_duong.result.nguyen_am_vs_nguyen_duong }}</p>
         <div class="hp-ad-cols">
           <div><h5>🍵 Thực phẩm</h5>
@@ -812,4 +815,10 @@ const sk = computed(() => data.value?.suc_khoe_sau);
   text-decoration: underline;
   text-underline-offset: 2px;
 }
+.hp-base-rate-drawer { margin: 10px 0; }
+.hp-base-rate-drawer > summary {
+  cursor: pointer; font-size: 0.88em; font-weight: 600;
+  color: var(--read-text-dim); padding: 4px 0;
+}
+.hp-base-rate-drawer > summary:focus-visible { outline: 2px solid var(--read-link); outline-offset: 2px; border-radius: 3px; }
 </style>

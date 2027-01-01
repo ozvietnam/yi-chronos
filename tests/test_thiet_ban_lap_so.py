@@ -115,3 +115,20 @@ def test_full_chain_birth_only_co_dieu_van():
     sos = [m["so"] for m in r["ban_menh_dieu_van"]["muc"]]
     assert all(s >= 1000 for s in sos)
     assert any(m["dieu_van"] for m in r["ban_menh_dieu_van"]["muc"])
+
+
+def test_lap_so_skips_missing_dieu_van_without_blank_rows(monkeypatch):
+    """Mục điều văn thiếu cả zh lẫn vi (vd #2180) phải bị bỏ qua, không trả thẻ trống (YICHRONOS-344-P2-03)."""
+    from engine.thiet_ban import lap_so as mod
+
+    def fake_tra(seq):
+        if seq == 2180:
+            return None
+        return {"zh": "Câu gốc", "vi": f"Lời dịch {seq}"}
+
+    monkeypatch.setattr(mod, "tra_dieu_van", fake_tra)
+    r = lap_thiet_ban_so("1990-01-15T06:00", "nam")
+    mucs = (r.get("ban_menh_dieu_van") or {}).get("muc") or []
+    assert len(mucs) >= 1
+    assert all(m.get("dieu_van") or m.get("vi") for m in mucs)
+    assert all(m.get("so") != 2180 for m in mucs)
