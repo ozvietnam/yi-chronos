@@ -116,7 +116,7 @@ def mat_bat_tu(birth_datetime_local: str, gender: str = "nam", *,
         from engine.dong_y.health_monthly_view import build_monthly_health_view
         from engine.dong_y.ngu_van_luc_khi import compute_ngu_van_luc_khi
     except Exception as e:                       # engine thiếu → mắt này 'nhắm', vẫn trả mắt kia
-        logger.warning("mat_bat_tu import lỗi: %s", e)
+        logger.warning("mat_bat_tu import lỗi: %s", type(e).__name__)
         out["error"] = "Tạm thời chưa nạp được phần Bát Tự / Đông y."
         return out
     try:
@@ -154,7 +154,7 @@ def mat_bat_tu(birth_datetime_local: str, gender: str = "nam", *,
                           "canh_bao": rd.get("luc_dam_canh_bao")}
         out["available"] = True
     except Exception as e:
-        logger.warning("mat_bat_tu tính toán lỗi: %s", e)
+        logger.warning("mat_bat_tu tính toán lỗi: %s", type(e).__name__)
         out["error"] = "Tạm thời chưa tính được phần Bát Tự / Đông y."
     return out
 

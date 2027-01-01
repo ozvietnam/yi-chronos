@@ -65,7 +65,7 @@ def _coords_to_bbox(coords: Optional[Any]) -> tuple[float, float, float, float]:
         ys = [p[1] for p in points]
         return (min(xs), min(ys), max(xs), max(ys))
     except Exception as e:
-        log.warning(f"Couldn't parse coords: {e}")
+        log.warning(f"Couldn't parse coords: {type(e).__name__}")
         return (0.0, 0.0, 0.0, 0.0)
 
 

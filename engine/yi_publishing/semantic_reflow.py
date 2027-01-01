@@ -146,7 +146,7 @@ def load_errata_jsonl(path: Path) -> list[dict[str, str]]:
         try:
             item = json.loads(raw)
         except json.JSONDecodeError as exc:
-            _log.warning("load_errata_jsonl: bỏ qua dòng hỏng %s:%d (%s)", path.name, lineno, exc)
+            _log.warning("load_errata_jsonl: bỏ qua dòng hỏng %s:%d (%s)", path.name, lineno, type(exc).__name__)
             continue
         if not isinstance(item, dict):
             _log.warning("load_errata_jsonl: bỏ qua dòng không phải dict %s:%d", path.name, lineno)
@@ -174,7 +174,7 @@ def load_sua_han_jsonl(path: Path, *, page_num: int | None = None) -> list[dict[
         try:
             item = json.loads(raw)
         except json.JSONDecodeError as exc:
-            _log.warning("load_sua_han_jsonl: bỏ qua dòng hỏng %s:%d (%s)", path.name, lineno, exc)
+            _log.warning("load_sua_han_jsonl: bỏ qua dòng hỏng %s:%d (%s)", path.name, lineno, type(exc).__name__)
             continue
         if not isinstance(item, dict):
             _log.warning("load_sua_han_jsonl: bỏ qua dòng không phải dict %s:%d", path.name, lineno)

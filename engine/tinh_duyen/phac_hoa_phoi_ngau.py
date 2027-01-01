@@ -419,7 +419,7 @@ def ve_anh_phoi_ngau(ho_so: dict,
     try:
         G._get_api_key()
     except Exception as exc:  # noqa: BLE001
-        logger.info("ve_anh_phoi_ngau: thiếu khoá ảnh — %s", exc)
+        logger.info("ve_anh_phoi_ngau: thiếu khoá ảnh — %s", type(exc).__name__)
         return {
             "image_b64": None,
             "image_path": None,
@@ -453,7 +453,7 @@ def ve_anh_phoi_ngau(ho_so: dict,
             "_disclaimer": _DISCLAIMER,
         }
     except Exception as exc:  # noqa: BLE001 — graceful, không sập UX
-        logger.warning("ve_anh_phoi_ngau: tạo ảnh lỗi (có key) — %s", exc)
+        logger.warning("ve_anh_phoi_ngau: tạo ảnh lỗi (có key) — %s", type(exc).__name__)
         return {
             "image_b64": None,
             "image_path": None,

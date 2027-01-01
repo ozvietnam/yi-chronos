@@ -1,0 +1,25 @@
+{
+  "book_id": "kinh-dich-han-phi-tu-tu-kho-pd",
+  "title_vi": "Hàn Phi Tử Toàn Biên (Khâm Định Tứ Khố · Tiên Tần Hàn Phi · Nguyên Hà Biện Chú · 20 Quyển 55 Thiên)",
+  "title_orig": "Han Phi Tu Toan Bien (Kham Dinh Tu Kho · Tien Tan Han Phi · Nguyen Ha Bien Chu · 20 Quyen 55 Thien)",
+  "author": "Hàn Phi soạn; Hà Biện chú",
+  "author_vi": "Hàn Phi (Chiến Quốc · Pháp Gia) soạn · Hà Biện (Nguyên) chú · bản Tống khắc Triệu Dụng Hiền hiệu đính · Khâm Định Tứ Khố Toàn Thư",
+  "era_vi": "Tiên Tần (Chiến Quốc · thế kỷ III TCN) – Nguyên (Hà Biện chú) – Minh (Triệu Dụng Hiền hiệu đính Tống bản) – Thanh (Đề Yếu Càn Long 44 / 1779) · Bản Khâm Định Tứ Khố Toàn Thư",
+  "school": "chu_dich",
+  "subject_id": "kinh_dich",
+  "source_edition": "Hàn Phi Tử 20 Quyển 55 Thiên (Khâm Định Tứ Khố Toàn Thư · Tử Bộ Pháp Gia Loại · 5 bài Ngự Chế, Tứ Khố Đề Yếu & 20 Quyển Chính Văn)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Hàn Phi Tử trên Khâm Định Tứ Khố Toàn Thư (26 phần chuẩn gồm Tứ Khố Đề Yếu, 5 bài Ngự Chế và 20 quyển 55 thiên phục hồi theo bản Tống khắc): đạt 5.852 dòng sạch, 129.040 ký tự thô / 128.700 bỏ thẻ / 122.627 không khoảng trắng, 120.534 chữ Hán (120.211 thông dụng, 259 Mở rộng A, 45 B, 13 D, 5 E, 1 F), 19 lượt 8 ký hiệu bản khắc (3392 Huyễn x6, 3951 Dương x4, 2959 Huyền x3, 3077 Quỳ x2), 9 ô vuông khuyết chữ và 0 ký tự vùng riêng. Bao quát Ngũ Đố, Hiển Học, Định Pháp, Nạn Thế, Giải Lão (Đạo & Lý), Dụ Lão, Trữ Thuyết và Tham Nghiệm. Tủ sách Kinh Dịch & Triết học.",
+  "bytes_utf8": 23493
+}

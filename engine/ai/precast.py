@@ -26,7 +26,7 @@ def _safe_cast(fn, **kwargs) -> dict | None:
     try:
         return fn(**kwargs)
     except Exception as e:  # noqa: BLE001
-        log.warning("precast %s failed: %s", fn.__qualname__, e)
+        log.warning("precast %s failed: %s", fn.__qualname__, type(e).__name__)
         return {"_precast_error": str(e), "_engine": fn.__qualname__}
 
 
@@ -100,7 +100,7 @@ def _precast_tu_vi(birth: dict) -> dict | None:
                 gender=birth.get("gender", "nam"),
             )
         except Exception as e:  # noqa: BLE001
-            log.warning("tu_vi auto-convert failed: %s", e)
+            log.warning("tu_vi auto-convert failed: %s", type(e).__name__)
             return {"_precast_error": str(e), "_engine": "cast_la_so (auto-convert)"}
 
     return None

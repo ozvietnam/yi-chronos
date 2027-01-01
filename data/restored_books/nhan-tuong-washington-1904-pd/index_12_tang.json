@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-washington-1904-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn từ Working with the Hands (Toronto, 1904) về đôi tay–trí óc–trái tim, phẩm giá lao động chân chính, gọn gàng và lòng tự trọng thực chất.",
+  "monographs": [
+    {
+      "slug": "btw-01-tay-dau-va-trai-tim-gan-ket",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Đôi tay, trí óc và trái tim cần gắn kết cùng nhau để nâng đỡ lẫn nhau",
+      "title_zh": "Working with the Hands · Hands, Head & Heart",
+      "primary_source_url": "https://archive.org/details/workingwithhands00wash_2",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "The hands, the head, and the heart together, as the essential elements of educational need, should be so correlated that one may be made to help the others.",
+      "summary_vi": "Một bản tổng kết tuyệt đẹp về cả bàn tay lẫn con người toàn diện: đôi bàn tay làm việc chỉ thực sự có ý nghĩa khi đi chung với đầu óc sáng rõ và trái tim tử tế — thay vì những lời đoán đường chỉ tay xa rời hành động.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu giáo dục thực hành phạm vi công cộng (Booker T. Washington, Toronto: William Briggs, 1904, University of Toronto / Internet Archive). Chỉ dùng để suy ngẫm về sự gắn kết giữa đôi tay–trí óc–trái tim, phẩm giá của lao động chân chính, thói quen gọn gàng ngăn nắp, lòng tự trọng từ việc tự làm được, sự tự tin xây dựng qua năng lực thật và sức nặng của ví dụ cụ thể — không thay thế chẩn đoán y khoa hay đoán mệnh. Mỗi ngày chọn 1 việc thực tế bằng tay (nấu ăn, dọn bàn, trồng cây) để thư giãn trí óc.",
+      "author_context": {
+        "era_vi": "Ấn bản Toronto: William Briggs, 1904 (University of Toronto · IA)",
+        "authors_vi": "Booker T. Washington (1904 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Đôi tay, trí óc và trái tim phải gắn kết cùng nhau để hỗ trợ lẫn nhau thành một chỉnh thể giáo dục; trân trọng phẩm giá của lao động chân chính được làm chỉn chu; sự sạch sẽ gọn gàng là phương châm nền tảng trong mọi công việc; tự tay hoàn thành việc thật mang lại lòng tự trọng, sự khích lệ và niềm vui sâu sắc; năng lực làm được việc tốt nuôi dưỡng một sự tự tin mới bền vững; một ví dụ cụ thể rõ ràng phân biệt đúng–sai có giá trị hơn nhiều giờ giảng lý thuyết suông.",
+        "polemical_target_vi": "Coi nhẹ lao động chân tay thực chất, tách rời kiến thức trên giấy khỏi hành động cụ thể, tìm kiếm sự tự tin qua lời khen sáo rỗng thay vì năng lực tự làm được và giảng đạo lý trừu tượng xa rời đời sống."
+      }
+    },
+    {
+      "slug": "btw-02-pham-gia-cua-lao-dong-chi-chu",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Sự trân trọng phẩm giá của lao động chân chính được hoàn thành chỉn chu",
+      "title_zh": "Working with the Hands · Dignity of Honest Work",
+      "primary_source_url": "https://archive.org/details/workingwithhands00wash_2",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "appreciation of the dignity of honest work well done,",
+      "summary_vi": "Lời nhắc công bằng chống định kiến ngoại hình: bàn tay chai sần vì lao động nghiêm túc luôn mang một phẩm giá sáng rõ chẳng kém bất kỳ đôi tay nào — thước đo nằm ở sự tận tâm chứ không ở vẻ trau chuốt.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu giáo dục thực hành phạm vi công cộng (Booker T. Washington, Toronto: William Briggs, 1904, University of Toronto / Internet Archive). Chỉ dùng để suy ngẫm về sự gắn kết giữa đôi tay–trí óc–trái tim, phẩm giá của lao động chân chính, thói quen gọn gàng ngăn nắp, lòng tự trọng từ việc tự làm được, sự tự tin xây dựng qua năng lực thật và sức nặng của ví dụ cụ thể — không thay thế chẩn đoán y khoa hay đoán mệnh. Tôn trọng mọi nghề nghiệp lao động thật và bỏ thói quen nhìn bàn tay đoán sang–hèn.",
+      "author_context": {
+        "era_vi": "Ấn bản Toronto: William Briggs, 1904 (University of Toronto · IA)",
+        "authors_vi": "Booker T. Washington (1904 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Đôi tay, trí óc và trái tim phải gắn kết cùng nhau để hỗ trợ lẫn nhau thành một chỉnh thể giáo dục; trân trọng phẩm giá của lao động chân chính được làm chỉn chu; sự sạch sẽ gọn gàng là phương châm nền tảng trong mọi công việc; tự tay hoàn thành việc thật mang lại lòng tự trọng, sự khích lệ và niềm vui sâu sắc; năng lực làm được việc tốt nuôi dưỡng một sự tự tin mới bền vững; một ví dụ cụ thể rõ ràng phân biệt đúng–sai có giá trị hơn nhiều giờ giảng lý thuyết suông.",
+        "polemical_target_vi": "Coi nhẹ lao động chân tay thực chất, tách rời kiến thức trên giấy khỏi hành động cụ thể, tìm kiếm sự tự tin qua lời khen sáo rỗng thay vì năng lực tự làm được và giảng đạo lý trừu tượng xa rời đời sống."
+      }
+    },
+    {
+      "slug": "btw-03-gon-gang-sach-se-trong-moi-viec",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Giữ sự sạch sẽ gọn gàng làm phương châm xuyên suốt trong mọi công việc",
+      "title_zh": "Working with the Hands · Cleanliness & Order",
+      "primary_source_url": "https://archive.org/details/workingwithhands00wash_2",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "cleanliness was to be the motto in all my work.",
+      "summary_vi": "Hô ứng trực tiếp với bốn trụ dưỡng thân và tránh tô vẽ vỏ bọc của Hoài Nam Tử (#237): không cần xa xỉ đắt tiền, chỉ cần quần áo sạch, bàn gọn và nếp làm việc ngăn nắp đã đủ tạo nên khí sắc dễ mến.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu giáo dục thực hành phạm vi công cộng (Booker T. Washington, Toronto: William Briggs, 1904, University of Toronto / Internet Archive). Chỉ dùng để suy ngẫm về sự gắn kết giữa đôi tay–trí óc–trái tim, phẩm giá của lao động chân chính, thói quen gọn gàng ngăn nắp, lòng tự trọng từ việc tự làm được, sự tự tin xây dựng qua năng lực thật và sức nặng của ví dụ cụ thể — không thay thế chẩn đoán y khoa hay đoán mệnh. Dành 3 phút cuối ngày xếp gọn mặt bàn làm việc cho buổi sáng hôm sau sáng rõ.",
+      "author_context": {
+        "era_vi": "Ấn bản Toronto: William Briggs, 1904 (University of Toronto · IA)",
+        "authors_vi": "Booker T. Washington (1904 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Đôi tay, trí óc và trái tim phải gắn kết cùng nhau để hỗ trợ lẫn nhau thành một chỉnh thể giáo dục; trân trọng phẩm giá của lao động chân chính được làm chỉn chu; sự sạch sẽ gọn gàng là phương châm nền tảng trong mọi công việc; tự tay hoàn thành việc thật mang lại lòng tự trọng, sự khích lệ và niềm vui sâu sắc; năng lực làm được việc tốt nuôi dưỡng một sự tự tin mới bền vững; một ví dụ cụ thể rõ ràng phân biệt đúng–sai có giá trị hơn nhiều giờ giảng lý thuyết suông.",
+        "polemical_target_vi": "Coi nhẹ lao động chân tay thực chất, tách rời kiến thức trên giấy khỏi hành động cụ thể, tìm kiếm sự tự tin qua lời khen sáo rỗng thay vì năng lực tự làm được và giảng đạo lý trừu tượng xa rời đời sống."
+      }
+    },
+    {
+      "slug": "btw-04-tu-trong-tu-viec-tu-tay-lam-duoc",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Tự tay hoàn thành việc thật nảy sinh lòng tự trọng và niềm vui bền lâu",
+      "title_zh": "Working with the Hands · Earned Self-Respect",
+      "primary_source_url": "https://archive.org/details/workingwithhands00wash_2",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "I felt a self-respect, an encouragement, and a satisfaction that I had never before enjoyed or thought possible.",
+      "summary_vi": "Lòng tự trọng không đến từ những lời tâng bốc nhất thời; nó âm thầm làm thẳng sống lưng và sáng đôi mắt mỗi khi ta tự mình hoàn tất một việc tưởng chừng khó khăn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu giáo dục thực hành phạm vi công cộng (Booker T. Washington, Toronto: William Briggs, 1904, University of Toronto / Internet Archive). Chỉ dùng để suy ngẫm về sự gắn kết giữa đôi tay–trí óc–trái tim, phẩm giá của lao động chân chính, thói quen gọn gàng ngăn nắp, lòng tự trọng từ việc tự làm được, sự tự tin xây dựng qua năng lực thật và sức nặng của ví dụ cụ thể — không thay thế chẩn đoán y khoa hay đoán mệnh. Ghi nhận 1 việc cụ thể bạn tự hoàn tất hôm nay trước khi đi ngủ.",
+      "author_context": {
+        "era_vi": "Ấn bản Toronto: William Briggs, 1904 (University of Toronto · IA)",
+        "authors_vi": "Booker T. Washington (1904 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Đôi tay, trí óc và trái tim phải gắn kết cùng nhau để hỗ trợ lẫn nhau thành một chỉnh thể giáo dục; trân trọng phẩm giá của lao động chân chính được làm chỉn chu; sự sạch sẽ gọn gàng là phương châm nền tảng trong mọi công việc; tự tay hoàn thành việc thật mang lại lòng tự trọng, sự khích lệ và niềm vui sâu sắc; năng lực làm được việc tốt nuôi dưỡng một sự tự tin mới bền vững; một ví dụ cụ thể rõ ràng phân biệt đúng–sai có giá trị hơn nhiều giờ giảng lý thuyết suông.",
+        "polemical_target_vi": "Coi nhẹ lao động chân tay thực chất, tách rời kiến thức trên giấy khỏi hành động cụ thể, tìm kiếm sự tự tin qua lời khen sáo rỗng thay vì năng lực tự làm được và giảng đạo lý trừu tượng xa rời đời sống."
+      }
+    },
+    {
+      "slug": "btw-05-tu-tin-den-tu-nang-luc-thuc-te",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Sự tự tin đáng tin cậy được xây từ năng lực làm được việc và làm thật tốt",
+      "title_zh": "Working with the Hands · Confidence Through Craft",
+      "primary_source_url": "https://archive.org/details/workingwithhands00wash_2",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "I had acquired a new confidence in my ability actually to do things and to do them well.",
+      "summary_vi": "Đối chiếu với cảm giác vững vàng từ tâm chuyên nhất (#237): phong thái tự tin dễ nhận ra nhất ở một người là giọng nói bình tĩnh khi họ thật sự thông thạo công việc mình phụ trách.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu giáo dục thực hành phạm vi công cộng (Booker T. Washington, Toronto: William Briggs, 1904, University of Toronto / Internet Archive). Chỉ dùng để suy ngẫm về sự gắn kết giữa đôi tay–trí óc–trái tim, phẩm giá của lao động chân chính, thói quen gọn gàng ngăn nắp, lòng tự trọng từ việc tự làm được, sự tự tin xây dựng qua năng lực thật và sức nặng của ví dụ cụ thể — không thay thế chẩn đoán y khoa hay đoán mệnh. Rèn sâu 1 kỹ năng hữu ích mỗi quý thay vì chạy theo quá nhiều mục tiêu bề nổi.",
+      "author_context": {
+        "era_vi": "Ấn bản Toronto: William Briggs, 1904 (University of Toronto · IA)",
+        "authors_vi": "Booker T. Washington (1904 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Đôi tay, trí óc và trái tim phải gắn kết cùng nhau để hỗ trợ lẫn nhau thành một chỉnh thể giáo dục; trân trọng phẩm giá của lao động chân chính được làm chỉn chu; sự sạch sẽ gọn gàng là phương châm nền tảng trong mọi công việc; tự tay hoàn thành việc thật mang lại lòng tự trọng, sự khích lệ và niềm vui sâu sắc; năng lực làm được việc tốt nuôi dưỡng một sự tự tin mới bền vững; một ví dụ cụ thể rõ ràng phân biệt đúng–sai có giá trị hơn nhiều giờ giảng lý thuyết suông.",
+        "polemical_target_vi": "Coi nhẹ lao động chân tay thực chất, tách rời kiến thức trên giấy khỏi hành động cụ thể, tìm kiếm sự tự tin qua lời khen sáo rỗng thay vì năng lực tự làm được và giảng đạo lý trừu tượng xa rời đời sống."
+      }
+    },
+    {
+      "slug": "btw-06-vi-du-cu-the-hon-ly-thuyet-suong",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Một ví dụ cụ thể rõ ràng có sức nặng hơn nhiều giờ giảng giải lý thuyết trừu tượng",
+      "title_zh": "Working with the Hands · Concrete Example",
+      "primary_source_url": "https://archive.org/details/workingwithhands00wash_2",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "I have frequently found one concrete, definite example illustrating the difference between right and wrong worth more than hours of abstract lecturing on morality.",
+      "summary_vi": "Khép lại cặp sách #119 bằng một chuẩn mực truyền thông hiện đại: một hành động tử tế rõ ràng, đúng hẹn và trung thực luôn nói rõ về con người hơn hàng trăm lời giới thiệu hoa mỹ.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu giáo dục thực hành phạm vi công cộng (Booker T. Washington, Toronto: William Briggs, 1904, University of Toronto / Internet Archive). Chỉ dùng để suy ngẫm về sự gắn kết giữa đôi tay–trí óc–trái tim, phẩm giá của lao động chân chính, thói quen gọn gàng ngăn nắp, lòng tự trọng từ việc tự làm được, sự tự tin xây dựng qua năng lực thật và sức nặng của ví dụ cụ thể — không thay thế chẩn đoán y khoa hay đoán mệnh. Thể hiện thiện ý bằng 1 việc nhỏ đúng hẹn thay vì hứa hẹn những điều quá lớn.",
+      "author_context": {
+        "era_vi": "Ấn bản Toronto: William Briggs, 1904 (University of Toronto · IA)",
+        "authors_vi": "Booker T. Washington (1904 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Đôi tay, trí óc và trái tim phải gắn kết cùng nhau để hỗ trợ lẫn nhau thành một chỉnh thể giáo dục; trân trọng phẩm giá của lao động chân chính được làm chỉn chu; sự sạch sẽ gọn gàng là phương châm nền tảng trong mọi công việc; tự tay hoàn thành việc thật mang lại lòng tự trọng, sự khích lệ và niềm vui sâu sắc; năng lực làm được việc tốt nuôi dưỡng một sự tự tin mới bền vững; một ví dụ cụ thể rõ ràng phân biệt đúng–sai có giá trị hơn nhiều giờ giảng lý thuyết suông.",
+        "polemical_target_vi": "Coi nhẹ lao động chân tay thực chất, tách rời kiến thức trên giấy khỏi hành động cụ thể, tìm kiếm sự tự tin qua lời khen sáo rỗng thay vì năng lực tự làm được và giảng đạo lý trừu tượng xa rời đời sống."
+      }
+    }
+  ]
+}

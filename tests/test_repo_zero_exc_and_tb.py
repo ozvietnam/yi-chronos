@@ -10,7 +10,11 @@ SCAN_DIRS = ("api", "engine", "core")
 
 def _iter_py_files():
     for rel in SCAN_DIRS:
-        yield from sorted((ROOT / rel).rglob("*.py"))
+        base = ROOT / rel
+        assert base.is_dir(), f"Missing scan directory: {rel}"
+        files = sorted(base.rglob("*.py"))
+        assert files, f"No Python files found in: {rel}"
+        yield from files
 
 
 def test_repo_zero_exception_and_exc_info_logging() -> None:

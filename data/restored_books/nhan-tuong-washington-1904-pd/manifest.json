@@ -1,0 +1,21 @@
+{
+  "book_id": "nhan-tuong-washington-1904-pd",
+  "title_vi": "Washington · Đôi Tay Làm Việc (1904)",
+  "title_orig": "Working with the Hands (1904)",
+  "author": "Booker T. Washington (1904 · Song ngữ Anh–Việt)",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "en",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-washington-1904-v1.0.pdf",
+  "sources_http_200": [
+    "https://archive.org/details/workingwithhands00wash_2"
+  ],
+  "monograph_count": 6,
+  "total_pages": 8,
+  "pdf_pages": 8,
+  "pdf_bytes": 263240,
+  "chars": 5919
+}

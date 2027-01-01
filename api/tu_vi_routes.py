@@ -102,8 +102,8 @@ def tu_vi_luu_nguyet(
     lat: float = Query(21.03, ge=-90.0, le=90.0),
     lon: float = Query(105.85, ge=-180.0, le=180.0),
     tz_hours: float = Query(7.0, ge=-12.0, le=14.0),
-    year_start: int = Query(2026, ge=1850, le=2149),
-    year_end: int = Query(2031, ge=1850, le=2149),
+    year_start: int | None = Query(None, ge=1850, le=2149),
+    year_end: int | None = Query(None, ge=1850, le=2149),
     mui: str | None = None,
 ) -> dict[str, object]:
     """NHỊP THÁNG (lưu nguyệt) đa-năm: mỗi tháng âm, Tứ Hóa tháng rọi cung chức nào.
@@ -117,7 +117,12 @@ def tu_vi_luu_nguyet(
     - tz_hours: múi giờ nếu `at` không có offset (mặc định +7).
     - year_start, year_end: khoảng năm dương (bao gồm 2 đầu, chênh ≤ 30).
     """
+    from engine.tu_vi.from_birth import nam_am_lich_hien_tai
     from engine.tu_vi.luu_nguyet import luu_nguyet_rhythm
+
+    _cur_yr = nam_am_lich_hien_tai()
+    year_start = _cur_yr if year_start is None else year_start
+    year_end = (year_start + 5) if year_end is None else year_end
 
     at = at.strip()
     if not math.isfinite(tz_hours) or not (-12.0 <= tz_hours <= 14.0):
@@ -439,8 +444,11 @@ def tu_vi_van_han(request: TuViVanHanRequest, caller: dict = Depends(require_cal
                   "gender": request.gender, "timezone": request.timezone,
                   "tu_hoa_phai": request.tu_hoa_phai}
         try:
-            arc = vh.life_arc(person, request.tu_nam or 2026,
-                              request.den_nam or (request.tu_nam or 2026) + 4,
+            from engine.tu_vi.from_birth import nam_am_lich_hien_tai
+            _cur_yr = nam_am_lich_hien_tai()
+            _tu = request.tu_nam or _cur_yr
+            arc = vh.life_arc(person, _tu,
+                              request.den_nam or (_tu + 4),
                               buoc=request.buoc)
             return {"status": "ok", **arc}
         except (ValueError, KeyError) as e:
@@ -449,16 +457,17 @@ def tu_vi_van_han(request: TuViVanHanRequest, caller: dict = Depends(require_cal
 
     # Overview skeleton (tất định, 0-LLM) — thay nguồn cached-analyzer ungrounded của UI cũ.
     if request.tang in ("dai_van_overview", "luu_nien_overview", "luu_nguyet_overview"):
-        from engine.tu_vi.from_birth import cast_la_so_from_birth
+        from engine.tu_vi.from_birth import cast_la_so_from_birth, nam_am_lich_hien_tai
         try:
             la_so = cast_la_so_from_birth(birth_datetime_local=request.birth_datetime_local,
                                           timezone=request.timezone, gender=request.gender,
                                           tu_hoa_phai=request.tu_hoa_phai)
             if request.tang == "dai_van_overview":
                 return {"status": "ok", **vh.dai_van_overview(la_so)}
+            _cur_yr = nam_am_lich_hien_tai()
             if request.tang == "luu_nguyet_overview":
-                return {"status": "ok", **vh.luu_nguyet_overview(la_so, request.year or 2026)}
-            start = request.year or 2026
+                return {"status": "ok", **vh.luu_nguyet_overview(la_so, request.year or _cur_yr)}
+            start = request.year or _cur_yr
             return {"status": "ok", **vh.luu_nien_overview(la_so, start, request.year_end or start + 4)}
         except (ValueError, KeyError) as e:
             logger.warning("tu_vi van_han overview loi dau vao (%s)", type(e).__name__)

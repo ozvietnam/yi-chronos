@@ -139,7 +139,7 @@ def run_deepseek(page_num: int, content: str) -> dict:
             data = _parse_json_loose(raw) or {}
         return {**data, "_cost": round(cost, 6), "_duration": round(time.time() - t0, 2)}
     except Exception as e:
-        logger.warning(f"deepseek p{page_num} failed: {e}")
+        logger.warning(f"deepseek p{page_num} failed: {type(e).__name__}")
         return {"methods": [], "concepts": [], "nhan_xet": "",
                 "_error": str(e), "_cost": 0, "_duration": time.time() - t0}
 
