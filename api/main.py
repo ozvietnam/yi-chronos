@@ -240,23 +240,33 @@ async def lifespan(_: FastAPI):
 app = FastAPI(title="YI-CHRONOS MVP", version=ALGORITHM_VERSION, lifespan=lifespan)
 
 
-def _sanitize_validation_json(obj: Any) -> Any:
+def _sanitize_validation_json(obj: Any, *, _depth: int = 0) -> Any:
     """Chuyển float không hữu hạn (NaN/Inf) hoặc bytes sang chuỗi để HTTP 422 không nổ ValueError 500."""
+    if _depth > 64:
+        return "<nested>"
     if isinstance(obj, float):
         return str(obj) if not math.isfinite(obj) else obj
     if isinstance(obj, (bytes, bytearray)):
         return obj.decode("utf-8", errors="replace")
     if isinstance(obj, dict):
-        return {k: _sanitize_validation_json(v) for k, v in obj.items()}
+        return {
+            (str(k) if isinstance(k, float) and not math.isfinite(k) else k): _sanitize_validation_json(v, _depth=_depth + 1)
+            for k, v in obj.items()
+        }
     if isinstance(obj, (list, tuple)):
-        return [_sanitize_validation_json(v) for v in obj]
+        return [_sanitize_validation_json(v, _depth=_depth + 1) for v in obj]
     return obj
 
 
 @app.exception_handler(RequestValidationError)
 async def _safe_request_validation_handler(_request: Request, exc: RequestValidationError) -> JSONResponse:
-    safe_errors = _sanitize_validation_json(jsonable_encoder(exc.errors()))
-    return JSONResponse(status_code=422, content={"detail": safe_errors})
+    try:
+        safe_errors = jsonable_encoder(_sanitize_validation_json(exc.errors()))
+    except RecursionError:
+        safe_errors = [{"type": "value_error", "loc": ["body"], "msg": "Dữ liệu gửi lên lồng quá sâu."}]
+    return JSONResponse(status_code=422, content={"detail": _sanitize_validation_json(safe_errors)})
+
+
 _cors_env = os.environ.get("YI_CHRONOS_CORS_ORIGINS", "")
 _CORS_ORIGINS = [o.strip() for o in _cors_env.split(",") if o.strip()] or [
     "http://localhost:5173",
