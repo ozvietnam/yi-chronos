@@ -566,6 +566,7 @@ const dungThanMethodPlainItems = computed(() => {
   return [
     { key: "primary", prefix: "Phép cân bằng chính", item: map.primary },
     { key: "climate", prefix: "Điều hòa theo mùa", item: map.climate },
+    { key: "bridge", prefix: "Cầu nối khi có xung", item: map.bridge },
   ].filter(
     ({ item }) =>
       item?.plain_label &&
@@ -1393,6 +1394,9 @@ const doiGio1943Note = computed(() => {
             <span class="dv-branch">{{ c.branch }}</span>
           </div>
           <span class="dv-index">V{{ c.cycle_index }}</span>
+          <small v-if="c.stem_plain?.plain_label || c.nap_am_plain?.plain_label" class="dv-note" data-test="battu-daivan-plain">
+            {{ [c.stem_plain?.plain_label, c.nap_am_plain?.plain_label].filter(Boolean).join(" · ") }}
+          </small>
         </li>
       </ol>
       <p class="dv-note" v-if="batTuData.dai_van.starting_age_note">

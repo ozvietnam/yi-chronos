@@ -1707,4 +1707,73 @@ describe("BatTuPanel: năm mục đời sống", () => {
       globalThis.fetch = prevFetch;
     }
   });
+
+  it("hiện cầu nối Thông Quan (bridge) và nhãn đời thường Đại Vận khi API trả khóa mới", async () => {
+    const prevFetch = globalThis.fetch;
+    vi.stubGlobal("fetch", vi.fn(async (url) => {
+      const duong = Object.keys(DUONG).find((d) => String(url).endsWith(d));
+      const base = duong ? DUONG[duong]() : {};
+      if (String(url).endsWith("/api/bat-tu/holistic")) {
+        const holPayload = {
+          holistic: {
+            ...(base.holistic || {}),
+            dung_than_method_plain: {
+              bridge: {
+                code: "thong_quan",
+                classical_name: "Thông Quan",
+                plain_label: "Mở cầu nối giữa hai lực đối đầu",
+                tuong_thien_nhien: "Đặt guồng nước nối hai dòng chảy",
+                tuong_doi_song_hien_dai: "Người điều phối trung gian.",
+                dieu_tiet: "Phối hợp từng bước.",
+              },
+            },
+          },
+        };
+        return {
+          ok: true,
+          status: 200,
+          headers: new Headers({ "content-type": "application/json" }),
+          json: async () => holPayload,
+          text: async () => JSON.stringify(holPayload),
+        };
+      }
+      if (String(url).endsWith("/api/bat-tu/cast")) {
+        const cloned = JSON.parse(JSON.stringify(base));
+        if (cloned?.bat_tu_state?.dai_van?.cycles?.[0]) {
+          cloned.bat_tu_state.dai_van.cycles[0].stem_plain = { plain_label: "Đà khởi đầu" };
+          cloned.bat_tu_state.dai_van.cycles[0].nap_am_plain = { plain_label: "Đất ven đường" };
+        }
+        return {
+          ok: true,
+          status: 200,
+          headers: new Headers({ "content-type": "application/json" }),
+          json: async () => cloned,
+          text: async () => JSON.stringify(cloned),
+        };
+      }
+      return {
+        ok: true,
+        status: 200,
+        headers: new Headers({ "content-type": "application/json" }),
+        json: async () => base,
+        text: async () => JSON.stringify(base),
+      };
+    }));
+    const { default: BatTuPanel } = await import("./BatTuPanel.vue");
+    const h = document.createElement("div");
+    document.body.appendChild(h);
+    const a = createApp(BatTuPanel);
+    a.mount(h);
+    try {
+      await cho();
+      const box = h.querySelector('[data-test="battu-dungthan-method-plain"]');
+      expect(box?.textContent).toContain("Cầu nối khi có xung — Mở cầu nối giữa hai lực đối đầu (Thông Quan):");
+      const dvPlain = h.querySelector('[data-test="battu-daivan-plain"]');
+      expect(dvPlain?.textContent).toContain("Đà khởi đầu · Đất ven đường");
+    } finally {
+      a.unmount();
+      h.remove();
+      globalThis.fetch = prevFetch;
+    }
+  });
 });
