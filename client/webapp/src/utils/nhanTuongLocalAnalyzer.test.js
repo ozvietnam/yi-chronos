@@ -100,4 +100,54 @@ describe("nhanTuongLocalAnalyzer (100% cục bộ · 0 byte tải lên)", () => 
       expect(flat).not.toContain(forbidden);
     }
   });
+
+  it("cá nhân hóa 3 bước thực hành và 4 tầng theo giọng nói, ánh sáng, góc máy và mẫu vân (<= 220 ký tự)", () => {
+    const rushed = buildThreeLayer2027Report({
+      sleepHours: 7.5,
+      stressLevel: 2,
+      postureSteady: true,
+      voiceTone: "nhanh_cang",
+      manualFpPattern: "whorl",
+      faceResult: {
+        tamDinh: { thuong: 0.33, trung: 0.34, ha: 0.33, noteVi: "Ba phần cân đối." },
+        nguNhac: { selfieDistorted: true, noteVi: "Ảnh gần dễ làm rộng sống mũi." },
+        lighting: { isLowLight: true, lightNoteVi: "Khung hình hơi tối." },
+      },
+    });
+    const calm = buildThreeLayer2027Report({
+      sleepHours: 5.0,
+      stressLevel: 5,
+      postureSteady: false,
+      voiceTone: "khe_met",
+      manualPalmShape: "conic",
+      manualFpPattern: "arch",
+    });
+
+    expect(rushed.tier2.layers[0].detail).toContain("góc máy gần");
+    expect(rushed.tier2.layers[1].detail).toContain("hạ tốc độ");
+    expect(rushed.tier2.layers[3].detail).toContain("vân xoáy");
+    expect(rushed.tier3.habits[1]).toContain("hít 4 nhịp");
+    expect(rushed.tier3.habits[2]).toContain("bản nháp");
+
+    expect(calm.tier2.layers[1].detail).toContain("nghỉ nói ngắn");
+    expect(calm.tier2.layers[2].detail).toContain("vai gồng");
+    expect(calm.tier2.layers[3].detail).toContain("vân vòm");
+    expect(calm.tier3.habits[0]).toContain("45 phút");
+    expect(calm.tier3.habits[1]).toContain("nước ấm");
+    expect(calm.tier3.habits[2]).toContain("chia sẻ 1 việc chưa gấp");
+    expect(rushed.tier3.habits).not.toEqual(calm.tier3.habits);
+
+    for (const rep of [rushed, calm]) {
+      for (const layer of rep.tier2.layers) {
+        expect(layer.detail.length).toBeLessThanOrEqual(220);
+      }
+      for (const h of rep.tier3.habits) {
+        expect(h.length).toBeLessThanOrEqual(220);
+      }
+      const flat = JSON.stringify(rep);
+      for (const forbidden of ["t_now", "t_0", "Iron Rule", "Zero-Storage", "PII", "FACS", "Cheirognomy", "ADR-", "Hz", "RMS", "PCM", "RAM"]) {
+        expect(flat).not.toContain(forbidden);
+      }
+    }
+  });
 });
