@@ -8,6 +8,7 @@
 
 import { computed, ref } from "vue";
 import { lazyPanel } from "../lib/lazyPanel.js";
+import { namAmLichHienTai } from "../lib/namAmLich.js";
 import { useActivePersonBirth } from "../stores/useActivePersonBirth.js";
 import { saveCasting, activePerson } from "../stores/userDataStore.js";
 import { isAuthenticated } from "../stores/authStore.js";
@@ -46,7 +47,7 @@ function moThuVienSao(saoVi) {
 const inputBirth = ref("");
 const inputGender = ref("nam");
 const inputTimezone = computed(() => muiCua(inputBirth.value));   // theo hồ sơ (ADR-0040)
-const inputTargetYear = ref(new Date().getFullYear());
+const inputTargetYear = ref(namAmLichHienTai());
 const data = ref(null);
 const thangAmHienThi = computed(() => ghiThangAm(data.value));
 const interpretation = ref(null);
