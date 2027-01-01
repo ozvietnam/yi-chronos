@@ -236,6 +236,7 @@ def nhan_tuong_sach_12_tang(
                     continue
                 seen_slugs.add(slug)
                 projected = {k: m.get(k, "") for k in _PUBLIC_MONO_FIELDS}
+                projected["primary_source_url"] = _clean_public_source_url(projected.get("primary_source_url"))
                 for text_key in ("title_vi", "summary_vi", "source_quote_zh"):
                     if isinstance(projected.get(text_key), str):
                         if text_key == "source_quote_zh":
@@ -248,6 +249,9 @@ def nhan_tuong_sach_12_tang(
     else:
         data = _load_pack_cached(str(_PACK_PATH), _PACK_PATH.stat().st_mtime_ns)
         monos = _sanitize_reader_obj(list(data.get("monographs") or ()))
+        for m in monos:
+            if isinstance(m, dict) and "primary_source_url" in m:
+                m["primary_source_url"] = _clean_public_source_url(m.get("primary_source_url"))
         raw_cards = _sanitize_reader_obj(list(data.get("rule_cards") or ()))
         cards = [
             {k: v for k, v in c.items() if k != "replaces_legacy_atom_ids"}
@@ -700,7 +704,15 @@ def _resolve_book_index_path(book_id: str) -> Path | None:
     return None
 
 
-@lru_cache(maxsize=64)
+def _clean_public_source_url(val: Any) -> str:
+    url = str(val or "").strip()
+    low = url.lower()
+    if "github.com/youngzs/xuanxue" in low or "github.com/ozvietnam/yi-chronos" in low:
+        return ""
+    return url
+
+
+@lru_cache(maxsize=256)
 def _load_book_index_cached(path_str: str, mtime_ns: int) -> dict[str, Any]:
     del mtime_ns  # dùng để tự vô hiệu cache khi tệp mục lục đổi trên đĩa
     return json.loads(Path(path_str).read_text(encoding="utf-8"))
@@ -750,7 +762,7 @@ def nhan_tuong_muc_luc_14_sach(
                 "title_zh": _clean_reader_vi(m.get("title_zh")),
                 "source_quote_zh": _clean_reader_quote(m.get("source_quote_zh")),
                 "summary_vi": _clean_reader_vi(m.get("summary_vi")),
-                "primary_source_url": str(m.get("primary_source_url") or ""),
+                "primary_source_url": _clean_public_source_url(m.get("primary_source_url")),
                 "pdf_url": f"/api/library/restored-books/{bid}/export-pdf",
             }
             if kw:

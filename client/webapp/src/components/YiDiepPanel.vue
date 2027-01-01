@@ -80,7 +80,7 @@ watch(() => diepCount.value, () => load());
 <template>
   <section class="panel diep-panel">
     <div class="panel-title">
-      <span>Lá / cánh hoa — Diệp granularity</span>
+      <span>Lá / cánh hoa — Bậc diệp trong giờ</span>
       <small>{{ data?.diep_count || 5 }} diệp · {{ data?.diep_minutes || 12 }} phút mỗi diệp</small>
     </div>
 
