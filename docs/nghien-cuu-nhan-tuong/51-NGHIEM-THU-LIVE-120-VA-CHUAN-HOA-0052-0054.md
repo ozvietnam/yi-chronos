@@ -16,10 +16,10 @@
 
 | # | Mã ấn phẩm (`book_id`) | Byte cục bộ | Byte live | Kết quả SHA-256 |
 | --- | --- | ---: | ---: | --- |
-| 113–114 | `nhan-tuong-trang-tu-tieu-dao-du-pd` · `nhan-tuong-xenophon-1899-pd` | `312.436` · `265.477` | `312.436` · `265.477` | `EXACT` |
-| 115–116 | `nhan-tuong-manh-tu-cong-ton-suu-ha-pd` · `nhan-tuong-kempis-1884-pd` | `310.670` · `265.035` | `310.670` · `265.035` | `EXACT` |
-| 117–118 | `nhan-tuong-kropotkin-1902-pd` · `nhan-tuong-boethius-1897-pd` | `265.608` · `265.295` | `265.608` · `265.295` | `EXACT` |
-| 119–120 | `nhan-tuong-trang-tu-te-vat-luan-pd` · `nhan-tuong-holmes-1889-pd` | `308.299` · `270.381` | `308.299` · `270.381` | `EXACT` |
+| 113–114 | `nhan-tuong-manh-tu-cao-tu-ha-pd` · `nhan-tuong-xenophon-1899-pd` | `316.843` · `265.477` | `316.843` · `265.477` | `EXACT` |
+| 115–116 | `nhan-tuong-trang-tu-tieu-dao-du-pd` · `nhan-tuong-kempis-1884-pd` | `312.436` · `265.035` | `312.436` · `265.035` | `EXACT` |
+| 117–118 | `nhan-tuong-manh-tu-cong-ton-suu-ha-pd` · `nhan-tuong-kropotkin-1902-pd` | `310.670` · `265.608` | `310.670` · `265.608` | `EXACT` |
+| 119–120 | `nhan-tuong-trang-tu-te-vat-luan-pd` · `nhan-tuong-boethius-1897-pd` | `308.299` · `265.295` | `308.299` · `265.295` | `EXACT` |
 
 ## 3. Đối soát ảnh màn hình phản hồi & chuỗi PR đang chạy CI
 
