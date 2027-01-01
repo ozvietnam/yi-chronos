@@ -34,6 +34,18 @@ describe("Đợt 260 — mặc định năm động 2027+ trên tuviPersonStore,
     });
   });
 
+  it("tuviPersonStore xử lý an toàn HTTP 404 cache miss, 502 HTML và 200 non-JSON (Đợt 298)", async () => {
+    const { fetchCachedAnalysis, runAnalysis } = await import("./tuviPersonStore.js");
+    vi.stubGlobal("fetch", vi.fn(async () => new Response("Not Found", { status: 404 })));
+    await expect(fetchCachedAnalysis("test-pk", "cach_cuc")).resolves.toEqual({ status: "not_found" });
+
+    vi.stubGlobal("fetch", vi.fn(async () => new Response("<html>Bad Gateway</html>", { status: 502 })));
+    await expect(runAnalysis("test-pk", "cach_cuc")).rejects.toThrow("HTTP 502");
+
+    vi.stubGlobal("fetch", vi.fn(async () => new Response("<html>SPA fallback</html>", { status: 200 })));
+    await expect(runAnalysis("test-pk", "cach_cuc")).rejects.toThrow("Dữ liệu phân tích không hợp lệ.");
+  });
+
   it("VanHanPanel mở mặc định cửa sổ Bức tranh 2027–2031 và tự gọi lại loadArc khi đổi nhoMui ở tab life_arc", async () => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date("2027-02-06T03:00:00Z"));
