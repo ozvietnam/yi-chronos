@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-maeterlinck-1898-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Maurice Maeterlinck · Wisdom and Destiny (London: George Allen, 1898) về tâm thế cởi mở, nếp nghĩ hằng ngày, ánh nhìn chân thành giản dị, tự hiểu mình, chủ động trước định mệnh và niềm vui sống ấm áp.",
+  "monographs": [
+    {
+      "slug": "mm-01-song-voi-tam-the-coi-mo-don-nhan-su-sang-ro",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Hãy sống như thể ta luôn sẵn sàng đón nhận một góc nhìn sáng rõ mới bằng sự chào đón ấm áp nhất",
+      "title_zh": "Wisdom and Destiny (1898)",
+      "primary_source_url": "https://archive.org/details/wisdomdestiny00maetrich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "We should live as though we were always on the eve of the great revelation ; and we should be ready with welcome",
+      "summary_vi": "Tâm thế cởi mở, tò mò lành mạnh giúp ánh mắt luôn tươi mới ở mọi độ tuổi — trái ngược hoàn toàn với vẻ mệt mỏi khép kín khi ta tin mọi thứ đều đã đóng đinh.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học nhân văn phạm vi công cộng (Maurice Maeterlinck, London: George Allen, 1898, Internet Archive). Chỉ dùng để đối chiếu tinh thần chủ động trước hoàn cảnh, nếp nghĩ hằng ngày định hình đời sống, hướng ánh nhìn về chân thành–giản dị, tự hiểu mình vượt lên lý trí khô khan và không đầu hàng định mệnh — không thay thế chẩn đoán y khoa hay đoán mệnh. Sự cởi mở nuôi dưỡng thần thái tươi trẻ và gần gũi.",
+      "author_context": {
+        "era_vi": "Ấn bản London: George Allen, mdcccxcviii (1898 · Alfred Sutro dịch; Internet Archive)",
+        "authors_vi": "Maurice Maeterlinck (1898 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Sống với tâm thế sẵn sàng đón nhận sự sáng rõ mới; những gì đến với ta mang hình bóng của chính nếp nghĩ hằng ngày; giữ ánh nhìn đặt lên sự chân thành, giản dị và sự thật; tự hiểu mình cần cả trái tim lắng nghe lẫn lý trí; định mệnh chỉ có đúng thứ vũ khí ta tự trao cho nó; trí tuệ thật hướng tới niềm vui sống ấm áp chứ không phải trống rỗng lạnh lùng.",
+        "polemical_target_vi": "Đầu hàng hoàn cảnh như số phận đóng khung, nuôi suy nghĩ bi quan kéo dài, chỉ nhìn bằng lý trí lạnh lẽo và đánh đồng sự khôn ngoan với khắc khổ vô cảm."
+      }
+    },
+    {
+      "slug": "mm-02-nep-nghi-hang-ngay-tao-nen-hinh-bong-doi-song",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Hãy luôn nhớ rằng điều đến với ta mang hình bóng của chính chúng ta — mỗi trải nghiệm đều khoác dáng dấp nếp nghĩ hằng ngày",
+      "title_zh": "Wisdom and Destiny (1898) · § 10",
+      "primary_source_url": "https://archive.org/details/wisdomdestiny00maetrich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Let us always remember that nothing befalls us that is not of the nature of ourselves.",
+      "summary_vi": "Gặp gỡ tuyệt đẹp với 全汝形，抱汝生 (Canh Tang Sở #181): nếp nghĩ mỗi sáng — biết ơn hay than phiền, bình tĩnh hay hấp tấp — âm thầm khắc dần vào cách ta đi đứng, nói năng và đối diện khó khăn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học nhân văn phạm vi công cộng (Maurice Maeterlinck, London: George Allen, 1898, Internet Archive). Chỉ dùng để đối chiếu tinh thần chủ động trước hoàn cảnh, nếp nghĩ hằng ngày định hình đời sống, hướng ánh nhìn về chân thành–giản dị, tự hiểu mình vượt lên lý trí khô khan và không đầu hàng định mệnh — không thay thế chẩn đoán y khoa hay đoán mệnh. Trách nhiệm đi kèm tự do: ta luôn có thể gieo lại nếp nghĩ bình an hơn.",
+      "author_context": {
+        "era_vi": "Ấn bản London: George Allen, mdcccxcviii (1898 · Alfred Sutro dịch; Internet Archive)",
+        "authors_vi": "Maurice Maeterlinck (1898 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Sống với tâm thế sẵn sàng đón nhận sự sáng rõ mới; những gì đến với ta mang hình bóng của chính nếp nghĩ hằng ngày; giữ ánh nhìn đặt lên sự chân thành, giản dị và sự thật; tự hiểu mình cần cả trái tim lắng nghe lẫn lý trí; định mệnh chỉ có đúng thứ vũ khí ta tự trao cho nó; trí tuệ thật hướng tới niềm vui sống ấm áp chứ không phải trống rỗng lạnh lùng.",
+        "polemical_target_vi": "Đầu hàng hoàn cảnh như số phận đóng khung, nuôi suy nghĩ bi quan kéo dài, chỉ nhìn bằng lý trí lạnh lẽo và đánh đồng sự khôn ngoan với khắc khổ vô cảm."
+      }
+    },
+    {
+      "slug": "mm-03-huong-anh-nhin-ve-su-chan-thanh-va-gian-di",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Khi bạn học được cách đặt ánh nhìn lên sự chân thành, giản dị và sự thật, bạn sẽ thấy chiều sâu lặng lẽ chiến thắng",
+      "title_zh": "Wisdom and Destiny (1898)",
+      "primary_source_url": "https://archive.org/details/wisdomdestiny00maetrich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "let your glance rest on sincerity, simpleness, truth",
+      "summary_vi": "Đúng 100% với thứ bậc đọc tướng nhân văn: đừng dùng ánh nhìn để bới móc khuyết điểm nhỏ; hãy luyện ánh mắt nhìn về sự chân thành và giản dị nơi mỗi con người.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học nhân văn phạm vi công cộng (Maurice Maeterlinck, London: George Allen, 1898, Internet Archive). Chỉ dùng để đối chiếu tinh thần chủ động trước hoàn cảnh, nếp nghĩ hằng ngày định hình đời sống, hướng ánh nhìn về chân thành–giản dị, tự hiểu mình vượt lên lý trí khô khan và không đầu hàng định mệnh — không thay thế chẩn đoán y khoa hay đoán mệnh. Ánh nhìn thiện ý tạo ra cuộc trò chuyện chân thành ngay tức thì.",
+      "author_context": {
+        "era_vi": "Ấn bản London: George Allen, mdcccxcviii (1898 · Alfred Sutro dịch; Internet Archive)",
+        "authors_vi": "Maurice Maeterlinck (1898 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Sống với tâm thế sẵn sàng đón nhận sự sáng rõ mới; những gì đến với ta mang hình bóng của chính nếp nghĩ hằng ngày; giữ ánh nhìn đặt lên sự chân thành, giản dị và sự thật; tự hiểu mình cần cả trái tim lắng nghe lẫn lý trí; định mệnh chỉ có đúng thứ vũ khí ta tự trao cho nó; trí tuệ thật hướng tới niềm vui sống ấm áp chứ không phải trống rỗng lạnh lùng.",
+        "polemical_target_vi": "Đầu hàng hoàn cảnh như số phận đóng khung, nuôi suy nghĩ bi quan kéo dài, chỉ nhìn bằng lý trí lạnh lẽo và đánh đồng sự khôn ngoan với khắc khổ vô cảm."
+      }
+    },
+    {
+      "slug": "mm-04-tu-hieu-minh-can-ca-lang-nghe-lan-ly-tri",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Tự hiểu rõ bản thân — liệu điều đó chỉ hoàn toàn phụ thuộc vào lý trí khô khan thôi hay còn cần cả sự cảm nhận bên trong?",
+      "title_zh": "Wisdom and Destiny (1898) · § 32",
+      "primary_source_url": "https://archive.org/details/wisdomdestiny00maetrich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "self-knowledge ; but to how great an extent does this knowledge truly depend on our reason",
+      "summary_vi": "Nối thẳng sang 向吾見若眉睫之間... 今汝又言，而信之 (Canh Tang Sở #181): con người không phải bảng số vô cảm. Lắng nghe cả cảm xúc cơ thể lẫn lý trí kiểm chứng mới đem lại sự tự hiểu mình trọn vẹn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học nhân văn phạm vi công cộng (Maurice Maeterlinck, London: George Allen, 1898, Internet Archive). Chỉ dùng để đối chiếu tinh thần chủ động trước hoàn cảnh, nếp nghĩ hằng ngày định hình đời sống, hướng ánh nhìn về chân thành–giản dị, tự hiểu mình vượt lên lý trí khô khan và không đầu hàng định mệnh — không thay thế chẩn đoán y khoa hay đoán mệnh. Kết hợp lý trí tỉnh táo với sự thấu hiểu dịu dàng về bản thân.",
+      "author_context": {
+        "era_vi": "Ấn bản London: George Allen, mdcccxcviii (1898 · Alfred Sutro dịch; Internet Archive)",
+        "authors_vi": "Maurice Maeterlinck (1898 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Sống với tâm thế sẵn sàng đón nhận sự sáng rõ mới; những gì đến với ta mang hình bóng của chính nếp nghĩ hằng ngày; giữ ánh nhìn đặt lên sự chân thành, giản dị và sự thật; tự hiểu mình cần cả trái tim lắng nghe lẫn lý trí; định mệnh chỉ có đúng thứ vũ khí ta tự trao cho nó; trí tuệ thật hướng tới niềm vui sống ấm áp chứ không phải trống rỗng lạnh lùng.",
+        "polemical_target_vi": "Đầu hàng hoàn cảnh như số phận đóng khung, nuôi suy nghĩ bi quan kéo dài, chỉ nhìn bằng lý trí lạnh lẽo và đánh đồng sự khôn ngoan với khắc khổ vô cảm."
+      }
+    },
+    {
+      "slug": "mm-05-so-phan-chi-co-dung-vu-khi-ta-trao-cho-no",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Định mệnh mà ta hay thở dài than trách chỉ nắm trong tay đúng những thứ vũ khí mà chính ta trao cho nó",
+      "title_zh": "Wisdom and Destiny (1898) · § 44",
+      "primary_source_url": "https://archive.org/details/wisdomdestiny00maetrich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "She has only the weapons we give her",
+      "summary_vi": "Năm chữ búa tạ đánh tan mê tín định mệnh! Không ai bị khóa chặt bởi nét mặt hay đường chỉ tay bẩm sinh — thái độ, giấc ngủ, lời nói và lựa chọn mỗi ngày chính là thứ cầm lái cuộc đời ta.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học nhân văn phạm vi công cộng (Maurice Maeterlinck, London: George Allen, 1898, Internet Archive). Chỉ dùng để đối chiếu tinh thần chủ động trước hoàn cảnh, nếp nghĩ hằng ngày định hình đời sống, hướng ánh nhìn về chân thành–giản dị, tự hiểu mình vượt lên lý trí khô khan và không đầu hàng định mệnh — không thay thế chẩn đoán y khoa hay đoán mệnh. Tuyệt đối phản bác mọi lời phán số phận cố định từ ngoại hình.",
+      "author_context": {
+        "era_vi": "Ấn bản London: George Allen, mdcccxcviii (1898 · Alfred Sutro dịch; Internet Archive)",
+        "authors_vi": "Maurice Maeterlinck (1898 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Sống với tâm thế sẵn sàng đón nhận sự sáng rõ mới; những gì đến với ta mang hình bóng của chính nếp nghĩ hằng ngày; giữ ánh nhìn đặt lên sự chân thành, giản dị và sự thật; tự hiểu mình cần cả trái tim lắng nghe lẫn lý trí; định mệnh chỉ có đúng thứ vũ khí ta tự trao cho nó; trí tuệ thật hướng tới niềm vui sống ấm áp chứ không phải trống rỗng lạnh lùng.",
+        "polemical_target_vi": "Đầu hàng hoàn cảnh như số phận đóng khung, nuôi suy nghĩ bi quan kéo dài, chỉ nhìn bằng lý trí lạnh lẽo và đánh đồng sự khôn ngoan với khắc khổ vô cảm."
+      }
+    },
+    {
+      "slug": "mm-06-tri-tue-that-nuoi-niem-vui-song-thay-vi-khac-kho",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Bậc hiền chẳng được tạo ra để sống buồn bã — thật rực rỡ hơn khi nuôi dưỡng niềm vui sống ấm áp giữa đời",
+      "title_zh": "Wisdom and Destiny (1898) · § 54",
+      "primary_source_url": "https://archive.org/details/wisdomdestiny00maetrich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "It is easy to be wise if we be content to regard as happiness the void that is left by the absence of happiness.",
+      "summary_vi": "Khép trọn cặp #91 (182/182 ấn phẩm · 1.145 chương · 241 PDF!) cùng 歲計之而有餘 (Canh Tang Sở #181): trí tuệ thật không biến ta thành người lạnh lùng, mà giúp ta biết vui hơn, ngủ ngon hơn và thương người xung quanh dịu dàng hơn!",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học nhân văn phạm vi công cộng (Maurice Maeterlinck, London: George Allen, 1898, Internet Archive). Chỉ dùng để đối chiếu tinh thần chủ động trước hoàn cảnh, nếp nghĩ hằng ngày định hình đời sống, hướng ánh nhìn về chân thành–giản dị, tự hiểu mình vượt lên lý trí khô khan và không đầu hàng định mệnh — không thay thế chẩn đoán y khoa hay đoán mệnh. Tư liệu triết học nhân văn để tự phản tư; không thay thế y khoa hay đoán mệnh.",
+      "author_context": {
+        "era_vi": "Ấn bản London: George Allen, mdcccxcviii (1898 · Alfred Sutro dịch; Internet Archive)",
+        "authors_vi": "Maurice Maeterlinck (1898 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Sống với tâm thế sẵn sàng đón nhận sự sáng rõ mới; những gì đến với ta mang hình bóng của chính nếp nghĩ hằng ngày; giữ ánh nhìn đặt lên sự chân thành, giản dị và sự thật; tự hiểu mình cần cả trái tim lắng nghe lẫn lý trí; định mệnh chỉ có đúng thứ vũ khí ta tự trao cho nó; trí tuệ thật hướng tới niềm vui sống ấm áp chứ không phải trống rỗng lạnh lùng.",
+        "polemical_target_vi": "Đầu hàng hoàn cảnh như số phận đóng khung, nuôi suy nghĩ bi quan kéo dài, chỉ nhìn bằng lý trí lạnh lẽo và đánh đồng sự khôn ngoan với khắc khổ vô cảm."
+      }
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-trang-tu-canh-tang-so-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Trang Tử · Canh Tang Sở (zh.wikisource.org, revid=11117711) về tính từng ngày so với cả năm, thuận mùa sinh trưởng, giữ thân bớt lo quẩn quanh, tôn trọng tầm sức riêng, nhìn mi mắt phải nghe lời xác nhận và nhận rõ chỗ mệt để phục hồi.",
+  "monographs": [
+    {
+      "slug": "gsc-01-tinh-tung-ngay-thieu-nhung-tinh-ca-nam-du-day",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Đếm kết quả từng ngày thì thấy chưa đủ, nhưng kiên nhẫn nhìn qua trọn một năm thì lại dư dả ấm no",
+      "title_zh": "庚桑楚 · 日計之而不足，歲計之而有餘",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/庚桑楚&oldid=11117711",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "日計之而不足，歲計之而有餘",
+      "summary_vi": "Một câu nói xoa dịu áp lực thay đổi nhanh: rèn giấc ngủ, hơi thở hay tính điềm tĩnh chẳng thể thấy rõ sau 24 giờ. Hãy cho bản thân đủ thời gian nhìn lại theo quý, theo năm — bạn sẽ bất ngờ vì sự dịu lại của chính mình.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Canh Tang Sở, zh.wikisource.org). Chỉ dùng để tự quán sát nhịp tiến bộ bền bỉ qua năm tháng, giữ trọn thân thể khỏi lo nghĩ quẩn quanh, tôn trọng nhịp mùa tự nhiên, kết hợp quan sát ánh mắt với lắng nghe lời nói và nhận rõ điều đang làm mình mệt — không thay thế chẩn đoán y khoa hay đoán mệnh. Đo sự tiến bộ dài hạn thay vì tự trách vì một ngày chưa tròn.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Trang Chu, Tạp Thiên · zh.wikisource.org, revid=11117711)",
+        "authors_vi": "Trang Tử · Canh Tang Sở (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Tính từng ngày thấy ít nhưng nhìn trọn cả năm lại rất đầy đặn; giữ thân an ổn và chớ để tâm trí lo nghĩ quẩn quanh; mỗi mùa có nhịp sinh trưởng và thu gặt riêng; mỗi người có tầm sức khác nhau nên không ép giống khuôn người khác; nhìn thoáng giữa mi mắt phải đối chiếu bằng chính lời nói mới xác nhận; nhận ra chỗ đang làm mình mệt là bước đầu phục hồi.",
+        "polemical_target_vi": "Nóng ruột đòi kết quả tức thì sau một ngày, nghiền ngẫm lo âu không dứt, áp dụng máy móc sức mình theo khuôn người khác và kết luận từ ánh nhìn chưa lắng nghe lời nói."
+      }
+    },
+    {
+      "slug": "gsc-02-thuan-theo-nhip-bon-mua-de-sinh-truong-tu-nhien",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Hơi xuân mở thì trăm cỏ vươn lên, đúng độ thu về thì muôn quả chín rộ — mọi việc đều theo quy luật riêng",
+      "title_zh": "庚桑楚 · 春氣發而百草生，正得秋而萬實成",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/庚桑楚&oldid=11117711",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "春氣發而百草生，正得秋而萬實成",
+      "summary_vi": "Mùa để bắt đầu gieo, mùa để thu hoạch nghỉ ngơi. Khi thuận nhịp thời tiết và năng lượng cơ thể, ta bớt gồng cứng và Khí sắc cũng tự tươi tắn hơn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Canh Tang Sở, zh.wikisource.org). Chỉ dùng để tự quán sát nhịp tiến bộ bền bỉ qua năm tháng, giữ trọn thân thể khỏi lo nghĩ quẩn quanh, tôn trọng nhịp mùa tự nhiên, kết hợp quan sát ánh mắt với lắng nghe lời nói và nhận rõ điều đang làm mình mệt — không thay thế chẩn đoán y khoa hay đoán mệnh. Không ép cơ thể chạy hết công suất giống nhau suốt cả bốn mùa.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Trang Chu, Tạp Thiên · zh.wikisource.org, revid=11117711)",
+        "authors_vi": "Trang Tử · Canh Tang Sở (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Tính từng ngày thấy ít nhưng nhìn trọn cả năm lại rất đầy đặn; giữ thân an ổn và chớ để tâm trí lo nghĩ quẩn quanh; mỗi mùa có nhịp sinh trưởng và thu gặt riêng; mỗi người có tầm sức khác nhau nên không ép giống khuôn người khác; nhìn thoáng giữa mi mắt phải đối chiếu bằng chính lời nói mới xác nhận; nhận ra chỗ đang làm mình mệt là bước đầu phục hồi.",
+        "polemical_target_vi": "Nóng ruột đòi kết quả tức thì sau một ngày, nghiền ngẫm lo âu không dứt, áp dụng máy móc sức mình theo khuôn người khác và kết luận từ ánh nhìn chưa lắng nghe lời nói."
+      }
+    },
+    {
+      "slug": "gsc-03-giu-than-an-va-bot-lo-nghi-quan-quanh",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Giữ trọn thân thể khỏe khoắn, ôm ấp sự sống của mình và chớ để tâm trí quẩn quanh lo nghĩ không yên",
+      "title_zh": "庚桑楚 · 全汝形，抱汝生，无使汝思慮營營",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/庚桑楚&oldid=11117711",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "全汝形，抱汝生，无使汝思慮營營",
+      "summary_vi": "Lời khuyên tinh gọn và ấm áp bậc nhất của Đạo gia: muốn thần thái sáng, chỉ cần ba việc đơn giản: ăn ngủ bảo toàn cơ thể (全汝形), trân trọng niềm vui sống (抱汝生), và dừng vòng lặp lo nghĩ quẩn quanh (無思慮營營).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Canh Tang Sở, zh.wikisource.org). Chỉ dùng để tự quán sát nhịp tiến bộ bền bỉ qua năm tháng, giữ trọn thân thể khỏi lo nghĩ quẩn quanh, tôn trọng nhịp mùa tự nhiên, kết hợp quan sát ánh mắt với lắng nghe lời nói và nhận rõ điều đang làm mình mệt — không thay thế chẩn đoán y khoa hay đoán mệnh. Chăm sóc giấc ngủ và ngưng lo nghĩ vòng lặp luôn có hiệu quả rõ rệt.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Trang Chu, Tạp Thiên · zh.wikisource.org, revid=11117711)",
+        "authors_vi": "Trang Tử · Canh Tang Sở (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Tính từng ngày thấy ít nhưng nhìn trọn cả năm lại rất đầy đặn; giữ thân an ổn và chớ để tâm trí lo nghĩ quẩn quanh; mỗi mùa có nhịp sinh trưởng và thu gặt riêng; mỗi người có tầm sức khác nhau nên không ép giống khuôn người khác; nhìn thoáng giữa mi mắt phải đối chiếu bằng chính lời nói mới xác nhận; nhận ra chỗ đang làm mình mệt là bước đầu phục hồi.",
+        "polemical_target_vi": "Nóng ruột đòi kết quả tức thì sau một ngày, nghiền ngẫm lo âu không dứt, áp dụng máy móc sức mình theo khuôn người khác và kết luận từ ánh nhìn chưa lắng nghe lời nói."
+      }
+    },
+    {
+      "slug": "gsc-04-moi-nguoi-co-tam-suc-rieng-dung-ep-cung-khuon",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Ong nhỏ không hóa sâu lớn, mỗi loài có tầm sức riêng — khác nhau không phải lỗi mà là đặc điểm tự nhiên",
+      "title_zh": "庚桑楚 · 奔蜂不能化藿蠋，越雞不能伏鵠卵",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/庚桑楚&oldid=11117711",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "奔蜂不能化藿蠋，越雞不能伏鵠卵",
+      "summary_vi": "Nối thẳng cùng Maurice Maeterlinck (1898) (#182): mỗi người có nhịp học, giọng nói và thể trạng riêng. So sánh mình với khuôn mẫu cố định chỉ làm sinh tâm lý tự ti không cần thiết.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Canh Tang Sở, zh.wikisource.org). Chỉ dùng để tự quán sát nhịp tiến bộ bền bỉ qua năm tháng, giữ trọn thân thể khỏi lo nghĩ quẩn quanh, tôn trọng nhịp mùa tự nhiên, kết hợp quan sát ánh mắt với lắng nghe lời nói và nhận rõ điều đang làm mình mệt — không thay thế chẩn đoán y khoa hay đoán mệnh. Tôn trọng sự khác biệt tự nhiên về thể trạng và nhịp sống.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Trang Chu, Tạp Thiên · zh.wikisource.org, revid=11117711)",
+        "authors_vi": "Trang Tử · Canh Tang Sở (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Tính từng ngày thấy ít nhưng nhìn trọn cả năm lại rất đầy đặn; giữ thân an ổn và chớ để tâm trí lo nghĩ quẩn quanh; mỗi mùa có nhịp sinh trưởng và thu gặt riêng; mỗi người có tầm sức khác nhau nên không ép giống khuôn người khác; nhìn thoáng giữa mi mắt phải đối chiếu bằng chính lời nói mới xác nhận; nhận ra chỗ đang làm mình mệt là bước đầu phục hồi.",
+        "polemical_target_vi": "Nóng ruột đòi kết quả tức thì sau một ngày, nghiền ngẫm lo âu không dứt, áp dụng máy móc sức mình theo khuôn người khác và kết luận từ ánh nhìn chưa lắng nghe lời nói."
+      }
+    },
+    {
+      "slug": "gsc-05-nhin-dau-hieu-giua-mi-mat-van-can-nghe-loi-noi-xac-nhan",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Vừa nãy nhìn thoáng nét lo giữa mày và hàng mi tôi đã đoán ra, giờ nghe bạn cất tiếng thì mới thật sự chắc chắn",
+      "title_zh": "庚桑楚 · 向吾見若眉睫之間，吾因以得汝矣。今汝又言，而信之",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/庚桑楚&oldid=11117711",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "向吾見若眉睫之間，吾因以得汝矣。今汝又言，而信之",
+      "summary_vi": "Câu văn sáng rõ nhất về quy trình 2 bước của Viện: ánh mắt và chân mày (眉睫之間) chỉ là gợi ý ban đầu; phải đợi người ấy tự mở lời chia sẻ (今汝又言，而信之) ta mới thật sự hiểu rõ điều họ đang trải qua!",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Canh Tang Sở, zh.wikisource.org). Chỉ dùng để tự quán sát nhịp tiến bộ bền bỉ qua năm tháng, giữ trọn thân thể khỏi lo nghĩ quẩn quanh, tôn trọng nhịp mùa tự nhiên, kết hợp quan sát ánh mắt với lắng nghe lời nói và nhận rõ điều đang làm mình mệt — không thay thế chẩn đoán y khoa hay đoán mệnh. Tuyệt đối không chốt nhận định từ ánh nhìn khi chưa lắng nghe lời nói.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Trang Chu, Tạp Thiên · zh.wikisource.org, revid=11117711)",
+        "authors_vi": "Trang Tử · Canh Tang Sở (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Tính từng ngày thấy ít nhưng nhìn trọn cả năm lại rất đầy đặn; giữ thân an ổn và chớ để tâm trí lo nghĩ quẩn quanh; mỗi mùa có nhịp sinh trưởng và thu gặt riêng; mỗi người có tầm sức khác nhau nên không ép giống khuôn người khác; nhìn thoáng giữa mi mắt phải đối chiếu bằng chính lời nói mới xác nhận; nhận ra chỗ đang làm mình mệt là bước đầu phục hồi.",
+        "polemical_target_vi": "Nóng ruột đòi kết quả tức thì sau một ngày, nghiền ngẫm lo âu không dứt, áp dụng máy móc sức mình theo khuôn người khác và kết luận từ ánh nhìn chưa lắng nghe lời nói."
+      }
+    },
+    {
+      "slug": "gsc-06-nhan-ro-noi-met-cua-minh-la-buoc-dau-phuc-hoi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Người mệt biết rõ mình đang mệt điều gì, biết thấy điều ấy không ổn thì đã đi bước đầu ra khỏi sự mệt mỏi rồi",
+      "title_zh": "庚桑楚 · 病者能言其病，然其病病者，猶未病也",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/庚桑楚&oldid=11117711",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "病者能言其病，然其病病者，猶未病也",
+      "summary_vi": "Khép trọn cặp #91 (182/182 ấn phẩm!) cùng Maeterlinck (1898) (#182): dũng cảm gọi tên đúng điều làm mình căng thẳng (能言其病) chính là khởi đầu của sự nhẹ lòng và tự chủ lại cuộc sống.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Canh Tang Sở, zh.wikisource.org). Chỉ dùng để tự quán sát nhịp tiến bộ bền bỉ qua năm tháng, giữ trọn thân thể khỏi lo nghĩ quẩn quanh, tôn trọng nhịp mùa tự nhiên, kết hợp quan sát ánh mắt với lắng nghe lời nói và nhận rõ điều đang làm mình mệt — không thay thế chẩn đoán y khoa hay đoán mệnh. Tư liệu triết học cổ để tự phản tư; không thay thế y khoa hay đoán mệnh.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Trang Chu, Tạp Thiên · zh.wikisource.org, revid=11117711)",
+        "authors_vi": "Trang Tử · Canh Tang Sở (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Tính từng ngày thấy ít nhưng nhìn trọn cả năm lại rất đầy đặn; giữ thân an ổn và chớ để tâm trí lo nghĩ quẩn quanh; mỗi mùa có nhịp sinh trưởng và thu gặt riêng; mỗi người có tầm sức khác nhau nên không ép giống khuôn người khác; nhìn thoáng giữa mi mắt phải đối chiếu bằng chính lời nói mới xác nhận; nhận ra chỗ đang làm mình mệt là bước đầu phục hồi.",
+        "polemical_target_vi": "Nóng ruột đòi kết quả tức thì sau một ngày, nghiền ngẫm lo âu không dứt, áp dụng máy móc sức mình theo khuôn người khác và kết luận từ ánh nhìn chưa lắng nghe lời nói."
+      }
+    }
+  ]
+}
