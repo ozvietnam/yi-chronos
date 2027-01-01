@@ -72,7 +72,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-it("hiện 4 khối Cặp Hình Tượng Kép & liên thông 3 môn khi API trả đủ khóa mới", async () => {
+it("hiện các khối Cặp Hình Tượng Kép, Đại Vận, Hôn nhân & liên thông 3 môn khi API trả đủ khóa mới", async () => {
   const rep = baseReport();
   rep.section_1_tu_tru.nap_am.plain_dual = {
     plain_label: "Đất ven đường bền bỉ",
@@ -105,6 +105,22 @@ it("hiện 4 khối Cặp Hình Tượng Kép & liên thông 3 môn khi API tr�
       nap_am_plain: { plain_label: "Nội lực ẩn sâu", tuong_doi_song_hien_dai: "Quỹ dự phòng giữ kín." },
     },
   ];
+  rep.section_7_marriage.marriage = {
+    person_b: {
+      name: "B",
+      year: "Canh Ngọ",
+      nap_am: "Lộ Bàng Thổ",
+      nap_am_plain: { plain_label: "Đất ven đường bền", tuong_doi_song_hien_dai: "Hạ tầng linh hoạt." },
+      day_plain: { plain_label: "Cầu nối sắc gọn", tuong_doi_song_hien_dai: "Chuẩn mực rõ ràng." },
+    },
+    nap_am_relation_plain: { plain_label: "Chắt lọc chuẩn mực", modern_analogy: "Kho ổn định giúp kiểm định chuẩn." },
+    nhat_chu_relation_plain: { plain_label: "Hơi ấm làm mềm", modern_analogy: "Truyền đạt ấm áp." },
+    total_score: 12,
+    grade: "Khí tương hợp rõ",
+    summary: "Tốt.",
+    blessings: [],
+    warnings: [],
+  };
   vi.stubGlobal("fetch", vi.fn(async () => ({
     ok: true,
     status: 200,
@@ -124,15 +140,28 @@ it("hiện 4 khối Cặp Hình Tượng Kép & liên thông 3 môn khi API tr�
   expect(host.querySelector('[data-test="lifeoverview-bridge"]')?.textContent).toContain("Lôi Thiên Đại Tráng");
   expect(host.querySelector('[data-test="lifeoverview-dungthan-plain"]')?.textContent).toContain("Hành giữ nhịp cân bằng chính");
   expect(host.querySelector('[data-test="lifeoverview-daivan-plain"]')?.textContent).toContain("Đà khởi đầu · Nội lực ẩn sâu — Quỹ dự phòng giữ kín.");
+  expect(host.querySelector('[data-test="lifeoverview-marriage-napam-plain"]')?.textContent).toContain("Đất ven đường bền");
+  expect(host.querySelector('[data-test="lifeoverview-marriage-rel-plain"]')?.textContent).toContain("Chắt lọc chuẩn mực");
+  expect(host.querySelector('[data-test="lifeoverview-marriage-day-plain"]')?.textContent).toContain("Cầu nối sắc gọn");
+  expect(host.querySelector('[data-test="lifeoverview-marriage-dm-rel-plain"]')?.textContent).toContain("Hơi ấm làm mềm");
   expect(host.querySelector('[data-test="lifeoverview-health-guard"]')?.textContent).toContain("không thay thế tư vấn, chẩn đoán hay điều trị y khoa");
   expect(host.textContent).not.toContain("..");
 });
 
-it("tự ẩn êm 4 khối mới khi API chưa trả plain_dual / seasonal_bridge", async () => {
+it("tự ẩn êm các khối plain_dual khi API chưa trả khóa mới", async () => {
+  const rep = baseReport();
+  rep.section_7_marriage.marriage = {
+    person_b: { name: "B", year: "Canh Ngọ", nap_am: "Lộ Bàng Thổ" },
+    total_score: 12,
+    grade: "Cân bằng",
+    summary: "Tốt.",
+    blessings: [],
+    warnings: [],
+  };
   vi.stubGlobal("fetch", vi.fn(async () => ({
     ok: true,
     status: 200,
-    json: async () => baseReport(),
+    json: async () => rep,
   })));
   const { default: LifeOverviewModal } = await import("./LifeOverviewModal.vue");
   host = document.createElement("div");
@@ -149,6 +178,10 @@ it("tự ẩn êm 4 khối mới khi API chưa trả plain_dual / seasonal_bridg
     "lifeoverview-bridge",
     "lifeoverview-dungthan-plain",
     "lifeoverview-daivan-plain",
+    "lifeoverview-marriage-napam-plain",
+    "lifeoverview-marriage-rel-plain",
+    "lifeoverview-marriage-day-plain",
+    "lifeoverview-marriage-dm-rel-plain",
   ]) {
     expect(host.querySelector(`[data-test="${key}"]`)).toBeNull();
   }
