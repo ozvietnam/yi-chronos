@@ -386,6 +386,39 @@ def _compose_plain_dual_block(state: dict) -> str:
                 f'{_safe_text(" · ".join(labels))}{detail}</div>'
             )
 
+    if isinstance(pillars, dict) and all(isinstance(pillars.get(k), dict) for k in ("year", "month", "day", "hour")):
+        try:
+            from .holistic_verifier import verify_holistic_bat_tu
+
+            hv = verify_holistic_bat_tu(pillars, include_imagery=False)
+            headline = str((hv.get("tier1_plain_vi") or {}).get("headline") or "").strip().rstrip(".")
+            combos = hv.get("combo_checks") if isinstance(hv.get("combo_checks"), dict) else {}
+            summary = str(combos.get("summary_vi") or "").strip().rstrip(".")
+            extras: list[str] = []
+            tkdx = combos.get("thien_khac_dia_xung") or []
+            if tkdx:
+                lbls = ", ".join(str(x.get("label") or "") for x in tkdx if isinstance(x, dict) and x.get("label"))
+                if lbls:
+                    extras.append(f"Cặp trụ ngược cả can chi: {lbls} (đối chiếu trọn 4 trụ)")
+            thvx = combos.get("tham_hop_vong_xung") or []
+            if thvx:
+                lbls = ", ".join(
+                    f"{x.get('position')} ({x.get('branch')})"
+                    for x in thvx
+                    if isinstance(x, dict) and x.get("position") and x.get("branch")
+                )
+                if lbls:
+                    extras.append(f"Lực hợp làm dịu xung tại: {lbls}")
+            body_lines = [s for s in (headline, summary, *extras) if s]
+            if body_lines:
+                rendered = "<br>".join(f"{_safe_text(ln)}." for ln in body_lines)
+                items.append(
+                    '<div class="section-block"><b>Tổng quan tổ hợp toàn cục (chống Đoạn kiến)</b><br>'
+                    f'{rendered}</div>'
+                )
+        except (ValueError, KeyError, TypeError):
+            pass
+
     if not items:
         return ""
     return (
