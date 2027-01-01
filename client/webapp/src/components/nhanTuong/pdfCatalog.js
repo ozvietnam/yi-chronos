@@ -1,4 +1,4 @@
-// Danh mục tường minh 196 ấn phẩm PDF cổ điển công cộng (98 Á Đông · 98 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
+// Danh mục tường minh 198 ấn phẩm PDF cổ điển công cộng (99 Á Đông · 99 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
 export const PDF_CATALOG = [
   {
     "id": "nhan-tuong-linh-khu-ngu-sac-pd",
@@ -1175,5 +1175,17 @@ export const PDF_CATALOG = [
     "tradition": "tay",
     "title": "Butler · Thói Quen (1910)",
     "sub": "8 tr A5 · Hơi thở tự nhiên, dáng đi & thuần thục nhẹ nhàng"
+  },
+  {
+    "id": "nhan-tuong-trang-tu-nhuong-vuong-pd",
+    "tradition": "dong",
+    "title": "Trang Tử · Nhượng Vương",
+    "sub": "8 tr A5 · Sáng làm tối nghỉ, quý thân & bình tĩnh biết đủ"
+  },
+  {
+    "id": "nhan-tuong-bagehot-1873-pd",
+    "tradition": "tay",
+    "title": "Bagehot · Chính Trị (1873)",
+    "sub": "8 tr A5 · Bắt chước âm giọng, bao dung & tiết độ linh hoạt"
   }
 ];

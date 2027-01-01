@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-bagehot-1873-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Walter Bagehot · Physics and Politics (1873) về sự bắt chước giọng điệu, vẻ điềm đạm, bao dung qua đối thoại và tiết độ linh hoạt.",
+  "monographs": [
+    {
+      "slug": "bh-01-bat-chuoc-dieu-thay-va-nghe",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Ta thường bắt chước điều mình thấy và bắt nhịp giọng từ điều mình nghe hằng ngày",
+      "title_zh": "Physics and Politics · Imitation & Tone",
+      "primary_source_url": "https://archive.org/details/physicspoliticso00bageuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Most men mostly imitate what they see, and catch the tone of what they hear, and so a settled type — a persistent character — is formed.",
+      "summary_vi": "Walter Bagehot chỉ ra một nguồn gốc rất đời thường của giọng nói và điệu bộ: nét riêng tưởng như 'bẩm sinh' thực ra thấm dần từ những gương mặt ta nhìn và những âm giọng ta nghe quanh mình mỗi ngày.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học xã hội phạm vi công cộng (Walter Bagehot, ấn bản New York 1873, Internet Archive). Chỉ dùng để hiểu vai trò của bắt chước âm giọng vô thức, sự bình tĩnh trầm lặng, lòng bao dung qua đối thoại và phẩm chất 'tiết độ linh hoạt' (vừa sinh động vừa tỉnh táo) — không thay thế chẩn đoán y khoa hay đoán mệnh. Cấm gán âm giọng vùng miền hay môi trường sống thành thứ bậc giá trị.",
+      "author_context": {
+        "era_vi": "Ấn bản New York: D. Appleton and Company, 1873 (Internet Archive)",
+        "authors_vi": "Walter Bagehot (1873 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Con người thường vô thức bắt chước điều mình thấy và nhịp giọng mình nghe để hình thành nét tính cách lặp lại; môi trường lời nói xung quanh ảnh hưởng âm thầm tới cách diễn đạt của từng người; vẻ điềm đạm và sự tinh tế không phải lúc nào cũng được thị trường ồn ào trả giá ngay; lòng bao dung được rèn qua đối thoại kiên nhẫn; chịu được trao đổi liên tục là bằng chứng giữ được bình thản bền vững; đỉnh cao phong thái là tiết độ linh hoạt — sinh động mà không quá đà.",
+        "polemical_target_vi": "Gán nhãn tính cách hay âm giọng như số phận cố định tách khỏi môi trường sống, chạy theo ồn ào cực đoan và thiếu kiên nhẫn lắng nghe ý kiến khác biệt."
+      }
+    },
+    {
+      "slug": "bh-02-bat-chuoc-vo-thuc-trong-loi-noi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Sự bắt chước âm thầm định hình cách chọn chữ và ngữ điệu ngoài ý thức",
+      "title_zh": "Physics and Politics · Unconscious Imitation",
+      "primary_source_url": "https://archive.org/details/physicspoliticso00bageuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "an unconscious imitation determines their words, and makes them say what of themselves they would never have thought of saying.",
+      "summary_vi": "Gợi nhắc tỉnh táo cho người hay làm việc nhóm hoặc dùng mạng xã hội: ta dễ nói gắt hơn, nhanh hơn hay lạnh lùng hơn chỉ vì lây nhịp từ phòng họp ồn ào. Chọn môi trường lành mạnh chính là chăm sóc ngôn hành.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học xã hội phạm vi công cộng (Walter Bagehot, ấn bản New York 1873, Internet Archive). Chỉ dùng để hiểu vai trò của bắt chước âm giọng vô thức, sự bình tĩnh trầm lặng, lòng bao dung qua đối thoại và phẩm chất 'tiết độ linh hoạt' (vừa sinh động vừa tỉnh táo) — không thay thế chẩn đoán y khoa hay đoán mệnh. Khuyến khích tự quan sát môi trường giao tiếp, không đổ lỗi hoàn cảnh cho mọi lời nói.",
+      "author_context": {
+        "era_vi": "Ấn bản New York: D. Appleton and Company, 1873 (Internet Archive)",
+        "authors_vi": "Walter Bagehot (1873 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Con người thường vô thức bắt chước điều mình thấy và nhịp giọng mình nghe để hình thành nét tính cách lặp lại; môi trường lời nói xung quanh ảnh hưởng âm thầm tới cách diễn đạt của từng người; vẻ điềm đạm và sự tinh tế không phải lúc nào cũng được thị trường ồn ào trả giá ngay; lòng bao dung được rèn qua đối thoại kiên nhẫn; chịu được trao đổi liên tục là bằng chứng giữ được bình thản bền vững; đỉnh cao phong thái là tiết độ linh hoạt — sinh động mà không quá đà.",
+        "polemical_target_vi": "Gán nhãn tính cách hay âm giọng như số phận cố định tách khỏi môi trường sống, chạy theo ồn ào cực đoan và thiếu kiên nhẫn lắng nghe ý kiến khác biệt."
+      }
+    },
+    {
+      "slug": "bh-03-ve-diem-dam-khong-on-ao",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Vẻ tinh tế và điềm đạm thường không được định giá ngay trong đám đông vội vã",
+      "title_zh": "Physics and Politics · Repose of Appearance",
+      "primary_source_url": "https://archive.org/details/physicspoliticso00bageuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Refinement of feeling and repose of appearance have indeed no market value in the early bidding of nations: they do not tend to secure themselves a long future or any future.",
+      "summary_vi": "Cộng hưởng rất sâu với Trang Tử · Nhượng Vương: sự tĩnh tại, biết đủ và nét điềm đạm ít gây chú ý trong những cuộc ganh đua ồn ào ban đầu, nhưng lại tạo sự bền sức lâu dài cho tinh thần lẫn khí sắc.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học xã hội phạm vi công cộng (Walter Bagehot, ấn bản New York 1873, Internet Archive). Chỉ dùng để hiểu vai trò của bắt chước âm giọng vô thức, sự bình tĩnh trầm lặng, lòng bao dung qua đối thoại và phẩm chất 'tiết độ linh hoạt' (vừa sinh động vừa tỉnh táo) — không thay thế chẩn đoán y khoa hay đoán mệnh. Không dùng để hạ thấp người năng động hay khuyến khích né tránh thử thách thực tế.",
+      "author_context": {
+        "era_vi": "Ấn bản New York: D. Appleton and Company, 1873 (Internet Archive)",
+        "authors_vi": "Walter Bagehot (1873 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Con người thường vô thức bắt chước điều mình thấy và nhịp giọng mình nghe để hình thành nét tính cách lặp lại; môi trường lời nói xung quanh ảnh hưởng âm thầm tới cách diễn đạt của từng người; vẻ điềm đạm và sự tinh tế không phải lúc nào cũng được thị trường ồn ào trả giá ngay; lòng bao dung được rèn qua đối thoại kiên nhẫn; chịu được trao đổi liên tục là bằng chứng giữ được bình thản bền vững; đỉnh cao phong thái là tiết độ linh hoạt — sinh động mà không quá đà.",
+        "polemical_target_vi": "Gán nhãn tính cách hay âm giọng như số phận cố định tách khỏi môi trường sống, chạy theo ồn ào cực đoan và thiếu kiên nhẫn lắng nghe ý kiến khác biệt."
+      }
+    },
+    {
+      "slug": "bh-04-bao-dung-qua-doi-thoai",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Lòng bao dung không có sẵn mà được rèn ra trong đối thoại chân thành",
+      "title_zh": "Physics and Politics · Tolerance & Discussion",
+      "primary_source_url": "https://archive.org/details/physicspoliticso00bageuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Tolerance too is learned in discussion, and, as history shows, is only so learned.",
+      "summary_vi": "Quan sát nét mặt khi bất đồng ý kiến cho thấy rõ ai đã rèn thói quen lắng nghe: chính qua nhiều lần trao đổi an toàn mà ta học cách không nhíu mày cắt ngang hay nổi nóng phòng vệ trước góc nhìn khác.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học xã hội phạm vi công cộng (Walter Bagehot, ấn bản New York 1873, Internet Archive). Chỉ dùng để hiểu vai trò của bắt chước âm giọng vô thức, sự bình tĩnh trầm lặng, lòng bao dung qua đối thoại và phẩm chất 'tiết độ linh hoạt' (vừa sinh động vừa tỉnh táo) — không thay thế chẩn đoán y khoa hay đoán mệnh. Đo phản ứng giao tiếp cần xét hoàn cảnh đối thoại, không chấm điểm từ một ảnh tĩnh.",
+      "author_context": {
+        "era_vi": "Ấn bản New York: D. Appleton and Company, 1873 (Internet Archive)",
+        "authors_vi": "Walter Bagehot (1873 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Con người thường vô thức bắt chước điều mình thấy và nhịp giọng mình nghe để hình thành nét tính cách lặp lại; môi trường lời nói xung quanh ảnh hưởng âm thầm tới cách diễn đạt của từng người; vẻ điềm đạm và sự tinh tế không phải lúc nào cũng được thị trường ồn ào trả giá ngay; lòng bao dung được rèn qua đối thoại kiên nhẫn; chịu được trao đổi liên tục là bằng chứng giữ được bình thản bền vững; đỉnh cao phong thái là tiết độ linh hoạt — sinh động mà không quá đà.",
+        "polemical_target_vi": "Gán nhãn tính cách hay âm giọng như số phận cố định tách khỏi môi trường sống, chạy theo ồn ào cực đoan và thiếu kiên nhẫn lắng nghe ý kiến khác biệt."
+      }
+    },
+    {
+      "slug": "bh-05-binh-than-trong-trao-doi-dai",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Giữ được sự bình thản qua đối thoại liên tục là dấu hiệu thực sự của bản lĩnh điềm tĩnh",
+      "title_zh": "Physics and Politics · Equanimity",
+      "primary_source_url": "https://archive.org/details/physicspoliticso00bageuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "If we know that a nation is capable of enduring continuous discussion, we know that it is capable of practising with equanimity continuous tolerance.",
+      "summary_vi": "Trong công việc hay gia đình, một phút nhẫn nhịn trước ống kính rất dễ giả; khả năng giữ nhịp giọng ổn định và thái độ xây dựng suốt nhiều vòng trao đổi mới phản ánh độ dày thật của sự điềm đạm.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học xã hội phạm vi công cộng (Walter Bagehot, ấn bản New York 1873, Internet Archive). Chỉ dùng để hiểu vai trò của bắt chước âm giọng vô thức, sự bình tĩnh trầm lặng, lòng bao dung qua đối thoại và phẩm chất 'tiết độ linh hoạt' (vừa sinh động vừa tỉnh táo) — không thay thế chẩn đoán y khoa hay đoán mệnh. Khuyên rèn thói quen lắng nghe lâu dài thay vì đòi hỏi đồng thuận tuyệt đối.",
+      "author_context": {
+        "era_vi": "Ấn bản New York: D. Appleton and Company, 1873 (Internet Archive)",
+        "authors_vi": "Walter Bagehot (1873 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Con người thường vô thức bắt chước điều mình thấy và nhịp giọng mình nghe để hình thành nét tính cách lặp lại; môi trường lời nói xung quanh ảnh hưởng âm thầm tới cách diễn đạt của từng người; vẻ điềm đạm và sự tinh tế không phải lúc nào cũng được thị trường ồn ào trả giá ngay; lòng bao dung được rèn qua đối thoại kiên nhẫn; chịu được trao đổi liên tục là bằng chứng giữ được bình thản bền vững; đỉnh cao phong thái là tiết độ linh hoạt — sinh động mà không quá đà.",
+        "polemical_target_vi": "Gán nhãn tính cách hay âm giọng như số phận cố định tách khỏi môi trường sống, chạy theo ồn ào cực đoan và thiếu kiên nhẫn lắng nghe ý kiến khác biệt."
+      }
+    },
+    {
+      "slug": "bh-06-tiet-do-linh-hoat",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Tiết độ linh hoạt: sinh động đầy sức sống nhưng không bao giờ quá đà hay phóng đại",
+      "title_zh": "Physics and Politics · Animated Moderation",
+      "primary_source_url": "https://archive.org/details/physicspoliticso00bageuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "This quality I call animated moderation. If anyone were asked to describe what it is which distinguishes the writings of a man of genius who is also a great man of the world from all other writings, I think he would use these same words, ' animated moderation.'",
+      "summary_vi": "Khái niệm đắt giá bậc nhất của Bagehot khi ghép với Trung dung và Nhượng Vương: thần thái đẹp không phải lạnh nhạt đơ cứng cũng chẳng phải ồn ào quá khích — đó là sự sống động vừa đủ, tỉnh táo và nhẹ nhõm trong từng câu nói.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học xã hội phạm vi công cộng (Walter Bagehot, ấn bản New York 1873, Internet Archive). Chỉ dùng để hiểu vai trò của bắt chước âm giọng vô thức, sự bình tĩnh trầm lặng, lòng bao dung qua đối thoại và phẩm chất 'tiết độ linh hoạt' (vừa sinh động vừa tỉnh táo) — không thay thế chẩn đoán y khoa hay đoán mệnh. Là định hướng tự rèn phong thái, không dùng làm khuôn chấm đẹp–xấu hay cao–thấp.",
+      "author_context": {
+        "era_vi": "Ấn bản New York: D. Appleton and Company, 1873 (Internet Archive)",
+        "authors_vi": "Walter Bagehot (1873 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Con người thường vô thức bắt chước điều mình thấy và nhịp giọng mình nghe để hình thành nét tính cách lặp lại; môi trường lời nói xung quanh ảnh hưởng âm thầm tới cách diễn đạt của từng người; vẻ điềm đạm và sự tinh tế không phải lúc nào cũng được thị trường ồn ào trả giá ngay; lòng bao dung được rèn qua đối thoại kiên nhẫn; chịu được trao đổi liên tục là bằng chứng giữ được bình thản bền vững; đỉnh cao phong thái là tiết độ linh hoạt — sinh động mà không quá đà.",
+        "polemical_target_vi": "Gán nhãn tính cách hay âm giọng như số phận cố định tách khỏi môi trường sống, chạy theo ồn ào cực đoan và thiếu kiên nhẫn lắng nghe ý kiến khác biệt."
+      }
+    }
+  ]
+}

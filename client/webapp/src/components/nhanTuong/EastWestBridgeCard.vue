@@ -1085,6 +1085,17 @@ const BRIDGES = [
     westView: "Mỗi người thuần thục ở một nhịp khác nhau; luyện quen mỗi ngày biến việc khó thành phong thái tự nhiên không gồng.",
     action: "Tối nay bớt kiểm soát quá mức, dành năm phút thở chậm tự nhiên và đi bộ thong thả cho vai buông lỏng.",
   },
+  {
+    id: "nhuong-vuong-bagehot",
+    short: "Nhịp sống tự tại & Tiết độ linh hoạt",
+    eastSource: "Trang Tử · Nhượng Vương",
+    eastQuote: "“Mặt trời mọc thì làm, lặn thì nghỉ, lòng tự thảnh thơi; biết đủ thì chẳng bị lợi lộc trói mình và mất cũng chẳng hoảng.”",
+    eastView: "Không lấy phương tiện nuôi sống hại chính thân tâm; nghèo vật chất chẳng phải bệnh, biết hay mà không làm mới đáng lo.",
+    westSource: "Walter Bagehot (1873)",
+    westQuote: "“Phẩm chất ấy tôi gọi là tiết độ linh hoạt — sinh động đầy sức sống mà tỉnh táo, không bao giờ quá đà hay phóng đại.”",
+    westView: "Môi trường giao tiếp định hình âm giọng âm thầm, còn sự bình thản thật được rèn qua đối thoại kiên nhẫn nhiều vòng.",
+    action: "Hôm nay giữ giờ nghỉ tối đúng hẹn, bớt nói vội khi bất đồng và chọn một môi trường trò chuyện ôn hòa.",
+  },
 ];
 
 const selectedId = ref("fold");
