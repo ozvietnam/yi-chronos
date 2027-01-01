@@ -83,3 +83,15 @@ def test_tong_van_2027_female_and_edge_age_outside_trajectory() -> None:
     assert res["ha_lac"]["age_2027"] >= 120
     assert res["ha_lac"]["active_stage"] is None
     assert "ngoài dải chặng mẫu" in res["synthesis"]["plain_summary_vi"]
+
+
+def test_tong_van_2027_preserves_adr0040_historical_etc_gmt8() -> None:
+    # Hồi quy ADR-0040 (1943–1975): phải giữ nguyên Etc/GMT-8 khi gọi cast_bat_tu & cast_ha_lac.
+    res = build_tong_van_dinh_mui_2027(
+        birth_datetime_local="1968-06-15T07:15",
+        gender="nam",
+        timezone="Etc/GMT-8",
+    )
+    assert res["ha_lac"]["tien_thien_quai"] == "Nhu"
+    assert res["timezone"] == "Asia/Ho_Chi_Minh"
+    assert "1968-06-15" not in res["synthesis"]["plain_summary_vi"]

@@ -41,7 +41,8 @@ def _dict(value: Any) -> dict[str, Any]:
 def _build_battu_2027(
     birth_datetime_local: str,
     gender: str,
-    tz_name: str,
+    tz_birth: str,
+    tz_now: str,
     birth_province: str | None = None,
     birth_longitude: float | None = None,
     birth_mien: str | None = None,
@@ -52,7 +53,7 @@ def _build_battu_2027(
     resolved_mien = birth_mien if birth_mien is not None else province_mien(birth_province)
     bt = cast_bat_tu(
         birth_datetime_local=birth_datetime_local,
-        timezone=tz_name,
+        timezone=tz_birth,
         gender=gender,
         birth_longitude=resolved_lon,
         birth_mien=resolved_mien,
@@ -60,7 +61,7 @@ def _build_battu_2027(
     ln = analyze_luu_nien(
         bt,
         target_year=TARGET_YEAR,
-        timezone=tz_name,
+        timezone=tz_now,
         include_luu_nguyet=False,
     )
     tu_tru = _dict(bt.get("tu_tru"))
@@ -179,11 +180,13 @@ def build_tong_van_dinh_mui_2027(
 
     Không chứa ngày sinh hay thông tin định danh cá nhân trong `synthesis.plain_summary_vi`.
     """
-    tz_clean = doi_gio.mui_hien_tai(str(timezone or "Asia/Ho_Chi_Minh").strip() or "Asia/Ho_Chi_Minh")
+    tz_birth = str(timezone or "Asia/Ho_Chi_Minh").strip() or "Asia/Ho_Chi_Minh"
+    tz_now = doi_gio.mui_hien_tai(tz_birth)
     bt_2027 = _build_battu_2027(
         birth_datetime_local=birth_datetime_local,
         gender=gender,
-        tz_name=tz_clean,
+        tz_birth=tz_birth,
+        tz_now=tz_now,
         birth_province=birth_province,
         birth_longitude=birth_longitude,
         birth_mien=birth_mien,
@@ -191,9 +194,9 @@ def build_tong_van_dinh_mui_2027(
     hl_2027 = _build_ha_lac_2027(
         birth_datetime_local=birth_datetime_local,
         gender=gender,
-        tz_name=tz_clean,
+        tz_name=tz_birth,
     )
-    mh_tet = _build_mai_hoa_tet_2027(tz_clean, tet_moment_iso)
+    mh_tet = _build_mai_hoa_tet_2027(tz_now, tet_moment_iso)
 
     elements = [
         el
@@ -220,7 +223,7 @@ def build_tong_van_dinh_mui_2027(
         "method_id": METHOD_ID,
         "target_year": TARGET_YEAR,
         "year_can_chi": bt_2027["year_can_chi"] or "Đinh Mùi",
-        "timezone": tz_clean,
+        "timezone": tz_now,
         "bat_tu": bt_2027,
         "ha_lac": hl_2027,
         "mai_hoa_tet": mh_tet,
