@@ -18,13 +18,13 @@ export const popupConcept = ref(null);  // currently shown concept in popup
 export const byCanonicalVi = computed(() => {
   const out = new Map();
   for (const c of concepts.value) {
-    if (c.vi) out.set(c.vi.toLowerCase(), c);
+    if (typeof c.vi === "string" && c.vi) out.set(c.vi.toLowerCase(), c);
     // Also index aliases
     if (c.aliases) {
       try {
         const parsed = typeof c.aliases === "string" ? JSON.parse(c.aliases) : c.aliases;
         if (Array.isArray(parsed)) {
-          for (const a of parsed) out.set(a.toLowerCase(), c);
+          for (const a of parsed) if (typeof a === "string" && a) out.set(a.toLowerCase(), c);
         } else if (typeof c.aliases === "string") {
           // comma-separated
           for (const a of c.aliases.split(",")) {
@@ -47,7 +47,7 @@ export const byCanonicalVi = computed(() => {
 // Sorted by length descending — for greedy matching
 export const sortedByLength = computed(() => {
   return [...concepts.value]
-    .filter((c) => c.vi && c.vi.length >= 2)
+    .filter((c) => typeof c.vi === "string" && c.vi.length >= 2)
     .sort((a, b) => b.vi.length - a.vi.length);
 });
 

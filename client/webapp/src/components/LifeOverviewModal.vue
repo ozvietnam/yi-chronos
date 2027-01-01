@@ -50,11 +50,45 @@ async function generate() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(kemMui(body, muiDangNhap)),
     });
+function asPlainObj(v) {
+  return v && typeof v === "object" && !Array.isArray(v) ? v : null;
+}
+
+function isValidLifeOverview(d) {
+  if (!d || d.status !== "ok") return false;
+  const meta = asPlainObj(d.meta);
+  const s1 = asPlainObj(d.section_1_tu_tru);
+  const pillars = asPlainObj(s1?.pillars);
+  const s2 = asPlainObj(d.section_2_day_master);
+  const s3 = asPlainObj(d.section_3_dung_than);
+  const s4 = asPlainObj(d.section_4_dai_van);
+  const s5 = asPlainObj(d.section_5_ha_lac);
+  const s6 = asPlainObj(d.section_6_career);
+  const s7 = asPlainObj(d.section_7_marriage);
+  const s8 = asPlainObj(d.section_8_health);
+  const s9 = asPlainObj(d.section_9_favorable);
+  const s10 = asPlainObj(d.section_10_advice);
+  if (!meta || typeof meta.birth_iso !== "string") return false;
+  if (!s1 || !pillars || !["year", "month", "day", "hour"].every((k) => asPlainObj(pillars[k]) && Array.isArray(pillars[k].hidden_stems))) return false;
+  if (!asPlainObj(s1.nap_am) || !Array.isArray(s1.thieu_hanh) || !Array.isArray(s1.thua_hanh)) return false;
+  if (!s2 || !asPlainObj(s2.stem_profile)) return false;
+  if (!s3 || !s4 || !s5 || !s6 || !s7 || !s8 || !s9 || !s10) return false;
+  if (s7.marriage != null) {
+    const m = asPlainObj(s7.marriage);
+    if (!m || !asPlainObj(m.person_b) || !Array.isArray(m.blessings) || !Array.isArray(m.warnings)) return false;
+  }
+  if (!Array.isArray(s8.weak_areas)) return false;
+  if (!asPlainObj(s9.favorable) || !Array.isArray(s9.avoid_colors) || !Array.isArray(s9.avoid_hanh)) return false;
+  return true;
+}
+
     let raw = null;
     try { raw = await r.json(); } catch { raw = null; }
-    const d = raw && typeof raw === "object" && !Array.isArray(raw) ? raw : null;
-    if (!r.ok || !d || d.status !== "ok") {
-      error.value = (typeof d?.detail === "string" ? d.detail : null) || (r.ok && typeof d?.message === "string" ? d.message : null) || loiDeHieu(r.status);
+    const d = asPlainObj(raw);
+    if (!r.ok || !isValidLifeOverview(d)) {
+      const detail = typeof d?.detail === "string" && d.detail.trim() ? d.detail : null;
+      const msg = r.ok && typeof d?.message === "string" && d.message.trim() ? d.message : null;
+      error.value = detail || msg || (r.ok ? loiDeHieu(500) : loiDeHieu(r.status));
       return;
     }
     report.value = d;
