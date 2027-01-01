@@ -1823,7 +1823,7 @@ def _require_iso_date(raw: str, label: str = "Ngày sinh") -> str:
 
 @app.post("/api/than-so/cast")
 def than_so_cast(request: ThanSoCastRequest) -> dict[str, object]:
-    """Lập lá số Thần Số Học Pythagoras (Decoz P0) từ TÊN + NGÀY SINH.
+    """Lập lá số Thần Số Học Pythagoras từ TÊN + NGÀY SINH.
 
     Paradigm đọc đồng dạng (Iron Rule #4/#6) — KHÔNG predict.
     """
@@ -1872,8 +1872,9 @@ def than_so_cast(request: ThanSoCastRequest) -> dict[str, object]:
 def than_so_glossary() -> dict[str, object]:
     """Bảng ý nghĩa số 1-9 + master 11/22/33 (cho UI tra cứu)."""
     from engine.than_so.constants import METHOD_ID, number_meanings
+    from engine.than_so.public_clean import sanitize_than_so_obj
 
-    return {"method_id": METHOD_ID, "numbers": number_meanings()}
+    return sanitize_than_so_obj({"method_id": METHOD_ID, "numbers": number_meanings()})
 
 
 class ThanSoPdfRequest(BaseModel):
@@ -1886,7 +1887,7 @@ class ThanSoPdfRequest(BaseModel):
 
 @app.post("/api/than-so/report-pdf")
 def than_so_report_pdf(request: ThanSoPdfRequest):
-    """Xuất PDF lá số Pythagoras (Decoz) — artifact báo cáo."""
+    """Xuất PDF lá số Thần Số Học Pythagoras — artifact báo cáo."""
     from fastapi.responses import Response
 
     birth_date = _require_iso_date(request.birth_date)

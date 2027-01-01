@@ -1,4 +1,4 @@
-"""Báo cáo PDF lá số Thần Số Học Pythagoras (Decoz).
+"""Báo cáo PDF lá số Thần Số Học Pythagoras.
 
 PDF = artifact chính thức.
 Ưu tiên WeasyPrint (HTML layout); fallback fpdf2 + DejaVu nếu WeasyPrint lỗi.
@@ -14,7 +14,7 @@ from fpdf import FPDF
 from fpdf.enums import XPos, YPos
 
 from .cast import cast_than_so
-from .public_clean import sanitize_than_so_obj, sanitize_than_so_text
+from .public_clean import format_relationship_type_vi, sanitize_than_so_obj, sanitize_than_so_text
 
 FONT_DIR = Path("/usr/share/fonts/truetype/dejavu")
 FONT_REG = FONT_DIR / "DejaVuSans.ttf"
@@ -95,6 +95,7 @@ def _generate_compatibility_pdf_fpdf(report: dict) -> bytes:
     overall = report.get("overall") or {}
     _p(pdf, "Báo cáo tương hợp Thần Số Pythagoras", size=16, bold=True, align="C")
     _p(pdf, f"{a.get('name')} × {b.get('name')}", size=11, align="C")
+    _p(pdf, f"loại: {format_relationship_type_vi(report.get('relationship_type'))}", size=9, align="C")
     pdf.ln(2)
     _p(pdf, report.get("paradigm_note", ""), size=9)
     _p(pdf, f"Tổng hợp: {overall.get('percent')}/100 — {overall.get('label_vi')}", size=12, bold=True)
@@ -188,9 +189,9 @@ def _generate_than_so_pdf_fpdf(chart: dict) -> bytes:
     if ext.get("cornerstone") or ext.get("capstone"):
         _p(
             pdf,
-            f"Cornerstone {ext.get('cornerstone', {}).get('letter', '—')} · "
-            f"Capstone {ext.get('capstone', {}).get('letter', '—')} · "
-            f"First Vowel {ext.get('first_vowel', {}).get('letter', '—')}",
+            f"Chữ đầu {ext.get('cornerstone', {}).get('letter', '—')} · "
+            f"Chữ cuối {ext.get('capstone', {}).get('letter', '—')} · "
+            f"Nguyên âm đầu {ext.get('first_vowel', {}).get('letter', '—')}",
             size=10,
         )
     planes = (ext.get("planes_of_expression") or {}).get("planes") or {}
@@ -211,8 +212,8 @@ def _generate_than_so_pdf_fpdf(chart: dict) -> bytes:
     )
     _p(
         pdf,
-        f"Essence tuổi {cy['age']}: {cy['essence']['value']} · "
-        f"Duality {cy['duality']['essence']}×{cy['duality']['personal_year']}",
+        f"Nhịp năm tuổi {cy['age']}: {cy['essence']['value']} · "
+        f"Song hành {cy['duality']['essence']}×{cy['duality']['personal_year']}",
         size=10,
     )
     for p in cy["pinnacles"]:
@@ -285,14 +286,14 @@ def _generate_than_so_pdf_fpdf(chart: dict) -> bytes:
                 _p(pdf, f"• {act}", size=8)
 
     pdf.ln(3)
-    _p(pdf, "VII. Transit / Essence (9 tuổi tới)", size=12, bold=True)
+    _p(pdf, "VII. Hành trình chữ cái (9 tuổi tới)", size=12, bold=True)
     for row in (cy.get("transit_timeline") or [])[:9]:
         _p(
             pdf,
             f"Tuổi {row['age']}: P={row['physical'] and row['physical'].get('letter')} "
             f"M={row['mental'] and row['mental'].get('letter')} "
             f"S={row['spiritual'] and row['spiritual'].get('letter')} "
-            f"→ Essence {row['essence']}",
+            f"→ Nhịp năm {row['essence']}",
             size=9,
         )
 

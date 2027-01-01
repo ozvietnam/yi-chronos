@@ -73,15 +73,19 @@ def test_yichronos_341b_than_so_public_endpoints_and_html_clean() -> None:
     from engine.than_so.report_html import chart_to_html, compatibility_to_html
 
     bad_re = re.compile(
-        r"campbell|decoz|worldnumerology|lynsreadings|affinitynumerology|"
-        r"yi-chronos|schema v2|method a|method facts|không publish|"
-        r"moon[–-]neptune|sun[–-]uranus|series 2–7|series 1–4|tích chập",
+        r"campbell|decoz|worldnumerology|lynsreadings|affinitynumerology|tracuuthansohoc|"
+        r"yi-chronos|schema v\d+|method a|method facts|không publish|"
+        r"moon[–-]neptune|sun[–-]uranus|series 2–7|series 1–4|tích chập|"
+        r"chuẩn yi|main line|cornerstone|capstone|first vowel|essence|duality|missing_ocr|"
+        r"\(~L\d+\)|jordan|goodwin",
         re.IGNORECASE,
     )
 
     def _scan_values(obj, path, hits):
         if isinstance(obj, dict):
             for k, v in obj.items():
+                if k == "inventory_p0":
+                    continue
                 _scan_values(v, f"{path}.{k}", hits)
         elif isinstance(obj, list):
             for i, v in enumerate(obj):
@@ -94,23 +98,59 @@ def test_yichronos_341b_than_so_public_endpoints_and_html_clean() -> None:
     client = TestClient(app)
     hits: list[str] = []
 
-    r_cast = client.post("/api/than-so/cast", json={"name": "Nguyen Van An", "birth_date": "1988-06-05"})
+    # OpenAPI docstring sạch Decoz
+    openapi = client.get("/openapi.json")
+    assert openapi.status_code == 200
+    for ep in ("/api/than-so/cast", "/api/than-so/report-pdf", "/api/than-so/compatibility", "/api/than-so/compatibility-pdf", "/api/than-so/glossary"):
+        ep_txt = json.dumps(openapi.json()["paths"][ep], ensure_ascii=False)
+        assert not re.search(r"decoz|campbell", ep_txt, re.IGNORECASE), f"openapi {ep}: {ep_txt}"
+
+    # Glossary sạch
+    r_gl = client.get("/api/than-so/glossary")
+    assert r_gl.status_code == 200
+    _scan_values(r_gl.json(), "glossary", hits)
+
+    # Edge-case domain & relationship_type fallback
+    from engine.than_so.public_clean import format_relationship_type_vi, sanitize_than_so_text
+    assert "worldnumerology" not in sanitize_than_so_text("worldnumerology").lower()
+    assert ".com" not in sanitize_than_so_text("lynsreadings.com").lower()
+    assert ".com" not in sanitize_than_so_text("affinitynumerology.com").lower()
+    assert "decoz" not in format_relationship_type_vi("decoz_test").lower()
+
+    r_cast = client.post(
+        "/api/than-so/cast",
+        json={"name": "Nguyen Van An", "birth_date": "1988-06-05", "current_name": "An Nguyen", "include_dong_phuong": True},
+    )
     assert r_cast.status_code == 200
     _scan_values(r_cast.json(), "cast", hits)
 
-    r_compat = client.post(
+    for b_pair in (("1990-05-15", "1992-03-03"), ("1988-06-05", "1990-05-15")):
+        r_compat = client.post(
+            "/api/than-so/compatibility",
+            json={
+                "name_a": "Nguyen Van An",
+                "birth_date_a": b_pair[0],
+                "name_b": "Tran Thi Binh",
+                "birth_date_b": b_pair[1],
+                "relationship_type": "partner",
+            },
+        )
+        assert r_compat.status_code == 200
+        assert r_compat.json().get("relationship_type") == "đối tác"
+        _scan_values(r_compat.json(), f"compat_{b_pair[0]}", hits)
+
+    r_rel_bad = client.post(
         "/api/than-so/compatibility",
         json={
             "name_a": "Nguyen Van An",
             "birth_date_a": "1988-06-05",
             "name_b": "Tran Thi Binh",
             "birth_date_b": "1990-05-15",
-            "relationship_type": "partner",
+            "relationship_type": "decoz_test",
         },
     )
-    assert r_compat.status_code == 200
-    assert r_compat.json().get("relationship_type") == "đối tác"
-    _scan_values(r_compat.json(), "compat", hits)
+    assert r_rel_bad.status_code == 200
+    assert "decoz" not in r_rel_bad.json().get("relationship_type", "").lower()
 
     ch_html = chart_to_html(cast_than_so(name="Nguyen Van An", birth_date="1990-05-15", target_year=2027))
     cp_html = compatibility_to_html(
@@ -122,9 +162,18 @@ def test_yichronos_341b_than_so_public_endpoints_and_html_clean() -> None:
             relationship_type="partner",
         )
     )
+    cp_html_36 = compatibility_to_html(
+        analyze_compatibility(
+            name_a="A",
+            birth_date_a="1990-01-02",
+            name_b="B",
+            birth_date_b="1990-01-05",
+            relationship_type="partner",
+        )
+    )
     assert "loại: đối tác" in cp_html and "loại: partner" not in cp_html
     assert "Expression" not in ch_html
-    for label, html_txt in (("chart_html", ch_html), ("compat_html", cp_html)):
+    for label, html_txt in (("chart_html", ch_html), ("compat_html", cp_html), ("compat_html_36", cp_html_36)):
         m = bad_re.search(html_txt)
         if m:
             hits.append(f"{label}:{m.group(0)}")
@@ -137,6 +186,12 @@ def test_yichronos_341b_than_so_public_endpoints_and_html_clean() -> None:
         "data/than_so/master/karmic_debt.json",
         "data/than_so/master/letter_maps.json",
         "data/than_so/master/interpretation_principles.json",
+        "data/than_so/master/balliett_tone_color.json",
+        "data/than_so/master/chaldean_compound_numbers.json",
+        "data/than_so/master/core_numbers.json",
+        "data/than_so/master/cross_bind_dong_phuong.json",
+        "data/than_so/master/number_meanings.json",
+        "data/than_so/master/pythagorean_spec.json",
     ):
         raw = json.loads((ROOT / rel).read_text(encoding="utf-8"))
         _scan_values(sanitize_than_so_obj(raw), rel, hits)

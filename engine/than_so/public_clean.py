@@ -16,16 +16,14 @@ RELATIONSHIP_TYPE_VI: dict[str, str] = {
     "friend": "bạn bè",
 }
 
-
-def format_relationship_type_vi(rel: str | None) -> str:
-    key = str(rel or "").strip().lower()
-    return RELATIONSHIP_TYPE_VI.get(key, key or "đối tác")
-
-
 _EXACT_REPLACEMENTS: tuple[tuple[str, str], ...] = (
     (
         "Method facts — không publish nguyên văn Campbell trước 2027.",
         "Tóm lược phương pháp đếm tần suất chữ-số cổ điển.",
+    ),
+    (
+        "KHÔNG publish PDF nguyên văn cho tới 2027.",
+        "Chỉ dùng để tham khảo tóm lược học thuật.",
     ),
     (
         "Nguồn: Hans Decoz / worldnumerology.com, lynsreadings, affinitynumerology.",
@@ -47,6 +45,9 @@ _EXACT_REPLACEMENTS: tuple[tuple[str, str], ...] = (
     ("(Campbell Inclusion)", "(Bảng Bao Hàm cổ điển)"),
     (" (Campbell)", ""),
     ("Kiểm chứng Expression", "Kiểm chứng Sứ Mệnh"),
+    ("Chuẩn YI = Decoz cách A", "Cách tính chuẩn A"),
+    ("Chuẩn YI = Decoz:", "Cách tính chuẩn:"),
+    ("Chuẩn YI", "Cách tính chuẩn"),
     ("Decoz Method A", "cách tính chuẩn A"),
     ("Decoz (cách A)", "Cách chuẩn A"),
     ("Decoz cách A", "cách tính chuẩn A"),
@@ -55,8 +56,6 @@ _EXACT_REPLACEMENTS: tuple[tuple[str, str], ...] = (
     ("Decoz từng phần", "Cộng từng phần"),
     ("Decoz per-part", "cộng từng phần"),
     ("Decoz Birthday Number (từ number_meanings) — khung khác Cheiro.", "Góc nhìn Ngày Sinh Pythagoras — khung tham chiếu song song với Cheiro."),
-    ("Chuẩn YI = Decoz cách A", "Cách tính chuẩn A"),
-    ("Chuẩn YI = Decoz:", "Cách tính chuẩn:"),
     ("theo chuẩn Decoz", "theo chuẩn Pythagoras cổ điển"),
     ("chuẩn Decoz", "chuẩn Pythagoras cổ điển"),
     ("kiểu Decoz", "theo truyền thống Pythagoras"),
@@ -67,6 +66,7 @@ _EXACT_REPLACEMENTS: tuple[tuple[str, str], ...] = (
     ("Decoz high", "mức cao hệ Pythagoras"),
     (" (Decoz)", ""),
     ("(Decoz:", "(Pythagoras:"),
+    ("Cùng main line 3–6–9.", "Cùng trục chính 3–6–9."),
     ("Cùng series 1–4 (Sun–Uranus)", "Cùng cặp số 1–4 (Mặt Trời – Thiên Vương)"),
     ("Cùng series 2–7 (Moon–Neptune)", "Cùng cặp số 2–7 (Mặt Trăng – Hải Vương)"),
     ("1–4 (Sun–Uranus)", "1–4 (Mặt Trời – Thiên Vương)"),
@@ -75,24 +75,43 @@ _EXACT_REPLACEMENTS: tuple[tuple[str, str], ...] = (
     ("(four_eight_care)", "(cân bằng cặp 4–8)"),
     ("four_eight_care", "cân bằng cặp 4–8"),
     ("tích chập chính xác toàn bộ 9^8 = ", "tính đầy đủ trên toàn bộ "),
+    ("Duality (Essence × Personal Year)", "Song hành (Nhịp năm × Năm cá nhân)"),
+    ("Nguyên âm đầu (First Vowel)", "Nguyên âm đầu"),
+    ("Timeline Transit/Essence 9 tuổi tới", "Hành trình chữ cái 9 tuổi tới"),
+    ("merging Cheiro birth colors without conflict note", "gộp màu sắc mà không đối chiếu song song"),
+    ("Partial: Cheiro 4 = electric blues/greys", "Một phần: số 4 theo Cheiro gắn sắc xanh dương sáng/xám"),
+    ("https://archive.org/details/cheirosbookofnumbers (full PDF)", "Tư liệu cổ điển Cheiro (1926)"),
     ("YI-CHRONOS · ", ""),
     ("YI-CHRONOS", "Hệ Thần Số Pythagoras"),
-    ("worldnumerology.com", "truyền thống Pythagoras"),
-    ("lynsreadings", "tham khảo cổ điển"),
-    ("affinitynumerology", "tham khảo cổ điển"),
-    ("Florence Campbell", "tài liệu cổ điển"),
-    ("Hans Decoz", "hệ Pythagoras cổ điển"),
-    ("Campbell", "tài liệu cổ điển"),
-    ("Decoz", "Pythagoras cổ điển"),
-    ("Jordan/Goodwin", "tài liệu cận đại"),
+)
+
+_DOMAIN_RE = re.compile(
+    r"\b(?:worldnumerology|lynsreadings|affinitynumerology|tracuuthansohoc)(?:\.com)?\b",
+    re.IGNORECASE,
 )
 
 _CLEAN_RES: tuple[tuple[re.Pattern[str], str], ...] = (
+    (re.compile(r"(?:florence\s+)?campbell", re.IGNORECASE), "tài liệu cổ điển"),
+    (re.compile(r"(?:hans\s+)?decoz", re.IGNORECASE), "Pythagoras cổ điển"),
+    (re.compile(r"yi-chronos", re.IGNORECASE), "Hệ Thần Số Pythagoras"),
+    (_DOMAIN_RE, "tham khảo cổ điển"),
+    (re.compile(r"\b(?:jordan|goodwin)\b", re.IGNORECASE), "tác giả cận đại"),
+    (re.compile(r"moon[–-]neptune", re.IGNORECASE), "Mặt Trăng – Hải Vương"),
+    (re.compile(r"sun[–-]uranus", re.IGNORECASE), "Mặt Trời – Thiên Vương"),
     (re.compile(r"\bschema\s+v\d+\b", re.IGNORECASE), "bản chuẩn"),
     (re.compile(r"\bMethod\s+A\b", re.IGNORECASE), "cách tính chuẩn A"),
+    (re.compile(r"\bmain\s+line\b", re.IGNORECASE), "trục chính"),
     (re.compile(r"\bSeries\s+(?=\d[–-]\d)"), "Cặp số "),
     (re.compile(r"\bseries\s+(?=\d[–-]\d)"), "cặp số "),
+    (re.compile(r"\bCornerstone\b"), "Chữ đầu"),
+    (re.compile(r"\bCapstone\b"), "Chữ cuối"),
+    (re.compile(r"\bFirst\s+Vowel\b"), "Nguyên âm đầu"),
+    (re.compile(r"\bEssence\b"), "Nhịp năm"),
+    (re.compile(r"\bDuality\b"), "Song hành"),
+    (re.compile(r"\bTransit\b"), "Hành trình chữ"),
     (re.compile(r"\bExpression\b"), "Sứ Mệnh"),
+    (re.compile(r"\s*\(~L\d+\)"), ""),
+    (re.compile(r"\bmissing_ocr\b"), "chưa rõ bản quét"),
     (re.compile(r"\(\s*\)"), ""),
     (re.compile(r"[ \t]{2,}"), " "),
 )
@@ -104,17 +123,16 @@ def sanitize_than_so_text(text: str) -> str:
     for old, new in _EXACT_REPLACEMENTS:
         if old in s:
             s = s.replace(old, new)
-    # Quét không phân biệt hoa/thường cho phần còn sót
-    if re.search(r"campbell|decoz|yi-chronos|worldnumerology|lynsreadings|affinitynumerology|moon[–-]neptune|sun[–-]uranus", s, re.IGNORECASE):
-        s = re.sub(r"\b(?:florence\s+)?campbell\b", "tài liệu cổ điển", s, flags=re.IGNORECASE)
-        s = re.sub(r"\b(?:hans\s+)?decoz\b", "Pythagoras cổ điển", s, flags=re.IGNORECASE)
-        s = re.sub(r"\byi-chronos\b", "Hệ Thần Số Pythagoras", s, flags=re.IGNORECASE)
-        s = re.sub(r"\b(?:worldnumerology\.com|lynsreadings|affinitynumerology)\b", "tham khảo cổ điển", s, flags=re.IGNORECASE)
-        s = re.sub(r"moon[–-]neptune", "Mặt Trăng – Hải Vương", s, flags=re.IGNORECASE)
-        s = re.sub(r"sun[–-]uranus", "Mặt Trời – Thiên Vương", s, flags=re.IGNORECASE)
     for rx, repl in _CLEAN_RES:
         s = rx.sub(repl, s)
     return s.strip()
+
+
+def format_relationship_type_vi(rel: str | None) -> str:
+    key = str(rel or "").strip().lower()
+    if key in RELATIONSHIP_TYPE_VI:
+        return RELATIONSHIP_TYPE_VI[key]
+    return sanitize_than_so_text(key) or "đối tác"
 
 
 def sanitize_than_so_obj(obj: Any) -> Any:

@@ -525,7 +525,6 @@ const ARC = {
         </div>
         <p class="ts-meta">
           Chuẩn hoá <code>{{ result.input.name_normalized }}</code>
-          · phiên bản cấu trúc {{ result.schema_version }}
         </p>
       </details>
 
