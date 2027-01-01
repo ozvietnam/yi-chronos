@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { castLucHao, getSkyNow } from "./api.js";
+import { castLucHao, getSkyNow, thanSoCompatibilityPdf, thanSoReportPdf } from "./api.js";
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -116,5 +116,101 @@ describe("lib/api.js loiDeHieu formatting", () => {
     expect(out.luc_hao_state).toEqual({ ok: true });
     expect(mockFetch).toHaveBeenCalledTimes(2);
     expect(mockFetch.mock.calls[1][0]).toContain("/calculate");
+  });
+
+  it("thanSoReportPdf và thanSoCompatibilityPdf chuyển lỗi 429/500/422 qua loiDeHieu", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => ({
+        ok: false,
+        status: 429,
+        text: async () => '{"detail":"rate_limited"}',
+      })),
+    );
+    await expect(
+      thanSoReportPdf({ name: "Nguyen Van A", birthDate: "1990-05-15" }),
+    ).rejects.toMatchObject({
+      status: 429,
+      message: expect.stringContaining("thử khá nhiều lần"),
+    });
+
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => ({
+        ok: false,
+        status: 422,
+        text: async () => '{"detail":"Ngày sinh không hợp lệ."}',
+      })),
+    );
+    await expect(
+      thanSoCompatibilityPdf({
+        nameA: "A",
+        birthDateA: "bad",
+        nameB: "B",
+        birthDateB: "1992-01-01",
+      }),
+    ).rejects.toMatchObject({
+      status: 422,
+      message: "Ngày sinh không hợp lệ.",
+    });
+
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => ({
+        ok: false,
+        status: 500,
+        text: async () => "<html>Internal Error</html>",
+      })),
+    );
+    await expect(
+      thanSoReportPdf({ name: "A", birthDate: "1990-05-15" }),
+    ).rejects.toMatchObject({
+      status: 500,
+      message: expect.stringContaining("Máy chủ đang bận"),
+    });
+
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => ({
+        ok: false,
+        status: 401,
+        text: async () => '{"detail":"Authentication required"}',
+      })),
+    );
+    await expect(
+      thanSoReportPdf({ name: "A", birthDate: "1990-05-15" }),
+    ).rejects.toMatchObject({
+      status: 401,
+      message: expect.stringContaining("cần tài khoản"),
+    });
+
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => ({
+        ok: false,
+        status: 422,
+        text: async () => '{"detail":[{"loc":["body","birth_date"],"msg":"bad"}]}',
+      })),
+    );
+    await expect(
+      thanSoCompatibilityPdf({
+        nameA: "A",
+        birthDateA: "bad",
+        nameB: "B",
+        birthDateB: "1992-01-01",
+      }),
+    ).rejects.not.toThrow(/\[object Object\]|birth_date|\{/);
+
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => ({
+        ok: false,
+        status: 502,
+        text: async () => "<html>Bad Gateway</html>",
+      })),
+    );
+    await expect(
+      thanSoReportPdf({ name: "A", birthDate: "1990-05-15" }),
+    ).rejects.not.toThrow(/<html>|Bad Gateway/);
   });
 });

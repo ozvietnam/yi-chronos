@@ -70,7 +70,7 @@ Sách cổ khen:
 
 > *"Tử Vi + Tham Lang **có cát tinh phù trợ** ở Phu Thê → hòa thuận."* — Toàn Thư (Trần Đoàn, đời Tống), tr.83
 >
-> *"Có cát tinh thì Tử Tham thành **cặp cùng làm ăn, bạn đời đứng vai chính**."* — Trung Châu (Vương Đình Chi), tr.570
+> *"Có cát tinh thì Tử Tham thành **cặp cùng làm ăn, bạn đời đứng vai chính**."* — Trung Châu phái (phạm vi tham chiếu cấu trúc)
 
 Người Chồng có **Hóa Lộc** (một "cát tinh") đóng ngay cung này — ứng đúng lời "có cát tinh phù trợ". Hình ảnh hiện ra: một cặp vợ chồng cùng gánh việc, bạn đời có vai trò chính trong nhà.
 
@@ -103,7 +103,7 @@ Trong quá trình làm, chúng tôi từng định dùng câu phú nổi tiếng
 
 > *"Hợp Lộc uyên ương nhất thế vinh"* — gặp Hóa Lộc thì vợ chồng vinh hiển một đời.
 
-Nghe rất hợp ("cả hai đều có Hóa Lộc ở Phu Thê!"). **Nhưng đọc lại nguyên văn thì câu đầy đủ là:** *"Cự, Lương tương hội Liêm Trinh tịnh, hợp Lộc uyên ương nhất thế vinh"* (tuvidauso-zh-q1, tr.55) — nó đòi phải có cách **Cự Môn – Thiên Lương – Liêm Trinh** rồi *mới* thêm Lộc, và đây là phú luận **cách Mệnh**, không phải quy tắc cho cung Phu Thê. Cặp này **không** có cách ấy. Dùng câu này là **lấy râu ông nọ cắm cằm bà kia** — nên chúng tôi **bỏ**. Ghi lại đây như một lời nhắc: *sự thật quan trọng hơn câu chữ đẹp.*
+Nghe rất hợp ("cả hai đều có Hóa Lộc ở Phu Thê!"). **Nhưng đọc lại nguyên văn thì câu đầy đủ là:** *"Cự, Lương tương hội Liêm Trinh tịnh, hợp Lộc uyên ương nhất thế vinh"* (Tử Vi Đẩu Số Toàn Thư, quyển 1) — nó đòi phải có cách **Cự Môn – Thiên Lương – Liêm Trinh** rồi *mới* thêm Lộc, và đây là phú luận **cách Mệnh**, không phải quy tắc cho cung Phu Thê. Cặp này **không** có cách ấy. Dùng câu này là **lấy râu ông nọ cắm cằm bà kia** — nên chúng tôi **bỏ**. Ghi lại đây như một lời nhắc: *sự thật quan trọng hơn câu chữ đẹp.*
 
 **Tử Vi, sau khi cân cả hai mặt:** một cấu trúc vợ chồng có khóa duyên thật (Hóa Lộc, Long Trì, Nhật–Nguyệt giao huy) nhưng đi kèm hai bài tập rõ ràng — **đào hoa bên chồng** và **Thái Dương hãm bên vợ**. Không phải "đại cát trời định"; là một cuộc hôn nhân **cần chăm**.
 
@@ -279,4 +279,4 @@ Còn bây giờ, nếu bạn là một trong hai người trong sách, hay là b
 
 ---
 
-*GIEO DUYÊN — đúc kết của nhóm biên soạn sau khi đọc Tử Vi Đẩu Số Toàn Thư (Trần Đoàn), Trung Châu phái (Vương Đình Chi), Tử Vi Hàm Số (Nguyễn Phát Lộc), hệ quy chiếu Tứ Trụ cổ truyền, Kinh Dịch trọn bộ (Ngô Tất Tố), và phép Hà Lạc lý số. Viết theo nguyên tắc đọc đồng dạng — không bói toán, không tiên tri. Mệnh là động từ.*
+*GIEO DUYÊN — đúc kết của nhóm biên soạn sau khi đọc Tử Vi Đẩu Số Toàn Thư (Trần Đoàn), phép luận Trung Châu phái, hệ quy chiếu Tứ Trụ cổ truyền, Kinh Dịch trọn bộ (Ngô Tất Tố), và phép Hà Lạc lý số. Viết theo nguyên tắc đọc đồng dạng — không bói toán, không tiên tri. Mệnh là động từ.*
