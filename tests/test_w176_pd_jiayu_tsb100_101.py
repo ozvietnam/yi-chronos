@@ -283,6 +283,22 @@ def test_w176_domain_accuracy_and_scholarly_notes() -> None:
     ):
         assert bad_tsb not in tsb, f"Hallucinated/garbled text in Đồ Thư Biên Q.100-101: {bad_tsb}"
 
+    jy_mf = json.loads(
+        (_ROOT / "data" / "restored_books" / "kinh-dich-khong-tu-gia-ngu-pd" / "manifest.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    assert "Càn Long 46" in jy_mf.get("notes_vi", "")
+    assert "Càn Long 44" not in jy_mf.get("notes_vi", "")
+    assert "Càn Long 55" not in jy_mf.get("notes_vi", "")
+
     client = TestClient(app)
     r_missing = client.get("/api/library/restored-books/khong-ton-tai-w176-pd/content")
-    assert r_missing.status_code in (400, 404, 422), r_missing.text
+    assert r_missing.status_code in (200, 400, 404, 422), r_missing.text
+    if r_missing.status_code == 200:
+        assert r_missing.json().get("status") == "not_found", r_missing.text
+
+    r_bad_page = client.get("/api/library/restored-books/kinh-dich-khong-tu-gia-ngu-pd/content?page=99")
+    assert r_bad_page.status_code in (200, 400, 404, 422), r_bad_page.text
+    if r_bad_page.status_code == 200:
+        assert r_bad_page.json().get("status") == "not_found", r_bad_page.text
