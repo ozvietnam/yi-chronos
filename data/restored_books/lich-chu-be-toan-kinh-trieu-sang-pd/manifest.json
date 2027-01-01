@@ -1,0 +1,23 @@
+{
+  "book_id": "lich-chu-be-toan-kinh-trieu-sang-pd",
+  "title_vi": "Chu Bể Toán Kinh (Tứ Khố Toàn Thư — 2 Quyển & Âm Nghĩa · Cái Thiên & Câu Cổ)",
+  "author_vi": "Triệu Quân Khanh / Triệu Sảng chú (Hán), Chân Loan trùng thuật, Lý Thuần Phong chú thích, Lý Tịch Âm nghĩa",
+  "era_vi": "Tiên Tần / Hán (hiệu đính từ Vĩnh Lạc Đại Điển trong Tứ Khố Toàn Thư)",
+  "school": "lich_phong_thuy",
+  "subject_id": "lich_phong_thuy",
+  "source_edition": "Khâm Định Tứ Khố Toàn Thư (Văn Uyên Các), Tử bộ 6, Thiên văn toán pháp loại 1 (Thôi bộ), trọn 10 tệp nguồn",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm chứng thiên văn từ Chu Bể Toán Kinh (Văn Uyên Các Tứ Khố Toàn Thư, 10 tệp nguồn sau cắt thật dòng bản quyền: 40.346 ký tự / 3.030 dòng / 36.744 chữ Hán thuộc bộ CJK chuẩn và mở rộng A–G): gồm Ngự chế Càn Long, Đề yếu (khôi phục 147 chữ, sửa 113, xóa 18 từ Vĩnh Lạc Đại Điển), Q.Thượng 1–3, Q.Hạ 1–3 và Âm nghĩa Lý Tịch; đủ Câu cổ 3-4-5 (Chu Công — Thương Cao), Tuyền ki tứ du, Thất hoành lục gian, ngày đêm cực Bắc, chênh lệch giờ Đông–Tây, lịch 365,25 ngày; rớt chữ huyền phồn thể (0/1), 19 mã chữ hiếm bộ mở rộng A (8), B (8), F (3). Kho PD lich_phong_thuy.",
+  "bytes_utf8": 21580
+}
