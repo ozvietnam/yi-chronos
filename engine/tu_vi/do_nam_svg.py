@@ -39,7 +39,7 @@ def do_nam_svg(birth: str, gender: str, year: int, timezone: str = "Asia/Ho_Chi_
         sb[s] = CHI[b]
     for s, b in (ls.get("phu_tinh") or {}).items():
         sb[s] = CHI[b] if isinstance(b, int) else b
-    pal = {p["branch"]: p["name"] for p in ls["palaces"]}
+    pal = {p["branch"]: ("Cộng sự" if p["name"] == "Nô Bộc" else p["name"]) for p in ls["palaces"]}
     ct_b = {}
     for s, b in ls["chinh_tinh"].items():
         ct_b.setdefault(CHI[b], []).append(s)

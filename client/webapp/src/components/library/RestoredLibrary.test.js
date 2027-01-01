@@ -140,7 +140,7 @@ it("mặc định ẩn bản tham khảo ngoài môn EN và cho phép lọc kệ
   expect(el.textContent).toContain("Trích Thiên Tủy Bình Chú");
   expect(el.textContent).toContain("Tử Vi Hàm Số");
   expect(el.textContent).not.toContain("Triết Lý Các Con Số");
-  expect(el.textContent).toContain("Lớp chữ gốc");
+  expect(el.textContent).toContain("Bản văn số hóa");
   expect(el.textContent).toContain("Bản phục chế");
 
   // Lọc chỉ giữ lớp chữ sạch

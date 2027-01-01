@@ -1060,13 +1060,49 @@ def _build_monograph_html(mono: Mapping[str, Any], debate: Mapping[str, Any]) ->
         else ""
     )
 
+    _RHETORIC_OPERATOR_VI = {
+        "CAUSAL_INFERENCE": "Suy luận nhân quả",
+        "CA_QUYET_KHOA_VAN": "Ca quyết khoa văn",
+        "CONCESSIVE_PIVOT": "Nhượng bộ chuyển ý",
+        "CU_DAU_DA_NGHIA": "Cú đọc đa nghĩa",
+        "DOI_NGAU_BIEN_PHAP": "Đối ngẫu biện pháp",
+        "HO_VAN": "Hỗ văn (ẩn hiện chéo)",
+        "INVARIANT_OVERRIDE": "Quy luật bất biến",
+        "LIET_KE_SO_BO": "Liệt kê sơ bộ",
+        "PHAN_LOAI_BIEN": "Phân loại biện chứng",
+        "SO_SANH_HAI_CUM": "So sánh hai cụm",
+        "TA_TUONG_NGON_LY": "Tả tượng ngôn lý",
+        "TIEN_HAU_TUONG_PHAN": "Tiền hậu tương phản",
+        "TINH_LUOC": "Tỉnh lược",
+        "UNIVERSAL_SCOPE": "Phạm vi phổ quát",
+        "UNLESS_REVERSAL": "Ngoại lệ đảo chiều",
+        "WHEN_CONDITION": "Điều kiện kích hoạt",
+    }
+    _CLAIM_TYPE_VI = {
+        "QUESTION": "Câu hỏi gốc",
+        "CLAIM": "Luận điểm",
+        "CONTEXT": "Bối cảnh",
+        "EVIDENCE": "Bằng chứng sách",
+        "COUNTER": "Phản biện",
+        "REVERSAL_BOUNDARY": "Biên đảo chiều",
+    }
+    _RELATION_VI = {
+        "SUPPORTS": "Hỗ trợ",
+        "QUALIFIES": "Giới hạn điều kiện",
+        "OPPOSES": "Đối lập",
+        "REVERSES_UNDER": "Đảo chiều khi",
+        "SEQUENCES": "Thứ tự lập luận",
+    }
+
     rhetoric_items = []
     for item in mono.get("rhetoric_unpacking") or ():
         if not isinstance(item, Mapping):
             continue
+        raw_op = str(item.get("operator") or "").strip()
+        op_vi = _RHETORIC_OPERATOR_VI.get(raw_op, raw_op)
         rhetoric_items.append(
             '<div class="sub-card">'
-            f'<div class="eyebrow">{_esc(item.get("operator"))}</div>'
+            f'<div class="eyebrow">{_esc(op_vi)}</div>'
             f'<div class="han-quote">{_esc(item.get("han_snippet"))}</div>'
             f'<p><strong>Tiền đề ngầm:</strong> {_esc(item.get("implicit_premise_vi"))}</p>'
             f'<p><strong>Diễn giải hiện đại:</strong> {_esc(item.get("modern_meaning_vi"))}</p>'
@@ -1079,18 +1115,23 @@ def _build_monograph_html(mono: Mapping[str, Any], debate: Mapping[str, Any]) ->
     )
 
     claim_by_id: dict[str, Mapping[str, Any]] = {}
+    claim_label_by_id: dict[str, str] = {}
     claim_items = []
-    for clm in debate.get("claims") or ():
+    for idx, clm in enumerate(debate.get("claims") or (), 1):
         if not isinstance(clm, Mapping):
             continue
         cid = str(clm.get("claim_id") or "")
         claim_by_id[cid] = clm
+        short_lbl = f"M{idx}"
+        claim_label_by_id[cid] = short_lbl
+        raw_ct = str(clm.get("claim_type") or "").strip()
+        ct_vi = _CLAIM_TYPE_VI.get(raw_ct, raw_ct)
         c_quote = _esc(clm.get("source_quote_zh"))
         quote_html = f'<div class="han-quote tiny">{c_quote}</div>' if c_quote else ""
         claim_items.append(
             '<li class="claim-item">'
-            f'<span class="badge">{_esc(clm.get("claim_type"))}</span> '
-            f'<span class="muted tiny">[{_esc(cid)}]</span> '
+            f'<span class="badge">{_esc(ct_vi)}</span> '
+            f'<span class="muted tiny">[{_esc(short_lbl)}]</span> '
             f'{_esc(clm.get("statement_vi"))}{quote_html}'
             "</li>"
         )
@@ -1099,12 +1140,18 @@ def _build_monograph_html(mono: Mapping[str, Any], debate: Mapping[str, Any]) ->
     for edge in debate.get("edges") or ():
         if not isinstance(edge, Mapping):
             continue
+        from_id = str(edge.get("from_claim_id") or "")
+        to_id = str(edge.get("to_claim_id") or "")
+        from_lbl = claim_label_by_id.get(from_id, from_id)
+        to_lbl = claim_label_by_id.get(to_id, to_id)
+        raw_rel = str(edge.get("relation") or "").strip()
+        rel_vi = _RELATION_VI.get(raw_rel, raw_rel)
         inferred_tag = ' <span class="badge-soft">suy tuyến tính</span>' if edge.get("inferred") else ""
         edge_rows.append(
             "<tr>"
-            f'<td class="mono">{_esc(edge.get("from_claim_id"))}</td>'
-            f'<td><strong>{_esc(edge.get("relation"))}</strong>{inferred_tag}</td>'
-            f'<td class="mono">{_esc(edge.get("to_claim_id"))}</td>'
+            f'<td class="mono">{_esc(from_lbl)}</td>'
+            f'<td><strong>{_esc(rel_vi)}</strong>{inferred_tag}</td>'
+            f'<td class="mono">{_esc(to_lbl)}</td>'
             f'<td>{_esc(edge.get("rationale_vi"))}</td>'
             "</tr>"
         )

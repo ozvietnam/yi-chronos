@@ -28,7 +28,7 @@ beforeEach(() => {
       });
     }
     if (String(url).startsWith("/api/thiet-ban/verse/")) {
-      return tra({ verse: { seq_no: 2472, volume: "子集", zh: "示例条文", vi: "Điều mẫu", do_tin: "đã đối với ảnh sách" } });
+      return tra({ verse: { seq_no: 2472, volume: "子集", zh: "示例条文", vi: "Điều mẫu", do_tin: "đã đối chiếu ảnh sách" } });
     }
     return tra({ status: "ok", ban_menh: { so: 2472 } });
   }));
