@@ -1,0 +1,25 @@
+{
+  "book_id": "lich-do-thu-bien-son-mach-bac-nam-truc-le-du-ky-q59-60-pd",
+  "title_vi": "Đồ Thư Biên Quyển 59–60 (Sơn Tổng Tự · Côn Lôn – Ngũ Nhạc · Bắc Nam Trực Lệ & Du Ký)",
+  "title_orig": "Do Thu Bien Quyen 59-60 (Chuong Hoang · Son Mach & Du Ky)",
+  "author": "Chương Hoàng (Minh, Tứ Khố Toàn Thư)",
+  "author_vi": "Chương Hoàng (người Minh · bản Khâm Định Tứ Khố Toàn Thư)",
+  "era_vi": "Minh (Khâm Định Tứ Khố Toàn Thư)",
+  "school": "phong_thuy",
+  "subject_id": "lich_phong_thuy",
+  "source_edition": "Văn bản công sản Khâm Định Tứ Khố Toàn Thư — Đồ Thư Biên Quyển 59 và Quyển 60",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Đồ Thư Biên Quyển 59–60 của Chương Hoàng trên bản Khâm Định Tứ Khố Toàn Thư: 32.336 ký tự (Q.59 có 11.058 ký tự trên 67 dòng và Q.60 có 21.278 ký tự trên 100 dòng) với 31.439 chữ Hán (31.281 chữ thông dụng cộng 93 chữ vùng hiếm thứ nhất, 64 chữ vùng hiếm mở rộng và 1 chữ vùng tương thích), bảo toàn trọn vẹn 319 cặp ngoặc tiểu chú (85 ở Q.59 và 234 ở Q.60) và 0 ô vuông khuyết chữ. Bao quát Sơn Tổng Tự (quẻ Đại Súc), Côn Lôn tổ sơn, Ngũ Nhạc – Ngũ Trấn, Tứ Điều 28 Tú, Bắc – Nam Trực Lệ (8 phủ 2 châu 1 Đô Ty Bắc và 18 phủ châu Nam), 13 mục Q.59 cùng 37 mục Q.60 (34 thiên khảo tả – du ký cùng 3 mục tổng đồ – tự về Tây Sơn, Tiểu Tây Thiên, Tam Quan, Ngân Sơn Thiết Bích, Chung Sơn, Mao Sơn, Tề Sơn, Thiện Quyền, Trương Công, Đại Động, Thái Hồ 72 Phong, Suất Sơn Tam Thiên Tử Đô, Hoàng Sơn, Tề Vân, Cửu Hoa, Kim – Tiêu – Bắc Cố) và thiên biện Đồ Sơn – Kinh Sơn của Tống Liêm. Tủ sách Lịch Pháp – Phong Thủy.",
+  "bytes_utf8": 44556
+}
