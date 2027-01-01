@@ -4,6 +4,7 @@ import { activePerson, personLabel } from "../stores/userDataStore.js";
 import ActivePersonBar from "./ActivePersonBar.vue";
 import { kemMui, muiCua } from "../lib/dongHo.js";
 import { loiDeHieu } from "../lib/loiDeHieu.js";
+import { layHinhTuongQuai } from "../lib/batQuaiHinhTuong.js";
 
 function _hcError(e) {
   if (e?.status) return loiDeHieu(e.status, e.message);
@@ -37,6 +38,36 @@ const birthYear = ref(null); // tự lấy từ người đang xem (lá số); v
 const viTri = ref(null);
 const namQue = ref(null);    // năm-quẻ theo PHÉP 经世 (hệ duy nhất, mọi năm)
 const atoms = ref([]);
+
+const namQueDualCards = computed(() => {
+  const nq = namQue.value;
+  if (!nq) return [];
+  const upper = layHinhTuongQuai(nq.upper_trigram);
+  const lower = layHinhTuongQuai(nq.lower_trigram);
+  if (upper && lower && upper.ten === lower.ten) {
+    return [{
+      key: "same",
+      kicker: `Ngoại & Nội quái đồng khí · ${upper.ten} (${upper.nhan})`,
+      card: upper,
+    }];
+  }
+  const out = [];
+  if (upper) {
+    out.push({
+      key: "upper",
+      kicker: `Ngoại quái (bối cảnh ngoài) · ${upper.ten} (${upper.nhan})`,
+      card: upper,
+    });
+  }
+  if (lower) {
+    out.push({
+      key: "lower",
+      kicker: `Nội quái (nội lực trong) · ${lower.ten} (${lower.nhan})`,
+      card: lower,
+    });
+  }
+  return out;
+});
 
 // Người đang active = cùng lá số Tử Vi/Bát Tự → tự điền tuổi, không bắt gõ
 const personName = computed(() => (activePerson.value ? personLabel(activePerson.value).replace(/^👤\s*/, "") : ""));
@@ -315,8 +346,8 @@ watch(activePerson, () => { syncBirthFromPerson(); syncTbBirthFromPerson(); loca
     <div class="hc-card">
       <h3>🌌 Thời cuộc — Nguyên · Hội · Vận · Thế</h3>
       <p class="hc-hint">
-        Đặt một năm vào chu kỳ 129.600 năm của Thiệu Khang Tiết. Mốc quy chiếu (đoạn 以运经世
-        bộ trọn): Giáp Tý 304 CN = hội Ngọ 7 · vận 188 · thế 2245 · năm-quẻ 革 Cách.
+        Đặt một năm vào chu kỳ 129.600 năm của Thiệu Khang Tiết. Mốc quy chiếu (phép lồng tầng
+        Kinh Thế): Giáp Tý 304 CN = hội Ngọ 7 · vận 188 · thế 2245 · năm-quẻ Cách.
       </p>
       <div class="hc-form">
         <label>Năm <input type="number" v-model.number="year" min="-64815" max="64784" /></label>
@@ -347,6 +378,16 @@ watch(activePerson, () => { syncBirthFromPerson(); syncTbBirthFromPerson(); loca
             <strong>{{ namQue.han }} {{ namQue.viet }}</strong>
             <em>(phép Kinh Thế · thế-quẻ {{ namQue.the_que }} · kiểm 10/10 chính văn 304-313)</em></div>
           <div class="hc-pos-line hc-pending" v-else>Năm-quẻ: chưa có trong nguồn (ngoài 304–313 &amp; 2020–2103) — không suy diễn</div>
+          <div v-if="namQueDualCards.length" class="hc-dual-imagery" data-test="hoang-cuc-dual-imagery">
+            <article v-for="item in namQueDualCards" :key="item.key" class="hc-dual-card">
+              <p class="hc-dual-kicker">{{ item.kicker }}</p>
+              <div class="hc-dual-grid">
+                <p><strong>Thiên nhiên:</strong> {{ item.card.thien_nhien }}</p>
+                <p><strong>Đời sống 2027:</strong> {{ item.card.doi_song_2027 }}</p>
+              </div>
+              <p class="hc-dual-lai"><strong>Cách giữ nhịp:</strong> {{ item.card.cam_lai }}</p>
+            </article>
+          </div>
           <div class="hc-copy-row">
             <button type="button" class="hc-copy-btn" data-test="hc-copy-btn" @click="copyHoangCuc">
               Sao chép vị trí Hoàng Cực
@@ -753,6 +794,12 @@ watch(activePerson, () => { syncBirthFromPerson(); syncTbBirthFromPerson(); loca
 .hc-dv-orig { font-size: 0.78em; color: var(--read-text-dim); opacity: 0.85; }
 .hc-namque { color: var(--read-han); }
 .hc-namque em { color: var(--read-text-dim); font-size: .82rem; }
+.hc-dual-imagery { display: grid; gap: 10px; margin-top: 10px; }
+.hc-dual-card { padding: 10px 12px; border: 1px solid var(--read-border); border-radius: 8px; background: var(--read-bg-soft); }
+.hc-dual-card .hc-dual-kicker { margin: 0 0 6px; font-size: .78rem; font-weight: 700; color: var(--read-heading); }
+.hc-dual-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 8px 12px; }
+.hc-dual-card p { margin: 0; font-size: .86rem; line-height: 1.5; color: var(--read-text); }
+.hc-dual-card .hc-dual-lai { margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--read-rule); font-size: .82rem; color: var(--read-text-soft); }
 .hc-namque-flat { font-size: .8rem; color: var(--read-text-dim); margin: 2px 0 0 18px; }
 .hc-donam { margin-top: 14px; }
 .hc-donam-title { font-size: .9rem; font-weight: 600; color: var(--read-han); margin-bottom: 6px; }

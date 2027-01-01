@@ -288,6 +288,7 @@ it("hiển thị Cặp Hình Tượng Kép (decisions/0054) cho Bát Môn Trị 
   expect(card.textContent).toContain("Đời sống 2027:");
   expect(card.textContent).toContain("Cách giữ nhịp:");
   const vueSrc = fs.readFileSync(path.resolve(__dirname, "KyMonPanel.vue"), "utf8");
+  expect(vueSrc).not.toContain("奇門遁甲");
   expect(vueSrc.toLowerCase()).not.toMatch(/#6366f1|#8b5cf6|#a855f7|#7c3aed|#c4b5fd/);
   const dualRules = vueSrc.match(/\.km-dual-[^{]*\{[^}]*\}/g) || [];
   expect(dualRules.length).toBeGreaterThan(0);

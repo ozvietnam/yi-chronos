@@ -749,7 +749,7 @@ const catHungClass = (label) => {
     <section v-else class="km-intro">
       <h3>Giới thiệu trường phái</h3>
       <p>
-        <strong>Kỳ Môn Độn Giáp</strong> (奇門遁甲) là môn cổ thuật phức tạp nhất Đông phương,
+        <strong>Kỳ Môn Độn Giáp</strong> là môn cổ thuật phức tạp nhất Đông phương,
         cùng với <em>Thái Ất</em> và <em>Lục Nhâm</em> tạo thành <strong>tam đại cổ bốc</strong> Trung Hoa.
       </p>
       <p>

@@ -159,4 +159,51 @@ describe("HoangCucPanel", () => {
     expect(me).not.toContain("👤 👤");
     expect((me.match(/👤/g) || []).length).toBe(1);
   });
+
+  it("hiện 2 thẻ Cặp Hình Tượng Kép cho quẻ năm khác thượng/hạ, gộp 1 thẻ khi thuần quái và chặn __proto__ (0054)", async () => {
+    let payload = {
+      ...SAMPLE_THE_CUC,
+      nam_que: { han: "革", viet: "Cách", the_que: "Cách", upper_trigram: "Đoài", lower_trigram: "Ly" },
+    };
+    vi.stubGlobal("fetch", vi.fn(async (url) => {
+      const u = String(url);
+      if (u.includes("/api/hoang-cuc/the-cuc")) return { ok: true, status: 200, json: async () => payload };
+      if (u.includes("/api/hoang-cuc/timeline")) return { ok: true, status: 200, json: async () => ({ status: "ok", marks: [] }) };
+      return { ok: true, status: 200, json: async () => ({}) };
+    }));
+    const { default: HoangCucPanel } = await import("./HoangCucPanel.vue");
+    app = createApp(HoangCucPanel);
+    app.mount(host);
+    await flush();
+
+    const hint = host.querySelector(".hc-hint")?.textContent || "";
+    expect(/[\u4e00-\u9fff]/.test(hint)).toBe(false);
+    let cards = host.querySelectorAll('[data-test="hoang-cuc-dual-imagery"] .hc-dual-card');
+    expect(cards.length).toBe(2);
+    expect(cards[0].textContent).toContain("Ngoại quái (bối cảnh ngoài) · Đoài");
+    expect(cards[1].textContent).toContain("Nội quái (nội lực trong) · Ly");
+    expect(cards[0].textContent).toContain("Thiên nhiên:");
+    expect(cards[0].textContent).toContain("Đời sống 2027:");
+    expect(cards[0].textContent).toContain("Cách giữ nhịp:");
+
+    payload = {
+      ...SAMPLE_THE_CUC,
+      nam_que: { han: "乾", viet: "Càn", the_que: "Càn", upper_trigram: "Càn", lower_trigram: "Càn" },
+    };
+    host.querySelector(".hc-form button").click();
+    await flush();
+    cards = host.querySelectorAll('[data-test="hoang-cuc-dual-imagery"] .hc-dual-card');
+    expect(cards.length).toBe(1);
+    expect(cards[0].textContent).toContain("Ngoại & Nội quái đồng khí · Càn");
+
+    payload = {
+      ...SAMPLE_THE_CUC,
+      nam_que: { han: "x", viet: "x", upper_trigram: "__proto__", lower_trigram: "constructor" },
+    };
+    host.querySelector(".hc-form button").click();
+    await flush();
+    expect(host.querySelector('[data-test="hoang-cuc-dual-imagery"]')).toBeNull();
+    expect(host.textContent).not.toContain("[object Object]");
+    expect(host.textContent).not.toContain("[native code]");
+  });
 });
