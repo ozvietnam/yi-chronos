@@ -32,9 +32,9 @@ def test_bao_menh_pdf_invalid_birth_returns_422_without_traceback() -> None:
     assert "/Users/" not in resp_tz.text
 
 
-def test_bao_menh_pdf_unexpected_error_returns_500_without_traceback_or_paths() -> None:
+def test_bao_menh_pdf_unexpected_error_returns_500_without_traceback_or_paths(caplog) -> None:
     client = TestClient(app)
-    with patch(
+    with caplog.at_level("ERROR"), patch(
         "engine.bat_tu.bao_menh_pdf.generate_bao_menh_pdf",
         side_effect=RuntimeError("boom /Users/secret/path/file.py"),
     ):
@@ -48,6 +48,10 @@ def test_bao_menh_pdf_unexpected_error_returns_500_without_traceback_or_paths() 
     assert "/Users/" not in body, body
     assert "boom" not in body, body
     assert resp.json().get("detail") == "Không thể tạo báo cáo PDF lúc này."
+    assert "RuntimeError" in caplog.text
+    assert "boom" not in caplog.text
+    assert "/Users/secret" not in caplog.text
+    assert "Traceback" not in caplog.text
 
 
 def test_bao_menh_pdf_content_disposition_sanitizes_filename() -> None:

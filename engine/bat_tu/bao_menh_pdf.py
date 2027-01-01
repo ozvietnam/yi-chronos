@@ -222,8 +222,20 @@ def _render_md_bold(s: str) -> str:
     return s
 
 
-def _compose_cover(birth: str, gender: str, tu_tru: dict) -> str:
+def _now_in_tz(timezone: str) -> datetime:
+    """Lấy thời điểm hiện tại theo đúng múi giờ người xem (tránh lệch ngày/năm UTC)."""
+    from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+    from core import doi_gio
+
+    try:
+        return datetime.now(ZoneInfo(doi_gio.mui_hien_tai(timezone or "Asia/Ho_Chi_Minh")))
+    except (ZoneInfoNotFoundError, ValueError, KeyError):
+        return datetime.now(ZoneInfo("UTC"))
+
+
+def _compose_cover(birth: str, gender: str, tu_tru: dict, issued_at: datetime | None = None) -> str:
     p = tu_tru["pillars"]
+    ts = issued_at if issued_at is not None else _now_in_tz("Asia/Ho_Chi_Minh")
     return f"""
 <div class="cover">
   <h1>📜 Báo Mệnh Bát Tự</h1>
@@ -249,7 +261,7 @@ def _compose_cover(birth: str, gender: str, tu_tru: dict) -> str:
   <div class="meta">
     <b>Sinh thần</b>: {_safe_text(birth)} ({_safe_text(gender)})<br>
     <b>Nhật Chủ</b>: {_safe_text(tu_tru['day_master']['stem'])} ({_safe_text(tu_tru['day_master']['element'])})<br>
-    <b>Ngày phát hành</b>: {datetime.now().strftime('%d/%m/%Y %H:%M')}
+    <b>Ngày phát hành</b>: {ts.strftime('%d/%m/%Y %H:%M')}
   </div>
   <div class="paradigm-quote">
     Bản này đọc cấu trúc của lá số theo hệ quy chiếu cổ truyền. Nó không đoán trước việc gì sẽ xảy ra,
@@ -681,17 +693,20 @@ def compose_bao_menh_html(
     )
     from engine.ha_lac import cast_ha_lac, compose_ha_lac_luan_giai
 
+    # Cast trước để múi giờ không hợp lệ fail-fast (HTTP 422), sau đó lấy giờ theo đúng múi giờ người xem.
+    state = cast_bat_tu(birth_datetime_local=birth_datetime_local,
+                        timezone=timezone, gender=gender)
+    now_local = _now_in_tz(timezone)
+
     # Auto-compute current_age
     if current_age is None:
         try:
             birth_year = int(birth_datetime_local[:4])
-            current_age = datetime.now().year - birth_year
+            current_age = now_local.year - birth_year
         except (ValueError, IndexError):
             current_age = None
 
-    # Cast + analyze all
-    state = cast_bat_tu(birth_datetime_local=birth_datetime_local,
-                        timezone=timezone, gender=gender)
+    # Analyze all
     luan = compose_luan_giai(state, current_age=current_age)
     luu_nien = analyze_luu_nien(state, current_age=current_age)
     hon_nhan = analyze_hon_nhan(state)
@@ -713,7 +728,7 @@ def compose_bao_menh_html(
 
     # Compose body
     body_parts = [
-        _compose_cover(birth_datetime_local, gender, state["tu_tru"]),
+        _compose_cover(birth_datetime_local, gender, state["tu_tru"], issued_at=now_local),
         _compose_plain_dual_block(state),
         _compose_luan_giai_section(luan),
         _compose_luu_nien_section(luu_nien),
@@ -753,7 +768,7 @@ def compose_bao_menh_html(
         # Citation footer
         '<div class="footer-citation">',
         '<b>Hệ quy chiếu</b>: Tứ Trụ và Hà Lạc Lý Số cổ truyền.',
-        f'<br>YI-CHRONOS lập ngày {datetime.now().strftime("%Y-%m-%d %H:%M")}',
+        f'<br>YI-CHRONOS lập ngày {now_local.strftime("%Y-%m-%d %H:%M")}',
         '</div>',
     ]
     body = "\n".join(body_parts)

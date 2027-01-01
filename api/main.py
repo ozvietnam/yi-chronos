@@ -2487,7 +2487,7 @@ def bat_tu_bao_menh_pdf(request: BatTuBaoMenhPDFRequest):
             detail="Ngày giờ sinh hoặc tham số không hợp lệ.",
         ) from exc
     except Exception as exc:
-        logging.getLogger(__name__).exception("Lỗi tạo Báo Mệnh PDF")
+        logging.getLogger(__name__).error("Lỗi tạo Báo Mệnh PDF: %s", type(exc).__name__)
         raise HTTPException(
             status_code=500,
             detail="Không thể tạo báo cáo PDF lúc này.",
