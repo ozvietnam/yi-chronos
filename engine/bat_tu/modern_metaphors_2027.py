@@ -92,7 +92,7 @@ _MODERN_MATRIX: dict[str, tuple[tuple[str, str], ...]] = {
         ("Bếp trung tâm chuẩn bị thực đơn", "Cắt gọn đầu việc trùng lặp để ca làm luôn mượt."),
         ("Bồn lọc đất sinh học trời nồm", "Mở van thoát nước phụ tránh giữ quá nhiều tồn đọng."),
         ("Hệ nhà màng giữ ẩm sáng hè", "Phun sương đều nhịp giúp cây không héo đột ngột."),
-        ("Nông trại đô thị dưới nắng đứng", "Tập trung chăm gốc bền hơn chạy theo sản lượng nóng."),
+        ("Nông trại đô thị dưới nắng đứng", "Tập trung chăm gốc bền hơn chạy theo tốc độ nóng."),
         ("Kho bảo quản rau củ chiều oi", "Giữ luồng khí mát nhẹ giúp chất lượng luôn đồng đều."),
         ("Sân phơi nông sản gió thu dịu", "Sắp gọn từng mẻ nhỏ để thu hoạch trọn thành quả."),
         ("Vườn kính giữ nhiệt tiết se lạnh", "Tạo không khí ấm áp qua những đầu việc vừa sức."),
@@ -155,7 +155,7 @@ _MODERN_MATRIX: dict[str, tuple[tuple[str, str], ...]] = {
         ("Bình điều ẩm phòng đọc cuối thu", "Duy trì uống nước đều và ngủ đúng giờ cơ bản."),
         ("Đường ống dẫn ấm đầu mùa rét", "Chia sẻ sớm điều vướng giúp áp lực tan nhẹ nhanh."),
         ("Bộ sưởi hơi dịu giữa đêm băng", "Ưu tiên sự hiện diện ấm áp hơn tranh luận lý lẽ."),
-        ("Bồn tích nước sạch chờ rạng xuân", "Từng giọt đều đặn gom thành dòng nguồn bền cho năm mới."),
+        ("Bồn tích nước sạch chờ rạng xuân", "Từng giọt đều đặn gom thành nguồn nước bền cho năm mới."),
     ),
 }
 

@@ -514,6 +514,17 @@ export function castBatTu({ birthDatetimeLocal, timezone = muiCua(birthDatetimeL
   });
 }
 
+export function batTuHolistic({ birthDatetimeLocal, timezone = muiCua(birthDatetimeLocal), gender = "nam" }) {
+  return request(`/api/bat-tu/holistic`, {
+    method: "POST",
+    body: JSON.stringify({
+      birth_datetime_local: birthDatetimeLocal,
+      timezone,
+      gender,
+    }),
+  });
+}
+
 export function batTuLuanGiai({
   birthDatetimeLocal,
   timezone = muiCua(birthDatetimeLocal),
