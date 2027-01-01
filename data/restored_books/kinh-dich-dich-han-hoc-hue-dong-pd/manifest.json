@@ -1,0 +1,25 @@
+{
+  "book_id": "kinh-dich-dich-han-hoc-hue-dong-pd",
+  "title_vi": "Dịch Hán Học — 8 Quyển Tứ Khố (Huệ Đống · Biện Chính Ngũ Gia Hán Dịch)",
+  "title_orig": "易漢學（欽定四庫全書本 · 清惠棟撰 · 八卷）",
+  "author": "Huệ Đống (Trường Châu · gia học bốn đời họ Huệ · Thanh sơ)",
+  "year": "Thanh (Càn Long · thu Tứ Khố tháng 10 năm 1781)",
+  "school": "chu_dich",
+  "subject_id": "kinh_dich",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "source_of_record": "https://zh.wikisource.org/wiki/%E6%98%93%E6%BC%A2%E5%AD%B8_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "source_url": "https://zh.wikisource.org/wiki/%E6%98%93%E6%BC%A2%E5%AD%B8_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "extractor": "lop_chu",
+  "pages": 10,
+  "total_pages": 10,
+  "total_chunks_source": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 26119,
+  "notes_vi": "Phục dựng trọn vẹn Đề Yếu Càn Long 46, Nguyên Tự họ Huệ và toàn bộ 8 quyển Dịch Hán Học: Mạnh Hỷ (Quái Khí 6 ngày 7 phân · Thất Nhật Lai Phục), Ngu Phiên (Nguyệt Thể Nạp Giáp · 327 Tượng), Kinh Phòng & Can Bảo (Bát Cung · Ngũ Hành Lục Tình · Chiêm Hầu), Trịnh Huyền (Hào Thần · 12 Luật Lữ), Tuân Sảng (Càn Thăng Khôn Giáng · 31 Dật Tượng Cửu Gia) và Quyển 8 Biện Chính Hà Đồ – Lạc Thư – Tiên Thiên – Thái Cực."
+}

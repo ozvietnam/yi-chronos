@@ -1,0 +1,20 @@
+{
+  "book_id": "ha-lac-dich-vi-can-tac-do-pd",
+  "title_vi": "Dịch Vĩ · Càn Tạc Độ Toàn Tập — Trịnh Huyền Chú (Tứ Khố Toàn Thư)",
+  "title_orig": "易緯乾鑿度（卷上 · 卷下 — 漢鄭玄注，四庫全書本）",
+  "author": "Dịch Vĩ cổ văn · Trịnh Huyền (Khang Thành, 127–200) chú",
+  "school": "ha_lac",
+  "subject_id": "ha_lac_hoang_cuc",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "source_url": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%E4%B9%BE%E9%91%BF%E5%BA%A6_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "bytes_utf8": 31763,
+  "language": "vi"
+}

@@ -1,0 +1,20 @@
+{
+  "book_id": "bat-tu-than-phong-thong-khao-truong-nam-pd",
+  "title_vi": "Thần Phong Thông Khảo Mệnh Lý Chính Tông (Bình chú Trương Nam)",
+  "title_orig": "神峰通考（命理正宗）",
+  "author": "Trương Nam (hiệu Lâm Xuyên Tây Khê Dật Tẩu, con là Hy Văn biên tập)",
+  "school": "bat_tu",
+  "subject_id": "bat_tu",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "source_url": "https://zh.wikisource.org/wiki/%E7%A5%9E%E5%B3%B0%E9%80%9A%E8%80%83",
+  "bytes_utf8": 44148,
+  "language": "vi"
+}

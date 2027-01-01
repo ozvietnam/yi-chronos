@@ -1,0 +1,23 @@
+{
+  "book_id": "mai-hoa-boc-phap-tuong-khao-ho-hu-pd",
+  "title_vi": "Bốc Pháp Tường Khảo — 8 Quyển Quy Bốc Cổ Pháp & Ngọc Linh Bí Bản (Hồ Hú)",
+  "title_orig": "卜法詳考 (文淵閣四庫全書本 · 第八〇八冊 · 八卷)",
+  "author": "Hồ Hú (Lễ Bộ Thị Lang, Triều Thanh) — Tứ Khố Tập 808",
+  "year": "Càn Long 46 (1781)",
+  "subject": "mai_hoa_luc_hao",
+  "school": "mai_hoa",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E5%8D%9C%E6%B3%95%E8%A9%B3%E8%80%83_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 25757,
+  "notes_vi": "Bản hiệu khảo trọn vẹn 8 Quyển Bốc Pháp Tường Khảo của Lễ Bộ Thị Lang Hồ Hú (Thanh) theo Văn Uyên Các Tứ Khố Toàn Thư Tập 808: hệ thống 6 giống rùa Chu Lễ (Linh·Dịch·Quả·Lôi·Liệp·Nhược), chứng minh Thu lấy Xuân sửa bác tục đốt rùa sống, Sử Ký Quy Sách Truyện, Toàn Tứ Tam Đồ (Ngọc·Ngõa·Nguyên), Ngọc Linh Bí Bản Ngô Trung (Thiên Lý Lộ, 4 hạng rùa Vương·Tướng·Phán·Tương, Tam Nhất Hoàn 1 lượng than 3 tiền chì, bàn Ngũ Hành), mở 6 việc trên Yêu Kim–Đâu Tài, Thập Can 6 hào cùng Hồng Phạm Ngũ Hình Hóa Long–Tiễn Phát Ly Cung."
+}

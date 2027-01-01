@@ -1,0 +1,23 @@
+{
+  "book_id": "ha-lac-nguyen-bao-kinh-truyen-va-tong-nghia-pd",
+  "title_vi": "Nguyên Bao Kinh Truyện (5 Quyển) & Nguyên Bao Số Tổng Nghĩa (2 Quyển)",
+  "title_orig": "元包經傳 (五卷) · 元包數總義 (二卷) — 文淵閣四庫全書本 · 第八〇三冊",
+  "author": "Vệ Nguyên Tung (Bắc Chu) · Tô Nguyên Minh · Lý Giang · Trương Hành Thành — Tứ Khố Tập 803",
+  "year": "Thiệu Hưng 30 (1160) / Càn Long 46 (1781)",
+  "subject": "ha_lac_hoang_cuc",
+  "school": "ha_lac",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E5%85%83%E5%8C%85%E7%B6%93%E5%82%B3_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 25399,
+  "notes_vi": "Bản hiệu khảo trọn vẹn Nguyên Bao Kinh Truyện (5 Quyển: Vệ Nguyên Tung Bắc Chu soạn, Tô Nguyên Minh truyền, Lý Giang chú, Vi Hán Khanh thích âm) hợp cùng Nguyên Bao Số Tổng Nghĩa (2 Quyển, Trương Hành Thành 1160) theo Văn Uyên Các Tứ Khố Toàn Thư Tập 803: phục nguyên trật tự Quy Tàng khởi Khôn, Thiếu trước Trường sau, phép gieo 36 cọng Thái Âm điệp 3 lưu 24, 14 biến giữ hào Thượng bất biến, Tổng Quái 360 + Quy Kỳ 216 = 576, phép 30 lần hằng số Tiên Thiên (86.400 và 43.200) và chênh 55 − 36 = 19 vật nhuận."
+}

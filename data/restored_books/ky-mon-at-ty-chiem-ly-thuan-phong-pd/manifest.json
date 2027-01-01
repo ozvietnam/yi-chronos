@@ -1,0 +1,20 @@
+{
+  "book_id": "ky-mon-at-ty-chiem-ly-thuan-phong-pd",
+  "title_vi": "Ất Tỵ Chiêm — Toàn Bộ 10 Quyển · 100 Thiên (Lý Thuần Phong · Triều Đường)",
+  "title_orig": "乙巳占（十卷一百篇 · 唐李淳風撰）",
+  "author": "Lý Thuần Phong [602–670] (Đường Trinh Quán năm thứ 3 Kỷ Sửu · 629)",
+  "school": "thai_at",
+  "subject_id": "ky_mon_thai_at",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "source_url": "https://zh.wikisource.org/wiki/%E4%B9%99%E5%B7%B3%E5%8D%A0",
+  "bytes_utf8": 38280,
+  "language": "vi"
+}

@@ -1,0 +1,23 @@
+{
+  "book_id": "ha-lac-quan-vat-ngoai-thien-dien-nghia-pd",
+  "title_vi": "Hoàng Cực Kinh Thế Quan Vật Ngoại Thiên Diễn Nghĩa — 9 Quyển (Trương Hành Thành)",
+  "title_orig": "皇極經世觀物外篇衍義 (四庫全書本 · 九卷)",
+  "author": "Trương Hành Thành (Nam Tống) — Văn Uyên Các Tứ Khố Toàn Thư Tập 804",
+  "year": "Càn Long 46 (1781)",
+  "subject": "ha_lac_hoang_cuc",
+  "school": "ha_lac",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%E8%A7%80%E7%89%A9%E5%A4%96%E7%AF%87%E8%A1%8D%E7%BE%A9_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 27748,
+  "notes_vi": "Bản hiệu khảo trọn vẹn 9 Quyển Hoàng Cực Kinh Thế Quan Vật Ngoại Thiên Diễn Nghĩa của Trương Hành Thành (Nam Tống) theo Văn Uyên Các Tứ Khố Toàn Thư Tập 804 (kèm Nguyên Tự & Đề Yếu 1781 phục dựng từ Vĩnh Lạc Đại Điển): đính chính thứ tự Ngoại Thiên với Nội Thiên, phục hồi hai tiết số học Cấu–Phục bị mất, Tài Phương Vi Viên (6 biến 360) & Phân Đại Vi Tiểu (4 biến 256), Dùng Số 252 & Thực Dụng 264 hào, Biến Quái Đồ 30 cặp Lý Đĩnh Chí, Tâm Bảo Lạc–Mệnh Môn (7 Tạng), và ngưỡng dừng 7/10 bảo toàn gốc Thể–Dụng."
+}

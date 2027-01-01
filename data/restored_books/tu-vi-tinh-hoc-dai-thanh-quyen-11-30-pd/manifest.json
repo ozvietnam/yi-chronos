@@ -1,0 +1,25 @@
+{
+  "book_id": "tu-vi-tinh-hoc-dai-thanh-quyen-11-30-pd",
+  "title_vi": "Khâm Định Tinh Học Đại Thành — Quyển 11–30 (Tứ Khố · Tam Thần Thông Tải & Kiều Ao)",
+  "title_orig": "欽定四庫全書 · 星學大成 (卷十一至卷三十)",
+  "author": "Vạn Dân Anh (Dục Ngô tiên sinh · Tiến sĩ Gia Tĩnh 1550)",
+  "year": "Minh (Gia Tĩnh Quý Hợi 1563 · hiệu đính Tứ Khố 1781)",
+  "school": "tu_vi",
+  "subject_id": "tu_vi",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "source_of_record": "https://zh.wikisource.org/wiki/%E6%98%9F%E5%AD%B8%E5%A4%A7%E6%88%90_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "source_url": "https://zh.wikisource.org/wiki/%E6%98%9F%E5%AD%B8%E5%A4%A7%E6%9B%B8%E6%88%90_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "extractor": "lop_chu",
+  "pages": 10,
+  "total_pages": 10,
+  "total_chunks_source": 23,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 27317,
+  "notes_vi": "Phục dựng trọn vẹn 20 quyển cuối (Quyển 11–30) kèm Đề Yếu Càn Long 46, Tự 1563 và Phàm Lệ: Thập Nhị Cung An Mệnh Luận (Tý–Hợi), Nhập Cốt Tiên Cơ Vọng Đẩu Kinh (Đỗ Dĩ Tín · Hà Kỳ Tuấn), Tam Thần Thông Tải Q.14–22 kèm Tích Nhật Toán Pháp 11 Diệu, Tổng Quy Tử Phủ (Đinh Vô Cữu), Đường Nhất Hàng Thập Lục Lưỡng Kim & Ngũ Tinh Bí Văn (Thai Nguyên), Điện Giá Bích Ngọc Chân Kinh, Trích Kim Toái Ngọc, Lưu Niên Đảo Hạn, Đặng Thái Sử Kiều Ao Kinh và Định Quang Duật Thiên Cơ Uyên Vi (Tam Minh Nhất Ám · Nhị Minh Tam Ám), hoàn tất đủ 30 quyển bộ sách."
+}

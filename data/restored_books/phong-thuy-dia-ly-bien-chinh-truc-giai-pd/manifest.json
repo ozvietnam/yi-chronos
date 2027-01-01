@@ -1,0 +1,20 @@
+{
+  "book_id": "phong-thuy-dia-ly-bien-chinh-truc-giai-pd",
+  "title_vi": "Địa Lý Biện Chính Trực Giải (Tưởng Đại Hồng · Chương Trọng Sơn)",
+  "title_orig": "地理辨正直解（青囊經 · 青囊序）",
+  "author": "Tưởng Bình Giai Đại Hồng bổ truyền · Vô Tâm Đạo Nhân Chương Trọng Sơn trực giải (1821)",
+  "school": "phong_thuy",
+  "subject_id": "lich_phong_thuy",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "source_url": "https://zh.wikisource.org/wiki/%E5%9C%B0%E7%90%86%E8%BE%A8%E6%AD%A3",
+  "bytes_utf8": 34411,
+  "language": "vi"
+}

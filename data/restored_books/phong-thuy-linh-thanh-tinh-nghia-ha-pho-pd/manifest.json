@@ -1,0 +1,20 @@
+{
+  "book_id": "phong-thuy-linh-thanh-tinh-nghia-ha-pho-pd",
+  "title_vi": "Linh Thành Tinh Nghĩa — Hình Khí & Lý Khí (Hà Phổ · Lưu Cơ Chú, Tứ Khố 0808)",
+  "title_orig": "靈城精義（二卷 · 題南唐何溥撰 · 劉基注，文淵閣四庫全書第808冊）",
+  "author": "Đề Nam Đường Hà Phổ [Lệnh Thông] soạn · Lưu Cơ chú (Tứ Khố giám định đời Minh)",
+  "school": "phong_thuy",
+  "subject_id": "lich_phong_thuy",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "source_url": "https://zh.wikisource.org/wiki/%E9%9D%88%E5%9F%8E%E7%B2%BE%E7%BE%A9_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "bytes_utf8": 35128,
+  "language": "vi"
+}

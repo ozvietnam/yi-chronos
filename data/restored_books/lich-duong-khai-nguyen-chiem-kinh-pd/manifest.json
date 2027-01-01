@@ -1,0 +1,20 @@
+{
+  "book_id": "lich-duong-khai-nguyen-chiem-kinh-pd",
+  "title_vi": "Đường Khai Nguyên Chiêm Kinh — 120 Quyển Tinh Hoa (Cù Đàm Tất Đạt · Tứ Khố Toàn Thư)",
+  "title_orig": "唐開元占經（一百二十卷 · 唐瞿曇悉達撰，文淵閣四庫全書第807冊）",
+  "author": "Cù Đàm Tất Đạt [Triều Đường, Thái Sử Giám · Khai Nguyên 718–729] · Ấn bản Vạn Lịch Đinh Tỵ [1617]",
+  "school": "lich_phong_thuy",
+  "subject_id": "lich_phong_thuy",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "source_url": "https://zh.wikisource.org/wiki/%E5%94%90%E9%96%8B%E5%85%83%E5%8D%A0%E7%B6%93_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "bytes_utf8": 37734,
+  "language": "vi"
+}

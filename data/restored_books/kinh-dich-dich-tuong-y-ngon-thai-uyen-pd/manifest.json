@@ -1,0 +1,25 @@
+{
+  "book_id": "kinh-dich-dich-tuong-y-ngon-thai-uyen-pd",
+  "title_vi": "Dịch Tượng Ý Ngôn — 1 Quyển Tứ Khố (Thái Uyên · Nghĩa Lý & Hỗ Thể)",
+  "title_orig": "易象意言（欽定四庫全書本 · 宋蔡淵撰 · 一卷）",
+  "author": "Thái Uyên (con trưởng Thái Nguyên Định · anh Thái Trầm · môn nhân Chu Hy)",
+  "year": "Tống (khôi phục từ Vĩnh Lạc Đại Điển · Tứ Khố tháng 5 năm 1781)",
+  "school": "chu_dich",
+  "subject_id": "kinh_dich",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "source_of_record": "https://zh.wikisource.org/wiki/%E6%98%93%E8%B1%A1%E6%84%8F%E8%A8%80_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "source_url": "https://zh.wikisource.org/wiki/%E6%98%93%E8%B1%A1%E6%84%8F%E8%A8%80_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "extractor": "lop_chu",
+  "pages": 10,
+  "total_pages": 10,
+  "total_chunks_source": 2,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 24708,
+  "notes_vi": "Phục dựng trọn vẹn Đề Yếu Càn Long 46 (khôi phục từ Vĩnh Lạc Đại Điển bản bị Kinh Nghĩa Khảo ghi đã mất) cùng toàn văn 1 quyển Dịch Tượng Ý Ngôn của Thái Uyên: 6-7-8-9 Tiến Thoái, Hỗ Thể tự nhiên, Hà Đồ 1-10 và chữ 5, Đối Đãi vs Lưu Hành (Tiên–Hậu Thiên), Dương Hồn biến – Âm Phách bất biến, 10 hiện tượng khí tượng, 11 phép thủ nghĩa 384 hào, 5 nghĩa Vô Cữu, Tham Ngũ Thác Tống và phản biện Vong Ngôn Vong Tượng."
+}

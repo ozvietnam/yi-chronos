@@ -1,0 +1,20 @@
+{
+  "book_id": "ha-lac-quan-vat-ngoai-thien-thieu-ung-pd",
+  "title_vi": "Hoàng Cực Kinh Thế Thư — Quan Vật Ngoại Thiên (Quyển 13–14, Thiệu Ung)",
+  "title_orig": "欽定四庫全書 · 皇極經世書（卷十三 · 卷十四：觀物外篇上 · 下）",
+  "author": "Thiệu Ung (Bắc Tống · Khâm Định Tứ Khố Toàn Thư bản)",
+  "school": "hoang_cuc",
+  "subject_id": "ha_lac_hoang_cuc",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "source_url": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%E6%9B%B8_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "bytes_utf8": 35913,
+  "language": "vi"
+}

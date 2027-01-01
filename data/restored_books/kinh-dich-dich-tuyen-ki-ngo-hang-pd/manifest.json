@@ -1,0 +1,23 @@
+{
+  "book_id": "kinh-dich-dich-tuyen-ki-ngo-hang-pd",
+  "title_vi": "Dịch Tuyền Ki (Tuyền Cơ) — 3 Quyển · 27 Thiên Biện Thoán & Hỗ Thể (Ngô Hàng)",
+  "title_orig": "易璇璣 (三卷 · 二十七篇) — 文淵閣四庫全書本",
+  "author": "Ngô Hàng (tự Đức Viễn, Nam Tống 1146) — Tứ Khố Toàn Thư",
+  "year": "Thiệu Hưng 16 (1146) / Càn Long 46 (1781)",
+  "subject": "kinh_dich",
+  "school": "dich_hoc",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E6%98%93%E7%92%87%E7%92%8E_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 32563,
+  "notes_vi": "Bản hiệu khảo trọn vẹn 3 Quyển · 27 Thiên Dịch Tuyền Ki (còn đọc Dịch Tuyền Cơ) của Ngô Hàng dâng triều đình Nam Tống năm Thiệu Hưng 16 (1146) theo Văn Uyên Các Tứ Khố Toàn Thư: lấy Quán Thoán làm sao Tuyền Ki điều khiển đại vận, kiểm kê 55/64 quẻ Quý Trung, minh định Sơ–Thượng có vị và Tiệm·Kiển·Gia Nhân·Ký Tế đắc vị, giải mã 4 phép biến, Luận Dưỡng, Hình ngục lấy Ly (cải chính chữ Thiên thành Nhi ở Khuê 6/3), Xuất sư lấy Khôn·Phạt lấy Ly, Ngũ Thông và bảng Thông Chứng từ khóa, Thích Quái 640 chữ Thoán từ, Tồn Hỗ Thể và bác thuyết Trụ–Văn Vương ở Đông–Tây Lân."
+}

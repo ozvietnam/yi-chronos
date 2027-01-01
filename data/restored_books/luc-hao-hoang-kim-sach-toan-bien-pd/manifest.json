@@ -1,0 +1,23 @@
+{
+  "book_id": "luc-hao-hoang-kim-sach-toan-bien-pd",
+  "title_vi": "Hoàng Kim Sách Toàn Biên — Tổng Đoán Thiên Kim Phú & 33 Tiêu Mục Lục Hào",
+  "title_orig": "黃金策全篇 (卜筮正宗本 · 總斷千金賦 · 30專章 · 附船家宅與何知章)",
+  "author": "Đề Minh · Lưu Cơ (Lưu Bá Ôn) — Bản Bốc Phệ Chính Tông",
+  "year": "Đời Minh (truyền bản Bốc Phệ Chính Tông)",
+  "subject": "mai_hoa_luc_hao",
+  "school": "luc_hao",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E9%BB%83%E9%87%91%E7%AD%96",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 31736,
+  "notes_vi": "Bản hiệu khảo trọn vẹn 33 tiêu mục Hoàng Kim Sách Toàn Biên theo bản Bốc Phệ Chính Tông: Tổng Đoán Thiên Kim Phú (kèm 13 lệ hạn ứng, Phi Phục, Nhật Nguyệt Tuế Thân, Lục Thú), 30 chuyên mục chiêm đoán thực hành (Thiên Thời, Niên Thời, Quốc Triều, Chinh Chiến, Thân Mệnh, Hôn Nhân kèm đính chính Dụng Thần, Sản Dục, Bệnh Lý, Cầu Tài kèm chú Huynh khắc Thế, Gia Trạch Lục Hào Sưu Tinh, Tân Tăng Đậu Chẩn tới Xướng Gia), cùng Phụ 1 Thuyền Gia Trạch Chương và Phụ 2 Hà Tri Chương."
+}

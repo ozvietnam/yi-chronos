@@ -1,0 +1,25 @@
+{
+  "book_id": "kinh-dich-y-xuyen-dich-truyen-trinh-di-pd",
+  "title_vi": "Y Xuyên Dịch Truyện — Trình Di (Bản Tứ Khố Toàn Thư 4 Quyển)",
+  "title_orig": "伊川易傳（欽定四庫全書本 · 宋程頤撰 · 四卷）",
+  "author": "Trình Di (Y Xuyên tiên sinh · Bắc Tống)",
+  "year": "Bắc Tống (Nguyên Tự 1099 · hiệu đính Bì Lăng sau 1107 · Tứ Khố 1781)",
+  "school": "chu_dich",
+  "subject_id": "kinh_dich",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "source_of_record": "https://zh.wikisource.org/wiki/%E4%BC%8A%E5%B7%9D%E6%98%93%E5%82%B3_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "source_url": "https://zh.wikisource.org/wiki/%E4%BC%8A%E5%B7%9D%E6%98%93%E5%82%B3_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "extractor": "lop_chu",
+  "pages": 10,
+  "total_pages": 10,
+  "total_chunks_source": 7,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 29708,
+  "notes_vi": "Phục dựng trọn vẹn 7 thiên Tứ Khố Đề Yếu (tháng 10 Càn Long 46), Ngự Chế Đề Tống Bản Chu Dịch Trình Truyện, Nguyên Tự năm Nguyên Phù Kỷ Mão 1099 (Thể Dụng Nhất Nguyên · Hiển Vi Vô Gian) và toàn bộ 4 quyển giải trọn 64 quẻ Thượng–Hạ Kinh theo thể Vương Bật gắn Tự Quái đầu mỗi quẻ kiểu Lý Đỉnh Tộ, làm rõ lý thuyết Tùy Thời Biến Dịch, Tập Khảm, Cấn Chỉ Vô Ngã, Tổn Ích trị đạo, Trí Mệnh Toại Chí và Từ điển 4 cột."
+}

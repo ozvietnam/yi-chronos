@@ -1,0 +1,25 @@
+{
+  "book_id": "kinh-dich-chu-dich-ban-nghia-chu-hy-pd",
+  "title_vi": "Chu Dịch Bản Nghĩa — Chu Hy (Bản Tứ Khố Toàn Thư · Tống Khắc 1265)",
+  "title_orig": "周易本義（欽定四庫全書本 · 宋朱熹撰 · 咸淳乙丑吳革刊本）",
+  "author": "Chu Hy (Chu Tử · Nam Tống · bản Ngô Cách san năm 1265 · Lưu Hoành hiệu chính)",
+  "year": "Nam Tống (bản Ngô Cách Hàm Thuần 1265 · hiệu đính Tứ Khố 1781)",
+  "school": "chu_dich",
+  "subject_id": "kinh_dich",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "source_of_record": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%E6%9C%AC%E7%BE%A9_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "source_url": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%E6%9C%AC%E7%BE%A9_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "extractor": "lop_chu",
+  "pages": 10,
+  "total_pages": 10,
+  "total_chunks_source": 9,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 30574,
+  "notes_vi": "Phục dựng trọn vẹn 9 thiên gồm Tứ Khố Đề Yếu (tháng 11 Càn Long 46), Bản Nghĩa Tự, Cửu Đồ (gồm Quái Biến Đồ), Quái Ca, Thệ Nghi 18 biến và trọn 4 quyển Thượng Hạ Kinh · Hệ Từ · Thuyết Quái · Tự Quái · Tạp Quái theo bản Tống Hàm Thuần Ất Sửu 1265 của Ngô Cách do Lưu Hoành hiệu chính, phục hồi cổ văn Kinh 2 Truyện 10 cùng bản đối chiếu song hành Y Xuyên Dịch Truyện và Từ điển 4 cột."
+}

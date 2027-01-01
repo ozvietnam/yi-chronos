@@ -1,0 +1,25 @@
+{
+  "book_id": "ha-lac-dich-vi-can-khon-tac-do-pd",
+  "title_vi": "Càn Khôn Tạc Độ — Dịch Vĩ Hai Quyển Thượng Hạ (Tứ Khố Toàn Thư)",
+  "title_orig": "乾坤鑿度（欽定四庫全書本 · 上下二卷）",
+  "author": "Đề danh Bào Hy · Công Tôn Hiên Viên · Thương Hiệt (Tống Nguyên Hựu khảo xuất)",
+  "year": "Tống Nguyên Hựu (hiệu đính Tứ Khố 1773)",
+  "school": "ha_lac",
+  "subject_id": "ha_lac_hoang_cuc",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "source_of_record": "https://zh.wikisource.org/wiki/%E4%B9%BE%E5%9D%A4%E9%91%BF%E5%BA%A6_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "source_url": "https://zh.wikisource.org/wiki/%E4%B9%BE%E5%9D%A4%E9%91%BF%E5%BA%A6_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "extractor": "lop_chu",
+  "pages": 10,
+  "total_pages": 10,
+  "total_chunks_source": 3,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 34060,
+  "notes_vi": "Phục dựng trọn vẹn Đề Yếu (tháng 4 Càn Long 38), Quyển Thượng (Càn Tạc Độ: Thái Dịch–Thái Sơ–Thái Thủy–Thái Tố, 14 thiên Cổ Văn Mục, Lập Tứ Môn–Tứ Chính 36.525 phân, Thái Cực 39.755, Bát Sách 11.520, 29 Quẻ Số Lệ) và Quyển Hạ (Khôn Tạc Độ: Nữ Oa Địa Mẫu Kinh, Lô Hôi Kinh 1.000 năm, Khôn Nguyên Thập Tính, Khôn Đại Phụ Càn, phổ truyền tới Khổng Tử Thập Dực), đối chiếu bản Phạm Khâm hiệu đính."
+}

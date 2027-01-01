@@ -1,0 +1,20 @@
+{
+  "book_id": "ha-lac-dich-vi-thong-quai-nghiem-pd",
+  "title_vi": "Dịch Vĩ · Thông Quái Nghiệm Toàn Tập — Trịnh Huyền Chú (Tứ Khố Toàn Thư)",
+  "title_orig": "易緯通卦驗（上下二卷 · 漢鄭玄注，文淵閣四庫全書第53冊）",
+  "author": "Dịch Vĩ cổ truyền [Đời Hán] · Trịnh Huyền [Khang Thành, 127–200] chú giải",
+  "school": "ha_lac",
+  "subject_id": "ha_lac_hoang_cuc",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "source_url": "https://zh.wikisource.org/wiki/%E6%98%93%E7%B7%AF%E9%80%9A%E5%8D%A6%E9%A9%97_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "bytes_utf8": 31664,
+  "language": "vi"
+}

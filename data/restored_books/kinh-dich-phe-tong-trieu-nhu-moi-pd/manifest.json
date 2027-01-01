@@ -1,0 +1,20 @@
+{
+  "book_id": "kinh-dich-phe-tong-trieu-nhu-moi-pd",
+  "title_vi": "Phệ Tông Toàn Tập — Toán Học Đại Diễn, Thuật Phệ & Khảo Tả Truyện (Triệu Nhữ Môi)",
+  "title_orig": "筮宗（原序 · 釋本 · 述筮 · 先傳考 · 氏譜 — 宋趙汝楳，四庫全書本）",
+  "author": "Triệu Nhữ Môi (Nam Tống, tác giả Chu Dịch Tập Văn)",
+  "school": "chu_dich",
+  "subject_id": "kinh_dich",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "source_url": "https://zh.wikisource.org/wiki/%E7%AD%AE%E5%AE%97_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "bytes_utf8": 30092,
+  "language": "vi"
+}

@@ -1,0 +1,20 @@
+{
+  "book_id": "ky-mon-ngu-dinh-bao-giam-tu-dao-phu-pd",
+  "title_vi": "Ngự Định Kỳ Môn Bảo Giám — Biện Tam Thị, 44 Tắc Giải Nghĩa & Hỗn Hợp Bách Thần",
+  "title_orig": "御定奇門寶鑑（辨三氏 · 釋義四十四則 · 注釋諸賦 · 混合百神）",
+  "author": "Cựu đề Đường Từ Đạo Phù · bản khảo hiệu hậu thế (dẫn Tống Dương Duy Đức & Minh Tam Thị)",
+  "school": "ky_mon",
+  "subject_id": "ky_mon_thai_at",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "source_url": "https://zh.wikisource.org/wiki/%E5%A5%87%E9%97%A8%E5%AE%9D%E9%89%B4%E5%BE%A1%E5%AE%9A",
+  "bytes_utf8": 37720,
+  "language": "vi"
+}

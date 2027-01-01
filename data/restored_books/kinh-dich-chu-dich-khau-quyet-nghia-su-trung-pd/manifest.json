@@ -1,0 +1,23 @@
+{
+  "book_id": "kinh-dich-chu-dich-khau-quyet-nghia-su-trung-pd",
+  "title_vi": "Chu Dịch Khẩu Quyết Nghĩa — 6 Quyển Tứ Khố (Sử Trưng Đời Đường · Ngũ Đại Cổ Chú Bảo Tồn)",
+  "title_orig": "周易口訣義 (四庫全書本 · 六卷)",
+  "author": "Sử Trưng (Đời Đường) — Văn Uyên Các Tứ Khố Toàn Thư",
+  "year": "Càn Long 43 (1778)",
+  "subject": "kinh_dich",
+  "school": "chu_dich",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%E5%8F%A3%E8%A8%A3%E7%BE%A9_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 25982,
+  "notes_vi": "Bản hiệu khảo trọn bộ 6 Quyển Chu Dịch Khẩu Quyết Nghĩa (Sử Trưng, Đường) từ Văn Uyên Các Tứ Khố Toàn Thư kèm Nguyên Tự & Đề Yếu 1778: giải oan lời chê chép lại Chú Sớ, tổng hợp cổ chú thất truyền của nhiều danh nho (Châu thị, Tống Trung, Lục Tích, Vương Dực, Tuân Sảng, Hà Thỏa, Châu Hoằng Chính, Hầu Quả, Ngu Phiên, Trịnh Chúng), đính chính 8 quẻ khuyết chú (Dự·Tùy·Vô Vọng·Đại Tráng·Tấn·Khuê·Kiển·Trung Phu) và chỉ rõ mục quẻ Giải Quyển 4 (56 dòng) vẫn còn giữ đủ 36 dòng Khẩu Quyết bình giảng."
+}

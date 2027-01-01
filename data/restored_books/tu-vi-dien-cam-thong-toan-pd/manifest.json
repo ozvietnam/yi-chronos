@@ -1,0 +1,25 @@
+{
+  "book_id": "tu-vi-dien-cam-thong-toan-pd",
+  "title_vi": "Diễn Cầm Thông Toản — 2 Quyển Tứ Khố (Tinh Cầm 36 Cầm & Giám Hình Phú)",
+  "title_orig": "演禽通纂（欽定四庫全書本 · 二卷 · 附鑑形賦）",
+  "author": "Khuyết danh (nguồn Tây Vực · Đô Lợi – Xứng Tinh – Tiên Ngạc chi lưu)",
+  "year": "Tống–Nguyên–Minh (Tứ Khố tháng 9 Càn Long 46 · 1781)",
+  "school": "tu_vi",
+  "subject_id": "tu_vi",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "source_of_record": "https://zh.wikisource.org/wiki/%E6%BC%94%E7%A6%BD%E9%80%9A%E7%BA%82_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "source_url": "https://zh.wikisource.org/wiki/%E6%BC%94%E7%A6%BD%E9%80%9A%E7%BA%82_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "extractor": "lop_chu",
+  "pages": 10,
+  "total_pages": 10,
+  "total_chunks_source": 3,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 25186,
+  "notes_vi": "Phục dựng trọn vẹn Đề Yếu Càn Long 46 (truy nguồn Tây Vực Đô Lợi Duật Tư Kinh · Xứng Tinh Kinh · Tiên Ngạc Kinh và Hồi Hồi Lịch, phá án gán tên Lưu Cơ), Quyển Thượng (36 Cầm · 60 Giáp Tý Hóa Đạo · Thôn Đàm Quyết · Tam Nguyên Tuần Đầu · Lục Hợp 14 Cặp · Khởi Chủ Thai Mệnh Thân Thọ · Đại Vận Ngũ Hành 1-7 Năm · 58 Cách Cục) và Quyển Hạ Giám Hình Phú (Tinh Cầm Trực Chỉ)."
+}
