@@ -1019,6 +1019,17 @@ const BRIDGES = [
     westView: "Mở thả tư thế tay giúp xoay chuyển tâm trạng, đồng cảm bắt nguồn từ tự giữ mình và tự chủ gom đủ dữ kiện liên quan.",
     action: "Hôm nay dừng vội phán xét qua một khoảnh khắc đơn lẻ; thử thả lỏng bàn tay, hít sâu và hỏi thăm hoàn cảnh thật.",
   },
+  {
+    id: "tac-duong-bosanquet",
+    short: "Nhìn trọn tổng thể & Nền thói quen",
+    eastSource: "Trang Tử · Tắc Dương",
+    eastQuote: "“Chỉ từng mảnh rời không thấy con ngựa, hợp cả tổng thể mới rõ; sáu mươi năm đời người là sáu mươi lần tự sửa mình đổi mới.”",
+    eastView: "Chăm sóc đều đặn từng việc nhỏ, lan tỏa sự ôn hòa khi chưa cất lời và giữ lập trường không cố chấp.",
+    westSource: "Bernard Bosanquet (1897)",
+    westQuote: "“Điều ta thường xuyên suy nghĩ sẽ uốn nắn nên chính cá tính; hành vi bề mặt chưa bao giờ là phép đo chắc chắn về đạo đức.”",
+    westView: "Môi trường quen thuộc, sự hài hòa không xung đột và luyện tập bàn tay kiên nhẫn tạo nên thần thái bền vững.",
+    action: "Hôm nay dọn gọn góc làm việc cho thoáng sáng, đọc lại một thói quen cần sửa và tập một bước nhỏ thật đều.",
+  },
 ];
 
 const selectedId = ref("fold");

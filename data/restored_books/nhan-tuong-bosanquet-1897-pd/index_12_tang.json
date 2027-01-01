@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-bosanquet-1897-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Bernard Bosanquet · Psychology of the Moral Self (London: Macmillan, 1897) về nền thói quen, nếp nghĩ tạo cá tính, môi trường sống, sự hài hòa, luyện kỹ năng ngón tay và giới hạn của hành vi bề mặt.",
+  "monographs": [
+    {
+      "slug": "bq-01-nen-thoi-quen-gan-ket",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Lớp nền thói quen đổi chậm gắn kết tâm trí thành một chỉnh thể",
+      "title_zh": "Psychology of the Moral Self · Continuity",
+      "primary_source_url": "https://archive.org/details/psychologyofmora00bosarich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "This sub-conscious mass changes very slowly, and in every person probably has certain permanent and many habitual elements, and in this way goes far to bind consciousness together as one whole.",
+      "summary_vi": "Tương đồng trực tiếp với Tắc Dương: con người không phải từng mảnh rời rạc mà được kết nối bởi nền nếp thói quen tích tụ rất chậm qua nhiều năm. Muốn thay đổi thần thái bền vững cũng phải đi từng bước kiên trì.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học đạo đức phạm vi công cộng (Bernard Bosanquet, Macmillan, 1897, Internet Archive). Chỉ dùng để hiểu nền thói quen gắn kết đời sống tinh thần, sức uốn nắn của nếp nghĩ hằng ngày, môi trường sống tạo sắc thái quen thuộc, sự hài hòa không xung đột, rèn luyện kỹ năng bàn tay từ chậm sang thuần thục và giới hạn của hành vi bề mặt — không thay thế chẩn đoán y khoa hay đoán mệnh. Không vội kỳ vọng thay đổi sau một đêm hay đóng khung vĩnh viễn từ một thói quen cũ.",
+      "author_context": {
+        "era_vi": "Ấn bản London: Macmillan, 1897 (Internet Archive)",
+        "authors_vi": "Bernard Bosanquet (1897 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Lớp nền tiềm thức đổi chậm và gắn kết các thói quen thành một chỉnh thể; điều ta thường xuyên suy nghĩ sẽ dần uốn nắn cá tính; môi trường sống hằng ngày nuôi dưỡng sắc thái thân quen; cảm giác an vui đi cùng sự hài hòa còn đau buồn gắn với xung đột; cử động ngón tay điêu luyện bắt đầu từ luyện tập có ý thức; hành vi bề mặt chưa đủ làm bằng chứng chắc chắn về đạo đức bên trong.",
+        "polemical_target_vi": "Đánh giá con người chỉ bằng động tác bề nổi, xem nhẹ vai trò của môi trường và nếp nghĩ tích lũy lâu dài, hoặc nghĩ rằng kỹ năng và phẩm hạnh có thể đạt được không qua rèn luyện."
+      }
+    },
+    {
+      "slug": "bq-02-nep-nghi-tao-ca-tinh",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Điều ta thường xuyên suy nghĩ sẽ uốn nắn nên chính cá tính",
+      "title_zh": "Psychology of the Moral Self · Self-Consciousness",
+      "primary_source_url": "https://archive.org/details/psychologyofmora00bosarich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "It is the whole of my mental contents ; for of course the matters about which I habitually think modify my individuality and fall within my mind.",
+      "summary_vi": "Đoạn văn nối thẳng với nguyên lý cốt lõi Tâm chuyển Tướng: không phải khuôn mặt bẩm sinh, mà chính những chủ đề ta chăm chú suy nghĩ mỗi ngày mới dần tạo nên giọng điệu, ánh nhìn và cách ứng xử đặc trưng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học đạo đức phạm vi công cộng (Bernard Bosanquet, Macmillan, 1897, Internet Archive). Chỉ dùng để hiểu nền thói quen gắn kết đời sống tinh thần, sức uốn nắn của nếp nghĩ hằng ngày, môi trường sống tạo sắc thái quen thuộc, sự hài hòa không xung đột, rèn luyện kỹ năng bàn tay từ chậm sang thuần thục và giới hạn của hành vi bề mặt — không thay thế chẩn đoán y khoa hay đoán mệnh. Dùng để tự soi nếp nghĩ mỗi ngày, không dùng suy đoán suy nghĩ người khác qua ảnh.",
+      "author_context": {
+        "era_vi": "Ấn bản London: Macmillan, 1897 (Internet Archive)",
+        "authors_vi": "Bernard Bosanquet (1897 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Lớp nền tiềm thức đổi chậm và gắn kết các thói quen thành một chỉnh thể; điều ta thường xuyên suy nghĩ sẽ dần uốn nắn cá tính; môi trường sống hằng ngày nuôi dưỡng sắc thái thân quen; cảm giác an vui đi cùng sự hài hòa còn đau buồn gắn với xung đột; cử động ngón tay điêu luyện bắt đầu từ luyện tập có ý thức; hành vi bề mặt chưa đủ làm bằng chứng chắc chắn về đạo đức bên trong.",
+        "polemical_target_vi": "Đánh giá con người chỉ bằng động tác bề nổi, xem nhẹ vai trò của môi trường và nếp nghĩ tích lũy lâu dài, hoặc nghĩ rằng kỹ năng và phẩm hạnh có thể đạt được không qua rèn luyện."
+      }
+    },
+    {
+      "slug": "bq-03-moi-truong-va-phong-thai",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Không gian sống và nhịp sinh hoạt hằng ngày nuôi cảm giác về đời mình",
+      "title_zh": "Psychology of the Moral Self · Habitual Surroundings",
+      "primary_source_url": "https://archive.org/details/psychologyofmora00bosarich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Our clothing, the habitual surroundings of our room, warmth and cold, habits and recollections, — myriads of things like these keep up a habitual feeling of one's particular life.",
+      "summary_vi": "Một lời nhắc thực tế cho người tự quan sát: ánh sáng căn phòng, sự gọn gàng của bàn làm việc, ấm hay lạnh đều in dấu lên thần sắc và tâm trạng. Đừng quy trách nhiệm cho tính cách khi nguyên nhân nằm ở môi trường mệt mỏi xung quanh.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học đạo đức phạm vi công cộng (Bernard Bosanquet, Macmillan, 1897, Internet Archive). Chỉ dùng để hiểu nền thói quen gắn kết đời sống tinh thần, sức uốn nắn của nếp nghĩ hằng ngày, môi trường sống tạo sắc thái quen thuộc, sự hài hòa không xung đột, rèn luyện kỹ năng bàn tay từ chậm sang thuần thục và giới hạn của hành vi bề mặt — không thay thế chẩn đoán y khoa hay đoán mệnh. Tách rõ ảnh hưởng môi trường và trang phục khỏi phẩm chất cá nhân.",
+      "author_context": {
+        "era_vi": "Ấn bản London: Macmillan, 1897 (Internet Archive)",
+        "authors_vi": "Bernard Bosanquet (1897 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Lớp nền tiềm thức đổi chậm và gắn kết các thói quen thành một chỉnh thể; điều ta thường xuyên suy nghĩ sẽ dần uốn nắn cá tính; môi trường sống hằng ngày nuôi dưỡng sắc thái thân quen; cảm giác an vui đi cùng sự hài hòa còn đau buồn gắn với xung đột; cử động ngón tay điêu luyện bắt đầu từ luyện tập có ý thức; hành vi bề mặt chưa đủ làm bằng chứng chắc chắn về đạo đức bên trong.",
+        "polemical_target_vi": "Đánh giá con người chỉ bằng động tác bề nổi, xem nhẹ vai trò của môi trường và nếp nghĩ tích lũy lâu dài, hoặc nghĩ rằng kỹ năng và phẩm hạnh có thể đạt được không qua rèn luyện."
+      }
+    },
+    {
+      "slug": "bq-04-hai-hoa-va-xung-dot",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Niềm vui đi cùng sự hài hòa, bất an nảy sinh từ xung đột bên trong",
+      "title_zh": "Psychology of the Moral Self · Feeling & Harmony",
+      "primary_source_url": "https://archive.org/details/psychologyofmora00bosarich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "We may say, then, that Pleasure seems to accompany all presentation which is not discordant, while pain accompanies discord.",
+      "summary_vi": "Cảm giác êm ái trên gương mặt và trong giọng nói thường xuất hiện khi việc làm khớp với giá trị mình tin tưởng; ngược lại, nói một đằng nghĩ một nẻo sẽ sinh xung đột và căng thẳng kéo dài.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học đạo đức phạm vi công cộng (Bernard Bosanquet, Macmillan, 1897, Internet Archive). Chỉ dùng để hiểu nền thói quen gắn kết đời sống tinh thần, sức uốn nắn của nếp nghĩ hằng ngày, môi trường sống tạo sắc thái quen thuộc, sự hài hòa không xung đột, rèn luyện kỹ năng bàn tay từ chậm sang thuần thục và giới hạn của hành vi bề mặt — không thay thế chẩn đoán y khoa hay đoán mệnh. Hiểu trạng thái căng thẳng như dấu hiệu cần cân bằng lại nhịp sống, không phải lỗi nhân cách.",
+      "author_context": {
+        "era_vi": "Ấn bản London: Macmillan, 1897 (Internet Archive)",
+        "authors_vi": "Bernard Bosanquet (1897 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Lớp nền tiềm thức đổi chậm và gắn kết các thói quen thành một chỉnh thể; điều ta thường xuyên suy nghĩ sẽ dần uốn nắn cá tính; môi trường sống hằng ngày nuôi dưỡng sắc thái thân quen; cảm giác an vui đi cùng sự hài hòa còn đau buồn gắn với xung đột; cử động ngón tay điêu luyện bắt đầu từ luyện tập có ý thức; hành vi bề mặt chưa đủ làm bằng chứng chắc chắn về đạo đức bên trong.",
+        "polemical_target_vi": "Đánh giá con người chỉ bằng động tác bề nổi, xem nhẹ vai trò của môi trường và nếp nghĩ tích lũy lâu dài, hoặc nghĩ rằng kỹ năng và phẩm hạnh có thể đạt được không qua rèn luyện."
+      }
+    },
+    {
+      "slug": "bq-05-ngon-tay-tu-cham-sang-thuan",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Đôi tay thuần thục bắt đầu từ luyện tập chậm và có chủ đích",
+      "title_zh": "Psychology of the Moral Self · Skilled Habit",
+      "primary_source_url": "https://archive.org/details/psychologyofmora00bosarich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "The classical instance of these is that of the movements of the fingers of the skilled performer on the piano, movements which were once willed slowly and deliberately, but which have now become habitual or automatic.",
+      "summary_vi": "Góc nhìn khoa học rất sáng cho việc đọc bàn tay: sự linh hoạt, dứt khoát của ngón tay người lành nghề đến từ hàng nghìn giờ luyện tập kiên nhẫn, hoàn toàn không phải dấu hiệu thần bí bẩm sinh.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học đạo đức phạm vi công cộng (Bernard Bosanquet, Macmillan, 1897, Internet Archive). Chỉ dùng để hiểu nền thói quen gắn kết đời sống tinh thần, sức uốn nắn của nếp nghĩ hằng ngày, môi trường sống tạo sắc thái quen thuộc, sự hài hòa không xung đột, rèn luyện kỹ năng bàn tay từ chậm sang thuần thục và giới hạn của hành vi bề mặt — không thay thế chẩn đoán y khoa hay đoán mệnh. Chống diễn giải hình dáng bàn tay hay ngón tay thành số phận giàu nghèo.",
+      "author_context": {
+        "era_vi": "Ấn bản London: Macmillan, 1897 (Internet Archive)",
+        "authors_vi": "Bernard Bosanquet (1897 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Lớp nền tiềm thức đổi chậm và gắn kết các thói quen thành một chỉnh thể; điều ta thường xuyên suy nghĩ sẽ dần uốn nắn cá tính; môi trường sống hằng ngày nuôi dưỡng sắc thái thân quen; cảm giác an vui đi cùng sự hài hòa còn đau buồn gắn với xung đột; cử động ngón tay điêu luyện bắt đầu từ luyện tập có ý thức; hành vi bề mặt chưa đủ làm bằng chứng chắc chắn về đạo đức bên trong.",
+        "polemical_target_vi": "Đánh giá con người chỉ bằng động tác bề nổi, xem nhẹ vai trò của môi trường và nếp nghĩ tích lũy lâu dài, hoặc nghĩ rằng kỹ năng và phẩm hạnh có thể đạt được không qua rèn luyện."
+      }
+    },
+    {
+      "slug": "bq-06-be-mat-chua-du-do-dao-duc",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Hành vi bề mặt chưa bao giờ là phép đo chắc chắn về đạo đức bên trong",
+      "title_zh": "Psychology of the Moral Self · External Conduct",
+      "primary_source_url": "https://archive.org/details/psychologyofmora00bosarich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "External conduct, he says, is no safe test of the existence of morality, and by judging from external conduct we have presupposed morality in the strict sense where it has not really existed.",
+      "summary_vi": "Chốt lại hàng rào phản biện cao nhất: ngay cả hành động bề ngoài đôi khi vẫn bị nhìn nhầm nếu thiếu bối cảnh và động cơ thật — càng cho thấy nét mặt tĩnh hay cử chỉ ngắn tuyệt đối không đủ để phán xét phẩm hạnh ai đó.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học đạo đức phạm vi công cộng (Bernard Bosanquet, Macmillan, 1897, Internet Archive). Chỉ dùng để hiểu nền thói quen gắn kết đời sống tinh thần, sức uốn nắn của nếp nghĩ hằng ngày, môi trường sống tạo sắc thái quen thuộc, sự hài hòa không xung đột, rèn luyện kỹ năng bàn tay từ chậm sang thuần thục và giới hạn của hành vi bề mặt — không thay thế chẩn đoán y khoa hay đoán mệnh. Luôn giữ tinh thần khiêm tốn và tôn trọng khi quan sát người đối diện.",
+      "author_context": {
+        "era_vi": "Ấn bản London: Macmillan, 1897 (Internet Archive)",
+        "authors_vi": "Bernard Bosanquet (1897 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Lớp nền tiềm thức đổi chậm và gắn kết các thói quen thành một chỉnh thể; điều ta thường xuyên suy nghĩ sẽ dần uốn nắn cá tính; môi trường sống hằng ngày nuôi dưỡng sắc thái thân quen; cảm giác an vui đi cùng sự hài hòa còn đau buồn gắn với xung đột; cử động ngón tay điêu luyện bắt đầu từ luyện tập có ý thức; hành vi bề mặt chưa đủ làm bằng chứng chắc chắn về đạo đức bên trong.",
+        "polemical_target_vi": "Đánh giá con người chỉ bằng động tác bề nổi, xem nhẹ vai trò của môi trường và nếp nghĩ tích lũy lâu dài, hoặc nghĩ rằng kỹ năng và phẩm hạnh có thể đạt được không qua rèn luyện."
+      }
+    }
+  ]
+}

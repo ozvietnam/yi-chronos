@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-trang-tu-tac-duong-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Trang Tử · Tắc Dương (zh.wikisource.org, revid=11117713) về sự ôn hòa trong hiện diện, kỷ luật chăm sóc đều đặn, đổi mới qua năm tháng, nhìn trọn tổng thể, tích lũy nhỏ và giữ lập trường không cố chấp.",
+  "monographs": [
+    {
+      "slug": "zy-01-bat-ngon-nhi-am-hoa",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Sự ôn hòa chân thành tự lan tỏa cả trước khi cất lời",
+      "title_zh": "則陽 · 飲人以和",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/則陽&oldid=11117713",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "故或不言而飲人以和，與人並立而使人化",
+      "summary_vi": "Đây là hình ảnh kinh điển về thần thái: điều khiến người bên cạnh thấy dễ chịu và muốn tin tưởng không nằm ở lời nói hoa mỹ hay đường nét cầu kỳ, mà ở nhịp điệu điềm đạm, lắng nghe và ấm áp toát ra trong sự hiện diện bình thường.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Tắc Dương, zh.wikisource.org). Chỉ dùng để tự quán sát sự ôn hòa trong hiện diện hằng ngày, rèn luyện bền bỉ không qua loa, khả năng đổi mới suốt đời, cách nhìn tổng thể thay vì cắt rời chi tiết và thái độ vững vàng không cố chấp — không thay thế chẩn đoán y khoa hay đoán mệnh. Không đánh giá vẻ im lặng là lạnh nhạt hay khép kín khi chưa đồng hành thực tế.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Trang Chu, Tạp Thiên · zh.wikisource.org, revid=11117713)",
+        "authors_vi": "Trang Tử · Tắc Dương (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Người ôn hòa tự lan tỏa sự dễ chịu ngay cả khi chưa cất lời; chăm sóc thân tâm qua loa thì nhận lại kết quả thất thường; đời người luôn có thể tự sửa mình và đổi mới qua từng năm; muốn hiểu một sự sống phải nhìn trọn tổng thể thay vì chỉ tay vào từng mảnh rời; sự vững chãi lớn dần từ những việc nhỏ tích lũy hằng ngày; tiếp nhận cái ngoài mà không cố chấp và giữ chính kiến mà không gắt gỏng.",
+        "polemical_target_vi": "Chăm sóc sức khỏe và thói quen một cách vội vã, coi tính cách là bất biến không đổi được, cắt rời từng nét mặt hoặc từng bộ phận khỏi con người sống động và bảo thủ gay gắt khi đối thoại."
+      }
+    },
+    {
+      "slug": "zy-02-canh-tac-sau-va-au",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Làm qua loa thì gặt thất thường, rèn kỹ thì bền chắc",
+      "title_zh": "則陽 · 耕而鹵莽",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/則陽&oldid=11117713",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "耕而鹵莽之，則其實亦鹵莽而報予；芸而滅裂之，其實亦滅裂而報予。",
+      "summary_vi": "Người trồng trọt nhắc quy luật công bằng của việc nuôi dưỡng thân tâm: ngủ nghỉ, thở đều và giữ lời mà làm cẩu thả thì thần sắc chao đảo; ngược lại, chăm chút đều đặn từng việc nhỏ mỗi ngày sẽ tạo nên khí lực vững bền.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Tắc Dương, zh.wikisource.org). Chỉ dùng để tự quán sát sự ôn hòa trong hiện diện hằng ngày, rèn luyện bền bỉ không qua loa, khả năng đổi mới suốt đời, cách nhìn tổng thể thay vì cắt rời chi tiết và thái độ vững vàng không cố chấp — không thay thế chẩn đoán y khoa hay đoán mệnh. Mọi thói quen đều có thể chỉnh dần qua kỷ luật nhẹ nhàng hằng ngày.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Trang Chu, Tạp Thiên · zh.wikisource.org, revid=11117713)",
+        "authors_vi": "Trang Tử · Tắc Dương (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Người ôn hòa tự lan tỏa sự dễ chịu ngay cả khi chưa cất lời; chăm sóc thân tâm qua loa thì nhận lại kết quả thất thường; đời người luôn có thể tự sửa mình và đổi mới qua từng năm; muốn hiểu một sự sống phải nhìn trọn tổng thể thay vì chỉ tay vào từng mảnh rời; sự vững chãi lớn dần từ những việc nhỏ tích lũy hằng ngày; tiếp nhận cái ngoài mà không cố chấp và giữ chính kiến mà không gắt gỏng.",
+        "polemical_target_vi": "Chăm sóc sức khỏe và thói quen một cách vội vã, coi tính cách là bất biến không đổi được, cắt rời từng nét mặt hoặc từng bộ phận khỏi con người sống động và bảo thủ gay gắt khi đối thoại."
+      }
+    },
+    {
+      "slug": "zy-03-sau-muoi-nam-bien-hoa",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Sáu mươi năm đời người là sáu mươi lần tự sửa mình đổi mới",
+      "title_zh": "則陽 · 六十而六十化",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/則陽&oldid=11117713",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "蘧伯玉，行年六十，而六十化",
+      "summary_vi": "Câu chuyện Cừ Bá Ngọc phá vỡ hoàn toàn quan niệm đóng khung tính cách theo bẩm sinh: người trưởng thành thực sự luôn biết nhìn lại điều cũ chưa ổn và điều chỉnh mỗi năm một chút. Vì thế không ai bị khóa chặt vào nhận xét của ngày hôm qua.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Tắc Dương, zh.wikisource.org). Chỉ dùng để tự quán sát sự ôn hòa trong hiện diện hằng ngày, rèn luyện bền bỉ không qua loa, khả năng đổi mới suốt đời, cách nhìn tổng thể thay vì cắt rời chi tiết và thái độ vững vàng không cố chấp — không thay thế chẩn đoán y khoa hay đoán mệnh. Chống mọi cách dán nhãn bất biến hay đoán trước cả đời từ một thời điểm.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Trang Chu, Tạp Thiên · zh.wikisource.org, revid=11117713)",
+        "authors_vi": "Trang Tử · Tắc Dương (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Người ôn hòa tự lan tỏa sự dễ chịu ngay cả khi chưa cất lời; chăm sóc thân tâm qua loa thì nhận lại kết quả thất thường; đời người luôn có thể tự sửa mình và đổi mới qua từng năm; muốn hiểu một sự sống phải nhìn trọn tổng thể thay vì chỉ tay vào từng mảnh rời; sự vững chãi lớn dần từ những việc nhỏ tích lũy hằng ngày; tiếp nhận cái ngoài mà không cố chấp và giữ chính kiến mà không gắt gỏng.",
+        "polemical_target_vi": "Chăm sóc sức khỏe và thói quen một cách vội vã, coi tính cách là bất biến không đổi được, cắt rời từng nét mặt hoặc từng bộ phận khỏi con người sống động và bảo thủ gay gắt khi đối thoại."
+      }
+    },
+    {
+      "slug": "zy-04-hop-tram-bo-phan",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Chỉ từng mảnh rời không thấy con ngựa, hợp cả tổng thể mới rõ",
+      "title_zh": "則陽 · 立其百體",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/則陽&oldid=11117713",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "今指馬之百體而不得馬，而馬係於前者，立其百體，而謂之馬也。",
+      "summary_vi": "Phép ẩn dụ sắc sảo chống lại lối nhìn cắt vụn: tách riêng cái mũi, đôi mày hay một đường chỉ tay sẽ làm mất hẳn con người sống động. Nhận định công tâm luôn đặt mọi nét bề ngoài trong mối liên hệ trọn vẹn của giọng nói, ánh mắt và việc làm.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Tắc Dương, zh.wikisource.org). Chỉ dùng để tự quán sát sự ôn hòa trong hiện diện hằng ngày, rèn luyện bền bỉ không qua loa, khả năng đổi mới suốt đời, cách nhìn tổng thể thay vì cắt rời chi tiết và thái độ vững vàng không cố chấp — không thay thế chẩn đoán y khoa hay đoán mệnh. Cấm chấm điểm một nét mặt hay đặc điểm đơn lẻ tách khỏi con người trọn vẹn.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Trang Chu, Tạp Thiên · zh.wikisource.org, revid=11117713)",
+        "authors_vi": "Trang Tử · Tắc Dương (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Người ôn hòa tự lan tỏa sự dễ chịu ngay cả khi chưa cất lời; chăm sóc thân tâm qua loa thì nhận lại kết quả thất thường; đời người luôn có thể tự sửa mình và đổi mới qua từng năm; muốn hiểu một sự sống phải nhìn trọn tổng thể thay vì chỉ tay vào từng mảnh rời; sự vững chãi lớn dần từ những việc nhỏ tích lũy hằng ngày; tiếp nhận cái ngoài mà không cố chấp và giữ chính kiến mà không gắt gỏng.",
+        "polemical_target_vi": "Chăm sóc sức khỏe và thói quen một cách vội vã, coi tính cách là bất biến không đổi được, cắt rời từng nét mặt hoặc từng bộ phận khỏi con người sống động và bảo thủ gay gắt khi đối thoại."
+      }
+    },
+    {
+      "slug": "zy-05-tich-thap-thanh-cao",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Núi cao góp từ nền thấp, sông lớn hợp từ nhiều dòng nước",
+      "title_zh": "則陽 · 積卑為高",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/則陽&oldid=11117713",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "是故丘山積卑而爲高，江河合水而爲大，大人合幷而爲公。",
+      "summary_vi": "Vững vàng và công tâm không đến từ một phép màu đột ngột mà tích tụ từ từng hành vi nhỏ nhất quán. Khi lắng nghe nhiều góc nhìn mà không thiên vị, cách nhìn nhận về con người cũng trở nên rộng rãi và khách quan hơn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Tắc Dương, zh.wikisource.org). Chỉ dùng để tự quán sát sự ôn hòa trong hiện diện hằng ngày, rèn luyện bền bỉ không qua loa, khả năng đổi mới suốt đời, cách nhìn tổng thể thay vì cắt rời chi tiết và thái độ vững vàng không cố chấp — không thay thế chẩn đoán y khoa hay đoán mệnh. Tránh vội kết luận hay tung hô quá đà sau một lần quan sát ngắn.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Trang Chu, Tạp Thiên · zh.wikisource.org, revid=11117713)",
+        "authors_vi": "Trang Tử · Tắc Dương (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Người ôn hòa tự lan tỏa sự dễ chịu ngay cả khi chưa cất lời; chăm sóc thân tâm qua loa thì nhận lại kết quả thất thường; đời người luôn có thể tự sửa mình và đổi mới qua từng năm; muốn hiểu một sự sống phải nhìn trọn tổng thể thay vì chỉ tay vào từng mảnh rời; sự vững chãi lớn dần từ những việc nhỏ tích lũy hằng ngày; tiếp nhận cái ngoài mà không cố chấp và giữ chính kiến mà không gắt gỏng.",
+        "polemical_target_vi": "Chăm sóc sức khỏe và thói quen một cách vội vã, coi tính cách là bất biến không đổi được, cắt rời từng nét mặt hoặc từng bộ phận khỏi con người sống động và bảo thủ gay gắt khi đối thoại."
+      }
+    },
+    {
+      "slug": "zy-06-co-chu-khong-co-chap",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Tiếp nhận từ ngoài mà không cố chấp, biểu lộ từ trong mà không gắt gỏng",
+      "title_zh": "則陽 · 有主不執",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/則陽&oldid=11117713",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "是以自外入者，有主而不執；由中出者，有正而不距",
+      "summary_vi": "Nguyên tắc ứng xử chín muồi khép lại cả thiên sách: khi nghe nhận xét hay gặp tình huống bên ngoài, giữ sự tỉnh táo của riêng mình nhưng không đóng cửa bảo thủ; khi góp ý từ bên trong, giữ sự thẳng thắn chân thành nhưng không gay gắt áp đặt.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Tắc Dương, zh.wikisource.org). Chỉ dùng để tự quán sát sự ôn hòa trong hiện diện hằng ngày, rèn luyện bền bỉ không qua loa, khả năng đổi mới suốt đời, cách nhìn tổng thể thay vì cắt rời chi tiết và thái độ vững vàng không cố chấp — không thay thế chẩn đoán y khoa hay đoán mệnh. Lấy sự tôn trọng lẫn nhau làm nền trong mọi cuộc đối chiếu và phản hồi.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Trang Chu, Tạp Thiên · zh.wikisource.org, revid=11117713)",
+        "authors_vi": "Trang Tử · Tắc Dương (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Người ôn hòa tự lan tỏa sự dễ chịu ngay cả khi chưa cất lời; chăm sóc thân tâm qua loa thì nhận lại kết quả thất thường; đời người luôn có thể tự sửa mình và đổi mới qua từng năm; muốn hiểu một sự sống phải nhìn trọn tổng thể thay vì chỉ tay vào từng mảnh rời; sự vững chãi lớn dần từ những việc nhỏ tích lũy hằng ngày; tiếp nhận cái ngoài mà không cố chấp và giữ chính kiến mà không gắt gỏng.",
+        "polemical_target_vi": "Chăm sóc sức khỏe và thói quen một cách vội vã, coi tính cách là bất biến không đổi được, cắt rời từng nét mặt hoặc từng bộ phận khỏi con người sống động và bảo thủ gay gắt khi đối thoại."
+      }
+    }
+  ]
+}
