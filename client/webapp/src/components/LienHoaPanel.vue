@@ -8,6 +8,7 @@ import HexagramImage from "./HexagramImage.vue";
 import HexagramDetailModal from "./HexagramDetailModal.vue";
 import RefBlock from "./RefBlock.vue";
 import { useHexagramModal } from "../composables/useHexagramModal";
+import { activePerson } from "../stores/userDataStore.js";
 
 const { openSlug, openHexagram, closeHexagram } = useHexagramModal();
 
@@ -69,11 +70,58 @@ const ELEMENT_COLOR = {
   thổ: "var(--hanh-tho)",
 };
 
+const INTERACTION_LABEL = {
+  xung: "Xung",
+  hai: "Hại",
+  tu_hinh: "Tự hình",
+  tuong_hinh: "Tương hình",
+  tam_hinh_cap: "Tam hình",
+};
+
+const HISTORICAL_VN_TZ = new Set(["Etc/GMT-7", "Etc/GMT-8", "Etc/GMT-9"]);
+
+function formatNowForTimezone(tz) {
+  const nowTz = HISTORICAL_VN_TZ.has(tz) ? "Asia/Ho_Chi_Minh" : tz;
+  try {
+    const parts = new Intl.DateTimeFormat("en-CA", {
+      timeZone: nowTz,
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23",
+    }).formatToParts(new Date());
+    const map = {};
+    for (const p of parts) map[p.type] = p.value;
+    if (map.year && map.month && map.day && map.hour && map.minute) {
+      return `${map.year}-${map.month}-${map.day}T${map.hour}:${map.minute}`;
+    }
+  } catch {
+    return undefined;
+  }
+  return undefined;
+}
+
+function activeCrossPayload() {
+  const rawBirth = String(activePerson.value?.birth_datetime_local || "").trim();
+  if (!/^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}/.test(rawBirth)) return {};
+  const birthDatetimeLocal = rawBirth.replace(" ", "T").slice(0, 16);
+  const timezone = String(activePerson.value?.timezone || "Asia/Ho_Chi_Minh").trim() || "Asia/Ho_Chi_Minh";
+  const castDatetimeLocal = formatNowForTimezone(timezone);
+  return {
+    birthDatetimeLocal,
+    timezone,
+    ...(castDatetimeLocal ? { castDatetimeLocal } : {}),
+  };
+}
+
 const inputP = ref("");
 const inputT = ref("");
 const inputQuestion = ref("");
 const inputGender = ref("nam");
 const data = ref(null);
+const batTuCross = ref(null);
 const loading = ref(false);
 const errorMsg = ref("");
 const expandedIdx = ref(null);
@@ -82,6 +130,7 @@ const copyStatus = ref("");
 async function gieo() {
   errorMsg.value = "";
   copyStatus.value = "";
+  batTuCross.value = null;
   if (!inputP.value || !inputT.value) {
     errorMsg.value = "Cần nhập đủ số tay Phải và tay Trái.";
     return;
@@ -97,8 +146,10 @@ async function gieo() {
       numberLeftHand: Number(inputT.value),
       questionText: inputQuestion.value,
       gender: inputGender.value,
+      ...activeCrossPayload(),
     });
     data.value = result.lien_hoa_state;
+    batTuCross.value = result?.bat_tu_cross || null;
     expandedIdx.value = 0;
   } catch (err) {
     const status = err?.status ?? Number(String(err?.message || "").match(/^HTTP (\d{3}):/)?.[1] || 0);
@@ -120,12 +171,17 @@ function randomGieo() {
 
 function resetForm() {
   data.value = null;
+  batTuCross.value = null;
   inputP.value = "";
   inputT.value = "";
   inputQuestion.value = "";
   expandedIdx.value = null;
   copyStatus.value = "";
 }
+
+const crossCautionPlain = computed(() =>
+  String(batTuCross.value?.branch_interactions?.caution_vi || "").replaceAll("Nhật chủ", "Bản mệnh (can ngày)"),
+);
 
 function buildLienHoaShareText(st) {
   const first = st?.khong_thoi?.[0];
@@ -283,6 +339,31 @@ const summaryByLucThan = computed(() => {
       </div>
 
       <RefBlock kind="note">{{ data.note }}</RefBlock>
+
+      <details v-if="batTuCross" class="lh-base-rate-drawer" data-tier="3" data-test="lien-hoa-bat-tu-cross">
+        <summary>Đối chiếu chéo với Bát Tự hồ sơ đang mở</summary>
+        <div class="lh-base-rate-note" data-test="lien-hoa-bat-tu-cross-body">
+          <p v-if="batTuCross.dai_van_cross?.ta_vs_dung_than?.summary_vi">
+            <b>Quẻ Chủ × hành cân bằng gốc:</b>
+            {{ batTuCross.dai_van_cross.ta_vs_dung_than.summary_vi }}
+          </p>
+          <p v-if="batTuCross.dai_van_cross?.current_dai_van">
+            <b>Chặng 10 năm hiện tại ({{ batTuCross.dai_van_cross.current_dai_van.stem }} {{ batTuCross.dai_van_cross.current_dai_van.branch }}<template v-if="batTuCross.dai_van_cross.current_dai_van.start_age != null && batTuCross.dai_van_cross.current_dai_van.end_age != null">, {{ batTuCross.dai_van_cross.current_dai_van.start_age }}–{{ batTuCross.dai_van_cross.current_dai_van.end_age }} tuổi</template>):</b>
+            {{ batTuCross.dai_van_cross.current_dai_van.ta_vs_stem?.summary_vi }}
+            {{ batTuCross.dai_van_cross.current_dai_van.ta_vs_branch?.summary_vi }}
+          </p>
+          <p v-if="crossCautionPlain">
+            <b>Xung / Hình / Hại ngày–giờ gieo:</b> {{ crossCautionPlain }}
+          </p>
+          <ul v-if="batTuCross.branch_interactions?.items?.length">
+            <li v-for="(it, idx) in batTuCross.branch_interactions.items" :key="`${it.natal_position}-${it.cast_position}-${it.kind}-${idx}`">
+              {{ it.natal_position_vi }} ({{ it.natal_branch }}) ↔ {{ it.cast_position }} ({{ it.cast_branch }}):
+              <strong>{{ INTERACTION_LABEL[it.kind] || it.kind }}</strong>
+            </li>
+          </ul>
+          <p v-if="batTuCross.framing_note_vi"><em>{{ batTuCross.framing_note_vi }}</em></p>
+        </div>
+      </details>
 
       <h5>Phân bố chủ sự</h5>
       <div class="chu-su-bar">

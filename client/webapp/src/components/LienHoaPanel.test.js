@@ -1,11 +1,17 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createApp, h, nextTick } from "vue";
 import { castLienHoa } from "../lib/api";
+import { activePerson } from "../stores/userDataStore.js";
 import LienHoaPanel from "./LienHoaPanel.vue";
 
 vi.mock("../lib/api", () => ({
   castLienHoa: vi.fn(),
 }));
+
+vi.mock("../stores/userDataStore.js", async () => {
+  const { ref } = await import("vue");
+  return { activePerson: ref(null) };
+});
 
 let mounted = [];
 
@@ -14,6 +20,7 @@ afterEach(() => {
     app.unmount();
     host.remove();
   });
+  activePerson.value = null;
   vi.clearAllMocks();
 });
 
@@ -214,5 +221,112 @@ describe("LienHoaPanel — ghi chú tỷ lệ nền 192 trạng thái gieo tay (
     } finally {
       Object.defineProperty(navigator, "clipboard", { configurable: true, value: origClip });
     }
+  });
+
+  it("gửi hồ sơ Bát Tự đang mở (giữ nguyên Etc/GMT-8) và hiển thị ngăn đối chiếu chéo đóng sẵn, không lộ ngày sinh (Đợt 430)", async () => {
+    activePerson.value = {
+      person_key: "p-test",
+      birth_datetime_local: "1990-07-08 10:30",
+      timezone: "Etc/GMT-8",
+    };
+    castLienHoa.mockResolvedValue({
+      lien_hoa_state: SAMPLE_SPREAD,
+      bat_tu_cross: {
+        method_id: "lien_hoa_bat_tu_cross_v1",
+        dai_van_cross: {
+          ta_vs_dung_than: { summary_vi: "Hỏa sinh Thổ: mạch hỗ trợ thuận chiều." },
+          current_dai_van: {
+            stem: "Ất",
+            branch: "Sửu",
+            start_age: 34,
+            end_age: 43,
+            ta_vs_stem: { summary_vi: "Mộc sinh Hỏa: được nguồn ngoài nâng đỡ." },
+            ta_vs_branch: { summary_vi: "Hỏa sinh Thổ: mạch hỗ trợ thuận chiều." },
+          },
+        },
+        branch_interactions: {
+          count: 1,
+          items: [
+            {
+              natal_position: "year",
+              natal_position_vi: "trụ năm",
+              natal_branch: "Ngọ",
+              cast_position: "ngày gieo",
+              cast_branch: "Tý",
+              kind: "xung",
+            },
+          ],
+          caution_vi: "Nhật chủ đang thiên nhẹ và thời điểm gieo có cặp Xung/Hình/Hại với lá gốc — nên giảm tốc.",
+        },
+        framing_note_vi: "Đối chiếu chéo Liên Hoa × Bát Tự để tham khảo nhịp phối hợp — không dự đoán cứng kết quả.",
+      },
+    });
+    const host = document.createElement("div");
+    document.body.appendChild(host);
+    const app = createApp({ render: () => h(LienHoaPanel) });
+    app.mount(host);
+    mounted.push({ app, host });
+    await nextTick();
+
+    const inputs = host.querySelectorAll('input[type="number"]');
+    inputs[0].value = "3";
+    inputs[0].dispatchEvent(new Event("input"));
+    inputs[1].value = "5";
+    inputs[1].dispatchEvent(new Event("input"));
+    await nextTick();
+
+    host.querySelector(".apply-btn").click();
+    await flushPromises();
+
+    expect(castLienHoa).toHaveBeenCalledTimes(1);
+    const callArg = castLienHoa.mock.calls[0][0];
+    expect(callArg.birthDatetimeLocal).toBe("1990-07-08T10:30");
+    expect(callArg.timezone).toBe("Etc/GMT-8");
+    expect(callArg.castDatetimeLocal).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/);
+
+    const cross = host.querySelector('[data-test="lien-hoa-bat-tu-cross"]');
+    expect(cross?.tagName).toBe("DETAILS");
+    expect(cross?.getAttribute("data-tier")).toBe("3");
+    expect(cross?.hasAttribute("open")).toBe(false);
+    const body = host.querySelector('[data-test="lien-hoa-bat-tu-cross-body"]').textContent;
+    expect(body).toContain("Hỏa sinh Thổ");
+    expect(body).toContain("Ất Sửu");
+    expect(body).toContain("34–43 tuổi");
+    expect(body).toContain("trụ năm (Ngọ) ↔ ngày gieo (Tý): Xung");
+    expect(body).toContain("Bản mệnh (can ngày)");
+    expect(body).not.toContain("Nhật chủ");
+    expect(body).not.toContain("1990-07-08");
+    expect(body).not.toMatch(/[\u4e00-\u9fff]/);
+
+    const resetBtn = [...host.querySelectorAll("button")].find((b) => b.textContent.includes("Gieo lại"));
+    resetBtn.click();
+    await nextTick();
+    expect(host.querySelector('[data-test="lien-hoa-bat-tu-cross"]')).toBeNull();
+  });
+
+  it("không gửi birthDatetimeLocal khi chưa có hồ sơ hoặc định dạng sai (Đợt 430)", async () => {
+    activePerson.value = { birth_datetime_local: "chưa rõ", timezone: "Asia/Ho_Chi_Minh" };
+    castLienHoa.mockResolvedValue({ lien_hoa_state: SAMPLE_SPREAD });
+    const host = document.createElement("div");
+    document.body.appendChild(host);
+    const app = createApp({ render: () => h(LienHoaPanel) });
+    app.mount(host);
+    mounted.push({ app, host });
+    await nextTick();
+
+    const inputs = host.querySelectorAll('input[type="number"]');
+    inputs[0].value = "3";
+    inputs[0].dispatchEvent(new Event("input"));
+    inputs[1].value = "5";
+    inputs[1].dispatchEvent(new Event("input"));
+    await nextTick();
+
+    host.querySelector(".apply-btn").click();
+    await flushPromises();
+
+    const callArg = castLienHoa.mock.calls[0][0];
+    expect(callArg.birthDatetimeLocal).toBeUndefined();
+    expect(callArg.timezone).toBeUndefined();
+    expect(host.querySelector('[data-test="lien-hoa-bat-tu-cross"]')).toBeNull();
   });
 });

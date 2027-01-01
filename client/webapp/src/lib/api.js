@@ -418,15 +418,29 @@ export function compareBasic(payload) {
   });
 }
 
-export function castLienHoa({ numberRightHand, numberLeftHand, questionText = "", gender = "nam" }) {
+export function castLienHoa({
+  numberRightHand,
+  numberLeftHand,
+  questionText = "",
+  gender = "nam",
+  birthDatetimeLocal,
+  timezone,
+  castDatetimeLocal,
+}) {
+  const body = {
+    number_right_hand: numberRightHand,
+    number_left_hand: numberLeftHand,
+    question_text: questionText,
+    gender,
+  };
+  if (birthDatetimeLocal) {
+    body.birth_datetime_local = birthDatetimeLocal;
+    if (timezone) body.timezone = timezone;
+    if (castDatetimeLocal) body.cast_datetime_local = castDatetimeLocal;
+  }
   return request("/api/lien-hoa/cast", {
     method: "POST",
-    body: JSON.stringify({
-      number_right_hand: numberRightHand,
-      number_left_hand: numberLeftHand,
-      question_text: questionText,
-      gender,
-    }),
+    body: JSON.stringify(body),
   });
 }
 
