@@ -26,13 +26,19 @@ _TAM_HOP_GROUPS: tuple[frozenset[str], ...] = tuple(TAM_HOP.values())
 _WILSON_Z = 1.959963984540054
 
 
+def _require_int(value: Any, name: str) -> int:
+    if isinstance(value, bool) or not isinstance(value, int):
+        raise ValueError(f"{name} phải là số nguyên (không phải bool/chuỗi): {value!r}")
+    return value
+
+
 def year_to_jiazi_index(year: int) -> int:
     """1984 = Giáp Tý (index 0); 2027 = Đinh Mùi (index 43)."""
-    return (year - 1984) % 60
+    return (_require_int(year, "year") - 1984) % 60
 
 
 def jiazi_info(index: int) -> dict[str, Any]:
-    idx = index % 60
+    idx = _require_int(index, "index") % 60
     stem = STEMS[idx % 10]
     branch = BRANCHES[idx % 12]
     key = (stem, branch)

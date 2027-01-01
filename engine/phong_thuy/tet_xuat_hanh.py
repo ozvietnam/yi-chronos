@@ -178,6 +178,8 @@ def evaluate_tet_day(
     """Đánh giá 1 ngày đầu năm cho mục đích `xuat_hanh` / `khai_truong` / `mo_hang`."""
     if purpose not in PURPOSE_PROFILES:
         raise ValueError(f"Mục đích không hợp lệ: {purpose!r} (chỉ nhận {sorted(PURPOSE_PROFILES)})")
+    if birth_year is not None and (isinstance(birth_year, bool) or not isinstance(birth_year, int)):
+        raise ValueError(f"birth_year phải là số nguyên: {birth_year!r}")
     ZoneInfo(doi_gio.mui_hien_tai(timezone))
     prof = PURPOSE_PROFILES[purpose]
     base = analyze_trach_nhat_day(target_date, timezone=timezone, birth_year=birth_year)
