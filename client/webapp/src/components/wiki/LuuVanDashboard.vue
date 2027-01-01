@@ -198,7 +198,7 @@ useActivePersonBirth(birthSolar, { onReady: loadSnapshot });
       </button>
     </div>
 
-    <div v-if="error" class="lvd-error">{{ error }}</div>
+    <div v-if="error" class="lvd-error" role="alert">{{ error }}</div>
 
     <!-- Lịch song song -->
     <div v-if="calendarsBirth && calendarsNow" class="lvd-calendars">
@@ -291,7 +291,7 @@ useActivePersonBirth(birthSolar, { onReady: loadSnapshot });
           {{ llmLoading ? 'Đang viết, chừng nửa phút…' : (llmNarrative ? 'Viết lại' : 'Đọc liền thành một bài') }}
         </button>
       </div>
-      <div v-if="llmError" class="lvd-error">{{ llmError }}</div>
+      <div v-if="llmError" class="lvd-error" role="alert">{{ llmError }}</div>
       <div v-if="llmNarrative" class="llm-result">
         <div v-if="llmMeta" class="llm-meta">
           Số mẫu lặp đối chiếu: {{ llmMeta.patterns }}
@@ -350,7 +350,7 @@ useActivePersonBirth(birthSolar, { onReady: loadSnapshot });
       </div>
       <div class="ldr-body">
         <div v-if="drawerLoading" class="ldr-status">Đang đọc quẻ...</div>
-        <div v-if="drawerError" class="ldr-error">{{ drawerError }}</div>
+        <div v-if="drawerError" class="ldr-error" role="alert">{{ drawerError }}</div>
         <article v-if="drawerHexagram.body_markdown" v-html="renderMarkdown(drawerHexagram.body_markdown)"></article>
       </div>
     </aside>

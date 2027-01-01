@@ -197,7 +197,7 @@ onUnmounted(() => {
     </header>
 
     <div v-if="loading" class="kdg-status">Đang tải đồ thị...</div>
-    <div v-if="error" class="kdg-error">{{ error }}</div>
+    <div v-if="error" class="kdg-error" role="alert">{{ error }}</div>
 
     <div class="kdg-svg-wrap" :style="{ height: SVG_H + 'px' }">
       <svg :viewBox="`0 0 ${SVG_W} ${SVG_H}`" preserveAspectRatio="xMidYMid meet" class="kdg-svg">

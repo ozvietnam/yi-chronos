@@ -277,7 +277,7 @@ watch(isAuthenticated, loadEntries);
       </button>
     </details>
 
-    <div v-if="error" class="nky-error">{{ error }}</div>
+    <div v-if="error" class="nky-error" role="alert">{{ error }}</div>
 
     <!-- Timeline list -->
     <div v-if="entries.length" class="nky-timeline">
@@ -348,7 +348,7 @@ watch(isAuthenticated, loadEntries);
         </div>
 
         <!-- V5 — LLM readback result -->
-        <div v-if="llmReadbackError" class="nky-error">{{ llmReadbackError }}</div>
+        <div v-if="llmReadbackError" class="nky-error" role="alert">{{ llmReadbackError }}</div>
         <div v-if="llmReadback" class="llm-readback">
           <h5>📜 Phản chiếu sự việc theo lời quẻ</h5>
           <article v-html="renderMd(llmReadback)"></article>

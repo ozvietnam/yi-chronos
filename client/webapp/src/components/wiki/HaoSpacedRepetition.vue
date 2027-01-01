@@ -159,7 +159,7 @@ onMounted(() => {
     </header>
 
     <div v-if="loading" class="hsr-status">Đang tải thẻ...</div>
-    <div v-if="error" class="hsr-error">{{ error }}</div>
+    <div v-if="error" class="hsr-error" role="alert">{{ error }}</div>
 
     <div v-if="!loading && !error">
       <div v-if="sessionDone || !currentCard" class="hsr-done">

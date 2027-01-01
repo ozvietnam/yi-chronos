@@ -125,7 +125,7 @@ onMounted(loadRoster);
       <button :class="{ on: tab === 'chua' }" @click="switchTab('chua')">👑 Chúa</button>
     </nav>
 
-    <p v-if="err" class="ha-err">{{ err }}</p>
+    <p v-if="err" class="ha-err" role="alert">{{ err }}</p>
 
     <!-- Roster -->
     <section v-if="tab === 'roster'">

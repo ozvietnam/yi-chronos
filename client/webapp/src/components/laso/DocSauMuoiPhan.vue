@@ -108,7 +108,7 @@ async function copyPmsSection(key, content) {
       </p>
       <p v-if="pheMenhSau?.luu_y" class="pms-error">⚠ Lần viết lại vừa rồi không thành, dưới đây là bài cũ. {{ pheMenhSau.luu_y }}</p>
 
-      <p v-if="pheMenhSau?.error" class="pms-error">
+      <p v-if="pheMenhSau?.error" class="pms-error" role="alert">
         <template v-if="pheMenhSau.insufficientXu">
           💰 Không đủ xu — cần {{ pheMenhSau.need }} xu, ví đang có {{ pheMenhSau.have }} xu.
         </template>

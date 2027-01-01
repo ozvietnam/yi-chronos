@@ -464,7 +464,7 @@ watch(search, () => {
       <!-- Danh mục sách theo kệ môn -->
       <aside v-show="showBookList || !selectedBookId" class="rlib-sidebar">
         <div v-if="loadingList" class="loading-state">Đang tải...</div>
-        <div v-if="errorList" class="error">{{ errorList }}</div>
+        <div v-if="errorList" class="error" role="alert">{{ errorList }}</div>
         <div v-if="!loadingList && !errorList && !visibleBookCount" class="empty-filter">
           Không có đầu sách khớp bộ lọc hiện tại.
         </div>
@@ -498,7 +498,7 @@ watch(search, () => {
           ← Chọn 1 sách bên trái để bắt đầu đọc
         </div>
         <div v-if="loadingContent" class="loading-state">⏳ Đang tải sách...</div>
-        <div v-if="errorContent" class="error">{{ errorContent }}</div>
+        <div v-if="errorContent" class="error" role="alert">{{ errorContent }}</div>
 
         <div v-if="bookContent" class="reader">
           <div class="reader-head">

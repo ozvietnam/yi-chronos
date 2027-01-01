@@ -116,7 +116,7 @@ onMounted(loadList);
     </header>
 
     <div v-if="loading" class="kdb-status">Đang tải 64 quẻ...</div>
-    <div v-if="error" class="kdb-error">Lỗi: {{ error }}</div>
+    <div v-if="error" class="kdb-error" role="alert">Lỗi: {{ error }}</div>
 
     <!-- Grid view: 8×8 traditional layout (default, when no search) -->
     <div v-if="!loading && !search.trim() && hexagrams.length" class="kdb-grid-wrap">
@@ -183,7 +183,7 @@ onMounted(loadList);
         </span>
       </div>
       <div v-if="detailLoading" class="drawer-status">Đang đọc quẻ...</div>
-      <div v-if="detailError" class="drawer-error">Lỗi: {{ detailError }}</div>
+      <div v-if="detailError" class="drawer-error" role="alert">Lỗi: {{ detailError }}</div>
       <div v-if="selectedHex" class="drawer-body">
         <div class="drawer-meta">
           <HexagramSvg :upper="selectedHex.upper" :lower="selectedHex.lower" :size="120" />
