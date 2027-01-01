@@ -246,7 +246,7 @@ onMounted(loadRoster);
 .ha-tabs button { padding: .35rem .8rem; border: 1px solid var(--read-border, #ccc);
   background: transparent; border-radius: 6px; cursor: pointer; color: inherit; }
 .ha-tabs button.on { background: var(--read-btn-bg); color: var(--read-btn-fg); border-color: transparent; }
-.ha-err { color: var(--read-vermilion-text); background: var(--read-vermilion-soft); padding: .4rem .6rem; border-radius: 6px; }
+.ha-err { color: var(--read-vermilion-text); background: linear-gradient(var(--read-vermilion-soft), var(--read-vermilion-soft)), var(--read-surface); padding: .4rem .6rem; border-radius: 6px; }
 .ha-chua { margin-top: .8rem; }
 .ha-chua-sum { display: flex; gap: .4rem; flex-wrap: wrap; margin-bottom: .6rem; }
 .ha-flag { border-color: var(--read-han) !important; background: var(--read-cite-bg); }

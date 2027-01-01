@@ -1,4 +1,4 @@
-/** Hằng số vẽ lá số: vị trí mười hai chi trên lưới, màu ngũ hành, màu Tứ Hóa. */
+/** Hằng số vẽ lá số: vị trí mười hai chi trên lưới, ngũ hành địa chi/chính tinh, Thiên Mã. */
 // Branch index → (row, col) in 4×4 grid (clockwise from Tỵ at top-left).
 export const BRANCH_TO_GRID = {
   5:  [0, 0],   // Tỵ

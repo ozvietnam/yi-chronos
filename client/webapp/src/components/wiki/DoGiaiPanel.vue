@@ -545,7 +545,7 @@ section h4 { color: var(--read-han); font-size: 0.9rem; margin: 0.7rem 0 0.3rem;
   gap: 0.6rem;
 }
 .tien-card {
-  background: color-mix(in srgb, var(--read-han) 22%, transparent);
+  background: var(--read-surface);
   border-left: 3px solid var(--read-border-strong);
   border-radius: 5px;
   padding: 0.6rem 0.85rem;
