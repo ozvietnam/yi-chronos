@@ -67,6 +67,7 @@ def test_w202_pd_luanngu_and_manhtu_contracts_and_pdf() -> None:
         assert manifest.get("bytes_utf8") == len(md_text.encode("utf-8")), bid
         assert not _CJK_RE.search(md_text), (bid, _CJK_RE.findall(md_text)[:5])
         assert not _CJK_RE.search(man_text), (bid, _CJK_RE.findall(man_text)[:5])
+        assert _ENGLISH_LEAK_RE.search(man_text) is None, bid
         assert not _ENGLISH_LEAK_RE.search(md_text), (bid, _ENGLISH_LEAK_RE.findall(md_text)[:5])
         assert not _CAMPBELL_RE.search(md_text), bid
         assert _DEV_LEAK_RE.search(md_text) is None, bid
@@ -165,10 +166,15 @@ def test_w202_luanngu_and_manhtu_verified_domain_metrics() -> None:
         "Tề Luận (22 thiên",
         "Cổ Luận (21 thiên",
         "Tống Tôn Thích",
+        "Lục Nghệ",
+        "nhân diên tổn ích",
+        "Quân tử dĩ văn hội hữu",
+        "Lưu Huyễn",
         "3426",
     ):
         assert req in ly, req
-    assert "Huyễn ×3" not in ly
+    for stale in ("Huyễn ×3", "Lục Nghĩa Thi Thư", "nhân cách tổn ích", "chữ Đàn 2959", "Lưu Huyền"):
+        assert stale not in ly, stale
 
     mz = (_ROOT / "data" / "restored_books" / "kinh-dich-manh-tu-chu-so-trieu-ky-ton-thich-tu-kho-pd" / "content.md").read_text(
         encoding="utf-8"
@@ -195,10 +201,14 @@ def test_w202_luanngu_and_manhtu_verified_domain_metrics() -> None:
         "Hạo Nhiên Chi Khí",
         "Tỉnh Điền chín trăm mẫu",
         "Ngũ Chính Sắc",
+        "2859 Hại",
+        "thất thập thực nhục",
+        "Dân vi quý, Xã tắc thứ chi, Quân vi khinh",
+        "Dược Tế Tháp",
         "3239",
         "kỷ liễu",
         "Nhiên nhi vô hữu hồ nhĩ",
     ):
         assert req in mz, req
-    for stale in ("thối liễu", "Độc Lưu Kinh", "Đạo Tử Tự Tôn Trọng"):
+    for stale in ("thối liễu", "Độc Lưu Kinh", "Đạo Tử Tự Tôn Trọng", "2859 Ninh", "bát thập thực nhục", "thược Tế Tháp"):
         assert stale not in mz, stale
