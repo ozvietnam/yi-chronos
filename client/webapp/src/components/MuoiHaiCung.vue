@@ -16,6 +16,14 @@
       <div class="mhc-than">
         <!-- Tầng 1 (mở sẵn): 100% tiếng Việt đời thường, 0 thuật ngữ nghề, 0 trích dẫn sách cổ -->
         <div v-if="c.doi_thuong" class="mhc-t1">
+          <div v-if="c.hinh_tuong" class="mhc-ht">
+            <span class="mhc-t1-lbl">
+              Hình ảnh dễ liên tưởng<template v-if="c.muon_sao"> · nét tham khảo</template><template v-else-if="c.sao?.length > 1"> · nét nổi bật</template>
+            </span>
+            <p class="mhc-ht-dong"><b>Thiên nhiên:</b> {{ c.hinh_tuong.tuong_thien_nhien }}</p>
+            <p class="mhc-ht-dong"><b>Khi thuận nhịp:</b> {{ c.hinh_tuong.tuong_hien_dai_thuan }}</p>
+            <p class="mhc-ht-dong"><b>Khi quá tải:</b> {{ c.hinh_tuong.tuong_hien_dai_qua_tai }}</p>
+          </div>
           <div class="mhc-t1-item">
             <span class="mhc-t1-lbl">Vận hành ngoài đời</span>
             <p>{{ c.doi_thuong.van_hanh }}</p>
@@ -430,6 +438,20 @@ const nhomKhac = c => Object.entries(VI_SAO)
   font-size: 0.93rem;
   line-height: 1.6;
   color: var(--read-heading);
+}
+.mhc-ht {
+  margin: 0 0 8px;
+  padding: 9px 13px;
+  background: var(--read-cite-bg);
+  border: 1px solid var(--read-border);
+  border-left: 3px solid var(--read-cite-accent);
+  border-radius: 0 6px 6px 0;
+}
+.mhc-ht-dong {
+  margin: 3px 0 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--read-text);
 }
 .mhc-tier {
   margin-top: 12px;
