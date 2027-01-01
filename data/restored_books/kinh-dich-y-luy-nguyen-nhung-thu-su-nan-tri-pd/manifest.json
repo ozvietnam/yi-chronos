@@ -1,0 +1,24 @@
+{
+  "book_id": "kinh-dich-y-luy-nguyen-nhung-thu-su-nan-tri-pd",
+  "title_vi": "Y Lũy Nguyên Nhung & Thử Sự Nan Tri (Tứ Khố Toàn Thư — 12Q & 2Q)",
+  "title_orig": "醫壘元戎 (四庫全書本) · 此事難知 (四庫全書本)",
+  "author": "Vương Hiếu Cổ (tên tự Tiến Chi, hiệu Hải Tàng; cuối Kim đầu Nguyên, thành thư 1231–1308)",
+  "year": null,
+  "subject_id": "kinh_dich",
+  "subject": "kinh_dich",
+  "school": "dong_y_van_khi",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E9%86%AB%E5%A3%98%E5%85%83%E6%88%8E_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 24795,
+  "notes_vi": "Hợp biên 10 trang chuẩn Việt hóa có biện chứng hai kiệt tác trường phái Dịch Thủy của Vương Hiếu Cổ (Hải Tàng): Y Lũy Nguyên Nhung (12 quyển, sơ thành 1231 trùng tập 1237, binh pháp lục kinh, Tam Dương thập di, đính chính lỗi đề danh Minh ở Q.7–8) và Thử Sự Nan Tri (2 quyển, tựa 1308, nguồn https://zh.wikisource.org/wiki/%E6%AD%A4%E4%BA%8B%E9%9B%A3%E7%9F%A5_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC): Y chi khả pháp, 14 Âm trên đầu, 12 kinh theo 12 Chi, Lý Trung thang/Tả Hoàng tán, Đại tắc bệnh tiến, Nam–Bắc chính vận khí; đính chính lỗi gán tác giả của Đông Viên Thập Thư). Kho PD kinh_dich / dong_y_van_khi."
+}

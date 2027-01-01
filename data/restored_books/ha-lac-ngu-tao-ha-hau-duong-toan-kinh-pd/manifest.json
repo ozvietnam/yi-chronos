@@ -1,0 +1,24 @@
+{
+  "book_id": "ha-lac-ngu-tao-ha-hau-duong-toan-kinh-pd",
+  "title_vi": "Ngũ Tào Toán Kinh & Hạ Hầu Dương Toán Kinh (Toán Kinh Thập Thư Tứ Khố)",
+  "title_orig": "五曹算經 · 夏侯陽算經 (四庫全書本)",
+  "author": "Chân Loan & Hàn Diên & Lý Thuần Phong chú · Hạ Hầu Dương (Tứ Khố 1775–1782)",
+  "year": 1782,
+  "subject_id": "ha_lac_hoang_cuc",
+  "subject": "ha_lac_hoang_cuc",
+  "school": "ha_lac",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E4%BA%94%E6%9B%B9%E7%AE%97%E7%B6%93_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 25989,
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Ngũ Tào Toán Kinh (5 quyển: Điền·Binh·Tập·Thương·Kim Tào) và Hạ Hầu Dương Toán Kinh (3 quyển·12 môn): hiệu đính Yêu Cổ/Cổ Điền của Tứ Khố Án, kho dầm cột, 4 đống thóc, tiền Cửu Thập Nhị Mạch, 4 đời Hộc Pháp (1,62→2,92), Thân nội trừ cước Lưỡng Thuế và hệ Tỉnh Toán (Thiêm/Thân ngoại gia giảm). Kho PD ha_lac_hoang_cuc / ha_lac."
+}

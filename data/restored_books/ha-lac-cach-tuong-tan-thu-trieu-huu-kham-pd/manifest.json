@@ -1,0 +1,24 @@
+{
+  "book_id": "ha-lac-cach-tuong-tan-thu-trieu-huu-kham-pd",
+  "title_vi": "Cách Tượng Tân Thư (Tứ Khố Toàn Thư — 5 Quyển)",
+  "title_orig": "革象新書 (四庫全書本)",
+  "author": "Triệu Hữu Khâm (hiệu Duyên Đốc tiên sinh; đời Nguyên, khoảng 1324)",
+  "year": 1324,
+  "subject_id": "ha_lac_hoang_cuc",
+  "subject": "ha_lac_hoang_cuc",
+  "school": "ha_lac",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E9%9D%A9%E8%B1%A1%E6%96%B0%E6%9B%B8_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 40316,
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Cách Tượng Tân Thư (Triệu Hữu Khâm, 5 quyển 32 thiên, Tứ Khố 1781 đối chiếu bản Vương Y với Vĩnh Lạc Đại Điển): Nhật pháp 940 và 7 tháng nhuận, lịch sử tuế sai, ủng hộ phép tiệt nguyên của lịch Thụ Thời (1281), phản biện chu kỳ 129.600 năm Hoàng Cực Kinh Thế, thí nghiệm buồng tối lỗ vuông hơn 1.000 ngọn nến, câu cổ hai tiêu biểu 10 trượng và cắt vòng nội tiếp 16.384 cạnh chứng minh mật suất 355/113. Kho PD ha_lac_hoang_cuc / ha_lac."
+}

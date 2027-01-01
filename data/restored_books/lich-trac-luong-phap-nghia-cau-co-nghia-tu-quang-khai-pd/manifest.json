@@ -1,0 +1,24 @@
+{
+  "book_id": "lich-trac-luong-phap-nghia-cau-co-nghia-tu-quang-khai-pd",
+  "title_vi": "Trắc Lượng Pháp Nghĩa và Câu Cổ Nghĩa (Tứ Khố Toàn Thư — 15 + 15 Đề)",
+  "title_orig": "測量法義・句股義 (四庫全書本)",
+  "author": "Từ Quang Khải (soạn phối hợp cùng Lợi Mã Đậu; cuối đời Minh, bài tựa Đinh Mùi 1607)",
+  "year": 1607,
+  "subject_id": "lich_phong_thuy",
+  "subject": "lich_phong_thuy",
+  "school": "trach_nhat",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E6%B8%AC%E9%87%8F%E6%B3%95%E7%BE%A9_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 20836,
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Trắc Lượng Pháp Nghĩa và Câu Cổ Nghĩa (Văn Uyên Các Tứ Khố Toàn Thư, Đề yếu 12/1781, bài tựa Đinh Mùi 1607, tổng 15.530 chữ Hán thuộc dải chuẩn / 985 dòng đã lọc; ghi chú minh bạch quyển giữa Trắc Lượng Dị Đồng chưa nạp vào gói). Gồm mối nối với 6 quyển đầu Kỷ Hà Nguyên Bản (Euclid), đính chính của Đề yếu về Lập thiên nguyên nhất (Trắc Viên Hải Kính của Lý Dã) tương đương Tá căn, chế tạo Củ độ 12 vạch, trực cảnh – đảo cảnh, trọn bộ 15 đề đo thực địa (sâu giếng, gương phẳng, thước vuông thợ mộc, 4 tiêu, đồ họa không tính toán) và trọn bộ 15 định đề tam giác vuông trong Câu Cổ Nghĩa (câu 3 cổ 4 huyền 5 dẫn Q.1 tiết 47, dung phương, dung viên Đề 7, hòa – giác). Kèm nguồn thứ hai 句股義_(四庫全書本). Kho PD lich_phong_thuy / trach_nhat."
+}

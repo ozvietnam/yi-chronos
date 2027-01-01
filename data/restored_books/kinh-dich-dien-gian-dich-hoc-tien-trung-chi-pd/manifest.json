@@ -1,0 +1,24 @@
+{
+  "book_id": "kinh-dich-dien-gian-dich-hoc-tien-trung-chi-pd",
+  "title_vi": "Điền Gian Dịch Học (Tứ Khố Toàn Thư — 12 Quyển)",
+  "title_orig": "田間易學 (四庫全書本)",
+  "author": "Tiền Trừng Chi (nguyên danh Bỉnh Đặng, tên tự Ẩm Quang; người Đồng Thành)",
+  "year": null,
+  "subject_id": "kinh_dich",
+  "subject": "kinh_dich",
+  "school": "dich_hoc",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E7%94%B0%E9%96%93%E6%98%93%E5%AD%B8_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 26839,
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Điền Gian Dịch Học (Tiền Trừng Chi, Tứ Khố Đề Yếu 1779, 12 quyển gồm Quyển thủ Thượng/Hạ + Quyển 1–10 phủ kín 64 quẻ và Thập Dực): hợp biên Dịch Kiến + Dịch Hỏa Truyền + di ngôn Kiến Dịch, giữ nguyên tắc vẽ quẻ trước sinh cỏ thi sau, Kỳ Môn dụng Hậu Thiên, Dụng Cửu Dụng Lục toàn 64 quẻ, phụ lục Dịch Lâm và Kinh Phòng quái khí trực nhật, trích dẫn minh bạch Hoàng Đạo Chu, Hà Huyền Tử, Phương Bạch Lộc/Phương Mật Chi. Kho PD kinh_dich / dich_hoc."
+}

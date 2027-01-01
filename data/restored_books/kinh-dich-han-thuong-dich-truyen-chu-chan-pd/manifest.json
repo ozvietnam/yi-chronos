@@ -1,0 +1,23 @@
+{
+  "book_id": "kinh-dich-han-thuong-dich-truyen-chu-chan-pd",
+  "title_vi": "Hán Thượng Dịch Truyện (11 Quyển) · Quái Đồ (3 Quyển) · Tùng Thuyết (1 Quyển)",
+  "title_orig": "漢上易傳 (十一卷) · 卦圖 (三卷) · 叢說 (一卷) — 文淵閣四庫全書本 · 第〇一一冊",
+  "author": "Chu Chấn (Tử Phát, Nam Tống) — Tứ Khố Tập 011",
+  "year": "Thiệu Hưng Giáp Dần (1134) / Càn Long 46 (1781)",
+  "subject": "kinh_dich",
+  "school": "dich_hoc",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E6%BC%A2%E4%B8%8A%E6%98%93%E5%82%B3_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 27588,
+  "notes_vi": "Bản hiệu khảo trọn vẹn Hán Thượng Dịch Truyện (11 quyển), Quái Đồ (3 quyển) và Tùng Thuyết (1 quyển) của Chu Chấn (khởi thảo Chính Hòa 1116, dâng Tống Cao Tông Thiệu Hưng 1134) theo Văn Uyên Các Tứ Khố Toàn Thư Tập 011: năm phép biến Tượng Số Hán Dịch (Động Hào, Quái Biến, Hỗ Thể, Ngũ Hành, Nạp Giáp), chuỗi truyền thừa ba dòng từ Trần Đoàn (Tiên Thiên Đồ Thiệu Ung, Hà Đồ 45 Lạc Thư 55 Lưu Mục, Thái Cực Đồ Chu Đôn Di), Lý Đĩnh Chi Phản Đối Đồ, Lý Khái Quái Khí Đồ 6 ngày 7 phần (420 phần chia 60 quẻ), Nguyệt Thể Nạp Giáp Ngu Phiên, biện chứng Lục Nhâm-Độn Giáp và giải mã Quách Phác Động Lâm."
+}

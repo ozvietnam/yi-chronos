@@ -1,0 +1,24 @@
+{
+  "book_id": "bat-tu-tam-menh-chi-me-phu-tu-kho-pd",
+  "title_vi": "Tam Mệnh Chỉ Mê Phú (Tứ Khố Toàn Thư — 1 Quyển, Vĩnh Lạc Đại Điển)",
+  "title_orig": "三命指迷賦 (四庫全書本)",
+  "author": "Vô danh đời Tống (cựu đề Nhạc Kha bổ chú; Tứ Khố Đề yếu bác bỏ gán tên)",
+  "year": null,
+  "subject_id": "bat_tu",
+  "subject": "bat_tu",
+  "school": "bat_tu",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E6%8C%87%E8%BF%B7%E8%B3%A6_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 20924,
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Tam Mệnh Chỉ Mê Phú (tập lục từ Vĩnh Lạc Đại Điển, Văn Uyên Các Tứ Khố Toàn Thư, Đề yếu 1781, 15.741 chữ Hán dải chuẩn): bác gán tên Nhạc Kha, giữ tinh hoa Giáp lộc/Giáp mã/Củng khố/Hoàn hồn chi cách (2 mệnh lệ cụ thể), phản biện giới hạn khóa cứng thai nguyên 10 tháng, Tam chủ – Tứ trụ, Âm/Dương nhận, Tam xá – Nhất sinh chi địa, thống kê 184 lượt trích dẫn từ 12 cổ thư mệnh lý (Thẩm Chi, Thái Chân ca, Lạc Lục Tử, Tạo Vi phú, Viên Thiên Cang, Quỷ Cốc Tử). Kho PD bat_tu / bat_tu."
+}

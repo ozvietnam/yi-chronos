@@ -1,0 +1,24 @@
+{
+  "book_id": "kinh-dich-chu-dich-khau-nghia-ho-vien-pd",
+  "title_vi": "Chu Dịch Khẩu Nghĩa (Tứ Khố Toàn Thư — 12 Quyển)",
+  "title_orig": "周易口義 (四庫全書本)",
+  "author": "Hồ Viện (biểu tự Dực Chi, An Định tiên sinh; Bắc Tống) giảng; Nghê Thiên Ẩn tập lục",
+  "year": 1778,
+  "subject_id": "kinh_dich",
+  "subject": "kinh_dich",
+  "school": "dich_hoc",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%E5%8F%A3%E7%BE%A9_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 27711,
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Chu Dịch Khẩu Nghĩa (12 quyển — Hồ Viện An Định tiên sinh 993–1059 giảng, Nghê Thiên Ẩn biên tập; Tứ Khố Kinh Bộ I năm Càn Long 43 Mậu Tuất 1778): Đề Yếu phá án Tống Sử, Phát Đề chuyên lấy một nghĩa Biến Dịch, Càn Khôn Nhạc-Lễ-Hình-Chính, Sinh vật chi tâm ở quẻ Phục, 4 chữ hiệu đính được Trình Di tiếp nhận, Đại Diễn 55 rút 6 thành 49, bác thuyết Hà Đồ vẽ quẻ và Từ điển 4 cột. Kho PD kinh_dich / dich_hoc."
+}

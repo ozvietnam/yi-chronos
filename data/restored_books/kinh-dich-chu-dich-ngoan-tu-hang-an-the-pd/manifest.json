@@ -1,0 +1,24 @@
+{
+  "book_id": "kinh-dich-chu-dich-ngoan-tu-hang-an-the-pd",
+  "title_vi": "Chu Dịch Ngoạn Từ (Tứ Khố Toàn Thư — 16 Quyển)",
+  "title_orig": "周易玩辭 (四庫全書本)",
+  "author": "Hạng An Thế (tự Bình Phủ, hiệu Bình Am; Nam Tống)",
+  "year": 1202,
+  "subject_id": "kinh_dich",
+  "subject": "kinh_dich",
+  "school": "dich_hoc",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%E7%8E%A9%E8%BE%AD_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 29261,
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Chu Dịch Ngoạn Từ (16 quyển — Hạng An Thế, Khánh Nguyên 4 1198 / Gia Thái 2 Nhâm Tuất 1202; Khâm Định Tứ Khố Toàn Thư năm Càn Long 42 Đinh Dậu 1777): quy tụ Tứ Đạo về Nhị Trục Tượng-Từ, bổ sung Tượng Biến bên cạnh Trình Tử Dịch Truyện và Chu Hi Bản Nghĩa, giải mã 4 quẻ bất phản đối, Tiên Thiên Thuận-Nghịch, Hệ Từ Đại Diễn 49, bác thuyết Hà Đồ-Lạc Thư của Lưu Mục và Quan Tử Minh, Tam Trần Cửu Quái, Tự Quái Diễn Nghĩa (30-34) và chu kỳ Tạp Quái 7x8+8. Kho PD kinh_dich / dich_hoc."
+}

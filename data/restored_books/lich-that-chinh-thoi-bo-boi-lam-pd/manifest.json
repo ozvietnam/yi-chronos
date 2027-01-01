@@ -1,0 +1,24 @@
+{
+  "book_id": "lich-that-chinh-thoi-bo-boi-lam-pd",
+  "title_vi": "Thất Chính Thôi Bộ (Tứ Khố Toàn Thư — 7 Quyển, 1477)",
+  "title_orig": "七政推步 (四庫全書本)",
+  "author": "Bối Lâm (Phó giám Khâm thiên giám Nam Kinh; tu bổ san khắc năm Thành Hóa 13, 1477)",
+  "year": 1477,
+  "subject_id": "lich_phong_thuy",
+  "subject": "lich_phong_thuy",
+  "school": "trach_nhat",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E4%B8%83%E6%94%BF%E6%8E%A8%E6%AD%A5_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 28401,
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Thất Chính Thôi Bộ (Văn Uyên Các Tứ Khố Toàn Thư tập 0786, 7 quyển kèm Đề yếu 1781): toàn bộ thuật toán Hồi Hồi lịch pháp ở Quyển 1 (12.778 chữ Hán thuần) gồm 12 cung bất động nguyệt, 12 tháng động nguyệt và 7 ngày phiên âm Ba Tư, 3 phép tính nhuận (159/128, 131/30, lịch Trung Hoa 1264), hằng số viễn điểm 1384, kinh vĩ độ Ngũ Tinh và La Hầu–Kế Đô, giới hạn nhật nguyệt thực (Nam 45′, Bắc 90′, 13 độ), nhật thực hình khuyên và canh điểm. Quyển 2–7 được ghi chú trung thực là bảng lập thành lưu dạng ảnh. Kho PD lich_phong_thuy / trach_nhat."
+}

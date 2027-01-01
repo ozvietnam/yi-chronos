@@ -1,0 +1,24 @@
+{
+  "book_id": "kinh-dich-dich-nguyen-trinh-dai-xuong-pd",
+  "title_vi": "Dịch Nguyên (Tứ Khố Toàn Thư — 8 Quyển, Vĩnh Lạc Đại Điển)",
+  "title_orig": "易原 (四庫全書本)",
+  "author": "Trình Đại Xương (tên tự Thái Chi, thụy Văn Giản; Tiến sĩ 1151, đời Tống)",
+  "year": null,
+  "subject_id": "kinh_dich",
+  "subject": "kinh_dich",
+  "school": "dich_hoc",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E6%98%93%E5%8E%9F_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 20841,
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Dịch Nguyên (tập hợp hơn 100 thiên từ Vĩnh Lạc Đại Điển, Văn Uyên Các Tứ Khố Toàn Thư, Đề yếu 1784, tổng 49.866 chữ Hán dải chuẩn): Hà Đồ vô thập vị, chủ ngũ di thập, phân ba tầng Bản số – Dụng số – Thiết số, Cửu Lục ỷ số danh hào, Hư nhất / Nhất phi số / Dịch thư vô Thái Cực, phản biện Lưu Mục và 7-8-9-6 phi Tứ tượng, Thiên Địa chi số 55, Khổng Dĩnh Đạt điệp đồ, Trùng quái phi Văn Vương. Ghi nhận trung thực khuyết mục Q.4 và chỉ còn 6/26 thiên ở Q.8 (1, 2, 20, 24, 25, 26). Kho PD kinh_dich / dich_hoc."
+}

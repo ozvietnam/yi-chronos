@@ -1,0 +1,24 @@
+{
+  "book_id": "kinh-dich-chu-dich-hao-bien-dich-uan-tran-ung-nhuan-pd",
+  "title_vi": "Chu Dịch Hào Biến Dịch Uẩn (Tứ Khố Toàn Thư — 8 Quyển & Quyển Thủ)",
+  "title_orig": "周易爻變易縕 (四庫全書本)",
+  "author": "Trần Ứng Nhuận (tên tự Trạch Vân, người Thiên Thai; đời Nguyên, 1346)",
+  "year": 1346,
+  "subject_id": "kinh_dich",
+  "subject": "kinh_dich",
+  "school": "dich_hoc",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%E7%88%BB%E8%AE%8A%E6%98%93%E7%B8%95_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 26023,
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Chu Dịch Hào Biến Dịch Uẩn (Trần Ứng Nhuận, tựa Hoàng Tấn và tự tự Chí Chính Bính Tuất 1346 đính chính lỗi Kinh Nghĩa Khảo; Đề yếu 1779 ghi 4 quyển gốc, bản Văn Uyên Các tách 8 quyển + quyển thủ đủ 64 quẻ): bác Vô cực Thái cực và Tiên–Hậu thiên lò hỏa Tham Đồng Khế, quy nhất Bát Quái về Đế xuất hồ Chấn, áp dụng lệ hào biến Tả Truyện mỗ quái chi mỗ quái giải 384 hào bằng sử sự. Kho PD kinh_dich / dich_hoc."
+}

@@ -1,0 +1,24 @@
+{
+  "book_id": "kinh-dich-dong-pha-dich-truyen-to-thuc-pd",
+  "title_vi": "Đông Pha Dịch Truyện (Tứ Khố Toàn Thư — 9 Quyển)",
+  "title_orig": "東坡易傳 (四庫全書本)",
+  "author": "Tô Thức (tên tự Tử Chiêm, hiệu Đông Pha; Bắc Tống; hợp sức Tô Tuân · Tô Triệt)",
+  "year": 1096,
+  "subject_id": "kinh_dich",
+  "subject": "kinh_dich",
+  "school": "dich_hoc",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E6%9D%B1%E5%9D%A1%E6%98%93%E5%82%B3_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 26979,
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Đông Pha Dịch Truyện (còn gọi Tỳ Lăng Dịch Truyện — 9 quyển bản Tiêu Hoành trong Khâm Định Tứ Khố Toàn Thư, kiểm duyệt năm Càn Long 46 Tân Sửu 1781): hệ thống Tính-Tình-Mệnh, An Thái xử lý tiểu nhân, nghệ thuật Hồ-Việt chung thuyền Vị Tế-Ký Tế, dùng mạch Tỳ giải Đại Diễn 50, tâm lý Ái-Ố tương công và chỉnh lý 4 cặp 8 quẻ cuối của Tạp Quái. Kho PD kinh_dich / dich_hoc."
+}

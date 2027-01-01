@@ -1,0 +1,24 @@
+{
+  "book_id": "hoang-cuc-kinh-the-thu-giai-vuong-thuc-pd",
+  "title_vi": "Hoàng Cực Kinh Thế Thư Giải (Tứ Khố Toàn Thư — 14 Quyển & Quyển Thủ, 1756)",
+  "title_orig": "皇極經世書解 (四庫全書本)",
+  "author": "Vương Thực (Tri châu Bì Châu, tự xưng Tư Tân lão nông; đời Thanh, 1756)",
+  "year": 1756,
+  "subject_id": "ha_lac_hoang_cuc",
+  "subject": "ha_lac_hoang_cuc",
+  "school": "hoang_cuc",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%E6%9B%B8%E8%A7%A3_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 23102,
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Hoàng Cực Kinh Thế Thư Giải (Văn Uyên Các Tứ Khố Toàn Thư, Thư ý đề Càn Long Bính Tý 1756, Đề yếu 1779, tổng 209.256 chữ Hán thuộc dải chuẩn): ghi nhận rõ phác thảo 8 quyển trong Lệ ngôn so với bản Tứ Khố 14 quyển + 2 quyển thủ, phục nguyên 18 đồ hình Tiên Thiên (Thái Nguyên Định 10 + bổ lục 5 + tân phụ 3), phả hệ Thiệu Bá Ôn/Triệu Chấn/Tính Lý Đại Toàn/Từ Tất Đạt (3.840 đồ Thanh âm), bỏ quẻ phụ Chúc thị Kiềm, khai vật (76) – bế vật (315), chính số 360, Đạo Đức Công Lực, Hệ thuật, Ngoại thiên Ức thuyết (4 trục) và Đại tiểu vận số. Kho PD ha_lac_hoang_cuc / hoang_cuc."
+}

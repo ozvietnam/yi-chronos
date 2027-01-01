@@ -1,0 +1,23 @@
+{
+  "book_id": "kinh-dich-thanh-trai-dich-truyen-duong-van-ly-pd",
+  "title_vi": "Thành Trai Dịch Truyện — 20 Quyển Kinh Dịch Chứng Sử (Dương Vạn Lý · Tứ Khố Tập 14)",
+  "title_orig": "誠齋易傳 (欽定四庫全書本 · 經部一 · 易類 · 二十卷)",
+  "author": "Dương Vạn Lý (tên tự Đình Tú, hiệu Thành Trai · 1127–1206, biên soạn Thuần Hy 15 [1188])",
+  "year": "Càn Long 42 (1777)",
+  "subject": "kinh_dich",
+  "school": "dich_hoc",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E8%AA%A0%E9%BD%8B%E6%98%93%E5%82%B3_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 43501,
+  "notes_vi": "Khôi phục chuyên khảo Thành Trai Dịch Truyện 20 quyển của Dương Vạn Lý theo Văn Uyên Các Tứ Khố Toàn Thư Tập 14 (Càn Long 42, 1777), cùng phần đối chiếu bách gia sử chứng và tổng mục Đề Yếu liên thông kinh – sử từ Càn Khôn tới Hệ Từ – Tự Tạp Quái."
+}

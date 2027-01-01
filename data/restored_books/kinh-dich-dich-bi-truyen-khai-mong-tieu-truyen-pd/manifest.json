@@ -1,0 +1,24 @@
+{
+  "book_id": "kinh-dich-dich-bi-truyen-khai-mong-tieu-truyen-pd",
+  "title_vi": "Dịch Bì Truyện & Dịch Học Khải Mông Tiểu Truyện (Tứ Khố Toàn Thư)",
+  "title_orig": "易裨傳 · 易學啟蒙小傳 (四庫全書本)",
+  "author": "Lâm Chí (Nam Tống, 2 quyển); Thuế Dữ Quyền (Nam Tống, 1 quyển)",
+  "year": 1248,
+  "subject_id": "kinh_dich",
+  "subject": "kinh_dich",
+  "school": "dich_hoc",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E6%98%93%E7%A8%97%E5%82%B3_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 20599,
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ hai chuyên khảo bổ khuyết Chu Hi trong Khâm Định Tứ Khố Toàn Thư (1781): Dịch Bì Truyện (Lâm Chí, 2 quyển: Pháp Tượng-Cực Số-Quan Biến & Ngoại Thiên 8 đồ Phản Đối Lý Đĩnh Chi, thống kê Hỗ Thể 56/2/6, thẩm định 8 cổ pháp) và Dịch Học Khải Mông Tiểu Truyện (Thuế Dữ Quyền, 1 quyển: Hậu Thiên 18 quẻ Thượng-Hạ, Cổ Kinh Truyện 8x7 giao quẻ, Bạt Sử Tử Huy 1248 về Nạp Giáp 9 bậc và 1+3+5=9). Kho PD kinh_dich / dich_hoc."
+}

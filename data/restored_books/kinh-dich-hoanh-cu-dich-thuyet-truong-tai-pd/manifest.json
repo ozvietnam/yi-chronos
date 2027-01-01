@@ -1,0 +1,23 @@
+{
+  "book_id": "kinh-dich-hoanh-cu-dich-thuyet-truong-tai-pd",
+  "title_vi": "Hoành Cừ Dịch Thuyết — 3 Quyển Khí Hóa, Biện Chứng & Tổng Luận 11 Tắc (Trương Tải)",
+  "title_orig": "橫渠易說 (欽定四庫全書本 · 經部一 · 易類 · 三卷)",
+  "author": "Trương Tải (Bắc Tống, 1020–1077) & Lữ Đại Lâm (Hành Trạng) — Văn Uyên Các Tứ Khố Toàn Thư Tập 8",
+  "year": "Càn Long 43 (1778)",
+  "subject": "kinh_dich",
+  "school": "dich_hoc",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E6%A9%AB%E6%B8%A0%E6%98%93%E8%AA%AA_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 51404,
+  "notes_vi": "Bản hiệu khảo trọn vẹn 3 Quyển Hoành Cừ Dịch Thuyết (Thượng Kinh, Hạ Kinh, Hệ Từ — Thuyết Quái — Tự Quái — Tạp Quái kèm 11 tắc Tổng Luận và Hoành Cừ tiên sinh hành trạng của Lữ Đại Lâm) theo Văn Uyên Các Tứ Khố Toàn Thư Tập 8 (Càn Long 43, 1778): phân biệt Càn Khôn vô hình với Thiên Địa hữu thể, Nhan Hồi với Mạnh Tử về Tiềm Long, Cốc Thần bác Vương Bật, Ngũ quan Bát quái tại Tập Khảm, Thiên Địa chi Tâm với Tình ở quẻ Phục, Lý Đức Dụ ở quẻ Cấu, Đông Lân Thượng Lục – Tây Lân Lục Tứ tại Ký Tế, khí tụ tán phá thuyết Hữu Vô, Nhất vật lưỡng thể Thần Hóa và Tam Tài Lưỡng Hóa."
+}
