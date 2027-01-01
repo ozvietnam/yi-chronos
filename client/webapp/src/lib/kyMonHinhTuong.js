@@ -76,8 +76,10 @@ const MON_ZH_TO_VI = Object.freeze({
 });
 
 export function layHinhTuongMon(token) {
-  const raw = String(token || "").trim();
+  const raw = String(token ?? "").normalize("NFC").trim();
   if (!raw) return null;
-  const key = BAT_MON_HINH_TUONG[raw] ? raw : MON_ZH_TO_VI[raw];
+  const key = Object.hasOwn(BAT_MON_HINH_TUONG, raw)
+    ? raw
+    : (Object.hasOwn(MON_ZH_TO_VI, raw) ? MON_ZH_TO_VI[raw] : null);
   return key ? BAT_MON_HINH_TUONG[key] : null;
 }

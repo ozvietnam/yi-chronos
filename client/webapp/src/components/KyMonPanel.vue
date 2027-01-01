@@ -540,7 +540,7 @@ const catHungClass = (label) => {
         <span v-if="copyStatus" class="km-copy-status" role="status" aria-live="polite" data-test="km-copy-status">{{ copyStatus }}</span>
       </div>
       <div v-if="triSuHinhTuong" class="km-dual-imagery" data-test="ky-mon-dual-imagery">
-        <div class="km-dual-kicker">Hình ảnh dễ liên tưởng · Cửa chủ nhịp ({{ triSuHinhTuong.nhan }})</div>
+        <div class="km-dual-kicker">Hình ảnh dễ liên tưởng · {{ triSuHinhTuong.nhan }}</div>
         <div class="km-dual-grid">
           <p><strong>Thiên nhiên:</strong> {{ triSuHinhTuong.thien_nhien }}</p>
           <p><strong>Đời sống 2027:</strong> {{ triSuHinhTuong.doi_song_2027 }}</p>

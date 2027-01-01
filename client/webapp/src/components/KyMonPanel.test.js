@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { createApp, nextTick } from "vue";
 
@@ -258,6 +260,9 @@ it("hiển thị Cặp Hình Tượng Kép (decisions/0054) cho Bát Môn Trị 
     expect(joined).not.toMatch(/chết chóc|tai họa|đại hung|trăm trận|vương gia|triều đình|chắc chắn/);
   }
   expect(layHinhTuongMon("")).toBeNull();
+  expect(layHinhTuongMon("toString")).toBeNull();
+  expect(layHinhTuongMon("Hưu".normalize("NFD"))?.ten).toBe("Hưu");
+  expect(layHinhTuongMon(null)).toBeNull();
 
   vi.stubGlobal("fetch", vi.fn((url) => {
     if (String(url) === "/api/ky-mon/cast") {
@@ -278,8 +283,29 @@ it("hiển thị Cặp Hình Tượng Kép (decisions/0054) cho Bát Môn Trị 
   const card = host.querySelector('[data-test="ky-mon-dual-imagery"]');
   expect(card).toBeTruthy();
   expect(card.textContent).toContain("Cửa Dừng");
+  expect(card.textContent).not.toContain("Cửa chủ nhịp (Cửa");
   expect(card.textContent).toContain("Thiên nhiên:");
   expect(card.textContent).toContain("Đời sống 2027:");
   expect(card.textContent).toContain("Cách giữ nhịp:");
-  expect(host.innerHTML.toLowerCase()).not.toMatch(/#6366f1|#8b5cf6|#a855f7|#7c3aed|#c4b5fd/);
+  const vueSrc = fs.readFileSync(path.resolve(__dirname, "KyMonPanel.vue"), "utf8");
+  expect(vueSrc.toLowerCase()).not.toMatch(/#6366f1|#8b5cf6|#a855f7|#7c3aed|#c4b5fd/);
+  const dualRules = vueSrc.match(/\.km-dual-[^{]*\{[^}]*\}/g) || [];
+  expect(dualRules.length).toBeGreaterThan(0);
+  expect(dualRules.join("\n")).not.toContain("!important");
+
+  // Negative DOM case: thiếu tri_phu_tri_su (như nhánh gpan) → ẩn gọn thẻ hình tượng
+  vi.stubGlobal("fetch", vi.fn((url) => {
+    if (String(url) === "/api/ky-mon/cast") {
+      return tra({
+        ky_mon_state: {
+          tiet_khi_vn: "Đông Chí",
+          bai_cuc: { duong_am: "Dương", cuc_so: 1, nguyen: "Thượng nguyên" },
+        },
+      });
+    }
+    return tra({});
+  }));
+  castBtn.click();
+  await cho();
+  expect(host.querySelector('[data-test="ky-mon-dual-imagery"]')).toBeNull();
 });
