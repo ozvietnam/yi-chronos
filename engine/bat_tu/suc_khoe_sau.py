@@ -1,9 +1,6 @@
-"""Sức Khỏe SÂU — tích hợp Bát Tự + Phù-Ức + Nguyên Lưu + chấn thương cụ thể.
+"""Sức Khỏe Sâu — tích hợp Bát Tự + Phù-Ức + Nguyên Lưu + chấn thương cụ thể.
 
-Anh duyệt 2026-06-02 chiều (sau Bát Tự engine "Ấn Tỷ ánh sáng"):
-> "anh mới đứt gân đầu gối 3 năm trước, mới mổ cách đây 5 tháng.
->  chân giờ rất yếu. anh quan tâm tới sức khỏe nữa.
->  nên mở thêm trang sức khỏe đi em."
+Phân tích cấu trúc khí thân thể theo Hoàng Đế Nội Kinh và Bát Tự.
 
 Paradigm CỐT (Hoàng Đế Nội Kinh + Iron Rule #4+6):
 - Mộc → Can/Đởm → chủ GÂN
@@ -42,7 +39,7 @@ ELEMENT_HEALTH_DEEP: dict[str, dict] = {
         "mau": "Xanh",
         "khi_yeu_bieu_hien": [
             "Gân yếu, dễ chuột rút, dễ chấn thương khớp",
-            "Đứt gân — biểu hiện nặng của Mộc nhược",
+            "Mỏi gân cơ kéo dài, dễ căng giãn — biểu hiện khi khí Mộc yếu",
             "Mắt khô, mỏi, kém sáng",
             "Dễ giận, dễ uất ức không nói ra",
             "Mất ngủ vì lo nghĩ",
@@ -212,8 +209,8 @@ CHAN_THUONG_MAP: dict[str, dict] = {
     "gân": {
         "element": "mộc",
         "y_nghia": (
-            "Gân thuộc MỘC — Can chủ gân. Đứt gân / gân yếu = Mộc nhược "
-            "(Nhật chủ Mộc thiếu gốc, hoặc Mộc bị Kim khắc quá mạnh)."
+            "Gân thuộc MỘC — Can chủ gân. Gân yếu, dễ chấn thương = Mộc nhược "
+            "(Bản mệnh (can ngày) Mộc thiếu gốc, hoặc Mộc bị Kim khắc quá mạnh)."
         ),
         "kem_theo": ["Thủy yếu (Thận không nuôi Mộc)", "Can khí uất"],
     },
@@ -221,7 +218,7 @@ CHAN_THUONG_MAP: dict[str, dict] = {
         "element": "mộc + thủy",
         "y_nghia": (
             "Đầu gối = khớp + gân + xương. Gân thuộc MỘC, Xương khớp thuộc THỦY. "
-            "Đứt gân đầu gối = cả Mộc + Thủy đều cần dưỡng."
+            "Tổn thương gân khớp gối = cả Mộc + Thủy đều cần dưỡng."
         ),
         "kem_theo": ["Can Thận hư"],
     },
@@ -284,7 +281,7 @@ class SucKhoeSauResult:
 
     dai_van_hoi_phuc: str          # Đại vận hiện tại có thuận hồi phục không
     iron_rule_note: str            # Iron Rule guard
-    day_master_plain: dict | None = None  # Cặp Hình Tượng Kép đời thường 2027 cho hành Nhật chủ
+    day_master_plain: dict | None = None  # Cặp Hình Tượng Kép đời thường 2027 cho hành Bản mệnh (can ngày)
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -295,11 +292,11 @@ def analyze_suc_khoe_sau(
     chan_thuong: str = "",
     current_age: int | None = None,
 ) -> SucKhoeSauResult:
-    """Engine chính — phân tích sức khỏe sâu cho founder + user.
+    """Engine chính — phân tích sức khỏe sâu theo cấu trúc Bát Tự.
 
     Args:
         tu_tru: pillars
-        chan_thuong: text mô tả chấn thương đang có (vd "đứt gân đầu gối")
+        chan_thuong: text mô tả chấn thương đang có (vd "mỏi gân cơ đầu gối")
         current_age: tuổi hiện tại để lookup đại vận
 
     Returns: SucKhoeSauResult
@@ -356,7 +353,7 @@ def analyze_suc_khoe_sau(
             "the": constitution_the,
             "element": dm_el,
             "plain_dual": dm_plain,
-            "reason": f"Nhật chủ {dm_el.title()} {constitution_strength} (điểm thông căn {tc_score})",
+            "reason": f"Bản mệnh (can ngày) {dm_el.title()} {constitution_strength} (điểm thông căn {tc_score})",
             "bieu_hien": health.get("khi_yeu_bieu_hien", [])[:4],
         })
 
@@ -369,7 +366,7 @@ def analyze_suc_khoe_sau(
             "the": an_health.get("the", ""),
             "element": an_el,
             "plain_dual": ngu_hanh_plain_pair(an_el),
-            "reason": f"Ấn ({an_el.title()}) yếu — tạng sinh Nhật chủ không nuôi đủ",
+            "reason": f"Ấn ({an_el.title()}) yếu — tạng sinh Bản mệnh (can ngày) không nuôi đủ",
             "bieu_hien": an_health.get("khi_yeu_bieu_hien", [])[:3],
         })
 
@@ -391,7 +388,7 @@ def analyze_suc_khoe_sau(
 
     # 4. Tổng quan hệ quy chiếu thân thể (văn bản thuần sạch, không dấu ** hay từ nội bộ)
     parts = [
-        f"Nhật chủ {dm_el.title()} ({dm_stem}) cường độ {constitution_strength}.",
+        f"Bản mệnh (can ngày) {dm_el.title()} ({dm_stem}) cường độ {constitution_strength}.",
         f"Tạng chủ bẩm sinh: {constitution_tang} — chủ về {constitution_the}.",
     ]
     if chan_thuong_analysis["matches"]:
@@ -478,7 +475,7 @@ def render_suc_khoe_sau_markdown(result: SucKhoeSauResult) -> str:
     lines = [
         "# 🌿 Sức Khỏe Sâu — Bát Tự × Đông Y\n",
         "## 1. Tạng phủ bẩm sinh\n",
-        f"- **Nhật chủ:** {result.day_master_element.title()}",
+        f"- **Bản mệnh (can ngày):** {result.day_master_element.title()}",
         f"- **Tạng chủ:** {result.constitution_tang}",
         f"- **Thể (chủ về):** {result.constitution_the}",
         f"- **Cường độ:** {result.constitution_strength.upper()}",
