@@ -49,14 +49,19 @@ describe("Đợt 346 — AdminPanel chặn JSON HTTP 200 HTML/mảng/thiếu kh�
     for (const btn of tabs) {
       btn.click();
       await flush();
+      if (btn.textContent.includes("Người dùng")) expect(host.textContent).toContain("Phản hồi danh sách users chưa hợp lệ");
+      if (btn.textContent.includes("Nhật ký")) expect(host.textContent).toContain("Phản hồi audit chưa hợp lệ");
+      if (btn.textContent.includes("Gói VIP")) expect(host.textContent).toContain("Phản hồi VIP chưa hợp lệ");
+      if (btn.textContent.includes("Doanh thu / Xu")) expect(host.textContent).toContain("Một phần dữ liệu Xu chưa tải được");
+      if (btn.textContent.includes("Hỏi đáp")) expect(host.textContent).toContain("Chưa có lượt hỏi-đáp");
     }
-    expect(host.textContent.length).toBeGreaterThan(20);
   });
 
-  it("dashboard với kpis hợp lệ + signup_trend lỗi + costsData thiếu breakdown xử lý sạch", async () => {
+  it("dashboard với kpis hợp lệ + costsData.total_cost_usd dạng chuỗi + xuOverview thiếu trường xử lý sạch", async () => {
     currentUser.value = { user_id: 1, role: "owner", email: "owner@example.test" };
     vi.stubGlobal("fetch", vi.fn(async (url) => {
-      if (String(url).includes("/api/admin/dashboard")) {
+      const u = String(url);
+      if (u.includes("/api/admin/dashboard")) {
         return new Response(JSON.stringify({
           kpis: { total_users: 42, signups_30d: 3, signups_7d: 1, active_7d: 10, total_persons: 50, total_castings: 88, failed_logins_7d: 0 },
           disk_usage_mb: 12,
@@ -64,8 +69,17 @@ describe("Đợt 346 — AdminPanel chặn JSON HTTP 200 HTML/mảng/thiếu kh�
           top_users: "bad",
         }), { status: 200 });
       }
-      if (String(url).includes("/api/admin/costs")) {
-        return new Response(JSON.stringify({ total_cost_usd: 1.25 }), { status: 200 });
+      if (u.includes("/api/admin/costs")) {
+        return new Response(JSON.stringify({ total_cost_usd: "1.25", breakdown: [] }), { status: 200 });
+      }
+      if (u.includes("/api/admin/xu/overview")) {
+        return new Response(JSON.stringify({ status: "ok" }), { status: 200 });
+      }
+      if (u.includes("/api/admin/xu/transactions")) {
+        return new Response(JSON.stringify({ status: "ok", transactions: [] }), { status: 200 });
+      }
+      if (u.includes("/api/admin/promo/codes")) {
+        return new Response(JSON.stringify({ status: "ok", codes: [] }), { status: 200 });
       }
       return new Response("{}", { status: 200 });
     }));
@@ -80,6 +94,11 @@ describe("Đợt 346 — AdminPanel chặn JSON HTTP 200 HTML/mảng/thiếu kh�
 
     host.querySelector(".ap-btn-mini").click();
     await flush();
-    expect(host.textContent).toContain("Lỗi tải chi phí");
+    expect(host.textContent).toContain("$1.2500");
+
+    const xuTab = Array.from(host.querySelectorAll("nav button")).find((b) => b.textContent.includes("Doanh thu / Xu"));
+    xuTab.click();
+    await flush();
+    expect(host.textContent).toContain("Một phần dữ liệu Xu chưa tải được");
   });
 });
