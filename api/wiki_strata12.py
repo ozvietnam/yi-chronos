@@ -468,6 +468,43 @@ def _clean_public_svg(svg: str) -> str:
             out.append(src[pos:])
             break
         if not src.startswith("</text>", next_lt):
+            close_text = src.find("</text>", next_lt)
+            if close_text != -1:
+                inner_block = src[gt + 1 : close_text]
+                if "<tspan" in inner_block:
+                    tspan_re = re.compile(r"<tspan([^>]*)>(.*?)</tspan>", re.DOTALL)
+                    matches = list(tspan_re.finditer(inner_block))
+                    if matches and not tspan_re.sub("", inner_block).strip():
+                        raw_pieces = [html.unescape(m.group(2)) for m in matches]
+                        joined = ""
+                        for piece in raw_pieces:
+                            if not joined:
+                                joined = piece
+                            elif joined.endswith(("/", "_")):
+                                joined += piece
+                            else:
+                                joined += " " + piece
+                        cleaned_joined = _clean_public_overview_text(joined)
+                        if cleaned_joined != joined:
+                            from engine.yi_wiki.strata12 import _wrap_svg_text
+
+                            x_m = re.search(r'x="([^"]+)"', matches[0].group(1))
+                            x_val = x_m.group(1) if x_m else "0"
+                            dy_m = re.search(r'dy="([^"]+)"', matches[1].group(1)) if len(matches) > 1 else None
+                            dy_step = dy_m.group(1) if dy_m else "11"
+                            # Căn gọn để không tràn khỏi vòng tròn/cột SVG khi cụm thay thế dài hơn
+                            wrap_w = 16 if dy_step == "11" else 20
+                            max_l = 3 if dy_step == "11" else 2
+                            wrapped = _wrap_svg_text(cleaned_joined, width=wrap_w, max_lines=max_l)
+                            rebuilt = "".join(
+                                f'<tspan x="{x_val}" dy="{"0" if i == 0 else dy_step}">{html.escape(ln, quote=True)}</tspan>'
+                                for i, ln in enumerate(wrapped)
+                            )
+                            out.append(src[pos : gt + 1])
+                            out.append(rebuilt)
+                            out.append("</text>")
+                            pos = close_text + len("</text>")
+                            continue
             out.append(src[pos:next_lt])
             pos = next_lt
             continue

@@ -16,6 +16,7 @@ import html
 import json
 import math
 import sqlite3
+import textwrap
 import time
 from types import MappingProxyType
 from typing import Any, Mapping, Sequence
@@ -921,6 +922,68 @@ def verify_monotonic_ratchet(
     return {"ok": len(violations) == 0, "violations": violations, "deltas": deltas}
 
 
+def _wrap_svg_text(text: str, width: int, max_lines: int) -> list[str]:
+    """Xuống dòng theo ranh giới từ (hỗ trợ ngắt sau `/` và `_` không làm lệch khoảng trắng)."""
+    if len(text) <= width:
+        return [text]
+    atoms: list[str] = []
+    buf = ""
+    for ch in text:
+        if ch.isspace():
+            if buf:
+                atoms.append(buf)
+                buf = ""
+            if atoms and atoms[-1].isspace():
+                atoms[-1] += ch
+            else:
+                atoms.append(ch)
+        else:
+            buf += ch
+            if ch in "/_":
+                atoms.append(buf)
+                buf = ""
+    if buf:
+        atoms.append(buf)
+
+    lines: list[str] = []
+    cur = ""
+    for tok in atoms:
+        if tok.isspace():
+            if cur and len(cur) + len(tok) <= width:
+                cur += tok
+            elif cur:
+                lines.append(cur.rstrip())
+                cur = ""
+            continue
+        if not cur:
+            while len(tok) > width:
+                lines.append(tok[:width])
+                tok = tok[width:]
+            cur = tok
+        elif len(cur) + len(tok) <= width:
+            cur += tok
+        else:
+            lines.append(cur.rstrip())
+            while len(tok) > width:
+                lines.append(tok[:width])
+                tok = tok[width:]
+            cur = tok
+    if cur:
+        lines.append(cur.rstrip())
+
+    if len(lines) > max_lines:
+        merged_tail = ""
+        for part in lines[max_lines - 1 :]:
+            if not merged_tail:
+                merged_tail = part
+            elif merged_tail.endswith(("/", "_")):
+                merged_tail += part
+            else:
+                merged_tail += " " + part
+        lines = [*lines[: max_lines - 1], merged_tail[: max(4, width - 1)].rstrip() + "…"]
+    return lines or [text]
+
+
 def render_image_schema_svg(spec: Mapping[str, Any]) -> str:
     """Biên dịch sơ đồ hình tượng hóa thành SVG thông số hóa 0-LLM (Sơn Mài / Giấy Dó, thoát XSS)."""
     schema_type = spec.get("schema_type")
@@ -949,19 +1012,39 @@ def render_image_schema_svg(spec: Mapping[str, Any]) -> str:
         gap = 560 / max(n, 1)
         for i, node in enumerate(nodes):
             cx = 40 + gap * i + gap / 2
-            cy = 152 if schema_type != "PHASE_WAVE_12" else (164 - 28 * math.sin((i / max(n - 1, 1)) * math.pi))
-            label = html.escape(str(node.get("label_vi") or f"Nút {i + 1}")[:18], quote=True)
-            role = html.escape(str(node.get("role") or "")[:20], quote=True)
+            cy = 152 if schema_type != "PHASE_WAVE_12" else (156 - 28 * math.sin((i / max(n - 1, 1)) * math.pi))
+            raw_label = " ".join(str(node.get("label_vi") or f"Nút {i + 1}").split())
+            raw_role = " ".join(str(node.get("role") or "").split())
             fill = lacquer if i == 0 else ("#F3EBDD" if i % 2 else "#EFE4CF")
             text_fill = bg if i == 0 else ink
             if i < n - 1:
                 nx = 40 + gap * (i + 1) + gap / 2
-                ny = 152 if schema_type != "PHASE_WAVE_12" else (164 - 28 * math.sin(((i + 1) / max(n - 1, 1)) * math.pi))
+                ny = 152 if schema_type != "PHASE_WAVE_12" else (156 - 28 * math.sin(((i + 1) / max(n - 1, 1)) * math.pi))
                 parts.append(f'<line x1="{cx:.1f}" y1="{cy:.1f}" x2="{nx:.1f}" y2="{ny:.1f}" stroke="{lacquer}" stroke-width="1.6" stroke-dasharray="4 3"/>')
             parts.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="34" fill="{fill}" stroke="{gold}" stroke-width="1.5"/>')
-            parts.append(f'<text x="{cx:.1f}" y="{cy + 4:.1f}" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="{text_fill}">{label}</text>')
-            if role:
-                parts.append(f'<text x="{cx:.1f}" y="{cy + 52:.1f}" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="{muted}">{role}</text>')
+            if len(raw_label) <= 18:
+                label = html.escape(raw_label, quote=True)
+                parts.append(f'<text x="{cx:.1f}" y="{cy + 4:.1f}" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="{text_fill}">{label}</text>')
+            else:
+                label_lines = _wrap_svg_text(raw_label, width=13, max_lines=3)
+                top_y = cy + 4 - (len(label_lines) - 1) * 5.5
+                tspans = "".join(
+                    f'<tspan x="{cx:.1f}" dy="{"0" if li == 0 else "11"}">{html.escape(ln, quote=True)}</tspan>'
+                    for li, ln in enumerate(label_lines)
+                )
+                parts.append(f'<text x="{cx:.1f}" y="{top_y:.1f}" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" font-weight="600" fill="{text_fill}">{tspans}</text>')
+            if raw_role:
+                if len(raw_role) <= 20:
+                    role = html.escape(raw_role, quote=True)
+                    parts.append(f'<text x="{cx:.1f}" y="{cy + 52:.1f}" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="{muted}">{role}</text>')
+                else:
+                    role_w = min(20, max(14, int(gap // 5.8)))
+                    role_lines = _wrap_svg_text(raw_role, width=role_w, max_lines=2)
+                    tspans = "".join(
+                        f'<tspan x="{cx:.1f}" dy="{"0" if ri == 0 else "12"}">{html.escape(ln, quote=True)}</tspan>'
+                        for ri, ln in enumerate(role_lines)
+                    )
+                    parts.append(f'<text x="{cx:.1f}" y="{cy + 51:.1f}" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="{muted}">{tspans}</text>')
     else:
         parts.append(f'<text x="320" y="155" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="{muted}">Chưa có nút cấu trúc để vẽ</text>')
 
