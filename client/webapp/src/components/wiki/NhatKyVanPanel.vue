@@ -47,15 +47,24 @@ const IMPORTANCE_OPTIONS = [
   { value: 5, label: "5 — rất lớn" },
 ];
 
+let llmReqSeq = 0;
+function asPlainObj(data) {
+  return data && typeof data === "object" && !Array.isArray(data) ? data : null;
+}
+
 async function loadEntries() {
   if (!isAuthenticated.value) return;
+  error.value = "";
   loading.value = true;
   try {
     const r = await fetch("/api/yi-wiki/nhat-ky/list", { credentials: "include" });
     if (!r.ok) { error.value = loiDeHieu(r.status); return; }
-    const d = await r.json();
-    entries.value = d.entries || [];
-    stats.value = d.stats || {};
+    let raw = null;
+    try { raw = await r.json(); } catch { raw = null; }
+    const d = asPlainObj(raw);
+    if (!d || !Array.isArray(d.entries)) { error.value = loiDeHieu(0); return; }
+    entries.value = d.entries;
+    stats.value = asPlainObj(d.stats) || {};
   } catch {
     error.value = loiDeHieu(0);
   } finally {
@@ -111,9 +120,12 @@ async function updateOutcome(entry, outcome, sentiment) {
       body: JSON.stringify({ outcome, sentiment }),
     });
     if (!r.ok) { error.value = loiDeHieu(r.status); return; }
+    let raw = null;
+    try { raw = await r.json(); } catch { raw = null; }
+    const d = asPlainObj(raw);
+    if (!d || !asPlainObj(d.entry)) { error.value = loiDeHieu(0); return; }
     await loadEntries();
     if (selectedEntry.value?.id === entry.id) {
-      const d = await r.json();
       selectedEntry.value = d.entry;
     }
   } catch {
@@ -168,9 +180,11 @@ function getSnapshotSummary(entry) {
 
 const outcomeForm = ref({});
 function openOutcome(entry) {
+  llmReqSeq += 1;
   outcomeForm.value = { ...entry, _outcome: entry.outcome || "", _sentiment: entry.sentiment || "chua_ro" };
   selectedEntry.value = entry;
   llmReadback.value = "";
+  llmReadbackLoading.value = false;
   llmReadbackError.value = "";
 }
 function saveOutcome() {
@@ -185,6 +199,8 @@ const llmReadbackError = ref("");
 
 async function callLLMReadback() {
   if (!selectedEntry.value) return;
+  const seq = ++llmReqSeq;
+  const targetId = selectedEntry.value.id;
   llmReadbackLoading.value = true;
   llmReadbackError.value = "";
   llmReadback.value = "";
@@ -193,18 +209,26 @@ async function callLLMReadback() {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       credentials: "include",
-      body: JSON.stringify({ entry_id: selectedEntry.value.id }),
+      body: JSON.stringify({ entry_id: targetId }),
     });
+    if (seq !== llmReqSeq) return;
     if (!r.ok) {
       llmReadbackError.value = loiDeHieu(r.status);
       return;
     }
-    const d = await r.json();
-    llmReadback.value = d.narrative || "Máy chưa viết được bài này. Bạn thử lại sau ít phút.";
+    let raw = null;
+    try { raw = await r.json(); } catch { raw = null; }
+    if (seq !== llmReqSeq) return;
+    const d = asPlainObj(raw);
+    if (!d) {
+      llmReadbackError.value = loiDeHieu(0);
+      return;
+    }
+    llmReadback.value = typeof d.narrative === "string" && d.narrative ? d.narrative : "Máy chưa viết được bài này. Bạn thử lại sau ít phút.";
   } catch {
-    llmReadbackError.value = loiDeHieu(0);
+    if (seq === llmReqSeq) llmReadbackError.value = loiDeHieu(0);
   } finally {
-    llmReadbackLoading.value = false;
+    if (seq === llmReqSeq) llmReadbackLoading.value = false;
   }
 }
 
