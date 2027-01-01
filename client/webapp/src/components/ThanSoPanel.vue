@@ -318,7 +318,7 @@ const ARC = {
       <p class="ts-brand">Pytago</p>
       <h2>Thần Số Học · Pythagoras</h2>
       <p class="ts-sub">
-        Lá số theo hệ Pytago kiểu Decoz — đọc cấu trúc tâm–thân qua số, không bói cát/hung.
+        Lá số theo hệ Pythagoras cổ điển — đọc cấu trúc tâm–thân qua số, không bói cát/hung.
       </p>
     </header>
 
@@ -497,7 +497,7 @@ const ARC = {
           hệ ghi nhận thêm một thói quen cần luyện.
         </p>
         <p class="ts-meta" data-test="karmic-base-rate">
-          Tỷ lệ nền thực tế (1900–2050, 55.152 ngày): khoảng 1/4 ngày sinh (25,20%) mang bài học kèm ở Đường Đời theo chuẩn Decoz cách A (13: 6,50% · 14: 6,44% · 16: 6,66% · 19: 5,60%) — không phải nhãn «hiếm».
+          Tỷ lệ nền thực tế (1900–2050, 55.152 ngày): khoảng 1/4 ngày sinh (25,20%) mang bài học kèm ở Đường Đời theo cách tính chuẩn A (13: 6,50% · 14: 6,44% · 16: 6,66% · 19: 5,60%) — không phải nhãn «hiếm».
         </p>
         <article v-for="kd in karmicDebts" :key="'kd'+kd.number" class="ts-karmic-card">
           <header class="ts-karmic-head">
@@ -577,7 +577,7 @@ const ARC = {
           {{ result.deep_reading.core.birthday.cheiro_birth.planet_vi }} —
           {{ result.deep_reading.core.birthday.cheiro_birth.archetype_vi }}
           <template v-if="result.deep_reading.core.birthday.cheiro_birth.conflict_with_decoz">
-            · đối chiếu song song với Decoz
+            · đối chiếu song song hệ Pythagoras
           </template>
         </p>
       </div>
@@ -862,7 +862,7 @@ const ARC = {
         <div class="ts-audit">
           <p>{{ result.method_audit.note }}</p>
           <p>
-            Decoz (cách A): <strong>{{ result.method_audit.decoz_method_a.value }}</strong>
+            Cách chuẩn A: <strong>{{ result.method_audit.decoz_method_a.value }}</strong>
             <template v-if="result.method_audit.decoz_method_a.karmic_debt">
               (bài học kèm {{ result.method_audit.decoz_method_a.karmic_debt }})
             </template>
@@ -870,15 +870,15 @@ const ARC = {
             · Tính tắt cộng đơn vị: {{ result.method_audit.shortcut_unit_sum.value }}
           </p>
           <p v-if="result.method_audit.diverged || result.method_audit.karmic_hidden_by_shortcut" class="ts-audit-warn">
-            Cách tính tắt bị lệch hoặc che bài học kèm — YI giữ cách A chuẩn Decoz.
+            Cách tính tắt bị lệch hoặc che bài học kèm — hệ giữ cách tính chuẩn A.
           </p>
           <p class="ts-meta" data-test="method-audit-base-rate">
-            Đối chiếu 1900–2050 (55.152 ngày): 3 cách cộng lệch số đơn 0% (0/55.152); toàn bộ 20,90% ca khác biệt giữa chuẩn Decoz và cách tính tắt đều do số chủ 11/22/33 (cộng ngang đổi 6 thành 33 ở 1.708 ngày so với 110 ngày chiều ngược lại, gấp 15,5 lần).
+            Đối chiếu 1900–2050 (55.152 ngày): 3 cách cộng lệch số đơn 0% (0/55.152); toàn bộ 20,90% ca khác biệt giữa cách tính chuẩn và cách tính tắt đều do số chủ 11/22/33 (cộng ngang đổi 6 thành 33 ở 1.708 ngày so với 110 ngày chiều ngược lại, gấp 15,5 lần).
           </p>
           <template v-if="result.method_audit.expression">
             <p>{{ result.method_audit.expression.note }}</p>
             <p>
-              Sứ Mệnh Decoz: <strong>{{ result.method_audit.expression.decoz_per_part.value }}</strong>
+              Sứ Mệnh cộng từng phần: <strong>{{ result.method_audit.expression.decoz_per_part.value }}</strong>
               · Cộng phẳng: {{ result.method_audit.expression.flat_full_name_shortcut.value }}
             </p>
             <ul class="ts-audit-parts" v-if="result.method_audit.expression.decoz_per_part.parts?.length">

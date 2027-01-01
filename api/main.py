@@ -1847,18 +1847,22 @@ def than_so_cast(request: ThanSoCastRequest) -> dict[str, object]:
                 detail=f"Ngày mục tiêu không hợp lệ (tháng {chk_month}/{chk_year} chỉ có {max_day} ngày).",
             )
     try:
-        return cast_than_so(
-            name=request.name,
-            birth_date=birth_date,
-            system=request.system,
-            include_chaldean=request.include_chaldean,
-            include_dong_phuong=request.include_dong_phuong,
-            target_year=request.target_year,
-            target_month=request.target_month,
-            target_day=request.target_day,
-            current_name=request.current_name,
-            name_order=request.name_order,
-            as_of=request.as_of,
+        from engine.than_so.public_clean import sanitize_than_so_obj
+
+        return sanitize_than_so_obj(
+            cast_than_so(
+                name=request.name,
+                birth_date=birth_date,
+                system=request.system,
+                include_chaldean=request.include_chaldean,
+                include_dong_phuong=request.include_dong_phuong,
+                target_year=request.target_year,
+                target_month=request.target_month,
+                target_day=request.target_day,
+                current_name=request.current_name,
+                name_order=request.name_order,
+                as_of=request.as_of,
+            )
         )
     except (ValueError, KeyError) as exc:
         raise HTTPException(status_code=422, detail="Thông tin họ tên hoặc ngày sinh không hợp lệ.") from exc
@@ -1928,15 +1932,19 @@ def than_so_compatibility(request: ThanSoCompatRequest) -> dict[str, object]:
     birth_date_a = _require_iso_date(request.birth_date_a, "Ngày sinh người A")
     birth_date_b = _require_iso_date(request.birth_date_b, "Ngày sinh người B")
     try:
-        return analyze_compatibility(
-            name_a=request.name_a,
-            birth_date_a=birth_date_a,
-            name_b=request.name_b,
-            birth_date_b=birth_date_b,
-            name_order_a=request.name_order_a,
-            name_order_b=request.name_order_b,
-            relationship_type=request.relationship_type,
-            target_year=request.target_year,
+        from engine.than_so.public_clean import sanitize_than_so_obj
+
+        return sanitize_than_so_obj(
+            analyze_compatibility(
+                name_a=request.name_a,
+                birth_date_a=birth_date_a,
+                name_b=request.name_b,
+                birth_date_b=birth_date_b,
+                name_order_a=request.name_order_a,
+                name_order_b=request.name_order_b,
+                relationship_type=request.relationship_type,
+                target_year=request.target_year,
+            )
         )
     except (ValueError, KeyError) as exc:
         raise HTTPException(status_code=422, detail="Thông tin họ tên hoặc ngày sinh không hợp lệ.") from exc

@@ -14,6 +14,7 @@ from fpdf import FPDF
 from fpdf.enums import XPos, YPos
 
 from .cast import cast_than_so
+from .public_clean import sanitize_than_so_obj, sanitize_than_so_text
 
 FONT_DIR = Path("/usr/share/fonts/truetype/dejavu")
 FONT_REG = FONT_DIR / "DejaVuSans.ttf"
@@ -25,11 +26,11 @@ class ThanSoPDF(FPDF):
         self.set_y(-12)
         self.set_font("DejaVu", size=8)
         self.set_text_color(120, 120, 120)
-        self.cell(0, 8, f"YI-CHRONOS · Thần Số Pythagoras · {self.page_no()}/{{nb}}", align="C")
+        self.cell(0, 8, f"Thần Số Pythagoras · {self.page_no()}/{{nb}}", align="C")
 
 
 def _safe(text: str) -> str:
-    return (text or "").replace("\u00a0", " ").strip()
+    return sanitize_than_so_text((text or "").replace("\u00a0", " ")).strip()
 
 
 def _p(pdf: ThanSoPDF, text: str, size: int = 10, bold: bool = False, align: str = "L") -> None:
@@ -81,6 +82,7 @@ def generate_compatibility_pdf(report: dict) -> bytes:
 
 
 def _generate_compatibility_pdf_fpdf(report: dict) -> bytes:
+    report = sanitize_than_so_obj(report)
     pdf = ThanSoPDF(format="A4")
     pdf.alias_nb_pages()
     pdf.set_auto_page_break(auto=True, margin=16)
@@ -117,6 +119,7 @@ def _generate_compatibility_pdf_fpdf(report: dict) -> bytes:
 
 def _generate_than_so_pdf_fpdf(chart: dict) -> bytes:
     """Fallback fpdf2 — lá số đầy đủ + luận READ/GAP/IMPROVE."""
+    chart = sanitize_than_so_obj(chart)
     pdf = ThanSoPDF(format="A4")
     pdf.alias_nb_pages()
     pdf.set_auto_page_break(auto=True, margin=16)
@@ -301,7 +304,7 @@ def _generate_than_so_pdf_fpdf(chart: dict) -> bytes:
         da = audit.get("decoz_method_a") or {}
         _p(
             pdf,
-            f"Decoz A: {da.get('value')} · Rút gọn: "
+            f"Cách chuẩn A: {da.get('value')} · Rút gọn: "
             f"{(audit.get('shortcut_digit_string') or {}).get('value')} / "
             f"{(audit.get('shortcut_unit_sum') or {}).get('value')}",
             size=9,
@@ -315,14 +318,14 @@ def _generate_than_so_pdf_fpdf(chart: dict) -> bytes:
             flat = expr_audit.get("flat_full_name_shortcut") or {}
             _p(
                 pdf,
-                f"Decoz từng phần: {de.get('value')} · Rút gọn phẳng: {flat.get('value')}",
+                f"Cộng từng phần: {de.get('value')} · Rút gọn phẳng: {flat.get('value')}",
                 size=9,
             )
             for pt in de.get("parts") or []:
                 kd = f" (nợ {pt['karmic_debt']})" if pt.get("karmic_debt") else ""
                 _p(pdf, f"  {pt.get('part')}: {pt.get('raw')} → {pt.get('reduced')}{kd}", size=8)
             if expr_audit.get("diverged") or expr_audit.get("master_hidden_by_flat"):
-                _p(pdf, "Rút gọn phẳng bị lệch hoặc ẩn số chính — giữ cách cộng từng phần theo Decoz.", size=8)
+                _p(pdf, "Rút gọn phẳng bị lệch hoặc ẩn số chính — giữ cách cộng từng phần theo chuẩn.", size=8)
 
     letters = chart.get("core", {}).get("breakdown") or []
     if letters:
@@ -335,7 +338,7 @@ def _generate_than_so_pdf_fpdf(chart: dict) -> bytes:
     pdf.set_text_color(100, 100, 100)
     _p(
         pdf,
-        f"Phương pháp Decoz · phiên bản {chart.get('schema_version')} · "
+        f"Phương pháp Pythagoras chuẩn · "
         f"xuất ngày {datetime.now().strftime('%Y-%m-%d %H:%M')}",
         size=8,
     )
