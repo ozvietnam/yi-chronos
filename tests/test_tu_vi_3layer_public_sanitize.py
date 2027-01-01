@@ -27,6 +27,8 @@ def test_vuong_dinh_chi_ocr_typo_sanitized() -> None:
     cleaned = clean_tu_vi_3layer_text("Theo Vương Đình Chỉ luận ở cung Tật Ách.", is_source_field=False)
     assert "Vương Đình Chỉ" not in cleaned
     assert "tác giả hệ phái cổ truyền" in cleaned
+    untouched = "Ông Vương Đình Chỉnh có ý kiến khác."
+    assert clean_tu_vi_3layer_text(untouched, is_source_field=False) == untouched
 
 
 def test_public_school_labels_cover_all_school_names_cleanly() -> None:

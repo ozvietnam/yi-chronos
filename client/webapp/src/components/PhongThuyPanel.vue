@@ -10,8 +10,12 @@ const ptDualCards = computed(() => {
   const dt = dtResult.value;
   if (!dt) return [];
   const facing = layHinhTuongQuai(dt.la_ban?.quai);
-  const cungLabel = String(dt.bat_trach?.cung_phi?.label || "").trim();
-  const cungToken = cungLabel ? cungLabel.split(/\s|\(/)[0] : "";
+  const cp = dt.bat_trach?.cung_phi;
+  const rawQuai = typeof cp?.quai === "string" ? cp.quai.trim() : "";
+  const rawLabel = typeof cp?.label === "string" ? cp.label.trim() : "";
+  const labelToken = rawLabel ? rawLabel.split(/\s|\(/)[0] : "";
+  const candidate = rawQuai || labelToken;
+  const cungToken = /^[1-8]$/.test(candidate) ? "" : candidate;
   const kua = layHinhTuongQuai(cungToken);
   if (facing && kua && facing.so === kua.so) {
     return [{ key: "same", role: "Hướng nhà & Cung phi cùng quẻ", data: facing }];
