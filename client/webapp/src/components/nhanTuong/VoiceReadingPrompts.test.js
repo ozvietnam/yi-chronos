@@ -5,7 +5,7 @@ import { resolve } from "node:path";
 import VoiceReadingPrompts from "./VoiceReadingPrompts.vue";
 
 describe("VoiceReadingPrompts", () => {
-  it("hiện sẵn 52 gợi ý câu đọc 5 giây kèm sơ đồ nhịp SVG và đổi nội dung khi chọn", async () => {
+  it("hiện sẵn 56 gợi ý câu đọc 5 giây kèm sơ đồ nhịp SVG và đổi nội dung khi chọn", async () => {
     const host = document.createElement("div");
     document.body.appendChild(host);
     const app = createApp(VoiceReadingPrompts);
@@ -13,7 +13,7 @@ describe("VoiceReadingPrompts", () => {
     await nextTick();
 
     const buttons = [...host.querySelectorAll("button.vrp-chip")];
-    expect(buttons).toHaveLength(52);
+    expect(buttons).toHaveLength(56);
     expect(host.querySelectorAll("svg.vrp-svg rect.vrp-bar")).toHaveLength(7);
     expect(buttons[0].getAttribute("aria-pressed")).toBe("true");
     expect(host.querySelector(".vrp-quote")?.textContent).toContain("tâm tôi bình tĩnh");
@@ -317,6 +317,26 @@ describe("VoiceReadingPrompts", () => {
     await nextTick();
     expect(host.querySelector(".vrp-quote")?.textContent).toContain("ngay thẳng và tử tế");
     expect(host.querySelector(".vrp-tip")?.textContent).toContain("Plato");
+
+    buttons[52].click();
+    await nextTick();
+    expect(host.querySelector(".vrp-quote")?.textContent).toContain("bốn mùa");
+    expect(host.querySelector(".vrp-tip")?.textContent).toContain("Đại Tông Sư");
+
+    buttons[53].click();
+    await nextTick();
+    expect(host.querySelector(".vrp-quote")?.textContent).toContain("tĩnh lặng");
+    expect(host.querySelector(".vrp-tip")?.textContent).toContain("Lucretius");
+
+    buttons[54].click();
+    await nextTick();
+    expect(host.querySelector(".vrp-quote")?.textContent).toContain("mặt gương trong");
+    expect(host.querySelector(".vrp-tip")?.textContent).toContain("Ứng Đế Vương");
+
+    buttons[55].click();
+    await nextTick();
+    expect(host.querySelector(".vrp-quote")?.textContent).toContain("Ánh sáng tự thân");
+    expect(host.querySelector(".vrp-tip")?.textContent).toContain("Faraday");
 
     app.unmount();
     host.remove();

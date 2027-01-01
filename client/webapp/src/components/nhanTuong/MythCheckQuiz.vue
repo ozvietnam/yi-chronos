@@ -1,8 +1,8 @@
 <script setup>
 import { computed, reactive } from "vue";
 
-// Một trăm hai mươi câu hỏi tự kiểm ngắn giúp người mới gỡ hiểu lầm phổ biến trước khi đọc tướng,
-// phủ kín trọn vẹn 65 cặp đối thoại Đông–Tây trên 130 ấn phẩm cổ điển (lưới cân xứng 2×60).
+// Một trăm hai mươi bốn câu hỏi tự kiểm ngắn giúp người mới gỡ hiểu lầm phổ biến trước khi đọc tướng,
+// phủ kín trọn vẹn 67 cặp đối thoại Đông–Tây trên 134 ấn phẩm cổ điển · trọn 7/7 Nội Thiên Trang Tử (lưới cân xứng 2×62).
 // Toàn bộ số liệu khớp chính xác nguồn tư liệu công cộng và nghiên cứu đã kiểm chứng.
 const QUESTIONS = [
   {
@@ -965,6 +965,38 @@ const QUESTIONS = [
     explainVi:
       "Đúng. Thành thật nhận điều chưa biết giúp buông bớt nỗi sợ vô ích và chăm lo sâu sắc cho trí tuệ lẫn tâm hồn.",
   },
+  {
+    id: "daitongsu-ep-cuoi-gia-tao",
+    prompt: "Theo Trang Tử · Đại Tông Sư, cách dưỡng thần thái tốt nhất là ép khuôn mặt giữ cứng một biểu cảm cố định bất kể mùa tiết hay hoàn cảnh phải không?",
+    answer: false,
+    sourceVi: "Trang Tử · Đại Tông Sư",
+    explainVi:
+      "Không. Đại Tông Sư dạy cảm xúc thông suốt tự nhiên như bốn mùa, hơi thở sâu êm mới vững thần thái và vạn vật luôn đổi thay không ngừng.",
+  },
+  {
+    id: "lucretius-moi-viec-co-nguyen-nhan",
+    prompt: "Theo Lucretius trong Bản Chất Tự Nhiên (1880), mọi kết quả đều có nguồn gốc tự nhiên thay vì tự dưng sinh ra từ hư không và lý trí giúp xua tan nỗi sợ mơ hồ phải không?",
+    answer: true,
+    sourceVi: "Lucretius · On the Nature of Things (Watson & Good dịch, London: George Bell and Sons, 1880 — Book I & II)",
+    explainVi:
+      "Đúng. Hiểu đúng nguyên nhân giúp chăm từ giấc ngủ, ánh sáng và thói quen thay vì tin lời hù dọa vô căn cứ.",
+  },
+  {
+    id: "ungdevuong-quy-ham-chot-cung",
+    prompt: "Trong điển tích Hồ Tử và thầy bói Quý Hàm ở Trang Tử · Ứng Đế Vương, Quý Hàm đã đoán trúng chính xác và cố định được số phận của Hồ Tử ngay từ lần nhìn mặt đầu tiên phải không?",
+    answer: false,
+    sourceVi: "Trang Tử · Ứng Đế Vương (7/7 Nội Thiên)",
+    explainVi:
+      "Không. Quý Hàm nhìn mặt bốn ngày mà đưa ra bốn phán đoán trái ngược rồi bỏ chạy; thiên sách khuyên giữ tâm sáng như mặt gương phẳng và không ép khuôn.",
+  },
+  {
+    id: "faraday-hoi-tho-luc-ngu",
+    prompt: "Theo Michael Faraday trong Ngọn Nến & Hơi Thở (1908), ánh sáng tự thân tỏa ra từ bên trong đáng quý hơn vẻ lấp lánh vay mượn và nhịp thở vẫn âm thầm nuôi sống ta cả khi ngủ say phải không?",
+    answer: true,
+    sourceVi: "Michael Faraday · The Chemical History of a Candle (W. Crookes biên tập, London: Chatto & Windus, 1908 — Lecture I & VI)",
+    explainVi:
+      "Đúng. Chăm giấc ngủ, giữ hơi thở đều và sống ấm áp với người xung quanh chính là nguồn sáng bền bỉ nhất.",
+  },
 ];
 
 const answers = reactive({});
@@ -984,10 +1016,10 @@ function resetQuiz() {
 </script>
 
 <template>
-  <section class="mq-wrap" role="region" aria-label="Tự kiểm nhanh 120 câu về Nhân Tướng Học">
+  <section class="mq-wrap" role="region" aria-label="Tự kiểm nhanh 124 câu về Nhân Tướng Học">
     <div class="mq-head">
       <div>
-        <strong class="mq-title">Tự kiểm nhanh: 120 câu về Nhân Tướng Học (19 phút)</strong>
+        <strong class="mq-title">Tự kiểm nhanh: 124 câu về Nhân Tướng Học (20 phút)</strong>
         <p class="mq-sub">
           Đã trả lời <strong>{{ answeredCount }}/{{ QUESTIONS.length }}</strong> câu
           <template v-if="answeredCount > 0">

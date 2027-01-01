@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import MythCheckQuiz from "./MythCheckQuiz.vue";
 
-describe("MythCheckQuiz — tự kiểm nhanh 120 câu Nhân Tướng Học", () => {
+describe("MythCheckQuiz — tự kiểm nhanh 124 câu Nhân Tướng Học", () => {
   it("chấm đúng điểm, hiện giải thích có nguồn kiểm chứng và đặt lại được", async () => {
     const host = document.createElement("div");
     document.body.appendChild(host);
@@ -13,8 +13,8 @@ describe("MythCheckQuiz — tự kiểm nhanh 120 câu Nhân Tướng Học", ()
     await nextTick();
 
     expect(host.querySelector("section")?.getAttribute("role")).toBe("region");
-    expect(host.querySelectorAll(".mq-item").length).toBe(120);
-    expect(host.textContent).toContain("0/120");
+    expect(host.querySelectorAll(".mq-item").length).toBe(124);
+    expect(host.textContent).toContain("0/124");
 
     // Câu 1 chọn "Không đúng" (chính xác)
     const items = host.querySelectorAll(".mq-item");
@@ -141,15 +141,15 @@ describe("MythCheckQuiz — tự kiểm nhanh 120 câu Nhân Tướng Học", ()
     items[77].querySelectorAll("button.mq-btn")[0].click();
     items[78].querySelectorAll("button.mq-btn")[1].click();
     items[79].querySelectorAll("button.mq-btn")[0].click();
-    // Câu 81–120 (cặp #46–#65 — phủ kín 130 ấn phẩm · 20/20 Luận Ngữ)
-    for (let i = 80; i < 120; i += 2) {
+    // Câu 81–124 (cặp #46–#67 — phủ kín 134 ấn phẩm · 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử)
+    for (let i = 80; i < 124; i += 2) {
       items[i].querySelectorAll("button.mq-btn")[1].click();
       items[i + 1].querySelectorAll("button.mq-btn")[0].click();
     }
     await nextTick();
 
-    expect(host.textContent).toContain("119/120");
-    expect(host.textContent).toContain("Đúng 118/119");
+    expect(host.textContent).toContain("123/124");
+    expect(host.textContent).toContain("Đúng 122/123");
     expect(host.textContent).toContain("Chính xác.");
     expect(host.textContent).toContain("Chưa chính xác.");
     expect(host.textContent).toContain("Núi 6,5%, Móc 67,5%, Xoáy 26,0%");
@@ -270,6 +270,10 @@ describe("MythCheckQuiz — tự kiểm nhanh 120 câu Nhân Tướng Học", ()
     expect(host.textContent).toContain("Francis Bacon · Novum Organum");
     expect(host.textContent).toContain("Tuân Tử · Thiên Luận");
     expect(host.textContent).toContain("Plato · Dialogues of Plato");
+    expect(host.textContent).toContain("Trang Tử · Đại Tông Sư");
+    expect(host.textContent).toContain("Lucretius · On the Nature of Things");
+    expect(host.textContent).toContain("Trang Tử · Ứng Đế Vương");
+    expect(host.textContent).toContain("Michael Faraday · The Chemical History of a Candle");
     expect(host.textContent).toContain("buồn, vui, mừng, giận, kính, ái");
     expect(host.textContent).not.toMatch(/t_now|Iron Rule|Zero-Storage|PII|ADR-|PUBLIC-DOMAIN|A\/L\/W/);
     expect(host.textContent).not.toMatch(/\*[^*\s][^*]*\*/);
@@ -277,7 +281,7 @@ describe("MythCheckQuiz — tự kiểm nhanh 120 câu Nhân Tướng Học", ()
     // Đặt lại
     host.querySelector("button.mq-reset").click();
     await nextTick();
-    expect(host.textContent).toContain("0/120");
+    expect(host.textContent).toContain("0/124");
 
     const src = fs.readFileSync(path.resolve(__dirname, "MythCheckQuiz.vue"), "utf-8");
     expect(src.toLowerCase()).not.toMatch(/#6366f1|#8b5cf6|#a855f7|#7c3aed|#c4b5fd/);
