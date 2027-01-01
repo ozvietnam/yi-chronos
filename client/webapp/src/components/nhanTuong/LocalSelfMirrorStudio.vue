@@ -1224,9 +1224,13 @@ onBeforeUnmount(() => {
   .lsm-imagery,
   .lsm-mini-note,
   .lsm-habit-item,
+  .lsm-habit-item span,
   .lsm-action {
     color: #1f1b16 !important;
     background: #fff !important;
+  }
+  .lsm-habit-item.is-done span {
+    color: #5c5347 !important;
   }
 }
 </style>
