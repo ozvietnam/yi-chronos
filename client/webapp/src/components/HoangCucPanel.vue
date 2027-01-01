@@ -5,6 +5,7 @@ import ActivePersonBar from "./ActivePersonBar.vue";
 import { kemMui, muiCua } from "../lib/dongHo.js";
 import { loiDeHieu } from "../lib/loiDeHieu.js";
 import { layHinhTuongQuai } from "../lib/batQuaiHinhTuong.js";
+import { namAmLichHienTai } from "../lib/namAmLich.js";
 
 function _hcError(e) {
   if (e?.status) return loiDeHieu(e.status, e.message);
@@ -32,7 +33,7 @@ async function _fetchJson(url, opts) {
 }
 
 // ── Thời cuộc Nguyên-Hội-Vận-Thế ─────────────────────────────────────────
-const nowYear = new Date().getFullYear();
+const nowYear = namAmLichHienTai();
 const year = ref(nowYear);
 const birthYear = ref(null); // tự lấy từ người đang xem (lá số); vẫn cho sửa tay
 const viTri = ref(null);

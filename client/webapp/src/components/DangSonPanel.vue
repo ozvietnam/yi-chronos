@@ -6,12 +6,13 @@
 import { ref, computed } from "vue";
 import { activeBirthDatetime } from "../stores/userDataStore.js";
 import { getNatalUniverse, getLuuNguyet } from "../lib/api";
+import { namAmLichHienTai } from "../lib/namAmLich.js";
 
 const emit = defineEmits(["go-universe"]);
 const data = ref(null);
 const loading = ref(false);
 const err = ref("");
-const year = new Date().getFullYear();
+const year = namAmLichHienTai();
 
 const HANH_CLS = { thuy: "hanh-thuy", moc: "hanh-moc", hoa: "hanh-hoa", tho: "hanh-tho", kim: "hanh-kim" };
 function hcls(s) {
