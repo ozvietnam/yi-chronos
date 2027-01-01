@@ -337,13 +337,13 @@ def render_3_layer(la_so: dict) -> dict:
 
     try:
         nguyet_do = _them_nguyet_do(per_palace, la_so)
-    except Exception:  # một phái hỏng thì các phái khác vẫn phải hiện
-        _log.exception("lỗi nối bộ Nguyệt Đồ")
+    except Exception as exc:  # một phái hỏng thì các phái khác vẫn phải hiện
+        _log.warning("lỗi nối bộ Nguyệt Đồ: %s", type(exc).__name__)
         nguyet_do = {}
     try:
         sach_bang = _them_sach_bang(per_palace, la_so)
-    except Exception:
-        _log.exception("lỗi nối các sách đã chép thành bảng")
+    except Exception as exc:
+        _log.warning("lỗi nối các sách đã chép thành bảng: %s", type(exc).__name__)
         sach_bang = {}
 
     # Việc 2 — đối chiếu miếu-hãm: annotate atoms khớp/lệch điều kiện
@@ -443,8 +443,8 @@ def render_3_layer(la_so: dict) -> dict:
         loi_nang = []
         try:
             loi_nang = _van_theo_sach(van_views, la_so, dv["chi"])
-        except Exception:
-            _log.exception("lỗi nối lời sách về hạn")
+        except Exception as exc:
+            _log.warning("lỗi nối lời sách về hạn: %s", type(exc).__name__)
         dai_van_view = {
             **dv,
             "loi_nang": loi_nang,
@@ -469,8 +469,8 @@ def render_3_layer(la_so: dict) -> dict:
                 **{k: cc[k] for k in ("loi_sach", "loi_doc", "do_hiem", "nguon", "di_biet", "bi_pha") if k in cc},
                 **atoms,
             })
-    except Exception:  # lớp bổ sung: không chặn render chính, nhưng phải để lại dấu
-        _log.exception("lỗi lấy cách cục có tên")
+    except Exception as exc:  # lớp bổ sung: không chặn render chính, nhưng phải để lại dấu
+        _log.warning("lỗi lấy cách cục có tên: %s", type(exc).__name__)
 
     # Bộ phụ tinh + THẾ (đồng/giáp/hội/xung chiếu) cho 12 cung — Anh chốt 2026-06-13
     bo_phu_tinh_per_palace = {}
@@ -489,8 +489,8 @@ def render_3_layer(la_so: dict) -> dict:
                     a, b = _bo_map[bo["slug"]]
                     bo.update(atoms_for_bo(a, b, la=la_may, chi=chi, the=bo["the"]))
             bo_phu_tinh_per_palace[chi] = bos
-    except Exception:
-        _log.exception("lỗi lấy bộ phụ tinh")
+    except Exception as exc:
+        _log.warning("lỗi lấy bộ phụ tinh: %s", type(exc).__name__)
 
     # Compose lớp 3 (per palace cross-school + tổ hợp cung)
     lop_3 = {
@@ -509,16 +509,16 @@ def render_3_layer(la_so: dict) -> dict:
     try:
         from engine.tinh_hoa.doc_cung import muoi_hai_cung
         muoi_hai = muoi_hai_cung(per_palace, la_so, la_may, nguyet_do, sach_bang)
-    except Exception:
-        _log.exception("lỗi dựng phần mười hai cung")
+    except Exception as exc:
+        _log.warning("lỗi dựng phần mười hai cung: %s", type(exc).__name__)
         muoi_hai = []
 
     # 4 thẻ kết quả đời thường tức thì ở đầu trang (0đ LLM, không phá hợp đồng cũ)
     try:
         from engine.tinh_hoa.tom_tat_doi_thuong import dung_tom_tat
         tom_tat = dung_tom_tat(la_so, muoi_hai)
-    except Exception:
-        _log.exception("lỗi dựng 4 thẻ tóm tắt đời thường")
+    except Exception as exc:
+        _log.warning("lỗi dựng 4 thẻ tóm tắt đời thường: %s", type(exc).__name__)
         tom_tat = None
 
     return {
