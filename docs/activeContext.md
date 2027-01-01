@@ -2,25 +2,22 @@
 
 > Bàn giao ca ngắn gọn (`<= 60` dòng / `<= 6 KB`). Lịch sử chi tiết lưu tại [activeContext-den-2026-12-28.md](lich-su/activeContext-den-2026-12-28.md).
 
-**Cập nhật:** 2027-01-01 (`origin/main` @ `479d39196`) · **Live `https://kinhdich.online`:** `assets/index-BZcLsyXF.js` (`BatTuPanel-CDh1GEmS.js`, `/api/health` → `200`, `/api/bat-tu/holistic` không token → `401` chủ đích theo `ADR-0055`).
+**Cập nhật:** 2027-01-01 (`origin/main` @ `cc37b3321`) · **Live `https://kinhdich.online`:** `assets/index-CWMpE3Bl.js` (`BatTuPanel-DvmB_M89.js`, `/api/health` → `200`, `/api/bat-tu/holistic` không token → `401` chủ đích theo `ADR-0055`).
 
-## Số đo chuẩn tại `origin/main` (`479d39196`)
-- **`271` sách `content.md`** · **`221` PDF** trong `data/published` · **`216` dòng `.pdf` trong `Dockerfile`**.
+## Số đo chuẩn tại `origin/main` (`cc37b3321`)
+- **`275` sách `content.md`** · **`225` PDF** trong `data/published` · **`220` dòng `.pdf` trong `Dockerfile`**.
 - **`tests/gate_files.txt = 350`** (`EXPECTED_FILES=350`, không sửa để tránh xung đột với các PR song song).
 - `0` vết chuỗi số nền `43.046.721` trong mã chạy (`api/`, `engine/`, `client/`).
 - *Campbell 1931* mở từ `2027-01-01T00:00:00Z` (`#1314`); giữ khóa *Cheiro 1959*, cấm dịch *Kim Thuyết*.
 
-## Đã xác minh sống trên `kinhdich.online` (`index-BZcLsyXF.js`)
-- **`14/14` điểm kiểm Bát Tự Thực Chứng** hiện diện đầy đủ trong `BatTuPanel-CDh1GEmS.js`: đủ `12/12` khối đời thường + **`Kéo căng bộ`** + **`Vênh nhịp nhẹ`** (`holistic_verifier` **v4** đã lên live).
+## Đã xác minh sống trên `kinhdich.online` (`index-CWMpE3Bl.js`)
+- **`18/18` điểm kiểm Bát Tự Thực Chứng** hiện diện đầy đủ trong `BatTuPanel-DvmB_M89.js`: đủ toàn bộ khối đời thường trước + **`battu-daymaster-plain`** (`#1559`) + **`Đứt nhịp nhỏ` / `Can ngược hướng`** (`holistic_verifier` **v5** `#1561`/`#1571`) + **`battu-pillar-tt-plain`** (`#1571`).
 - Chốt đóng trước đó bởi `oz-kiem-dinh`: `338`, `PR #1341` DST, `340`, `341A`, Tầng 1 `#1375`, `95%` `341B`.
 
-## Đã gộp `main` (`479d39196`) — mốc `314` PR luồng `yi-bat-tu` (`ADR-0052–0056`)
-- **`#1477`..`#1532`:** `10` Cách cục, `12` Trường Sinh, `39` Thần Sát, `13` cách đặc biệt, `30` Nạp Âm, `24` Tiết Khí, `12` Địa Chi giờ sinh, nối API/UI (`#1487`, `#1499`), chép không PII (`#1508`), `holistic_verifier` v3→v4 (`#1515`, `#1525`, `#1532`).
-- **`#1542` & `#1545`:** thêm `thap_than_plain.py` (`10` Thập Thần + `10` Thiên Can) và `ngu_hanh_plain.py` (`5` Ngũ Hành + `10` quan hệ Sinh/Khắc) → **`415` mục chuẩn** (`405` Python + `10` JS Cách cục).
-- **`#1556` (Đợt 311):** khóa đồng bộ JS↔Python và vệ sinh toàn bộ chuỗi (gồm template literal) của `batTuPlainVi.js`.
-- **`#1558` (Đợt 312) & `#1559` (Đợt 313):** nối cộng thêm `day_master_plain`, `day_element_plain`, `pillars_thap_than_plain` vào `/api/bat-tu/holistic` và hiện khối `battu-daymaster-plain` trên `BatTuPanel.vue` (`0` dòng CSS mới).
-- **`#1561` (Đợt 314):** nâng `holistic_verifier` lên **`v5`** (tái dùng `TU_HINH` từ `luu_nien.py`, thêm **Lục Phá** `6` cặp & **Thiên Can Tứ Xung** `4` cặp kèm ghi chú đệm).
+## Đã gộp `main` (`cc37b3321`) — mốc `325` PR luồng `yi-bat-tu` (`ADR-0052–0056`)
+- **`#1555`–`#1566`:** `layer1_plain_index.py`, khóa đồng bộ JS↔Py (`#1556`), nối & hiện Nhật Chủ/Ngũ Hành (`#1558`, `#1559`), `holistic_verifier` **v5** (`#1561`), `gieo_duyen.py` tái dùng `TU_HINH` (`#1566`).
+- **`#1569`–`#1586`:** chip v5 + Thập Thần từng trụ (`#1571`), nhánh `summary_vi` solo cho `Lục Phá`/`Can xung` (`#1570`), **`dung_than_plain.py`** (`+9`, `#1573`), **`tue_van_plain.py`** (`+11`, `#1575`), nối API & UI `dung_than_plain` (`#1579`, `#1581`), mở rộng `layer1_plain_index.py` lên **`15` bảng Python / `425` mục (`435` toàn hệ thống, `#1585`)**, và nối `classify_van_tue` (`#1586`).
 
 ## Bước tiếp theo
-1. Theo dõi gộp `#1555` (`layer1_plain_index.py` hợp nhất `405` mục Python) và `#1566` (`gieo_duyen.py` tái dùng `TU_HINH`) đang mở chờ CI.
-2. Xác nhận rollout `index-BZcLsyXF.js` → bản chứa `battu-daymaster-plain` (`#1559`) và `v5` (`#1561`), rồi đồng bộ sổ `ai-memory` mốc `315`.
+1. Gộp `#1591` (2 dòng không PII khi chép Tứ Trụ, ĐẠT) và `#1593` (vá P3 `#1586` ở `tue_van_paradigm.py`, ĐẠT) khi CI xanh.
+2. Xác minh sống `battu-dungthan-plain` (`#1581`) và 2 dòng chép (`#1591`) khi `deploy.yml` hoàn tất.
