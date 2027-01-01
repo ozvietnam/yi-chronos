@@ -426,9 +426,10 @@ def marriage_years(birth_datetime_local: str, gender: str,
             from_year = _dt.fromisoformat(birth_datetime_local).year + 25
         except ValueError:
             from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+            from core import doi_gio
             try:
-                _tz = ZoneInfo(timezone)
-            except ZoneInfoNotFoundError:
+                _tz = ZoneInfo(doi_gio.mui_hien_tai(timezone))
+            except (ZoneInfoNotFoundError, ValueError, KeyError):
                 _tz = ZoneInfo("Asia/Ho_Chi_Minh")
             from_year = _dt.now(_tz).year
 

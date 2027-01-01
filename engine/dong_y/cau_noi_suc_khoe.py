@@ -108,10 +108,11 @@ def mat_tu_vi(birth_datetime_local: str, gender: str = "nam", timezone: str = "A
 def _default_solar_year(timezone: str = "Asia/Ho_Chi_Minh") -> int:
     from datetime import datetime
     from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+    from core import doi_gio
 
     try:
-        tz = ZoneInfo(timezone)
-    except ZoneInfoNotFoundError:
+        tz = ZoneInfo(doi_gio.mui_hien_tai(timezone))
+    except (ZoneInfoNotFoundError, ValueError, KeyError):
         tz = ZoneInfo("Asia/Ho_Chi_Minh")
     return datetime.now(tz).year
 
