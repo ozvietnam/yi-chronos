@@ -38,6 +38,66 @@ const baiLoi = ref("");
 const copyStatus = ref("");
 const cauChu = ref(null);
 const oKetQua = ref(null);
+const dayHoursOpen = ref(false);
+const dayHoursLoading = ref(false);
+const dayHoursError = ref("");
+const dayHoursRows = ref([]);
+const dayHoursLoadedKey = ref("");
+let dayHoursReqId = 0;
+
+function browserTimezone() {
+  try {
+    return Intl.DateTimeFormat().resolvedOptions().timeZone || "Asia/Ho_Chi_Minh";
+  } catch {
+    return "Asia/Ho_Chi_Minh";
+  }
+}
+
+const dayHoursDate = computed(() => {
+  const m = String(luc.value || "").match(/^(\d{4}-\d{2}-\d{2})/);
+  return m ? m[1] : gioLucNay().slice(0, 10);
+});
+
+async function loadDayHours() {
+  const date = dayHoursDate.value;
+  const tz = browserTimezone();
+  const key = `${date}|${tz}`;
+  if (dayHoursLoadedKey.value === key && dayHoursRows.value.length) return;
+  const reqId = ++dayHoursReqId;
+  dayHoursLoading.value = true;
+  dayHoursError.value = "";
+  try {
+    const qs = new URLSearchParams({ date, timezone: tz });
+    const r = await fetch(`/api/mai-hoa/day-hours?${qs.toString()}`);
+    const v = await r.json().catch(() => ({}));
+    if (reqId !== dayHoursReqId) return;
+    if (!r.ok || v.status !== "ok" || !Array.isArray(v.hours)) {
+      throw new Error(loiDeHieu(r.status, v.detail));
+    }
+    dayHoursRows.value = v.hours;
+    dayHoursLoadedKey.value = key;
+  } catch (e) {
+    if (reqId !== dayHoursReqId) return;
+    dayHoursRows.value = [];
+    dayHoursLoadedKey.value = "";
+    dayHoursError.value = e instanceof TypeError ? loiDeHieu(0) : e.message;
+  } finally {
+    if (reqId === dayHoursReqId) dayHoursLoading.value = false;
+  }
+}
+
+function onDayHoursToggle(ev) {
+  dayHoursOpen.value = Boolean(ev?.target?.open);
+  if (dayHoursOpen.value) loadDayHours();
+}
+
+watch(dayHoursDate, (nextDate, prevDate) => {
+  if (nextDate === prevDate) return;
+  dayHoursRows.value = [];
+  dayHoursLoadedKey.value = "";
+  dayHoursError.value = "";
+  if (dayHoursOpen.value) loadDayHours();
+});
 
 const d = computed(() => kq.value?.bai_doc);
 const theImagery = computed(() => layHinhTuongQuai(d.value?.the_dung?.the));
@@ -325,6 +385,38 @@ lay("/api/yi-wiki/cau-chu", (v) => { cauChu.value = v; });
       </section>
     </article>
 
+    <details class="mh-goc" data-test="mai-hoa-day-hours" @toggle="onDayHoursToggle">
+      <summary>Bảng 12 canh giờ Mai Hoa trong ngày {{ dayHoursDate }} (Tý → Hợi)</summary>
+      <p class="phu">Đối chiếu nhanh Chánh / Hổ / Biến và quan hệ Thể–Dụng qua 12 canh giờ của ngày đang chọn.</p>
+      <p v-if="dayHoursLoading" class="phu">Đang tính 12 canh giờ…</p>
+      <p v-else-if="dayHoursError" class="loi" role="alert">{{ dayHoursError }}</p>
+      <template v-else-if="dayHoursRows.length">
+        <div class="mh-hours-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Giờ</th>
+                <th>Quẻ chính</th>
+                <th>Hổ / Biến</th>
+                <th>Thể · Dụng</th>
+                <th>Nhận định</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="row in dayHoursRows" :key="row.hour_branch">
+                <td><b>{{ row.hour_branch }}</b></td>
+                <td>{{ row.chanh?.name_vi }}<br><small>hào {{ row.moving_line }} động</small></td>
+                <td>{{ row.ho?.name_vi }}<br><small>→ {{ row.bien?.name_vi }}</small></td>
+                <td>Thể {{ row.the?.trigram }} ({{ row.the?.element }})<br><small>Dụng {{ row.dung?.trigram }} ({{ row.dung?.element }})</small></td>
+                <td>{{ row.the_dung_relation?.summary_vi }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p v-if="dayHoursRows[0]?.framing_note_vi" class="phu">{{ dayHoursRows[0].framing_note_vi }}</p>
+      </template>
+    </details>
+
     <details class="mh-goc">
       <summary>Vì sao người xưa tin một khoảnh khắc soi được một việc</summary>
       <blockquote>Một vật vốn có một thân, một thân lại có một trời đất. Biết rằng muôn việc đều sẵn nơi ta, mới dám đặt nền móng cho Tam Tài.
@@ -412,6 +504,7 @@ lay("/api/yi-wiki/cau-chu", (v) => { cauChu.value = v; });
   color: var(--read-text);
 }
 .mh-goc { margin-top: 18px; }
+.mh-hours-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .mh-pdf-box {
   margin-top: 14px; padding: 10px 12px; border-radius: 8px;
   background: var(--read-bg-soft); border: 1px solid var(--read-border);

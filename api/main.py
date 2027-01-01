@@ -1866,6 +1866,34 @@ def lien_hoa_cast(request: LienHoaCastRequest) -> dict[str, object]:
     return resp
 
 
+@app.get("/api/mai-hoa/day-hours")
+def mai_hoa_day_hours(
+    date: str,
+    timezone: str = "Asia/Ho_Chi_Minh",
+) -> dict[str, object]:
+    """Lập trọn 12 quẻ Mai Hoa cho 12 canh giờ (Tý → Hợi) của một ngày dương lịch (0-LLM, Zero-PII)."""
+    from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+    from core import doi_gio
+    from engine.mai_hoa.cast import cast_mai_hoa_day_hours
+
+    tz_raw = (timezone or "Asia/Ho_Chi_Minh").strip() or "Asia/Ho_Chi_Minh"
+    tz_clean = doi_gio.mui_hien_tai(tz_raw)
+    try:
+        ZoneInfo(doi_gio.mui_hien_tai(tz_raw))
+    except (ZoneInfoNotFoundError, ValueError, KeyError) as exc:
+        raise HTTPException(status_code=422, detail="Múi giờ không hợp lệ.") from exc
+    try:
+        rows = cast_mai_hoa_day_hours(date, timezone=tz_clean)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail="Ngày phải đúng định dạng YYYY-MM-DD.") from exc
+    return {
+        "status": "ok",
+        "date": str(date).strip(),
+        "timezone": tz_clean,
+        "hours": rows,
+    }
+
+
 # ─── Thần Số Học (Numerology) ────────────────────────────────────────────────
 
 
