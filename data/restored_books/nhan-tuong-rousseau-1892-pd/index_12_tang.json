@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-rousseau-1892-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn từ Lời tựa và Quyển I–II của Émile (bản dịch W. H. Payne, bản quyền 1892, bản in lại 1918) về minh bạch lý lẽ, sống sâu và quan sát kiên nhẫn.",
+  "monographs": [
+    {
+      "slug": "rs-01-trinh-bay-ly-le-de-tu-can-nhac",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Luôn nêu rõ lý lẽ để người nghe tự cân nhắc thay vì ép buộc bằng uy quyền",
+      "title_zh": "Émile · Author's Preface — Reasons Over Authority",
+      "primary_source_url": "https://archive.org/details/rousseausemileor00rousiala",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "I always state my reasons for them, so that men may weigh them and judge of me accordingly ;",
+      "summary_vi": "Một tiêu chuẩn minh bạch mẫu mực cho mọi bộ sách tham khảo: mỗi gợi ý đều đi kèm nguồn gốc và lý do rõ ràng để người đọc tự đối chiếu và giữ quyền quyết định của chính mình.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học giáo dục phạm vi công cộng Hoa Kỳ trước 1929 (Jean-Jacques Rousseau, bản dịch W. H. Payne, D. Appleton and Company, bản quyền 1892, bản in lại 1918, Internet Archive; tuyển chọn nghiêm ngặt Lời tựa và Quyển I–II). Chỉ dùng để suy ngẫm về việc nêu rõ lý lẽ để người đọc tự cân nhắc, sống sâu với cảm nhận hiện tại, tôn trọng nhịp lớn tự nhiên, giữ tâm tránh nhiễu trước khi nhồi thêm lý thuyết, kiên nhẫn quan sát và lấy hứng thú chân thực làm động lực — không thay thế chẩn đoán y khoa hay đoán mệnh. Ghi nhận mọi gợi ý đọc tướng như một góc tham khảo cần tự kiểm chứng trong đời sống.",
+      "author_context": {
+        "era_vi": "Ấn bản D. Appleton and Company, New York & London: bản quyền 1892, bản in lại 1918 (IA · phạm vi công cộng Hoa Kỳ trước 1929)",
+        "authors_vi": "Jean-Jacques Rousseau · Émile (1892/1918 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Luôn trình bày rõ lý lẽ để người đọc tự cân nhắc thay vì áp đặt uy quyền; người sống nhiều nhất không phải người đếm được nhiều năm tuổi nhất mà là người cảm nhận sâu sắc nhất cuộc sống; thiên nhiên muốn mỗi lứa tuổi được sống trọn đúng nhịp của nó thay vì ép chín sớm; bước đầu của giáo dục là che chở trái tim khỏi thói xấu và tâm trí khỏi sai lầm; người khôn ngoan biết kiên nhẫn quan sát thật lâu trước khi lên tiếng; hứng thú thiết thực trong hiện tại là động lực mạnh mẽ nhất dẫn tới kết quả bền vững.",
+        "polemical_target_vi": "Áp đặt kết luận không giải thích lý lẽ, sống vội chạy theo số lượng mà quên cảm nhận thực chất, ép người khác chín sớm theo khuôn mẫu cứng nhắc và vội lên tiếng nhận xét trước khi quan sát đủ lâu."
+      }
+    },
+    {
+      "slug": "rs-02-song-sau-khong-chi-dem-so-nam",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Sống trọn vẹn không phải đếm nhiều năm tháng mà là cảm nhận sâu sắc hiện tại",
+      "title_zh": "Émile · Book I — Keenest Sense of Life",
+      "primary_source_url": "https://archive.org/details/rousseausemileor00rousiala",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "The man who has lived most is not he who has numbered the most years, but he who has had the keenest sense of life.",
+      "summary_vi": "Đối chiếu đẹp với nguồn sinh lực thông suốt của Quản Tử (#231): thần thái sáng rõ hiếm khi phụ thuộc vào tuổi tác; nó tỏa ra từ sự hiện diện trọn vẹn trong từng hơi thở và việc làm hôm nay.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học giáo dục phạm vi công cộng Hoa Kỳ trước 1929 (Jean-Jacques Rousseau, bản dịch W. H. Payne, D. Appleton and Company, bản quyền 1892, bản in lại 1918, Internet Archive; tuyển chọn nghiêm ngặt Lời tựa và Quyển I–II). Chỉ dùng để suy ngẫm về việc nêu rõ lý lẽ để người đọc tự cân nhắc, sống sâu với cảm nhận hiện tại, tôn trọng nhịp lớn tự nhiên, giữ tâm tránh nhiễu trước khi nhồi thêm lý thuyết, kiên nhẫn quan sát và lấy hứng thú chân thực làm động lực — không thay thế chẩn đoán y khoa hay đoán mệnh. Chọn 1 hoạt động giản dị mỗi ngày làm chậm lại và chú ý trọn vẹn vào cảm giác cơ thể.",
+      "author_context": {
+        "era_vi": "Ấn bản D. Appleton and Company, New York & London: bản quyền 1892, bản in lại 1918 (IA · phạm vi công cộng Hoa Kỳ trước 1929)",
+        "authors_vi": "Jean-Jacques Rousseau · Émile (1892/1918 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Luôn trình bày rõ lý lẽ để người đọc tự cân nhắc thay vì áp đặt uy quyền; người sống nhiều nhất không phải người đếm được nhiều năm tuổi nhất mà là người cảm nhận sâu sắc nhất cuộc sống; thiên nhiên muốn mỗi lứa tuổi được sống trọn đúng nhịp của nó thay vì ép chín sớm; bước đầu của giáo dục là che chở trái tim khỏi thói xấu và tâm trí khỏi sai lầm; người khôn ngoan biết kiên nhẫn quan sát thật lâu trước khi lên tiếng; hứng thú thiết thực trong hiện tại là động lực mạnh mẽ nhất dẫn tới kết quả bền vững.",
+        "polemical_target_vi": "Áp đặt kết luận không giải thích lý lẽ, sống vội chạy theo số lượng mà quên cảm nhận thực chất, ép người khác chín sớm theo khuôn mẫu cứng nhắc và vội lên tiếng nhận xét trước khi quan sát đủ lâu."
+      }
+    },
+    {
+      "slug": "rs-03-ton-trong-nhip-lon-tu-nhien",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Thiên nhiên muốn mỗi giai đoạn được sống đúng nhịp thay vì ép chín sớm",
+      "title_zh": "Émile · Book II — Natural Rhythm",
+      "primary_source_url": "https://archive.org/details/rousseausemileor00rousiala",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Nature would have children be children before being men.",
+      "summary_vi": "Lời nhắc công bằng cho cả bản thân lẫn người xung quanh: ép mọi việc phải hoàn hảo tức thì chỉ tạo ra vẻ căng cứng; tôn trọng đúng nhịp trưởng thành giúp khí sắc tự nhiên và bền vững.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học giáo dục phạm vi công cộng Hoa Kỳ trước 1929 (Jean-Jacques Rousseau, bản dịch W. H. Payne, D. Appleton and Company, bản quyền 1892, bản in lại 1918, Internet Archive; tuyển chọn nghiêm ngặt Lời tựa và Quyển I–II). Chỉ dùng để suy ngẫm về việc nêu rõ lý lẽ để người đọc tự cân nhắc, sống sâu với cảm nhận hiện tại, tôn trọng nhịp lớn tự nhiên, giữ tâm tránh nhiễu trước khi nhồi thêm lý thuyết, kiên nhẫn quan sát và lấy hứng thú chân thực làm động lực — không thay thế chẩn đoán y khoa hay đoán mệnh. So sánh tiến bộ của mình với tháng trước thay vì ép theo tốc độ của người khác.",
+      "author_context": {
+        "era_vi": "Ấn bản D. Appleton and Company, New York & London: bản quyền 1892, bản in lại 1918 (IA · phạm vi công cộng Hoa Kỳ trước 1929)",
+        "authors_vi": "Jean-Jacques Rousseau · Émile (1892/1918 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Luôn trình bày rõ lý lẽ để người đọc tự cân nhắc thay vì áp đặt uy quyền; người sống nhiều nhất không phải người đếm được nhiều năm tuổi nhất mà là người cảm nhận sâu sắc nhất cuộc sống; thiên nhiên muốn mỗi lứa tuổi được sống trọn đúng nhịp của nó thay vì ép chín sớm; bước đầu của giáo dục là che chở trái tim khỏi thói xấu và tâm trí khỏi sai lầm; người khôn ngoan biết kiên nhẫn quan sát thật lâu trước khi lên tiếng; hứng thú thiết thực trong hiện tại là động lực mạnh mẽ nhất dẫn tới kết quả bền vững.",
+        "polemical_target_vi": "Áp đặt kết luận không giải thích lý lẽ, sống vội chạy theo số lượng mà quên cảm nhận thực chất, ép người khác chín sớm theo khuôn mẫu cứng nhắc và vội lên tiếng nhận xét trước khi quan sát đủ lâu."
+      }
+    },
+    {
+      "slug": "rs-04-bao-ve-tam-tri-truoc-nhieu-loan",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Bước nền tảng đầu tiên là che chở trái tim khỏi thói xấu và tâm trí khỏi sai lầm",
+      "title_zh": "Émile · Book II — Shielding the Mind",
+      "primary_source_url": "https://archive.org/details/rousseausemileor00rousiala",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "It consists not at all in teaching virtue or truth, but in shielding the heart from vice, and the mind from error.",
+      "summary_vi": "Hô ứng trực tiếp với vô dĩ vật loạn quan, vô dĩ quan loạn tâm của Quản Tử (#231): bớt tiếp xúc với tin đồn và thói phán xét vội thường có ích hơn việc học thuộc thêm hàng chục mẹo phức tạp.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học giáo dục phạm vi công cộng Hoa Kỳ trước 1929 (Jean-Jacques Rousseau, bản dịch W. H. Payne, D. Appleton and Company, bản quyền 1892, bản in lại 1918, Internet Archive; tuyển chọn nghiêm ngặt Lời tựa và Quyển I–II). Chỉ dùng để suy ngẫm về việc nêu rõ lý lẽ để người đọc tự cân nhắc, sống sâu với cảm nhận hiện tại, tôn trọng nhịp lớn tự nhiên, giữ tâm tránh nhiễu trước khi nhồi thêm lý thuyết, kiên nhẫn quan sát và lấy hứng thú chân thực làm động lực — không thay thế chẩn đoán y khoa hay đoán mệnh. Chủ động lọc bớt các nguồn nội dung gây lo âu hoặc phán xét ngoại hình vô căn cứ.",
+      "author_context": {
+        "era_vi": "Ấn bản D. Appleton and Company, New York & London: bản quyền 1892, bản in lại 1918 (IA · phạm vi công cộng Hoa Kỳ trước 1929)",
+        "authors_vi": "Jean-Jacques Rousseau · Émile (1892/1918 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Luôn trình bày rõ lý lẽ để người đọc tự cân nhắc thay vì áp đặt uy quyền; người sống nhiều nhất không phải người đếm được nhiều năm tuổi nhất mà là người cảm nhận sâu sắc nhất cuộc sống; thiên nhiên muốn mỗi lứa tuổi được sống trọn đúng nhịp của nó thay vì ép chín sớm; bước đầu của giáo dục là che chở trái tim khỏi thói xấu và tâm trí khỏi sai lầm; người khôn ngoan biết kiên nhẫn quan sát thật lâu trước khi lên tiếng; hứng thú thiết thực trong hiện tại là động lực mạnh mẽ nhất dẫn tới kết quả bền vững.",
+        "polemical_target_vi": "Áp đặt kết luận không giải thích lý lẽ, sống vội chạy theo số lượng mà quên cảm nhận thực chất, ép người khác chín sớm theo khuôn mẫu cứng nhắc và vội lên tiếng nhận xét trước khi quan sát đủ lâu."
+      }
+    },
+    {
+      "slug": "rs-05-kien-nhan-quan-sat-that-lau",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Người chín chắn luôn kiên nhẫn quan sát thật lâu trước khi đưa ra lời nhận xét",
+      "title_zh": "Émile · Book II — Patient Observation",
+      "primary_source_url": "https://archive.org/details/rousseausemileor00rousiala",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "you will watch nature for a long time, and will carefully observe your pupil",
+      "summary_vi": "Một nguyên tắc vàng của khoa học quan sát con người: không ai hiểu đúng chỉ qua một tấm ảnh hay một buổi gặp vội; thời gian và sự lắng nghe dài lâu mới cho thấy bức tranh đáng tin.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học giáo dục phạm vi công cộng Hoa Kỳ trước 1929 (Jean-Jacques Rousseau, bản dịch W. H. Payne, D. Appleton and Company, bản quyền 1892, bản in lại 1918, Internet Archive; tuyển chọn nghiêm ngặt Lời tựa và Quyển I–II). Chỉ dùng để suy ngẫm về việc nêu rõ lý lẽ để người đọc tự cân nhắc, sống sâu với cảm nhận hiện tại, tôn trọng nhịp lớn tự nhiên, giữ tâm tránh nhiễu trước khi nhồi thêm lý thuyết, kiên nhẫn quan sát và lấy hứng thú chân thực làm động lực — không thay thế chẩn đoán y khoa hay đoán mệnh. Tạm giữ nhận định đầu tiên ở trạng thái mở cho tới khi thấy đủ hành vi lặp lại.",
+      "author_context": {
+        "era_vi": "Ấn bản D. Appleton and Company, New York & London: bản quyền 1892, bản in lại 1918 (IA · phạm vi công cộng Hoa Kỳ trước 1929)",
+        "authors_vi": "Jean-Jacques Rousseau · Émile (1892/1918 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Luôn trình bày rõ lý lẽ để người đọc tự cân nhắc thay vì áp đặt uy quyền; người sống nhiều nhất không phải người đếm được nhiều năm tuổi nhất mà là người cảm nhận sâu sắc nhất cuộc sống; thiên nhiên muốn mỗi lứa tuổi được sống trọn đúng nhịp của nó thay vì ép chín sớm; bước đầu của giáo dục là che chở trái tim khỏi thói xấu và tâm trí khỏi sai lầm; người khôn ngoan biết kiên nhẫn quan sát thật lâu trước khi lên tiếng; hứng thú thiết thực trong hiện tại là động lực mạnh mẽ nhất dẫn tới kết quả bền vững.",
+        "polemical_target_vi": "Áp đặt kết luận không giải thích lý lẽ, sống vội chạy theo số lượng mà quên cảm nhận thực chất, ép người khác chín sớm theo khuôn mẫu cứng nhắc và vội lên tiếng nhận xét trước khi quan sát đủ lâu."
+      }
+    },
+    {
+      "slug": "rs-06-hung-thu-hien-tai-la-dong-luc",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Hứng thú chân thực trong hiện tại là động lực bền chắc nhất dẫn tới kết quả lớn",
+      "title_zh": "Émile · Book II — Present Interest",
+      "primary_source_url": "https://archive.org/details/rousseausemileor00rousiala",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Present interest is the grand motive power, the only one which leads with certainty to great results.",
+      "summary_vi": "Khi ta tìm thấy niềm vui giản dị ngay trong việc rèn thói quen tốt hôm nay, nét mặt tự nhiên nhẹ nhõm và bền bỉ hơn hẳn việc ép mình vì một kết quả xa vời.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học giáo dục phạm vi công cộng Hoa Kỳ trước 1929 (Jean-Jacques Rousseau, bản dịch W. H. Payne, D. Appleton and Company, bản quyền 1892, bản in lại 1918, Internet Archive; tuyển chọn nghiêm ngặt Lời tựa và Quyển I–II). Chỉ dùng để suy ngẫm về việc nêu rõ lý lẽ để người đọc tự cân nhắc, sống sâu với cảm nhận hiện tại, tôn trọng nhịp lớn tự nhiên, giữ tâm tránh nhiễu trước khi nhồi thêm lý thuyết, kiên nhẫn quan sát và lấy hứng thú chân thực làm động lực — không thay thế chẩn đoán y khoa hay đoán mệnh. Chọn cách vận động hoặc nghỉ ngơi bạn thực sự thích thay vì chọn bài tập chỉ vì phong trào.",
+      "author_context": {
+        "era_vi": "Ấn bản D. Appleton and Company, New York & London: bản quyền 1892, bản in lại 1918 (IA · phạm vi công cộng Hoa Kỳ trước 1929)",
+        "authors_vi": "Jean-Jacques Rousseau · Émile (1892/1918 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Luôn trình bày rõ lý lẽ để người đọc tự cân nhắc thay vì áp đặt uy quyền; người sống nhiều nhất không phải người đếm được nhiều năm tuổi nhất mà là người cảm nhận sâu sắc nhất cuộc sống; thiên nhiên muốn mỗi lứa tuổi được sống trọn đúng nhịp của nó thay vì ép chín sớm; bước đầu của giáo dục là che chở trái tim khỏi thói xấu và tâm trí khỏi sai lầm; người khôn ngoan biết kiên nhẫn quan sát thật lâu trước khi lên tiếng; hứng thú thiết thực trong hiện tại là động lực mạnh mẽ nhất dẫn tới kết quả bền vững.",
+        "polemical_target_vi": "Áp đặt kết luận không giải thích lý lẽ, sống vội chạy theo số lượng mà quên cảm nhận thực chất, ép người khác chín sớm theo khuôn mẫu cứng nhắc và vội lên tiếng nhận xét trước khi quan sát đủ lâu."
+      }
+    }
+  ]
+}

@@ -1272,6 +1272,17 @@ const BRIDGES = [
     westView: "Mệt mỏi giữa đô thị như chiếc đồng hồ phủ bụi; bước ra khoảng xanh thở sâu giúp thân và thần khí bật thẳng trở lại như cành cây sau tuyết tan.",
     action: "Cuối ngày đi bộ 15 phút ngoài trời không nhìn màn hình, thở chậm 5 nhịp để đặt xuống lo âu hôm cũ.",
   },
+  {
+    id: "tam-thuat-ha-rousseau-1892",
+    short: "Nội đức & Quan sát kiên nhẫn",
+    eastSource: "Quản Tử · Tâm Thuật Hạ",
+    eastQuote: "“Không lấy ngoại vật làm rối giác quan, không lấy giác quan làm rối tâm; đón người bằng khí hiền hòa thì gần gũi như anh em.”",
+    eastView: "Giữ dáng ngay ngắn, giải trừ mê tín bằng sự tập trung sâu và để nguồn sinh lực bên trong thông suốt tự nhiên.",
+    westSource: "Rousseau (1892/1918)",
+    westQuote: "“Người sống nhiều nhất là người cảm nhận sâu sắc nhất cuộc sống; hãy kiên nhẫn quan sát thật lâu trước khi lên tiếng.”",
+    westView: "Che chở tâm trí khỏi sai lầm trước khi nhồi lý thuyết, nêu rõ lý lẽ để người đọc tự cân nhắc và tôn trọng đúng nhịp lớn.",
+    action: "Bật chế độ yên lặng 45 phút mỗi sáng để giữ giác quan thông thoáng, rồi trò chuyện bằng giọng chậm ấm suốt cả ngày.",
+  },
 ];
 
 const selectedId = ref("fold");
