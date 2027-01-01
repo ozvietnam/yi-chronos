@@ -211,4 +211,17 @@ describe('HolisticTuViPanel (Đợt 343)', () => {
     await nextTick()
     expect(defaultOpt()).toContain('105,85°E Hà Nội')
   })
+
+  it('giải nghĩa đời thường ngay trên nhãn Mệnh Vô Chính Diệu và Tuần/Triệt tại Mệnh', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({
+      ...MAU,
+      thanh_troc: { ...MAU.thanh_troc, vo_chinh_dieu_menh: true, has_tuan_triet_menh: true },
+    }), { status: 200 })))
+    const { el } = dung({ birthDatetimeLocal: '1990-08-14T10:50', timezone: 'Asia/Ho_Chi_Minh', gender: 'nam' })
+    el.querySelector('.htv-drawer').open = true
+    await vi.waitFor(() => expect(el.querySelector('.htv-badges')).not.toBeNull())
+    const badges = el.querySelector('.htv-badges')?.textContent || ''
+    expect(badges).toContain('Mệnh Vô Chính Diệu (ô Bản mệnh không có sao chính · đọc kèm ô đối diện)')
+    expect(badges).toContain('Có Tuần/Triệt tại Mệnh (nhịp chững & lọc lại)')
+  })
 })
