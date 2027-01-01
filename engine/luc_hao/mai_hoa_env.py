@@ -41,7 +41,7 @@ def _mai_hoa_environment(chronos_state) -> dict[str, Any]:
     except (ImportError, ValueError, TypeError) as exc:
         import logging
 
-        logging.getLogger(__name__).warning("mai_hoa_env fallback sang duong lich: %s", exc)
+        logging.getLogger(__name__).warning("mai_hoa_env fallback sang duong lich: %s", type(exc).__name__)
 
     year_num = ((year - 1984) % 12) + 1
     hour_num = ((hour + 1) // 2) % 12 + 1

@@ -347,7 +347,7 @@ def _run_school(
     try:
         return fn()
     except Exception as exc:  # chịu lỗi từng môn độc lập; không lộ chi tiết nội bộ/đường dẫn ra API
-        logger.warning("Trường phái %s gặp lỗi %s: %s", school_id, type(exc).__name__, exc)
+        logger.warning("Trường phái %s gặp lỗi %s", school_id, type(exc).__name__)
         errors[school_id] = type(exc).__name__
         return None
 
@@ -435,7 +435,7 @@ def build_trang_hoi_tu(
             birth_province=birth_province,
         ))
     except Exception as exc:
-        logger.warning("Không kiểm tra được khung Dạ Tý cho hồ sơ %s: %s", case_label, exc)
+        logger.warning("Không kiểm tra được khung Dạ Tý (%s)", type(exc).__name__)
         is_early_zi_window = False
 
     # ── Trục t_0: Bát Tự, Tử Vi, Hà Lạc, Thiết Bản, Thần Số ──

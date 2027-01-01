@@ -244,7 +244,7 @@ def gom_kho(la_so: dict, birth: str, gender: str) -> dict:
     try:
         cung, vao = _muoi_hai(la_so, birth, gender)
     except Exception as e:  # máy không có kho sách: vẫn còn cách cục và ba câu cố định
-        logger.info("cau_sach: không đọc được mười hai cung: %s", e)
+        logger.info("cau_sach: không đọc được mười hai cung: %s", type(e).__name__)
         return kho
     from engine.tu_vi.khop_la import la_tu_input
     la = la_tu_input(vao)
