@@ -71,7 +71,7 @@ _GENERAL_NON_PD_RULES: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"Muốn[ \t]{1,2}Luận[ \t]{1,2}Đoán[ \t]{1,2}Đúng[ \t]{1,2}Số[ \t]{1,2}Tử[ \t]{1,2}Vi", re.IGNORECASE), "tài liệu tham khảo Tử Vi"),
     (re.compile(r"Vân[ \t]{1,2}Đằng[ \t]{1,2}Thái[ \t]{1,2}Thứ[ \t]{1,2}Lang", re.IGNORECASE), "tác giả tư liệu tổng hợp"),
     (re.compile(r"Thái[ \t]{1,2}Thứ[ \t]{1,2}Lang", re.IGNORECASE), "tác giả tư liệu tổng hợp"),
-    (re.compile(r"Vương[ \t]{1,2}Đình[ \t]{1,2}Ch[iỉ]", re.IGNORECASE), "tác giả hệ phái cổ truyền"),
+    (re.compile(r"Vương[ \t]{1,2}Đình[ \t]{1,2}Ch[iỉ](?!\w)", re.IGNORECASE), "tác giả hệ phái cổ truyền"),
     (re.compile(r"Nguyễn[ \t]{1,2}Phát[ \t]{1,2}Lộc", re.IGNORECASE), "tác giả hệ quy chiếu cổ truyền"),
     (re.compile(r"\bbản[ \t]{1,2}Vũ[ \t]{1,2}Tài[ \t]{1,2}Lục\b", re.IGNORECASE), "bản cổ truyền"),
     (re.compile(r"\bVũ[ \t]{1,2}Tài[ \t]{1,2}Lục\b", re.IGNORECASE), "bản cổ truyền"),

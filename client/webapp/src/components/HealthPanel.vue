@@ -37,8 +37,12 @@ const cauNoiError = ref("");
 const cauNoiDualCards = computed(() => {
   const cn = cauNoiData.value;
   if (!cn) return [];
-  const tv = layHinhTuongHanh(cn.hai_mat?.tu_vi_CAI_GI?.hanh_tang);
-  const bt = layHinhTuongHanh(cn.hai_mat?.bat_tu_KHI_NAO?.the_trang?.the_element);
+  const tv = cn.hai_mat?.tu_vi_CAI_GI?.available === true
+    ? layHinhTuongHanh(cn.hai_mat.tu_vi_CAI_GI.hanh_tang)
+    : null;
+  const bt = cn.hai_mat?.bat_tu_KHI_NAO?.available === true
+    ? layHinhTuongHanh(cn.hai_mat.bat_tu_KHI_NAO.the_trang?.the_element)
+    : null;
   if (tv && bt && tv.ten === bt.ten) {
     return [{ key: "same", role: "Hai mắt cùng hành", data: tv }];
   }

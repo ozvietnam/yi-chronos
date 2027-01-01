@@ -115,6 +115,7 @@ describe("nguHanhHinhTuong & HealthPanel (0054)", () => {
   it("hỗ trợ đủ 5 hành và cả hai cách đặt dấu Thuỷ/Thủy, Hoả/Hỏa; từ chối prototype keys", () => {
     expect(layHinhTuongHanh("Thuỷ")?.ten).toBe("Thủy");
     expect(layHinhTuongHanh("Hoả")?.ten).toBe("Hỏa");
+    expect(layHinhTuongHanh("Hỏa")?.ten).toBe("Hỏa");
     expect(layHinhTuongHanh("Mộc")?.ten).toBe("Mộc");
     expect(layHinhTuongHanh("Kim")?.ten).toBe("Kim");
     expect(layHinhTuongHanh("Thổ")?.ten).toBe("Thổ");
