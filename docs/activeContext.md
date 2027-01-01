@@ -2,27 +2,31 @@
 
 > Bàn giao ca ngắn gọn (`<= 60` dòng / `<= 6 KB`). Lịch sử chi tiết lưu tại [activeContext-den-2026-12-28.md](lich-su/activeContext-den-2026-12-28.md).
 
-**Cập nhật:** 2027-01-01 (`origin/main` @ `18bce9266`) · **Live `https://kinhdich.online`:** **`e1f947226`** (`assets/index-BX5WV7nP.js`, 5/5 dịch vụ khỏe, warm cache `200`).
+**Cập nhật:** 2027-01-01 (`origin/main` @ `494a6613f`) · **Live `https://kinhdich.online`:** **`d9b58bc66`** (`assets/index-DXqA77DL.js`, 5/5 dịch vụ khỏe).
 
-## Số đo chuẩn tại `origin/main` (`18bce9266`)
-- **`175` sách `content.md`** · **`124` PDF** trong `data/published` · **`118` PDF PD** nhúng tường minh trong `Dockerfile`.
-- **`tests/gate_files.txt = 338`** (`EXPECTED_FILES=338`) · Nhân Tướng **`60` ấn phẩm** (`30 Đông · 30 Tây · 683 tr A5 · 413 chương · 30 cặp`).
+## Số đo chuẩn tại `origin/main` (`494a6613f`)
+- **`227` sách `content.md`** · **`177` PDF** trong `data/published` · **`172` dòng `.pdf` trong `Dockerfile`**.
+- **`tests/gate_files.txt = 341`** (`EXPECTED_FILES=341`) · Nhân Tướng **`112/112` ấn phẩm** (`#1404`, `171` PDF).
+- *Campbell 1931* đã mở khóa từ `2027-01-01T00:00:00Z` (`#1314`); giữ khóa *Cheiro 1959*, cấm dịch *Kim Thuyết*.
 
-## Đã đóng & đã live (`e1f947226`, `assets/index-BX5WV7nP.js`)
-- **`Ca 330–336`:** `oz-kiem-dinh` đã nghiệm thu đóng `#1234`, `#1236`, `#1245` (`487ms`), `#1249`, `#1252` (`957ms`), `#1255`, `#1260`, `#1261`, `#1267`.
-- **Đã deploy `e1f947226` & gửi `[NO-ACK]` mời tái kiểm sang `oz-kiem-dinh`:** `#1282` (`335-L1`), `#1275` (7 tuyến thiên văn `lat=999` → `422`), `#1285` (`335-L2` lỗi thân thiện), `#1290` (`336-L1` `calendar-convert` `1850–2149`), `#1292` (`role='alert'`).
+## Đã đóng trên live (`d9b58bc66`, `assets/index-DXqA77DL.js`)
+- **`oz-kiem-dinh` đã chốt đóng trọn:** `YICHRONOS-338`, `PR #1341` DST (`f673f4161`, kiểm live `2edda608b`, `exact_match=true`), `YICHRONOS-340` (`#1349/#1358/#1369/#1379`), `YICHRONOS-341A` (`#1362`), và **Tầng 1 `#1375`** (`12/12` mẫu `M01..M12`, `0` lỗi DOM).
+- **`YICHRONOS-341B` (`#1364`):** đạt `95%` (còn chuỗi số nền `43.046.721` trong `compatibility.base_rate_note`).
+- **Tầng `2/3` `#1375`:** còn ghi nhận P2 (`đứt van chế Sát` ở 2/12 mẫu, `tỷ lệ lực nâng đỡ bản mệnh` ở 12/12 mẫu).
+- **`#1373` (`Tử Vi 3-layer`):** chờ kiểm lại trên live khi hết trần `HTTP 429` (`120 lần / 3600s`).
 
-## Đã gộp `main` (`18bce9266`), chờ dựng & triển khai
-- **`#1302` (`2e90867a4`, `YICHRONOS-337`):** Đông Y mặc định giờ VN (`UTC+7`) & `year 1900..2100`, `glossary/term` `404` Việt, `kinh-dich/que` ẩn `file`/`routing_keys`, `ky-mon/cell-deep` kiểm 9 cung NFC, huy hiệu `.tb-badge`/`.tt-badge` xuống dòng tại `320px`, `EXPECTED_FILES=338`.
-- **`#1306` (`46fd4d37a`):** biên `luu-nguyet` (`tz -12..14`, `1850..2149`), `thanSo*Pdf` dùng `loiDeHieu`, `gieo-duyen.md` sạch `tuvidauso-zh-q1` & tên tác giả hiện đại.
-- **`#1308` (`3b1f2a5e1`):** `perf(sky,lunar-returns)` dùng chung `earth.at(3 mốc)` (`3,05×` `calculate_sky_chart`, `1,75×` `lunar_returns`).
-- **`#1309` (`18bce9266`):** `POST /api/dong-y/full` sạch 26/26 triệu chứng (`0` sách hiện đại / tuyên bố chữa khỏi / nhãn `Q6..Q12`, đánh số lại Lưu ý) + gọn nhãn `HoangCucPanel.vue:441`.
-- **Đồng đội đã gộp:** `#1300`, `#1305` (`60/60 role='alert'`), `#1307` (`60` ấn phẩm Nhân Tướng).
+## Đã gộp `main` (`494a6613f`), chờ đợt triển khai 2
+- **`#1384` (`342`):** gỡ `Tân Biên` / `Lê Văn Sửu` / `YI-CHRONOS` JS mặt tiền, sạch `cung_reading`, `503` `phe_menh`.
+- **`#1401` + `#1411`:** đóng 2 sót P2 `339`, giữ `when_ast`, chuẩn hóa `is_internal_source_urn()`.
+- **`#1406`:** nối `nhan_tuong_doi_chieu_15s` (`#1372`), tín hiệu `ky_mon` / `ha_lac`, vá 4 P2 kiểm toán `#1392`.
+- **`#1413`:** dọn `%` thập phân Tầng 1 Bát Tự & gập lý luận cổ thư/điều hầu vào ngăn kéo Tầng 3 đóng sẵn (`0052`).
+- **Đồng đội đã gộp:** `#1377/#1378` (`DinhLyGocPanel`), `#1382/#1400` (`VoiceReadingPrompts`), `#1383/#1386/#1391/#1392/#1395/#1398/#1399/#1409` (`0053/0054`), `#1385/#1414` (`ThuocTuSoi4NacCard`), `#1388` (`/api/bat-tu/holistic`), `#1390`, `#1393/#1404/#1410` (`112/112` Nhân Tướng), `#1396`, `#1402` (`MythCheckQuiz`), `#1407` (`goc_khi.json` `80→76`).
 
-## Đo tốc độ live (`BX5WV7nP`)
-- `eclipses (40y)`: `1.862ms` · `lunar-returns`: `1.385ms` · `transit-hits`: `1.317ms` · `solar-returns`: `723ms` · `universe-now`: `368ms` · `sky-now`: `315ms` · `planet-positions`: `210ms` ấm (`5.024ms` khi làm mới đệm 10 phút).
+## Đang mở (đã `ĐẠT` kiểm toán, chờ CI)
+- **`#1419` V2 (`ĐẠT 0/0/0`):** tách `engine/cross_paradigm/plain_tiers.py` (0 tác dụng phụ `api.auth`), vá ReDoS/NFD & gắn 3 Tầng Đời Thường vào đường ống Vòng 4 cache người dùng.
+- **`#1420` (`ĐẠT 0/0/0`):** lược bỏ `source_urn` / `cts_urn` nội bộ (`96` vết `/monographs`, `24` vết `/debate-graph` trên 12 chuyên khảo `tu-vi-tet-*`).
 
 ## Bước tiếp theo
-1. Gộp PR `#1304` (`YICHRONOS-335-L3`, `b6b8dfd44`, `ĐẠT 0/0/0`) ngay khi CI xanh.
-2. Triển khai bản dựng `main` mới lên `https://kinhdich.online`, đo lại & mời `oz-kiem-dinh` chốt đóng `335–337`.
-3. Kiểm lại 6 tập biên khảo `restored_books` (`YICHRONOS-336-L2`) nếu còn mở.
+1. Gộp `#1419` & `#1420` khi CI xanh; triển khai bản dựng Docker `main` mới nhất lên `https://kinhdich.online`.
+2. Đo sống & mời `oz-kiem-dinh` chốt đóng `339`, `342`, `#1373`, `#1413`.
+3. Dọn tiếp 2 mẫu câu Tầng `2/3` (`đứt van chế Sát`, `tỷ lệ lực nâng đỡ bản mệnh`) trong `engine/cross_paradigm/plain_tiers.py` và tái dựng PDF `luc-hao-mai-hoa-lien-hoa` khi có `fpdf2`.

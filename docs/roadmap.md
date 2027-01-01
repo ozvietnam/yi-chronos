@@ -2,31 +2,30 @@
 
 > Bản đồ tiến độ gọn (`<= 80` dòng / `<= 8 KB`). Lịch sử chi tiết lưu tại [roadmap-den-2026-12-28.md](lich-su/roadmap-den-2026-12-28.md).
 
-**Cập nhật:** 2027-01-01 (`origin/main` @ `18bce9266`) · **Live `https://kinhdich.online`:** **`e1f947226`** (`assets/index-BX5WV7nP.js`, 5/5 dịch vụ khỏe, warm cache `200`). **Đã đóng trọn `Ca 306–336` (`#1234`, `#1236`, `#1245`, `#1249`, `#1252`, `#1255`, `#1260`, `#1261`, `#1267`)** · **`e1f947226` đã live & mời `oz-kiem-dinh` tái kiểm (`#1282`, `#1275`, `#1285`, `#1290`, `#1292`)** · **`#1302`, `#1305`, `#1306`, `#1307`, `#1308`, `#1309` đã gộp lên `main` (`18bce9266`)**.
+**Cập nhật:** 2027-01-01 (`origin/main` @ `494a6613f`) · **Live `https://kinhdich.online`:** **`d9b58bc66`** (`assets/index-DXqA77DL.js`, 5/5 dịch vụ khỏe). **Ca 344 đã chốt đóng trọn `YICHRONOS-340`, `341A`, Tầng 1 `#1375`, `95%` `341B` và `PR #1341` (DST).** **Đợi triển khai đợt 2:** `#1372/#1377/#1378/#1382/#1383/#1384/#1385/#1386/#1388/#1390/#1391/#1392/#1393/#1395/#1396/#1398/#1399/#1400/#1401/#1402/#1404/#1406/#1407/#1409/#1410/#1411/#1413/#1414`.
 
 ## 🎯 Bảng Đích Sứ Mệnh 4 Cột
 
-| Cột đích | Trạng thái đo thật (`18bce9266` / live `BX5WV7nP`) | Đích tiếp theo | Bằng chứng |
+| Cột đích | Trạng thái đo thật (`494a6613f` / live `DXqA77DL`) | Đích tiếp theo | Bằng chứng |
 | :--- | :--- | :--- | :--- |
-| **1. Sách PDF (`PUBLIC-DOMAIN`)** | **`175` sách `content.md`** · **`124` PDF** trong `data/published` · **`118` PDF PD** nhúng tường minh zero-glob trong `Dockerfile` · Nhân Tướng nối trọn **`60` ấn phẩm** (`30 Đông · 30 Tây · 683 tr A5 · 413 chương · 30 cặp`) | Đánh giá 6 tập biên khảo `restored_books` (YICHRONOS-336 L2) | `#1295`, `#1297`, `#1299`, `#1307` |
-| **2. Wiki Kim Cương & Đông Y** | **`POST /api/dong-y/full`** sạch 26/26 triệu chứng (`0` tên sách/tác giả hiện đại, `0` tuyên bố chữa bệnh, `0` nhãn `Q6..Q12`, đánh số lại Lưu ý) · `GET /api/yi-wiki/kinh-dich/que/{slug}` ẩn `file`/`routing_keys` · `gieo-duyen.md` sạch mã kho nội bộ | Gộp `#1304` (dọn `engine/dong_y/`, `tet_xuat_hanh`, `thiet_ban` `_phap`/`method`/Can Chi) | `#1282`, `#1302`, `#1306`, `#1309` |
-| **3. Bảo mật, API & Tốc độ Live** | **Đã live `BX5WV7nP`:** `progressed-moon-timeline` **`487ms`** (`#1245`), `compare-basic` **`957ms`** (`#1252`), 7 tuyến thiên văn `lat=999` **`422`**, `calendar-convert` âm `1850–2149` **`422`**, `xong-dat` sạch · **Trên `main`:** `calculate_sky_chart` **`3,05×`** & `lunar-returns` **`1,75×`** (`#1308`), biên `luu-nguyet` (`#1306`), `YICHRONOS-337` (`#1302`) · **Live đo mới:** `eclipses` `1,86s`, `lunar-returns` `1,39s`, `transit-hits` `1,32s` | Triển khai `18bce9266` (kèm `#1304`) lên live & đo lại `lunar-returns` | `#1245`, `#1252`, `#1275`, `#1290`, `#1302`, `#1306`, `#1308` |
-| **4. Kiểm định & Hạ tầng (`338` cổng)** | **`tests/gate_files.txt = 338`** (`EXPECTED_FILES=338`, đã khóa `330..337` + `hygiene_335`) · **`60/60 role='alert'`** (`#1305`) · Mọi PR qua `oz-pr-auditor ĐẠT 0/0/0` + CI xanh trước khi gộp | Khóa `test_yichronos_335_b3.py` sau khi `#1304` gộp (`338 → 339`) | `#1275`, `#1302`, `#1305`, `#1309` |
+| **1. Sách PDF (`PUBLIC-DOMAIN`)** | **`227` sách `content.md`** · **`177` PDF** trong `data/published` · **`172` dòng `.pdf` trong `Dockerfile`** · Nhân Tướng nối trọn **`112/112` ấn phẩm** (cặp `#55–#56`, `171` PDF) | Mở rộng tiếp theo `120/120` (`#1418`) | `#1337`, `#1393`, `#1404`, `#1410` |
+| **2. Trải nghiệm 3 Tầng Đời Thường (`0052–0054`)** | **Live `DXqA77DL`:** Ca 344 xác nhận Tầng 1 `#1375` đạt (`12/12` `M01..M12`, `0` lỗi DOM) · **Trên `main`:** nối Nhân Tướng 15s + Kỳ Môn/Hà Lạc (`#1406`), dọn `%` thập phân Tầng 1 & gập Tầng 3 Bát Tự (`#1413`), `ThuocTuSoi4NacCard` nối vào `NhanTuongPanel` (`#1414`), `hinh_tuong_mua` (`#1398/#1409`), `goc_khi.json` `80→76` (`#1407`), `DinhLyGocPanel` (`#1377/#1378`), `0054` (`#1383/#1385/#1386/#1391/#1392/#1395/#1399`) | Gộp `#1419` (Vòng 4 cache 3 Tầng, `plain_tiers.py`), triển khai đợt 2 & dọn `đứt van chế Sát` ở `plain_tiers.py` | `#1372`, `#1373`, `#1375`, `#1406`, `#1409`, `#1413`, `#1414`, `#1419` |
+| **3. Bảo mật, API & Dọn rò rỉ** | **Ca 344 đã đóng trọn:** `PR #1341` (`f673f4161`, kiểm live `2edda608b`), `YICHRONOS-340`, `341A`; `341B` đạt `95%` (còn chuỗi số nền `43.046.721`) · **Trên `main`:** `342` (`#1384`), đóng 2 sót P2 `339` (`#1401`), giữ `when_ast` & `is_internal_source_urn()` (`#1411`) | Gộp `#1420` (lược bỏ 96+24 vết `urn:yi:repo:` trên 12 chuyên khảo `tu-vi-tet-*`) & tái dựng PDF `luc-hao-mai-hoa-lien-hoa` khi có `fpdf2` | `#1341`, `#1384`, `#1401`, `#1411`, `#1420` |
+| **4. Kiểm định & Hạ tầng (`341` cổng)** | **`tests/gate_files.txt = 341`** (`EXPECTED_FILES=341`) · Toàn bộ PR gộp qua `oz-pr-auditor ĐẠT` (`0` P0/P1) + CI xanh trên `head_sha` | Triển khai bản dựng Docker `main` đợt 2 & mời kiểm định `339–342`, `#1373` (khi hồi `429`), `#1413` | `scripts/ci/gate.sh`, `#1416` (`341→348`) |
 
 ## 📚 Khoá bản quyền cứng
 
-- Giữ khóa *Campbell 1931* tới hết `2027-01-01`, giữ khóa *Cheiro 1959*, cấm dịch *Kim Thuyết*.
+- *Campbell 1931* đã mở khóa từ `2027-01-01T00:00:00Z` (`#1314`). Giữ khóa *Cheiro 1959*, cấm dịch *Kim Thuyết*.
 - `thiet-ban-than-so` giữ khóa fail-closed (`403`) cho tới khi xác minh bản quyền nguồn gốc; **0** tệp non-PD trong `Dockerfile`.
 - `school == "ha-lac-xuan-cang"` (98 mục sách 1995) chặn cứng trong `engine/yi_wiki/store.py` (`#1085`).
 
-## ✅ Chặng đã khép (`#1234–#1309`)
-- [x] **Nghiệm thu đóng `Ca 330–336` trên `050660dfc`:** `#1234`, `#1236`, `#1245`, `#1249`, `#1252`, `#1255`, `#1260`, `#1261`, `#1267`.
-- [x] **Đã live `e1f947226` (`assets/index-BX5WV7nP.js`):** `#1282` (`335-L1`), `#1275` (`gate 335` + 7 tuyến thiên văn), `#1285` (`335-L2` lỗi thân thiện), `#1290` (`336-L1`), `#1292` (`role='alert'`).
-- [x] **Đã gộp `main` (`18bce9266`):** `#1302` (`YICHRONOS-337`, `EXPECTED_FILES=338`), `#1305` (`60/60 role='alert'`), `#1306` (biên `luu-nguyet`, PDF friendly errors, `gieo-duyen.md`), `#1307` (`60` ấn phẩm Nhân Tướng), `#1308` (`perf(sky,lunar-returns)` `3,05×`/`1,75×`), `#1309` (lọc sạch `POST /api/dong-y/full` 26/26 triệu chứng).
+## ✅ Chặng đã khép gần nhất
+- [x] **Nghiệm thu Ca 344 (`d9b58bc66`):** đóng trọn `340`, `341A`, Tầng 1 `#1375`, `95%` `341B`; trước đó đóng `338` & `PR #1341` (`f673f4161`, kiểm live `2edda608b`).
+- [x] **Đã gộp `main` (`494a6613f`):** `#1401`, `#1404`, `#1406`, `#1407`, `#1409`, `#1410`, `#1411`, `#1413`, `#1414` (và `#1372/#1377/#1378/#1382/#1383/#1384/#1385/#1386/#1388/#1390/#1391/#1392/#1393/#1395/#1396/#1398/#1399/#1400/#1402`).
 
 ## 🟢 0 mục chờ CEO
 
 ## ⏭️ Việc tiếp theo
-1. Gộp PR `#1304` (`YICHRONOS-335-L3`, đã `ĐẠT 0/0/0`) ngay khi CI xanh.
-2. Triển khai bản dựng `main` mới (gồm `#1302`, `#1304`, `#1306`, `#1308`, `#1309`) lên `https://kinhdich.online`, đo lại hiệu năng & gửi `[NO-ACK]` mời `oz-kiem-dinh` chốt đóng `335–337`.
-3. Rà 6 tập biên khảo `restored_books` (`YICHRONOS-336-L2`) nếu `oz-kiem-dinh` còn giữ phiếu.
+1. Gộp `#1419` (Vòng 4 cache 3 Tầng, đã `ĐẠT`) & `#1420` (lược bỏ URN nội bộ 12 chuyên khảo `tu-vi-tet-*`, đã `ĐẠT`) khi CI xanh.
+2. Triển khai bản dựng Docker `main` mới nhất lên `https://kinhdich.online`, đo sống & mời `oz-kiem-dinh` chốt đóng `339`, `342`, `#1373` và `#1413`.
+3. Vá thêm 2 mẫu câu Tầng 2/3 từ Ca 344 (`đứt van chế Sát`, `tỷ lệ lực nâng đỡ bản mệnh`) trong `engine/cross_paradigm/plain_tiers.py` sau khi `#1419` gộp.
