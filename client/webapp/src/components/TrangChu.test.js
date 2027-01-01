@@ -208,5 +208,7 @@ describe("TrangChu", () => {
     expect(seen).toEqual(["phong-thuy"]);
     expect(banner.querySelector(".tc-tet-luu-nguyet")).not.toBeNull();
     expect(goi.filter((g) => g.url.includes("luu-nguyet"))).toHaveLength(0);
+    expect(banner.querySelector(".tc-tet-tong-van")).not.toBeNull();
+    expect(goi.filter((g) => g.url.includes("tong-van-2027"))).toHaveLength(0);
   });
 });
