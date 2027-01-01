@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-liet-tu-hoang-de-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Liệt Tử · Hoàng Đế Thiên (zh.wikisource.org, revid=2200525) về giữ thuần khí, tách dung mạo bên ngoài khỏi bản chất, tâm nhất quán, dụng chí bất phân, lòng vô tư (hải âu) và sự giản dị không gượng ép.",
+  "monographs": [
+    {
+      "slug": "hd-01-giu-hoi-tho-va-tam-khi-thuan-khiet",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Vững vàng không đến từ mưu mẹo tinh xảo, mà từ việc giữ hơi thở và tâm khí thuần khiết bên trong",
+      "title_zh": "黃帝篇 · 是純氣之守也",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=列子/黃帝篇&oldid=2200525",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "是純氣之守也",
+      "summary_vi": "Quan Ân trả lời Liệt Tử thật gọn: bản lĩnh điềm tĩnh bắt nguồn từ nhịp thở và sự yên ổn nội tại (純氣), chứ không phải từ kỹ thuật che giấu cảm xúc. Sống hài hòa với môi trường (Santayana 1896 #160) giúp tâm khí tự vững.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Liệt Tử · Hoàng Đế Thiên, zh.wikisource.org). Chỉ dùng để tự quán sát việc giữ hơi thở thuần khiết, không bám chấp dung mạo bề ngoài, sự nhất tâm bình tĩnh, tập trung trọn vẹn, lòng vô tư hiền hòa (hải âu) và sự giản dị không gượng ép — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Nội lực bình tĩnh luôn mạnh và bền hơn sự khéo léo bề mặt.",
+      "author_context": {
+        "era_vi": "Chiến Quốc / Ngụy Tấn (Liệt Ngự Khấu, zh.wikisource.org, revid=2200525)",
+        "authors_vi": "Liệt Tử · Hoàng Đế Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Giữ hơi thở và tâm khí thuần khiết; dung mạo hình sắc chỉ là biểu hiện bề ngoài; tâm nhất quán bớt sợ hãi; tập trung trọn vẹn đạt tinh thông; lòng chân thành không toan tính tự lan tỏa ấm áp; lời sâu sắc nhất luôn giản dị không phô trương.",
+        "polemical_target_vi": "Đặt nặng vẻ bề ngoài hơn nội khí, tâm trí phân tán lo âu, toan tính khiến ánh nhìn căng thẳng và lối thể hiện gượng ép ồn ào."
+      }
+    },
+    {
+      "slug": "hd-02-dung-mao-sac-dien-chi-la-bieu-hien-ben-ngoai",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Phàm mọi thứ có dung mạo, hình dáng, âm thanh hay sắc diện đều chỉ là vật biểu hiện bên ngoài",
+      "title_zh": "黃帝篇 · 凡有貌像聲色者，皆物也",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=列子/黃帝篇&oldid=2200525",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "凡有貌像聲色者，皆物也",
+      "summary_vi": "Lời khóa chuẩn khoa học và đạo đức: khuôn mặt, giọng nói hay sắc da chỉ là những dữ kiện bên ngoài biến đổi theo thời gian, không bao giờ bằng phẩm giá hay năng lực sống động của một con người — đối chiếu trực tiếp với phân tách cái đẹp vs giá trị đạo đức ở Santayana (1896) (#160).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Liệt Tử · Hoàng Đế Thiên, zh.wikisource.org). Chỉ dùng để tự quán sát việc giữ hơi thở thuần khiết, không bám chấp dung mạo bề ngoài, sự nhất tâm bình tĩnh, tập trung trọn vẹn, lòng vô tư hiền hòa (hải âu) và sự giản dị không gượng ép — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tôn trọng giá trị con người vượt lên mọi đặc điểm ngoại hình.",
+      "author_context": {
+        "era_vi": "Chiến Quốc / Ngụy Tấn (Liệt Ngự Khấu, zh.wikisource.org, revid=2200525)",
+        "authors_vi": "Liệt Tử · Hoàng Đế Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Giữ hơi thở và tâm khí thuần khiết; dung mạo hình sắc chỉ là biểu hiện bề ngoài; tâm nhất quán bớt sợ hãi; tập trung trọn vẹn đạt tinh thông; lòng chân thành không toan tính tự lan tỏa ấm áp; lời sâu sắc nhất luôn giản dị không phô trương.",
+        "polemical_target_vi": "Đặt nặng vẻ bề ngoài hơn nội khí, tâm trí phân tán lo âu, toan tính khiến ánh nhìn căng thẳng và lối thể hiện gượng ép ồn ào."
+      }
+    },
+    {
+      "slug": "hd-03-tam-nhat-quan-khong-lo-so-phan-tan",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Chỉ cần tâm trí giữ vững một hướng không rối loạn thì ngoại cảnh cũng bớt gây xung đột và sợ hãi",
+      "title_zh": "黃帝篇 · 心一而已",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=列子/黃帝篇&oldid=2200525",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "心一而已",
+      "summary_vi": "Khi đầu óc liên tục suy diễn lo âu (內藏猜慮), nét mặt và đôi vai lập tức căng cứng. Gom sự chú ý về việc thiết thực trước mắt (心一) giúp tinh thần yên dịu và thái độ ứng xử trở nên sáng rõ.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Liệt Tử · Hoàng Đế Thiên, zh.wikisource.org). Chỉ dùng để tự quán sát việc giữ hơi thở thuần khiết, không bám chấp dung mạo bề ngoài, sự nhất tâm bình tĩnh, tập trung trọn vẹn, lòng vô tư hiền hòa (hải âu) và sự giản dị không gượng ép — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Chú tâm vào hiện tại giúp hạ hẳn nét căng thẳng vô thức.",
+      "author_context": {
+        "era_vi": "Chiến Quốc / Ngụy Tấn (Liệt Ngự Khấu, zh.wikisource.org, revid=2200525)",
+        "authors_vi": "Liệt Tử · Hoàng Đế Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Giữ hơi thở và tâm khí thuần khiết; dung mạo hình sắc chỉ là biểu hiện bề ngoài; tâm nhất quán bớt sợ hãi; tập trung trọn vẹn đạt tinh thông; lòng chân thành không toan tính tự lan tỏa ấm áp; lời sâu sắc nhất luôn giản dị không phô trương.",
+        "polemical_target_vi": "Đặt nặng vẻ bề ngoài hơn nội khí, tâm trí phân tán lo âu, toan tính khiến ánh nhìn căng thẳng và lối thể hiện gượng ép ồn ào."
+      }
+    },
+    {
+      "slug": "hd-04-tap-trung-tron-ven-dat-su-tinh-thong",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Giữ chí hướng trọn vẹn chẳng phân tán thì sự khéo léo tự nhiên đạt tới độ tinh thông sâu sắc",
+      "title_zh": "黃帝篇 · 用志不分，乃疑於神",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=列子/黃帝篇&oldid=2200525",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "用志不分，乃疑於神",
+      "summary_vi": "Câu chuyện ông lão bắt ve sầu: bất kỳ công việc hay nếp rèn nào (tập nói chậm, tập nghe sâu, giữ tư thế ngay ngắn) đều đạt kết quả nhẹ nhàng khi ta tập trung trọn vẹn một việc mỗi lúc thay vì dàn trải.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Liệt Tử · Hoàng Đế Thiên, zh.wikisource.org). Chỉ dùng để tự quán sát việc giữ hơi thở thuần khiết, không bám chấp dung mạo bề ngoài, sự nhất tâm bình tĩnh, tập trung trọn vẹn, lòng vô tư hiền hòa (hải âu) và sự giản dị không gượng ép — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Làm ít việc hơn nhưng làm trọn vẹn mang lại vẻ thư thái rõ rệt.",
+      "author_context": {
+        "era_vi": "Chiến Quốc / Ngụy Tấn (Liệt Ngự Khấu, zh.wikisource.org, revid=2200525)",
+        "authors_vi": "Liệt Tử · Hoàng Đế Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Giữ hơi thở và tâm khí thuần khiết; dung mạo hình sắc chỉ là biểu hiện bề ngoài; tâm nhất quán bớt sợ hãi; tập trung trọn vẹn đạt tinh thông; lòng chân thành không toan tính tự lan tỏa ấm áp; lời sâu sắc nhất luôn giản dị không phô trương.",
+        "polemical_target_vi": "Đặt nặng vẻ bề ngoài hơn nội khí, tâm trí phân tán lo âu, toan tính khiến ánh nhìn căng thẳng và lối thể hiện gượng ép ồn ào."
+      }
+    },
+    {
+      "slug": "hd-05-tam-vo-tu-hien-hoa-nhu-chuyen-hai-au",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Người ra biển mỗi sáng với lòng vô tư thì trăm chú hải âu sà xuống bầu bạn; vừa nảy ý bắt giữ thì chim bay vút mất",
+      "title_zh": "黃帝篇 · 海上之人有好漚鳥者",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=列子/黃帝篇&oldid=2200525",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "海上之人有好漚鳥者",
+      "summary_vi": "Ẩn dụ ấm áp bậc nhất về Thần thái giao tiếp: người ta (và cả loài chim!) luôn cảm nhận rất nhanh ánh mắt hiền hòa hay toan tính của ta trước khi ta mở lời. Thiện ý chân thật tự tạo ra sự gắn kết nhẹ nhàng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Liệt Tử · Hoàng Đế Thiên, zh.wikisource.org). Chỉ dùng để tự quán sát việc giữ hơi thở thuần khiết, không bám chấp dung mạo bề ngoài, sự nhất tâm bình tĩnh, tập trung trọn vẹn, lòng vô tư hiền hòa (hải âu) và sự giản dị không gượng ép — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Nuôi lòng thiện chí là cách làm dịu bầu không khí giao tiếp tự nhiên nhất.",
+      "author_context": {
+        "era_vi": "Chiến Quốc / Ngụy Tấn (Liệt Ngự Khấu, zh.wikisource.org, revid=2200525)",
+        "authors_vi": "Liệt Tử · Hoàng Đế Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Giữ hơi thở và tâm khí thuần khiết; dung mạo hình sắc chỉ là biểu hiện bề ngoài; tâm nhất quán bớt sợ hãi; tập trung trọn vẹn đạt tinh thông; lòng chân thành không toan tính tự lan tỏa ấm áp; lời sâu sắc nhất luôn giản dị không phô trương.",
+        "polemical_target_vi": "Đặt nặng vẻ bề ngoài hơn nội khí, tâm trí phân tán lo âu, toan tính khiến ánh nhìn căng thẳng và lối thể hiện gượng ép ồn ào."
+      }
+    },
+    {
+      "slug": "hd-06-loi-sau-khong-on-ao-viec-lon-khong-guong-ep",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Lời chân thật sâu sắc nhất bớt đi sự ồn ào rườm rà; hành động vững vàng nhất diễn ra nhẹ nhàng không gượng ép",
+      "title_zh": "黃帝篇 · 至言去言，至爲無爲",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=列子/黃帝篇&oldid=2200525",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "至言去言，至爲無爲",
+      "summary_vi": "Khép đại cột mốc cặp #80 (160/160 ấn phẩm · 80Đ · 80T · 1.013 chương!): đọc cùng George Santayana (1896) (#160) — chân thành hơn mới lạ, hài hòa hơn phô diễn, và biết dừng khiêm tốn vì ý thức con người không bao giờ là tấm gương soi hết trọn vẹn mọi bí ẩn cuộc đời.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Liệt Tử · Hoàng Đế Thiên, zh.wikisource.org). Chỉ dùng để tự quán sát việc giữ hơi thở thuần khiết, không bám chấp dung mạo bề ngoài, sự nhất tâm bình tĩnh, tập trung trọn vẹn, lòng vô tư hiền hòa (hải âu) và sự giản dị không gượng ép — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư liệu triết học cổ để tự phản tư; không thay thế y khoa hay đoán mệnh.",
+      "author_context": {
+        "era_vi": "Chiến Quốc / Ngụy Tấn (Liệt Ngự Khấu, zh.wikisource.org, revid=2200525)",
+        "authors_vi": "Liệt Tử · Hoàng Đế Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Giữ hơi thở và tâm khí thuần khiết; dung mạo hình sắc chỉ là biểu hiện bề ngoài; tâm nhất quán bớt sợ hãi; tập trung trọn vẹn đạt tinh thông; lòng chân thành không toan tính tự lan tỏa ấm áp; lời sâu sắc nhất luôn giản dị không phô trương.",
+        "polemical_target_vi": "Đặt nặng vẻ bề ngoài hơn nội khí, tâm trí phân tán lo âu, toan tính khiến ánh nhìn căng thẳng và lối thể hiện gượng ép ồn ào."
+      }
+    }
+  ]
+}

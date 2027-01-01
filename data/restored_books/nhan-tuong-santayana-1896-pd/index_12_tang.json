@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-santayana-1896-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ George Santayana · The Sense of Beauty (New York: Charles Scribner's Sons, 1896) về chân thành hơn mới lạ, hài hòa với môi trường, tách giá trị đạo đức khỏi ngoại hình, vai trò tâm thế người nhìn và vẻ đẹp tĩnh tại.",
+  "monographs": [
+    {
+      "slug": "gs-01-chan-thanh-quan-trong-hon-moi-la",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Tôi chọn hướng tới sự chân thành hơn là vẻ mới lạ bề ngoài — để người đọc đối chiếu thẳng với trải nghiệm thật",
+      "title_zh": "The Sense of Beauty (1896) · Preface",
+      "primary_source_url": "https://archive.org/details/senseofbeautybei00sant",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "I have studied sincerity rather than novelty,",
+      "summary_vi": "Lời tựa giảng đường Harvard 1896 mang đúng tinh thần của toàn bộ 160 ấn phẩm Đông–Tây: điều đáng giá không phải là lời bói lạ tai gây giật mình, mà là sự chân thành, sáng rõ để ai cũng tự kiểm chứng lại trong đời sống của mình.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu mỹ học – tâm lý phạm vi công cộng (George Santayana, New York: Charles Scribner's Sons, 1896, Internet Archive). Chỉ dùng để đối chiếu sự chân thành hơn mới lạ, hài hòa với môi trường sống, phân tách rõ vẻ đẹp với giá trị đạo đức, cơ chế phóng chiếu cảm xúc và giới hạn của ý thức con người — không thay thế chẩn đoán y khoa hay đoán mệnh. Chân thành luôn bền vững hơn mọi chiêu trò tạo bất ngờ.",
+      "author_context": {
+        "era_vi": "Ấn bản đầu 1896 (bài giảng Đại học Harvard 1892–1895), New York: Charles Scribner's Sons (Internet Archive)",
+        "authors_vi": "George Santayana (1896 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Chân thành quan trọng hơn mới lạ; hạnh phúc và vẻ đẹp nảy từ sự hài hòa với môi trường; đánh giá đạo đức tách biệt hoàn toàn với cảm nhận thẩm mỹ; cái đẹp thường là cảm giác vui được người nhìn phóng chiếu lên sự vật; vẻ đẹp tĩnh tại bắt nguồn từ sự hài lòng nội tại; ý thức con người không phải tấm gương tuyệt đối.",
+        "polemical_target_vi": "Chạy theo vẻ mới lạ bề mặt, đánh đồng ngoại hình đẹp–xấu với đạo đức tốt–xấu và tin rằng nhận xét thoáng qua là chân lý tuyệt đối."
+      }
+    },
+    {
+      "slug": "gs-02-hai-hoa-giua-con-nguoi-va-moi-truong-song",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Vẻ đẹp và niềm hạnh phúc thường bắt nguồn từ sự hài hòa giữa bản chất của ta với môi trường sống quanh mình",
+      "title_zh": "The Sense of Beauty (1896) · Introduction",
+      "primary_source_url": "https://archive.org/details/senseofbeautybei00sant",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "harmony between our nature and our environment",
+      "summary_vi": "Đồng điệu cùng 是純氣之守也 (Liệt Tử · Hoàng Đế #159): ánh sáng, giấc ngủ, bầu không khí và mối quan hệ ấm áp là những nguồn nuôi dưỡng trực tiếp giúp gương mặt nhẹ nhõm — không phải nét cố định bẩm sinh.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu mỹ học – tâm lý phạm vi công cộng (George Santayana, New York: Charles Scribner's Sons, 1896, Internet Archive). Chỉ dùng để đối chiếu sự chân thành hơn mới lạ, hài hòa với môi trường sống, phân tách rõ vẻ đẹp với giá trị đạo đức, cơ chế phóng chiếu cảm xúc và giới hạn của ý thức con người — không thay thế chẩn đoán y khoa hay đoán mệnh. Điều chỉnh môi trường sống êm ái giúp thần sắc sáng tự nhiên.",
+      "author_context": {
+        "era_vi": "Ấn bản đầu 1896 (bài giảng Đại học Harvard 1892–1895), New York: Charles Scribner's Sons (Internet Archive)",
+        "authors_vi": "George Santayana (1896 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Chân thành quan trọng hơn mới lạ; hạnh phúc và vẻ đẹp nảy từ sự hài hòa với môi trường; đánh giá đạo đức tách biệt hoàn toàn với cảm nhận thẩm mỹ; cái đẹp thường là cảm giác vui được người nhìn phóng chiếu lên sự vật; vẻ đẹp tĩnh tại bắt nguồn từ sự hài lòng nội tại; ý thức con người không phải tấm gương tuyệt đối.",
+        "polemical_target_vi": "Chạy theo vẻ mới lạ bề mặt, đánh đồng ngoại hình đẹp–xấu với đạo đức tốt–xấu và tin rằng nhận xét thoáng qua là chân lý tuyệt đối."
+      }
+    },
+    {
+      "slug": "gs-03-tach-biet-dao-duc-khoi-ngoai-hinh-be-ngoai",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Nhận xét về giá trị đạo đức luôn dựa trên lợi ích và việc làm thực tế, khác hẳn cảm nhận về hình thức bề ngoài",
+      "title_zh": "The Sense of Beauty (1896) · Part I (The Nature of Beauty)",
+      "primary_source_url": "https://archive.org/details/senseofbeautybei00sant",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "judgments about moral worth, on the contrary, are always based, when they are positive, upon the consciousness of benefits probably involved.",
+      "summary_vi": "Bức tường chống định kiến ngoại hình mạnh mẽ nhất: nối thẳng sang 凡有貌像聲色者，皆物也 (Hoàng Đế #159). Đẹp hay chưa đẹp chỉ là cảm nhận thị giác; phẩm chất đạo đức chỉ đo được bằng cách người ta đối xử với xung quanh.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu mỹ học – tâm lý phạm vi công cộng (George Santayana, New York: Charles Scribner's Sons, 1896, Internet Archive). Chỉ dùng để đối chiếu sự chân thành hơn mới lạ, hài hòa với môi trường sống, phân tách rõ vẻ đẹp với giá trị đạo đức, cơ chế phóng chiếu cảm xúc và giới hạn của ý thức con người — không thay thế chẩn đoán y khoa hay đoán mệnh. Tuyệt đối không suy diễn nhân cách hay sang–hèn từ gương mặt tĩnh.",
+      "author_context": {
+        "era_vi": "Ấn bản đầu 1896 (bài giảng Đại học Harvard 1892–1895), New York: Charles Scribner's Sons (Internet Archive)",
+        "authors_vi": "George Santayana (1896 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Chân thành quan trọng hơn mới lạ; hạnh phúc và vẻ đẹp nảy từ sự hài hòa với môi trường; đánh giá đạo đức tách biệt hoàn toàn với cảm nhận thẩm mỹ; cái đẹp thường là cảm giác vui được người nhìn phóng chiếu lên sự vật; vẻ đẹp tĩnh tại bắt nguồn từ sự hài lòng nội tại; ý thức con người không phải tấm gương tuyệt đối.",
+        "polemical_target_vi": "Chạy theo vẻ mới lạ bề mặt, đánh đồng ngoại hình đẹp–xấu với đạo đức tốt–xấu và tin rằng nhận xét thoáng qua là chân lý tuyệt đối."
+      }
+    },
+    {
+      "slug": "gs-04-cam-giac-vui-cua-nguoi-nhin-tao-nen-ve-dep",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Cái đẹp chính là niềm vui của người quan sát khi nhìn thấy và đặt lên như phẩm chất của sự vật trước mắt",
+      "title_zh": "The Sense of Beauty (1896) · Part I (The Nature of Beauty)",
+      "primary_source_url": "https://archive.org/details/senseofbeautybei00sant",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Beauty is pleasure regarded as the quality of a thing.",
+      "summary_vi": "Định nghĩa lừng danh nhất của Santayana (1896): khi lòng ta vui vẻ, bình an và thiện chí (hải âu #159), ta nhìn thế giới và người đối diện dịu dàng hơn hẳn. Hãy nhớ một nửa ấn tượng nằm trong chính tâm thế của người đang nhìn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu mỹ học – tâm lý phạm vi công cộng (George Santayana, New York: Charles Scribner's Sons, 1896, Internet Archive). Chỉ dùng để đối chiếu sự chân thành hơn mới lạ, hài hòa với môi trường sống, phân tách rõ vẻ đẹp với giá trị đạo đức, cơ chế phóng chiếu cảm xúc và giới hạn của ý thức con người — không thay thế chẩn đoán y khoa hay đoán mệnh. Chăm tâm thế bình an trước khi nhận xét mình hay người khác.",
+      "author_context": {
+        "era_vi": "Ấn bản đầu 1896 (bài giảng Đại học Harvard 1892–1895), New York: Charles Scribner's Sons (Internet Archive)",
+        "authors_vi": "George Santayana (1896 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Chân thành quan trọng hơn mới lạ; hạnh phúc và vẻ đẹp nảy từ sự hài hòa với môi trường; đánh giá đạo đức tách biệt hoàn toàn với cảm nhận thẩm mỹ; cái đẹp thường là cảm giác vui được người nhìn phóng chiếu lên sự vật; vẻ đẹp tĩnh tại bắt nguồn từ sự hài lòng nội tại; ý thức con người không phải tấm gương tuyệt đối.",
+        "polemical_target_vi": "Chạy theo vẻ mới lạ bề mặt, đánh đồng ngoại hình đẹp–xấu với đạo đức tốt–xấu và tin rằng nhận xét thoáng qua là chân lý tuyệt đối."
+      }
+    },
+    {
+      "slug": "gs-05-ve-dep-tinh-tai-tu-su-hai-long-noi-tai",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Vẻ đẹp tĩnh tại bắt nguồn từ nét êm dịu tự thân, không phải lớp trang điểm hào nhoáng từ bên ngoài",
+      "title_zh": "The Sense of Beauty (1896) · Part III (Form · Symmetry)",
+      "primary_source_url": "https://archive.org/details/senseofbeautybei00sant",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "quiet beauty comes from the intrinsic character of the pleasure which makes it up.",
+      "summary_vi": "Đồng điệu tuyệt đẹp với 用志不分 (Hoàng Đế #159): khi ta biết đủ, tập trung êm ái và ngủ nghỉ đúng giờ, vẻ bình an tỏa ra từ chính bên trong (quiet beauty) — nhẹ nhõm hơn hẳn mọi cố gắng tạo dáng cầu kỳ.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu mỹ học – tâm lý phạm vi công cộng (George Santayana, New York: Charles Scribner's Sons, 1896, Internet Archive). Chỉ dùng để đối chiếu sự chân thành hơn mới lạ, hài hòa với môi trường sống, phân tách rõ vẻ đẹp với giá trị đạo đức, cơ chế phóng chiếu cảm xúc và giới hạn của ý thức con người — không thay thế chẩn đoán y khoa hay đoán mệnh. Thần thái thư thái tự nhiên luôn bền lâu hơn vẻ gượng gạo bên ngoài.",
+      "author_context": {
+        "era_vi": "Ấn bản đầu 1896 (bài giảng Đại học Harvard 1892–1895), New York: Charles Scribner's Sons (Internet Archive)",
+        "authors_vi": "George Santayana (1896 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Chân thành quan trọng hơn mới lạ; hạnh phúc và vẻ đẹp nảy từ sự hài hòa với môi trường; đánh giá đạo đức tách biệt hoàn toàn với cảm nhận thẩm mỹ; cái đẹp thường là cảm giác vui được người nhìn phóng chiếu lên sự vật; vẻ đẹp tĩnh tại bắt nguồn từ sự hài lòng nội tại; ý thức con người không phải tấm gương tuyệt đối.",
+        "polemical_target_vi": "Chạy theo vẻ mới lạ bề mặt, đánh đồng ngoại hình đẹp–xấu với đạo đức tốt–xấu và tin rằng nhận xét thoáng qua là chân lý tuyệt đối."
+      }
+    },
+    {
+      "slug": "gs-06-y-thuc-khong-phai-tam-guong-tuyet-doi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Ý thức con người không phải tấm gương trong tuyệt đối với ranh giới cứng nhắc và hình ảnh đóng khung trọn vẹn",
+      "title_zh": "The Sense of Beauty (1896) · Part IV (Expression · § 48)",
+      "primary_source_url": "https://archive.org/details/senseofbeautybei00sant",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "the human consciousness is not a perfectly clear mirror, with distinct boundaries and clear-cut images",
+      "summary_vi": "Lời kết trọn vẹn cho đại cột mốc #80 (160/160 ấn phẩm · 1.013 chương!): cả Đông lẫn Tây đều cùng nhắc ta một điều giản dị và nhân hậu — con người luôn sống động, đổi thay và rộng lớn hơn mọi khung đo hay lời phán cố định. Hãy dùng công cụ để tự hiểu mình dịu dàng hơn, rồi quay lại sống trọn hôm nay.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu mỹ học – tâm lý phạm vi công cộng (George Santayana, New York: Charles Scribner's Sons, 1896, Internet Archive). Chỉ dùng để đối chiếu sự chân thành hơn mới lạ, hài hòa với môi trường sống, phân tách rõ vẻ đẹp với giá trị đạo đức, cơ chế phóng chiếu cảm xúc và giới hạn của ý thức con người — không thay thế chẩn đoán y khoa hay đoán mệnh. Tư liệu mỹ học – tâm lý học để tự phản tư; không thay thế y khoa hay đoán mệnh.",
+      "author_context": {
+        "era_vi": "Ấn bản đầu 1896 (bài giảng Đại học Harvard 1892–1895), New York: Charles Scribner's Sons (Internet Archive)",
+        "authors_vi": "George Santayana (1896 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Chân thành quan trọng hơn mới lạ; hạnh phúc và vẻ đẹp nảy từ sự hài hòa với môi trường; đánh giá đạo đức tách biệt hoàn toàn với cảm nhận thẩm mỹ; cái đẹp thường là cảm giác vui được người nhìn phóng chiếu lên sự vật; vẻ đẹp tĩnh tại bắt nguồn từ sự hài lòng nội tại; ý thức con người không phải tấm gương tuyệt đối.",
+        "polemical_target_vi": "Chạy theo vẻ mới lạ bề mặt, đánh đồng ngoại hình đẹp–xấu với đạo đức tốt–xấu và tin rằng nhận xét thoáng qua là chân lý tuyệt đối."
+      }
+    }
+  ]
+}

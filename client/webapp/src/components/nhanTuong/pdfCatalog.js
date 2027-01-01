@@ -1,4 +1,4 @@
-// Danh mục tường minh 158 ấn phẩm PDF cổ điển công cộng (79 Á Đông · 79 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
+// Danh mục tường minh 160 ấn phẩm PDF cổ điển công cộng (80 Á Đông · 80 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
 export const PDF_CATALOG = [
   {
     "id": "nhan-tuong-linh-khu-ngu-sac-pd",
@@ -947,5 +947,17 @@ export const PDF_CATALOG = [
     "tradition": "tay",
     "title": "Immanuel Kant · Lý Tính (1890)",
     "sub": "8 tr A5 · Lăng kính nhận thức, dữ kiện & giới hạn tri thức"
+  },
+  {
+    "id": "nhan-tuong-liet-tu-hoang-de-pd",
+    "tradition": "dong",
+    "title": "Liệt Tử · Hoàng Đế Thiên",
+    "sub": "8 tr A5 · Thuần khí, hải âu vô tư & không bám dung mạo"
+  },
+  {
+    "id": "nhan-tuong-santayana-1896-pd",
+    "tradition": "tay",
+    "title": "George Santayana · Cái Đẹp (1896)",
+    "sub": "8 tr A5 · Chân thành, hài hòa & tách đạo đức khỏi ngoại hình"
   }
 ];

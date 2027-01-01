@@ -876,6 +876,17 @@ const BRIDGES = [
     westView: "Đối tượng ta thấy luôn đi qua khuôn nhận thức sẵn có; phân biệt rõ điều tạm thiếu thông tin với điều vượt tầm kết luận.",
     action: "Hôm nay trước khi nghĩ xấu về vẻ mặt hay lời nói của ai, tự hỏi mình có đang mang sẵn định kiến như chuyện mất rìu không.",
   },
+  {
+    id: "hoang-de-santayana",
+    short: "Thuần khí & Chân thành",
+    eastSource: "Liệt Tử · Hoàng Đế Thiên",
+    eastQuote: "“Giữ hơi thở và tâm khí thuần khiết; dung mạo hình sắc chỉ là vật bên ngoài, và lòng vô tư hiền hòa tự gọi chim hải âu bay đến.”",
+    eastView: "Tập trung trọn vẹn một việc, bớt lo nghĩ ngầm và nói ngắn gọn rõ ràng thay vì ồn ào phô diễn.",
+    westSource: "George Santayana (1896)",
+    westQuote: "“Chân thành quan trọng hơn mới lạ; giá trị đạo đức luôn đo bằng việc làm thực tế, và ý thức chẳng phải tấm gương đóng khung tuyệt đối.”",
+    westView: "Hài hòa với môi trường sống, nhớ rằng tâm thế người nhìn tô màu ấn tượng và vẻ đẹp tĩnh tại tỏa từ sự bình an bên trong.",
+    action: "Hôm nay đối thoại bằng thiện ý không toan tính, và dành một khoảnh khắc yên tĩnh thả lỏng trước khi khép lại ngày.",
+  },
 ];
 
 const selectedId = ref("fold");

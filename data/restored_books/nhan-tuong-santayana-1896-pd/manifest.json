@@ -1,0 +1,21 @@
+{
+  "book_id": "nhan-tuong-santayana-1896-pd",
+  "title_vi": "George Santayana · Cái Đẹp (1896)",
+  "title_orig": "The Sense of Beauty (1896)",
+  "author": "George Santayana (1896 · Song ngữ Anh–Việt)",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "en",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-santayana-1896-v1.0.pdf",
+  "sources_http_200": [
+    "https://archive.org/details/senseofbeautybei00sant"
+  ],
+  "monograph_count": 6,
+  "total_pages": 8,
+  "pdf_pages": 8,
+  "pdf_bytes": 277674,
+  "chars": 5981
+}
