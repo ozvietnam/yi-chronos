@@ -87,4 +87,60 @@ describe("AtomVerifyPanel — vách bản quyền, huy hiệu ghim, lọc tranh 
     expect(host.querySelector(".av-atoms")).toBeNull();
     app.unmount();
   });
+
+  it("sửa tên dịch giả Vũ Tài Lục, aria-pressed trên bộ lọc, chống double-click và không cộng nhầm bộ đếm khi đổi mục giữa lúc bulkVerify", async () => {
+    let resolveBulk;
+    let bulkCalls = 0;
+    const sec1 = { id: "s1", title: "Mục 1", n_atoms: 1, n_verified: 0, n_disputed: 0, status: "done" };
+    const sec2 = { id: "s2", title: "Mục 2", n_atoms: 1, n_verified: 0, n_disputed: 0, status: "done" };
+    vi.stubGlobal("fetch", vi.fn(async (url) => {
+      const u = String(url);
+      if (u.includes("/stats")) return { ok: true, json: async () => ({ n_atomic_questions: 2, founder_verified_count: 0, founder_rejected_count: 0 }) };
+      if (u.endsWith("/books")) {
+        return { ok: true, json: async () => [{ book: "tu-vi-dau-so-toan-thu-vu-tai-luc", license_scope: "NOI-BO", n_atoms: 2, n_sections: 2, n_disputed: 0 }] };
+      }
+      if (u.includes("/sections") && !u.includes("/atoms")) return { ok: true, json: async () => [sec1, sec2] };
+      if (u.includes("/verify-bulk")) {
+        bulkCalls += 1;
+        return new Promise((r) => { resolveBulk = () => r({ ok: true, json: async () => ({ ok: true }) }); });
+      }
+      if (u.includes("/s2/atoms")) return { ok: true, json: async () => [{ atom_id: 20, question_text: "Atom Mục 2", founder_verified: 0 }] };
+      return { ok: true, json: async () => [{ atom_id: 10, question_text: "Atom Mục 1", founder_verified: 0 }] };
+    }));
+
+    const host = document.createElement("div");
+    document.body.appendChild(host);
+    const app = createApp(AtomVerifyPanel);
+    app.mount(host);
+    await flush();
+
+    expect(host.textContent).toContain("Vũ Tài Lục");
+    expect(host.textContent).not.toContain("Vũ Tài Lộc");
+    const group = host.querySelector('.av-license-filter[role="group"]');
+    expect(group).not.toBeNull();
+    expect(group.querySelectorAll('button[aria-pressed="true"]')).toHaveLength(1);
+
+    host.querySelector(".av-book").click();
+    await flush();
+    const secBtns = host.querySelectorAll(".av-sec");
+    secBtns[0].click();
+    await flush();
+    host.querySelector(".av-atom-sel").click();
+    await flush();
+
+    const bulkOk = host.querySelector(".av-bulk .av-ok");
+    bulkOk.click();
+    bulkOk.click();
+    await flush();
+    expect(bulkCalls).toBe(1);
+
+    // Chuyển sang Mục 2 trong lúc bulk Mục 1 đang bay -> bộ đếm phải cộng cho Mục 1, không cộng nhầm Mục 2
+    secBtns[1].click();
+    await flush();
+    resolveBulk();
+    await flush();
+    expect(host.querySelectorAll(".av-sec")[0].textContent).toContain("1✓/1");
+    expect(host.querySelectorAll(".av-sec")[1].textContent).toContain("0✓/1");
+    app.unmount();
+  });
 });
