@@ -1,0 +1,25 @@
+{
+  "book_id": "kinh-dich-tan-thu-gia-nghi-pd",
+  "title_vi": "Tân Thư Toàn Biên (Khâm Định Tứ Khố · Giả Nghị · 10 Quyển Đủ 55 Thiên Thực Tồn)",
+  "title_orig": "Tan Thu Toan Bien (Kham Dinh Tu Kho · Gia Nghi · 10 Quyen Du 55 Thien Thuc Ton)",
+  "author": "Giả Nghị",
+  "author_vi": "Giả Nghị (Tây Hán) soạn · Khâm Định Tứ Khố Toàn Thư (Đề Yếu Càn Long 46 & 10 Quyển)",
+  "era_vi": "Tây Hán (Văn Đế) · Bản Khâm Định Tứ Khố Toàn Thư 10 Quyển",
+  "school": "dich_hoc",
+  "subject_id": "kinh_dich",
+  "source_edition": "Tân Thư (Khâm Định Tứ Khố Toàn Thư · Tử Bộ Nho Gia Loại · Đề Yếu + Quyển 1 đến Quyển 10)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Tân Thư của Giả Nghị trên bản Khâm Định Tứ Khố Toàn Thư (Đề Yếu Càn Long 46 tháng 10 + 10 Quyển gồm 55 thiên thực tồn, Vấn Hiếu Khuyết và Giả Nghị Truyện): toàn tập đạt 55.331 ký tự trên 2.620 dòng với 52.456 chữ Hán (52.262 thông dụng, 137 A, 47 B, 3 C, 3 D, 2 E, 2 F), 12 ô vuông khuyết chữ thực thụ và 16 vị trí kỵ húy Tứ Khố (0 ký tự dùng riêng). Khối 10 quyển chính văn dài 54.573 ký tự / 2.576 dòng / 51.760 chữ Hán. Hệ thống hóa Quá Tần Thượng Hạ, Tích Tân Thố Hỏa, Chúng Kiến Chư Hầu, Đồ Ngưu Thản 12 trâu, Đường Bệ Cửu Cấp, Quản Tử Tứ Duy, Đảo Huyền, Tam Biểu Ngũ Nhị Hung Nô, Tam Công Tam Thiếu Ngũ Học, Đào Chu Công bạch bích, Sô Ngu, Dung Kinh (Tiềm Long vật dụng, Kháng Long hữu hối, Lộ Dư 28 tú – 30 căm), Đạo Thuật 56 cặp thiện ác, Lục Lý Ngọc Tượng, Dân Vi Bản, Tu Chính Ngữ và Ngũ Phương Thai Giáo Thanh Sử Thị. Tủ sách Kinh Dịch & Triết học.",
+  "bytes_utf8": 61361
+}
