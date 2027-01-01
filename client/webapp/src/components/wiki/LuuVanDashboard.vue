@@ -12,7 +12,7 @@
 import { ref, computed, onMounted, watch } from "vue";
 import HexagramSvg from "./diagrams/HexagramSvg.vue";
 import { renderMarkdown, renderInline } from "../../lib/markdown.js";
-import { isAuthenticated } from "../../stores/authStore.js";
+import { authReady, isAuthenticated } from "../../stores/authStore.js";
 import { useActivePersonBirth } from "../../stores/useActivePersonBirth.js";
 import ActivePersonBar from "../ActivePersonBar.vue";
 import { loiDeHieu } from "../../lib/loiDeHieu.js";
@@ -90,9 +90,13 @@ const llmError = ref("");
 const llmMeta = ref(null);
 
 async function callLLMTongDoc() {
-  llmLoading.value = true;
   llmError.value = "";
   llmNarrative.value = "";
+  if (authReady.value && !isAuthenticated.value) {
+    llmError.value = "Bạn cần đăng nhập để mở phần đọc liền thành một bài.";
+    return;
+  }
+  llmLoading.value = true;
   try {
     const body = {};
     if (birthSolar.value) body.birth_solar = birthSolar.value.replace("T", " ");
