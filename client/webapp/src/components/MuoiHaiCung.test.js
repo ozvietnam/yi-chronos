@@ -158,4 +158,24 @@ describe('Mười hai cung (3 tầng đời thường — decisions/0052)', () =
   it('chưa có dữ liệu thì không hiện khung trống', () => {
     expect(dung([]).el.querySelector('section')).toBeNull()
   })
+
+  it('hiển thị thẻ Hình ảnh dễ liên tưởng (decisions/0054) ở đầu Tầng 1 khi có hinh_tuong', () => {
+    const { el } = dung([cung({
+      hinh_tuong: {
+        tuong_thien_nhien: 'Cây cầu đá vững bắc ngang hai bờ sông',
+        tuong_hien_dai_thuan: 'Kiến trúc sư trưởng cầm dấu bảo chứng',
+        tuong_hien_dai_qua_tai: 'Người đứng giữ cửa nhận hộ việc của mọi phòng ban',
+        cach_cam_lai: 'Nói rõ ranh giới phần mình nhận',
+      },
+    })])
+    const ht = el.querySelector('.mhc-ht')
+    expect(ht).not.toBeNull()
+    expect(ht.textContent).toContain('Hình ảnh dễ liên tưởng')
+    expect(ht.textContent).toContain('Cây cầu đá vững bắc ngang hai bờ sông')
+    expect(ht.textContent).toContain('Kiến trúc sư trưởng cầm dấu bảo chứng')
+    expect(ht.textContent).toContain('Người đứng giữ cửa nhận hộ việc của mọi phòng ban')
+    // Không có hinh_tuong thì ẩn gọn khối .mhc-ht
+    const { el: khong } = dung([cung()])
+    expect(khong.querySelector('.mhc-ht')).toBeNull()
+  })
 })
