@@ -63,7 +63,7 @@ const DOMAIN_ICON_EXTRA = {
 
 const ELEMENT_COLOR = {
   kim: "var(--hanh-kim)",
-  hỏa: "var(--hanh-hoa)",
+  hỏa: "var(--read-vermilion-text)",
   mộc: "var(--hanh-moc)",
   thủy: "var(--hanh-thuy)",
   thổ: "var(--hanh-tho)",
@@ -392,7 +392,7 @@ const summaryByLucThan = computed(() => {
                 <small>(quẻ {{ kt.chanh.king_wen_index }})</small>
               </a>
             </span>
-            <span class="kt-chu-su" :style="{ background: `color-mix(in srgb, ${LUC_THAN_COLOR[kt.chu_su]} 10%, transparent)`, color: LUC_THAN_COLOR[kt.chu_su] }">
+            <span class="kt-chu-su" :style="{ background: `color-mix(in srgb, ${LUC_THAN_COLOR[kt.chu_su]} 10%, var(--read-surface))`, color: LUC_THAN_COLOR[kt.chu_su] }">
               Chủ sự: {{ kt.chu_su_name }}
             </span>
           </div>
@@ -686,22 +686,22 @@ h5 {
 }
 
 .quai-block {
-  background: var(--read-overlay-subtle); padding: 10px;
+  background: var(--read-surface); padding: 10px;
   border: 1px solid var(--read-border);
   border-radius: 6px; display: flex; flex-direction: column; gap: 4px;
 }
 .quai-block.menh {
   border-color: var(--read-border-strong, rgba(232,201,90,0.35));
-  background: var(--read-cite-bg);
+  background: linear-gradient(var(--read-cite-bg), var(--read-cite-bg)), var(--read-surface);
 }
 .quai-block.clickable { cursor: pointer; transition: background 0.15s, transform 0.12s; }
 .quai-block.clickable:hover {
-  background: var(--read-note-bg);
+  background: linear-gradient(var(--read-note-bg), var(--read-note-bg)), var(--read-surface);
   border-color: var(--read-border-strong);
   transform: translateY(-1px);
 }
 .quai-block.menh.clickable:hover {
-  background: var(--read-cite-bg);
+  background: linear-gradient(var(--read-cite-bg), var(--read-cite-bg)), var(--read-surface);
 }
 .quai-block h6 {
   margin: 0; font-size: 11px;
