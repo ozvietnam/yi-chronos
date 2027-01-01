@@ -65,7 +65,7 @@ export const BAT_QUAI_HINH_TUONG = Object.freeze({
     so: 8,
     ten: "Khôn",
     nhan: "Đất — đón nhận và nuôi bền",
-    thien_nhien: "Mảnh đất màu mở rộng đón hạt giống và giữ ẩm qua mùa nắng.",
+    thien_nhien: "Mảnh đất màu mỡ, trải rộng đón hạt giống và giữ ẩm qua mùa nắng.",
     doi_song_2027: "Hạ tầng nền vững chắc nâng đỡ nhiều nhóm cùng chạy mà không xô lệch.",
     cam_lai: "Đỡ đúng phần cần thiết và giữ ranh giới để không tự làm cạn sức mình.",
   }),
@@ -87,12 +87,10 @@ export function layHinhTuongQuai(token) {
     const ten = Object.hasOwn(SO_TO_TEN, token) ? SO_TO_TEN[token] : null;
     return ten ? BAT_QUAI_HINH_TUONG[ten] : null;
   }
-  const raw = String(token ?? "").normalize("NFC").trim();
+  if (typeof token !== "string") return null;
+  const raw = token.normalize("NFC").trim();
   if (!raw) return null;
   if (Object.hasOwn(BAT_QUAI_HINH_TUONG, raw)) return BAT_QUAI_HINH_TUONG[raw];
-  const n = Number(raw);
-  if (Number.isInteger(n) && Object.hasOwn(SO_TO_TEN, n)) {
-    return BAT_QUAI_HINH_TUONG[SO_TO_TEN[n]];
-  }
+  if (/^[1-8]$/.test(raw)) return BAT_QUAI_HINH_TUONG[SO_TO_TEN[Number(raw)]];
   return null;
 }

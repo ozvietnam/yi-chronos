@@ -504,7 +504,7 @@ const summaryByLucThan = computed(() => {
 .lh-note b { color: var(--read-heading, #f5e6b1); }
 
 .lh-dual-imagery {
-  margin: 0 0 12px;
+  margin: 0;
   padding: 11px 14px;
   border-radius: 8px;
   border: 1px solid var(--read-border);
@@ -535,7 +535,7 @@ const summaryByLucThan = computed(() => {
   color: var(--read-text);
 }
 .lh-base-rate-drawer {
-  margin: 0 0 10px;
+  margin: 0;
 }
 .lh-base-rate-drawer > summary {
   cursor: pointer;

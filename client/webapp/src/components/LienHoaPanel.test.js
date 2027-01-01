@@ -133,7 +133,15 @@ describe("LienHoaPanel — ghi chú tỷ lệ nền 192 trạng thái gieo tay (
     }
     expect(layHinhTuongQuai("Đoài".normalize("NFD"))?.ten).toBe("Đoài");
     expect(layHinhTuongQuai("toString")).toBeNull();
+    expect(layHinhTuongQuai("__proto__")).toBeNull();
+    expect(layHinhTuongQuai(Object.create(null))).toBeNull();
+    expect(layHinhTuongQuai("0x3")).toBeNull();
+    expect(layHinhTuongQuai([1])).toBeNull();
+    expect(layHinhTuongQuai(0)).toBeNull();
     expect(layHinhTuongQuai(9)).toBeNull();
+    expect(layHinhTuongQuai(null)).toBeNull();
+    expect(layHinhTuongQuai(undefined)).toBeNull();
+    expect(Object.isFrozen(BAT_QUAI_HINH_TUONG)).toBe(true);
     const card = host.querySelector('[data-test="lien-hoa-dual-imagery"]');
     expect(card).not.toBeNull();
     expect(card.textContent).toContain("Quẻ Ly");
