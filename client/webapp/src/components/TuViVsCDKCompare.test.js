@@ -90,4 +90,51 @@ describe("Đợt 261 — ADR-0040 watch trên TuViVsCDKCompare & năm động ap
     expect(bridgeCalls[0]?.body?.year).toBe(2027);
     expect(monthlyCalls[1]?.body?.year).toBe(2026);
   });
+
+  it("xóa chart người cũ khi đổi sang người mới bị lỗi HTTP 503 và bỏ qua /api/tu-vi/cast khi thiếu birth", async () => {
+    const goi = [];
+    vi.stubGlobal("fetch", vi.fn(async (url, opt = {}) => {
+      const b = opt.body ? JSON.parse(opt.body) : null;
+      goi.push({ url: String(url), body: b });
+      if (b?.birth_datetime_local === "1990-01-10T08:00") {
+        if (String(url) === "/api/tu-vi/cast") {
+          return { ok: true, status: 200, json: async () => ({ la_so: { menh_branch: "Dần", cuc_name: "CUC_NGUOI_CU" } }) };
+        }
+        return { ok: true, status: 200, json: async () => ({ status: "ok", menh_branch: "Mão", matched: [] }) };
+      }
+      return { ok: false, status: 503, json: async () => ({}) };
+    }));
+    const { persons, activePersonId } = await import("../stores/profileStore.js");
+    const prevPersons = persons.value;
+    const prevActive = activePersonId.value;
+    try {
+      persons.value = [
+        { id: "c-old", role: "self", name: "A", gender: "nam", birth_datetime_local: "1990-01-10T08:00", timezone: "Asia/Ho_Chi_Minh" },
+        { id: "c-key-only", role: "other", name: "B", gender: "nữ", person_key: "key-b", timezone: "Asia/Ho_Chi_Minh" },
+      ];
+      activePersonId.value = "c-old";
+      const { default: TuViVsCDKCompare } = await import("./TuViVsCDKCompare.vue");
+      const host = document.createElement("div");
+      document.body.appendChild(host);
+      const app = createApp(TuViVsCDKCompare);
+      app.mount(host);
+      try {
+        await flush();
+        expect(host.textContent).toContain("CUC_NGUOI_CU");
+
+        goi.length = 0;
+        activePersonId.value = "c-key-only";
+        await flush();
+        expect(host.textContent).not.toContain("CUC_NGUOI_CU");
+        expect(host.textContent).toContain("HTTP 503");
+        expect(goi.some((g) => g.url === "/api/tu-vi/cast")).toBe(false);
+      } finally {
+        app.unmount();
+        host.remove();
+      }
+    } finally {
+      persons.value = prevPersons;
+      activePersonId.value = prevActive;
+    }
+  });
 });

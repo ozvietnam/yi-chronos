@@ -33,24 +33,29 @@ const BRANCH_INFO = {
 };
 
 let loadSeq = 0;
+async function parseJsonOk(resp) {
+  if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+  return resp.json();
+}
 async function loadCharts() {
   const seq = ++loadSeq;
   const person = activePerson.value;
+  tuviChart.value = null;
+  cdkChart.value = null;
+  cdkEval.value = null;
+  error.value = "";
   if (!person?.birth_datetime_local && !person?.person_key) {
     error.value = "Chưa có thông tin sinh thần.";
     loading.value = false;
     return;
   }
   loading.value = true;
-  error.value = "";
   try {
     const genderText = String(person?.gender || 'nam').toLowerCase();
     const gender = genderText.includes('nữ') || genderText.includes('nu') ? 'nữ' : 'nam';
     // Resolve birth_datetime_local if person uses key (lookup from activePerson which has it cached)
     const birth = person.birth_datetime_local;
     const timezone = resolvePersonTimezone(person, birth);
-    // TVĐS cast: only accept birth_datetime_local direct (no person_key)
-    const tuviPayload = { birth_datetime_local: birth, timezone, gender };
     // CDK cast + eval: ưu tiên kèm birth_datetime_local + timezone để khách không bị 401 và ăn ngay muiCua phiên
     const cdkPayload = birth
       ? {
@@ -61,12 +66,19 @@ async function loadCharts() {
           ...(person.person_key ? { person_key: person.person_key } : {}),
         }
       : { person_key: person.person_key };
-    const tuviOpts = { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'include', body: JSON.stringify(tuviPayload) };
     const cdkOpts = { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'include', body: JSON.stringify(cdkPayload) };
+    const tuviReq = birth
+      ? fetch('/api/tu-vi/cast', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({ birth_datetime_local: birth, timezone, gender }),
+        }).then(parseJsonOk)
+      : Promise.resolve({});
     const [tuviResp, cdkResp, evalResp] = await Promise.all([
-      fetch('/api/tu-vi/cast', tuviOpts).then(r => r.json()),
-      fetch('/api/tu-vi/q4/chieu-dom-kinh/cast', cdkOpts).then(r => r.json()),
-      fetch('/api/tu-vi/q4/cdk/eval-cach-cuc', cdkOpts).then(r => r.json()),
+      tuviReq,
+      fetch('/api/tu-vi/q4/chieu-dom-kinh/cast', cdkOpts).then(parseJsonOk),
+      fetch('/api/tu-vi/q4/cdk/eval-cach-cuc', cdkOpts).then(parseJsonOk),
     ]);
     // TVĐS response = {la_so: {...}} (no status field). CDK = {status: "ok", ...}
     if (seq !== loadSeq) return;
@@ -75,7 +87,7 @@ async function loadCharts() {
     if (evalResp.status === 'ok') cdkEval.value = evalResp;
   } catch (e) {
     if (seq !== loadSeq) return;
-    error.value = String(e.message || e);
+    error.value = String(e?.message || e);
   } finally {
     if (seq === loadSeq) loading.value = false;
   }
