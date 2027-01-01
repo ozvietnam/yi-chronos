@@ -1173,6 +1173,17 @@ const BRIDGES = [
     westView: "Mọi quan sát bên ngoài đều cần song hành với trải nghiệm bên trong và kiểm chứng bằng dữ kiện lặp lại.",
     action: "Khi trò chuyện hôm nay, đặt điện thoại xuống, giữ ánh nhìn dịu và chăm sóc song song giấc ngủ lẫn thiện ý.",
   },
+  {
+    id: "zheng-lun-amiel",
+    short: "Nội lực nhân cách & Thói quen",
+    eastSource: "Tuân Tử · Chính Luận Thiên",
+    eastQuote: "“Chí hướng rèn giũa, đức hạnh dày và trí tuệ sáng là vinh dự từ bên trong; hoàn cảnh ngoài không định giá được nhân cách.”",
+    eastView: "Mọi nhận xét lành mạnh đều cần lập chuẩn rõ ràng, chân thành và tách bạch giá trị sống khỏi hoàn cảnh nhất thời.",
+    westSource: "Henri-Frédéric Amiel (1885)",
+    westQuote: "“Trong cách sống thực tế, thói quen có sức nặng hơn châm ngôn vì thói quen là nguyên tắc sống đã thấm vào thân thể.”",
+    westView: "Khí chất thuộc cảm giác bẩm sinh, còn nhân cách thuộc rèn luyện đạo đức; kiên nhẫn chính là đá thử vàng của đức tính.",
+    action: "Chọn một thói quen nhỏ tử tế lặp đều 7 ngày thay vì đặt thêm lời hứa chung chung, và giữ bình tĩnh khi gặp trở ngại.",
+  },
 ];
 
 const selectedId = ref("fold");

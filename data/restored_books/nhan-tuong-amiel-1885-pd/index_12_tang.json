@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-amiel-1885-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn chọn lọc từ Amiel's Journal (Macmillan, 1885) về thói quen hằng ngày, nhân cách, sự bình tâm, lòng kiên nhẫn, lương tâm và sống tử tế.",
+  "monographs": [
+    {
+      "slug": "am-01-thoi-quen-hon-cham-ngon",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Thói quen nặng hơn châm ngôn vì thói quen là nguyên tắc sống đã thấm vào thân thể",
+      "title_zh": "Journal Intime · Habits vs. Maxims",
+      "primary_source_url": "https://archive.org/details/amielsjournaljo01amiegoog",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "In the conduct of life, habits count for more than maxims, because habit is a living maxim, become flesh and instinct.",
+      "summary_vi": "Một câu nói ngắn gói gọn trọn tinh thần Tâm chuyển Tướng: viết lời khuyên hay lên tường chưa đổi được thần thái; chính những thói quen nhỏ về giấc ngủ, nhịp thở và giọng nói lặp lại mỗi ngày mới thấm thành bản lĩnh tự nhiên.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu nhật ký nội tâm và triết học nhân sinh phạm vi công cộng (Henri-Frédéric Amiel, bản dịch Mrs. Humphry Ward, London & New York: Macmillan and Co., 1885; bản scan Internet Archive gắn năm 1889). Chỉ dùng để hiểu vai trò của thói quen sống hằng ngày, tách khí chất bẩm sinh khỏi nhân cách rèn luyện, lắng nghe tiếng nói bình tĩnh bên trong, lòng kiên nhẫn, lực tập trung lương tâm và tinh thần sống tử tế vì người khác — không thay thế chẩn đoán y khoa hay đoán mệnh. Chọn đúng 1 thói quen nhỏ dễ duy trì 7 ngày thay vì đặt nhiều mục tiêu quá sức.",
+      "author_context": {
+        "era_vi": "Ấn bản London & New York: Macmillan and Co., 1885 (Internet Archive)",
+        "authors_vi": "Henri-Frédéric Amiel (1885 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Trong cách sống thực tế, thói quen có sức nặng hơn châm ngôn vì thói quen là nguyên tắc sống đã thấm vào thân thể; học thói quen mới là chạm tới cốt lõi đời sống; cá tính thuộc tâm lý và khí chất thuộc cảm giác, nhưng chỉ nhân cách mới thuộc rèn luyện đạo đức; lắng sâu tới giọng nói rõ ràng không phân vân mang lại ánh sáng và bình an; lòng kiên nhẫn là hòn đá thử vàng của đức tính; lực tập trung đạo đức trong lương tâm là ánh sáng bổn phận và hơi ấm yêu thương; mang lại niềm vui và làm điều thiện là lý do hiện hữu bền vững nhất.",
+        "polemical_target_vi": "Chỉ thay đổi khẩu hiệu trên giấy mà không sửa thói quen hằng ngày, đánh đồng khí chất bẩm sinh với phẩm giá đạo đức và sống hấp tấp thiếu lắng tâm."
+      }
+    },
+    {
+      "slug": "am-02-nhan-cach-khac-khi-chat",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Cá tính thuộc tâm lý, khí chất thuộc cảm giác; chỉ nhân cách mới thuộc rèn luyện đạo đức",
+      "title_zh": "Journal Intime · Temperament vs. Character",
+      "primary_source_url": "https://archive.org/details/amielsjournaljo01amiegoog",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Individuality is a matter of psychology, temperament, a matter of sensation or esthetics ; character alone is a matter of morals.",
+      "summary_vi": "Khớp hoàn hảo với nghĩa vinh–thế vinh của Tuân Tử (#213): khí chất ít nói hay hoạt bát là nét bẩm sinh đáng tôn trọng như nhau; nhân cách lại là quả ngọt tự tay ta vun đắp qua lựa chọn công bằng và tử tế.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu nhật ký nội tâm và triết học nhân sinh phạm vi công cộng (Henri-Frédéric Amiel, bản dịch Mrs. Humphry Ward, London & New York: Macmillan and Co., 1885; bản scan Internet Archive gắn năm 1889). Chỉ dùng để hiểu vai trò của thói quen sống hằng ngày, tách khí chất bẩm sinh khỏi nhân cách rèn luyện, lắng nghe tiếng nói bình tĩnh bên trong, lòng kiên nhẫn, lực tập trung lương tâm và tinh thần sống tử tế vì người khác — không thay thế chẩn đoán y khoa hay đoán mệnh. Không dán nhãn tốt–xấu cho người hướng nội hay hướng ngoại.",
+      "author_context": {
+        "era_vi": "Ấn bản London & New York: Macmillan and Co., 1885 (Internet Archive)",
+        "authors_vi": "Henri-Frédéric Amiel (1885 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Trong cách sống thực tế, thói quen có sức nặng hơn châm ngôn vì thói quen là nguyên tắc sống đã thấm vào thân thể; học thói quen mới là chạm tới cốt lõi đời sống; cá tính thuộc tâm lý và khí chất thuộc cảm giác, nhưng chỉ nhân cách mới thuộc rèn luyện đạo đức; lắng sâu tới giọng nói rõ ràng không phân vân mang lại ánh sáng và bình an; lòng kiên nhẫn là hòn đá thử vàng của đức tính; lực tập trung đạo đức trong lương tâm là ánh sáng bổn phận và hơi ấm yêu thương; mang lại niềm vui và làm điều thiện là lý do hiện hữu bền vững nhất.",
+        "polemical_target_vi": "Chỉ thay đổi khẩu hiệu trên giấy mà không sửa thói quen hằng ngày, đánh đồng khí chất bẩm sinh với phẩm giá đạo đức và sống hấp tấp thiếu lắng tâm."
+      }
+    },
+    {
+      "slug": "am-03-giong-noi-ro-rang-binh-an",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Lắng sâu vào bên trong tới khi nghe giọng nói rõ ràng, sáng suốt và bình an",
+      "title_zh": "Journal Intime · Clear & Undivided Voice",
+      "primary_source_url": "https://archive.org/details/amielsjournaljo01amiegoog",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Descend still deeper into yourself, until you hear nothing but a clear and undivided voice, a voice which does away with doubt and brings with it persuasion, light, and serenity.",
+      "summary_vi": "Sự rõ nét trong hơi thở và lời nói ngoài đời bắt nguồn từ khoảng lặng không phân tâm bên trong: khi bớt vội vàng và bớt đấu tranh thừa thãi, giọng nói tự tròn chữ và ánh mắt tự dịu lại.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu nhật ký nội tâm và triết học nhân sinh phạm vi công cộng (Henri-Frédéric Amiel, bản dịch Mrs. Humphry Ward, London & New York: Macmillan and Co., 1885; bản scan Internet Archive gắn năm 1889). Chỉ dùng để hiểu vai trò của thói quen sống hằng ngày, tách khí chất bẩm sinh khỏi nhân cách rèn luyện, lắng nghe tiếng nói bình tĩnh bên trong, lòng kiên nhẫn, lực tập trung lương tâm và tinh thần sống tử tế vì người khác — không thay thế chẩn đoán y khoa hay đoán mệnh. Một phút thở chậm trước khi trả lời câu hỏi khó là thực hành dễ nhất.",
+      "author_context": {
+        "era_vi": "Ấn bản London & New York: Macmillan and Co., 1885 (Internet Archive)",
+        "authors_vi": "Henri-Frédéric Amiel (1885 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Trong cách sống thực tế, thói quen có sức nặng hơn châm ngôn vì thói quen là nguyên tắc sống đã thấm vào thân thể; học thói quen mới là chạm tới cốt lõi đời sống; cá tính thuộc tâm lý và khí chất thuộc cảm giác, nhưng chỉ nhân cách mới thuộc rèn luyện đạo đức; lắng sâu tới giọng nói rõ ràng không phân vân mang lại ánh sáng và bình an; lòng kiên nhẫn là hòn đá thử vàng của đức tính; lực tập trung đạo đức trong lương tâm là ánh sáng bổn phận và hơi ấm yêu thương; mang lại niềm vui và làm điều thiện là lý do hiện hữu bền vững nhất.",
+        "polemical_target_vi": "Chỉ thay đổi khẩu hiệu trên giấy mà không sửa thói quen hằng ngày, đánh đồng khí chất bẩm sinh với phẩm giá đạo đức và sống hấp tấp thiếu lắng tâm."
+      }
+    },
+    {
+      "slug": "am-04-kien-nhan-thu-vang-duc-tinh",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Lòng kiên nhẫn chính là hòn đá thử vàng của mọi đức tính",
+      "title_zh": "Journal Intime · Patience as Touchstone",
+      "primary_source_url": "https://archive.org/details/amielsjournaljo01amiegoog",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "It is our patience which is the touchstone of our virtue.",
+      "summary_vi": "Hô ứng trực tiếp với câu mùa lạnh mới biết tùng bách: khi công việc trục trặc hay phải chờ đợi, giữ nét mặt thư giãn và lời lẽ chừng mực có giá trị hơn hàng chục lời hứa lúc thuận lợi.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu nhật ký nội tâm và triết học nhân sinh phạm vi công cộng (Henri-Frédéric Amiel, bản dịch Mrs. Humphry Ward, London & New York: Macmillan and Co., 1885; bản scan Internet Archive gắn năm 1889). Chỉ dùng để hiểu vai trò của thói quen sống hằng ngày, tách khí chất bẩm sinh khỏi nhân cách rèn luyện, lắng nghe tiếng nói bình tĩnh bên trong, lòng kiên nhẫn, lực tập trung lương tâm và tinh thần sống tử tế vì người khác — không thay thế chẩn đoán y khoa hay đoán mệnh. Kiên nhẫn lành mạnh luôn đi kèm ranh giới rõ ràng, không phải chịu đựng mù quáng.",
+      "author_context": {
+        "era_vi": "Ấn bản London & New York: Macmillan and Co., 1885 (Internet Archive)",
+        "authors_vi": "Henri-Frédéric Amiel (1885 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Trong cách sống thực tế, thói quen có sức nặng hơn châm ngôn vì thói quen là nguyên tắc sống đã thấm vào thân thể; học thói quen mới là chạm tới cốt lõi đời sống; cá tính thuộc tâm lý và khí chất thuộc cảm giác, nhưng chỉ nhân cách mới thuộc rèn luyện đạo đức; lắng sâu tới giọng nói rõ ràng không phân vân mang lại ánh sáng và bình an; lòng kiên nhẫn là hòn đá thử vàng của đức tính; lực tập trung đạo đức trong lương tâm là ánh sáng bổn phận và hơi ấm yêu thương; mang lại niềm vui và làm điều thiện là lý do hiện hữu bền vững nhất.",
+        "polemical_target_vi": "Chỉ thay đổi khẩu hiệu trên giấy mà không sửa thói quen hằng ngày, đánh đồng khí chất bẩm sinh với phẩm giá đạo đức và sống hấp tấp thiếu lắng tâm."
+      }
+    },
+    {
+      "slug": "am-05-luong-tam-la-ngon-den-dan-duong",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Lực tập trung đạo đức nơi lương tâm là ngọn đèn có ánh sáng bổn phận và hơi ấm yêu thương",
+      "title_zh": "Journal Intime · Conscience & Moral Force",
+      "primary_source_url": "https://archive.org/details/amielsjournaljo01amiegoog",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Our only talisman lies in that concentration of moral force which we call conscience, that small inextinguishable flame of which the light is duty and the warmth love.",
+      "summary_vi": "Khi trách nhiệm (duty) đi cùng lòng trắc ẩn (love), con người không rơi vào cứng nhắc lạnh lùng cũng không trôi theo cảm tính nhất thời — thần thái vì thế vừa vững vừa ấm.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu nhật ký nội tâm và triết học nhân sinh phạm vi công cộng (Henri-Frédéric Amiel, bản dịch Mrs. Humphry Ward, London & New York: Macmillan and Co., 1885; bản scan Internet Archive gắn năm 1889). Chỉ dùng để hiểu vai trò của thói quen sống hằng ngày, tách khí chất bẩm sinh khỏi nhân cách rèn luyện, lắng nghe tiếng nói bình tĩnh bên trong, lòng kiên nhẫn, lực tập trung lương tâm và tinh thần sống tử tế vì người khác — không thay thế chẩn đoán y khoa hay đoán mệnh. Bắt đầu từ lời hứa nhỏ với chính mình và người thân trước khi nói điều lớn lao.",
+      "author_context": {
+        "era_vi": "Ấn bản London & New York: Macmillan and Co., 1885 (Internet Archive)",
+        "authors_vi": "Henri-Frédéric Amiel (1885 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Trong cách sống thực tế, thói quen có sức nặng hơn châm ngôn vì thói quen là nguyên tắc sống đã thấm vào thân thể; học thói quen mới là chạm tới cốt lõi đời sống; cá tính thuộc tâm lý và khí chất thuộc cảm giác, nhưng chỉ nhân cách mới thuộc rèn luyện đạo đức; lắng sâu tới giọng nói rõ ràng không phân vân mang lại ánh sáng và bình an; lòng kiên nhẫn là hòn đá thử vàng của đức tính; lực tập trung đạo đức trong lương tâm là ánh sáng bổn phận và hơi ấm yêu thương; mang lại niềm vui và làm điều thiện là lý do hiện hữu bền vững nhất.",
+        "polemical_target_vi": "Chỉ thay đổi khẩu hiệu trên giấy mà không sửa thói quen hằng ngày, đánh đồng khí chất bẩm sinh với phẩm giá đạo đức và sống hấp tấp thiếu lắng tâm."
+      }
+    },
+    {
+      "slug": "am-06-mang-niem-vui-va-lam-dieu-thien",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Trao niềm vui và làm điều thiện là ngọn hải đăng bền vững nhất của đời sống",
+      "title_zh": "Journal Intime · To Give Happiness & Do Good",
+      "primary_source_url": "https://archive.org/details/amielsjournaljo01amiegoog",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "To give happiness and to do good, there is our only law, our anchor of salvation, our beacon light, our reason for existing.",
+      "summary_vi": "Lời kết giản dị mà sáng bừng cả cặp sách #107: công cụ quan sát hay triết lý cổ tịch rốt cuộc đều nhằm giúp ta sống dịu dàng hơn, bớt làm đau người khác và gieo thêm chút bình yên quanh mình.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu nhật ký nội tâm và triết học nhân sinh phạm vi công cộng (Henri-Frédéric Amiel, bản dịch Mrs. Humphry Ward, London & New York: Macmillan and Co., 1885; bản scan Internet Archive gắn năm 1889). Chỉ dùng để hiểu vai trò của thói quen sống hằng ngày, tách khí chất bẩm sinh khỏi nhân cách rèn luyện, lắng nghe tiếng nói bình tĩnh bên trong, lòng kiên nhẫn, lực tập trung lương tâm và tinh thần sống tử tế vì người khác — không thay thế chẩn đoán y khoa hay đoán mệnh. Mỗi ngày một cử chỉ tử tế không cần phô trương cũng đủ nuôi khí sắc lành mạnh.",
+      "author_context": {
+        "era_vi": "Ấn bản London & New York: Macmillan and Co., 1885 (Internet Archive)",
+        "authors_vi": "Henri-Frédéric Amiel (1885 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Trong cách sống thực tế, thói quen có sức nặng hơn châm ngôn vì thói quen là nguyên tắc sống đã thấm vào thân thể; học thói quen mới là chạm tới cốt lõi đời sống; cá tính thuộc tâm lý và khí chất thuộc cảm giác, nhưng chỉ nhân cách mới thuộc rèn luyện đạo đức; lắng sâu tới giọng nói rõ ràng không phân vân mang lại ánh sáng và bình an; lòng kiên nhẫn là hòn đá thử vàng của đức tính; lực tập trung đạo đức trong lương tâm là ánh sáng bổn phận và hơi ấm yêu thương; mang lại niềm vui và làm điều thiện là lý do hiện hữu bền vững nhất.",
+        "polemical_target_vi": "Chỉ thay đổi khẩu hiệu trên giấy mà không sửa thói quen hằng ngày, đánh đồng khí chất bẩm sinh với phẩm giá đạo đức và sống hấp tấp thiếu lắng tâm."
+      }
+    }
+  ]
+}
