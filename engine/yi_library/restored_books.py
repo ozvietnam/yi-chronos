@@ -352,6 +352,8 @@ BOOK_TITLES = {
     "nhan-tuong-lucretius-1880-pd": "Lucretius · Bản Chất Tự Nhiên (1880 · London)",
     "nhan-tuong-trang-tu-ung-de-vuong-pd": "Trang Tử · Ứng Đế Vương — 7/7 Nội Thiên (Wikisource)",
     "nhan-tuong-faraday-1908-pd": "Michael Faraday · Ngọn Nến & Hơi Thở (1908 · London)",
+    "nhan-tuong-trang-tu-khac-y-pd": "Trang Tử · Khắc Ý — Dưỡng Thần & Bình Lặng (Wikisource)",
+    "nhan-tuong-tyndall-1871-pd": "John Tyndall · Những Mảnh Khoa Học (1871 · New York)",
     # Tổng tập thực chứng tự chủ (PUBLIC-DOMAIN, 100% nghiên cứu YI-Chronos — 6/6 PDF)
     "bat-tu-thuc-chung-tong-hop": "Bát Tự Thực Chứng — Tổng Tập 40 Chuyên Khảo (v15.0)",
     "trach-nhat-xong-dat-tet-2027": "Trạch Nhật, Xuất Hành & Xông Đất Tết Đinh Mùi 2027 (Thực Chứng)",
@@ -553,6 +555,8 @@ BOOK_CATEGORIES = {
     "nhan-tuong-lucretius-1880-pd": "Nhân Tướng Học",
     "nhan-tuong-trang-tu-ung-de-vuong-pd": "Nhân Tướng Học",
     "nhan-tuong-faraday-1908-pd": "Nhân Tướng Học",
+    "nhan-tuong-trang-tu-khac-y-pd": "Nhân Tướng Học",
+    "nhan-tuong-tyndall-1871-pd": "Nhân Tướng Học",
     "bat-tu-thuc-chung-tong-hop": "Tứ Trụ — Bát Tự",
     "trach-nhat-xong-dat-tet-2027": "Lịch — Phong Thuỷ",
 }

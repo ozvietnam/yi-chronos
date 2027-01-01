@@ -744,6 +744,17 @@ const BRIDGES = [
     westView: "Chăm giấc ngủ và hơi thở là dưỡng thần thái tự nhiên nhất; đẹp bền lâu là tỏa sáng ấm áp cho người quanh mình.",
     action: "Hôm nay tự soi mình dịu dàng như soi gương phẳng: ghi nhận điều hiện tại mà không gán nhãn hay trách móc.",
   },
+  {
+    id: "khac-y-tyndall",
+    short: "Mặt nước & Nhạc cụ",
+    eastSource: "Trang Tử · Khắc Ý",
+    eastQuote: "“Thân mỏi không nghỉ sẽ rã; bản tính nước không pha tạp thì trong, nhưng bị bịt kín chẳng chảy cũng không trong.”",
+    eastView: "Buông thói gồng ép cực đoan, giữ lòng êm phẳng nhưng luôn lưu thông qua vận động, sẻ chia và học hỏi.",
+    westSource: "John Tyndall (1871)",
+    westQuote: "“Khoảng cách từ cấu trúc vật lý của bộ não tới trải nghiệm ý thức bên trong vẫn không thể suy tắt.”",
+    westView: "Tâm trí có quãng đo hữu hạn; tự kiềm nét nóng nảy giúp sống bình thản và tránh để định kiến bóp méo quan sát.",
+    action: "Hôm nay nghỉ giải lao 5 phút rời màn hình, vươn vai thả lỏng và hít thở chậm mỗi khi thấy vai căng hay đầu rối.",
+  },
 ];
 
 const selectedId = ref("fold");

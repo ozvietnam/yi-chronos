@@ -1,4 +1,4 @@
-// Danh mục tường minh 134 ấn phẩm PDF cổ điển công cộng (67 Á Đông · 67 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
+// Danh mục tường minh 136 ấn phẩm PDF cổ điển công cộng (68 Á Đông · 68 Phương Tây · trọn 20/20 Luận Ngữ · 7/7 Nội Thiên Trang Tử).
 export const PDF_CATALOG = [
   {
     "id": "nhan-tuong-linh-khu-ngu-sac-pd",
@@ -803,5 +803,17 @@ export const PDF_CATALOG = [
     "tradition": "tay",
     "title": "Michael Faraday · Ngọn Nến (1908)",
     "sub": "9 tr A5 · Quan sát đời thường, ánh sáng tự thân & hơi thở lúc ngủ"
+  },
+  {
+    "id": "nhan-tuong-trang-tu-khac-y-pd",
+    "tradition": "dong",
+    "title": "Trang Tử · Khắc Ý",
+    "sub": "8 tr A5 · Buông gồng ép, nghỉ ngơi tránh kiệt sức & nước trong chảy thông"
+  },
+  {
+    "id": "nhan-tuong-tyndall-1871-pd",
+    "tradition": "tay",
+    "title": "John Tyndall · Khoa Học (1871)",
+    "sub": "8 tr A5 · Giới hạn đo đạc, tự kiềm nóng nảy & tránh định kiến có sẵn"
   }
 ];
