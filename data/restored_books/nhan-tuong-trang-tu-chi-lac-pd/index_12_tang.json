@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-trang-tu-chi-lac-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Trang Tử · Chí Lạc (zh.wikisource.org, revid=11117704) về cân bằng sức khỏe, niềm vui bền bỉ, chu kỳ bốn mùa, lượng sức, tôn trọng bản tính riêng và đặt nhận xét đúng ở thực chất.",
+  "monographs": [
+    {
+      "slug": "zl-01-phu-quy-lao-hinh",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Tích lũy quá mức làm khổ thân là sống ngược với sức khỏe",
+      "title_zh": "至樂 · 富者苦身疾作",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/至樂&oldid=11117704",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "夫富者，苦身疾作，多積財而不得盡用，其爲形也亦外矣！",
+      "summary_vi": "Đoạn mở đầu chỉ ra nghịch lý thường gặp: nhiều người vắt kiệt sức lực, ngủ nghỉ thất thường để gom giữ thứ ngoài thân rồi chính cơ thể lại rã rời chẳng hưởng nổi. Trong quan sát thần sắc đời thường, sự mệt mỏi kéo dài thường in hằn rõ trên nét mặt và nhịp thở trước cả lời than.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Chí Lạc, zh.wikisource.org). Chỉ dùng để tự quán sát niềm vui bền bỉ gắn với việc vừa sức, buông bớt rượt đuổi hao tổn thân tâm, nhìn sự đổi thay theo chu kỳ thời gian và tôn trọng nét riêng từng người — không thay thế chẩn đoán y khoa hay đoán mệnh. Dùng để nhắc cân bằng nghỉ ngơi, không dùng suy đoán giàu nghèo từ vóc dáng.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Trang Chu, Ngoại Thiên · zh.wikisource.org, revid=11117704)",
+        "authors_vi": "Trang Tử · Chí Lạc (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Chạy theo hào nhoáng quá sức khiến thân xác mòn mỏi; niềm vui sâu chẳng ồn ào khoe mẽ; khí, hình và đời sống luôn vận động như bốn mùa; mỗi người có tầm sức và cách nuôi dưỡng phù hợp riêng; tên gọi dừng ở thực chất và lẽ phải đặt đúng chỗ thích nghi.",
+        "polemical_target_vi": "Rượt đuổi danh lợi kiệt sức, đóng băng một khoảnh khắc thành kết luận vĩnh viễn và áp đặt cùng một khuôn mẫu nuôi dưỡng hay đánh giá lên mọi người."
+      }
+    },
+    {
+      "slug": "zl-02-chi-lac-vo-lac",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Niềm vui sâu và tiếng tốt thật chẳng cần phô trương ồn ào",
+      "title_zh": "至樂 · 至樂无樂",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/至樂&oldid=11117704",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "故曰：「至樂无樂，至譽无譽。」",
+      "summary_vi": "Câu ngắn này tách bạch cảm giác hưng phấn ồn ào nhất thời với sự an ổn bền lâu. Người giữ được nhịp sống êm ả không cần gắng gồng tỏ vẻ vui tươi; vì vậy không thể chỉ nhìn nụ cười rạng rỡ hay vẻ trầm tĩnh thoáng qua mà vội kết luận nội tâm.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Chí Lạc, zh.wikisource.org). Chỉ dùng để tự quán sát niềm vui bền bỉ gắn với việc vừa sức, buông bớt rượt đuổi hao tổn thân tâm, nhìn sự đổi thay theo chu kỳ thời gian và tôn trọng nét riêng từng người — không thay thế chẩn đoán y khoa hay đoán mệnh. Cấm chấm điểm hạnh phúc hay thành tựu của ai qua vẻ mặt tĩnh tại hoặc sôi nổi.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Trang Chu, Ngoại Thiên · zh.wikisource.org, revid=11117704)",
+        "authors_vi": "Trang Tử · Chí Lạc (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Chạy theo hào nhoáng quá sức khiến thân xác mòn mỏi; niềm vui sâu chẳng ồn ào khoe mẽ; khí, hình và đời sống luôn vận động như bốn mùa; mỗi người có tầm sức và cách nuôi dưỡng phù hợp riêng; tên gọi dừng ở thực chất và lẽ phải đặt đúng chỗ thích nghi.",
+        "polemical_target_vi": "Rượt đuổi danh lợi kiệt sức, đóng băng một khoảnh khắc thành kết luận vĩnh viễn và áp đặt cùng một khuôn mẫu nuôi dưỡng hay đánh giá lên mọi người."
+      }
+    },
+    {
+      "slug": "zl-03-thien-dia-tu-nhien",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Khí, hình và đời sống luôn biến chuyển như bốn mùa",
+      "title_zh": "至樂 · 春秋冬夏四時行",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/至樂&oldid=11117704",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "變而有氣，氣變而有形，形變而有生，今又變而之死，是相與爲春秋冬夏四時行也。",
+      "summary_vi": "Lời đáp đặt cơ thể con người vào dòng biến đổi tự nhiên của khí, hình và thời gian — giống xuân, hạ, thu, đông luân chuyển. Khí sắc và nét mặt vì thế luôn thay đổi theo ngày, theo mùa và theo giấc ngủ chứ không bao giờ bất động.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Chí Lạc, zh.wikisource.org). Chỉ dùng để tự quán sát niềm vui bền bỉ gắn với việc vừa sức, buông bớt rượt đuổi hao tổn thân tâm, nhìn sự đổi thay theo chu kỳ thời gian và tôn trọng nét riêng từng người — không thay thế chẩn đoán y khoa hay đoán mệnh. Không đóng khung một tấm ảnh đơn lẻ thành đánh giá suốt đời.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Trang Chu, Ngoại Thiên · zh.wikisource.org, revid=11117704)",
+        "authors_vi": "Trang Tử · Chí Lạc (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Chạy theo hào nhoáng quá sức khiến thân xác mòn mỏi; niềm vui sâu chẳng ồn ào khoe mẽ; khí, hình và đời sống luôn vận động như bốn mùa; mỗi người có tầm sức và cách nuôi dưỡng phù hợp riêng; tên gọi dừng ở thực chất và lẽ phải đặt đúng chỗ thích nghi.",
+        "polemical_target_vi": "Rượt đuổi danh lợi kiệt sức, đóng băng một khoảnh khắc thành kết luận vĩnh viễn và áp đặt cùng một khuôn mẫu nuôi dưỡng hay đánh giá lên mọi người."
+      }
+    },
+    {
+      "slug": "zl-04-dung-luong-va-phu-hop",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Túi nhỏ không đựng vật lớn, dây ngắn không kéo giếng sâu",
+      "title_zh": "至樂 · 褚小綆短",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/至樂&oldid=11117704",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "褚小者不可以懷大，綆短者不可以汲深。",
+      "summary_vi": "Hình ảnh túi đựng và dây gàu nhắc ta đo đúng khả năng hiện tại trước khi nhận việc lớn. Biết giới hạn của mình và của người đối diện giúp tránh ép uổng quá sức, từ đó giữ được khí sắc vững vàng và tâm thế bình tĩnh.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Chí Lạc, zh.wikisource.org). Chỉ dùng để tự quán sát niềm vui bền bỉ gắn với việc vừa sức, buông bớt rượt đuổi hao tổn thân tâm, nhìn sự đổi thay theo chu kỳ thời gian và tôn trọng nét riêng từng người — không thay thế chẩn đoán y khoa hay đoán mệnh. Nói về mức độ sẵn sàng có thể bồi đắp theo thời gian, không phải định kiến bẩm sinh.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Trang Chu, Ngoại Thiên · zh.wikisource.org, revid=11117704)",
+        "authors_vi": "Trang Tử · Chí Lạc (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Chạy theo hào nhoáng quá sức khiến thân xác mòn mỏi; niềm vui sâu chẳng ồn ào khoe mẽ; khí, hình và đời sống luôn vận động như bốn mùa; mỗi người có tầm sức và cách nuôi dưỡng phù hợp riêng; tên gọi dừng ở thực chất và lẽ phải đặt đúng chỗ thích nghi.",
+        "polemical_target_vi": "Rượt đuổi danh lợi kiệt sức, đóng băng một khoảnh khắc thành kết luận vĩnh viễn và áp đặt cùng một khuôn mẫu nuôi dưỡng hay đánh giá lên mọi người."
+      }
+    },
+    {
+      "slug": "zl-05-lay-ban-tinh-cua-chim",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Đừng lấy khuôn của mình áp đặt cách chăm sóc người khác",
+      "title_zh": "至樂 · 以鳥養養鳥",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/至樂&oldid=11117704",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "此以己養養鳥也，非以鳥養養鳥也。",
+      "summary_vi": "Ngụ ngôn con chim biển nghe nhạc cung đình và chết đói vì hoảng sợ là lời phản biện sắc bén nhất chống lại thói áp đặt một khuôn mẫu duy nhất lên mọi người. Mỗi người có nhịp nghỉ, cách giao tiếp và môi trường phù hợp khác nhau — phải quan sát phản hồi thực tế thay vì đoán mò theo ý thích riêng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Chí Lạc, zh.wikisource.org). Chỉ dùng để tự quán sát niềm vui bền bỉ gắn với việc vừa sức, buông bớt rượt đuổi hao tổn thân tâm, nhìn sự đổi thay theo chu kỳ thời gian và tôn trọng nét riêng từng người — không thay thế chẩn đoán y khoa hay đoán mệnh. Tuyệt đối tránh dùng một mẫu hình cứng nhắc để xếp loại hay kỳ thị cá nhân.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Trang Chu, Ngoại Thiên · zh.wikisource.org, revid=11117704)",
+        "authors_vi": "Trang Tử · Chí Lạc (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Chạy theo hào nhoáng quá sức khiến thân xác mòn mỏi; niềm vui sâu chẳng ồn ào khoe mẽ; khí, hình và đời sống luôn vận động như bốn mùa; mỗi người có tầm sức và cách nuôi dưỡng phù hợp riêng; tên gọi dừng ở thực chất và lẽ phải đặt đúng chỗ thích nghi.",
+        "polemical_target_vi": "Rượt đuổi danh lợi kiệt sức, đóng băng một khoảnh khắc thành kết luận vĩnh viễn và áp đặt cùng một khuôn mẫu nuôi dưỡng hay đánh giá lên mọi người."
+      }
+    },
+    {
+      "slug": "zl-06-danh-dung-o-thuc",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Tên gọi dừng ở thực chất, lẽ phải đặt đúng chỗ thích hợp",
+      "title_zh": "至樂 · 名止於實",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=莊子/至樂&oldid=11117704",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "名止於實，義設於適，是之謂條達而福持。",
+      "summary_vi": "Câu kết gói trọn phương pháp đọc người lành mạnh: đừng để nhãn mác hay danh xưng đi xa hơn sự thật đang thấy, và luôn đặt chuẩn mực đúng với hoàn cảnh cụ thể. Giữ được hai điều đó thì giao tiếp thông suốt và đời sống an vui bền lâu.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Trang Tử · Chí Lạc, zh.wikisource.org). Chỉ dùng để tự quán sát niềm vui bền bỉ gắn với việc vừa sức, buông bớt rượt đuổi hao tổn thân tâm, nhìn sự đổi thay theo chu kỳ thời gian và tôn trọng nét riêng từng người — không thay thế chẩn đoán y khoa hay đoán mệnh. Từ chối mọi nhãn dán cảm tính không có cơ sở quan sát lặp lại theo thời gian.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Trang Chu, Ngoại Thiên · zh.wikisource.org, revid=11117704)",
+        "authors_vi": "Trang Tử · Chí Lạc (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Chạy theo hào nhoáng quá sức khiến thân xác mòn mỏi; niềm vui sâu chẳng ồn ào khoe mẽ; khí, hình và đời sống luôn vận động như bốn mùa; mỗi người có tầm sức và cách nuôi dưỡng phù hợp riêng; tên gọi dừng ở thực chất và lẽ phải đặt đúng chỗ thích nghi.",
+        "polemical_target_vi": "Rượt đuổi danh lợi kiệt sức, đóng băng một khoảnh khắc thành kết luận vĩnh viễn và áp đặt cùng một khuôn mẫu nuôi dưỡng hay đánh giá lên mọi người."
+      }
+    }
+  ]
+}

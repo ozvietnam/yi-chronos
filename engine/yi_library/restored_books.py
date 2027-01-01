@@ -400,6 +400,8 @@ BOOK_TITLES = {
     "nhan-tuong-morley-1901-pd": "John Morley · Bàn Về Thỏa Hiệp & Chân Thật (1901 / gốc 1874 · Macmillan)",
     "nhan-tuong-trang-tu-canh-tang-so-pd": "Trang Tử · Canh Tang Sở — Tính Cả Năm & Nghe Lời Xác Nhận (Wikisource)",
     "nhan-tuong-maeterlinck-1898-pd": "Maurice Maeterlinck · Trí Tuệ & Định Mệnh (1898 · London)",
+    "nhan-tuong-trang-tu-chi-lac-pd": "Trang Tử · Chí Lạc — Vừa Sức & Tôn Trọng Nét Riêng (Wikisource)",
+    "nhan-tuong-hoffding-1904-pd": "Harald Höffding · Tâm Lý Học (1904 / gốc 1891 · Macmillan)",
     # Tổng tập thực chứng tự chủ (PUBLIC-DOMAIN, 100% nghiên cứu YI-Chronos — 6/6 PDF)
     "bat-tu-thuc-chung-tong-hop": "Bát Tự Thực Chứng — Tổng Tập 40 Chuyên Khảo (v15.0)",
     "trach-nhat-xong-dat-tet-2027": "Trạch Nhật, Xuất Hành & Xông Đất Tết Đinh Mùi 2027 (Thực Chứng)",
@@ -649,6 +651,8 @@ BOOK_CATEGORIES = {
     "nhan-tuong-morley-1901-pd": "Nhân Tướng Học",
     "nhan-tuong-trang-tu-canh-tang-so-pd": "Nhân Tướng Học",
     "nhan-tuong-maeterlinck-1898-pd": "Nhân Tướng Học",
+    "nhan-tuong-trang-tu-chi-lac-pd": "Nhân Tướng Học",
+    "nhan-tuong-hoffding-1904-pd": "Nhân Tướng Học",
     "bat-tu-thuc-chung-tong-hop": "Tứ Trụ — Bát Tự",
     "trach-nhat-xong-dat-tet-2027": "Lịch — Phong Thuỷ",
 }
