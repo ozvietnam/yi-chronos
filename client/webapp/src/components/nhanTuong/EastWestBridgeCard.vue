@@ -1151,6 +1151,17 @@ const BRIDGES = [
     westView: "Hiểu biết về khí chất còn nhiều giới hạn; đừng nhầm cảm xúc dịu dàng bên ngoài với đồng cảm thật.",
     action: "Chọn một thói quen nhỏ như nói chậm rõ chữ hôm nay và giữ liền suốt bảy ngày để tự kiểm chứng bằng trải nghiệm.",
   },
+  {
+    id: "vuong-che-lotze",
+    short: "Công bằng & Thống nhất thân–tâm",
+    eastSource: "Tuân Tử · Vương Chế Thiên",
+    eastQuote: "“Công bằng là cán cân của việc làm; trung hòa là sợi dây mực của lắng nghe.”",
+    eastView: "Con người quý ở lẽ công bằng và khả năng hợp tác tôn trọng ranh giới thuận theo nhịp bốn mùa.",
+    westSource: "Hermann Lotze (1885)",
+    westQuote: "“Vẻ đẹp và sinh khí sống động dựa vào sự thống nhất giữa thân thể và tinh thần.”",
+    westView: "Hơi thở phản chiếu lên âm giọng từng dao động nhỏ; chỉ so sánh xu hướng khi cùng điều kiện ánh sáng và nghỉ ngơi.",
+    action: "Trong buổi trao đổi tới, giữ một nhịp thở sâu để nghe trọn ý người đối diện trước khi đưa ra đánh giá.",
+  },
 ];
 
 const selectedId = ref("fold");

@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-tuan-tu-vuong-che-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Tuân Tử · Vương Chế Thiên về ý thức công bằng, phân vai hòa hợp, ranh giới cộng đồng, nhịp bốn mùa và lắng nghe trung hòa.",
+  "monographs": [
+    {
+      "slug": "xwz-01-khi-song-tri-va-nghia",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Con người có khí, có sống, có tri giác và quý nhất là biết giữ lẽ công bằng",
+      "title_zh": "王制篇 · 氣生知義",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=荀子/王制篇&oldid=1751630",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "水火有氣而無生，草木有生而無知，禽獸有知而無義，人有氣、有生、有知，亦且有義，故最為天下貴也。",
+      "summary_vi": "Bốn tầng đẹp đẽ nâng bậc thẳng lên Tâm & Ngôn hành: sức sống và tri giác làm nên thân thể, nhưng chính lương tri công bằng mới định hình thần thái nhân văn mà không thước đo ngoại hình nào thay nổi.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Tuân Tử · Vương Chế Thiên, zh.wikisource.org). Chỉ dùng để hiểu giá trị của ý thức công bằng, sự hợp tác cộng đồng, nhịp điệu bốn mùa, thái độ trung hòa khi lắng nghe và phân công minh bạch giảm căng thẳng — không thay thế chẩn đoán y khoa hay đoán mệnh. Dùng nhắc giá trị phẩm chất con người vượt lên mọi nhãn ngoại hình.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Tuân Huống · zh.wikisource.org, revid=1751630)",
+        "authors_vi": "Tuân Tử · Vương Chế Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Con người quý ở chỗ có khí, có sống, có tri giác và có thêm lẽ công bằng; lấy lẽ phải phân vai thì hòa, hòa thì đồng lòng, đồng lòng thì vững mạnh; con người không thể sống tách rời cộng đồng nhưng thiếu ranh giới sẽ sinh tranh giành; thuận nhịp bốn mùa và điều độ vật lực đem lại lợi ích chung; công bằng là cán cân của trách nhiệm, trung hòa là sợi dây mực của lắng nghe; có quy tắc rõ thì theo quy tắc, việc mới thì đối chiếu lẽ tương đồng.",
+        "polemical_target_vi": "Đánh giá con người theo thiên vị cảm tính, làm việc rời rạc thiếu phối hợp rõ ràng và bỏ qua nhịp cân bằng tự nhiên khi sinh hoạt."
+      }
+    },
+    {
+      "slug": "xwz-02-cong-bang-sinh-hoa-hop",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Lấy lẽ phải chia sẻ vai trò thì hòa hợp; hòa hợp thì đồng lòng và bền sức",
+      "title_zh": "王制篇 · 義以分則和",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=荀子/王制篇&oldid=1751630",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "故義以分則和，和則一，一則多力，多力則彊，彊則勝物；",
+      "summary_vi": "Trong gia đình hay đội nhóm, nét mặt căng mỏi thường nảy sinh khi trách nhiệm mơ hồ. Rõ vai trò trên tinh thần công bằng giúp không khí nhẹ hẳn và mọi người dễ đồng lòng hơn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Tuân Tử · Vương Chế Thiên, zh.wikisource.org). Chỉ dùng để hiểu giá trị của ý thức công bằng, sự hợp tác cộng đồng, nhịp điệu bốn mùa, thái độ trung hòa khi lắng nghe và phân công minh bạch giảm căng thẳng — không thay thế chẩn đoán y khoa hay đoán mệnh. Không dùng để áp đặt thứ bậc cứng nhắc hay triệt tiêu sáng tạo cá nhân.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Tuân Huống · zh.wikisource.org, revid=1751630)",
+        "authors_vi": "Tuân Tử · Vương Chế Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Con người quý ở chỗ có khí, có sống, có tri giác và có thêm lẽ công bằng; lấy lẽ phải phân vai thì hòa, hòa thì đồng lòng, đồng lòng thì vững mạnh; con người không thể sống tách rời cộng đồng nhưng thiếu ranh giới sẽ sinh tranh giành; thuận nhịp bốn mùa và điều độ vật lực đem lại lợi ích chung; công bằng là cán cân của trách nhiệm, trung hòa là sợi dây mực của lắng nghe; có quy tắc rõ thì theo quy tắc, việc mới thì đối chiếu lẽ tương đồng.",
+        "polemical_target_vi": "Đánh giá con người theo thiên vị cảm tính, làm việc rời rạc thiếu phối hợp rõ ràng và bỏ qua nhịp cân bằng tự nhiên khi sinh hoạt."
+      }
+    },
+    {
+      "slug": "xwz-03-song-cong-dong-can-ranh-gioi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Không thể tách khỏi cộng đồng; nhưng sống chung thiếu ranh giới sẽ sinh mệt mỏi tranh giành",
+      "title_zh": "王制篇 · 能群有分",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=荀子/王制篇&oldid=1751630",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "故人生不能無群，群而無分則爭，爭則亂，亂則離，離則弱",
+      "summary_vi": "Đồng điệu với góc nhìn xã hội của Hermann Lotze (#210): con người nảy nở nhờ sự kết nối sống động với nhau, miễn là luôn giữ ranh giới tôn trọng lịch sự.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Tuân Tử · Vương Chế Thiên, zh.wikisource.org). Chỉ dùng để hiểu giá trị của ý thức công bằng, sự hợp tác cộng đồng, nhịp điệu bốn mùa, thái độ trung hòa khi lắng nghe và phân công minh bạch giảm căng thẳng — không thay thế chẩn đoán y khoa hay đoán mệnh. Cân bằng giữa hợp tác gắn bó và khoảng nghỉ riêng tư cho mỗi người.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Tuân Huống · zh.wikisource.org, revid=1751630)",
+        "authors_vi": "Tuân Tử · Vương Chế Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Con người quý ở chỗ có khí, có sống, có tri giác và có thêm lẽ công bằng; lấy lẽ phải phân vai thì hòa, hòa thì đồng lòng, đồng lòng thì vững mạnh; con người không thể sống tách rời cộng đồng nhưng thiếu ranh giới sẽ sinh tranh giành; thuận nhịp bốn mùa và điều độ vật lực đem lại lợi ích chung; công bằng là cán cân của trách nhiệm, trung hòa là sợi dây mực của lắng nghe; có quy tắc rõ thì theo quy tắc, việc mới thì đối chiếu lẽ tương đồng.",
+        "polemical_target_vi": "Đánh giá con người theo thiên vị cảm tính, làm việc rời rạc thiếu phối hợp rõ ràng và bỏ qua nhịp cân bằng tự nhiên khi sinh hoạt."
+      }
+    },
+    {
+      "slug": "xwz-04-thuan-nhip-bon-mua",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Thuận theo nhịp bốn mùa và điều tiết hợp lý thì lợi ích bền lâu cho tất cả",
+      "title_zh": "王制篇 · 序四時",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=荀子/王制篇&oldid=1751630",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "故序四時，裁萬物，兼利天下，無它故焉，得之分義也。",
+      "summary_vi": "Cơ thể con người cũng là một tiểu vũ trụ mang bốn mùa ngày–đêm, nóng–lạnh: làm việc và nghỉ ngơi thuận nhịp tự nhiên là bí quyết giữ khí sắc tươi sáng mà không cần ép sức.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Tuân Tử · Vương Chế Thiên, zh.wikisource.org). Chỉ dùng để hiểu giá trị của ý thức công bằng, sự hợp tác cộng đồng, nhịp điệu bốn mùa, thái độ trung hòa khi lắng nghe và phân công minh bạch giảm căng thẳng — không thay thế chẩn đoán y khoa hay đoán mệnh. Liên hệ dưỡng sinh đời thường, không gán vận hạn mê tín theo tiết khí.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Tuân Huống · zh.wikisource.org, revid=1751630)",
+        "authors_vi": "Tuân Tử · Vương Chế Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Con người quý ở chỗ có khí, có sống, có tri giác và có thêm lẽ công bằng; lấy lẽ phải phân vai thì hòa, hòa thì đồng lòng, đồng lòng thì vững mạnh; con người không thể sống tách rời cộng đồng nhưng thiếu ranh giới sẽ sinh tranh giành; thuận nhịp bốn mùa và điều độ vật lực đem lại lợi ích chung; công bằng là cán cân của trách nhiệm, trung hòa là sợi dây mực của lắng nghe; có quy tắc rõ thì theo quy tắc, việc mới thì đối chiếu lẽ tương đồng.",
+        "polemical_target_vi": "Đánh giá con người theo thiên vị cảm tính, làm việc rời rạc thiếu phối hợp rõ ràng và bỏ qua nhịp cân bằng tự nhiên khi sinh hoạt."
+      }
+    },
+    {
+      "slug": "xwz-05-cong-bang-la-can-trung-hoa-la-day",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Công bằng là cán cân của việc làm; trung hòa là sợi dây mực của lắng nghe",
+      "title_zh": "王制篇 · 公平中和",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=荀子/王制篇&oldid=1751630",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "故公平者，職之衡也；中和者，聽之繩也。",
+      "summary_vi": "Câu nói cực sắc cho mọi buổi trao đổi quan trọng: nghe bằng tâm trung hòa — không vội bênh, không vội bác — giúp ta nghe rõ cả nội dung lời nói lẫn nhịp thở cảm xúc thật phía sau.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Tuân Tử · Vương Chế Thiên, zh.wikisource.org). Chỉ dùng để hiểu giá trị của ý thức công bằng, sự hợp tác cộng đồng, nhịp điệu bốn mùa, thái độ trung hòa khi lắng nghe và phân công minh bạch giảm căng thẳng — không thay thế chẩn đoán y khoa hay đoán mệnh. Rèn thái độ công tâm khi nghe góp ý từ cả người thân lẫn đồng nghiệp.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Tuân Huống · zh.wikisource.org, revid=1751630)",
+        "authors_vi": "Tuân Tử · Vương Chế Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Con người quý ở chỗ có khí, có sống, có tri giác và có thêm lẽ công bằng; lấy lẽ phải phân vai thì hòa, hòa thì đồng lòng, đồng lòng thì vững mạnh; con người không thể sống tách rời cộng đồng nhưng thiếu ranh giới sẽ sinh tranh giành; thuận nhịp bốn mùa và điều độ vật lực đem lại lợi ích chung; công bằng là cán cân của trách nhiệm, trung hòa là sợi dây mực của lắng nghe; có quy tắc rõ thì theo quy tắc, việc mới thì đối chiếu lẽ tương đồng.",
+        "polemical_target_vi": "Đánh giá con người theo thiên vị cảm tính, làm việc rời rạc thiếu phối hợp rõ ràng và bỏ qua nhịp cân bằng tự nhiên khi sinh hoạt."
+      }
+    },
+    {
+      "slug": "xwz-06-quy-tac-ro-va-linh-hoat-tinh-huong",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Việc có quy tắc thì theo quy tắc; việc mới chưa có thì xét theo tương đồng hợp lý",
+      "title_zh": "王制篇 · 以法以類",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?title=荀子/王制篇&oldid=1751630",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "其有法者以法行，無法者以類舉，聽之盡也。",
+      "summary_vi": "Phương pháp phán đoán tỉnh táo nhất: điều đã rõ dữ kiện thì bám sát dữ kiện; điều mới chưa từng gặp thì đối chiếu thận trọng thay vì võ đoán ngay từ ấn tượng đầu tiên.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển phạm vi công cộng (Tuân Tử · Vương Chế Thiên, zh.wikisource.org). Chỉ dùng để hiểu giá trị của ý thức công bằng, sự hợp tác cộng đồng, nhịp điệu bốn mùa, thái độ trung hòa khi lắng nghe và phân công minh bạch giảm căng thẳng — không thay thế chẩn đoán y khoa hay đoán mệnh. Không bao giờ đóng khung một trường hợp mới mẻ bằng định kiến cũ.",
+      "author_context": {
+        "era_vi": "Chiến Quốc (Tuân Huống · zh.wikisource.org, revid=1751630)",
+        "authors_vi": "Tuân Tử · Vương Chế Thiên (Song ngữ Hán–Việt)",
+        "foundational_axioms_vi": "Con người quý ở chỗ có khí, có sống, có tri giác và có thêm lẽ công bằng; lấy lẽ phải phân vai thì hòa, hòa thì đồng lòng, đồng lòng thì vững mạnh; con người không thể sống tách rời cộng đồng nhưng thiếu ranh giới sẽ sinh tranh giành; thuận nhịp bốn mùa và điều độ vật lực đem lại lợi ích chung; công bằng là cán cân của trách nhiệm, trung hòa là sợi dây mực của lắng nghe; có quy tắc rõ thì theo quy tắc, việc mới thì đối chiếu lẽ tương đồng.",
+        "polemical_target_vi": "Đánh giá con người theo thiên vị cảm tính, làm việc rời rạc thiếu phối hợp rõ ràng và bỏ qua nhịp cân bằng tự nhiên khi sinh hoạt."
+      }
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-lotze-1885-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Hermann Lotze · Microcosmus (1885) về thống nhất thân–tâm, hơi thở tạo âm giọng, nội tâm có ý thức và so sánh trong cùng điều kiện.",
+  "monographs": [
+    {
+      "slug": "lt-01-thong-nhat-than-va-tam",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Vẻ đẹp và sức sống nảy nở từ sự thống nhất giữa thân thể và tinh thần",
+      "title_zh": "Microcosmus · Unity of Body and Soul",
+      "primary_source_url": "https://archive.org/details/microcosmus00unkngoog",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "that pervading unity of body and soul upon which seemed to depend all the beauty and living activity of animate creatures, and all the significance and worth of their intercourse with the external world.",
+      "summary_vi": "Một câu khai mở tuyệt đẹp cho toàn bộ tiểu vũ trụ con người: khi giấc ngủ, ánh mắt và tinh thần hòa nhịp với nhau, thần thái sống động tự toát ra mà không cần một lớp trang điểm hay gồng dáng nào.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết–tâm lý học phạm vi công cộng (Hermann Lotze, New York: Scribner and Welford, 1885, Internet Archive). Chỉ dùng để hiểu sự thống nhất giữa thân thể và tinh thần, vai trò của hơi thở trong âm giọng, chiều sâu đời sống nội tâm, quy luật hài hòa và khả năng học hỏi thói quen của sinh vật sống — không thay thế chẩn đoán y khoa hay đoán mệnh. Không quy định tiêu chuẩn đẹp–xấu theo đường nét hình thể cố định.",
+      "author_context": {
+        "era_vi": "Ấn bản New York: Scribner and Welford, 1885 (Internet Archive)",
+        "authors_vi": "Hermann Lotze (1885 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Vẻ đẹp và sinh khí sống động nảy nở từ sự thống nhất giữa thân thể và tinh thần; cơ quan hô hấp giúp cả những dao động cảm xúc nhỏ nhất hiện ra thành âm giọng nghe được; đời sống nội tâm mang chiều sâu ý thức vượt ra khỏi thế giới vật chất thuần túy; ý chí chỉ phát huy sức mạnh khi hòa điệu với các quy luật hài hòa chung; khác với vật vô tri, sinh vật sống biết học và hoàn thiện dần qua lặp lại thói quen; sự lặp lại ổn định trong cùng điều kiện tạo nên tính nhất quán của bản chất.",
+        "polemical_target_vi": "Tách rời thân thể khỏi đời sống tinh thần, coi con người như vật tĩnh bất biến không học hỏi được và đánh giá âm giọng hay cử chỉ tách khỏi hơi thở bối cảnh."
+      }
+    },
+    {
+      "slug": "lt-02-hoi-tho-tao-am-giong",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Hơi thở đưa cả những xao động rất nhỏ hóa thành âm giọng vang ra ngoài thế giới",
+      "title_zh": "Microcosmus · Breath & Voice",
+      "primary_source_url": "https://archive.org/details/microcosmus00unkngoog",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "the respiratory organs, and thus gives an opportunity to the faintest ingredients of this aimless disturbance to embody themselves in the audible tones of the voice, and to make themselves heard at a distance in the outer world.",
+      "summary_vi": "Mô tả sinh lý vừa chính xác vừa giàu chất thơ: giọng nói là tấm gương phóng đại của nhịp thở. Khi ngực gấp hoặc vai co, cả những lo âu rất khẽ cũng in ngay lên độ rung của tiếng nói.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết–tâm lý học phạm vi công cộng (Hermann Lotze, New York: Scribner and Welford, 1885, Internet Archive). Chỉ dùng để hiểu sự thống nhất giữa thân thể và tinh thần, vai trò của hơi thở trong âm giọng, chiều sâu đời sống nội tâm, quy luật hài hòa và khả năng học hỏi thói quen của sinh vật sống — không thay thế chẩn đoán y khoa hay đoán mệnh. Không suy đoán sức khỏe phổi hay tính cách cả đời từ một đoạn ghi âm ngắn.",
+      "author_context": {
+        "era_vi": "Ấn bản New York: Scribner and Welford, 1885 (Internet Archive)",
+        "authors_vi": "Hermann Lotze (1885 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Vẻ đẹp và sinh khí sống động nảy nở từ sự thống nhất giữa thân thể và tinh thần; cơ quan hô hấp giúp cả những dao động cảm xúc nhỏ nhất hiện ra thành âm giọng nghe được; đời sống nội tâm mang chiều sâu ý thức vượt ra khỏi thế giới vật chất thuần túy; ý chí chỉ phát huy sức mạnh khi hòa điệu với các quy luật hài hòa chung; khác với vật vô tri, sinh vật sống biết học và hoàn thiện dần qua lặp lại thói quen; sự lặp lại ổn định trong cùng điều kiện tạo nên tính nhất quán của bản chất.",
+        "polemical_target_vi": "Tách rời thân thể khỏi đời sống tinh thần, coi con người như vật tĩnh bất biến không học hỏi được và đánh giá âm giọng hay cử chỉ tách khỏi hơi thở bối cảnh."
+      }
+    },
+    {
+      "slug": "lt-03-chieu-sau-noi-tam",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Nhờ đời sống nội tâm có ý thức, con người vượt xa một cỗ máy vật lý lạnh lẽo",
+      "title_zh": "Microcosmus · Inner Life",
+      "primary_source_url": "https://archive.org/details/microcosmus00unkngoog",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "With the yearnings of our spirit, with the demands of our moral nature, with the general fervour of our inner life, we feel out of place in this realm of Things to which consciousness is unknown.",
+      "summary_vi": "Nối liền với diệc thả hữu nghĩa của Tuân Tử (#209): một bức ảnh hay phép đo chỉ ghi lại lớp bề mặt vật chất, còn khát vọng tử tế và nhận thức lương tri bên trong mới là thước đo thật của con người.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết–tâm lý học phạm vi công cộng (Hermann Lotze, New York: Scribner and Welford, 1885, Internet Archive). Chỉ dùng để hiểu sự thống nhất giữa thân thể và tinh thần, vai trò của hơi thở trong âm giọng, chiều sâu đời sống nội tâm, quy luật hài hòa và khả năng học hỏi thói quen của sinh vật sống — không thay thế chẩn đoán y khoa hay đoán mệnh. Tuyệt đối cấm giản lược nhân cách con người thành chỉ số khuôn mặt hay bàn tay.",
+      "author_context": {
+        "era_vi": "Ấn bản New York: Scribner and Welford, 1885 (Internet Archive)",
+        "authors_vi": "Hermann Lotze (1885 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Vẻ đẹp và sinh khí sống động nảy nở từ sự thống nhất giữa thân thể và tinh thần; cơ quan hô hấp giúp cả những dao động cảm xúc nhỏ nhất hiện ra thành âm giọng nghe được; đời sống nội tâm mang chiều sâu ý thức vượt ra khỏi thế giới vật chất thuần túy; ý chí chỉ phát huy sức mạnh khi hòa điệu với các quy luật hài hòa chung; khác với vật vô tri, sinh vật sống biết học và hoàn thiện dần qua lặp lại thói quen; sự lặp lại ổn định trong cùng điều kiện tạo nên tính nhất quán của bản chất.",
+        "polemical_target_vi": "Tách rời thân thể khỏi đời sống tinh thần, coi con người như vật tĩnh bất biến không học hỏi được và đánh giá âm giọng hay cử chỉ tách khỏi hơi thở bối cảnh."
+      }
+    },
+    {
+      "slug": "lt-04-hoa-dieu-voi-quy-luat-chung",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Ý chí chỉ có sức mạnh bền vững khi biết hòa điệu với những quy luật hài hòa chung",
+      "title_zh": "Microcosmus · Laws of Harmony",
+      "primary_source_url": "https://archive.org/details/microcosmus00unkngoog",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "For even here, in order that this dominion should be possible, it had to acknowledge a circle of eternal and universal laws, in harmony with which alone any will can obtain power over the states of things.",
+      "summary_vi": "Khớp sâu với tự tứ thời của Tuân Tử: muốn làm việc bền bỉ và giữ được vẻ tỉnh táo, ta cần hợp tác với nhịp ngủ–nghỉ, ánh sáng và mùa màng thay vì ép thân thể chạy ngược tự nhiên.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết–tâm lý học phạm vi công cộng (Hermann Lotze, New York: Scribner and Welford, 1885, Internet Archive). Chỉ dùng để hiểu sự thống nhất giữa thân thể và tinh thần, vai trò của hơi thở trong âm giọng, chiều sâu đời sống nội tâm, quy luật hài hòa và khả năng học hỏi thói quen của sinh vật sống — không thay thế chẩn đoán y khoa hay đoán mệnh. Tôn trọng giới hạn sinh lực cá nhân; nghỉ ngơi đúng lúc là biểu hiện tỉnh táo.",
+      "author_context": {
+        "era_vi": "Ấn bản New York: Scribner and Welford, 1885 (Internet Archive)",
+        "authors_vi": "Hermann Lotze (1885 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Vẻ đẹp và sinh khí sống động nảy nở từ sự thống nhất giữa thân thể và tinh thần; cơ quan hô hấp giúp cả những dao động cảm xúc nhỏ nhất hiện ra thành âm giọng nghe được; đời sống nội tâm mang chiều sâu ý thức vượt ra khỏi thế giới vật chất thuần túy; ý chí chỉ phát huy sức mạnh khi hòa điệu với các quy luật hài hòa chung; khác với vật vô tri, sinh vật sống biết học và hoàn thiện dần qua lặp lại thói quen; sự lặp lại ổn định trong cùng điều kiện tạo nên tính nhất quán của bản chất.",
+        "polemical_target_vi": "Tách rời thân thể khỏi đời sống tinh thần, coi con người như vật tĩnh bất biến không học hỏi được và đánh giá âm giọng hay cử chỉ tách khỏi hơi thở bối cảnh."
+      }
+    },
+    {
+      "slug": "lt-05-co-the-song-hoc-duoc-thoi-quen",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Khác với vật vô tri, cơ thể sống biết học và làm hành động hoàn thiện dần nhờ luyện tập",
+      "title_zh": "Microcosmus · Living Habit",
+      "primary_source_url": "https://archive.org/details/microcosmus00unkngoog",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "not increase or diminish because they have been in operation for a time, and as they undergo no exhaustion, so neither do they by repeated exercise acquire any habit of more perfect action.",
+      "summary_vi": "Lotze chỉ ra phép so sánh sáng rõ: viên đá hay lò xo không bao giờ 'tập quen hơn' được, còn con người biết mệt mỏi nhưng bù lại có món quà tuyệt vời là càng rèn đúng cách thì càng nhẹ nhàng, tinh tế hơn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết–tâm lý học phạm vi công cộng (Hermann Lotze, New York: Scribner and Welford, 1885, Internet Archive). Chỉ dùng để hiểu sự thống nhất giữa thân thể và tinh thần, vai trò của hơi thở trong âm giọng, chiều sâu đời sống nội tâm, quy luật hài hòa và khả năng học hỏi thói quen của sinh vật sống — không thay thế chẩn đoán y khoa hay đoán mệnh. Luôn nhắc yếu tố nghỉ ngơi hợp lý đi cùng rèn luyện đều đặn.",
+      "author_context": {
+        "era_vi": "Ấn bản New York: Scribner and Welford, 1885 (Internet Archive)",
+        "authors_vi": "Hermann Lotze (1885 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Vẻ đẹp và sinh khí sống động nảy nở từ sự thống nhất giữa thân thể và tinh thần; cơ quan hô hấp giúp cả những dao động cảm xúc nhỏ nhất hiện ra thành âm giọng nghe được; đời sống nội tâm mang chiều sâu ý thức vượt ra khỏi thế giới vật chất thuần túy; ý chí chỉ phát huy sức mạnh khi hòa điệu với các quy luật hài hòa chung; khác với vật vô tri, sinh vật sống biết học và hoàn thiện dần qua lặp lại thói quen; sự lặp lại ổn định trong cùng điều kiện tạo nên tính nhất quán của bản chất.",
+        "polemical_target_vi": "Tách rời thân thể khỏi đời sống tinh thần, coi con người như vật tĩnh bất biến không học hỏi được và đánh giá âm giọng hay cử chỉ tách khỏi hơi thở bối cảnh."
+      }
+    },
+    {
+      "slug": "lt-06-nhat-quan-trong-cung-dieu-kien",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Tính ổn định chỉ hiện ra khi ta quan sát sự lặp lại trong cùng một điều kiện tương đương",
+      "title_zh": "Microcosmus · Same Conditions",
+      "primary_source_url": "https://archive.org/details/microcosmus00unkngoog",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "This continual return to the same character, under the same conditions, is strictly that wherein what we call the immutability of material atoms consists.",
+      "summary_vi": "Nguyên lý khoa học khép lại cặp #105: muốn hiểu đúng một thói quen hay giọng nói, phải so sánh trong cùng điều kiện (cùng ánh sáng, cùng mức nghỉ ngơi) và qua nhiều lần quan sát chứ không dựa vào một khoảnh khắc đơn lẻ.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết–tâm lý học phạm vi công cộng (Hermann Lotze, New York: Scribner and Welford, 1885, Internet Archive). Chỉ dùng để hiểu sự thống nhất giữa thân thể và tinh thần, vai trò của hơi thở trong âm giọng, chiều sâu đời sống nội tâm, quy luật hài hòa và khả năng học hỏi thói quen của sinh vật sống — không thay thế chẩn đoán y khoa hay đoán mệnh. Khóa chuẩn thực chứng: cấm so ảnh thiếu sáng buổi tối với ảnh sáng ban ngày.",
+      "author_context": {
+        "era_vi": "Ấn bản New York: Scribner and Welford, 1885 (Internet Archive)",
+        "authors_vi": "Hermann Lotze (1885 · Song ngữ Anh–Việt)",
+        "foundational_axioms_vi": "Vẻ đẹp và sinh khí sống động nảy nở từ sự thống nhất giữa thân thể và tinh thần; cơ quan hô hấp giúp cả những dao động cảm xúc nhỏ nhất hiện ra thành âm giọng nghe được; đời sống nội tâm mang chiều sâu ý thức vượt ra khỏi thế giới vật chất thuần túy; ý chí chỉ phát huy sức mạnh khi hòa điệu với các quy luật hài hòa chung; khác với vật vô tri, sinh vật sống biết học và hoàn thiện dần qua lặp lại thói quen; sự lặp lại ổn định trong cùng điều kiện tạo nên tính nhất quán của bản chất.",
+        "polemical_target_vi": "Tách rời thân thể khỏi đời sống tinh thần, coi con người như vật tĩnh bất biến không học hỏi được và đánh giá âm giọng hay cử chỉ tách khỏi hơi thở bối cảnh."
+      }
+    }
+  ]
+}
