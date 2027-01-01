@@ -47,6 +47,15 @@ function isTestFragment(book) {
 
 let pollHandle = null;
 const POLL_INTERVAL_MS = 5000;
+let booksSeq = 0;
+let jobsSeq = 0;
+let alive = true;
+const asPlainObj = (v) => (v && typeof v === "object" && !Array.isArray(v) ? v : null);
+const safeDetail = (d, fallback) => (
+  (typeof d?.detail === "string" && d.detail) ||
+  (typeof d?.message === "string" && d.message) ||
+  fallback
+);
 
 const visibleBooks = computed(() => {
   if (showTestFragments.value) return books.value;
@@ -77,21 +86,25 @@ const stageCounts = computed(() => {
 const hasActiveJobs = computed(() => activeJobs.value.length > 0);
 
 async function loadBooks() {
+  const seq = ++booksSeq;
   loading.value = true;
   error.value = "";
   try {
     const query = showTestFragments.value ? "?hide_test=false" : "?hide_test=true";
     const r = await fetch(`/api/yi-publishing/books${query}`);
-    const d = await r.json();
-    if (d.status === "ok") {
-      books.value = d.books || [];
+    let raw = null;
+    try { raw = await r.json(); } catch { raw = null; }
+    if (!alive || seq !== booksSeq) return;
+    const d = asPlainObj(raw);
+    if (r.ok && d?.status === "ok" && Array.isArray(d.books)) {
+      books.value = d.books.filter(asPlainObj);
     } else {
-      error.value = d.message || "Tải sách thất bại";
+      error.value = safeDetail(d, "Tải sách thất bại");
     }
-  } catch (e) {
-    error.value = `Lỗi mạng: ${e.message}`;
+  } catch {
+    if (alive && seq === booksSeq) error.value = "Mạng bị gián đoạn. Xin thử lại.";
   } finally {
-    loading.value = false;
+    if (alive && seq === booksSeq) loading.value = false;
   }
 }
 
@@ -100,16 +113,24 @@ async function toggleTestFragments() {
   await loadBooks();
 }
 
+async function fetchPlainObj(url) {
+  const r = await fetch(url);
+  if (!r.ok) return null;
+  let raw = null;
+  try { raw = await r.json(); } catch { raw = null; }
+  return asPlainObj(raw);
+}
+
 async function loadJobs() {
+  const seq = ++jobsSeq;
   try {
-    const [activeR, allR] = await Promise.all([
-      fetch("/api/yi-publishing/jobs?active=true"),
-      fetch("/api/yi-publishing/jobs?limit=10"),
+    const [activeD, allD] = await Promise.all([
+      fetchPlainObj("/api/yi-publishing/jobs?active=true").catch(() => null),
+      fetchPlainObj("/api/yi-publishing/jobs?limit=10").catch(() => null),
     ]);
-    const activeD = await activeR.json();
-    const allD = await allR.json();
-    if (activeD.status === "ok") activeJobs.value = activeD.jobs || [];
-    if (allD.status === "ok") allJobs.value = allD.jobs || [];
+    if (!alive || seq !== jobsSeq) return;
+    if (activeD?.status === "ok" && Array.isArray(activeD.jobs)) activeJobs.value = activeD.jobs.filter(asPlainObj);
+    if (allD?.status === "ok" && Array.isArray(allD.jobs)) allJobs.value = allD.jobs.filter(asPlainObj);
 
     // Check: if a pending onboard job has just completed, auto-open PlanReview
     if (pendingPlanForBookId.value) {
@@ -135,28 +156,30 @@ async function loadJobs() {
       }
     }
 
-    // Update books with active job progress
-    if (activeJobs.value.length) {
-      const jobsByBook = Object.fromEntries(
-        activeJobs.value.map((j) => [j.book_id, j])
-      );
-      books.value = books.value.map((b) => {
-        const j = jobsByBook[b.book_id];
-        return j
-          ? { ...b, active_job_id: j.job_id, active_job_progress: j.progress }
-          : { ...b, active_job_id: null, active_job_progress: null };
-      });
-    } else {
-      // No active jobs — clear flags
-      const needClear = books.value.some((b) => b.active_job_id);
-      if (needClear) {
-        books.value = books.value.map((b) => ({
-          ...b,
-          active_job_id: null,
-          active_job_progress: null,
-        }));
-        // Refetch to get fresh stage + progress (OCR just finished)
-        loadBooks();
+    // Update books with active job progress (only when /jobs?active=true returned a valid list)
+    if (activeD?.status === "ok" && Array.isArray(activeD.jobs)) {
+      if (activeJobs.value.length) {
+        const jobsByBook = Object.fromEntries(
+          activeJobs.value.map((j) => [j.book_id, j])
+        );
+        books.value = books.value.map((b) => {
+          const j = jobsByBook[b.book_id];
+          return j
+            ? { ...b, active_job_id: j.job_id, active_job_progress: j.progress }
+            : { ...b, active_job_id: null, active_job_progress: null };
+        });
+      } else {
+        // No active jobs — clear flags
+        const needClear = books.value.some((b) => b.active_job_id);
+        if (needClear) {
+          books.value = books.value.map((b) => ({
+            ...b,
+            active_job_id: null,
+            active_job_progress: null,
+          }));
+          // Refetch to get fresh stage + progress (OCR just finished)
+          loadBooks();
+        }
       }
     }
   } catch (e) {
@@ -192,9 +215,10 @@ function handleMenu(action, bookId) {
 }
 
 async function triggerOnboarding(book) {
+  const bid = encodeURIComponent(book.book_id);
   // If onboarding already exists for this book (cached), open PlanReview directly
   try {
-    const r = await fetch(`/api/yi-publishing/books/${book.book_id}/plan`);
+    const r = await fetch(`/api/yi-publishing/books/${bid}/plan`);
     if (r.ok) {
       selectedBookForModal.value = book;
       showPlanModal.value = true;
@@ -216,20 +240,23 @@ async function triggerOnboarding(book) {
   )) return;
 
   try {
-    const r = await fetch(`/api/yi-publishing/books/${book.book_id}/onboard`, {
+    const r = await fetch(`/api/yi-publishing/books/${bid}/onboard`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ n_sample_pages: 3 }),
     });
-    const d = await r.json();
-    if (!r.ok) {
-      alert(`Gửi yêu cầu thất bại: ${d.detail || d.message}`);
+    let raw = null;
+    try { raw = await r.json(); } catch { raw = null; }
+    if (!alive) return;
+    const d = asPlainObj(raw);
+    if (!r.ok || !d) {
+      alert(`Gửi yêu cầu thất bại: ${safeDetail(d, "Không nhận được phản hồi hợp lệ")}`);
       return;
     }
     pendingPlanForBookId.value = book.book_id;
     loadJobs();
-  } catch (e) {
-    alert(`Lỗi mạng: ${e.message}`);
+  } catch {
+    if (alive) alert("Mạng bị gián đoạn. Xin thử lại.");
   }
 }
 
@@ -239,15 +266,18 @@ async function confirmDelete(bookId) {
   if (!confirm(`Xoá sách "${book.title_vi}"? (Có thể khôi phục từ books.json sau)`))
     return;
   try {
-    const r = await fetch(`/api/yi-publishing/books/${bookId}`, { method: "DELETE" });
-    const d = await r.json();
-    if (d.status === "ok") {
+    const r = await fetch(`/api/yi-publishing/books/${encodeURIComponent(bookId)}`, { method: "DELETE" });
+    let raw = null;
+    try { raw = await r.json(); } catch { raw = null; }
+    if (!alive) return;
+    const d = asPlainObj(raw);
+    if (r.ok && d?.status === "ok") {
       books.value = books.value.filter((b) => b.book_id !== bookId);
     } else {
-      alert(`Xoá thất bại: ${d.detail || d.message}`);
+      alert(`Xoá thất bại: ${safeDetail(d, "Không nhận được phản hồi hợp lệ")}`);
     }
-  } catch (e) {
-    alert(`Lỗi mạng: ${e.message}`);
+  } catch {
+    if (alive) alert("Mạng bị gián đoạn. Xin thử lại.");
   }
 }
 
@@ -258,19 +288,22 @@ async function handleCoverFileChosen(e) {
   const fd = new FormData();
   fd.append("file", file);
   try {
-    const r = await fetch(`/api/yi-publishing/books/${coverUploadBookId.value}/cover`, {
+    const r = await fetch(`/api/yi-publishing/books/${encodeURIComponent(coverUploadBookId.value)}/cover`, {
       method: "PUT",
       body: fd,
     });
-    const d = await r.json();
-    if (d.status === "ok") {
+    let raw = null;
+    try { raw = await r.json(); } catch { raw = null; }
+    if (!alive) return;
+    const d = asPlainObj(raw);
+    if (r.ok && d?.status === "ok") {
       // Tải lại danh sách sách để làm mới ảnh bìa
       await loadBooks();
     } else {
-      alert(`Đổi ảnh bìa thất bại: ${d.detail || d.message}`);
+      alert(`Đổi ảnh bìa thất bại: ${safeDetail(d, "Không nhận được phản hồi hợp lệ")}`);
     }
-  } catch (e) {
-    alert(`Lỗi mạng: ${e.message}`);
+  } catch {
+    if (alive) alert("Mạng bị gián đoạn. Xin thử lại.");
   } finally {
     coverUploadBookId.value = null;
   }
@@ -302,15 +335,18 @@ function onMetadataUpdated() {
 async function cancelJob(jobId) {
   if (!confirm("Hủy tác vụ quét OCR này? Lô hiện tại sẽ chạy xong rồi mới dừng.")) return;
   try {
-    const r = await fetch(`/api/yi-publishing/jobs/${jobId}`, { method: "DELETE" });
-    const d = await r.json();
-    if (d.status === "ok") {
+    const r = await fetch(`/api/yi-publishing/jobs/${encodeURIComponent(jobId)}`, { method: "DELETE" });
+    let raw = null;
+    try { raw = await r.json(); } catch { raw = null; }
+    if (!alive) return;
+    const d = asPlainObj(raw);
+    if (r.ok && d?.status === "ok") {
       await loadJobs();
     } else {
-      alert(`Hủy thất bại: ${d.detail || d.message}`);
+      alert(`Hủy thất bại: ${safeDetail(d, "Không nhận được phản hồi hợp lệ")}`);
     }
-  } catch (e) {
-    alert(`Lỗi mạng: ${e.message}`);
+  } catch {
+    if (alive) alert("Mạng bị gián đoạn. Xin thử lại.");
   }
 }
 
@@ -322,11 +358,16 @@ function closeMenusOnOutside(_e) {
 
 onMounted(async () => {
   await loadBooks();
+  if (!alive) return;
   await loadJobs();
+  if (!alive) return;
   pollHandle = setInterval(loadJobs, POLL_INTERVAL_MS);
 });
 
 onBeforeUnmount(() => {
+  alive = false;
+  booksSeq += 1;
+  jobsSeq += 1;
   if (pollHandle) clearInterval(pollHandle);
 });
 </script>

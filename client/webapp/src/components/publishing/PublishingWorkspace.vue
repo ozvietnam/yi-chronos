@@ -9,7 +9,7 @@
  *
  * Backend: /api/yi-publishing/* — reads MinerU middle.json (lines preserved)
  */
-import { ref, computed, watch, onMounted } from "vue";
+import { ref, computed, watch, onMounted, onBeforeUnmount } from "vue";
 import BanDocSach5Lop from "./BanDocSach5Lop.vue";
 
 const props = defineProps({
@@ -66,12 +66,28 @@ const autoBatchAllowPaid = ref(true);  // default ON — better quality
 const autoBatchResult = ref(null);
 const autoBatchProgress = ref({ current: 0, total: 0 });
 const translatorStatus = ref(null);  // {free_chain, paid_chain, paid_fallback_available}
+let booksSeq = 0;
+let pagesSeq = 0;
+let layoutSeq = 0;
+let redrawnSeq = 0;
+let termLookupSeq = 0;
+let termCloseTimer = null;
+let alive = true;
+const asPlainObj = (v) => (v && typeof v === "object" && !Array.isArray(v) ? v : null);
+const safeMsg = (d, fallback) => (
+  (typeof d?.message === "string" && d.message) ||
+  (typeof d?.detail === "string" && d.detail) ||
+  fallback
+);
 
 async function loadTranslatorStatus() {
   try {
     const r = await fetch("/api/yi-publishing/translator/status");
-    translatorStatus.value = await r.json();
-  } catch (e) {
+    if (!r.ok) { translatorStatus.value = null; return; }
+    let raw = null;
+    try { raw = await r.json(); } catch { raw = null; }
+    translatorStatus.value = asPlainObj(raw);
+  } catch {
     translatorStatus.value = null;
   }
 }
@@ -86,7 +102,7 @@ async function runAutoBatch() {
   };
   try {
     const r = await fetch(
-      `/api/yi-publishing/books/${selectedBook.value}/auto-batch`,
+      `/api/yi-publishing/books/${encodeURIComponent(selectedBook.value)}/auto-batch`,
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -100,10 +116,12 @@ async function runAutoBatch() {
         }),
       }
     );
-    const d = await r.json();
-    autoBatchResult.value = d;
-  } catch (e) {
-    autoBatchResult.value = { status: "error", message: e.message };
+    let raw = null;
+    try { raw = await r.json(); } catch { raw = null; }
+    const d = asPlainObj(raw);
+    autoBatchResult.value = r.ok && d ? d : { status: "error", message: safeMsg(d, "Chưa chạy được lô dịch tự động.") };
+  } catch {
+    autoBatchResult.value = { status: "error", message: "Mạng bị gián đoạn. Xin thử lại." };
   } finally {
     autoBatchRunning.value = false;
   }
@@ -200,21 +218,29 @@ const imagePath = computed(() => {
 
 // Loading
 async function loadBooks() {
+  const seq = ++booksSeq;
   loading.value = true;
+  error.value = "";
   try {
-    const d = await (await fetch("/api/yi-publishing/books?hide_test=true")).json();
-    if (d.status === "ok") {
-      books.value = d.books;
+    const r = await fetch("/api/yi-publishing/books?hide_test=true");
+    let raw = null;
+    try { raw = await r.json(); } catch { raw = null; }
+    if (!alive || seq !== booksSeq) return;
+    const d = asPlainObj(raw);
+    if (r.ok && d?.status === "ok" && Array.isArray(d.books)) {
+      books.value = d.books.filter(asPlainObj);
       if (books.value.length && !selectedBook.value) {
         selectedBook.value = books.value[0].book_id;
       }
       // Cache current book metadata for header display
       currentBookMeta.value = books.value.find(b => b.book_id === selectedBook.value) || null;
+    } else {
+      error.value = safeMsg(d, "Tải danh sách sách thất bại.");
     }
-  } catch (e) {
-    error.value = "Lỗi tải danh sách sách: " + e.message;
+  } catch {
+    if (seq === booksSeq) error.value = "Lỗi tải danh sách sách. Xin thử lại.";
   } finally {
-    loading.value = false;
+    if (seq === booksSeq) loading.value = false;
   }
 }
 
@@ -234,37 +260,47 @@ const notYetOcr = computed(() => {
 
 async function loadPages() {
   if (!selectedBook.value) return;
+  const seq = ++pagesSeq;
   try {
-    const d = await (await fetch(`/api/yi-publishing/books/${selectedBook.value}/pages`)).json();
-    if (d.status === "ok") {
-      pages.value = d.pages;
+    const r = await fetch(`/api/yi-publishing/books/${encodeURIComponent(selectedBook.value)}/pages`);
+    let raw = null;
+    try { raw = await r.json(); } catch { raw = null; }
+    if (!alive || seq !== pagesSeq) return;
+    const d = asPlainObj(raw);
+    if (r.ok && d?.status === "ok" && Array.isArray(d.pages)) {
+      pages.value = d.pages.filter(asPlainObj);
       if (!pages.value.find(p => p.page_num === selectedPage.value)) {
         selectedPage.value = pages.value[0]?.page_num || 1;
       }
     }
-  } catch (e) {
-    error.value = "Lỗi tải danh sách trang: " + e.message;
+  } catch {
+    if (seq === pagesSeq) error.value = "Lỗi tải danh sách trang. Xin thử lại.";
   }
 }
 
 async function loadLayout() {
   if (!selectedBook.value) return;
+  const seq = ++layoutSeq;
   loading.value = true;
   selectedRegionIdx.value = 0;
   selectedLineIdx.value = 0;
   lineDrafts.value = {};
   lineStatuses.value = {};
   try {
-    const d = await (await fetch(`/api/yi-publishing/pages/${selectedBook.value}/${selectedPage.value}`)).json();
-    if (d.status === "ok") {
-      layout.value = d;
+    const r = await fetch(`/api/yi-publishing/pages/${encodeURIComponent(selectedBook.value)}/${encodeURIComponent(selectedPage.value)}`);
+    let raw = null;
+    try { raw = await r.json(); } catch { raw = null; }
+    if (!alive || seq !== layoutSeq) return;
+    const d = asPlainObj(raw);
+    if (r.ok && d?.status === "ok" && Array.isArray(d.regions)) {
+      layout.value = { ...d, regions: d.regions.filter(asPlainObj) };
     } else {
-      error.value = d.message || "Tải bố cục thất bại";
+      error.value = safeMsg(d, "Tải bố cục thất bại");
     }
-  } catch (e) {
-    error.value = "Lỗi tải bố cục trang: " + e.message;
+  } catch {
+    if (seq === layoutSeq) error.value = "Lỗi tải bố cục trang. Xin thử lại.";
   } finally {
-    loading.value = false;
+    if (seq === layoutSeq) loading.value = false;
   }
 }
 
@@ -327,7 +363,7 @@ async function saveLine(region, line) {
   saving.value = true;
   try {
     const r = await fetch(
-      `/api/yi-publishing/regions/${selectedBook.value}/${selectedPage.value}/${region.region_id}/lines/${line.line_id}/translation`,
+      `/api/yi-publishing/regions/${encodeURIComponent(selectedBook.value)}/${encodeURIComponent(selectedPage.value)}/${encodeURIComponent(region.region_id)}/lines/${encodeURIComponent(line.line_id)}/translation`,
       {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
@@ -338,8 +374,10 @@ async function saveLine(region, line) {
         }),
       }
     );
-    const d = await r.json();
-    if (d.status === "ok") {
+    let raw = null;
+    try { raw = await r.json(); } catch { raw = null; }
+    const d = asPlainObj(raw);
+    if (r.ok && d?.status === "ok") {
       // Clear drafts for this line, reload
       delete lineDrafts.value[line.line_id];
       delete lineStatuses.value[line.line_id];
@@ -347,10 +385,10 @@ async function saveLine(region, line) {
       lineStatuses.value = { ...lineStatuses.value };
       await loadLayout();
     } else {
-      error.value = "Lưu thất bại: " + (d.message || "lỗi không xác định");
+      error.value = "Lưu thất bại: " + safeMsg(d, "lỗi không xác định");
     }
-  } catch (e) {
-    error.value = "Lỗi lưu dòng: " + e.message;
+  } catch {
+    error.value = "Lỗi lưu dòng. Xin thử lại.";
   } finally {
     saving.value = false;
   }
@@ -377,17 +415,24 @@ async function openTermCatch(selectedText) {
   termCatchResult.value = null;
 
   // Lookup existing
+  const seq = ++termLookupSeq;
   try {
     const r = await fetch(
       `/api/yi-publishing/wiki/lookup?zh=${encodeURIComponent(termCatchSelected.value)}`
     );
-    termCatchLookup.value = await r.json();
-  } catch (e) {
-    termCatchLookup.value = { matches: [] };
+    let raw = null;
+    try { raw = await r.json(); } catch { raw = null; }
+    if (seq !== termLookupSeq) return;
+    const d = asPlainObj(raw);
+    termCatchLookup.value = r.ok && d ? d : { matches: [] };
+  } catch {
+    if (seq === termLookupSeq) termCatchLookup.value = { matches: [] };
   }
 }
 
 function closeTermCatch() {
+  termLookupSeq += 1;
+  if (termCloseTimer) { clearTimeout(termCloseTimer); termCloseTimer = null; }
   termCatchVisible.value = false;
   termCatchSelected.value = "";
   termCatchLookup.value = null;
@@ -413,13 +458,18 @@ async function saveTermCatch() {
         page_num: selectedPage.value,
       }),
     });
-    const d = await r.json();
-    termCatchResult.value = d;
-    if (d.status === "ok") {
-      setTimeout(closeTermCatch, 1500);
+    let raw = null;
+    try { raw = await r.json(); } catch { raw = null; }
+    const d = asPlainObj(raw);
+    termCatchResult.value = r.ok && d ? d : { status: "error", message: safeMsg(d, "Lưu thuật ngữ thất bại.") };
+    if (r.ok && d?.status === "ok") {
+      if (termCloseTimer) clearTimeout(termCloseTimer);
+      termCloseTimer = setTimeout(() => {
+        if (alive) closeTermCatch();
+      }, 1500);
     }
-  } catch (e) {
-    error.value = "Lỗi lưu thuật ngữ: " + e.message;
+  } catch {
+    error.value = "Lỗi lưu thuật ngữ. Xin thử lại.";
   } finally {
     termCatchSaving.value = false;
   }
@@ -446,22 +496,24 @@ async function autoTranslatePage(overwrite = false) {
   autoTranslateResult.value = null;
   try {
     const r = await fetch(
-      `/api/yi-publishing/pages/${selectedBook.value}/${selectedPage.value}/auto-translate`,
+      `/api/yi-publishing/pages/${encodeURIComponent(selectedBook.value)}/${encodeURIComponent(selectedPage.value)}/auto-translate`,
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ overwrite }),
       }
     );
-    const d = await r.json();
-    autoTranslateResult.value = d;
-    if (d.status === "ok") {
+    let raw = null;
+    try { raw = await r.json(); } catch { raw = null; }
+    const d = asPlainObj(raw);
+    autoTranslateResult.value = r.ok && d ? d : { status: "error", message: safeMsg(d, "Tự dịch thất bại") };
+    if (r.ok && d?.status === "ok") {
       await loadLayout();
     } else {
-      error.value = "Tự dịch thất bại: " + (d.message || "lỗi không xác định");
+      error.value = "Tự dịch thất bại: " + safeMsg(d, "lỗi không xác định");
     }
-  } catch (e) {
-    error.value = "Lỗi tự dịch: " + e.message;
+  } catch {
+    error.value = "Lỗi tự dịch. Xin thử lại.";
   } finally {
     autoTranslating.value = false;
   }
@@ -469,17 +521,22 @@ async function autoTranslatePage(overwrite = false) {
 
 // Redraw functions
 async function loadRedrawnVersions() {
+  const seq = ++redrawnSeq;
   if (!selectedRegion.value || selectedRegion.value.type !== "image") {
     redrawnVersions.value = [];
     return;
   }
   try {
-    const d = await (await fetch(
-      `/api/yi-publishing/regions/${selectedBook.value}/${selectedPage.value}/${selectedRegion.value.region_id}/redrawn`
-    )).json();
-    redrawnVersions.value = d.versions || [];
-  } catch (e) {
-    redrawnVersions.value = [];
+    const r = await fetch(
+      `/api/yi-publishing/regions/${encodeURIComponent(selectedBook.value)}/${encodeURIComponent(selectedPage.value)}/${encodeURIComponent(selectedRegion.value.region_id)}/redrawn`
+    );
+    let raw = null;
+    try { raw = await r.json(); } catch { raw = null; }
+    if (!alive || seq !== redrawnSeq) return;
+    const d = asPlainObj(raw);
+    redrawnVersions.value = r.ok && Array.isArray(d?.versions) ? d.versions : [];
+  } catch {
+    if (alive && seq === redrawnSeq) redrawnVersions.value = [];
   }
 }
 
@@ -506,7 +563,7 @@ async function redrawImage() {
   try {
     const ctx = redrawContext.value || buildRedrawContext();
     const r = await fetch(
-      `/api/yi-publishing/regions/${selectedBook.value}/${selectedPage.value}/${selectedRegion.value.region_id}/redraw`,
+      `/api/yi-publishing/regions/${encodeURIComponent(selectedBook.value)}/${encodeURIComponent(selectedPage.value)}/${encodeURIComponent(selectedRegion.value.region_id)}/redraw`,
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -518,14 +575,16 @@ async function redrawImage() {
         }),
       }
     );
-    const d = await r.json();
-    if (d.status === "ok") {
+    let raw = null;
+    try { raw = await r.json(); } catch { raw = null; }
+    const d = asPlainObj(raw);
+    if (r.ok && d?.status === "ok") {
       await loadRedrawnVersions();
     } else {
-      error.value = "Vẽ lại thất bại: " + (d.message || "lỗi không xác định");
+      error.value = "Vẽ lại thất bại: " + safeMsg(d, "lỗi không xác định");
     }
-  } catch (e) {
-    error.value = "Lỗi vẽ lại: " + e.message;
+  } catch {
+    error.value = "Lỗi vẽ lại. Xin thử lại.";
   } finally {
     redrawing.value = false;
   }
@@ -542,6 +601,15 @@ watch(selectedRegionIdx, () => {
     redrawContext.value = buildRedrawContext();
     loadRedrawnVersions();
   }
+});
+onBeforeUnmount(() => {
+  alive = false;
+  booksSeq += 1;
+  pagesSeq += 1;
+  layoutSeq += 1;
+  redrawnSeq += 1;
+  termLookupSeq += 1;
+  if (termCloseTimer) { clearTimeout(termCloseTimer); termCloseTimer = null; }
 });
 onMounted(async () => {
   await loadBooks();
@@ -938,7 +1006,7 @@ onMounted(async () => {
           không còn ký tự Hán, độ dài hợp lý (0.5x ≤ tỷ lệ ≤ 6x), không có lời từ chối của AI.
         </p>
         <p v-if="translatorStatus" class="pw-auto-providers">
-          🔗 <b>Chuỗi dịch miễn phí</b>: {{ translatorStatus.free_chain?.join(" → ") }}
+          🔗 <b>Chuỗi dịch miễn phí</b>: {{ Array.isArray(translatorStatus.free_chain) ? translatorStatus.free_chain.join(" → ") : "" }}
           <span v-if="translatorStatus.paid_fallback_available">
             <br/>💰 <b>Kênh dự phòng trả phí</b>: deepseek-chat (DeepSeek) ·
             <span class="pw-key-ok">✓ Đã cấu hình khóa</span>
