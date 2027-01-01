@@ -258,3 +258,11 @@ def test_muon_ban_dich_viet_chi_khi_khop_nguyen_van_zh(kho, monkeypatch):
     one_sided_age = lap_so.tra_dieu_van(1008, prefer_tujie=True)
     assert one_sided_age is not None
     assert one_sided_age["vi"] == "Được người giúp nhẹ, là lúc việc hanh thông."
+
+
+def test_can_borrow_vi_chan_tu_tuoi_tieng_viet_va_bien_rong():
+    from engine.thiet_ban.lap_so import _can_borrow_vi
+    assert _can_borrow_vi("七四十二岁", "(7980)", "七四十二岁", "Bảy bốn mươi hai tuổi đã nói là chiều", "42") is False
+    assert _can_borrow_vi("七四十二岁", "(7980)", "七四十二岁", "Tâm sáng giữ nhịp bền", "42") is True
+    assert _can_borrow_vi("", None, "", "Câu mẫu", None) is False
+    assert _can_borrow_vi("日照纱窗", None, "日照纱窗", "   ", None) is False
