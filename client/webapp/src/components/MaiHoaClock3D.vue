@@ -785,25 +785,37 @@ watch(
         <template v-if="maiHoaState">
         <div class="formula-item">
           <span>Quẻ Thượng</span>
-          <strong>{{ formulaText.upper }}</strong>
           <b>{{ maiHoaState.upperTrigram }}</b>
         </div>
         <div class="formula-item">
           <span>Quẻ Hạ</span>
-          <strong>{{ formulaText.lower }}</strong>
           <b>{{ maiHoaState.lowerTrigram }}</b>
         </div>
         <div class="formula-item">
           <span>Hào Động</span>
-          <strong>{{ formulaText.moving }}</strong>
           <b>Hào {{ maiHoaState.moving }}</b>
         </div>
-        <ul class="state-list">
-          <li>Năm chi quy đổi: {{ maiHoaState.yearNum }}</li>
-          <li>Tháng âm lịch: {{ maiHoaState.monthNum }}</li>
-          <li>Ngày âm lịch: {{ maiHoaState.dayNum }}</li>
-          <li>Giờ chi hiện tại: {{ maiHoaState.hourBranch }} ({{ maiHoaState.hourNum }})</li>
-        </ul>
+        <details class="formula-details" data-tier="3">
+          <summary>Xem cách lập quẻ theo giờ</summary>
+          <div class="formula-item">
+            <span>Quẻ Thượng</span>
+            <strong>{{ formulaText.upper }}</strong>
+          </div>
+          <div class="formula-item">
+            <span>Quẻ Hạ</span>
+            <strong>{{ formulaText.lower }}</strong>
+          </div>
+          <div class="formula-item">
+            <span>Hào Động</span>
+            <strong>{{ formulaText.moving }}</strong>
+          </div>
+          <ul class="state-list">
+            <li>Năm chi quy đổi: {{ maiHoaState.yearNum }}</li>
+            <li>Tháng âm lịch: {{ maiHoaState.monthNum }}</li>
+            <li>Ngày âm lịch: {{ maiHoaState.dayNum }}</li>
+            <li>Giờ chi hiện tại: {{ maiHoaState.hourBranch }} ({{ maiHoaState.hourNum }})</li>
+          </ul>
+        </details>
         </template>
         <div v-if="lucHaoState" class="luc-hao-result">
           <h4>Tóm tắt nghiệm Lục Hào</h4>
@@ -1125,6 +1137,25 @@ h3 {
   margin-top: 4px;
   color: var(--read-han);
   font-size: 14px;
+}
+
+.formula-details {
+  margin-top: 6px;
+  border: 1px dashed var(--read-border);
+  border-radius: 8px;
+  padding: 6px 8px;
+  background: var(--read-bg-soft);
+}
+
+.formula-details summary {
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--read-text-dim);
+  font-weight: 600;
+}
+
+.formula-details[open] summary {
+  margin-bottom: 8px;
 }
 
 .state-list {

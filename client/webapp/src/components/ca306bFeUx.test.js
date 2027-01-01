@@ -171,4 +171,10 @@ describe("Ca 306b — UX Lục Hào, Gieo Duyên, Nhịp giờ & điều hướn
     expect(src).not.toContain("const IS_DEV =");
     expect(src).toContain(".cast-login-note {");
   });
+
+  it("MaiHoaClock3D gập công thức mod 8/mod 6 vào <details data-tier='3'> đóng sẵn (Ca 354)", () => {
+    const src = read("MaiHoaClock3D.vue");
+    expect(src).toMatch(/<details class="formula-details" data-tier="3">[\s\S]*formulaText\.upper[\s\S]*formulaText\.lower[\s\S]*formulaText\.moving[\s\S]*<\/details>/);
+    expect(src).not.toMatch(/<details class="formula-details" data-tier="3" open/);
+  });
 });

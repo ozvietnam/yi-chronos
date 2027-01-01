@@ -102,7 +102,7 @@
         <div v-if="luancon.bat_tu && luancon.bat_tu.nhat_chu" class="gd2-box gd2-hanh">
           <h5>🌱 Hướng nuôi dưỡng (theo Bát Tự bé)</h5>
           <p class="gd2-mini">Nhật chủ bé: <b>{{ luancon.bat_tu.nhat_chu }}</b> ({{ luancon.bat_tu.nhat_chu_hanh }})
-            · thân {{ luancon.bat_tu.than }} · hành con cần: <b>{{ luancon.bat_tu.hanh_con_can.join(', ') }}</b></p>
+            · thân {{ luancon.bat_tu.than }} · hành con cần: <b>{{ Array.isArray(luancon.bat_tu.hanh_con_can) ? luancon.bat_tu.hanh_con_can.join(', ') : '' }}</b></p>
           <p class="gd2-mini">{{ luancon.bat_tu.huong_nuoi }}</p>
           <div v-if="conDualCards.length" class="gd2-dual-imagery" data-test="gia-dao-con-dual-imagery">
             <article v-for="item in conDualCards" :key="item.key" class="gd2-dual-card">
@@ -158,7 +158,7 @@
       <div v-if="ten" class="gd2-result">
         <div class="gd2-box">
           <p class="gd2-mini">Nhật chủ bé: <b>{{ ten.nhat_chu }}</b> ({{ ten.nhat_chu_hanh }}) · thân {{ ten.than }} · thiếu nhất: <b>{{ ten.hanh_thieu_nhat }}</b></p>
-          <p class="gd2-mini">Hành nên bổ (dụng thần): <b>{{ ten.hanh_nen_bo.join(', ') }}</b></p>
+          <p class="gd2-mini">Hành nên bổ (dụng thần): <b>{{ Array.isArray(ten.hanh_nen_bo) ? ten.hanh_nen_bo.join(', ') : '' }}</b></p>
           <div v-if="tenDualCards.length" class="gd2-dual-imagery" data-test="gia-dao-ten-dual-imagery">
             <article v-for="item in tenDualCards" :key="item.key" class="gd2-dual-card">
               <p class="gd2-dual-kicker">{{ item.kicker }}</p>
@@ -197,14 +197,43 @@ const pbirth = ref(""); const pgender = ref("nam"); const phuc = ref(null); cons
 const con = ref({ birth: "", gender: "nam", bo: "", me: "" });
 const luancon = ref(null); const lloading = ref(false); const lerr = ref("");
 
+const TRE_EM_DOI_SONG_2027 = Object.freeze({
+  Kim: Object.freeze({
+    doi_song_2027: "Lịch học và chơi có nhịp nghỉ rõ ràng giúp bé tập trung mà không bị căng.",
+    cam_lai: "Ưu tiên phòng học thoáng, trò chơi xếp hình gọn và khích lệ bé tự giữ góc đồ của mình.",
+  }),
+  Mộc: Object.freeze({
+    doi_song_2027: "Khung giờ vận động ngoài trời đan xen giờ đọc giúp trí tò mò của bé vươn đều.",
+    cam_lai: "Cho bé khoảng chạy nhảy giải tỏa năng lượng mỗi chiều và ngủ sớm để lớn khỏe.",
+  }),
+  Thủy: Object.freeze({
+    doi_song_2027: "Giấc ngủ đủ trước giờ khuya và khoảng chơi yên tĩnh giúp bé nạp lại sức bền tự nhiên.",
+    cam_lai: "Giữ ấm bàn chân, uống nước đều và trò chuyện lắng nghe thay vì thúc giục vội.",
+  }),
+  Hỏa: Object.freeze({
+    doi_song_2027: "Bớt màn hình trước giờ ngủ giúp nhịp cảm xúc của bé dịu êm và dễ đi vào giấc hơn.",
+    cam_lai: "Khuyến khích bé kể chuyện, vẽ tranh hoặc chơi nhạc cụ để tỏa sức sáng tạo lành mạnh.",
+  }),
+  Thổ: Object.freeze({
+    doi_song_2027: "Bữa ăn đúng giờ không kèm điện thoại giúp bụng bé êm và giữ nếp sinh hoạt vững.",
+    cam_lai: "Giữ lịch ăn ngủ đều tay và giao từng việc nhà nhỏ để bé quen cảm giác tự tin.",
+  }),
+});
+
+function toChildCard(card) {
+  if (!card) return null;
+  const ov = Object.hasOwn(TRE_EM_DOI_SONG_2027, card.ten) ? TRE_EM_DOI_SONG_2027[card.ten] : null;
+  return ov ? { ...card, doi_song_2027: ov.doi_song_2027, cam_lai: ov.cam_lai } : card;
+}
+
 function buildHanhDualCards(baseHanh, needList, needRole) {
   const out = [];
   const seen = new Set();
-  const baseCard = layHinhTuongHanh(baseHanh);
+  const baseCard = toChildCard(layHinhTuongHanh(baseHanh));
   const needs = Array.isArray(needList) ? needList : [];
   const needCards = [];
   for (const hanh of needs) {
-    const c = layHinhTuongHanh(hanh);
+    const c = toChildCard(layHinhTuongHanh(hanh));
     if (c && !seen.has(c.ten)) {
       seen.add(c.ten);
       needCards.push(c);
