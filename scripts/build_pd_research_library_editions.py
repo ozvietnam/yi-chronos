@@ -100,6 +100,8 @@ _INLINE_CLEAN_RULES: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"`?W\d+-\d+`?"), "bài kiểm định lịch sử"),
     (re.compile(r"\bPull Request\b"), "bản cập nhật"),
     (re.compile(r"\bpytest\b"), "bộ kiểm thử"),
+    (re.compile(r"Kiểm thử \(`bộ kiểm thử`\)"), "Kiểm thử"),
+    (re.compile(r"\b(\d{2})-[A-Z0-9-]+\.md\b"), r"Chuyên khảo \1"),
     (re.compile(r"Ý nghĩa cho CEO:"), "Ý nghĩa thực tiễn:"),
     (re.compile(r"\(Dành cho chủ dự án\)"), ""),
     (re.compile(r"\bchủ dự án\b"), "ban biên tập"),

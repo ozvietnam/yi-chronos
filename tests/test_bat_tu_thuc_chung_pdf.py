@@ -44,6 +44,7 @@ def test_bat_tu_thuc_chung_pdf_v2_quality_and_hygiene() -> None:
     md_leaks = _DEV_LEAK_RE.findall(md_text)
     assert md_leaks == [], f"Dev leak in content.md: {md_leaks[:10]}"
     assert re.findall(r"[A-Za-z0-9_./-]+\.py\b", md_text) == [], "Còn tên tệp .py trong content.md"
+    assert re.findall(r"\b[A-Za-z0-9_./-]+\.md\b", md_text) == [], "Còn tên tệp .md trong content.md"
 
     if fitz is None:
         return
@@ -81,6 +82,8 @@ def test_bat_tu_thuc_chung_pdf_v2_quality_and_hygiene() -> None:
                 max_tbl_w = d["rect"].width
 
     assert pdf_leaks == [], f"Dev leak in PDF: {pdf_leaks[:10]}"
+    pdf_md_leaks = re.findall(r"\b[A-Za-z0-9_-]{2,}\.md\b", "\n".join(p.get_text() for p in doc))
+    assert pdf_md_leaks == [], f"Còn tên tệp .md trong PDF: {pdf_md_leaks[:10]}"
     assert file_uris == [], file_uris[:5]
     assert last_resort_fonts == [], last_resort_fonts[:5]
     # Khóa chống hồi quy Menlo / ToUnicode <> / Devanagari-Bengali-Gurmukhi (hậu #736/#780)
