@@ -67,8 +67,36 @@ _ENGINE_PATH_RE = re.compile(
 )
 _STANDALONE_FILE_RE = re.compile(r"(?<![a-zA-Z0-9_-])[a-zA-Z0-9_-]+\.(?:py|md)(?::L\d+(?:-L\d+)?)?\b")
 _SO_LIEU_ID_RE = re.compile(r"\bso-lieu-[a-z0-9-]+\b", re.IGNORECASE)
+_HOMONYM_ID_RE = re.compile(r"\(\s*homonym-w0[1-9][^)]*\)|\bhomonym-w0[1-9][a-z0-9-]*\b", re.IGNORECASE)
+_INTERNAL_REPO_URL_RE = re.compile(r"https?://github\.com/ozvietnam/yi-chronos[^\s)\"'>]*", re.IGNORECASE)
 _CAP_CONST_RE = re.compile(r"\b_CAP_[A-Z0-9_]+\b")
 _CAP_BACH_RE = re.compile(r"\b_cap_bach\b")
+_INTERNAL_CODE_TOKEN_VI: dict[str, str] = {
+    "DONG_DANG": "đồng dạng",
+    "SINH_TA": "sinh ta",
+    "KHAC_TA": "khắc ta",
+    "TA_SINH": "ta sinh",
+    "TA_KHAC": "ta khắc",
+    "TB_168": "168 ô (Tân Biên)",
+    "TC_168": "168 ô (Trung Châu)",
+    "YEAR_10": "chu kỳ 10 năm",
+    "metaphor_not_pr": "ẩn dụ tham khảo",
+    "tu_hoa_phai": "tứ hóa theo phái",
+    "tabular_verses": "bảng điều văn",
+    "book_corpus_id": "mã bộ sách",
+    "seq_no": "số thứ tự",
+    "dong_nhat_vi_tri_voi_tong_luong": "đồng nhất vị trí với tổng lượng",
+    "mat_mach_nut_goc": "mất mạch nút gốc",
+    "life_path": "chỉ số đường đời",
+    "lay_cung": "lấy cung",
+    "cm_xung": "xung chiếu",
+    "t_now": "thời điểm xét",
+    "ha_lac": "Hà Lạc",
+    "hoang_cuc": "Hoàng Cực",
+}
+_INTERNAL_CODE_TOKEN_RE = re.compile(
+    r"\b(?:" + "|".join(_INTERNAL_CODE_TOKEN_VI.keys()) + r")\b"
+)
 _PUBLIC_INTERNAL_REPLACEMENTS: tuple[tuple[str, str], ...] = (
     ("& Khung ADR-0002", "& Khung đối chiếu đa nguồn"),
     ("yi-tu-vi", "nhóm nghiên cứu Tử Vi"),
@@ -109,6 +137,19 @@ _PUBLIC_INTERNAL_REPLACEMENTS: tuple[tuple[str, str], ...] = (
     ("audit_6_schools_lab", "bộ kiểm chứng 6 môn"),
     ("khop_la", "hệ khớp lá số"),
     ("metaphor_not_proof", "ẩn dụ tham khảo, không phải bằng chứng"),
+    ("Tân Biên TB_168", "Tân Biên (168 ô)"),
+    ("Trung Châu TC_168", "Trung Châu (168 ô)"),
+    ("bối cảnh t_now", "bối cảnh thời điểm xét"),
+    ("5 bảng tu_hoa_phai", "5 bảng tứ hóa theo phái"),
+    ("schoolTags=['ha_lac']", "nhóm chủ đề Hà Lạc"),
+    ("môn hoang_cuc", "môn Hoàng Cực"),
+    ("book_corpus_id=thiet-ban-than-so-tujie, seq_no=", "bộ Thiết Bản Thần Số Đồ Giải, mục số "),
+    ("book_corpus_id=thiet-ban-than-so-tujie", "bộ Thiết Bản Thần Số Đồ Giải"),
+    ("seq_no=", "mục số "),
+    ("dong_nhat_vi_tri_voi_tong_luong=true", "đồng nhất vị trí với tổng lượng"),
+    ("mat_mach_nut_goc=true", "mất mạch nút gốc"),
+    ("lay_cung cm_xung", "lấy cung xung chiếu"),
+    ("bat-tu-luc-hop", "lục hợp Bát Tự"),
     ("utf16_code_unit_index", "vị trí ký tự"),
     ("source_quote_zh", "nguyên văn chữ Hán"),
     ("cts_urn", "mã trích dẫn cổ thư"),
@@ -168,6 +209,7 @@ _SVG_SCHEMA_LABELS_VI = {
 def _clean_public_overview_text(text: str) -> str:
     """Làm sạch mã nội bộ ADR/W0x/W-STRATA/rule-*/ORD-*/PR/engine/.py/.md/mã enum khỏi văn bản công khai."""
     s = text
+    s = _INTERNAL_REPO_URL_RE.sub("", s)
     s = re.sub(r"yi-chronos", "hệ thống", s, flags=re.IGNORECASE)
     s = re.sub(r"\b(nguyên văn)\s+NGUYEN_VAN\b", r"\1", s, flags=re.IGNORECASE)
     s = s.replace("NGUYEN_VAN", "nguyên văn")
@@ -176,11 +218,13 @@ def _clean_public_overview_text(text: str) -> str:
     if ".py" in s or ".md" in s:
         s = _STANDALONE_FILE_RE.sub("", s)
     s = _SO_LIEU_ID_RE.sub("hồ sơ số liệu nội bộ", s)
+    s = _HOMONYM_ID_RE.sub("", s)
     s = _CAP_CONST_RE.sub("ngưỡng cấu hình", s)
     s = _CAP_BACH_RE.sub("cấp bách", s)
     for old, new in _PUBLIC_INTERNAL_REPLACEMENTS:
         if old in s:
             s = s.replace(old, new)
+    s = _INTERNAL_CODE_TOKEN_RE.sub(lambda m: _INTERNAL_CODE_TOKEN_VI[m.group(0)], s)
     s = _ADR_INLINE_RE.sub("theo chuẩn đa trường phái", s)
     s = _ADR_REF_RE.sub("", s)
     s = _ADR_WORD_RE.sub("chuẩn học thuật", s)
@@ -331,15 +375,19 @@ def _clean_public_obj(obj: Any) -> Any:
     if isinstance(obj, list):
         return [_clean_public_obj(v) for v in obj]
     if isinstance(obj, dict):
-        return {
-            k: (
-                _clean_public_svg(v)
-                if k == "rendered_svg" and isinstance(v, str)
-                else (v if k in _SKIP_CLEAN_KEYS else _clean_public_obj(v))
-            )
-            for k, v in obj.items()
-            if k not in _DROP_PUBLIC_KEYS
-        }
+        out: dict[str, Any] = {}
+        for k, v in obj.items():
+            if k in _DROP_PUBLIC_KEYS:
+                continue
+            if k == "rendered_svg" and isinstance(v, str):
+                out[k] = _clean_public_svg(v)
+            elif k in ("primary_source_url", "source_url") and isinstance(v, str):
+                out[k] = "" if "github.com/ozvietnam/yi-chronos" in v.lower() else v
+            elif k in _SKIP_CLEAN_KEYS:
+                out[k] = v
+            else:
+                out[k] = _clean_public_obj(v)
+        return out
     return obj
 
 
@@ -613,10 +661,28 @@ def simulate_wiki_12_tang_route(payload: SimulateRouteRequest, request: Request,
 
 
 _INTERNAL_JSONL_ORIGIN_RE = re.compile(
-    r"(?:[a-z0-9_-]+/)+[a-z0-9_.-]+\.jsonl?\s*\(([^)]+)\)",
+    r"(?<![a-z0-9_./-])(?:[a-z0-9_-]+/)+[a-z0-9_.-]+\.jsonl?\s*\(([^)]+)\)",
     re.I,
 )
-_BARE_JSONL_RE = re.compile(r"[a-z0-9_./-]+\.jsonl?\b", re.I)
+_BARE_JSONL_RE = re.compile(r"(?<![a-z0-9_./-])[a-z0-9_./-]+\.jsonl?\b", re.I)
+_ORIGIN_SLUG_LABELS_VI: dict[str, str] = {
+    "trich-thien-tuy-binh-chu": "Trích Thiên Tủy Bình Chú",
+}
+
+
+def clean_public_source_origin(origin: str) -> str:
+    """Loại bỏ tên tệp .json/.jsonl nội bộ khỏi chuỗi nguồn tư liệu công khai."""
+    cleaned = _INTERNAL_JSONL_ORIGIN_RE.sub(r"\1", origin)
+    cleaned = _BARE_JSONL_RE.sub("", cleaned)
+    if cleaned != origin:
+        # Giữ nguyên dấu ')' hợp lệ ở cuối tên sách như '西式手相學・Cheiro (1894/1900)'
+        cleaned = re.sub(r"\(\s*\)", "", cleaned)
+        cleaned = re.sub(r"[ \t]{2,}", " ", cleaned).strip()
+        if cleaned.startswith("(") and cleaned.endswith(")") and cleaned.count("(") == 1 and cleaned.count(")") == 1:
+            cleaned = cleaned[1:-1].strip()
+        cleaned = cleaned.strip(" —-,;")
+        return _ORIGIN_SLUG_LABELS_VI.get(cleaned, cleaned)
+    return origin
 
 
 def _clean_public_lexicon_item(item: dict[str, Any]) -> dict[str, Any]:
@@ -625,10 +691,9 @@ def _clean_public_lexicon_item(item: dict[str, Any]) -> dict[str, Any]:
         out.pop("source_urn", None)
     origin = out.get("source_origin")
     if isinstance(origin, str) and origin:
-        cleaned = _INTERNAL_JSONL_ORIGIN_RE.sub(r"\1", origin)
-        cleaned = _BARE_JSONL_RE.sub("", cleaned)
+        cleaned = clean_public_source_origin(origin)
         if cleaned != origin:
-            out["source_origin"] = cleaned.strip(" ()—-")
+            out["source_origin"] = cleaned
     return out
 
 
