@@ -56,6 +56,7 @@ class BenhThuocResult:
     overall_grade: str            # "quý" / "trung bình" / "khó đoán" / "rất hung"
     narrative: str
     trich_dan: list[dict] = field(default_factory=list)
+    plain_dual: dict[str, str] | None = None
 
     def to_dict(self) -> dict:
         return {
@@ -66,6 +67,7 @@ class BenhThuocResult:
             "overall_grade": self.overall_grade,
             "narrative": self.narrative,
             "trich_dan": self.trich_dan,
+            "plain_dual": self.plain_dual,
         }
 
 
@@ -263,6 +265,8 @@ def detect_benh_thuoc(tu_tru: dict) -> BenhThuocResult:
             f"- Hành động: {b.fix_suggestion}"
         )
 
+    from .dung_than_plain import dung_than_method_plain_pair
+
     return BenhThuocResult(
         benh_list=benh_list,
         benh_count=benh_count,
@@ -281,6 +285,7 @@ def detect_benh_thuoc(tu_tru: dict) -> BenhThuocResult:
                 ),
             },
         ],
+        plain_dual=dung_than_method_plain_pair("benh_duoc"),
     )
 
 
@@ -305,4 +310,16 @@ def render_benh_thuoc_markdown(result: BenhThuocResult) -> str:
     lines.append(
         "\n🪷 _Nguyên tắc đọc đồng dạng + Đức năng thắng số: Bệnh có thuốc rồi — hành động vẫn ở chính bạn._"
     )
+    pd = result.plain_dual if isinstance(result.plain_dual, dict) else None
+    if pd and pd.get("tuong_doi_song_hien_dai"):
+        label = pd.get("plain_label") or "Gỡ đúng điểm nghẽn cấu trúc"
+        thien_nhien = pd.get("tuong_thien_nhien") or ""
+        hien_dai = pd["tuong_doi_song_hien_dai"]
+        dieu_tiet = pd.get("dieu_tiet") or ""
+        parts = [f"Đời sống 2027: {hien_dai}."]
+        if thien_nhien:
+            parts.insert(0, f"{thien_nhien} ·")
+        if dieu_tiet:
+            parts.append(dieu_tiet)
+        lines.append(f"\n> **Diễn giải đời thường ({label}):** {' '.join(parts)}")
     return "\n".join(lines)
