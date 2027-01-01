@@ -120,6 +120,7 @@
             <button :disabled="!traiNghiem.trim()" @click="sendTraiNghiem">Gửi</button>
           </div>
           <p v-if="feedbackNeedLogin" class="quiz-login">💡 Đăng nhập để thầy lưu phản hồi và nhớ {{ xung }} giữa các lần xem.</p>
+          <p v-if="feedbackErr" class="quiz-login" role="alert">⚠ {{ feedbackErr }}</p>
         </div>
       </section>
 
@@ -415,6 +416,7 @@ const chuDeCache = {}  // slug → {narrative, tuTuc, phuThe} đã luận (đỡ
 async function loadChuDeList() {
   try {
     const res = await fetch('/api/tu-vi/3-layer/chu-de')
+    if (!res.ok) return
     const data = await res.json()
     chuDeList.value = data.chu_de || []
   } catch { /* để trống nếu lỗi */ }
@@ -432,6 +434,7 @@ const giaViLoading = ref(false)
 const giaViCache = {}
 const feedbackSent = ref({})
 const feedbackNeedLogin = ref(false)
+const feedbackErr = ref('')
 const traiNghiem = ref('')
 
 // Mỗi lần đổi lá số là một lượt mới. Câu trả lời về trễ của lượt trước bị bỏ, không rơi vào trang của người sau.
@@ -447,19 +450,23 @@ function _birthBody(extra) {
 async function loadChuDeSau(slug) {
   const cuaLuot = luot, conXem = () => cuaLuot === luot && chuDeActive.value === slug   // còn đúng người, đúng chủ đề
   if (!props.birthDatetimeLocal || !slug) return
-  if (sauCache[slug]) { sauText.value = sauCache[slug].t; sauNguyenLieu.value = sauCache[slug].n; return }
+  if (sauCache[slug]) { sauErr.value = ''; sauText.value = sauCache[slug].t; sauNguyenLieu.value = sauCache[slug].n; return }
   sauLoading.value = true; sauText.value = null; sauNguyenLieu.value = []; sauErr.value = ''
   try {
     const res = await fetch('/api/tu-vi/3-layer/chu-de-sau', {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, body: _birthBody({ chu_de: slug }),
     })
-    const data = await res.json()
+    const data = await res.json().catch(() => null)
     if (!conXem()) return
-    if (data.narrative) {
+    if (!res.ok) {
+      sauErr.value = data?.error || `Chưa luận sâu được lúc này (HTTP ${res.status}).`
+      return
+    }
+    if (data?.narrative) {
       sauText.value = data.narrative; sauNguyenLieu.value = data.nguyen_lieu || []
       sauCache[slug] = { t: data.narrative, n: sauNguyenLieu.value }
     } else {
-      sauErr.value = data.error || 'Chưa luận sâu được, anh/chị thử lại sau giây lát.'
+      sauErr.value = data?.error || 'Chưa luận sâu được, anh/chị thử lại sau giây lát.'
     }
   } catch { if (conXem()) sauErr.value = 'Lỗi kết nối, thử lại.' } finally { if (conXem()) sauLoading.value = false }
 }
@@ -473,6 +480,7 @@ async function loadGiaVi(slug) {
     const res = await fetch('/api/tu-vi/3-layer/gia-vi', {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, body: _birthBody({ chu_de: slug }),
     })
+    if (!res.ok) return
     const data = await res.json()
     if (!conXem()) return
     giaViList.value = data.cau_hoi || []; giaViCache[slug] = giaViList.value
@@ -480,26 +488,37 @@ async function loadGiaVi(slug) {
 }
 
 async function sendFeedback(q, answer) {
+  const cuaLuot = luot, slug = chuDeActive.value
+  const conXem = () => cuaLuot === luot && chuDeActive.value === slug
+  feedbackErr.value = ''
   try {
     const res = await fetch('/api/tu-vi/3-layer/feedback', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ chu_de: chuDeActive.value, atom_id: q.atom_id, sao: q.sao_vi, cau_hoi: q.cau_hoi, answer }),
+      body: JSON.stringify({ chu_de: slug, atom_id: q.atom_id, sao: q.sao_vi, cau_hoi: q.cau_hoi, answer }),
     })
+    if (!conXem()) return
     if (res.status === 401) { feedbackNeedLogin.value = true; return }
+    if (!res.ok) { feedbackErr.value = 'Chưa lưu được phản hồi, anh/chị thử lại sau ít phút.'; return }
     feedbackSent.value = { ...feedbackSent.value, [q.atom_id]: answer }
-  } catch { /* lỗi mạng */ }
+  } catch { if (conXem()) feedbackErr.value = 'Chưa lưu được phản hồi, anh/chị thử lại sau ít phút.' }
 }
 
 async function sendTraiNghiem() {
-  if (!traiNghiem.value.trim()) return
+  const text = traiNghiem.value.trim()
+  if (!text) return
+  const cuaLuot = luot, slug = chuDeActive.value
+  const conXem = () => cuaLuot === luot && chuDeActive.value === slug
+  feedbackErr.value = ''
   try {
     const res = await fetch('/api/tu-vi/3-layer/feedback', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ chu_de: chuDeActive.value, free_text: traiNghiem.value.trim() }),
+      body: JSON.stringify({ chu_de: slug, free_text: text }),
     })
+    if (!conXem()) return
     if (res.status === 401) { feedbackNeedLogin.value = true; return }
+    if (!res.ok) { feedbackErr.value = 'Chưa gửi được trải nghiệm, anh/chị thử lại sau ít phút.'; return }
     traiNghiem.value = ''
-  } catch { /* lỗi */ }
+  } catch { if (conXem()) feedbackErr.value = 'Chưa gửi được trải nghiệm, anh/chị thử lại sau ít phút.' }
 }
 
 async function loadChuDe(slug) {
@@ -512,7 +531,7 @@ async function loadChuDe(slug) {
   // reset món sâu + gia vị khi đổi món
   sauText.value = null; sauNguyenLieu.value = []; giaViList.value = []
   sauErr.value = ''; sauLoading.value = false; giaViLoading.value = false; chuDeLoading.value = false
-  feedbackSent.value = {}; feedbackNeedLogin.value = false; traiNghiem.value = ''
+  feedbackSent.value = {}; feedbackNeedLogin.value = false; feedbackErr.value = ''; traiNghiem.value = ''
   tuTucReading.value = null; phuTheSignals.value = null
   if (chuDeCache[slug]) {
     const c = chuDeCache[slug]
@@ -527,14 +546,18 @@ async function loadChuDe(slug) {
       headers: { 'Content-Type': 'application/json' },
       body: _birthBody({ chu_de: slug }),
     })
-    const data = await res.json()
+    const data = await res.json().catch(() => null)
     if (!conXem()) return
+    if (!res.ok) {
+      chuDeErr.value = 'Bài viết riêng cho mục này chưa soạn được lúc này, anh/chị bấm lại sau ít phút.'
+      return
+    }
     // Bài đọc deterministic hiện độc lập với narrative LLM (kể cả khi LLM lỗi/rate-limit).
-    tuTucReading.value = data.tu_tuc_reading || null
-    phuTheSignals.value = data.phu_the_signals || null
-    if (data.narrative) chuDeText.value = data.narrative
+    tuTucReading.value = data?.tu_tuc_reading || null
+    phuTheSignals.value = data?.phu_the_signals || null
+    if (data?.narrative) chuDeText.value = data.narrative
     else chuDeErr.value = 'Bài viết riêng cho mục này chưa soạn được lúc này, anh/chị bấm lại sau ít phút.'
-    if (data.narrative) {  // chỉ nhớ khi có bài, để bấm lại còn viết lại được
+    if (data?.narrative) {  // chỉ nhớ khi có bài, để bấm lại còn viết lại được
       chuDeCache[slug] = { narrative: data.narrative || null, tuTuc: tuTucReading.value, phuThe: phuTheSignals.value }
     }
   } catch { if (conXem()) chuDeErr.value = 'Bài viết riêng cho mục này chưa soạn được lúc này, anh/chị bấm lại sau ít phút.' } finally {
@@ -552,10 +575,13 @@ async function loadNarrative() {
       headers: { 'Content-Type': 'application/json' },
       body: _birthBody({ force: !!narrative.value }),  // đã có → user bấm lại = viết lại
     })
-    const data = await res.json()
+    const data = await res.json().catch(() => null)
     if (cuaLuot !== luot) return
-    if (data.narrative) narrative.value = data.narrative
-    else narrativeErr.value = 'Bài viết riêng chưa soạn được lúc này. Dưới đây là phần đọc lá số cơ bản.'
+    if (!res.ok || !data?.narrative) {
+      narrativeErr.value = 'Bài viết riêng chưa soạn được lúc này. Dưới đây là phần đọc lá số cơ bản.'
+      return
+    }
+    narrative.value = data.narrative
   } catch { if (cuaLuot === luot) narrativeErr.value = 'Bài viết riêng chưa soạn được lúc này. Dưới đây là phần đọc lá số cơ bản.' } finally {
     if (cuaLuot === luot) narrativeLoading.value = false
   }
@@ -691,6 +717,7 @@ async function loadGlossary() {
   try {
     // Full glossary từ wiki concept_index (787+ concepts) — wiki = glossary layer
     const res = await fetch('/api/yi-wiki/glossary/tu-vi-full')
+    if (!res.ok) return
     const data = await res.json()
     const flat = {}
     for (const [term, info] of Object.entries(data.terms || {})) {
@@ -736,12 +763,14 @@ function annotateTerms(text) {
 
 async function load() {
   const cuaLuot = ++luot
+  result.value = null
   narrative.value = null  // reset khi đổi lá số
   // Reset món chính khi đổi lá số (cache theo phiên giữ riêng, nhưng UI về trạng thái chọn)
   chuDeActive.value = null; chuDeText.value = null; narrativeErr.value = ''; chuDeErr.value = ''; sauErr.value = ''
   // Quên hết bài của lá trước: bài đào sâu và câu gia vị từng ở lại, người sau thấy bài của người trước.
   for (const nho of [chuDeCache, sauCache, giaViCache]) Object.keys(nho).forEach(k => delete nho[k])
   sauText.value = null; sauNguyenLieu.value = []; giaViList.value = []; tuTucReading.value = null; phuTheSignals.value = null
+  feedbackSent.value = {}; feedbackNeedLogin.value = false; feedbackErr.value = ''; traiNghiem.value = ''
   thienLuong.value = null
   for (const co of [sauLoading, giaViLoading, chuDeLoading, narrativeLoading]) co.value = false
   loading.value = true
@@ -753,9 +782,12 @@ async function load() {
       headers: { 'Content-Type': 'application/json' },
       body: _birthBody(),
     })
-    const data = await res.json()
+    const data = await res.json().catch(() => null)
     if (cuaLuot !== luot) return
-    if (data.detail) throw new Error(typeof data.detail === 'string' ? data.detail : JSON.stringify(data.detail))
+    if (!res.ok) {
+      throw new Error((typeof data?.detail === 'string' && data.detail) || `HTTP ${res.status}`)
+    }
+    if (data?.detail) throw new Error(typeof data.detail === 'string' ? data.detail : JSON.stringify(data.detail))
     result.value = data
     // Bài luận mượt là MẶC ĐỊNH — tự chạy ngay sau khi có lá số
     loadNarrative(); loadThienLuong()
