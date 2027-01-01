@@ -72,7 +72,7 @@ ADAPTER_REGISTRY_META: dict[str, dict[str, str]] = {
     "face": {
         "default": "numpy-pillow-face-v2",
         "optional_future": "mediapipe-tasks-vision-face-landmarker-478",
-        "note": "Tự định vị hộp da mặt YCbCr & dải sáng ngang trên RAM tạm; chưa gắn mediapipe/opencv vào requirements.lock.",
+        "note": "Tự định vị hộp da mặt YCbCr & dải sáng ngang trên bộ nhớ tạm; chưa gắn mediapipe/opencv vào requirements.lock.",
     },
     "palm": {
         "default": "numpy-pillow-palm-crease-v2",
