@@ -3,9 +3,10 @@
 // Gom các tác phẩm THẬT của phái: cấu trúc tính-được (/api/natal-universe) +
 // lá số 3D nền vũ trụ + video Đại Vận + sách + NHỊP THÁNG (lưu nguyệt la-bàn-chú-ý).
 // Paradigm: tính được TÍNH ≠ tính MỆNH; nhịp tháng = la bàn chú-ý, không phải bói.
-import { ref, computed } from "vue";
+import { ref, computed, watch } from "vue";
 import { activeBirthDatetime } from "../stores/userDataStore.js";
 import { getNatalUniverse, getLuuNguyet } from "../lib/api";
+import { loiDeHieu } from "../lib/loiDeHieu.js";
 import { namAmLichHienTai } from "../lib/namAmLich.js";
 
 const emit = defineEmits(["go-universe"]);
@@ -13,6 +14,13 @@ const data = ref(null);
 const loading = ref(false);
 const err = ref("");
 const year = namAmLichHienTai();
+let dataLuot = 0;
+let rhythmLuot = 0;
+
+const NHAN_CUNG = {
+  "Nô Bộc": "Cộng sự",
+  "(phụ tinh)": "Sao phụ",
+};
 
 const HANH_CLS = { thuy: "hanh-thuy", moc: "hanh-moc", hoa: "hanh-hoa", tho: "hanh-tho", kim: "hanh-kim" };
 function hcls(s) {
@@ -21,13 +29,29 @@ function hcls(s) {
 }
 const HOA_CLS = { "Lộc": "hoa-loc", "Quyền": "hoa-quyen", "Khoa": "hoa-khoa", "Kỵ": "hoa-ky" };
 
+function _errText(e) {
+  return e?.status ? e.message : loiDeHieu(0);
+}
+
 async function load() {
   const at = activeBirthDatetime.value;
   if (!at) { err.value = "Chưa có ngày sinh — vào tab Hồ sơ chọn 'Bản thân' trước."; return; }
+  const cuaLuot = ++dataLuot;
   loading.value = true; err.value = "";
-  try { data.value = await getNatalUniverse({ at, year }); }
-  catch (e) { err.value = e?.message || String(e); }
-  finally { loading.value = false; }
+  try {
+    const res = await getNatalUniverse({ at, year });
+    if (cuaLuot !== dataLuot) return;
+    if (!res || typeof res !== "object" || Array.isArray(res) || !res.dia_ban) {
+      err.value = loiDeHieu(500);
+      data.value = null;
+      return;
+    }
+    data.value = res;
+  } catch (e) {
+    if (cuaLuot === dataLuot) err.value = _errText(e);
+  } finally {
+    if (cuaLuot === dataLuot) loading.value = false;
+  }
 }
 
 // 🧭 Nhịp tháng (lưu nguyệt) — la bàn chú-ý, đa năm, load on click
@@ -38,15 +62,42 @@ const selYear = ref(null);
 async function loadRhythm() {
   const at = activeBirthDatetime.value;
   if (!at) { rErr.value = "Chưa có ngày sinh — vào tab Hồ sơ chọn 'Bản thân' trước."; return; }
+  const cuaLuot = ++rhythmLuot;
   rLoading.value = true; rErr.value = "";
   try {
-    rhythm.value = await getLuuNguyet({ at, yearStart: year, yearEnd: year + 5 });
-    selYear.value = rhythm.value?.years?.[0]?.year ?? year;
-  } catch (e) { rErr.value = e?.message || String(e); }
-  finally { rLoading.value = false; }
+    const res = await getLuuNguyet({ at, yearStart: year, yearEnd: year + 5 });
+    if (cuaLuot !== rhythmLuot) return;
+    if (!res || typeof res !== "object" || Array.isArray(res) || !Array.isArray(res.years)) {
+      rErr.value = loiDeHieu(500);
+      rhythm.value = null;
+      selYear.value = null;
+      return;
+    }
+    rhythm.value = res;
+    selYear.value = res.years[0]?.year ?? year;
+  } catch (e) {
+    if (cuaLuot === rhythmLuot) rErr.value = _errText(e);
+  } finally {
+    if (cuaLuot === rhythmLuot) rLoading.value = false;
+  }
 }
 const selYearData = computed(() => rhythm.value?.years?.find((y) => y.year === selYear.value) || null);
-function pal(h) { return h && h.palace ? h.palace : "—"; }
+function pal(h) {
+  const raw = String(h?.palace || "").trim();
+  return NHAN_CUNG[raw] || raw || "—";
+}
+
+watch(activeBirthDatetime, () => {
+  dataLuot += 1;
+  rhythmLuot += 1;
+  data.value = null;
+  loading.value = false;
+  err.value = "";
+  rhythm.value = null;
+  rLoading.value = false;
+  rErr.value = "";
+  selYear.value = null;
+});
 </script>
 
 <template>
@@ -110,7 +161,7 @@ function pal(h) { return h && h.palace ? h.palace : "—"; }
         <b class="ds-txt-ky">Kỵ</b> = nút thắt phía trong. Đây là <i>la bàn chú-ý</i> — tháng này nên
         để tâm vào đâu — <b>không phải bói kết cục</b> (soi mịn chỉ dịch tiêu điểm, không co độ bất định).
       </p>
-      <p v-if="rErr" class="ds-err">{{ rErr }}</p>
+      <p v-if="rErr" class="ds-err" role="alert">{{ rErr }}</p>
 
       <div v-if="rhythm">
         <div class="ds-years">
