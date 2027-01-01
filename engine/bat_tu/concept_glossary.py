@@ -613,8 +613,8 @@ GLOSSARY: dict[str, ConceptDef] = {
         chu_han="从财",
         nghia_co_ban=(
             "Nhật chủ vô căn + Tài cực vượng (lộ trên Can) → tòng theo Tài. "
-            "Dụng thần: Thực Thương + Tài. Vận tốt: Tài + Thực Thương. "
-            "Vận xấu: Tỷ Kiếp + Ấn (vì phá Tài)."
+            "Dụng thần: Thực Thương + Tài. Giai đoạn thuận nhịp: Tài + Thực Thương. "
+            "Giai đoạn dễ lệch nhịp: Tỷ Kiếp + Ấn (vì làm gián đoạn mạch Tài)."
         ),
         trich_sach=[
             {
@@ -636,7 +636,7 @@ GLOSSARY: dict[str, ConceptDef] = {
         chu_han="从杀",
         nghia_co_ban=(
             "Nhật chủ cô yếu vô căn + Quan Sát cực vượng → tòng theo Sát. "
-            "Dụng thần: Tài + Quan Sát. Kỵ: Ấn (vì Ấn cứu thân chống Sát = phản đồ)."
+            "Dụng thần: Tài + Quan Sát. Cần tiết chế: Ấn (vì kéo ngược dòng thuận khi Nhật chủ đang đi theo lực áp lực chính)."
         ),
         trich_sach=[
             {
@@ -677,8 +677,8 @@ GLOSSARY: dict[str, ConceptDef] = {
         ten_han_viet="Tòng Cường",
         chu_han="从强",
         nghia_co_ban=(
-            "Ấn + Kiếp đều vượng (Mẹ + Anh em đều mạnh) → tòng theo cường thần. "
-            "Dụng thần: Ấn + Tỷ Kiếp. Kỵ: Thực Thương + Tài Quan."
+            "Ấn + Kiếp đều vượng (nền nâng đỡ + lực đồng hành đều mạnh) → tòng theo cường thần. "
+            "Dụng thần: Ấn + Tỷ Kiếp. Cần tiết chế: Thực Thương + Tài Quan."
         ),
         trich_sach=[
             {
@@ -699,8 +699,8 @@ GLOSSARY: dict[str, ConceptDef] = {
         chu_han="中和",
         nghia_co_ban=(
             "Cốt tủy Tử Bình — lá số cân bằng Ngũ Hành, không thiên lệch. "
-            "Người trung hòa: tâm chính trực, hiếu lễ không kiêu, an nhàn ít hiềm trở. "
-            "Trung hòa CHÍNH KHÍ = đắc phú quý tự nhiên."
+            "Người trung hòa: tâm ngay thẳng, điềm đạm không kiêu, dễ giữ nhịp sống ổn định ít hiềm trở. "
+            "Trung hòa chính khí là thế cân bằng bền, dễ tạo nền vững lâu dài."
         ),
         han_viet_explained="**Trung (中)** = giữa. **Hòa (和)** = hòa hợp.",
         trich_sach=[
@@ -724,10 +724,11 @@ GLOSSARY: dict[str, ConceptDef] = {
         chu_han="病药",
         nghia_co_ban=(
             "Nguyên lý cốt lõi: 'Hữu bệnh phương vi quý, vô thương bát thị kỳ' — "
-            "có bệnh có thuốc chữa mới là quý; không bệnh không thuốc thì hoạ phúc khó đoán. "
-            "Lá số có khuyết nhưng có thần CHẾ được → vẫn cát."
+            "có điểm lệch rõ và có yếu tố điều tiết đi kèm thì dễ đọc cấu trúc cân bằng hơn. "
+            "Lá số có khuyết nhưng có yếu tố điều tiết được → dễ lập lại cân bằng "
+            "(cách ví von 'bệnh–thuốc' chỉ mô tả cấu trúc ngũ hành, không phải chẩn đoán y khoa)."
         ),
-        han_viet_explained="**Bệnh (病)** = khuyết. **Thuốc (药)** = thần chế khuyết.",
+        han_viet_explained="**Bệnh (病)** = điểm lệch/khuyết. **Thuốc (药)** = yếu tố điều tiết (ẩn dụ cấu trúc, không phải y khoa).",
         trich_sach=[
             {
                 "sach": "Trích Thiên Tủy chương 18",
@@ -747,8 +748,8 @@ GLOSSARY: dict[str, ConceptDef] = {
         chu_han="原流",
         nghia_co_ban=(
             "Khí lưu thông trong lá số — vượng thần nguồn chảy đến đâu? "
-            "Khởi tại Tỷ Kiếp kết thúc tại Tài Quan = hỉ. Khởi tại Tài Quan kết thúc "
-            "tại Tỷ Kiếp = kỳ. Lưu thông sinh hóa thì cát."
+            "Khởi tại Tỷ Kiếp kết thúc tại Tài Quan = thuận mạch hơn. Khởi tại Tài Quan kết thúc "
+            "tại Tỷ Kiếp = dễ nghẽn nhịp hơn. Lưu thông sinh hóa giúp lá số vận hành êm."
         ),
         han_viet_explained=(
             "**Nguyên (原)** = nguồn. **Lưu (流)** = chảy — khí chảy từ nguồn đến đâu."
