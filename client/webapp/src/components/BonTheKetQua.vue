@@ -439,9 +439,9 @@ function moNguonThe(the) {
     ? hienTenCung(trichThat).replace(/\*\*([^\n]+?)\*\*/g, "$1")
     : (Array.isArray(the?.tom_tat) ? the.tom_tat.map((y) => hienTenCung(y).replace(/\*\*([^\n]+?)\*\*/g, "$1")).join(" ") : "");
   const quoteLabel = trichThat
-    ? (tdg.la_nguyen_van
+    ? (tdg.la_nguyen_van === true
         ? "Trích dẫn nguồn sách cổ đối chiếu"
-        : (nguonTrich.startsWith("Toàn Thư quyển 1")
+        : (tdg.nguon_loai === "ban_do_14_sao"
             ? "Căn cứ từ bản đồ 14 sao gốc (Toàn Thư)"
             : "Nội dung tổng hợp đối chiếu (không phải nguyên văn cổ thư)"))
     : "Tóm tắt đang xem (không phải nguyên văn cổ thư)";
