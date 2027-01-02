@@ -744,13 +744,32 @@ def sky_now(
     """
     dt_utc = None
     if at:
-        cleaned = at.replace("Z", "+00:00")
-        dt_utc = datetime.fromisoformat(cleaned)
-        if dt_utc.tzinfo is None:
-            dt_utc = dt_utc.replace(tzinfo=timezone.utc)
-        else:
-            dt_utc = dt_utc.astimezone(timezone.utc)
-    return calculate_sky_chart(dt_utc=dt_utc, lat=lat, lon=lon).to_dict()
+        cleaned = at.strip()
+        if not cleaned:
+            raise HTTPException(
+                status_code=422,
+                detail="Thời điểm 'at' không hợp lệ (định dạng ISO 8601, ví dụ: 2026-05-10T15:00:00Z).",
+            )
+        if cleaned.endswith(("Z", "z")):
+            cleaned = cleaned[:-1] + "+00:00"
+        try:
+            dt_utc = datetime.fromisoformat(cleaned)
+            if dt_utc.tzinfo is None:
+                dt_utc = dt_utc.replace(tzinfo=timezone.utc)
+            else:
+                dt_utc = dt_utc.astimezone(timezone.utc)
+        except (ValueError, OverflowError) as exc:
+            raise HTTPException(
+                status_code=422,
+                detail="Thời điểm 'at' không hợp lệ (định dạng ISO 8601, ví dụ: 2026-05-10T15:00:00Z).",
+            ) from exc
+    try:
+        return calculate_sky_chart(dt_utc=dt_utc, lat=lat, lon=lon).to_dict()
+    except (ValueError, OverflowError) as exc:
+        raise HTTPException(
+            status_code=422,
+            detail="Thời điểm 'at' nằm ngoài phạm vi lịch thiên văn hỗ trợ.",
+        ) from exc
 
 
 @app.get("/api/natal-universe")
@@ -2093,6 +2112,16 @@ def _is_gender_error(exc: Exception) -> bool:
     return isinstance(exc, ValueError) and str(exc).startswith("gender must be ")
 
 
+def _validate_gender_alias(v: object) -> str:
+    """Chuẩn hóa giới tính NFC (nam/male/m hoặc nữ/nu/female/f); từ chối giá trị lạ."""
+    g = normalize_gender_nfc(v)
+    if g in ("nam", "male", "m"):
+        return "nam"
+    if g in ("nữ", "nu", "female", "f"):
+        return "nữ"
+    raise ValueError("Giới tính chỉ nhận 'nam' hoặc 'nữ'.")
+
+
 @app.post("/api/bat-tu/cast")
 def bat_tu_cast(request: BatTuCastRequest, caller: dict = Depends(require_caller)) -> dict[str, object]:
     """Cast a Bát Tự chart (Tứ trụ + Thập thần + Ngũ hành balance)."""
@@ -2124,7 +2153,7 @@ class BatTuLuanGiaiRequest(BaseModel):
     birth_datetime_local: str
     timezone: str = "Asia/Ho_Chi_Minh"
     gender: str = "nam"
-    current_age: int | None = None  # for Đại Vận current cycle detection
+    current_age: int | None = Field(default=None, ge=0, le=150)  # for Đại Vận current cycle detection
     # Nơi sinh (tuỳ chọn): có thì trụ giờ tính theo giờ mặt trời thật, như cổng /api/bat-tu/cast.
     birth_province: str | None = None
     birth_longitude: float | None = None
@@ -2136,7 +2165,7 @@ class BatTuLuuNienRequest(BaseModel):
     birth_datetime_local: str
     timezone: str = "Asia/Ho_Chi_Minh"
     gender: str = "nam"
-    current_age: int | None = None
+    current_age: int | None = Field(default=None, ge=0, le=150)
     target_year: int | None = Field(default=None, ge=1900, le=2100)  # default = current year
     include_luu_nguyet: bool = True
     # Nơi sinh (tuỳ chọn): có thì trụ giờ tính theo giờ mặt trời thật, như cổng /api/bat-tu/cast.
@@ -2249,10 +2278,10 @@ def bat_tu_hon_nhan(request: BatTuLifeDomainRequest) -> dict[str, object]:
 
 
 class GieoDuyenProfileRequest(BaseModel):
-    birth_year: int
+    birth_year: int = Field(ge=1800, le=2200)
     gender: str = "nam"
 
-    _norm_gender = field_validator("gender", mode="before")(normalize_gender_nfc)
+    _norm_gender = field_validator("gender", mode="before")(_validate_gender_alias)
 
 
 class CompatibleYearsRequest(BaseModel):
@@ -2526,7 +2555,7 @@ class BatTuBaoMenhPDFRequest(BaseModel):
     birth_datetime_local: str
     timezone: str = "Asia/Ho_Chi_Minh"
     gender: str = "nam"
-    current_age: int | None = None
+    current_age: int | None = Field(default=None, ge=0, le=150)
 
     _norm_gender = field_validator("gender", mode="before")(normalize_gender_nfc)
 
@@ -2640,7 +2669,7 @@ class HaLacLuanGiaiRequest(BaseModel):
     birth_datetime_local: str
     timezone: str = "Asia/Ho_Chi_Minh"
     gender: str = "nam"
-    current_age: int | None = None
+    current_age: int | None = Field(default=None, ge=0, le=150)
 
     _norm_gender = field_validator("gender", mode="before")(normalize_gender_nfc)
 
@@ -3096,6 +3125,10 @@ def dong_y_ngu_van_luc_khi(request: MonthlyHealthRequest) -> dict[str, object]:
     from engine.bat_tu.constants import STEM_ELEMENT as SE
 
     try:
+        _validate_gender_alias(request.gender)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail="Giới tính chỉ nhận 'nam' hoặc 'nữ'.") from exc
+    try:
         base = extract_tu_tru(request.birth_datetime_local, _normalize_timezone(request.timezone))
     except (ValueError, KeyError, OverflowError) as exc:
         raise HTTPException(status_code=422, detail="Ngày giờ sinh hoặc múi giờ không hợp lệ.") from exc
@@ -3333,7 +3366,7 @@ class SucKhoeSauRequest(BaseModel):
     timezone: str = "Asia/Ho_Chi_Minh"
     gender: Literal["nam", "nữ"] = "nam"
     chan_thuong: str = ""
-    current_age: int | None = None
+    current_age: int | None = Field(default=None, ge=0, le=150)
 
     _norm_gender = field_validator("gender", mode="before")(normalize_gender_nfc)
 
@@ -3470,7 +3503,16 @@ def bat_tu_khong_gio_sinh(request: BatTuKhongGioSinhRequest) -> dict[str, object
             include_ha_lac=request.include_ha_lac,
         )
     except (ValueError, OverflowError) as exc:
-        raise HTTPException(status_code=400, detail=str(exc)) from exc
+        msg = str(exc)
+        if _is_gender_error(exc):
+            detail = "Giới tính chỉ nhận 'nam' hoặc 'nữ'."
+        elif "Múi giờ" in msg:
+            detail = "Múi giờ không hợp lệ."
+        elif "Năm sinh" in msg:
+            detail = "Năm sinh nằm ngoài phạm vi hỗ trợ (0002–9998)."
+        else:
+            detail = "Ngày sinh không hợp lệ (định dạng YYYY-MM-DD, ví dụ: 1990-03-14)."
+        raise HTTPException(status_code=422, detail=detail) from exc
 
 
 @app.post("/api/ha-lac/luan-giai-sau")

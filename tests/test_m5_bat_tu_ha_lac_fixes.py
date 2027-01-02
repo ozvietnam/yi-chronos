@@ -376,13 +376,13 @@ def test_api_khong_gio_sinh_endpoint_and_validation():
         assert r_clean.json()["invariant_pillars"]["month"]["is_invariant"] is True, (tz, d_clean)
 
     bad = client.post("/api/bat-tu/khong-gio-sinh", json={"birth_date": "1990/03/14", "gender": "nam"})
-    assert bad.status_code == 400
+    assert bad.status_code == 422
     bad_trail = client.post("/api/bat-tu/khong-gio-sinh", json={"birth_date": "1990-03-14abc", "gender": "nam"})
-    assert bad_trail.status_code == 400
+    assert bad_trail.status_code == 422
     bad_year_low = client.post("/api/bat-tu/khong-gio-sinh", json={"birth_date": "0001-01-01", "gender": "nam"})
-    assert bad_year_low.status_code == 400
+    assert bad_year_low.status_code == 422
     bad_year_high = client.post("/api/bat-tu/khong-gio-sinh", json={"birth_date": "9999-12-31", "gender": "nam"})
-    assert bad_year_high.status_code == 400
+    assert bad_year_high.status_code == 422
     bad_tz = client.post("/api/bat-tu/khong-gio-sinh", json={"birth_date": "1990-03-14", "gender": "nam", "timezone": "Mars/Olympus"})
-    assert bad_tz.status_code == 400
+    assert bad_tz.status_code == 422
 
