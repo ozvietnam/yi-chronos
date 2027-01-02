@@ -642,7 +642,7 @@ const sk = computed(() => data.value?.suc_khoe_sau);
   border: 1px solid var(--read-border);
   text-align: center;
 }
-.hp-snapshot-grid small { display: block; color: var(--read-text-dim); font-size: 11px; }
+.hp-snapshot-grid small { display: block; color: var(--read-text-dim); font-size: 12px; }
 .hp-snapshot-grid strong { display: block; margin-top: 4px; color: var(--read-heading); font-size: 15px; }
 .hp-snapshot-grid strong[data-strength="yếu"] { color: var(--hanh-hoa); }
 .hp-snapshot-grid strong[data-strength="vừa"] { color: var(--hanh-tho); }
@@ -651,7 +651,7 @@ const sk = computed(() => data.value?.suc_khoe_sau);
 .hp-chan-thuong { border-left-color: var(--hanh-hoa); }
 .hp-ct-input { font-size: 14px; color: var(--read-han); }
 .hp-tag {
-  font-size: 11px; padding: 2px 8px; margin: 0 6px; border-radius: 3px;
+  font-size: 12px; padding: 2px 8px; margin: 0 6px; border-radius: 3px;
   background: var(--read-overlay-hover); color: var(--read-bg); font-weight: 600;
 }
 .hp-empty { font-style: italic; color: var(--read-text-dim); }
@@ -715,7 +715,7 @@ const sk = computed(() => data.value?.suc_khoe_sau);
   background: var(--read-bg-soft); padding: 10px; border-radius: 4px; text-align: center;
   border: 1px solid var(--read-border);
 }
-.hp-ad-grid small { display: block; color: var(--read-text-dim); font-size: 11px; }
+.hp-ad-grid small { display: block; color: var(--read-text-dim); font-size: 12px; }
 .hp-ad-grid strong { display: block; color: var(--read-heading); font-size: 16px; margin: 4px 0; }
 .hp-ad-grid em { font-size: 12px; color: var(--read-text-soft); }
 .hp-ad-base-rate {
@@ -735,7 +735,7 @@ const sk = computed(() => data.value?.suc_khoe_sau);
   border-radius: 3px;
   background: var(--read-cite-bg);
   color: var(--read-text);
-  font-size: 11.5px;
+  font-size: 12px;
 }
 .hp-ad-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
 .hp-ad-cols h5 { color: var(--read-jade-soft); font-size: 13px; margin: 4px 0; }
@@ -791,18 +791,18 @@ const sk = computed(() => data.value?.suc_khoe_sau);
 .hp-month-cell[data-level="🔴"] { border-left-color: var(--hanh-hoa); background: var(--read-vermilion-soft); }
 .hp-month-head { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
 .hp-month-head strong { color: var(--read-heading); font-size: 14px; }
-.hp-month-head small { color: var(--read-text-dim); font-size: 11px; }
+.hp-month-head small { color: var(--read-text-dim); font-size: 12px; }
 .hp-month-lvl { font-size: 16px; }
 .hp-month-can-chi { color: var(--read-han); font-size: 13px; margin-bottom: 4px; }
 .hp-month-meaning { color: var(--read-text); margin-bottom: 4px; font-size: 12px; }
-.hp-month-tang { color: var(--read-jade-soft); font-size: 11px; margin-bottom: 2px; }
-.hp-month-ts { font-size: 11px; }
+.hp-month-tang { color: var(--read-jade-soft); font-size: 12px; margin-bottom: 2px; }
+.hp-month-ts { font-size: 12px; }
 .hp-month-ts code { background: var(--read-cite-bg); color: var(--read-heading); padding: 1px 6px; border-radius: 3px; }
 .hp-month-cross {
   margin-top: 6px; padding: 6px 8px; background: var(--read-vermilion-soft);
-  border-left: 2px solid var(--read-vermilion); font-size: 11px; color: var(--read-vermilion-text);
+  border-left: 2px solid var(--read-vermilion); font-size: 12px; color: var(--read-vermilion-text);
 }
-.hp-month-detail { margin-top: 6px; font-size: 11px; }
+.hp-month-detail { margin-top: 6px; font-size: 12px; }
 .hp-month-detail summary { cursor: pointer; color: var(--read-han); }
 .hp-month-detail ul { padding-left: 16px; margin: 4px 0; }
 .hp-month-detail li { margin: 2px 0; }
@@ -871,7 +871,7 @@ const sk = computed(() => data.value?.suc_khoe_sau);
 }
 .hp-dual-card .hp-dual-kicker {
   margin: 0 0 6px;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.03em;
   text-transform: uppercase;
