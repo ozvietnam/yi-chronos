@@ -85,10 +85,19 @@ _HOA_LABEL: dict[str, tuple[str, str]] = {
 
 _DINH_MUI_HOA_Y: dict[str, str] = {
     "Lộc": "mở thêm cơ hội và độ thuận nếu giữ nhịp làm đều",
-    "Quyền": "thúc nhu cầu cầm lái, chủ động đặt lại luật chơi",
+    "Quyền": "thúc nhu cầu cầm lái, chủ động đặt lại cách làm",
     "Khoa": "hỗ trợ việc học hỏi, tháo rối bằng lý lẽ rõ ràng và chọn cố vấn",
-    "Kỵ": "đòi hỏi kiểm chứng kỹ lời nói, hợp đồng và kỳ vọng ngầm trước khi chốt",
+    "Kỵ": "đòi hỏi kiểm chứng kỹ lời nói, cam kết và kỳ vọng ngầm trước khi chốt",
 }
+
+_DINH_MUI_HOA_Y_TRE_EM: dict[str, str] = {
+    "Lộc": "mở thêm niềm vui học hỏi và hứng thú khi giữ nếp sinh hoạt đều",
+    "Quyền": "khuyến khích bé chủ động hơn, tự sắp xếp việc học và góc chơi của mình",
+    "Khoa": "hỗ trợ tiếp thu kiến thức, hỏi đáp rõ ràng cùng thầy cô và gia đình",
+    "Kỵ": "nhắc gia đình và bé trao đổi chậm rãi, kiểm tra lại điều chưa rõ trong học tập hay bạn bè",
+}
+
+_HOA_PRIO: dict[str, int] = {"Lộc": 0, "Kỵ": 1, "Quyền": 2, "Khoa": 3}
 
 _MAU_NUOC_DOI = re.compile(
     r"(?:"
@@ -119,11 +128,27 @@ _CUNG_CHU_DE: dict[str, str] = {
 }
 
 _CUNG_CHU_DE_TRE_EM: dict[str, str] = {
+    "dien_trach": "nề nếp sinh hoạt ở nhà và gia đình",
     "quan_loc": "việc học, khám phá và nếp tự lập",
     "no_boc": "bạn bè cùng lớp và nhóm chơi chung",
     "tai_bach": "thói quen giữ gìn đồ dùng và tiết kiệm nhỏ",
     "tu_tuc": "đam mê sáng tạo và dự án học tập",
     "phu_the": "tình bạn và cách hòa hợp với người xung quanh",
+}
+
+_HINH_TUONG_THUAN_TRE_EM: dict[str, str] = {
+    "Tử Vi": "Người đội trưởng nhỏ biết lắng nghe và chia việc công bằng cho cả nhóm",
+    "Vũ Khúc": "Sổ ghi chép ngăn nắp từng dòng, làm việc gọn và giữ nếp đều",
+    "Thái Âm": "Kính lúp tinh tế, nhận ra chi tiết nhỏ người khác bỏ sót và hay quan tâm mọi người",
+    "Tham Lang": "Ăng-ten nhạy bén với nhiều sở thích mới, dễ hòa nhập nhiều nhóm bạn và câu lạc bộ",
+    "Cự Môn": "Người đặt câu hỏi sắc sảo, nhận ra nhanh chi tiết chưa hợp lý trước khi làm tiếp",
+    "Thiên Tướng": "Người giữ công bằng cho cả nhóm và hay đỡ nhịp giúp bạn bè xung quanh",
+    "Thiên Lương": "Người anh chị chu đáo, hay quan tâm và nhìn trước điều dễ vướng khi cùng làm nhóm",
+    "Phá Quân": "Bạn nhỏ giàu ý tưởng mới, thích thử cách làm gọn và sáng tạo hơn",
+}
+
+_HINH_TUONG_QUA_TAI_TRE_EM: dict[str, str] = {
+    "Thiên Tướng": "Người đứng giữ cửa nhận hộ việc của nhiều nhóm bạn rồi quên mất phần việc của mình",
 }
 
 _CHI_ORDER: dict[str, int] = {
@@ -401,7 +426,7 @@ def _chinh_tinh_va_do_sang(
     fn_to_chi = la_so.get("fn_to_chi") or {}
     chi = str(fn_to_chi.get(ma_cung) or (o_cung or {}).get("chi") or "").strip().lower()
     chi_vi = vi_chi(chi) if chi else ""
-    ma_ds = list(chinh.get(chi) or [])
+    ma_ds = [m for m in (chinh.get(chi) or []) if isinstance(m, str) and m.strip()]
     muon = False
     if not ma_ds and o_cung and o_cung.get("sao"):
         muon = True
@@ -415,6 +440,8 @@ def _chinh_tinh_va_do_sang(
     chi_tra_sang = _DOI_CUNG.get(chi, chi) if muon else chi
     chi_tra_vi = vi_chi(chi_tra_sang) if chi_tra_sang else chi_vi
     for ma_sao in ma_ds[:2]:
+        if not isinstance(ma_sao, str) or not ma_sao.strip():
+            continue
         ten_vi = vi_star(ma_sao)
         muc = (level_at(ten_vi, chi_tra_vi) or "").strip().lower() if chi_tra_vi else ""
         nhan, giai = _NHAN_DO_SANG.get(muc, ("", ""))
@@ -458,16 +485,38 @@ def _tuan_triet_cung(la_so: dict, ma_cung: str, o_cung: dict | None) -> list[str
     return hits
 
 
-def _hinh_tuong_cho_sao(ds_sao: list[dict[str, str]], muon: bool) -> dict[str, str]:
+def _lay_hinh_tuong_cho_lua_tuoi(ten_sao: str, la_tre_em: bool) -> dict[str, Any]:
+    ht = dict(lay_hinh_tuong_sao(ten_sao) or {})
+    if la_tre_em:
+        if ten_sao in _HINH_TUONG_THUAN_TRE_EM:
+            ht["tuong_hien_dai_thuan"] = _HINH_TUONG_THUAN_TRE_EM[ten_sao]
+        if ten_sao in _HINH_TUONG_QUA_TAI_TRE_EM:
+            ht["tuong_hien_dai_qua_tai"] = _HINH_TUONG_QUA_TAI_TRE_EM[ten_sao]
+    return ht
+
+
+def _hinh_tuong_cho_sao(
+    ds_sao: list[dict[str, str]],
+    muon: bool,
+    *,
+    la_tre_em: bool = False,
+) -> dict[str, str]:
     """Tạo cặp hình tượng đời sống từ `hinh_tuong_hien_dai.json` (1 hoặc 2 sao đồng cung)."""
     if not ds_sao:
+        if la_tre_em:
+            return {
+                "thien_nhien": "Khoảng sân thoáng đón gió đổi hướng theo mùa",
+                "hien_dai_thuan": "Không gian linh hoạt dễ tùy biến theo lớp học và nhóm bạn xung quanh",
+                "hien_dai_qua_tai": "Góc học tập thiếu gọn gàng khiến bé dễ cuốn theo việc của người khác",
+                "cach_cam_lai": "Chọn trước 2 việc học hoặc chơi chính mỗi đầu tuần rồi mới nhận thêm việc mới",
+            }
         return {
             "thien_nhien": "Khoảng sân thoáng đón gió đổi hướng theo mùa",
             "hien_dai_thuan": "Không gian linh hoạt dễ tùy biến theo đúng cộng sự và bối cảnh xung quanh",
             "hien_dai_qua_tai": "Bàn làm việc thiếu vách ngăn khiến bạn dễ cuốn theo việc của người khác",
             "cach_cam_lai": "Chốt trước 2 ưu tiên của riêng mình mỗi đầu tuần rồi mới nhận thêm việc mới",
         }
-    ht1 = lay_hinh_tuong_sao(ds_sao[0]["ten"]) or {}
+    ht1 = _lay_hinh_tuong_cho_lua_tuoi(ds_sao[0]["ten"], la_tre_em)
     if len(ds_sao) == 1:
         tien_to = "Mượn lực đối diện — " if muon else ""
         return {
@@ -476,7 +525,7 @@ def _hinh_tuong_cho_sao(ds_sao: list[dict[str, str]], muon: bool) -> dict[str, s
             "hien_dai_qua_tai": str(ht1.get("tuong_hien_dai_qua_tai") or ""),
             "cach_cam_lai": str(ht1.get("cach_cam_lai") or ""),
         }
-    ht2 = lay_hinh_tuong_sao(ds_sao[1]["ten"]) or {}
+    ht2 = _lay_hinh_tuong_cho_lua_tuoi(ds_sao[1]["ten"], la_tre_em)
     tn1, tn2 = str(ht1.get("tuong_thien_nhien") or ""), str(ht2.get("tuong_thien_nhien") or "")
     hd1, hd2 = str(ht1.get("tuong_hien_dai_thuan") or ""), str(ht2.get("tuong_hien_dai_thuan") or "")
     qt1, qt2 = str(ht1.get("tuong_hien_dai_qua_tai") or ""), str(ht2.get("tuong_hien_dai_qua_tai") or "")
@@ -511,6 +560,7 @@ def _rut_trich_dan_goc(
     *,
     gender: str | None = None,
     tuoi_mu: int | None = None,
+    tuoi_duong: int | float | None = None,
     tom_tat_da_hien: list[str] | None = None,
 ) -> dict[str, Any]:
     """Rút trích dẫn nguồn gốc THẬT (khác `tom_tat`, sạch dấu `…`, trung thực `la_nguyen_van`)."""
@@ -532,7 +582,7 @@ def _rut_trich_dan_goc(
     ) -> None:
         nonlocal tier1, tier2, tier3
         cleaned = clean_tu_vi_3layer_text(raw_text, is_source_field=False)
-        filtered = loc_cau_theo_gioi_tuoi_0060(cleaned, gender, tuoi_mu)
+        filtered = loc_cau_theo_gioi_tuoi_0060(cleaned, gender, tuoi_mu, tuoi_duong)
         if not filtered or la_cau_nuoc_doi(filtered):
             return
         co_ellipsis = co_dau_ba_cham(filtered)
@@ -639,6 +689,7 @@ def _rut_trich_dan_goc(
                         "trich": cand_goc,
                         "nguon": f"Toàn Thư quyển 1, tr. {trang}",
                         "la_nguyen_van": False,
+                        "nguon_loai": "ban_do_14_sao",
                     }
 
     return {
@@ -646,6 +697,39 @@ def _rut_trich_dan_goc(
         "nguon": "Khung 12 cung Tử Vi",
         "la_nguyen_van": False,
     }
+
+
+def _noi_va(parts: list[str]) -> str:
+    if not parts:
+        return ""
+    if len(parts) == 1:
+        return parts[0]
+    if len(parts) == 2:
+        return f"{parts[0]} và {parts[1]}"
+    return f"{', '.join(parts[:-1])} và {parts[-1]}"
+
+
+def _gom_hits_theo_cung(hits: list[tuple[str, str, str]], *, kieu: str) -> list[str]:
+    """Gộp nhiều sao Lưu Hóa đồng cung thành 1 cụm tên cung, tránh lặp tên cung."""
+    theo_cung: dict[str, list[tuple[str, str]]] = {}
+    for fn_k, hoa_k, sv in hits:
+        ds = theo_cung.setdefault(fn_k, [])
+        if (hoa_k, sv) not in ds:
+            ds.append((hoa_k, sv))
+    out: list[str] = []
+    for fn_k, ds in theo_cung.items():
+        ten_cung = _ten_cung_sach(fn_k)
+        if kieu == "tai":
+            if len(ds) == 1:
+                h, s = ds[0]
+                out.append(f"Lưu Hóa {h} ({s}) tại {ten_cung}")
+            else:
+                cum_sao = _noi_va([f"Lưu Hóa {h} ({s})" for h, s in ds])
+                out.append(f"{cum_sao} cùng tại {ten_cung}")
+        else:
+            noi_ngoac = "; ".join(f"Lưu Hóa {h} — {s}" for h, s in ds)
+            out.append(f"{ten_cung} ({noi_ngoac})")
+    return out
 
 
 def _diem_roi_dinh_mui_2027(
@@ -656,54 +740,55 @@ def _diem_roi_dinh_mui_2027(
     dai_van_info: dict | None,
     *,
     la_tre_em: bool,
+    muon: bool = False,
 ) -> str:
     """Tính điểm rơi cụ thể `Đại vận 10 năm × Lưu niên Đinh Mùi 2027` (`TU_HOA_TABLE["Đinh"]`)."""
     dinh_hoa = TU_HOA_TABLE["Đinh"]  # Lộc: Thái Âm, Quyền: Thiên Đồng, Khoa: Thiên Cơ, Kỵ: Cự Môn
-    ten_sao_cung = {s["ten"] for s in ds_sao}
-    cham: list[str] = []
-    for hoa_k, star_vi in dinh_hoa.items():
-        if star_vi in ten_sao_cung:
-            cham.append(f"{star_vi} gặp Lưu Hóa {hoa_k} 2027 ({_DINH_MUI_HOA_Y[hoa_k]})")
+    hoa_y_map = _DINH_MUI_HOA_Y_TRE_EM if la_tre_em else _DINH_MUI_HOA_Y
+    fn_to_chi = la_so.get("fn_to_chi") or {}
+    chi_to_fn = {str(v).strip().lower(): k for k, v in fn_to_chi.items()}
+    chinh_map = la_so.get("chinh_tinh_per_palace") or {}
+    chi_cung = str(fn_to_chi.get(cung_chinh) or "").strip().lower()
 
-    chu_de = _chu_de_cung(cung_chinh, la_tre_em)
-    dv_txt = ""
+    ten_sao_cung = {s["ten"] for s in ds_sao if isinstance(s.get("ten"), str) and s["ten"]}
+    if not muon and chi_cung in chinh_map:
+        for ma_sao in chinh_map.get(chi_cung) or []:
+            if isinstance(ma_sao, str) and ma_sao.strip():
+                ten_sao_cung.add(vi_star(ma_sao))
+
+    cham: list[str] = []
+    for hoa_k in ("Lộc", "Kỵ", "Quyền", "Khoa"):
+        star_vi = dinh_hoa[hoa_k]
+        if star_vi in ten_sao_cung:
+            cham.append(f"{star_vi} gặp Lưu Hóa {hoa_k} 2027 ({hoa_y_map[hoa_k]})")
+
+    chu_de = _chu_de_cung(cung_chinh, la_tre_em).strip()
+    mang_txt = f"mảng {chu_de}" if chu_de else "mảng đang xem"
     if dai_van_info and dai_van_info.get("khoang_tuoi") and dai_van_info.get("cung_ten"):
         dv_txt = f"đại vận {dai_van_info['khoang_tuoi']} ({dai_van_info['cung_ten']})"
     else:
         dv_txt = "nhịp nền hiện tại"
 
     if cham:
+        if la_tre_em:
+            kieu_cham = "góp nhịp qua sao mượn từ đối cung" if muon else "góp nhịp trực tiếp"
+            return (
+                f"Năm Đinh Mùi 2027 {kieu_cham} trong {dv_txt} ở {mang_txt}: "
+                f"{'; '.join(cham)}."
+            )
+        kieu_cham = "tác động qua sao mượn từ đối cung" if muon else "tác động trực tiếp"
         return (
-            f"Năm Đinh Mùi 2027 giao thẳng với {dv_txt} ngay ở mảng {chu_de}: "
+            f"Năm Đinh Mùi 2027 {kieu_cham} trong {dv_txt} ở {mang_txt}: "
             f"{'; '.join(cham)}."
         )
 
-    # Nếu không chạm trực tiếp chính tinh của thẻ, kiểm tra cung phụ đi kèm trước,
-    # rồi mới kiểm trục tam phương tứ chính để tránh mâu thuẫn giữa hai thẻ cùng cung.
-    fn_to_chi = la_so.get("fn_to_chi") or {}
-    chi_to_fn = {str(v).strip().lower(): k for k, v in fn_to_chi.items()}
-    chinh_map = la_so.get("chinh_tinh_per_palace") or {}
-    vi_tri_dinh: list[str] = []
-    muc_tieu = {cung_chinh} | ({cung_phu} if cung_phu else set())
-    for chi_k, stars in chinh_map.items():
-        fn_k = chi_to_fn.get(str(chi_k).strip().lower())
-        if not fn_k or fn_k not in muc_tieu:
-            continue
-        for ma_sao in stars or []:
-            sv = vi_star(ma_sao)
-            for hoa_k, target_s in dinh_hoa.items():
-                if sv == target_s:
-                    vi_tri_dinh.append(f"Lưu Hóa {hoa_k} ({sv}) kích hoạt góc {_ten_cung_sach(fn_k)}")
-    if vi_tri_dinh:
-        return (
-            f"Đặt trong {dv_txt}, năm Đinh Mùi 2027 có {', '.join(vi_tri_dinh[:2])}, "
-            f"kéo theo bước rẽ rõ ở mảng {chu_de}."
-        )
-    chi_cung = str(fn_to_chi.get(cung_chinh) or "").strip().lower()
+    # Không tác động trực tiếp vào chính tinh của `cung_chinh`:
+    # mọi nhánh bên dưới đều nêu nhất quán điểm đó để không mâu thuẫn giữa 2 thẻ cùng `cung_goc`.
+    tam_phuong_hits_raw: list[tuple[int, int, int, str, str, str]] = []
     if chi_cung in _CHI_ORDER:
         idx = _CHI_ORDER[chi_cung]
-        tam_phuong_idxs = {(idx + 4) % 12, (idx + 6) % 12, (idx + 8) % 12}
-        chieu_hits: list[str] = []
+        doi_idx = (idx + 6) % 12
+        tam_phuong_idxs = {(idx + 4) % 12, doi_idx, (idx + 8) % 12}
         for chi_k, stars in chinh_map.items():
             ck = str(chi_k).strip().lower()
             if ck not in _CHI_ORDER or _CHI_ORDER[ck] not in tam_phuong_idxs:
@@ -711,48 +796,134 @@ def _diem_roi_dinh_mui_2027(
             fn_k = chi_to_fn.get(ck)
             if not fn_k:
                 continue
+            chi_ord = _CHI_ORDER[ck]
+            is_doi = 0 if chi_ord == doi_idx else 1
             for ma_sao in stars or []:
+                if not isinstance(ma_sao, str) or not ma_sao.strip():
+                    continue
                 sv = vi_star(ma_sao)
                 for hoa_k, target_s in dinh_hoa.items():
                     if sv == target_s:
-                        chieu_hits.append(f"Lưu Hóa {hoa_k} ({sv}) tại {_ten_cung_sach(fn_k)}")
-        if chieu_hits:
-            if la_tre_em:
-                return (
-                    f"Trong {dv_txt}, năm Đinh Mùi 2027 tác động nhẹ từ trục chiếu "
-                    f"({', '.join(chieu_hits[:2])}) sang mảng {chu_de}: "
-                    "ưu tiên nếp sinh hoạt đều và học hỏi qua trải nghiệm vừa sức."
-                )
+                        tam_phuong_hits_raw.append((is_doi, _HOA_PRIO.get(hoa_k, 9), chi_ord, fn_k, hoa_k, sv))
+    tam_phuong_hits_raw.sort()
+    chieu_hits_all = [(fn_k, hoa_k, sv) for _, _, _, fn_k, hoa_k, sv in tam_phuong_hits_raw]
+
+    vi_tri_raw: list[tuple[int, str, str, str]] = []
+    if cung_phu and cung_phu != cung_chinh:
+        for chi_k, stars in chinh_map.items():
+            fn_k = chi_to_fn.get(str(chi_k).strip().lower())
+            if fn_k != cung_phu:
+                continue
+            for ma_sao in stars or []:
+                if not isinstance(ma_sao, str) or not ma_sao.strip():
+                    continue
+                sv = vi_star(ma_sao)
+                for hoa_k, target_s in dinh_hoa.items():
+                    if sv == target_s:
+                        vi_tri_raw.append((_HOA_PRIO.get(hoa_k, 9), fn_k, hoa_k, sv))
+    vi_tri_raw.sort()
+    vi_tri_hits = [(fn_k, hoa_k, sv) for _, fn_k, hoa_k, sv in vi_tri_raw[:2]]
+
+    if vi_tri_hits:
+        vi_tri_txt = _noi_va(_gom_hits_theo_cung(vi_tri_hits, kieu="tai"))
+        chieu_other = [h for h in chieu_hits_all if h[0] != cung_phu][:2]
+        chieu_phu_txt = _noi_va(_gom_hits_theo_cung(chieu_other, kieu="tai")) if chieu_other else ""
+        if la_tre_em:
+            them_chieu = f" và trục chiếu ({chieu_phu_txt})" if chieu_phu_txt else ""
             return (
-                f"Trong {dv_txt}, năm Đinh Mùi 2027 không đóng trực tiếp tại chính tinh mảng {chu_de} "
-                f"nhưng chiếu lực qua {', '.join(chieu_hits[:2])} — nên giữ nền vững và rà kỹ đầu việc liên quan."
+                f"Đặt trong {dv_txt}, năm Đinh Mùi 2027 không tác động trực tiếp vào chính tinh {mang_txt}, "
+                f"nhưng góp nhịp nhẹ qua cung liên đới ({vi_tri_txt}){them_chieu}: "
+                "ưu tiên nếp sinh hoạt đều và học hỏi qua trải nghiệm vừa sức."
             )
+        them_chieu = f"; đồng thời chiếu lực qua {chieu_phu_txt}" if chieu_phu_txt else ""
+        return (
+            f"Đặt trong {dv_txt}, năm Đinh Mùi 2027 không tác động trực tiếp vào chính tinh {mang_txt}, "
+            f"nhưng tác động ở cung liên đới: {vi_tri_txt}{them_chieu} — nên giữ nền vững và rà kỹ đầu việc liên quan."
+        )
+
+    if chieu_hits_all:
+        chieu_txt = _noi_va(_gom_hits_theo_cung(chieu_hits_all[:2], kieu="tai"))
+        if la_tre_em:
+            return (
+                f"Trong {dv_txt}, năm Đinh Mùi 2027 không tác động trực tiếp vào chính tinh {mang_txt}, "
+                f"chỉ góp nhịp nhẹ từ trục chiếu ({chieu_txt}): "
+                "ưu tiên nếp sinh hoạt đều và học hỏi qua trải nghiệm vừa sức."
+            )
+        return (
+            f"Trong {dv_txt}, năm Đinh Mùi 2027 không tác động trực tiếp vào chính tinh {mang_txt}, "
+            f"nhưng chiếu lực qua {chieu_txt} — nên giữ nền vững và rà kỹ đầu việc liên quan."
+        )
+
     if la_tre_em:
         return (
-            f"Trong {dv_txt}, năm Đinh Mùi 2027 giữ nhịp nhẹ nhàng ở mảng {chu_de}: "
+            f"Trong {dv_txt}, năm Đinh Mùi 2027 giữ nhịp nhẹ nhàng ở {mang_txt}: "
             "ưu tiên nếp sinh hoạt đều và học hỏi thông qua trải nghiệm vừa sức."
         )
-    # Tìm đúng các cung trên lá số này đang đón Lưu Hóa Lộc / Lưu Hóa Kỵ Đinh Mùi 2027 (không nói chung chung)
-    diem_nong_2027: list[str] = []
-    for hoa_k in ("Lộc", "Kỵ"):
+
+    # Điểm đủ 4 Lưu Hóa Đinh Mùi 2027 trên toàn lá (ưu tiên Lộc/Kỵ trước, gộp đồng cung không lặp tên cung,
+    # kèm Quyền/Khoa khi có để không bỏ sót góc mà thẻ khác cùng cung đang nêu).
+    loc_ky_hits: list[tuple[str, str, str]] = []
+    quyen_khoa_hits: list[tuple[str, str, str]] = []
+    for hoa_k in ("Lộc", "Kỵ", "Quyền", "Khoa"):
         target_s = dinh_hoa[hoa_k]
         for chi_k, stars in chinh_map.items():
             ck = str(chi_k).strip().lower()
             fn_k = chi_to_fn.get(ck)
             if not fn_k:
                 continue
-            if any(vi_star(ma_sao) == target_s for ma_sao in (stars or [])):
-                diem_nong_2027.append(f"{_ten_cung_sach(fn_k)} (Lưu Hóa {hoa_k} — {target_s})")
+            if any(isinstance(ma_sao, str) and ma_sao.strip() and vi_star(ma_sao) == target_s for ma_sao in (stars or [])):
+                dest = loc_ky_hits if hoa_k in ("Lộc", "Kỵ") else quyen_khoa_hits
+                dest.append((fn_k, hoa_k, target_s))
                 break
-    if diem_nong_2027:
-        luong_goc = "đúng hai góc đó" if len(diem_nong_2027) == 2 else "đúng góc đó"
+
+    if loc_ky_hits or quyen_khoa_hits:
+        by_palace: dict[str, list[tuple[str, str]]] = {}
+        loc_ky_palaces: list[str] = []
+        other_palaces: list[str] = []
+        for fn_k, hoa_k, sv in loc_ky_hits:
+            if fn_k not in loc_ky_palaces:
+                loc_ky_palaces.append(fn_k)
+            by_palace.setdefault(fn_k, []).append((hoa_k, sv))
+        for fn_k, hoa_k, sv in quyen_khoa_hits:
+            if fn_k not in loc_ky_palaces and fn_k not in other_palaces:
+                other_palaces.append(fn_k)
+            by_palace.setdefault(fn_k, []).append((hoa_k, sv))
+
+        lk_parts = [
+            f"{_ten_cung_sach(fn_k)} ({'; '.join(f'Lưu Hóa {h} — {s}' for h, s in by_palace[fn_k])})"
+            for fn_k in loc_ky_palaces
+        ]
+        other_parts = [
+            f"{_ten_cung_sach(fn_k)} ({'; '.join(f'Lưu Hóa {h} — {s}' for h, s in by_palace[fn_k])})"
+            for fn_k in other_palaces
+        ]
+
+        if loc_ky_palaces:
+            n_lk_stars = len(loc_ky_hits)
+            n_lk_palaces = len(loc_ky_palaces)
+            if n_lk_stars == 2 and n_lk_palaces == 2:
+                nhan_lk = "hai góc Lưu Hóa Lộc/Kỵ nằm ở" if not quyen_khoa_hits else "hai góc có Lưu Hóa Lộc/Kỵ nằm ở"
+            elif n_lk_stars == 2 and n_lk_palaces == 1:
+                if len(by_palace[loc_ky_palaces[0]]) > 2:
+                    nhan_lk = "các điểm Lưu Hóa năm 2027 (có cả Lộc và Kỵ) cùng hội tại"
+                else:
+                    nhan_lk = "Lưu Hóa Lộc và Lưu Hóa Kỵ cùng hội tại"
+            else:
+                hoa_don = loc_ky_hits[0][1]
+                nhan_lk = f"góc Lưu Hóa {hoa_don} nằm ở"
+            mo_ta = f"trên toàn lá, {nhan_lk} {_noi_va(lk_parts)}"
+            if other_parts:
+                mo_ta = f"{mo_ta}; ngoài ra năm 2027 còn có {_noi_va(other_parts)}"
+        else:
+            nhan_khac = "góc đón Lưu Hóa năm 2027 nằm ở" if len(other_parts) == 1 else "các góc đón Lưu Hóa năm 2027 nằm ở"
+            mo_ta = f"trên toàn lá, {nhan_khac} {_noi_va(other_parts)}"
         return (
-            f"Trong {dv_txt}, năm Đinh Mùi 2027 không kích nổ trực tiếp chính tinh của mảng {chu_de} "
-            f"— điểm nhấn của năm nay nằm ở {' và '.join(diem_nong_2027)}, nên giữ nền vững và dồn lực xử lý gọn {luong_goc}."
+            f"Trong {dv_txt}, năm Đinh Mùi 2027 không tác động trực tiếp vào chính tinh của {mang_txt}; "
+            f"{mo_ta} — nên giữ nền vững và theo dõi gọn các góc liên đới."
         )
     return (
-        f"Trong {dv_txt}, năm Đinh Mùi 2027 không kích nổ trực tiếp chính tinh của mảng {chu_de} "
-        "— thích hợp củng cố nền tảng và tập trung xử lý gọn việc ở cung đang có Hóa năm (Thái Âm, Thiên Đồng, Thiên Cơ, Cự Môn)."
+        f"Trong {dv_txt}, năm Đinh Mùi 2027 không tác động trực tiếp vào chính tinh của {mang_txt} "
+        "— thích hợp củng cố nền tảng và theo dõi đều nhịp sinh hoạt ở các cung liên quan."
     )
 
 
@@ -769,6 +940,22 @@ def dung_luan_sau_0069(
     tom_tat_da_hien: list[str] | None = None,
 ) -> dict[str, Any]:
     """Sinh khối `luan_sau_0069` tất định, bám dữ kiện lá số thật cho 1 thẻ trong `bon_the`."""
+    from engine.tinh_hoa.lens_0060 import _la_so_huu_han, _la_tuoi_tre_em_duong
+
+    tuoi_duong = la_so.get("tuoi_duong")
+    dv_age_mu = (la_so.get("dai_van_hien_tai") or {}).get("age_mu")
+    tuoi_mu_xet = tuoi_mu if tuoi_mu is not None else dv_age_mu
+    la_tre_em_hieu_luc = bool(
+        la_tre_em
+        or _la_tuoi_tre_em_duong(tuoi_duong)
+        or (_la_so_huu_han(tuoi_mu_xet) and 0 < tuoi_mu_xet < 18)
+    )
+    tuoi_mu_loc = (
+        17
+        if la_tre_em_hieu_luc and (not _la_so_huu_han(tuoi_mu_xet) or tuoi_mu_xet <= 0 or tuoi_mu_xet >= 18)
+        else (int(tuoi_mu_xet) if _la_so_huu_han(tuoi_mu_xet) and tuoi_mu_xet > 0 else tuoi_mu)
+    )
+
     ds_sao, muon = _chinh_tinh_va_do_sang(la_so, cung_chinh, o_cung)
     tu_hoa = _tu_hoa_cung(la_so, cung_chinh)
     tuan_triet = _tuan_triet_cung(la_so, cung_chinh, o_cung)
@@ -783,7 +970,8 @@ def dung_luan_sau_0069(
         )
         parts.append(f"Mượn {sao_txt}" if muon else sao_txt)
     else:
-        parts.append(f"Góc {_ten_cung_sach(cung_chinh)} mở linh hoạt")
+        ten_cung_badge = _ten_cung_sach(cung_chinh).strip()
+        parts.append(f"Góc {ten_cung_badge} mở linh hoạt" if ten_cung_badge else "Góc đang xem mở linh hoạt")
     for h in tu_hoa[:2]:
         parts.append(f"{h['nhan']}")
     if tuan_triet:
@@ -793,26 +981,31 @@ def dung_luan_sau_0069(
     nen_tang_la_so = " · ".join(parts)
 
     # 2. Hình tượng đời sống hiện đại (tái sử dụng `hinh_tuong_hien_dai.json`)
-    hinh_tuong = _hinh_tuong_cho_sao(ds_sao, muon)
+    hinh_tuong = _hinh_tuong_cho_sao(ds_sao, muon, la_tre_em=la_tre_em_hieu_luc)
 
     # 3. Mạch nhân quả 3 mắt xích (KHÔNG nước đôi)
-    chu_de = _chu_de_cung(cung_chinh, la_tre_em)
+    chu_de = _chu_de_cung(cung_chinh, la_tre_em_hieu_luc).strip()
+    mang_txt = f"mảng {chu_de}" if chu_de else "mảng đang xem"
+    trong_chu_de = f"Trong {chu_de}" if chu_de else "Ở mảng đang xem"
+    tai_chu_de = f"tại {chu_de}" if chu_de else "ở mảng đang xem"
+    o_chu_de = f"Ở {chu_de}" if chu_de else "Ở mảng đang xem"
     if ds_sao:
         s0 = ds_sao[0]
         cum_sao = " đi cùng ".join(s["ten"] for s in ds_sao)
         if muon:
             goc_khi = (
-                f"Mảng {chu_de} không có chính tinh đóng sẵn nên hút lực từ đối diện ({cum_sao}"
+                f"{_upper_lead(mang_txt)} không có chính tinh đóng sẵn nên hút lực từ đối diện ({cum_sao}"
                 + (f", tại {s0['chi_vi']} ở thế {s0['nhan']}" if s0["nhan"] and s0["chi_vi"] else "")
                 + ")."
             )
         else:
+            vi_tri_sao = s0["chi_vi"] or _ten_cung_sach(cung_chinh).strip() or "cung đang xem"
             goc_khi = (
-                f"{cum_sao} đóng tại {s0['chi_vi'] or _ten_cung_sach(cung_chinh)}"
+                f"{cum_sao} đóng tại {vi_tri_sao}"
                 + (f" ở mức {s0['nhan']} — {s0['giai']}." if s0["nhan"] else ".")
             )
     else:
-        goc_khi = f"Mảng {chu_de} không có chính tinh tọa thủ, vận hành tùy theo bối cảnh sống và người đi cùng."
+        goc_khi = f"{_upper_lead(mang_txt)} không có chính tinh tọa thủ, vận hành tùy theo bối cảnh sống và người đi cùng."
     if cung_chinh == "menh" and mc_giai:
         goc_khi = f"{goc_khi} {mc_giai}"
     if tu_hoa:
@@ -823,19 +1016,35 @@ def dung_luan_sau_0069(
     muc_chinh = ds_sao[0]["muc"] if ds_sao else "bình"
     hd_thuan = _lower_lead(hinh_tuong["hien_dai_thuan"]) if hinh_tuong.get("hien_dai_thuan") else "làm chủ mạch việc"
     hd_qua_tai = _lower_lead(hinh_tuong["hien_dai_qua_tai"]) if hinh_tuong.get("hien_dai_qua_tai") else "ôm nhiều việc cùng lúc"
-    if muc_chinh in ("miếu", "vượng"):
+    if la_tre_em_hieu_luc:
+        if muc_chinh in ("miếu", "vượng"):
+            phan_xa = (
+                f"{trong_chu_de}, bé thường phản xạ nhanh và thích chủ động thử sức: "
+                f"lúc vào đúng hứng mang dáng dấp {hd_thuan}."
+            )
+        elif muc_chinh in ("hãm", "lạc"):
+            phan_xa = (
+                f"Ở thế cần rèn thêm, khi {mang_txt} gặp thử thách bé dễ tự đặt chuẩn cao "
+                "hoặc vội làm trước khi hỏi kỹ người lớn."
+            )
+        else:
+            phan_xa = (
+                f"{o_chu_de}, nhịp sinh hoạt của bé thiên về đều đặn và nhìn gương xung quanh: "
+                f"có lịch rõ thì tiến bộ chắc theo nét {hd_thuan}."
+            )
+    elif muc_chinh in ("miếu", "vượng"):
         phan_xa = (
-            f"Trong {chu_de}, phản xạ tự nhiên của bạn là bật nhanh và muốn cầm chủ động: "
+            f"{trong_chu_de}, phản xạ tự nhiên của bạn là bật nhanh và muốn cầm chủ động: "
             f"lúc vào đúng guồng mang dáng dấp {hd_thuan}."
         )
     elif muc_chinh in ("hãm", "lạc"):
         phan_xa = (
-            f"Do chính tinh ở thế cần rèn, khi áp lực tại {chu_de} tăng cao bạn dễ tự đặt chuẩn gắt, "
+            f"Do chính tinh ở thế cần rèn, khi áp lực {tai_chu_de} tăng cao bạn dễ tự đặt chuẩn gắt, "
             "gồng sức đi trước hoặc phản ứng vội trước khi kiểm chứng đủ dữ kiện."
         )
     else:
         phan_xa = (
-            f"Ở {chu_de}, nhịp hành xử của bạn theo kiểu bền bỉ và nhìn bối cảnh: "
+            f"{o_chu_de}, nhịp hành xử của bạn theo kiểu bền bỉ và nhìn bối cảnh: "
             f"có quy tắc rõ thì chạy rất chắc theo nét {hd_thuan}."
         )
     if tuan_triet:
@@ -850,12 +1059,12 @@ def dung_luan_sau_0069(
         f"Chỗ dễ vấp nhất là {hd_qua_tai}. "
         f"Hướng chuyển hóa: {cach}."
     )
-    if la_tre_em:
+    if la_tre_em_hieu_luc:
         diem_vap = (
             "Chỗ dễ mệt nhất là bị ép theo nhịp quá nhanh hoặc thiếu giờ nghỉ. "
             f"Gợi ý nuôi dưỡng: {cach}."
         )
-    elif isinstance(tuoi_mu, int) and tuoi_mu >= 56:
+    elif _la_so_huu_han(tuoi_mu_loc) and tuoi_mu_loc >= 56:
         diem_vap = (
             f"Chỗ cần giữ sức nhất là tránh gồng lâu khi {hd_qua_tai}. "
             f"Nhịp giữ bền: {cach}."
@@ -863,13 +1072,20 @@ def dung_luan_sau_0069(
 
     # 4. Điểm rơi 2027 & trích dẫn gốc thật
     diem_roi = _diem_roi_dinh_mui_2027(
-        la_so, cung_chinh, cung_phu, ds_sao, dai_van_info, la_tre_em=la_tre_em
+        la_so,
+        cung_chinh,
+        cung_phu,
+        ds_sao,
+        dai_van_info,
+        la_tre_em=la_tre_em_hieu_luc,
+        muon=muon,
     )
     trich_dan_goc = _rut_trich_dan_goc(
         o_cung,
         ds_sao,
         gender=gender,
-        tuoi_mu=tuoi_mu,
+        tuoi_mu=tuoi_mu_loc,
+        tuoi_duong=tuoi_duong,
         tom_tat_da_hien=tom_tat_da_hien,
     )
 

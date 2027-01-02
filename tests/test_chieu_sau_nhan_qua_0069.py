@@ -401,3 +401,217 @@ def test_ca409_khu_dau_ba_cham_sua_tinh_nh_va_cam_lap_tom_tat_nhan_gia():
     the_rong = tt_rong["bon_the"][0]
     assert the_rong["luan_sau_0069"]["trich_dan_goc"]["la_nguyen_van"] is False
     assert the_rong["luan_sau_0069"]["trich_dan_goc"]["trich"] not in the_rong["tom_tat"]
+
+
+def _la_so_tu_ngay_sinh(dt: str, gioi: str, *, tuoi_duong: int | None = None) -> dict:
+    from engine.tu_vi.from_birth import cast_la_so_from_birth
+
+    idx_to_chi = ["ty", "suu", "dan", "mao", "thin", "ti", "ngo", "mui", "than", "dau", "tuat", "hoi"]
+    star_map = {
+        "Tử Vi": "tu_vi", "Thiên Cơ": "thien_co", "Thái Dương": "thai_duong",
+        "Vũ Khúc": "vu_khuc", "Thiên Đồng": "thien_dong", "Liêm Trinh": "liem_trinh",
+        "Thiên Phủ": "thien_phu", "Thái Âm": "thai_am", "Tham Lang": "tham_lang",
+        "Cự Môn": "cu_mon", "Thiên Tướng": "thien_tuong", "Thiên Lương": "thien_luong",
+        "Thất Sát": "that_sat", "Phá Quân": "pha_quan",
+    }
+    can_map = {
+        "Giáp": "giap", "Ất": "at", "Bính": "binh", "Đinh": "dinh", "Mậu": "mau",
+        "Kỷ": "ky", "Canh": "canh", "Tân": "tan", "Nhâm": "nham", "Quý": "quy",
+    }
+    chi_map = {
+        "Tý": "ty", "Sửu": "suu", "Dần": "dan", "Mão": "mao", "Thìn": "thin", "Tỵ": "ti",
+        "Ngọ": "ngo", "Mùi": "mui", "Thân": "than", "Dậu": "dau", "Tuất": "tuat", "Hợi": "hoi",
+    }
+    palace_map = {
+        "Mệnh": "menh", "Huynh Đệ": "huynh_de", "Phu Thê": "phu_the", "Tử Tức": "tu_tuc",
+        "Tài Bạch": "tai_bach", "Tật Ách": "tat_ach", "Thiên Di": "thien_di", "Nô Bộc": "no_boc",
+        "Quan Lộc": "quan_loc", "Điền Trạch": "dien_trach", "Phúc Đức": "phuc_duc", "Phụ Mẫu": "phu_mau",
+    }
+    ls = cast_la_so_from_birth(birth_datetime_local=dt, gender=gioi)
+    fn_to_chi = {
+        palace_map[p["name"]]: idx_to_chi[p["branch_index"] % 12]
+        for p in (ls.get("palaces") or [])
+        if p.get("name") in palace_map
+    }
+    chinh: dict[str, list[str]] = {}
+    for sv, idx in (ls.get("chinh_tinh") or {}).items():
+        if sv in star_map:
+            chinh.setdefault(idx_to_chi[idx % 12], []).append(star_map[sv])
+    by = int(dt[:4])
+    age_mu = 2027 - by + 1
+    dv_cur = {"start_age": 1, "end_age": 10, "age_mu": age_mu, "chi": fn_to_chi.get("menh"), "fn": "menh"}
+    for d in ls.get("dai_van") or []:
+        if d.get("start_age", 999) <= age_mu <= d.get("end_age", -1):
+            bidx = d.get("branch_index")
+            chi = idx_to_chi[bidx % 12] if bidx is not None else None
+            fn = next((f for f, c in fn_to_chi.items() if c == chi), None)
+            dv_cur = {"start_age": d["start_age"], "end_age": d["end_age"], "age_mu": age_mu, "chi": chi, "fn": fn}
+            break
+    out = {
+        "can": can_map.get(ls.get("year_stem"), "giap"),
+        "chi": chi_map.get(ls.get("year_branch"), "ty"),
+        "cuc_name": ls.get("cuc_name") or "",
+        "gender": gioi,
+        "birth_year": by,
+        "fn_to_chi": fn_to_chi,
+        "chinh_tinh_per_palace": chinh,
+        "dai_van_hien_tai": dv_cur,
+    }
+    if tuoi_duong is not None:
+        out["tuoi_duong"] = tuoi_duong
+    return out
+
+
+def test_hau_2323_khong_mau_thuan_tinh_cam_nam_nay_va_sach_loi_tre_em():
+    from engine.tu_vi.public_sanitize import sanitize_tu_vi_3layer_public
+
+    bad_tone = ("kích nổ", "bước rẽ rõ", "đúng hai góc đó", "đúng góc đó")
+
+    # 1. Cặp tinh_cam (cung_phu="dien_trach") vs nam_nay (cung_phu="thien_di"/"phuc_duc") trên lá thật
+    tt_04 = dung_tom_tat(_la_so_tu_ngay_sinh("1996-04-15T14:00", "nữ"), [])
+    tc_04 = tt_04["bon_the"][2]["luan_sau_0069"]["diem_roi_2027"]
+    nn_04 = tt_04["bon_the"][3]["luan_sau_0069"]["diem_roi_2027"]
+    assert "không tác động trực tiếp" in tc_04 and "Cự Môn" in tc_04 and "Điền Trạch" in tc_04
+    assert "không tác động trực tiếp" in nn_04 and "Điền Trạch (Lưu Hóa Kỵ — Cự Môn)" in nn_04
+
+    tt_1008 = dung_tom_tat(_la_so_tu_ngay_sinh("1996-10-15T08:00", "nữ"), [])
+    tc_1008 = tt_1008["bon_the"][2]["luan_sau_0069"]["diem_roi_2027"]
+    nn_1008 = tt_1008["bon_the"][3]["luan_sau_0069"]["diem_roi_2027"]
+    assert "Lưu Hóa Quyền (Thiên Đồng) tại Điền Trạch" in tc_1008
+    assert "Điền Trạch (Lưu Hóa Quyền — Thiên Đồng)" in nn_1008
+
+    # Hai sao đồng cung ở Thiên Di (Khoa + Kỵ): không lặp tên cung "Thiên Di"
+    tt_1002 = dung_tom_tat(_la_so_tu_ngay_sinh("1996-10-15T02:00", "nữ"), [])
+    tc_1002 = tt_1002["bon_the"][2]["luan_sau_0069"]["diem_roi_2027"]
+    nn_1002 = tt_1002["bon_the"][3]["luan_sau_0069"]["diem_roi_2027"]
+    assert tc_1002.count("Thiên Di") == 1
+    assert nn_1002.count("Thiên Di") == 1
+    assert "cùng tại Thiên Di" in nn_1002
+    # Đối cung (+6, Quan Lộc) ưu tiên trước tam hợp (Thiên Di)
+    assert tc_1002.index("Quan Lộc") < tc_1002.index("Thiên Di")
+
+    for dr in (tc_04, nn_04, tc_1008, nn_1008, tc_1002, nn_1002):
+        for w in bad_tone:
+            assert w not in dr.lower(), f"Còn cụm {w!r} trong {dr!r}"
+
+    # 2. Trẻ em < 18 sạch từ người lớn trên MỌI nhánh (cham, cung_phu, chieu_hits, fallback) và gọi trực tiếp
+    tu_cam_tre = (
+        "hợp đồng", "luật chơi", "đàm phán", "chuyển việc", "tài chính lớn",
+        "sự nghiệp", "hôn nhân", "kỹ sư kiểm thử", "tài sản dài hạn",
+    )
+    ls_child_branches = {
+        "can": "mau", "chi": "tuat", "cuc": "tho_ngu_cuc", "gender": "nam",
+        "menh_palace": "ty",
+        "fn_to_chi": {
+            "menh": "ty",         # cham trực tiếp Cự Môn (Kỵ)
+            "phu_mau": "suu",     # cung_phu có Thiên Đồng (Quyền)
+            "quan_loc": "mao",    # không cham, không chieu -> fallback
+            "dien_trach": "thin", # chieu tới từ Tuất (+6) có Thiên Cơ (Khoa)
+            "phu_the": "tuat",
+            "tai_bach": "dan",
+        },
+        "chinh_tinh_per_palace": {
+            "ty": ["cu_mon"],
+            "suu": ["thien_dong"],
+            "tuat": ["thien_co"],
+        },
+        "dai_van_hien_tai": {"start_age": 3, "end_age": 12, "age_mu": 10, "fn": "menh"},
+    }
+    dv_c = {"khoang_tuoi": "3–12 tuổi", "cung_ten": "Mệnh"}
+    for c_chinh, c_phu in (
+        ("menh", None),           # cham
+        ("tai_bach", "phu_mau"),  # cung_phu
+        ("dien_trach", None),     # chieu_hits + dien_trach topic
+        ("quan_loc", None),       # fallback
+    ):
+        kq = dung_luan_sau_0069(ls_child_branches, c_chinh, c_phu, None, dv_c, gender="nam")
+        blob = str(kq).lower()
+        for w in tu_cam_tre:
+            assert w not in blob, f"Lọt từ người lớn {w!r} ở nhánh ({c_chinh}, {c_phu}): {blob}"
+    assert "nề nếp sinh hoạt ở nhà và gia đình" in dung_luan_sau_0069(
+        ls_child_branches, "dien_trach", None, None, dv_c, gender="nam"
+    )["mach_nhan_qua"]["phan_xa"]
+
+    for dt, g, td in (
+        ("2018-06-01T09:00", "nam", None),
+        ("2018-02-15T10:00", "nữ", None),
+        ("2010-12-31T12:00", "nam", 16),
+    ):
+        ls_tre = _la_so_tu_ngay_sinh(dt, g, tuoi_duong=td)
+        dv_t = ls_tre["dai_van_hien_tai"]
+        dv_t_info = {"khoang_tuoi": f"{dv_t['start_age']}–{dv_t['end_age']} tuổi", "cung_ten": "Mệnh"}
+        for c_chinh in ("menh", "quan_loc", "phu_the", "dien_trach"):
+            kq = dung_luan_sau_0069(ls_tre, c_chinh, "dien_trach", None, dv_t_info, gender=g)
+            blob = str(kq).lower()
+            for w in tu_cam_tre:
+                assert w not in blob, f"Lọt {w!r} ở {dt} {c_chinh}"
+
+    # Tương thích #2311: tuoi_mu=0 hoặc -1 (không có tuoi_duong) KHÔNG tự khóa trẻ em
+    kq_zero = dung_luan_sau_0069(
+        {**ls_child_branches, "dai_van_hien_tai": {"start_age": 30, "end_age": 39, "age_mu": 0, "fn": "menh"}},
+        "menh", None, None, None, tuoi_mu=0,
+    )
+    assert "Gợi ý nuôi dưỡng:" not in kq_zero["mach_nhan_qua"]["diem_vap_va_chuyen_hoa"]
+
+    # 3. Gộp đồng cung, guard None/123, cung_chinh="", fallback 1 sao, ưu tiên đối cung + Lộc/Kỵ, nguon_loai
+    ls_edge = {
+        "can": "binh", "chi": "ty", "cuc": "thuy_nhi_cuc", "gender": "nữ",
+        "fn_to_chi": {
+            "menh": "mao",
+            "quan_loc": "dan",   # ngoài tam phương của Mão
+            "phuc_duc": "suu",   # ngoài tam phương của Mão
+            "tai_bach": "mui",   # tam hợp (+4) với Mão
+            "thien_di": "dau",   # đối cung (+6) với Mão
+            "phu_the": "hoi",    # tam hợp (+8) với Mão
+        },
+        "chinh_tinh_per_palace": {
+            "mao": [None, 123],
+            "dan": ["thien_dong", "cu_mon"],
+            "suu": ["thai_am"],
+        },
+    }
+    kq_dong_cung = dung_luan_sau_0069(ls_edge, "menh", None, None, None)
+    assert "Quan Lộc (Lưu Hóa Kỵ — Cự Môn; Lưu Hóa Quyền — Thiên Đồng)" in kq_dong_cung["diem_roi_2027"]
+    assert kq_dong_cung["diem_roi_2027"].count("Quan Lộc") == 1
+    assert "đúng hai góc đó" not in kq_dong_cung["diem_roi_2027"]
+
+    kq_1_sao = dung_luan_sau_0069(
+        {**ls_edge, "chinh_tinh_per_palace": {"mao": [None], "suu": ["thai_am"]}},
+        "menh", None, None, None,
+    )
+    assert "góc Lưu Hóa Lộc nằm ở Phúc Đức (Lưu Hóa Lộc — Thái Âm)" in kq_1_sao["diem_roi_2027"]
+    assert "đúng hai góc đó" not in kq_1_sao["diem_roi_2027"]
+    assert "toàn lá, góc Lưu Hóa Lộc toàn lá" not in kq_1_sao["diem_roi_2027"]
+
+    kq_rong_cung = dung_luan_sau_0069(ls_edge, "", None, None, None)
+    assert "của mảng  —" not in kq_rong_cung["diem_roi_2027"]
+    assert "  " not in kq_rong_cung["diem_roi_2027"]
+    assert "  " not in kq_rong_cung["mach_nhan_qua"]["goc_khi"]
+
+    # Ưu tiên đối cung (+6) và Lộc/Kỵ trước khi cắt chieu_hits[:2]
+    ls_prio = {
+        "can": "binh", "chi": "ty", "cuc": "thuy_nhi_cuc", "gender": "nam",
+        "fn_to_chi": {"menh": "mao", "tai_bach": "mui", "phu_the": "hoi", "thien_di": "dau"},
+        "chinh_tinh_per_palace": {
+            "mui": ["thien_co"],    # chèn trước: tam hợp Khoa
+            "hoi": ["thien_dong"],  # tam hợp Quyền
+            "dau": ["thai_am"],     # chèn sau: đối cung Lộc
+        },
+    }
+    dr_prio = dung_luan_sau_0069(
+        {**ls_prio, "chinh_tinh_per_palace": {**ls_prio["chinh_tinh_per_palace"], "hoi": ["cu_mon"]}},
+        "menh", None, None, None,
+    )["diem_roi_2027"]
+    assert "Thiên Di" in dr_prio and "Phu Thê" in dr_prio and "Tài Bạch" not in dr_prio
+    assert dr_prio.index("Thiên Di") < dr_prio.index("Phu Thê")
+
+    # nguon_loai == "ban_do_14_sao" ở nhánh dự phòng goc_khi.json và giữ nguyên qua sanitize_tu_vi_3layer_public
+    kq_goc = dung_luan_sau_0069(
+        {"can": "binh", "chi": "ty", "cuc_name": "Thủy Nhị Cục", "fn_to_chi": {"tai_bach": "dan"}, "chinh_tinh_per_palace": {"dan": ["thien_luong"]}},
+        "tai_bach", None, None, None, tom_tat_da_hien=[],
+    )
+    assert kq_goc["trich_dan_goc"]["la_nguyen_van"] is False
+    assert kq_goc["trich_dan_goc"]["nguon_loai"] == "ban_do_14_sao"
+    san_goc = sanitize_tu_vi_3layer_public(kq_goc["trich_dan_goc"])
+    assert san_goc["nguon_loai"] == "ban_do_14_sao"
+    assert san_goc["nguon"] == "Toàn Thư"
