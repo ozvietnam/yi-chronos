@@ -1056,4 +1056,149 @@ describe("LocalSelfMirrorStudio (100% cục bộ · 0 byte tải lên)", () => {
       vi.resetModules();
     }
   });
+
+  it("hiển thị thật trích dẫn Thái Thanh trong [data-test='deep-portrait-0069'] khi khớp điều kiện và mở trần .lsm-ast-details (16 + Xem thêm)", async () => {
+    const fetchSpy = vi.spyOn(globalThis, "fetch");
+    const full3dMetrics = {
+      son_can: { depthRatio: 0.048 },
+      chuan_dau: { protrusionRatio: 0.11 },
+      canh_mui: { widthRatio: 0.25 },
+      go_ma_z: { prominenceRatio: 0.17 },
+      thien_dinh: { widthRatio: 0.72, curvatureRatio: 0.08 },
+      an_duong: { widthRatio: 0.14 },
+      dien_trach: { meanRatio: 0.085 },
+      long_may: { lengthRatio: 0.31, archHeightRatio: 0.12 },
+      khe_mat: { meanOpenRatio: 0.29, asymRatio: 0.02 },
+      con_nguoi_10: { symmetryScore: 91, gazeCenterScore: 70 },
+      nhan_trung: { lengthRatio: 0.21 },
+      moi: { fullnessRatio: 0.2, widthRatio: 0.34 },
+      cam_dia_cac: { lengthRatio: 0.21 },
+      quai_ham: { widthRatio: 0.76, jawAngleDeg: 121 },
+      tam_dinh_3d: { thuong: 0.34, trung: 0.34, ha: 0.32, spread: 0.02 },
+      can_xung_3d: { score: 87, pairCount: 16 },
+      co_bieu_cam_52: { available: true, tensionScore: 28, balanceScore: 92 },
+      khi_sac_dong: { available: true, brightness: 148, evennessScore: 84, stabilityScore: 86, summaryVi: "Ánh sáng đều và ổn định." },
+    };
+    const { toAstFacts3d } = await import("../../utils/nhanTuong3dAnthropometry.js");
+    const astFacts3d = toAstFacts3d(full3dMetrics);
+
+    host = document.createElement("div");
+    document.body.appendChild(host);
+    app = createApp(LocalSelfMirrorStudio);
+    app.mount(host);
+    await nextTick();
+
+    const findChildByName = (vnode, name) => {
+      if (!vnode) return null;
+      if (vnode.component?.type?.__name === name || vnode.type?.__name === name) return vnode.component;
+      if (Array.isArray(vnode.children)) {
+        for (const child of vnode.children) {
+          const found = findChildByName(child, name);
+          if (found) return found;
+        }
+      }
+      if (vnode.component?.subTree) return findChildByName(vnode.component.subTree, name);
+      return null;
+    };
+
+    const scannerComp = findChildByName(app._instance.subTree, "FaceIdGuidedScanner");
+    expect(scannerComp).not.toBeNull();
+    scannerComp.emit("scan-complete", {
+      mode: "3d_478",
+      frameCount: 1,
+      confidence: "cao",
+      astFacts3d,
+      metrics18: full3dMetrics,
+      eyeShen: {
+        mode: "single_image_static",
+        confidenceCapPct: 65,
+        overallScore: 70,
+        pillars: [
+          { key: "dinh_quang", titleVi: "Định Quang động", measured: false, score: null, statusLabelVi: "Cần đa khung", observationVi: "Ảnh tĩnh.", careTipVi: "Soi thêm." },
+          { key: "tang_than", titleVi: "Tàng Thần", measured: true, score: 80, statusLabelVi: "Thư thái", observationVi: "Cân đối.", careTipVi: "Ngủ đủ." },
+        ],
+      },
+    });
+    await nextTick();
+    await nextTick();
+
+    const deepBox = host.querySelector('[data-test="deep-portrait-0069"]');
+    expect(deepBox).not.toBeNull();
+    expect(deepBox.textContent).toContain("Thái Thanh Thần Giám");
+    const sourceLine = deepBox.querySelector('[data-test="deep-portrait-sources"]');
+    expect(sourceLine).not.toBeNull();
+    expect(sourceLine.textContent).toContain("Thần Tướng Toàn Biên");
+    expect(sourceLine.textContent).toContain("Ma Y Thần Tướng");
+    expect(sourceLine.textContent).toContain("Thái Thanh Thần Giám");
+    expect(deepBox.textContent).not.toMatch(/card-nt-|https?:\/\//i);
+
+    const astDetails = host.querySelector("details.lsm-ast-details");
+    expect(astDetails).not.toBeNull();
+    const initialItems = astDetails.querySelectorAll(".lsm-ast-item");
+    expect(initialItems.length).toBe(16);
+    const countNote = astDetails.querySelector('[data-test="lsm-ast-count-note"]');
+    expect(countNote).not.toBeNull();
+    expect(countNote.textContent).toMatch(/Hiển thị 16\/\d+ thẻ khớp/);
+
+    const moreBtn = astDetails.querySelector("button.lsm-ast-more-btn");
+    expect(moreBtn).not.toBeNull();
+    moreBtn.click();
+    await nextTick();
+    const expandedItems = astDetails.querySelectorAll(".lsm-ast-item");
+    expect(expandedItems.length).toBeGreaterThan(16);
+    expect(astDetails.querySelector('[data-test="lsm-ast-count-note"]')).toBeNull();
+    expect(fetchSpy).not.toHaveBeenCalled();
+  });
+
+  it("giữ trần mặc định 6 thẻ .lsm-ast-details khi không có face3d dù có > 6 thẻ khớp", async () => {
+    const fetchSpy = vi.spyOn(globalThis, "fetch");
+    host = document.createElement("div");
+    document.body.appendChild(host);
+    app = createApp(LocalSelfMirrorStudio);
+    app.mount(host);
+    await nextTick();
+
+    // Bật đủ tùy chọn tay/vân/giọng/nhịp thở (không quét 3D) để có > 6 thẻ khớp
+    const tabs = host.querySelectorAll('button[role="tab"]');
+    tabs[1].click();
+    await nextTick();
+    const palmSel = host.querySelector('select[aria-label="Chọn dáng bàn tay"]');
+    palmSel.value = "square";
+    palmSel.dispatchEvent(new Event("change"));
+    const optPanels = host.querySelectorAll("details.lsm-opt-details");
+    optPanels.forEach((p) => {
+      p.open = true;
+    });
+    const handSel = host.querySelector('select[aria-label="Chọn bàn tay đo"]');
+    handSel.value = "left";
+    handSel.dispatchEvent(new Event("change"));
+    const sinhSel = host.querySelector('select[aria-label="Chọn đường Sinh đạo"]');
+    sinhSel.value = "ngan";
+    sinhSel.dispatchEvent(new Event("change"));
+    const ratioInput = host.querySelector('input[aria-label="Tỷ lệ 2D:4D (tùy chọn)"]');
+    ratioInput.value = "0.96";
+    ratioInput.dispatchEvent(new Event("input"));
+    const fpCountSel = host.querySelector('select[aria-label="Số ngón tay đã tự đối chiếu"]');
+    fpCountSel.value = "10";
+    fpCountSel.dispatchEvent(new Event("change"));
+    const breathInput = host.querySelector('input[aria-label="Nhịp thở mỗi phút"]');
+    breathInput.value = "20";
+    breathInput.dispatchEvent(new Event("input"));
+    const voiceSel = host.querySelector('select[aria-label="Chọn nhịp giọng nói"]');
+    voiceSel.value = "nhanh_cang";
+    voiceSel.dispatchEvent(new Event("change"));
+    await nextTick();
+
+    const submitBtn = Array.from(host.querySelectorAll("button.lsm-btn-primary")).find((b) =>
+      b.textContent.includes("Xuất luận giải 3 tầng 2027"),
+    );
+    submitBtn.click();
+    await nextTick();
+
+    const astDetails = host.querySelector("details.lsm-ast-details");
+    expect(astDetails).not.toBeNull();
+    expect(astDetails.querySelectorAll(".lsm-ast-item").length).toBe(6);
+    expect(astDetails.querySelector('[data-test="lsm-ast-count-note"]')?.textContent).toMatch(/Hiển thị 6\/\d+ thẻ khớp/);
+    expect(fetchSpy).not.toHaveBeenCalled();
+  });
 });

@@ -187,7 +187,9 @@ const activeStation = ref("face");
 const bufferClearedNotice = ref("");
 const localError = ref("");
 const report = ref(null);
-const reportAstCards = ref([]);
+const reportAstAllCards = ref([]);
+const reportAstVisibleLimit = ref(6);
+const reportAstCards = computed(() => reportAstAllCards.value.slice(0, reportAstVisibleLimit.value));
 const reportStationFlags = ref({ face: false, palm: false, fp: false, voice: false });
 const sentToHoiTu = ref(false);
 const copyNotice = ref("");
@@ -893,8 +895,9 @@ function generateLocalReport() {
     localFactsInput.face3dFacts = lastFace3dFacts.value;
   }
   const localFacts = buildLocalStationFacts(localFactsInput);
-  const astLimit = lastFace3dFacts.value?.face3d?.available ? 10 : 6;
-  reportAstCards.value = matchLocalStationCards(LOCAL_AST_CARDS, localFacts, astLimit);
+  const allMatchedAstCards = matchLocalStationCards(LOCAL_AST_CARDS, localFacts, LOCAL_AST_CARDS.length);
+  reportAstAllCards.value = allMatchedAstCards;
+  reportAstVisibleLimit.value = lastFace3dFacts.value?.face3d?.available ? 16 : 6;
 
   const built = buildThreeLayer2027Report({
     faceResult,
@@ -1141,6 +1144,10 @@ async function saveLocalCardPng() {
   }
 }
 
+function expandAllAstCards() {
+  reportAstVisibleLimit.value = reportAstAllCards.value.length;
+}
+
 function resetEverything() {
   cancelLocalVoiceMeter();
   clearAllLocalBuffers();
@@ -1170,7 +1177,8 @@ function resetEverything() {
   voiceTone.value = "chua_ro";
   showPalmCreaseFilter.value = false;
   report.value = null;
-  reportAstCards.value = [];
+  reportAstAllCards.value = [];
+  reportAstVisibleLimit.value = 6;
   reportStationFlags.value = { face: false, palm: false, fp: false, voice: false };
   doneHabits.value = [];
   sentToHoiTu.value = false;
@@ -1801,11 +1809,18 @@ onBeforeUnmount(() => {
             </div>
           </section>
         </div>
+        <p v-if="deepPortrait.classicalCitations?.length" class="lsm-dp-sources" data-test="deep-portrait-sources">
+          <strong>Cổ thư đối chiếu:</strong> {{ deepPortrait.classicalCitations.map((c) => c.bookVi).join(" · ") }}
+        </p>
       </div>
 
       <details v-if="reportAstCards.length" class="lsm-ast-details lsm-no-print">
         <summary class="lsm-ast-summary">
-          Gợi ý đối chiếu cổ học & khoa học theo trạm ({{ reportAstCards.length }} mục)
+          Gợi ý đối chiếu cổ học & khoa học theo trạm ({{
+            reportAstAllCards.length > reportAstCards.length
+              ? `Hiển thị ${reportAstCards.length}/${reportAstAllCards.length} thẻ khớp`
+              : `${reportAstCards.length} mục`
+          }})
         </summary>
         <ul class="lsm-ast-list">
           <li v-for="item in reportAstCards" :key="item.card_id" class="lsm-ast-item">
@@ -1817,6 +1832,14 @@ onBeforeUnmount(() => {
             <p v-if="item.why_root_vi" class="lsm-mini-note">{{ item.why_root_vi }}</p>
           </li>
         </ul>
+        <div v-if="reportAstAllCards.length > reportAstCards.length" class="lsm-ast-more-row">
+          <span class="lsm-mini-note" data-test="lsm-ast-count-note">
+            Hiển thị {{ reportAstCards.length }}/{{ reportAstAllCards.length }} thẻ khớp
+          </span>
+          <button type="button" class="lsm-link-btn lsm-ast-more-btn" @click="expandAllAstCards">
+            Xem thêm {{ reportAstAllCards.length - reportAstCards.length }} thẻ
+          </button>
+        </div>
       </details>
 
       <div class="lsm-btn-row lsm-no-print">
@@ -1922,6 +1945,14 @@ onBeforeUnmount(() => {
   font-size: calc(0.75rem * var(--reading-scale, 1));
   background: var(--read-bg-soft, #16110d);
   border: 1px solid var(--read-border, rgba(232, 190, 90, 0.22));
+  color: var(--read-text-soft, #e0d2bc);
+}
+.lsm-dp-sources {
+  margin: 10px 0 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--read-border, rgba(232, 190, 90, 0.2));
+  font-size: calc(0.78rem * var(--reading-scale, 1));
+  line-height: 1.45;
   color: var(--read-text-soft, #e0d2bc);
 }
 .lsm-shell {
@@ -2206,6 +2237,20 @@ onBeforeUnmount(() => {
 }
 .lsm-ast-rev { font-size: calc(0.75rem * var(--reading-scale, 1)); color: var(--read-vermilion-text, #f27e68); font-weight: 600; }
 .lsm-ast-stmt { margin: 0 0 2px; font-size: calc(0.85rem * var(--reading-scale, 1)); line-height: 1.45; color: var(--read-text, #f0e6d5); }
+.lsm-ast-more-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--read-border, rgba(232, 190, 90, 0.14));
+}
+.lsm-ast-more-btn {
+  min-height: 44px;
+  padding: 6px 10px;
+}
 .lsm-vm-val { text-align: right; font-variant-numeric: tabular-nums; color: var(--read-text-soft, #e0d2bc); }
 .lsm-mini-note { margin: 0; font-size: calc(0.83rem * var(--reading-scale, 1)); color: var(--read-text-soft, #e0d2bc); line-height: 1.4; }
 .lsm-warn { margin: 6px 0; font-size: calc(0.84rem * var(--reading-scale, 1)); color: var(--read-vermilion-text, var(--read-red, #f27e68)); }
@@ -2288,7 +2333,8 @@ onBeforeUnmount(() => {
   .lsm-dp-lead,
   .lsm-dp-para,
   .lsm-dp-badge,
-  .lsm-dp-cue {
+  .lsm-dp-cue,
+  .lsm-dp-sources {
     color: #1f1b16 !important;
     background: transparent !important;
     border-color: #d1c7b7 !important;
