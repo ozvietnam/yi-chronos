@@ -101,4 +101,27 @@ describe("Đợt 346 — AdminPanel chặn JSON HTTP 200 HTML/mảng/thiếu kh�
     await flush();
     expect(host.textContent).toContain("Một phần dữ liệu Xu chưa tải được");
   });
+
+  it("form tạo tài khoản ẩn option owner và ghi rõ hướng dẫn nâng quyền ở danh sách", async () => {
+    currentUser.value = { user_id: 1, role: "owner", email: "owner@example.test" };
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ users: [], total: 0 }), { status: 200 })));
+
+    const { default: AdminPanel } = await import("./AdminPanel.vue");
+    host = document.createElement("div");
+    document.body.appendChild(host);
+    app = createApp(AdminPanel, { initialSubTab: "users" });
+    app.mount(host);
+    await flush();
+
+    const createToggle = Array.from(host.querySelectorAll("button")).find((b) => b.textContent.includes("Tạo tài khoản mới"));
+    expect(createToggle).toBeTruthy();
+    createToggle.click();
+    await flush();
+
+    const form = host.querySelector("form.ap-create-form");
+    expect(form).toBeTruthy();
+    const roleValues = Array.from(form.querySelectorAll("select option")).map((o) => o.value);
+    expect(roleValues).toEqual(["user"]);
+    expect(form.querySelector("small")?.textContent).toContain("sửa vai trò tài khoản");
+  });
 });

@@ -4479,7 +4479,7 @@
         "value": true
       },
       "primary_statement_vi": "Mười hai cung ký sinh là mô hình vòng lặp sinh trưởng khép kín từ khởi phát, đạt đỉnh đến thu liễm rồi tái sinh (không đoán thọ yểu hay y tế).",
-      "reversed_statement_vi": "Khi rơi vào pha tên gọi nhạy cảm (suy/bệnh/tuyệt), phải chuyển sang khung bảo dưỡng–tích lũy và ghi rõ khác biệt chiều thuận/nghịch can âm (đảo dấu trên 18,99% số lá); KHÔNG tự ý đổi dụng thần đã tính của máy chủ.",
+      "reversed_statement_vi": "Khi rơi vào pha tên gọi nhạy cảm (suy/bệnh/tuyệt), nên đọc theo nhịp bảo dưỡng–tích lũy để giữ sức bền và lưu ý các trường phái có thể tính chiều thuận/nghịch khác nhau cho một số năm sinh; coi đây là góc tham chiếu để tự soi chứ không phải kết luận cứng; KHÔNG tự ý đổi dụng thần đã tính của máy chủ.",
       "why_root_vi": "Chu kỳ quay thiên văn tuần hoàn không có điểm chấm dứt tuyệt đối, mỗi đáy sóng là đầu pha kế.",
       "replaces_legacy_atom_ids": [
         "legacy-rule-bt-02"

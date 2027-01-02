@@ -208,6 +208,10 @@ def _dung_gioi(md: str, cung: str, la: dict) -> bool:
     g = la.get("gioi")
     if not g:
         return True
+    from engine.tinh_hoa.lens_0060 import khop_gioi_va_tuoi_0060
+
+    if not khop_gioi_va_tuoi_0060(md, g, None):
+        return False
     if _doc(md)["gioi"] not in (None, g):
         return False
     if cung != "phu_the":
