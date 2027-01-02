@@ -3,7 +3,7 @@ let cardUidCounter = 0;
 </script>
 
 <script setup>
-import { computed, ref } from "vue";
+import { computed, ref, watch } from "vue";
 import BookSourceModal from "./BookSourceModal.vue";
 
 const props = defineProps({
@@ -16,6 +16,7 @@ const MARKDOWN_BOLD_RE = /\*{2,}/g;
 const CJK_RE = /[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]+/g;
 const SAFE_BOOK_ID_RE = /^[a-z0-9-]+$/;
 const MAX_BOOK_ID_LEN = 160;
+const SELF_DESCRIBED_DAI_VAN_RE = /^(?:chưa|đã qua)(?:\s|$)/iu;
 
 const DEFAULT_STEP_LABELS = Object.freeze({
   1: "Gốc khí",
@@ -33,13 +34,22 @@ function asPlainObj(val) {
 }
 
 function sanitizeText(raw) {
-  return String(raw ?? "")
+  if (typeof raw !== "string" && typeof raw !== "number") return "";
+  if (typeof raw === "number" && !Number.isFinite(raw)) return "";
+  return String(raw)
     .replace(PUBLIC_DOMAIN_RE, "cổ thư phạm vi công cộng")
     .replace(MARKDOWN_BOLD_RE, "")
     .replace(CJK_RE, "")
     .replace(/\(\s*\)/g, "")
     .replace(/\s{2,}/g, " ")
     .trim();
+}
+
+function formatDaiVanPill(label) {
+  if (!label) return "";
+  return SELF_DESCRIBED_DAI_VAN_RE.test(label.normalize("NFC"))
+    ? label
+    : `Đại vận: ${label}`;
 }
 
 function isValidBookId(raw) {
@@ -95,15 +105,21 @@ const yearDrop = computed(() => {
   const tuongTac = sanitizeText(raw.tuong_tac);
   const huongChuyenHoa = sanitizeText(raw.huong_chuyen_hoa);
   if (!canChiNam && !daiVanLabel && !tuongTac && !huongChuyenHoa) return null;
-  const parsedYear = Number(raw.reference_year);
+  const rawYear = raw.reference_year;
+  const parsedYear =
+    typeof rawYear === "number" ||
+    (typeof rawYear === "string" && rawYear.trim() !== "")
+      ? Number(rawYear)
+      : Number.NaN;
   const referenceYear =
-    Number.isInteger(parsedYear) && parsedYear >= 1900 && parsedYear <= 2100
+    Number.isInteger(parsedYear) && parsedYear >= 1 && parsedYear <= 9999
       ? parsedYear
-      : 2027;
+      : null;
   return {
     reference_year: referenceYear,
     can_chi_nam: canChiNam,
     dai_van_label: daiVanLabel,
+    dai_van_pill: formatDaiVanPill(daiVanLabel),
     tuong_tac: tuongTac,
     huong_chuyen_hoa: huongChuyenHoa,
   };
@@ -129,6 +145,14 @@ const cleanSources = computed(() => {
 
 const modalOpen = ref(false);
 const activeSource = ref(null);
+
+watch(
+  () => props.luanSau,
+  () => {
+    modalOpen.value = false;
+    activeSource.value = null;
+  },
+);
 
 function openSource(item) {
   if (!item || !isValidBookId(item.book_id)) return;
@@ -197,14 +221,21 @@ function closeModal() {
     >
       <div class="btdc-year-head">
         <h4 :id="yearHeadingId" class="btdc-year-title">
-          Điểm rơi {{ yearDrop.reference_year }}
+          {{
+            yearDrop.reference_year !== null
+              ? `Điểm rơi ${yearDrop.reference_year}`
+              : "Điểm rơi theo năm"
+          }}
         </h4>
         <div class="btdc-year-pills">
           <span v-if="yearDrop.can_chi_nam" class="btdc-pill">
-            Lưu niên: {{ yearDrop.can_chi_nam }} · {{ yearDrop.reference_year }}
+            Lưu niên: {{ yearDrop.can_chi_nam
+            }}<template v-if="yearDrop.reference_year !== null">
+              · {{ yearDrop.reference_year }}</template
+            >
           </span>
-          <span v-if="yearDrop.dai_van_label" class="btdc-pill btdc-pill-soft">
-            Đại vận: {{ yearDrop.dai_van_label }}
+          <span v-if="yearDrop.dai_van_pill" class="btdc-pill btdc-pill-soft">
+            {{ yearDrop.dai_van_pill }}
           </span>
         </div>
       </div>
