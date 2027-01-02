@@ -69,6 +69,10 @@ class BirthInput(_CoPhai):
     birth_datetime_local: str = Field(..., max_length=64, description="vd 1990-05-15T10:30")
     timezone: str = Field("Asia/Ho_Chi_Minh", max_length=64)
     gender: str = Field("nam", max_length=16, description="nam | nữ (nhận cả 'nu', 'M', 'F')")
+    career_context: Optional[dict] = Field(
+        None,
+        description="Tùy chọn: {role, industry} cho cầu nối nghề nghiệp 6x6 (0-LLM, tự bỏ khóa lạ)",
+    )
 
     @field_validator("gender", mode="before")
     @classmethod
@@ -81,6 +85,32 @@ class BirthInput(_CoPhai):
         if s in ("nữ", "nu", "f", "female"):
             return "nữ"
         raise ValueError("gender phải là 'nam' hoặc 'nữ'")
+
+    @field_validator("career_context", mode="before")
+    @classmethod
+    def _chuan_nghe(cls, v):
+        if v is None:
+            return None
+        if not isinstance(v, dict):
+            raise ValueError("career_context phải là object {role, industry}")
+        from engine.tinh_hoa.career_inner_world import chuan_hoa_nganh, chuan_hoa_vi_the
+
+        def _chon(fn, *vals):
+            for raw in vals:
+                if isinstance(raw, str) and len(raw) <= 80:
+                    got = fn(raw)
+                    if got:
+                        return got
+            return None
+
+        role = _chon(chuan_hoa_vi_the, v.get("role"), v.get("vi_the"))
+        ind = _chon(chuan_hoa_nganh, v.get("industry"), v.get("nganh"))
+        sach = {}
+        if role:
+            sach["role"] = role
+        if ind:
+            sach["industry"] = ind
+        return sach or None
 
 
 # Index 0-11 → chi canonical
@@ -304,6 +334,8 @@ async def render_from_birth(birth: BirthInput) -> dict:
         # lọc atom "mệnh ở chi khác" (lỗ #4 precision 2026-06-13)
         "fn_to_chi": {fn: IDX_TO_CHI[idx] for idx, fn in idx_to_function.items()},
     }
+    if birth.career_context:
+        la_so_input["career_context"] = birth.career_context
     from engine.tu_vi.cach_cuc_named import cach_theo_sach
     la_so_input["cach_sach"] = cach_theo_sach(ls)
     result = render_3_layer(la_so_input)
