@@ -116,11 +116,12 @@ def test_chon_cau_noi_progression_suppression_age_gender_and_speed():
     assert s_full["thau_kinh"]["age_key"] == "tren_50"
     assert s_full["tam_su_chi_tiet"]["id"] == "giu_an_toan_tien"
 
-    # Đầu vào kiểu lạ rơi an toàn về mặc định hợp lệ
-    s_weird = cn.chon_cau_noi_tam_tinh(do_tuoi=True, gioi_tinh=123, tam_su="khong_ton_tai", gom_tiet_khi=False)
-    assert s_weird["thau_kinh"]["age_key"] == "26_35"
-    assert s_weird["tam_su_chi_tiet"] is None
-    assert s_weird["tiet_khi_hoi_tham"] is None
+    # Đầu vào kiểu lạ (kể cả NaN/Inf) rơi an toàn về mặc định hợp lệ
+    for bad_age in (True, float("nan"), float("inf"), float("-inf")):
+        s_weird = cn.chon_cau_noi_tam_tinh(do_tuoi=bad_age, gioi_tinh=123, tam_su="khong_ton_tai", gom_tiet_khi=False)
+        assert s_weird["thau_kinh"]["age_key"] == "26_35"
+        assert s_weird["tam_su_chi_tiet"] is None
+        assert s_weird["tiet_khi_hoi_tham"] is None
 
 
 def test_prefers_embedded_seed_and_invalidates_on_change(tmp_path: Path, monkeypatch):

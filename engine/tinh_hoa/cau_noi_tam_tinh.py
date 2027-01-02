@@ -11,14 +11,17 @@ from __future__ import annotations
 
 import copy
 import json
+import math
 import unicodedata
 from datetime import datetime
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
+from zoneinfo import ZoneInfo
 
 _PROJECT_ROOT = Path(__file__).resolve().parents[2]
 _SEED_FILENAME = "cau_noi_tam_tinh_0062.json"
+_DEFAULT_TZ = ZoneInfo("Asia/Ho_Chi_Minh")
 MAX_VISIBLE_BRIDGES = 2
 
 
@@ -65,6 +68,11 @@ def _norm_age_band(raw: object) -> str:
     if isinstance(raw, bool):
         return "26_35"
     if isinstance(raw, (int, float)):
+        try:
+            if not math.isfinite(raw):
+                return "26_35"
+        except OverflowError:
+            return "26_35"
         age = int(raw)
         if age <= 25:
             return "duoi_25"
@@ -185,7 +193,7 @@ def chon_cau_noi_tam_tinh(
     tam_su_detail = copy.deepcopy(tam_su_bank.get(tam_su)) if isinstance(tam_su, str) and tam_su in tam_su_bank else None
 
     khe_list = data.get("khe_tinh_thuc_dau_thang") or []
-    day_idx = (datetime.now().day - 1) % len(khe_list) if khe_list else 0
+    day_idx = (datetime.now(_DEFAULT_TZ).day - 1) % len(khe_list) if khe_list else 0
     khe_hom_nay = copy.deepcopy(khe_list[day_idx]) if khe_list else None
 
     return {
