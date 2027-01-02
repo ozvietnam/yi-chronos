@@ -61,6 +61,8 @@ const PII_KEYS = [
   "search",
 ];
 
+const MAX_SANITIZE_INPUT_LEN = 4000;
+
 const FORBIDDEN_TERM_RE = new RegExp(
   [
     "dụng\\s+thần",
@@ -71,8 +73,9 @@ const FORBIDDEN_TERM_RE = new RegExp(
     "đại\\s+vận",
     "hào\\s*\\d+\\s*động",
     "thể\\s+và\\s+dụng",
+    "thể\\s+dụng\\s+tương\\s+hòa",
     "thể\\s+(?:khắc|sinh|tỷ|bình|hòa)\\s+dụng",
-    "dụng\\s+(?:khắc|sinh)\\s+thể",
+    "dụng\\s+(?:khắc|sinh|tỷ|bình|hòa)\\s+thể",
     "ngô\\s+tất\\s+tố",
     "kinh\\s+dịch\\s+trọn\\s+bộ",
     "nguyễn\\s+hiến\\s+lê",
@@ -93,16 +96,18 @@ const SENTENCE_DROP_RE = new RegExp(
     "nhật\\s+chủ",
     "đại\\s+vận",
     "nội\\s+lực",
-    "%",
+    "[%\\uFF05]",
     "hào\\s*\\d+\\s*động",
     "thể\\s+và\\s+dụng",
-    "thể\\s+(?:khắc|sinh)\\s+dụng",
-    "dụng\\s+(?:khắc|sinh)\\s+thể",
+    "thể\\s+dụng\\s+tương\\s+hòa",
+    "thể\\s+(?:khắc|sinh|tỷ|bình|hòa)\\s+dụng",
+    "dụng\\s+(?:khắc|sinh|tỷ|bình|hòa)\\s+thể",
     "ngô\\s+tất\\s+tố",
     "lời\\s+hào",
     "lời\\s+quẻ",
     "tuổi\\s+âm",
     "\\d+\\s*[–-]\\s*\\d+\\s*tuổi",
+    "(?<![\\p{L}\\p{N}])\\d{1,3}\\s*tuổi(?![\\p{L}\\p{N}])",
     "nền\\s+tết\\s*2027",
     "bồi\\s+đắp",
     "tiết\\s+chế",
@@ -110,16 +115,21 @@ const SENTENCE_DROP_RE = new RegExp(
   "iu",
 );
 
-const PERCENT_RE = /[-+]?\d+(?:[.,]\d+)?\s*%|%/g;
-const BIRTH_QUERY_RE = /\??\bbirth\s*=[^\s&)"']*/giu;
-const EMAIL_RE = /[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/giu;
-const ISO_DATETIME_RE = /\b\d{4}[-/]\d{1,2}[-/]\d{1,2}(?:[T\s]\d{1,2}:\d{2}(?::\d{2})?)?(?:Z|[+-]\d{2}:?\d{2})?\b/giu;
+const PERCENT_RE = /[-+]?\d{1,12}(?:[.,]\d{1,6})?\s*[%\uFF05]|[%\uFF05]/g;
+const BIRTH_QUERY_PRESENT_RE = /birth\s*=/i;
+const BIRTH_URL_RE = /https?:\/\/[^\s"'<>)]*[?&]birth\s*=[^\s"'<>)]*/giu;
+const BIRTH_QUERY_FALLBACK_RE = /[?&]?\bbirth\s*=[^\s"'<>)]*/giu;
+const EMAIL_RE = /[a-z0-9._%+-]{1,64}@[a-z0-9.-]{1,128}\.[a-z]{2,24}/giu;
+const EMAIL_TEST_RE = /[a-z0-9._%+-]{1,64}@[a-z0-9.-]{1,128}\.[a-z]{2,24}/iu;
+const ISO_DATETIME_RE = /\b\d{4}[-/]\d{1,2}[-/]\d{1,2}(?:[T\s]\d{1,2}:\d{2}(?::\d{2}(?:\.\d{1,9})?)?)?(?:Z|[+-]\d{2}:?\d{2})?\b/giu;
+const ISO_DATE_TEST_RE = /\b\d{4}[-/]\d{1,2}[-/]\d{1,2}/;
 const DMY_DATE_RE = /\b\d{1,2}[-/]\d{1,2}[-/]\d{2,4}\b/gu;
-const TIME_RE = /(?<!\d)(?:T)?\d{1,2}:\d{2}(?::\d{2})?(?!\d)/giu;
+const DMY_DATE_TEST_RE = /\b\d{1,2}[-/]\d{1,2}[-/]\d{2,4}\b/;
+const TIME_RE = /(?<!\d)(?:T)?\d{1,2}:\d{2}(?::\d{2}(?:\.\d{1,9})?)?(?:Z|[+-]\d{2}:?\d{2})?(?!\d)/giu;
 const AGE_PAREN_RE = /\(\s*\d{1,3}\s*[–-]\s*\d{1,3}\s*tuổi\s*\)/giu;
-const AGE_TEXT_RE = /tuổi\s+(?:âm\s+)?\d{1,3}|\d{1,3}\s*[–-]\s*\d{1,3}\s*tuổi/giu;
-const GENDER_PHRASE_RE = /giới\s+tính\s*[:=-]?\s*(?:nam|nữ|nu|male|female|m|f)/giu;
-const PDF_REF_RE = /\b[\w-]+\.pdf\b/giu;
+const AGE_TEXT_RE = /tuổi\s+(?:âm\s+)?\d{1,3}|\d{1,3}\s*[–-]\s*\d{1,3}\s*tuổi|(?<![\p{L}\p{N}])\d{1,3}\s*tuổi(?![\p{L}\p{N}])/giu;
+const GENDER_PHRASE_RE = /giới\s+tính\s*[:=-]?\s*(?:nam|nữ|nu|male|female|m|f)(?![\p{L}\p{N}])/giu;
+const PDF_REF_RE = /\b[\w-]{1,128}\.pdf\b/giu;
 const NON_2027_YEAR_RE = /(?<![\p{L}\p{N}])(?:1[89]\d{2}|20(?:[01]\d|2[0-689]|[3-9]\d)|21\d{2})(?![\p{L}\p{N}])/gu;
 
 const VERDICT_ACTIONS = {
@@ -160,14 +170,20 @@ function collectBlockedLiterals(data) {
   const addCandidate = (raw, isGender = false) => {
     if (typeof raw !== "string") return;
     const val = raw.normalize("NFC").trim();
-    if (!val || val.length < 2) return;
+    if (!val) return;
     if (isGender) {
       const low = val.toLowerCase();
-      if (low === "nam" || low === "nữ" || low === "nu" || low === "female" || low === "male") {
-        blocked.add(low);
+      if (low === "nữ" || low === "nu" || low === "female" || low === "f") {
+        blocked.add("nữ");
+        blocked.add("nu");
+        if (low === "female") blocked.add("female");
+      } else if (low === "nam" || low === "male" || low === "m") {
+        blocked.add("nam");
+        if (low === "male") blocked.add("male");
       }
       return;
     }
+    if (val.length < 2) return;
     blocked.add(val);
     // Nếu là chuỗi ngày sinh ISO có giờ, chặn thêm phần ngày YYYY-MM-DD
     const datePart = /^(\d{4}-\d{2}-\d{2})/.exec(val);
@@ -190,13 +206,36 @@ function collectBlockedLiterals(data) {
   return Array.from(blocked);
 }
 
+function buildLiteralPattern(literal) {
+  const esc = escapeRegExp(literal);
+  const left = /^[\p{L}\p{N}]/u.test(literal) ? "(?<![\\p{L}\\p{N}])" : "";
+  const right = /[\p{L}\p{N}]$/u.test(literal) ? "(?![\\p{L}\\p{N}])" : "";
+  const isShortCapWord = (
+    literal.length <= 4
+    && !/\s/.test(literal)
+    && literal !== literal.toLowerCase()
+    && !/^(?:nam|nữ|nu|male|female)$/iu.test(literal)
+  );
+  if (isShortCapWord) {
+    const upper = literal.toUpperCase();
+    const body = upper !== literal ? `(?:${esc}|${escapeRegExp(upper)})` : esc;
+    return new RegExp(`${left}${body}${right}`, "gu");
+  }
+  return new RegExp(`${left}${esc}${right}`, "giu");
+}
+
 function normalizePunctuation(text) {
-  return text
-    .replace(/\(\s*[;,.:–—-]*\s*\)/g, "")
-    .replace(/\s+([,.;:!?])/g, "$1")
-    .replace(/(?:[,;:]\s*){2,}/g, ", ")
-    .replace(/([,;:])\s*([.;:!?])/g, "$2")
-    .replace(/\b(?:với|và|cho|tại|theo|của)\s*(?=[.,;!?]|$)/giu, "")
+  let s = text
+    .replace(/\s+/g, " ")
+    .replace(/\(\s*[;,.:–—-]*\s*\)/g, "");
+  for (let pass = 0; pass < 2; pass += 1) {
+    s = s
+      .replace(/\s+([,.;:!?])/g, "$1")
+      .replace(/(?:[,;:]\s*){2,}/g, ", ")
+      .replace(/([,;:])\s*([.;:!?])/g, "$2")
+      .replace(/(?<![\p{L}\p{N}])(?:với|và|cho|tại|theo|của)(?![\p{L}\p{N}])\s*(?=[.,;!?]|$)/giu, "");
+  }
+  return s
     .replace(/\s+([,.;:!?])/g, "$1")
     .replace(/(?:[,;:]\s*){2,}/g, ", ")
     .replace(/([,;:])\s*([.;:!?])/g, "$2")
@@ -208,35 +247,42 @@ function normalizePunctuation(text) {
 }
 
 /**
- * Làm sạch chuỗi trước khi vẽ lên thẻ 2027 (chặn PII, `%`, thuật ngữ chuyên sâu và tên dịch giả hiện đại).
+ * Làm sạch chuỗi trước khi vẽ lên thẻ 2027 (chặn PII, `%`/`％`, thuật ngữ chuyên sâu và tên dịch giả hiện đại).
  */
 export function sanitizeTongVanCardText(raw, blockedLiterals = []) {
   if (typeof raw !== "string") return "";
-  let s = raw.normalize("NFC");
+  let s = raw.slice(0, MAX_SANITIZE_INPUT_LEN).normalize("NFC").replace(/\s+/g, " ");
 
-  // Chạy regex có cấu trúc trước để không cắt nửa timestamp ISO (vd. để sót "T08:30")
+  // Chạy regex có cấu trúc trước để không cắt nửa timestamp ISO hay URL chứa birth=
+  if (BIRTH_QUERY_PRESENT_RE.test(s)) {
+    s = s.replace(BIRTH_URL_RE, " ").replace(BIRTH_QUERY_FALLBACK_RE, " ");
+  }
+  if (s.includes("@")) {
+    s = s.replace(EMAIL_RE, " ");
+  }
   s = s
-    .replace(BIRTH_QUERY_RE, " ")
-    .replace(EMAIL_RE, " ")
     .replace(ISO_DATETIME_RE, " ")
     .replace(DMY_DATE_RE, " ")
     .replace(TIME_RE, " ")
     .replace(AGE_PAREN_RE, " ")
     .replace(AGE_TEXT_RE, " ")
     .replace(GENDER_PHRASE_RE, " ")
-    .replace(/giới\s+tính/giu, " ")
-    .replace(PDF_REF_RE, " ")
-    .replace(PERCENT_RE, " ")
+    .replace(/giới\s+tính/giu, " ");
+
+  if (/\.pdf\b/i.test(s)) {
+    s = s.replace(PDF_REF_RE, " ");
+  }
+  if (s.includes("%") || s.includes("\uFF05")) {
+    s = s.replace(PERCENT_RE, " ");
+  }
+
+  s = s
     .replace(FORBIDDEN_TERM_RE, " ")
     .replace(NON_2027_YEAR_RE, " ");
 
   for (const literal of blockedLiterals) {
     if (!literal || literal.length < 2) continue;
-    const esc = escapeRegExp(literal);
-    const pattern = /^(?:nam|nữ|nu|male|female)$/iu.test(literal)
-      ? new RegExp(`(?<![\\p{L}\\p{N}])${esc}(?![\\p{L}\\p{N}])`, "giu")
-      : new RegExp(esc, "giu");
-    s = s.replace(pattern, " ");
+    s = s.replace(buildLiteralPattern(literal), " ");
   }
 
   return normalizePunctuation(s);
@@ -253,26 +299,23 @@ function ensurePeriod(text) {
 }
 
 function containsBlockedLiteral(sentence, blockedLiterals) {
-  const low = sentence.toLowerCase();
   for (const literal of blockedLiterals) {
     if (!literal || literal.length < 2) continue;
-    if (/^(?:nam|nữ|nu|male|female)$/iu.test(literal)) {
-      const re = new RegExp(`(?<![\\p{L}\\p{N}])${escapeRegExp(literal)}(?![\\p{L}\\p{N}])`, "iu");
-      if (re.test(sentence)) return true;
-    } else if (low.includes(literal.toLowerCase())) {
-      return true;
-    }
+    if (buildLiteralPattern(literal).test(sentence)) return true;
   }
   return false;
 }
 
 function extractCleanSummarySentence(rawSummary, blockedLiterals, rhythmLower) {
   if (typeof rawSummary !== "string" || !rawSummary.trim()) return "";
-  const sentences = rawSummary.normalize("NFC").split(/(?<=[.!?])\s+/);
+  const sentences = rawSummary.slice(0, MAX_SANITIZE_INPUT_LEN).normalize("NFC").split(/(?<=[.!?])\s+/);
   for (const sen of sentences) {
     if (SENTENCE_DROP_RE.test(sen)) continue;
     if (
-      /\??\bbirth\s*=|[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}|\d{4}[-/]\d{1,2}[-/]\d{1,2}|\d{1,2}[-/]\d{1,2}[-/]\d{2,4}/i.test(sen)
+      BIRTH_QUERY_PRESENT_RE.test(sen)
+      || (sen.includes("@") && EMAIL_TEST_RE.test(sen))
+      || ISO_DATE_TEST_RE.test(sen)
+      || DMY_DATE_TEST_RE.test(sen)
       || containsBlockedLiteral(sen, blockedLiterals)
     ) {
       continue;
@@ -394,10 +437,33 @@ function splitLongToken(ctx, token, maxWidth) {
   return parts;
 }
 
+function clipWithEllipsis(ctx, text, maxWidth) {
+  if (measureWidth(ctx, text) <= maxWidth) return text;
+  if (measureWidth(ctx, "…") > maxWidth) return "…";
+  let lo = 0;
+  let hi = text.length;
+  let best = "";
+  while (lo <= hi) {
+    const mid = (lo + hi) >> 1;
+    const candidate = `${text.slice(0, mid).trimEnd()}…`;
+    if (measureWidth(ctx, candidate) <= maxWidth) {
+      best = candidate;
+      lo = mid + 1;
+    } else {
+      hi = mid - 1;
+    }
+  }
+  return best || "…";
+}
+
 /** Ngắt dòng an toàn theo chiều rộng điểm ảnh ở 1080px, không tràn biên. */
 export function wrapCardLines(ctx, text, maxWidth, maxLines = 3) {
+  if (maxLines <= 0 || maxWidth <= 0) return [];
   const clean = typeof text === "string" ? text.replace(/\s+/g, " ").trim() : "";
   if (!clean) return [];
+  if (maxLines === 1) {
+    return [clipWithEllipsis(ctx, clean, maxWidth)];
+  }
   const rawWords = clean.split(" ");
   const words = [];
   for (const w of rawWords) {
@@ -421,16 +487,7 @@ export function wrapCardLines(ctx, text, maxWidth, maxLines = 3) {
       current = words[i];
       if (lines.length === maxLines - 1) {
         const rest = [current, ...words.slice(i + 1)].join(" ");
-        if (measureWidth(ctx, rest) <= maxWidth) {
-          lines.push(rest);
-          return lines;
-        }
-        let clipped = current;
-        while (clipped.length > 3) {
-          if (measureWidth(ctx, `${clipped}…`) <= maxWidth) break;
-          clipped = clipped.slice(0, -1).trimEnd();
-        }
-        lines.push(`${clipped}…`);
+        lines.push(clipWithEllipsis(ctx, rest, maxWidth));
         truncated = true;
         break;
       }

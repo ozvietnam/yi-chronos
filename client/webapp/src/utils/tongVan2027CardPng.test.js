@@ -283,4 +283,70 @@ describe("tongVan2027CardPng (1080×1350 · Giấy dó · Zero-PII)", () => {
     expect(res).toEqual({ ok: false, method: "cancelled", filename: "yi-tong-van-2027.png" });
     expect(clickMock).not.toHaveBeenCalled();
   });
+
+  it("P1: chống ReDoS trên đầu vào 40k ký tự (< 10ms mỗi ca)", () => {
+    const cases = [
+      " ".repeat(40000),
+      "a".repeat(40000),
+      "1".repeat(40000),
+      `${"a".repeat(20000)}@${"b".repeat(10000)}.`,
+    ];
+    for (const input of cases) {
+      const t0 = performance.now();
+      sanitizeTongVanCardText(input, ["nam"]);
+      const elapsed = performance.now() - t0;
+      expect(elapsed, `chậm bất thường: ${elapsed.toFixed(2)}ms`).toBeLessThan(10);
+    }
+  });
+
+  it("P2: xóa trọn URL chứa birth=, mốc ISO có mili giây, ký hiệu ％ toàn chiều rộng và '38 tuổi'", () => {
+    expect(
+      sanitizeTongVanCardText(
+        "Xem https://kinhdich.online/?a=1&birth=1990-05-17&gender=nam&province=Hanoi ok",
+      ),
+    ).toBe("Xem ok");
+    expect(sanitizeTongVanCardText("1990-05-17T08:30:12.345Z ok")).toBe("ok");
+    expect(sanitizeTongVanCardText("Tăng 62,5％ ở tuổi 38 và 38 tuổi ổn định.")).toBe(
+      "Tăng ở và ổn định.",
+    );
+    const card = buildTongVan2027CardLines({
+      synthesis: { plain_summary_vi: "Nội lực 62,5％. Giữ nhịp làm việc đều đặn." },
+      bat_tu: { verdict_label_vi: "nhịp năm trung hòa 38 tuổi 45％" },
+    });
+    const joined = card.lines.join(" ");
+    expect(joined).not.toMatch(/[%％]|38\s*tuổi|62,5/i);
+  });
+
+  it("P3: map gender female/f, tên 2 ký tự không cắt 'an toàn', wrapCardLines maxLines=1 có '…', lọc 'dụng tỷ/bình/hòa thể' và 'thể dụng tương hòa'", () => {
+    const card = buildTongVan2027CardLines({
+      gender: "female",
+      name: "An",
+      bat_tu: {
+        verdict_label_vi: "nhịp năm an toàn cho An và nữ, dụng tỷ thể, dụng bình thể, dụng hòa thể, thể dụng tương hòa",
+      },
+      synthesis: {
+        plain_summary_vi: "Giữ an toàn nhịp sinh hoạt đều đặn trong năm 2027.",
+      },
+    });
+    const joined = card.lines.join(" ");
+    expect(joined).toContain("an toàn");
+    expect(joined).not.toMatch(/(?<![\p{L}\p{N}])(?:An|AN)(?![\p{L}\p{N}])/u);
+    expect(joined).not.toMatch(/(?<![\p{L}\p{N}])(?:nữ|nu)(?![\p{L}\p{N}])/iu);
+    expect(joined).not.toMatch(/dụng\s+(?:tỷ|bình|hòa)\s+thể|thể\s+dụng\s+tương\s+hòa/iu);
+
+    const cardF = buildTongVan2027CardLines({
+      gender: "f",
+      bat_tu: { verdict_label_vi: "ổn định cho nữ và nu" },
+    });
+    expect(cardF.lines.join(" ")).not.toMatch(/(?<![\p{L}\p{N}])(?:nữ|nu)(?![\p{L}\p{N}])/iu);
+
+    const fakeCtx = makeFakeCtx();
+    const oneLine = wrapCardLines(fakeCtx, "Một dòng tiếng Việt rất dài cần cắt gọn", 120, 1);
+    expect(oneLine).toHaveLength(1);
+    expect(oneLine[0].endsWith("…")).toBe(true);
+    expect(fakeCtx.measureText(oneLine[0]).width).toBeLessThanOrEqual(120);
+
+    const tiny = wrapCardLines(fakeCtx, "ABCDE", 5, 1);
+    expect(tiny).toEqual(["…"]);
+  });
 });
