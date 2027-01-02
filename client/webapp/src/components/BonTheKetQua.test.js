@@ -159,10 +159,19 @@ describe("BonTheKetQua", () => {
     expect(performance.now() - t0).toBeLessThan(100);
     expect(bridge.textContent).toContain("Người giữ kho");
     expect(bridge.textContent).toContain("Rà 1 hợp đồng sát hạn.");
+    // decisions/0064: đủ role + industry -> ẩn 12 nút, chỉ giữ nút "Đổi nghề"
+    expect(bridge.querySelectorAll(".btk-cb-chip")).toHaveLength(0);
+    const changeBtn = bridge.querySelector("[data-career-change]");
+    expect(changeBtn?.textContent).toBe("Đổi nghề");
+    changeBtn.click();
+    await nextTick();
+    expect(bridge.querySelectorAll(".btk-cb-chip")).toHaveLength(2);
 
     bridge.querySelector(".btk-cb-skip").click();
     await nextTick();
-    expect(bridge.textContent).toContain("Chỉnh theo nghề đang làm");
+    // Khi đã có đủ role+industry, "Để lúc khác" đóng khung chọn về lại thẻ kết quả + "Đổi nghề"
+    expect(bridge.querySelectorAll(".btk-cb-chip")).toHaveLength(0);
+    expect(bridge.querySelector("[data-career-change]")?.textContent).toBe("Đổi nghề");
   });
 
   it("nút ứng nghiệm Đúng với mình / Hơi khác chuyển giọng tức thì 0-LLM (0 gọi mạng)", async () => {
@@ -390,7 +399,64 @@ describe("BonTheKetQua", () => {
     host.querySelectorAll('[aria-label="Chọn vị thế công việc"] .btk-cb-chip')[0].click();
     host.querySelectorAll('[aria-label="Chọn nhóm ngành"] .btk-cb-chip')[0].click();
     await nextTick();
+    expect(host.querySelectorAll('[aria-label="Chọn vị thế công việc"] .btk-cb-chip')[0]).toBeUndefined();
     expect(box.textContent).toContain("Người mở đường");
     expect(box.textContent).toContain("dễ hụt năng lượng");
+  });
+
+  it("decisions/0064: ứng nghiệm hiện '✓ Đã lưu vào hồ sơ' 1.5s rồi ẩn vĩnh viễn & giữ bền sau F5", async () => {
+    const { vi } = await import("vitest");
+    const { sanitizeLayerPayload } = await import("../composables/useSoulmateProfile.js");
+    const san = sanitizeLayerPayload("calibration", {
+      outcome: "dung",
+      answered_cards: { cot_cach: "dung", bad_val: "hack", "INVALID-KEY": "dung" },
+    });
+    expect(san.ok).toBe(true);
+    expect(san.data.answered_cards).toEqual({ cot_cach: "dung" });
+
+    vi.useFakeTimers();
+    try {
+      const emitted = [];
+      host = document.createElement("div");
+      document.body.appendChild(host);
+      app = createApp(BonTheKetQua, {
+        tomTat: baseTomTat(),
+        ten: "Minh Lan",
+        sinh: "14/03/1990 · 08:00",
+        onUpdateCalibration: (p) => emitted.push(p),
+      });
+      app.mount(host);
+      await nextTick();
+
+      const row = host.querySelector('[data-ung-nghiem="cot_cach"]');
+      row.querySelectorAll(".btk-un-btn")[0].click();
+      await nextTick();
+      expect(emitted).toHaveLength(1);
+      expect(emitted[0].answered_cards).toEqual({ cot_cach: "dung" });
+      expect(host.querySelector("[data-ung-nghiem-saved]")?.textContent).toContain("✓ Đã lưu vào hồ sơ");
+
+      vi.advanceTimersByTime(1500);
+      await nextTick();
+      expect(host.querySelector('[data-ung-nghiem="cot_cach"]')).toBeNull();
+      expect(host.querySelector("[data-ung-nghiem-saved]")).toBeNull();
+      // Thẻ khác chưa trả lời vẫn hiện bình thường
+      expect(host.querySelector('[data-ung-nghiem="viec_tien"]')).not.toBeNull();
+      app.unmount();
+
+      // F5 hydrate: initialCalibration đã có cot_cach -> ẩn ngay lập tức, 0 nhấp nháy
+      host.innerHTML = "";
+      app = createApp(BonTheKetQua, {
+        tomTat: baseTomTat(),
+        ten: "Minh Lan",
+        sinh: "14/03/1990 · 08:00",
+        initialCalibration: { outcome: "dung", answered_cards: { cot_cach: "dung" } },
+      });
+      app.mount(host);
+      await nextTick();
+      expect(host.querySelector('[data-ung-nghiem="cot_cach"]')).toBeNull();
+      expect(host.querySelector('[data-ung-nghiem="viec_tien"]')).not.toBeNull();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

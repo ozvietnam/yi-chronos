@@ -5,7 +5,7 @@
  * - Hậu trường (đóng mặc định): 2 ngăn kéo phía sau mỗi thẻ cho
  *   [Định Lý Trung Đạo & Nguyên lý vận hành] và [Thuật ngữ & Nguồn sách gốc].
  */
-import { computed, reactive, ref, watch } from "vue";
+import { computed, onBeforeUnmount, reactive, ref, watch } from "vue";
 import { BookOpen, ChevronDown, Compass } from "lucide-vue-next";
 import { bonTranhBinhPhong } from "../lib/tranhChuTinh.js";
 import { giaiMaNguonSach } from "../lib/nguonSachTuVi.js";
@@ -18,9 +18,10 @@ const props = defineProps({
   sinh: { type: String, default: "" },
   muoiHai: { type: Array, default: () => [] },
   initialCareer: { type: Object, default: null },
+  initialCalibration: { type: Object, default: null },
   numerologyContext: { type: Object, default: null },
 });
-const emit = defineEmits(["xem-cung", "xem-tranh", "update-career"]);
+const emit = defineEmits(["xem-cung", "xem-tranh", "update-career", "update-calibration"]);
 
 const tranhThe = computed(() => bonTranhBinhPhong(props.tomTat.bon_the, props.muoiHai));
 
@@ -90,9 +91,14 @@ const moNguyenLy = reactive({});
 const moNguon = reactive({});
 const ungNghiem = reactive({});
 const lechLyDo = reactive({});
+const daLuuUngNghiem = reactive({});
+const vuaLuuUngNghiem = reactive({});
+const daAnUngNghiem = reactive({});
+const timersUngNghiem = new Map();
 const roleChon = ref("");
 const nganhChon = ref("");
 const anCauNoiNghe = ref(false);
+const moChonNghe = ref(false);
 const daChonNgheTay = ref(false);
 
 const ROLE_LAYER_TO_BTK = Object.freeze({
@@ -151,19 +157,45 @@ function hydrateCareer() {
 function chonRole(id) {
   daChonNgheTay.value = true;
   roleChon.value = roleChon.value === id ? "" : id;
+  if (roleChon.value && nganhChon.value) moChonNghe.value = false;
   emitCareer();
 }
 
 function chonNganh(id) {
   daChonNgheTay.value = true;
   nganhChon.value = nganhChon.value === id ? "" : id;
+  if (roleChon.value && nganhChon.value) moChonNghe.value = false;
   emitCareer();
 }
 
 function boQuaCauNoiNghe() {
   daChonNgheTay.value = true;
+  moChonNghe.value = false;
   anCauNoiNghe.value = true;
 }
+
+const daCoDuNghe = computed(() => Boolean(roleChon.value && nganhChon.value && loiDichNghe.value));
+
+function xoaTimersUngNghiem() {
+  timersUngNghiem.forEach((tid) => clearTimeout(tid));
+  timersUngNghiem.clear();
+}
+
+function hydrateCalibration() {
+  const src = props.initialCalibration?.answered_cards;
+  if (!src || typeof src !== "object") return;
+  for (const [k, v] of Object.entries(src)) {
+    if (!/^[a-z0-9_]{1,40}$/.test(k) || (v !== "dung" && v !== "khac")) continue;
+    daLuuUngNghiem[k] = v;
+    if (!vuaLuuUngNghiem[k]) {
+      daAnUngNghiem[k] = true;
+    }
+  }
+}
+
+onBeforeUnmount(() => {
+  xoaTimersUngNghiem();
+});
 const modalSach = ref({
   open: false,
   title: "",
@@ -201,6 +233,19 @@ function chonUngNghiem(ma, muc) {
   }
   ungNghiem[ma] = muc;
   if (muc !== "khac") delete lechLyDo[ma];
+  daLuuUngNghiem[ma] = muc;
+  vuaLuuUngNghiem[ma] = true;
+  emit("update-calibration", {
+    outcome: muc === "dung" ? "dung" : "chua_khop",
+    answered_cards: { ...daLuuUngNghiem },
+  });
+  const old = timersUngNghiem.get(ma);
+  if (old) clearTimeout(old);
+  timersUngNghiem.set(ma, setTimeout(() => {
+    vuaLuuUngNghiem[ma] = false;
+    daAnUngNghiem[ma] = true;
+    timersUngNghiem.delete(ma);
+  }, 1500));
 }
 
 function phanHoiLech(ma) {
@@ -307,14 +352,20 @@ const giaoThoaMenhTen = computed(() => {
 });
 
 watch(() => props.tomTat, () => {
+  xoaTimersUngNghiem();
   Object.keys(moNguyenLy).forEach((k) => delete moNguyenLy[k]);
   Object.keys(moNguon).forEach((k) => delete moNguon[k]);
   Object.keys(ungNghiem).forEach((k) => delete ungNghiem[k]);
   Object.keys(lechLyDo).forEach((k) => delete lechLyDo[k]);
+  Object.keys(daLuuUngNghiem).forEach((k) => delete daLuuUngNghiem[k]);
+  Object.keys(vuaLuuUngNghiem).forEach((k) => delete vuaLuuUngNghiem[k]);
+  Object.keys(daAnUngNghiem).forEach((k) => delete daAnUngNghiem[k]);
   daChonNgheTay.value = false;
   anCauNoiNghe.value = false;
+  moChonNghe.value = false;
   modalSach.value.open = false;
   hydrateCareer();
+  hydrateCalibration();
 }, { immediate: true });
 
 watch(
@@ -322,6 +373,14 @@ watch(
   () => {
     if (!daChonNgheTay.value) hydrateCareer();
   },
+);
+
+watch(
+  () => props.initialCalibration?.answered_cards,
+  () => {
+    hydrateCalibration();
+  },
+  { deep: true },
 );
 
 function khiBatTatNguyenLy(ma, ev) {
@@ -448,7 +507,26 @@ function moNguonThe(the) {
           class="btk-career-bridge"
           data-career-bridge
         >
-          <template v-if="!anCauNoiNghe">
+          <template v-if="daCoDuNghe && !moChonNghe">
+            <div class="btk-cb-out" data-career-saved role="status" aria-live="polite">
+              <div class="btk-cb-head">
+                <p class="btk-cb-badge">
+                  <strong>{{ loiDichNghe.wealth_role_label }}</strong>
+                  <span v-if="loiDichNghe.element_pair"> · {{ loiDichNghe.element_pair }}</span>
+                </p>
+                <button
+                  type="button"
+                  class="btk-cb-skip btk-cb-change"
+                  data-career-change
+                  @click="moChonNghe = true"
+                >Đổi nghề</button>
+              </div>
+              <p class="btk-cb-text">{{ hienTenCung(loiDichNghe.loi_dich_lop_1) }}</p>
+              <p class="btk-cb-warn"><b>Dấu hiệu quá tải:</b> {{ hienTenCung(loiDichNghe.tin_hieu_qua_tai) }}</p>
+              <p class="btk-cb-move"><b>Việc nghề tuần này:</b> {{ hienTenCung(loiDichNghe.nuoc_di_nghe_tuan_nay) }}</p>
+            </div>
+          </template>
+          <template v-else-if="!anCauNoiNghe">
             <div class="btk-cb-head">
               <span class="btk-cb-title">Đổi giọng theo đúng việc đang làm</span>
               <button type="button" class="btk-cb-skip" @click="boQuaCauNoiNghe">Để lúc khác</button>
@@ -475,16 +553,7 @@ function moNguonThe(the) {
                 @click="chonNganh(ind.id)"
               >{{ ind.label }}</button>
             </div>
-            <div v-if="loiDichNghe" class="btk-cb-out" role="status" aria-live="polite">
-              <p class="btk-cb-badge">
-                <strong>{{ loiDichNghe.wealth_role_label }}</strong>
-                <span v-if="loiDichNghe.element_pair"> · {{ loiDichNghe.element_pair }}</span>
-              </p>
-              <p class="btk-cb-text">{{ hienTenCung(loiDichNghe.loi_dich_lop_1) }}</p>
-              <p class="btk-cb-warn"><b>Dấu hiệu quá tải:</b> {{ hienTenCung(loiDichNghe.tin_hieu_qua_tai) }}</p>
-              <p class="btk-cb-move"><b>Việc nghề tuần này:</b> {{ hienTenCung(loiDichNghe.nuoc_di_nghe_tuan_nay) }}</p>
-            </div>
-            <p v-else-if="roleChon || nganhChon" class="btk-cb-hint">
+            <p v-if="roleChon || nganhChon" class="btk-cb-hint">
               Chọn thêm {{ roleChon ? "nhóm ngành" : "vị thế" }} để đổi giọng ngay tại chỗ.
             </p>
           </template>
@@ -493,41 +562,46 @@ function moNguonThe(the) {
           </button>
         </div>
 
-        <div class="btk-un" :data-ung-nghiem="the.ma" role="group" aria-label="Phản hồi độ khớp tại chỗ">
-          <button
-            type="button"
-            class="btk-un-btn"
-            :class="{ active: ungNghiem[the.ma] === 'dung' }"
-            :aria-pressed="ungNghiem[the.ma] === 'dung'"
-            @click="chonUngNghiem(the.ma, 'dung')"
-          >Đúng với mình</button>
-          <button
-            type="button"
-            class="btk-un-btn"
-            :class="{ active: ungNghiem[the.ma] === 'khac' }"
-            :aria-pressed="ungNghiem[the.ma] === 'khac'"
-            @click="chonUngNghiem(the.ma, 'khac')"
-          >Hơi khác</button>
-        </div>
-        <p v-if="ungNghiem[the.ma] === 'dung'" class="btk-un-msg" role="status" aria-live="polite">
-          Ghi nhận điểm chạm này — bạn có thể mở 2 ngăn kéo bên dưới để xem nguyên lý và trang sách gốc.
-        </p>
-        <div v-else-if="ungNghiem[the.ma] === 'khac'" class="btk-un-khac">
-          <div class="btk-cb-chips" role="group" aria-label="Lý do thấy hơi khác">
+        <template v-if="!daAnUngNghiem[the.ma]">
+          <div class="btk-un" :data-ung-nghiem="the.ma" role="group" aria-label="Phản hồi độ khớp tại chỗ">
             <button
-              v-for="ld in LY_DO_HOI_KHAC"
-              :key="ld.id"
               type="button"
-              class="btk-cb-chip"
-              :class="{ active: lechLyDo[the.ma] === ld.id }"
-              :aria-pressed="lechLyDo[the.ma] === ld.id"
-              @click="lechLyDo[the.ma] = lechLyDo[the.ma] === ld.id ? '' : ld.id"
-            >{{ ld.label }}</button>
+              class="btk-un-btn"
+              :class="{ active: ungNghiem[the.ma] === 'dung' }"
+              :aria-pressed="ungNghiem[the.ma] === 'dung'"
+              @click="chonUngNghiem(the.ma, 'dung')"
+            >Đúng với mình</button>
+            <button
+              type="button"
+              class="btk-un-btn"
+              :class="{ active: ungNghiem[the.ma] === 'khac' }"
+              :aria-pressed="ungNghiem[the.ma] === 'khac'"
+              @click="chonUngNghiem(the.ma, 'khac')"
+            >Hơi khác</button>
           </div>
-          <p v-if="phanHoiLech(the.ma)" class="btk-un-msg" role="status" aria-live="polite">
-            {{ phanHoiLech(the.ma) }}
+          <p v-if="vuaLuuUngNghiem[the.ma]" class="btk-un-saved" data-ung-nghiem-saved role="status" aria-live="polite">
+            ✓ Đã lưu vào hồ sơ
           </p>
-        </div>
+          <p v-if="ungNghiem[the.ma] === 'dung'" class="btk-un-msg" role="status" aria-live="polite">
+            Ghi nhận điểm chạm này — bạn có thể mở 2 ngăn kéo bên dưới để xem nguyên lý và trang sách gốc.
+          </p>
+          <div v-else-if="ungNghiem[the.ma] === 'khac'" class="btk-un-khac">
+            <div class="btk-cb-chips" role="group" aria-label="Lý do thấy hơi khác">
+              <button
+                v-for="ld in LY_DO_HOI_KHAC"
+                :key="ld.id"
+                type="button"
+                class="btk-cb-chip"
+                :class="{ active: lechLyDo[the.ma] === ld.id }"
+                :aria-pressed="lechLyDo[the.ma] === ld.id"
+                @click="lechLyDo[the.ma] = lechLyDo[the.ma] === ld.id ? '' : ld.id"
+              >{{ ld.label }}</button>
+            </div>
+            <p v-if="phanHoiLech(the.ma)" class="btk-un-msg" role="status" aria-live="polite">
+              {{ phanHoiLech(the.ma) }}
+            </p>
+          </div>
+        </template>
 
         <div class="btk-drawers" role="group" aria-label="Khám phá học thuật và nguồn sách">
           <details
@@ -912,6 +986,17 @@ g.active .btk-svg-label {
   outline: 2px solid var(--read-rule);
   outline-offset: 2px;
   border-radius: 4px;
+}
+.btk-cb-change {
+  font-size: calc(0.75rem * var(--btk-scale, 1));
+  padding: 2px 6px;
+  min-height: 28px;
+}
+.btk-un-saved {
+  margin: 6px 0 0;
+  font-size: calc(0.82rem * var(--btk-scale, 1));
+  font-weight: 600;
+  color: #2f5e42;
 }
 .btk-cb-chips {
   display: flex;

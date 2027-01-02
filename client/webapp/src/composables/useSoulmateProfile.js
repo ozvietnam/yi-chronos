@@ -201,7 +201,7 @@ const LAYER_WHITELIST = Object.freeze({
   location: new Set(["birth_place", "living_city"]),
   career: new Set(["role", "industry"]),
   dilemma: new Set(["active_dilemma", "concern", "deadline_hint"]),
-  calibration: new Set(["outcome", "note"]),
+  calibration: new Set(["outcome", "note", "answered_cards"]),
   circle: new Set(["label", "relation", "count"]),
   body_mirror: new Set(LAYER8_ALLOWED_KEYS),
   journal: new Set(["note", "living_space_note", "awakening", "updated_at"]),
@@ -311,7 +311,10 @@ function hasEnoughContent(ringId, clean) {
     case "dilemma":
       return Boolean(clean.active_dilemma || clean.concern);
     case "calibration":
-      return Boolean(clean.outcome);
+      return Boolean(
+        clean.outcome ||
+        (isPlainObject(clean.answered_cards) && Object.keys(clean.answered_cards).length > 0),
+      );
     case "circle":
       return Boolean(clean.label || clean.relation || (typeof clean.count === "number" && clean.count > 0));
     case "body_mirror":
@@ -440,6 +443,14 @@ export function sanitizeLayerPayload(ringId, rawPayload) {
       } else if (key === "note") {
         const note = sanitizeText(val, 240);
         if (note) clean.note = note;
+      } else if (key === "answered_cards" && isPlainObject(val)) {
+        const cards = {};
+        for (const [ck, cv] of Object.entries(val)) {
+          if (Object.keys(cards).length >= 16) break;
+          if (DANGEROUS_KEYS.has(ck) || !/^[a-z0-9_]{1,40}$/.test(ck)) continue;
+          if (cv === "dung" || cv === "khac") cards[ck] = cv;
+        }
+        if (Object.keys(cards).length > 0) clean.answered_cards = cards;
       }
     } else if (ringId === "circle") {
       if (key === "label") {

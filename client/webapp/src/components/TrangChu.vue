@@ -169,6 +169,7 @@ const trangChuBridges = computed(() => (
 
 const triKyCareer = computed(() => soulmateProfile.layers.value.career || null);
 const triKyCareerRole = computed(() => triKyCareer.value?.role || "");
+const triKyCalibration = computed(() => soulmateProfile.layers.value.calibration || null);
 const triKyBatteryStatus = computed(() => soulmateProfile.layers.value.body_mirror?.battery_status || "chua_ghi");
 const triKyBatteryPct = computed(() => soulmateProfile.layers.value.body_mirror?.battery_pct ?? null);
 
@@ -193,6 +194,31 @@ async function onBonTheUpdateCareer(payload) {
     );
   } catch {
     // Giữ nhịp đọc 0-LLM tức thì trên Thẻ 2 khi lưu nền lỗi mạng.
+  }
+}
+
+async function onBonTheUpdateCalibration(payload) {
+  const prev = soulmateProfile.layers.value.calibration || {};
+  const prevCards = prev.answered_cards && typeof prev.answered_cards === "object" ? prev.answered_cards : {};
+  const nextCards = payload?.answered_cards && typeof payload.answered_cards === "object"
+    ? { ...prevCards, ...payload.answered_cards }
+    : prevCards;
+  const outcome = payload?.outcome === "dung" || payload?.outcome === "chua_khop"
+    ? payload.outcome
+    : (prev.outcome || "");
+  try {
+    await soulmateProfile.saveLayer(
+      "calibration",
+      { ...prev, ...(outcome ? { outcome } : {}), answered_cards: nextCards },
+      {
+        userId: soulmateUserId.value,
+        personId: numericPersonId.value,
+        isLoggedIn: isAuthenticated.value,
+        sessionToken: sessionToken.value || "",
+      },
+    );
+  } catch {
+    // Không chặn phản hồi ứng nghiệm tại chỗ khi lưu nền lỗi mạng.
   }
 }
 
@@ -799,9 +825,11 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
           :sinh="sinhHien"
           :muoi-hai="ketQua.muoi_hai_cung"
           :initial-career="triKyCareer"
+          :initial-calibration="triKyCalibration"
           @xem-cung="(c) => docCung(c, { cuon: false })"
           @xem-tranh="(t) => (tranhDangXem = t)"
           @update-career="onBonTheUpdateCareer"
+          @update-calibration="onBonTheUpdateCalibration"
         />
         <p v-if="cungVuaMo" class="tc-cung-cue" role="status">
           Đã mở sẵn cung <b>{{ cungVuaMo.ten }}</b> ở phần chi tiết bên dưới (không tự cuộn mất chỗ đang đọc).
