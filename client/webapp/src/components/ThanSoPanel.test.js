@@ -668,4 +668,47 @@ describe("ThanSoPanel — P0 UI, Việt hóa & token --read-*", () => {
     expect(card.textContent).toContain("Cách giữ nhịp:");
     expect(host.innerHTML.toLowerCase()).not.toMatch(/#6366f1|#8b5cf6|#a855f7|#7c3aed|#c4b5fd/);
   });
+
+  it("Balliett Life Song ưu tiên colors_vi và fallback đúng sang colors khi colors_vi rỗng []", async () => {
+    const submitAndReadBalliett = async (castPayload) => {
+      vi.stubGlobal("fetch", vi.fn((url) => {
+        if (String(url).includes("/api/than-so/cast")) return tra(castPayload);
+        return tra({ numbers: {} });
+      }));
+      await dung();
+      const nameInput = host.querySelector('.ts-form input[type="text"]');
+      const dateInput = host.querySelector('.ts-form input[type="date"]');
+      nameInput.value = "Nguyễn Văn An";
+      nameInput.dispatchEvent(new Event("input"));
+      dateInput.value = "1990-05-15";
+      dateInput.dispatchEvent(new Event("input"));
+      await nextTick();
+      host.querySelector(".ts-form").dispatchEvent(new Event("submit", { cancelable: true }));
+      await cho();
+      const balliettFold = Array.from(host.querySelectorAll("details.ts-fold")).find((d) =>
+        d.textContent.includes("Âm sắc Balliett")
+      );
+      if (balliettFold) {
+        balliettFold.open = true;
+        await cho();
+      }
+      return host.querySelector(".ts-balliett")?.textContent || "";
+    };
+
+    const withVi = await submitAndReadBalliett(MOCK_CAST);
+    expect(withVi).toContain("vàng ấm");
+    expect(withVi).not.toContain("gold");
+
+    app.unmount();
+    host.remove();
+    const emptyViCast = {
+      ...MOCK_CAST,
+      balliett: {
+        ...MOCK_CAST.balliett,
+        life_song: { ...MOCK_CAST.balliett.life_song, colors_vi: [], colors: ["gold"] },
+      },
+    };
+    const fallbackText = await submitAndReadBalliett(emptyViCast);
+    expect(fallbackText).toContain("gold");
+  });
 });

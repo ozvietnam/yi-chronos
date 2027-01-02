@@ -1090,7 +1090,7 @@ async function copyXongDatSummary() {
           </template>
         </p>
         <p v-if="xdResult.luu_y_pham_vi_loc" class="pt-muted pt-xd-symmetry" data-test="xong-dat-filter-note">
-          {{ String(xdResult.luu_y_pham_vi_loc).replace("tại trường luu_y_hinh_hai", "ngay trong cột Cơ sở đối chiếu") }}
+          {{ String(xdResult.luu_y_pham_vi_loc).replace(/(?:tại trường )?\bluu_y_hinh_hai\b/g, "ngay trong cột Cơ sở đối chiếu") }}
         </p>
         <div class="pt-actions pt-scan-actions">
           <button
@@ -1125,7 +1125,7 @@ async function copyXongDatSummary() {
                 <td>{{ bandLabelVi(g.band) }}</td>
                 <td>
                   <span>{{ (g.reasons || []).join("; ") }}</span>
-                  <div v-if="(g.luu_y_hinh_hai || []).length" class="pt-xd-notes" data-test="xong-dat-hinh-hai-notes">
+                  <div v-if="Array.isArray(g.luu_y_hinh_hai) && g.luu_y_hinh_hai.length" class="pt-xd-notes" data-test="xong-dat-hinh-hai-notes">
                     <span v-for="note in g.luu_y_hinh_hai" :key="note" class="pt-xd-note-chip">Lưu ý: {{ note }}</span>
                   </div>
                 </td>
@@ -1424,6 +1424,7 @@ async function copyXongDatSummary() {
   color: var(--read-vermilion-text, #f27e68);
   font-size: 0.75rem;
   line-height: 1.35;
+  overflow-wrap: anywhere;
 }
 .pt-scan10-active { background: var(--read-cite-bg, rgba(232, 190, 90, 0.12)); }
 .pt-pdf-box {
