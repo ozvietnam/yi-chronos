@@ -38,6 +38,10 @@ import VoiceReadingPrompts from "./VoiceReadingPrompts.vue";
 import VoiceBreathGuide from "./VoiceBreathGuide.vue";
 import NtTrace3LayerDrawer from "./NtTrace3LayerDrawer.vue";
 import FaceIdGuidedScanner from "./FaceIdGuidedScanner.vue";
+import EyeShenMirrorCard from "./EyeShenMirrorCard.vue";
+import BeforeAfterCompareSlider from "./BeforeAfterCompareSlider.vue";
+import Avatar3dGiftStudio from "./Avatar3dGiftStudio.vue";
+import { analyzeEyeShen } from "../../utils/nhanTuongEyeShenAnalyzer.js";
 import { currentUser, isAuthenticated, sessionToken } from "../../stores/authStore.js";
 import { activePerson } from "../../stores/userDataStore.js";
 import { useSoulmateProfile } from "../../composables/useSoulmateProfile.js";
@@ -45,8 +49,27 @@ import { useSoulmateProfile } from "../../composables/useSoulmateProfile.js";
 const emit = defineEmits(["open-hoi-tu", "report-ready", "update-layer8"]);
 
 const faceScanAdvancedOpen = ref(false);
+const eyeShenDrawerOpen = ref(false);
+const vaultDrawerOpen = ref(false);
+const avatarDrawerOpen = ref(false);
 const lastFace3dFacts = ref(null);
 const lastFace3dSummary = ref(null);
+const eyeShenAnalysis = computed(() => {
+  const f3d = lastFace3dFacts.value?.face3d;
+  if (f3d?.available) {
+    return analyzeEyeShen({
+      mode: "multi_frame_dynamic",
+      eyeOpenRatio: f3d.khe_mat,
+      gazeCenterScore: f3d.con_nguoi_10,
+      scleraContrast: f3d.khi_sac_dong,
+      eyeHighlightClarity: f3d.khi_sac_dong,
+      durationMs: 6000,
+    });
+  }
+  return analyzeEyeShen({
+    mode: "single_image_static",
+  });
+});
 const numericPersonId = computed(() => {
   const raw = activePerson.value?.id;
   if (typeof raw === "number" && Number.isInteger(raw) && raw > 0) return raw;
@@ -1264,6 +1287,31 @@ onBeforeUnmount(() => {
           </p>
         </div>
       </div>
+        </div>
+      </details>
+
+      <details class="lsm-advanced-drawer" :open="eyeShenDrawerOpen" data-test="lsm-eyeshen-drawer" @toggle="eyeShenDrawerOpen = $event.target.open">
+        <summary>Nhãn Thần 4 chiều (tham khảo Băng Giám · tách rõ ảnh tĩnh &amp; đa khung)</summary>
+        <div v-if="eyeShenDrawerOpen" class="lsm-advanced-body">
+          <EyeShenMirrorCard :analysis="eyeShenAnalysis" />
+        </div>
+      </details>
+
+      <details class="lsm-advanced-drawer" :open="vaultDrawerOpen" data-test="lsm-vault-drawer" @toggle="vaultDrawerOpen = $event.target.open">
+        <summary>So sánh Trước / Sau theo tiết khí (két mã hóa tại máy · mặc định tắt)</summary>
+        <div v-if="vaultDrawerOpen" class="lsm-advanced-body">
+          <BeforeAfterCompareSlider :entries="[]" :vault-count="0" :initial-consent="false" />
+        </div>
+      </details>
+
+      <details class="lsm-advanced-drawer" :open="avatarDrawerOpen" data-test="lsm-avatar-drawer" @toggle="avatarDrawerOpen = $event.target.open">
+        <summary>Quà tặng Avatar 3D Ngũ Hành (xuất thẻ PNG 1080×1350 tại máy)</summary>
+        <div v-if="avatarDrawerOpen" class="lsm-advanced-body">
+          <Avatar3dGiftStudio
+            :source-mode="lastFace3dSummary ? 'multi_angle_5' : 'single_image_static'"
+            :symmetry-score="lastFace3dSummary?.symmetryScore ?? null"
+            @close="avatarDrawerOpen = false"
+          />
         </div>
       </details>
     </div>
