@@ -100,6 +100,7 @@ export function analyzeFaceFrame128x160(imageData) {
     const cy = h * 0.5;
 
     let sumLuma = 0;
+    let sumWeight = 0;
     let sumWeightX = 0;
     let sumWeightY = 0;
     let pxCount = 0;
@@ -122,6 +123,7 @@ export function analyzeFaceFrame128x160(imageData) {
         // Chỉ cộng trọng số từ vùng đủ sáng hơn ngưỡng nền tối
         const weight = Math.max(0, luma - 28);
         sumLuma += luma;
+        sumWeight += weight;
         sumWeightX += weight * x;
         sumWeightY += weight * y;
         pxCount += 1;
@@ -151,8 +153,7 @@ export function analyzeFaceFrame128x160(imageData) {
     gray.fill(0);
 
     const avgBrightness = pxCount > 0 ? sumLuma / pxCount : 0;
-    const totalWeight = sumLuma - 28 * pxCount;
-    const safeWeight = totalWeight > 1 ? totalWeight : 1;
+    const safeWeight = sumWeight > 1 ? sumWeight : 1;
     const centroidX = sumWeightX / safeWeight;
     const centroidY = sumWeightY / safeWeight;
 
@@ -373,8 +374,8 @@ export function buildMultiAngleInsight(summary) {
     layer8Payload: {
       schema: "nt-layer8-v1",
       mirror_present: true,
-      battery_status: bright >= 90 && sym >= 80 ? "can_nhac" : "can_hoi_suc",
-      battery_pct: bright >= 115 ? 74 : bright >= 70 ? 60 : 45,
+      battery_pct: bright >= 115 && sym >= 80 ? 74 : bright >= 70 ? 60 : 45,
+      battery_status: bright >= 115 && sym >= 80 ? "nap_day" : bright >= 70 ? "can_nhac" : "can_hoi_suc",
       updated_at: new Date().toISOString(),
     },
   };

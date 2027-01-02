@@ -44,7 +44,6 @@ import { useSoulmateProfile } from "../../composables/useSoulmateProfile.js";
 const emit = defineEmits(["open-hoi-tu", "report-ready", "update-layer8"]);
 
 const faceScanAdvancedOpen = ref(false);
-const faceScanInsight = ref(null);
 const numericPersonId = computed(() => {
   const raw = activePerson.value?.id;
   if (typeof raw === "number" && Number.isInteger(raw) && raw > 0) return raw;
@@ -64,7 +63,6 @@ const soulmateProfile = useSoulmateProfile({
 
 async function onFaceScanComplete(payload) {
   if (!payload || typeof payload !== "object") return;
-  faceScanInsight.value = payload.insight || null;
   if (payload.layer8Payload) {
     emit("update-layer8", payload.layer8Payload);
     await soulmateProfile.saveLayer("body_mirror", payload.layer8Payload, {
@@ -1019,7 +1017,6 @@ function resetEverything() {
   voiceError.value = "";
   voiceTone.value = "chua_ro";
   showPalmCreaseFilter.value = false;
-  faceScanInsight.value = null;
   report.value = null;
   reportAstCards.value = [];
   reportStationFlags.value = { face: false, palm: false, fp: false, voice: false };

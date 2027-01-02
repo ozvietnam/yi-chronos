@@ -98,4 +98,24 @@ describe("nhanTuongFaceMultiAngle (decisions/0064)", () => {
     expect(rightBright.yaw).toBeGreaterThanOrEqual(0.14);
     expect(upBright.pitch).toBeGreaterThanOrEqual(0.09);
   });
+
+  it("P2-1: nền tối quanh khung (luma < 28) không làm nổ trọng tâm khuôn mặt ở chính giữa", () => {
+    const data = new Uint8ClampedArray(SCAN_WIDTH * SCAN_HEIGHT * 4);
+    for (let y = 0; y < SCAN_HEIGHT; y += 1) {
+      for (let x = 0; x < SCAN_WIDTH; x += 1) {
+        const idx = (y * SCAN_WIDTH + x) * 4;
+        const inFace = x >= 42 && x < 86 && y >= 48 && y < 112;
+        const v = inFace ? 140 : 10; // nền rất tối xung quanh
+        data[idx] = v;
+        data[idx + 1] = v;
+        data[idx + 2] = v;
+        data[idx + 3] = 255;
+      }
+    }
+    const m = analyzeFaceFrame128x160({ width: SCAN_WIDTH, height: SCAN_HEIGHT, data });
+    expect(m.valid).toBe(true);
+    expect(m.centered).toBe(true);
+    expect(Math.abs(m.yaw)).toBeLessThan(0.05);
+    expect(Math.abs(m.pitch)).toBeLessThan(0.05);
+  });
 });

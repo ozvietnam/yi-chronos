@@ -83,4 +83,37 @@ describe("FaceIdGuidedScanner (decisions/0064)", () => {
     app.unmount();
     host.remove();
   });
+
+  it("P1-1: đóng màn hình giữa lúc chờ cấp quyền getUserMedia vẫn tự dừng camera trễ và không rò setInterval", async () => {
+    vi.useFakeTimers();
+    const stopLate = vi.fn();
+    let resolveMedia = null;
+    const getUserMedia = vi.fn(
+      () => new Promise((res) => { resolveMedia = res; }),
+    );
+    Object.defineProperty(globalThis.navigator, "mediaDevices", {
+      value: { getUserMedia },
+      configurable: true,
+    });
+    const intervalSpy = vi.spyOn(globalThis, "setInterval");
+
+    const host = document.createElement("div");
+    document.body.appendChild(host);
+    const app = createApp(FaceIdGuidedScanner);
+    app.mount(host);
+    await nextTick();
+
+    host.querySelector('[data-test="face-id-start-btn"]').click();
+    await nextTick();
+    // Unmount TRƯỚC khi quyền camera được cấp
+    app.unmount();
+    host.remove();
+
+    resolveMedia({ getTracks: () => [{ stop: stopLate }] });
+    await Promise.resolve();
+    await Promise.resolve();
+
+    expect(stopLate).toHaveBeenCalledTimes(1);
+    expect(intervalSpy).not.toHaveBeenCalled();
+  });
 });

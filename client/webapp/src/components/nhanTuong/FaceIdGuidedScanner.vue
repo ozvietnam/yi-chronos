@@ -62,13 +62,12 @@ function wipeCanvas() {
   }
 }
 
-function stopCamera() {
-  if (timerId !== null) {
-    clearInterval(timerId);
-    timerId = null;
-  }
-  if (stream && typeof stream.getTracks === "function") {
-    for (const track of stream.getTracks()) {
+let isUnmounted = false;
+let scanSession = 0;
+
+function stopTracks(s) {
+  if (s && typeof s.getTracks === "function") {
+    for (const track of s.getTracks()) {
       try {
         track.stop();
       } catch {
@@ -76,6 +75,15 @@ function stopCamera() {
       }
     }
   }
+}
+
+function stopCamera() {
+  scanSession += 1;
+  if (timerId !== null) {
+    clearInterval(timerId);
+    timerId = null;
+  }
+  stopTracks(stream);
   stream = null;
   if (videoRef.value) {
     try {
@@ -134,16 +142,25 @@ async function startScanner() {
     return;
   }
 
+  const mySession = ++scanSession;
+  let acquiredStream = null;
   try {
-    stream = await navigator.mediaDevices.getUserMedia({
+    acquiredStream = await navigator.mediaDevices.getUserMedia({
       video: { facingMode: "user", width: { ideal: 640 }, height: { ideal: 480 } },
       audio: false,
     });
   } catch {
+    if (isUnmounted || mySession !== scanSession) return;
     errorMsg.value = "Chưa mở được camera trước (bạn có thể cấp quyền hoặc dùng phần chỉnh thủ công bên dưới).";
     emit("fallback-manual");
     return;
   }
+
+  if (isUnmounted || mySession !== scanSession) {
+    stopTracks(acquiredStream);
+    return;
+  }
+  stream = acquiredStream;
 
   if (typeof document !== "undefined" && !offCanvas) {
     offCanvas = document.createElement("canvas");
@@ -169,6 +186,13 @@ async function startScanner() {
     }
   }
 
+  if (isUnmounted || mySession !== scanSession) {
+    stopTracks(acquiredStream);
+    if (stream === acquiredStream) stream = null;
+    scanning.value = false;
+    return;
+  }
+
   timerId = setInterval(sampleFrame, SCAN_INTERVAL_MS);
 }
 
@@ -179,6 +203,7 @@ function skipCurrent() {
 }
 
 onBeforeUnmount(() => {
+  isUnmounted = true;
   stopCamera();
 });
 </script>
