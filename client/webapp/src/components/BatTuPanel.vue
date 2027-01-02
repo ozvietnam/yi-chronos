@@ -17,6 +17,7 @@ import Adr0002PolyphonicCard from "./wiki/Adr0002PolyphonicCard.vue";
 import TruyXuat3LopDrawer from "./TruyXuat3LopDrawer.vue";
 import KhayMotCham from "./KhayMotCham.vue";
 import TongVan2027Card from "./TongVan2027Card.vue";
+import TamSuSauTheCard from "./TamSuSauTheCard.vue";
 import { useHexagramModal } from "../composables/useHexagramModal";
 import { openConceptPopup } from "../composables/useBatTuConceptPopup.js";
 import { useReadingPrefs } from "../composables/useReadingPrefs.js";
@@ -1508,6 +1509,12 @@ const doiGio1943Note = computed(() => {
           :on-save-person="onKhaySavePerson"
           @update:concern="selectedConcern = $event"
           @update:birth-province="selectedBirthProvince = $event"
+        />
+
+        <TamSuSauTheCard
+          :birth-datetime-local="inputBirth"
+          :gender="inputGender"
+          :timezone="inputTimezone"
         />
 
         <TruyXuat3LopDrawer
