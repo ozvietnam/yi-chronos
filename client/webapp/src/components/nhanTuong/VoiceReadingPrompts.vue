@@ -1,5 +1,74 @@
 <script setup>
 import { computed, ref } from "vue";
+import { PDF_CATALOG } from "./pdfCatalog.js";
+
+const VALID_PDF_IDS = new Set(PDF_CATALOG.map((b) => b.id));
+const PROMPT_PDF_IDS = Object.freeze({
+  classic: "nhan-tuong-nguyet-ba-dong-trung-ky-pd",
+  "nhac-ky": "nhan-tuong-le-ky-nhac-ky-pd",
+  "duc-sung-phu": "nhan-tuong-trang-tu-duc-sung-phu-pd",
+  "trung-dung": "nhan-tuong-le-ky-trung-dung-pd",
+  "quan-tu": "nhan-tuong-quan-tu-noi-nghiep-pd",
+  "khuc-le": "nhan-tuong-le-ky-khuc-le-pd",
+  "huong-dang": "nhan-tuong-luan-ngu-huong-dang-pd",
+  "tri-y": "nhan-tuong-le-ky-tri-y-pd",
+  seneca: "nhan-tuong-seneca-1889-pd",
+  "hoc-ky": "nhan-tuong-le-ky-hoc-ky-pd",
+  cicero: "nhan-tuong-cicero-1892-pd",
+  quintilian: "nhan-tuong-quintilian-1903-pd",
+  plutarch: "nhan-tuong-plutarch-1874-pd",
+  locke: "nhan-tuong-john-locke-1889-pd",
+  pascal: "nhan-tuong-blaise-pascal-1888-pd",
+  daoduckinh: "nhan-tuong-dao-duc-kinh-pd",
+  thoreau: "nhan-tuong-thoreau-walden-1882-pd",
+  lubbock: "nhan-tuong-lubbock-pleasures-1896-pd",
+  osler: "nhan-tuong-osler-aequanimitas-1906-pd",
+  franklin: "nhan-tuong-franklin-tu-truyen-1859-pd",
+  adamsmith: "nhan-tuong-adam-smith-1853-pd",
+  gracian: "nhan-tuong-gracian-1892-pd",
+  "aristotle-rhet": "nhan-tuong-aristotle-rhetoric-1857-pd",
+  spinoza: "nhan-tuong-spinoza-ethics-1901-pd",
+  laroche: "nhan-tuong-la-rochefoucauld-1896-pd",
+  labruyere: "nhan-tuong-la-bruyere-1885-pd",
+  hazlitt: "nhan-tuong-hazlitt-1910-pd",
+  johnson: "nhan-tuong-samuel-johnson-1903-pd",
+  lamb: "nhan-tuong-charles-lamb-1869-pd",
+  spectator: "nhan-tuong-spectator-1894-pd",
+  mill: "nhan-tuong-john-stuart-mill-1867-pd",
+  stevenson: "nhan-tuong-stevenson-1881-pd",
+  chesterton: "nhan-tuong-chesterton-1909-pd",
+  hume: "nhan-tuong-david-hume-1889-pd",
+  chesterfield: "nhan-tuong-chesterfield-1901-pd",
+  ruskin: "nhan-tuong-john-ruskin-1909-pd",
+  dewey: "nhan-tuong-john-dewey-1910-pd",
+  holmes: "nhan-tuong-holmes-1889-pd",
+  xenophon: "nhan-tuong-xenophon-1899-pd",
+  kempis: "nhan-tuong-kempis-1884-pd",
+  kropotkin: "nhan-tuong-kropotkin-1902-pd",
+  boethius: "nhan-tuong-boethius-1897-pd",
+  wagner: "nhan-tuong-wagner-1901-pd",
+  palmer: "nhan-tuong-palmer-1897-pd",
+  giaite: "nhan-tuong-tuan-tu-giai-te-pd",
+  descartes: "nhan-tuong-descartes-1903-pd",
+  chinhdanh: "nhan-tuong-tuan-tu-chinh-danh-pd",
+  baconno: "nhan-tuong-bacon-novum-organum-1901-pd",
+  thienluan: "nhan-tuong-tuan-tu-thien-luan-pd",
+  plato: "nhan-tuong-plato-1900-pd",
+  daitongsu: "nhan-tuong-trang-tu-dai-tong-su-pd",
+  lucretius: "nhan-tuong-lucretius-1880-pd",
+  ungdevuong: "nhan-tuong-trang-tu-ung-de-vuong-pd",
+  faraday: "nhan-tuong-faraday-1908-pd",
+  khacy: "nhan-tuong-trang-tu-khac-y-pd",
+  tyndall: "nhan-tuong-tyndall-1871-pd",
+  thiendao: "nhan-tuong-trang-tu-thien-dao-pd",
+  poetics: "nhan-tuong-aristotle-poetics-1895-pd",
+});
+
+function resolvePromptPdfUrl(promptId) {
+  const bookId = PROMPT_PDF_IDS[promptId];
+  if (!bookId || !/^[a-z0-9-]+$/i.test(bookId) || !VALID_PDF_IDS.has(bookId)) return "";
+  return `/api/library/restored-books/${bookId}/export-pdf`;
+}
 
 // Sáu mươi câu đọc gợi ý dài khoảng 5 giây để người dùng thoải mái khi bấm đo nhịp giọng.
 // Thuần giao diện tạm trong bộ nhớ: không ghi âm, không lưu trữ, không gửi máy chủ.
@@ -495,6 +564,7 @@ const isExtraSelected = computed(() =>
 const activePrompt = computed(
   () => PROMPTS.find((item) => item.id === selectedId.value) || PROMPTS[0],
 );
+const activePdfUrl = computed(() => resolvePromptPdfUrl(activePrompt.value.id));
 const waveBars = computed(() =>
   activePrompt.value.wave.map((amp, i) => {
     const h = Math.round(amp * 24);
@@ -571,7 +641,16 @@ const waveBars = computed(() =>
       <span class="vrp-pace-dot" aria-hidden="true" />
       {{ activePrompt.pace }}
     </p>
-    <p class="vrp-tip">{{ activePrompt.tip }}</p>
+    <p class="vrp-tip">
+      {{ activePrompt.tip }}
+      <a
+        v-if="activePdfUrl"
+        :href="activePdfUrl"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="vrp-pdf-link"
+      >Mở sách gốc PDF</a>
+    </p>
   </div>
 </template>
 
@@ -673,6 +752,18 @@ const waveBars = computed(() =>
   font-size: 0.72rem;
   line-height: 1.38;
   color: var(--read-text-dim, #bfa98b);
+}
+.vrp-pdf-link {
+  margin-left: 6px;
+  color: var(--read-accent, #e8be5a);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  white-space: nowrap;
+}
+.vrp-pdf-link:focus-visible {
+  outline: 2px solid var(--read-han, #e8be5a);
+  outline-offset: 2px;
 }
 .vrp-cadence {
   margin-top: 2px;
