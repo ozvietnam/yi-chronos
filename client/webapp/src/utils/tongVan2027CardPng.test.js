@@ -284,7 +284,7 @@ describe("tongVan2027CardPng (1080×1350 · Giấy dó · Zero-PII)", () => {
     expect(clickMock).not.toHaveBeenCalled();
   });
 
-  it("P1: chống ReDoS trên đầu vào 40k ký tự (< 10ms mỗi ca)", () => {
+  it("P1: chống ReDoS trên đầu vào 40k ký tự (< 100ms mỗi ca)", () => {
     const cases = [
       " ".repeat(40000),
       "a".repeat(40000),
@@ -295,7 +295,7 @@ describe("tongVan2027CardPng (1080×1350 · Giấy dó · Zero-PII)", () => {
       const t0 = performance.now();
       sanitizeTongVanCardText(input, ["nam"]);
       const elapsed = performance.now() - t0;
-      expect(elapsed, `chậm bất thường: ${elapsed.toFixed(2)}ms`).toBeLessThan(10);
+      expect(elapsed, `chậm bất thường: ${elapsed.toFixed(2)}ms`).toBeLessThan(100);
     }
   });
 

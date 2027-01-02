@@ -55,7 +55,10 @@ def test_index_html_json_ld_valid() -> None:
     assert {"WebSite", "WebApplication"} <= types
     for item in data["@graph"]:
         assert item["url"] == "https://kinhdich.online/"
-        assert item["inLanguage"] == "vi"
+        if item["@type"] == "Organization":
+            assert "inLanguage" not in item
+        else:
+            assert item["inLanguage"] == "vi"
         assert "offers" not in item
 
 

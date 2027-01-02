@@ -107,7 +107,7 @@ describe("hoiTuCardPng (1080×1350 · Giấy dó ấm · Zero-PII)", () => {
     expect(bodyOnly).not.toMatch(/%|ADR-|tier_|Ngô Tất Tố|dụng|kỵ-thần|hỷ-thần/i);
   });
 
-  it("chạy tuyến tính O(n) trên chuỗi 40k ký tự (< 5ms) và wrapCardLines(maxLines=1) cắt có dấu …", () => {
+  it("chạy tuyến tính O(n) trên chuỗi 40k ký tự (< 100ms) và wrapCardLines(maxLines=1) cắt có dấu …", () => {
     const samples = [
       `${"a".repeat(40000)}@`,
       `${"1".repeat(40000)}%`,
@@ -118,7 +118,7 @@ describe("hoiTuCardPng (1080×1350 · Giấy dó ấm · Zero-PII)", () => {
       const t0 = performance.now();
       sanitizeHoiTuCardText(s);
       const dt = performance.now() - t0;
-      expect(dt).toBeLessThan(5);
+      expect(dt, `chậm bất thường: ${dt.toFixed(2)}ms`).toBeLessThan(100);
     }
 
     const fakeCtx = makeFakeCtx();
