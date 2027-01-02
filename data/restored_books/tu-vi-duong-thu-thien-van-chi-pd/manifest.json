@@ -1,0 +1,30 @@
+{
+  "book_id": "tu-vi-duong-thu-thien-van-chi-pd",
+  "title_vi": "Cựu Đường Thư & Tân Đường Thư · Thiên Văn Chí Toàn Biên (Quyển 35–36 & 31–33)",
+  "title_orig": "Cuu Duong Thu Q.35-36 va Tan Duong Thu Q.31-33 Thien Van Chi",
+  "author": "Lưu Hú (Cựu Đường Thư) & Âu Dương Tu – Tống Kỳ (Tân Đường Thư)",
+  "author_vi": "Lưu Hú chủ biên (dựa thực lục Lý Thuần Phong – Tăng Nhất Hành) và Âu Dương Tu – Tống Kỳ",
+  "year": "Ngũ Đại (945) & Bắc Tống (1060)",
+  "era_vi": "Đường – Ngũ Đại – Bắc Tống (Lưỡng Đường Thư Thiên Văn Chí)",
+  "subject": "tu_vi",
+  "subject_id": "tu_vi",
+  "school": "tu_vi",
+  "source_edition": "Cựu Đường Thư (Q.35–36) & Tân Đường Thư (Q.31–33) · Bản điểm hiệu Wikisource",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "source_url": "https://zh.wikisource.org/wiki/%E8%88%8A%E5%94%90%E6%9B%B8/%E5%8D%B735",
+  "bytes_utf8": 42151,
+  "language": "vi",
+  "lang": "vi",
+  "language_orig": "lzh",
+  "notes_vi": "Phục dựng trọn bộ 10 trang Việt hóa có kiểm toán từ năm phần Cựu Đường Thư (Quyển 35–36) và Tân Đường Thư (Quyển 31–33): 654 dòng văn bản sạch, 52.511 ký tự thô và bỏ thẻ, 52.450 ký tự không khoảng trắng, 42.873 chữ Hán thông dụng (1.748 mặt chữ riêng, 0 chữ mở rộng và 0 ký tự vùng dùng riêng). Bao quát Hoàng Đạo Du Nghi của Lý Thuần Phong và Lương Lệnh Toản – Tăng Nhất Hành, Thủy Vận Hồn Thiên, phép đo bóng nắng toàn quốc Khai Nguyên 12, phép tính 9 đạo hành nguyệt của Đại Diễn Lịch, địa đồ phân dã 12 Thứ – Lưỡng Giới Sơn Hà, cùng biên niên 93 lần nhật thực, vết đen Mặt Trời, sao chổi, mưa sao băng và Ngũ Tinh lăng phạm – tụ hợp suốt gần ba thế kỷ nhà Đường."
+}

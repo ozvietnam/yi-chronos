@@ -1,16 +1,14 @@
 <script setup>
 /**
- * Phễu chuyển đổi 3 nấc (Đợt 3) — biên tập phẳng theo gemini-frontend-design
+ * Tùy chọn đọc sâu và hồ sơ nội bộ (decisions/0062: 0 xu mặt tiền) — biên tập phẳng
  * kèm dải SVG 12 tháng Vận năm nay trừ giản theo research-visuals.
  */
 import { computed, ref, watch } from "vue";
-import { BookOpen, CalendarRange, CheckCircle2, Lock, MessageCircle, Sparkles } from "lucide-vue-next";
+import { BookOpen, CalendarRange, CheckCircle2, Lock, Sparkles } from "lucide-vue-next";
 import { isAuthenticated, sessionToken } from "../stores/authStore.js";
 import { activePerson } from "../stores/userDataStore.js";
-import { baoViDoi } from "../stores/viXu.js";
 import { ghiBuoc } from "../lib/buoc.js";
 import { moDangKy, sangMuc } from "../lib/loiDeHieu.js";
-import NapXuQrModal from "./NapXuQrModal.vue";
 
 const props = defineProps({
   tomTat: { type: Object, default: null },
@@ -25,9 +23,6 @@ watch(() => props.showPricing, (v) => { moBangGia.value = v; });
 const vanNam = ref(null);
 const dangMoVan = ref(false);
 const loiVan = ref("");
-const hienNap = ref(false);
-const thieuXu = ref(0);
-const sauKhiNap = ref(null);
 
 const MUC_LUC = [
   "Tổng quan khí chất và nền tảng gốc",
@@ -73,6 +68,16 @@ function batDocThu() {
   if (moDocThu.value) ghiBuoc("mo_doc_thu");
 }
 
+const VAN_NAM_FALLBACK_ERR = "Chưa mở được bài Vận năm nay. Xin thử lại.";
+const XU_NOTICE_RE = /(?:^|[^\p{L}\p{N}_])(?:xu(?!\s+hướng)|ví|không đủ xu|đã trừ|hoàn lại)(?:$|[^\p{L}\p{N}_])/iu;
+
+function cleanVanNamErr(detail) {
+  if (typeof detail !== "string") return VAN_NAM_FALLBACK_ERR;
+  const trimmed = detail.trim();
+  if (!trimmed || XU_NOTICE_RE.test(trimmed)) return VAN_NAM_FALLBACK_ERR;
+  return trimmed;
+}
+
 function authHeaders(json = false) {
   const h = json ? { "Content-Type": "application/json" } : {};
   if (sessionToken.value) h["X-Session-Token"] = sessionToken.value;
@@ -97,17 +102,14 @@ async function moVanNam() {
     });
     const d = await r.json().catch(() => ({}));
     if (r.status === 402) {
-      thieuXu.value = Number(d.missing || Math.max(1, (d.need || 19) - (d.have || 0)));
-      sauKhiNap.value = () => moVanNam();
-      hienNap.value = true;
+      loiVan.value = "Mục này đang tạm khóa ở mặt tiền (chỉ dành cho hồ sơ nội bộ). Bạn có thể đọc trực tiếp từ cổ thư.";
       return;
     }
     if (!r.ok) {
-      loiVan.value = d.detail || "Chưa mở được bài Vận năm nay. Xin thử lại.";
+      loiVan.value = cleanVanNamErr(d.detail);
       return;
     }
     vanNam.value = d;
-    baoViDoi();
     ghiBuoc("nhan_van_nam");
   } catch {
     loiVan.value = "Mạng bị gián đoạn. Xin thử lại sau ít phút.";
@@ -116,7 +118,7 @@ async function moVanNam() {
   }
 }
 
-function moSoTay99() {
+function moSoTay() {
   if (!isAuthenticated.value) {
     moDangKy("signup");
     return;
@@ -124,19 +126,12 @@ function moSoTay99() {
   sangMuc("deep-reading");
 }
 
-function hoiChuyenGia() {
+function dangKyMienPhi() {
   if (!isAuthenticated.value) {
     moDangKy("signup");
     return;
   }
-  sangMuc("hoi-hermes");
-}
-
-function onNapXong() {
-  hienNap.value = false;
-  const tiep = sauKhiNap.value;
-  sauKhiNap.value = null;
-  if (typeof tiep === "function") tiep();
+  sangMuc("trang-chu");
 }
 </script>
 
@@ -210,35 +205,35 @@ function onNapXong() {
       <div class="pmk-tiers" :class="{ 'pmk-tiers-2': isAuthenticated }">
         <article v-if="!isAuthenticated" class="pmk-tier">
           <div class="pmk-price"><span>Miễn phí</span><strong>0đ</strong></div>
-          <h4>Lưu lá số và hỏi thử</h4>
-          <p>Lưu hồ sơ lâu dài, nhận <b>10 lượt hỏi nhanh/ngày</b> và quà điểm danh chào mừng.</p>
-          <button type="button" class="pmk-btn-outline" @click="hoiChuyenGia">
-            <MessageCircle :size="16" />
+          <h4>Lưu lá số và đọc cổ thư</h4>
+          <p>Lưu hồ sơ lâu dài để xem lại lá số, ghi chú tự soi và đối chiếu sách cổ bất cứ lúc nào.</p>
+          <button type="button" class="pmk-btn-outline" @click="dangKyMienPhi">
+            <BookOpen :size="16" />
             Đăng ký miễn phí
           </button>
         </article>
 
         <article class="pmk-tier">
-          <div class="pmk-price"><span>Mở nhanh</span><strong>19 xu</strong></div>
+          <div class="pmk-price"><span>Mở nhanh</span><strong>Hồ sơ nội bộ</strong></div>
           <h4>Vận năm nay 12 tháng</h4>
-          <p>Bản đồ từng tháng âm lịch kèm điểm cần chú ý và câu sách đối chiếu. Mở một lần xem mãi.</p>
+          <p>Bản đồ từng tháng âm lịch kèm điểm cần chú ý và câu sách đối chiếu. Mở một lần, lưu lâu dài trong hồ sơ nội bộ.</p>
           <button type="button" class="pmk-btn-outline" :disabled="dangMoVan" @click="moVanNam">
             <CalendarRange :size="16" />
-            {{ dangMoVan ? "Đang mở…" : (vanNam ? "Xem lại Vận năm nay" : "Mở ngay (19 xu)") }}
+            {{ dangMoVan ? "Đang mở…" : (vanNam ? "Xem lại Vận năm nay" : "Mở Vận năm nay (hồ sơ nội bộ)") }}
           </button>
         </article>
 
         <article class="pmk-tier pmk-tier-hot yi-corners">
-          <div class="pmk-price"><span>Trọn bộ 10 chương</span><strong>99 xu</strong></div>
+          <div class="pmk-price"><span>Trọn bộ 10 chương</span><strong>Hồ sơ nội bộ</strong></div>
           <h4>Sổ tay đời người và PDF</h4>
           <p>Phân tích sâu trọn lá số: bốn trụ, các thế sao, 8 chặng mười năm, 5 năm tới và tải <b>sách PDF</b> mang tên bạn.</p>
-          <button type="button" class="pmk-btn-gold" @click="moSoTay99">
+          <button type="button" class="pmk-btn-gold" @click="moSoTay">
             <Sparkles :size="16" />
-            Mở Sổ Tay + PDF (99 xu)
+            Mở Sổ Tay + PDF (hồ sơ nội bộ)
           </button>
         </article>
       </div>
-      <p class="pmk-rate-note">Quy đổi: 1 xu = 1.000đ · Mở một lần, lưu lâu dài trong tài khoản.</p>
+      <p class="pmk-rate-note">Đọc trực tiếp từ cổ thư · Mở theo hồ sơ nội bộ, lưu lâu dài trong tài khoản.</p>
     </div>
 
     <p v-if="loiVan" class="pmk-err" role="alert">{{ loiVan }}</p>
@@ -274,13 +269,6 @@ function onNapXong() {
         </div>
       </div>
     </section>
-
-    <NapXuQrModal
-      v-if="hienNap"
-      :thieu-xu="thieuXu"
-      @close="hienNap = false; sauKhiNap = null"
-      @done="onNapXong"
-    />
   </section>
 </template>
 
@@ -540,9 +528,11 @@ function onNapXong() {
 }
 .pmk-price {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: baseline;
   gap: 8px;
+  min-width: 0;
   font-size: 0.875rem;
   font-weight: 600;
   color: var(--read-text-dim);
@@ -553,14 +543,15 @@ function onNapXong() {
 }
 .pmk-price strong {
   font-family: var(--font-display);
-  font-size: 1.65rem;
+  font-size: 1.25rem;
   font-weight: 800;
-  line-height: 1;
+  line-height: 1.15;
+  text-align: right;
   color: var(--read-heading);
   font-variant-numeric: tabular-nums;
 }
 .pmk-tier-hot .pmk-price strong {
-  font-size: 1.85rem;
+  font-size: 1.35rem;
   color: var(--read-han);
 }
 .pmk-tier h4 {

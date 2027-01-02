@@ -280,8 +280,83 @@ describe("TamSuSauTheCard (Bee 30, decisions/0062)", () => {
     expect(panel.textContent).not.toContain("Phản hồi cũ không được ghi đè");
   });
 
-  it("tuân thủ tuyệt đối chuẩn token --read-*, 0 màu thô, 0 tím AI, 0 !important, 0 v-html, 0 mã thô/CJK", () => {
+  it("gắn aria-labelledby duy nhất cho panel region và hỗ trợ Escape (bỏ qua nếu defaultPrevented)", async () => {
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (url, opts) => {
+      if (String(url).includes("/tam-su-6-the/cards")) {
+        return makeResponse({ jsonImpl: async () => ({ cards: SAMPLE_CARDS, zero_llm: true }) });
+      }
+      if (String(url).includes("/tam-su-6-the") && opts?.method === "POST") {
+        return makeResponse({
+          jsonImpl: async () => ({
+            ...SAMPLE_RESULT,
+            tom_tat_10s: "Nhịp đọc PUBLIC_DOMAIN SP_DEMO_99 urn:yi:wikisource:test:1 測試 rất êm.",
+          }),
+        });
+      }
+      return makeResponse({ ok: false, status: 404 });
+    });
+
+    const first = mountCard();
+    const second = mountCard();
+    await flush();
+
+    const btnA = first.host.querySelector('[data-card-id="mo_rong_lam_an"]');
+    const btnB = second.host.querySelector('[data-card-id="doi_viec"]');
+    btnA.click();
+    btnB.click();
+    await flush();
+
+    const panelA = first.host.querySelector('[data-test="ts6-result-panel"]');
+    const panelB = second.host.querySelector('[data-test="ts6-result-panel"]');
+    const labelA = panelA.querySelector(".ts6-panel-label");
+    const labelB = panelB.querySelector(".ts6-panel-label");
+
+    expect(panelA.getAttribute("role")).toBe("region");
+    expect(labelA.id).toBeTruthy();
+    expect(panelA.getAttribute("aria-labelledby")).toBe(labelA.id);
+    expect(labelB.id).toBeTruthy();
+    expect(panelB.getAttribute("aria-labelledby")).toBe(labelB.id);
+    expect(labelA.id).not.toBe(labelB.id);
+
+    // Kiểm làm sạch runtime cho mã thô / CJK
+    expect(panelA.textContent).not.toContain("PUBLIC_DOMAIN");
+    expect(panelA.textContent).not.toContain("SP_DEMO_99");
+    expect(panelA.textContent).not.toContain("urn:yi:");
+    expect(panelA.textContent).not.toMatch(/[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/);
+    expect(panelA.textContent).toContain("cổ thư phạm vi công cộng");
+
+    // Escape đã bị chặn (defaultPrevented, vd BookSourceModal / lớp con) → không đóng panel
+    const dismissA = panelA.querySelector('[data-test="ts6-dismiss"]');
+    dismissA.focus();
+    const preventedEsc = new KeyboardEvent("keydown", {
+      key: "Escape",
+      bubbles: true,
+      cancelable: true,
+    });
+    preventedEsc.preventDefault();
+    dismissA.dispatchEvent(preventedEsc);
+    await flush();
+    expect(first.host.querySelector('[data-test="ts6-result-panel"]')).not.toBeNull();
+
+    // Escape bình thường trong panel → đóng panel và trả focus về thẻ vừa chọn
+    const normalEsc = new KeyboardEvent("keydown", {
+      key: "Escape",
+      bubbles: true,
+      cancelable: true,
+    });
+    dismissA.dispatchEvent(normalEsc);
+    await flush();
+    expect(normalEsc.defaultPrevented).toBe(true);
+    expect(first.host.querySelector('[data-test="ts6-result-panel"]')).toBeNull();
+    expect(document.activeElement).toBe(btnA);
+    // Panel thứ hai vẫn mở độc lập
+    expect(second.host.querySelector('[data-test="ts6-result-panel"]')).not.toBeNull();
+  });
+
+  it("tuân thủ tuyệt đối chuẩn token --read-*, 0 màu thô, 0 tím AI, 0 !important, 0 v-html, 0 new RegExp(, 0 mã thô/CJK", () => {
     const src = fs.readFileSync(path.join(__dirname, "TamSuSauTheCard.vue"), "utf8");
+    const srcWithoutSanitizer = src.replace("const RAW_URN_RE = /urn:yi:\\S+/gi;", "");
+    expect(src).not.toContain("new RegExp(");
     expect(src).not.toMatch(/#[0-9a-fA-F]{3,8}\b|\brgba?\s*\(|\bhsla?\s*\(/);
     expect(src).not.toMatch(/\b(?:purple|violet|indigo|fuchsia|magenta)\b/i);
     expect(src).not.toContain("!important");
@@ -289,7 +364,7 @@ describe("TamSuSauTheCard (Bee 30, decisions/0062)", () => {
     expect(src).not.toContain("localStorage");
     expect(src).not.toContain("sessionStorage");
     expect(src).not.toContain("PUBLIC_DOMAIN");
-    expect(src).not.toContain("urn:yi:");
+    expect(srcWithoutSanitizer).not.toContain("urn:yi:");
     expect(src).not.toMatch(/\bSP_[A-Z0-9_]+/);
     expect(src).not.toMatch(/[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/);
     expect(src).not.toMatch(/<input|<textarea/i);

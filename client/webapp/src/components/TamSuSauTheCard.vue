@@ -1,3 +1,7 @@
+<script>
+let panelUidCounter = 0;
+</script>
+
 <script setup>
 /**
  * 6 Thẻ Tâm Sự Đời Thực (decisions/0062).
@@ -64,10 +68,10 @@ const DEFAULT_CARDS = Object.freeze([
 
 const API_BASE = (import.meta.env.VITE_API_BASE || "").trim().replace(/\/+$/, "");
 
-const PD_RE = new RegExp("public[-_\\s]+domain", "gi");
-const RAW_SP_RE = new RegExp("\\bsp" + "_[a-z0-9_]+", "gi");
-const RAW_URN_RE = new RegExp("urn:y" + "i:\\S+", "gi");
-const CJK_RE = new RegExp("[\\u3400-\\u4dbf\\u4e00-\\u9fff\\uf900-\\ufaff]+", "g");
+const PD_RE = /public[-_\s]+domain/gi;
+const RAW_SP_RE = /\bsp_[a-z0-9_]+/gi;
+const RAW_URN_RE = /urn:yi:\S+/gi;
+const CJK_RE = /[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]+/g;
 
 function cleanText(raw) {
   return String(raw || "")
@@ -106,6 +110,8 @@ function friendlyError(status) {
   return "Chưa mở được phần giải đáp lúc này. Xin thử chạm lại thẻ sau ít giây.";
 }
 
+panelUidCounter += 1;
+const panelLabelId = `ts6-panel-label-${panelUidCounter}`;
 const cards = ref(DEFAULT_CARDS.map((c) => ({ ...c })));
 const activeCardId = ref("");
 const loading = ref(false);
@@ -239,6 +245,12 @@ function dismissResult() {
     const btn = cardRefs.get(prevId);
     if (btn && btn.isConnected) btn.focus();
   });
+}
+
+function onPanelKeydown(e) {
+  if (!activeCardId.value || e.defaultPrevented) return;
+  e.preventDefault();
+  dismissResult();
 }
 
 const activeCardMeta = computed(
@@ -416,11 +428,13 @@ onBeforeUnmount(() => {
       class="ts6-panel"
       data-test="ts6-result-panel"
       role="region"
+      :aria-labelledby="panelLabelId"
       aria-live="polite"
+      @keydown.esc="onPanelKeydown"
     >
       <div class="ts6-panel-bar">
         <div class="ts6-panel-meta">
-          <span class="ts6-panel-label">{{ drawerTitle }}</span>
+          <span :id="panelLabelId" class="ts6-panel-label">{{ drawerTitle }}</span>
           <span v-if="yearBadge" class="ts6-year-pill">{{ yearBadge }}</span>
         </div>
         <button
