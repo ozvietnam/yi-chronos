@@ -236,6 +236,35 @@ FOUNDER_DEFAULT_PASSWORD = _resolve_founder_bootstrap_password()
 
 SESSION_TTL_SECONDS = 30 * 24 * 3600  # 30 days
 COOKIE_NAME = "yi_session"
+_TRUTHY_ENV = {"1", "true", "yes"}
+_PROD_ENVS = {"prod", "production"}
+
+
+def _is_production_env() -> bool:
+    for key in ("YI_ENV", "ENV", "ENVIRONMENT", "APP_ENV"):
+        if (os.environ.get(key) or "").strip().lower() in _PROD_ENVS:
+            return True
+    return False
+
+
+def _is_cookie_secure(request: Request) -> bool:
+    """Bật cờ Secure cho cookie phiên khi request HTTPS, qua proxy HTTPS, hoặc môi trường production."""
+    for key in ("COOKIE_SECURE", "YI_COOKIE_SECURE"):
+        if (os.environ.get(key) or "").strip().lower() in _TRUTHY_ENV:
+            return True
+    if _is_production_env():
+        return True
+    if request.url.scheme == "https":
+        return True
+    xfp_raw = request.headers.get("x-forwarded-proto", "")
+    xfp_first = xfp_raw.split(",")[0].strip().lower()
+    return xfp_first == "https"
+
+
+def _mark_no_store(response: Response) -> None:
+    """Chặn trình duyệt và proxy trung gian lưu đệm dữ liệu phiên / thông tin cá nhân."""
+    response.headers["Cache-Control"] = "private, no-store"
+    response.headers["Pragma"] = "no-cache"
 
 
 # ─── DB init ──────────────────────────────────────────────────────────────────
@@ -687,7 +716,6 @@ class RegisterRequest(BaseModel):
     display_name: str
     password: str
     default_person_id: Optional[str] = None
-    role: str = "user"
 
 
 class SignupRequest(BaseModel):
@@ -780,9 +808,10 @@ def login(req: LoginRequest, request: Request, response: Response) -> dict:
     token = _create_session(row[0])
     response.set_cookie(
         COOKIE_NAME, token,
-        httponly=True, samesite="lax",
+        httponly=True, samesite="lax", secure=_is_cookie_secure(request),
         max_age=SESSION_TTL_SECONDS, path="/",
     )
+    _mark_no_store(response)
     _record_audit("login_ok", user_id=row[0], target_email=email, request=request)
     person = _load_person(row[4]) if row[4] else None
     return {
@@ -810,7 +839,11 @@ def logout(request: Request, response: Response) -> dict:
             db.close()
     if user:
         _record_audit("logout", user_id=user["user_id"], target_email=user["email"], request=request)
-    response.delete_cookie(COOKIE_NAME, path="/")
+    _mark_no_store(response)
+    response.delete_cookie(
+        COOKIE_NAME, path="/",
+        httponly=True, samesite="lax", secure=_is_cookie_secure(request),
+    )
     return {"status": "ok"}
 
 
@@ -843,7 +876,8 @@ def _load_user_self_person(user_id: int) -> Optional[dict]:
 
 
 @router.get("/me")
-def me(request: Request) -> dict:
+def me(request: Request, response: Response) -> dict:
+    _mark_no_store(response)
     user = get_current_user(request)
     if not user:
         # Guests get NO default person — previously we returned the founder
@@ -888,10 +922,12 @@ def _dep_require_owner(request: Request) -> dict:
 
 
 @router.post("/register", dependencies=[Depends(_dep_require_owner)])
-def register(req: RegisterRequest, request: Request) -> dict:
+def register(req: RegisterRequest, request: Request, response: Response) -> dict:
     owner = require_owner(request)
-    if req.role not in ("owner", "user"):
-        raise HTTPException(status_code=400, detail="role must be 'owner' or 'user'")
+    _mark_no_store(response)
+    # Luôn tạo tài khoản mới ở vai trò 'user' (gỡ role khỏi RegisterRequest để chặn leo quyền).
+    # Việc nâng quyền 'owner' nếu cần phải đi qua PATCH /api/admin/users/{id} có nhật ký kiểm toán.
+    assigned_role = "user"
 
     pw_hash, salt = _hash_password(req.password)
     db = _connect()
@@ -903,7 +939,7 @@ def register(req: RegisterRequest, request: Request) -> dict:
                 VALUES (?, ?, ?, ?, ?, ?, ?, 0)
             """, (
                 req.email.lower().strip(), req.display_name,
-                pw_hash, salt, req.role, req.default_person_id,
+                pw_hash, salt, assigned_role, req.default_person_id,
                 int(time.time()),
             ))
             db.commit()
@@ -917,7 +953,7 @@ def register(req: RegisterRequest, request: Request) -> dict:
         "status": "ok",
         "user": {
             "user_id": new_id, "email": req.email,
-            "display_name": req.display_name, "role": req.role,
+            "display_name": req.display_name, "role": assigned_role,
             "default_person_id": req.default_person_id,
         },
         "created_by": owner["email"],
@@ -979,9 +1015,10 @@ def signup(req: SignupRequest, request: Request, response: Response) -> dict:
     token = _create_session(new_id)
     response.set_cookie(
         COOKIE_NAME, token,
-        httponly=True, samesite="lax",
+        httponly=True, samesite="lax", secure=_is_cookie_secure(request),
         max_age=SESSION_TTL_SECONDS, path="/",
     )
+    _mark_no_store(response)
     _record_audit("signup", user_id=new_id, target_email=email, request=request)
     return {
         "status": "ok",
@@ -1094,8 +1131,9 @@ def setup_profile(req: SetupProfileRequest, request: Request) -> dict:
 
 
 @router.get("/users")
-def list_users(request: Request) -> dict:
+def list_users(request: Request, response: Response) -> dict:
     require_owner(request)
+    _mark_no_store(response)
     db = _connect()
     try:
         rows = db.execute("""
@@ -1305,7 +1343,7 @@ def switch_person(req: SwitchPersonRequest, request: Request) -> dict:
 
 
 @router.get("/persons")
-def list_persons(request: Request) -> dict:
+def list_persons(request: Request, response: Response) -> dict:
     """List all persons from persons.sqlite3 (founder-network switcher) — OWNER ONLY.
 
     persons.sqlite3 là mạng lưới riêng của anh (self + vợ/con/đồng nghiệp) kèm ngày sinh.
@@ -1313,6 +1351,7 @@ def list_persons(request: Request) -> dict:
     (privacy leak). Gate owner-only. User thường dùng /api/auth/my/persons (user_persons riêng).
     """
     require_owner(request)
+    _mark_no_store(response)
     if not PERSONS_DB.exists():
         return {"status": "ok", "persons": []}
     db = sqlite3.connect(PERSONS_DB)
@@ -1386,9 +1425,10 @@ class FavoriteSave(BaseModel):
 
 
 @router.get("/my/persons")
-def list_my_persons(request: Request) -> dict:
+def list_my_persons(request: Request, response: Response) -> dict:
     """List user's own persons (gia đình, đồng nghiệp, etc.)."""
     user = require_user(request)
+    _mark_no_store(response)
     db = _connect()
     try:
         rows = db.execute("""
@@ -1502,11 +1542,12 @@ def save_casting(req: CastingSave, request: Request) -> dict:
 
 
 @router.get("/my/castings", dependencies=[Depends(_dep_require_user)])
-def list_castings(request: Request, method: Optional[str] = None,
+def list_castings(request: Request, response: Response, method: Optional[str] = None,
                   limit: int = 50, offset: int = 0) -> dict:
     """List user's casting history (newest first), optional filter by method."""
     import json as _json
     user = require_user(request)
+    _mark_no_store(response)
     db = _connect()
     try:
         if method:
@@ -1581,9 +1622,10 @@ def save_favorite(req: FavoriteSave, request: Request) -> dict:
 
 
 @router.get("/my/favorites")
-def list_favorites(request: Request, kind: Optional[str] = None) -> dict:
+def list_favorites(request: Request, response: Response, kind: Optional[str] = None) -> dict:
     import json as _json
     user = require_user(request)
+    _mark_no_store(response)
     db = _connect()
     try:
         if kind:

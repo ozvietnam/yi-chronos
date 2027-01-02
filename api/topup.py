@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import logging
+import os
 from datetime import datetime
 from typing import Optional
 from zoneinfo import ZoneInfo
@@ -15,6 +16,21 @@ from engine.payments import topup
 
 _log = logging.getLogger(__name__)
 router = APIRouter(tags=["topup-funnel"])
+_PROD_ENVS = {"prod", "production"}
+
+
+def _is_production_env() -> bool:
+    for key in ("YI_ENV", "ENV", "ENVIRONMENT", "APP_ENV"):
+        if (os.getenv(key) or "").strip().lower() in _PROD_ENVS:
+            return True
+    return False
+
+
+def _is_demo_confirm_allowed() -> bool:
+    """FAIL-CLOSED: khóa hẳn xác nhận nạp thử trên production và khi chưa bật rõ YI_TOPUP_MODE=demo."""
+    if _is_production_env():
+        return False
+    return (os.getenv("YI_TOPUP_MODE") or "").strip().lower() == "demo"
 
 _CUNG_VI_MAP = {
     "menh": "tính cách và lối sống",
@@ -106,6 +122,11 @@ def topup_get_order(order_code: str, http_request: Request) -> dict:
 def topup_demo_confirm(order_code: str, http_request: Request) -> dict:
     from api.auth import require_user
     user = require_user(http_request)
+    if not _is_demo_confirm_allowed():
+        raise HTTPException(
+            status_code=403,
+            detail="Tính năng xác nhận nạp thử đã bị khóa trên môi trường này.",
+        )
     try:
         return topup.confirm_demo_order(
             order_code.upper().strip(),
