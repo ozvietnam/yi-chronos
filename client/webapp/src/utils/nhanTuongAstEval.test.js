@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import localAstPack from "../data/nhanTuongTuSoiCards.json";
 import {
   buildLocalStationFacts,
   evaluateRuleAst,
@@ -94,5 +95,574 @@ describe("nhanTuongAstEval (fail-closed · 100% cục bộ)", () => {
     expect(facts.choi_sang_dau_ngon).toBe(true);
     expect(facts.so_ngon_da_chon).toBe(1);
     expect(facts.nhip_tho_moi_phut).toBe(20);
+  });
+});
+
+describe("nhanTuongTuSoiCards.json (kiểm phủ 40/40 thẻ AST thật)", () => {
+  const cards = localAstPack.cards;
+  const allCardIds = new Set(cards.map((c) => c.card_id));
+
+  const FORBIDDEN_TERMS = [
+    { label: "t_now", pattern: /\bt_now\b/i },
+    { label: "t_0", pattern: /\bt_0\b/i },
+    { label: "Iron Rule", pattern: /iron rule/i },
+    { label: "Zero-Storage", pattern: /zero-storage/i },
+    { label: "PII", pattern: /\bpii\b/i },
+    { label: "FACS", pattern: /\bfacs\b/i },
+    { label: "Cheirognomy", pattern: /cheirognomy/i },
+    { label: "ADR-", pattern: /adr-/i },
+    { label: "card-nt-", pattern: /card-nt-/i },
+  ];
+
+  function collectMatched(input, stationFilter = null) {
+    const pool = stationFilter ? cards.filter((c) => c.station === stationFilter) : cards;
+    const facts = buildLocalStationFacts(input);
+    return matchLocalStationCards(pool, facts, pool.length);
+  }
+
+  // Các tổ hợp đầu vào thực tế của 4 trạm face / palm / fp / voice
+  const REALISTIC_SCENARIOS = [
+    // --- Trạm face: trạng thái cân bằng, đủ sáng, xa máy, nhiều ngày ---
+    {
+      name: "face-primary",
+      station: "face",
+      input: {
+        hasFaceManual: true,
+        hasFaceImage: false,
+        distanceCm: 150,
+        sleepHours: 8,
+        stressLevel: 2,
+        postureSteady: true,
+        faceResult: {
+          tamDinh: { spread: 0.05 },
+          nguNhac: { leftRightAsymmetry: 0.1 },
+          lighting: { brightness: 145, shadowDelta: 12 },
+        },
+      },
+    },
+    // --- Trạm face: lệch Tam Đình, lệch Ngũ Nhạc, tối, bóng gắt, gần máy, thiếu ngủ, khom vai, 1 ảnh ---
+    {
+      name: "face-reversed-low-light-sleep",
+      station: "face",
+      input: {
+        hasFaceManual: true,
+        hasFaceImage: true,
+        distanceCm: 30,
+        sleepHours: 5,
+        stressLevel: 3,
+        postureSteady: false,
+        faceResult: {
+          tamDinh: { spread: 0.14 },
+          nguNhac: { leftRightAsymmetry: 0.25 },
+          lighting: { brightness: 70, shadowDelta: 34 },
+        },
+      },
+    },
+    // --- Trạm face: quá sáng (>215) và căng thẳng tạm thời (stressLevel >= 4) ---
+    {
+      name: "face-reversed-overexposed-stress",
+      station: "face",
+      input: {
+        hasFaceManual: true,
+        hasFaceImage: true,
+        distanceCm: 80,
+        sleepHours: 7.5,
+        stressLevel: 4,
+        postureSteady: false,
+        faceResult: {
+          tamDinh: { spread: 0.12 },
+          nguNhac: { leftRightAsymmetry: 0.23 },
+          lighting: { brightness: 230, shadowDelta: 30 },
+        },
+      },
+    },
+    // --- Trạm palm: đủ 7 dáng tay Cheiro, 3 đường chính bình thường, nét rõ, 2D:4D tay phải chuẩn ---
+    ...["elementary", "square", "spatulate", "philosophic", "conic", "psychic", "mixed"].map(
+      (shape) => ({
+        name: `palm-shape-${shape}-primary`,
+        station: "palm",
+        input: {
+          hasPalmImage: true,
+          manualPalmShape: shape,
+          palmHand: "right",
+          palmLines: { tam: "dai_ro", tri: "dai_ro", sinh: "dai_ro" },
+          ratio2d4d: 0.96,
+          ratio2d4dManual: false,
+          palmResult: { activeShape: shape, clarity: { score: 12 } },
+        },
+      }),
+    ),
+    // --- Trạm palm: đảo chiều đường tay ngắn, ảnh mờ, tay trái, 2D:4D tự đo ---
+    {
+      name: "palm-reversed-ngan-left-blur",
+      station: "palm",
+      input: {
+        hasPalmImage: true,
+        manualPalmShape: "square",
+        palmHand: "left",
+        palmLines: { tam: "ngan", tri: "ngan", sinh: "ngan" },
+        ratio2d4d: 0.95,
+        ratio2d4dManual: true,
+        palmResult: { activeShape: "square", clarity: { score: 6 } },
+      },
+    },
+    // --- Trạm palm: đảo chiều đường đứt quãng & 2D:4D ngoài khoảng [0.8, 1.15] ---
+    {
+      name: "palm-reversed-dut-quang-ratio-low",
+      station: "palm",
+      input: {
+        hasPalmImage: true,
+        manualPalmShape: "mixed",
+        palmHand: "right",
+        palmLines: { tam: "dut_quang", tri: "dut_quang", sinh: "dut_quang" },
+        ratio2d4d: 0.74,
+        ratio2d4dManual: false,
+        palmResult: { activeShape: "mixed", clarity: { score: 8 } },
+      },
+    },
+    {
+      name: "palm-reversed-ratio-high",
+      station: "palm",
+      input: {
+        hasPalmImage: true,
+        manualPalmShape: "conic",
+        palmHand: "right",
+        ratio2d4d: 1.22,
+        ratio2d4dManual: false,
+        palmResult: { activeShape: "conic", clarity: { score: 10 } },
+      },
+    },
+    // --- Trạm fp: đã chọn rõ họ vân, đủ 10 ngón, ảnh nét không chói ---
+    {
+      name: "fp-primary-clear-10-fingers",
+      station: "fp",
+      input: {
+        hasFpImage: true,
+        manualFpPattern: "loop",
+        fpFingerCount: 10,
+        fpSharpness: { level: "rat_net", exposureIssue: "on" },
+      },
+    },
+    // --- Trạm fp: chưa rõ họ vân, < 10 ngón, ảnh mờ ---
+    {
+      name: "fp-reversed-unclear-blur",
+      station: "fp",
+      input: {
+        hasFpImage: true,
+        manualFpPattern: "chua_ro",
+        fpFingerCount: 3,
+        fpSharpness: { level: "qua_mo", exposureIssue: "on" },
+      },
+    },
+    // --- Trạm fp: chói sáng đầu ngón (chay_sang) ---
+    {
+      name: "fp-reversed-overexposed",
+      station: "fp",
+      input: {
+        hasFpImage: true,
+        manualFpPattern: "whorl",
+        fpFingerCount: 10,
+        fpSharpness: { level: "dat", exposureIssue: "chay_sang" },
+      },
+    },
+    // --- Trạm voice: giọng ấm vững, ngủ đủ, căng thẳng thấp, nhịp thở chuẩn ---
+    {
+      name: "voice-primary-calm",
+      station: "voice",
+      input: {
+        voiceTone: "am_vung",
+        sleepHours: 8,
+        stressLevel: 2,
+        breathRatePerMin: 14,
+      },
+    },
+    // --- Trạm voice: nói nhanh căng + căng thẳng cao + nhịp thở nhanh + thiếu ngủ ---
+    {
+      name: "voice-reversed-all-flags",
+      station: "voice",
+      input: {
+        voiceTone: "nhanh_cang",
+        sleepHours: 5,
+        stressLevel: 4,
+        breathRatePerMin: 20,
+      },
+    },
+    // --- Trạm voice: chỉ căng thẳng tạm thời (ngủ đủ) ---
+    {
+      name: "voice-reversed-stress-only",
+      station: "voice",
+      input: {
+        voiceTone: "khe_met",
+        sleepHours: 8,
+        stressLevel: 5,
+        breathRatePerMin: 15,
+      },
+    },
+  ];
+
+  it("gói dữ liệu thật có đúng 40 thẻ (10 thẻ mỗi trạm face/palm/fp/voice)", () => {
+    expect(cards).toHaveLength(40);
+    expect(allCardIds.size).toBe(40);
+    for (const station of ["face", "palm", "fp", "voice"]) {
+      expect(cards.filter((c) => c.station === station)).toHaveLength(10);
+    }
+  });
+
+  it("phủ kín 40/40 thẻ qua buildLocalStationFacts() + matchLocalStationCards()", () => {
+    const matchedIds = new Set();
+    for (const scenario of REALISTIC_SCENARIOS) {
+      const results = collectMatched(scenario.input, scenario.station);
+      for (const item of results) {
+        matchedIds.add(item.card_id);
+      }
+    }
+
+    const missing = [...allCardIds].filter((id) => !matchedIds.has(id));
+    expect(missing).toEqual([]);
+    expect(matchedIds.size).toBe(40);
+  });
+
+  it("kích hoạt đúng nhánh đảo chiều (is_reversed === true) và nhánh chính (is_reversed === false) cho mọi dữ kiện người dùng", () => {
+    const expectBranch = (input, station, cardId, expectedReversed) => {
+      const results = collectMatched(input, station);
+      const found = results.find((r) => r.card_id === cardId);
+      expect(found, `Không khớp ${cardId}`).toBeDefined();
+      expect(found.is_reversed, `Sai is_reversed của ${cardId}`).toBe(expectedReversed);
+      const source = cards.find((c) => c.card_id === cardId);
+      expect(found.statement_vi).toBe(
+        expectedReversed ? source.reversed_statement_vi : source.primary_statement_vi,
+      );
+    };
+
+    // tam_dinh_spread (>= 0.12 đảo chiều) & mat-02 (uu_tien_hanh_vi_thuc luôn true)
+    expectBranch(
+      { hasFaceManual: true, faceResult: { tamDinh: { spread: 0.05 } } },
+      "face",
+      "card-nt-ts-mat-01",
+      false,
+    );
+    expectBranch(
+      { hasFaceManual: true, faceResult: { tamDinh: { spread: 0.12 } } },
+      "face",
+      "card-nt-ts-mat-01",
+      true,
+    );
+    expectBranch(
+      { hasFaceManual: true, faceResult: { tamDinh: { spread: 0.14 } } },
+      "face",
+      "card-nt-ts-mat-02",
+      true,
+    );
+
+    // ngu_nhac_asym (> 0.22 đảo chiều) & mat-04 (thieu_ngu / cang_thang_tam_thoi)
+    expectBranch(
+      { hasFaceManual: true, faceResult: { nguNhac: { leftRightAsymmetry: 0.1 } } },
+      "face",
+      "card-nt-ts-mat-03",
+      false,
+    );
+    expectBranch(
+      { hasFaceManual: true, faceResult: { nguNhac: { leftRightAsymmetry: 0.25 } } },
+      "face",
+      "card-nt-ts-mat-03",
+      true,
+    );
+    expectBranch(
+      {
+        hasFaceManual: true,
+        sleepHours: 8,
+        stressLevel: 2,
+        faceResult: { nguNhac: { leftRightAsymmetry: 0.1 } },
+      },
+      "face",
+      "card-nt-ts-mat-04",
+      false,
+    );
+    expectBranch(
+      {
+        hasFaceManual: true,
+        sleepHours: 5,
+        stressLevel: 2,
+        faceResult: { nguNhac: { leftRightAsymmetry: 0.1 } },
+      },
+      "face",
+      "card-nt-ts-mat-04",
+      true,
+    );
+    expectBranch(
+      {
+        hasFaceManual: true,
+        sleepHours: 8,
+        stressLevel: 4,
+        faceResult: { nguNhac: { leftRightAsymmetry: 0.1 } },
+      },
+      "face",
+      "card-nt-ts-mat-04",
+      true,
+    );
+
+    // do_sang_mat (< 88 hoặc > 215 đảo chiều)
+    expectBranch(
+      { hasFaceManual: true, faceResult: { lighting: { brightness: 150 } } },
+      "face",
+      "card-nt-ts-mat-05",
+      false,
+    );
+    expectBranch(
+      { hasFaceManual: true, faceResult: { lighting: { brightness: 70 } } },
+      "face",
+      "card-nt-ts-mat-05",
+      true,
+    );
+    expectBranch(
+      { hasFaceManual: true, faceResult: { lighting: { brightness: 230 } } },
+      "face",
+      "card-nt-ts-mat-05",
+      true,
+    );
+
+    // chenh_bong_hai_ben (> 28 đảo chiều)
+    expectBranch(
+      { hasFaceManual: true, faceResult: { lighting: { shadowDelta: 15 } } },
+      "face",
+      "card-nt-ts-mat-06",
+      false,
+    );
+    expectBranch(
+      { hasFaceManual: true, faceResult: { lighting: { shadowDelta: 34 } } },
+      "face",
+      "card-nt-ts-mat-06",
+      true,
+    );
+
+    // khoang_cach_may_cm (< 100 đảo chiều)
+    expectBranch({ hasFaceManual: true, distanceCm: 150 }, "face", "card-nt-ts-mat-07", false);
+    expectBranch({ hasFaceManual: true, distanceCm: 30 }, "face", "card-nt-ts-mat-07", true);
+
+    // trang_thai_than_mat (thieu_ngu / met_moi_tam đảo chiều)
+    expectBranch(
+      { hasFaceManual: true, sleepHours: 8, stressLevel: 2 },
+      "face",
+      "card-nt-ts-mat-08",
+      false,
+    );
+    expectBranch(
+      { hasFaceManual: true, sleepHours: 5, stressLevel: 2 },
+      "face",
+      "card-nt-ts-mat-08",
+      true,
+    );
+    expectBranch(
+      { hasFaceManual: true, sleepHours: 8, stressLevel: 4 },
+      "face",
+      "card-nt-ts-mat-08",
+      true,
+    );
+
+    // tu_the_dau_vai (khom_met đảo chiều) & chi_nhin_mot_tam_anh
+    expectBranch(
+      { hasFaceManual: true, postureSteady: true },
+      "face",
+      "card-nt-ts-mat-09",
+      false,
+    );
+    expectBranch(
+      { hasFaceManual: true, postureSteady: false },
+      "face",
+      "card-nt-ts-mat-09",
+      true,
+    );
+    expectBranch(
+      { hasFaceManual: true, hasFaceImage: false },
+      "face",
+      "card-nt-ts-mat-10",
+      false,
+    );
+    expectBranch(
+      { hasFaceManual: true, hasFaceImage: true },
+      "face",
+      "card-nt-ts-mat-10",
+      true,
+    );
+
+    // duong_tam_dao / duong_tri_dao / duong_sinh_dao
+    for (const [field, cardId] of [
+      ["tam", "card-nt-ts-tay-06"],
+      ["tri", "card-nt-ts-tay-07"],
+      ["sinh", "card-nt-ts-tay-08"],
+    ]) {
+      expectBranch(
+        { manualPalmShape: "square", palmLines: { [field]: "dai_ro" } },
+        "palm",
+        cardId,
+        false,
+      );
+      expectBranch(
+        { manualPalmShape: "square", palmLines: { [field]: "ngan" } },
+        "palm",
+        cardId,
+        true,
+      );
+      expectBranch(
+        { manualPalmShape: "square", palmLines: { [field]: "dut_quang" } },
+        "palm",
+        cardId,
+        true,
+      );
+    }
+
+    // do_ro_nep_tay (< 9 đảo chiều)
+    expectBranch(
+      { palmResult: { activeShape: "square", clarity: { score: 12 } } },
+      "palm",
+      "card-nt-ts-tay-09",
+      false,
+    );
+    expectBranch(
+      { palmResult: { activeShape: "square", clarity: { score: 6 } } },
+      "palm",
+      "card-nt-ts-tay-09",
+      true,
+    );
+
+    // ty_le_2d4d + ban_tay_do + tu_do_bang_thuoc_tay
+    expectBranch(
+      { manualPalmShape: "square", palmHand: "right", ratio2d4d: 0.96, ratio2d4dManual: false },
+      "palm",
+      "card-nt-ts-tay-10",
+      false,
+    );
+    expectBranch(
+      { manualPalmShape: "square", palmHand: "left", ratio2d4d: 0.96, ratio2d4dManual: false },
+      "palm",
+      "card-nt-ts-tay-10",
+      true,
+    );
+    expectBranch(
+      { manualPalmShape: "square", palmHand: "right", ratio2d4d: 0.75, ratio2d4dManual: false },
+      "palm",
+      "card-nt-ts-tay-10",
+      true,
+    );
+    expectBranch(
+      { manualPalmShape: "square", palmHand: "right", ratio2d4d: 1.2, ratio2d4dManual: false },
+      "palm",
+      "card-nt-ts-tay-10",
+      true,
+    );
+    expectBranch(
+      { manualPalmShape: "square", palmHand: "right", ratio2d4d: 0.96, ratio2d4dManual: true },
+      "palm",
+      "card-nt-ts-tay-10",
+      true,
+    );
+
+    // chua_ro_ho_van, so_ngon_da_chon, anh_van_mo, choi_sang_dau_ngon
+    expectBranch({ manualFpPattern: "loop", fpFingerCount: 10 }, "fp", "card-nt-ts-van-01", false);
+    expectBranch(
+      { hasFpImage: true, manualFpPattern: "chua_ro" },
+      "fp",
+      "card-nt-ts-van-01",
+      true,
+    );
+    expectBranch({ manualFpPattern: "arch", fpFingerCount: 10 }, "fp", "card-nt-ts-van-02", false);
+    expectBranch({ manualFpPattern: "arch", fpFingerCount: 4 }, "fp", "card-nt-ts-van-02", true);
+    expectBranch(
+      { manualFpPattern: "whorl", fpSharpness: { level: "rat_net", exposureIssue: "on" } },
+      "fp",
+      "card-nt-ts-van-09",
+      false,
+    );
+    expectBranch(
+      { manualFpPattern: "whorl", fpSharpness: { level: "qua_mo", exposureIssue: "on" } },
+      "fp",
+      "card-nt-ts-van-09",
+      true,
+    );
+    expectBranch(
+      { manualFpPattern: "whorl", fpSharpness: { level: "dat", exposureIssue: "chay_sang" } },
+      "fp",
+      "card-nt-ts-van-09",
+      true,
+    );
+
+    // nhip_tho_moi_phut, noi_nhieu_luc_voi, dang_cang_gay_gat, thieu_ngu, cang_thang_tam_thoi
+    expectBranch({ breathRatePerMin: 14 }, "voice", "card-nt-ts-thanh-06", false);
+    expectBranch({ breathRatePerMin: 18 }, "voice", "card-nt-ts-thanh-06", true);
+    expectBranch({ voiceTone: "am_vung" }, "voice", "card-nt-ts-thanh-07", false);
+    expectBranch({ voiceTone: "nhanh_cang" }, "voice", "card-nt-ts-thanh-07", true);
+    expectBranch(
+      { voiceTone: "nhanh_cang", stressLevel: 2 },
+      "voice",
+      "card-nt-ts-thanh-08",
+      false,
+    );
+    expectBranch(
+      { voiceTone: "nhanh_cang", stressLevel: 4 },
+      "voice",
+      "card-nt-ts-thanh-08",
+      true,
+    );
+    expectBranch(
+      { voiceTone: "am_vung", sleepHours: 8, stressLevel: 2 },
+      "voice",
+      "card-nt-ts-thanh-10",
+      false,
+    );
+    expectBranch(
+      { voiceTone: "am_vung", sleepHours: 5, stressLevel: 2 },
+      "voice",
+      "card-nt-ts-thanh-10",
+      true,
+    );
+    expectBranch(
+      { voiceTone: "am_vung", sleepHours: 8, stressLevel: 4 },
+      "voice",
+      "card-nt-ts-thanh-10",
+      true,
+    );
+  });
+
+  it("không lọt bất kỳ từ cấm nào trong statement_vi + why_root_vi trả về (cả nhánh chính và đảo chiều)", () => {
+    const violations = [];
+    const seenCardIds = new Set();
+
+    for (const scenario of REALISTIC_SCENARIOS) {
+      const results = collectMatched(scenario.input, scenario.station);
+      for (const item of results) {
+        seenCardIds.add(item.card_id);
+        for (const [field, text] of [
+          ["statement_vi", item.statement_vi],
+          ["why_root_vi", item.why_root_vi],
+        ]) {
+          for (const rule of FORBIDDEN_TERMS) {
+            if (rule.pattern.test(text)) {
+              violations.push({
+                scenario: scenario.name,
+                card_id: item.card_id,
+                is_reversed: item.is_reversed,
+                field,
+                term: rule.label,
+              });
+            }
+          }
+        }
+      }
+    }
+
+    // Quét thêm toàn bộ văn bản gốc (kể cả nhánh đảo chiều dựa vào cờ ý định chưa xuất hiện từ máy trạm)
+    for (const card of cards) {
+      for (const field of ["primary_statement_vi", "reversed_statement_vi", "why_root_vi"]) {
+        const text = String(card[field] || "");
+        for (const rule of FORBIDDEN_TERMS) {
+          if (rule.pattern.test(text)) {
+            violations.push({ scenario: "raw-pack", card_id: card.card_id, field, term: rule.label });
+          }
+        }
+      }
+    }
+
+    expect(seenCardIds.size).toBe(40);
+    expect(violations).toEqual([]);
   });
 });
