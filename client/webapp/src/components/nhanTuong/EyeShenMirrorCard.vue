@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref } from "vue";
+import { computed, ref, useId } from "vue";
 
 // Thẻ hiển thị 4 trụ Nhãn Thần (tinh thần Băng Giám) hoàn toàn trên thiết bị.
 // Không gọi mạng, không lưu dữ liệu, phân tách rõ Ảnh tĩnh (trần 65%) và Đa khung động.
@@ -11,6 +11,7 @@ const props = defineProps({
 });
 
 const showGuide = ref(false);
+const guidePanelId = `esm-guide-${useId()}`;
 
 const isDynamic = computed(() => props.analysis?.mode === "multi_frame_dynamic");
 const confidenceCap = computed(() => (isDynamic.value ? 100 : 65));
@@ -143,7 +144,7 @@ function toggleGuide() {
             />
           </div>
           <strong class="esm-meter-val">
-            {{ pillar.measured && pillar.score !== null ? `${pillar.score}/100` : "Cần đa khung" }}
+            {{ pillar.measured && pillar.score !== null ? `${pillar.score}/100` : (pillar.statusLabelVi || "Chưa đủ dữ kiện") }}
           </strong>
         </div>
 
@@ -161,14 +162,14 @@ function toggleGuide() {
         type="button"
         class="esm-guide-btn"
         :aria-expanded="showGuide ? 'true' : 'false'"
-        aria-controls="esm-guide-panel"
+        :aria-controls="guidePanelId"
         @click="toggleGuide"
       >
         {{ showGuide ? "Ẩn lưu ý tự soi" : "Xem lưu ý tự soi & nghỉ ngơi" }}
       </button>
     </div>
 
-    <div v-if="showGuide" id="esm-guide-panel" class="esm-guide-panel" role="note">
+    <div v-if="showGuide" :id="guidePanelId" class="esm-guide-panel" role="note">
       <p class="esm-guide-text">
         Chế độ ảnh tĩnh chỉ đọc được độ mở khe mắt, ánh sáng vùng mắt và độ đồng bộ nụ cười trong một khoảnh khắc nên luôn khóa trần 65%. Để quan sát nhịp chớp và độ ổn định tâm nhìn, hãy dùng chế độ đa khung động dưới ánh sáng đều.
       </p>

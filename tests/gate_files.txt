@@ -68,6 +68,7 @@ tests/test_critique_store.py
 tests/test_cross_paradigm_api.py
 tests/test_cross_paradigm_service.py
 tests/test_d064_ngu_nhac_than_khi_ast.py
+tests/test_d067_nhan_than_bang_giam_4_chieu.py
 tests/test_d068_khi_sac_24_tiet_pd.py
 tests/test_dang_son_truc.py
 tests/test_dang_son_verify.py

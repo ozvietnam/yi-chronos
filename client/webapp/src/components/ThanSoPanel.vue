@@ -1117,7 +1117,7 @@ const ARC = {
   font-weight: 400;
   text-transform: none;
   letter-spacing: 0;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   margin-left: 0.35rem;
 }
 .ts-url-hint {
@@ -1153,7 +1153,7 @@ const ARC = {
 }
 .ts-field-wide { grid-column: 1 / -1; }
 .ts-field span {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.5px;
   text-transform: uppercase;
@@ -1323,7 +1323,7 @@ const ARC = {
 }
 .ts-hero-label {
   margin: 0;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.6px;
   text-transform: uppercase;
@@ -1403,7 +1403,7 @@ const ARC = {
   min-width: 7rem;
 }
 .ts-hero-cycle-label {
-  font-size: 10px;
+  font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.5px;
   color: var(--read-text-dim);
@@ -1416,7 +1416,7 @@ const ARC = {
   line-height: 1.1;
 }
 .ts-hero-cycle-arc {
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   color: var(--read-text-dim);
   text-align: right;
   max-width: 9rem;
@@ -1429,7 +1429,7 @@ const ARC = {
   border: 1px solid var(--read-border-strong, var(--read-border));
   background: var(--read-cite-bg, var(--read-surface));
   color: var(--ts-teal);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 600;
   line-height: 1.3;
 }
@@ -1475,7 +1475,7 @@ const ARC = {
 }
 .ts-label {
   margin-top: 0.25rem;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.4px;
   text-transform: uppercase;
@@ -1490,14 +1490,14 @@ const ARC = {
 }
 .ts-card-plain {
   margin: 0.4rem 0 0;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   line-height: 1.4;
   text-align: left;
   color: var(--read-text-dim);
 }
 .ts-kd {
   margin: 0.3rem 0 0;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   color: var(--read-vermilion-text);
   line-height: 1.35;
 }
@@ -1553,7 +1553,7 @@ const ARC = {
 }
 .ts-plain-practice-k {
   display: block;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.55px;
   text-transform: uppercase;
@@ -1653,7 +1653,7 @@ const ARC = {
 }
 .ts-pill-wide { flex: 1 1 12rem; }
 .ts-pill-k {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.45px;
   text-transform: uppercase;
@@ -1667,7 +1667,7 @@ const ARC = {
   line-height: 1.15;
 }
 .ts-pill-s {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   color: var(--read-text-dim);
 }
 
@@ -1681,9 +1681,9 @@ const ARC = {
 }
 .ts-rgi-k {
   display: inline-block;
-  min-width: 4.2rem;
+  min-width: 4.8rem;
   margin-right: 0.35rem;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.55px;
   text-transform: uppercase;
@@ -1780,7 +1780,7 @@ const ARC = {
   background: var(--read-overlay-subtle);
   color: var(--read-text-dim);
   font-weight: 600;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.4px;
 }
@@ -1806,7 +1806,7 @@ const ARC = {
   border-color: var(--read-jade);
 }
 .ts-cal-label {
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   color: var(--read-text-faint);
 }
 .ts-cal-num {
@@ -1817,13 +1817,13 @@ const ARC = {
   line-height: 1.2;
 }
 .ts-cal-arc {
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   color: var(--read-text-dim);
   line-height: 1.25;
 }
 .ts-cal-py {
   margin-top: 0.15rem;
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   color: var(--read-text-faint);
 }
 

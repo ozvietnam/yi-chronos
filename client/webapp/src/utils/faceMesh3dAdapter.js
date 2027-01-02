@@ -338,18 +338,39 @@ export async function createFaceMesh3dAdapter(options = {}) {
     }
 
     const filesetResolver = await FilesetResolver.forVisionTasks(wasmPath);
-    landmarker = await FaceLandmarker.createFromOptions(filesetResolver, {
-      baseOptions: {
-        modelAssetPath,
-        delegate: opts.delegate || "GPU",
-      },
-      runningMode: "VIDEO",
-      numFaces: 1,
-      outputFaceBlendshapes: true,
-      outputFacialTransformationMatrixes: true,
-    });
+    const preferredDelegate = opts.delegate === "CPU" ? "CPU" : "GPU";
+    const delegateCandidates = preferredDelegate === "GPU" ? ["GPU", "CPU"] : ["CPU"];
+    let lastCreateErr = null;
+    for (let i = 0; i < delegateCandidates.length; i += 1) {
+      const delegate = delegateCandidates[i];
+      try {
+        landmarker = await FaceLandmarker.createFromOptions(filesetResolver, {
+          baseOptions: {
+            modelAssetPath,
+            delegate,
+          },
+          runningMode: opts.runningMode === "IMAGE" ? "IMAGE" : "VIDEO",
+          numFaces: 1,
+          outputFaceBlendshapes: true,
+          outputFacialTransformationMatrixes: true,
+        });
+        if (landmarker) break;
+      } catch (err) {
+        lastCreateErr = err;
+        try {
+          landmarker?.close?.();
+        } catch {
+          // Bỏ qua lỗi đóng khi thử chuyển delegate.
+        }
+        landmarker = null;
+      }
+    }
+    if (!landmarker && lastCreateErr) {
+      throw lastCreateErr;
+    }
 
-    if (!landmarker || typeof landmarker.detectForVideo !== "function") {
+    const expectedMethod = opts.runningMode === "IMAGE" ? "detect" : "detectForVideo";
+    if (!landmarker || typeof landmarker[expectedMethod] !== "function") {
       landmarker?.close?.();
       return buildFallback("model_unavailable");
     }

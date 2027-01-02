@@ -351,4 +351,31 @@ describe("LucHaoResultPage — Cặp Hình Tượng Kép (0054) & Việt hóa Ta
     expect(host.textContent).toContain("Biểu tượng: Giao");
     expect(host.textContent).not.toContain("Totem:");
   });
+
+  it("gỡ thuật ngữ nội bộ LLM/hậu nghiệm ở khối ghi nhận đối chiếu thực tế và giữ nguyên value API", async () => {
+    const host = mountResult(SAMPLE_RESULT);
+    await nextTick();
+
+    const submitBtn = host.querySelector(".submit-feedback-btn");
+    const block = submitBtn?.closest(".analysis-block");
+    expect(block?.querySelector("h4")?.textContent).toBe("Ghi nhận đối chiếu thực tế");
+    expect(submitBtn?.textContent).toBe("Gửi ghi nhận đối chiếu");
+
+    const options = [...(block?.querySelectorAll("select option") || [])]
+      .slice(0, 4)
+      .map((el) => ({ value: el.getAttribute("value"), text: el.textContent.trim() }));
+    expect(options).toEqual([
+      { value: "matched", text: "Khớp" },
+      { value: "partly", text: "Khớp một phần" },
+      { value: "false", text: "Chưa khớp" },
+      { value: "unknown", text: "Chưa rõ" },
+    ]);
+
+    submitBtn.click();
+    await nextTick();
+    expect(block?.querySelector('p.err-msg[role="alert"]')?.textContent).toContain("gửi ghi nhận đối chiếu");
+    expect(host.textContent).not.toContain("Phản hồi hậu nghiệm");
+    expect(host.textContent).not.toContain("phản hồi hậu nghiệm");
+    expect(host.textContent).not.toContain("huấn luyện LLM");
+  });
 });

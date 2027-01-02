@@ -19,7 +19,7 @@ const ASPECT_VI = {
   conjunction: "hợp", sextile: "lục hợp", square: "vuông", trine: "tam hợp", opposition: "đối"
 };
 const ASPECT_DESC = {
-  conjunction: "Năng lượng directed dồn vào điểm sinh — thường là 'một điều mới đến'.",
+  conjunction: "Năng lượng điểm dịch chuyển dồn vào điểm sinh — thường là 'một điều mới đến'.",
   sextile: "Cơ hội mở ra — phải chủ động.",
   square: "Căng thẳng cấu trúc — đòi hỏi điều chỉnh.",
   trine: "Dòng chảy thuận — dễ xảy ra mà ít cảm thấy.",
@@ -139,13 +139,13 @@ function fmtAge(age) {
       <div v-if="selected" class="sa-detail">
         <div class="d-head">
           <strong>
-            Arc {{ BODY_VI[selected.directed_body] }} {{ ASPECT_VI[selected.aspect_type] }}
-            natal {{ BODY_VI[selected.natal_target] }}
+            {{ BODY_VI[selected.directed_body] }} dịch chuyển {{ ASPECT_VI[selected.aspect_type] }}
+            {{ BODY_VI[selected.natal_target] }} bản sinh
           </strong>
           <span class="d-date">{{ fmtDate(selected.date_utc) }} · {{ fmtAge(selected.age_years) }}</span>
         </div>
         <p class="d-desc">{{ ASPECT_DESC[selected.aspect_type] }}</p>
-        <p class="d-meta">Arc value: <b>{{ selected.arc_value_deg.toFixed(2) }}°</b></p>
+        <p class="d-meta">Góc dịch chuyển: <b>{{ selected.arc_value_deg.toFixed(2) }}°</b></p>
       </div>
 
       <div class="decade-list">
