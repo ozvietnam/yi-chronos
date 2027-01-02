@@ -117,7 +117,7 @@ QUY_NHAN_AM = {
 }
 THIEN_TUONG_12 = (
     "Quý Nhân", "Đằng Xà", "Chu Tước", "Lục Hợp",
-    "Câu Trận", "Thanh Long", "Thiên Không", "Bạch Hổ",
+    "Câu Trần", "Thanh Long", "Thiên Không", "Bạch Hổ",
     "Thái Thường", "Huyền Vũ", "Thái Âm", "Thiên Hậu",
 )
 # Các ngày Bát Chuyên (khi Can ký cung đồng Chi ngày — 5 cặp thực tế trong 60 Hoa Giáp: Giáp Dần, Canh Thân, Đinh Mùi, Kỷ Mùi, Quý Sửu)
@@ -450,7 +450,7 @@ _THIEN_TUONG_DOI_THUONG: dict[str, tuple[str, str]] = {
     "Đằng Xà": ("vai nhạy cảm", "suy nghĩ dễ xoay vòng hoặc lo xa, nên viết gạch đầu dòng ra giấy cho rõ"),
     "Chu Tước": ("vai trao đổi", "tin nhắn, email và đối thoại nổi bật, ưu tiên câu ngắn và kiểm lại trước khi gửi"),
     "Lục Hợp": ("vai kết nối", "dễ phối hợp, ghép nhóm và tìm tiếng nói chung qua trao đổi ôn hòa"),
-    "Câu Trận": ("vai giữ nhịp chậm", "tiến độ dễ chững lại hoặc vướng thủ tục cũ, cần kiên nhẫn tháo từng khâu"),
+    "Câu Trần": ("vai giữ nhịp chậm", "tiến độ dễ chững lại hoặc vướng thủ tục cũ, cần kiên nhẫn tháo từng khâu"),
     "Thanh Long": ("vai xây dựng", "tinh thần cởi mở, thuận thử cách làm mới có bước đệm thực tế"),
     "Thiên Không": ("vai gạn lọc", "có giả định còn trống hoặc chưa rõ nền, nên kiểm bằng số liệu thật"),
     "Bạch Hổ": ("vai dứt khoát", "nhịp làm việc nhanh và cần tập trung cao, nhớ giữ khoảng thở đều"),

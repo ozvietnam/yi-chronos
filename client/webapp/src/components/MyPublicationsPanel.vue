@@ -5,7 +5,7 @@
  * List tất cả bản đã gen (Phê mệnh sâu, CDK 12 cung, Đại Hạn, Lưu Niên, Tổng đoán, Master).
  * Download PDF/DOCX/MD. Share via token. Archive. View stats.
  */
-import { ref, computed, onMounted, onBeforeUnmount } from "vue";
+import { ref, computed, nextTick, onMounted, onBeforeUnmount } from "vue";
 import { isOwner, sessionToken } from "../stores/authStore.js";
 import { persons, personLabel, relationshipLabel } from "../stores/userDataStore.js";
 
@@ -16,6 +16,9 @@ const error = ref("");
 const notice = ref("");
 const filterPerson = ref("");
 const showShareModal = ref(null);
+const pubModalRef = ref(null);
+const pubModalCloseRef = ref(null);
+let pubPrevFocusEl = null;
 const shareNote = ref("");
 const shareExpiresIn = ref(7);
 const shareMaxAccesses = ref(null);
@@ -131,11 +134,23 @@ async function archive(pubId) {
 }
 
 async function openShareModal(pub) {
+  pubPrevFocusEl = document.activeElement instanceof HTMLElement ? document.activeElement : null;
   showShareModal.value = pub;
   shareNote.value = "";
   shareExpiresIn.value = 7;
   shareMaxAccesses.value = null;
   lastShareLink.value = "";
+  await nextTick();
+  pubModalCloseRef.value?.focus();
+}
+
+function closeShareModal() {
+  showShareModal.value = null;
+  const prev = pubPrevFocusEl;
+  pubPrevFocusEl = null;
+  if (prev && typeof prev.focus === "function" && prev.isConnected) {
+    nextTick(() => prev.focus());
+  }
 }
 
 async function createShare() {
@@ -216,8 +231,28 @@ const visiblePublications = computed(() => {
     : data.value.publications;
 });
 
+const FOCUSABLE_SEL = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
 function onEsc(e) {
-  if (e.key === "Escape" && showShareModal.value) showShareModal.value = null;
+  if (!showShareModal.value) return;
+  if (e.key === "Escape") {
+    e.preventDefault();
+    closeShareModal();
+    return;
+  }
+  if (e.key === "Tab" && pubModalRef.value) {
+    const items = [...pubModalRef.value.querySelectorAll(FOCUSABLE_SEL)];
+    if (!items.length) return;
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (e.shiftKey && (document.activeElement === first || !pubModalRef.value.contains(document.activeElement))) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && (document.activeElement === last || !pubModalRef.value.contains(document.activeElement))) {
+      e.preventDefault();
+      first.focus();
+    }
+  }
 }
 
 onMounted(() => {
@@ -355,10 +390,16 @@ onBeforeUnmount(() => {
 
     <!-- Share modal -->
     <Teleport to="body">
-      <div v-if="showShareModal" class="pub-modal-bg" @click.self="showShareModal = null">
-        <div class="pub-modal">
-          <button type="button" class="pub-modal-close" aria-label="Đóng" @click="showShareModal = null">✕</button>
-          <h3>Chia sẻ: {{ showShareModal.title }}</h3>
+      <div v-if="showShareModal" class="pub-modal-bg" @click.self="closeShareModal">
+        <div
+          ref="pubModalRef"
+          class="pub-modal"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="pub-share-modal-title"
+        >
+          <button ref="pubModalCloseRef" type="button" class="pub-modal-close" aria-label="Đóng" @click="closeShareModal">✕</button>
+          <h3 id="pub-share-modal-title">Chia sẻ: {{ showShareModal.title }}</h3>
           <label>Hết hạn sau (ngày):
             <input type="number" v-model.number="shareExpiresIn" min="0" placeholder="7 (mặc định)" />
             <small>Để 0 = không hết hạn</small>

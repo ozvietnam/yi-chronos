@@ -126,10 +126,23 @@ def _tuoi(birth_iso: str, timezone: str | None = None) -> dict:
             "in_sai": IN_SAI_AT_TY if (can, chi) == ("Ất", "Tỵ") else ""}
 
 
+def _thang_tiet_khi(ngay: int, thang: int, nam: int) -> int:
+    """Tháng Tiết Khí 1..12 (1=Dần từ Lập Xuân .. 12=Sửu từ Tiểu Hàn), đồng bộ `engine.phong_thuy.trach_nhat`."""
+    from core.chronos import _chi_thang_cua_ngay_lich
+
+    chi_thang = int(_chi_thang_cua_ngay_lich(datetime(nam, thang, ngay, 12, 0, 0), early_zi=False))
+    return ((chi_thang - 2) % 12) + 1
+
+
 def analyze_full(birth_iso: str, target_year: int, target_month: int,
                  timezone: str = "Asia/Ho_Chi_Minh", **_tham_so_cu) -> dict:
     """Lịch của một tháng dương lịch cho một người: mỗi ngày ghi thần hoàng đạo hay hắc đạo, giờ hoàng đạo, và có
-    phải ngày sách dặn tuổi ấy tránh không. Không chấm điểm, không xếp hạng."""
+    phải ngày sách dặn tuổi ấy tránh không. Không chấm điểm, không xếp hạng.
+
+    Thống nhất với `engine.phong_thuy.trach_nhat`: `than` tra theo tháng Tiết Khí (`core.chronos._chi_thang_cua_ngay_lich`,
+    chuyển tháng tại ngày giao tiết như Lập Xuân 04/02/2027). Những ngày tháng Tiết Khí khác tháng âm lịch kèm thêm
+    `than_theo_am_lich` để đối chiếu với lối đọc theo tháng âm lịch.
+    """
     from core.chronos import calculate_chronos_state
 
     datetime.fromisoformat(birth_iso)          # ngày sinh hỏng thì báo lỗi ngay, không trả lịch của ai khác
@@ -141,14 +154,18 @@ def analyze_full(birth_iso: str, target_year: int, target_month: int,
         iso = f"{target_year}-{target_month:02d}-{ngay:02d}"
         can, chi = calculate_chronos_state(f"{iso}T08:00:00", timezone).ganzhi.day.split()
         a_ngay, a_thang, a_nam, nhuan = _am_lich(ngay, target_month, target_year)
-        than = than_cua_ngay(a_thang, chi)
-        cac_ngay.append({
+        thang_tiet = _thang_tiet_khi(ngay, target_month, target_year)
+        than = than_cua_ngay(thang_tiet, chi)
+        dong_ngay = {
             "date": iso, "ngay": ngay, "thu": THU[datetime(target_year, target_month, ngay).weekday()],
             "am_lich": {"ngay": a_ngay, "thang": a_thang, "nam": a_nam, "nhuan": nhuan},
             "can": can, "chi": chi, "than": than,
             "ky_tuoi": f"{can} {chi}" in tuoi["ngay_ky"],
             "gio_hoang_dao": [g for g in gio_theo_vong(chi) if g["loai"] == "hoàng đạo"],
-        })
+        }
+        if thang_tiet != a_thang:
+            dong_ngay["than_theo_am_lich"] = than_cua_ngay(a_thang, chi)
+        cac_ngay.append(dong_ngay)
     hoang = [d for d in cac_ngay if d["than"]["loai"] == "hoàng đạo"]
     return {
         "nguon": SACH, "target": f"{target_month:02d}/{target_year}", "tuoi": tuoi,
@@ -158,8 +175,9 @@ def analyze_full(birth_iso: str, target_year: int, target_month: int,
         "dem": {"hoang_dao": len(hoang), "hac_dao": len(cac_ngay) - len(hoang),
                 "ky_tuoi": sum(d["ky_tuoi"] for d in cac_ngay),
                 "hoang_dao_khong_ky": sum(not d["ky_tuoi"] for d in hoang)},
-        "quy_uoc": "Tháng tra hoàng đạo là tháng âm lịch, như sách ghi «tháng Giêng», «tháng Bảy»; tháng nhuận tra như tháng "
-                   "nó lặp lại (sách không nói riêng về tháng nhuận). Tuổi lấy theo năm âm lịch.",
+        "quy_uoc": "Tháng tra hoàng đạo thống nhất theo tháng Tiết Khí (khớp mục Trạch Nhật, chuyển tháng tại ngày giao tiết "
+                   "như Lập Xuân 04/02/2027); những ngày lệch với tháng âm lịch có kèm than_theo_am_lich để đối chiếu "
+                   "(tháng nhuận lấy như tháng nó lặp lại). Tuổi lấy theo năm âm lịch.",
         "ghi_chu": "Mục này không chấm điểm và không xếp hạng ngày. Sách chỉ ghi ngày nào thuộc thần nào và tuổi nào nên "
                    "tránh ngày nào; chọn ngày nào làm việc gì là việc của người dùng lịch.",
     }

@@ -85,7 +85,7 @@
     "Huyền Vũ": 11,
     "Ngọc Đường": 10,
     "Chu Tước": 9,
-    "Câu Trận": 8
+    "Câu Trần": 8
   },
   "label_distribution": {
     "Rất thuận (tham khảo)": 59,
@@ -356,7 +356,7 @@
       "solar_date": "2032-02-11",
       "day_pillar": "Đinh Hợi",
       "truc": "Thu",
-      "hoang_hac": "Câu Trận",
+      "hoang_hac": "Câu Trần",
       "is_hoang_dao": false,
       "flags_ky": [],
       "hy_than": "Chính Nam",

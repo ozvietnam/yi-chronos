@@ -1152,6 +1152,9 @@ async function copyXongDatSummary() {
 
 <style scoped>
 .pt-panel {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
   background: var(--read-bg, #0e0b09);
   color: var(--read-text, #f0e6d5);
   border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
@@ -1252,6 +1255,7 @@ async function copyXongDatSummary() {
   gap: 12px;
 }
 .pt-card {
+  min-width: 0;
   border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
   border-radius: 10px;
   padding: 12px;
@@ -1321,7 +1325,8 @@ async function copyXongDatSummary() {
 .pt-cell-head { font-weight: 600; font-size: 0.85rem; color: var(--read-heading, #fffaf0); }
 .pt-cell-stars { display: flex; flex-wrap: wrap; gap: 6px; font-size: 0.8rem; margin-top: 4px; color: var(--read-text-soft, #e0d2bc); }
 .pt-cell-flags { margin-top: 4px; font-size: 0.75rem; color: var(--read-vermilion-text, #f27e68); }
-.pt-table-wrap { overflow-x: auto; }
+.pt-results { min-width: 0; max-width: 100%; }
+.pt-table-wrap { min-width: 0; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .pt-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; color: var(--read-text, #f0e6d5); }
 .pt-table th, .pt-table td { border-bottom: 1px solid var(--read-border, rgba(232, 190, 90, 0.21)); padding: 6px 8px; text-align: left; }
 .pt-table th { color: var(--read-han, #e8be5a); }
