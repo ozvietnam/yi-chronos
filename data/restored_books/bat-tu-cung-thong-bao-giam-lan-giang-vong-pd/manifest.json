@@ -1,0 +1,28 @@
+{
+  "book_id": "bat-tu-cung-thong-bao-giam-lan-giang-vong-pd",
+  "subject_id": "bat_tu",
+  "subject": "bat_tu",
+  "school": "bat_tu",
+  "title_vi": "Cùng Thông Bảo Giám (Lan Giang Võng · Điều Hầu Dụng Thần Bốn Mùa Mười Thiên Can)",
+  "title_orig": "Lan Giang Võng / Cùng Thông Bảo Giám (Ngũ Hành Tổng Luận & Thập Can Giáp–Quý Bốn Mùa)",
+  "author": "Dư Xuân Đài san định (nguyên tác Lan Giang Võng truyền từ Minh–Thanh)",
+  "author_vi": "Dư Xuân Đài ấn hành & hiệu đính (bản nguyên văn không kèm chú giải thế kỷ XX)",
+  "era_vi": "Thanh (bản nguyên văn cổ điển công sản)",
+  "source_edition": "Cùng Thông Bảo Giám (bản công sản 54 tiết mục, gồm Ngũ Hành Tổng Luận và đủ 10 Thiên Can qua 12 tháng)",
+  "source_url": "https://zh.wikisource.org/wiki/%E7%A9%B7%E9%80%9A%E5%AE%9D%E9%89%B4",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "language": "vi",
+  "language_orig": "lzh",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 33307,
+  "source_license_spdx": "PUBLIC-DOMAIN"
+}

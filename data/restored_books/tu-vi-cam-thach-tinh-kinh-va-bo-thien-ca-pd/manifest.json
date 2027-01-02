@@ -1,0 +1,28 @@
+{
+  "book_id": "tu-vi-cam-thach-tinh-kinh-va-bo-thien-ca-pd",
+  "subject_id": "tu_vi",
+  "subject": "tu_vi",
+  "school": "tu_vi",
+  "title_vi": "Cam Thạch Tinh Kinh & Đan Nguyên Tử Bộ Thiên Ca — Nền Tảng Tam Viên Nhị Thập Bát Tú",
+  "title_orig": "Tinh Kinh (Quyển Thượng Hạ & Vương Mô bạt) hợp biên Đan Nguyên Tử Bộ Thiên Ca (Vương Hy Minh)",
+  "author": "Cam Công · Thạch Thân · Đan Nguyên Tử Vương Hy Minh · Vương Mô khảo đính",
+  "author_vi": "Cam Đức · Thạch Thân (Chiến Quốc) & Vương Hy Minh (Đường) · Vương Mô khảo chứng (Thanh)",
+  "era_vi": "Chiến Quốc – Hán – Đường – Thanh (bản công sản chuẩn mực)",
+  "source_edition": "Tinh Kinh (Hán Ngụy Tùng Thư / Vương Mô khắc) & Đan Nguyên Tử Bộ Thiên Ca (Vương Hy Minh biên)",
+  "source_url": "https://zh.wikisource.org/wiki/%E6%98%9F%E7%B6%93",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "language": "vi",
+  "language_orig": "lzh",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 33026
+}

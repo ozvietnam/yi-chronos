@@ -1,0 +1,28 @@
+{
+  "book_id": "ky-mon-thai-at-cuc-am-duong-q688-696-pd",
+  "subject_id": "ky_mon_thai_at",
+  "subject": "ky_mon_thai_at",
+  "school": "thai_at",
+  "title_vi": "Thái Ất Cục Âm Dương 72 Cục & Thập Tinh Phong Vũ (Cổ Kim Đồ Thư Tập Thành · Q.688–696)",
+  "title_orig": "Thuật Số Bộ Hối Khảo Nhị Chí Thập · Thái Ất Cục (Khởi Lệ, Thập Tinh & 144 Thời Kế Cục)",
+  "author": "Khâm Định Cổ Kim Đồ Thư Tập Thành tổng toản (dẫn Thái Ất Thông Tông · Thập Tinh)",
+  "author_vi": "Trần Mộng Lôi / Tưởng Đình Tích phụng sắc biên soạn",
+  "era_vi": "Thanh Khang Hy – Ung Chính (Khâm Định Cổ Kim Đồ Thư Tập Thành · Q.688–696)",
+  "source_edition": "Khâm Định Cổ Kim Đồ Thư Tập Thành · Bác Vật Hối Biên · Nghệ Thuật Điển · Quyển 688–696",
+  "source_url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8F%A4%E4%BB%8A%E5%9C%96%E6%9B%B8%E9%9B%86%E6%88%90/%E5%8D%9A%E7%89%A9%E5%BD%99%E7%B7%A8/%E8%97%9D%E8%A1%93%E5%85%B8/%E7%AC%AC688%E5%8D%B7",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "language": "vi",
+  "language_orig": "lzh",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 32996
+}
