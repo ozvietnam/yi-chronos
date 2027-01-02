@@ -49,6 +49,7 @@ export const NGU_HANH_MATERIALS = Object.freeze({
     nameVi: "Bạch Kim",
     primary: "#d8d4ca",
     secondary: "#9aa3ad",
+    hanInk: "#14100c",
     canvasText: "#d8d4ca",
     roughness: 0.24,
     metalness: 0.86,
@@ -61,6 +62,7 @@ export const NGU_HANH_MATERIALS = Object.freeze({
     nameVi: "Ngọc Bích",
     primary: "#4e7d63",
     secondary: "#9ecbb3",
+    hanInk: "#fffaf0",
     canvasText: "#9ecbb3",
     roughness: 0.36,
     metalness: 0.18,
@@ -73,6 +75,7 @@ export const NGU_HANH_MATERIALS = Object.freeze({
     nameVi: "Mặc Lam",
     primary: "#2c4a5e",
     secondary: "#6f96aa",
+    hanInk: "#fffaf0",
     canvasText: "#6f96aa",
     roughness: 0.22,
     metalness: 0.42,
@@ -85,6 +88,7 @@ export const NGU_HANH_MATERIALS = Object.freeze({
     nameVi: "Chu Sa Đồng Đỏ",
     primary: "#b84a32",
     secondary: "#df8d64",
+    hanInk: "#fffaf0",
     canvasText: "#df8d64",
     roughness: 0.34,
     metalness: 0.56,
@@ -97,6 +101,7 @@ export const NGU_HANH_MATERIALS = Object.freeze({
     nameVi: "Sơn Mài Hổ Phách",
     primary: "#b68635",
     secondary: "#e8be5a",
+    hanInk: "#14100c",
     canvasText: "#e8be5a",
     roughness: 0.28,
     metalness: 0.48,
@@ -123,6 +128,18 @@ function normalizeSourceMode(sourceMode) {
   return Object.prototype.hasOwnProperty.call(SOURCE_META, key) ? key : "single_image_static";
 }
 
+function clipGiftText(value, maxLen) {
+  const clean = sanitizeGiftText(value);
+  if (!clean || clean.length <= maxLen) return clean;
+  return `${clean.slice(0, Math.max(1, maxLen - 1)).trimEnd()}…`;
+}
+
+/**
+ * Chuẩn hóa điểm cân đối tham khảo:
+ * - Giá trị trong khoảng `(0, 1]` được hiểu là tỷ lệ `0..1` và quy đổi sang thang `0..100`.
+ * - Giá trị `> 1` (hoặc `<= 0`) được hiểu là điểm `0..100` và kẹp trong `[0, 100]`.
+ * - Không phải số hữu hạn trả về `null`.
+ */
 function normalizeSymmetryScore(score) {
   if (typeof score !== "number" || !Number.isFinite(score)) return null;
   if (score > 0 && score <= 1) {
@@ -185,7 +202,7 @@ export function buildAvatarGiftSpec({
       : "Dựng tượng khối biểu trưng Ngũ Hành cục bộ.",
     solarTermVi: safeSolarTerm,
     blessingVi: safeBlessing,
-    footerVi: "Tạo 100% tại trình duyệt · Không gửi ảnh lên máy chủ · kinhdich.online",
+    footerVi: "Tạo tại trình duyệt · Không gửi ảnh · kinhdich.online",
   };
 }
 
@@ -302,8 +319,8 @@ function drawMedallionSculpture(ctx, cx, cy, material, orbitMarkers) {
   ctx.fill();
   ctx.stroke();
 
-  // Nét nhấn chữ Hán ngũ hành ở trung tâm đế
-  ctx.fillStyle = "#14100c";
+  // Nét nhấn chữ Hán ngũ hành ở trung tâm đế (chọn màu mực đạt tương phản WCAG AA trên từng chất liệu)
+  ctx.fillStyle = material.hanInk;
   ctx.font = `700 44px ${FONT_FAMILY}`;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
@@ -461,7 +478,7 @@ export async function renderAvatarGiftCardPng(specInput, options = {}) {
     ctx.font = `600 19px ${FONT_FAMILY}`;
     ctx.fillText(spec.sourceBadgeVi, left + 22, 187);
 
-    const termText = sanitizeGiftText(`Tiết khí: ${spec.solarTermVi}`);
+    const termText = clipGiftText(`Tiết khí: ${spec.solarTermVi}`, 40);
     drawRoundedRect(ctx, left + 360, 174, innerW - 360, 46, 23);
     ctx.fillStyle = "#14100c";
     ctx.fill();
@@ -535,10 +552,11 @@ export async function renderAvatarGiftCardPng(specInput, options = {}) {
     }
 
     // Chân thẻ
-    const datePart = sanitizeGiftText(options.dateLabel);
-    const footerLine = [datePart ? `Ngày xuất: ${datePart}` : "", spec.footerVi]
-      .filter(Boolean)
-      .join(" · ");
+    const datePart = clipGiftText(options.dateLabel, 24);
+    const footerLine = clipGiftText(
+      [datePart ? `Ngày xuất: ${datePart}` : "", spec.footerVi].filter(Boolean).join(" · "),
+      80,
+    );
     ctx.fillStyle = "#d8d4ca";
     ctx.font = `400 18px ${FONT_FAMILY}`;
     ctx.textAlign = "center";

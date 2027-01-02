@@ -481,6 +481,7 @@ onBeforeUnmount(() => {
       @pointerdown="onPointerDown"
       @pointermove="onPointerMove"
       @pointerup="onPointerUp"
+      @pointercancel="onPointerUp"
       @pointerleave="onPointerUp"
     >
       <canvas
@@ -546,13 +547,13 @@ onBeforeUnmount(() => {
           text-anchor="middle"
           font-size="22"
           font-weight="700"
-          fill="#14100c"
+          :fill="giftSpec.material.hanInk"
         >
           {{ giftSpec.material.han }}
         </text>
       </svg>
 
-      <div class="ag-rotate-bar">
+      <div class="ag-rotate-bar" @pointerdown.stop>
         <label class="ag-angle-label" for="ag-angle-range">
           Góc xoay {{ Math.round(rotationDeg) }}°
         </label>

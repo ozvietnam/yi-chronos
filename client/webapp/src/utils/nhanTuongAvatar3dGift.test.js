@@ -63,22 +63,27 @@ describe("nhanTuongAvatar3dGift (0066-B)", () => {
     expect(NGU_HANH_MATERIALS.kim.nameVi).toBe("Bạch Kim");
     expect(NGU_HANH_MATERIALS.kim.primary).toBe("#d8d4ca");
     expect(NGU_HANH_MATERIALS.kim.secondary).toBe("#9aa3ad");
+    expect(NGU_HANH_MATERIALS.kim.hanInk).toBe("#14100c");
 
     expect(NGU_HANH_MATERIALS.moc.nameVi).toBe("Ngọc Bích");
     expect(NGU_HANH_MATERIALS.moc.primary).toBe("#4e7d63");
     expect(NGU_HANH_MATERIALS.moc.secondary).toBe("#9ecbb3");
+    expect(NGU_HANH_MATERIALS.moc.hanInk).toBe("#fffaf0");
 
     expect(NGU_HANH_MATERIALS.thuy.nameVi).toBe("Mặc Lam");
     expect(NGU_HANH_MATERIALS.thuy.primary).toBe("#2c4a5e");
     expect(NGU_HANH_MATERIALS.thuy.secondary).toBe("#6f96aa");
+    expect(NGU_HANH_MATERIALS.thuy.hanInk).toBe("#fffaf0");
 
     expect(NGU_HANH_MATERIALS.hoa.nameVi).toBe("Chu Sa Đồng Đỏ");
     expect(NGU_HANH_MATERIALS.hoa.primary).toBe("#b84a32");
     expect(NGU_HANH_MATERIALS.hoa.secondary).toBe("#df8d64");
+    expect(NGU_HANH_MATERIALS.hoa.hanInk).toBe("#fffaf0");
 
     expect(NGU_HANH_MATERIALS.tho.nameVi).toBe("Sơn Mài Hổ Phách");
     expect(NGU_HANH_MATERIALS.tho.primary).toBe("#b68635");
     expect(NGU_HANH_MATERIALS.tho.secondary).toBe("#e8be5a");
+    expect(NGU_HANH_MATERIALS.tho.hanInk).toBe("#14100c");
 
     const serialized = JSON.stringify(NGU_HANH_MATERIALS).toLowerCase();
     expect(serialized).not.toMatch(/#6366f1|#8b5cf6|#a855f7|#7c3aed|#c4b5fd/);
@@ -149,9 +154,30 @@ describe("nhanTuongAvatar3dGift (0066-B)", () => {
     expect(joined).toContain("Đông Chí");
     expect(joined).toContain("88/100");
     expect(joined).toContain("02/01/2027");
+    expect(joined).toContain("kinhdich.online");
+    expect(ctx.textCalls.find((c) => c.text === "水")?.fillStyle).toBe("#fffaf0");
     expect(joined).not.toMatch(/t_now|t_0|Iron Rule|Zero-Storage|\bPII\b|FACS|Cheirognomy|ADR-|card-nt-/i);
     expect(ctx.strokeColors.join(" ").toLowerCase()).not.toMatch(/#6366f1|#8b5cf6|#a855f7|#7c3aed|#c4b5fd/);
     expect(fetchSpy).not.toHaveBeenCalled();
+
+    // Kiểm tra cắt gọn an toàn cho termText (<=40) & footerLine (<=80)
+    const longSpec = buildAvatarGiftSpec({
+      sourceMode: "single_image_static",
+      element: "kim",
+      solarTermVi: "Tiết khí rất dài vượt quá giới hạn bốn mươi ký tự để thử nghiệm",
+    });
+    const longMock = makeFakeCanvas();
+    await renderAvatarGiftCardPng(longSpec, {
+      canvas: longMock.canvas,
+      dateLabel: "02/01/2027 rất dài thử nghiệm cắt",
+    });
+    expect(longMock.ctx.textCalls.find((c) => c.text === "金")?.fillStyle).toBe("#14100c");
+    const longTerm = longMock.ctx.fills.find((t) => t.startsWith("Tiết khí:"));
+    const longFooter = longMock.ctx.fills.find((t) => t.startsWith("Ngày xuất:"));
+    expect(longTerm.length).toBeLessThanOrEqual(40);
+    expect(longTerm.endsWith("…")).toBe(true);
+    expect(longFooter.length).toBeLessThanOrEqual(80);
+    expect(longFooter.endsWith("…")).toBe(true);
 
     // Fallback khi thiếu canvas 2D (jsdom mặc định)
     const bareCanvas = { width: 0, height: 0, getContext: () => null };

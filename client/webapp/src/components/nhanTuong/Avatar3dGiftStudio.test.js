@@ -52,6 +52,12 @@ describe("Avatar3dGiftStudio (0066-B)", () => {
     expect(mounted.host.textContent).toContain("Ngọc Bích");
     expect(mounted.host.textContent).toContain("86/100");
     expect(mounted.host.querySelectorAll('[data-test="gift-svg-fallback"] circle')).toHaveLength(8);
+    expect(mounted.host.querySelector('[data-test="gift-svg-fallback"] text').getAttribute("fill")).toBe("#fffaf0");
+
+    // Chuyển về Bạch Kim (nền sáng) -> chữ Hán dùng mực tối #14100c
+    mounted.host.querySelector('[data-test="gift-mat-kim"]').click();
+    await nextTick();
+    expect(mounted.host.querySelector('[data-test="gift-svg-fallback"] text').getAttribute("fill")).toBe("#14100c");
 
     // Chuyển về 1 ảnh tĩnh -> 1 điểm quỹ đạo
     mounted.host.querySelector('[data-test="gift-mode-single"]').click();
@@ -121,6 +127,9 @@ describe("Avatar3dGiftStudio (0066-B)", () => {
     expect(vueSrc).toContain(":focus-visible");
     expect(vueSrc).toContain("prefers-reduced-motion: reduce");
     expect(vueSrc).toContain("--reading-scale");
+    expect(vueSrc).toContain('@pointercancel="onPointerUp"');
+    expect(vueSrc).toContain("@pointerdown.stop");
+    expect(vueSrc).toContain(':fill="giftSpec.material.hanInk"');
     expect(vueSrc).toMatch(/\.ag-source-btn\s*\{[^}]*min-height:\s*44px/);
     expect(vueSrc).toMatch(/\.ag-mat-btn\s*\{[^}]*min-height:\s*44px/);
     expect(vueSrc).toMatch(/\.ag-btn-primary\s*\{[^}]*min-height:\s*44px/);
