@@ -348,7 +348,7 @@ async function runSearch() {
   <section class="tb-panel" aria-label="Thiết Bản Thần Số">
     <header class="tb-header">
       <div>
-        <h2 class="tb-title">Thiết Bản Thần Số</h2>
+        <p class="tb-title">Thiết Bản Thần Số</p>
         <p class="tb-subtitle">
           Kho đối chiếu bản in gốc <strong>18.767</strong> điều văn (12.009 bản chính + 6.758 bản đồ giải) ·
           Khung <strong>Khảo Khắc</strong> (96 sơ khắc 8×12 / 120 tiểu khắc 10×12).
@@ -612,7 +612,7 @@ async function runSearch() {
   gap: 12px;
   margin-bottom: 12px;
 }
-.tb-title { margin: 0 0 4px; font-size: 1.25rem; color: var(--read-heading); }
+.tb-title { margin: 0 0 4px; font-size: 1.25rem; font-weight: 700; color: var(--read-heading); }
 .tb-subtitle { margin: 0; font-size: 0.9rem; color: var(--read-text-soft); }
 .tb-badge {
   background: var(--read-note-bg);

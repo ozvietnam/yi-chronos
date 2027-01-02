@@ -266,7 +266,7 @@ describe("decisions/0060 + 0062 — TrangChu gắn KhayMotCham, Gương Bản Ng
     // Gương Bản Ngã bắt buộc đứng TRƯỚC LaSoLuoi trong thứ tự tài liệu
     expect(guong.compareDocumentPosition(luoi) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
 
-    // KhayMotCham đã gắn và chọn tỉnh lưu về hồ sơ khách
+    // KhayMotCham đã gắn: chọn tỉnh lưu về hồ sơ khách và ẩn mục tỉnh sinh (decisions/0064)
     const khay = host.querySelector(".kmc-tray");
     expect(khay).not.toBeNull();
     const provSelect = khay.querySelector('[data-test="kmc-province-select"]');
@@ -275,6 +275,7 @@ describe("decisions/0060 + 0062 — TrangChu gắn KhayMotCham, Gương Bản Ng
     await flush();
     const { activePerson } = await import("../stores/userDataStore.js");
     expect(activePerson.value?.birth_province).toBe("Hồ Chí Minh");
+    expect(host.querySelector('[data-test="kmc-province-select"]')).toBeNull();
 
     // 0 chữ xu / chat hiển thị mặt tiền (ngoài khối bảng giá đã ẩn)
     const clone = host.cloneNode(true);
@@ -356,7 +357,7 @@ describe("decisions/0060 + 0062 — TrangChu gắn KhayMotCham, Gương Bản Ng
     await flush();
     expect(window.localStorage.getItem("yi.mot-cham.v1:anon_self")).toBeNull();
 
-    // Quay lại User A -> khôi phục lại Hồ Chí Minh từ yi.mot-cham.v1:u_101_self (đồng bộ cả TrangChu)
+    // Quay lại User A -> dữ liệu vẫn tách biệt theo u_101_self và mục tỉnh sinh đã trả lời tiếp tục ẩn (decisions/0064)
     auth.currentUser.value = { user_id: 101, display_name: "User A", role: "user" };
     auth.sessionToken.value = "tok-a";
     userStore.apiPersons.value = [
@@ -364,7 +365,8 @@ describe("decisions/0060 + 0062 — TrangChu gắn KhayMotCham, Gương Bản Ng
     ];
     userStore.apiActivePersonKey.value = "self";
     await flush();
-    expect(host.querySelector('[data-test="kmc-province-select"]').value).toBe("Hồ Chí Minh");
+    expect(JSON.parse(window.localStorage.getItem("yi.mot-cham.v1:u_101_self") || "{}").birthProvince).toBe("Hồ Chí Minh");
+    expect(host.querySelector('[data-test="kmc-province-select"]')).toBeNull();
 
     // Dọn store sau ca test
     auth.currentUser.value = null;

@@ -437,6 +437,7 @@ tests/test_w211_pd_thinshelf_6bo.py
 tests/test_w213_pd_thinshelf_6bo.py
 tests/test_w214_pd_thinshelf_6bo.py
 tests/test_w215_pd_thinshelf_6bo.py
+tests/test_w216_pd_thinshelf_6bo.py
 tests/test_w217_pd_thinshelf_6bo.py
 tests/test_w218_pd_thinshelf_6bo.py
 tests/test_w21_pd_yinfu_westcott.py

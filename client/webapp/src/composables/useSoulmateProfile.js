@@ -172,6 +172,12 @@ const CONCERN_ID_SET = new Set([
   "go_khuc_mac_tinh_cam",
   "huong_di_con_cai",
   "hoi_phuc_nang_luong",
+  // 5 chip Mối bận tâm số 1 từ KhayMotCham / useLifeStageGenderLens (decisions/0064)
+  "su_nghiep",
+  "tien_bac",
+  "tinh_cam",
+  "suc_khoe",
+  "quyet_dinh",
 ]);
 const RELATION_ID_SET = new Set(["nguoi_thuong", "gia_dinh", "cong_su", "ban_be"]);
 const CALIBRATION_OUTCOMES = new Set(["dung", "chua_khop"]);
@@ -204,11 +210,12 @@ const LAYER_WHITELIST = Object.freeze({
   calibration: new Set(["outcome", "note"]),
   circle: new Set(["label", "relation", "count"]),
   body_mirror: new Set(LAYER8_ALLOWED_KEYS),
-  journal: new Set(["note", "living_space_note", "awakening", "updated_at"]),
+  journal: new Set(["note", "living_space_note", "awakening", "season_opt_in", "updated_at"]),
 });
 
 // Bộ nhớ reactive dùng chung theo phạm vi hồ sơ (personId hoặc "guest")
 const layersByScope = reactive({});
+const serverConfirmedByScope = reactive({});
 const postponedByScope = reactive({});
 
 function isPlainObject(val) {
@@ -462,6 +469,8 @@ export function sanitizeLayerPayload(ringId, rawPayload) {
       } else if (key === "awakening") {
         const mark = sanitizeAwakeningMark(val);
         if (mark) clean.awakening = mark;
+      } else if (key === "season_opt_in") {
+        if (typeof val === "boolean") clean.season_opt_in = val;
       } else if (key === "updated_at") {
         const ts = sanitizeTimestamp(val);
         if (ts) clean.updated_at = ts;
@@ -482,7 +491,8 @@ export function sanitizeLayerPayload(ringId, rawPayload) {
   if (serializedLen > MAX_LAYER_JSON_BYTES) {
     return { ok: false, error: "payload_too_large", data: null };
   }
-  if (!hasEnoughContent(ringId, clean)) {
+  const allowsJournalOptInOnly = ringId === "journal" && clean.season_opt_in === true;
+  if (!allowsJournalOptInOnly && !hasEnoughContent(ringId, clean)) {
     return { ok: false, error: "empty_payload", data: null };
   }
   return { ok: true, error: "", data: clean };
@@ -600,10 +610,10 @@ function extractLayersFromPerson(person) {
       if (res.ok) seeded.identity_birth = res.data;
     }
   }
-  if (!seeded.location && (person.birth_province || person.birth_place)) {
-    const res = sanitizeLayerPayload("location", {
-      birth_place: person.birth_province || person.birth_place,
-    });
+  const personBirthPlace = person.birth_province || person.birth_place;
+  if (personBirthPlace && !seeded.location?.birth_place) {
+    const mergedLoc = { ...(seeded.location || {}), birth_place: personBirthPlace };
+    const res = sanitizeLayerPayload("location", mergedLoc);
     if (res.ok) seeded.location = res.data;
   }
   if (!seeded.full_name && person.full_birth_name) {
@@ -753,6 +763,11 @@ export function clearSoulmateSessionState() {
       delete layersByScope[key];
     }
   }
+  for (const key of Object.keys(serverConfirmedByScope)) {
+    if (key.startsWith("user:") || key.startsWith("mem:")) {
+      delete serverConfirmedByScope[key];
+    }
+  }
   for (const key of Object.keys(postponedByScope)) {
     if (key.startsWith("user:") || key.startsWith("mem:")) {
       delete postponedByScope[key];
@@ -767,6 +782,9 @@ export function clearSoulmateSessionState() {
 export function resetSoulmateStateForTest() {
   for (const key of Object.keys(layersByScope)) {
     delete layersByScope[key];
+  }
+  for (const key of Object.keys(serverConfirmedByScope)) {
+    delete serverConfirmedByScope[key];
   }
   for (const key of Object.keys(postponedByScope)) {
     delete postponedByScope[key];
@@ -801,6 +819,18 @@ export function useSoulmateProfile(options = {}) {
   const layers = computed(() => {
     const { scope } = scopeInfoRef.value;
     const fromPerson = extractLayersFromPerson(toValue(options.activePerson));
+    const confirmed = serverConfirmedByScope[scope];
+    if (confirmed && isPlainObject(confirmed)) {
+      const overlaid = { ...fromPerson };
+      for (const key of Object.keys(confirmed)) {
+        const entry = confirmed[key];
+        const snap = JSON.stringify(fromPerson[key] ?? null);
+        if (entry && entry.personSnap === snap) {
+          overlaid[key] = entry.data;
+        }
+      }
+      return mergeServerAndCacheLayers(overlaid, layersByScope[scope] || {});
+    }
     return mergeServerAndCacheLayers(fromPerson, layersByScope[scope] || {});
   });
 
@@ -882,6 +912,16 @@ export function useSoulmateProfile(options = {}) {
     }
   }
 
+  function commitServerConfirmed(info, ringId, persistedData) {
+    const fromPerson = extractLayersFromPerson(toValue(options.activePerson));
+    const personSnap = JSON.stringify(fromPerson[ringId] ?? null);
+    serverConfirmedByScope[info.scope] = {
+      ...(serverConfirmedByScope[info.scope] || {}),
+      [ringId]: { personSnap, data: persistedData },
+    };
+    commitLocal(info, ringId, persistedData);
+  }
+
   async function saveLayer(ringId, payload, callOptions = {}) {
     const sanitized = sanitizeLayerPayload(ringId, payload);
     if (!sanitized.ok) {
@@ -899,6 +939,7 @@ export function useSoulmateProfile(options = {}) {
       personId: safePersonId,
     });
     const fn = callOptions.fetchFn ?? globalThis.fetch;
+    const requireServer = Boolean(callOptions.requireServer);
 
     if (useLoggedIn && safePersonId && typeof fn === "function") {
       try {
@@ -926,10 +967,19 @@ export function useSoulmateProfile(options = {}) {
               /* phản hồi 200 rỗng hoặc không phải JSON — giữ bản đã sanitize tại client */
             }
           }
-          commitLocal(info, ringId, persistedData);
+          commitServerConfirmed(info, ringId, persistedData);
           return { ok: true, persisted: "server", layer: ringId, data: persistedData };
         }
         if (res?.status === 404 || res?.status === 405) {
+          if (requireServer) {
+            return {
+              ok: false,
+              persisted: "none",
+              status: res.status,
+              error: "server_error",
+              layer: ringId,
+            };
+          }
           commitLocal(info, ringId, cleanPayload);
           return {
             ok: true,
@@ -947,6 +997,16 @@ export function useSoulmateProfile(options = {}) {
           layer: ringId,
         };
       } catch {
+        if (requireServer) {
+          return {
+            ok: false,
+            persisted: "none",
+            status: 0,
+            offline: true,
+            error: "network_error",
+            layer: ringId,
+          };
+        }
         commitLocal(info, ringId, cleanPayload);
         return {
           ok: true,
@@ -956,6 +1016,17 @@ export function useSoulmateProfile(options = {}) {
           data: cleanPayload,
         };
       }
+    }
+
+    if (useLoggedIn && safePersonId && requireServer) {
+      return {
+        ok: false,
+        persisted: "none",
+        status: 0,
+        offline: true,
+        error: "network_error",
+        layer: ringId,
+      };
     }
 
     commitLocal(info, ringId, cleanPayload);
@@ -971,8 +1042,18 @@ export function useSoulmateProfile(options = {}) {
     if (!RING_MAP.has(ringId)) return false;
     const info = scopeInfoRef.value;
     hydrateScope(info);
+    let changed = false;
+    if (
+      serverConfirmedByScope[info.scope]
+      && Object.prototype.hasOwnProperty.call(serverConfirmedByScope[info.scope], ringId)
+    ) {
+      const nextConfirmed = { ...serverConfirmedByScope[info.scope] };
+      delete nextConfirmed[ringId];
+      serverConfirmedByScope[info.scope] = nextConfirmed;
+      changed = true;
+    }
     if (!layersByScope[info.scope] || !Object.prototype.hasOwnProperty.call(layersByScope[info.scope], ringId)) {
-      return false;
+      return changed;
     }
     const nextMap = { ...layersByScope[info.scope] };
     delete nextMap[ringId];

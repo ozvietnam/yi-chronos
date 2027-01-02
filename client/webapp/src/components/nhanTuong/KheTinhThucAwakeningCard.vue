@@ -13,6 +13,7 @@ import {
 } from "../../utils/tietKhiAwakening0063.js";
 
 const STORAGE_PREFIX = "yi_awakening_mark_v1:";
+const STORAGE_HIDDEN_PREFIX = "yi_awakening_hidden_v1:";
 const SAFE_SCOPE_RE = /^[A-Za-z0-9_-]{1,80}$/;
 
 const props = defineProps({
@@ -54,11 +55,40 @@ function writeStoredMark(scope, mark) {
 }
 
 const activeMark = ref(null);
+const hiddenAfterDone = ref(false);
+
+function readHidden(scope) {
+  if (typeof window === "undefined" || !scope || scope === "anon") return false;
+  try {
+    return window.localStorage.getItem(`${STORAGE_HIDDEN_PREFIX}${scope}`) === "1";
+  } catch {
+    return false;
+  }
+}
+function writeHidden(scope, val) {
+  if (typeof window === "undefined" || !scope || scope === "anon") return;
+  try {
+    if (val) window.localStorage.setItem(`${STORAGE_HIDDEN_PREFIX}${scope}`, "1");
+    else window.localStorage.removeItem(`${STORAGE_HIDDEN_PREFIX}${scope}`);
+  } catch {
+    /* bỏ qua */
+  }
+}
 
 function hydrate() {
   const fromProp = sanitizeAwakeningMark(props.initialMark);
   const fromLocal = canPersist.value ? readStoredMark(safeScope.value) : null;
   activeMark.value = fromProp || fromLocal;
+  hiddenAfterDone.value = canPersist.value ? readHidden(safeScope.value) : false;
+}
+
+function hideAfterSave() {
+  hiddenAfterDone.value = true;
+  if (canPersist.value) writeHidden(safeScope.value, true);
+}
+function reopenCard() {
+  hiddenAfterDone.value = false;
+  if (canPersist.value) writeHidden(safeScope.value, false);
 }
 
 watch(safeScope, hydrate, { immediate: true });
@@ -105,7 +135,17 @@ function pickKhe(kheId) {
 </script>
 
 <template>
+  <button
+    v-if="hiddenAfterDone"
+    type="button"
+    class="ktt-reopen-pill"
+    data-test="khe-reopen-pill"
+    @click="reopenCard"
+  >
+    {{ selectedKhe ? `Đã ghi dấu ấn: ${selectedKhe.short_label} · Xem lại` : "Đã ẩn Khe Tỉnh Thức · Mở lại" }}
+  </button>
   <section
+    v-else
     class="ktt-card no-print"
     data-test="khe-tinh-thuc-card"
     :aria-label="`Dưỡng sinh tiết ${card.term.term_vi} và dấu ấn Khe Tỉnh Thức`"
@@ -139,6 +179,14 @@ function pickKhe(kheId) {
     <div v-if="selectedKhe" class="ktt-selected" data-test="khe-tinh-thuc-selected" role="status">
       <strong>{{ selectedKhe.tieu_de }}</strong>
       <p>{{ selectedKhe.cau_nhac }}</p>
+      <button
+        type="button"
+        class="ktt-hide-btn"
+        data-test="khe-done-hide-btn"
+        @click="hideAfterSave"
+      >
+        Lưu &amp; ẩn
+      </button>
     </div>
 
     <p class="ktt-disclaimer">{{ card.disclaimer_vi }}</p>
@@ -262,7 +310,22 @@ function pickKhe(kheId) {
   text-underline-offset: 2px;
   overflow-wrap: anywhere;
 }
+.ktt-hide-btn,
+.ktt-reopen-pill {
+  align-self: flex-start;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px dashed var(--read-border-strong);
+  background: var(--read-surface);
+  color: var(--read-text-soft);
+  font-size: calc(0.8rem * var(--reading-scale, 1));
+  font-weight: 600;
+  cursor: pointer;
+}
 .ktt-chip:focus-visible,
+.ktt-hide-btn:focus-visible,
+.ktt-reopen-pill:focus-visible,
 .ktt-trace summary:focus-visible,
 .ktt-pdf-link:focus-visible {
   outline: 2px solid var(--read-accent);

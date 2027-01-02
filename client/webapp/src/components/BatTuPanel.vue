@@ -1770,6 +1770,7 @@ const doiGio1943Note = computed(() => {
           :birth-province="activeTrayProvince"
           domain="tong_quan"
           :show-feedback="!hasSavedCalibration"
+          :hide-answered="false"
           :on-save-person="onKhaySavePerson"
           @update:concern="onKhayConcernChange"
           @update:birth-province="selectedBirthProvince = $event"

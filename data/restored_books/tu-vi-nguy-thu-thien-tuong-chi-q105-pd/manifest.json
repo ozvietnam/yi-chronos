@@ -1,0 +1,30 @@
+{
+  "book_id": "tu-vi-nguy-thu-thien-tuong-chi-q105-pd",
+  "title_vi": "Ngụy Thư · Thiên Tượng Chí (Quyển 105 Chi Nhất–Tứ)",
+  "title_orig": "Nguy Thu · Thien Tuong Chi (Quyen 105 Chi Nhat den Chi Tu)",
+  "author": "Nguy Thau",
+  "author_vi": "Ngụy Thâu biên soạn",
+  "year": 554,
+  "era_vi": "Bắc Tề (551–554)",
+  "subject": "tu_vi",
+  "subject_id": "tu_vi",
+  "school": "tu_vi",
+  "source_edition": "Văn bản điểm hiệu phạm vi công cộng từ Wikisource (Ngụy Thư Quyển 105)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "source_url": "https://zh.wikisource.org/wiki/%E9%AD%8F%E6%9B%B8/%E5%8D%B7105",
+  "bytes_utf8": 42583,
+  "language": "vi",
+  "lang": "vi",
+  "language_orig": "co_han",
+  "notes_vi": "Phục dựng trọn bộ 10 trang thuần Việt từ văn bản điểm hiệu phạm vi công cộng Ngụy Thư Quyển 105 (Thiên Tượng Chí Chi Nhất đến Chi Tứ, Ngụy Thâu biên soạn năm 554): 1.350 dòng, 55.077 ký tự thô và bỏ thẻ, 54.978 ký tự không khoảng trắng, 44.484 chữ Hán gốc (44.475 chữ thông dụng thuộc 1.794 chữ riêng biệt, 9 lượt chữ cổ mở rộng khối A thuộc 3 chữ riêng biệt, 0 chữ cổ mở rộng khối B trở lên). Bao quát bài tựa cải cách Thất Diệu, thiên minh, nhật thực, vết đen Mặt Trời, nhật nguyệt vựng, nguyệt biến, Ngũ Tinh tụ hội, phân dã châu quận và khảo chứng lịch pháp Bắc Ngụy từ 386 đến 550."
+}

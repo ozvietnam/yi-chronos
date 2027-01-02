@@ -990,7 +990,7 @@ onMounted(async () => {
                  :class="{ 'pw-disabled': !translatorStatus?.paid_fallback_available }"
                  :title="translatorStatus?.paid_fallback_available
                          ? 'Khi chuỗi dịch miễn phí gặp lỗi sẽ chuyển sang DeepSeek trả phí'
-                         : 'Cần thêm khóa DeepSeek vào tệp ai_keys.json hoặc tab Cài đặt'">
+                         : 'Cần cấu hình khóa DeepSeek qua tab ⚙️ Cài đặt'">
             <input type="checkbox" v-model="autoBatchAllowPaid"
                    :disabled="!translatorStatus?.paid_fallback_available" />
             💰 Cho phép dự phòng DeepSeek trả phí
@@ -1012,8 +1012,7 @@ onMounted(async () => {
             <span class="pw-key-ok">✓ Đã cấu hình khóa</span>
           </span>
           <span v-else>
-            <br/>⚠️ <span class="pw-key-missing">Chưa cấu hình khóa DeepSeek</span> — thêm vào
-            <code>data/ai_keys.json["deepseek"]</code> hoặc qua tab ⚙️ Cài đặt
+            <br/>⚠️ <span class="pw-key-missing">Chưa cấu hình khóa DeepSeek</span> — cấu hình qua tab ⚙️ Cài đặt
           </span>
         </p>
       </div>

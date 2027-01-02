@@ -82,6 +82,48 @@ def test_van_nien_ocr_typo_sanitized() -> None:
     assert time.perf_counter() - t0 < 0.25
 
 
+def test_no_boc_label_sanitized_at_public_boundary() -> None:
+    """Biên HTTP 3-layer đổi nhãn 'Nô Bộc' sang 'Cộng sự', giữ khóa 'no_boc', không đụng chuỗi dính chữ."""
+    cases = [
+        ("Nô Bộc", "Cộng sự"),
+        ("Ở cung Nô Bộc, tính chất cơ bản.", "Ở cung Cộng sự, tính chất cơ bản."),
+        ("4=nô bộc; 5=Quan Lộc", "4=Cộng sự; 5=Quan Lộc"),
+        ("CUNG NÔ BỘC", "CUNG CỘNG SỰ"),
+        ("ở cung Nô\nBộc.", "ở cung Cộng sự."),
+        ("Nô = Nô Bộc (bạn bè người dưới)", "Nô = Cộng sự (bạn bè người dưới)"),
+        (unicodedata.normalize("NFD", "Mão=Nô Bộc"), "Mão=Cộng sự"),
+        ("xnô bộc và nô bộcy", "xnô bộc và nô bộcy"),
+    ]
+    for raw, expected in cases:
+        got = clean_tu_vi_3layer_text(raw, is_source_field=False)
+        assert got == expected, f"{raw!r} -> {got!r} != {expected!r}"
+        assert clean_tu_vi_3layer_text(got, is_source_field=False) == got
+
+    payload = {
+        "muoi_hai_cung": [
+            {
+                "cung": "no_boc",
+                "ten": "Nô Bộc",
+                "cau": [{"loi": "Liêm Trinh ở cung Nô Bộc"}],
+                "khac": [{"nguyen_van": "Mão: Tả Phù ở cung Nô Bộc"}],
+            }
+        ],
+        "lop_3_sach_co": {
+            "per_palace": {"no_boc": {"source_quote": "Tật Ách, Nô Bộc là sai"}},
+            "dai_van_hien_tai": {"han_viet_explain": "Nô = Nô Bộc (bạn bè người dưới)"},
+        },
+    }
+    cleaned = sanitize_tu_vi_3layer_public(payload)
+    assert cleaned["muoi_hai_cung"][0]["cung"] == "no_boc"
+    assert "no_boc" in cleaned["lop_3_sach_co"]["per_palace"]
+    assert "nô bộc" not in json.dumps(cleaned, ensure_ascii=False).lower()
+    assert sanitize_tu_vi_3layer_public(cleaned) == cleaned
+
+    t0 = time.perf_counter()
+    assert "nô bộc" not in clean_tu_vi_3layer_text("Nô Bộc " * 5000, is_source_field=False).lower()
+    assert time.perf_counter() - t0 < 0.25
+
+
 def test_public_school_labels_cover_all_school_names_cleanly() -> None:
     assert set(PUBLIC_SCHOOL_LABELS) == set(SCHOOL_NAMES)
     for code, lbl in PUBLIC_SCHOOL_LABELS.items():

@@ -16,6 +16,8 @@ import {
   SOULMATE_RINGS,
   useSoulmateProfile,
 } from "../composables/useSoulmateProfile.js";
+import { CONCERN_CHIPS } from "../composables/useLifeStageGenderLens.js";
+import { LIFE_CONCERN_CARDS } from "../composables/useSoulmateCadence.js";
 
 const RELATION_OPTIONS = Object.freeze([
   Object.freeze({ id: "nguoi_thuong", label: "Người thương" }),
@@ -84,6 +86,7 @@ const draftLivingCity = ref("");
 const draftRole = ref("");
 const draftIndustry = ref("");
 const draftDilemma = ref("");
+const draftConcern = ref("");
 const draftDeadlineHint = ref("");
 const draftCalibration = ref("");
 const draftCalibrationNote = ref("");
@@ -120,6 +123,7 @@ function hydrateDraft(ringId) {
     draftIndustry.value = existing.industry || "";
   } else if (ringId === "dilemma") {
     draftDilemma.value = existing.active_dilemma || "";
+    draftConcern.value = existing.concern || "";
     draftDeadlineHint.value = existing.deadline_hint || "";
   } else if (ringId === "calibration") {
     draftCalibration.value = existing.outcome || "";
@@ -135,6 +139,16 @@ function hydrateDraft(ringId) {
     draftLivingSpaceNote.value = existing.living_space_note || "";
   }
 }
+
+watch(
+  () => [props.userId, props.personId, props.activePerson?.id],
+  () => {
+    editingRingId.value = "";
+    showSummaryList.value = false;
+    statusText.value = "";
+    if (activeRing.value?.id) hydrateDraft(activeRing.value.id);
+  },
+);
 
 watch(
   () => activeRing.value?.id,
@@ -197,10 +211,12 @@ function buildPayload(ringId) {
     case "dilemma":
       return {
         active_dilemma: draftDilemma.value,
+        concern: draftConcern.value,
         deadline_hint: draftDeadlineHint.value,
       };
     case "calibration":
       return {
+        ...(layers.value.calibration || {}),
         outcome: draftCalibration.value,
         note: draftCalibrationNote.value,
       };
@@ -211,11 +227,16 @@ function buildPayload(ringId) {
       };
     case "body_mirror":
       return buildLayer8PayloadFromQuick();
-    case "journal":
-      return {
+    case "journal": {
+      const payload = {
         note: draftJournalNote.value,
         living_space_note: draftLivingSpaceNote.value,
       };
+      if (typeof layers.value.journal?.season_opt_in === "boolean") {
+        payload.season_opt_in = layers.value.journal.season_opt_in;
+      }
+      return payload;
+    }
     default:
       return {};
   }
@@ -515,19 +536,46 @@ function openRingForEdit(ringId) {
         </div>
       </div>
 
-      <!-- Tầng 5: 6 nỗi trăn trở -->
+      <!-- Tầng 5: 6 nỗi trăn trở & Mối bận tâm số 1 (Khay một chạm / cầu nối) -->
       <div v-else-if="activeRing.fieldType === 'dilemma'" class="tk-fields">
-        <div class="tk-chips" role="group" aria-label="Chọn điều đang trăn trở">
-          <button
-            v-for="item in ACTIVE_DILEMMAS"
-            :key="item.id"
-            type="button"
-            class="tk-chip"
-            :class="{ 'is-active': draftDilemma === item.id }"
-            :aria-pressed="draftDilemma === item.id"
-            :data-test="`tk-dilemma-${item.id}`"
-            @click="draftDilemma = draftDilemma === item.id ? '' : item.id"
-          >{{ item.label }}</button>
+        <div class="tk-group">
+          <span class="tk-label">Điều đang trăn trở</span>
+          <div class="tk-chips" role="group" aria-label="Chọn điều đang trăn trở">
+            <button
+              v-for="item in ACTIVE_DILEMMAS"
+              :key="item.id"
+              type="button"
+              class="tk-chip"
+              :class="{ 'is-active': draftDilemma === item.id }"
+              :aria-pressed="draftDilemma === item.id"
+              :data-test="`tk-dilemma-${item.id}`"
+              @click="draftDilemma = draftDilemma === item.id ? '' : item.id"
+            >{{ item.label }}</button>
+          </div>
+        </div>
+        <div class="tk-group">
+          <span class="tk-label">Mối bận tâm số 1 (tùy chọn)</span>
+          <div class="tk-chips" role="group" aria-label="Chọn mối bận tâm số 1">
+            <button
+              v-for="chip in CONCERN_CHIPS"
+              :key="chip.id"
+              type="button"
+              class="tk-chip"
+              :class="{ 'is-active': draftConcern === chip.id }"
+              :aria-pressed="draftConcern === chip.id"
+              :data-test="`tk-concern-${chip.id}`"
+              @click="draftConcern = draftConcern === chip.id ? '' : chip.id"
+            >{{ chip.label }}</button>
+            <button
+              v-for="card in LIFE_CONCERN_CARDS.filter((c) => c.id === draftConcern)"
+              :key="card.id"
+              type="button"
+              class="tk-chip is-active"
+              aria-pressed="true"
+              :data-test="`tk-concern-${card.id}`"
+              @click="draftConcern = ''"
+            >{{ card.label }}</button>
+          </div>
         </div>
         <label class="tk-field" for="tk-deadline-hint">
           <span class="tk-label">Mốc thời gian dự kiến (tùy chọn)</span>

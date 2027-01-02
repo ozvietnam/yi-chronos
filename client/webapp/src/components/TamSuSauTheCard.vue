@@ -4,11 +4,15 @@ let panelUidCounter = 0;
 
 <script setup>
 /**
- * 6 Thẻ Tâm Sự Đời Thực (decisions/0062).
+ * 6 Thẻ Tâm Sự Đời Thực (decisions/0062, decisions/0064).
  * Nguyên tắc Ba Không: không ô chat nhập tự do, không gọi LLM, không bảng giá.
- * 0ms hiển thị ngay 6 thẻ mặc định; không lưu tên hay ngày giờ sinh vào bộ nhớ trình duyệt.
+ * 0ms hiển thị ngay 6 thẻ mặc định khi chưa chọn; chọn xong lưu chỉ `card_id` phi định danh
+ * qua `useSoulmateProfile` (Zero-PII) rồi ẩn vĩnh viễn lưới 6 nút để không hỏi lại.
  */
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
+import { currentUser, isAuthenticated, sessionToken } from "../stores/authStore.js";
+import { activePerson } from "../stores/userDataStore.js";
+import { useSoulmateProfile } from "../composables/useSoulmateProfile.js";
 import TruyXuat3LopDrawer from "./TruyXuat3LopDrawer.vue";
 
 const props = defineProps({
@@ -67,6 +71,32 @@ const DEFAULT_CARDS = Object.freeze([
 ]);
 
 const API_BASE = (import.meta.env.VITE_API_BASE || "").trim().replace(/\/+$/, "");
+const SAVED_BADGE_MS = 1500;
+const VALID_CONCERN_IDS = new Set(DEFAULT_CARDS.map((c) => c.id));
+
+const numericPersonId = computed(() => {
+  const raw = activePerson.value?.id;
+  if (typeof raw === "number" && Number.isInteger(raw) && raw > 0) return raw;
+  const s = String(raw ?? "").trim();
+  return /^[1-9]\d*$/.test(s) ? Number(s) : "";
+});
+
+const soulmateUserId = computed(() => {
+  const raw = currentUser.value?.user_id ?? currentUser.value?.id;
+  return raw !== null && raw !== undefined ? raw : "";
+});
+
+const soulmateProfile = useSoulmateProfile({
+  activePerson,
+  userId: soulmateUserId,
+  personId: numericPersonId,
+  isLoggedIn: isAuthenticated,
+});
+
+const savedCardId = computed(() => {
+  const raw = String(soulmateProfile.layers.value?.dilemma?.concern || "").trim();
+  return VALID_CONCERN_IDS.has(raw) ? raw : "";
+});
 
 const PD_RE = /public[-_\s]+domain/gi;
 const RAW_SP_RE = /\bsp_[a-z0-9_]+/gi;
@@ -113,15 +143,41 @@ function friendlyError(status) {
 panelUidCounter += 1;
 const panelLabelId = `ts6-panel-label-${panelUidCounter}`;
 const cards = ref(DEFAULT_CARDS.map((c) => ({ ...c })));
-const activeCardId = ref("");
+const activeCardId = ref(savedCardId.value);
 const loading = ref(false);
 const errorMsg = ref("");
 const result = ref(null);
+const showSavedBadge = ref(false);
+const savingGraceActive = ref(false);
 const cardRefs = new Map();
+
+const hideCardGrid = computed(
+  () => Boolean(savedCardId.value) && !savingGraceActive.value,
+);
 
 let listController = null;
 let resolveController = null;
 let resolveSeq = 0;
+let savedBadgeTimer = null;
+let internalSavingId = "";
+
+function clearSavedBadgeTimer() {
+  if (savedBadgeTimer !== null) {
+    clearTimeout(savedBadgeTimer);
+    savedBadgeTimer = null;
+  }
+}
+
+function startSavedGraceWindow() {
+  clearSavedBadgeTimer();
+  showSavedBadge.value = true;
+  savingGraceActive.value = true;
+  savedBadgeTimer = setTimeout(() => {
+    showSavedBadge.value = false;
+    savingGraceActive.value = false;
+    savedBadgeTimer = null;
+  }, SAVED_BADGE_MS);
+}
 
 function setCardRef(id, el) {
   if (el) cardRefs.set(id, el);
@@ -183,11 +239,41 @@ async function syncCards() {
   }
 }
 
-async function openCard(cardId) {
+async function persistCardSelection(cleanId, seq) {
+  if (!VALID_CONCERN_IDS.has(cleanId)) return;
+  const existing = soulmateProfile.layers.value?.dilemma || {};
+  savingGraceActive.value = true;
+  internalSavingId = cleanId;
+  try {
+    const payload = { concern: cleanId };
+    if (existing.active_dilemma) payload.active_dilemma = existing.active_dilemma;
+    if (existing.deadline_hint) payload.deadline_hint = existing.deadline_hint;
+    const saveRes =
+      existing.concern === cleanId
+        ? { ok: true }
+        : await soulmateProfile.saveLayer("dilemma", payload, {
+            sessionToken: sessionToken.value || "",
+          });
+    if (seq !== resolveSeq) return;
+    if (saveRes?.ok) {
+      startSavedGraceWindow();
+    } else {
+      savingGraceActive.value = false;
+      showSavedBadge.value = false;
+    }
+  } finally {
+    if (internalSavingId === cleanId) internalSavingId = "";
+  }
+}
+
+async function openCard(cardId, { persist = true } = {}) {
   const cleanId = String(cardId || "").trim();
   if (!cleanId) return;
 
   abortController(resolveController);
+  clearSavedBadgeTimer();
+  showSavedBadge.value = false;
+  savingGraceActive.value = false;
   const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
   resolveController = controller;
   const seq = ++resolveSeq;
@@ -221,6 +307,9 @@ async function openCard(cardId) {
       return;
     }
     result.value = data;
+    if (persist) {
+      await persistCardSelection(cleanId, seq);
+    }
   } catch (err) {
     if (seq !== resolveSeq || err?.name === "AbortError") return;
     errorMsg.value = friendlyError(0);
@@ -233,10 +322,19 @@ async function openCard(cardId) {
 }
 
 function dismissResult() {
+  if (hideCardGrid.value) return;
   const prevId = activeCardId.value;
   abortController(resolveController);
+  clearSavedBadgeTimer();
   resolveController = null;
   resolveSeq += 1;
+  showSavedBadge.value = false;
+  savingGraceActive.value = false;
+  if (savedCardId.value) {
+    loading.value = false;
+    errorMsg.value = "";
+    return;
+  }
   activeCardId.value = "";
   loading.value = false;
   errorMsg.value = "";
@@ -248,7 +346,7 @@ function dismissResult() {
 }
 
 function onPanelKeydown(e) {
-  if (!activeCardId.value || e.defaultPrevented) return;
+  if (!activeCardId.value || hideCardGrid.value || e.defaultPrevented) return;
   e.preventDefault();
   dismissResult();
 }
@@ -329,6 +427,26 @@ const yearBadge = computed(() => {
   return "";
 });
 
+watch(savedCardId, (nextId, prevId) => {
+  if (nextId === prevId) return;
+  if (nextId && nextId === internalSavingId) return;
+  clearSavedBadgeTimer();
+  showSavedBadge.value = false;
+  savingGraceActive.value = false;
+  if (nextId) {
+    openCard(nextId, { persist: false });
+  } else {
+    abortController(resolveController);
+    resolveController = null;
+    resolveSeq += 1;
+    activeCardId.value = "";
+    loading.value = false;
+    errorMsg.value = "";
+    result.value = null;
+    syncCards();
+  }
+});
+
 watch(
   () => [
     props.birthDatetimeLocal,
@@ -342,8 +460,9 @@ watch(
   (nextVals, prevVals) => {
     const changed = nextVals.some((val, idx) => val !== prevVals?.[idx]);
     if (!changed) return;
-    if (activeCardId.value) {
-      openCard(activeCardId.value);
+    const targetCardId = activeCardId.value || savedCardId.value;
+    if (targetCardId) {
+      openCard(targetCardId, { persist: false });
     } else {
       result.value = null;
       errorMsg.value = "";
@@ -352,12 +471,17 @@ watch(
 );
 
 onMounted(() => {
-  syncCards();
+  if (savedCardId.value) {
+    openCard(savedCardId.value, { persist: false });
+  } else {
+    syncCards();
+  }
 });
 
 onBeforeUnmount(() => {
   abortController(listController);
   abortController(resolveController);
+  clearSavedBadgeTimer();
   listController = null;
   resolveController = null;
   resolveSeq += 1;
@@ -372,12 +496,22 @@ onBeforeUnmount(() => {
   >
     <header class="ts6-head">
       <div class="ts6-head-text">
-        <p class="ts6-kicker">Chạm một chạm · Không cần nhập câu hỏi</p>
-        <h2 class="ts6-title">Bạn đang bận lòng điều gì tuần này?</h2>
+        <p class="ts6-kicker">
+          {{ hideCardGrid ? "Đã lưu trong hồ sơ · Đổi lại tại Sổ tay Hồ sơ Tri Kỷ" : "Chạm một chạm · Không cần nhập câu hỏi" }}
+        </p>
+        <h2 class="ts6-title">
+          {{ hideCardGrid ? drawerTitle : "Bạn đang bận lòng điều gì tuần này?" }}
+        </h2>
       </div>
     </header>
 
-    <div class="ts6-grid" role="group" aria-label="Chọn một trong 6 thẻ tâm sự">
+    <div
+      v-if="!hideCardGrid"
+      class="ts6-grid"
+      data-test="ts6-card-grid"
+      role="group"
+      aria-label="Chọn một trong 6 thẻ tâm sự"
+    >
       <button
         v-for="card in cards"
         :key="card.id"
@@ -436,8 +570,18 @@ onBeforeUnmount(() => {
         <div class="ts6-panel-meta">
           <span :id="panelLabelId" class="ts6-panel-label">{{ drawerTitle }}</span>
           <span v-if="yearBadge" class="ts6-year-pill">{{ yearBadge }}</span>
+          <span
+            v-if="showSavedBadge"
+            class="ts6-saved-badge"
+            data-test="ts6-saved-badge"
+            role="status"
+            aria-live="polite"
+          >
+            ✓ Đã lưu vào hồ sơ
+          </span>
         </div>
         <button
+          v-if="!hideCardGrid"
           type="button"
           class="ts6-dismiss-btn"
           data-test="ts6-dismiss"
@@ -457,7 +601,7 @@ onBeforeUnmount(() => {
           type="button"
           class="ts6-retry-btn"
           data-test="ts6-retry"
-          @click="openCard(activeCardId)"
+          @click="openCard(activeCardId, { persist: !savedCardId })"
         >
           Chạm thử lại
         </button>
@@ -628,6 +772,18 @@ onBeforeUnmount(() => {
   border: 1px solid var(--read-border);
   background: var(--read-note-bg);
   color: var(--read-note-accent);
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.ts6-saved-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.16rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid var(--read-border);
+  background: var(--read-note-bg);
+  color: var(--read-green);
   font-size: 0.76rem;
   font-weight: 600;
 }

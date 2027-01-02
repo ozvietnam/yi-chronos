@@ -554,7 +554,7 @@ async function copyXongDatSummary() {
 <template>
   <section class="pt-panel">
     <header class="pt-header">
-      <h2>Phong Thủy Dương Trạch &amp; Trạch Nhật</h2>
+      <p class="pt-title">Phong Thủy Dương Trạch &amp; Trạch Nhật</p>
       <p class="pt-sub">
         Tách bạch rõ <strong>Vật lý kiến trúc đo được</strong> khỏi hệ quy ước truyền thống
         Bát Trạch, Phi Tinh và <em>Hiệp Kỷ Biện Phương Thư</em> (cổ thư phạm vi công cộng).
@@ -1169,10 +1169,12 @@ async function copyXongDatSummary() {
   border-radius: 12px;
   padding: 16px;
 }
-.pt-header h2 {
+.pt-header .pt-title {
   margin: 0 0 6px;
   color: var(--read-han, #e8be5a);
   font-family: var(--font-display, Georgia, serif);
+  font-size: 1.5em;
+  font-weight: 700;
 }
 .pt-sub, .pt-muted {
   color: var(--read-text-dim, #bfa98b);

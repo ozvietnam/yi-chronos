@@ -1,0 +1,30 @@
+{
+  "book_id": "bat-tu-thai-binh-quang-ky-dinh-so-q146-160-pd",
+  "title_vi": "Thái Bình Quảng Ký · Định Số Toàn Tập (Quyển 146–160)",
+  "title_orig": "Thai Binh Quang Ky · Dinh So Toan Tap (Quyen 146–160)",
+  "author": "Ly Phuong",
+  "author_vi": "Lý Phưởng phụng sắc biên soạn",
+  "year": 978,
+  "era_vi": "Bắc Tống Thái Bình Hưng Quốc (977–978)",
+  "subject": "bat_tu",
+  "subject_id": "bat_tu",
+  "school": "bat_tu",
+  "source_edition": "Văn bản phạm vi công cộng từ Wikisource (Thái Bình Quảng Ký Quyển 146–160)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "source_url": "https://zh.wikisource.org/wiki/%E5%A4%AA%E5%B9%B3%E5%BB%A3%E8%A8%98/%E5%8D%B7%E7%AC%AC146",
+  "bytes_utf8": 42165,
+  "language": "vi",
+  "lang": "vi",
+  "language_orig": "co_han",
+  "notes_vi": "Bản phục dựng thuần Việt mười trang từ chuyên mục Định Số (Quyển 146–160) của Thái Bình Quảng Ký do Lý Phưởng phụng sắc biên soạn năm 978, thuộc phạm vi công cộng. Văn bản nguồn gồm 345 dòng (325 dòng có chữ), 55.050 ký tự thô, 55.016 ký tự không khoảng trắng, 43.200 chữ Hán phổ thông (2.710 chữ dị biệt, không có chữ cổ mở rộng khối A hay khối B trở lên), chia bốn phần theo 15 quyển, 154 đề mục truyện và 42 thư tịch cổ trích dẫn."
+}

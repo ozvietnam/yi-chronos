@@ -140,6 +140,12 @@ _SPACE_PUNCT_RE = re.compile(r"[ \t]([,;:])")
 # nhưng bỏ qua 'lịch văn niên' (trong kho sách thực chất là OCR của 'lịch vạn niên').
 _VAN_NIEN_OCR_RE = re.compile(r"(?<!\w)(văn)\s+(niên)(?!\w)", re.IGNORECASE)
 _LICH_PREFIX_RE = re.compile(r"(?<!\w)lịch\s+$", re.IGNORECASE)
+# Biên HTTP công khai 3-layer: đổi nhãn phong kiến 'Nô Bộc' sang 'Cộng sự' (không đụng loi_de/dong_dang nội bộ).
+_NO_BOC_LABEL_RE = re.compile(r"(?<!\w)nô\s+bộc(?!\w)", re.IGNORECASE)
+
+
+def _replace_no_boc_label(m: re.Match[str]) -> str:
+    return "CỘNG SỰ" if m.group(0).isupper() else "Cộng sự"
 
 
 def _replace_van_nien_ocr(m: re.Match[str]) -> str:
@@ -160,6 +166,7 @@ def clean_tu_vi_3layer_text(text: str, *, is_source_field: bool = False) -> str:
     """Làm sạch tên sách non-PD / video / số trang trên một chuỗi văn bản Tử Vi 3-layer."""
     out = _MULTI_SPACE_RE.sub(" ", unicodedata.normalize("NFC", text))
     out = fix_van_nien_ocr(out)
+    out = _NO_BOC_LABEL_RE.sub(_replace_no_boc_label, out)
     for pat, repl in _GENERAL_NON_PD_RULES:
         out = pat.sub(repl, out)
     if is_source_field:

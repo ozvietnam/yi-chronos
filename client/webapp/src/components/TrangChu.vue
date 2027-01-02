@@ -23,8 +23,10 @@ import {
 import { useReadingPrefs } from "../composables/useReadingPrefs.js";
 import { fetchNumerologySnapshot, useSoulmateProfile } from "../composables/useSoulmateProfile.js";
 import {
+  CADENCE_BEATS,
   CONCERN_TO_DOMAIN,
   CONCERN_TO_EXACT_DILEMMA,
+  computeCompletedBeatIds,
   pickActiveBridges,
   useSoulmateCadence,
 } from "../composables/useSoulmateCadence.js";
@@ -159,24 +161,55 @@ const soulmateCadence = useSoulmateCadence({
 });
 
 const sessionCompletedBeats = ref([]);
+const pendingSubmitBeats = ref([]);
+const failedRetryBeats = ref([]);
+const confirmingBeats = ref({});
 const bridgeStatusNote = ref("");
+const beatScopeKey = computed(() => `${khayScopeKey.value}:${String(numericPersonId.value || "")}`);
 
-const completedBeatIds = computed(() => {
-  const doneRings = new Set(soulmateProfile.completedRingIds.value);
-  const ids = new Set(sessionCompletedBeats.value);
-  if (doneRings.has("full_name")) ids.add("beat_1_name");
-  if (doneRings.has("career") && doneRings.has("location")) ids.add("beat_2_career_place");
-  if (doneRings.has("dilemma") && doneRings.has("calibration")) ids.add("beat_3_dilemma_check");
-  return [...ids];
-});
+function addUniqueBeat(listRef, beatId) {
+  if (!beatId || listRef.value.includes(beatId)) return;
+  listRef.value = [...listRef.value, beatId];
+}
 
-const trangChuBridges = computed(() => (
-  pickActiveBridges({
+function removeBeat(listRef, beatId) {
+  if (!listRef.value.includes(beatId)) return;
+  listRef.value = listRef.value.filter((id) => id !== beatId);
+}
+
+const completedBeatIds = computed(() =>
+  computeCompletedBeatIds(soulmateProfile.layers.value, sessionCompletedBeats.value),
+);
+
+const trangChuBridges = computed(() => {
+  const active = pickActiveBridges({
     completedIds: completedBeatIds.value,
     deferredIds: soulmateCadence.deferredIds.value,
     sessionLimit: 2,
-  })
-));
+  });
+  const stickyIds = new Set([
+    ...Object.keys(confirmingBeats.value),
+    ...pendingSubmitBeats.value,
+    ...failedRetryBeats.value,
+  ]);
+  if (!stickyIds.size) return active;
+  const out = [];
+  const seen = new Set();
+  for (const beat of CADENCE_BEATS) {
+    if (stickyIds.has(beat.id)) {
+      out.push(beat);
+      seen.add(beat.id);
+    }
+  }
+  for (const beat of active) {
+    if (out.length >= 2) break;
+    if (!seen.has(beat.id)) {
+      out.push(beat);
+      seen.add(beat.id);
+    }
+  }
+  return out;
+});
 
 const triKyCareer = computed(() => soulmateProfile.layers.value.career || null);
 const triKyCareerRole = computed(() => triKyCareer.value?.role || "");
@@ -239,6 +272,32 @@ const effectivePersonTimezone = computed(() => (
 function markSessionBeatDone(beatId) {
   if (!beatId || sessionCompletedBeats.value.includes(beatId)) return;
   sessionCompletedBeats.value = [...sessionCompletedBeats.value, beatId];
+}
+
+function startBeatConfirm(beatId, message = "") {
+  if (!beatId) return;
+  removeBeat(pendingSubmitBeats, beatId);
+  removeBeat(failedRetryBeats, beatId);
+  confirmingBeats.value = {
+    ...confirmingBeats.value,
+    [beatId]: message || "Đã lưu vào hồ sơ — bạn có thể xem hoặc đổi lại trong Sổ tay Hồ sơ Tri Kỷ.",
+  };
+}
+
+function markBeatSubmitFailed(beatId, message) {
+  removeBeat(pendingSubmitBeats, beatId);
+  addUniqueBeat(failedRetryBeats, beatId);
+  bridgeStatusNote.value = message;
+}
+
+function onBridgeHidden({ beatId }) {
+  if (!beatId) return;
+  if (Object.hasOwn(confirmingBeats.value, beatId)) {
+    const next = { ...confirmingBeats.value };
+    delete next[beatId];
+    confirmingBeats.value = next;
+  }
+  markSessionBeatDone(beatId);
 }
 
 async function onBonTheUpdateCareer(payload) {
@@ -304,11 +363,13 @@ function openTimGioSinhFromBridge() {
 }
 
 async function onBridgeSubmit({ beatId, payload }) {
+  const capturedScope = beatScopeKey.value;
   const saveOpts = {
     userId: soulmateUserId.value,
     personId: numericPersonId.value,
     isLoggedIn: isAuthenticated.value,
     sessionToken: sessionToken.value || "",
+    requireServer: true,
   };
   if (beatId === "beat_1_name") {
     const birthName = String(payload?.full_birth_name || "").trim();
@@ -317,13 +378,16 @@ async function onBridgeSubmit({ beatId, payload }) {
       bridgeStatusNote.value = "Bạn điền họ tên khai sinh trước khi lưu nhé.";
       return;
     }
+    addUniqueBeat(pendingSubmitBeats, beatId);
+    removeBeat(failedRetryBeats, beatId);
     const saveRes = await soulmateProfile.saveLayer(
       "full_name",
       { full_birth_name: birthName, current_name: currentName },
       saveOpts,
     );
+    if (beatScopeKey.value !== capturedScope) return;
     if (!saveRes?.ok) {
-      bridgeStatusNote.value = "Chưa lưu được tên gọi lúc này, bạn thử lại sau một nhịp nhé.";
+      markBeatSubmitFailed(beatId, "Chưa lưu được tên gọi lúc này, bạn thử lại sau một nhịp nhé.");
       return;
     }
     const birthDate = soulmateProfile.effectiveBirthDate.value
@@ -334,6 +398,7 @@ async function onBridgeSubmit({ beatId, payload }) {
       currentName,
       birthDate,
     });
+    if (beatScopeKey.value !== capturedScope) return;
     if (numRes.ok && numRes.snapshot) {
       numerologySnapshot.value = {
         signature: numerologySig(birthName, birthDate),
@@ -347,7 +412,7 @@ async function onBridgeSubmit({ beatId, payload }) {
     } else {
       bridgeStatusNote.value = numRes.message || "Đã lưu họ tên cho hồ sơ này.";
     }
-    markSessionBeatDone("beat_1_name");
+    startBeatConfirm("beat_1_name", "Đã lưu tên gọi vào hồ sơ.");
     return;
   }
   if (beatId === "beat_2_career_place") {
@@ -357,13 +422,20 @@ async function onBridgeSubmit({ beatId, payload }) {
       bridgeStatusNote.value = "Bạn chọn ít nhất một vai trò, mảng nghề hoặc nơi đang sống nhé.";
       return;
     }
+    addUniqueBeat(pendingSubmitBeats, beatId);
+    removeBeat(failedRetryBeats, beatId);
     let allOk = true;
     if (hasCareer) {
+      const prevCareer = soulmateProfile.layers.value.career || {};
       const careerRes = await soulmateProfile.saveLayer(
         "career",
-        { role: payload.role || "", industry: payload.industry || "" },
+        {
+          role: payload.role || prevCareer.role || "",
+          industry: payload.industry || prevCareer.industry || "",
+        },
         saveOpts,
       );
+      if (beatScopeKey.value !== capturedScope) return;
       if (!careerRes?.ok) allOk = false;
     }
     if (hasLivingCity) {
@@ -374,10 +446,14 @@ async function onBridgeSubmit({ beatId, payload }) {
         { ...prevLoc, living_city: payload.province },
         saveOpts,
       );
+      if (beatScopeKey.value !== capturedScope) return;
       if (!locRes?.ok) allOk = false;
     }
     if (!allOk) {
-      bridgeStatusNote.value = "Chưa lưu được đầy đủ công việc và nơi đang sống lúc này, bạn thử lại sau nhé.";
+      markBeatSubmitFailed(
+        beatId,
+        "Chưa lưu được đầy đủ công việc và nơi đang sống lúc này, bạn thử lại sau nhé.",
+      );
       return;
     }
     bridgeStatusNote.value = hasCareer && hasLivingCity
@@ -385,7 +461,7 @@ async function onBridgeSubmit({ beatId, payload }) {
       : hasLivingCity
         ? "Đã lưu nơi đang sống cho hồ sơ này (giữ nguyên nơi sinh tính giờ Mặt Trời)."
         : "Đã lưu bối cảnh công việc cho hồ sơ này.";
-    markSessionBeatDone("beat_2_career_place");
+    startBeatConfirm("beat_2_career_place", "Đã lưu bối cảnh công việc và nơi ở.");
     return;
   }
   if (beatId === "beat_3_dilemma_check") {
@@ -395,17 +471,23 @@ async function onBridgeSubmit({ beatId, payload }) {
       bridgeStatusNote.value = "Bạn chọn một cảm nhận hoặc mối bận tâm trước khi ghi nhận nhé.";
       return;
     }
+    addUniqueBeat(pendingSubmitBeats, beatId);
+    removeBeat(failedRetryBeats, beatId);
     let allOk = true;
     if (concernId) {
-      const dilemmaPatch = { concern: concernId };
+      const prevDilemma = soulmateProfile.layers.value.dilemma || {};
+      const dilemmaPatch = { ...prevDilemma, concern: concernId };
       const exactDilemma = CONCERN_TO_EXACT_DILEMMA[concernId];
       if (exactDilemma) dilemmaPatch.active_dilemma = exactDilemma;
       const dilemmaRes = await soulmateProfile.saveLayer("dilemma", dilemmaPatch, saveOpts);
+      if (beatScopeKey.value !== capturedScope) return;
       if (!dilemmaRes?.ok) allOk = false;
     }
     if (hasNod) {
       const outcome = payload.nod === "dung" ? "dung" : "chua_khop";
-      const calRes = await soulmateProfile.saveLayer("calibration", { outcome }, saveOpts);
+      const prevCal = soulmateProfile.layers.value.calibration || {};
+      const calRes = await soulmateProfile.saveLayer("calibration", { ...prevCal, outcome }, saveOpts);
+      if (beatScopeKey.value !== capturedScope) return;
       if (!calRes?.ok) allOk = false;
       if (isAuthenticated.value) {
         const domain = CONCERN_TO_DOMAIN[concernId] || khayDomain.value;
@@ -427,26 +509,44 @@ async function onBridgeSubmit({ beatId, payload }) {
               note: "",
             }),
           });
+          if (beatScopeKey.value !== capturedScope) return;
           if (!fbRes?.ok) allOk = false;
         } catch {
+          if (beatScopeKey.value !== capturedScope) return;
           allOk = false;
         }
       }
     }
     if (!allOk) {
-      bridgeStatusNote.value = "Chưa ghi nhận được đầy đủ lúc này, bạn thử lại sau nhé.";
+      markBeatSubmitFailed(beatId, "Chưa ghi nhận được đầy đủ lúc này, bạn thử lại sau nhé.");
       return;
     }
     bridgeStatusNote.value = "Đã ghi nhận phản hồi để mạch đọc sát thực tế hơn.";
-    markSessionBeatDone("beat_3_dilemma_check");
+    startBeatConfirm("beat_3_dilemma_check", "Đã ghi nhận cảm nhận vào hồ sơ.");
     return;
   }
   if (beatId === "beat_4_season_return") {
-    markSessionBeatDone("beat_4_season_return");
+    addUniqueBeat(pendingSubmitBeats, beatId);
+    removeBeat(failedRetryBeats, beatId);
+    const prevJournal = soulmateProfile.layers.value.journal || {};
+    const journalRes = await soulmateProfile.saveLayer(
+      "journal",
+      { ...prevJournal, season_opt_in: true },
+      saveOpts,
+    );
+    if (beatScopeKey.value !== capturedScope) return;
+    if (!journalRes?.ok) {
+      markBeatSubmitFailed(beatId, "Chưa lưu được lời hẹn lúc này, bạn thử lại sau nhé.");
+      return;
+    }
+    bridgeStatusNote.value = "Đã giữ lại lời hẹn cho đầu tháng Âm lịch tới.";
+    startBeatConfirm("beat_4_season_return", "Đã lưu lời hẹn vào hồ sơ.");
   }
 }
 
 function onBridgeDefer({ beatId }) {
+  removeBeat(pendingSubmitBeats, beatId);
+  removeBeat(failedRetryBeats, beatId);
   soulmateCadence.deferBeat(beatId);
 }
 
@@ -483,6 +583,9 @@ function hydrateKhayFromScope(scopeKey) {
     tinhDaChon.value = false;
   }
   sessionCompletedBeats.value = [];
+  pendingSubmitBeats.value = [];
+  failedRetryBeats.value = [];
+  confirmingBeats.value = {};
   bridgeStatusNote.value = "";
   numerologySnapshot.value = null;
 }
@@ -513,7 +616,7 @@ async function openSoulmateDiary() {
   target?.focus?.({ preventScroll: true });
 }
 
-watch(khayScopeKey, hydrateKhayFromScope, { immediate: true });
+watch([khayScopeKey, numericPersonId], ([scope]) => hydrateKhayFromScope(scope), { immediate: true });
 
 function onKhayConcern(val) {
   concernChon.value = String(val || "");
@@ -969,6 +1072,9 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
         >
           <KhayMotCham
             :active-person="activePerson"
+            :user-id="soulmateUserId"
+            :person-id="numericPersonId"
+            :is-logged-in="isAuthenticated"
             :person-key="realPersonKey"
             :storage-key="khayScopeKey"
             :concern="concernChon"
@@ -1005,9 +1111,13 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
             v-for="bridge in trangChuBridges"
             :key="bridge.id"
             :beat="bridge"
+            :scope-key="beatScopeKey"
+            :saved="Boolean(confirmingBeats[bridge.id])"
+            :confirmation-text="confirmingBeats[bridge.id] || ''"
             :initial-data="bridgeInitialData(bridge.id)"
             @bridge-submit="onBridgeSubmit"
             @bridge-defer="onBridgeDefer"
+            @bridge-hidden="onBridgeHidden"
             @bridge-open-mirror="openMirrorTab"
             @bridge-open-family="openFamilyTab"
             @bridge-open-tim-gio-sinh="openTimGioSinhFromBridge"
