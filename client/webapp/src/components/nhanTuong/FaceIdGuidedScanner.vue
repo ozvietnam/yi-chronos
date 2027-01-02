@@ -110,6 +110,7 @@ const completed = ref(false);
 const singleImageMode = ref(false);
 const errorMsg = ref("");
 const mode3dActive = ref(false);
+const fallback2dActive = ref(false);
 const fallbackNotice = ref("");
 const snap = ref(createScanStateMachine({ skipAfterMs: SKIP_AFTER_MS }).getSnapshot(0));
 const insight = ref(null);
@@ -154,8 +155,8 @@ function createEmptySnap3d() {
   };
 }
 
-const activeSteps = computed(() => (mode3dActive.value ? ANGLE_STEPS_3D : FACE_SCAN_ANGLES));
-const activeSnap = computed(() => (mode3dActive.value ? snap3d.value : snap.value));
+const activeSteps = computed(() => (fallback2dActive.value ? FACE_SCAN_ANGLES : ANGLE_STEPS_3D));
+const activeSnap = computed(() => (fallback2dActive.value ? snap.value : snap3d.value));
 
 const metricRows3d = computed(() => {
   const m = metrics18Ref.value;
@@ -625,6 +626,7 @@ async function startScanner() {
 
   if (adapterResult.ok && adapterResult.adapter) {
     mode3dActive.value = true;
+    fallback2dActive.value = false;
     meshAdapter = adapterResult.adapter;
     collector3d = createMultiAngle3dCollector({
       minFrames: Math.max(1, props.minFrames3d),
@@ -639,6 +641,7 @@ async function startScanner() {
     refreshSnap3d(started3dAt);
   } else {
     mode3dActive.value = false;
+    fallback2dActive.value = true;
     fallbackNotice.value = "Đang dùng chế độ quét gọn tại máy (thiết bị chưa bật tăng tốc đồ họa 3D hoặc chưa tải gói mô hình).";
     machine = createScanStateMachine({ skipAfterMs: SKIP_AFTER_MS });
     snap.value = machine.start(Date.now());
@@ -804,6 +807,7 @@ async function onSingleImageSelected(event) {
     frameCount3d.value = 1;
     confidence3d.value = "trung_binh";
     mode3dActive.value = true;
+    fallback2dActive.value = false;
     singleImageMode.value = true;
     completed.value = true;
 

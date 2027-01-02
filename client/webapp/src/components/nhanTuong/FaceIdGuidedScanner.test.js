@@ -32,8 +32,10 @@ describe("FaceIdGuidedScanner (decisions/0064)", () => {
     app.mount(host);
     await nextTick();
 
-    // 32 vạch sáng trên vòng gương Oval + 1 nút chính duy nhất
+    // 32 vạch sáng trên vòng gương Oval + 3 nhãn bước khớp chế độ 3 nhịp trước khi mở camera
     expect(host.querySelectorAll(".fid-tick")).toHaveLength(32);
+    const idlePills = [...host.querySelectorAll(".fid-step-pill")].map((el) => el.textContent.trim());
+    expect(idlePills).toEqual(["Chính diện", "Nghiêng Trái", "Nghiêng Phải"]);
     const startBtn = host.querySelector('[data-test="face-id-start-btn"]');
     expect(startBtn.textContent).toContain("Mở camera trước · Quét xoay góc tự động");
 
