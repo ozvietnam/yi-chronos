@@ -39,9 +39,14 @@ import VoiceBreathGuide from "./VoiceBreathGuide.vue";
 import NtTrace3LayerDrawer from "./NtTrace3LayerDrawer.vue";
 import FaceIdGuidedScanner from "./FaceIdGuidedScanner.vue";
 import EyeShenMirrorCard from "./EyeShenMirrorCard.vue";
+import KhiSac24TietMirrorCard from "./KhiSac24TietMirrorCard.vue";
+import BanTay3dMirrorCard from "./BanTay3dMirrorCard.vue";
 import BeforeAfterCompareSlider from "./BeforeAfterCompareSlider.vue";
 import Avatar3dGiftStudio from "./Avatar3dGiftStudio.vue";
 import { analyzeEyeShen } from "../../utils/nhanTuongEyeShenAnalyzer.js";
+import { analyzeKhiSac24Tiet } from "../../utils/nhanTuongKhiSacAnalyzer.js";
+import { analyzeBanTay3d } from "../../utils/nhanTuongBanTay3dAnalyzer.js";
+import { resolveTermFromDate } from "../../utils/tietKhiGreeting0062.js";
 import { buildDeepPortrait0069 } from "../../utils/nhanTuongDeepPortrait0069.js";
 import { buildNhanTuong6dFromStudio } from "../../utils/nhanTuong6dEmitter.js";
 import { listEntries as listVaultEntries, wipeVault as wipeBestFrameVault } from "../../utils/nhanTuongBestFrameVault.js";
@@ -60,6 +65,8 @@ const emit = defineEmits(["open-hoi-tu", "report-ready", "update-layer8"]);
 
 const faceScanAdvancedOpen = ref(false);
 const eyeShenDrawerOpen = ref(false);
+const khiSacDrawerOpen = ref(false);
+const banTayDrawerOpen = ref(false);
 const vaultDrawerOpen = ref(false);
 const avatarDrawerOpen = ref(false);
 const vaultConsent = ref(false);
@@ -116,6 +123,67 @@ const eyeShenAnalysis = computed(() => {
     return analyzeEyeShen(input);
   }
   return analyzeEyeShen({ mode: "single_image_static" });
+});
+
+const khiSacAnalysis = computed(() => {
+  const lighting = lastStats.face?.lighting;
+  const rawKs = lastFace3dRawMetrics.value?.khi_sac_dong;
+  const ksInput = {
+    mode: "single_image_static",
+    tietKhiIndex: resolveTermFromDate().index,
+    sleepHours: sleepHours.value,
+    stressLevel: stressLevel.value,
+    balancedPosture: Boolean(postureSteady.value),
+  };
+  const lightingSrc = lighting || (rawKs?.available === true ? rawKs : null);
+  if (lightingSrc) {
+    const contrastDenom = lighting ? 72 : 100;
+    const contrastUnit = Number.isFinite(lightingSrc.contrast)
+      ? clampUnit(lightingSrc.contrast / contrastDenom)
+      : null;
+    if (contrastUnit !== null) ksInput.clarityScore = contrastUnit;
+    if (lightingSrc.isUnevenLight) {
+      ksInput.lightingEvenness = 0.35;
+    } else if (Number.isFinite(lightingSrc.evennessScore)) {
+      ksInput.lightingEvenness = clampUnit(lightingSrc.evennessScore / 100);
+    } else if (Number.isFinite(lightingSrc.shadowDelta)) {
+      ksInput.lightingEvenness = clampUnit(1 - lightingSrc.shadowDelta / 80);
+    }
+    ksInput.naturalDaylight = !lightingSrc.isLowLight;
+    ksInput.lightingFlicker = Boolean(lightingSrc.isOverExposed);
+  }
+  return analyzeKhiSac24Tiet(ksInput);
+});
+
+const banTay3dAnalysis = computed(() => {
+  const parsedRatio2d4d = parseOptionalNumberInRange(ratio2d4d.value, 0.75, 1.2);
+  const manualRulerUsed = parsedRatio2d4d !== null;
+  const palmBoxMoved =
+    palmBox.knuckleY !== DEFAULT_PALM_BOX.knuckleY ||
+    palmBox.wristY !== DEFAULT_PALM_BOX.wristY ||
+    palmBox.middleTipY !== DEFAULT_PALM_BOX.middleTipY;
+  const palmGeometryReady = Boolean(hasLocalImage.palm || palmBoxMoved);
+  const livePalmRatio =
+    lastStats.palm?.palmRatio ?? analyzePalmCanvasPixels(null, palmBox, manualPalmShape.value).palmRatio;
+  const clarity = lastStats.palm?.clarity;
+  const btInput = {
+    mode: "single_image_2d_flat",
+    hasWorldLandmarks: false,
+    manualRulerUsed,
+    sleepHours: sleepHours.value,
+    stressLevel: stressLevel.value,
+    lightingEven: clarity ? clarity.level !== "thieu_sang" : true,
+  };
+  if (palmGeometryReady) {
+    btInput.palmAspectRatio = livePalmRatio;
+  }
+  if (parsedRatio2d4d !== null) {
+    btInput.ratio2d4d = parsedRatio2d4d;
+  }
+  if (clarity && Number.isFinite(clarity.score)) {
+    btInput.creaseClarityScore = Math.min(20, clarity.score);
+  }
+  return analyzeBanTay3d(btInput);
 });
 
 async function refreshVaultEntries() {
@@ -1414,6 +1482,13 @@ onBeforeUnmount(() => {
         </div>
       </details>
 
+      <details class="lsm-advanced-drawer" :open="khiSacDrawerOpen" data-test="lsm-khisac-drawer" @toggle="khiSacDrawerOpen = $event.target.open">
+        <summary>Khí Sắc &amp; 24 Tiết Khí (chiếu ánh sáng tại máy · trần 65% với ảnh tĩnh)</summary>
+        <div v-if="khiSacDrawerOpen" class="lsm-advanced-body">
+          <KhiSac24TietMirrorCard :analysis="khiSacAnalysis" />
+        </div>
+      </details>
+
       <details class="lsm-advanced-drawer" :open="vaultDrawerOpen" data-test="lsm-vault-drawer" @toggle="onVaultToggle">
         <summary>So sánh Trước / Sau theo tiết khí (két mã hóa tại máy · mặc định tắt)</summary>
         <div v-if="vaultDrawerOpen" class="lsm-advanced-body">
@@ -1553,6 +1628,13 @@ onBeforeUnmount(() => {
           <p v-if="lastStats.palm?.clarity" class="lsm-mini-note">{{ lastStats.palm.clarity.noteVi }}</p>
         </div>
       </div>
+
+      <details class="lsm-advanced-drawer" :open="banTayDrawerOpen" data-test="lsm-bantay3d-drawer" @toggle="banTayDrawerOpen = $event.target.open">
+        <summary>Bàn Tay 21 Khớp 3D &amp; Bát Quái (khóa phối cảnh 65% · cảnh báo tự đo ~46%)</summary>
+        <div v-if="banTayDrawerOpen" class="lsm-advanced-body">
+          <BanTay3dMirrorCard :analysis="banTay3dAnalysis" />
+        </div>
+      </details>
     </div>
 
     <!-- Trạm 3: Vân tay -->
