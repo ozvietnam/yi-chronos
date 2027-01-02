@@ -125,6 +125,7 @@ POST /api/compare-basic
 POST /api/couple-sync
 POST /api/cross-paradigm/hoi-tu-1-trang
 POST /api/cross-paradigm/hon-nhan
+GET /api/cross-paradigm/nganh-nghe-ngu-hanh-2027
 POST /api/cross-paradigm/tinh-duyen
 POST /api/cross-paradigm/tinh-duyen/gieo-que
 POST /api/cross-paradigm/tinh-duyen/narrate

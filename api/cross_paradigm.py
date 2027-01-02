@@ -13,7 +13,7 @@ from __future__ import annotations
 
 from typing import Optional
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
 from pydantic import BaseModel, Field
 from sqlalchemy import text
 
@@ -309,3 +309,31 @@ def post_tong_van_2027(
     out["status"] = "ok"
     out["latency_ms"] = round((time.perf_counter() - t0) * 1000.0, 2)
     return out
+
+
+@router.get("/api/cross-paradigm/nganh-nghe-ngu-hanh-2027")
+def get_nganh_nghe_ngu_hanh_2027(
+    response: Response,
+    q: Optional[str] = Query(default=None, max_length=120),
+    hanh: Optional[str] = Query(default=None, max_length=32),
+    hanh_tranh: Optional[str] = Query(default=None, max_length=32),
+    vi_the: Optional[str] = Query(default=None, max_length=64),
+    caller: dict = Depends(optional_caller),
+) -> dict:
+    """Tra cứu bảng chuẩn Ngũ hành ↔ Ngành nghề hiện đại 2027 (0-LLM, Zero-PII, < 5ms)."""
+    import time
+    from engine.tinh_hoa.nganh_nghe_ngu_hanh_2027 import danh_muc_api_nganh_nghe_2027
+
+    t0 = time.perf_counter()
+    rate_limit_caller(caller, bucket="nganh-nghe-2027", limit=120, window_sec=60)
+    response.headers["Cache-Control"] = "public, max-age=300, stale-while-revalidate=600"
+    response.headers["Vary"] = "Accept-Encoding"
+    payload = danh_muc_api_nganh_nghe_2027(
+        q=q,
+        hanh=hanh,
+        hanh_tranh=hanh_tranh,
+        vi_the=vi_the,
+    )
+    payload["status"] = "ok"
+    payload["latency_ms"] = round((time.perf_counter() - t0) * 1000.0, 2)
+    return payload
