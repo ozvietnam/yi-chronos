@@ -194,6 +194,10 @@ def test_pack_ban_tay_3d_quotes_and_4_pillars() -> None:
     assert actual_bundle["tilt_max_deg"] == 25
     assert actual_bundle["self_measure_repeatability_pct"] == 46
     assert len(actual_bundle["rule_cards"]) == 12
+    for c in actual_bundle["rule_cards"]:
+        assert len(c["primary_statement_vi"]) >= 320, c["card_id"]
+        assert len(c["reversed_statement_vi"]) >= 220, c["card_id"]
+        assert len(c["why_root_vi"]) >= 200, c["card_id"]
 
 
 def test_strata12_ratchet_passes_with_ban_tay_3d_pack() -> None:
