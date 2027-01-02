@@ -42,6 +42,9 @@ _PROMPT_LEAK_RES: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"Xuất hiện Kiêu Thần đoạt Thực hoặc Thực Thần suy yếu làm đứt van chế Sát", re.IGNORECASE), "Khi sức tiếp nhận lấn át hoặc đầu ra suy yếu, áp lực bên ngoài dễ vượt ngưỡng kiểm soát"),
     (re.compile(r"làm đứt van chế Sát", re.IGNORECASE), "làm giảm sức điều tiết áp lực"),
     (re.compile(r"tỷ lệ lực nâng đỡ bản mệnh", re.IGNORECASE), "mức độ nâng đỡ tổng thể"),
+    (re.compile(r"\(\s*đảo dấu trên\s*18[.,]99%\s*số lá\s*\)", re.IGNORECASE), ""),
+    (re.compile(r"đảo dấu trên\s*18[.,]99%\s*số lá", re.IGNORECASE), "khác chiều ở một số năm sinh"),
+    (re.compile(r"\b18[.,]99%\b"), ""),
     (re.compile(r"\bmáy chủ\b", re.IGNORECASE), "hệ thống"),
     (re.compile(r"[ \t]{2,}"), " "),
 )

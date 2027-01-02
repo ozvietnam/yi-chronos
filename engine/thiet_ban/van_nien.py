@@ -15,6 +15,9 @@ VALIDATE (图解 tr.3922-3962): 女, 月甲日(3)时(4)年癸 → 基本数 = **
 """
 from __future__ import annotations
 
+import re
+import unicodedata
+
 # 大运取数诀: 甲己乙庚 4, 丙辛 6, 丁壬戊癸 3
 DV_CAN_SO = {"Giáp": 4, "Kỷ": 4, "Ất": 4, "Canh": 4, "Bính": 6, "Tân": 6,
              "Đinh": 3, "Nhâm": 3, "Mậu": 3, "Quý": 3}
@@ -57,10 +60,98 @@ def _basic_from_birth(birth_dt: str, timezone: str):
     return base, p
 
 
-def _pack(sos, tra):
+_FEMALE_ONLY_VI_RE = re.compile(
+    r"(?:\bnữ\s*mệnh\b|\bnữ\s*nhân\b|\bphụ\s*nữ\b|\bngười\s*nữ\b|\bphận\s*gái\b|\bphận\s*nữ\b|"
+    r"\bkhắc\s*chồng\b|\bchồng\s*qua\s*đời\b|\bchồng\s*mất\b)",
+    re.I,
+)
+_MALE_ONLY_VI_RE = re.compile(
+    r"(?:\bnam\s*mệnh\b|\bnam\s*nhân\b|\bđàn\s*ông\b|\bngười\s*nam\b|"
+    r"\bkhắc\s*vợ\b|\bvợ\s*qua\s*đời\b|\bvợ\s*mất\b)",
+    re.I,
+)
+_FEMALE_ONLY_ZH_RE = re.compile(r"(?:女之|女命|女子|夫死|克夫|婦命|妇命)")
+_MALE_ONLY_ZH_RE = re.compile(r"(?:男之|男命|男子|妻死|克妻)")
+_BOTH_GENDER_RE = re.compile(r"(?:\bnam\s*(?:và|hay|hoặc|/)?\s*nữ\b|男女)", re.I)
+_BEREAVEMENT_OR_FATAL_RE = re.compile(
+    r"(?:mẫu\s*thân\s*qua\s*đời|phụ\s*thân\s*qua\s*đời|cha\s*qua\s*đời|mẹ\s*qua\s*đời|bố\s*qua\s*đời|"
+    r"mẹ\s*mất|cha\s*mất|bố\s*mất|tang\s*chế|bất\s*hạnh|mệnh\s*bạc|yểu\s*mệnh|chết\s*yểu|"
+    r"đoản\s*thọ|bạo\s*tử|gặp\s*chuyện\s*không\s*may|qua\s*đời|母死|父死|夫死|妻死|女之不幸|男之不幸|之不幸)",
+    re.I,
+)
+_MOTHER_LOSS_RE = re.compile(r"(?:mẫu\s*thân|(?<!\w)mẹ(?!\w)|母死)", re.I)
+_FATHER_LOSS_RE = re.compile(r"(?:phụ\s*thân|(?<!\w)cha(?!\w)|(?<!\w)bố(?!\w)|父死)", re.I)
+
+
+def _norm_tb_gender(gender: str | None) -> str | None:
+    if not isinstance(gender, str):
+        return None
+    g = unicodedata.normalize("NFC", gender).strip().casefold()
+    if g in ("nam", "male", "m", "trai", "boy", "男"):
+        return "nam"
+    if g in ("nữ", "nu", "female", "f", "gái", "gai", "girl", "女"):
+        return "nữ"
+    return None
+
+
+def loc_va_chuyen_khung_dieu_van(
+    vi: str | None,
+    *,
+    gender: str | None = None,
+    zh: str | None = None,
+) -> tuple[str | None, bool]:
+    """Lọc câu lệch giới tính và chuyển khung nhân văn các câu tang chế/bất hạnh (Iron Rules #4/#6/#8/#9).
+
+    Trả `(cau_sach_hoac_None, bi_loai_do_lech_gioi_tinh)`.
+    """
+    vi_s = vi.strip() if isinstance(vi, str) else ""
+    zh_s = zh.strip() if isinstance(zh, str) else ""
+    if not vi_s and not zh_s:
+        return (None, False)
+
+    g_norm = _norm_tb_gender(gender)
+    combined = f"{vi_s} {zh_s}"
+    has_both = bool(_BOTH_GENDER_RE.search(combined))
+    is_female = (not has_both) and bool(_FEMALE_ONLY_VI_RE.search(vi_s) or _FEMALE_ONLY_ZH_RE.search(zh_s))
+    is_male = (not has_both) and bool(_MALE_ONLY_VI_RE.search(vi_s) or _MALE_ONLY_ZH_RE.search(zh_s))
+
+    if g_norm == "nam" and is_female and not is_male:
+        return (None, True)
+    if g_norm == "nữ" and is_male and not is_female:
+        return (None, True)
+
+    if not vi_s:
+        return (None, False)
+
+    if _BEREAVEMENT_OR_FATAL_RE.search(vi_s) or _BEREAVEMENT_OR_FATAL_RE.search(zh_s):
+        if _MOTHER_LOSS_RE.search(combined):
+            return (
+                "Bản cổ nhắc lưu tâm hơn tới sức khỏe và sự gắn kết với mẹ cùng gia đình "
+                "(chỉ mang tính tham chiếu, không coi là điều cố định).",
+                False,
+            )
+        if _FATHER_LOSS_RE.search(combined):
+            return (
+                "Bản cổ nhắc lưu tâm hơn tới sức khỏe và sự gắn kết với cha cùng gia đình "
+                "(chỉ mang tính tham chiếu, không coi là điều cố định).",
+                False,
+            )
+        return (
+            "Bản cổ có lưu ý cẩn trọng về biến động và sự gắn kết gia đình "
+            "(chỉ mang tính tham chiếu, không coi là điều cố định).",
+            False,
+        )
+    return (vi_s, False)
+
+
+def _pack(sos, tra, *, gender: str | None = None):
     out = []
     for s in sos:
         hit = tra(s) or {}
+        zh = hit.get("zh")
+        vi_sach, lech_gioi = loc_va_chuyen_khung_dieu_van(hit.get("vi"), gender=gender, zh=zh)
+        if lech_gioi:
+            continue
         nguon = hit.get("nguon")
         if nguon == "图解":
             ban_in = "bản đồ giải"
@@ -68,7 +159,7 @@ def _pack(sos, tra):
             ban_in = "dị bản bổ sung" if hit.get("do_tin") == "di-ban" else "bản chính"
         else:
             ban_in = None
-        out.append({"so": s, "dieu_van": hit.get("zh"), "vi": hit.get("vi"), "ban_in": ban_in})
+        out.append({"so": s, "dieu_van": zh, "vi": vi_sach, "ban_in": ban_in})
     return out
 
 
@@ -95,14 +186,15 @@ def dai_van_thu_so(birth_dt: str, gender: str = "nam",
     for c in cycles:
         sos = _van_dieu_van(base, c["stem"], c["branch"])
         rows.append({"van": f"{c['stem']} {c['branch']}", "tuoi": c.get("start_age"),
-                     "dieu_van": _pack(sos, tra)})
+                     "dieu_van": _pack(sos, tra, gender=gender)})
     return {"basic_so": base, "dai_van": rows,
             "_phap": "Phép Đại vận thủ số — số cơ bản (can tháng, ngày, giờ, năm) "
                      "cộng can chi từng đại vận → 2 điều văn mỗi vận. Đọc khung vận (thể), không phán đoán."}
 
 
 def luu_nien_thu_so(birth_dt: str, from_age: int = 1, to_age: int = 60,
-                    timezone: str = "Asia/Ho_Chi_Minh") -> dict:
+                    timezone: str = "Asia/Ho_Chi_Minh",
+                    gender: str | None = None) -> dict:
     """流年取数法: 基本数 + mỗi năm (干支) → 2 条文/năm (theo tuổi mụ, năm gốc theo Lập Xuân)."""
     from core.chronos import gio_lap_la
     from core.doi_gio import gio_chuan
@@ -118,6 +210,6 @@ def luu_nien_thu_so(birth_dt: str, from_age: int = 1, to_age: int = 60,
         yc, yz = year_can_chi(year)
         sos = _van_dieu_van(base, yc, yz)
         rows.append({"tuoi": age, "nam": year, "can_chi": f"{yc} {yz}",
-                     "dieu_van": _pack(sos, tra)})
+                     "dieu_van": _pack(sos, tra, gender=gender)})
     return {"basic_so": base, "birth_year_lap_xuan": birth_year, "luu_nien": rows,
             "_phap": "Phép Lưu niên thủ số — số cơ bản cộng can chi từng năm → 2 điều văn mỗi năm. Khung niên (thể)."}

@@ -453,4 +453,41 @@ describe("LuuNguyet2027Card", () => {
     expect(note).not.toContain("Đằng Sơn");
     expect(note).not.toContain("cung Chung");
   });
+
+  it("gộp hai biến cùng rơi vào Thiên Di ở Tháng 5 để không lặp nhãn", async () => {
+    fetchSpy.mockResolvedValue(jsonResp({
+      years: [
+        {
+          year: 2027,
+          year_stem: "Đinh",
+          months: [
+            {
+              month: 5,
+              month_can_chi: "Bính Ngọ",
+              hoa: {
+                "Lộc": { star: "Thiên Đồng", branch: "Ngọ", palace: "Phúc Đức" },
+                "Quyền": { star: "Thiên Cơ", branch: "Tý", palace: "Thiên Di" },
+                "Khoa": { star: "Văn Xương", branch: "Tý", palace: "Thiên Di" },
+                "Kỵ": { star: "Liêm Trinh", branch: "Mão", palace: "Huynh Đệ" },
+              },
+            },
+          ],
+        },
+      ],
+    }));
+    app = createApp(LuuNguyet2027Card, { birthDatetimeLocal: "1993-04-18T08:30" });
+    app.mount(host);
+    const det = host.querySelector('[data-test="luu-nguyet-2027"]');
+    det.open = true;
+    det.dispatchEvent(new Event("toggle"));
+    await flush();
+
+    const rows = Array.from(host.querySelectorAll('.ln27-card[data-month="5"] .ln27-row'));
+    expect(rows).toHaveLength(3);
+    const text = rows.map((r) => r.textContent).join(" | ");
+    expect(text).toContain("Chủ động · Hỗ trợ");
+    expect(text).toContain("Đi xa · mở mang");
+    expect(text.match(/Đi xa · mở mang/g)).toHaveLength(1);
+    expect(rows.find((r) => r.textContent.includes("Đi xa · mở mang"))?.getAttribute("title")).toBe("Thiên Cơ · Văn Xương");
+  });
 });

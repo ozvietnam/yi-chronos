@@ -12,6 +12,7 @@ import WikiDebateGraph from "./WikiDebateGraph.vue";
 import WikiLexiconSearch from "./WikiLexiconSearch.vue";
 import WikiThuyetVanKinhTruyen from "./WikiThuyetVanKinhTruyen.vue";
 import Adr0002PolyphonicCard from "./Adr0002PolyphonicCard.vue";
+import { openBookSource, parseUrnLabel, replaceUrnsInText } from "../../utils/urnLabel.js";
 
 const props = defineProps({
   showWorkPackages: { type: Boolean, default: false },
@@ -43,7 +44,7 @@ const LICENSE_LABEL = {
   "PUBLIC-DOMAIN": "Tư liệu công cộng",
 };
 
-const INTERNAL_TOKEN_RE = /(?:urn:yi:repo:|\b(?:ADR-\d+|rule-[a-z0-9-]+|W\d{2}|PUBLIC-DOMAIN|_CAP_[A-Z0-9_]+)\b|(?<![a-z0-9_-])[a-z0-9_-]+\.(?:py|md)\b)/i;
+const INTERNAL_TOKEN_RE = /(?:urn:yi:[a-z0-9_.:/\-]+|\b(?:ADR-\d+|rule-[a-z0-9-]+|W\d{2}|PUBLIC-DOMAIN|_CAP_[A-Z0-9_]+)\b|(?<![a-z0-9_-])[a-z0-9_-]+\.(?:py|md)\b)/i;
 
 function formatRole(raw) {
   const s = String(raw || "").trim();
@@ -75,6 +76,7 @@ function cleanClauseTokens(text) {
     .replace(/\bW\d{2}\b/gi, "")
     .replace(/(?:urn:yi:repo:|(?<![/a-z0-9_.-]))(?:engine|data|docs|scripts)\/[a-z0-9_/.-]+(?::L\d+(?:-L\d+)?)?/gi, "")
     .replace(/urn:yi:repo:[a-z0-9_/.-]*(?::L\d+(?:-L\d+)?)?/gi, "")
+    .replace(/urn:yi:[a-z0-9_.:/\-]+/gi, (tok) => parseUrnsFallback(tok))
     .replace(/(?<![a-z0-9_-])[a-z0-9_-]+\.(?:py|md)(?::L\d+(?:-L\d+)?)?\b/gi, "")
     .replace(/\b_CAP_[A-Z0-9_]+\b/g, "ngưỡng cấu hình")
     .replace(/\btrả None\b/g, "để trống")
@@ -82,6 +84,16 @@ function cleanClauseTokens(text) {
     .replace(/ ([:;,.])/g, "$1")
     .replace(/\( /g, "(")
     .trim();
+}
+
+function parseUrnsFallback(tok) {
+  return replaceUrnsInText(tok);
+}
+
+function detailBookMeta(d) {
+  if (d?.book_title_vi) return { title: d.book_title_vi, bookSlug: d.book_slug || null };
+  if (d?.cts_urn) return parseUrnLabel(d.cts_urn);
+  return { title: "", bookSlug: null };
 }
 
 function formatReaderText(raw) {
@@ -583,7 +595,22 @@ onMounted(loadOverview);
           <p class="ck12-summary">{{ formatReaderText(detail.summary_vi) }}</p>
           <blockquote v-if="detail.source_quote_zh" class="ck12-quote">
             <span lang="zh-Hant" class="ck12-han">{{ detail.source_quote_zh }}</span>
-            <cite>{{ detail.title_zh }}<template v-if="props.showWorkPackages && detail.cts_urn"> — {{ detail.cts_urn }}</template></cite>
+            <cite>
+              {{ detail.title_zh }}
+              <template v-if="!props.showWorkPackages && detailBookMeta(detail).title">
+                <span> — </span>
+                <button
+                  v-if="detailBookMeta(detail).bookSlug"
+                  type="button"
+                  class="ck12-book-link"
+                  @click="openBookSource(detailBookMeta(detail).bookSlug, detailBookMeta(detail).title)"
+                >
+                  {{ detailBookMeta(detail).title }}
+                </button>
+                <span v-else>{{ detailBookMeta(detail).title }}</span>
+              </template>
+              <template v-else-if="props.showWorkPackages && detail.cts_urn"> — {{ detail.cts_urn }}</template>
+            </cite>
           </blockquote>
           <Adr0002PolyphonicCard v-if="detail.adr0002_context" :context="detail.adr0002_context" compact />
         </div>
@@ -938,6 +965,17 @@ onMounted(loadOverview);
 .ck12-summary { margin: 0 0 10px; line-height: 1.6; color: var(--read-text, #efe5d4); }
 .ck12-quote { margin: 10px 0 0; padding: 10px 14px; border-left: 3px solid var(--read-accent, #f3c95b); background: var(--read-cite-bg, rgba(243, 201, 91, 0.11)); }
 .ck12-quote cite { display: block; margin-top: 4px; font-size: 0.78rem; color: var(--read-text-dim, #baa78b); font-style: normal; }
+.ck12-book-link {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--read-han, #f3c95b);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.ck12-book-link:hover { color: var(--read-heading, #fffaf0); }
 .ck12-han { color: var(--read-han, #f3c95b); font-size: 1.06em; }
 .ck12-card h4 { margin: 0 0 8px; color: var(--read-accent, #f3c95b); font-size: 1rem; }
 .ck12-card p { margin: 6px 0; line-height: 1.55; color: var(--read-text, #efe5d4); }

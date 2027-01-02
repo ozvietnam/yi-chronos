@@ -28,15 +28,36 @@ const nguon = () => trongPhien("yi-nguon", () => {
   return /^[a-z0-9-]{1,20}$/.test(tu) ? tu : "";
 });
 
+const KEEPALIVE_MAX_BYTES = 60000;
+
+function payloadByteSize(text) {
+  try {
+    if (typeof TextEncoder !== "undefined") return new TextEncoder().encode(text).length;
+  } catch {}
+  return text.length * 3;
+}
+
 function gui(buoc) {
   if (isOwner.value) return;
-  const may = window.innerWidth <= 760 ? "dt" : "mt";
-  fetch("/api/buoc", {
-    method: "POST",
-    keepalive: true,
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ phien: phien(), buoc, may, nguon: nguon() }),
-  }).catch(() => {});
+  try {
+    const may = window.innerWidth <= 760 ? "dt" : "mt";
+    const body = JSON.stringify({ phien: phien(), buoc, may, nguon: nguon() });
+    const fitsKeepalive = payloadByteSize(body) <= KEEPALIVE_MAX_BYTES;
+    if (fitsKeepalive && typeof navigator.sendBeacon === "function" && typeof Blob !== "undefined") {
+      try {
+        const ok = navigator.sendBeacon("/api/buoc", new Blob([body], { type: "application/json" }));
+        if (ok) return;
+      } catch {}
+    }
+    const req = fetch("/api/buoc", {
+      method: "POST",
+      keepalive: fitsKeepalive,
+      credentials: "same-origin",
+      headers: { "Content-Type": "application/json" },
+      body,
+    });
+    if (req && typeof req.catch === "function") req.catch(() => {});
+  } catch {}
 }
 
 export function ghiBuoc(buoc) {

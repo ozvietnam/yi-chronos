@@ -41,6 +41,12 @@ from engine.yi_wiki.strata12_research import (
     search_lexicon_4col,
     search_shuowen_safe,
 )
+from engine.yi_wiki.urn_labels import (
+    is_any_yi_urn,
+    is_internal_urn,
+    parse_urn_to_book,
+    replace_urns_in_text,
+)
 
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/api/wiki-12-tang", tags=["wiki-12-tang"])
@@ -320,6 +326,8 @@ def _clean_public_overview_text(text: str) -> str:
     s = s.replace("NGUYEN_VAN", "nguyên văn")
     # Sửa đường dẫn & tên tệp .py/.md trước khi thay từ đơn để không để lại tiền tố lửng
     s = _ENGINE_PATH_RE.sub("", s)
+    if "urn:yi:" in s.lower():
+        s = replace_urns_in_text(s)
     if ".py" in s or ".md" in s:
         s = _STANDALONE_FILE_RE.sub("", s)
     s = _SO_LIEU_ID_RE.sub("hồ sơ số liệu nội bộ", s)
@@ -549,8 +557,18 @@ def _clean_public_obj(obj: Any) -> Any:
                     out[k] = "Nguyên tắc tham chiếu"
                 else:
                     out[k] = _clean_public_overview_text(v)
-            elif k in ("source_urn", "cts_urn") and isinstance(v, str) and is_internal_source_urn(v):
-                continue
+            elif k in ("source_urn", "cts_urn") and isinstance(v, str):
+                if is_internal_source_urn(v):
+                    continue
+                if is_any_yi_urn(v):
+                    label, slug = parse_urn_to_book(v)
+                    if label:
+                        out[k] = label
+                        out.setdefault("book_title_vi", label)
+                    if slug:
+                        out.setdefault("book_slug", slug)
+                    continue
+                out[k] = v
             elif k in _SKIP_CLEAN_KEYS:
                 out[k] = v
             else:
@@ -872,16 +890,23 @@ _INTERNAL_SOURCE_URN_EXT_RE = re.compile(r"\.(?:md|py|jsonl?)\b", re.I)
 
 def is_internal_source_urn(value: Any) -> bool:
     """Trả True nếu sourceUrn/source_urn là mã nội bộ (doc_gg, repo, hoặc tệp .md/.py/.json/.jsonl)."""
-    if not isinstance(value, str):
-        return False
-    su = value.strip().lower()
-    return su.startswith(("urn:yi:doc_gg:", "urn:yi:repo:")) or bool(_INTERNAL_SOURCE_URN_EXT_RE.search(su))
+    return is_internal_urn(value)
 
 
 def _clean_public_lexicon_item(item: dict[str, Any]) -> dict[str, Any]:
     out = {k: v for k, v in item.items() if k != "waves"}
-    if is_internal_source_urn(out.get("source_urn")):
+    src_urn = out.get("source_urn")
+    if is_internal_source_urn(src_urn):
         out.pop("source_urn", None)
+    elif is_any_yi_urn(src_urn):
+        label, slug = parse_urn_to_book(src_urn)
+        if label:
+            out["source_urn"] = label
+            out.setdefault("book_title_vi", label)
+        else:
+            out.pop("source_urn", None)
+        if slug:
+            out.setdefault("book_slug", slug)
     origin = out.get("source_origin")
     if isinstance(origin, str) and origin:
         cleaned = clean_public_source_origin(origin)
