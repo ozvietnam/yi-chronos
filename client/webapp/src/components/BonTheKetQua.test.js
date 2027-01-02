@@ -527,4 +527,66 @@ describe("BonTheKetQua", () => {
     expect(modalText).toContain("nhờ lời nói mà có uy tín");
     expect(modalText).not.toContain("Tóm tắt đang xem (không phải nguyên văn cổ thư)");
   });
+
+  it("phân biệt nhãn modal đúng khi la_nguyen_van = false (không gắn cứng Toàn Thư cho nguồn khác)", async () => {
+    const tomTat = baseTomTat();
+    tomTat.bon_the[0].luan_sau_0069 = {
+      trich_dan_goc: {
+        trich: "Mảng này hiện dựa trên vị trí cung và sự phối hợp các sao chính trên lá số.",
+        nguon: "Khung 12 cung Tử Vi",
+        la_nguyen_van: false,
+      },
+    };
+    host = document.createElement("div");
+    document.body.appendChild(host);
+    app = createApp(BonTheKetQua, { tomTat, ten: "Minh Lan", sinh: "18/04/1993 · 08:30", muoiHai: [] });
+    app.mount(host);
+    await nextTick();
+    host.querySelector(".btk-drawer-src .btk-pill-src").click();
+    await nextTick();
+    let modalText = document.body.querySelector('[role="dialog"]')?.textContent || "";
+    expect(modalText).toContain("Nội dung tổng hợp đối chiếu (không phải nguyên văn cổ thư)");
+    expect(modalText).not.toContain("Căn cứ từ bản đồ 14 sao gốc (Toàn Thư)");
+    app.unmount();
+    host.remove();
+
+    const tomTat2 = baseTomTat();
+    tomTat2.bon_the[0].luan_sau_0069 = {
+      trich_dan_goc: {
+        trich: "Cự Môn — chủ về khẩu tài và phản biện.",
+        nguon: "Toàn Thư quyển 1, tr. 12",
+        la_nguyen_van: false,
+      },
+    };
+    host = document.createElement("div");
+    document.body.appendChild(host);
+    app = createApp(BonTheKetQua, { tomTat: tomTat2, ten: "Minh Lan", sinh: "18/04/1993 · 08:30", muoiHai: [] });
+    app.mount(host);
+    await nextTick();
+    host.querySelector(".btk-drawer-src .btk-pill-src").click();
+    await nextTick();
+    modalText = document.body.querySelector('[role="dialog"]')?.textContent || "";
+    expect(modalText).toContain("Căn cứ từ bản đồ 14 sao gốc (Toàn Thư)");
+    app.unmount();
+    host.remove();
+
+    const tomTat3 = baseTomTat();
+    tomTat3.bon_the[0].luan_sau_0069 = {
+      trich_dan_goc: {
+        trich: "Bản tổng hợp từ nguồn ngoài danh sách nguyên văn cổ thư.",
+        nguon: "Tài liệu tham khảo khác",
+        la_nguyen_van: false,
+      },
+    };
+    host = document.createElement("div");
+    document.body.appendChild(host);
+    app = createApp(BonTheKetQua, { tomTat: tomTat3, ten: "Minh Lan", sinh: "18/04/1993 · 08:30", muoiHai: [] });
+    app.mount(host);
+    await nextTick();
+    host.querySelector(".btk-drawer-src .btk-pill-src").click();
+    await nextTick();
+    modalText = document.body.querySelector('[role="dialog"]')?.textContent || "";
+    expect(modalText).toContain("Nội dung tổng hợp đối chiếu (không phải nguyên văn cổ thư)");
+    expect(modalText).not.toContain("Căn cứ từ bản đồ 14 sao gốc (Toàn Thư)");
+  });
 });
