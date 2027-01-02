@@ -29,6 +29,7 @@ import {
 } from "../../utils/nhanTuongFpSharpness.js";
 import { buildLocalStationFacts, matchLocalStationCards } from "../../utils/nhanTuongAstEval.js";
 import localAstPack from "../../data/nhanTuongTuSoiCards.json";
+import face3dAstPack from "../../data/nhanTuongFace3dCards.json";
 import { clearLocalMirrorSummary, saveLocalMirrorSummary } from "../../utils/localMirrorBridge.js";
 import { buildSevenDayPlanIcs } from "../../utils/nhanTuongCalendar.js";
 import { shareOrDownloadMirrorCardPng } from "../../utils/nhanTuongCardPng.js";
@@ -37,13 +38,90 @@ import VoiceReadingPrompts from "./VoiceReadingPrompts.vue";
 import VoiceBreathGuide from "./VoiceBreathGuide.vue";
 import NtTrace3LayerDrawer from "./NtTrace3LayerDrawer.vue";
 import FaceIdGuidedScanner from "./FaceIdGuidedScanner.vue";
+import EyeShenMirrorCard from "./EyeShenMirrorCard.vue";
+import BeforeAfterCompareSlider from "./BeforeAfterCompareSlider.vue";
+import Avatar3dGiftStudio from "./Avatar3dGiftStudio.vue";
+import { analyzeEyeShen } from "../../utils/nhanTuongEyeShenAnalyzer.js";
+import { buildDeepPortrait0069 } from "../../utils/nhanTuongDeepPortrait0069.js";
+import { listEntries as listVaultEntries, wipeVault as wipeBestFrameVault } from "../../utils/nhanTuongBestFrameVault.js";
 import { currentUser, isAuthenticated, sessionToken } from "../../stores/authStore.js";
 import { activePerson } from "../../stores/userDataStore.js";
 import { useSoulmateProfile } from "../../composables/useSoulmateProfile.js";
 
+const props = defineProps({
+  singleImageTrigger: {
+    type: Number,
+    default: 0,
+  },
+});
+
 const emit = defineEmits(["open-hoi-tu", "report-ready", "update-layer8"]);
 
 const faceScanAdvancedOpen = ref(false);
+const eyeShenDrawerOpen = ref(false);
+const vaultDrawerOpen = ref(false);
+const avatarDrawerOpen = ref(false);
+const vaultConsent = ref(false);
+const vaultEntries = ref([]);
+const lastFace3dFacts = ref(null);
+const lastFace3dRawMetrics = ref(null);
+const lastFace3dEyeShen = ref(null);
+const lastFace3dSummary = ref(null);
+const deepPortrait = ref(null);
+const clampUnit = (v) => (Number.isFinite(v) ? Math.max(0, Math.min(1, v)) : null);
+const eyeShenAnalysis = computed(() => {
+  if (lastFace3dEyeShen.value) return lastFace3dEyeShen.value;
+  const m = lastFace3dRawMetrics.value;
+  if (m && typeof m === "object") {
+    const leftOpen = clampUnit(m.khe_mat?.leftOpenRatio !== undefined ? m.khe_mat.leftOpenRatio / 0.42 : null);
+    const rightOpen = clampUnit(m.khe_mat?.rightOpenRatio !== undefined ? m.khe_mat.rightOpenRatio / 0.42 : null);
+    const hasLight = m.khi_sac_dong?.available === true;
+    const bright = hasLight ? clampUnit(m.khi_sac_dong.brightness !== undefined ? m.khi_sac_dong.brightness / 255 : null) : null;
+    const contrast = hasLight ? clampUnit(m.khi_sac_dong.contrast !== undefined ? m.khi_sac_dong.contrast / 100 : null) : null;
+    const lidTension = m.co_bieu_cam_52?.available === true
+      ? clampUnit(m.co_bieu_cam_52.tensionScore !== undefined ? m.co_bieu_cam_52.tensionScore / 100 : null)
+      : null;
+    const input = {
+      // Giữ trung thực chế độ ảnh tĩnh (trần 65%) cho tới khi có chuỗi nhịp chớp & tâm nhìn động.
+      mode: "single_image_static",
+    };
+    if (leftOpen !== null) input.leftEyeOpenness = leftOpen;
+    if (rightOpen !== null) input.rightEyeOpenness = rightOpen;
+    if (lidTension !== null) input.lidTension = lidTension;
+    if (bright !== null) {
+      input.leftEyeBrightness = bright;
+      input.rightEyeBrightness = bright;
+    }
+    if (contrast !== null) input.scleraContrast = contrast;
+    return analyzeEyeShen(input);
+  }
+  return analyzeEyeShen({ mode: "single_image_static" });
+});
+
+async function refreshVaultEntries() {
+  try {
+    const res = await listVaultEntries();
+    vaultEntries.value = Array.isArray(res) ? res : [];
+  } catch {
+    vaultEntries.value = [];
+  }
+}
+
+async function onVaultToggle(ev) {
+  vaultDrawerOpen.value = Boolean(ev?.target?.open);
+  if (vaultDrawerOpen.value) {
+    await refreshVaultEntries();
+  }
+}
+
+async function onVaultWipe() {
+  try {
+    await wipeBestFrameVault();
+  } catch {
+    /* bỏ qua khi môi trường không hỗ trợ IndexedDB */
+  }
+  vaultEntries.value = [];
+}
 const numericPersonId = computed(() => {
   const raw = activePerson.value?.id;
   if (typeof raw === "number" && Number.isInteger(raw) && raw > 0) return raw;
@@ -63,6 +141,16 @@ const soulmateProfile = useSoulmateProfile({
 
 async function onFaceScanComplete(payload) {
   if (!payload || typeof payload !== "object") return;
+  if (payload.mode === "3d_478" && payload.astFacts3d?.face3d?.available) {
+    lastFace3dFacts.value = payload.astFacts3d;
+    lastFace3dRawMetrics.value = payload.metrics18 || null;
+    lastFace3dEyeShen.value = payload.eyeShen || null;
+    lastFace3dSummary.value = {
+      frameCount: Number(payload.frameCount) || 0,
+      confidence: String(payload.confidence || "trung_binh"),
+      symmetryScore: Number(payload.metrics18?.can_xung_3d?.score) || 0,
+    };
+  }
   if (payload.layer8Payload) {
     emit("update-layer8", payload.layer8Payload);
     await soulmateProfile.saveLayer("body_mirror", payload.layer8Payload, {
@@ -109,9 +197,13 @@ let cameraStream = null;
 let cameraSession = 0;
 let isUnmounted = false;
 
-const LOCAL_AST_CARDS = Array.isArray(localAstPack?.cards) ? localAstPack.cards : [];
+const LOCAL_AST_CARDS = [
+  ...(Array.isArray(localAstPack?.cards) ? localAstPack.cards : []),
+  ...(Array.isArray(face3dAstPack?.cards) ? face3dAstPack.cards : []),
+];
 const STATION_BADGE_LABELS = Object.freeze({
   face: "Mặt",
+  face_3d: "Mặt 3D",
   palm: "Chỉ tay",
   fp: "Vân tay",
   voice: "Thanh âm",
@@ -777,8 +869,12 @@ function generateLocalReport() {
   if (parsedBreathRate !== null) {
     localFactsInput.breathRatePerMin = parsedBreathRate;
   }
+  if (lastFace3dFacts.value?.face3d?.available) {
+    localFactsInput.face3dFacts = lastFace3dFacts.value;
+  }
   const localFacts = buildLocalStationFacts(localFactsInput);
-  reportAstCards.value = matchLocalStationCards(LOCAL_AST_CARDS, localFacts, 6);
+  const astLimit = lastFace3dFacts.value?.face3d?.available ? 10 : 6;
+  reportAstCards.value = matchLocalStationCards(LOCAL_AST_CARDS, localFacts, astLimit);
 
   const built = buildThreeLayer2027Report({
     faceResult,
@@ -801,6 +897,22 @@ function generateLocalReport() {
 
   reportStationFlags.value = { ...stationReady.value };
   report.value = built;
+  deepPortrait.value = buildDeepPortrait0069({
+    metrics18: lastFace3dRawMetrics.value,
+    eyeShen: eyeShenAnalysis.value,
+    posRppg: null,
+    hand3d: null,
+    faceResult,
+    palmResult,
+    voiceMetrics: voiceMetrics.value,
+    voiceTone: voiceTone.value,
+    breathRatePerMin: parsedBreathRate,
+    sleepHours: sleepHours.value,
+    stressLevel: stressLevel.value,
+    postureSteady: postureSteady.value,
+    manualFpPattern: manualFpPattern.value,
+    manualPalmShape: manualPalmShape.value,
+  });
   doneHabits.value = [];
   sentToHoiTu.value = false;
   clearAllLocalBuffers();
@@ -998,6 +1110,11 @@ function resetEverything() {
   cancelLocalVoiceMeter();
   clearAllLocalBuffers();
   clearLocalMirrorSummary();
+  lastFace3dFacts.value = null;
+  lastFace3dRawMetrics.value = null;
+  lastFace3dEyeShen.value = null;
+  lastFace3dSummary.value = null;
+  deepPortrait.value = null;
   resetFaceFrame();
   resetPalmFrame();
   palmHand.value = "";
@@ -1117,6 +1234,7 @@ onBeforeUnmount(() => {
     <!-- Trạm 1: Khuôn mặt (Face-ID Oval 32 vạch sáng · chỉnh tay cất gọn trong ngăn nâng cao) -->
     <div v-show="activeStation === 'face'" class="lsm-station">
       <FaceIdGuidedScanner
+        :single-image-trigger="props.singleImageTrigger"
         @scan-complete="onFaceScanComplete"
         @fallback-manual="faceScanAdvancedOpen = true"
       />
@@ -1243,6 +1361,37 @@ onBeforeUnmount(() => {
           </p>
         </div>
       </div>
+        </div>
+      </details>
+
+      <details class="lsm-advanced-drawer" :open="eyeShenDrawerOpen" data-test="lsm-eyeshen-drawer" @toggle="eyeShenDrawerOpen = $event.target.open">
+        <summary>Nhãn Thần 4 chiều (tham khảo Băng Giám · tách rõ ảnh tĩnh &amp; đa khung)</summary>
+        <div v-if="eyeShenDrawerOpen" class="lsm-advanced-body">
+          <EyeShenMirrorCard :analysis="eyeShenAnalysis" />
+        </div>
+      </details>
+
+      <details class="lsm-advanced-drawer" :open="vaultDrawerOpen" data-test="lsm-vault-drawer" @toggle="onVaultToggle">
+        <summary>So sánh Trước / Sau theo tiết khí (két mã hóa tại máy · mặc định tắt)</summary>
+        <div v-if="vaultDrawerOpen" class="lsm-advanced-body">
+          <BeforeAfterCompareSlider
+            :entries="vaultEntries"
+            :vault-count="vaultEntries.length"
+            :initial-consent="vaultConsent"
+            @update:consent="vaultConsent = Boolean($event)"
+            @wipe-vault="onVaultWipe"
+          />
+        </div>
+      </details>
+
+      <details class="lsm-advanced-drawer" :open="avatarDrawerOpen" data-test="lsm-avatar-drawer" @toggle="avatarDrawerOpen = $event.target.open">
+        <summary>Quà tặng Avatar 3D Ngũ Hành (xuất thẻ PNG 1080×1350 tại máy)</summary>
+        <div v-if="avatarDrawerOpen" class="lsm-advanced-body">
+          <Avatar3dGiftStudio
+            :source-mode="lastFace3dSummary ? 'multi_angle_5' : 'single_image_static'"
+            :symmetry-score="lastFace3dSummary?.symmetryScore ?? null"
+            @close="avatarDrawerOpen = false"
+          />
         </div>
       </details>
     </div>
@@ -1599,6 +1748,26 @@ onBeforeUnmount(() => {
         </div>
       </div>
 
+      <div v-if="deepPortrait?.sections?.length" class="lsm-deep-portrait" data-test="deep-portrait-0069">
+        <div class="lsm-dp-head">
+          <strong>Chân Dung Thực Chứng 6 Phần</strong>
+          <span class="lsm-dp-badge">{{ deepPortrait.modeLabelVi }}</span>
+        </div>
+        <div class="lsm-dp-grid">
+          <section v-for="sec in deepPortrait.sections" :key="sec.id" class="lsm-dp-card">
+            <div class="lsm-dp-title-row">
+              <h4>{{ sec.titleVi }}</h4>
+              <span class="lsm-dp-weight">{{ sec.weightLabel }}</span>
+            </div>
+            <p class="lsm-dp-lead">{{ sec.leadVi }}</p>
+            <p v-for="(para, pi) in sec.paragraphs" :key="pi" class="lsm-dp-para">{{ para }}</p>
+            <div v-if="sec.cues?.length" class="lsm-dp-cues">
+              <span v-for="cue in sec.cues" :key="cue" class="lsm-dp-cue">{{ cue }}</span>
+            </div>
+          </section>
+        </div>
+      </div>
+
       <details v-if="reportAstCards.length" class="lsm-ast-details lsm-no-print">
         <summary class="lsm-ast-summary">
           Gợi ý đối chiếu cổ học & khoa học theo trạm ({{ reportAstCards.length }} mục)
@@ -1642,6 +1811,84 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
+.lsm-deep-portrait {
+  margin: 12px 0;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--read-border-strong, rgba(232, 190, 90, 0.3));
+  background: var(--read-bg-soft, #16110d);
+}
+.lsm-dp-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 10px;
+  font-size: calc(0.96rem * var(--reading-scale, 1));
+  color: var(--read-han, #e8be5a);
+}
+.lsm-dp-badge {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: calc(0.75rem * var(--reading-scale, 1));
+  border: 1px solid var(--read-jade-soft, #9ecbb3);
+  color: var(--read-jade-soft, #9ecbb3);
+}
+.lsm-dp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 10px;
+}
+.lsm-dp-card {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--read-border, rgba(232, 190, 90, 0.22));
+  background: var(--read-surface, #1c1611);
+}
+.lsm-dp-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px;
+}
+.lsm-dp-title-row h4 {
+  margin: 0;
+  font-size: calc(0.88rem * var(--reading-scale, 1));
+  color: var(--read-text, #f0e6d5);
+}
+.lsm-dp-weight {
+  font-size: calc(0.75rem * var(--reading-scale, 1));
+  color: var(--read-han, #e8be5a);
+  font-weight: 600;
+}
+.lsm-dp-lead {
+  margin: 4px 0 6px;
+  font-size: calc(0.78rem * var(--reading-scale, 1));
+  color: var(--read-text-soft, #e0d2bc);
+  font-style: italic;
+}
+.lsm-dp-para {
+  margin: 0 0 6px;
+  font-size: calc(0.84rem * var(--reading-scale, 1));
+  line-height: 1.5;
+  color: var(--read-text, #f0e6d5);
+}
+.lsm-dp-cues {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 6px;
+}
+.lsm-dp-cue {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: calc(0.75rem * var(--reading-scale, 1));
+  background: var(--read-bg-soft, #16110d);
+  border: 1px solid var(--read-border, rgba(232, 190, 90, 0.22));
+  color: var(--read-text-soft, #e0d2bc);
+}
 .lsm-shell {
   background: var(--read-note-bg, #fffdf9);
   color: var(--read-text, #1f1b16);
@@ -1992,6 +2239,24 @@ onBeforeUnmount(() => {
   .lsm-warn,
   .lsm-ok {
     display: none !important;
+  }
+  .lsm-deep-portrait,
+  .lsm-dp-card {
+    background: #fff !important;
+    color: #1f1b16 !important;
+    border: 1px solid #d1c7b7 !important;
+    break-inside: avoid;
+  }
+  .lsm-dp-head,
+  .lsm-dp-title-row h4,
+  .lsm-dp-weight,
+  .lsm-dp-lead,
+  .lsm-dp-para,
+  .lsm-dp-badge,
+  .lsm-dp-cue {
+    color: #1f1b16 !important;
+    background: transparent !important;
+    border-color: #d1c7b7 !important;
   }
   .lsm-shell {
     border: none !important;

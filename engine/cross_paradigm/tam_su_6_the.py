@@ -1721,7 +1721,12 @@ def resolve_tam_su_card(
     lap_xuan_dt = _lap_xuan_local(ref_year, tz_name)
 
     birth_dt_str, birth_date = _parse_birth_datetime(birth_datetime_local, raw_tz)
-    birth_year = birth_date.year if birth_date is not None else None
+    # Trạch Nhật so tuổi theo trụ năm tiết khí Lập Xuân (khớp Bát Tự, tránh lệch năm dương lịch đầu năm).
+    birth_year = (
+        nam_lap_xuan(gio_lap_la(birth_dt_str, tz_name))
+        if birth_dt_str is not None
+        else None
+    )
     gender_norm, has_gender = _normalize_gender(gender)
 
     tn = _extract_trach_nhat(as_of_dt.date().isoformat(), birth_year, tz_name)

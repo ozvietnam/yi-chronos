@@ -4,7 +4,7 @@ import { castBatTu, castHaLac, batTuHolistic, batTuLuanGiai, batTuLuuNien, batTu
 import { useActivePersonBirth } from "../stores/useActivePersonBirth.js";
 import ActivePersonBar from "./ActivePersonBar.vue";
 import { saveCasting, activePerson, apiPersons } from "../stores/userDataStore.js";
-import { isAuthenticated } from "../stores/authStore.js";
+import { currentUser, isAuthenticated, sessionToken } from "../stores/authStore.js";
 import HexagramImage from "./HexagramImage.vue";
 import HexagramDetailModal from "./HexagramDetailModal.vue";
 import RefBlock from "./RefBlock.vue";
@@ -22,12 +22,13 @@ import BuKhuyetTang7Card from "./BuKhuyetTang7Card.vue";
 import { useHexagramModal } from "../composables/useHexagramModal";
 import { openConceptPopup } from "../composables/useBatTuConceptPopup.js";
 import { useReadingPrefs } from "../composables/useReadingPrefs.js";
+import { ACTIVE_DILEMMAS, useSoulmateProfile } from "../composables/useSoulmateProfile.js";
 import {
   CONCERN_CHIPS,
   matchesGenderLens,
   useLifeStageGenderLens,
 } from "../composables/useLifeStageGenderLens.js";
-import { muiCua } from "../lib/dongHo.js";
+import { muiCua, resolvePersonTimezone } from "../lib/dongHo.js";
 import { buildPlainBatTuSummary, cachCucDualMetaphor, DUNG_THAN_PLAIN_LABELS, plainThapThan, plainThapThanHint } from "../lib/batTuPlainVi.js";
 
 // ── State ─────────────────────────────────────────────────────────────────────
@@ -145,11 +146,136 @@ const {
   concernOrder,
 } = useLifeStageGenderLens(lensActivePerson);
 
+const PROFILE_CONCERN_TO_CHIP = Object.freeze({
+  mo_rong_lam_an: "su_nghiep",
+  doi_viec: "su_nghiep",
+  giu_an_toan_tien: "tien_bac",
+  go_khuc_mac_tinh_cam: "tinh_cam",
+  huong_di_con_cai: "tinh_cam",
+  hoi_phuc_nang_luong: "suc_khoe",
+  su_nghiep: "su_nghiep",
+  tien_bac: "tien_bac",
+  tinh_cam: "tinh_cam",
+  suc_khoe: "suc_khoe",
+  quyet_dinh: "quyet_dinh",
+});
+
+const CHIP_TO_PROFILE_CONCERN = Object.freeze({
+  su_nghiep: "mo_rong_lam_an",
+  tien_bac: "giu_an_toan_tien",
+  tinh_cam: "go_khuc_mac_tinh_cam",
+  suc_khoe: "hoi_phuc_nang_luong",
+  quyet_dinh: "quyet_dinh",
+});
+
+const DILEMMA_TO_CHIP = Object.freeze({
+  ky_hop_dong: "quyet_dinh",
+  hun_von: "tien_bac",
+  doi_viec: "su_nghiep",
+  mua_nha: "quyet_dinh",
+  tinh_cam: "tinh_cam",
+  can_pin: "suc_khoe",
+});
+
+const PROFILE_CONCERN_LABELS = Object.freeze({
+  mo_rong_lam_an: "Mở rộng làm ăn",
+  doi_viec: "Đổi việc",
+  giu_an_toan_tien: "Giữ an toàn tiền",
+  go_khuc_mac_tinh_cam: "Gỡ khúc mắc tình cảm",
+  huong_di_con_cai: "Hướng đi con cái",
+  hoi_phuc_nang_luong: "Hồi phục năng lượng",
+  su_nghiep: "Sự nghiệp",
+  tien_bac: "Tiền bạc",
+  tinh_cam: "Tình cảm",
+  suc_khoe: "Sức khỏe",
+  quyet_dinh: "Quyết định",
+});
+
+const DILEMMA_LABEL_BY_ID = Object.freeze(
+  Object.fromEntries(ACTIVE_DILEMMAS.map((item) => [item.id, item.label])),
+);
+
+function pickOwn(map, key) {
+  if (typeof key !== "string" || !key) return "";
+  return Object.hasOwn(map, key) ? map[key] : "";
+}
+
+const soulmateUserId = computed(() => {
+  const raw = currentUser.value?.user_id ?? currentUser.value?.id;
+  return raw !== null && raw !== undefined ? raw : "";
+});
+
+const numericPersonId = computed(() => {
+  const raw = activePerson.value?.id;
+  if (typeof raw === "number" && Number.isInteger(raw) && raw > 0) return raw;
+  const s = String(raw ?? "").trim();
+  return /^[1-9]\d*$/.test(s) ? Number(s) : "";
+});
+
+const soulmateProfile = useSoulmateProfile({
+  activePerson,
+  userId: soulmateUserId,
+  personId: numericPersonId,
+  isLoggedIn: isAuthenticated,
+});
+
+const profileLayers = computed(() => {
+  const raw = soulmateProfile.layers.value;
+  return raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
+});
+
+const savedDilemmaLayer = computed(() => {
+  const raw = profileLayers.value.dilemma;
+  return raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
+});
+
+const savedLocationLayer = computed(() => {
+  const raw = profileLayers.value.location;
+  return raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
+});
+
+const savedCalibrationLayer = computed(() => {
+  const raw = profileLayers.value.calibration;
+  return raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
+});
+
+const savedProfileConcernId = computed(() => {
+  const raw = String(savedDilemmaLayer.value.concern || "").trim();
+  return Object.hasOwn(PROFILE_CONCERN_LABELS, raw) ? raw : "";
+});
+
+const savedActiveDilemmaId = computed(() => {
+  const raw = String(savedDilemmaLayer.value.active_dilemma || "").trim();
+  return Object.hasOwn(DILEMMA_LABEL_BY_ID, raw) ? raw : "";
+});
+
+const savedFocusChip = computed(() => (
+  pickOwn(PROFILE_CONCERN_TO_CHIP, savedProfileConcernId.value)
+  || pickOwn(DILEMMA_TO_CHIP, savedActiveDilemmaId.value)
+  || ""
+));
+
+const savedFocusLabel = computed(() => (
+  pickOwn(PROFILE_CONCERN_LABELS, savedProfileConcernId.value)
+  || pickOwn(DILEMMA_LABEL_BY_ID, savedActiveDilemmaId.value)
+  || ""
+));
+
+const hasSavedFocus = computed(() => Boolean(savedProfileConcernId.value || savedActiveDilemmaId.value));
+const hasSavedCalibration = computed(() => Boolean(savedCalibrationLayer.value.outcome));
+const effectiveConcern = computed(() => selectedConcern.value || savedFocusChip.value || "");
+const khayConcernTouchedInSession = ref(false);
+const khaySaveNotice = ref("");
+let khaySaveSeq = 0;
+
 watch(
   () => activePerson.value?.person_key || "",
   () => {
     selectedBirthProvince.value = "";
     selectedConcern.value = "";
+    khayConcernTouchedInSession.value = false;
+    khaySaveSeq += 1;
+    khaySaveNotice.value = "";
   },
 );
 
@@ -167,6 +293,94 @@ const activeTrayProvince = computed(
   () => selectedBirthProvince.value || activeBirthLocation().birthProvince || "",
 );
 
+const hasSavedProvince = computed(() => Boolean(
+  activeTrayProvince.value
+  || savedLocationLayer.value.birth_place
+  || savedLocationLayer.value.living_city,
+));
+
+const showKhayMotCham = computed(() => {
+  if (hasSavedFocus.value && hasSavedProvince.value && hasSavedCalibration.value) return false;
+  if (hasSavedFocus.value && !khayConcernTouchedInSession.value) return false;
+  return true;
+});
+
+function soulmateSaveOptions() {
+  return {
+    userId: soulmateUserId.value,
+    personId: numericPersonId.value,
+    isLoggedIn: isAuthenticated.value,
+    sessionToken: sessionToken.value || "",
+    requireServer: Boolean(isAuthenticated.value && numericPersonId.value),
+  };
+}
+
+function formatKhaySaveError(res) {
+  if (res?.status === 401 || res?.status === 403) {
+    return "Bạn cần đăng nhập lại để lưu lựa chọn vào hồ sơ.";
+  }
+  return "Chưa lưu được lựa chọn vào hồ sơ lúc này, bạn thử lại sau nhé.";
+}
+
+async function persistKhayLayer(ringId, payload) {
+  const seq = (khaySaveSeq += 1);
+  khaySaveNotice.value = "";
+  try {
+    const res = await soulmateProfile.saveLayer(ringId, payload, soulmateSaveOptions());
+    if (seq !== khaySaveSeq) return;
+    if (!res?.ok) {
+      khaySaveNotice.value = formatKhaySaveError(res);
+    }
+  } catch {
+    if (seq !== khaySaveSeq) return;
+    khaySaveNotice.value = formatKhaySaveError({ status: 0 });
+  }
+}
+
+function saveFocusToSoulmate(chipId) {
+  const cleanChip = String(chipId || "").trim();
+  if (!cleanChip) {
+    const existing = savedDilemmaLayer.value;
+    if (!savedActiveDilemmaId.value && !existing.deadline_hint && savedProfileConcernId.value) {
+      soulmateProfile.clearLayer("dilemma");
+    }
+    return;
+  }
+  const mappedConcern = pickOwn(CHIP_TO_PROFILE_CONCERN, cleanChip);
+  if (!mappedConcern) return;
+  const existing = savedDilemmaLayer.value;
+  const payload = { concern: mappedConcern };
+  if (savedActiveDilemmaId.value) payload.active_dilemma = savedActiveDilemmaId.value;
+  if (typeof existing.deadline_hint === "string" && existing.deadline_hint.trim()) {
+    payload.deadline_hint = existing.deadline_hint.trim();
+  }
+  persistKhayLayer("dilemma", payload);
+}
+
+function onKhayConcernChange(nextConcern) {
+  const clean = typeof nextConcern === "string" ? nextConcern.trim() : "";
+  selectedConcern.value = clean;
+  if (clean) khayConcernTouchedInSession.value = true;
+  saveFocusToSoulmate(clean);
+}
+
+function onKhayProvinceChange(nextProvince) {
+  const clean = typeof nextProvince === "string" ? nextProvince.trim() : "";
+  selectedBirthProvince.value = clean;
+  if (!clean || clean === String(savedLocationLayer.value.birth_place || "").trim()) return;
+  persistKhayLayer("location", { ...savedLocationLayer.value, birth_place: clean });
+}
+
+function onKhayFeedbackSaved(event) {
+  const outcome = event?.outcome;
+  if (outcome !== "dung" && outcome !== "chua_khop") return;
+  const payload = { outcome };
+  if (typeof savedCalibrationLayer.value.note === "string" && savedCalibrationLayer.value.note.trim()) {
+    payload.note = savedCalibrationLayer.value.note.trim();
+  }
+  persistKhayLayer("calibration", payload);
+}
+
 function onKhaySavePerson(patch) {
   if (!patch || typeof patch !== "object") return;
   if (typeof patch.concern === "string") selectedConcern.value = patch.concern;
@@ -174,7 +388,33 @@ function onKhaySavePerson(patch) {
 }
 
 const TANG7_MAX_COMPANIONS = 12;
-const TANG7_DATE_RE = /^\d{4}-\d{2}-\d{2}/;
+const TANG7_DATE_RE =
+  /^\d{4}-\d{2}-\d{2}(?:[T ]\d{2}:\d{2}(?::\d{2}(?:\.\d{1,6})?)?(?:Z|[+-]\d{2}:?\d{2})?)?$/;
+
+function isValidTang7Birth(rawBirth) {
+  if (!rawBirth || rawBirth.length > 40 || !TANG7_DATE_RE.test(rawBirth)) return false;
+  const year = Number(rawBirth.slice(0, 4));
+  const month = Number(rawBirth.slice(5, 7));
+  const day = Number(rawBirth.slice(8, 10));
+  if (year < 1900 || year > 2100 || month < 1 || month > 12 || day < 1 || day > 31) return false;
+  const probe = new Date(Date.UTC(year, month - 1, day));
+  if (
+    probe.getUTCFullYear() !== year
+    || probe.getUTCMonth() + 1 !== month
+    || probe.getUTCDate() !== day
+  ) {
+    return false;
+  }
+  if (rawBirth.length > 10) {
+    const hh = Number(rawBirth.slice(11, 13));
+    const mm = Number(rawBirth.slice(14, 16));
+    const ss = rawBirth.charAt(16) === ":" ? Number(rawBirth.slice(17, 19)) : 0;
+    if (hh > 23 || mm > 59 || ss > 59) return false;
+    const offsetMatch = rawBirth.match(/([+-])(\d{2}):?(\d{2})$/);
+    if (offsetMatch && (Number(offsetMatch[2]) > 23 || Number(offsetMatch[3]) > 59)) return false;
+  }
+  return true;
+}
 const TANG7_RELATION_MAP = Object.freeze({
   spouse: "spouse",
   wife: "spouse",
@@ -204,6 +444,13 @@ const TANG7_GENDER_MAP = Object.freeze({
 });
 const tang7Open = ref(false);
 
+watch(batTuData, (val) => {
+  if (!val) tang7Open.value = false;
+});
+watch(() => activePerson.value?.person_key || "", () => {
+  tang7Open.value = false;
+});
+
 const tang7SelfProfile = computed(() => {
   const birth = String(inputBirth.value || "").trim();
   if (!birth) return null;
@@ -226,12 +473,15 @@ const tang7Companions = computed(() => {
     const relation = TANG7_RELATION_MAP[rawRel];
     if (!relation) continue;
     const rawBirth = String(person.birth_datetime_local || person.birth_date || "").trim();
-    if (!rawBirth || rawBirth.length > 40 || !TANG7_DATE_RE.test(rawBirth)) continue;
-    const tz = String(person.timezone || "").trim();
+    if (!isValidTang7Birth(rawBirth)) continue;
+    const rawTz = typeof person.timezone === "string" ? person.timezone.trim() : "";
+    const normalizedPerson = rawTz && rawTz.length <= 64
+      ? { ...person, timezone: rawTz }
+      : { ...person, timezone: "" };
     const item = {
       relation,
       birth_datetime_local: rawBirth,
-      timezone: tz && tz.length <= 64 ? tz : (muiCua(rawBirth) || inputTimezone.value),
+      timezone: resolvePersonTimezone(normalizedPerson, rawBirth) || inputTimezone.value,
     };
     const rawGender = String(person.gender || "").normalize("NFC").trim().toLowerCase();
     const gender = TANG7_GENDER_MAP[rawGender];
@@ -240,6 +490,14 @@ const tang7Companions = computed(() => {
     if (out.length >= TANG7_MAX_COMPANIONS) break;
   }
   return out;
+});
+
+const tang7SummaryLabel = computed(() => {
+  const count = tang7Companions.value.length;
+  if (count > 0) {
+    return `Người thương, Con cái & Cộng sự (Đã kết nối ${count} hồ sơ · Tầng 7)`;
+  }
+  return "Người thương, Con cái & Cộng sự (Tầng 7)";
 });
 
 const SAMPLE_SPACE_LABELS = Object.freeze({
@@ -465,6 +723,7 @@ async function castAll() {
   loading.value = true;
   errorMsg.value = "";
   batTuData.value = null;
+  tang7Open.value = false;
   haLacData.value = null;
   holisticData.value = null;
   copyTuTruStatus.value = "";
@@ -523,6 +782,7 @@ async function castAll() {
 
 function reset() {
   batTuData.value = null;
+  tang7Open.value = false;
   haLacData.value = null;
   holisticData.value = null;
   holisticSeq += 1;
@@ -1160,7 +1420,7 @@ const caiToiDrawerTitle = computed(() => {
   const cc = batTuData.value?.cach_cuc?.cach_name
     ? String(batTuData.value.cach_cuc.cach_name).replace(/\s*\([^)]*\)\s*$/, "")
     : "";
-  const concernLabel = CONCERN_LABEL_BY_ID[selectedConcern.value] || "";
+  const concernLabel = CONCERN_LABEL_BY_ID[effectiveConcern.value] || "";
   if (concernLabel) return `Cái Tôi (${dm?.stem || "Nhật Chủ"}) · ưu tiên ${concernLabel}`;
   if (dm?.stem) return `Cái Tôi: ${dm.stem} (${dm.element || ""})${cc ? ` · ${cc}` : ""}`.trim();
   return "Truy xuất 3 lớp cho lá số Bát Tự";
@@ -1176,7 +1436,7 @@ const caiToiDrawerSummary = computed(() => {
 
 const caiToiDrawerHint = computed(() => {
   const dt = batTuData.value?.dung_than;
-  const concernLabel = CONCERN_LABEL_BY_ID[selectedConcern.value] || "";
+  const concernLabel = CONCERN_LABEL_BY_ID[effectiveConcern.value] || "";
   const dungText = dt?.dung_than_element ? `Hành giữ nhịp cân bằng chính là ${dt.dung_than_element}` : "";
   const hyText = dt?.hy_than_element ? `hỗ trợ bởi ${dt.hy_than_element}` : "";
   const base = [dungText, hyText].filter(Boolean).join(", ");
@@ -1288,7 +1548,7 @@ const priorityTopicOrder = computed(() => {
   const base = Array.isArray(concernOrder.value) && concernOrder.value.length
     ? concernOrder.value
     : ["su_nghiep", "tien_bac", "tinh_cam", "suc_khoe", "quyet_dinh"];
-  const picked = selectedConcern.value;
+  const picked = effectiveConcern.value;
   if (picked && base.includes(picked)) {
     return [picked, ...base.filter((id) => id !== picked)];
   }
@@ -1537,6 +1797,19 @@ const doiGio1943Note = computed(() => {
           </p>
         </header>
 
+        <p
+          v-if="hasSavedFocus"
+          class="bt-saved-focus-badge"
+          role="status"
+          data-test="battu-saved-focus-badge"
+        >
+          <span class="bt-saved-focus-mark">✓ Đã ghi nhớ trọng tâm</span>
+          <span v-if="savedFocusLabel" class="bt-saved-focus-label">· {{ savedFocusLabel }}</span>
+          <span v-if="!showKhayMotCham" class="bt-saved-focus-hint">
+            — đổi lại trong Sổ tay Hồ sơ Tri Kỷ
+          </span>
+        </p>
+
         <ul class="bt-stage-priorities" data-test="battu-stage-priorities">
           <li v-for="item in lifeLens.priorities" :key="item">{{ item }}</li>
         </ul>
@@ -1567,20 +1840,35 @@ const doiGio1943Note = computed(() => {
           :timezone="inputTimezone"
           :birth-province="activeTrayProvince"
           :birth-longitude="activeBirthLocation().birthLongitude"
-          :concern="selectedConcern"
+          :concern="effectiveConcern"
           :life-stage="lifeStage"
         />
 
         <KhayMotCham
+          v-if="showKhayMotCham"
           :active-person="lensActivePerson"
-          :concern="selectedConcern"
+          :user-id="soulmateUserId"
+          :person-id="numericPersonId"
+          :is-logged-in="isAuthenticated"
+          :concern="effectiveConcern"
           :birth-province="activeTrayProvince"
           domain="tong_quan"
+          :show-feedback="!hasSavedCalibration"
           :hide-answered="false"
           :on-save-person="onKhaySavePerson"
-          @update:concern="selectedConcern = $event"
-          @update:birth-province="selectedBirthProvince = $event"
+          @update:concern="onKhayConcernChange"
+          @update:birth-province="onKhayProvinceChange"
+          @feedback-saved="onKhayFeedbackSaved"
         />
+        <p
+          v-if="khaySaveNotice"
+          class="bt-khay-save-notice"
+          role="status"
+          aria-live="polite"
+          data-test="battu-khay-save-notice"
+        >
+          {{ khaySaveNotice }}
+        </p>
 
         <TamSuSauTheCard
           :birth-datetime-local="inputBirth"
@@ -1591,10 +1879,11 @@ const doiGio1943Note = computed(() => {
         <details
           class="bt-tang7-details"
           data-test="battu-tang7-details"
+          :open="tang7Open"
           @toggle="tang7Open = Boolean($event.currentTarget?.open)"
         >
           <summary class="bt-tang7-summary">
-            Người thương, Con cái &amp; Cộng sự (Tầng 7)
+            {{ tang7SummaryLabel }}
           </summary>
           <div class="bt-tang7-body">
             <BuKhuyetTang7Card
@@ -5756,6 +6045,43 @@ const doiGio1943Note = computed(() => {
   color: var(--read-note-accent);
   font-size: calc(12px * var(--reading-scale, 1));
   line-height: 1.35;
+}
+.bt-saved-focus-badge {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--read-border);
+  background: var(--read-note-bg);
+  color: var(--read-note-accent);
+  font-size: calc(13px * var(--reading-scale, 1));
+  line-height: 1.4;
+  min-width: 0;
+}
+.bt-saved-focus-mark {
+  font-weight: 700;
+}
+.bt-saved-focus-label {
+  color: var(--read-text);
+  font-weight: 500;
+}
+.bt-saved-focus-hint {
+  color: var(--read-text-dim);
+  font-weight: 400;
+}
+.bt-khay-save-notice {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--read-border-strong);
+  background: var(--read-bg-soft);
+  color: var(--read-vermilion-text);
+  font-size: calc(13px * var(--reading-scale, 1));
+  line-height: 1.4;
+  min-width: 0;
 }
 .bt-stage-priorities {
   list-style: none;

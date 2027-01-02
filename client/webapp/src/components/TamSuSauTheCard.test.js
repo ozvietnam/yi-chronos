@@ -9,6 +9,8 @@ import {
   resetSoulmateStateForTest,
   useSoulmateProfile,
 } from "../composables/useSoulmateProfile.js";
+import { currentUser, sessionToken } from "../stores/authStore.js";
+import { apiActivePersonKey, apiPersons } from "../stores/userDataStore.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const mountedApps = [];
@@ -87,6 +89,10 @@ afterEach(() => {
     entry.app.unmount();
     entry.host.remove();
   }
+  currentUser.value = null;
+  sessionToken.value = null;
+  apiPersons.value = [];
+  apiActivePersonKey.value = null;
   resetSoulmateStateForTest();
   document.body.innerHTML = "";
   vi.useRealTimers();
@@ -507,6 +513,326 @@ describe("TamSuSauTheCard (Bee 30, decisions/0062)", () => {
     const stored = JSON.parse(localStorage.getItem(`${STORAGE_PREFIX}guest`));
     expect(stored.dilemma).toEqual({ concern: "doi_viec", active_dilemma: "hun_von" });
     expect(sessionStorage.length).toBe(0);
+  });
+
+  it("đã đăng nhập + PATCH /layer trả 404/405/lỗi mạng → khóa requireServer, không ghi localStorage và không hiện badge giả (Bee 46)", async () => {
+    const scenarios = [
+      { label: "404", impl: async () => makeResponse({ ok: false, status: 404 }) },
+      { label: "405", impl: async () => makeResponse({ ok: false, status: 405 }) },
+      { label: "network", impl: async () => { throw new TypeError("Failed to fetch"); } },
+    ];
+
+    for (const sc of scenarios) {
+      resetSoulmateStateForTest();
+      localStorage.clear();
+      const layerCalls = [];
+      const person = { id: 42, person_key: "p42", relationship: "self", layers_json: {} };
+
+      vi.spyOn(globalThis, "fetch").mockImplementation(async (url, opts) => {
+        const s = String(url);
+        if (s.includes("/api/auth/my/persons/42/layer") && opts?.method === "PATCH") {
+          layerCalls.push({ url: s, method: opts.method, headers: opts.headers, credentials: opts.credentials, body: opts.body });
+          return sc.impl();
+        }
+        if (s.includes("/api/auth/my/persons")) {
+          return makeResponse({ jsonImpl: async () => ({ status: "ok", persons: [person] }) });
+        }
+        if (s.includes("/tam-su-6-the/cards")) {
+          return makeResponse({ jsonImpl: async () => ({ cards: SAMPLE_CARDS, zero_llm: true }) });
+        }
+        if (s.endsWith("/api/cross-paradigm/tam-su-6-the") && opts?.method === "POST") {
+          return makeResponse({ jsonImpl: async () => SAMPLE_RESULT });
+        }
+        return makeResponse({ ok: false, status: 404 });
+      });
+
+      currentUser.value = { user_id: 99 };
+      sessionToken.value = `tok-${sc.label}`;
+      await flush();
+      apiPersons.value = [person];
+      apiActivePersonKey.value = "p42";
+      await nextTick();
+
+      const { host, app } = mountCard({
+        birthDatetimeLocal: "1992-07-24T14:30:00",
+        gender: "nữ",
+      });
+      await flush();
+
+      host.querySelector('[data-card-id="mo_rong_lam_an"]').click();
+      await flush();
+
+      expect(layerCalls, sc.label).toHaveLength(1);
+      expect(layerCalls[0].method, sc.label).toBe("PATCH");
+      expect(layerCalls[0].credentials, sc.label).toBe("include");
+      expect(layerCalls[0].headers["X-Session-Token"], sc.label).toBe(`tok-${sc.label}`);
+      expect(JSON.parse(layerCalls[0].body), sc.label).toEqual({
+        layer: "dilemma",
+        data: { concern: "mo_rong_lam_an" },
+      });
+
+      const soulmateKeys = Object.keys(localStorage).filter((k) => k.startsWith(STORAGE_PREFIX));
+      expect(soulmateKeys, sc.label).toEqual([]);
+      expect(host.querySelector('[data-test="ts6-saved-badge"]'), sc.label).toBeNull();
+      expect(host.querySelector('[data-test="ts6-card-grid"]'), sc.label).not.toBeNull();
+      expect(host.querySelector('[data-test="ts6-result-panel"]')?.textContent, sc.label).toContain("đi từng bước chắc tay");
+
+      app.unmount();
+      host.remove();
+      mountedApps.pop();
+      currentUser.value = null;
+      sessionToken.value = null;
+      apiPersons.value = [];
+      apiActivePersonKey.value = null;
+      vi.restoreAllMocks();
+    }
+  });
+
+  it("đã đăng nhập + PATCH /layer trả 200 → gửi đúng dilemma bảo toàn active_dilemma/deadline_hint và hiện badge đã lưu", async () => {
+    const layerCalls = [];
+    const person = {
+      id: 42,
+      person_key: "p42",
+      relationship: "self",
+      layers_json: {
+        dilemma: {
+          active_dilemma: "hun_von",
+          deadline_hint: "Q2 2027",
+        },
+      },
+    };
+
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (url, opts) => {
+      const s = String(url);
+      if (s.includes("/api/auth/my/persons/42/layer") && opts?.method === "PATCH") {
+        const parsed = JSON.parse(opts.body || "{}");
+        layerCalls.push({ url: s, method: opts.method, headers: opts.headers, body: parsed });
+        return makeResponse({
+          jsonImpl: async () => ({
+            status: "ok",
+            layers: { dilemma: parsed.data },
+          }),
+        });
+      }
+      if (s.includes("/api/auth/my/persons")) {
+        return makeResponse({ jsonImpl: async () => ({ status: "ok", persons: [person] }) });
+      }
+      if (s.includes("/tam-su-6-the/cards")) {
+        return makeResponse({ jsonImpl: async () => ({ cards: SAMPLE_CARDS, zero_llm: true }) });
+      }
+      if (s.endsWith("/api/cross-paradigm/tam-su-6-the") && opts?.method === "POST") {
+        return makeResponse({ jsonImpl: async () => SAMPLE_RESULT });
+      }
+      return makeResponse({ ok: false, status: 404 });
+    });
+
+    currentUser.value = { user_id: 99 };
+    sessionToken.value = "tok-ok";
+    await flush();
+    apiPersons.value = [person];
+    apiActivePersonKey.value = "p42";
+    await nextTick();
+
+    const { host } = mountCard({
+      birthDatetimeLocal: "1992-07-24T14:30:00",
+      gender: "nữ",
+    });
+    await flush();
+
+    host.querySelector('[data-card-id="mo_rong_lam_an"]').click();
+    await flush();
+
+    expect(layerCalls).toHaveLength(1);
+    expect(layerCalls[0].method).toBe("PATCH");
+    expect(layerCalls[0].headers["X-Session-Token"]).toBe("tok-ok");
+    expect(layerCalls[0].body).toEqual({
+      layer: "dilemma",
+      data: {
+        concern: "mo_rong_lam_an",
+        active_dilemma: "hun_von",
+        deadline_hint: "Q2 2027",
+      },
+    });
+    expect(host.querySelector('[data-test="ts6-saved-badge"]')?.textContent).toContain("✓ Đã lưu vào hồ sơ");
+  });
+
+  it("đã đăng nhập nhưng thiếu personId số (persisted='memory') → không ghi localStorage và không bật badge Đã lưu giả", async () => {
+    const layerCalls = [];
+    const person = { id: "temp-draft", person_key: "temp-draft", relationship: "self", layers_json: {} };
+
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (url, opts) => {
+      const s = String(url);
+      if (s.includes("/api/auth/my/persons/") && s.endsWith("/layer")) {
+        layerCalls.push(s);
+        return makeResponse({ ok: false, status: 404 });
+      }
+      if (s.includes("/api/auth/my/persons")) {
+        return makeResponse({ jsonImpl: async () => ({ status: "ok", persons: [person] }) });
+      }
+      if (s.includes("/tam-su-6-the/cards")) {
+        return makeResponse({ jsonImpl: async () => ({ cards: SAMPLE_CARDS, zero_llm: true }) });
+      }
+      if (s.endsWith("/api/cross-paradigm/tam-su-6-the") && opts?.method === "POST") {
+        return makeResponse({ jsonImpl: async () => SAMPLE_RESULT });
+      }
+      return makeResponse({ ok: false, status: 404 });
+    });
+
+    currentUser.value = { user_id: 99 };
+    sessionToken.value = "tok-mem";
+    await flush();
+    apiPersons.value = [person];
+    apiActivePersonKey.value = "temp-draft";
+    await nextTick();
+
+    const { host } = mountCard();
+    await flush();
+
+    host.querySelector('[data-card-id="doi_viec"]').click();
+    await flush();
+
+    expect(layerCalls).toEqual([]);
+    const soulmateKeys = Object.keys(localStorage).filter((k) => k.startsWith(STORAGE_PREFIX));
+    expect(soulmateKeys).toEqual([]);
+    expect(host.querySelector('[data-test="ts6-saved-badge"]')).toBeNull();
+    expect(host.querySelector('[data-test="ts6-result-panel"]')?.textContent).toContain("đi từng bước chắc tay");
+  });
+
+  it("đổi activePerson sang hồ sơ khác chưa có savedCardId khi POST đang bay → 0 PATCH /layer và 0 ghi localStorage sang hồ sơ mới (Bee 48)", async () => {
+    const layerCalls = [];
+    let resolvePost;
+    const deferredPost = new Promise((resolve) => {
+      resolvePost = resolve;
+    });
+    const personA = { id: 42, person_key: "p42", relationship: "self", layers_json: {} };
+    const personB = { id: 77, person_key: "p77", relationship: "partner", layers_json: {} };
+
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (url, opts) => {
+      const s = String(url);
+      if (s.includes("/api/auth/my/persons/") && s.endsWith("/layer") && opts?.method === "PATCH") {
+        layerCalls.push({ url: s, body: opts.body });
+        return makeResponse({ jsonImpl: async () => ({ status: "ok", layers: {} }) });
+      }
+      if (s.includes("/api/auth/my/persons")) {
+        return makeResponse({ jsonImpl: async () => ({ status: "ok", persons: [personA, personB] }) });
+      }
+      if (s.includes("/tam-su-6-the/cards")) {
+        return makeResponse({ jsonImpl: async () => ({ cards: SAMPLE_CARDS, zero_llm: true }) });
+      }
+      if (s.endsWith("/api/cross-paradigm/tam-su-6-the") && opts?.method === "POST") {
+        return deferredPost;
+      }
+      return makeResponse({ ok: false, status: 404 });
+    });
+
+    currentUser.value = { user_id: 99 };
+    sessionToken.value = "tok-snap";
+    await flush();
+    apiPersons.value = [personA, personB];
+    apiActivePersonKey.value = "p42";
+    await nextTick();
+
+    const { host } = mountCard();
+    await flush();
+
+    host.querySelector('[data-card-id="mo_rong_lam_an"]').click();
+    await flush(2);
+
+    // Đang chờ POST: đổi sang hồ sơ B cũng chưa có savedCardId
+    apiActivePersonKey.value = "p77";
+    await nextTick();
+
+    resolvePost(makeResponse({ jsonImpl: async () => SAMPLE_RESULT }));
+    await flush();
+
+    expect(layerCalls).toEqual([]);
+    const soulmateKeys = Object.keys(localStorage).filter((k) => k.startsWith(STORAGE_PREFIX));
+    expect(soulmateKeys).toEqual([]);
+    expect(sessionStorage.length).toBe(0);
+    expect(host.querySelector('[data-test="ts6-saved-badge"]')).toBeNull();
+    expect(host.querySelector('[data-test="ts6-result-panel"]')).toBeNull();
+    expect(host.querySelector('[data-test="ts6-card-grid"]')).not.toBeNull();
+  });
+
+  it("đã đăng nhập nhưng thiếu personId số (mem: RAM-only) và existing.concern === cleanId → không bật badge Đã lưu giả (Bee 48)", async () => {
+    vi.useFakeTimers();
+    const ramLayerCalls = [];
+    let postCalls = 0;
+    const personDb = { id: 42, person_key: "p42", relationship: "self", layers_json: {} };
+    const personRam = {
+      id: "temp-draft",
+      person_key: "temp-draft",
+      relationship: "partner",
+      layers_json: { dilemma: { concern: "doi_viec" } },
+    };
+
+    const flushMicrotasks = async (times = 8) => {
+      for (let i = 0; i < times; i += 1) {
+        await Promise.resolve();
+        await nextTick();
+      }
+    };
+
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (url, opts) => {
+      const s = String(url);
+      if (s.includes("/api/auth/my/persons/42/layer") && opts?.method === "PATCH") {
+        const parsed = JSON.parse(opts.body || "{}");
+        return makeResponse({ jsonImpl: async () => ({ status: "ok", layers: { dilemma: parsed.data } }) });
+      }
+      if (s.includes("/api/auth/my/persons/") && s.endsWith("/layer")) {
+        ramLayerCalls.push(s);
+        return makeResponse({ ok: false, status: 404 });
+      }
+      if (s.includes("/api/auth/my/persons")) {
+        return makeResponse({ jsonImpl: async () => ({ status: "ok", persons: [personDb, personRam] }) });
+      }
+      if (s.includes("/tam-su-6-the/cards")) {
+        return makeResponse({ jsonImpl: async () => ({ cards: SAMPLE_CARDS, zero_llm: true }) });
+      }
+      if (s.endsWith("/api/cross-paradigm/tam-su-6-the") && opts?.method === "POST") {
+        postCalls += 1;
+        return makeResponse({
+          jsonImpl: async () => ({
+            ...SAMPLE_RESULT,
+            card: SAMPLE_CARDS[1],
+          }),
+        });
+      }
+      return makeResponse({ ok: false, status: 404 });
+    });
+
+    currentUser.value = { user_id: 99 };
+    sessionToken.value = "tok-ram-dup";
+    await flushMicrotasks();
+    apiPersons.value = [personDb, personRam];
+    apiActivePersonKey.value = "p42";
+    await nextTick();
+
+    const { host } = mountCard();
+    await flushMicrotasks();
+
+    // Lưu trên hồ sơ thật p42 để mở cửa sổ grace 1.5s giữ lưới 6 nút còn bấm được
+    host.querySelector('[data-card-id="doi_viec"]').click();
+    await flushMicrotasks();
+    expect(postCalls).toBe(1);
+    expect(host.querySelector('[data-test="ts6-saved-badge"]')?.textContent).toContain("✓ Đã lưu vào hồ sơ");
+    expect(host.querySelector('[data-test="ts6-card-grid"]')).not.toBeNull();
+    const p42Key = `${STORAGE_PREFIX}user:99:42`;
+    const p42RawBefore = localStorage.getItem(p42Key);
+
+    // Chuyển sang hồ sơ RAM-only có sẵn dilemma.concern === "doi_viec" trong lúc cửa sổ grace còn mở
+    apiActivePersonKey.value = "temp-draft";
+    await nextTick();
+    host.querySelector('[data-card-id="doi_viec"]').click();
+    await flushMicrotasks();
+
+    expect(postCalls).toBe(2);
+    expect(ramLayerCalls).toEqual([]);
+    const soulmateKeys = Object.keys(localStorage).filter((k) => k.startsWith(STORAGE_PREFIX));
+    expect(soulmateKeys).toEqual([p42Key]);
+    expect(localStorage.getItem(p42Key)).toBe(p42RawBefore);
+    expect(host.querySelector('[data-test="ts6-saved-badge"]')).toBeNull();
+    expect(host.querySelector('[data-test="ts6-result-panel"]')?.textContent).toContain("đi từng bước chắc tay");
   });
 
   it("tuân thủ tuyệt đối chuẩn token --read-*, 0 màu thô, 0 tím AI, 0 !important, 0 v-html, 0 new RegExp(, 0 mã thô/CJK", () => {

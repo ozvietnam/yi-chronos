@@ -11,12 +11,14 @@ from typing import Any
 from engine.nhan_tuong.schemas import T0ProfileRef
 from engine.yi_wiki.strata12 import route_progressive_reading
 
-# Chủ đích nạp đúng 20 thẻ governed trực tiếp bởi cờ 4 kênh trong engine/nhan_tuong:
+# Chủ đích nạp 32 thẻ governed trực tiếp bởi cờ 4 kênh trong engine/nhan_tuong:
 # - diamond_tnow_nhan_tuong_hoc.json (1 thẻ: than_khi_on_dinh)
 # - pack_nhan_tuong_hoc.json (19 thẻ: Băng Giám 7 thiên, Tâm Tướng, Tuân Tử, Nhân Luân, Ma Y 4 thiên, Toàn Biên, Thái Thanh 2 thiên & Thủy Kính Tập, Cheiro, Galton)
+# - pack_nhan_tuong_da_goc_than_khi_ast.json (12 thẻ: Ngũ Nhạc đa góc Ma Y & Thần khí động Băng Giám phục vụ quét đa góc)
 # (10 thẻ của pack_hien_truong_tnow.json dùng bộ cờ AST riêng trong engine/yi_wiki/chart_facts_tnow.py.)
 _PACK_PATH = Path(__file__).resolve().parents[1] / "yi_wiki" / "packs" / "pack_nhan_tuong_hoc.json"
 _DIAMOND_PATH = Path(__file__).resolve().parents[1] / "yi_wiki" / "packs" / "diamond_tnow_nhan_tuong_hoc.json"
+_MULTI_ANGLE_PACK_PATH = Path(__file__).resolve().parents[1] / "yi_wiki" / "packs" / "pack_nhan_tuong_da_goc_than_khi_ast.json"
 
 ETHICS_AND_LIMITS: tuple[str, ...] = (
     "Thứ bậc bắt buộc: Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành (Tuân Tử: hình tướng không thắng được tâm, tâm không thắng được phương pháp rèn).",
@@ -29,7 +31,7 @@ ETHICS_AND_LIMITS: tuple[str, ...] = (
 
 def _load_nhan_tuong_cards() -> list[dict[str, Any]]:
     cards: list[dict[str, Any]] = []
-    for p in (_DIAMOND_PATH, _PACK_PATH):
+    for p in (_DIAMOND_PATH, _PACK_PATH, _MULTI_ANGLE_PACK_PATH):
         if not p.exists():
             continue
         data = json.loads(p.read_text(encoding="utf-8"))
@@ -401,6 +403,18 @@ _CLASSIC_FRIENDLY_META: dict[str, tuple[str, str]] = {
     "card-nt-tqsj-hinh-tinh-01": ("Thái Thanh Thần Giám & Thủy Kính Tập", "Mượn quan sát hình dáng làm gương hiểu tính khí và nội tâm, không dùng để phán định mệnh cố định."),
     "card-nt-mayi-khi-sac-24-01": ("Ma Y Thần Tướng · Khí sắc theo 24 tiết khí", "Sắc diện biến chuyển nửa tháng một lần theo nhịp mùa và giấc ngủ, nối liền với lịch tiết khí Đông Á."),
     "card-nt-tqsj-khi-hoa-01": ("Thái Thanh Thần Giám · Khí hòa thần định", "Sắc ẩn trong thần, thần lắng trong ánh mắt điềm đạm — giữ nhịp sống ổn định quý hơn vẻ ngoài nhất thời."),
+    "card-nt-dg-nhac-01": ("Ma Y Thần Tướng · Ngũ Nhạc quy tụ Ấn Đường", "Quét đủ bốn hướng giúp quan sát năm điểm nổi trong không gian ba chiều, xếp dưới thần thái và tâm hành."),
+    "card-nt-dg-nhac-02": ("Ma Y Thần Tướng · Đông – Tây Nhạc hai gò má", "Góc quay trái và phải cho thấy độ hài hòa của hai gò má khi nguồn sáng tán đều."),
+    "card-nt-dg-nhac-03": ("Ma Y Thần Tướng · Nam – Bắc Nhạc trục trán – cằm", "Nhịp ngẩng nhẹ mở rõ trục trán và cằm khi giữ cổ vai thả lỏng tự nhiên."),
+    "card-nt-dg-nhac-04": ("Băng Giám · Thâm uyên đôi mắt & Trung Nhạc", "Đôi mắt là hồ sâu chứa thần và mũi là trục giữa, cần giữ khoảng cách chuẩn tránh méo góc cận cảnh."),
+    "card-nt-dg-nhac-05": ("Thần Tướng Toàn Biên · Ngũ Sơn Triều Củng", "Độ cân xứng đa góc ổn định cho thấy tư thế đầu cổ ngay ngắn và sự thư giãn cơ mặt."),
+    "card-nt-dg-nhac-06": ("Thái Thanh Thần Giám · Ngũ Nhạc tương ứng", "Sự hòa hợp tự nhiên của toàn mặt quý hơn kích thước dài ngắn hay khuôn mẫu đồng loạt."),
+    "card-nt-dg-than-01": ("Băng Giám · Nhất Động Nhất Tĩnh soi Thần Cốt", "Chuyển góc chậm đều từ tĩnh sang động giúp bộc lộ thần thái lắng sáng thay vì vội vàng."),
+    "card-nt-dg-than-02": ("Băng Giám · Thần tụ hai mắt xuyên suốt", "Độ nét ánh nhìn duy trì ổn định qua các khung quét phản ánh khả năng giữ tập trung."),
+    "card-nt-dg-than-03": ("Băng Giám · Hằng thái vs Thời thái đa góc", "Chuỗi quét nhiều giây giúp tách biểu cảm gồng căng nhất thời khỏi phong thái ổn định thường ngày."),
+    "card-nt-dg-than-04": ("Băng Giám · Mạch chú ý liên tục", "Hoàn thành nối tiếp các góc xoay minh họa khả năng tự điều tiết sự chú ý bền bỉ."),
+    "card-nt-dg-than-05": ("Ma Y Thập Quan · Thần khí vững như thuyền lớn", "Giữ trục thân ngay ngắn khi xoay bốn góc thể hiện sự điềm tĩnh rõ hơn mọi nét tĩnh."),
+    "card-nt-dg-than-06": ("Ma Y & Băng Giám · Ánh sáng êm cho Khí Sắc", "Độ sáng đồng đều qua các góc xoay bảo đảm nhận xét sắc diện không bị bóng đèn làm sai lệch."),
 }
 
 
@@ -431,6 +445,9 @@ def build_portrait_synthesis(
         than_txt = "Biểu hiện căng thẳng hiện tại mang tính ngắn hạn, không đại diện cho phong thái ổn định thường ngày."
     else:
         than_txt = "Trạng thái tinh thần ở mức cân bằng trung tính; hãy chú ý giữ lưng thẳng và ánh nhìn thư thả khi giao tiếp."
+    ma = face.get("multi_angle")
+    if isinstance(ma, dict) and ma.get("than_khi_dong_summary_vi"):
+        than_txt = f"{than_txt} {ma['than_khi_dong_summary_vi']}"
 
     # Tầng Khí
     khi_parts: list[str] = []
@@ -438,6 +455,11 @@ def build_portrait_synthesis(
         khi_parts.append(demeanor["thanh_am"]["note_vi"])
     if face["image_metrics"] is not None:
         khi_parts.append(face["image_metrics"]["khi_sac_note_vi"])
+    elif isinstance(ma, dict) and ma.get("brightness_avg") is not None:
+        if ma.get("lighting_ok"):
+            khi_parts.append("Độ sáng đa góc khá đồng đều, thuận lợi cho việc quan sát khí sắc hiện tại.")
+        else:
+            khi_parts.append("Độ sáng giữa các góc xoay chưa đồng đều nên tạm hoãn nhận xét khí sắc.")
     elif face["anh_sang_kem"]:
         khi_parts.append("Ánh sáng hiện chưa lý tưởng nên chưa nhận xét sắc mặt.")
     if not khi_parts:
@@ -449,6 +471,8 @@ def build_portrait_synthesis(
     td = face.get("tam_dinh") or {}
     if td.get("balance_note_vi"):
         hinh_parts.append(td["balance_note_vi"])
+    if isinstance(ma, dict) and ma.get("ngu_nhac_summary_vi"):
+        hinh_parts.append(ma["ngu_nhac_summary_vi"])
     if palm["hand_type"]["code"] != "chua_ro":
         hinh_parts.append(f"Dáng tay tham chiếu: {palm['hand_type']['ten']}.")
     if palm["image_metrics"] and palm["image_metrics"].get("crease_summary_vi"):
@@ -477,6 +501,14 @@ def build_portrait_synthesis(
 
     # Chọn tối đa 4 trích dẫn điển tịch phù hợp nhất (ưu tiên thẻ đảo chiều / kênh đã nhập)
     priority_ids: list[str] = []
+    if isinstance(ma, dict):
+        priority_ids.extend([
+            "card-nt-dg-nhac-01",
+            "card-nt-dg-than-01",
+            "card-nt-dg-nhac-02",
+            "card-nt-dg-than-02",
+            "card-nt-dg-nhac-04",
+        ])
     if palm["lo_au_chi_tay"]:
         priority_ids.append("card-nt-cheiro-chi-tay-01")
     if fingerprint["doi_suy_dien_van_menh"] or fingerprint["total_classified"] > 0:

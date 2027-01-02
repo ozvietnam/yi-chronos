@@ -12,11 +12,13 @@ import re
 import time
 from unittest.mock import patch
 
+import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 import api.cross_paradigm as mod
 from api.cross_paradigm import router
+from core import doi_gio
 from engine.cross_paradigm.bu_khuyet_tang_7 import _clear_caches
 
 _app = FastAPI()
@@ -229,6 +231,98 @@ def test_post_bu_khuyet_tang_7_adr0040_and_aware_tz_conversion() -> None:
     r_1945_naive = _call("1945-05-15T10:30:00", "Asia/Ho_Chi_Minh")
     r_1945_shifted = _call("1945-05-15T08:30:00+07:00", "Asia/Ho_Chi_Minh")
     assert r_1945_naive == r_1945_shifted
+
+
+@pytest.mark.parametrize("target", ("self_profile", "companions"))
+def test_post_bu_khuyet_tang_7_adr0040_parametrized_self_and_companions(target: str) -> None:
+    def _call(
+        bdt: str,
+        tz: str,
+        birth_mien: str | None = None,
+        other_bdt: str = "1995-11-20T22:00:00",
+    ) -> dict:
+        profile: dict = {"birth_datetime_local": bdt, "gender": "nam", "timezone": tz}
+        if birth_mien is not None:
+            profile["birth_mien"] = birth_mien
+        other = {"birth_datetime_local": other_bdt, "gender": "nữ", "timezone": "Asia/Ho_Chi_Minh"}
+        if target == "self_profile":
+            body = {
+                "self_profile": profile,
+                "companions": [{**other, "relation": "spouse"}],
+                "reference_year": 2027,
+                "as_of_iso": "2027-02-10T09:30:00",
+                "timezone": tz,
+            }
+        else:
+            body = {
+                "self_profile": other,
+                "companions": [{**profile, "relation": "spouse"}],
+                "reference_year": 2027,
+                "as_of_iso": "2027-02-10T09:30:00",
+                "timezone": "Asia/Ho_Chi_Minh",
+            }
+        resp = _client.post(_ENDPOINT, json=body)
+        assert resp.status_code == 200, resp.text
+        return _strip_timing(resp.json())
+
+    # 1970-06-15T07:30: Asia/Ho_Chi_Minh (+07:00) == Etc/GMT-7 != Etc/GMT-8;
+    # hai mốc tương đương UTC (07:30+07:00 và 08:30 Etc/GMT-8) phải đồng nhất.
+    r_hcm_0730 = _call("1970-06-15T07:30:00", "Asia/Ho_Chi_Minh")
+    r_gmt7_0730 = _call("1970-06-15T07:30:00", "Etc/GMT-7")
+    r_gmt8_0730 = _call("1970-06-15T07:30:00", "Etc/GMT-8")
+    r_gmt8_0830 = _call("1970-06-15T08:30:00", "Etc/GMT-8")
+    r_p7_0730_hcm = _call("1970-06-15T07:30:00+07:00", "Asia/Ho_Chi_Minh")
+    r_p7_0730_gmt8 = _call("1970-06-15T07:30:00+07:00", "Etc/GMT-8")
+    assert r_hcm_0730 == r_gmt7_0730
+    assert r_gmt8_0730 != r_gmt7_0730
+    assert r_gmt8_0830 == r_p7_0730_hcm == r_gmt7_0730 == r_p7_0730_gmt8
+
+    # Bẫy tháng 6/1945 (1945-06-15T09:00 Asia/Ho_Chi_Minh, birth_mien='bac'):
+    # gio_chuan idempotent, lùi đúng 2h (09:00 -> 07:00+07:00), không lùi đúp 2h -> 4h (05:00).
+    once = doi_gio.gio_chuan("1945-06-15T09:00:00", "Asia/Ho_Chi_Minh", "bac")
+    twice = doi_gio.gio_chuan(once, "Asia/Ho_Chi_Minh", "bac")
+    assert once == twice == "1945-06-15T07:00:00+07:00"
+
+    r_1945_naive_bac = _call("1945-06-15T09:00:00", "Asia/Ho_Chi_Minh", "bac")
+    r_1945_shifted_07 = _call("1945-06-15T07:00:00+07:00", "Asia/Ho_Chi_Minh", "bac")
+    r_1945_double_05 = _call("1945-06-15T05:00:00+07:00", "Asia/Ho_Chi_Minh", "bac")
+    r_1945_unshifted_09 = _call("1945-06-15T09:00:00+07:00", "Asia/Ho_Chi_Minh", "bac")
+    r_1945_no_mien = _call("1945-06-15T09:00:00", "Asia/Ho_Chi_Minh", None)
+
+    assert r_1945_naive_bac == r_1945_shifted_07 == r_1945_no_mien
+    assert r_1945_naive_bac != r_1945_double_05
+    assert r_1945_naive_bac != r_1945_unshifted_09
+
+    helps_key = "self_helps_partner" if target == "self_profile" else "partner_helps_self"
+    assert r_1945_naive_bac["items"][0]["ngu_hanh_complement"][helps_key] == ["kim", "thổ"]
+    assert r_1945_double_05["items"][0]["ngu_hanh_complement"][helps_key] == []
+    assert r_1945_unshifted_09["items"][0]["ngu_hanh_complement"][helps_key] == ["kim"]
+
+
+@pytest.mark.parametrize("target", ("self_profile", "companions"))
+@pytest.mark.parametrize(
+    ("field", "marker"),
+    (
+        ("birth_mien", "ADR0040_MIEN_91"),
+        ("timezone", "ADR0040_TZ_92"),
+        ("birth_datetime_local", "ADR0040_BDT_93"),
+    ),
+)
+def test_post_bu_khuyet_tang_7_adr0040_422_pii_scrub(target: str, field: str, marker: str) -> None:
+    bad_profile: dict = {
+        "birth_datetime_local": "1945-06-15T09:00:00",
+        "gender": "nam",
+        "full_birth_name": f"ADR0040_NAME_{marker}",
+        field: marker,
+    }
+    if target == "self_profile":
+        payload = {"self_profile": bad_profile, "companions": []}
+    else:
+        payload = {"self_profile": {}, "companions": [{**bad_profile, "relation": "spouse"}]}
+    resp = _client.post(_ENDPOINT, json=payload)
+    assert resp.status_code == 422, f"Mong 422 cho {target}.{field}, nhận {resp.status_code}: {resp.text}"
+    assert marker not in resp.text
+    assert f"ADR0040_NAME_{marker}" not in resp.text
 
 
 def test_post_bu_khuyet_tang_7_rejects_gt_12_and_invalid_without_pii_echo() -> None:

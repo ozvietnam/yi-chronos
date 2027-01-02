@@ -33,15 +33,28 @@ def phan_tich_nhan_tuong(
     processed_channels: list[str] = []
     mimes: list[str] = []
 
+    demeanor_res = analyze_demeanor(req.demeanor)
+    dm_flags = demeanor_res["derived_flags"]
+
     if face_image_bytes is not None:
         with ephemeral_image_buffer(face_image_bytes) as (img, rc):
-            face_res = analyze_face(req.face, image=img)
+            face_res = analyze_face(
+                req.face,
+                image=img,
+                demeanor_thieu_ngu=bool(dm_flags["thieu_ngu"]),
+                demeanor_tu_the=req.demeanor.tu_the,
+            )
             total_bytes += rc["bytes_received"]
             mimes.append(f"face:{rc['mime_detected']}")
             processed_channels.append("face")
         zeroized_all = zeroized_all and rc["bytes_zeroized"]
     else:
-        face_res = analyze_face(req.face, image=None)
+        face_res = analyze_face(
+            req.face,
+            image=None,
+            demeanor_thieu_ngu=bool(dm_flags["thieu_ngu"]),
+            demeanor_tu_the=req.demeanor.tu_the,
+        )
 
     if palm_image_bytes is not None:
         with ephemeral_image_buffer(palm_image_bytes) as (img, rc):
@@ -63,8 +76,6 @@ def phan_tich_nhan_tuong(
     else:
         fp_res = analyze_fingerprint(req.fingerprint, image=None)
 
-    demeanor_res = analyze_demeanor(req.demeanor)
-
     if processed_channels:
         receipt_data = {
             "bytes_received": total_bytes,
@@ -76,7 +87,7 @@ def phan_tich_nhan_tuong(
             "channels_processed_in_ram": processed_channels,
         }
 
-    dm_flags = demeanor_res["derived_flags"]
+    ma_facts = face_res.pop("multi_angle_ast_facts", None)
     ast_facts: dict[str, Any] = {
         "anh_sang_kem": bool(face_res["anh_sang_kem"]),
         "thieu_ngu": bool(face_res["thieu_ngu"] or dm_flags["thieu_ngu"]),
@@ -91,6 +102,8 @@ def phan_tich_nhan_tuong(
         "lo_au_chi_tay": bool(palm_res["lo_au_chi_tay"]),
         "doi_suy_dien_van_menh": bool(fp_res["doi_suy_dien_van_menh"]),
     }
+    if ma_facts:
+        ast_facts.update(ma_facts)
 
     matched_cards = evaluate_strata12_cards(ast_facts)
     cross_ref = build_cross_ref_t0_tnow(req.t0_profile, demeanor_res, face_res)

@@ -5473,7 +5473,52 @@
    "cach_xet": "Đi qua Canh Ngọ / Kỷ Mão / Kỷ Mão / Mậu Thìn bằng can trụ hoặc khí chính (bản khí) chi trụ (tr. 90), ghi tách yếu tố thuận lợi (hỉ) và yếu tố nên tiết chế (kị) đối với mộc/thủy và kim.",
    "chua_chep": "Giữ gọn ngoài danh sách: thương quan (sách không có mục này), đã lộ can lá này, lời bình cực đoan và thiếu thực chứng."
   },
-  "closing": "Khép mạch **Canh Ngọ / Kỷ Mão / Kỷ Mão / Mậu Thìn**: Kỷ thổ sinh tiết xuân (Thất Sát cách) nuôi thế cân bằng qua **mộc** (Đông, ươm trồng, phát triển dài hạn và nhịp học hỏi mới), có **thủy** tiếp phụ. Dày nhất **thổ**, mảnh nhất **thủy**. Khởi vận tuổi 3 (nghịch). Kỷ luật hằng ngày giữ vai quyết định."
+  "closing": "Khép mạch **Canh Ngọ / Kỷ Mão / Kỷ Mão / Mậu Thìn**: Kỷ thổ sinh tiết xuân (Thất Sát cách) nuôi thế cân bằng qua **mộc** (Đông, ươm trồng, phát triển dài hạn và nhịp học hỏi mới), có **thủy** tiếp phụ. Dày nhất **thổ**, mảnh nhất **thủy**. Khởi vận tuổi 3 (nghịch). Kỷ luật hằng ngày giữ vai quyết định.",
+  "luan_sau_0069": {
+   "version": "0069-v1",
+   "hinh_tuong_doi_song": "Kỷ (thổ âm) tháng Mão mang dáng Bếp trung tâm chuẩn bị thực đơn. Giữa xuân cỏ mọc nhanh, giữ gọn đầu việc sẽ nhẹ hơn. Giữa Thất Sát cách (50,3%), nhịp giữ cân bằng: Cắt gọn đầu việc trùng lặp để ca làm luôn mượt.",
+   "mach_nhan_qua": [
+    {
+     "buoc": 1,
+     "nhan": "Gốc khí",
+     "noi_dung": "Trụ ngày Kỷ Mão sinh tháng Kỷ Mão (mộc chủ tiết, thổ chịu mộc khắc), đưa lực sinh đỡ lên 50,3% (105/208,8 độ). Bên tỉ kiếp chiếm 84 độ vượt tài (3 độ), mỏng nhất thủy; chỉ số kề sát ranh chuyển, dễ đổi sắc mạnh khi gặp vận mới."
+    },
+    {
+     "buoc": 2,
+     "nhan": "Phản xạ hành xử",
+     "noi_dung": "Trên dàn can Canh/Kỷ/Mậu, Kiếp Tài, Thương Quan mở lối hành động: Thấy nguồn lực giới hạn liền tăng tốc tranh phần chủ động, phản xạ rất nhanh với nhịp cạnh tranh. Cặp thổ–mộc (thổ chịu mộc khắc) điều tiết cách ra quyết định."
+    },
+    {
+     "buoc": 3,
+     "nhan": "Điểm vấp & chuyển hóa",
+     "noi_dung": "Nút vướng hay phát sinh phía kim: vạch ranh cứng nhắc khiến đồng đội dè dặt góp ý thật. Lối mở dựa về mộc — chốt một đề bài mới theo quý và dành giờ đi bộ ngoài trời, đi kèm thủy lưu thông mềm. Đủ năm hành, ưu tiên khơi thủy."
+    }
+   ],
+   "diem_roi_2027": {
+    "reference_year": 2027,
+    "can_chi_nam": "Đinh Mùi",
+    "dai_van_label": "Chưa vào đại vận chính (khởi vận tuổi 3)",
+    "tuong_tac": "Đinh Mùi mang Đinh (hỏa, trung hòa) cùng Mùi (thổ, trung hòa) chạm Kỷ (thổ, hỏa sinh thổ). Chưa tới đại vận chính thức, nên Đinh Mùi tác động trực tiếp vào Kỷ Mão và Mão.",
+    "huong_chuyen_hoa": "Suốt Đinh Mùi, ưu tiên một kế hoạch học sâu quay góc Đông (điểm nhấn xanh) thay vì ôm nhiều dự án rời."
+   },
+   "trich_dan_goc": [
+    {
+     "book_id": "bat-tu-cung-thong-bao-giam-lan-giang-vong-pd",
+     "title_vi": "Cùng Thông Bảo Giám (Lan Giang Võng · Điều Hầu Dụng Thần Bốn Mùa Mười Thiên Can)",
+     "ly_do_lien_ket": "Cân khí giữa xuân của Kỷ tháng Mão theo phép điều tiết mộc."
+    },
+    {
+     "book_id": "bat-tu-trich-thien-tuy-nguyen-ban-pd",
+     "title_vi": "Trích Thiên Tủy — Bản Nguyên Văn & Cổ Chú Kinh Điển",
+     "ly_do_lien_ket": "Đọc khí thế Kỷ (50,3%) cùng mạch thông mộc quanh Kỷ Mão."
+    },
+    {
+     "book_id": "bat-tu-uyen-hai-tu-binh-tuyen-tap-pd",
+     "title_vi": "Uyên Hải Tử Bình — Tuyển Tập Cốt Lõi Mệnh Lý",
+     "ly_do_lien_ket": "Soi Thất Sát cách ở Mão và sự phối hợp thần lộ Canh/Mậu."
+    }
+   ]
+  }
  },
  "luu_nien": {
   "method_id": "bat_tu_luu_nien_v2",

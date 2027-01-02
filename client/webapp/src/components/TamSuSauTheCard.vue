@@ -239,8 +239,35 @@ async function syncCards() {
   }
 }
 
-async function persistCardSelection(cleanId, seq) {
+function captureProfileSnapshot() {
+  return {
+    userId: soulmateUserId.value,
+    personId: numericPersonId.value,
+    isLoggedIn: Boolean(isAuthenticated.value),
+    sessionToken: sessionToken.value || "",
+    personKey: String(activePerson.value?.person_key ?? activePerson.value?.id ?? ""),
+  };
+}
+
+function isSameProfileSnapshot(snap) {
+  if (!snap) return false;
+  const currentPersonKey = String(activePerson.value?.person_key ?? activePerson.value?.id ?? "");
+  return (
+    snap.isLoggedIn === Boolean(isAuthenticated.value)
+    && snap.userId === soulmateUserId.value
+    && snap.personId === numericPersonId.value
+    && snap.personKey === currentPersonKey
+  );
+}
+
+async function persistCardSelection(cleanId, seq, snapshot = captureProfileSnapshot()) {
   if (!VALID_CONCERN_IDS.has(cleanId)) return;
+  if (!isSameProfileSnapshot(snapshot)) return;
+  const effectiveLoggedIn = Boolean(snapshot.isLoggedIn);
+  const effectiveUserId = snapshot.userId;
+  const effectivePersonId = snapshot.personId;
+  const effectiveSessionToken = snapshot.sessionToken || "";
+  const isMemoryOnly = effectiveLoggedIn && !effectivePersonId;
   const existing = soulmateProfile.layers.value?.dilemma || {};
   savingGraceActive.value = true;
   internalSavingId = cleanId;
@@ -250,12 +277,21 @@ async function persistCardSelection(cleanId, seq) {
     if (existing.deadline_hint) payload.deadline_hint = existing.deadline_hint;
     const saveRes =
       existing.concern === cleanId
-        ? { ok: true }
+        ? (isMemoryOnly ? { ok: false, persisted: "memory" } : { ok: true })
         : await soulmateProfile.saveLayer("dilemma", payload, {
-            sessionToken: sessionToken.value || "",
+            userId: effectiveUserId,
+            personId: effectivePersonId,
+            isLoggedIn: effectiveLoggedIn,
+            sessionToken: effectiveSessionToken,
+            requireServer: Boolean(effectiveLoggedIn && effectivePersonId),
           });
     if (seq !== resolveSeq) return;
-    if (saveRes?.ok) {
+    if (
+      saveRes?.ok
+      && saveRes.persisted !== "memory"
+      && (!effectiveLoggedIn || Boolean(effectivePersonId))
+      && isSameProfileSnapshot(snapshot)
+    ) {
       startSavedGraceWindow();
     } else {
       savingGraceActive.value = false;
@@ -270,6 +306,7 @@ async function openCard(cardId, { persist = true } = {}) {
   const cleanId = String(cardId || "").trim();
   if (!cleanId) return;
 
+  const profileSnapshot = captureProfileSnapshot();
   abortController(resolveController);
   clearSavedBadgeTimer();
   showSavedBadge.value = false;
@@ -296,22 +333,34 @@ async function openCard(cardId, { persist = true } = {}) {
 
     const resp = await fetch(`${API_BASE}/api/cross-paradigm/tam-su-6-the`, opts);
     if (seq !== resolveSeq) return;
+    if (!isSameProfileSnapshot(profileSnapshot)) {
+      activeCardId.value = savedCardId.value;
+      return;
+    }
     if (!resp || !resp.ok) {
       errorMsg.value = friendlyError(resp?.status || 0);
       return;
     }
     const data = await resp.json().catch(() => null);
     if (seq !== resolveSeq) return;
+    if (!isSameProfileSnapshot(profileSnapshot)) {
+      activeCardId.value = savedCardId.value;
+      return;
+    }
     if (!data || typeof data !== "object" || !cleanText(data.tom_tat_10s)) {
       errorMsg.value = friendlyError(500);
       return;
     }
     result.value = data;
     if (persist) {
-      await persistCardSelection(cleanId, seq);
+      await persistCardSelection(cleanId, seq, profileSnapshot);
     }
   } catch (err) {
     if (seq !== resolveSeq || err?.name === "AbortError") return;
+    if (!isSameProfileSnapshot(profileSnapshot)) {
+      activeCardId.value = savedCardId.value;
+      return;
+    }
     errorMsg.value = friendlyError(0);
   } finally {
     if (seq === resolveSeq) {

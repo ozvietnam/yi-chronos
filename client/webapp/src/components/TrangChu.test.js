@@ -470,4 +470,74 @@ describe("TrangChu", () => {
     expect(smmAfter?.textContent).not.toContain("Đã đồng bộ bảng tính");
     expect(host.querySelector('[data-test="smm-tile-life_path"] .smm-tile-val')?.textContent?.trim()).toBe("7");
   });
+
+  it("nối numerology_context sạch PII xuống from-birth + BonTheKetQua và truyền comfort xuống LuuNguyet2027Card", async () => {
+    const origFetch = globalThis.fetch;
+    const fbBodies = [];
+    vi.stubGlobal("fetch", vi.fn(async (url, opt) => {
+      const u = String(url);
+      if (u.includes("/api/than-so/cast")) {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({
+            core: {
+              life_path: { value: 7 },
+              expression: { value: 9 },
+              soul_urge: { value: 11 },
+              personality: { value: 4 },
+            },
+            cycles: { personal_year: { target_year: 2027, value: 5 } },
+            full_birth_name: "PII_LEAK",
+          }),
+        };
+      }
+      if (u.includes("from-birth")) {
+        fbBodies.push(JSON.parse(opt?.body || "{}"));
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({
+            muoi_hai_cung: CUNG,
+            lop_1_chuyen_ve_anh: "## Chuyện\n\nBạn sinh năm **Canh Tý**",
+            la_so_input: { than_palace: "ti" },
+            tom_tat_doi_thuong: {
+              nam_am: "Canh Tý",
+              cuc: "Thổ Ngũ Cục",
+              dai_van: { tuoi_mu: 68, khoang_tuoi: "64–73 tuổi", cung: "menh", cung_ten: "Mệnh", chu_de_doi_song: "tính cách", goi_y_van_hanh: "Tập trung nền tảng." },
+              bon_the: [{ ma: "cot_cach", tieu_de: "Tính cách & Điểm mạnh cốt lõi", cung_goc: "menh", tom_tat: ["Tự lập và sáng rõ."], tu_soi: "?", nguon: ["Toàn Thư"] }],
+              chu_tinh_menh_0063: { label: "Tử Vi", nhip: "dẫn dắt", truc: "dan_dat" },
+              loi_nhac: "Tự soi, không đoán chắc.",
+            },
+          }),
+        };
+      }
+      return origFetch(url, opt);
+    }));
+
+    await dien({ y: "1960", m: "5", d: "10", h: "8" });
+    expect(host.querySelector('[data-test="luu-nguyet-2027"]')?.classList.contains("ln27-comfort")).toBe(true);
+
+    const det = host.querySelector('[data-test="tri-ky-details"]');
+    det.open = true;
+    await cho();
+    const nameIn = host.querySelector('[data-test="tk-input-full-name"]');
+    nameIn.value = "Trần Gia Bảo";
+    nameIn.dispatchEvent(new Event("input"));
+    await cho();
+    host.querySelector('[data-test="tk-save-btn"]').click();
+    await cho();
+
+    expect(fbBodies.length).toBeGreaterThanOrEqual(2);
+    const lastBody = fbBodies[fbBodies.length - 1];
+    expect(lastBody.numerology_context).toEqual({ soul_urge: 11, personality: 4 });
+    expect(JSON.stringify(lastBody)).not.toContain("PII_LEAK");
+    expect(JSON.stringify(lastBody)).not.toContain("Trần Gia Bảo");
+    expect(host.querySelector("[data-menh-numerology]")?.textContent).toContain("Giao thoa Mệnh × Tên");
+    // Chặn rò tên khi bấm mở tranh cũng giữ comfort
+    const { readFileSync } = await import("node:fs");
+    const { resolve } = await import("node:path");
+    const sfc = readFileSync(resolve(process.cwd(), "src/components/TrangChu.vue"), "utf8");
+    expect(sfc).toContain('<HopTranhSao :tranh="tranhDangXem" :comfort="effectiveLargeFont"');
+  });
 });

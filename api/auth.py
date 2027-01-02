@@ -1424,6 +1424,7 @@ _LAYER8_ALLOWED_KEYS = frozenset({
     "battery_status",
     "battery_pct",
     "updated_at",
+    "history",
 })
 _LAYER8_SLEEP_VALUES = frozenset({"", "lt6", "h6_7", "gte7"})
 _LAYER8_ENERGY_VALUES = frozenset({"", "low", "mid", "high"})
@@ -1434,6 +1435,26 @@ _LAYER8_STATUS_VALUES = frozenset({
     "can_nhac",
     "nap_day",
 })
+_LAYER8_MAX_HISTORY = 12
+_LAYER8_MAX_SOLAR_TERM_LEN = 40
+_LAYER8_HISTORY_PCT_KEYS = frozenset({
+    "an_duong_bright_pct",
+    "gaze_calm_pct",
+    "muscle_relax_pct",
+    "smile_warmth_pct",
+    "battery_pct",
+    "eye_shen_dinh_quang_pct",
+    "eye_shen_thanh_minh_pct",
+})
+_LAYER8_HISTORY_ALLOWED_KEYS = frozenset({
+    "date",
+    "solar_term",
+    "avatar_element",
+    "input_mode",
+}) | _LAYER8_HISTORY_PCT_KEYS
+_LAYER8_AVATAR_ELEMENT_VALUES = frozenset({"", "kim", "moc", "thuy", "hoa", "tho"})
+_LAYER8_INPUT_MODE_VALUES = frozenset({"", "single_image_static", "multi_frame_dynamic"})
+_LAYER8_DATE_RE = re.compile(r"^[0-9]{4}-[0-9]{2}-[0-9]{2}$")
 _DANGEROUS_LAYER_KEYS = frozenset({"__proto__", "constructor", "prototype"})
 _MAX_LAYER_JSON_BYTES = 4096
 _MAX_LAYER_STR_LEN = 240
@@ -1548,8 +1569,86 @@ def _scan_layer_value(
     raise _layer_error(400, "Kiểu dữ liệu tầng không hợp lệ")
 
 
+def _validate_layer8_history_item(item: object) -> dict:
+    """Validate one non-identifying body_mirror.history snapshot (11 allowed keys)."""
+    if not isinstance(item, dict):
+        raise _layer_error(400, "Mỗi mốc history Tầng 8 phải là object JSON")
+    normalized: dict = {}
+    for k, v in item.items():
+        k_norm = _validate_layer_key(k, block_media=True)
+        if k_norm not in _LAYER8_HISTORY_ALLOWED_KEYS:
+            raise _layer_error(400, f"Tầng 8 history không cho phép trường {k_norm!r}")
+        if isinstance(v, str):
+            if "\x00" in v:
+                raise _layer_error(400, "Chuỗi chứa ký tự NUL không hợp lệ")
+            if _FORBIDDEN_MEDIA_RE.search(v):
+                raise _layer_error(400, "Tầng 8 không nhận ảnh, âm thanh hoặc dữ liệu sinh trắc")
+        normalized[k_norm] = v
+
+    clean_item: dict = {}
+    if "date" in normalized:
+        val = normalized["date"]
+        if not isinstance(val, str):
+            raise _layer_error(400, "history.date không hợp lệ")
+        val_norm = unicodedata.normalize("NFC", val)
+        if len(val_norm) != 10 or not _LAYER8_DATE_RE.fullmatch(val_norm):
+            raise _layer_error(400, "history.date phải theo định dạng YYYY-MM-DD")
+        try:
+            datetime.strptime(val_norm, "%Y-%m-%d")
+        except ValueError:
+            raise _layer_error(400, "history.date không phải ngày hợp lệ")
+        clean_item["date"] = val_norm
+
+    if "solar_term" in normalized:
+        val = normalized["solar_term"]
+        if not isinstance(val, str):
+            raise _layer_error(400, "history.solar_term không hợp lệ")
+        val_norm = unicodedata.normalize("NFC", val).strip()
+        if len(val_norm) > _LAYER8_MAX_SOLAR_TERM_LEN:
+            raise _layer_error(400, "history.solar_term vượt quá 40 ký tự")
+        clean_item["solar_term"] = val_norm
+
+    for pct_key in _LAYER8_HISTORY_PCT_KEYS:
+        if pct_key in normalized:
+            val = normalized[pct_key]
+            if val is None:
+                clean_item[pct_key] = None
+            elif (
+                isinstance(val, bool)
+                or not isinstance(val, (int, float))
+                or (isinstance(val, float) and not math.isfinite(val))
+            ):
+                raise _layer_error(400, f"history.{pct_key} không hợp lệ")
+            elif val < 0 or val > 100:
+                raise _layer_error(400, f"history.{pct_key} phải nằm trong khoảng 0..100")
+            else:
+                clean_item[pct_key] = round(val)
+
+    if "avatar_element" in normalized:
+        val = normalized["avatar_element"]
+        if not isinstance(val, str):
+            raise _layer_error(400, "history.avatar_element không hợp lệ")
+        val_norm = unicodedata.normalize("NFC", val).strip().lower()
+        if val_norm not in _LAYER8_AVATAR_ELEMENT_VALUES:
+            raise _layer_error(400, "history.avatar_element không hợp lệ")
+        clean_item["avatar_element"] = val_norm
+
+    if "input_mode" in normalized:
+        val = normalized["input_mode"]
+        if not isinstance(val, str):
+            raise _layer_error(400, "history.input_mode không hợp lệ")
+        val_norm = unicodedata.normalize("NFC", val).strip().lower()
+        if val_norm not in _LAYER8_INPUT_MODE_VALUES:
+            raise _layer_error(400, "history.input_mode không hợp lệ")
+        clean_item["input_mode"] = val_norm
+
+    if not any(v not in (None, "") for v in clean_item.values()):
+        raise _layer_error(400, "Mỗi mốc history Tầng 8 cần ít nhất một trường dữ liệu hợp lệ")
+    return clean_item
+
+
 def _validate_layer8_body_mirror(data: dict) -> dict:
-    """Enforce nt-layer8-v1 strictly: only 7 non-identifying fields, 0 media/biometrics."""
+    """Enforce nt-layer8-v1 strictly: 7 core fields + optional history (<= 12), 0 media/biometrics."""
     normalized: dict = {}
     for k, v in data.items():
         k_norm = _validate_layer_key(k, block_media=True)
@@ -1608,7 +1707,11 @@ def _validate_layer8_body_mirror(data: dict) -> dict:
         val = normalized["battery_pct"]
         if val is None:
             clean["battery_pct"] = None
-        elif isinstance(val, bool) or not isinstance(val, (int, float)) or not math.isfinite(val):
+        elif (
+            isinstance(val, bool)
+            or not isinstance(val, (int, float))
+            or (isinstance(val, float) and not math.isfinite(val))
+        ):
             raise _layer_error(400, "battery_pct không hợp lệ")
         elif val < 0 or val > 100:
             raise _layer_error(400, "battery_pct phải nằm trong khoảng 0..100")
@@ -1627,7 +1730,15 @@ def _validate_layer8_body_mirror(data: dict) -> dict:
                 raise _layer_error(400, "updated_at không đúng định dạng thời gian")
             clean["updated_at"] = val_norm
 
-    if not any(k != "schema" and clean[k] not in (None, "") for k in clean):
+    if "history" in normalized:
+        val = normalized["history"]
+        if not isinstance(val, list):
+            raise _layer_error(400, "history Tầng 8 phải là mảng JSON")
+        if len(val) > _LAYER8_MAX_HISTORY:
+            raise _layer_error(400, f"history Tầng 8 tối đa {_LAYER8_MAX_HISTORY} mốc")
+        clean["history"] = [_validate_layer8_history_item(item) for item in val]
+
+    if not any(k != "schema" and clean[k] not in (None, "", []) for k in clean):
         raise _layer_error(400, "Tầng 8 cần ít nhất một trường dữ liệu hợp lệ")
 
     return clean

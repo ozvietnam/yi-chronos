@@ -9,6 +9,8 @@ import {
   resetSoulmateStateForTest,
   useSoulmateProfile,
 } from "../composables/useSoulmateProfile.js";
+import { currentUser, sessionToken } from "../stores/authStore.js";
+import { apiActivePersonKey, apiPersons } from "../stores/userDataStore.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const mountedApps = [];
@@ -198,6 +200,10 @@ const SAMPLE_SUMMARY = {
 beforeEach(() => {
   localStorage.clear();
   sessionStorage.clear();
+  apiPersons.value = [];
+  apiActivePersonKey.value = null;
+  currentUser.value = null;
+  sessionToken.value = null;
   resetSoulmateStateForTest();
 });
 
@@ -207,6 +213,10 @@ afterEach(() => {
     entry.app.unmount();
     entry.host.remove();
   }
+  apiPersons.value = [];
+  apiActivePersonKey.value = null;
+  currentUser.value = null;
+  sessionToken.value = null;
   resetSoulmateStateForTest();
   document.body.innerHTML = "";
   vi.useRealTimers();
@@ -295,11 +305,8 @@ describe("BuKhuyetTang7Card (Bee 37, decisions/0063)", () => {
     document.body.querySelector(".bsm-close")?.click();
     await flush();
     expect(host.querySelector('[data-test="bkt7-empty"]')).toBeNull();
-    expect(localStorage.length).toBe(1);
-    expect(localStorage.key(0)).toBe(`${STORAGE_PREFIX}guest`);
-    expect(JSON.parse(localStorage.getItem(`${STORAGE_PREFIX}guest`))).toEqual({
-      circle: { count: 3 },
-    });
+    // summary tĩnh mặc định (persistCircle=false, không companions) không ghi bẩn circle.count
+    expect(localStorage.length).toBe(0);
     expect(sessionStorage.length).toBe(0);
   });
 
@@ -523,7 +530,7 @@ describe("BuKhuyetTang7Card (Bee 37, decisions/0063)", () => {
 
   it("đã có dữ liệu hoặc hồ sơ đã ghi nhận vòng circle → ẩn lời mời thêm người lặp lại, 0 PII (decisions/0064)", async () => {
     vi.useFakeTimers();
-    const withData = mountCard({ summary: SAMPLE_SUMMARY });
+    const withData = mountCard({ summary: SAMPLE_SUMMARY, persistCircle: true });
     await Promise.resolve();
     await nextTick();
     expect(withData.host.querySelector('[data-test="bkt7-empty"]')).toBeNull();
@@ -550,6 +557,296 @@ describe("BuKhuyetTang7Card (Bee 37, decisions/0063)", () => {
     expect(reloaded.host.querySelector('[data-test="bkt7-saved-note"]')?.textContent).toContain("1 người đồng hành");
     expect(reloaded.host.textContent).not.toContain("Mời bạn thêm một người thương");
     expect(localStorage.getItem(`${STORAGE_PREFIX}guest`)).not.toContain("1988-03-12");
+  });
+
+  it("summary mẫu/tạm (companions rỗng hoặc tĩnh thắng, persistCircle=false) → 0 lượt ghi circle.count (Bee 43)", async () => {
+    currentUser.value = { user_id: "u_demo_guard" };
+    sessionToken.value = "tok_demo_guard";
+    apiPersons.value = [{ id: 42, person_key: "self", relationship: "self", layers: {} }];
+    apiActivePersonKey.value = "self";
+    const fetchSpy = vi.spyOn(globalThis, "fetch").mockResolvedValue(makeResponse({ ok: false, status: 500 }));
+    await flush(1);
+    fetchSpy.mockClear();
+
+    mountCard({ summary: SAMPLE_SUMMARY, companions: [] });
+    await flush();
+    expect(localStorage.length).toBe(0);
+    expect(fetchSpy).not.toHaveBeenCalled();
+
+    // Kể cả khi companions có phần tử, summary tĩnh vẫn thắng nên không ghi nếu persistCircle=false
+    mountCard({
+      summary: SAMPLE_SUMMARY,
+      companions: [{ relation: "spouse", birth_datetime_local: "1992-07-24T14:30:00" }],
+    });
+    await flush();
+    expect(localStorage.length).toBe(0);
+    expect(fetchSpy).not.toHaveBeenCalled();
+  });
+
+  it("bảo toàn relation/label cũ khi ghi circle.count từ companions thật hoặc persistCircle=true (Bee 43)", async () => {
+    const seedProfile = useSoulmateProfile({ isLoggedIn: false });
+    await seedProfile.saveLayer("circle", { count: 1, relation: "nguoi_thuong", label: "Bạn đời" });
+
+    // Trường hợp 1: persistCircle=true với summary
+    const m1 = mountCard({ summary: SAMPLE_SUMMARY, persistCircle: true });
+    await flush();
+    expect(JSON.parse(localStorage.getItem(`${STORAGE_PREFIX}guest`))).toEqual({
+      circle: { count: 3, relation: "nguoi_thuong", label: "Bạn đời" },
+    });
+    m1.app.unmount();
+    m1.host.remove();
+    mountedApps.pop();
+
+    // Trường hợp 2: companions thật fetch về (không truyền summary, persistCircle mặc định false)
+    localStorage.clear();
+    resetSoulmateStateForTest();
+    const seedProfile2 = useSoulmateProfile({ isLoggedIn: false });
+    await seedProfile2.saveLayer("circle", { count: 1, relation: "nguoi_thuong", label: "Đồng hành" });
+
+    vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(
+      makeResponse({
+        jsonImpl: async () => ({
+          ...SAMPLE_SUMMARY,
+          items: SAMPLE_SUMMARY.items.slice(0, 2),
+        }),
+      }),
+    );
+
+    const { host } = mountCard({
+      selfProfile: { birth_datetime_local: "1988-03-12T06:15:00", gender: "nam" },
+      companions: [{ relation: "spouse", birth_datetime_local: "1992-07-24T14:30:00", gender: "nữ" }],
+    });
+    await flush();
+    expect(JSON.parse(localStorage.getItem(`${STORAGE_PREFIX}guest`))).toEqual({
+      circle: { count: 2, relation: "nguoi_thuong", label: "Đồng hành" },
+    });
+    expect(host.querySelector('[data-test="bkt7-saved-badge"]')).not.toBeNull();
+  });
+
+  it("đã đăng nhập + PATCH /layer trả 404/405/lỗi mạng → requireServer chặn fallback localStorage (Bee 43)", async () => {
+    const scenarios = [
+      { label: "404", respond: () => Promise.resolve(makeResponse({ ok: false, status: 404 })) },
+      { label: "405", respond: () => Promise.resolve(makeResponse({ ok: false, status: 405 })) },
+      { label: "network", respond: () => Promise.reject(new TypeError("Failed to fetch")) },
+    ];
+
+    for (const sc of scenarios) {
+      localStorage.clear();
+      resetSoulmateStateForTest();
+      currentUser.value = { user_id: "u_bee43_srv" };
+      sessionToken.value = "tok_bee43_srv";
+      apiPersons.value = [
+        { id: 77, person_key: "self", relationship: "self", layers: {} },
+      ];
+      apiActivePersonKey.value = "self";
+
+      const patchCalls = [];
+      const tang7Calls = [];
+      const fetchSpy = vi.spyOn(globalThis, "fetch").mockImplementation(async (url, opts = {}) => {
+        const s = String(url);
+        if (s.includes("/api/auth/my/persons/77/layer")) {
+          patchCalls.push({ url: s, opts });
+          return sc.respond();
+        }
+        if (s.includes("/api/cross-paradigm/bu-khuyet-tang-7")) {
+          tang7Calls.push({ url: s, opts });
+          return makeResponse({ jsonImpl: async () => SAMPLE_SUMMARY });
+        }
+        return makeResponse({ ok: false, status: 500 });
+      });
+
+      const { host, app } = mountCard({
+        selfProfile: { birth_datetime_local: "1988-03-12T06:15:00", gender: "nam" },
+        companions: [{ relation: "spouse", birth_datetime_local: "1992-07-24T14:30:00", gender: "nữ" }],
+      });
+      await flush();
+
+      expect(tang7Calls, sc.label).toHaveLength(1);
+      expect(patchCalls, sc.label).toHaveLength(1);
+      expect(patchCalls[0].opts.method, sc.label).toBe("PATCH");
+      expect(patchCalls[0].opts.headers["X-Session-Token"], sc.label).toBe("tok_bee43_srv");
+      expect(JSON.parse(patchCalls[0].opts.body), sc.label).toEqual({
+        layer: "circle",
+        data: { count: 3 },
+      });
+      const soulmateKeys = Object.keys(localStorage).filter((k) => k.startsWith(STORAGE_PREFIX));
+      expect(soulmateKeys, sc.label).toEqual([]);
+      expect(host.querySelector('[data-test="bkt7-saved-badge"]'), sc.label).toBeNull();
+
+      app.unmount();
+      host.remove();
+      mountedApps.pop();
+      fetchSpy.mockRestore();
+    }
+  });
+
+  it("đăng nhập thiếu id số (persisted === 'memory') → không bật bkt7-saved-badge (Bee 47, P3 #1)", async () => {
+    currentUser.value = { user_id: "u_bee47_mem" };
+    sessionToken.value = "tok_bee47_mem";
+    apiPersons.value = [
+      { id: "", person_key: "self", relationship: "self", layers: {} },
+    ];
+    apiActivePersonKey.value = "self";
+
+    const patchCalls = [];
+    const tang7Calls = [];
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (url, opts = {}) => {
+      const s = String(url);
+      if (s.includes("/api/auth/my/persons/")) {
+        patchCalls.push({ url: s, opts });
+        return makeResponse({ ok: true, status: 200 });
+      }
+      if (s.includes("/api/cross-paradigm/bu-khuyet-tang-7")) {
+        tang7Calls.push({ url: s, opts });
+        return makeResponse({ jsonImpl: async () => SAMPLE_SUMMARY });
+      }
+      return makeResponse({ ok: false, status: 500 });
+    });
+
+    const { host } = mountCard({
+      selfProfile: { birth_datetime_local: "1988-03-12T06:15:00", gender: "nam" },
+      companions: [{ relation: "spouse", birth_datetime_local: "1992-07-24T14:30:00", gender: "nữ" }],
+    });
+    await flush();
+
+    expect(tang7Calls).toHaveLength(1);
+    expect(patchCalls).toHaveLength(0);
+    expect(host.querySelector('[data-test="bkt7-item-0"]')).not.toBeNull();
+    expect(host.querySelector('[data-test="bkt7-saved-badge"]')).toBeNull();
+    const soulmateKeys = Object.keys(localStorage).filter((k) => k.startsWith(STORAGE_PREFIX));
+    expect(soulmateKeys).toEqual([]);
+  });
+
+  it("đổi selfProfile/companions từ bộ A sang bộ B (đang fetch pending) → xóa sạch dữ liệu cũ ngay (Bee 47, P3 #2)", async () => {
+    let resolveB;
+    const pendingB = new Promise((resolve) => {
+      resolveB = resolve;
+    });
+
+    const fetchSpy = vi.spyOn(globalThis, "fetch").mockImplementation((_url, opts) => {
+      const body = JSON.parse(opts.body);
+      if (body.self_profile?.birth_datetime_local === "1988-03-12T06:15:00") {
+        return Promise.resolve(
+          makeResponse({
+            jsonImpl: async () => ({
+              ...SAMPLE_SUMMARY,
+              reference_year: 2027,
+              reference_year_can_chi: "Đinh Mùi",
+              overall_note: "Bản hồ sơ A cần bị xóa khi đổi sang B.",
+            }),
+          }),
+        );
+      }
+      return pendingB;
+    });
+
+    const { defineComponent, h, reactive } = await import("vue");
+    const reactiveProps = reactive({
+      selfProfile: { birth_datetime_local: "1988-03-12T06:15:00", gender: "nam" },
+      companions: [{ relation: "spouse", birth_datetime_local: "1992-07-24T14:30:00", gender: "nữ" }],
+    });
+    const host = document.createElement("div");
+    document.body.appendChild(host);
+    const app = createApp(
+      defineComponent({
+        render() {
+          return h(BuKhuyetTang7Card, { ...reactiveProps });
+        },
+      }),
+    );
+    app.mount(host);
+    mountedApps.push({ app, host });
+
+    await flush();
+    expect(fetchSpy).toHaveBeenCalledTimes(1);
+    expect(host.querySelector('[data-test="bkt7-item-0"]')).not.toBeNull();
+    expect(host.querySelector('[data-test="bkt7-year-badge"]').textContent).toContain("Đinh Mùi 2027");
+    expect(host.querySelector('[data-test="bkt7-overall-note"]').textContent).toContain("Bản hồ sơ A");
+
+    // Đổi sang bộ B đang pending → xóa sạch item, yearBadge và overallNote cũ ngay lập tức
+    reactiveProps.selfProfile = { birth_datetime_local: "1991-09-20T08:00:00", gender: "nữ" };
+    reactiveProps.companions = [{ relation: "partner", birth_datetime_local: "1989-11-05T10:30:00", gender: "nam" }];
+    await flush(2);
+
+    expect(fetchSpy).toHaveBeenCalledTimes(2);
+    expect(host.querySelector('[data-test="bkt7-loading"]')).not.toBeNull();
+    expect(host.querySelector('[data-test="bkt7-item-0"]')).toBeNull();
+    expect(host.querySelector('[data-test="bkt7-year-badge"]')).toBeNull();
+    expect(host.querySelector('[data-test="bkt7-overall-note"]')).toBeNull();
+    expect(host.textContent).not.toContain("Bản hồ sơ A");
+
+    resolveB(
+      makeResponse({
+        jsonImpl: async () => ({
+          ...SAMPLE_SUMMARY,
+          reference_year: 2028,
+          reference_year_can_chi: "Mậu Thân",
+          overall_note: "Bản hồ sơ B mới nạp xong.",
+        }),
+      }),
+    );
+    await flush();
+    expect(host.querySelector('[data-test="bkt7-loading"]')).toBeNull();
+    expect(host.querySelector('[data-test="bkt7-item-0"]')).not.toBeNull();
+    expect(host.querySelector('[data-test="bkt7-year-badge"]').textContent).toContain("Mậu Thân 2028");
+    expect(host.querySelector('[data-test="bkt7-overall-note"]').textContent).toContain("Bản hồ sơ B mới nạp xong.");
+    expect(host.textContent).not.toContain("Bản hồ sơ A");
+  });
+
+  it("đổi activePerson.id từ '' sang số 88 (normalizedItems.length không đổi) → tự gọi PATCH circle (Bee 47, P3 #3)", async () => {
+    currentUser.value = { user_id: "u_bee47_pid" };
+    sessionToken.value = "tok_bee47_pid";
+    apiPersons.value = [
+      { id: "", person_key: "self", relationship: "self", layers: {} },
+    ];
+    apiActivePersonKey.value = "self";
+
+    const patchCalls = [];
+    const tang7Calls = [];
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (url, opts = {}) => {
+      const s = String(url);
+      if (s.includes("/api/auth/my/persons/88/layer")) {
+        patchCalls.push({ url: s, opts });
+        return makeResponse({
+          ok: true,
+          status: 200,
+          jsonImpl: async () => ({ layers: { circle: { count: 3 } } }),
+        });
+      }
+      if (s.includes("/api/cross-paradigm/bu-khuyet-tang-7")) {
+        tang7Calls.push({ url: s, opts });
+        return makeResponse({ jsonImpl: async () => SAMPLE_SUMMARY });
+      }
+      return makeResponse({ ok: false, status: 500 });
+    });
+
+    const { host } = mountCard({
+      selfProfile: { birth_datetime_local: "1988-03-12T06:15:00", gender: "nam" },
+      companions: [{ relation: "spouse", birth_datetime_local: "1992-07-24T14:30:00", gender: "nữ" }],
+    });
+    await flush();
+
+    expect(tang7Calls).toHaveLength(1);
+    expect(host.querySelectorAll('[data-test^="bkt7-item-"]')).toHaveLength(3);
+    expect(patchCalls).toHaveLength(0);
+    expect(host.querySelector('[data-test="bkt7-saved-badge"]')).toBeNull();
+
+    // Khi id số mới nạp xong từ "" sang 88 (normalizedItems.length vẫn là 3)
+    apiPersons.value = [
+      { id: 88, person_key: "self", relationship: "self", layers: {} },
+    ];
+    await flush();
+
+    expect(tang7Calls).toHaveLength(1);
+    expect(patchCalls).toHaveLength(1);
+    expect(patchCalls[0].url).toBe("/api/auth/my/persons/88/layer");
+    expect(patchCalls[0].opts.method).toBe("PATCH");
+    expect(patchCalls[0].opts.headers["X-Session-Token"]).toBe("tok_bee47_pid");
+    expect(JSON.parse(patchCalls[0].opts.body)).toEqual({
+      layer: "circle",
+      data: { count: 3 },
+    });
+    expect(host.querySelector('[data-test="bkt7-saved-badge"]')?.textContent).toContain("✓ Đã lưu vào hồ sơ");
   });
 
   it("tuân thủ tuyệt đối chuẩn 0062/0063: token --read-*, 0 màu thô, 0 tím AI, 0 !important, 0 new RegExp, 0 v-html, 0 mã thô/CJK", () => {

@@ -140,11 +140,16 @@ _SPACE_PUNCT_RE = re.compile(r"[ \t]([,;:])")
 # nhưng bỏ qua 'lịch văn niên' (trong kho sách thực chất là OCR của 'lịch vạn niên').
 _VAN_NIEN_OCR_RE = re.compile(r"(?<!\w)(văn)\s+(niên)(?!\w)", re.IGNORECASE)
 _LICH_PREFIX_RE = re.compile(r"(?<!\w)lịch\s+$", re.IGNORECASE)
-# Biên HTTP công khai 3-layer: đổi nhãn phong kiến 'Nô Bộc' sang 'Cộng sự' (không đụng loi_de/dong_dang nội bộ).
+# Biên HTTP công khai 3-layer: đổi nhãn phong kiến 'Nô Bộc' sang 'Cộng sự' (không đụng loi_de/dong_dang nội bộ),
+# nhưng giữ nguyên câu giải thích nguồn gốc từ vựng lịch sử ("Nô bộc trong từ ngữ phong kiến là...").
 _NO_BOC_LABEL_RE = re.compile(r"(?<!\w)nô\s+bộc(?!\w)", re.IGNORECASE)
+_NO_BOC_GLOSSARY_SUFFIX_RE = re.compile(r"^\s+trong\s+từ\s+(?:ngữ|cổ)\s+phong\s+kiến\b", re.IGNORECASE)
 
 
 def _replace_no_boc_label(m: re.Match[str]) -> str:
+    tail = m.string[m.end() : m.end() + 40]
+    if _NO_BOC_GLOSSARY_SUFFIX_RE.match(tail):
+        return m.group(0)
     return "CỘNG SỰ" if m.group(0).isupper() else "Cộng sự"
 
 

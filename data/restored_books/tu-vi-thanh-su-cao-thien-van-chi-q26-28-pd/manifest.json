@@ -1,0 +1,30 @@
+{
+  "book_id": "tu-vi-thanh-su-cao-thien-van-chi-q26-28-pd",
+  "title_vi": "Thanh Sử Cảo · Thiên Văn Chí (Quyển 26–28)",
+  "title_orig": "Thanh Su Cao · Thien Van Chi Quyen 26–28 (Thien Van I–III)",
+  "author": "Kha Thieu Man",
+  "author_vi": "Kha Thiệu Mân biên soạn",
+  "year": 1927,
+  "era_vi": "Dân Quốc sơ kỳ (tổng tập sử liệu triều Thanh, 1914–1927)",
+  "subject": "tu_vi",
+  "subject_id": "tu_vi",
+  "school": "tu_vi",
+  "source_edition": "Văn bản phạm vi công cộng từ nguồn cổ tịch (Dân Quốc sơ kỳ (tổng tập sử liệu triều Thanh, 1914–1927))",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "source_url": "https://zh.wikisource.org/wiki/%E6%B8%85%E5%8F%B2%E7%A8%BF/%E5%8D%B726",
+  "bytes_utf8": 42326,
+  "language": "vi",
+  "lang": "vi",
+  "language_orig": "co_han",
+  "notes_vi": "Phục dựng chuẩn 10 trang tiếng Việt từ cổ tịch phạm vi công cộng: 219 dòng sạch, 15.055 ký tự thô và bỏ thẻ, 14.794 ký tự không khoảng trắng, 12.961 chữ Hán gốc (12.961 chữ thông dụng, không có chữ cổ mở rộng hay ký tự vùng riêng). Thiên Tượng – Địa Thể – Lý Sai (12 trọng thiên, thất chính cự ly, đường kính địa cầu 30.000 lý, 19 bậc cự vĩ, Bắc Cực cao độ và Đông Tây thiên độ cho 149 địa điểm gồm Việt Nam, các tỉnh thành, Mông Cổ, Tân Cương – Hồi Cương và hai Kim Xuyên) ở Quyển 26; Nghi Tượng (7 nghi tượng Quan Tượng Đài và Cơ Hành Phủ Thần Nghi 3 tầng 9 biểu ngắm) ở Quyển 27; Nhật Nguyệt Ngũ Tinh qua viễn kính, Hằng Tinh 300 tòa 3.083 sao, Hoàng Xích Đạo 12 Thứ Khang Hy – Càn Long và Hôn Đán Trung Tinh 24 tiết khí năm Ung Chính Quý Mão ở Quyển 28."
+}

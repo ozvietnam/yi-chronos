@@ -15,14 +15,16 @@ Khi đóng gói tệp nhị phân hoặc mô-đun từ bản phát hành chính 
 2. `wasm/` — thư mục tệp WebAssembly phục vụ tại `/models/mediapipe/wasm/`:
    - `vision_wasm_internal.js`
    - `vision_wasm_internal.wasm`
-   - `vision_wasm_nosimd_internal.js`
-   - `vision_wasm_nosimd_internal.wasm`
+   - `vision_wasm_module_internal.js`
+   - `vision_wasm_module_internal.wasm`
 3. `face_landmarker.task` — trọng số mô hình 478 mốc mặt, 52 blendshape và ma trận biến đổi 4×4 phục vụ tại `/models/mediapipe/face_landmarker.task`.
+4. `hand_landmarker.task` — trọng số mô hình bàn tay (Apache-2.0) phục vụ tại `/models/mediapipe/hand_landmarker.task` (theo `decisions/0068`).
 
 ## Cấu hình máy chủ tĩnh
 
 - Phục vụ `*.wasm` với tiêu đề `Content-Type: application/wasm`.
 - Phục vụ `*.mjs` với tiêu đề `Content-Type: text/javascript`.
+- Phục vụ `*.task` với tiêu đề `Content-Type: application/octet-stream`.
 - Dùng cùng tên miền gốc (same-origin) để trình duyệt tải trực tiếp mà không gọi sang miền ngoài.
 
 ## Cam kết bảo mật & chế độ dự phòng

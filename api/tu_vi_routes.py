@@ -1188,22 +1188,22 @@ def yi_tuvi_analyze(kind: str, req: _AnalyzeRequest, request: Request) -> dict:
 
     try:
         if kind == "cach_cuc":
-            return {"status": "ok", "kind": kind, **analyzer.discover_cach_cuc()}
+            return _replace_no_boc_analyze_public({"status": "ok", "kind": kind, **analyzer.discover_cach_cuc()})
         elif kind == "dai_van":
-            return {"status": "ok", "kind": kind, **analyzer.dai_van_annotate()}
+            return _replace_no_boc_analyze_public({"status": "ok", "kind": kind, **analyzer.dai_van_annotate()})
         elif kind == "luu_nien":
             from engine.tu_vi.from_birth import nam_am_lich_hien_tai
             _ln_s = nam_am_lich_hien_tai() if req.luu_nien_start is None else req.luu_nien_start
             _ln_e = (_ln_s + 4) if req.luu_nien_end is None else req.luu_nien_end
-            return {"status": "ok", "kind": kind, **analyzer.luu_nien(_ln_s, _ln_e)}
+            return _replace_no_boc_analyze_public({"status": "ok", "kind": kind, **analyzer.luu_nien(_ln_s, _ln_e)})
         elif kind == "luu_nguyet":
             from engine.tu_vi.from_birth import nam_am_lich_hien_tai
             _ln_y = nam_am_lich_hien_tai() if req.luu_nguyet_year is None else req.luu_nguyet_year
-            return {"status": "ok", "kind": kind, **analyzer.luu_nguyet(_ln_y)}
+            return _replace_no_boc_analyze_public({"status": "ok", "kind": kind, **analyzer.luu_nguyet(_ln_y)})
         elif kind == "phu_match":
-            return {"status": "ok", "kind": kind, **analyzer.phu_match()}
+            return _replace_no_boc_analyze_public({"status": "ok", "kind": kind, **analyzer.phu_match()})
         elif kind == "phu_reading":
-            return {"status": "ok", "kind": kind, **analyzer.phu_reading(req.phu_top_n)}
+            return _replace_no_boc_analyze_public({"status": "ok", "kind": kind, **analyzer.phu_reading(req.phu_top_n)})
         elif kind == "cung_reading":
             return _sanitize_cung_reading_public({"status": "ok", "kind": kind, **analyzer.cung_reading()})
         elif kind == "phe_menh":
@@ -1250,6 +1250,13 @@ def yi_tuvi_analyze(kind: str, req: _AnalyzeRequest, request: Request) -> dict:
     except HTTPException:
         raise
     except Exception as exc:
+        from engine.ai.providers.base import ProviderError
+        if isinstance(exc, ProviderError):
+            logger.warning("yi_tuvi_analyze hết lượt/lỗi nhà cung cấp cho kind=%s", kind)
+            raise HTTPException(
+                status_code=503,
+                detail="Máy viết đang tạm hết lượt hoặc bận, vui lòng thử lại sau.",
+            )
         logger.warning("yi_tuvi_analyze lỗi cho kind=%s (%s)", kind, type(exc).__name__)
         raise HTTPException(
             status_code=500,
@@ -1290,6 +1297,8 @@ def yi_tuvi_analyze_get(person_key: str, kind: str, request: Request) -> dict:
         out = {"status": "ok", "cached": True, "kind": kind, **cached}
         if kind == "cung_reading":
             return _sanitize_cung_reading_public(out)
+        if kind in ("dai_van", "luu_nien", "luu_nguyet", "cach_cuc", "phu_match", "phu_reading"):
+            return _replace_no_boc_analyze_public(out)
         return out
     return {"status": "not_cached", "kind": kind, "message": f"No cached '{kind}' for {person_key}"}
 
@@ -1307,8 +1316,30 @@ _CR_PAGE_CODE_RE = re.compile(r"\bQ([1-4])\s+p0*(\d+)(?:[-–]p0*(\d+))?", re.IG
 _CR_BARE_PAGE_RE = re.compile(r"\bp0(\d{3})(?:[-–]p0(\d{3}))?\b", re.IGNORECASE)
 
 
+_CR_NO_BOC_RE = re.compile(r"(?<!\w)nô\s+bộc(?!\w)", re.IGNORECASE)
+
+
+def _cr_replace_no_boc(m: re.Match[str]) -> str:
+    return "CỘNG SỰ" if m.group(0).isupper() else "Cộng sự"
+
+
+def _replace_no_boc_analyze_public(obj: Any) -> Any:
+    """Đổi nhãn giá trị 'Nô Bộc' sang 'Cộng sự' trên các endpoint /analyze/* (giữ nguyên khóa dict)."""
+    import unicodedata
+
+    if isinstance(obj, str):
+        return _CR_NO_BOC_RE.sub(_cr_replace_no_boc, unicodedata.normalize("NFC", obj))
+    if isinstance(obj, list):
+        return [_replace_no_boc_analyze_public(x) for x in obj]
+    if isinstance(obj, dict):
+        return {k: _replace_no_boc_analyze_public(v) for k, v in obj.items()}
+    return obj
+
+
 def _clean_cung_reading_str(s: str) -> str:
-    txt = str(s)
+    import unicodedata
+
+    txt = unicodedata.normalize("NFC", str(s))
     if "Q" in txt or "q" in txt or "p0" in txt or "P0" in txt or "r0" in txt or "health" in txt.lower():
         txt = _CR_PARENS_REF_RE.sub("", txt)
         txt = _CR_PAGE_CODE_RE.sub(
@@ -1323,22 +1354,25 @@ def _clean_cung_reading_str(s: str) -> str:
         txt = re.sub(r"\bcảnh báo health\b", "lưu ý sức khỏe", txt, flags=re.IGNORECASE)
         txt = re.sub(r"\bQ([1-4])\b", r"Quyển \1", txt)
         txt = re.sub(r"[ \t]{2,}", " ", txt).strip(" ,;—-")
-    return txt
+    return _CR_NO_BOC_RE.sub(_cr_replace_no_boc, txt)
 
 
 def _sanitize_cung_reading_public(obj: Any) -> Any:
-    """Làm sạch mã nội bộ (Q1..Q4, p0xxx, rXXX-lXXX, cảnh báo health) ở biên HTTP cung_reading."""
+    """Làm sạch mã nội bộ (Q1..Q4, p0xxx, rXXX-lXXX, cảnh báo health) và nhãn Nô Bộc ở biên HTTP cung_reading."""
+    import unicodedata
+
     if isinstance(obj, dict):
         out: dict[str, Any] = {}
         for k, v in obj.items():
             if k == "line_id":
                 continue
+            target_k = _CR_NO_BOC_RE.sub(_cr_replace_no_boc, unicodedata.normalize("NFC", k)) if isinstance(k, str) else k
             if k == "source" and isinstance(v, str) and v in _CR_SOURCE_MAP:
-                out[k] = _CR_SOURCE_MAP[v]
+                out[target_k] = _CR_NO_BOC_RE.sub(_cr_replace_no_boc, unicodedata.normalize("NFC", _CR_SOURCE_MAP[v]))
             elif k == "source" and isinstance(v, str):
-                out[k] = _clean_cung_reading_str(v)
+                out[target_k] = _clean_cung_reading_str(v)
             else:
-                out[k] = _sanitize_cung_reading_public(v)
+                out[target_k] = _sanitize_cung_reading_public(v)
         return out
     if isinstance(obj, list):
         return [_sanitize_cung_reading_public(x) for x in obj]

@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 /**
- * Tự host MediaPipe Tasks Vision (decisions/0065 — khớp bố cục PR #2251):
+ * Tự host MediaPipe Tasks Vision (decisions/0065, 0068 — khớp bố cục PR #2251):
  *   - <out>/vision_bundle.mjs
  *   - <out>/wasm/vision_wasm_*.{js,wasm}  (bỏ mask_tracker_wasm_* để giảm ~35.6 MiB)
  *   - <out>/face_landmarker.task          (float16, tải từ Google Storage + kiểm SHA-256)
+ *   - <out>/hand_landmarker.task          (float16, Apache-2.0, tải từ Google Storage + kiểm SHA-256)
  *
  * Bảo mật & độ tin cậy:
  *   - CHỈ chấp nhận HTTPS tới đúng `storage.googleapis.com` (không port/user/pass, không URL CLI).
@@ -54,12 +55,22 @@ const DEFAULT_OUT_DIR = path.join(
 const BUNDLE_FILENAME = "vision_bundle.mjs";
 const VISION_WASM_RE = /^vision_wasm_.*\.(js|wasm)$/i;
 
-const MODEL_URL =
-  "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task";
-const MODEL_FILENAME = "face_landmarker.task";
-const EXPECTED_BYTES = 3_758_596;
-const EXPECTED_SHA256 =
-  "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff";
+export const MODELS = Object.freeze([
+  Object.freeze({
+    filename: "face_landmarker.task",
+    url: "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task",
+    expectedBytes: 3_758_596,
+    expectedSha256:
+      "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff",
+  }),
+  Object.freeze({
+    filename: "hand_landmarker.task",
+    url: "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task",
+    expectedBytes: 7_819_105,
+    expectedSha256:
+      "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+  }),
+]);
 
 const MAX_RETRIES = 3;
 const MAX_REDIRECTS = 3;
@@ -269,24 +280,24 @@ function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-async function downloadAndVerifyModel(destPath) {
+async function downloadAndVerifyModel(model, destPath) {
   mkdirSync(path.dirname(destPath), { recursive: true });
   let lastError = null;
   for (let attempt = 1; attempt <= MAX_RETRIES; attempt++) {
     const tmpPath = makeTempPath(destPath);
     try {
-      const buf = await fetchModelOnce(MODEL_URL);
+      const buf = await fetchModelOnce(model.url);
       writeFileSync(tmpPath, buf);
       const gotSize = buf.length;
       const gotSha = sha256Buffer(buf);
-      if (gotSize !== EXPECTED_BYTES) {
+      if (gotSize !== model.expectedBytes) {
         throw new Error(
-          `Kích thước ${MODEL_FILENAME} không khớp: nhận ${gotSize} bytes, mong đợi ${EXPECTED_BYTES} bytes`,
+          `Kích thước ${model.filename} không khớp: nhận ${gotSize} bytes, mong đợi ${model.expectedBytes} bytes`,
         );
       }
-      if (gotSha !== EXPECTED_SHA256) {
+      if (gotSha !== model.expectedSha256) {
         throw new Error(
-          `SHA-256 ${MODEL_FILENAME} không khớp: nhận ${gotSha}, mong đợi ${EXPECTED_SHA256}`,
+          `SHA-256 ${model.filename} không khớp: nhận ${gotSha}, mong đợi ${model.expectedSha256}`,
         );
       }
       renameSync(tmpPath, destPath);
@@ -297,21 +308,20 @@ async function downloadAndVerifyModel(destPath) {
       if (attempt < MAX_RETRIES) {
         const delayMs = attempt * 1000;
         console.warn(
-          `[mediapipe] Lần thử ${attempt}/${MAX_RETRIES} thất bại (${err.message}), thử lại sau ${delayMs}ms...`,
+          `[mediapipe] ${model.filename}: lần thử ${attempt}/${MAX_RETRIES} thất bại (${err.message}), thử lại sau ${delayMs}ms...`,
         );
         await sleep(delayMs);
       }
     }
   }
   throw new Error(
-    `Không tải/xác minh được ${MODEL_FILENAME} sau ${MAX_RETRIES} lần thử: ${lastError?.message ?? lastError}`,
+    `Không tải/xác minh được ${model.filename} sau ${MAX_RETRIES} lần thử: ${lastError?.message ?? lastError}`,
   );
 }
 
 async function main() {
   const opts = parseArgs(process.argv.slice(2));
   const copyEntries = collectCopyEntries(opts);
-  const modelDest = path.join(opts.outDir, MODEL_FILENAME);
   const results = [];
   let totalBytes = 0;
 
@@ -324,11 +334,16 @@ async function main() {
       totalBytes += entry.bytes;
       results.push(`${entry.label} (${entry.bytes} B, verified)`);
     }
-    if (!isValidExistingFile(modelDest, EXPECTED_BYTES, EXPECTED_SHA256)) {
-      throw new Error(`Tệp ${MODEL_FILENAME} thiếu hoặc sai kích thước/SHA-256: ${modelDest}`);
+    for (const model of MODELS) {
+      const modelDest = path.join(opts.outDir, model.filename);
+      if (!isValidExistingFile(modelDest, model.expectedBytes, model.expectedSha256)) {
+        throw new Error(`Tệp ${model.filename} thiếu hoặc sai kích thước/SHA-256: ${modelDest}`);
+      }
+      totalBytes += model.expectedBytes;
+      results.push(
+        `${model.filename} (${model.expectedBytes} B, sha256=${model.expectedSha256.slice(0, 12)}..., verified)`,
+      );
     }
-    totalBytes += EXPECTED_BYTES;
-    results.push(`${MODEL_FILENAME} (${EXPECTED_BYTES} B, sha256=${EXPECTED_SHA256.slice(0, 12)}..., verified)`);
     console.log(`[mediapipe] OK verify-only (${results.length} tệp, ${totalBytes} bytes): ${results.join(", ")}`);
     return;
   }
@@ -338,11 +353,18 @@ async function main() {
       totalBytes += entry.bytes;
       results.push(`${entry.label} (${entry.bytes} B, would-copy)`);
     }
-    const hasValidModel = isValidExistingFile(modelDest, EXPECTED_BYTES, EXPECTED_SHA256);
-    totalBytes += EXPECTED_BYTES;
-    results.push(
-      `${MODEL_FILENAME} (${EXPECTED_BYTES} B, ${hasValidModel ? "already-valid" : "would-download"})`,
-    );
+    for (const model of MODELS) {
+      const modelDest = path.join(opts.outDir, model.filename);
+      const hasValidModel = isValidExistingFile(
+        modelDest,
+        model.expectedBytes,
+        model.expectedSha256,
+      );
+      totalBytes += model.expectedBytes;
+      results.push(
+        `${model.filename} (${model.expectedBytes} B, ${hasValidModel ? "already-valid" : "would-download"})`,
+      );
+    }
     console.log(`[mediapipe] DRY-RUN (${results.length} tệp, ${totalBytes} bytes): ${results.join(", ")}`);
     return;
   }
@@ -360,13 +382,20 @@ async function main() {
     totalBytes += entry.bytes;
   }
 
-  if (isValidExistingFile(modelDest, EXPECTED_BYTES, EXPECTED_SHA256)) {
-    totalBytes += EXPECTED_BYTES;
-    results.push(`${MODEL_FILENAME} (${EXPECTED_BYTES} B, sha256=${EXPECTED_SHA256.slice(0, 12)}..., cached)`);
-  } else {
-    const dl = await downloadAndVerifyModel(modelDest);
-    totalBytes += dl.bytes;
-    results.push(`${MODEL_FILENAME} (${dl.bytes} B, sha256=${dl.sha256.slice(0, 12)}..., ${dl.status})`);
+  for (const model of MODELS) {
+    const modelDest = path.join(opts.outDir, model.filename);
+    if (isValidExistingFile(modelDest, model.expectedBytes, model.expectedSha256)) {
+      totalBytes += model.expectedBytes;
+      results.push(
+        `${model.filename} (${model.expectedBytes} B, sha256=${model.expectedSha256.slice(0, 12)}..., cached)`,
+      );
+    } else {
+      const dl = await downloadAndVerifyModel(model, modelDest);
+      totalBytes += dl.bytes;
+      results.push(
+        `${model.filename} (${dl.bytes} B, sha256=${dl.sha256.slice(0, 12)}..., ${dl.status})`,
+      );
+    }
   }
 
   console.log(`[mediapipe] OK (${results.length} tệp, ${totalBytes} bytes): ${results.join(", ")}`);

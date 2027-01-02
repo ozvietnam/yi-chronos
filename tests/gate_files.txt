@@ -66,6 +66,10 @@ tests/test_couple_sync.py
 tests/test_critique_store.py
 tests/test_cross_paradigm_api.py
 tests/test_cross_paradigm_service.py
+tests/test_d064_ngu_nhac_than_khi_ast.py
+tests/test_d065_dau_3d_ast_72plus.py
+tests/test_d067_nhan_than_bang_giam_4_chieu.py
+tests/test_d068_khi_sac_24_tiet_pd.py
 tests/test_dang_son_truc.py
 tests/test_dang_son_verify.py
 tests/test_deep_cung_fv_filter.py
@@ -440,6 +444,7 @@ tests/test_w215_pd_thinshelf_6bo.py
 tests/test_w216_pd_thinshelf_6bo.py
 tests/test_w217_pd_thinshelf_6bo.py
 tests/test_w218_pd_thinshelf_6bo.py
+tests/test_w219_pd_thinshelf_6bo.py
 tests/test_w21_pd_yinfu_westcott.py
 tests/test_w220_pd_thinshelf_6bo.py
 tests/test_w22_pd_shenfeng_dili.py

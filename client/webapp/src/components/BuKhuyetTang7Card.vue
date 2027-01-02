@@ -7,7 +7,8 @@ let cardInstanceCounter = 0;
  * Bù khuyết Ngũ hành & Thần Số Người Thương / Cộng Sự (Tầng 7, decisions/0063, decisions/0064).
  * Nguyên tắc Ba Không: không ô nhập tự do, không gọi LLM, không hiển thị phí dịch vụ.
  * Khớp hợp đồng build_tang_7_companions_summary; chỉ ghi số lượng phi định danh vào
- * vòng `circle` của `useSoulmateProfile` (Zero-PII) để ẩn lời mời lặp lại.
+ * vòng `circle` của `useSoulmateProfile` (Zero-PII) khi kết quả đến từ `companions` thật
+ * hoặc khi bật tường minh `persistCircle` để ẩn lời mời lặp lại.
  */
 import { computed, onBeforeUnmount, ref, watch } from "vue";
 import { currentUser, isAuthenticated, sessionToken } from "../stores/authStore.js";
@@ -22,6 +23,7 @@ const props = defineProps({
   referenceYear: { type: Number, default: null },
   timezone: { type: String, default: "Asia/Ho_Chi_Minh" },
   endpoint: { type: String, default: "/api/cross-paradigm/bu-khuyet-tang-7" },
+  persistCircle: { type: Boolean, default: false },
 });
 
 const instanceId = `bkt7-${++cardInstanceCounter}`;
@@ -211,6 +213,10 @@ const validCompanions = computed(() =>
   ),
 );
 
+const shouldPersistCircle = computed(() =>
+  Boolean(props.persistCircle || (!hasExternalSummary.value && validCompanions.value.length >= 1)),
+);
+
 const canAutoFetch = computed(
   () =>
     !hasExternalSummary.value
@@ -334,6 +340,7 @@ watch(
       fetchedSummary.value = null;
       return;
     }
+    fetchedSummary.value = null;
     fetchSummary();
   },
   { immediate: true },
@@ -462,6 +469,7 @@ const normalizedItems = computed(() =>
 );
 
 async function recordCircleCompletion(count) {
+  if (!shouldPersistCircle.value) return;
   const safeCount = Math.max(1, Math.min(50, Math.trunc(Number(count) || 0)));
   if (safeCount < 1) return;
   const existing = soulmateProfile.layers.value?.circle || {};
@@ -469,18 +477,24 @@ async function recordCircleCompletion(count) {
   const payload = { count: safeCount };
   if (existing.relation) payload.relation = existing.relation;
   if (existing.label) payload.label = existing.label;
+  const effectiveLoggedIn = Boolean(isAuthenticated.value);
+  const effectivePersonId = numericPersonId.value;
   const res = await soulmateProfile.saveLayer("circle", payload, {
+    userId: soulmateUserId.value,
+    personId: effectivePersonId,
+    isLoggedIn: effectiveLoggedIn,
     sessionToken: sessionToken.value || "",
+    requireServer: Boolean(effectiveLoggedIn && effectivePersonId),
   });
-  if (res?.ok) {
+  if (res?.ok && res.persisted !== "memory") {
     flashSavedBadge();
   }
 }
 
 watch(
-  () => normalizedItems.value.length,
-  (len) => {
-    if (len >= 1) {
+  [() => normalizedItems.value.length, shouldPersistCircle, numericPersonId],
+  ([len, canPersist]) => {
+    if (len >= 1 && canPersist) {
       recordCircleCompletion(len);
     }
   },

@@ -80,3 +80,85 @@ def test_phe_menh_error_returns_http_503(monkeypatch):
     r = client.post("/api/tu-vi/analyze/phe_menh", json={"birth_datetime_local": "1990-05-15T10:30:00", "gender": "nam"})
     assert r.status_code == 503
     assert "internal provider quota error" not in r.text
+
+
+def test_cung_reading_sanitizer_replaces_no_boc_keys_and_values():
+    """Đổi khóa và chuỗi 'Nô Bộc' -> 'Cộng sự' (NFD, ALL-CAPS, lũy đẳng) ở biên HTTP cung_reading."""
+    import unicodedata
+
+    sample = {
+        "status": "ok",
+        "kind": "cung_reading",
+        "palaces": {
+            "Nô Bộc": {
+                "note": "chủ thê tử nô bộc và NÔ BỘC",
+                "nfd": unicodedata.normalize("NFD", "cung Nô Bộc"),
+                "keep": "xnô bộc và nô bộcy",
+                "q1_passages": [{"source": "Q1 Phú Nô Bộc"}],
+            }
+        },
+    }
+    clean = _sanitize_cung_reading_public(sample)
+    assert "Nô Bộc" not in clean["palaces"]
+    assert "Cộng sự" in clean["palaces"]
+    nb = clean["palaces"]["Cộng sự"]
+    assert nb["note"] == "chủ thê tử Cộng sự và CỘNG SỰ"
+    assert nb["nfd"] == "cung Cộng sự"
+    assert nb["keep"] == "xnô bộc và nô bộcy"
+    assert nb["q1_passages"][0]["source"] == "Quyển 1 Phú Cộng sự"
+    assert _sanitize_cung_reading_public(clean) == clean
+    # Nhanh & tuyến tính với chuỗi dài
+    t0 = time.perf_counter()
+    assert "nô bộc" not in _clean_cung_reading_str("Nô Bộc " * 5000).lower()
+    assert (time.perf_counter() - t0) < 0.05
+
+
+def test_analyze_provider_error_returns_503_and_sanitizes_no_boc(monkeypatch):
+    """ProviderError ở phu_reading trả 503 (không 500); dai_van/luu_nien/luu_nguyet sạch 'Nô Bộc'."""
+    from engine.ai.providers.base import ProviderError
+    import engine.tu_vi.analyzer as an_mod
+
+    class _FakeAnalyzer:
+        def __init__(self, *_a, **_kw):
+            pass
+
+        def phu_reading(self, *_a):
+            raise ProviderError("upstream quota secret detail")
+
+        def dai_van_annotate(self):
+            return {"cycles": [{"palace": "Nô Bộc"}]}
+
+        def luu_nien(self, *_a):
+            return {"years": [{"tieu_han_palace": "Nô Bộc"}]}
+
+        def luu_nguyet(self, *_a):
+            return {"years": [{"months": [{"palace": "Nô Bộc"}]}]}
+
+    monkeypatch.setattr(
+        tu_vi_routes,
+        "_resolve_person_from_request",
+        lambda *_a, **_kw: SimpleNamespace(person_key="demo", name="Demo"),
+    )
+    monkeypatch.setattr(an_mod, "TuViAnalyzer", _FakeAnalyzer)
+
+    app = FastAPI()
+    app.include_router(tu_vi_routes.router)
+    client = TestClient(app)
+    body = {"birth_datetime_local": "1993-04-18T08:30", "gender": "nam"}
+
+    r_err = client.post("/api/tu-vi/analyze/phu_reading", json=body)
+    assert r_err.status_code == 503
+    assert "upstream quota secret detail" not in r_err.text
+
+    for kind in ("dai_van", "luu_nien", "luu_nguyet"):
+        r = client.post(f"/api/tu-vi/analyze/{kind}", json=body)
+        assert r.status_code == 200
+        assert "nô bộc" not in r.text.lower(), (kind, r.text)
+        assert "Cộng sự" in r.text, (kind, r.text)
+
+    # Kiểm nhánh GET cache cũng lọc sạch 'Nô Bộc'
+    monkeypatch.setattr(an_mod, "_cache_load", lambda *_a, **_kw: {"cycles": [{"palace": "Nô Bộc"}]})
+    r_get = client.get("/api/tu-vi/analyze/khach_demo/dai_van")
+    assert r_get.status_code == 200
+    assert "nô bộc" not in r_get.text.lower()
+    assert "Cộng sự" in r_get.text

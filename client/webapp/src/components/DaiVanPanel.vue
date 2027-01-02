@@ -230,7 +230,7 @@ onMounted(loadOverview);
 .dv-head { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1px solid var(--read-border); padding-bottom: 0.7rem; margin-bottom: 1rem; }
 .dv-head h2 { margin: 0 0 0.2rem 0; color: var(--read-han); font-size: calc(1.3rem * var(--btk-scale, 1)); }
 .dv-head p { margin: 0; font-size: calc(0.85rem * var(--btk-scale, 1)); color: var(--read-text-dim); line-height: 1.5; }
-.dv-refresh { background: var(--read-surface); border: 1px solid var(--read-border); color: var(--read-text-soft); padding: 0.4rem 0.7rem; border-radius: 4px; cursor: pointer; }
+.dv-refresh { background: var(--read-surface); border: 1px solid var(--read-border); color: var(--read-text-soft); padding: 0.4rem 0.7rem; border-radius: 4px; cursor: pointer; font: inherit; }
 .dv-loading { text-align: center; padding: 1rem; color: var(--read-text-dim); }
 .dv-error { color: var(--read-vermilion-text); padding: 0.6rem; background: var(--read-vermilion-soft); border-radius: 4px; }
 .dv-timeline { display: flex; flex-direction: column; gap: 0.5rem; }

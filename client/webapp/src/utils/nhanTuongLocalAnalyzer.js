@@ -454,14 +454,14 @@ export function buildThreeLayer2027Report(input = {}) {
   const hinhDetail = [
     faceResult?.tamDinh?.noteVi || "Tỷ lệ khuôn mặt chỉ là nền tham khảo khi chụp đủ sáng ở khoảng cách thoải mái.",
     selfieNote,
-  ].filter(Boolean).join(" ").slice(0, 210);
+  ].filter(Boolean).join(" ");
 
   const khiDetail = [
     faceResult?.lighting?.lightNoteVi || "Khí sắc thay đổi theo giấc ngủ, ánh sáng phòng, thời tiết và vận động hằng ngày.",
     voiceMetrics && (voiceMetrics.thanhScore > 0 || voiceMetrics.amScore > 0)
       ? `Nhịp giọng tại máy: Thanh ${voiceMetrics.thanhScore} · Âm ${voiceMetrics.amScore}.`
       : voiceToneNote,
-  ].filter(Boolean).join(" ").slice(0, 210);
+  ].filter(Boolean).join(" ");
 
   const thanDetail = !postureSteady
     ? "Khi vai gồng hoặc cúi gần màn hình lâu, nét mệt dễ hiện quanh mắt hơn thực tế — thả lỏng vai sẽ đổi ngay thần thái."
@@ -489,7 +489,7 @@ export function buildThreeLayer2027Report(input = {}) {
   const tamDetail = [
     "Luôn chiếm trọng số lớn nhất: giữ lời hứa và lắng nghe trọn câu vượt xa mọi nét mặt hay đường tay.",
     tamReflect,
-  ].filter(Boolean).join(" ").slice(0, 210);
+  ].filter(Boolean).join(" ");
 
   const layerNotes = [
     { key: "hinh", label: "Hình (10%)", detail: hinhDetail },

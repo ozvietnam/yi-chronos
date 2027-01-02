@@ -126,7 +126,7 @@ async function onSaveCase() {
 
 async function onSubmitFeedback() {
   if (!savedCaseId.value) {
-    feedbackError.value = "Hãy lưu hồ sơ trước rồi mới gửi phản hồi hậu nghiệm.";
+    feedbackError.value = "Hãy lưu hồ sơ trước rồi mới gửi ghi nhận đối chiếu.";
     return;
   }
   feedbackStatus.value = "";
@@ -147,8 +147,8 @@ async function onSubmitFeedback() {
     feedbackStatus.value = `Đã lưu phản hồi: ${response.feedback_id}`;
   } catch (error) {
     feedbackError.value = isAuthError(error)
-      ? "Bạn cần đăng nhập để gửi phản hồi hậu nghiệm."
-      : "Không lưu được phản hồi hậu nghiệm.";
+      ? "Bạn cần đăng nhập để gửi ghi nhận đối chiếu."
+      : "Không lưu được ghi nhận đối chiếu.";
   }
 }
 
@@ -578,14 +578,14 @@ function downloadMarkdown() {
       </div>
 
       <div class="analysis-block">
-        <h4>Phản hồi hậu nghiệm (đúng/sai để huấn luyện LLM)</h4>
+        <h4>Ghi nhận đối chiếu thực tế</h4>
         <div class="feedback-grid">
           <label>
             Kết quả thực tế
             <select v-model="feedbackForm.result_enum">
-              <option value="matched">Đúng</option>
-              <option value="partly">Đúng một phần</option>
-              <option value="false">Sai</option>
+              <option value="matched">Khớp</option>
+              <option value="partly">Khớp một phần</option>
+              <option value="false">Chưa khớp</option>
               <option value="unknown">Chưa rõ</option>
             </select>
           </label>
@@ -611,7 +611,7 @@ function downloadMarkdown() {
             <textarea v-model="feedbackForm.event_summary" rows="3" placeholder="Mô tả sự việc để đối chiếu nghiệm..." />
           </label>
         </div>
-        <button type="button" class="submit-feedback-btn" @click="onSubmitFeedback">Gửi phản hồi hậu nghiệm</button>
+        <button type="button" class="submit-feedback-btn" @click="onSubmitFeedback">Gửi ghi nhận đối chiếu</button>
         <p v-if="feedbackStatus" class="ok-msg" role="status" aria-live="polite">{{ feedbackStatus }}</p>
         <p v-if="feedbackError" class="err-msg" role="alert">{{ feedbackError }}</p>
       </div>
