@@ -6,6 +6,7 @@
 import { computed, ref, watch } from "vue";
 import { loiDeHieu } from "../lib/loiDeHieu.js";
 import { resolvePersonTimezone } from "../lib/dongHo.js";
+import { downloadTongVan2027CardPng } from "../utils/tongVan2027CardPng.js";
 
 const props = defineProps({
   birthDatetimeLocal: { type: String, default: "" },
@@ -19,6 +20,8 @@ const props = defineProps({
 const API_BASE = (import.meta.env.VITE_API_BASE || "").trim().replace(/\/+$/, "");
 const dangMo = ref(false);
 const dangTai = ref(false);
+const dangXuatAnh = ref(false);
+const thongBaoXuat = ref("");
 const loi = ref("");
 const duLieu = ref(null);
 let daTaiCho = "";
@@ -104,6 +107,32 @@ function onToggle(ev) {
   if (dangMo.value) tai();
 }
 
+async function xuatTheAnh() {
+  if (!duLieu.value || dangXuatAnh.value) return;
+  const cuaLuot = luot;
+  dangXuatAnh.value = true;
+  thongBaoXuat.value = "";
+  try {
+    const res = await downloadTongVan2027CardPng(duLieu.value);
+    if (cuaLuot !== luot) return;
+    if (res?.method === "share") {
+      thongBaoXuat.value = "Đã mở chia sẻ thẻ ảnh 2027 (PNG) không kèm ngày sinh.";
+    } else if (res?.method === "download") {
+      thongBaoXuat.value = "Đã tải thẻ ảnh 2027 (PNG) ngay trên máy.";
+    } else if (res?.method === "cancelled") {
+      thongBaoXuat.value = "Đã hủy chia sẻ thẻ ảnh 2027.";
+    } else {
+      thongBaoXuat.value = "Trình duyệt chưa hỗ trợ xuất ảnh PNG trực tiếp.";
+    }
+  } catch {
+    if (cuaLuot === luot) {
+      thongBaoXuat.value = "Không xuất được thẻ ảnh 2027 trên thiết bị này.";
+    }
+  } finally {
+    if (cuaLuot === luot) dangXuatAnh.value = false;
+  }
+}
+
 watch(
   [birthIso, gioiTinh, muiGio, tinhSinh, kinhDoSinh, mienSinh],
   ([moiSinh, moiGioi, moiMui, moiTinh, moiLon, moiMien], [cuSinh, cuGioi, cuMui, cuTinh, cuLon, cuMien]) => {
@@ -120,6 +149,8 @@ watch(
       daTaiCho = "";
       dangTaiCho = "";
       dangTai.value = false;
+      dangXuatAnh.value = false;
+      thongBaoXuat.value = "";
       loi.value = "";
       if (dangMo.value && moiSinh) tai();
     }
@@ -168,6 +199,27 @@ watch(
           </article>
         </div>
         <p class="tv27-note">{{ tomTat.framing_note_vi }}</p>
+        <div class="tv27-actions" data-test="tv27-actions">
+          <button
+            type="button"
+            class="tv27-export-btn"
+            data-test="tv27-export-png"
+            :disabled="dangXuatAnh"
+            @click="xuatTheAnh"
+          >
+            {{ dangXuatAnh ? "Đang tạo thẻ ảnh…" : "Xuất thẻ ảnh 2027 (PNG)" }}
+          </button>
+          <p class="tv27-export-note">Vẽ 100% tại máy · Không kèm ngày sinh</p>
+        </div>
+        <p
+          v-if="thongBaoXuat"
+          class="tv27-export-status"
+          data-test="tv27-export-status"
+          role="status"
+          aria-live="polite"
+        >
+          {{ thongBaoXuat }}
+        </p>
       </template>
     </div>
   </details>
@@ -255,8 +307,63 @@ watch(
   line-height: 1.45;
   color: var(--read-text-soft);
 }
+.tv27-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding-top: 2px;
+}
+.tv27-export-btn {
+  min-height: 44px;
+  max-width: 100%;
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--read-border-strong);
+  background: var(--read-btn-grad, var(--read-btn-bg));
+  color: var(--read-btn-fg);
+  font-weight: 700;
+  font-size: 0.9rem;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: transform 160ms var(--ease-out-quart, ease-out), opacity 160ms ease-out;
+}
+.tv27-export-btn:hover:not(:disabled) {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+.tv27-export-btn:focus-visible {
+  outline: 2px solid var(--read-han);
+  outline-offset: 2px;
+}
+.tv27-export-btn:disabled {
+  opacity: 0.65;
+  cursor: progress;
+}
+.tv27-export-note {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--read-text-dim);
+}
+.tv27-export-status {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--read-jade-soft);
+}
+@media (max-width: 480px) {
+  .tv27-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .tv27-export-btn {
+    width: 100%;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
-  .tv27-sum {
+  .tv27-sum,
+  .tv27-export-btn {
     transition: none;
   }
 }
