@@ -5,6 +5,7 @@ PDF = artifact chính thức.
 """
 from __future__ import annotations
 
+import re
 from datetime import datetime
 from io import BytesIO
 from pathlib import Path
