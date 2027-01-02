@@ -1771,6 +1771,7 @@ onBeforeUnmount(() => {
   white-space: nowrap;
 }
 .ht-bridge-invite-btn:hover { border-color: var(--read-han); background: var(--read-cite-bg); }
+.ht-bridge-invite-btn:focus-visible { outline: 2px solid var(--read-accent); outline-offset: 2px; }
 .ht-bridge-pdf-link { color: var(--read-accent); text-decoration: underline; text-underline-offset: 2px; }
 @media (max-width: 560px) {
   .ht-bridge-invite-btn { width: 100%; }
