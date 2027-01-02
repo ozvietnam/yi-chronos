@@ -427,6 +427,10 @@ def _build_tu_vi_space(births: list[dict[str, Any]]) -> tuple[dict[str, dict[str
         "tu-vi-tv-tc-02-dong-phuong-that-tu-thien-thi": (sp600, cnt_f("sat_ky_chong_lan"), n, "Sát tinh và Hóa Kỵ chồng lấn tại Tam phương tứ chính (đối chiếu Đông Phương Thất Tú – Thiên Thị)"),
         "tu-vi-tv-tc-03-bac-phuong-that-tu-chu-hau": (sp600, cnt_f("bai_dia_hu_hoa"), n, "Cung Mệnh rơi vào vị trí Mộc Dục hoặc Tuyệt của vòng Trường Sinh (Bắc Phương Thất Tú – Chư Hầu)"),
         "tu-vi-tv-tc-04-toa-do-kinh-tinh-va-tu-vi-dau-so": (sp600, cnt_f("vo_chinh_dieu"), n, "Cung Mệnh Vô Chính Diệu (phải xét tổng lực tam phương tứ chính thay vì đọc đơn lẻ)"),
+        "tu-vi-w210-tq-01-cau-truc-4-tang": (sp600, cnt_f("dao_han_sat"), n, "Sát tinh hoặc Hóa Kỵ trùng lớp hạn (layer_hits>=2), >=2 sát đồng cung hạn hoặc >=1 sát trùng Hóa Kỵ tại cung hạn"),
+        "tu-vi-w210-tq-02-ngay-dem-va-nhat-nguyet-nghich-the": (sp600, cnt_f("nhat_nguyet_phan_boi"), n, "Thái Dương hoặc Thái Âm nằm ở mức sáng hãm hoặc lạc (đối chiếu nhóm án ngày đêm Trịnh Thị Q.584)"),
+        "tu-vi-w210-tq-03-nu-menh-khao-chung-651": (sp600, cnt_f("van_han_bap_benh"), n, "Tầng vận hạn ở pha bấp bênh (liên hệ đối chiếu tinh án nữ mệnh & Khảo Chứng 651)"),
+        "tu-vi-w210-tq-04-do-toan-thi-phan-lien-thong-tu-vi": (sp600, cnt_f("gap_sat_tinh_hoac_sang_tao"), n, "Cung Mệnh vừa chạm Không Vong vừa đồng cung một trong bốn sát tinh Kình/Đà/Hỏa/Linh (hoặc biến sáng tạo tường minh)"),
     }
     _ = (m_cuc_keys, no_sat_no_ky)
     meta = {
