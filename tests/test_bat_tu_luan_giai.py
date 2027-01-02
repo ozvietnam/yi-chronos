@@ -324,14 +324,37 @@ def test_luan_sau_0069_schema_pd_and_dynamic_year(founder_state, founder_luan):
     assert dr["huong_chuyen_hoa"].endswith(".") and dr["huong_chuyen_hoa"].count(".") == 1
 
     # Kiểm chứng 60 Hoa Giáp động khi đổi reference_year + trường hợp chưa truyền tuổi.
+    start_age = founder_state["dai_van"]["starting_age"]
+    max_end = max(c["end_age"] for c in founder_state["dai_van"]["cycles"])
     for year, expected_cc in ((2026, "Bính Ngọ"), (2028, "Mậu Thân"), (1984, "Giáp Tý")):
         alt = compose_luan_giai(founder_state, current_age=None, reference_year=year)["luan_sau_0069"]["diem_roi_2027"]
         assert alt["reference_year"] == year and alt["can_chi_nam"] == expected_cc
-        assert alt["dai_van_label"].startswith("Chưa vào đại vận chính (khởi vận tuổi ")
+        assert alt["dai_van_label"] == f"Chưa xác định đại vận (chưa truyền tuổi, khởi vận tuổi {start_age})"
+        assert "Chưa truyền tuổi nên chưa đối chiếu chặng đại vận hiện tại" in alt["tuong_tac"]
+        assert "Chưa vào đại vận" not in alt["dai_van_label"]
+        assert "Chưa tới đại vận" not in alt["tuong_tac"]
         assert expected_cc in alt["tuong_tac"] and "Đinh Mùi" not in alt["tuong_tac"]
         assert expected_cc in alt["huong_chuyen_hoa"]
 
-    for bad_year in (0, -5, True, "2027"):
+    # Kiểm chứng đủ 4 nhánh đại vận: None, < start_age, trong đại vận (founder_luan: 38), > max_end.
+    tre = compose_luan_giai(founder_state, current_age=1, reference_year=2027)["luan_sau_0069"]["diem_roi_2027"]
+    assert tre["dai_van_label"] == f"Chưa vào đại vận chính (khởi vận tuổi {start_age})"
+    assert "Chưa tới đại vận chính thức" in tre["tuong_tac"]
+
+    cao_tuoi = compose_luan_giai(founder_state, current_age=90, reference_year=2027)["luan_sau_0069"]["diem_roi_2027"]
+    assert cao_tuoi["dai_van_label"] == f"Đã qua 8 đại vận lập sẵn (sau tuổi {max_end})"
+    assert "đã qua 8 đại vận lập sẵn" in cao_tuoi["tuong_tac"]
+    assert "Chưa vào đại vận" not in cao_tuoi["dai_van_label"]
+    assert "Chưa tới đại vận" not in cao_tuoi["tuong_tac"]
+
+    no_dv_state = {**founder_state, "dai_van": {}}
+    no_dv = compose_luan_giai(no_dv_state, current_age=None, reference_year=2027)["luan_sau_0069"]["diem_roi_2027"]
+    assert no_dv["dai_van_label"] == "Chưa xác định đại vận (chưa truyền tuổi)"
+    no_dv_age = compose_luan_giai(no_dv_state, current_age=38, reference_year=2027)["luan_sau_0069"]["diem_roi_2027"]
+    assert no_dv_age["dai_van_label"] == "Chưa xác định đại vận"
+    assert "Chưa tới đại vận" not in no_dv_age["tuong_tac"]
+
+    for bad_year in (0, -5, 10000, True, False, 2027.5, None, "2027"):
         with pytest.raises(ValueError, match="reference_year"):
             compose_luan_giai(founder_state, reference_year=bad_year)  # type: ignore[arg-type]
 

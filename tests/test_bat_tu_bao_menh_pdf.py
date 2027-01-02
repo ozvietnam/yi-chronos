@@ -142,3 +142,210 @@ def test_cover_footer_and_auto_age_respect_timezone(monkeypatch):
     assert "31/12/2026 15:00" in html_ny
     assert "2026-12-31 15:00" in html_ny
     assert seen_ages == [37, 36]
+
+
+def test_luan_sau_0069_rendered_from_real_compose_luan_giai():
+    import html as html_lib
+    import re
+    from engine.bat_tu import cast_bat_tu, compose_luan_giai
+    from engine.bat_tu.bao_menh_pdf import _compose_luan_giai_section
+
+    state = cast_bat_tu(
+        birth_datetime_local="1988-06-05T23:30",
+        timezone="Asia/Ho_Chi_Minh",
+        gender="nam",
+    )
+    luan = compose_luan_giai(state, current_age=39)
+    luan_sau = luan["luan_sau_0069"]
+    sec_html = _compose_luan_giai_section(luan, state=state)
+    full_html = compose_bao_menh_html(
+        birth_datetime_local="1988-06-05T23:30",
+        timezone="Asia/Ho_Chi_Minh",
+        gender="nam",
+        current_age=39,
+    )
+
+    for target in (sec_html, full_html):
+        assert 'class="d069-card"' in target
+        assert html_lib.escape(luan_sau["hinh_tuong_doi_song"], quote=True) in target
+        for step in luan_sau["mach_nhan_qua"]:
+            assert html_lib.escape(step["nhan"], quote=True) in target
+            assert html_lib.escape(step["noi_dung"], quote=True) in target
+        assert "Đinh Mùi" in target
+        assert "2027" in target
+        assert html_lib.escape(luan_sau["diem_roi_2027"]["tuong_tac"], quote=True) in target
+        assert html_lib.escape(luan_sau["diem_roi_2027"]["huong_chuyen_hoa"], quote=True) in target
+        for src in luan_sau["trich_dan_goc"]:
+            assert html_lib.escape(src["title_vi"], quote=True) in target
+            assert html_lib.escape(src["ly_do_lien_ket"], quote=True) in target
+        assert "0069-v1" not in target
+        assert not re.search(r"PUBLIC[-_\s]+DOMAIN", target, re.IGNORECASE)
+        assert "SP_" not in target
+        assert "urn:yi:" not in target
+        assert "mua gói" not in target.lower()
+        assert not re.search(r"(?<!\w)xu(?!\s+hướng)(?!\w)", target, re.IGNORECASE)
+        assert not re.search(r"[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]", target)
+
+
+def test_luan_sau_0069_escapes_xss_masks_internal_tokens_and_filters_book_id():
+    import re
+    from engine.bat_tu.bao_menh_pdf import _compose_luan_giai_section
+
+    long_chain_text = (
+        "Mắt xích dài để kiểm tra không cắt cụt nội dung ở mốc 210 ký tự: "
+        + ("giữ nguyên mạch nhân quả rõ ràng từng bước " * 8).strip()
+    )
+    assert len(long_chain_text) > 300
+
+    payload = {
+        "overview": "Tổng quan mẫu.",
+        "luan_sau_0069": {
+            "version": "0069-v1",
+            "hinh_tuong_doi_song": (
+                "Cảnh mẫu <script>alert(1)</script> nguồn PUBLIC-DOMAIN 乾坤 "
+                "SP_INTERNAL_99 urn:yi:book:secret 0069-v1."
+            ),
+            "mach_nhan_qua": [
+                {"buoc": 1, "nhan": "Gốc khí", "noi_dung": long_chain_text},
+                {"buoc": 2, "nhan": "Phản xạ hành xử", "noi_dung": "Phản ứng PUBLIC_DOMAIN <b>rõ</b>."},
+                {"buoc": 3, "nhan": "Điểm vấp & chuyển hóa", "noi_dung": "Điều tiết **nhịp sống** mỗi ngày."},
+            ],
+            "diem_roi_2027": {
+                "reference_year": 2027,
+                "can_chi_nam": "Đinh Mùi",
+                "dai_van_label": "Tân Dậu (30–39 tuổi)",
+                "tuong_tac": "Chạm can <img src=x onerror=alert(1)>.",
+                "huong_chuyen_hoa": "Giữ nhịp PUBLIC DOMAIN ổn định.",
+            },
+            "trich_dan_goc": [
+                {
+                    "book_id": "bat-tu-hop-le-pd",
+                    "title_vi": "Cổ thư hợp lệ <script>alert(2)</script>",
+                    "ly_do_lien_ket": "Đối chiếu mạch khí urn:yi:doc:hidden.",
+                },
+                {"book_id": "BAD_ID/hack", "title_vi": "Nguồn bị loại 1", "ly_do_lien_ket": "Sai mẫu"},
+                {"book_id": "bad id space", "title_vi": "Nguồn bị loại 2", "ly_do_lien_ket": "Có dấu cách"},
+                {"book_id": "bad-newline\n", "title_vi": "Nguồn bị loại 3", "ly_do_lien_ket": "Có newline"},
+                {"book_id": "-", "title_vi": "Nguồn bị loại 4", "ly_do_lien_ket": "Chỉ dấu gạch ngang"},
+                {"book_id": "--", "title_vi": "Nguồn bị loại 5", "ly_do_lien_ket": "Hai dấu gạch ngang"},
+            ],
+        },
+    }
+
+    sec_html = _compose_luan_giai_section(payload)
+    assert "<script>" not in sec_html
+    assert "&lt;script&gt;alert(1)&lt;/script&gt;" in sec_html
+    assert "&lt;script&gt;alert(2)&lt;/script&gt;" in sec_html
+    assert "&lt;img src=x onerror=alert(1)&gt;" in sec_html
+    assert "&lt;b&gt;rõ&lt;/b&gt;" in sec_html
+    assert long_chain_text in sec_html
+    assert "0069-v1" not in sec_html
+    assert "SP_INTERNAL_99" not in sec_html
+    assert "urn:yi:" not in sec_html
+    assert not re.search(r"PUBLIC[-_\s]+DOMAIN", sec_html, re.IGNORECASE)
+    assert "cổ thư phạm vi công cộng" in sec_html
+    assert not re.search(r"[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]", sec_html)
+    assert "**nhịp sống**" not in sec_html
+    assert "Cổ thư hợp lệ" in sec_html
+    assert "Nguồn bị loại 1" not in sec_html
+    assert "Nguồn bị loại 2" not in sec_html
+    assert "Nguồn bị loại 3" not in sec_html
+    assert "Nguồn bị loại 4" not in sec_html
+    assert "Nguồn bị loại 5" not in sec_html
+    assert "Nguồn cổ thư phạm vi công cộng (1)" in sec_html
+    assert "Đại vận: Tân Dậu (30–39 tuổi)" in sec_html
+
+
+def test_luan_sau_0069_absent_or_empty_renders_no_d069_frame():
+    from engine.bat_tu.bao_menh_pdf import _compose_luan_giai_section
+
+    for missing in (None, {}, [], "chuoi-khong-hop-le", {"version": "0069-v1"}):
+        sec_html = _compose_luan_giai_section({"overview": "Tổng quan.", "luan_sau_0069": missing})
+        assert "d069" not in sec_html
+
+    absent_html = _compose_luan_giai_section({"overview": "Tổng quan cũ."})
+    assert "d069" not in absent_html
+
+
+def test_luan_sau_0069_dai_van_label_no_duplicate_prefix():
+    from engine.bat_tu import cast_bat_tu, compose_luan_giai
+    from engine.bat_tu.bao_menh_pdf import _compose_luan_giai_section
+
+    state = cast_bat_tu(
+        birth_datetime_local="2025-02-01T10:00",
+        timezone="Asia/Ho_Chi_Minh",
+        gender="nữ",
+    )
+    luan = compose_luan_giai(state, current_age=2)
+    dv_label = luan["luan_sau_0069"]["diem_roi_2027"]["dai_van_label"]
+    assert dv_label.startswith("Chưa")
+    sec_chua = _compose_luan_giai_section(luan, state=state)
+    assert dv_label in sec_chua
+    assert "Đại vận: Chưa" not in sec_chua
+
+    sec_da_qua = _compose_luan_giai_section(
+        {
+            "overview": "Tổng quan.",
+            "luan_sau_0069": {
+                "diem_roi_2027": {
+                    "reference_year": 2027,
+                    "can_chi_nam": "Đinh Mùi",
+                    "dai_van_label": "Đã qua chặng đại vận cuối",
+                }
+            },
+        }
+    )
+    assert "Đã qua chặng đại vận cuối" in sec_da_qua
+    assert "Đại vận: Đã qua" not in sec_da_qua
+
+    import unicodedata
+
+    dv_nfd = unicodedata.normalize("NFD", "Chưa vào đại vận chính")
+    sec_nfd = _compose_luan_giai_section(
+        {
+            "overview": "Tổng quan.",
+            "luan_sau_0069": {
+                "diem_roi_2027": {
+                    "can_chi_nam": "Mậu Thân",
+                    "dai_van_label": dv_nfd,
+                }
+            },
+        }
+    )
+    assert dv_nfd in sec_nfd
+    assert "Đại vận: " not in sec_nfd
+
+
+def test_luan_sau_0069_reference_year_missing_and_1850():
+    from engine.bat_tu.bao_menh_pdf import _compose_luan_giai_section
+
+    sec_missing = _compose_luan_giai_section(
+        {
+            "overview": "Tổng quan.",
+            "luan_sau_0069": {
+                "diem_roi_2027": {
+                    "can_chi_nam": "Mậu Thân",
+                    "dai_van_label": "Tân Dậu (30–39 tuổi)",
+                }
+            },
+        }
+    )
+    assert "Lưu niên: Mậu Thân</span>" in sec_missing
+    assert "Điểm rơi Lưu niên × Đại vận</div>" in sec_missing
+    assert "2027" not in sec_missing
+
+    sec_1850 = _compose_luan_giai_section(
+        {
+            "overview": "Tổng quan.",
+            "luan_sau_0069": {
+                "diem_roi_2027": {
+                    "reference_year": 1850,
+                    "can_chi_nam": "Canh Tuất",
+                }
+            },
+        }
+    )
+    assert "1850" in sec_1850
+    assert "Lưu niên: Canh Tuất · 1850" in sec_1850
+    assert "Điểm rơi Lưu niên × Đại vận · 1850" in sec_1850
+    assert "2027" not in sec_1850
