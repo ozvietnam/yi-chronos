@@ -15,6 +15,7 @@ import {
   CheckCircle2,
   ChevronDown,
   Compass,
+  Download,
   Eye,
   Printer,
   Scale,
@@ -32,6 +33,7 @@ import {
   localMirrorSummaryRef,
   requestOpenLocalMirrorTab,
 } from "../utils/localMirrorBridge.js";
+import { downloadHoiTuCardPng } from "../utils/hoiTuCardPng.js";
 
 const emit = defineEmits(["open-page"]);
 
@@ -115,6 +117,8 @@ const PLAIN_DOMAIN_FALLBACK = {
 const openCitations = ref({});
 const tier2Open = ref(false);
 const printForceOpen = ref(false);
+const exportingPng = ref(false);
+const pngStatus = ref("");
 let isUnmounted = false;
 const feedbackMap = ref({});
 const feedbackStatus = ref({});
@@ -453,6 +457,41 @@ async function printOnePage() {
   }
 }
 
+async function exportHoiTuPng() {
+  if (!report.value || exportingPng.value) return;
+  exportingPng.value = true;
+  pngStatus.value = "";
+  const birthIso = String(birthDatetime.value || "");
+  const birthDateIso = birthIso.slice(0, 10);
+  const birthYear = /^\d{4}$/.test(birthDateIso.slice(0, 4)) ? birthDateIso.slice(0, 4) : "";
+  const birthTime = birthIso.match(/[T ](\d{2}:\d{2})/)?.[1] || "";
+  const blockedTerms = [
+    birthIso,
+    birthDateIso,
+    birthDateIso ? formatDateVi(birthDateIso) : "",
+    birthYear && birthYear !== "2027" ? birthYear : "",
+    birthTime,
+    activePerson.value?.birth_province || "",
+    activePerson.value?.email || "",
+    personName.value !== "Bản thân" ? personName.value : "",
+  ].filter(Boolean);
+  try {
+    const res = await downloadHoiTuCardPng(plainOverview.value, { blockedTerms });
+    if (isUnmounted) return;
+    if (res?.ok && res.method === "download") {
+      pngStatus.value = "Đã tải thẻ ảnh PNG (1080×1350) tại máy.";
+    } else if (res?.ok && res.method === "share") {
+      pngStatus.value = "Đã mở chia sẻ thẻ ảnh.";
+    } else if (res?.ok && res.method === "share-cancelled") {
+      pngStatus.value = "";
+    } else {
+      pngStatus.value = "Trình duyệt chưa hỗ trợ xuất ảnh PNG.";
+    }
+  } finally {
+    if (!isUnmounted) exportingPng.value = false;
+  }
+}
+
 let reqSeq = 0;
 let feedbackRunSeq = 0;
 let feedbackEpoch = 0;
@@ -467,6 +506,7 @@ async function loadConvergence() {
     unavailableMsg.value = "";
     facingWarning.value = "";
     savedList.value = [];
+    pngStatus.value = "";
     return;
   }
   loading.value = true;
@@ -645,6 +685,7 @@ watch([personKey, birthDatetime, gender, timezone, ziConvention], ([pk, bd, gd])
   if (lastPersonSig && pSig !== lastPersonSig) {
     lastPersonSig = pSig;
     savedList.value = [];
+    pngStatus.value = "";
     feedbackMap.value = {};
     feedbackStatus.value = {};
     feedbackSaving.value = {};
@@ -917,6 +958,21 @@ onBeforeUnmount(() => {
           <p v-if="nhanTuongBridge.viec" class="ht-bridge-act"><strong>Gợi ý nhỏ:</strong> {{ nhanTuongBridge.viec }}</p>
         </div>
       </section>
+
+      <div class="ht-share-row no-print">
+        <button
+          type="button"
+          class="ht-share-png-btn"
+          data-test="ht-export-png-btn"
+          :disabled="exportingPng"
+          @click="exportHoiTuPng"
+        >
+          <Download :size="16" aria-hidden="true" />
+          <span>{{ exportingPng ? "Đang vẽ thẻ PNG…" : "Xuất thẻ ảnh Hội Tụ (PNG)" }}</span>
+        </button>
+        <span class="ht-share-note">Vẽ 100% tại máy · Không kèm ngày sinh</span>
+        <span v-if="pngStatus" class="ht-share-status" role="status">{{ pngStatus }}</span>
+      </div>
 
       <!-- ── 5 Mặt Đời Sống (Tầng 1 lời thường mở sẵn + Tầng 3 nguyên văn sách cổ mặc định ĐÓNG) ── -->
       <section class="ht-section" data-tier="1" aria-label="Năm mặt đời sống">
@@ -1560,6 +1616,55 @@ onBeforeUnmount(() => {
   color: var(--read-text);
 }
 .ht-bridge-act { color: var(--read-text-soft); font-size: 0.85rem; }
+.ht-share-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--read-border-strong);
+  background: var(--read-surface);
+  box-sizing: border-box;
+  max-width: 100%;
+}
+.ht-share-png-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--read-vermilion);
+  background: var(--read-vermilion-soft);
+  color: var(--read-vermilion-text);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  max-width: 100%;
+  box-sizing: border-box;
+  transition: background-color 160ms var(--ease-out-quart), border-color 160ms var(--ease-out-quart), transform 120ms var(--ease-out-quart);
+}
+.ht-share-png-btn:hover:not(:disabled) {
+  border-color: var(--read-han);
+  background: var(--read-cite-bg);
+}
+.ht-share-png-btn:active:not(:disabled) { transform: translateY(1px); }
+.ht-share-png-btn:disabled { opacity: 0.6; cursor: wait; }
+.ht-share-note {
+  font-size: 0.8rem;
+  color: var(--read-text-dim);
+  overflow-wrap: anywhere;
+}
+.ht-share-status {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--read-jade-soft);
+}
+@media (max-width: 560px) {
+  .ht-share-png-btn { width: 100%; }
+}
 .ht-bridge-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
 .ht-bridge-chip {
   font-size: 0.74rem;
