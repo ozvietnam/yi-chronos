@@ -100,7 +100,8 @@ def test_khu_cau_nuoc_doi_va_cau_cut_duoi_40_ky_tu():
     ls = the_menh["luan_sau_0069"]
     assert "Cự Môn (Vượng)" in ls["nen_tang_la_so"]
     assert "Hóa Quyền" in ls["nen_tang_la_so"]
-    assert "Cục sinh Mệnh" in ls["nen_tang_la_so"]
+    # P2-1: Quý Dậu = Kiếm Phong Kim + Kim Tứ Cục = Mệnh–Cục đồng hành (Kim)
+    assert "Mệnh–Cục đồng hành (Kim)" in ls["nen_tang_la_so"]
     assert ls["hinh_tuong_doi_song"]["thien_nhien"]
     assert ls["hinh_tuong_doi_song"]["hien_dai_thuan"]
     for step in ("goc_khi", "phan_xa", "diem_vap_va_chuyen_hoa"):
@@ -108,11 +109,53 @@ def test_khu_cau_nuoc_doi_va_cau_cut_duoi_40_ky_tu():
         assert not paradigm_violations(ls["mach_nhan_qua"][step])
     # Đinh Mùi 2027: Cự Môn gặp Lưu Hóa Kỵ 2027
     assert "Lưu Hóa Kỵ 2027" in ls["diem_roi_2027"]
-    # Trích dẫn gốc khác với tóm tắt hiển thị
-    assert ls["trich_dan_goc"]["la_nguyen_van"] is True
+    # P1-1: dong_dang[].trich chỉ có `loi` (không có nguyen_van) -> la_nguyen_van PHẢI False
+    assert ls["trich_dan_goc"]["la_nguyen_van"] is False
     assert ls["trich_dan_goc"]["trich"] != joined
     assert "nhờ lời nói mà có uy tín" in ls["trich_dan_goc"]["trich"]
     assert "nô bộc" not in str(tt).lower()
+
+
+def test_trich_dan_goc_trung_thuc_va_loc_gioi_tuoi_va_khong_lap_ham():
+    # P1-1 + P1-2: nguyen_van < 40 ký tự bị bỏ qua rơi về loi -> la_nguyen_van=False;
+    # câu 2 mệnh đề có 1 câu lệch giới Nữ trên hồ sơ Nam -> PHẢI cắt bỏ câu lệch giới!
+    o_cau = {
+        "cung": "phu_the",
+        "chi": "than",
+        "dong_dang": [],
+        "cau": [
+            {
+                "nguyen_van": "Ngắn quá.",
+                "loi": "Mệnh Nữ: Là người vợ hiền đức trong gia đình. Thái Âm giúp người giữ sự điềm đạm và biết lắng nghe hơn.",
+                "nguon": ["Toàn Thư (bản cổ)"],
+            }
+        ],
+    }
+    kq = dung_luan_sau_0069(_la_so_mau(34, "M"), "phu_the", None, o_cau, None, gender="M", tuoi_mu=34)
+    assert kq["trich_dan_goc"]["la_nguyen_van"] is False
+    assert "mệnh nữ" not in kq["trich_dan_goc"]["trich"].lower()
+    assert "Thái Âm giúp người giữ sự điềm đạm" in kq["trich_dan_goc"]["trich"]
+
+    # Có nguyen_van đủ dài và sạch -> la_nguyen_van=True
+    o_nv = {
+        "cung": "menh",
+        "chi": "ty",
+        "dong_dang": [
+            {"phai": ["A"], "trich": [{"nguyen_van": "Cự Môn tại Tý cư Mệnh, đắc Hóa Quyền thì ngôn từ có uy lực rõ rệt.", "nguon": "Toàn Thư"}]}
+        ],
+        "cau": [],
+    }
+    kq_nv = dung_luan_sau_0069(_la_so_mau(34, "M"), "menh", None, o_nv, None, gender="M", tuoi_mu=34)
+    assert kq_nv["trich_dan_goc"]["la_nguyen_van"] is True
+
+    # P2-2: sao Hãm (Thái Dương tại Tý) không lặp nguyên xi hien_dai_qua_tai giữa phan_xa và diem_vap
+    ls_ham = _la_so_mau(34, "M")
+    ls_ham["chinh_tinh_per_palace"]["ty"] = ["thai_duong"]
+    kq_ham = dung_luan_sau_0069(ls_ham, "menh", None, {"cung": "menh", "chi": "ty", "cau": []}, None, gender="M", tuoi_mu=34)
+    qt = kq_ham["hinh_tuong_doi_song"]["hien_dai_qua_tai"].lower()
+    assert qt not in kq_ham["mach_nhan_qua"]["phan_xa"].lower()
+    assert qt in kq_ham["mach_nhan_qua"]["diem_vap_va_chuyen_hoa"].lower()
+    assert not kq_ham["mach_nhan_qua"]["phan_xa"].startswith("Vì sao ")
 
 
 def test_muon_sao_doi_cung_tra_dung_do_sang_va_tuoi_tre_em_56_cong():

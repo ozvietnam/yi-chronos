@@ -444,7 +444,7 @@ function moNguonThe(the) {
   modalSach.value = {
     open: true,
     title: info.title,
-    citation: allNguon.join(" · ") || "Đối chiếu từ khung lá số và sách gốc",
+    citation: allNguon.map(hienTenCung).join(" · ") || "Đối chiếu từ khung lá số và sách gốc",
     quoteLabel,
     quoteText,
     bookId: info.bookId,
@@ -534,8 +534,8 @@ function moNguonThe(the) {
 
         <div v-if="the.luan_sau_0069?.hinh_tuong_doi_song" class="btk-0069-imagery" data-0069-imagery>
           <p class="btk-0069-kicker">Hình tượng đời sống</p>
-          <p class="btk-0069-im-line"><b>Thiên nhiên:</b> {{ hienTenCung(the.luan_sau_0069.hinh_tuong_doi_song.thien_nhien) }}.</p>
-          <p class="btk-0069-im-line"><b>Đời thường khi thuận:</b> {{ hienTenCung(the.luan_sau_0069.hinh_tuong_doi_song.hien_dai_thuan) }}.</p>
+          <p v-if="the.luan_sau_0069.hinh_tuong_doi_song.thien_nhien" class="btk-0069-im-line"><b>Thiên nhiên:</b> {{ hienTenCung(the.luan_sau_0069.hinh_tuong_doi_song.thien_nhien) }}.</p>
+          <p v-if="the.luan_sau_0069.hinh_tuong_doi_song.hien_dai_thuan" class="btk-0069-im-line"><b>Đời thường khi thuận:</b> {{ hienTenCung(the.luan_sau_0069.hinh_tuong_doi_song.hien_dai_thuan) }}.</p>
         </div>
 
         <ul class="btk-list">
@@ -545,13 +545,13 @@ function moNguonThe(the) {
         </ul>
 
         <ol v-if="the.luan_sau_0069?.mach_nhan_qua" class="btk-0069-chain" data-0069-chain aria-label="Mạch nhân quả 3 mắt xích">
-          <li><strong>Gốc khí:</strong> {{ hienTenCung(the.luan_sau_0069.mach_nhan_qua.goc_khi) }}</li>
-          <li><strong>Phản xạ:</strong> {{ hienTenCung(the.luan_sau_0069.mach_nhan_qua.phan_xa) }}</li>
-          <li><strong>Chuyển hóa:</strong> {{ hienTenCung(the.luan_sau_0069.mach_nhan_qua.diem_vap_va_chuyen_hoa) }}</li>
+          <li v-if="the.luan_sau_0069.mach_nhan_qua.goc_khi"><strong>Gốc khí:</strong> {{ hienTenCung(the.luan_sau_0069.mach_nhan_qua.goc_khi) }}</li>
+          <li v-if="the.luan_sau_0069.mach_nhan_qua.phan_xa"><strong>Phản xạ:</strong> {{ hienTenCung(the.luan_sau_0069.mach_nhan_qua.phan_xa) }}</li>
+          <li v-if="the.luan_sau_0069.mach_nhan_qua.diem_vap_va_chuyen_hoa"><strong>Chuyển hóa:</strong> {{ hienTenCung(the.luan_sau_0069.mach_nhan_qua.diem_vap_va_chuyen_hoa) }}</li>
         </ol>
 
         <p v-if="the.luan_sau_0069?.diem_roi_2027" class="btk-0069-2027" data-0069-2027>
-          <strong>Điểm rơi Đinh Mùi 2027:</strong> {{ hienTenCung(the.luan_sau_0069.diem_roi_2027) }}
+          <strong>Điểm rơi năm nay:</strong> {{ hienTenCung(the.luan_sau_0069.diem_roi_2027) }}
         </p>
 
         <p class="btk-soi"><b>Tự soi:</b> <template v-for="(seg, si) in tachDam(the.tu_soi)" :key="si"><strong v-if="seg.bold">{{ seg.text }}</strong><template v-else>{{ seg.text }}</template></template></p>

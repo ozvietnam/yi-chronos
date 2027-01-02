@@ -15,12 +15,13 @@ from __future__ import annotations
 import re
 from typing import Any
 
+from engine.bat_tu.lay_cung import nap_am
 from engine.tinh_hoa.goc_khi import bang as bang_goc_khi
 from engine.tinh_hoa.hinh_tuong_hien_dai import lay_hinh_tuong_sao
 from engine.tu_vi.an_sao import TU_HOA_TABLE
 from engine.tu_vi.mieu_vuong_ham import level_at
 from engine.tu_vi.public_sanitize import clean_tu_vi_3layer_text
-from engine.tu_vi.viet_names import vi_chi, vi_palace, vi_star
+from engine.tu_vi.viet_names import vi_can, vi_chi, vi_palace, vi_star
 
 _CHI_HANH: dict[str, str] = {
     "ty": "Thủy",
@@ -131,7 +132,7 @@ _NHAN_DO_SANG: dict[str, tuple[str, str]] = {
     ),
     "đắc": (
         "Đắc",
-        "vào thế vừa tầm — chịu rèn đều đặn thì phát huy chắc tay, không dựa vào may rủi",
+        "vào thế vừa tầm, chịu rèn đều đặn thì phát huy chắc tay và không dựa vào may rủi",
     ),
     "bình": (
         "Bình",
@@ -165,10 +166,48 @@ def _lay_tap_chi(val: Any) -> set[str]:
     return set()
 
 
+def _lower_lead(s: str) -> str:
+    """Hạ chữ đầu câu tiếng Việt nhưng giữ nguyên từ viết tắt toàn hoa (vd: OK, KPI)."""
+    if not s:
+        return ""
+    if len(s) >= 2 and s[0].isupper() and s[1].isupper():
+        return s
+    return s[0].lower() + s[1:]
+
+
+_HANH_TITLE: dict[str, str] = {
+    "kim": "Kim",
+    "mộc": "Mộc",
+    "moc": "Mộc",
+    "thủy": "Thủy",
+    "thuy": "Thủy",
+    "hỏa": "Hỏa",
+    "hoa": "Hỏa",
+    "thổ": "Thổ",
+    "tho": "Thổ",
+}
+
+
 def _ngu_hanh_menh_cuc(la_so: dict) -> tuple[str, str]:
-    """Trả (badge ngắn, câu giải thích quan hệ Mệnh – Cục thật)."""
-    menh_chi = str(la_so.get("menh_palace") or "").strip().lower()
-    hanh_menh = _CHI_HANH.get(menh_chi, "")
+    """Trả (badge ngắn, câu giải thích quan hệ Nạp Âm bản mệnh – Cục theo chuẩn cổ điển)."""
+    can_vi = vi_can(str(la_so.get("can") or "").strip())
+    chi_vi = vi_chi(str(la_so.get("chi") or "").strip())
+    hanh_menh = ""
+    nhan_menh = "bản mệnh"
+    if can_vi and chi_vi:
+        try:
+            na = nap_am(can_vi, chi_vi) or {}
+        except ValueError:
+            na = {}
+        hanh_menh = _HANH_TITLE.get(str(na.get("hanh") or "").strip().lower(), "")
+        if hanh_menh:
+            ten_na = str(na.get("ten") or "").strip()
+            nhan_menh = f"Nạp Âm {ten_na}" if ten_na else "Nạp Âm bản mệnh"
+    if not hanh_menh:
+        menh_chi = str(la_so.get("menh_palace") or "").strip().lower()
+        hanh_menh = _CHI_HANH.get(menh_chi, "")
+        nhan_menh = "đất Mệnh"
+
     cuc_key = str(la_so.get("cuc") or "").strip().lower()
     hanh_cuc = _CUC_HANH.get(cuc_key, "")
     if not hanh_cuc:
@@ -179,15 +218,16 @@ def _ngu_hanh_menh_cuc(la_so: dict) -> tuple[str, str]:
                 break
     if not hanh_menh or not hanh_cuc:
         return "", ""
+    tag_goc = "Mệnh–Cục" if nhan_menh.startswith("Nạp Âm") else "Đất Mệnh–Cục"
     if hanh_cuc == hanh_menh:
         return (
-            f"Mệnh–Cục đồng hành ({hanh_menh})",
-            f"Đất Mệnh ({hanh_menh}) hòa nhịp trực tiếp với Cục ({hanh_cuc}), nên bạn dễ bắt guồng sớm với môi trường hợp sở trường.",
+            f"{tag_goc} đồng hành ({hanh_menh})",
+            f"{nhan_menh[0].upper() + nhan_menh[1:]} ({hanh_menh}) đồng hành với Cục ({hanh_cuc}), nên bạn dễ bắt guồng sớm với môi trường hợp sở trường.",
         )
     if _SINH.get(hanh_cuc) == hanh_menh:
         return (
             f"Cục sinh Mệnh ({hanh_cuc} → {hanh_menh})",
-            f"Môi trường Cục ({hanh_cuc}) nuôi dưỡng đất Mệnh ({hanh_menh}), vì vậy đi đúng bối cảnh thường dễ gặp lực đẩy hơn tự xoay xở một mình.",
+            f"Môi trường Cục ({hanh_cuc}) nuôi dưỡng {nhan_menh} ({hanh_menh}), vì vậy đi đúng bối cảnh thường dễ gặp lực đẩy hơn tự xoay xở một mình.",
         )
     if _SINH.get(hanh_menh) == hanh_cuc:
         return (
@@ -197,7 +237,7 @@ def _ngu_hanh_menh_cuc(la_so: dict) -> tuple[str, str]:
     if _KHAC.get(hanh_cuc) == hanh_menh:
         return (
             f"Cục khắc Mệnh ({hanh_cuc} × {hanh_menh})",
-            f"Bối cảnh Cục ({hanh_cuc}) hay tạo sức ép lên đất Mệnh ({hanh_menh}), buộc bạn rèn nội lực và chuẩn bị phương án dự phòng sớm hơn người khác.",
+            f"Bối cảnh Cục ({hanh_cuc}) hay tạo sức ép lên {nhan_menh} ({hanh_menh}), buộc bạn rèn nội lực và chuẩn bị phương án dự phòng sớm hơn người khác.",
         )
     return (
         f"Mệnh khắc Cục ({hanh_menh} × {hanh_cuc})",
@@ -297,11 +337,11 @@ def _hinh_tuong_cho_sao(ds_sao: list[dict[str, str]], muon: bool) -> dict[str, s
     cl1, cl2 = str(ht1.get("cach_cam_lai") or ""), str(ht2.get("cach_cam_lai") or "")
     tien_to = "Mượn cặp đối diện — " if muon else ""
     return {
-        "thien_nhien": f"{tien_to}{tn1} đi cùng {tn2[0].lower() + tn2[1:] if tn2 else ''}".strip(),
-        "hien_dai_thuan": f"{hd1}; kết hợp cùng {hd2[0].lower() + hd2[1:] if hd2 else ''}".strip("; "),
-        "hien_dai_qua_tai": f"Khi lệch nhịp dễ rơi vào cảnh {qt1[0].lower() + qt1[1:] if qt1 else ''}"
-        + (f", lại thêm {qt2[0].lower() + qt2[1:]}" if qt2 else ""),
-        "cach_cam_lai": f"{cl1}. Đồng thời {cl2[0].lower() + cl2[1:]}" if cl1 and cl2 else (cl1 or cl2),
+        "thien_nhien": f"{tien_to}{tn1} đi cùng {_lower_lead(tn2)}".strip(),
+        "hien_dai_thuan": f"{hd1}; kết hợp cùng {_lower_lead(hd2)}".strip("; "),
+        "hien_dai_qua_tai": f"Khi lệch nhịp dễ rơi vào cảnh {_lower_lead(qt1)}"
+        + (f", lại thêm {_lower_lead(qt2)}" if qt2 else ""),
+        "cach_cam_lai": f"{cl1}. Đồng thời {_lower_lead(cl2)}" if cl1 and cl2 else (cl1 or cl2),
     }
 
 
@@ -312,27 +352,34 @@ def _rut_trich_dan_goc(
     gender: str | None = None,
     tuoi_mu: int | None = None,
 ) -> dict[str, Any]:
-    """Rút trích dẫn nguồn gốc THẬT (khác `tom_tat`) cho `TuViBookSourceModal`."""
+    """Rút trích dẫn nguồn gốc THẬT (khác `tom_tat`, đã lọc giới/tuổi) cho `TuViBookSourceModal`."""
     from engine.tinh_hoa.lens_0060 import loc_cau_theo_gioi_tuoi_0060
 
     if o_cung:
-        # 1. Ưu tiên nguyên văn trích trong `dong_dang[].trich`
+        # 1. Ưu tiên trích dẫn trong `dong_dang[].trich` (chỉ gắn la_nguyen_van=True khi thực sự có nguyen_van)
         for d in sorted(o_cung.get("dong_dang") or [], key=lambda x: -len(x.get("phai") or [])):
             for tr in d.get("trich") or []:
-                raw = str(tr.get("nguyen_van") or tr.get("loi") or "").strip()
+                nv_raw = str(tr.get("nguyen_van") or "").strip()
+                raw = nv_raw or str(tr.get("loi") or "").strip()
                 cleaned = clean_tu_vi_3layer_text(raw, is_source_field=False)
-                if len(cleaned) >= 35 and not la_cau_nuoc_doi(cleaned) and loc_cau_theo_gioi_tuoi_0060(cleaned, gender, tuoi_mu):
+                filtered = loc_cau_theo_gioi_tuoi_0060(cleaned, gender, tuoi_mu)
+                if len(filtered) >= 35 and not la_cau_nuoc_doi(filtered):
                     nguon = clean_tu_vi_3layer_text(str(tr.get("nguon") or "Tư liệu cổ truyền"), is_source_field=True)
-                    return {"trich": cleaned, "nguon": nguon or "Tư liệu cổ truyền", "la_nguyen_van": True}
+                    return {
+                        "trich": filtered,
+                        "nguon": nguon or "Tư liệu cổ truyền",
+                        "la_nguyen_van": bool(nv_raw),
+                    }
 
-        # 2. Tiếp theo lấy `nguyen_van` hoặc `loi` đầy đủ từ `cau[]` (bỏ câu quá ngắn)
+        # 2. Tiếp theo lấy `nguyen_van` hoặc `loi` đầy đủ từ `cau[]` (trung thực la_nguyen_van theo đúng field lấy ra)
         for c in o_cung.get("cau") or []:
             if c.get("benh_nang") or c.get("chua_chac"):
                 continue
             for field in ("nguyen_van", "loi"):
                 raw = str(c.get(field) or "").strip()
                 cleaned = clean_tu_vi_3layer_text(raw, is_source_field=False)
-                if len(cleaned) >= 40 and not la_cau_nuoc_doi(cleaned) and loc_cau_theo_gioi_tuoi_0060(cleaned, gender, tuoi_mu):
+                filtered = loc_cau_theo_gioi_tuoi_0060(cleaned, gender, tuoi_mu)
+                if len(filtered) >= 40 and not la_cau_nuoc_doi(filtered):
                     ng_raw = c.get("nguon")
                     if isinstance(ng_raw, list):
                         nguon = " · ".join(
@@ -342,9 +389,9 @@ def _rut_trich_dan_goc(
                     else:
                         nguon = clean_tu_vi_3layer_text(str(ng_raw or ""), is_source_field=True)
                     return {
-                        "trich": cleaned,
+                        "trich": filtered,
                         "nguon": nguon or "Tư liệu Tử Vi đối chiếu",
-                        "la_nguyen_van": field == "nguyen_van" or bool(c.get("nguyen_van")),
+                        "la_nguyen_van": field == "nguyen_van",
                     }
 
     # 3. Dự phòng trung thực từ bản đồ sao gốc `goc_khi.json` (không bịa trích dẫn)
@@ -357,7 +404,7 @@ def _rut_trich_dan_goc(
             if nghia:
                 trang = hit.get("trang", "?")
                 return {
-                    "trich": f"{s['ten']} — bản chất gốc: {nghia}",
+                    "trich": f"{s['ten']} — {_lower_lead(nghia)}",
                     "nguon": f"Toàn Thư quyển 1, tr. {trang}",
                     "la_nguyen_van": False,
                 }
@@ -492,22 +539,24 @@ def dung_luan_sau_0069(
         h0 = tu_hoa[0]
         goc_khi = f"{goc_khi} Riêng {h0['sao']} mang {h0['nhan']}, khiến mảng này {h0['nghia']}."
 
-    # Mắt xích 2: Phản xạ hành xử cụ thể theo độ sáng thật (miếu/vượng vs đắc/bình vs hãm)
+    # Mắt xích 2: Phản xạ hành xử cụ thể theo độ sáng thật (miếu/vượng vs đắc/bình vs hãm — không lặp quá tải)
     muc_chinh = ds_sao[0]["muc"] if ds_sao else "bình"
+    hd_thuan = _lower_lead(hinh_tuong["hien_dai_thuan"]) if hinh_tuong.get("hien_dai_thuan") else "làm chủ mạch việc"
+    hd_qua_tai = _lower_lead(hinh_tuong["hien_dai_qua_tai"]) if hinh_tuong.get("hien_dai_qua_tai") else "ôm nhiều việc cùng lúc"
     if muc_chinh in ("miếu", "vượng"):
         phan_xa = (
             f"Trong {chu_de}, phản xạ tự nhiên của bạn là bật nhanh và muốn cầm chủ động: "
-            f"lúc vào đúng guồng mang dáng dấp {hinh_tuong['hien_dai_thuan'][0].lower() + hinh_tuong['hien_dai_thuan'][1:] if hinh_tuong['hien_dai_thuan'] else 'làm chủ mạch việc'}."
+            f"lúc vào đúng guồng mang dáng dấp {hd_thuan}."
         )
     elif muc_chinh in ("hãm", "lạc"):
         phan_xa = (
-            f"Vì sao chủ lực ở thế cần rèn, khi áp lực lên cao ở {chu_de} bạn dễ gồng sức quá mức: "
-            f"{hinh_tuong['hien_dai_qua_tai'][0].lower() + hinh_tuong['hien_dai_qua_tai'][1:] if hinh_tuong['hien_dai_qua_tai'] else 'dễ tự làm khó mình khi vội'}."
+            f"Do chính tinh ở thế cần rèn, khi áp lực tại {chu_de} tăng cao bạn dễ tự đặt chuẩn gắt, "
+            "gồng sức đi trước hoặc phản ứng vội trước khi kiểm chứng đủ dữ kiện."
         )
     else:
         phan_xa = (
             f"Ở {chu_de}, nhịp hành xử của bạn theo kiểu bền bỉ và nhìn bối cảnh: "
-            f"có quy tắc rõ thì chạy rất chắc theo nét {hinh_tuong['hien_dai_thuan'][0].lower() + hinh_tuong['hien_dai_thuan'][1:] if hinh_tuong['hien_dai_thuan'] else 'ổn định và vừa tầm'}."
+            f"có quy tắc rõ thì chạy rất chắc theo nét {hd_thuan}."
         )
     if tuan_triet:
         tt_txt = "/".join(tuan_triet)
@@ -516,20 +565,20 @@ def dung_luan_sau_0069(
         )
 
     # Mắt xích 3: Điểm vấp & cách chuyển hóa hành động ngay
-    cach = hinh_tuong.get("cach_cam_lai") or "Đi chậm từng bước, đặt rõ tiêu chí rồi mới mở rộng"
+    cach = _lower_lead(hinh_tuong.get("cach_cam_lai") or "đi chậm từng bước, đặt rõ tiêu chí rồi mới mở rộng")
     diem_vap = (
-        f"Chỗ dễ vấp nhất là {hinh_tuong['hien_dai_qua_tai'][0].lower() + hinh_tuong['hien_dai_qua_tai'][1:] if hinh_tuong['hien_dai_qua_tai'] else 'ôm nhiều việc cùng lúc'}. "
-        f"Hướng chuyển hóa: {cach[0].lower() + cach[1:] if cach else cach}."
+        f"Chỗ dễ vấp nhất là {hd_qua_tai}. "
+        f"Hướng chuyển hóa: {cach}."
     )
     if la_tre_em:
         diem_vap = (
             "Chỗ dễ mệt nhất là bị ép theo nhịp quá nhanh hoặc thiếu giờ nghỉ. "
-            f"Gợi ý nuôi dưỡng: {cach[0].lower() + cach[1:] if cach else cach}."
+            f"Gợi ý nuôi dưỡng: {cach}."
         )
     elif isinstance(tuoi_mu, int) and tuoi_mu >= 56:
         diem_vap = (
-            f"Chỗ cần giữ sức nhất là tránh gồng lâu khi {hinh_tuong['hien_dai_qua_tai'][0].lower() + hinh_tuong['hien_dai_qua_tai'][1:] if hinh_tuong['hien_dai_qua_tai'] else 'quá nhiều mối lo đan xen'}. "
-            f"Nhịp giữ bền: {cach[0].lower() + cach[1:] if cach else cach}."
+            f"Chỗ cần giữ sức nhất là tránh gồng lâu khi {hd_qua_tai}. "
+            f"Nhịp giữ bền: {cach}."
         )
 
     # 4. Điểm rơi 2027 & trích dẫn gốc thật
