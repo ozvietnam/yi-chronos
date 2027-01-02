@@ -154,12 +154,12 @@ def tu_vi_luu_nguyet(
         dt = dt.replace(tzinfo=timezone(timedelta(hours=tz_hours)))
     def _no_boc_to_cong_su(obj):
         if isinstance(obj, str):
-            return obj.replace("Nô Bộc", "Cộng sự")
+            return re.sub(r"nô bộc", "Cộng sự", obj, flags=re.IGNORECASE)
         if isinstance(obj, list):
             return [_no_boc_to_cong_su(x) for x in obj]
         if isinstance(obj, dict):
             return {
-                (k.replace("Nô Bộc", "Cộng sự") if isinstance(k, str) else k): _no_boc_to_cong_su(v)
+                (re.sub(r"nô bộc", "Cộng sự", k, flags=re.IGNORECASE) if isinstance(k, str) else k): _no_boc_to_cong_su(v)
                 for k, v in obj.items()
             }
         return obj
@@ -204,8 +204,7 @@ def _clean_ln12_text(value: str) -> str:
     s = value
     if "*" in s:
         s = _LN12_MD_EMPH_RE.sub(lambda m: m.group(1) if m.group(1) is not None else m.group(2), s)
-    if "Nô Bộc" in s:
-        s = s.replace("Nô Bộc", "Cộng Sự")
+    s = re.sub(r"nô bộc", "Cộng Sự", s, flags=re.IGNORECASE)
     return s
 
 
@@ -1542,12 +1541,12 @@ def yi_tuvi_cung_phu_the_bac_phai(req: _AnalyzeRequest, request: Request) -> dic
                 ("voi tai an giap an", "Tài Ấm Giáp Ấn"),
                 ("Tài Ấn Giáp Ấn", "Tài Ấm Giáp Ấn"),
                 ("Bách Quan Triều Củng", "đủ sao hỗ trợ hai bên"),
-                ("Nô Bộc", "Cộng sự"),
                 ("người dưới quyền", "cộng sự"),
                 ("Tử Vi Bôn Ba", "Tổng hợp thực hành hiện đại"),
             ):
                 if old in s:
                     s = s.replace(old, new)
+            s = re.sub(r"nô bộc", "Cộng sự", s, flags=re.IGNORECASE)
             return s
         if isinstance(obj, list):
             return [_clean_bac_phai_public(x, is_source=is_source) for x in obj]
@@ -1610,7 +1609,7 @@ def tu_vi_chu_de_doi_tam(req: _ChuDeRequest, request: Request) -> dict:
     def _plain_doi_tam(obj):
         if isinstance(obj, str):
             return (
-                obj.replace("Nô Bộc", "Cộng sự")
+                re.sub(r"nô bộc", "Cộng sự", obj, flags=re.IGNORECASE)
                 .replace("Tam phương tứ chính", "Ba cung liên quan")
                 .replace("tam phương tứ chính", "ba cung liên quan")
                 .replace("Tam phương", "Ba cung liên quan")
