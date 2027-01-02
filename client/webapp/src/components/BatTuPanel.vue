@@ -28,7 +28,7 @@ import {
   matchesGenderLens,
   useLifeStageGenderLens,
 } from "../composables/useLifeStageGenderLens.js";
-import { muiCua } from "../lib/dongHo.js";
+import { muiCua, resolvePersonTimezone } from "../lib/dongHo.js";
 import { buildPlainBatTuSummary, cachCucDualMetaphor, DUNG_THAN_PLAIN_LABELS, plainThapThan, plainThapThanHint } from "../lib/batTuPlainVi.js";
 
 // ── State ─────────────────────────────────────────────────────────────────────
@@ -265,6 +265,8 @@ const hasSavedFocus = computed(() => Boolean(savedProfileConcernId.value || save
 const hasSavedCalibration = computed(() => Boolean(savedCalibrationLayer.value.outcome));
 const effectiveConcern = computed(() => selectedConcern.value || savedFocusChip.value || "");
 const khayConcernTouchedInSession = ref(false);
+const khaySaveNotice = ref("");
+let khaySaveSeq = 0;
 
 watch(
   () => activePerson.value?.person_key || "",
@@ -272,6 +274,8 @@ watch(
     selectedBirthProvince.value = "";
     selectedConcern.value = "";
     khayConcernTouchedInSession.value = false;
+    khaySaveSeq += 1;
+    khaySaveNotice.value = "";
   },
 );
 
@@ -311,6 +315,28 @@ function soulmateSaveOptions() {
   };
 }
 
+function formatKhaySaveError(res) {
+  if (res?.status === 401 || res?.status === 403) {
+    return "Bạn cần đăng nhập lại để lưu lựa chọn vào hồ sơ.";
+  }
+  return "Chưa lưu được lựa chọn vào hồ sơ lúc này, bạn thử lại sau nhé.";
+}
+
+async function persistKhayLayer(ringId, payload) {
+  const seq = (khaySaveSeq += 1);
+  khaySaveNotice.value = "";
+  try {
+    const res = await soulmateProfile.saveLayer(ringId, payload, soulmateSaveOptions());
+    if (seq !== khaySaveSeq) return;
+    if (!res?.ok) {
+      khaySaveNotice.value = formatKhaySaveError(res);
+    }
+  } catch {
+    if (seq !== khaySaveSeq) return;
+    khaySaveNotice.value = formatKhaySaveError({ status: 0 });
+  }
+}
+
 function saveFocusToSoulmate(chipId) {
   const cleanChip = String(chipId || "").trim();
   if (!cleanChip) {
@@ -328,9 +354,7 @@ function saveFocusToSoulmate(chipId) {
   if (typeof existing.deadline_hint === "string" && existing.deadline_hint.trim()) {
     payload.deadline_hint = existing.deadline_hint.trim();
   }
-  soulmateProfile.saveLayer("dilemma", payload, soulmateSaveOptions()).catch(() => {
-    /* lỗi lưu nền không làm gián đoạn việc đọc lá số */
-  });
+  persistKhayLayer("dilemma", payload);
 }
 
 function onKhayConcernChange(nextConcern) {
@@ -344,15 +368,7 @@ function onKhayProvinceChange(nextProvince) {
   const clean = typeof nextProvince === "string" ? nextProvince.trim() : "";
   selectedBirthProvince.value = clean;
   if (!clean || clean === String(savedLocationLayer.value.birth_place || "").trim()) return;
-  soulmateProfile
-    .saveLayer(
-      "location",
-      { ...savedLocationLayer.value, birth_place: clean },
-      soulmateSaveOptions(),
-    )
-    .catch(() => {
-      /* lỗi lưu nền không làm gián đoạn việc đọc lá số */
-    });
+  persistKhayLayer("location", { ...savedLocationLayer.value, birth_place: clean });
 }
 
 function onKhayFeedbackSaved(event) {
@@ -362,11 +378,7 @@ function onKhayFeedbackSaved(event) {
   if (typeof savedCalibrationLayer.value.note === "string" && savedCalibrationLayer.value.note.trim()) {
     payload.note = savedCalibrationLayer.value.note.trim();
   }
-  soulmateProfile
-    .saveLayer("calibration", payload, soulmateSaveOptions())
-    .catch(() => {
-      /* lỗi lưu nền không làm gián đoạn việc đọc lá số */
-    });
+  persistKhayLayer("calibration", payload);
 }
 
 function onKhaySavePerson(patch) {
@@ -376,7 +388,33 @@ function onKhaySavePerson(patch) {
 }
 
 const TANG7_MAX_COMPANIONS = 12;
-const TANG7_DATE_RE = /^\d{4}-\d{2}-\d{2}/;
+const TANG7_DATE_RE =
+  /^\d{4}-\d{2}-\d{2}(?:[T ]\d{2}:\d{2}(?::\d{2}(?:\.\d{1,6})?)?(?:Z|[+-]\d{2}:?\d{2})?)?$/;
+
+function isValidTang7Birth(rawBirth) {
+  if (!rawBirth || rawBirth.length > 40 || !TANG7_DATE_RE.test(rawBirth)) return false;
+  const year = Number(rawBirth.slice(0, 4));
+  const month = Number(rawBirth.slice(5, 7));
+  const day = Number(rawBirth.slice(8, 10));
+  if (year < 1900 || year > 2100 || month < 1 || month > 12 || day < 1 || day > 31) return false;
+  const probe = new Date(Date.UTC(year, month - 1, day));
+  if (
+    probe.getUTCFullYear() !== year
+    || probe.getUTCMonth() + 1 !== month
+    || probe.getUTCDate() !== day
+  ) {
+    return false;
+  }
+  if (rawBirth.length > 10) {
+    const hh = Number(rawBirth.slice(11, 13));
+    const mm = Number(rawBirth.slice(14, 16));
+    const ss = rawBirth.charAt(16) === ":" ? Number(rawBirth.slice(17, 19)) : 0;
+    if (hh > 23 || mm > 59 || ss > 59) return false;
+    const offsetMatch = rawBirth.match(/([+-])(\d{2}):?(\d{2})$/);
+    if (offsetMatch && (Number(offsetMatch[2]) > 23 || Number(offsetMatch[3]) > 59)) return false;
+  }
+  return true;
+}
 const TANG7_RELATION_MAP = Object.freeze({
   spouse: "spouse",
   wife: "spouse",
@@ -406,6 +444,13 @@ const TANG7_GENDER_MAP = Object.freeze({
 });
 const tang7Open = ref(false);
 
+watch(batTuData, (val) => {
+  if (!val) tang7Open.value = false;
+});
+watch(() => activePerson.value?.person_key || "", () => {
+  tang7Open.value = false;
+});
+
 const tang7SelfProfile = computed(() => {
   const birth = String(inputBirth.value || "").trim();
   if (!birth) return null;
@@ -428,12 +473,15 @@ const tang7Companions = computed(() => {
     const relation = TANG7_RELATION_MAP[rawRel];
     if (!relation) continue;
     const rawBirth = String(person.birth_datetime_local || person.birth_date || "").trim();
-    if (!rawBirth || rawBirth.length > 40 || !TANG7_DATE_RE.test(rawBirth)) continue;
-    const tz = String(person.timezone || "").trim();
+    if (!isValidTang7Birth(rawBirth)) continue;
+    const rawTz = typeof person.timezone === "string" ? person.timezone.trim() : "";
+    const normalizedPerson = rawTz && rawTz.length <= 64
+      ? { ...person, timezone: rawTz }
+      : { ...person, timezone: "" };
     const item = {
       relation,
       birth_datetime_local: rawBirth,
-      timezone: tz && tz.length <= 64 ? tz : (muiCua(rawBirth) || inputTimezone.value),
+      timezone: resolvePersonTimezone(normalizedPerson, rawBirth) || inputTimezone.value,
     };
     const rawGender = String(person.gender || "").normalize("NFC").trim().toLowerCase();
     const gender = TANG7_GENDER_MAP[rawGender];
@@ -675,6 +723,7 @@ async function castAll() {
   loading.value = true;
   errorMsg.value = "";
   batTuData.value = null;
+  tang7Open.value = false;
   haLacData.value = null;
   holisticData.value = null;
   copyTuTruStatus.value = "";
@@ -733,6 +782,7 @@ async function castAll() {
 
 function reset() {
   batTuData.value = null;
+  tang7Open.value = false;
   haLacData.value = null;
   holisticData.value = null;
   holisticSeq += 1;
@@ -1810,6 +1860,15 @@ const doiGio1943Note = computed(() => {
           @update:birth-province="onKhayProvinceChange"
           @feedback-saved="onKhayFeedbackSaved"
         />
+        <p
+          v-if="khaySaveNotice"
+          class="bt-khay-save-notice"
+          role="status"
+          aria-live="polite"
+          data-test="battu-khay-save-notice"
+        >
+          {{ khaySaveNotice }}
+        </p>
 
         <TamSuSauTheCard
           :birth-datetime-local="inputBirth"
@@ -1820,6 +1879,7 @@ const doiGio1943Note = computed(() => {
         <details
           class="bt-tang7-details"
           data-test="battu-tang7-details"
+          :open="tang7Open"
           @toggle="tang7Open = Boolean($event.currentTarget?.open)"
         >
           <summary class="bt-tang7-summary">
@@ -6011,6 +6071,17 @@ const doiGio1943Note = computed(() => {
 .bt-saved-focus-hint {
   color: var(--read-text-dim);
   font-weight: 400;
+}
+.bt-khay-save-notice {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--read-border-strong);
+  background: var(--read-bg-soft);
+  color: var(--read-vermilion-text);
+  font-size: calc(13px * var(--reading-scale, 1));
+  line-height: 1.4;
+  min-width: 0;
 }
 .bt-stage-priorities {
   list-style: none;
