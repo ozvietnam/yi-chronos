@@ -32,7 +32,7 @@
       </section>
 
       <!-- Phần đọc chính: 12 cung bằng lời thường (ADR-0017), không gọi AI -->
-      <MuoiHaiCung :cung="result.muoi_hai_cung || []" />
+      <MuoiHaiCung :cung="result.muoi_hai_cung || []" :comfort="tuDongPhongChu" />
 
       <!-- Món chính: luận theo CHỦ ĐỀ ĐỜI SỐNG — bấm món nào nấu món đó -->
       <section class="mon-chinh">

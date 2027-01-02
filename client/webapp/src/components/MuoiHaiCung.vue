@@ -156,6 +156,7 @@
 
     <TuViBookSourceModal
       :open="modalSach.open"
+      :comfort="comfort"
       :title="modalSach.title"
       :citation="modalSach.citation"
       quote-label="Nguyên văn / ghi chú cung đang xem"
