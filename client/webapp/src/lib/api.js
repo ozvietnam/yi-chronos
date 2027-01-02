@@ -146,6 +146,7 @@ export async function request(path, options = {}) {
       headers,
     });
   } catch (err) {
+    if (err?.name === "AbortError") throw err;
     if (import.meta.env.DEV) {
       const name = err?.name || "NetworkError";
       const message = err?.message || String(err);
@@ -636,15 +637,22 @@ export function batTuLuanGiai({
   timezone = muiCua(birthDatetimeLocal),
   gender = "nam",
   currentAge = null,
+  referenceYear = undefined,
+  signal = undefined,
 }) {
+  const body = {
+    birth_datetime_local: birthDatetimeLocal,
+    timezone,
+    gender,
+    current_age: currentAge,
+  };
+  if (Number.isInteger(referenceYear) && referenceYear >= 1 && referenceYear <= 9999) {
+    body.reference_year = referenceYear;
+  }
   return request(`/api/bat-tu/luan-giai`, {
     method: "POST",
-    body: JSON.stringify({
-      birth_datetime_local: birthDatetimeLocal,
-      timezone,
-      gender,
-      current_age: currentAge,
-    }),
+    ...(signal ? { signal } : {}),
+    body: JSON.stringify(body),
   });
 }
 
@@ -893,6 +901,71 @@ export function thanSoReportPdf({
     const blob = await r.blob();
     return URL.createObjectURL(blob);
   });
+}
+
+/**
+ * Tải Báo Mệnh Bát Tự dạng PDF (POST /api/bat-tu/bao-menh-pdf).
+ * Chỉ đính X-Session-Token và credentials: "include" cho đường dẫn API nội bộ.
+ * @returns {Promise<Blob>}
+ */
+export async function downloadBatTuBaoMenhPdf({
+  birthDatetimeLocal,
+  timezone = muiCua(birthDatetimeLocal),
+  gender = "nam",
+  currentAge = null,
+  signal = undefined,
+}) {
+  const path = "/api/bat-tu/bao-menh-pdf";
+  const url = `${API_BASE}${path}`;
+  const safeRelative = isRelativeApiPath(path);
+  const headers = { "Content-Type": "application/json", Accept: "application/pdf" };
+  if (safeRelative && !hasHeaderIgnoreCase(headers, "X-Session-Token")) {
+    const token = readStoredSessionToken();
+    if (token) headers["X-Session-Token"] = token;
+  }
+  const payload = {
+    birth_datetime_local: birthDatetimeLocal,
+    timezone,
+    gender,
+  };
+  if (typeof currentAge === "number" && Number.isInteger(currentAge) && currentAge >= 0 && currentAge <= 150) {
+    payload.current_age = currentAge;
+  }
+  let response;
+  try {
+    response = await fetch(url, {
+      method: "POST",
+      credentials: safeRelative ? "include" : "omit",
+      headers,
+      body: JSON.stringify(payload),
+      ...(signal ? { signal } : {}),
+    });
+  } catch (err) {
+    if (err?.name === "AbortError") throw err;
+    if (import.meta.env.DEV) {
+      const name = err?.name || "NetworkError";
+      const message = err?.message || String(err);
+      throw new Error(
+        `${name}: ${message}. URL: ${url || path}. Backend cần chạy tại http://127.0.0.1:8000 (vd: ./scripts/dev-up.sh) hoặc đặt VITE_API_BASE đúng.`,
+      );
+    }
+    throw new Error("Không kết nối được tới máy chủ. Vui lòng thử lại sau ít phút.");
+  }
+  if (!response.ok) {
+    throw await _pdfErrorFromResponse(response);
+  }
+  const contentType = String(response.headers?.get?.("content-type") || "").toLowerCase();
+  if (!contentType.includes("application/pdf")) {
+    if (contentType.includes("json")) {
+      throw await _pdfErrorFromResponse(response);
+    }
+    throw new Error("Phản hồi từ máy chủ không phải tệp PDF hợp lệ. Xin thử lại sau ít phút.");
+  }
+  const blob = await response.blob();
+  if (!blob || (typeof blob.size === "number" && blob.size === 0)) {
+    throw new Error("Tệp PDF trả về rỗng. Xin thử lại sau ít phút.");
+  }
+  return blob;
 }
 
 /**

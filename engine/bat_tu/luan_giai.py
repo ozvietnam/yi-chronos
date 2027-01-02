@@ -309,6 +309,21 @@ def _mo_ta_dai_van_vai(vai: str) -> str:
     return "nằm ở nhịp trung tính cân đối"
 
 
+def _is_cycle_age_int(value: object) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool)
+
+
+def _find_current_cycle(cycles: list, current_age: int) -> dict | None:
+    for c in cycles:
+        if not isinstance(c, dict):
+            continue
+        start = c.get("start_age")
+        end = c.get("end_age")
+        if _is_cycle_age_int(start) and _is_cycle_age_int(end) and start <= current_age <= end:
+            return c
+    return None
+
+
 def _rut_dac_trung(state: dict, current_age: int | None) -> dict:
     p = state["tu_tru"]["pillars"]
     dm = state["tu_tru"]["day_master"]
@@ -348,9 +363,7 @@ def _rut_dac_trung(state: dict, current_age: int | None) -> dict:
         if p[t].get("stem_thap_than")
     ]
     cycles = state.get("dai_van", {}).get("cycles") or []
-    cur_dv = None
-    if current_age is not None and cycles:
-        cur_dv = next((c for c in cycles if c.get("start_age", 0) <= current_age <= c.get("end_age", 999)), None)
+    cur_dv = _find_current_cycle(cycles, current_age) if current_age is not None and cycles else None
     return {
         "pillars": p,
         "bon_tru": bon_tru,
@@ -1451,6 +1464,11 @@ def _build_luan_sau_0069(result: dict, ctx: dict, *, reference_year: int = 2027)
             if isinstance(c, dict) and isinstance(c.get("end_age"), int) and not isinstance(c.get("end_age"), bool)
         ]
         max_end = max(end_ages) if end_ages else None
+        natal_target = (
+            f"trụ ngày {ctx['day_pair']} (đồng chi tháng)"
+            if ctx["day_branch"] == ctx["month_branch"]
+            else f"trụ ngày {ctx['day_pair']} và chi tháng {ctx['month_branch']}"
+        )
         if current_age is None:
             dai_van_label = (
                 f"Chưa xác định đại vận (chưa truyền tuổi, khởi vận tuổi {start_age})"
@@ -1459,18 +1477,18 @@ def _build_luan_sau_0069(result: dict, ctx: dict, *, reference_year: int = 2027)
             )
             dv_bridge = (
                 f"Chưa truyền tuổi nên chưa đối chiếu chặng đại vận hiện tại; "
-                f"{ref_pair} xét trực tiếp trên trụ ngày {ctx['day_pair']} và chi tháng {ctx['month_branch']}."
+                f"{ref_pair} xét trực tiếp trên {natal_target}."
             )
         elif start_age is not None and current_age < start_age:
             dai_van_label = f"Chưa vào đại vận chính (khởi vận tuổi {start_age})"
             dv_bridge = (
-                f"Chưa tới đại vận chính thức, nên {ref_pair} tác động trực tiếp vào {ctx['day_pair']} và {ctx['month_branch']}."
+                f"Chưa tới đại vận chính thức, nên {ref_pair} tác động trực tiếp vào {natal_target}."
             )
         elif max_end is not None and current_age > max_end:
-            dai_van_label = f"Đã qua {len(cycles)} đại vận lập sẵn (sau tuổi {max_end})"
+            dai_van_label = f"Đã qua {len(end_ages)} đại vận lập sẵn (sau tuổi {max_end})"
             dv_bridge = (
-                f"Tuổi {current_age} đã qua {len(cycles)} đại vận lập sẵn (sau tuổi {max_end}); "
-                f"{ref_pair} xét trực tiếp trên trụ ngày {ctx['day_pair']} và chi tháng {ctx['month_branch']}."
+                f"Tuổi {current_age} đã qua {len(end_ages)} đại vận lập sẵn (sau tuổi {max_end}); "
+                f"{ref_pair} xét trực tiếp trên {natal_target}."
             )
         else:
             dai_van_label = (
@@ -1480,7 +1498,7 @@ def _build_luan_sau_0069(result: dict, ctx: dict, *, reference_year: int = 2027)
             )
             dv_bridge = (
                 f"Chưa đối chiếu được chặng đại vận cho tuổi {current_age}; "
-                f"{ref_pair} xét trực tiếp trên trụ ngày {ctx['day_pair']} và chi tháng {ctx['month_branch']}."
+                f"{ref_pair} xét trực tiếp trên {natal_target}."
             )
 
     natal_touch = ""

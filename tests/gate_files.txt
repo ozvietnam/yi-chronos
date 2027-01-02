@@ -70,6 +70,7 @@ tests/test_cross_paradigm_service.py
 tests/test_d064_ngu_nhac_than_khi_ast.py
 tests/test_d065_dau_3d_ast_72plus.py
 tests/test_d067_nhan_than_bang_giam_4_chieu.py
+tests/test_d068_ban_tay_3d_pd.py
 tests/test_d068_khi_sac_24_tiet_pd.py
 tests/test_dang_son_truc.py
 tests/test_dang_son_verify.py
@@ -447,6 +448,7 @@ tests/test_w217_pd_thinshelf_6bo.py
 tests/test_w218_pd_thinshelf_6bo.py
 tests/test_w219_pd_thinshelf_6bo.py
 tests/test_w21_pd_yinfu_westcott.py
+tests/test_w220_pd_thinshelf_6bo.py
 tests/test_w22_pd_shenfeng_dili.py
 tests/test_w23_pd_yunqi_luren.py
 tests/test_w24_pd_huangji_dunjia.py

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { castBatTu, castLucHao, getSkyNow, request, thanSoCompatibilityPdf, thanSoReportPdf } from "./api.js";
+import { castBatTu, castLucHao, downloadBatTuBaoMenhPdf, getSkyNow, request, thanSoCompatibilityPdf, thanSoReportPdf } from "./api.js";
 import { logout, sessionToken } from "../stores/authStore.js";
 
 afterEach(() => {
@@ -318,5 +318,147 @@ describe("lib/api.js loiDeHieu formatting", () => {
     await castBatTu({ birthDatetimeLocal: "1994-07-08T10:00", gender: "nam" });
     const [, optsSecErr] = mockFetch.mock.calls[0];
     expect(Object.keys(optsSecErr.headers).map((k) => k.toLowerCase())).not.toContain("x-session-token");
+  });
+});
+
+describe("downloadBatTuBaoMenhPdf (Ca 409)", () => {
+  it("gửi POST /api/bat-tu/bao-menh-pdf kèm X-Session-Token khi có, đúng payload và trả Blob PDF", async () => {
+    const pdfBlob = new Blob(["%PDF-1.4 sample"], { type: "application/pdf" });
+    const mockFetch = vi.fn(async () => ({
+      ok: true,
+      status: 200,
+      headers: new Headers({ "content-type": "application/pdf; charset=binary" }),
+      blob: async () => pdfBlob,
+    }));
+    vi.stubGlobal("fetch", mockFetch);
+
+    sessionToken.value = "tok-pdf-409";
+    const controller = new AbortController();
+    const out = await downloadBatTuBaoMenhPdf({
+      birthDatetimeLocal: "1990-03-15T08:20",
+      timezone: "Asia/Ho_Chi_Minh",
+      gender: "nữ",
+      currentAge: 36,
+      signal: controller.signal,
+    });
+    expect(out).toBe(pdfBlob);
+    expect(mockFetch).toHaveBeenCalledTimes(1);
+    const [url, opts] = mockFetch.mock.calls[0];
+    expect(url).toContain("/api/bat-tu/bao-menh-pdf");
+    expect(opts.method).toBe("POST");
+    expect(opts.credentials).toBe("include");
+    expect(opts.headers["Content-Type"]).toBe("application/json");
+    expect(opts.headers.Accept).toBe("application/pdf");
+    expect(opts.headers["X-Session-Token"]).toBe("tok-pdf-409");
+    expect(opts.signal).toBe(controller.signal);
+    expect(JSON.parse(opts.body)).toEqual({
+      birth_datetime_local: "1990-03-15T08:20",
+      timezone: "Asia/Ho_Chi_Minh",
+      gender: "nữ",
+      current_age: 36,
+    });
+
+    // Không có token & currentAge null -> bỏ qua cả X-Session-Token và current_age
+    sessionToken.value = null;
+    await downloadBatTuBaoMenhPdf({
+      birthDatetimeLocal: "1990-03-15T08:20",
+      timezone: "Asia/Ho_Chi_Minh",
+      gender: "nam",
+      currentAge: null,
+    });
+    const [, optsNoTok] = mockFetch.mock.calls[1];
+    expect(optsNoTok.headers).not.toHaveProperty("X-Session-Token");
+    expect(JSON.parse(optsNoTok.body)).toEqual({
+      birth_datetime_local: "1990-03-15T08:20",
+      timezone: "Asia/Ho_Chi_Minh",
+      gender: "nam",
+    });
+  });
+
+  it("từ chối HTTP 422/500, HTTP 200 JSON/HTML không phải PDF và Blob rỗng", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => ({
+        ok: false,
+        status: 422,
+        headers: new Headers({ "content-type": "application/json" }),
+        text: async () => '{"detail":"Ngày giờ sinh hoặc tham số không hợp lệ."}',
+      })),
+    );
+    await expect(
+      downloadBatTuBaoMenhPdf({ birthDatetimeLocal: "bad", timezone: "Asia/Ho_Chi_Minh", gender: "nam" }),
+    ).rejects.toMatchObject({
+      status: 422,
+      message: "Ngày giờ sinh hoặc tham số không hợp lệ.",
+    });
+
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => ({
+        ok: false,
+        status: 500,
+        headers: new Headers({ "content-type": "application/json" }),
+        text: async () => '{"detail":"Traceback secret"}',
+      })),
+    );
+    await expect(
+      downloadBatTuBaoMenhPdf({ birthDatetimeLocal: "1990-03-15T08:20", timezone: "Asia/Ho_Chi_Minh", gender: "nam" }),
+    ).rejects.toMatchObject({
+      status: 500,
+      message: expect.stringContaining("Máy chủ đang bận"),
+    });
+
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => ({
+        ok: true,
+        status: 200,
+        headers: new Headers({ "content-type": "application/json" }),
+        text: async () => '{"detail":"Không tạo được PDF."}',
+      })),
+    );
+    await expect(
+      downloadBatTuBaoMenhPdf({ birthDatetimeLocal: "1990-03-15T08:20", timezone: "Asia/Ho_Chi_Minh", gender: "nam" }),
+    ).rejects.toThrow("Không tạo được PDF.");
+
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => ({
+        ok: true,
+        status: 200,
+        headers: new Headers({ "content-type": "text/html" }),
+        text: async () => "<html>not pdf</html>",
+      })),
+    );
+    await expect(
+      downloadBatTuBaoMenhPdf({ birthDatetimeLocal: "1990-03-15T08:20", timezone: "Asia/Ho_Chi_Minh", gender: "nam" }),
+    ).rejects.toThrow(/không phải tệp PDF/i);
+
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => ({
+        ok: true,
+        status: 200,
+        headers: new Headers({ "content-type": "application/pdf" }),
+        blob: async () => new Blob([], { type: "application/pdf" }),
+      })),
+    );
+    await expect(
+      downloadBatTuBaoMenhPdf({ birthDatetimeLocal: "1990-03-15T08:20", timezone: "Asia/Ho_Chi_Minh", gender: "nam" }),
+    ).rejects.toThrow(/rỗng/i);
+  });
+
+  it("ném lại AbortError nguyên vẹn khi hủy tải Báo Mệnh PDF", async () => {
+    const abortErr = new DOMException("The operation was aborted.", "AbortError");
+    vi.stubGlobal("fetch", vi.fn(async () => {
+      throw abortErr;
+    }));
+    await expect(
+      downloadBatTuBaoMenhPdf({
+        birthDatetimeLocal: "1990-03-15T08:20",
+        timezone: "Asia/Ho_Chi_Minh",
+        gender: "nam",
+      }),
+    ).rejects.toBe(abortErr);
   });
 });

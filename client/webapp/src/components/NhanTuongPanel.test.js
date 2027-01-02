@@ -1120,4 +1120,47 @@ describe("NhanTuongPanel", () => {
       globalThis.fetch = origFetch;
     }
   });
+
+  it("bấm nút Chọn 1 Ảnh trên banner không lỗi nextTick, chuyển sang Phòng Tự Soi và chỉ còn đúng 1 nút tải ảnh 3D (regression P1 live)", async () => {
+    const { createApp, nextTick } = await import("vue");
+    const { default: NhanTuongPanel } = await import("./NhanTuongPanel.vue");
+    const origFetch = globalThis.fetch;
+    globalThis.fetch = vi.fn(async () => ({
+      ok: true,
+      json: async () => ({ active_tiet_khi: { term_vi: "Đông Chí" }, tiet_khi_24: [] }),
+    }));
+    const clickSpy = vi.spyOn(HTMLInputElement.prototype, "click").mockImplementation(() => {});
+
+    try {
+      const host = document.createElement("div");
+      document.body.appendChild(host);
+      const app = createApp(NhanTuongPanel);
+      app.mount(host);
+      await nextTick();
+
+      const heroBtn = host.querySelector('[data-test="nt-hero-single-img-btn"]');
+      expect(heroBtn).not.toBeNull();
+      heroBtn.click();
+      await nextTick();
+      await Promise.resolve();
+      await nextTick();
+
+      // Banner trùng bị ẩn khi đã ở trong Phòng Tự Soi
+      expect(host.querySelector('[data-test="nt-hero-3d"]')).toBeNull();
+      // Chỉ còn đúng 1 nút Chọn 1 Ảnh Dựng Đầu 3D trong vùng Quét gương mặt
+      const singleBtns = [...host.querySelectorAll("button")].filter((b) =>
+        b.textContent.includes("Chọn 1 Ảnh Dựng Đầu 3D"),
+      );
+      expect(singleBtns).toHaveLength(1);
+      expect(singleBtns[0].getAttribute("data-test")).toBe("face-id-single-img-btn");
+      // Đã kích hoạt input file cục bộ qua watcher singleImageTrigger sau nextTick()
+      expect(clickSpy).toHaveBeenCalledTimes(1);
+
+      app.unmount();
+      host.remove();
+    } finally {
+      clickSpy.mockRestore();
+      globalThis.fetch = origFetch;
+    }
+  });
 });

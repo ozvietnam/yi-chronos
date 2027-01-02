@@ -15,10 +15,25 @@
  */
 import bangGiamHandbook from "../data/nhanTuongNhanThanBangGiam.json";
 import face3dCardsData from "../data/nhanTuongFace3dCards.json";
+import banTay3dHandbook from "../data/nhanTuongBanTay3dHandbook.json";
 
 const BANG_GIAM_GUIDE = bangGiamHandbook?.cam_nang_bang_giam_quan_nhan || {};
 const BANG_GIAM_PAIRS = Array.isArray(BANG_GIAM_GUIDE.contrast_pairs) ? BANG_GIAM_GUIDE.contrast_pairs : [];
 const FACE_3D_CARDS = Array.isArray(face3dCardsData?.cards) ? face3dCardsData.cards : [];
+const BAN_TAY_GUIDE = banTay3dHandbook?.cam_nang_ban_tay_3d_chong_doan_kien || {};
+const BAN_TAY_PAIRS = Array.isArray(BAN_TAY_GUIDE.contrast_pairs) ? BAN_TAY_GUIDE.contrast_pairs : [];
+const BAN_TAY_RULES = Array.isArray(banTay3dHandbook?.rule_cards) ? banTay3dHandbook.rule_cards : [];
+
+function findBanTayPair(pillarId) {
+  if (!pillarId) return null;
+  const key = String(pillarId).trim().toLowerCase();
+  return BAN_TAY_PAIRS.find((p) => String(p?.pillar_id || "").toLowerCase() === key) || null;
+}
+
+function findBanTayRuleByToken(token) {
+  if (!token) return null;
+  return BAN_TAY_RULES.find((r) => JSON.stringify(r?.when_ast || "").includes(token)) || null;
+}
 
 function findFace3dClassicalNote(fieldToken) {
   if (!fieldToken) return "";
@@ -41,7 +56,7 @@ function findBangGiamPair(pillarId) {
   );
 }
 
-function collectClassicalCitations(eyeShen) {
+function collectClassicalCitations(eyeShen, hand3d) {
   const seen = new Set();
   const list = [];
   const pillars = Array.isArray(eyeShen?.pillars) ? eyeShen.pillars : [];
@@ -59,6 +74,19 @@ function collectClassicalCitations(eyeShen) {
       anchorZh: pair.classical_anchor_zh || "",
       titleVi: pair.title_vi || "",
     });
+  }
+  if (hand3d) {
+    for (const hid of ["ban_tay_bat_quai_va_long_ban_tay", "ranh_gioi_do_3d_va_ty_le_ngon"]) {
+      const hpair = findBanTayPair(hid);
+      if (!hpair || seen.has(hpair.pillar_id)) continue;
+      seen.add(hpair.pillar_id);
+      list.push({
+        pillarId: hpair.pillar_id,
+        bookVi: hpair.source_book_vi || "Ma Y Thần Tướng · Bát Thủ Túc",
+        anchorZh: hpair.classical_anchor_zh || "",
+        titleVi: hpair.title_vi || "",
+      });
+    }
   }
   return list;
 }
@@ -343,6 +371,23 @@ function buildSection4TayVaThanhAm(hand3d, palmResult, voiceMetrics, voiceTone, 
       cues.push(`Tam tài: ${Math.round(m.thienRatio * 100)}/${Math.round(m.nhanRatio * 100)}/${Math.round(m.diaRatio * 100)}`);
     }
     paragraphs.push(bits.join(" "));
+    const handRule = isNum(hand3d.ratio2d4d)
+      ? findBanTayRuleByToken("ratio_2d_4d")
+      : findBanTayRuleByToken("combine_whole_reading");
+    if (handRule?.why_root_vi) {
+      paragraphs.push(
+        `Đối chiếu cổ thư Bàn Tay 21 Khớp (${handRule.source_book_vi}: “${handRule.source_quote_zh}”): ${handRule.why_root_vi}`,
+      );
+    }
+    const handPair = isNum(hand3d.ratio2d4d)
+      ? findBanTayPair("ranh_gioi_do_3d_va_ty_le_ngon")
+      : findBanTayPair("ban_tay_bat_quai_va_long_ban_tay");
+    if (handPair) {
+      const confTail = Array.isArray(handPair.confounders_vi) && handPair.confounders_vi.length > 0
+        ? ` Yếu tố dễ gây nhiễu cần loại trừ: ${handPair.confounders_vi.slice(0, 3).join(", ")}.`
+        : "";
+      paragraphs.push(`• ${handPair.title_vi} (${handPair.source_book_vi}): ${handPair.positive_signal_vi}${confTail}`);
+    }
   } else if (palmResult?.shapeLabel) {
     paragraphs.push(`Dáng bàn tay đang chọn tham khảo: ${palmResult.shapeLabel}. Bạn có thể đối chiếu thêm chiều dài 3 đốt ngón tay khi quét Trạm Chỉ Tay để có bức tranh đầy đủ hơn.`);
     cues.push(`Bàn tay: ${palmResult.shapeLabel}`);
@@ -522,7 +567,7 @@ export function buildDeepPortrait0069(input = {}) {
     .map((s) => `## ${s.titleVi} (${s.weightLabel})\n${s.paragraphs.join("\n")}`)
     .join("\n\n");
 
-  const classicalCitations = collectClassicalCitations(eyeShen);
+  const classicalCitations = collectClassicalCitations(eyeShen, hand3d);
 
   return {
     schema: "nt-deep-portrait-0069",

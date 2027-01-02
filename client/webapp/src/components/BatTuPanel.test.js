@@ -112,6 +112,44 @@ describe("BatTuPanel: năm mục đời sống", () => {
     expect(than.gender).toBe("nữ");
   });
 
+  it("gửi reference_year nguyên hợp lệ (1..9999) lên /api/bat-tu/luan-giai và giữ tương thích ngược khi bỏ trống/sai kiểu", async () => {
+    const lgReq = goi.find((g) => g.url.endsWith("/api/bat-tu/luan-giai"));
+    expect(lgReq).toBeTruthy();
+    const lgBody = JSON.parse(lgReq.body);
+    expect(Number.isInteger(lgBody.reference_year)).toBe(true);
+    expect(lgBody.reference_year).toBeGreaterThanOrEqual(1);
+    expect(lgBody.reference_year).toBeLessThanOrEqual(9999);
+    expect(lgBody.reference_year).toBe(new Date().getFullYear());
+
+    const { batTuLuanGiai } = await import("../lib/api.js");
+    const sent = [];
+    const prevFetch = globalThis.fetch;
+    vi.stubGlobal("fetch", vi.fn(async (url, opt = {}) => {
+      sent.push({ url: String(url), body: JSON.parse(opt.body || "{}") });
+      return {
+        ok: true,
+        status: 200,
+        headers: new Headers({ "content-type": "application/json" }),
+        json: async () => ({ luan_giai: MAU.luan_giai }),
+        text: async () => JSON.stringify({ luan_giai: MAU.luan_giai }),
+      };
+    }));
+    try {
+      await batTuLuanGiai({ birthDatetimeLocal: "1990-03-15T08:20", gender: "nữ" });
+      await batTuLuanGiai({ birthDatetimeLocal: "1990-03-15T08:20", gender: "nữ", referenceYear: 2028 });
+      for (const badYear of [0, -1, 10000, 2028.5, "2028", null, true]) {
+        await batTuLuanGiai({ birthDatetimeLocal: "1990-03-15T08:20", gender: "nữ", referenceYear: badYear });
+      }
+      expect(Object.hasOwn(sent[0].body, "reference_year")).toBe(false);
+      expect(sent[1].body.reference_year).toBe(2028);
+      for (let i = 2; i < sent.length; i += 1) {
+        expect(Object.hasOwn(sent[i].body, "reference_year")).toBe(false);
+      }
+    } finally {
+      globalThis.fetch = prevFetch;
+    }
+  });
+
   it("năm mục dựng được từ dữ liệu thật: có câu sách, số trang, không chữ rỗng", async () => {
     for (const lop of [".ln-trigger-btn", ".hn-trigger-btn", ".sn-trigger-btn", ".tv-trigger-btn", ".sk-trigger-btn"]) await bam(lop);
     const muc = {
@@ -201,7 +239,8 @@ describe("BatTuPanel: năm mục đời sống", () => {
   });
 
   it("bài luận: có cách đọc thứ hai của dụng thần và mục Tính cách với lời tác giả dặn", async () => {
-    await bam(".lg-trigger-btn");
+    expect(host.querySelector(".lg-h")).not.toBeNull();
+    expect(host.querySelector(".lg-trigger-btn")).toBeNull();
     const chu = host.textContent.replace(/\s+/g, " ");
     const tc = MAU.luan_giai.tinh_cach;
     expect(tc.loi_sach.length + tc.loi_sach_rong.length, "lá mẫu phải khớp ít nhất một câu tính cách").toBeGreaterThan(0);
@@ -3388,11 +3427,22 @@ describe("BatTuPanel: năm mục đời sống", () => {
     }
   });
 
-  it("gắn thật BatTuDeepCausalCard khi luan_giai.luan_sau_0069 có mặt (batTuMau.json) và ẩn sạch khi thiếu", async () => {
-    expect(host.querySelector('[data-test="btdc-card"]')).toBeNull();
-    await bam(".lg-trigger-btn");
-    const card = host.querySelector('[data-test="btdc-card"]');
-    expect(card).not.toBeNull();
+  it("tự nạp nền luan_sau_0069 và đưa đúng 1 BatTuDeepCausalCard lên mặt tiền trước TamSuSauTheCard & 2 ngăn học thuật (decisions/0069)", async () => {
+    const caiToi = host.querySelector('[data-test="battu-cai-toi-2027"]');
+    const slot = caiToi?.querySelector('[data-test="battu-deep-causal-slot"]');
+    const tsCard = caiToi?.querySelector('[data-test="tam-su-6-the"]');
+    const drawer1 = host.querySelector('[data-test="battu-academic-drawer-1"]');
+    const drawer2 = host.querySelector('[data-test="battu-academic-drawer-2"]');
+    const allCards = host.querySelectorAll('[data-test="btdc-card"]');
+
+    expect(slot).not.toBeNull();
+    expect(allCards).toHaveLength(1);
+    const card = slot.querySelector('[data-test="btdc-card"]');
+    expect(card).toBe(allCards[0]);
+    expect(slot.compareDocumentPosition(tsCard) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(slot.compareDocumentPosition(drawer1) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(slot.compareDocumentPosition(drawer2) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+
     const luanSau = MAU.luan_giai.luan_sau_0069;
     expect(card.textContent).toContain(luanSau.hinh_tuong_doi_song);
     expect(card.querySelectorAll("li[data-step]")).toHaveLength(luanSau.mach_nhan_qua.length);
@@ -3404,7 +3454,10 @@ describe("BatTuPanel: năm mục đời sống", () => {
     expect(card.textContent).toContain(luanSau.diem_roi_2027.dai_van_label);
     expect(card.textContent).not.toContain("Đại vận: Chưa");
     expect(card.querySelector('[data-test="btdc-sources"]')?.hasAttribute("open")).toBe(false);
+    expect(card.textContent).not.toMatch(/[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/);
+    expect(card.textContent).not.toMatch(/PUBLIC[-_\s]+DOMAIN/i);
     expect(card.textContent).not.toMatch(/undefined|NaN|\[object Object\]|0069-v1/);
+    expect(card.textContent).not.toMatch(/(?<![\p{L}\p{N}])(?:xu|chat)(?![\p{L}\p{N}])|bảng giá|thanh toán/iu);
     expect(canhBao, canhBao.join("\n")).toEqual([]);
 
     const prevFetch = globalThis.fetch;
@@ -3431,13 +3484,590 @@ describe("BatTuPanel: năm mục đời sống", () => {
     try {
       a.mount(h);
       await cho();
-      h.querySelector(".lg-trigger-btn").click();
-      await cho();
       expect(h.querySelector(".lg-h")).not.toBeNull();
+      expect(h.querySelector('[data-test="battu-deep-causal-slot"]')).toBeNull();
       expect(h.querySelector('[data-test="btdc-card"]')).toBeNull();
       expect(canhBao, canhBao.join("\n")).toEqual([]);
     } finally {
       a.unmount();
+      h.remove();
+      globalThis.fetch = prevFetch;
+    }
+  });
+
+  it("ẩn slot rỗng khi luan_sau_0069 chỉ có chuỗi trống/chữ Hán hoặc mảng bước rỗng (decisions/0069)", async () => {
+    const prevFetch = globalThis.fetch;
+    const { default: BatTuPanelFresh } = await import("./BatTuPanel.vue");
+    const emptyVariants = [
+      { hinh_tuong_doi_song: "   ", mach_nhan_qua: [{ buoc: 1, nhan: "Gốc khí", noi_dung: "   " }] },
+      { hinh_tuong_doi_song: "漢 ** ()", mach_nhan_qua: [] },
+      [],
+      "chuỗi không hợp lệ",
+    ];
+    try {
+      for (const bad of emptyVariants) {
+        vi.stubGlobal("fetch", vi.fn(async (url, opt = {}) => {
+          if (String(url).endsWith("/api/bat-tu/luan-giai")) {
+            const body = { luan_giai: { ...MAU.luan_giai, luan_sau_0069: bad } };
+            return {
+              ok: true,
+              status: 200,
+              headers: new Headers({ "content-type": "application/json" }),
+              json: async () => body,
+              text: async () => JSON.stringify(body),
+            };
+          }
+          return prevFetch(url, opt);
+        }));
+        const h = document.createElement("div");
+        document.body.appendChild(h);
+        const a = createApp(BatTuPanelFresh);
+        a.config.warnHandler = (msg) => canhBao.push(msg);
+        a.config.errorHandler = (err) => canhBao.push(String(err));
+        try {
+          a.mount(h);
+          await cho();
+          expect(h.querySelector(".lg-h")).not.toBeNull();
+          expect(h.querySelector('[data-test="battu-deep-causal-slot"]')).toBeNull();
+          expect(h.querySelector('[data-test="btdc-card"]')).toBeNull();
+          expect(canhBao, canhBao.join("\n")).toEqual([]);
+        } finally {
+          a.unmount();
+          h.remove();
+        }
+      }
+    } finally {
+      globalThis.fetch = prevFetch;
+    }
+  });
+
+  it("tự nạp nền lỗi 500 ở chế độ silent không báo đỏ, không dựng khung rỗng và giữ nút .lg-trigger-btn để thử lại (decisions/0069)", async () => {
+    const prevFetch = globalThis.fetch;
+    let shouldFail = true;
+    let lgCalls = 0;
+    vi.stubGlobal("fetch", vi.fn(async (url, opt = {}) => {
+      if (String(url).endsWith("/api/bat-tu/luan-giai")) {
+        lgCalls += 1;
+        if (shouldFail) {
+          const errBody = { detail: "Tạm bận máy chủ" };
+          return {
+            ok: false,
+            status: 500,
+            headers: new Headers({ "content-type": "application/json" }),
+            json: async () => errBody,
+            text: async () => JSON.stringify(errBody),
+          };
+        }
+        const okBody = { luan_giai: MAU.luan_giai };
+        return {
+          ok: true,
+          status: 200,
+          headers: new Headers({ "content-type": "application/json" }),
+          json: async () => okBody,
+          text: async () => JSON.stringify(okBody),
+        };
+      }
+      return prevFetch(url, opt);
+    }));
+    const { default: BatTuPanelFresh } = await import("./BatTuPanel.vue");
+    const h = document.createElement("div");
+    document.body.appendChild(h);
+    const a = createApp(BatTuPanelFresh);
+    a.config.warnHandler = (msg) => canhBao.push(msg);
+    a.config.errorHandler = (err) => canhBao.push(String(err));
+    try {
+      a.mount(h);
+      await cho();
+      expect(lgCalls).toBe(1);
+      expect(h.querySelector('[data-test="battu-deep-causal-slot"]')).toBeNull();
+      expect(h.querySelector('[data-test="btdc-card"]')).toBeNull();
+      expect(h.querySelector(".luan-giai-trigger .status-message.error")).toBeNull();
+      const btn = h.querySelector(".lg-trigger-btn");
+      expect(btn).not.toBeNull();
+      expect(btn.disabled).toBe(false);
+
+      // Thử lại thủ công khi máy chủ hồi phục
+      shouldFail = false;
+      btn.click();
+      await cho();
+      expect(lgCalls).toBe(2);
+      expect(h.querySelectorAll('[data-test="btdc-card"]')).toHaveLength(1);
+      expect(h.querySelector('[data-test="battu-deep-causal-slot"]')).not.toBeNull();
+      expect(canhBao, canhBao.join("\n")).toEqual([]);
+    } finally {
+      a.unmount();
+      h.remove();
+      globalThis.fetch = prevFetch;
+    }
+  });
+
+  it("luanGiaiSeq chặn ghi đè khi đổi activePerson hoặc bấm Luận lại trong lúc request đang bay (decisions/0069)", async () => {
+    app?.unmount();
+    host?.remove();
+    app = null;
+    host = null;
+
+    const { activePerson } = await import("../stores/userDataStore.js");
+    const origPerson = activePerson.value;
+    const prevFetch = globalThis.fetch;
+    const pendingResolvers = [];
+    vi.stubGlobal("fetch", vi.fn(async (url, opt = {}) => {
+      if (String(url).endsWith("/api/bat-tu/luan-giai")) {
+        return await new Promise((resolve) => {
+          pendingResolvers.push({
+            body: JSON.parse(opt.body || "{}"),
+            signal: opt.signal,
+            resolve: (payload, ok = true, status = 200) => {
+              resolve({
+                ok,
+                status,
+                headers: new Headers({ "content-type": "application/json" }),
+                json: async () => payload,
+                text: async () => JSON.stringify(payload),
+              });
+            },
+          });
+        });
+      }
+      return prevFetch(url, opt);
+    }));
+    const { default: BatTuPanelFresh } = await import("./BatTuPanel.vue");
+    const h = document.createElement("div");
+    document.body.appendChild(h);
+    const a = createApp(BatTuPanelFresh);
+    a.config.warnHandler = (msg) => canhBao.push(msg);
+    a.config.errorHandler = (err) => canhBao.push(String(err));
+    try {
+      a.mount(h);
+      await cho();
+      expect(pendingResolvers).toHaveLength(1);
+      expect(pendingResolvers[0].body.birth_datetime_local).toBe("1990-03-15T08:20");
+      expect(pendingResolvers[0].signal).toBeTruthy();
+      expect(pendingResolvers[0].signal.aborted).toBe(false);
+
+      // 1. Đổi activePerson khi request #1 đang bay -> AbortController hủy request cũ và response cũ không ghi đè
+      activePerson.value = {
+        ...origPerson,
+        person_key: "other-0069",
+        birth_datetime_local: "1992-07-10T09:15",
+        gender: "nam",
+      };
+      await cho();
+      expect(pendingResolvers[0].signal.aborted).toBe(true);
+      expect(pendingResolvers).toHaveLength(2);
+      expect(pendingResolvers[1].body.birth_datetime_local).toBe("1992-07-10T09:15");
+      expect(pendingResolvers[1].signal.aborted).toBe(false);
+
+      // Resolve request mới trước với luan_sau khác
+      const newMetaphor = "Dòng suối mùa thu của hồ sơ mới giữ nhịp ổn định.";
+      pendingResolvers[1].resolve({
+        luan_giai: {
+          ...MAU.luan_giai,
+          luan_sau_0069: { ...MAU.luan_giai.luan_sau_0069, hinh_tuong_doi_song: newMetaphor },
+        },
+      });
+      await cho();
+      expect(h.querySelector('[data-test="btdc-metaphor"]')?.textContent).toContain(newMetaphor);
+
+      // Resolve request cũ (người 1) sau -> bị chặn bởi luanGiaiSeq!
+      pendingResolvers[0].resolve({
+        luan_giai: {
+          ...MAU.luan_giai,
+          luan_sau_0069: {
+            ...MAU.luan_giai.luan_sau_0069,
+            hinh_tuong_doi_song: "DỮ LIỆU CŨ KHÔNG ĐƯỢC GHI ĐÈ",
+          },
+        },
+      });
+      await cho();
+      expect(h.querySelector('[data-test="btdc-metaphor"]')?.textContent).toContain(newMetaphor);
+      expect(h.textContent).not.toContain("DỮ LIỆU CŨ KHÔNG ĐƯỢC GHI ĐÈ");
+
+      // 2. Bấm Luận lại (reset()) trong lúc request #3 đang bay -> AbortController hủy request và response cũ không tái dựng thẻ
+      const resetBtn = [...h.querySelectorAll("button")].find((b) => b.textContent.includes("Luận lại"));
+      resetBtn?.click();
+      await cho();
+      const castBtn = [...h.querySelectorAll("button")].find((b) => b.textContent.includes("Luận Bát Tự + Hà Lạc"));
+      expect(castBtn).toBeTruthy();
+      castBtn.click();
+      await cho();
+      expect(pendingResolvers).toHaveLength(3);
+      expect(pendingResolvers[2].signal.aborted).toBe(false);
+
+      const resetBtn2 = [...h.querySelectorAll("button")].find((b) => b.textContent.includes("Luận lại"));
+      resetBtn2?.click();
+      await cho();
+      expect(pendingResolvers[2].signal.aborted).toBe(true);
+      pendingResolvers[2].resolve({
+        luan_giai: {
+          ...MAU.luan_giai,
+          luan_sau_0069: {
+            ...MAU.luan_giai.luan_sau_0069,
+            hinh_tuong_doi_song: "SAU RESET KHÔNG ĐƯỢC HIỆN LẠI",
+          },
+        },
+      });
+      await cho();
+      expect(h.querySelector('[data-test="battu-deep-causal-slot"]')).toBeNull();
+      expect(h.querySelector('[data-test="btdc-card"]')).toBeNull();
+      expect(h.textContent).not.toContain("SAU RESET KHÔNG ĐƯỢC HIỆN LẠI");
+      expect(canhBao, canhBao.join("\n")).toEqual([]);
+    } finally {
+      activePerson.value = origPerson;
+      a.unmount();
+      h.remove();
+      globalThis.fetch = prevFetch;
+    }
+  });
+
+  it("hasCausalText chấp nhận number hữu hạn (2027) và loại NaN/Infinity (decisions/0069)", async () => {
+    const prevFetch = globalThis.fetch;
+    const mountWithMetaphor = async (val) => {
+      vi.stubGlobal("fetch", vi.fn(async (url, opt = {}) => {
+        if (String(url).endsWith("/api/bat-tu/luan-giai")) {
+          const payload = {
+            luan_giai: {
+              ...MAU.luan_giai,
+              luan_sau_0069: {
+                hinh_tuong_doi_song: val,
+                mach_nhan_qua: [],
+              },
+            },
+          };
+          return {
+            ok: true,
+            status: 200,
+            headers: new Headers({ "content-type": "application/json" }),
+            json: async () => payload,
+            text: async () => JSON.stringify(payload),
+          };
+        }
+        return prevFetch(url, opt);
+      }));
+      const { default: BatTuPanelFresh } = await import("./BatTuPanel.vue");
+      const h = document.createElement("div");
+      document.body.appendChild(h);
+      const a = createApp(BatTuPanelFresh);
+      a.config.warnHandler = (msg) => canhBao.push(msg);
+      a.config.errorHandler = (err) => canhBao.push(String(err));
+      try {
+        a.mount(h);
+        await cho();
+        return {
+          hasSlot: Boolean(h.querySelector('[data-test="battu-deep-causal-slot"]')),
+          metaphorText: h.querySelector('[data-test="btdc-metaphor"]')?.textContent || "",
+        };
+      } finally {
+        a.unmount();
+        h.remove();
+      }
+    };
+    try {
+      const okNum = await mountWithMetaphor(2027);
+      expect(okNum.hasSlot).toBe(true);
+      expect(okNum.metaphorText).toContain("2027");
+      const badNaN = await mountWithMetaphor(Number.NaN);
+      expect(badNaN.hasSlot).toBe(false);
+      const badInf = await mountWithMetaphor(Number.POSITIVE_INFINITY);
+      expect(badInf.hasSlot).toBe(false);
+      expect(canhBao, canhBao.join("\n")).toEqual([]);
+    } finally {
+      globalThis.fetch = prevFetch;
+    }
+  });
+
+  it("nút Tải Báo Mệnh PDF (Ca 409): ẩn khi chưa có lá số, tải đúng payload phi định danh, revokeObjectURL, xử lý 422/500 và chặn race khi đổi hồ sơ", async () => {
+    const prevFetch = globalThis.fetch;
+    const origCreateObjectURL = URL.createObjectURL;
+    const origRevokeObjectURL = URL.revokeObjectURL;
+    const origCreateElement = document.createElement.bind(document);
+    const pdfCalls = [];
+    let pdfResponder = null;
+    const createObjectURL = vi.fn(() => "blob:mock-bao-menh");
+    const revokeObjectURL = vi.fn();
+    URL.createObjectURL = createObjectURL;
+    URL.revokeObjectURL = revokeObjectURL;
+
+    const downloadedAnchors = [];
+    const createElementSpy = vi.spyOn(document, "createElement").mockImplementation((tag, opts) => {
+      const el = origCreateElement(tag, opts);
+      if (String(tag).toLowerCase() === "a") {
+        vi.spyOn(el, "click").mockImplementation(() => {
+          downloadedAnchors.push({ href: el.href, download: el.download, rel: el.rel, inDom: el.isConnected });
+        });
+      }
+      return el;
+    });
+
+    vi.stubGlobal("fetch", vi.fn(async (url, opt = {}) => {
+      if (String(url).endsWith("/api/bat-tu/bao-menh-pdf")) {
+        const entry = {
+          url: String(url),
+          body: JSON.parse(opt.body || "{}"),
+          signal: opt.signal,
+        };
+        pdfCalls.push(entry);
+        return pdfResponder(entry);
+      }
+      return prevFetch(url, opt);
+    }));
+
+    const { activePerson } = await import("../stores/userDataStore.js");
+    const origPerson = activePerson.value;
+    const { default: BatTuPanelFresh } = await import("./BatTuPanel.vue");
+    const h = document.createElement("div");
+    document.body.appendChild(h);
+    const a = createApp(BatTuPanelFresh);
+    a.config.warnHandler = (msg) => canhBao.push(msg);
+    a.config.errorHandler = (err) => canhBao.push(String(err));
+    try {
+      vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+      const flush = async () => {
+        for (let i = 0; i < 8; i += 1) {
+          await Promise.resolve();
+          await nextTick();
+        }
+      };
+
+      // 1. Khi mới mount, lá số đã có sẵn -> nút hiện; bấm reset() -> nút ẩn hoàn toàn
+      a.mount(h);
+      await flush();
+      let btn = h.querySelector('[data-test="battu-bao-menh-pdf-btn"]');
+      expect(btn).not.toBeNull();
+      expect(btn.textContent).toContain("Tải Báo Mệnh PDF");
+
+      const resetBtn = [...h.querySelectorAll("button.secondary-btn")].find((b) => b.textContent.includes("Luận lại"));
+      resetBtn?.click();
+      await flush();
+      expect(h.querySelector('[data-test="battu-bao-menh-pdf-btn"]')).toBeNull();
+
+      // Lập lại lá số -> nút hiện trở lại
+      h.querySelector("button.apply-btn").click();
+      await flush();
+      btn = h.querySelector('[data-test="battu-bao-menh-pdf-btn"]');
+      expect(btn).not.toBeNull();
+
+      // 2. Tải thành công: kiểm disabled khi đang tải, đúng payload (không có birth_province/birth_longitude), filename phi định danh & revokeObjectURL
+      let resolveSuccess;
+      pdfResponder = () => new Promise((resolve) => {
+        resolveSuccess = () => resolve({
+          ok: true,
+          status: 200,
+          headers: new Headers({ "content-type": "application/pdf" }),
+          blob: async () => new Blob(["%PDF-1.4 mock"], { type: "application/pdf" }),
+        });
+      });
+
+      btn.click();
+      await flush();
+      expect(btn.disabled).toBe(true);
+      expect(pdfCalls).toHaveLength(1);
+      expect(pdfCalls[0].body).toEqual({
+        birth_datetime_local: "1990-03-15T08:20",
+        timezone: "Asia/Ho_Chi_Minh",
+        gender: "nữ",
+      });
+      expect(pdfCalls[0].body).not.toHaveProperty("birth_province");
+      expect(pdfCalls[0].body).not.toHaveProperty("birth_longitude");
+
+      resolveSuccess();
+      await flush();
+      expect(btn.disabled).toBe(false);
+      expect(createObjectURL).toHaveBeenCalledTimes(1);
+      expect(downloadedAnchors).toHaveLength(1);
+      expect(downloadedAnchors[0].download).toBe("bao-menh-bat-tu.pdf");
+      expect(downloadedAnchors[0].download).not.toMatch(/1990|03|15|08|20|Lá mẫu/i);
+      expect(downloadedAnchors[0].href).toBe("blob:mock-bao-menh");
+      expect(downloadedAnchors[0].inDom).toBe(true);
+      expect(h.querySelector('[data-test="battu-bao-menh-pdf-error"]')).toBeNull();
+
+      // Chạy hẹn giờ thu hồi object URL -> revokeObjectURL được gọi đúng URL
+      vi.advanceTimersByTime(1000);
+      expect(revokeObjectURL).toHaveBeenCalledWith("blob:mock-bao-menh");
+
+      // 3. Lỗi 422 -> hiện câu tiếng Việt sạch, không gọi createObjectURL, nút hết disabled
+      pdfResponder = async () => ({
+        ok: false,
+        status: 422,
+        headers: new Headers({ "content-type": "application/json" }),
+        text: async () => '{"detail":"Ngày giờ sinh hoặc tham số không hợp lệ."}',
+      });
+      btn.click();
+      await flush();
+      expect(btn.disabled).toBe(false);
+      expect(h.querySelector('[data-test="battu-bao-menh-pdf-error"]')?.textContent?.trim()).toBe(
+        "Ngày giờ sinh hoặc tham số không hợp lệ.",
+      );
+      expect(createObjectURL).toHaveBeenCalledTimes(1);
+
+      // 4. Lỗi 500 -> hiện thông báo thân thiện, không lộ traceback
+      pdfResponder = async () => ({
+        ok: false,
+        status: 500,
+        headers: new Headers({ "content-type": "application/json" }),
+        text: async () => '{"detail":"Traceback secret"}',
+      });
+      btn.click();
+      await flush();
+      expect(btn.disabled).toBe(false);
+      const err500 = h.querySelector('[data-test="battu-bao-menh-pdf-error"]')?.textContent?.trim() || "";
+      expect(err500).toContain("Máy chủ đang bận");
+      expect(err500).not.toMatch(/Traceback|secret|HTTP 500/i);
+      expect(createObjectURL).toHaveBeenCalledTimes(1);
+
+      // 5. Đổi activePerson trong lúc request PDF đang bay -> abort + reset lỗi + chặn blob cũ kích hoạt tải
+      let resolveStale;
+      pdfResponder = () => new Promise((resolve) => {
+        resolveStale = () => resolve({
+          ok: true,
+          status: 200,
+          headers: new Headers({ "content-type": "application/pdf" }),
+          blob: async () => new Blob(["%PDF-1.4 stale"], { type: "application/pdf" }),
+        });
+      });
+      btn.click();
+      await flush();
+      expect(pdfCalls).toHaveLength(4);
+      expect(pdfCalls[3].signal.aborted).toBe(false);
+
+      activePerson.value = {
+        person_key: "person_pdf_2",
+        relationship: "self",
+        display_name: "Người hai",
+        birth_datetime_local: "1992-07-10T09:15",
+        gender: "nam",
+      };
+      await flush();
+      expect(pdfCalls[3].signal.aborted).toBe(true);
+      expect(h.querySelector('[data-test="battu-bao-menh-pdf-error"]')).toBeNull();
+      const newBtn = h.querySelector('[data-test="battu-bao-menh-pdf-btn"]');
+      expect(newBtn?.disabled).toBe(false);
+
+      resolveStale();
+      await flush();
+      expect(createObjectURL).toHaveBeenCalledTimes(1);
+      expect(downloadedAnchors).toHaveLength(1);
+      expect(canhBao, canhBao.join("\n")).toEqual([]);
+    } finally {
+      vi.useRealTimers();
+      createElementSpy.mockRestore();
+      URL.createObjectURL = origCreateObjectURL;
+      URL.revokeObjectURL = origRevokeObjectURL;
+      activePerson.value = origPerson;
+      a.unmount();
+      h.remove();
+      globalThis.fetch = prevFetch;
+    }
+  });
+
+  it("chú thích trung thực nơi sinh cho Báo Mệnh PDF + hủy tải khi reset()/unmount() (Ca 409 V2)", async () => {
+    const prevFetch = globalThis.fetch;
+    const origCreateObjectURL = URL.createObjectURL;
+    const origRevokeObjectURL = URL.revokeObjectURL;
+    const createObjectURL = vi.fn(() => "blob:mock-v2");
+    const revokeObjectURL = vi.fn();
+    URL.createObjectURL = createObjectURL;
+    URL.revokeObjectURL = revokeObjectURL;
+
+    const pdfCalls = [];
+    const pendingResolvers = [];
+    vi.stubGlobal("fetch", vi.fn(async (url, opt = {}) => {
+      if (String(url).endsWith("/api/bat-tu/bao-menh-pdf")) {
+        return new Promise((resolve) => {
+          pdfCalls.push({ signal: opt.signal });
+          pendingResolvers.push(() => resolve({
+            ok: true,
+            status: 200,
+            headers: new Headers({ "content-type": "application/pdf" }),
+            blob: async () => new Blob(["%PDF-1.4 stale-v2"], { type: "application/pdf" }),
+          }));
+        });
+      }
+      return prevFetch(url, opt);
+    }));
+
+    const { activePerson } = await import("../stores/userDataStore.js");
+    const origPerson = activePerson.value;
+    const { default: BatTuPanelFresh } = await import("./BatTuPanel.vue");
+    const h = document.createElement("div");
+    document.body.appendChild(h);
+    const a = createApp(BatTuPanelFresh);
+    a.config.warnHandler = (msg) => canhBao.push(msg);
+    a.config.errorHandler = (err) => canhBao.push(String(err));
+    let unmounted = false;
+    try {
+      const flush = async () => {
+        for (let i = 0; i < 8; i += 1) {
+          await Promise.resolve();
+          await nextTick();
+        }
+      };
+
+      // 1. Không có nơi sinh -> ẩn chú thích nơi sinh
+      activePerson.value = {
+        person_key: "pdf_loc_none",
+        relationship: "self",
+        display_name: "Không nơi sinh",
+        birth_datetime_local: "1990-03-15T08:20",
+        gender: "nữ",
+      };
+      a.mount(h);
+      await flush();
+      expect(h.querySelector('[data-test="battu-bao-menh-pdf-btn"]')).not.toBeNull();
+      expect(h.querySelector('[data-test="battu-bao-menh-pdf-location-note"]')).toBeNull();
+
+      // 2. Có birth_province = "Điện Biên" -> hiện đúng chú thích trung thực
+      activePerson.value = {
+        person_key: "pdf_loc_db",
+        relationship: "self",
+        display_name: "Có nơi sinh",
+        birth_datetime_local: "1990-03-15T08:20",
+        gender: "nữ",
+        birth_province: "Điện Biên",
+      };
+      await flush();
+      const note = h.querySelector('[data-test="battu-bao-menh-pdf-location-note"]');
+      expect(note).not.toBeNull();
+      expect(note.textContent?.trim()).toBe(
+        "Lưu ý: bản PDF hiện tính theo giờ chuẩn, chưa hiệu chỉnh giờ mặt trời thật / miền theo nơi sinh đã chọn.",
+      );
+
+      // 3. Đang tải PDF rồi bấm reset() -> abort + ẩn nút + ẩn chú thích + chặn stale blob
+      h.querySelector('[data-test="battu-bao-menh-pdf-btn"]').click();
+      await flush();
+      expect(pdfCalls).toHaveLength(1);
+      expect(pdfCalls[0].signal.aborted).toBe(false);
+
+      const resetBtn = [...h.querySelectorAll("button.secondary-btn")].find((b) => b.textContent.includes("Luận lại"));
+      resetBtn?.click();
+      await flush();
+      expect(pdfCalls[0].signal.aborted).toBe(true);
+      expect(h.querySelector('[data-test="battu-bao-menh-pdf-btn"]')).toBeNull();
+      expect(h.querySelector('[data-test="battu-bao-menh-pdf-location-note"]')).toBeNull();
+      pendingResolvers[0]();
+      await flush();
+      expect(createObjectURL).not.toHaveBeenCalled();
+
+      // 4. Lập lại lá số, bấm tải PDF rồi unmount() khi đang bay -> abort + chặn stale blob
+      h.querySelector("button.apply-btn").click();
+      await flush();
+      h.querySelector('[data-test="battu-bao-menh-pdf-btn"]').click();
+      await flush();
+      expect(pdfCalls).toHaveLength(2);
+      expect(pdfCalls[1].signal.aborted).toBe(false);
+
+      a.unmount();
+      unmounted = true;
+      expect(pdfCalls[1].signal.aborted).toBe(true);
+      pendingResolvers[1]();
+      await flush();
+      expect(createObjectURL).not.toHaveBeenCalled();
+      expect(canhBao, canhBao.join("\n")).toEqual([]);
+    } finally {
+      URL.createObjectURL = origCreateObjectURL;
+      URL.revokeObjectURL = origRevokeObjectURL;
+      activePerson.value = origPerson;
+      if (!unmounted) a.unmount();
       h.remove();
       globalThis.fetch = prevFetch;
     }

@@ -110,6 +110,47 @@ def test_no_current_age_falls_back_gracefully(founder_state):
     assert luan["dai_van_current"]["current_cycle"] is None and luan["dai_van_current"]["narrative"]
 
 
+def test_rut_dac_trung_skips_malformed_cycles_without_keyerror(founder_state):
+    from engine.bat_tu import luan_giai as lg_mod
+
+    valid_cycle = {"stem": "Ất", "branch": "Sửu", "start_age": 30, "end_age": 39}
+    mixed_state = {
+        **founder_state,
+        "dai_van": {
+            **founder_state["dai_van"],
+            "cycles": [
+                {"stem": "Giáp", "branch": "Tý"},
+                {"stem": "Bính", "branch": "Dần", "start_age": True, "end_age": 50},
+                {"stem": "Đinh", "branch": "Mão", "start_age": 30, "end_age": "39"},
+                valid_cycle,
+            ],
+        },
+    }
+    ctx = lg_mod._rut_dac_trung(mixed_state, 35)
+    assert ctx["cur_dv"] == valid_cycle
+    luan = compose_luan_giai(mixed_state, current_age=35)
+    assert "Ất Sửu" in luan["overview"] and "30–39 tuổi" in luan["overview"]
+    assert "Ất Sửu" in luan["closing"] and "30–39 tuổi" in luan["closing"]
+
+    only_bad_state = {
+        **founder_state,
+        "dai_van": {
+            **founder_state["dai_van"],
+            "cycles": [
+                {"stem": "Giáp", "branch": "Tý"},
+                {"stem": "Bính", "branch": "Dần", "start_age": False, "end_age": 50},
+                "không-phải-dict",
+            ],
+        },
+    }
+    ctx_bad = lg_mod._rut_dac_trung(only_bad_state, 35)
+    assert ctx_bad["cur_dv"] is None
+    luan_bad = compose_luan_giai(only_bad_state, current_age=35)
+    start_age = founder_state["dai_van"]["starting_age"]
+    assert f"khởi từ {start_age} tuổi" in luan_bad["overview"]
+    assert f"Khởi vận tuổi {start_age}" in luan_bad["closing"]
+
+
 # ─── Sổ lời sách: vài chỗ chép tay để so ─────────────────────────────────────
 
 def test_so_ngu_hanh_chep_tu_trang_25_26():
@@ -354,6 +395,30 @@ def test_luan_sau_0069_schema_pd_and_dynamic_year(founder_state, founder_luan):
     assert no_dv_age["dai_van_label"] == "Chưa xác định đại vận"
     assert "Chưa tới đại vận" not in no_dv_age["tuong_tac"]
 
+    # P3 #2300: khi chi ngày trùng chi tháng (Kỷ Mão tháng Mão), không lặp "Mão và chi tháng Mão".
+    same_bm_state = cast_bat_tu(birth_datetime_local="1990-03-15T08:20", gender="nữ")
+    same_bm_start = same_bm_state["dai_van"]["starting_age"]
+    same_bm_max_end = max(c["end_age"] for c in same_bm_state["dai_van"]["cycles"])
+    for age in (None, same_bm_start - 1, same_bm_max_end + 10):
+        dr_same = compose_luan_giai(same_bm_state, current_age=age, reference_year=2027)["luan_sau_0069"]["diem_roi_2027"]
+        assert "Mão và chi tháng Mão" not in dr_same["tuong_tac"], (age, dr_same["tuong_tac"])
+        assert "trụ ngày Kỷ Mão (đồng chi tháng)" in dr_same["tuong_tac"], (age, dr_same["tuong_tac"])
+
+    # P3 #2307: chu kỳ thiếu end_age (hoặc end_age không phải int hợp lệ) chỉ đếm đúng len(end_ages).
+    partial_dv = {
+        **founder_state["dai_van"],
+        "cycles": [
+            *founder_state["dai_van"]["cycles"][:2],
+            {"stem": "Quý", "branch": "Mùi", "start_age": 100},
+            {"stem": "Giáp", "branch": "Thân", "start_age": 0, "end_age": True},
+        ],
+    }
+    partial_max_end = max(c["end_age"] for c in founder_state["dai_van"]["cycles"][:2])
+    partial_state = {**founder_state, "dai_van": partial_dv}
+    dr_partial = compose_luan_giai(partial_state, current_age=partial_max_end + 5, reference_year=2027)["luan_sau_0069"]["diem_roi_2027"]
+    assert dr_partial["dai_van_label"] == f"Đã qua 2 đại vận lập sẵn (sau tuổi {partial_max_end})"
+    assert f"đã qua 2 đại vận lập sẵn (sau tuổi {partial_max_end})" in dr_partial["tuong_tac"]
+
     for bad_year in (0, -5, 10000, True, False, 2027.5, None, "2027"):
         with pytest.raises(ValueError, match="reference_year"):
             compose_luan_giai(founder_state, reference_year=bad_year)  # type: ignore[arg-type]
@@ -424,3 +489,41 @@ def test_luan_sau_0069_performance_under_2ms():
         compose_luan_giai(st, current_age=age)
     dt_full_ms = (time.perf_counter() - t1) * 1000 / len(states)
     assert dt_full_ms <= 5.0, f"compose_luan_giai={dt_full_ms:.3f}ms"
+
+
+def test_api_bat_tu_luan_giai_reference_year_and_bounds():
+    """POST /api/bat-tu/luan-giai phải nhận reference_year và chặn giá trị biên/sai kiểu (Ca 408)."""
+    from fastapi.testclient import TestClient
+
+    from api.main import app
+
+    client = TestClient(app)
+    base_payload = {
+        "birth_datetime_local": "1988-06-05T23:30",
+        "timezone": "Asia/Ho_Chi_Minh",
+        "gender": "nam",
+    }
+
+    r_default = client.post("/api/bat-tu/luan-giai", json=base_payload)
+    r_2027 = client.post("/api/bat-tu/luan-giai", json={**base_payload, "reference_year": 2027})
+    r_2028 = client.post("/api/bat-tu/luan-giai", json={**base_payload, "reference_year": 2028})
+    assert r_default.status_code == 200
+    assert r_2027.status_code == 200
+    assert r_2028.status_code == 200
+
+    dr_default = r_default.json()["luan_giai"]["luan_sau_0069"]["diem_roi_2027"]
+    dr_2027 = r_2027.json()["luan_giai"]["luan_sau_0069"]["diem_roi_2027"]
+    dr_2028 = r_2028.json()["luan_giai"]["luan_sau_0069"]["diem_roi_2027"]
+
+    assert dr_default["reference_year"] == 2027
+    assert dr_default["can_chi_nam"] == "Đinh Mùi"
+    assert dr_2027["reference_year"] == 2027
+    assert dr_2027["can_chi_nam"] == "Đinh Mùi"
+    assert dr_2028["reference_year"] == 2028
+    assert dr_2028["can_chi_nam"] == "Mậu Thân"
+    assert "Mậu Thân" in dr_2028["tuong_tac"]
+    assert "Đinh Mùi" not in dr_2028["tuong_tac"]
+
+    for bad_year in (0, -5, 10000, True, False, 2027.5, 2027.0, "2028", "abc", None):
+        r_bad = client.post("/api/bat-tu/luan-giai", json={**base_payload, "reference_year": bad_year})
+        assert r_bad.status_code == 422, f"reference_year={bad_year!r} trả {r_bad.status_code} thay vì 422"

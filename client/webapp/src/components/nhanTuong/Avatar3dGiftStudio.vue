@@ -18,6 +18,9 @@ import {
   createNguHanhStudioLights,
   getNguHanhPbrPreset,
 } from "../../utils/nguHanhPbrMaterials.js";
+import { currentPerson, currentUser, isAuthenticated } from "../../stores/authStore.js";
+import { activePersonKey } from "../../stores/userDataStore.js";
+import { saveLocalAvatarBadge } from "../../utils/avatarBadgeLocal.js";
 
 const props = defineProps({
   sourceMode: { type: String, default: "single_image_static" },
@@ -28,7 +31,7 @@ const props = defineProps({
   meshPositions: { type: Object, default: null },
 });
 
-const emit = defineEmits(["close", "exported", "update:element", "update:sourceMode"]);
+const emit = defineEmits(["close", "exported", "badge-saved", "update:element", "update:sourceMode"]);
 
 const selectedElement = ref(
   Object.prototype.hasOwnProperty.call(NGU_HANH_MATERIALS, props.initialElement)
@@ -42,8 +45,22 @@ const rotationDeg = ref(0);
 const isAutoRotating = ref(false);
 const webglAvailable = ref(false);
 const exportStatus = ref("");
+const badgeStatus = ref("");
 const isExporting = ref(false);
 const closed = ref(false);
+
+const badgeUserId = computed(() => {
+  if (!isAuthenticated.value || !currentUser.value) return "";
+  const uid = currentUser.value.user_id ?? currentUser.value.id ?? "";
+  return uid === null || uid === undefined ? "" : String(uid).trim();
+});
+const badgePersonId = computed(() => {
+  if (!badgeUserId.value) return "";
+  const p = currentPerson.value;
+  const pid = activePersonKey.value || p?.person_key || p?.person_id || p?.id || "";
+  return pid === null || pid === undefined ? "" : String(pid).trim();
+});
+const canSaveAvatarBadge = computed(() => Boolean(badgeUserId.value && badgePersonId.value));
 
 const canvasRef = ref(null);
 
@@ -330,6 +347,7 @@ function selectElement(id) {
   if (!Object.prototype.hasOwnProperty.call(NGU_HANH_MATERIALS, id)) return;
   selectedElement.value = id;
   exportStatus.value = "";
+  badgeStatus.value = "";
   emit("update:element", id);
   syncThreeMaterial();
 }
@@ -364,6 +382,23 @@ function handleAngleInput(ev) {
   if (Number.isFinite(val)) {
     rotationDeg.value = Math.max(0, Math.min(360, val));
     renderOnce();
+  }
+}
+
+function handleSaveAvatarBadge() {
+  if (!canSaveAvatarBadge.value) {
+    badgeStatus.value = "Hãy đăng nhập để gắn huy hiệu vào hồ sơ trên thiết bị này.";
+    return;
+  }
+  const saved = saveLocalAvatarBadge(badgeUserId.value, badgePersonId.value, {
+    element: selectedElement.value,
+    titleVi: giftSpec.value.material.nameVi,
+  });
+  if (saved) {
+    badgeStatus.value = `Đã đặt huy hiệu đại diện ${giftSpec.value.material.shortVi} ngay trên thiết bị này.`;
+    emit("badge-saved", saved);
+  } else {
+    badgeStatus.value = "Chưa lưu được huy hiệu trên trình duyệt này.";
   }
 }
 
@@ -629,8 +664,19 @@ onBeforeUnmount(() => {
       >
         {{ isExporting ? "Đang dựng ảnh…" : "Tải thẻ PNG 1080×1350" }}
       </button>
+      <button
+        type="button"
+        class="ag-btn-secondary"
+        data-test="gift-save-badge-btn"
+        @click="handleSaveAvatarBadge"
+      >
+        Đặt làm huy hiệu đại diện
+      </button>
       <span v-if="exportStatus" class="ag-status" role="status" data-test="gift-export-status">
         {{ exportStatus }}
+      </span>
+      <span v-if="badgeStatus" class="ag-status" role="status" data-test="gift-badge-status">
+        {{ badgeStatus }}
       </span>
     </div>
   </section>

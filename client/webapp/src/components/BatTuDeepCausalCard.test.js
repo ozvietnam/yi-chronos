@@ -330,6 +330,9 @@ describe("BatTuDeepCausalCard (decisions/0069)", () => {
 
     expect(vueSrc).toMatch(/\.btdc-sources-toggle\s*\{[\s\S]*min-height:\s*44px/);
     expect(vueSrc).toMatch(/\.btdc-source-btn\s*\{[\s\S]*min-height:\s*44px/);
+    expect(vueSrc).toMatch(
+      /@media\s*\(\s*prefers-reduced-motion:\s*reduce\s*\)\s*\{[\s\S]*\.btdc-sources-toggle[\s\S]*\.btdc-source-btn[\s\S]*transition:\s*none/,
+    );
   });
 
   it("đóng modal và xóa activeSource khi đổi props.luanSau (A → B và A → null → B)", async () => {

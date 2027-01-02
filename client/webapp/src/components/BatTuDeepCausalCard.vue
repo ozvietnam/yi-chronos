@@ -604,4 +604,11 @@ function closeModal() {
     padding-right: 1.35rem;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .btdc-sources-toggle,
+  .btdc-source-btn {
+    transition: none;
+  }
+}
 </style>

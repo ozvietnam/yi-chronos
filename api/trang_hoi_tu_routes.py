@@ -3,7 +3,7 @@
 
 - Cầu dao bắt buộc (lệnh CEO 30/12): khóa bởi biến môi trường `YI_TRANG_HOI_TU_API_ENABLED`
   (mặc định **TẮT** / trả `503` cho tới khi lô chạy trước & phản biện 4 lớp đạt 100% user đã đăng ký).
-- `POST /api/cross-paradigm/trang-hoi-tu`: 0-LLM, ưu tiên trả ngay bản đã lưu sẵn trong
+- `POST /api/cross-paradigm/trang-hoi-tu`: thuần tất định, không dùng mô hình ngôn ngữ, ưu tiên trả ngay bản đã lưu sẵn trong
   `user_publications` (`< 15ms`) cho user đã đăng nhập khi hồ sơ không đổi và đạt `4L_PASS`.
 - `POST /api/cross-paradigm/trang-hoi-tu/ung-nghiem`: bắt buộc `require_caller` (`401` nếu ẩn danh,
   `403` nếu `guest`), lưu `dung | dang_theo_doi | chua_khop` vào bảng riêng tư `convergence_journal`
@@ -306,7 +306,7 @@ def post_trang_hoi_tu(
     req: TrangHoiTuRequest,
     caller: dict = Depends(optional_caller),
 ) -> dict[str, Any]:
-    """Dựng Trang Hội Tụ 12 Môn × 3 Trục (schema `v2.0.0`, 0-LLM, Zero-PII)."""
+    """Dựng Trang Hội Tụ 12 Môn × 3 Trục (schema `v2.0.0`, thuần tất định, không dùng mô hình ngôn ngữ, không lưu định danh cá nhân)."""
     t0 = time.perf_counter()
     _require_api_enabled()
     rate_limit_caller(caller, bucket="trang-hoi-tu", limit=60, window_sec=60)

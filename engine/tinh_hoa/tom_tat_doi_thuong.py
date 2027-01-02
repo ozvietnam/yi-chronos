@@ -10,8 +10,10 @@ Tuân thủ Iron Rules #3/#4/#6/#8/#9:
 from __future__ import annotations
 
 import re
+import unicodedata
 
 from engine.tinh_hoa.goc_khi import bang as bang_goc_khi
+from engine.tu_vi.public_sanitize import fix_tinh_ocr, fix_van_nien_ocr
 from engine.tu_vi.viet_names import vi_can, vi_chi, vi_palace, vi_star
 
 # Thay các thuật ngữ nghề còn sót ở mặt tiền thành lời Việt bình dân.
@@ -121,12 +123,16 @@ def _ten_cung_hien_thi(ma_cung: str) -> str:
 
 
 def lam_sach_cau(cau: str) -> str:
-    s = re.sub(r"\s+", " ", (cau or "").strip())
+    from engine.tinh_hoa.chieu_sau_nhan_qua_0069 import lam_sach_dau_ba_cham
+
+    s = re.sub(r"\s+", " ", unicodedata.normalize("NFC", cau or "").strip())
     if not s:
         return ""
+    s = fix_tinh_ocr(fix_van_nien_ocr(s))
     for cu, moi in _DOI_THUAT_NGU:
         s = re.sub(re.escape(cu), moi, s, flags=re.I)
-    s = s.strip(" .;,")
+    s = lam_sach_dau_ba_cham(s)
+    s = s.strip(" .;,: ")
     if not s:
         return ""
     s = s[0].upper() + s[1:]
@@ -142,9 +148,9 @@ def lam_sach_cau(cau: str) -> str:
             s,
             flags=re.I,
         ).rstrip(" ,;")
-        if not s.endswith((".", "!", "?", "…")):
+        if not s.endswith((".", "!", "?")):
             s += "."
-    elif not s.endswith((".", "!", "?", "…")):
+    elif not s.endswith((".", "!", "?")):
         s += "."
     return s
 
@@ -322,6 +328,7 @@ def _dung_mot_the(
         gender=gender,
         tuoi_mu=tuoi_mu_loc,
         la_tre_em=la_tre_em,
+        tom_tat_da_hien=cac_y[:3],
     )
     if luan_sau["trich_dan_goc"].get("nguon") and luan_sau["trich_dan_goc"]["nguon"] not in cac_nguon:
         cac_nguon.append(luan_sau["trich_dan_goc"]["nguon"])

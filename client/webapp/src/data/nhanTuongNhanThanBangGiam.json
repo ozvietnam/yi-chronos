@@ -49,8 +49,8 @@
         "pair_id": "chinh_dinh_vs_thiem_thuoc",
         "pillar_id": "dinh_quang",
         "title_vi": "Chính Định (Định nhi bất di) ↔ Thiểm Thước (Đảo nhanh bất an)",
-        "positive_signal_vi": "Trục nhìn êm ổn định, đầu đứng mắt định ngay, đồng pha hai mắt nhịp nhàng (Đo ở chế độ camera 4–5 giây).",
-        "caution_signal_vi": "Hướng nhìn đảo liên tục, tách pha với nhịp quay đầu hoặc nháy mắt dồn dập khi đối thoại.",
+        "positive_signal_vi": "Trục nhìn êm ổn định trong 4–5 giây, đầu đứng mắt định ngay và đồng pha hai mắt nhịp nhàng — giúp bạn nghe sâu trong đàm phán, giảm sót chi tiết văn bản và truyền cảm giác đáng tin tự nhiên.",
+        "caution_signal_vi": "Hướng nhìn đảo liên tục, tách pha với nhịp quay đầu hoặc nháy mắt dồn dập khi đối thoại — thường phát sinh khi chạy nhiều việc gối nhau, thiếu ngủ hoặc hồi hộp chưa kịp định lại nhịp thở.",
         "confounders_vi": [
           "Thiếu ngủ dưới 6 giờ",
           "Mỏi điều tiết màn hình",
@@ -64,8 +64,8 @@
         "pair_id": "tang_than_vs_lo_quang",
         "pillar_id": "tang_than",
         "title_vi": "Tàng Thần nội liễm ↔ Lộ Quang (Tam/Tứ Bạch)",
-        "positive_signal_vi": "Mí trên ôm tự nhiên phần rìa trên mống mắt ở tư thế đầu cân bằng, thần khí thu vào sâu và ấm.",
-        "caution_signal_vi": "Tròng đen lộ vòng trắng phía dưới hoặc trên trên trục chuẩn, mí kéo căng thiếu thư giãn.",
+        "positive_signal_vi": "Mí trên ôm tự nhiên phần rìa trên mống mắt ở tư thế đầu cân bằng, thần khí thu ấm bên trong — tạo phong thái điềm tĩnh không nóng vội và bảo vệ mắt đỡ mỏi suốt buổi làm việc.",
+        "caution_signal_vi": "Tròng đen lộ khoảng trắng phía dưới hoặc trên trên trục chuẩn, mí kéo căng thiếu thư giãn — dễ khiến người đối diện tưởng bạn đang căng thẳng hoặc gay gắt nếu không chủ động làm dịu giọng nói và nghỉ mắt.",
         "confounders_vi": [
           "Đầu còn ngước hoặc cúi nhẹ > 8°",
           "Nheo hoặc căng mắt do cận/loạn thị",
@@ -78,8 +78,8 @@
         "pair_id": "thanh_minh_vs_tan_quang",
         "pillar_id": "thanh_minh_thuy_quang",
         "title_vi": "Thanh Minh · Thủy Quang ↔ Tán Quang hôn muội",
-        "positive_signal_vi": "Ranh giới tròng đen – lòng trắng phân minh, giác mạc giữ điểm phản quang gọn dịu như trăng thu soi gương.",
-        "caution_signal_vi": "Lòng trắng vẩn tia đỏ mỏi mệt, viền tròng nhòa hoặc điểm sáng giác mạc bị tán loãng.",
+        "positive_signal_vi": "Ranh giới tròng đen – lòng trắng phân minh, giác mạc giữ điểm phản quang gọn dịu như trăng thu soi gương — phản ánh nền giấc ngủ đủ và tinh lực tỉnh táo giúp quyết định công việc sáng rõ.",
+        "caution_signal_vi": "Lòng trắng vẩn tia đỏ mỏi mệt, viền tròng nhòa hoặc điểm sáng giác mạc bị tán loãng — báo hiệu mắt khô do màn hình xanh, thiếu ngủ hoặc cần nghỉ ngơi hồi sức trước khi làm việc nặng.",
         "confounders_vi": [
           "Khô mắt, thiếu nước",
           "Ánh sáng đèn vàng/tối không đều",
@@ -93,8 +93,8 @@
         "pair_id": "hoa_khi_vs_tach_pha_tinh_thai",
         "pillar_id": "hoa_khi_chan_thanh",
         "title_vi": "Hòa Khí chân thành ↔ Nụ cười tách pha mắt–miệng",
-        "positive_signal_vi": "Cơ vòng mắt nâng ấm đồng bộ cùng khóe miệng cười, phong thái nhất quán tự nhiên giữa Hằng thái và Thời thái.",
-        "caution_signal_vi": "Miệng nhếch cười xã giao trong lúc ánh mắt lạnh giữ khoảng cách hoặc quay đi chỗ khác giữa lúc nói.",
+        "positive_signal_vi": "Cơ vòng mắt nâng ấm đồng bộ cùng khóe miệng cười, phong thái nhất quán tự nhiên giữa thường ngày và lúc tiếp khách — mở thiện cảm chân thành và tháo gỡ căng thẳng trong gia đình lẫn công việc.",
+        "caution_signal_vi": "Miệng nhếch cười xã giao trong lúc ánh mắt giữ tĩnh lạnh hoặc quay đi chỗ khác giữa lúc nói — dấu hiệu đang gồng tiếp khách quá sức hoặc vướng bận chuyện riêng cần tạm dừng để thành thật hơn.",
         "confounders_vi": [
           "Thói quen ngại chụp ảnh",
           "Áp lực công việc đang suy nghĩ dở",
@@ -160,10 +160,10 @@
           }
         ]
       },
-      "primary_statement_vi": "Trục nhìn hai mắt trong 4–5 giây giữ độ tĩnh ổn định và đồng pha nhịp nhàng khi giữ đầu thẳng. Cổ thư gọi đây là sắc thần sáng êm và bền, phản ánh sự tập trung điềm tĩnh ngay lúc tự soi.",
-      "reversed_statement_vi": "Khi mắt đang mỏi do nhìn màn hình lâu, cận thị phải điều tiết hoặc thiếu ngủ dưới sáu tiếng, trục nhìn dễ dao động nhẹ; hãy nghỉ ngơi rồi soi lại thay vì kết luận vội.",
-      "why_root_vi": "Thần Tướng Toàn Biên lấy ánh mắt sáng rõ, nhìn lâu không nhòa làm chuẩn của Định Quang — luôn tính trên độ tĩnh tâm trí hiện tại.",
-      "bai_duong_than_mat_60s_vi": "Bài dưỡng thần 60 giây: chớp mắt chậm 10 nhịp, nhìn ra điểm xa 6 mét trong 20 giây rồi nhắm mắt thư giãn thái dương."
+      "primary_statement_vi": "Trục nhìn hai mắt trong 4–5 giây giữ độ tĩnh ổn định và đồng pha nhịp nhàng với tư thế đầu thẳng. Cơ chế tâm lý đằng sau sự ổn định này là vùng chú ý ít bị phân mảnh bởi phản xạ dò xét xung quanh: trong công việc, bạn đọc lướt ít sót điều khoản quan trọng; khi đàm phán hay lắng nghe người thân, ánh nhìn bền ấm tạo cảm giác đáng tin để đối phương nói hết ý thật thay vì phòng thủ. Hãy giữ nhịp nghỉ mắt đều đặn để nuôi tầng Thần (30%) vững vàng dưới tầng Tâm (40%).",
+      "reversed_statement_vi": "Khi mắt đang mỏi vì nhìn màn hình kéo dài, mắt cận phải gồng điều tiết hoặc cơ thể thiếu ngủ dưới sáu tiếng, cơ vận nhãn tự động vi giật nhẹ làm trục nhìn chao đảo dù tâm bạn không hề bất an. Nếu vội đọc thành tính khí hấp tấp sẽ dễ tự nghi ngờ bản thân oan; hãy nhắm mắt thư giãn 30 giây, bổ sung ánh sáng dịu phía trước rồi đo lại sau giấc ngủ đủ.",
+      "why_root_vi": "Thần Tướng Toàn Biên ví sắc thần chuẩn của mắt như nhật nguyệt sáng trong ('câu như nhật nguyệt chi minh'), nhìn lâu vẫn dịu mà không nhòa. Cổ nhân nhìn ra nhân quả rõ: khi đầu óc ít tạp niệm và thể lực đủ hồi phục, ánh mắt tự tụ về một điểm êm ái, tạo uy tín tự nhiên trong giao tế mà chẳng cần gồng.",
+      "bai_duong_than_mat_60s_vi": "Bài dưỡng thần 60 giây: chớp mắt chậm 10 nhịp để màng nước mắt dàn đều, phóng tầm nhìn ra điểm tĩnh cách 6 mét trong 20 giây rồi thả lỏng thái dương giúp cơ vận nhãn hết gồng."
     },
     {
       "card_id": "card-nt-nhanthan-02",
@@ -214,10 +214,10 @@
           }
         ]
       },
-      "primary_statement_vi": "Lúc đầu xoay nhẹ rồi dừng lại, ánh mắt nhanh chóng thu về một điểm tĩnh, không kéo vệt đảo gắt. Băng Giám mô tả trạng thái trầm lắng này là dấu hiệu suy nghĩ sâu và tự chủ nhịp chú ý.",
-      "reversed_statement_vi": "Nếu cơ thể đang căng thẳng hoặc bị ánh đèn chói làm giật mí, độ tách pha mắt và đầu dễ xáo trộn tạm thời; hãy ổn định ánh sáng dịu trước khi đọc lại.",
-      "why_root_vi": "Băng Giám Chương 1 phân biệt nét tĩnh lắng khi tập trung tư duy với phản xạ giật mình nhất thời.",
-      "bai_duong_than_mat_60s_vi": "Bài dưỡng thần 60 giây: đặt nhẹ hai lòng bàn tay ấm lên hốc mắt 30 giây, thở bụng chậm 4 giây hít vào và 6 giây thở ra."
+      "primary_statement_vi": "Khi đầu xoay nhẹ rồi dừng lại, ánh mắt nhanh chóng thu về một điểm tĩnh mà không kéo vệt đảo gắt. Nét trầm lắng này phản ánh khả năng chuyển trạng thái chú ý mạch lạc: bước vào cuộc họp mới hay đổi chủ đề khó, bạn thường giữ được khoảng lặng đủ dài để lọc dữ kiện trước khi đáp lời thay vì phản ứng theo quán tính nóng vội. Trong gia đình và phối hợp nhóm, nhịp dừng ấy giúp làm dịu bầu không khí căng, miễn là bạn nhớ bật tiếng nói phản hồi để người nghe không tưởng mình lạnh nhạt.",
+      "reversed_statement_vi": "Lúc áp lực tâm lý cao hoặc gặp đèn rọi chói thẳng vào tròng kính, phản xạ nheo bảo vệ mắt sẽ phá vỡ nhịp phối hợp đầu–mắt, khiến ánh nhìn trễ hoặc giật nhẹ khi dừng quay. Đây thuần túy là phản ứng sinh lý phòng vệ ánh sáng và căng cơ cổ, không phản ánh năng lực tư duy; hãy chỉnh nguồn sáng tán đều phía trước và thở chậm cho vai cổ buông xuống.",
+      "why_root_vi": "Băng Giám Chương 1 dùng cặp ảnh 'tĩnh như nửa giấc ngủ, động tựa hươu giật mình' để tách người suy tư sâu sắc khỏi phản ứng bồn chồn bề mặt. Nhân quả nằm ở chỗ người làm chủ được khoảng chuyển giữa động và tĩnh thì ít đưa ra quyết định vội vàng trong tình huống bất ngờ.",
+      "bai_duong_than_mat_60s_vi": "Bài dưỡng thần 60 giây: áp nhẹ hai lòng bàn tay ấm lên hốc mắt trong 30 giây, kết hợp hít vào 4 giây và thở ra chậm 6 giây để làm dịu hệ thần kinh thị giác."
     },
     {
       "card_id": "card-nt-nhanthan-03",
@@ -273,10 +273,10 @@
           }
         ]
       },
-      "primary_statement_vi": "Trong đoạn camera 4–5 giây, hướng nhìn có nhịp đảo nhanh hoặc nháy mắt dồn dập. Điều này gợi trạng thái tâm trí đang phân tán, hồi hộp trước ống kính hoặc chú ý nhiều luồng cùng lúc — hoàn toàn không phải nhãn phẩm hạnh cố định.",
-      "reversed_statement_vi": "Độ dao động trục nhìn thường vọt lên khi phòng ngược sáng, bạn đeo kính bị lóa, thiếu ngủ hoặc vừa đổi góc mặt theo hướng dẫn trên màn hình; chỉ cần thở chậm một nhịp và nhìn cố định một điểm.",
-      "why_root_vi": "Tâm Tướng Thiên ghi nhận ánh nhìn vội vã khi chưa định tâm làm lời nhắc điều chỉnh sự bình tĩnh hiện tại, không dùng để định danh ai suốt đời.",
-      "bai_duong_than_mat_60s_vi": "Bài dưỡng thần 60 giây: hít chậm 3 nhịp, cố định ánh mắt vào một điểm tĩnh ngang tầm mắt trong 15 giây để hạ nhịp dao động."
+      "primary_statement_vi": "Trong 4–5 giây quét, hướng nhìn đảo nhanh hoặc nhịp chớp dồn dập cho thấy hệ chú ý đang chia nhỏ cho nhiều luồng nghĩ cùng lúc. Ở đời sống hàng ngày, trạng thái này hay xuất hiện khi bạn đang chạy nhiều đầu việc gối nhau, vừa nghe người đối diện vừa nhẩm câu trả lời hoặc lo trễ hạn; hệ quả thường thấy là dễ bỏ sót chi tiết nhỏ hoặc khiến người nói cảm thấy chưa được lắng nghe trọn vẹn. Tạm gác bớt việc phụ xuống một danh sách giấy sẽ giúp ánh mắt và nhịp quyết định lắng xuống ngay.",
+      "reversed_statement_vi": "Độ dao động hướng nhìn tăng vọt tức thì khi phòng ngược sáng, gọng kính phản quang, mắt khô vì thiếu ngủ dưới sáu tiếng hoặc bạn cố đọc hướng dẫn chuyển góc trên màn hình. Không được gán dao động kỹ thuật này thành tâm tính bất an hay thiếu chân thành; chỉ cần tắt thông báo, định một điểm nhìn tĩnh ngang tầm mắt và hít thở ba nhịp.",
+      "why_root_vi": "Tâm Tướng Thiên ghi lại câu 'vô sự thất thố thương hoàng, quang như thiểm điện' để cảnh báo trạng thái tâm tán loạn khi chưa có biến cố thật. Giá trị nhân quả của câu văn là nhắc người tự soi thu gom suy nghĩ về hiện tại, tránh để thói quen vội vã kéo mòn uy tín và sự minh mẫn.",
+      "bai_duong_than_mat_60s_vi": "Bài dưỡng thần 60 giây: dừng mọi thao tác, hít sâu 3 nhịp chậm và cố định ánh nhìn êm vào một vật tĩnh ngang tầm mắt 15 giây để hạ nhịp chớp dồn."
     },
     {
       "card_id": "card-nt-nhanthan-04",
@@ -307,10 +307,10 @@
           }
         ]
       },
-      "primary_statement_vi": "Ở chế độ một ảnh tĩnh, hệ thống giữ nguyên trần đo tại ba trụ Tàng Thần, Thanh Minh và Hòa Khí (tối đa 65%), đồng thời khóa hẳn trụ Định Quang động vì một khoảnh khắc đứng yên không thể đo dao động ánh nhìn theo thời gian.",
-      "reversed_statement_vi": "Nếu ảnh gửi lên có bóng lóa tròng kính hoặc phần tròng mắt bị khuất dưới 80%, ngay cả góc nhìn tĩnh cũng dễ bị hiểu nhầm hướng ngước hay cúi; hãy mở camera quét 4–5 giây trong phòng sáng đều để đo trọn vẹn 4 trụ.",
-      "why_root_vi": "Ma Y Thần Tướng luôn gắn hướng nhìn với trạng thái tư duy động, vì vậy giữ ranh giới trung thực khi dữ liệu chỉ có một khung ảnh tĩnh.",
-      "bai_duong_than_mat_60s_vi": "Bài dưỡng thần 60 giây: nếu đang xem trên ảnh cũ, xoay nhẹ cổ vai ba vòng rồi bật camera 4 giây ở tầm ngang mắt để đo đủ động thần."
+      "primary_statement_vi": "Ở một tấm ảnh tĩnh, hệ thống mở ba trụ tĩnh gồm Tàng Thần, Thanh Minh và Hòa Khí (giữ trần tin cậy tối đa 65%) và chủ động khóa hẳn trụ Định Quang động. Nguyên nhân là ánh nhìn thật trong đời sống bộc lộ qua cách bạn dõi theo câu chuyện và chớp mắt theo nhịp nghĩ — điều mà một khoảnh khắc đứng yên không thể nắm bắt. Nhận rõ ranh giới này giúp bạn tránh thói quen đánh giá vội ai đó chỉ qua một bức chân dung hay ảnh hồ sơ tĩnh, thay vào đó luôn quan sát cách họ tương tác xuyên suốt cuộc trò chuyện.",
+      "reversed_statement_vi": "Nếu ảnh tĩnh gửi vào bị lóa tròng kính hoặc hai vùng mắt bị khuất bởi tóc mái và bóng sụp quá 20%, ngay cả ba trụ tĩnh cũng mất dữ kiện cơ bản và dễ đoán nhầm hướng ngước hoặc độ mở mí. Hãy tháo kính chống chói trong giây lát, quay mặt đón sáng ban ngày dịu và mở camera quét 4–5 giây để đo đủ 4 trụ.",
+      "why_root_vi": "Ma Y Thần Tướng quy câu 'nhãn thị thượng kỳ tâm tất cao, nhãn thị hạ tâm hữu cảm tư' vào quan sát vận động có ngữ cảnh theo thời gian. Do một ảnh đơn lẻ chỉ lưu vết tư thế ngẫu nhiên, cổ học nghiêm túc đòi hỏi tách rạch ròi tĩnh với động để khỏi biến ảnh chụp thành phán xét.",
+      "bai_duong_than_mat_60s_vi": "Bài dưỡng thần 60 giây: rời mắt khỏi ảnh tĩnh, xoay nhẹ cổ vai ba vòng cho máu lưu thông đều rồi quét camera 4 giây ở tầm ngang mắt nếu muốn đo đủ động thần."
     },
     {
       "card_id": "card-nt-nhanthan-05",
@@ -366,10 +366,10 @@
           }
         ]
       },
-      "primary_statement_vi": "Sau khi đã cân bằng góc cúi và ngước đầu, mí mắt trên ôm tự nhiên vào viền trên tròng đen và không hở khoảng trắng dưới hay trên tròng. Cổ thư gọi đây là Tàng Thần nội liễm — thần khí được giữ ấm bên trong, kín đáo và điềm đạm.",
-      "reversed_statement_vi": "Nếu vừa ngủ thiếu giấc hoặc phải nheo mắt vì cận thị, độ ôm mí sẽ nặng xuống hoặc đổi lệch thoáng qua; đừng coi hình dáng mí lúc mệt là dấu hiệu cố định.",
-      "why_root_vi": "Ma Y Thần Tướng coi Giám Sát Quan đạt chuẩn ở sự hài hòa giữa thần thu vào trong và nền lòng trắng – tròng đen rõ ràng.",
-      "bai_duong_than_mat_60s_vi": "Bài dưỡng thần 60 giây: thả lỏng cơ trán và cơ nâng mí, xoa ấm nhẹ hai cung mày theo chiều ngang 10 lần."
+      "primary_statement_vi": "Sau khi đã khử góc cúi và ngước đầu, mí mắt trên ôm êm vào rìa trên tròng đen mà không hở khoảng trắng dưới hay trên mống mắt. Trạng thái Tàng Thần nội liễm phản ánh cơ nâng mí đang ở độ trương tự nhiên, vừa bảo vệ bề mặt giác mạc ít khô rát trong ngày làm việc dài vừa tạo ấn tượng chững chạc. Trong đàm phán và điều phối công việc, phong thái kín đáo không phô trương giúp bạn giữ được thế chủ động, ít bị cảm xúc nhất thời dẫn dắt nhượng bộ sớm.",
+      "reversed_statement_vi": "Thiếu ngủ kéo dài, mắt cận thị phải nheo nhìn chữ nhỏ hoặc cơ vòng mắt mỏi sau nhiều giờ họp trực tuyến sẽ khiến mí trên trễ xuống hoặc hai bên không đều nhau. Đây chỉ là cơ chế bù trừ mỏi cơ nâng mí nhất thời chứ không phải nét cốt cách thay đổi; ngủ đủ giấc và chườm ấm mắt sẽ đưa độ ôm mí trở lại trạng thái cân bằng.",
+      "why_root_vi": "Ma Y Thần Tướng bàn về Giám Sát Quan nhấn mạnh 'thần tàng bất lộ', tức tinh thần thu giữ vào trong như nguồn nước sâu, không xộc thẳng ra ngoài thô bạo. Nhân quả cổ nhân đúc kết là người giữ được sự trầm ổn nội tại thì đường dài làm việc ít hao tâm sức và giữ mối quan hệ bền bỉ hơn.",
+      "bai_duong_than_mat_60s_vi": "Bài dưỡng thần 60 giây: buông lỏng vầng trán, dùng đầu ngón tay trỏ và giữa vuốt nhẹ theo cung mày từ trong ra ngoài 10 lần để giải tỏa mỏi cơ nâng mí."
     },
     {
       "card_id": "card-nt-nhanthan-06",
@@ -440,10 +440,10 @@
           }
         ]
       },
-      "primary_statement_vi": "Ở trục đo đã chỉnh cân, khoảng trắng dưới hoặc trên tròng đen lộ rõ hơn mức trung bình (trạng thái Lộ Quang tạm thời). Cách hiểu đúng đắn không phải gán điềm rủi hay tính cách xấu, mà là kiểm tra xem bạn có đang căng mắt quá sức, giật mình hoặc ngước cằm.",
-      "reversed_statement_vi": "Chỉ cần đầu còn cúi hoặc ngước lệch quá tám độ, mắt bình thường cũng dễ lộ khoảng trắng phía dưới tròng đen; kèm thêm thiếu ngủ hay cận thị nặng sẽ tăng rõ nét căng thẳng quanh cơ vòng mắt.",
-      "why_root_vi": "Ma Y Thần Tướng mô tả Lộ Quang gắn với sắc tròng đục mỏi và trạng thái chưa thu liễm thần khí, là tín hiệu nghỉ ngơi và điều hòa nhịp thở.",
-      "bai_duong_than_mat_60s_vi": "Bài dưỡng thần 60 giây: hạ cằm về đúng ngang tầm mắt, chớp nhẹ đều rồi nhắm mắt hít sâu để mí trên buông mềm trở lại."
+      "primary_statement_vi": "Khi đầu đã đặt ngay trục chuẩn mà lòng trắng phía dưới hoặc trên tròng đen vẫn lộ rõ hơn mức cân bằng, đây là trạng thái mở mí kéo cao hoặc thiếu thư giãn quanh ổ mắt. Trong nhịp sống hối hả, kiểu ánh nhìn căng này hay gặp ở giai đoạn bạn gồng mình cảnh giác, dồn lực xử lý sự cố hoặc quen phản biện trực diện gắt gao; tác dụng phụ dễ gặp là người xung quanh hoặc người thân dễ hiểu nhầm bạn đang giận hay tạo áp lực dù bạn chỉ tập trung cao độ. Học cách nhả nhẹ cơ má và chớp mắt mềm trước khi phát biểu sẽ làm thông điệp thuyết phục hơn nhiều.",
+      "reversed_statement_vi": "Chỉ cần cằm hơi ngước hoặc đầu cúi lệch quá tám độ khi nhìn màn hình, bất kỳ đôi mắt bình thường nào cũng dễ lộ khoảng trắng do góc nhìn hình học; cộng thêm thiếu ngủ hay gồng cận thị khiến cơ mí kéo giật càng làm chỉ số Lộ Quang tăng giả. Hãy hạ cằm thẳng ngang máy, thả lỏng vai rồi kiểm tra lại trong ánh sáng đều.",
+      "why_root_vi": "Ma Y Thần Tướng mô tả các mắt Lộ Quang kèm tia đỏ là dấu hiệu khí thần chưa thu liễm, dễ bộc lộ phản ứng phòng vệ hoặc nóng nảy khi va chạm. Thay vì hù dọa điềm rủi, cách đọc đời sống chuyển hóa nó thành tín hiệu hạ hỏa, dưỡng giấc ngủ và làm mềm giọng nói khi đối thoại.",
+      "bai_duong_than_mat_60s_vi": "Bài dưỡng thần 60 giây: đưa cằm về ngang tầm mắt, khép nhẹ hai mí 15 giây trong khi thở ra dài gấp rưỡi nhịp hít vào để cơ nâng mí hạ về nếp êm."
     },
     {
       "card_id": "card-nt-nhanthan-07",
@@ -494,10 +494,10 @@
           }
         ]
       },
-      "primary_statement_vi": "Mí mắt mở tròn lộ hết vòng mống mắt khiến ánh nhìn trông trực diện và mạnh. Ma Y Thần Tướng dặn rất rõ: mắt lộ đôi khi chỉ là tính thẳng ruột ngựa, ít giữ kẽ chứ không có ác ý, người quan sát cần xét kỹ tâm hành trước khi đánh giá.",
-      "reversed_statement_vi": "Khi stress cao hoặc đang cố mở to mắt trước camera để tránh chớp, mí trên kéo căng lên khiến chỉ số Tàng Thần giảm giả tạm thời; hãy thả lỏng đôi mắt tự nhiên như lúc đọc sách.",
-      "why_root_vi": "Giữ chuẩn chống đoạn kiến trực tiếp từ Ma Y Thần Tướng: không dùng độ mở mí lớn để suy diễn xấu cho người khác.",
-      "bai_duong_than_mat_60s_vi": "Bài dưỡng thần 60 giây: thả mềm cơ nâng mày, khép hờ hai mí trong 15 giây rồi mở mắt ở trạng thái êm ái nhất."
+      "primary_statement_vi": "Mí mắt mở tròn để lộ trọn vòng mống mắt khiến ánh nhìn trông rất thẳng, dứt khoát và dễ gây chú ý từ giây đầu tiên. Ma Y Thần Tướng lưu ý rằng nhiều người có nét mắt này sống cực kỳ ngay ruột, nghĩ gì nói nấy và sẵn sàng gánh việc chung, chỉ dễ gặp vướng mắc ở khâu rào trước đón sau. Khi bạn thêm một nhịp ngừng lắng nghe hết ý đối phương và gật nhẹ đồng cảm trước lúc góp ý thẳng, sự bộc trực ấy trở thành chỗ dựa minh bạch cho cả tập thể.",
+      "reversed_statement_vi": "Áp lực cao hoặc thói quen cố mở to mắt trước máy quay để tránh chớp làm cơ nâng mí co căng giả tạo, đẩy chỉ số Tàng Thần giảm sai lệch so với đời thường. Đừng gán nét căng ống kính thành tính khí nóng nảy; hãy chớp mắt bình thường như lúc đọc sách bên cửa sổ rồi đối chiếu lại.",
+      "why_root_vi": "Câu 'nhiên lộ giả vô tâm, bất khả bất tường thẩm dã' trong Ma Y Thần Tướng là lời răn trực tiếp chống đoạn kiến của cổ nhân: lộ mà không có ác ý thì tuyệt đối không được kết luận vội, mà phải xét kỹ cả lời nói, việc làm và sự chân thành đi kèm.",
+      "bai_duong_than_mat_60s_vi": "Bài dưỡng thần 60 giây: nhả lỏng cơ trán, khép hờ hai mí 15 giây rồi mở tự nhiên để ánh mắt quay lại độ rộng êm ái nhất."
     },
     {
       "card_id": "card-nt-nhanthan-08",
@@ -548,10 +548,10 @@
           }
         ]
       },
-      "primary_statement_vi": "Hai bên mí mắt có độ cân mở tương xứng theo trục đầu chuẩn — phần vỏ ngoài ngay ngắn làm nền tốt cho sự tập trung bên trong. Tuy vậy, Băng Giám nhắc vỏ hạt thóc chỉ là hình dáng ngoài, cái tinh túy nằm ở độ vững vàng của nội tâm.",
-      "reversed_statement_vi": "Nếu lệch ngủ, mỏi một bên mắt hay quay nghiêng đầu, độ mở hai mí sẽ chênh nhau nhất thời; luôn ưu tiên thần thái tự nhiên và hành xử thực tế hơn mọi tỷ lệ hình học.",
-      "why_root_vi": "Băng Giám mở đầu thiên Thần Cốt bằng phép ẩn dụ tách vỏ tìm lõi để nhắc không sa vào hình dáng một mí hay hai mí.",
-      "bai_duong_than_mat_60s_vi": "Bài dưỡng thần 60 giây: nhìn thẳng tự nhiên, xoa nhẹ vòng quanh hốc mắt từ đầu mày ra đuôi mắt để cân bằng cơ mí hai bên."
+      "primary_statement_vi": "Hai bên mí mắt giữ độ cân mở tương xứng theo trục đầu thẳng, tạo khung bên ngoài gọn gàng nâng đỡ sự tập trung bên trong. Ở đời thường, một khung mắt mở cân báo hiệu cơ thể ít chênh lệch mỏi cơ hai bên và dễ duy trì sự hiện diện điềm đạm khi tiếp khách hay xử lý việc gia đình. Tuy vậy, Băng Giám nhắc vỏ trấu ngay ngắn chỉ là điều kiện nền: điều làm người khác tin cậy và gắn bó dài lâu nằm ở lõi hạt gạo là chữ tín và tấm lòng bao dung.",
+      "reversed_statement_vi": "Nằm nghiêng đè gối một bên, mỏi mắt điều tiết lệch độ cận giữa hai mắt hoặc đầu hơi nghiêng nhẹ sẽ làm độ mở hai mí chênh nhau thoáng qua ngay trong ngày. Không bao giờ lấy độ cân hình học của hai mí mắt lúc mệt để đánh giá nội tâm; luôn đối chiếu qua hành xử nhất quán và hồi phục giấc ngủ.",
+      "why_root_vi": "Băng Giám mở thiên Thần Cốt bằng ẩn dụ nhà nông: 'thoát cốc vi khang, kỳ tủy tư tồn' — trút bỏ lớp vỏ trấu hình thức mới còn lại tinh túy bên trong là Thần. Triết lý này đặt ranh giới vững chắc rằng dáng mắt một mí hay hai mí chỉ là lớp vỏ, bản chất vẫn ở sự tỉnh táo và thiện tâm.",
+      "bai_duong_than_mat_60s_vi": "Bài dưỡng thần 60 giây: nhìn thẳng dịu nhẹ, dùng ngón áp út day tròn quanh xương hốc mắt từ đầu mày ra đuôi mắt 8 vòng để cân bằng cơ mí hai bên."
     },
     {
       "card_id": "card-nt-nhanthan-09",
@@ -602,10 +602,10 @@
           }
         ]
       },
-      "primary_statement_vi": "Biên độ tương phản giữa tròng đen và lòng trắng đạt độ phân minh rõ nét (Thanh). Trạng thái này thường đi cùng giấc ngủ đủ, mắt đủ độ ẩm tự nhiên và đầu óc tỉnh táo vào buổi tự soi.",
-      "reversed_statement_vi": "Mỏi mắt do ánh sáng xanh, phòng điều hòa hanh khô hoặc thiếu ngủ dưới sáu tiếng làm độ tương phản giảm nhanh chóng theo sinh lý mắt, không phải dấu ấn số phận cố định.",
-      "why_root_vi": "Băng Giám đặt Thanh và Trọc làm phép phân biệt đầu tiên khi quan sát thần khí, hoàn toàn có thể cải thiện qua điều dưỡng sinh hoạt.",
-      "bai_duong_than_mat_60s_vi": "Bài dưỡng thần 60 giây: uống một ngụm nước ấm và nhắm mắt thư giãn 30 giây nếu thấy mắt hơi khô rát."
+      "primary_statement_vi": "Độ phân minh giữa tròng đen và lòng trắng đạt mức rõ sáng (Thanh), không bị đục màu hay vẩn tia mỏi. Nhân quả sinh lý gắn trực tiếp độ trong sáng này với giấc ngủ sâu, độ ẩm màng nước mắt ổn định và lượng nước nạp đủ — khi nền sinh lực vững, khả năng phán đoán tỉnh táo trong công việc phức tạp tăng lên rõ rệt, ít bị cảm xúc bốc đồng chi phối lúc quyết định tài chính hay sắp xếp việc nhà.",
+      "reversed_statement_vi": "Thức khuya dưới sáu tiếng, ngồi lâu trước màn hình ánh sáng xanh trong phòng điều hòa hanh khô khiến mạch nhỏ kết mạc nổi nhẹ và viền tròng đen kém sắc nét ngay tức thì. Đây là tín hiệu mắt khát ẩm và thiếu ngủ theo nhịp sinh học hàng ngày, tuyệt đối không phải dấu ấn số phận; hãy uống nước ấm và ngủ sớm hai tối liền.",
+      "why_root_vi": "Băng Giám đặt phép phân biệt Thanh và Trọc làm cửa đầu tiên khi quan sát thần khí ('tướng gia luận thần, hữu thanh trọc chi biện'). Cổ nhân nhận thấy khi nội tạng điều hòa và tâm trí bớt phiền trọc, ánh mắt tự trong sáng ra, cho thấy đây là chỉ báo có thể bồi dưỡng chủ động.",
+      "bai_duong_than_mat_60s_vi": "Bài dưỡng thần 60 giây: uống chậm một cốc nước ấm, chớp mắt nhẹ liên tục 12 nhịp rồi nhắm mắt nghỉ 30 giây tránh gió điều hòa thổi thẳng."
     },
     {
       "card_id": "card-nt-nhanthan-10",
@@ -656,10 +656,10 @@
           }
         ]
       },
-      "primary_statement_vi": "Điểm sáng phản quang trên giác mạc gọn, đồng tâm giữa hai mắt (Thủy Quang tươi tỉnh). Cổ thư ví ánh mắt sáng dịu không gắt như vầng trăng thu soi mặt gương, thể hiện sức sống tốt và sự cởi mở trong giao tiếp.",
-      "reversed_statement_vi": "Nếu trước mặt có đèn trần rọi gắt hoặc mặt kính phản sáng, điểm sáng giác mạc dễ nhòe bệt thành vệt; hãy xoay mặt đón sáng cửa sổ tán đều trước khi soi lại.",
-      "why_root_vi": "Thần Tướng Toàn Biên dùng hình ảnh ánh trăng thu êm dịu để phân biệt ánh mắt sáng có thần với ánh sáng gắt chói do ngoại cảnh.",
-      "bai_duong_than_mat_60s_vi": "Bài dưỡng thần 60 giây: đặt màn hình ngang tầm mắt trong phòng sáng dịu, chớp mắt 5 nhịp để màng nước mắt dàn đều giác mạc."
+      "primary_statement_vi": "Điểm phản quang giác mạc tụ gọn, sáng dịu và cân đồng tâm ở cả hai mắt (Thủy Quang tươi nhuận). Trên giác mạc, lớp màng nước mắt mịn phản chiếu ánh sáng dịu cho thấy mắt đang được bôi trơn tốt và đầu óc đủ độ hào hứng tự nhiên: trong giao tiếp hàng ngày, điểm sáng ấm áp ấy giúp câu chuyện dễ mở lòng, giảm khoảng cách ngờ vực với đồng nghiệp hoặc khách hàng mới, đồng thời phản ánh sức sống dẻo dai.",
+      "reversed_statement_vi": "Đèn trần rọi gắt từ trên xuống, cửa sổ rọi chéo một phía hoặc mắt kính chống lóa sẽ bẻ điểm phản quang thành vệt loang lớn hoặc mờ nhòe giả. Thêm tình trạng căng thẳng, thiếu ngủ làm khô giác mạc khiến điểm sáng bị tán vỡ; hãy xoay mặt hướng về ánh sáng ban ngày tán đều trước khi soi lại.",
+      "why_root_vi": "Ma Y Thần Tướng mượn hình ảnh 'như thu nguyệt huyền kính, quang huy kiểu khiết' — ánh trăng mùa thu soi trên mặt gương phẳng sáng mà dịu mắt. Câu văn giải thích vì sao Thần chuẩn luôn đi kèm cảm giác an tĩnh mát lành, khác hẳn kiểu sáng gắt căng trừng do kích động hay đèn chói.",
+      "bai_duong_than_mat_60s_vi": "Bài dưỡng thần 60 giây: hướng mặt về cửa sổ sáng dịu, chớp mắt đều 5 lần để làm mới lớp phim nước mắt rồi giữ nhìn thoải mái trong 20 giây."
     },
     {
       "card_id": "card-nt-nhanthan-11",
@@ -710,10 +710,10 @@
           }
         ]
       },
-      "primary_statement_vi": "Độ phân minh giữa tròng đen và lòng trắng hiện hơi trầm mờ nhẹ. Điều đầu tiên cần nghĩ tới luôn là mệt mỏi thể chất, thiếu ngủ, khô giác mạc hoặc phòng thiếu sáng — coi đây như đèn báo nhắc chăm sóc đôi mắt.",
-      "reversed_statement_vi": "Với người cận thị tháo kính để nhìn gần ống kính hoặc thiếu sáng ban ngày, đường ranh tròng đen – lòng trắng giảm nét rõ rệt; nếu mỏi đỏ mắt kéo dài nhiều ngày, hãy khám chuyên khoa mắt thay vì tự đoán qua tướng.",
-      "why_root_vi": "Cổ thư nhắc giữ đôi mắt thanh minh bắt đầu từ việc giữ tâm nhẹ nhõm và thể lực sung mãn, tuyệt đối không hù dọa bệnh tật hay vận hạn.",
-      "bai_duong_than_mat_60s_vi": "Bài dưỡng thần 60 giây: tắt ánh sáng màn hình xanh 20 phút trước khi ngủ và ngủ sớm thêm 30 phút tối nay."
+      "primary_statement_vi": "Độ tương phản giữa tròng đen và lòng trắng hiện ở mức trầm dịu hoặc hơi mờ nhẹ đường biên. Nguyên nhân đời thường nhất là cơ thể vừa trải qua chuỗi ngày làm việc quá giờ, ngủ chưa sâu giấc, làm việc nơi thiếu gió trời hoặc mắt đang điều tiết khô rát; khi nguồn lực thể chất tụt nhẹ như vậy, bạn dễ thấy ngại va chạm việc khó mới hoặc phản ứng chậm hơn ở nửa cuối ngày. Đây là đèn nhắc hồi phục năng lượng cụ thể bằng giấc ngủ, bữa ăn ấm và cắt bớt lịch thức khuya thay vì ép mình tăng tốc.",
+      "reversed_statement_vi": "Người cận thị phải tháo kính để nhìn gần ống kính hoặc soi trong phòng bóng tối rất dễ tạo độ nhòe tương phản quang học ngay tức khắc mà không phản ánh sức khỏe toàn thân. Nếu mắt đỏ rát, cộm hoặc nhìn mờ kéo dài nhiều ngày liên tiếp dù đã nghỉ ngơi, cần thăm khám bác sĩ nhãn khoa thay vì tự suy diễn.",
+      "why_root_vi": "Thần Tướng Toàn Biên ghi 'yếu tri tâm lý sự, đãn khán nhãn thần thanh' để nhấn mạnh mắt là cửa sổ phản chiếu mức độ an nhàn hay nặng nề của tâm trí. Hiểu theo nhân quả hiện đại, giải tỏa bớt lo âu tồn đọng và trả đủ giờ ngủ là con đường trực tiếp giúp ánh mắt sáng lại.",
+      "bai_duong_than_mat_60s_vi": "Bài dưỡng thần 60 giây: bật chế độ giảm sáng xanh màn hình, ngưng đọc tin kích động trước giờ ngủ 30 phút và đặt lịch đi ngủ sớm tối nay."
     },
     {
       "card_id": "card-nt-nhanthan-12",
@@ -764,10 +764,10 @@
           }
         ]
       },
-      "primary_statement_vi": "Ánh phản quang giác mạc hơi tán nhẹ dù sắc da xung quanh vẫn bình thường. Ma Y giải thích sắc da bề ngoài chỉ là lớp Khí (20%), phải đi cùng ánh mắt tỉnh táo (Thần 30%) và tâm thế an hòa (40%) mới tạo nên tổng thể tươi tắn.",
-      "reversed_statement_vi": "Phòng tối, quay lưng ra cửa sổ hoặc tâm trạng đang lo âu đều làm mắt bớt độ long lanh; chỉ cần hít thở đều và hướng mặt về vùng sáng tự nhiên, Thủy Quang sẽ sáng lại ngay.",
-      "why_root_vi": "Ma Y Ngũ Pháp nối chặt Khí sắc da với Thần quang nơi mắt theo đúng thứ bậc Hình < Khí < Thần < Tâm.",
-      "bai_duong_than_mat_60s_vi": "Bài dưỡng thần 60 giây: bước ra đón ánh sáng tự nhiên dịu 1 phút, thả lỏng hàm và mỉm cười nhẹ."
+      "primary_statement_vi": "Dù sắc da quanh vùng mặt giữ được độ hồng nhuận hoặc sáng đều, điểm phản quang trên giác mạc vẫn hơi tán nhẹ và thiếu độ tụ. Cơ chế Ma Y chỉ rõ sắc da mới phản ánh lớp Khí sinh lực bề mặt (20%), còn ánh sáng nơi con ngươi mới thuộc tầng Thần chú tâm (30%): trong đời sống, điều này giống lúc bạn bên ngoài vẫn tươi tỉnh giữ thể diện trước đám đông nhưng bên trong đã mỏi trí hoặc mất hứng thú với việc đang làm. Cho phép mình một khoảng lặng thật sự, rà lại việc nào cần buông bớt sẽ giúp thần thái và hiệu suất khớp lại với nhau.",
+      "reversed_statement_vi": "Ngồi quay lưng ra nguồn sáng chính, bóng đèn vàng yếu hoặc tâm trạng hồi hộp nhẹ trước máy quay đều làm mắt tối bớt độ long lanh trong khoảnh khắc chụp. Chỉ cần hướng mặt về phía ánh sáng mềm ban ngày và thở chậm bốn nhịp, ánh phản quang giác mạc sẽ rõ nét trở lại ngay.",
+      "why_root_vi": "Ma Y Thần Tướng thiên Luận Khí Sắc viết 'khí sắc tuy hiện, diệc yếu khán thần sắc chính, nhi thần thoát sắc diệc không nhĩ': sắc mặt đẹp mà ánh mắt thiếu thần chú tâm thì vẻ tươi ngoài cũng hóa rỗng — khẳng định thứ bậc Thần luôn đứng trên Khí và Hình.",
+      "bai_duong_than_mat_60s_vi": "Bài dưỡng thần 60 giây: ngồi đối diện cửa sổ có sáng dịu, khép mắt nghỉ 20 giây để định lại ý nghĩ trước khi quay lại công việc."
     },
     {
       "card_id": "card-nt-nhanthan-13",
@@ -818,10 +818,10 @@
           }
         ]
       },
-      "primary_statement_vi": "Nét cười nơi khóe miệng đồng bộ hài hòa với cơ vòng quanh mắt, tạo cảm giác hòa khí chân thành và dễ gần. Băng Giám khẳng định dù mỗi người mang tính cách nhu hòa, phóng khoáng, ung dung hay chu toàn khác nhau, hễ giữ được sự chân thật đều rất đáng quý.",
-      "reversed_statement_vi": "Khi bạn đang mệt hoặc gượng cười nhanh cho kịp khung ảnh, độ đồng bộ giữa mắt và miệng tự nhiên sẽ giảm đi; đừng ép nét cười gượng khi không thoải mái.",
-      "why_root_vi": "Băng Giám Chương 4 tôn trọng bản tính tự nhiên chân thành thay vì ép tất cả vào một khuôn biểu cảm giống hệt nhau.",
-      "bai_duong_than_mat_60s_vi": "Bài dưỡng thần 60 giây: nghĩ tới một kỷ niệm ấm áp trong 15 giây rồi thả lỏng tự nhiên cho mắt và miệng cùng thư giãn."
+      "primary_statement_vi": "Khóe miệng cười nâng đồng bộ cùng chuyển động ấm của cơ vòng quanh mắt, tạo biểu cảm thống nhất giữa lời nói và cảm giác thật bên trong. Hòa khí chân thành này là vốn quý hàng đầu trong mọi mối quan hệ: đối tác dễ tìm thấy thiện ý hợp tác dài hạn, mâu thuẫn gia đình hạ nhiệt nhanh vì người nghe cảm nhận rõ sự tôn trọng chứ không phải nụ cười xã giao cho qua. Dù bạn thuộc mẫu điềm đạm ít nói hay hoạt bát cởi mở, giữ được nét đồng bộ chân thật này đều tạo lực hút bền vững.",
+      "reversed_statement_vi": "Khi cơ thể đã cạn pin cuối ngày, ngủ thiếu giờ hoặc phải gượng cười gấp cho kịp nhịp bấm máy, cơ vòng quanh mắt gần như đứng yên khiến độ đồng bộ mắt–miệng giảm giả tạo. Đừng bao giờ gượng ép biểu cảm vui vẻ khi lòng đang mệt; giữ nét mặt bình hòa chân thật vẫn đáng tin hơn nụ cười vội.",
+      "why_root_vi": "Băng Giám Chương 4 liệt kê bốn khí chất hoàn toàn khác nhau — từ nhu hòa, thẳng thắn, thong dong đến nhanh nhẹn — nhưng khẳng định 'giai năng thành khí' miễn sao giữ được chữ chân thành. Bài học nhân quả là sự tin cậy đến từ tính nhất quán thật tâm chứ không đòi hỏi mọi người đóng cùng một kiểu tính cách.",
+      "bai_duong_than_mat_60s_vi": "Bài dưỡng thần 60 giây: thả mềm hai gò má, nhớ lại một kỷ niệm vui nhỏ hoặc gửi một lời cảm ơn chân thành để cơ mắt và miệng đồng điệu tự nhiên."
     },
     {
       "card_id": "card-nt-nhanthan-14",
@@ -877,10 +877,10 @@
           }
         ]
       },
-      "primary_statement_vi": "Khóe miệng đang nhếch cười xã giao trong khi vùng cơ quanh mắt giữ tĩnh lạnh — cổ thư gọi đây là trạng thái tách pha giữa Tình và Thái (cười giữ kẽ hoặc tâm trí đang bận tâm việc khác). Nhận diện để tự hỏi bản thân xem lúc này mình có đang gồng giao tiếp quá mức không, tuyệt đối không phán xét người khác.",
-      "reversed_statement_vi": "Trước ống kính lạ, nhiều người rụt rè thường cười mím lịch sự mà quên thả lỏng vùng mắt khiến chỉ số đồng bộ thấp xuống tự nhiên; khi bước vào cuộc trò chuyện thật, mắt thường ấm lại ngay.",
-      "why_root_vi": "Băng Giám dùng phép đối chiếu mắt – miệng để dạy tự soi sự chân thành trong ứng xử và phòng vệ tâm lý nhất thời, hoàn toàn không dán nhãn miệt thị.",
-      "bai_duong_than_mat_60s_vi": "Bài dưỡng thần 60 giây: thả lỏng hoàn toàn nụ cười gượng, hít sâu thở ra đều rồi giữ nét mặt trung tính dễ chịu."
+      "primary_statement_vi": "Khóe miệng nhếch cười xã giao trong khi vùng cơ quanh mắt giữ tĩnh lạnh hoặc hướng nhìn tách đi, tạo độ lệch nhẹ giữa biểu cảm ngoài và tâm trạng thực. Ở đời sống bận rộn, hiện tượng này thường phát sinh khi bạn đang phải nén sự không đồng tình để giữ hòa khí, hoặc đầu óc còn vướng nỗi lo gia đình/tài chính khác chưa kịp cất. Thay vì tự trách hay vội phán xét người khác khó gần, hãy xem đây là tín hiệu nhắc bạn nói thẳng nhu cầu nghỉ ngơi hoặc đặt ranh giới lịch sự rõ ràng thay vì gồng gánh vai diễn.",
+      "reversed_statement_vi": "Trước ống kính xa lạ hay khi đang nghe hướng dẫn kỹ thuật trên màn hình, người kín đáo thường cười lịch sự theo phép lịch thiệp rồi quên thả lỏng vùng mắt, làm điểm đồng bộ giảm xuống một cách bình thường. Khi trò chuyện trực tiếp với người thân quen, nếp ấm quanh mắt thường quay lại ngay lập tức.",
+      "why_root_vi": "Băng Giám quan sát người 'đang đối thoại mà thần chợt bay đi nơi khác, giữa đám đông khen ngợi lại cười nhạt giữ kẽ' như dấu hiệu phòng vệ và giữ khoảng cách tâm lý. Đem vào tự soi hiện đại, nó giúp mỗi người nhận diện kịp lúc mình đang quá tải giao tiếp để chọn cách ứng xử thành thật mà vẫn ôn hòa.",
+      "bai_duong_than_mat_60s_vi": "Bài dưỡng thần 60 giây: bỏ ngay nụ cười xã giao gượng, hít sâu thở ra đều hai lượt rồi cho phép khuôn mặt trở về nét thư giãn trung tính dễ chịu."
     },
     {
       "card_id": "card-nt-nhanthan-15",
@@ -921,10 +921,10 @@
           }
         ]
       },
-      "primary_statement_vi": "Tổng kết thứ bậc tối cao của Nhãn Thần: Hình tĩnh chỉ chiếm 10%, Khí sắc 20%, Thần mắt 30%, còn gốc rễ quyết định tới 40% chính là Tâm niệm và việc làm tử tế hàng ngày. Tâm an thiện tự nhiên nuôi thần mắt sáng ấm qua năm tháng.",
-      "reversed_statement_vi": "Nếu lúc tự soi bạn đang thiếu ngủ, áp lực hoặc nheo mắt vì chói sáng, hãy tạm bỏ qua các con số phụ vì mọi biểu hiện nhất thời đều đổi thay theo tâm thế và sức khỏe.",
-      "why_root_vi": "Định lý cốt lõi của Thần Tướng Toàn Biên: Tướng theo Tâm sinh và đổi theo Tâm rèn luyện, khóa chặt mọi lối suy diễn định mệnh.",
-      "bai_duong_than_mat_60s_vi": "Bài dưỡng thần 60 giây: chọn một việc nhỏ tử tế hoặc một lời hỏi thăm ấm áp gửi người thân trong hôm nay."
+      "primary_statement_vi": "Quy luật tổng quát của toàn bộ Nhãn Thần đặt thứ bậc rõ rệt: đường nét tĩnh trên khuôn mặt chỉ chiếm 10%, sắc khí tuần hoàn 20%, thần thái ánh mắt 30%, và phần quyết định lớn nhất tới 40% chính là Tâm niệm cùng hành xử thực tế mỗi ngày. Khi bạn rèn được thói quen giữ lời hứa, không nói lời gây tổn thương lúc nóng giận và biết thu xếp giấc ngủ đủ, ánh mắt và thần sắc tự khắc chuyển biến ấm áp qua từng tháng năm bất chấp cấu trúc bẩm sinh thế nào.",
+      "reversed_statement_vi": "Ngay lúc bạn đang thiếu ngủ dưới sáu tiếng, chịu áp lực công việc lớn hoặc phải nheo mắt chống chói đèn, mọi chỉ số tầng dưới sẽ biến động mạnh và không đại diện cho đường dài. Hãy cất nhẹ các con số phụ sang một bên, ưu tiên giải quyết nguyên nhân gốc là nghỉ ngơi và chăm chút cách đối nhân xử thế hàng ngày.",
+      "why_root_vi": "Câu danh ngôn nổi tiếng của Ma Y Thần Tướng 'vị quan tướng mạo tiên khán tâm điền; hữu tướng vô tâm tướng tùng tâm diệt, hữu tâm vô tướng tướng tùng tâm sinh' vạch rõ định luật nhân quả tối cao: chính tâm tính và hành động tạo ra diện mạo sống động của đời người chứ không phải chiều ngược lại.",
+      "bai_duong_than_mat_60s_vi": "Bài dưỡng thần 60 giây: làm ngay một việc tử tế cụ thể hôm nay — một lời hỏi thăm ấm áp gửi người thân hoặc chủ động tháo gỡ giúp đồng đội một vướng mắc nhỏ."
     },
     {
       "card_id": "card-nt-nhanthan-16",
@@ -965,10 +965,10 @@
           }
         ]
       },
-      "primary_statement_vi": "Luật Tri Kỷ Chống Đoạn Kiến: không bao giờ nhìn đôi mắt tĩnh hay một khoảnh khắc lơ đễnh để dán nhãn người hay dở. Quan sát Nhãn Thần đúng đạo cổ nhân là soi lại sự bình tĩnh của chính mình và rèn cách ứng xử khéo léo, giữ chữ tín lâu dài.",
-      "reversed_statement_vi": "Ánh sáng xấu, mệt mỏi hay tật khúc xạ mắt dễ đánh lừa cảm quan thị giác ngay tức khắc; vì thế luôn lấy hành vi nhất quán qua nhiều việc thật làm thước đo cao nhất.",
-      "why_root_vi": "Tuân Tử trong thiên Phi Tướng đặt phương pháp hành động và tấm lòng cao hơn vạn lần hình dáng bề ngoài.",
-      "bai_duong_than_mat_60s_vi": "Bài dưỡng thần 60 giây: ghi xuống 1 ưu điểm thật của bản thân hoặc việc bạn làm tốt tuần này để giữ tâm thế vững vàng."
+      "primary_statement_vi": "Nguyên tắc Tri Kỷ Chống Đoạn Kiến khẳng định không ai có quyền lấy một bức ảnh đôi mắt tĩnh hay một giây lơ đễnh mệt mỏi để gán nhãn hay dở cho cuộc đời người khác. Đọc Nhãn Thần đúng tinh thần cổ học là để tự soi mức độ tĩnh tâm của chính mình trong các thời điểm áp lực, biết lúc nào cần lùi lại nghỉ mắt trước khi ký kết hay tranh luận, và rèn thói quen đối xử công bằng, nhất quán giữa lời nói với việc làm dài lâu.",
+      "reversed_statement_vi": "Điều kiện ánh sáng phòng kém, góc nhìn camera lệch, tật khúc xạ cận viễn hay mệt mỏi cơ thể dễ làm sai lệch ấn tượng thị giác chỉ trong tích tắc. Bởi vậy, chuẩn đo đáng tin duy nhất về phẩm chất một con người luôn là chuỗi hành vi thực tế kiên định qua nhiều biến cố.",
+      "why_root_vi": "Tuân Tử trong thiên Phi Tướng tổng kết bất hủ 'cố tướng hình bất như luận tâm, luận tâm bất như trạch thuật': xem hình dáng không bằng xét lòng dạ, xét lòng dạ tốt thôi vẫn chưa bằng chọn đúng phương pháp hành động hợp đạo và có kỷ luật thực thi mỗi ngày.",
+      "bai_duong_than_mat_60s_vi": "Bài dưỡng thần 60 giây: viết xuống một việc làm có kỷ luật mà bạn đã giữ tốt trong tuần này để củng cố niềm tin tự chủ vào hành động thực tế."
     }
   ]
 }
