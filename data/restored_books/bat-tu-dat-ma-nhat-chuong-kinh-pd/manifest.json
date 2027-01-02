@@ -1,0 +1,30 @@
+{
+  "book_id": "bat-tu-dat-ma-nhat-chuong-kinh-pd",
+  "subject_id": "bat_tu",
+  "subject": "bat_tu",
+  "school": "bat_tu",
+  "title_vi": "Thần Cơ Diệu Toán Đạt Ma Nhất Chưởng Kinh (Lục Đạo Thần Số · 12 Cung)",
+  "title_orig": "Than Co Dieu Toan Dat Ma Nhat Chuong Kinh (Duong Nhat Hanh Thien Su de)",
+  "author": "Đề danh Đường Nhất Hành Thiền Sư (phạm vi công cộng cổ bản)",
+  "author_vi": "Truyền bản Đạt Ma Nhất Chưởng Kinh đề danh Đường Nhất Hành Thiền Sư",
+  "year": "Cổ bản truyền đời (trước thế kỷ XIX)",
+  "era_vi": "Đường – Minh – Thanh (Lục Đạo 12 Cung Bàn Tay)",
+  "source_edition": "Thần Cơ Diệu Toán Đạt Ma Nhất Chưởng Kinh (730 dòng sạch Wikisource)",
+  "source_url": "https://zh.wikisource.org/wiki/%E7%A5%9E%E6%A9%9F%E5%A6%99%E7%AE%97%E9%81%94%E6%91%A9%E4%B8%80%E6%8E%8C%E7%B6%93",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "language": "vi",
+  "language_orig": "lzh",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang tiếng Việt chuẩn học thuật từ nguyên bản phạm vi công cộng Thần Cơ Diệu Toán Nhất Chưởng Kinh đề danh Đường Nhất Hành Thiền Sư: 730 dòng sạch chia 4 phần, đạt 10.926 ký tự thô, 10.926 bỏ thẻ, 10.926 không khoảng trắng và 9.099 chữ Hán (toàn bộ 9.099 chữ thuộc lớp thông dụng với 955 mặt chữ riêng, 0 chữ mở rộng nhóm A, 0 mở rộng nhóm B hoặc G). Trình bày đầy đủ phép bấm bàn tay Nam thuận Nữ nghịch qua Niên – Nguyệt – Nhật – Thời trên 12 cung Lục Đạo (Phật, Quỷ, Nhân, Súc, Tu La, Tiên), luật trùng lặp trong Thập Nhị Tinh Tổng Luận, thơ đoán 12 tháng sinh, 30 ngày sinh, 12 giờ sinh ba khắc Sơ – Trung – Mạt, Tổng Luận Bát tự, Luận Đắc Bệnh (ngày Mộ Ngũ mệnh và sáu tượng Lộc – Mã), cùng trọn phần Tạp Luận (Tiểu nhi quan sát, Đào Hoa, Lục Hại, Tam cục giờ sinh, Thập Thức năm tháng và biến thể Lục Tinh trị nhật cuối quyển), bảo lưu trung thực các dấu vết bản số hóa cổ tại dòng 544, 562, 572, 678, 692 và 696.",
+  "bytes_utf8": 42087
+}
