@@ -6,7 +6,6 @@ nguyên văn trong "câu khác" của chính cung đó, kèm lý do.
 """
 from __future__ import annotations
 
-import math
 import re
 
 from engine.tinh_hoa.dong_dang import gom
@@ -217,10 +216,10 @@ def _noi_ve_sao(loi: str, sao: str, cung: str) -> bool:
 
 def _tuoi_tre_em(la_so: dict) -> int | None:
     """Trả tuổi mụ khi lá số thuộc trẻ em (< 18) để khóa nội dung người lớn; ngược lại None."""
-    from engine.tinh_hoa.lens_0060 import xac_dinh_thau_kinh
+    from engine.tinh_hoa.lens_0060 import _la_so_huu_han, xac_dinh_thau_kinh
 
     t = xac_dinh_thau_kinh(la_so).get("tuoi_mu")
-    if isinstance(t, (int, float)) and not isinstance(t, bool) and math.isfinite(t) and 0 < t < 18:
+    if _la_so_huu_han(t) and 0 < t < 18:
         return int(t)
     return None
 
@@ -231,10 +230,16 @@ def _gom_cau(
     *,
     gender: str | None = None,
     tuoi_mu: int | None = None,
+    tuoi_duong: int | float | None = None,
 ) -> tuple[list[dict], list[dict], list[dict]]:
     """(câu chính, câu để riêng, câu phiên âm chỉ dùng làm chứng cho ý nhiều sách cùng nói)."""
-    from engine.tinh_hoa.lens_0060 import khop_gioi_va_tuoi_0060, loc_cau_theo_gioi_tuoi_0060
+    from engine.tinh_hoa.lens_0060 import (
+        _la_tuoi_tre_em_duong,
+        khop_gioi_va_tuoi_0060,
+        loc_cau_theo_gioi_tuoi_0060,
+    )
 
+    khoa_tre = tuoi_mu is not None or _la_tuoi_tre_em_duong(tuoi_duong)
     ra, thay, lam_chung = [], [], []
     khac: list[dict] = []
     da: set[int] = set()
@@ -244,9 +249,9 @@ def _gom_cau(
         da.add(a["atom_id"])
         goc = a.get("nguyen_van") or a.get("source_quote") or ""
         sq = a.get("source_quote") or ""
-        if tuoi_mu is not None and not (
-            khop_gioi_va_tuoi_0060(goc, gender, tuoi_mu)
-            and (not sq or sq == goc or khop_gioi_va_tuoi_0060(sq, gender, tuoi_mu))
+        if khoa_tre and not (
+            khop_gioi_va_tuoi_0060(goc, gender, tuoi_mu, tuoi_duong)
+            and (not sq or sq == goc or khop_gioi_va_tuoi_0060(sq, gender, tuoi_mu, tuoi_duong))
         ):
             continue
         if a.get("vi_rieng") in ("loi_che", "chuyen_rieng", "tu_hai"):       # giữ, nhưng để riêng, không trộn vào lời tả người (ADR-0029, 0038)
@@ -260,15 +265,15 @@ def _gom_cau(
         phien_am = a.get("book_corpus_id") == PHIEN_AM      # âm Hán Việt: với người đọc hôm nay câu nào cũng là phú cổ
         if phien_am and ve == "nguoi":                      # vẫn làm chứng cho ý nhiều sách cùng nói (ADR-0019)
             chung_loi = de_doc(a.get("source_quote") or "")
-            if tuoi_mu is not None:
-                chung_loi = loc_cau_theo_gioi_tuoi_0060(chung_loi, gender, tuoi_mu)
+            if khoa_tre:
+                chung_loi = loc_cau_theo_gioi_tuoi_0060(chung_loi, gender, tuoi_mu, tuoi_duong)
             if chung_loi:
                 lam_chung.append({"loi": chung_loi, "nguon": [_nguon(a, phai)], "chua_chac": a.get("khop_ghi_chu") or "",
                                   "muon": muon, "sao": vi_star(sao), "atom_id": a["atom_id"], "nhan": nhan_loi(a)})
         if phien_am or ve != "nguoi":               # chỉ nói cách xem, hay phú cổ: người ngoài nghề không rút ra được gì về mình
             khac.append({"vi": "phu_co" if phien_am or ve != "nghe" else "cach_xem", "nguyen_van": goc, "nguon": _nguon(a, phai), "nhan": nhan_loi(a), "atom_id": a["atom_id"]})
             continue
-        loi = loc_cau_theo_gioi_tuoi_0060(de_doc(a.get("source_quote") or ""), gender, tuoi_mu)
+        loi = loc_cau_theo_gioi_tuoi_0060(de_doc(a.get("source_quote") or ""), gender, tuoi_mu, tuoi_duong)
         if not loi:
             continue
         tu = _tu(loi)
@@ -298,9 +303,13 @@ def muoi_hai_cung(per_palace: dict, la_so: dict, la: dict, nguyet_do: dict | Non
     """`per_palace` của lớp 3 (đã lọc theo lá), `la_so` = la_so_input, `la` = lá dạng máy đối chiếu,
     `nguyet_do` = {cung: [(sao, ý)]} các ý Nguyệt Đồ đúng lá (ADR-0019),
     `sach_bang` = {cung: [(sao, ý)]} lời các sách đã chép thành bảng điều kiện: Toàn Thư dịch từ chữ Hán, Tân Biên (ADR-0029, 0030)."""
+    from engine.tinh_hoa.lens_0060 import xac_dinh_thau_kinh
+
     fn_to_chi = la_so.get("fn_to_chi") or {}
     chinh = la_so.get("chinh_tinh_per_palace") or {}
+    tk_0060 = xac_dinh_thau_kinh(la_so)
     tuoi_mu_tre = _tuoi_tre_em(la_so)
+    tuoi_duong_tre = la_so.get("tuoi_duong") if tk_0060.get("la_tre_em") else None
     ra = []
     for cung, noi_ve, tu_soi in CUNG:
         chi = fn_to_chi.get(cung)
@@ -332,10 +341,12 @@ def muoi_hai_cung(per_palace: dict, la_so: dict, la: dict, nguyet_do: dict | Non
         cac += [(y, "nguyet_do_so_menh", s, False) for s, y in (nguyet_do or {}).get(cung) or []]
         if cung != "menh" and (sach_bang or {}).get(cung):     # đã có lời dịch từ chữ Hán thì thôi bản phiên âm của đúng những trang ấy
             cac = [x for x in cac if not (x[0].get("book_corpus_id") == PHIEN_AM and (x[0].get("page_start") or 0) in TRANG_QUYEN_3)]
-        cau, khac, lam_chung = _gom_cau(cac, cung, gender=la_so.get("gender"), tuoi_mu=tuoi_mu_tre)
+        cau, khac, lam_chung = _gom_cau(
+            cac, cung, gender=la_so.get("gender"), tuoi_mu=tuoi_mu_tre, tuoi_duong=tuoi_duong_tre,
+        )
         ra.append({"cung": cung, "ten": vi_palace(cung), "noi_ve": noi_ve, "chi": chi, "sao": [vi_star(s) for s in sao],
                    "muon_sao": bool(muon_tu), "nhac": NHAC.get(cung, ""),
-                   "dong_dang": gom(cau + lam_chung, cung, la, chi, tuoi_mu=tuoi_mu_tre),
+                   "dong_dang": gom(cau + lam_chung, cung, la, chi, tuoi_mu=tuoi_mu_tre, tuoi_duong=tuoi_duong_tre),
                    "doi_thuong": _tao_doi_thuong(cung, noi_ve, sao, bool(muon_tu)),
                    "hinh_tuong": lay_hinh_tuong_sao(TEN_VN.get(sao[0], "")) if sao else None,
                    "cau": cau, "hien": SO_CAU_HIEN,

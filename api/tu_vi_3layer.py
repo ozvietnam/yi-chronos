@@ -296,9 +296,10 @@ async def render_from_birth(birth: BirthInput) -> dict:
             vong_sao_per_palace[chi].append(sao)
 
     # Việc 3 — đại vận hiện tại (BIẾN): tuổi mụ → cycle đang đi, cung vận = "Mệnh 10 năm"
-    from engine.tu_vi.from_birth import tuoi_mu as _tuoi_mu
+    from engine.tu_vi.from_birth import tuoi_duong as _tuoi_duong, tuoi_mu as _tuoi_mu
     birth_year = validated_dt.year
     age_mu = _tuoi_mu(birth_dt, timezone=tz_name)  # theo năm ÂM LỊCH, không theo năm dương
+    age_duong = _tuoi_duong(birth_dt, timezone=tz_name)  # khóa an toàn < 18 cho thấu kính 0060
     dai_van_hien_tai = None
     cur = next((dv for dv in (ls.get("dai_van") or [])
                 if dv["start_age"] <= age_mu <= dv["end_age"]), None)
@@ -326,6 +327,7 @@ async def render_from_birth(birth: BirthInput) -> dict:
         "cuc_name": ls.get("cuc_name", ""),
         "gender": "M" if birth.gender == "nam" else "F",
         "birth_year": birth_year,  # năm dương lịch — LLM KHÔNG được tự suy (vá bịa 1976)
+        "tuoi_duong": age_duong,
         "chinh_tinh_per_palace": chinh_tinh_per_palace,
         "phu_tinh_per_palace": phu_tinh_per_palace,
         "tu_hoa": tu_hoa_summary,
@@ -411,8 +413,10 @@ async def render_from_birth(birth: BirthInput) -> dict:
     ):
         if pub_key in result:
             result[pub_key] = sanitize_tu_vi_3layer_public(result[pub_key])
-    if isinstance(result.get("la_so_input"), dict) and "cach_sach" in result["la_so_input"]:
-        result["la_so_input"]["cach_sach"] = sanitize_tu_vi_3layer_public(result["la_so_input"]["cach_sach"])
+    if isinstance(result.get("la_so_input"), dict):
+        result["la_so_input"].pop("tuoi_duong", None)
+        if "cach_sach" in result["la_so_input"]:
+            result["la_so_input"]["cach_sach"] = sanitize_tu_vi_3layer_public(result["la_so_input"]["cach_sach"])
     return result
 
 

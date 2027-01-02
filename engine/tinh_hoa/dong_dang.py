@@ -203,13 +203,19 @@ def _hop(md: str, sao: str | None, la: dict, chi: str, bo_sang_toi: bool = False
     return khop(_doc(md), la, sao_chinh=sao, chi_goc=o)[0] == KHOP
 
 
-def _dung_gioi(md: str, cung: str, la: dict, tuoi_mu: int | None = None) -> bool:
-    """Lời riêng cho nam / nữ mệnh (kèm khóa tuổi nếu truyền `tuoi_mu`); và ở cung Phu Thê, tách lời vợ/chồng."""
-    g = la.get("gioi")
-    if g or tuoi_mu is not None:
-        from engine.tinh_hoa.lens_0060 import khop_gioi_va_tuoi_0060
+def _dung_gioi(
+    md: str,
+    cung: str,
+    la: dict,
+    tuoi_mu: int | None = None,
+    tuoi_duong: int | float | None = None,
+) -> bool:
+    """Lời riêng cho nam / nữ mệnh (kèm khóa tuổi `tuoi_mu`/`tuoi_duong`); và ở cung Phu Thê, tách lời vợ/chồng."""
+    from engine.tinh_hoa.lens_0060 import _la_tuoi_tre_em_duong, khop_gioi_va_tuoi_0060
 
-        if not khop_gioi_va_tuoi_0060(md, g, tuoi_mu):
+    g = la.get("gioi")
+    if g or tuoi_mu is not None or _la_tuoi_tre_em_duong(tuoi_duong):
+        if not khop_gioi_va_tuoi_0060(md, g, tuoi_mu, tuoi_duong):
             return False
     if not g:
         return True
@@ -232,27 +238,42 @@ def _doan(loi: str) -> list[tuple[str, str]]:
     return ra
 
 
-def gom(cau: list[dict], cung: str, la: dict, chi: str, *, tuoi_mu: int | None = None) -> list[dict]:
+def gom(
+    cau: list[dict],
+    cung: str,
+    la: dict,
+    chi: str,
+    *,
+    tuoi_mu: int | None = None,
+    tuoi_duong: int | float | None = None,
+) -> list[dict]:
     """[{y, phai, trich, vi_sao, khac}]: ý có từ hai phái trở lên cùng nói, hoặc hai phái nói trái nhau. Nhiều phái nhất đứng trước."""
-    from engine.tinh_hoa.lens_0060 import khop_gioi_va_tuoi_0060
+    from engine.tinh_hoa.lens_0060 import _la_tuoi_tre_em_duong, khop_gioi_va_tuoi_0060
 
     trai = dict(Y.get(cung, []))
     g = la.get("gioi")
+    khoa_tre = tuoi_mu is not None or _la_tuoi_tre_em_duong(tuoi_duong)
     theo: dict[str, dict[str, dict]] = {}
     for c in cau:
         if c["chua_chac"] or c["muon"]:
             continue
         for y, doan in c.get("y_dong") or ():       # Toàn Thư quyển 3: từng câu đã xếp tay và đã xét điều kiện (ADR-0030)
-            if tuoi_mu is not None and not (khop_gioi_va_tuoi_0060(y, g, tuoi_mu) and khop_gioi_va_tuoi_0060(doan, g, tuoi_mu)):
+            if khoa_tre and not (
+                khop_gioi_va_tuoi_0060(y, g, tuoi_mu, tuoi_duong)
+                and khop_gioi_va_tuoi_0060(doan, g, tuoi_mu, tuoi_duong)
+            ):
                 continue
             for n in c["nguon"]:
                 theo.setdefault(y, {}).setdefault(_goc_phai(n), {"loi": doan, "nguon": n, "atom_id": c["atom_id"], "sao": c["sao"], "nhan": ""})
         for md, ca_doan in _doan(c["loi"]):
             ys = _bang().get((cung, md))
             for y, chac in ys or ():
-                if tuoi_mu is not None and not (khop_gioi_va_tuoi_0060(y, g, tuoi_mu) and khop_gioi_va_tuoi_0060(ca_doan, g, tuoi_mu)):
+                if khoa_tre and not (
+                    khop_gioi_va_tuoi_0060(y, g, tuoi_mu, tuoi_duong)
+                    and khop_gioi_va_tuoi_0060(ca_doan, g, tuoi_mu, tuoi_duong)
+                ):
                     continue
-                if not _dung_gioi(md, cung, la, tuoi_mu=tuoi_mu):
+                if not _dung_gioi(md, cung, la, tuoi_mu=tuoi_mu, tuoi_duong=tuoi_duong):
                     continue
                 # Nguyệt Đồ đã đối chiếu từng nhánh ở `nguyet_do.py`, không cần đọc lại điều kiện từ chữ.
                 if not (c["nguon"][0].startswith("Nguyệt Đồ") or _hop(ca_doan, _MA_SAO.get(c["sao"]), la, chi, chac, _sach_sang(c["nguon"][0]))):

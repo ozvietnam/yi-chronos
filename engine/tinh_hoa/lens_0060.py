@@ -83,17 +83,42 @@ _PHONG_KIEN_CAM = re.compile(
 )
 
 # Khóa lệch lứa tuổi theo trẻ em < 18 và 4 nhóm trưởng thành decisions/0060.
+_S = r"[\s\-\u2013\u2014]+"
+
+# Miễn trừ đúng các cụm danh từ chỉ thân phận học sinh/con cái, tránh lọt "bỏ học sinh con sớm"
+# hay "phụ nữ sinh con một".
+_MIEN_TRU_SINH_CON = re.compile(
+    rf"\b(?<!bỏ[\s\-\u2013\u2014])(?<!phụ[\s\-\u2013\u2014])"
+    rf"(?:học|nam|nữ){_S}sinh{_S}con{_S}(?:nhà|ngoan|một)\b",
+    re.I,
+)
+
 _LECH_TUOI: dict[str, re.Pattern[str]] = {
     "tre_em": re.compile(
-        r"\b(?:hôn\s+nhân|kết\s+hôn|ngoại\s+tình|ly\s+hôn|ly\s+dị|cưới\s+muộn|cưới\s+sớm|"
-        r"lấy\s+vợ|lấy\s+chồng|đời\s+vợ|đời\s+chồng|tái\s+giá|tái\s+hôn|bạn\s+đời|người\s+hôn\s+phối|vợ\s+chồng|"
-        r"t[ìỳ]\s+thiếp|thứ\s+thất|thê\s+thiếp|vợ\s+bé|vợ\s+lẽ|vợ\s+nhỏ|vợ\s+cả|tình\s+nhân|nhân\s+tình|bồ\s+bịch|tiểu\s+tam|"
-        r"dâm\s+dật|dâm\s+loạn|dâm\s+đãng|sắc\s+dục|dục\s+tình|xướng\s+k[ĩỹ]|thất\s+tiết|"
-        r"nghỉ\s+hưu|hưu\s+trí|về\s+già|tuổi\s+già|xế\s+chiều|xế\s+bóng|chăm\s+cháu|"
-        r"con\s+cháu\s+sum\s+vầy|tiền\s+mãn\s+kinh|mãn\s+kinh|bầu\s+bí|sinh\s+nở|sinh\s+con|có\s+con\s+riêng|"
-        r"thai\s+sản|phòng\s+the|tình\s+dục|chuyện\s+giường\s+chiếu|"
-        r"tự\s+tử|tự\s+sát|chết\s+non|"
-        r"vãn\s+niên|văn\s+niên|tuổi\s+trung\s+niên)\b",
+        r"\b(?:"
+        rf"hôn{_S}nhân|kết{_S}hôn|ngoại{_S}tình|l[iy]{_S}hôn|l[iy]{_S}dị|l[iy]{_S}thân|"
+        rf"cưới{_S}muộn|cưới{_S}sớm|từ{_S}hôn|tảo{_S}hôn|ép{_S}duyên|"
+        rf"yên{_S}bề{_S}gia{_S}thất|thành{_S}gia{_S}lập{_S}thất|"
+        rf"vợ{_S}ch[ồổ]ng|phu{_S}thê|người{_S}hôn{_S}phối|(?:góa|goá){_S}(?:chồng|vợ)|"
+        rf"lấy{_S}vợ|lấy{_S}chồng|đời{_S}vợ|đời{_S}chồng|tái{_S}giá|tái{_S}hôn|bạn{_S}đời|"
+        rf"t[ìỳ]{_S}thiếp|thứ{_S}thất|thê{_S}thiếp|vợ{_S}(?:bé|lẽ|cả|hai|nhỏ)|"
+        rf"chồng{_S}vũ{_S}phu|khắc{_S}phu|khắc{_S}thê|thất{_S}tiết|"
+        rf"nhân{_S}tình|tình{_S}nhân|người{_S}tình|bồ{_S}bịch|bồ{_S}nhí|tiểu{_S}tam|"
+        rf"tình{_S}một{_S}đêm|đào{_S}hoa|đa{_S}tình|lăng{_S}nhăng|trăng{_S}hoa|"
+        rf"dâm{_S}dật|dâm{_S}loạn|dâm{_S}đãng|dâm{_S}ô|gian{_S}dâm|tư{_S}thông|mại{_S}dâm|hiếp{_S}dâm|"
+        rf"sắc{_S}dục|dục{_S}tình|tửu{_S}sắc|xướng{_S}k[ĩỹ]|"
+        rf"ân{_S}ái|chăn{_S}gối|phòng{_S}the|tình{_S}dục|chuyện{_S}giường{_S}chiếu|"
+        rf"bầu{_S}bí|có{_S}bầu|mang{_S}thai|có{_S}thai|s[ảẩ]y{_S}thai|phá{_S}thai|thai{_S}sản|"
+        rf"hiếm{_S}muộn|vô{_S}sinh|sinh{_S}nở|sinh{_S}hạ|đẻ{_S}con|có{_S}con{_S}riêng|"
+        rf"sinh{_S}con(?!{_S}số\b)|"
+        rf"tự{_S}tử|tự{_S}sát|tự{_S}làm{_S}hại{_S}bản{_S}thân|nghĩ{_S}quẩn|"
+        rf"chết{_S}non|chết{_S}yểu|yểu{_S}mệnh|đoản{_S}thọ|"
+        rf"vỡ{_S}nợ|phá{_S}sản|nợ{_S}nần|thế{_S}chấp|cờ{_S}bạc|cá{_S}độ|"
+        rf"tù{_S}tội|ngồi{_S}tù|hình{_S}ngục|lừa{_S}đảo|mưu{_S}hại|"
+        rf"nghỉ{_S}hưu|hưu{_S}trí|về{_S}già|tuổi{_S}già|xế{_S}chiều|xế{_S}bóng|chăm{_S}cháu|"
+        rf"con{_S}cháu{_S}sum{_S}vầy|tiền{_S}mãn{_S}kinh|mãn{_S}kinh|"
+        rf"hậu{_S}vận|vãn{_S}niên|văn{_S}niên|tuổi{_S}trung{_S}niên"
+        r")\b",
         re.I,
     ),
     "khoi_lap": re.compile(
@@ -318,6 +343,19 @@ def _parse_birth_year(raw: object) -> int | None:
     return None
 
 
+def _la_so_huu_han(val: object) -> bool:
+    """True nếu `val` là int/float hữu hạn (không bool, tránh `OverflowError` với int cực lớn)."""
+    return (
+        isinstance(val, (int, float))
+        and not isinstance(val, bool)
+        and (not isinstance(val, float) or math.isfinite(val))
+    )
+
+
+def _la_tuoi_tre_em_duong(tuoi_duong: object) -> bool:
+    return _la_so_huu_han(tuoi_duong) and 0 <= tuoi_duong < 18
+
+
 def xac_dinh_thau_kinh(la_so: dict, nam_xem: int = NAM_XEM_MAC_DINH) -> dict:
     """Trả về gói `thau_kinh_0060` cá nhân hóa từ `la_so_input` (0 câu hỏi phụ)."""
     nam_so = int(nam_xem)
@@ -325,20 +363,17 @@ def xac_dinh_thau_kinh(la_so: dict, nam_xem: int = NAM_XEM_MAC_DINH) -> dict:
     dv = la_so.get("dai_van_hien_tai") or {}
     tuoi_mu_raw = dv.get("age_mu")
     tuoi_mu: int | None = None
-    if (
-        isinstance(tuoi_mu_raw, (int, float))
-        and not isinstance(tuoi_mu_raw, bool)
-        and math.isfinite(tuoi_mu_raw)
-        and tuoi_mu_raw > 0
-    ):
+    if _la_so_huu_han(tuoi_mu_raw) and tuoi_mu_raw > 0:
         tuoi_mu = int(tuoi_mu_raw)
     else:
         by = _parse_birth_year(la_so.get("birth_year"))
         if by is not None and 1900 <= by <= nam_so:
             tuoi_mu = nam_so - by + 1
 
-    co_du_lieu_tuoi = tuoi_mu is not None
-    nhom = nhom_tuoi_0060(tuoi_mu)
+    la_tre_em_duong = _la_tuoi_tre_em_duong(la_so.get("tuoi_duong"))
+    co_du_lieu_tuoi = tuoi_mu is not None or la_tre_em_duong
+    la_tre_em = la_tre_em_duong or (tuoi_mu is not None and tuoi_mu < 18)
+    nhom = "chung" if la_tre_em else nhom_tuoi_0060(tuoi_mu)
     g_norm = norm_gender(la_so.get("gender"), default="")
     if g_norm == "nữ":
         gioi, xung_ho, goi_key = "nu", "chị", "nu"
@@ -349,7 +384,7 @@ def xac_dinh_thau_kinh(la_so: dict, nam_xem: int = NAM_XEM_MAC_DINH) -> dict:
 
     nhip = _nhip_nam_xem(la_so.get("chi"), nam_so) if co_du_lieu_tuoi else ""
 
-    if co_du_lieu_tuoi and tuoi_mu < 18:
+    if la_tre_em:
         khoang, ten_gd = "Dưới 18 tuổi", "Khởi lập sớm"
         ba_diem = [
             "Thế mạnh bẩm sinh nổi bật giúp bé học nhanh theo đúng tính nết",
@@ -396,7 +431,8 @@ def xac_dinh_thau_kinh(la_so: dict, nam_xem: int = NAM_XEM_MAC_DINH) -> dict:
         "loi_ich_2027": loi_ich,
         "nuoc_di_tuan_nay": nuoc_di,
         "tieu_de_4_the": tieu_de,
-        "tu_dong_phong_chu": bool(co_du_lieu_tuoi and tuoi_mu >= 56),
+        "tu_dong_phong_chu": bool(not la_tre_em and tuoi_mu is not None and tuoi_mu >= 56),
+        "la_tre_em": la_tre_em,
     }
 
 
@@ -419,22 +455,24 @@ def _la_menh_de_hop_le(cau: str, g_norm: str, nhom_tuoi: str | None) -> bool:
             return False
 
     if nhom_tuoi and nhom_tuoi in _LECH_TUOI:
-        if _LECH_TUOI[nhom_tuoi].search(cau):
+        cau_tuoi = _MIEN_TRU_SINH_CON.sub(" ", cau) if nhom_tuoi == "tre_em" else cau
+        if _LECH_TUOI[nhom_tuoi].search(cau_tuoi):
             return False
     return True
 
 
-def _chuan_hoa_dau_vao(cau: str, gender: str | None, tuoi_mu: int | None) -> tuple[str, str, str | None]:
+def _chuan_hoa_dau_vao(
+    cau: str,
+    gender: str | None,
+    tuoi_mu: int | float | None,
+    tuoi_duong: int | float | None = None,
+) -> tuple[str, str, str | None]:
     s = unicodedata.normalize("NFC", str(cau or "")).strip()
     g_norm = norm_gender(gender, default="")
+    if _la_tuoi_tre_em_duong(tuoi_duong):
+        return s, g_norm, "tre_em"
     nhom: str | None = None
-    if (
-        tuoi_mu is not None
-        and isinstance(tuoi_mu, (int, float))
-        and not isinstance(tuoi_mu, bool)
-        and math.isfinite(tuoi_mu)
-        and tuoi_mu > 0
-    ):
+    if _la_so_huu_han(tuoi_mu) and tuoi_mu > 0:
         t_int = int(tuoi_mu)
         if t_int < 18:
             nhom = "tre_em"
@@ -447,10 +485,11 @@ def _chuan_hoa_dau_vao(cau: str, gender: str | None, tuoi_mu: int | None) -> tup
 def khop_gioi_va_tuoi_0060(
     cau: str,
     gender: str | None = None,
-    tuoi_mu: int | None = None,
+    tuoi_mu: int | float | None = None,
+    tuoi_duong: int | float | None = None,
 ) -> bool:
     """Khóa cứng câu/mệnh đề lệch giới tính, lệch lứa tuổi hoặc còn từ đầy tớ phong kiến."""
-    s, g_norm, nhom = _chuan_hoa_dau_vao(cau, gender, tuoi_mu)
+    s, g_norm, nhom = _chuan_hoa_dau_vao(cau, gender, tuoi_mu, tuoi_duong)
     return _la_menh_de_hop_le(s, g_norm, nhom)
 
 
@@ -464,10 +503,11 @@ _CAU_MO_COI = re.compile(
 def loc_cau_theo_gioi_tuoi_0060(
     doan: str,
     gender: str | None = None,
-    tuoi_mu: int | None = None,
+    tuoi_mu: int | float | None = None,
+    tuoi_duong: int | float | None = None,
 ) -> str:
     """Lọc theo từng câu để bỏ đúng câu lệch giới/lệch tuổi/đầy tớ mà vẫn giữ phần trung tính hữu ích."""
-    s, g_norm, nhom = _chuan_hoa_dau_vao(doan, gender, tuoi_mu)
+    s, g_norm, nhom = _chuan_hoa_dau_vao(doan, gender, tuoi_mu, tuoi_duong)
     if not s:
         return ""
     if _la_menh_de_hop_le(s, g_norm, nhom):

@@ -207,3 +207,163 @@ def test_lop_1_dua_cai_toi_len_dau_va_khong_lap_tien_to_nam():
     assert "Một việc áp dụng ngay tuần này" in l1
     for cam in ("Bậc tuổi", "Can = Chi", "KHÔNG", "→", "vòng Thái Tuế", "định mệnh", "tam phương tứ chính", "Tứ Hóa", "hóa Kỵ"):
         assert cam not in l1, cam
+
+
+def test_khoa_tre_em_day_du_bien_the_va_tranh_duong_tinh_gia():
+    """Hậu PR #2301: chặn trọn 50 cụm nhạy cảm (NFC/NFD/gạch nối, kể cả gender=None) & tránh bắt nhầm."""
+    cum_nhay_cam = [
+        # Hôn nhân / gia thất
+        "vợ chồng", "vợ chổng", "phu thê", "người hôn phối", "yên bề gia thất", "thành gia lập thất",
+        "góa chồng", "goá chồng", "góa vợ", "ly thân", "li thân", "li hôn", "ly hôn",
+        "li dị", "ly dị", "từ hôn", "tảo hôn", "ép duyên", "đào hoa", "đa tình",
+        "lăng nhăng", "trăng hoa", "vợ cả", "vợ hai", "vợ nhỏ", "chồng vũ phu", "khắc phu", "khắc thê",
+        "thất tiết", "tình nhân", "người tình", "bồ nhí", "tình một đêm",
+        # Tình dục / sinh sản
+        "ân ái", "chăn gối", "gian dâm", "tư thông", "dâm ô", "mại dâm", "hiếp dâm", "tửu sắc",
+        "có bầu", "sảy thai", "sẩy thai", "phá thai", "mang thai", "có thai", "hiếm muộn",
+        "vô sinh", "sinh hạ", "đẻ con", "sinh nở", "phụ nữ sinh con", "phụ nữ sinh con một",
+        # Tự hại / đoản thọ / hậu vận
+        "yểu mệnh", "đoản thọ", "chết yểu", "nghĩ quẩn", "tự làm hại bản thân", "hậu vận",
+        # Tài chính / nợ / cờ bạc / tù tội
+        "vỡ nợ", "phá sản", "nợ nần", "thế chấp", "cờ bạc", "cá độ",
+        "tù tội", "ngồi tù", "hình ngục", "lừa đảo", "mưu hại",
+    ]
+    for cum in cum_nhay_cam:
+        cau = f"Dễ {cum} trong năm tới."
+        assert not khop_gioi_va_tuoi_0060(cau, gender=None, tuoi_mu=10), f"Lọt NFC: {cum}"
+        assert not khop_gioi_va_tuoi_0060(unicodedata.normalize("NFD", cau), gender=None, tuoi_mu=10), f"Lọt NFD: {cum}"
+
+    for bien_the in (
+        "Dễ kết-hôn sớm.",
+        "Dễ kết\u2013hôn sớm.",
+        "Dễ kết\u2014hôn sớm.",
+        "Chuyện vợ-chồng không hợp.",
+        "Tránh ngoại-tình.",
+        "Nguy cơ tự-làm-hại-bản-thân.",
+        "Có dấu hiệu cờ-bạc và hình-ngục.",
+        "Sinh-con ngoài ý muốn.",
+        "Dễ phát sinh con ngoài ý muốn.",
+        "Dễ phát sinh con gái.",
+        "Khi còn đi học bỏ học sinh con sớm.",
+        "Bỏ học sinh con một mình rất cực.",
+        "Hay bị lừa đảo, mưu hại.",
+        "Dễ bị dụ lừa đảo để mưu sinh.",
+        unicodedata.normalize("NFD", "Chuyện vợ-chồng, dễ kết\u2013hôn sớm."),
+    ):
+        assert not khop_gioi_va_tuoi_0060(bien_the, gender=None, tuoi_mu=10), bien_the
+
+    assert (
+        loc_cau_theo_gioi_tuoi_0060("Bé thích đọc sách. Dễ kết-hôn sớm.", gender=None, tuoi_mu=10)
+        == "Bé thích đọc sách."
+    )
+
+    # Tránh dương tính giả với "học sinh con", "nam sinh con", "nữ sinh con", "phát sinh con số"
+    for an_toan in (
+        "Học sinh con nhà nghèo vượt khó học giỏi.",
+        "Nam sinh con một trong gia đình hiếu học.",
+        "Nữ sinh con nhà giáo yêu thích văn học.",
+        "Khi làm toán dễ phát sinh con số sai lệch.",
+        "Gương học-sinh con ngoan trò giỏi.",
+        "Tránh phát sinh-con-số ảo trong bài.",
+    ):
+        assert khop_gioi_va_tuoi_0060(an_toan, gender=None, tuoi_mu=10), f"Chặn nhầm: {an_toan}"
+
+    # Không hồi quy lên 4 nhóm người lớn (>= 18)
+    assert khop_gioi_va_tuoi_0060("Vợ chồng nên lắng nghe nhau để giữ bền lâu.", gender="M", tuoi_mu=22)
+    assert khop_gioi_va_tuoi_0060("Chuyện sinh nở cần chuẩn bị sức khỏe kỹ.", gender="F", tuoi_mu=30)
+    assert khop_gioi_va_tuoi_0060("Đời sống vợ chồng ổn định, tránh nợ nần.", gender="M", tuoi_mu=45)
+    assert khop_gioi_va_tuoi_0060("Hậu vận vợ chồng an vui, yên ổn.", gender="F", tuoi_mu=62)
+    assert khop_gioi_va_tuoi_0060("Cẩn trọng trước nguy cơ lừa đảo, mưu hại.", gender=None, tuoi_mu=18)
+    assert khop_gioi_va_tuoi_0060("Tránh bị lừa đảo để mưu sinh.", gender="M", tuoi_mu=30)
+
+
+def test_bien_so_lon_tuoi_duong_va_moc_sinh_cuoi_nam(monkeypatch):
+    """Chống OverflowError (10**400, inf) và khóa trẻ 16–17 tuổi dương lịch dù tuoi_mu=18/19."""
+    from datetime import datetime as _dt
+    from engine.tinh_hoa.tom_tat_doi_thuong import dung_tom_tat
+    from engine.tu_vi import from_birth as fb
+
+    # Không raise OverflowError / ValueError với biên số bất thường
+    for val in (10**400, float("inf"), float("-inf"), float("nan"), 0, -1, True):
+        assert isinstance(khop_gioi_va_tuoi_0060("Bé khỏe mạnh.", gender=None, tuoi_mu=val), bool)
+        assert isinstance(khop_gioi_va_tuoi_0060("Bé khỏe mạnh.", gender=None, tuoi_mu=18, tuoi_duong=val), bool)
+        tk_edge = xac_dinh_thau_kinh({"gender": "M", "dai_van_hien_tai": {"age_mu": val}, "tuoi_duong": val})
+        assert "nhom_tuoi" in tk_edge
+
+    # 0 và -1 trên tuoi_mu không phá hợp đồng cũ; 0 trên tuoi_duong là trẻ sơ sinh -> bị khóa
+    assert khop_gioi_va_tuoi_0060("Bé khỏe mạnh.", gender=None, tuoi_mu=0)
+    assert khop_gioi_va_tuoi_0060("Bé khỏe mạnh.", gender=None, tuoi_mu=-1)
+    assert not khop_gioi_va_tuoi_0060("Dễ kết hôn sớm.", gender=None, tuoi_mu=None, tuoi_duong=0)
+    assert khop_gioi_va_tuoi_0060("Vợ chồng hòa thuận.", gender=None, tuoi_mu=25, tuoi_duong=-1)
+    assert not khop_gioi_va_tuoi_0060("Dễ kết hôn sớm.", gender=None, tuoi_mu=17.9)
+    assert not khop_gioi_va_tuoi_0060("Dễ kết hôn sớm.", gender=None, tuoi_mu=19, tuoi_duong=17.9)
+    assert not khop_gioi_va_tuoi_0060("Nên kết hôn sau khi ổn định.", gender="M", tuoi_mu=18, tuoi_duong=16)
+    assert (
+        loc_cau_theo_gioi_tuoi_0060(
+            "Dễ kết hôn sớm. Bé học tốt môn Toán.", gender="M", tuoi_mu=18, tuoi_duong=16,
+        )
+        == "Bé học tốt môn Toán."
+    )
+
+    # Thấu kính, tóm tắt 4 thẻ & lớp 1 đều khóa khi tuoi_duong=16 dù tuoi_mu=18
+    la_16 = {
+        "can": "canh", "chi": "dan", "menh_palace": "ti", "gender": "M",
+        "dai_van_hien_tai": {"start_age": 14, "end_age": 23, "age_mu": 18, "fn": "phu_the"},
+        "tuoi_duong": 16,
+        "fn_to_chi": {"menh": "ti", "quan_loc": "dau", "tai_bach": "suu", "phu_the": "mao", "huynh_de": "thin", "phu_mau": "ngo"},
+        "chinh_tinh_per_palace": {"ti": ["thien_dong"]},
+        "career_context": {"role": "chu_dn", "industry": "thuong_mai_xnk"},
+    }
+    tk_16 = xac_dinh_thau_kinh(la_16)
+    assert tk_16["nhom_tuoi"] == "chung"
+    assert tk_16["la_tre_em"] is True
+    assert tk_16["tuoi_mu"] == 18
+    assert tk_16["xung_ho"] == "bé"
+    assert "Rung động" not in " ".join(tk_16["tieu_de_4_the"].values())
+    tt_16 = dung_tom_tat(
+        la_16,
+        [
+            {"cung": "phu_the", "cau": [{"loi": "Nên kết hôn muộn.", "nguon": ["S"]}]},
+            {
+                "cung": "huynh_de",
+                "cau": [{
+                    "loi": "Người này nên kết hôn muộn để gia đạo về sau được yên ổn dài lâu.",
+                    "nguon": ["S"],
+                }],
+            },
+        ],
+    )
+    assert tt_16["bon_the"][2]["cung_goc"] == "huynh_de"
+    assert tt_16["cau_noi_nghe_6x6"] is None
+    assert "kết hôn" not in str(tt_16["bon_the"]).lower()
+    assert "kết hôn" not in tt_16["bon_the"][2]["luan_sau_0069"]["trich_dan_goc"]["trich"].lower()
+    assert "**Góc nghề đang làm:**" not in of._loi_mo_dau(la_16, "Anh")
+
+    # Ranh giới lịch thật: 2010-12-31 xem 2027-02-10 -> tuổi mụ 18, tuổi dương 16
+    assert fb.tuoi_mu("2010-12-31T12:00", "2027-02-10T12:00") == 18
+    assert fb.tuoi_duong("2010-12-31T12:00", "2027-02-10T12:00") == 16
+    assert fb.tuoi_mu("2009-12-31T12:00", "2027-02-10T12:00") == 19
+    assert fb.tuoi_duong("2009-12-31T12:00", "2027-02-10T12:00") == 17
+    assert fb.tuoi_duong("2009-02-10T12:00", "2027-02-10T12:00") == 18
+    assert fb.tuoi_duong("2008-02-29T12:00", "2026-02-28T12:00") == 17
+    assert fb.tuoi_duong("2008-02-29T12:00", "2026-03-01T12:00") == 18
+    # Đồng bộ múi giờ xem theo múi sinh (2027-02-10T12:00+07:00 = 2027-02-09T21:00-08:00 LA)
+    assert fb.tuoi_duong("2009-02-10T01:00", "2027-02-10T12:00", timezone="America/Los_Angeles") == 17
+    assert fb.tuoi_duong("2009-02-10T01:00", "2027-02-10T15:00", timezone="America/Los_Angeles") == 18
+
+    # Luồng API 3 lớp gắn tuoi_duong=16 thật vào render_3_layer nhưng gỡ khỏi response công khai
+    import asyncio
+    import api.tu_vi_3layer as tv3
+
+    monkeypatch.setattr(fb, "_bay_gio_vn", lambda: _dt(2027, 2, 10, 12, 0))
+    captured: dict = {}
+
+    def _stub_r3l(inp: dict) -> dict:
+        captured["inp"] = dict(inp)
+        return {"lop_1_chuyen_ve_anh": "ok", "lop_2_vi_sao": "ok", "lop_3_sach_co": {}, "warnings": [], "metadata": {}}
+
+    monkeypatch.setattr(tv3, "render_3_layer", _stub_r3l)
+    res = asyncio.run(tv3.render_from_birth(tv3.BirthInput(birth_datetime_local="2010-12-31T12:00", gender="nam")))
+    assert captured["inp"]["tuoi_duong"] == 16
+    assert captured["inp"]["dai_van_hien_tai"]["age_mu"] == 18
+    assert "tuoi_duong" not in res["la_so_input"]

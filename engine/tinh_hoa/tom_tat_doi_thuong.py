@@ -165,6 +165,7 @@ def _rut_tu_cung(
     toi_da: int = 2,
     gender: str | None = None,
     tuoi_mu: int | None = None,
+    tuoi_duong: int | float | None = None,
 ) -> tuple[list[str], list[str]]:
     """Trả về (cac_y_doi_thuong, cac_nguon) ưu tiên từ ý nhiều sách cùng nói (`dong_dang`)."""
     from engine.tinh_hoa.chieu_sau_nhan_qua_0069 import la_cau_nuoc_doi
@@ -189,7 +190,7 @@ def _rut_tu_cung(
     for d in sorted(o_cung.get("dong_dang") or [], key=lambda x: -len(x.get("phai") or [])):
         if len(y_ra) >= toi_da:
             break
-        raw_y = loc_cau_theo_gioi_tuoi_0060(d.get("y") or "", gender, tuoi_mu)
+        raw_y = loc_cau_theo_gioi_tuoi_0060(d.get("y") or "", gender, tuoi_mu, tuoi_duong)
         cau = lam_sach_cau(raw_y)
         if _la_cau_sach(cau) and _du_day(cau) and cau.lower() not in da_thay:
             da_thay.add(cau.lower())
@@ -203,7 +204,7 @@ def _rut_tu_cung(
             break
         if c.get("benh_nang") or c.get("chua_chac"):
             continue
-        raw_loi = loc_cau_theo_gioi_tuoi_0060(c.get("loi") or "", gender, tuoi_mu)
+        raw_loi = loc_cau_theo_gioi_tuoi_0060(c.get("loi") or "", gender, tuoi_mu, tuoi_duong)
         cau = lam_sach_cau(raw_loi)
         if _la_cau_sach(cau) and _du_day(cau) and cau.lower() not in da_thay:
             da_thay.add(cau.lower())
@@ -220,6 +221,7 @@ def _mo_ta_sao_goc(
     *,
     gender: str | None = None,
     tuoi_mu: int | None = None,
+    tuoi_duong: int | float | None = None,
 ) -> tuple[list[str], list[str]]:
     """Dự phòng tất định từ từ khóa gốc của sao trong `goc_khi.json` khi kho câu chưa có dữ liệu."""
     from engine.tinh_hoa.lens_0060 import loc_cau_theo_gioi_tuoi_0060
@@ -243,12 +245,12 @@ def _mo_ta_sao_goc(
         if not s:
             continue
         nghia_goc = lam_sach_cau(s.get("nghia") or "").rstrip(".")
-        if not loc_cau_theo_gioi_tuoi_0060(nghia_goc, gender, tuoi_mu):
+        if not loc_cau_theo_gioi_tuoi_0060(nghia_goc, gender, tuoi_mu, tuoi_duong):
             # Lọc bỏ vế giới tính (vd: ", thuộc về phái nữ" của Thái Âm khi hiển thị trên hồ sơ Nam)
             nghia_goc = re.sub(r",?\s*thuộc\s+về\s+phái\s+(?:nữ|nam)\b", "", nghia_goc, flags=re.I).strip(" ,;")
         nghia = nghia_goc
         ten = vi_star(ma_sao)
-        if nghia and _la_cau_sach(nghia) and loc_cau_theo_gioi_tuoi_0060(nghia, gender, tuoi_mu):
+        if nghia and _la_cau_sach(nghia) and loc_cau_theo_gioi_tuoi_0060(nghia, gender, tuoi_mu, tuoi_duong):
             chu_de = _TEN_MA_HOA_CUNG.get(ma_cung, ma_cung)
             cau_ra = f"Nét nổi bật qua {ten} đặt vào mảng {chu_de}: {nghia[0].lower() + nghia[1:]}."
             if _la_cau_sach(cau_ra):
@@ -273,6 +275,7 @@ def _dung_mot_the(
     dai_van_info: dict | None = None,
     gender: str | None = None,
     tuoi_mu: int | None = None,
+    tuoi_duong: int | float | None = None,
     la_tre_em: bool = False,
 ) -> dict:
     from engine.tinh_hoa.chieu_sau_nhan_qua_0069 import dung_luan_sau_0069
@@ -282,17 +285,17 @@ def _dung_mot_the(
     cac_nguon: list[str] = []
     o_chinh = theo_cung.get(cung_chinh) or {}
     if them_y:
-        s = lam_sach_cau(loc_cau_theo_gioi_tuoi_0060(them_y, gender, tuoi_mu))
+        s = lam_sach_cau(loc_cau_theo_gioi_tuoi_0060(them_y, gender, tuoi_mu, tuoi_duong))
         if _la_cau_sach(s):
             cac_y.append(s)
 
     if o_chinh:
-        y1, n1 = _rut_tu_cung(o_chinh, toi_da=2 if not them_y else 1, gender=gender, tuoi_mu=tuoi_mu)
+        y1, n1 = _rut_tu_cung(o_chinh, toi_da=2 if not them_y else 1, gender=gender, tuoi_mu=tuoi_mu, tuoi_duong=tuoi_duong)
         cac_y.extend(y1)
         cac_nguon.extend(n1)
 
     if cung_phu and len(cac_y) < 3 and cung_phu in theo_cung:
-        y2, n2 = _rut_tu_cung(theo_cung[cung_phu], toi_da=1, gender=gender, tuoi_mu=tuoi_mu)
+        y2, n2 = _rut_tu_cung(theo_cung[cung_phu], toi_da=1, gender=gender, tuoi_mu=tuoi_mu, tuoi_duong=tuoi_duong)
         for y in y2:
             if y not in cac_y:
                 cac_y.append(y)
@@ -301,7 +304,7 @@ def _dung_mot_the(
                 cac_nguon.append(n)
 
     if not cac_y or (len(cac_y) == 1 and them_y):
-        yg, ng = _mo_ta_sao_goc(la_so, cung_chinh, o_chinh, gender=gender, tuoi_mu=tuoi_mu)
+        yg, ng = _mo_ta_sao_goc(la_so, cung_chinh, o_chinh, gender=gender, tuoi_mu=tuoi_mu, tuoi_duong=tuoi_duong)
         for y in yg:
             if y not in cac_y and len(cac_y) < 3:
                 cac_y.append(y)
@@ -310,11 +313,12 @@ def _dung_mot_the(
                 cac_nguon.append(n)
 
     tu_soi_goc = f"Ở mảng {_TEN_MA_HOA_CUNG.get(cung_chinh, tieu_de.lower())}, điều gì đang cần bạn điều chỉnh nhất?"
-    raw_soi = loc_cau_theo_gioi_tuoi_0060(o_chinh.get("tu_soi") or "", gender, tuoi_mu)
+    raw_soi = loc_cau_theo_gioi_tuoi_0060(o_chinh.get("tu_soi") or "", gender, tuoi_mu, tuoi_duong)
     clean_soi = lam_sach_cau(raw_soi)
     if clean_soi and raw_soi.strip().endswith("?") and clean_soi.endswith("."):
         clean_soi = clean_soi[:-1] + "?"
     tu_soi = clean_soi if _la_cau_sach(clean_soi) else tu_soi_goc
+    tuoi_mu_loc = 17 if la_tre_em and (not isinstance(tuoi_mu, int) or tuoi_mu >= 18) else tuoi_mu
     luan_sau = dung_luan_sau_0069(
         la_so,
         cung_chinh,
@@ -322,7 +326,7 @@ def _dung_mot_the(
         o_chinh,
         dai_van_info,
         gender=gender,
-        tuoi_mu=tuoi_mu,
+        tuoi_mu=tuoi_mu_loc,
         la_tre_em=la_tre_em,
         tom_tat_da_hien=cac_y[:3],
     )
@@ -350,6 +354,7 @@ def dung_tom_tat(la_so: dict, muoi_hai: list[dict] | None = None) -> dict:
     tk = xac_dinh_thau_kinh(la_so)
     gender = la_so.get("gender")
     tuoi_mu = tk.get("tuoi_mu")
+    tuoi_duong = la_so.get("tuoi_duong")
     tieu_de_map = tk.get("tieu_de_4_the") or {}
 
     can_txt = vi_can(la_so.get("can") or "")
@@ -361,7 +366,7 @@ def dung_tom_tat(la_so: dict, muoi_hai: list[dict] | None = None) -> dict:
     if cung_dv not in _TEN_MA_HOA_CUNG:
         cung_dv = "thien_di"
 
-    la_tre_em = bool(tk.get("co_du_lieu_tuoi") and isinstance(tuoi_mu, int) and tuoi_mu < 18)
+    la_tre_em = bool(tk.get("la_tre_em") or (tk.get("co_du_lieu_tuoi") and isinstance(tuoi_mu, int) and tuoi_mu < 18))
     goi_y_dv = _GOI_Y_VAN_HANH.get(cung_dv, "")
     if la_tre_em:
         goi_y_dv = "Chặng này hợp để nuôi thói quen sinh hoạt đều đặn, khám phá sở thích lành mạnh và giữ tinh thần thoải mái."
@@ -395,23 +400,23 @@ def dung_tom_tat(la_so: dict, muoi_hai: list[dict] | None = None) -> dict:
         _dung_mot_the(
             "cot_cach", tieu_de_map.get("cot_cach", "Tính cách & Điểm mạnh cốt lõi"),
             "menh", "phuc_duc", theo_cung, la_so,
-            dai_van_info=dai_van_info, gender=gender, tuoi_mu=tuoi_mu, la_tre_em=la_tre_em,
+            dai_van_info=dai_van_info, gender=gender, tuoi_mu=tuoi_mu, tuoi_duong=tuoi_duong, la_tre_em=la_tre_em,
         ),
         _dung_mot_the(
             "viec_tien", tieu_de_map.get("viec_tien", "Công việc & Tiền bạc"),
             "quan_loc", "tai_bach", theo_cung, la_so,
-            dai_van_info=dai_van_info, gender=gender, tuoi_mu=tuoi_mu, la_tre_em=la_tre_em,
+            dai_van_info=dai_van_info, gender=gender, tuoi_mu=tuoi_mu, tuoi_duong=tuoi_duong, la_tre_em=la_tre_em,
         ),
         _dung_mot_the(
             "tinh_cam", tieu_de_map.get("tinh_cam", "Tình cảm & Gia đình"),
             cung_the_3[0], cung_the_3[1], theo_cung, la_so,
-            dai_van_info=dai_van_info, gender=gender, tuoi_mu=tuoi_mu, la_tre_em=la_tre_em,
+            dai_van_info=dai_van_info, gender=gender, tuoi_mu=tuoi_mu, tuoi_duong=tuoi_duong, la_tre_em=la_tre_em,
         ),
         _dung_mot_the(
             "nam_nay", tieu_de_map.get("nam_nay", "Trọng tâm chặng mười năm đang đi"),
             cung_dv, "thien_di" if cung_dv != "thien_di" else "phuc_duc",
             theo_cung, la_so, them_y=them_van,
-            dai_van_info=dai_van_info, gender=gender, tuoi_mu=tuoi_mu, la_tre_em=la_tre_em,
+            dai_van_info=dai_van_info, gender=gender, tuoi_mu=tuoi_mu, tuoi_duong=tuoi_duong, la_tre_em=la_tre_em,
         ),
     ]
 

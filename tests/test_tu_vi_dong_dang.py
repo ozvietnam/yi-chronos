@@ -200,3 +200,60 @@ def test_doc_cung_va_dong_dang_khoa_noi_dung_nguoi_lon_cho_tre_em(bang, monkeypa
     assert [c["atom_id"] for c in cau_ok] == [13]
     assert khac_ok == []
     assert chung_ok == []
+
+
+def test_doc_cung_va_dong_dang_khoa_age_mu_18_khi_tuoi_duong_16(bang, monkeypatch):
+    """Trẻ sinh cuối năm có age_mu=18 nhưng tuoi_duong=16 vẫn bị khóa ở cả 12 cung lẫn đồng dạng."""
+    from engine.tinh_hoa import doc_cung
+
+    bang("menh")
+    monkeypatch.setitem(dong_dang.Y, "menh", [("người bạn đời khá giả", None), ("hiền hòa, nhân hậu", None)])
+    monkeypatch.setattr(doc_cung, "nhan", lambda *_a, **_k: "nguoi")
+    monkeypatch.setattr(doc_cung, "nhan_loi", lambda _a: "Sách")
+    monkeypatch.setattr(doc_cung, "co_benh_nang", lambda _s: False)
+    monkeypatch.setattr(doc_cung, "luan_sao_cung", lambda *_a, **_k: {"schools": {}})
+    monkeypatch.setattr(doc_cung, "khung", lambda _la: {})
+    monkeypatch.setattr(doc_cung, "lay_hinh_tuong_sao", lambda _s: None)
+
+    la_so_16 = {
+        "gender": "M",
+        "dai_van_hien_tai": {"age_mu": 18},
+        "tuoi_duong": 16,
+        "fn_to_chi": {"menh": "mao"},
+        "chinh_tinh_per_palace": {"mao": ["thien_dong"]},
+    }
+    sach_bang = {
+        "menh": [
+            ("thien_dong", {
+                "atom_id": 20, "source_quote": "Có vợ nhỏ, tình nhân lấn quyền vợ cả.",
+                "phai": "trung_chau", "y_dong": [("người bạn đời khá giả", "Lấy vợ giàu.")],
+            }),
+            ("thien_dong", {
+                "atom_id": 21, "source_quote": "Bé sáng dạ, thích đọc sách cùng cha mẹ.",
+                "phai": "trung_chau", "y_dong": [("hiền hòa, nhân hậu", "Tính hiền, yêu gia đình.")],
+            }),
+            ("thien_dong", {
+                "atom_id": 22, "source_quote": "Bé ham học hỏi và giúp đỡ bạn bè.",
+                "phai": "ham_so", "y_dong": [("hiền hòa, nhân hậu", "Sống chan hòa cùng bạn bè.")],
+            }),
+            ("thien_dong", {
+                "atom_id": 23, "source_quote": "Dễ kết hôn sớm.",
+                "phai": "ham_so", "y_dong": [("người bạn đời khá giả", "Có chồng sang.")],
+            }),
+        ],
+    }
+    ket_qua = doc_cung.muoi_hai_cung({}, la_so_16, {**LA, "gioi": "M"}, sach_bang=sach_bang)
+    o_menh = next(x for x in ket_qua if x["cung"] == "menh")
+    assert {c["atom_id"] for c in o_menh["cau"]} == {21, 22}
+    assert [x["y"] for x in o_menh["dong_dang"]] == ["hiền hòa, nhân hậu"]
+
+    # Gọi trực tiếp gom với tuoi_mu=18, tuoi_duong=16 vẫn khóa (không cần giả mạo tuoi_mu=17)
+    cau_ydong = [
+        _c(1, "Cấu trúc mệnh.", "Trung Châu, trang 1", y_dong=[("người bạn đời khá giả", "Lấy vợ giàu.")]),
+        _c(2, "Cấu trúc mệnh.", "Hàm Số, trang 2", y_dong=[("người bạn đời khá giả", "Có chồng sang.")]),
+        _c(3, "Cấu trúc mệnh.", "Trung Châu, trang 3", y_dong=[("hiền hòa, nhân hậu", "Tính hiền, yêu gia đình.")]),
+        _c(4, "Cấu trúc mệnh.", "Hàm Số, trang 4", y_dong=[("hiền hòa, nhân hậu", "Sống chan hòa cùng bạn bè.")]),
+    ]
+    assert [x["y"] for x in gom(cau_ydong, "menh", {**LA, "gioi": "M"}, "mao", tuoi_mu=18, tuoi_duong=16)] == [
+        "hiền hòa, nhân hậu"
+    ]

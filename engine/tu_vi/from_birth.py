@@ -150,6 +150,34 @@ def tuoi_mu(birth_datetime_local: str, luc_xem: Optional[str] = None, timezone: 
     return nam_am_lich(xem) - nam_am_lich(birth_datetime_local, timezone) + 1
 
 
+def tuoi_duong(birth_datetime_local: str, luc_xem: Optional[str] = None, timezone: Optional[str] = None) -> int:
+    """Tuổi dương lịch tròn (năm xem − năm sinh, trừ 1 nếu chưa tới sinh nhật trong năm xem).
+
+    Dùng làm khóa an toàn `< 18` bổ sung cho `tuoi_mu`, vì trẻ 16–17 tuổi dương lịch sinh cuối
+    năm có thể nhận `tuoi_mu` là 18 hoặc 19 quanh/sau Tết.
+    """
+    from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+    from core import doi_gio
+
+    tz_in = str(timezone or "").strip() or "Asia/Ho_Chi_Minh"
+    norm_sinh = normalize_aware_birth_local(birth_datetime_local, tz_in)
+    sinh_dt = _dt.fromisoformat(doi_gio.gio_chuan(norm_sinh, timezone))
+    xem_raw = str(luc_xem).strip() if luc_xem else _bay_gio_vn().isoformat(timespec="minutes")
+    xem_parsed = _dt.fromisoformat(doi_gio.norm_iso_z(xem_raw.replace(" ", "T")))
+    if xem_parsed.tzinfo is None:
+        xem_parsed = xem_parsed.replace(tzinfo=ZoneInfo("Asia/Ho_Chi_Minh"))
+    if not doi_gio.o_viet_nam(tz_in):
+        try:
+            tz_sinh = ZoneInfo(doi_gio.mui_dung(xem_parsed.replace(tzinfo=None), tz_in))
+            xem_dt = xem_parsed.astimezone(tz_sinh)
+        except (ZoneInfoNotFoundError, ValueError, KeyError):
+            xem_dt = xem_parsed.astimezone(ZoneInfo("Asia/Ho_Chi_Minh"))
+    else:
+        xem_dt = xem_parsed.astimezone(ZoneInfo("Asia/Ho_Chi_Minh"))
+    chua_sinh_nhat = (xem_dt.month, xem_dt.day) < (sinh_dt.month, sinh_dt.day)
+    return xem_dt.year - sinh_dt.year - (1 if chua_sinh_nhat else 0)
+
+
 def cast_la_so_from_birth(*, birth_datetime_local: str,
                           timezone: str = "Asia/Ho_Chi_Minh",
                           gender: str = "nam",
