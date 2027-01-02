@@ -1,23 +1,16 @@
-"""Hồi quy: không còn 'cung giao hữu' -> 'cung Nô Bộc' ở loi_de và lọc /nô bộc/i ở tu_vi_routes."""
+"""Hồi quy: lọc 'Nô Bộc' không phân biệt hoa/thường trên api/tu_vi_routes.py (giữ nguyên canonical nội bộ ở loi_de/dong_dang)."""
 from __future__ import annotations
 
 import re
+from pathlib import Path
 
-from engine.tinh_hoa import loi_de
-
-
-def test_loi_de_replaces_giao_huu_with_cong_su():
-    out = loi_de.de_doc("Tốt cho cung giao hữu và hợp tác lâu dài.")
-    assert "nô bộc" not in out.lower()
-    assert "cộng sự" in out.lower()
+from api.tu_vi_routes import _clean_ln12_text
 
 
 def test_tu_vi_routes_no_boc_cleanup_is_case_insensitive():
-    from pathlib import Path
-    from api.tu_vi_routes import _clean_ln12_text
-
     assert _clean_ln12_text("cung nô bộc") == "cung Cộng Sự"
     assert _clean_ln12_text("Nô bộc") == "Cộng Sự"
+    assert _clean_ln12_text("NÔ BỘC") == "Cộng Sự"
     src = Path(__file__).resolve().parents[2] / "api" / "tu_vi_routes.py"
     txt = src.read_text(encoding="utf-8")
     assert 'replace("Nô Bộc", "Cộng sự")' not in txt

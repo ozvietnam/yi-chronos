@@ -46,7 +46,7 @@ _BANG = [
     (r"[\"“”‘’']?hình k[ỵị] giáp ấn[\"“”‘’']?", "“Hình Kỵ giáp Ấn” (Thiên Tướng bị sao xấu kẹp hai bên)"),
     (r"[\"“”‘’']?lộc mã giao trì[\"“”‘’']?", "“Lộc Mã giao trì” (sao tiền bạc gặp Thiên Mã)"),
     # cung và lá số
-    (r"cung tử nữ", "cung Tử Tức"), (r"cung giao hữu", "cung Cộng sự"), (r"cung sự nghiệp", "cung Quan Lộc"), (r"mệnh cung", "cung Mệnh"),
+    (r"cung tử nữ", "cung Tử Tức"), (r"cung giao hữu", "cung Nô Bộc"), (r"cung sự nghiệp", "cung Quan Lộc"), (r"mệnh cung", "cung Mệnh"),
     (r"(?:cung )?tam phương,? tứ chính", "các cung chiếu tới"), (r"(?:ở |cung )?tam phương", "các cung chiếu tới"),
     (r"cung tam hợp", "cung chiếu tới"), (r"đối cung", "cung đối diện"), (r"b[ảổ]n cung", "chính cung đó"), (r"nguyên cục", "lá số gốc"),
     (r"mệnh tạo", "người có lá số"), (r"vô chính diệu", "không có sao chính"), (r"chính diệu", "sao chính"),
