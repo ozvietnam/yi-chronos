@@ -1307,8 +1307,17 @@ _CR_PAGE_CODE_RE = re.compile(r"\bQ([1-4])\s+p0*(\d+)(?:[-–]p0*(\d+))?", re.IG
 _CR_BARE_PAGE_RE = re.compile(r"\bp0(\d{3})(?:[-–]p0(\d{3}))?\b", re.IGNORECASE)
 
 
+_CR_NO_BOC_RE = re.compile(r"(?<!\w)nô\s+bộc(?!\w)", re.IGNORECASE)
+
+
+def _cr_replace_no_boc(m: re.Match[str]) -> str:
+    return "CỘNG SỰ" if m.group(0).isupper() else "Cộng sự"
+
+
 def _clean_cung_reading_str(s: str) -> str:
-    txt = str(s)
+    import unicodedata
+
+    txt = unicodedata.normalize("NFC", str(s))
     if "Q" in txt or "q" in txt or "p0" in txt or "P0" in txt or "r0" in txt or "health" in txt.lower():
         txt = _CR_PARENS_REF_RE.sub("", txt)
         txt = _CR_PAGE_CODE_RE.sub(
@@ -1323,22 +1332,25 @@ def _clean_cung_reading_str(s: str) -> str:
         txt = re.sub(r"\bcảnh báo health\b", "lưu ý sức khỏe", txt, flags=re.IGNORECASE)
         txt = re.sub(r"\bQ([1-4])\b", r"Quyển \1", txt)
         txt = re.sub(r"[ \t]{2,}", " ", txt).strip(" ,;—-")
-    return txt
+    return _CR_NO_BOC_RE.sub(_cr_replace_no_boc, txt)
 
 
 def _sanitize_cung_reading_public(obj: Any) -> Any:
-    """Làm sạch mã nội bộ (Q1..Q4, p0xxx, rXXX-lXXX, cảnh báo health) ở biên HTTP cung_reading."""
+    """Làm sạch mã nội bộ (Q1..Q4, p0xxx, rXXX-lXXX, cảnh báo health) và nhãn Nô Bộc ở biên HTTP cung_reading."""
+    import unicodedata
+
     if isinstance(obj, dict):
         out: dict[str, Any] = {}
         for k, v in obj.items():
             if k == "line_id":
                 continue
+            target_k = _CR_NO_BOC_RE.sub(_cr_replace_no_boc, unicodedata.normalize("NFC", k)) if isinstance(k, str) else k
             if k == "source" and isinstance(v, str) and v in _CR_SOURCE_MAP:
-                out[k] = _CR_SOURCE_MAP[v]
+                out[target_k] = _CR_NO_BOC_RE.sub(_cr_replace_no_boc, unicodedata.normalize("NFC", _CR_SOURCE_MAP[v]))
             elif k == "source" and isinstance(v, str):
-                out[k] = _clean_cung_reading_str(v)
+                out[target_k] = _clean_cung_reading_str(v)
             else:
-                out[k] = _sanitize_cung_reading_public(v)
+                out[target_k] = _sanitize_cung_reading_public(v)
         return out
     if isinstance(obj, list):
         return [_sanitize_cung_reading_public(x) for x in obj]
