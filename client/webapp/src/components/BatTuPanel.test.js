@@ -4081,4 +4081,27 @@ describe("BatTuPanel: năm mục đời sống", () => {
     expect(PANEL_SOURCE).not.toMatch(/purple|violet|indigo/i);
     expect(PANEL_SOURCE).toContain("var(--read-");
   });
+
+  it("Ca 410: 0 rule CSS font-size dưới 12px / 0.75rem trong BatTuPanel.vue và LoiSachList.vue", () => {
+    const findSub12 = (src) => {
+      const styleIdx = src.indexOf("<style");
+      const style = styleIdx >= 0 ? src.slice(styleIdx) : "";
+      const hits = [];
+      for (const m of style.matchAll(/font-size\s*:\s*([^;}]+)/gi)) {
+        const raw = m[1].replace(/\s*!important\s*/gi, "").trim();
+        const plain = raw.match(/^([0-9]*\.?[0-9]+)\s*(px|rem|em)$/i);
+        const scaled = raw.match(/^calc\(\s*([0-9]*\.?[0-9]+)\s*(px|rem|em)\s*\*\s*var\([^)]+\)\s*\)$/i);
+        const mm = plain || scaled;
+        if (!mm) continue;
+        const px = mm[2].toLowerCase() === "px" ? Number(mm[1]) : Number(mm[1]) * 16;
+        if (px < 12) hits.push(raw);
+      }
+      return hits;
+    };
+    const loiSachSource = fs.readFileSync(path.resolve(__dirname, "LoiSachList.vue"), "utf8");
+    expect(findSub12(PANEL_SOURCE)).toEqual([]);
+    expect(findSub12(loiSachSource)).toEqual([]);
+    expect(PANEL_SOURCE).toMatch(/\bsmall\s*\{\s*font-size\s*:\s*12px\s*;/);
+    expect(loiSachSource).toMatch(/\.lg-section-title\s*\{[^}]*font-size\s*:\s*13px\s*;/s);
+  });
 });

@@ -871,4 +871,21 @@ describe("BuKhuyetTang7Card (Bee 37, decisions/0063)", () => {
       expect(v.startsWith("--read-"), `Chỉ được dùng token --read-*, gặp ${v}`).toBe(true);
     }
   });
+
+  it("Ca 410: 0 rule CSS font-size dưới 12px / 0.75rem trong BuKhuyetTang7Card.vue", () => {
+    const src = fs.readFileSync(path.join(__dirname, "BuKhuyetTang7Card.vue"), "utf8");
+    const styleIdx = src.indexOf("<style");
+    const style = styleIdx >= 0 ? src.slice(styleIdx) : "";
+    const hits = [];
+    for (const m of style.matchAll(/font-size\s*:\s*([^;}]+)/gi)) {
+      const raw = m[1].replace(/\s*!important\s*/gi, "").trim();
+      const plain = raw.match(/^([0-9]*\.?[0-9]+)\s*(px|rem|em)$/i);
+      const scaled = raw.match(/^calc\(\s*([0-9]*\.?[0-9]+)\s*(px|rem|em)\s*\*\s*var\([^)]+\)\s*\)$/i);
+      const mm = plain || scaled;
+      if (!mm) continue;
+      const px = mm[2].toLowerCase() === "px" ? Number(mm[1]) : Number(mm[1]) * 16;
+      if (px < 12) hits.push(raw);
+    }
+    expect(hits).toEqual([]);
+  });
 });
