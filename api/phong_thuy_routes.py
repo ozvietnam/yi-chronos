@@ -83,7 +83,7 @@ def _enrich_trach_nhat_items(items: list[dict[str, object]]) -> list[dict[str, o
             try:
                 facts = extract_trach_nhat_facts(day_payload, include_school_active=True)
                 if facts:
-                    routed = route_progressive_reading("phong_thuy", facts, cards, is_paid_reading=False)
+                    routed = route_progressive_reading("phong_thuy", facts, cards, is_paid_reading=True)
                     for card in routed.get("tier1_cards", ()):
                         card_id = str(card.get("card_id") or "")
                         hiep_ky_cards.append(
