@@ -281,4 +281,69 @@ describe("ChieuDomKinhPanel — sao chép tóm tắt không PII (Đợt 256)", (
       activePersonId.value = prevActive;
     }
   });
+
+  it("decisions/0062: 0 nhãn xu/ví mặt tiền trên nhãn nút, thông báo đăng nhập và lỗi insufficient_xu", async () => {
+    const src = readFileSync(resolve(process.cwd(), "src/components/ChieuDomKinhPanel.vue"), "utf8");
+    expect(src).toContain("Bạn cần <b>đăng nhập</b> để luận (hồ sơ nội bộ).");
+    expect(src).not.toContain("trừ xu từ ví trung tâm");
+    expect(src).not.toMatch(/return `\$\{CDK_XU\[kind\]\} xu`/);
+    expect(src).not.toContain("Không đủ xu —");
+
+    const { persons, activePersonId } = await import("../stores/profileStore.js");
+    const prevPersons = persons.value;
+    const prevActive = activePersonId.value;
+    try {
+      vi.stubGlobal("fetch", vi.fn(async (url) => {
+        const u = String(url);
+        if (u.includes("/chieu-dom-kinh/cast")) {
+          const payload = { status: "ok", menh_branch: "Ngọ", stars: { "Phủ": "Ngọ" } };
+          return { ok: true, status: 200, json: async () => payload, text: async () => JSON.stringify(payload) };
+        }
+        if (u.includes("/luan-toan-bo")) {
+          const payload = {
+            status: "error",
+            reason: "insufficient_xu",
+            need: 99,
+            have: 0,
+            message: "Không đủ xu — cần 99 xu, ví đang có 0 xu.",
+          };
+          return { ok: true, status: 200, json: async () => payload, text: async () => JSON.stringify(payload) };
+        }
+        const ok = { status: "ok", cards: [] };
+        return { ok: true, status: 200, json: async () => ok, text: async () => JSON.stringify(ok) };
+      }));
+
+      persons.value = [
+        { id: "cdk-0062", role: "self", name: "M", gender: "nam", birth_datetime_local: "1990-05-15T10:00", timezone: "Asia/Ho_Chi_Minh" },
+      ];
+      activePersonId.value = "cdk-0062";
+
+      const { default: ChieuDomKinhPanel } = await import("./ChieuDomKinhPanel.vue");
+      const host = document.createElement("div");
+      document.body.appendChild(host);
+      const app = createApp(ChieuDomKinhPanel);
+      app.mount(host);
+      try {
+        await flush();
+        expect(host.textContent).toContain("Luận nội tâm (hồ sơ nội bộ)");
+        expect(host.textContent).toContain("Luận TOÀN BỘ 12 cung Chiếu Đởm Kinh (hồ sơ nội bộ");
+        expect(host.textContent).toContain("Luận sâu 8 vòng Đại Hạn (hồ sơ nội bộ");
+        expect(host.textContent).toContain("Luận sâu 10 năm Lưu Niên (hồ sơ nội bộ");
+        expect(host.textContent).not.toMatch(/(?<![\p{L}])xu(?![\p{L}])(?!\s+hướng)/iu);
+
+        const bulkBtn = [...host.querySelectorAll("button")].find((b) => /Luận TOÀN BỘ 12 cung/i.test(b.textContent));
+        expect(bulkBtn).toBeTruthy();
+        bulkBtn.click();
+        await flush();
+        expect(host.textContent).toContain("tạm khóa ở mặt tiền (chỉ dành cho hồ sơ nội bộ)");
+        expect(host.textContent).not.toMatch(/(?<![\p{L}])xu(?![\p{L}])(?!\s+hướng)/iu);
+      } finally {
+        app.unmount();
+        host.remove();
+      }
+    } finally {
+      persons.value = prevPersons;
+      activePersonId.value = prevActive;
+    }
+  });
 });

@@ -66,6 +66,9 @@ describe("TuHoaPhaiChon", () => {
     expect(kemTuHoaPhai({ gender: "nam" })).toEqual({ gender: "nam", tu_hoa_phai: "trung_chau" });
     expect(tenPhaiDangChon.value).toBe("Trung Châu");
     expect(host.textContent).toContain("Nguồn: sách B.");
+    expect(host.textContent).toContain("bài đọc sâu (hồ sơ nội bộ)");
+    expect(host.textContent).toContain("chọn bảng khác sẽ mở một bản đọc riêng.");
+    expect(host.textContent).not.toMatch(/(?<![\p{L}])xu(?![\p{L}])/iu);
   });
 
   it("can mà các phái chép như nhau thì nói rõ lá số không đổi", () => {

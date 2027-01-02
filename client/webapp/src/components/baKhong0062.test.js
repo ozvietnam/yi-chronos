@@ -393,3 +393,74 @@ describe("decisions/0060 + 0062 — TrangChu gắn KhayMotCham, Gương Bản Ng
     expect(wrap.contains(document.activeElement)).toBe(true);
   });
 });
+
+describe("decisions/0062 — DocSauMuoiPhan 0 nhãn xu/ví mặt tiền", () => {
+  let app, host;
+
+  beforeEach(() => {
+    window.localStorage.clear();
+    document.body.innerHTML = "";
+    host = document.createElement("div");
+    document.body.appendChild(host);
+  });
+
+  afterEach(() => {
+    app?.unmount();
+    host?.remove();
+    currentUser.value = null;
+    sessionToken.value = null;
+    apiPersons.value = [];
+    apiActivePersonKey.value = null;
+    vi.unstubAllGlobals();
+  });
+
+  it("chưa đăng nhập và khi backend trả insufficient_xu đều chỉ hiển thị mô tả hồ sơ nội bộ, 0 xu", async () => {
+    vi.stubGlobal("fetch", vi.fn(async (url, opts) => {
+      const u = String(url);
+      if (u.includes("/tinh-trang")) {
+        return new Response(JSON.stringify({ status: "empty" }), { status: 200 });
+      }
+      if (opts?.method === "POST") {
+        return new Response(
+          JSON.stringify({ status: "error", reason: "insufficient_xu", need: 99, have: 0, message: "Không đủ xu" }),
+          { status: 200 },
+        );
+      }
+      return new Response(JSON.stringify({ status: "empty" }), { status: 200 });
+    }));
+
+    const auth = await import("../stores/authStore.js");
+    const userStore = await import("../stores/userDataStore.js");
+    const { default: DocSauMuoiPhan } = await import("./laso/DocSauMuoiPhan.vue");
+    app = createApp(DocSauMuoiPhan, { laSo: {}, hien: true });
+    app.mount(host);
+    await flush();
+
+    expect(host.textContent).toContain("Bạn cần đăng nhập để dùng luận giải sâu (hồ sơ nội bộ).");
+    expect(host.textContent).toContain("Hồ sơ nội bộ");
+    expect(host.textContent).not.toMatch(/(?<![\p{L}])xu(?![\p{L}])(?!\s+hướng)/iu);
+
+    auth.currentUser.value = { id: 9, email: "u@example.com", display_name: "Minh", role: "user" };
+    auth.sessionToken.value = "tok-dsp";
+    userStore.apiPersons.value = [{ person_key: "self", name: "Minh", relationship: "self", gender: "nam" }];
+    userStore.apiActivePersonKey.value = "self";
+    await flush();
+
+    try {
+      const btn = host.querySelector(".pms-btn");
+      expect(btn).not.toBeNull();
+      expect(btn.textContent).toContain("Tạo luận giải SÂU (hồ sơ nội bộ)");
+      expect(host.textContent).not.toMatch(/(?<![\p{L}])xu(?![\p{L}])(?!\s+hướng)/iu);
+
+      btn.click();
+      await flush();
+      expect(host.textContent).toContain("tạm khóa ở mặt tiền (chỉ dành cho hồ sơ nội bộ)");
+      expect(host.textContent).not.toMatch(/(?<![\p{L}])xu(?![\p{L}])(?!\s+hướng)/iu);
+    } finally {
+      auth.currentUser.value = null;
+      auth.sessionToken.value = null;
+      userStore.apiPersons.value = [];
+      userStore.apiActivePersonKey.value = null;
+    }
+  });
+});

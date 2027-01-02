@@ -812,14 +812,11 @@ const selectedBranchInfo = computed(() => {
   };
 });
 
-// ─── Deep interpretation by DeepSeek — TRẢ BẰNG XU (ví trung tâm) ───────────
-// Owner miễn phí · đã có bản lưu (cache) → xem lại MIỄN PHÍ · sinh mới → trừ xu.
+// ─── Deep interpretation by DeepSeek — hồ sơ nội bộ (decisions/0062: 0 xu mặt tiền) ───
+// Owner miễn phí · đã có bản lưu (cache) → xem lại MIỄN PHÍ · không lộ giá xu mặt tiền.
 const cdkDeepInterp = ref({});  // {branchKey: {loading, data, error}}
 const cdkUserRole = ref(null);  // 'owner' | 'user' | null
 const cdkLoggedIn = ref(false);
-
-// 💰 Bảng giá xu (khớp CDK_XU trong api/tu_vi_routes.py)
-const CDK_XU = { cung: 10, noi_tam: 10, luu_nien: 30, dai_han: 30, toan_bo: 99 };
 
 async function loadCdkDeepFeature() {
   try {
@@ -834,13 +831,10 @@ async function loadCdkDeepFeature() {
   }
 }
 
-/** Trả về chuỗi lỗi thân thiện khi backend chặn vì thiếu xu, ngược lại null. */
+/** Trả về chuỗi lỗi thân thiện khi backend chặn vì hạn mức nội bộ, ngược lại null. */
 function cdkXuBlocked(data) {
   if (!data || data.reason !== 'insufficient_xu') return null;
-  const need = data.need ?? '?';
-  const have = data.have ?? 0;
-  const msg = typeof data.message === 'string' ? data.message.trim() : '';
-  return msg || `Không đủ xu — cần ${need} xu, ví đang có ${have} xu.`;
+  return 'Mục luận sâu này đang tạm khóa ở mặt tiền (chỉ dành cho hồ sơ nội bộ). Bạn có thể xem nghĩa cung hoặc đọc trực tiếp từ cổ thư.';
 }
 
 /** Chỉ lấy detail/message kiểu chuỗi đã cắt khoảng trắng — tránh lộ mảng Pydantic hay JSON thô. */
@@ -1172,12 +1166,12 @@ function getDeepInterpSlot(branch) {
   return cdkDeepInterp.value[key] || { loading: false, data: null, error: null };
 }
 
-// KHÔNG còn cổng gói VIP — mọi tính năng thu bằng XU (backend tự chặn nếu thiếu).
-// Nút luôn bấm được; nhãn chỉ hiện GIÁ. Owner miễn phí, bản đã lưu xem lại miễn phí.
-/** Nhãn giá cho từng loại luận — owner thì miễn phí. */
-function cdkPriceLabel(kind) {
+// KHÔNG còn cổng gói VIP — decisions/0062: không lộ giá xu hay ví ở mặt tiền.
+// Owner miễn phí, bản đã lưu xem lại miễn phí.
+/** Nhãn truy cập cho từng loại luận — owner thì miễn phí. */
+function cdkPriceLabel() {
   if (cdkUserRole.value === 'owner') return 'miễn phí (owner)';
-  return `${CDK_XU[kind]} xu`;
+  return 'hồ sơ nội bộ';
 }
 </script>
 
@@ -1514,7 +1508,7 @@ Tổng đoán: {{ st.meaning.summary }}</title></text>
               <!-- No data: show big bulk button -->
               <div v-else class="cdk-bulk-cta">
                 <p v-if="!cdkLoggedIn" class="cdk-login-note">
-                  🔑 Bạn cần <b>đăng nhập</b> để luận (trừ xu từ ví trung tâm).
+                  🔑 Bạn cần <b>đăng nhập</b> để luận (hồ sơ nội bộ).
                 </p>
                 <p class="cdk-bulk-explain">
                   💡 Để tiết kiệm thời gian, bạn nên <b>luận TOÀN BỘ 12 cung trong 1 lần</b> (~3-5 phút).
