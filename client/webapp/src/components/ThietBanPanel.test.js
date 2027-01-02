@@ -519,3 +519,11 @@ it("hiển thị Cặp Hình Tượng Kép (0054) cho trụ ngày (chữ thườ
   await cho();
   expect(host.querySelector('[data-test="thiet-ban-dual-imagery"]')).toBeNull();
 });
+
+it("không lặp thẻ h2 với TabIntro trong App.vue nhưng vẫn giữ tiêu đề hiển thị .tb-title", async () => {
+  await mountPanel();
+  expect(host.querySelectorAll("h2")).toHaveLength(0);
+  const title = host.querySelector(".tb-title");
+  expect(title?.tagName).toBe("P");
+  expect(title?.textContent?.trim()).toBe("Thiết Bản Thần Số");
+});

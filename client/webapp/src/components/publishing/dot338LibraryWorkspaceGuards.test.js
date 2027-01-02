@@ -152,4 +152,41 @@ describe("Đợt 338 — chắn JSON HTTP 200 HTML/mảng & mã hóa URL ở Lib
     expect(m2.host.querySelector(".pw-error")).toBeNull();
     m2.app.unmount();
   });
+
+  it("PublishingWorkspace chế độ tự động không lộ đường dẫn ai_keys.json khi thiếu khóa DeepSeek", async () => {
+    vi.stubGlobal("fetch", vi.fn(async (url) => {
+      if (url.includes("/books?hide_test=true")) {
+        return new Response(JSON.stringify({
+          status: "ok",
+          books: [{ book_id: "tu-vi-q1", title_vi: "Tử Vi Q1", stage: 4, page_count: 5 }],
+        }), { status: 200 });
+      }
+      if (url.includes("/books/tu-vi-q1/pages")) {
+        return new Response(JSON.stringify({ status: "ok", pages: [{ page_num: 1 }] }), { status: 200 });
+      }
+      if (url.includes("/pages/tu-vi-q1/1")) {
+        return new Response(JSON.stringify({ status: "ok", page_num: 1, page_width: 920, page_height: 1300, regions: [] }), { status: 200 });
+      }
+      if (url.includes("/translator/status")) {
+        return new Response(JSON.stringify({ free_chain: ["m1"], paid_fallback_available: false }), { status: 200 });
+      }
+      return new Response("{}", { status: 200 });
+    }));
+    const m = mount(PublishingWorkspace);
+    await flush(12);
+    const autoBtn = Array.from(m.host.querySelectorAll("button")).find((b) => b.textContent?.includes("Hàng loạt"));
+    expect(autoBtn, "auto mode button").toBeTruthy();
+    autoBtn.click();
+    await flush(8);
+    const paidLabel = m.host.querySelector(".pw-auto-paid");
+    expect(paidLabel?.getAttribute("title")).toContain("tab ⚙️ Cài đặt");
+    expect(paidLabel?.getAttribute("title")).not.toContain("ai_keys.json");
+    const providers = m.host.querySelector(".pw-auto-providers")?.textContent || "";
+    expect(providers).toContain("Chưa cấu hình khóa DeepSeek");
+    expect(providers).toContain("tab ⚙️ Cài đặt");
+    expect(providers).not.toContain("ai_keys.json");
+    expect(providers).not.toContain("data/ai_keys");
+    expect(m.host.innerHTML).not.toContain("ai_keys.json");
+    m.app.unmount();
+  });
 });
