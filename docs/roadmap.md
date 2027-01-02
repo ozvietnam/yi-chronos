@@ -2,36 +2,37 @@
 
 > Bản đồ tiến độ gọn (`<= 80` dòng / `<= 8 KB`). Lịch sử chi tiết lưu tại [roadmap-den-2026-12-28.md](lich-su/roadmap-den-2026-12-28.md).
 
-**Cập nhật:** 2027-01-02 (`origin/main` @ `3ac1ba395`) · **Live `https://kinhdich.online`:** **Wave 47** (`750cba0d0`, `assets/index-BKqI4qr4.js`, `5/5` container healthy, `/api/health = 200`; `Ca 389` đóng `[385-LN12-PD-01]`, `[385-HC-2026-01]`, Mobile `?birth=` `24/24`). **Wave 46** (`853583e81`, `index-BV6Zh5aE.js`): live `671` sách, vá trọn Ca 385B (`#2037`).
+**Cập nhật:** 2027-01-02 (`origin/main` @ `8690026b8`) · **Live `https://kinhdich.online`:** **Wave 51** (`bcb324387`, `assets/index-BeIZCLLL.js`, **`689` sách PD công khai**, `case-studies` `482/482` `0` trùng). **`origin/main`:** `EXPECTED_FILES = 539`, **`740` thư mục sách cổ PD** (`W205–W210`), `INVARIANT = 2`.
 
-## 🎯 Bảng đích 4 trụ (`decisions/0052–0057`)
+## 🎯 Bảng đích 4 trụ (`decisions/0052–0058`)
 
-| Trụ đích | Trạng thái đo thật (`3ac1ba395` / live `BKqI4qr4`) | Đích tiếp theo | Bằng chứng |
+| Trụ đích | Trạng thái đo thật (`8690026b8` / live `BeIZCLLL`) | Đích tiếp theo | Bằng chứng |
 | :--- | :--- | :--- | :--- |
-| **1. Kho sách PD (`728` bộ)** | **`728` thư mục `data/restored_books`** · đã về đích **`8/8` lô cũ** (`342` cuốn / đóng `179` PR lẻ) + **`W205–W208`** (`#2036`, `#2042`, `#2051`, `#2057` — **`24` cuốn bổ sung sau `8/8`**), **`0` PR `w*-pd-*`** | Đưa `W207–W208` lên Wave 48; theo dõi `W209` từ `oz-tech-radar` | `#1939`, `#1957`, `#1968`, `#1974`, `#1980`, `#1981`, `#1985`, `#1986`, `#2036`, `#2042`, `#2051`, `#2057` |
-| **2. Trải nghiệm 3 tầng & Tết 2027** | **Wave 46** (`#2037` Ca 385B) & **Wave 47** (`Ca 389`: `[385-LN12-PD-01]`, `[385-HC-2026-01]`, Mobile `?birth=` `24/24`) đã **LIVE**; đã gộp chờ **Wave 48**: `#2045` (`LuuNguyet2027Card`), `#2048` (`[387-TV27-PD-01]` + `BARNUM`), `#2054` (`[387-TV27-HV-01]` dụng/hỉ/hỷ/kỵ thần + OpenAPI) | Deploy **Wave 48** & tái kiểm sống; giữ sạch `stale2026Hits = []` | `#2037`, `#2044`, `#2045`, `#2048`, `#2054` |
-| **3. Bảo mật, quyền riêng tư & PDF sạch** | `POST /api/nhan-tuong/phan-tich-anh` → **`410`**; **Phòng Tự Soi cục bộ 4 kênh** (`#1946/#1995/#2000`); **`[382-PDF-01]`** (`#1998`) & **`[385-PDF-02]`** (`#2030`) live; đã gộp chờ **Wave 48**: `#2052` (`ha-lac/luan-giai*`), `#2056` (`ha-lac/cast`) | Đưa `#2052/#2056` lên Wave 48; giữ `0` rò nguồn công khai | `#1953`, `#1998`, `#2030`, `#2052`, `#2056` |
-| **4. Kiểm định & hạ tầng** | **`EXPECTED_FILES = 537`** (`tests/gate_files.txt`); `deploy.yml` nâng trần `40` phút (`#2011`); Ca 389 ghi nhận `15s 502/404` khi deploy; **`#2059`** (`[381-YW-DATA-01]` `case-studies` `490→482`) đang chờ CI | Nghiên cứu zero-downtime Traefik drain; giữ `_dep_require_ == 2`, `ĐẠT` + CI xanh | `#1970`, `#1972`, `#2011`, `#2059`, `scripts/ci/gate.sh` |
+| **1. Kho sách PD (`740` bộ)** | **`740` thư mục `data/restored_books`** · xong `8/8` lô cũ (`342` cuốn) + **`W205–W210`** (`#2036`, `#2042`, `#2051`, `#2057`, `#2062`, `#2082` — `36` cuốn bổ sung); live **Wave 51** **`689` sách PD công khai** | Đưa `W210` lên Wave 52+ (`LIVE_BOOKS=695`); giữ `0` rò non-PD | `#2036`, `#2042`, `#2051`, `#2057`, `#2062`, `#2082` |
+| **2. Trải nghiệm 3 tầng & Tết 2027** | Đã gộp `5/5` PR `decisions/0058` (`#2064` Việt hóa Tổng Vận 2027, `#2065` PNG Hội Tụ, `#2068` OpenGraph/JSON-LD/`llms.txt`/`og-tet-2027.png`, `#2069` PNG Tết 2027, `#2081` benchmark `20x` + zero-downtime); `#2078` (`128` Định Lý Gốc), `#2084` (3 tầng Đại Lục Nhâm & Thái Ất) | Deploy **Wave 52+** & kiểm sống `og-tet-2027.png`, `llms.txt` | `#2064`, `#2065`, `#2068`, `#2069`, `#2078`, `#2081`, `#2084` |
+| **3. Bảo mật, quyền riêng tư & PDF sạch** | `POST /api/nhan-tuong/phan-tich-anh` → **`410`**; Phòng Tự Soi cục bộ 4 kênh; **`#2063`** (`GIEO-DUYEN.pdf`), **`#2087`** (`cards/daily` + `401` Mai Hoa), **`#2090`** (`Hoàng Cực` phồn thể PD), **`#2095`** (`Vũ Trụ` phồn thể Tầng 1) | Theo dõi `GIEO-DUYEN.pdf` live Wave 52+; gộp `#2106/#2107` & xử lý `bao-menh-pdf` | `#2063`, `#2087`, `#2090`, `#2095`, `#2106`, `#2107` |
+| **4. Kiểm định & hạ tầng** | **`EXPECTED_FILES = 539`** (`tests/gate_files.txt`), **`INVARIANT = 2`**; `case-studies` `482/482` `0` trùng (`#2059`); `11` PR đã `ĐẠT` audit chờ CI xanh | Chờ CI xanh & gộp `11` PR; tách PR sửa `test_mono_373_clean.py:66` (`#2031`) | `#2059`, `#2081`, `#2093–#2107`, `scripts/ci/gate.sh` |
 
 ## 📚 Tổng quan 12 môn trên `kinhdich.online`
 
 | Nhóm môn | Trạng thái nổi bật | Trọng tâm kế tiếp |
 | :--- | :--- | :--- |
-| **Tử Vi & Đẩu Quân** | `63` thẻ/cung, Đẩu Quân đúng năm âm `2026 Bính Ngọ` (`#1989`), `LuuNienPanel` sạch (`#1999`), `444` PR (`#1992`); chờ Wave 48: `#2045` (`LuuNguyet2027Card`), `#2048` (`[387-TV27-PD-01]` + `BARNUM`), `#2054` (`[387-TV27-HV-01]` dụng/hỉ/hỷ/kỵ thần + OpenAPI) | Đưa `#2045/#2048/#2054` lên Wave 48; dọn dần `no_boc` ở chart gốc |
-| **Bát Tự (Tứ Trụ)** | `63` Định Lý Gốc (`#1940`), cặp hình tượng kép live (`#1921`), `allowlist birth_mien` đồng bộ ADR-0040 (`#1999`) | Duy trì `0` rò thuật ngữ Tầng 1 |
-| **Kỳ Môn Độn Giáp** | Khôi phục `7/7` `Đọc đồng dạng` (`goc_nhin`), Việt hóa `Cấu trúc bàn`, bỏ note `wiki backlog` & `5,93×` (`#1990`) | Hậu kiểm sống `Ca 384` |
-| **Hà Lạc & Hoàng Cực** | `384/384` lời hào PD (`#1941`), sàn `2027` (`#1959`), Wave 47 đóng `[385-HC-2026-01]`; chờ Wave 48: `#2052` (`ha-lac/luan-giai*`), `#2056` (`ha-lac/cast`) | Deploy Wave 48 & tái kiểm sống |
-| **Mai Hoa, Lục Hào, Liên Hoa** | Mai Hoa `12` canh giờ (`#1934/#1948`), Liên Hoa × Bát Tự (`#1935`), checkbox chuẩn `:where()` (`#2008`) | Theo dõi dọn `mod 8/6` ở `maiHoaTime.js` |
-| **Đông Y & Gia Đạo** | Đủ `5/5` hành, sửa lệch `21` ngày Can Chi (`2026-01-01 = Ất Hợi`, `#1970/#1972`); `FamilySystemPanel` Việt hóa `chia lấy dư` (`#2008`) | Hậu kiểm sống `Ca 384` |
-| **Gieo Duyên & Nhân Tướng** | `.gd-other-row` hết bóp `22px` trên `1440px`/`360px` & chuẩn NFD giới tính (`#1988`); Nhân Tướng cục bộ `4` kênh (`#1953/#2000`) | Hậu kiểm DOM `360px` |
-| **Phong Thủy, Thiết Bản, Thần Số** | Sàn `2027` (`#1959/#1963`), Tết `2027 .ics` bỏ cứng `2026-12-31` (`#1954`), `Thần Số` sạch số chủ `11/22/33` | Xử lý nốt `[371-TB-01]` khi rà `Thiết Bản` |
-| **Thư viện PD & Yi Wiki** | **`728` thư mục sách cổ PD** (`8/8` lô cũ + **`#2036` W205**, **`#2042` W206**, **`#2051` W207**, **`#2057` W208** — `24` cuốn bổ sung sau `8/8`, `0` PR `w*-pd-*`), Wave 46 live `671` sách, `5` ấn phẩm biên khảo sạch (`#1998`), `#2030` live, `Yi Wiki` sạch (`#1991`); **`#2059`** (`[381-YW-DATA-01]` `case-studies` `490→482`) chờ CI | Đưa `W207–W208` lên Wave 48; giữ `0` CJK / `0` rò biến |
+| **Tử Vi & Đẩu Quân** | `63` thẻ/cung, **`#2078`** mở rộng `63→128` Định Lý Gốc (`14/14` môn `>=8`), **`#2094`** thêm `year_note_vi` cho `POST /api/tu-vi/dau-quan` (`[384-2026-DQ-01]`) | Đóng Ca 394 `yi-tu-vi` (`24/63` thiếu `mon`); tách PR vá `test_mono_373_clean.py:66` |
+| **Bát Tự (Tứ Trụ)** | `53` thẻ AST PD (`#2076`), nhãn nguồn chuẩn `Ca 387` (`#2061`), sạch thuật ngữ Tầng 1 cơ sở | Đóng Ca 394 `yi-bat-tu` (`luan-giai` T1 + `bao-menh-pdf` `0.4146`) |
+| **Kỳ Môn, Đại Lục Nhâm & Thái Ất** | Đủ đọc 3 tầng 2027 (`#2077`, `#2070`, `#2072`); **`#2084`** hiển thị 3 tầng Đại Lục Nhâm & Thái Ất (`0058`) | Deploy Wave 52+ & hậu kiểm sống |
+| **Hà Lạc & Hoàng Cực** | `384/384` lời hào PD, sàn `2027`; **`#2090`** chuyển chữ Hán giản thể → phồn thể & nguồn PD (`[385-HC-GIANTHE-01]`) | Chờ CI `#2100` (`ha-lac` Jaccard4 `< 0.35`) |
+| **Mai Hoa, Lục Hào, Liên Hoa** | Mai Hoa `12` canh giờ & Liên Hoa × Bát Tự live; **`#2087`** xóa `**` ở `cards/daily` & chặn `401` khách trên Mai Hoa (`[392-KD-CARDS-01]`) | Chờ CI `#2101` (`than-so`, `lien-hoa` Jaccard4 `< 0.35`) |
+| **Đông Y, Gia Đạo & Vũ Trụ** | Đủ `5/5` hành Đông Y, `FamilySystemPanel` sạch; **`#2095`** chuyển Hán giản thể → phồn thể & rà nhãn Tầng 1 (`[393-VU-TRU-01]`) | Duy trì `0` chữ Hán giản thể / `0` rò Tầng 1 |
+| **Gieo Duyên & Nhân Tướng** | **`#2063`** làm sạch nguồn non-PD trên `/GIEO-DUYEN.pdf`; Phòng Tự Soi cục bộ `4` kênh (`#2066/#2067/#2071/#2073/#2074/#2083`) | Theo dõi Wave 52+ `GIEO-DUYEN.pdf`; chờ CI `#2093` |
+| **Phong Thủy, Thiết Bản, Thần Số** | Sàn `2027`, Tết `2027`, `Thần Số` sạch số chủ `11/22/33`, `36` thẻ AST Trạch Nhật (`#2075/#2088`) | Chờ CI `#2096` (`thiet-ban` `vi:null`) & PR Thần Số PDF Jaccard |
+| **Thư viện PD & Yi Wiki** | **`740` thư mục sách cổ PD** (`W205–W210`), Wave 51 live **`689` sách**, `case-studies` `482/482` `0` trùng (`#2059`) | Đưa `W210` lên Wave 52+ (`LIVE_BOOKS=695`); chờ CI `#2097/#2098/#2104/#2105/#2107` |
 
 ## 🔒 Khóa bản quyền cứng
 
 - Giữ khóa *Cheiro 1959*, cấm dịch *Kim Thuyết*, giữ khóa `thiet-ban-than-so` (`403`), chặn `ha-lac-xuan-cang` trong `engine/yi_wiki/store.py` (`#1085`). *Campbell 1931* mở từ `2027-01-01T00:00:00Z` (`#1314`).
 
 ## 🟢 0 mục chờ CEO · ⏭️ Việc tiếp theo
-1. Deploy **Wave 48** (`#2045`, `#2048`, `#2051` W207, `#2052`, `#2054`, `#2056`, `#2057` W208) & tái kiểm sống `kinhdich.online`.
-2. Theo dõi CI xanh & gộp **`#2059`** (`[381-YW-DATA-01]` `case-studies` `490→482`).
-3. Theo dõi **`W209`** từ `oz-tech-radar`; nghiên cứu **zero-downtime Traefik drain** (ghi nhận `15s 502/404` tại Ca 389).
+1. Theo dõi CI xanh & gộp **11 PR đã `ĐẠT` audit**: `#2093`, `#2096`, `#2097`, `#2098`, `#2100`, `#2101`, `#2102`, `#2104`, `#2105` V2, `#2106`, `#2107`.
+2. Theo dõi **Wave 52+** deploy (`LIVE_BOOKS=695`, `GIEO-DUYEN.pdf`, `og-tet-2027.png`, `llms.txt`).
+3. Phối hợp đội bạn đóng các mục **Ca 394**: `yi-tu-vi` (`24/63` thiếu `mon`), `yi-bat-tu` (`luan-giai` T1 + `bao-menh-pdf` `0.4146`), PR Thần Số PDF Jaccard.
+4. Tách PR sửa assertion cũ `tests/test_mono_373_clean.py:66` (`ở` → `sau hiệu chỉnh đa kiểm định`, lệch từ `#2031`).
