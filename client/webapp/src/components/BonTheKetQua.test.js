@@ -527,4 +527,69 @@ describe("BonTheKetQua", () => {
     expect(modalText).toContain("nhờ lời nói mà có uy tín");
     expect(modalText).not.toContain("Tóm tắt đang xem (không phải nguyên văn cổ thư)");
   });
+
+  it("khi la_nguyen_van = false và nguồn bị sanitize thành 'Toàn Thư' hoặc 'Khung 12 cung Tử Vi' đều hiện nhãn tổng hợp đối chiếu", async () => {
+    const tomTat = baseTomTat();
+    tomTat.bon_the[0].luan_sau_0069 = {
+      trich_dan_goc: {
+        trich: "Mảng này hiện dựa trên vị trí cung và sự phối hợp các sao chính trên lá số.",
+        nguon: "Khung 12 cung Tử Vi",
+        la_nguyen_van: false,
+      },
+    };
+    host = document.createElement("div");
+    document.body.appendChild(host);
+    app = createApp(BonTheKetQua, { tomTat, ten: "Minh Lan", sinh: "18/04/1993 · 08:30", muoiHai: [] });
+    app.mount(host);
+    await nextTick();
+    host.querySelector(".btk-drawer-src .btk-pill-src").click();
+    await nextTick();
+    const modalText = document.body.querySelector('[role="dialog"]')?.textContent || "";
+    expect(modalText).toContain("Nội dung tổng hợp đối chiếu (không phải nguyên văn cổ thư)");
+    expect(modalText).not.toContain("Căn cứ từ bản đồ 14 sao gốc (Toàn Thư)");
+    expect(modalText).not.toContain("Trích dẫn nguồn sách cổ đối chiếu");
+  });
+
+  it("chỉ gắn nhãn bản đồ 14 sao khi có cờ tường minh nguon_loai='ban_do_14_sao' (không đoán từ chuỗi nguon)", async () => {
+    const tomTat = baseTomTat();
+    tomTat.bon_the[0].luan_sau_0069 = {
+      trich_dan_goc: {
+        trich: "Cự Môn — chủ về khẩu tài và phản biện.",
+        nguon: "Toàn Thư",
+        la_nguyen_van: false,
+        nguon_loai: "ban_do_14_sao",
+      },
+    };
+    host = document.createElement("div");
+    document.body.appendChild(host);
+    app = createApp(BonTheKetQua, { tomTat, ten: "Minh Lan", sinh: "18/04/1993 · 08:30", muoiHai: [] });
+    app.mount(host);
+    await nextTick();
+    host.querySelector(".btk-drawer-src .btk-pill-src").click();
+    await nextTick();
+    const modalText = document.body.querySelector('[role="dialog"]')?.textContent || "";
+    expect(modalText).toContain("Căn cứ từ bản đồ 14 sao gốc (Toàn Thư)");
+  });
+
+  it("kiểm strict boolean cho la_nguyen_van (chuỗi 'false' / số 1 không được xem là nguyên văn cổ thư)", async () => {
+    const tomTat = baseTomTat();
+    tomTat.bon_the[0].luan_sau_0069 = {
+      trich_dan_goc: {
+        trich: "Nội dung đã biên tập hoặc nguồn không phải boolean chuẩn.",
+        nguon: "Toàn Thư",
+        la_nguyen_van: "false",
+      },
+    };
+    host = document.createElement("div");
+    document.body.appendChild(host);
+    app = createApp(BonTheKetQua, { tomTat, ten: "Minh Lan", sinh: "18/04/1993 · 08:30", muoiHai: [] });
+    app.mount(host);
+    await nextTick();
+    host.querySelector(".btk-drawer-src .btk-pill-src").click();
+    await nextTick();
+    const modalText = document.body.querySelector('[role="dialog"]')?.textContent || "";
+    expect(modalText).toContain("Nội dung tổng hợp đối chiếu (không phải nguyên văn cổ thư)");
+    expect(modalText).not.toContain("Trích dẫn nguồn sách cổ đối chiếu");
+    expect(modalText).not.toContain("Căn cứ từ bản đồ 14 sao gốc (Toàn Thư)");
+  });
 });
