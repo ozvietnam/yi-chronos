@@ -3096,12 +3096,293 @@ describe("BatTuPanel: năm mục đời sống", () => {
       });
       expect(Object.keys(localStorage).filter((k) => k.startsWith(STORAGE_PREFIX))).toEqual([]);
       expect(Object.keys(localStorage).filter((k) => k.startsWith("yi.mot-cham.v1:"))).toEqual([]);
+      expect(hAuth.querySelector('[data-test="battu-khay-save-notice"]')?.textContent?.trim()).toBe(
+        "Chưa lưu được lựa chọn vào hồ sơ lúc này, bạn thử lại sau nhé.",
+      );
       expect(canhBao, canhBao.join("\n")).toEqual([]);
     } finally {
       currentUser.value = origUser;
       activePerson.value = origPerson;
       aAuth.unmount();
       hAuth.remove();
+      localStorage.clear();
+      globalThis.fetch = prevFetch;
+    }
+  });
+
+  it("hồi quy #2241 (P1): mở ngăn Tầng 7 rồi bấm '✕ Luận lại' hoặc đổi activePerson thì đóng lại, 0 mount & 0 POST", async () => {
+    const prevFetch = globalThis.fetch;
+    let tang7PostCount = 0;
+    vi.stubGlobal("fetch", vi.fn(async (url, opt = {}) => {
+      if (String(url).endsWith("/api/cross-paradigm/bu-khuyet-tang-7")) {
+        tang7PostCount += 1;
+        const body = {
+          method_id: "bu_khuyet_tang_7_v1",
+          reference_year: 2027,
+          reference_year_can_chi: "Đinh Mùi",
+          self_year_cross: null,
+          items: [],
+          sources: [],
+        };
+        return {
+          ok: true,
+          status: 200,
+          headers: new Headers({ "content-type": "application/json" }),
+          json: async () => body,
+          text: async () => JSON.stringify(body),
+        };
+      }
+      return prevFetch(url, opt);
+    }));
+
+    vi.resetModules();
+    const { currentUser } = await import("../stores/authStore.js");
+    const { activePerson, apiPersons } = await import("../stores/userDataStore.js");
+    const origPerson = activePerson.value;
+    const { default: BatTuPanelFresh } = await import("./BatTuPanel.vue");
+    const h = document.createElement("div");
+    document.body.appendChild(h);
+    const a = createApp(BatTuPanelFresh);
+    a.config.warnHandler = (msg) => canhBao.push(msg);
+    a.config.errorHandler = (err) => canhBao.push(String(err));
+    try {
+      currentUser.value = { user_id: "u_tang7_reset_test" };
+      apiPersons.value = [
+        { person_key: "self", relationship: "self", gender: "nữ", birth_datetime_local: "1990-03-15T08:20" },
+        { person_key: "spouse_1", relationship: "spouse", gender: "nam", birth_datetime_local: "1988-09-20T10:15" },
+      ];
+      a.mount(h);
+      await cho();
+      await cho();
+
+      // 1. Mở ngăn Tầng 7 -> mount 1 card, gọi POST lần 1
+      let details = h.querySelector('[data-test="battu-tang7-details"]');
+      expect(details).not.toBeNull();
+      expect(details.hasAttribute("open")).toBe(false);
+      details.open = true;
+      details.dispatchEvent(new Event("toggle"));
+      await cho();
+      await cho();
+      expect(details.querySelector('[data-test="bu-khuyet-tang-7"]')).not.toBeNull();
+      expect(tang7PostCount).toBe(1);
+
+      // 2. Bấm '✕ Luận lại' (reset()) -> sau khi luận lại, ngăn Tầng 7 phải đóng, 0 mount & 0 POST mới
+      const resetBtn = [...h.querySelectorAll("button.secondary-btn")].find((b) => b.textContent.includes("Luận lại"));
+      expect(resetBtn).toBeTruthy();
+      resetBtn.click();
+      await cho();
+      expect(h.querySelector('[data-test="battu-tang7-details"]')).toBeNull();
+
+      h.querySelector("button.apply-btn").click();
+      await cho();
+      await cho();
+      details = h.querySelector('[data-test="battu-tang7-details"]');
+      expect(details).not.toBeNull();
+      expect(details.hasAttribute("open")).toBe(false);
+      expect(details.querySelector('[data-test="bu-khuyet-tang-7"]')).toBeNull();
+      expect(tang7PostCount).toBe(1);
+
+      // 3. Mở lại ngăn Tầng 7 (POST lần 2), rồi đổi activePerson -> ngăn mới phải đóng, 0 mount & 0 POST mới
+      details.open = true;
+      details.dispatchEvent(new Event("toggle"));
+      await cho();
+      await cho();
+      expect(tang7PostCount).toBe(2);
+
+      activePerson.value = {
+        person_key: "other_person",
+        relationship: "self",
+        display_name: "Người khác",
+        birth_datetime_local: "1992-07-10T09:00",
+        gender: "nam",
+      };
+      await cho();
+      await cho();
+      details = h.querySelector('[data-test="battu-tang7-details"]');
+      expect(details).not.toBeNull();
+      expect(details.hasAttribute("open")).toBe(false);
+      expect(details.querySelector('[data-test="bu-khuyet-tang-7"]')).toBeNull();
+      expect(tang7PostCount).toBe(2);
+      expect(canhBao, canhBao.join("\n")).toEqual([]);
+    } finally {
+      activePerson.value = origPerson;
+      apiPersons.value = [];
+      currentUser.value = null;
+      await cho();
+      a.unmount();
+      h.remove();
+      globalThis.fetch = prevFetch;
+    }
+  });
+
+  it("hồi quy #2241 (P2): siết TANG7_DATE_RE chặn rác sau ngày/ngày sai và tái dùng resolvePersonTimezone cho 1943–1975", async () => {
+    const prevFetch = globalThis.fetch;
+    const tang7Payloads = [];
+    vi.stubGlobal("fetch", vi.fn(async (url, opt = {}) => {
+      if (String(url).endsWith("/api/cross-paradigm/bu-khuyet-tang-7")) {
+        tang7Payloads.push(JSON.parse(opt.body || "{}"));
+        const body = {
+          method_id: "bu_khuyet_tang_7_v1",
+          reference_year: 2027,
+          reference_year_can_chi: "Đinh Mùi",
+          self_year_cross: null,
+          items: [],
+          sources: [],
+        };
+        return {
+          ok: true,
+          status: 200,
+          headers: new Headers({ "content-type": "application/json" }),
+          json: async () => body,
+          text: async () => JSON.stringify(body),
+        };
+      }
+      return prevFetch(url, opt);
+    }));
+
+    vi.resetModules();
+    const { currentUser } = await import("../stores/authStore.js");
+    const { apiPersons } = await import("../stores/userDataStore.js");
+    const { nhoMui } = await import("../lib/dongHo.js");
+    const { default: BatTuPanelFresh } = await import("./BatTuPanel.vue");
+    const h = document.createElement("div");
+    document.body.appendChild(h);
+    const a = createApp(BatTuPanelFresh);
+    a.config.warnHandler = (msg) => canhBao.push(msg);
+    a.config.errorHandler = (err) => canhBao.push(String(err));
+    try {
+      nhoMui("1970-06-15T08:30", "Etc/GMT-8");
+      currentUser.value = { user_id: "u_tang7_date_tz_test" };
+      apiPersons.value = [
+        { person_key: "self", relationship: "self", gender: "nữ", birth_datetime_local: "1990-03-15T08:20" },
+        { person_key: "bad_trailing", relationship: "child", gender: "nữ", birth_datetime_local: "2018-04-02abc" },
+        { person_key: "bad_calendar", relationship: "child", gender: "nam", birth_datetime_local: "2018-02-31" },
+        { person_key: "bad_hour", relationship: "partner", gender: "nam", birth_datetime_local: "1991-11-11T25:00" },
+        { person_key: "bad_dt_tail", relationship: "partner", gender: "nam", birth_datetime_local: "1991-11-11T09:00xyz" },
+        { person_key: "ok_space_offset", relationship: "spouse", gender: "nam", birth_datetime_local: "1988-09-20 10:15:30+07:00", timezone: "   " },
+        { person_key: "ok_1970", relationship: "partner", gender: "nam", birth_datetime_local: "1970-06-15T08:30", timezone: "Asia/Ho_Chi_Minh" },
+        { person_key: "ok_foreign", relationship: "child", gender: "nữ", birth_datetime_local: "2018-04-02", timezone: "Asia/Tokyo" },
+      ];
+      a.mount(h);
+      await cho();
+      await cho();
+
+      const details = h.querySelector('[data-test="battu-tang7-details"]');
+      expect(details.querySelector("summary")?.textContent?.trim()).toBe(
+        "Người thương, Con cái & Cộng sự (Đã kết nối 3 hồ sơ · Tầng 7)",
+      );
+      details.open = true;
+      details.dispatchEvent(new Event("toggle"));
+      await cho();
+      await cho();
+
+      expect(tang7Payloads).toHaveLength(1);
+      expect(tang7Payloads[0].companions).toEqual([
+        { relation: "spouse", birth_datetime_local: "1988-09-20 10:15:30+07:00", timezone: "Asia/Ho_Chi_Minh", gender: "nam" },
+        { relation: "partner", birth_datetime_local: "1970-06-15T08:30", timezone: "Etc/GMT-8", gender: "nam" },
+        { relation: "child", birth_datetime_local: "2018-04-02", timezone: "Asia/Tokyo", gender: "nữ" },
+      ]);
+      expect(canhBao, canhBao.join("\n")).toEqual([]);
+    } finally {
+      nhoMui("1970-06-15T08:30", undefined);
+      apiPersons.value = [];
+      currentUser.value = null;
+      await cho();
+      a.unmount();
+      h.remove();
+      globalThis.fetch = prevFetch;
+    }
+  });
+
+  it("hồi quy #2255 (P2): kiểm { ok: false, status } từ saveLayer trên cả dilemma/location/calibration và báo lỗi nhẹ tiếng Việt", async () => {
+    const prevFetch = globalThis.fetch;
+    let nextLayerStatus = 401;
+    vi.stubGlobal("fetch", vi.fn(async (url, opt = {}) => {
+      const s = String(url);
+      if (s.endsWith("/api/cross-paradigm/trang-hoi-tu/ung-nghiem")) {
+        return {
+          ok: true,
+          status: 200,
+          headers: new Headers({ "content-type": "application/json" }),
+          json: async () => ({ status: "ok" }),
+          text: async () => JSON.stringify({ status: "ok" }),
+        };
+      }
+      if (s.includes("/api/auth/my/persons/42/layer")) {
+        const st = nextLayerStatus;
+        return {
+          ok: st >= 200 && st < 300,
+          status: st,
+          headers: new Headers({ "content-type": "application/json" }),
+          json: async () => (st >= 200 && st < 300 ? { status: "ok", layers: {} } : { detail: "err" }),
+          text: async () => "{}",
+        };
+      }
+      return prevFetch(url, opt);
+    }));
+
+    const { resetSoulmateStateForTest: resetFreshSoulmate } = await import("../composables/useSoulmateProfile.js");
+    resetFreshSoulmate();
+    localStorage.clear();
+    vi.resetModules();
+    const { resetSoulmateStateForTest: resetMod } = await import("../composables/useSoulmateProfile.js");
+    const { currentUser } = await import("../stores/authStore.js");
+    const { activePerson } = await import("../stores/userDataStore.js");
+    resetMod();
+    const origUser = currentUser.value;
+    const origPerson = activePerson.value;
+    const { default: BatTuPanelFresh } = await import("./BatTuPanel.vue");
+    const h = document.createElement("div");
+    document.body.appendChild(h);
+    const a = createApp(BatTuPanelFresh);
+    a.config.warnHandler = (msg) => canhBao.push(msg);
+    a.config.errorHandler = (err) => canhBao.push(String(err));
+    try {
+      currentUser.value = { user_id: 99 };
+      activePerson.value = { ...origPerson, id: 42, person_key: "p42", layers_json: {} };
+      a.mount(h);
+      await cho();
+
+      // 1. dilemma -> 401
+      nextLayerStatus = 401;
+      h.querySelector('[data-test="kmc-concern-suc_khoe"]').click();
+      await cho();
+      const notice401 = h.querySelector('[data-test="battu-khay-save-notice"]');
+      expect(notice401?.getAttribute("role")).toBe("status");
+      expect(notice401?.getAttribute("aria-live")).toBe("polite");
+      expect(notice401?.textContent?.trim()).toBe("Bạn cần đăng nhập lại để lưu lựa chọn vào hồ sơ.");
+
+      // 2. location -> 500
+      nextLayerStatus = 500;
+      const select = h.querySelector('[data-test="kmc-province-select"]');
+      select.value = "Đà Nẵng";
+      select.dispatchEvent(new Event("change"));
+      await cho();
+      expect(h.querySelector('[data-test="battu-khay-save-notice"]')?.textContent?.trim()).toBe(
+        "Chưa lưu được lựa chọn vào hồ sơ lúc này, bạn thử lại sau nhé.",
+      );
+
+      // 3. calibration -> 500
+      nextLayerStatus = 500;
+      h.querySelector('[data-test="kmc-fb-dung"]').click();
+      await cho();
+      await cho();
+      expect(h.querySelector('[data-test="battu-khay-save-notice"]')?.textContent?.trim()).toBe(
+        "Chưa lưu được lựa chọn vào hồ sơ lúc này, bạn thử lại sau nhé.",
+      );
+
+      // 4. Lưu lại thành công -> ẩn thông báo lỗi
+      nextLayerStatus = 200;
+      h.querySelector('[data-test="kmc-concern-tien_bac"]').click();
+      await cho();
+      expect(h.querySelector('[data-test="battu-khay-save-notice"]')).toBeNull();
+      expect(canhBao, canhBao.join("\n")).toEqual([]);
+    } finally {
+      currentUser.value = origUser;
+      activePerson.value = origPerson;
+      a.unmount();
+      h.remove();
+      resetMod();
       localStorage.clear();
       globalThis.fetch = prevFetch;
     }
