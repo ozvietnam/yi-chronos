@@ -283,7 +283,7 @@ function coTang2(r) {
   margin-bottom: 8px;
 }
 .ic {
-  font-size: 11px;
+  font-size: 12px;
   padding: 3px 9px;
   border-radius: 3px;
   background: var(--read-overlay-subtle);
@@ -319,11 +319,11 @@ function coTang2(r) {
   color: var(--read-heading);
 }
 .interp-row header small {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--read-text-dim);
 }
 .interp-verdict {
-  font-size: 10.5px;
+  font-size: 12px;
   padding: 1px 7px;
   border-radius: 2px;
   background: var(--read-overlay-subtle);
@@ -364,7 +364,7 @@ function coTang2(r) {
 .nh-row + .nh-row { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--read-border); }
 .nh-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .nh-badge {
-  font-size: 11.5px;
+  font-size: 12px;
   padding: 2px 8px;
   border-radius: 999px;
   border: 1px solid var(--read-border);
@@ -376,9 +376,9 @@ function coTang2(r) {
 .nh-badge[data-hanh="thổ"] { border-color: var(--hanh-tho); color: var(--hanh-tho); }
 .nh-badge[data-hanh="kim"] { border-color: var(--hanh-kim); color: var(--hanh-kim); }
 .nh-badge[data-hanh="thủy"] { border-color: var(--hanh-thuy); color: var(--hanh-thuy); }
-.nh-arrow { font-size: 11.5px; color: var(--read-text-dim); }
+.nh-arrow { font-size: 12px; color: var(--read-text-dim); }
 .nh-hoakhi {
-  font-size: 11px;
+  font-size: 12px;
   font-style: italic;
   color: var(--read-han);
 }
@@ -390,7 +390,7 @@ function coTang2(r) {
 }
 .nh-lech {
   margin: 5px 0 0 0;
-  font-size: 11.5px;
+  font-size: 12px;
   font-style: italic;
   line-height: 1.5;
   color: var(--read-text-dim);
@@ -406,7 +406,7 @@ function coTang2(r) {
   color: var(--read-text-soft);
 }
 .nh-hoagiai b { color: var(--read-heading); }
-.nh-hg-mota { display: block; margin-top: 2px; font-size: 11px; color: var(--read-text-dim); }
+.nh-hg-mota { display: block; margin-top: 2px; font-size: 12px; color: var(--read-text-dim); }
 /* ── ☸ Khối Quán chiếu Ngũ Uẩn (Tử Vi Bôn Ba) — TÁCH LỚP 8 lớp ── */
 .ngu-uan-block {
   margin-top: 10px;

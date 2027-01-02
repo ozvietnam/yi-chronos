@@ -322,7 +322,7 @@ const compareRows = computed(() => {
 .cmp-row.cmp-header .cmp-col small {
   display: block;
   color: var(--read-text-dim);
-  font-size: 11px;
+  font-size: 12px;
   margin-top: 2px;
 }
 .cmp-col {
@@ -349,7 +349,7 @@ const compareRows = computed(() => {
   padding: 6px 14px 9px 16px;
   background: var(--read-bg-soft);
   color: var(--read-jade-soft);
-  font-size: 11.5px;
+  font-size: 12px;
   font-style: italic;
 }
 .cmp-foot {
