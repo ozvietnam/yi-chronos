@@ -1,0 +1,928 @@
+{
+  "schema_version": "1.0.0",
+  "pack_id": "pack_nhan_tuong_tu_soi_mat_tay_ast",
+  "work_package_id": "W-STRATA-05",
+  "axis_id": "TRUC_3_HIEN_TRUONG_TNOW",
+  "title_vi": "Gói 20 thẻ quy luật tự soi khuôn mặt và bàn tay (Hình < Khí < Thần < Tâm)",
+  "monographs": [],
+  "rule_cards": [
+    {
+      "card_id": "card-nt-ts-mat-01",
+      "monograph_slug": "nhan-tuong-mayi-tuong-thuyet-thap-quan",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:classic:ma-yi-than-tuong:tuong-thuyet-thap-quan",
+      "primary_source_url": "https://github.com/youngzs/xuanxue/blob/main/docs/%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8/000%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8.md",
+      "source_quote_zh": "大凡观人之相貌，先观骨格，次看五行。 量三停之长短，察面部之盈亏， 观眉目之清秀，看神气之荣枯",
+      "root_principle_id": "AXIOM_ISOMORPHISM",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          { "op": "EQ", "field": "school_active", "value": true },
+          { "op": "HAS_KEY", "field": "tam_dinh_spread" }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "GTE",
+        "field": "tam_dinh_spread",
+        "value": 0.12
+      },
+      "primary_statement_vi": "Ba phần khuôn mặt (trán, vùng mũi gò má, vùng cằm) đang gần mức đều nhau quanh một phần ba mỗi phần. Tỷ lệ này chỉ mô tả bố cục nhìn từ góc máy hiện tại, luôn đặt sau sắc diện, ánh mắt và nếp sống theo thứ bậc Hình < Khí < Thần < Tâm.",
+      "reversed_statement_vi": "Khi chênh lệch giữa phần dài nhất và ngắn nhất đạt từ 0,12 trở lên, hãy kiểm tra lại vị trí chân tóc, góc nghiêng đầu và cự ly máy ảnh trước khi nhận xét; tuyệt đối không dùng tỷ lệ ba phần để gán nhãn hơn kém hay vận hạn.",
+      "why_root_vi": "Ma Y Thần Tướng mở đầu bằng việc nhìn tổng thể ba phần khuôn mặt cùng thần khí, không tách rời một con số hình học để suy đoán cả đời.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "tam-dinh-can-doi",
+          "label_vi": "Ba phần mặt khá đều",
+          "facts": { "school_active": true, "tam_dinh_spread": 0.05 },
+          "expect_reversed": false
+        },
+        {
+          "id": "tam-dinh-chenh-nhieu",
+          "label_vi": "Ba phần chênh từ 0,12 trở lên",
+          "facts": { "school_active": true, "tam_dinh_spread": 0.16 },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-ts-mat-02",
+      "monograph_slug": "nhan-tuong-xunzi-co-thanh-hinh-di",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:wikisource:tuan-tu-phi-tuong-thien:rev382201:thanh-hien-hinh-di",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E8%8D%80%E5%AD%90/%E9%9D%9E%E7%9B%B8%E7%AF%87",
+      "source_quote_zh": "故長短、小大、善惡、形相，非吉凶也。古之人無有也，學者不道也。",
+      "root_principle_id": "AXIOM_ISOMORPHISM",
+      "root_relation": "TA_KHAC",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          { "op": "EQ", "field": "school_active", "value": true },
+          { "op": "EQ", "field": "tam_dinh_lech_nhieu", "value": true }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "uu_tien_hanh_vi_thuc",
+        "value": true
+      },
+      "primary_statement_vi": "Sự dài ngắn khác nhau giữa trán, giữa mặt và cằm là nét đa dạng tự nhiên của mỗi người. Cổ học nghiêm túc khẳng định khung mặt lệch không báo hiệu cát hung hay giàu nghèo, cũng không chấm điểm đẹp xấu bẩm sinh.",
+      "reversed_statement_vi": "Khi chuyển trọng tâm sang cách suy nghĩ, giữ lời hứa và năng lực giải quyết việc thật, sự chênh lệch ba phần mặt lùi hẳn xuống vai trò phụ theo đúng tinh thần Hình < Khí < Thần < Tâm.",
+      "why_root_vi": "Tuân Tử trong thiên Phi Tướng bác bỏ thẳng việc lấy vóc dáng dài ngắn hay hình tướng bẩm sinh làm thước đo phúc họa.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "dang-lo-tam-dinh-lech",
+          "label_vi": "Mới nhìn thấy ba phần chênh nhau",
+          "facts": { "school_active": true, "tam_dinh_lech_nhieu": true, "uu_tien_hanh_vi_thuc": false },
+          "expect_reversed": false
+        },
+        {
+          "id": "dat-trong-tam-hanh-vi",
+          "label_vi": "Đã đặt trọng tâm vào việc làm thực tế",
+          "facts": { "school_active": true, "tam_dinh_lech_nhieu": true, "uu_tien_hanh_vi_thuc": true },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-ts-mat-03",
+      "monograph_slug": "nhan-tuong-nhan-luan-quyen-thuong-tu-duc-dich-le",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:wikisource:nhan-luan-dai-thong-phu:rev762464:ngu-nhac",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=762464",
+      "source_quote_zh": "四瀆須宜深且闊五嶽必要穹與隆",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          { "op": "EQ", "field": "school_active", "value": true },
+          { "op": "HAS_KEY", "field": "ngu_nhac_asym" }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "GT",
+        "field": "ngu_nhac_asym",
+        "value": 0.22
+      },
+      "primary_statement_vi": "Năm điểm gồ nổi trên mặt (trán, sống mũi, cằm và hai gò má) đang cân đối quanh trục giữa. Hãy dùng bố cục hài hòa này để tự soi xem cổ vai có thả lỏng và gương mặt có tự nhiên khi giao tiếp hay không.",
+      "reversed_statement_vi": "Độ lệch giữa hai điểm gò má vượt mức 0,22 thường xuất phát từ đầu hơi xoay nhẹ, điểm chạm lệch tay hoặc bóng đèn nghiêng một bên; không được suy thành mất cân bằng tính cách hay vận khí.",
+      "why_root_vi": "Nhân Luân Đại Thống Phú nhắc đến Ngũ Nhạc theo tinh thần hài hòa tổng thể của cả năm vùng chứ không soi một điểm riêng lẻ.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "ngu-nhac-can-xung",
+          "label_vi": "Hai gò má cân quanh trục giữa",
+          "facts": { "school_active": true, "ngu_nhac_asym": 0.08 },
+          "expect_reversed": false
+        },
+        {
+          "id": "ngu-nhac-lech-truc",
+          "label_vi": "Hai điểm gò má lệch trên 0,22",
+          "facts": { "school_active": true, "ngu_nhac_asym": 0.29 },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-ts-mat-04",
+      "monograph_slug": "nhan-tuong-nhan-luan-quyen-ha-than-an-khi-tinh",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:wikisource:nhan-luan-dai-thong-phu:quyen-ha:1867-1889",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E4%BA%BA%E5%80%AB%E5%A4%A7%E7%B5%B1%E8%B3%A6/%E5%8D%B7%E4%B8%8B",
+      "source_quote_zh": "神安則氣靜而覆。如是寵辱不足驚，喜怒不足觸。",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "SINH_TA",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          { "op": "EQ", "field": "school_active", "value": true },
+          { "op": "EQ", "field": "kiem_tra_ngu_nhac", "value": true }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "mat_ngu_hoac_cang_thang",
+        "value": true
+      },
+      "primary_statement_vi": "Khi đối chiếu Ngũ Nhạc cùng hơi thở chậm và cơ mặt thư giãn, điểm tựa giữa mặt giúp bạn quan sát cảm giác vững vàng ở hiện tại. Vùng cơ trung tâm mềm hay gồng thường phản ánh nhịp nghỉ hơn là đường nét xương bẩm sinh.",
+      "reversed_statement_vi": "Nếu đang thiếu ngủ hoặc căng thẳng, cơ hàm và giữa mày dễ siết lại làm cả năm vùng trông nặng nề hơn thường lệ; hãy tạm gác nhận xét để nghỉ ngơi và thở đều trước.",
+      "why_root_vi": "Phần Quyển Hạ của Nhân Luân Đại Thống Phú nhấn mạnh tinh thần yên ổn thì hơi thở mới trầm tĩnh trước chuyện vui buồn bất chợt.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "ngu-nhac-thu-gian",
+          "label_vi": "Tinh thần êm và nghỉ đủ",
+          "facts": { "school_active": true, "kiem_tra_ngu_nhac": true, "mat_ngu_hoac_cang_thang": false },
+          "expect_reversed": false
+        },
+        {
+          "id": "ngu-nhac-dang-cang",
+          "label_vi": "Đang thiếu ngủ hoặc căng thẳng",
+          "facts": { "school_active": true, "kiem_tra_ngu_nhac": true, "mat_ngu_hoac_cang_thang": true },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-ts-mat-05",
+      "monograph_slug": "nhan-tuong-bg-c7-khi-sac-chu-ky",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:wikisource:bang-giam:rev2604930:ch7-khi-sac",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E5%86%B0%E9%91%91",
+      "source_quote_zh": "有一日之氣色，早透、晝滿、晚停、暮靜是也。",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          { "op": "EQ", "field": "school_active", "value": true },
+          { "op": "HAS_KEY", "field": "do_sang_mat" }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          { "op": "LT", "field": "do_sang_mat", "value": 88 },
+          { "op": "GT", "field": "do_sang_mat", "value": 215 }
+        ]
+      },
+      "primary_statement_vi": "Độ sáng vùng mặt nằm trong khoảng dễ quan sát (từ 88 đến 215), giúp bạn nhận biết sắc diện tại thời điểm hiện tại. Dù đủ sáng, hãy luôn nhớ sắc mặt thay đổi từ sáng tới tối theo nhiệt độ phòng và giấc ngủ chứ không giữ nguyên cả tháng.",
+      "reversed_statement_vi": "Khung hình đang quá tối (dưới 88) hoặc quá lóa (trên 215) nên làm sai lệch màu da thật; tạm dừng mọi nhận xét về sắc mặt và hướng mặt về phía ánh sáng ban ngày dịu trước khi tự soi lại.",
+      "why_root_vi": "Băng Giám chương 7 chỉ rõ sắc diện biến đổi qua bốn nhịp trong ngày (sáng, trưa, chiều, tối) nên không được đọc dưới nguồn sáng cực đoan.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "do-sang-vua-du",
+          "label_vi": "Độ sáng dịu nằm giữa 88 và 215",
+          "facts": { "school_active": true, "do_sang_mat": 148 },
+          "expect_reversed": false
+        },
+        {
+          "id": "do-sang-qua-toi",
+          "label_vi": "Khung hình tối dưới ngưỡng 88",
+          "facts": { "school_active": true, "do_sang_mat": 64 },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-ts-mat-06",
+      "monograph_slug": "nhan-tuong-bang-giam-khi-sac-chuyen-bien-tnow",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:wikisource:bang-giam:rev2604930:3181-3199",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E5%86%B0%E9%91%91",
+      "source_quote_zh": "人以氣為主，於內為精神，於外為氣色。",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "SINH_TA",
+      "khi_vector": "PHAT_TAN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          { "op": "EQ", "field": "school_active", "value": true },
+          { "op": "HAS_KEY", "field": "chenh_bong_hai_ben" }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "GT",
+        "field": "chenh_bong_hai_ben",
+        "value": 28
+      },
+      "primary_statement_vi": "Ánh sáng trải khá đều trên hai nửa khuôn mặt nên bóng đổ ít làm sai lệch cảm giác cân xứng. Bạn vẫn cần nhớ sắc da chịu tác động trực tiếp từ ánh đèn vàng ấm hay đèn trắng lạnh trong phòng.",
+      "reversed_statement_vi": "Chênh lệch độ sáng giữa bên trái và bên phải vượt 28 đơn vị tạo mảng bóng sâu giả, dễ khiến người xem nhầm thành hai bên mặt lệch nhau hoặc sắc mặt sạm một nửa; hãy xoay mặt đón sáng đều phía trước rồi mới quan sát.",
+      "why_root_vi": "Khí sắc là biểu hiện mỏng ngoài da rất dễ bị nhiễu bởi hướng đèn, cần tách nhiễu quang học khỏi tinh thần thật bên trong.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "sang-hai-ben-deu",
+          "label_vi": "Hai bên mặt nhận sáng đều",
+          "facts": { "school_active": true, "chenh_bong_hai_ben": 12 },
+          "expect_reversed": false
+        },
+        {
+          "id": "bong-nghieng-manh",
+          "label_vi": "Ánh đèn nghiêng chênh trên 28",
+          "facts": { "school_active": true, "chenh_bong_hai_ben": 41 },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-ts-mat-07",
+      "monograph_slug": "nhan-tuong-mayi-tuong-thuyet-thap-quan",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:classic:ma-yi-than-tuong:tuong-thuyet-thap-quan-distance",
+      "primary_source_url": "https://github.com/youngzs/xuanxue/blob/main/docs/%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8/000%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8.md",
+      "source_quote_zh": "量三停之长短，察面部之盈亏， 观眉目之清秀，看神气之荣枯",
+      "root_principle_id": "ROOT_FRACTAL_SCALE",
+      "root_relation": "KHAC_TA",
+      "khi_vector": "XUNG_KICH",
+      "epistemic_tier": "TIER_B_MEASURED_CORPUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          { "op": "EQ", "field": "school_active", "value": true },
+          { "op": "HAS_KEY", "field": "khoang_cach_may_cm" }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "LT",
+        "field": "khoang_cach_may_cm",
+        "value": 100
+      },
+      "primary_statement_vi": "Khoảng cách máy từ 100 cm trở lên (chuẩn đẹp khoảng 1,5 m ngang tầm mắt) giúp hạn chế méo phối cảnh giữa sống mũi, gò má và tai. Ngay cả ở cự ly chuẩn, tỷ lệ mặt vẫn đứng sau thần thái và cách hành xử hàng ngày.",
+      "reversed_statement_vi": "Chụp sát mặt dưới 100 cm (kiểu tự chụp 30 cm) làm ống kính góc rộng phóng đại sống mũi trông lớn hơn khoảng 29 đến 30 phần trăm so với cự ly 1,5 m (đối chiếu nghiên cứu của Ward và cộng sự năm 2018); hệ thống khóa hoàn toàn việc bình luận tỷ lệ mũi và giữa mặt.",
+      "why_root_vi": "Phối cảnh gần biến dạng tỷ lệ giải phẫu thật — không đo hình dạng bằng ống kính đặt sát mặt rồi gán thành đặc điểm bẩm sinh.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "cu-ly-chuan-150cm",
+          "label_vi": "Đặt máy xa chuẩn 150 cm",
+          "facts": { "school_active": true, "khoang_cach_may_cm": 150 },
+          "expect_reversed": false
+        },
+        {
+          "id": "cu-ly-can-30cm",
+          "label_vi": "Chụp sát mặt 30 cm",
+          "facts": { "school_active": true, "khoang_cach_may_cm": 30 },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-ts-mat-08",
+      "monograph_slug": "nhan-tuong-bg-c1-than-cot",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:wikisource:bang-giam:rev2604930:ch1-than-cot",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E5%86%B0%E9%91%91",
+      "source_quote_zh": "脫穀為糠，其髓斯存，神之謂也。山騫不崩，惟石為鎮，骨之謂也。一身精神，具乎兩目；一身骨相，具乎面部。",
+      "root_principle_id": "AXIOM_ISOMORPHISM",
+      "root_relation": "SINH_TA",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          { "op": "EQ", "field": "school_active", "value": true },
+          { "op": "HAS_KEY", "field": "trang_thai_than_mat" }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "IN",
+        "field": "trang_thai_than_mat",
+        "values": ["met_moi_tam", "thieu_ngu"]
+      },
+      "primary_statement_vi": "Khi nhìn vào đôi mắt tỉnh táo, tập trung và ánh nhìn không chao đảo, bạn đang chạm đúng tầng Thần — đứng cao hơn cả Hình tĩnh và Khí sắc. Sự rõ ràng trong giao tiếp bắt đầu từ tâm trí nghỉ đủ và không phân tán.",
+      "reversed_statement_vi": "Nếu đôi mắt đang cay mỏi, đờ đẫn do thức khuya hoặc nhìn màn hình lâu, đó chỉ là dấu hiệu cơ thể cần ngủ và chớp mắt thư giãn; cấm đọc mệt mỏi tạm thời thành tinh thần yếu hay thiếu bản lĩnh.",
+      "why_root_vi": "Băng Giám xem toàn bộ tinh thần hội tụ ở hai mắt, nên khi mắt mỏi tạm thời thì mọi kết luận thần thái đều phải tạm dừng.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "than-mat-sang-dinh",
+          "label_vi": "Ánh mắt tỉnh táo ổn định",
+          "facts": { "school_active": true, "trang_thai_than_mat": "dinh_tinh_sang" },
+          "expect_reversed": false
+        },
+        {
+          "id": "than-mat-met-moi",
+          "label_vi": "Đôi mắt mỏi do thức khuya",
+          "facts": { "school_active": true, "trang_thai_than_mat": "met_moi_tam" },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-ts-mat-09",
+      "monograph_slug": "nhan-tuong-bg-c3-dung-mao",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:wikisource:bang-giam:rev2604930:ch3-dung-mao",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E5%86%B0%E9%91%91",
+      "source_quote_zh": "容貴整，整非整齊之謂。短不豕蹲，長不茅立，肥不熊餐，瘦不鵲寒，所謂整也。",
+      "root_principle_id": "AXIOM_ISOMORPHISM",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          { "op": "EQ", "field": "school_active", "value": true },
+          { "op": "HAS_KEY", "field": "tu_the_dau_vai" }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "IN",
+        "field": "tu_the_dau_vai",
+        "values": ["khom_met", "cang_cung"]
+      },
+      "primary_statement_vi": "Cổ thẳng, cằm ngang tự nhiên và vai thả lỏng nâng đỡ cả thần thái khuôn mặt dù dáng người cao thấp hay đậm thanh khác nhau. Sự chỉnh tề thật nằm ở tác phong cân đối chứ không ở khuôn mẫu đẹp cố định.",
+      "reversed_statement_vi": "Khi vai gồng cứng hoặc cổ cúi khom vì mỏi mệt, phần dưới mặt bị ép gập và ánh nhìn sụp thấp xuống; hãy đứng dậy xoay nhẹ vai, uống ngụm nước và hít sâu trước khi tự đánh giá diện mạo.",
+      "why_root_vi": "Băng Giám chương 3 phân biệt chỉnh tề hài hòa theo thể trạng riêng với việc rập khuôn ngoại hình theo một chuẩn duy nhất.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "tu-the-thang-tu-nhien",
+          "label_vi": "Cổ thẳng vai mở tự nhiên",
+          "facts": { "school_active": true, "tu_the_dau_vai": "ngay_ngan_tu_nhien" },
+          "expect_reversed": false
+        },
+        {
+          "id": "tu-the-khom-vai",
+          "label_vi": "Cúi khom vai vì ngồi lâu",
+          "facts": { "school_active": true, "tu_the_dau_vai": "khom_met" },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-ts-mat-10",
+      "monograph_slug": "nhan-tuong-tqsj-khi-hoa-than-dinh",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:classic:taiqing-shenjian:j1-khi-hoa-than-dinh",
+      "primary_source_url": "https://github.com/youngzs/xuanxue/blob/main/docs/%E5%A4%AA%E6%B8%85%E7%A5%9E%E9%89%B4/002%E5%8D%B7%E4%B8%80.md",
+      "source_quote_zh": "肉隐骨中骨隐体，色隐神中神隐眸。",
+      "root_principle_id": "AXIOM_ISOMORPHISM",
+      "root_relation": "SINH_TA",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          { "op": "EQ", "field": "school_active", "value": true },
+          { "op": "EQ", "field": "tu_soi_khuon_mat", "value": true }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "chi_nhin_mot_tam_anh",
+        "value": true
+      },
+      "primary_statement_vi": "Tự soi mặt theo nhiều ngày liên tiếp giúp bạn thấy rõ mối nối giữa giấc ngủ, nhịp thở và nét mặt hiền hòa. Dữ liệu chỉ xử lý ngay trên máy rồi xóa sạch, không lưu ảnh hay dữ liệu sinh trắc cá nhân ra ngoài.",
+      "reversed_statement_vi": "Một tấm ảnh tĩnh chụp vội không nói lên thói quen sống hay lòng tốt của bất kỳ ai; muốn hiểu bản thân phải quan sát qua nhiều buổi và đối chiếu trực tiếp với hành động lặp lại.",
+      "why_root_vi": "Thái Thanh Thần Giám xếp tầng sâu từ da thịt tới xương, từ sắc tới thần rồi ẩn vào ánh mắt — nhắc người đọc nhìn vào bên trong.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "quan-sat-nhieu-ngay",
+          "label_vi": "Tự theo dõi nhiều buổi nối tiếp",
+          "facts": { "school_active": true, "tu_soi_khuon_mat": true, "chi_nhin_mot_tam_anh": false },
+          "expect_reversed": false
+        },
+        {
+          "id": "chi-mot-anh-tinh",
+          "label_vi": "Chỉ dựa trên một tấm ảnh duy nhất",
+          "facts": { "school_active": true, "tu_soi_khuon_mat": true, "chi_nhin_mot_tam_anh": true },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-ts-tay-01",
+      "monograph_slug": "nhan-tuong-cheiro-language-of-hand",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:archive:cheiroslanguageo00hamo:shape-elementary-square",
+      "primary_source_url": "https://archive.org/details/cheiroslanguageo00hamo",
+      "source_quote_zh": "The first deals with the shape of the hand and fingers",
+      "root_principle_id": "AXIOM_ISOMORPHISM",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          { "op": "EQ", "field": "school_active", "value": true },
+          { "op": "IN", "field": "dang_tay_cheiro", "values": ["elementary", "square"] }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "dung_de_ep_nghe_nghiep",
+        "value": true
+      },
+      "primary_statement_vi": "Trong truyền thống phương Tây của Cheiro (1894/1900), dáng tay Thực tiễn (lòng rộng, ngón ngắn khỏe) gợi phong cách giản dị gần việc tay chân, còn dáng tay Vuông (lòng và đầu ngón cân vuông) gợi sự chuộng trật tự, rõ ràng. Đọc như ẩn dụ tự soi sở thích làm việc.",
+      "reversed_statement_vi": "Không dùng dáng tay Thực tiễn hay Vuông để ép chọn nghề hay hạ thấp năng lực sáng tạo của ai; kỹ năng tích lũy, học hỏi và lựa chọn có ý thức luôn thắng mọi phân loại hình dáng bàn tay.",
+      "why_root_vi": "Truyền thống phân dáng bàn tay chỉ gợi ý ngôn ngữ mô tả phong cách văn hóa, hoàn toàn nằm dưới hành động và năng lực thật.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "dang-tay-vuong-tham-chieu",
+          "label_vi": "Đọc dáng tay Vuông như gợi ý phong cách",
+          "facts": { "school_active": true, "dang_tay_cheiro": "square", "dung_de_ep_nghe_nghiep": false },
+          "expect_reversed": false
+        },
+        {
+          "id": "ep-nghe-theo-dang-tay",
+          "label_vi": "Có xu hướng ép nghề theo dáng tay",
+          "facts": { "school_active": true, "dang_tay_cheiro": "elementary", "dung_de_ep_nghe_nghiep": true },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-ts-tay-02",
+      "monograph_slug": "nhan-tuong-cheiro-language-of-hand",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:archive:cheiroslanguageo00hamo:shape-spatulate",
+      "primary_source_url": "https://archive.org/details/cheiroslanguageo00hamo",
+      "source_quote_zh": "The first deals with the shape of the hand and fingers",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "TA_SINH",
+      "khi_vector": "PHAT_TAN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          { "op": "EQ", "field": "school_active", "value": true },
+          { "op": "EQ", "field": "dang_tay_cheiro", "value": "spatulate" }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "gan_nhan_tinh_cach_cung",
+        "value": true
+      },
+      "primary_statement_vi": "Dáng tay Mái chèo (đầu ngón hoặc gốc bàn tay loe nhẹ) trong sách cổ Cheiro thường gắn với hình ảnh năng động, thích di chuyển và thử nghiệm cách làm mới. Bạn có thể tự hỏi xem mình có thực sự hợp nhịp làm việc đó trong giai đoạn hiện tại không.",
+      "reversed_statement_vi": "Đầu ngón nở có thể đơn giản là đặc điểm khớp xương hoặc thói quen cầm nắm lao động lâu năm; không gán cứng rằng chủ nhân luôn nóng vội hay không thể ngồi làm công việc tỉ mỉ.",
+      "why_root_vi": "Tách riêng hình ảnh biểu trưng của bảy dáng tay khỏi sự gán ghép tính cách cứng nhắc không có bằng chứng thống kê.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "mai-cheo-tu-soi",
+          "label_vi": "Tự soi sở thích vận động",
+          "facts": { "school_active": true, "dang_tay_cheiro": "spatulate", "gan_nhan_tinh_cach_cung": false },
+          "expect_reversed": false
+        },
+        {
+          "id": "mai-cheo-gan-nhan",
+          "label_vi": "Suy diễn cứng thành tính nóng vội",
+          "facts": { "school_active": true, "dang_tay_cheiro": "spatulate", "gan_nhan_tinh_cach_cung": true },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-ts-tay-03",
+      "monograph_slug": "nhan-tuong-cheiro-language-of-hand",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:archive:cheiroslanguageo00hamo:shape-philosophic",
+      "primary_source_url": "https://archive.org/details/cheiroslanguageo00hamo",
+      "source_quote_zh": "The first deals with the shape of the hand and fingers",
+      "root_principle_id": "ROOT_BINARY",
+      "root_relation": "SINH_TA",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          { "op": "EQ", "field": "school_active", "value": true },
+          { "op": "EQ", "field": "dang_tay_cheiro", "value": "philosophic" }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "thieu_thuc_hanh_kiem_chung",
+        "value": true
+      },
+      "primary_statement_vi": "Dáng tay Triết lý (ngón dài, khớp ngón hiện rõ) trong hệ phân loại Cheiro gợi hình thói quen phân tích kỹ và cân nhắc nguyên lý trước khi hành động. Coi đây là lời mời tự rà soát điểm cân bằng giữa suy nghĩ và bắt tay làm thật.",
+      "reversed_statement_vi": "Nếu chỉ dựa vào hình khớp ngón để tự nhận mình sâu sắc mà thiếu bước thử nghiệm thực tế, dễ rơi vào ảo giác hiểu biết; thước đo đúng vẫn là quyết định rõ ràng và kết quả kiểm chứng được.",
+      "why_root_vi": "Chiều sâu tư duy được nuôi dưỡng bằng đọc hiểu và kiểm nghiệm đời thực, không do độ gồ của khớp ngón tay quyết định.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "triet-ly-can-bang",
+          "label_vi": "Suy nghĩ gắn với hành động",
+          "facts": { "school_active": true, "dang_tay_cheiro": "philosophic", "thieu_thuc_hanh_kiem_chung": false },
+          "expect_reversed": false
+        },
+        {
+          "id": "triet-ly-nghi-nhieu",
+          "label_vi": "Tự nhận sâu sắc nhưng thiếu kiểm chứng",
+          "facts": { "school_active": true, "dang_tay_cheiro": "philosophic", "thieu_thuc_hanh_kiem_chung": true },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-ts-tay-04",
+      "monograph_slug": "nhan-tuong-cheiro-language-of-hand",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:archive:cheiroslanguageo00hamo:shape-conic-psychic",
+      "primary_source_url": "https://archive.org/details/cheiroslanguageo00hamo",
+      "source_quote_zh": "The first deals with the shape of the hand and fingers",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "SINH_TA",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          { "op": "EQ", "field": "school_active", "value": true },
+          { "op": "IN", "field": "dang_tay_cheiro", "values": ["conic", "psychic"] }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "suy_dien_thien_huong_bam_sinh",
+        "value": true
+      },
+      "primary_statement_vi": "Dáng tay Thon (ngón thuôn đều) và dáng tay Mảnh (bàn tay nhỏ, mềm) trong văn hóa đọc tay phương Tây được ví với óc thẩm mỹ, sự tinh tế và trí tưởng tượng giàu màu sắc. Phù hợp để khơi gợi câu hỏi về môi trường nuôi dưỡng cảm xúc lành mạnh.",
+      "reversed_statement_vi": "Tuyệt đối không cho rằng bàn tay thon mảnh thì yếu ớt, thiếu lý trí hay kém khả năng quản trị; rèn luyện thói quen ghi chép và lập kế hoạch giúp bất kỳ ai phát huy song song cả cảm xúc lẫn tính kỷ luật.",
+      "why_root_vi": "Ngăn định kiến yếu mềm hay xa rời thực tế bị gán nhầm lên những bàn tay có vóc dáng thon mảnh tự nhiên.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "tay-thon-goi-y",
+          "label_vi": "Đọc như ẩn dụ nhạy cảm thẩm mỹ",
+          "facts": { "school_active": true, "dang_tay_cheiro": "conic", "suy_dien_thien_huong_bam_sinh": false },
+          "expect_reversed": false
+        },
+        {
+          "id": "tay-manh-suy-dien",
+          "label_vi": "Gán nhãn bẩm sinh yếu ớt thiếu lý trí",
+          "facts": { "school_active": true, "dang_tay_cheiro": "psychic", "suy_dien_thien_huong_bam_sinh": true },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-ts-tay-05",
+      "monograph_slug": "nhan-tuong-nldt-thanh-am-va-chi-ban-tay",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:wikisource:nhan-luan-dai-thong-phu:rev2514842:tay-va-am",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E4%BA%BA%E5%80%AB%E5%A4%A7%E7%B5%B1%E8%B3%A6/%E5%8D%B7%E4%B8%8B",
+      "source_quote_zh": "指節欲其纖直，腕頭欲其圓勁。厚而密者，謀必有得；薄而疏者，心多不稱。",
+      "root_principle_id": "ROOT_FIVE_PHASES",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          { "op": "EQ", "field": "school_active", "value": true },
+          { "op": "EQ", "field": "dang_tay_cheiro", "value": "mixed" }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "so_sanh_bang_thanh_tich_thuc",
+        "value": true
+      },
+      "primary_statement_vi": "Dáng tay Hỗn hợp quy tụ nhiều nét từ sáu nhóm trên của Cheiro — đây lại chính là dạng phổ biến nhất ngoài đời, nhắc rằng con người vốn đa năng và linh hoạt, hiếm khi gói gọn vừa trong một nhãn duy nhất.",
+      "reversed_statement_vi": "Cả truyền thống Á Đông lẫn phương Tây đều xếp việc mô tả bàn tay dưới kết quả lao động thực tế; khi đã có bằng chứng năng lực rõ ràng, dáng bàn tay không còn giữ trọng số đánh giá.",
+      "why_root_vi": "Ghép góc nhìn Nhân Luân Đại Thống Phú với nhóm thứ bảy Hỗn hợp của Cheiro để khẳng định bản chất thích nghi linh hoạt của con người.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "dang-tay-hon-hop",
+          "label_vi": "Tự nhận diện tính đa năng thích nghi",
+          "facts": { "school_active": true, "dang_tay_cheiro": "mixed", "so_sanh_bang_thanh_tich_thuc": false },
+          "expect_reversed": false
+        },
+        {
+          "id": "doi-chieu-nang-luc",
+          "label_vi": "Đã đối chiếu bằng thành quả công việc",
+          "facts": { "school_active": true, "dang_tay_cheiro": "mixed", "so_sanh_bang_thanh_tich_thuc": true },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-ts-tay-06",
+      "monograph_slug": "nhan-tuong-cheiro-language-of-hand",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:archive:cheiroslanguageo00hamo:line-heart",
+      "primary_source_url": "https://archive.org/details/cheiroslanguageo00hamo",
+      "source_quote_zh": "the second to the lines and markings of the palm",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "SINH_TA",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          { "op": "EQ", "field": "school_active", "value": true },
+          { "op": "HAS_KEY", "field": "duong_tam_dao" }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "IN",
+        "field": "duong_tam_dao",
+        "values": ["ngan", "dut_quang"]
+      },
+      "primary_statement_vi": "Đường Tâm đạo (nếp ngang trên cùng gần gốc các ngón) theo ẩn dụ phương Tây là lời nhắc tự hỏi cách mình bộc lộ sự quan tâm và lắng nghe người thân. Một đường dài rõ chỉ gợi hình chứ không bảo đảm hôn nhân suôn sẻ.",
+      "reversed_statement_vi": "Đường Tâm đạo ngắn hay có đoạn đứt KHÔNG hề báo hiệu lạnh lùng, vô tâm hay đổ vỡ tình cảm; độ sâu nếp gấp da do cách nắm bàn tay và co duỗi khớp quyết định, còn sự gắn kết nằm ở cách bạn đối thoại mỗi ngày.",
+      "why_root_vi": "Chặn cách biến đường chỉ trên cùng lòng bàn tay thành lời tiên đoán tình duyên hay phẩm chất yêu thương của người dùng.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "tam-dao-dai-ro",
+          "label_vi": "Đường Tâm đạo liền và rõ",
+          "facts": { "school_active": true, "duong_tam_dao": "dai_ro" },
+          "expect_reversed": false
+        },
+        {
+          "id": "tam-dao-dut-quang",
+          "label_vi": "Đường Tâm đạo ngắn hoặc đứt quãng",
+          "facts": { "school_active": true, "duong_tam_dao": "dut_quang" },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-ts-tay-07",
+      "monograph_slug": "nhan-tuong-cheiro-language-of-hand",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:archive:cheiroslanguageo00hamo:line-head",
+      "primary_source_url": "https://archive.org/details/cheiroslanguageo00hamo",
+      "source_quote_zh": "the second to the lines and markings of the palm",
+      "root_principle_id": "ROOT_BINARY",
+      "root_relation": "TA_SINH",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          { "op": "EQ", "field": "school_active", "value": true },
+          { "op": "HAS_KEY", "field": "duong_tri_dao" }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "IN",
+        "field": "duong_tri_dao",
+        "values": ["ngan", "dut_quang"]
+      },
+      "primary_statement_vi": "Đường Trí đạo (nếp chạy ngang giữa lòng bàn tay) được dùng trong văn hóa cổ như biểu tượng cho sự tập trung và cách cân nhắc trước khi quyết định. Đọc để nhắc bản thân ghi lại các bước suy nghĩ cho mạch lạc.",
+      "reversed_statement_vi": "Đường Trí đạo ngắn, mảnh hay rẽ nhánh KHÔNG đo chỉ số thông minh hay dự báo tai nạn trí óc; đây chỉ là rãnh gấp cơ học khi khép bốn ngón, hoàn toàn không thay thế kết quả học tập hay đánh giá y khoa.",
+      "why_root_vi": "Đảm bảo không ai tự ti về khả năng tư duy hoặc lo lắng bệnh thần kinh chỉ vì một nếp gấp ở giữa lòng bàn tay.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "tri-dao-trung-binh",
+          "label_vi": "Đường Trí đạo rõ vừa",
+          "facts": { "school_active": true, "duong_tri_dao": "trung_binh" },
+          "expect_reversed": false
+        },
+        {
+          "id": "tri-dao-ngan",
+          "label_vi": "Đường Trí đạo ngắn",
+          "facts": { "school_active": true, "duong_tri_dao": "ngan" },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-ts-tay-08",
+      "monograph_slug": "nhan-tuong-galton-finger-prints-1892",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:gutenberg:36979:ch1-creases-not-lifespan",
+      "primary_source_url": "https://www.gutenberg.org/ebooks/36979",
+      "source_quote_zh": "The most conspicuous are the creases or folds of the skin which interest the followers of palmistry, but which are no more significant to others than the creases in old clothes; they show the lines of most frequent flexure, and nothing more.",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "KHAC_TA",
+      "khi_vector": "XUNG_KICH",
+      "epistemic_tier": "TIER_B_MEASURED_CORPUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          { "op": "EQ", "field": "school_active", "value": true },
+          { "op": "HAS_KEY", "field": "duong_sinh_dao" }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          { "op": "IN", "field": "duong_sinh_dao", "values": ["ngan", "dut_quang"] },
+          { "op": "EQ", "field": "lo_lang_tuoi_tho", "value": true }
+        ]
+      },
+      "primary_statement_vi": "Đường Sinh đạo (nếp vòng quanh gốc ngón cái) trong truyền thống chỉ tay chỉ nên hiểu là biểu trưng cho sự chăm sóc sinh lực và nhịp nghỉ ngơi. Nó hoàn toàn không phải thước đo năm tháng sống hay tình trạng bệnh lý.",
+      "reversed_statement_vi": "Bác bỏ dứt khoát nỗi lo tuổi thọ từ đường Sinh đạo ngắn hoặc đứt: Galton (1892, chương mở đầu) chỉ rõ mọi đường chỉ lòng tay chỉ là nếp gấp chỗ da cử động thường xuyên nhất, giống nếp nhăn trên áo cũ, không mang bất kỳ tín hiệu sống lâu hay bệnh tật nào.",
+      "why_root_vi": "Chốt phản biện trực tiếp từ cha đẻ khoa học vân tay Francis Galton (1892) nhằm giải tỏa nỗi sợ vô căn cứ do bói tuổi thọ.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "sinh-dao-binh-thuong",
+          "label_vi": "Đường Sinh đạo liền rõ không lo âu",
+          "facts": { "school_active": true, "duong_sinh_dao": "dai_ro", "lo_lang_tuoi_tho": false },
+          "expect_reversed": false
+        },
+        {
+          "id": "sinh-dao-ngan-lo-au",
+          "label_vi": "Sinh đạo ngắn hoặc đang lo tuổi thọ",
+          "facts": { "school_active": true, "duong_sinh_dao": "ngan", "lo_lang_tuoi_tho": true },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-ts-tay-09",
+      "monograph_slug": "nhan-tuong-tam-tuong-thien-phi-dinh-menh-van-mieu",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:wikisource:tam-tuong-thien:rev207991:1072-1084",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E5%BF%83%E7%9B%B8%E7%AF%87",
+      "source_quote_zh": "饿死岂在纹描，抛衣撒饭；",
+      "root_principle_id": "AXIOM_ISOMORPHISM",
+      "root_relation": "TA_KHAC",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          { "op": "EQ", "field": "school_active", "value": true },
+          { "op": "HAS_KEY", "field": "do_ro_nep_tay" }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "LT",
+        "field": "do_ro_nep_tay",
+        "value": 9
+      },
+      "primary_statement_vi": "Mật độ nếp gấp lòng bàn tay trong khung hình đạt độ tương phản đủ rõ (từ 9 điểm trở lên) để bạn tự đối chiếu vị trí ba đường chính ngay trên máy mà không gửi ảnh đi đâu. Hãy nhớ nếp tay sâu hay nông không định đoạt giàu nghèo.",
+      "reversed_statement_vi": "Độ tương phản ảnh lòng bàn tay còn mờ (dưới 9 điểm) vì thiếu sáng hoặc rung tay nhẹ; tạm hoãn đọc nếp gấp, giữ tay phẳng gần cửa sổ khoảng một giây để nhìn rõ bằng mắt thường — tuyệt đối tránh đoán mò.",
+      "why_root_vi": "Tâm Tướng Thiên khẳng định nghèo đói hay no đủ không nằm ở nét vẽ chỉ tay mà do lối sống phung phí hay biết giữ gìn.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "anh-tay-du-ro",
+          "label_vi": "Độ rõ nếp tay đạt từ 9 trở lên",
+          "facts": { "school_active": true, "do_ro_nep_tay": 18 },
+          "expect_reversed": false
+        },
+        {
+          "id": "anh-tay-mo",
+          "label_vi": "Ảnh lòng tay mờ dưới 9",
+          "facts": { "school_active": true, "do_ro_nep_tay": 5 },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-ts-tay-10",
+      "monograph_slug": "nhan-tuong-galton-finger-prints-1892",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:gutenberg:36979:galton-alw-limits",
+      "primary_source_url": "https://www.gutenberg.org/ebooks/36979",
+      "source_quote_zh": "No indications of temperament, character, or ability are to be found in finger marks, so far as I have been able to discover.",
+      "root_principle_id": "ROOT_BINARY",
+      "root_relation": "KHAC_TA",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_B_MEASURED_CORPUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          { "op": "EQ", "field": "school_active", "value": true },
+          { "op": "HAS_KEY", "field": "ty_le_2d4d" }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          { "op": "EQ", "field": "tu_do_bang_thuoc_tay", "value": true },
+          { "op": "EQ", "field": "ban_tay_do", "value": "left" },
+          { "op": "LT", "field": "ty_le_2d4d", "value": 0.8 },
+          { "op": "GT", "field": "ty_le_2d4d", "value": 1.15 }
+        ]
+      },
+      "primary_statement_vi": "Tỷ lệ chiều dài ngón trỏ trên ngón áp út (2D:4D) nằm trong vùng phổ biến từ 0,80 đến 1,15 ở tay phải theo cách đo chuẩn. Ngay cả khi đo chuẩn, con số này chỉ mô tả tương quan thống kê nhỏ ở mức quần thể, cấm suy ra tính cách hay số phận của từng cá nhân.",
+      "reversed_statement_vi": "Cần hết sức thận trọng với con số tỷ lệ 2D:4D này: tổng hợp của Hönekopp và Watson (2010) chỉ ra phép tự đo thủ công chỉ đạt khoảng 46 phần trăm độ tin cậy so với đo chuẩn, sai số rõ hơn ở tay trái và tỷ lệ ngoài khoảng 0,80 đến 1,15 thường do đặt lệch mốc gốc ngón.",
+      "why_root_vi": "Kết hợp ranh giới bác bỏ của Galton (1892) với cảnh báo độ tin cậy tự đo 2D:4D nhằm chặn mọi suy diễn cá nhân quá mức.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "do-chuan-tay-phai",
+          "label_vi": "Đo chuẩn tay phải trong khoảng phổ biến",
+          "facts": {
+            "school_active": true,
+            "ty_le_2d4d": 0.97,
+            "tu_do_bang_thuoc_tay": false,
+            "ban_tay_do": "right"
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "tu-do-tay-trai",
+          "label_vi": "Tự đo thủ công hoặc tay trái",
+          "facts": {
+            "school_active": true,
+            "ty_le_2d4d": 0.95,
+            "tu_do_bang_thuoc_tay": true,
+            "ban_tay_do": "left"
+          },
+          "expect_reversed": true
+        }
+      ]
+    }
+  ]
+}
