@@ -497,7 +497,7 @@ const sk = computed(() => data.value?.suc_khoe_sau);
         <p class="hp-ct-input"><em>"{{ sk.chan_thuong_input }}"</em></p>
         <ul v-if="sk.chan_thuong_analysis.matches.length">
           <li v-for="(m, i) in sk.chan_thuong_analysis.matches" :key="i">
-            <strong>{{ m.keyword }}</strong> <span class="hp-tag" :style="{background: ELEMENT_COLOR[m.element.split(' ')[0]] || 'var(--read-text-dim)'}">{{ m.element }}</span>
+            <strong>{{ m.keyword }}</strong> — <span class="hp-tag" :style="{background: ELEMENT_COLOR[m.element.split(' ')[0]] || 'var(--read-text-dim)'}">hành {{ m.element }}</span>
             <p>{{ m.y_nghia }}</p>
           </li>
         </ul>

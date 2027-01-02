@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { createApp } from "vue";
+import { createApp, onMounted } from "vue";
 import {
   getApiBaseDisplay,
   isAuthError,
@@ -176,5 +176,100 @@ describe("Ca 306b — UX Lục Hào, Gieo Duyên, Nhịp giờ & điều hướn
     const src = read("MaiHoaClock3D.vue");
     expect(src).toMatch(/<details class="formula-details" data-tier="3">[\s\S]*formulaText\.upper[\s\S]*formulaText\.lower[\s\S]*formulaText\.moving[\s\S]*<\/details>/);
     expect(src).not.toMatch(/<details class="formula-details" data-tier="3" open/);
+  });
+
+  it("EclipsesPanel Việt hóa total_or_annular thành 'toàn phần / hình khuyên' (Ca 400 Wave 54)", async () => {
+    const src = read("EclipsesPanel.vue");
+    expect(src).toContain('total_or_annular: "toàn phần / hình khuyên"');
+    expect(src).not.toContain("toàn phần / annular");
+
+    vi.resetModules();
+    vi.doMock("../stores/useActivePersonBirth.js", () => ({
+      useActivePersonBirth: (birthRef) => {
+        birthRef.value = "1990-05-15T08:30";
+      },
+    }));
+    vi.doMock("../lib/dongHo.js", () => ({
+      lucSinhThat: vi.fn(async () => new Date("1990-05-15T01:30:00Z")),
+    }));
+    vi.stubGlobal("fetch", vi.fn(async () => ({
+      ok: true,
+      status: 200,
+      text: async () => JSON.stringify({
+        birth_utc: "1990-05-15T01:30:00Z",
+        eclipses: [
+          {
+            date_utc: "2026-08-12T17:45:00Z",
+            age_years: 36.2,
+            eclipse_type: "solar",
+            eclipse_subtype: "total_or_annular",
+            eclipse_sign: "leo",
+            eclipse_sign_degree: 20.0,
+            importance: "major",
+            activations: [{ natal_point: "sun", orb_deg: 1.2, importance: "major" }],
+          },
+        ],
+      }),
+    })));
+    const host = document.createElement("div");
+    document.body.appendChild(host);
+    const mod = await import("./EclipsesPanel.vue");
+    const app = createApp(mod.default);
+    const vm = app.mount(host);
+    try {
+      await vm.$.setupState.load();
+      await Promise.resolve();
+      expect(host.textContent).toContain("toàn phần / hình khuyên");
+      expect(host.textContent).not.toContain("annular");
+    } finally {
+      app.unmount();
+      host.remove();
+      vi.doUnmock("../stores/useActivePersonBirth.js");
+      vi.doUnmock("../lib/dongHo.js");
+    }
+  });
+
+  it("GPSPanel khởi tạo inputTargetDate trước useActivePersonBirth để không bật lỗi khi mở kèm ?birth= (Ca 400 Wave 54)", async () => {
+    const fetchMock = vi.fn(async () => ({
+      ok: true,
+      status: 200,
+      text: async () => JSON.stringify({
+        date_local: "2027-01-03",
+        day_quai: "Càn",
+        day_quai_king_wen: 1,
+        day_pillar: "Giáp Tý",
+        solar_term: "Đông chí",
+        composed_summary: "Tóm tắt",
+        triggers: [],
+      }),
+    }));
+    vi.resetModules();
+    vi.stubGlobal("fetch", fetchMock);
+    vi.doMock("../stores/useActivePersonBirth.js", () => ({
+      useActivePersonBirth: (birthRef, opts = {}) => {
+        onMounted(() => {
+          birthRef.value = "1990-05-15T08:30";
+          opts.onReady?.(birthRef.value);
+        });
+      },
+    }));
+    const host = document.createElement("div");
+    document.body.appendChild(host);
+    const mod = await import("./GPSPanel.vue");
+    const app = createApp(mod.default);
+    const vm = app.mount(host);
+    try {
+      await new Promise((r) => setTimeout(r, 0));
+      expect(vm.$.setupState.inputTargetDate).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(vm.$.setupState.errorMsg).toBe("");
+      expect(host.textContent).not.toContain("Cần ngày sinh + ngày mục tiêu");
+      const gpsCalls = fetchMock.mock.calls.filter(([url]) => String(url).includes("/api/gps-day"));
+      expect(gpsCalls).toHaveLength(1);
+      expect(String(gpsCalls[0][0])).toContain(vm.$.setupState.inputTargetDate);
+    } finally {
+      app.unmount();
+      host.remove();
+      vi.doUnmock("../stores/useActivePersonBirth.js");
+    }
   });
 });

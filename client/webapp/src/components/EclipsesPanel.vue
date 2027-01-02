@@ -20,7 +20,7 @@ const NATAL_VI = {
   ascendant: "Mọc", midheaven: "Đỉnh"
 };
 const SUBTYPE_VI = {
-  total_or_annular: "toàn phần / annular",
+  total_or_annular: "toàn phần / hình khuyên",
   partial: "một phần",
   total: "toàn phần",
   penumbral: "nửa tối"

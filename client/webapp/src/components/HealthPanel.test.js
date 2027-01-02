@@ -396,4 +396,46 @@ describe("nguHanhHinhTuong & HealthPanel (0054)", () => {
     expect(warnInline).toContain("Lá số nền có điểm cần giữ gìn sức khỏe hơn khi vận tới.");
     expect(warnInline).not.toContain("Nhịp năm này");
   });
+
+  it("tách rõ từ khóa chấn thương và nhãn hành trong .hp-chan-thuong (Ca 400 Wave 54)", async () => {
+    batTuSucKhoeSau.mockResolvedValue({
+      suc_khoe_sau: {
+        day_master_element: "thủy",
+        constitution_tang: "Thận",
+        constitution_the: "xương tủy",
+        constitution_strength: "yếu",
+        chan_thuong_input: "đau lưng và đầu gối",
+        chan_thuong_analysis: {
+          input: "đau lưng và đầu gối",
+          matches: [
+            { keyword: "lưng", element: "thủy", y_nghia: "Thận chủ lưng." },
+            { keyword: "đầu gối", element: "mộc + thủy", y_nghia: "Gân và xương khớp." },
+          ],
+        },
+        weakness_tang_list: [],
+        dietary_duong: [],
+        dietary_tranh: [],
+        lifestyle: [],
+        dai_van_hoi_phuc: "Ổn định.",
+        iron_rule_note: "Chỉ tham khảo.",
+      },
+      markdown: "",
+    });
+    const host = document.createElement("div");
+    document.body.appendChild(host);
+    const app = createApp({ render: () => h(HealthPanel) });
+    app.mount(host);
+    mounted.push({ app, host });
+    await nextTick();
+
+    host.querySelector(".hp-btn")?.click();
+    await flushPromises();
+    const items = [...host.querySelectorAll(".hp-chan-thuong li")];
+    expect(items).toHaveLength(2);
+    expect(items[0].textContent).toContain("lưng — hành thủy");
+    expect(items[0].textContent).not.toContain("lưng thủy");
+    expect(items[0].querySelector(".hp-tag")?.textContent?.trim()).toBe("hành thủy");
+    expect(items[1].textContent).toContain("đầu gối — hành mộc + thủy");
+    expect(items[1].querySelector(".hp-tag")?.textContent?.trim()).toBe("hành mộc + thủy");
+  });
 });
