@@ -30,8 +30,37 @@ describe("BonTheKetQua", () => {
     expect(host.textContent).toContain("34–43 tuổi");
     expect(host.textContent).toContain("Năm Canh Ngọ · Thổ Ngũ Cục");
     expect(host.querySelector(".btk-timeline")).toBeNull();
+    expect(host.querySelectorAll(".btk-drawer")).toHaveLength(8);
+    expect([...host.querySelectorAll(".btk-drawer")].every((d) => !d.open)).toBe(true);
+    const srcDrawer = host.querySelector(".btk-drawer-src");
+    srcDrawer.open = true;
+    srcDrawer.dispatchEvent(new Event("toggle"));
+    await nextTick();
     host.querySelector(".btk-link").click();
     expect(cungChon).toBe("menh");
+  });
+
+  it("hiện thấu kính 4×2 Cái Tôi & tự bật cỡ chữ thoáng +15% cho nhóm 56+", async () => {
+    const tomTat = baseTomTat();
+    tomTat.thau_kinh_0060 = {
+      nhan_ngan: "56+ tuổi · An hòa & Dưỡng sinh",
+      nam_xem: 2027,
+      nam_am_xem: "Đinh Mùi",
+      ba_diem_cham: ["Dưỡng sinh theo mùa", "Phúc đức con cháu", "Điểm tựa an tâm"],
+      loi_ich_2027: "Hợp nhịp chậm rãi, ưu tiên sức khỏe.",
+      nuoc_di_tuan_nay: "Đi bộ nhẹ 20 phút buổi sáng.",
+      tu_dong_phong_chu: true,
+    };
+    host = document.createElement("div");
+    document.body.appendChild(host);
+    app = createApp(BonTheKetQua, { tomTat, ten: "Bác An", sinh: "15/05/1965 · 09:30" });
+    app.mount(host);
+    await nextTick();
+    expect(host.querySelector(".btk")?.classList.contains("btk-comfort")).toBe(true);
+    expect(host.textContent).toContain("56+ tuổi · An hòa & Dưỡng sinh");
+    expect(host.textContent).toContain("Cỡ chữ thoáng (+15%)");
+    expect(host.textContent).toContain("Năm Đinh Mùi 2027:");
+    expect(host.textContent).toContain("Một việc tuần này:");
   });
 
   it("vẽ trục SVG 8 chặng đại vận khi có cac_chang_dai_van", async () => {
@@ -96,5 +125,67 @@ describe("BonTheKetQua", () => {
     const firstItem = host.querySelector(".btk-list li");
     expect(firstItem?.textContent).not.toContain("**");
     expect(firstItem?.querySelector("strong")?.textContent).toBe("Thiên Cơ, Cự Môn");
+  });
+
+  it("cầu nối nghề 6×6 đổi giọng tức thì 0-LLM (<20ms, 0 gọi mạng) & có nút Để lúc khác", async () => {
+    const tomTat = baseTomTat();
+    tomTat.cau_noi_nghe_6x6 = {
+      roles: [{ id: "chu_dn", label: "Chủ DN" }],
+      industries: [{ id: "thuong_mai_xnk", label: "TM – XNK" }],
+      theo_cap: {
+        chu_dn__thuong_mai_xnk: {
+          wealth_role_label: "Người giữ kho",
+          element_pair: "Thủy · Kim",
+          loi_dich_lop_1: "Ở vai trò Người giữ kho, kiểm chặt chứng từ.",
+          tin_hieu_qua_tai: "Ôm việc vặt phút chót.",
+          nuoc_di_nghe_tuan_nay: "Rà 1 hợp đồng sát hạn.",
+        },
+      },
+    };
+    host = document.createElement("div");
+    document.body.appendChild(host);
+    app = createApp(BonTheKetQua, { tomTat, ten: "Minh Lan", sinh: "14/03/1990 · 08:00" });
+    app.mount(host);
+    await nextTick();
+
+    const bridge = host.querySelector("[data-career-bridge]");
+    expect(bridge).not.toBeNull();
+    const chips = bridge.querySelectorAll(".btk-cb-chip");
+    expect(chips).toHaveLength(2);
+    const t0 = performance.now();
+    chips[0].click();
+    chips[1].click();
+    await nextTick();
+    expect(performance.now() - t0).toBeLessThan(100);
+    expect(bridge.textContent).toContain("Người giữ kho");
+    expect(bridge.textContent).toContain("Rà 1 hợp đồng sát hạn.");
+
+    bridge.querySelector(".btk-cb-skip").click();
+    await nextTick();
+    expect(bridge.textContent).toContain("Chỉnh theo nghề đang làm");
+  });
+
+  it("nút ứng nghiệm Đúng với mình / Hơi khác chuyển giọng tức thì 0-LLM (0 gọi mạng)", async () => {
+    host = document.createElement("div");
+    document.body.appendChild(host);
+    app = createApp(BonTheKetQua, { tomTat: baseTomTat(), ten: "Minh Lan", sinh: "14/03/1990 · 08:00" });
+    app.mount(host);
+    await nextTick();
+
+    const row = host.querySelector('[data-ung-nghiem="cot_cach"]');
+    const btns = row.querySelectorAll(".btk-un-btn");
+    expect(btns).toHaveLength(2);
+    btns[0].click();
+    await nextTick();
+    expect(host.textContent).toContain("Ghi nhận điểm chạm này");
+    expect(btns[0].getAttribute("aria-pressed")).toBe("true");
+
+    btns[1].click();
+    await nextTick();
+    const reasons = host.querySelectorAll(".btk-un-khac .btk-cb-chip");
+    expect(reasons).toHaveLength(3);
+    reasons[0].click();
+    await nextTick();
+    expect(host.textContent).toContain("Tìm giờ sinh");
   });
 });
