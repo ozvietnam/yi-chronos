@@ -1,6 +1,19 @@
 // Gieo theo giờ đồng hồ, đọc theo thứ tự của sách (ADR-0043, ADR-0044). Dữ liệu mẫu do máy chủ sinh, test máy chủ giữ cho khớp.
 import { createApp, nextTick } from "vue";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+const mockAuthReady = vi.hoisted(() => ({ current: true }));
+const mockIsAuth = vi.hoisted(() => ({ current: false }));
+
+vi.mock("../../stores/authStore.js", async (importOriginal) => {
+  const actual = await importOriginal();
+  return {
+    ...actual,
+    authReady: { get value() { return mockAuthReady.current; } },
+    isAuthenticated: { get value() { return mockIsAuth.current; } },
+  };
+});
+
 import MaiHoaCastPanel from "./MaiHoaCastPanel.vue";
 import CrossCastPanel from "./CrossCastPanel.vue";
 import MAU from "../__fixtures__/maiHoaMau.json";
@@ -27,7 +40,11 @@ async function dung(Panel) {
 afterEach(() => { app.unmount(); host.remove(); vi.unstubAllGlobals(); });
 
 describe("MaiHoaCastPanel", () => {
-  beforeEach(() => dung(MaiHoaCastPanel));
+  beforeEach(() => {
+    mockAuthReady.current = true;
+    mockIsAuth.current = false;
+    return dung(MaiHoaCastPanel);
+  });
 
   it("gửi giờ đồng hồ, không tự đổi lịch, và nói rõ ngày âm lịch đã dùng", async () => {
     const o = host.querySelector('input[type="datetime-local"]');
@@ -75,7 +92,19 @@ describe("MaiHoaCastPanel", () => {
     expect(sau.luc).toBe(MAU.interpret.cast.inputs.luc);
   });
 
-  it("bấm «Đọc liền» thì bài hiện ra là chữ, không phải mã HTML; bỏ dấu ** thô; khách chưa có tài khoản được báo rõ", async () => {
+  it("chặn gọi POST /api/yi-wiki/maihoa/luan-sau-kinhdich (401) khi khách chưa đăng nhập [392-KD-CARDS-01]", async () => {
+    mockAuthReady.current = true;
+    mockIsAuth.current = false;
+    nut("Gieo quẻ").click(); await cho();
+    nut("Đọc liền").click(); await cho();
+    const calls = goi.filter(([u]) => u.includes("luan-sau-kinhdich"));
+    expect(calls).toHaveLength(0);
+    expect(host.querySelector('[role="alert"]')?.textContent).toContain("Phần này cần tài khoản");
+  });
+
+  it("bấm «Đọc liền» thì bài hiện ra là chữ, không phải mã HTML; bỏ dấu ** thô; báo rõ khi máy chủ trả 401", async () => {
+    mockAuthReady.current = true;
+    mockIsAuth.current = true;
     nut("Gieo quẻ").click(); await cho();
     nut("Đọc liền").click(); await cho();
     expect(goi.at(-1)[0]).toContain("luan-sau-kinhdich");

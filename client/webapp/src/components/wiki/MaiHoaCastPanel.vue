@@ -7,7 +7,7 @@ import { ref, computed, watch, nextTick } from "vue";
 import HexagramSvg from "./diagrams/HexagramSvg.vue";
 import CauMaiHoa from "./CauMaiHoa.vue";
 import { saveCasting, activePerson } from "../../stores/userDataStore.js";
-import { isAuthenticated, isOwner } from "../../stores/authStore.js";
+import { authReady, isAuthenticated, isOwner } from "../../stores/authStore.js";
 import { loiDeHieu } from "../../lib/loiDeHieu.js";
 import { layHinhTuongQuai } from "../../lib/batQuaiHinhTuong.js";
 
@@ -195,8 +195,12 @@ function lamSachLuanSau(text) {
 }
 
 async function docLienMach() {
-  baiLoading.value = true;
   baiLoi.value = bai.value = "";
+  if (authReady.value && !isAuthenticated.value) {
+    baiLoi.value = loiDeHieu(401);
+    return;
+  }
+  baiLoading.value = true;
   try {
     const raw = (await gui("/api/yi-wiki/maihoa/luan-sau-kinhdich", { ...goi(), luc: kq.value.cast.inputs.luc || luc.value, user_question: cauHoi.value || null })).narrative;
     bai.value = lamSachLuanSau(raw);
