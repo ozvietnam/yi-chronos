@@ -34,6 +34,8 @@ import ThuocTuSoi4NacCard from "./nhanTuong/ThuocTuSoi4NacCard.vue";
 import EverydayBridge15sCard from "./nhanTuong/EverydayBridge15sCard.vue";
 import { consumeOpenLocalMirrorTab } from "../utils/localMirrorBridge.js";
 import LocalSelfMirrorStudio from "./nhanTuong/LocalSelfMirrorStudio.vue";
+import TietKhiGreetingCard from "./nhanTuong/TietKhiGreetingCard.vue";
+import Tang8BatteryAlertCard from "./nhanTuong/Tang8BatteryAlertCard.vue";
 import { PDF_CATALOG } from "./nhanTuong/pdfCatalog.js";
 import { foldVi } from "./nhanTuong/foldVi.js";
 
@@ -84,6 +86,25 @@ const strata12CardsWithPdf = computed(() =>
     pdfUrl: resolveReportPdfUrl(c.card_id, c.title_vi),
   })),
 );
+
+// Trạng thái Tầng 8 (0 LLM, 0 lưu ảnh) đồng bộ tức thì sang Thiệp Hỏi Thăm 24 Tiết Khí đầu trang.
+const metaActiveTietKhi = ref("");
+const tang8State = reactive({
+  battery_status: "chua_ghi",
+  battery_pct: null,
+});
+const activeTietKhiTermVi = computed(
+  () => report.value?.portrait_synthesis?.active_tiet_khi_khi_sac?.term_vi || metaActiveTietKhi.value || "",
+);
+const hasYearlyContext = computed(() => Boolean(report.value?.cross_ref_t0_tnow?.provided));
+function onTang8Update(payload) {
+  if (!payload || typeof payload !== "object") return;
+  tang8State.battery_status = payload.battery_status || "chua_ghi";
+  tang8State.battery_pct = typeof payload.battery_pct === "number" ? payload.battery_pct : null;
+}
+function openLocalMirrorFromFront() {
+  inputMode.value = "local";
+}
 
 const emit = defineEmits(["open-page"]);
 
@@ -184,6 +205,9 @@ async function loadTietKhiMeta(ev) {
     const data = await res.json();
     if (Array.isArray(data?.tiet_khi_24) && data.tiet_khi_24.length === 24) {
       tietKhiTerms.value = data.tiet_khi_24;
+    }
+    if (typeof data?.active_tiet_khi?.term_vi === "string") {
+      metaActiveTietKhi.value = data.active_tiet_khi.term_vi;
     }
   } catch {
     tietKhiError.value = "Chưa tải được dữ liệu 24 tiết khí lúc này.";
@@ -693,6 +717,26 @@ onBeforeUnmount(() => {
         Không lưu ảnh cá nhân
       </div>
     </header>
+
+    <div class="nt-front-pulse no-print">
+      <TietKhiGreetingCard
+        :term-vi="activeTietKhiTermVi"
+        :battery-status="tang8State.battery_status"
+        :battery-pct="tang8State.battery_pct"
+        @open-mirror="openLocalMirrorFromFront"
+      />
+      <details class="nt-tang8-drawer">
+        <summary>Đo nhanh bình pin thần khí hôm nay (2 chạm · không lưu ảnh)</summary>
+        <div class="nt-tang8-body">
+          <Tang8BatteryAlertCard
+            :yearly-open="hasYearlyContext"
+            :season-label="activeTietKhiTermVi"
+            @update-layer8="onTang8Update"
+            @open-mirror="openLocalMirrorFromFront"
+          />
+        </div>
+      </details>
+    </div>
 
     <div class="nt-demo-bar" role="region" aria-label="Hồ sơ mẫu 1 chạm đón Tết">
       <div class="nt-demo-head">
@@ -1658,9 +1702,9 @@ onBeforeUnmount(() => {
   padding: 8px 10px;
   font-size: 0.85rem;
 }
-.nt-submit-row { margin-top: 12px; display: flex; justify-content: flex-end; }
-@media (max-width: 640px) { .nt-submit-row { justify-content: stretch; } .nt-submit-row .nt-btn-primary { width: 100%; } }
-@media (max-width: 440px) { .nt-submit-row .nt-btn-primary { font-size: clamp(0.78rem, 3.6vw, 0.88rem); padding: 11px 12px; white-space: normal; line-height: 1.3; text-align: center; min-height: 44px; } }
+.nt-submit-row { margin-top: 12px; display: flex; justify-content: flex-end; min-width: 0; max-width: 100%; box-sizing: border-box; }
+@media (max-width: 640px) { .nt-submit-row { justify-content: stretch; min-width: 0; max-width: 100%; box-sizing: border-box; } .nt-submit-row .nt-btn-primary { width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; overflow-wrap: anywhere; } }
+@media (max-width: 440px) { .nt-submit-row .nt-btn-primary { font-size: clamp(0.78rem, 3.6vw, 0.88rem); padding: 11px 12px; white-space: normal; overflow-wrap: anywhere; line-height: 1.3; text-align: center; min-height: 44px; max-width: 100%; min-width: 0; box-sizing: border-box; } }
 .nt-channel-details {
   border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
   border-radius: 10px;
@@ -1683,6 +1727,10 @@ onBeforeUnmount(() => {
   padding: 11px 20px;
   font-weight: 700;
   cursor: pointer;
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .nt-btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
 
@@ -1810,7 +1858,34 @@ onBeforeUnmount(() => {
   border-bottom: 2px solid var(--read-btn-fg, #140f0a);
   transform: rotate(-45deg) translate(1px, -1px);
 }
+.nt-front-pulse {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.nt-tang8-drawer {
+  border-radius: 10px;
+  border: 1px dashed var(--read-border-strong, rgba(232, 190, 90, 0.32));
+  background: var(--read-bg-soft, #16110d);
+  padding: 6px 10px;
+}
+.nt-tang8-drawer summary {
+  min-height: 44px;
+  display: list-item;
+  line-height: 1.4;
+  padding: 11px 4px;
+  cursor: pointer;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--read-accent, #e8be5a);
+}
+.nt-tang8-drawer summary:focus-visible {
+  outline: 2px solid var(--read-han, #e8be5a);
+  outline-offset: 2px;
+}
+.nt-tang8-body { padding: 6px 0 4px; }
 @media print {
+  .nt-front-pulse,
   .nt-shell.is-local-mode > .nt-header,
   .nt-shell.is-local-mode > .nt-demo-bar,
   .nt-shell.is-local-mode > .nt-mode-bar {

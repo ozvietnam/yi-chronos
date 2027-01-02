@@ -219,7 +219,7 @@ onMounted(loadList);
 /* Follows the global reading theme (Sepia đêm / Than dịu / Giấy mềm) + text scale
    via the --read-* tokens and --reading-scale set on <html> by useReadingPrefs. */
 .kdb {
-  padding: 1rem; max-width: 1400px; margin: 0 auto;
+  padding: 1rem; margin: 0 auto; min-width: 0; max-width: min(1400px, 100%); box-sizing: border-box;
   background: var(--read-bg); color: var(--read-text); border-radius: 12px;
   font-size: calc(15px * var(--reading-scale));
 }
@@ -236,6 +236,7 @@ onMounted(loadList);
 .kdb-grid-hint, .kdb-list-hint { color: var(--read-text-dim); font-size: calc(13.5px * var(--reading-scale)); margin: .5rem 0; }
 
 /* 8×8 grid */
+.kdb-grid-wrap { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; box-sizing: border-box; }
 .kdb-grid { border-collapse: collapse; width: 100%; table-layout: fixed; }
 .kdb-grid th, .kdb-grid td {
   border: 1px solid var(--read-border); padding: 0; text-align: center;
@@ -252,7 +253,8 @@ onMounted(loadList);
 .kdb-cell.active { background: var(--read-rule); }
 .kdb-cell.active .cell-num,
 .kdb-cell.active .cell-name { color: var(--read-btn-fg); }
-.cell-inner { padding: .3rem .15rem; display: flex; flex-direction: column; gap: .1rem; align-items: center; }
+.cell-inner { padding: .3rem .15rem; display: flex; flex-direction: column; gap: .1rem; align-items: center; min-width: 0; }
+.kdb-cell :deep(svg) { max-width: 100%; height: auto; }
 .cell-num { font-size: calc(11.5px * var(--reading-scale)); color: var(--read-text-dim); font-weight: bold; }
 .cell-name { font-size: calc(12px * var(--reading-scale)); color: var(--read-heading); line-height: 1.15; }
 
@@ -367,5 +369,16 @@ onMounted(loadList);
   .kdb-grid { font-size: .7rem; }
   .cell-inner { padding: .15rem .05rem; }
   .cell-name { font-size: calc(10px * var(--reading-scale)); }
+}
+@media (max-width: 440px) {
+  .kdb { padding: 0.5rem; }
+  .kdb-grid th, .kdb-grid td { padding: 2px 1px; }
+  .kdb-grid th { font-size: calc(10px * var(--reading-scale)); }
+  .kdb-grid th.corner { font-size: calc(8.5px * var(--reading-scale)); overflow-wrap: anywhere; }
+  .tr-uni { font-size: calc(14px * var(--reading-scale)); }
+  .tr-name { font-size: calc(9.5px * var(--reading-scale)); }
+  .cell-inner { padding: 2px 1px; gap: 1px; }
+  .cell-num { font-size: calc(9px * var(--reading-scale)); }
+  .cell-name { font-size: calc(9px * var(--reading-scale)); line-height: 1.1; overflow-wrap: anywhere; }
 }
 </style>

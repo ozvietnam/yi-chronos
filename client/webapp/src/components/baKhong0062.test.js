@@ -62,10 +62,10 @@ describe("decisions/0062 — App.vue gỡ Chat/hoi-hermes, giữ yi:open-book-so
     vi.unstubAllGlobals();
   });
 
-  it("source App.vue: 0 YiHermesChat, 0 hoi-hermes trong NAV_USER_GROUPS, 0 GlobalBookSourceModal, giữ scroll-margin-top", () => {
+  it("source App.vue: 0 YiHermesChat, 0 hoi-hermes trong NAV_USER_GROUPS, gắn GlobalBookSourceModal, giữ yi:open-book-source & scroll-margin-top", () => {
     const appSrc = fs.readFileSync(path.join(SRC_DIR, "App.vue"), "utf8");
     expect(appSrc).not.toContain("YiHermesChat");
-    expect(appSrc).not.toContain("<GlobalBookSourceModal");
+    expect(appSrc).toContain("<GlobalBookSourceModal");
     expect(appSrc).not.toContain("Hỏi chuyên gia");
     expect(appSrc).toContain("yi:open-book-source");
     expect(appSrc).toMatch(/@media\s*\(max-width:\s*980px\)[\s\S]*scroll-margin-top:\s*72px;/);

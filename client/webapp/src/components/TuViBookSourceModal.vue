@@ -17,6 +17,7 @@ const props = defineProps({
   pageHint: { type: Number, default: null },
   sourceNote: { type: String, default: "" },
   isPd: { type: Boolean, default: true },
+  comfort: { type: Boolean, default: false },
 });
 const emit = defineEmits(["close"]);
 
@@ -166,6 +167,7 @@ onBeforeUnmount(() => {
     <div v-if="open" class="bsm-backdrop" @click.self="dong">
       <div
         class="bsm-dialog"
+        :class="{ 'bsm-comfort': comfort }"
         role="dialog"
         aria-modal="true"
         aria-labelledby="bsm-title"
@@ -260,6 +262,7 @@ onBeforeUnmount(() => {
   background: rgba(34, 28, 20, 0.56);
 }
 .bsm-dialog {
+  --btk-scale: 1;
   display: flex;
   flex-direction: column;
   width: min(680px, 100%);
@@ -270,6 +273,9 @@ onBeforeUnmount(() => {
   color: var(--read-text, #2f281d);
   box-shadow: 0 20px 56px rgba(28, 22, 14, 0.28);
   overflow: hidden;
+}
+.bsm-dialog.bsm-comfort {
+  --btk-scale: 1.15;
 }
 .bsm-head {
   display: flex;
@@ -294,14 +300,14 @@ onBeforeUnmount(() => {
 .bsm-title {
   margin: 0;
   font-family: var(--font-display, Georgia, serif);
-  font-size: 1.06rem;
+  font-size: calc(1.06rem * var(--btk-scale, 1));
   font-weight: 700;
   color: var(--read-heading, #3c2f1c);
   line-height: 1.35;
 }
 .bsm-cite {
   margin: 2px 0 0;
-  font-size: 0.84rem;
+  font-size: calc(0.84rem * var(--btk-scale, 1));
   color: var(--read-text-dim, #6e5c42);
 }
 .bsm-close {
@@ -339,7 +345,7 @@ onBeforeUnmount(() => {
   gap: 6px;
 }
 .bsm-badge {
-  font-size: 0.78rem;
+  font-size: calc(0.78rem * var(--btk-scale, 1));
   font-weight: 600;
   padding: 3px 9px;
   border-radius: 999px;
@@ -358,7 +364,7 @@ onBeforeUnmount(() => {
   gap: 4px;
 }
 .bsm-quote-lbl {
-  font-size: 0.78rem;
+  font-size: calc(0.78rem * var(--btk-scale, 1));
   font-weight: 700;
   color: #6b5026;
 }
@@ -369,14 +375,14 @@ onBeforeUnmount(() => {
   border-radius: 0 6px 6px 0;
   background: var(--read-cite-bg, #f4ece0);
   font-family: var(--font-display, Georgia, serif);
-  font-size: 0.96rem;
+  font-size: calc(0.96rem * var(--btk-scale, 1));
   line-height: 1.62;
   color: var(--read-heading, #3c2f1c);
   overflow-wrap: anywhere;
 }
 .bsm-note {
   margin: 0;
-  font-size: 0.87rem;
+  font-size: calc(0.87rem * var(--btk-scale, 1));
   line-height: 1.5;
   color: var(--read-text-soft, #4b3e2a);
 }
@@ -396,7 +402,7 @@ onBeforeUnmount(() => {
   border-bottom: 1px dashed rgba(180, 150, 95, 0.35);
 }
 .bsm-reader-lbl {
-  font-size: 0.82rem;
+  font-size: calc(0.82rem * var(--btk-scale, 1));
   font-weight: 700;
   color: #6b5026;
 }
@@ -414,7 +420,7 @@ onBeforeUnmount(() => {
   border-radius: 6px;
   background: #fffdf7;
   color: #4f3c20;
-  font-size: 0.82rem;
+  font-size: calc(0.82rem * var(--btk-scale, 1));
   cursor: pointer;
 }
 .bsm-page-btn:disabled {
@@ -424,7 +430,7 @@ onBeforeUnmount(() => {
 .bsm-state,
 .bsm-info {
   margin: 10px 0 2px;
-  font-size: 0.9rem;
+  font-size: calc(0.9rem * var(--btk-scale, 1));
   line-height: 1.52;
   color: #544a3a;
 }
@@ -436,13 +442,13 @@ onBeforeUnmount(() => {
   white-space: pre-wrap;
   word-break: break-word;
   font-family: var(--font-sans, system-ui, sans-serif);
-  font-size: 0.88rem;
+  font-size: calc(0.88rem * var(--btk-scale, 1));
   line-height: 1.62;
   color: #2f281d;
 }
 .bsm-trunc {
   margin: 8px 0 0;
-  font-size: 0.8rem;
+  font-size: calc(0.8rem * var(--btk-scale, 1));
   font-style: italic;
   color: #6e5c42;
 }
@@ -460,7 +466,7 @@ onBeforeUnmount(() => {
   border-radius: 8px;
   background: #6b5026;
   color: #fffaf0;
-  font-size: 0.9rem;
+  font-size: calc(0.9rem * var(--btk-scale, 1));
   font-weight: 600;
   cursor: pointer;
 }

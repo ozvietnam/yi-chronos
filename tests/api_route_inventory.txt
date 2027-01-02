@@ -83,6 +83,7 @@ GET /api/auth/my/persons
 POST /api/auth/my/persons
 DELETE /api/auth/my/persons/{person_id}
 PATCH /api/auth/my/persons/{person_id}
+PATCH /api/auth/my/persons/{person_id}/layer
 GET /api/auth/persons
 POST /api/auth/register
 POST /api/auth/reset-password
@@ -123,6 +124,7 @@ GET /api/chu-de-catalog
 GET /api/chu-de-catalog/{chu_de_id}
 POST /api/compare-basic
 POST /api/couple-sync
+GET /api/cross-paradigm/cau-noi-tam-tinh
 POST /api/cross-paradigm/hoi-tu-1-trang
 POST /api/cross-paradigm/hon-nhan
 GET /api/cross-paradigm/nganh-nghe-ngu-hanh-2027

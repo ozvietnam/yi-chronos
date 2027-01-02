@@ -208,5 +208,136 @@ describe("TamThucPanel — TruyXuat3LopDrawer (decisions/0059)", () => {
     expect(src).not.toMatch(/\b(?:purple|violet|indigo|fuchsia|magenta)\b/i);
     expect(src).not.toMatch(/PUBLIC[-_\s]+DOMAIN/i);
     expect(src).not.toMatch(/SP_|urn:yi:/);
+    expect(src).not.toContain("tt-3l-wrap");
+  });
+
+  it("hợp nhất reading_3_layers vào duy nhất 1 khung TruyXuat3LopDrawer ở cả DLN và Thái Ất (không xếp chồng Tầng 1)", async () => {
+    vi.stubGlobal("fetch", vi.fn((url) => {
+      const u = String(url);
+      fetchedUrls.push(u);
+      if (u.startsWith("/api/gio-sinh/doi-gio")) {
+        return tra({ tru: 0, can_hoi: false, lua_chon: [], khac: [], lap_la: "2027-01-15T09:30" });
+      }
+      if (u.includes("/dai-luc-nham/lap")) {
+        return tra({
+          status: "ok",
+          tong_mon: "Tặc Khắc (Trọng Thẩm)",
+          inputs: { day_ganzhi: "Giáp Tý", nguyet_tuong_name: "Đăng Minh (登明 · Vũ Thủy)" },
+          tuan_khong: ["Tuất", "Hợi"],
+          tu_khoa: [{ khoa: 1, tren: "Dần", duoi: "Dần", thien_tuong: "Quý Nhân" }],
+          tam_truyen: [{ bac: "Sơ Truyền", chi: "Tỵ", ngu_hanh: "Hỏa", luc_than: "Tử Tôn", thien_tuong: "Thanh Long" }],
+          reading_3_layers: {
+            layer_1_doi_thuong: {
+              title_vi: "Nhịp giờ Tý — Gọn gàng",
+              opening_mood_vi: "Khung giờ yên tĩnh.",
+              summary_vi: "Đi theo ba nhịp rõ ràng.",
+              nhip_3_buoc: {
+                mo_dau: { buoc: "Mở đầu", title_vi: "Khởi động", detail_vi: "Chọn việc sáng tỏ.", goi_y_thuc_hanh_vi: "Ghi 3 ưu tiên." },
+                chuyen_tiep: { buoc: "Chuyển tiếp", title_vi: "Giữ đều", detail_vi: "Rà lại tiến độ.", goi_y_thuc_hanh_vi: "Chốt ngắn." },
+                thu_hoach: { buoc: "Thu hoạch", title_vi: "Đóng gói", detail_vi: "Xác nhận kết quả.", goi_y_thuc_hanh_vi: "Lưu bài học." },
+              },
+              mach_van_hanh_vi: "Giữ nhịp đều qua ba chặng.",
+              nhip_chinh_2027_vi: "Ưu tiên chắc từng bước nhỏ.",
+              diem_dung_kiem_tra_vi: "Dừng rà soát giữa chặng.",
+              ranh_gioi_vi: "Khung tham khảo sắp xếp công việc.",
+            },
+            layer_2_cau_truc: {
+              title_vi: "Cấu trúc Đại Lục Nhâm — Giáp Tý",
+              tong_mon: { ten: "Tặc Khắc (Trọng Thẩm)", so_khoa_phan_biet: 4, so_khoa_co_khac: 2 },
+              tuong_tac_ngu_hanh: { so_sang_trung: "Tương sinh", phan_bo_hanh_tam_truyen: { Hỏa: 1, Thổ: 2 } },
+            },
+            layer_3_co_truyen: {
+              title_vi: "Nguồn cổ truyền Đại Lục Nhâm (Public Domain)",
+              source_name: "Lục Nhâm Đại Toàn — Tứ Khố Toàn Thư",
+              license_spdx: "PUBLIC-DOMAIN",
+              nguyen_tac_tham_chieu_vi: "Dùng quy tắc đại số phạm vi công cộng.",
+            },
+          },
+        });
+      }
+      if (u.includes("/thai-at/thoi-gia")) {
+        return tra({
+          status: "ok",
+          mode: "thoi_gia",
+          don_mode: "duong",
+          don_loai: "Dương Độn",
+          cuc_72: 18,
+          inputs: { effective_date_vn: "15/01/2027", solar_term_vi: "Tiểu Hàn", day_ganzhi: "Giáp Tý", hour_ganzhi: "Kỷ Tỵ" },
+          thai_at: { cung: 6, ten: "Đoài (兌)", nam_trong_cung: 3 },
+          toan_so: { chu_toan: 14, khach_toan: 10, dinh_toan: 24, tuong_quan: "Chủ > Khách", ghi_chu_phap: "chỉ số đại số rút gọn" },
+          reading_3_layers: {
+            layer_1_doi_thuong: {
+              moc_thoi_gian_vi: "Giờ Kỷ Tỵ, ngày Giáp Tý",
+              nhan_dien_nhanh: "Nhịp gọn gàng.",
+              nhip_hanh_dong: "Giữ lời chừng mực.",
+              viec_nen_lam: "Rà kỹ câu chữ.",
+              dieu_nen_giam: "Giảm ôm thêm việc.",
+              goi_y_2027: "Chốt ngắn bằng văn bản.",
+              tong_ket: "Hợp đối thoại rõ ràng.",
+            },
+            layer_2_cau_truc: {
+              che_do: "Thời Gia (theo khung 2 giờ)",
+              cuc_72: 18,
+              don_loai: "Dương Độn",
+              hanh_khi_tom_tat: "Thái Ất cư cung 6 — Đoài.",
+              ghi_chu_phap: "chỉ số đại số rút gọn",
+            },
+            layer_3_co_truyen: {
+              nguon_co_truyen: "Thái Ất Kim Kính Thức Kinh (Tứ Khố Toàn Thư)",
+              license_spdx: "PUBLIC-DOMAIN",
+              nguyen_tac_chu_ky: "72 cục xoay theo 12 canh giờ.",
+            },
+          },
+        });
+      }
+      return tra({ status: "ok", title: "Cổ thư Tam Thức", public_domain: true, content_md: "Nội dung mẫu." });
+    }));
+
+    await mountPanel();
+    host.querySelector(".tt-dln-run").click();
+    await cho();
+
+    const dlnResult = host.querySelector(".tt-result");
+    expect(dlnResult.querySelectorAll('[data-tier="1"]')).toHaveLength(1);
+    expect(dlnResult.querySelectorAll('[data-tier="2"]')).toHaveLength(1);
+    expect(dlnResult.querySelectorAll('[data-tier="3"]')).toHaveLength(1);
+    expect(dlnResult.querySelector(".tt-3l-wrap")).toBeNull();
+    const dlnDrawerEl = dlnResult.querySelector('[data-test="dln-tx3l-drawer"]');
+    expect(dlnDrawerEl.querySelector('[data-tier="1"]').textContent).toContain("Nhịp giờ Tý — Gọn gàng");
+    expect(dlnDrawerEl.querySelector('[data-tier="1"]').textContent).toContain("Ưu tiên chắc từng bước nhỏ.");
+    const dlnL2 = dlnDrawerEl.querySelector('[data-tier="2"]');
+    expect(dlnL2.textContent).toContain("Mở đầu: Khởi động");
+    expect(dlnL2.textContent).toContain("Mạch vận hành: Giữ nhịp đều qua ba chặng.");
+    expect(dlnL2.textContent).toContain("4 khóa phân biệt");
+    const dlnL3 = dlnDrawerEl.querySelector('[data-tier="3"]');
+    expect(dlnL3.querySelectorAll(".tx3l-open-btn")).toHaveLength(2);
+    expect(dlnL3.textContent).toContain("Lục Nhâm Đại Toàn — Tứ Khố Toàn Thư");
+    expect(dlnL3.textContent).not.toMatch(/PUBLIC[-_\s]+DOMAIN/i);
+
+    host.querySelectorAll(".tt-tabs button")[1].click();
+    await cho();
+    const thoiGiaRadio = host.querySelector('[data-test="thai-at-mode-thoi-gia"]');
+    thoiGiaRadio.checked = true;
+    thoiGiaRadio.dispatchEvent(new Event("change"));
+    await cho();
+    host.querySelector(".tt-ta-run").click();
+    await cho();
+
+    const taResult = host.querySelector(".tt-result");
+    expect(taResult.querySelectorAll('[data-tier="1"]')).toHaveLength(1);
+    expect(taResult.querySelectorAll('[data-tier="2"]')).toHaveLength(1);
+    expect(taResult.querySelectorAll('[data-tier="3"]')).toHaveLength(1);
+    expect(taResult.querySelector(".tt-3l-wrap")).toBeNull();
+    const taDrawerEl = taResult.querySelector('[data-test="thai-at-tx3l-drawer"]');
+    expect(taDrawerEl.querySelector('[data-tier="1"]').textContent).toContain("Nhịp gọn gàng.");
+    expect(taDrawerEl.querySelector('[data-tier="1"]').textContent).toContain("Chốt ngắn bằng văn bản.");
+    const taL2 = taDrawerEl.querySelector('[data-tier="2"]');
+    expect(taL2.textContent).toContain("Việc nên làm: Rà kỹ câu chữ.");
+    expect(taL2.textContent).toContain("Điều nên giảm: Giảm ôm thêm việc.");
+    expect(taL2.textContent).toContain("Tổng kết nhịp: Hợp đối thoại rõ ràng.");
+    const taL3 = taDrawerEl.querySelector('[data-tier="3"]');
+    expect(taL3.querySelectorAll(".tx3l-open-btn")).toHaveLength(2);
+    expect(taL3.textContent).toContain("72 cục xoay theo 12 canh giờ.");
+    expect(taL3.textContent).not.toMatch(/PUBLIC[-_\s]+DOMAIN/i);
   });
 });

@@ -240,9 +240,11 @@ def _loi_mo_dau(la_so: dict, xung: str) -> str:
     dong = [f"## Chuyện về {x}", "",
             f"{xung} sinh năm {vi_can(la_so['can'])} {vi_chi(la_so['chi'])} (tính theo năm âm lịch). "
             "Lá số Tử Vi xếp các sao vào 12 cung; mỗi cung nói về một mặt của đời sống."]
+    la_tre_em_0060 = False
     try:
         from engine.tinh_hoa.lens_0060 import xac_dinh_thau_kinh
         tk = xac_dinh_thau_kinh(la_so)
+        la_tre_em_0060 = bool(tk.get("co_du_lieu_tuoi") and (tk.get("tuoi_mu") or 0) < 18)
         if tk.get("co_du_lieu_tuoi"):
             chu_xung = tk["xung_ho"] if tk["nhom_tuoi"] == "chung" else x
             dong += ["", f"**Góc đọc riêng cho {chu_xung} ({tk['khoang_tuoi']}, {tk['ten_giai_doan']}):**"]
@@ -251,6 +253,15 @@ def _loi_mo_dau(la_so: dict, xung: str) -> str:
             dong += [f"**Một việc áp dụng ngay tuần này:** {tk['nuoc_di_tuan_nay']}"]
     except Exception as exc:
         _log.warning("lỗi dựng thấu kính decisions/0060 ở lớp 1 (%s)", type(exc).__name__)
+    try:
+        if la_so.get("career_context") and not la_tre_em_0060:
+            from engine.tinh_hoa.career_inner_world import dich_noi_tam_nghe
+            nghe = dich_noi_tam_nghe(la_so.get("career_context"), la_so)
+            if nghe:
+                dong += ["", f"**Góc nghề đang làm:** {nghe['loi_dich_lop_1']}"]
+                dong += [f"**Một việc nghề tuần này:** {nghe['nuoc_di_nghe_tuan_nay']}"]
+    except Exception as exc:
+        _log.warning("lỗi dịch cầu nối nghề nghiệp decisions/0062 ở lớp 1 (%s)", type(exc).__name__)
     menh, than = la_so.get("menh_palace"), la_so.get("than_palace")
     if menh:
         cau = f"**Cung Mệnh** ({_CUNG_LA_GI['menh']}) ở {vi_chi(menh)}: {sao_o(menh)}."

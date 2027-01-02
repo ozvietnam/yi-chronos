@@ -164,6 +164,14 @@ const RING_MAP = new Map(SOULMATE_RINGS.map((r) => [r.id, r]));
 const ROLE_ID_SET = new Set(CAREER_ROLES.map((r) => r.id));
 const INDUSTRY_ID_SET = new Set(CAREER_INDUSTRIES.map((i) => i.id));
 const DILEMMA_ID_SET = new Set(ACTIVE_DILEMMAS.map((d) => d.id));
+const CONCERN_ID_SET = new Set([
+  "mo_rong_lam_an",
+  "doi_viec",
+  "giu_an_toan_tien",
+  "go_khuc_mac_tinh_cam",
+  "huong_di_con_cai",
+  "hoi_phuc_nang_luong",
+]);
 const RELATION_ID_SET = new Set(["nguoi_thuong", "gia_dinh", "cong_su", "ban_be"]);
 const CALIBRATION_OUTCOMES = new Set(["dung", "chua_khop"]);
 const LAYER8_SLEEP_SET = new Set(["", "lt6", "h6_7", "gte7"]);
@@ -191,7 +199,7 @@ const LAYER_WHITELIST = Object.freeze({
   full_name: new Set(["full_birth_name", "current_name"]),
   location: new Set(["birth_place", "living_city"]),
   career: new Set(["role", "industry"]),
-  dilemma: new Set(["active_dilemma", "deadline_hint"]),
+  dilemma: new Set(["active_dilemma", "concern", "deadline_hint"]),
   calibration: new Set(["outcome", "note"]),
   circle: new Set(["label", "relation", "count"]),
   body_mirror: new Set(LAYER8_ALLOWED_KEYS),
@@ -300,7 +308,7 @@ function hasEnoughContent(ringId, clean) {
     case "career":
       return Boolean(clean.role || clean.industry);
     case "dilemma":
-      return Boolean(clean.active_dilemma);
+      return Boolean(clean.active_dilemma || clean.concern);
     case "calibration":
       return Boolean(clean.outcome);
     case "circle":
@@ -417,6 +425,9 @@ export function sanitizeLayerPayload(ringId, rawPayload) {
       if (key === "active_dilemma") {
         const d = sanitizeText(String(val ?? ""), 40);
         if (DILEMMA_ID_SET.has(d)) clean.active_dilemma = d;
+      } else if (key === "concern") {
+        const c = sanitizeText(String(val ?? ""), 40);
+        if (CONCERN_ID_SET.has(c)) clean.concern = c;
       } else if (key === "deadline_hint") {
         const hint = sanitizeText(val, 60);
         if (hint) clean.deadline_hint = hint;

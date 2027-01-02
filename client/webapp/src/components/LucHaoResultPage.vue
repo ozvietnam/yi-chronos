@@ -658,7 +658,7 @@ function downloadMarkdown() {
           </div>
         </div>
 
-        <h4>Nạp Giáp — Lục thân theo cung (TA = {{ result.jingfang_scaffold.palace_element }})</h4>
+        <h4>Nạp Giáp — Lục thân theo cung (bản cung: {{ result.jingfang_scaffold.palace_element }})</h4>
         <table class="jf-table">
           <thead>
             <tr>

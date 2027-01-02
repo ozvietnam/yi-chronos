@@ -11,6 +11,7 @@ import { shouldRefreshUniverse } from "./utils/universeRefresh.js";
 const AdminWorkspace = defineAsyncComponent(() => import("./components/AdminWorkspace.vue"));
 const MyPublicationsPanel = defineAsyncComponent(() => import("./components/MyPublicationsPanel.vue"));
 import WikiPopup from "./components/WikiPopup.vue";
+import GlobalBookSourceModal from "./components/GlobalBookSourceModal.vue";
 import { authReady, isAuthenticated, isOwner } from "./stores/authStore.js";
 import { ghiBuoc } from "./lib/buoc.js";
 import TrangChu from "./components/TrangChu.vue";
@@ -1203,6 +1204,7 @@ onBeforeUnmount(() => {
 
     <!-- Global wiki popup — hiển thị khi click 1 thuật ngữ Tử Vi trong panel -->
     <WikiPopup />
+    <GlobalBookSourceModal />
 
     <!-- First-time profile setup — bắt user mới đăng ký nhập birth_datetime 1 lần -->
     <OnboardingModal />
