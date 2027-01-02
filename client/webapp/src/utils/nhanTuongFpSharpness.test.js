@@ -124,6 +124,12 @@ describe("nhanTuongFpSharpness (100% cục bộ · 0 lưu trữ · 0 gửi mạn
     expect(resBright.exposureIssue).toBe("chay_sang");
     expect(resBright.isReadyForLoupe).toBe(false);
     expect(resBright.guidanceVi).toContain("chói");
+
+    // Ảnh tương phản cao nhưng cháy sáng diện rộng vẫn không được mở cờ sẵn sàng soi lúp (P3-1)
+    const clippedHighContrast = makeImageData(64, 64, (_x, y) => (y % 2 === 0 ? [255, 255, 255] : [205, 205, 205]));
+    const resClipped = measureFingerprintSharpness(clippedHighContrast);
+    expect(resClipped.exposureIssue).toBe("chay_sang");
+    expect(resClipped.isReadyForLoupe).toBe(false);
   });
 
   it("chỉ xóa sạch pixel gốc về 0 khi truyền zeroizeInput: true", () => {

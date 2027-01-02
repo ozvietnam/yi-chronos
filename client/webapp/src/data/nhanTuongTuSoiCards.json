@@ -1,0 +1,1139 @@
+{
+  "schema_version": "1.0.0",
+  "cards": [
+    {
+      "card_id": "card-nt-ts-mat-01",
+      "station": "face",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "school_active",
+            "value": true
+          },
+          {
+            "op": "HAS_KEY",
+            "field": "tam_dinh_spread"
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "GTE",
+        "field": "tam_dinh_spread",
+        "value": 0.12
+      },
+      "primary_statement_vi": "Ba phần khuôn mặt (trán, vùng mũi gò má, vùng cằm) đang gần mức đều nhau quanh một phần ba mỗi phần. Tỷ lệ này chỉ mô tả bố cục nhìn từ góc máy hiện tại, luôn đặt sau sắc diện, ánh mắt và nếp sống theo thứ bậc Hình < Khí < Thần < Tâm.",
+      "reversed_statement_vi": "Khi chênh lệch giữa phần dài nhất và ngắn nhất đạt từ 0,12 trở lên, hãy kiểm tra lại vị trí chân tóc, góc nghiêng đầu và cự ly máy ảnh trước khi nhận xét; tuyệt đối không dùng tỷ lệ ba phần để gán nhãn hơn kém hay vận hạn.",
+      "why_root_vi": "Ma Y Thần Tướng mở đầu bằng việc nhìn tổng thể ba phần khuôn mặt cùng thần khí, không tách rời một con số hình học để suy đoán cả đời."
+    },
+    {
+      "card_id": "card-nt-ts-mat-02",
+      "station": "face",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "school_active",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "tam_dinh_lech_nhieu",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "uu_tien_hanh_vi_thuc",
+        "value": true
+      },
+      "primary_statement_vi": "Sự dài ngắn khác nhau giữa trán, giữa mặt và cằm là nét đa dạng tự nhiên của mỗi người. Cổ học nghiêm túc khẳng định khung mặt lệch không báo hiệu cát hung hay giàu nghèo, cũng không chấm điểm đẹp xấu bẩm sinh.",
+      "reversed_statement_vi": "Khi chuyển trọng tâm sang cách suy nghĩ, giữ lời hứa và năng lực giải quyết việc thật, sự chênh lệch ba phần mặt lùi hẳn xuống vai trò phụ theo đúng tinh thần Hình < Khí < Thần < Tâm.",
+      "why_root_vi": "Tuân Tử trong thiên Phi Tướng bác bỏ thẳng việc lấy vóc dáng dài ngắn hay hình tướng bẩm sinh làm thước đo phúc họa."
+    },
+    {
+      "card_id": "card-nt-ts-mat-03",
+      "station": "face",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "school_active",
+            "value": true
+          },
+          {
+            "op": "HAS_KEY",
+            "field": "ngu_nhac_asym"
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "GT",
+        "field": "ngu_nhac_asym",
+        "value": 0.22
+      },
+      "primary_statement_vi": "Năm điểm gồ nổi trên mặt (trán, sống mũi, cằm và hai gò má) đang cân đối quanh trục giữa. Hãy dùng bố cục hài hòa này để tự soi xem cổ vai có thả lỏng và gương mặt có tự nhiên khi giao tiếp hay không.",
+      "reversed_statement_vi": "Độ lệch giữa hai điểm gò má vượt mức 0,22 thường xuất phát từ đầu hơi xoay nhẹ, điểm chạm lệch tay hoặc bóng đèn nghiêng một bên; không được suy thành mất cân bằng tính cách hay vận khí.",
+      "why_root_vi": "Nhân Luân Đại Thống Phú nhắc đến Ngũ Nhạc theo tinh thần hài hòa tổng thể của cả năm vùng chứ không soi một điểm riêng lẻ."
+    },
+    {
+      "card_id": "card-nt-ts-mat-04",
+      "station": "face",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "school_active",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "kiem_tra_ngu_nhac",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "mat_ngu_hoac_cang_thang",
+        "value": true
+      },
+      "primary_statement_vi": "Khi đối chiếu Ngũ Nhạc cùng hơi thở chậm và cơ mặt thư giãn, điểm tựa giữa mặt giúp bạn quan sát cảm giác vững vàng ở hiện tại. Vùng cơ trung tâm mềm hay gồng thường phản ánh nhịp nghỉ hơn là đường nét xương bẩm sinh.",
+      "reversed_statement_vi": "Nếu đang thiếu ngủ hoặc căng thẳng, cơ hàm và giữa mày dễ siết lại làm cả năm vùng trông nặng nề hơn thường lệ; hãy tạm gác nhận xét để nghỉ ngơi và thở đều trước.",
+      "why_root_vi": "Phần Quyển Hạ của Nhân Luân Đại Thống Phú nhấn mạnh tinh thần yên ổn thì hơi thở mới trầm tĩnh trước chuyện vui buồn bất chợt."
+    },
+    {
+      "card_id": "card-nt-ts-mat-05",
+      "station": "face",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "school_active",
+            "value": true
+          },
+          {
+            "op": "HAS_KEY",
+            "field": "do_sang_mat"
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "LT",
+            "field": "do_sang_mat",
+            "value": 88
+          },
+          {
+            "op": "GT",
+            "field": "do_sang_mat",
+            "value": 215
+          }
+        ]
+      },
+      "primary_statement_vi": "Độ sáng vùng mặt nằm trong khoảng dễ quan sát (từ 88 đến 215), giúp bạn nhận biết sắc diện tại thời điểm hiện tại. Dù đủ sáng, hãy luôn nhớ sắc mặt thay đổi từ sáng tới tối theo nhiệt độ phòng và giấc ngủ chứ không giữ nguyên cả tháng.",
+      "reversed_statement_vi": "Khung hình đang quá tối (dưới 88) hoặc quá lóa (trên 215) nên làm sai lệch màu da thật; tạm dừng mọi nhận xét về sắc mặt và hướng mặt về phía ánh sáng ban ngày dịu trước khi tự soi lại.",
+      "why_root_vi": "Băng Giám chương 7 chỉ rõ sắc diện biến đổi qua bốn nhịp trong ngày (sáng, trưa, chiều, tối) nên không được đọc dưới nguồn sáng cực đoan."
+    },
+    {
+      "card_id": "card-nt-ts-mat-06",
+      "station": "face",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "school_active",
+            "value": true
+          },
+          {
+            "op": "HAS_KEY",
+            "field": "chenh_bong_hai_ben"
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "GT",
+        "field": "chenh_bong_hai_ben",
+        "value": 28
+      },
+      "primary_statement_vi": "Ánh sáng trải khá đều trên hai nửa khuôn mặt nên bóng đổ ít làm sai lệch cảm giác cân xứng. Bạn vẫn cần nhớ sắc da chịu tác động trực tiếp từ ánh đèn vàng ấm hay đèn trắng lạnh trong phòng.",
+      "reversed_statement_vi": "Chênh lệch độ sáng giữa bên trái và bên phải vượt 28 đơn vị tạo mảng bóng sâu giả, dễ khiến người xem nhầm thành hai bên mặt lệch nhau hoặc sắc mặt sạm một nửa; hãy xoay mặt đón sáng đều phía trước rồi mới quan sát.",
+      "why_root_vi": "Khí sắc là biểu hiện mỏng ngoài da rất dễ bị nhiễu bởi hướng đèn, cần tách nhiễu quang học khỏi tinh thần thật bên trong."
+    },
+    {
+      "card_id": "card-nt-ts-mat-07",
+      "station": "face",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "school_active",
+            "value": true
+          },
+          {
+            "op": "HAS_KEY",
+            "field": "khoang_cach_may_cm"
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "LT",
+        "field": "khoang_cach_may_cm",
+        "value": 100
+      },
+      "primary_statement_vi": "Khoảng cách máy từ 100 cm trở lên (chuẩn đẹp khoảng 1,5 m ngang tầm mắt) giúp hạn chế méo phối cảnh giữa sống mũi, gò má và tai. Ngay cả ở cự ly chuẩn, tỷ lệ mặt vẫn đứng sau thần thái và cách hành xử hàng ngày.",
+      "reversed_statement_vi": "Chụp sát mặt dưới 100 cm (kiểu tự chụp 30 cm) làm ống kính góc rộng phóng đại sống mũi trông lớn hơn khoảng 29 đến 30 phần trăm so với cự ly 1,5 m (đối chiếu nghiên cứu của Ward và cộng sự năm 2018); hệ thống khóa hoàn toàn việc bình luận tỷ lệ mũi và giữa mặt.",
+      "why_root_vi": "Phối cảnh gần biến dạng tỷ lệ giải phẫu thật — không đo hình dạng bằng ống kính đặt sát mặt rồi gán thành đặc điểm bẩm sinh."
+    },
+    {
+      "card_id": "card-nt-ts-mat-08",
+      "station": "face",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "school_active",
+            "value": true
+          },
+          {
+            "op": "HAS_KEY",
+            "field": "trang_thai_than_mat"
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "IN",
+        "field": "trang_thai_than_mat",
+        "values": [
+          "met_moi_tam",
+          "thieu_ngu"
+        ]
+      },
+      "primary_statement_vi": "Khi nhìn vào đôi mắt tỉnh táo, tập trung và ánh nhìn không chao đảo, bạn đang chạm đúng tầng Thần — đứng cao hơn cả Hình tĩnh và Khí sắc. Sự rõ ràng trong giao tiếp bắt đầu từ tâm trí nghỉ đủ và không phân tán.",
+      "reversed_statement_vi": "Nếu đôi mắt đang cay mỏi, đờ đẫn do thức khuya hoặc nhìn màn hình lâu, đó chỉ là dấu hiệu cơ thể cần ngủ và chớp mắt thư giãn; cấm đọc mệt mỏi tạm thời thành tinh thần yếu hay thiếu bản lĩnh.",
+      "why_root_vi": "Băng Giám xem toàn bộ tinh thần hội tụ ở hai mắt, nên khi mắt mỏi tạm thời thì mọi kết luận thần thái đều phải tạm dừng."
+    },
+    {
+      "card_id": "card-nt-ts-mat-09",
+      "station": "face",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "school_active",
+            "value": true
+          },
+          {
+            "op": "HAS_KEY",
+            "field": "tu_the_dau_vai"
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "IN",
+        "field": "tu_the_dau_vai",
+        "values": [
+          "khom_met",
+          "cang_cung"
+        ]
+      },
+      "primary_statement_vi": "Cổ thẳng, cằm ngang tự nhiên và vai thả lỏng nâng đỡ cả thần thái khuôn mặt dù dáng người cao thấp hay đậm thanh khác nhau. Sự chỉnh tề thật nằm ở tác phong cân đối chứ không ở khuôn mẫu đẹp cố định.",
+      "reversed_statement_vi": "Khi vai gồng cứng hoặc cổ cúi khom vì mỏi mệt, phần dưới mặt bị ép gập và ánh nhìn sụp thấp xuống; hãy đứng dậy xoay nhẹ vai, uống ngụm nước và hít sâu trước khi tự đánh giá diện mạo.",
+      "why_root_vi": "Băng Giám chương 3 phân biệt chỉnh tề hài hòa theo thể trạng riêng với việc rập khuôn ngoại hình theo một chuẩn duy nhất."
+    },
+    {
+      "card_id": "card-nt-ts-mat-10",
+      "station": "face",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "school_active",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "tu_soi_khuon_mat",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "chi_nhin_mot_tam_anh",
+        "value": true
+      },
+      "primary_statement_vi": "Tự soi mặt theo nhiều ngày liên tiếp giúp bạn thấy rõ mối nối giữa giấc ngủ, nhịp thở và nét mặt hiền hòa. Dữ liệu chỉ xử lý ngay trên máy rồi xóa sạch, không lưu ảnh hay dữ liệu sinh trắc cá nhân ra ngoài.",
+      "reversed_statement_vi": "Một tấm ảnh tĩnh chụp vội không nói lên thói quen sống hay lòng tốt của bất kỳ ai; muốn hiểu bản thân phải quan sát qua nhiều buổi và đối chiếu trực tiếp với hành động lặp lại.",
+      "why_root_vi": "Thái Thanh Thần Giám xếp tầng sâu từ da thịt tới xương, từ sắc tới thần rồi ẩn vào ánh mắt — nhắc người đọc nhìn vào bên trong."
+    },
+    {
+      "card_id": "card-nt-ts-tay-01",
+      "station": "palm",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "school_active",
+            "value": true
+          },
+          {
+            "op": "IN",
+            "field": "dang_tay_cheiro",
+            "values": [
+              "elementary",
+              "square"
+            ]
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "dung_de_ep_nghe_nghiep",
+        "value": true
+      },
+      "primary_statement_vi": "Trong truyền thống phương Tây của Cheiro (1894/1900), dáng tay Thực tiễn (lòng rộng, ngón ngắn khỏe) gợi phong cách giản dị gần việc tay chân, còn dáng tay Vuông (lòng và đầu ngón cân vuông) gợi sự chuộng trật tự, rõ ràng. Đọc như ẩn dụ tự soi sở thích làm việc.",
+      "reversed_statement_vi": "Không dùng dáng tay Thực tiễn hay Vuông để ép chọn nghề hay hạ thấp năng lực sáng tạo của ai; kỹ năng tích lũy, học hỏi và lựa chọn có ý thức luôn thắng mọi phân loại hình dáng bàn tay.",
+      "why_root_vi": "Truyền thống phân dáng bàn tay chỉ gợi ý ngôn ngữ mô tả phong cách văn hóa, hoàn toàn nằm dưới hành động và năng lực thật."
+    },
+    {
+      "card_id": "card-nt-ts-tay-02",
+      "station": "palm",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "school_active",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "dang_tay_cheiro",
+            "value": "spatulate"
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "gan_nhan_tinh_cach_cung",
+        "value": true
+      },
+      "primary_statement_vi": "Dáng tay Mái chèo (đầu ngón hoặc gốc bàn tay loe nhẹ) trong sách cổ Cheiro thường gắn với hình ảnh năng động, thích di chuyển và thử nghiệm cách làm mới. Bạn có thể tự hỏi xem mình có thực sự hợp nhịp làm việc đó trong giai đoạn hiện tại không.",
+      "reversed_statement_vi": "Đầu ngón nở có thể đơn giản là đặc điểm khớp xương hoặc thói quen cầm nắm lao động lâu năm; không gán cứng rằng chủ nhân luôn nóng vội hay không thể ngồi làm công việc tỉ mỉ.",
+      "why_root_vi": "Tách riêng hình ảnh biểu trưng của bảy dáng tay khỏi sự gán ghép tính cách cứng nhắc không có bằng chứng thống kê."
+    },
+    {
+      "card_id": "card-nt-ts-tay-03",
+      "station": "palm",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "school_active",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "dang_tay_cheiro",
+            "value": "philosophic"
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "thieu_thuc_hanh_kiem_chung",
+        "value": true
+      },
+      "primary_statement_vi": "Dáng tay Triết lý (ngón dài, khớp ngón hiện rõ) trong hệ phân loại Cheiro gợi hình thói quen phân tích kỹ và cân nhắc nguyên lý trước khi hành động. Coi đây là lời mời tự rà soát điểm cân bằng giữa suy nghĩ và bắt tay làm thật.",
+      "reversed_statement_vi": "Nếu chỉ dựa vào hình khớp ngón để tự nhận mình sâu sắc mà thiếu bước thử nghiệm thực tế, dễ rơi vào ảo giác hiểu biết; thước đo đúng vẫn là quyết định rõ ràng và kết quả kiểm chứng được.",
+      "why_root_vi": "Chiều sâu tư duy được nuôi dưỡng bằng đọc hiểu và kiểm nghiệm đời thực, không do độ gồ của khớp ngón tay quyết định."
+    },
+    {
+      "card_id": "card-nt-ts-tay-04",
+      "station": "palm",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "school_active",
+            "value": true
+          },
+          {
+            "op": "IN",
+            "field": "dang_tay_cheiro",
+            "values": [
+              "conic",
+              "psychic"
+            ]
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "suy_dien_thien_huong_bam_sinh",
+        "value": true
+      },
+      "primary_statement_vi": "Dáng tay Thon (ngón thuôn đều) và dáng tay Mảnh (bàn tay nhỏ, mềm) trong văn hóa đọc tay phương Tây được ví với óc thẩm mỹ, sự tinh tế và trí tưởng tượng giàu màu sắc. Phù hợp để khơi gợi câu hỏi về môi trường nuôi dưỡng cảm xúc lành mạnh.",
+      "reversed_statement_vi": "Tuyệt đối không cho rằng bàn tay thon mảnh thì yếu ớt, thiếu lý trí hay kém khả năng quản trị; rèn luyện thói quen ghi chép và lập kế hoạch giúp bất kỳ ai phát huy song song cả cảm xúc lẫn tính kỷ luật.",
+      "why_root_vi": "Ngăn định kiến yếu mềm hay xa rời thực tế bị gán nhầm lên những bàn tay có vóc dáng thon mảnh tự nhiên."
+    },
+    {
+      "card_id": "card-nt-ts-tay-05",
+      "station": "palm",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "school_active",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "dang_tay_cheiro",
+            "value": "mixed"
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "so_sanh_bang_thanh_tich_thuc",
+        "value": true
+      },
+      "primary_statement_vi": "Dáng tay Hỗn hợp quy tụ nhiều nét từ sáu nhóm trên của Cheiro — đây lại chính là dạng phổ biến nhất ngoài đời, nhắc rằng con người vốn đa năng và linh hoạt, hiếm khi gói gọn vừa trong một nhãn duy nhất.",
+      "reversed_statement_vi": "Cả truyền thống Á Đông lẫn phương Tây đều xếp việc mô tả bàn tay dưới kết quả lao động thực tế; khi đã có bằng chứng năng lực rõ ràng, dáng bàn tay không còn giữ trọng số đánh giá.",
+      "why_root_vi": "Ghép góc nhìn Nhân Luân Đại Thống Phú với nhóm thứ bảy Hỗn hợp của Cheiro để khẳng định bản chất thích nghi linh hoạt của con người."
+    },
+    {
+      "card_id": "card-nt-ts-tay-06",
+      "station": "palm",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "school_active",
+            "value": true
+          },
+          {
+            "op": "HAS_KEY",
+            "field": "duong_tam_dao"
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "IN",
+        "field": "duong_tam_dao",
+        "values": [
+          "ngan",
+          "dut_quang"
+        ]
+      },
+      "primary_statement_vi": "Đường Tâm đạo (nếp ngang trên cùng gần gốc các ngón) theo ẩn dụ phương Tây là lời nhắc tự hỏi cách mình bộc lộ sự quan tâm và lắng nghe người thân. Một đường dài rõ chỉ gợi hình chứ không bảo đảm hôn nhân suôn sẻ.",
+      "reversed_statement_vi": "Đường Tâm đạo ngắn hay có đoạn đứt KHÔNG hề báo hiệu lạnh lùng, vô tâm hay đổ vỡ tình cảm; độ sâu nếp gấp da do cách nắm bàn tay và co duỗi khớp quyết định, còn sự gắn kết nằm ở cách bạn đối thoại mỗi ngày.",
+      "why_root_vi": "Chặn cách biến đường chỉ trên cùng lòng bàn tay thành lời tiên đoán tình duyên hay phẩm chất yêu thương của người dùng."
+    },
+    {
+      "card_id": "card-nt-ts-tay-07",
+      "station": "palm",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "school_active",
+            "value": true
+          },
+          {
+            "op": "HAS_KEY",
+            "field": "duong_tri_dao"
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "IN",
+        "field": "duong_tri_dao",
+        "values": [
+          "ngan",
+          "dut_quang"
+        ]
+      },
+      "primary_statement_vi": "Đường Trí đạo (nếp chạy ngang giữa lòng bàn tay) được dùng trong văn hóa cổ như biểu tượng cho sự tập trung và cách cân nhắc trước khi quyết định. Đọc để nhắc bản thân ghi lại các bước suy nghĩ cho mạch lạc.",
+      "reversed_statement_vi": "Đường Trí đạo ngắn, mảnh hay rẽ nhánh KHÔNG đo chỉ số thông minh hay dự báo tai nạn trí óc; đây chỉ là rãnh gấp cơ học khi khép bốn ngón, hoàn toàn không thay thế kết quả học tập hay đánh giá y khoa.",
+      "why_root_vi": "Đảm bảo không ai tự ti về khả năng tư duy hoặc lo lắng bệnh thần kinh chỉ vì một nếp gấp ở giữa lòng bàn tay."
+    },
+    {
+      "card_id": "card-nt-ts-tay-08",
+      "station": "palm",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "school_active",
+            "value": true
+          },
+          {
+            "op": "HAS_KEY",
+            "field": "duong_sinh_dao"
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "IN",
+            "field": "duong_sinh_dao",
+            "values": [
+              "ngan",
+              "dut_quang"
+            ]
+          },
+          {
+            "op": "EQ",
+            "field": "lo_lang_tuoi_tho",
+            "value": true
+          }
+        ]
+      },
+      "primary_statement_vi": "Đường Sinh đạo (nếp vòng quanh gốc ngón cái) trong truyền thống chỉ tay chỉ nên hiểu là biểu trưng cho sự chăm sóc sinh lực và nhịp nghỉ ngơi. Nó hoàn toàn không phải thước đo năm tháng sống hay tình trạng bệnh lý.",
+      "reversed_statement_vi": "Bác bỏ dứt khoát nỗi lo tuổi thọ từ đường Sinh đạo ngắn hoặc đứt: Galton (1892, chương mở đầu) chỉ rõ mọi đường chỉ lòng tay chỉ là nếp gấp chỗ da cử động thường xuyên nhất, giống nếp nhăn trên áo cũ, không mang bất kỳ tín hiệu sống lâu hay bệnh tật nào.",
+      "why_root_vi": "Chốt phản biện trực tiếp từ cha đẻ khoa học vân tay Francis Galton (1892) nhằm giải tỏa nỗi sợ vô căn cứ do bói tuổi thọ."
+    },
+    {
+      "card_id": "card-nt-ts-tay-09",
+      "station": "palm",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "school_active",
+            "value": true
+          },
+          {
+            "op": "HAS_KEY",
+            "field": "do_ro_nep_tay"
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "LT",
+        "field": "do_ro_nep_tay",
+        "value": 9
+      },
+      "primary_statement_vi": "Mật độ nếp gấp lòng bàn tay trong khung hình đạt độ tương phản đủ rõ (từ 9 điểm trở lên) để bạn tự đối chiếu vị trí ba đường chính ngay trên máy mà không gửi ảnh đi đâu. Hãy nhớ nếp tay sâu hay nông không định đoạt giàu nghèo.",
+      "reversed_statement_vi": "Độ tương phản ảnh lòng bàn tay còn mờ (dưới 9 điểm) vì thiếu sáng hoặc rung tay nhẹ; tạm hoãn đọc nếp gấp, giữ tay phẳng gần cửa sổ khoảng một giây để nhìn rõ bằng mắt thường — tuyệt đối tránh đoán mò.",
+      "why_root_vi": "Tâm Tướng Thiên khẳng định nghèo đói hay no đủ không nằm ở nét vẽ chỉ tay mà do lối sống phung phí hay biết giữ gìn."
+    },
+    {
+      "card_id": "card-nt-ts-tay-10",
+      "station": "palm",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "school_active",
+            "value": true
+          },
+          {
+            "op": "HAS_KEY",
+            "field": "ty_le_2d4d"
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "tu_do_bang_thuoc_tay",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "ban_tay_do",
+            "value": "left"
+          },
+          {
+            "op": "LT",
+            "field": "ty_le_2d4d",
+            "value": 0.8
+          },
+          {
+            "op": "GT",
+            "field": "ty_le_2d4d",
+            "value": 1.15
+          }
+        ]
+      },
+      "primary_statement_vi": "Tỷ lệ chiều dài ngón trỏ trên ngón áp út (2D:4D) nằm trong vùng phổ biến từ 0,80 đến 1,15 ở tay phải theo cách đo chuẩn. Ngay cả khi đo chuẩn, con số này chỉ mô tả tương quan thống kê nhỏ ở mức quần thể, cấm suy ra tính cách hay số phận của từng cá nhân.",
+      "reversed_statement_vi": "Cần hết sức thận trọng với con số tỷ lệ 2D:4D này: tổng hợp của Hönekopp và Watson (2010) chỉ ra phép tự đo thủ công chỉ đạt khoảng 46 phần trăm độ tin cậy so với đo chuẩn, sai số rõ hơn ở tay trái và tỷ lệ ngoài khoảng 0,80 đến 1,15 thường do đặt lệch mốc gốc ngón.",
+      "why_root_vi": "Kết hợp ranh giới bác bỏ của Galton (1892) với cảnh báo độ tin cậy tự đo 2D:4D nhằm chặn mọi suy diễn cá nhân quá mức."
+    },
+    {
+      "card_id": "card-nt-ts-van-01",
+      "station": "fp",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "kenh_van_tay",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "chua_ro_ho_van",
+        "value": true
+      },
+      "primary_statement_vi": "Theo phân loại hình thái của Galton (1892), vân đầu ngón chia thành ba họ chính: Vòm (đường vân lượn ngang không có tâm cuộn), Móc (luồng vân vòng ngược có một điểm ngoặt và một ngã ba) và Xoáy (vân cuộn khép kín có hai ngã ba). Cách gọi này chỉ mô tả dáng đường vân bề mặt, đặt dưới bậc khí sắc, thần thái và tâm hành (Hình < Khí < Thần < Tâm).",
+      "reversed_statement_vi": "Khi đầu ngón có dáng chuyển tiếp giữa Vòm và Móc hoặc ranh giới đường vân chưa đủ rõ, không ép gán nhãn vào một họ cứng nhắc mà ghi nhận là dạng trung gian chưa phân định.",
+      "why_root_vi": "Chuẩn hóa tên gọi ba họ Vòm, Móc và Xoáy theo hình học đường vân giúp người tự soi tránh hiểu sai sang các thuật ngữ bói toán."
+    },
+    {
+      "card_id": "card-nt-ts-van-02",
+      "station": "fp",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "kenh_van_tay",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "LT",
+        "field": "so_ngon_da_chon",
+        "value": 10
+      },
+      "primary_statement_vi": "Thống kê của Galton (1892) trên 5.000 ngón tay (từ 500 người) ghi nhận tỷ lệ chuẩn: Vòm chiếm 6,5%, Móc chiếm 67,5% và Xoáy chiếm 26,0%. Tính bình quân trên quần thể, cứ khoảng 15 đến 16 ngón có 1 vân Vòm, 3 ngón có 2 vân Móc và 4 ngón có 1 vân Xoáy.",
+      "reversed_statement_vi": "Khi người dùng mới đối chiếu dưới 10 ngón tay, chưa so sánh phần trăm với chuẩn Galton vì cỡ mẫu ít dễ làm tỷ lệ nhảy vọt gây hiểu nhầm; chỉ liệt kê dáng từng ngón đã xem.",
+      "why_root_vi": "Neo tỷ lệ cá nhân vào mẫu chuẩn 5.000 ngón giúp nhìn đúng độ phổ biến tự nhiên của mỗi họ vân thay vì coi một kiểu vân là hiếm lạ đặc biệt."
+    },
+    {
+      "card_id": "card-nt-ts-van-03",
+      "station": "fp",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "kenh_van_tay",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "hoi_tinh_cach_van_tay",
+        "value": true
+      },
+      "primary_statement_vi": "Chính người đặt nền móng khoa học vân tay là Galton (1892) kết luận thẳng thắn rằng ông không tìm thấy bất kỳ dấu hiệu nào của khí chất, tính cách hay năng lực bên trong các đường vân đầu ngón.",
+      "reversed_statement_vi": "Từ chối suy diễn tính cách, chỉ số trí tuệ hay năng khiếu cố định từ kiểu vân tay; muốn tự hiểu mình cần quan sát thói quen, cách ứng xử và nỗ lực lâu dài theo thứ bậc Hình < Khí < Thần < Tâm.",
+      "why_root_vi": "Giữ trung thực khoa học ngay từ gốc tư liệu để bảo vệ người đọc trước những lời quảng cáo sinh trắc đoán tính cách thiếu kiểm chứng."
+    },
+    {
+      "card_id": "card-nt-ts-van-04",
+      "station": "fp",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "kenh_van_tay",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "hoi_hoa_tay_giau_ngheo",
+        "value": true
+      },
+      "primary_statement_vi": "Trong dữ liệu 5.000 ngón tay của Galton, vân Xoáy (dân gian gọi là hoa tay) chiếm tới 26,0% — nghĩa là trung bình cứ bốn ngón đã gặp một vân Xoáy, hoàn toàn không phải dấu hiệu hiếm để gán chuyện đặc biệt.",
+      "reversed_statement_vi": "Bác bỏ quan niệm đếm số hoa tay đoán giàu nghèo hay sướng khổ: thu nhập và thành quả công việc do năng lực học hỏi, kỷ luật tài chính và lựa chọn thực tế quyết định chứ không nằm ở đầu ngón tay.",
+      "why_root_vi": "Phá bỏ nỗi lo hoặc sự ngộ nhận phổ biến quanh câu vè đếm hoa tay trong văn hóa truyền miệng."
+    },
+    {
+      "card_id": "card-nt-ts-van-05",
+      "station": "fp",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "kenh_van_tay",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "nham_van_voi_chi_tay",
+        "value": true
+      },
+      "primary_statement_vi": "Chương mở đầu sách Galton (1892) tách dứt khoát hai loại dấu trên bàn tay: các gờ vân nhỏ li ti ở đầu ngón và các nếp gấp sâu trong lòng bàn tay hình thành do cử động co duỗi thường xuyên.",
+      "reversed_statement_vi": "Nếu đang lẫn lộn đường vân đầu ngón với nếp gấp lòng bàn tay để đoán vận hạn, cần nhớ Galton ví nếp gấp tay cũng bình thường như nếp nhăn trên áo cũ ở chỗ hay gập, không dự báo tuổi thọ hay biến cố.",
+      "why_root_vi": "Phân biệt rõ cấu trúc sinh học của gờ vân ma sát và nếp gấp cơ học để tránh gộp sai hai tầng quan sát."
+    },
+    {
+      "card_id": "card-nt-ts-van-06",
+      "station": "fp",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "kenh_van_tay",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "lo_so_co_dinh_ca_doi",
+        "value": true
+      },
+      "primary_statement_vi": "Khi đối chiếu những bản in vân tay chụp cách nhau nhiều thập kỷ, Galton chứng minh chi tiết gờ vân giữ ổn định suốt đời — điều tạo nên giá trị riêng trong nhận dạng kỹ thuật chứ không liên quan tới phẩm chất nội tâm.",
+      "reversed_statement_vi": "Đừng lo rằng vân tay không đổi nghĩa là con người mình bị đóng khung suốt đời: hình dáng ngoài chỉ đứng bậc thấp nhất, còn thói quen, sự học và cách ứng xử luôn chuyển hóa được (Hình < Khí < Thần < Tâm).",
+      "why_root_vi": "Ngăn tâm lý bi quan khi nhầm sự bền vững của cấu trúc da với sự bất biến của năng lực và đạo đức."
+    },
+    {
+      "card_id": "card-nt-ts-van-07",
+      "station": "fp",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "kenh_van_tay",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "gan_nhan_nhom_nguoi",
+        "value": true
+      },
+      "primary_statement_vi": "Ngay khi khảo sát nhiều nhóm cư dân khác nhau vào cuối thế kỷ XIX, Galton ghi nhận rõ không tồn tại bất kỳ mẫu vân tay đặc thù nào đại diện riêng cho một dân tộc, vùng miền hay tầng lớp xã hội.",
+      "reversed_statement_vi": "Từ chối dùng kiểu vân tay để phân biệt xuất thân, vùng miền hay xếp hạng con người; mọi định kiến gắn đặc điểm sinh học với phẩm chất cá nhân đều thiếu căn cứ thực nghiệm.",
+      "why_root_vi": "Khóa nguyên tắc bình đẳng và chống kỳ thị khi trình bày tư liệu lịch sử khoa học cho người đọc hiện đại."
+    },
+    {
+      "card_id": "card-nt-ts-van-08",
+      "station": "fp",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "kenh_van_tay",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "hieu_an_du_la_dinh_menh",
+        "value": true
+      },
+      "primary_statement_vi": "Để gợi hứng tự phản tư nhẹ nhàng giống hình ảnh vân cát theo gió nước mà Galton từng ví, ba họ vân có thể dùng làm ẩn dụ mềm: Vòm gợi hỏi về sự bám nền chắc chắn, Móc gợi nét thích nghi linh hoạt, Xoáy gợi khoảnh khắc tập trung sâu — hoàn toàn là gợi mở trò chuyện cùng bản thân.",
+      "reversed_statement_vi": "Nếu người đọc hiểu những ẩn dụ Vòm, Móc, Xoáy như kết luận nghề nghiệp hay thiên phú bẩm sinh, cần dừng lại ngay và nhắc rõ đây chỉ là hình ảnh tự ngẫm văn hóa chứ không phải bằng chứng khoa học về tính cách.",
+      "why_root_vi": "Mở một không gian tự soi ấm áp và giàu hình ảnh mà vẫn giữ ranh giới rành mạch giữa ẩn dụ văn hóa và sự thật sinh học."
+    },
+    {
+      "card_id": "card-nt-ts-van-09",
+      "station": "fp",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "kenh_van_tay",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "anh_van_mo",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "choi_sang_dau_ngon",
+            "value": true
+          }
+        ]
+      },
+      "primary_statement_vi": "Trong hướng dẫn lấy dấu năm 1892, Galton nhấn mạnh bề mặt cần khô thoáng và nét tiếp xúc phải rõ mới phân biệt được từng gờ vân mảnh mà không bị nhòe dính vào nhau.",
+      "reversed_statement_vi": "Khi ảnh đầu ngón bị mờ, rung nét hoặc lóa sáng ở vùng tâm, tạm hoãn gọi tên Vòm, Móc hay Xoáy và mời chụp lại dưới ánh sáng tản đều thay vì đoán liều.",
+      "why_root_vi": "Giữ kỷ luật đo lường đầu vào sạch giúp không sinh kết quả phân loại sai chỉ vì góc chụp chói hoặc mờ."
+    },
+    {
+      "card_id": "card-nt-ts-van-10",
+      "station": "fp",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "kenh_van_tay",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "yeu_cau_luu_anh_van",
+        "value": true
+      },
+      "primary_statement_vi": "Vì vân tay mang giá trị nhận dạng cá nhân cao (Galton chương 10) nên trải nghiệm tự soi chỉ xử lý thoáng ngay trên thiết bị người dùng, không thu thập ảnh chụp và không đọc riêng một ngón để suy rộng.",
+      "reversed_statement_vi": "Từ chối tuyệt đối mọi yêu cầu lưu giữ ảnh vân tay, mẫu gờ vân hay hồ sơ sinh trắc lên máy chủ; kết thúc lượt xem cần xóa sạch dữ liệu tạm tại chỗ.",
+      "why_root_vi": "Bảo vệ trọn vẹn quyền riêng tư sinh trắc cá nhân ngay trong từng bước hướng dẫn sử dụng."
+    },
+    {
+      "card_id": "card-nt-ts-thanh-01",
+      "station": "voice",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "kenh_thanh_am",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "chi_xet_am_luong_to",
+        "value": true
+      },
+      "primary_statement_vi": "Băng Giám chương 6 phân tách rõ hai pha của tiếng nói: Thanh là lực bật khi mở đầu câu, còn Âm là độ thu gọn và dư âm khi khép câu. Lắng nghe cả đầu lẫn cuối giúp nhận ra sự điều tiết hơi thở và độ bình tĩnh hiện tại.",
+      "reversed_statement_vi": "Âm lượng lớn không đồng nghĩa với thần khí vững vàng; nếu đầu câu bật mạnh nhưng cuối câu hụt hơi hoặc nuốt chữ, hãy thả lỏng vai và gom hơi đều thay vì cố nói to hơn.",
+      "why_root_vi": "Cách nghe song song cả mở hơi lẫn thu hơi tránh bẫy đồng nhất giọng to với nội lực ổn định."
+    },
+    {
+      "card_id": "card-nt-ts-thanh-02",
+      "station": "voice",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "kenh_thanh_am",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "tach_roi_boi_canh_cuoc_noi",
+        "value": true
+      },
+      "primary_statement_vi": "Mở đầu thiên Nhạc Ký (Lễ Ký) khẳng định âm điệu bắt nguồn từ sự rung động của nội tâm trước hoàn cảnh: tiếng bật lên thành thanh, nhiều tiếng ứng đáp tạo nên âm. Vì vậy nghe giọng luôn là nghe sự đồng bộ giữa tâm ý và hoàn cảnh trò chuyện (Hình < Khí < Thần < Tâm).",
+      "reversed_statement_vi": "Khi tách giọng nói khỏi bối cảnh câu chuyện rồi chỉ chấm độ trầm bổng rời rạc, ta rất dễ hiểu nhầm một lời góp ý thẳng thắn là thiếu thiện cảm.",
+      "why_root_vi": "Đặt âm thanh trở lại trong hoàn cảnh giao tiếp giữ cho việc tự soi giọng nói luôn thực tế và nhân văn."
+    },
+    {
+      "card_id": "card-nt-ts-thanh-03",
+      "station": "voice",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "kenh_thanh_am",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "gan_giong_la_ban_tinh",
+        "value": true
+      },
+      "primary_statement_vi": "Nhạc Ký phác họa sáu sắc thái giọng quen thuộc trong đời sống: buồn nghe khô và thu hẹp, an vui khoan thai, mừng vội phân tán, giận thô gắt, kính trọng ngay ngắn rõ ràng và thương mến êm dịu — dùng để tự nhận biết trạng thái cảm xúc đang qua.",
+      "reversed_statement_vi": "Ngay câu kế tiếp Nhạc Ký chốt rõ cả sáu sắc giọng đều không phải bản tính bẩm sinh mà chỉ nổi lên khi gặp việc; tuyệt đối không lấy một cuộc nói chuyện lúc buồn hay giận để kết luận tính cách cả đời.",
+      "why_root_vi": "Phân biệt sắc giọng tạm thời với bản chất con người giúp giảm hẳn những phán xét vội vã trong giao tiếp."
+    },
+    {
+      "card_id": "card-nt-ts-thanh-04",
+      "station": "voice",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "kenh_thanh_am",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "nghi_giong_cang_la_van_xau",
+        "value": true
+      },
+      "primary_statement_vi": "Thiên Nhạc Ngôn (Nhạc Ký) nhắc rằng con người có khí huyết và tri giác nhưng không có ai mang mãi một trạng thái buồn, vui, giận hay sợ bất biến; sắc giọng đổi chuyển tự nhiên theo ngày sống, môi trường và nhịp nghỉ.",
+      "reversed_statement_vi": "Nếu hôm nay nghe giọng mình căng và kém tươi, hãy xem đó là lời nhắc giảm nhịp, uống nước ấm và ngủ sớm — hoàn toàn không phải dấu hiệu xấu hay điềm báo bất lợi.",
+      "why_root_vi": "Khẳng định tính linh hoạt của khí huyết và giọng nói để người dùng biết chăm sức thay vì tự lo lắng."
+    },
+    {
+      "card_id": "card-nt-ts-thanh-05",
+      "station": "voice",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "kenh_thanh_am",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "gang_guong_giong_manh",
+        "value": true
+      },
+      "primary_statement_vi": "Thiên Nhạc Tượng (Nhạc Ký) đúc kết rằng sự hòa nhã tích lũy sâu bên trong mới làm thần khí tươi sáng và giọng nói ấm bền tự nhiên; rèn sự chân thành cùng hơi thở ổn định có sức thuyết phục hơn mọi kỹ xảo.",
+      "reversed_statement_vi": "Cố gồng cổ họng hạ trầm vài giây để ra vẻ mạnh mẽ chỉ làm tiếng bí và nhanh mỏi; hãy thả lỏng hàm dưới và nói đúng âm vực thoải mái của mình để giữ sự tự tin bền bỉ.",
+      "why_root_vi": "Neo nguồn phát của giọng ấm về nội tâm điềm đạm đúng với trật tự Hình < Khí < Thần < Tâm."
+    },
+    {
+      "card_id": "card-nt-ts-thanh-06",
+      "station": "voice",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "kenh_thanh_am",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "GTE",
+        "field": "nhip_tho_moi_phut",
+        "value": 18
+      },
+      "primary_statement_vi": "Thiên Nội Nghiệp của Quản Tử dạy rằng khi lòng lắng xuống thì hơi thở trở nên êm và trật tự. Trước lúc trò chuyện quan trọng, ba vòng nhịp thở 4–4–6 (hít vào 4 giây, giữ nhẹ 4 giây, thở ra chậm 6 giây) giúp giọng tròn và ổn định rõ rệt.",
+      "reversed_statement_vi": "Khi nhịp thở đang nhanh từ 18 nhịp mỗi phút trở lên hoặc thấy ngực hơi gấp, tạm hoãn đánh giá âm sắc và tập thả lỏng vai theo nhịp thở 4–4–6; nếu khó thở kéo dài cần thăm khám bác sĩ thay vì tự luyện.",
+      "why_root_vi": "Chuyển câu kinh điển tâm tĩnh khí lý thành bài tập thở nhẹ nhàng dễ làm ngay trước mỗi cuộc gọi hay buổi trình bày."
+    },
+    {
+      "card_id": "card-nt-ts-thanh-07",
+      "station": "voice",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "kenh_thanh_am",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "noi_nhieu_luc_voi",
+        "value": true
+      },
+      "primary_statement_vi": "Nguyên tắc tĩnh ngôn trong Nội Nghiệp đặt sự làm chủ lời nói ngay sau làm chủ tâm: giữ tâm sáng ở bên trong, nói ra lời gọn gàng ôn hòa và dẫn dắt thói quen trò chuyện thay vì bị hoàn cảnh cuốn đi.",
+      "reversed_statement_vi": "Khi thấy mình nói nhanh và dồn nhiều ý trong cơn vội vã, hãy dừng lại bỏ bớt câu thừa, chọn duy nhất một ý rõ ràng nhất để giữ cả hơi thở lẫn thần thái tỉnh táo.",
+      "why_root_vi": "Biết tiết lời đúng lúc giúp tiết kiệm khí lực và nâng độ tin cậy trong mọi trao đổi hằng ngày."
+    },
+    {
+      "card_id": "card-nt-ts-thanh-08",
+      "station": "voice",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "kenh_thanh_am",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "dang_cang_gay_gat",
+        "value": true
+      },
+      "primary_statement_vi": "Thiên Tu Thân (Tuân Tử) chỉ cách điều hòa khí chất rất thiết thực: tính quá cứng nóng thì làm mềm bằng sự hài hòa; dù bận rộn mệt nhọc vẫn tập giữ sắc diện tươi dịu, giận chẳng quá tay và vui chẳng quá đà.",
+      "reversed_statement_vi": "Ngay khi nhận ra giọng mình bắt đầu đanh lại hoặc gay gắt dưới áp lực, hãy dừng 30 giây, thở ra dài và hạ tốc độ nói xuống một nhịp để câu chuyện trở về thế cân bằng.",
+      "why_root_vi": "Nhắc rằng sự điềm đạm của giọng nói là kỹ năng điều chỉnh được ở mọi lứa tuổi chứ không phải ưu đãi bẩm sinh."
+    },
+    {
+      "card_id": "card-nt-ts-thanh-09",
+      "station": "voice",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "kenh_thanh_am",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "phat_hien_nong_gian",
+        "value": true
+      },
+      "primary_statement_vi": "Triết gia Seneca (bản dịch 1889) coi sự trì hoãn là liều thuốc quý nhất cho cơn nóng giận; trong nhịp trò chuyện đời thường, biết chừa một khoảng dừng chậm giữa nghe và đáp giúp tâm giữ sáng và lời êm gọn hơn.",
+      "reversed_statement_vi": "Lúc cảm thấy mặt nóng lên và giọng chực vút cao khi bất đồng, hãy hoãn câu trả lời lại ít nhất vài phút rồi mới trao đổi để không nói điều gây tiếc nuối.",
+      "why_root_vi": "Đối chiếu tư tưởng phương Tây với tinh thần thu liễm dư âm Á Đông để tạo một quy tắc chậm nhịp rất dễ nhớ."
+    },
+    {
+      "card_id": "card-nt-ts-thanh-10",
+      "station": "voice",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "kenh_thanh_am",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "thieu_ngu",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "cang_thang_tam_thoi",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "on_phong_thu",
+            "value": true
+          }
+        ]
+      },
+      "primary_statement_vi": "Thực nghiệm ngữ âm học của Scripture (1902) và âm học của Helmholtz (1895) cho thấy chất lượng giọng nói phụ thuộc sát vào hơi thở cơ hoành, độ ẩm dây thanh và môi trường thu; mọi lượt tự nghe nhịp giọng chỉ xử lý tạm tại thiết bị và không lưu bản ghi cá nhân.",
+      "reversed_statement_vi": "Khi thiếu ngủ, căng thẳng ngắn hạn hoặc phòng thu ồn làm trễ nhịp phát âm và khàn giọng tạm thời, cần gác lại mọi nhận xét thanh âm để nghỉ ngơi (nếu khàn trên hai tuần hãy đi khám tai mũi họng thay vì đoán vận số).",
+      "why_root_vi": "Gạt bỏ yếu tố nhiễu thể chất và thiết bị thu giúp tránh hiểu nhầm sự mệt mỏi nhất thời thành đặc điểm khí chất dài hạn."
+    }
+  ]
+}

@@ -418,4 +418,197 @@ describe("LocalSelfMirrorStudio (100% cục bộ · 0 byte tải lên)", () => {
     expect(host.querySelector('select[aria-label="Chọn nhóm vân tay"]').value).toBe("chua_ro");
     expect(fetchSpy).not.toHaveBeenCalled();
   });
+
+  it("nối bộ thẻ AST 40 mục vào báo cáo 3 tầng, hiển thị gọn sạch 0 mã thẻ và 0 gọi mạng", async () => {
+    const fetchSpy = vi.spyOn(globalThis, "fetch");
+    host = document.createElement("div");
+    document.body.appendChild(host);
+    app = createApp(LocalSelfMirrorStudio);
+    app.mount(host);
+    await nextTick();
+
+    const quickBtns = host.querySelectorAll("button.lsm-quick-btn");
+    quickBtns[1].click();
+    await nextTick();
+
+    const details = host.querySelector("details.lsm-ast-details");
+    expect(details).not.toBeNull();
+    expect(details.hasAttribute("open")).toBe(false);
+    const items = details.querySelectorAll(".lsm-ast-item");
+    expect(items.length).toBeGreaterThanOrEqual(1);
+    expect(items.length).toBeLessThanOrEqual(6);
+    const text = details.textContent || "";
+    expect(text).not.toMatch(/card-nt-|t_now|Iron Rule|Zero-Storage|\bPII\b|ADR-|PUBLIC-DOMAIN|Cheirognomy|FACS/);
+    expect(fetchSpy).not.toHaveBeenCalled();
+
+    const resetBtn = Array.from(host.querySelectorAll("button.lsm-btn-ghost")).find((b) =>
+      b.textContent.includes("Xóa sạch phiên"),
+    );
+    resetBtn.click();
+    await nextTick();
+    expect(host.querySelector("details.lsm-ast-details")).toBeNull();
+  });
+
+  it("chạy được luồng nút tự gợi ý Tam Đình, lọc biên chỉ tay và đèn trợ sáng camera cục bộ", async () => {
+    const applyConstraints = vi.fn().mockResolvedValue(undefined);
+    const stopTrack = vi.fn();
+    const fakeTrack = {
+      stop: stopTrack,
+      getCapabilities: () => ({ torch: true, focusMode: ["continuous"], zoom: { min: 1, max: 3, step: 0.5 } }),
+      applyConstraints,
+    };
+    const origMedia = navigator.mediaDevices;
+    Object.defineProperty(navigator, "mediaDevices", {
+      configurable: true,
+      value: {
+        getUserMedia: vi.fn().mockResolvedValue({
+          getTracks: () => [fakeTrack],
+          getVideoTracks: () => [fakeTrack],
+        }),
+      },
+    });
+    try {
+      host = document.createElement("div");
+      document.body.appendChild(host);
+      app = createApp(LocalSelfMirrorStudio);
+      app.mount(host);
+      await nextTick();
+
+      const camBtn = Array.from(host.querySelectorAll("button.lsm-btn-ghost")).find((b) =>
+        b.textContent.includes("Mở camera trước"),
+      );
+      camBtn.click();
+      await new Promise((r) => setTimeout(r, 0));
+      await nextTick();
+
+      const torchBtn = host.querySelector("button.lsm-torch-btn");
+      expect(torchBtn).not.toBeNull();
+      expect(torchBtn.textContent).toContain("Bật đèn trợ sáng");
+      torchBtn.click();
+      await new Promise((r) => setTimeout(r, 0));
+      await nextTick();
+      expect(applyConstraints).toHaveBeenCalledWith({ advanced: [{ focusMode: "continuous" }, { zoom: 2 }, { torch: true }] });
+      expect(torchBtn.textContent).toContain("Tắt đèn trợ sáng");
+
+      const stopBtn = Array.from(host.querySelectorAll("button.lsm-btn-ghost")).find((b) =>
+        b.textContent.includes("Tắt camera"),
+      );
+      stopBtn.click();
+      await nextTick();
+      expect(stopTrack).toHaveBeenCalled();
+
+      // Kiểm chứng P2-1: chụp ảnh mặt mới phải xóa kết quả gợi ý Tam Đình / trục giữa cũ
+      const origGetCtx = HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext = vi.fn(() => ({
+        drawImage: vi.fn(),
+        putImageData: vi.fn(),
+        clearRect: vi.fn(),
+        getImageData: () => ({ data: new Uint8ClampedArray(64 * 64 * 4).fill(140), width: 64, height: 64 }),
+      }));
+      try {
+        camBtn.click();
+        await new Promise((r) => setTimeout(r, 0));
+        await nextTick();
+        const capBtn = Array.from(host.querySelectorAll("button.lsm-btn-primary")).find((b) =>
+          b.textContent.includes("Chụp vào khung tại máy"),
+        );
+        capBtn.click();
+        await nextTick();
+        const autoBtn = host.querySelector("button.lsm-face-auto-btn");
+        expect(autoBtn).not.toBeNull();
+        autoBtn.click();
+        await nextTick();
+        expect(host.querySelector(".lsm-face-auto-note")).not.toBeNull();
+
+        camBtn.click();
+        await new Promise((r) => setTimeout(r, 0));
+        await nextTick();
+        const capBtn2 = Array.from(host.querySelectorAll("button.lsm-btn-primary")).find((b) =>
+          b.textContent.includes("Chụp vào khung tại máy"),
+        );
+        capBtn2.click();
+        await nextTick();
+        expect(host.querySelector(".lsm-face-auto-note")).toBeNull();
+      } finally {
+        HTMLCanvasElement.prototype.getContext = origGetCtx;
+      }
+    } finally {
+      Object.defineProperty(navigator, "mediaDevices", { configurable: true, value: origMedia });
+    }
+  });
+
+  it("đo độ nét xem trước trực tiếp mỗi 700ms khi mở camera vân tay và xóa sạch bộ đệm & timer khi tắt", async () => {
+    const stopTrack = vi.fn();
+    const fakeTrack = { stop: stopTrack, getCapabilities: () => ({}), applyConstraints: vi.fn() };
+    const origMedia = navigator.mediaDevices;
+    const origGetCtx = HTMLCanvasElement.prototype.getContext;
+    const sampledPixels = new Uint8ClampedArray(160 * 120 * 4);
+    for (let y = 0; y < 120; y += 1) {
+      const v = Math.round(130 + 60 * Math.sin(y * 0.9));
+      for (let x = 0; x < 160; x += 1) {
+        const i = (y * 160 + x) * 4;
+        sampledPixels[i] = v;
+        sampledPixels[i + 1] = v;
+        sampledPixels[i + 2] = v;
+        sampledPixels[i + 3] = 255;
+      }
+    }
+    const fakeSample = { data: sampledPixels, width: 160, height: 120 };
+    HTMLCanvasElement.prototype.getContext = vi.fn(() => ({
+      drawImage: vi.fn(),
+      putImageData: vi.fn(),
+      clearRect: vi.fn(),
+      getImageData: () => fakeSample,
+    }));
+    Object.defineProperty(navigator, "mediaDevices", {
+      configurable: true,
+      value: {
+        getUserMedia: vi.fn().mockResolvedValue({
+          getTracks: () => [fakeTrack],
+          getVideoTracks: () => [fakeTrack],
+        }),
+      },
+    });
+    vi.useFakeTimers();
+    try {
+      host = document.createElement("div");
+      document.body.appendChild(host);
+      app = createApp(LocalSelfMirrorStudio);
+      app.mount(host);
+      await nextTick();
+
+      const fpCamBtn = Array.from(host.querySelectorAll("button.lsm-btn-ghost")).find((b) =>
+        b.textContent.includes("Mở camera cận cảnh"),
+      );
+      fpCamBtn.click();
+      await vi.advanceTimersByTimeAsync(10);
+      await nextTick();
+
+      const video = host.querySelector("video.lsm-video");
+      expect(video).not.toBeNull();
+      Object.defineProperty(video, "videoWidth", { configurable: true, value: 320 });
+      Object.defineProperty(video, "videoHeight", { configurable: true, value: 240 });
+
+      await vi.advanceTimersByTimeAsync(720);
+      await nextTick();
+
+      const liveBox = host.querySelector(".lsm-live-sharp");
+      expect(liveBox).not.toBeNull();
+      expect(liveBox.textContent).toContain("Độ nét xem trước:");
+      // Bộ đệm tạm phải được ghi đè 0 ngay sau khi đo
+      expect(sampledPixels.every((b) => b === 0)).toBe(true);
+
+      const stopBtn = Array.from(host.querySelectorAll("button.lsm-btn-ghost")).find((b) =>
+        b.textContent.includes("Tắt camera"),
+      );
+      stopBtn.click();
+      await nextTick();
+      expect(host.querySelector(".lsm-live-sharp")).toBeNull();
+      expect(stopTrack).toHaveBeenCalled();
+    } finally {
+      vi.useRealTimers();
+      HTMLCanvasElement.prototype.getContext = origGetCtx;
+      Object.defineProperty(navigator, "mediaDevices", { configurable: true, value: origMedia });
+    }
+  });
 });

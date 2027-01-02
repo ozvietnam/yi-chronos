@@ -252,7 +252,7 @@ export function measureFingerprintSharpness(imageData, options = {}) {
 
   const score = Math.round(clamp(rawScore, 0, 100));
   const level = classifyLevel(score);
-  const isReadyForLoupe = level === "dat" || level === "rat_net";
+  const isReadyForLoupe = (level === "dat" || level === "rat_net") && exposureIssue === "on";
   const guidanceVi = pickGuidanceVi(level, exposureIssue);
 
   return {

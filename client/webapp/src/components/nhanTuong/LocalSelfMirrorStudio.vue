@@ -6,7 +6,7 @@
  * - 0 byte ảnh gửi lên máy chủ, 0 lưu trữ máy chủ, xóa sạch bộ đệm ảnh ngay khi dùng xong.
  * - Xuất luận giải 3 tầng 2027 (Hình 10% < Khí 20% < Thần 30% < Tâm 40%) nối thẳng Trang Hội Tụ.
  */
-import { computed, nextTick, onBeforeUnmount, reactive, ref } from "vue";
+import { computed, nextTick, onBeforeUnmount, reactive, ref, watch } from "vue";
 import {
   DEFAULT_NGU_NHAC_POINTS,
   DEFAULT_PALM_BOX,
@@ -20,6 +20,15 @@ import {
   normalizeTamDinhLines,
   zeroizeCanvasAndBuffer,
 } from "../../utils/nhanTuongLocalAnalyzer.js";
+import { suggestTamDinhAndSymmetry } from "../../utils/nhanTuongFaceAuto.js";
+import { renderPalmCreaseOverlay } from "../../utils/nhanTuongPalmFilter.js";
+import {
+  applySafeMacroConstraints,
+  measureFingerprintSharpness,
+  probeCameraTrackCapabilities,
+} from "../../utils/nhanTuongFpSharpness.js";
+import { buildLocalStationFacts, matchLocalStationCards } from "../../utils/nhanTuongAstEval.js";
+import localAstPack from "../../data/nhanTuongTuSoiCards.json";
 import { clearLocalMirrorSummary, saveLocalMirrorSummary } from "../../utils/localMirrorBridge.js";
 import { buildSevenDayPlanIcs } from "../../utils/nhanTuongCalendar.js";
 import { exportMirrorCardPng } from "../../utils/nhanTuongCardPng.js";
@@ -33,6 +42,7 @@ const activeStation = ref("face");
 const bufferClearedNotice = ref("");
 const localError = ref("");
 const report = ref(null);
+const reportAstCards = ref([]);
 const sentToHoiTu = ref(false);
 const copyNotice = ref("");
 const doneHabits = ref([]);
@@ -43,6 +53,7 @@ let suppressNextClick = false;
 
 const faceCanvasRef = ref(null);
 const palmCanvasRef = ref(null);
+const palmOverlayCanvasRef = ref(null);
 const fpCanvasRef = ref(null);
 const fpLoupeCanvasRef = ref(null);
 const videoRef = ref(null);
@@ -50,9 +61,36 @@ const videoRef = ref(null);
 const cameraOpen = ref(false);
 const cameraTarget = ref("face");
 const cameraFacing = ref("user");
+const cameraCaps = reactive({
+  supportsTorch: false,
+  supportsContinuousFocus: false,
+  supportsZoom: false,
+});
+const cameraTorchOn = ref(false);
 let cameraStream = null;
 let cameraSession = 0;
 let isUnmounted = false;
+
+const LOCAL_AST_CARDS = Array.isArray(localAstPack?.cards) ? localAstPack.cards : [];
+const STATION_BADGE_LABELS = Object.freeze({
+  face: "Mặt",
+  palm: "Chỉ tay",
+  fp: "Vân tay",
+  voice: "Thanh âm",
+  general: "Chung",
+});
+const FP_SHARPNESS_LABELS = Object.freeze({
+  qua_mo: "Quá mờ",
+  hoi_mo: "Hơi mờ",
+  dat: "Đạt",
+  rat_net: "Rất nét",
+});
+const faceAutoResult = ref(null);
+const showPalmCreaseFilter = ref(false);
+const palmCreaseResult = ref(null);
+const fpSharpness = ref(null);
+const liveFpSharpness = ref(null);
+let fpPreviewTimer = null;
 
 const lines = reactive({ ...DEFAULT_TAM_DINH_LINES });
 const nguNhac = reactive({
@@ -165,6 +203,7 @@ function resetFaceFrame() {
   nguNhac.tay = { ...DEFAULT_NGU_NHAC_POINTS.tay };
   nguNhac.bac = { ...DEFAULT_NGU_NHAC_POINTS.bac };
   distanceCm.value = 150;
+  faceAutoResult.value = null;
   recalcStation("face");
 }
 
@@ -173,6 +212,36 @@ function resetPalmFrame() {
   manualPalmShape.value = "chua_ro";
   recalcStation("palm");
 }
+
+function runAutoFaceGuide() {
+  if (!memoryBuffers.face) return;
+  const res = suggestTamDinhAndSymmetry(memoryBuffers.face);
+  faceAutoResult.value = res;
+  if (res?.available && res.lines) {
+    Object.assign(lines, normalizeTamDinhLines(res.lines));
+    recalcStation("face");
+  }
+}
+
+function refreshPalmOverlay() {
+  const overlay = palmOverlayCanvasRef.value;
+  if (!showPalmCreaseFilter.value || !hasLocalImage.palm || !memoryBuffers.palm) {
+    if (overlay) zeroizeCanvasAndBuffer(overlay, overlay.getContext?.("2d"), null);
+    palmCreaseResult.value = null;
+    return;
+  }
+  const res = renderPalmCreaseOverlay(overlay, memoryBuffers.palm, palmBox);
+  palmCreaseResult.value = {
+    available: Boolean(res?.available),
+    clarityBand: res?.clarityBand || "mo",
+    creaseDensityPct: Number(res?.creaseDensityPct || 0),
+    guidanceVi: String(res?.guidanceVi || ""),
+  };
+}
+
+watch(showPalmCreaseFilter, () => {
+  refreshPalmOverlay();
+});
 
 // Chỉ giữ dữ liệu ảnh tạm trên RAM của tab đang mở (không gắn vào DOM URL dài hạn hay gửi mạng).
 const memoryBuffers = { face: null, palm: null, fp: null };
@@ -251,8 +320,10 @@ function recalcStation(kind) {
     lastStats.face = analyzeFaceCanvasPixels(memoryBuffers.face, lines, nguNhac, distanceCm.value);
   } else if (kind === "palm") {
     lastStats.palm = analyzePalmCanvasPixels(memoryBuffers.palm, palmBox, manualPalmShape.value);
+    refreshPalmOverlay();
   } else if (kind === "fp") {
     lastStats.fp = analyzeFingerprintCanvasPixels(memoryBuffers.fp);
+    fpSharpness.value = memoryBuffers.fp ? measureFingerprintSharpness(memoryBuffers.fp) : null;
   }
 }
 
@@ -385,6 +456,7 @@ function decodeBlobToLocalBuffer(kind, file) {
         // Giải phóng ngay canvas trung gian; chỉ giữ 1 bản thu nhỏ trong RAM tab
         zeroizeCanvasAndBuffer(scratch, sctx, null);
         if (memoryBuffers[kind]?.data?.fill) memoryBuffers[kind].data.fill(0);
+        if (kind === "face") faceAutoResult.value = null;
         memoryBuffers[kind] = imgData;
         hasLocalImage[kind] = true;
         activeStation.value = kind;
@@ -418,14 +490,65 @@ async function onPickLocalFile(kind, event) {
   }
 }
 
+function stopLiveFpMeter() {
+  if (fpPreviewTimer) {
+    clearInterval(fpPreviewTimer);
+    fpPreviewTimer = null;
+  }
+  liveFpSharpness.value = null;
+}
+
+function sampleLiveFpSharpness() {
+  if (isUnmounted || !cameraOpen.value || cameraTarget.value !== "fp") return;
+  const video = videoRef.value;
+  if (!video || !video.videoWidth || !video.videoHeight) return;
+  const w = 160;
+  const h = Math.max(60, Math.min(160, Math.round((video.videoHeight / video.videoWidth) * w)));
+  const scratch = document.createElement("canvas");
+  scratch.width = w;
+  scratch.height = h;
+  const sctx = scratch.getContext("2d");
+  if (!sctx) return;
+  let sample = null;
+  try {
+    sctx.drawImage(video, 0, 0, w, h);
+    sample = sctx.getImageData(0, 0, w, h);
+    const res = measureFingerprintSharpness(sample, { zeroizeInput: true });
+    liveFpSharpness.value = {
+      score: res.score,
+      level: res.level,
+      isReadyForLoupe: res.isReadyForLoupe,
+      exposureIssue: res.exposureIssue,
+      guidanceVi: res.guidanceVi,
+    };
+  } catch {
+    // Bỏ qua khung hình chưa sẵn sàng
+  } finally {
+    zeroizeCanvasAndBuffer(scratch, sctx, sample);
+  }
+}
+
 function stopLocalCamera() {
   cameraSession += 1;
+  stopLiveFpMeter();
   if (cameraStream && typeof cameraStream.getTracks === "function") {
     for (const tr of cameraStream.getTracks()) tr.stop();
   }
   cameraStream = null;
   cameraOpen.value = false;
+  cameraTorchOn.value = false;
+  cameraCaps.supportsTorch = false;
+  cameraCaps.supportsContinuousFocus = false;
+  cameraCaps.supportsZoom = false;
   if (videoRef.value) videoRef.value.srcObject = null;
+}
+
+async function toggleCameraTorch() {
+  const track = cameraStream?.getVideoTracks?.()?.[0];
+  if (!track || !cameraCaps.supportsTorch) return;
+  const next = !cameraTorchOn.value;
+  const ok = await applySafeMacroConstraints(track, { torch: next });
+  if (ok) cameraTorchOn.value = next;
 }
 
 async function openLocalCamera(kind) {
@@ -452,6 +575,16 @@ async function openLocalCamera(kind) {
     }
     cameraStream = stream;
     cameraOpen.value = true;
+    const videoTrack = typeof stream.getVideoTracks === "function" ? stream.getVideoTracks()[0] : null;
+    if (videoTrack) {
+      const probed = probeCameraTrackCapabilities(videoTrack);
+      cameraCaps.supportsTorch = probed.supportsTorch;
+      cameraCaps.supportsContinuousFocus = probed.supportsContinuousFocus;
+      cameraCaps.supportsZoom = probed.supportsZoom;
+      if (kind === "fp" || kind === "palm") {
+        void applySafeMacroConstraints(videoTrack);
+      }
+    }
     await nextTick();
     if (isUnmounted || mySession !== cameraSession) {
       stopLocalCamera();
@@ -460,6 +593,11 @@ async function openLocalCamera(kind) {
     if (videoRef.value) {
       videoRef.value.srcObject = stream;
       await videoRef.value.play?.();
+    }
+    if (kind === "fp" && !isUnmounted && mySession === cameraSession) {
+      stopLiveFpMeter();
+      sampleLiveFpSharpness();
+      fpPreviewTimer = setInterval(sampleLiveFpSharpness, 700);
     }
   } catch {
     if (typeof stream?.getTracks === "function") {
@@ -490,6 +628,7 @@ function captureLocalFrame() {
     sctx.drawImage(video, 0, 0, w, h);
     const kind = cameraTarget.value;
     if (memoryBuffers[kind]?.data?.fill) memoryBuffers[kind].data.fill(0);
+    if (kind === "face") faceAutoResult.value = null;
     memoryBuffers[kind] = sctx.getImageData(0, 0, w, h);
     hasLocalImage[kind] = true;
     activeStation.value = kind;
@@ -506,8 +645,16 @@ function clearStationBuffer(kind) {
   const canvas =
     kind === "face" ? faceCanvasRef.value : kind === "palm" ? palmCanvasRef.value : fpCanvasRef.value;
   zeroizeCanvasAndBuffer(canvas, canvas?.getContext?.("2d"), memoryBuffers[kind]);
-  if (kind === "fp" && fpLoupeCanvasRef.value) {
-    zeroizeCanvasAndBuffer(fpLoupeCanvasRef.value, fpLoupeCanvasRef.value.getContext?.("2d"), null);
+  if (kind === "palm" && palmOverlayCanvasRef.value) {
+    zeroizeCanvasAndBuffer(palmOverlayCanvasRef.value, palmOverlayCanvasRef.value.getContext?.("2d"), null);
+    palmCreaseResult.value = null;
+  }
+  if (kind === "face") faceAutoResult.value = null;
+  if (kind === "fp") {
+    if (fpLoupeCanvasRef.value) {
+      zeroizeCanvasAndBuffer(fpLoupeCanvasRef.value, fpLoupeCanvasRef.value.getContext?.("2d"), null);
+    }
+    fpSharpness.value = null;
   }
   memoryBuffers[kind] = null;
   hasLocalImage[kind] = false;
@@ -525,6 +672,25 @@ function generateLocalReport() {
   const faceResult = analyzeFaceCanvasPixels(memoryBuffers.face, lines, nguNhac, distanceCm.value);
   const palmResult = analyzePalmCanvasPixels(memoryBuffers.palm, palmBox, manualPalmShape.value);
   const fpResult = memoryBuffers.fp ? analyzeFingerprintCanvasPixels(memoryBuffers.fp) : lastStats.fp;
+  const activeFpSharpness = memoryBuffers.fp ? measureFingerprintSharpness(memoryBuffers.fp) : fpSharpness.value;
+  const localFacts = buildLocalStationFacts({
+    faceResult,
+    palmResult,
+    fpSharpness: activeFpSharpness,
+    hasFaceManual: true,
+    hasFaceImage: hasLocalImage.face,
+    hasPalmImage: hasLocalImage.palm,
+    hasFpImage: hasLocalImage.fp,
+    manualPalmShape: manualPalmShape.value,
+    manualFpPattern: manualFpPattern.value,
+    distanceCm: distanceCm.value,
+    sleepHours: sleepHours.value,
+    stressLevel: stressLevel.value,
+    postureSteady: postureSteady.value,
+    voiceTone: voiceTone.value,
+    voiceMetrics: voiceMetrics.value,
+  });
+  reportAstCards.value = matchLocalStationCards(LOCAL_AST_CARDS, localFacts, 6);
 
   const built = buildThreeLayer2027Report({
     faceResult,
@@ -741,7 +907,9 @@ function resetEverything() {
   voiceNotice.value = "";
   voiceError.value = "";
   voiceTone.value = "chua_ro";
+  showPalmCreaseFilter.value = false;
   report.value = null;
+  reportAstCards.value = [];
   doneHabits.value = [];
   sentToHoiTu.value = false;
   copyNotice.value = "";
@@ -799,8 +967,36 @@ onBeforeUnmount(() => {
 
     <div v-if="cameraOpen" class="lsm-camera-box">
       <video ref="videoRef" playsinline muted autoplay class="lsm-video"></video>
+      <div v-if="cameraTarget === 'fp' && liveFpSharpness" class="lsm-sharpness-box lsm-live-sharp">
+        <div class="lsm-sharp-head">
+          <span class="lsm-mini-note">
+            Độ nét xem trước: <strong>{{ liveFpSharpness.score }}/100</strong> ({{ FP_SHARPNESS_LABELS[liveFpSharpness.level] || liveFpSharpness.level }})
+          </span>
+          <span v-if="liveFpSharpness.isReadyForLoupe" class="lsm-ok lsm-sharp-ok">Đủ nét — bấm Chụp!</span>
+        </div>
+        <div
+          class="lsm-vm-track"
+          role="progressbar"
+          aria-label="Độ nét xem trước vân tay"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          :aria-valuenow="liveFpSharpness.score"
+        >
+          <div
+            :class="['lsm-vm-fill', liveFpSharpness.isReadyForLoupe ? 'is-am' : 'is-warn']"
+            :style="{ width: `${liveFpSharpness.score}%` }"
+          />
+        </div>
+        <small class="lsm-mini-note">{{ liveFpSharpness.guidanceVi }}</small>
+      </div>
       <div class="lsm-btn-row">
         <button type="button" class="lsm-btn-primary" @click="captureLocalFrame">Chụp vào khung tại máy</button>
+        <button
+          v-if="cameraCaps.supportsTorch"
+          type="button"
+          class="lsm-btn-ghost lsm-torch-btn"
+          @click="toggleCameraTorch"
+        >{{ cameraTorchOn ? "Tắt đèn trợ sáng" : "Bật đèn trợ sáng" }}</button>
         <button type="button" class="lsm-btn-ghost" @click="stopLocalCamera">Tắt camera</button>
       </div>
     </div>
@@ -837,6 +1033,14 @@ onBeforeUnmount(() => {
             @click="handleSvgClick"
           >
             <rect v-if="!hasLocalImage.face" x="18" y="8" width="64" height="84" rx="32" class="lsm-face-oval" />
+            <line
+              v-if="faceAutoResult?.available"
+              :x1="faceAutoResult.midlineX * 100"
+              :x2="faceAutoResult.midlineX * 100"
+              y1="8"
+              y2="92"
+              class="lsm-midline"
+            />
             <line x1="8" x2="92" :y1="displayLines.hairline * 100" :y2="displayLines.hairline * 100" class="lsm-line" />
             <line x1="8" x2="92" :y1="displayLines.brow * 100" :y2="displayLines.brow * 100" class="lsm-line" />
             <line x1="8" x2="92" :y1="displayLines.noseBase * 100" :y2="displayLines.noseBase * 100" class="lsm-line" />
@@ -873,10 +1077,22 @@ onBeforeUnmount(() => {
           </div>
 
           <div class="lsm-peak-row">
+            <button
+              v-if="hasLocalImage.face"
+              type="button"
+              class="lsm-btn-ghost lsm-face-auto-btn"
+              @click="runAutoFaceGuide"
+            >Tự gợi ý Tam Đình & trục giữa</button>
             <button type="button" :class="['lsm-chip', { 'is-selected': distanceCm >= 100 }]" @click="distanceCm = 150; recalcStation('face')">Chụp xa ~1,5 m</button>
             <button type="button" :class="['lsm-chip', { 'is-selected': distanceCm < 100 }]" @click="distanceCm = 30; recalcStation('face')">Tự chụp gần ~30 cm</button>
             <button type="button" class="lsm-link-btn lsm-reset-face-btn" @click="resetFaceFrame">Đặt lại khung chuẩn</button>
           </div>
+          <p v-if="faceAutoResult" class="lsm-mini-note lsm-face-auto-note">
+            <template v-if="faceAutoResult.available">
+              Độ đối xứng hai bên: <strong>{{ faceAutoResult.symmetryScore }}/100</strong> — {{ faceAutoResult.symmetryNoteVi }}
+            </template>
+            {{ faceAutoResult.confidenceNoteVi }}
+          </p>
           <p v-if="selfieWarning" class="lsm-warn">
             Ở khoảng cách gần (~30 cm), ống kính dễ làm mũi trông rộng hơn ~29–30%. Bản đọc sẽ không xét tỷ lệ mũi tĩnh.
           </p>
@@ -905,6 +1121,7 @@ onBeforeUnmount(() => {
       <div class="lsm-stage-grid">
         <div class="lsm-stage-box">
           <canvas v-show="hasLocalImage.palm" ref="palmCanvasRef" class="lsm-canvas"></canvas>
+          <canvas v-show="hasLocalImage.palm && showPalmCreaseFilter" ref="palmOverlayCanvasRef" class="lsm-canvas-overlay"></canvas>
           <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="lsm-overlay">
             <path
               v-if="!hasLocalImage.palm"
@@ -934,6 +1151,13 @@ onBeforeUnmount(() => {
             <input v-model="showPalmLines" type="checkbox" />
             Hiện đường dẫn Tâm – Trí – Sinh đạo (ẩn dụ văn hóa, không đo tuổi thọ)
           </label>
+          <label class="lsm-check">
+            <input v-model="showPalmCreaseFilter" type="checkbox" class="lsm-palm-filter-toggle" :disabled="!hasLocalImage.palm" />
+            Tô nổi 3 dải chỉ tay chính (lọc biên tại máy)
+          </label>
+          <p v-if="palmCreaseResult?.guidanceVi" class="lsm-mini-note lsm-palm-filter-note">
+            {{ palmCreaseResult.guidanceVi }}
+          </p>
           <label class="lsm-select">
             Dáng bàn tay tự xác nhận
             <select v-model="manualPalmShape" aria-label="Chọn dáng bàn tay">
@@ -992,6 +1216,26 @@ onBeforeUnmount(() => {
           <div v-show="hasLocalImage.fp" class="lsm-loupe-box">
             <canvas ref="fpLoupeCanvasRef" class="lsm-loupe" width="160" height="160"></canvas>
             <small class="lsm-mini-note">Kính lúp phóng đại tại máy</small>
+            <div v-if="fpSharpness" class="lsm-sharpness-box">
+              <div class="lsm-sharp-head">
+                <span class="lsm-mini-note">Độ nét ảnh đầu ngón: <strong>{{ fpSharpness.score }}/100</strong> ({{ FP_SHARPNESS_LABELS[fpSharpness.level] || fpSharpness.level }})</span>
+                <span v-if="fpSharpness.isReadyForLoupe" class="lsm-ok lsm-sharp-ok">Đủ nét soi lúp</span>
+              </div>
+              <div
+                class="lsm-vm-track"
+                role="progressbar"
+                aria-label="Độ nét ảnh vân tay"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                :aria-valuenow="fpSharpness.score"
+              >
+                <div
+                  :class="['lsm-vm-fill', fpSharpness.isReadyForLoupe ? 'is-am' : 'is-warn']"
+                  :style="{ width: `${fpSharpness.score}%` }"
+                />
+              </div>
+              <small class="lsm-mini-note">{{ fpSharpness.guidanceVi }}</small>
+            </div>
           </div>
         </div>
         <div class="lsm-controls">
@@ -1132,6 +1376,22 @@ onBeforeUnmount(() => {
         </div>
       </div>
 
+      <details v-if="reportAstCards.length" class="lsm-ast-details lsm-no-print">
+        <summary class="lsm-ast-summary">
+          Gợi ý đối chiếu cổ học & khoa học theo trạm ({{ reportAstCards.length }} mục)
+        </summary>
+        <ul class="lsm-ast-list">
+          <li v-for="item in reportAstCards" :key="item.card_id" class="lsm-ast-item">
+            <div class="lsm-ast-meta">
+              <span class="lsm-ast-badge">{{ STATION_BADGE_LABELS[item.station] || "Chung" }}</span>
+              <span v-if="item.is_reversed" class="lsm-ast-rev">Lưu ý bối cảnh / góc chụp</span>
+            </div>
+            <p class="lsm-ast-stmt">{{ item.statement_vi }}</p>
+            <p v-if="item.why_root_vi" class="lsm-mini-note">{{ item.why_root_vi }}</p>
+          </li>
+        </ul>
+      </details>
+
       <div class="lsm-btn-row lsm-no-print">
         <button type="button" class="lsm-btn-primary" @click="sendSummaryToHoiTu">
           Mở đối chiếu trên Trang Hội Tụ
@@ -1247,9 +1507,11 @@ onBeforeUnmount(() => {
   background: var(--read-bg-soft, #16110d);
 }
 .lsm-canvas { width: 100%; height: 100%; object-fit: cover; display: block; }
+.lsm-canvas-overlay { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
 .lsm-overlay { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: none; }
 .lsm-overlay:active { cursor: grabbing; }
 .lsm-face-oval { fill: none; stroke: var(--read-text-soft, #6f6558); stroke-width: 0.8; stroke-dasharray: 2 2; }
+.lsm-midline { stroke: var(--read-jade-soft, #6fa388); stroke-width: 0.9; stroke-dasharray: 2.5 2; opacity: 0.9; }
 .lsm-palm-silhouette { fill: none; stroke: var(--read-text-soft, #6f6558); stroke-width: 1; opacity: 0.8; }
 .lsm-line { stroke: var(--read-accent, #9a6026); stroke-width: 1.1; stroke-dasharray: 3 2; }
 .lsm-peak-dot { fill: var(--read-note-bg, #fffdf9); stroke: var(--read-accent, #8a5a2b); stroke-width: 1; }
@@ -1335,6 +1597,41 @@ onBeforeUnmount(() => {
 .lsm-vm-track { height: 8px; border-radius: 999px; background: var(--read-note-bg, #221b14); border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21)); overflow: hidden; }
 .lsm-vm-fill { height: 100%; background: var(--read-han, #e8be5a); border-radius: 999px; }
 .lsm-vm-fill.is-am { background: var(--read-jade-soft, #9ecbb3); }
+.lsm-vm-fill.is-warn { background: var(--read-vermilion-text, #f27e68); }
+.lsm-sharpness-box { width: 100%; display: flex; flex-direction: column; gap: 4px; margin-top: 4px; }
+.lsm-live-sharp { max-width: 320px; margin-bottom: 8px; }
+.lsm-sharp-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px; }
+.lsm-sharp-ok { margin: 0; font-size: 0.78rem; font-weight: 600; }
+.lsm-ast-details {
+  border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
+  border-radius: 10px;
+  background: var(--read-bg-soft, #16110d);
+  padding: 8px 12px;
+}
+.lsm-ast-summary {
+  display: list-item;
+  cursor: pointer;
+  padding: 4px 0;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--read-accent, #e8be5a);
+}
+.lsm-ast-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
+.lsm-ast-item {
+  border-top: 1px solid var(--read-border, rgba(232, 190, 90, 0.14));
+  padding-top: 8px;
+}
+.lsm-ast-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 3px; }
+.lsm-ast-badge {
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--read-border, rgba(232, 190, 90, 0.28));
+  color: var(--read-text, #f0e6d5);
+}
+.lsm-ast-rev { font-size: 0.74rem; color: var(--read-vermilion-text, #f27e68); font-weight: 600; }
+.lsm-ast-stmt { margin: 0 0 2px; font-size: 0.85rem; line-height: 1.45; color: var(--read-text, #f0e6d5); }
 .lsm-vm-val { text-align: right; font-variant-numeric: tabular-nums; color: var(--read-text-soft, #e0d2bc); }
 .lsm-mini-note { margin: 0; font-size: 0.83rem; color: var(--read-text-soft, #e0d2bc); line-height: 1.4; }
 .lsm-warn { margin: 6px 0; font-size: 0.84rem; color: var(--read-vermilion-text, var(--read-red, #f27e68)); }

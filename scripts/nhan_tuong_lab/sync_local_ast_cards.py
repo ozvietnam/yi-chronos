@@ -37,6 +37,12 @@ def build_client_cards() -> list[dict]:
             continue
         data = json.loads(pack_path.read_text(encoding="utf-8"))
         for c in data.get("rule_cards") or []:
+            if (
+                c.get("status") != "published"
+                or c.get("source_license_spdx") != "PUBLIC-DOMAIN"
+                or c.get("exact_span_verified") is not True
+            ):
+                continue
             cid = str(c.get("card_id") or "")
             if not cid or cid in seen:
                 continue
