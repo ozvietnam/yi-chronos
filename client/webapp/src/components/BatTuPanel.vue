@@ -548,7 +548,7 @@ const MODERN_SOURCE_RE = /xuân\s*cang|nguyễn\s*hiến\s*lê|bát\s*tự\s*hà
 function safeLoiHaoSource(src) {
   const s = String(src || "").normalize("NFC").trim();
   if (!s) return "";
-  return MODERN_SOURCE_RE.test(s) ? "Chu Dịch cổ truyền (tham khảo)" : s;
+  return MODERN_SOURCE_RE.test(s) ? "Chu Dịch (nguyên bản chữ Hán cổ, phạm vi công cộng)" : s;
 }
 const holisticData = ref(null);
 let holisticSeq = 0;

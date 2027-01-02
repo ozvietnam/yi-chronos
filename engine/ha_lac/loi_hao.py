@@ -141,7 +141,7 @@ def loi_hao_for_stage(quai_name: str, hao: int) -> dict | None:
             "thuong": rec.get("van_nam_thuong"),
             "nu": rec.get("van_nam_nu"),
         },
-        "source": "Chu Dịch cổ truyền (tham khảo)",
+        "source": "Chu Dịch (nguyên bản chữ Hán cổ, phạm vi công cộng)",
     }
 
 
