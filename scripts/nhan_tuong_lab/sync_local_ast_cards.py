@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
-"""Đồng bộ các gói thẻ AST tự soi Nhân Tướng về 1 tệp JSON cục bộ gọn cho trình duyệt.
+"""Đồng bộ các gói thẻ AST tự soi Nhân Tướng về JSON cục bộ cho trình duyệt.
 
-Mục đích: giữ một nguồn sự thật duy nhất tại `engine/yi_wiki/packs/pack_nhan_tuong_tu_soi_*.json`,
-giúp Phòng Tự Soi cục bộ khớp thẻ AST 100% offline (0 gọi máy chủ, 0 trùng bản sao viết tay).
+Mục đích: giữ một nguồn sự thật duy nhất tại `engine/yi_wiki/packs/pack_nhan_tuong_*.json`,
+giúp Phòng Tự Soi cục bộ khớp thẻ AST 100% offline (40 thẻ trạm 2D + 36 thẻ đầu 3D = 76 thẻ).
 """
 from __future__ import annotations
 
@@ -14,10 +14,14 @@ PACKS = (
     ROOT / "engine" / "yi_wiki" / "packs" / "pack_nhan_tuong_tu_soi_mat_tay_ast.json",
     ROOT / "engine" / "yi_wiki" / "packs" / "pack_nhan_tuong_tu_soi_van_thanh_ast.json",
 )
+FACE3D_PACKS = (ROOT / "engine" / "yi_wiki" / "packs" / "pack_nhan_tuong_dau_3d_ast.json",)
 OUT_FILE = ROOT / "client" / "webapp" / "src" / "data" / "nhanTuongTuSoiCards.json"
+FACE3D_OUT_FILE = ROOT / "client" / "webapp" / "src" / "data" / "nhanTuongFace3dCards.json"
 
 
 def _infer_station(card_id: str) -> str:
+    if "-mat3d-" in card_id:
+        return "face_3d"
     if "-mat-" in card_id:
         return "face"
     if "-tay-" in card_id:
@@ -29,10 +33,10 @@ def _infer_station(card_id: str) -> str:
     return "general"
 
 
-def build_client_cards() -> list[dict]:
+def _extract_cards(pack_paths: tuple[Path, ...]) -> list[dict]:
     out: list[dict] = []
     seen: set[str] = set()
-    for pack_path in PACKS:
+    for pack_path in pack_paths:
         if not pack_path.exists():
             continue
         data = json.loads(pack_path.read_text(encoding="utf-8"))
@@ -61,14 +65,35 @@ def build_client_cards() -> list[dict]:
     return out
 
 
+def build_client_cards() -> list[dict]:
+    return _extract_cards(PACKS)
+
+
+def build_face3d_cards() -> list[dict]:
+    return _extract_cards(FACE3D_PACKS)
+
+
 def main() -> None:
     cards = build_client_cards()
+    face3d_cards = build_face3d_cards()
     OUT_FILE.parent.mkdir(parents=True, exist_ok=True)
     OUT_FILE.write_text(
         json.dumps({"schema_version": "1.0.0", "cards": cards}, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
-    print(f"SYNCED {len(cards)} cards -> {OUT_FILE.relative_to(ROOT)}")
+    FACE3D_OUT_FILE.write_text(
+        json.dumps(
+            {"schema_version": "1.0.0", "station": "face_3d", "cards": face3d_cards},
+            ensure_ascii=False,
+            indent=2,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    print(
+        f"SYNCED {len(cards)} cards -> {OUT_FILE.relative_to(ROOT)} | "
+        f"{len(face3d_cards)} cards -> {FACE3D_OUT_FILE.relative_to(ROOT)}"
+    )
 
 
 if __name__ == "__main__":
