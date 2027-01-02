@@ -743,7 +743,7 @@
       "school": "tu_vi",
       "title_vi": "Cấu trúc Ngũ Cung, Trung Cung Tử Vi – Bắc Đẩu Toàn Cơ và quy chiếu đức trị của Tư Mã Thiên",
       "title_zh": "史記天官書五宮紫微北斗與德政觀",
-      "cts_urn": "urn:yi:repo:data/restored_books/tu-vi-su-ky-thien-quan-thu-va-tan-thu-thien-van-chi-tu-kho-pd/content.md:L18-L37",
+      "cts_urn": "urn:yi:repo:data/restored_books/tu-vi-su-ky-thien-quan-thu-va-tan-thu-thien-van-chi-tu-kho-pd/content.md:L19-L35",
       "primary_source_url": "https://github.com/ozvietnam/yi-chronos/blob/main/data/restored_books/tu-vi-su-ky-thien-quan-thu-va-tan-thu-thien-van-chi-tu-kho-pd/content.md",
       "source_license_spdx": "PUBLIC-DOMAIN",
       "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
@@ -755,7 +755,7 @@
       ],
       "source_quote_zh": "",
       "summary_vi": "Sử Ký Quyển 27 Thiên Quan Thư (Tư Mã Thiên, kèm Tập Giải của Bùi Nhân, Sách Ẩn của Tư Mã Trinh, Chính Nghĩa của Trương Thủ Tiết và Khảo Chứng Tứ Khố 223 dòng) dựng hệ Ngũ Cung coi bầu trời như triều đình thiên giới: Trung Cung đặt Thiên Cực Tinh làm nơi Thái Nhất thường cư, bao quanh thành Tử Cung (Tử Vi Viên) cùng Bắc Đẩu Thất Tinh giữ Toàn Cơ Ngọc Hành điều hòa Thất Chính, bao quát Tứ Cung 28 Tú; đồng thời phần Thái Sử Công Viết chốt nguyên tắc đức trị, không đổ mọi tội cho sao trời.",
-      "source_note_vi": "Đối chiếu trực tiếp bản phục dựng công cộng Sử Ký Thiên Quan Thư & Tấn Thư Thiên Văn Chí (Văn Uyên Các Tứ Khố · 7 tệp), bảng kiểm toán (content.md:L10, L95–L96), mục II (content.md:L18–L25, dẫn dòng nội bộ Sử Ký Q.27: 13–90 và 91–283) và mục III phần Thái Sử Công Viết (content.md:L37, dẫn dòng nội bộ Q.27: 705–845).",
+      "source_note_vi": "Đối chiếu trực tiếp bản phục dựng công cộng Sử Ký Thiên Quan Thư & Tấn Thư Thiên Văn Chí (Văn Uyên Các Tứ Khố · 7 tệp), bảng kiểm toán (content.md:L10, L99–L100), mục II (content.md:L19–L24, dẫn dòng nội bộ Sử Ký Q.27: 13–90 và 91–283) và mục III phần Thái Sử Công Viết (content.md:L35, dẫn dòng nội bộ Q.27: 705–845).",
       "author_context": {
         "era_vi": "Hán – Đường · Tứ Khố Toàn Thư (1781)",
         "authors_vi": "Tư Mã Thiên (Hán) · chú giải Bùi Nhân (Tập Giải), Tư Mã Trinh (Sách Ẩn), Trương Thủ Tiết (Chính Nghĩa) · Khảo Chứng Tứ Khố Càn Long",
@@ -822,8 +822,8 @@
           "claim_id": "clm-tvsk-01-e",
           "claim_type": "EVIDENCE",
           "school": "tu_vi",
-          "statement_vi": "Bản phục dựng content.md dòng 18–25 và 37 ghi rõ Sử Ký Q.27 gồm 845 dòng (cộng 223 dòng Khảo Chứng thành 1.068 dòng, 29.536 chữ Hán), trình bày Trung Cung Tử Vi (dẫn nội bộ Q.27: 13–90), Tứ Cung 28 Tú (91–283), ba danh gia Đường Đô – Vương Sóc – Ngụy Tiên (801) và luận cương đức trị (705–845).",
-          "source_urn": "urn:yi:repo:data/restored_books/tu-vi-su-ky-thien-quan-thu-va-tan-thu-thien-van-chi-tu-kho-pd/content.md:L18-L37",
+          "statement_vi": "Bản phục dựng content.md dòng 19–24 và 35 (cùng bảng L10, L99–L100) ghi rõ Sử Ký Q.27 gồm 845 dòng (cộng 223 dòng Khảo Chứng thành 1.068 dòng, 29.536 chữ Hán), trình bày Trung Cung Tử Vi (dẫn nội bộ Q.27: 13–90), Tứ Cung 28 Tú (91–283), ba danh gia Đường Đô – Vương Sóc – Ngụy Tiên (801) và luận cương đức trị (705–845).",
+          "source_urn": "urn:yi:repo:data/restored_books/tu-vi-su-ky-thien-quan-thu-va-tan-thu-thien-van-chi-tu-kho-pd/content.md:L19-L35",
           "source_quote_zh": "",
           "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
         },
@@ -847,7 +847,7 @@
           "from_claim_id": "clm-tvsk-01-e",
           "to_claim_id": "clm-tvsk-01-c",
           "relation": "SUPPORTS",
-          "rationale_vi": "Dẫn trực tiếp từ mục II và mục III của bản phục dựng content.md:L18-L37 cùng bảng thống kê L10 và L95–L96."
+          "rationale_vi": "Dẫn trực tiếp từ mục II và mục III của bản phục dựng content.md:L19-L24, L35 cùng bảng thống kê L10 và L99–L100."
         },
         {
           "from_claim_id": "clm-tvsk-01-c",
@@ -926,7 +926,7 @@
       "school": "tu_vi",
       "title_vi": "Ngũ Tinh tuần hành, quy tắc Tụ Nhất Xá và phổ Tạp Tinh – Vọng Vân Khí trong Thiên Quan Thư",
       "title_zh": "史記天官書五星聚舍與望雲氣",
-      "cts_urn": "urn:yi:repo:data/restored_books/tu-vi-su-ky-thien-quan-thu-va-tan-thu-thien-van-chi-tu-kho-pd/content.md:L29-L37",
+      "cts_urn": "urn:yi:repo:data/restored_books/tu-vi-su-ky-thien-quan-thu-va-tan-thu-thien-van-chi-tu-kho-pd/content.md:L29-L35",
       "primary_source_url": "https://github.com/ozvietnam/yi-chronos/blob/main/data/restored_books/tu-vi-su-ky-thien-quan-thu-va-tan-thu-thien-van-chi-tu-kho-pd/content.md",
       "source_license_spdx": "PUBLIC-DOMAIN",
       "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
@@ -938,7 +938,7 @@
       ],
       "source_quote_zh": "",
       "summary_vi": "Nửa sau Sử Ký Thiên Quan Thư khảo sát chuyển động thuận nghịch của Ngũ Tinh (Tuế · Huỳnh Hoặc · Điền · Thái Bạch · Thần Tinh), thiết lập quy tắc Ngũ Tinh Tụ Nhất Xá lấy hành chủ tọa định tính chất (Nghĩa · Lễ · Trọng · Binh · Pháp), đồng thời hệ thống hóa Tạp Tinh – Yêu Tinh (Quốc Hoàng, Chiêu Minh, Ngũ Tàn, Thiên Cẩu, Xuy Vưu Chi Kỳ) và phép Vọng Vân Khí.",
-      "source_note_vi": "Đối chiếu trực tiếp mục III bản phục dựng content.md:L29–L37 (dẫn các dòng nội bộ Sử Ký Q.27: 284–545 cho Ngũ Tinh, 295–516 cho Tụ Nhất Xá, 579–704 cho Tạp Tinh – Vọng Vân Khí, 629–655 cho ba loại Khí, và Khảo Chứng Q.27 dòng nội bộ 1–223).",
+      "source_note_vi": "Đối chiếu trực tiếp mục III bản phục dựng content.md:L29–L35 (dẫn các dòng nội bộ Sử Ký Q.27: 284–545 cho Ngũ Tinh, 295–516 cho Tụ Nhất Xá, 579–704 cho Tạp Tinh – Vọng Vân Khí, 629–655 cho ba loại Khí, và Khảo Chứng Q.27 dòng nội bộ 1–223).",
       "author_context": {
         "era_vi": "Hán – Đường · Tứ Khố Toàn Thư (1781)",
         "authors_vi": "Tư Mã Thiên (Hán) · kèm các danh gia chiêm tinh Đường Đô (xem Khí), Vương Sóc (xem Tinh), Ngụy Tiên (xem Tuế) và Khảo Chứng Tứ Khố",
@@ -1005,8 +1005,8 @@
           "claim_id": "clm-tvsk-02-e",
           "claim_type": "EVIDENCE",
           "school": "tu_vi",
-          "statement_vi": "content.md dòng 35–37 tóm lược đầy đủ Ngũ Tinh (Điền Tinh 28 năm 1 chu; Thần Tinh kèm 6 biệt danh thành tổng 7 tên gọi), quy tắc Tụ Nhất Xá (điềm Ngũ Tinh tụ Đông Tỉnh thời Hán Cao Tổ), chín tên Yêu Tinh – Tạp Tinh và ba phép xem Khí.",
-          "source_urn": "urn:yi:repo:data/restored_books/tu-vi-su-ky-thien-quan-thu-va-tan-thu-thien-van-chi-tu-kho-pd/content.md:L29-L37",
+          "statement_vi": "content.md dòng 33–34 tóm lược đầy đủ Ngũ Tinh (Điền Tinh 28 năm 1 chu; Thần Tinh kèm 6 biệt danh thành tổng 7 tên gọi), quy tắc Tụ Nhất Xá (điềm Ngũ Tinh tụ Đông Tỉnh thời Hán Cao Tổ), chín tên Yêu Tinh – Tạp Tinh và ba phép xem Khí.",
+          "source_urn": "urn:yi:repo:data/restored_books/tu-vi-su-ky-thien-quan-thu-va-tan-thu-thien-van-chi-tu-kho-pd/content.md:L29-L35",
           "source_quote_zh": "",
           "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
         },
@@ -1030,7 +1030,7 @@
           "from_claim_id": "clm-tvsk-02-e",
           "to_claim_id": "clm-tvsk-02-c",
           "relation": "SUPPORTS",
-          "rationale_vi": "Căn cứ trực tiếp mục III content.md:L29-L37 dẫn dòng nội bộ Q.27: 284–704."
+          "rationale_vi": "Căn cứ trực tiếp mục III content.md:L29-L35 dẫn dòng nội bộ Q.27: 284–704."
         },
         {
           "from_claim_id": "clm-tvsk-02-c",
@@ -1109,7 +1109,7 @@
       "school": "tu_vi",
       "title_vi": "Tam Gia Vũ Trụ Luận, chuẩn tinh đồ Trần Trác 283 cung quan 1.464 sao và 12 Thứ Phân Dã",
       "title_zh": "晉書天文志三家天體陳卓星圖與十二次分野",
-      "cts_urn": "urn:yi:repo:data/restored_books/tu-vi-su-ky-thien-quan-thu-va-tan-thu-thien-van-chi-tu-kho-pd/content.md:L41-L49",
+      "cts_urn": "urn:yi:repo:data/restored_books/tu-vi-su-ky-thien-quan-thu-va-tan-thu-thien-van-chi-tu-kho-pd/content.md:L40-L46",
       "primary_source_url": "https://github.com/ozvietnam/yi-chronos/blob/main/data/restored_books/tu-vi-su-ky-thien-quan-thu-va-tan-thu-thien-van-chi-tu-kho-pd/content.md",
       "source_license_spdx": "PUBLIC-DOMAIN",
       "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
@@ -1121,7 +1121,7 @@
       ],
       "source_quote_zh": "",
       "summary_vi": "Tấn Thư Quyển 11 Thiên Văn Chí Thượng (Đường Thái Tông ngự soạn, Lý Thuần Phong tu định; 715 dòng kèm Khảo Chứng 23 dòng) tổng kết ba học thuyết thiên thể (Cái Thiên · Tuyên Dạ · Hồn Thiên với công thức 365 độ 1/4 chu thiên), ghi mốc Trần Trác đời Tấn Vũ Đế hợp nhất ba nhà Cam Đức · Thạch Thân · Vu Hàm thành 283 cung quan 1.464 sao, đính chính danh xưng Diệu Phách Bảo và chuẩn hóa Thập Nhị Thứ Độ Số làm cầu nối sang 12 Hoàng Đạo Cung của Trương Quả Tinh Tông.",
-      "source_note_vi": "Đối chiếu trực tiếp mục IV (content.md:L41–L49, dẫn dòng nội bộ Tấn Thư Q.11: 25–153, 154–250, 247–248, 258, 625–715), mục VII (content.md:L76–L82) và bảng kiểm toán L11, L97–L98.",
+      "source_note_vi": "Đối chiếu trực tiếp mục IV (content.md:L40–L46, dẫn dòng nội bộ Tấn Thư Q.11: 25–153, 154–250, 247–248, 258, 625–715), mục VII (content.md:L72–L78) và bảng kiểm toán L11, L101–L102.",
       "author_context": {
         "era_vi": "Hán – Đường · Tứ Khố Toàn Thư (1781)",
         "authors_vi": "Đường Thái Tông ngự soạn & Lý Thuần Phong tu định (dẫn học thuyết Khích Manh, Ngu Hỷ, Trương Hành, Lục Tích, Vương Phiên, Cát Hồng, Mã Tích, Trần Trác, Cam Đức, Thạch Thân, Vu Hàm, Ban Cố, Phí Trực, Thái Ung; Khảo Chứng Giả Quỳ · Viên Hoành · La Yển)",
@@ -1188,8 +1188,8 @@
           "claim_id": "clm-tvsk-03-e",
           "claim_type": "EVIDENCE",
           "school": "tu_vi",
-          "statement_vi": "content.md dòng 41–49 và 76–82 đối chứng Tấn Thư Q.11 (715 dòng, cộng 23 dòng Khảo Chứng thành 738 dòng, 14.318 chữ Hán), nêu rõ Mã Tích (118 danh · 783 tinh), Trương Hành (2.500 tinh sáng + 11.520 vi tinh), Trần Trác (283 cung quan · 1.464 sao), Diệu Phách Bảo (dẫn dòng nội bộ Q.11: 258) và Thập Nhị Thứ (624–715).",
-          "source_urn": "urn:yi:repo:data/restored_books/tu-vi-su-ky-thien-quan-thu-va-tan-thu-thien-van-chi-tu-kho-pd/content.md:L41-L49",
+          "statement_vi": "content.md dòng 40–46 và 72–78 đối chứng Tấn Thư Q.11 (715 dòng, cộng 23 dòng Khảo Chứng thành 738 dòng, 14.318 chữ Hán), nêu rõ Mã Tích (118 danh · 783 tinh), Trương Hành (2.500 tinh sáng + 11.520 vi tinh), Trần Trác (283 cung quan · 1.464 sao), Diệu Phách Bảo (dẫn dòng nội bộ Q.11: 258) và Thập Nhị Thứ (625–715).",
+          "source_urn": "urn:yi:repo:data/restored_books/tu-vi-su-ky-thien-quan-thu-va-tan-thu-thien-van-chi-tu-kho-pd/content.md:L40-L46",
           "source_quote_zh": "",
           "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
         },
@@ -1213,7 +1213,7 @@
           "from_claim_id": "clm-tvsk-03-e",
           "to_claim_id": "clm-tvsk-03-c",
           "relation": "SUPPORTS",
-          "rationale_vi": "Dẫn chứng cụ thể từng mốc tinh đồ và khảo đính chữ từ content.md:L41-L49 và L76-L82."
+          "rationale_vi": "Dẫn chứng cụ thể từng mốc tinh đồ và khảo đính chữ từ content.md:L40-L46 và L72-L78."
         },
         {
           "from_claim_id": "clm-tvsk-03-c",
@@ -1292,7 +1292,7 @@
       "school": "tu_vi",
       "title_vi": "Thất Diệu, 35 sao Kinh Phòng, Thập Huy Chu Lễ và biên niên thực nghiệm Ngụy – Tấn 200 năm",
       "title_zh": "晉書天文志中下七曜十煇與魏晉星變紀實",
-      "cts_urn": "urn:yi:repo:data/restored_books/tu-vi-su-ky-thien-quan-thu-va-tan-thu-thien-van-chi-tu-kho-pd/content.md:L53-L72",
+      "cts_urn": "urn:yi:repo:data/restored_books/tu-vi-su-ky-thien-quan-thu-va-tan-thu-thien-van-chi-tu-kho-pd/content.md:L51-L67",
       "primary_source_url": "https://github.com/ozvietnam/yi-chronos/blob/main/data/restored_books/tu-vi-su-ky-thien-quan-thu-va-tan-thu-thien-van-chi-tu-kho-pd/content.md",
       "source_license_spdx": "PUBLIC-DOMAIN",
       "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
@@ -1304,7 +1304,7 @@
       ],
       "source_quote_zh": "",
       "summary_vi": "Tấn Thư Quyển 12 (Thiên Văn Chí Trung, 842 dòng kèm Khảo Chứng 10 dòng) và Quyển 13 (Thiên Văn Chí Hạ, 910 dòng) tạo cặp lý thuyết – kỷ thực: Q.12 hệ thống hóa Thất Diệu, 12 loại Yêu Tinh theo Kinh Châu Chiêm, 35 sao yêu tinh trong Phong Giác Thư của Kinh Phòng và Thập Huy theo Chu Lễ; Q.13 lưu biên niên 200 năm quan trắc thực nghiệm từ Tào Ngụy Hoàng Sơ (như Khách tinh năm 222) đến Đông Tấn Nghĩa Hy.",
-      "source_note_vi": "Đối chiếu trực tiếp mục V (content.md:L53–L61, dẫn dòng nội bộ Tấn Thư Q.12: 7–117, 118–248, 192–205, 249–842), mục VI (content.md:L65–L70, dẫn dòng nội bộ Q.13: 7–624, 147, 204, 625–910, 626) và bảng kiểm toán L12–L13, L99–L101.",
+      "source_note_vi": "Đối chiếu trực tiếp mục V (content.md:L51–L57, dẫn dòng nội bộ Tấn Thư Q.12: 7–117, 118–248, 192–205, 249–842), mục VI (content.md:L62–L67, dẫn dòng nội bộ Q.13: 7–624, 147, 204, 625–910, 626) và bảng kiểm toán L12–L13, L103–L105.",
       "author_context": {
         "era_vi": "Hán – Đường · Tứ Khố Toàn Thư (1781)",
         "authors_vi": "Đường Thái Tông ngự soạn & Lý Thuần Phong tu định (dẫn Kinh Châu Chiêm, Phong Giác Thư của Kinh Phòng, Chu Lễ Thị Tẩm Thị, lời Trần Trác năm Vĩnh Gia; Khảo Chứng Q.12 về Thiên Sàm · Tùy Hạn Nhật Nhị)",
@@ -1371,8 +1371,8 @@
           "claim_id": "clm-tvsk-04-e",
           "claim_type": "EVIDENCE",
           "school": "tu_vi",
-          "statement_vi": "content.md dòng 53–70 ghi Tấn Thư Q.12 gồm 842 dòng (cộng 10 dòng Khảo Chứng thành 852 dòng, 14.815 chữ Hán) và Q.13 gồm 910 dòng (16.860 chữ Hán), dẫn rõ Thất Diệu (7–117), Kinh Phòng 35 sao ngày Ngũ Dần (192–205), Thập Huy Chu Lễ (258–269), Vĩnh Ninh nguyên niên (147), Trần Trác năm Vĩnh Gia (204) và Khách tinh Hoàng Sơ năm 222 (626).",
-          "source_urn": "urn:yi:repo:data/restored_books/tu-vi-su-ky-thien-quan-thu-va-tan-thu-thien-van-chi-tu-kho-pd/content.md:L53-L72",
+          "statement_vi": "content.md dòng 51–57, 62–67 và 103–105 ghi Tấn Thư Q.12 gồm 842 dòng (cộng 10 dòng Khảo Chứng thành 852 dòng, 14.815 chữ Hán) và Q.13 gồm 910 dòng (16.860 chữ Hán), dẫn rõ Thất Diệu (7–117), Kinh Phòng 35 sao ngày Ngũ Dần (192–205), Thập Huy Chu Lễ (258–269), Vĩnh Ninh nguyên niên (147), Trần Trác năm Vĩnh Gia (204) và Khách tinh Hoàng Sơ năm 222 (626).",
+          "source_urn": "urn:yi:repo:data/restored_books/tu-vi-su-ky-thien-quan-thu-va-tan-thu-thien-van-chi-tu-kho-pd/content.md:L51-L67",
           "source_quote_zh": "",
           "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
         },
@@ -1396,7 +1396,7 @@
           "from_claim_id": "clm-tvsk-04-e",
           "to_claim_id": "clm-tvsk-04-c",
           "relation": "SUPPORTS",
-          "rationale_vi": "Đối chiếu số dòng, số chữ Hán và các mốc năm – dòng nội bộ từ content.md:L53-L72 và L99-L101."
+          "rationale_vi": "Đối chiếu số dòng, số chữ Hán và các mốc năm – dòng nội bộ từ content.md:L51-L57, L62-L67 và L103-L105."
         },
         {
           "from_claim_id": "clm-tvsk-04-c",
@@ -2254,7 +2254,7 @@
       "card_id": "card-tv-tv-02",
       "monograph_slug": "tu-vi-tv-cd-01",
       "school": "tu_vi",
-      "cts_urn": "urn:yi:repo:data/restored_books/tu-vi-co-kim-cam-duong-bich-ao-vong-dau-pd/content.md:L26-L27",
+      "cts_urn": "urn:yi:repo:data/restored_books/tu-vi-co-kim-cam-duong-bich-ao-vong-dau-pd/content.md:L26-L26",
       "root_principle_id": "ROOT_D12_MOD60",
       "root_relation": "DONG_DANG",
       "khi_vector": "KIM_GIU",
@@ -2489,7 +2489,7 @@
       "card_id": "card-tv-tv-07",
       "monograph_slug": "tu-vi-tv-sk-01-ngu-cung-tu-vi-bac-dau",
       "school": "tu_vi",
-      "cts_urn": "urn:yi:repo:data/restored_books/tu-vi-su-ky-thien-quan-thu-va-tan-thu-thien-van-chi-tu-kho-pd/content.md:L18-L37",
+      "cts_urn": "urn:yi:repo:data/restored_books/tu-vi-su-ky-thien-quan-thu-va-tan-thu-thien-van-chi-tu-kho-pd/content.md:L19-L35",
       "root_principle_id": "ROOT_D12_MOD60",
       "root_relation": "DONG_DANG",
       "khi_vector": "KIM_GIU",
@@ -2536,7 +2536,7 @@
       "card_id": "card-tv-tv-08",
       "monograph_slug": "tu-vi-tv-sk-01-ngu-cung-tu-vi-bac-dau",
       "school": "tu_vi",
-      "cts_urn": "urn:yi:repo:data/restored_books/tu-vi-su-ky-thien-quan-thu-va-tan-thu-thien-van-chi-tu-kho-pd/content.md:L22-L25",
+      "cts_urn": "urn:yi:repo:data/restored_books/tu-vi-su-ky-thien-quan-thu-va-tan-thu-thien-van-chi-tu-kho-pd/content.md:L23-L24",
       "root_principle_id": "ROOT_D12_MOD60",
       "root_relation": "DONG_DANG",
       "khi_vector": "KIM_GIU",
@@ -2583,7 +2583,7 @@
       "card_id": "card-tv-tv-09",
       "monograph_slug": "tu-vi-tv-sk-02-ngu-tinh-tap-tinh-van-khi",
       "school": "tu_vi",
-      "cts_urn": "urn:yi:repo:data/restored_books/tu-vi-su-ky-thien-quan-thu-va-tan-thu-thien-van-chi-tu-kho-pd/content.md:L35-L37",
+      "cts_urn": "urn:yi:repo:data/restored_books/tu-vi-su-ky-thien-quan-thu-va-tan-thu-thien-van-chi-tu-kho-pd/content.md:L33-L33",
       "root_principle_id": "ROOT_D12_MOD60",
       "root_relation": "DONG_DANG",
       "khi_vector": "KIM_GIU",
@@ -2617,7 +2617,7 @@
         },
         {
           "id": "tvsk-09-dao",
-          "label_vi": "Nhiều yếu tố sát – kỵ chồng lấn nhưng có lực đế phục chế ngự",
+          "label_vi": "Nhiều yếu tố sát – kỵ chồng lấn nhưng có lực đế phúc chế ngự",
           "facts": {
             "sat_ky_chong_lan": true,
             "co_de_phuc_che_ngu": true
@@ -2630,7 +2630,7 @@
       "card_id": "card-tv-tv-10",
       "monograph_slug": "tu-vi-tv-sk-03-tam-gia-tran-trac-phan-da",
       "school": "tu_vi",
-      "cts_urn": "urn:yi:repo:data/restored_books/tu-vi-su-ky-thien-quan-thu-va-tan-thu-thien-van-chi-tu-kho-pd/content.md:L48-L49",
+      "cts_urn": "urn:yi:repo:data/restored_books/tu-vi-su-ky-thien-quan-thu-va-tan-thu-thien-van-chi-tu-kho-pd/content.md:L45-L46",
       "root_principle_id": "ROOT_D12_MOD60",
       "root_relation": "DONG_DANG",
       "khi_vector": "KIM_GIU",
@@ -2677,7 +2677,7 @@
       "card_id": "card-tv-tv-11",
       "monograph_slug": "tu-vi-tv-sk-03-tam-gia-tran-trac-phan-da",
       "school": "tu_vi",
-      "cts_urn": "urn:yi:repo:data/restored_books/tu-vi-su-ky-thien-quan-thu-va-tan-thu-thien-van-chi-tu-kho-pd/content.md:L76-L82",
+      "cts_urn": "urn:yi:repo:data/restored_books/tu-vi-su-ky-thien-quan-thu-va-tan-thu-thien-van-chi-tu-kho-pd/content.md:L76-L78",
       "root_principle_id": "ROOT_D12_MOD60",
       "root_relation": "DONG_DANG",
       "khi_vector": "KIM_GIU",
@@ -2724,7 +2724,7 @@
       "card_id": "card-tv-tv-12",
       "monograph_slug": "tu-vi-tv-sk-04-that-dieu-thap-huy-ky-thuc",
       "school": "tu_vi",
-      "cts_urn": "urn:yi:repo:data/restored_books/tu-vi-su-ky-thien-quan-thu-va-tan-thu-thien-van-chi-tu-kho-pd/content.md:L65-L70",
+      "cts_urn": "urn:yi:repo:data/restored_books/tu-vi-su-ky-thien-quan-thu-va-tan-thu-thien-van-chi-tu-kho-pd/content.md:L64-L67",
       "root_principle_id": "ROOT_D12_MOD60",
       "root_relation": "DONG_DANG",
       "khi_vector": "KIM_GIU",

@@ -82,9 +82,16 @@ def test_all_cts_urns_point_to_real_public_domain_line_ranges() -> None:
         if rel_path not in line_counts:
             p = ROOT / rel_path
             assert p.is_file(), f"Thiếu tệp nguồn: {rel_path}"
-            line_counts[rel_path] = len(p.read_text(encoding="utf-8").splitlines())
+            line_counts[rel_path] = p.read_text(encoding="utf-8").splitlines()
+        lines = line_counts[rel_path]
         start, end = int(start_s), int(end_s)
-        assert 1 <= start <= end <= line_counts[rel_path], f"Dòng vượt biên ({line_counts[rel_path]}): {urn}"
+        assert 1 <= start <= end <= len(lines), f"Dòng vượt biên ({len(lines)}): {urn}"
+        def _is_content(line: str) -> bool:
+            s = line.strip()
+            return bool(s) and s != "---" and not (s.startswith("<!--") and s.endswith("-->"))
+        assert _is_content(lines[start - 1]), f"Dòng đầu URN không phải nội dung: {urn} -> {lines[start - 1]!r}"
+        assert _is_content(lines[end - 1]), f"Dòng cuối URN không phải nội dung: {urn} -> {lines[end - 1]!r}"
+        assert any(_is_content(lines[i]) for i in range(start - 1, end)), f"URN rỗng nội dung: {urn}"
 
     for m in pack["monographs"]:
         assert m["source_license_spdx"] == "PUBLIC-DOMAIN"

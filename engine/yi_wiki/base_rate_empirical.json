@@ -7464,7 +7464,7 @@
       "wilson95HighPct": 8.88,
       "band": "hiem",
       "predicate_id": "pred:tu-vi-tv-cd-03",
-      "predicate_vi": "Lưu niên/đại vận hiện tại gặp sát tinh đảo hạn (đối chiếu Cầm Đường Bộ Thiên Cảnh Cú)"
+      "predicate_vi": "Sát tinh trùng lớp vận hạn (layer_hits>=2), >=2 sát đồng cung hạn hoặc >=1 sát trùng Hóa Kỵ tại cung hạn"
     },
     "tu-vi-tv-cd-04": {
       "slug": "tu-vi-tv-cd-04",
@@ -7640,7 +7640,7 @@
       "wilson95HighPct": 12.26,
       "band": "hiem",
       "predicate_id": "pred:tu-vi-tv-tc-03-bac-phuong-that-tu-chu-hau",
-      "predicate_vi": "Cung Mệnh rơi vào vị trí Mộc Dục hoặc Tuyệt của vòng Trường Sinh (Bắc Phương Thất Tú – Chú Hậu)"
+      "predicate_vi": "Cung Mệnh rơi vào vị trí Mộc Dục hoặc Tuyệt của vòng Trường Sinh (Bắc Phương Thất Tú – Chư Hầu)"
     },
     "tu-vi-tv-tc-04-toa-do-kinh-tinh-va-tu-vi-dau-so": {
       "slug": "tu-vi-tv-tc-04-toa-do-kinh-tinh-va-tu-vi-dau-so",
@@ -7662,7 +7662,7 @@
       "wilson95HighPct": 15.42,
       "band": "thuong_gap",
       "predicate_id": "pred:tu-vi-tv-tc-04-toa-do-kinh-tinh-va-tu-vi-dau-so",
-      "predicate_vi": "Cung Mệnh Vô Chính Diệu (phải xét tổng lực tam phương tứ chính thay vì đọc đơn vị)"
+      "predicate_vi": "Cung Mệnh Vô Chính Diệu (phải xét tổng lực tam phương tứ chính thay vì đọc đơn lẻ)"
     }
   },
   "cards": {
@@ -19351,7 +19351,7 @@
       "wilson95HighPct": 8.88,
       "band": "hiem",
       "predicate_id": "pred:tu-vi-tv-cd-03",
-      "predicate_vi": "Lưu niên/đại vận hiện tại gặp sát tinh đảo hạn (đối chiếu Cầm Đường Bộ Thiên Cảnh Cú)",
+      "predicate_vi": "Sát tinh trùng lớp vận hạn (layer_hits>=2), >=2 sát đồng cung hạn hoặc >=1 sát trùng Hóa Kỵ tại cung hạn",
       "inherited_from_monograph": true
     },
     "card-tv-tv-06": {
@@ -19639,7 +19639,7 @@
       "wilson95HighPct": 12.26,
       "band": "hiem",
       "predicate_id": "pred:tu-vi-tv-tc-03-bac-phuong-that-tu-chu-hau",
-      "predicate_vi": "Cung Mệnh rơi vào vị trí Mộc Dục hoặc Tuyệt của vòng Trường Sinh (Bắc Phương Thất Tú – Chú Hậu)",
+      "predicate_vi": "Cung Mệnh rơi vào vị trí Mộc Dục hoặc Tuyệt của vòng Trường Sinh (Bắc Phương Thất Tú – Chư Hầu)",
       "inherited_from_monograph": true
     },
     "card-tv-tv-18": {
@@ -19663,7 +19663,7 @@
       "wilson95HighPct": 15.42,
       "band": "thuong_gap",
       "predicate_id": "pred:tu-vi-tv-tc-04-toa-do-kinh-tinh-va-tu-vi-dau-so",
-      "predicate_vi": "Cung Mệnh Vô Chính Diệu (phải xét tổng lực tam phương tứ chính thay vì đọc đơn vị)",
+      "predicate_vi": "Cung Mệnh Vô Chính Diệu (phải xét tổng lực tam phương tứ chính thay vì đọc đơn lẻ)",
       "inherited_from_monograph": true
     }
   }
