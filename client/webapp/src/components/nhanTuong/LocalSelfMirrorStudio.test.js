@@ -496,6 +496,42 @@ describe("LocalSelfMirrorStudio (100% cục bộ · 0 byte tải lên)", () => {
       stopBtn.click();
       await nextTick();
       expect(stopTrack).toHaveBeenCalled();
+
+      // Kiểm chứng P2-1: chụp ảnh mặt mới phải xóa kết quả gợi ý Tam Đình / trục giữa cũ
+      const origGetCtx = HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext = vi.fn(() => ({
+        drawImage: vi.fn(),
+        putImageData: vi.fn(),
+        clearRect: vi.fn(),
+        getImageData: () => ({ data: new Uint8ClampedArray(64 * 64 * 4).fill(140), width: 64, height: 64 }),
+      }));
+      try {
+        camBtn.click();
+        await new Promise((r) => setTimeout(r, 0));
+        await nextTick();
+        const capBtn = Array.from(host.querySelectorAll("button.lsm-btn-primary")).find((b) =>
+          b.textContent.includes("Chụp vào khung tại máy"),
+        );
+        capBtn.click();
+        await nextTick();
+        const autoBtn = host.querySelector("button.lsm-face-auto-btn");
+        expect(autoBtn).not.toBeNull();
+        autoBtn.click();
+        await nextTick();
+        expect(host.querySelector(".lsm-face-auto-note")).not.toBeNull();
+
+        camBtn.click();
+        await new Promise((r) => setTimeout(r, 0));
+        await nextTick();
+        const capBtn2 = Array.from(host.querySelectorAll("button.lsm-btn-primary")).find((b) =>
+          b.textContent.includes("Chụp vào khung tại máy"),
+        );
+        capBtn2.click();
+        await nextTick();
+        expect(host.querySelector(".lsm-face-auto-note")).toBeNull();
+      } finally {
+        HTMLCanvasElement.prototype.getContext = origGetCtx;
+      }
     } finally {
       Object.defineProperty(navigator, "mediaDevices", { configurable: true, value: origMedia });
     }

@@ -454,6 +454,7 @@ function decodeBlobToLocalBuffer(kind, file) {
         // Giải phóng ngay canvas trung gian; chỉ giữ 1 bản thu nhỏ trong RAM tab
         zeroizeCanvasAndBuffer(scratch, sctx, null);
         if (memoryBuffers[kind]?.data?.fill) memoryBuffers[kind].data.fill(0);
+        if (kind === "face") faceAutoResult.value = null;
         memoryBuffers[kind] = imgData;
         hasLocalImage[kind] = true;
         activeStation.value = kind;
@@ -581,6 +582,7 @@ function captureLocalFrame() {
     sctx.drawImage(video, 0, 0, w, h);
     const kind = cameraTarget.value;
     if (memoryBuffers[kind]?.data?.fill) memoryBuffers[kind].data.fill(0);
+    if (kind === "face") faceAutoResult.value = null;
     memoryBuffers[kind] = sctx.getImageData(0, 0, w, h);
     hasLocalImage[kind] = true;
     activeStation.value = kind;
@@ -1540,6 +1542,7 @@ onBeforeUnmount(() => {
 .lsm-ast-summary {
   display: list-item;
   cursor: pointer;
+  padding: 4px 0;
   font-size: 0.86rem;
   font-weight: 600;
   color: var(--read-accent, #e8be5a);
