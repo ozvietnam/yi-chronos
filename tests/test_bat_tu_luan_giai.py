@@ -354,6 +354,30 @@ def test_luan_sau_0069_schema_pd_and_dynamic_year(founder_state, founder_luan):
     assert no_dv_age["dai_van_label"] == "Chưa xác định đại vận"
     assert "Chưa tới đại vận" not in no_dv_age["tuong_tac"]
 
+    # P3 #2300: khi chi ngày trùng chi tháng (Kỷ Mão tháng Mão), không lặp "Mão và chi tháng Mão".
+    same_bm_state = cast_bat_tu(birth_datetime_local="1990-03-15T08:20", gender="nữ")
+    same_bm_start = same_bm_state["dai_van"]["starting_age"]
+    same_bm_max_end = max(c["end_age"] for c in same_bm_state["dai_van"]["cycles"])
+    for age in (None, same_bm_start - 1, same_bm_max_end + 10):
+        dr_same = compose_luan_giai(same_bm_state, current_age=age, reference_year=2027)["luan_sau_0069"]["diem_roi_2027"]
+        assert "Mão và chi tháng Mão" not in dr_same["tuong_tac"], (age, dr_same["tuong_tac"])
+        assert "trụ ngày Kỷ Mão (đồng chi tháng)" in dr_same["tuong_tac"], (age, dr_same["tuong_tac"])
+
+    # P3 #2307: chu kỳ thiếu end_age (hoặc end_age không phải int hợp lệ) chỉ đếm đúng len(end_ages).
+    partial_dv = {
+        **founder_state["dai_van"],
+        "cycles": [
+            *founder_state["dai_van"]["cycles"][:2],
+            {"stem": "Quý", "branch": "Mùi", "start_age": 100},
+            {"stem": "Giáp", "branch": "Thân", "start_age": 0, "end_age": True},
+        ],
+    }
+    partial_max_end = max(c["end_age"] for c in founder_state["dai_van"]["cycles"][:2])
+    partial_state = {**founder_state, "dai_van": partial_dv}
+    dr_partial = compose_luan_giai(partial_state, current_age=partial_max_end + 5, reference_year=2027)["luan_sau_0069"]["diem_roi_2027"]
+    assert dr_partial["dai_van_label"] == f"Đã qua 2 đại vận lập sẵn (sau tuổi {partial_max_end})"
+    assert f"đã qua 2 đại vận lập sẵn (sau tuổi {partial_max_end})" in dr_partial["tuong_tac"]
+
     for bad_year in (0, -5, 10000, True, False, 2027.5, None, "2027"):
         with pytest.raises(ValueError, match="reference_year"):
             compose_luan_giai(founder_state, reference_year=bad_year)  # type: ignore[arg-type]
