@@ -49,7 +49,7 @@ const mockKetQua = ref({
       pattern_id: 'p4',
       pattern_name: 'Mẫu 4',
       pattern_name_zh: '樣四',
-      polarity: 'cát_dũng_mãnh',
+      polarity: 'cát dũng mãnh',
       score: 0.8,
       reasons: [],
       figures: [],
@@ -89,6 +89,7 @@ describe('NetGiongLichSu — đồng bộ nhãn cực tính và Việt hóa nhã
     expect(el.querySelector('.cpc-cát')).not.toBeNull()
     expect(el.querySelector('.badge-ambiguous_warning')).not.toBeNull()
     expect(el.querySelector('.cpc-cat-chi-thanh')).not.toBeNull()
-    expect(el.querySelector('.badge-cát_dũng_mãnh')).not.toBeNull()
+    expect(el.querySelector('.cpc-cat-dung-manh')).not.toBeNull()
+    expect(el.querySelector('.badge-cat-dung-manh')).not.toBeNull()
   })
 })

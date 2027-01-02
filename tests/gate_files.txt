@@ -430,6 +430,7 @@ tests/test_w208_pd_thinshelf_6bo.py
 tests/test_w209_pd_thinshelf_6bo.py
 tests/test_w20_pd_taiyi_heluo.py
 tests/test_w210_pd_thinshelf_6bo.py
+tests/test_w211_pd_thinshelf_6bo.py
 tests/test_w21_pd_yinfu_westcott.py
 tests/test_w22_pd_shenfeng_dili.py
 tests/test_w23_pd_yunqi_luren.py

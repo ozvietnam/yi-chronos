@@ -1,247 +1,518 @@
+<script>
+let modalUidCounter = 0;
+</script>
+
 <script setup>
-/**
- * Cửa sổ đọc nguồn sách & trích dẫn gốc TẠI CHỖ (0 giật cuộn mất trang — `decisions/0059`).
- * Chỉ gọi `/api/library/restored-books/{book_id}/content` khi người dùng bấm mở.
- * Tuyệt đối không dùng `v-html`; chặn phản hồi về trễ bằng `reqSeq`.
- */
 import { computed, nextTick, onBeforeUnmount, ref, watch } from "vue";
-import { BookOpen, ChevronLeft, ChevronRight, X } from "lucide-vue-next";
 
 const props = defineProps({
   open: { type: Boolean, default: false },
-  title: { type: String, default: "Nguồn sách & trích dẫn gốc" },
-  citation: { type: String, default: "" },
-  quoteLabel: { type: String, default: "Trích dẫn gốc" },
-  quoteText: { type: String, default: "" },
-  bookId: { type: String, default: "" },
-  pageHint: { type: Number, default: null },
-  sourceNote: { type: String, default: "" },
-  isPd: { type: Boolean, default: true },
+  source: { type: Object, default: null },
 });
+
 const emit = defineEmits(["close"]);
 
+const PUBLIC_DOMAIN_RE = /PUBLIC[-_\s]+DOMAIN/gi;
+const MAX_BOOK_CHARS = 12000;
+const MAX_BOOK_BLOCKS = 32;
+const MAX_MONO_CLAIMS = 6;
+const SAFE_ID_DISALLOW_RE = /[/\\\u0000-\u001f\u007f]|\.\./;
+
+modalUidCounter += 1;
+const titleId = `bsm-title-${modalUidCounter}`;
+
 const closeBtnRef = ref(null);
-const dangTai = ref(false);
-const loi = ref("");
-const thongBaoQuyen = ref("");
-const trangData = ref(null);
-const trangHienTai = ref(null);
-const hetTrang = ref(false);
-const ghiChuFallback = ref("");
-let reqSeq = 0;
-let alive = true;
-let prevFocus = null;
+const loading = ref(false);
+const errorKind = ref(""); // "", "not_found", "forbidden", "invalid", "network"
+const errorMsg = ref("");
+const payload = ref(null);
+const contentTruncated = ref(false);
 
-const laCongCong = computed(() =>
-  trangData.value ? Boolean(trangData.value.public_domain) : props.isPd,
-);
+let requestSeq = 0;
+let activeController = null;
+let lastFocusedEl = null;
 
-const tieuDeSach = computed(() => trangData.value?.title || props.title || "Nguồn sách & trích dẫn gốc");
+function sanitizeLabel(raw) {
+  return String(raw || "")
+    .replace(PUBLIC_DOMAIN_RE, "cổ thư phạm vi công cộng")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+}
 
-const noiDungRutGon = computed(() => {
-  const md = typeof trangData.value?.content_md === "string" ? trangData.value.content_md : "";
-  if (!md) return "";
-  return md.length > 6000 ? md.slice(0, 6000) : md;
+function asPlainObj(val) {
+  return val && typeof val === "object" && !Array.isArray(val) ? val : null;
+}
+
+function sanitizeSourceId(raw) {
+  const s = String(raw || "").trim();
+  if (!s || s.length > 160 || SAFE_ID_DISALLOW_RE.test(s)) return "";
+  return s;
+}
+
+function splitBoldInline(text) {
+  const src = String(text || "");
+  const parts = [];
+  let cursor = 0;
+  while (cursor < src.length) {
+    const start = src.indexOf("**", cursor);
+    if (start === -1) {
+      parts.push({ bold: false, text: src.slice(cursor) });
+      break;
+    }
+    const end = src.indexOf("**", start + 2);
+    if (end === -1) {
+      parts.push({ bold: false, text: src.slice(cursor) });
+      break;
+    }
+    if (start > cursor) {
+      parts.push({ bold: false, text: src.slice(cursor, start) });
+    }
+    const inner = src.slice(start + 2, end);
+    if (inner) parts.push({ bold: true, text: inner });
+    cursor = end + 2;
+  }
+  return parts.length ? parts : [{ bold: false, text: src }];
+}
+
+function sanitizeMarkdownPreservingLines(raw) {
+  return String(raw || "")
+    .replace(/\r\n?/g, "\n")
+    .replace(/PUBLIC[-_\t ]+DOMAIN/gi, "cổ thư phạm vi công cộng")
+    .trim();
+}
+
+function parseMarkdownPreview(rawMd) {
+  const full = sanitizeMarkdownPreservingLines(rawMd);
+  if (!full) return { blocks: [], truncated: false };
+  const wasCharCut = full.length > MAX_BOOK_CHARS;
+  const lines = full.slice(0, MAX_BOOK_CHARS).split("\n");
+  const blocks = [];
+  let i = 0;
+  let wasBlockCut = false;
+
+  while (i < lines.length) {
+    if (blocks.length >= MAX_BOOK_BLOCKS) {
+      wasBlockCut = true;
+      break;
+    }
+    const line = lines[i].replace(/[ \t]{2,}/g, " ").trim();
+    if (!line || line.startsWith("<!--") || /^\|?[\s:|-]+\|?$/.test(line)) {
+      i += 1;
+      continue;
+    }
+    if (/^#{1,3}\s+/.test(line)) {
+      const level = line.startsWith("### ") ? 3 : 2;
+      const text = line.replace(/^#{1,3}\s+/, "").trim();
+      if (text) blocks.push({ type: "heading", level, runs: splitBoldInline(text) });
+      i += 1;
+      continue;
+    }
+    if (line.startsWith(">")) {
+      const quoteLines = [];
+      while (i < lines.length && lines[i].trim().startsWith(">")) {
+        quoteLines.push(lines[i].trim().replace(/^>\s?/, ""));
+        i += 1;
+      }
+      const joined = quoteLines.filter(Boolean).join(" ");
+      if (joined) blocks.push({ type: "quote", runs: splitBoldInline(joined) });
+      continue;
+    }
+    if (/^[-*]\s+/.test(line)) {
+      const items = [];
+      while (i < lines.length && /^[-*]\s+/.test(lines[i].trim())) {
+        items.push(splitBoldInline(lines[i].trim().replace(/^[-*]\s+/, "")));
+        i += 1;
+      }
+      if (items.length) blocks.push({ type: "list", items });
+      continue;
+    }
+    const paraLines = [];
+    while (i < lines.length) {
+      const cur = lines[i].trim();
+      if (!cur || cur.startsWith("<!--") || /^#{1,3}\s+/.test(cur) || cur.startsWith(">") || /^[-*]\s+/.test(cur)) {
+        break;
+      }
+      paraLines.push(cur);
+      i += 1;
+    }
+    const joined = paraLines.join(" ");
+    if (joined) blocks.push({ type: "paragraph", runs: splitBoldInline(joined) });
+  }
+  return { blocks, truncated: wasCharCut || wasBlockCut };
+}
+
+const sourceKind = computed(() => {
+  const k = props.source?.kind;
+  return k === "monograph" || k === "book" ? k : "";
 });
 
-const biCatNgan = computed(() => {
-  const md = typeof trangData.value?.content_md === "string" ? trangData.value.content_md : "";
-  return md.length > 6000;
+const safeSourceId = computed(() => sanitizeSourceId(props.source?.id));
+
+const displayTitle = computed(() => {
+  const data = payload.value;
+  if (sourceKind.value === "monograph" && data?.title_vi) return sanitizeLabel(data.title_vi);
+  if (sourceKind.value === "book" && data?.title) return sanitizeLabel(data.title);
+  if (props.source?.title) return sanitizeLabel(props.source.title);
+  return "Tư liệu gốc";
 });
 
-function dong() {
+const displayTitleOriginal = computed(() => {
+  const data = payload.value;
+  if (sourceKind.value === "monograph" && data?.title_zh) return String(data.title_zh).trim();
+  if (sourceKind.value === "book" && data?.title_orig) return String(data.title_orig).trim();
+  return "";
+});
+
+const displayEra = computed(() => sanitizeLabel(props.source?.era || ""));
+
+const displayLicense = computed(() => {
+  const raw = payload.value?.source_license_spdx || props.source?.license || "";
+  return sanitizeLabel(raw);
+});
+
+const displayAuthorOrCategory = computed(() => {
+  const data = payload.value;
+  if (sourceKind.value === "book" && data) {
+    return [sanitizeLabel(data.author), sanitizeLabel(data.subject_label || data.category)]
+      .filter(Boolean)
+      .join(" · ");
+  }
+  return "";
+});
+
+const presetQuote = computed(() => sanitizeLabel(props.source?.quote || ""));
+
+const classicalQuote = computed(() => {
+  if (sourceKind.value !== "monograph") return "";
+  const raw = String(payload.value?.source_quote_zh || "").trim();
+  if (!raw || raw === presetQuote.value) return "";
+  return raw;
+});
+
+const monographSummary = computed(() => {
+  if (sourceKind.value !== "monograph") return "";
+  return sanitizeLabel(payload.value?.summary_vi || "");
+});
+
+const monographClaims = computed(() => {
+  if (sourceKind.value !== "monograph") return [];
+  const raw = Array.isArray(payload.value?.discourse_claims) ? payload.value.discourse_claims : [];
+  return raw
+    .slice(0, MAX_MONO_CLAIMS)
+    .map((item, idx) => ({
+      id: item?.claim_id || `claim-${idx}`,
+      statement: sanitizeLabel(item?.statement_vi || ""),
+      quoteZh: String(item?.source_quote_zh || "").trim(),
+    }))
+    .filter((item) => item.statement || item.quoteZh);
+});
+
+const bookPreview = computed(() => {
+  if (sourceKind.value !== "book" || !payload.value) return { blocks: [], truncated: false };
+  return parseMarkdownPreview(payload.value.content_md || "");
+});
+
+watch(bookPreview, (val) => {
+  contentTruncated.value = Boolean(val.truncated);
+});
+
+const pdfExportUrl = computed(() => {
+  if (!payload.value || !safeSourceId.value || errorKind.value) return "";
+  const enc = encodeURIComponent(safeSourceId.value);
+  if (sourceKind.value === "monograph") {
+    return `/api/wiki-12-tang/monographs/${enc}/export-pdf`;
+  }
+  if (sourceKind.value === "book" && payload.value.public_domain !== false) {
+    return `/api/library/restored-books/${enc}/export-pdf`;
+  }
+  return "";
+});
+
+function abortActive() {
+  if (activeController) {
+    try {
+      activeController.abort();
+    } catch {
+      /* ignore abort error */
+    }
+    activeController = null;
+  }
+}
+
+function setFallback(kind) {
+  errorKind.value = kind;
+  if (kind === "not_found") {
+    errorMsg.value =
+      "Chưa tìm thấy toàn văn tư liệu trực tuyến lúc này. Bạn vẫn xem được đoạn trích sẵn bên dưới hoặc tra thêm tại Thư viện.";
+  } else if (kind === "forbidden") {
+    errorMsg.value =
+      "Tư liệu này thuộc kho nội bộ nên chưa mở toàn văn trực tuyến. Đoạn trích dẫn tham chiếu vẫn được giữ nguyên bên dưới.";
+  } else if (kind === "invalid") {
+    errorMsg.value =
+      "Mã tư liệu chưa hợp lệ nên chưa thể mở trang gốc. Bạn có thể xem đoạn trích bên dưới hoặc tìm lại trong Thư viện.";
+  } else {
+    errorMsg.value =
+      "Kết nối tới kho sách tạm thời gián đoạn. Đoạn trích dẫn sẵn vẫn được giữ lại bên dưới để bạn đối chiếu.";
+  }
+}
+
+async function loadSource() {
+  abortActive();
+  const seq = ++requestSeq;
+  payload.value = null;
+  errorKind.value = "";
+  errorMsg.value = "";
+  contentTruncated.value = false;
+
+  const kind = sourceKind.value;
+  const id = safeSourceId.value;
+  if (!kind || !id) {
+    loading.value = false;
+    setFallback("invalid");
+    return;
+  }
+
+  const enc = encodeURIComponent(id);
+  const url =
+    kind === "monograph"
+      ? `/api/wiki-12-tang/monographs/${enc}`
+      : `/api/library/restored-books/${enc}/content`;
+
+  const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+  activeController = controller;
+  loading.value = true;
+
+  try {
+    const fetchOpts = controller
+      ? { method: "GET", headers: { Accept: "application/json" }, signal: controller.signal }
+      : { method: "GET", headers: { Accept: "application/json" } };
+    const resp = await fetch(url, fetchOpts);
+    if (seq !== requestSeq) return;
+
+    if (!resp || !resp.ok) {
+      if (resp?.status === 404) setFallback("not_found");
+      else if (resp?.status === 403) setFallback("forbidden");
+      else setFallback("network");
+      return;
+    }
+
+    let raw = null;
+    try {
+      raw = await resp.json();
+    } catch {
+      raw = null;
+    }
+    if (seq !== requestSeq) return;
+
+    const data = asPlainObj(raw);
+    if (!data) {
+      setFallback("network");
+      return;
+    }
+    if (kind === "book" && data.status && data.status !== "ok") {
+      setFallback("not_found");
+      return;
+    }
+    payload.value = data;
+  } catch (err) {
+    if (seq !== requestSeq) return;
+    if (err?.name === "AbortError") return;
+    setFallback("network");
+  } finally {
+    if (seq === requestSeq) {
+      activeController = null;
+      loading.value = false;
+    }
+  }
+}
+
+function close() {
   emit("close");
 }
 
-function xuLyPhim(e) {
-  if (props.open && e.key === "Escape") {
+function onKeydown(e) {
+  if (e.key === "Escape") {
     e.preventDefault();
-    dong();
+    close();
   }
 }
 
-async function taiTrang(page = null, { allowFullFallback = false, fromPager = false } = {}) {
-  if (!props.bookId) return;
-  const seq = ++reqSeq;
-  dangTai.value = true;
-  loi.value = "";
-  thongBaoQuyen.value = "";
-  ghiChuFallback.value = "";
-  hetTrang.value = false;
-  try {
-    const baseUrl = `/api/library/restored-books/${encodeURIComponent(props.bookId)}/content`;
-    const qs = page && page >= 1 ? `?page=${encodeURIComponent(String(page))}` : "";
-    let res = await fetch(`${baseUrl}${qs}`);
-    if (!alive || seq !== reqSeq) return;
-    if (res.status === 403) {
-      trangData.value = null;
-      trangHienTai.value = null;
-      thongBaoQuyen.value = "Sách này thuộc tài liệu tham khảo đối chiếu nên khách xem phần trích dẫn ngắn ở trên; các cổ thư phạm vi công cộng mở toàn văn.";
-      return;
-    }
-    if (!res.ok) {
-      trangData.value = null;
-      if (!fromPager) trangHienTai.value = null;
-      loi.value = "Chưa mở được trang sách lúc này — bạn vẫn xem đầy đủ trích dẫn gốc ở trên.";
-      return;
-    }
-    let data = await res.json().catch(() => null);
-    if (!alive || seq !== reqSeq) return;
-    const missingPage = !data || typeof data !== "object" || data.status === "not_found" || !data.content_md;
-    if (missingPage && page && allowFullFallback) {
-      res = await fetch(baseUrl);
-      if (!alive || seq !== reqSeq) return;
-      if (res.ok) {
-        data = await res.json().catch(() => null);
-        if (!alive || seq !== reqSeq) return;
-        if (data && typeof data === "object" && data.status !== "not_found" && data.content_md) {
-          trangData.value = data;
-          trangHienTai.value = null;
-          ghiChuFallback.value = `Kho sách chưa tách riêng trang ${page} nên hiển thị đoạn mở đầu của bản số hóa đầy đủ.`;
-          return;
-        }
-      }
-    }
-    if (!data || typeof data !== "object" || data.status === "not_found" || !data.content_md) {
-      if (fromPager) {
-        hetTrang.value = true;
-        loi.value = `Không còn trang ${page} trong bản số hóa.`;
-      } else {
-        trangData.value = null;
-        trangHienTai.value = null;
-        loi.value = "Kho sách chưa có bản số hóa cho trang này — bạn xem phần trích dẫn ngắn ở trên nhé.";
-      }
-      return;
-    }
-    trangData.value = data;
-    trangHienTai.value = typeof data.page === "number" ? data.page : page;
-  } catch {
-    if (alive && seq === reqSeq) {
-      trangData.value = null;
-      loi.value = "Chưa kết nối được kho sách lúc này. Bạn thử lại sau ít phút nhé.";
-    }
-  } finally {
-    if (alive && seq === reqSeq) dangTai.value = false;
+function attachModal() {
+  if (typeof document !== "undefined") {
+    lastFocusedEl = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    document.addEventListener("keydown", onKeydown);
   }
+  loadSource();
+  nextTick(() => {
+    closeBtnRef.value?.focus();
+  });
+}
+
+function detachModal(restoreFocus) {
+  abortActive();
+  requestSeq += 1;
+  loading.value = false;
+  if (typeof document !== "undefined") {
+    document.removeEventListener("keydown", onKeydown);
+  }
+  if (restoreFocus && lastFocusedEl && lastFocusedEl.isConnected) {
+    try {
+      lastFocusedEl.focus();
+    } catch {
+      /* ignore focus restore failure */
+    }
+  }
+  lastFocusedEl = null;
 }
 
 watch(
-  () => [props.open, props.bookId, props.pageHint],
-  ([mo], oldVal) => {
-    const wasOpen = Array.isArray(oldVal) ? oldVal[0] : false;
-    if (mo) {
-      if (!wasOpen && typeof document !== "undefined") {
-        prevFocus = document.activeElement;
-      }
-      trangData.value = null;
-      loi.value = "";
-      thongBaoQuyen.value = "";
-      ghiChuFallback.value = "";
-      hetTrang.value = false;
-      trangHienTai.value = props.pageHint && props.pageHint >= 1 ? props.pageHint : null;
-      if (typeof window !== "undefined") window.addEventListener("keydown", xuLyPhim);
-      void nextTick(() => closeBtnRef.value?.focus?.());
-      if (props.bookId) void taiTrang(trangHienTai.value, { allowFullFallback: true });
-    } else {
-      reqSeq += 1;
-      if (typeof window !== "undefined") window.removeEventListener("keydown", xuLyPhim);
-      if (wasOpen && prevFocus && typeof prevFocus.focus === "function") {
-        prevFocus.focus();
-        prevFocus = null;
-      }
+  () => [props.open, props.source?.kind, props.source?.id],
+  ([isOpen, kind, id], prev) => {
+    const [wasOpen, prevKind, prevId] = prev || [false, undefined, undefined];
+    if (isOpen && !wasOpen) {
+      attachModal();
+    } else if (!isOpen && wasOpen) {
+      detachModal(true);
+    } else if (isOpen && (kind !== prevKind || id !== prevId)) {
+      loadSource();
     }
   },
   { immediate: true },
 );
 
 onBeforeUnmount(() => {
-  alive = false;
-  reqSeq += 1;
-  if (typeof window !== "undefined") window.removeEventListener("keydown", xuLyPhim);
+  detachModal(false);
 });
 </script>
 
 <template>
   <Teleport to="body">
-    <div v-if="open" class="bsm-backdrop" @click.self="dong">
+    <div v-if="open" class="bsm-backdrop" @click.self="close">
       <div
         class="bsm-dialog"
         role="dialog"
         aria-modal="true"
-        aria-labelledby="bsm-title"
+        :aria-labelledby="titleId"
       >
-        <header class="bsm-head">
-          <div class="bsm-head-main">
-            <BookOpen :size="18" class="bsm-icon" aria-hidden="true" />
-            <div>
-              <h4 id="bsm-title" class="bsm-title">{{ tieuDeSach }}</h4>
-              <p v-if="citation" class="bsm-cite">{{ citation }}</p>
+        <header class="bsm-header">
+          <div class="bsm-head-text">
+            <h2 :id="titleId" class="bsm-title">{{ displayTitle }}</h2>
+            <p v-if="displayTitleOriginal" class="bsm-orig">{{ displayTitleOriginal }}</p>
+            <div v-if="displayEra || displayLicense || displayAuthorOrCategory" class="bsm-meta">
+              <span v-if="displayEra" class="bsm-pill">{{ displayEra }}</span>
+              <span v-if="displayLicense" class="bsm-pill bsm-pill-soft">{{ displayLicense }}</span>
+              <span v-if="displayAuthorOrCategory" class="bsm-meta-note">{{ displayAuthorOrCategory }}</span>
             </div>
           </div>
-          <button ref="closeBtnRef" type="button" class="bsm-close" aria-label="Đóng cửa sổ nguồn sách" @click="dong">
-            <X :size="20" aria-hidden="true" />
+          <button
+            ref="closeBtnRef"
+            type="button"
+            class="bsm-close"
+            aria-label="Đóng hộp đọc nguồn sách"
+            @click="close"
+          >
+            Đóng
           </button>
         </header>
 
         <div class="bsm-body">
-          <p class="bsm-badges">
-            <span class="bsm-badge" :class="{ 'bsm-badge-pd': laCongCong }">
-              {{ laCongCong ? "Phạm vi công cộng" : "Tham khảo đối chiếu" }}
-            </span>
-            <span v-if="trangHienTai" class="bsm-badge">Trang {{ trangHienTai }}</span>
-          </p>
+          <blockquote v-if="presetQuote" class="bsm-quote">
+            <span class="bsm-quote-label">Trích dẫn tham chiếu</span>
+            <p>{{ presetQuote }}</p>
+          </blockquote>
 
-          <div v-if="quoteText" class="bsm-quote-wrap">
-            <span class="bsm-quote-lbl">{{ quoteLabel }}</span>
-            <blockquote class="bsm-quote">
-              {{ quoteText }}
-            </blockquote>
+          <div v-if="loading" class="bsm-status" role="status" aria-live="polite">
+            Đang mở trang tư liệu gốc…
           </div>
 
-          <p v-if="sourceNote" class="bsm-note">{{ sourceNote }}</p>
+          <div v-else-if="errorMsg" class="bsm-fallback" role="status">
+            <p>{{ errorMsg }}</p>
+            <a class="bsm-lib-link" href="/thu-vien">Mở Thư viện cổ thư →</a>
+          </div>
 
-          <section v-if="bookId" class="bsm-reader" aria-label="Nội dung trang sách gốc">
-            <div class="bsm-reader-bar">
-              <span class="bsm-reader-lbl">Trích trang sách từ thư viện</span>
-              <div v-if="trangHienTai" class="bsm-pager">
-                <button
-                  type="button"
-                  class="bsm-page-btn"
-                  :disabled="dangTai || trangHienTai <= 1"
-                  aria-label="Trang trước"
-                  @click="taiTrang(trangHienTai - 1, { fromPager: true })"
-                >
-                  <ChevronLeft :size="16" aria-hidden="true" />
-                  Trước
-                </button>
-                <button
-                  type="button"
-                  class="bsm-page-btn"
-                  :disabled="dangTai || hetTrang"
-                  aria-label="Trang sau"
-                  @click="taiTrang(trangHienTai + 1, { fromPager: true })"
-                >
-                  Sau
-                  <ChevronRight :size="16" aria-hidden="true" />
-                </button>
+          <template v-else-if="payload">
+            <template v-if="sourceKind === 'monograph'">
+              <blockquote v-if="classicalQuote" class="bsm-quote bsm-quote-orig">
+                <span class="bsm-quote-label">Nguyên văn cổ thư</span>
+                <p>{{ classicalQuote }}</p>
+              </blockquote>
+
+              <section v-if="monographSummary" class="bsm-section">
+                <h3 class="bsm-subheading">Tóm lược chuyên khảo</h3>
+                <p class="bsm-paragraph">{{ monographSummary }}</p>
+              </section>
+
+              <section v-if="monographClaims.length" class="bsm-section">
+                <h3 class="bsm-subheading">Các luận điểm chính</h3>
+                <ul class="bsm-claim-list">
+                  <li v-for="clm in monographClaims" :key="clm.id" class="bsm-claim-item">
+                    <p v-if="clm.statement">{{ clm.statement }}</p>
+                    <p v-if="clm.quoteZh" class="bsm-claim-orig">{{ clm.quoteZh }}</p>
+                  </li>
+                </ul>
+              </section>
+            </template>
+
+            <template v-else-if="sourceKind === 'book'">
+              <div v-if="bookPreview.blocks.length" class="bsm-md">
+                <template v-for="(blk, idx) in bookPreview.blocks" :key="idx">
+                  <h3 v-if="blk.type === 'heading' && blk.level === 2" class="bsm-subheading">
+                    <template v-for="(run, rIdx) in blk.runs" :key="rIdx">
+                      <strong v-if="run.bold">{{ run.text }}</strong>
+                      <template v-else>{{ run.text }}</template>
+                    </template>
+                  </h3>
+                  <h4 v-else-if="blk.type === 'heading'" class="bsm-subheading-sm">
+                    <template v-for="(run, rIdx) in blk.runs" :key="rIdx">
+                      <strong v-if="run.bold">{{ run.text }}</strong>
+                      <template v-else>{{ run.text }}</template>
+                    </template>
+                  </h4>
+                  <blockquote v-else-if="blk.type === 'quote'" class="bsm-quote">
+                    <p>
+                      <template v-for="(run, rIdx) in blk.runs" :key="rIdx">
+                        <strong v-if="run.bold">{{ run.text }}</strong>
+                        <template v-else>{{ run.text }}</template>
+                      </template>
+                    </p>
+                  </blockquote>
+                  <ul v-else-if="blk.type === 'list'" class="bsm-list">
+                    <li v-for="(itemRuns, lIdx) in blk.items" :key="lIdx">
+                      <template v-for="(run, rIdx) in itemRuns" :key="rIdx">
+                        <strong v-if="run.bold">{{ run.text }}</strong>
+                        <template v-else>{{ run.text }}</template>
+                      </template>
+                    </li>
+                  </ul>
+                  <p v-else class="bsm-paragraph">
+                    <template v-for="(run, rIdx) in blk.runs" :key="rIdx">
+                      <strong v-if="run.bold">{{ run.text }}</strong>
+                      <template v-else>{{ run.text }}</template>
+                    </template>
+                  </p>
+                </template>
+                <p v-if="contentTruncated" class="bsm-trunc-note">
+                  Đang hiện trích đoạn đầu của sách. Bạn có thể tải bản PDF hoặc ghé Thư viện để đọc trọn cuốn.
+                </p>
               </div>
-            </div>
-
-            <p v-if="dangTai" class="bsm-state">Đang mở trang sách gốc…</p>
-            <p v-else-if="thongBaoQuyen" class="bsm-info" role="status">{{ thongBaoQuyen }}</p>
-            <p v-if="ghiChuFallback" class="bsm-trunc">{{ ghiChuFallback }}</p>
-            <p v-if="loi" class="bsm-info" role="alert">{{ loi }}</p>
-            <div v-if="!dangTai && !thongBaoQuyen && noiDungRutGon" class="bsm-content">
-              <pre class="bsm-pre">{{ noiDungRutGon }}</pre>
-              <p v-if="biCatNgan" class="bsm-trunc">
-                Hiển thị đoạn đầu của tài liệu để bạn đọc nhanh tại chỗ không mất vị trí đang xem.
-              </p>
-            </div>
-          </section>
+              <p v-else class="bsm-status">Bản sách này chưa có nội dung xem trước trực tuyến.</p>
+            </template>
+          </template>
         </div>
 
-        <footer class="bsm-foot">
-          <button type="button" class="bsm-done" @click="dong">Quay lại chỗ đang đọc</button>
+        <footer class="bsm-footer">
+          <a
+            v-if="pdfExportUrl"
+            class="bsm-action bsm-action-primary"
+            :href="pdfExportUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Tải bản PDF
+          </a>
+          <a class="bsm-action bsm-action-ghost" href="/thu-vien">
+            Xem tại Thư viện
+          </a>
         </footer>
       </div>
     </div>
@@ -252,222 +523,279 @@ onBeforeUnmount(() => {
 .bsm-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 1200;
+  z-index: 2400;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 16px;
-  background: rgba(34, 28, 20, 0.56);
+  padding: 1rem;
+  background: color-mix(in srgb, var(--read-bg) 82%, transparent);
+  backdrop-filter: blur(4px);
 }
+
 .bsm-dialog {
+  width: min(680px, 100%);
+  max-height: 88vh;
   display: flex;
   flex-direction: column;
-  width: min(680px, 100%);
-  max-height: 86vh;
   border-radius: 12px;
-  border: 1px solid var(--read-border-strong, rgba(154, 116, 56, 0.45));
-  background: var(--read-surface-elevated, #fffdf7);
-  color: var(--read-text, #2f281d);
-  box-shadow: 0 20px 56px rgba(28, 22, 14, 0.28);
+  border: 1px solid var(--read-border-strong);
+  background: var(--read-surface);
+  color: var(--read-text);
+  box-shadow: var(--read-shadow-card);
   overflow: hidden;
 }
-.bsm-head {
+
+.bsm-header {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 12px;
-  padding: 14px 18px;
-  border-bottom: 1px solid var(--read-border, rgba(180, 150, 95, 0.3));
-  background: var(--read-bg-soft, #f7f1e5);
+  gap: 0.75rem;
+  padding: 1rem 1.2rem;
+  border-bottom: 1px solid var(--read-border);
+  background: var(--read-surface-elevated);
 }
-.bsm-head-main {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
+
+.bsm-head-text {
   min-width: 0;
+  flex: 1;
 }
-.bsm-icon {
-  flex: none;
-  margin-top: 2px;
-  color: var(--read-han, #7b5d2b);
-}
+
 .bsm-title {
   margin: 0;
-  font-family: var(--font-display, Georgia, serif);
-  font-size: 1.06rem;
-  font-weight: 700;
-  color: var(--read-heading, #3c2f1c);
+  font-family: var(--font-display);
+  font-size: 1.15rem;
   line-height: 1.35;
+  color: var(--read-heading);
 }
-.bsm-cite {
-  margin: 2px 0 0;
-  font-size: 0.84rem;
-  color: var(--read-text-dim, #6e5c42);
+
+.bsm-orig {
+  margin: 0.25rem 0 0;
+  font-size: 0.9rem;
+  color: var(--read-han);
 }
+
+.bsm-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.45rem;
+}
+
+.bsm-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.16rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid var(--read-border);
+  background: var(--read-cite-bg);
+  color: var(--read-text-soft);
+  font-size: 0.78rem;
+}
+
+.bsm-pill-soft {
+  background: var(--read-note-bg);
+  color: var(--read-note-accent);
+  border-color: var(--read-border);
+}
+
+.bsm-meta-note {
+  font-size: 0.8rem;
+  color: var(--read-text-dim);
+}
+
 .bsm-close {
-  flex: none;
+  flex: 0 0 auto;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 0.9rem;
+  border-radius: 8px;
+  border: 1px solid var(--read-border-strong);
+  background: var(--read-surface);
+  color: var(--read-heading);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.16s var(--ease-out-quart);
+}
+
+.bsm-close:hover,
+.bsm-close:focus-visible {
+  background: var(--read-overlay-hover);
+  outline: 2px solid var(--read-link);
+  outline-offset: 2px;
+}
+
+.bsm-body {
+  padding: 1rem 1.2rem;
+  overflow-y: auto;
+  line-height: 1.72;
+  color: var(--read-text);
+}
+
+.bsm-quote {
+  margin: 0 0 0.9rem;
+  padding: 0.7rem 0.9rem;
+  border-left: 3px solid var(--read-cite-accent);
+  border-radius: 0 8px 8px 0;
+  background: var(--read-cite-bg);
+  color: var(--read-text-soft);
+}
+
+.bsm-quote p {
+  margin: 0.25rem 0 0;
+}
+
+.bsm-quote-orig p {
+  color: var(--read-han);
+}
+
+.bsm-quote-label {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--read-cite-accent);
+}
+
+.bsm-status {
+  margin: 0.5rem 0;
+  padding: 0.85rem 1rem;
+  border-radius: 8px;
+  background: var(--read-bg-soft);
+  color: var(--read-text-soft);
+}
+
+.bsm-fallback {
+  margin: 0.4rem 0 0;
+  padding: 0.9rem 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--read-border);
+  background: var(--read-bg-soft);
+  color: var(--read-text-soft);
+}
+
+.bsm-fallback p {
+  margin: 0 0 0.65rem;
+}
+
+.bsm-lib-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--read-link);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.bsm-section {
+  margin-top: 0.85rem;
+}
+
+.bsm-subheading {
+  margin: 0.75rem 0 0.35rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--read-heading);
+}
+
+.bsm-subheading-sm {
+  margin: 0.65rem 0 0.3rem;
+  font-size: 0.94rem;
+  color: var(--read-heading);
+}
+
+.bsm-paragraph {
+  margin: 0 0 0.65rem;
+  color: var(--read-text);
+}
+
+.bsm-claim-list,
+.bsm-list {
+  margin: 0.3rem 0 0.75rem;
+  padding-left: 1.25rem;
+}
+
+.bsm-claim-item {
+  margin-bottom: 0.55rem;
+}
+
+.bsm-claim-item p {
+  margin: 0;
+}
+
+.bsm-claim-orig {
+  margin-top: 0.2rem;
+  font-size: 0.88rem;
+  color: var(--read-han);
+}
+
+.bsm-trunc-note {
+  margin: 0.75rem 0 0;
+  padding-top: 0.6rem;
+  border-top: 1px dashed var(--read-border);
+  font-size: 0.86rem;
+  color: var(--read-text-dim);
+}
+
+.bsm-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  padding: 0.85rem 1.2rem;
+  border-top: 1px solid var(--read-border);
+  background: var(--read-surface-elevated);
+}
+
+.bsm-action {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 44px;
   min-height: 44px;
-  margin: -6px -8px -6px 0;
-  border: 0;
+  padding: 0 1rem;
   border-radius: 8px;
-  background: transparent;
-  color: var(--read-heading, #3c2f1c);
-  cursor: pointer;
-}
-.bsm-close:hover,
-.bsm-close:focus-visible {
-  background: rgba(154, 116, 56, 0.14);
-  outline: 2px solid var(--read-rule, #9a7438);
-  outline-offset: -2px;
-}
-.bsm-body {
-  flex: 1 1 auto;
-  overflow-y: auto;
-  padding: 14px 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-.bsm-badges {
-  margin: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-.bsm-badge {
-  font-size: 0.78rem;
-  font-weight: 600;
-  padding: 3px 9px;
-  border-radius: 999px;
-  border: 1px solid rgba(154, 116, 56, 0.35);
-  background: #f6efe2;
-  color: #5b4628;
-}
-.bsm-badge-pd {
-  border-color: rgba(62, 107, 84, 0.4);
-  background: #e9f2ec;
-  color: #2c523e;
-}
-.bsm-quote-wrap {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-.bsm-quote-lbl {
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: #6b5026;
-}
-.bsm-quote {
-  margin: 0;
-  padding: 11px 14px;
-  border-left: 3px solid var(--read-rule, #9a7438);
-  border-radius: 0 6px 6px 0;
-  background: var(--read-cite-bg, #f4ece0);
-  font-family: var(--font-display, Georgia, serif);
-  font-size: 0.96rem;
-  line-height: 1.62;
-  color: var(--read-heading, #3c2f1c);
-  overflow-wrap: anywhere;
-}
-.bsm-note {
-  margin: 0;
-  font-size: 0.87rem;
-  line-height: 1.5;
-  color: var(--read-text-soft, #4b3e2a);
-}
-.bsm-reader {
-  border: 1px solid var(--read-border, rgba(180, 150, 95, 0.34));
-  border-radius: 8px;
-  background: #fffdf9;
-  padding: 10px 12px;
-}
-.bsm-reader-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding-bottom: 8px;
-  border-bottom: 1px dashed rgba(180, 150, 95, 0.35);
-}
-.bsm-reader-lbl {
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: #6b5026;
-}
-.bsm-pager {
-  display: flex;
-  gap: 6px;
-}
-.bsm-page-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  min-height: 44px;
-  padding: 6px 12px;
-  border: 1px solid rgba(154, 116, 56, 0.38);
-  border-radius: 6px;
-  background: #fffdf7;
-  color: #4f3c20;
-  font-size: 0.82rem;
-  cursor: pointer;
-}
-.bsm-page-btn:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-.bsm-state,
-.bsm-info {
-  margin: 10px 0 2px;
-  font-size: 0.9rem;
-  line-height: 1.52;
-  color: #544a3a;
-}
-.bsm-content {
-  margin-top: 8px;
-}
-.bsm-pre {
-  margin: 0;
-  white-space: pre-wrap;
-  word-break: break-word;
-  font-family: var(--font-sans, system-ui, sans-serif);
-  font-size: 0.88rem;
-  line-height: 1.62;
-  color: #2f281d;
-}
-.bsm-trunc {
-  margin: 8px 0 0;
-  font-size: 0.8rem;
-  font-style: italic;
-  color: #6e5c42;
-}
-.bsm-foot {
-  display: flex;
-  justify-content: flex-end;
-  padding: 12px 18px;
-  border-top: 1px solid var(--read-border, rgba(180, 150, 95, 0.3));
-  background: var(--read-bg-soft, #f7f1e5);
-}
-.bsm-done {
-  min-height: 44px;
-  padding: 0 18px;
-  border: 1px solid #6b5026;
-  border-radius: 8px;
-  background: #6b5026;
-  color: #fffaf0;
   font-size: 0.9rem;
   font-weight: 600;
-  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.16s var(--ease-out-quart);
 }
-.bsm-done:hover,
-.bsm-done:focus-visible {
-  background: #533d1b;
-  outline: 2px solid var(--read-rule, #9a7438);
+
+.bsm-action-primary {
+  background: var(--read-btn-grad);
+  color: var(--read-btn-fg);
+  border: 1px solid var(--read-border-strong);
+}
+
+.bsm-action-ghost {
+  background: var(--read-surface);
+  color: var(--read-link);
+  border: 1px solid var(--read-border);
+}
+
+.bsm-action:hover,
+.bsm-action:focus-visible {
+  outline: 2px solid var(--read-link);
   outline-offset: 2px;
+}
+
+@media (max-width: 560px) {
+  .bsm-backdrop {
+    padding: 0.5rem;
+  }
+  .bsm-header,
+  .bsm-body,
+  .bsm-footer {
+    padding-inline: 0.9rem;
+  }
+  .bsm-footer {
+    justify-content: stretch;
+  }
+  .bsm-action {
+    flex: 1 1 auto;
+  }
 }
 </style>

@@ -4,7 +4,7 @@ import BonTheKetQua from "./BonTheKetQua.vue";
 import MuoiHaiCung from "./MuoiHaiCung.vue";
 import CapTrucPanel from "./CapTrucPanel.vue";
 import HolisticTuViPanel from "./HolisticTuViPanel.vue";
-import BookSourceModal from "./BookSourceModal.vue";
+import TuViBookSourceModal from "./TuViBookSourceModal.vue";
 import { giaiMaNguonSach, resetCacheDinhLy, timDinhLyChoNguCanh } from "../lib/nguonSachTuVi.js";
 
 const DLG_MOCK = {
@@ -104,7 +104,7 @@ describe("decisions/0059 — Truy xuất 3 lớp tại chỗ", () => {
     vi.stubGlobal("fetch", fetchSpy);
 
     let closed = 0;
-    const { state } = mountComp(BookSourceModal, {
+    const { state } = mountComp(TuViBookSourceModal, {
       open: true,
       title: "Toàn Thư",
       citation: "Toàn Thư, trang 12",
@@ -154,7 +154,7 @@ describe("decisions/0059 — Truy xuất 3 lớp tại chỗ", () => {
     });
     vi.stubGlobal("fetch", fetchSpy);
 
-    const { state } = mountComp(BookSourceModal, {
+    const { state } = mountComp(TuViBookSourceModal, {
       open: true,
       title: "Chiếu Đởm",
       quoteLabel: "Tóm tắt đang xem (không phải nguyên văn cổ thư)",

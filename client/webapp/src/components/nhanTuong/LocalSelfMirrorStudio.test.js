@@ -1,6 +1,7 @@
 import { createApp, h, nextTick } from "vue";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import * as voiceMeter from "../../utils/nhanTuongVoiceMeter.js";
+import * as astEval from "../../utils/nhanTuongAstEval.js";
 import LocalSelfMirrorStudio from "./LocalSelfMirrorStudio.vue";
 import { clearLocalMirrorSummary, loadLocalMirrorSummary } from "../../utils/localMirrorBridge.js";
 
@@ -610,5 +611,107 @@ describe("LocalSelfMirrorStudio (100% cục bộ · 0 byte tải lên)", () => {
       HTMLCanvasElement.prototype.getContext = origGetCtx;
       Object.defineProperty(navigator, "mediaDevices", { configurable: true, value: origMedia });
     }
+  });
+
+  it("mở tùy chọn chi tiết Trạm 2–3–4 (đóng mặc định), khớp thẻ AST đảo chiều và đặt lại sạch khi xóa phiên", async () => {
+    const fetchSpy = vi.spyOn(globalThis, "fetch");
+    const factsSpy = vi.spyOn(astEval, "buildLocalStationFacts");
+    host = document.createElement("div");
+    document.body.appendChild(host);
+    app = createApp(LocalSelfMirrorStudio);
+    app.mount(host);
+    await nextTick();
+
+    const optPanels = Array.from(host.querySelectorAll("details.lsm-opt-details"));
+    expect(optPanels).toHaveLength(3);
+    for (const panel of optPanels) {
+      expect(panel.hasAttribute("open")).toBe(false);
+    }
+    expect(optPanels[0].querySelector("summary")?.textContent).toContain("Tùy chọn chi tiết (tay đo, 3 đường chính, 2D:4D)");
+    expect(optPanels[1].querySelector("summary")?.textContent).toContain("Tùy chọn số ngón đã tự đối chiếu");
+    expect(optPanels[2].querySelector("summary")?.textContent).toContain("Tùy chọn nhịp thở mỗi phút");
+
+    for (const panel of optPanels) {
+      panel.open = true;
+    }
+    const handSel = host.querySelector('select[aria-label="Chọn bàn tay đo"]');
+    const tamSel = host.querySelector('select[aria-label="Chọn đường Tâm đạo"]');
+    const triSel = host.querySelector('select[aria-label="Chọn đường Trí đạo"]');
+    const sinhSel = host.querySelector('select[aria-label="Chọn đường Sinh đạo"]');
+    const ratioInput = host.querySelector('input[aria-label="Tỷ lệ 2D:4D (tùy chọn)"]');
+    const fpCountSel = host.querySelector('select[aria-label="Số ngón tay đã tự đối chiếu"]');
+    const breathInput = host.querySelector('input[aria-label="Nhịp thở mỗi phút"]');
+
+    handSel.value = "left";
+    handSel.dispatchEvent(new Event("change"));
+    sinhSel.value = "ngan";
+    sinhSel.dispatchEvent(new Event("change"));
+    ratioInput.value = "0.96";
+    ratioInput.dispatchEvent(new Event("input"));
+    fpCountSel.value = "10";
+    fpCountSel.dispatchEvent(new Event("change"));
+    breathInput.value = "20";
+    breathInput.dispatchEvent(new Event("input"));
+    await nextTick();
+
+    const tabs = host.querySelectorAll('button[role="tab"]');
+    expect(tabs[1].querySelector(".lsm-tab-dot")).toBeTruthy();
+    expect(tabs[2].querySelector(".lsm-tab-dot")).toBeTruthy();
+    expect(tabs[3].querySelector(".lsm-tab-dot")).toBeTruthy();
+
+    const submitBtn = Array.from(host.querySelectorAll("button.lsm-btn-primary")).find((b) =>
+      b.textContent.includes("Xuất luận giải 3 tầng 2027"),
+    );
+    submitBtn.click();
+    await nextTick();
+
+    expect(factsSpy).toHaveBeenCalledTimes(1);
+    const passed = factsSpy.mock.calls[0][0];
+    expect(passed.palmHand).toBe("left");
+    expect(passed.palmLines).toEqual({ sinh: "ngan" });
+    expect(passed.ratio2d4d).toBe(0.96);
+    expect(passed.ratio2d4dManual).toBe(true);
+    expect(passed.fpFingerCount).toBe(10);
+    expect(passed.breathRatePerMin).toBe(20);
+
+    const astText = host.querySelector("details.lsm-ast-details")?.textContent || "";
+    expect(astText).toContain("Bác bỏ dứt khoát nỗi lo tuổi thọ từ đường Sinh đạo ngắn hoặc đứt");
+    expect(astText).toContain("Cần hết sức thận trọng với con số tỷ lệ 2D:4D này");
+    expect(astText).toContain("18 nhịp mỗi phút trở lên");
+    expect(astText).not.toMatch(/card-nt-|t_now|Iron Rule|Zero-Storage|\bPII\b|ADR-|Cheirognomy|FACS/);
+
+    // Bấm Xóa sạch phiên -> đặt lại sạch mọi trường mới
+    const resetBtn = Array.from(host.querySelectorAll("button.lsm-btn-ghost")).find((b) =>
+      b.textContent.includes("Xóa sạch phiên"),
+    );
+    resetBtn.click();
+    await nextTick();
+
+    expect(handSel.value).toBe("");
+    expect(tamSel.value).toBe("");
+    expect(triSel.value).toBe("");
+    expect(sinhSel.value).toBe("");
+    expect(ratioInput.value).toBe("");
+    expect(fpCountSel.value).toBe("1");
+    expect(breathInput.value).toBe("");
+    expect(host.querySelectorAll(".lsm-tab-dot").length).toBe(0);
+
+    // Xuất lại khi chưa nhập tùy chọn (hoặc ngoài biên) -> không gửi khóa rỗng/ngoài biên
+    ratioInput.value = "0.5";
+    ratioInput.dispatchEvent(new Event("input"));
+    breathInput.value = "40";
+    breathInput.dispatchEvent(new Event("input"));
+    await nextTick();
+    submitBtn.click();
+    await nextTick();
+
+    const passedAfterReset = factsSpy.mock.calls[1][0];
+    expect("palmHand" in passedAfterReset).toBe(false);
+    expect("palmLines" in passedAfterReset).toBe(false);
+    expect("ratio2d4d" in passedAfterReset).toBe(false);
+    expect("ratio2d4dManual" in passedAfterReset).toBe(false);
+    expect("breathRatePerMin" in passedAfterReset).toBe(false);
+    expect(passedAfterReset.fpFingerCount).toBe(1);
+    expect(fetchSpy).not.toHaveBeenCalled();
   });
 });

@@ -7,7 +7,7 @@ import { kemTuHoaPhai, phaiTuHoa } from '../composables/useTuHoaPhai.js'
 import { resolvePersonTimezone } from '../lib/dongHo.js'
 import { giaiMaNguonSach } from '../lib/nguonSachTuVi.js'
 import DinhLyInlineDrawer from './DinhLyInlineDrawer.vue'
-import BookSourceModal from './BookSourceModal.vue'
+import TuViBookSourceModal from './TuViBookSourceModal.vue'
 
 const props = defineProps({
   birthDatetimeLocal: { type: String, default: null },
@@ -206,7 +206,7 @@ function moNguonTruc(truc) {
       </template>
     </div>
 
-    <BookSourceModal
+    <TuViBookSourceModal
       :open="modalSach.open"
       :title="modalSach.title"
       :citation="modalSach.citation"

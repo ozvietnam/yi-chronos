@@ -154,7 +154,7 @@
       Câu có nhãn “Diễn giải” là lời tóm tắt, không phải nguyên văn sách cổ.
     </p>
 
-    <BookSourceModal
+    <TuViBookSourceModal
       :open="modalSach.open"
       :title="modalSach.title"
       :citation="modalSach.citation"
@@ -173,7 +173,7 @@
 import { reactive, ref, watch } from 'vue'
 import { giaiMaNguonSach } from '../lib/nguonSachTuVi.js'
 import DinhLyInlineDrawer from './DinhLyInlineDrawer.vue'
-import BookSourceModal from './BookSourceModal.vue'
+import TuViBookSourceModal from './TuViBookSourceModal.vue'
 
 const props = defineProps({ cung: { type: Array, default: () => [] } })
 const mo = reactive({})

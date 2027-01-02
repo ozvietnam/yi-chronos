@@ -8,7 +8,7 @@ import { BookOpen, ChevronDown, Compass } from "lucide-vue-next";
 import { bonTranhBinhPhong } from "../lib/tranhChuTinh.js";
 import { giaiMaNguonSach } from "../lib/nguonSachTuVi.js";
 import DinhLyInlineDrawer from "./DinhLyInlineDrawer.vue";
-import BookSourceModal from "./BookSourceModal.vue";
+import TuViBookSourceModal from "./TuViBookSourceModal.vue";
 
 const props = defineProps({
   tomTat: { type: Object, required: true },
@@ -204,7 +204,7 @@ function moNguonThe(the) {
 
     <p v-if="tomTat.loi_nhac" class="btk-note">{{ tomTat.loi_nhac }}</p>
 
-    <BookSourceModal
+    <TuViBookSourceModal
       :open="modalSach.open"
       :title="modalSach.title"
       :citation="modalSach.citation"

@@ -192,6 +192,7 @@ export function timDinhLyChoNguCanh(key, danhSach, toiDa = 3) {
     if (chon.length >= toiDa) return chon;
   }
   for (const item of danhSach) {
+    if (!item || typeof item !== "object" || !item.id) continue;
     if (!chon.some((x) => x.id === item.id)) chon.push(item);
     if (chon.length >= toiDa) break;
   }

@@ -1,0 +1,1025 @@
+{
+  "schema_version": "strata12.pack.v1",
+  "pack_id": "pack_tu_vi_w210_truong_qua_q584_585",
+  "work_package_id": "W-STRATA-TU-VI-W210-TQ",
+  "axis_id": "TRUC_1_MENH_LY_T0",
+  "title_vi": "Bốn chuyên khảo và sáu thẻ AST từ Trương Quả Tinh Tông Q.584–585 (Trịnh Thị & Đỗ Thị Tinh Án)",
+  "monographs": [
+    {
+      "slug": "tu-vi-w210-tq-01-cau-truc-4-tang",
+      "kind": "PRINCIPLE",
+      "school": "tu_vi",
+      "title_vi": "Khung kiểm toán Q.584–585, tựa Lục Vị và cấu trúc bốn tầng của Trịnh Thị Tinh Án",
+      "title_zh": "張果星宗鄭氏星案四層法",
+      "cts_urn": "urn:yi:repo:data/restored_books/tu-vi-truong-qua-tinh-tong-trinh-do-tinh-an-q584-585-pd/content.md:L6-L25",
+      "primary_source_url": "https://github.com/ozvietnam/yi-chronos/blob/main/data/restored_books/tu-vi-truong-qua-tinh-tong-trinh-do-tinh-an-q584-585-pd/content.md",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "root_principle_id": "ROOT_D12_MOD60",
+      "root_relation": "DONG_DANG",
+      "rhetoric_operators": [
+        "CU_DAU_DA_NGHIA",
+        "TA_TUONG_NGON_LY"
+      ],
+      "source_quote_zh": "",
+      "summary_vi": "Hai quyển 584–585 trong Khâm Định Cổ Kim Đồ Thư Tập Thành (Tinh Mệnh Bộ Hối Khảo 20–21, Trương Quả Tinh Tông Q.18–19) bù phần thực chứng bị khuyết sau lý thuyết Q.1–16: 848 dòng sạch, 19.357 ký tự thô (19.011 bỏ thẻ · 18.159 không trắng), 15.230 chữ Hán (15.223 thông dụng · 6 mở rộng A · 1 mở rộng B thuộc nhóm B–G), 38 đồ hình còn ảnh (620–640 và 643–659), 1 mục Khảo Chứng ở Q.585 dòng 157 gốc, cùng 40 tinh án tản văn Trịnh Hy Thành và 20 bài thi phán thất ngôn Đỗ Toàn. Tựa Lục Vị (Q.584 dòng 11 gốc) định vị Trịnh Hy Thành thời Nguyên theo Thông Nguyên Kinh và chốt cấu trúc phân tích bốn tầng bất biến.",
+      "source_note_vi": "Đối chiếu trực tiếp bản phục dựng công cộng tu-vi-truong-qua-tinh-tong-trinh-do-tinh-an-q584-585-pd, tệp content.md:L6-L25 (bảng kiểm toán Q.584 đạt 446 dòng sạch · 10.450/10.252/9.805 · 8.172 Hán · 22 đồ hình; Q.585 đạt 402 dòng sạch · 8.907/8.759/8.354 · 7.058 Hán · 16 đồ hình · 1 Khảo Chứng tại dòng 157 gốc; bài tựa Lục Vị ở Q.584 dòng 11 gốc; đã lọc 2 dòng thông báo khuyết ảnh Wikimedia tại 641–642).",
+      "author_context": {
+        "era_vi": "Nguyên – Minh Thành Hóa (1465–1487) – Thanh (Khâm Định Cổ Kim Đồ Thư Tập Thành · Quyển 584–585)",
+        "authors_vi": "Trịnh Hy Thành (triều Nguyên, An Cố – Ôn Châu, Chiết Giang · cư sĩ Lục Vị viết tựa) & Đỗ Toàn (Minh Thành Hóa, Quát Thương, Chiết Giang · Vị Sùng kết tập)",
+        "foundational_axioms_vi": "Mọi tinh án trong 40 hồ sơ Trịnh Thị đều đi tuần tự qua bốn tầng: (1) Đại cục Quân – Thần – Dụng – Kỵ; (2) Lục Thân qua 12 Cung (Phụ Mẫu, Huynh Đệ, Thê Thiếp, Tử Tức, Tài Bạch, Điền Trạch, Cộng sự); (3) Hồi cứu Đại Hạn & Đảo Hạn theo cung và 28 tú; (4) Lưu Niên Thái Tuế và lời khuyên điều hòa bảo thân.",
+        "polemical_target_vi": "Tránh lối đọc tách rời từng sao đơn lẻ hoặc bỏ qua kiểm toán dị bản, khuyết ảnh (641–642) và hệ thuật ngữ riêng của Thất Chính Tứ Dư (Đích Sát, Thiên Hùng, Địa Thư, Quải Khí, Mộc Đả Bảo Bình)."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "七政四餘",
+          "han_thuong": "日月五星與四餘",
+          "viet_han_viet": "Thất Chính Tứ Dư",
+          "viet_giai_nghia": "Hệ bảy chính tinh (Nhật, Nguyệt, Ngũ Tinh) cùng bốn dư tinh vận hành trên 12 cung Hoàng Đạo và 28 Tú."
+        },
+        {
+          "han_co": "鄭氏星案",
+          "han_thuong": "元代散文批詞",
+          "viet_han_viet": "Trịnh Thị Tinh Án",
+          "viet_giai_nghia": "Bộ 40 hồ sơ tản văn thời Nguyên do Trịnh Hy Thành phê đoán dựa trên truyền thống Thông Nguyên Kinh tương truyền từ Trương Quả đời Đường."
+        },
+        {
+          "han_co": "批詞",
+          "han_thuong": "命盤評語",
+          "viet_han_viet": "Phê từ",
+          "viet_giai_nghia": "Lời phê giải tinh bàn được người đời sưu tập, cấu trúc đều đặn qua đại cục, lục thân, hạn vận và thái tuế."
+        },
+        {
+          "han_co": "二十八宿",
+          "han_thuong": "行度座標",
+          "viet_han_viet": "Nhị thập bát tú",
+          "viet_giai_nghia": "Hệ 28 chòm sao đo độ sâu hành độ xuất nhập (như xuất Giác nhập Chẩn, xuất Dực nhập Trương)."
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "CU_DAU_DA_NGHIA",
+          "han_snippet": "Cấu trúc bất biến 4 tầng của một Tinh Án Trịnh Thị",
+          "implicit_premise_vi": "Đặt một cách cục vào bốn lớp liên hoàn giúp giữ kỷ luật đối chiếu từ đại cục tới năm lưu niên thay vì suy diễn cục bộ.",
+          "modern_meaning_vi": "Khi phân tích hệ thống phức tạp, cần đi đúng thứ tự khung tổng thể → mạng quan hệ → chu kỳ dịch chuyển → cảnh báo ngắn hạn."
+        },
+        {
+          "operator": "TA_TUONG_NGON_LY",
+          "han_snippet": "đem soi vào lộc mệnh sĩ thứ, kết thành Trịnh Thị Tinh Án, quý ngang Tùy Châu Biện Ngọc",
+          "implicit_premise_vi": "Lấy hình ảnh ngọc quý Tùy Châu để nhấn mạnh giá trị của hồ sơ thực nghiệm có thể kiểm chứng lặp lại.",
+          "modern_meaning_vi": "Sách lý thuyết cần song hành với tập hồ sơ ca bệnh hoặc tinh án đã kiểm toán rõ nguồn gốc."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Các số liệu kiểm toán văn bản và khung bốn tầng của Trịnh Thị Tinh Án là tư liệu di sản văn bản học Thất Chính Tứ Dư, dùng cho nghiên cứu đối sánh lịch sử và cấu trúc mô hình; không thay thế tư vấn pháp lý, tài chính hay y khoa hiện đại.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-tvw210-01-q",
+          "claim_type": "QUESTION",
+          "school": "tu_vi",
+          "statement_vi": "Khối Q.584–585 bù khoảng trống nào cho Trương Quả Tinh Tông và tổ chức mỗi hồ sơ Trịnh Thị theo khung nào?",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-tvw210-01-c",
+          "claim_type": "CLAIM",
+          "school": "tu_vi",
+          "statement_vi": "Q.584–585 bổ sung tầng thực chứng 60 hồ sơ (40 tinh án Trịnh Hy Thành, 20 thi phán Đỗ Toàn) sau Q.1–16, chuẩn hóa theo 4 tầng phân tích từ Đại cục Quân – Thần – Dụng – Kỵ tới Lưu Niên Thái Tuế và minh bạch hai án khuyết ảnh 641–642.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-tvw210-01-e",
+          "claim_type": "EVIDENCE",
+          "school": "tu_vi",
+          "statement_vi": "Bản phục dựng content.md:L6-L25 ghi rõ 848 dòng sạch, 15.230 chữ Hán (15.223 thông dụng · 6 mở rộng A · 1 mở rộng B), 38 đồ hình còn ảnh (620–640 và 643–659), 1 Khảo Chứng tại Q.585 dòng 157 gốc, 0 ký tự vùng dùng riêng, 0 ô khuyết chữ và bài tựa Lục Vị ở Q.584 dòng 11 gốc.",
+          "source_urn": "urn:yi:repo:data/restored_books/tu-vi-truong-qua-tinh-tong-trinh-do-tinh-an-q584-585-pd/content.md:L6-L25",
+          "source_quote_zh": "",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-tvw210-01-ctr",
+          "claim_type": "COUNTER",
+          "school": "tu_vi",
+          "statement_vi": "Không thể xem Q.584–585 là tập khẩu quyết tách rời ảnh nguồn hoặc bỏ sót dấu vết khuyết hình Wikimedia ở hai hồ sơ 641–642 và biến thể chữ Hầu (6 lượt A), chữ Di (1 lượt B ở Q.585 dòng 234 gốc).",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-tvw210-01-rev",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "tu_vi",
+          "statement_vi": "Đảo chiều thực hành: khi vận hạn có trợ lực thuận chiều qua cung và tú, khung bốn tầng chuyển trọng tâm từ phòng vệ lưu sát sang duy trì nếp thanh – thận – cần và giữ cân bằng dài hạn.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-tvw210-01-e",
+          "to_claim_id": "clm-tvw210-01-c",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Số liệu kiểm toán dòng, chữ Hán, đồ hình và tựa Lục Vị dẫn trực tiếp từ content.md:L6-L25."
+        },
+        {
+          "from_claim_id": "clm-tvw210-01-c",
+          "to_claim_id": "clm-tvw210-01-q",
+          "relation": "QUALIFIES",
+          "rationale_vi": "Trả lời đồng thời vị trí của Q.584–585 trong bộ sách và cấu trúc 4 tầng."
+        },
+        {
+          "from_claim_id": "clm-tvw210-01-ctr",
+          "to_claim_id": "clm-tvw210-01-c",
+          "relation": "OPPOSES",
+          "rationale_vi": "Chặn cách đọc lược bỏ tình trạng khuyết ảnh gốc và biến thể chữ mở rộng."
+        },
+        {
+          "from_claim_id": "clm-tvw210-01-rev",
+          "to_claim_id": "clm-tvw210-01-c",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Điều chỉnh trọng tâm đọc từ cảnh giác đảo hạn sang duy trì cân bằng khi có vận hạn nâng đỡ."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "ROOT_BRANCH_FLOW",
+        "title_vi": "Kiến trúc bốn tầng của một tinh án Trịnh Thị",
+        "source_image_vi": "Đại cục → Lục thân 12 cung → Đại hạn 28 tú → Lưu niên Thái Tuế",
+        "nodes": [
+          {
+            "label_vi": "Tầng 1 · Đại cục",
+            "role": "Quân · Thần · Dụng · Kỵ"
+          },
+          {
+            "label_vi": "Tầng 2 · Lục thân",
+            "role": "12 cung gồm Cộng sự"
+          },
+          {
+            "label_vi": "Tầng 3 · Hạn vận",
+            "role": "Đại hạn · Đảo hạn 28 tú"
+          },
+          {
+            "label_vi": "Tầng 4 · Lưu niên",
+            "role": "Thái Tuế · Bảo thân"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 1,
+            "label_vi": "chiếu xuống cung"
+          },
+          {
+            "from": 1,
+            "to": 2,
+            "label_vi": "chuyển qua năm tuổi"
+          },
+          {
+            "from": 2,
+            "to": 3,
+            "label_vi": "đối soát lưu sát"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient": "Kiểm toán 848 dòng · 38 đồ hình",
+            "modern": "Truy xuất nguồn có đánh dấu khuyết ảnh"
+          },
+          {
+            "ancient": "Lục thân · Đại hạn · Lưu niên",
+            "modern": "Phân tầng bối cảnh trước khi kết luận"
+          }
+        ]
+      },
+      "status": "published"
+    },
+    {
+      "slug": "tu-vi-w210-tq-02-ngay-dem-va-nhat-nguyet-nghich-the",
+      "kind": "PRINCIPLE",
+      "school": "tu_vi",
+      "title_vi": "Biến số sinh ngày hay sinh đêm, cách cục nghịch thế và ranh giới giờ Tý (Q.584 · Án 620–643)",
+      "title_zh": "晝夜明晦與逆勢星案論法",
+      "cts_urn": "urn:yi:repo:data/restored_books/tu-vi-truong-qua-tinh-tong-trinh-do-tinh-an-q584-585-pd/content.md:L31-L49",
+      "primary_source_url": "https://github.com/ozvietnam/yi-chronos/blob/main/data/restored_books/tu-vi-truong-qua-tinh-tong-trinh-do-tinh-an-q584-585-pd/content.md",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "root_principle_id": "ROOT_D12_MOD60",
+      "root_relation": "DONG_DANG",
+      "rhetoric_operators": [
+        "CU_DAU_DA_NGHIA",
+        "TA_TUONG_NGON_LY"
+      ],
+      "source_quote_zh": "",
+      "summary_vi": "Hai mươi bốn hồ sơ của Quyển 584 (Án 620–643, dòng 12–446 gốc; gồm 22 đồ hình còn ảnh và 2 hồ sơ khuyết ảnh 641–642 giữ nguyên văn) minh họa cách đọc thế cục qua biến số sinh ngày hay sinh đêm, sự đối ứng trợ quang và kỷ luật chia nửa giờ Tý. Các ca tiêu biểu gồm Án 622 (Hỏa cư viên tại Tuất, sinh đêm giúp Hỏa sáng), Án 623 (ba chữ liêm, thận, cần), Án 632 (lời khuyên biết tiến phải biết lui ở mốc 53 tuổi năm Tân Tỵ), Án 633 (dẫn lời Quả Lão về Quan Lộc tòng Dương), Án 640 (tách 4 khắc trước đổi ngày Nhâm Thìn – Quý Tỵ) và Án 643 (Thái Âm Bão Quỷ nhờ Phúc Hỏa đối cung trợ quang).",
+      "source_note_vi": "Đối chiếu content.md:L31-L49 (cụm 1 Án 620–631 tại Q.584 dòng 12–253 gốc và cụm 2 Án 632–643 tại Q.584 dòng 254–446 gốc, trong đó Án 641 ở dòng 402–415 gốc và Án 642 ở dòng 416–429 gốc khuyết ảnh gốc trên Wikimedia nhưng còn đủ lời phê; Án 643 ở dòng 430–446 gốc).",
+      "author_context": {
+        "era_vi": "Triều Nguyên (phục dựng từ Khâm Định Cổ Kim Đồ Thư Tập Thành · Quyển 584)",
+        "authors_vi": "Trịnh Hy Thành (Ôn Châu – An Cố, biên tập vào Trịnh Thị Tinh Án Nhất)",
+        "foundational_axioms_vi": "Sức sáng và vai trò của sao đổi hẳn giữa sinh ngày và sinh đêm (Hỏa ban ngày kém sáng, Nguyệt ban đêm sáng rõ); sát hay dư tinh đồng cung cần đọc kèm tinh đối cung trợ quang và ranh giới thời khắc đổi ngày ở giờ Tý.",
+        "polemical_target_vi": "Phê phán thói quen kết luận vội vàng từ một sao sát đứng riêng lẻ, bỏ qua đối cung cứu trợ hoặc gộp chung trước và sau nửa giờ Tý."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "火晝無光",
+          "han_thuong": "晝夜明晦之別",
+          "viet_han_viet": "Hỏa trú vô quang",
+          "viet_giai_nghia": "Nguyên tắc nêu tại Án 622: Hỏa ban ngày giảm quang độ, sinh ban đêm mới nổi bật vai trò điện chủ khi cư viên tại Tuất."
+        },
+        {
+          "han_co": "官祿從陽",
+          "han_thuong": "主星向陽",
+          "viet_han_viet": "Quan Lộc tòng Dương",
+          "viet_giai_nghia": "Câu dẫn lời Quả Lão tại Án 633 khi Kim ở gần Thái Dương tại cung Tinh, nhấn mạnh thế hướng sáng của sao chủ."
+        },
+        {
+          "han_co": "子時中分",
+          "han_thuong": "刻分換日之辨",
+          "viet_han_viet": "Tý thời trung phân",
+          "viet_giai_nghia": "Phép phân tách 4 khắc trước thời điểm đổi ngày Nhâm Thìn – Quý Tỵ nêu tại Án 640 để tránh xếp sai trụ ngày."
+        },
+        {
+          "han_co": "太陰抱鬼",
+          "han_thuong": "對宮助光",
+          "viet_han_viet": "Thái Âm Bão Quỷ",
+          "viet_giai_nghia": "Cách cục Án 643 (dòng 430–446 gốc): Nguyệt kiêm Thân Mệnh gặp Bột ở trước nhưng có Phúc Hỏa đối cung chiếu trợ sáng."
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "CU_DAU_DA_NGHIA",
+          "han_snippet": "cao tắc nguy mãn tắc dật",
+          "implicit_premise_vi": "Trạng thái vầng trăng sau ngày Rằm trong Án 637 hàm ý đỉnh cao đi kèm yêu cầu tiết chế.",
+          "modern_meaning_vi": "Khi nguồn lực hoặc danh vị đạt độ cao, cần đặt giới hạn an toàn thay vì tiếp tục đẩy biên độ."
+        },
+        {
+          "operator": "TA_TUONG_NGON_LY",
+          "han_snippet": "một vầng trăng sáng át quần tinh",
+          "implicit_premise_vi": "Hình ảnh ánh trăng đêm Sửu ở Án 624 cô đọng ưu thế tập trung của một trục chủ đạo trong bối cảnh phù hợp.",
+          "modern_meaning_vi": "Một điểm mạnh đặt đúng khung thời gian (ngày hay đêm) có thể cân bằng lại nhiều yếu tố bất lợi phụ."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Các hồ sơ Q.584 (gồm 641–642 khuyết ảnh gốc) là tư liệu diễn giải lịch sử cho học thuyết Thất Chính Tứ Dư; không được dùng làm lời phán đoán cá nhân hay tiên đoán tuổi thọ và sự kiện cụ thể.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-tvw210-02-q",
+          "claim_type": "QUESTION",
+          "school": "tu_vi",
+          "statement_vi": "Vì sao cùng một nhóm sao trong Q.584 lại cho lời phê trái chiều giữa các hồ sơ và cần tách rạch ròi nửa giờ Tý?",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-tvw210-02-c",
+          "claim_type": "CLAIM",
+          "school": "tu_vi",
+          "statement_vi": "Chìa khóa đọc Q.584 nằm ở ba điều kiện biên: biến số sinh ngày hay sinh đêm (Hỏa trú vô quang, Nguyệt sáng ban đêm), yếu tố đối cung trợ quang (như Phúc Hỏa ở Án 643) và ranh giới 4 khắc đổi ngày của giờ Tý (Án 640).",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-tvw210-02-e",
+          "claim_type": "EVIDENCE",
+          "school": "tu_vi",
+          "statement_vi": "content.md:L31-L49 trích dẫn Án 620–631 (dòng 12–253 gốc) và Án 632–643 (dòng 254–446 gốc), nêu rõ Án 622 sinh đêm, Án 623 giữ ba chữ liêm thận cần, Án 632 biết tiến biết lui, Án 637 sau Rằm, Án 640 chia nửa giờ Tý và Án 641–642 khuyết ảnh vẫn giữ lời phê.",
+          "source_urn": "urn:yi:repo:data/restored_books/tu-vi-truong-qua-tinh-tong-trinh-do-tinh-an-q584-585-pd/content.md:L31-L49",
+          "source_quote_zh": "",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-tvw210-02-ctr",
+          "claim_type": "COUNTER",
+          "school": "tu_vi",
+          "statement_vi": "Áp một nhãn xấu cố định cho Nhẫn, Thiên Hùng, La hay Kế mà không kiểm giờ sinh, ngày hay đêm và sao đối cung dễ làm lệch hoàn toàn phép đọc cổ.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-tvw210-02-rev",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "tu_vi",
+          "statement_vi": "Đảo chiều thực hành: khi Nhật Nguyệt lệch thế hoặc sát tinh đồng cung nhưng gặp phúc ấm, đế phúc chế ngự hoặc Phúc Hỏa đối cung trợ sáng (như Án 643), thế cục được đọc theo hướng cân bằng lại thay vì nghiêng hẳn sang áp lực.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-tvw210-02-e",
+          "to_claim_id": "clm-tvw210-02-c",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Căn cứ trực tiếp từ 24 hồ sơ Án 620–643 trong content.md:L31-L49."
+        },
+        {
+          "from_claim_id": "clm-tvw210-02-c",
+          "to_claim_id": "clm-tvw210-02-q",
+          "relation": "QUALIFIES",
+          "rationale_vi": "Giải thích nguồn gốc chênh lệch lời phê qua ngày đêm, đối cung và giờ Tý."
+        },
+        {
+          "from_claim_id": "clm-tvw210-02-ctr",
+          "to_claim_id": "clm-tvw210-02-c",
+          "relation": "OPPOSES",
+          "rationale_vi": "Bác bỏ cách gắn nhãn tĩnh một sao bất chấp bối cảnh."
+        },
+        {
+          "from_claim_id": "clm-tvw210-02-rev",
+          "to_claim_id": "clm-tvw210-02-c",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Xác lập điều kiện đảo chiều khi có đế phúc hoặc trợ quang đối cung."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "ROOT_BRANCH_FLOW",
+        "title_vi": "Bộ ba điều kiện biên đọc tinh án Q.584",
+        "source_image_vi": "Mốc giờ Tý → Sinh ngày · sinh đêm → Trợ quang đối cung → Kết luận tiết chế",
+        "nodes": [
+          {
+            "label_vi": "Ranh giới giờ Tý",
+            "role": "4 khắc đổi ngày · Án 640"
+          },
+          {
+            "label_vi": "Ngày · đêm",
+            "role": "Hỏa · Nguyệt đổi quang độ"
+          },
+          {
+            "label_vi": "Đối cung trợ sáng",
+            "role": "Phúc Hỏa · Án 643"
+          },
+          {
+            "label_vi": "Nhịp tiến thoái",
+            "role": "Liêm · thận · cần"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 1,
+            "label_vi": "khóa đúng ngày"
+          },
+          {
+            "from": 1,
+            "to": 2,
+            "label_vi": "kiểm trợ quang"
+          },
+          {
+            "from": 2,
+            "to": 3,
+            "label_vi": "cân bằng lời khuyên"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient": "Hỏa trú vô quang · Nguyệt sáng đêm",
+            "modern": "Chấm điểm biến số phụ thuộc bối cảnh"
+          },
+          {
+            "ancient": "Án 641 · 642 khuyết ảnh gốc",
+            "modern": "Ghi rõ phần dữ liệu thiếu khi đối chiếu"
+          }
+        ]
+      },
+      "status": "published"
+    },
+    {
+      "slug": "tu-vi-w210-tq-03-nu-menh-khao-chung-651",
+      "kind": "PRINCIPLE",
+      "school": "tu_vi",
+      "title_vi": "Mười sáu tinh án Q.585, khảo chứng án 651 và năm cách cục nữ mệnh đặc sắc",
+      "title_zh": "鄭氏星案二與女命星局考證",
+      "cts_urn": "urn:yi:repo:data/restored_books/tu-vi-truong-qua-tinh-tong-trinh-do-tinh-an-q584-585-pd/content.md:L55-L61",
+      "primary_source_url": "https://github.com/ozvietnam/yi-chronos/blob/main/data/restored_books/tu-vi-truong-qua-tinh-tong-trinh-do-tinh-an-q584-585-pd/content.md",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "root_principle_id": "ROOT_D12_MOD60",
+      "root_relation": "DONG_DANG",
+      "rhetoric_operators": [
+        "CU_DAU_DA_NGHIA",
+        "TA_TUONG_NGON_LY"
+      ],
+      "source_quote_zh": "",
+      "summary_vi": "Mười sáu hồ sơ cuối cùng của Trịnh Thị Tinh Án Nhị trong Q.585 (dòng 8–280 gốc, đủ 16 đồ hình còn ảnh từ 644 đến 659) kết hợp lời khuyên giữ nền (Án 645 chờ qua Vị Thổ, Án 654 giữ ba chữ Trung – Thận – Cần) với 1 mục Khảo Chứng duy nhất của cả hai quyển tại dòng 157 gốc (ngay cuối Án 651, trước Án 652 ở dòng 160–161 gốc). Đặc biệt, năm hồ sơ nữ mệnh (Án 655–659, dòng 216–280 gốc) nêu các cách cục cao như Chu Tước Bổng Ngự & Nhất Tự Liên Châu, Thất Chính Liên Châu Củng Mệnh (chứa chữ biến thể Mở rộng B), Phu Cung Giáp Quý Triều Thiên, Thất Chính Thuận Hành và Hỏa Nguyệt Giao Huy.",
+      "source_note_vi": "Đối chiếu content.md:L55-L61 (Q.585 dòng 8–280 gốc: Án 644–650 dòng 8–137 gốc, Án 651–654 dòng 138–209 gốc kèm 1 mục Khảo Chứng dòng 157 gốc trước Án 652 dòng 160–161 gốc, và cụm nữ mệnh Án 655–659 dòng 216–280 gốc; biến thể chữ Di Mở rộng B ghi ở dòng 234 gốc theo L25).",
+      "author_context": {
+        "era_vi": "Triều Nguyên – Thanh hiệu đính (Khâm Định Cổ Kim Đồ Thư Tập Thành · Quyển 585)",
+        "authors_vi": "Trịnh Hy Thành (soạn chính) và ban tổng toản Cổ Kim Đồ Thư Tập Thành (chú 1 mục Khảo Chứng)",
+        "foundational_axioms_vi": "Đánh giá nữ mệnh theo cùng kỷ luật tinh bàn như nam mệnh (tụ hội độ chủ, cung chủ, quan tinh, phúc tinh tại Ly Minh hoặc củng Mệnh), đồng thời tách bạch phần thuận và phần khuyết thay vì tô hồng toàn diện.",
+        "polemical_target_vi": "Chỉnh lại định kiến đọc mờ nhạt nữ mệnh và tránh nhầm lẫn rằng thượng cách không kèm bất kỳ điểm khuyết nào ở từng cung riêng."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "考證",
+          "han_thuong": "古籍校勘",
+          "viet_han_viet": "Khảo chứng",
+          "viet_giai_nghia": "Mục chú đính chính cổ bản duy nhất trong cả bộ Q.584–585, nằm tại Q.585 dòng 157 gốc ngay cuối Án 651."
+        },
+        {
+          "han_co": "一字連珠",
+          "han_thuong": "諸星聚於離明",
+          "viet_han_viet": "Nhất Tự Liên Châu",
+          "viet_giai_nghia": "Cách cục nữ mệnh Án 655 khi Độ Chủ, Cung Chủ, Quan Tinh và Phúc Tinh tụ hội cùng khu vực Ly Minh."
+        },
+        {
+          "han_co": "七政連珠",
+          "han_thuong": "眾星拱命",
+          "viet_han_viet": "Thất Chính Liên Châu",
+          "viet_giai_nghia": "Cách cục nữ mệnh Án 656 củng chiếu cung Mệnh; trong hồ sơ này có xuất hiện biến thể chữ Di Mở rộng B."
+        },
+        {
+          "han_co": "火月交輝",
+          "han_thuong": "夜生火勝",
+          "viet_han_viet": "Hỏa Nguyệt Giao Huy",
+          "viet_giai_nghia": "Cách cục nữ mệnh Án 659 sinh đêm Hỏa thắng, mô tả nhịp hậu vận ổn định và nổi trội hơn tiền vận."
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "TA_TUONG_NGON_LY",
+          "han_snippet": "Phi vân kiến nhật",
+          "implicit_premise_vi": "Ví giai đoạn chuyển vận Án 644 (33–34 nhập Dần) như mây tan thấy nắng sau tiết khí bị tiết giảm.",
+          "modern_meaning_vi": "Quá trình tích lũy bền bỉ qua giai đoạn chậm giúp đón đúng thời điểm mở rộng quyền hạn và nguồn lực."
+        },
+        {
+          "operator": "CU_DAU_DA_NGHIA",
+          "han_snippet": "dùng ba chữ Trung – Thận – Cần giữ vẹn phúc lộc",
+          "implicit_premise_vi": "Ở Án 654, lời phê nối tính khí bộc trực với nguyên tắc ứng xử tiết chế để bảo toàn nền tảng dài hạn.",
+          "modern_meaning_vi": "Đặc điểm tính cách mạnh luôn cần quy tắc kỷ luật đi kèm để duy trì cân bằng quan hệ."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Các trường hợp nữ mệnh Án 655–659 và chú thích Khảo Chứng 651 là dữ liệu lịch sử về cách đọc tinh bàn thời Nguyên – Thanh; không dùng để định kiến giới, gán vai trò gia đình cứng nhắc hay suy đoán đường con cái của người thật.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-tvw210-03-q",
+          "claim_type": "QUESTION",
+          "school": "tu_vi",
+          "statement_vi": "Phần hai Trịnh Thị Tinh Án (Q.585) đóng góp điểm mới gì về khảo chứng văn bản và phương pháp đọc nữ mệnh?",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-tvw210-03-c",
+          "claim_type": "CLAIM",
+          "school": "tu_vi",
+          "statement_vi": "Q.585 bảo lưu trọn vẹn 16 đồ hình (644–659), ghi nhận 1 mục Khảo Chứng duy nhất ở dòng 157 gốc cuối Án 651 và trình bày 5 hồ sơ nữ mệnh cấu trúc cao (Án 655–659) vẫn phân tách rõ mặt mạnh với cung bị sát.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-tvw210-03-e",
+          "claim_type": "EVIDENCE",
+          "school": "tu_vi",
+          "statement_vi": "content.md:L55-L61 ghi rõ Q.585 dòng 8–280 gốc gồm Án 644–650 (Lộc tọa Đẩu Tiêu, Quốc Ấn Lâm Quan), Án 651 sinh giờ Dậu kèm Khảo Chứng dòng 157 gốc trước Án 652 dòng 160–161 gốc, Án 654 (Trung – Thận – Cần) và 5 án nữ mệnh 655–659 dòng 216–280 gốc.",
+          "source_urn": "urn:yi:repo:data/restored_books/tu-vi-truong-qua-tinh-tong-trinh-do-tinh-an-q584-585-pd/content.md:L55-L61",
+          "source_quote_zh": "",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-tvw210-03-ctr",
+          "claim_type": "COUNTER",
+          "school": "tu_vi",
+          "statement_vi": "Không nên đồng nhất một thượng cách hội cát (như Án 658 Thất Chính Thuận Hành) với sự hoàn hảo trên mọi cung, vì chính hồ sơ cổ vẫn chỉ ra điểm Âm Dương tọa Sát cần đọc riêng.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-tvw210-03-rev",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "tu_vi",
+          "statement_vi": "Đảo chiều thực hành: dù tam phương hội cát, nếu sát kỵ chồng lấn thì phải tách từng cung đánh giá độc lập; ngược lại, khi vận hạn bấp bênh nhưng giữ được yếu tố giữ nền (trong Q.585 như Quốc Ấn Lâm Quan tại Án 644 hoặc Lộc tọa Đẩu Tiêu tại Án 645; ánh xạ sang biến Tử Vi co_loc_ton_giu_nen), cấu trúc ổn định được bảo toàn qua giai đoạn chuyển tiếp.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-tvw210-03-e",
+          "to_claim_id": "clm-tvw210-03-c",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Dẫn trực tiếp danh mục Án 644–659 và vị trí Khảo Chứng 651 tại content.md:L55-L61."
+        },
+        {
+          "from_claim_id": "clm-tvw210-03-c",
+          "to_claim_id": "clm-tvw210-03-q",
+          "relation": "QUALIFIES",
+          "rationale_vi": "Làm rõ cả giá trị khảo đính lẫn chuẩn phân tích nữ mệnh trong Q.585."
+        },
+        {
+          "from_claim_id": "clm-tvw210-03-ctr",
+          "to_claim_id": "clm-tvw210-03-c",
+          "relation": "OPPOSES",
+          "rationale_vi": "Ngăn lối suy diễn một cách cục hội cát là thuận lợi ở mọi khía cạnh."
+        },
+        {
+          "from_claim_id": "clm-tvw210-03-rev",
+          "to_claim_id": "clm-tvw210-03-c",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Nêu rõ biên đảo chiều khi sát kỵ chồng lấn hoặc có trụ giữ nền."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "ROOT_BRANCH_FLOW",
+        "title_vi": "Cấu trúc Q.585 từ giữ nền tới nữ mệnh đa trục",
+        "source_image_vi": "Giữ nền 644–654 → Khảo chứng 651 → Nữ mệnh 655–659 → Đọc tách cung",
+        "nodes": [
+          {
+            "label_vi": "Án 644 · 654",
+            "role": "Quốc Ấn · Trung Thận Cần"
+          },
+          {
+            "label_vi": "Khảo chứng 651",
+            "role": "Q.585 dòng 157 gốc"
+          },
+          {
+            "label_vi": "Nữ mệnh 655–659",
+            "role": "Liên Châu · Giao Huy"
+          },
+          {
+            "label_vi": "Tách ưu · khuyết",
+            "role": "Hội cát vẫn soi sát kỵ"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 1,
+            "label_vi": "chốt đính chính"
+          },
+          {
+            "from": 1,
+            "to": 2,
+            "label_vi": "mở rộng nữ mệnh"
+          },
+          {
+            "from": 2,
+            "to": 3,
+            "label_vi": "kiểm sát từng cung"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient": "Mục Khảo Chứng dòng 157 gốc",
+            "modern": "Ghi vết hiệu đính trực tiếp tại nguồn"
+          },
+          {
+            "ancient": "Thượng cách có Âm Dương tọa Sát",
+            "modern": "Đánh giá đa chiều không gom một điểm"
+          }
+        ]
+      },
+      "status": "published"
+    },
+    {
+      "slug": "tu-vi-w210-tq-04-do-toan-thi-phan-lien-thong-tu-vi",
+      "kind": "PRINCIPLE",
+      "school": "tu_vi",
+      "title_vi": "Hai mươi bài thi phán thất ngôn Đỗ Toàn (Thành Hóa) và cầu nối sang Tử Vi Đẩu Số",
+      "title_zh": "杜氏星案七言詩判與斗數淵源",
+      "cts_urn": "urn:yi:repo:data/restored_books/tu-vi-truong-qua-tinh-tong-trinh-do-tinh-an-q584-585-pd/content.md:L67-L96",
+      "primary_source_url": "https://github.com/ozvietnam/yi-chronos/blob/main/data/restored_books/tu-vi-truong-qua-tinh-tong-trinh-do-tinh-an-q584-585-pd/content.md",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "root_principle_id": "ROOT_D12_MOD60",
+      "root_relation": "DONG_DANG",
+      "rhetoric_operators": [
+        "CU_DAU_DA_NGHIA",
+        "TA_TUONG_NGON_LY"
+      ],
+      "source_quote_zh": "",
+      "summary_vi": "Từ dòng 281 đến 402 gốc của Q.585 là Đỗ Thị Tinh Án mở bằng tiểu dẫn Vị Sùng (dòng 282 gốc) về Đỗ Toàn người Quát Thương (Chiết Giang), nổi danh thời Minh Thành Hóa (1465–1487) ở đất Vĩnh Gia. Khác với tản văn kèm đồ hình của Trịnh Hy Thành, Đỗ Toàn nén cả cách cục và hạn vận vào 20 bài thơ 7 chữ gieo vần (mỗi bài 6–16 câu, không kèm đồ hình), giữ dấu lỗi khắc bản ở Bài 5 (chữ Khuyết hoặc Quyết) và Bài 15 dòng 374 gốc (chữ Tây khắc nhầm từ chữ Tứ). Ba trục kỹ thuật — tách Cung Chủ và Độ Chủ, phân biệt sinh ngày hay sinh đêm, cùng văn thể thi phán trước bản La Hồng Tiên (1550) chưa đầy một thế kỷ — nối thẳng sang Tử Vi Đẩu Số Toàn Thư.",
+      "source_note_vi": "Đối chiếu content.md:L67-L96 (Q.585 dòng 281–402 gốc: tiểu dẫn Vị Sùng dòng 282 gốc, Bài 1–5 dòng 283–313 gốc, Bài 6–10 dòng 314–343 gốc, Bài 11–20 dòng 344–402 gốc, ghi chú lỗi khắc Bài 15 dòng 374 gốc; phần liên thông với Tử Vi Đẩu Số Toàn Thư năm 1550 gồm Cốt Tủy Phú, Thái Vi Phú, Hình Tính Phú). Toàn bộ Q.584–585 khép kín 3 tầng Lý Thuyết Q.1–16 · Ngũ Tinh Ca Quyết Q.586–590 · 60 Tinh Án (content.md:L119-L122).",
+      "author_context": {
+        "era_vi": "Minh Thành Hóa (1465–1487), trước Tử Vi Đẩu Số Toàn Thư (1550) chưa đầy một thế kỷ",
+        "authors_vi": "Đỗ Toàn (người Quát Thương, Chiết Giang · Vị Sùng kết tập từ bản chép gần hơn hai mươi chương)",
+        "foundational_axioms_vi": "Tóm lược toàn bộ tương tác cung, độ, Ân tinh và nhịp chuyển hạn vào khẩu quyết thơ thất ngôn; song song phân tách ngôi cung (Cung Chủ) với độ tú (Độ Chủ) và đối chiếu biến số sinh ngày hay sinh đêm.",
+        "polemical_target_vi": "Cảnh báo việc đọc văn bản khắc cổ thiếu kiểm chứng dị tự (Bài 5 chữ Khuyết/Quyết, Bài 15 dòng 374 gốc chữ Tây/Tứ) và xóa nhòa ranh giới lịch sử giữa Thất Chính Tứ Dư với Đẩu Số."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "杜氏星案",
+          "han_thuong": "明成化七言詩",
+          "viet_han_viet": "Đỗ Thị Tinh Án",
+          "viet_giai_nghia": "Hai mươi bài thi phán bảy chữ (mỗi bài 6–16 câu, không kèm đồ hình) của Đỗ Toàn thời Minh Thành Hóa (1465–1487)."
+        },
+        {
+          "han_co": "恩星",
+          "han_thuong": "化凶為吉",
+          "viet_han_viet": "Ân tinh",
+          "viet_giai_nghia": "Sao sinh trợ giữ vai trò giải áp lực: Bài 11 nêu Âm Dương giáp Ân tinh, Bài 20 chốt quy luật Ân tinh hóa hung thành cát."
+        },
+        {
+          "han_co": "宮主與度主",
+          "han_thuong": "宮位與宿度",
+          "viet_han_viet": "Cung chủ dữ độ chủ",
+          "viet_giai_nghia": "Cặp tọa độ tách biệt ngôi 12 cung (gần Đại Vận Tử Vi) và hành độ 28 tú, giúp giải thích ca cùng cung khác độ."
+        },
+        {
+          "han_co": "老蚌明珠",
+          "han_thuong": "晚年得子",
+          "viet_han_viet": "Lão bạng minh châu",
+          "viet_giai_nghia": "Điển tích trong Bài 9 Đỗ Toàn dùng để ví việc kết hôn lại và đón con muộn ở chặng sau tuổi trung niên."
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "TA_TUONG_NGON_LY",
+          "han_snippet": "ví mỗi bài thơ phán như gỗ kỳ tử bách nam làm cột kèo đại hạ",
+          "implicit_premise_vi": "Lời tiểu dẫn của Vị Sùng xem mỗi bài thơ ngắn là bộ khung nén chứa trọn phương pháp đọc tinh bàn.",
+          "modern_meaning_vi": "Khẩu quyết ngắn gọn hữu ích cho việc nhớ cấu trúc nhưng cần đọc kèm văn cảnh và kiểm chứng dị tự."
+        },
+        {
+          "operator": "CU_DAU_DA_NGHIA",
+          "han_snippet": "tứ thập tam tây ngũ — chữ Tây khắc nhầm từ chữ Tứ",
+          "implicit_premise_vi": "Một lỗi khắc duy nhất ở dòng 374 gốc trong Bài 15 có thể làm sai lệch hoàn toàn mốc năm được trích đọc.",
+          "modern_meaning_vi": "Mọi dữ liệu cổ bản khi chuyển thành luật số hóa phải giữ ghi chú đính chính văn bản học."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Hai mươi bài thi phán thất ngôn Đỗ Toàn và phép liên thông lịch sử sang Tử Vi Đẩu Số (1550) là đối tượng nghiên cứu văn học – lịch sử thuật số; không sử dụng để dự báo vận mệnh, tuổi thọ hay ra quyết định đời sống cá nhân.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-tvw210-04-q",
+          "claim_type": "QUESTION",
+          "school": "tu_vi",
+          "statement_vi": "Văn thể thi phán Đỗ Toàn khác gì tản văn Trịnh Hy Thành và liên thông với Tử Vi Đẩu Số qua những mắt xích kỹ thuật nào?",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-tvw210-04-c",
+          "claim_type": "CLAIM",
+          "school": "tu_vi",
+          "statement_vi": "Đỗ Toàn nén logic cung – độ – Ân tinh vào 20 bài thơ 7 chữ dễ ghi nhớ, tạo cầu nối trực tiếp sang các bài phú Đẩu Số (1550) qua ba trục: tách Cung Chủ với Độ Chủ, nguyên lý sinh ngày hay sinh đêm và văn thể khẩu quyết thất ngôn.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-tvw210-04-e",
+          "claim_type": "EVIDENCE",
+          "school": "tu_vi",
+          "statement_vi": "content.md:L67-L96 ghi rõ tiểu dẫn Vị Sùng (dòng 282 gốc), 20 bài thi phán dài 6–16 câu không kèm đồ hình (dòng 283–402 gốc), lỗi khắc chữ Khuyết/Quyết ở Bài 5 và chữ Tây/Tứ ở Bài 15 dòng 374 gốc, cùng mối liên hệ trước bản La Hồng Tiên (1550) chưa đầy một thế kỷ.",
+          "source_urn": "urn:yi:repo:data/restored_books/tu-vi-truong-qua-tinh-tong-trinh-do-tinh-an-q584-585-pd/content.md:L67-L96",
+          "source_quote_zh": "",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-tvw210-04-ctr",
+          "claim_type": "COUNTER",
+          "school": "tu_vi",
+          "statement_vi": "Vì 20 bài thơ Đỗ Toàn không chép kèm đồ hình lá số gốc và chứa lỗi khắc bản, không thể tách một câu thơ rời ra làm quy luật phổ quát hay đồng nhất hoàn toàn Thất Chính Tứ Dư với Đẩu Số.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-tvw210-04-rev",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "tu_vi",
+          "statement_vi": "Đảo chiều thực hành: dù thi phán nêu tình huống gặp sát tinh hoặc tương hình (như Bài 16 Kim Mộc tương hình), khi xuất hiện cát hóa hoặc Ân tinh nâng đỡ (như Bột giải ở Bài 16, Ân tinh hóa hung thành cát ở Bài 20), cách đọc chuyển sang thế cân bằng hơn.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-tvw210-04-e",
+          "to_claim_id": "clm-tvw210-04-c",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Chứng cứ trực tiếp từ Q.585 dòng 281–402 gốc và phân tích liên thông ở content.md:L67-L96."
+        },
+        {
+          "from_claim_id": "clm-tvw210-04-c",
+          "to_claim_id": "clm-tvw210-04-q",
+          "relation": "QUALIFIES",
+          "rationale_vi": "So sánh trực diện hai văn thể và nêu rõ ba cầu nối sang Tử Vi Đẩu Số."
+        },
+        {
+          "from_claim_id": "clm-tvw210-04-ctr",
+          "to_claim_id": "clm-tvw210-04-c",
+          "relation": "OPPOSES",
+          "rationale_vi": "Nhắc giới hạn thiếu đồ hình và lỗi khắc bản trong bản thi phán."
+        },
+        {
+          "from_claim_id": "clm-tvw210-04-rev",
+          "to_claim_id": "clm-tvw210-04-c",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Đánh dấu cơ chế cát hóa từ Ân tinh và Bột trong Bài 16 và Bài 20."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "ROOT_BRANCH_FLOW",
+        "title_vi": "Cầu nối lịch sử từ Đỗ Toàn (1465–1487) sang phú Đẩu Số (1550)",
+        "source_image_vi": "Thi phán 7 chữ → Tách Cung · Độ → Ngày · Đêm → Phú Đẩu Số",
+        "nodes": [
+          {
+            "label_vi": "Đỗ Toàn · 20 bài",
+            "role": "Thành Hóa 1465–1487"
+          },
+          {
+            "label_vi": "Cung chủ · Độ chủ",
+            "role": "12 cung · 28 tú"
+          },
+          {
+            "label_vi": "Ngày · Đêm · Ân tinh",
+            "role": "Miếu hãm · Hóa giải"
+          },
+          {
+            "label_vi": "Toàn Thư · 1550",
+            "role": "Cốt Tủy · Thái Vi · Hình Tính"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 1,
+            "label_vi": "chuyển hóa tọa độ"
+          },
+          {
+            "from": 1,
+            "to": 2,
+            "label_vi": "cân bằng sáng tối"
+          },
+          {
+            "from": 2,
+            "to": 3,
+            "label_vi": "kết tinh thành phú"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient": "Đỗ Thị Tinh Án (6–16 câu thơ)",
+            "modern": "Khẩu quyết nén logic dễ kiểm toán dị tự"
+          },
+          {
+            "ancient": "Lỗi khắc Bài 5 · Bài 15 dòng 374 gốc",
+            "modern": "Lưu ghi chú hiệu đính trước khi mã hóa"
+          }
+        ]
+      },
+      "status": "published"
+    }
+  ],
+  "rule_cards": [
+    {
+      "card_id": "card-tv-w210-01",
+      "monograph_slug": "tu-vi-w210-tq-01-cau-truc-4-tang",
+      "school": "tu_vi",
+      "cts_urn": "urn:yi:repo:data/restored_books/tu-vi-truong-qua-tinh-tong-trinh-do-tinh-an-q584-585-pd/content.md:L22-L25",
+      "root_principle_id": "ROOT_D12_MOD60",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "EQ",
+        "field": "dao_han_sat",
+        "value": true
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "van_han_nang_do",
+        "value": true
+      },
+      "primary_statement_vi": "Trong khung bốn tầng của Trịnh Thị Tinh Án (tựa Lục Vị Q.584 dòng 11 gốc), khi gặp đảo hạn sát (như lưu sát Dương Nhẫn, Thiên Hùng, Địa Thư, Phi Liêm), văn bản cổ khuyến nghị đọc đủ cả đại cục, lục thân 12 cung (gồm cung Cộng sự), hành độ 28 tú và giữ nhịp bảo thân.",
+      "reversed_statement_vi": "Khi vận hạn có lực nâng đỡ thuận chiều qua cả cung lẫn 28 tú, trọng tâm phân tích chuyển từ phòng vệ lưu sát sang duy trì nếp thanh – thận – cần và giữ sự ổn định dài hạn.",
+      "why_root_vi": "Chu kỳ hạn vận đi theo cung và độ tú cần được rà đủ bốn tầng để tránh kết luận phiến diện khi xuất hiện sát tinh lưu chuyển.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "w210-01-nen",
+          "label_vi": "Gặp đảo hạn sát và chưa có vận hạn nâng đỡ",
+          "facts": {
+            "dao_han_sat": true,
+            "van_han_nang_do": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "w210-01-dao",
+          "label_vi": "Gặp đảo hạn sát nhưng đồng thời có vận hạn nâng đỡ",
+          "facts": {
+            "dao_han_sat": true,
+            "van_han_nang_do": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-tv-w210-02",
+      "monograph_slug": "tu-vi-w210-tq-02-ngay-dem-va-nhat-nguyet-nghich-the",
+      "school": "tu_vi",
+      "cts_urn": "urn:yi:repo:data/restored_books/tu-vi-truong-qua-tinh-tong-trinh-do-tinh-an-q584-585-pd/content.md:L35-L37",
+      "root_principle_id": "ROOT_D12_MOD60",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "EQ",
+        "field": "nhat_nguyet_phan_boi",
+        "value": true
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "co_phuc_am_lam_chieu",
+        "value": true
+      },
+      "primary_statement_vi": "Tại Q.584 Án 620–631 (dòng 12–253 gốc), khi Nhật Nguyệt lệch thế hoặc kém sáng theo điều kiện sinh ngày hay sinh đêm (như Án 620 và Án 623 có Hỏa trợ Nguyệt; riêng Án 623 dặn giữ ba chữ liêm, thận, cần), lời phê cổ lưu ý độ chênh nội lực để thận trọng hơn.",
+      "reversed_statement_vi": "Khi có phúc ấm lâm chiếu hoặc trợ quang đúng thời điểm ngày hay đêm (tương tự Hỏa sinh đêm tại Án 622 hoặc Nguyệt sáng đêm Sửu tại Án 624; Án 620 và Án 623 có Hỏa trợ Nguyệt), thế cục nghịch được cân bằng lại thay vì đánh giá một chiều bất lợi.",
+      "why_root_vi": "Sức biểu đạt của sao phụ thuộc trực tiếp vào bối cảnh ngày đêm và sự chiếu trợ từ cung phúc.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "w210-02-nen",
+          "label_vi": "Nhật Nguyệt phản bối và không có phúc ấm lâm chiếu",
+          "facts": {
+            "nhat_nguyet_phan_boi": true,
+            "co_phuc_am_lam_chieu": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "w210-02-dao",
+          "label_vi": "Nhật Nguyệt phản bối nhưng có phúc ấm lâm chiếu",
+          "facts": {
+            "nhat_nguyet_phan_boi": true,
+            "co_phuc_am_lam_chieu": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-tv-w210-03",
+      "monograph_slug": "tu-vi-w210-tq-02-ngay-dem-va-nhat-nguyet-nghich-the",
+      "school": "tu_vi",
+      "cts_urn": "urn:yi:repo:data/restored_books/tu-vi-truong-qua-tinh-tong-trinh-do-tinh-an-q584-585-pd/content.md:L47-L49",
+      "root_principle_id": "ROOT_D12_MOD60",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "EQ",
+        "field": "sat_tinh_dong_cung",
+        "value": true
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "co_de_phuc_che_ngu",
+        "value": true
+      },
+      "primary_statement_vi": "Nửa sau Q.584 (Án 632–643, dòng 254–446 gốc) ghi nhận khi sát tinh hoặc dư tinh đồng cung giao cắt mạnh với Mệnh – Hạn, lời phê cổ khuyên biết tiến phải biết lui (Án 632) và xác minh ranh giới 4 khắc giờ Tý (Án 640).",
+      "reversed_statement_vi": "Khi có thế đế phúc chế ngự hoặc Phúc Hỏa đối cung trợ quang (tương tự mô thức Thái Âm Bão Quỷ ở Án 643), áp lực sát tinh đồng cung được điều tiết về trạng thái ổn định hơn.",
+      "why_root_vi": "Không thể xét sát tinh đồng cung tách khỏi lực chế ngự của phúc tinh và độ chính xác của ranh giới ngày sinh.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "w210-03-nen",
+          "label_vi": "Sát tinh đồng cung và thiếu đế phúc chế ngự",
+          "facts": {
+            "sat_tinh_dong_cung": true,
+            "co_de_phuc_che_ngu": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "w210-03-dao",
+          "label_vi": "Sát tinh đồng cung nhưng có đế phúc chế ngự",
+          "facts": {
+            "sat_tinh_dong_cung": true,
+            "co_de_phuc_che_ngu": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-tv-w210-04",
+      "monograph_slug": "tu-vi-w210-tq-03-nu-menh-khao-chung-651",
+      "school": "tu_vi",
+      "cts_urn": "urn:yi:repo:data/restored_books/tu-vi-truong-qua-tinh-tong-trinh-do-tinh-an-q584-585-pd/content.md:L59-L60",
+      "root_principle_id": "ROOT_D12_MOD60",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "EQ",
+        "field": "van_han_bap_benh",
+        "value": true
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "co_loc_ton_giu_nen",
+        "value": true
+      },
+      "primary_statement_vi": "Các hồ sơ Q.585 (Án 645, 650, 654; kèm 1 mục Khảo Chứng ở dòng 157 gốc cuối Án 651) chỉ ra rằng khi vận hạn bấp bênh qua chặng chuyển cung, lời phê cổ thiên về bền chí giữ nhịp (như Trung – Thận – Cần ở Án 654) và chờ đúng tiết độ.",
+      "reversed_statement_vi": "Khi cấu trúc có yếu tố giữ nền tương tự Lộc Tồn hoặc Quốc Ấn Lâm Quan tại Án 644, nhịp vận hành giữ được độ vững chắc hơn trong giai đoạn biến động.",
+      "why_root_vi": "Cơ chế giữ nền quyết định khả năng đứng vững khi vận hạn chuyển giao qua các cung yếu.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "w210-04-nen",
+          "label_vi": "Vận hạn bấp bênh và thiếu yếu tố Lộc Tồn giữ nền",
+          "facts": {
+            "van_han_bap_benh": true,
+            "co_loc_ton_giu_nen": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "w210-04-dao",
+          "label_vi": "Vận hạn bấp bênh nhưng có Lộc Tồn giữ nền",
+          "facts": {
+            "van_han_bap_benh": true,
+            "co_loc_ton_giu_nen": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-tv-w210-05",
+      "monograph_slug": "tu-vi-w210-tq-03-nu-menh-khao-chung-651",
+      "school": "tu_vi",
+      "cts_urn": "urn:yi:repo:data/restored_books/tu-vi-truong-qua-tinh-tong-trinh-do-tinh-an-q584-585-pd/content.md:L60-L61",
+      "root_principle_id": "ROOT_D12_MOD60",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "EQ",
+        "field": "tam_phuong_hoi_cat",
+        "value": true
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "sat_ky_chong_lan",
+        "value": true
+      },
+      "primary_statement_vi": "Năm tinh án nữ mệnh Q.585 (Án 655–659, dòng 216–280 gốc) cho thấy khi tam phương hội tụ tinh tú củng Mệnh (như Nhất Tự Liên Châu, Thất Chính Liên Châu Củng Mệnh, Hỏa Nguyệt Giao Huy), hồ sơ cổ ghi nhận thế chủ động điều phối nổi bật.",
+      "reversed_statement_vi": "Khi sát kỵ chồng lấn trong cùng một thượng cách (như trường hợp Âm Dương tọa Sát tại Án 658), phép đọc phải tách bạch từng cung để ghi nhận rõ cả phần khuyết thay vì đánh giá thuận lợi đồng loạt.",
+      "why_root_vi": "Hội cát ở tam phương tạo lợi thế tổng thể nhưng không triệt tiêu hoàn toàn điểm sát kỵ ở từng cung chuyên biệt.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "w210-05-nen",
+          "label_vi": "Tam phương hội cát và không có sát kỵ chồng lấn",
+          "facts": {
+            "tam_phuong_hoi_cat": true,
+            "sat_ky_chong_lan": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "w210-05-dao",
+          "label_vi": "Tam phương hội cát nhưng có sát kỵ chồng lấn",
+          "facts": {
+            "tam_phuong_hoi_cat": true,
+            "sat_ky_chong_lan": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-tv-w210-06",
+      "monograph_slug": "tu-vi-w210-tq-04-do-toan-thi-phan-lien-thong-tu-vi",
+      "school": "tu_vi",
+      "cts_urn": "urn:yi:repo:data/restored_books/tu-vi-truong-qua-tinh-tong-trinh-do-tinh-an-q584-585-pd/content.md:L82-L84",
+      "root_principle_id": "ROOT_D12_MOD60",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "EQ",
+        "field": "gap_sat_tinh_hoac_sang_tao",
+        "value": true
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "co_cat_hoa_nang_do",
+        "value": true
+      },
+      "primary_statement_vi": "Trong 20 bài thi phán Đỗ Toàn (Q.585 dòng 283–402 gốc, Minh Thành Hóa 1465–1487), các trường hợp gặp sát tinh hay thế tương hình (như Bài 4 Cô Dương, Bài 10 Thủy u ám, Bài 16 Kim Mộc tương hình; ánh xạ Tử Vi yêu cầu Không Vong đồng cung Kình/Đà/Hỏa/Linh tại Mệnh hoặc biến sáng tạo tường minh) được đọc cẩn trọng kèm kiểm dị tự khắc bản (Bài 5 chữ Khuyết/Quyết, Bài 15 dòng 374 gốc chữ Tây/Tứ).",
+      "reversed_statement_vi": "Khi có cát hóa hoặc Ân tinh nâng đỡ (như Bài 11 Âm Dương giáp Ân tinh, Bài 16 nhờ Bột giải, Bài 20 Ân tinh hóa hung thành cát), cách đọc thi phán chuyển sang chiều cân bằng hơn.",
+      "why_root_vi": "Thi phán thất ngôn thiếu đồ hình gốc nên càng phải đối chiếu đồng thời cơ chế hóa giải từ Ân tinh và độ chuẩn xác của văn bản.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "w210-06-nen",
+          "label_vi": "Gặp sát tinh hoặc cách sáng tạo mà chưa có cát hóa nâng đỡ",
+          "facts": {
+            "gap_sat_tinh_hoac_sang_tao": true,
+            "co_cat_hoa_nang_do": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "w210-06-dao",
+          "label_vi": "Gặp sát tinh hoặc cách sáng tạo nhưng có cát hóa nâng đỡ",
+          "facts": {
+            "gap_sat_tinh_hoac_sang_tao": true,
+            "co_cat_hoa_nang_do": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    }
+  ]
+}
