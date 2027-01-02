@@ -240,4 +240,33 @@ describe("Astro subpanels 0054 (LifeTimeline, Progressions, SolarReturns)", () =
     expect(sky).toContain(".chart-legend .air { background: var(--astro-air); }");
     expect(sky).toContain(".chart-legend .water { background: var(--astro-water); }");
   });
+
+  it("Ca 410: SolarReturnsPanel.vue không còn font-size < 12px/0.75rem, khóa <small>, .panel-title small & label span", () => {
+    const src = readRel("SolarReturnsPanel.vue");
+    const style = src.slice(src.indexOf("<style"));
+    const template = src.slice(src.indexOf("<template"), src.indexOf("</template>"));
+    const toPx = (v, u) => {
+      const n = Number(v);
+      const unit = u.toLowerCase();
+      if (unit === "px") return n;
+      if (unit === "pt") return (n * 4) / 3;
+      return n * 16;
+    };
+    const sub12 = [];
+    for (const m of `${style}\n${template}`.matchAll(/font-size\s*[:=]\s*["']?([^;"'}\n]+)/gi)) {
+      const raw = m[1].replace(/\s*!important\s*/gi, "").trim();
+      if (/^max\(\s*12px\s*,/i.test(raw)) continue;
+      const plain = raw.match(/^([0-9]*\.?[0-9]+)\s*(px|rem|em|pt)?$/i);
+      const scaled = raw.match(/^calc\(\s*([0-9]*\.?[0-9]+)\s*(px|rem|em|pt)\s*\*\s*var\([^)]+\)\s*\)$/i);
+      if (scaled && toPx(scaled[1], scaled[2]) * 0.9 < 12) sub12.push(raw);
+      else if (plain && toPx(plain[1], plain[2] || "px") < 12) sub12.push(raw);
+    }
+    expect(sub12).toEqual([]);
+    expect(style).toMatch(/\bsmall\s*\{\s*font-size:\s*(12px|0\.75rem)\s*;/);
+    expect(style).toMatch(/\.panel-title\s+small\s*\{\s*font-size:\s*(12px|0\.75rem)\s*;/);
+    expect(style).toMatch(/\.sr-form\s+label\s+span\s*\{\s*font-size:\s*(12px|0\.75rem)\s*;/);
+    expect(style).toMatch(/\.sr-detail\s+\.aspects\s+small\s*\{[^}]*font-size:\s*(12px|0\.75rem)\s*;/);
+    expect(style).toMatch(/\.sr-dual-card\s+\.sr-dual-kicker\s*\{[^}]*font-size:\s*12px\s*;/);
+    expect(src).not.toMatch(/purple|violet|indigo/i);
+  });
 });

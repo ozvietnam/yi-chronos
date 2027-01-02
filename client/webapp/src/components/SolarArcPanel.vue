@@ -174,6 +174,8 @@ function fmtAge(age) {
 
 <style scoped>
 .sa-panel { display: flex; flex-direction: column; gap: 12px; }
+small { font-size: 0.75rem; }
+.panel-title small { font-size: 0.75rem; }
 .sa-note {
   font-size: 0.82rem; color: var(--read-text-dim);
   border-left: 2px solid var(--read-border-strong); padding-left: 10px;
@@ -185,7 +187,8 @@ function fmtAge(age) {
   background: var(--read-overlay-subtle); padding: 10px; border-radius: 8px;
 }
 .sa-form label { display: flex; flex-direction: column; gap: 4px;
-  font-size: 0.74rem; color: var(--read-text-dim); min-width: 0; }
+  font-size: 0.75rem; color: var(--read-text-dim); min-width: 0; }
+.sa-form label span { font-size: 0.75rem; }
 .sa-form input {
   width: 100%; min-width: 0; box-sizing: border-box;
   background: var(--read-overlay-subtle); border: 1px solid var(--read-border);
@@ -196,7 +199,7 @@ function fmtAge(age) {
 .preset-btn {
   background: var(--read-overlay-subtle); border: 1px solid var(--read-border);
   color: var(--read-text-soft); padding: 5px 7px; border-radius: 4px;
-  font-size: 0.72rem; cursor: pointer;
+  font-size: 0.75rem; cursor: pointer;
 }
 .apply-btn {
   background: var(--read-cite-bg); border: 1px solid var(--read-border-strong);
@@ -223,9 +226,9 @@ function fmtAge(age) {
   display: flex; justify-content: space-between; align-items: baseline;
   flex-wrap: wrap; gap: 6px; font-size: 0.86rem;
 }
-.d-date { font-size: 0.74rem; color: var(--read-text-dim); }
+.d-date { font-size: 0.75rem; color: var(--read-text-dim); line-height: 1.4; }
 .d-desc { font-size: 0.78rem; color: var(--read-text-soft); margin: 0; line-height: 1.4; }
-.d-meta { font-size: 0.74rem; color: var(--read-text-dim); margin: 0; }
+.d-meta { font-size: 0.75rem; color: var(--read-text-dim); margin: 0; line-height: 1.4; }
 
 .decade-list { display: flex; flex-direction: column; gap: 3px; }
 .decade-list details {
@@ -243,14 +246,14 @@ function fmtAge(age) {
 }
 .decade-list li {
   display: grid; grid-template-columns: 80px 90px 1fr;
-  gap: 8px; align-items: center;
-  padding: 3px 6px; font-size: 0.74rem;
+  gap: 8px; align-items: center; line-height: 1.4;
+  padding: 3px 6px; font-size: 0.75rem;
   color: var(--read-text-soft); border-radius: 4px; cursor: pointer;
 }
 .decade-list li:hover { background: var(--read-overlay-subtle); }
 .decade-list li.major { background: var(--read-cite-bg); }
 .age { color: var(--read-text-soft); font-weight: 600; }
-.dt { color: var(--read-text-dim); font-family: ui-monospace, monospace; font-size: 0.7rem; }
+.dt { color: var(--read-text-dim); font-family: ui-monospace, monospace; font-size: 0.75rem; }
 .lb b { color: var(--read-han); font-weight: 600; }
 
 .empty-hint {
@@ -262,6 +265,9 @@ function fmtAge(age) {
   .sa-loc { grid-template-columns: 1fr; gap: 8px; }
   .sa-form input { width: 100%; min-width: 0; min-height: 44px; box-sizing: border-box; }
   .sa-presets { flex-wrap: wrap; }
-  .preset-btn, .apply-btn { min-height: 44px; }
+  .preset-btn, .apply-btn, .f-btn { min-height: 44px; }
+  .decade-list summary { min-height: 44px; padding: 12px 9px; line-height: 1.4; box-sizing: border-box; }
+  .decade-list li { display: flex; flex-wrap: wrap; gap: 2px 8px; min-height: 44px; align-items: center; }
+  .decade-list li .lb { flex-basis: 100%; }
 }
 </style>

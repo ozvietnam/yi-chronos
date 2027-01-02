@@ -394,6 +394,7 @@ useActivePersonBirth(birthSolar, { onReady: loadSnapshot });
   border-radius: 8px;
   margin: 0.5rem 0;
 }
+small { font-size: 0.75rem; }
 .lvd-head h3 { margin: 0; color: var(--read-han); font-size: 1.05rem; }
 .lvd-subtitle {
   color: var(--read-text-dim); font-style: italic; font-size: 0.85rem;
@@ -472,19 +473,20 @@ useActivePersonBirth(birthSolar, { onReady: loadSnapshot });
   border-color: var(--read-border);
   transform: translateY(-1px);
 }
-.vong-header { display: flex; justify-content: space-between; align-items: baseline; }
+.vong-header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.2rem 0.5rem; }
 .vong-label { font-weight: 600; font-size: 0.85rem; }
-.vong-doi-moi { font-size: 0.65rem; color: var(--read-text-faint); font-style: italic; text-align: right; }
+.vong-doi-moi { font-size: 0.75rem; color: var(--read-text-faint); font-style: italic; text-align: right; line-height: 1.35; }
 .vong-svg { text-align: center; margin: 0.2rem 0; }
 .vong-name { color: var(--read-han); font-size: 0.95rem; text-align: center; font-weight: 600; }
 .vong-meta { font-size: 0.78rem; color: var(--read-text-soft); text-align: center; }
 .vong-bien-ho {
-  display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--read-text-dim);
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.2rem 0.5rem;
+  font-size: 0.75rem; color: var(--read-text-dim); line-height: 1.4;
   margin-top: 0.2rem;
 }
 .vong-bien-ho code {
   background: var(--read-cite-bg); padding: 1px 4px; border-radius: 3px;
-  color: var(--read-heading, #f3e6c8); font-size: 0.7rem;
+  color: var(--read-heading, #f3e6c8); font-size: 0.75rem;
 }
 .vong-paradigm { margin-top: 0.3rem; font-size: 0.78rem; }
 .vong-paradigm summary { color: var(--read-text-dim); cursor: pointer; font-size: 0.75rem; }
@@ -493,7 +495,7 @@ useActivePersonBirth(birthSolar, { onReady: loadSnapshot });
 
 /* CỐT: luận giải Lời Kinh + hào động */
 .vong-struct {
-  text-align: center; font-size: 0.72rem; color: var(--read-text-faint); margin-top: -0.1rem;
+  text-align: center; font-size: 0.75rem; color: var(--read-text-faint); margin-top: -0.1rem;
 }
 .vn-zh { font-size: 0.85rem; color: var(--read-han, #d9b977); margin-left: 0.2rem; }
 .vong-luan {
@@ -519,9 +521,9 @@ useActivePersonBirth(birthSolar, { onReady: loadSnapshot });
 .vong-hao :deep(b) { color: var(--read-han); }
 .vong-hao :deep(i) { color: var(--read-han); }
 .vong-tom { margin-top: 0.4rem; }
-.vong-tom summary { color: var(--read-text-dim); cursor: pointer; font-size: 0.7rem; }
+.vong-tom summary { color: var(--read-text-dim); cursor: pointer; font-size: 0.75rem; line-height: 1.4; }
 .vong-tom .tom-cot { color: var(--read-text-soft); font-size: 0.75rem; margin: 0.3rem 0; line-height: 1.5; }
-.vong-tom .paradigm-line { color: var(--read-text-dim); font-size: 0.72rem; font-style: italic; }
+.vong-tom .paradigm-line { color: var(--read-text-dim); font-size: 0.75rem; font-style: italic; line-height: 1.45; }
 .vong-tom .paradigm-line b { color: var(--read-han); font-style: normal; }
 
 /* TỔNG ĐỌC narrative */
@@ -559,7 +561,7 @@ useActivePersonBirth(birthSolar, { onReady: loadSnapshot });
 }
 .lvd-tong-doc article :deep(li) { margin: 0.2rem 0; }
 
-.lvd-giao-thoa { margin-top: 1.2rem; }
+.lvd-giao-thoa { margin-top: 1.2rem; overflow-x: auto; }
 .lvd-giao-thoa h4 { color: var(--read-han, #d9b977); font-size: 0.95rem; margin: 0 0 0.4rem; }
 .gt-table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
 .gt-table th, .gt-table td {
@@ -568,7 +570,7 @@ useActivePersonBirth(birthSolar, { onReady: loadSnapshot });
 }
 .gt-table th { background: var(--read-cite-bg); color: var(--read-heading, #f3e6c8); }
 .gt-table td { color: var(--read-text-soft); }
-.gt-table small { color: var(--read-text-faint); font-size: 0.72rem; }
+.gt-table small { color: var(--read-text-faint); font-size: 0.75rem; }
 
 .lvd-foot {
   margin-top: 1rem; padding: 0.6rem 0.8rem;
@@ -578,7 +580,7 @@ useActivePersonBirth(birthSolar, { onReady: loadSnapshot });
 }
 .lvd-foot b { color: var(--read-han); }
 .lvd-foot i { color: var(--read-han); }
-.lvd-foot .src { font-size: 0.7rem; color: var(--read-text-faint); margin-top: 0.3rem; }
+.lvd-foot .src { font-size: 0.75rem; color: var(--read-text-faint); margin-top: 0.3rem; line-height: 1.4; }
 .lvd-foot code {
   background: var(--read-cite-bg); padding: 1px 4px; border-radius: 3px;
   color: var(--read-heading, #f3e6c8);
@@ -619,8 +621,9 @@ useActivePersonBirth(birthSolar, { onReady: loadSnapshot });
 .btn-llm:disabled { opacity: 0.6; cursor: wait; }
 .llm-result { margin-top: 0.7rem; }
 .llm-meta {
-  font-size: 0.74rem; color: var(--read-text-dim); padding: 0.3rem 0.5rem;
+  font-size: 0.75rem; color: var(--read-text-dim); padding: 0.3rem 0.5rem;
   background: var(--read-overlay-subtle); border-radius: 4px; margin-bottom: 0.5rem;
+  line-height: 1.4;
 }
 .llm-narrative :deep(h1), .llm-narrative :deep(h2), .llm-narrative :deep(h3) {
   color: var(--read-han); margin: 0.8rem 0 0.4rem;
@@ -659,7 +662,7 @@ useActivePersonBirth(birthSolar, { onReady: loadSnapshot });
 }
 .ldr-close:hover { background: var(--read-surface-elevated); }
 .ldr-title { display: flex; flex-direction: column; line-height: 1.2; }
-.ldr-title small { color: var(--read-han); font-size: 0.72rem; font-style: italic; }
+.ldr-title small { color: var(--read-han); font-size: 0.75rem; font-style: italic; line-height: 1.35; }
 .ldr-title span { color: var(--read-han); font-weight: 600; }
 .ldr-body { flex: 1; overflow-y: auto; padding: 1rem 1.2rem; }
 .ldr-status, .ldr-error { padding: 1rem; text-align: center; color: var(--read-text-dim); }
@@ -689,5 +692,9 @@ useActivePersonBirth(birthSolar, { onReady: loadSnapshot });
   .lvd-calendars { grid-template-columns: 1fr; }
   .cal-grid { grid-template-columns: 1fr; }
   .lvd-drawer { width: 100%; }
+  .form-row input[type=datetime-local] { width: 100%; min-width: 0; min-height: 44px; box-sizing: border-box; }
+  .form-toggle { min-height: 44px; }
+  .btn-load, .btn-llm, .ldr-close { min-height: 44px; }
+  .ldr-body :deep(table) { display: block; overflow-x: auto; }
 }
 </style>
