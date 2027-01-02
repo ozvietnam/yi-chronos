@@ -4,13 +4,14 @@
  * Chỉ gọi `/api/library/restored-books/{book_id}/content` khi người dùng bấm mở.
  * Tuyệt đối không dùng `v-html`; chặn phản hồi về trễ bằng `reqSeq`.
  */
-import { computed, onBeforeUnmount, ref, watch } from "vue";
+import { computed, nextTick, onBeforeUnmount, ref, watch } from "vue";
 import { BookOpen, ChevronLeft, ChevronRight, X } from "lucide-vue-next";
 
 const props = defineProps({
   open: { type: Boolean, default: false },
   title: { type: String, default: "Nguồn sách & trích dẫn gốc" },
   citation: { type: String, default: "" },
+  quoteLabel: { type: String, default: "Trích dẫn gốc" },
   quoteText: { type: String, default: "" },
   bookId: { type: String, default: "" },
   pageHint: { type: Number, default: null },
@@ -19,13 +20,21 @@ const props = defineProps({
 });
 const emit = defineEmits(["close"]);
 
+const closeBtnRef = ref(null);
 const dangTai = ref(false);
 const loi = ref("");
 const thongBaoQuyen = ref("");
 const trangData = ref(null);
 const trangHienTai = ref(null);
+const hetTrang = ref(false);
+const ghiChuFallback = ref("");
 let reqSeq = 0;
 let alive = true;
+let prevFocus = null;
+
+const laCongCong = computed(() =>
+  trangData.value ? Boolean(trangData.value.public_domain) : props.isPd,
+);
 
 const tieuDeSach = computed(() => trangData.value?.title || props.title || "Nguồn sách & trích dẫn gốc");
 
@@ -51,31 +60,57 @@ function xuLyPhim(e) {
   }
 }
 
-async function taiTrang(page = null) {
+async function taiTrang(page = null, { allowFullFallback = false, fromPager = false } = {}) {
   if (!props.bookId) return;
   const seq = ++reqSeq;
   dangTai.value = true;
   loi.value = "";
   thongBaoQuyen.value = "";
+  ghiChuFallback.value = "";
+  hetTrang.value = false;
   try {
+    const baseUrl = `/api/library/restored-books/${encodeURIComponent(props.bookId)}/content`;
     const qs = page && page >= 1 ? `?page=${encodeURIComponent(String(page))}` : "";
-    const res = await fetch(`/api/library/restored-books/${encodeURIComponent(props.bookId)}/content${qs}`);
+    let res = await fetch(`${baseUrl}${qs}`);
     if (!alive || seq !== reqSeq) return;
     if (res.status === 403) {
       trangData.value = null;
+      trangHienTai.value = null;
       thongBaoQuyen.value = "Sách này thuộc tài liệu tham khảo đối chiếu nên khách xem phần trích dẫn ngắn ở trên; các cổ thư phạm vi công cộng mở toàn văn.";
       return;
     }
     if (!res.ok) {
       trangData.value = null;
+      if (!fromPager) trangHienTai.value = null;
       loi.value = "Chưa mở được trang sách lúc này — bạn vẫn xem đầy đủ trích dẫn gốc ở trên.";
       return;
     }
-    const data = await res.json().catch(() => null);
+    let data = await res.json().catch(() => null);
     if (!alive || seq !== reqSeq) return;
+    const missingPage = !data || typeof data !== "object" || data.status === "not_found" || !data.content_md;
+    if (missingPage && page && allowFullFallback) {
+      res = await fetch(baseUrl);
+      if (!alive || seq !== reqSeq) return;
+      if (res.ok) {
+        data = await res.json().catch(() => null);
+        if (!alive || seq !== reqSeq) return;
+        if (data && typeof data === "object" && data.status !== "not_found" && data.content_md) {
+          trangData.value = data;
+          trangHienTai.value = null;
+          ghiChuFallback.value = `Kho sách chưa tách riêng trang ${page} nên hiển thị đoạn mở đầu của bản số hóa đầy đủ.`;
+          return;
+        }
+      }
+    }
     if (!data || typeof data !== "object" || data.status === "not_found" || !data.content_md) {
-      trangData.value = null;
-      loi.value = "Kho sách chưa có bản số hóa cho trang này — bạn xem phần trích dẫn ngắn ở trên nhé.";
+      if (fromPager) {
+        hetTrang.value = true;
+        loi.value = `Không còn trang ${page} trong bản số hóa.`;
+      } else {
+        trangData.value = null;
+        trangHienTai.value = null;
+        loi.value = "Kho sách chưa có bản số hóa cho trang này — bạn xem phần trích dẫn ngắn ở trên nhé.";
+      }
       return;
     }
     trangData.value = data;
@@ -92,17 +127,28 @@ async function taiTrang(page = null) {
 
 watch(
   () => [props.open, props.bookId, props.pageHint],
-  ([mo]) => {
+  ([mo], oldVal) => {
+    const wasOpen = Array.isArray(oldVal) ? oldVal[0] : false;
     if (mo) {
+      if (!wasOpen && typeof document !== "undefined") {
+        prevFocus = document.activeElement;
+      }
       trangData.value = null;
       loi.value = "";
       thongBaoQuyen.value = "";
+      ghiChuFallback.value = "";
+      hetTrang.value = false;
       trangHienTai.value = props.pageHint && props.pageHint >= 1 ? props.pageHint : null;
       if (typeof window !== "undefined") window.addEventListener("keydown", xuLyPhim);
-      if (props.bookId) void taiTrang(trangHienTai.value);
+      void nextTick(() => closeBtnRef.value?.focus?.());
+      if (props.bookId) void taiTrang(trangHienTai.value, { allowFullFallback: true });
     } else {
       reqSeq += 1;
       if (typeof window !== "undefined") window.removeEventListener("keydown", xuLyPhim);
+      if (wasOpen && prevFocus && typeof prevFocus.focus === "function") {
+        prevFocus.focus();
+        prevFocus = null;
+      }
     }
   },
   { immediate: true },
@@ -132,22 +178,25 @@ onBeforeUnmount(() => {
               <p v-if="citation" class="bsm-cite">{{ citation }}</p>
             </div>
           </div>
-          <button type="button" class="bsm-close" aria-label="Đóng cửa sổ nguồn sách" @click="dong">
+          <button ref="closeBtnRef" type="button" class="bsm-close" aria-label="Đóng cửa sổ nguồn sách" @click="dong">
             <X :size="20" aria-hidden="true" />
           </button>
         </header>
 
         <div class="bsm-body">
           <p class="bsm-badges">
-            <span class="bsm-badge" :class="{ 'bsm-badge-pd': isPd || trangData?.public_domain }">
-              {{ (isPd || trangData?.public_domain) ? "Phạm vi công cộng" : "Tham khảo đối chiếu" }}
+            <span class="bsm-badge" :class="{ 'bsm-badge-pd': laCongCong }">
+              {{ laCongCong ? "Phạm vi công cộng" : "Tham khảo đối chiếu" }}
             </span>
             <span v-if="trangHienTai" class="bsm-badge">Trang {{ trangHienTai }}</span>
           </p>
 
-          <blockquote v-if="quoteText" class="bsm-quote">
-            {{ quoteText }}
-          </blockquote>
+          <div v-if="quoteText" class="bsm-quote-wrap">
+            <span class="bsm-quote-lbl">{{ quoteLabel }}</span>
+            <blockquote class="bsm-quote">
+              {{ quoteText }}
+            </blockquote>
+          </div>
 
           <p v-if="sourceNote" class="bsm-note">{{ sourceNote }}</p>
 
@@ -160,7 +209,7 @@ onBeforeUnmount(() => {
                   class="bsm-page-btn"
                   :disabled="dangTai || trangHienTai <= 1"
                   aria-label="Trang trước"
-                  @click="taiTrang(trangHienTai - 1)"
+                  @click="taiTrang(trangHienTai - 1, { fromPager: true })"
                 >
                   <ChevronLeft :size="16" aria-hidden="true" />
                   Trước
@@ -168,9 +217,9 @@ onBeforeUnmount(() => {
                 <button
                   type="button"
                   class="bsm-page-btn"
-                  :disabled="dangTai"
+                  :disabled="dangTai || hetTrang"
                   aria-label="Trang sau"
-                  @click="taiTrang(trangHienTai + 1)"
+                  @click="taiTrang(trangHienTai + 1, { fromPager: true })"
                 >
                   Sau
                   <ChevronRight :size="16" aria-hidden="true" />
@@ -180,8 +229,9 @@ onBeforeUnmount(() => {
 
             <p v-if="dangTai" class="bsm-state">Đang mở trang sách gốc…</p>
             <p v-else-if="thongBaoQuyen" class="bsm-info" role="status">{{ thongBaoQuyen }}</p>
-            <p v-else-if="loi" class="bsm-info" role="alert">{{ loi }}</p>
-            <div v-else-if="noiDungRutGon" class="bsm-content">
+            <p v-if="ghiChuFallback" class="bsm-trunc">{{ ghiChuFallback }}</p>
+            <p v-if="loi" class="bsm-info" role="alert">{{ loi }}</p>
+            <div v-if="!dangTai && !thongBaoQuyen && noiDungRutGon" class="bsm-content">
               <pre class="bsm-pre">{{ noiDungRutGon }}</pre>
               <p v-if="biCatNgan" class="bsm-trunc">
                 Hiển thị đoạn đầu của tài liệu để bạn đọc nhanh tại chỗ không mất vị trí đang xem.
@@ -301,6 +351,16 @@ onBeforeUnmount(() => {
   border-color: rgba(62, 107, 84, 0.4);
   background: #e9f2ec;
   color: #2c523e;
+}
+.bsm-quote-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.bsm-quote-lbl {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #6b5026;
 }
 .bsm-quote {
   margin: 0;

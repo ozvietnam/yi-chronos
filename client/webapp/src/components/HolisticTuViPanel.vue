@@ -382,6 +382,7 @@ function moNguonToanCuc() {
       :open="modalSach.open"
       :title="modalSach.title"
       :citation="modalSach.citation"
+      quote-label="Ghi chú tổng hợp toàn cục (không phải nguyên văn cổ thư)"
       :quote-text="modalSach.quoteText"
       :book-id="modalSach.bookId"
       :page-hint="modalSach.pageHint"

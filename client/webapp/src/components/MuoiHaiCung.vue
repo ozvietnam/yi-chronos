@@ -158,6 +158,7 @@
       :open="modalSach.open"
       :title="modalSach.title"
       :citation="modalSach.citation"
+      quote-label="Nguyên văn / ghi chú cung đang xem"
       :quote-text="modalSach.quoteText"
       :book-id="modalSach.bookId"
       :page-hint="modalSach.pageHint"

@@ -208,6 +208,7 @@ function moNguonThe(the) {
       :open="modalSach.open"
       :title="modalSach.title"
       :citation="modalSach.citation"
+      quote-label="Tóm tắt đang xem (không phải nguyên văn cổ thư)"
       :quote-text="modalSach.quoteText"
       :book-id="modalSach.bookId"
       :page-hint="modalSach.pageHint"

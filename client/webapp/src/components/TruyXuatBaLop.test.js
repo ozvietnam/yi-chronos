@@ -71,9 +71,19 @@ describe("decisions/0059 — Truy xuất 3 lớp tại chỗ", () => {
     });
     expect(giaiMaNguonSach("Trung Châu, tr.18").isPd).toBe(false);
     expect(giaiMaNguonSach("Trung Châu, tr.18").pageHint).toBe(18);
+    expect(giaiMaNguonSach("Tử Vi Nghiệm Lý Toàn Thư (Thiên Lương)")).toEqual({
+      bookId: "tu-vi-nghiem-ly-toan-thu-thien-luong",
+      title: "Tử Vi Nghiệm Lý (Tham khảo đối chiếu)",
+      isPd: false,
+      pageHint: null,
+    });
+    expect(giaiMaNguonSach("Trung Châu Tử Vi Đẩu Số Toàn Thư").bookId).toBe("trung-chau-tu-vi-dau-so-2");
+    expect(giaiMaNguonSach("Trung Châu Tử Vi Đẩu Số Toàn Thư").isPd).toBe(false);
+    expect(giaiMaNguonSach("Chieu Dom Kinh").bookId).toBe("chieu-dom-nhap-cot-q4");
+    expect(giaiMaNguonSach("phep an sao").bookId).toBe("so-tay-phep-an-tu-vi");
     expect(giaiMaNguonSach("La Hồng Tiên 1550").bookId).toBe("tu-vi-dau-so-toan-thu-la-hong-tien-pd");
 
-    const picked = timDinhLyChoNguCanh("tai_phuc", DLG_MOCK.dinh_ly, 2);
+    const picked = timDinhLyChoNguCanh("tai_phuc", [null, {}, ...DLG_MOCK.dinh_ly], 2);
     expect(picked.map((x) => x.id)).toEqual(["loc_kinh_da", "tu_hoa_tong_khong"]);
   });
 
@@ -122,6 +132,64 @@ describe("decisions/0059 — Truy xuất 3 lớp tại chỗ", () => {
 
     window.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
     expect(closed).toBe(1);
+  });
+
+  it("BookSourceModal tự fallback bản đầy đủ khi trang chưa tách (not_found), khóa Sau khi hết trang & chặn phản hồi cũ", async () => {
+    let resolveSlow;
+    const fetchSpy = vi.fn(async (url) => {
+      const u = String(url);
+      if (u.includes("chieu-dom-nhap-cot-q4") && u.includes("?page=12")) {
+        return new Response(JSON.stringify({ status: "not_found" }), { status: 200 });
+      }
+      if (u.includes("chieu-dom-nhap-cot-q4")) {
+        return new Response(JSON.stringify({ status: "ok", title: "Chiếu Đởm", public_domain: true, content_md: "Toàn văn Chiếu Đởm." }), { status: 200 });
+      }
+      if (u.includes("slow-book")) {
+        return new Promise((r) => { resolveSlow = () => r(new Response(JSON.stringify({ status: "ok", public_domain: true, content_md: "CŨ BỊ CHẶN" }), { status: 200 })); });
+      }
+      if (u.includes("dao-tang") && u.includes("?page=50")) {
+        return new Response(JSON.stringify({ status: "not_found" }), { status: 200 });
+      }
+      return new Response(JSON.stringify({ status: "ok", public_domain: false, page: 49, content_md: "Trang 49 cuối." }), { status: 200 });
+    });
+    vi.stubGlobal("fetch", fetchSpy);
+
+    const { state } = mountComp(BookSourceModal, {
+      open: true,
+      title: "Chiếu Đởm",
+      quoteLabel: "Tóm tắt đang xem (không phải nguyên văn cổ thư)",
+      quoteText: "Tóm tắt thử",
+      bookId: "chieu-dom-nhap-cot-q4",
+      pageHint: 12,
+      isPd: true,
+    });
+    await vi.waitFor(() => {
+      expect(document.body.querySelector(".bsm-pre")?.textContent).toContain("Toàn văn Chiếu Đởm.");
+    });
+    expect(document.body.querySelector(".bsm-quote-lbl")?.textContent).toContain("không phải nguyên văn cổ thư");
+    expect(document.body.querySelector(".bsm-trunc")?.textContent).toContain("chưa tách riêng trang 12");
+
+    // Kiểm badge PD theo API & hetTrang khi bấm Sau vượt biên
+    state.bookId = "dao-tang-tu-vi-dau-so";
+    state.pageHint = 49;
+    await vi.waitFor(() => expect(document.body.querySelector(".bsm-pre")?.textContent).toContain("Trang 49 cuối."));
+    expect(document.body.querySelector(".bsm-badge")?.textContent).toBe("Tham khảo đối chiếu");
+    const sauBtn = [...document.body.querySelectorAll(".bsm-page-btn")].find((b) => b.textContent.includes("Sau"));
+    sauBtn.click();
+    await vi.waitFor(() => expect(document.body.querySelector(".bsm-info")?.textContent).toContain("Không còn trang 50"));
+    expect(sauBtn.disabled).toBe(true);
+
+    // Kiểm reqSeq chặn phản hồi chậm về trễ
+    state.bookId = "slow-book";
+    state.pageHint = null;
+    await vi.waitFor(() => expect(typeof resolveSlow).toBe("function"));
+    state.bookId = "chieu-dom-nhap-cot-q4";
+    state.pageHint = 12;
+    await vi.waitFor(() => expect(document.body.querySelector(".bsm-pre")?.textContent).toContain("Toàn văn Chiếu Đởm."));
+    resolveSlow();
+    await new Promise((r) => setTimeout(r, 15));
+    await nextTick();
+    expect(document.body.querySelector(".bsm-pre")?.textContent).not.toContain("CŨ BỊ CHẶN");
   });
 
   it("BonTheKetQua bung Nguyên lý vận hành tại chỗ & mở BookSourceModal không mất sự kiện xem-cung", async () => {

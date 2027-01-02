@@ -210,6 +210,7 @@ function moNguonTruc(truc) {
       :open="modalSach.open"
       :title="modalSach.title"
       :citation="modalSach.citation"
+      quote-label="Diễn giải liên hệ cặp trục (không phải nguyên văn cổ thư)"
       :quote-text="modalSach.quoteText"
       :book-id="modalSach.bookId"
       :page-hint="modalSach.pageHint"

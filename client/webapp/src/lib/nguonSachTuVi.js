@@ -7,28 +7,10 @@
 
 const BANG_SACH = [
   {
-    match: /la\s*h[ồo]ng\s*ti[êe]n|to[àa]n\s*th[ưư].*1550/i,
-    bookId: "tu-vi-dau-so-toan-thu-la-hong-tien-pd",
-    title: "Tử Vi Đẩu Số Toàn Thư (La Hồng Tiên · 1550)",
-    isPd: true,
-  },
-  {
-    match: /to[àa]n\s*th[ưư]|v[ũu]\s*t[àa]i\s*l[ụu]c/i,
-    bookId: "tu-vi-dau-so-toan-thu-viet",
-    title: "Tử Vi Đẩu Số Toàn Thư (Bản đối chiếu Hán–Việt)",
-    isPd: true,
-  },
-  {
-    match: /chi[ếe]u\s*[đd][ởở]m|nh[ậa]p\s*c[ốo]t/i,
-    bookId: "chieu-dom-nhap-cot-q4",
-    title: "Chiếu Đởm Kinh & Nhập Cốt Tiên Kinh (Khảo lục Q.4)",
-    isPd: true,
-  },
-  {
-    match: /[đd][ạa]o\s*t[ạa]ng/i,
-    bookId: "dao-tang-tu-vi-dau-so",
-    title: "Chính Thống Đạo Tạng · Tử Vi Đẩu Số",
-    isPd: true,
+    match: /nghi[ệe]m\s*l[ýy]|thi[êe]n\s*l[ươơ]ng/i,
+    bookId: "tu-vi-nghiem-ly-toan-thu-thien-luong",
+    title: "Tử Vi Nghiệm Lý (Tham khảo đối chiếu)",
+    isPd: false,
   },
   {
     match: /trung\s*ch[âa]u/i,
@@ -43,10 +25,28 @@ const BANG_SACH = [
     isPd: false,
   },
   {
-    match: /nghi[ệe]m\s*l[ýy]|thi[êe]n\s*l[ươơ]ng/i,
-    bookId: "tu-vi-nghiem-ly-toan-thu-thien-luong",
-    title: "Tử Vi Nghiệm Lý (Tham khảo đối chiếu)",
-    isPd: false,
+    match: /la\s*h[ồo]ng\s*ti[êe]n|to[àa]n\s*th[ưư].*1550/i,
+    bookId: "tu-vi-dau-so-toan-thu-la-hong-tien-pd",
+    title: "Tử Vi Đẩu Số Toàn Thư (La Hồng Tiên · 1550)",
+    isPd: true,
+  },
+  {
+    match: /to[àa]n\s*th[ưư]|v[ũu]\s*t[àa]i\s*l[ụu]c/i,
+    bookId: "tu-vi-dau-so-toan-thu-viet",
+    title: "Tử Vi Đẩu Số Toàn Thư (Bản đối chiếu Hán–Việt)",
+    isPd: true,
+  },
+  {
+    match: /chi[ếe]u\s*[đd][ởo]m|nh[ậa]p\s*c[ốo]t/i,
+    bookId: "chieu-dom-nhap-cot-q4",
+    title: "Chiếu Đởm Kinh & Nhập Cốt Tiên Kinh (Khảo lục Q.4)",
+    isPd: true,
+  },
+  {
+    match: /[đd][ạa]o\s*t[ạa]ng/i,
+    bookId: "dao-tang-tu-vi-dau-so",
+    title: "Chính Thống Đạo Tạng · Tử Vi Đẩu Số",
+    isPd: true,
   },
   {
     match: /tinh\s*h[ọo]c\s*[đd][ạa]i\s*th[àa]nh/i,
@@ -85,13 +85,13 @@ const BANG_SACH = [
     isPd: true,
   },
   {
-    match: /t[âa]n\s*bi[êe]n|ph[é]p\s*an|s[ổo]\s*tay/i,
+    match: /t[âa]n\s*bi[êe]n|ph[ée]p\s*an|s[ổo]\s*tay/i,
     bookId: "so-tay-phep-an-tu-vi",
     title: "Sổ Tay Đối Chiếu Phép An Sao Tử Vi",
     isPd: true,
   },
   {
-    match: /th[ựu]c\s*ch[ứu]ng/i,
+    match: /th[ựuư]c\s*ch[ứu]ng/i,
     bookId: "tu-vi-thuc-chung-tong-hop",
     title: "Tử Vi Thực Chứng Tổng Hợp",
     isPd: true,
@@ -181,7 +181,11 @@ const ANH_XA_NGU_CANH = {
 export function timDinhLyChoNguCanh(key, danhSach, toiDa = 3) {
   if (!Array.isArray(danhSach) || !danhSach.length) return [];
   const uuTien = ANH_XA_NGU_CANH[String(key || "").trim()] || ANH_XA_NGU_CANH.toan_cuc;
-  const byId = new Map(danhSach.map((item) => [item.id, item]));
+  const byId = new Map(
+    danhSach
+      .filter((item) => item && typeof item === "object" && item.id)
+      .map((item) => [item.id, item]),
+  );
   const chon = [];
   for (const id of uuTien) {
     if (byId.has(id)) chon.push(byId.get(id));
