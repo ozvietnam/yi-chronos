@@ -1041,7 +1041,7 @@ def build_thai_at_3layer_reading(chart: dict[str, Any]) -> dict[str, Any]:
                 f"Điểm dễ mất sức năm nay: {tk_rel_text}."
             )
             goi_y_2027 = (
-                f"{tip_step} Cách giữ nhịp tốt cho {year_phrase} là {branch_clause}."
+                f"{tip_step} Một thói quen tốt cho {year_phrase} là {branch_clause}."
             )
             tong_ket = (
                 f"{moc_thoi_gian_vi} ({can_chi_nam}) ổn định nền tại {ta_dir}, {dinh_phrase}: "
