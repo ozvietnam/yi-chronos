@@ -145,4 +145,37 @@ describe('Luan12Cung (3 tầng đời thường — decisions/0052)', () => {
     expect(t1Phu).not.toContain('cái nghiệp')
     expect(t1Phu).toContain('Điều gì mình vẫn làm theo ý bề trên')
   })
+
+  it('hiển thị Cộng sự thay cho Nô Bộc và giữ đúng chủ đề/câu hỏi tự soi cho cả Nô Bộc, Cộng sự và Cộng Sự', async () => {
+    const interp = {
+      chart_summary: {
+        verdict: 'Cân bằng',
+        total_polarity_score: 20,
+        favorable_palaces: 1,
+        mixed_palaces: 1,
+        challenging_palaces: 1,
+        empty_palaces: 0,
+      },
+      paradigm_note: '',
+      palace_readings: [
+        { palace_name: 'Nô Bộc', branch: 'Tỵ', polarity_tag: 'favorable', chinh_tinh: [], main_reading: '', ngu_uan: {} },
+        { palace_name: 'Cộng sự', branch: 'Ngọ', polarity_tag: 'mixed', chinh_tinh: [], main_reading: '', ngu_uan: {} },
+        { palace_name: 'Cộng Sự', branch: 'Mùi', polarity_tag: 'challenging', chinh_tinh: [], main_reading: '', ngu_uan: {} },
+      ],
+    }
+
+    const el = dung(interp)
+    expect(el.textContent.toLowerCase()).not.toContain('nô bộc')
+    const rows = el.querySelectorAll('.interp-row')
+    for (let i = 0; i < rows.length; i += 1) {
+      expect(rows[i].querySelector('header strong').textContent).toBe(i === 2 ? 'Cộng Sự' : 'Cộng sự')
+      expect(rows[i].querySelector('.interp-reading').textContent).toContain('bạn bè, đồng nghiệp và người cùng làm')
+      expect(rows[i].querySelector('.interp-reading').textContent).not.toContain('đời sống hằng ngày của bạn')
+      rows[i].click()
+      await nextTick()
+      const t1 = rows[i].querySelector('.l12-t1')
+      expect(t1.textContent.toLowerCase()).not.toContain('nô bộc')
+      expect(t1.textContent).toContain('Ai ở bên khiến mình thấy nhẹ lòng và rõ ràng trong công việc?')
+    }
+  })
 })
