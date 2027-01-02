@@ -279,7 +279,7 @@ const verdictVi = computed(() => {
   gap: 2px;
 }
 .fre-kpi-lbl {
-  font-size: 0.69rem;
+  font-size: 0.75rem;
   color: var(--read-text-dim, #bfa98b);
 }
 .fre-kpi-val {

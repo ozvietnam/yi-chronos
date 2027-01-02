@@ -234,7 +234,7 @@ const activeNote = computed(() => FOLK_NOTE[selectedK.value] || FOLK_NOTE[2]);
   gap: 2px;
 }
 .woe-kpi-lbl {
-  font-size: 0.69rem;
+  font-size: 0.75rem;
   color: var(--read-text-dim, #bfa98b);
 }
 .woe-kpi-val {

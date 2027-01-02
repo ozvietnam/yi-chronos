@@ -309,7 +309,7 @@ onBeforeUnmount(() => {
 }
 .vb-ring-label {
   margin-top: 2px;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   color: var(--read-text-dim, #bfa98b);
 }
 .vb-steps {

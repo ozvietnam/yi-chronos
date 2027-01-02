@@ -191,7 +191,8 @@ onBeforeUnmount(() => {
   gap: 6px;
 }
 .ntt-btn {
-  padding: 6px 10px;
+  min-height: 44px;
+  padding: 8px 12px;
   border-radius: 8px;
   border: 1px solid var(--read-border, rgba(232, 190, 90, 0.28));
   background: var(--read-note-bg, #221b14);
@@ -277,7 +278,8 @@ onBeforeUnmount(() => {
   color: var(--read-text-soft, #e0d2bc);
 }
 .ntt-open-book-btn {
-  padding: 5px 9px;
+  min-height: 44px;
+  padding: 8px 12px;
   border-radius: 6px;
   border: 1px solid var(--read-accent, #e8be5a);
   background: transparent;
@@ -333,7 +335,9 @@ onBeforeUnmount(() => {
   color: var(--read-text, #f0e6d5);
 }
 .ntt-close-btn {
-  padding: 5px 10px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 8px 12px;
   border-radius: 6px;
   border: 1px solid var(--read-border, rgba(232, 190, 90, 0.25));
   background: var(--read-note-bg, #221b14);
@@ -358,12 +362,22 @@ onBeforeUnmount(() => {
   align-items: center;
 }
 .ntt-pdf-cta {
-  padding: 7px 12px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 14px;
   border-radius: 8px;
   background: var(--read-btn-bg, #e5b74c);
   color: var(--read-btn-fg, #140f0a);
   text-decoration: none;
   font-size: 0.84rem;
   font-weight: 600;
+}
+.ntt-btn:focus-visible,
+.ntt-open-book-btn:focus-visible,
+.ntt-close-btn:focus-visible,
+.ntt-pdf-cta:focus-visible {
+  outline: 2px solid var(--read-accent, #e8be5a);
+  outline-offset: 2px;
 }
 </style>
