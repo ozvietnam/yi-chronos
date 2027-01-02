@@ -981,4 +981,76 @@ describe("NhanTuongPanel", () => {
       globalThis.fetch = origFetch;
     }
   });
+
+  it("đồng bộ 2 chiều bình pin Tầng 8 & vai trò nghề với useSoulmateProfile (TrangChu ↔ Nhân Tướng, 0 gọi mạng)", async () => {
+    const { resetSoulmateStateForTest, useSoulmateProfile } = await import("../composables/useSoulmateProfile.js");
+    resetSoulmateStateForTest();
+    window.localStorage.clear();
+    const sharedProfile = useSoulmateProfile({ userId: "", personId: "", isLoggedIn: false });
+    await sharedProfile.saveLayer("body_mirror", {
+      schema: "nt-layer8-v1",
+      sleep_band: "lt6",
+      energy_level: "low",
+      mirror_present: false,
+      battery_status: "can_hoi_suc",
+      battery_pct: 21,
+    });
+    await sharedProfile.saveLayer("career", { role: "quan_ly", industry: "thuong_mai_xnk" });
+
+    const origFetch = globalThis.fetch;
+    const fetchUrls = [];
+    globalThis.fetch = vi.fn(async (url) => {
+      fetchUrls.push(String(url));
+      return { ok: true, json: async () => ({ active_tiet_khi: { term_vi: "Đông Chí" }, tiet_khi_24: [] }) };
+    });
+
+    try {
+      const { createApp, nextTick } = await import("vue");
+      const { default: NhanTuongPanel } = await import("./NhanTuongPanel.vue");
+      const host = document.createElement("div");
+      document.body.appendChild(host);
+      const app = createApp(NhanTuongPanel);
+      app.mount(host);
+      await nextTick();
+
+      const greeting = host.querySelector('[data-test="tiet-khi-greeting-card"]');
+      const drawer = host.querySelector("details.nt-tang8-drawer");
+      expect(greeting).not.toBeNull();
+      expect(greeting.textContent).toContain("Pin thần khí 21%");
+      expect(greeting.textContent).toContain("Cần nghỉ");
+      expect(greeting.textContent).toContain("buổi họp dài");
+      expect(drawer.querySelector("summary").textContent).toContain("Pin 21% (Cần nghỉ)");
+
+      // Đổi sang giấc ngủ 7–8h & năng lượng sáng rõ -> tự lưu lại vào sharedProfile (giữ nguyên industry!)
+      const t8Chips = [...drawer.querySelectorAll("button.t8-chip")];
+      t8Chips[2].click(); // >=7h
+      await nextTick();
+      t8Chips[5].click(); // Tốt / Sáng rõ
+      await nextTick();
+      await Promise.resolve();
+      expect(sharedProfile.layers.value.body_mirror.battery_pct).toBeGreaterThanOrEqual(72);
+      expect(sharedProfile.layers.value.body_mirror.battery_status).toBe("nap_day");
+      expect(sharedProfile.layers.value.career.industry).toBe("thuong_mai_xnk");
+
+      // Đổi vai trò nghề trong Thiệp Tiết Khí -> không làm mất industry đã lưu
+      const roleChips = [...greeting.querySelectorAll("button.tkg-chip")];
+      roleChips[5].click(); // chu_dn (sau 5 chip ngũ hành)
+      await nextTick();
+      await Promise.resolve();
+      expect(sharedProfile.layers.value.career).toEqual({
+        role: "chu_dn",
+        industry: "thuong_mai_xnk",
+      });
+
+      // 0 gọi PATCH khi đang là khách vãng lai
+      expect(fetchUrls.filter((u) => u.includes("/layer"))).toEqual([]);
+
+      app.unmount();
+      host.remove();
+    } finally {
+      resetSoulmateStateForTest();
+      window.localStorage.clear();
+      globalThis.fetch = origFetch;
+    }
+  });
 });

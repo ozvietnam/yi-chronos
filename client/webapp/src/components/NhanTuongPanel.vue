@@ -11,7 +11,9 @@
  *   và lịch thực hành 7 ngày; toàn bộ thông số kỹ thuật / mã thẻ thu gọn trong `<details class="nt-tech-audit">`.
  */
 import { computed, onBeforeUnmount, reactive, ref, watch } from "vue";
+import { currentUser, isAuthenticated, sessionToken } from "../stores/authStore.js";
 import { activePerson, personLabel } from "../stores/userDataStore.js";
+import { useSoulmateProfile } from "../composables/useSoulmateProfile.js";
 import { measureMicrophone5s } from "../utils/nhanTuongVoiceMeter.js";
 import { formatShareableReading } from "../utils/nhanTuongShare.js";
 import { buildSevenDayPlanIcs } from "../utils/nhanTuongCalendar.js";
@@ -87,20 +89,85 @@ const strata12CardsWithPdf = computed(() =>
   })),
 );
 
-// Trạng thái Tầng 8 (0 LLM, 0 lưu ảnh) đồng bộ tức thì sang Thiệp Hỏi Thăm 24 Tiết Khí đầu trang.
+// Đồng bộ Tầng 8 (0 LLM, 0 lưu ảnh) & vai trò nghề qua useSoulmateProfile dùng chung với TrangChu.vue.
+function sanitizeScopePart(raw, fallback = "self") {
+  const s = String(raw ?? "").trim().replace(/[^A-Za-z0-9_-]+/g, "_").replace(/^_+|_+$/g, "");
+  return (s || fallback).slice(0, 32);
+}
+
+const numericPersonId = computed(() => {
+  const raw = activePerson.value?.id;
+  if (typeof raw === "number" && Number.isInteger(raw) && raw > 0) return raw;
+  const s = String(raw ?? "").trim();
+  return /^[1-9]\d*$/.test(s) ? Number(s) : "";
+});
+
+const soulmateUserId = computed(() => {
+  const raw = currentUser.value?.user_id ?? currentUser.value?.id;
+  return raw !== null && raw !== undefined ? raw : "";
+});
+
+const tietKhiStorageScope = computed(() => {
+  const safePersonKey = sanitizeScopePart(activePerson.value?.person_key || activePerson.value?.id, "self");
+  if (isAuthenticated.value) {
+    const hasUid = soulmateUserId.value !== "" && String(soulmateUserId.value).trim() !== "";
+    return hasUid ? `u_${sanitizeScopePart(soulmateUserId.value, "0")}_${safePersonKey}` : "anon";
+  }
+  return `guest_${safePersonKey}`;
+});
+
+const soulmateProfile = useSoulmateProfile({
+  activePerson,
+  userId: soulmateUserId,
+  personId: numericPersonId,
+  isLoggedIn: isAuthenticated,
+});
+
 const metaActiveTietKhi = ref("");
-const tang8State = reactive({
-  battery_status: "chua_ghi",
-  battery_pct: null,
+const tang8Layer = computed(() => soulmateProfile.layers.value.body_mirror || null);
+const tang8State = computed(() => ({
+  battery_status: tang8Layer.value?.battery_status || "chua_ghi",
+  battery_pct: typeof tang8Layer.value?.battery_pct === "number" ? tang8Layer.value.battery_pct : null,
+  sleep_band: tang8Layer.value?.sleep_band || "",
+  energy_level: tang8Layer.value?.energy_level || "",
+}));
+const tang8CareerRole = computed(() => soulmateProfile.layers.value.career?.role || "");
+const tang8SummaryLabel = computed(() => {
+  const pct = tang8State.value.battery_pct;
+  if (pct === null) return "Đo nhanh bình pin thần khí hôm nay (2 chạm · không lưu ảnh)";
+  const statusMap = {
+    hao_pin_lech_nhip: "Cần nghỉ",
+    can_hoi_suc: "Cần nghỉ",
+    can_nhac: "Mức vừa",
+    nap_day: "Khá vững",
+  };
+  const label = statusMap[tang8State.value.battery_status] || "";
+  return label
+    ? `Đo nhanh bình pin thần khí hôm nay · Pin ${pct}% (${label})`
+    : `Đo nhanh bình pin thần khí hôm nay · Pin ${pct}%`;
 });
 const activeTietKhiTermVi = computed(
   () => report.value?.portrait_synthesis?.active_tiet_khi_khi_sac?.term_vi || metaActiveTietKhi.value || "",
 );
 const hasYearlyContext = computed(() => Boolean(report.value?.cross_ref_t0_tnow?.provided));
-function onTang8Update(payload) {
+async function onTang8Update(payload) {
   if (!payload || typeof payload !== "object") return;
-  tang8State.battery_status = payload.battery_status || "chua_ghi";
-  tang8State.battery_pct = typeof payload.battery_pct === "number" ? payload.battery_pct : null;
+  await soulmateProfile.saveLayer("body_mirror", payload, {
+    sessionToken: sessionToken.value || "",
+  });
+}
+async function onTietKhiPrefsUpdate(prefs) {
+  if (!prefs || typeof prefs !== "object") return;
+  const existingCareer = soulmateProfile.layers.value.career || {};
+  const nextRole = typeof prefs.careerRole === "string" ? prefs.careerRole : "";
+  if (nextRole === (existingCareer.role || "")) return;
+  const nextCareer = {};
+  if (nextRole) nextCareer.role = nextRole;
+  if (existingCareer.industry) nextCareer.industry = existingCareer.industry;
+  if (!nextCareer.role && !nextCareer.industry) return;
+  await soulmateProfile.saveLayer("career", nextCareer, {
+    sessionToken: sessionToken.value || "",
+  });
 }
 function openLocalMirrorFromFront() {
   inputMode.value = "local";
@@ -721,16 +788,21 @@ onBeforeUnmount(() => {
     <div class="nt-front-pulse no-print">
       <TietKhiGreetingCard
         :term-vi="activeTietKhiTermVi"
+        :career-role="tang8CareerRole"
         :battery-status="tang8State.battery_status"
         :battery-pct="tang8State.battery_pct"
+        :storage-scope="tietKhiStorageScope"
         @open-mirror="openLocalMirrorFromFront"
+        @update-prefs="onTietKhiPrefsUpdate"
       />
       <details class="nt-tang8-drawer">
-        <summary>Đo nhanh bình pin thần khí hôm nay (2 chạm · không lưu ảnh)</summary>
+        <summary>{{ tang8SummaryLabel }}</summary>
         <div class="nt-tang8-body">
           <Tang8BatteryAlertCard
             :yearly-open="hasYearlyContext"
             :season-label="activeTietKhiTermVi"
+            :initial-sleep-band="tang8State.sleep_band"
+            :initial-energy-level="tang8State.energy_level"
             @update-layer8="onTang8Update"
             @open-mirror="openLocalMirrorFromFront"
           />

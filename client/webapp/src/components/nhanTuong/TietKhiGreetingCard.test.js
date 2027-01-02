@@ -81,6 +81,8 @@ describe("TietKhiGreetingCard (decisions/0062)", () => {
     expect(src).toMatch(/\.tkg-chip\s*\{[^}]*min-height:\s*44px/);
     expect(src).toMatch(/\.tkg-cta\s*\{[^}]*min-height:\s*44px/);
     expect(src).toMatch(/\.tkg-dismiss\s*\{[^}]*min-height:\s*44px/);
+    expect(src).toMatch(/\.tkg-reopen-pill\s*\{[^}]*min-height:\s*44px/);
+    expect(host.querySelector('[data-test="tiet-khi-reopen-pill"]').textContent).toContain("Mở lại thiệp tiết Lập Xuân");
     expect(src).not.toMatch(/t_now|Iron Rule|Zero-Storage|PII|ADR-|card-nt-|Cheirognomy|FACS/);
     expect(fetchSpy).not.toHaveBeenCalled();
 
@@ -88,5 +90,93 @@ describe("TietKhiGreetingCard (decisions/0062)", () => {
     app.unmount();
     host.remove();
     fetchSpy.mockRestore();
+  });
+
+  it("lưu bền 'Để lúc khác' theo từng tiết khí, tự chào lại khi đổi tiết, cô lập theo user/person và không ghi khi anon", async () => {
+    window.localStorage.clear();
+    const prefsEmitted = [];
+
+    const mountCard = (props) => {
+      const host = document.createElement("div");
+      document.body.appendChild(host);
+      const app = createApp(TietKhiGreetingCard, {
+        ...props,
+        onUpdatePrefs: (p) => prefsEmitted.push(p),
+      });
+      app.mount(host);
+      return { app, host, unmount: () => { app.unmount(); host.remove(); } };
+    };
+
+    // User A chọn Mộc + Quản lý rồi bấm "Để lúc khác" ở Đông Chí
+    const a1 = mountCard({ termVi: "Đông Chí", storageScope: "u_101_5" });
+    await nextTick();
+    const chips = [...a1.host.querySelectorAll("button.tkg-chip")];
+    chips[0].click(); // Mộc
+    await nextTick();
+    chips[6].click(); // Quản lý (index 5 + 1)
+    await nextTick();
+    expect(prefsEmitted.at(-1)).toEqual({ missingElement: "Mộc", careerRole: "quan_ly" });
+
+    a1.host.querySelector("button.tkg-dismiss").click();
+    await nextTick();
+    expect(a1.host.querySelector('[data-test="tiet-khi-greeting-card"]')).toBeNull();
+    expect(a1.host.querySelector('[data-test="tiet-khi-reopen-pill"]').textContent).toContain("Đông Chí");
+    a1.unmount();
+
+    // Tải lại đúng tiết Đông Chí -> vẫn thu gọn
+    const a2 = mountCard({ termVi: "Đông Chí", storageScope: "u_101_5" });
+    await nextTick();
+    expect(a2.host.querySelector('[data-test="tiet-khi-greeting-card"]')).toBeNull();
+    expect(a2.host.querySelector('[data-test="tiet-khi-reopen-pill"]')).not.toBeNull();
+    a2.unmount();
+
+    // Sang tiết Tiểu Hàn -> tự chào lại & giữ tùy chọn Mộc + Quản lý
+    const a3 = mountCard({ termVi: "Tiểu Hàn", storageScope: "u_101_5" });
+    await nextTick();
+    expect(a3.host.querySelector('[data-test="tiet-khi-greeting-card"]')).not.toBeNull();
+    expect(a3.host.textContent).toContain("Chào tiết Tiểu Hàn");
+    expect(a3.host.textContent).toContain("buổi họp dài");
+    a3.unmount();
+
+    // Bấm "Mở lại thiệp" xóa cờ ẩn cho Đông Chí
+    const a4 = mountCard({ termVi: "Đông Chí", storageScope: "u_101_5" });
+    await nextTick();
+    a4.host.querySelector('[data-test="tiet-khi-reopen-pill"]').click();
+    await nextTick();
+    expect(a4.host.querySelector('[data-test="tiet-khi-greeting-card"]')).not.toBeNull();
+    expect(window.localStorage.getItem("yi_tiet_khi_dismissed_v1:u_101_5")).toBeNull();
+    a4.unmount();
+
+    // Cô lập User B: không thấy dismiss hay prefs của User A
+    const aDismiss = mountCard({ termVi: "Đông Chí", storageScope: "u_101_5" });
+    await nextTick();
+    aDismiss.host.querySelector("button.tkg-dismiss").click();
+    await nextTick();
+    aDismiss.unmount();
+
+    const b1 = mountCard({ termVi: "Đông Chí", storageScope: "u_202_5" });
+    await nextTick();
+    expect(b1.host.querySelector('[data-test="tiet-khi-greeting-card"]')).not.toBeNull();
+    expect(b1.host.textContent).not.toContain("buổi họp dài");
+    b1.unmount();
+
+    // Scope "anon" và "" không ghi vào localStorage
+    const anonKeyCountBefore = window.localStorage.length;
+    const anon = mountCard({ termVi: "Đông Chí", storageScope: "anon" });
+    await nextTick();
+    anon.host.querySelector("button.tkg-chip").click();
+    anon.host.querySelector("button.tkg-dismiss").click();
+    await nextTick();
+    expect(window.localStorage.length).toBe(anonKeyCountBefore);
+    anon.unmount();
+
+    const unscoped = mountCard({ termVi: "Đông Chí", storageScope: "" });
+    await nextTick();
+    unscoped.host.querySelector("button.tkg-chip").click();
+    unscoped.host.querySelector("button.tkg-dismiss").click();
+    await nextTick();
+    expect(window.localStorage.length).toBe(anonKeyCountBefore);
+    unscoped.unmount();
+    window.localStorage.clear();
   });
 });

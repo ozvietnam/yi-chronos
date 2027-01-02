@@ -11,30 +11,108 @@ import {
   buildTietKhiGreetingCard,
 } from "../../utils/tietKhiGreeting0062.js";
 
+const STORAGE_DISMISS_PREFIX = "yi_tiet_khi_dismissed_v1:";
+const STORAGE_PREFS_PREFIX = "yi_tiet_khi_prefs_v1:";
+const SAFE_SCOPE_RE = /^[A-Za-z0-9_-]{1,80}$/;
+const VALID_ELEMENT_SET = new Set(ELEMENTS);
+const VALID_ROLE_SET = new Set(CAREER_ROLES.map((r) => r.id));
+
 const props = defineProps({
   termVi: { type: String, default: "" },
   missingElement: { type: String, default: "" },
   careerRole: { type: String, default: "" },
   batteryStatus: { type: String, default: "chua_ghi" },
   batteryPct: { type: Number, default: null },
+  storageScope: { type: String, default: "" },
 });
 
-const emit = defineEmits(["open-mirror", "dismiss"]);
+const emit = defineEmits(["open-mirror", "dismiss", "update-prefs"]);
 
-const dismissed = ref(false);
-const localMissingElement = ref(props.missingElement);
-const localCareerRole = ref(props.careerRole);
+const safeScope = computed(() => {
+  const s = String(props.storageScope || "").trim();
+  return SAFE_SCOPE_RE.test(s) ? s : "";
+});
+const canPersist = computed(() => safeScope.value !== "" && safeScope.value !== "anon");
+
+function readJson(key) {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = window.localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeJson(key, value) {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    /* bộ nhớ trình duyệt bị khóa — giữ trạng thái trên RAM */
+  }
+}
+
+function removeKey(key) {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.removeItem(key);
+  } catch {
+    /* bỏ qua */
+  }
+}
+
+const dismissedTerm = ref("");
+const localMissingElement = ref("");
+const localCareerRole = ref("");
+
+function hydrateFromScope() {
+  if (!canPersist.value) {
+    dismissedTerm.value = "";
+    localMissingElement.value = props.missingElement;
+    localCareerRole.value = props.careerRole;
+    return;
+  }
+  const savedDismiss = readJson(`${STORAGE_DISMISS_PREFIX}${safeScope.value}`);
+  dismissedTerm.value = typeof savedDismiss?.term_vi === "string" ? savedDismiss.term_vi : "";
+
+  const savedPrefs = readJson(`${STORAGE_PREFS_PREFIX}${safeScope.value}`);
+  const savedEl = VALID_ELEMENT_SET.has(savedPrefs?.missingElement) ? savedPrefs.missingElement : "";
+  const savedRole = VALID_ROLE_SET.has(savedPrefs?.careerRole) ? savedPrefs.careerRole : "";
+  localMissingElement.value = props.missingElement || savedEl;
+  localCareerRole.value = props.careerRole || savedRole;
+}
+
+watch(safeScope, hydrateFromScope, { immediate: true });
 
 watch(
   () => props.missingElement,
   (v) => {
-    localMissingElement.value = v;
+    if (v) {
+      localMissingElement.value = v;
+    } else if (canPersist.value) {
+      const savedPrefs = readJson(`${STORAGE_PREFS_PREFIX}${safeScope.value}`);
+      localMissingElement.value = VALID_ELEMENT_SET.has(savedPrefs?.missingElement)
+        ? savedPrefs.missingElement
+        : "";
+    } else {
+      localMissingElement.value = "";
+    }
   },
 );
 watch(
   () => props.careerRole,
   (v) => {
-    localCareerRole.value = v;
+    if (v) {
+      localCareerRole.value = v;
+    } else if (canPersist.value) {
+      const savedPrefs = readJson(`${STORAGE_PREFS_PREFIX}${safeScope.value}`);
+      localCareerRole.value = VALID_ROLE_SET.has(savedPrefs?.careerRole)
+        ? savedPrefs.careerRole
+        : "";
+    } else {
+      localCareerRole.value = "";
+    }
   },
 );
 
@@ -49,20 +127,62 @@ const card = computed(() =>
   }),
 );
 
+// Chỉ ẩn trong đúng tiết khí đã gạt; sang tiết khí mới sẽ tự chào lại.
+const isDismissed = computed(
+  () => dismissedTerm.value !== "" && dismissedTerm.value === card.value.term.term_vi,
+);
+
+function persistPrefs() {
+  if (!canPersist.value) return;
+  writeJson(`${STORAGE_PREFS_PREFIX}${safeScope.value}`, {
+    missingElement: localMissingElement.value,
+    careerRole: localCareerRole.value,
+  });
+}
+
+function toggleMissingElement(el) {
+  localMissingElement.value = localMissingElement.value === el ? "" : el;
+  persistPrefs();
+  emit("update-prefs", {
+    missingElement: localMissingElement.value,
+    careerRole: localCareerRole.value,
+  });
+}
+
+function toggleCareerRole(roleId) {
+  localCareerRole.value = localCareerRole.value === roleId ? "" : roleId;
+  persistPrefs();
+  emit("update-prefs", {
+    missingElement: localMissingElement.value,
+    careerRole: localCareerRole.value,
+  });
+}
+
 function handleOpenMirror() {
   requestOpenLocalMirrorTab();
   emit("open-mirror");
 }
 
 function handleDismiss() {
-  dismissed.value = true;
-  emit("dismiss", card.value.term.term_vi);
+  const term = card.value.term.term_vi;
+  dismissedTerm.value = term;
+  if (canPersist.value) {
+    writeJson(`${STORAGE_DISMISS_PREFIX}${safeScope.value}`, { term_vi: term });
+  }
+  emit("dismiss", term);
+}
+
+function handleReopen() {
+  dismissedTerm.value = "";
+  if (canPersist.value) {
+    removeKey(`${STORAGE_DISMISS_PREFIX}${safeScope.value}`);
+  }
 }
 </script>
 
 <template>
   <aside
-    v-if="!dismissed"
+    v-if="!isDismissed"
     class="no-print tkg-card"
     :class="`is-${card.tone}`"
     data-test="tiet-khi-greeting-card"
@@ -93,7 +213,7 @@ function handleDismiss() {
               class="tkg-chip"
               :class="{ 'is-active': localMissingElement === el }"
               :aria-pressed="localMissingElement === el"
-              @click="localMissingElement = localMissingElement === el ? '' : el"
+              @click="toggleMissingElement(el)"
             >{{ el }}</button>
           </div>
         </div>
@@ -107,7 +227,7 @@ function handleDismiss() {
               class="tkg-chip"
               :class="{ 'is-active': localCareerRole === r.id }"
               :aria-pressed="localCareerRole === r.id"
-              @click="localCareerRole = localCareerRole === r.id ? '' : r.id"
+              @click="toggleCareerRole(r.id)"
             >{{ r.label }}</button>
           </div>
         </div>
@@ -137,6 +257,15 @@ function handleDismiss() {
       </ul>
     </details>
   </aside>
+  <button
+    v-else
+    type="button"
+    class="no-print tkg-reopen-pill"
+    data-test="tiet-khi-reopen-pill"
+    @click="handleReopen"
+  >
+    Mở lại thiệp tiết {{ card.term.term_vi }}
+  </button>
 </template>
 
 <style scoped>
@@ -228,9 +357,26 @@ function handleDismiss() {
   font-size: 0.82rem;
   cursor: pointer;
 }
+.tkg-reopen-pill {
+  align-self: flex-start;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px dashed var(--read-border-strong);
+  background: var(--read-bg-soft);
+  color: var(--read-text-soft);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.tkg-reopen-pill:hover {
+  border-color: var(--read-han);
+  color: var(--read-text);
+}
 .tkg-chip:focus-visible,
 .tkg-cta:focus-visible,
 .tkg-dismiss:focus-visible,
+.tkg-reopen-pill:focus-visible,
 .tkg-pdf-link:focus-visible {
   outline: 2px solid var(--read-accent);
   outline-offset: 2px;
