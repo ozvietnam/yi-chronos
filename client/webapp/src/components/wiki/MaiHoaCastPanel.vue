@@ -6,6 +6,7 @@
 import { ref, computed, watch, nextTick } from "vue";
 import HexagramSvg from "./diagrams/HexagramSvg.vue";
 import CauMaiHoa from "./CauMaiHoa.vue";
+import TruyXuat3LopDrawer from "../TruyXuat3LopDrawer.vue";
 import { saveCasting, activePerson } from "../../stores/userDataStore.js";
 import { authReady, isAuthenticated, isOwner } from "../../stores/authStore.js";
 import { loiDeHieu } from "../../lib/loiDeHieu.js";
@@ -114,6 +115,88 @@ const baQue = computed(() => d.value && [
 const nhe = (cau) => cau.filter((c) => !c.nang);
 const nang = computed(() => (d.value ? [...d.value.viec.cau, ...d.value.vi_du].filter((c) => c.nang) : []));
 const hoa = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+
+const MAI_HOA_NGUON_LIST = [
+  {
+    kind: "book",
+    id: "mai-hoa-dich-so-quyen-3-doan-chiem-tong-quyet-pd",
+    title: "Mai Hoa Dịch Số — Quyển 3 (Đoán Chiêm Tổng Quyết & Thập Ứng)",
+    era: "Bắc Tống",
+    license: "cổ thư phạm vi công cộng",
+    quote: "Đoán Chiêm Tổng Quyết Thiên (mục 1–4): xét Thể Dụng làm cốt lõi, phối hợp ngoại ứng và dáng người lúc hỏi.",
+  },
+  {
+    kind: "book",
+    id: "mai-hoa-boc-phap-tuong-khao-ho-hu-pd",
+    title: "Bốc Pháp Tường Khảo — 8 Quyển (Hồ Hú)",
+    era: "Càn Long 46 (1781)",
+    license: "cổ thư phạm vi công cộng",
+    quote: "Tứ Khố Toàn Thư (tập 808): hệ thống hóa sử liệu và phép quy bốc cổ đại qua các triều Đường, Tống tới Thanh.",
+  },
+];
+
+const maiHoaDrawer = computed(() => {
+  const baiDoc = d.value;
+  if (!baiDoc) return null;
+  const lk = baiDoc.loi_kinh || {};
+  const td = baiDoc.the_dung || {};
+  const am = kq.value?.cast?.inputs || {};
+  const queTen = lk.que?.ten || "";
+  const haoTen = lk.hao?.ten_hao || "";
+  const hoTen = lk.ho?.ten || "";
+  const bienTen = lk.bien?.ten || "";
+  const movingLine = kq.value?.cast?.moving_line;
+  const tieuDe = queTen
+    ? `Mai Hoa trong 10 giây — Quẻ ${queTen}${haoTen ? `, ${haoTen} động` : ""}`
+    : "Mai Hoa trong 10 giây";
+
+  const summaryParts = [];
+  if (queTen && hoTen && bienTen) {
+    summaryParts.push(`Mạch quẻ đi từ ${queTen} (hiện tại), qua ${hoTen} (chặng giữa) sang ${bienTen} (về cuối).`);
+  } else if (queTen) {
+    summaryParts.push(`Quẻ chính hiện hành là ${queTen}.`);
+  }
+  if (td.the && td.dung) {
+    const theTxt = `${td.the}${td.the_hanh ? ` · ${td.the_hanh}` : ""}`;
+    const dungTxt = `${td.dung}${td.dung_hanh ? ` · ${td.dung_hanh}` : ""}`;
+    const qhTxt = td.quan_he_ten ? ` (${td.quan_he_ten.toLowerCase()})` : "";
+    summaryParts.push(`Thể (bên bạn): ${theTxt}; Dụng (phía việc): ${dungTxt}${qhTxt}.`);
+  }
+  const tomTat10s = summaryParts.join(" ") || "Quẻ phản chiếu bối cảnh khoảnh khắc gieo để bạn tự soi lại việc đang xét.";
+
+  const goiYHanhDong = theImagery.value?.cam_lai
+    ? `${theImagery.value.cam_lai} Đọc thêm phần hào động bên dưới để đối chiếu.`
+    : "Giữ nhịp điềm tĩnh, đối chiếu thêm phần hào động bên dưới và không gieo lặp cho cùng một việc.";
+
+  const chiTietNguyenLy = [];
+  const amParts = [
+    am.hour_chi ? `giờ ${am.hour_chi}` : "",
+    am.day && am.month ? `ngày ${am.day} tháng ${am.month}${am.thang_nhuan ? " nhuận" : ""}` : "",
+    am.nam_am_lich || am.year_chi ? `năm ${am.nam_am_lich || am.year_chi}` : "",
+  ].filter(Boolean);
+  if (amParts.length) {
+    chiTietNguyenLy.push(`Mốc âm lịch quy chiếu: ${amParts.join(", ")}.`);
+  }
+  if (movingLine != null) {
+    chiTietNguyenLy.push(`Tổng số lấy dư chia 8 lập Thượng/Hạ quái và chia 6 xác định hào ${movingLine} động.`);
+  }
+  if (td.mua || td.the_suc) {
+    chiTietNguyenLy.push(`Sức mùa khí: mùa ${td.mua || "hiện tại"}, lực quẻ Thể ở mức ${td.the_suc || "thường"}.`);
+  }
+  if (baiDoc.viec?.ten) {
+    chiTietNguyenLy.push(`Trọng tâm tra cứu: ${baiDoc.viec.ten.toLowerCase()}; có thể thêm ngoại ứng hoặc dáng người mà vẫn giữ nguyên quẻ gốc.`);
+  }
+  chiTietNguyenLy.push("Quẻ được đọc theo ba chặng thời gian: chính (lúc này), hỗ (đoạn giữa) và biến (xu hướng khép việc).");
+
+  return {
+    tieuDe,
+    tomTat10s,
+    goiYHanhDong,
+    nguyenLy: "Mai Hoa lập quẻ từ năm, tháng, ngày, giờ âm lịch, lấy nửa đứng yên làm Thể (bên mình) và nửa có hào động làm Dụng (sự việc đang hỏi).",
+    chiTietNguyenLy,
+    nguonList: MAI_HOA_NGUON_LIST,
+  };
+});
 
 function buildMaiHoaShareText(baiDoc) {
   const lk = baiDoc?.loi_kinh;
@@ -275,6 +358,18 @@ lay("/api/yi-wiki/cau-chu", (v) => { cauChu.value = v; });
         <button type="button" data-test="mh-copy-btn" @click="copyQueSummary">Sao chép tóm tắt quẻ</button>
         <span v-if="copyStatus" class="phu" role="status" aria-live="polite" data-test="mh-copy-status">{{ copyStatus }}</span>
       </div>
+
+      <TruyXuat3LopDrawer
+        v-if="maiHoaDrawer"
+        class="mh-tx3l"
+        data-test="mai-hoa-tx3l-drawer"
+        :tieu-de="maiHoaDrawer.tieuDe"
+        :tom-tat10s="maiHoaDrawer.tomTat10s"
+        :goi-y-hanh-dong="maiHoaDrawer.goiYHanhDong"
+        :nguyen-ly="maiHoaDrawer.nguyenLy"
+        :chi-tiet-nguyen-ly="maiHoaDrawer.chiTietNguyenLy"
+        :nguon-list="maiHoaDrawer.nguonList"
+      />
 
       <section>
         <h4>1. Lời Kinh Dịch</h4>
@@ -472,6 +567,7 @@ lay("/api/yi-wiki/cau-chu", (v) => { cauChu.value = v; });
   color: var(--read-text); background: var(--read-bg-soft); border: 1px solid var(--read-border); border-radius: 8px; }
 .mh-nut { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .mh-copy-row { margin: 8px 0 12px; }
+.mh-tx3l { margin: 14px 0 18px; }
 .mh button { min-height: 46px; padding: 10px 18px; font: inherit; line-height: 1.3; color: var(--read-text); background: transparent; border: 1px solid var(--read-border);
   border-radius: 8px; cursor: pointer; }
 .mh button.chinh { color: var(--read-btn-fg); background: var(--read-btn-bg); border-color: var(--read-btn-bg); font-weight: 700; }

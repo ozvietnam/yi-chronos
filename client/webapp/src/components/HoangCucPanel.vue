@@ -2,6 +2,7 @@
 import { ref, computed, onMounted, watch } from "vue";
 import { activePerson, personLabel } from "../stores/userDataStore.js";
 import ActivePersonBar from "./ActivePersonBar.vue";
+import TruyXuat3LopDrawer from "./TruyXuat3LopDrawer.vue";
 import { kemMui, muiCua } from "../lib/dongHo.js";
 import { loiDeHieu } from "../lib/loiDeHieu.js";
 import { layHinhTuongQuai } from "../lib/batQuaiHinhTuong.js";
@@ -130,6 +131,82 @@ const loadingViTri = ref(false);
 const errViTri = ref("");
 const lifeMarks = ref([]);
 const copyStatus = ref("");
+
+const HOANG_CUC_NGUON_LIST = [
+  {
+    kind: "book",
+    id: "bat-tu-ha-lac-va-quy-dao-doi-nguoi",
+    title: "Tám Chữ Hà Lạc và Quỹ Đạo Đời Người (Bát Tự Hà Lạc)",
+    era: "2000",
+    license: "tài liệu kho tham chiếu",
+    quote: "Tổng hợp phương pháp Bát Tự Hà Lạc quy đổi bát tự sinh thành quẻ Tiên Thiên, Hậu Thiên và đại vận.",
+  },
+  {
+    kind: "book",
+    id: "ha-lac-dich-hoc-tuong-so-luan-hoang-tong-hy-pd",
+    title: "Dịch Học Tượng Số Luận — 6 Quyển (Hoàng Tông Hy)",
+    era: "Càn Long 46 (1781)",
+    license: "cổ thư phạm vi công cộng",
+    quote: "Toàn thư 6 quyển viết năm 1672 (bản Tứ Khố 1781), khảo biện hệ thống tượng số Hà Đồ, Lạc Thư và quẻ khí.",
+  },
+];
+
+const hoangCucDrawer = computed(() => {
+  const vt = viTri.value;
+  if (!vt) return null;
+  const nq = namQue.value;
+  const y = vt.year ?? activeQueYear.value;
+  const parts = [];
+  const axis = [vt.hoi?.label, vt.van?.label, vt.the?.label].filter(Boolean).join(" · ");
+  parts.push(
+    `Năm ${y ?? "—"}${vt.can_chi ? ` (${vt.can_chi})` : ""}${axis ? ` nằm ở ${axis}` : ""}${vt.the?.nam_trong_the != null ? ` (năm ${vt.the.nam_trong_the}/30 của thế)` : ""}.`,
+  );
+  if (nq?.viet) {
+    parts.push(`Năm-quẻ hiện hành là ${nq.viet}${nq.the_que ? ` (thế quẻ ${nq.the_que})` : ""}.`);
+  } else {
+    parts.push("Năm này chưa có dữ liệu năm-quẻ trong bảng nguồn hiện hành (không suy diễn thêm).");
+  }
+
+  const chiTietNguyenLy = [];
+  if (vt.nguyen?.label) {
+    const span = vt.nguyen.start != null && vt.nguyen.end != null ? ` (${vt.nguyen.start} → ${vt.nguyen.end})` : "";
+    chiTietNguyenLy.push(`Nguyên: ${vt.nguyen.label}${span}.`);
+  }
+  if (vt.van?.label) {
+    const span = vt.van.start != null && vt.van.end != null ? ` (${vt.van.start} → ${vt.van.end})` : "";
+    chiTietNguyenLy.push(`Vận: ${vt.van.label}${span}.`);
+  }
+  if (nq?.upper_trigram && nq?.lower_trigram) {
+    chiTietNguyenLy.push(`Cấu tạo năm-quẻ: ngoại quái ${nq.upper_trigram}, nội quái ${nq.lower_trigram}.`);
+  }
+  if (tbLap.value?.ban_menh) {
+    const bm = tbLap.value.ban_menh;
+    chiTietNguyenLy.push(
+      `Số bản mệnh đã lập: Tiên Thiên ${bm.tien_thien_menh_so ?? "—"}, số bản mệnh ${bm.ban_menh_so ?? "—"}, quẻ tịch ${bm.thap_nhi_tich_quai || "—"}.`,
+    );
+  }
+  if (tbMulti.value?.tien_hau) {
+    const th = tbMulti.value.tien_hau;
+    chiTietNguyenLy.push(`Quẻ Tiên Thiên / Hậu Thiên: ${th.tien_thien_que || "—"} → ${th.hau_thien_que || "—"}.`);
+  }
+  if (Array.isArray(tbVanNien.value?.dai_van?.dai_van) && tbVanNien.value.dai_van.dai_van.length) {
+    chiTietNguyenLy.push(
+      `Đã tính ${tbVanNien.value.dai_van.dai_van.length} chặng Đại Vận (số gốc ${tbVanNien.value.dai_van.basic_so ?? "—"}).`,
+    );
+  }
+  chiTietNguyenLy.push("Cách đọc đồng dạng coi đây là bản đồ chu kỳ thời đoạn, không phải lời đoán định cố định.");
+
+  return {
+    tieuDe: y != null ? `Hoàng Cực & Hà Lạc trong 10 giây — Năm ${y}` : "Hoàng Cực & Hà Lạc trong 10 giây",
+    tomTat10s: parts.join(" "),
+    goiYHanhDong: namQueDualCards.value[0]?.card?.cam_lai
+      ? namQueDualCards.value[0].card.cam_lai
+      : "Quan sát trục Thế 30 năm bên dưới để nhận diện bối cảnh trước khi lập số chi tiết theo giờ sinh.",
+    nguyenLy: "Hệ Hoàng Cực Kinh Thế lồng chu kỳ Nguyên (129.600 năm) — Hội — Vận — Thế (30 năm) để định vị thời đoạn; khi phối hợp Hà Lạc và Thiết Bản sẽ đối chiếu thêm quẻ Tiên Thiên, Hậu Thiên và đại vận.",
+    chiTietNguyenLy,
+    nguonList: HOANG_CUC_NGUON_LIST,
+  };
+});
 
 function buildHoangCucShareText(vt, nq) {
   if (!vt?.year) return "";
@@ -442,6 +519,18 @@ watch(activePerson, () => { syncBirthFromPerson(); syncTbBirthFromPerson(); loca
             <span v-if="copyStatus" class="hc-copy-status" role="status" aria-live="polite" data-test="hc-copy-status">{{ copyStatus }}</span>
           </div>
         </div>
+
+        <TruyXuat3LopDrawer
+          v-if="hoangCucDrawer"
+          class="hc-tx3l"
+          data-test="hoang-cuc-tx3l-drawer"
+          :tieu-de="hoangCucDrawer.tieuDe"
+          :tom-tat10s="hoangCucDrawer.tomTat10s"
+          :goi-y-hanh-dong="hoangCucDrawer.goiYHanhDong"
+          :nguyen-ly="hoangCucDrawer.nguyenLy"
+          :chi-tiet-nguyen-ly="hoangCucDrawer.chiTietNguyenLy"
+          :nguon-list="hoangCucDrawer.nguonList"
+        />
 
         <div v-if="lifeMarks.length" class="hc-life">
           <h4>Đời mình trong dòng thế (từ {{ birthYear }})</h4>
@@ -809,6 +898,7 @@ watch(activePerson, () => { syncBirthFromPerson(); syncTbBirthFromPerson(); loca
 }
 .hc-copy-btn:hover { background: var(--read-cite-bg); border-color: var(--read-border-strong, var(--read-border)); }
 .hc-copy-status { font-size: 0.82rem; color: var(--read-text-dim); }
+.hc-tx3l { margin-top: 12px; }
 .hc-pending { color: var(--read-text-dim); font-style: italic; font-size: .82rem; }
 .hc-life { margin-top: 14px; }
 .hc-life-track { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }

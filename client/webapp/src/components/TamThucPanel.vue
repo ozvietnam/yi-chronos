@@ -5,6 +5,7 @@ import { loiDeHieu } from "../lib/loiDeHieu.js";
 import { layHinhTuongHanh } from "../lib/nguHanhHinhTuong.js";
 import { layHinhTuongQuai } from "../lib/batQuaiHinhTuong.js";
 import GioDongHo from "./GioDongHo.vue";
+import TruyXuat3LopDrawer from "./TruyXuat3LopDrawer.vue";
 
 const STEMS = ["Giáp", "Ất", "Bính", "Đinh", "Mậu", "Kỷ", "Canh", "Tân", "Nhâm", "Quý"];
 const BRANCHES = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"];
@@ -33,6 +34,45 @@ const asText = (v) => (typeof v === "string" ? v.trim() : "");
 const asNumText = (v) => (typeof v === "number" && Number.isFinite(v) ? String(v) : asText(v));
 const asTextList = (v) => (Array.isArray(v) ? v.map(asText).filter(Boolean) : []);
 const locNhanNguon = (v) => asText(v).replace(/PUBLIC[- ]DOMAIN/gi, "cổ thư phạm vi công cộng");
+const stripHan = (v) => asText(v).replace(/[\u4e00-\u9fff]+/g, "").replace(/\(\s*[·,;\s-]*\)/g, "").replace(/[·\s]+$/g, "").trim();
+
+const DLN_NGUON_LIST = [
+  {
+    kind: "book",
+    id: "ky-mon-dai-luc-nham-chi-nam-pd",
+    title: "Lục Nhâm Chỉ Nam & Đại Toàn — Cửu Tông Môn Cốt Yếu",
+    era: "Minh–Thanh",
+    license: "cổ thư phạm vi công cộng",
+    quote: "Lấy ngày giờ làm gốc (Can là dương, Chi là âm), an Thiên Địa Bàn theo phép ký cung để lập Tứ Khóa và Tam Truyền.",
+  },
+  {
+    kind: "book",
+    id: "ky-mon-luc-nham-dai-toan-quyen-1-2-pd",
+    title: "Khâm Định Lục Nhâm Đại Toàn (Quyển 1–2)",
+    era: "Minh–Thanh",
+    license: "cổ thư phạm vi công cộng",
+    quote: "Quyển 1–2 bản Tứ Khố: trình bày thập can ký cung và quy tắc khởi truyền, mở đầu bằng phép Tặc Khắc.",
+  },
+];
+
+const THAI_AT_NGUON_LIST = [
+  {
+    kind: "book",
+    id: "ky-mon-thai-at-kim-kinh-thuc-kinh-pd",
+    title: "Thái Ất Kim Kính Thức Kinh — Thiên Nhân Địa Tam Tài",
+    era: "Đường",
+    license: "cổ thư phạm vi công cộng",
+    quote: "Vương Hi Minh trình bày phép tính chu kỳ Thượng Nguyên Giáp Tý và cách xác định vị trí Thái Ất theo lịch pháp.",
+  },
+  {
+    kind: "book",
+    id: "ky-mon-thai-at-bi-thu-vuong-ta-pd",
+    title: "Thái Ất Bí Thư Toàn Tập (Tống Vương Tá)",
+    era: "Tống · bản 1588",
+    license: "cổ thư phạm vi công cộng",
+    quote: "Khảo đính 72 cục Âm Dương, vị trí Thái Ất cùng Văn Xương, Thủy Kích và các toán số Chủ — Khách.",
+  },
+];
 
 const dlnDualCard = computed(() => {
   const first = dlnResult.value?.tam_truyen?.[0];
@@ -48,6 +88,49 @@ const thaiAtDualCard = computed(() => {
 });
 
 const dlnReading = computed(() => asPlainObj(dlnResult.value?.reading_3_layers));
+
+const dlnDrawer = computed(() => {
+  const res = dlnResult.value;
+  if (!res) return null;
+  const tongMon = asText(res.tong_mon);
+  const inp = asPlainObj(res.inputs);
+  const dayGz = asText(inp?.day_ganzhi);
+  const ntName = stripHan(inp?.nguyet_tuong_name);
+  const tkList = asTextList(res.tuan_khong);
+  const ttArr = Array.isArray(res.tam_truyen) ? res.tam_truyen.filter(asPlainObj) : [];
+  const tkArr = Array.isArray(res.tu_khoa) ? res.tu_khoa.filter(asPlainObj) : [];
+  const so = ttArr[0] || null;
+  const ttChain = ttArr
+    .map((t) => [asText(t.bac), asText(t.chi)].filter(Boolean).join(" "))
+    .filter(Boolean)
+    .join(" → ");
+
+  const summaryParts = [];
+  if (dayGz || so) {
+    summaryParts.push(
+      `Bàn ngày ${dayGz || "đang xem"}${asText(so?.chi) ? `, Sơ Truyền tại ${asText(so.chi)}` : ""}${asText(so?.ngu_hanh) ? ` (hành ${asText(so.ngu_hanh)})` : ""}${asText(so?.thien_tuong) ? `, gặp ${asText(so.thien_tuong)}` : ""}.`,
+    );
+  }
+  if (ttChain) summaryParts.push(`Mạch Tam Truyền: ${ttChain}.`);
+
+  const chiTietNguyenLy = [];
+  if (tongMon) chiTietNguyenLy.push(`Phép khởi truyền áp dụng: ${tongMon}.`);
+  if (ntName) chiTietNguyenLy.push(`Nguyệt Tướng đang đặt trên bàn: ${ntName}.`);
+  if (tkArr.length) chiTietNguyenLy.push(`Tứ Khóa lập đủ ${tkArr.length} khóa đối chiếu tương tác trên dưới.`);
+  if (tkList.length) chiTietNguyenLy.push(`Tuần Không của ngày: ${tkList.join(", ")}.`);
+  chiTietNguyenLy.push("Phép xoay vòng dư trên 720 khóa phục vụ khảo cứu cấu trúc lịch pháp, không phán định cứng việc lành dữ.");
+
+  return {
+    tieuDe: tongMon ? `Đại Lục Nhâm trong 10 giây — ${tongMon}` : "Đại Lục Nhâm trong 10 giây",
+    tomTat10s: summaryParts.join(" ") || "Quan sát ba chặng Tam Truyền và bốn khóa đối chiếu trên bàn Đại Lục Nhâm.",
+    goiYHanhDong: dlnDualCard.value?.cam_lai
+      ? dlnDualCard.value.cam_lai
+      : "Đi theo thứ tự mở đầu, chuyển tiếp và thu hoạch tương ứng ba bước Tam Truyền.",
+    nguyenLy: "Đại Lục Nhâm đặt Thiên Bàn (theo Nguyệt Tướng) chồng lên Địa Bàn (theo giờ chiêm) để dựng Tứ Khóa và lọc ra Tam Truyền theo 9 phép Tông Môn.",
+    chiTietNguyenLy,
+    nguonList: DLN_NGUON_LIST,
+  };
+});
 const dlnL1 = computed(() => {
   const o = asPlainObj(dlnReading.value?.layer_1_doi_thuong);
   if (!o) return null;
@@ -305,6 +388,73 @@ const thaiAtToanSo = computed(() => {
 });
 
 const thaiAtReading = computed(() => asPlainObj(thaiAtResult.value?.reading_3_layers));
+
+const thaiAtDrawer = computed(() => {
+  if (!thaiAtVisible.value || !thaiAtResult.value) return null;
+  const res = thaiAtResult.value;
+  const cuc = thaiAtCuc72.value;
+  const info = thaiAtInfo.value;
+  const ts = thaiAtToanSo.value;
+  const cungClean = info ? [info.cung, stripHan(info.ten)].filter(Boolean).join(" — ") : "";
+  const goiYHanhDong = thaiAtDualCard.value?.cam_lai
+    ? thaiAtDualCard.value.cam_lai
+    : "Cân nhắc giữa phần chủ động (Chủ) và biến động bên ngoài (Khách) khi sắp xếp ưu tiên.";
+
+  if (thaiAtIsThoiGia.value) {
+    const inp = thaiAtInputs.value;
+    const donShort = thaiAtDonShort.value;
+    const summaryParts = [
+      `${donShort ? `${donShort}, ` : ""}cục ${cuc || "—"}/72${inp?.solarTermVi ? ` (tiết ${inp.solarTermVi})` : ""}${cungClean ? `, Thái Ất cư cung ${cungClean}` : ""}.`,
+    ];
+    if (ts && (ts.chuToan || ts.khachToan)) {
+      summaryParts.push(`Chủ Toán ${ts.chuToan || "—"} / Khách Toán ${ts.khachToan || "—"}${ts.dinhToan ? ` (Định Toán ${ts.dinhToan})` : ""}${ts.tuongQuan ? `: ${ts.tuongQuan}` : ""}.`);
+    }
+    const chiTietNguyenLy = [];
+    const moc = [
+      inp?.effectiveDateVn,
+      inp?.dayGanzhi,
+      inp?.hourGanzhi ? `giờ ${inp.hourGanzhi}` : "",
+    ].filter(Boolean).join(" · ");
+    if (moc) chiTietNguyenLy.push(`Mốc giờ quy chiếu: ${moc}.`);
+    if (thaiAtDonDetail.value) chiTietNguyenLy.push(`Chế độ độn: ${thaiAtDonDetail.value}.`);
+    if (info?.buoc) chiTietNguyenLy.push(`Bước dịch chuyển trong cung hiện tại: ${info.buoc}/3.`);
+    chiTietNguyenLy.push("Chỉ số Chủ/Khách/Định là phép tính đại số rút gọn, chưa bao gồm trọng số cổ điển (Vô Thiên, Vô Địa, Vô Nhân).");
+
+    return {
+      tieuDe: cuc ? `Thái Ất Thời Gia trong 10 giây — Cục ${cuc}/72` : "Thái Ất Thời Gia trong 10 giây",
+      tomTat10s: summaryParts.join(" "),
+      goiYHanhDong,
+      nguyenLy: "Thái Ất Thời Gia xoay 72 cục theo từng khung 2 giờ và tiết khí: từ Đông Chí tới trước Hạ Chí chạy Dương Độn (thuận), từ Hạ Chí tới trước Đông Chí chạy Âm Độn (nghịch).",
+      chiTietNguyenLy,
+      nguonList: THAI_AT_NGUON_LIST,
+    };
+  }
+
+  const yearCe = asNumText(res.year_ce);
+  const canChiNam = asText(res.can_chi_nam);
+  const nguyen5 = asText(res.nguyen_5);
+  const tichNien = asNumText(res.tich_nien);
+  const summaryParts = [
+    `Năm ${yearCe || "—"}${canChiNam ? ` (${canChiNam})` : ""} thuộc cục ${cuc || "—"}/72${nguyen5 ? ` (${nguyen5})` : ""}${cungClean ? `, Thái Ất cư cung ${cungClean}` : ""}.`,
+  ];
+  if (ts && (ts.chuToan || ts.khachToan)) {
+    summaryParts.push(`Chủ Toán ${ts.chuToan || "—"} / Khách Toán ${ts.khachToan || "—"}${ts.tuongQuan ? ` (${ts.tuongQuan})` : ""}.`);
+  }
+  const chiTietNguyenLy = [];
+  if (tichNien) chiTietNguyenLy.push(`Thượng Nguyên Tích Niên: ${tichNien}.`);
+  if (info?.buoc) chiTietNguyenLy.push(`Năm thứ ${info.buoc}/3 trong cung Thái Ất hiện tại.`);
+  chiTietNguyenLy.push("Chu kỳ 360 năm lặp đều 5 vòng 72 cục (mỗi cung 45 năm).");
+  chiTietNguyenLy.push("Chỉ số Chủ/Khách hiện là dạng đại số rút gọn dùng khảo cứu cấu trúc, không dùng để đoán vận mệnh.");
+
+  return {
+    tieuDe: yearCe ? `Thái Ất Niên Gia trong 10 giây — Năm ${yearCe}` : "Thái Ất Niên Gia trong 10 giây",
+    tomTat10s: summaryParts.join(" "),
+    goiYHanhDong,
+    nguyenLy: "Thái Ất Niên Gia đặt mỗi năm vào chu kỳ 360 năm gồm 5 vòng 72 cục, đối chiếu cung Thái Ất và cặp chỉ số Chủ Toán — Khách Toán.",
+    chiTietNguyenLy,
+    nguonList: THAI_AT_NGUON_LIST,
+  };
+});
 const thaiAtL1 = computed(() => {
   const o = asPlainObj(thaiAtReading.value?.layer_1_doi_thuong);
   if (!o) return null;
@@ -547,6 +697,17 @@ async function runThaiAt() {
           </div>
           <p class="tt-dual-lai"><strong>Cách giữ nhịp:</strong> {{ dlnDualCard.cam_lai }}</p>
         </div>
+        <TruyXuat3LopDrawer
+          v-if="dlnDrawer"
+          class="tt-tx3l"
+          data-test="dln-tx3l-drawer"
+          :tieu-de="dlnDrawer.tieuDe"
+          :tom-tat10s="dlnDrawer.tomTat10s"
+          :goi-y-hanh-dong="dlnDrawer.goiYHanhDong"
+          :nguyen-ly="dlnDrawer.nguyenLy"
+          :chi-tiet-nguyen-ly="dlnDrawer.chiTietNguyenLy"
+          :nguon-list="dlnDrawer.nguonList"
+        />
         <div v-if="dlnL1 || dlnL2 || dlnL3" class="tt-3l-wrap">
           <section v-if="dlnL1" class="tt-3l-card" data-tier="1" data-test="dln-3layer-t1" aria-label="Bản đọc đời thường Đại Lục Nhâm">
             <p v-if="dlnL1.title" class="tt-3l-kicker">{{ dlnL1.title }}</p>
@@ -692,6 +853,17 @@ async function runThaiAt() {
           </div>
           <p class="tt-dual-lai"><strong>Cách giữ nhịp:</strong> {{ thaiAtDualCard.cam_lai }}</p>
         </div>
+        <TruyXuat3LopDrawer
+          v-if="thaiAtDrawer"
+          class="tt-tx3l"
+          data-test="thai-at-tx3l-drawer"
+          :tieu-de="thaiAtDrawer.tieuDe"
+          :tom-tat10s="thaiAtDrawer.tomTat10s"
+          :goi-y-hanh-dong="thaiAtDrawer.goiYHanhDong"
+          :nguyen-ly="thaiAtDrawer.nguyenLy"
+          :chi-tiet-nguyen-ly="thaiAtDrawer.chiTietNguyenLy"
+          :nguon-list="thaiAtDrawer.nguonList"
+        />
         <div v-if="thaiAtL1 || thaiAtL2 || thaiAtL3" class="tt-3l-wrap">
           <section v-if="thaiAtL1" class="tt-3l-card" data-tier="1" data-test="thai-at-3layer-t1" aria-label="Bản đọc đời thường Thái Ất">
             <p v-if="thaiAtL1.mocThoiGian" class="tt-3l-kicker">{{ thaiAtL1.mocThoiGian }}</p>
@@ -1066,4 +1238,5 @@ async function runThaiAt() {
   color: var(--read-text-soft);
 }
 .tt-3l-list li + li { margin-top: 3px; }
+.tt-tx3l { margin-top: 10px; }
 </style>
