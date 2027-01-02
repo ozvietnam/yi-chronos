@@ -1,0 +1,303 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { createApp, nextTick } from "vue";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import TamSuSauTheCard from "./TamSuSauTheCard.vue";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const mountedApps = [];
+
+function mountCard(props = {}) {
+  const host = document.createElement("div");
+  document.body.appendChild(host);
+  const app = createApp(TamSuSauTheCard, props);
+  app.mount(host);
+  mountedApps.push({ app, host });
+  return { host, app };
+}
+
+async function flush(times = 6) {
+  for (let i = 0; i < times; i += 1) {
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    await nextTick();
+  }
+}
+
+function makeResponse({ ok = true, status = 200, jsonImpl } = {}) {
+  return {
+    ok,
+    status,
+    json: jsonImpl || (async () => ({})),
+  };
+}
+
+const SAMPLE_CARDS = [
+  { id: "mo_rong_lam_an", title: "Mở rộng làm ăn", subtitle: "Ký kết", short_prompt: "Bước rộng?", icon: "compass" },
+  { id: "doi_viec", title: "Đổi việc", subtitle: "Chuyển chỗ làm", short_prompt: "Đi hay ở?", icon: "route" },
+  { id: "giu_an_toan_tien", title: "Giữ an toàn tiền", subtitle: "Dự phòng", short_prompt: "Giữ chặt?", icon: "shield" },
+  { id: "go_khuc_mac_tinh_cam", title: "Gỡ khúc mắc tình cảm", subtitle: "Hòa khí", short_prompt: "Nói sao?", icon: "heart" },
+  { id: "huong_di_con_cai", title: "Hướng đi con cái", subtitle: "Học hành", short_prompt: "Nâng đỡ?", icon: "sprout" },
+  { id: "hoi_phuc_nang_luong", title: "Hồi phục năng lượng", subtitle: "Nghỉ ngơi", short_prompt: "Nạp sức?", icon: "leaf" },
+];
+
+const SAMPLE_RESULT = {
+  method_id: "tam_su_6_the_v1",
+  card: SAMPLE_CARDS[0],
+  reference_year: 2027,
+  reference_year_can_chi: "Đinh Mùi",
+  as_of_date: "2027-02-10",
+  tom_tat_10s: "Tuần này nên đi từng bước chắc tay, ưu tiên kiểm tra phản hồi khách trước khi tăng quy mô.",
+  hanh_dong_tuan_nay: [
+    "Chọn ngày 12/02 để gửi đề xuất thử nghiệm nhỏ gọn.",
+    "Đặt bàn trao đổi hướng Đông Nam cho cuộc gọi quan trọng.",
+    "Giữ nhịp số 4: đều đặn củng cố quy trình sẵn có.",
+  ],
+  signals: {
+    trach_nhat: { best_day: { date: "2027-02-12", can_chi_day: "Giáp Tý", truc: "Khai", compat_note: "Hòa nhịp tuổi" } },
+    ky_mon: { best_direction: "Đông Nam", mon: "Sinh", mon_friendly: "gieo mầm nuôi dưỡng" },
+    mai_hoa: { chanh: "Tấn", bien: "Dự" },
+    luu_nguyet: { year_can_chi: "Đinh Mùi", note_vi: "Đã đối chiếu 12 tháng tiết khí năm 2027." },
+    than_so: { available: true, personal_year: 4 },
+  },
+  boundary_note: "Năm Cá Nhân dương lịch đổi từ 01/01/2027, lịch tiết khí chuyển sau Lập Xuân.",
+  framing_note: "Nội dung giúp bạn tự soi nhịp sống tuần này, không phải tiên đoán cố định.",
+  sources: [
+    { book_id: "bat-tu-trich-thien-tuy-nguyen-ban-pd", title_vi: "Trích Thiên Tủy Nguyên Bản" },
+    { book_id: "ky-mon-don-giap-dien-nghia-pd", title_vi: "Kỳ Môn Độn Giáp Diễn Nghĩa" },
+  ],
+  elapsed_ms: 4.2,
+  zero_llm: true,
+};
+
+beforeEach(() => {
+  localStorage.clear();
+  sessionStorage.clear();
+});
+
+afterEach(() => {
+  while (mountedApps.length) {
+    const entry = mountedApps.pop();
+    entry.app.unmount();
+    entry.host.remove();
+  }
+  document.body.innerHTML = "";
+  vi.restoreAllMocks();
+});
+
+describe("TamSuSauTheCard (Bee 30, decisions/0062)", () => {
+  it("hiển thị ngay 6 thẻ ở 0ms, không có ô chat hay bảng giá, và không lưu PII vào localStorage", async () => {
+    vi.spyOn(globalThis, "fetch").mockResolvedValue(
+      makeResponse({ jsonImpl: async () => ({ cards: SAMPLE_CARDS, zero_llm: true }) }),
+    );
+    const { host } = mountCard({
+      birthDatetimeLocal: "1992-07-24T14:30:00",
+      gender: "nữ",
+      fullBirthName: "Nguyễn Thị Lan Anh",
+      currentName: "Lan Anh",
+    });
+
+    // Trước khi flush (0ms): 6 thẻ phải có sẵn ngay lập tức!
+    const btnsImmediate = host.querySelectorAll("[data-card-id]");
+    expect(btnsImmediate).toHaveLength(6);
+    expect(host.textContent).toContain("Mở rộng làm ăn");
+    expect(host.textContent).toContain("Đổi việc");
+    expect(host.textContent).toContain("Giữ an toàn tiền");
+    expect(host.textContent).toContain("Gỡ khúc mắc tình cảm");
+    expect(host.textContent).toContain("Hướng đi con cái");
+    expect(host.textContent).toContain("Hồi phục năng lượng");
+
+    // Nguyên tắc Ba Không
+    expect(host.querySelector("input, textarea")).toBeNull();
+    expect(host.textContent.toLowerCase()).not.toMatch(/\bxu\b|bảng giá|thanh toán/);
+
+    await flush();
+    expect(localStorage.length).toBe(0);
+    expect(sessionStorage.length).toBe(0);
+  });
+
+  it("chạm 1 thẻ gọi POST API, nhúng TruyXuat3LopDrawer mở sách gốc PD và nút 'Để lúc khác' đóng gọn", async () => {
+    const fetchSpy = vi.spyOn(globalThis, "fetch").mockImplementation(async (url, opts) => {
+      if (String(url).includes("/tam-su-6-the/cards")) {
+        return makeResponse({ jsonImpl: async () => ({ cards: SAMPLE_CARDS, zero_llm: true }) });
+      }
+      if (String(url).includes("/tam-su-6-the") && opts?.method === "POST") {
+        return makeResponse({ jsonImpl: async () => SAMPLE_RESULT });
+      }
+      if (String(url).includes("/api/library/restored-books/")) {
+        return makeResponse({
+          jsonImpl: async () => ({
+            status: "ok",
+            title: "Trích Thiên Tủy Nguyên Bản",
+            public_domain: true,
+            content_md: "## Thiên can\n\nNội dung đối chiếu.",
+          }),
+        });
+      }
+      return makeResponse({ ok: false, status: 404 });
+    });
+
+    const { host } = mountCard({
+      birthDatetimeLocal: "1992-07-24T14:30:00",
+      gender: "nữ",
+      fullBirthName: "Nguyễn Thị Lan Anh",
+      currentName: "Lan Anh",
+      asOfIso: "2027-02-10T09:30:00",
+      referenceYear: 2027,
+      timezone: "Asia/Ho_Chi_Minh",
+    });
+    await flush();
+
+    const firstBtn = host.querySelector('[data-card-id="mo_rong_lam_an"]');
+    firstBtn.focus();
+    firstBtn.click();
+    await flush();
+
+    const postCall = fetchSpy.mock.calls.find(
+      ([u, o]) => String(u).endsWith("/api/cross-paradigm/tam-su-6-the") && o?.method === "POST",
+    );
+    expect(postCall).toBeTruthy();
+    const sentBody = JSON.parse(postCall[1].body);
+    expect(sentBody).toEqual({
+      card_id: "mo_rong_lam_an",
+      birth_datetime_local: "1992-07-24T14:30:00",
+      gender: "nữ",
+      full_birth_name: "Nguyễn Thị Lan Anh",
+      current_name: "Lan Anh",
+      as_of_iso: "2027-02-10T09:30:00",
+      reference_year: 2027,
+      timezone: "Asia/Ho_Chi_Minh",
+    });
+
+    const panel = host.querySelector('[data-test="ts6-result-panel"]');
+    expect(panel).not.toBeNull();
+    expect(panel.textContent).toContain("Năm Đinh Mùi 2027");
+    expect(panel.textContent).toContain("đi từng bước chắc tay");
+    expect(panel.querySelector('[data-tier="1"]')).not.toBeNull();
+    expect(panel.querySelector('[data-tier="2"]')).not.toBeNull();
+    expect(panel.querySelector('[data-tier="3"]')).not.toBeNull();
+    expect(firstBtn.getAttribute("aria-pressed")).toBe("true");
+    expect(localStorage.length).toBe(0);
+    expect(sessionStorage.length).toBe(0);
+
+    // Mở tầng 3 và bấm mở sách gốc qua TruyXuat3LopDrawer → BookSourceModal
+    const l3 = panel.querySelector('[data-tier="3"]');
+    l3.open = true;
+    const openBookBtn = l3.querySelector(".tx3l-open-btn");
+    expect(openBookBtn).not.toBeNull();
+    openBookBtn.click();
+    await flush();
+    expect(fetchSpy).toHaveBeenCalledWith(
+      "/api/library/restored-books/bat-tu-trich-thien-tuy-nguyen-ban-pd/content",
+      expect.objectContaining({ method: "GET" }),
+    );
+    document.body.querySelector(".bsm-close")?.click();
+    await flush();
+
+    // Bấm "Để lúc khác" → đóng gọn panel và trả focus về thẻ vừa chọn
+    host.querySelector('[data-test="ts6-dismiss"]').click();
+    await flush();
+    expect(host.querySelector('[data-test="ts6-result-panel"]')).toBeNull();
+    expect(firstBtn.getAttribute("aria-pressed")).toBe("false");
+    expect(document.activeElement).toBe(firstBtn);
+  });
+
+  it("xử lý êm lỗi mạng, 503 và 422 bằng lời Việt ấm áp, không lộ lỗi kỹ thuật", async () => {
+    const fetchSpy = vi.spyOn(globalThis, "fetch");
+
+    // 503
+    fetchSpy.mockImplementation(async (url, opts) => {
+      if (opts?.method === "POST") return makeResponse({ ok: false, status: 503 });
+      return makeResponse({ ok: false, status: 503 });
+    });
+    const { host } = mountCard();
+    await flush();
+    host.querySelector('[data-card-id="doi_viec"]').click();
+    await flush();
+    const err503 = host.querySelector('[data-test="ts6-error"]');
+    expect(err503.textContent).toContain("tạm bận");
+    expect(err503.textContent).not.toMatch(/503|JSON|exception|traceback/i);
+
+    // 422
+    fetchSpy.mockResolvedValueOnce(makeResponse({ ok: false, status: 422 }));
+    host.querySelector('[data-test="ts6-retry"]').click();
+    await flush();
+    const err422 = host.querySelector('[data-test="ts6-error"]');
+    expect(err422.textContent).toContain("ngày giờ sinh");
+    expect(err422.textContent).not.toMatch(/422|pydantic|validation/i);
+
+    // Network failure
+    fetchSpy.mockRejectedValueOnce(new TypeError("Failed to fetch"));
+    host.querySelector('[data-test="ts6-retry"]').click();
+    await flush();
+    const errNet = host.querySelector('[data-test="ts6-error"]');
+    expect(errNet.textContent).toContain("gián đoạn");
+    expect(errNet.textContent).not.toMatch(/Failed to fetch|TypeError/i);
+  });
+
+  it("chống ghi đè race-condition khi chạm liên tiếp 2 thẻ khác nhau", async () => {
+    let resolveSlow;
+    const slowPromise = new Promise((resolve) => {
+      resolveSlow = resolve;
+    });
+    vi.spyOn(globalThis, "fetch").mockImplementation((url, opts) => {
+      if (String(url).includes("/cards")) {
+        return Promise.resolve(makeResponse({ jsonImpl: async () => ({ cards: SAMPLE_CARDS, zero_llm: true }) }));
+      }
+      const body = JSON.parse(opts.body);
+      if (body.card_id === "doi_viec") return slowPromise;
+      return Promise.resolve(
+        makeResponse({
+          jsonImpl: async () => ({
+            ...SAMPLE_RESULT,
+            card: SAMPLE_CARDS[5],
+            tom_tat_10s: "Nhịp nghỉ tối nay thật sâu và nhẹ lòng.",
+          }),
+        }),
+      );
+    });
+
+    const { host } = mountCard();
+    await flush();
+    host.querySelector('[data-card-id="doi_viec"]').click();
+    await flush(2);
+    host.querySelector('[data-card-id="hoi_phuc_nang_luong"]').click();
+    await flush();
+
+    resolveSlow(
+      makeResponse({
+        jsonImpl: async () => ({
+          ...SAMPLE_RESULT,
+          card: SAMPLE_CARDS[1],
+          tom_tat_10s: "Phản hồi cũ không được ghi đè.",
+        }),
+      }),
+    );
+    await flush();
+
+    const panel = host.querySelector('[data-test="ts6-result-panel"]');
+    expect(panel.textContent).toContain("Nhịp nghỉ tối nay thật sâu");
+    expect(panel.textContent).not.toContain("Phản hồi cũ không được ghi đè");
+  });
+
+  it("tuân thủ tuyệt đối chuẩn token --read-*, 0 màu thô, 0 tím AI, 0 !important, 0 v-html, 0 mã thô/CJK", () => {
+    const src = fs.readFileSync(path.join(__dirname, "TamSuSauTheCard.vue"), "utf8");
+    expect(src).not.toMatch(/#[0-9a-fA-F]{3,8}\b|\brgba?\s*\(|\bhsla?\s*\(/);
+    expect(src).not.toMatch(/\b(?:purple|violet|indigo|fuchsia|magenta)\b/i);
+    expect(src).not.toContain("!important");
+    expect(src).not.toContain("v-html");
+    expect(src).not.toContain("localStorage");
+    expect(src).not.toContain("sessionStorage");
+    expect(src).not.toContain("PUBLIC_DOMAIN");
+    expect(src).not.toContain("urn:yi:");
+    expect(src).not.toMatch(/\bSP_[A-Z0-9_]+/);
+    expect(src).not.toMatch(/[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/);
+    expect(src).not.toMatch(/<input|<textarea/i);
+
+    const vars = [...src.matchAll(/var\(\s*(--[a-z0-9-]+)/gi)].map((m) => m[1]);
+    expect(vars.length).toBeGreaterThan(10);
+    for (const v of vars) {
+      expect(v.startsWith("--read-"), `Chỉ được dùng token --read-*, gặp ${v}`).toBe(true);
+    }
+  });
+});
