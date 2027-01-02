@@ -225,7 +225,7 @@ describe("TrangChu", () => {
     expect(goi.filter((g) => g.url.includes("tong-van-2027"))).toHaveLength(0);
   });
 
-  it("0059: ẩn phễu 19/99 xu & '1 xu = 1.000đ' khỏi màn hình đọc chính nhưng vẫn mở được khi bấm", async () => {
+  it("0059/0062: ẩn ngăn tùy chọn nâng cấp khỏi màn đọc chính; khi mở cũng sạch 19/99 xu & '1 xu = 1.000đ'", async () => {
     await dien();
     const panel = host.querySelector('[data-test="pmk-pricing-panel"]');
     const toggle = host.querySelector('[data-test="pmk-upgrade-toggle"]');
@@ -244,8 +244,9 @@ describe("TrangChu", () => {
     await cho();
     expect(toggle.getAttribute("aria-expanded")).toBe("true");
     expect(panel.style.display).not.toBe("none");
-    expect(panel.textContent).toContain("19 xu");
-    expect(panel.textContent).toContain("99 xu");
+    expect(panel.textContent).toContain("Hồ sơ nội bộ");
+    expect(panel.textContent).toContain("Đọc trực tiếp từ cổ thư");
+    expect(panel.textContent).not.toMatch(/\bxu\b|19 xu|99 xu|1 xu = 1\.000đ/i);
   });
 
   it("0059: chỉ có đúng 1 khu Vận năm 2027, chuyển tab Tổng vận / 12 tháng & giữ xuất thẻ ảnh PNG", async () => {
