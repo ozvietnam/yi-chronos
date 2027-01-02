@@ -1,5 +1,8 @@
+# Cho phép bot tìm kiếm & AI Search hợp lệ (Googlebot, Bingbot, OAI-SearchBot, PerplexityBot, Claude-SearchBot...)
 User-agent: *
 Allow: /
+Allow: /api/library/restored-books/list
 Disallow: /api/
+Disallow: /api/admin/
 
 Sitemap: https://kinhdich.online/sitemap.xml
