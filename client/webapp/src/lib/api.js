@@ -577,10 +577,29 @@ export function getHexagramSlugs() {
   return request(`/api/hexagram-slugs`);
 }
 
+function isValidLongitude(value) {
+  return typeof value === "number" && Number.isFinite(value) && value >= -180 && value <= 180;
+}
+
+function resolveBirthLocationArgs({
+  birthProvince = null,
+  birthLongitude = null,
+  birth_province = null,
+  birth_longitude = null,
+} = {}) {
+  const prov = typeof birthProvince === "string" && birthProvince.trim()
+    ? birthProvince
+    : (typeof birth_province === "string" && birth_province.trim() ? birth_province : null);
+  const lon = isValidLongitude(birthLongitude)
+    ? birthLongitude
+    : (isValidLongitude(birth_longitude) ? birth_longitude : null);
+  return { birthProvince: prov, birthLongitude: lon };
+}
+
 function withBirthLocation(body, birthProvince, birthLongitude) {
   const prov = typeof birthProvince === "string" ? birthProvince.trim() : "";
   if (prov) body.birth_province = prov;
-  if (typeof birthLongitude === "number" && Number.isFinite(birthLongitude) && birthLongitude >= -180 && birthLongitude <= 180) {
+  if (isValidLongitude(birthLongitude)) {
     body.birth_longitude = birthLongitude;
   }
   return body;
@@ -644,10 +663,7 @@ export function batTuLuanGiai({
   birth_longitude = null,
   signal = undefined,
 }) {
-  const prov = typeof birthProvince === "string" && birthProvince.trim() ? birthProvince : birth_province;
-  const lon = birthLongitude !== null && birthLongitude !== undefined && birthLongitude !== ""
-    ? birthLongitude
-    : birth_longitude;
+  const loc = resolveBirthLocationArgs({ birthProvince, birthLongitude, birth_province, birth_longitude });
   const body = withBirthLocation(
     {
       birth_datetime_local: birthDatetimeLocal,
@@ -655,8 +671,8 @@ export function batTuLuanGiai({
       gender,
       current_age: currentAge,
     },
-    prov,
-    lon,
+    loc.birthProvince,
+    loc.birthLongitude,
   );
   if (Number.isInteger(referenceYear) && referenceYear >= 1 && referenceYear <= 9999) {
     body.reference_year = referenceYear;
@@ -675,72 +691,158 @@ export function batTuLuuNien({
   currentAge = null,
   targetYear = null,
   includeLuuNguyet = true,
+  birthProvince = null,
+  birthLongitude = null,
+  birth_province = null,
+  birth_longitude = null,
 }) {
+  const loc = resolveBirthLocationArgs({ birthProvince, birthLongitude, birth_province, birth_longitude });
   return request(`/api/bat-tu/luu-nien`, {
     method: "POST",
-    body: JSON.stringify({
-      birth_datetime_local: birthDatetimeLocal,
-      timezone,
-      gender,
-      current_age: currentAge,
-      target_year: targetYear,
-      include_luu_nguyet: includeLuuNguyet,
-    }),
+    body: JSON.stringify(
+      withBirthLocation(
+        {
+          birth_datetime_local: birthDatetimeLocal,
+          timezone,
+          gender,
+          current_age: currentAge,
+          target_year: targetYear,
+          include_luu_nguyet: includeLuuNguyet,
+        },
+        loc.birthProvince,
+        loc.birthLongitude,
+      ),
+    ),
   });
 }
 
-export function batTuHonNhan({ birthDatetimeLocal, timezone = muiCua(birthDatetimeLocal), gender = "nam" }) {
+export function batTuHonNhan({
+  birthDatetimeLocal,
+  timezone = muiCua(birthDatetimeLocal),
+  gender = "nam",
+  birthProvince = null,
+  birthLongitude = null,
+  birth_province = null,
+  birth_longitude = null,
+}) {
+  const loc = resolveBirthLocationArgs({ birthProvince, birthLongitude, birth_province, birth_longitude });
   return request(`/api/bat-tu/hon-nhan`, {
     method: "POST",
-    body: JSON.stringify({
-      birth_datetime_local: birthDatetimeLocal,
-      timezone,
-      gender,
-    }),
+    body: JSON.stringify(
+      withBirthLocation(
+        {
+          birth_datetime_local: birthDatetimeLocal,
+          timezone,
+          gender,
+        },
+        loc.birthProvince,
+        loc.birthLongitude,
+      ),
+    ),
   });
 }
 
-export function batTuSuNghiep({ birthDatetimeLocal, timezone = muiCua(birthDatetimeLocal), gender = "nam" }) {
+export function batTuSuNghiep({
+  birthDatetimeLocal,
+  timezone = muiCua(birthDatetimeLocal),
+  gender = "nam",
+  birthProvince = null,
+  birthLongitude = null,
+  birth_province = null,
+  birth_longitude = null,
+}) {
+  const loc = resolveBirthLocationArgs({ birthProvince, birthLongitude, birth_province, birth_longitude });
   return request(`/api/bat-tu/su-nghiep`, {
     method: "POST",
-    body: JSON.stringify({
-      birth_datetime_local: birthDatetimeLocal,
-      timezone,
-      gender,
-    }),
+    body: JSON.stringify(
+      withBirthLocation(
+        {
+          birth_datetime_local: birthDatetimeLocal,
+          timezone,
+          gender,
+        },
+        loc.birthProvince,
+        loc.birthLongitude,
+      ),
+    ),
   });
 }
 
-export function batTuTaiVan({ birthDatetimeLocal, timezone = muiCua(birthDatetimeLocal), gender = "nam" }) {
+export function batTuTaiVan({
+  birthDatetimeLocal,
+  timezone = muiCua(birthDatetimeLocal),
+  gender = "nam",
+  birthProvince = null,
+  birthLongitude = null,
+  birth_province = null,
+  birth_longitude = null,
+}) {
+  const loc = resolveBirthLocationArgs({ birthProvince, birthLongitude, birth_province, birth_longitude });
   return request(`/api/bat-tu/tai-van`, {
     method: "POST",
-    body: JSON.stringify({
-      birth_datetime_local: birthDatetimeLocal,
-      timezone,
-      gender,
-    }),
+    body: JSON.stringify(
+      withBirthLocation(
+        {
+          birth_datetime_local: birthDatetimeLocal,
+          timezone,
+          gender,
+        },
+        loc.birthProvince,
+        loc.birthLongitude,
+      ),
+    ),
   });
 }
 
-export function batTuLucThan({ birthDatetimeLocal, timezone = muiCua(birthDatetimeLocal), gender = "nam" }) {
+export function batTuLucThan({
+  birthDatetimeLocal,
+  timezone = muiCua(birthDatetimeLocal),
+  gender = "nam",
+  birthProvince = null,
+  birthLongitude = null,
+  birth_province = null,
+  birth_longitude = null,
+}) {
+  const loc = resolveBirthLocationArgs({ birthProvince, birthLongitude, birth_province, birth_longitude });
   return request(`/api/bat-tu/luc-than`, {
     method: "POST",
-    body: JSON.stringify({
-      birth_datetime_local: birthDatetimeLocal,
-      timezone,
-      gender,
-    }),
+    body: JSON.stringify(
+      withBirthLocation(
+        {
+          birth_datetime_local: birthDatetimeLocal,
+          timezone,
+          gender,
+        },
+        loc.birthProvince,
+        loc.birthLongitude,
+      ),
+    ),
   });
 }
 
-export function batTuSucKhoe({ birthDatetimeLocal, timezone = muiCua(birthDatetimeLocal), gender = "nam" }) {
+export function batTuSucKhoe({
+  birthDatetimeLocal,
+  timezone = muiCua(birthDatetimeLocal),
+  gender = "nam",
+  birthProvince = null,
+  birthLongitude = null,
+  birth_province = null,
+  birth_longitude = null,
+}) {
+  const loc = resolveBirthLocationArgs({ birthProvince, birthLongitude, birth_province, birth_longitude });
   return request(`/api/bat-tu/suc-khoe`, {
     method: "POST",
-    body: JSON.stringify({
-      birth_datetime_local: birthDatetimeLocal,
-      timezone,
-      gender,
-    }),
+    body: JSON.stringify(
+      withBirthLocation(
+        {
+          birth_datetime_local: birthDatetimeLocal,
+          timezone,
+          gender,
+        },
+        loc.birthProvince,
+        loc.birthLongitude,
+      ),
+    ),
   });
 }
 
@@ -939,18 +1041,15 @@ export async function downloadBatTuBaoMenhPdf({
     const token = readStoredSessionToken();
     if (token) headers["X-Session-Token"] = token;
   }
-  const prov = typeof birthProvince === "string" && birthProvince.trim() ? birthProvince : birth_province;
-  const lon = birthLongitude !== null && birthLongitude !== undefined && birthLongitude !== ""
-    ? birthLongitude
-    : birth_longitude;
+  const loc = resolveBirthLocationArgs({ birthProvince, birthLongitude, birth_province, birth_longitude });
   const payload = withBirthLocation(
     {
       birth_datetime_local: birthDatetimeLocal,
       timezone,
       gender,
     },
-    prov,
-    lon,
+    loc.birthProvince,
+    loc.birthLongitude,
   );
   if (typeof currentAge === "number" && Number.isInteger(currentAge) && currentAge >= 0 && currentAge <= 150) {
     payload.current_age = currentAge;
