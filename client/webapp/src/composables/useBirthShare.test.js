@@ -4,7 +4,7 @@
 
 import { describe, expect, it } from "vitest";
 
-import { encodeBirthSlug, parseBirthSlug } from "./useBirthShare.js";
+import { buildShareLink, encodeBirthSlug, parseBirthSlug, syncBirthInUrl } from "./useBirthShare.js";
 
 
 describe("parseBirthSlug", () => {
@@ -188,9 +188,29 @@ describe("parseBirthSlug", () => {
     expect(parseBirthSlug("1995-08-15-10-xyz")).toBeNull();
   });
 
+  it("parses dash-separated format with minutes and optional gender (YYYY-MM-DD-HH-MM[-nam|nu])", () => {
+    expect(parseBirthSlug("1992-08-20-15-45-nu")).toEqual({
+      birthDatetimeLocal: "1992-08-20T15:45:00",
+      gender: "nữ",
+      source: "kabala",
+    });
+    expect(parseBirthSlug("1992-08-20-15-45")).toEqual({
+      birthDatetimeLocal: "1992-08-20T15:45:00",
+      gender: null,
+      source: "kabala",
+    });
+    expect(parseBirthSlug("1992-08-20-15-45", "nu")).toEqual({
+      birthDatetimeLocal: "1992-08-20T15:45:00",
+      gender: "nữ",
+      source: "kabala",
+    });
+    expect(parseBirthSlug("1992-08-20-15-60-nu")).toBeNull();
+  });
+
   it("rejects too few or too many segments", () => {
     expect(parseBirthSlug("1995-08-15")).toBeNull();
     expect(parseBirthSlug("1995-08-15-10-nam-extra")).toBeNull();
+    expect(parseBirthSlug("1995-08-15-10-30-nam-extra")).toBeNull();
   });
 });
 
@@ -234,6 +254,54 @@ describe("round-trip encode → parse", () => {
       const parsed = parseBirthSlug(slug);
       expect(parsed.birthDatetimeLocal).toBe(original.birthDatetimeLocal);
       expect(parsed.gender).toBe(original.gender);
+    }
+  });
+
+  it("buildShareLink preserves minutes, gender, and timezone for round-trip (Ca 396)", async () => {
+    const { vi } = await import("vitest");
+    vi.resetModules();
+    localStorage.clear();
+    try {
+      window.history.replaceState({}, "", "/");
+      const link = buildShareLink({
+        birthDatetimeLocal: "1992-08-20T15:45",
+        gender: "nữ",
+        timezone: "Asia/Tokyo",
+      });
+      const parsedUrl = new URL(link);
+      expect(parsedUrl.searchParams.get("birth")).toBe("1992-08-20T15:45");
+      expect(parsedUrl.searchParams.get("gender")).toBe("nu");
+      expect(parsedUrl.searchParams.get("tz")).toBe("Asia/Tokyo");
+
+      window.history.replaceState({}, "", parsedUrl.search);
+      const { applyBirthFromUrlOnMount } = await import("./useBirthShare.js");
+      const { activePerson } = await import("../stores/profileStore.js");
+      const applied = applyBirthFromUrlOnMount();
+      expect(applied).toMatchObject({
+        birthDatetimeLocal: "1992-08-20T15:45:00",
+        gender: "nữ",
+        timezone: "Asia/Tokyo",
+        source: "iso",
+      });
+      expect(activePerson.value).toMatchObject({
+        birth_datetime_local: "1992-08-20T15:45:00",
+        gender: "nữ",
+        timezone: "Asia/Tokyo",
+      });
+
+      // syncBirthInUrl chuyển sang hồ sơ giờ tròn: giữ kabala slug, dọn gender cũ, cập nhật tz
+      syncBirthInUrl({
+        birthDatetimeLocal: "1990-05-10T09:00:00",
+        gender: "nam",
+        timezone: "Etc/GMT-8",
+      });
+      const afterSwitch = new URL(window.location.href);
+      expect(afterSwitch.searchParams.get("birth")).toBe("1990-05-10-09-nam");
+      expect(afterSwitch.searchParams.get("gender")).toBeNull();
+      expect(afterSwitch.searchParams.get("tz")).toBe("Etc/GMT-8");
+    } finally {
+      localStorage.clear();
+      window.history.replaceState({}, "", "/");
     }
   });
 });

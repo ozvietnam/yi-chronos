@@ -79,14 +79,16 @@ TINH_NGU_HANH = {
     "禽": "Thổ", "心": "Kim", "柱": "Kim", "英": "Hỏa", "芮": "Thổ",
 }
 
-# 8 thần (Bát thần — theo phái Lưu Bá Ôn)
+# 8 thần (Bát thần — cả Dương Cục và Âm Cục theo phái Lưu Bá Ôn / kinqimen)
 THAN_VN = {
     "符": "Trị Phù",      # 值符, đứng đầu (đại cát)
     "蛇": "Đằng Xà",      # 螣蛇, ảo biến
     "陰": "Thái Âm",      # 太陰, kín mưu (cát)
     "合": "Lục Hợp",      # 六合, hòa hợp (cát)
-    "勾": "Câu Trần",     # 勾陳, hình thương (hung)
-    "雀": "Chu Tước",     # 朱雀, truyền tin, gian (hung)
+    "勾": "Câu Trần",     # 勾陳, hình thương (hung) — Dương Cục
+    "虎": "Bạch Hổ",      # 白虎, sát phạt/cản trở (hung) — Âm Cục
+    "雀": "Chu Tước",     # 朱雀, truyền tin, gian (hung) — Dương Cục
+    "玄": "Huyền Vũ",     # 玄武, ám muội/kín đáo (hung) — Âm Cục
     "地": "Cửu Địa",      # 九地, ẩn náu (cát)
     "天": "Cửu Thiên",    # 九天, vươn cao (đại cát)
 }
@@ -600,5 +602,6 @@ TINH_CAT_HUNG = {
 }
 THAN_CAT_HUNG = {
     "符": "đại cát", "蛇": "hung", "陰": "cát", "合": "cát",
-    "勾": "hung", "雀": "hung", "地": "cát", "天": "đại cát",
+    "勾": "hung", "虎": "hung", "雀": "hung", "玄": "hung",
+    "地": "cát", "天": "đại cát",
 }

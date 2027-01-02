@@ -779,7 +779,7 @@ const catHungClass = (label) => {
 
           <blockquote class="km-insight-quote">
             <strong>📜 Cổ thư Kỳ Môn:</strong>
-            <p>{{ ins.dam_lien_quote }}</p>
+            <p>{{ ins.trich_dan_co_thu || ins.dam_lien_quote }}</p>
           </blockquote>
 
           <div v-if="ins.goc_nhin || ins.paradigm" class="km-insight-paradigm">

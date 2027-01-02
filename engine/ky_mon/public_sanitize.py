@@ -47,6 +47,7 @@ _KEY_RENAMES = {
     "paradigm": "goc_nhin",
     "paradigm_alignment": "goc_nhin_dong_dieu",
     "cuu_tinh_note_dam_lien": "cuu_tinh_note",
+    "dam_lien_quote": "trich_dan_co_thu",
 }
 _DAM_LIEN_CI_RE = re.compile(r"đàm[ \t]+liên", re.IGNORECASE)
 _IRON_RULE_CI_RE = re.compile(r"iron[ \t]+rule(?:[ \t]*#\d+)?", re.IGNORECASE)

@@ -7,6 +7,7 @@
  * Props:
  *   - birthDatetimeLocal (string, required) — ISO local datetime
  *   - gender (string, optional) — 'nam' | 'nữ'
+ *   - timezone (string, optional) — IANA timezone (e.g. 'Asia/Ho_Chi_Minh')
  *   - personName (string, optional) — for the title attribute
  */
 
@@ -16,6 +17,7 @@ import { buildShareLink, syncBirthInUrl } from "../composables/useBirthShare.js"
 const props = defineProps({
   birthDatetimeLocal: { type: String, required: true },
   gender: { type: String, default: null },
+  timezone: { type: String, default: null },
   personName: { type: String, default: "" },
 });
 
@@ -26,6 +28,7 @@ async function copy() {
   const url = buildShareLink({
     birthDatetimeLocal: props.birthDatetimeLocal,
     gender: props.gender,
+    timezone: props.timezone,
   });
   if (!url) return;
   try {
@@ -42,6 +45,7 @@ function pinToUrl() {
   syncBirthInUrl({
     birthDatetimeLocal: props.birthDatetimeLocal,
     gender: props.gender,
+    timezone: props.timezone,
   });
   pinned.value = true;
   setTimeout(() => (pinned.value = false), 2000);

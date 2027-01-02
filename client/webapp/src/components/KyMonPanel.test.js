@@ -620,3 +620,37 @@ it("giao diện 3 tầng Kỳ Môn theo giờ (decisions/0058): API cũ ẩn g�
   expect(layerRules).not.toMatch(/#[0-9a-f]{3,8}\b|rgb\(|rgba\(|!important/i);
   expect(vueSrc).not.toContain("quan_he_nhi_hop");
 });
+
+it("khóa hồi quy Ca 396: ưu tiên đọc khóa trich_dan_co_thu trong personal_insights", async () => {
+  await dung();
+  vi.stubGlobal("fetch", vi.fn((url) => {
+    if (String(url) === "/api/ky-mon/personal-reading") {
+      return tra({
+        ky_mon_state: {
+          tiet_khi_vn: "Tiểu Thử",
+          bai_cuc: { duong_am: "Âm Cục", cuc_so: 8, nguyen: "Hạ nguyên" },
+        },
+        personal_insights: [
+          {
+            id: "than_ratio",
+            title: "Bát thần: 5 cát / 3 hung",
+            cung: "(tổng thể)",
+            category: "đại cát",
+            elements: [],
+            trich_dan_co_thu: "Trích dẫn cổ thư chuẩn Ca 396 (Bạch Hổ, Huyền Vũ).",
+            goc_nhin: "Góc nhìn cân bằng.",
+            life_application: "Quan sát bình tĩnh.",
+          },
+        ],
+      });
+    }
+    return tra({});
+  }));
+  host.querySelector(".km-personal-btn").click();
+  await cho();
+  expect(host.querySelector(".km-insight-quote")?.textContent).toContain(
+    "Trích dẫn cổ thư chuẩn Ca 396 (Bạch Hổ, Huyền Vũ).",
+  );
+  const vueSrc = fs.readFileSync(path.resolve(__dirname, "KyMonPanel.vue"), "utf8");
+  expect(vueSrc).toContain("ins.trich_dan_co_thu || ins.dam_lien_quote");
+});

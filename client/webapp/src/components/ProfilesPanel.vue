@@ -58,6 +58,7 @@ const activeSection = ref("persons");
 const newPersonDraft = ref({
   name: "",
   role: "self",
+  gender: "",
   birth_year: "",
   birth_datetime_local: "",
   birth_location: "",
@@ -178,6 +179,8 @@ const stats = computed(() => ({
         <BirthShareButton
           v-if="activePerson?.birth_datetime_local"
           :birth-datetime-local="activePerson.birth_datetime_local"
+          :gender="activePerson.gender || null"
+          :timezone="activePerson.timezone || null"
           :person-name="activePerson.name"
           class="ab-share"
         />
