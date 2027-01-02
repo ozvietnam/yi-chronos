@@ -438,7 +438,7 @@ function pickType(value) {
 }
 .cg-line-badge {
   margin-left: auto;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   color: var(--read-han, #e8be5a);
   background: var(--read-cite-bg, rgba(232, 190, 90, 0.12));
   border-radius: 999px;

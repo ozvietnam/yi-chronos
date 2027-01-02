@@ -792,7 +792,7 @@ const waveBars = computed(() =>
 .vrp-cadence-lbls {
   display: flex;
   justify-content: space-between;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   color: var(--read-text-dim, #bfa98b);
 }
 @media (prefers-reduced-motion: reduce) {

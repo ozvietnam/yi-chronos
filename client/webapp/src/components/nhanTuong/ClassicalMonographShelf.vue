@@ -644,7 +644,7 @@ function resetBookFilters() {
 }
 .cm-book-tag {
   align-self: flex-start;
-  font-size: 0.69rem;
+  font-size: 0.75rem;
   font-weight: 700;
   color: var(--read-jade, #6fa388);
 }

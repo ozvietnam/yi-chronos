@@ -275,7 +275,7 @@ const QUAD_ARCS = [
   font-variant-numeric: tabular-nums;
 }
 .fc-dial-name {
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   line-height: 1.2;
   color: var(--read-text-dim, #bfa98b);
 }

@@ -474,12 +474,12 @@ function applyPreset(preset) {
   justify-content: space-between;
   gap: 6px;
   flex-wrap: wrap;
-  font-size: 0.69rem;
+  font-size: 0.75rem;
   color: var(--read-text-dim, #bfa98b);
 }
 .taq-wave-tag {
   font-weight: 700;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   color: var(--read-jade, #6fa388);
 }
 .taq-wave-tag.is-pulse {
@@ -505,7 +505,7 @@ function applyPreset(preset) {
 }
 .taq-wave-cap {
   margin: 0;
-  font-size: 0.69rem;
+  font-size: 0.75rem;
   line-height: 1.35;
   color: var(--read-text-soft, #e0d2bc);
 }
