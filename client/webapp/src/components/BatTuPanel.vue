@@ -153,6 +153,11 @@ const PROFILE_CONCERN_TO_CHIP = Object.freeze({
   go_khuc_mac_tinh_cam: "tinh_cam",
   huong_di_con_cai: "tinh_cam",
   hoi_phuc_nang_luong: "suc_khoe",
+  su_nghiep: "su_nghiep",
+  tien_bac: "tien_bac",
+  tinh_cam: "tinh_cam",
+  suc_khoe: "suc_khoe",
+  quyet_dinh: "quyet_dinh",
 });
 
 const CHIP_TO_PROFILE_CONCERN = Object.freeze({
@@ -160,6 +165,7 @@ const CHIP_TO_PROFILE_CONCERN = Object.freeze({
   tien_bac: "giu_an_toan_tien",
   tinh_cam: "go_khuc_mac_tinh_cam",
   suc_khoe: "hoi_phuc_nang_luong",
+  quyet_dinh: "quyet_dinh",
 });
 
 const DILEMMA_TO_CHIP = Object.freeze({
@@ -178,6 +184,11 @@ const PROFILE_CONCERN_LABELS = Object.freeze({
   go_khuc_mac_tinh_cam: "Gỡ khúc mắc tình cảm",
   huong_di_con_cai: "Hướng đi con cái",
   hoi_phuc_nang_luong: "Hồi phục năng lượng",
+  su_nghiep: "Sự nghiệp",
+  tien_bac: "Tiền bạc",
+  tinh_cam: "Tình cảm",
+  suc_khoe: "Sức khỏe",
+  quyet_dinh: "Quyết định",
 });
 
 const DILEMMA_LABEL_BY_ID = Object.freeze(
@@ -296,6 +307,7 @@ function soulmateSaveOptions() {
     personId: numericPersonId.value,
     isLoggedIn: isAuthenticated.value,
     sessionToken: sessionToken.value || "",
+    requireServer: Boolean(isAuthenticated.value && numericPersonId.value),
   };
 }
 
@@ -331,8 +343,12 @@ function onKhayConcernChange(nextConcern) {
 function onKhayFeedbackSaved(event) {
   const outcome = event?.outcome;
   if (outcome !== "dung" && outcome !== "chua_khop") return;
+  const payload = { outcome };
+  if (typeof savedCalibrationLayer.value.note === "string" && savedCalibrationLayer.value.note.trim()) {
+    payload.note = savedCalibrationLayer.value.note.trim();
+  }
   soulmateProfile
-    .saveLayer("calibration", { outcome }, soulmateSaveOptions())
+    .saveLayer("calibration", payload, soulmateSaveOptions())
     .catch(() => {
       /* lỗi lưu nền không làm gián đoạn việc đọc lá số */
     });
