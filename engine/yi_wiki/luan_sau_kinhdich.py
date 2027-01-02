@@ -316,7 +316,7 @@ _HEXAGRAM_META: list[dict] = [
     (19, "lam", "Lâm", "臨", "Khôn", "Đoài"),
     (20, "quan", "Quán", "觀", "Tốn", "Khôn"),
     (21, "phe-hap", "Phệ Hạp", "噬嗑", "Ly", "Chấn"),
-    (22, "bi", "Bí", "賁", "Cấn", "Ly"),
+    (22, "bi-son-hoa", "Bí", "賁", "Cấn", "Ly"),
     (23, "bac", "Bác", "剝", "Cấn", "Khôn"),
     (24, "phuc", "Phục", "復", "Khôn", "Chấn"),
     (25, "vo-vong", "Vô Vọng", "無妄", "Càn", "Chấn"),
@@ -333,7 +333,7 @@ _HEXAGRAM_META: list[dict] = [
     (36, "minh-di", "Minh Di", "明夷", "Khôn", "Ly"),
     (37, "gia-nhan", "Gia Nhân", "家人", "Tốn", "Ly"),
     (38, "khue", "Khuê", "睽", "Ly", "Đoài"),
-    (39, "kien", "Kiển", "蹇", "Khảm", "Cấn"),
+    (39, "kien-thuy-son", "Kiển", "蹇", "Khảm", "Cấn"),
     (40, "giai", "Giải", "解", "Chấn", "Khảm"),
     (41, "ton", "Tổn", "損", "Cấn", "Đoài"),
     (42, "ich", "Ích", "益", "Tốn", "Chấn"),
@@ -588,9 +588,15 @@ def _clean_public_hexagram_markdown(body: str) -> str:
     return text.strip()
 
 
+_SLUG_FILE_OVERRIDES: dict[str, str] = {
+    "bi-son-hoa": "quẻ/22-bi.md",
+    "kien-thuy-son": "quẻ/39-kien.md",
+}
+
+
 def _hexagram_slug_to_filename(slug: str, number: int) -> str:
     """Map (number, slug) → filename trong quẻ/. Format: NN-slug.md (zero-padded)."""
-    return f"quẻ/{number:02d}-{slug}.md"
+    return _SLUG_FILE_OVERRIDES.get(slug, f"quẻ/{number:02d}-{slug}.md")
 
 
 def list_hexagrams() -> list[dict]:

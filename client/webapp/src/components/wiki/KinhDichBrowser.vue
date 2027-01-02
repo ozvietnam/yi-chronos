@@ -90,7 +90,7 @@ async function selectHexagram(slug, number) {
   detailLoading.value = true;
   detailError.value = "";
   try {
-    // Use number as slug since slugs are not unique (4-Mông và 39-Kiển cùng slug "kien")
+    // Look up by number (slugs are now 64/64 unique; number keeps URLs compact and stable)
     const r = await fetch(`/api/yi-wiki/kinh-dich/que/${number}`);
     if (seq !== detailReqSeq) return;
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
@@ -206,7 +206,7 @@ onMounted(loadList);
           <HexagramSvg :upper="selectedHex.upper" :lower="selectedHex.lower" :size="120" />
           <div class="meta-info">
             <p><b>Cấu trúc:</b> {{ selectedHex.upper }} trên + {{ selectedHex.lower }} dưới</p>
-            <p v-if="!selectedHex.has_deep" class="depth-warn">⚠️ Quẻ này dùng bản chuẩn Trình Di (bản quét Ngô Tất Tố chưa đủ rõ)</p>
+            <p v-if="!selectedHex.has_deep" class="depth-warn">⚠️ Quẻ này dùng bản chuẩn Trình Di (tư liệu đối chiếu chưa đủ rõ)</p>
           </div>
         </div>
         <article class="drawer-markdown" v-html="renderMarkdown(selectedHex.body_markdown)"></article>
