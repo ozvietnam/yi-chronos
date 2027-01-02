@@ -119,4 +119,33 @@ describe("Ca 301 Vòng 3 — hồi quy UI / WCAG / mobile", () => {
     expect(colors).not.toContain("#f29cb7");
     expect(new Set(colors).size).toBe(colors.length);
   });
+
+  it("Ca 410: YiDiepPanel.vue không còn font-size < 12px/0.75rem, khóa <small>, .panel-title small & label span", () => {
+    const src = read("YiDiepPanel.vue");
+    const style = src.slice(src.indexOf("<style"));
+    const template = src.slice(src.indexOf("<template"), src.indexOf("</template>"));
+    const toPx = (v, u) => {
+      const n = Number(v);
+      const unit = u.toLowerCase();
+      if (unit === "px") return n;
+      if (unit === "pt") return (n * 4) / 3;
+      return n * 16;
+    };
+    const sub12 = [];
+    for (const m of `${style}\n${template}`.matchAll(/font-size\s*[:=]\s*["']?([^;"'}\n]+)/gi)) {
+      const raw = m[1].replace(/\s*!important\s*/gi, "").trim();
+      if (/^max\(\s*12px\s*,/i.test(raw)) continue;
+      const plain = raw.match(/^([0-9]*\.?[0-9]+)\s*(px|rem|em|pt)?$/i);
+      const scaled = raw.match(/^calc\(\s*([0-9]*\.?[0-9]+)\s*(px|rem|em|pt)\s*\*\s*var\([^)]+\)\s*\)$/i);
+      if (scaled && toPx(scaled[1], scaled[2]) * 0.9 < 12) sub12.push(raw);
+      else if (plain && toPx(plain[1], plain[2] || "px") < 12) sub12.push(raw);
+    }
+    expect(sub12).toEqual([]);
+    expect(style).toMatch(/\bsmall\s*\{\s*font-size:\s*(12px|0\.75rem)\s*;/);
+    expect(style).toMatch(/\.panel-title\s+small\s*\{\s*font-size:\s*(12px|0\.75rem)\s*;/);
+    expect(style).toMatch(/\.d-form\s+label\s+span\s*\{\s*font-size:\s*(12px|0\.75rem)\s*;/);
+    expect(style).toMatch(/\.d-quai\s+small\s*\{[^}]*font-size:\s*(12px|0\.75rem)\s*;/);
+    expect(style).toMatch(/\.dn\s+small\s*\{[^}]*font-size:\s*(12px|0\.75rem)\s*;/);
+    expect(src).not.toMatch(/purple|violet|indigo/i);
+  });
 });

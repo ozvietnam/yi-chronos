@@ -233,6 +233,8 @@ function toggleExpand(age) {
 
 <style scoped>
 .sr-panel { display: flex; flex-direction: column; gap: 12px; }
+small { font-size: 0.75rem; }
+.panel-title small { font-size: 0.75rem; }
 
 .sr-note {
   font-size: 0.82rem; color: var(--read-text-dim);
@@ -248,7 +250,8 @@ function toggleExpand(age) {
 }
 
 .sr-form label { display: flex; flex-direction: column; gap: 4px;
-  font-size: 0.74rem; color: var(--read-text-dim); min-width: 0; }
+  font-size: 0.75rem; color: var(--read-text-dim); min-width: 0; }
+.sr-form label span { font-size: 0.75rem; }
 
 .sr-form input {
   width: 100%; min-width: 0; box-sizing: border-box;
@@ -262,7 +265,7 @@ function toggleExpand(age) {
 .preset-btn {
   background: var(--read-overlay-subtle); border: 1px solid var(--read-border);
   color: var(--read-text-soft); padding: 5px 7px; border-radius: 4px;
-  font-size: 0.72rem; cursor: pointer;
+  font-size: 0.75rem; cursor: pointer;
 }
 
 .apply-btn {
@@ -290,14 +293,14 @@ function toggleExpand(age) {
 
 .sr-card-head {
   display: flex; justify-content: space-between; align-items: baseline;
-  font-size: 0.78rem;
+  flex-wrap: wrap; gap: 4px; font-size: 0.78rem;
 }
 .age { font-weight: 700; color: var(--read-han); font-size: 0.92rem; }
-.date { color: var(--read-text-dim); font-size: 0.72rem; font-family: ui-monospace, monospace; }
+.date { color: var(--read-text-dim); font-size: 0.75rem; font-family: ui-monospace, monospace; }
 
 .sr-card-body { display: flex; flex-direction: column; gap: 2px; }
 
-.line { display: flex; gap: 6px; align-items: baseline; font-size: 0.74rem; }
+.line { display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline; font-size: 0.75rem; line-height: 1.4; }
 .lbl { color: var(--read-text-dim); width: 38px; }
 .val { color: var(--read-text-soft); }
 .line.element .val { font-weight: 600; }
@@ -307,29 +310,30 @@ function toggleExpand(age) {
   display: flex; flex-direction: column; gap: 6px;
 }
 .sr-detail h3 {
-  margin: 4px 0 2px 0; font-size: 0.74rem;
+  margin: 4px 0 2px 0; font-size: 0.75rem;
   color: var(--read-text-dim); text-transform: uppercase; letter-spacing: 0.5px;
 }
-.moment { font-size: 0.74rem; color: var(--read-text-dim); margin: 0; }
+.moment { font-size: 0.75rem; color: var(--read-text-dim); margin: 0; line-height: 1.4; overflow-wrap: anywhere; }
 .moment code {
   background: var(--read-overlay-subtle); padding: 1px 5px; border-radius: 3px;
 }
 
 .sr-detail ul { list-style: none; margin: 0; padding: 0; }
-.sr-detail .bodies { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 2px; }
+.sr-detail .bodies { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 2px; overflow-x: auto; }
 
 .sr-detail .bodies li {
-  display: grid; grid-template-columns: minmax(108px, auto) 1fr 50px 20px;
-  font-size: 0.72rem; color: var(--read-text-soft); padding: 1px 4px;
+  display: grid; grid-template-columns: minmax(108px, auto) minmax(0, 1fr) 52px 20px;
+  gap: 4px; align-items: baseline; line-height: 1.4;
+  font-size: 0.75rem; color: var(--read-text-soft); padding: 1px 4px;
 }
 .bn { color: var(--read-text-dim); }
-.bd { font-family: ui-monospace, monospace; font-size: 0.7rem; }
+.bd { font-family: ui-monospace, monospace; font-size: 0.75rem; }
 .retro { color: var(--read-vermilion-text); font-weight: 700; }
 
 .sr-detail .aspects li {
-  font-size: 0.74rem; color: var(--read-text-soft); padding: 2px 4px;
+  font-size: 0.75rem; color: var(--read-text-soft); padding: 2px 4px; line-height: 1.4;
 }
-.sr-detail .aspects small { color: var(--read-text-dim); margin-left: 4px; }
+.sr-detail .aspects small { color: var(--read-text-dim); margin-left: 4px; font-size: 0.75rem; }
 
 .today-hint {
   font-size: 0.78rem; color: var(--read-text-dim);
@@ -357,7 +361,7 @@ function toggleExpand(age) {
   background: var(--read-bg-soft);
 }
 .sr-dual-card .sr-dual-kicker {
-  margin: 0 0 5px; font-size: 11px; font-weight: 700;
+  margin: 0 0 5px; font-size: 12px; font-weight: 700;
   letter-spacing: 0.03em; text-transform: uppercase; color: var(--read-heading);
 }
 .sr-dual-grid {
