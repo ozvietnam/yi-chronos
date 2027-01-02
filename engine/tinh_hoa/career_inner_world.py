@@ -8,6 +8,7 @@
 """
 from __future__ import annotations
 
+import re
 import unicodedata
 
 ROLES_6: dict[str, str] = {
@@ -113,7 +114,7 @@ _ROLE_INNER: dict[str, dict[str, str]] = {
 _INDUSTRY_WORLD: dict[str, dict[str, str]] = {
     "thuong_mai_xnk": {
         "ap_luc": "Nhịp giao hàng, tỷ giá, chứng từ và tiến độ đối tác đổi liên tục khiến đầu óc luôn trong trạng thái canh mốc.",
-        "cach_sinh_loc": "Giữ dòng lưu thông sạch: kiểm chặt chứng từ đầu nguồn, rõ điều kiện thanh toán và giữ uy tín lịch giao.",
+        "cach_sinh_loc": "Giữ dòng lưu thông sạch bằng cách kiểm chặt chứng từ đầu nguồn, rõ điều kiện thanh toán và giữ uy tín lịch giao.",
         "qua_tai": "Xử lý phát sinh phút chót bằng kinh nghiệm miệng thay vì chốt sẵn phương án dự phòng tuyến vận chuyển.",
         "tuan_nay": "Soát lại 1 lô hàng hoặc hợp đồng sát hạn để khóa sớm điểm nghẽn giấy tờ trước giờ cắt.",
     },
@@ -125,7 +126,7 @@ _INDUSTRY_WORLD: dict[str, dict[str, str]] = {
     },
     "cong_nghe_san_xuat": {
         "ap_luc": "Đứt gãy nhỏ trong chuỗi kỹ thuật, lỗi hệ thống hoặc độ lệch quy trình dễ dồn toàn bộ gánh nặng về khâu vận hành.",
-        "cach_sinh_loc": "Ổn định nền chuẩn: tự động hóa việc lặp lại, đo lỗi tận gốc và ưu tiên độ bền trước tốc độ ngắn hạn.",
+        "cach_sinh_loc": "Ổn định nền chuẩn bằng cách tự động hóa việc lặp lại, đo lỗi tận gốc và ưu tiên độ bền trước tốc độ ngắn hạn.",
         "qua_tai": "Cứu cháy liên tiếp bằng sức người mà không ghi lại nguyên nhân gốc để khóa lặp lại.",
         "tuan_nay": "Chọn 1 lỗi lặp nhiều nhất tuần qua và chốt 1 bước kiểm tra tự động hoặc bảng kiểm cố định.",
     },
@@ -168,11 +169,29 @@ _INDUSTRY_ALIASES: dict[str, str] = {
 }
 
 
+_PUNCT_SEP = re.compile(r"[-–—_/,.!&:;]+")
+
+
 def _slug_plain(raw: object) -> str:
-    txt = unicodedata.normalize("NFKD", str(raw or "").strip().lower())
+    if not isinstance(raw, str):
+        return ""
+    txt = unicodedata.normalize("NFKD", raw.strip().lower())
     txt = "".join(ch for ch in txt if not unicodedata.combining(ch))
-    txt = txt.replace("đ", "d").replace("-", " ").replace("/", " ")
+    txt = _PUNCT_SEP.sub(" ", txt.replace("đ", "d"))
     return " ".join(txt.split())
+
+
+for _rk, _rv in ROLES_6.items():
+    _ROLE_ALIASES.setdefault(_slug_plain(_rv), _rk)
+for _ik, _im in INDUSTRIES_6.items():
+    _INDUSTRY_ALIASES.setdefault(_slug_plain(_im["label"]), _ik)
+
+
+def _lower_lead(text: str) -> str:
+    """Hạ chữ cái đầu khi nối câu nếu không phải từ viết tắt toàn hoa (vd XNK, OKR, CV)."""
+    if len(text) >= 2 and text[0].isupper() and text[1].isupper():
+        return text
+    return text[0].lower() + text[1:] if text else text
 
 
 def chuan_hoa_vi_the(raw: object) -> str | None:
@@ -199,23 +218,33 @@ def chuan_hoa_nganh(raw: object) -> str | None:
     return _INDUSTRY_ALIASES.get(s)
 
 
-def _chon_vai_tro_sinh_loc(role: str | None, la_so: dict | None) -> str:
+def _chon_vai_tro_sinh_loc(role: str | None, la_so: dict | None) -> str | None:
+    votes: dict[str, int] = {"nguoi_mo_duong": 0, "nguoi_giu_kho": 0, "co_van_chuyen_mon": 0}
     if isinstance(la_so, dict):
-        fn_to_chi = la_so.get("fn_to_chi") or {}
-        ct = la_so.get("chinh_tinh_per_palace") or {}
-        votes: dict[str, int] = {"nguoi_mo_duong": 0, "nguoi_giu_kho": 0, "co_van_chuyen_mon": 0}
+        fn_to_chi = la_so.get("fn_to_chi")
+        fn_map = fn_to_chi if isinstance(fn_to_chi, dict) else {}
+        ct = la_so.get("chinh_tinh_per_palace")
+        ct_map = ct if isinstance(ct, dict) else {}
         for cung, w in (("quan_loc", 2), ("tai_bach", 2), ("menh", 1)):
-            chi = fn_to_chi.get(cung)
-            for sao in ct.get(chi) or []:
+            chi_raw = fn_map.get(cung)
+            chi = chi_raw if isinstance(chi_raw, str) and chi_raw else cung
+            stars = ct_map.get(chi)
+            if not isinstance(stars, (list, tuple, set)):
+                continue
+            for sao in stars:
                 wr = _STAR_WEALTH_GROUP.get(str(sao))
                 if wr:
                     votes[wr] += w
-        best_val = max(votes.values())
-        if best_val > 0:
-            for key in ("nguoi_giu_kho", "co_van_chuyen_mon", "nguoi_mo_duong"):
-                if votes[key] == best_val:
-                    return key
-    return _ROLE_DEFAULT_WEALTH.get(role or "", "co_van_chuyen_mon")
+    best_val = max(votes.values())
+    if best_val > 0:
+        leaders = [k for k, v in votes.items() if v == best_val]
+        default_for_role = _ROLE_DEFAULT_WEALTH.get(role or "")
+        if default_for_role in leaders:
+            return default_for_role
+        for key in ("nguoi_mo_duong", "nguoi_giu_kho", "co_van_chuyen_mon"):
+            if key in leaders:
+                return key
+    return _ROLE_DEFAULT_WEALTH.get(role or "") if role else None
 
 
 def danh_muc_nghe_6x6() -> dict:
@@ -234,43 +263,51 @@ def dich_noi_tam_nghe(career_context: dict | None, la_so: dict | None = None) ->
     """
     if not isinstance(career_context, dict):
         return None
-    role = chuan_hoa_vi_the(career_context.get("role") or career_context.get("vi_the"))
-    industry = chuan_hoa_nganh(career_context.get("industry") or career_context.get("nganh"))
+    role = chuan_hoa_vi_the(career_context.get("role")) or chuan_hoa_vi_the(career_context.get("vi_the"))
+    industry = chuan_hoa_nganh(career_context.get("industry")) or chuan_hoa_nganh(career_context.get("nganh"))
     if not role and not industry:
         return None
 
-    r_key = role or "chuyen_gia"
-    i_key = industry or "dich_vu_doi_song"
-    r_data = _ROLE_INNER[r_key]
-    i_data = _INDUSTRY_WORLD[i_key]
-    i_meta = INDUSTRIES_6[i_key]
+    r_data = _ROLE_INNER[role] if role else None
+    i_data = _INDUSTRY_WORLD[industry] if industry else None
+    i_meta = INDUSTRIES_6[industry] if industry else None
     w_key = _chon_vai_tro_sinh_loc(role, la_so)
-    w_meta = WEALTH_ROLES[w_key]
+    w_meta = WEALTH_ROLES[w_key] if w_key else None
 
-    nhan_vi_the = ROLES_6[role] if role else "Chưa chọn vị thế"
-    nhan_nganh = i_meta["label"] if industry else "Chưa chọn nhóm ngành"
-    ap_luc = f"{r_data['ap_luc']} {i_data['ap_luc']}" if (role and industry) else (r_data["ap_luc"] if role else i_data["ap_luc"])
-    cach_sinh_loc = f"{r_data['don_bay']} {i_data['cach_sinh_loc']}" if (role and industry) else (r_data["don_bay"] if role else i_data["cach_sinh_loc"])
-    qua_tai = f"{r_data['qua_tai']} {i_data['qua_tai']}" if (role and industry) else (r_data["qua_tai"] if role else i_data["qua_tai"])
-    tuan_nay = i_data["tuan_nay"] if industry else r_data["hanh_dong"]
-    if role and industry:
-        tuan_nay = f"{r_data['hanh_dong']} Song song, {i_data['tuan_nay'][0].lower() + i_data['tuan_nay'][1:]}"
+    nhan_vi_the = ROLES_6[role] if role else ""
+    nhan_nganh = i_meta["label"] if i_meta else ""
+    ap_luc = f"{r_data['ap_luc']} {i_data['ap_luc']}" if (r_data and i_data) else (r_data["ap_luc"] if r_data else i_data["ap_luc"])
+    cach_sinh_loc = f"{r_data['don_bay']} {i_data['cach_sinh_loc']}" if (r_data and i_data) else (r_data["don_bay"] if r_data else i_data["cach_sinh_loc"])
+    qua_tai = f"{r_data['qua_tai']} {i_data['qua_tai']}" if (r_data and i_data) else (r_data["qua_tai"] if r_data else i_data["qua_tai"])
+    if r_data and i_data:
+        tuan_nay = f"{r_data['hanh_dong']} Về đặc thù ngành, {_lower_lead(i_data['tuan_nay'])}"
+    else:
+        tuan_nay = i_data["tuan_nay"] if i_data else r_data["hanh_dong"]
 
-    loi_dich = (
-        f"Ở vai trò {w_meta['label']} ({nhan_vi_the} · {nhan_nganh}), "
-        f"điểm dễ bào mòn nhất nằm ở chỗ: {ap_luc} "
-        f"Hướng sinh lộc bền: {cach_sinh_loc}"
-    )
+    boi_canh_parts = [p for p in (nhan_vi_the, nhan_nganh) if p]
+    boi_canh = " · ".join(boi_canh_parts)
+    if w_meta:
+        loi_dich = (
+            f"Ở vai trò {w_meta['label']} ({boi_canh}), "
+            f"điểm dễ bào mòn nhất là {_lower_lead(ap_luc)} "
+            f"Hướng sinh lộc bền: {_lower_lead(cach_sinh_loc)}"
+        )
+    else:
+        loi_dich = (
+            f"Trong bối cảnh {boi_canh}, "
+            f"điểm dễ bào mòn nhất là {_lower_lead(ap_luc)} "
+            f"Hướng sinh lộc bền: {_lower_lead(cach_sinh_loc)}"
+        )
 
     return {
         "role": role,
         "role_label": nhan_vi_the,
         "industry": industry,
         "industry_label": nhan_nganh,
-        "element_pair": i_meta["elements"] if industry else "",
+        "element_pair": i_meta["elements"] if i_meta else "",
         "wealth_role": w_key,
-        "wealth_role_label": w_meta["label"],
-        "wealth_role_desc": w_meta["mo_ta"],
+        "wealth_role_label": w_meta["label"] if w_meta else "Chưa rõ vai trò",
+        "wealth_role_desc": w_meta["mo_ta"] if w_meta else "",
         "ap_luc_noi_tam": ap_luc,
         "cach_sinh_loc": cach_sinh_loc,
         "tin_hieu_qua_tai": qua_tai,
