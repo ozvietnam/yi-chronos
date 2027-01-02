@@ -935,4 +935,50 @@ describe("NhanTuongPanel", () => {
       globalThis.fetch = origFetch;
     }
   });
+
+  it("nối mượt Thiệp Hỏi Thăm 24 Tiết Khí với Bình pin Tầng 8 đầu trang và mở Phòng Tự Soi tại chỗ (0062)", async () => {
+    const origFetch = globalThis.fetch;
+    globalThis.fetch = async (url) => {
+      if (String(url).includes("/api/nhan-tuong/meta")) {
+        return { ok: true, json: async () => ({ cheiro_hand_types: {}, facs_catalog: {}, tiet_khi_24: [] }) };
+      }
+      return { ok: true, json: async () => ({}) };
+    };
+    try {
+      const { createApp, nextTick } = await import("vue");
+      const { default: NhanTuongPanel } = await import("./NhanTuongPanel.vue");
+      const host = document.createElement("div");
+      document.body.appendChild(host);
+      const app = createApp(NhanTuongPanel);
+      app.mount(host);
+      await nextTick();
+
+      const greeting = host.querySelector('[data-test="tiet-khi-greeting-card"]');
+      expect(greeting).not.toBeNull();
+      expect(greeting.textContent).toContain("Chào tiết");
+
+      const drawer = host.querySelector("details.nt-tang8-drawer");
+      expect(drawer).not.toBeNull();
+      expect(drawer.hasAttribute("open")).toBe(false);
+
+      const t8Chips = [...drawer.querySelectorAll("button.t8-chip")];
+      expect(t8Chips).toHaveLength(6);
+      t8Chips[0].click(); // Dưới 6 giờ
+      await nextTick();
+      t8Chips[3].click(); // Đang mệt
+      await nextTick();
+
+      expect(greeting.textContent).toContain("Cần nghỉ");
+      expect(greeting.textContent).not.toContain("Vận năm đang mở");
+
+      greeting.querySelector("button.tkg-cta").click();
+      await nextTick();
+      expect(host.querySelector(".nt-shell")?.classList.contains("is-local-mode")).toBe(true);
+
+      app.unmount();
+      host.remove();
+    } finally {
+      globalThis.fetch = origFetch;
+    }
+  });
 });
