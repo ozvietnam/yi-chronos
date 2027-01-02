@@ -65,12 +65,13 @@ describe("nhanTuongDeepPortrait0069 (decisions/0069)", () => {
     expect(portrait.sections[2].paragraphs.join(" ")).toContain("phi y tế");
     expect(portrait.sections[3].paragraphs.join(" ")).toContain("0.962");
     expect(portrait.sections[3].paragraphs.join(" ")).toContain("(Thanh) 82/100");
-    // Trích dẫn cổ thư thật từ #2263 (Băng Giám) & #2264 (36 thẻ đầu 3D), không lộ mã nội bộ
+    // Trích dẫn cổ thư thật từ #2263 (Băng Giám), #2264 (36 thẻ đầu 3D) & #2283 (Bàn tay 21 khớp), không lộ mã nội bộ
     expect(portrait.sections[0].paragraphs.join(" ")).toContain("Đối chiếu cổ học thực chứng:");
     expect(portrait.sections[1].paragraphs.join(" ")).toContain("Thần Tướng Toàn Biên");
     expect(portrait.sections[1].paragraphs.join(" ")).toContain("Ma Y Thần Tướng");
     expect(portrait.sections[1].paragraphs.join(" ")).toContain("Yếu tố dễ gây nhiễu cần loại trừ:");
-    expect(portrait.classicalCitations.length).toBeGreaterThanOrEqual(2);
+    expect(portrait.sections[3].paragraphs.join(" ")).toContain("Đối chiếu cổ thư Bàn Tay 21 Khớp");
+    expect(portrait.classicalCitations.length).toBeGreaterThanOrEqual(3);
     expect(portrait.plainTextSummary).not.toMatch(/card-nt-|https?:\/\//i);
   });
 

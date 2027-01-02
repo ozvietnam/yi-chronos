@@ -136,6 +136,10 @@ def test_pack_dau_3d_ast_has_36_calibrated_cards_and_76_total() -> None:
     assert len(face3d_doc["cards"]) == 36
     assert len(client_doc["cards"]) + len(face3d_doc["cards"]) >= 72
     assert len(client_doc["cards"]) + len(face3d_doc["cards"]) == 76
+    for c in face3d_doc["cards"]:
+        assert len(c["primary_statement_vi"]) >= 300, c["card_id"]
+        assert len(c["reversed_statement_vi"]) >= 200, c["card_id"]
+        assert len(c["why_root_vi"]) >= 180, c["card_id"]
 
 
 def test_strata12_ratchet_passes_with_dau_3d_pack() -> None:

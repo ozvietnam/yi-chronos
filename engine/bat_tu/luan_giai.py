@@ -309,6 +309,21 @@ def _mo_ta_dai_van_vai(vai: str) -> str:
     return "nằm ở nhịp trung tính cân đối"
 
 
+def _is_cycle_age_int(value: object) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool)
+
+
+def _find_current_cycle(cycles: list, current_age: int) -> dict | None:
+    for c in cycles:
+        if not isinstance(c, dict):
+            continue
+        start = c.get("start_age")
+        end = c.get("end_age")
+        if _is_cycle_age_int(start) and _is_cycle_age_int(end) and start <= current_age <= end:
+            return c
+    return None
+
+
 def _rut_dac_trung(state: dict, current_age: int | None) -> dict:
     p = state["tu_tru"]["pillars"]
     dm = state["tu_tru"]["day_master"]
@@ -348,9 +363,7 @@ def _rut_dac_trung(state: dict, current_age: int | None) -> dict:
         if p[t].get("stem_thap_than")
     ]
     cycles = state.get("dai_van", {}).get("cycles") or []
-    cur_dv = None
-    if current_age is not None and cycles:
-        cur_dv = next((c for c in cycles if c.get("start_age", 0) <= current_age <= c.get("end_age", 999)), None)
+    cur_dv = _find_current_cycle(cycles, current_age) if current_age is not None and cycles else None
     return {
         "pillars": p,
         "bon_tru": bon_tru,
