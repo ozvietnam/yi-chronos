@@ -139,7 +139,7 @@ export function createPosRppgCollector({
   const hSumBuf = new Float32Array(safeMaxFrames);
   const hannBuf = new Float32Array(safeMaxFrames);
 
-  const numBins = Math.floor((POS_MAX_FREQ_HZ - POS_MIN_FREQ_HZ) / POS_FREQ_STEP_HZ) + 1;
+  const numBins = Math.round((POS_MAX_FREQ_HZ - POS_MIN_FREQ_HZ) / POS_FREQ_STEP_HZ) + 1;
   const spectrumBuf = new Float32Array(numBins);
 
   let count = 0;

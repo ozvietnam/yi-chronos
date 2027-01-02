@@ -87,12 +87,14 @@ describe("EyeShenMirrorCard", () => {
     expect(host.textContent).toContain("Cần đa khung");
 
     const btn = host.querySelector("button.esm-guide-btn");
+    const panelId = btn?.getAttribute("aria-controls");
     expect(btn?.getAttribute("aria-expanded")).toBe("false");
-    expect(host.querySelector("#esm-guide-panel")).toBeNull();
+    expect(panelId).toBeTruthy();
+    expect(host.querySelector(`#${panelId}`)).toBeNull();
     btn.click();
     await nextTick();
     expect(btn.getAttribute("aria-expanded")).toBe("true");
-    expect(host.querySelector("#esm-guide-panel")?.textContent).toContain("65%");
+    expect(host.querySelector(`#${panelId}`)?.textContent).toContain("65%");
 
     app.unmount();
     host.remove();

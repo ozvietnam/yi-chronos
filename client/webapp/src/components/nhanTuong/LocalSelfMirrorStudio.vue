@@ -38,6 +38,11 @@ import VoiceReadingPrompts from "./VoiceReadingPrompts.vue";
 import VoiceBreathGuide from "./VoiceBreathGuide.vue";
 import NtTrace3LayerDrawer from "./NtTrace3LayerDrawer.vue";
 import FaceIdGuidedScanner from "./FaceIdGuidedScanner.vue";
+import EyeShenMirrorCard from "./EyeShenMirrorCard.vue";
+import BeforeAfterCompareSlider from "./BeforeAfterCompareSlider.vue";
+import Avatar3dGiftStudio from "./Avatar3dGiftStudio.vue";
+import { analyzeEyeShen } from "../../utils/nhanTuongEyeShenAnalyzer.js";
+import { listEntries as listVaultEntries, wipeVault as wipeBestFrameVault } from "../../utils/nhanTuongBestFrameVault.js";
 import { currentUser, isAuthenticated, sessionToken } from "../../stores/authStore.js";
 import { activePerson } from "../../stores/userDataStore.js";
 import { useSoulmateProfile } from "../../composables/useSoulmateProfile.js";
@@ -45,8 +50,66 @@ import { useSoulmateProfile } from "../../composables/useSoulmateProfile.js";
 const emit = defineEmits(["open-hoi-tu", "report-ready", "update-layer8"]);
 
 const faceScanAdvancedOpen = ref(false);
+const eyeShenDrawerOpen = ref(false);
+const vaultDrawerOpen = ref(false);
+const avatarDrawerOpen = ref(false);
+const vaultConsent = ref(false);
+const vaultEntries = ref([]);
 const lastFace3dFacts = ref(null);
+const lastFace3dRawMetrics = ref(null);
 const lastFace3dSummary = ref(null);
+const clampUnit = (v) => (Number.isFinite(v) ? Math.max(0, Math.min(1, v)) : null);
+const eyeShenAnalysis = computed(() => {
+  const m = lastFace3dRawMetrics.value;
+  if (m && typeof m === "object") {
+    const leftOpen = clampUnit(m.khe_mat?.leftOpenRatio !== undefined ? m.khe_mat.leftOpenRatio / 0.42 : null);
+    const rightOpen = clampUnit(m.khe_mat?.rightOpenRatio !== undefined ? m.khe_mat.rightOpenRatio / 0.42 : null);
+    const bright = clampUnit(m.khi_sac_dong?.brightness !== undefined ? m.khi_sac_dong.brightness / 255 : null);
+    const contrast = clampUnit(m.khi_sac_dong?.contrast !== undefined ? m.khi_sac_dong.contrast / 100 : null);
+    const lidTension = m.co_bieu_cam_52?.available === true
+      ? clampUnit(m.co_bieu_cam_52.tensionScore !== undefined ? m.co_bieu_cam_52.tensionScore / 100 : null)
+      : null;
+    const input = {
+      // Giữ trung thực chế độ ảnh tĩnh (trần 65%) cho tới khi có chuỗi nhịp chớp & tâm nhìn động.
+      mode: "single_image_static",
+    };
+    if (leftOpen !== null) input.leftEyeOpenness = leftOpen;
+    if (rightOpen !== null) input.rightEyeOpenness = rightOpen;
+    if (lidTension !== null) input.lidTension = lidTension;
+    if (bright !== null) {
+      input.leftEyeBrightness = bright;
+      input.rightEyeBrightness = bright;
+    }
+    if (contrast !== null) input.scleraContrast = contrast;
+    return analyzeEyeShen(input);
+  }
+  return analyzeEyeShen({ mode: "single_image_static" });
+});
+
+async function refreshVaultEntries() {
+  try {
+    const res = await listVaultEntries();
+    vaultEntries.value = Array.isArray(res) ? res : [];
+  } catch {
+    vaultEntries.value = [];
+  }
+}
+
+async function onVaultToggle(ev) {
+  vaultDrawerOpen.value = Boolean(ev?.target?.open);
+  if (vaultDrawerOpen.value) {
+    await refreshVaultEntries();
+  }
+}
+
+async function onVaultWipe() {
+  try {
+    await wipeBestFrameVault();
+  } catch {
+    /* bỏ qua khi môi trường không hỗ trợ IndexedDB */
+  }
+  vaultEntries.value = [];
+}
 const numericPersonId = computed(() => {
   const raw = activePerson.value?.id;
   if (typeof raw === "number" && Number.isInteger(raw) && raw > 0) return raw;
@@ -68,6 +131,7 @@ async function onFaceScanComplete(payload) {
   if (!payload || typeof payload !== "object") return;
   if (payload.mode === "3d_478" && payload.astFacts3d?.face3d?.available) {
     lastFace3dFacts.value = payload.astFacts3d;
+    lastFace3dRawMetrics.value = payload.metrics18 || null;
     lastFace3dSummary.value = {
       frameCount: Number(payload.frameCount) || 0,
       confidence: String(payload.confidence || "trung_binh"),
@@ -1018,6 +1082,7 @@ function resetEverything() {
   clearAllLocalBuffers();
   clearLocalMirrorSummary();
   lastFace3dFacts.value = null;
+  lastFace3dRawMetrics.value = null;
   lastFace3dSummary.value = null;
   resetFaceFrame();
   resetPalmFrame();
@@ -1264,6 +1329,37 @@ onBeforeUnmount(() => {
           </p>
         </div>
       </div>
+        </div>
+      </details>
+
+      <details class="lsm-advanced-drawer" :open="eyeShenDrawerOpen" data-test="lsm-eyeshen-drawer" @toggle="eyeShenDrawerOpen = $event.target.open">
+        <summary>Nhãn Thần 4 chiều (tham khảo Băng Giám · tách rõ ảnh tĩnh &amp; đa khung)</summary>
+        <div v-if="eyeShenDrawerOpen" class="lsm-advanced-body">
+          <EyeShenMirrorCard :analysis="eyeShenAnalysis" />
+        </div>
+      </details>
+
+      <details class="lsm-advanced-drawer" :open="vaultDrawerOpen" data-test="lsm-vault-drawer" @toggle="onVaultToggle">
+        <summary>So sánh Trước / Sau theo tiết khí (két mã hóa tại máy · mặc định tắt)</summary>
+        <div v-if="vaultDrawerOpen" class="lsm-advanced-body">
+          <BeforeAfterCompareSlider
+            :entries="vaultEntries"
+            :vault-count="vaultEntries.length"
+            :initial-consent="vaultConsent"
+            @update:consent="vaultConsent = Boolean($event)"
+            @wipe-vault="onVaultWipe"
+          />
+        </div>
+      </details>
+
+      <details class="lsm-advanced-drawer" :open="avatarDrawerOpen" data-test="lsm-avatar-drawer" @toggle="avatarDrawerOpen = $event.target.open">
+        <summary>Quà tặng Avatar 3D Ngũ Hành (xuất thẻ PNG 1080×1350 tại máy)</summary>
+        <div v-if="avatarDrawerOpen" class="lsm-advanced-body">
+          <Avatar3dGiftStudio
+            :source-mode="lastFace3dSummary ? 'multi_angle_5' : 'single_image_static'"
+            :symmetry-score="lastFace3dSummary?.symmetryScore ?? null"
+            @close="avatarDrawerOpen = false"
+          />
         </div>
       </details>
     </div>

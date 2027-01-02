@@ -9,6 +9,8 @@
  * - Chỉ mô tả trạng thái quan sát tạm thời & gợi ý dưỡng thần, không dán nhãn phán xét.
  */
 
+import { computePurkinjeGazeVector } from "./nhanTuongOneEuroFilter.js";
+
 export const EYE_SHEN_MODES = Object.freeze({
   SINGLE_IMAGE: "single_image_static",
   MULTI_FRAME: "multi_frame_dynamic",
@@ -137,6 +139,11 @@ function scoreDinhQuang(input, isDynamic, capPct) {
     for (let i = 0; i < gazeOffsets.length; i += 1) sum += gazeOffsets[i];
     const meanOffset = sum / gazeOffsets.length;
     gazeScore = clamp(Math.round((1 - meanOffset / 0.35) * 100), 15, 100);
+  }
+  const purkinje = input.purkinjeInput ? computePurkinjeGazeVector(input.purkinjeInput) : null;
+  if (purkinje?.ok && Number.isFinite(purkinje.gazeStabilityRatio)) {
+    const pScore = clamp(Math.round(purkinje.gazeStabilityRatio * 100), 15, 100);
+    gazeScore = gazeScore !== null ? Math.round(gazeScore * 0.6 + pScore * 0.4) : pScore;
   }
 
   let blinkScore = null;
