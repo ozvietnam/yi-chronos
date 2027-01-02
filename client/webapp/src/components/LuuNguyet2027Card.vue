@@ -11,6 +11,7 @@ const props = defineProps({
   birthDatetimeLocal: { type: String, default: "" },
   targetYear: { type: Number, default: 2027 },
   gender: { type: String, default: "nam" },
+  comfort: { type: Boolean, default: false },
 });
 
 const dangMo = ref(false);
@@ -96,8 +97,8 @@ const ghiChuNhuan = computed(() => {
 });
 
 function tenCung(raw) {
-  const s = String(raw || "").trim();
-  return NHAN_CUNG[s] || s || "Chung";
+  const s = String(raw ?? "").normalize("NFC").trim().replace(/nô\s+bộc/gi, "Cộng sự");
+  return Object.hasOwn(NHAN_CUNG, s) ? NHAN_CUNG[s] : (s || "Chung");
 }
 
 function dongCuaThang(m) {
@@ -240,7 +241,7 @@ watch([birthIso, () => props.targetYear, () => props.gender], ([moiSinh, moiNam,
 </script>
 
 <template>
-  <details class="ln27" data-test="luu-nguyet-2027" @toggle="onToggle">
+  <details class="ln27" :class="{ 'ln27-comfort': props.comfort }" data-test="luu-nguyet-2027" @toggle="onToggle">
     <summary class="ln27-sum">
       Xem 12 tháng Lưu Nguyệt {{ nhanNam }} (lời Việt dễ hiểu)
     </summary>
@@ -345,17 +346,22 @@ watch([birthIso, () => props.targetYear, () => props.gender], ([moiSinh, moiNam,
 
 <style scoped>
 .ln27 {
+  --btk-scale: 1;
   border: 1px solid var(--read-border-strong);
   border-radius: 10px;
   background: var(--read-surface-elevated);
   color: var(--read-text);
   overflow: hidden;
+  font-size: calc(1rem * var(--btk-scale, 1));
+}
+.ln27.ln27-comfort {
+  --btk-scale: 1.15;
 }
 .ln27-sum {
   cursor: pointer;
   padding: 12px 16px;
   font-weight: 700;
-  font-size: 0.95rem;
+  font-size: calc(0.95rem * var(--btk-scale, 1));
   color: var(--read-heading);
   list-style-position: inside;
   transition: background-color 160ms var(--ease-out-quart, ease-out);
@@ -373,7 +379,7 @@ watch([birthIso, () => props.targetYear, () => props.gender], ([moiSinh, moiNam,
 .ln27-err,
 .ln27-note {
   margin: 0;
-  font-size: 0.875rem;
+  font-size: calc(0.875rem * var(--btk-scale, 1));
   line-height: 1.5;
   color: var(--read-text-soft);
 }
@@ -411,12 +417,12 @@ watch([birthIso, () => props.targetYear, () => props.gender], ([moiSinh, moiNam,
   border-bottom: 1px solid var(--read-border);
 }
 .ln27-num {
-  font-size: 0.9rem;
+  font-size: calc(0.9rem * var(--btk-scale, 1));
   color: var(--read-heading);
   font-variant-numeric: tabular-nums;
 }
 .ln27-cc {
-  font-size: 0.78rem;
+  font-size: calc(0.78rem * var(--btk-scale, 1));
   color: var(--read-text-dim);
 }
 .ln27-dl {
@@ -429,7 +435,7 @@ watch([birthIso, () => props.targetYear, () => props.gender], ([moiSinh, moiNam,
   display: flex;
   justify-content: space-between;
   gap: 6px;
-  font-size: 0.8rem;
+  font-size: calc(0.8rem * var(--btk-scale, 1));
   line-height: 1.35;
 }
 .ln27-row dt {
@@ -451,7 +457,7 @@ watch([birthIso, () => props.targetYear, () => props.gender], ([moiSinh, moiNam,
 .ln27-bt-sum {
   cursor: pointer;
   font-weight: 600;
-  font-size: 0.875rem;
+  font-size: calc(0.875rem * var(--btk-scale, 1));
   color: var(--read-heading);
   list-style-position: inside;
 }
@@ -463,13 +469,13 @@ watch([birthIso, () => props.targetYear, () => props.gender], ([moiSinh, moiNam,
 }
 .ln27-bt-t1 {
   margin: 0;
-  font-size: 0.9rem;
+  font-size: calc(0.9rem * var(--btk-scale, 1));
   line-height: 1.5;
   color: var(--read-text);
 }
 .ln27-bt-t3 {
   margin: 0;
-  font-size: 0.78rem;
+  font-size: calc(0.78rem * var(--btk-scale, 1));
   line-height: 1.4;
   color: var(--read-text-dim);
 }
@@ -481,7 +487,7 @@ watch([birthIso, () => props.targetYear, () => props.gender], ([moiSinh, moiNam,
 .ln27-bt-msum {
   cursor: pointer;
   font-weight: 600;
-  font-size: 0.84rem;
+  font-size: calc(0.84rem * var(--btk-scale, 1));
   color: var(--read-heading);
   list-style-position: inside;
 }
@@ -502,19 +508,19 @@ watch([birthIso, () => props.targetYear, () => props.gender], ([moiSinh, moiNam,
 }
 .ln27-bt-mt1 {
   margin: 0;
-  font-size: 0.84rem;
+  font-size: calc(0.84rem * var(--btk-scale, 1));
   line-height: 1.45;
   color: var(--read-text);
 }
 .ln27-bt-mt2 {
   margin: 0;
-  font-size: 0.79rem;
+  font-size: calc(0.79rem * var(--btk-scale, 1));
   line-height: 1.4;
   color: var(--read-text-soft);
 }
 .ln27-bt-src {
   margin-top: 2px;
-  font-size: 0.76rem;
+  font-size: calc(0.76rem * var(--btk-scale, 1));
   color: var(--read-text-dim);
 }
 .ln27-bt-src summary {
@@ -523,7 +529,7 @@ watch([birthIso, () => props.targetYear, () => props.gender], ([moiSinh, moiNam,
   list-style-position: inside;
 }
 .ln27-note {
-  font-size: 0.8rem;
+  font-size: calc(0.8rem * var(--btk-scale, 1));
   color: var(--read-text-dim);
 }
 </style>

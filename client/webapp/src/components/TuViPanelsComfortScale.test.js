@@ -3,8 +3,11 @@ import { resolve } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
 import { createApp, h } from 'vue'
 import CapTrucPanel from './CapTrucPanel.vue'
+import DaiVanPanel from './DaiVanPanel.vue'
 import DinhLyGocPanel from './DinhLyGocPanel.vue'
 import HolisticTuViPanel from './HolisticTuViPanel.vue'
+import HopTranhSao from './HopTranhSao.vue'
+import LuuNguyet2027Card from './LuuNguyet2027Card.vue'
 import { resolveLifeStage } from '../composables/useLifeStageGenderLens.js'
 
 const readSfc = (name) => readFileSync(resolve(process.cwd(), 'src/components', name), 'utf8')
@@ -71,5 +74,46 @@ describe('decisions/0060 comfort scale (56+) trên CapTrucPanel, HolisticTuViPan
     }
     expect(resolveLifeStage({ birthDatetimeLocal: '1960-04-18T08:30', referenceYear: 2027 }).autoLargeFont).toBe(true)
     expect(resolveLifeStage({ birthDatetimeLocal: '1993-04-18T08:30', referenceYear: 2027 }).autoLargeFont).toBe(false)
+  })
+
+  it('bật comfort (56+) và chuẩn hóa Cộng sự/NFC trên DaiVanPanel, HopTranhSao và LuuNguyet2027Card', async () => {
+    const { nextTick } = await import('vue')
+    const dvOff = dung(DaiVanPanel, {})
+    expect(dvOff.querySelector('.dv-wrap')?.classList.contains('dv-comfort')).toBe(false)
+    const dvOn = dung(DaiVanPanel, { comfort: true })
+    expect(dvOn.querySelector('.dv-wrap')?.classList.contains('dv-comfort')).toBe(true)
+
+    const lnOff = dung(LuuNguyet2027Card, { birthDatetimeLocal: '1993-04-18T08:30' })
+    expect(lnOff.querySelector('.ln27')?.classList.contains('ln27-comfort')).toBe(false)
+    const lnOn = dung(LuuNguyet2027Card, { birthDatetimeLocal: '1960-04-18T08:30', comfort: true })
+    expect(lnOn.querySelector('.ln27')?.classList.contains('ln27-comfort')).toBe(true)
+
+    dung(HopTranhSao, {
+      tranh: { cungTen: 'Cộng sự', ten: 'Thiên Tướng', danhHieu: 'Cán cân', khiSang: 'Sáng', khiLech: 'Lệch' },
+      comfort: true,
+    })
+    await nextTick()
+    const bd = document.body.querySelector('.hts-backdrop')
+    expect(bd?.classList.contains('hts-comfort')).toBe(true)
+    expect(bd?.querySelector('.hts-eyebrow')?.textContent).toContain('Cộng sự')
+    expect(bd?.querySelector('.hts-eyebrow')?.textContent).not.toContain('Góc Cộng sự')
+    expect(document.body.textContent.toLowerCase()).not.toContain('nô bộc')
+
+    for (const [file, baseSel, comfortSel, minCount] of [
+      ['DaiVanPanel.vue', '.dv-wrap {', '.dv-wrap.dv-comfort {', 14],
+      ['LuuNguyet2027Card.vue', '.ln27 {', '.ln27.ln27-comfort {', 12],
+      ['HopTranhSao.vue', '.hts-backdrop {', '.hts-backdrop.hts-comfort {', 6],
+    ]) {
+      const style = readSfc(file).split('<style scoped>')[1]
+      expect(style.indexOf(comfortSel)).toBeGreaterThan(style.indexOf(baseSel))
+      expect(style).toContain('--btk-scale: 1;')
+      expect(style).toContain('--btk-scale: 1.15;')
+      const fontLines = style.split('\n').filter((ln) => ln.includes('font-size:') && !ln.includes('clamp('))
+      expect(fontLines.length).toBeGreaterThan(minCount)
+      for (const ln of fontLines) {
+        expect(ln).toContain('var(--btk-scale, 1)')
+      }
+    }
+    expect(readSfc('DaiVanPanel.vue')).toContain('"Cộng Sự": "🤝"')
   })
 })

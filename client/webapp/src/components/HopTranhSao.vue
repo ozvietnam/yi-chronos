@@ -8,8 +8,17 @@ import { X } from "lucide-vue-next";
 
 const props = defineProps({
   tranh: { type: Object, default: null },
+  comfort: { type: Boolean, default: false },
 });
 const emit = defineEmits(["close"]);
+
+function nhanCung(raw) {
+  const s = String(raw ?? "").normalize("NFC").trim();
+  if (!s) return "Họa đồ tinh bàn";
+  if (s === "Mệnh") return "Gốc bản thân";
+  if (/^(nô\s+bộc|cộng\s+sự)$/i.test(s)) return "Cộng sự";
+  return `Góc ${s.replace(/nô\s+bộc/gi, "Cộng sự")}`;
+}
 
 function fallbackImg(e) {
   if (!props.tranh?.image) return;
@@ -42,6 +51,7 @@ onBeforeUnmount(() => {
     <div
       v-if="tranh"
       class="hts-backdrop"
+      :class="{ 'hts-comfort': comfort }"
       role="dialog"
       aria-modal="true"
       :aria-label="`Họa đồ ${tranh.ten}`"
@@ -66,7 +76,7 @@ onBeforeUnmount(() => {
           <div class="hts-body">
             <p class="hts-eyebrow">
               <span class="hts-dot" aria-hidden="true"></span>
-              <span>{{ tranh.cungTen === "Mệnh" ? "Gốc bản thân" : tranh.cungTen === "Nô Bộc" ? "Cộng sự" : tranh.cungTen ? `Góc ${tranh.cungTen}` : "Họa đồ tinh bàn" }}</span>
+              <span>{{ nhanCung(tranh.cungTen) }}</span>
               <span v-if="tranh.muonSao" class="hts-tag">Mượn sao cung đối diện</span>
             </p>
             <h3 class="hts-title">{{ tranh.ten }}</h3>
@@ -109,6 +119,7 @@ onBeforeUnmount(() => {
 }
 
 .hts-backdrop {
+  --btk-scale: 1;
   position: fixed;
   inset: 0;
   z-index: 2200;
@@ -118,6 +129,9 @@ onBeforeUnmount(() => {
   background: rgba(8, 6, 4, 0.82);
   overflow-y: auto;
   animation: htsFadeIn 180ms var(--ease-out-quart);
+}
+.hts-backdrop.hts-comfort {
+  --btk-scale: 1.15;
 }
 .hts-dialog {
   position: relative;
@@ -186,7 +200,7 @@ onBeforeUnmount(() => {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  font-size: 0.82rem;
+  font-size: calc(0.82rem * var(--btk-scale, 1));
   font-weight: 700;
   letter-spacing: 0.04em;
   color: var(--read-han);
@@ -203,7 +217,7 @@ onBeforeUnmount(() => {
   border: 1px solid var(--read-border-strong);
   background: var(--read-cite-bg);
   color: var(--read-text-soft);
-  font-size: 0.72rem;
+  font-size: calc(0.72rem * var(--btk-scale, 1));
   letter-spacing: 0.04em;
 }
 .hts-title {
@@ -216,7 +230,7 @@ onBeforeUnmount(() => {
 }
 .hts-sub {
   margin: -4px 0 2px;
-  font-size: 1rem;
+  font-size: calc(1rem * var(--btk-scale, 1));
   color: var(--read-text-soft);
   line-height: 1.5;
 }
@@ -243,19 +257,19 @@ onBeforeUnmount(() => {
 .hts-card h4 {
   margin: 0 0 6px;
   font-family: var(--font-display);
-  font-size: 0.96rem;
+  font-size: calc(0.96rem * var(--btk-scale, 1));
   font-weight: 700;
   color: var(--read-heading);
 }
 .hts-card p {
   margin: 0;
-  font-size: 0.94rem;
+  font-size: calc(0.94rem * var(--btk-scale, 1));
   line-height: 1.58;
   color: var(--read-text-soft);
 }
 .hts-stars {
   margin: 2px 0 0;
-  font-size: 0.88rem;
+  font-size: calc(0.88rem * var(--btk-scale, 1));
   color: var(--read-text-dim);
   line-height: 1.5;
 }
@@ -266,7 +280,7 @@ onBeforeUnmount(() => {
   margin: 4px 0 0;
   padding-top: 12px;
   border-top: 1px solid var(--read-border);
-  font-size: 0.85rem;
+  font-size: calc(0.85rem * var(--btk-scale, 1));
   color: var(--read-text-dim);
   line-height: 1.5;
 }
