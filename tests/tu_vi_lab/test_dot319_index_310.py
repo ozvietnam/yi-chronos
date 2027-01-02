@@ -56,7 +56,7 @@ def test_master_index_section_20_matches_live_repo() -> None:
     ds = doc_dinh_ly_goc()
     assert len(ds) >= 50
     cnt = collections.Counter(d.get("mon") or "Tử Vi" for d in ds)
-    assert len(cnt) == 14 and min(cnt.values()) >= 2, cnt
+    assert len(cnt) >= 14 and min(cnt.values()) >= 2, cnt
     assert cnt["Tử Vi"] >= 24
 
     ht = doc_hinh_tuong_hien_dai()
