@@ -9,7 +9,7 @@
  *     - Đăng xuất
  * - Owner sees "Trung tâm Quản trị" & "Quản lý tài khoản" items
  */
-import { ref, computed, onMounted, onBeforeUnmount, watch } from "vue";
+import { ref, computed, nextTick, onMounted, onBeforeUnmount, watch } from "vue";
 import { lazyPanel } from "../lib/lazyPanel.js";
 import {
   currentUser, currentPerson, isAuthenticated, isOwner, sessionToken,
@@ -109,13 +109,53 @@ function onDocClickCloseMenu(e) {
   if (rootBadge.value && rootBadge.value.contains(e.target)) return;
   showMenu.value = false;
 }
+const FOCUSABLE_SEL = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+const anyUbModalOpen = computed(() => (
+  showLogin.value || showPasswordModal.value || showResetModal.value || showSwitchPersonModal.value
+));
+let ubPrevFocusEl = null;
+
+watch(anyUbModalOpen, async (open, prevOpen) => {
+  if (open && !prevOpen) {
+    ubPrevFocusEl = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    await nextTick();
+    const dlg = document.body.querySelector(".ub-modal");
+    const first = dlg?.querySelector(FOCUSABLE_SEL);
+    first?.focus?.();
+  } else if (!open && prevOpen) {
+    const prev = ubPrevFocusEl;
+    ubPrevFocusEl = null;
+    if (prev && typeof prev.focus === "function" && prev.isConnected) {
+      await nextTick();
+      prev.focus();
+    }
+  }
+});
+
 function onEscCloseMenu(e) {
-  if (e.key !== "Escape") return;
-  showMenu.value = false;
-  showLogin.value = false;
-  showPasswordModal.value = false;
-  showResetModal.value = false;
-  showSwitchPersonModal.value = false;
+  if (e.key === "Escape") {
+    showMenu.value = false;
+    showLogin.value = false;
+    showPasswordModal.value = false;
+    showResetModal.value = false;
+    showSwitchPersonModal.value = false;
+    return;
+  }
+  if (e.key === "Tab" && anyUbModalOpen.value) {
+    const dlg = document.body.querySelector(".ub-modal");
+    if (!dlg) return;
+    const items = [...dlg.querySelectorAll(FOCUSABLE_SEL)];
+    if (!items.length) return;
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (e.shiftKey && (document.activeElement === first || !dlg.contains(document.activeElement))) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && (document.activeElement === last || !dlg.contains(document.activeElement))) {
+      e.preventDefault();
+      first.focus();
+    }
+  }
 }
 onMounted(() => {
   window.addEventListener("yi:popover-open", onOtherPopoverOpen);
