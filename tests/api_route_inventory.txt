@@ -124,6 +124,7 @@ GET /api/chu-de-catalog
 GET /api/chu-de-catalog/{chu_de_id}
 POST /api/compare-basic
 POST /api/couple-sync
+POST /api/cross-paradigm/bu-khuyet-tang-7
 GET /api/cross-paradigm/cau-noi-tam-tinh
 POST /api/cross-paradigm/hoi-tu-1-trang
 POST /api/cross-paradigm/hon-nhan
