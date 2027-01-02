@@ -635,34 +635,83 @@ def normalize_work_row(
     return out
 
 
+_EMPTY_ACTUAL_PREFIXES = ("không ghi", "không rõ", "chưa ghi", "chưa rõ")
+
+
+def _norm_case_inputs(inputs: object) -> str:
+    if isinstance(inputs, (dict, list)):
+        return json.dumps(inputs, ensure_ascii=False, sort_keys=True)
+    if isinstance(inputs, str) and inputs.strip().startswith(("{", "[")):
+        try:
+            return json.dumps(json.loads(inputs), ensure_ascii=False, sort_keys=True)
+        except (json.JSONDecodeError, TypeError):
+            return inputs.strip()
+    return str(inputs or "").strip()
+
+
+def _norm_case_event(event: object) -> str:
+    text = unicodedata.normalize("NFC", str(event or "")).lower()
+    return " ".join(text.split())
+
+
+def _is_meaningful_case_actual(val: object) -> bool:
+    s = unicodedata.normalize("NFC", str(val or "")).strip().lower().rstrip(".,;:!? ")
+    if not s:
+        return False
+    return not s.startswith(_EMPTY_ACTUAL_PREFIXES)
+
+
+def _case_richness_key(row: dict) -> tuple[bool, int, int]:
+    pred = str(row.get("output_predicted") or "").strip()
+    act = str(row.get("output_actual") or "").strip()
+    cid = row.get("case_id")
+    cid_rank = -cid if isinstance(cid, int) and not isinstance(cid, bool) else -(10**18)
+    return (_is_meaningful_case_actual(act), len(pred) + len(act), cid_rank)
+
+
 def dedupe_case_studies(rows: list[dict]) -> list[dict]:
-    """Khử trùng các bản ghi case_studies giống hệt nội dung, giữ thứ tự và case_id nhỏ nhất."""
+    """Khử trùng case_studies giống hệt và trùng sự kiện gần giống khi source_book rỗng.
+
+    Bước 1: khử trùng giống hệt mọi trường nội dung (giữ bản đầu tiên / case_id nhỏ nhất).
+    Bước 2: khi source_book rỗng và historical_event không rỗng, gom các bản cùng
+    (method_id, historical_event chuẩn hóa, inputs_recorded, accuracy_score, source_book)
+    và giữ bản đầy đủ nhất tại vị trí xuất hiện đầu tiên.
+    """
     out: list[dict] = []
     seen: set[tuple] = set()
+    near_idx: dict[tuple, int] = {}
     for raw in rows:
         row = dict(raw)
-        inputs = row.get("inputs_recorded")
-        if isinstance(inputs, (dict, list)):
-            inputs_norm = json.dumps(inputs, ensure_ascii=False, sort_keys=True)
-        elif isinstance(inputs, str) and inputs.strip().startswith(("{", "[")):
-            try:
-                inputs_norm = json.dumps(json.loads(inputs), ensure_ascii=False, sort_keys=True)
-            except (json.JSONDecodeError, TypeError):
-                inputs_norm = inputs.strip()
-        else:
-            inputs_norm = str(inputs or "").strip()
+        inputs_norm = _norm_case_inputs(row.get("inputs_recorded"))
+        event_raw = str(row.get("historical_event") or "").strip()
+        source_book_norm = str(row.get("source_book") or "").strip()
         key = (
             row.get("method_id"),
-            str(row.get("historical_event") or "").strip(),
+            event_raw,
             inputs_norm,
             str(row.get("output_predicted") or "").strip(),
             str(row.get("output_actual") or "").strip(),
             row.get("accuracy_score"),
-            str(row.get("source_book") or "").strip(),
+            source_book_norm,
         )
         if key in seen:
             continue
         seen.add(key)
+        event_norm = _norm_case_event(event_raw)
+        if event_norm and source_book_norm == "":
+            near_key = (
+                row.get("method_id"),
+                event_norm,
+                inputs_norm,
+                row.get("accuracy_score"),
+                source_book_norm,
+            )
+            if near_key in near_idx:
+                slot = near_idx[near_key]
+                if _case_richness_key(row) > _case_richness_key(out[slot]):
+                    out[slot] = row
+                continue
+            near_idx[near_key] = len(out)
         out.append(row)
     return out
 

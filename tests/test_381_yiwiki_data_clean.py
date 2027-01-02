@@ -266,3 +266,118 @@ def test_works_reassigns_work_13_to_xuan_cang_and_keeps_copyright_lock(tmp_path:
     spec.loader.exec_module(mod)
     assert mod.resolve_book_author(store, "bat-tu-ha-lac-va-quy-dao-doi-nguoi") == (139, "Hà Lạc — Xuân Cang")
     assert mod.resolve_book_author(store, "du-doan-tu-tru-thieu-vy-hoa")[0] == 10
+
+
+def test_dedupe_case_studies_near_duplicates_8_pairs_and_guards() -> None:
+    def _row(
+        cid: int,
+        event: str,
+        pred: str,
+        act: str = "",
+        *,
+        method_id: int = 5,
+        inputs: object = None,
+        acc: float = 0.0,
+        src: str = "",
+    ) -> dict:
+        return {
+            "case_id": cid,
+            "method_id": method_id,
+            "historical_event": event,
+            "inputs_recorded": {} if inputs is None else inputs,
+            "output_predicted": pred,
+            "output_actual": act,
+            "accuracy_score": acc,
+            "source_book": src,
+        }
+
+    pairs = [
+        _row(
+            53,
+            "Ví dụ bói chữ 'đối' (對)",
+            "Thượng quẻ Ly, hạ quẻ Ly, quẻ gốc Ly, động hào 2, quẻ biến Hỏa Thiên Đại Hữu.",
+            "Không ghi",
+        ),
+        _row(
+            113,
+            "Ví dụ bói chữ 'đối' (對)",
+            "Thượng quẻ Ly (3), hạ quẻ Ly (3), quẻ gốc Ly; động hào 2, quẻ biến Hỏa Thiên Đại Hữu.",
+            "",
+        ),
+        _row(
+            80,
+            "Tạ Thạch xem chữ '春' cho Tống Cao Tông",
+            "Chữ '春' trên là đầu chữ 'Tần', dưới là 'Nhật', đầu Tần quá nặng đè mất ánh sáng, ám chỉ Tần Cối chuyên quyền.",
+            "Tần Cối căm ghét, đày Tạ Thạch ra biên viễn.",
+        ),
+        _row(
+            434,
+            "Tạ Thạch xem chữ '春' cho Tống Cao Tông",
+            "Đầu chữ '秦' quá nặng, đè cho mặt trời mất ánh sáng (ám chỉ Tần Cối chuyên quyền)",
+            "Tạ Thạch bị Tần Cối đày ra biên viễn",
+        ),
+        _row(
+            85,
+            "Ba nhà họ Điền, Vương, Hàn cùng làm nhà vào giờ Ngọ ngày mùng 1 tháng Chạp năm Dần",
+            "Nhà họ Điền: quẻ Thủy Phong Tỉnh biến Địa Phong Thăng, phát đạt sau 29 năm rồi bị phá. "
+            "Nhà họ Vương: quẻ Lôi Hỏa Phong biến Chấn, sau 22 năm bị lửa thiêu. "
+            "Nhà họ Hàn: quẻ Ích biến Trung Phu, sau 31 năm gặp năm Thân Dậu bị phá hủy.",
+            "Không ghi rõ kết quả thực tế.",
+        ),
+        _row(
+            468,
+            "Ba nhà họ Điền, Vương, Hàn cùng làm nhà vào giờ Ngọ ngày mùng 1 tháng Chạp năm Dần",
+            "Nhà họ Điền: quẻ Thủy Phong Tỉnh biến Địa Phong Thăng, thể Tốn Mộc dụng Khảm Thủy sinh, "
+            "tốt nhưng có Đoài Kim khắc, lo tổn thất năm Dậu, tiến ích năm Hợi Tý, phát đạt, sau 29 năm bị phá hủy. "
+            "Nhà họ Vương: quẻ Lôi Hỏa Phong biến Chấn, thể Chấn Mộc dụng Ly Hỏa tiết khí, hao tài, thị phi đàn bà, sau 22 năm bị lửa thiêu. "
+            "Nhà họ Hàn: quẻ Ích biến Trung Phu, thể Tốn, biến Đoài khắc, kiện tụng năm Dậu, bệnh tật năm Thân Dậu, sau 31 năm bị phá hủy.",
+            "Không ghi kết quả thực tế.",
+        ),
+        _row(86, "Hán Cao Tổ bị vây ở Huỳnh Dương", "Cuối cùng không thể dập tắt", "Không rõ"),
+        _row(496, "Hán Cao Tổ bị vây ở Huỳnh Dương", "Cuối cùng không thể dập tắt.", "Không rõ kết quả cụ thể."),
+        _row(174, "Cú mèo kêu điềm chẳng lành", "Điềm chẳng lành", ""),
+        _row(178, "Cú mèo kêu điềm chẳng lành", "Chẳng lành", ""),
+        _row(212, "Gà mái gáy sớm tối", "Âm khí quá thịnh, gia đạo suy thoái", ""),
+        _row(217, "Gà mái gáy sớm tối", "Nhà đó âm khí quá thịnh, gia đạo sẽ dần suy bại", ""),
+        _row(273, "Người đứng bên cạnh cây", "Chữ 'nghỉ' (休), việc không thành công", ""),
+        _row(278, "Người đứng bên cạnh cây", "Chữ '休' (nghỉ), biểu thị việc không thành công.", ""),
+        _row(347, "Chu Tước gặp Thủy", "Nên phòng ngừa tai họa quấn thân.", ""),
+        _row(353, "Chu Tước gặp Thủy", "Kỵ, tai họa đeo bám", ""),
+    ]
+
+    deduped = dedupe_case_studies(pairs)
+    assert [r["case_id"] for r in deduped] == [53, 80, 468, 496, 174, 217, 278, 347]
+    # Lũy đẳng khi gọi lại lần 2 (giống luồng api/main.py cho khách)
+    assert dedupe_case_studies(deduped) == deduped
+
+    # Ưu tiên bản có output_actual mang nghĩa thực tế dù output_predicted ngắn hơn
+    act_pref = dedupe_case_studies([
+        _row(601, "Sự kiện mẫu ưu tiên thực tế", "Dự đoán dài hơn nhiều nhưng không ghi kết quả thật", "Không ghi rõ kết quả."),
+        _row(602, "sự kiện mẫu ưu tiên thực tế ", "Ngắn", "Đúng thực tế."),
+    ])
+    assert [r["case_id"] for r in act_pref] == [602]
+
+    # Không gộp 2 bản khác source_book hoặc cùng source_book nhưng không rỗng
+    same_or_diff_book = dedupe_case_studies([
+        _row(701, "Chim khách kêu báo tin vui", "Tin vui A", "", src="thieu-khang-tiet-tq:p138"),
+        _row(702, "Chim khách kêu báo tin vui", "Tin vui B dài hơn", "", src="thieu-khang-tiet-tq:p139"),
+        _row(703, "Ca trong cùng sách", "Giải thích 1", "", src="sach-co:p10"),
+        _row(704, "Ca trong cùng sách", "Giải thích 2 dài hơn", "", src="sach-co:p10"),
+    ])
+    assert [r["case_id"] for r in same_or_diff_book] == [701, 702, 703, 704]
+
+    # Không gộp 2 bản historical_event rỗng
+    empty_events = dedupe_case_studies([
+        _row(801, "", "Dự đoán A"),
+        _row(802, "   ", "Dự đoán B"),
+    ])
+    assert [r["case_id"] for r in empty_events] == [801, 802]
+
+    # Không gộp 2 bản khác accuracy_score hoặc khác inputs_recorded
+    diff_score_or_inputs = dedupe_case_studies([
+        _row(901, "Sự kiện giống nhau", "Dự đoán A", acc=0.0),
+        _row(902, "Sự kiện giống nhau", "Dự đoán B", acc=1.0),
+        _row(903, "Sự kiện khác đầu vào", "Dự đoán A", inputs={"a": 1}),
+        _row(904, "Sự kiện khác đầu vào", "Dự đoán B", inputs={"a": 2}),
+    ])
+    assert [r["case_id"] for r in diff_score_or_inputs] == [901, 902, 903, 904]
