@@ -414,7 +414,7 @@ def _la_menh_de_hop_le(cau: str, g_norm: str, nhom_tuoi: str | None) -> bool:
             return False
 
     if nhom_tuoi and nhom_tuoi in _LECH_TUOI:
-        if _LECH_TUOI[nhom_tuoi].search(clean):
+        if _LECH_TUOI[nhom_tuoi].search(cau):
             return False
     return True
 

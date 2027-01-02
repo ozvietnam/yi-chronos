@@ -133,6 +133,8 @@ def test_khoa_cung_lech_gioi_tuoi_nfd_va_bao_toan_cau_trung_tinh():
     assert not khop_gioi_va_tuoi_0060("Tánh hay dâm dật, gần hạng xướng kĩ.", gender="M", tuoi_mu=12)
     assert not khop_gioi_va_tuoi_0060("Có số vợ lẽ, tỳ thiếp hoặc nhân tình.", gender="M", tuoi_mu=15)
     assert not khop_gioi_va_tuoi_0060("Dễ kết hôn sớm, sinh con ngoài ý muốn.", gender="F", tuoi_mu=17)
+    assert not khop_gioi_va_tuoi_0060("Thiên Lương gặp Thiên Đồng: dấu hiệu sinh con gái trước.", gender="M", tuoi_mu=10)
+    assert not khop_gioi_va_tuoi_0060("Dấu hiệu sinh con trai đầu lòng.", gender="F", tuoi_mu=12)
     assert not khop_gioi_va_tuoi_0060("Tâm lý bất ổn dễ nghĩ tới tự sát hoặc chết non.", gender="F", tuoi_mu=11)
     assert (
         loc_cau_theo_gioi_tuoi_0060(
