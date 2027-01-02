@@ -29,6 +29,7 @@ import {
 } from "../../utils/nhanTuongFpSharpness.js";
 import { buildLocalStationFacts, matchLocalStationCards } from "../../utils/nhanTuongAstEval.js";
 import localAstPack from "../../data/nhanTuongTuSoiCards.json";
+import face3dAstPack from "../../data/nhanTuongFace3dCards.json";
 import { clearLocalMirrorSummary, saveLocalMirrorSummary } from "../../utils/localMirrorBridge.js";
 import { buildSevenDayPlanIcs } from "../../utils/nhanTuongCalendar.js";
 import { shareOrDownloadMirrorCardPng } from "../../utils/nhanTuongCardPng.js";
@@ -44,6 +45,8 @@ import { useSoulmateProfile } from "../../composables/useSoulmateProfile.js";
 const emit = defineEmits(["open-hoi-tu", "report-ready", "update-layer8"]);
 
 const faceScanAdvancedOpen = ref(false);
+const lastFace3dFacts = ref(null);
+const lastFace3dSummary = ref(null);
 const numericPersonId = computed(() => {
   const raw = activePerson.value?.id;
   if (typeof raw === "number" && Number.isInteger(raw) && raw > 0) return raw;
@@ -63,6 +66,14 @@ const soulmateProfile = useSoulmateProfile({
 
 async function onFaceScanComplete(payload) {
   if (!payload || typeof payload !== "object") return;
+  if (payload.mode === "3d_478" && payload.astFacts3d?.face3d?.available) {
+    lastFace3dFacts.value = payload.astFacts3d;
+    lastFace3dSummary.value = {
+      frameCount: Number(payload.frameCount) || 0,
+      confidence: String(payload.confidence || "trung_binh"),
+      symmetryScore: Number(payload.metrics18?.can_xung_3d?.score) || 0,
+    };
+  }
   if (payload.layer8Payload) {
     emit("update-layer8", payload.layer8Payload);
     await soulmateProfile.saveLayer("body_mirror", payload.layer8Payload, {
@@ -109,9 +120,13 @@ let cameraStream = null;
 let cameraSession = 0;
 let isUnmounted = false;
 
-const LOCAL_AST_CARDS = Array.isArray(localAstPack?.cards) ? localAstPack.cards : [];
+const LOCAL_AST_CARDS = [
+  ...(Array.isArray(localAstPack?.cards) ? localAstPack.cards : []),
+  ...(Array.isArray(face3dAstPack?.cards) ? face3dAstPack.cards : []),
+];
 const STATION_BADGE_LABELS = Object.freeze({
   face: "Mặt",
+  face_3d: "Mặt 3D",
   palm: "Chỉ tay",
   fp: "Vân tay",
   voice: "Thanh âm",
@@ -777,8 +792,12 @@ function generateLocalReport() {
   if (parsedBreathRate !== null) {
     localFactsInput.breathRatePerMin = parsedBreathRate;
   }
+  if (lastFace3dFacts.value?.face3d?.available) {
+    localFactsInput.face3dFacts = lastFace3dFacts.value;
+  }
   const localFacts = buildLocalStationFacts(localFactsInput);
-  reportAstCards.value = matchLocalStationCards(LOCAL_AST_CARDS, localFacts, 6);
+  const astLimit = lastFace3dFacts.value?.face3d?.available ? 10 : 6;
+  reportAstCards.value = matchLocalStationCards(LOCAL_AST_CARDS, localFacts, astLimit);
 
   const built = buildThreeLayer2027Report({
     faceResult,
@@ -998,6 +1017,8 @@ function resetEverything() {
   cancelLocalVoiceMeter();
   clearAllLocalBuffers();
   clearLocalMirrorSummary();
+  lastFace3dFacts.value = null;
+  lastFace3dSummary.value = null;
   resetFaceFrame();
   resetPalmFrame();
   palmHand.value = "";

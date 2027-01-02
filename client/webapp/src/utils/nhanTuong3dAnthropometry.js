@@ -1208,19 +1208,101 @@ export function compute18Metrics3d(canonical478, blendshapes52 = null, lightingS
   };
 }
 
+function normRange(val, lo, hi) {
+  const n = safeFinite(val, lo);
+  if (hi <= lo) return 0;
+  return round4(clamp((n - lo) / (hi - lo), 0, 1));
+}
+
 /**
  * Ánh xạ 18 chỉ số 3D sang cây khóa `face3d.*` chuẩn cho `nhanTuongAstEval.js`.
- * Ghi chú: trả về đối tượng lồng `{ face3d: { ... } }` để `lookupField(facts, "face3d.<key>")`
- * truy cập chính xác từng chỉ số mà không bị trượt khóa.
+ * Ghi chú: trả về đối tượng lồng `{ face3d: { ... } }` gồm cả 46 khóa chi tiết lẫn
+ * 18 khóa chuẩn hóa `[0..1]` (`face3d.son_can .. face3d.khi_sac_dong`) khớp 1–1 với
+ * 36 thẻ `face_3d` trong `nhanTuongTuSoiCards.json`.
  */
 export function toAstFacts3d(metrics18) {
   if (!metrics18 || typeof metrics18 !== "object") {
     return { face3d: { available: false } };
   }
   const m = metrics18;
+  const thienDinhNorm = round4(
+    clamp(
+      0.5 * normRange(m.thien_dinh?.widthRatio, 0.55, 0.85) +
+        0.5 * normRange(m.thien_dinh?.curvatureRatio, 0.02, 0.14),
+      0,
+      1,
+    ),
+  );
+  const anDuongNorm = round4(
+    clamp(
+      0.6 * normRange(m.an_duong?.widthRatio, 0.1, 0.24) +
+        0.4 * (1 - normRange(m.an_duong?.flatnessRatio, 0, 0.06)),
+      0,
+      1,
+    ),
+  );
+  const longMayNorm = round4(
+    clamp(
+      0.6 * normRange(m.long_may?.lengthRatio, 0.22, 0.4) +
+        0.4 * normRange(m.long_may?.archHeightRatio, 0.05, 0.22),
+      0,
+      1,
+    ),
+  );
+  const conNguoiNorm = round4(
+    clamp(
+      0.5 * (safeFinite(m.con_nguoi_10?.gazeCenterScore, 0) / 100) +
+        0.5 * (safeFinite(m.con_nguoi_10?.symmetryScore, 0) / 100),
+      0,
+      1,
+    ),
+  );
+  const camDiaCacNorm = round4(
+    clamp(
+      0.6 * normRange(m.cam_dia_cac?.lengthRatio, 0.14, 0.28) +
+        0.4 * normRange(m.cam_dia_cac?.protrusionRatio, -0.02, 0.1),
+      0,
+      1,
+    ),
+  );
+  const tamDinhNorm = round4(clamp(1 - safeFinite(m.tam_dinh_3d?.spread, 0.25) / 0.25, 0, 1));
+  const canXungNorm = round4(clamp(safeFinite(m.can_xung_3d?.score, 0) / 100, 0, 1));
+  const coBieuCamNorm = m.co_bieu_cam_52?.available
+    ? round4(clamp(safeFinite(m.co_bieu_cam_52?.tensionScore, 0) / 100, 0, 1))
+    : 0;
+  const khiSacNorm = m.khi_sac_dong?.available
+    ? round4(
+        clamp(
+          0.6 * (safeFinite(m.khi_sac_dong?.evennessScore, 0) / 100) +
+            0.4 * (safeFinite(m.khi_sac_dong?.stabilityScore, 0) / 100),
+          0,
+          1,
+        ),
+      )
+    : 0.5;
   return {
     face3d: {
       available: true,
+      // 18 khóa chuẩn hóa [0..1] khớp 1–1 với 36 thẻ `face_3d` trong nhanTuongTuSoiCards.json
+      son_can: normRange(m.son_can?.depthRatio, 0, 0.08),
+      chuan_dau: normRange(m.chuan_dau?.protrusionRatio, 0.04, 0.16),
+      canh_mui: normRange(m.canh_mui?.widthRatio, 0.18, 0.34),
+      go_ma_z: normRange(m.go_ma_z?.prominenceRatio, 0.02, 0.16),
+      thien_dinh: thienDinhNorm,
+      an_duong: anDuongNorm,
+      dien_trach: normRange(m.dien_trach?.meanRatio, 0.04, 0.13),
+      long_may: longMayNorm,
+      khe_mat: normRange(m.khe_mat?.meanOpenRatio, 0.18, 0.42),
+      con_nguoi_10: conNguoiNorm,
+      nhan_trung: normRange(m.nhan_trung?.lengthRatio, 0.1, 0.3),
+      moi: normRange(m.moi?.fullnessRatio, 0.08, 0.32),
+      cam_dia_cac: camDiaCacNorm,
+      quai_ham: normRange(m.quai_ham?.widthRatio, 0.62, 0.9),
+      tam_dinh_3d: tamDinhNorm,
+      can_xung_3d: canXungNorm,
+      co_bieu_cam_52: coBieuCamNorm,
+      khi_sac_dong: khiSacNorm,
+      // 46 khóa chi tiết gốc (giữ nguyên tương thích ngược)
       son_can_depth_ratio: round4(m.son_can?.depthRatio),
       son_can_span_ratio: round4(m.son_can?.rootSpanRatio),
       chuan_dau_protrusion_ratio: round4(m.chuan_dau?.protrusionRatio),

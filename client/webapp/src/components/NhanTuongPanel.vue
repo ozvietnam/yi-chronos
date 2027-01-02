@@ -844,6 +844,7 @@ onBeforeUnmount(() => {
             :season-label="activeTietKhiTermVi"
             :initial-sleep-band="tang8State.sleep_band"
             :initial-energy-level="tang8State.energy_level"
+            :storage-scope="tietKhiStorageScope"
             @update-layer8="onTang8Update"
             @open-mirror="openLocalMirrorFromFront"
           />
