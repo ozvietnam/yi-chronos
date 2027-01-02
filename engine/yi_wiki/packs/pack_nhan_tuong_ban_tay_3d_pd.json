@@ -30,7 +30,7 @@
       "classic_axis_vi": "Băng Giám · Dung Mạo & Ma Y Phối Quán",
       "mode_requirement": "hand_3d_calibrated",
       "available_in_single_image": true,
-      "honest_limit_vi": "Bàn tay ấm mềm hay căng cứng đổi nhanh theo nhiệt độ phòng, tuần hoàn và nhịp căng thẳng; không tách một nét tay khỏi toàn thân.",
+      "honest_limit_vi": "Bàn tay ấm mềm hay căng cứng đổi nhanh theo nhiệt độ phòng, nhịp nghỉ ngơi và độ căng thẳng; không tách một nét tay khỏi toàn thân.",
       "weight_note_vi": "Cầu nối tầng Hình (10%) sang Khí (20%) · luôn phối hợp toàn thân (Hình < Khí < Thần < Tâm)."
     },
     {
@@ -51,7 +51,7 @@
         "pair_id": "bat_quai_day_da_vs_nhau_mon",
         "pillar_id": "ban_tay_bat_quai_va_long_ban_tay",
         "title_vi": "Lòng bàn tay cân nở đều đặn ↔ Bàn tay mỏi gầy do lao lực",
-        "positive_signal_vi": "Tỉ lệ dài rộng lòng bàn tay cân đối, các gò xung quanh nổi êm và sắc da hồng ấm cho thấy cơ bàn tay được thả lỏng, tuần hoàn ngoại vi thông suốt giúp bạn duy trì thao tác công việc bền sức suốt ngày dài.",
+        "positive_signal_vi": "Tỉ lệ dài rộng lòng bàn tay cân đối, các gò xung quanh nổi êm và sắc da hồng ấm cho thấy cơ bàn tay được thả lỏng, khí huyết lưu thông đều đặn giúp bạn duy trì thao tác công việc bền sức suốt ngày dài.",
         "caution_signal_vi": "Lòng bàn tay căng mỏng, góc gò hằn bóng lõm sâu thường phản ánh lịch làm việc gõ phím hoặc cầm nắm kéo dài chưa có giờ nghỉ cổ tay — dễ kéo theo mỏi vai cổ nếu cố gắng thêm giờ.",
         "confounders_vi": [
           "Đèn rọi một bên tạo bóng lõm giả",
@@ -65,7 +65,7 @@
         "pair_id": "can_mac_am_mem_vs_cung_te",
         "pillar_id": "on_hoa_khong_gian_va_toan_cuc",
         "title_vi": "Gân khớp linh hoạt ấm mềm ↔ Cứng mỏi do căng thẳng dài ngày",
-        "positive_signal_vi": "Các khớp ngón co duỗi êm ái, độ cong thả lỏng tự nhiên và lòng bàn tay ấm ẩm cho thấy hệ thần kinh tự chủ đang cân bằng tốt, tạo phong thái ứng xử uyển chuyển và dễ hợp tác.",
+        "positive_signal_vi": "Các khớp ngón co duỗi êm ái, độ cong thả lỏng tự nhiên và lòng bàn tay ấm ẩm cho thấy tinh thần và gân cơ bàn tay đang thư giãn ổn định, tạo phong thái ứng xử uyển chuyển và dễ hợp tác.",
         "caution_signal_vi": "Cơ bàn tay co cứng, đầu ngón lạnh hoặc gân mu bàn tay nổi căng rõ thường đi kèm lạnh điều hòa, thiếu nước hoặc áp lực tinh thần tích tụ thầm lặng cần được thả lỏng sớm.",
         "confounders_vi": [
           "Phòng điều hòa lạnh hoặc vừa rửa nước lạnh",
@@ -263,10 +263,10 @@
           }
         ]
       },
-      "primary_statement_vi": "Các gò quanh lòng bàn tay (đặc biệt vùng mô cái và mô út) êm dày, giữ được sắc hồng ấm tự nhiên chứng tỏ tuần hoàn ngoại vi thông suốt và cơ bàn tay không bị co rút vì quá tải. Trong sinh hoạt và công việc dài hơi, bàn tay có độ đệm cơ khỏe giúp bạn thao tác bàn phím, cầm dụng cụ hoặc viết lách bền bỉ mà ít đau mỏi cổ tay vào cuối buổi, từ đó giữ được sự điềm tĩnh khi xử lý việc gấp. Ghi nhận này phản ánh nền sinh lực hiện tại để bạn tiếp tục giữ nhịp vận động – dinh dưỡng tốt, hoàn toàn không thay thế khám y khoa hay bói tài vận.",
+      "primary_statement_vi": "Các gò quanh lòng bàn tay (đặc biệt vùng mô cái và mô út) êm dày, giữ được sắc hồng ấm tự nhiên chứng tỏ khí huyết lưu thông êm đều và cơ bàn tay không bị co rút vì quá tải. Trong sinh hoạt và công việc dài hơi, bàn tay có độ đệm cơ khỏe giúp bạn thao tác bàn phím, cầm dụng cụ hoặc viết lách bền bỉ mà ít đau mỏi cổ tay vào cuối buổi, từ đó giữ được sự điềm tĩnh khi xử lý việc gấp. Ghi nhận này phản ánh nền sinh lực hiện tại để bạn tiếp tục giữ nhịp vận động – dinh dưỡng tốt, hoàn toàn không thay thế khám y khoa hay bói tài vận.",
       "reversed_statement_vi": "Ngồi lâu trong phòng điều hòa lạnh, vừa rửa nước mát, ánh đèn vàng ám màu hoặc thức khuya nhiều đêm liền sẽ khiến da lòng bàn tay nhợt xám và các gò trông xẹp tạm thời. Đừng suy diễn sắc tay nhất thời thành điềm hao hụt sức khỏe dài hạn; chỉ cần xoa ấm hai lòng bàn tay, uống ngụm nước ấm và xem lại dưới ánh sáng tự nhiên.",
       "why_root_vi": "Cổ thư Bát Thủ Túc gọi vùng gò đệm nâng đỡ lòng bàn tay là Tam Phong và Bát Quái, ví sắc ấm mịn như biểu hiện của khí huyết điều hòa và sức làm việc dẻo dai. Về mặt nhân quả thực tế, chăm ngủ đủ giấc và giữ ấm tay chính là cách giữ bền nền thể lực để tinh thần luôn minh mẫn.",
-      "bai_duong_ban_tay_60s_vi": "Xoa ấm hai lòng bàn tay vào nhau trong ba mươi giây đến khi thấy hơi ấm lan đều, sau đó vuốt nhẹ từ cổ tay ra từng đầu ngón tay để kích hoạt tuần hoàn.",
+      "bai_duong_ban_tay_60s_vi": "Xoa ấm hai lòng bàn tay vào nhau trong ba mươi giây đến khi thấy hơi ấm lan đều, sau đó vuốt nhẹ từ cổ tay ra từng đầu ngón tay cho bàn tay ấm đều dễ chịu.",
       "replaces_legacy_atom_ids": [],
       "source_license_spdx": "PUBLIC-DOMAIN",
       "exact_span_verified": true,
@@ -654,7 +654,7 @@
       "primary_statement_vi": "Đường gân trên mu và cổ tay hiện nét nổi rõ khi quan sát dưới ánh sáng đều. Lấy đây làm một tín hiệu nhắc nhẹ tự quan sát nội tâm: đôi khi bên ngoài ta cố giữ nhịp sinh hoạt bình thản ('thân nhàn'), nhưng bên trong lại âm thầm tích tụ quá nhiều đầu việc chưa kịp chia sẻ hay chốt dứt điểm ('tâm ưu'). Thực hành viết rõ ba việc ưu tiên nhất trong ngày và chủ động bàn giao bớt phần việc không cần tự ôm sẽ giúp cả gân cổ tay lẫn tâm trí dịu xuống rõ rệt.",
       "reversed_statement_vi": "Ở người có lớp mô dưới da tay mảnh tự nhiên, khi ngồi phòng điều hòa lạnh, gặp luồng sáng gắt chiếu từ trên đỉnh xuống hoặc sau một đêm thiếu ngủ, mạch và gân mu bàn tay nổi hằn rất rõ dù tâm trạng vẫn ổn. Hãy làm ấm tay, thay đổi góc đèn dịu hơn và nghỉ rời màn hình năm phút thay vì lo lắng quá mức.",
       "why_root_vi": "Câu 'phù cân lộ cốt, thân lạc tâm ưu' trong Ma Y Thần Tướng Bát Thủ Túc không nhằm kết tội ai mà làm gương soi giúp người bận rộn nhận ra gánh nặng tinh thần bị dồn nén. Biết buông bớt lo toan vụn và chia sẻ gánh vác kịp lúc chính là gốc dưỡng thần lâu dài.",
-      "bai_duong_ban_tay_60s_vi": "Đặt hai bàn tay ngửa thoải mái lên đùi, hạ hẳn hai bờ vai xuống thấp và thở ra chậm kéo dài qua miệng trong sáu nhịp để hạ độ gồng dây thần kinh giao cảm.",
+      "bai_duong_ban_tay_60s_vi": "Đặt hai bàn tay ngửa thoải mái lên đùi, hạ hẳn hai bờ vai xuống thấp và thở ra chậm kéo dài qua miệng trong sáu nhịp để thả lỏng gân cơ đang gồng giữ.",
       "replaces_legacy_atom_ids": [],
       "source_license_spdx": "PUBLIC-DOMAIN",
       "exact_span_verified": true,
@@ -827,7 +827,7 @@
           }
         ]
       },
-      "primary_statement_vi": "Lòng bàn tay khi thả lỏng đạt đồng thời hai trạng thái ấm áp và mềm dẻo đàn hồi, không bị co cứng hay lạnh đầu ngón. Cơ chế đằng sau dấu hiệu này là hệ thần kinh tự chủ đang giữ nhịp cân bằng tốt, máu lưu thông thông suốt ra đầu chi và cơ gấp ngón không bị giữ chặt bởi lo âu kéo dài. Trong giao tiếp công việc và gia đình, trạng thái cơ thể thư thái như vậy giúp bạn xử lý bất đồng mềm mỏng, linh hoạt mà vẫn giữ vững nguyên tắc cốt lõi thay vì phản ứng gắt gỏng.",
+      "primary_statement_vi": "Lòng bàn tay khi thả lỏng đạt đồng thời hai trạng thái ấm áp và mềm dẻo đàn hồi, không bị co cứng hay lạnh đầu ngón. Cơ chế đằng sau dấu hiệu này là tâm trí và cơ tay đang giữ nhịp thả lỏng ổn định, hơi ấm lan đều ra đầu ngón và cơ gấp ngón không bị giữ chặt bởi lo âu kéo dài. Trong giao tiếp công việc và gia đình, trạng thái cơ thể thư thái như vậy giúp bạn xử lý bất đồng mềm mỏng, linh hoạt mà vẫn giữ vững nguyên tắc cốt lõi thay vì phản ứng gắt gỏng.",
       "reversed_statement_vi": "Chỉ cần ngồi lâu trước luồng gió lạnh điều hòa, uống ít nước trong ngày hoặc vừa trải qua một buổi họp căng thẳng thiếu ngủ, độ ấm và độ mềm cơ lòng bàn tay sẽ sụt xuống ngay lập tức. Vì vậy hãy sưởi ấm tay, uống nước ấm và nghỉ ngơi trước khi đối chiếu lại thay vì gắn trạng thái lạnh tay nhất thời với bất ổn dài lâu.",
       "why_root_vi": "Ma Y Thần Tướng lấy trạng thái 'ấm như nhuận khí, mềm như gấm bông' làm điểm cân bằng âm dương ở bàn tay ('thủ nhuyễn như miên, y thực tự nhiên'). Nhân quả sâu xa là sự điềm tĩnh nội tâm sinh ra phong thái uyển chuyển, giúp ta mở nhiều đường hợp tác lành mạnh hơn sự căng cứng.",
       "bai_duong_ban_tay_60s_vi": "Nắm hờ rồi xòe rộng đều hai bàn tay mười lần kết hợp thở ra chậm dài bằng miệng để đưa hơi ấm và cảm giác thả lỏng ra tận mười đầu ngón.",
@@ -920,7 +920,7 @@
         ]
       },
       "primary_statement_vi": "Ở tư thế nghỉ hoàn toàn không gồng, các đốt ngón giữ độ cong tự nhiên từ sáu đến hai mươi tám độ giống như dáng cánh cung thả lỏng cân bằng. Đây là tư thế giải phẫu ít tốn năng lượng cơ nhất của bàn tay, thường đi cùng tâm trạng yên ổn và phong thái tiếp xúc chừng mực: bạn không khép tay phòng thủ quá mức mà cũng không căng cứng phô diễn. Mang sự thong dong này vào cuộc trò chuyện giúp bạn giữ giọng nói êm, nghe kỹ câu hỏi trước khi đưa ra quyết định.",
-      "reversed_statement_vi": "Khi góc bàn tay xoay nghiêng quá hai mươi lăm độ so với mặt phẳng ống kính hoặc khi đầu óc đang dồn áp lực khiến gân co giật gồng nhẹ, độ uốn tự nhiên của khớp ngón sẽ biến dạng hoặc thẳng đơ thiếu tự nhiên. Hãy rũ nhẹ cổ tay cho tan sức gồng rồi đặt bàn tay thoải mái trước camera nếu muốn đo lại.",
+      "reversed_statement_vi": "Khi góc bàn tay xoay nghiêng quá hai mươi lăm độ so với mặt phẳng ống kính hoặc khi đầu óc đang dồn áp lực khiến gân co giật gồng nhẹ, độ uốn tự nhiên của khớp ngón sẽ biến dạng hoặc thẳng đơ thiếu tự nhiên. Hãy rũ nhẹ cổ tay cho tan sức gồng rồi đặt bàn tay thoải mái trước ống kính nếu muốn đo lại.",
       "why_root_vi": "Băng Giám Chương 3 dạy dáng tay ấm mềm và uốn nhẹ như cánh cung ('thủ nghi ôn nhuyễn, khúc nhược loan cung') phản ánh sự hài hòa của toàn bộ dung mạo khi nội tâm không bị kích động thái quá. Sức mạnh thật nằm ở độ linh hoạt điềm đạm chứ không ở việc gồng mình chứng tỏ.",
       "bai_duong_ban_tay_60s_vi": "Vẩy nhẹ hai cổ tay trong mười giây như rũ nước cho gân cẳng tay buông xuống hết, sau đó đặt tay lên mặt bàn để các ngón tự cong về độ nghỉ êm nhất.",
       "replaces_legacy_atom_ids": [],

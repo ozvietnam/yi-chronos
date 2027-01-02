@@ -26,7 +26,8 @@ PACK_PATH = PACKS_DIR / "pack_nhan_tuong_ban_tay_3d_pd.json"
 FORBIDDEN_UI_RE = re.compile(
     r"t_now|t_0|Iron Rule|Zero-Storage|\bPII\b|ADR-[\w-]+|card-nt-[\w-]+|PUBLIC-DOMAIN|Cheirognomy|FACS"
     r"|\b(?:AUROC|Bonferroni|SE0|Barnum|Forer|Jaccard|overfitting|holdout|LLM|token|xu|snake_case|tiểu nhân"
-    r"|POS-rPPG|rPPG|zeroize|RGB|WASM|MediaPipe|JSON)\b|2D:4D",
+    r"|POS-rPPG|rPPG|zeroize|RGB|WASM|MediaPipe|JSON)\b|2D:4D"
+    r"|stress|camera|tiêu hóa|thị giác|dung tích|suy nhược|áp lực thần kinh|mệt mỏi thần kinh|thần kinh|tuần hoàn|hệ thống tự hạ trọng số",
     re.I,
 )
 

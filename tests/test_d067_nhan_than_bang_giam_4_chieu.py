@@ -16,7 +16,8 @@ PACK_PATH = PACKS_DIR / "pack_nhan_tuong_nhan_than_4_chieu.json"
 
 FORBIDDEN_UI_RE = re.compile(
     r"t_now|t_0|Iron Rule|Zero-Storage|\bPII\b|ADR-[\w-]+|card-nt-[\w-]+|PUBLIC-DOMAIN|Cheirognomy|FACS"
-    r"|\b(?:AUROC|Bonferroni|SE0|Barnum|Forer|Jaccard|overfitting|holdout|LLM|token|xu|snake_case|tiểu nhân)\b",
+    r"|\b(?:AUROC|Bonferroni|SE0|Barnum|Forer|Jaccard|overfitting|holdout|LLM|token|xu|snake_case|tiểu nhân)\b"
+    r"|stress|camera|tiêu hóa|thị giác|dung tích|suy nhược|áp lực thần kinh|mệt mỏi thần kinh|thần kinh|tuần hoàn|hệ thống tự hạ trọng số",
     re.I,
 )
 
@@ -104,13 +105,25 @@ def test_pack_nhan_than_4_chieu_quotes_and_4_pillars() -> None:
         assert evaluate_rule_ast(c["when_ast"], static_facts) is False
     assert evaluate_rule_ast(cards[3]["when_ast"], static_facts) is True
 
-    # Cẩm nang chống đoạn kiến & JSON client đồng bộ 1 nguồn
+    # Cẩm nang chống đoạn kiến, trụ & JSON client đồng bộ 1 nguồn
+    for p in pillars:
+        for txt_field in ("title_vi", "classic_axis_vi", "honest_limit_vi", "weight_note_vi"):
+            if p.get(txt_field):
+                assert FORBIDDEN_UI_RE.search(p[txt_field]) is None, f"{p['pillar_id']}.{txt_field}"
+    for c in cards:
+        for sc in c.get("demo_scenarios") or []:
+            assert FORBIDDEN_UI_RE.search(sc["label_vi"]) is None, f"{c['card_id']}.{sc['id']}"
     handbook = pack["cam_nang_bang_giam_quan_nhan"]
+    for txt_field in ("title_vi", "summary_vi"):
+        if handbook.get(txt_field):
+            assert FORBIDDEN_UI_RE.search(handbook[txt_field]) is None
     assert len(handbook["contrast_pairs"]) == 4
     for cp in handbook["contrast_pairs"]:
         assert cp["classical_anchor_zh"] in corpus
         for txt_field in ("title_vi", "positive_signal_vi", "caution_signal_vi"):
             assert FORBIDDEN_UI_RE.search(cp[txt_field]) is None
+        for conf in cp.get("confounders_vi") or []:
+            assert FORBIDDEN_UI_RE.search(conf) is None, f"{cp['pair_id']}.confounders_vi"
 
     actual_bundle = json.loads(Path(OUT_FILE).read_text(encoding="utf-8"))
     assert actual_bundle == build_handbook_bundle()
