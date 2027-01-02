@@ -34,7 +34,7 @@ const MUC_LUC = [
   "Duyên nợ, gia đạo và người đồng hành",
   "Chỗ dễ vướng nhất cần quan sát sớm",
   "Thân thể và nhịp chăm sóc sức khỏe",
-  "Tám chặng Đại vận mười năm",
+  "Tám chặng mười năm",
   "Chi tiết vận năm nay và năm năm tới",
   "Phác đồ tự soi và lời khép lại",
 ];
@@ -207,7 +207,7 @@ function onNapXong() {
       <article class="pmk-tier pmk-tier-hot yi-corners">
         <div class="pmk-price"><span>Trọn bộ 10 chương</span><strong>99 xu</strong></div>
         <h4>Sổ tay đời người và PDF</h4>
-        <p>Phân tích sâu trọn lá số: bốn trụ, các thế sao, 8 chặng đại vận, 5 năm tới và tải <b>sách PDF</b> mang tên bạn.</p>
+        <p>Phân tích sâu trọn lá số: bốn trụ, các thế sao, 8 chặng mười năm, 5 năm tới và tải <b>sách PDF</b> mang tên bạn.</p>
         <button type="button" class="pmk-btn-gold" @click="moSoTay99">
           <Sparkles :size="16" />
           Mở Sổ Tay + PDF (99 xu)

@@ -100,6 +100,48 @@ function sourceBadgeClass(b) {
 }
 
 const referenceCount = computed(() => normalizedBooks.value.filter(isReferenceBook).length);
+const hiddenReferenceCount = computed(() => (showReferenceStubs.value ? 0 : referenceCount.value));
+const shelfTotalCount = computed(() => Math.max(0, stats.value.total_books - hiddenReferenceCount.value));
+
+const CJK_CHAR_RE = /[\u3400-\u9fff\uf900-\ufaff]/;
+const NON_ASCII_LETTER_RE = /[\u00c0-\u024f\u1e00-\u1eff]/;
+const UNACCENTED_VI_META_RE =
+  /\b(tu kho|toan thu|quyen|tap thanh|do thu|tich thanh|chu so|thap tam kinh|that luoc|ban thao|duoc tinh|mach phap|tinh menh|ngu van luc khi|van khi|cong san|dich truong|co kim|nguyen ban|hieu dinh)\b/;
+
+function foldViText(text) {
+  return String(text || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[đĐ]/g, "d")
+    .toLowerCase();
+}
+
+function displayTitleOrig(b) {
+  const orig = String(b?.title_orig || "").trim();
+  if (!orig) return "";
+  // Giữ chữ Hán gốc (vd: 黃帝宅經) để đối chiếu cổ thư.
+  if (CJK_CHAR_RE.test(orig)) return orig;
+  const titleFold = foldViText(b?.title);
+  const origFold = foldViText(orig);
+  if (titleFold === origFold) return "";
+  const titleWords = new Set(titleFold.match(/[a-z0-9]+/g) || []);
+  const origMain = orig.split(/[(\[—–·:,;]/)[0];
+  const origMainWords = foldViText(origMain).match(/[a-z0-9]+/g) || [];
+  if (!NON_ASCII_LETTER_RE.test(orig)) {
+    if (UNACCENTED_VI_META_RE.test(origFold)) return "";
+    if (origMainWords.length) {
+      const matched = origMainWords.filter((w) => titleWords.has(w)).length;
+      if (matched / origMainWords.length >= 0.6) return "";
+    }
+  } else if (origMainWords.length && origMainWords.every((w) => titleWords.has(w))) {
+    return "";
+  }
+  return orig;
+}
+
+function bookSubmeta(b) {
+  return [displayTitleOrig(b), b?.author].filter(Boolean).join(" · ");
+}
 
 const availableSubjects = computed(() => {
   const counts = {};
@@ -396,7 +438,7 @@ watch(search, () => {
     <header class="rlib-head">
       <h2>📚 Thư viện phục chế — Sách Việt môn Đông phương</h2>
       <p class="subtitle" v-if="stats.total_books">
-        Hiển thị {{ visibleBookCount }} / {{ stats.total_books }} sách · {{ stats.total_pages.toLocaleString("vi-VN") }} trang ·
+        Hiển thị {{ visibleBookCount }} / {{ shelfTotalCount }} sách<template v-if="hiddenReferenceCount > 0"> (ẩn {{ hiddenReferenceCount }} tham khảo ngoài môn)</template> · {{ stats.total_pages.toLocaleString("vi-VN") }} trang ·
         {{ fmtChars(stats.total_chars) }} chữ
       </p>
       <div class="rlib-strata-callout" role="region" aria-label="Khám phá Tháp 12 Tầng">
@@ -503,8 +545,8 @@ watch(search, () => {
                 @keydown.enter.prevent="openBook(b.book_id)"
                 @keydown.space.prevent="openBook(b.book_id)">
               <div class="book-title">{{ b.title }}</div>
-              <small v-if="b.author || b.title_orig" class="book-submeta">
-                {{ [b.title_orig, b.author].filter(Boolean).join(" · ") }}
+              <small v-if="bookSubmeta(b)" class="book-submeta">
+                {{ bookSubmeta(b) }}
               </small>
               <div class="book-meta">
                 <span class="src-badge" :class="sourceBadgeClass(b)">{{ sourceBadgeLabel(b) }}</span>
@@ -536,8 +578,8 @@ watch(search, () => {
             </button>
             <div class="reader-title-wrap">
               <h3>{{ bookContent.title }}</h3>
-              <p v-if="bookContent.author || bookContent.title_orig" class="reader-submeta">
-                {{ [bookContent.title_orig, bookContent.author].filter(Boolean).join(" · ") }}
+              <p v-if="bookSubmeta(bookContent)" class="reader-submeta">
+                {{ bookSubmeta(bookContent) }}
               </p>
               <div class="reader-badges">
                 <span class="src-badge" :class="sourceBadgeClass(bookContent)">

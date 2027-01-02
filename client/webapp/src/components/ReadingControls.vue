@@ -190,7 +190,7 @@ const LEADING_OPTS = [
 .rc-leading { display: flex; gap: 5px; }
 .rc-lead-btn {
   flex: 1;
-  min-height: 34px;
+  min-height: 44px;
   border-radius: 8px;
   border: 1px solid var(--read-border);
   background: var(--read-bg-soft);
@@ -206,7 +206,8 @@ const LEADING_OPTS = [
 }
 .rc-btn {
   flex: 1;
-  height: 34px;
+  min-width: 44px;
+  min-height: 44px;
   border-radius: 8px;
   border: 1px solid var(--read-border);
   background: var(--read-bg-soft);
@@ -218,7 +219,7 @@ const LEADING_OPTS = [
 .rc-btn:hover { border-color: var(--read-rule); }
 .rc-val {
   min-width: 54px;
-  height: 34px;
+  min-height: 44px;
   border-radius: 8px;
   border: 1px solid var(--read-border);
   background: transparent;
@@ -231,6 +232,7 @@ const LEADING_OPTS = [
   display: flex;
   align-items: center;
   gap: 9px;
+  min-height: 44px;
   padding: 8px 10px;
   border-radius: 8px;
   border: 1px solid var(--read-border);
