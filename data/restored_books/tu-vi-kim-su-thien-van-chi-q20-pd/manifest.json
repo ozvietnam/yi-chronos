@@ -1,0 +1,30 @@
+{
+  "book_id": "tu-vi-kim-su-thien-van-chi-q20-pd",
+  "title_vi": "Kim Sử · Thiên Văn Chí Toàn Biên (Quyển 20)",
+  "title_orig": "Kim Su · Thien Van Chi (Quyen 20)",
+  "author": "Thoat Thoat",
+  "author_vi": "Thoát Thoát tổng tài biên soạn",
+  "year": 1344,
+  "era_vi": "Nguyên Chí Chính (1343–1344)",
+  "subject": "tu_vi",
+  "subject_id": "tu_vi",
+  "school": "tu_vi",
+  "source_edition": "Văn bản điểm hiệu phạm vi công cộng từ Wikisource (Kim Sử Quyển 20)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "source_url": "https://zh.wikisource.org/wiki/%E9%87%91%E5%8F%B2/%E5%8D%B720",
+  "bytes_utf8": 41534,
+  "language": "vi",
+  "lang": "vi",
+  "language_orig": "co_han",
+  "notes_vi": "Phục dựng trọn bộ 10 trang thuần Việt có kiểm toán từ Kim Sử Thiên Văn Chí Quyển 20 do Thoát Thoát tổng tài biên soạn năm 1344, thuộc phạm vi công cộng: 93 dòng văn bản sạch, 8.812 ký tự thô và bỏ thẻ, 8.809 ký tự không khoảng trắng, 7.225 chữ Hán thông dụng thuộc bảng mã cơ bản (624 chữ riêng, 0 chữ cổ mở rộng). Bao quát lời tựa sử pháp Xuân Thu, biên niên 42 lần nhật thực cùng vựng nhĩ, khánh vân, vết đen Mặt Trời và cực quang từ Thái Tổ đến Ai Tông (1119–1234), nối tiếp bằng toàn bộ biến dị Mặt Trăng, Ngũ Tinh, sao chổi, khách tinh Hoa Cái 156 ngày và các cuộc tấu đối lịch pháp triều Kim."
+}

@@ -1,0 +1,30 @@
+{
+  "book_id": "bat-tu-bac-su-nghe-thuat-truyen-q89-90-pd",
+  "title_vi": "Bắc Sử · Nghệ Thuật Liệt Truyện Toàn Biên (Quyển 89–90)",
+  "title_orig": "Bac Su · Nghe Thuat Liet Truyen (Quyen 89–90)",
+  "author": "Ly Dien Tho",
+  "author_vi": "Lý Diên Thọ biên soạn",
+  "year": 659,
+  "era_vi": "Đường Hiển Khánh (643–659)",
+  "subject": "bat_tu",
+  "subject_id": "bat_tu",
+  "school": "bat_tu",
+  "source_edition": "Văn bản điểm hiệu phạm vi công cộng từ Wikisource (Bắc Sử Quyển 89–90)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "source_url": "https://zh.wikisource.org/wiki/%E5%8C%97%E5%8F%B2/%E5%8D%B7089",
+  "bytes_utf8": 42442,
+  "language": "vi",
+  "lang": "vi",
+  "language_orig": "co_han",
+  "notes_vi": "Phục dựng trọn vẹn 10 trang phạm vi công cộng hai quyển 89 và 90 bộ Bắc Sử do Lý Diên Thọ biên soạn đời Đường (335 dòng trên 2 phần nguồn, 31.584 ký tự thô và bỏ thẻ, 31.574 ký tự không khoảng trắng, 25.327 chữ Hán gồm 25.323 chữ thông dụng thuộc 2.179 tự hình riêng, cộng 2 lượt chữ cổ mở rộng khối A và 2 lượt chữ cổ mở rộng khối B trở lên): quyển thượng thuật lại 33 thiên về thiên văn, lịch pháp, phong giác, chiêm bốc, tướng thuật từ Triều Sùng, Lưu Linh Trợ, Tín Đô Phương, Lục Pháp Hòa đến Dữu Quý Tài, Tiêu Cát, Trương Trụ Huyền; quyển hạ thuật lại 11 thiên y phương, âm luật và kỹ xảo công trình từ Chu Đạm, Từ Kiển, Từ Chi Tài, Diêu Tăng Viên đến Vạn Bảo Thường, Tưởng Thiếu Du, Hà Trù cùng lời luận tổng kết."
+}
