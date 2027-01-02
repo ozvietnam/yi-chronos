@@ -129,6 +129,28 @@ def test_khoa_cung_lech_gioi_tuoi_nfd_va_bao_toan_cau_trung_tinh():
     assert not khop_gioi_va_tuoi_0060("Sướng khổ hậu vận tuổi xế chiều nghỉ hưu yên ổn.", gender="M", tuoi_mu=22)
     assert not khop_gioi_va_tuoi_0060("Khi còn đi học ghế nhà trường, chọn ngành đại học.", gender="F", tuoi_mu=62)
 
+    # Hồi quy V2: không nhận nhầm "Người đàn ông..." hay "Người vợ hiền lành..." trên hồ sơ Nữ
+    assert not khop_gioi_va_tuoi_0060("Người đàn ông có Thái Dương ở Mệnh thì nóng nảy.", gender="F", tuoi_mu=33)
+    assert not khop_gioi_va_tuoi_0060(
+        "Người vợ hiền lành, thông minh, có nét trí thức, phong thái nhẹ nhàng.", gender="F", tuoi_mu=33,
+    )
+    assert khop_gioi_va_tuoi_0060("Nữ mệnh là mẫu vợ hiền, có đức hạnh.", gender="F", tuoi_mu=33)
+
+    # Hồi quy V2: Thìn không phải tương hình với Mùi (chỉ Sửu-Tuất-Mùi)
+    tk_thin = xac_dinh_thau_kinh({"gender": "M", "chi": "thin", "dai_van_hien_tai": {"age_mu": 40}}, nam_xem=2027)
+    assert "chậm thêm một nhịp" not in tk_thin["loi_ich_2027"]
+    tk_tuat = xac_dinh_thau_kinh({"gender": "M", "chi": "tuat", "dai_van_hien_tai": {"age_mu": 40}}, nam_xem=2027)
+    assert "chậm thêm một nhịp" in tk_tuat["loi_ich_2027"]
+
+    # Hồi quy V2: không để lại câu cụt mồ côi "Ở cung Thìn thì càng nặng." (id=1044736)
+    assert (
+        loc_cau_theo_gioi_tuoi_0060(
+            "Thái Âm độc tọa ở hai cung Thìn hoặc Tuất, cuộc đời vợ khoảng nhiều thất bại. Ở cung Thìn thì càng nặng.",
+            gender="F", tuoi_mu=22,
+        )
+        == ""
+    )
+
 
 def test_loc_theo_cau_giu_chan_dung_thai_duong_va_bo_dung_cau_lech():
     para = (

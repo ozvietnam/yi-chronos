@@ -43,8 +43,8 @@ _CUM_TRUNG_TINH = re.compile(
 
 # Cụm so sánh/tham chiếu hoàn toàn hợp lệ trên hồ sơ Nữ dù có từ "đàn ông" hoặc "vợ hiền".
 _CUM_NU_HOP_LE = re.compile(
-    r"(?:không\s+dựa\s+vào|chỗ\s+dựa\s+của\s+người|người|quán\s+xuyến\s+hơn\s+cả|giỏi\s+hơn\s+cả|ngang\s+ngửa)\s+đàn\s+ông(?:\s+của\s+mình)?|"
-    r"(?:là\s+mẫu|làm\s+mẫu|làm\s+người|mẫu|người)\s+vợ\s+hiền",
+    r"(?:không\s+dựa\s+vào|chỗ\s+dựa\s+của\s+người|quán\s+xuyến\s+hơn\s+cả|giỏi\s+hơn\s+cả|ngang\s+ngửa)\s+đàn\s+ông(?:\s+của\s+mình)?|"
+    r"(?:là\s+mẫu|làm\s+mẫu|làm\s+người)\s+(?:người\s+)?vợ\s+hiền",
     re.I,
 )
 
@@ -282,7 +282,15 @@ def _nhip_nam_xem(chi_sinh: str | None, nam_xem: int) -> str:
     luc_hop = ((idx + chi_nam) % 12) == 1
     if tam_hop or luc_hop:
         return f"Năm {nam_am} tương đối thuận nhịp với tuổi, dễ gặp người cùng hướng phối hợp."
-    if ((idx - chi_nam) % 12) in (3, 9) or (idx, chi_nam) in ((0, 7), (7, 0), (1, 6), (6, 1), (2, 5), (5, 2), (3, 4), (4, 3), (8, 11), (11, 8), (9, 10), (10, 9)):
+    _TUONG_HINH = {
+        (0, 3), (3, 0), (1, 7), (7, 1), (1, 10), (10, 1), (7, 10), (10, 7),
+        (2, 5), (5, 2), (2, 8), (8, 2), (5, 8), (8, 5),
+    }
+    _TUONG_HAI = {
+        (0, 7), (7, 0), (1, 6), (6, 1), (2, 5), (5, 2),
+        (3, 4), (4, 3), (8, 11), (11, 8), (9, 10), (10, 9),
+    }
+    if (idx, chi_nam) in _TUONG_HINH or (idx, chi_nam) in _TUONG_HAI:
         return f"Năm {nam_am} nhắc chậm thêm một nhịp khi chốt giấy tờ hoặc cam kết mới."
     return ""
 
@@ -419,6 +427,10 @@ def khop_gioi_va_tuoi_0060(
 
 
 _TACH_CAU = re.compile(r"(?<=[.!?])\s+")
+_CAU_MO_COI = re.compile(
+    r"^(?:ở\s+cung\b|nhưng\b|song\b|tuy\s+nhiên\b|vì\s+vậy\b|cho\s+nên\b|còn\b|ngoài\s+ra\b|ngược\s+lại\b|khi\s+đó\b|lúc\s+đó\b|đặc\s+biệt\s+ở\b)",
+    re.I,
+)
 
 
 def loc_cau_theo_gioi_tuoi_0060(
@@ -435,5 +447,11 @@ def loc_cau_theo_gioi_tuoi_0060(
     cac_cau = [c.strip() for c in _TACH_CAU.split(s) if c.strip()]
     if len(cac_cau) <= 1:
         return ""
+    first_dropped = not _la_menh_de_hop_le(cac_cau[0], g_norm, nhom)
     giu = [c for c in cac_cau if _la_menh_de_hop_le(c, g_norm, nhom)]
-    return " ".join(giu).strip()
+    out = " ".join(giu).strip()
+    if not out:
+        return ""
+    if first_dropped and len(out) < 45 and _CAU_MO_COI.search(out):
+        return ""
+    return out
