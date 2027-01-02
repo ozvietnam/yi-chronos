@@ -1074,5 +1074,2288 @@
       }
     }
   ],
-  "rule_cards": []
+  "rule_cards": [
+    {
+      "card_id": "card-trach-nhat-tue-duc-can-duong-tu-dac",
+      "monograph_slug": "trach-nhat-tue-duc-va-tue-duc-hop",
+      "school": "phong_thuy",
+      "sub_school": "trach_nhat",
+      "source_rule_id": "tn-hk-01",
+      "cts_urn": "urn:yi:wikisource:hiep-ky-bien-phuong-thu:trach-nhat-tue-duc-va-tue-duc-hop",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%8D%B703",
+      "source_quote_zh": "考原曰：歲德則五陽干當位自得，五陰干則取其合。蓋陽以自得為德，而陰以從陽為德也。",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "IN",
+            "field": "trach_nhat_nam_can",
+            "values": [
+              "Giáp",
+              "Bính",
+              "Mậu",
+              "Canh",
+              "Nhâm"
+            ]
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "trach_nhat_gap_tue_pha",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "trach_nhat_nhat_xung",
+            "value": true
+          }
+        ]
+      },
+      "primary_statement_vi": "Ở các năm thuộc nhóm can dương gồm Giáp, Bính, Mậu, Canh, Nhâm, phép lịch Hiệp Kỷ đặt chính can năm làm ngôi Tuế Đức vì khí dương tự giữ vị thế của mình.",
+      "reversed_statement_vi": "Dù gặp đúng ngày mang can Tuế Đức nhưng nếu địa chi rơi vào Tuế Phá hoặc xung trực tiếp với ngày đang xét, vẫn phải cân nhắc lại toàn cục và điều kiện thực tế trước khi chốt việc.",
+      "why_root_vi": "Theo nguyên lý phân cực âm dương của lịch can chi, năm can dương tự đắc vị trí trung tâm, nhưng mọi đánh giá ngày vẫn cần đồng bộ cả tầng thiên can lẫn địa chi.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "tn-hk-01-chuan",
+          "label_vi": "Năm can dương không vướng Tuế Phá hay Nhật Xung",
+          "facts": {
+            "school_active": true,
+            "trach_nhat_nam_can": "Bính",
+            "trach_nhat_gap_tue_pha": false,
+            "trach_nhat_nhat_xung": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "tn-hk-01-dao-chieu",
+          "label_vi": "Đúng can Tuế Đức nhưng chi ngày trúng Tuế Phá",
+          "facts": {
+            "school_active": true,
+            "trach_nhat_nam_can": "Bính",
+            "trach_nhat_gap_tue_pha": true,
+            "trach_nhat_nhat_xung": false
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-trach-nhat-tue-duc-can-am-tong-hop",
+      "monograph_slug": "trach-nhat-tue-duc-va-tue-duc-hop",
+      "school": "phong_thuy",
+      "sub_school": "trach_nhat",
+      "source_rule_id": "tn-hk-02",
+      "cts_urn": "urn:yi:wikisource:hiep-ky-bien-phuong-thu:trach-nhat-tue-duc-va-tue-duc-hop",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%8D%B703",
+      "source_quote_zh": "考原曰：歲德則五陽干當位自得，五陰干則取其合。蓋陽以自得為德，而陰以從陽為德也。",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "SINH_TA",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "IN",
+            "field": "trach_nhat_nam_can",
+            "values": [
+              "Ất",
+              "Đinh",
+              "Kỷ",
+              "Tân",
+              "Quý"
+            ]
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "trach_nhat_nhat_xung",
+        "value": true
+      },
+      "primary_statement_vi": "Ở các năm thuộc nhóm can âm gồm Ất, Đinh, Kỷ, Tân, Quý, sách Hiệp Kỷ lấy can dương trong cặp Ngũ Hợp làm Tuế Đức; chẳng hạn năm Đinh Mùi 2027 lấy can Nhâm làm điểm tụ đức.",
+      "reversed_statement_vi": "Nếu ngày mang can hợp rơi vào thế đối xung với việc chính hoặc lịch trình thực tế đang gấp gáp rủi ro, nên giữ nhịp cẩn trọng thay vì chỉ nhìn nhãn can đẹp.",
+      "why_root_vi": "Cặp Ngũ Hợp trên vòng mười thiên can tạo cơ chế nương tựa đối xứng giữa can âm nhu thuận và can dương đứng mũi chịu sào.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "tn-hk-02-chuan",
+          "label_vi": "Năm Đinh Mùi 2027 xác định Tuế Đức là can Nhâm",
+          "facts": {
+            "school_active": true,
+            "trach_nhat_nam_can": "Đinh",
+            "trach_nhat_nhat_xung": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "tn-hk-02-dao-chieu",
+          "label_vi": "Năm Đinh Mùi 2027 nhưng ngày gặp xung chi",
+          "facts": {
+            "school_active": true,
+            "trach_nhat_nam_can": "Đinh",
+            "trach_nhat_nhat_xung": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-trach-nhat-tue-duc-hop-tach-bach-hai-can",
+      "monograph_slug": "trach-nhat-tue-duc-va-tue-duc-hop",
+      "school": "phong_thuy",
+      "sub_school": "trach_nhat",
+      "source_rule_id": "tn-hk-03",
+      "cts_urn": "urn:yi:wikisource:hiep-ky-bien-phuong-thu:trach-nhat-tue-duc-va-tue-duc-hop",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%8D%B703",
+      "source_quote_zh": "考原曰：歲德則五陽干當位自得，五陰干則取其合。蓋陽以自得為德，而陰以從陽為德也。",
+      "root_principle_id": "ROOT_D12_MOD60",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "trach_nhat_tue_duc_hop_pair",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "trach_nhat_gop_cung_mot_loai",
+        "value": true
+      },
+      "primary_statement_vi": "Tuế Đức thuộc nhóm ngày cương thần và Tuế Đức Hợp thuộc nhóm ngày nhu thần là hai vai khác nhau; năm 2027 tách rõ can Nhâm và can Đinh để chọn đúng tính chất công việc.",
+      "reversed_statement_vi": "Nếu gộp chung Tuế Đức và Tuế Đức Hợp làm một nhãn giống hệt nhau, người xem sẽ mất đi lợi ích phân loại giữa việc đối ngoại cần dứt khoát và việc nội bộ cần ôn hòa.",
+      "why_root_vi": "Hệ can chi ghép cặp dương và âm theo quy tắc cân bằng bổ trợ, giúp mỗi nhóm ngày giữ vai trò riêng trong kế hoạch sinh hoạt.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "tn-hk-03-chuan",
+          "label_vi": "Tách rõ vai trò Nhâm và Đinh trong năm 2027",
+          "facts": {
+            "school_active": true,
+            "trach_nhat_tue_duc_hop_pair": true,
+            "trach_nhat_gop_cung_mot_loai": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "tn-hk-03-dao-chieu",
+          "label_vi": "Đang gộp cứng hai can làm một nhãn chung",
+          "facts": {
+            "school_active": true,
+            "trach_nhat_tue_duc_hop_pair": true,
+            "trach_nhat_gop_cung_mot_loai": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-trach-nhat-tue-duc-ngoai-su-cuong-nhat",
+      "monograph_slug": "trach-nhat-tue-duc-va-tue-duc-hop",
+      "school": "phong_thuy",
+      "sub_school": "trach_nhat",
+      "source_rule_id": "tn-hk-04",
+      "cts_urn": "urn:yi:wikisource:hiep-ky-bien-phuong-thu:trach-nhat-tue-duc-va-tue-duc-hop",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%8D%B703",
+      "source_quote_zh": "考原曰：歲德則五陽干當位自得，五陰干則取其合。蓋陽以自得為德，而陰以從陽為德也。",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "TA_SINH",
+      "khi_vector": "PHAT_TAN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "trach_nhat_nhom_viec",
+            "value": "doi_ngoai"
+          },
+          {
+            "op": "EQ",
+            "field": "trach_nhat_can_tue_duc_duong",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "trach_nhat_thieu_du_lieu_dia_chi",
+        "value": true
+      },
+      "primary_statement_vi": "Các việc đối ngoại như ký kết hợp đồng mới, ra mắt kế hoạch hoặc mở rộng hợp tác được cổ thư gợi ý ưu tiên ngày cương thần mang can Tuế Đức (can Nhâm trong năm 2027).",
+      "reversed_statement_vi": "Khi chưa kiểm tra xong địa chi ngày và lịch trình đối tác thực tế, không nên vội chốt lịch chỉ dựa vào một chữ thiên can thuận mắt.",
+      "why_root_vi": "Quan niệm ngoại sự dùng ngày dương, nội sự dùng ngày âm dựa trên tương ứng giữa hướng phát ra bên ngoài và nhịp giữ gìn bên trong.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "tn-hk-04-chuan",
+          "label_vi": "Việc đối ngoại chọn ngày can Nhâm đủ thông tin chi",
+          "facts": {
+            "school_active": true,
+            "trach_nhat_nhom_viec": "doi_ngoai",
+            "trach_nhat_can_tue_duc_duong": true,
+            "trach_nhat_thieu_du_lieu_dia_chi": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "tn-hk-04-dao-chieu",
+          "label_vi": "Chưa đối chiếu địa chi và lịch đối tác",
+          "facts": {
+            "school_active": true,
+            "trach_nhat_nhom_viec": "doi_ngoai",
+            "trach_nhat_can_tue_duc_duong": true,
+            "trach_nhat_thieu_du_lieu_dia_chi": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-trach-nhat-tue-duc-noi-su-nhu-nhat",
+      "monograph_slug": "trach-nhat-tue-duc-va-tue-duc-hop",
+      "school": "phong_thuy",
+      "sub_school": "trach_nhat",
+      "source_rule_id": "tn-hk-05",
+      "cts_urn": "urn:yi:wikisource:hiep-ky-bien-phuong-thu:trach-nhat-tue-duc-va-tue-duc-hop",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%8D%B703",
+      "source_quote_zh": "考原曰：歲德則五陽干當位自得，五陰干則取其合。蓋陽以自得為德，而陰以從陽為德也。",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "SINH_TA",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "trach_nhat_nhom_viec",
+            "value": "doi_noi"
+          },
+          {
+            "op": "EQ",
+            "field": "trach_nhat_can_tue_duc_hop_am",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "trach_nhat_gap_tue_pha",
+        "value": true
+      },
+      "primary_statement_vi": "Những việc đối nội như sắp xếp gia đạo, củng cố đội ngũ và hoàn thiện quy chế bên trong phù hợp với nhịp nhu thần của Tuế Đức Hợp (can Đinh trong năm 2027).",
+      "reversed_statement_vi": "Nếu ngày can Đinh đồng thời phạm Tuế Phá hoặc nội bộ đang căng thẳng chưa thống nhất phương án, nên ưu tiên lắng nghe và xử lý khúc mắc trước khi ấn định nghi thức.",
+      "why_root_vi": "Tính nhu hòa của can âm hợp với mục tiêu tích lũy nền móng, gắn kết thành viên và ổn định sinh hoạt thường nhật.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "tn-hk-05-chuan",
+          "label_vi": "Việc đối nội chọn ngày can Đinh bình ổn",
+          "facts": {
+            "school_active": true,
+            "trach_nhat_nhom_viec": "doi_noi",
+            "trach_nhat_can_tue_duc_hop_am": true,
+            "trach_nhat_gap_tue_pha": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "tn-hk-05-dao-chieu",
+          "label_vi": "Ngày can Đinh nhưng vướng Tuế Phá",
+          "facts": {
+            "school_active": true,
+            "trach_nhat_nhom_viec": "doi_noi",
+            "trach_nhat_can_tue_duc_hop_am": true,
+            "trach_nhat_gap_tue_pha": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-trach-nhat-tue-duc-ty-le-nen-20pct",
+      "monograph_slug": "trach-nhat-tue-duc-va-tue-duc-hop",
+      "school": "phong_thuy",
+      "sub_school": "trach_nhat",
+      "source_rule_id": "tn-hk-06",
+      "cts_urn": "urn:yi:wikisource:hiep-ky-bien-phuong-thu:trach-nhat-tue-duc-va-tue-duc-hop",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%8D%B703",
+      "source_quote_zh": "考原曰：歲德則五陽干當位自得，五陰干則取其合。蓋陽以自得為德，而陰以從陽為德也。",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "trach_nhat_tue_duc_check",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "trach_nhat_coi_la_ngay_hiem_dac_biet",
+        "value": true
+      },
+      "primary_statement_vi": "Trong năm Đinh Mùi 2027, tổng số ngày mang can Nhâm hoặc Đinh là 73 trên 365 ngày (20,00%), tức trung bình năm ngày lại xuất hiện một lần theo nhịp lịch đều đặn.",
+      "reversed_statement_vi": "Không nên thổi phồng ngày Tuế Đức như cơ hội hiếm gặp cả năm chỉ có một lần; đây là mốc nền phổ biến giúp sắp xếp kế hoạch linh hoạt và nhẹ nhàng.",
+      "why_root_vi": "Hai thiên can chiếm đúng hai phần mười trong chu kỳ mười thiên can luân chuyển liên tục qua 365 ngày dương lịch.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "tn-hk-06-chuan",
+          "label_vi": "Đọc tỷ lệ nền 20,00% năm 2027 đúng bản chất",
+          "facts": {
+            "school_active": true,
+            "trach_nhat_tue_duc_check": true,
+            "trach_nhat_coi_la_ngay_hiem_dac_biet": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "tn-hk-06-dao-chieu",
+          "label_vi": "Đang nhầm là ngày hiếm gặp đặc biệt",
+          "facts": {
+            "school_active": true,
+            "trach_nhat_tue_duc_check": true,
+            "trach_nhat_coi_la_ngay_hiem_dac_biet": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-trach-nhat-thien-hy-dong-vi-truc-thanh",
+      "monograph_slug": "trach-nhat-thien-y-nguyet-thien-hy",
+      "school": "phong_thuy",
+      "sub_school": "trach_nhat",
+      "source_rule_id": "tn-hk-07",
+      "cts_urn": "urn:yi:wikisource:hiep-ky-bien-phuong-thu:trach-nhat-thien-y-nguyet-thien-hy",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%8D%B704",
+      "source_quote_zh": "選擇宗鏡曰：天喜者，乃日辰與月建三合，與成日同位。按月建後二辰生氣也，又後二辰即生氣之生氣也，故曰天醫。",
+      "root_principle_id": "ROOT_D12_MOD60",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "trach_nhat_buoc_tu_nguyet_kien",
+            "value": 8
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "trach_nhat_dung_bang_mua_mau_thuan",
+        "value": true
+      },
+      "primary_statement_vi": "Theo trích dẫn từ Tuyển Trạch Tông Kính trong Hiệp Kỷ, Nguyệt Thiên Hỷ là ngày lập thế tam hợp với Nguyệt Kiến ở bước thứ tám tiến thuận, trùng khít với vị trí Trực Thành.",
+      "reversed_statement_vi": "Khi bảng tra dân gian lại xếp Thiên Hỷ sang một chi khác tách rời Trực Thành, người đọc cần đối chiếu lại nguyên lý tam hợp gốc để tránh tự mâu thuẫn hai quy tắc trong cùng một tháng.",
+      "why_root_vi": "Trên vòng mười hai địa chi, dịch tiến tám bước tương đương lùi bốn bước, tạo đúng một cạnh của tam giác tam hợp 120 độ quanh chi tháng.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "tn-hk-07-chuan",
+          "label_vi": "Ngày cách Nguyệt Kiến 8 bước trùng Trực Thành",
+          "facts": {
+            "school_active": true,
+            "trach_nhat_buoc_tu_nguyet_kien": 8,
+            "trach_nhat_dung_bang_mua_mau_thuan": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "tn-hk-07-dao-chieu",
+          "label_vi": "Bảng thông thư tách lệch khỏi Trực Thành",
+          "facts": {
+            "school_active": true,
+            "trach_nhat_buoc_tu_nguyet_kien": 8,
+            "trach_nhat_dung_bang_mua_mau_thuan": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-trach-nhat-thien-y-sinh-khi-tai-chuyen",
+      "monograph_slug": "trach-nhat-thien-y-nguyet-thien-hy",
+      "school": "phong_thuy",
+      "sub_school": "trach_nhat",
+      "source_rule_id": "tn-hk-08",
+      "cts_urn": "urn:yi:wikisource:hiep-ky-bien-phuong-thu:trach-nhat-thien-y-nguyet-thien-hy",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%8D%B704",
+      "source_quote_zh": "選擇宗鏡曰：天喜者，乃日辰與月建三合，與成日同位。按月建後二辰生氣也，又後二辰即生氣之生氣也，故曰天醫。",
+      "root_principle_id": "ROOT_D12_MOD60",
+      "root_relation": "SINH_TA",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "trach_nhat_thien_y_check",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "trach_nhat_tach_thien_y_khoi_thien_hy",
+        "value": true
+      },
+      "primary_statement_vi": "Hiệp Kỷ giải thích Thiên Y là sinh khí của sinh khí: lùi hai chi sau Nguyệt Kiến được sinh khí, lùi thêm hai chi nữa lại rơi đúng điểm hợp thành với Thiên Hỷ và Trực Thành.",
+      "reversed_statement_vi": "Việc hiểu nhầm Thiên Y và Thiên Hỷ là hai ngày xa rời nhau dễ làm bỏ sót mối liên hệ gốc rằng chữa lành, bồi đắp và hoàn thành thực chất chung một nhịp chu kỳ.",
+      "why_root_vi": "Phép bước lùi hai cộng hai bằng bốn chi trên vòng mười hai địa chi khép đúng về cùng một tọa độ tam hợp hậu kỳ của tháng.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "tn-hk-08-chuan",
+          "label_vi": "Đọc đồng vị Thiên Y và Thiên Hỷ cùng tọa độ",
+          "facts": {
+            "school_active": true,
+            "trach_nhat_thien_y_check": true,
+            "trach_nhat_tach_thien_y_khoi_thien_hy": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "tn-hk-08-dao-chieu",
+          "label_vi": "Đang tách Thiên Y và Thiên Hỷ làm hai vị trí riêng",
+          "facts": {
+            "school_active": true,
+            "trach_nhat_thien_y_check": true,
+            "trach_nhat_tach_thien_y_khoi_thien_hy": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-trach-nhat-thien-y-phan-bien-thong-thu",
+      "monograph_slug": "trach-nhat-thien-y-nguyet-thien-hy",
+      "school": "phong_thuy",
+      "sub_school": "trach_nhat",
+      "source_rule_id": "tn-hk-09",
+      "cts_urn": "urn:yi:wikisource:hiep-ky-bien-phuong-thu:trach-nhat-thien-y-nguyet-thien-hy",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%8D%B704",
+      "source_quote_zh": "選擇宗鏡曰：天喜者，乃日辰與月建三合，與成日同位。按月建後二辰生氣也，又後二辰即生氣之生氣也，故曰天醫。",
+      "root_principle_id": "ROOT_D12_MOD60",
+      "root_relation": "KHAC_TA",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "trach_nhat_doi_chieu_thong_thu",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "trach_nhat_chi_chep_bang_cu",
+        "value": true
+      },
+      "primary_statement_vi": "Giá trị học thuật của Hiệp Kỷ là rà soát chéo các sách thông thư xưa để loại bỏ cách liệt kê chồng chéo, giữ một quy tắc nhất quán theo vị trí tam hợp Nguyệt Kiến.",
+      "reversed_statement_vi": "Nếu chỉ sao chép máy móc các bảng kê cũ theo từng mùa mà không kiểm lại phép suy tam hợp, người dùng dễ gặp cảnh cùng một ngày bị ghi hai hướng dẫn ngược nhau.",
+      "why_root_vi": "Quy chiếu về cấu trúc hình học mười hai chi giúp thống nhất các dòng chú giải rời rạc của nhiều thế hệ lịch pháp.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "tn-hk-09-chuan",
+          "label_vi": "Đối chiếu chéo theo quy tắc tam hợp thống nhất",
+          "facts": {
+            "school_active": true,
+            "trach_nhat_doi_chieu_thong_thu": true,
+            "trach_nhat_chi_chep_bang_cu": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "tn-hk-09-dao-chieu",
+          "label_vi": "Sao chép bảng cũ không kiểm lại phép suy",
+          "facts": {
+            "school_active": true,
+            "trach_nhat_doi_chieu_thong_thu": true,
+            "trach_nhat_chi_chep_bang_cu": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-trach-nhat-thien-y-mo-kho-bon-mua",
+      "monograph_slug": "trach-nhat-thien-y-nguyet-thien-hy",
+      "school": "phong_thuy",
+      "sub_school": "trach_nhat",
+      "source_rule_id": "tn-hk-10",
+      "cts_urn": "urn:yi:wikisource:hiep-ky-bien-phuong-thu:trach-nhat-thien-y-nguyet-thien-hy",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%8D%B704",
+      "source_quote_zh": "選擇宗鏡曰：天喜者，乃日辰與月建三合，與成日同位。按月建後二辰生氣也，又後二辰即生氣之生氣也，故曰天醫。",
+      "root_principle_id": "ROOT_FIVE_PHASES",
+      "root_relation": "SINH_TA",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "IN",
+            "field": "trach_nhat_chi_thang",
+            "values": [
+              "Dần",
+              "Tỵ",
+              "Thân",
+              "Hợi"
+            ]
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "trach_nhat_thieu_nguyet_kien_thuc",
+        "value": true
+      },
+      "primary_statement_vi": "Ở bốn tháng mở đầu mùa gồm Dần, Tỵ, Thân, Hợi, lệ cổ cho thấy khí ngũ hành mùa hội tụ rõ tại kho thành tựu tương ứng (Hỏa về Tuất, Kim về Sửu, Thủy về Thìn).",
+      "reversed_statement_vi": "Nếu xác định tháng chỉ theo ngày mồng một âm lịch mà bỏ qua mốc giao tiết khí thực tế, vị trí kho thành tựu và Nguyệt Kiến sẽ lệch hẳn sang tháng kế cận.",
+      "why_root_vi": "Nhóm bốn tháng đầu mùa mang vai trò khởi pha cho vòng ngũ hành tam hợp trước khi thu khí vào điểm mộ khố cuối chu kỳ.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "tn-hk-10-chuan",
+          "label_vi": "Tháng Dần đúng tiết khí xét vị trí mộ khố",
+          "facts": {
+            "school_active": true,
+            "trach_nhat_chi_thang": "Dần",
+            "trach_nhat_thieu_nguyet_kien_thuc": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "tn-hk-10-dao-chieu",
+          "label_vi": "Chưa xác định đúng tiết khí của tháng",
+          "facts": {
+            "school_active": true,
+            "trach_nhat_chi_thang": "Dần",
+            "trach_nhat_thieu_nguyet_kien_thuc": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-trach-nhat-thien-y-ty-le-nen-2027",
+      "monograph_slug": "trach-nhat-thien-y-nguyet-thien-hy",
+      "school": "phong_thuy",
+      "sub_school": "trach_nhat",
+      "source_rule_id": "tn-hk-11",
+      "cts_urn": "urn:yi:wikisource:hiep-ky-bien-phuong-thu:trach-nhat-thien-y-nguyet-thien-hy",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%8D%B704",
+      "source_quote_zh": "選擇宗鏡曰：天喜者，乃日辰與月建三合，與成日同位。按月建後二辰生氣也，又後二辰即生氣之生氣也，故曰天醫。",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "trach_nhat_thien_y_baserate_check",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "trach_nhat_coi_thien_hy_la_hiem",
+        "value": true
+      },
+      "primary_statement_vi": "Trong năm 2027, ngày đồng vị Thiên Y và Thiên Hỷ xuất hiện 31 trên 365 ngày (8,49%), tức khoảng hai đến ba lần mỗi tháng theo nhịp mười hai trực đều đặn.",
+      "reversed_statement_vi": "Đừng hiểu Thiên Y hay Thiên Hỷ như ngày thần kỳ cả năm mới gặp một lần; đây là mốc nền hàng tháng hỗ trợ tâm lý nhẹ nhàng khi sắp xếp hỷ sự hay chăm sóc sức khỏe.",
+      "why_root_vi": "Mỗi vòng mười hai ngày luân chuyển có một ngày Trực Thành, nên tỷ lệ nền tự nhiên luôn xoay quanh khoảng một phần mười hai năm.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "tn-hk-11-chuan",
+          "label_vi": "Ghi nhận tỷ lệ nền 8,49% trong năm 2027",
+          "facts": {
+            "school_active": true,
+            "trach_nhat_thien_y_baserate_check": true,
+            "trach_nhat_coi_thien_hy_la_hiem": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "tn-hk-11-dao-chieu",
+          "label_vi": "Đang gắn mác ngày hiếm cho nhịp hàng tháng",
+          "facts": {
+            "school_active": true,
+            "trach_nhat_thien_y_baserate_check": true,
+            "trach_nhat_coi_thien_hy_la_hiem": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-trach-nhat-thien-y-ranh-gioi-y-khoa",
+      "monograph_slug": "trach-nhat-thien-y-nguyet-thien-hy",
+      "school": "phong_thuy",
+      "sub_school": "trach_nhat",
+      "source_rule_id": "tn-hk-12",
+      "cts_urn": "urn:yi:wikisource:hiep-ky-bien-phuong-thu:trach-nhat-thien-y-nguyet-thien-hy",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%8D%B704",
+      "source_quote_zh": "選擇宗鏡曰：天喜者，乃日辰與月建三合，與成日同位。按月建後二辰生氣也，又後二辰即生氣之生氣也，故曰天醫。",
+      "root_principle_id": "AXIOM_ISOMORPHISM",
+      "root_relation": "SINH_TA",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "trach_nhat_muc_dich_suc_khoe",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "trach_nhat_tinh_huong_cap_cuu",
+        "value": true
+      },
+      "primary_statement_vi": "Ngày Thiên Y phù hợp để chủ động đặt lịch khám định kỳ, nghỉ ngơi phục hồi và kết nối bác sĩ khi tình trạng sức khỏe đang ổn định.",
+      "reversed_statement_vi": "Khi có triệu chứng cấp bách hoặc cần điều trị theo chỉ định bác sĩ, phải xử lý y khoa ngay lập tức; lịch trạch nhật không bao giờ thay thế phác đồ điều trị hiện đại.",
+      "why_root_vi": "Tương ứng biểu tượng của cổ thư chỉ hỗ trợ tâm thế và nếp sinh hoạt, không phải bằng chứng nhân quả chữa bệnh.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "tn-hk-12-chuan",
+          "label_vi": "Đặt lịch khám sức khỏe định kỳ chủ động",
+          "facts": {
+            "school_active": true,
+            "trach_nhat_muc_dich_suc_khoe": true,
+            "trach_nhat_tinh_huong_cap_cuu": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "tn-hk-12-dao-chieu",
+          "label_vi": "Gặp tình huống cần cấp cứu y khoa ngay",
+          "facts": {
+            "school_active": true,
+            "trach_nhat_muc_dich_suc_khoe": true,
+            "trach_nhat_tinh_huong_cap_cuu": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-trach-nhat-tieu-hao-vi-tri-truoc-5",
+      "monograph_slug": "trach-nhat-tieu-hao-nguyet-be-xung",
+      "school": "phong_thuy",
+      "sub_school": "trach_nhat",
+      "source_rule_id": "tn-hk-13",
+      "cts_urn": "urn:yi:wikisource:hiep-ky-bien-phuong-thu:trach-nhat-tieu-hao-nguyet-be-xung",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%8D%B704",
+      "source_quote_zh": "按小耗者小損也，舊歲破為歲小耗，則舊月破為月小耗，又為本月閉日之衝，應閉而衝之，是小耗也。",
+      "root_principle_id": "ROOT_D12_MOD60",
+      "root_relation": "KHAC_TA",
+      "khi_vector": "XUNG_KICH",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "trach_nhat_buoc_tu_nguyet_kien",
+            "value": 5
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "trach_nhat_da_ra_soat_ngan_sach",
+        "value": true
+      },
+      "primary_statement_vi": "Vị trí tiến thuận năm chi sau Nguyệt Kiến ứng với Trực Chấp được Hiệp Kỷ định danh là Nguyệt Tiểu Hào, nhắc chú ý những khoản rò rỉ hoặc phát sinh lặt vặt.",
+      "reversed_statement_vi": "Khi ngân sách và danh mục chi tiêu đã được lập dự phòng và kiểm tra hai lớp rõ ràng, ngày Nguyệt Tiểu Hào không ngăn cản công việc vận hành thường nhật.",
+      "why_root_vi": "Khoảng dịch năm bước trên vòng mười hai chi đặt đúng vào điểm đối diện với pha thu giữ cuối chu kỳ tháng.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "tn-hk-13-chuan",
+          "label_vi": "Ngày tiến 5 bước sau Nguyệt Kiến chưa rà chi phí",
+          "facts": {
+            "school_active": true,
+            "trach_nhat_buoc_tu_nguyet_kien": 5,
+            "trach_nhat_da_ra_soat_ngan_sach": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "tn-hk-13-dao-chieu",
+          "label_vi": "Đã rà soát ngân sách và dự phòng rõ ràng",
+          "facts": {
+            "school_active": true,
+            "trach_nhat_buoc_tu_nguyet_kien": 5,
+            "trach_nhat_da_ra_soat_ngan_sach": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-trach-nhat-tieu-hao-doi-xung-truc-be",
+      "monograph_slug": "trach-nhat-tieu-hao-nguyet-be-xung",
+      "school": "phong_thuy",
+      "sub_school": "trach_nhat",
+      "source_rule_id": "tn-hk-14",
+      "cts_urn": "urn:yi:wikisource:hiep-ky-bien-phuong-thu:trach-nhat-tieu-hao-nguyet-be-xung",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%8D%B704",
+      "source_quote_zh": "按小耗者小損也，舊歲破為歲小耗，則舊月破為月小耗，又為本月閉日之衝，應閉而衝之，是小耗也。",
+      "root_principle_id": "ROOT_D12_MOD60",
+      "root_relation": "KHAC_TA",
+      "khi_vector": "XUNG_KICH",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "trach_nhat_tieu_hao_xung_be",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "trach_nhat_hoan_tat_khoa_kho",
+        "value": true
+      },
+      "primary_statement_vi": "Cơ chế gốc của Nguyệt Tiểu Hào là xung thẳng 180 độ vào ngày Trực Bế trong tháng: lẽ ra đang cần đóng giữ bảo tồn mà lại có lực mở ra bất ngờ nên dễ sinh hao tổn nhỏ.",
+      "reversed_statement_vi": "Nếu khâu kiểm kho, niêm phong hoặc nghiệm thu cuối kỳ đã khép chặt trước đó, sức xung mở đối diện chỉ còn là lời nhắc kiểm tra lại một lượt.",
+      "why_root_vi": "Bước năm cộng sáu bằng mười một trên vòng mười hai chi tạo cặp trục đối xứng thẳng góc 180 độ giữa Chấp và Bế.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "tn-hk-14-chuan",
+          "label_vi": "Đang ở pha cần đóng giữ nhưng xuất hiện lực xung mở",
+          "facts": {
+            "school_active": true,
+            "trach_nhat_tieu_hao_xung_be": true,
+            "trach_nhat_hoan_tat_khoa_kho": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "tn-hk-14-dao-chieu",
+          "label_vi": "Đã hoàn tất khóa kho và nghiệm thu trước đó",
+          "facts": {
+            "school_active": true,
+            "trach_nhat_tieu_hao_xung_be": true,
+            "trach_nhat_hoan_tat_khoa_kho": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-trach-nhat-tieu-hao-phan-biet-tue-chi-duc",
+      "monograph_slug": "trach-nhat-tieu-hao-nguyet-be-xung",
+      "school": "phong_thuy",
+      "sub_school": "trach_nhat",
+      "source_rule_id": "tn-hk-15",
+      "cts_urn": "urn:yi:wikisource:hiep-ky-bien-phuong-thu:trach-nhat-tieu-hao-nguyet-be-xung",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%8D%B704",
+      "source_quote_zh": "按小耗者小損也，舊歲破為歲小耗，則舊月破為月小耗，又為本月閉日之衝，應閉而衝之，是小耗也。",
+      "root_principle_id": "ROOT_D12_MOD60",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "trach_nhat_tieu_hao_so_sanh_chi_duc",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "trach_nhat_gan_chi_duc_cho_thang",
+        "value": true
+      },
+      "primary_statement_vi": "Hiệp Kỷ khảo chứng và tách riêng Tuế Chi Đức thuộc cấu trúc năm khỏi những bảng lịch cũ từng gán nhầm một địa chi riêng lẻ làm Chi Đức cho từng tháng.",
+      "reversed_statement_vi": "Nếu đánh đồng Tuế Chi Đức với quy tắc tháng hoặc phóng đại Tiểu Hào thành điềm rủi ro nặng nề, kết luận xem ngày sẽ lệch hẳn tinh thần lý tính của sách gốc.",
+      "why_root_vi": "Phân tầng rõ quy tắc theo năm và quy tắc theo tháng giúp không chồng chéo hai hệ tọa độ chu kỳ khác độ dài.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "tn-hk-15-chuan",
+          "label_vi": "Phân biệt rạch ròi lệ năm và lệ tháng",
+          "facts": {
+            "school_active": true,
+            "trach_nhat_tieu_hao_so_sanh_chi_duc": true,
+            "trach_nhat_gan_chi_duc_cho_thang": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "tn-hk-15-dao-chieu",
+          "label_vi": "Đang gán nhầm Chi Đức năm xuống cấp tháng",
+          "facts": {
+            "school_active": true,
+            "trach_nhat_tieu_hao_so_sanh_chi_duc": true,
+            "trach_nhat_gan_chi_duc_cho_thang": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-trach-nhat-tieu-hao-phan-biet-nguyet-can-hop",
+      "monograph_slug": "trach-nhat-tieu-hao-nguyet-be-xung",
+      "school": "phong_thuy",
+      "sub_school": "trach_nhat",
+      "source_rule_id": "tn-hk-16",
+      "cts_urn": "urn:yi:wikisource:hiep-ky-bien-phuong-thu:trach-nhat-tieu-hao-nguyet-be-xung",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%8D%B704",
+      "source_quote_zh": "按小耗者小損也，舊歲破為歲小耗，則舊月破為月小耗，又為本月閉日之衝，應閉而衝之，是小耗也。",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "trach_nhat_check_nguyet_can_hop",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "trach_nhat_tron_nguyet_can_voi_tue_duc",
+        "value": true
+      },
+      "primary_statement_vi": "Nguyệt Can Hợp xét cặp hợp theo thiên can của riêng từng tháng, nên có phạm vi ngắn hạn và bản chất khác hẳn với Tuế Đức Hợp trải đều suốt một năm.",
+      "reversed_statement_vi": "Tránh gom chung nhãn hợp tháng với nhãn hợp năm rồi tự cho rằng cả tháng đã triệt tiêu hết rủi ro chi tiêu của ngày Tiểu Hào.",
+      "why_root_vi": "Mỗi tầng thời gian (năm, tháng, ngày) hoạt động như một vòng lặp lồng nhau và cần ghi đúng nhãn nguồn của từng tầng.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "tn-hk-16-chuan",
+          "label_vi": "Đọc riêng Nguyệt Can Hợp theo tầng tháng",
+          "facts": {
+            "school_active": true,
+            "trach_nhat_check_nguyet_can_hop": true,
+            "trach_nhat_tron_nguyet_can_voi_tue_duc": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "tn-hk-16-dao-chieu",
+          "label_vi": "Đang trộn lẫn tầng tháng với tầng năm",
+          "facts": {
+            "school_active": true,
+            "trach_nhat_check_nguyet_can_hop": true,
+            "trach_nhat_tron_nguyet_can_voi_tue_duc": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-trach-nhat-tieu-hao-tiet-che-thu-chi",
+      "monograph_slug": "trach-nhat-tieu-hao-nguyet-be-xung",
+      "school": "phong_thuy",
+      "sub_school": "trach_nhat",
+      "source_rule_id": "tn-hk-17",
+      "cts_urn": "urn:yi:wikisource:hiep-ky-bien-phuong-thu:trach-nhat-tieu-hao-nguyet-be-xung",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%8D%B704",
+      "source_quote_zh": "按小耗者小損也，舊歲破為歲小耗，則舊月破為月小耗，又為本月閉日之衝，應閉而衝之，是小耗也。",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "TA_KHAC",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "trach_nhat_nhom_viec",
+            "value": "thu_chi"
+          },
+          {
+            "op": "EQ",
+            "field": "trach_nhat_co_tieu_hao",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "trach_nhat_dieu_khoan_tai_chinh_chac",
+        "value": true
+      },
+      "primary_statement_vi": "Trong ngày có nhãn Tiểu Hào, cách ứng xử thực tế là rà kỹ hóa đơn, hạn mức chi ngoài dự kiến và tránh giải ngân vội cho khoản chưa rõ hiệu quả.",
+      "reversed_statement_vi": "Nếu hợp đồng mua bán đã đối chiếu đầy đủ giá, tiến độ và điều khoản bảo vệ tài chính thì có thể thực hiện bình thường, không cần hủy bỏ gây gián đoạn kế hoạch.",
+      "why_root_vi": "Lời nhắc cổ nhân hướng về kỷ luật quản trị hao hụt nhỏ thay vì tạo tâm lý sợ hãi hay đóng băng mọi giao dịch.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "tn-hk-17-chuan",
+          "label_vi": "Khoản chi mới chưa đối chiếu kỹ hóa đơn",
+          "facts": {
+            "school_active": true,
+            "trach_nhat_nhom_viec": "thu_chi",
+            "trach_nhat_co_tieu_hao": true,
+            "trach_nhat_dieu_khoan_tai_chinh_chac": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "tn-hk-17-dao-chieu",
+          "label_vi": "Hợp đồng và điều khoản tài chính đã kiểm kỹ",
+          "facts": {
+            "school_active": true,
+            "trach_nhat_nhom_viec": "thu_chi",
+            "trach_nhat_co_tieu_hao": true,
+            "trach_nhat_dieu_khoan_tai_chinh_chac": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-trach-nhat-tieu-hao-ty-le-nen-2027",
+      "monograph_slug": "trach-nhat-tieu-hao-nguyet-be-xung",
+      "school": "phong_thuy",
+      "sub_school": "trach_nhat",
+      "source_rule_id": "tn-hk-18",
+      "cts_urn": "urn:yi:wikisource:hiep-ky-bien-phuong-thu:trach-nhat-tieu-hao-nguyet-be-xung",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%8D%B704",
+      "source_quote_zh": "按小耗者小損也，舊歲破為歲小耗，則舊月破為月小耗，又為本月閉日之衝，應閉而衝之，是小耗也。",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "trach_nhat_tieu_hao_baserate_check",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "trach_nhat_tam_ly_lo_so_cuc_doan",
+        "value": true
+      },
+      "primary_statement_vi": "Năm 2027 ghi nhận 32 trên 365 ngày (8,77%) rơi vào Nguyệt Tiểu Hào — tần suất đều đặn mỗi tháng giúp nhắc kiểm soát dòng tiền định kỳ.",
+      "reversed_statement_vi": "Đừng biến một nhãn lặp lại gần ba lần mỗi tháng thành lý do hoảng sợ hay né tránh mọi hoạt động làm ăn hợp lý.",
+      "why_root_vi": "Một chi cố định xuất hiện khoảng một lần trên mỗi chu kỳ mười hai ngày, tương ứng xấp xỉ tám đến chín phần trăm số ngày cả năm.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "tn-hk-18-chuan",
+          "label_vi": "Đọc Tiểu Hào theo tần suất định kỳ 8,77%",
+          "facts": {
+            "school_active": true,
+            "trach_nhat_tieu_hao_baserate_check": true,
+            "trach_nhat_tam_ly_lo_so_cuc_doan": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "tn-hk-18-dao-chieu",
+          "label_vi": "Đang lo ngại quá mức vì tên gọi Tiểu Hào",
+          "facts": {
+            "school_active": true,
+            "trach_nhat_tieu_hao_baserate_check": true,
+            "trach_nhat_tam_ly_lo_so_cuc_doan": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-trach-nhat-quan-phu-tien-tam-hop",
+      "monograph_slug": "trach-nhat-quan-phu-bach-ho-tam-hop",
+      "school": "phong_thuy",
+      "sub_school": "trach_nhat",
+      "source_rule_id": "tn-hk-19",
+      "cts_urn": "urn:yi:wikisource:hiep-ky-bien-phuong-thu:trach-nhat-quan-phu-bach-ho-tam-hop",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%8D%B703",
+      "source_quote_zh": "按官符白虎，歲三合也，太歲之引從也。引為文曰官符，從為武曰白虎；陰陽家最重山向並論三方。",
+      "root_principle_id": "ROOT_D12_MOD60",
+      "root_relation": "SINH_TA",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "trach_nhat_canh_tam_hop",
+            "value": "tien_quan_phu"
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "trach_nhat_giay_to_da_du",
+        "value": true
+      },
+      "primary_statement_vi": "Trong tam hợp Thái Tuế, chi đi trước phụ trách văn thư hành chính được gọi là Địa Quan Phù; năm Đinh Mùi 2027, cánh tiền tam hợp này ứng với chi Hợi.",
+      "reversed_statement_vi": "Khi toàn bộ hồ sơ pháp lý, giấy phép và biên bản đã được rà soát hợp lệ từ trước, nhãn Quan Phù không mang hàm ý rắc rối tự động phát sinh.",
+      "why_root_vi": "Cấu trúc tam giác tam hợp Hợi – Mão – Mùi xoay quanh chi Mùi của năm 2027 đặt chi Hợi làm cánh dẫn trước mang tượng văn quy.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "tn-hk-19-chuan",
+          "label_vi": "Gặp ngày chi Hợi năm 2027 cần soát hồ sơ",
+          "facts": {
+            "school_active": true,
+            "trach_nhat_canh_tam_hop": "tien_quan_phu",
+            "trach_nhat_giay_to_da_du": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "tn-hk-19-dao-chieu",
+          "label_vi": "Hồ sơ và giấy phép đã hoàn thiện đầy đủ",
+          "facts": {
+            "school_active": true,
+            "trach_nhat_canh_tam_hop": "tien_quan_phu",
+            "trach_nhat_giay_to_da_du": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-trach-nhat-bach-ho-hau-tam-hop",
+      "monograph_slug": "trach-nhat-quan-phu-bach-ho-tam-hop",
+      "school": "phong_thuy",
+      "sub_school": "trach_nhat",
+      "source_rule_id": "tn-hk-20",
+      "cts_urn": "urn:yi:wikisource:hiep-ky-bien-phuong-thu:trach-nhat-quan-phu-bach-ho-tam-hop",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%8D%B703",
+      "source_quote_zh": "按官符白虎，歲三合也，太歲之引從也。引為文曰官符，從為武曰白虎；陰陽家最重山向並論三方。",
+      "root_principle_id": "ROOT_D12_MOD60",
+      "root_relation": "TA_KHAC",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "trach_nhat_canh_tam_hop",
+            "value": "hau_bach_ho"
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "trach_nhat_an_toan_thi_cong_dat",
+        "value": true
+      },
+      "primary_statement_vi": "Cánh tam hợp đi sau Thái Tuế là Tuế Bạch Hổ tượng trưng cho kỷ cương và trật tự thi công; năm Đinh Mùi 2027, vị trí hậu tam hợp này ứng với chi Mão.",
+      "reversed_statement_vi": "Nếu công trình đã có biện pháp bảo hộ lao động, rào chắn và giám sát kỹ thuật nghiêm túc, tên gọi Bạch Hổ không phải dấu hiệu để sợ hãi hay hủy kế hoạch vô cớ.",
+      "why_root_vi": "Ba đỉnh tam hợp 120 độ luôn đối xứng tả hữu quanh chi năm, chia vai giữ trật tự (võ) ở phía sau và văn bản (văn) ở phía trước.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "tn-hk-20-chuan",
+          "label_vi": "Gặp ngày chi Mão năm 2027 cần chú ý kỷ cương an toàn",
+          "facts": {
+            "school_active": true,
+            "trach_nhat_canh_tam_hop": "hau_bach_ho",
+            "trach_nhat_an_toan_thi_cong_dat": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "tn-hk-20-dao-chieu",
+          "label_vi": "Công trường đã đảm bảo đủ an toàn kỹ thuật",
+          "facts": {
+            "school_active": true,
+            "trach_nhat_canh_tam_hop": "hau_bach_ho",
+            "trach_nhat_an_toan_thi_cong_dat": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-trach-nhat-quan-phu-tach-thien-dia",
+      "monograph_slug": "trach-nhat-quan-phu-bach-ho-tam-hop",
+      "school": "phong_thuy",
+      "sub_school": "trach_nhat",
+      "source_rule_id": "tn-hk-21",
+      "cts_urn": "urn:yi:wikisource:hiep-ky-bien-phuong-thu:trach-nhat-quan-phu-bach-ho-tam-hop",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%8D%B703",
+      "source_quote_zh": "按官符白虎，歲三合也，太歲之引從也。引為文曰官符，從為武曰白虎；陰陽家最重山向並論三方。",
+      "root_principle_id": "ROOT_FIVE_PHASES",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "trach_nhat_soat_quan_phu_nguon",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "trach_nhat_gop_quan_phu_thang_nam",
+        "value": true
+      },
+      "primary_statement_vi": "Cần tách bạch Địa Quan Phù (theo tam hợp địa chi năm) với Thiên Quan Phù (vị trí Lâm Quan của thiên can năm) và Quan Phù hàng tháng để đọc đúng tầng ảnh hưởng.",
+      "reversed_statement_vi": "Gộp ba tên gọi có chữ Quan Phù vào một rổ chung rồi gán cùng một kiêng kỵ sẽ làm sai lệch hẳn cấu trúc gốc của Hiệp Kỷ Biện Phương Thư.",
+      "why_root_vi": "Hai hệ tọa độ thiên can và địa chi vận hành song song nhưng tính theo hai chu kỳ khác nhau, không thay thế trực tiếp cho nhau.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "tn-hk-21-chuan",
+          "label_vi": "Tách riêng Thiên Quan Phù, Địa Quan Phù và lệ tháng",
+          "facts": {
+            "school_active": true,
+            "trach_nhat_soat_quan_phu_nguon": true,
+            "trach_nhat_gop_quan_phu_thang_nam": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "tn-hk-21-dao-chieu",
+          "label_vi": "Đang gom chung mọi nhãn Quan Phù thành một loại",
+          "facts": {
+            "school_active": true,
+            "trach_nhat_soat_quan_phu_nguon": true,
+            "trach_nhat_gop_quan_phu_thang_nam": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-trach-nhat-quan-phu-suc-quan-dong-vi",
+      "monograph_slug": "trach-nhat-quan-phu-bach-ho-tam-hop",
+      "school": "phong_thuy",
+      "sub_school": "trach_nhat",
+      "source_rule_id": "tn-hk-22",
+      "cts_urn": "urn:yi:wikisource:hiep-ky-bien-phuong-thu:trach-nhat-quan-phu-bach-ho-tam-hop",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%8D%B703",
+      "source_quote_zh": "按官符白虎，歲三合也，太歲之引從也。引為文曰官符，從為武曰白虎；陰陽家最重山向並論三方。",
+      "root_principle_id": "ROOT_D12_MOD60",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "trach_nhat_boi_canh_hau_can",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "trach_nhat_ap_dung_may_moc_do_thi",
+        "value": true
+      },
+      "primary_statement_vi": "Lệ cổ xếp Súc Quan đồng cung với Địa Quan Phù tại tiền tam hợp nhằm lưu ý khâu quản lý chuồng trại, vật nuôi và khu vực hậu cần phụ trợ trong đời sống nông nghiệp xưa.",
+      "reversed_statement_vi": "Trong bối cảnh văn phòng hoặc nhà ở đô thị ngày nay không có chuồng trại chăn nuôi, chỉ nên đọc lại ý niệm quản lý kho bãi hậu cần tương ứng thay vì bê nguyên nghĩa cổ.",
+      "why_root_vi": "Cách đặt tên thần sát phản ánh thực tế sinh kế thời xưa, cần chuyển dịch sang hoàn cảnh sống hiện đại trước khi áp dụng.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "tn-hk-22-chuan",
+          "label_vi": "Chuyển nghĩa cổ sang quản lý kho bãi hậu cần",
+          "facts": {
+            "school_active": true,
+            "trach_nhat_boi_canh_hau_can": true,
+            "trach_nhat_ap_dung_may_moc_do_thi": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "tn-hk-22-dao-chieu",
+          "label_vi": "Áp nguyên xi khái niệm chăn nuôi cũ cho căn hộ đô thị",
+          "facts": {
+            "school_active": true,
+            "trach_nhat_boi_canh_hau_can": true,
+            "trach_nhat_ap_dung_may_moc_do_thi": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-trach-nhat-tam-phuong-dieu-chieu",
+      "monograph_slug": "trach-nhat-quan-phu-bach-ho-tam-hop",
+      "school": "phong_thuy",
+      "sub_school": "trach_nhat",
+      "source_rule_id": "tn-hk-23",
+      "cts_urn": "urn:yi:wikisource:hiep-ky-bien-phuong-thu:trach-nhat-quan-phu-bach-ho-tam-hop",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%8D%B703",
+      "source_quote_zh": "按官符白虎，歲三合也，太歲之引從也。引為文曰官符，從為武曰白虎；陰陽家最重山向並論三方。",
+      "root_principle_id": "ROOT_D12_MOD60",
+      "root_relation": "SINH_TA",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "trach_nhat_xet_son_huong_tu_tao",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "trach_nhat_chi_nhin_mot_chi_don_le",
+        "value": true
+      },
+      "primary_statement_vi": "Khi chọn ngày tu tạo nhà cửa hay sửa chữa sơn hướng, phép tam phương điếu chiếu nhắc rà đồng bộ cả ba đỉnh tam hợp (năm 2027 là cụm Hợi – Mão – Mùi).",
+      "reversed_statement_vi": "Nếu chỉ nhìn riêng một chi tốt hoặc xấu đứng cô lập mà quên sự liên thông với hai đỉnh còn lại, đánh giá tổng thể sẽ thiếu góc nhìn cân bằng.",
+      "why_root_vi": "Ba chi cách đều nhau 120 độ tạo thế kiềng ba chân vững chắc, ảnh hưởng một đỉnh luôn kéo theo sự phối chiếu sang hai đỉnh kia.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "tn-hk-23-chuan",
+          "label_vi": "Rà đủ ba đỉnh Hợi – Mão – Mùi khi sửa chữa năm 2027",
+          "facts": {
+            "school_active": true,
+            "trach_nhat_xet_son_huong_tu_tao": true,
+            "trach_nhat_chi_nhin_mot_chi_don_le": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "tn-hk-23-dao-chieu",
+          "label_vi": "Chỉ kiểm tra đơn lẻ một địa chi rời rạc",
+          "facts": {
+            "school_active": true,
+            "trach_nhat_xet_son_huong_tu_tao": true,
+            "trach_nhat_chi_nhin_mot_chi_don_le": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-trach-nhat-quan-phu-ty-le-va-phap-ly",
+      "monograph_slug": "trach-nhat-quan-phu-bach-ho-tam-hop",
+      "school": "phong_thuy",
+      "sub_school": "trach_nhat",
+      "source_rule_id": "tn-hk-24",
+      "cts_urn": "urn:yi:wikisource:hiep-ky-bien-phuong-thu:trach-nhat-quan-phu-bach-ho-tam-hop",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%8D%B703",
+      "source_quote_zh": "按官符白虎，歲三合也，太歲之引從也。引為文曰官符，從為武曰白虎；陰陽家最重山向並論三方。",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "trach_nhat_quan_phu_baserate_check",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "trach_nhat_suy_dien_kien_tung_cung",
+        "value": true
+      },
+      "primary_statement_vi": "Hai cánh Hợi và Mão trong năm 2027 chiếm tổng 60 trên 365 ngày (16,44%), đóng vai trò nhắc kiểm tra hồ sơ xây dựng, hợp đồng và quy trình an toàn.",
+      "reversed_statement_vi": "Không suy diễn nhãn Quan Phù hay Bạch Hổ thành dự báo tranh chấp pháp lý cố định; rủi ro thực tế phụ thuộc vào chất lượng hợp đồng và cách tuân thủ quy định.",
+      "why_root_vi": "Hai trong mười hai địa chi luôn chiếm khoảng một phần sáu tổng số ngày mỗi năm theo quy luật quay đều của lịch can chi.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "tn-hk-24-chuan",
+          "label_vi": "Đọc tỷ lệ 16,44% như lời nhắc rà soát thủ tục",
+          "facts": {
+            "school_active": true,
+            "trach_nhat_quan_phu_baserate_check": true,
+            "trach_nhat_suy_dien_kien_tung_cung": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "tn-hk-24-dao-chieu",
+          "label_vi": "Đang suy diễn thành dự báo kiện tụng cố định",
+          "facts": {
+            "school_active": true,
+            "trach_nhat_quan_phu_baserate_check": true,
+            "trach_nhat_suy_dien_kien_tung_cung": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-trach-nhat-khai-buoc-10-sinh-khi",
+      "monograph_slug": "trach-nhat-khai-be-sinh-tang-doi-luu",
+      "school": "phong_thuy",
+      "sub_school": "trach_nhat",
+      "source_rule_id": "tn-hk-25",
+      "cts_urn": "urn:yi:wikisource:hiep-ky-bien-phuong-thu:trach-nhat-khai-be-sinh-tang-doi-luu",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%8D%B704",
+      "source_quote_zh": "開之云者，十即一也，故開為生氣也；氣始萌芽不閉，則發天地之房而物不能以生，故受以閉終焉，唯其能閉故復能建。",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "TA_SINH",
+      "khi_vector": "PHAT_TAN",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "trach_nhat_ten_truc",
+            "value": "Khai"
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "trach_nhat_chua_tich_luy_nen",
+        "value": true
+      },
+      "primary_statement_vi": "Trực Khai đứng bước thứ mười trong vòng mười hai trực (từ mười quay về một khởi sinh), phù hợp cho việc mở lối, giới thiệu sản phẩm hoặc bắt đầu giao dịch mới.",
+      "reversed_statement_vi": "Khi khâu chuẩn bị nguồn lực, nhân sự và quy trình nền còn non yếu, việc cố đẩy mở rầm rộ vào ngày Khai chỉ làm tiêu tán sức lực sớm hơn dự tính.",
+      "why_root_vi": "Vòng mười hai trực mô tả một chu kỳ sinh trưởng đầy đủ; điểm số mười chuyển sức từ tích tụ sang mở rộng ra môi trường ngoài.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "tn-hk-25-chuan",
+          "label_vi": "Ngày Trực Khai đã chuẩn bị vững nền tảng",
+          "facts": {
+            "school_active": true,
+            "trach_nhat_ten_truc": "Khai",
+            "trach_nhat_chua_tich_luy_nen": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "tn-hk-25-dao-chieu",
+          "label_vi": "Đẩy mở nhanh nhưng nội lực còn non yếu",
+          "facts": {
+            "school_active": true,
+            "trach_nhat_ten_truc": "Khai",
+            "trach_nhat_chua_tich_luy_nen": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-trach-nhat-be-buoc-11-tang-khi",
+      "monograph_slug": "trach-nhat-khai-be-sinh-tang-doi-luu",
+      "school": "phong_thuy",
+      "sub_school": "trach_nhat",
+      "source_rule_id": "tn-hk-26",
+      "cts_urn": "urn:yi:wikisource:hiep-ky-bien-phuong-thu:trach-nhat-khai-be-sinh-tang-doi-luu",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%8D%B704",
+      "source_quote_zh": "開之云者，十即一也，故開為生氣也；氣始萌芽不閉，則發天地之房而物不能以生，故受以閉終焉，唯其能閉故復能建。",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "SINH_TA",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "trach_nhat_ten_truc",
+            "value": "Bế"
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "trach_nhat_xem_la_ngay_bo_di",
+        "value": true
+      },
+      "primary_statement_vi": "Trực Bế đứng ở bước khép vòng mười một với chức năng thu giữ sinh khí, khóa kín điểm hở và tích lũy nội lực cho chu kỳ kế tiếp.",
+      "reversed_statement_vi": "Xem nhẹ Trực Bế như ngày bỏ đi không làm được gì là hiểu sai bản chất chu kỳ; thiếu pha nghỉ và thu gom thì mọi nhịp mở mới đều thiếu sức bền.",
+      "why_root_vi": "Mọi hệ chu kỳ tự nhiên từ mùa vụ đến nhịp làm việc đều đòi hỏi giai đoạn bảo tồn xen kẽ với giai đoạn khai mở.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "tn-hk-26-chuan",
+          "label_vi": "Tận dụng ngày Trực Bế để củng cố nội lực",
+          "facts": {
+            "school_active": true,
+            "trach_nhat_ten_truc": "Bế",
+            "trach_nhat_xem_la_ngay_bo_di": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "tn-hk-26-dao-chieu",
+          "label_vi": "Đang bỏ phí ngày Trực Bế vì định kiến cũ",
+          "facts": {
+            "school_active": true,
+            "trach_nhat_ten_truc": "Bế",
+            "trach_nhat_xem_la_ngay_bo_di": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-trach-nhat-be-chuyen-phuc-kien",
+      "monograph_slug": "trach-nhat-khai-be-sinh-tang-doi-luu",
+      "school": "phong_thuy",
+      "sub_school": "trach_nhat",
+      "source_rule_id": "tn-hk-27",
+      "cts_urn": "urn:yi:wikisource:hiep-ky-bien-phuong-thu:trach-nhat-khai-be-sinh-tang-doi-luu",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%8D%B704",
+      "source_quote_zh": "開之云者，十即一也，故開為生氣也；氣始萌芽不閉，則發天地之房而物不能以生，故受以閉終焉，唯其能閉故復能建。",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "SINH_TA",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "trach_nhat_chuyen_pha_be_sang_kien",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "trach_nhat_bo_qua_tong_ket_cu",
+        "value": true
+      },
+      "primary_statement_vi": "Câu kết trong Hiệp Kỷ nêu rõ nhờ biết đóng giữ ở Trực Bế nên mới dựng lại được ở Trực Kiến; hoàn tất chu kỳ cũ sạch sẽ chính là bệ phóng cho kế hoạch mới.",
+      "reversed_statement_vi": "Nếu bỏ qua khâu tổng kết, đóng tồn đọng và nghỉ hồi phục mà lao thẳng sang mục tiêu tiếp theo, các lỗi cũ dễ lặp lại ngay từ đầu chu kỳ mới.",
+      "why_root_vi": "Chuyển tiếp liên hoàn từ bước mười một về bước không (Kiến) biến kết thúc của vòng trước thành điểm tựa ổn định cho vòng sau.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "tn-hk-27-chuan",
+          "label_vi": "Khép gọn chu kỳ cũ trước khi mở nhịp Kiến mới",
+          "facts": {
+            "school_active": true,
+            "trach_nhat_chuyen_pha_be_sang_kien": true,
+            "trach_nhat_bo_qua_tong_ket_cu": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "tn-hk-27-dao-chieu",
+          "label_vi": "Bỏ qua bước tổng kết để khởi động liên tục",
+          "facts": {
+            "school_active": true,
+            "trach_nhat_chuyen_pha_be_sang_kien": true,
+            "trach_nhat_bo_qua_tong_ket_cu": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-trach-nhat-be-tu-thuong-bo-vien",
+      "monograph_slug": "trach-nhat-khai-be-sinh-tang-doi-luu",
+      "school": "phong_thuy",
+      "sub_school": "trach_nhat",
+      "source_rule_id": "tn-hk-28",
+      "cts_urn": "urn:yi:wikisource:hiep-ky-bien-phuong-thu:trach-nhat-khai-be-sinh-tang-doi-luu",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%8D%B704",
+      "source_quote_zh": "開之云者，十即一也，故開為生氣也；氣始萌芽不閉，則發天地之房而物不能以生，故受以閉終焉，唯其能閉故復能建。",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "trach_nhat_nhom_viec",
+            "value": "bao_tri_chot_so"
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "trach_nhat_mo_rong_tiep_thi_lon",
+        "value": true
+      },
+      "primary_statement_vi": "Ngày Bế theo ứng dụng hiện đại rất hợp cho các việc tu thương bổ viên: bảo trì thiết bị, vá lỗ hổng hệ thống, kiểm kê kho và chốt sổ sách định kỳ.",
+      "reversed_statement_vi": "Nếu định dùng đúng ngày thiên về thu gọn nội bộ để tung chiến dịch mở rộng ồ ạt chưa có kịch bản dự phòng, hiệu quả truyền thông thường khó đồng nhịp.",
+      "why_root_vi": "Đặt đúng loại việc vào đúng pha giúp giảm ma sát tâm lý và sử dụng nguồn lực tập trung hơn.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "tn-hk-28-chuan",
+          "label_vi": "Chọn ngày Bế để bảo trì, vá lỗi và chốt sổ",
+          "facts": {
+            "school_active": true,
+            "trach_nhat_nhom_viec": "bao_tri_chot_so",
+            "trach_nhat_mo_rong_tiep_thi_lon": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "tn-hk-28-dao-chieu",
+          "label_vi": "Tung chiến dịch mở rộng lớn đúng lúc cần thu gọn",
+          "facts": {
+            "school_active": true,
+            "trach_nhat_nhom_viec": "bao_tri_chot_so",
+            "trach_nhat_mo_rong_tiep_thi_lon": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-trach-nhat-khai-be-can-bang-khong-thien",
+      "monograph_slug": "trach-nhat-khai-be-sinh-tang-doi-luu",
+      "school": "phong_thuy",
+      "sub_school": "trach_nhat",
+      "source_rule_id": "tn-hk-29",
+      "cts_urn": "urn:yi:wikisource:hiep-ky-bien-phuong-thu:trach-nhat-khai-be-sinh-tang-doi-luu",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%8D%B704",
+      "source_quote_zh": "開之云者，十即一也，故開為生氣也；氣始萌芽不閉，則發天地之房而物不能以生，故受以閉終焉，唯其能閉故復能建。",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "trach_nhat_lap_lich_ca_thang",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "trach_nhat_chi_chon_ngay_khai",
+        "value": true
+      },
+      "primary_statement_vi": "Lập kế hoạch vận hành theo tháng hoặc quý cần kết hợp cả ngày Khai để mở thị trường lẫn ngày Bế để rà soát chất lượng và giữ nhịp nghỉ hợp lý.",
+      "reversed_statement_vi": "Lối chỉ dồn toàn bộ việc quan trọng vào ngày Khai mà bỏ qua mọi nhịp thu giữ làm lịch trình bị quá tải cục bộ và thiếu thời gian kiểm định.",
+      "why_root_vi": "Hai cực mở và đóng cân bằng nhau giữ cho hệ thống làm việc bền vững qua nhiều chu kỳ liên tiếp.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "tn-hk-29-chuan",
+          "label_vi": "Phối hợp nhịp xen kẽ giữa ngày Khai và ngày Bế",
+          "facts": {
+            "school_active": true,
+            "trach_nhat_lap_lich_ca_thang": true,
+            "trach_nhat_chi_chon_ngay_khai": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "tn-hk-29-dao-chieu",
+          "label_vi": "Dồn cứng mọi đầu việc chỉ vào một loại ngày Khai",
+          "facts": {
+            "school_active": true,
+            "trach_nhat_lap_lich_ca_thang": true,
+            "trach_nhat_chi_chon_ngay_khai": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-trach-nhat-khai-be-ty-le-va-khan-cap",
+      "monograph_slug": "trach-nhat-khai-be-sinh-tang-doi-luu",
+      "school": "phong_thuy",
+      "sub_school": "trach_nhat",
+      "source_rule_id": "tn-hk-30",
+      "cts_urn": "urn:yi:wikisource:hiep-ky-bien-phuong-thu:trach-nhat-khai-be-sinh-tang-doi-luu",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%8D%B704",
+      "source_quote_zh": "開之云者，十即一也，故開為生氣也；氣始萌芽不閉，則發天地之房而物不能以生，故受以閉終焉，唯其能閉故復能建。",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "trach_nhat_khai_be_baserate_check",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "trach_nhat_tinh_huong_khan_cap",
+        "value": true
+      },
+      "primary_statement_vi": "Năm 2027 có tổng 62 trên 365 ngày (16,99%) thuộc cặp Trực Khai và Trực Bế, giúp phân bổ lịch thuận tiện cho các việc thường kỳ không gấp.",
+      "reversed_statement_vi": "Trước sự cố khẩn cấp, an toàn con người hay tình huống cấp cứu, phải hành động ngay lập tức và không bao giờ chờ đổi ngày Khai hay tránh ngày Bế.",
+      "why_root_vi": "Hai trực chiếm một phần sáu số ngày cả năm là khung tham khảo nhịp sinh hoạt, đứng sau yêu cầu an toàn thực tế.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "tn-hk-30-chuan",
+          "label_vi": "Sắp lịch thường kỳ theo tỷ lệ nền 16,99%",
+          "facts": {
+            "school_active": true,
+            "trach_nhat_khai_be_baserate_check": true,
+            "trach_nhat_tinh_huong_khan_cap": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "tn-hk-30-dao-chieu",
+          "label_vi": "Xuất hiện sự cố khẩn cấp cần xử lý ngay",
+          "facts": {
+            "school_active": true,
+            "trach_nhat_khai_be_baserate_check": true,
+            "trach_nhat_tinh_huong_khan_cap": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-trach-nhat-kien-dong-chi-thang",
+      "monograph_slug": "trach-nhat-kien-pha-cuc-tri-hai-chieu",
+      "school": "phong_thuy",
+      "sub_school": "trach_nhat",
+      "source_rule_id": "tn-hk-31",
+      "cts_urn": "urn:yi:wikisource:hiep-ky-bien-phuong-thu:trach-nhat-kien-pha-cuc-tri-hai-chieu",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%8D%B704",
+      "source_quote_zh": "止以建除論吉凶未甚彰顯著明也，此建則彼除，十二辰自然輪轉耳；迨夫參以萬事、錯以二氣五行，然後吉凶生焉。",
+      "root_principle_id": "ROOT_D12_MOD60",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "trach_nhat_ten_truc",
+            "value": "Kiến"
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "trach_nhat_hang_muc_pha_tho_qua_tai",
+        "value": true
+      },
+      "primary_statement_vi": "Trực Kiến trùng địa chi tháng nên mang độ tập trung cao, hợp khởi động kế hoạch học tập hoặc gặp gỡ mở đầu có kiểm soát.",
+      "reversed_statement_vi": "Nếu đem sức dồn cao của ngày Kiến vào hạng mục đào xới nặng nhọc hay dồn tiến độ quá tải khi nhân lực chưa sẵn sàng, ma sát dễ tăng cao.",
+      "why_root_vi": "Đồng pha giữa chi ngày và chi tháng tạo điểm cực đại hội tụ trong chu kỳ mười hai ngày.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "tn-hk-31-chuan",
+          "label_vi": "Khởi động việc vừa sức vào ngày Trực Kiến",
+          "facts": {
+            "school_active": true,
+            "trach_nhat_ten_truc": "Kiến",
+            "trach_nhat_hang_muc_pha_tho_qua_tai": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "tn-hk-31-dao-chieu",
+          "label_vi": "Triển khai đào xới quá tải thiếu dự phòng",
+          "facts": {
+            "school_active": true,
+            "trach_nhat_ten_truc": "Kiến",
+            "trach_nhat_hang_muc_pha_tho_qua_tai": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-trach-nhat-pha-xung-chi-thang",
+      "monograph_slug": "trach-nhat-kien-pha-cuc-tri-hai-chieu",
+      "school": "phong_thuy",
+      "sub_school": "trach_nhat",
+      "source_rule_id": "tn-hk-32",
+      "cts_urn": "urn:yi:wikisource:hiep-ky-bien-phuong-thu:trach-nhat-kien-pha-cuc-tri-hai-chieu",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%8D%B704",
+      "source_quote_zh": "止以建除論吉凶未甚彰顯著明也，此建則彼除，十二辰自然輪轉耳；迨夫參以萬事、錯以二氣五行，然後吉凶生焉。",
+      "root_principle_id": "ROOT_D12_MOD60",
+      "root_relation": "TA_KHAC",
+      "khi_vector": "XUNG_KICH",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "trach_nhat_ten_truc",
+            "value": "Phá"
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "trach_nhat_nhom_viec",
+        "value": "thao_do_don_dep"
+      },
+      "primary_statement_vi": "Trực Phá đối xung 180 độ với chi tháng nên lực phân tán và giải tỏa mạnh, thường kém hợp cho khai trương hoặc mở mới dàn trải.",
+      "reversed_statement_vi": "Khi đúng mục tiêu là tháo dỡ hạng mục xuống cấp, giải phóng mặt bằng hoặc dứt bỏ thói quen trì trệ cũ, tính xung mở của ngày Trực Phá lại phát huy đúng chỗ.",
+      "why_root_vi": "Cặp Kiến và Phá đứng hai đầu đối xứng của vòng mười hai chi: một cực gom vào, một cực mở ra giải tỏa.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "tn-hk-32-chuan",
+          "label_vi": "Dùng ngày Trực Phá cho việc mở mới dàn trải",
+          "facts": {
+            "school_active": true,
+            "trach_nhat_ten_truc": "Phá",
+            "trach_nhat_nhom_viec": "khai_truong"
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "tn-hk-32-dao-chieu",
+          "label_vi": "Dùng ngày Trực Phá cho việc tháo dỡ dọn cũ",
+          "facts": {
+            "school_active": true,
+            "trach_nhat_ten_truc": "Phá",
+            "trach_nhat_nhom_viec": "thao_do_don_dep"
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-trach-nhat-12-truc-luan-chuyen-co-hoc",
+      "monograph_slug": "trach-nhat-kien-pha-cuc-tri-hai-chieu",
+      "school": "phong_thuy",
+      "sub_school": "trach_nhat",
+      "source_rule_id": "tn-hk-33",
+      "cts_urn": "urn:yi:wikisource:hiep-ky-bien-phuong-thu:trach-nhat-kien-pha-cuc-tri-hai-chieu",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%8D%B704",
+      "source_quote_zh": "止以建除論吉凶未甚彰顯著明也，此建則彼除，十二辰自然輪轉耳；迨夫參以萬事、錯以二氣五行，然後吉凶生焉。",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "trach_nhat_kiem_tra_12_truc",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "trach_nhat_coi_truc_la_quyen_nang_doc_lap",
+        "value": true
+      },
+      "primary_statement_vi": "Chính Hiệp Kỷ Biện Phương Thư chỉ rõ vòng mười hai trực đơn thuần là bánh răng luân chuyển tự nhiên của lịch chi, tự thân nhãn Kiến hay Phá chưa định sẵn tốt hay xấu.",
+      "reversed_statement_vi": "Đừng biến công cụ sắp lịch cổ điển thành giáo điều cứng nhắc hay quy mọi biến cố cho duy nhất một nhãn trực trong ngày.",
+      "why_root_vi": "Sự lặp lại cơ học theo chu kỳ mười hai ngày không hàm chứa lực nhân quả tách rời khỏi con người và hoàn cảnh.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "tn-hk-33-chuan",
+          "label_vi": "Nhìn vòng 12 trực như nhịp lịch luân chuyển tự nhiên",
+          "facts": {
+            "school_active": true,
+            "trach_nhat_kiem_tra_12_truc": true,
+            "trach_nhat_coi_truc_la_quyen_nang_doc_lap": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "tn-hk-33-dao-chieu",
+          "label_vi": "Gán nhãn định sẵn tốt xấu tách rời hoàn cảnh",
+          "facts": {
+            "school_active": true,
+            "trach_nhat_kiem_tra_12_truc": true,
+            "trach_nhat_coi_truc_la_quyen_nang_doc_lap": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-trach-nhat-tham-di-van-su",
+      "monograph_slug": "trach-nhat-kien-pha-cuc-tri-hai-chieu",
+      "school": "phong_thuy",
+      "sub_school": "trach_nhat",
+      "source_rule_id": "tn-hk-34",
+      "cts_urn": "urn:yi:wikisource:hiep-ky-bien-phuong-thu:trach-nhat-kien-pha-cuc-tri-hai-chieu",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%8D%B704",
+      "source_quote_zh": "止以建除論吉凶未甚彰顯著明也，此建則彼除，十二辰自然輪轉耳；迨夫參以萬事、錯以二氣五行，然後吉凶生焉。",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "TA_KHAC",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "trach_nhat_ap_dung_tham_di_van_su",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "trach_nhat_chua_xac_dinh_tinh_chat_viec",
+        "value": true
+      },
+      "primary_statement_vi": "Nguyên tắc trọng tâm của Hiệp Kỷ là chọn ngày theo đúng tính chất công việc: mỗi việc cần độ đóng, mở, giữ hoặc giải tỏa khác nhau nên không có ngày vạn năng cho mọi thứ.",
+      "reversed_statement_vi": "Nếu chưa xác định rõ mục tiêu cụ thể của công việc là mở mới, bảo trì hay dọn dẹp, mọi bảng đối chiếu trực ngày đều chưa đủ căn cứ để kết luận.",
+      "why_root_vi": "Tính phù hợp luôn là hàm hai biến giữa đặc điểm thời điểm và bản chất hành động thực tế.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "tn-hk-34-chuan",
+          "label_vi": "Đã xác định rõ tính chất công việc cần chọn ngày",
+          "facts": {
+            "school_active": true,
+            "trach_nhat_ap_dung_tham_di_van_su": true,
+            "trach_nhat_chua_xac_dinh_tinh_chat_viec": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "tn-hk-34-dao-chieu",
+          "label_vi": "Chưa rõ mục tiêu công việc đã hỏi ngày tốt xấu",
+          "facts": {
+            "school_active": true,
+            "trach_nhat_ap_dung_tham_di_van_su": true,
+            "trach_nhat_chua_xac_dinh_tinh_chat_viec": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-trach-nhat-nhi-khi-ngu-hanh-phoi-hop",
+      "monograph_slug": "trach-nhat-kien-pha-cuc-tri-hai-chieu",
+      "school": "phong_thuy",
+      "sub_school": "trach_nhat",
+      "source_rule_id": "tn-hk-35",
+      "cts_urn": "urn:yi:wikisource:hiep-ky-bien-phuong-thu:trach-nhat-kien-pha-cuc-tri-hai-chieu",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%8D%B704",
+      "source_quote_zh": "止以建除論吉凶未甚彰顯著明也，此建則彼除，十二辰自然輪轉耳；迨夫參以萬事、錯以二氣五行，然後吉凶生焉。",
+      "root_principle_id": "ROOT_FIVE_PHASES",
+      "root_relation": "SINH_TA",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "trach_nhat_phoi_hop_nhi_khi",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "trach_nhat_bo_qua_ngu_hanh_va_thoi_tiet",
+        "value": true
+      },
+      "primary_statement_vi": "Hiệp Kỷ yêu cầu phối chiếu thêm âm dương, ngũ hành bối cảnh và điều kiện ngoại cảnh chứ không dừng lại ở việc đọc một chữ trực duy nhất trên tờ lịch.",
+      "reversed_statement_vi": "Nếu bỏ quên thời tiết mưa bão thực tế, năng lực đội ngũ và độ tương hợp của ngũ hành bối cảnh, chỉ riêng nhãn lịch đẹp vẫn khó giúp tiến độ suôn sẻ.",
+      "why_root_vi": "Phân tích đa yếu tố giảm sai lệch so với lối chấm điểm đơn chiều chỉ nhìn một ký hiệu.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "tn-hk-35-chuan",
+          "label_vi": "Đọc kết hợp âm dương, ngũ hành và thời tiết thực",
+          "facts": {
+            "school_active": true,
+            "trach_nhat_phoi_hop_nhi_khi": true,
+            "trach_nhat_bo_qua_ngu_hanh_va_thoi_tiet": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "tn-hk-35-dao-chieu",
+          "label_vi": "Chỉ nhìn nhãn trực mà bỏ quên thời tiết thực tế",
+          "facts": {
+            "school_active": true,
+            "trach_nhat_phoi_hop_nhi_khi": true,
+            "trach_nhat_bo_qua_ngu_hanh_va_thoi_tiet": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-trach-nhat-kien-pha-ty-le-va-tien-do",
+      "monograph_slug": "trach-nhat-kien-pha-cuc-tri-hai-chieu",
+      "school": "phong_thuy",
+      "sub_school": "trach_nhat",
+      "source_rule_id": "tn-hk-36",
+      "cts_urn": "urn:yi:wikisource:hiep-ky-bien-phuong-thu:trach-nhat-kien-pha-cuc-tri-hai-chieu",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%8D%B704",
+      "source_quote_zh": "止以建除論吉凶未甚彰顯著明也，此建則彼除，十二辰自然輪轉耳；迨夫參以萬事、錯以二氣五行，然後吉凶生焉。",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "school_active"
+          },
+          {
+            "op": "EQ",
+            "field": "trach_nhat_kien_pha_baserate_check",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "GTE",
+        "field": "trach_nhat_chenh_lech_thoi_tiet_rui_ro",
+        "value": 8
+      },
+      "primary_statement_vi": "Cặp cực trị Kiến và Phá chiếm đúng 60 trên 365 ngày (16,44%) trong năm 2027, đóng vai trò trục tham chiếu nhịp thời gian khi lên kế hoạch công việc.",
+      "reversed_statement_vi": "Khi chỉ số rủi ro thời tiết hoặc thiếu hụt nhân sự vượt ngưỡng an toàn (từ mức 8 trên thang 10), tiến độ thực thi phải dời theo điều kiện thực địa thay vì cố giữ nhãn ngày lịch.",
+      "why_root_vi": "Cứ mười hai ngày lại có một ngày Kiến và một ngày Phá, nên hai nhãn này là nhịp nền quen thuộc và luôn xếp sau an toàn hiện trường.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "tn-hk-36-chuan",
+          "label_vi": "Điều kiện hiện trường an toàn, đọc tỷ lệ nền 16,44%",
+          "facts": {
+            "school_active": true,
+            "trach_nhat_kien_pha_baserate_check": true,
+            "trach_nhat_chenh_lech_thoi_tiet_rui_ro": 3
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "tn-hk-36-dao-chieu",
+          "label_vi": "Rủi ro thời tiết và nhân sự vượt ngưỡng 8/10",
+          "facts": {
+            "school_active": true,
+            "trach_nhat_kien_pha_baserate_check": true,
+            "trach_nhat_chenh_lech_thoi_tiet_rui_ro": 8
+          },
+          "expect_reversed": true
+        }
+      ]
+    }
+  ]
 }
