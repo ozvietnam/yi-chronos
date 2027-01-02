@@ -843,4 +843,16 @@ describe("NhanTuongPanel", () => {
       globalThis.fetch = origFetch;
     }
   });
+
+  it("khóa hồi quy Ca 396: nút .nt-btn-primary dưới 440px cho phép xuống dòng, không nowrap gây tràn", () => {
+    const vueSrc = readFileSync(resolve(__dirname, "NhanTuongPanel.vue"), "utf8");
+    const m = vueSrc.match(/@media\s*\(max-width:\s*440px\)\s*\{([^}]*\.nt-btn-primary\s*\{[^}]*\})/);
+    expect(m).not.toBeNull();
+    const block = m[1];
+    expect(block).toMatch(/white-space:\s*normal/);
+    expect(block).not.toMatch(/white-space:\s*nowrap/);
+    expect(block).toMatch(/line-height:\s*1\.3/);
+    expect(block).toMatch(/text-align:\s*center/);
+    expect(block).toMatch(/min-height:\s*44px/);
+  });
 });

@@ -559,13 +559,14 @@ def interpret_personal_chart(
         "category": "structural" if cat_than_count == hung_than_count else ("đại cát" if cat_than_count > hung_than_count else "hung"),
         "dam_lien_quote": (
             "8 thần Kỳ Môn: Trị Phù + Cửu Thiên + Cửu Địa + Thái Âm + Lục Hợp (5 cát) "
-            "đối chiếu Đằng Xà + Câu Trần + Chu Tước (3 hung). Tỉ lệ cát/hung gốc = 5:3. "
+            "đối chiếu Đằng Xà + Câu Trần (Âm Cục: Bạch Hổ) + Chu Tước (Âm Cục: Huyền Vũ) (3 hung). "
+            "Tỉ lệ cát/hung gốc = 5:3. "
             "Nhưng phân bố trong bàn bạn có thể khác — Đàm Liên (tr. 43): 'mỗi cung "
             "có 1 thần đặc thù, đọc đồng dạng theo vị trí'."
         ),
         "elements": [
             ("Cát thần trong bàn", f"{cat_than_count}/5 cát thần (Trị Phù/Cửu Thiên/Cửu Địa/Thái Âm/Lục Hợp)"),
-            ("Hung thần trong bàn", f"{hung_than_count}/3 hung thần (Đằng Xà/Câu Trần/Chu Tước)"),
+            ("Hung thần trong bàn", f"{hung_than_count}/3 hung thần (Đằng Xà/Câu Trần-Bạch Hổ/Chu Tước-Huyền Vũ)"),
             ("Cát thần tại đâu", ", ".join([f"{c}={t.get('than_vn', '?')}" for c, t in than.items() if t.get("cat_hung") in {"cát", "đại cát"}])),
             ("Hung thần tại đâu", ", ".join([f"{c}={t.get('than_vn', '?')}" for c, t in than.items() if t.get("cat_hung") in {"hung", "đại hung"}])),
         ],

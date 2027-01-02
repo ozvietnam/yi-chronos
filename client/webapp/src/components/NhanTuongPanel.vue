@@ -1598,7 +1598,7 @@ onBeforeUnmount(() => {
 }
 .nt-submit-row { margin-top: 12px; display: flex; justify-content: flex-end; }
 @media (max-width: 640px) { .nt-submit-row { justify-content: stretch; } .nt-submit-row .nt-btn-primary { width: 100%; } }
-@media (max-width: 440px) { .nt-submit-row .nt-btn-primary { font-size: clamp(0.76rem, 3.6vw, 0.88rem); padding: 11px 10px; white-space: nowrap; } }
+@media (max-width: 440px) { .nt-submit-row .nt-btn-primary { font-size: clamp(0.78rem, 3.6vw, 0.88rem); padding: 11px 12px; white-space: normal; line-height: 1.3; text-align: center; min-height: 44px; } }
 .nt-channel-details {
   border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
   border-radius: 10px;

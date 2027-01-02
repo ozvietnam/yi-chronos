@@ -36,7 +36,7 @@ _PDF_LEAK_RE = re.compile(
     re.IGNORECASE,
 )
 _KM_LEAK_RE = re.compile(
-    r"(đàm liên|dam-lien|restoration_path|cuu_tinh_note_dam_lien|\btr\.?\s*\d+|\btrang\s+\d+|"
+    r"(đàm liên|dam-lien|restoration_path|cuu_tinh_note_dam_lien|dam_lien_quote|\btr\.?\s*\d+|\btrang\s+\d+|"
     r"iron rule|deep_readings|unknown kind|chương [ivx\d]+|\(sách tham chiếu\))",
     re.IGNORECASE,
 )
