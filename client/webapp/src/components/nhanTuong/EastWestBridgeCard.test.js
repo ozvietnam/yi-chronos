@@ -770,6 +770,22 @@ describe("EastWestBridgeCard — Đối chiếu Đông – Tây", () => {
     await nextTick();
     expect(host.querySelectorAll("button.ewb-tab")).toHaveLength(120);
 
+    // Kiểm tra liên kết PDF A5 thật cho cặp cuối (#120 đang chọn) và cặp đầu (index 0)
+    const lastLinks = host.querySelectorAll("a.ewb-pdf-link");
+    expect(lastLinks.length).toBe(2);
+    expect(lastLinks[0].getAttribute("href")).toBe("/api/library/restored-books/nhan-tuong-hoai-nam-tu-thai-toc-pd/export-pdf");
+    expect(lastLinks[1].getAttribute("href")).toBe("/api/library/restored-books/nhan-tuong-dewey-1909-pd/export-pdf");
+    for (const a of lastLinks) {
+      expect(a.getAttribute("target")).toBe("_blank");
+      expect(a.getAttribute("rel")).toBe("noopener noreferrer");
+    }
+
+    host.querySelectorAll("button.ewb-tab")[0].click();
+    await nextTick();
+    const firstLinks = host.querySelectorAll("a.ewb-pdf-link");
+    expect(firstLinks[0].getAttribute("href")).toBe("/api/library/restored-books/nhan-tuong-bang-giam-tam-tuong-tuan-tu/export-pdf");
+    expect(firstLinks[1].getAttribute("href")).toBe("/api/library/restored-books/nhan-tuong-darwin-bieu-cam-1872-pd/export-pdf");
+
     app.unmount();
     host.remove();
   });
