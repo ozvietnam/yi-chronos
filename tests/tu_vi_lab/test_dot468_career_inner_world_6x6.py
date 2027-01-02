@@ -102,3 +102,28 @@ def test_vai_tro_sinh_loc_tie_break_fn_fallback_va_1_chieu():
     assert chi_role["industry"] is None and chi_role["industry_label"] == ""
     assert chi_role["wealth_role"] == "nguoi_giu_kho"
     assert "Chưa chọn nhóm ngành" not in chi_role["loi_dich_lop_1"]
+
+
+def test_all_12_use_soulmate_profile_layer_ids_accepted():
+    from engine.tinh_hoa.career_inner_world import chuan_hoa_nganh, chuan_hoa_vi_the
+
+    role_map = {
+        "chu_dn": "chu_dn",
+        "quan_ly": "quan_ly",
+        "chuyen_gia": "chuyen_gia",
+        "nhan_vien": "nhan_vien_vp",
+        "sinh_vien": "sinh_vien_chuyen_nghe",
+        "tu_do": "tu_do_noi_tro",
+    }
+    ind_map = {
+        "thuong_mai_xnk": "thuong_mai_xnk",
+        "tai_chinh_bds": "tai_chinh_bds",
+        "cong_nghe_sx": "cong_nghe_san_xuat",
+        "y_duoc_giao_duc": "y_duoc_giao_duc_tu_van",
+        "nghe_thuat_tt": "nghe_thuat_truyen_thong",
+        "dich_vu_doi_song": "dich_vu_doi_song",
+    }
+    for raw, exp in role_map.items():
+        assert chuan_hoa_vi_the(raw) == exp, f"{raw} -> {exp}"
+    for raw, exp in ind_map.items():
+        assert chuan_hoa_nganh(raw) == exp, f"{raw} -> {exp}"
