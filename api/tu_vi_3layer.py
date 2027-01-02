@@ -95,10 +95,16 @@ class BirthInput(_CoPhai):
             raise ValueError("career_context phải là object {role, industry}")
         from engine.tinh_hoa.career_inner_world import chuan_hoa_nganh, chuan_hoa_vi_the
 
-        raw_role = v.get("role") if v.get("role") is not None else v.get("vi_the")
-        raw_ind = v.get("industry") if v.get("industry") is not None else v.get("nganh")
-        role = chuan_hoa_vi_the(raw_role) if isinstance(raw_role, str) and len(raw_role) <= 80 else None
-        ind = chuan_hoa_nganh(raw_ind) if isinstance(raw_ind, str) and len(raw_ind) <= 80 else None
+        def _chon(fn, *vals):
+            for raw in vals:
+                if isinstance(raw, str) and len(raw) <= 80:
+                    got = fn(raw)
+                    if got:
+                        return got
+            return None
+
+        role = _chon(chuan_hoa_vi_the, v.get("role"), v.get("vi_the"))
+        ind = _chon(chuan_hoa_nganh, v.get("industry"), v.get("nganh"))
         sach = {}
         if role:
             sach["role"] = role

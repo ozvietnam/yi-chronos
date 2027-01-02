@@ -92,3 +92,40 @@ def test_birth_input_career_context_unknown_or_bad_types_drop_to_none():
         career_context={"role": "x" * 200, "industry": "y" * 200},
     )
     assert b_too_long.career_context is None
+
+
+def test_birth_input_career_context_alias_fallback_and_inheritance():
+    role_key = next(iter(ROLES_6))
+    ind_key = next(iter(INDUSTRIES_6))
+    other_role = next(k for k in ROLES_6 if k != role_key)
+
+    for bad_primary in ("", 123, True, "invalid", "x" * 100, None):
+        b = tv3.BirthInput(
+            birth_datetime_local="1993-04-18T08:30",
+            gender="nam",
+            career_context={"role": bad_primary, "vi_the": role_key, "industry": bad_primary, "nganh": ind_key},
+        )
+        assert b.career_context == {"role": role_key, "industry": ind_key}
+
+    # Khi khóa chuẩn hợp lệ, ưu tiên khóa chuẩn hơn alias.
+    b_pref = tv3.BirthInput(
+        birth_datetime_local="1993-04-18T08:30",
+        gender="nam",
+        career_context={"role": other_role, "vi_the": role_key},
+    )
+    assert b_pref.career_context == {"role": other_role}
+
+    # NarrativeBirthInput & ChuDeBirthInput kế thừa trọn bộ lọc PII + chuẩn hóa.
+    b_nar = tv3.NarrativeBirthInput(
+        birth_datetime_local="1993-04-18T08:30",
+        gender="nam",
+        career_context={"role": "", "vi_the": role_key, "company": "LEAK"},
+    )
+    assert b_nar.career_context == {"role": role_key}
+    b_cd = tv3.ChuDeBirthInput(
+        birth_datetime_local="1993-04-18T08:30",
+        gender="nam",
+        chu_de="su_nghiep",
+        career_context={"industry": "invalid", "nganh": ind_key, "email": "x@y.invalid"},
+    )
+    assert b_cd.career_context == {"industry": ind_key}
