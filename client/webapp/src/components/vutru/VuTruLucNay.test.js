@@ -230,8 +230,38 @@ describe("VuTruLucNay", () => {
       if (effPx < 12) hits.push(raw);
     }
     expect(hits).toEqual([]);
-    expect(src).not.toMatch(/nhanLaSo\([^;]*Math\.max\(\s*(?:[0-9]|1[01])(?:\.\d+)?\s*,/);
-    expect(src).not.toMatch(/nhanLaSo\([^;]*,\s*(?:[0-9]|1[01])(?:\.\d+)?\s*,/);
+    // Kiểm thật đối số thứ 3 (cỡ chữ) của mọi lời gọi nhanLaSo(...) — kể cả ternary (? a : b), Math.max(a, ...), và lời gọi 3 đối số.
+    const badCalls = [];
+    const callRe = /nhanLaSo\s*\(/g;
+    for (let cm; (cm = callRe.exec(src)) !== null; ) {
+      const start = cm.index + cm[0].length;
+      if (/function\s+$/.test(src.slice(Math.max(0, cm.index - 12), cm.index))) continue;
+      let depth = 1;
+      let i = start;
+      let cur = "";
+      const args = [];
+      for (; i < src.length && depth > 0; i++) {
+        const ch = src[i];
+        if (ch === "(" || ch === "[" || ch === "{") depth++;
+        else if (ch === ")" || ch === "]" || ch === "}") {
+          depth--;
+          if (depth === 0) { args.push(cur.trim()); break; }
+        }
+        if (ch === "," && depth === 1) { args.push(cur.trim()); cur = ""; }
+        else cur += ch;
+      }
+      if (args.length < 3) continue;
+      const sizeArg = args[2];
+      const maxMatch = sizeArg.match(/Math\.max\(\s*([0-9]*\.?[0-9]+)/);
+      if (maxMatch) {
+        if (Number(maxMatch[1]) < 12) badCalls.push(sizeArg);
+      } else {
+        for (const nm of sizeArg.matchAll(/(?:^|[?:,])\s*([0-9]*\.?[0-9]+)\s*(?=$|[:,)])/g)) {
+          if (Number(nm[1]) < 12) badCalls.push(sizeArg);
+        }
+      }
+    }
+    expect(badCalls).toEqual([]);
     expect(style).toMatch(/\.view-controls button\s*\{[^}]*min-height:\s*44px\s*;/);
     expect(style).toMatch(/\.hang-nut button\s*\{[^}]*min-height:\s*44px\s*;/);
   });
