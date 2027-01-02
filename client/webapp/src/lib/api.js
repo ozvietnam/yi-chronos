@@ -637,17 +637,22 @@ export function batTuLuanGiai({
   timezone = muiCua(birthDatetimeLocal),
   gender = "nam",
   currentAge = null,
+  referenceYear = undefined,
   signal = undefined,
 }) {
+  const body = {
+    birth_datetime_local: birthDatetimeLocal,
+    timezone,
+    gender,
+    current_age: currentAge,
+  };
+  if (Number.isInteger(referenceYear) && referenceYear >= 1 && referenceYear <= 9999) {
+    body.reference_year = referenceYear;
+  }
   return request(`/api/bat-tu/luan-giai`, {
     method: "POST",
     ...(signal ? { signal } : {}),
-    body: JSON.stringify({
-      birth_datetime_local: birthDatetimeLocal,
-      timezone,
-      gender,
-      current_age: currentAge,
-    }),
+    body: JSON.stringify(body),
   });
 }
 

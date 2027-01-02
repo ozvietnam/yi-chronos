@@ -112,6 +112,44 @@ describe("BatTuPanel: năm mục đời sống", () => {
     expect(than.gender).toBe("nữ");
   });
 
+  it("gửi reference_year nguyên hợp lệ (1..9999) lên /api/bat-tu/luan-giai và giữ tương thích ngược khi bỏ trống/sai kiểu", async () => {
+    const lgReq = goi.find((g) => g.url.endsWith("/api/bat-tu/luan-giai"));
+    expect(lgReq).toBeTruthy();
+    const lgBody = JSON.parse(lgReq.body);
+    expect(Number.isInteger(lgBody.reference_year)).toBe(true);
+    expect(lgBody.reference_year).toBeGreaterThanOrEqual(1);
+    expect(lgBody.reference_year).toBeLessThanOrEqual(9999);
+    expect(lgBody.reference_year).toBe(new Date().getFullYear());
+
+    const { batTuLuanGiai } = await import("../lib/api.js");
+    const sent = [];
+    const prevFetch = globalThis.fetch;
+    vi.stubGlobal("fetch", vi.fn(async (url, opt = {}) => {
+      sent.push({ url: String(url), body: JSON.parse(opt.body || "{}") });
+      return {
+        ok: true,
+        status: 200,
+        headers: new Headers({ "content-type": "application/json" }),
+        json: async () => ({ luan_giai: MAU.luan_giai }),
+        text: async () => JSON.stringify({ luan_giai: MAU.luan_giai }),
+      };
+    }));
+    try {
+      await batTuLuanGiai({ birthDatetimeLocal: "1990-03-15T08:20", gender: "nữ" });
+      await batTuLuanGiai({ birthDatetimeLocal: "1990-03-15T08:20", gender: "nữ", referenceYear: 2028 });
+      for (const badYear of [0, -1, 10000, 2028.5, "2028", null, true]) {
+        await batTuLuanGiai({ birthDatetimeLocal: "1990-03-15T08:20", gender: "nữ", referenceYear: badYear });
+      }
+      expect(Object.hasOwn(sent[0].body, "reference_year")).toBe(false);
+      expect(sent[1].body.reference_year).toBe(2028);
+      for (let i = 2; i < sent.length; i += 1) {
+        expect(Object.hasOwn(sent[i].body, "reference_year")).toBe(false);
+      }
+    } finally {
+      globalThis.fetch = prevFetch;
+    }
+  });
+
   it("năm mục dựng được từ dữ liệu thật: có câu sách, số trang, không chữ rỗng", async () => {
     for (const lop of [".ln-trigger-btn", ".hn-trigger-btn", ".sn-trigger-btn", ".tv-trigger-btn", ".sk-trigger-btn"]) await bam(lop);
     const muc = {
