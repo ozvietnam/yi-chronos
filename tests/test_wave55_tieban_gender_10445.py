@@ -23,13 +23,15 @@ from engine.thiet_ban.van_nien import loc_va_chuyen_khung_dieu_van
         ("Trong phòng khuê.", "繡房"),
         ("Chồng vinh con thịnh.", "夫荣子旺常增辉"),
         ("Chồng vinh con hiển.", "夫榮子秀"),
-        ("Phúc lộc an khang.", "淑贤内助得安康"),
-        ("Nội trợ hiền đức.", "賢內助"),
         ("Chưa kịp cưới gả.", "未嫁夫先死命带刑伤"),
-        # Dịch máy thực tế dịch nhầm 夫/丈夫 thành "người đàn ông"/"người nam"/"nam nhân"
+        # Dịch máy thực tế dịch nhầm 夫/丈夫/良人 thành "người đàn ông"/"người nam"/"nam nhân" & lỗi OCR 夫当人泮
         ("người đàn ông vào Bạn", "夫当入泮"),
+        ("người đàn ông vào Bạn", "夫当人泮"),
         ("Sinh mệnh người nam Mậu Dần, số mệnh đã định tiền duyên phận.", "夫命戊寅生数定前缘"),
         ("mệnh nữ cầm trị có khí phách của nam nhân", "女命操持有丈夫之度"),
+        ("Mệnh số sát tinh nặng, cần phải hình phạt; bảy người đàn ông.", "命中杀重当刑七夫"),
+        ("Người nam nhân có hình tướng chủ hôn cho mình lấy chồng thuộc tuổi Kỷ Mão.", "良人有刑主嫁己己卯之夫"),
+        ("Người nam lành có hình phạt thì tái giá vào năm Kỷ Sửu.", "良人有刑再嫁己丑"),
     ],
 )
 def test_female_only_clauses_blocked_for_male_kept_for_female(vi: str, zh: str) -> None:
@@ -74,6 +76,10 @@ def test_female_only_vi_markers_blocked_for_male_kept_for_female(vi: str) -> Non
         ("Mệnh vợ thuộc mạng Hỏa.", ""),
         ("Đến năm sáu mươi tuổi vợ mất, nước mắt tuôn rơi.", "耳顺之年妻死泪涟涟"),
         ("Nên lấy vợ muộn thì hòa hợp.", ""),
+        # Hồi quy P1 #1 (#7115): 克妻 + bản dịch nhắc "đường vợ chồng" vẫn phải lọc cho nữ
+        ("Kim niên khắc vợ, đường vợ chồng cần thận trọng.", "金年克妻水年再娶命属木方合纳音"),
+        # Hồi quy P1 #2 (#12667): 偏房/娶得 bị dịch nhầm thành "phòng khuê" vẫn phải nhận là nam mệnh
+        ("phòng khuê tuy nhiều nhưng không kết tử, lấy được mệnh Mã hứa sinh con trai.", "偏房虽多不结子娶得马命许生儿"),
     ],
 )
 def test_male_only_clauses_blocked_for_female_kept_for_male(vi: str, zh: str) -> None:
@@ -96,6 +102,13 @@ def test_male_only_clauses_blocked_for_female_kept_for_male(vi: str, zh: str) ->
         ("Vợ chồng đều thuận.", "夫婦皆宜"),
         ("Vợ chồng hòa thuận.", ""),
         ("Cả nam và nữ đều hợp đường học hành.", "男女皆宜"),
+        # Hồi quy P2 #1 (#5991): 贤内助 là lời khen vợ hiền, không độc quyền nữ mệnh
+        ("Thục hiền nội trợ được an khang, y lộc vô lo, phúc thọ trường", "淑贤内助得安康衣禄无忧福寿长"),
+        # Hồi quy #7332: 不为天下奇男子定作人间女丈夫 không bị chặn nhầm cho nữ
+        ("Không phải là người nam kỳ lạ của thiên hạ, mà là người nữ anh hùng giữa nhân gian.", "不为天下奇男子定作人间女丈夫"),
+        # Hồi quy 偏房 xuất thân/làm thiếp không bị gán nhầm nam mệnh
+        ("Sao phu tuy vượng, thân sinh ra lại u tối làm phòng phụ.", "夫星虽旺身生来暗晦作偏房"),
+        ("mệnh này xuất phát từ phòng bên, hợp với số kỳ này.", "此命出于偏房合此刻数"),
     ],
 )
 def test_both_gender_clauses_never_filtered(vi: str, zh: str) -> None:
