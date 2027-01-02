@@ -74,6 +74,13 @@ describe("ThanhAmQuadrant", () => {
     const src = readFileSync(resolve(__dirname, "ThanhAmQuadrant.vue"), "utf-8");
     expect(src).toMatch(/\.taq-chip\s*\{[^}]*min-height:\s*44px;/);
     expect(src).toContain("prefers-reduced-motion: reduce");
+    const links = host.querySelectorAll("a.taq-src-link");
+    expect(links.length).toBe(3);
+    for (const lnk of links) {
+      expect(lnk.getAttribute("href")).toMatch(/^\/api\/library\/restored-books\/nhan-tuong-[a-z0-9-]+\/export-pdf$/);
+      expect(lnk.getAttribute("target")).toBe("_blank");
+      expect(lnk.getAttribute("rel")).toBe("noopener noreferrer");
+    }
 
     app.unmount();
     host.remove();

@@ -48,6 +48,9 @@ describe("CheiroPalmGuide — 7 dáng tay Cheiro & phản biện Galton (1892)",
     expect(src).toContain("min-height: 44px");
     expect(src).toContain(":focus-visible");
     expect(src).toContain("prefers-reduced-motion");
+    const pdfLink = host.querySelector('a.cg-src-link[href="/api/library/restored-books/nhan-tuong-tay-phuong-cheiro-galton/export-pdf"]');
+    expect(pdfLink?.getAttribute("target")).toBe("_blank");
+    expect(pdfLink?.getAttribute("rel")).toBe("noopener noreferrer");
 
     app.unmount();
     host.remove();

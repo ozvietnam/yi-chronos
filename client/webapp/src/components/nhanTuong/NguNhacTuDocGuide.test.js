@@ -62,6 +62,9 @@ describe("NguNhacTuDocGuide — Ngũ Nhạc, Tứ Độc, Ngũ Thanh & Ba tầng
     expect(src).toMatch(/\.nn-tab\s*\{[^}]*min-height:\s*44px;/);
     expect(src).toMatch(/\.nn-pill\s*\{[^}]*min-height:\s*44px;/);
     expect(src).toContain("prefers-reduced-motion: reduce");
+    const pdfLink = host.querySelector('a.nn-src-link[href="/api/library/restored-books/nhan-tuong-nhan-luan-dai-thong-phu-pd/export-pdf"]');
+    expect(pdfLink?.getAttribute("target")).toBe("_blank");
+    expect(pdfLink?.getAttribute("rel")).toBe("noopener noreferrer");
 
     app.unmount();
     host.remove();
