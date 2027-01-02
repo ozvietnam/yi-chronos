@@ -2247,6 +2247,10 @@ onBeforeUnmount(() => {
   padding-top: 8px;
   border-top: 1px solid var(--read-border, rgba(232, 190, 90, 0.14));
 }
+.lsm-ast-more-btn {
+  min-height: 44px;
+  padding: 6px 10px;
+}
 .lsm-vm-val { text-align: right; font-variant-numeric: tabular-nums; color: var(--read-text-soft, #e0d2bc); }
 .lsm-mini-note { margin: 0; font-size: calc(0.83rem * var(--reading-scale, 1)); color: var(--read-text-soft, #e0d2bc); line-height: 1.4; }
 .lsm-warn { margin: 6px 0; font-size: calc(0.84rem * var(--reading-scale, 1)); color: var(--read-vermilion-text, var(--read-red, #f27e68)); }

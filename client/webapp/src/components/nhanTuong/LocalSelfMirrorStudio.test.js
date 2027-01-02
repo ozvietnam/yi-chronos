@@ -1149,4 +1149,56 @@ describe("LocalSelfMirrorStudio (100% cục bộ · 0 byte tải lên)", () => {
     expect(astDetails.querySelector('[data-test="lsm-ast-count-note"]')).toBeNull();
     expect(fetchSpy).not.toHaveBeenCalled();
   });
+
+  it("giữ trần mặc định 6 thẻ .lsm-ast-details khi không có face3d dù có > 6 thẻ khớp", async () => {
+    const fetchSpy = vi.spyOn(globalThis, "fetch");
+    host = document.createElement("div");
+    document.body.appendChild(host);
+    app = createApp(LocalSelfMirrorStudio);
+    app.mount(host);
+    await nextTick();
+
+    // Bật đủ tùy chọn tay/vân/giọng/nhịp thở (không quét 3D) để có > 6 thẻ khớp
+    const tabs = host.querySelectorAll('button[role="tab"]');
+    tabs[1].click();
+    await nextTick();
+    const palmSel = host.querySelector('select[aria-label="Chọn dáng bàn tay"]');
+    palmSel.value = "square";
+    palmSel.dispatchEvent(new Event("change"));
+    const optPanels = host.querySelectorAll("details.lsm-opt-details");
+    optPanels.forEach((p) => {
+      p.open = true;
+    });
+    const handSel = host.querySelector('select[aria-label="Chọn bàn tay đo"]');
+    handSel.value = "left";
+    handSel.dispatchEvent(new Event("change"));
+    const sinhSel = host.querySelector('select[aria-label="Chọn đường Sinh đạo"]');
+    sinhSel.value = "ngan";
+    sinhSel.dispatchEvent(new Event("change"));
+    const ratioInput = host.querySelector('input[aria-label="Tỷ lệ 2D:4D (tùy chọn)"]');
+    ratioInput.value = "0.96";
+    ratioInput.dispatchEvent(new Event("input"));
+    const fpCountSel = host.querySelector('select[aria-label="Số ngón tay đã tự đối chiếu"]');
+    fpCountSel.value = "10";
+    fpCountSel.dispatchEvent(new Event("change"));
+    const breathInput = host.querySelector('input[aria-label="Nhịp thở mỗi phút"]');
+    breathInput.value = "20";
+    breathInput.dispatchEvent(new Event("input"));
+    const voiceSel = host.querySelector('select[aria-label="Chọn nhịp giọng nói"]');
+    voiceSel.value = "nhanh_cang";
+    voiceSel.dispatchEvent(new Event("change"));
+    await nextTick();
+
+    const submitBtn = Array.from(host.querySelectorAll("button.lsm-btn-primary")).find((b) =>
+      b.textContent.includes("Xuất luận giải 3 tầng 2027"),
+    );
+    submitBtn.click();
+    await nextTick();
+
+    const astDetails = host.querySelector("details.lsm-ast-details");
+    expect(astDetails).not.toBeNull();
+    expect(astDetails.querySelectorAll(".lsm-ast-item").length).toBe(6);
+    expect(astDetails.querySelector('[data-test="lsm-ast-count-note"]')?.textContent).toMatch(/Hiển thị 6\/\d+ thẻ khớp/);
+    expect(fetchSpy).not.toHaveBeenCalled();
+  });
 });

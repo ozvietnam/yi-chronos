@@ -40,13 +40,16 @@ function hasAstField(ast, fieldName) {
   return false;
 }
 
-function findMatchingFace3dCard(fieldName, astFacts3d) {
+function findMatchingFace3dCard(fieldName, astFacts3d, contextFacts = {}) {
   if (!fieldName || !astFacts3d?.face3d?.available) return null;
-  const facts = { school_active: true, ...astFacts3d };
+  const facts = { school_active: true, ...contextFacts, ...astFacts3d };
   for (const card of FACE_3D_CARDS) {
     if (!hasAstField(card?.when_ast, fieldName)) continue;
     if (evaluateRuleAst(card.when_ast, facts) && typeof card?.why_root_vi === "string" && card.why_root_vi.trim()) {
-      return card;
+      const isReversed = card.unless_reversal_ast
+        ? evaluateRuleAst(card.unless_reversal_ast, facts)
+        : false;
+      return { card, isReversed };
     }
   }
   return null;
@@ -56,7 +59,12 @@ function findMatchingKhiSacCard(pillarId, khiSacFacts) {
   if (!pillarId || !khiSacFacts?.khi_sac?.available) return null;
   for (const card of KHI_SAC_CARDS) {
     if (card?.pillar_id !== pillarId || card?.requires_dynamic_mode === true) continue;
-    if (evaluateRuleAst(card.when_ast, khiSacFacts)) return card;
+    if (evaluateRuleAst(card.when_ast, khiSacFacts)) {
+      const isReversed = card.unless_reversal_ast
+        ? evaluateRuleAst(card.unless_reversal_ast, khiSacFacts)
+        : false;
+      return { card, isReversed };
+    }
   }
   return null;
 }
@@ -94,7 +102,7 @@ function findBangGiamPair(pillarId) {
 
 function collectClassicalCitations(eyeShen, extraCitations = []) {
   const seenPillars = new Set();
-  const seenFamilies = new Set();
+  const familyIndex = new Map();
   const list = [];
   const pillars = Array.isArray(eyeShen?.pillars) ? eyeShen.pillars : [];
   const targetIds = pillars.length > 0
@@ -106,7 +114,8 @@ function collectClassicalCitations(eyeShen, extraCitations = []) {
     if (!pair || seenPillars.has(pair.pillar_id)) continue;
     seenPillars.add(pair.pillar_id);
     const bookVi = pair.source_book_vi || "Cổ thư Nhân Tướng";
-    seenFamilies.add(normalizeBookFamily(bookVi));
+    const family = normalizeBookFamily(bookVi);
+    if (!familyIndex.has(family)) familyIndex.set(family, list.length);
     list.push({
       pillarId: pair.pillar_id,
       bookVi,
@@ -117,8 +126,18 @@ function collectClassicalCitations(eyeShen, extraCitations = []) {
   for (const extra of extraCitations) {
     const bookVi = String(extra?.bookVi || "").trim();
     const family = normalizeBookFamily(bookVi);
-    if (!bookVi || seenFamilies.has(family)) continue;
-    seenFamilies.add(family);
+    if (!bookVi) continue;
+    if (familyIndex.has(family)) {
+      const existing = list[familyIndex.get(family)];
+      if (existing && !existing.anchorZh && extra.anchorZh) {
+        existing.anchorZh = extra.anchorZh;
+        if (!existing.bookVi.includes(" · ") && bookVi.includes(" · ")) {
+          existing.bookVi = bookVi;
+        }
+      }
+      continue;
+    }
+    familyIndex.set(family, list.length);
     list.push({
       pillarId: extra.pillarId || "",
       bookVi,
@@ -159,7 +178,7 @@ function describeRatioBand(val, lo, hi, lowText, midText, highText) {
   return midText;
 }
 
-function buildSection1HinhKhoi(m18, faceResult, selfieDistorted, astFacts3d, extraCitations) {
+function buildSection1HinhKhoi(m18, faceResult, selfieDistorted, astFacts3d, contextFacts, extraCitations) {
   const paragraphs = [];
   const cues = [];
 
@@ -252,21 +271,26 @@ function buildSection1HinhKhoi(m18, faceResult, selfieDistorted, astFacts3d, ext
     if (upperLowerBits.length > 0) paragraphs.push(upperLowerBits.join(" "));
 
     const classicNotes = [];
+    let anyLandmarkReversed = false;
     const fieldChecks = [];
     if (m18.son_can && isNum(m18.son_can.depthRatio)) fieldChecks.push("face3d.son_can_depth_ratio");
     if (m18.go_ma_z && isNum(m18.go_ma_z.prominenceRatio)) fieldChecks.push("face3d.go_ma_z_prominence_ratio");
     if (m18.an_duong && isNum(m18.an_duong.widthRatio)) fieldChecks.push("face3d.an_duong_width_ratio");
     if (m18.thien_dinh && isNum(m18.thien_dinh.widthRatio)) fieldChecks.push("face3d.thien_dinh_width_ratio");
     for (const fieldName of fieldChecks) {
-      const card = findMatchingFace3dCard(fieldName, astFacts3d);
-      const note = card?.why_root_vi?.trim() || "";
+      const hit = findMatchingFace3dCard(fieldName, astFacts3d, contextFacts);
+      const note = hit?.card?.why_root_vi?.trim() || "";
       if (note && !classicNotes.includes(note)) {
         classicNotes.push(note);
-        extraCitations.push(...extractBookCitationsFromNote(card, "hinh_khoi_3d"));
+        if (hit.isReversed) anyLandmarkReversed = true;
+        extraCitations.push(...extractBookCitationsFromNote(hit.card, "hinh_khoi_3d"));
       }
     }
     if (classicNotes.length > 0) {
-      paragraphs.push(`Đối chiếu cổ học thực chứng: ${classicNotes.join(" ")}`);
+      const cautionTail = anyLandmarkReversed
+        ? " Lưu ý thận trọng: đang có dấu hiệu căng cơ, thiếu ngủ, áp lực hoặc ánh sáng chưa đều nên chỉ đọc như gợi ý bối cảnh tạm thời."
+        : "";
+      paragraphs.push(`Đối chiếu cổ học thực chứng: ${classicNotes.join(" ")}${cautionTail}`);
       cues.push(`Dẫn nguồn cổ thư (${classicNotes.length})`);
     }
   } else if (faceResult?.tamDinh) {
@@ -291,7 +315,7 @@ function buildSection1HinhKhoi(m18, faceResult, selfieDistorted, astFacts3d, ext
   };
 }
 
-function buildSection2NhanThan(eyeShen, m18, astFacts3d, extraCitations) {
+function buildSection2NhanThan(eyeShen, m18, astFacts3d, contextFacts, extraCitations) {
   const paragraphs = [];
   const cues = [];
 
@@ -334,11 +358,14 @@ function buildSection2NhanThan(eyeShen, m18, astFacts3d, extraCitations) {
   }
 
   if (isNum(m18?.con_nguoi_10?.gazeCenterScore)) {
-    const gazeCard = findMatchingFace3dCard("face3d.con_nguoi_gaze_score", astFacts3d);
-    const gazeNote = gazeCard?.why_root_vi?.trim() || "";
+    const gazeHit = findMatchingFace3dCard("face3d.con_nguoi_gaze_score", astFacts3d, contextFacts);
+    const gazeNote = gazeHit?.card?.why_root_vi?.trim() || "";
     if (gazeNote) {
-      paragraphs.push(`Đối chiếu cổ học về ánh nhìn 3D: ${gazeNote}`);
-      extraCitations.push(...extractBookCitationsFromNote(gazeCard, "nhan_than_4_tru"));
+      const cautionTail = gazeHit.isReversed
+        ? " (Lưu ý bối cảnh tạm thời: đang có nhiễu từ ánh sáng, căng cơ hoặc thiếu nghỉ nên không suy diễn thành nét cố định.)"
+        : "";
+      paragraphs.push(`Đối chiếu cổ học về ánh nhìn 3D: ${gazeNote}${cautionTail}`);
+      extraCitations.push(...extractBookCitationsFromNote(gazeHit.card, "nhan_than_4_tru"));
     }
   }
 
@@ -352,7 +379,7 @@ function buildSection2NhanThan(eyeShen, m18, astFacts3d, extraCitations) {
   };
 }
 
-function buildSection3KhiSac(m18, faceResult, posRppg, astFacts3d, eyeShen, extraCitations) {
+function buildSection3KhiSac(m18, faceResult, posRppg, astFacts3d, eyeShen, contextFacts, hierarchyAcknowledged, extraCitations) {
   const paragraphs = [];
   const cues = [];
 
@@ -393,55 +420,77 @@ function buildSection3KhiSac(m18, faceResult, posRppg, astFacts3d, eyeShen, extr
   }
 
   if (m18?.khi_sac_dong?.available === true && isNum(m18.khi_sac_dong.evennessScore)) {
-    const khiSacCard3d = findMatchingFace3dCard("face3d.khi_sac_evenness_score", astFacts3d);
+    const khiSacHit3d = findMatchingFace3dCard("face3d.khi_sac_evenness_score", astFacts3d, contextFacts);
     const khiSacFacts = {
+      ...contextFacts,
       khi_sac: {
         available: true,
         capture_mode: eyeShen?.mode === "multi_frame_dynamic" ? "multi_frame_dynamic" : "single_image_static",
-        hierarchy_acknowledged: true,
+        ...(hierarchyAcknowledged === true ? { hierarchy_acknowledged: true } : {}),
         lighting_evenness: Math.max(0, Math.min(1, m18.khi_sac_dong.evennessScore / 100)),
       },
     };
-    const handbookCard =
+    const handbookHit =
       findMatchingKhiSacCard("than_khi_duong_nhau_khisac", khiSacFacts) ||
       findMatchingKhiSacCard("nhip_khi_quang_hoc_va_ranh_gioi", khiSacFacts);
+    const handbookCard = handbookHit?.card || null;
+    const handbookReversed = Boolean(handbookHit?.isReversed);
     if (handbookCard) {
       extraCitations.push({
         pillarId: handbookCard.pillar_id || "khi_sac_sinh_luc",
         bookVi: handbookCard.source_book_vi || "Thái Thanh Thần Giám",
-        anchorZh: handbookCard.source_quote_zh || "",
+        anchorZh: handbookReversed ? "" : (handbookCard.source_quote_zh || ""),
         titleVi: "",
       });
     }
-    const note3d = khiSacCard3d?.why_root_vi?.trim() || "";
+    const note3d = khiSacHit3d?.card?.why_root_vi?.trim() || "";
     if (note3d) {
-      extraCitations.push(...extractBookCitationsFromNote(khiSacCard3d, "khi_sac_sinh_luc"));
+      extraCitations.push(...extractBookCitationsFromNote(khiSacHit3d.card, "khi_sac_sinh_luc"));
     }
-    if (note3d && handbookCard?.source_book_vi && handbookCard?.source_quote_zh) {
-      paragraphs.push(`Đối chiếu cổ học thực chứng (${handbookCard.source_book_vi}: “${handbookCard.source_quote_zh}”): ${note3d}`);
+    const caution3dTail = khiSacHit3d?.isReversed
+      ? " (Lưu ý bối cảnh: ánh sáng, độ cân xứng hoặc giấc ngủ/áp lực hiện tại có thể ảnh hưởng sắc diện tạm thời.)"
+      : "";
+    if (note3d && handbookCard?.source_book_vi) {
+      if (!handbookReversed && handbookCard.source_quote_zh) {
+        paragraphs.push(`Đối chiếu cổ học thực chứng (${handbookCard.source_book_vi}: “${handbookCard.source_quote_zh}”): ${note3d}${caution3dTail}`);
+      } else {
+        const reversedNote = handbookCard.reversed_statement_vi ? ` ${handbookCard.reversed_statement_vi}` : "";
+        paragraphs.push(`Đối chiếu thận trọng (${handbookCard.source_book_vi}): ${note3d}${caution3dTail}${reversedNote}`);
+      }
       cues.push("Dẫn nguồn cổ thư (1)");
     } else if (note3d) {
-      paragraphs.push(`Đối chiếu cổ học thực chứng: ${note3d}`);
+      paragraphs.push(`Đối chiếu cổ học thực chứng: ${note3d}${caution3dTail}`);
       cues.push("Dẫn nguồn cổ thư (1)");
-    } else if (handbookCard?.source_book_vi && handbookCard?.source_quote_zh) {
-      paragraphs.push(`Đối chiếu cổ học thực chứng (${handbookCard.source_book_vi}: “${handbookCard.source_quote_zh}”): ${handbookCard.why_root_vi || ""}`.trim());
+    } else if (handbookCard?.source_book_vi) {
+      if (!handbookReversed && handbookCard.source_quote_zh) {
+        paragraphs.push(`Đối chiếu cổ học thực chứng (${handbookCard.source_book_vi}: “${handbookCard.source_quote_zh}”): ${handbookCard.why_root_vi || ""}`.trim());
+      } else {
+        paragraphs.push(`Đối chiếu thận trọng (${handbookCard.source_book_vi}): ${handbookCard.reversed_statement_vi || handbookCard.why_root_vi || ""}`.trim());
+      }
       cues.push("Dẫn nguồn cổ thư (1)");
     }
-  } else if (faceResult?.lighting) {
-    const handbookCard = findMatchingKhiSacCard("nhip_khi_quang_hoc_va_ranh_gioi", {
+  } else if ((!m18?.khi_sac_dong || m18.khi_sac_dong.available !== false) && faceResult?.lighting && faceResult.lighting.available !== false && isNum(faceResult.lighting.brightness)) {
+    const handbookHit = findMatchingKhiSacCard("nhip_khi_quang_hoc_va_ranh_gioi", {
+      ...contextFacts,
       khi_sac: {
         available: true,
         capture_mode: "single_image_static",
       },
     });
-    if (handbookCard?.source_book_vi && handbookCard?.source_quote_zh) {
+    const handbookCard = handbookHit?.card || null;
+    if (handbookCard?.source_book_vi) {
+      const handbookReversed = Boolean(handbookHit?.isReversed);
       extraCitations.push({
         pillarId: handbookCard.pillar_id || "khi_sac_sinh_luc",
         bookVi: handbookCard.source_book_vi,
-        anchorZh: handbookCard.source_quote_zh,
+        anchorZh: handbookReversed ? "" : (handbookCard.source_quote_zh || ""),
         titleVi: "",
       });
-      paragraphs.push(`Đối chiếu cổ học thực chứng (${handbookCard.source_book_vi}: “${handbookCard.source_quote_zh}”): ${handbookCard.why_root_vi || ""}`.trim());
+      if (!handbookReversed && handbookCard.source_quote_zh) {
+        paragraphs.push(`Đối chiếu cổ học thực chứng (${handbookCard.source_book_vi}: “${handbookCard.source_quote_zh}”): ${handbookCard.why_root_vi || ""}`.trim());
+      } else {
+        paragraphs.push(`Đối chiếu thận trọng (${handbookCard.source_book_vi}): ${handbookCard.reversed_statement_vi || handbookCard.why_root_vi || ""}`.trim());
+      }
       cues.push("Dẫn nguồn cổ thư (1)");
     }
   }
@@ -623,12 +672,16 @@ export function buildDeepPortrait0069(input = {}) {
   const selfieDistorted = Boolean(faceResult?.nguNhac?.selfieDistorted);
 
   const astFacts3d = m18 && typeof m18 === "object" ? toAstFacts3d(m18) : null;
+  const contextFacts = {
+    ...(isNum(safe.sleepHours) ? { sleepHours: safe.sleepHours } : {}),
+    ...(isNum(safe.stressLevel) ? { stressLevel: safe.stressLevel } : {}),
+  };
   const extraCitations = [];
 
   const sections = [
-    buildSection1HinhKhoi(m18, faceResult, selfieDistorted, astFacts3d, extraCitations),
-    buildSection2NhanThan(eyeShen, m18, astFacts3d, extraCitations),
-    buildSection3KhiSac(m18, faceResult, posRppg, astFacts3d, eyeShen, extraCitations),
+    buildSection1HinhKhoi(m18, faceResult, selfieDistorted, astFacts3d, contextFacts, extraCitations),
+    buildSection2NhanThan(eyeShen, m18, astFacts3d, contextFacts, extraCitations),
+    buildSection3KhiSac(m18, faceResult, posRppg, astFacts3d, eyeShen, contextFacts, safe.hierarchyAcknowledged === true, extraCitations),
     buildSection4TayVaThanhAm(hand3d, palmResult, safe.voiceMetrics || null, safe.voiceTone || "", safe.breathRatePerMin ?? null),
     buildSection5NhipSong({
       sleepHours: safe.sleepHours ?? null,
