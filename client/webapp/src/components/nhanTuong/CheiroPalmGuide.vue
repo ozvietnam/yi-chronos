@@ -273,7 +273,7 @@ function pickType(value) {
 
     <div class="cg-science-box">
       <p>
-        <strong>Đối chiếu giải phẫu (Galton 1892, Chương I):</strong> Đường chỉ tay chỉ là <em>nếp gấp cơ học của da</em>
+        <strong>Đối chiếu giải phẫu (<a href="/api/library/restored-books/nhan-tuong-tay-phuong-cheiro-galton/export-pdf" target="_blank" rel="noopener noreferrer" class="cg-src-link">Galton 1892, Chương I</a>):</strong> Đường chỉ tay chỉ là <em>nếp gấp cơ học của da</em>
         (xuất hiện nơi bàn tay gập nhiều nhất), khác hẳn đường vân sinh trắc đầu ngón. Độ dài đường <strong>Sinh đạo</strong>
         tuyệt đối không đo tuổi thọ, bệnh tật hay tai họa.
       </p>
@@ -455,5 +455,10 @@ function pickType(value) {
   font-size: 0.72rem;
   line-height: 1.35;
   color: var(--read-jade-soft, #9ecbb3);
+}
+.cg-src-link {
+  color: var(--read-accent, #e8be5a);
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 </style>

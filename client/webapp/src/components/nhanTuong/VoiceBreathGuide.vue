@@ -102,7 +102,7 @@ onBeforeUnmount(() => {
             Gợi ý dịu giọng: kết quả vừa đo hơi ngắn ở cuối câu — thử 2–3 vòng để dư âm vững và êm hơn.
           </template>
           <template v-else>
-            Theo Băng Giám ch.6 (lực phát &amp; dư âm lắng): thở chậm giúp giọng sáng rõ trước khi nói chuyện quan trọng.
+            Theo <a href="/api/library/restored-books/nhan-tuong-bang-giam-tam-tuong-tuan-tu/export-pdf" target="_blank" rel="noopener noreferrer" class="vb-src-link">Băng Giám ch.6</a> (lực phát &amp; dư âm lắng): thở chậm giúp giọng sáng rõ trước khi nói chuyện quan trọng.
           </template>
         </p>
       </div>
@@ -390,5 +390,10 @@ onBeforeUnmount(() => {
 .vb-status {
   font-size: 0.74rem;
   color: var(--read-text-dim, #bfa98b);
+}
+.vb-src-link {
+  color: var(--read-accent, #e8be5a);
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 </style>

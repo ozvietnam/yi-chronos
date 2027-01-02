@@ -3,6 +3,7 @@ import { createApp, nextTick } from "vue";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import VoiceReadingPrompts from "./VoiceReadingPrompts.vue";
+import { PDF_CATALOG } from "./pdfCatalog.js";
 
 describe("VoiceReadingPrompts", () => {
   it("hiện sẵn 60 gợi ý câu đọc 5 giây kèm sơ đồ nhịp SVG và đổi nội dung khi chọn", async () => {
@@ -390,5 +391,39 @@ describe("VoiceReadingPrompts", () => {
     ]) {
       expect(src).not.toContain(bad);
     }
+  });
+
+  it("gắn đủ 58/58 liên kết PDF sách gốc cho các câu đọc cổ học (bỏ qua 2 câu chào mở đầu)", async () => {
+    const validIds = new Set(PDF_CATALOG.map((b) => b.id));
+    const host = document.createElement("div");
+    document.body.appendChild(host);
+    const app = createApp(VoiceReadingPrompts);
+    app.mount(host);
+    await nextTick();
+
+    const buttons = [...host.querySelectorAll("button.vrp-chip")];
+    expect(buttons).toHaveLength(60);
+    expect(host.querySelector("a.vrp-pdf-link")).toBeNull();
+    buttons[1].click();
+    await nextTick();
+    expect(host.querySelector("a.vrp-pdf-link")).toBeNull();
+
+    let linkedCount = 0;
+    for (let i = 2; i < buttons.length; i += 1) {
+      buttons[i].click();
+      await nextTick();
+      const link = host.querySelector("a.vrp-pdf-link");
+      expect(link, `thiếu link PDF ở câu #${i}`).not.toBeNull();
+      const href = link.getAttribute("href") || "";
+      const match = href.match(/^\/api\/library\/restored-books\/([a-z0-9-]+)\/export-pdf$/);
+      expect(match, `href sai ở câu #${i}: ${href}`).not.toBeNull();
+      expect(validIds.has(match[1]), `id không có trong PDF_CATALOG ở câu #${i}: ${match[1]}`).toBe(true);
+      expect(link.getAttribute("target")).toBe("_blank");
+      expect(link.getAttribute("rel")).toBe("noopener noreferrer");
+      linkedCount += 1;
+    }
+    expect(linkedCount).toBe(58);
+    app.unmount();
+    host.remove();
   });
 });

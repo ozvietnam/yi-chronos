@@ -47,6 +47,9 @@ describe("WhorlOddsExplorer", () => {
     expect(src).not.toMatch(/#6366f1|#8b5cf6|#a855f7|#7c3aed|#c4b5fd/);
     expect(src).toContain("min-height: 44px;");
     expect(src).toContain("prefers-reduced-motion: reduce");
+    const pdfLink = host.querySelector('a.woe-src-link[href="/api/library/restored-books/nhan-tuong-tay-phuong-cheiro-galton/export-pdf"]');
+    expect(pdfLink?.getAttribute("target")).toBe("_blank");
+    expect(pdfLink?.getAttribute("rel")).toBe("noopener noreferrer");
 
     app.unmount();
     host.remove();

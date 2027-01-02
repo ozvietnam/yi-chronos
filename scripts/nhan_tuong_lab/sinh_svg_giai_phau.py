@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT_DIR = ROOT / "docs" / "nghien-cuu-nhan-tuong" / "hinh"
 
 FORBIDDEN_PURPLE = ("#6366f1", "#8b5cf6", "#a855f7", "#7c3aed", "#c4b5fd")
-FORBIDDEN_TOKENS = ("t_now", "t_0", "Iron Rule", "Zero-Storage", "PII", "ADR-", "PUBLIC-DOMAIN", "A/L/W")
+FORBIDDEN_TOKENS = ("t_now", "t_0", "Iron Rule", "Zero-Storage", "PII", "ADR-", "PUBLIC-DOMAIN", "A/L/W", "Cheirognomy", "Cheiromancy", "FACS")
 
 PALETTE = {
     "bg": "#f5eee0",
@@ -154,8 +154,8 @@ def build_long_ban_tay_svg() -> str:
     <text x="14" y="54" font-family="sans-serif" font-size="10.8" fill="{PALETTE['vermilion']}" font-weight="600">• Tâm đạo (Heart): biểu trưng tình cảm &amp; gắn kết</text>
     <text x="14" y="80" font-family="sans-serif" font-size="10.8" fill="{PALETTE['jade']}" font-weight="600">• Trí đạo (Head): biểu trưng cách suy nghĩ &amp; chú ý</text>
     <text x="14" y="106" font-family="sans-serif" font-size="10.8" fill="{PALETTE['gold']}" font-weight="600">• Sinh đạo (Life): KHÔNG đo tuổi thọ tuyệt đối</text>
-    <text x="14" y="132" font-family="sans-serif" font-size="10.8" fill="{PALETTE['ink']}">• 7 dáng tay (Cheirognomy): Elementary, Square,</text>
-    <text x="22" y="149" font-family="sans-serif" font-size="10.8" fill="{PALETTE['ink']}">Spatulate, Philosophic, Conic, Psychic, Mixed.</text>
+    <text x="14" y="132" font-family="sans-serif" font-size="10.8" fill="{PALETTE['ink']}">• 7 dáng bàn tay: Thực tiễn, Vuông, Mái chèo,</text>
+    <text x="22" y="149" font-family="sans-serif" font-size="10.8" fill="{PALETTE['ink']}">Triết lý, Thon, Mảnh, Hỗn hợp.</text>
     <text x="14" y="178" font-family="sans-serif" font-size="9.4" fill="{PALETTE['ink_soft']}">Nguồn công cộng: archive.org/details/cheiroslanguageo00hamo</text>
 
     <rect x="0" y="216" width="374" height="126" fill="{PALETTE['jade_soft']}" stroke="{PALETTE['jade']}" stroke-width="1.2" rx="8"/>
