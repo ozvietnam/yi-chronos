@@ -1,5 +1,5 @@
 <script setup>
-/** Trọn bộ 63 Định Lý Gốc Trung Đạo theo Khuôn 5 Tầng (`decisions/0052`, `0054`).
+/** Trọn bộ Định Lý Gốc Trung Đạo theo Khuôn 5 Tầng (tải động từ API, `decisions/0052`, `0054`, `0058`).
  * Mặc định đóng gọn trên giao diện, chỉ tải dữ liệu tĩnh khi người đọc bấm mở.
  * Hỗ trợ lọc nhanh theo nhãn môn (`item.mon || 'Tử Vi'`) khi danh sách đa môn.
  */
@@ -76,10 +76,10 @@ async function khiMo(e) {
 <template>
   <details class="dlg-drawer" @toggle="khiMo">
     <summary class="dlg-summary">
-      Vì sao mọi việc trong đời thường đi thành cặp? · {{ danhSach.length || 63 }} quy luật gốc
+      Vì sao mọi việc trong đời thường đi thành cặp? · {{ danhSach.length ? `${danhSach.length} quy luật gốc` : 'bộ quy luật gốc' }}
     </summary>
     <div class="dlg-body">
-      <p v-if="dangTai" class="dlg-note">Đang mở 63 quy luật gốc…</p>
+      <p v-if="dangTai" class="dlg-note">Đang mở bộ quy luật gốc…</p>
       <p v-else-if="loi" class="dlg-err">{{ loi }}</p>
       <template v-else-if="danhSach.length">
         <div v-if="hienBoLoc" class="dlg-filters" role="group" aria-label="Lọc theo môn">

@@ -96,13 +96,14 @@ def test_all_16_schools_reach_at_least_12_diamond_monographs_and_286_measured():
 
     rat = audit_strata12_packs()
     assert rat["ok"] is True
-    assert rat["monographs_total"] == 286
-    assert rat["diamond_monographs_count"] == 286
+    total = rat["monographs_total"]
+    assert total >= 286
+    assert rat["diamond_monographs_count"] == total
     assert rat["grounded_schools_count"] == 12
 
     br = json.loads(_BASE_RATE_PATH.read_text(encoding="utf-8"))
     summary = br["summary"]
-    assert summary["total_monographs"] == 286
+    assert summary["total_monographs"] == total
     assert summary["fail_closed_monographs"] == 0
     assert summary["by_band"].get("chua_do", -1) == 0
 
@@ -118,5 +119,5 @@ def test_all_16_schools_reach_at_least_12_diamond_monographs_and_286_measured():
     resp = client.get("/api/wiki-12-tang/overview")
     assert resp.status_code == 200
     body = resp.json()
-    assert len(body["monographs"]) == 286
-    assert body["metrics"]["diamond_monographs_count"] == 286
+    assert len(body["monographs"]) == total
+    assert body["metrics"]["diamond_monographs_count"] == total

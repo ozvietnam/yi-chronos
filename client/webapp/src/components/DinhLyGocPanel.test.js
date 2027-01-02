@@ -41,7 +41,8 @@ describe('DinhLyGocPanel (decisions/0052)', () => {
     const drawer = el.querySelector('.dlg-drawer')
     expect(drawer.open).toBe(false)
     expect(fetchSpy).not.toHaveBeenCalled()
-    expect(drawer.querySelector('.dlg-summary').textContent).toContain('63 quy luật gốc')
+    expect(drawer.querySelector('.dlg-summary').textContent).toContain('bộ quy luật gốc')
+    expect(drawer.querySelector('.dlg-summary').textContent).not.toContain('63 quy luật gốc')
 
     drawer.open = true
     drawer.dispatchEvent(new Event('toggle'))
@@ -200,5 +201,33 @@ describe('DinhLyGocPanel (decisions/0052)', () => {
     expect(el.querySelectorAll('.dlg-card').length).toBe(3)
     expect(el.querySelector('.dlg-mon-tag').textContent).toBe('Tử Vi')
     expect(chips.map((c) => c.getAttribute('aria-pressed'))).toEqual(['true', 'false', 'false', 'false'])
+  })
+
+  it('hiển thị số lượng động sau khi tải 128 quy luật gốc và không hiện số cứng khi đang mở', async () => {
+    let giaiPhong
+    const fetchSpy = vi.fn(() => new Promise((resolve) => {
+      giaiPhong = resolve
+    }))
+    vi.stubGlobal('fetch', fetchSpy)
+
+    const el = dung()
+    const drawer = el.querySelector('.dlg-drawer')
+    expect(drawer.querySelector('.dlg-summary').textContent).toContain('bộ quy luật gốc')
+
+    drawer.open = true
+    drawer.dispatchEvent(new Event('toggle'))
+    await vi.waitFor(() => expect(el.querySelector('.dlg-note')?.textContent).toContain('Đang mở bộ quy luật gốc…'))
+    expect(el.querySelector('.dlg-note').textContent).not.toContain('63')
+
+    const mau128 = Array.from({ length: 128 }, (_, i) => ({
+      ...MAU_API.dinh_ly[0],
+      id: `dl_${i + 1}`,
+      ten: `Quy luật ${i + 1}`,
+    }))
+    giaiPhong(new Response(JSON.stringify({ status: 'ok', dinh_ly: mau128 }), { status: 200 }))
+
+    await vi.waitFor(() => expect(el.querySelectorAll('.dlg-card').length).toBe(128))
+    expect(drawer.querySelector('.dlg-summary').textContent).toContain('128 quy luật gốc')
+    expect(drawer.querySelector('.dlg-summary').textContent).not.toContain('bộ quy luật gốc')
   })
 })
