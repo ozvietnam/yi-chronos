@@ -80,3 +80,34 @@ def test_phe_menh_error_returns_http_503(monkeypatch):
     r = client.post("/api/tu-vi/analyze/phe_menh", json={"birth_datetime_local": "1990-05-15T10:30:00", "gender": "nam"})
     assert r.status_code == 503
     assert "internal provider quota error" not in r.text
+
+
+def test_cung_reading_sanitizer_replaces_no_boc_keys_and_values():
+    """Đổi khóa và chuỗi 'Nô Bộc' -> 'Cộng sự' (NFD, ALL-CAPS, lũy đẳng) ở biên HTTP cung_reading."""
+    import unicodedata
+
+    sample = {
+        "status": "ok",
+        "kind": "cung_reading",
+        "palaces": {
+            "Nô Bộc": {
+                "note": "chủ thê tử nô bộc và NÔ BỘC",
+                "nfd": unicodedata.normalize("NFD", "cung Nô Bộc"),
+                "keep": "xnô bộc và nô bộcy",
+                "q1_passages": [{"source": "Q1 Phú Nô Bộc"}],
+            }
+        },
+    }
+    clean = _sanitize_cung_reading_public(sample)
+    assert "Nô Bộc" not in clean["palaces"]
+    assert "Cộng sự" in clean["palaces"]
+    nb = clean["palaces"]["Cộng sự"]
+    assert nb["note"] == "chủ thê tử Cộng sự và CỘNG SỰ"
+    assert nb["nfd"] == "cung Cộng sự"
+    assert nb["keep"] == "xnô bộc và nô bộcy"
+    assert nb["q1_passages"][0]["source"] == "Quyển 1 Phú Cộng sự"
+    assert _sanitize_cung_reading_public(clean) == clean
+    # Nhanh & tuyến tính với chuỗi dài
+    t0 = time.perf_counter()
+    assert "nô bộc" not in _clean_cung_reading_str("Nô Bộc " * 5000).lower()
+    assert (time.perf_counter() - t0) < 0.05
