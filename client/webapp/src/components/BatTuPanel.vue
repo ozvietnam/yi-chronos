@@ -452,14 +452,40 @@ watch(() => activePerson.value?.person_key || "", () => {
   tang7Open.value = false;
 });
 
+const activeSolarLocation = computed(() => {
+  const loc = activeBirthLocation();
+  const p = activePerson.value || {};
+  const profBirth = birthMinuteKey(p.birth_datetime_local);
+  const curBirth = birthMinuteKey(inputBirth.value);
+  if (profBirth && curBirth && profBirth !== curBirth) {
+    return { birthProvince: "", birthLongitude: null };
+  }
+  const selectedProv = normalizeBirthProvince(selectedBirthProvince.value);
+  if (selectedProv) {
+    const sameProvince = loc.birthProvince && selectedProv === loc.birthProvince;
+    return {
+      birthProvince: selectedProv,
+      birthLongitude: sameProvince ? loc.birthLongitude : null,
+    };
+  }
+  return {
+    birthProvince: loc.birthProvince || "",
+    birthLongitude: loc.birthLongitude,
+  };
+});
+
 const tang7SelfProfile = computed(() => {
   const birth = String(inputBirth.value || "").trim();
   if (!birth) return null;
   const rawGender = String(inputGender.value || "").normalize("NFC").trim().toLowerCase();
   const gender = TANG7_GENDER_MAP[rawGender];
-  return gender
+  const profile = gender
     ? { birth_datetime_local: birth, gender, timezone: inputTimezone.value }
     : { birth_datetime_local: birth, timezone: inputTimezone.value };
+  const { birthProvince, birthLongitude } = activeSolarLocation.value;
+  if (birthProvince) profile.birth_province = birthProvince;
+  if (birthLongitude !== null) profile.birth_longitude = birthLongitude;
+  return profile;
 });
 
 const tang7Companions = computed(() => {
@@ -487,6 +513,10 @@ const tang7Companions = computed(() => {
     const rawGender = String(person.gender || "").normalize("NFC").trim().toLowerCase();
     const gender = TANG7_GENDER_MAP[rawGender];
     if (gender) item.gender = gender;
+    const birthProvince = normalizeBirthProvince(person.birth_province || person.birth_place || "");
+    if (birthProvince) item.birth_province = birthProvince;
+    const birthLongitude = normalizeBirthLongitude(person.birth_longitude);
+    if (birthLongitude !== null) item.birth_longitude = birthLongitude;
     out.push(item);
     if (out.length >= TANG7_MAX_COMPANIONS) break;
   }
@@ -780,28 +810,36 @@ const THAP_THAN_COLOR = {
 
 // ── Actions ──────────────────────────────────────────────────────────────────
 
+function birthMinuteKey(raw) {
+  return typeof raw === "string" ? raw.trim().replace(" ", "T").slice(0, 16) : "";
+}
+
+function normalizeBirthProvince(raw) {
+  return typeof raw === "string" ? raw.trim().slice(0, 80) : "";
+}
+
+function normalizeBirthLongitude(raw) {
+  if (raw === null || raw === undefined || typeof raw === "boolean") return null;
+  let numLon = Number.NaN;
+  if (typeof raw === "number") {
+    numLon = raw;
+  } else if (typeof raw === "string") {
+    const trimmed = raw.trim();
+    if (trimmed) numLon = Number(trimmed);
+  }
+  if (!Number.isFinite(numLon) || numLon < -180 || numLon > 180) return null;
+  return numLon === 0 ? 0 : numLon;
+}
+
 function activeBirthLocation() {
   const p = activePerson.value || {};
-  const profBirth = typeof p.birth_datetime_local === "string"
-    ? p.birth_datetime_local.trim().replace(" ", "T").slice(0, 16)
-    : "";
-  const curBirth = typeof inputBirth.value === "string"
-    ? inputBirth.value.trim().replace(" ", "T").slice(0, 16)
-    : "";
+  const profBirth = birthMinuteKey(p.birth_datetime_local);
+  const curBirth = birthMinuteKey(inputBirth.value);
   if (!profBirth || !curBirth || profBirth !== curBirth) {
     return { birthProvince: null, birthLongitude: null };
   }
-  const rawProv = p.birth_province || p.birth_place || "";
-  const birthProvince = typeof rawProv === "string" && rawProv.trim() ? rawProv.trim() : null;
-  const rawLon = p.birth_longitude;
-  let numLon = Number.NaN;
-  if (typeof rawLon === "number") {
-    numLon = rawLon;
-  } else if (typeof rawLon === "string") {
-    const trimmed = rawLon.trim();
-    if (trimmed) numLon = Number(trimmed);
-  }
-  const birthLongitude = Number.isFinite(numLon) && numLon >= -180 && numLon <= 180 ? numLon : null;
+  const birthProvince = normalizeBirthProvince(p.birth_province || p.birth_place || "") || null;
+  const birthLongitude = normalizeBirthLongitude(p.birth_longitude);
   return { birthProvince, birthLongitude };
 }
 
@@ -2055,6 +2093,8 @@ const doiGio1943Note = computed(() => {
           :birth-datetime-local="inputBirth"
           :gender="inputGender"
           :timezone="inputTimezone"
+          :birth-province="activeSolarLocation.birthProvince"
+          :birth-longitude="activeSolarLocation.birthLongitude"
         />
 
         <details

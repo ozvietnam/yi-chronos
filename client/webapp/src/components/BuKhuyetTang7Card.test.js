@@ -849,6 +849,66 @@ describe("BuKhuyetTang7Card (Bee 37, decisions/0063)", () => {
     expect(host.querySelector('[data-test="bkt7-saved-badge"]')?.textContent).toContain("✓ Đã lưu vào hồ sơ");
   });
 
+  it("đổi birth_longitude (kể cả 0°) hoặc birth_province trên selfProfile/companions → xóa fetchedSummary cũ và refetch sạch (Bee 59)", async () => {
+    const sentBodies = [];
+    let resolveZero;
+    const pendingZero = new Promise((resolve) => {
+      resolveZero = resolve;
+    });
+
+    vi.spyOn(globalThis, "fetch").mockImplementation((_url, opts) => {
+      const body = JSON.parse(opts.body || "{}");
+      sentBodies.push(body);
+      if (body.self_profile?.birth_longitude === 0) return pendingZero;
+      return Promise.resolve(
+        makeResponse({
+          jsonImpl: async () => ({
+            ...SAMPLE_SUMMARY,
+            overall_note: `Tổng hợp kinh độ ${body.self_profile?.birth_longitude}.`,
+          }),
+        }),
+      );
+    });
+
+    const { defineComponent, h, reactive } = await import("vue");
+    const state = reactive({
+      selfProfile: { birth_datetime_local: "1988-03-12T06:15:00", gender: "nam", birth_province: "Hà Nội", birth_longitude: 105.85 },
+      companions: [{ relation: "spouse", birth_datetime_local: "1992-07-24T14:30:00", gender: "nữ", birth_longitude: 103.02 }],
+    });
+    const host = document.createElement("div");
+    document.body.appendChild(host);
+    const app = createApp(defineComponent({ render: () => h(BuKhuyetTang7Card, { ...state }) }));
+    app.mount(host);
+    mountedApps.push({ app, host });
+
+    await flush();
+    expect(sentBodies).toHaveLength(1);
+    expect(sentBodies[0].self_profile.birth_longitude).toBe(105.85);
+    expect(sentBodies[0].companions[0].birth_longitude).toBe(103.02);
+    expect(host.querySelector('[data-test="bkt7-overall-note"]')?.textContent).toContain("105.85");
+
+    // Đổi sang 0° → xóa ngay note cũ và gửi đúng số 0
+    state.selfProfile = { ...state.selfProfile, birth_province: "London", birth_longitude: 0 };
+    state.companions = [{ ...state.companions[0], birth_longitude: 0 }];
+    await flush(2);
+    expect(sentBodies).toHaveLength(2);
+    expect(sentBodies[1].self_profile.birth_longitude).toBe(0);
+    expect(sentBodies[1].companions[0].birth_longitude).toBe(0);
+    expect(host.querySelector('[data-test="bkt7-loading"]')).not.toBeNull();
+    expect(host.querySelector('[data-test="bkt7-overall-note"]')).toBeNull();
+
+    resolveZero(
+      makeResponse({
+        jsonImpl: async () => ({
+          ...SAMPLE_SUMMARY,
+          overall_note: "Tổng hợp kinh độ 0.",
+        }),
+      }),
+    );
+    await flush();
+    expect(host.querySelector('[data-test="bkt7-overall-note"]')?.textContent).toContain("Tổng hợp kinh độ 0.");
+  });
+
   it("tuân thủ tuyệt đối chuẩn 0062/0063: token --read-*, 0 màu thô, 0 tím AI, 0 !important, 0 new RegExp, 0 v-html, 0 mã thô/CJK", () => {
     const src = fs.readFileSync(path.join(__dirname, "BuKhuyetTang7Card.vue"), "utf8");
     expect(src).not.toMatch(/#[0-9a-fA-F]{3,8}\b|\brgba?\s*\(|\bhsla?\s*\(/);

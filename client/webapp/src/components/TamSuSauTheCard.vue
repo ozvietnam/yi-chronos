@@ -23,6 +23,8 @@ const props = defineProps({
   asOfIso: { type: String, default: "" },
   referenceYear: { type: Number, default: null },
   timezone: { type: String, default: "Asia/Ho_Chi_Minh" },
+  birthProvince: { type: String, default: "" },
+  birthLongitude: { type: [Number, String], default: null },
 });
 
 const DEFAULT_CARDS = Object.freeze([
@@ -193,6 +195,19 @@ function abortController(ctrl) {
   }
 }
 
+const tinhSinh = computed(() =>
+  typeof props.birthProvince === "string" ? props.birthProvince.trim().slice(0, 80) : "",
+);
+
+const kinhDoSinh = computed(() => {
+  const raw = props.birthLongitude;
+  if (raw === null || raw === undefined || typeof raw === "boolean") return null;
+  if (typeof raw === "string" && !raw.trim()) return null;
+  const n = Number(raw);
+  if (!Number.isFinite(n) || n < -180 || n > 180) return null;
+  return n === 0 ? 0 : n;
+});
+
 function buildPayload(cardId) {
   const tz = String(props.timezone || "").trim() || "Asia/Ho_Chi_Minh";
   const body = { card_id: cardId, timezone: tz };
@@ -206,6 +221,8 @@ function buildPayload(cardId) {
   if (fullName) body.full_birth_name = fullName;
   if (curName) body.current_name = curName;
   if (asOf) body.as_of_iso = asOf;
+  if (tinhSinh.value) body.birth_province = tinhSinh.value;
+  if (kinhDoSinh.value !== null) body.birth_longitude = kinhDoSinh.value;
   if (
     typeof props.referenceYear === "number"
     && Number.isInteger(props.referenceYear)
@@ -505,6 +522,8 @@ watch(
     props.asOfIso,
     props.referenceYear,
     props.timezone,
+    tinhSinh.value,
+    kinhDoSinh.value,
   ],
   (nextVals, prevVals) => {
     const changed = nextVals.some((val, idx) => val !== prevVals?.[idx]);
