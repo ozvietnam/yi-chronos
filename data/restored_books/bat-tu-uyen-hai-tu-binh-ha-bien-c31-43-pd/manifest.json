@@ -1,0 +1,26 @@
+{
+  "book_id": "bat-tu-uyen-hai-tu-binh-ha-bien-c31-43-pd",
+  "title_vi": "Uyên Hải Tử Bình · Hạ Biên Bích Uyên Phú, Độc Bộ Tứ–Ngũ Ngôn & Hội Yếu Mệnh Thư",
+  "title_orig": "Uyên Hải Tử Bình · Hạ Biên Bích Uyên Phú, Tứ Ngôn Ngũ Ngôn Độc Bộ và Hội Yếu Mệnh Thư",
+  "author": "Từ Tử Bình · Từ Đại Thăng · Vương Thuyên (Tống–Minh)",
+  "year": "Tống–Minh (Minh hợp đính Uyên Hải–Uyên Nguyên)",
+  "subject": "bat_tu",
+  "school": "bat_tu",
+  "language": "vi",
+  "lang": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "extractor": "lop_chu",
+  "is_reference_stub": false,
+  "source_url": "https://zh.wikisource.org/wiki/%E6%B7%B5%E6%B5%B7%E5%AD%90%E5%B9%B3",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 32595,
+  "notes_vi": "Biên khảo và hệ thống hóa trọn vẹn phần Hạ biên Uyên Hải Tử Bình gồm mười bảy thiên phú ca luận từ Bích Uyên Phú, Tạo Vi Luận, Nhân Giám Luận, Ái Tăng Phú, Vạn Kim Phú, Khiết Yếu Tiệp Trì Huyền Diệu Quyết, Uyên Nguyên Tập Thuyết, Tử Bình Bách Chương Luận Khoa Giáp Ca, hai lớp truyền bản Tứ Ngôn Độc Bộ, Thân Nhược Luận, Khí Mệnh Tòng Sát Luận, Ngũ Ngôn Độc Bộ, Ngũ Hành Sinh Khắc Phú, Lạc Lục Tử Tiêu Tức Phú, Luận Bát Tự Toát Yếu Pháp, Cách Cục Sinh Tử Dẫn Dụng tới bài kết Hội Yếu Mệnh Thư Thuyết trên tổng tám trăm năm mươi ba dòng văn bản gốc."
+}
