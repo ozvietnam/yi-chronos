@@ -4029,8 +4029,9 @@ describe("BatTuPanel: năm mục đời sống", () => {
       const note = h.querySelector('[data-test="battu-bao-menh-pdf-location-note"]');
       expect(note).not.toBeNull();
       expect(note.textContent?.trim()).toBe(
-        "Lưu ý: bản PDF hiện tính theo giờ chuẩn, chưa hiệu chỉnh giờ mặt trời thật / miền theo nơi sinh đã chọn.",
+        "Lưu ý: Báo Mệnh PDF đã áp giờ mặt trời thật cho Tứ Trụ theo nơi sinh (riêng phần Hà Lạc trong PDF hiện tính theo giờ đồng hồ múi giờ đã chọn).",
       );
+      expect(note.textContent).not.toContain("chưa hiệu chỉnh");
 
       // 3. Đang tải PDF rồi bấm reset() -> abort + ẩn nút + ẩn chú thích + chặn stale blob
       h.querySelector('[data-test="battu-bao-menh-pdf-btn"]').click();
@@ -4064,6 +4065,130 @@ describe("BatTuPanel: năm mục đời sống", () => {
       expect(createObjectURL).not.toHaveBeenCalled();
       expect(canhBao, canhBao.join("\n")).toEqual([]);
     } finally {
+      URL.createObjectURL = origCreateObjectURL;
+      URL.revokeObjectURL = origRevokeObjectURL;
+      activePerson.value = origPerson;
+      if (!unmounted) a.unmount();
+      h.remove();
+      globalThis.fetch = prevFetch;
+    }
+  });
+
+  it("nối birth_province/birth_longitude từ activePerson lên /api/bat-tu/luan-giai & /api/bat-tu/bao-menh-pdf, dọn timer thu hồi URL khi unmount và tôn trọng prefers-reduced-motion (Bee 57)", async () => {
+    const prevFetch = globalThis.fetch;
+    const origCreateObjectURL = URL.createObjectURL;
+    const origRevokeObjectURL = URL.revokeObjectURL;
+    const origCreateElement = document.createElement.bind(document);
+    const createObjectURL = vi.fn(() => "blob:mock-solar-pdf");
+    const revokeObjectURL = vi.fn();
+    URL.createObjectURL = createObjectURL;
+    URL.revokeObjectURL = revokeObjectURL;
+
+    const createElementSpy = vi.spyOn(document, "createElement").mockImplementation((tag, opts) => {
+      const el = origCreateElement(tag, opts);
+      if (String(tag).toLowerCase() === "a") {
+        vi.spyOn(el, "click").mockImplementation(() => {});
+      }
+      return el;
+    });
+
+    const luanGiaiBodies = [];
+    const pdfBodies = [];
+    vi.stubGlobal("fetch", vi.fn(async (url, opt = {}) => {
+      const u = String(url);
+      if (u.endsWith("/api/bat-tu/luan-giai")) {
+        luanGiaiBodies.push(JSON.parse(opt.body || "{}"));
+      }
+      if (u.endsWith("/api/bat-tu/bao-menh-pdf")) {
+        pdfBodies.push(JSON.parse(opt.body || "{}"));
+        return {
+          ok: true,
+          status: 200,
+          headers: new Headers({ "content-type": "application/pdf" }),
+          blob: async () => new Blob(["%PDF-1.4 solar"], { type: "application/pdf" }),
+        };
+      }
+      return prevFetch(url, opt);
+    }));
+
+    const { activePerson } = await import("../stores/userDataStore.js");
+    const origPerson = activePerson.value;
+    const { default: BatTuPanelFresh } = await import("./BatTuPanel.vue");
+    const h = document.createElement("div");
+    document.body.appendChild(h);
+    const a = createApp(BatTuPanelFresh);
+    a.config.warnHandler = (msg) => canhBao.push(msg);
+    a.config.errorHandler = (err) => canhBao.push(String(err));
+    let unmounted = false;
+    try {
+      vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+      const flush = async () => {
+        for (let i = 0; i < 10; i += 1) {
+          await Promise.resolve();
+          await nextTick();
+        }
+      };
+
+      activePerson.value = {
+        person_key: "pdf_solar_db",
+        relationship: "self",
+        display_name: "Lá mẫu nơi sinh",
+        birth_datetime_local: "1990-03-15T08:20",
+        gender: "nữ",
+        birth_province: "Điện Biên",
+        birth_longitude: 103.02,
+      };
+      a.mount(h);
+      await flush();
+
+      expect(luanGiaiBodies.length).toBeGreaterThanOrEqual(1);
+      expect(luanGiaiBodies.at(-1)).toMatchObject({
+        birth_datetime_local: "1990-03-15T08:20",
+        timezone: "Asia/Ho_Chi_Minh",
+        gender: "nữ",
+        birth_province: "Điện Biên",
+        birth_longitude: 103.02,
+      });
+
+      const note = h.querySelector('[data-test="battu-bao-menh-pdf-location-note"]');
+      expect(note).not.toBeNull();
+      expect(note.textContent?.trim()).toBe(
+        "Lưu ý: Báo Mệnh PDF đã áp giờ mặt trời thật cho Tứ Trụ theo nơi sinh (riêng phần Hà Lạc trong PDF hiện tính theo giờ đồng hồ múi giờ đã chọn).",
+      );
+      expect(note.textContent).not.toContain("chưa hiệu chỉnh");
+
+      const pdfBtn = h.querySelector('[data-test="battu-bao-menh-pdf-btn"]');
+      expect(pdfBtn).not.toBeNull();
+      pdfBtn.click();
+      await flush();
+
+      expect(pdfBodies).toEqual([
+        {
+          birth_datetime_local: "1990-03-15T08:20",
+          timezone: "Asia/Ho_Chi_Minh",
+          gender: "nữ",
+          birth_province: "Điện Biên",
+          birth_longitude: 103.02,
+        },
+      ]);
+      expect(createObjectURL).toHaveBeenCalledTimes(1);
+      expect(revokeObjectURL).not.toHaveBeenCalled();
+
+      // Unmount trước khi hết 1000ms -> hủy timer cũ & thu hồi object URL ngay đúng 1 lần
+      a.unmount();
+      unmounted = true;
+      expect(revokeObjectURL).toHaveBeenCalledTimes(1);
+      expect(revokeObjectURL).toHaveBeenCalledWith("blob:mock-solar-pdf");
+      vi.advanceTimersByTime(2000);
+      expect(revokeObjectURL).toHaveBeenCalledTimes(1);
+
+      expect(PANEL_SOURCE).toMatch(
+        /@media\s*\(\s*prefers-reduced-motion\s*:\s*reduce\s*\)\s*\{[^}]*\.bt-bao-menh-pdf-btn\b/s,
+      );
+      expect(canhBao, canhBao.join("\n")).toEqual([]);
+    } finally {
+      vi.useRealTimers();
+      createElementSpy.mockRestore();
       URL.createObjectURL = origCreateObjectURL;
       URL.revokeObjectURL = origRevokeObjectURL;
       activePerson.value = origPerson;

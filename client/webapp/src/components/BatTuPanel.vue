@@ -647,17 +647,24 @@ const baoMenhPdfLoading = ref(false);
 const baoMenhPdfError = ref("");
 let baoMenhPdfSeq = 0;
 let baoMenhPdfController = null;
+const baoMenhPdfRevokeTimers = new Map();
 const canDownloadBaoMenhPdf = computed(() =>
   Boolean(batTuData.value && String(inputBirth.value || "").trim()),
 );
 const hasBirthLocationForPdf = computed(() => {
   const loc = activeBirthLocation();
-  return Boolean(
-    loc.birthProvince
-    || loc.birthLongitude !== null
-    || String(activeTrayProvince.value || "").trim(),
-  );
+  return Boolean(loc.birthProvince || loc.birthLongitude !== null);
 });
+
+function clearBaoMenhPdfRevokeTimers() {
+  for (const [timerId, objectUrl] of baoMenhPdfRevokeTimers.entries()) {
+    clearTimeout(timerId);
+    if (typeof URL !== "undefined" && typeof URL.revokeObjectURL === "function") {
+      URL.revokeObjectURL(objectUrl);
+    }
+  }
+  baoMenhPdfRevokeTimers.clear();
+}
 
 function abortBaoMenhPdf() {
   if (baoMenhPdfController) {
@@ -677,6 +684,7 @@ onBeforeUnmount(() => {
   luanGiaiSeq += 1;
   abortLuanGiai();
   resetBaoMenhPdfState();
+  clearBaoMenhPdfRevokeTimers();
 });
 
 function hasCausalText(raw) {
@@ -913,11 +921,14 @@ async function loadLuanGiai({ silent = false } = {}) {
     const referenceYear = Number.isInteger(nowYear) && nowYear >= 1 && nowYear <= 9999
       ? nowYear
       : undefined;
+    const { birthProvince, birthLongitude } = activeBirthLocation();
     const r = await batTuLuanGiai({
       birthDatetimeLocal: inputBirth.value,
       timezone: inputTimezone.value,
       gender: inputGender.value,
       referenceYear,
+      birthProvince,
+      birthLongitude,
       signal: controller?.signal,
     });
     if (seq !== luanGiaiSeq) return;
@@ -942,11 +953,14 @@ async function handleDownloadBaoMenhPdf() {
   baoMenhPdfError.value = "";
   const snapshotTimezone = inputTimezone.value;
   const snapshotGender = inputGender.value;
+  const { birthProvince, birthLongitude } = activeBirthLocation();
   try {
     const blob = await downloadBatTuBaoMenhPdf({
       birthDatetimeLocal: birth,
       timezone: snapshotTimezone,
       gender: snapshotGender,
+      birthProvince,
+      birthLongitude,
       signal: controller?.signal,
     });
     if (seq !== baoMenhPdfSeq || controller?.signal?.aborted) return;
@@ -964,9 +978,11 @@ async function handleDownloadBaoMenhPdf() {
       document.body.appendChild(link);
       link.click();
       if (typeof URL.revokeObjectURL === "function") {
-        setTimeout(() => {
+        const timerId = setTimeout(() => {
+          baoMenhPdfRevokeTimers.delete(timerId);
           URL.revokeObjectURL(objectUrl);
         }, 1000);
+        baoMenhPdfRevokeTimers.set(timerId, objectUrl);
         revokeScheduled = true;
       }
     } finally {
@@ -2829,7 +2845,7 @@ const doiGio1943Note = computed(() => {
         class="bt-bao-menh-pdf-location-note"
         data-test="battu-bao-menh-pdf-location-note"
       >
-        Lưu ý: bản PDF hiện tính theo giờ chuẩn, chưa hiệu chỉnh giờ mặt trời thật / miền theo nơi sinh đã chọn.
+        Lưu ý: Báo Mệnh PDF đã áp giờ mặt trời thật cho Tứ Trụ theo nơi sinh (riêng phần Hà Lạc trong PDF hiện tính theo giờ đồng hồ múi giờ đã chọn).
       </p>
       <p v-if="luanGiaiError" class="status-message error" role="alert">{{ luanGiaiError }}</p>
       <p
@@ -6510,6 +6526,7 @@ small { font-size: 12px; }
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .bt-bao-menh-pdf-btn,
   .bt-priority-btn,
   .bt-tang7-summary,
   .bt-academic-summary {
