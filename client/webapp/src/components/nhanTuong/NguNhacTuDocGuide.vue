@@ -200,7 +200,7 @@ function isSelected(id) {
 <template>
   <section class="nn-wrap" role="region" aria-label="Bản đồ Ngũ Nhạc, Tứ Độc và Ngũ Thanh theo Nhân Luân Đại Thống Phú">
     <div class="nn-head">
-      <strong class="nn-title">Ngũ Nhạc · Tứ Độc · Ngũ Thanh (Nhân Luân Đại Thống Phú)</strong>
+      <strong class="nn-title">Ngũ Nhạc · Tứ Độc · Ngũ Thanh (<a href="/api/library/restored-books/nhan-tuong-nhan-luan-dai-thong-phu-pd/export-pdf" target="_blank" rel="noopener noreferrer" class="nn-src-link">Nhân Luân Đại Thống Phú</a>)</strong>
       <span class="nn-sub">Phần 4 · Khâm Định Tứ Khố Toàn Thư</span>
     </div>
 
@@ -564,5 +564,10 @@ function isSelected(id) {
   .nn-zone-band {
     transition: none;
   }
+}
+.nn-src-link {
+  color: var(--read-accent, #e8be5a);
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 </style>

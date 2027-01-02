@@ -139,7 +139,7 @@ const focusSummary = computed(() => {
     </ul>
 
     <p class="gf-note">
-      Nguồn: <strong>Galton (1892), Chương VIII — Bảng I</strong> (500 người · 5.000 ngón; toàn mẫu: Núi 6,5% · Móc 67,5% · Xoáy 26,0%).
+      Nguồn: <strong><a href="/api/library/restored-books/nhan-tuong-tay-phuong-cheiro-galton/export-pdf" target="_blank" rel="noopener noreferrer" class="gf-src-link">Galton (1892), Chương VIII — Bảng I</a></strong> (500 người · 5.000 ngón; toàn mẫu: Núi 6,5% · Móc 67,5% · Xoáy 26,0%).
       Tỷ lệ đổi mạnh theo từng ngón (ngón trỏ có Núi 17%, ngón út có Móc 86–90%), nên không lấy một mẫu vân lẻ để gán tính cách hay số phận.
     </p>
   </section>
@@ -243,4 +243,9 @@ const focusSummary = computed(() => {
 .gf-nums { font-size: 0.75rem; color: var(--read-text-dim, #bfa98b); font-variant-numeric: tabular-nums; }
 .gf-bar-svg { width: 100%; height: 10px; display: block; border-radius: 99px; overflow: hidden; }
 .gf-note { margin: 0; font-size: 0.76rem; line-height: 1.45; color: var(--read-text-dim, #bfa98b); }
+.gf-src-link {
+  color: var(--read-accent, #e8be5a);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
 </style>
