@@ -167,7 +167,8 @@ const trangChuBridges = computed(() => (
   })
 ));
 
-const triKyCareerRole = computed(() => soulmateProfile.layers.value.career?.role || "");
+const triKyCareer = computed(() => soulmateProfile.layers.value.career || null);
+const triKyCareerRole = computed(() => triKyCareer.value?.role || "");
 const triKyBatteryStatus = computed(() => soulmateProfile.layers.value.body_mirror?.battery_status || "chua_ghi");
 const triKyBatteryPct = computed(() => soulmateProfile.layers.value.body_mirror?.battery_pct ?? null);
 
@@ -778,6 +779,7 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
           :ten="personLabel(activePerson)"
           :sinh="sinhHien"
           :muoi-hai="ketQua.muoi_hai_cung"
+          :initial-career="triKyCareer"
           @xem-cung="(c) => docCung(c, { cuon: false })"
           @xem-tranh="(t) => (tranhDangXem = t)"
         />
