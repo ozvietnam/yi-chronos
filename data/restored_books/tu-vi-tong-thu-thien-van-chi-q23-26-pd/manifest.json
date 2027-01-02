@@ -1,0 +1,30 @@
+{
+  "book_id": "tu-vi-tong-thu-thien-van-chi-q23-26-pd",
+  "title_vi": "Tống Thư · Thiên Văn Chí Toàn Biên (Quyển 23–26)",
+  "title_orig": "Tong Thu · Thien Van Chi Toan Bien (Quyen 23–26)",
+  "author": "Tham Uoc",
+  "author_vi": "Thẩm Ước biên soạn",
+  "year": 493,
+  "era_vi": "Nam Triều Lương (488–493)",
+  "subject": "tu_vi",
+  "subject_id": "tu_vi",
+  "school": "tu_vi",
+  "source_edition": "Văn bản điểm hiệu phạm vi công cộng từ Wikisource (Tống Thư Quyển 23–26)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "source_url": "https://zh.wikisource.org/wiki/%E5%AE%8B%E6%9B%B8/%E5%8D%B723",
+  "bytes_utf8": 42266,
+  "language": "vi",
+  "lang": "vi",
+  "language_orig": "co_han",
+  "notes_vi": "Phục dựng trọn bộ 10 trang thuần Việt từ bốn quyển Tống Thư Thiên Văn Chí (Quyển 23 đến 26) do Thẩm Ước biên soạn thời Nam Triều: 555 dòng nguồn, 42.322 ký tự thô và bỏ thẻ, 42.247 ký tự không khoảng trắng, 33.348 chữ Hán gốc (33.344 thông dụng trên 1.600 mặt chữ cùng 4 lượt chữ cổ mở rộng khối B trở lên tại Quyển 24 dòng 223). Bao quát Tam Gia Thiên Thể Luận (Tuyên Dạ, Cái Thiên, Hỗn Thiên), phép đo Hồn Nghi và Câu Cổ của Lục Tích – Vương Phồn, tranh biện của Hà Thừa Thiên – Từ Viên – Tiền Nhạc Chi, luận chứng Ngũ Tinh Tụ – Tứ Tinh Tụ và 256 năm biên niên tinh biến từ Ngụy Hoàng Sơ năm 3 (222) đến Lưu Tống Thăng Minh nguyên niên (477)."
+}

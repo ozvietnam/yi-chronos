@@ -1,0 +1,30 @@
+{
+  "book_id": "ky-mon-thai-binh-ngu-lam-chiem-hau-q732-733-pd",
+  "title_vi": "Thái Bình Ngự Lãm · Chiêm Hầu · Tinh Phong Vũ Khí (Quyển 732–733)",
+  "title_orig": "Thai Binh Ngu Lam · Phuong Thuat Bo XIII–XIV · Chiem Hau (Quyen 732–733)",
+  "author": "Ly Phuong",
+  "author_vi": "Lý Phưởng phụng sắc biên soạn",
+  "year": 983,
+  "era_vi": "Bắc Tống Thái Bình Hưng Quốc (977–983)",
+  "subject": "ky_mon_thai_at",
+  "subject_id": "ky_mon_thai_at",
+  "school": "ky_mon",
+  "source_edition": "Văn bản phạm vi công cộng từ Wikisource (Thái Bình Ngự Lãm Quyển 732–733)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "source_url": "https://zh.wikisource.org/wiki/%E5%A4%AA%E5%B9%B3%E5%BE%A1%E8%A6%BD/0732",
+  "bytes_utf8": 42295,
+  "language": "vi",
+  "lang": "vi",
+  "language_orig": "co_han",
+  "notes_vi": "Phục dựng trọn bộ 10 trang từ văn bản phạm vi công cộng Thái Bình Ngự Lãm Quyển 732–733 (Phương Thuật Bộ XIII–XIV: Chiêm Hầu, Chiêm Tinh, Chiêm Phong, Chiêm Vũ và Vọng Khí) với 105 dòng, 9.365 ký tự thô và bỏ thẻ, 9.361 ký tự không khoảng trắng, 7.404 chữ Hán gồm 7.403 chữ khối cơ bản thuộc 1.265 mặt chữ riêng biệt và 1 chữ cổ mở rộng khối A tại dòng 40, hoàn toàn thuần Việt và kiểm toán cân bằng hai phần."
+}
