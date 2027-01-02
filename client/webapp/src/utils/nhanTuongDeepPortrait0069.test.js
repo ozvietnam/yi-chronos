@@ -65,14 +65,15 @@ describe("nhanTuongDeepPortrait0069 (decisions/0069)", () => {
     expect(portrait.sections[2].paragraphs.join(" ")).toContain("phi y tế");
     expect(portrait.sections[3].paragraphs.join(" ")).toContain("0.962");
     expect(portrait.sections[3].paragraphs.join(" ")).toContain("(Thanh) 82/100");
-    // Trích dẫn cổ thư thật từ Băng Giám, 36 thẻ đầu 3D & Cẩm nang Khí sắc (Thái Thanh Thần Giám), không lộ mã nội bộ
+    // Trích dẫn cổ thư thật từ Băng Giám (#2263), 36 thẻ đầu 3D (#2264), Bàn tay 21 khớp (#2283) & Cẩm nang Khí sắc (Thái Thanh Thần Giám), không lộ mã nội bộ
     expect(portrait.sections[0].paragraphs.join(" ")).toContain("Đối chiếu cổ học thực chứng:");
     expect(portrait.sections[1].paragraphs.join(" ")).toContain("Thần Tướng Toàn Biên");
     expect(portrait.sections[1].paragraphs.join(" ")).toContain("Ma Y Thần Tướng");
     expect(portrait.sections[1].paragraphs.join(" ")).toContain("Yếu tố dễ gây nhiễu cần loại trừ:");
     expect(portrait.sections[2].paragraphs.join(" ")).toContain("Thái Thanh Thần Giám");
     expect(portrait.sections[2].paragraphs.join(" ")).toContain("Đối chiếu thận trọng");
-    expect(portrait.classicalCitations.length).toBeGreaterThanOrEqual(3);
+    expect(portrait.sections[3].paragraphs.join(" ")).toContain("Đối chiếu cổ thư Bàn Tay 21 Khớp");
+    expect(portrait.classicalCitations.length).toBeGreaterThanOrEqual(4);
     expect(portrait.classicalCitations.some((c) => c.bookVi.includes("Thái Thanh Thần Giám"))).toBe(true);
     expect(portrait.plainTextSummary).not.toMatch(/card-nt-|https?:\/\//i);
   });
@@ -133,7 +134,7 @@ describe("nhanTuongDeepPortrait0069 (decisions/0069)", () => {
       hierarchyAcknowledged: true,
       eyeShen: { mode: "multi_frame_dynamic", pillars: [] },
     });
-    expect(band62.sections[2].paragraphs.join(" ")).toContain("Thái Thanh Thần Giám dạy tinh khí");
+    expect(band62.sections[2].paragraphs.join(" ")).toContain("Thái Thanh Thần Giám dạy khi tinh khí");
     expect(band62.sections[2].paragraphs.join(" ")).not.toContain("气似油兮神似灯");
     expect(band62.sections[2].paragraphs.join(" ")).toContain("气壮血和则安固");
 
@@ -147,7 +148,7 @@ describe("nhanTuongDeepPortrait0069 (decisions/0069)", () => {
       hierarchyAcknowledged: true,
       eyeShen: { mode: "multi_frame_dynamic", pillars: [] },
     });
-    expect(band55.sections[2].paragraphs.join(" ")).not.toContain("Thái Thanh Thần Giám dạy tinh khí");
+    expect(band55.sections[2].paragraphs.join(" ")).not.toContain("Thái Thanh Thần Giám dạy");
     expect(band55.sections[2].paragraphs.join(" ")).toContain("Ranh Giới Phi Y Tế");
 
     // Khi hierarchyAcknowledged=true, evennessScore >= 65 và đủ ngủ/ít căng -> giữ anchorZh khi khử trùng họ sách với mục 1
