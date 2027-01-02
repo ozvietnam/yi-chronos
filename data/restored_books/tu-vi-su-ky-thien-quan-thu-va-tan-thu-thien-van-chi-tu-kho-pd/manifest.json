@@ -1,0 +1,25 @@
+{
+  "book_id": "tu-vi-su-ky-thien-quan-thu-va-tan-thu-thien-van-chi-tu-kho-pd",
+  "title_vi": "Sử Ký Thiên Quan Thư & Tấn Thư Thiên Văn Chí (Văn Uyên Các Tứ Khố · 7 Tệp Đủ)",
+  "title_orig": "Su Ky Thien Quan Thu & Tan Thu Thien Van Chi (Van Uyen Cac Tu Kho · 7 Tep Du)",
+  "author": "Tư Mã Thiên (Hán) · Đường Thái Tông ngự soạn & Lý Thuần Phong tu (Đường)",
+  "author_vi": "Tư Mã Thiên · Đường Thái Tông · Lý Thuần Phong (Văn Uyên Các Tứ Khố Toàn Thư)",
+  "era_vi": "Hán – Đường · Tứ Khố Toàn Thư (1781)",
+  "school": "tu_vi",
+  "subject_id": "tu_vi",
+  "source_edition": "Khâm Định Tứ Khố Toàn Thư (Văn Uyên Các · Sử Ký Q.27 & Tấn Thư Q.11–13 kèm Khảo Chứng · 7 Tệp)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang từ Sử Ký Thiên Quan Thư (Q.27) & Tấn Thư Thiên Văn Chí (Q.11–13 Thượng Trung Hạ · Văn Uyên Các Tứ Khố Toàn Thư · 7 tệp kèm Khảo Chứng): 3.568 dòng, 81.069 thô / 80.889 bỏ thẻ / 77.180 không trắng, 75.529 chữ Hán (224 Mở rộng A và 147 Mở rộng B và 1 Mở rộng C và 2 Mở rộng D), 20 lượt 9 mã chỉ thị và 0 ký tự vùng riêng. Bao gồm Ngũ Cung, Trần Trác 283 cung quan 1.464 sao, 3 nhà thiên thể, 12 Thứ phân dã và Thất Diệu sự nghiệm.",
+  "bytes_utf8": 19385
+}

@@ -1,0 +1,25 @@
+{
+  "book_id": "ky-mon-kim-quy-ngoc-hanh-va-long-thu-kinh-q715-pd",
+  "title_vi": "Kim Quỹ Ngọc Hành Kinh & Long Thủ Kinh Thượng (Tích Thành · Q.715)",
+  "title_orig": "Kim Quy Ngoc Hanh Kinh & Long Thu Kinh Thuong (Tich Thanh · Q.715)",
+  "author": "Cổ truyền Hoàng Đế Lục Nhâm (Trần Mộng Lôi biên tập · Tích Thành)",
+  "author_vi": "Cổ truyền Lục Nhâm Đạo Tạng (Trần Mộng Lôi biên · Cổ Kim Đồ Thư Tích Thành)",
+  "era_vi": "Hán – Lục Triều · Thanh (Ung Chính 4 · 1726 · Cổ Kim Đồ Thư Tích Thành)",
+  "school": "dai_luc_nham",
+  "subject_id": "ky_mon_thai_at",
+  "source_edition": "Cổ Kim Đồ Thư Tích Thành · Bác Vật Vựng Biên Nghệ Thuật Điển Quyển 715 (1 Tệp Gồm 2 Kinh)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang từ Cổ Kim Đồ Thư Tích Thành Quyển 715 (Kim Quỹ Ngọc Hành Kinh & Long Thủ Kinh Thượng): 973 dòng, 22.283 thô / 22.283 bỏ thẻ / 21.257 không trắng, 17.615 chữ Hán (100 phần trăm thông dụng) và 0 ký tự vùng riêng. Bao gồm 10 chương Kim Quỹ, 10 chương Ngọc Hành và 38 mục chiêm Long Thủ Kinh Thượng, khép bộ với Q.716.",
+  "bytes_utf8": 19637
+}

@@ -1,0 +1,25 @@
+{
+  "book_id": "bat-tu-lac-luc-tu-tam-gia-chu-dam-oanh-tu-kho-pd",
+  "title_vi": "Lạc Lục Tử Tam Mệnh Tiêu Tức Phú — Tam Gia Chú (Tứ Khố · Thích Đàm Oánh)",
+  "title_orig": "Lac Luc Tu Tam Menh Tieu Tuc Phu — Tam Gia Chu (Tu Kho · Thich Dam Oanh)",
+  "author": "Lạc Lục Tử · Thích Đàm Oánh · Vương Đình Quang · Lý Toàn (Tống)",
+  "author_vi": "Thích Đàm Oánh (La Nguyệt) · Vương Đình Quang · Lý Toàn (Tống)",
+  "era_vi": "Bắc – Nam Tống (1123–1128) · Tứ Khố Toàn Thư (1781)",
+  "school": "tu_binh",
+  "subject_id": "bat_tu",
+  "source_edition": "Khâm Định Tứ Khố Toàn Thư (Văn Uyên Các · Tử Bộ Thuật Số · 4 Tệp Đề Yếu, Tự & Q.Thượng–Hạ)",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang từ Lạc Lục Tử Phú Chú Tam Gia Chú (Tống Thích Đàm Oánh · Vương Đình Quang · Lý Toàn · Tứ Khố Toàn Thư 4 tệp Đề Yếu, Nguyên Tự, Quyển Thượng – Hạ): 1.573 dòng, 31.191 thô / 31.137 bỏ thẻ / 29.556 không trắng, 29.554 chữ Hán (247 Mở rộng A và 55 Mở rộng B và 7 Mở rộng D và 5 Mở rộng F), 6 lượt 3 mã chỉ thị và 0 ký tự vùng riêng. Bản độc lập tách bạch với Từ Tử Bình Chú.",
+  "bytes_utf8": 17046
+}
