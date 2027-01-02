@@ -153,6 +153,10 @@ def test_pack_khi_sac_24_tiet_quotes_and_4_pillars() -> None:
     assert actual_bundle["pos_min_frames"] == 90
     assert actual_bundle["pos_min_duration_ms"] == 3000
     assert len(actual_bundle["rule_cards"]) == 16
+    for c in actual_bundle["rule_cards"]:
+        assert len(c["primary_statement_vi"]) >= 320, c["card_id"]
+        assert len(c["reversed_statement_vi"]) >= 220, c["card_id"]
+        assert len(c["why_root_vi"]) >= 200, c["card_id"]
 
 
 def test_strata12_ratchet_passes_with_khi_sac_pack() -> None:

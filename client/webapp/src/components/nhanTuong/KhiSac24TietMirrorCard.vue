@@ -163,8 +163,16 @@ function toggleContrast() {
         <p v-if="pillar.observationVi" class="ksc-obs">
           {{ pillar.observationVi }}
         </p>
+        <p v-if="pillar.whyRootVi" class="ksc-causal">
+          <strong>Nhân quả đời sống:</strong> {{ pillar.whyRootVi }}
+        </p>
         <p v-if="pillar.careTipVi" class="ksc-tip">
           <strong>Dưỡng khí 60 giây:</strong> {{ pillar.careTipVi }}
+        </p>
+        <p v-if="pillar.sourceQuoteZh || pillar.sourceBookVi" class="ksc-classic">
+          <span v-if="pillar.sourceQuoteZh">“{{ pillar.sourceQuoteZh }}”</span>
+          <span v-if="pillar.sourceQuoteZh && pillar.sourceBookVi"> — </span>
+          <span v-if="pillar.sourceBookVi">{{ pillar.sourceBookVi }}</span>
         </p>
       </li>
     </ol>
@@ -180,6 +188,9 @@ function toggleContrast() {
         >
           <p class="ksc-quote-zh">{{ item.sourceQuoteZh }}</p>
           <p class="ksc-quote-vi">{{ item.statementVi }}</p>
+          <p v-if="item.whyRootVi" class="ksc-quote-why">
+            <strong>Gốc nhân quả:</strong> {{ item.whyRootVi }}
+          </p>
           <span class="ksc-quote-src">{{ item.sourceBookVi }}</span>
         </li>
       </ul>
@@ -207,7 +218,7 @@ function toggleContrast() {
     </div>
 
     <div v-if="showContrast" id="ksc-contrast-panel" class="ksc-panel">
-      <p v-if="analysis.handbookSummaryVi" class="ksc-panel-intro">
+      <p v-if="analysis?.handbookSummaryVi" class="ksc-panel-intro">
         {{ analysis.handbookSummaryVi }}
       </p>
       <ul class="ksc-contrast-list">
@@ -215,7 +226,14 @@ function toggleContrast() {
           <strong class="ksc-contrast-title">{{ cp.title_vi }}</strong>
           <p class="ksc-contrast-pos">Nhuận trạch: {{ cp.positive_signal_vi }}</p>
           <p class="ksc-contrast-caution">Cần lọc nhiễu: {{ cp.caution_signal_vi }}</p>
-          <p class="ksc-contrast-anchor">{{ cp.classical_anchor_zh }} — {{ cp.source_book_vi }}</p>
+          <p v-if="Array.isArray(cp.confounders_vi) && cp.confounders_vi.length > 0" class="ksc-contrast-caution">
+            <strong>Yếu tố gây nhiễu:</strong> {{ cp.confounders_vi.join(" · ") }}
+          </p>
+          <p v-if="cp.classical_anchor_zh || cp.source_book_vi" class="ksc-contrast-anchor">
+            <span v-if="cp.classical_anchor_zh">“{{ cp.classical_anchor_zh }}”</span>
+            <span v-if="cp.classical_anchor_zh && cp.source_book_vi"> — </span>
+            <span v-if="cp.source_book_vi">{{ cp.source_book_vi }}</span>
+          </p>
         </li>
       </ul>
     </div>
@@ -466,15 +484,24 @@ function toggleContrast() {
 }
 
 .ksc-obs,
-.ksc-tip {
+.ksc-tip,
+.ksc-causal {
   margin: 0;
   font-size: calc(0.82rem * var(--reading-scale, 1));
-  line-height: 1.45;
+  line-height: 1.48;
   color: var(--read-text-soft, #e0d2bc);
 }
 
-.ksc-tip {
+.ksc-tip,
+.ksc-causal strong {
   color: var(--read-text, #f0e6d5);
+}
+
+.ksc-classic {
+  margin: 2px 0 0;
+  font-size: calc(0.76rem * var(--reading-scale, 1));
+  line-height: 1.45;
+  color: var(--read-han, #e8be5a);
 }
 
 .ksc-quotes-box {
@@ -514,6 +541,7 @@ function toggleContrast() {
 
 .ksc-quote-zh,
 .ksc-quote-vi,
+.ksc-quote-why,
 .ksc-contrast-pos,
 .ksc-contrast-caution,
 .ksc-contrast-anchor,
