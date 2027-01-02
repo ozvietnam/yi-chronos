@@ -775,4 +775,103 @@ describe("LocalSelfMirrorStudio (100% cục bộ · 0 byte tải lên)", () => {
     expect(host.textContent).not.toContain("Tỷ lệ Tam Đình hiện tại:");
     expect(host.textContent).toContain("G1 · Gò má trái");
   });
+
+  it("không bịa điểm Thanh Minh 22/100 hay thổi phồng confidencePct khi thiếu ánh sáng hoặc giá trị không hữu hạn", async () => {
+    host = document.createElement("div");
+    document.body.appendChild(host);
+    app = createApp(LocalSelfMirrorStudio);
+    app.mount(host);
+    await nextTick();
+
+    const findChildByName = (vnode, name) => {
+      if (!vnode) return null;
+      if (vnode.component?.type?.__name === name || vnode.type?.__name === name) {
+        return vnode.component;
+      }
+      if (Array.isArray(vnode.children)) {
+        for (const child of vnode.children) {
+          const found = findChildByName(child, name);
+          if (found) return found;
+        }
+      }
+      if (vnode.component?.subTree) {
+        return findChildByName(vnode.component.subTree, name);
+      }
+      return null;
+    };
+
+    const scannerComp = findChildByName(app._instance.subTree, "FaceIdGuidedScanner");
+    expect(scannerComp).not.toBeNull();
+
+    scannerComp.emit("scan-complete", {
+      mode: "3d_478",
+      frameCount: 1,
+      confidence: "thap",
+      astFacts3d: { face3d: { available: true } },
+      metrics18: {
+        can_xung_3d: { score: 80 },
+        khe_mat: { leftOpenRatio: 0.32, rightOpenRatio: 0.32 },
+        khi_sac_dong: { available: false, brightness: 0, contrast: 0 },
+        co_bieu_cam_52: { available: false, tensionScore: 95 },
+      },
+    });
+    await nextTick();
+
+    const drawer = host.querySelector('details[data-test="lsm-eyeshen-drawer"]');
+    expect(drawer).not.toBeNull();
+    drawer.open = true;
+    drawer.dispatchEvent(new Event("toggle"));
+    await nextTick();
+
+    const eyeCardComp = findChildByName(app._instance.subTree, "EyeShenMirrorCard");
+    expect(eyeCardComp).not.toBeNull();
+    const analysis = eyeCardComp.props.analysis;
+    const thanhMinh = analysis.pillars.find((p) => p.key === "thanh_minh");
+    const tangThan = analysis.pillars.find((p) => p.key === "tang_than");
+    expect(tangThan.measured).toBe(true);
+    expect(thanhMinh.measured).toBe(false);
+    expect(thanhMinh.score).toBeNull();
+    expect(analysis.confidencePct).toBe(22);
+
+    const cardText = drawer.textContent || "";
+    expect(cardText).toContain("22% / 65%");
+    expect(cardText).not.toContain("43% / 65%");
+    expect(cardText).not.toContain("Tạm mờ sáng");
+    expect(cardText).not.toContain("22/100");
+
+    // Khi dữ liệu không hữu hạn hoặc available=true với ánh sáng hợp lệ
+    scannerComp.emit("scan-complete", {
+      mode: "3d_478",
+      frameCount: 1,
+      confidence: "thap",
+      astFacts3d: { face3d: { available: true } },
+      metrics18: {
+        can_xung_3d: { score: 80 },
+        khe_mat: { leftOpenRatio: null, rightOpenRatio: NaN },
+        khi_sac_dong: { available: true, brightness: null, contrast: Infinity },
+        co_bieu_cam_52: { available: true, tensionScore: NaN },
+      },
+    });
+    await nextTick();
+    expect(eyeCardComp.props.analysis.pillars.find((p) => p.key === "tang_than").measured).toBe(false);
+    expect(eyeCardComp.props.analysis.pillars.find((p) => p.key === "thanh_minh").measured).toBe(false);
+    expect(eyeCardComp.props.analysis.confidencePct).toBe(0);
+
+    scannerComp.emit("scan-complete", {
+      mode: "3d_478",
+      frameCount: 1,
+      confidence: "trung_binh",
+      astFacts3d: { face3d: { available: true } },
+      metrics18: {
+        can_xung_3d: { score: 82 },
+        khe_mat: { leftOpenRatio: 0.32, rightOpenRatio: 0.32 },
+        khi_sac_dong: { available: true, brightness: 165, contrast: 72 },
+        co_bieu_cam_52: { available: true, tensionScore: 10 },
+      },
+    });
+    await nextTick();
+    expect(eyeCardComp.props.analysis.pillars.find((p) => p.key === "thanh_minh").measured).toBe(true);
+    expect(eyeCardComp.props.analysis.pillars.find((p) => p.key === "thanh_minh").score).not.toBeNull();
+    expect(eyeCardComp.props.analysis.confidencePct).toBe(43);
+  });
 });
