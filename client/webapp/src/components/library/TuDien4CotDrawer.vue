@@ -195,7 +195,7 @@ function schoolNames(tags) {
 }
 .td4-warn-pill {
   display: inline-block;
-  font-size: calc(0.74rem * var(--reading-scale, 1));
+  font-size: calc(0.75rem * var(--reading-scale, 1));
   padding: 0.1rem 0.45rem;
   border-radius: 999px;
   background: var(--read-note-bg, rgba(141, 178, 148, 0.14));
@@ -299,7 +299,7 @@ function schoolNames(tags) {
 .td4-origin {
   display: block;
   color: var(--read-text-faint, rgba(233, 220, 198, 0.58));
-  font-size: calc(0.73rem * var(--reading-scale, 1));
+  font-size: calc(0.75rem * var(--reading-scale, 1));
 }
 .td4-false-zh,
 .td4-note,
@@ -318,7 +318,7 @@ function schoolNames(tags) {
 }
 .td4-tags {
   margin: 0.28rem 0 0.22rem;
-  font-size: calc(0.74rem * var(--reading-scale, 1));
+  font-size: calc(0.75rem * var(--reading-scale, 1));
   color: var(--read-text-faint, rgba(233, 220, 198, 0.62));
 }
 .td4-col-meaning p {
