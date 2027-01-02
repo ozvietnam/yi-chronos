@@ -1506,6 +1506,7 @@ const doiGio1943Note = computed(() => {
           :concern="selectedConcern"
           :birth-province="activeTrayProvince"
           domain="tong_quan"
+          :hide-answered="false"
           :on-save-person="onKhaySavePerson"
           @update:concern="selectedConcern = $event"
           @update:birth-province="selectedBirthProvince = $event"

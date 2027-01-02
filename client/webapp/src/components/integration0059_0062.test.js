@@ -384,8 +384,11 @@ describe("Tích hợp trọn chuỗi decisions/0059 + 0060 + 0061 + 0062", () =>
     app.mount(host);
     await flush(12);
 
-    // P1: birth_province trên KhayMotCham vẫn giữ "Hà Nội"
-    expect(host.querySelector('[data-test="kmc-province-select"]').value).toBe("Hà Nội");
+    // P1 + decisions/0064: birth_province đã lưu ("Hà Nội") không bị ghi đè bởi living_city ("Đà Nẵng"), và mục tỉnh sinh được ẩn khỏi KhayMotCham
+    const storedLayers = JSON.parse(window.localStorage.getItem("yi_soulmate_layers_v1:user:101:42") || "{}");
+    expect(storedLayers.location?.birth_place).toBe("Hà Nội");
+    expect(storedLayers.location?.living_city).toBe("Đà Nẵng");
+    expect(host.querySelector('[data-test="kmc-province-select"]')).toBeNull();
 
     // P2 #1: Bấm mở Phòng Tự Soi ở TietKhiGreetingCard -> consumeOpenLocalMirrorTab() === true
     consumeOpenLocalMirrorTab(); // reset

@@ -5,8 +5,9 @@
  *
  * Chỉ dùng bộ biến màu `--read-*` để đồng bộ cả 3 cảnh đọc (giấy dó, sơn mài, đêm).
  */
-import { computed, ref, watch } from "vue";
+import { computed, onBeforeUnmount, ref, watch } from "vue";
 import {
+  BRIDGE_CONFIRM_HIDE_MS,
   CADENCE_BEATS,
   CADENCE_INDUSTRIES,
   CADENCE_PROVINCES,
@@ -28,6 +29,10 @@ const props = defineProps({
   beatId: { type: String, default: "" },
   beat: { type: Object, default: null },
   completed: { type: Boolean, default: false },
+  saved: { type: Boolean, default: false },
+  confirmationText: { type: String, default: "" },
+  confirmHideMs: { type: Number, default: BRIDGE_CONFIRM_HIDE_MS },
+  scopeKey: { type: String, default: "" },
   initialData: { type: Object, default: () => ({}) },
   provinces: { type: Array, default: () => [] },
 });
@@ -36,6 +41,7 @@ const emit = defineEmits([
   "bridge-change",
   "bridge-submit",
   "bridge-defer",
+  "bridge-hidden",
   "bridge-open-mirror",
   "bridge-open-family",
   "bridge-open-tim-gio-sinh",
@@ -82,8 +88,44 @@ const selectedNod = ref("");
 const selectedConcern = ref("");
 const echoText = ref("");
 const deferredLocally = ref(false);
+const confirming = ref(false);
+const hiddenAfterConfirm = ref(Boolean(props.completed));
 const nameError = ref("");
 const dirtyFields = new Set();
+let alive = true;
+let hideTimer = null;
+
+function clearHideTimer() {
+  if (hideTimer !== null) {
+    clearTimeout(hideTimer);
+    hideTimer = null;
+  }
+}
+
+function scheduleHideAfterConfirm() {
+  clearHideTimer();
+  const capturedBeatId = resolvedBeatId.value;
+  const capturedScope = props.scopeKey;
+  confirming.value = true;
+  const parsedMs = Number(props.confirmHideMs);
+  const delayMs = Number.isFinite(parsedMs) ? Math.max(0, parsedMs) : BRIDGE_CONFIRM_HIDE_MS;
+  hideTimer = setTimeout(() => {
+    hideTimer = null;
+    if (!alive || resolvedBeatId.value !== capturedBeatId || props.scopeKey !== capturedScope) return;
+    confirming.value = false;
+    hiddenAfterConfirm.value = true;
+    emit("bridge-hidden", { beatId: capturedBeatId });
+  }, delayMs);
+}
+
+const isVisible = computed(() =>
+  Boolean(activeBeat.value && !deferredLocally.value && !hiddenAfterConfirm.value),
+);
+
+const confirmDisplayText = computed(() =>
+  String(props.confirmationText || "").trim()
+    || "Đã lưu vào hồ sơ — bạn có thể xem hoặc đổi lại trong Sổ tay Hồ sơ Tri Kỷ.",
+);
 
 function readInitialFields(src) {
   return {
@@ -136,8 +178,16 @@ function hydrateCleanFieldsOnly() {
 }
 
 watch(
-  resolvedBeatId,
-  () => hydrateAllFromInitial(),
+  [resolvedBeatId, () => props.scopeKey],
+  () => {
+    clearHideTimer();
+    confirming.value = false;
+    hiddenAfterConfirm.value = Boolean(props.completed);
+    hydrateAllFromInitial();
+    if (props.saved) {
+      scheduleHideAfterConfirm();
+    }
+  },
   { immediate: true },
 );
 
@@ -147,14 +197,31 @@ watch(
 );
 
 watch(
+  () => props.saved,
+  (isSaved) => {
+    if (isSaved && !hiddenAfterConfirm.value) {
+      scheduleHideAfterConfirm();
+    }
+  },
+);
+
+watch(
   () => props.completed,
-  (done) => {
+  (done, prevDone) => {
     if (done && resolvedBeatId.value && !echoText.value) {
       const src = props.initialData && typeof props.initialData === "object" ? props.initialData : {};
       echoText.value = buildDeterministicBridgeEcho(resolvedBeatId.value, src);
     }
+    if (done && !prevDone && !hiddenAfterConfirm.value && !confirming.value) {
+      scheduleHideAfterConfirm();
+    }
   },
 );
+
+onBeforeUnmount(() => {
+  alive = false;
+  clearHideTimer();
+});
 
 const headingId = computed(() => `isb-heading-${resolvedBeatId.value || "note"}`);
 const birthNameInputId = computed(() => `isb-birth-name-${resolvedBeatId.value || "note"}`);
@@ -287,16 +354,27 @@ function onDefer() {
 
 <template>
   <aside
-    v-if="activeBeat && !deferredLocally"
+    v-if="isVisible"
     class="isb-fold"
-    :class="{ 'is-completed': completed }"
+    :class="{ 'is-completed': completed || confirming }"
     role="region"
     :aria-labelledby="headingId"
     :data-test="`isb-${resolvedBeatId}`"
   >
     <div class="isb-crease" aria-hidden="true"></div>
 
-    <header class="isb-head">
+    <div
+      v-if="confirming"
+      class="isb-echo"
+      role="status"
+      aria-live="polite"
+      data-test="isb-confirm"
+    >
+      <p>{{ confirmDisplayText }}</p>
+    </div>
+
+    <template v-else>
+      <header class="isb-head">
       <div class="isb-head-text">
         <span class="isb-eyebrow">{{ activeBeat.eyebrow }}</span>
         <h3 :id="headingId" class="isb-title">{{ activeBeat.title }}</h3>
@@ -553,15 +631,16 @@ function onDefer() {
       </div>
     </div>
 
-    <div
-      v-if="echoText"
-      class="isb-echo"
-      role="status"
-      aria-live="polite"
-      data-test="isb-echo"
-    >
-      <p>{{ echoText }}</p>
-    </div>
+      <div
+        v-if="echoText"
+        class="isb-echo"
+        role="status"
+        aria-live="polite"
+        data-test="isb-echo"
+      >
+        <p>{{ echoText }}</p>
+      </div>
+    </template>
   </aside>
 </template>
 

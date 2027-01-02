@@ -3,6 +3,7 @@ import path from "node:path";
 import { createApp, h, nextTick, ref } from "vue";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
+  BRIDGE_CONFIRM_HIDE_MS,
   CADENCE_BEATS,
   CADENCE_DEFER_KEY,
   CADENCE_INDUSTRIES,
@@ -12,6 +13,7 @@ import {
   buildDeterministicBridgeEcho,
   buildThanSoCastPayload,
   clearSoulmateCadenceState,
+  computeCompletedBeatIds,
   pickActiveBridges,
   readDeferredIds,
   resolveCadenceStorageKey,
@@ -484,6 +486,103 @@ describe("InlineStoryBridge.vue — nếp gấp giấy tương tác nhẹ trong 
     await nextTick();
     expect(deferred).toEqual([{ beatId: "beat_4_season_return" }]);
     expect(host.querySelector('[data-test="isb-beat_4_season_return"]')).toBeNull();
+  });
+
+  it("decisions/0064: computeCompletedBeatIds suy đúng nhịp đã xong từ layers hồ sơ (không ẩn nhầm)", () => {
+    expect(BRIDGE_CONFIRM_HIDE_MS).toBe(1500);
+    expect(computeCompletedBeatIds({})).toEqual([]);
+    // Chỉ có birth_place (từ KhayMotCham) không ẩn nhầm beat_2 (living_city)
+    expect(computeCompletedBeatIds({ location: { birth_place: "Hà Nội" } })).toEqual([]);
+    // Chỉ có journal.note không ẩn nhầm beat_4 (season_opt_in)
+    expect(computeCompletedBeatIds({ journal: { note: "Ghi chú" } })).toEqual([]);
+    expect(
+      computeCompletedBeatIds({
+        full_name: { full_birth_name: "Nguyễn Minh An" },
+        career: { role: "chu_dn" },
+        dilemma: { concern: "tien_bac" },
+        journal: { season_opt_in: true },
+      }),
+    ).toEqual([
+      "beat_1_name",
+      "beat_2_career_place",
+      "beat_3_dilemma_check",
+      "beat_4_season_return",
+    ]);
+  });
+
+  it("decisions/0064: lưu thành công hiện xác nhận 1.5s rồi ẩn vĩnh viễn; completed=true từ server ẩn ngay; lỗi không ẩn; clearTimeout khi đổi scope/unmount", async () => {
+    vi.useFakeTimers();
+    try {
+      // 1. Mount lại sau F5 với completed=true -> ẩn ngay lập tức
+      mountBridge({ beatId: "beat_1_name", completed: true });
+      await nextTick();
+      expect(host.querySelector('[data-test="isb-beat_1_name"]')).toBeNull();
+      app.unmount();
+      host.remove();
+
+      // 2. Chưa lưu xong (saved=false) -> không ẩn dù quá 1500ms
+      const savedRef = ref(false);
+      const scopeRef = ref("u_101:42");
+      const hiddenEvents = [];
+      host = document.createElement("div");
+      document.body.appendChild(host);
+      app = createApp({
+        render: () =>
+          h(InlineStoryBridge, {
+            beatId: "beat_2_career_place",
+            saved: savedRef.value,
+            scopeKey: scopeRef.value,
+            onBridgeHidden: (p) => hiddenEvents.push(p),
+          }),
+      });
+      app.mount(host);
+      await nextTick();
+      vi.advanceTimersByTime(3000);
+      await nextTick();
+      expect(host.querySelector('[data-test="isb-beat_2_career_place"]')).not.toBeNull();
+      expect(hiddenEvents).toHaveLength(0);
+
+      // 3. Lưu thành công -> hiện isb-confirm đúng 1500ms rồi ẩn vĩnh viễn và emit bridge-hidden
+      savedRef.value = true;
+      await nextTick();
+      expect(host.querySelector('[data-test="isb-confirm"]')).not.toBeNull();
+      vi.advanceTimersByTime(1499);
+      await nextTick();
+      expect(host.querySelector('[data-test="isb-beat_2_career_place"]')).not.toBeNull();
+      expect(hiddenEvents).toHaveLength(0);
+
+      vi.advanceTimersByTime(1);
+      await nextTick();
+      expect(host.querySelector('[data-test="isb-beat_2_career_place"]')).toBeNull();
+      expect(hiddenEvents).toEqual([{ beatId: "beat_2_career_place" }]);
+
+      // 4. Đổi scopeKey (đổi person.id) giữa lúc đang đếm 1.5s -> hủy timer cũ, không rò state
+      savedRef.value = false;
+      scopeRef.value = "u_101:99";
+      await nextTick();
+      expect(host.querySelector('[data-test="isb-beat_2_career_place"]')).not.toBeNull();
+      savedRef.value = true;
+      await nextTick();
+      expect(host.querySelector('[data-test="isb-confirm"]')).not.toBeNull();
+      savedRef.value = false;
+      scopeRef.value = "u_202:5";
+      await nextTick();
+      vi.advanceTimersByTime(2000);
+      await nextTick();
+      expect(host.querySelector('[data-test="isb-beat_2_career_place"]')).not.toBeNull();
+      expect(host.querySelector('[data-test="isb-confirm"]')).toBeNull();
+      expect(hiddenEvents).toHaveLength(1);
+
+      // 5. Unmount giữa lúc đang đếm -> clearTimeout sạch, không emit bridge-hidden
+      savedRef.value = true;
+      await nextTick();
+      app.unmount();
+      app = null;
+      vi.advanceTimersByTime(2000);
+      expect(hiddenEvents).toHaveLength(1);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("khóa tĩnh vệ sinh: 0 v-html, 0 new RegExp(, 0 fetch LLM, 0 tím AI, 0 từ cấm UI, 0 CJK, nút >= 44px", () => {
