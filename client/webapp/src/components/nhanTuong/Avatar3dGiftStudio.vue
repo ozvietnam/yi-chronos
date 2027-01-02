@@ -13,6 +13,11 @@ import {
   renderAvatarGiftCardPng,
   zeroizeGiftMeshCopy,
 } from "../../utils/nhanTuongAvatar3dGift.js";
+import {
+  createNguHanhPhysicalMaterial,
+  createNguHanhStudioLights,
+  getNguHanhPbrPreset,
+} from "../../utils/nguHanhPbrMaterials.js";
 
 const props = defineProps({
   sourceMode: { type: String, default: "single_image_static" },
@@ -167,14 +172,22 @@ function renderOnce() {
 
 function syncThreeMaterial() {
   const mat = giftSpec.value.material;
+  const pbr = getNguHanhPbrPreset(selectedElement.value);
   if (glPrimaryMat) {
-    glPrimaryMat.color.set(mat.primary);
-    glPrimaryMat.roughness = mat.roughness;
-    glPrimaryMat.metalness = mat.metalness;
+    glPrimaryMat.color.set(pbr.colorHex);
+    glPrimaryMat.emissive?.set(pbr.emissiveHex);
+    glPrimaryMat.emissiveIntensity = pbr.emissiveIntensity;
+    glPrimaryMat.roughness = pbr.roughness;
+    glPrimaryMat.metalness = pbr.metalness;
+    if ("clearcoat" in glPrimaryMat) glPrimaryMat.clearcoat = pbr.clearcoat;
+    if ("clearcoatRoughness" in glPrimaryMat) glPrimaryMat.clearcoatRoughness = pbr.clearcoatRoughness;
+    if ("ior" in glPrimaryMat) glPrimaryMat.ior = pbr.ior;
+    if ("reflectivity" in glPrimaryMat) glPrimaryMat.reflectivity = pbr.reflectivity;
+    glPrimaryMat.sheenColor?.set(pbr.accentHex);
     glPrimaryMat.needsUpdate = true;
   }
   if (glSecondaryMat) {
-    glSecondaryMat.color.set(mat.secondary);
+    glSecondaryMat.color.set(pbr.accentHex);
     glSecondaryMat.needsUpdate = true;
   }
   if (glPointsMat) {
@@ -233,24 +246,17 @@ async function initWebGLPreview() {
     const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 40);
     camera.position.set(0, 0.4, 5.2);
 
-    const ambient = new THREE.AmbientLight(0xffffff, 0.72);
-    const key = new THREE.DirectionalLight(0xfff4df, 1.45);
-    key.position.set(3.2, 4.5, 3.8);
-    const rim = new THREE.DirectionalLight(0x9ecbb3, 0.65);
-    rim.position.set(-3.5, -1.2, -2.5);
-    scene.add(ambient, key, rim);
+    const lightRig = createNguHanhStudioLights(selectedElement.value);
+    scene.add(lightRig);
 
     const group = new THREE.Group();
-    const mat = giftSpec.value.material;
-    glPrimaryMat = new THREE.MeshStandardMaterial({
-      color: mat.primary,
-      roughness: mat.roughness,
-      metalness: mat.metalness,
-    });
-    glSecondaryMat = new THREE.MeshStandardMaterial({
-      color: mat.secondary,
-      roughness: 0.28,
-      metalness: 0.62,
+    const pbr = getNguHanhPbrPreset(selectedElement.value);
+    glPrimaryMat = createNguHanhPhysicalMaterial(selectedElement.value, { lowPower: true });
+    glSecondaryMat = new THREE.MeshPhysicalMaterial({
+      color: pbr.accentHex,
+      roughness: 0.24,
+      metalness: 0.68,
+      clearcoat: 0.5,
     });
 
     const headGeom = new THREE.SphereGeometry(0.62, 32, 24);

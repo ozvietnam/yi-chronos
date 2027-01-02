@@ -132,7 +132,7 @@ export function getNguHanhPbrPreset(elementId) {
 }
 
 /**
- * Kiểm tra một mã màu hex không rơi vào dải tím AI (góc sắc HSL 240°–305°, độ bão hòa >= 35%).
+ * Kiểm tra một mã màu hex không rơi vào dải tím AI (góc sắc HSL 235°–305°, độ bão hòa >= 35%).
  * @param {string} hex
  */
 export function isAllowedBrandHex(hex) {
@@ -203,7 +203,7 @@ export function createNguHanhPhysicalMaterial(elementId, options = {}) {
 }
 
 /**
- * Tạo bộ 3 đèn studio ấm chuẩn sơn mài (chính / phụ / viền) cho tượng đầu PBR.
+ * Tạo bộ 4 đèn studio ấm chuẩn sơn mài (vòm / chính / phụ / viền) cho tượng đầu PBR.
  * Không tạo tài nguyên GPU ngoài các đối tượng đèn chuẩn của Three.js.
  */
 export function createNguHanhStudioLights(elementId = "tho") {

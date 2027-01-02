@@ -615,3 +615,73 @@ export async function createHand3dAdapter(options = {}) {
     adapter,
   };
 }
+
+/**
+ * Tính tỷ lệ **Tam tài 3 đốt ngón 3D** (`Địa` đốt gần gốc / `Nhân` đốt giữa / `Thiên` đốt đầu ngón)
+ * cho 4 ngón tay dài (trỏ, giữa, áp út, út) và 2 đốt ngón cái từ mảng 21 khớp 3D.
+ * Thuần khoảng cách Euclid 3D nên bất biến hoàn toàn dưới phép xoay, tịnh tiến và co giãn đồng nhất.
+ */
+export function computeTamTai3Phalanges(landmarks21) {
+  const isFlat =
+    landmarks21 && typeof landmarks21.length === "number" && landmarks21.length >= HAND_LANDMARK_COUNT * 3;
+  const isObjList =
+    Array.isArray(landmarks21) && landmarks21.length >= HAND_LANDMARK_COUNT && typeof landmarks21[0] === "object";
+  if (!isFlat && !isObjList) return null;
+
+  const pt = (idx) => {
+    if (isObjList) {
+      const p = landmarks21[idx];
+      return p && Number.isFinite(p.x) && Number.isFinite(p.y) && Number.isFinite(p.z) ? p : null;
+    }
+    const o = idx * 3;
+    const x = landmarks21[o];
+    const y = landmarks21[o + 1];
+    const z = landmarks21[o + 2];
+    return Number.isFinite(x) && Number.isFinite(y) && Number.isFinite(z) ? { x, y, z } : null;
+  };
+  const segLen = (a, b) => {
+    const pa = pt(a);
+    const pb = pt(b);
+    if (!pa || !pb) return null;
+    return Math.hypot(pb.x - pa.x, pb.y - pa.y, pb.z - pa.z);
+  };
+  const build3 = (j0, j1, j2, j3) => {
+    const dia = segLen(j0, j1);
+    const nhan = segLen(j1, j2);
+    const thien = segLen(j2, j3);
+    if (dia === null || nhan === null || thien === null) return null;
+    const total = dia + nhan + thien;
+    if (!(total > 1e-6)) return null;
+    return {
+      diaRatio: Number((dia / total).toFixed(4)),
+      nhanRatio: Number((nhan / total).toFixed(4)),
+      thienRatio: Number((thien / total).toFixed(4)),
+      totalLen: Number(total.toFixed(4)),
+    };
+  };
+
+  const index = build3(5, 6, 7, 8);
+  const middle = build3(9, 10, 11, 12);
+  const ring = build3(13, 14, 15, 16);
+  const pinky = build3(17, 18, 19, 20);
+  if (!index || !middle || !ring || !pinky) return null;
+
+  const avgDia = (index.diaRatio + middle.diaRatio + ring.diaRatio + pinky.diaRatio) / 4;
+  const avgNhan = (index.nhanRatio + middle.nhanRatio + ring.nhanRatio + pinky.nhanRatio) / 4;
+  const avgThien = (index.thienRatio + middle.thienRatio + ring.thienRatio + pinky.thienRatio) / 4;
+
+  return {
+    fingers: { index, middle, ring, pinky },
+    mean: {
+      diaRatio: Number(avgDia.toFixed(4)),
+      nhanRatio: Number(avgNhan.toFixed(4)),
+      thienRatio: Number(avgThien.toFixed(4)),
+    },
+    dominantTier:
+      avgThien >= avgNhan && avgThien >= avgDia
+        ? "thien"
+        : avgNhan >= avgDia
+          ? "nhan"
+          : "dia",
+  };
+}
