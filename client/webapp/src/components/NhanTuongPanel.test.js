@@ -1102,6 +1102,19 @@ describe("NhanTuongPanel", () => {
       expect(sharedProfile.layers.value.journal.awakening.khe_id).toBe("mung_1_binh_tam");
       expect(drawer.querySelector("summary").textContent).toContain("Bình tâm");
 
+      // Thu gọn gọn 1 nút duy nhất (bỏ khung đôi thừa trên mobile 390x844) khi bấm Lưu & ẩn
+      const kheHideBtn = drawer.querySelector('[data-test="khe-done-hide-btn"]');
+      expect(kheHideBtn).not.toBeNull();
+      kheHideBtn.click();
+      await nextTick();
+      expect(drawer.classList.contains("is-hidden-pill")).toBe(true);
+      expect(drawer.hasAttribute("open")).toBe(true);
+      const reopenPill = drawer.querySelector('[data-test="khe-reopen-pill"]');
+      expect(reopenPill).not.toBeNull();
+      reopenPill.click();
+      await nextTick();
+      expect(drawer.classList.contains("is-hidden-pill")).toBe(false);
+
       // Bấm lại -> gỡ dấu ấn nhưng vẫn giữ nguyên note/living_space_note
       chips[0].click();
       await nextTick();

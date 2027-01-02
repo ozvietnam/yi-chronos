@@ -137,6 +137,8 @@ const soulmateProfile = useSoulmateProfile({
 });
 
 const metaActiveTietKhi = ref("");
+const tang8Hidden = ref(false);
+const awakeningHidden = ref(false);
 const tang8Layer = computed(() => soulmateProfile.layers.value.body_mirror || null);
 const tang8State = computed(() => ({
   battery_status: tang8Layer.value?.battery_status || "chua_ghi",
@@ -843,7 +845,11 @@ onBeforeUnmount(() => {
         @open-mirror="openLocalMirrorFromFront"
         @update-prefs="onTietKhiPrefsUpdate"
       />
-      <details class="nt-tang8-drawer">
+      <details
+        class="nt-tang8-drawer"
+        :class="{ 'is-hidden-pill': tang8Hidden }"
+        :open="tang8Hidden ? true : undefined"
+      >
         <summary>{{ tang8SummaryLabel }}</summary>
         <div class="nt-tang8-body">
           <Tang8BatteryAlertCard
@@ -854,10 +860,15 @@ onBeforeUnmount(() => {
             :storage-scope="tietKhiStorageScope"
             @update-layer8="onTang8Update"
             @open-mirror="openLocalMirrorFromFront"
+            @hidden-change="tang8Hidden = $event"
           />
         </div>
       </details>
-      <details class="nt-tang8-drawer nt-awakening-drawer">
+      <details
+        class="nt-tang8-drawer nt-awakening-drawer"
+        :class="{ 'is-hidden-pill': awakeningHidden }"
+        :open="awakeningHidden ? true : undefined"
+      >
         <summary>{{ awakeningSummaryLabel }}</summary>
         <div class="nt-tang8-body">
           <KheTinhThucAwakeningCard
@@ -866,6 +877,7 @@ onBeforeUnmount(() => {
             :initial-mark="awakeningMark"
             :storage-scope="tietKhiStorageScope"
             @mark-awakening="onAwakeningMark"
+            @hidden-change="awakeningHidden = $event"
           />
         </div>
       </details>
@@ -2103,6 +2115,17 @@ onBeforeUnmount(() => {
   outline-offset: 2px;
 }
 .nt-tang8-body { padding: 6px 0 4px; }
+.nt-tang8-drawer.is-hidden-pill {
+  border: none;
+  background: transparent;
+  padding: 0;
+}
+.nt-tang8-drawer.is-hidden-pill > summary {
+  display: none;
+}
+.nt-tang8-drawer.is-hidden-pill > .nt-tang8-body {
+  padding: 0;
+}
 @media print {
   .nt-front-pulse,
   .nt-shell.is-local-mode > .nt-header,

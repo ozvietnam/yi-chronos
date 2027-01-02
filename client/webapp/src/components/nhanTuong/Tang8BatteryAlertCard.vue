@@ -24,7 +24,7 @@ const props = defineProps({
   storageScope: { type: String, default: "" },
 });
 
-const emit = defineEmits(["update-layer8", "open-mirror"]);
+const emit = defineEmits(["update-layer8", "open-mirror", "hidden-change"]);
 
 const safeScope = computed(() => {
   const s = String(props.storageScope || "").trim();
@@ -51,6 +51,7 @@ function writeHidden(val) {
   }
 }
 watch(safeScope, () => { hiddenAfterDone.value = readHidden(); }, { immediate: true });
+watch(hiddenAfterDone, (v) => { emit("hidden-change", Boolean(v)); }, { immediate: true });
 
 function hideAfterSave() {
   hiddenAfterDone.value = true;

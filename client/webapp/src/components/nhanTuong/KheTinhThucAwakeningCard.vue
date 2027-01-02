@@ -23,7 +23,7 @@ const props = defineProps({
   storageScope: { type: String, default: "" },
 });
 
-const emit = defineEmits(["mark-awakening"]);
+const emit = defineEmits(["mark-awakening", "hidden-change"]);
 
 const safeScope = computed(() => {
   const s = String(props.storageScope || "").trim();
@@ -92,6 +92,7 @@ function reopenCard() {
 }
 
 watch(safeScope, hydrate, { immediate: true });
+watch(hiddenAfterDone, (v) => { emit("hidden-change", Boolean(v)); }, { immediate: true });
 watch(
   () => props.initialMark,
   (val) => {
