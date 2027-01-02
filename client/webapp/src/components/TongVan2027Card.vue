@@ -6,6 +6,14 @@
 import { computed, onMounted, ref, watch } from "vue";
 import { loiDeHieu } from "../lib/loiDeHieu.js";
 import { resolvePersonTimezone } from "../lib/dongHo.js";
+import { currentUser, isAuthenticated } from "../stores/authStore.js";
+import { activePerson } from "../stores/userDataStore.js";
+import {
+  ACTIVE_DILEMMAS,
+  CAREER_INDUSTRIES,
+  CAREER_ROLES,
+  useSoulmateProfile,
+} from "../composables/useSoulmateProfile.js";
 import { downloadTongVan2027CardPng } from "../utils/tongVan2027CardPng.js";
 import TruyXuat3LopDrawer from "./TruyXuat3LopDrawer.vue";
 
@@ -43,6 +51,48 @@ const STAGE_TOP_CONCERN = Object.freeze({
   giu_co_nghiep: "tien_bac",
   an_hoa: "suc_khoe",
 });
+
+const PROFILE_CONCERN_TO_TV27 = Object.freeze({
+  mo_rong_lam_an: "su_nghiep",
+  doi_viec: "su_nghiep",
+  giu_an_toan_tien: "tien_bac",
+  go_khuc_mac_tinh_cam: "tinh_cam",
+  huong_di_con_cai: "tinh_cam",
+  hoi_phuc_nang_luong: "suc_khoe",
+});
+
+const PROFILE_CONCERN_LABELS = Object.freeze({
+  mo_rong_lam_an: "Mở rộng làm ăn",
+  doi_viec: "Đổi việc",
+  giu_an_toan_tien: "Giữ an toàn tiền",
+  go_khuc_mac_tinh_cam: "Gỡ khúc mắc tình cảm",
+  huong_di_con_cai: "Hướng đi con cái",
+  hoi_phuc_nang_luong: "Hồi phục năng lượng",
+});
+
+const DILEMMA_TO_TV27 = Object.freeze({
+  ky_hop_dong: "quyet_dinh",
+  hun_von: "tien_bac",
+  doi_viec: "su_nghiep",
+  mua_nha: "quyet_dinh",
+  tinh_cam: "tinh_cam",
+  can_pin: "suc_khoe",
+});
+
+const CAREER_ROLE_LABELS = Object.freeze(
+  Object.fromEntries(CAREER_ROLES.map((item) => [item.id, item.label])),
+);
+const CAREER_INDUSTRY_LABELS = Object.freeze(
+  Object.fromEntries(CAREER_INDUSTRIES.map((item) => [item.id, item.label])),
+);
+const DILEMMA_LABELS = Object.freeze(
+  Object.fromEntries(ACTIVE_DILEMMAS.map((item) => [item.id, item.label])),
+);
+
+function pickLabel(map, key) {
+  if (typeof key !== "string" || !key) return "";
+  return Object.hasOwn(map, key) ? map[key] : "";
+}
 
 const PUBLIC_DOMAIN_RE = /PUBLIC[-_\s]+DOMAIN/gi;
 
@@ -113,11 +163,71 @@ const batTu = computed(() => duLieu.value?.bat_tu || null);
 const haLac = computed(() => duLieu.value?.ha_lac || null);
 const maiHoa = computed(() => duLieu.value?.mai_hoa_tet || null);
 
+const numericPersonId = computed(() => {
+  const raw = activePerson.value?.id;
+  if (typeof raw === "number" && Number.isInteger(raw) && raw > 0) return raw;
+  const s = String(raw ?? "").trim();
+  return /^[1-9]\d*$/.test(s) ? Number(s) : "";
+});
+
+const soulmateUserId = computed(() => {
+  const raw = currentUser.value?.user_id ?? currentUser.value?.id;
+  return raw !== null && raw !== undefined ? raw : "";
+});
+
+const soulmateProfile = useSoulmateProfile({
+  activePerson,
+  userId: soulmateUserId,
+  personId: numericPersonId,
+  isLoggedIn: isAuthenticated,
+});
+
+const profileLayers = computed(() => soulmateProfile.layers.value || {});
+const savedDilemmaLayer = computed(() => {
+  const d = profileLayers.value?.dilemma;
+  return d && typeof d === "object" ? d : {};
+});
+const savedCareerLayer = computed(() => {
+  const c = profileLayers.value?.career;
+  return c && typeof c === "object" ? c : {};
+});
+
+const savedContextLine = computed(() => {
+  const parts = [];
+  const concernLabel = pickLabel(PROFILE_CONCERN_LABELS, savedDilemmaLayer.value.concern);
+  const dilemmaLabel = pickLabel(DILEMMA_LABELS, savedDilemmaLayer.value.active_dilemma);
+  const roleLabel = pickLabel(CAREER_ROLE_LABELS, savedCareerLayer.value.role);
+  const industryLabel = pickLabel(CAREER_INDUSTRY_LABELS, savedCareerLayer.value.industry);
+  if (concernLabel) parts.push(concernLabel);
+  else if (dilemmaLabel) parts.push(dilemmaLabel);
+  if (roleLabel) parts.push(roleLabel);
+  if (industryLabel) parts.push(industryLabel);
+  return parts.join(" · ");
+});
+
 const activeConcernKey = computed(() => {
-  const c = String(props.concern || "").trim();
-  if (CONCERN_META[c]) return c;
-  const s = String(props.lifeStage || "").trim();
-  return STAGE_TOP_CONCERN[s] || "";
+  const propConcern = String(props.concern || "").trim();
+  if (CONCERN_META[propConcern]) return propConcern;
+
+  const profileConcern = String(savedDilemmaLayer.value.concern || "").trim();
+  if (CONCERN_META[profileConcern]) return profileConcern;
+  const mappedProfileConcern = pickLabel(PROFILE_CONCERN_TO_TV27, profileConcern);
+  if (mappedProfileConcern) return mappedProfileConcern;
+
+  const activeDilemma = String(savedDilemmaLayer.value.active_dilemma || "").trim();
+  const mappedDilemma = pickLabel(DILEMMA_TO_TV27, activeDilemma);
+  if (mappedDilemma) return mappedDilemma;
+
+  const stage = String(props.lifeStage || "").trim();
+  if (STAGE_TOP_CONCERN[stage]) return STAGE_TOP_CONCERN[stage];
+
+  if (
+    pickLabel(CAREER_ROLE_LABELS, savedCareerLayer.value.role)
+    || pickLabel(CAREER_INDUSTRY_LABELS, savedCareerLayer.value.industry)
+  ) {
+    return "su_nghiep";
+  }
+  return "";
 });
 
 const activeConcernMeta = computed(() =>
@@ -366,6 +476,9 @@ watch(
     <div class="tv27-body">
       <p v-if="activeConcernMeta" class="tv27-focus-bar" data-test="tv27-focus-bar">
         <strong>Ưu tiên góc nhìn: {{ activeConcernMeta.label }}</strong> — {{ activeConcernMeta.hint }}
+        <span v-if="savedContextLine" class="tv27-saved-context" data-test="tv27-saved-context">
+          Hồ sơ đã lưu: {{ savedContextLine }}
+        </span>
       </p>
       <p v-if="!birthIso" class="tv27-hint" data-test="tv27-empty">
         Nhập ngày và giờ sinh ở khung đầu trang để đối chiếu cùng lúc 3 góc nhìn cho năm Đinh Mùi 2027.
@@ -529,6 +642,12 @@ watch(
 }
 .tv27-focus-bar strong {
   color: var(--read-note-accent);
+}
+.tv27-saved-context {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.78rem;
+  color: var(--read-text-dim);
 }
 .tv27-focus-pill {
   display: inline-flex;

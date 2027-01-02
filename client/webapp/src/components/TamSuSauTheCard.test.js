@@ -4,6 +4,11 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import TamSuSauTheCard from "./TamSuSauTheCard.vue";
+import {
+  STORAGE_PREFIX,
+  resetSoulmateStateForTest,
+  useSoulmateProfile,
+} from "../composables/useSoulmateProfile.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const mountedApps = [];
@@ -73,6 +78,7 @@ const SAMPLE_RESULT = {
 beforeEach(() => {
   localStorage.clear();
   sessionStorage.clear();
+  resetSoulmateStateForTest();
 });
 
 afterEach(() => {
@@ -81,7 +87,9 @@ afterEach(() => {
     entry.app.unmount();
     entry.host.remove();
   }
+  resetSoulmateStateForTest();
   document.body.innerHTML = "";
+  vi.useRealTimers();
   vi.restoreAllMocks();
 });
 
@@ -177,7 +185,14 @@ describe("TamSuSauTheCard (Bee 30, decisions/0062)", () => {
     expect(panel.querySelector('[data-tier="2"]')).not.toBeNull();
     expect(panel.querySelector('[data-tier="3"]')).not.toBeNull();
     expect(firstBtn.getAttribute("aria-pressed")).toBe("true");
-    expect(localStorage.length).toBe(0);
+    expect(panel.querySelector('[data-test="ts6-saved-badge"]')?.textContent).toContain("✓ Đã lưu vào hồ sơ");
+    expect(localStorage.length).toBe(1);
+    expect(localStorage.key(0)).toBe(`${STORAGE_PREFIX}guest`);
+    expect(JSON.parse(localStorage.getItem(`${STORAGE_PREFIX}guest`))).toEqual({
+      dilemma: { concern: "mo_rong_lam_an" },
+    });
+    expect(localStorage.getItem(`${STORAGE_PREFIX}guest`)).not.toContain("Lan Anh");
+    expect(localStorage.getItem(`${STORAGE_PREFIX}guest`)).not.toContain("1992-07-24");
     expect(sessionStorage.length).toBe(0);
 
     // Mở tầng 3 và bấm mở sách gốc qua TruyXuat3LopDrawer → BookSourceModal
@@ -194,12 +209,14 @@ describe("TamSuSauTheCard (Bee 30, decisions/0062)", () => {
     document.body.querySelector(".bsm-close")?.click();
     await flush();
 
-    // Bấm "Để lúc khác" → đóng gọn panel và trả focus về thẻ vừa chọn
+    // Bấm "Để lúc khác" trong cửa sổ 1.5s vừa lưu → ẩn ngay lưới 6 nút trong cùng phiên, giữ thẳng lời giải đáp
     host.querySelector('[data-test="ts6-dismiss"]').click();
     await flush();
-    expect(host.querySelector('[data-test="ts6-result-panel"]')).toBeNull();
-    expect(firstBtn.getAttribute("aria-pressed")).toBe("false");
-    expect(document.activeElement).toBe(firstBtn);
+    expect(host.querySelector('[data-test="ts6-saved-badge"]')).toBeNull();
+    expect(host.querySelector('[data-test="ts6-card-grid"]')).toBeNull();
+    expect(host.querySelectorAll("[data-card-id]")).toHaveLength(0);
+    expect(host.querySelector('[data-test="ts6-dismiss"]')).toBeNull();
+    expect(host.querySelector('[data-test="ts6-result-panel"]')?.textContent).toContain("đi từng bước chắc tay");
   });
 
   it("xử lý êm lỗi mạng, 503 và 422 bằng lời Việt ấm áp, không lộ lỗi kỹ thuật", async () => {
@@ -286,6 +303,10 @@ describe("TamSuSauTheCard (Bee 30, decisions/0062)", () => {
         return makeResponse({ jsonImpl: async () => ({ cards: SAMPLE_CARDS, zero_llm: true }) });
       }
       if (String(url).includes("/tam-su-6-the") && opts?.method === "POST") {
+        const body = JSON.parse(opts.body || "{}");
+        if (body.card_id === "doi_viec") {
+          return makeResponse({ ok: false, status: 503 });
+        }
         return makeResponse({
           jsonImpl: async () => ({
             ...SAMPLE_RESULT,
@@ -338,7 +359,7 @@ describe("TamSuSauTheCard (Bee 30, decisions/0062)", () => {
     await flush();
     expect(first.host.querySelector('[data-test="ts6-result-panel"]')).not.toBeNull();
 
-    // Escape bình thường trong panel → đóng panel và trả focus về thẻ vừa chọn
+    // Escape bình thường trong panel vừa lưu → ẩn ngay lưới 6 nút trong cùng phiên, giữ lời giải đáp
     const normalEsc = new KeyboardEvent("keydown", {
       key: "Escape",
       bubbles: true,
@@ -347,10 +368,145 @@ describe("TamSuSauTheCard (Bee 30, decisions/0062)", () => {
     dismissA.dispatchEvent(normalEsc);
     await flush();
     expect(normalEsc.defaultPrevented).toBe(true);
-    expect(first.host.querySelector('[data-test="ts6-result-panel"]')).toBeNull();
-    expect(document.activeElement).toBe(btnA);
+    expect(first.host.querySelector('[data-test="ts6-card-grid"]')).toBeNull();
+    expect(first.host.querySelector('[data-test="ts6-dismiss"]')).toBeNull();
+    expect(first.host.querySelector('[data-test="ts6-result-panel"]')?.textContent).toContain("cổ thư phạm vi công cộng");
     // Panel thứ hai vẫn mở độc lập
     expect(second.host.querySelector('[data-test="ts6-result-panel"]')).not.toBeNull();
+
+    // Với trạng thái chưa lưu (lỗi 503): Escape đóng panel và trả focus về thẻ vừa chọn
+    resetSoulmateStateForTest();
+    const unsaved = mountCard();
+    await flush();
+    const unsavedBtn = unsaved.host.querySelector('[data-card-id="doi_viec"]');
+    unsavedBtn.click();
+    await flush();
+    const unsavedDismiss = unsaved.host.querySelector('[data-test="ts6-dismiss"]');
+    expect(unsavedDismiss).not.toBeNull();
+    unsavedDismiss.focus();
+    const escUnsaved = new KeyboardEvent("keydown", {
+      key: "Escape",
+      bubbles: true,
+      cancelable: true,
+    });
+    unsavedDismiss.dispatchEvent(escUnsaved);
+    await flush();
+    expect(escUnsaved.defaultPrevented).toBe(true);
+    expect(unsaved.host.querySelector('[data-test="ts6-result-panel"]')).toBeNull();
+    expect(document.activeElement).toBe(unsavedBtn);
+  });
+
+  it("chọn 1 thẻ → lưu vào useSoulmateProfile, hiện badge 1.5s rồi ẩn vĩnh viễn lưới 6 nút (decisions/0064)", async () => {
+    vi.useFakeTimers();
+    const clearSpy = vi.spyOn(globalThis, "clearTimeout");
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (url, opts) => {
+      if (String(url).includes("/tam-su-6-the/cards")) {
+        return makeResponse({ jsonImpl: async () => ({ cards: SAMPLE_CARDS, zero_llm: true }) });
+      }
+      if (String(url).includes("/tam-su-6-the") && opts?.method === "POST") {
+        return makeResponse({ jsonImpl: async () => SAMPLE_RESULT });
+      }
+      return makeResponse({ ok: false, status: 404 });
+    });
+
+    const { host, app } = mountCard({
+      birthDatetimeLocal: "1992-07-24T14:30:00",
+      gender: "nữ",
+    });
+    await vi.runAllTimersAsync();
+    await nextTick();
+
+    host.querySelector('[data-card-id="mo_rong_lam_an"]').click();
+    await Promise.resolve();
+    await Promise.resolve();
+    await Promise.resolve();
+    await nextTick();
+    await nextTick();
+
+    // Đang trong nhịp 1.5s: badge "✓ Đã lưu vào hồ sơ" hiển thị rõ
+    expect(host.querySelector('[data-test="ts6-saved-badge"]')?.textContent).toContain("✓ Đã lưu vào hồ sơ");
+    expect(JSON.parse(localStorage.getItem(`${STORAGE_PREFIX}guest`))).toEqual({
+      dilemma: { concern: "mo_rong_lam_an" },
+    });
+
+    // Sau 1.5s: lưới 6 nút chọn ẩn vĩnh viễn, chỉ giữ thẳng lời giải đáp + TruyXuat3LopDrawer
+    await vi.advanceTimersByTimeAsync(1500);
+    await nextTick();
+
+    expect(host.querySelector('[data-test="ts6-saved-badge"]')).toBeNull();
+    expect(host.querySelector('[data-test="ts6-card-grid"]')).toBeNull();
+    expect(host.querySelectorAll("[data-card-id]")).toHaveLength(0);
+    expect(host.querySelector('[data-test="ts6-dismiss"]')).toBeNull();
+    expect(host.textContent).not.toContain("Bạn đang bận lòng điều gì tuần này?");
+    expect(host.textContent).toContain("Sổ tay Hồ sơ Tri Kỷ");
+    expect(host.querySelector('[data-test="ts6-result-panel"]').textContent).toContain("đi từng bước chắc tay");
+    expect(host.querySelector('[data-tier="1"]')).not.toBeNull();
+    expect(host.querySelector('[data-tier="3"]')).not.toBeNull();
+
+    // Kiểm dọn timer khi unmount đang còn nhịp badge
+    const fresh = mountCard();
+    resetSoulmateStateForTest();
+    await vi.runAllTimersAsync();
+    await nextTick();
+    fresh.host.querySelector('[data-card-id="doi_viec"]').click();
+    await Promise.resolve();
+    await Promise.resolve();
+    await Promise.resolve();
+    await nextTick();
+    clearSpy.mockClear();
+    fresh.app.unmount();
+    fresh.host.remove();
+    mountedApps.pop();
+    expect(clearSpy).toHaveBeenCalled();
+
+    app.unmount();
+    host.remove();
+    mountedApps.pop();
+  });
+
+  it("mount lại (mô phỏng F5) khi đã lưu dilemma.concern → 0ms ẩn lưới chọn và tự gọi thẳng POST hiển thị lời giải đáp", async () => {
+    const profile = useSoulmateProfile({ isLoggedIn: false });
+    await profile.saveLayer("dilemma", {
+      concern: "doi_viec",
+      active_dilemma: "hun_von",
+    });
+
+    const fetchSpy = vi.spyOn(globalThis, "fetch").mockImplementation(async (url, opts) => {
+      if (String(url).endsWith("/api/cross-paradigm/tam-su-6-the") && opts?.method === "POST") {
+        return makeResponse({
+          jsonImpl: async () => ({
+            ...SAMPLE_RESULT,
+            card: SAMPLE_CARDS[1],
+            tom_tat_10s: "Trước khi đổi việc, bồi đắp thêm một kỹ năng nền trong quý này.",
+          }),
+        });
+      }
+      return makeResponse({ ok: false, status: 404 });
+    });
+
+    const { host } = mountCard({
+      birthDatetimeLocal: "1992-07-24T14:30:00",
+      gender: "nữ",
+    });
+
+    // Ngay tại 0ms: không hiện lại lưới 6 nút hỏi lại!
+    expect(host.querySelector('[data-test="ts6-card-grid"]')).toBeNull();
+    expect(host.querySelectorAll("[data-card-id]")).toHaveLength(0);
+    expect(host.textContent).not.toContain("Bạn đang bận lòng điều gì tuần này?");
+    expect(host.querySelector('[data-test="ts6-dismiss"]')).toBeNull();
+
+    await flush();
+
+    // Không tốn GET /cards, gọi thẳng POST cho card_id đã lưu
+    expect(fetchSpy).toHaveBeenCalledTimes(1);
+    expect(String(fetchSpy.mock.calls[0][0])).toContain("/api/cross-paradigm/tam-su-6-the");
+    expect(JSON.parse(fetchSpy.mock.calls[0][1].body).card_id).toBe("doi_viec");
+    expect(host.querySelector('[data-test="ts6-result-panel"]').textContent).toContain("bồi đắp thêm một kỹ năng nền");
+    expect(host.querySelector('[data-test="ts6-card-grid"]')).toBeNull();
+    // Bảo toàn active_dilemma sẵn có và không rò PII
+    const stored = JSON.parse(localStorage.getItem(`${STORAGE_PREFIX}guest`));
+    expect(stored.dilemma).toEqual({ concern: "doi_viec", active_dilemma: "hun_von" });
+    expect(sessionStorage.length).toBe(0);
   });
 
   it("tuân thủ tuyệt đối chuẩn token --read-*, 0 màu thô, 0 tím AI, 0 !important, 0 v-html, 0 new RegExp(, 0 mã thô/CJK", () => {

@@ -5,6 +5,11 @@ import { createApp, nextTick, ref } from "vue";
 import { nhoMui } from "../lib/dongHo.js";
 import * as cardPng from "../utils/tongVan2027CardPng.js";
 import TongVan2027Card from "./TongVan2027Card.vue";
+import {
+  STORAGE_PREFIX,
+  resetSoulmateStateForTest,
+  useSoulmateProfile,
+} from "../composables/useSoulmateProfile.js";
 
 const COMPONENT_SOURCE = fs.readFileSync(path.resolve(__dirname, "TongVan2027Card.vue"), "utf8");
 
@@ -32,6 +37,7 @@ describe("TongVan2027Card", () => {
   beforeEach(() => {
     localStorage.clear();
     sessionStorage.clear();
+    resetSoulmateStateForTest();
     document.body.innerHTML = "";
     host = document.createElement("div");
     document.body.appendChild(host);
@@ -41,6 +47,7 @@ describe("TongVan2027Card", () => {
 
   afterEach(() => {
     if (app) app.unmount();
+    resetSoulmateStateForTest();
     vi.unstubAllGlobals();
   });
 
@@ -366,12 +373,93 @@ describe("TongVan2027Card", () => {
     expect(cards2[0].dataset.focused).toBe("true");
   });
 
+  it("đọc concern / dilemma / career đã lưu từ useSoulmateProfile và không hiện chip/lời nhắc hỏi lại (decisions/0064)", async () => {
+    const profile = useSoulmateProfile({ isLoggedIn: false });
+    await profile.saveLayer("dilemma", { concern: "giu_an_toan_tien" });
+    app = createApp(TongVan2027Card, {
+      birthDatetimeLocal: "1990-05-17T08:30",
+      gender: "nữ",
+      defaultOpen: true,
+    });
+    app.mount(host);
+    await cho();
+
+    expect(host.querySelector('[data-test="tv27-focus-bar"]').textContent).toContain("Tiền bạc");
+    expect(host.querySelector('[data-test="tv27-saved-context"]').textContent).toContain("Giữ an toàn tiền");
+    expect(host.querySelector('[data-test="tv27-saved-context"]').textContent).not.toContain("giu_an_toan_tien");
+    expect(host.querySelectorAll("input, textarea, select")).toHaveLength(0);
+    app.unmount();
+    host.innerHTML = "";
+
+    resetSoulmateStateForTest();
+    const profileDilemma = useSoulmateProfile({ isLoggedIn: false });
+    await profileDilemma.saveLayer("dilemma", { active_dilemma: "ky_hop_dong" });
+    app = createApp(TongVan2027Card, {
+      birthDatetimeLocal: "1990-05-17T08:30",
+      gender: "nam",
+      defaultOpen: true,
+    });
+    app.mount(host);
+    await cho();
+    expect(host.querySelector('[data-test="tv27-focus-bar"]').textContent).toContain("Quyết định");
+    expect(host.querySelector('[data-test="tv27-saved-context"]').textContent).toContain("Ký hợp đồng");
+    expect([...host.querySelectorAll(".tv27-card")].map((c) => c.dataset.cardKey)).toEqual([
+      "mai_hoa",
+      "bat_tu",
+      "ha_lac",
+    ]);
+    app.unmount();
+    host.innerHTML = "";
+
+    resetSoulmateStateForTest();
+    const profileCareer = useSoulmateProfile({ isLoggedIn: false });
+    await profileCareer.saveLayer("career", { role: "chu_dn", industry: "thuong_mai_xnk" });
+    app = createApp(TongVan2027Card, {
+      birthDatetimeLocal: "1990-05-17T08:30",
+      gender: "nam",
+      defaultOpen: true,
+    });
+    app.mount(host);
+    await cho();
+    expect(host.querySelector('[data-test="tv27-focus-bar"]').textContent).toContain("Sự nghiệp");
+    expect(host.querySelector('[data-test="tv27-saved-context"]').textContent).toContain("Chủ DN / Tự kinh doanh");
+    expect(host.querySelector('[data-test="tv27-saved-context"]').textContent).toContain("Thương mại – XNK");
+    expect(localStorage.getItem(`${STORAGE_PREFIX}guest`)).not.toContain("1990-05-17");
+
+    // Tương thích ngược: prop concern vẫn được ưu tiên cao nhất khi truyền trực tiếp
+    app.unmount();
+    host.innerHTML = "";
+    app = createApp(TongVan2027Card, {
+      birthDatetimeLocal: "1990-05-17T08:30",
+      gender: "nam",
+      concern: "tinh_cam",
+      defaultOpen: true,
+    });
+    app.mount(host);
+    await cho();
+    expect(host.querySelector('[data-test="tv27-focus-bar"]').textContent).toContain("Tình cảm");
+    expect(host.querySelector('[data-test="tv27-saved-context"]').textContent).toContain("Chủ DN / Tự kinh doanh");
+  });
+
   it("tuân thủ chuẩn CSS/bảo mật: 0 hex/rgb/hsl, 0 tím AI, 0 v-html, chỉ dùng book_id PD đã kiểm chứng", () => {
+    const srcWithoutSanitizer = COMPONENT_SOURCE
+      .replace('const PUBLIC_DOMAIN_RE = /PUBLIC[-_\\s]+DOMAIN/gi;', "")
+      .replace('.replace(PUBLIC_DOMAIN_RE, "cổ thư phạm vi công cộng")', "")
+      .replace('.replace(/\\bSP_[A-Z0-9_]+\\b/g, "tập mẫu đối chứng")', "")
+      .replace('.replace(/urn:yi:[a-z0-9:_/.-]+/gi, "cổ thư phạm vi công cộng")', "");
     expect(COMPONENT_SOURCE).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
     expect(COMPONENT_SOURCE).not.toMatch(/rgba?\(|hsla?\(/i);
     expect(COMPONENT_SOURCE).not.toMatch(/\bv-html\b/i);
     expect(COMPONENT_SOURCE).not.toMatch(/bat-tu-ha-lac-va-quy-dao-doi-nguoi/i);
-    expect(COMPONENT_SOURCE).not.toMatch(/purple|violet|indigo/i);
+    expect(COMPONENT_SOURCE).not.toMatch(/purple|violet|indigo|fuchsia|magenta/i);
+    expect(COMPONENT_SOURCE).not.toContain("!important");
+    expect(COMPONENT_SOURCE).not.toContain("new RegExp(");
+    expect(COMPONENT_SOURCE).not.toContain("localStorage");
+    expect(COMPONENT_SOURCE).not.toContain("sessionStorage");
+    expect(COMPONENT_SOURCE).not.toMatch(/<input|<textarea|<select/i);
+    expect(srcWithoutSanitizer).not.toMatch(/PUBLIC_DOMAIN|urn:yi:|\bSP_[A-Z0-9_]+/);
+    expect(COMPONENT_SOURCE).not.toMatch(/[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/);
+    expect(COMPONENT_SOURCE.toLowerCase()).not.toMatch(/(?:^|[^\p{L}\p{N}_])xu(?:[^\p{L}\p{N}_]|$)|bảng giá|thanh toán/iu);
     expect(COMPONENT_SOURCE).toContain("var(--read-");
   });
 });
