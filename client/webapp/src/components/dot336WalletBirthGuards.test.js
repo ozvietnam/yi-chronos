@@ -216,37 +216,28 @@ describe("Đợt 336 — chắn JSON HTTP 200 HTML/mảng & khóa đua cho ví/n
     w2.app.unmount();
   });
 
-  it("UserBadge không ghi đè số dư cũ lên header sau khi đăng xuất và chịu HTML 200", async () => {
-    let resolveBal;
-    vi.stubGlobal("fetch", vi.fn(async (url) => {
-      if (url === "/api/wallet") {
-        return new Promise((resolve) => {
-          resolveBal = () => resolve(new Response(JSON.stringify({ balance: 777 }), { status: 200 }));
-        });
-      }
-      return new Response("{}", { status: 200 });
-    }));
+  it("UserBadge không gọi /api/wallet mặt tiền (0062), không rò .ub-xu và chịu đổi tài khoản sạch", async () => {
+    const fetchSpy = vi.fn(async () => new Response("<html>err</html>", { status: 200 }));
+    vi.stubGlobal("fetch", fetchSpy);
 
     currentUser.value = { user_id: 1, display_name: "Minh", role: "user" };
     sessionToken.value = "tok-1";
     const { host, app } = mount(UserBadge);
     await flush();
+    expect(host.textContent).toContain("Minh");
+    expect(host.querySelector(".ub-xu")).toBeNull();
+    expect(fetchSpy.mock.calls.filter(([url]) => String(url).includes("/api/wallet"))).toHaveLength(0);
 
-    // Đăng xuất trong lúc /api/wallet đang bay
+    // Đăng xuất rồi đăng nhập lại -> không rò .ub-xu cũ, vẫn không gọi /api/wallet
     currentUser.value = null;
     sessionToken.value = null;
     await flush();
-    resolveBal();
-    await flush();
-    expect(host.textContent).not.toContain("777 xu");
-
-    // Đăng nhập lại với phản hồi HTML 200 -> xác nhận header đã mount tên "Lan" nhưng không rò .ub-xu cũ
-    vi.stubGlobal("fetch", vi.fn(async () => new Response("<html>err</html>", { status: 200 })));
     currentUser.value = { user_id: 2, display_name: "Lan", role: "user" };
     sessionToken.value = "tok-2";
     await flush();
     expect(host.textContent).toContain("Lan");
     expect(host.querySelector(".ub-xu")).toBeNull();
+    expect(fetchSpy.mock.calls.filter(([url]) => String(url).includes("/api/wallet"))).toHaveLength(0);
     app.unmount();
   });
 
