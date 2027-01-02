@@ -1,0 +1,30 @@
+{
+  "book_id": "mai-hoa-tam-quoc-chi-phuong-ky-q29-pd",
+  "title_vi": "Tam Quốc Chí · Ngụy Thư Phương Kỹ Truyện (Quyển 29)",
+  "title_orig": "Tam Quoc Chi · Nguy Thu Phuong Ky Truyen (Quyen 29)",
+  "author": "Tran Tho",
+  "author_vi": "Trần Thọ · Bùi Tùng Chi chú",
+  "year": 290,
+  "era_vi": "Tây Tấn (280–290)",
+  "subject": "mai_hoa_luc_hao",
+  "subject_id": "mai_hoa_luc_hao",
+  "school": "luc_hao",
+  "source_edition": "Văn bản điểm hiệu phạm vi công cộng từ Wikisource (Tam Quốc Chí Quyển 29)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "source_url": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%9C%8B%E5%BF%97/%E5%8D%B729",
+  "bytes_utf8": 42345,
+  "language": "vi",
+  "lang": "vi",
+  "language_orig": "co_han",
+  "notes_vi": "Phục dựng trọn bộ 10 trang phạm vi công cộng thiên Phương Kỹ Truyện trong Tam Quốc Chí · Ngụy Thư Quyển 29 do Trần Thọ soạn và Bùi Tùng Chi chú giải. Nguồn gồm 2 phần, 112 dòng, 20.795 ký tự thô và bỏ thẻ, 20.791 ký tự không trắng, 16.855 chữ Hán gốc (16.853 chữ Hán thông dụng thuộc 1.870 mặt chữ riêng, 0 chữ cổ mở rộng khối A và đúng 2 chữ cổ mở rộng khối B trở lên tại mã 0x29944 dòng 50 và 0x23fd6 dòng 105). Bao quát toàn diện năm nhân vật kỳ tài Hoa Đà, Đỗ Quỳ (kèm Mã Quân), Chu Kiến Bình, Chu Tuyên và Quản Lộ cùng Lời Bình cuối quyển, làm rõ nền tảng ngoại ứng tượng số, phong giác, điểu minh, xạ phúc và phối Can Chi Ngũ Hành tiền thân của Mai Hoa và Lục Hào."
+}

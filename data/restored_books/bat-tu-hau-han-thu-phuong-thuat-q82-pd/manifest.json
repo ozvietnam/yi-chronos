@@ -1,0 +1,30 @@
+{
+  "book_id": "bat-tu-hau-han-thu-phuong-thuat-q82-pd",
+  "title_vi": "Hậu Hán Thư · Phương Thuật Liệt Truyện (Quyển 82 Thượng–Hạ)",
+  "title_orig": "Hau Han Thu · Phuong Thuat Liet Truyen (Quyen 82 Thuong Ha)",
+  "author": "Pham Diep",
+  "author_vi": "Phạm Diệp · Lý Hiền chú",
+  "year": 445,
+  "era_vi": "Nam Triều Lưu Tống (432–445)",
+  "subject": "bat_tu",
+  "subject_id": "bat_tu",
+  "school": "bat_tu",
+  "source_edition": "Văn bản điểm hiệu phạm vi công cộng từ Wikisource (Hậu Hán Thư Quyển 82)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "source_url": "https://zh.wikisource.org/wiki/%E5%BE%8C%E6%BC%A2%E6%9B%B8/%E5%8D%B782%E4%B8%8A",
+  "bytes_utf8": 42011,
+  "language": "vi",
+  "lang": "vi",
+  "language_orig": "co_han",
+  "notes_vi": "Phục dựng trọn bộ mười trang thuần Việt có kiểm toán từ văn bản điểm hiệu phạm vi công cộng Hậu Hán Thư Quyển 82 Thượng và Quyển 82 Hạ (Phương Thuật Liệt Truyện) do Phạm Diệp biên soạn và Lý Hiền chú giải: toàn tệp gồm 263 dòng, 13.518 ký tự thô, 13.518 ký tự bỏ thẻ, 13.512 ký tự không khoảng trắng và 10.940 chữ Hán (10.939 chữ thông dụng thuộc 1.714 mặt chữ riêng cùng 1 chữ cổ mở rộng khối B trở lên ở truyện Vương Kiều). Hệ thống hóa đầy đủ lời Tổng tự, bình ngữ hai quyển và tiểu sử các phương sĩ, thuật gia, danh y tiêu biểu thời Đông Hán như Nhâm Văn Công, Quách Hiến, Hứa Dương, Cao Hoạch, Vương Kiều, Tạ Di Ngô, Dương Do, Lý Nam, Lý Hợp, Đoạn Ế, Liêu Phù, Chiết Tượng, Phàn Anh, Đường Đàn, Công Sa Mục, Hứa Mạn, Triệu Ngạn, Phàn Chí Trương, Đan Dương, Hàn Thuyết, Đổng Phù, Quách Ngọc, Hoa Đà, Ngô Phổ, Phàn A, Từ Đăng, Triệu Bỉnh, Phí Trường Phòng, Kế Tử Huấn, Lưu Căn, Tả Từ, Vương Chân, Hách Mạnh Tiết và Vương Hòa Bình. Tủ sách Tứ Trụ và Thuật Số cổ điển."
+}
