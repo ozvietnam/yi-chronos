@@ -87,6 +87,125 @@ const batTuPolyphonic = ref(null);
 const haLacData = ref(null);
 const copyTuTruStatus = ref("");
 
+const SAMPLE_SPACE_LABELS = Object.freeze({
+  SP_BAT_TU_STRATIFIED_720: "720 lá số mẫu phân tầng",
+});
+const QUOTE_TRANSLATION_VI = Object.freeze({
+  "夫運者，人生之傳舍。": "Vận hạn giống như trạm dừng chân trên hành trình đời người.",
+});
+function formatSampleSpaceLabel(raw) {
+  const s = String(raw || "").trim();
+  if (!s) return "";
+  if (SAMPLE_SPACE_LABELS[s]) return SAMPLE_SPACE_LABELS[s];
+  return s.replace(/\bSP_[A-Z0-9_]+\b/g, "tập mẫu đối chứng");
+}
+function formatSourceUrnLabel(raw) {
+  const s = String(raw || "").trim();
+  if (!s) return "";
+  if (s.includes("tam-menh-thong-hoi:p2:11365-11375")) {
+    return "Tam Mệnh Thông Hội — chương Luận Vận (cổ thư phạm vi công cộng)";
+  }
+  if (/tam-menh-thong-hoi/i.test(s)) return "Tam Mệnh Thông Hội (cổ thư phạm vi công cộng)";
+  if (/urn:yi:wikisource:tang-san-boc-dich/i.test(s)) return "Tăng San Bốc Dịch (cổ thư phạm vi công cộng)";
+  if (/urn:yi:wikisource:ditiansui/i.test(s)) return "Trích Thiên Tủy (cổ thư phạm vi công cộng)";
+  if (/urn:yi:wikisource:yuanhai/i.test(s)) return "Uyên Hải Tử Bình (cổ thư phạm vi công cộng)";
+  if (/urn:yi:[a-z0-9:_/.-]+/i.test(s)) return "Cổ thư phạm vi công cộng";
+  return s;
+}
+function sanitizePolyphonicText(raw) {
+  return String(raw || "")
+    .replace(/\bSP_BAT_TU_STRATIFIED_720\b/g, "720 lá số mẫu phân tầng")
+    .replace(/\bSP_[A-Z0-9_]+\b/g, "tập mẫu đối chứng")
+    .replace(/三命通會・人生傳舍/g, "Tam Mệnh Thông Hội — chương Luận Vận (cổ thư phạm vi công cộng)")
+    .replace(/夫運者，人生之傳舍。/g, "Vận hạn giống như trạm dừng chân trên hành trình đời người.")
+    .replace(/`?rule-[a-z0-9-]+`?/gi, "")
+    .replace(/\bgói W\d{2}\b|\bW\d{2}\b/gi, "")
+    .replace(/urn:yi:[a-z0-9:_/.-]+/gi, "cổ thư phạm vi công cộng")
+    .replace(/ {2,}/g, " ")
+    .replace(/ ([:;,.])/g, "$1")
+    .trim();
+}
+const readerBatTuPolyphonic = computed(() => {
+  const ctx = batTuPolyphonic.value;
+  if (!ctx || typeof ctx !== "object") return null;
+  const nextBase = ctx.base_rate && typeof ctx.base_rate === "object"
+    ? {
+        ...ctx.base_rate,
+        sample_space_id: ctx.base_rate.sample_space_id
+          ? formatSampleSpaceLabel(ctx.base_rate.sample_space_id)
+          : ctx.base_rate.sample_space_id,
+        guidance_vi: ctx.base_rate.guidance_vi
+          ? sanitizePolyphonicText(ctx.base_rate.guidance_vi)
+          : ctx.base_rate.guidance_vi,
+      }
+    : ctx.base_rate;
+  const nextVoices = Array.isArray(ctx.da_thanh_truong_phai)
+    ? ctx.da_thanh_truong_phai.map((v) => {
+        if (!v || typeof v !== "object") return v;
+        const quote = String(v.source_quote_zh || "").trim();
+        const translated = QUOTE_TRANSLATION_VI[quote] || "";
+        const rawStmt = sanitizePolyphonicText(v.statement_vi || "");
+        const stmt = translated && !rawStmt.includes(translated)
+          ? (rawStmt ? `${rawStmt} (Nghĩa: ${translated})` : translated)
+          : rawStmt;
+        return {
+          ...v,
+          statement_vi: stmt,
+          source_urn: v.source_urn ? formatSourceUrnLabel(v.source_urn) : v.source_urn,
+        };
+      })
+    : ctx.da_thanh_truong_phai;
+  return {
+    ...ctx,
+    base_rate: nextBase,
+    da_thanh_truong_phai: nextVoices,
+    author_respect_note_vi: ctx.author_respect_note_vi
+      ? sanitizePolyphonicText(ctx.author_respect_note_vi)
+      : ctx.author_respect_note_vi,
+  };
+});
+
+const FIRST_LAYER_GLOSSARY_ITEMS = Object.freeze([
+  { term: "Thực Thần", gloss: "nét biểu đạt, tạo giá trị" },
+  { term: "Chính Ấn", gloss: "nền học hỏi, nâng đỡ" },
+  { term: "Kiếp Tài", gloss: "năng lượng cạnh tranh, chia sẻ" },
+  { term: "Thất Sát", gloss: "áp lực rèn bản lĩnh" },
+  { term: "Phù Ức", gloss: "bù chỗ mỏng, bớt chỗ dư" },
+  { term: "Điều Hầu", gloss: "cân bằng nóng–lạnh theo mùa" },
+]);
+
+const firstLayerGlossary = computed(() => {
+  const bt = batTuData.value;
+  if (!bt) return [];
+  const pieces = [];
+  const ps = bt.tu_tru?.pillars || {};
+  for (const pos of ["year", "month", "day", "hour"]) {
+    const p = ps[pos];
+    if (!p) continue;
+    if (p.stem_thap_than) pieces.push(String(p.stem_thap_than));
+    for (const h of p.hidden_stems_with_thap_than || []) {
+      if (h?.thap_than) pieces.push(String(h.thap_than));
+    }
+  }
+  if (bt.cach_cuc?.cach_name) pieces.push(String(bt.cach_cuc.cach_name));
+  if (bt.dung_than?.dung_than_reason) pieces.push(String(bt.dung_than.dung_than_reason));
+  if (bt.dung_than?.dung_than_role_vi) pieces.push(String(bt.dung_than.dung_than_role_vi));
+  if (bt.dung_than?.cach_doc_thu_hai?.dung_than_reason) {
+    pieces.push(String(bt.dung_than.cach_doc_thu_hai.dung_than_reason));
+  }
+  if (bt.dung_than?.dieu_hau) pieces.push("điều hầu");
+  const methods = holisticData.value?.dung_than_method_plain;
+  if (methods && typeof methods === "object") {
+    for (const m of Object.values(methods)) {
+      if (m?.classical_name) pieces.push(String(m.classical_name));
+    }
+  }
+  const haystack = pieces.join(" | ").normalize("NFC").toLowerCase();
+  return FIRST_LAYER_GLOSSARY_ITEMS.filter(({ term }) =>
+    haystack.includes(term.normalize("NFC").toLowerCase()),
+  );
+});
+
 watch(batTuData, async (val) => {
   if (!val || batTuPolyphonic.value) return;
   try {
@@ -591,36 +710,64 @@ const dinhLyVanHanhItems = computed(() => {
   if (!Array.isArray(list)) return [];
   return list.filter((dl) => dl && typeof dl === "object" && dl.ten && dl.ly_do_khop);
 });
+function cleanParenLabel(raw) {
+  let out = String(raw || "").trim();
+  if (!out) return "";
+  while (/\([^()]*\)/.test(out)) {
+    out = out.replace(/\s*\(\s*([^()]*?)\s*\)\s*/g, (_, inner) => {
+      const cleaned = inner.trim();
+      return cleaned ? ` · ${cleaned} ` : " ";
+    });
+  }
+  return out
+    .replace(/^(?:\s*·\s*)+|(?:\s*·\s*)+$/g, "")
+    .replace(/(?:\s*·\s*){2,}/g, " · ")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+}
 const comboChips = computed(() => {
   const cc = holisticData.value?.combo_checks;
   if (!cc) return [];
   const chips = [];
+  const seen = new Set();
+  const pushChip = (text) => {
+    const clean = String(text || "").replace(/\s{2,}/g, " ").trim();
+    if (!clean || seen.has(clean)) return;
+    seen.add(clean);
+    chips.push(clean);
+  };
   for (const h of cc.luc_hop || []) {
-    if (h?.label && h?.element_vi) chips.push(`Chi hòa giải: ${h.label} (${h.element_vi})`);
+    if (h?.label && h?.element_vi) {
+      pushChip(`Chi hòa giải: ${cleanParenLabel(h.label)} (${cleanParenLabel(h.element_vi)})`);
+    }
   }
   for (const n of cc.ngu_hop_can || []) {
-    if (n?.label && n?.element_vi) chips.push(`Can kết nối: ${n.label} (${n.element_vi})`);
+    if (n?.label && n?.element_vi) {
+      pushChip(`Can kết nối: ${cleanParenLabel(n.label)} (${cleanParenLabel(n.element_vi)})`);
+    }
   }
   for (const t of cc.tu_hinh || []) {
-    if (t?.branch && t?.count) chips.push(`Tự lặp chi: ${t.branch} (×${t.count})`);
+    if (t?.branch && t?.count) pushChip(`Tự lặp chi: ${cleanParenLabel(t.branch)} (×${t.count})`);
   }
   for (const th of cc.tam_hinh || []) {
-    if (th?.label) chips.push(`Kéo căng bộ: ${th.label}`);
+    if (th?.label) pushChip(`Kéo căng bộ: ${cleanParenLabel(th.label)}`);
   }
   for (const lh of cc.luc_hai || []) {
-    if (lh?.label) chips.push(`Vênh nhịp nhẹ: ${lh.label}`);
+    if (lh?.label) pushChip(`Vênh nhịp nhẹ: ${cleanParenLabel(lh.label)}`);
   }
   for (const lp of cc.luc_pha || []) {
-    if (lp?.label) chips.push(`Đứt nhịp nhỏ: ${lp.label}`);
+    if (lp?.label) pushChip(`Đứt nhịp nhỏ: ${cleanParenLabel(lp.label)}`);
   }
   for (const cx of cc.thien_can_xung || []) {
-    if (cx?.label) chips.push(`Can ngược hướng: ${cx.label}`);
+    if (cx?.label) pushChip(`Can ngược hướng: ${cleanParenLabel(cx.label)}`);
   }
   for (const tk of cc.thien_khac_dia_xung || []) {
-    if (tk?.label) chips.push(`Ngược cả can chi: ${tk.label}`);
+    if (tk?.label) pushChip(`Ngược cả can chi: ${cleanParenLabel(tk.label)}`);
   }
   for (const thvx of cc.tham_hop_vong_xung || []) {
-    if (thvx?.position && thvx?.branch) chips.push(`Hợp dịu xung: ${thvx.position} (${thvx.branch})`);
+    if (thvx?.position && thvx?.branch) {
+      pushChip(`Hợp dịu xung: ${cleanParenLabel(thvx.position)} (${cleanParenLabel(thvx.branch)})`);
+    }
   }
   return chips;
 });
@@ -801,7 +948,7 @@ const doiGio1943Note = computed(() => {
           <span class="bs-val">{{ batTuData.tu_tru.solar_term.name_vi }}</span>
         </div>
       </div>
-      <Adr0002PolyphonicCard v-if="batTuPolyphonic" :context="batTuPolyphonic" compact />
+      <Adr0002PolyphonicCard v-if="readerBatTuPolyphonic" :context="readerBatTuPolyphonic" compact />
       <div
         v-if="batTuData.da_ty_dual_convention"
         class="dt-doc-hai bt-da-ty-note"
@@ -921,6 +1068,13 @@ const doiGio1943Note = computed(() => {
             {{ item.tuong_thien_nhien ? `${item.tuong_thien_nhien} · ` : "" }}Đời sống 2027: {{ String(item.tuong_doi_song_hien_dai).replace(/\.+$/, "") }}.{{ item.dieu_tiet ? ` ${item.dieu_tiet}` : "" }}
           </li>
         </ul>
+        <p v-if="firstLayerGlossary.length" class="bt-first-glossary" data-test="battu-first-layer-glossary">
+          <strong>Giải nghĩa nhanh:</strong>
+          <template v-for="(item, idx) in firstLayerGlossary" :key="item.term">
+            <template v-if="idx"> · </template>
+            <span><b>{{ item.term }}</b> ({{ item.gloss }})</span>
+          </template>
+        </p>
         <p class="bt-plain-note">{{ plainSummary.framingNote }}</p>
         <details v-if="dinhLyVanHanhItems.length" class="bt-plain-classical" data-test="battu-dinh-ly-goc">
           <summary>Quy luật nền đang vận hành trên lá này ({{ dinhLyVanHanhItems.length }})</summary>
@@ -1172,7 +1326,7 @@ const doiGio1943Note = computed(() => {
           </div>
         </div>
         <details class="ts-sach bt-dung-than-tier3" data-tier="3" data-test="battu-dung-than-tier3">
-          <summary>Tầng 3 · Cơ sở cổ thư (Dụng thần · Hỉ thần · Kỵ thần), cách đọc thứ hai &amp; lưu ý điều hầu</summary>
+          <summary>Tầng 3 · Cơ sở cổ thư (Dụng thần · Hỉ thần · Kỵ thần), cách đọc thứ hai &amp; lưu ý điều hầu (cân bằng nóng–lạnh theo mùa)</summary>
           <p class="dt-reason">{{ batTuData.dung_than.dung_than_reason }}</p>
         <div class="dt-suc" v-if="batTuData.dung_than.suc" data-test="suc-dung-than">
           <p class="ts-hai-cach"><strong>Dụng thần có lực không?</strong>
@@ -1221,7 +1375,7 @@ const doiGio1943Note = computed(() => {
           <p class="ts-nguon">{{ batTuData.dung_than.note }}</p>
         </details>
         <p class="ts-hai-cach" v-if="batTuData.dung_than.dieu_hau?.loi_o_la" data-test="dieu-hau">
-          <strong>Bảng dụng thần điều hầu của sách</strong><template v-if="batTuData.dung_than.dieu_hau.trang"> (tr. {{ batTuData.dung_than.dieu_hau.trang }})</template> ghi cho ngày
+          <strong>Bảng dụng thần điều hầu (cân bằng nóng–lạnh theo mùa) của sách</strong><template v-if="batTuData.dung_than.dieu_hau.trang"> (tr. {{ batTuData.dung_than.dieu_hau.trang }})</template> ghi cho ngày
           {{ batTuData.dung_than.dieu_hau.can_ngay }} sinh tháng {{ batTuData.dung_than.dieu_hau.chi_thang }}:
           «{{ batTuData.dung_than.dieu_hau.loi_sach }}» {{ batTuData.dung_than.dieu_hau.loi_o_la }}
         </p>
@@ -4856,6 +5010,19 @@ const doiGio1943Note = computed(() => {
 .bt-plain-el-chip[data-kind="dung"] { background: var(--read-cite-bg); }
 .bt-plain-el-chip[data-kind="ky"] { background: var(--read-vermilion-soft); }
 .bt-el-role { color: var(--read-text-dim); font-size: 0.74rem; }
+.bt-first-glossary {
+  margin: 0.65rem 0 0;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--read-border);
+  border-radius: 6px;
+  background: var(--read-bg-soft);
+  font-size: 0.81rem;
+  line-height: 1.5;
+  color: var(--read-text-soft);
+}
+.bt-first-glossary b {
+  color: var(--read-heading);
+}
 .bt-plain-note {
   margin: 0.65rem 0 0;
   font-size: 0.79rem;

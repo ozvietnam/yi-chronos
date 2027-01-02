@@ -2079,4 +2079,112 @@ describe("BatTuPanel: năm mục đời sống", () => {
       globalThis.fetch = prevFetch;
     }
   });
+
+  it("khử trùng comboChips, làm phẳng ngoặc lồng nhau, thêm chú thích lớp đầu & ẩn SP_*/urn:yi:*", async () => {
+    const prevFetch = globalThis.fetch;
+    globalThis.fetch = vi.fn(async (url, opts) => {
+      const s = String(url);
+      if (s.includes("/api/bat-tu/holistic")) {
+        const payload = {
+          holistic: {
+            combo_checks: {
+              summary_vi: "Tổ hợp có cặp lục hợp.",
+              luc_hop: [
+                { label: "Dậu–Thìn", element_vi: "Kim (sắc gọn, quy củ)" },
+                { label: "Dậu–Thìn", element_vi: "Kim (sắc gọn, quy củ)" },
+              ],
+            },
+            dung_than_method_plain: {
+              primary: {
+                code: "phu_uc",
+                classical_name: "Phù Ức",
+                plain_label: "Bồi chỗ nhẹ, bớt chỗ tràn",
+                tuong_thien_nhien: "Bồi bờ",
+                tuong_doi_song_hien_dai: "Cân lại tải việc.",
+              },
+            },
+          },
+        };
+        return { ok: true, status: 200, headers: new Headers({ "content-type": "application/json" }), json: async () => payload, text: async () => JSON.stringify(payload) };
+      }
+      if (s.includes("/api/wiki-12-tang/adr0002/polyphonic")) {
+        const payload = {
+          items: [
+            {
+              base_rate: {
+                base_rate_pct: 37.92,
+                band: "pho_bien_nen",
+                label_vi: "Phổ biến nền",
+                range_label: "> 35%",
+                wilson95_low_pct: 34.45,
+                wilson95_high_pct: 41.52,
+                hit_count: 273,
+                sample_size: 720,
+                sample_space_id: "SP_BAT_TU_STRATIFIED_720",
+              },
+              has_divergence: false,
+              da_thanh_truong_phai: [
+                {
+                  claim_id: "p1",
+                  school: "bat_tu",
+                  school_label_vi: "Bát Tự",
+                  statement_vi: "Tham chiếu từ urn:yi:wikisource:tam-menh-thong-hoi:p2:11365-11375.",
+                  source_quote_zh: "夫運者，人生之傳舍。",
+                  source_urn: "urn:yi:wikisource:tam-menh-thong-hoi:p2:11365-11375",
+                  diverges: false,
+                },
+              ],
+            },
+          ],
+        };
+        return { ok: true, status: 200, headers: new Headers({ "content-type": "application/json" }), json: async () => payload, text: async () => JSON.stringify(payload) };
+      }
+      if (s.endsWith("/api/bat-tu/cast")) {
+        const cloned = structuredClone(MAU.bat_tu_state);
+        cloned.tu_tru.pillars.year.stem_thap_than = "Thực Thần";
+        cloned.tu_tru.pillars.month.stem_thap_than = "Chính Ấn";
+        return {
+          ok: true,
+          status: 200,
+          headers: new Headers({ "content-type": "application/json" }),
+          json: async () => ({ bat_tu_state: cloned }),
+          text: async () => JSON.stringify({ bat_tu_state: cloned }),
+        };
+      }
+      return prevFetch(url, opts);
+    });
+    const { default: BatTuPanel } = await import("./BatTuPanel.vue");
+    const h = document.createElement("div");
+    document.body.appendChild(h);
+    const a = createApp(BatTuPanel);
+    a.mount(h);
+    try {
+      await cho();
+      const chips = [...h.querySelectorAll('[data-test="battu-combo-chips"] .bt-combo-chip')].map((el) => el.textContent.trim());
+      expect(chips).toEqual(["Chi hòa giải: Dậu–Thìn (Kim · sắc gọn, quy củ)"]);
+
+      const glossary = h.querySelector('[data-test="battu-first-layer-glossary"]')?.textContent || "";
+      expect(glossary).toContain("Thực Thần (nét biểu đạt, tạo giá trị)");
+      expect(glossary).toContain("Chính Ấn (nền học hỏi, nâng đỡ)");
+      expect(glossary).toContain("Kiếp Tài (năng lượng cạnh tranh, chia sẻ)");
+      expect(glossary).toContain("Thất Sát (áp lực rèn bản lĩnh)");
+      expect(glossary).toContain("Phù Ức (bù chỗ mỏng, bớt chỗ dư)");
+      expect(glossary).toContain("Điều Hầu (cân bằng nóng–lạnh theo mùa)");
+
+      const dieuHau = h.querySelector('[data-test="dieu-hau"]')?.textContent || "";
+      expect(dieuHau).toContain("điều hầu (cân bằng nóng–lạnh theo mùa)");
+
+      const text = h.textContent || "";
+      expect(text).not.toContain("SP_BAT_TU_STRATIFIED_720");
+      expect(text).not.toMatch(/urn:yi:/i);
+      expect(text).toContain("720 lá số mẫu phân tầng");
+      expect(text).toContain("Tam Mệnh Thông Hội — chương Luận Vận (cổ thư phạm vi công cộng)");
+      expect(text).toContain("Vận hạn giống như trạm dừng chân trên hành trình đời người.");
+      expect(text.match(/[a-z0-9]+(?:_[a-z0-9]+)+/g) || []).toEqual([]);
+    } finally {
+      a.unmount();
+      h.remove();
+      globalThis.fetch = prevFetch;
+    }
+  });
 });

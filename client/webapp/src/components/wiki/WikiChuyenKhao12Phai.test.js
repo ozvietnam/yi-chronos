@@ -679,7 +679,8 @@ describe("WikiChuyenKhao12Phai.vue", () => {
     expect(wilson).not.toBeNull();
     expect(wilson.textContent).toContain("34.45%–41.52%");
     expect(wilson.textContent).toContain("273/720 mẫu");
-    expect(wilson.textContent).toContain("SP_BAT_TU_STRATIFIED_720");
+    expect(wilson.textContent).toContain("720 lá số mẫu phân tầng");
+    expect(wilson.textContent).not.toContain("SP_BAT_TU_STRATIFIED_720");
 
     const panel = host.querySelector('[data-test="luc-thu-panel"]');
     expect(panel).not.toBeNull();
@@ -703,5 +704,89 @@ describe("WikiChuyenKhao12Phai.vue", () => {
       expect(src).not.toMatch(/#(?:7b5ea7|8b5cf6|a855f7|9333ea|6366f1|4f46e5|3b82f6|60a5fa)/i);
       expect(styleBlock).not.toContain("transition: all");
     }
+  });
+
+  it("ẩn hoàn toàn urn:yi:*, mã SP_*, rule-bt-09/W03 và Việt hóa trích dẫn Tam Mệnh Thông Hội", async () => {
+    const detailBt09 = {
+      ...MOCK_DETAIL,
+      title_zh: "三命通會・人生傳舍",
+      cts_urn: "urn:yi:wikisource:tam-menh-thong-hoi:p2:11365-11375",
+      source_quote_zh: "夫運者，人生之傳舍。",
+      summary_vi: "Đo trên SP_BAT_TU_STRATIFIED_720 (urn:yi:wikisource:tam-menh-thong-hoi:p2:11365-11375).",
+      discourse_claims: [
+        {
+          claim_id: "clm-e1",
+          claim_type: "EVIDENCE",
+          statement_vi: "Nguyên văn 三命通會・人生傳舍 (`rule-bt-09`, W03) và tập SP_OTHER_MATRIX_99.",
+        },
+      ],
+      adr0002_context: {
+        base_rate: {
+          base_rate_pct: 37.92,
+          band: "pho_bien_nen",
+          label_vi: "Phổ biến nền",
+          range_label: "> 35%",
+          wilson95_low_pct: 34.45,
+          wilson95_high_pct: 41.52,
+          hit_count: 273,
+          sample_size: 720,
+          sample_space_id: "SP_OTHER_MATRIX_99",
+          guidance_vi: "Kiểm trên SP_BAT_TU_STRATIFIED_720.",
+        },
+        has_divergence: true,
+        da_thanh_truong_phai: [
+          {
+            claim_id: "v1",
+            school: "bat_tu",
+            school_label_vi: "Bát Tự",
+            statement_vi: "Xem đối chiếu (urn:yi:custom:abc-123).",
+            source_quote_zh: "夫運者，人生之傳舍。",
+            source_urn: "urn:yi:wikisource:tam-menh-thong-hoi:p2:11365-11375",
+            diverges: true,
+          },
+          {
+            claim_id: "v2",
+            school: "tu_vi",
+            school_label_vi: "Tử Vi",
+            statement_vi: "Nguồn kiểm chứng khác.",
+            source_quote_zh: "能知衰旺之真機",
+            source_urn: "urn:yi:custom:xyz-999",
+            diverges: false,
+          },
+        ],
+      },
+    };
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url) => {
+        const u = String(url);
+        if (u.endsWith("/overview")) return { ok: true, json: async () => MOCK_OVERVIEW };
+        if (u.includes("/debate-graph")) return { ok: true, json: async () => ({ claims: [], edges: [], citations: [] }) };
+        if (u.includes("/monographs/")) return { ok: true, json: async () => detailBt09 };
+        if (u.endsWith("/simulate-route")) return { ok: true, json: async () => ({ tier: "TIER_1_12STRATA", tier1_cards: [], retired_atom_ids: [] }) };
+        return { ok: false, status: 404 };
+      }),
+    );
+
+    app = createApp(WikiChuyenKhao12Phai);
+    app.mount(host);
+    await flush();
+
+    const text = host.textContent;
+    expect(text).not.toMatch(/urn:yi:/i);
+    expect(text).not.toMatch(/\bSP_[A-Z0-9_]+\b/);
+    expect(text).not.toContain("rule-bt-09");
+    expect(text).not.toContain("W03");
+    expect(text).not.toContain("三命通會・人生傳舍");
+    expect(text).toContain("720 lá số mẫu phân tầng");
+    expect(text).toContain("tập mẫu đối chứng");
+    expect(text).toContain("Tam Mệnh Thông Hội — chương Luận Vận (cổ thư phạm vi công cộng)");
+    expect(text).toContain("Vận hạn giống như trạm dừng chân trên hành trình đời người.");
+    expect(text).toContain("Cổ thư phạm vi công cộng");
+
+    const cite = host.querySelector('[data-test="ck12-quote-cite"]');
+    expect(cite?.querySelector("a")?.getAttribute("href")).toBe("/thu-vien");
+    const quoteVi = host.querySelector('[data-test="ck12-quote-vi"]');
+    expect(quoteVi?.textContent).toContain("Vận hạn giống như trạm dừng chân trên hành trình đời người.");
   });
 });
