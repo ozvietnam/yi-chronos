@@ -16,7 +16,7 @@
 <text x="430" y="827" text-anchor="middle" font-size="13" fill="#3f7d54" font-weight="bold">復 Phục</text>
 <text x="404" y="838" text-anchor="end" font-size="12" fill="#3f7d54" font-weight="bold">hội Tý</text>
 <text x="404" y="853" text-anchor="end" font-size="9.5" fill="#888">67017TCN–56218TCN</text>
-<text x="404" y="867" text-anchor="end" font-size="10" fill="#777" font-weight="normal">天开 · trời mở</text>
+<text x="404" y="867" text-anchor="end" font-size="10" fill="#777" font-weight="normal">天開 · trời mở</text>
 <circle cx="313" cy="680" r="46" fill="#3f7d54" fill-opacity="0.09" stroke="#3f7d54" stroke-opacity="0.45" stroke-width="1"/>
 <rect x="298" y="694.0" width="30" height="4.5" fill="#5a3410"/>
 <rect x="298" y="688.0" width="30" height="4.5" fill="#5a3410"/>
@@ -27,7 +27,7 @@
 <text x="313" y="710" text-anchor="middle" font-size="13" fill="#3f7d54" font-weight="bold">臨 Lâm</text>
 <text x="268" y="702" text-anchor="end" font-size="12" fill="#3f7d54" font-weight="bold">hội Sửu</text>
 <text x="268" y="717" text-anchor="end" font-size="9.5" fill="#888">56217TCN–45418TCN</text>
-<text x="268" y="731" text-anchor="end" font-size="10" fill="#777" font-weight="normal">地辟 · đất thành</text>
+<text x="268" y="731" text-anchor="end" font-size="10" fill="#777" font-weight="normal">地闢 · đất thành</text>
 <circle cx="270" cy="520" r="46" fill="#2f6d44" fill-opacity="0.09" stroke="#2f6d44" stroke-opacity="0.45" stroke-width="1"/>
 <rect x="255" y="534.0" width="30" height="4.5" fill="#5a3410"/>
 <rect x="255" y="528.0" width="30" height="4.5" fill="#5a3410"/>
@@ -38,7 +38,7 @@
 <text x="270" y="550" text-anchor="middle" font-size="13" fill="#2f6d44" font-weight="bold">泰 Thái</text>
 <text x="218" y="516" text-anchor="end" font-size="12" fill="#2f6d44" font-weight="bold">hội Dần</text>
 <text x="218" y="531" text-anchor="end" font-size="9.5" fill="#888">45417TCN–34618TCN</text>
-<text x="218" y="545" text-anchor="end" font-size="10" fill="#777" font-weight="normal">人生 · người/vật sinh (开物)</text>
+<text x="218" y="545" text-anchor="end" font-size="10" fill="#777" font-weight="normal">人生 · người/vật sinh (開物)</text>
 <circle cx="313" cy="360" r="46" fill="#c9a13b" fill-opacity="0.09" stroke="#c9a13b" stroke-opacity="0.45" stroke-width="1"/>
 <rect x="298" y="374.0" width="30" height="4.5" fill="#5a3410"/>
 <rect x="298" y="368.0" width="30" height="4.5" fill="#5a3410"/>
@@ -122,7 +122,7 @@
 <text x="750" y="827" text-anchor="middle" font-size="13" fill="#3a3a5a" font-weight="bold">剝 Bác</text>
 <text x="776" y="838" text-anchor="start" font-size="12" fill="#3a3a5a" font-weight="bold">hội Tuất</text>
 <text x="776" y="853" text-anchor="start" font-size="9.5" fill="#888">40984–51783</text>
-<text x="776" y="867" text-anchor="start" font-size="10" fill="#777" font-weight="normal">物闭 · đóng vật (闭物)</text>
+<text x="776" y="867" text-anchor="start" font-size="10" fill="#777" font-weight="normal">物閉 · đóng vật (閉物)</text>
 <circle cx="590" cy="840" r="46" fill="#2f3a5a" fill-opacity="0.09" stroke="#2f3a5a" stroke-opacity="0.45" stroke-width="1"/>
 <rect x="575" y="854.0" width="12" height="4.5" fill="#5a3410"/><rect x="592" y="854.0" width="12" height="4.5" fill="#5a3410"/>
 <rect x="575" y="848.0" width="12" height="4.5" fill="#5a3410"/><rect x="592" y="848.0" width="12" height="4.5" fill="#5a3410"/>
@@ -140,6 +140,6 @@
 <text x="590.0" y="514" text-anchor="middle" font-size="15" fill="#7a3410" font-weight="bold">一元</text>
 <text x="590.0" y="532" text-anchor="middle" font-size="11" fill="#888">129.600 năm</text>
 <text x="590.0" y="548" text-anchor="middle" font-size="9.5" fill="#aaa">67017 TCN→62583 CN</text>
-<text x="590.0" y="976" text-anchor="middle" font-size="13.5" fill="#2f5d8a">Ta đang ở <tspan fill="#c0392b" font-weight="bold">hội Ngọ</tspan> — vừa qua đỉnh (Càn), một âm mới sinh (Cấu): "vương giáng nhi bá". Còn ~39.000 năm tới 闭物.</text>
+<text x="590.0" y="976" text-anchor="middle" font-size="13.5" fill="#2f5d8a">Ta đang ở <tspan fill="#c0392b" font-weight="bold">hội Ngọ</tspan> — vừa qua đỉnh (Càn), một âm mới sinh (Cấu): "vương giáng nhi bá". Còn ~39.000 năm tới 閉物.</text>
 <text x="590.0" y="998" text-anchor="middle" font-size="12" fill="#999">"Khang Tiết vốn là học KINH THẾ — coi nó chỉ để đoán việc tương lai là làm NHỎ học vấn ông" (尹和靖) · thiên cơ để HÀNH, không để bói</text>
 </svg>

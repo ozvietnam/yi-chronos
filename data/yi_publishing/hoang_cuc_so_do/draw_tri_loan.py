@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Chương 3 — ĐỒ TRỊ-LOẠN VẠN NĂM (ĐỊNH LƯỢNG — engine đã neo đúng 2026).
-Nguồn: tr.185 "午会由禹至今" + mốc neo tự tự bộ trọn (304 CN = thế 2245, vận 188).
+Nguồn: tr.185 "午會由禹至今" + mốc neo tự tự bộ trọn (304 CN = thế 2245, vận 188).
 Năm/thế thật lấy từ engine.hoang_cuc (verify 4 mốc khớp sách)."""
 import sys
 from pathlib import Path
@@ -32,7 +32,7 @@ gy0, gy1 = 150, 470
 s = [f'<svg viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg" font-family="{FONT}">']
 s.append(f'<rect width="{W}" height="{H}" fill="#fbf7ef"/>')
 s.append(f'<text x="{W/2}" y="46" text-anchor="middle" font-size="28" fill="#2a2018" font-weight="bold">ĐỒ TRỊ–LOẠN VẠN NĂM</text>')
-s.append(f'<text x="{W/2}" y="74" text-anchor="middle" font-size="15" fill="#7a5a2a">皇极经世 · "Ngọ hội do Vũ chí kim, vương giáng nhi bá" — engine neo 304 CN = thế 2245 (tự tự bộ trọn)</text>')
+s.append(f'<text x="{W/2}" y="74" text-anchor="middle" font-size="15" fill="#7a5a2a">皇極經世 · "Ngọ hội do Vũ chí kim, vương giáng nhi bá" — engine neo 304 CN = thế 2245 (tự tự bộ trọn)</text>')
 # trục
 s.append(f'<line x1="{gx0}" y1="{gy0-16}" x2="{gx0}" y2="{gy1+24}" stroke="#bbb" stroke-width="1.5"/>')
 s.append(f'<text x="{gx0-14}" y="{(gy0+gy1)/2}" font-size="12.5" fill="#888" transform="rotate(-90 {gx0-14} {(gy0+gy1)/2})" text-anchor="middle">ĐỨC TRỊ (cao=thịnh · thấp=loạn)</text>')

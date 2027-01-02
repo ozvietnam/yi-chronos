@@ -1,7 +1,7 @@
 <svg viewBox="0 0 1180 860" xmlns="http://www.w3.org/2000/svg" font-family="Georgia, STKaiti, Songti SC, serif">
 <rect width="1180" height="860" fill="#fbf7ef"/>
-<text x="590.0" y="40" text-anchor="middle" font-size="27" fill="#2a2018" font-weight="bold">ĐỒ HẬU THIÊN (后天八卦 Văn Vương) — bát quái "để DÙNG"</text>
-<text x="590.0" y="68" text-anchor="middle" font-size="14" fill="#7a5a2a">"先天为体，后天为用" · 帝出乎震 → … → 成言乎艮 · đồng hồ bốn mùa · trên Nam dưới Bắc trái Đông phải Tây</text>
+<text x="590.0" y="40" text-anchor="middle" font-size="27" fill="#2a2018" font-weight="bold">ĐỒ HẬU THIÊN (後天八卦 Văn Vương) — bát quái "để DÙNG"</text>
+<text x="590.0" y="68" text-anchor="middle" font-size="14" fill="#7a5a2a">"先天為體，後天為用" · 帝出乎震 → … → 成言乎艮 · đồng hồ bốn mùa · trên Nam dưới Bắc trái Đông phải Tây</text>
 <circle cx="430" cy="450" r="250" fill="none" stroke="#d8c89a" stroke-dasharray="5 5"/>
 <circle cx="430" cy="450" r="30" fill="#c9a13b" fill-opacity="0.18" stroke="#a8621c"/>
 <text x="430" y="448" text-anchor="middle" font-size="15" fill="#7a3410" font-weight="bold">5</text>
@@ -17,7 +17,7 @@
 <defs><marker id="ar" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#bbb"/></marker></defs>
 <circle cx="430" cy="200" r="40" fill="#c0392b" fill-opacity="0.10" stroke="#c0392b" stroke-opacity="0.45"/>
 <rect x="409.0" y="203.0" width="42" height="6" fill="#7a3410"/><rect x="409.0" y="193.0" width="18.0" height="6" fill="#7a3410"/><rect x="433.0" y="193.0" width="18.0" height="6" fill="#7a3410"/><rect x="409.0" y="183.0" width="42" height="6" fill="#7a3410"/>
-<text x="430" y="224" text-anchor="middle" font-size="16" fill="#c0392b" font-weight="bold">离</text>
+<text x="430" y="224" text-anchor="middle" font-size="16" fill="#c0392b" font-weight="bold">離</text>
 <text x="430" y="124" text-anchor="middle" font-size="12" fill="#c0392b" font-weight="bold">Ly · Lạc 9</text>
 <text x="430" y="139" text-anchor="middle" font-size="10" fill="#888">Nam · Hạ</text>
 <circle cx="253" cy="273" r="40" fill="#6a8a3a" fill-opacity="0.10" stroke="#6a8a3a" stroke-opacity="0.45"/>
@@ -47,7 +47,7 @@
 <text x="658" y="689" text-anchor="middle" font-size="10" fill="#888">Tây-Bắc</text>
 <circle cx="680" cy="450" r="40" fill="#c9a13b" fill-opacity="0.10" stroke="#c9a13b" stroke-opacity="0.45"/>
 <rect x="659.0" y="453.0" width="42" height="6" fill="#7a3410"/><rect x="659.0" y="443.0" width="42" height="6" fill="#7a3410"/><rect x="659.0" y="433.0" width="18.0" height="6" fill="#7a3410"/><rect x="683.0" y="433.0" width="18.0" height="6" fill="#7a3410"/>
-<text x="680" y="474" text-anchor="middle" font-size="16" fill="#c9a13b" font-weight="bold">兑</text>
+<text x="680" y="474" text-anchor="middle" font-size="16" fill="#c9a13b" font-weight="bold">兌</text>
 <text x="752" y="446" text-anchor="middle" font-size="12" fill="#c9a13b" font-weight="bold">Đoài · Lạc 7</text>
 <text x="752" y="461" text-anchor="middle" font-size="10" fill="#888">Tây · Thu</text>
 <circle cx="607" cy="273" r="40" fill="#7a6a52" fill-opacity="0.10" stroke="#7a6a52" stroke-opacity="0.45"/>
@@ -55,24 +55,24 @@
 <text x="607" y="297" text-anchor="middle" font-size="16" fill="#7a6a52" font-weight="bold">坤</text>
 <text x="658" y="218" text-anchor="middle" font-size="12" fill="#7a6a52" font-weight="bold">Khôn · Lạc 2</text>
 <text x="658" y="233" text-anchor="middle" font-size="10" fill="#888">Tây-Nam</text>
-<text x="430" y="795" text-anchor="middle" font-size="11" fill="#999">Mũi tên = 帝出乎震 (chu trình năm) · số Lạc = vị trí trên Lạc Thư (洛书 → Hậu Thiên)</text>
+<text x="430" y="795" text-anchor="middle" font-size="11" fill="#999">Mũi tên = 帝出乎震 (chu trình năm) · số Lạc = vị trí trên Lạc Thư (洛書 → Hậu Thiên)</text>
 <rect x="820" y="120" width="320" height="300" rx="10" fill="#2f5d8a" fill-opacity="0.05" stroke="#2f5d8a" stroke-opacity="0.3"/>
 <text x="980" y="148" text-anchor="middle" font-size="15" fill="#7a3410" font-weight="bold">TIÊN THIÊN vs HẬU THIÊN</text>
 <text x="834" y="176" font-size="10.5" fill="#888"></text>
 <text x="912" y="176" font-size="10.8" fill="#2f5d8a" font-weight="bold">Tiên Thiên (Ch8)</text>
 <text x="1030" y="176" font-size="10.8" fill="#a8621c" font-weight="bold">Hậu Thiên (đây)</text>
 <text x="834" y="208" font-size="10.5" fill="#888">Vai</text>
-<text x="912" y="208" font-size="10.8" fill="#2f5d8a">THỂ 体 (gốc)</text>
+<text x="912" y="208" font-size="10.8" fill="#2f5d8a">THỂ 體 (gốc)</text>
 <text x="1030" y="208" font-size="10.8" fill="#a8621c">DỤNG 用 (dùng)</text>
 <text x="834" y="240" font-size="10.5" fill="#888">Tổ</text>
 <text x="912" y="240" font-size="10.8" fill="#2f5d8a">Phục Hy</text>
 <text x="1030" y="240" font-size="10.8" fill="#a8621c">Văn Vương</text>
 <text x="834" y="272" font-size="10.5" fill="#888">Trên-dưới</text>
 <text x="912" y="272" font-size="10.8" fill="#2f5d8a">乾南 坤北</text>
-<text x="1030" y="272" font-size="10.8" fill="#a8621c">离南 坎北</text>
+<text x="1030" y="272" font-size="10.8" fill="#a8621c">離南 坎北</text>
 <text x="834" y="304" font-size="10.5" fill="#888">Đông-Tây</text>
-<text x="912" y="304" font-size="10.8" fill="#2f5d8a">日东 月西</text>
-<text x="1030" y="304" font-size="10.8" fill="#a8621c">震东 兑西</text>
+<text x="912" y="304" font-size="10.8" fill="#2f5d8a">日東 月西</text>
+<text x="1030" y="304" font-size="10.8" fill="#a8621c">震東 兌西</text>
 <text x="834" y="336" font-size="10.5" fill="#888">Nghĩa</text>
 <text x="912" y="336" font-size="10.8" fill="#2f5d8a">lập thể · vũ trụ</text>
 <text x="1030" y="336" font-size="10.8" fill="#a8621c">mặt phẳng · bốn mùa</text>
@@ -85,11 +85,11 @@
 <text x="912" y="492" font-size="10" fill="#777">Xuân — vạn vật khởi động</text>
 <text x="836" y="516" font-size="11" fill="#555" font-weight="normal">巽 Tốn</text>
 <text x="912" y="516" font-size="10" fill="#777">cuối xuân — đều khắp</text>
-<text x="836" y="540" font-size="11" fill="#c0392b" font-weight="bold">离 Ly</text>
+<text x="836" y="540" font-size="11" fill="#c0392b" font-weight="bold">離 Ly</text>
 <text x="912" y="540" font-size="10" fill="#777">Hạ — sáng tỏ, gặp nhau</text>
 <text x="836" y="564" font-size="11" fill="#555" font-weight="normal">坤 Khôn</text>
 <text x="912" y="564" font-size="10" fill="#777">cuối hạ — nuôi dưỡng</text>
-<text x="836" y="588" font-size="11" fill="#c9a13b" font-weight="bold">兑 Đoài</text>
+<text x="836" y="588" font-size="11" fill="#c9a13b" font-weight="bold">兌 Đoài</text>
 <text x="912" y="588" font-size="10" fill="#777">Thu — vui, thu hoạch</text>
 <text x="836" y="612" font-size="11" fill="#555" font-weight="normal">乾 Càn</text>
 <text x="912" y="612" font-size="10" fill="#777">cuối thu — giao tranh</text>

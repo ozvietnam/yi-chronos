@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """GIA-NHẤT-BỘI (加一倍法) — cây nhân đôi sinh 64 quẻ = số nhị phân.
-Nguồn: Quan Vật Ngoại Thiên (bộ trọn, tr.~29-31 tự tự): 道→1太极→2两仪→4四象→
+Nguồn: Quan Vật Ngoại Thiên (bộ trọn, tr.~29-31 tự tự): 道→1太極→2兩儀→4四象→
 8八卦→64卦. Trình Hạo gọi 加一倍法. Triết lý chữ Một (一→vạn→一)."""
 import sys
 from pathlib import Path
@@ -30,14 +30,14 @@ def gua(cx, y_top, lines):  # lines bottom→top (list yang bool), vẽ từ dư
         out.append(yao(cx, y_top + (len(lines)-1-i)*11, yng))
     return "".join(out)
 
-# ── cây nhân đôi: 太极 → 两仪 → 四象 → 八卦 ──────────────────
+# ── cây nhân đôi: 太極 → 兩儀 → 四象 → 八卦 ──────────────────
 top=95
 s.append(f'<text x="{W/2}" y="{top}" text-anchor="middle" font-size="14" fill="#7a3410" font-weight="bold">① CÂY NHÂN ĐÔI — vạch liền = dương (1), vạch đứt = âm (0)</text>')
 # Thái cực
 s.append(f'<circle cx="{W/2}" cy="{top+34}" r="17" fill="#c9a13b" fill-opacity="0.3" stroke="#a8621c"/>')
-s.append(f'<text x="{W/2}" y="{top+39}" text-anchor="middle" font-size="14" fill="#7a3410" font-weight="bold">太极</text>')
+s.append(f'<text x="{W/2}" y="{top+39}" text-anchor="middle" font-size="14" fill="#7a3410" font-weight="bold">太極</text>')
 s.append(f'<text x="{W/2+26}" y="{top+39}" font-size="11" fill="#888">1 — Thái Cực</text>')
-# 两仪 (1 hào): dương, âm
+# 兩儀 (1 hào): dương, âm
 ly=top+72
 for cx,yng,lab in [(W/2-260,True,"dương"),(W/2+260,False,"âm")]:
     s.append(yao(cx,ly,yng))
@@ -50,9 +50,9 @@ for i,(b,t) in enumerate(si):
     cx=W/2-330+i*220
     s.append(yao(cx,sy+11,b)); s.append(yao(cx,sy,t))
 s.append(f'<text x="{W-70}" y="{sy+12}" text-anchor="end" font-size="11" fill="#888">4 — Tứ Tượng</text>')
-# 八卦 (3 hào) — thứ tự tiên thiên 乾兑离震巽坎艮坤
+# 八卦 (3 hào) — thứ tự tiên thiên 乾兌離震巽坎艮坤
 gy=sy+44
-TRIGRAMS=[((1,1,1),"乾","Càn"),((1,1,0),"兑","Đoài"),((1,0,1),"离","Ly"),((1,0,0),"震","Chấn"),
+TRIGRAMS=[((1,1,1),"乾","Càn"),((1,1,0),"兌","Đoài"),((1,0,1),"離","Ly"),((1,0,0),"震","Chấn"),
           ((0,1,1),"巽","Tốn"),((0,1,0),"坎","Khảm"),((0,0,1),"艮","Cấn"),((0,0,0),"坤","Khôn")]
 n=len(TRIGRAMS); slot=(W-160)/n
 for i,(bits,zh,vi) in enumerate(TRIGRAMS):
@@ -66,7 +66,7 @@ s.append(f'<text x="{W/2}" y="{gy+98}" text-anchor="middle" font-size="11.5" fil
 # ── ② thang lũy thừa 2 ───────────────────────────────────────
 py=gy+128
 s.append(f'<text x="80" y="{py}" font-size="14" fill="#2f5d8a" font-weight="bold">② Đây chính là LŨY THỪA CỦA 2:</text>')
-ladder=[("2⁰","1","太极"),("2¹","2","两仪"),("2²","4","四象"),("2³","8","八卦"),("2⁴","16",""),("2⁵","32",""),("2⁶","64","64 quẻ")]
+ladder=[("2⁰","1","太極"),("2¹","2","兩儀"),("2²","4","四象"),("2³","8","八卦"),("2⁴","16",""),("2⁵","32",""),("2⁶","64","64 quẻ")]
 for i,(p,v,lab) in enumerate(ladder):
     x=120+i*150
     s.append(f'<rect x="{x}" y="{py+14}" width="120" height="44" rx="6" fill="#2f5d8a" fill-opacity="{0.06+i*0.02}" stroke="#2f5d8a" stroke-opacity="0.4"/>')
