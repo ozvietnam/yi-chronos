@@ -100,6 +100,70 @@ function sourceBadgeClass(b) {
 }
 
 const referenceCount = computed(() => normalizedBooks.value.filter(isReferenceBook).length);
+const hiddenReferenceCount = computed(() => (showReferenceStubs.value ? 0 : referenceCount.value));
+const shelfTotalCount = computed(() => Math.max(0, stats.value.total_books - hiddenReferenceCount.value));
+
+const CJK_CHAR_RE = /[\u3400-\u9fff\uf900-\ufaff]/;
+const NON_ASCII_LETTER_RE = /[\u00c0-\u024f\u1e00-\u1eff]/;
+// Chỉ bắt cụm định danh tùng thư tiếng Việt không dấu đặc trưng (không bắt 1 nhãn đơn như "(ban thao)").
+const UNACCENTED_VI_ARCHIVAL_RE =
+  /\b(tu kho toan thu|co kim do thu|thap tam kinh chu so|kham dinh tu kho|do thu bien|do thu tap thanh|do thu tich thanh)\b/;
+const TITLE_STOPWORDS = new Set([
+  "of", "the", "or", "and", "in", "on", "to", "for", "a", "an",
+  "de", "du", "la", "le", "vol", "book", "ch", "ii", "iii", "i",
+]);
+
+function foldViText(text) {
+  return String(text || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[đĐ]/g, "d")
+    .toLowerCase();
+}
+
+function contentWords(text) {
+  return (foldViText(text).match(/[a-z0-9]+/g) || []).filter((w) => !TITLE_STOPWORDS.has(w));
+}
+
+function hasDiacriticCounterpart(origMain, title) {
+  const titleNorm = String(title || "").normalize("NFC");
+  const rawTokens = titleNorm.match(/[A-Za-z\u00c0-\u024f\u1e00-\u1eff]+/g) || [];
+  const accentedFolded = new Set(
+    rawTokens.filter((tok) => NON_ASCII_LETTER_RE.test(tok)).map((tok) => foldViText(tok))
+  );
+  const origTokens = (foldViText(origMain).match(/[a-z]+/g) || []).filter((w) => !TITLE_STOPWORDS.has(w));
+  if (!origTokens.length) return false;
+  const allTitleWords = new Set(foldViText(titleNorm).match(/[a-z0-9]+/g) || []);
+  const diacriticHits = origTokens.filter((w) => accentedFolded.has(w)).length;
+  const titleHits = origTokens.filter((w) => allTitleWords.has(w)).length;
+  return diacriticHits >= 2 && titleHits / origTokens.length >= 0.7;
+}
+
+function displayTitleOrig(b) {
+  const orig = String(b?.title_orig || "").trim();
+  if (!orig) return "";
+  // Giữ chữ Hán gốc (vd: 黃帝宅經) để đối chiếu cổ thư.
+  if (CJK_CHAR_RE.test(orig)) return orig;
+  const title = String(b?.title || "");
+  const titleFold = foldViText(title);
+  const origFold = foldViText(orig);
+  if (titleFold === origFold) return "";
+  // Chỉ coi là trùng khi toàn bộ từ nội dung của orig (không cắt phụ đề) đều có trong tiêu đề.
+  const titleWords = new Set(contentWords(title));
+  const origWords = contentWords(orig);
+  if (origWords.length && origWords.every((w) => titleWords.has(w))) return "";
+  // Chỉ lọc tên tiếng Việt không dấu (không có ký tự Latin có dấu), tránh xóa nhầm phụ đề Anh–Pháp/Latin.
+  if (!NON_ASCII_LETTER_RE.test(orig)) {
+    if (UNACCENTED_VI_ARCHIVAL_RE.test(origFold)) return "";
+    const origNoParen = orig.replace(/\([^)]*\)/g, "").trim();
+    if (hasDiacriticCounterpart(origNoParen, title)) return "";
+  }
+  return orig;
+}
+
+function bookSubmeta(b) {
+  return [displayTitleOrig(b), b?.author].filter(Boolean).join(" · ");
+}
 
 const availableSubjects = computed(() => {
   const counts = {};
@@ -396,7 +460,7 @@ watch(search, () => {
     <header class="rlib-head">
       <h2>📚 Thư viện phục chế — Sách Việt môn Đông phương</h2>
       <p class="subtitle" v-if="stats.total_books">
-        Hiển thị {{ visibleBookCount }} / {{ stats.total_books }} sách · {{ stats.total_pages.toLocaleString("vi-VN") }} trang ·
+        Hiển thị {{ visibleBookCount }} / {{ shelfTotalCount }} sách<template v-if="hiddenReferenceCount > 0"> (ẩn {{ hiddenReferenceCount }} tham khảo ngoài môn)</template> · {{ stats.total_pages.toLocaleString("vi-VN") }} trang ·
         {{ fmtChars(stats.total_chars) }} chữ
       </p>
       <div class="rlib-strata-callout" role="region" aria-label="Khám phá Tháp 12 Tầng">
@@ -503,8 +567,8 @@ watch(search, () => {
                 @keydown.enter.prevent="openBook(b.book_id)"
                 @keydown.space.prevent="openBook(b.book_id)">
               <div class="book-title">{{ b.title }}</div>
-              <small v-if="b.author || b.title_orig" class="book-submeta">
-                {{ [b.title_orig, b.author].filter(Boolean).join(" · ") }}
+              <small v-if="bookSubmeta(b)" class="book-submeta">
+                {{ bookSubmeta(b) }}
               </small>
               <div class="book-meta">
                 <span class="src-badge" :class="sourceBadgeClass(b)">{{ sourceBadgeLabel(b) }}</span>
@@ -536,8 +600,8 @@ watch(search, () => {
             </button>
             <div class="reader-title-wrap">
               <h3>{{ bookContent.title }}</h3>
-              <p v-if="bookContent.author || bookContent.title_orig" class="reader-submeta">
-                {{ [bookContent.title_orig, bookContent.author].filter(Boolean).join(" · ") }}
+              <p v-if="bookSubmeta(bookContent)" class="reader-submeta">
+                {{ bookSubmeta(bookContent) }}
               </p>
               <div class="reader-badges">
                 <span class="src-badge" :class="sourceBadgeClass(bookContent)">

@@ -358,4 +358,207 @@ it("hỗ trợ lọc Tư liệu công cộng, hiển thị tên gốc/tác giả
   expect(drawerText).not.toContain("trach_nhat");
 });
 
+it("bộ đếm kệ chính không lệch giả do sách tham khảo bị ẩn và ẩn title_orig tiếng Việt không dấu [Ca 394]", async () => {
+  const unaccentedViBook = {
+    book_id: "lich-trung-tay-kinh-tinh-dong-di-khao-pd",
+    title: "Trung Tây Kinh Tinh Đồng Dị Khảo (Tứ Khố Toàn Thư — 2Q & Phát Phàm 9 Tắc)",
+    title_orig: "Trung Tay Kinh Tinh Dong Di Khao (Tu Kho Toan Thu ban)",
+    author: "Mai Văn Mịch (Nhĩ Biểu / Nhĩ Tố, Tuyên Thành — 1689)",
+    category: "Lịch Pháp & Phong Thủy",
+    subject_id: "lich_phong_thuy",
+    subject_label: "Lịch Pháp & Phong Thủy",
+    maturity_rung: "NAC_4_XUAT_BAN",
+    maturity_label: "Nấc 4 · Bản dịch/chú chuẩn",
+    extractor: "lop_chu",
+    source_quality_rank: 3,
+    upgraded_from_doc_gg: false,
+    public_domain: true,
+    source_license_spdx: "PUBLIC-DOMAIN",
+    total_pages: 42,
+    chars: 50000,
+    is_reference_stub: false,
+  };
+  const enRefBook = {
+    ...BOOKS[2],
+    title_orig: "The Philosophy of Numbers: Their Tone and Colors",
+    author: "L. Dow Balliett",
+  };
+  const mixedList = [BOOKS[0], BOOKS[1], unaccentedViBook, enRefBook];
+
+  global.fetch = vi.fn(async (url) => {
+    const s = String(url);
+    if (s.includes("/list")) {
+      return {
+        ok: true,
+        json: async () => ({
+          status: "ok",
+          total_books: mixedList.length,
+          total_pages: 426,
+          total_chars: 269000,
+          books: mixedList,
+          categories: {},
+        }),
+      };
+    }
+    if (s.includes("lich-trung-tay-kinh-tinh-dong-di-khao-pd/content")) {
+      return {
+        ok: true,
+        json: async () => ({
+          ...unaccentedViBook,
+          status: "ok",
+          content_md: "# Quyển 1\n\nNội dung khảo cứu tinh tú.",
+          lexicon_4cot: [],
+          homonym_warnings: [],
+        }),
+      };
+    }
+    return { ok: true, json: async () => BOOK_CONTENT };
+  });
+
+  const el = document.createElement("div");
+  document.body.appendChild(el);
+  createApp(RestoredLibrary).mount(el);
+  await flush();
+  await flush();
+
+  // Mặc định: 3 / 3 sách (ghi chú rõ ẩn 1 tham khảo ngoài môn), KHÔNG lệch 3 / 4
+  const subtitle = el.querySelector(".subtitle")?.textContent || "";
+  expect(subtitle).toContain("Hiển thị 3 / 3 sách (ẩn 1 tham khảo ngoài môn)");
+
+  // Không lộ title_orig tiếng Việt không dấu nhưng vẫn giữ tác giả sạch
+  expect(el.textContent).not.toContain("Trung Tay Kinh Tinh Dong Di Khao (Tu Kho Toan Thu ban)");
+  expect(el.textContent).toContain("Mai Văn Mịch");
+
+  // Mở sách kiểm tra reader-submeta cũng không lộ chuỗi không dấu
+  const targetLi = [...el.querySelectorAll(".rlib-cat li")].find((li) =>
+    li.textContent.includes("Trung Tây Kinh Tinh Đồng Dị Khảo")
+  );
+  expect(targetLi).toBeTruthy();
+  targetLi.click();
+  await flush();
+  await flush();
+  const readerSub = el.querySelector(".reader-submeta")?.textContent || "";
+  expect(readerSub).toContain("Mai Văn Mịch");
+  expect(readerSub).not.toContain("Tu Kho Toan Thu ban");
+
+  // Khi bật "Tham khảo ngoài môn (1)": hiện đủ 4 / 4 sách và giữ nguyên tên gốc tiếng Anh thật
+  const refBtn = [...el.querySelectorAll(".filter-chip")].find((b) =>
+    b.textContent.includes("Tham khảo ngoài môn (1)")
+  );
+  refBtn.click();
+  await flush();
+  expect(el.querySelector(".subtitle")?.textContent || "").toContain("Hiển thị 4 / 4 sách");
+  expect(el.querySelector(".subtitle")?.textContent || "").not.toContain("ẩn");
+  expect(el.textContent).toContain("The Philosophy of Numbers: Their Tone and Colors");
+  // Metadata gốc vẫn giữ nguyên trên object nguồn (không đột biến)
+  expect(unaccentedViBook.title_orig).toBe("Trung Tay Kinh Tinh Dong Di Khao (Tu Kho Toan Thu ban)");
+
+  el.remove();
+});
+
+it("bảo toàn nguyên vẹn 5 tên gốc/phụ đề Anh–Pháp và sách ngoại ngữ có chú thích ngắn trong ngoặc [Ca 394 V2]", async () => {
+  const preservedCases = [
+    {
+      book_id: "nhan-tuong-montaigne-1877-pd",
+      title: "Montaigne · Diện Mạo — Of Physiognomy (Cotton dịch, 1877 · Internet Archive)",
+      title_orig: "Essays of Montaigne, Book III, Ch. XII: Of Physiognomy (1580 / 1877)",
+    },
+    {
+      book_id: "nhan-tuong-rousseau-1892-pd",
+      title: "Jean-Jacques Rousseau · Émile (©1892 / in lại 1918 · New York & London)",
+      title_orig: "Émile, or Treatise on Education (©1892 / reprint 1918)",
+    },
+    {
+      book_id: "nhan-tuong-lavater-pocket-1817-pd",
+      title: "The Pocket Lavater — Đọc Phản Biện (Lavater, Herder & Porta, 1817 · Gutenberg #57030)",
+      title_orig: "The Pocket Lavater; or, The Science of Physiognomy (1817)",
+    },
+    {
+      book_id: "nhan-tuong-spectator-1894-pd",
+      title: "The Spectator · Niềm Vui & Chân Thành (1894 · London)",
+      title_orig: "The Spectator: Selected Essays (1894)",
+    },
+    {
+      book_id: "nhan-tuong-coleridge-1907-pd",
+      title: "S. T. Coleridge · Biographia Literaria (gốc 1817 / Oxford 1907)",
+      title_orig: "Biographia Literaria, Vol. I (1817 / ed. 1907)",
+    },
+    {
+      book_id: "de-materia-medica-latin-pd",
+      title: "Dược liệu cổ — De Materia Medica",
+      title_orig: "De Materia Medica (ban thao)",
+    },
+  ].map((item) => ({
+    ...item,
+    author: "Tác giả kiểm chứng",
+    category: "Nhân Tướng Học",
+    subject_id: "nhan_tuong",
+    subject_label: "Nhân Tướng Học",
+    maturity_rung: "NAC_4_XUAT_BAN",
+    maturity_label: "Nấc 4 · Bản dịch/chú chuẩn",
+    extractor: "lop_chu",
+    source_quality_rank: 3,
+    upgraded_from_doc_gg: false,
+    public_domain: true,
+    source_license_spdx: "PUBLIC-DOMAIN",
+    total_pages: 10,
+    chars: 5000,
+    is_reference_stub: false,
+  }));
+
+  const unaccentedBook = {
+    book_id: "lich-trung-tay-kinh-tinh-dong-di-khao-pd",
+    title: "Trung Tây Kinh Tinh Đồng Dị Khảo (Tứ Khố Toàn Thư — 2Q & Phát Phàm 9 Tắc)",
+    title_orig: "Trung Tay Kinh Tinh Dong Di Khao (Tu Kho Toan Thu ban)",
+    author: "Mai Văn Mịch",
+    category: "Lịch Pháp & Phong Thủy",
+    subject_id: "lich_phong_thuy",
+    subject_label: "Lịch Pháp & Phong Thủy",
+    maturity_rung: "NAC_4_XUAT_BAN",
+    maturity_label: "Nấc 4 · Bản dịch/chú chuẩn",
+    extractor: "lop_chu",
+    source_quality_rank: 3,
+    upgraded_from_doc_gg: false,
+    public_domain: true,
+    source_license_spdx: "PUBLIC-DOMAIN",
+    total_pages: 42,
+    chars: 50000,
+    is_reference_stub: false,
+  };
+
+  const list = [...preservedCases, unaccentedBook];
+  global.fetch = vi.fn(async (url) => {
+    if (String(url).includes("/list")) {
+      return {
+        ok: true,
+        json: async () => ({
+          status: "ok",
+          total_books: list.length,
+          total_pages: 102,
+          total_chars: 80000,
+          books: list,
+          categories: {},
+        }),
+      };
+    }
+    return { ok: true, json: async () => BOOK_CONTENT };
+  });
+
+  const el = document.createElement("div");
+  document.body.appendChild(el);
+  createApp(RestoredLibrary).mount(el);
+  await flush();
+  await flush();
+
+  const text = el.textContent || "";
+  for (const item of preservedCases) {
+    expect(text, item.book_id).toContain(item.title_orig);
+  }
+  expect(text).not.toContain("Trung Tay Kinh Tinh Dong Di Khao (Tu Kho Toan Thu ban)");
+  expect(text).toContain("Mai Văn Mịch");
+
+  el.remove();
+});
+
+
 
