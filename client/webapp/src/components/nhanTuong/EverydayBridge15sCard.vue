@@ -105,7 +105,7 @@ const signs = computed(() => {
 
 .eb15-title {
   margin: 0;
-  font-size: 0.98rem;
+  font-size: calc(0.98rem * var(--reading-scale, 1));
   font-weight: 700;
   color: var(--read-text, #f0e6d5);
   line-height: 1.35;
@@ -116,7 +116,7 @@ const signs = computed(() => {
   align-items: center;
   padding: 3px 10px;
   border-radius: 999px;
-  font-size: 0.76rem;
+  font-size: calc(0.76rem * var(--reading-scale, 1));
   font-weight: 600;
   border: 1px solid var(--read-border, rgba(232, 190, 90, 0.3));
   color: var(--read-han, #e8be5a);
@@ -135,14 +135,14 @@ const signs = computed(() => {
 
 .eb15-sentence {
   margin: 0;
-  font-size: 0.9rem;
+  font-size: calc(0.9rem * var(--reading-scale, 1));
   line-height: 1.5;
   color: var(--read-text, #f0e6d5);
 }
 
 .eb15-seed {
   margin: 0;
-  font-size: 0.84rem;
+  font-size: calc(0.84rem * var(--reading-scale, 1));
   line-height: 1.45;
   color: var(--read-text-dim, #bfa98b);
 }
@@ -162,20 +162,20 @@ const signs = computed(() => {
 }
 
 .eb15-sign-lbl {
-  font-size: 0.74rem;
+  font-size: calc(0.75rem * var(--reading-scale, 1));
   font-weight: 600;
   color: var(--read-text-dim, #bfa98b);
 }
 
 .eb15-sign-val {
-  font-size: 0.82rem;
+  font-size: calc(0.82rem * var(--reading-scale, 1));
   line-height: 1.38;
   color: var(--read-text, #f0e6d5);
 }
 
 .eb15-action {
   margin: 0;
-  font-size: 0.84rem;
+  font-size: calc(0.84rem * var(--reading-scale, 1));
   line-height: 1.45;
   color: var(--read-text, #f0e6d5);
   padding-top: 6px;

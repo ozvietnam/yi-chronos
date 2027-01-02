@@ -1185,12 +1185,12 @@ function resetQuiz() {
   flex-wrap: wrap;
 }
 .mq-title {
-  font-size: 0.84rem;
+  font-size: calc(0.84rem * var(--reading-scale, 1));
   color: var(--read-han, #e8be5a);
 }
 .mq-sub {
   margin: 2px 0 0;
-  font-size: 0.75rem;
+  font-size: calc(0.75rem * var(--reading-scale, 1));
   color: var(--read-text-dim, #bfa98b);
 }
 .mq-reset {
@@ -1203,7 +1203,7 @@ function resetQuiz() {
   align-items: center;
   justify-content: center;
   padding: 0 12px;
-  font-size: 0.74rem;
+  font-size: calc(0.75rem * var(--reading-scale, 1));
   cursor: pointer;
 }
 .mq-reset:focus-visible,
@@ -1238,7 +1238,7 @@ function resetQuiz() {
 }
 .mq-prompt {
   margin: 0;
-  font-size: 0.78rem;
+  font-size: calc(0.78rem * var(--reading-scale, 1));
   line-height: 1.4;
   color: var(--read-text, #f0e6d5);
 }
@@ -1256,7 +1256,7 @@ function resetQuiz() {
   border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
   background: var(--read-bg-soft, #16110d);
   color: var(--read-text-soft, #e0d2bc);
-  font-size: 0.74rem;
+  font-size: calc(0.75rem * var(--reading-scale, 1));
   font-weight: 600;
   cursor: pointer;
 }
@@ -1267,7 +1267,7 @@ function resetQuiz() {
 }
 .mq-feedback {
   margin: 0;
-  font-size: 0.74rem;
+  font-size: calc(0.75rem * var(--reading-scale, 1));
   line-height: 1.42;
   color: var(--read-text-soft, #e0d2bc);
 }

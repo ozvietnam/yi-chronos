@@ -128,14 +128,14 @@ const activeNote = computed(() => FOLK_NOTE[selectedK.value] || FOLK_NOTE[2]);
 }
 .woe-title {
   margin: 0;
-  font-size: 0.87rem;
+  font-size: calc(0.87rem * var(--reading-scale, 1));
   font-weight: 700;
   color: var(--read-heading, #f3e6c8);
 }
 .woe-badge {
   padding: 2px 8px;
   border-radius: 999px;
-  font-size: 0.7rem;
+  font-size: calc(0.75rem * var(--reading-scale, 1));
   font-weight: 600;
   color: var(--read-han, #e8be5a);
   border: 1px solid var(--read-han, #e8be5a);
@@ -170,7 +170,7 @@ const activeNote = computed(() => FOLK_NOTE[selectedK.value] || FOLK_NOTE[2]);
   gap: 4px;
 }
 .woe-slider-lbl {
-  font-size: 0.74rem;
+  font-size: calc(0.75rem * var(--reading-scale, 1));
   color: var(--read-text-soft, #e0d2bc);
 }
 .woe-slider-row input[type="range"] {
@@ -211,7 +211,7 @@ const activeNote = computed(() => FOLK_NOTE[selectedK.value] || FOLK_NOTE[2]);
   background: var(--read-han, #e8be5a);
 }
 .woe-k {
-  font-size: 0.72rem;
+  font-size: calc(0.75rem * var(--reading-scale, 1));
   font-variant-numeric: tabular-nums;
 }
 .woe-kpis {
@@ -234,11 +234,11 @@ const activeNote = computed(() => FOLK_NOTE[selectedK.value] || FOLK_NOTE[2]);
   gap: 2px;
 }
 .woe-kpi-lbl {
-  font-size: 0.75rem;
+  font-size: calc(0.75rem * var(--reading-scale, 1));
   color: var(--read-text-dim, #bfa98b);
 }
 .woe-kpi-val {
-  font-size: 0.9rem;
+  font-size: calc(0.9rem * var(--reading-scale, 1));
   font-variant-numeric: tabular-nums;
   color: var(--read-heading, #f3e6c8);
 }
@@ -247,13 +247,13 @@ const activeNote = computed(() => FOLK_NOTE[selectedK.value] || FOLK_NOTE[2]);
 }
 .woe-note {
   margin: 0;
-  font-size: 0.78rem;
+  font-size: calc(0.78rem * var(--reading-scale, 1));
   line-height: 1.44;
   color: var(--read-text, #f0e6d5);
 }
 .woe-foot {
   margin: 0;
-  font-size: 0.71rem;
+  font-size: calc(0.75rem * var(--reading-scale, 1));
   line-height: 1.38;
   color: var(--read-text-dim, #bfa98b);
 }

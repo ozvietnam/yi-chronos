@@ -362,11 +362,11 @@ function isSelected(id) {
   gap: 6px;
 }
 .nn-title {
-  font-size: 0.84rem;
+  font-size: calc(0.84rem * var(--reading-scale, 1));
   color: var(--read-han, #e8be5a);
 }
 .nn-sub {
-  font-size: 0.75rem;
+  font-size: calc(0.75rem * var(--reading-scale, 1));
   color: var(--read-text-dim, #bfa98b);
 }
 .nn-tabs {
@@ -384,7 +384,7 @@ function isSelected(id) {
   border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
   background: var(--read-surface, #1c1611);
   color: var(--read-text-soft, #e0d2bc);
-  font-size: 0.76rem;
+  font-size: calc(0.76rem * var(--reading-scale, 1));
   font-weight: 600;
   cursor: pointer;
 }
@@ -475,7 +475,7 @@ function isSelected(id) {
   border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
   background: var(--read-surface, #1c1611);
   color: var(--read-text-soft, #e0d2bc);
-  font-size: 0.72rem;
+  font-size: calc(0.75rem * var(--reading-scale, 1));
   cursor: pointer;
 }
 .nn-pill.is-active {
@@ -485,13 +485,13 @@ function isSelected(id) {
   font-weight: 600;
 }
 .nn-detail-title {
-  font-size: 0.84rem;
+  font-size: calc(0.84rem * var(--reading-scale, 1));
   color: var(--read-heading, #f3e6c8);
 }
 .nn-detail-text,
 .nn-detail-practice {
   margin: 0;
-  font-size: 0.78rem;
+  font-size: calc(0.78rem * var(--reading-scale, 1));
   line-height: 1.48;
   color: var(--read-text-soft, #e0d2bc);
 }
@@ -513,17 +513,17 @@ function isSelected(id) {
   gap: 2px;
 }
 .nn-thanh-card strong {
-  font-size: 0.8rem;
+  font-size: calc(0.8rem * var(--reading-scale, 1));
   color: var(--read-han, #e8be5a);
 }
 .nn-thanh-tone {
-  font-size: 0.72rem;
+  font-size: calc(0.75rem * var(--reading-scale, 1));
   font-weight: 600;
   color: var(--read-heading, #f3e6c8);
 }
 .nn-thanh-card p {
   margin: 0;
-  font-size: 0.74rem;
+  font-size: calc(0.75rem * var(--reading-scale, 1));
   line-height: 1.42;
   color: var(--read-text-dim, #bfa98b);
 }
@@ -555,7 +555,7 @@ function isSelected(id) {
 }
 .nn-note {
   margin: 0;
-  font-size: 0.73rem;
+  font-size: calc(0.75rem * var(--reading-scale, 1));
   line-height: 1.42;
   color: var(--read-text-dim, #bfa98b);
 }

@@ -304,7 +304,7 @@ function pickType(value) {
   border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
   background: var(--read-surface, #1c1611);
   color: var(--read-text-soft, #e0d2bc);
-  font-size: 0.78rem;
+  font-size: calc(0.78rem * var(--reading-scale, 1));
   font-weight: 600;
   cursor: pointer;
 }
@@ -365,7 +365,7 @@ function pickType(value) {
   display: flex;
   align-items: center;
   gap: 7px;
-  font-size: 0.78rem;
+  font-size: calc(0.78rem * var(--reading-scale, 1));
   color: var(--read-text-soft, #e0d2bc);
 }
 .cg-swatch {
@@ -379,17 +379,17 @@ function pickType(value) {
 .cg-sw-sinh { background: var(--read-vermilion-text, #f27e68); }
 .cg-legend-note {
   margin: 2px 0 0;
-  font-size: 0.71rem;
+  font-size: calc(0.75rem * var(--reading-scale, 1));
   line-height: 1.38;
   color: var(--read-text-dim, #bfa98b);
 }
 .cg-detail {
   margin: 0;
-  font-size: 0.8rem;
+  font-size: calc(0.8rem * var(--reading-scale, 1));
   line-height: 1.45;
   color: var(--read-text, #f0e6d5);
 }
-.cg-orig { font-size: 0.75rem; color: var(--read-text-dim, #bfa98b); }
+.cg-orig { font-size: calc(0.75rem * var(--reading-scale, 1)); color: var(--read-text-dim, #bfa98b); }
 .cg-muted { color: var(--read-text-dim, #bfa98b); }
 .cg-science-box {
   padding: 8px 10px;
@@ -402,7 +402,7 @@ function pickType(value) {
 }
 .cg-science-box p {
   margin: 0;
-  font-size: 0.76rem;
+  font-size: calc(0.76rem * var(--reading-scale, 1));
   line-height: 1.45;
   color: var(--read-text-soft, #e0d2bc);
 }
@@ -433,12 +433,12 @@ function pickType(value) {
   align-items: baseline;
   flex-wrap: wrap;
   gap: 4px;
-  font-size: 0.78rem;
+  font-size: calc(0.78rem * var(--reading-scale, 1));
   color: var(--read-heading, #f3e6c8);
 }
 .cg-line-badge {
   margin-left: auto;
-  font-size: 0.75rem;
+  font-size: calc(0.75rem * var(--reading-scale, 1));
   color: var(--read-han, #e8be5a);
   background: var(--read-cite-bg, rgba(232, 190, 90, 0.12));
   border-radius: 999px;
@@ -446,13 +446,13 @@ function pickType(value) {
 }
 .cg-line-txt {
   margin: 0;
-  font-size: 0.73rem;
+  font-size: calc(0.75rem * var(--reading-scale, 1));
   line-height: 1.4;
   color: var(--read-text-soft, #e0d2bc);
 }
 .cg-line-calm {
   margin: 2px 0 0;
-  font-size: 0.72rem;
+  font-size: calc(0.75rem * var(--reading-scale, 1));
   line-height: 1.35;
   color: var(--read-jade-soft, #9ecbb3);
 }

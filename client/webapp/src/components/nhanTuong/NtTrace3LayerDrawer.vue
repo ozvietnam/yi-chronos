@@ -181,7 +181,7 @@ onBeforeUnmount(() => {
 }
 .ntt-quick {
   margin: 0;
-  font-size: 0.87rem;
+  font-size: calc(0.87rem * var(--reading-scale, 1));
   line-height: 1.48;
   color: var(--read-text, #f0e6d5);
 }
@@ -197,7 +197,7 @@ onBeforeUnmount(() => {
   border: 1px solid var(--read-border, rgba(232, 190, 90, 0.28));
   background: var(--read-note-bg, #221b14);
   color: var(--read-accent, #e8be5a);
-  font-size: 0.8rem;
+  font-size: calc(0.8rem * var(--reading-scale, 1));
   font-weight: 600;
   cursor: pointer;
 }
@@ -219,7 +219,7 @@ onBeforeUnmount(() => {
 .ntt-text,
 .ntt-caveat {
   margin: 0;
-  font-size: 0.83rem;
+  font-size: calc(0.83rem * var(--reading-scale, 1));
   line-height: 1.48;
   color: var(--read-text, #f0e6d5);
 }
@@ -249,19 +249,19 @@ onBeforeUnmount(() => {
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 4px 10px;
-  font-size: 0.84rem;
+  font-size: calc(0.84rem * var(--reading-scale, 1));
   color: var(--read-text, #f0e6d5);
 }
 .ntt-src-chap {
   margin: 0;
-  font-size: 0.78rem;
+  font-size: calc(0.78rem * var(--reading-scale, 1));
   color: var(--read-text-soft, #e0d2bc);
 }
 .ntt-quote {
   margin: 0;
   padding-left: 10px;
   border-left: 2px solid var(--read-accent, #e8be5a);
-  font-size: 0.83rem;
+  font-size: calc(0.83rem * var(--reading-scale, 1));
   line-height: 1.45;
   color: var(--read-text, #f0e6d5);
   font-style: italic;
@@ -274,7 +274,7 @@ onBeforeUnmount(() => {
   gap: 6px;
 }
 .ntt-note {
-  font-size: 0.78rem;
+  font-size: calc(0.78rem * var(--reading-scale, 1));
   color: var(--read-text-soft, #e0d2bc);
 }
 .ntt-open-book-btn {
@@ -284,7 +284,7 @@ onBeforeUnmount(() => {
   border: 1px solid var(--read-accent, #e8be5a);
   background: transparent;
   color: var(--read-accent, #e8be5a);
-  font-size: 0.78rem;
+  font-size: calc(0.78rem * var(--reading-scale, 1));
   font-weight: 600;
   cursor: pointer;
 }
@@ -323,7 +323,7 @@ onBeforeUnmount(() => {
   gap: 10px;
 }
 .ntt-modal-kicker {
-  font-size: 0.74rem;
+  font-size: calc(0.75rem * var(--reading-scale, 1));
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.03em;
@@ -331,7 +331,7 @@ onBeforeUnmount(() => {
 }
 .ntt-modal-title {
   margin: 2px 0;
-  font-size: 1rem;
+  font-size: calc(1rem * var(--reading-scale, 1));
   color: var(--read-text, #f0e6d5);
 }
 .ntt-close-btn {
@@ -342,7 +342,7 @@ onBeforeUnmount(() => {
   border: 1px solid var(--read-border, rgba(232, 190, 90, 0.25));
   background: var(--read-note-bg, #221b14);
   color: var(--read-text, #f0e6d5);
-  font-size: 0.8rem;
+  font-size: calc(0.8rem * var(--reading-scale, 1));
   cursor: pointer;
 }
 .ntt-modal-quote {
@@ -351,7 +351,7 @@ onBeforeUnmount(() => {
   border-radius: 8px;
   border-left: 3px solid var(--read-accent, #e8be5a);
   background: var(--read-note-bg, #221b14);
-  font-size: 0.9rem;
+  font-size: calc(0.9rem * var(--reading-scale, 1));
   line-height: 1.5;
   color: var(--read-text, #f0e6d5);
 }
@@ -370,7 +370,7 @@ onBeforeUnmount(() => {
   background: var(--read-btn-bg, #e5b74c);
   color: var(--read-btn-fg, #140f0a);
   text-decoration: none;
-  font-size: 0.84rem;
+  font-size: calc(0.84rem * var(--reading-scale, 1));
   font-weight: 600;
 }
 .ntt-btn:focus-visible,

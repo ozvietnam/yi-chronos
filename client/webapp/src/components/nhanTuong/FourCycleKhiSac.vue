@@ -173,11 +173,11 @@ const QUAD_ARCS = [
   gap: 6px;
 }
 .fc-title {
-  font-size: 0.84rem;
+  font-size: calc(0.84rem * var(--reading-scale, 1));
   color: var(--read-han, #e8be5a);
 }
 .fc-zh {
-  font-size: 0.78rem;
+  font-size: calc(0.78rem * var(--reading-scale, 1));
   color: var(--read-text-dim, #bfa98b);
 }
 .fc-tabs {
@@ -195,7 +195,7 @@ const QUAD_ARCS = [
   border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
   background: var(--read-surface, #1c1611);
   color: var(--read-text-soft, #e0d2bc);
-  font-size: 0.76rem;
+  font-size: calc(0.76rem * var(--reading-scale, 1));
   font-weight: 600;
   cursor: pointer;
 }
@@ -216,7 +216,7 @@ const QUAD_ARCS = [
   border-left: 3px solid var(--read-han, #e8be5a);
   background: var(--read-surface, #1c1611);
   border-radius: 4px;
-  font-size: 0.8rem;
+  font-size: calc(0.8rem * var(--reading-scale, 1));
   line-height: 1.5;
   color: var(--read-heading, #f3e6c8);
 }
@@ -270,12 +270,12 @@ const QUAD_ARCS = [
   pointer-events: none;
 }
 .fc-dial-step {
-  font-size: 0.78rem;
+  font-size: calc(0.78rem * var(--reading-scale, 1));
   color: var(--read-heading, #f3e6c8);
   font-variant-numeric: tabular-nums;
 }
 .fc-dial-name {
-  font-size: 0.75rem;
+  font-size: calc(0.75rem * var(--reading-scale, 1));
   line-height: 1.2;
   color: var(--read-text-dim, #bfa98b);
 }
@@ -316,7 +316,7 @@ const QUAD_ARCS = [
   border-radius: 999px;
   background: var(--read-cite-bg, rgba(232, 190, 90, 0.12));
   color: var(--read-han, #e8be5a);
-  font-size: 0.7rem;
+  font-size: calc(0.75rem * var(--reading-scale, 1));
   font-weight: 700;
   display: inline-flex;
   align-items: center;
@@ -327,7 +327,7 @@ const QUAD_ARCS = [
   display: flex;
   flex-direction: column;
   gap: 1px;
-  font-size: 0.73rem;
+  font-size: calc(0.75rem * var(--reading-scale, 1));
   color: var(--read-text-dim, #bfa98b);
 }
 .fc-phase-body strong {
@@ -335,7 +335,7 @@ const QUAD_ARCS = [
 }
 .fc-practice {
   margin: 0;
-  font-size: 0.75rem;
+  font-size: calc(0.75rem * var(--reading-scale, 1));
   line-height: 1.45;
   color: var(--read-text-soft, #e0d2bc);
 }
