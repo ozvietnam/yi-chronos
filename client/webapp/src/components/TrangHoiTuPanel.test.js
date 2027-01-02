@@ -515,7 +515,7 @@ it("hiện tóm tắt Nhân Tướng tự soi tại máy (0 gửi máy chủ), m
   clearLocalMirrorSummary();
 });
 
-it("decisions/0058: hiển thị nút Xuất thẻ ảnh Hội Tụ (PNG) kèm chú thích Zero-PII và vẽ cục bộ khi bấm", async () => {
+it("decisions/0054: hiển thị nút Xuất thẻ ảnh Hội Tụ (PNG) kèm chú thích Zero-PII và vẽ cục bộ khi bấm", async () => {
   const hoiTuCardMod = await import("../utils/hoiTuCardPng.js");
   const spy = vi.spyOn(hoiTuCardMod, "downloadHoiTuCardPng").mockResolvedValue({
     ok: true,
@@ -539,7 +539,19 @@ it("decisions/0058: hiển thị nút Xuất thẻ ảnh Hội Tụ (PNG) kèm c
   expect(payload.action_now_vi).toBeTruthy();
   expect(opts.blockedTerms).toContain("1988-06-05T23:30:00");
   expect(opts.blockedTerms).toContain("05/06/1988");
+  expect(opts.blockedTerms).toContain("1988");
+  expect(opts.blockedTerms).toContain("23:30");
   expect(opts.blockedTerms).toContain("Ca 23:30");
+  const built = hoiTuCardMod.buildHoiTuCardLines(
+    {
+      ...payload,
+      headline_vi: `${payload.headline_vi} (1988, 23:30)`,
+    },
+    opts,
+  );
+  const cardText = built.lines.join(" ");
+  expect(cardText).not.toContain("1988");
+  expect(cardText).not.toContain("23:30");
   expect(host.querySelector(".ht-share-status")?.textContent).toContain("1080×1350");
 
   const src = fs.readFileSync(path.resolve(__dirname, "TrangHoiTuPanel.vue"), "utf8");

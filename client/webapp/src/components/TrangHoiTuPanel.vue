@@ -463,10 +463,14 @@ async function exportHoiTuPng() {
   pngStatus.value = "";
   const birthIso = String(birthDatetime.value || "");
   const birthDateIso = birthIso.slice(0, 10);
+  const birthYear = /^\d{4}$/.test(birthDateIso.slice(0, 4)) ? birthDateIso.slice(0, 4) : "";
+  const birthTime = birthIso.match(/[T ](\d{2}:\d{2})/)?.[1] || "";
   const blockedTerms = [
     birthIso,
     birthDateIso,
     birthDateIso ? formatDateVi(birthDateIso) : "",
+    birthYear && birthYear !== "2027" ? birthYear : "",
+    birthTime,
     activePerson.value?.birth_province || "",
     activePerson.value?.email || "",
     personName.value !== "Bản thân" ? personName.value : "",

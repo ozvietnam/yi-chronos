@@ -8,13 +8,16 @@ import {
   downloadHoiTuCardPng,
   renderHoiTuCardPng,
   sanitizeHoiTuCardText,
+  wrapCardLines,
 } from "./hoiTuCardPng.js";
 
 function makeFakeCtx() {
   const fills = [];
+  const fillCalls = [];
   const colors = [];
   return {
     fills,
+    fillCalls,
     colors,
     _fillStyle: "",
     _strokeStyle: "",
@@ -34,7 +37,10 @@ function makeFakeCtx() {
     closePath: () => {},
     fill: () => {},
     stroke: () => {},
-    fillText: (text) => { fills.push(String(text)); },
+    fillText: (text, x, y) => {
+      fills.push(String(text));
+      fillCalls.push({ text: String(text), x, y, color: colors.at(-1) || "" });
+    },
   };
 }
 
@@ -83,22 +89,74 @@ describe("hoiTuCardPng (1080×1350 · Giấy dó ấm · Zero-PII)", () => {
     }
   });
 
-  it("lọc sạch %, ADR-, Ngô Tất Tố, dụng thần, kỵ thần, hỉ thần", () => {
+  it("lọc sạch %, ADR-, tier_ (không phân biệt hoa/thường), Ngô Tất Tố và các biến thể dụng/kỵ/hỉ thần", () => {
     const cleaned = sanitizeHoiTuCardText(
-      "Đạt 84.5% theo ADR-0054 (Ngô Tất Tố, Kinh Dịch trọn bộ) — tăng dụng thần, tránh kỵ thần, giữ hỉ thần ổn định 100%.",
+      "Đạt 84.5% theo ADR-0054 tier_b_measured (Ngô Tất Tố, Kinh Dịch trọn bộ) — tăng dụng/kỵ thần, giữ hỉ/kỵ thần, tránh hỉ-thần hỷ-thần kỵ-thần dụng-thần ổn định 100%.",
     );
-    expect(cleaned).not.toMatch(/%|ADR-|Ngô Tất Tố|Kinh Dịch trọn bộ|dụng thần|kỵ thần|hỉ thần|hỷ thần/i);
+    expect(cleaned).not.toMatch(/%|ADR-|tier_|Ngô Tất Tố|Kinh Dịch trọn bộ|dụng thần|kỵ thần|hỉ thần|hỷ thần|dụng\/kỵ|hỉ\/kỵ|hỉ-thần|hỷ-thần|kỵ-thần|dụng-thần/i);
     expect(cleaned).toContain("tăng");
     expect(cleaned).toContain("ổn định");
 
     const card = buildHoiTuCardLines({
-      headline_vi: "Nhịp 75% ADR-0042 Ngô Tất Tố",
-      imagery_vi: "Dòng suối cần dưỡng dụng thần",
-      tempo_vi: "Tránh kỵ thần và giữ hỉ thần",
+      headline_vi: "Nhịp 75% ADR-0042 Ngô Tất Tố tier_a",
+      imagery_vi: "Dòng suối cần dưỡng dụng/kỵ thần",
+      tempo_vi: "Tránh kỵ-thần và giữ hỷ-thần ổn định",
       action_now_vi: "Ngủ sớm 30 phút, giảm bớt ôm dồn.",
     });
     const bodyOnly = [card.headline, card.imagery, card.tempo, card.actionNow].join(" ");
-    expect(bodyOnly).not.toMatch(/%|ADR-|Ngô Tất Tố|dụng thần|kỵ thần|hỉ thần/i);
+    expect(bodyOnly).not.toMatch(/%|ADR-|tier_|Ngô Tất Tố|dụng|kỵ-thần|hỷ-thần/i);
+  });
+
+  it("chạy tuyến tính O(n) trên chuỗi 40k ký tự (< 5ms) và wrapCardLines(maxLines=1) cắt có dấu …", () => {
+    const samples = [
+      `${"a".repeat(40000)}@`,
+      `${"1".repeat(40000)}%`,
+      `${"x".repeat(39990)}${",".repeat(10)} `,
+      `${"a.".repeat(19995)}!`,
+    ];
+    for (const s of samples) {
+      const t0 = performance.now();
+      sanitizeHoiTuCardText(s);
+      const dt = performance.now() - t0;
+      expect(dt).toBeLessThan(5);
+    }
+
+    const fakeCtx = makeFakeCtx();
+    const oneLine = wrapCardLines(
+      fakeCtx,
+      "Một dòng rất dài cần được cắt bớt gọn gàng kèm dấu ba chấm ngay ở dòng đầu tiên",
+      220,
+      1,
+    );
+    expect(oneLine).toHaveLength(1);
+    expect(oneLine[0].endsWith("…")).toBe(true);
+    expect(fakeCtx.measureText(oneLine[0]).width).toBeLessThanOrEqual(220);
+  });
+
+  it("khi cả 4 khối đầy tối đa maxLines, đáy actionBox vẫn cao hơn footerRuleY ít nhất 24px và chữ kicker đạt WCAG AA", () => {
+    const longSentence = "Đây là đoạn văn bản tiếng Việt rất dài lặp lại nhiều lần để ép tất cả bốn khối nội dung phải chạm trần số dòng tối đa nhằm kiểm chứng không bao giờ tràn đè đường kẻ chân trang. ";
+    const fakeCanvas = { width: 0, height: 0 };
+    const fakeCtx = makeFakeCtx();
+    const res = renderHoiTuCardPng(
+      {
+        headline_vi: longSentence.repeat(4),
+        imagery_vi: longSentence.repeat(6),
+        tempo_vi: longSentence.repeat(5),
+        action_now_vi: longSentence.repeat(5),
+      },
+      { canvas: fakeCanvas, ctx: fakeCtx },
+    );
+
+    expect(res.ok).toBe(true);
+    expect(res.actionBoxBottom).toBeLessThanOrEqual(res.footerRuleY - 24);
+    const bodyCalls = fakeCtx.fillCalls.filter((c) => !c.text.includes("12 môn Đông phương") && !c.text.includes("kinhdich.online"));
+    for (const c of bodyCalls) {
+      expect(c.y).toBeLessThan(res.footerRuleY - 8);
+    }
+    const imageryKicker = fakeCtx.fillCalls.find((c) => c.text === "HÌNH ẢNH DỄ LIÊN TƯỞNG");
+    const tempoKicker = fakeCtx.fillCalls.find((c) => c.text === "01 · NHỊP THỰC TẾ LÚC NÀY");
+    expect(imageryKicker?.color.toLowerCase()).toBe("#6e501f");
+    expect(tempoKicker?.color.toLowerCase()).toBe("#6e501f");
   });
 
   it("vẽ chuẩn 1080×1350 bảng màu giấy dó ấm / mực tàu / son ấn / vàng kim trầm, 0 tím AI", () => {

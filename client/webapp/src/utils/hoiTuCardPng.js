@@ -28,6 +28,7 @@ const PALETTE = Object.freeze({
   vermilion: "#A62C2B",
   vermilionTint: "rgba(166, 44, 43, 0.08)",
   gold: "#B08D57",
+  goldText: "#6E501F", // 7.30:1 trên #FFFDF8, 6.31:1 trên #F2ECE0 (đạt WCAG AA/AAA)
   goldBorder: "rgba(176, 141, 87, 0.42)",
   goldStrong: "rgba(176, 141, 87, 0.72)",
 });
@@ -44,25 +45,34 @@ const DEFAULT_COPY = Object.freeze({
 
 const GENERIC_NAMES = new Set(["bản thân", "ban than", "self", "hồ sơ", "ho so", "khách", "guest", "user"]);
 
-// Các mẫu cần xóa bỏ tuyệt đối trước khi vẽ lên ảnh
+// Các mẫu cần xóa bỏ tuyệt đối trước khi vẽ lên ảnh (đã giới hạn lượng từ + guard tránh O(n²))
+const EMAIL_RE = /(?<![A-Z0-9._%+-])[A-Z0-9._%+-]{1,64}@[A-Z0-9.-]{1,128}\.[A-Z]{2,24}/gi;
+const PERCENT_NUM_RE = /(?<!\d)\d{1,12}(?:[.,]\d{1,6})?[ \t]{0,4}%/g;
+
 const PII_PATTERNS = [
-  /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi,
-  /[?&](?:birth|dob|email|name|gender|province|mien|longitude|tz|timezone|person_key)=[^\s&#]*/gi,
-  /(?<![\p{L}\p{N}])(?:ngày sinh|giờ sinh|năm sinh|giới tính|tỉnh thành|họ tên|tên thật|email)\s*[:=]\s*[^\n.;,|]*/giu,
+  /[?&](?:birth|dob|email|name|gender|province|mien|longitude|tz|timezone|person_key)=[^\s&#]{0,200}/gi,
+  /(?<![\p{L}\p{N}])(?:ngày sinh|giờ sinh|năm sinh|giới tính|tỉnh thành|họ tên|tên thật|email)[ \t]{0,4}[:=][ \t]{0,4}[^\n.;,|]{0,160}/giu,
   /\b(?:19|20)\d{2}-\d{2}-\d{2}(?:[T ]\d{2}:\d{2}(?::\d{2})?)?\b/g,
-  /data:(?:image|audio)\/[^\s]*/gi,
+  /data:(?:image|audio)\/[^\s]{0,256}/gi,
 ];
 
 const FORBIDDEN_PATTERNS = [
-  /\d+(?:[.,]\d+)?\s*%/g,
-  /%/g,
-  /\bADR\s*-\s*[\w-]*/gi,
-  /\bTIER_[A-Z0-9_]+\b/g,
-  /\bcard-[a-z0-9-]+\b/gi,
-  /\b(?:t_now|t_0|t_query|t_q|TRỤC\s+T_Q|Iron Rule|Zero-Storage|FACS|Cheirognomy)\b/gi,
-  /(?<![\p{L}\p{N}])(?:Ngô\s+Tất\s+Tố|Kinh\s+Dịch\s+trọn\s+bộ|Nguyễn\s+Hiến\s+Lê|Nguyễn\s+Duy\s+Cần|Phan\s+Bội\s+Châu)(?![\p{L}\p{N}])/giu,
-  /(?<![\p{L}\p{N}])(?:dụng thần|kỵ thần|hỉ thần|hỷ thần|kiêu thần|thực thần|thương quan|cung tài|trụ ngày|máy chủ)(?![\p{L}\p{N}])/giu,
+  /\bADR[ \t]*-[ \t]*[\w-]{0,40}/gi,
+  /\bTIER_[A-Z0-9_]+\b/gi,
+  /\bcard-[a-z0-9-]{1,40}\b/gi,
+  /\b(?:t_now|t_0|t_query|t_q|TRỤC[ \t]+T_Q|Iron Rule|Zero-Storage|FACS|Cheirognomy)\b/gi,
+  /(?<![\p{L}\p{N}])(?:Ngô[ \t]+Tất[ \t]+Tố|Kinh[ \t]+Dịch[ \t]+trọn[ \t]+bộ|Nguyễn[ \t]+Hiến[ \t]+Lê|Nguyễn[ \t]+Duy[ \t]+Cần|Phan[ \t]+Bội[ \t]+Châu)(?![\p{L}\p{N}])/giu,
+  /(?<![\p{L}\p{N}])(?:(?:dụng|kỵ|hỉ|hỷ)(?:[ \t/-]{1,3}(?:dụng|kỵ|hỉ|hỷ)){0,3}[ \t-]{1,3}thần|kiêu[ \t-]+thần|thực[ \t-]+thần|thương[ \t-]+quan|cung[ \t-]+tài|trụ[ \t-]+ngày|máy[ \t-]+chủ)(?![\p{L}\p{N}])/giu,
 ];
+
+function trimEdgeSeparators(str) {
+  const seps = ",;:-–— \t\r\n";
+  let start = 0;
+  let end = str.length;
+  while (start < end && seps.includes(str[start])) start += 1;
+  while (end > start && seps.includes(str[end - 1])) end -= 1;
+  return str.slice(start, end);
+}
 
 function escapeRegExp(str) {
   return String(str).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -142,23 +152,28 @@ export function sanitizeHoiTuCardText(val, options = {}) {
     out = out.replace(re, "");
   }
 
+  if (out.includes("@")) {
+    out = out.replace(EMAIL_RE, "");
+  }
   for (const re of PII_PATTERNS) {
     out = out.replace(re, "");
+  }
+  if (out.includes("%")) {
+    out = out.replace(PERCENT_NUM_RE, "").replace(/%/g, "");
   }
   for (const re of FORBIDDEN_PATTERNS) {
     out = out.replace(re, "");
   }
 
-  return out
-    .replace(/\(\s*[,;:\-\s]*\)/g, "")
-    .replace(/\[\s*[,;:\-\s]*\]/g, "")
-    .replace(/\s+([,.;:!?])/g, "$1")
-    .replace(/([,;:])\s*([,.;:])/g, "$2")
-    .replace(/([—–-])\s*([.,;:])/g, "$2")
-    .replace(/^[,;:\-–—\s]+/, "")
-    .replace(/[,;:\-–—\s]+$/, "")
-    .replace(/\s{2,}/g, " ")
-    .trim();
+  return trimEdgeSeparators(
+    out
+      .replace(/\(\s{0,8}[,;:\-\s]{0,8}\)/g, "")
+      .replace(/\[\s{0,8}[,;:\-\s]{0,8}\]/g, "")
+      .replace(/[ \t]+([,.;:!?])/g, "$1")
+      .replace(/([,;:])[ \t]{0,4}([,.;:])/g, "$2")
+      .replace(/([—–-])[ \t]{0,4}([.,;:])/g, "$2")
+      .replace(/[ \t]{2,}/g, " "),
+  );
 }
 
 /**
@@ -193,16 +208,27 @@ export function buildHoiTuCardLines(input, options = {}) {
   };
 }
 
+function clipToWidth(text, maxWidth, measure) {
+  let clipped = text.trimEnd();
+  if (measure(clipped) <= maxWidth) return clipped;
+  while (clipped.length > 1 && measure(`${clipped}…`) > maxWidth) {
+    clipped = clipped.slice(0, -1).trimEnd();
+  }
+  return `${clipped}…`;
+}
+
 /** Ngắt dòng an toàn theo độ rộng điểm ảnh (cắt dấu "…" nếu vượt `maxLines`). */
 export function wrapCardLines(ctx, text, maxWidth, maxLines = 3) {
   const clean = typeof text === "string" ? text.replace(/\s+/g, " ").trim() : "";
-  if (!clean) return [];
+  if (!clean || maxLines <= 0) return [];
+  const measure = (s) => (typeof ctx?.measureText === "function" ? ctx.measureText(s).width : s.length * 10);
+  if (maxLines === 1) {
+    return [clipToWidth(clean, maxWidth, measure)];
+  }
   const words = clean.split(" ");
   const lines = [];
   let current = "";
   let truncated = false;
-
-  const measure = (s) => (typeof ctx?.measureText === "function" ? ctx.measureText(s).width : s.length * 10);
 
   for (let i = 0; i < words.length; i += 1) {
     const candidate = current ? `${current} ${words[i]}` : words[i];
@@ -213,15 +239,7 @@ export function wrapCardLines(ctx, text, maxWidth, maxLines = 3) {
       current = words[i];
       if (lines.length === maxLines - 1) {
         const rest = [current, ...words.slice(i + 1)].join(" ");
-        if (measure(rest) <= maxWidth) {
-          lines.push(rest);
-          return lines;
-        }
-        let clipped = current;
-        while (clipped.length > 4 && measure(`${clipped}…`) > maxWidth) {
-          clipped = clipped.slice(0, -1).trimEnd();
-        }
-        lines.push(`${clipped}…`);
+        lines.push(clipToWidth(rest, maxWidth, measure));
         truncated = true;
         break;
       }
@@ -333,18 +351,18 @@ export function renderHoiTuCardPng(input, options = {}) {
 
   let y = 186;
   drawOrnamentRule(ctx, left, innerW, y);
-  y += 42;
+  y += 38;
 
-  // Tiêu đề chính (headline_vi)
+  // Tiêu đề chính (headline_vi) — tối đa 3 dòng × 54px = 162px (tối đa y = 414)
   ctx.fillStyle = PALETTE.ink;
-  ctx.font = `700 44px ${FONT_SERIF}`;
+  ctx.font = `700 42px ${FONT_SERIF}`;
   const headlineLines = wrapCardLines(ctx, card.headline, innerW, 3);
-  y = drawTextLines(ctx, headlineLines, left, y, 58) + 34;
+  y = drawTextLines(ctx, headlineLines, left, y, 54) + 28;
 
-  // Hộp hình ảnh dễ liên tưởng (decisions/0054)
-  ctx.font = `italic 28px ${FONT_SERIF}`;
+  // Hộp hình ảnh dễ liên tưởng (decisions/0054) — tối đa 5 dòng × 36px + 80px = 260px
+  ctx.font = `italic 26px ${FONT_SERIF}`;
   const imageryLines = wrapCardLines(ctx, card.imagery, innerW - 68, 5);
-  const imgBoxH = Math.max(168, 86 + imageryLines.length * 42);
+  const imgBoxH = Math.max(152, 80 + imageryLines.length * 36);
   drawRoundedRect(ctx, left, y, innerW, imgBoxH, 14);
   ctx.fillStyle = PALETTE.paperSoft;
   ctx.fill();
@@ -357,19 +375,19 @@ export function renderHoiTuCardPng(input, options = {}) {
   ctx.fillStyle = PALETTE.gold;
   ctx.fill();
 
-  ctx.fillStyle = PALETTE.gold;
+  ctx.fillStyle = PALETTE.goldText;
   ctx.font = `700 18px ${FONT_SANS}`;
-  ctx.fillText("HÌNH ẢNH DỄ LIÊN TƯỞNG", left + 34, y + 26);
+  ctx.fillText("HÌNH ẢNH DỄ LIÊN TƯỞNG", left + 34, y + 24);
 
   ctx.fillStyle = PALETTE.ink;
-  ctx.font = `italic 28px ${FONT_SERIF}`;
-  drawTextLines(ctx, imageryLines, left + 34, y + 60, 42);
-  y += imgBoxH + 34;
+  ctx.font = `italic 26px ${FONT_SERIF}`;
+  drawTextLines(ctx, imageryLines, left + 34, y + 56, 36);
+  y += imgBoxH + 24;
 
-  // Khối 1: Nhịp thực tế lúc này (tempo_vi)
-  ctx.font = `400 26px ${FONT_SANS}`;
+  // Khối 1: Nhịp thực tế lúc này (tempo_vi) — tối đa 4 dòng × 36px + 80px = 224px
+  ctx.font = `400 25px ${FONT_SANS}`;
   const tempoLines = wrapCardLines(ctx, card.tempo, innerW - 68, 4);
-  const tempoBoxH = Math.max(150, 86 + tempoLines.length * 38);
+  const tempoBoxH = Math.max(146, 80 + tempoLines.length * 36);
   drawRoundedRect(ctx, left, y, innerW, tempoBoxH, 14);
   ctx.fillStyle = PALETTE.paperCard;
   ctx.fill();
@@ -377,19 +395,20 @@ export function renderHoiTuCardPng(input, options = {}) {
   ctx.lineWidth = 1.5;
   ctx.stroke();
 
-  ctx.fillStyle = PALETTE.gold;
+  ctx.fillStyle = PALETTE.goldText;
   ctx.font = `700 19px ${FONT_SANS}`;
-  ctx.fillText("01 · NHỊP THỰC TẾ LÚC NÀY", left + 34, y + 26);
+  ctx.fillText("01 · NHỊP THỰC TẾ LÚC NÀY", left + 34, y + 24);
 
   ctx.fillStyle = PALETTE.inkSoft;
-  ctx.font = `400 26px ${FONT_SANS}`;
-  drawTextLines(ctx, tempoLines, left + 34, y + 62, 38);
-  y += tempoBoxH + 24;
+  ctx.font = `400 25px ${FONT_SANS}`;
+  drawTextLines(ctx, tempoLines, left + 34, y + 58, 36);
+  y += tempoBoxH + 22;
 
-  // Khối 2: Việc làm ngay (action_now_vi)
-  ctx.font = `500 26px ${FONT_SANS}`;
+  // Khối 2: Việc làm ngay (action_now_vi) — tối đa 4 dòng × 36px + 80px = 224px
+  // Trần tuyệt đối đáy actionBox = 224 + 162 + 28 + 260 + 24 + 224 + 22 + 224 = 1168 (<= footerRuleY - 24 = 1180)
+  ctx.font = `500 25px ${FONT_SANS}`;
   const actionLines = wrapCardLines(ctx, card.actionNow, innerW - 68, 4);
-  const actionBoxH = Math.max(156, 86 + actionLines.length * 38);
+  const actionBoxH = Math.max(146, 80 + actionLines.length * 36);
   drawRoundedRect(ctx, left, y, innerW, actionBoxH, 14);
   ctx.fillStyle = PALETTE.vermilionTint;
   ctx.fill();
@@ -403,11 +422,11 @@ export function renderHoiTuCardPng(input, options = {}) {
 
   ctx.fillStyle = PALETTE.vermilion;
   ctx.font = `700 19px ${FONT_SANS}`;
-  ctx.fillText("02 · MỘT VIỆC LÀM NGAY", left + 34, y + 26);
+  ctx.fillText("02 · MỘT VIỆC LÀM NGAY", left + 34, y + 24);
 
   ctx.fillStyle = PALETTE.ink;
-  ctx.font = `500 26px ${FONT_SANS}`;
-  drawTextLines(ctx, actionLines, left + 34, y + 62, 38);
+  ctx.font = `500 25px ${FONT_SANS}`;
+  drawTextLines(ctx, actionLines, left + 34, y + 58, 36);
 
   // Chân trang chuẩn Zero-PII
   const footerRuleY = CARD_HEIGHT - 146;
@@ -424,7 +443,16 @@ export function renderHoiTuCardPng(input, options = {}) {
     fy += 28;
   }
 
-  return { ok: true, width: CARD_WIDTH, height: CARD_HEIGHT, lines: card.lines, card, canvas };
+  return {
+    ok: true,
+    width: CARD_WIDTH,
+    height: CARD_HEIGHT,
+    actionBoxBottom: y + actionBoxH,
+    footerRuleY,
+    lines: card.lines,
+    card,
+    canvas,
+  };
 }
 
 function canvasToPngBlob(canvas) {
