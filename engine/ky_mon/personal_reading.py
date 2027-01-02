@@ -50,7 +50,7 @@ def _summarize_palace(cung_vn: str, mon: dict, tinh: dict, than: dict) -> tuple[
 
 def _lookup_by_cung(items):
     """Build dict {cung_vn: cell} for fast lookup."""
-    return {c.get("cung_vn", ""): c for c in items or []}
+    return {c.get("cung_vn", ""): c for c in (items or []) if isinstance(c, dict)}
 
 
 def interpret_personal_chart(
@@ -937,6 +937,45 @@ _THAN_PLAIN_2027 = {
         "mo_ta": "Dễ thấy bức tranh toàn cảnh và kết nối các việc rời rạc thành định hướng rõ.",
         "phoi_hop": "Chia sẻ tầm nhìn ngắn gọn trước rồi chốt lại một bước làm ngay trong hôm nay.",
     },
+    "Huyền Vũ": {
+        "nhan": "tác phong kín đáo, kiểm chứng kỹ nguồn tin",
+        "mo_ta": "Thông tin dễ bị nhiễu hoặc hiểu lệch nếu chỉ truyền miệng, nên bám chứng từ rõ ràng.",
+        "phoi_hop": "Xác nhận lại nguồn tin chính thức và lưu lại ghi chú ngắn sau mỗi thỏa thuận.",
+    },
+    "Bạch Hổ": {
+        "nhan": "tác phong dứt khoát, giữ nhịp kiểm soát",
+        "mo_ta": "Nhịp xử lý nhanh và mạnh, dễ tạo áp lực nếu không có bước giảm tốc hợp lý.",
+        "phoi_hop": "Nói thẳng trọng tâm bằng giọng điềm tĩnh và chừa khoảng nghỉ giữa các phần việc căng.",
+    },
+}
+
+_EXTRA_THAN_VN = {
+    "玄": "Huyền Vũ",
+    "虎": "Bạch Hổ",
+    "五符": "Ngũ Phù",
+    "六賊": "Lục Tặc",
+    "唐符": "Đường Phù",
+    "國印": "Quốc Ấn",
+    "地符": "Địa Phù",
+    "地籥": "Địa Thược",
+    "天曹": "Thiên Tào",
+    "天關": "Thiên Quan",
+    "雨師": "Vũ Sư",
+    "雷公": "Lôi Công",
+    "風伯": "Phong Bá",
+    "風雲": "Phong Vân",
+}
+
+_EXTRA_TINH_VN = {
+    "咸池": "Hàm Trì",
+    "天乙": "Thiên Ất",
+    "天符": "Thiên Phù",
+    "太乙": "Thái Ất",
+    "太陰": "Thái Âm",
+    "招搖": "Chiêu Dao",
+    "攝提": "Nhiếp Đề",
+    "軒轅": "Hiên Viên",
+    "青龍": "Thanh Long",
 }
 
 _MON_CUNG_PLAIN_2027 = {
@@ -997,14 +1036,46 @@ def _translate_chi_list(raw: str) -> list[str]:
     return [CHI_VN[ch] for ch in (raw or "") if ch in CHI_VN]
 
 
+def _is_real_int(val) -> bool:
+    return isinstance(val, int) and not isinstance(val, bool)
+
+
+def _resolve_than_vn(than_zh, than_vn="") -> str:
+    zh = _strip_empty_or_none_text(than_zh)
+    vn = _strip_empty_or_none_text(than_vn)
+    if zh in THAN_VN:
+        return THAN_VN[zh]
+    if zh in _EXTRA_THAN_VN:
+        return _EXTRA_THAN_VN[zh]
+    if vn in THAN_VN:
+        return THAN_VN[vn]
+    if vn in _EXTRA_THAN_VN:
+        return _EXTRA_THAN_VN[vn]
+    return vn
+
+
+def _resolve_tinh_vn(tinh_zh, tinh_vn="") -> str:
+    zh = _strip_empty_or_none_text(tinh_zh)
+    vn = _strip_empty_or_none_text(tinh_vn)
+    if zh in TINH_VN:
+        return TINH_VN[zh]
+    if zh in _EXTRA_TINH_VN:
+        return _EXTRA_TINH_VN[zh]
+    if vn in TINH_VN:
+        return TINH_VN[vn]
+    if vn in _EXTRA_TINH_VN:
+        return _EXTRA_TINH_VN[vn]
+    return vn
+
+
 def _format_input_timestamp_vn(inp: dict) -> str:
     year = inp.get("year")
     month = inp.get("month")
     day = inp.get("day")
     hour = inp.get("hour")
     minute = inp.get("minute", 0)
-    if all(isinstance(v, int) for v in (year, month, day, hour)):
-        mm = minute if isinstance(minute, int) else 0
+    if all(_is_real_int(v) for v in (year, month, day, hour)):
+        mm = minute if _is_real_int(minute) else 0
         return f"{hour:02d}:{mm:02d} ngày {day:02d}/{month:02d}/{year}"
     return "thời điểm chưa ghi rõ"
 
@@ -1051,7 +1122,7 @@ def build_ky_mon_hourly_3layer_reading(
 
     bai_cuc = st.get("bai_cuc") if isinstance(st.get("bai_cuc"), dict) else {}
     duong_am = _strip_empty_or_none_text(bai_cuc.get("duong_am"))
-    cuc_so = bai_cuc.get("cuc_so") if isinstance(bai_cuc.get("cuc_so"), int) else None
+    cuc_so = bai_cuc.get("cuc_so") if _is_real_int(bai_cuc.get("cuc_so")) else None
     nguyen = _strip_empty_or_none_text(bai_cuc.get("nguyen"))
     tiet_khi_zh = _strip_empty_or_none_text(st.get("tiet_khi_zh"))
     tiet_khi_vn = _strip_empty_or_none_text(st.get("tiet_khi_vn")) or TIET_KHI_VN.get(tiet_khi_zh, "")
@@ -1100,7 +1171,7 @@ def build_ky_mon_hourly_3layer_reading(
     tp_tinh_cung = tpts.get("tri_phu_tinh_cung") if isinstance(tpts.get("tri_phu_tinh_cung"), list) else []
     tp_tinh_zh = str(tp_tinh_cung[0]) if len(tp_tinh_cung) >= 1 and tp_tinh_cung[0] else ""
     tp_cung_goc_zh = str(tp_tinh_cung[1]) if len(tp_tinh_cung) >= 2 and tp_tinh_cung[1] else ""
-    tp_tinh_vn = TINH_VN.get(tp_tinh_zh, "")
+    tp_tinh_vn = _resolve_tinh_vn(tp_tinh_zh)
     tp_cung_goc_vn = CUNG_VN.get(tp_cung_goc_zh, "")
 
     tp_landing_vn = next((c_vn for c_vn, cell in than.items() if cell.get("than_zh") == "符"), "")
@@ -1118,9 +1189,12 @@ def build_ky_mon_hourly_3layer_reading(
         ts_mon_vn = _strip_empty_or_none_text(mon[ts_lookup_cung].get("mon_vn"))
         ts_mon_zh = _strip_empty_or_none_text(mon[ts_lookup_cung].get("mon_zh"))
 
-    ts_than_vn = _strip_empty_or_none_text(than.get(ts_lookup_cung, {}).get("than_vn"))
-    ts_tinh_vn = _strip_empty_or_none_text(tinh.get(ts_cung_vn, {}).get("tinh_vn")) or _strip_empty_or_none_text(
-        tinh.get(ts_lookup_cung, {}).get("tinh_vn")
+    ts_than_cell = than.get(ts_lookup_cung, {})
+    ts_than_vn = _resolve_than_vn(ts_than_cell.get("than_zh"), ts_than_cell.get("than_vn"))
+    ts_tinh_cell = tinh.get(ts_cung_vn, {})
+    ts_tinh_fallback_cell = tinh.get(ts_lookup_cung, {})
+    ts_tinh_vn = _resolve_tinh_vn(ts_tinh_cell.get("tinh_zh"), ts_tinh_cell.get("tinh_vn")) or _resolve_tinh_vn(
+        ts_tinh_fallback_cell.get("tinh_zh"), ts_tinh_fallback_cell.get("tinh_vn")
     )
     ts_mon_nh = MON_NGU_HANH.get(ts_mon_zh, "") or _strip_empty_or_none_text(mon.get(ts_lookup_cung, {}).get("ngu_hanh"))
     ts_cung_nh = CUNG_NGU_HANH.get(ts_cung_zh, "") or _strip_empty_or_none_text(mon.get(ts_lookup_cung, {}).get("cung_ngu_hanh"))
@@ -1128,12 +1202,14 @@ def build_ky_mon_hourly_3layer_reading(
 
     # Nếu chưa có Trực Sử (ví dụ bàn ngày hoặc dict rút gọn), lấy môn/tinh/thần đầu tiên nếu có
     fallback_cung_vn = tp_landing_vn or next(iter(mon.keys()), "")
+    fb_tinh_cell = tinh.get(fallback_cung_vn, {})
+    fb_than_cell = than.get(fallback_cung_vn, {})
     eff_mon_vn = ts_mon_vn or _strip_empty_or_none_text(mon.get(fallback_cung_vn, {}).get("mon_vn"))
-    eff_tinh_vn = tp_tinh_vn or ts_tinh_vn or _strip_empty_or_none_text(tinh.get(fallback_cung_vn, {}).get("tinh_vn"))
-    eff_than_vn = ts_than_vn or _strip_empty_or_none_text(than.get(fallback_cung_vn, {}).get("than_vn"))
+    eff_tinh_vn = tp_tinh_vn or ts_tinh_vn or _resolve_tinh_vn(fb_tinh_cell.get("tinh_zh"), fb_tinh_cell.get("tinh_vn"))
+    eff_than_vn = ts_than_vn or _resolve_than_vn(fb_than_cell.get("than_zh"), fb_than_cell.get("than_vn"))
 
     thien_at_zh = _strip_empty_or_none_text(st.get("thien_at"))
-    thien_at_vn = TINH_VN.get(thien_at_zh, "")
+    thien_at_vn = _resolve_tinh_vn(thien_at_zh)
 
     raw_ma = st.get("ma_tinh") if isinstance(st.get("ma_tinh"), dict) else {}
     ma_tinh_struct = {
@@ -1177,9 +1253,9 @@ def build_ky_mon_hourly_3layer_reading(
         dia_can_vn = _strip_empty_or_none_text(d_cell.get("can_vn")) or CAN_VN.get(dia_can_zh, "")
         m_vn = _strip_empty_or_none_text(m_cell.get("mon_vn"))
         m_nh = _strip_empty_or_none_text(m_cell.get("ngu_hanh")) or MON_NGU_HANH.get(_strip_empty_or_none_text(m_cell.get("mon_zh")), "")
-        ti_vn = _strip_empty_or_none_text(ti_cell.get("tinh_vn"))
+        ti_vn = _resolve_tinh_vn(ti_cell.get("tinh_zh"), ti_cell.get("tinh_vn"))
         ti_nh = _strip_empty_or_none_text(ti_cell.get("ngu_hanh")) or TINH_NGU_HANH.get(_strip_empty_or_none_text(ti_cell.get("tinh_zh")), "")
-        th_vn = _strip_empty_or_none_text(th_cell.get("than_vn"))
+        th_vn = _resolve_than_vn(th_cell.get("than_zh"), th_cell.get("than_vn"))
 
         if thien_can_zh in TAM_KY_FULL_NAME:
             tam_ky_thien.append({
@@ -1260,7 +1336,7 @@ def build_ky_mon_hourly_3layer_reading(
     if tp_landing_dir and tp_landing_vn and tp_landing_vn != ts_lookup_cung:
         cach_phoi_hop += f" Khi cần điểm neo bình tĩnh để bàn bạc, có thể quay về hướng {tp_landing_dir}."
 
-    quan_he_nhi_hop = (
+    quan_he_cua_cung = (
         f"Độ khớp giữa nhịp hành động và bối cảnh: {_MON_CUNG_PLAIN_2027[ts_relation]}"
         if ts_relation in _MON_CUNG_PLAIN_2027
         else "Độ khớp với bối cảnh phụ thuộc nhiều vào cách bạn sắp xếp thứ tự ưu tiên ngay lúc bắt đầu."
@@ -1277,7 +1353,7 @@ def build_ky_mon_hourly_3layer_reading(
         huong_tham_khao.append({
             "huong": ts_dir,
             "vai_tro": "trọng tâm hành động của khung giờ",
-            "co_khoang_dem": ts_cung_vn in cung_gio_khong,
+            "co_khoang_dem": ts_lookup_cung in cung_gio_khong,
         })
     open_role_map = {
         "Khai": "mở đầu và triển khai",
@@ -1329,7 +1405,11 @@ def build_ky_mon_hourly_3layer_reading(
     else:
         viec_nen_de_nhip_cham.append("Tránh quyết định dựa vào cảm tính nhanh mà bỏ qua bước đối chiếu lịch thực tế.")
 
-    gio_head = f"{inp['hour']:02d}:{inp.get('minute', 0) if isinstance(inp.get('minute'), int) else 0:02d}" if isinstance(inp.get("hour"), int) else "hiện tại"
+    gio_head = (
+        f"{inp['hour']:02d}:{inp.get('minute', 0) if _is_real_int(inp.get('minute')) else 0:02d}"
+        if _is_real_int(inp.get("hour"))
+        else "hiện tại"
+    )
     tiet_suffix = f" ({tiet_khi_vn})" if tiet_khi_vn else ""
     tieu_de_nhan = mon_info["nhan"] if mon_info else polarity_short
     tieu_de = f"Gợi ý khung giờ {gio_head}{tiet_suffix}: {tieu_de_nhan.capitalize()}"
@@ -1359,14 +1439,14 @@ def build_ky_mon_hourly_3layer_reading(
         "hanh_dong_chinh": hanh_dong_chinh,
         "phong_cach_nhin_nhan": phong_cach_nhin_nhan,
         "cach_phoi_hop": cach_phoi_hop,
-        "quan_he_nhi_hop": quan_he_nhi_hop,
+        "quan_he_cua_cung": quan_he_cua_cung,
         "huong_tham_khao": huong_tham_khao,
         "khoang_dem_kiem_tra": khoang_dem_kiem_tra,
         "viec_nen_uu_tien": viec_nen_uu_tien,
         "viec_nen_de_nhip_cham": viec_nen_de_nhip_cham,
         "cau_goi_y_mot_cau": cau_goi_y,
         "luu_y_su_dung": (
-            "Đây là khung gợi ý tự quan sát và sắp xếp nhịp làm việc đời thường năm 2027, "
+            "Đây là khung gợi ý tự quan sát và sắp xếp nhịp làm việc đời thường, "
             "không phải lời khẳng định cố định về kết quả."
         ),
     }
@@ -1433,12 +1513,19 @@ def build_ky_mon_hourly_3layer_reading(
         "cuu_cung": cuu_cung_struct,
         "cach_cuc_phat_hien": cach_cuc_struct,
         "ghi_chu_ky_thuat": (
-            "Trung cung (số 5) theo quy thức chuyển bàn không mang Bát Môn và Bát Thần riêng; "
-            "khi đối chiếu cấu trúc bàn giờ thường xét kèm cung Khôn (số 2)."
+            "Bàn ngày tham chiếu (Kim Hàm Ngọc Kính) không chia Tứ trụ giờ, Tuần Không giờ hay cặp Trị Phù / Trực Sử như bàn giờ."
+            if method == "gpan"
+            else (
+                "Trung cung (số 5) theo quy thức chuyển bàn không mang Bát Môn và Bát Thần riêng; "
+                "khi đối chiếu cấu trúc bàn giờ thường xét kèm cung Khôn (số 2)."
+            )
         ),
     }
 
     # ─── Tầng 3: Nguồn cổ truyền phạm vi công cộng ───
+    is_gpan = method == "gpan"
+    chart_kind_l3 = "bàn ngày tham chiếu" if is_gpan else "bàn giờ"
+    source_kind_l3 = "bàn ngày tham chiếu" if is_gpan else "hệ chuyển bàn theo giờ"
     cuc_part = (
         f"số {cuc_so}"
         if (cuc_so is not None and "cục" in duong_am.lower())
@@ -1462,21 +1549,32 @@ def build_ky_mon_hourly_3layer_reading(
         l3_facts.append(f"{len(tam_ky_thien)} cung Thiên Bàn mang Tam Kỳ")
 
     tom_tat_tu_tuong_goc = (
-        "Theo khung Kỳ Môn Độn Giáp cổ, bàn giờ đang xét ghi nhận "
-        + ("; ".join(l3_facts) if l3_facts else "dữ liệu cơ bản chưa đầy đủ các tầng bàn giờ")
+        f"Theo khung Kỳ Môn Độn Giáp cổ, {chart_kind_l3} đang xét ghi nhận "
+        + ("; ".join(l3_facts) if l3_facts else f"dữ liệu cơ bản chưa đầy đủ các tầng {chart_kind_l3}")
         + ". Phép cổ truyền xem đây là bản đồ tương quan thời–không để người đọc tự soi nhịp ứng xử, "
         "không xem là định mệnh cố định."
     )
 
-    layer_3 = {
-        "nguon_co_truyen": "Kỳ Môn Độn Giáp cổ (tài liệu công cộng truyền thống, hệ chuyển bàn theo giờ)",
-        "he_quy_chieu": "Cửu Cung Lạc Thư · Tam Kỳ Lục Nghi · Bát Môn · Cửu Tinh · Bát Thần · Dương Độn / Âm Độn theo tiết khí",
-        "thu_tu_doc_co_dien": [
+    thu_tu_doc_co_dien = (
+        [
+            "Xác định Dương Độn hay Âm Độn của ngày đang xét theo lịch Can–Chi ngày.",
+            "Định đại hướng tham chiếu từ bố cục Bát Môn, sao và thần của bàn ngày tham chiếu.",
+            "Đối chiếu tương quan Ngũ Hành giữa cửa và cung để chọn nhịp sắp xếp đại cục trong ngày.",
+            "Ghi rõ đây là bàn ngày tham chiếu (không chi tiết theo từng khung hai giờ như bàn giờ).",
+        ]
+        if is_gpan
+        else [
             "Xác định tiết khí, Dương Độn hay Âm Độn, cục số và nguyên (Thượng, Trung, Hạ) từ Can–Chi ngày giờ.",
             "Định Tuần Thủ, cặp Tuần Không ngày–giờ, sao Trị Phù và cửa Trực Sử làm trục theo dõi của bàn giờ.",
             "Đối chiếu tương quan Ngũ Hành giữa cửa và cung, cùng Thiên Bàn, Địa Bàn, Cửu Tinh, Bát Thần và cách cục nổi lên.",
             "Luôn ghi rõ phái lập bàn vì giữa phái Sách Bổ và phái Đặt Nhuận có thể khác cục tại cùng một mốc lịch.",
-        ],
+        ]
+    )
+
+    layer_3 = {
+        "nguon_co_truyen": f"Kỳ Môn Độn Giáp cổ (tài liệu công cộng truyền thống, {source_kind_l3})",
+        "he_quy_chieu": "Cửu Cung Lạc Thư · Tam Kỳ Lục Nghi · Bát Môn · Cửu Tinh · Bát Thần · Dương Độn / Âm Độn theo tiết khí",
+        "thu_tu_doc_co_dien": thu_tu_doc_co_dien,
         "tom_tat_tu_tuong_goc": tom_tat_tu_tuong_goc,
         "pham_vi_va_gioi_han": (
             "Nội dung tầng này giữ ở phạm vi khung tham chiếu Kỳ Môn Độn Giáp cổ thuộc tài sản công cộng; "
