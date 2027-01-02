@@ -2222,7 +2222,7 @@ def _lap_la_bat_tu(request) -> dict:
             birth_longitude=resolve_longitude(birth_longitude=getattr(request, "birth_longitude", None), birth_province=tinh),
             birth_mien=province_mien(tinh),
         )
-    except (ValueError, OverflowError, ZoneInfoNotFoundError) as exc:
+    except (ValueError, KeyError, OverflowError, ZoneInfoNotFoundError) as exc:
         if _is_gender_error(exc):
             raise HTTPException(status_code=422, detail="Giới tính chỉ nhận 'nam' hoặc 'nữ'.") from exc
         raise HTTPException(status_code=422, detail="Ngày giờ sinh hoặc múi giờ không hợp lệ.") from exc
@@ -2476,6 +2476,12 @@ def bat_tu_suc_khoe(request: BatTuLifeDomainRequest) -> dict[str, object]:
     })
 
 
+def _reject_bool_longitude(value: object) -> object:
+    if isinstance(value, bool):
+        raise ValueError("Kinh độ sinh không nhận giá trị boolean.")
+    return value
+
+
 class BatTuCompatibilityRequest(BaseModel):
     person_a_birth: str
     person_b_birth: str
@@ -2484,9 +2490,15 @@ class BatTuCompatibilityRequest(BaseModel):
     timezone: str = "Asia/Ho_Chi_Minh"
     person_a_timezone: str | None = None   # hai người sinh hai nơi thì đồng hồ có thể khác nhau (ADR-0040)
     person_b_timezone: str | None = None
+    # Nơi sinh (tuỳ chọn): có thì trụ giờ/ngày và kiểm Dạ Tý đều tính theo giờ mặt trời thật.
+    person_a_province: str | None = Field(default=None, max_length=80)
+    person_a_longitude: float | None = Field(default=None, ge=-180.0, le=180.0, allow_inf_nan=False)
+    person_b_province: str | None = Field(default=None, max_length=80)
+    person_b_longitude: float | None = Field(default=None, ge=-180.0, le=180.0, allow_inf_nan=False)
     relationship_type: str = "spouse"
 
     _norm_gender = field_validator("person_a_gender", "person_b_gender", mode="before")(normalize_gender_nfc)
+    _no_bool_lon = field_validator("person_a_longitude", "person_b_longitude", mode="before")(_reject_bool_longitude)
 
 
 @app.post("/api/bat-tu/compatibility")
@@ -2496,34 +2508,52 @@ def bat_tu_compatibility(request: BatTuCompatibilityRequest, caller: dict = Depe
     Source: Nạp Âm + 5 hợp Can + Lục/Tam hợp chi.
     Paradigm: KHÔNG predict ly hôn/hạnh phúc, đọc cấu hình tương tác.
     """
-    from core.chronos import gio_lap_la
-    from core.doi_gio import gio_chuan
+    from core.true_solar_time import province_mien, resolve_longitude
     from engine.bat_tu import analyze_compatibility, cast_bat_tu
 
     tz_a = request.person_a_timezone or request.timezone
     tz_b = request.person_b_timezone or request.timezone
-    chart_a = cast_bat_tu(
-        birth_datetime_local=request.person_a_birth,
-        timezone=tz_a,
-        gender=request.person_a_gender,
+    lon_a = resolve_longitude(
+        birth_longitude=request.person_a_longitude, birth_province=request.person_a_province
     )
-    chart_b = cast_bat_tu(
-        birth_datetime_local=request.person_b_birth,
-        timezone=tz_b,
-        gender=request.person_b_gender,
+    mien_a = province_mien(request.person_a_province)
+    lon_b = resolve_longitude(
+        birth_longitude=request.person_b_longitude, birth_province=request.person_b_province
     )
+    mien_b = province_mien(request.person_b_province)
+    try:
+        chart_a = cast_bat_tu(
+            birth_datetime_local=request.person_a_birth,
+            timezone=tz_a,
+            gender=request.person_a_gender,
+            birth_longitude=lon_a,
+            birth_mien=mien_a,
+        )
+        chart_b = cast_bat_tu(
+            birth_datetime_local=request.person_b_birth,
+            timezone=tz_b,
+            gender=request.person_b_gender,
+            birth_longitude=lon_b,
+            birth_mien=mien_b,
+        )
+    except (ValueError, OverflowError, ZoneInfoNotFoundError) as exc:
+        if _is_gender_error(exc):
+            raise HTTPException(status_code=422, detail="Giới tính chỉ nhận 'nam' hoặc 'nữ'.") from exc
+        raise HTTPException(status_code=422, detail="Ngày giờ sinh hoặc múi giờ không hợp lệ.") from exc
     result = analyze_compatibility(chart_a, chart_b, request.relationship_type)
 
     # Đợt 8 thực chứng: sinh 23:00–23:59 (Dạ Tý) khiến ~60% cặp lật nhãn khi đổi quy ước.
-    # Khi một hoặc cả hai bên rơi vào 23:00–23:59 (giờ lập lá đã chuẩn ADR-0040), trả thêm đối chiếu `late_zi`.
-    is_da_ty_a = gio_lap_la(gio_chuan(request.person_a_birth, tz_a), tz_a).hour == 23
-    is_da_ty_b = gio_lap_la(gio_chuan(request.person_b_birth, tz_b), tz_b).hour == 23
+    # `cast_bat_tu` đã kiểm giờ Dạ Tý trên giờ mặt trời thật sau chuẩn ADR-0040 (không gọi `gio_chuan` lặp).
+    is_da_ty_a = "da_ty_dual_convention" in chart_a
+    is_da_ty_b = "da_ty_dual_convention" in chart_b
     if is_da_ty_a or is_da_ty_b:
         alt_a = (
             cast_bat_tu(
                 birth_datetime_local=request.person_a_birth,
                 timezone=tz_a,
                 gender=request.person_a_gender,
+                birth_longitude=lon_a,
+                birth_mien=mien_a,
                 day_pillar_convention="late_zi",
             )
             if is_da_ty_a
@@ -2534,6 +2564,8 @@ def bat_tu_compatibility(request: BatTuCompatibilityRequest, caller: dict = Depe
                 birth_datetime_local=request.person_b_birth,
                 timezone=tz_b,
                 gender=request.person_b_gender,
+                birth_longitude=lon_b,
+                birth_mien=mien_b,
                 day_pillar_convention="late_zi",
             )
             if is_da_ty_b
@@ -2659,11 +2691,15 @@ class BatTuAIChatRequest(BaseModel):
     birth_datetime_local: str
     timezone: str = "Asia/Ho_Chi_Minh"
     gender: str = "nam"
+    # Nơi sinh (tuỳ chọn): có thì trụ giờ/ngày tính theo giờ mặt trời thật, như cổng /api/bat-tu/cast.
+    birth_province: str | None = Field(default=None, max_length=80)
+    birth_longitude: float | None = Field(default=None, ge=-180.0, le=180.0, allow_inf_nan=False)
     question: str
     history: list[dict] | None = None
     provider_preferred: list[str] | None = None
 
     _norm_gender = field_validator("gender", mode="before")(normalize_gender_nfc)
+    _no_bool_lon = field_validator("birth_longitude", mode="before")(_reject_bool_longitude)
 
 
 @app.post("/api/bat-tu/ai-chat", dependencies=[Depends(require_caller)])
@@ -2672,18 +2708,9 @@ def bat_tu_ai_chat(request: BatTuAIChatRequest) -> dict[str, object]:
 
     Paradigm: LLM bị strict guard không được predict, chỉ đọc cấu hình khí.
     """
-    from engine.bat_tu import cast_bat_tu, chat_about_chart, compose_luan_giai
+    from engine.bat_tu import chat_about_chart, compose_luan_giai
 
-    try:
-        state = cast_bat_tu(
-            birth_datetime_local=request.birth_datetime_local,
-            timezone=request.timezone,
-            gender=request.gender,
-        )
-    except (ValueError, KeyError, OverflowError, ZoneInfoNotFoundError) as exc:
-        if _is_gender_error(exc):
-            raise HTTPException(status_code=422, detail="Giới tính chỉ nhận 'nam' hoặc 'nữ'.") from exc
-        raise HTTPException(status_code=422, detail="Ngày giờ sinh hoặc múi giờ không hợp lệ.") from exc
+    state = _lap_la_bat_tu(request)
     luan = compose_luan_giai(state)
     result = chat_about_chart(
         state,
