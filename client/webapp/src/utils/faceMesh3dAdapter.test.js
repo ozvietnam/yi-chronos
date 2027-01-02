@@ -153,10 +153,49 @@ describe("faceMesh3dAdapter", () => {
     expect(FACE_MODEL_PATH).toBe("/models/mediapipe/face_landmarker.task");
     expect(VISION_BUNDLE_PATH).toBe("/models/mediapipe/vision_bundle.mjs");
 
-    expect(isLocalAssetPath("/models/mediapipe/face_landmarker.task")).toBe(true);
+    expect(isLocalAssetPath(MODEL_BASE_PATH)).toBe(true);
+    expect(isLocalAssetPath(WASM_DIR_PATH)).toBe(true);
+    expect(isLocalAssetPath(FACE_MODEL_PATH)).toBe(true);
+    expect(isLocalAssetPath(VISION_BUNDLE_PATH)).toBe(true);
     expect(isLocalAssetPath("//cdn.example/model.task")).toBe(false);
     expect(isLocalAssetPath("ht" + "tps://cdn.example/model.task")).toBe(false);
     expect(isLocalAssetPath("/models/../secret.task")).toBe(false);
+  });
+
+  it("chặn các vector bypass trên isLocalAssetPath và không âm thầm fallback khi basePath là '/'", async () => {
+    const blockedVectors = [
+      "/\t/evil.example/vision_bundle.mjs",
+      "/\n/evil.example/a.mjs",
+      "/models/mediapipe/%2e%2e/secret.mjs",
+      "/models/mediapipe/..%2Fsecret.mjs",
+      "/models/mediapipe/%252e%252e/secret.mjs",
+      "/models/mediapipe/x.mjs?a=1",
+      "/models/mediapipe/x.mjs#h",
+      "/other/path.mjs",
+      "/",
+      "/models/mediapipe-evil/a.mjs",
+      "/models/mediapipe/bad%E0%A4%A.mjs",
+      "/models/mediapipe/a%5Cb.mjs",
+      "/models/mediapipe/a%00b.mjs",
+    ];
+
+    for (const vector of blockedVectors) {
+      expect(isLocalAssetPath(vector), vector).toBe(false);
+    }
+
+    const mocks = makeMockVisionLoader();
+    const rootBlocked = await createFaceMesh3dAdapter({
+      detectWebGL: () => true,
+      basePath: "/",
+      visionLoader: mocks.visionLoader,
+    });
+    expect(rootBlocked).toEqual({
+      ok: false,
+      mode: "fallback_2d",
+      reason: "model_unavailable",
+      adapter: null,
+    });
+    expect(mocks.visionLoader).not.toHaveBeenCalled();
   });
 
   it("chỉ trích đúng góc Euler yawDeg / pitchDeg / rollDeg từ ma trận 4x4", () => {
