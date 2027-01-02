@@ -725,4 +725,23 @@ describe("ThanSoPanel — P0 UI, Việt hóa & token --read-*", () => {
     expect(block).not.toMatch(/inset:\s*-/);
     expect(block).not.toContain("height: 140%");
   });
+
+  it("giữ sàn cỡ chữ tối thiểu 12px / 0.75rem trong toàn bộ style scoped (kể cả .ts-cal-py)", async () => {
+    const fs = await import("node:fs");
+    const path = await import("node:path");
+    const vueSrc = fs.readFileSync(path.resolve(process.cwd(), "src/components/ThanSoPanel.vue"), "utf8");
+    const styleMatch = vueSrc.match(/<style scoped>([\s\S]*?)<\/style>/);
+    expect(styleMatch).not.toBeNull();
+    const css = styleMatch[1];
+
+    const tooSmall = [];
+    for (const m of css.matchAll(/font-size:\s*([0-9]*\.?[0-9]+)(px|rem)\b/g)) {
+      const val = Number(m[1]);
+      const unit = m[2];
+      const px = unit === "rem" ? val * 16 : val;
+      if (px < 12) tooSmall.push(m[0]);
+    }
+    expect(tooSmall).toEqual([]);
+    expect(css).toMatch(/\.ts-cal-py\s*\{[^}]*font-size:\s*0\.75rem;/);
+  });
 });
