@@ -574,7 +574,7 @@ it("P0 user thật: ẩn urn:yi:*, mở BookSourceModal qua yi:open-book-source,
         imagery_modern_vi: "bảng việc tách lớp chính và phụ",
         tempo_vi: "Năm 2026 (Kỷ Tỵ · Mậu Thìn · đường 8): đổi mới ở quy mô nhỏ có giới hạn; nền thổ mượn mộc, mệnh Tý, Tụng→Quải.",
         tension_vi: "Mạch mộc/thổ (đường 8): dễ mở thêm nhánh mới khi việc cũ chưa chín. Kỷ Tỵ nhắc làm dứt điểm từng mục thay vì nhảy việc.",
-        action_now_vi: "Mộc·Kỷ Tỵ: viết rõ tiêu chí hoàn tất cho dự án đang chạy. Đường 8 (5/thử nghiệm gọn nhẹ): phân bổ nguồn lực hợp lý. Hướng Đoài/Tý (Tụng→Quải) quẻ Sư. Mốc 07/01/2027 (Thu).",
+        action_now_vi: "Buổi sáng ổn định. Hướng Đoài/Tý quẻ Sư, sau đó họp khách hàng. Mộc·Kỷ Tỵ: viết rõ tiêu chí hoàn tất cho dự án đang chạy. Đường 8 (5/thử nghiệm gọn nhẹ): phân bổ nguồn lực hợp lý. Mốc 07/01/2027 (Thu).",
       },
       domains: {
         ...MOCK_REPORT.domains,
@@ -625,6 +625,7 @@ it("P0 user thật: ẩn urn:yi:*, mở BookSourceModal qua yi:open-book-source,
     expect(tier1Text).not.toContain("ngày, giờ");
     expect(tier1Text).not.toContain("urn:yi:");
     expect(tier1Text).not.toContain("18,99%");
+    expect(tier1Text).toContain("Buổi sáng ổn định. Sau đó họp khách hàng.");
 
     const techDetails = host.querySelector("details.ht-tier1-tech");
     expect(techDetails).not.toBeNull();
@@ -643,7 +644,7 @@ it("P0 user thật: ẩn urn:yi:*, mở BookSourceModal qua yi:open-book-source,
     expect(bookBtn).not.toBeNull();
     bookBtn.click();
     await flush();
-    expect(openedBooks).toEqual([{ bookSlug: "du-bao-theo-tu-binh", title: "Tam Mệnh Thông Hội (phần 2)" }]);
+    expect(openedBooks).toEqual([{ bookSlug: "bat-tu-tam-menh-thong-hoi-quyen-1-2-pd", title: "Tam Mệnh Thông Hội (phần 2)" }]);
   } finally {
     window.removeEventListener("yi:open-book-source", onBook);
   }

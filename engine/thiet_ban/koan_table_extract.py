@@ -1,11 +1,11 @@
-"""Số hoá bảng SIGNATURE 坤集 (纳卦) của Thiết Bản từ MinerU model.json.
+"""Số hoá bảng SIGNATURE 坤集 (納卦) của Thiết Bản từ MinerU model.json.
 
-Khác `tabular_ingest_model.py` (trang 条文 lời+số). Đây là bảng định-vị can-chi:
-mỗi 集/正卦 chứa các khối 纳X卦, mỗi khối là dãy DÒNG signature (4-5 can-chi + chú
+Khác `tabular_ingest_model.py` (trang 條文 lời+số). Đây là bảng định-vị can-chi:
+mỗi 集/正卦 chứa các khối 納X卦, mỗi khối là dãy DÒNG signature (4-5 can-chi + chú
 ngũ hành fuse vào). model.json per-page SẠCH (middle.json bị gộp — bug đã biết).
 
 Phép: load model.json → mỗi trang gom text dets có toạ độ → cụm 3 CỘT theo x →
-sắp theo y → phân loại HEADER (tên 卦/集/爻/宫/度/用事/行度) vs DATA (dòng signature).
+sắp theo y → phân loại HEADER (tên 卦/集/爻/宮/度/用事/行度) vs DATA (dòng signature).
 GIỮ NGUYÊN OCR (không tự sửa) — faithful; cờ nghi ngờ để soát sau.
 
 Usage: python3 -m engine.thiet_ban.koan_table_extract [--from 16] [--to 146] [--out PATH]

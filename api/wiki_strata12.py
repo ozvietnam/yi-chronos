@@ -801,12 +801,18 @@ def search_wiki_12_tang_cjk(
     is_owner = _is_owner_safe(request)
     response.headers["Vary"] = _PRIVATE_VARY_HEADERS["Vary"]
     response.headers["Cache-Control"] = _PRIVATE_VARY_HEADERS["Cache-Control"]
-    return search_cjk_unified(
+    res = search_cjk_unified(
         query=q,
         school=school,
         limit=limit,
         include_private_passages=is_owner,
     )
+    if isinstance(res.get("lexicon_items"), list):
+        res["lexicon_items"] = [
+            _clean_public_lexicon_item(it) if isinstance(it, dict) else it
+            for it in res["lexicon_items"]
+        ]
+    return res
 
 
 _PUBLIC_TIER_LABELS_VI: dict[str, str] = {

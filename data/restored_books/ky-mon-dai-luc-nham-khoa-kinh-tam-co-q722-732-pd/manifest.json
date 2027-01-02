@@ -1,0 +1,28 @@
+{
+  "book_id": "ky-mon-dai-luc-nham-khoa-kinh-tam-co-q722-732-pd",
+  "subject_id": "ky_mon_thai_at",
+  "subject": "ky_mon_thai_at",
+  "school": "dai_luc_nham",
+  "title_vi": "Đại Lục Nhâm Tất Pháp Phú Hạ, 64 Khóa Kinh & Tâm Cơ Độc Ngộ (Cổ Kim Đồ Thư · Q.722–732)",
+  "title_orig": "Đại Lục Nhâm Loại Tập (Tất Pháp Phú Trung Hạ · Khóa Kinh Tập 64 Khóa · Loại Chiêm · Tâm Cơ · Bách Chương · Ngọc Thành Ca)",
+  "author": "Lăng Phúc Chi · Khâm Định Cổ Kim Đồ Thư Tập Thành tổng toản",
+  "author_vi": "Lăng Phúc Chi (Tất Pháp Phú) & Trần Mộng Lôi / Tưởng Đình Tích biên tập",
+  "era_vi": "Tống – Minh – Thanh (Khâm Định Cổ Kim Đồ Thư Tập Thành · Thuật Số Bộ · Q.722–732)",
+  "source_edition": "Khâm Định Cổ Kim Đồ Thư Tập Thành · Bác Vật Hối Biên · Nghệ Thuật Điển · Quyển 722–732",
+  "source_url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8F%A4%E4%BB%8A%E5%9C%96%E6%9B%B8%E9%9B%86%E6%88%90/%E5%8D%9A%E7%89%A9%E5%BD%99%E7%B7%A8/%E8%97%9D%E8%A1%93%E5%85%B8/%E7%AC%AC722%E5%8D%B7",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "language": "vi",
+  "language_orig": "lzh",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 32779
+}

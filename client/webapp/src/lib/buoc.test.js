@@ -45,6 +45,17 @@ describe("ghiBuoc", () => {
     } finally {
       delete navigator.sendBeacon;
     }
+
+    const beaconFalse = vi.fn(() => false);
+    Object.defineProperty(navigator, "sendBeacon", { value: beaconFalse, configurable: true });
+    try {
+      const { ghiBuoc: ghiFb } = await nap(); ghiFb("mo_trang"); await cho();
+      expect(beaconFalse).toHaveBeenCalledTimes(1);
+      expect(gui()).toHaveLength(1);
+    } finally {
+      delete navigator.sendBeacon;
+    }
+
     vi.stubGlobal("fetch", vi.fn(async (u) => {
       if (u === "/api/buoc") throw new TypeError("aborted");
       return { ok: true, json: async () => tra };

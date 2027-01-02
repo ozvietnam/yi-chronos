@@ -204,8 +204,8 @@ function simplifyTier1Text(raw) {
     // 5) Gỡ "Đường 8 (5/...): " / "đường 8" (KHÔNG dùng \b vì chữ Đ/đ có dấu không phải \w trong JS)
     .replace(new RegExp(`${_VB}[Đđ]ường\\s+\\d+(?:\\s*\\([^)]*\\))?\\s*:\\s*`, "g"), "")
     .replace(new RegExp(`${_VB}[Đđ]ường\\s+\\d+${_VE}`, "g"), "")
-    // 6) Gỡ "Hướng Đoài/Tý (Tụng→Quải) quẻ Sư."
-    .replace(new RegExp(`${_VB}(?:Hướng|Hợp\\s+hướng)\\s+${_QUAI_RX}(?:/${_CHI_RX})?(?:\\s+quẻ\\s+[^.;]+)?\\.?`, "gi"), "")
+    // 6) Gỡ "Hướng Đoài/Tý (Tụng→Quải) quẻ Sư" (dừng trước dấu phẩy để giữ vế đời thường phía sau)
+    .replace(new RegExp(`${_VB}(?:Hướng|Hợp\\s+hướng)\\s+${_QUAI_RX}(?:/${_CHI_RX})?(?:\\s+quẻ\\s+[^,.;]+)?`, "gi"), "")
     // 7) Gỡ tiền tố Can Chi ("Mộc·Kỷ Tỵ: ", "Giờ Mậu Thìn: ", "Kỷ Tỵ nhắc ")
     .replace(new RegExp(`${_VB}(?:Mộc|Hỏa|Thổ|Kim|Thủy)\\s*·\\s*${_CAN_CHI_RX}\\s*:\\s*`, "gi"), "")
     .replace(new RegExp(`${_VB}giờ\\s+${_CAN_CHI_RX}\\s*:\\s*`, "gi"), "")
@@ -227,7 +227,7 @@ function simplifyTier1Text(raw) {
     .replace(/([.!?]\s+)([a-zà-ỹđ])/g, (_, pre, ch) => `${pre}${ch.toUpperCase()}`)
     .replace(/\s{2,}/g, " ")
     .trim();
-  if (!s) return cleanNote(raw);
+  if (!s) return "Ưu tiên giữ nhịp ổn định và tập trung vào việc thiết thực trước mắt.";
   return s[0].toUpperCase() + s.slice(1);
 }
 

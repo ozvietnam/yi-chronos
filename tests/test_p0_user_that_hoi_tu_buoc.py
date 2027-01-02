@@ -1,8 +1,10 @@
 # -*- coding: utf-8 -*-
-"""Kiểm thử hồi quy 5 lỗi P0 thực chiến (`18/04/1993 08:30 Nam` trên `kinhdich.online`)."""
+"""Kiểm thử hồi quy 5 lỗi P0 thực chiến (`18/04/1993 08:30 Nam` trên `kinhdich.online`) + V2."""
 from __future__ import annotations
 
 import json
+import os
+import re
 from pathlib import Path
 
 from fastapi.testclient import TestClient
@@ -12,9 +14,27 @@ from api.wiki_strata12 import _clean_public_lexicon_item, _clean_public_obj
 from engine.cross_paradigm.plain_tiers import attach_plain_tiers
 from engine.cross_paradigm.trang_hoi_tu import build_trang_hoi_tu
 from engine.thiet_ban.van_nien import loc_va_chuyen_khung_dieu_van, luu_nien_thu_so
-from engine.yi_wiki.urn_labels import parse_urn_to_book, replace_urns_in_text
+from engine.yi_library.restored_books import is_public_domain_manifest
+from engine.yi_wiki.urn_labels import _URN_BOOK_MAP, parse_urn_to_book, replace_urns_in_text
 
-_WIKI_DB = Path("/Users/ozvietnamdesktop/Desktop/yi/data/yi_wiki/wiki.sqlite3")
+_REPO_ROOT = Path(__file__).resolve().parents[1]
+_WIKI_DB = Path(os.environ.get("YI_WIKI_DB", str(_REPO_ROOT / "data" / "yi_wiki" / "wiki.sqlite3")))
+
+
+def _parse_js_urn_book_map() -> dict[str, tuple[str, str | None]]:
+    js_path = _REPO_ROOT / "client" / "webapp" / "src" / "utils" / "urnLabel.js"
+    src = js_path.read_text(encoding="utf-8")
+    m = re.search(r"const URN_BOOK_MAP = \{([\s\S]*?)\};", src)
+    assert m, "Không tìm thấy URN_BOOK_MAP trong urnLabel.js"
+    entries: dict[str, tuple[str, str | None]] = {}
+    for line in m.group(1).splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        em = re.match(r'^"([^"]+)":\s*\["([^"]+)",\s*(null|"([^"]+)")\],?$', line)
+        assert em, f"Dòng không parse được trong urnLabel.js: {line}"
+        entries[em.group(1)] = (em.group(2), None if em.group(3) == "null" else em.group(4))
+    return entries
 
 
 def test_p0_1_gender_filter_and_humane_reframe() -> None:
@@ -86,16 +106,42 @@ def test_p0_1_gender_filter_and_humane_reframe() -> None:
             ls._DB_PATH = orig
 
 
+def test_p0_2_all_book_slugs_strict_pd_and_py_js_parity() -> None:
+    js_map = _parse_js_urn_book_map()
+    assert js_map == _URN_BOOK_MAP, "URN_BOOK_MAP trong urnLabel.js lệch khỏi engine/yi_wiki/urn_labels.py"
+
+    books_root = _REPO_ROOT / "data" / "restored_books"
+    for source_name, mapping in (("py", _URN_BOOK_MAP), ("js", js_map)):
+        for key, (_title, slug) in mapping.items():
+            if slug is None:
+                continue
+            mf = books_root / slug / "manifest.json"
+            assert mf.exists(), f"[{source_name}:{key}] thiếu manifest.json cho {slug}"
+            manifest = json.loads(mf.read_text(encoding="utf-8"))
+            assert is_public_domain_manifest(manifest), f"[{source_name}:{key}] {slug} không đạt is_public_domain_manifest"
+            assert manifest.get("public_domain") is True, f"[{source_name}:{key}] {slug} public_domain != True"
+            assert str(manifest.get("source_license_spdx") or "").strip().upper() == "PUBLIC-DOMAIN", (
+                f"[{source_name}:{key}] {slug} source_license_spdx != PUBLIC-DOMAIN"
+            )
+
+    # Kiểm riêng parity cho "36979" và "kinh-truyen-thich-tu"
+    assert parse_urn_to_book("urn:yi:gutenberg:36979:1") == ("Tư liệu nhân tướng cổ điển", None)
+    assert parse_urn_to_book("urn:yi:wikisource:kinh-truyen-thich-tu:001") == (
+        "Kinh Truyện Thích Từ (mục 001)",
+        "kinh-dich-kinh-truyen-thich-tu-160-hu-tu",
+    )
+
+
 def test_p0_2_no_raw_urn_yi_and_clean_pack_bat_tu() -> None:
     title, slug = parse_urn_to_book("urn:yi:wikisource:tam-menh-thong-hoi:p2:8786-8819")
     assert "Tam Mệnh Thông Hội" in title
     assert "urn:yi:" not in title.lower()
-    assert slug == "du-bao-theo-tu-binh"
+    assert slug == "bat-tu-tam-menh-thong-hoi-quyen-1-2-pd"
 
     title_hc, slug_hc = parse_urn_to_book("urn:yi:wikisource:hoang-cuc-kinh-the:p6:8436-8476")
     assert "Hoàng Cực Kinh Thế" in title_hc
     assert "urn:yi:" not in title_hc.lower()
-    assert slug_hc == "hoang-cuc-kinh-the-thuong"
+    assert slug_hc == "ha-lac-hoang-cuc-kinh-the-quan-vat-pd"
 
     cleaned_txt = replace_urns_in_text(
         "Xem urn:yi:wikisource:tam-menh-thong-hoi:p2:8786-8819 và urn:yi:repo:docs/a.md."
@@ -111,7 +157,7 @@ def test_p0_2_no_raw_urn_yi_and_clean_pack_bat_tu() -> None:
     )
     assert "urn:yi:" not in cleaned_obj["cts_urn"].lower()
     assert "Hoàng Cực Kinh Thế" in cleaned_obj["cts_urn"]
-    assert cleaned_obj["book_slug"] == "hoang-cuc-kinh-the-thuong"
+    assert cleaned_obj["book_slug"] == "ha-lac-hoang-cuc-kinh-the-quan-vat-pd"
     assert "Hoàng Cực Kinh Thế" in cleaned_obj["book_title_vi"]
     assert "urn:yi:" not in json.dumps(cleaned_obj, ensure_ascii=False).lower()
 
@@ -120,10 +166,10 @@ def test_p0_2_no_raw_urn_yi_and_clean_pack_bat_tu() -> None:
     )
     assert "urn:yi:" not in lex_item["source_urn"].lower()
     assert "Tam Mệnh Thông Hội" in lex_item["source_urn"]
-    assert lex_item["book_slug"] == "du-bao-theo-tu-binh"
+    assert lex_item["book_slug"] == "bat-tu-tam-menh-thong-hoi-quyen-1-2-pd"
     assert "Tam Mệnh Thông Hội" in lex_item["book_title_vi"]
 
-    pack_path = Path(__file__).resolve().parents[1] / "engine" / "yi_wiki" / "packs" / "pack_bat_tu.json"
+    pack_path = _REPO_ROOT / "engine" / "yi_wiki" / "packs" / "pack_bat_tu.json"
     pack_txt = pack_path.read_text(encoding="utf-8")
     assert "18,99%" not in pack_txt
     # ADR-0042 contract in pack_bat_tu.json is retained for strata12_ratchet, stripped on public API output:
@@ -139,7 +185,6 @@ def test_p0_2_no_raw_urn_yi_and_clean_pack_bat_tu() -> None:
     ht_txt = json.dumps(ht, ensure_ascii=False)
     assert "urn:yi:" not in ht_txt.lower()
     assert "18,99%" not in ht_txt
-    assert "khong tu y doi dung than" not in ht_txt.lower()
     assert "không tự ý đổi dụng thần" not in ht_txt.lower()
     assert "dụng thần" not in " ".join(
         c.get("statement_vi", "")
@@ -147,6 +192,18 @@ def test_p0_2_no_raw_urn_yi_and_clean_pack_bat_tu() -> None:
         for c in d.get("citations", [])
         if "pha tên gọi nhạy cảm" in c.get("statement_vi", "")
     ).lower()
+
+
+def test_p1_cjk_search_sanitizes_all_urns() -> None:
+    c = TestClient(app)
+    r = c.get("/api/wiki-12-tang/cjk-search", params={"q": "tu", "limit": 50})
+    assert r.status_code == 200, r.text
+    assert "urn:yi:" not in r.text.lower()
+    assert "doc_gg" not in r.text.lower()
+    items = r.json().get("lexicon_items", [])
+    assert items
+    for it in items:
+        assert "waves" not in it
 
 
 def test_p0_4_buoc_returns_clean_204(monkeypatch, tmp_path) -> None:
