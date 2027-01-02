@@ -657,7 +657,7 @@ watch(
   border: 1px solid var(--read-border-strong);
   background: var(--read-surface-elevated);
   color: var(--read-note-accent);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
 }
 .tv27-drawer {

@@ -1078,7 +1078,8 @@ h3 {
 }
 
 .cast-metrics span {
-  font-size: 11px;
+  font-size: 12px;
+  line-height: 1.3;
   color: var(--read-text-dim);
 }
 
@@ -1121,7 +1122,7 @@ h3 {
 }
 
 .formula-item span {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--read-text-dim);
   font-weight: 700;
 }
@@ -1216,7 +1217,7 @@ h3 {
 }
 
 .result-grid span {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--read-text-dim);
 }
 
