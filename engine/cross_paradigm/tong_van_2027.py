@@ -8,12 +8,15 @@ các lõi đã kiểm định:
 """
 from __future__ import annotations
 
+from datetime import date, datetime, timedelta
+from functools import lru_cache
 import math
 import re
 import unicodedata
 from typing import Any
 
 from core import doi_gio
+from core.chronos import _lunar_via_sxtwl
 from engine.bat_tu import cast_bat_tu
 from engine.bat_tu.holistic_verifier import verify_holistic_bat_tu
 from engine.bat_tu.luu_nien import analyze_luu_nien, tuoi_trong_nam
@@ -25,12 +28,6 @@ TARGET_YEAR = 2027
 TET_DINH_MUI_2027_ISO = "2027-02-06T12:00:00"
 MIDYEAR_2027_ISO = "2027-06-15T12:00:00"
 METHOD_ID = "tong_van_dinh_mui_2027_v1"
-
-_TET_MOMENT_BY_YEAR: dict[int, str] = {
-    2026: "2026-02-17T12:00:00",
-    2027: TET_DINH_MUI_2027_ISO,
-    2028: "2028-01-26T12:00:00",
-}
 
 _VERDICT_PLAIN_VI = {
     "thuận": "nhịp năm mang nhóm lực cần bồi đắp chính",
@@ -259,12 +256,33 @@ def _hexagram_que_nay(king_wen_index: Any) -> str:
 
         rec = bang().get(king_wen_index) or {}
         return str(_dict(rec.get("que")).get("nay") or "").strip()
-    except Exception:
+    except (ImportError, OSError, ValueError, KeyError, TypeError):
         return ""
 
 
+@lru_cache(maxsize=256)
+def _tet_moment_iso_for_year(year: int) -> str:
+    """Tìm đúng ngày Mùng 1 Tết âm lịch (12:00) theo lịch thiên văn `core.chronos._lunar_via_sxtwl`.
+
+    Đồng nhất nguồn lịch với `engine.mai_hoa.cast.cast_mai_hoa_hourly` và số liệu
+    `docs/nghien-cuu-tet-2027/so-lieu-tet-150y.json` (1901..2050).
+    """
+    if not (1 <= year <= 9999):
+        raise ValueError(f"Năm mục tiêu ngoài dải hỗ trợ: {year}")
+    d0 = date(year, 1, 20)
+    for off in range(36):
+        cand = d0 + timedelta(days=off)
+        l_day, l_month, l_year, is_leap = _lunar_via_sxtwl(
+            datetime(cand.year, cand.month, cand.day, 12, 0),
+            early_zi=False,
+        )
+        if l_day == 1 and l_month == 1 and l_year == year and not is_leap:
+            return f"{cand.isoformat()}T12:00:00"
+    raise ValueError(f"Không tìm thấy Mùng 1 Tết âm lịch cho năm {year}")
+
+
 def _default_tet_moment_iso(target_year: int) -> str:
-    return _TET_MOMENT_BY_YEAR.get(int(target_year), f"{int(target_year):04d}-02-10T12:00:00")
+    return _tet_moment_iso_for_year(int(target_year))
 
 
 def _default_midyear_iso(target_year: int) -> str:
