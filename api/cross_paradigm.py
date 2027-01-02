@@ -6,12 +6,13 @@ kênh service-keyed AppChat ở `api/sync.py`. CÙNG lõi (`engine.cross_paradig
 
 Privacy: các tuyến lưu hồ sơ/tính xu dùng `require_caller` (session cookie / X-API-Key) — KHÁCH
 ẩn danh → 401; riêng các tuyến công khai 0-LLM, Zero-PII (`/api/cross-paradigm/tong-van-2027`,
-`/api/cross-paradigm/tam-su-6-the*`) dùng `optional_caller` + `rate_limit_caller`. User chỉ luận
+`/api/cross-paradigm/tam-su-6-the*`, `/api/cross-paradigm/bu-khuyet-tang-7`) dùng `optional_caller` +
+`rate_limit_caller`. User chỉ luận
 trên person CỦA CHÍNH MÌNH (resolve theo user_id của caller) → không IDOR.
 """
 from __future__ import annotations
 
-from typing import Optional
+from typing import Any, Optional
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
 from pydantic import BaseModel, Field
@@ -433,6 +434,268 @@ def post_tam_su_6_the(
         )
     except (ValueError, ZoneInfoNotFoundError, OverflowError) as exc:
         raise HTTPException(code_422, "Thông tin đầu vào chưa hợp lệ để mở thẻ tâm sự.") from exc
+
+
+_TANG_7_MAX_COMPANIONS = 12
+
+
+class BuKhuyetTang7Request(BaseModel):
+    """Yêu cầu công khai 0-LLM, Zero-PII cho Tầng 7 (`decisions/0063`).
+
+    Dùng kiểu lỏng ở biên Pydantic để mọi lỗi kiểm định (kể cả trên app độc lập không gắn handler riêng)
+    đều đi qua nhánh trả `422` an toàn, không phản chiếu họ tên hay ngày sinh gốc.
+    """
+
+    self_profile: Optional[Any] = None
+    companions: Optional[Any] = None
+    reference_year: Optional[Any] = None
+    timezone: Optional[Any] = "Asia/Ho_Chi_Minh"
+    as_of_iso: Optional[Any] = None
+
+
+def _validate_tang_7_tz(raw_tz: Any, default_tz: str, code_422: int) -> tuple[str, Any]:
+    from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+    from core import doi_gio
+
+    if raw_tz is None:
+        tz_name = default_tz
+    elif isinstance(raw_tz, str):
+        tz_name = raw_tz.strip() or default_tz
+    else:
+        raise HTTPException(code_422, "Múi giờ chưa hợp lệ.")
+    if len(tz_name) > 64:
+        raise HTTPException(code_422, "Múi giờ chưa hợp lệ.")
+    try:
+        tz_obj = ZoneInfo(doi_gio.mui_hien_tai(tz_name))
+    except (ZoneInfoNotFoundError, ValueError, KeyError) as exc:
+        raise HTTPException(code_422, "Múi giờ chưa hợp lệ.") from exc
+    return tz_name, tz_obj
+
+
+def _sanitize_tang_7_profile(
+    raw: Any,
+    *,
+    is_companion: bool,
+    default_tz: str,
+    default_tz_obj: Any,
+    code_422: int,
+) -> Optional[dict[str, Any]]:
+    import math
+    import unicodedata
+    from datetime import datetime as _dt
+    from core import doi_gio
+    from engine.cross_paradigm.bu_khuyet_tang_7 import _normalize_relation
+
+    label = "hồ sơ người đồng hành" if is_companion else "hồ sơ cá nhân"
+    if raw is None:
+        if is_companion:
+            raise HTTPException(code_422, f"Định dạng {label} chưa hợp lệ.")
+        return None
+    if not isinstance(raw, dict):
+        raise HTTPException(code_422, f"Định dạng {label} chưa hợp lệ.")
+
+    cleaned: dict[str, Any] = {}
+
+    if raw.get("timezone") is not None:
+        eff_tz, local_tz = _validate_tang_7_tz(raw.get("timezone"), default_tz, code_422)
+    else:
+        eff_tz, local_tz = default_tz, default_tz_obj
+    cleaned["timezone"] = eff_tz
+
+    birth_mien_clean: Optional[str] = None
+    if raw.get("birth_mien") is not None:
+        raw_mien = raw.get("birth_mien")
+        if not isinstance(raw_mien, str) or len(raw_mien) > 16:
+            raise HTTPException(code_422, "Vùng miền sinh chưa hợp lệ (chỉ nhận 'bac' hoặc 'nam').")
+        mien_norm = unicodedata.normalize("NFC", raw_mien).strip().lower()
+        if mien_norm and mien_norm not in ("bac", "nam"):
+            raise HTTPException(code_422, "Vùng miền sinh chưa hợp lệ (chỉ nhận 'bac' hoặc 'nam').")
+        birth_mien_clean = mien_norm or None
+        if birth_mien_clean is not None:
+            cleaned["birth_mien"] = birth_mien_clean
+
+    if raw.get("birth_longitude") is not None:
+        raw_lon = raw.get("birth_longitude")
+        if (
+            isinstance(raw_lon, bool)
+            or not isinstance(raw_lon, (int, float))
+            or not math.isfinite(raw_lon)
+            or not (-180.0 <= float(raw_lon) <= 180.0)
+        ):
+            raise HTTPException(code_422, "Kinh độ ngoài biên [-180, 180].")
+        cleaned["birth_longitude"] = float(raw_lon)
+
+    if raw.get("gender") is not None:
+        raw_gender = raw.get("gender")
+        if not isinstance(raw_gender, str) or len(raw_gender) > 20:
+            raise HTTPException(code_422, "Giới tính chưa hợp lệ (chỉ nhận nam hoặc nữ).")
+        g_norm = unicodedata.normalize("NFC", raw_gender).strip().lower()
+        if g_norm:
+            if g_norm in ("nam", "male", "m"):
+                cleaned["gender"] = "nam"
+            elif g_norm in ("nữ", "nu", "female", "f"):
+                cleaned["gender"] = "nữ"
+            else:
+                raise HTTPException(code_422, "Giới tính chưa hợp lệ (chỉ nhận nam hoặc nữ).")
+
+    raw_bdt = raw.get("birth_datetime_local")
+    if raw_bdt is not None:
+        if not isinstance(raw_bdt, str) or len(raw_bdt) > 40:
+            raise HTTPException(code_422, "Định dạng ngày giờ sinh chưa hợp lệ.")
+        raw_birth_str = raw_bdt.strip()
+    else:
+        raw_birth_str = ""
+    if not raw_birth_str and raw.get("birth_date") is not None:
+        raw_bd = raw.get("birth_date")
+        if not isinstance(raw_bd, str) or len(raw_bd) > 40:
+            raise HTTPException(code_422, "Định dạng ngày sinh chưa hợp lệ.")
+        raw_birth_str = raw_bd.strip()
+    if raw_birth_str:
+        bdt_clean = _validate_optional_date_or_datetime(raw_birth_str, "ngày giờ sinh", code_422)
+        if bdt_clean:
+            bdt_clean = doi_gio.gio_chuan(bdt_clean, eff_tz, birth_mien_clean)
+            if len(bdt_clean) > 10:
+                parsed_birth = _dt.fromisoformat(bdt_clean)
+                if parsed_birth.tzinfo is not None and not (
+                    doi_gio.o_viet_nam(eff_tz)
+                    and (
+                        doi_gio.nam_co_doi_gio(parsed_birth.year)
+                        or (parsed_birth.year == 1942 and parsed_birth.month == 12)
+                    )
+                ):
+                    bdt_clean = parsed_birth.astimezone(local_tz).isoformat()
+            cleaned["birth_datetime_local"] = bdt_clean
+
+    raw_name = raw.get("full_birth_name")
+    if raw_name is not None:
+        if not isinstance(raw_name, str) or len(raw_name) > 120:
+            raise HTTPException(code_422, "Họ tên chưa hợp lệ.")
+        name_clean = raw_name.strip()
+    else:
+        name_clean = ""
+    if not name_clean and raw.get("name") is not None:
+        alt_name = raw.get("name")
+        if not isinstance(alt_name, str) or len(alt_name) > 120:
+            raise HTTPException(code_422, "Họ tên chưa hợp lệ.")
+        name_clean = alt_name.strip()
+    if name_clean:
+        cleaned["full_birth_name"] = name_clean
+
+    if raw.get("current_name") is not None:
+        raw_cur = raw.get("current_name")
+        if not isinstance(raw_cur, str) or len(raw_cur) > 120:
+            raise HTTPException(code_422, "Tên gọi hiện tại chưa hợp lệ.")
+        cur_clean = raw_cur.strip()
+        if cur_clean:
+            cleaned["current_name"] = cur_clean
+
+    if raw.get("name_order") is not None:
+        raw_order = raw.get("name_order")
+        if not isinstance(raw_order, str) or len(raw_order) > 16:
+            raise HTTPException(code_422, "Thứ tự họ tên chưa hợp lệ.")
+        order_clean = raw_order.strip().lower()
+        if order_clean:
+            if order_clean not in ("vn", "western"):
+                raise HTTPException(code_422, "Thứ tự họ tên chưa hợp lệ.")
+            cleaned["name_order"] = order_clean
+
+    if is_companion:
+        raw_rel = raw.get("relation")
+        if raw_rel is not None:
+            if not isinstance(raw_rel, str) or len(raw_rel) > 32:
+                raise HTTPException(code_422, "Vai trò người đồng hành chưa hợp lệ.")
+            rel_str = raw_rel.strip()
+        else:
+            rel_str = ""
+        if not rel_str and raw.get("role") is not None:
+            raw_role = raw.get("role")
+            if not isinstance(raw_role, str) or len(raw_role) > 32:
+                raise HTTPException(code_422, "Vai trò người đồng hành chưa hợp lệ.")
+            rel_str = raw_role.strip()
+        if rel_str:
+            try:
+                cleaned["relation"] = _normalize_relation(rel_str)
+            except ValueError as exc:
+                raise HTTPException(
+                    code_422,
+                    "Vai trò người đồng hành chưa hợp lệ (chỉ nhận spouse, child hoặc partner).",
+                ) from exc
+        else:
+            cleaned["relation"] = "spouse"
+
+    return cleaned
+
+
+@router.post("/api/cross-paradigm/bu-khuyet-tang-7")
+def post_bu_khuyet_tang_7(
+    req: BuKhuyetTang7Request,
+    caller: dict = Depends(optional_caller),
+) -> dict:
+    """Tổng hợp tất định 0-LLM, Zero-PII bù khuyết Ngũ hành & Thần Số Tầng 7 (`decisions/0063`)."""
+    from zoneinfo import ZoneInfoNotFoundError
+    from engine.cross_paradigm.bu_khuyet_tang_7 import build_tang_7_companions_summary
+
+    rate_limit_caller(caller, bucket="bu-khuyet-tang-7", limit=60, window_sec=60)
+    code_422 = status.HTTP_422_UNPROCESSABLE_CONTENT
+
+    tz_name, default_tz_obj = _validate_tang_7_tz(req.timezone, "Asia/Ho_Chi_Minh", code_422)
+
+    ref_year: Optional[int] = None
+    if req.reference_year is not None:
+        if (
+            isinstance(req.reference_year, bool)
+            or not isinstance(req.reference_year, int)
+            or not (1900 <= req.reference_year <= 2100)
+        ):
+            raise HTTPException(code_422, "Năm tham chiếu cần là số nguyên trong khoảng 1900–2100.")
+        ref_year = req.reference_year
+
+    as_of_clean: Optional[str] = None
+    if req.as_of_iso is not None:
+        if not isinstance(req.as_of_iso, str) or len(req.as_of_iso) > 40:
+            raise HTTPException(code_422, "Định dạng thời điểm tham chiếu chưa hợp lệ.")
+        as_of_clean = _validate_optional_date_or_datetime(
+            req.as_of_iso, "thời điểm tham chiếu", code_422
+        )
+
+    self_clean = _sanitize_tang_7_profile(
+        req.self_profile,
+        is_companion=False,
+        default_tz=tz_name,
+        default_tz_obj=default_tz_obj,
+        code_422=code_422,
+    )
+
+    companions_clean: list[dict[str, Any]] = []
+    if req.companions is not None:
+        if not isinstance(req.companions, list):
+            raise HTTPException(code_422, "Danh sách người đồng hành chưa đúng định dạng.")
+        if len(req.companions) > _TANG_7_MAX_COMPANIONS:
+            raise HTTPException(
+                code_422,
+                f"Mỗi lần đối chiếu hỗ trợ tối đa {_TANG_7_MAX_COMPANIONS} hồ sơ người đồng hành.",
+            )
+        for item in req.companions:
+            sanitized = _sanitize_tang_7_profile(
+                item,
+                is_companion=True,
+                default_tz=tz_name,
+                default_tz_obj=default_tz_obj,
+                code_422=code_422,
+            )
+            if sanitized is not None:
+                companions_clean.append(sanitized)
+
+    try:
+        return build_tang_7_companions_summary(
+            self_clean,
+            companions_clean,
+            reference_year=ref_year,
+            timezone=tz_name,
+            as_of_iso=as_of_clean,
+        )
+    except (ValueError, ZoneInfoNotFoundError, OverflowError) as exc:
+        raise HTTPException(code_422, "Thông tin đầu vào chưa hợp lệ để đối chiếu Tầng 7.") from exc
 
 
 @router.get("/api/cross-paradigm/nganh-nghe-ngu-hanh-2027")
