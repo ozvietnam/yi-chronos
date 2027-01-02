@@ -244,7 +244,7 @@ def _loi_mo_dau(la_so: dict, xung: str) -> str:
     try:
         from engine.tinh_hoa.lens_0060 import xac_dinh_thau_kinh
         tk = xac_dinh_thau_kinh(la_so)
-        la_tre_em_0060 = bool(tk.get("co_du_lieu_tuoi") and (tk.get("tuoi_mu") or 0) < 18)
+        la_tre_em_0060 = bool(tk.get("la_tre_em") or (tk.get("co_du_lieu_tuoi") and (tk.get("tuoi_mu") or 0) < 18))
         if tk.get("co_du_lieu_tuoi"):
             chu_xung = tk["xung_ho"] if tk["nhom_tuoi"] == "chung" else x
             dong += ["", f"**Góc đọc riêng cho {chu_xung} ({tk['khoang_tuoi']}, {tk['ten_giai_doan']}):**"]

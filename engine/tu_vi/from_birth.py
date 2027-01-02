@@ -150,6 +150,21 @@ def tuoi_mu(birth_datetime_local: str, luc_xem: Optional[str] = None, timezone: 
     return nam_am_lich(xem) - nam_am_lich(birth_datetime_local, timezone) + 1
 
 
+def tuoi_duong(birth_datetime_local: str, luc_xem: Optional[str] = None, timezone: Optional[str] = None) -> int:
+    """Tuổi dương lịch tròn (năm xem − năm sinh, trừ 1 nếu chưa tới sinh nhật trong năm xem).
+
+    Dùng làm khóa an toàn `< 18` bổ sung cho `tuoi_mu`, vì trẻ 16–17 tuổi dương lịch sinh cuối
+    năm có thể nhận `tuoi_mu` là 18 hoặc 19 quanh/sau Tết.
+    """
+    from core.doi_gio import gio_chuan
+    norm_sinh = normalize_aware_birth_local(birth_datetime_local, timezone or "Asia/Ho_Chi_Minh")
+    sinh_dt = _dt.fromisoformat(gio_chuan(norm_sinh, timezone))
+    xem_raw = luc_xem or _bay_gio_vn().isoformat(timespec="minutes")
+    xem_dt = _dt.fromisoformat(normalize_aware_birth_local(xem_raw, "Asia/Ho_Chi_Minh"))
+    chua_sinh_nhat = (xem_dt.month, xem_dt.day) < (sinh_dt.month, sinh_dt.day)
+    return xem_dt.year - sinh_dt.year - (1 if chua_sinh_nhat else 0)
+
+
 def cast_la_so_from_birth(*, birth_datetime_local: str,
                           timezone: str = "Asia/Ho_Chi_Minh",
                           gender: str = "nam",
