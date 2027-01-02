@@ -21,6 +21,7 @@ const SAFE_ID_DISALLOW_RE = /[/\\\u0000-\u001f\u007f]|\.\./;
 modalUidCounter += 1;
 const titleId = `bsm-title-${modalUidCounter}`;
 
+const dialogRef = ref(null);
 const closeBtnRef = ref(null);
 const loading = ref(false);
 const errorKind = ref(""); // "", "not_found", "forbidden", "invalid", "network"
@@ -330,11 +331,52 @@ function close() {
   emit("close");
 }
 
+function getFocusableElements(root) {
+  return [...root.querySelectorAll(
+    'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+  )].filter(
+    (el) =>
+      !el.hasAttribute("disabled") &&
+      !el.closest("[hidden]") &&
+      !el.closest('[aria-hidden="true"]') &&
+      el.style?.display !== "none" &&
+      el.style?.visibility !== "hidden"
+  );
+}
+
+function trapFocus(e) {
+  const root = dialogRef.value;
+  if (!root || e.key !== "Tab") return;
+  const focusables = getFocusableElements(root);
+  if (!focusables.length) {
+    e.preventDefault();
+    root.focus?.();
+    return;
+  }
+  const first = focusables[0];
+  const last = focusables[focusables.length - 1];
+  const active = document.activeElement;
+  if (!root.contains(active)) {
+    e.preventDefault();
+    (e.shiftKey ? last : first).focus();
+    return;
+  }
+  if (e.shiftKey && (active === first || active === root)) {
+    e.preventDefault();
+    last.focus();
+  } else if (!e.shiftKey && active === last) {
+    e.preventDefault();
+    first.focus();
+  }
+}
+
 function onKeydown(e) {
   if (e.key === "Escape") {
     e.preventDefault();
     close();
+    return;
   }
+  trapFocus(e);
 }
 
 function attachModal() {
@@ -389,10 +431,12 @@ onBeforeUnmount(() => {
   <Teleport to="body">
     <div v-if="open" class="bsm-backdrop" @click.self="close">
       <div
+        ref="dialogRef"
         class="bsm-dialog"
         role="dialog"
         aria-modal="true"
         :aria-labelledby="titleId"
+        tabindex="-1"
       >
         <header class="bsm-header">
           <div class="bsm-head-text">

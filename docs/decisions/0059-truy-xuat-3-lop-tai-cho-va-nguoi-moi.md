@@ -24,8 +24,10 @@ Chọn **phương án C** với cặp linh kiện chuẩn tái sử dụng:
 2. **`BookSourceModal.vue`** (hộp đọc nguồn gốc tại chỗ):
    - Tái dùng đúng 2 đường dẫn đọc công khai hiện có: `GET /api/wiki-12-tang/monographs/{slug}` (kèm nút tải PDF) và `GET /api/library/restored-books/{book_id}/content` (kèm nút tải PDF khi thuộc phạm vi công cộng).
    - Hỗ trợ trợ năng đầy đủ (`role="dialog"`, `aria-modal="true"`, `aria-labelledby`, đóng bằng `Escape` / nền ngoài / nút `Đóng`, trả focus về nút mở, vùng chạm tối thiểu `44px`).
-   - Không dùng `v-html`, không dùng mã màu thô (chỉ biến `--read-*`), lọc nhãn giấy phép tiếng Anh sang **"cổ thư phạm vi công cộng"**, chặn mã đường dẫn bất thường và hủy yêu cầu cũ khi đổi nguồn.
+   - Không dùng `v-html`, không dùng mã màu thô (chỉ biến `--read-*`), lọc nhãn giấy phép tiếng Anh sang **"cổ thư phạm vi công cộng"**, chặn mã đường dẫn bất thường, giữ vòng focus `Tab`/`Shift+Tab` trong hộp (`z-index: 2400`) và hủy yêu cầu cũ khi đổi nguồn.
    - Khi mất mạng, `404` hoặc dữ liệu hỏng: giữ nguyên tiêu đề và câu trích dẫn có sẵn, hiện lời nhắn tiếng Việt dịu nhẹ kèm liên kết `/thu-vien`.
+3. **`GlobalBookSourceModal.vue` & `useBookSourceModal.js`** (cầu nối sự kiện toàn cục tái dùng `BookSourceModal.vue`):
+   - Lắng nghe `yi:open-book-source` và chỉ chặn (`preventDefault()` + `detail.handledByModal = true`) khi payload có `slug` / `bookId` / `monographSlug` hợp lệ thuộc phạm vi công cộng; yêu cầu `{ libSubTab: "sach" }` không có mã cụ thể vẫn để `App.vue` chuyển tab Thư viện như cũ.
 
 ## Phạm vi áp dụng & Chỉ tiêu chất lượng
 - Sau khi PR nền tảng này gộp, các đợt nối tiếp gắn cặp linh kiện vào **7 màn hình trọng điểm**: `BatTuPanel`, `TongVan2027Card`, `MaiHoa`, `HaLac`, `LienHoa`, `KyMon`, `ThaiAt`.
