@@ -1,0 +1,1670 @@
+{
+  "schema_version": "1.0.0",
+  "pack_id": "pack_nhan_tuong_khi_sac_24_tiet_pd",
+  "work_package_id": "W-STRATA-05",
+  "axis_id": "TRUC_3_HIEN_TRUONG_TNOW",
+  "title_vi": "Gói 16 thẻ cổ thư Khí Sắc, Ngũ Sắc & 24 Tiết Khí phạm vi công cộng",
+  "monographs": [],
+  "pillars": [
+    {
+      "pillar_id": "tiet_khi_va_gio_quan_sat",
+      "title_vi": "24 Tiết Khí & Bốn Chu Kỳ Biến Động Của Khí Sắc",
+      "classic_axis_vi": "Ma Y Thần Tướng · Luận Khí Sắc & Băng Giám Chương 7",
+      "mode_requirement": "static_and_dynamic",
+      "available_in_single_image": true,
+      "honest_limit_vi": "Khí sắc thay đổi theo bốn mùa, tuần trăng và sáng–trưa–chiều–tối; tuyệt đối không lấy sắc mặt một thời điểm để gán định mệnh trọn đời.",
+      "weight_note_vi": "Thuộc tầng Khí (20%) · đặt dưới Thần thái (30%) và Tâm & Ngôn hành (40%)."
+    },
+    {
+      "pillar_id": "ngu_sac_nhuan_trach_va_kho_tieu",
+      "title_vi": "Ngũ Sắc Thuận Mùa — Phân Biệt Nhuận Trạch Và Khô Tiêu",
+      "classic_axis_vi": "Ma Y Thần Tướng · Ngũ Hành Sinh Khắc Khí Sắc",
+      "mode_requirement": "static_and_dynamic",
+      "available_in_single_image": true,
+      "honest_limit_vi": "Độ tươi nhuận hay khô xạm chịu ảnh hưởng trực tiếp từ ánh sáng đèn màu, dưỡng ẩm, giấc ngủ và nắng gió; không thay thế khám sức khỏe.",
+      "weight_note_vi": "Thuộc tầng Khí (20%) · ưu tiên ánh sáng tự nhiên ban ngày khi tự soi."
+    },
+    {
+      "pillar_id": "than_khi_duong_nhau_khisac",
+      "title_vi": "Thần Khí Dẫn Đạo & Nguyên Lý Dầu Đèn Dưỡng Sắc",
+      "classic_axis_vi": "Thái Thanh Thần Giám · Băng Giám · Ma Y Tổng Luận",
+      "mode_requirement": "static_and_dynamic",
+      "available_in_single_image": true,
+      "honest_limit_vi": "Thần vượng thì sắc tạm kém cũng chẳng ngại; sắc đẹp mà tinh thần kiệt quệ thì cũng rỗng. Giấc ngủ sâu và tâm an đứng đầu.",
+      "weight_note_vi": "Cầu nối tầng Khí (20%) sang tầng Thần (30%) và Tâm (40%)."
+    },
+    {
+      "pillar_id": "nhip_khi_quang_hoc_va_ranh_gioi",
+      "title_vi": "Nhịp Khí Quang Học Từ Camera & Ranh Giới Ảnh Tĩnh",
+      "classic_axis_vi": "Nhịp Khí Tại Máy · Luận Động Tĩnh & Tuân Chuẩn Phi Y Tế",
+      "mode_requirement": "multi_frame_dynamic",
+      "available_in_single_image": false,
+      "honest_limit_vi": "Chỉ ước lượng nhịp thư giãn tương đối khi giữ máy quay ổn định từ ba giây và chín mươi khung hình trở lên; ảnh tĩnh một khung tự động khóa mục này.",
+      "weight_note_vi": "Chỉ số tham khảo thư giãn phi y tế thuộc tầng Khí (20%); tự xóa trắng vùng nhớ tạm ngay khi tính xong."
+    }
+  ],
+  "cam_nang_khi_sac_ngu_hanh": {
+    "title_vi": "Cẩm Nang Quán Khí Sắc Ngũ Hành & Chống Loạn Ánh Sáng Đèn",
+    "summary_vi": "Đối chiếu chuẩn nhuận trạch và khô tiêu trên năm sắc diện theo cổ thư, luôn lọc ánh đèn màu và giấc ngủ trước khi đọc.",
+    "contrast_pairs": [
+      {
+        "pair_id": "thanh_moc_nhuan_vs_kho",
+        "pillar_id": "ngu_sac_nhuan_trach_va_kho_tieu",
+        "title_vi": "Sắc Thanh (Xuân Mộc): Trong dịu có ẩm ↔ Xạm như vết bầm khô",
+        "positive_signal_vi": "Sắc da vùng trán–thái dương tươi sáng dịu mắt khi vừa ngủ dậy đủ giấc dưới nắng mai dịu.",
+        "caution_signal_vi": "Vùng dưới mắt xanh sạm hoặc hằn tối khô xạm sau nhiều đêm thức muộn lo âu.",
+        "confounders_vi": [
+          "Ánh đèn huỳnh quang hoặc màn hình xanh",
+          "Thiếu ngủ, mất nước",
+          "Mệt mỏi thần kinh kéo dài"
+        ],
+        "classical_anchor_zh": "色忌白、忌青。青常見於眼底，白常發於眉端。",
+        "source_book_vi": "Băng Giám · Khí Sắc Chương 7"
+      },
+      {
+        "pair_id": "hong_hoa_nhuan_vs_kho",
+        "pillar_id": "ngu_sac_nhuan_trach_va_kho_tieu",
+        "title_vi": "Sắc Hồng (Hạ Hỏa): Hồng ấm ẩn dưới da ↔ Bầm gắt khô cháy",
+        "positive_signal_vi": "Gò má ửng ấm nhẹ nhàng như ánh nắng qua khe cửa, bề mặt da mịn ẩm đều.",
+        "caution_signal_vi": "Sắc đỏ rát khô nóng hoặc bầm cục bộ do vừa đi nắng gắt hay căng thẳng mạch đập nhanh.",
+        "confounders_vi": [
+          "Ánh đèn vàng đỏ ấm",
+          "Vừa vận động mạnh hoặc uống đồ nóng",
+          "Cháy nắng, kích ứng da"
+        ],
+        "classical_anchor_zh": "红如隙中日影之色，而有润泽，为正，为吉;如打伤痕而焦枯，为邪为凶。",
+        "source_book_vi": "Ma Y Thần Tướng · Luận Khí Sắc"
+      },
+      {
+        "pair_id": "bach_kim_nhuan_vs_kho",
+        "pillar_id": "ngu_sac_nhuan_trach_va_kho_tieu",
+        "title_vi": "Sắc Bạch (Thu Kim): Trắng nhuận như ngọc ↔ Trắng bệch phấn khô",
+        "positive_signal_vi": "Nền da sáng thanh sạch, mịn màng, giữ được ánh ẩm tự nhiên.",
+        "caution_signal_vi": "Sắc trắng bệch khô mốc như rắc phấn, thiếu sinh khí do kiệt sức.",
+        "confounders_vi": [
+          "Đèn LED trắng công suất mạnh chiếu thẳng mặt",
+          "Phấn trang điểm sáng lệch cổ",
+          "Môi trường máy lạnh khô lạnh"
+        ],
+        "classical_anchor_zh": "白如玉而有润泽，为正，为吉;如粉如雪而起粟，则为邪，为凶。",
+        "source_book_vi": "Ma Y Thần Tướng · Luận Khí Sắc"
+      },
+      {
+        "pair_id": "hac_thuy_nhuan_vs_kho",
+        "pillar_id": "ngu_sac_nhuan_trach_va_kho_tieu",
+        "title_vi": "Sắc Hắc (Đông Thủy): Trầm bóng khỏe khoắn ↔ Ám muội khói sương",
+        "positive_signal_vi": "Tông da ngăm hoặc trầm có độ bóng khỏe đều màu, rạng rỡ tự nhiên không xỉn.",
+        "caution_signal_vi": "Vùng mặt sẫm xỉn như ám muội đèn khói kèm mệt lả, thiếu sinh lực.",
+        "confounders_vi": [
+          "Ngược sáng hoặc bóng đổ trần nhà",
+          "Nắng gió ngoài trời nhiều giờ",
+          "Thói quen nghỉ ngơi thất thường"
+        ],
+        "classical_anchor_zh": "黑如漆而有润泽，为正，为吉;如烟煤蜡而暗，则为邪，为凶。",
+        "source_book_vi": "Ma Y Thần Tướng · Luận Khí Sắc"
+      },
+      {
+        "pair_id": "hoang_tho_nhuan_vs_kho",
+        "pillar_id": "ngu_sac_nhuan_trach_va_kho_tieu",
+        "title_vi": "Sắc Hoàng (Tứ Quý Thổ): Vàng ấm sáng tươi ↔ Úa xỉn lá rụng",
+        "positive_signal_vi": "Vùng Ấn Đường và gò má sáng ấm dịu dàng, biểu trưng sự ổn định nhịp sống.",
+        "caution_signal_vi": "Sắc vàng sẫm khô úa, mệt mỏi thiếu sức sống do ăn ngủ không điều độ.",
+        "confounders_vi": [
+          "Ánh đèn dây tóc ngả vàng cam",
+          "Căng thẳng tiêu hóa, bỏ bữa",
+          "Làm việc trong phòng kín thiếu khí trời"
+        ],
+        "classical_anchor_zh": "黄如鹅而有润泽。",
+        "source_book_vi": "Ma Y Thần Tướng · Luận Khí Sắc"
+      }
+    ]
+  },
+  "rule_cards": [
+    {
+      "card_id": "card-nt-khisac-01",
+      "pillar_id": "tiet_khi_va_gio_quan_sat",
+      "source_book_vi": "Ma Y Thần Tướng · Luận Khí Sắc",
+      "requires_dynamic_mode": false,
+      "monograph_slug": "nhan-tuong-mayi-khi-sac-24-tiet",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:classic:ma-yi-than-tuong:luan-khi-sac-24-tiet:khisac-01",
+      "primary_source_url": "https://github.com/youngzs/xuanxue/blob/main/docs/%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8/001%E4%BA%94%E6%B3%95.md",
+      "source_quote_zh": "天道周岁二十四节气，人面一年气色，亦二十四变。",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "khi_sac.tiet_khi_index"
+          },
+          {
+            "op": "GTE",
+            "field": "khi_sac.tiet_khi_index",
+            "value": 1
+          },
+          {
+            "op": "LTE",
+            "field": "khi_sac.tiet_khi_index",
+            "value": 24
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "LT",
+            "field": "sleepHours",
+            "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
+          },
+          {
+            "op": "EQ",
+            "field": "khi_sac.lighting_flicker",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "khi_sac.lighting_colored",
+            "value": true
+          }
+        ]
+      },
+      "primary_statement_vi": "Trời đất xoay qua hai mươi bốn tiết khí trong năm thì sắc diện con người cũng chuyển nhịp khoảng nửa tháng một lần. Quan sát đúng mốc giao tiết giúp ta theo dõi sức bền thể lực và điều chỉnh giờ ngủ hợp thời tiết.",
+      "reversed_statement_vi": "Khi vừa thức khuya, chịu áp lực cao hoặc soi dưới ánh đèn màu không ổn định, sắc diện lúc đó chỉ phản ánh trạng thái mệt nhất thời — hãy nghỉ đủ và soi lại vào sáng mai dưới ánh sáng tự nhiên.",
+      "why_root_vi": "Ma Y Thần Tướng gắn nhịp biến đổi nửa tháng của sắc mặt với chu kỳ hai mươi bốn tiết khí tự nhiên thay vì đóng khung cố định suốt đời.",
+      "bai_duong_khi_sac_60s_vi": "Bài dưỡng khí 60 giây: mở cửa đón ánh sáng ban ngày, hít vào bằng mũi bốn nhịp, giữ nhẹ hai nhịp rồi thở ra chậm sáu nhịp.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "khisac-01-ok",
+          "label_vi": "Đủ ngủ và sáng tự nhiên chuẩn tiết khí",
+          "facts": {
+            "khi_sac": {
+              "tiet_khi_index": 5,
+              "lighting_flicker": false,
+              "lighting_colored": false
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "khisac-01-rev",
+          "label_vi": "Thiếu ngủ dưới sáu giờ hoặc đèn màu sai lệch",
+          "facts": {
+            "khi_sac": {
+              "tiet_khi_index": 5,
+              "lighting_flicker": false,
+              "lighting_colored": true
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-khisac-02",
+      "pillar_id": "tiet_khi_va_gio_quan_sat",
+      "source_book_vi": "Ma Y Thần Tướng · Luận Khí Sắc",
+      "requires_dynamic_mode": false,
+      "monograph_slug": "nhan-tuong-mayi-khi-sac-24-tiet",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:classic:ma-yi-than-tuong:luan-khi-sac-24-tiet:khisac-02",
+      "primary_source_url": "https://github.com/youngzs/xuanxue/blob/main/docs/%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8/001%E4%BA%94%E6%B3%95.md",
+      "source_quote_zh": "气色在皮内肉外;隐隐可鞠者，方是真气色。",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "khi_sac.natural_daylight",
+            "value": true
+          },
+          {
+            "op": "GTE",
+            "field": "khi_sac.clarity_score",
+            "value": 0.6
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "LT",
+            "field": "sleepHours",
+            "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
+          },
+          {
+            "op": "EQ",
+            "field": "khi_sac.lighting_flicker",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "khi_sac.lighting_colored",
+            "value": true
+          }
+        ]
+      },
+      "primary_statement_vi": "Khí sắc thật nằm ẩn dịu dưới lớp biểu bì trong ánh sáng ban ngày thanh tĩnh, không phải lớp phấn phủ hay bóng chói phản xạ trên mặt. Dưới ánh sáng đều và mặt mộc tự nhiên, vùng trán–má thể hiện rõ mức độ thư thái.",
+      "reversed_statement_vi": "Ánh đèn nhuộm màu, màn hình chói hoặc trạng thái thiếu ngủ làm nhiễu lớp sắc thật; tạm gác việc đối chiếu khí sắc cho tới khi nghỉ ngơi dưới sáng tự nhiên.",
+      "why_root_vi": "Cổ thư phân biệt rạch ròi độ tươi nhuận ẩn dưới da với vết bóng dầu hay màu ánh sáng hắt từ bên ngoài.",
+      "bai_duong_khi_sac_60s_vi": "Bài dưỡng khí 60 giây: rửa mặt nước mát nhẹ nhàng, lau khô tự nhiên rồi ngồi thẳng lưng thư giãn đôi vai trước cửa sổ.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "khisac-02-ok",
+          "label_vi": "Ánh sáng tự nhiên ban ngày, đủ giấc",
+          "facts": {
+            "khi_sac": {
+              "natural_daylight": true,
+              "clarity_score": 0.78,
+              "lighting_flicker": false,
+              "lighting_colored": false
+            },
+            "sleepHours": 7.2,
+            "stressLevel": 2
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "khisac-02-rev",
+          "label_vi": "Ánh đèn chập chờn hoặc căng thẳng cao",
+          "facts": {
+            "khi_sac": {
+              "natural_daylight": true,
+              "clarity_score": 0.78,
+              "lighting_flicker": true,
+              "lighting_colored": false
+            },
+            "sleepHours": 7.2,
+            "stressLevel": 2
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-khisac-03",
+      "pillar_id": "tiet_khi_va_gio_quan_sat",
+      "source_book_vi": "Ma Y Thần Tướng · Luận Khí Sắc",
+      "requires_dynamic_mode": false,
+      "monograph_slug": "nhan-tuong-mayi-khi-sac-24-tiet",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:classic:ma-yi-than-tuong:luan-khi-sac-24-tiet:khisac-03",
+      "primary_source_url": "https://github.com/youngzs/xuanxue/blob/main/docs/%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8/001%E4%BA%94%E6%B3%95.md",
+      "source_quote_zh": "木形人要青，火形人要红:金形人要白，水形人要黑，土形人要黄，此人身之气色也。",
+      "root_principle_id": "ROOT_FIVE_PHASES",
+      "root_relation": "SINH_TA",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "IN",
+            "field": "khi_sac.base_tone_element",
+            "values": [
+              "kim",
+              "moc",
+              "thuy",
+              "hoa",
+              "tho"
+            ]
+          },
+          {
+            "op": "EQ",
+            "field": "khi_sac.skin_hydrated",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "LT",
+            "field": "sleepHours",
+            "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
+          },
+          {
+            "op": "EQ",
+            "field": "khi_sac.lighting_flicker",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "khi_sac.lighting_colored",
+            "value": true
+          }
+        ]
+      },
+      "primary_statement_vi": "Mỗi tạng người và nền da tự nhiên có tông sắc chủ đạo riêng theo ngũ hành, cốt ở sự hài hòa ẩm mượt và đều màu với thể trạng bản thân chứ không có tông da nào cao thấp hơn tông nào.",
+      "reversed_statement_vi": "Khi thiếu ngủ, căng thẳng hoặc ánh đèn ám màu làm biến dạng tông da thật, không đối chiếu bảng ngũ hành; ưu tiên chăm sóc giấc ngủ và uống đủ nước.",
+      "why_root_vi": "Ma Y quy ngũ sắc về sự tương xứng với từng tạng người, lấy độ nhuận khỏe thay vì phân biệt màu da sáng tối.",
+      "bai_duong_khi_sac_60s_vi": "Bài dưỡng khí 60 giây: uống một cốc nước ấm nhỏ từng ngụm, thả lỏng cơ mặt và xoay nhẹ cổ theo vòng tròn chậm.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "khisac-03-ok",
+          "label_vi": "Tông da tự nhiên đủ ẩm và nghỉ ngơi tốt",
+          "facts": {
+            "khi_sac": {
+              "base_tone_element": "tho",
+              "skin_hydrated": true,
+              "lighting_flicker": false,
+              "lighting_colored": false
+            },
+            "sleepHours": 7.0,
+            "stressLevel": 2
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "khisac-03-rev",
+          "label_vi": "Thiếu ngủ dưới sáu tiếng làm xỉn bề mặt",
+          "facts": {
+            "khi_sac": {
+              "base_tone_element": "tho",
+              "skin_hydrated": true,
+              "lighting_flicker": false,
+              "lighting_colored": false
+            },
+            "sleepHours": 5.0,
+            "stressLevel": 2
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-khisac-04",
+      "pillar_id": "tiet_khi_va_gio_quan_sat",
+      "source_book_vi": "Băng Giám · Khí Sắc Chương 7",
+      "requires_dynamic_mode": false,
+      "monograph_slug": "nhan-tuong-bg-c7-khi-sac-chu-ky",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:wikisource:bang-giam:rev2604930:ch7-khi-sac:khisac-04",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E5%86%B0%E9%91%91",
+      "source_quote_zh": "面部如命，氣色如運。大命固宜整齊，小運亦當亨泰。",
+      "root_principle_id": "ROOT_FRACTAL_SCALE",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "khi_sac.compare_with_routine",
+            "value": true
+          },
+          {
+            "op": "GTE",
+            "field": "khi_sac.hydration_level",
+            "value": 0.65
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "LT",
+            "field": "sleepHours",
+            "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
+          },
+          {
+            "op": "EQ",
+            "field": "khi_sac.lighting_flicker",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "khi_sac.lighting_colored",
+            "value": true
+          }
+        ]
+      },
+      "primary_statement_vi": "Băng Giám ví khung mặt như gốc ổn định còn khí sắc như nhịp vận động thay đổi theo giờ giấc sinh hoạt. Sắc diện tươi tỉnh khi nhịp ăn ngủ đều đặn nhắc ta rằng trạng thái hôm nay hoàn toàn có thể cải thiện từ nếp sống.",
+      "reversed_statement_vi": "Nếu đang căng thẳng cao độ hoặc thiếu ngủ dưới sáu tiếng, sắc mặt xuống tông chỉ là tín hiệu nhắc nghỉ ngơi, tuyệt đối không gắn thành vận hạn cố định.",
+      "why_root_vi": "Khí sắc biến đổi từng ngày theo tuần hoàn, ánh sáng và thói quen sinh hoạt nên luôn đứng trên hình dáng tĩnh trong tháp quan sát.",
+      "bai_duong_khi_sac_60s_vi": "Bài dưỡng khí 60 giây: đứng dậy vươn vai mở ngực, nhắm mắt nghe nhịp thở bụng chậm đều trong tám chu kỳ.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "khisac-04-ok",
+          "label_vi": "Nếp sinh hoạt điều độ, đủ ẩm",
+          "facts": {
+            "khi_sac": {
+              "compare_with_routine": true,
+              "hydration_level": 0.8,
+              "lighting_flicker": false,
+              "lighting_colored": false
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "khisac-04-rev",
+          "label_vi": "Căng thẳng mức bốn làm sắc mệt thoáng qua",
+          "facts": {
+            "khi_sac": {
+              "compare_with_routine": true,
+              "hydration_level": 0.8,
+              "lighting_flicker": false,
+              "lighting_colored": false
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 4
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-khisac-05",
+      "pillar_id": "ngu_sac_nhuan_trach_va_kho_tieu",
+      "source_book_vi": "Băng Giám · Khí Sắc Chương 7",
+      "requires_dynamic_mode": false,
+      "monograph_slug": "nhan-tuong-bg-c7-khi-sac-chu-ky",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:wikisource:bang-giam:rev2604930:ch7-khi-sac:khisac-05",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E5%86%B0%E9%91%91",
+      "source_quote_zh": "色忌白、忌青。青常見於眼底，白常發於眉端。",
+      "root_principle_id": "ROOT_FIVE_PHASES",
+      "root_relation": "KHAC_TA",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "khi_sac.under_eye_clear",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "khi_sac.brow_ridge_even",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "LT",
+            "field": "sleepHours",
+            "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
+          },
+          {
+            "op": "EQ",
+            "field": "khi_sac.lighting_flicker",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "khi_sac.lighting_colored",
+            "value": true
+          }
+        ]
+      },
+      "primary_statement_vi": "Vùng dưới mắt và đầu chân mày đang sáng đều, không có quầng xanh sạm hay mảng trắng bệch mệt mỏi — cho thấy nhịp nghỉ ngơi và tuần hoàn bề mặt da đang ổn định.",
+      "reversed_statement_vi": "Quầng xanh dưới mắt hoặc vẻ nhợt ở vùng mày thường xuất hiện ngay sau đêm mất ngủ, làm việc khuya dưới màn hình xanh hoặc stress; ưu tiên ngủ sớm bù sức.",
+      "why_root_vi": "Băng Giám nhắc chú ý vùng dưới mắt và chân mày vì đây là hai nơi dễ lộ dấu hiệu kiệt sức hay thiếu ngủ sớm nhất.",
+      "bai_duong_khi_sac_60s_vi": "Bài dưỡng khí 60 giây: áp nhẹ hai lòng bàn tay ấm lên vùng hốc mắt mười giây, rồi xoa dọc hai bên sống mũi.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "khisac-05-ok",
+          "label_vi": "Dưới mắt và chân mày đều sắc",
+          "facts": {
+            "khi_sac": {
+              "under_eye_clear": true,
+              "brow_ridge_even": true,
+              "lighting_flicker": false,
+              "lighting_colored": false
+            },
+            "sleepHours": 8.0,
+            "stressLevel": 1
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "khisac-05-rev",
+          "label_vi": "Thiếu ngủ xuất hiện dấu mỏi vùng mắt",
+          "facts": {
+            "khi_sac": {
+              "under_eye_clear": true,
+              "brow_ridge_even": true,
+              "lighting_flicker": false,
+              "lighting_colored": false
+            },
+            "sleepHours": 4.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-khisac-06",
+      "pillar_id": "ngu_sac_nhuan_trach_va_kho_tieu",
+      "source_book_vi": "Ma Y Thần Tướng · Luận Khí Sắc",
+      "requires_dynamic_mode": false,
+      "monograph_slug": "nhan-tuong-mayi-khi-sac-24-tiet",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:classic:ma-yi-than-tuong:luan-khi-sac-24-tiet:khisac-06",
+      "primary_source_url": "https://github.com/youngzs/xuanxue/blob/main/docs/%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8/001%E4%BA%94%E6%B3%95.md",
+      "source_quote_zh": "红如隙中日影之色，而有润泽，为正，为吉;如打伤痕而焦枯，为邪为凶。",
+      "root_principle_id": "ROOT_FIVE_PHASES",
+      "root_relation": "SINH_TA",
+      "khi_vector": "PHAT_TAN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "khi_sac.observed_tone",
+            "value": "hong"
+          },
+          {
+            "op": "EQ",
+            "field": "khi_sac.surface_luster",
+            "value": "nhuan_trach"
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "LT",
+            "field": "sleepHours",
+            "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
+          },
+          {
+            "op": "EQ",
+            "field": "khi_sac.lighting_flicker",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "khi_sac.lighting_colored",
+            "value": true
+          }
+        ]
+      },
+      "primary_statement_vi": "Sắc hồng ấm ở hai gò má đang giữ được độ mịn ẩm tự nhiên như nắng mai qua khe cửa, phản ánh trạng thái tinh thần phấn chấn và sinh hoạt điều độ — luôn tách bạch khỏi ánh đèn nóng hay kích ứng ngoài da.",
+      "reversed_statement_vi": "Sắc đỏ rát khô hay bầm gắt do ánh đèn cam vàng, vừa vận động gắt hoặc thiếu ngủ không phản ánh sắc hồng lành; hãy nghỉ mát và kiểm tra lại dưới sáng trắng dịu.",
+      "why_root_vi": "Ma Y lấy sắc hồng tươi nhuận ẩn dưới da làm chuẩn thuận, phân biệt hẳn với sắc đỏ bầm khô nóng.",
+      "bai_duong_khi_sac_60s_vi": "Bài dưỡng khí 60 giây: thả lỏng hai bên quai hàm, hít chậm qua mũi và thở dài nhẹ nhàng để hạ nhiệt vùng mặt.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "khisac-06-ok",
+          "label_vi": "Hồng nhuận tự nhiên dưới sáng sáng",
+          "facts": {
+            "khi_sac": {
+              "observed_tone": "hong",
+              "surface_luster": "nhuan_trach",
+              "lighting_flicker": false,
+              "lighting_colored": false
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "khisac-06-rev",
+          "label_vi": "Đèn vàng đỏ chiếu lệch cân bằng trắng",
+          "facts": {
+            "khi_sac": {
+              "observed_tone": "hong",
+              "surface_luster": "nhuan_trach",
+              "lighting_flicker": false,
+              "lighting_colored": true
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-khisac-07",
+      "pillar_id": "ngu_sac_nhuan_trach_va_kho_tieu",
+      "source_book_vi": "Ma Y Thần Tướng · Luận Khí Sắc",
+      "requires_dynamic_mode": false,
+      "monograph_slug": "nhan-tuong-mayi-khi-sac-24-tiet",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:classic:ma-yi-than-tuong:luan-khi-sac-24-tiet:khisac-07",
+      "primary_source_url": "https://github.com/youngzs/xuanxue/blob/main/docs/%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8/001%E4%BA%94%E6%B3%95.md",
+      "source_quote_zh": "白如玉而有润泽，为正，为吉;如粉如雪而起粟，则为邪，为凶。",
+      "root_principle_id": "ROOT_FIVE_PHASES",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "khi_sac.observed_tone",
+            "value": "bach"
+          },
+          {
+            "op": "EQ",
+            "field": "khi_sac.surface_luster",
+            "value": "nhuan_trach"
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "LT",
+            "field": "sleepHours",
+            "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
+          },
+          {
+            "op": "EQ",
+            "field": "khi_sac.lighting_flicker",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "khi_sac.lighting_colored",
+            "value": true
+          }
+        ]
+      },
+      "primary_statement_vi": "Sắc trắng thanh sạch đi kèm độ ẩm bóng như ngọc mài nhẵn thể hiện sự tỉnh táo và giữ gìn điều độ. Cổ thư khuyên xem độ mịn ẩm này thay vì nhầm với bề mặt trắng bệch khô mốc.",
+      "reversed_statement_vi": "Khi phòng lạnh quá khô, đèn trắng chói gắt hoặc thiếu ngủ làm da trông khô tái như phấn phủ, tạm dừng đánh giá sắc da và ưu tiên bù ẩm, nghỉ ngơi.",
+      "why_root_vi": "Nguyên văn đối lập hai trạng thái trong như ngọc với trắng xốp khô cằn để người soi không đánh giá sai dưới ánh sáng gắt.",
+      "bai_duong_khi_sac_60s_vi": "Bài dưỡng khí 60 giây: chớp mắt thư giãn, uống nước lọc ấm và xoa ấm hai bàn tay chà nhẹ hai gò má.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "khisac-07-ok",
+          "label_vi": "Thanh sáng mịn ẩm dưới ánh đều",
+          "facts": {
+            "khi_sac": {
+              "observed_tone": "bach",
+              "surface_luster": "nhuan_trach",
+              "lighting_flicker": false,
+              "lighting_colored": false
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "khisac-07-rev",
+          "label_vi": "Đèn LED nhấp nháy gây bệch khung hình",
+          "facts": {
+            "khi_sac": {
+              "observed_tone": "bach",
+              "surface_luster": "nhuan_trach",
+              "lighting_flicker": true,
+              "lighting_colored": false
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-khisac-08",
+      "pillar_id": "ngu_sac_nhuan_trach_va_kho_tieu",
+      "source_book_vi": "Ma Y Thần Tướng · Luận Khí Sắc",
+      "requires_dynamic_mode": false,
+      "monograph_slug": "nhan-tuong-mayi-khi-sac-24-tiet",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:classic:ma-yi-than-tuong:luan-khi-sac-24-tiet:khisac-08",
+      "primary_source_url": "https://github.com/youngzs/xuanxue/blob/main/docs/%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8/001%E4%BA%94%E6%B3%95.md",
+      "source_quote_zh": "黑如漆而有润泽，为正，为吉;如烟煤蜡而暗，则为邪，为凶。",
+      "root_principle_id": "ROOT_FIVE_PHASES",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "khi_sac.observed_tone",
+            "value": "hac"
+          },
+          {
+            "op": "EQ",
+            "field": "khi_sac.surface_luster",
+            "value": "nhuan_trach"
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "LT",
+            "field": "sleepHours",
+            "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
+          },
+          {
+            "op": "EQ",
+            "field": "khi_sac.lighting_flicker",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "khi_sac.lighting_colored",
+            "value": true
+          }
+        ]
+      },
+      "primary_statement_vi": "Tông da sẫm hoặc trầm khi có độ bóng khỏe đều màu tượng trưng sự rắn rỏi, vững chãi — hoàn toàn khác với vẻ tối xỉn ám khói do mệt mỏi hay quay ngược sáng.",
+      "reversed_statement_vi": "Nếu vùng trán–má trông tối xỉn do ngồi ngược nguồn sáng hoặc kiệt sức thiếu ngủ, chỉ chỉnh lại hướng sáng và nghỉ bù giấc thay vì suy diễn tiêu cực.",
+      "why_root_vi": "Ma Y khẳng định sắc trầm bóng khỏe vẫn là chính sắc cát lành, bác bỏ thành kiến cho rằng da ngăm tối là kém.",
+      "bai_duong_khi_sac_60s_vi": "Bài dưỡng khí 60 giây: xoay mặt hướng về nguồn sáng tự nhiên trước mặt và hít thở sâu năm nhịp chậm.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "khisac-08-ok",
+          "label_vi": "Da trầm bóng khỏe, đủ sáng tự nhiên",
+          "facts": {
+            "khi_sac": {
+              "observed_tone": "hac",
+              "surface_luster": "nhuan_trach",
+              "lighting_flicker": false,
+              "lighting_colored": false
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "khisac-08-rev",
+          "label_vi": "Thiếu ngủ cộng căng thẳng làm xỉn tối tạm thời",
+          "facts": {
+            "khi_sac": {
+              "observed_tone": "hac",
+              "surface_luster": "nhuan_trach",
+              "lighting_flicker": false,
+              "lighting_colored": false
+            },
+            "sleepHours": 5.5,
+            "stressLevel": 4
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-khisac-09",
+      "pillar_id": "ngu_sac_nhuan_trach_va_kho_tieu",
+      "source_book_vi": "Băng Giám · Khí Sắc Chương 7",
+      "requires_dynamic_mode": false,
+      "monograph_slug": "nhan-tuong-bg-c7-khi-sac-chu-ky",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:wikisource:bang-giam:rev2604930:ch7-khi-sac:khisac-09",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E5%86%B0%E9%91%91",
+      "source_quote_zh": "科名中人，以黃色為主，此正色也。",
+      "root_principle_id": "ROOT_FIVE_PHASES",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "khi_sac.observed_tone",
+            "value": "hoang"
+          },
+          {
+            "op": "EQ",
+            "field": "khi_sac.surface_luster",
+            "value": "nhuan_trach"
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "LT",
+            "field": "sleepHours",
+            "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
+          },
+          {
+            "op": "EQ",
+            "field": "khi_sac.lighting_flicker",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "khi_sac.lighting_colored",
+            "value": true
+          }
+        ]
+      },
+      "primary_statement_vi": "Vùng Ấn Đường và trung tâm khuôn mặt giữ sắc vàng ấm tươi sáng, đều đặn gợi sự ổn định của người ăn ngủ đúng giờ và tâm thế điềm đạm.",
+      "reversed_statement_vi": "Đèn sợi đốt vàng đậm hoặc mệt mỏi tiêu hóa dễ tạo lớp ám vàng xỉn giả; cần đối chiếu dưới ánh sáng trắng trung tính và nghỉ ngơi hợp lý.",
+      "why_root_vi": "Băng Giám coi vàng ấm tươi nhuận là sắc trung hòa dễ gặp ở người giữ nhịp học tập và làm việc bền bỉ.",
+      "bai_duong_khi_sac_60s_vi": "Bài dưỡng khí 60 giây: đặt tay lên bụng dưới cảm nhận nhịp thở phồng xẹp êm ái trong mười hơi thở chậm.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "khisac-09-ok",
+          "label_vi": "Vàng ấm tươi tắn, ánh sáng trung tính",
+          "facts": {
+            "khi_sac": {
+              "observed_tone": "hoang",
+              "surface_luster": "nhuan_trach",
+              "lighting_flicker": false,
+              "lighting_colored": false
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "khisac-09-rev",
+          "label_vi": "Đèn vàng quá đậm hoặc thiếu ngủ",
+          "facts": {
+            "khi_sac": {
+              "observed_tone": "hoang",
+              "surface_luster": "nhuan_trach",
+              "lighting_flicker": false,
+              "lighting_colored": true
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-khisac-10",
+      "pillar_id": "than_khi_duong_nhau_khisac",
+      "source_book_vi": "Thần Tướng Toàn Biên · Quyển 1 (Dẫn Đồ Nam)",
+      "requires_dynamic_mode": false,
+      "monograph_slug": "nhan-tuong-tqsj-khi-hoa-than-dinh",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:classic:taiqing-shenjian:j1-khi-hoa-than-dinh:khisac-10",
+      "primary_source_url": "https://github.com/youngzs/xuanxue/blob/main/docs/%E5%A4%AA%E6%B8%85%E7%A5%9E%E9%89%B4/002%E5%8D%B7%E4%B8%80.md",
+      "source_quote_zh": "神完则气宽、神安则气静。",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "SINH_TA",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "khi_sac.breath_calm",
+            "value": true
+          },
+          {
+            "op": "GTE",
+            "field": "khi_sac.mental_composure",
+            "value": 0.7
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "LT",
+            "field": "sleepHours",
+            "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
+          },
+          {
+            "op": "EQ",
+            "field": "khi_sac.lighting_flicker",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "khi_sac.lighting_colored",
+            "value": true
+          }
+        ]
+      },
+      "primary_statement_vi": "Khi tâm trí tròn đầy và an định thì hơi thở khoan thai, sắc diện tự nhiên hòa nhã. Nền thần thái giữ cho khí vận bên trong rộng mở trước áp lực thường ngày.",
+      "reversed_statement_vi": "Khi thiếu ngủ hoặc bị áp lực dồn dập khiến tâm tán loạn, hơi thở ngắn gấp sẽ làm sắc mặt căng theo; hãy ưu tiên thư giãn năm phút trước mọi nhận định.",
+      "why_root_vi": "Cổ quyết đặt chữ An của Thần làm gốc giữ chữ Khoan và chữ Tĩnh của Khí — đúng chuẩn Thần đứng trên Khí và Hình.",
+      "bai_duong_khi_sac_60s_vi": "Bài dưỡng khí 60 giây: ngồi tựa nhẹ, hạ hai vai xuống hai phân và đọc thầm một câu nhắc giữ lòng bình an khi thở ra.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "khisac-10-ok",
+          "label_vi": "Thần an thở đều",
+          "facts": {
+            "khi_sac": {
+              "breath_calm": true,
+              "mental_composure": 0.85,
+              "lighting_flicker": false,
+              "lighting_colored": false
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "khisac-10-rev",
+          "label_vi": "Căng thẳng mức cao làm mất an tĩnh",
+          "facts": {
+            "khi_sac": {
+              "breath_calm": true,
+              "mental_composure": 0.85,
+              "lighting_flicker": false,
+              "lighting_colored": false
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 5
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-khisac-11",
+      "pillar_id": "than_khi_duong_nhau_khisac",
+      "source_book_vi": "Thanh Giám · Dẫn Luận Thần Khí",
+      "requires_dynamic_mode": false,
+      "monograph_slug": "nhan-tuong-tqsj-khi-hoa-than-dinh",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:classic:taiqing-shenjian:j1-khi-hoa-than-dinh:khisac-11",
+      "primary_source_url": "https://github.com/youngzs/xuanxue/blob/main/docs/%E5%A4%AA%E6%B8%85%E7%A5%9E%E9%89%B4/002%E5%8D%B7%E4%B8%80.md",
+      "source_quote_zh": "人平却自精之实，油清然后灯方明。",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "SINH_TA",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "HAS_KEY",
+            "field": "sleepHours"
+          },
+          {
+            "op": "EQ",
+            "field": "khi_sac.rest_foundation_ok",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "LT",
+            "field": "sleepHours",
+            "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
+          },
+          {
+            "op": "EQ",
+            "field": "khi_sac.lighting_flicker",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "khi_sac.lighting_colored",
+            "value": true
+          }
+        ]
+      },
+      "primary_statement_vi": "Cổ thư ví Khí như dầu trong sạch còn Thần như ngọn đèn sáng: nền thể lực và giấc ngủ có đầy đặn thì thần sắc mới sáng rõ, bền bỉ mà không cần gượng gồng.",
+      "reversed_statement_vi": "Nếu dầu nền đang cạn vì thiếu ngủ hoặc làm việc quá sức, đừng cố soi sắc mặt rồi lo nghĩ; hãy ưu tiên nạp lại giấc ngủ và bữa ăn ấm.",
+      "why_root_vi": "Ví dụ dầu đèn từ Thanh Giám giải thích rất đời thường mối liên hệ trực tiếp giữa dự trữ thể lực và độ sáng của sắc diện.",
+      "bai_duong_khi_sac_60s_vi": "Bài dưỡng khí 60 giây: rời màn hình máy tính, đi bộ chậm quanh phòng và thả lỏng cánh tay.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "khisac-11-ok",
+          "label_vi": "Ngủ đủ bảy tiếng rưỡi, nền thể lực ổn",
+          "facts": {
+            "khi_sac": {
+              "rest_foundation_ok": true,
+              "lighting_flicker": false,
+              "lighting_colored": false
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "khisac-11-rev",
+          "label_vi": "Ngủ dưới sáu tiếng khiến nền thể lực suy",
+          "facts": {
+            "khi_sac": {
+              "rest_foundation_ok": true,
+              "lighting_flicker": false,
+              "lighting_colored": false
+            },
+            "sleepHours": 5.0,
+            "stressLevel": 2
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-khisac-12",
+      "pillar_id": "than_khi_duong_nhau_khisac",
+      "source_book_vi": "Thần Giải · Bảo Dưỡng Tinh Khí",
+      "requires_dynamic_mode": false,
+      "monograph_slug": "nhan-tuong-tqsj-khi-hoa-than-dinh",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:classic:taiqing-shenjian:j1-khi-hoa-than-dinh:khisac-12",
+      "primary_source_url": "https://github.com/youngzs/xuanxue/blob/main/docs/%E5%A4%AA%E6%B8%85%E7%A5%9E%E9%89%B4/002%E5%8D%B7%E4%B8%80.md",
+      "source_quote_zh": "精实气固，则神安。",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "khi_sac.balanced_posture",
+            "value": true
+          },
+          {
+            "op": "GTE",
+            "field": "khi_sac.recovery_index",
+            "value": 0.6
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "LT",
+            "field": "sleepHours",
+            "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
+          },
+          {
+            "op": "EQ",
+            "field": "khi_sac.lighting_flicker",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "khi_sac.lighting_colored",
+            "value": true
+          }
+        ]
+      },
+      "primary_statement_vi": "Nền thể lực vững vàng và hơi thở giữ nhịp ổn định sẽ tự nuôi dưỡng tâm trí an yên — biểu hiện qua tư thế ngồi ngay ngắn và vẻ điềm tĩnh tự nhiên.",
+      "reversed_statement_vi": "Khi vừa trải qua stress kéo dài hoặc thiếu ngủ, tạm thời xem đây là lời nhắc điều tiết nhịp sống chứ không kết luận nặng nề về khí sắc.",
+      "why_root_vi": "Thần Giải đúc kết ngắn gọn vòng dưỡng sinh: ăn ngủ thực chất giữ hơi thở vững, hơi thở vững giúp tinh thần bình an.",
+      "bai_duong_khi_sac_60s_vi": "Bài dưỡng khí 60 giây: ngồi thẳng cột sống không dựa cứng, nhắm hờ mắt và đếm ngược mười nhịp thở ra chậm.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "khisac-12-ok",
+          "label_vi": "Tư thế vững và phục hồi tốt",
+          "facts": {
+            "khi_sac": {
+              "balanced_posture": true,
+              "recovery_index": 0.78,
+              "lighting_flicker": false,
+              "lighting_colored": false
+            },
+            "sleepHours": 7.2,
+            "stressLevel": 2
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "khisac-12-rev",
+          "label_vi": "Áp lực cao hoặc ánh sáng chập chờn",
+          "facts": {
+            "khi_sac": {
+              "balanced_posture": true,
+              "recovery_index": 0.78,
+              "lighting_flicker": false,
+              "lighting_colored": false
+            },
+            "sleepHours": 7.2,
+            "stressLevel": 4
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-khisac-13",
+      "pillar_id": "than_khi_duong_nhau_khisac",
+      "source_book_vi": "Thái Thanh Thần Giám · Phong Giám Dẫn Luận",
+      "requires_dynamic_mode": false,
+      "monograph_slug": "nhan-tuong-tqsj-khi-hoa-than-dinh",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:classic:taiqing-shenjian:j1-khi-hoa-than-dinh:khisac-13",
+      "primary_source_url": "https://github.com/youngzs/xuanxue/blob/main/docs/%E5%A4%AA%E6%B8%85%E7%A5%9E%E9%89%B4/002%E5%8D%B7%E4%B8%80.md",
+      "source_quote_zh": "气似油兮神似灯。",
+      "root_principle_id": "AXIOM_ISOMORPHISM",
+      "root_relation": "TA_SINH",
+      "khi_vector": "PHAT_TAN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "khi_sac.hierarchy_acknowledged",
+            "value": true
+          },
+          {
+            "op": "GTE",
+            "field": "khi_sac.lighting_evenness",
+            "value": 0.65
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "LT",
+            "field": "sleepHours",
+            "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
+          },
+          {
+            "op": "EQ",
+            "field": "khi_sac.lighting_flicker",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "khi_sac.lighting_colored",
+            "value": true
+          }
+        ]
+      },
+      "primary_statement_vi": "Ánh sáng đều giúp thấy rõ nguyên lý dầu và đèn: hình dáng bên ngoài chỉ là chụp đèn, khí lực sinh hoạt là dầu nuôi còn sự sáng suốt và nếp hành xử mới là ngọn sáng thật.",
+      "reversed_statement_vi": "Ánh sáng loang lổ hoặc mệt mỏi tạm thời làm mờ độ tương phản giữa các vùng trán và gò má; hãy giữ góc nhìn bao dung với chính mình và nghỉ thêm.",
+      "why_root_vi": "Khóa chặt tôn ti quan sát của toàn hệ thống: hình dáng tĩnh đứng sau khí sắc, khí sắc đứng sau thần thái và tâm hành.",
+      "bai_duong_khi_sac_60s_vi": "Bài dưỡng khí 60 giây: ghi ra một điều khiến bạn biết ơn hôm nay trước khi bước vào việc tiếp theo.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "khisac-13-ok",
+          "label_vi": "Ánh sáng đều và giữ đúng thứ bậc đọc",
+          "facts": {
+            "khi_sac": {
+              "hierarchy_acknowledged": true,
+              "lighting_evenness": 0.85,
+              "lighting_flicker": false,
+              "lighting_colored": false
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "khisac-13-rev",
+          "label_vi": "Đèn màu gây sai lệch độ đều",
+          "facts": {
+            "khi_sac": {
+              "hierarchy_acknowledged": true,
+              "lighting_evenness": 0.85,
+              "lighting_flicker": false,
+              "lighting_colored": true
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-khisac-14",
+      "pillar_id": "nhip_khi_quang_hoc_va_ranh_gioi",
+      "source_book_vi": "Băng Giám · Khí Sắc Chương 7",
+      "requires_dynamic_mode": true,
+      "monograph_slug": "nhan-tuong-bg-c7-khi-sac-chu-ky",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:wikisource:bang-giam:rev2604930:ch7-khi-sac:khisac-14",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E5%86%B0%E9%91%91",
+      "source_quote_zh": "心事憂勞，青如凝墨；禍生不測，青如浮煙；酒色憊倦，白如臥羊；災晦催人，白如傅粉。",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "khi_sac.capture_mode",
+            "value": "multi_frame_dynamic"
+          },
+          {
+            "op": "GTE",
+            "field": "khi_sac.frame_count",
+            "value": 90
+          },
+          {
+            "op": "GTE",
+            "field": "khi_sac.duration_ms",
+            "value": 3000
+          },
+          {
+            "op": "LTE",
+            "field": "khi_sac.bpm_estimate",
+            "value": 85
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "LT",
+            "field": "sleepHours",
+            "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
+          },
+          {
+            "op": "EQ",
+            "field": "khi_sac.lighting_flicker",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "khi_sac.lighting_colored",
+            "value": true
+          },
+          {
+            "op": "LT",
+            "field": "khi_sac.confidence",
+            "value": 0.45
+          }
+        ]
+      },
+      "primary_statement_vi": "Chuỗi khung hình ổn định trên ba giây cho thấy nhịp khí quang học vùng trán–má đang êm dịu trong vùng thư thái. Dữ liệu chỉ dùng ngay trên máy làm chỉ số tham khảo dưỡng sinh phi y tế rồi tự xóa trắng tức thì.",
+      "reversed_statement_vi": "Nếu ánh đèn nhấp nháy, độ tin cậy quang học còn thấp, đang thiếu ngủ dưới sáu tiếng hoặc chịu áp lực cao, tạm không dùng nhịp đo quang học làm chuẩn; nghỉ ngơi nơi sáng đều rồi soi lại.",
+      "why_root_vi": "Băng Giám nhắc các sắc xạm mệt nhọc đều bắt nguồn từ ưu lao, thiếu nghỉ ngơi hay sinh hoạt quá sức — đo động chỉ là tấm gương phản chiếu nhịp thư giãn tức thời.",
+      "bai_duong_khi_sac_60s_vi": "Bài dưỡng khí 60 giây: tiếp tục giữ nhịp thở đều bốn giây hít vào, sáu giây thở ra và thả lỏng vùng trán.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "khisac-14-ok",
+          "label_vi": "Quay camera >= 90 khung, nhịp êm ổn định",
+          "facts": {
+            "khi_sac": {
+              "capture_mode": "multi_frame_dynamic",
+              "frame_count": 120,
+              "duration_ms": 4000,
+              "confidence": 0.72,
+              "bpm_estimate": 68,
+              "lighting_flicker": false,
+              "lighting_colored": false
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "khisac-14-rev",
+          "label_vi": "Ánh đèn nhấp nháy làm nhiễu mẫu sắc da",
+          "facts": {
+            "khi_sac": {
+              "capture_mode": "multi_frame_dynamic",
+              "frame_count": 120,
+              "duration_ms": 4000,
+              "confidence": 0.72,
+              "bpm_estimate": 68,
+              "lighting_flicker": true,
+              "lighting_colored": false
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-khisac-15",
+      "pillar_id": "nhip_khi_quang_hoc_va_ranh_gioi",
+      "source_book_vi": "Tâm Tướng Thiên · Tổng Tập Băng Giám",
+      "requires_dynamic_mode": true,
+      "monograph_slug": "nhan-tuong-tt-tri-tuc-va-tu-tam",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:wikisource:tam-tuong-thien:rev207991:tri-tuc-chuyen-hoa:khisac-15",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E5%BF%83%E7%9B%B8%E7%AF%87",
+      "source_quote_zh": "允矣血气精神，由之而显。",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "EQ",
+            "field": "khi_sac.capture_mode",
+            "value": "multi_frame_dynamic"
+          },
+          {
+            "op": "GTE",
+            "field": "khi_sac.frame_count",
+            "value": 90
+          },
+          {
+            "op": "GTE",
+            "field": "khi_sac.duration_ms",
+            "value": 3000
+          },
+          {
+            "op": "GT",
+            "field": "khi_sac.bpm_estimate",
+            "value": 85
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "ANY",
+        "args": [
+          {
+            "op": "LT",
+            "field": "sleepHours",
+            "value": 6
+          },
+          {
+            "op": "GTE",
+            "field": "stressLevel",
+            "value": 4
+          },
+          {
+            "op": "EQ",
+            "field": "khi_sac.lighting_flicker",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "field": "khi_sac.lighting_colored",
+            "value": true
+          },
+          {
+            "op": "LT",
+            "field": "khi_sac.confidence",
+            "value": 0.45
+          }
+        ]
+      },
+      "primary_statement_vi": "Nhịp khí quang học trên vùng trán–má đang ở nhịp hoạt động nhanh (có thể do vừa bước đi, nói chuyện sôi nổi hoặc mới uống trà ấm). Chỉ số chỉ mang tính tham khảo thư giãn phi y tế ngay tại trình duyệt.",
+      "reversed_statement_vi": "Độ tin cậy quang học còn thấp hoặc ánh sáng rung chập chờn — giữ máy cố định nơi sáng đều và thở chậm sáu mươi giây trước khi đọc lại.",
+      "why_root_vi": "Tâm Tướng Thiên chỉ ra huyết khí và tinh thần liên thông biểu lộ ra ngoài — nhịp đập vi mô chỉ là một lát cắt nhất thời sau vận động chứ không thay thế chẩn đoán y khoa.",
+      "bai_duong_khi_sac_60s_vi": "Bài dưỡng khí 60 giây: ngồi yên, đặt hai tay lên đùi và kéo dài hơi thở ra gấp rưỡi hơi hít vào trong sáu nhịp.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "khisac-15-ok",
+          "label_vi": "Nhịp hoạt động rõ nét với độ tin cậy cao",
+          "facts": {
+            "khi_sac": {
+              "capture_mode": "multi_frame_dynamic",
+              "frame_count": 150,
+              "duration_ms": 5000,
+              "confidence": 0.68,
+              "bpm_estimate": 96,
+              "lighting_flicker": false,
+              "lighting_colored": false
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "khisac-15-rev",
+          "label_vi": "Độ tin cậy quang học dưới ngưỡng 0,45",
+          "facts": {
+            "khi_sac": {
+              "capture_mode": "multi_frame_dynamic",
+              "frame_count": 150,
+              "duration_ms": 5000,
+              "confidence": 0.3,
+              "bpm_estimate": 96,
+              "lighting_flicker": false,
+              "lighting_colored": false
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-nt-khisac-16",
+      "pillar_id": "nhip_khi_quang_hoc_va_ranh_gioi",
+      "source_book_vi": "Thái Thanh Thần Giám · Phong Giám (Ranh Giới Phi Y Tế)",
+      "requires_dynamic_mode": false,
+      "monograph_slug": "nhan-tuong-tqsj-khi-hoa-than-dinh",
+      "school": "nhan_tuong_hoc",
+      "cts_urn": "urn:yi:classic:taiqing-shenjian:j1-khi-hoa-than-dinh:khisac-16",
+      "primary_source_url": "https://github.com/youngzs/xuanxue/blob/main/docs/%E5%A4%AA%E6%B8%85%E7%A5%9E%E9%89%B4/002%E5%8D%B7%E4%B8%80.md",
+      "source_quote_zh": "气壮血和则安固，血枯气散神失奔。",
+      "root_principle_id": "AXIOM_ISOMORPHISM",
+      "root_relation": "TA_KHAC",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          {
+            "op": "IN",
+            "field": "khi_sac.capture_mode",
+            "values": [
+              "single_image_static",
+              "multi_frame_dynamic"
+            ]
+          },
+          {
+            "op": "EQ",
+            "field": "khi_sac.available",
+            "value": true
+          }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "khi_sac.capture_mode",
+        "value": "single_image_static"
+      },
+      "primary_statement_vi": "Mọi chỉ số khí sắc và nhịp thư giãn quang học đều chạy hoàn toàn trên trình duyệt, không gửi ảnh ra ngoài, tự xóa trắng vùng nhớ tạm sau khi tính và tuyệt đối chỉ để tham khảo thư giãn phi y tế.",
+      "reversed_statement_vi": "Trên ảnh tĩnh một khung, phép đo nhịp khí quang học được khóa chặt để tránh suy đoán vô căn cứ; hãy chuyển sang quét video tối thiểu ba giây hoặc chỉ đọc gợi ý ánh sáng và giấc ngủ.",
+      "why_root_vi": "Ranh giới trung thực và đạo đức quan sát: không bịa số đo động từ một bức ảnh tĩnh và không thay thế bác sĩ chuyên khoa.",
+      "bai_duong_khi_sac_60s_vi": "Bài dưỡng khí 60 giây: hít sâu bốn giây, thở đều sáu giây và kiểm tra lại nguồn sáng phòng tự nhiên.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "khisac-16-ok",
+          "label_vi": "Quét đa khung hợp lệ giữ ranh giới phi y tế",
+          "facts": {
+            "khi_sac": {
+              "capture_mode": "multi_frame_dynamic",
+              "available": true
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "khisac-16-rev",
+          "label_vi": "Ảnh tĩnh một khung tự động khóa đo nhịp động",
+          "facts": {
+            "khi_sac": {
+              "capture_mode": "single_image_static",
+              "available": true
+            },
+            "sleepHours": 7.5,
+            "stressLevel": 2
+          },
+          "expect_reversed": true
+        }
+      ]
+    }
+  ]
+}
