@@ -8,6 +8,7 @@ Thiết kế theo ADR-0060 & định hướng 0061:
 """
 from __future__ import annotations
 
+import json
 import re
 import unicodedata
 from datetime import date
@@ -33,13 +34,33 @@ _ELEMENT_BY_NORM.update({"moc": "Mộc", "hoa": "Hỏa", "tho": "Thổ", "kim": 
 _SINH: dict[str, str] = {"Mộc": "Hỏa", "Hỏa": "Thổ", "Thổ": "Kim", "Kim": "Thủy", "Thủy": "Mộc"}
 _KHAC: dict[str, str] = {"Mộc": "Thổ", "Thổ": "Thủy", "Thủy": "Hỏa", "Hỏa": "Kim", "Kim": "Mộc"}
 
-# Khí tiết năm 2027 (Đinh Mùi): Đinh thuộc Hỏa, Mùi thuộc Thổ.
-_YEAR_STEM_BRANCH: dict[int, tuple[str, str, str]] = {
-    2026: ("Bính Ngọ", "Hỏa", "Hỏa"),
-    2027: ("Đinh Mùi", "Hỏa", "Thổ"),
-    2028: ("Mậu Thân", "Thổ", "Kim"),
-    2029: ("Kỷ Dậu", "Thổ", "Kim"),
-}
+# Chu kỳ 60 Hoa Giáp: gốc năm 4 SCN là Giáp Tý (chỉ số 0).
+_HEAVENLY_STEMS: tuple[tuple[str, str], ...] = (
+    ("Giáp", "Mộc"),
+    ("Ất", "Mộc"),
+    ("Bính", "Hỏa"),
+    ("Đinh", "Hỏa"),
+    ("Mậu", "Thổ"),
+    ("Kỷ", "Thổ"),
+    ("Canh", "Kim"),
+    ("Tân", "Kim"),
+    ("Nhâm", "Thủy"),
+    ("Quý", "Thủy"),
+)
+_EARTHLY_BRANCHES: tuple[tuple[str, str], ...] = (
+    ("Tý", "Thủy"),
+    ("Sửu", "Thổ"),
+    ("Dần", "Mộc"),
+    ("Mão", "Mộc"),
+    ("Thìn", "Thổ"),
+    ("Tỵ", "Hỏa"),
+    ("Ngọ", "Hỏa"),
+    ("Mùi", "Thổ"),
+    ("Thân", "Kim"),
+    ("Dậu", "Kim"),
+    ("Tuất", "Thổ"),
+    ("Hợi", "Thủy"),
+)
 
 CAREER_ROLES: tuple[str, ...] = (
     "chu_dn",
@@ -83,7 +104,6 @@ _GENDER_BIAS_PATTERNS: tuple[re.Pattern[str], ...] = (
     re.compile(r"\b(?:khac chong|khac vo|sat phu|sat the|tai gia|co qua|dan ba|dan ong)\b"),
 )
 
-_YEAR_LABEL_DEFAULT = "nhịp vận năm"
 _BIRTH_DATE_RX = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 _STAGE_SPECS: dict[str, dict[str, Any]] = {
@@ -413,12 +433,12 @@ _MISSING_PROMPT_SPECS: tuple[tuple[str, str, str], ...] = (
     (
         "birth_date_iso",
         "Bạn sinh ngày tháng năm nào?",
-        "Mở ngay góc nhìn đúng chặng tuổi, cỡ chữ phù hợp và nhịp Năm Cá Nhân 2027.",
+        "Mở ngay góc nhìn đúng chặng tuổi, cỡ chữ phù hợp và nhịp Năm Cá Nhân {ref_year}.",
     ),
     (
         "dung_than_element",
         "Bạn đã biết hành bổ trợ chính (Dụng Thần) trong lá số Bát Tự chưa?",
-        "Ghép thẳng với ngành nghề và nhịp năm Đinh Mùi 2027 để thấy đâu là điểm sinh lộc bền.",
+        "Ghép thẳng với ngành nghề và nhịp năm {year_label} {ref_year} để thấy đâu là điểm sinh lộc bền.",
     ),
     (
         "active_dilemma",
@@ -582,7 +602,63 @@ def _pronoun_for(gender: str | None, stage: str) -> str:
 
 
 def _year_context(reference_year: int) -> tuple[str, str, str]:
-    return _YEAR_STEM_BRANCH.get(reference_year, (_YEAR_LABEL_DEFAULT, "Hỏa", "Thổ"))
+    """Tính Can–Chi và ngũ hành thiên can/địa chi tất định theo chu kỳ 60 Hoa Giáp."""
+    stem_name, stem_el = _HEAVENLY_STEMS[(reference_year - 4) % 10]
+    branch_name, branch_el = _EARTHLY_BRANCHES[(reference_year - 4) % 12]
+    return f"{stem_name} {branch_name}", stem_el, branch_el
+
+
+def _stem_branch_relation_phrase(stem_el: str, branch_el: str) -> str:
+    if stem_el == branch_el:
+        return f"đồng hành {stem_el}"
+    if _SINH[stem_el] == branch_el:
+        return f"{stem_el} sinh {branch_el}"
+    if _SINH[branch_el] == stem_el:
+        return f"{branch_el} sinh {stem_el}"
+    return f"{stem_el} và {branch_el}"
+
+
+def _dynamic_element_year_note(
+    dung_than: str,
+    ref_year: int,
+    year_label: str,
+    stem_el: str,
+    branch_el: str,
+) -> str:
+    if ref_year == 2027:
+        return _ELEMENT_2027_NOTES[dung_than]
+    rel_pair = _stem_branch_relation_phrase(stem_el, branch_el)
+    if dung_than in (stem_el, branch_el):
+        return (
+            f"Năm {year_label} ({rel_pair}) đồng điệu trực tiếp với hành {dung_than}, "
+            f"thuận lợi củng cố năng lực lõi nhưng vẫn nên giữ biên an toàn."
+        )
+    if _SINH[stem_el] == dung_than or _SINH[branch_el] == dung_than:
+        return (
+            f"Khí {year_label} ({rel_pair}) tiếp sức sinh dưỡng cho hành {dung_than}, "
+            f"thích hợp bồi đắp nền tảng và nâng chất lượng đầu ra."
+        )
+    if _KHAC[stem_el] == dung_than or _KHAC[branch_el] == dung_than:
+        return (
+            f"Năm {year_label} ({rel_pair}) tạo lực tiết chế lên hành {dung_than}, "
+            f"ưu tiên chia nhỏ mục tiêu và kiểm soát rủi ro trước khi mở rộng."
+        )
+    return (
+        f"Năm {year_label} ({rel_pair}) đặt hành {dung_than} vào thế chủ động điều phối, "
+        f"rất hợp chuyển kinh nghiệm tích lũy thành kết quả đo được."
+    )
+
+
+def _read_book_public_domain(book_dir: Path) -> bool:
+    """Đọc thật cờ `public_domain` trong `manifest.json`; fail-closed nếu thiếu hoặc lỗi."""
+    manifest = book_dir / "manifest.json"
+    if not manifest.is_file():
+        return False
+    try:
+        data = json.loads(manifest.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return False
+    return isinstance(data, dict) and data.get("public_domain") is True
 
 
 def resolve_life_stage_gender_lens(
@@ -766,7 +842,7 @@ def analyze_career_dung_than(
     reflection_2027 = (
         f"Trong năm {year_label} {ref_year}, đặt vai {_WEALTH_ROLE_LABELS[wealth_role]} vào "
         f"{sector_spec['leverage']}: {role_spec['angle']}, đồng thời {role_spec['rhythm']}. "
-        f"{_ELEMENT_2027_NOTES[dung_than]}"
+        f"{_dynamic_element_year_note(dung_than, ref_year, year_label, _stem_el, _branch_el)}"
     )
     if relation == "tiet_che":
         safeguard = (
@@ -848,17 +924,22 @@ def _personal_year_dung_than_note(
 ) -> dict[str, Any]:
     theme, py_el, tip = _PY_THEMES.get(personal_year_val, _PY_THEMES[1])
     year_label, stem_el, branch_el = _year_context(reference_year)
+    rel_pair = _stem_branch_relation_phrase(stem_el, branch_el)
+    lap_xuan_mark = " (04/02/2027)" if reference_year == 2027 else f" đầu tháng 2/{reference_year}"
+    boundary_note = (
+        f"Năm Cá Nhân tính từ 01/01/{reference_year}; năm Bát Tự đổi sang {year_label} sau Lập Xuân{lap_xuan_mark}."
+    )
     if dung_than is None:
         harmony = "chua_doi_chieu"
         note = (
-            f"Năm Cá Nhân {personal_year_val} ({reference_year} {year_label}) nhấn vào nhịp {theme}; "
+            f"Năm Cá Nhân {personal_year_val} (dương lịch {reference_year}, tiết khí {year_label}) nhấn vào nhịp {theme}; "
             f"ưu tiên {tip}."
         )
     elif py_el == dung_than or _SINH[py_el] == dung_than:
         harmony = "cong_huong_thuan"
         note = (
             f"Năm Cá Nhân {personal_year_val} mang khí {py_el} nâng đỡ {dung_than} giữa năm {year_label} "
-            f"({stem_el} sinh {branch_el}): thích hợp {tip}."
+            f"({rel_pair}): thích hợp {tip}."
         )
     elif _KHAC[py_el] == dung_than:
         harmony = "can_dieu_nhip"
@@ -870,13 +951,15 @@ def _personal_year_dung_than_note(
         harmony = "bo_tro_chuyen_hoa"
         note = (
             f"Năm Cá Nhân {personal_year_val} (sắc {py_el}) phối hợp với {dung_than} trong năm {year_label} "
-            f"({stem_el}/{branch_el}): giữ trọng tâm {tip}."
+            f"({rel_pair}): giữ trọng tâm {tip}."
         )
     return {
         "personal_year": personal_year_val,
         "year_theme": theme,
         "year_element_tone": py_el,
         "nien_can_chi": year_label,
+        "personal_year_basis": "duong_lich_tu_01_01",
+        "solar_term_boundary_note": _guard_text(boundary_note),
         "harmony_with_dung_than": harmony,
         "interpretation": _guard_text(note),
     }
@@ -920,7 +1003,8 @@ def analyze_name_numerology_bridge(
             "personal_year_bridge": None,
         }
 
-    # Gọi cast_than_so thật, luôn đặt as_of cố định theo reference_year để tất định 100%.
+    # Gọi cast_than_so thật với as_of cố định theo dương lịch 02/01/{ref_year} để tất định 100%.
+    # Lưu ý: Năm Cá Nhân dùng năm dương lịch (từ 01/01), khác mốc năm tiết khí Bát Tự (sau Lập Xuân).
     primary_name = clean_birth if clean_birth is not None else str(clean_curr)
     cast_current = clean_curr if (clean_birth is not None and clean_curr is not None) else None
     chart = cast_than_so(
@@ -1082,12 +1166,14 @@ def route_active_dilemma(
     books_out: list[dict[str, Any]] = []
     for book_id in route["books"]:
         meta = _BOOK_CATALOG[book_id]
-        exists = (_RESTORED_BOOKS_DIR / book_id).is_dir()
+        book_dir = _RESTORED_BOOKS_DIR / book_id
+        exists = book_dir.is_dir()
+        is_pd = _read_book_public_domain(book_dir) if exists else False
         books_out.append({
             "book_id": book_id,
             "title_vi": meta["title_vi"],
             "discipline": meta["discipline"],
-            "is_public_domain": True,
+            "is_public_domain": is_pd,
             "book_dir_exists": exists,
         })
 
@@ -1120,13 +1206,18 @@ def route_active_dilemma(
     }
 
 
-def _next_missing_prompt(provided: dict[str, bool]) -> dict[str, str] | None:
+def _next_missing_prompt(
+    provided: dict[str, bool],
+    *,
+    reference_year: int = DEFAULT_REFERENCE_YEAR,
+) -> dict[str, str] | None:
+    year_label, _stem_el, _branch_el = _year_context(reference_year)
     for field, question, benefit in _MISSING_PROMPT_SPECS:
         if not provided.get(field):
             return {
                 "field": field,
                 "question": question,
-                "benefit_now": benefit,
+                "benefit_now": benefit.format(ref_year=reference_year, year_label=year_label),
             }
     return None
 
@@ -1190,7 +1281,7 @@ def build_soulmate_battu_context(
         "reference_year": ref_year,
         "zero_pii": True,
         "understanding_pct": understanding_pct,
-        "next_missing_prompt": _next_missing_prompt(provided),
+        "next_missing_prompt": _next_missing_prompt(provided, reference_year=ref_year),
         "provided_signals": provided,
         "life_stage_gender_lens": life_lens,
         "career_context": career,

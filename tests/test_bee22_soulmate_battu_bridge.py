@@ -442,3 +442,48 @@ def test_eight_diverse_profiles_max_jaccard4_below_035() -> None:
                         max_j = score
                         worst_pair = (i, j)
         assert max_j < 0.35, f"{label} maxJaccard4={max_j:.4f} quá cao ở cặp {worst_pair}"
+
+
+def test_dynamic_reference_year_sexagenary_and_solar_term_note() -> None:
+    expected = (
+        (2026, "Bính Ngọ", "đồng hành Hỏa"),
+        (2027, "Đinh Mùi", "Hỏa sinh Thổ"),
+        (2028, "Mậu Thân", "Thổ sinh Kim"),
+        (2030, "Canh Tuất", "Thổ sinh Kim"),
+    )
+    for ref_year, can_chi, expected_rel in expected:
+        ctx = build_soulmate_battu_context(
+            birth_date_iso="1990-05-15",
+            dung_than_element="Mộc",
+            career_role="quan_ly",
+            career_sector="thuong_mai_xnk",
+            full_birth_name="Nguyễn Minh An",
+            reference_year=ref_year,
+        )
+        dumped = json.dumps(ctx, ensure_ascii=False)
+        assert can_chi in dumped, f"Năm {ref_year} thiếu Can-Chi {can_chi}"
+        assert "nhịp vận năm" not in dumped
+        if ref_year != 2027:
+            assert "Đinh Mùi" not in dumped, f"Năm {ref_year} rò 'Đinh Mùi'"
+            assert "2027" not in ctx["career_context"]["reflection_2027"]
+            assert "2027" not in ctx["next_missing_prompt"]["benefit_now"]
+        assert expected_rel in ctx["name_numerology"]["personal_year_bridge"]["interpretation"]
+        assert ctx["name_numerology"]["personal_year_bridge"]["nien_can_chi"] == can_chi
+        assert ctx["name_numerology"]["personal_year_bridge"]["personal_year_basis"] == "duong_lich_tu_01_01"
+        note = ctx["name_numerology"]["personal_year_bridge"]["solar_term_boundary_note"]
+        assert f"01/01/{ref_year}" in note and "Lập Xuân" in note
+        if ref_year == 2027:
+            assert "04/02/2027" in note
+        _assert_clean_payload(ctx)
+
+    # Prompt thiếu dung_than_element cũng phải format động năm 2030 (Canh Tuất)
+    only_bdate = build_soulmate_battu_context(birth_date_iso="1990-05-15", reference_year=2030)
+    assert only_bdate["next_missing_prompt"]["field"] == "dung_than_element"
+    assert "Canh Tuất 2030" in only_bdate["next_missing_prompt"]["benefit_now"]
+    assert "Đinh Mùi" not in only_bdate["next_missing_prompt"]["benefit_now"]
+
+    # Fail-closed cho helper đọc manifest.json thật (P3)
+    from engine.cross_paradigm.soulmate_battu_bridge import _read_book_public_domain
+    assert _read_book_public_domain(RESTORED_BOOKS / "khong-ton-tai-pd") is False
+    assert _read_book_public_domain(RESTORED_BOOKS / "bat-tu-cung-thong-bao-giam-lan-giang-vong-pd") is True
+
