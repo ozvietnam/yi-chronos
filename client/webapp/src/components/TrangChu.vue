@@ -79,6 +79,12 @@ const tabLuuNguyet = ref(null);
 let luot = 0;
 let lastFetchedCareerKey = "";
 
+function numerologySig(name, birthDate) {
+  const normName = String(name || "").normalize("NFC").replace(/\s+/g, " ").trim().toLowerCase();
+  const normDate = String(birthDate || "").trim().slice(0, 10);
+  return `${normName}|${normDate}`;
+}
+
 function chonTab2027(tab, moveFocus = false) {
   van2027Tab.value = tab;
   if (moveFocus) {
@@ -216,6 +222,13 @@ const soulCurrentName = computed(() => soulmateProfile.layers.value.full_name?.c
 const soulBirthDate = computed(
   () => soulmateProfile.effectiveBirthDate.value || activePerson.value?.birth_datetime_local?.slice(0, 10) || "",
 );
+const activeNumerologySnapshot = computed(() => {
+  const entry = numerologySnapshot.value;
+  if (!entry || !entry.snapshot) return null;
+  return entry.signature === numerologySig(soulFullBirthName.value, soulBirthDate.value)
+    ? entry.snapshot
+    : null;
+});
 const soulBirthProvince = computed(() => tinhHienTai.value || soulmateProfile.layers.value.location?.birth_place || "");
 const effectivePersonTimezone = computed(() => (
   activePerson.value?.birth_datetime_local
@@ -303,7 +316,12 @@ async function onBridgeSubmit({ beatId, payload }) {
       birthDate,
     });
     if (numRes.ok && numRes.snapshot) {
-      numerologySnapshot.value = numRes.snapshot;
+      numerologySnapshot.value = {
+        signature: numerologySig(birthName, birthDate),
+        snapshot: numRes.snapshot,
+      };
+    } else {
+      numerologySnapshot.value = null;
     }
     if (numRes.ok && numRes.snapshot?.personal_year_2027) {
       bridgeStatusNote.value = `${numRes.message} Năm cá nhân 2027: số ${numRes.snapshot.personal_year_2027}.`;
@@ -452,9 +470,18 @@ function hydrateKhayFromScope(scopeKey) {
 
 function onNumerologyUpdated(numRes) {
   if (numRes?.ok && numRes.snapshot) {
-    numerologySnapshot.value = numRes.snapshot;
+    numerologySnapshot.value = {
+      signature: numerologySig(soulFullBirthName.value, soulBirthDate.value),
+      snapshot: numRes.snapshot,
+    };
+  } else {
+    numerologySnapshot.value = null;
   }
 }
+
+watch([soulFullBirthName, soulBirthDate], () => {
+  numerologySnapshot.value = null;
+});
 
 async function openSoulmateDiary() {
   if (triKyDetails.value) {
@@ -490,7 +517,7 @@ async function onOpenSoulmateProfile() {
     pendingSoulmateScroll.value = !hienO.value;
     return;
   }
-  if (el === triKyWrap.value && triKyDetails.value) {
+  if (triKyDetails.value) {
     triKyDetails.value.open = true;
   }
   pendingSoulmateScroll.value = false;
@@ -909,7 +936,7 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
           :timezone="effectivePersonTimezone"
           :birth-province="soulBirthProvince"
           :birth-longitude="activePerson?.birth_longitude ?? null"
-          :api-snapshot="numerologySnapshot"
+          :api-snapshot="activeNumerologySnapshot"
           @open-tim-gio-sinh="openTimGioSinhFromBridge"
         />
 

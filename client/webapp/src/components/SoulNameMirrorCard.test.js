@@ -119,15 +119,17 @@ describe("SoulNameMirrorCard.vue — Gương Họ Tên tất định & Cảnh b�
     expect(crossedWarn.textContent).toContain("Tỵ");
   });
 
-  it("cảnh báo sát mép ±18 phút khi chưa có tỉnh/thành & lưu ý Etc/GMT-8, không crash với ngày giờ lỗi", async () => {
+  it("cảnh báo sát mép ±18 phút với Etc/GMT-8 (lùi -60p: 08:05 -> 07:05), không crash với ngày giờ lỗi", async () => {
     mountCard({
-      birthDatetimeLocal: "1970-06-15T07:05",
+      birthDatetimeLocal: "1970-06-15T08:05",
       timezone: "Etc/GMT-8",
     });
     await nextTick();
     const warn = host.querySelector('[data-test="smm-solar-warning"]');
     expect(warn).not.toBeNull();
     expect(warn.textContent).toContain("đồng hồ lịch sử");
+    expect(warn.textContent).toContain("07:05");
+    expect(warn.textContent).toContain("5 phút");
 
     app.unmount();
     host.remove();
@@ -138,6 +140,61 @@ describe("SoulNameMirrorCard.vue — Gương Họ Tên tất định & Cảnh b�
     });
     await nextTick();
     expect(host.querySelector('[data-test="soul-name-mirror-card"]')).toBeNull();
+  });
+
+  it("P2 #3: xử lý đúng modulo âm (lon=-100 => +624p) và múi giờ Intl (America/Los_Angeles)", async () => {
+    mountCard({
+      birthDatetimeLocal: "1995-03-20T08:50",
+      timezone: "Asia/Ho_Chi_Minh",
+      birthLongitude: -100,
+    });
+    await nextTick();
+    const wrapWarn = host.querySelector('[data-test="smm-solar-warning"]');
+    expect(wrapWarn).not.toBeNull();
+    expect(wrapWarn.textContent).toContain("+612 phút"); // (-100 - 105 + 180) mod 360 - 180 = +155° -> +620p + EoT(-8p)
+    expect(wrapWarn.textContent).not.toContain("-828");
+
+    app.unmount();
+    host.remove();
+    mountCard({
+      birthDatetimeLocal: "1995-07-15T12:00",
+      timezone: "America/Los_Angeles",
+      birthLongitude: -118.24,
+    });
+    await nextTick();
+    // PDT = UTC-7 => meridian -105°; (-118.24 - (-105)) * 4 = -53p + EoT(-6p) = -59p => 11:01 (sát mép 11:00 = 1p!)
+    const laWarn = host.querySelector('[data-test="smm-solar-warning"]');
+    expect(laWarn).not.toBeNull();
+    expect(laWarn.textContent).toContain("11:01");
+
+    app.unmount();
+    host.remove();
+    mountCard({
+      birthDatetimeLocal: "1995-07-15T08:55",
+      timezone: "Invalid/Timezone_XYZ",
+      birthLongitude: 108.22,
+    });
+    await nextTick();
+    // Múi giờ lỗi -> không bịa 105.0, trả null gọn
+    expect(host.querySelector('[data-test="smm-solar-warning"]')).toBeNull();
+  });
+
+  it("P2 #4: khớp engine/than_so (bỏ dấu gạch/nháy không tách từ + fallback cộng phẳng 'A Y')", async () => {
+    mountCard({ fullBirthName: "Nguyễn-Văn An" });
+    await nextTick();
+    expect(host.querySelector('[data-test="smm-tile-personality"] .smm-tile-val')?.textContent?.trim()).toBe("11");
+
+    app.unmount();
+    host.remove();
+    mountCard({ fullBirthName: "O'Brien" });
+    await nextTick();
+    expect(host.querySelector('[data-test="smm-tile-soul_urge"] .smm-tile-val')?.textContent?.trim()).toBe("2");
+
+    app.unmount();
+    host.remove();
+    mountCard({ fullBirthName: "A Y" });
+    await nextTick();
+    expect(host.querySelector('[data-test="smm-tile-personality"] .smm-tile-val')?.textContent?.trim()).toBe("7");
   });
 
   it("tuân thủ khóa tĩnh: 0 v-html, 0 new RegExp, 0 tím AI, 0 xu/chat/LLM, vùng chạm >= 44px, chữ >= 0.75rem", () => {

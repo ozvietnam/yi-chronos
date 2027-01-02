@@ -387,4 +387,86 @@ describe("TrangChu", () => {
     await cho();
     expect(host.querySelector('[data-test="returning-friend-banner"]')).toBeNull();
   });
+
+  it("0063 P1 #1: phát yi:open-soulmate-profile khi đã có kết quả vẫn mở <details> TriKy", async () => {
+    await dien({ y: "1990", m: "5", d: "10", h: "8" });
+    const det = host.querySelector('[data-test="tri-ky-details"]');
+    expect(det.open).toBe(false);
+    window.dispatchEvent(new CustomEvent("yi:open-soulmate-profile"));
+    await cho();
+    expect(det.open).toBe(true);
+  });
+
+  it("0063 P1 #2: sửa tên rồi gặp 429 ở /api/than-so/cast thì xóa snapshot cũ, không gắn nhãn đã đồng bộ cho số cũ", async () => {
+    let castCall = 0;
+    const origFetch = globalThis.fetch;
+    vi.stubGlobal("fetch", vi.fn(async (url, opt = {}) => {
+      if (String(url).includes("/api/than-so/cast")) {
+        castCall += 1;
+        if (castCall === 1) {
+          return {
+            ok: true,
+            status: 200,
+            json: async () => ({
+              core: {
+                life_path: { value: 9 },
+                expression: { value: 9 },
+                soul_urge: { value: 9 },
+                personality: { value: 9 },
+              },
+              cycles: { personal_year: { target_year: 2027, value: 9 } },
+            }),
+          };
+        }
+        return { ok: false, status: 429, json: async () => ({ detail: "rate limit" }) };
+      }
+      return origFetch(url, opt);
+    }));
+
+    await dien({ y: "1990", m: "5", d: "10", h: "8" });
+    // Lưu tên lần 1 qua TriKyContextCard -> API 200 (số 9 đồng bộ)
+    const det = host.querySelector('[data-test="tri-ky-details"]');
+    det.open = true;
+    await cho();
+    const nameIn = host.querySelector('[data-test="tk-input-full-name"]');
+    nameIn.value = "Trần Gia Bảo";
+    nameIn.dispatchEvent(new Event("input"));
+    await cho();
+    host.querySelector('[data-test="tk-save-btn"]').click();
+    await cho();
+
+    expect(host.querySelector('[data-test="soul-name-mirror-card"]')?.textContent).toContain("Đã đồng bộ bảng tính");
+    expect(host.querySelector('[data-test="smm-tile-expression"] .smm-tile-val')?.textContent?.trim()).toBe("9");
+
+    // Mở lại tầng họ tên, đổi sang tên khác -> API trả 429
+    host.querySelector('[data-test="tk-review-btn"]')?.click();
+    await cho();
+    const editName = host.querySelector('[data-test="tk-summary-item-full_name"]');
+    if (editName) {
+      editName.click();
+      await cho();
+    } else {
+      // Còn tầng khác chưa hoàn tất -> dùng nút "Mở" trực tiếp không khả dụng, remount không cần, mở summary
+      for (let i = 0; i < 8 && !host.querySelector('[data-test="tk-review-btn"]'); i += 1) {
+        host.querySelector('[data-test="tk-postpone-btn"]')?.click();
+        await cho();
+      }
+      host.querySelector('[data-test="tk-review-btn"]').click();
+      await cho();
+      host.querySelector('[data-test="tk-summary-item-full_name"]').click();
+      await cho();
+    }
+    const nameIn2 = host.querySelector('[data-test="tk-input-full-name"]');
+    nameIn2.value = "Nguyễn Minh An";
+    nameIn2.dispatchEvent(new Event("input"));
+    await cho();
+    host.querySelector('[data-test="tk-save-btn"]').click();
+    await cho();
+
+    const smmAfter = host.querySelector('[data-test="soul-name-mirror-card"]');
+    expect(smmAfter?.textContent).toContain("Nguyễn Minh An");
+    expect(smmAfter?.textContent).toContain("Tính cố định tại máy");
+    expect(smmAfter?.textContent).not.toContain("Đã đồng bộ bảng tính");
+    expect(host.querySelector('[data-test="smm-tile-life_path"] .smm-tile-val')?.textContent?.trim()).toBe("7");
+  });
 });

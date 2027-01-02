@@ -70,7 +70,7 @@ function stripViToLatin(raw) {
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .toUpperCase()
-    .replace(/[^A-Z\s]/g, " ")
+    .replace(/[^A-Z\s]/g, "")
     .replace(/\s+/g, " ")
     .trim();
 }
@@ -131,7 +131,17 @@ function computeNameNumber(name, mode) {
     if (!hasMatch) continue;
     partValues.push(reduceNum(sum, true));
   }
-  if (!partValues.length) return null;
+  if (!partValues.length) {
+    const letters = parts.join("");
+    let raw = 0;
+    for (let i = 0; i < letters.length; i += 1) {
+      const ch = letters[i];
+      const vowel = isVowelAt(letters, i);
+      const take = mode === "all" || (mode === "vowels" && vowel) || (mode === "consonants" && !vowel);
+      if (take) raw += PYTHAGORAS_MAP[ch] || 0;
+    }
+    return reduceNum(raw, true);
+  }
   return reduceNum(partValues.reduce((a, b) => a + b, 0), true);
 }
 
@@ -189,16 +199,56 @@ function formatHHMM(totalMinutes) {
   return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
 }
 
-function resolveStdMeridian(tzRaw) {
-  const tz = String(tzRaw ?? "").trim().toLowerCase();
-  if (!tz || tz === "asia/ho_chi_minh" || tz === "asia/saigon" || tz === "etc/gmt-7") {
+function resolveTzOffsetHours(tz, dt) {
+  if (typeof Intl === "undefined" || typeof Intl.DateTimeFormat !== "function") return null;
+  try {
+    const dtf = new Intl.DateTimeFormat("en-US", {
+      timeZone: tz,
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hourCycle: "h23",
+    });
+    const toOffsetMs = (refMs) => {
+      const parts = Object.fromEntries(dtf.formatToParts(new Date(refMs)).map((p) => [p.type, p.value]));
+      const h = Number(parts.hour) === 24 ? 0 : Number(parts.hour);
+      const asUtc = Date.UTC(
+        Number(parts.year),
+        Number(parts.month) - 1,
+        Number(parts.day),
+        h,
+        Number(parts.minute),
+        Number(parts.second),
+      );
+      return asUtc - refMs;
+    };
+    const guessUtcMs = dt
+      ? Date.UTC(dt.year, dt.month - 1, dt.day, dt.hour, dt.minute)
+      : Date.now();
+    const firstOff = toOffsetMs(guessUtcMs);
+    const refinedOff = toOffsetMs(guessUtcMs - firstOff);
+    const hours = refinedOff / 3600000;
+    return Number.isFinite(hours) && Math.abs(hours) <= 14 ? hours : null;
+  } catch {
+    return null;
+  }
+}
+
+function resolveStdMeridian(tzRaw, dt = null) {
+  const tz = String(tzRaw ?? "").trim();
+  const low = tz.toLowerCase();
+  if (!low || low === "asia/ho_chi_minh" || low === "asia/saigon" || low === "etc/gmt-7") {
     return VN_CIVIL_MERIDIAN;
   }
-  if (tz === "etc/gmt-8") return 120.0;
-  if (tz === "utc") return 0.0;
-  if (tz === "asia/hong_kong" || tz === "asia/singapore" || tz === "asia/shanghai") return 120.0;
-  if (tz === "asia/tokyo" || tz === "asia/seoul") return 135.0;
-  return VN_CIVIL_MERIDIAN;
+  if (low === "etc/gmt-8") return 120.0;
+  if (low === "utc") return 0.0;
+  if (low === "asia/hong_kong" || low === "asia/singapore" || low === "asia/shanghai") return 120.0;
+  if (low === "asia/tokyo" || low === "asia/seoul") return 135.0;
+  const offsetHours = resolveTzOffsetHours(tz, dt);
+  return offsetHours === null ? null : offsetHours * 15.0;
 }
 
 function resolveLongitude() {
@@ -292,26 +342,32 @@ const solarAlert = computed(() => {
   if (!dt) return null;
   const civilMinutes = dt.hour * 60 + dt.minute;
   const civilBranch = BRANCH_NAMES[branchIndexForMinute(civilMinutes)];
-  const civilDist = Math.abs((((civilMinutes % 120) + 120) % 120) - 60);
   const lonInfo = resolveLongitude();
   const tzRaw = String(props.timezone ?? "").trim();
   const isLegacyGmt8 = tzRaw.toLowerCase() === "etc/gmt-8";
 
   if (!lonInfo) {
-    if (civilDist > SOLAR_BOUNDARY_MINUTES) return null;
-    const baseMsg = `Giờ sinh ${formatHHMM(civilMinutes)} (canh ${civilBranch}) cách mốc đổi canh khoảng ${civilDist} phút.`;
-    const extra = isLegacyGmt8
-      ? " Hồ sơ đang dùng đồng hồ lịch sử cộng thêm 1 giờ, nên bạn càng nên đối chiếu lại."
-      : " Chưa có tỉnh/thành nơi sinh để bù kinh độ Mặt Trời.";
+    const adjustedMinutes = isLegacyGmt8 ? civilMinutes - 60 : civilMinutes;
+    const adjustedBranch = BRANCH_NAMES[branchIndexForMinute(adjustedMinutes)];
+    const adjustedDist = Math.abs((((adjustedMinutes % 120) + 120) % 120) - 60);
+    if (adjustedDist > SOLAR_BOUNDARY_MINUTES) return null;
+    if (isLegacyGmt8) {
+      return {
+        crossed: false,
+        title: "Giờ sinh sát mép đổi canh (±18 phút)",
+        detail: `Giờ ghi trên giấy ${formatHHMM(civilMinutes)} (đồng hồ lịch sử lùi 1 giờ thành ${formatHHMM(adjustedMinutes)}, canh ${adjustedBranch}) chỉ cách mốc đổi canh ${adjustedDist} phút. Bạn nên đối chiếu lại giờ sinh.`,
+      };
+    }
     return {
       crossed: false,
       title: "Giờ sinh sát mép đổi canh (±18 phút)",
-      detail: `${baseMsg}${extra}`,
+      detail: `Giờ sinh ${formatHHMM(civilMinutes)} (canh ${civilBranch}) cách mốc đổi canh khoảng ${adjustedDist} phút. Chưa có tỉnh/thành nơi sinh để bù kinh độ Mặt Trời.`,
     };
   }
 
-  const meridian = resolveStdMeridian(tzRaw);
-  const deltaDeg = ((lonInfo.lon - meridian + 180.0) % 360.0) - 180.0;
+  const meridian = resolveStdMeridian(tzRaw, dt);
+  if (meridian === null) return null;
+  const deltaDeg = ((((lonInfo.lon - meridian + 180.0) % 360.0) + 360.0) % 360.0) - 180.0;
   const offsetMin = Math.round(deltaDeg * 4.0 + equationOfTimeMinutes(dt.year, dt.month, dt.day));
   const solarMinutes = civilMinutes + offsetMin;
   const solarBranch = BRANCH_NAMES[branchIndexForMinute(solarMinutes)];
