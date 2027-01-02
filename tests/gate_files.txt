@@ -56,6 +56,7 @@ tests/test_chart_facts_tu_vi.py
 tests/test_chart_facts_wiring.py
 tests/test_chi_gio_wiki.py
 tests/test_chieu_dom_sage.py
+tests/test_chieu_sau_nhan_qua_0069.py
 tests/test_chronos.py
 tests/test_chu_de_doi_tam.py
 tests/test_collectors_cache.py
