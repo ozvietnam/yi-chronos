@@ -126,8 +126,9 @@ def percentile(values: list[float], pct: float) -> float:
 
 def is_loopback_url(base_url: str) -> bool:
     parsed = urllib.parse.urlparse(base_url)
+    scheme = (parsed.scheme or "").strip().lower()
     host = (parsed.hostname or "").strip().lower()
-    return host in LOOPBACK_HOSTS
+    return scheme in {"http", "https"} and host in LOOPBACK_HOSTS
 
 
 def find_free_port(host: str = DEFAULT_HOST) -> int:

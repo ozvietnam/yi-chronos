@@ -5318,7 +5318,10 @@ def yi_library_restored_books_list(request: Request) -> Response:
     from engine.yi_library.restored_books import get_list_books_response_bytes
 
     is_owner = _is_owner_safe(request)
-    raw = get_list_books_response_bytes(public_only=not is_owner)
+    raw = get_list_books_response_bytes(
+        public_only=not is_owner,
+        sig_ttl_sec=0.0 if is_owner else 5.0,
+    )
     return Response(
         content=raw,
         media_type="application/json",

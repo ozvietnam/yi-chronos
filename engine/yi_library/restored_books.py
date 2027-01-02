@@ -1014,15 +1014,16 @@ def list_books(public_only: bool = False) -> list[dict[str, Any]]:
     if items is None:
         fill_lock = _get_fill_lock(cache_key)
         with fill_lock:
+            sig_now = _dir_tree_signature(root, doc_gg_root)
             with _LIST_BOOKS_LOCK:
                 cached = _LIST_BOOKS_CACHE.get(cache_key)
-                if cached is not None and cached[0] == sig:
+                if cached is not None and cached[0] == sig_now:
                     items = cached[1]
             if items is None:
                 scanned = _scan_books(root)
                 frozen = tuple(scanned)
                 with _LIST_BOOKS_LOCK:
-                    _LIST_BOOKS_CACHE[cache_key] = (sig, frozen)
+                    _LIST_BOOKS_CACHE[cache_key] = (sig_now, frozen)
                 items = frozen
 
     if public_only:
@@ -1033,13 +1034,14 @@ def list_books(public_only: bool = False) -> list[dict[str, Any]]:
 def get_list_books_response_bytes(
     public_only: bool = True,
     *,
-    sig_ttl_sec: float = _LIST_BOOKS_JSON_SIG_TTL_SEC,
+    sig_ttl_sec: float | None = None,
 ) -> bytes:
     """Trả payload JSON UTF-8 đã nhớ đệm cho `/api/library/restored-books/list`.
 
     Bỏ qua bước `jsonable_encoder` + `json.dumps` lặp lại trên ~1 MB dữ liệu danh mục
-    ở mỗi request. Kiểm lại vân tay `(mtime_ns, size)` tối đa mỗi `sig_ttl_sec` giây
-    (HTTP response vốn đã gắn `max-age=300`) để tránh hàng nghìn syscall `stat` đồng thời.
+    ở mỗi request. Với khách (`public_only=True`), mặc định kiểm lại vân tay `(mtime_ns, size)`
+    tối đa mỗi `5s` (HTTP response vốn đã gắn `max-age=300`); với chủ trang
+    (`public_only=False`), mặc định kiểm tức thời (`0s`) để không trả dữ liệu cũ.
     """
     root = _resolve_library_root()
     if not root.exists():
@@ -1054,17 +1056,23 @@ def get_list_books_response_bytes(
             },
             ensure_ascii=False,
             separators=(",", ":"),
+            allow_nan=False,
         ).encode("utf-8")
 
+    effective_ttl = (
+        (_LIST_BOOKS_JSON_SIG_TTL_SEC if public_only else 0.0)
+        if sig_ttl_sec is None
+        else sig_ttl_sec
+    )
     doc_gg_root = _resolve_doc_gg_root()
     base_key = (str(root.resolve()), str(doc_gg_root.resolve()) if doc_gg_root.exists() else "")
     json_key = (base_key[0], base_key[1], bool(public_only))
     now = time.monotonic()
 
-    if sig_ttl_sec > 0:
+    if effective_ttl > 0:
         with _LIST_BOOKS_LOCK:
             cached_json = _LIST_BOOKS_JSON_CACHE.get(json_key)
-            if cached_json is not None and (now - cached_json[0]) < sig_ttl_sec:
+            if cached_json is not None and (now - cached_json[0]) < effective_ttl:
                 return cached_json[2]
 
     sig = _dir_tree_signature(root, doc_gg_root)
@@ -1078,17 +1086,23 @@ def get_list_books_response_bytes(
     fill_lock = _get_fill_lock(base_key)
     with fill_lock:
         now = time.monotonic()
+        if effective_ttl > 0:
+            with _LIST_BOOKS_LOCK:
+                cached_json = _LIST_BOOKS_JSON_CACHE.get(json_key)
+                if cached_json is not None and (now - cached_json[0]) < effective_ttl:
+                    return cached_json[2]
+        sig_now = _dir_tree_signature(root, doc_gg_root)
         with _LIST_BOOKS_LOCK:
             cached_json = _LIST_BOOKS_JSON_CACHE.get(json_key)
-            if cached_json is not None and cached_json[1] == sig:
-                _LIST_BOOKS_JSON_CACHE[json_key] = (now, sig, cached_json[2])
+            if cached_json is not None and cached_json[1] == sig_now:
+                _LIST_BOOKS_JSON_CACHE[json_key] = (now, sig_now, cached_json[2])
                 return cached_json[2]
             cached_items = _LIST_BOOKS_CACHE.get(base_key)
-            items = cached_items[1] if (cached_items is not None and cached_items[0] == sig) else None
+            items = cached_items[1] if (cached_items is not None and cached_items[0] == sig_now) else None
         if items is None:
             items = tuple(_scan_books(root))
             with _LIST_BOOKS_LOCK:
-                _LIST_BOOKS_CACHE[base_key] = (sig, items)
+                _LIST_BOOKS_CACHE[base_key] = (sig_now, items)
         selected = [b for b in items if b["public_domain"]] if public_only else list(items)
         by_category: dict[str, list[dict[str, Any]]] = {}
         total_chars = 0
@@ -1108,9 +1122,10 @@ def get_list_books_response_bytes(
             },
             ensure_ascii=False,
             separators=(",", ":"),
+            allow_nan=False,
         ).encode("utf-8")
         with _LIST_BOOKS_LOCK:
-            _LIST_BOOKS_JSON_CACHE[json_key] = (now, sig, raw)
+            _LIST_BOOKS_JSON_CACHE[json_key] = (now, sig_now, raw)
         return raw
 
 

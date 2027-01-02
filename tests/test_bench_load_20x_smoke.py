@@ -82,6 +82,68 @@ def test_list_books_cache_invalidates_on_edit_and_isolates_callers(temp_library:
     assert len(parsed["categories"]) == 1
 
 
+def test_list_books_http_owner_vs_guest_cache_isolation_and_freshness(
+    temp_library: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    import api.main as api_main
+
+    d_pub = _make_book(
+        temp_library,
+        "sach-pd-iso",
+        {"pages": 10, "public_domain": True, "source_license_spdx": "PUBLIC-DOMAIN"},
+    )
+    _make_book(
+        temp_library,
+        "sach-rieng-iso",
+        {"pages": 5, "public_domain": False},
+    )
+
+    is_owner_flag = {"value": False}
+    monkeypatch.setattr(api_main, "_is_owner_safe", lambda _req: is_owner_flag["value"])
+    client = TestClient(app)
+
+    guest_res = client.get("/api/library/restored-books/list")
+    assert guest_res.status_code == 200
+    assert guest_res.headers.get("cache-control") == "public, max-age=300, stale-while-revalidate=600"
+    guest_body = guest_res.json()
+    assert [b["book_id"] for b in guest_body["books"]] == ["sach-pd-iso"]
+    assert guest_body["books"][0]["total_pages"] == 10
+
+    is_owner_flag["value"] = True
+    owner_res = client.get("/api/library/restored-books/list")
+    assert owner_res.status_code == 200
+    assert owner_res.headers.get("cache-control") == "private, no-store"
+    owner_body = owner_res.json()
+    assert [b["book_id"] for b in owner_body["books"]] == ["sach-pd-iso", "sach-rieng-iso"]
+    assert owner_body["total_pages"] == 15
+
+    # Sửa manifest.json ngay lập tức: owner (sig_ttl_sec=0.0) phải thấy 77 ngay,
+    # còn guest vẫn giữ cache tách biệt (trong TTL 5s).
+    mpath = d_pub / "manifest.json"
+    old_st = mpath.stat()
+    mpath.write_text(
+        json.dumps({"pages": 77, "public_domain": True, "source_license_spdx": "PUBLIC-DOMAIN"}),
+        encoding="utf-8",
+    )
+    os.utime(mpath, ns=(old_st.st_atime_ns, old_st.st_mtime_ns + 1_000_000))
+
+    owner_after = client.get("/api/library/restored-books/list")
+    assert owner_after.status_code == 200
+    assert owner_after.headers.get("cache-control") == "private, no-store"
+    owner_after_body = owner_after.json()
+    assert [b["book_id"] for b in owner_after_body["books"]] == ["sach-pd-iso", "sach-rieng-iso"]
+    assert owner_after_body["books"][0]["total_pages"] == 77
+    assert owner_after_body["total_pages"] == 82
+
+    is_owner_flag["value"] = False
+    guest_cached = client.get("/api/library/restored-books/list")
+    assert guest_cached.status_code == 200
+    guest_cached_body = guest_cached.json()
+    assert [b["book_id"] for b in guest_cached_body["books"]] == ["sach-pd-iso"]
+    assert guest_cached_body["books"][0]["total_pages"] == 10
+
+
 def test_list_books_http_endpoint_keeps_cache_headers() -> None:
     client = TestClient(app)
     res = client.get("/api/library/restored-books/list")
@@ -97,6 +159,8 @@ def test_list_books_http_endpoint_keeps_cache_headers() -> None:
 def test_bench_script_helpers_and_loopback_guard() -> None:
     assert bench.is_loopback_url("http://127.0.0.1:8765") is True
     assert bench.is_loopback_url("http://localhost:8000") is True
+    assert bench.is_loopback_url("ftp://127.0.0.1:8000") is False
+    assert bench.is_loopback_url("file:///localhost") is False
     assert bench.is_loopback_url("https://kinhdich.online") is False
     assert bench.main(["--base-url", "https://kinhdich.online"]) == 2
 
