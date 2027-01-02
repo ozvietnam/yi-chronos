@@ -3,6 +3,7 @@ import { createApp, nextTick } from "vue";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import EastWestBridgeCard from "./EastWestBridgeCard.vue";
+import { PDF_CATALOG } from "./pdfCatalog.js";
 
 describe("EastWestBridgeCard — Đối chiếu Đông – Tây", () => {
   it("chuyển đúng 120 cặp phủ kín 240 bộ sách Đông–Tây, không rò mã máy hay tím AI", async () => {
@@ -788,5 +789,18 @@ describe("EastWestBridgeCard — Đối chiếu Đông – Tây", () => {
 
     app.unmount();
     host.remove();
+  });
+
+  it("bảo vệ quy ước ghép chỉ số PDF_CATALOG[2*i / 2*i+1] cho toàn bộ cặp #8..#120", () => {
+    expect(PDF_CATALOG).toHaveLength(240);
+    const ids = new Set(PDF_CATALOG.map((b) => b.id));
+    expect(ids.size).toBe(240);
+    for (const book of PDF_CATALOG) {
+      expect(book.id).toMatch(/^[a-z0-9-]+$/i);
+    }
+    for (let i = 7; i < 120; i += 1) {
+      expect(PDF_CATALOG[i * 2].tradition).toBe("dong");
+      expect(PDF_CATALOG[i * 2 + 1].tradition).toBe("tay");
+    }
   });
 });
