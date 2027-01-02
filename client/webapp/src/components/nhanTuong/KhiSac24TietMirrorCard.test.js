@@ -35,7 +35,21 @@ describe("KhiSac24TietMirrorCard", () => {
     expect(host.querySelectorAll("li.ksc-contrast-item")).toHaveLength(5);
     expect(host.textContent).toContain("Nhân quả đời sống:");
     expect(host.textContent).toContain("Gốc nhân quả:");
-    expect(host.querySelector("#ksc-contrast-panel")?.textContent).toContain("Yếu tố gây nhiễu:");
+    expect(host.textContent).toContain(analysis.pillars[0].whyRootVi);
+    expect(host.textContent).toContain(analysis.pillars[0].sourceQuoteZh);
+    const contrastPanelText = host.querySelector("#ksc-contrast-panel")?.textContent || "";
+    expect(contrastPanelText).toContain("Yếu tố gây nhiễu:");
+    for (const pair of analysis.contrastPairs) {
+      for (const conf of pair.confounders_vi || []) {
+        expect(contrastPanelText).toContain(conf);
+      }
+    }
+    const renderedText = host.textContent || "";
+    expect(
+      /stress|camera|tiêu hóa|thị giác|dung tích|suy nhược|áp lực thần kinh|mệt mỏi thần kinh|thần kinh|tuần hoàn|hệ thống tự hạ trọng số/i.test(
+        renderedText,
+      ),
+    ).toBe(false);
 
     const btnGuide = host.querySelector("button.ksc-guide-btn");
     btnGuide.click();
@@ -65,6 +79,33 @@ describe("KhiSac24TietMirrorCard", () => {
     expect(host.querySelector("[data-mode-badge]")?.textContent?.trim()).toBe("Đa khung động");
     expect(host.textContent).toContain("/ 100%");
     expect(host.querySelectorAll('[role="progressbar"]')).toHaveLength(5);
+
+    app.unmount();
+    host.remove();
+  });
+
+  it("phản ánh đúng hành vi trạng thái nghỉ khi thiếu ngủ và căng thẳng cao ở chế độ đa khung", async () => {
+    const analysis = analyzeKhiSac24Tiet({
+      mode: KHI_SAC_MODES.DYNAMIC,
+      frameCount: 120,
+      durationMs: 4000,
+      confidence: 0.72,
+      bpmEstimate: 68,
+      sleepHours: 5,
+      stressLevel: 4,
+    });
+
+    const host = document.createElement("div");
+    document.body.appendChild(host);
+    const app = createApp(KhiSac24TietMirrorCard, { analysis });
+    app.mount(host);
+    await nextTick();
+
+    const text = host.textContent || "";
+    expect(text).toContain("gắn trạng thái nghỉ");
+    expect(text).toContain("tự hạ độ tin cậy");
+    expect(text).not.toContain("hệ thống tự hạ trọng số");
+    expect(/stress|camera/i.test(text)).toBe(false);
 
     app.unmount();
     host.remove();
