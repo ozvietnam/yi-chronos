@@ -1869,9 +1869,9 @@ onBeforeUnmount(() => {
   border-color: var(--read-jade-soft, #9ecbb3);
   background: var(--read-surface, #1c1611);
 }
-.nt-plan-step-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; width: 100%; }
+.nt-plan-step-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 6px; width: 100%; }
 .nt-plan-slot { font-size: calc(0.78rem * var(--reading-scale, 1)); font-weight: 700; color: var(--read-jade-soft, #9ecbb3); text-transform: uppercase; }
-.nt-plan-check { font-size: calc(0.75rem * var(--reading-scale, 1)); color: var(--read-text-dim, #bfa98b); white-space: nowrap; }
+.nt-plan-check { font-size: calc(0.75rem * var(--reading-scale, 1)); color: var(--read-text-dim, #bfa98b); overflow-wrap: anywhere; }
 .nt-plan-step.is-done .nt-plan-check { color: var(--read-han, #e8be5a); font-weight: 600; }
 .nt-plan-step p { margin: 0; font-size: calc(0.84rem * var(--reading-scale, 1)); line-height: 1.4; }
 .nt-plan-extra { margin-top: 6px; color: var(--read-text-soft, #e0d2bc); }

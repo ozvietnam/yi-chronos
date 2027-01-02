@@ -319,7 +319,10 @@ function handleReopen() {
   color: var(--read-text);
   font-size: calc(0.76rem * var(--reading-scale, 1));
   font-weight: 600;
-  white-space: nowrap;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  line-height: 1.3;
 }
 .tkg-card.is-vermilion .tkg-battery-pill {
   border-color: var(--read-vermilion);
