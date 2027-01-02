@@ -1,3 +1,6 @@
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createApp, h, nextTick } from "vue";
 import { batTuSucKhoeSau, dongYCauNoiSucKhoe, dongYFull } from "../lib/api";
@@ -437,5 +440,26 @@ describe("nguHanhHinhTuong & HealthPanel (0054)", () => {
     expect(items[0].querySelector(".hp-tag")?.textContent?.trim()).toBe("hành thủy");
     expect(items[1].textContent).toContain("đầu gối — hành mộc + thủy");
     expect(items[1].querySelector(".hp-tag")?.textContent?.trim()).toBe("hành mộc + thủy");
+  });
+
+  it("Ca 410: không còn rule font-size < 12px (px/rem) trong <style> của HealthPanel.vue", () => {
+    const vuePath = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "HealthPanel.vue");
+    const src = fs.readFileSync(vuePath, "utf8");
+    const styleMatch = src.match(/<style[^>]*>([\s\S]*?)<\/style>/i);
+    expect(styleMatch).not.toBeNull();
+    const style = styleMatch[1];
+    const decls = [...style.matchAll(/font-size\s*:\s*([^;}\n]+)/gi)];
+    expect(decls.length).toBeGreaterThan(0);
+    const sub12 = [];
+    for (const m of decls) {
+      const raw = m[1].replace(/\s*!important\s*/gi, "").trim();
+      const plain = raw.match(/^([0-9]*\.?[0-9]+)\s*(px|rem)$/i);
+      const scaled = raw.match(/^calc\(\s*([0-9]*\.?[0-9]+)\s*(px|rem)\s*\*\s*var\([^)]+\)\s*\)$/i);
+      const mm = plain || scaled;
+      if (!mm) continue;
+      const px = mm[2].toLowerCase() === "px" ? Number(mm[1]) : Number(mm[1]) * 16;
+      if (px < 12) sub12.push(raw);
+    }
+    expect(sub12).toEqual([]);
   });
 });
