@@ -74,6 +74,7 @@ def test_0062_thanso_cast_minor_and_groups_vi() -> None:
     assert r_plain.status_code == 200, r_plain.text
     d_plain = r_plain.json()
     assert d_plain["extended"]["minor"] is None
+    assert d_plain["extended"]["inclusion_table"]["name_vi"] == "Bảng Bao Hàm"
     assert d_plain["extended"]["planes_of_expression"]["groups"]["grounded"]["name_vi"] == "Vững chắc"
     assert d_plain["extended"]["planes_of_expression"]["groups"]["vacillating"]["name_vi"] == "Dao động"
     assert d_plain["extended"]["planes_of_expression"]["groups"]["creative"]["name_vi"] == "Sáng tạo"

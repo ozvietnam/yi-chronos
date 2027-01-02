@@ -21,6 +21,7 @@ from .constants import (
     CUNG_DIRECTION,
     CUNG_NGU_HANH,
     CUNG_VN,
+    EXTRA_TINH_VN,
     MON_NGU_HANH,
     MON_VN,
     TAM_KY_FULL_NAME,
@@ -1030,18 +1031,6 @@ _EXTRA_THAN_VN = {
     "風雲": "Phong Vân",
 }
 
-_EXTRA_TINH_VN = {
-    "咸池": "Hàm Trì",
-    "天乙": "Thiên Ất",
-    "天符": "Thiên Phù",
-    "太乙": "Thái Ất",
-    "太陰": "Thái Âm",
-    "招搖": "Chiêu Dao",
-    "攝提": "Nhiếp Đề",
-    "軒轅": "Hiên Viên",
-    "青龍": "Thanh Long",
-}
-
 _MON_CUNG_PLAIN_2027 = {
     "tỷ hòa": "giữ nhịp đều",
     "môn sinh cung": "dễ tạo thiện cảm",
@@ -1144,12 +1133,12 @@ def _resolve_tinh_vn(tinh_zh, tinh_vn="") -> str:
     vn = _strip_empty_or_none_text(tinh_vn)
     if zh in TINH_VN:
         return TINH_VN[zh]
-    if zh in _EXTRA_TINH_VN:
-        return _EXTRA_TINH_VN[zh]
+    if zh in EXTRA_TINH_VN:
+        return EXTRA_TINH_VN[zh]
     if vn in TINH_VN:
         return TINH_VN[vn]
-    if vn in _EXTRA_TINH_VN:
-        return _EXTRA_TINH_VN[vn]
+    if vn in EXTRA_TINH_VN:
+        return EXTRA_TINH_VN[vn]
     return vn
 
 

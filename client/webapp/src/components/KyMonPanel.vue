@@ -881,6 +881,32 @@ const triSuHinhTuong = computed(() => {
   return Array.isArray(pair) && pair.length ? layHinhTuongMon(pair[0]) : null;
 });
 
+const heroMetaParts = computed(() => {
+  const st = state.value;
+  if (!st) return [];
+  const tietKhi = cleanText(st.tiet_khi_vn);
+  const bc = asPlainObj(st.bai_cuc);
+  const duongAm = cleanText(bc?.duong_am);
+  const cucSo = scalarText(bc?.cuc_so);
+  const nguyen = cleanText(bc?.nguyen);
+  const methodLabel = KY_MON_METHOD_LABELS[cleanText(st.method)] || "";
+  const items = [];
+  if (tietKhi) items.push({ kind: "tietKhi", text: tietKhi });
+  if (cucSo) {
+    const cucBase = [duongAm, cucSo].filter(Boolean).join(" ");
+    items.push({ kind: "cuc", text: nguyen ? `${cucBase} — ${nguyen}` : cucBase });
+  } else if (duongAm || nguyen) {
+    items.push({ kind: "cuc", text: [duongAm, nguyen].filter(Boolean).join(" — ") });
+    if (methodLabel && !nguyen) items.push({ kind: "method", text: methodLabel });
+  } else {
+    const fallback = methodLabel || cleanText(bc?.raw_zh);
+    if (fallback) items.push({ kind: "cuc", text: fallback });
+  }
+  const tuTru = formatTuTruVi(st);
+  if (tuTru) items.push({ kind: "tuTru", text: tuTru });
+  return items;
+});
+
 function formatMonCung(pair) {
   const [mon, cung] = Array.isArray(pair) ? pair : [];
   const parts = [];
@@ -1190,10 +1216,14 @@ const catHungClass = (label) => {
         <h3 class="km-hero-title">
           🎯 Bàn này nói gì cho việc <span class="km-hero-task">"{{ state.task_analysis.task_label }}"</span>?
         </h3>
-        <p class="km-hero-meta">
-          🕐 <strong>{{ state.tiet_khi_vn }}</strong>
-          · {{ state.bai_cuc?.duong_am }} {{ state.bai_cuc?.cuc_so }} — {{ state.bai_cuc?.nguyen }}
-          · Tứ trụ <span class="mono">{{ formatTuTruVi(state) }}</span>
+        <p v-if="heroMetaParts.length" class="km-hero-meta">
+          🕐
+          <template v-for="(part, idx) in heroMetaParts" :key="part.kind">
+            <template v-if="idx > 0"> · </template>
+            <strong v-if="part.kind === 'tietKhi'">{{ part.text }}</strong>
+            <template v-else-if="part.kind === 'tuTru'">Tứ trụ <span class="mono">{{ part.text }}</span></template>
+            <template v-else>{{ part.text }}</template>
+          </template>
         </p>
 
         <div v-if="state.task_analysis.huong_tot.length" class="km-hero-section km-hero-tot">
@@ -1247,10 +1277,14 @@ const catHungClass = (label) => {
       <!-- 🌌 Quan sát chung — chỉ hiển thị khi chưa chọn việc cụ thể -->
       <div v-else class="km-hero km-hero-quan-sat">
         <h3 class="km-hero-title">🌌 Bàn này — Quan sát chung</h3>
-        <p class="km-hero-meta">
-          🕐 <strong>{{ state.tiet_khi_vn }}</strong>
-          · {{ state.bai_cuc?.duong_am }} {{ state.bai_cuc?.cuc_so }} — {{ state.bai_cuc?.nguyen }}
-          · Tứ trụ <span class="mono">{{ formatTuTruVi(state) }}</span>
+        <p v-if="heroMetaParts.length" class="km-hero-meta">
+          🕐
+          <template v-for="(part, idx) in heroMetaParts" :key="part.kind">
+            <template v-if="idx > 0"> · </template>
+            <strong v-if="part.kind === 'tietKhi'">{{ part.text }}</strong>
+            <template v-else-if="part.kind === 'tuTru'">Tứ trụ <span class="mono">{{ part.text }}</span></template>
+            <template v-else>{{ part.text }}</template>
+          </template>
         </p>
         <p class="km-hero-empty">
           <em>Chọn "Việc muốn quan sát" ở biểu mẫu phía trên và lập lại quẻ để xem 3 hướng tốt nhất / hướng tránh cho việc cụ thể.</em>

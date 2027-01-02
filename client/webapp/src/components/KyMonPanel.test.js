@@ -684,3 +684,75 @@ it("bàn Âm Cục có đủ biểu tượng cho Bạch Hổ và Huyền Vũ", a
   expect(bhIcon?.getAttribute("src")).toContain("05-cau-tran.webp");
   expect(hvIcon?.getAttribute("src")).toContain("06-chu-tuoc.webp");
 });
+
+it("bàn ngày gpan và bàn thiếu nguyên không in dấu '—' hay '·' trơ trong .km-hero-meta", async () => {
+  let payload = {
+    ky_mon_state: {
+      method: "gpan",
+      bai_cuc_zh: "陽遁壬辰日",
+      bai_cuc: { raw_zh: "陽遁壬辰日", duong_am: "Dương Cục" },
+      tinh: [],
+      mon: [],
+      than: [],
+      cach_cuc_detected: [],
+    },
+  };
+  vi.stubGlobal("fetch", vi.fn((url) => {
+    if (String(url) === "/api/ky-mon/cast") return tra(payload);
+    return tra({});
+  }));
+  await dung();
+
+  // gpan không chọn task cụ thể (v-else)
+  await lap();
+  let meta = host.querySelector(".km-hero-meta")?.textContent.trim() || "";
+  expect(meta).toContain("Dương Cục · Kim Hàm Ngọc Kính (bàn ngày tham chiếu)");
+  expect(meta).not.toContain("—");
+  expect(meta).not.toMatch(/·\s*$/);
+  expect(meta).not.toMatch(/·\s*·/);
+  expect(meta).not.toMatch(/undefined|null|Tứ trụ/);
+
+  // gpan có task_analysis (v-if)
+  payload = {
+    ky_mon_state: {
+      method: "gpan",
+      bai_cuc_zh: "陽遁壬辰日",
+      bai_cuc: { raw_zh: "陽遁壬辰日", duong_am: "Dương Cục" },
+      task_analysis: {
+        task_label: "Xuất hành",
+        huong_tot: [],
+        huong_tranh: [],
+        cach_cuc_relevant: [],
+        note: "Tham khảo.",
+      },
+      tinh: [],
+      mon: [],
+      than: [],
+      cach_cuc_detected: [],
+    },
+  };
+  await lap();
+  meta = host.querySelector(".km-hero-meta")?.textContent.trim() || "";
+  expect(meta).toContain("Dương Cục · Kim Hàm Ngọc Kính (bàn ngày tham chiếu)");
+  expect(meta).not.toContain("—");
+  expect(meta).not.toMatch(/·\s*$/);
+  expect(meta).not.toMatch(/·\s*·/);
+
+  // Bàn giờ có cuc_so nhưng thiếu nguyên và thiếu tứ trụ
+  payload = {
+    ky_mon_state: {
+      method: "chabu",
+      tiet_khi_vn: "Đông Chí",
+      bai_cuc: { duong_am: "Dương Cục", cuc_so: 1 },
+      tinh: [],
+      mon: [],
+      than: [],
+      cach_cuc_detected: [],
+    },
+  };
+  await lap();
+  meta = host.querySelector(".km-hero-meta")?.textContent.trim() || "";
+  expect(meta).toContain("Đông Chí · Dương Cục 1");
+  expect(meta).not.toContain("—");
+  expect(meta).not.toMatch(/·\s*$/);
+});

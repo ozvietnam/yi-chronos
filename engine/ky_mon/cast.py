@@ -19,6 +19,7 @@ from .constants import (
     CUNG_DIRECTION,
     CUNG_NGU_HANH,
     CUNG_VN,
+    EXTRA_TINH_VN,
     LUC_NGHI,
     MON_CAT_HUNG,
     MON_NGU_HANH,
@@ -179,6 +180,11 @@ def cast(
 
 def _format_gpan(raw: dict, year: int, month: int, day: int, hour: int, minute: int) -> dict:
     """Format Golden Mirror daily chart output."""
+    tinh_cells = _translate_cung_map(raw.get("星", {}), "tinh")
+    for cell in tinh_cells:
+        tinh_zh = cell.get("tinh_zh", "")
+        if cell.get("tinh_vn") == tinh_zh and tinh_zh in EXTRA_TINH_VN:
+            cell["tinh_vn"] = EXTRA_TINH_VN[tinh_zh]
     return {
         "method": "gpan",
         "phuong_phap_zh": "金函玉鏡 (Kim Hàm Ngọc Kính)",
@@ -186,7 +192,7 @@ def _format_gpan(raw: dict, year: int, month: int, day: int, hour: int, minute: 
         "bai_cuc_zh": raw.get("局", ""),
         "bai_cuc": _parse_cuc(raw.get("局", "")),
         "hac_than": raw.get("鶴神", ""),
-        "tinh": _translate_cung_map(raw.get("星", {}), "tinh"),
+        "tinh": tinh_cells,
         "mon": _translate_cung_map(raw.get("門", {}), "mon"),
         "than": _translate_cung_map(raw.get("神", {}), "than"),
         "paradigm_note": (

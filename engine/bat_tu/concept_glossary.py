@@ -91,13 +91,13 @@ GLOSSARY: dict[str, ConceptDef] = {
     "thiên_ấn": ConceptDef(
         key="thiên_ấn",
         ten_han_viet="Thiên Ấn (Kiêu Thần)",
-        chu_han="偏印 / 枭神",
+        chu_han="偏印 / 梟神",
         nghia_co_ban=(
             "Nhóm khí sinh trợ Nhật chủ, cùng cực âm-dương nên mang sắc thái độc đáo và trực giác nhạy. "
             "Khi quá vượng gặp Thực Thần dễ kìm nhịp thể hiện ra ngoài (sách cổ gọi là Kiêu Thần)."
         ),
         han_viet_explained=(
-            "**Thiên (偏)** = nghiêng lệch, khác lối chính. **Kiêu (枭)** = cách gọi cổ cho thế kìm nén "
+            "**Thiên (偏)** = nghiêng lệch, khác lối chính. **Kiêu (梟)** = cách gọi cổ cho thế kìm nén "
             "Thực Thần; đọc hiện đại là tư duy ngách cần kênh thực hành rõ."
         ),
         trich_sach=[
@@ -136,12 +136,12 @@ GLOSSARY: dict[str, ConceptDef] = {
     "kiếp_tài": ConceptDef(
         key="kiếp_tài",
         ten_han_viet="Kiếp Tài",
-        chu_han="劫财",
+        chu_han="劫財",
         nghia_co_ban=(
             "Nhóm khí đồng hành Nhật chủ nhưng khác cực âm-dương. "
             "Đại diện cho tinh thần cạnh tranh và chia sẻ nguồn lực — giúp đỡ khi cần nhưng đòi hỏi ranh giới tài chính rõ."
         ),
-        han_viet_explained="**Kiếp (劫)** = tranh đoạt, chia sẻ. **Tài (财)** = nguồn lực, tiền của.",
+        han_viet_explained="**Kiếp (劫)** = tranh đoạt, chia sẻ. **Tài (財)** = nguồn lực, tiền của.",
         trich_sach=[
             {
                 "sach": "Tư liệu nghiên cứu Tứ Trụ (đối chiếu cổ điển)",
@@ -159,12 +159,12 @@ GLOSSARY: dict[str, ConceptDef] = {
     "quan_sát": ConceptDef(
         key="quan_sát",
         ten_han_viet="Quan Sát",
-        chu_han="官杀",
+        chu_han="官殺",
         nghia_co_ban=(
             "Nhóm khí đặt ranh và tạo áp lực cho Nhật chủ: Chính Quan (kỷ luật, chuẩn mực rõ ràng) + "
             "Thất Sát (thử thách cường độ cao, thúc đẩy xoay xở nhanh). Nhật chủ đủ lực thì rèn bản lĩnh, yếu thì cần giảm tải."
         ),
-        han_viet_explained="**Quan (官)** = vai trò, quy chuẩn. **Sát (杀)** = áp lực sắc, sức ép mạnh.",
+        han_viet_explained="**Quan (官)** = vai trò, quy chuẩn. **Sát (殺)** = áp lực sắc, sức ép mạnh.",
         trich_sach=[
             {
                 "sach": "Trích Thiên Tủy bình chú",
@@ -181,12 +181,12 @@ GLOSSARY: dict[str, ConceptDef] = {
     "tài": ConceptDef(
         key="tài",
         ten_han_viet="Tài",
-        chu_han="财",
+        chu_han="財",
         nghia_co_ban=(
             "Nhóm khí Nhật chủ quản lý và điều phối: Chính Tài (dòng thu ổn định, kế hoạch rõ) + "
             "Thiên Tài (cơ hội linh hoạt, nguồn thu biến động). Cần nội lực vững để giữ nhịp cân bằng."
         ),
-        han_viet_explained="**Tài (财)** = tài nguyên, giá trị vật chất và thời gian cần quản lý.",
+        han_viet_explained="**Tài (財)** = tài nguyên, giá trị vật chất và thời gian cần quản lý.",
         trich_sach=[
             {
                 "sach": "Trích Thiên Tủy bình chú",
@@ -203,13 +203,13 @@ GLOSSARY: dict[str, ConceptDef] = {
     "thực_thương": ConceptDef(
         key="thực_thương",
         ten_han_viet="Thực Thương",
-        chu_han="食伤",
+        chu_han="食傷",
         nghia_co_ban=(
             "Nhóm thần Nhật chủ SINH RA: Thực Thần (con cái dịu) + "
             "Thương Quan (sáng tạo, phát tiết mạnh). Tiết khí ra ngoài."
         ),
         han_viet_explained=(
-            "**Thực (食)** = ăn, dưỡng. **Thương (伤)** = thương tổn — vì khắc Quan."
+            "**Thực (食)** = ăn, dưỡng. **Thương (傷)** = thương tổn — vì khắc Quan."
         ),
         trich_sach=[
             {
@@ -227,12 +227,12 @@ GLOSSARY: dict[str, ConceptDef] = {
     "hư_phù": ConceptDef(
         key="hư_phù",
         ten_han_viet="Hư Phù",
-        chu_han="虚浮",
+        chu_han="虛浮",
         nghia_co_ban=(
             "Nhật chủ 'có vẻ' mạnh trên Thiên Can nhưng ít gốc nâng đỡ trong Địa Chi. "
             "Khí chưa bám rễ, dễ mỏi khi áp lực dồn mạnh. Trái với THÔNG CĂN."
         ),
-        han_viet_explained="**Hư (虚)** = rỗng. **Phù (浮)** = nổi, không có rễ.",
+        han_viet_explained="**Hư (虛)** = rỗng. **Phù (浮)** = nổi, không có rễ.",
         trich_sach=[
             {
                 "sach": "Trích Thiên Tủy bình chú",
@@ -266,12 +266,12 @@ GLOSSARY: dict[str, ConceptDef] = {
     "lâm_quan": ConceptDef(
         key="lâm_quan",
         ten_han_viet="Lâm Quan",
-        chu_han="临官",
+        chu_han="臨官",
         nghia_co_ban=(
             "Giai đoạn trong vòng 12 Trường Sinh khi năng lượng của Can bước vào độ chín vững, "
             "đủ lực gánh việc đều đặn. Còn gọi là LỘC."
         ),
-        han_viet_explained="**Lâm (临)** = bước tới. **Quan (官)** = vai trò vững — cách gọi cổ chỉ lúc khí đủ độ chín.",
+        han_viet_explained="**Lâm (臨)** = bước tới. **Quan (官)** = vai trò vững — cách gọi cổ chỉ lúc khí đủ độ chín.",
         trich_sach=[
             {
                 "sach": "Dự báo theo Tử Bình",
@@ -374,12 +374,12 @@ GLOSSARY: dict[str, ConceptDef] = {
     "tiết_khí": ConceptDef(
         key="tiết_khí",
         ten_han_viet="Tiết Khí",
-        chu_han="泄气",
+        chu_han="泄氣",
         nghia_co_ban=(
             "Khi Nhật chủ vượng quá → cần xả khí qua Thực Thương "
             "(con cháu sinh ra) hoặc Tài (Tôi khắc)."
         ),
-        han_viet_explained="**Tiết (泄)** = xả. **Khí (气)** = năng lượng.",
+        han_viet_explained="**Tiết (泄)** = xả. **Khí (氣)** = năng lượng.",
         related_concepts=["thực_thương", "tài", "phù_ức"],
     ),
 
@@ -400,14 +400,14 @@ GLOSSARY: dict[str, ConceptDef] = {
     "12_trường_sinh": ConceptDef(
         key="12_trường_sinh",
         ten_han_viet="12 Trường Sinh",
-        chu_han="十二长生",
+        chu_han="十二長生",
         nghia_co_ban=(
             "12 giai đoạn vòng đời khí của Thiên Can theo Địa Chi: "
             "Trường Sinh → Mộc Dục → Quan Đới → Lâm Quan → Đế Vượng → Suy → "
             "Bệnh → Tử → Mộ → Tuyệt → Thai → Dưỡng."
         ),
         han_viet_explained=(
-            "**Trường Sinh (长生)** = sinh ra. **Đế Vượng** = đỉnh cao. **Tuyệt** = mất."
+            "**Trường Sinh (長生)** = sinh ra. **Đế Vượng** = đỉnh cao. **Tuyệt** = mất."
         ),
         trich_sach=[
             {
@@ -446,12 +446,12 @@ GLOSSARY: dict[str, ConceptDef] = {
     "thông_quan": ConceptDef(
         key="thông_quan",
         ten_han_viet="Thông Quan",
-        chu_han="通关",
+        chu_han="通關",
         nghia_co_ban=(
             "Khi 2 thần xung đột, thần thứ 3 đứng giữa hòa giải. "
             "Vd Tài Quan xung Ấn Tỷ → Ấn-Tỷ giữa hòa."
         ),
-        han_viet_explained="**Thông (通)** = thông. **Quan (关)** = cửa ải.",
+        han_viet_explained="**Thông (通)** = thông. **Quan (關)** = cửa ải.",
         related_concepts=["xung_khắc"],
     ),
 
@@ -470,7 +470,7 @@ GLOSSARY: dict[str, ConceptDef] = {
     "thiên_nguyên_khí": ConceptDef(
         key="thiên_nguyên_khí",
         ten_han_viet="Thiên Nguyên Khí",
-        chu_han="天元气",
+        chu_han="天元氣",
         nghia_co_ban=(
             "Khí gốc trời ban — bẩm sinh không đổi. Trong Hà Lạc = quẻ Tiên Thiên + Niên Mệnh."
         ),
@@ -534,12 +534,12 @@ GLOSSARY: dict[str, ConceptDef] = {
     "dư_khí": ConceptDef(
         key="dư_khí",
         ten_han_viet="Dư Khí",
-        chu_han="余气",
+        chu_han="餘氣",
         nghia_co_ban=(
             "Chi mang chút khí còn sót lại của Can mùa trước. Bính Đinh gặp Mùi, "
             "Giáp Ất gặp Thìn, Canh Tân gặp Tuất, Nhâm Quý gặp Sửu. Khí mỏng nhưng có."
         ),
-        han_viet_explained="**Dư (余)** = còn lại. **Khí (气)** = năng lượng — khí còn sót sau mùa.",
+        han_viet_explained="**Dư (餘)** = còn lại. **Khí (氣)** = năng lượng — khí còn sót sau mùa.",
         trich_sach=[
             {
                 "sach": "Trích Thiên Tủy bình chú",
@@ -557,7 +557,7 @@ GLOSSARY: dict[str, ConceptDef] = {
     "vượng_suy_điên_đảo": ConceptDef(
         key="vượng_suy_điên_đảo",
         ten_han_viet="Vượng Suy Điên Đảo (20 lý lẽ)",
-        chu_han="旺衰颠倒",
+        chu_han="旺衰顛倒",
         nghia_co_ban=(
             "Nguyên lý cốt lõi: cực vượng/cực suy KHÔNG cùng quy tắc với vượng/suy thường. "
             "20 lý lẽ: Mộc thái vượng tựa Kim → cần Hỏa rèn; Mộc cực vượng tựa Hỏa → "
@@ -565,7 +565,7 @@ GLOSSARY: dict[str, ConceptDef] = {
             "Đảo ngược quy ước thường — vì cực đoan thì chuyển hóa thành hành đối nghịch."
         ),
         han_viet_explained=(
-            "**Điên (颠)** = lộn. **Đảo (倒)** = ngược. Lý lẽ Ngũ Hành ngược lại bình thường."
+            "**Điên (顛)** = lộn. **Đảo (倒)** = ngược. Lý lẽ Ngũ Hành ngược lại bình thường."
         ),
         trich_sach=[
             {
@@ -587,13 +587,13 @@ GLOSSARY: dict[str, ConceptDef] = {
     "tòng_cách": ConceptDef(
         key="tòng_cách",
         ten_han_viet="Tòng Cách",
-        chu_han="从格",
+        chu_han="從格",
         nghia_co_ban=(
             "Khi Nhật chủ quá yếu KHÔNG thể phù lên → đành 'tòng theo' khí trội áp đảo. "
             "4 loại chính: Tòng Tài, Tòng Sát, Tòng Vượng, Tòng Cường. "
             "Nguyên tắc đảo: không hỗ trợ Nhật chủ nữa mà thuận theo cường thần."
         ),
-        han_viet_explained="**Tòng (从)** = theo, thuận. **Cách (格)** = cách cục.",
+        han_viet_explained="**Tòng (從)** = theo, thuận. **Cách (格)** = cách cục.",
         trich_sach=[
             {
                 "sach": "Trích Thiên Tủy bình chú (ví dụ 103)",
@@ -610,7 +610,7 @@ GLOSSARY: dict[str, ConceptDef] = {
     "tòng_tài": ConceptDef(
         key="tòng_tài",
         ten_han_viet="Tòng Tài",
-        chu_han="从财",
+        chu_han="從財",
         nghia_co_ban=(
             "Nhật chủ vô căn + Tài cực vượng (lộ trên Can) → tòng theo Tài. "
             "Dụng thần: Thực Thương + Tài. Giai đoạn thuận nhịp: Tài + Thực Thương. "
@@ -633,7 +633,7 @@ GLOSSARY: dict[str, ConceptDef] = {
     "tòng_sát": ConceptDef(
         key="tòng_sát",
         ten_han_viet="Tòng Sát",
-        chu_han="从杀",
+        chu_han="從殺",
         nghia_co_ban=(
             "Nhật chủ cô yếu vô căn + Quan Sát cực vượng → tòng theo Sát. "
             "Dụng thần: Tài + Quan Sát. Cần tiết chế: Ấn (vì kéo ngược dòng thuận khi Nhật chủ đang đi theo lực áp lực chính)."
@@ -654,7 +654,7 @@ GLOSSARY: dict[str, ConceptDef] = {
     "tòng_vượng": ConceptDef(
         key="tòng_vượng",
         ten_han_viet="Tòng Vượng",
-        chu_han="从旺",
+        chu_han="從旺",
         nghia_co_ban=(
             "Nhật chủ + Tỷ Kiếp đều vượng, không có Tài Quan chế → tòng theo khí vượng. "
             "Dụng thần: Tỷ Kiếp + Thực Thương. Kỵ: Tài Quan (vì chống cường thần)."
@@ -675,7 +675,7 @@ GLOSSARY: dict[str, ConceptDef] = {
     "tòng_cường": ConceptDef(
         key="tòng_cường",
         ten_han_viet="Tòng Cường",
-        chu_han="从强",
+        chu_han="從強",
         nghia_co_ban=(
             "Ấn + Kiếp đều vượng (nền nâng đỡ + lực đồng hành đều mạnh) → tòng theo cường thần. "
             "Dụng thần: Ấn + Tỷ Kiếp. Cần tiết chế: Thực Thương + Tài Quan."
@@ -721,14 +721,14 @@ GLOSSARY: dict[str, ConceptDef] = {
     "bệnh_thuốc": ConceptDef(
         key="bệnh_thuốc",
         ten_han_viet="Bệnh-Thuốc",
-        chu_han="病药",
+        chu_han="病藥",
         nghia_co_ban=(
             "Nguyên lý cốt lõi: 'Hữu bệnh phương vi quý, vô thương bát thị kỳ' — "
             "có điểm lệch rõ và có yếu tố điều tiết đi kèm thì dễ đọc cấu trúc cân bằng hơn. "
             "Lá số có khuyết nhưng có yếu tố điều tiết được → dễ lập lại cân bằng "
             "(cách ví von 'bệnh–thuốc' chỉ mô tả cấu trúc ngũ hành, không phải chẩn đoán y khoa)."
         ),
-        han_viet_explained="**Bệnh (病)** = điểm lệch/khuyết. **Thuốc (药)** = yếu tố điều tiết (ẩn dụ cấu trúc, không phải y khoa).",
+        han_viet_explained="**Bệnh (病)** = điểm lệch/khuyết. **Thuốc (藥)** = yếu tố điều tiết (ẩn dụ cấu trúc, không phải y khoa).",
         trich_sach=[
             {
                 "sach": "Trích Thiên Tủy chương 18",
@@ -771,7 +771,7 @@ GLOSSARY: dict[str, ConceptDef] = {
     "vượng_cực_không_thể_tốn": ConceptDef(
         key="vượng_cực_không_thể_tốn",
         ten_han_viet="Vượng Cực Không Thể Tốn",
-        chu_han="旺极不可损",
+        chu_han="旺極不可損",
         nghia_co_ban=(
             "Khi khí 1 hành CỰC vượng → KHÔNG được chế (tốn) ngược lại. "
             "Đảo lại: phải tòng theo (Tòng Vượng/Tòng Cường). "
@@ -793,7 +793,7 @@ GLOSSARY: dict[str, ConceptDef] = {
     "đức_năng_thắng_số": ConceptDef(
         key="đức_năng_thắng_số",
         ten_han_viet="Đức Năng Thắng Số",
-        chu_han="德能胜数",
+        chu_han="德能勝數",
         nghia_co_ban=(
             "Đức + hành động của con người CÓ THỂ thắng được số mệnh. "
             "Nguyên lý cốt lõi — số chỉ là XÁC SUẤT, không phải định mệnh."

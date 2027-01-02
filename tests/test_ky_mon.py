@@ -89,10 +89,18 @@ def test_engine_methods():
         assert r["tu_tru_zh"]  # has 4 pillars
 
     # gpan (Golden Mirror daily) — khác output structure
+    import re
+    from engine.ky_mon.constants import EXTRA_TINH_VN
+    from engine.ky_mon.personal_reading import _resolve_tinh_vn
+
     rg = cast(1988, 6, 5, 23, 30, method="gpan")
     assert rg["method"] == "gpan"
     assert "tinh" in rg
     assert "mon" in rg
+    assert len(rg["tinh"]) == 9
+    assert all(not re.search(r"[\u4e00-\u9fff]", c["tinh_vn"]) for c in rg["tinh"]), rg["tinh"]
+    assert {c["tinh_vn"] for c in rg["tinh"]} == set(EXTRA_TINH_VN.values())
+    assert all(_resolve_tinh_vn(zh) == vn for zh, vn in EXTRA_TINH_VN.items())
 
 
 def test_wiki_categories():
