@@ -16,7 +16,7 @@ const PUBLIC_DOMAIN_RE = /PUBLIC[-_\s]+DOMAIN/gi;
 const MAX_BOOK_CHARS = 12000;
 const MAX_BOOK_BLOCKS = 32;
 const MAX_MONO_CLAIMS = 6;
-const SAFE_ID_DISALLOW_RE = /[/\\\0]|\.\./;
+const SAFE_ID_DISALLOW_RE = /[/\\\u0000-\u001f\u007f]|\.\./;
 
 modalUidCounter += 1;
 const titleId = `bsm-title-${modalUidCounter}`;
@@ -74,11 +74,18 @@ function splitBoldInline(text) {
   return parts.length ? parts : [{ bold: false, text: src }];
 }
 
+function sanitizeMarkdownPreservingLines(raw) {
+  return String(raw || "")
+    .replace(/\r\n?/g, "\n")
+    .replace(/PUBLIC[-_\t ]+DOMAIN/gi, "cổ thư phạm vi công cộng")
+    .trim();
+}
+
 function parseMarkdownPreview(rawMd) {
-  const full = sanitizeLabel(rawMd);
+  const full = sanitizeMarkdownPreservingLines(rawMd);
   if (!full) return { blocks: [], truncated: false };
   const wasCharCut = full.length > MAX_BOOK_CHARS;
-  const lines = full.slice(0, MAX_BOOK_CHARS).split(/\r?\n/);
+  const lines = full.slice(0, MAX_BOOK_CHARS).split("\n");
   const blocks = [];
   let i = 0;
   let wasBlockCut = false;
@@ -88,7 +95,7 @@ function parseMarkdownPreview(rawMd) {
       wasBlockCut = true;
       break;
     }
-    const line = lines[i].trim();
+    const line = lines[i].replace(/[ \t]{2,}/g, " ").trim();
     if (!line || line.startsWith("<!--") || /^\|?[\s:|-]+\|?$/.test(line)) {
       i += 1;
       continue;

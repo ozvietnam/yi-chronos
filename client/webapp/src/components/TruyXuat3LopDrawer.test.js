@@ -111,7 +111,7 @@ describe("TruyXuat3LopDrawer & BookSourceModal (ADR-0059)", () => {
           subject_label: "Bát Tự",
           public_domain: true,
           source_license_spdx: "PUBLIC_DOMAIN",
-          content_md: "## Chương 1\n\nNội dung **quan trọng** <script>alert(1)</script>\n\n> Trích yếu đầu sách.",
+          content_md: "## Chương 1\n\nNội dung **quan trọng** <script>alert(1)</script>\n\n> Trích yếu đầu sách.\n\n- Mục kiểm chứng thứ nhất",
         }),
       });
     });
@@ -155,8 +155,14 @@ describe("TruyXuat3LopDrawer & BookSourceModal (ADR-0059)", () => {
       expect.objectContaining({ method: "GET" }),
     );
     dialog = document.body.querySelector('[role="dialog"][aria-modal="true"]');
-    expect(dialog.textContent).toContain("Chương 1");
-    expect(dialog.querySelector("strong").textContent).toBe("quan trọng");
+    const mdRoot = dialog.querySelector(".bsm-md");
+    expect(mdRoot).not.toBeNull();
+    expect(mdRoot.querySelector("h3")?.textContent).toContain("Chương 1");
+    expect(mdRoot.querySelector("blockquote")?.textContent).toContain("Trích yếu đầu sách.");
+    expect(mdRoot.querySelector("li")?.textContent).toContain("Mục kiểm chứng thứ nhất");
+    expect(mdRoot.textContent).not.toContain("## ");
+    expect(mdRoot.textContent).not.toContain("> ");
+    expect(mdRoot.querySelector("strong")?.textContent).toBe("quan trọng");
     expect(dialog.querySelector("script")).toBeNull();
     expect(dialog.textContent).toContain("<script>alert(1)</script>");
     expect(dialog.textContent).toContain("cổ thư phạm vi công cộng");
@@ -292,6 +298,22 @@ describe("TruyXuat3LopDrawer & BookSourceModal (ADR-0059)", () => {
     await flush();
 
     const callsBefore = fetchSpy.mock.calls.length;
+    const caseControlChar = mountDrawer({
+      tieuDe: "Ca chặn ký tự điều khiển",
+      tomTat10s: "Tóm tắt.",
+      defaultOpenLayer3: true,
+      nguonList: [{ kind: "book", id: "sach\nbad", title: "Nguồn lỗi", quote: "Trích dẫn giữ nguyên." }],
+    });
+    await flush(2);
+    caseControlChar.host.querySelector(".tx3l-open-btn").click();
+    await flush();
+    expect(fetchSpy.mock.calls.length).toBe(callsBefore);
+    dialog = document.body.querySelector('[role="dialog"]');
+    expect(dialog.textContent).toContain("Mã tư liệu chưa hợp lệ");
+    expect(dialog.textContent).toContain("Trích dẫn giữ nguyên.");
+    dialog.querySelector(".bsm-close").click();
+    await flush();
+
     const caseTraversal = mountDrawer({
       tieuDe: "Ca chặn traversal",
       tomTat10s: "Tóm tắt.",
