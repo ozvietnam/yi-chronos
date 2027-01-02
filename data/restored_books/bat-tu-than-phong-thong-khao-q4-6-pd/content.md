@@ -26,7 +26,7 @@ Bố cục Quyển 4–6 dẫn người học theo ba tầng: **Quyển 4 (dòng
 
 ### Nhận Cách Cục Sinh Tử Ca và Ngũ Tinh Luận (Dòng 1–18)
 
-Quyển 4 mở đầu bằng thiên *Nhận Cách Cục Sinh Tử Chi Ca* (dòng 1–4), vạch ranh giới phá cách nguy kịch của các chính cách và ngoại cách: Ấn Thụ gặp Tài lại hành Tài vận vào Tử Tuyệt, Chính Quan gặp Sát Thương hình xung tuế vận tịnh lâm, Chính Thiên Tài gặp Tỷ Kiên phân đoạt kèm tuế vận xung hợp, Thương Quan Tài vượng thân nhược gặp Quan Sát hỗn tạp xung Nhận, hay Củng Lộc Củng Quý và Nhật Lộc Quy Thời bị điền thực hoặc thấy Thất Sát (dòng 3). Câu chốt tại dòng 4 nêu hai nguyên tắc cốt tử của người luận mệnh: không câu nệ giáo điều (*nhất bất khả câu*) và khi lý đã minh phải dám quyết đoán (*nhị tu cảm đoán*).
+Quyển 4 mở đầu bằng thiên *Nhận Cách Cục Sinh Tử Chi Ca* (dòng 1–3), vạch ranh giới phá cách nguy kịch của các chính cách và ngoại cách: Ấn Thụ gặp Tài lại hành Tài vận vào Tử Tuyệt, Chính Quan gặp Sát Thương hình xung tuế vận tịnh lâm, Chính Thiên Tài gặp Tỷ Kiên phân đoạt kèm tuế vận xung hợp, Thương Quan Tài vượng thân nhược gặp Quan Sát hỗn tạp xung Nhận, hay Củng Lộc Củng Quý và Nhật Lộc Quy Thời bị điền thực hoặc thấy Thất Sát (dòng 3). Câu chốt tại dòng 3 nêu hai nguyên tắc cốt tử của người luận mệnh: không câu nệ giáo điều (*nhất bất khả câu*) và khi lý đã minh phải dám quyết đoán (*nhị tu cảm đoán*).
 
 Kế đó là *Ngũ Tinh Luận* (dòng 5–18), bản luận điều hậu tứ thời dẫn từ *Trương Yến* và *Ngũ Hành Đại Luận*, gắn năm hành với năm vị đế thần năm phương:
 
@@ -37,9 +37,9 @@ Kế đó là *Ngũ Tinh Luận* (dòng 5–18), bản luận điều hậu tứ
 
 ### Kim Bất Hoán Thằng Xích và Hệ Thống 119 Bài Ca Đoán Cốt Tủy (Dòng 19–262)
 
-*Kim Bất Hoán Khán Mệnh Thằng Xích* (dòng 19–22) tóm tắt cân đo tức thời: Tài Quan vượng thân nhược hành vận Thân vượng; Thân vượng Tài Quan yếu hành vận Tài hương; Thân vượng Tỷ Kiếp nặng tổn tài thương thê; Tỷ Kiếp gặp Kiêu Thực phòng sản nạn; *Khứ Quan lưu Sát* hiển oai biên ải; *Thiên Ấn phản Thương Quan* nữ mệnh tối kỵ; kết ở *Đắc Nhất Phân Tam cách* (dòng 22).
+*Kim Bất Hoán Khán Mệnh Thằng Xích* (dòng 19–21) tóm tắt cân đo tức thời: Tài Quan vượng thân nhược hành vận Thân vượng; Thân vượng Tài Quan yếu hành vận Tài hương; Thân vượng Tỷ Kiếp nặng tổn tài thương thê; Tỷ Kiếp gặp Kiêu Thực phòng sản nạn; *Khứ Quan lưu Sát* hiển oai biên ải; *Thiên Ấn phản Thương Quan* nữ mệnh tối kỵ; kết ở *Đắc Nhất Phân Tam cách* (dòng 21).
 
-Nối tiếp là bộ ca quyết *Kim Bất Hoán Cốt Tủy Ca Đoán* (dòng 23–262) gồm **119 bài thất ngôn tứ tuyệt** qua tổ hợp 10 Thiên Can × 12 tháng sinh, định rõ Dụng Thần và hướng vận (như *Giáp nhật Tý đề* lấy Ấn chuộng nghịch dòng 24, *Ất nhật Tý nguyệt* không Sát không Quan nghịch thông dòng 50, *Bính nhật Ngọ nguyệt* Thương Quan có Sát quý dòng 82, *Kỷ nhật Hợi nguyệt* dùng Tài Quan sợ Thân nhược đi phương Đông dòng 165). Riêng chặng *Kỷ Thổ* nhảy từ tháng Sửu (dòng 147) sang tháng Mão (dòng 149), khuyết khổ tháng Dần trong bản khắc cổ.
+Nối tiếp là bộ ca quyết *Kim Bất Hoán Cốt Tủy Ca Đoán* (dòng 23–261) gồm **119 bài thất ngôn tứ tuyệt** qua tổ hợp 10 Thiên Can × 12 tháng sinh, định rõ Dụng Thần và hướng vận (như *Giáp nhật Tý đề* lấy Ấn chuộng nghịch dòng 25, *Ất nhật Tý nguyệt* không Sát không Quan nghịch thông dòng 49, *Bính nhật Ngọ nguyệt* Thương Quan có Sát quý dòng 85, *Kỷ nhật Hợi nguyệt* dùng Tài Quan sợ Thân nhược đi phương Đông dòng 165). Riêng chặng *Kỷ Thổ* nhảy từ tháng Sửu (dòng 147) sang tháng Mão (dòng 149), khuyết khổ tháng Dần trong bản khắc cổ.
 
 ---
 
@@ -73,9 +73,9 @@ Thư mục Thần Sát trích dẫn *Tam Xa Nhất Lãm*, *Kinh Thần Phú*, *T
 
 ## Thuật Toán Khởi Vận, Nhị Đại Đồ Biểu và Thông Biến Thập Thần (Dòng 619–1002)
 
-### Khởi Bát Tự Quyết, Đại Vận và Tiểu Vận Định Cục (Dòng 619–678)
+### Khởi Bát Tự Quyết, Đại Vận và Tiểu Vận Định Cục (Dòng 619–677)
 
-Đoạn từ dòng 619 đến dòng 678 cung cấp quy trình lập lá số và tính vận hạn trước khi luận cách:
+Đoạn từ dòng 619 đến dòng 677 cung cấp quy trình lập lá số và tính vận hạn trước khi luận cách:
 
 - **Ngũ Hổ Độn và Ngũ Thử Độn (dòng 619–625):** *Niên thượng độn nguyệt* khởi tháng Giêng theo năm (*Giáp Kỷ chi niên Bính tác thủ*) và *Nhật thượng độn thời* khởi giờ Tý theo ngày (*Giáp Kỷ hoàn gia Giáp*).
 - **Khán Mệnh Nhập Thức và Nguyệt Lệnh Tường Biện (dòng 627–633):** Lấy Nhật làm thân chủ, Năm làm gốc tổ tiên, Tháng làm mầm phụ mẫu và Đề Cương, Nhật Chi làm cung thê, Giờ làm hoa quả tử tức (dòng 629; nhan đề dòng 627 khắc bản gỗ chép chữ *Nhân* thay chữ *Nhập*), rồi lấy tháng sinh điều phối Dụng Thần với Năm Giờ (dòng 633).
@@ -104,13 +104,13 @@ Cuối Quyển 4 hệ thống hóa **Thập Thần** qua *Thiên Can Ngũ Dươn
 
 Kế tiếp là *Tử Bình Phiếm Luận* (dòng 1067–1072) ghi các biệt lệ thực chứng: Thương Quan thương tận ưa thấy Quan tinh còn Thương Quan dụng Tài gặp Quan sinh họa; ba chữ Mậu hợp một chữ Quý dễ tái giá và khó con; Ấn nhiều căn mà thân vượng lại đình trệ; Quý Dậu nhược cách thấy Sát tất hung; Thổ mệnh xét thẳng Ngày Giờ không luận bào thai; Ất sinh tháng Sửu không sợ Sát; nguyên mệnh có bệnh phải khử bệnh mới phát.
 
-### Hệ Thống Tòng Hóa: Định Quyết, Thập Đoạn Cẩm và Thập Đoạn Hóa Khí (Dòng 1073–1126)
+### Hệ Thống Tòng Hóa: Định Quyết, Thập Đoạn Cẩm và Thập Đoạn Hóa Khí (Dòng 1073–1125)
 
-Ba thiên nối tiếp từ dòng 1073 tới dòng 1126 lập thành chuyên luận hoàn chỉnh về **Tòng Hóa cách**:
+Ba thiên nối tiếp từ dòng 1073 tới dòng 1125 lập thành chuyên luận hoàn chỉnh về **Tòng Hóa cách**:
 
 - **Thập Can Tòng Hóa Định Quyết (dòng 1073–1079):** Đặt thứ tự xét Tòng Hóa trước, không thành mới luận Tài Quan và Cách Cục; định năm cặp hợp *Giáp Kỷ hóa Thổ* (Trung Chính chi hợp), *Ất Canh hóa Kim* (Nhân Nghĩa chi hợp), *Đinh Nhâm hóa Mộc*, *Bính Tân hóa Thủy* và *Mậu Quý hóa Hỏa* (Vô Tình chi hợp). Dòng 1075 giữ mệnh đề riêng *duy Giáp Mộc tắc vô tòng hóa chi lý*, ghi nhận quan điểm thận trọng đối với dương can đầu bảng.
 - **Thập Đoạn Cẩm (dòng 1081–1101):** Mười khổ văn biền ngẫu mô tả phản ứng của từng Can trong năm cặp hóa hợp khi gặp tám Can còn lại trong Tứ Trụ.
-- **Thập Đoạn Hóa Khí (dòng 1103–1126):** Năm bài ca thất ngôn (*Giáp Kỷ ca* tới *Mậu Quý ca*) xác định tháng giờ thành hóa và các thế phá hóa (như Bính Tân ưa tháng Đông giờ Thân, Đinh Nhâm ưa tháng Hợi Mão giờ Dần).
+- **Thập Đoạn Hóa Khí (dòng 1103–1125):** Năm bài ca thất ngôn (*Giáp Kỷ ca* tới *Mậu Quý ca*) xác định tháng giờ thành hóa và các thế phá hóa (như Bính Tân ưa tháng Đông giờ Thân, Đinh Nhâm ưa tháng Hợi Mão giờ Dần).
 
 ### Ngũ Âm Ca, Thiên Nguyên Nhất Tự, Cửu Ca Gia Đạo và Nguyệt Kiến Sinh Khắc (Dòng 1127–1396)
 

@@ -167,7 +167,7 @@ Phân tích định lượng toàn bộ sáu quyển cho thấy bốn đặc tr�
 
 - **Tính cân xứng tuyệt đối về dung lượng:** Sáu quyển dao động hẹp từ **441 đến 464 dòng**, tổng **2.746 dòng sạch**, **105.676 ký tự thô** (bằng **105.676 bỏ thẻ**), **76.539 ký tự không trắng** và **47.974 chữ Hán gốc** (**47.971 thông dụng** cùng **1** mở rộng nhóm A và **2** mở rộng nhóm B).
 - **Tỷ lệ khoảng trắng dàn lưới cao đặc thù:** Khoảng trắng và ngắt dòng chiếm **29.137 ký tự** (**27,57 phần trăm** dung lượng thô) do mỗi cục trong **360 cục** đều dành năm dòng canh cột đặt *Tứ Khóa* bên trái và *Thiên Địa Bàn* bên phải.
-- **Vốn từ vựng công thức cô đọng:** Toàn tệp **47.974 chữ Hán** chiếm **62,68 phần trăm** ký tự không trắng nhưng chỉ dùng **1.327 mặt chữ thông dụng riêng biệt** (cộng hai mặt chữ hiếm mở rộng A/B thành 1.329), chứng tỏ bộ sách dùng hệ thuật ngữ quy chuẩn lặp lại chặt chẽ qua sáu mươi ngày Hoa Giáp.
+- **Vốn từ vựng công thức cô đọng:** Toàn tệp **47.974 chữ Hán** chiếm **62,68 phần trăm** ký tự không trắng nhưng chỉ dùng **1.326 mặt chữ thông dụng riêng biệt** (cộng hai mặt chữ hiếm mở rộng A/B thành **1.328** mặt chữ CJK duy nhất), chứng tỏ bộ sách dùng hệ thuật ngữ quy chuẩn lặp lại chặt chẽ qua sáu mươi ngày Hoa Giáp.
 - **Mật độ đánh dấu đồng bộ giữa sáu quyển:** Mỗi quyển giữ đúng **60 thẻ đồ hình** ứng với ba trăm sáu mươi cục và **7 thẻ biên tập**, tạo cấu trúc hình học đồng đều bậc nhất trong *Nghệ Thuật Điển*.
 
 ---
