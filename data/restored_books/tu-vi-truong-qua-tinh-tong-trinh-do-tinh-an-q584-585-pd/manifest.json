@@ -1,0 +1,29 @@
+{
+  "book_id": "tu-vi-truong-qua-tinh-tong-trinh-do-tinh-an-q584-585-pd",
+  "title_vi": "Trương Quả Tinh Tông — Trịnh Thị Tinh Án & Đỗ Thị Tinh Án (Cổ Kim Đồ Thư Tập Thành · Q.584–585)",
+  "title_orig": "Trương Quả Tinh Tông Quyển 18–19 · Trịnh Thị Tinh Án & Phụ Đỗ Thị Tinh Án (Cổ Kim Đồ Thư Q.584–585)",
+  "author": "Trịnh Hy Thành (Nguyên, Ôn Châu – An Cố · Lục Vị tựa) & Đỗ Toàn (Minh Thành Hóa, Quát Thương · Vị Sùng tập)",
+  "author_vi": "Trịnh Hy Thành (Triều Nguyên) & Đỗ Toàn (Triều Minh) — Cổ Kim Đồ Thư Tập Thành tổng toản",
+  "era_vi": "Nguyên – Minh Thành Hóa – Thanh (Cổ Kim Đồ Thư Tập Thành · Tinh Mệnh Bộ · Quyển 584–585)",
+  "school": "tu_vi",
+  "subject": "tu_vi",
+  "subject_id": "tu_vi",
+  "source_edition": "Khâm Định Cổ Kim Đồ Thư Tập Thành · Bác Vật Vựng Biên · Nghệ Thuật Điển · Tinh Mệnh Bộ Hối Khảo 20–21 · Quyển 584–585",
+  "source_url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8F%A4%E4%BB%8A%E5%9C%96%E6%9B%B8%E9%9B%86%E6%88%90/%E5%8D%9A%E7%89%A9%E5%BD%99%E7%B7%A8/%E8%97%9D%E8%A1%93%E5%85%B8/%E7%AC%AC584%E5%8D%B7",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "language": "vi",
+  "language_orig": "lzh",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Quyển 584–585 Trương Quả Tinh Tông 18–19 (bộ tập tinh án thực chiến nối trực tiếp sau Quyển 16 của bản Trương Quả Tinh Tông Toàn Tập): 848 dòng sạch (sau lọc 2 dòng thông báo khuyết ảnh gốc ở Q.584), 19.357 ký tự thô / 19.011 bỏ thẻ / 18.159 không trắng, 15.230 chữ Hán (15.223 thông dụng · 6 mở rộng A · 1 mở rộng B–G), 1 mục Khảo Chứng (Q.585 dòng 157 cuối tinh án 651), 38 biểu đồ tinh bàn còn ảnh (620–640 và 643–659; 2 hồ sơ 641–642 khuyết ảnh gốc) và 0 ký tự vùng dùng riêng. Gồm đủ 40 tinh án tản văn của Trịnh Hy Thành (triều Nguyên) và 20 bài thi phán thất ngôn của Đỗ Toàn (niên hiệu Minh Thành Hóa).",
+  "bytes_utf8": 22347
+}
