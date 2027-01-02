@@ -245,7 +245,7 @@ def post_tong_van_2027(
     req: TongVan2027Request,
     caller: dict = Depends(optional_caller),
 ) -> dict:
-    """Dựng Tổng Vận Đinh Mùi 2027 liên thông Bát Tự – Hà Lạc – Mai Hoa (0-LLM, Zero-PII)."""
+    """Dựng Tổng Vận Đinh Mùi 2027 liên thông Bát Tự – Hà Lạc – Mai Hoa."""
     import math
     import time
     import unicodedata

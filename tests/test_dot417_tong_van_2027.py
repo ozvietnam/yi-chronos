@@ -118,23 +118,30 @@ def test_tong_van_2027_thu_thach_label_and_birth_mien_ha_lac() -> None:
         timezone="Asia/Ho_Chi_Minh",
     )
     assert r_1990["bat_tu"]["verdict"] == "thử thách"
-    assert "kỵ thần" in r_1990["bat_tu"]["verdict_label_vi"]
+    assert "nhóm lực dễ gây quá tải" in r_1990["bat_tu"]["verdict_label_vi"]
+    assert "kỵ thần" not in r_1990["bat_tu"]["verdict_label_vi"].lower()
 
 
 def test_tong_van_2027_all_verdicts_and_lowercase_z() -> None:
     from engine.cross_paradigm.tong_van_2027 import _VERDICT_PLAIN_VI
 
+    forbidden = ("hỉ thần", "hỷ thần", "kỵ thần", "dụng thần")
     for code in ("thuận", "thuận nhẹ", "hỗn tạp", "thử thách", "trung tính"):
         assert code in _VERDICT_PLAIN_VI
+    for code, label in _VERDICT_PLAIN_VI.items():
+        low = label.lower()
+        for bad in forbidden:
+            assert bad not in low, (code, bad, label)
 
-    # 1968-06-15T07:15 Etc/GMT-8 mang verdict="thuận nhẹ" phải in đúng "hỉ thần" (không rơi về "trung hòa")
+    # 1968-06-15T07:15 Etc/GMT-8 mang verdict="thuận nhẹ" phải in đúng nhãn hỗ trợ nhẹ (không rơi về "trung hòa")
     r68 = build_tong_van_dinh_mui_2027(
         birth_datetime_local="1968-06-15T07:15",
         gender="nam",
         timezone="Etc/GMT-8",
     )
     assert r68["bat_tu"]["verdict"] == "thuận nhẹ"
-    assert "hỉ thần" in r68["bat_tu"]["verdict_label_vi"]
+    assert "nhóm lực hỗ trợ nhẹ" in r68["bat_tu"]["verdict_label_vi"]
+    assert "hỉ thần" not in r68["bat_tu"]["verdict_label_vi"].lower()
 
     # Hậu tố z thường không văng ValueError giữa Bát Tự & Hà Lạc
     rz = build_tong_van_dinh_mui_2027(

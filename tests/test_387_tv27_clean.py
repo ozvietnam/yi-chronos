@@ -37,8 +37,16 @@ _PROFILES = {
     "P4": {"birth_datetime_local": "1995-08-19T14:20", "gender": "nu"},
 }
 
+_PROFILES_CA388B = {
+    "Ca388B-1": {"birth_datetime_local": "1984-11-15T06:30:00", "gender": "nam"},
+    "Ca388B-2": {"birth_datetime_local": "1990-07-08T12:10:00", "gender": "nu"},
+    "Ca388B-3": {"birth_datetime_local": "1979-07-12T14:20:00", "gender": "nu"},
+    "Ca388B-4": {"birth_datetime_local": "1968-03-21T00:05:00", "gender": "nam"},
+}
+
 _FORBIDDEN_SOURCES = ("ngô tất tố", "kinh dịch trọn bộ", "tr. ")
 _FORBIDDEN_THANH_TROC = ("(hỗn)", "(thanh)", "(trọc)")
+_FORBIDDEN_THAN_RE = re.compile(r"h[ỉỷ]\s*thần|k[ỵị]\s*thần|dụng\s*thần", re.IGNORECASE)
 _BAD_GRAMMAR = (
     "ưu tiên cần",
     "trọng tâm là cần",
@@ -102,12 +110,37 @@ def test_387_tv27_pd_source_and_plain_labels() -> None:
         assert "Nền Tết 2027 Quải → Đại Tráng" in summary, (key, summary)
         assert not _HAN_RE.search(summary), (key, summary)
         assert not _FEAR_RE.search(summary), (key, summary)
+        # [387-TV27-HV-01] không còn thuật ngữ Hán-Việt hỉ/hỷ/kỵ/dụng thần ở Tầng 1
+        assert not _FORBIDDEN_THAN_RE.search(
+            unicodedata.normalize("NFC", bt.get("verdict_label_vi") or "")
+        ), (key, bt.get("verdict_label_vi"))
+        assert not _FORBIDDEN_THAN_RE.search(
+            unicodedata.normalize("NFC", summary)
+        ), (key, summary)
         date_part = payload["birth_datetime_local"].split("T")[0]
         assert date_part not in summary and date_part[:4] not in summary, (key, summary)
         summaries[key] = summary
 
     # 6/6 cặp đối nghịch phải dưới 0.35 (0/6 >= 0.45)
     for a, b in itertools.combinations(_PROFILES.keys(), 2):
+        score = _jaccard_4gram(summaries[a], summaries[b])
+        assert score < 0.35, f"{a}-{b}: Jaccard 4-gram = {score:.4f} >= 0.35"
+
+
+def test_387_tv27_hv01_no_classical_than_terms_and_ca388b_jaccard() -> None:
+    summaries: dict[str, str] = {}
+    for key, payload in {**_PROFILES_CA388B, **_PROFILES}.items():
+        res = _client.post("/api/cross-paradigm/tong-van-2027", json=payload)
+        assert res.status_code == 200, (key, res.status_code, res.text)
+        body = res.json()
+        verdict_label = unicodedata.normalize("NFC", body["bat_tu"].get("verdict_label_vi") or "")
+        summary = unicodedata.normalize("NFC", body["synthesis"]["plain_summary_vi"])
+        assert verdict_label.strip(), key
+        assert not _FORBIDDEN_THAN_RE.search(verdict_label), (key, verdict_label)
+        assert not _FORBIDDEN_THAN_RE.search(summary), (key, summary)
+        summaries[key] = summary
+
+    for a, b in itertools.combinations(_PROFILES_CA388B.keys(), 2):
         score = _jaccard_4gram(summaries[a], summaries[b])
         assert score < 0.35, f"{a}-{b}: Jaccard 4-gram = {score:.4f} >= 0.35"
 
@@ -157,6 +190,12 @@ def test_387_tv27_60_dates_no_grammar_glitches_and_edge_age() -> None:
             assert bad not in tt_lbl, (dt, bad, tt_lbl)
         assert not _HAN_RE.search(summary), (dt, summary)
         assert not _FEAR_RE.search(summary), (dt, summary)
+        assert not _FORBIDDEN_THAN_RE.search(
+            unicodedata.normalize("NFC", out["bat_tu"].get("verdict_label_vi") or "")
+        ), (dt, out["bat_tu"].get("verdict_label_vi"))
+        assert not _FORBIDDEN_THAN_RE.search(
+            unicodedata.normalize("NFC", summary)
+        ), (dt, summary)
     assert saw_that_sat, "Danh sách 60 ngày mẫu phải có ít nhất 1 hồ sơ Thất Sát"
 
     # Biên tuổi ngoài dải chặng mẫu
