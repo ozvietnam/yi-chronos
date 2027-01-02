@@ -3,13 +3,13 @@
 
 ## Tác Giả, Bài Tựa 1604 Và Mục Lục 145 Chương
 
-**Dịch Lâm Bổ Di** là sách **Lục Hào** của **Trương Thế Bảo** (hiệu **Tinh Nguyên Tiên Sinh**, Điều Thủy, Ngô Môn) cuối đời Minh. Tệp mở đầu gồm **161 dòng** (**2.197 thô**, **2.037 không trắng**, **1.957 Hán**), chia thành *Mục lục* (dòng 1–153) và *Dịch Lâm Bổ Di Đề Từ* (dòng 154–161).
+**Dịch Lâm Bổ Di** là sách **Lục Hào** của **Trương Thế Bảo** (hiệu **Tinh Nguyên Tiên Sinh**, Điều Thủy, Ngô Môn) cuối đời Minh. Tệp mở đầu gồm **161 dòng** (**2.197 thô**, **2.037 không trắng**, **1.957 Hán**), chia thành *Mục lục* (dòng 1–158) và *Dịch Lâm Bổ Di Đề Từ* (dòng 159–161).
 
 ### Tinh Nguyên Tiên Sinh Và Bài Tựa Cố Nhĩ Hành (1604)
 
-Bài tựa do Ngự sử **Cố Nhĩ Hành** (**Ngô Cảnh Vi cư sĩ**) viết tháng Năm năm Giáp Thìn (1604, dòng 161). Dòng 159 chép tác giả mù nhỏ nhưng *mù mắt chẳng mù tâm*, nối mạch Mục Tu – Thiệu Ung, vượt lối Vương Bật – Thái Trầm. Dòng 155–160 nối dòng từ Tả Khâu Minh, Tiêu Diên Thọ, Nghiêm Quân Bình, Gia Cát Lượng tới Ảnh Quái, Mai Hoa, Linh Kỳ, Thái Ất, Lục Nhâm; nêu công **đính chính hai hào động không biến quẻ** và **uốn nắn ngộ nhận ám động hợp trụ**, đồng thời chê *Khải Mông* tạp loạn cùng *Hà Tri* nông cạn.
+Bài tựa do Ngự sử **Cố Nhĩ Hành** (**Ngô Cảnh Vi cư sĩ**) viết tháng Năm năm Giáp Thìn (1604, dòng 161); dòng 159 là tiêu đề *Dịch Lâm Bổ Di Đề Từ*. Chính văn dòng 160 chép tác giả mù nhỏ nhưng *mù mắt chẳng mù tâm*, nối mạch Mục Tu – Thiệu Ung, vượt lối Vương Bật – Thái Trầm, đồng thời nối dòng từ Tả Khâu Minh, Tiêu Diên Thọ, Nghiêm Quân Bình, Gia Cát Lượng tới Ảnh Quái, Mai Hoa, Linh Kỳ, Lục Nhâm; nêu công **đính chính hai hào động không biến quẻ** và **uốn nắn ngộ nhận ám động hợp trụ**, đồng thời chê *Khải Mông* tạp loạn cùng *Hà Tri* nông cạn.
 
-### Bốn Tập Mười Hai Quyển Qua Mục Lục (Dòng 1–153)
+### Bốn Tập Mười Hai Quyển Qua Mục Lục (Dòng 1–158)
 
 - **Nguyên tập (Quyển 1–3, Chương 1–8):** Quyển 1 có *Dịch Lâm Tổng Đoạn* (dòng 3); Quyển 2 Thiên thời, Địa lý, Triều đình, Xuất sư (dòng 4–8); Quyển 3 Thời niên, Thân mệnh, Thọ mệnh (dòng 9–12).
 - **Hanh tập (Quyển 4–6, Chương 9–61):** Quyển 4 có 21 chương hôn nhân, thai sản, khoa cử (dòng 13–34); Quyển 5 có 15 chương quan lại, công sai (dòng 35–50, Chương 32 dòng 38 dùng *Tham* mở rộng A); Quyển 6 có 17 chương nhà cửa, nông tang (dòng 51–68).
@@ -39,7 +39,7 @@ Bảng trên chốt phạm vi tư liệu đối chiếu gồm tổng cương và
 
 Từ dòng 5–8, **Phi Phục** hoán đổi Bát Thuần (Càn–Khôn, Chấn–Tốn, Khảm–Ly, Cấn–Đoài). Dòng 6 nêu ba ngoại lệ: cung Càn từ Cấu tới Tấn phục Càn nhưng **Đại Hữu Quy Hồn** phục dưới **Bĩ**; cung Khảm từ quẻ 2–7 phục Khảm thủy nhưng **Sư** phục quy **Ký Tế**; cung Cấn riêng **Quy Hồn** trả về vị trí thứ tư.
 
-Dòng 7 định **Phi là đã qua, Phục là sắp tới**. Khi sáu hào vắng Dụng thần mới tìm Phục Thần qua bốn ca dòng 8:
+Dòng 7–8 định hào nào cũng có Phục có Phi, Phục không gì chẳng dùng, với **Phi là đã qua, Phục là sắp tới** (dòng 8); khi sáu hào vắng Dụng thần mới tìm Phục Thần qua bốn ca cũng ở dòng 8:
 
 - **Chiếm bệnh con (Càn tĩnh):** Tháng Mùi tuần Giáp Dần ngày Nhâm Tuất, Tý Tử Không nhưng Quý Hợi thủy cung Khôn phục dưới Nhâm Thân Kim (*Phi sinh Phục đắc Trường Sinh*), tới Giáp Tý khỏi.
 - **Cầu tài (Ký Tế):** Tháng Ba ngày Mão, Mậu Ngọ Tài phục dưới Hợi thủy (*Phi khắc Phục*) nên vô tài.
@@ -57,34 +57,34 @@ Dòng 11–16 quy định hào biến sang cung khác chỉ lấy **Ngũ hành �
 <!-- page 3 -->
 ## Dịch Lâm Tổng Đoạn (Chương 1 · Phần 2): Mộ Tuyệt, Phục Phản Ngâm Và Độc Phát
 
-Phần giữa Chương 1 (dòng 19–64) giải quyết Mộ Tuyệt thật giả, Phục Phản Ngâm, trật tự sinh khắc và cách chọn chủ hào.
+Phần giữa Chương 1 (dòng 17–58) giải quyết Mộ Tuyệt thật giả, Phục Phản Ngâm, trật tự sinh khắc và cách chọn chủ hào.
 
 ### Mộ Tuyệt Chân Giả Và Phục Ngâm – Phản Ngâm
 
-Dòng 20 phân biệt giả thật: Ly biến Càn tuần Giáp Tý thì Tuất Hợi đều Không nên *Tuyệt mà không tuyệt*; Đoài biến Cấn ngày Đinh Mùi tuần Giáp Thìn thì Dần Không và Sửu được Mùi xung khai nên vô hại. Trái lại, tháng Bảy ngày Bính Thìn chiếm bệnh con trưởng được Hằng hào 4 biến Thăng (Chấn hóa Khôn Tử): Chấn Mộc mộ Mùi tuyệt Thân không Không không Phá nên mắc chân Mộ Tuyệt, tất mất.
+Dòng 18 phân biệt giả thật: Ly biến Càn tuần Giáp Tý thì Tuất Hợi đều Không nên *Tuyệt mà không tuyệt*; Đoài biến Cấn ngày Đinh Mùi tuần Giáp Thìn thì Dần Không và Sửu được Mùi xung khai nên vô hại. Trái lại, tháng Bảy ngày Bính Thìn chiếm bệnh con trưởng được Hằng hào 4 biến Thăng (Chấn hóa Khôn Tử): Chấn Mộc mộ Mùi tuyệt Thân không Không không Phá nên mắc chân Mộ Tuyệt, tất mất.
 
-Dòng 23–24 dẫn **Địa Phúc Quyết** (Tý Khảm, Sửu Dần Cấn, Mão Chấn, Thìn Tỵ Tốn, Ngọ Ly, Mùi Thân Khôn, Dậu Đoài, Tuất Hợi Càn). **Phục Ngâm** gồm Bát Thuần và hào lặp chi (Truân biến Thái, Đại Hữu biến Phệ Hạp). **Phản Ngâm** gồm tám quẻ *Nội Ngoại tương xung* (Ký Tế, Vị Tế, Quy Muội, Tiểu Súc, Khiêm, Bác, Cấu, Tùy — nhẹ) và *Biến xuất Phản Ngâm* (Quy Muội biến Tùy, Tiểu Súc biến Cấu, Vị Tế biến Ký Tế, Khiêm Bác đổi nhau hoặc Tỵ Hợi xung — rất nặng).
+Dòng 21–22 dẫn **Địa Phúc Quyết** (Tý Khảm, Sửu Dần Cấn, Mão Chấn, Thìn Tỵ Tốn, Ngọ Ly, Mùi Thân Khôn, Dậu Đoài, Tuất Hợi Càn). **Phục Ngâm** gồm Bát Thuần và hào lặp chi (Truân biến Thái, Đại Hữu biến Phệ Hạp). **Phản Ngâm** gồm tám quẻ *Nội Ngoại tương xung* (Ký Tế, Vị Tế, Quy Muội, Tiểu Súc, Khiêm, Bác, Cấu, Tùy — nhẹ) và *Biến xuất Phản Ngâm* (Quy Muội biến Tùy, Tiểu Súc biến Cấu, Vị Tế biến Ký Tế, Khiêm Bác đổi nhau hoặc Tỵ Hợi xung — rất nặng).
 
 ### Trật Tự Sinh Khắc, Gian Hào Và Nguyệt Quái Thân
 
-Từ dòng 25–44, **Biến** chế Động, **Động** chế **Tĩnh**, **Cương** chế **Nhu**, còn **Nhật Nguyệt** là Quân chủ – Đề cương chế ngự mọi hào (dòng 30). **Xuất hiện** (bản cung) luận xa năm, **Phục tàng** (tha cung) luận gần ngày (dòng 34); **Gian hào** giữa Thế Ứng động tất trở ngại (dòng 38). Dòng 40 phân biệt **Nguyệt Quái Thân** (theo tháng âm lịch) khác **Thế Thân**: quẻ Cách tháng Hai kiến Mão lấy sơ hào Mão Mộc làm Quẻ Thân thay cho hào 6 hay Mùi; dòng 44 chốt luật **mỗi việc chỉ một Dụng thần**.
+Từ dòng 23–46, **Biến** chế Động (dòng 23–24), **Động** chế **Tĩnh** và **Cương** chế **Nhu** (dòng 25–26), còn **Nhật Nguyệt** là Quân chủ – Đề cương chế ngự mọi hào (dòng 27–28). **Xuất hiện** (bản cung) luận xa năm, **Phục tàng** (tha cung) luận gần ngày (dòng 31–32); **Gian hào** giữa Thế Ứng động tất trở ngại (dòng 37–38). Dòng 40 phân biệt **Nguyệt Quái Thân** (theo tháng âm lịch) khác **Thế Thân**: quẻ Cách tháng Hai kiến Mão lấy sơ hào Mão Mộc làm Quẻ Thân thay cho hào 6 hay Mùi; dòng 46 chốt luật **mỗi việc chỉ một Dụng thần**.
 
 ### Độc Phát – Loạn Động, Cừu Thần Và Tứ Kiến
 
 - **Chọn chủ hào (dòng 52):** Tĩnh xét xung/Thế; 1 động lấy Dương; 2 động lấy Âm (đồng chất lấy hào trên); 3 lấy giữa; 4 lấy tĩnh dưới; 5 lấy tĩnh; 6 động xét quẻ biến.
-- **Dung hòa Kinh Phòng – Chu Dịch (dòng 54):** Một hào động dùng quyết *Hải Để Nhãn* (tháng Tý Giáp Ngọ tuần Tân Sửu ngày, Dự biến Tiểu Quá ứng *Huynh hóa Quan*, ngày Quý Hợi mất); nhiều hào loạn động xét Chu Dịch sinh khắc (cùng ngày Dự biến Hằng hai hào động, tới Bính Ngọ khỏi).
-- **Cừu thần và Tứ Kiến (dòng 59–62):** **Cừu thần** bị Dụng thần khắc nên trợ Kỵ hại Nguyên (Khôn biến Bác *Cát trung tàng hung*, Nhu biến Đoài *Hung trung hữu cát*). Tứ Kiến gồm Thời (1 ngày), Nhật (1 tháng), Nguyệt (1 năm), Thái Tuế (lâu dài), chứng qua Mông tĩnh (tháng Tuất Đinh Hợi giờ Tỵ ứng giờ Dậu hay Đinh Dậu) và Lữ tĩnh (năm Dậu tháng Mão Ất Dậu ứng tháng Mười Giáp Dần hay năm Kỷ Hợi).
+- **Dung hòa Kinh Phòng – Chu Dịch (dòng 52):** Một hào động dùng quyết *Hải Để Nhãn* (tháng Tý Giáp Ngọ tuần Tân Sửu ngày, Dự biến Tiểu Quá ứng *Huynh hóa Quan*, ngày Quý Hợi mất); nhiều hào loạn động xét Chu Dịch sinh khắc (cùng ngày Dự biến Hằng hai hào động, tới Bính Ngọ khỏi).
+- **Cừu thần (dòng 20, 48, 50) và Tứ Kiến (dòng 58):** **Cừu thần** bị Dụng thần khắc nên trợ Kỵ hại Nguyên (nêu ở dòng 20, 48, 50 và luận kỹ qua Khôn biến Bác *Cát trung tàng hung*, Nhu biến Đoài *Hung trung hữu cát* tại dòng 56). **Tứ Kiến** ở dòng 58 gồm Thời (1 ngày), Nhật (1 tháng), Nguyệt (1 năm), Thái Tuế (lâu dài), chứng qua Mông tĩnh (tháng Tuất Đinh Hợi giờ Tỵ ứng giờ Dậu hay Đinh Dậu) và Lữ tĩnh (năm Dậu tháng Mão Ất Dậu ứng tháng Mười Giáp Dần hay năm Kỷ Hợi).
 
 ---
 
 <!-- page 4 -->
 ## Dịch Lâm Tổng Đoạn (Chương 1 · Phần 3): Lục Thân, Lục Thần, Trường Sinh Và Hỗ Quái
 
-Đoạn kết Chương 1 (dòng 63–165) tổng hợp Lục Thân, hai tầng Lục Thần, vòng Trường Sinh và phép Hỗ Quái cho quẻ tĩnh.
+Đoạn kết Chương 1 (dòng 61–165) tổng hợp Lục Thân, hai tầng Lục Thần, vòng Trường Sinh và phép Hỗ Quái cho quẻ tĩnh.
 
 ### Quỷ Không Phản Cát Và Đại Tiểu Lục Thần
 
-Dòng 65–66 nêu tám việc **vắng Quan Quỷ hoặc Quan Tuần Không là đại cát**: xuất hành, hành nhân, di cư, động thổ, cải tạo, sinh sản, điền tằm, lục súc. Nhật ứng tôn trưởng, Thời ứng trẻ nhỏ, Dương nam Âm nữ (quẻ Tổn động hào 2 và 5 ở dòng 68). Dòng 69–74 tổng kết động không của Lục Thân.
+Dòng 61–62 nêu tám việc **vắng Quan Quỷ hoặc Quan Tuần Không là đại cát**: xuất hành, hành nhân, di cư, động thổ, cải tạo, sinh sản, điền tằm, lục súc. Nhật ứng tôn trưởng, Thời ứng trẻ nhỏ, Dương nam Âm nữ (quẻ Tổn động hào 2 và 5 ở dòng 64). Dòng 65–74 tổng kết động không của Lục Thân.
 
 Dòng 75–88 đặt **Tiểu Lục Thần** (Nhật Can) cạnh **Đại Lục Thần** khởi theo **Nguyệt Kiến** (dòng 86): tháng Giêng Đại Thanh Long khởi Dần, Chu Tước Tỵ, Câu Trần Sửu, Đằng Xà Thìn, Bạch Hổ Thân, Huyền Vũ Hợi đi thuận. Khi gộp Can Chi theo mùa, bản gốc đặt Can Âm liền Chi Dương cùng vài lỗi khắc:
 
@@ -94,7 +94,7 @@ Dòng 75–88 đặt **Tiểu Lục Thần** (Nhật Can) cạnh **Đại Lục 
 
 ### Thập Nhị Trường Sinh, Chân Bán Không Và Hỗ Quái
 
-Dòng 99–134 định **Mộc Dục** gặp sinh (Hỏa Mão, Thủy Dậu) khác **Bại** gặp khắc tiết (Kim Ngọ, Thổ Dậu — dòng 100). Thổ tới Tỵ Tuyệt nhưng Tỵ trì Thế/động trợ Thổ; Kim biến Tỵ Trường Sinh nhưng Tỵ động khắc Kim (dòng 102). Dòng 104–106 dẫn Ký Tế biến Truân ngày Tuất (xung khai Thìn mộ), Bĩ biến Độn ngày Bính Tý đến Đinh Hợi (*tuyệt xứ phùng sinh*), Cách biến Khốn tháng Sửu ngày Tuất đến Thân khỏi. Thổ Không tháng Giêng tàng Bính là *Bán Không*, tháng Hai Mão khắc là *Chân Không*, tháng Ba hết Không (dòng 108). Tam Hợp trọng chữ giữa, Tam Hình đủ ba chữ, Lục Hại do hợp gặp xung, Can Chi cùng hợp là **Thiên Địa Hợp Đức** (dòng 127–134).
+Dòng 98–138 định **Mộc Dục** gặp sinh (Hỏa Mão, Thủy Dậu) khác **Bại** gặp khắc tiết (Kim Ngọ, Thổ Dậu — dòng 100). Thổ tới Tỵ Tuyệt nhưng Tỵ trì Thế/động trợ Thổ; Kim biến Tỵ Trường Sinh nhưng Tỵ động khắc Kim (dòng 101). Dòng 98 dẫn Ký Tế biến Truân ngày Tuất (xung khai Thìn mộ) và Bĩ biến Độn ngày Bính Tý đến Đinh Hợi (*tuyệt xứ phùng sinh*); dòng 103 dẫn Cách biến Khốn tháng Sửu ngày Tuất đến Thân khỏi. Thổ Không tháng Giêng tàng Bính là *Bán Không*, tháng Hai Mão khắc là *Chân Không*, tháng Ba hết Không (dòng 105). Tam Hợp trọng chữ giữa, Tam Hình đủ ba chữ, Lục Hại do hợp gặp xung, Can Chi cùng hợp là **Thiên Địa Hợp Đức** (dòng 130–138).
 
 Dòng 158–165 chốt **Hỗ Quái**: quẻ tĩnh bỏ hào 1 và 6, lấy 2–3–4 làm Nội và 3–4–5 làm Ngoại; chỉ dùng **Thể Dụng Bát Quái** quy bản cung phối Lục Thân và **miễn nhiễm trước động hào bản quẻ** (dòng 161). Hai ca chứng minh ở dòng 161 là **Tấn tĩnh** (tháng Tám Đinh Tỵ, hỗ Kiển có Cấn Phụ khắc Khảm Tử nên con mất) và **Khuê tĩnh** (tháng Sáu Bính Ngọ, hỗ Ký Tế có Khảm Tài thoát Mùi Thổ nên Mậu Thân vợ khỏi).
 
@@ -107,15 +107,15 @@ Từ dòng đầu sang Quyển 2 (*Nhị quyển*), tác giả mở rộng Lục
 
 ### Chương 2 · Thiên Thời Tình Vũ (30 Dòng · 1.132 Hán)
 
-Dòng 2 định **mưa lấy Phụ làm chủ, Thủy làm bằng; nắng lấy Tử làm chủ, Hỏa làm bằng**. Tử chủ nắng; Phụ chủ mưa; Huynh chủ gió mây sương mù (Tốn gió dữ, Cấn mây, Khôn sương khói, Càn Ly sương móc — dòng 17–18); Quỷ chủ sấm mưa đá (Chấn sấm, thêm Hổ sét đánh người; Khảm mưa đá; **Thổ Quỷ giao trùng lâm Thế có bão cát vàng** — dòng 15–16). Ngoại là chủ (Càn Ly Tước nắng dài, Khảm Đoài Vũ mưa dầm — dòng 12–14). Dòng 21–22 định **Thế Đất, Ứng Trời**: Ứng khắc Thế tạnh, Thế khắc Ứng mưa; Lục Xung tan mây, Lục Hợp tụ mưa; Quỷ biến Phụ sấm trước mưa sau; Huynh biến Tử gió rồi tạnh; Phụ biến Tài hay Khảm biến Ly tạnh, Tử hóa Phụ hay Ly biến Khảm mưa (dòng 23–26). Mưa lâu tìm ngày Tài chế Phụ hay Tử trực nhật; hạn tìm ngày Phụ hay xung Phụ (dòng 27–30).
+Dòng 2 định **mưa lấy Phụ làm chủ, Thủy làm bằng; nắng lấy Tử làm chủ, Hỏa làm bằng**. Tử chủ nắng; Phụ chủ mưa; Huynh chủ gió mây sương mù (Tốn gió dữ, Cấn mây, Khôn sương khói, Càn Ly sương móc — dòng 15–16); Quỷ chủ sấm mưa đá (Chấn sấm, thêm Hổ sét đánh người; Khảm mưa đá; **Thổ Quỷ giao trùng lâm Thế có bão cát vàng** — dòng 13–14). Ngoại là chủ (Càn Ly Tước nắng dài, Khảm Đoài Vũ mưa dầm — dòng 9–12). Lục Xung tan mây, Lục Hợp tụ mưa (dòng 17–18); dòng 19–20 định **Thế Đất, Ứng Trời** (Ứng khắc Thế tạnh, Thế khắc Ứng mưa); dòng 21–22 định Quỷ biến Phụ sấm trước mưa sau, Huynh biến Tử gió rồi tạnh; Phụ biến Tài hay Khảm biến Ly tạnh, Tử hóa Phụ hay Ly biến Khảm mưa (dòng 23–26). Mưa lâu tìm ngày Tài chế Phụ hay Tử trực nhật; hạn tìm ngày Phụ hay xung Phụ (dòng 27–30).
 
 ### Chương 3 · Địa Lý Phong Thủy (18 Dòng · 860 Hán)
 
-Dòng 2 định **chưa táng dùng Phụ** (vượng tĩnh sinh Thân), **đã táng dùng Quan** (kỵ giao trùng khắc Thế). Kỵ **Lục Xung** (*thủy tẩu sa phi*) và **Bát Thuần** (Thế hào 6 vô huyệt; riêng *Động Lâm Bí Quyết* dùng Càn Khôn — dòng 4). Thế là chủ sơn (dưới hào 4 hậu duệ thịnh, hào 5–6 tuyệt tự), **hào 2 Chính huyệt, Đằng Xà Thứ huyệt**, Tử chủ tế, Ngũ hào Thiên tử (sinh hợp Tử Quan Long được ân phong — dòng 10), Gian Minh đường, Ứng Bân sơn. Tứ Thú định bốn phía (Vũ Hậu, Tước Tiền, Long tả, Hổ hữu). Dòng 16 lưu ý **Quan Quỷ lâm Thìn, Tuất, Sửu, Mùi trì Thế là đất có hài cốt xưa**. Nội Đất Ngoại Người; Ngoại định chi họ (Càn Khôn toàn chi, Chấn Tốn trưởng, Khảm Ly trung, Cấn Đoài út — dẫn Vị Tế, Tỷ, Giải, Hoán dòng 18).
+Dòng 2 định **chưa táng dùng Phụ** (vượng tĩnh sinh Thân), **đã táng dùng Quan** (kỵ giao trùng khắc Thế). Kỵ **Lục Xung** (*thủy tẩu sa phi*) và **Bát Thuần** (Thế hào 6 vô huyệt; riêng *Động Lâm Bí Quyết* dùng Càn Khôn — dòng 4). Thế là chủ sơn (dưới hào 4 hậu duệ thịnh, hào 5–6 tuyệt tự), **hào 2 Chính huyệt, Đằng Xà Thứ huyệt** (dòng 5–6), Tử chủ tế, Ngũ hào Thiên tử (sinh hợp Tử Quan Long được ân phong — dòng 11–12), Gian Minh đường, Ứng Bân sơn. Tứ Thú định bốn phía (Vũ Hậu, Tước Tiền, Long tả, Hổ hữu). Dòng 16 lưu ý **Quan Quỷ lâm Thìn, Tuất, Sửu, Mùi trì Thế là đất có hài cốt xưa**. Nội Đất Ngoại Người; Ngoại định chi họ (Càn Khôn toàn chi, Chấn Tốn trưởng, Khảm Ly trung, Cấn Đoài út — dẫn Vị Tế, Tỷ, Giải, Hoán dòng 18).
 
 ### Chương 4 · Triều Đình Quốc Sự (35 Dòng · 818 Hán)
 
-Dòng 2 lấy **Thế chủ, Ứng phụ; Lục Hợp Tử vượng cát, Lục Xung Sát động hung**. Thân cung bang quốc, Bản quái triều đường kỵ Không Mộ Tuyệt (dòng 7–8). Sơ lê dân; hào 2 sĩ tử Văn Xương; hào 3 (Tam Viên) Thiên Hỷ nhắc **Cung Toại** quận Bột Hải (dòng 12); hào 4 Quý Nhân nhắc **Quách Tử Nghi** (dòng 14). Dòng 19–20 định ngôi vua: **Thánh chủ tự chiếm lấy Thế làm Đế tọa, thần dân lấy Ngũ hào làm Quân vương**. Tử nắm quyền quân tử tiến; Long đương đạo xếp gươm nổi văn; Thượng Tông Miếu; Thái Tuế sáng quốc tộ dài; **Mộc Trường Sinh là Đông Cung thái tử** (dòng 28 sai tự dạng *Tiền tinh hoán thái*); Kim Quan bị chế nghịch tặc tan; Tài lương hướng; Phụ thành trì.
+Dòng 2 lấy **Thế chủ, Ứng phụ; Lục Hợp Tử vượng cát, Lục Xung Sát động hung**. Thân cung bang quốc, Bản quái triều đường kỵ Không Mộ Tuyệt (dòng 7–8). Sơ lê dân; hào 2 sĩ tử Văn Xương; hào 3 (Tam Viên) Thiên Hỷ nhắc **Cung Toại** quận Bột Hải (dòng 12); hào 4 Quý Nhân nhắc **Quách Tử Nghi** (dòng 14). Dòng 18–19 định ngôi vua: **Thánh chủ tự chiếm lấy Thế làm Đế tọa, thần dân lấy Ngũ hào làm Quân vương**. Tử nắm quyền quân tử tiến; Long đương đạo xếp gươm nổi văn; Thượng Tông Miếu; Thái Tuế sáng quốc tộ dài; **Mộc Trường Sinh là Đông Cung thái tử** (dòng 26 sai tự dạng *Tiền tinh hoán thái*); Kim Quan bị chế nghịch tặc tan; Tài lương hướng; Phụ thành trì.
 
 ---
 
@@ -130,12 +130,12 @@ Dòng 3–5 đặt *Tam Lược*, *Lục Thao* (đoạn kể các thiên *Lục 
 
 ### Bát Môn, Tướng Tinh, Đại Sát, Thiên Lộc Quyết Và Bát Tiết
 
-- **Quỷ Sát và Bát Môn (dòng 6–10):** Dẫn *Yên Ba Điếu Tẩu Ca*, Phúc Thần vượng động/trì Thế vào Thương, Tử, Đỗ Môn vẫn an; Quan Quỷ động vào Khai, Hưu, Sinh cũng thua. Quỷ Khôn kỵ Tử; Tử Đoài lợi Kinh; Chấn có **Tướng Tinh** (khởi Ngọ, Mão, Tý, Dậu) vào Thương vẫn thắng; Khảm có **Đại Sát** (12 tháng, dòng 10 lặp chữ tháng Mười Một) vào Hưu vẫn thua; Cấn Long hợp Sinh; Càn Hổ kỵ Khai; Ly Tử hợp Cảnh; Tốn Quan tránh Đỗ.
-- **Tam Kỳ và Thiên Lộc Quyết (dòng 11–16):** Giáp biến Ất, Bính, Đinh đại cát; biến Canh, Tân, Quý hung. *Thiên Lộc Quyết* (dòng 12) nạp Thập Can vào Bát Quái có hoán đổi Đông Hạ Chí (sau Đông Chí Càn nội Giáp ngoại Nhâm, nên Càn biến Độn Nguyệt kỳ, Lý Tinh kỳ, Bĩ Nhật kỳ). Dòng 16 định **Tam Kỳ Đắc Sử**: Ất gặp Tuất Ngọ, Bính gặp Tý Thân, Đinh gặp Thìn Dần. Dòng 17–18 xoay **Bát Quái Vượng Tướng** theo 8 tiết phối Bát Môn.
+- **Quỷ Sát và Bát Môn (dòng 6–9):** Dẫn *Yên Ba Điếu Tẩu Ca*, Phúc Thần vượng động/trì Thế vào Thương, Tử, Đỗ Môn vẫn an; Quan Quỷ động vào Khai, Hưu, Sinh cũng thua. Quỷ Khôn kỵ Tử; Tử Đoài lợi Kinh; Chấn có **Tướng Tinh** (khởi Ngọ, Mão, Tý, Dậu) vào Thương vẫn thắng; Khảm có **Đại Sát** (12 tháng, dòng 9 lặp chữ tháng Mười Một) vào Hưu vẫn thua; Cấn Long hợp Sinh; Càn Hổ kỵ Khai; Ly Tử hợp Cảnh; Tốn Quan tránh Đỗ.
+- **Tam Kỳ và Thiên Lộc Quyết (dòng 10–15):** Giáp biến Ất, Bính, Đinh đại cát; biến Canh, Tân, Quý hung. *Thiên Lộc Quyết* (dòng 11) nạp Thập Can vào Bát Quái có hoán đổi Đông Hạ Chí (sau Đông Chí Càn nội Giáp ngoại Nhâm, nên Càn biến Độn Nguyệt kỳ, Lý Tinh kỳ, Bĩ Nhật kỳ). Dòng 15 định **Tam Kỳ Đắc Sử**: Ất gặp Tuất Ngọ, Bính gặp Tý Thân, Đinh gặp Thìn Dần. Dòng 17 xoay **Bát Quái Vượng Tướng** theo 8 tiết phối Bát Môn.
 
 ### Binh Tượng Chiến Địa Và Nội Gián Phản Chủ
 
-Nội cung trại ta, Ngoại tha cung trại địch; **Thế** chủ tướng, **Ứng** tướng giặc. **Phụ cờ hiệu** (dòng 30); **Tài lương thảo** (dòng 32: Tử hóa Tài vay lương láng giềng); **Tử tiên phong**; **Huynh phục binh** (Nhật chế ví như *mộc ngưu lưu mã*, dòng 40). Kim Không động là đao thương chiêng trống vang (dòng 58). Tử biến Phụ binh kiêu tất bại (*sư tử tuyết phơi nắng*), Tử biến Huynh như *hổ thêm cánh* (dòng 42). Thủy Mộc vượng lợi thủy chiến; Hỏa Thổ vượng lợi lục chiến (dòng 62 nhắc *Sa mạc Tây Vực* và *Hoa Dung tiểu đạo*). Thổ Quan khắc Thế phòng pháo đá lôi mộc; Hỏa Quỷ thương Thế phòng hỏa công (dòng 66). Dòng 69 cảnh báo Quỷ phục dưới Thế là gia binh hại chủ (**Trương Phi bị Phạm Cương sát hại**), Tử phục dưới Thân hợp Ứng là tướng hàng giặc (**Lý Lăng hàng Hung Nô**). Dòng 70 luận nội ngoại Quỷ hưng là nội ứng ngoại hợp, cần Tử trước sau đánh chặn — nơi chứa **5 lỗi vùng dùng riêng** còn lại.
+Nội cung trại ta, Ngoại tha cung trại địch; **Thế** chủ tướng, **Ứng** tướng giặc (dòng 20–23). **Phụ cờ hiệu** (dòng 32–33); **Tài lương thảo** (dòng 32–33: Tử hóa Tài vay lương láng giềng ở dòng 33); **Tử tiên phong** (dòng 34–35); **Huynh phục binh** (dòng 34–35, Nhật chế ví như *mộc ngưu lưu mã* tại dòng 39). Kim Không động là đao thương chiêng trống vang (dòng 56–57). Tử biến Phụ binh kiêu tất bại (*sư tử tuyết phơi nắng*), Tử biến Huynh như *hổ thêm cánh* (dòng 40–41). Thủy Mộc vượng lợi thủy chiến (dòng 58–59); Hỏa Thổ vượng lợi lục chiến (dòng 60–61, dòng 61 nhắc *Sa mạc Tây Vực* và *Hoa Dung tiểu đạo*). Thổ Quan khắc Thế phòng pháo đá lôi mộc; Hỏa Quỷ thương Thế phòng hỏa công (dòng 66–67). Dòng 69 cảnh báo Quỷ phục dưới Thế là gia binh hại chủ (**Trương Phi bị Phạm Cương sát hại**), Tử phục dưới Thân hợp Ứng là tướng hàng giặc (**Lý Lăng hàng Hung Nô**). Dòng 70 luận nội ngoại Quỷ hưng là nội ứng ngoại hợp, cần Tử trước sau đánh chặn — nơi chứa **5 lỗi vùng dùng riêng** còn lại.
 
 ---
 
@@ -146,20 +146,20 @@ Sang Quyển 3 (*Tam quyển*), sách bàn về mùa màng, thân mệnh cả đ
 
 ### Chương 6 · Thời Niên Phong Khiểm (20 Dòng · 870 Hán)
 
-Chương 6 (dòng 1 chép đảo *Niên Thời Phong Khiểm*) lấy **Thân Thế chủ, Tài Phúc bằng** (dòng 2). Thuần Dương Hỏa động Phụ tuyệt là hạn; Thuần Âm Thủy động vô Tử là lụt (dòng 5–6). Ngũ hành Quỷ dòng 7–8: Kim Hổ ho suyễn binh đao; Mộc gió dữ làm **giá lá dâu tăng vọt** (*tang diệp giá tiên*) và bệnh phong; Tỵ Ngọ Hỏa cháy nhà, tim mắt, lúa khô; Thổ tỳ vị và **dịch bệnh lưu hành**; Thủy phù thũng ngập lụt; Huyền Vũ trộm cướp; Kim Thổ Quan hay Phúc hóa Quỷ báo **nạn châu chấu phá lúa**. Xà vào Hỏa đậu sởi, vào Kim yêu tà (dòng 20). Sơ vạn vật, Nhị lê dân, Trần ruộng, Tài thóc, Tử tằm; dẫn quẻ **Tiết** mùa hạ (dòng 18): Tài Hỏa Phúc Mộc Đông Nam đại thu, Huynh Thủy Bắc mất mùa, Quan Sửu Tuất Đông Bắc Tây Bắc nhiều họa.
+Chương 6 (dòng 1 chép đảo *Niên Thời Phong Khiểm*) lấy **Thân Thế chủ, Tài Phúc bằng** (dòng 2). Thuần Dương Hỏa động Phụ tuyệt là hạn; Thuần Âm Thủy động vô Tử là lụt (dòng 7–8). Ngũ hành Quỷ dòng 9–10: Kim Hổ ho suyễn binh đao; Mộc gió dữ làm **giá lá dâu tăng vọt** (*tang diệp giá tiên*) và bệnh phong; Tỵ Ngọ Hỏa cháy nhà, tim mắt, lúa khô; Thổ tỳ vị và **dịch bệnh lưu hành**; Thủy phù thũng ngập lụt; Huyền Vũ trộm cướp; Kim Thổ Quan hay Phúc hóa Quỷ báo **nạn châu chấu phá lúa**. Xà vào Hỏa đậu sởi, vào Kim yêu tà (dòng 20). Sơ vạn vật, Nhị lê dân, Trần ruộng, Tài thóc, Tử tằm; dẫn quẻ **Tiết** mùa hạ (dòng 18): Tài Hỏa Phúc Mộc Đông Nam đại thu, Huynh Thủy Bắc mất mùa, Quan Sửu Tuất Đông Bắc Tây Bắc nhiều họa.
 
 ### Chương 7 · Thân Mệnh Tạo Hóa (56 Dòng · 2.595 Hán)
 
-Chương 7 lấy **tự chiếm Thế, chiếm người Dụng** (dòng 2), nổi bật với **Đại Hạn – Tiểu Hạn** (dòng 4–8):
+Chương 7 lấy **tự chiếm Thế, chiếm người Dụng** (dòng 2), nổi bật với **Đại Hạn – Tiểu Hạn** (dòng 5–8):
 
 - **Đại Hạn:** Mỗi hào 5 năm. **Chủ quái** quản 1–30 tuổi (Sơ 1–5, Nhị 6–10, Tam 11–15, Ngoại tới 30); **Chi quái** (tĩnh dùng **Hỗ quái**) quản 31–60; trên 60 tra **Phục quái** theo Thể Dụng (dưới 80 xét nội, trọn đời xét ngoại).
-- **Tiểu Hạn:** Khởi 1 tuổi từ **Thế hào Chủ quái**, đi nghịch xuống xoay vòng (Thế hào 2 thì 1 hào 2, 2 Sơ, 3 Thượng — dòng 6); ngoài 60 phối Lưu Niên.
+- **Tiểu Hạn:** Khởi 1 tuổi từ **Thế hào Chủ quái**, đi nghịch xuống xoay vòng (Thế hào 2 thì 1 hào 2, 2 Sơ, 3 Thượng — dòng 7); ngoài 60 phối Lưu Niên.
 
-Thứ dân kỵ Quan trì Thế (kiện cáo bệnh tật), sĩ hoạn gặp Quan lại thăng (dòng 24); có Quan thiếu Tài hay có Tài thiếu Quan đều là phù vân (dòng 28). Dòng 42 định bệnh ba tầng: Bát Quái (Càn đầu, Khôn bụng, Khảm tai, Ly mắt, Đoài miệng, Tốn đùi, Cấn tay, Chấn chân), Ngũ Tạng (Thủy thận lưng, Kim phổi, Hỏa tâm ngực, Mộc gan, Thổ tỳ vị) và 6 hào (Sơ chân lên Lục đầu). Dòng 55–56 định Dụng thần toàn gia.
+Thứ dân kỵ Quan trì Thế (kiện cáo bệnh tật), sĩ hoạn gặp Quan lại thăng (dòng 22–23); có Quan thiếu Tài hay có Tài thiếu Quan đều là phù vân (dòng 27–28). Dòng 43 định bệnh ba tầng: Bát Quái (Càn đầu, Khôn bụng, Khảm tai, Ly mắt, Đoài miệng, Tốn đùi, Cấn tay, Chấn chân), Ngũ Tạng (Thủy thận lưng, Kim phổi, Hỏa tâm ngực, Mộc gan, Thổ tỳ vị) và 6 hào (Sơ chân lên Lục đầu). Dòng 55–56 định Dụng thần toàn gia.
 
 ### Chương 8 · Lục Thân Thọ Mệnh (13 Dòng · 633 Hán)
 
-Chương 8 lấy **Phụ Mẫu làm Thọ Suy** chung cả tôn ti (dòng 10: xem thọ nhi đồng vẫn kỵ Phụ Không Phá và động). Tận số ứng khi Dụng lâm **Tuế Tuần Không** hoặc Thái Tuế **Thiên Khắc Địa Xung** (dòng 11–13), chứng qua dòng 13: con chiếm thọ cha năm Bính Thìn tháng Bảy Kỷ Sửu (bản khắc chép nhầm *Tỵ* thay *Kỷ* trước Sửu) được **Cách tĩnh**, mất năm **Mậu Dần** (tuần Giáp Tuất) tháng Tý Quý Mão; chồng chiếm thọ vợ năm Mậu Thìn tháng Sáu Mậu Tuất được **Phong tĩnh**, mất năm **Bính Tý** tháng Bảy Canh Thìn do Thiên Khắc Địa Xung và Thủy cục dập Hỏa Tài.
+Chương 8 lấy **Phụ Mẫu làm Thọ Suy** chung cả tôn ti (dòng 11–12: xem thọ nhi đồng vẫn kỵ Phụ Không Phá và động). Tận số ứng khi Dụng lâm **Tuế Tuần Không** hoặc Thái Tuế **Thiên Khắc Địa Xung** (dòng 12–13), chứng qua dòng 13: con chiếm thọ cha năm Bính Thìn tháng Bảy Kỷ Sửu (bản khắc chép nhầm *Tỵ* thay *Kỷ* trước Sửu) được **Cách tĩnh**, mất năm **Mậu Dần** (tuần Giáp Tuất) tháng Tý Quý Mão; chồng chiếm thọ vợ năm Mậu Thìn tháng Sáu Mậu Tuất được **Phong tĩnh**, mất năm **Bính Tý** tháng Bảy Canh Thìn do Thiên Khắc Địa Xung và Thủy cục dập Hỏa Tài.
 
 ---
 
@@ -176,7 +176,7 @@ Dòng 2 và dòng 8 tách hai bối cảnh: **hỏi riêng Nguyệt Lão** lấy
 
 - **Định vị phu thê (dòng 3–8):** Nội/Thế chồng, Ngoại/Ứng vợ; Quan chồng, Tài vợ. Đẹp nhất Nội Dương Ngoại Âm hoặc Thế Dương Ứng Âm; Thuần Dương/vắng Tài góa vợ, Thuần Âm/vắng Quan góa chồng.
 - **Quẻ và Tài Quan (dòng 9–10):** Thế vượng Ứng suy gái nghèo trai giàu, ngược lại gái giàu trai nghèo. Quẻ vượng Quan suy chồng giàu tướng kém; quẻ suy Quan vượng chồng nghèo rể tuấn; quẻ vượng Tài suy gái giàu kém sắc; quẻ suy Tài vượng gái nghèo dâu tuyệt sắc.
-- **Hóa giải và tính nết (dòng 13–30):** Gian gần Thế mối trai, gần Ứng mối gái; Tài Ứng vượng sinh Thế hồi môn dày; Thế Quan suy khắc Ứng sính lễ nhẹ. *Tiền Xung Hậu Hợp* (dòng 22) chưa cưới bất thành, cưới rồi ly trước hợp sau; *Tiền Hợp Hậu Xung* đầu vui sau vỡ. **Cô Thần** lâm Quan chồng vô tự, **Quả Tú** lâm Tài vợ hiếm con (dòng 24). Dòng 26 nêu phép cứu: Tử động hình phu gặp Tài động sinh Quan giải; Huynh động khắc thê gặp Tử phát cùng động vô hại. Dòng 27–30 phối Lục Thần, Hàm Trì, Dịch Mã vào Tài luận tính nết vợ (Long Tây Thi, Xà hư phù, Hổ ghen tuông, Vũ phóng đãng, Tước lắm lời, Trần chậm chạp, Hàm Trì đa dục, Mã bôn ba).
+- **Hóa giải và tính nết (dòng 11–30):** Gian gần Thế mối trai, gần Ứng mối gái (dòng 11–12); Tài Ứng vượng sinh Thế hồi môn dày; Thế Quan suy khắc Ứng sính lễ nhẹ (dòng 17–18). *Tiền Xung Hậu Hợp* (dòng 23–24) chưa cưới bất thành, cưới rồi ly trước hợp sau; *Tiền Hợp Hậu Xung* đầu vui sau vỡ. **Cô Thần** lâm Quan chồng vô tự, **Quả Tú** lâm Tài vợ hiếm con (dòng 25–26). Dòng 27–28 nêu phép cứu: Tử động hình phu gặp Tài động sinh Quan giải; Huynh động khắc thê gặp Tử phát cùng động vô hại. Dòng 29–30 phối Lục Thần, Hàm Trì, Dịch Mã vào Tài luận tính nết vợ (Long Tây Thi, Xà hư phù, Hổ ghen tuông, Vũ phóng đãng, Tước lắm lời, Trần chậm chạp, Hàm Trì đa dục, Mã bôn ba).
 
 ### Chương 143 · Trì Trai Thọ Giới (12 Dòng · 482 Hán)
 
@@ -225,7 +225,7 @@ Bộ sách mười trang này bao phủ bốn khối tư liệu số hiện có 
 ### Bốn Điểm Sáng Học Thuật Của Trương Thế Bảo
 
 - **Chỉnh lý Biến Hào và Phục Thần:** Dẫn Dụng Cửu bác thuyết Tông Miếu và loạn động bất biến của Kinh Phòng; khẳng định mọi hào Giao Trùng đều biến, sửa ngộ nhận Ám động hợp trụ và ghi ngoại lệ Đại Hữu (phục Bĩ), Sư (phục Ký Tế), Cấn Quy Hồn.
-- **Dung hòa Hải Để Nhãn với Chu Dịch:** Phân rạch tại Chương 1 dòng 54 là 1 hào độc phát dùng *Hải Để Nhãn*, từ 2 hào động trở lên quay về sinh khắc Trường Sinh *Chu Dịch*.
+- **Dung hòa Hải Để Nhãn với Chu Dịch:** Phân rạch tại Chương 1 dòng 52 là 1 hào độc phát dùng *Hải Để Nhãn*, từ 2 hào động trở lên quay về sinh khắc Trường Sinh *Chu Dịch*.
 - **Chuẩn hóa Thân – Thần – Hỗ – Hạn:** Tách *Nguyệt Quái Thân* khỏi *Thế Thân*; song hành *Đại – Tiểu Lục Thần*; giữ *Hỗ Quái* miễn nhiễm động hào bản quẻ; lập *Đại – Tiểu Hạn* nối Chủ, Chi/Hỗ và Phục quái suốt đời.
 - **Hợp nhất Tam Thức vào Lục Hào (Chương 5):** Lập luận Kỳ Môn dễ bế tắc khi đôi bên cùng vào Cát Môn, nên lấy sinh khắc Bỉ – Ngã của Dịch quái làm chuẩn tối hậu.
 
@@ -233,6 +233,6 @@ Bộ sách mười trang này bao phủ bốn khối tư liệu số hiện có 
 
 - **26 lỗi chữ Hán vùng dùng riêng tại Chương 5:** Gồm **21 thẻ dòng 5** (*Lục Thao*, Bát Môn) và **5 thẻ dòng 70** (nội ứng ngoại hợp), giảm 6.442 ký tự thô còn 6.208 bỏ thẻ do tự dạng cổ chưa ánh xạ sang bảng mã thông dụng.
 - **Hai lượt chữ hiếm mở rộng nhóm A:** Cùng tự dạng cổ chữ *Tham* ở **mã thập lục phân 3558** tại dòng 38 (Chương 32) và dòng 160 (bài tựa) tệp mở đầu.
-- **Vết khắc sai và bốn cụm Can Âm liền Chi Dương:** Bản gốc còn chữ lạ trước Sửu (Chương 1 dòng 16), *Bạch Hổ* thành *Bạch Hỷ* cùng câu khuyết (Chương 1 dòng 80–82), chữ sai Chương 4 dòng 28, lặp tháng Mười Một Chương 5 dòng 10, *Tỵ* thế *Kỷ* trước Sửu (Chương 8 dòng 13). Riêng Chương 1 có **bốn cụm Can Âm liền Chi Dương** gồm *Ất* sát *Dần* (dòng 76), *Kỷ* kề *Thìn* (dòng 78, 84) và *Tân* cạnh *Thân* (dòng 82), là lối liệt kê gộp Thiên Can với Địa Chi chứ không phải cặp lục thập hoa giáp.
+- **Vết khắc sai và bốn cụm Can Âm liền Chi Dương:** Bản gốc còn chữ lạ trước Sửu (Chương 1 dòng 16), *Bạch Hổ* thành *Bạch Hỷ* cùng câu khuyết (Chương 1 dòng 80–82), chữ sai Chương 4 dòng 26, lặp tháng Mười Một Chương 5 dòng 9, *Tỵ* thế *Kỷ* trước Sửu (Chương 8 dòng 13). Riêng Chương 1 có **bốn cụm Can Âm liền Chi Dương** gồm *Ất* sát *Dần* (dòng 76), *Kỷ* kề *Thìn* (dòng 78, 84) và *Tân* cạnh *Thân* (dòng 82), là lối liệt kê gộp Thiên Can với Địa Chi chứ không phải cặp lục thập hoa giáp.
 
 Tài liệu bảo toàn trung thực tư tưởng Dịch số năm 1604 và khoanh vùng minh bạch từng giới hạn văn bản cho công tác đối bản về sau.
