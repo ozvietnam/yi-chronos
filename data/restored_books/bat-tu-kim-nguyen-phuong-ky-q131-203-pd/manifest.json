@@ -1,0 +1,30 @@
+{
+  "book_id": "bat-tu-kim-nguyen-phuong-ky-q131-203-pd",
+  "title_vi": "Kim Sử (Q.131) & Nguyên Sử (Q.203) · Phương Kỹ Liệt Truyện",
+  "title_orig": "Kim Su Quyen 131 va Nguyen Su Quyen 203 · Phuong Ky Liet Truyen",
+  "author": "Thoat Thoat & Tong Liem",
+  "author_vi": "Thoát Thoát & Tống Liêm (chủ biên)",
+  "year": 1370,
+  "era_vi": "Nguyên Mạt – Minh Sơ (1345–1370)",
+  "subject": "bat_tu",
+  "subject_id": "bat_tu",
+  "school": "bat_tu",
+  "source_edition": "Văn bản phạm vi công cộng từ nguồn cổ tịch (Nguyên Mạt – Minh Sơ (1345–1370))",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "source_url": "https://zh.wikisource.org/wiki/%E5%85%83%E5%8F%B2/%E5%8D%B7203",
+  "bytes_utf8": 42411,
+  "language": "vi",
+  "lang": "vi",
+  "language_orig": "co_han",
+  "notes_vi": "Phục dựng chuẩn 10 trang tiếng Việt từ cổ tịch phạm vi công cộng: 91 dòng sạch, 10.169 ký tự thô (10.169 bỏ thẻ, 10.037 không khoảng trắng), 8.086 chữ Hán (toàn bộ 8.086 chữ thông dụng trên 1.418 mặt chữ riêng, không có chữ mở rộng khối A hay khối B trở lên). Chính sử Phương Kỹ triều Kim (Quyển 131: Tư Thiên Mã Quý Trung, Vũ Trinh, Vũ Cang, Lý Mậu, Hồ Đức Tân cùng các danh y Hà Gian Lưu Hoàn Tố, Trương Tòng Chính, Trương Nguyên Tố) và triều Nguyên (Quyển 203: Thái Sử Điền Trung Lương, Cận Đức Tiến, Trương Khang, Lý Cảo cùng thợ cơ khí – tạo tác Tôn Uy, A-lão-ngõa-đinh, Diệc-tư-mã-nhân, A-ni-ca)."
+}
