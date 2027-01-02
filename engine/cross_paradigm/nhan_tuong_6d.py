@@ -19,13 +19,17 @@ from pydantic import BaseModel, ConfigDict, field_validator, model_validator
 SINGLE_IMAGE_CONFIDENCE_CAP = 65.0
 MULTI_FRAME_CONFIDENCE_CAP = 100.0
 
+CONTROL_CHAR_RE = re.compile(
+    r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f\u200b-\u200f\u202a-\u202e\ufeff]"
+)
+
 FORBIDDEN_MEDIA_RE = re.compile(
-    r"data:(?:image|audio|video)/|;base64,|base64|embedding|landmark|faceprint|voiceprint|minutiae|blob:",
+    r"data:[a-z0-9.+-]+/|;base64,|base64|embedding|landmark|faceprint|voiceprint|minutiae|blob:",
     re.IGNORECASE,
 )
 
 FORBIDDEN_TONE_RE = re.compile(
-    r"tiểu nhân|hèn hạ|tướng xấu|yểu mệnh|đoán vận|phán bệnh|chẩn đoán y khoa|tử vong|khám thay bác sĩ|tiên đoán",
+    r"tiểu nhân|hèn hạ|tướng xấu|yểu mệnh|đoán vận|phán bệnh|chẩn đoán(?:\s+bệnh|\s+y\s+khoa|\s+ung\s+thư)?|ung thư|bệnh lý|bệnh nặng|y khoa|tử vong|khám thay bác sĩ|tiên đoán",
     re.IGNORECASE,
 )
 
@@ -77,13 +81,16 @@ def _validate_label(val: Any, *, field_name: str, max_len: int) -> Optional[str]
         return None
     if not isinstance(val, str):
         raise ValueError(f"{field_name} phải là chuỗi ngắn phi định danh.")
-    cleaned = re.sub(r"\s+", " ", unicodedata.normalize("NFC", val)).strip()
-    if not cleaned:
+    if CONTROL_CHAR_RE.search(val):
+        raise ValueError(f"{field_name} chứa ký tự điều khiển hoặc ký tự ẩn không hợp lệ.")
+    nfkc = re.sub(r"\s+", " ", unicodedata.normalize("NFKC", val)).strip()
+    if not nfkc:
         return None
-    if FORBIDDEN_MEDIA_RE.search(cleaned):
+    if FORBIDDEN_MEDIA_RE.search(nfkc):
         raise ValueError(f"{field_name} chứa dấu hiệu dữ liệu ảnh, âm thanh hoặc sinh trắc bị chặn.")
-    if FORBIDDEN_TONE_RE.search(cleaned):
+    if FORBIDDEN_TONE_RE.search(nfkc):
         raise ValueError(f"{field_name} chứa từ ngữ suy đoán vận mệnh hoặc y khoa không phù hợp.")
+    cleaned = re.sub(r"\s+", " ", unicodedata.normalize("NFC", val)).strip()
     if len(cleaned) > max_len:
         raise ValueError(f"{field_name} vượt giới hạn {max_len} ký tự.")
     return cleaned
@@ -176,6 +183,21 @@ class NhanTuong6dPayload(BaseModel):
     @classmethod
     def _check_short_label(cls, v: Any, info: Any) -> Optional[str]:
         return _validate_label(v, field_name=info.field_name, max_len=80)
+
+    @model_validator(mode="after")
+    def _sync_static_mode_across_dims(self) -> "NhanTuong6dPayload":
+        if (
+            self.nhan_than_4d is not None
+            and self.nhan_than_4d.input_mode == "single_image_static"
+            and self.khi_sac_tiet_khi is not None
+        ):
+            if (
+                self.khi_sac_tiet_khi.an_duong_bright_pct is not None
+                and self.khi_sac_tiet_khi.an_duong_bright_pct > SINGLE_IMAGE_CONFIDENCE_CAP
+            ):
+                self.khi_sac_tiet_khi.an_duong_bright_pct = SINGLE_IMAGE_CONFIDENCE_CAP
+            self.khi_sac_tiet_khi.rppg_calm_pct = None
+        return self
 
     def is_empty(self) -> bool:
         return (
@@ -340,6 +362,7 @@ def build_nhan_tuong_6d_synthesis(
 
     # 3. Khí Sắc & Tiết Khí × Bát Tự (phi y tế)
     ks = model.khi_sac_tiet_khi
+    is_static_mode = input_mode == "single_image_static"
     if ks and ks.has_any_value():
         present_count += 1
         ks_parts: list[str] = []
@@ -349,6 +372,11 @@ def build_nhan_tuong_6d_synthesis(
             ks_parts.append(f"tiết khí {ks.solar_term}")
         if ks.rppg_calm_pct is not None:
             ks_parts.append(f"nhịp thư giãn quang học {_format_pct_vi(ks.rppg_calm_pct)} (phi y tế)")
+        static_rppg_note = (
+            " Đã khóa trần sáng ấn đường 65% và tắt đo nhịp quang học trên ảnh tĩnh một khung."
+            if is_static_mode
+            else ""
+        )
         calm_hint = ""
         if ks.rppg_calm_pct is not None and ks.rppg_calm_pct < 50.0:
             calm_hint = " Nhịp thư giãn đang thấp, nên nghỉ ngắn và thở chậm trước khi làm việc nặng."
@@ -358,8 +386,8 @@ def build_nhan_tuong_6d_synthesis(
             "id": "khi_sac_tiet_khi",
             "label_vi": "Khí Sắc & Tiết Khí",
             "has_signal": True,
-            "badge_vi": "Phi y tế",
-            "reading_vi": f"Ghi nhận {', '.join(ks_parts)}.{calm_hint}",
+            "badge_vi": "Phi y tế · Khóa trần 65%" if is_static_mode else "Phi y tế",
+            "reading_vi": f"Ghi nhận {', '.join(ks_parts)}.{static_rppg_note}{calm_hint}",
             "cross_ref_vi": (
                 f"Ghép với {ctx['bat_tu_ref']}: sắc diện đổi theo ánh sáng, mùa tiết khí và giấc ngủ nên chỉ dùng làm tín hiệu nhắc nghỉ ngơi."
             ),
@@ -370,7 +398,11 @@ def build_nhan_tuong_6d_synthesis(
             "label_vi": "Khí Sắc & Tiết Khí",
             "has_signal": False,
             "badge_vi": "Chưa ghi nhận",
-            "reading_vi": "Chưa có ghi nhận độ sáng ấn đường, tiết khí hoặc nhịp thư giãn quang học.",
+            "reading_vi": (
+                "Đã tắt đo nhịp quang học trên ảnh tĩnh một khung (chỉ khả dụng khi quay chuỗi khung động)."
+                if is_static_mode
+                else "Chưa có ghi nhận độ sáng ấn đường, tiết khí hoặc nhịp thư giãn quang học."
+            ),
             "cross_ref_vi": (
                 "Dùng ánh sáng cửa sổ tự nhiên khi tự soi lại để đối chiếu nhịp nghỉ theo mùa cùng lá số."
             ),
@@ -487,6 +519,7 @@ def build_nhan_tuong_6d_synthesis(
 
 
 __all__ = [
+    "CONTROL_CHAR_RE",
     "FORBIDDEN_MEDIA_RE",
     "FORBIDDEN_TONE_RE",
     "KhiSacTietKhiPayload",

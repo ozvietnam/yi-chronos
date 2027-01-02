@@ -85,7 +85,7 @@ describe("localMirrorBridge (phi định danh trong phiên tab)", () => {
         tang_than_pct: 52.3,
       },
       khi_sac_tiet_khi: {
-        an_duong_bright_pct: 71,
+        an_duong_bright_pct: 65,
         solar_term: "Tiểu Hàn",
       },
       tay_am_3d: {
@@ -97,6 +97,32 @@ describe("localMirrorBridge (phi định danh trong phiên tab)", () => {
       duong_than_focus: "Bồi trụ Tàng Thần qua giấc ngủ sâu",
     });
 
+    const staticWithRppg = saveLocalMirrorSummary({
+      nhan_tuong_6d: {
+        nhan_than_4d: { input_mode: "single_image_static", dinh_quang_pct: 80 },
+        khi_sac_tiet_khi: { an_duong_bright_pct: 90, solar_term: "Tiểu Hàn", rppg_calm_pct: 72 },
+      },
+    });
+    expect(staticWithRppg.nhan_tuong_6d.khi_sac_tiet_khi).toEqual({
+      an_duong_bright_pct: 65,
+      solar_term: "Tiểu Hàn",
+    });
+
+    const hostile = saveLocalMirrorSummary({
+      nhan_tuong_6d: {
+        cot_cach_3d: "Tam\x00Đình",
+        menh_tuong_anchor: "ba\u200bse64 secret",
+        duong_than_focus: "chẩn đoán ung thư",
+        khi_sac_tiet_khi: { solar_term: "ｂａｓｅ６４" },
+        tay_am_3d: {
+          hand_mode: "data:application/octet-stream,AAAA",
+          finger_ratio_band: "Tam\u202eĐình",
+          voice_tone_band: "tiểu\u0000 nhân",
+        },
+      },
+    });
+    expect(hostile).toBeNull();
+
     const dynamicSaved = saveLocalMirrorSummary({
       nhan_tuong_6d: {
         cot_cach_3d: `${"a".repeat(90)} data:image/png;base64,ZZZ`,
@@ -106,12 +132,17 @@ describe("localMirrorBridge (phi định danh trong phiên tab)", () => {
           tang_than_pct: -5,
           thanh_minh_pct: 105,
         },
+        khi_sac_tiet_khi: { an_duong_bright_pct: 78, rppg_calm_pct: 68 },
       },
     });
     expect(dynamicSaved.nhan_tuong_6d.cot_cach_3d).toBeUndefined();
     expect(dynamicSaved.nhan_tuong_6d.nhan_than_4d).toEqual({
       input_mode: "multi_frame_dynamic",
       dinh_quang_pct: 84,
+    });
+    expect(dynamicSaved.nhan_tuong_6d.khi_sac_tiet_khi).toEqual({
+      an_duong_bright_pct: 78,
+      rppg_calm_pct: 68,
     });
     expect(buildNhanTuong6dPayload(dynamicSaved)).toEqual(dynamicSaved.nhan_tuong_6d);
     expect(buildNhanTuong6dPayload(null)).toBeNull();

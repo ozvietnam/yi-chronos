@@ -12,18 +12,23 @@ import { ref } from "vue";
 export const LOCAL_MIRROR_STORAGE_KEY = "yi_nt_local_mirror_summary_v1";
 export const LOCAL_MIRROR_EVENT = "yi-nt-local-mirror-updated";
 
+const CONTROL_CHAR_RE = /[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f\u200b-\u200f\u202a-\u202e\ufeff]/;
 const FORBIDDEN_SNIPPET_RE =
-  /data:(?:image|audio|video)\/|;base64,|base64|embedding|landmark|faceprint|voiceprint|minutiae|blob:/i;
+  /data:[a-z0-9.+-]+\/|;base64,|base64|embedding|landmark|faceprint|voiceprint|minutiae|blob:/i;
+const FORBIDDEN_TONE_RE =
+  /tiểu nhân|hèn hạ|tướng xấu|yểu mệnh|đoán vận|phán bệnh|chẩn đoán(?:\s+bệnh|\s+y\s+khoa|\s+ung\s+thư)?|ung thư|bệnh lý|bệnh nặng|y khoa|tử vong|khám thay bác sĩ|tiên đoán/i;
 const MAX_STR = 220;
 const MAX_6D_STR = 80;
 const MAX_6D_TAG = 48;
 const SINGLE_IMAGE_CAP = 65;
 
-function cleanText(val, maxLen = MAX_STR) {
+function cleanText(val, maxLen = MAX_STR, { checkTone = false } = {}) {
   if (typeof val !== "string") return "";
-  const normalized = val.normalize("NFC").replace(/\s+/g, " ").trim();
-  if (!normalized || FORBIDDEN_SNIPPET_RE.test(normalized)) return "";
-  return normalized.slice(0, maxLen);
+  if (CONTROL_CHAR_RE.test(val)) return "";
+  const nfkc = val.normalize("NFKC").replace(/\s+/g, " ").trim();
+  if (!nfkc || FORBIDDEN_SNIPPET_RE.test(nfkc)) return "";
+  if (checkTone && FORBIDDEN_TONE_RE.test(nfkc)) return "";
+  return val.normalize("NFC").replace(/\s+/g, " ").trim().slice(0, maxLen);
 }
 
 function cleanPct(val, maxCap = 100) {
@@ -36,7 +41,7 @@ function sanitizeNhanTuong6d(raw) {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
 
   const out = {};
-  const cotCach = cleanText(raw.cot_cach_3d, MAX_6D_STR);
+  const cotCach = cleanText(raw.cot_cach_3d, MAX_6D_STR, { checkTone: true });
   if (cotCach) out.cot_cach_3d = cotCach;
 
   const rawNt4 = raw.nhan_than_4d;
@@ -57,34 +62,37 @@ function sanitizeNhanTuong6d(raw) {
     if (hasPillar) out.nhan_than_4d = nt4;
   }
 
+  const isStaticMode = out.nhan_than_4d?.input_mode === "single_image_static";
   const rawKs = raw.khi_sac_tiet_khi;
   if (rawKs && typeof rawKs === "object" && !Array.isArray(rawKs)) {
     const ks = {};
-    const bright = cleanPct(rawKs.an_duong_bright_pct, 100);
+    const bright = cleanPct(rawKs.an_duong_bright_pct, isStaticMode ? SINGLE_IMAGE_CAP : 100);
     if (bright !== null) ks.an_duong_bright_pct = bright;
-    const term = cleanText(rawKs.solar_term, MAX_6D_TAG);
+    const term = cleanText(rawKs.solar_term, MAX_6D_TAG, { checkTone: true });
     if (term) ks.solar_term = term;
-    const calm = cleanPct(rawKs.rppg_calm_pct, 100);
-    if (calm !== null) ks.rppg_calm_pct = calm;
+    if (!isStaticMode) {
+      const calm = cleanPct(rawKs.rppg_calm_pct, 100);
+      if (calm !== null) ks.rppg_calm_pct = calm;
+    }
     if (Object.keys(ks).length > 0) out.khi_sac_tiet_khi = ks;
   }
 
   const rawTa = raw.tay_am_3d;
   if (rawTa && typeof rawTa === "object" && !Array.isArray(rawTa)) {
     const ta = {};
-    const handMode = cleanText(rawTa.hand_mode, MAX_6D_TAG);
+    const handMode = cleanText(rawTa.hand_mode, MAX_6D_TAG, { checkTone: true });
     if (handMode) ta.hand_mode = handMode;
-    const fingerBand = cleanText(rawTa.finger_ratio_band, MAX_6D_TAG);
+    const fingerBand = cleanText(rawTa.finger_ratio_band, MAX_6D_TAG, { checkTone: true });
     if (fingerBand) ta.finger_ratio_band = fingerBand;
-    const voiceBand = cleanText(rawTa.voice_tone_band, MAX_6D_TAG);
+    const voiceBand = cleanText(rawTa.voice_tone_band, MAX_6D_TAG, { checkTone: true });
     if (voiceBand) ta.voice_tone_band = voiceBand;
     if (Object.keys(ta).length > 0) out.tay_am_3d = ta;
   }
 
-  const anchor = cleanText(raw.menh_tuong_anchor, MAX_6D_STR);
+  const anchor = cleanText(raw.menh_tuong_anchor, MAX_6D_STR, { checkTone: true });
   if (anchor) out.menh_tuong_anchor = anchor;
 
-  const focus = cleanText(raw.duong_than_focus, MAX_6D_STR);
+  const focus = cleanText(raw.duong_than_focus, MAX_6D_STR, { checkTone: true });
   if (focus) out.duong_than_focus = focus;
 
   return Object.keys(out).length > 0 ? out : null;

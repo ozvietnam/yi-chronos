@@ -746,6 +746,8 @@ it("decisions/0069: gửi tóm tắt 6 chiều phi định danh lên trang-hoi-t
   const opened = await mountPanel();
   const reqBody = calls.find(([u]) => u === "/api/cross-paradigm/trang-hoi-tu")?.[1];
   expect(reqBody?.nhan_tuong_6d?.nhan_than_4d?.dinh_quang_pct).toBe(65);
+  expect(reqBody?.nhan_tuong_6d?.khi_sac_tiet_khi?.an_duong_bright_pct).toBe(65);
+  expect(reqBody?.nhan_tuong_6d?.khi_sac_tiet_khi?.rppg_calm_pct).toBeUndefined();
   expect(reqBody?.nhan_tuong_6d?.cot_cach_3d).toBe("Tam Đình cân đối 33–34–33%");
 
   const card6d = host.querySelector('[data-test="ht-nt-6d-card"]');
@@ -758,12 +760,47 @@ it("decisions/0069: gửi tóm tắt 6 chiều phi định danh lên trang-hoi-t
   expect(host.textContent).not.toContain("Fallback 1 câu mỏng cũ.");
   expect(host.innerHTML.toLowerCase()).not.toMatch(/#6366f1|#8b5cf6|#a855f7|#7c3aed|#c4b5fd/);
 
-  // Bấm xóa khỏi phiên -> ẩn sạch cả thẻ 6D lẫn bridge, hiện lại thẻ mời soi 3D
+  // Bấm xóa khỏi phiên -> ẩn sạch cả thẻ 6D lẫn bridge; nếu nạp lại tóm tắt v1-only cũng KHÔNG lộ thẻ 6D cũ
   const clearBtn = Array.from(host.querySelectorAll('[data-test="ht-local-mirror-bridge"] button'))
     .find((b) => b.textContent.includes("Xóa khỏi phiên"));
   clearBtn.click();
   await flush();
   expect(host.querySelector('[data-test="ht-nt-6d-card"]')).toBeNull();
+  saveLocalMirrorSummary({
+    generatedAt: "2027-01-02T01:00:00.000Z",
+    channelsUsed: ["Tướng mặt"],
+    tier1: { headline_vi: "Phiên v1 mới không có 6 chiều." },
+  });
+  await flush();
+  expect(host.querySelector('[data-test="ht-nt-6d-card"]')).toBeNull();
+  expect(host.querySelector('[data-test="ht-local-mirror-bridge"]')?.textContent).toContain("Phiên v1 mới không có 6 chiều.");
+
+  // Nạp lại 6D cho hồ sơ A rồi đổi personKey sang B -> phải tự xóa 6D của A & không gửi 6D lên B
+  saveLocalMirrorSummary({
+    generatedAt: "2027-01-02T02:00:00.000Z",
+    channelsUsed: ["Tướng mặt 3D"],
+    nhan_tuong_6d: {
+      cot_cach_3d: "Cốt cách riêng của hồ sơ A",
+      nhan_than_4d: { dinh_quang_pct: 60, input_mode: "single_image_static" },
+    },
+  });
+  await flush();
+  expect(host.querySelector('[data-test="ht-nt-6d-card"]')).not.toBeNull();
+  const beforeSwitch = calls.length;
+  mockPerson.current.value = {
+    person_key: "person_b",
+    display_name: "Hồ sơ B",
+    birth_datetime_local: "1994-03-20T10:15:00",
+    gender: "nữ",
+    timezone: "Asia/Ho_Chi_Minh",
+  };
+  await flush();
+  const bCalls = calls.slice(beforeSwitch).filter(([u]) => u === "/api/cross-paradigm/trang-hoi-tu");
+  expect(bCalls.length).toBeGreaterThanOrEqual(1);
+  expect(bCalls.at(-1)?.[1]?.person_key).toBe("person_b");
+  expect(bCalls.at(-1)?.[1]?.nhan_tuong_6d).toBeUndefined();
+  expect(host.querySelector('[data-test="ht-nt-6d-card"]')).toBeNull();
+
   const inviteBtn = host.querySelector('[data-test="ht-local-mirror-invite-btn"]');
   expect(inviteBtn).not.toBeNull();
   inviteBtn.click();

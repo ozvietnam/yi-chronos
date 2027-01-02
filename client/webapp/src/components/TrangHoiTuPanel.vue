@@ -513,7 +513,7 @@ const localMirror6dPayload = computed(() => buildNhanTuong6dPayload(localMirrorS
 const mirror6dSig = computed(() => (localMirror6dPayload.value ? JSON.stringify(localMirror6dPayload.value) : ""));
 
 const activeNhanTuong6d = computed(() => {
-  if (!localMirrorSummaryRef.value) return null;
+  if (!localMirrorSummaryRef.value || !localMirror6dPayload.value) return null;
   const server = report.value?.overview?.nhan_tuong_6d_synthesis;
   if (server && typeof server === "object" && !Array.isArray(server) && Array.isArray(server.dimensions) && server.dimensions.length) {
     return {
@@ -564,6 +564,7 @@ const activeNhanTuong6d = computed(() => {
   const capPct = nt4 ? (nt4.input_mode === "single_image_static" ? 65 : 100) : null;
   const lowestPillar = pillars.length ? [...pillars].sort((a, b) => a.pct - b.pct)[0] : null;
   const ks = p6.khi_sac_tiet_khi || null;
+  const isStaticMode = nt4?.input_mode === "single_image_static";
   const ta = p6.tay_am_3d || null;
   const dims = [
     {
@@ -594,14 +595,18 @@ const activeNhanTuong6d = computed(() => {
       id: "khi_sac_tiet_khi",
       label_vi: "Khí Sắc & Tiết Khí",
       has_signal: Boolean(ks),
-      badge_vi: ks ? "Phi y tế" : "Chưa ghi nhận",
+      badge_vi: ks
+        ? (isStaticMode ? "Phi y tế · Khóa trần 65%" : "Phi y tế")
+        : "Chưa ghi nhận",
       reading_vi: ks
         ? [
           ks.an_duong_bright_pct != null ? `độ sáng ấn đường ${fmtPct(ks.an_duong_bright_pct)}` : "",
           ks.solar_term ? `tiết khí ${ks.solar_term}` : "",
           ks.rppg_calm_pct != null ? `nhịp thư giãn ${fmtPct(ks.rppg_calm_pct)} (phi y tế)` : "",
-        ].filter(Boolean).join(" · ")
-        : "Chưa có ghi nhận khí sắc theo tiết khí.",
+        ].filter(Boolean).join(" · ") + (isStaticMode ? " — đã tắt đo nhịp quang học trên ảnh tĩnh một khung." : "")
+        : (isStaticMode
+          ? "Đã tắt đo nhịp quang học trên ảnh tĩnh một khung (chỉ khả dụng khi quay chuỗi khung động)."
+          : "Chưa có ghi nhận khí sắc theo tiết khí."),
       cross_ref_vi: "Chỉ dùng làm tín hiệu nhắc nghỉ ngơi theo mùa, không thay thế khám y khoa.",
       pillars: [],
     },
@@ -916,7 +921,9 @@ async function loadConvergence() {
   if (activePerson.value?.birth_province) payload.birth_province = activePerson.value.birth_province;
   if (activePerson.value?.birth_mien) payload.birth_mien = activePerson.value.birth_mien;
   if (activePerson.value?.birth_longitude != null) payload.birth_longitude = Number(activePerson.value.birth_longitude);
-  if (localMirror6dPayload.value) payload.nhan_tuong_6d = localMirror6dPayload.value;
+  const mirror6d = localMirror6dPayload.value;
+  lastLoadedMirror6dSig = mirror6d ? JSON.stringify(mirror6d) : "";
+  if (mirror6d) payload.nhan_tuong_6d = mirror6d;
 
   try {
     const r = await fetch("/api/cross-paradigm/trang-hoi-tu", {
@@ -1060,8 +1067,29 @@ function formatTimestampVi(iso) {
 }
 
 let lastPersonSig = "";
+let lastPersonKey = "";
+let lastLoadedMirror6dSig = "";
+
+function stripReport6dSynthesis() {
+  if (report.value?.overview && report.value.overview.nhan_tuong_6d_synthesis != null) {
+    report.value = {
+      ...report.value,
+      overview: {
+        ...report.value.overview,
+        nhan_tuong_6d_synthesis: null,
+      },
+    };
+  }
+}
+
 watch([personKey, birthDatetime, gender, timezone, ziConvention], ([pk, bd, gd]) => {
   const pSig = `${pk}|${bd}|${gd}`;
+  const personSwitched = Boolean(lastPersonKey && pk !== lastPersonKey);
+  lastPersonKey = pk;
+  if (personSwitched) {
+    clearLocalMirror();
+    lastLoadedMirror6dSig = "";
+  }
   if (lastPersonSig && pSig !== lastPersonSig) {
     lastPersonSig = pSig;
     savedList.value = [];
@@ -1095,17 +1123,21 @@ watch([personKey, birthDatetime, gender, timezone, ziConvention], ([pk, bd, gd])
   }
 });
 
-watch(mirror6dSig, (next, prev) => {
-  if (next !== prev && hasBirth.value) {
+watch(mirror6dSig, (next) => {
+  if (next !== lastLoadedMirror6dSig && hasBirth.value) {
     loadConvergence();
   }
 });
 
 function syncLocalMirror() {
   loadLocalMirrorSummary();
+  if (!localMirror6dPayload.value) {
+    stripReport6dSynthesis();
+  }
 }
 
 function clearLocalMirror() {
+  stripReport6dSynthesis();
   clearLocalMirrorSummary();
 }
 
@@ -1116,6 +1148,7 @@ function reopenLocalMirrorStudio() {
 
 onMounted(() => {
   lastPersonSig = `${personKey.value}|${birthDatetime.value}|${gender.value}`;
+  lastPersonKey = personKey.value;
   syncLocalMirror();
   if (typeof window !== "undefined") {
     window.addEventListener("beforeprint", handleBeforePrint);

@@ -256,8 +256,20 @@ def test_decisions_0069_nhan_tuong_6d_validation_and_synthesis(monkeypatch):
         {"nhan_than_4d": {"dinh_quang_pct": -1}},
         {"image_b64": "abc"},
         {"cot_cach_3d": "data:image/jpeg;base64,AAAA"},
+        {"cot_cach_3d": "data:application/octet-stream,AAAA"},
+        {"cot_cach_3d": "ba\u200bse64 secret"},
+        {"cot_cach_3d": "ｂａｓｅ６４"},
+        {"cot_cach_3d": "Tam\x00Đình"},
+        {"cot_cach_3d": "Tam\x07Đình"},
+        {"cot_cach_3d": "Tam\x85Đình"},
+        {"cot_cach_3d": "Tam\u202eĐình"},
+        {"khi_sac_tiet_khi": {"solar_term": "\ufeffTiểu Hàn"}},
         {"menh_tuong_anchor": "embedding-vec-123"},
         {"duong_than_focus": "tránh tiểu nhân đoán vận"},
+        {"duong_than_focus": "tiểu\u0000 nhân"},
+        {"duong_than_focus": "chẩn đoán ung thư"},
+        {"duong_than_focus": "bệnh lý nặng"},
+        {"duong_than_focus": "tư vấn y khoa"},
         {"tay_am_3d": {"voice_tone_band": "voiceprint_secret"}},
         {"khi_sac_tiet_khi": {"solar_term": "x" * 60}},
     ]
@@ -265,24 +277,45 @@ def test_decisions_0069_nhan_tuong_6d_validation_and_synthesis(monkeypatch):
         with pytest.raises(ValidationError):
             NhanTuong6dPayload.model_validate(bad)
 
-    # 2. Khóa trần 65% cho single_image_static, giữ 100% cho multi_frame_dynamic, {} -> None
+    # 2. Khóa trần 65% cho single_image_static (đồng bộ sang khi_sac_tiet_khi & tắt rppg_calm_pct), giữ 100% cho multi_frame_dynamic, {} -> None
     static_model = NhanTuong6dPayload.model_validate({
         "nhan_than_4d": {
             "dinh_quang_pct": 92,
             "tang_than_pct": 48,
             "input_mode": "single_image_static",
-        }
+        },
+        "khi_sac_tiet_khi": {
+            "an_duong_bright_pct": 88,
+            "solar_term": "Tiểu Hàn",
+            "rppg_calm_pct": 67,
+        },
     })
     assert static_model.nhan_than_4d.dinh_quang_pct == 65.0
     assert static_model.nhan_than_4d.tang_than_pct == 48.0
+    assert static_model.khi_sac_tiet_khi.an_duong_bright_pct == 65.0
+    assert static_model.khi_sac_tiet_khi.rppg_calm_pct is None
+
+    static_rppg_only = build_nhan_tuong_6d_synthesis({
+        "nhan_than_4d": {"dinh_quang_pct": 50, "input_mode": "single_image_static"},
+        "khi_sac_tiet_khi": {"rppg_calm_pct": 70},
+    })
+    ks_static_only = next(d for d in static_rppg_only["dimensions"] if d["id"] == "khi_sac_tiet_khi")
+    assert ks_static_only["has_signal"] is False
+    assert "tắt đo nhịp quang học" in ks_static_only["reading_vi"].lower()
 
     dyn_model = NhanTuong6dPayload.model_validate({
         "nhan_than_4d": {
             "dinh_quang_pct": 88,
             "input_mode": "multi_frame_dynamic",
-        }
+        },
+        "khi_sac_tiet_khi": {
+            "an_duong_bright_pct": 74,
+            "rppg_calm_pct": 68,
+        },
     })
     assert dyn_model.nhan_than_4d.dinh_quang_pct == 88.0
+    assert dyn_model.khi_sac_tiet_khi.an_duong_bright_pct == 74.0
+    assert dyn_model.khi_sac_tiet_khi.rppg_calm_pct == 68.0
     assert build_nhan_tuong_6d_synthesis({}) is None
 
     # 3. Nối đầy đủ 6 chiều trong build_trang_hoi_tu & endpoint POST /trang-hoi-tu (0 ảnh, 0 LLM, 0 PII)
@@ -360,11 +393,32 @@ def test_decisions_0069_nhan_tuong_6d_validation_and_synthesis(monkeypatch):
         "thanh_minh": 58.0,
         "hoa_khi": 63.0,
     }
+    ks_dim = s6["dimensions"][2]
+    assert "65%" in ks_dim["reading_vi"]
+    assert "tắt đo nhịp quang học" in ks_dim["reading_vi"].lower()
+    assert "46%" not in ks_dim["reading_vi"]
+
     blob = json.dumps(s6, ensure_ascii=False)
-    for bad in ("1990-05-15", "08:30", "Hà Nội", "base64", "landmark", "embedding", "tiểu nhân", "đoán vận", "phán bệnh", "máy chủ", "ADR-"):
+    for bad in ("1990-05-15", "08:30", "hà nội", "base64", "landmark", "embedding", "tiểu nhân", "đoán vận", "phán bệnh", "máy chủ", "adr-"):
         assert bad not in blob.lower(), f"Rò chuỗi cấm {bad!r} trong {blob}"
 
-    # 4. In ví dụ thực (để xác minh output) đảm bảo ghép đủ Tử Vi × Bát Tự × Thần Số
+    # 4. Đảm bảo bypass precomputed cache khi có nhan_tuong_6d & ghép đủ Tử Vi × Bát Tự × Thần Số
+    from zoneinfo import ZoneInfo
+    from api.trang_hoi_tu_routes import TrangHoiTuRequest, _try_read_precomputed_cache
+
+    req_with_6d = TrangHoiTuRequest(
+        birth_datetime_local="1990-05-15T08:30:00",
+        gender="nam",
+        person_key="self",
+        nhan_tuong_6d=sample_6d,
+    )
+    assert _try_read_precomputed_cache(
+        uid="1",
+        req=req_with_6d,
+        gender_norm="nam",
+        tz_info=ZoneInfo("Asia/Ho_Chi_Minh"),
+    ) is None
+    assert body["from_precomputed_cache"] is False
     assert "Tử Vi" in s6["tong_hop_6d_vi"]
     assert "Bát Tự" in s6["tong_hop_6d_vi"]
     assert "Thần Số" in s6["tong_hop_6d_vi"]
