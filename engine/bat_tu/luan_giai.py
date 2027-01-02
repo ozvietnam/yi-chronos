@@ -11,8 +11,17 @@ import re
 
 # ─── Các mục hiện trên trang: ghép từ phép tính và lời sách (xem luan_theo_sach.py, so_luan.py) ──────────────
 
-from .constants import BRANCH_ELEMENT, ELEMENT_CONTROLS, ELEMENT_GENERATES, STEM_ELEMENT
+from .constants import (
+    BRANCH_ELEMENT,
+    EARTHLY_BRANCHES,
+    ELEMENT_CONTROLS,
+    ELEMENT_GENERATES,
+    HEAVENLY_STEMS,
+    STEM_ELEMENT,
+)
 from .do_vuong import TEN_NHOM
+from .modern_metaphors_2027 import get_modern_metaphor
+from .seasonal_imagery import get_seasonal_imagery
 from .luan_theo_sach import (
     PARADIGM_GUARD,
     bo_huong_recommendations as _bo_huong_recommendations,
@@ -940,7 +949,549 @@ def _personalize_closing(ctx: dict) -> str:
     return tmpl.format(**ctx, hd_p=hd_p, hd_g=hd_g, vang_tail=vang_tail, dv_tail=dv_tail)
 
 
-def _personalize_result(result: dict, state: dict, current_age: int | None) -> dict:
+_LUC_XUNG_0069: dict[str, str] = {
+    "Tý": "Ngọ", "Ngọ": "Tý",
+    "Sửu": "Mùi", "Mùi": "Sửu",
+    "Dần": "Thân", "Thân": "Dần",
+    "Mão": "Dậu", "Dậu": "Mão",
+    "Thìn": "Tuất", "Tuất": "Thìn",
+    "Tỵ": "Hợi", "Hợi": "Tỵ",
+}
+
+_LUC_HOP_0069: dict[str, str] = {
+    "Tý": "Sửu", "Sửu": "Tý",
+    "Dần": "Hợi", "Hợi": "Dần",
+    "Mão": "Tuất", "Tuất": "Mão",
+    "Thìn": "Dậu", "Dậu": "Thìn",
+    "Tỵ": "Thân", "Thân": "Tỵ",
+    "Ngọ": "Mùi", "Mùi": "Ngọ",
+}
+
+_PD_BOOKS_0069: dict[str, tuple[str, str]] = {
+    "trich_thien_tuy": (
+        "bat-tu-trich-thien-tuy-nguyen-ban-pd",
+        "Trích Thiên Tủy — Bản Nguyên Văn & Cổ Chú Kinh Điển",
+    ),
+    "uyen_hai": (
+        "bat-tu-uyen-hai-tu-binh-tuyen-tap-pd",
+        "Uyên Hải Tử Bình — Tuyển Tập Cốt Lõi Mệnh Lý",
+    ),
+    "tam_menh": (
+        "bat-tu-tam-menh-thong-hoi-quyen-1-2-pd",
+        "Tam Mệnh Thông Hội — Quyển 1 & 2 (Khâm Định Tứ Khố Toàn Thư · Vạn Dân Anh)",
+    ),
+    "cung_thong": (
+        "bat-tu-cung-thong-bao-giam-lan-giang-vong-pd",
+        "Cùng Thông Bảo Giám (Lan Giang Võng · Điều Hầu Dụng Thần Bốn Mùa Mười Thiên Can)",
+    ),
+}
+
+_QUARTER_BY_SEASON_0069: dict[str, int] = {
+    "xuan": 0, "cuoi_xuan": 0,
+    "ha": 1, "cuoi_ha": 1,
+    "thu": 2, "cuoi_thu": 2,
+    "dong": 3, "cuoi_dong": 3,
+    "tu_mo": 0,
+}
+
+_IMAGERY_FRAME_0069: dict[str, str] = {
+    "xuan": "{dm_stem} ({dm_el} {dm_pol}) tháng {month_branch} mang dáng «{mod_img}». {scene_vi} Giữa {cach_name} ({ty_le_str}%), nhịp giữ cân bằng: {mod_bal}",
+    "cuoi_xuan": "Đặt ở {month_branch}, {dm_stem} ({dm_el} {dm_pol}) hiện rõ nét {mod_img}. {scene_vi} Xét khung {cach_name} ({ty_le_str}%), điều cần chăm: {mod_bal}",
+    "ha": "Gặp tiết nóng {month_branch}, bản mệnh {dm_stem} ({dm_el} {dm_pol}) gợi cảnh {mod_img}. {scene_vi} Với {cach_name} ở {ty_le_str}%, gợi ý điều tiết: {mod_bal}",
+    "cuoi_ha": "Cuối hè oi {month_branch} đưa {dm_stem} ({dm_el} {dm_pol}) về hình ảnh {mod_img}. {scene_vi} Khép quanh {cach_name} ({ty_le_str}%), mấu chốt gọn là: {mod_bal}",
+    "thu": "Trong gió ráo {month_branch}, {dm_stem} ({dm_el} {dm_pol}) tương đồng {mod_img}. {scene_vi} Bố cục {cach_name} ({ty_le_str}%) vận hành tốt nhất khi: {mod_bal}",
+    "cuoi_thu": "Sắc hanh {month_branch} phác nên {dm_stem} ({dm_el} {dm_pol}) như {mod_img}. {scene_vi} Soi {cach_name} ({ty_le_str}%), trục giữ lực: {mod_bal}",
+    "dong": "Nền lạnh {month_branch} đặt {dm_stem} ({dm_el} {dm_pol}) vào vai {mod_img}. {scene_vi} Đứng cạnh {cach_name} ({ty_le_str}%), cách bồi bền: {mod_bal}",
+    "cuoi_dong": "Trước thềm chuyển mùa {month_branch}, {dm_stem} ({dm_el} {dm_pol}) tựa {mod_img}. {scene_vi} Khung {cach_name} đạt {ty_le_str}%, nền ủ sức: {mod_bal}",
+}
+
+_GOC_KHI_MOLD_0069: dict[str, str] = {
+    "xuan": (
+        "Trụ ngày {day_pair} sinh tháng {month_pair} ({lenh_hanh} chủ tiết, {rel_lenh}), "
+        "đưa lực sinh đỡ lên {ty_le_str}% ({sup_str}/{tong_str} độ). "
+        "Bên {nhom_nhieu_vi} chiếm {do_nhieu} độ vượt {nhom_it_vi} ({do_it} độ){vang_clause}; {band_cue}"
+    ),
+    "cuoi_xuan": (
+        "Khi {day_pair} đứng trên lệnh {month_pair}, khí {lenh_hanh} ({rel_lenh}) kéo tỷ lệ trợ thân "
+        "về mốc {ty_le_str}% ({sup_str} trên {tong_str} độ). "
+        "Cột {nhom_nhieu_vi} nặng {do_nhieu} độ còn {nhom_it_vi} mỏng {do_it} độ{vang_clause}; {band_cue}"
+    ),
+    "ha": (
+        "Giữa sức nóng {month_pair}, cặp {day_pair} nhận {lenh_hanh} nắm lệnh ({rel_lenh}) "
+        "nên phần cùng phe ghi nhận {ty_le_str}% ({sup_str}/{tong_str} độ). "
+        "Nhánh {nhom_nhieu_vi} đạt {do_nhieu} độ trong khi {nhom_it_vi} dừng {do_it} độ{vang_clause}; {band_cue}"
+    ),
+    "cuoi_ha": (
+        "Đặt {day_pair} dưới dư nhiệt {month_pair}, thế {lenh_hanh} cầm nhịp ({rel_lenh}) "
+        "tạo tỷ trọng phe mình {ty_le_str}% ({sup_str}/{tong_str} độ). "
+        "Độ lớn {nhom_nhieu_vi} ({do_nhieu} độ) kéo lệch khỏi {nhom_it_vi} ({do_it} độ){vang_clause}; {band_cue}"
+    ),
+    "thu": (
+        "Từ {month_pair} se ráo, trụ {day_pair} chịu {lenh_hanh} dẫn đầu ({rel_lenh}), "
+        "cộng đủ phe hỗ trợ được {ty_le_str}% ({sup_str} trên {tong_str} độ). "
+        "Tỷ số giữa {nhom_nhieu_vi} ({do_nhieu} độ) với {nhom_it_vi} ({do_it} độ){vang_clause}; {band_cue}"
+    ),
+    "cuoi_thu": (
+        "Cuối mùa {month_pair}, bệ {day_pair} gặp {lenh_hanh} thu khí ({rel_lenh}), "
+        "chốt phần trợ lực ở {ty_le_str}% ({sup_str}/{tong_str} độ). "
+        "Phần trội thuộc {nhom_nhieu_vi} ({do_nhieu} độ), phía ít là {nhom_it_vi} ({do_it} độ){vang_clause}; {band_cue}"
+    ),
+    "dong": (
+        "Nền hàn {month_pair} định hình {day_pair} qua {lenh_hanh} cầm quyền ({rel_lenh}), "
+        "để lực nâng đỡ đạt {ty_le_str}% ({sup_str}/{tong_str} độ). "
+        "Tích tụ cao ở {nhom_nhieu_vi} ({do_nhieu} độ), thấp tại {nhom_it_vi} ({do_it} độ){vang_clause}; {band_cue}"
+    ),
+    "cuoi_dong": (
+        "Lúc giao lạnh {month_pair}, gốc {day_pair} neo vào {lenh_hanh} chủ sự ({rel_lenh}) "
+        "với tỷ lệ bảo vệ {ty_le_str}% ({sup_str} trên {tong_str} độ). "
+        "Trọng số dồn {nhom_nhieu_vi} ({do_nhieu} độ), mảnh nhất {nhom_it_vi} ({do_it} độ){vang_clause}; {band_cue}"
+    ),
+}
+
+_BAND_CUE_0069: dict[str, str] = {
+    "nghiêng mỏng rõ": "nền gốc khá mỏng, khó gồng dồn nếu thiếu nguồn tiếp sức.",
+    "hơi nghiêng nhược": "thế lực chưa tới ngưỡng giữa, hợp bồi đều thay vì ép tốc.",
+    "sát ranh giữa": "chỉ số kề sát ranh chuyển, dễ đổi sắc mạnh khi gặp vận mới.",
+    "có lực vượng vừa": "nội lực đủ vững gánh việc nặng nhưng cần van xả hợp lý.",
+    "tụ lực vượng dày": "khí gốc dồn cao, ưu tiên khơi luồng thông hơn là nạp thêm.",
+}
+
+_PHAN_XA_THAP_THAN_0069: dict[str, tuple[str, str]] = {
+    "Tỷ Kiên": (
+        "Tự cầm tay lái ngang hàng trong việc chung, giữ vững lập trường riêng trước khi thương lượng.",
+        "Tựa tinh thần ngang vai để giữ lòng tin, song dễ gồng một mình thay vì mở lời nhờ trợ.",
+    ),
+    "Kiếp Tài": (
+        "Thấy nguồn lực giới hạn liền tăng tốc tranh phần chủ động, phản xạ rất nhanh với nhịp cạnh tranh.",
+        "Cảm áp lực chia phần rõ nên dễ vội nhập cuộc sớm trước lúc rà hết biên an toàn của bản thân.",
+    ),
+    "Thực Thần": (
+        "Gặp việc mới hay xoay sang chế tác ý tưởng ôn hòa, dùng sản phẩm cụ thể thay cho lời tranh cãi.",
+        "Muốn tháo áp lực bằng nhịp sáng tạo nhẹ nhàng, dễ hao sức khi cứ chăm từng chi tiết nhỏ mãi.",
+    ),
+    "Thương Quan": (
+        "Gặp lối mòn cũ liền bật phản biện sắc gọn, muốn phá khung dựng lại thẳng tay khi thấy rườm rà.",
+        "Tư duy nhạy tìm chỗ bất hợp lý trong quy trình, song nói thẳng lúc thiếu lực đệm dễ mỏi tinh thần.",
+    ),
+    "Chính Tài": (
+        "Trước mỗi lựa chọn lớn luôn soi con số thực tế, chi phí dài hạn và mức thu ổn định hàng tháng.",
+        "Quan tâm chặt đến hiệu quả từng đồng bỏ ra, nhiều lúc gánh việc đều tay quá sức vì muốn giữ an.",
+    ),
+    "Thiên Tài": (
+        "Trực giác nhạy bắt nhịp kết nối lẫn lối rẽ sinh lời linh hoạt, gom nhanh nhiều nguồn cùng lúc.",
+        "Mắt nhanh thấy cơ hội ngoài khuôn, nhưng chạy theo nhiều đầu mối song song dễ làm mỏng sức gốc.",
+    ),
+    "Chính Quan": (
+        "Nhận vai trò mới lập tức dựng quy tắc rõ, phân đúng thẩm quyền và giữ chặt chuẩn cam kết chung.",
+        "Đặt tiêu chuẩn trách nhiệm khá cao trên vai, dễ tự siết mình theo kỳ vọng người khác trước khi nghỉ.",
+    ),
+    "Thất Sát": (
+        "Càng gần hạn chót càng bật nhịp cắt gọn dứt khoát, trực tiếp nhận bài toán khó để giải nhanh.",
+        "Áp lực dồn vào thường kích thích chế độ phòng thủ căng, ôm việc nặng trước rồi mới đo sức bền.",
+    ),
+    "Chính Ấn": (
+        "Trước biến số chưa rõ hay lùi về tài liệu gốc, gom đủ lý lẽ kiểm chứng rồi mới lên tiếng chốt.",
+        "Tìm điểm tựa ở hệ thống học thuật bài bản, song suy ngẫm quá kỹ đôi khi làm chậm bước thử nhỏ.",
+    ),
+    "Thiên Ấn": (
+        "Tách khỏi lối nghĩ số đông để soi góc khuất khác thường, im lặng lâu rồi tung ra cách gỡ riêng.",
+        "Nhạy cảm với tín hiệu ngầm quanh mình, cần khoảng yên rõ ràng để biến trực giác thành việc cụ thể.",
+    ),
+}
+
+_PHAN_XA_NHOM_0069: dict[str, str] = {
+    "ti_kiep": "Các khí chủ yếu ẩn sâu nên hành xử đi theo lối tự chủ nội tại, chậm mà kiên định giữ phần mình.",
+    "an": "Lực ngầm nghiêng về gom dữ kiện kín đáo, thích kiểm tra kỹ nền tảng trước lúc công khai quan điểm.",
+    "thuc_thuong": "Mạch biểu đạt nằm phía dưới bề mặt, phát ra thành tay nghề đều đặn và cải tiến âm thầm.",
+    "tai": "Thói quen cân đong tài nguyên vận hành lặng lẽ, ưu tiên giữ biên an toàn hơn phô trương bên ngoài.",
+    "quan_sat": "Ý thức kỷ luật bám chặt từ bên trong, tự đặt thước đo khắt khe dù không ai trực tiếp giám sát.",
+}
+
+_BUOC2_LEAD_0069: dict[str, str] = {
+    "xuan": "Trên dàn can {stems_lo}, {than_str} mở lối hành động: {reflex}",
+    "cuoi_xuan": "Mạch {than_str} nổi lên ở {stems_lo} dẫn cách xử lý: {reflex}",
+    "ha": "Góc lộ {than_str} ({stems_lo}) kéo theo nếp phản ứng: {reflex}",
+    "cuoi_ha": "Lực nổi {than_str} từ {stems_lo} định hình thao tác quen: {reflex}",
+    "thu": "Điểm sáng {than_str} nơi {stems_lo} vạch rõ thói quen: {reflex}",
+    "cuoi_thu": "Cụm {than_str} tại {stems_lo} tạo quán tính ứng xử: {reflex}",
+    "dong": "Sắc {than_str} hiện ở {stems_lo} nuôi phong cách: {reflex}",
+    "cuoi_dong": "Trục {than_str} lộ trên {stems_lo} gợi rõ phản xạ: {reflex}",
+}
+
+_DIEM_VAP_KY_0069: dict[str, tuple[str, str, str, str]] = {
+    "mộc": (
+        "mở nhiều nhánh việc cùng lúc làm loãng sức bền",
+        "dàn trải quá rộng khiến ý tưởng hay bị đứt mạch giữa chừng",
+        "ôm thêm đầu mối mới trước khi đóng gọn việc cũ",
+        "tăng tốc lan rộng làm căng nhịp sinh hoạt và giảm độ sâu",
+    ),
+    "hỏa": (
+        "đẩy tốc độ quyết định quá gắt rồi bỏ qua bước rà nguội",
+        "dồn cảm xúc nóng vào lời nói khiến không khí đối thoại căng",
+        "chạy vượt ngưỡng năng lượng để rồi dễ hụt hơi bất ngờ",
+        "nôn nóng chốt nhanh khi dữ kiện nền chưa kịp chín",
+    ),
+    "thổ": (
+        "bám thói quen cũ quá lâu làm phản xạ đổi mới chậm lại",
+        "ôm trọn trách nhiệm nặng nề mà ngại chia sẻ gánh việc",
+        "trì hoãn cắt bỏ quy trình cồng kềnh vì sợ xáo trộn",
+        "giữ thế phòng thủ kín quá khiến cơ hội tốt trôi qua cạnh",
+    ),
+    "kim": (
+        "vạch ranh cứng nhắc khiến đồng đội dè dặt góp ý thật",
+        "tập trung bắt lỗi nhỏ quá sâu làm giảm tinh thần thử nghiệm",
+        "đặt tiêu chuẩn sắc lạnh quá mức nên khó nương nhau khi vướng",
+        "cắt tỉa vội vàng các nhánh thử còn đang nảy mầm",
+    ),
+    "thủy": (
+        "xoay nhiều phương án trong đầu mà chậm bấm nút quyết định",
+        "chuyển hướng liên tục làm mất độ bám vào mục tiêu dài",
+        "tự rút lui suy tư quá lâu khi lẽ ra cần hỏi thẳng",
+        "nới lỏng khung giờ quá nhiều khiến việc trôi sang ngày sau",
+    ),
+}
+
+_CHUYEN_HOA_DUNG_0069: dict[str, tuple[str, str, str, str]] = {
+    "mộc": (
+        "chốt một đề bài mới theo quý và dành giờ đi bộ ngoài trời",
+        "tập trung nuôi kỹ một năng lực mũi nhọn thay vì rẽ ngang",
+        "ghi lịch phát triển đều từng tuần để sức vươn không hụt",
+        "dựng kế hoạch học ngắn hạn có điểm kết thúc cụ thể",
+    ),
+    "hỏa": (
+        "tóm gọn thông điệp trước khi trao đổi và đón sáng sớm đều",
+        "nói rõ kỳ vọng bằng câu ngắn để giảm hiểu lầm ngầm",
+        "tạo khoảnh khắc chia sẻ kết quả từng chặng với người tin cậy",
+        "đưa việc âm thầm ra ánh sáng qua buổi rà soát nhỏ hàng tuần",
+    ),
+    "thổ": (
+        "khóa sổ tiến độ định kỳ và dọn gọn nền hậu cần sinh hoạt",
+        "chia nhỏ mục tiêu lớn thành mốc tuần có người kiểm chứng",
+        "lập quỹ dự phòng vững vàng để giảm áp lực bất an",
+        "giữ giờ ăn ngủ cố định làm bệ nâng cho mọi quyết sách",
+    ),
+    "kim": (
+        "rà bỏ ba việc rườm rà mỗi tháng và chuẩn hóa bảng kiểm",
+        "định rõ ranh giờ nghỉ nhằm ngăn việc công tràn sang tối",
+        "viết tiêu chí nghiệm thu ngắn gọn trước lúc khởi động nhóm",
+        "tinh giản công cụ theo dõi để giữ đúng thứ tạo giá trị",
+    ),
+    "thủy": (
+        "ngủ đủ và lắng nghe dữ kiện thật trước khi ra kết luận",
+        "dành khoảng lặng ghi chép nhằm hạ nhiệt khi lịch quá dày",
+        "mở đối thoại hai chiều thay vì tự ôm giả định trong đầu",
+        "nghỉ ngắt quãng giữa các ca dài để đầu óc hồi lại độ sáng",
+    ),
+}
+
+_CAU_NOI_HY_0069: dict[str, tuple[str, str, str, str]] = {
+    "mộc": ("bồi thêm mộc nuôi tầm xa", "mượn mộc mở biên tăng trưởng", "dựa mộc dưỡng sinh khí bền", "nối mộc tạo mạch vươn đều"),
+    "hỏa": ("phụ hỏa soi rõ thông điệp", "nhờ hỏa giữ độ ấm gắn kết", "mượn hỏa kích hoạt điểm khởi", "tiếp hỏa làm sáng đầu ra"),
+    "thổ": ("ghép thổ neo chắc kết quả", "lấy thổ dựng bệ chịu tải", "tựa thổ gom gọn nguồn lực", "dùng thổ giữ nhịp ổn định"),
+    "kim": ("kèm kim lọc sạch phần thừa", "nhờ kim dựng chuẩn minh bạch", "mượn kim siết kỷ luật gọn", "tựa kim rèn biên rõ nét"),
+    "thủy": ("đi kèm thủy lưu thông mềm", "nhờ thủy dịu bớt độ căng", "mượn thủy nối mạch linh hoạt", "lấy thủy giữ sự uyển chuyển"),
+}
+
+_BUOC3_FRAME_0069: dict[str, str] = {
+    "xuan": "Nút vướng hay phát sinh phía {ky}: {vap}. Lối mở dựa về {dung} — {doi}, {hy_noi}.{extra}",
+    "cuoi_xuan": "Điểm dễ trượt nằm ở {ky}: {vap}. Chiều điều phối là {dung} ({doi}); {hy_noi}.{extra}",
+    "ha": "Góc cần dè chừng thuộc {ky}: {vap}. Cách giải nhiệt xoay sang {dung}: {doi}, {hy_noi}.{extra}",
+    "cuoi_ha": "Thách thức lớn nghiêng về {ky}: {vap}. Hướng cân lại ở {dung} ({doi}), {hy_noi}.{extra}",
+    "thu": "Chỗ dễ kẹt phát từ {ky}: {vap}. Biện pháp gạn lọc là {dung} — {doi}, {hy_noi}.{extra}",
+    "cuoi_thu": "Rào cản tiềm ẩn ở {ky}: {vap}. Cửa tháo gỡ nằm tại {dung} ({doi}); {hy_noi}.{extra}",
+    "dong": "Sức ì hay tụ nơi {ky}: {vap}. Động lực đánh thức nhờ {dung}: {doi}, {hy_noi}.{extra}",
+    "cuoi_dong": "Vùng dễ lệch hướng là {ky}: {vap}. Chỗ tựa chuyển nhịp qua {dung} ({doi}), {hy_noi}.{extra}",
+}
+
+_HANH_DONG_2027_0069: dict[str, tuple[str, str, str, str]] = {
+    "mộc": (
+        "Suốt {can_chi_nam}, ưu tiên một kế hoạch học sâu quay góc {hd_p} (điểm nhấn {hd_m}) thay vì ôm nhiều dự án rời.",
+        "Vào {can_chi_nam}, mở nhịp sáng sớm bên sắc {hd_m} hướng {hd_p} để tích lũy kỹ năng đường dài.",
+        "Cả {can_chi_nam}, nuôi chắc một mục tiêu tăng trưởng cốt lõi gắn hướng {hd_p} và tông {hd_m}.",
+        "Đón {can_chi_nam}, chọn hướng {hd_p} phối sắc {hd_m} làm nơi tập trung sức mở mới từng bước.",
+    ),
+    "hỏa": (
+        "Suốt {can_chi_nam}, chốt lịch trình bày ngắn gọn ở không gian sáng {hd_p} sắc {hd_m} để ý tưởng sớm rõ nét.",
+        "Vào {can_chi_nam}, rèn nhịp phản hồi ấm áp theo hướng {hd_p} (nét {hd_m}) nhằm giải tỏa hiểu lầm.",
+        "Cả {can_chi_nam}, duy trì buổi tổng kết công khai định kỳ gắn góc {hd_p} và sắc {hd_m}.",
+        "Đón {can_chi_nam}, kích hoạt tiến độ bằng ánh sáng ấm hướng {hd_p} cùng điểm nhấn {hd_m}.",
+    ),
+    "thổ": (
+        "Suốt {can_chi_nam}, khóa sổ rà soát hàng tuần gắn sắc {hd_m} tại trục {hd_p} trước khi nhận thêm cam kết.",
+        "Vào {can_chi_nam}, củng cố nếp sinh hoạt bền vững theo tông {hd_m} ở vùng {hd_p} để giữ vững nền.",
+        "Cả {can_chi_nam}, xây gọn quy trình hậu cần xoay quanh điểm neo {hd_p} và màu {hd_m}.",
+        "Đón {can_chi_nam}, gom chắc nguồn lực nền theo trục {hd_p} sắc {hd_m} rồi mới tính mở rộng.",
+    ),
+    "kim": (
+        "Suốt {can_chi_nam}, cắt gọn danh mục việc thừa mỗi cuối tháng theo kỷ luật {hd_p} với sắc {hd_m}.",
+        "Vào {can_chi_nam}, thiết lập khung giờ ranh giới rõ tại góc {hd_p} (điểm {hd_m}) nhằm bảo vệ sức tập trung.",
+        "Cả {can_chi_nam}, chuẩn hóa tiêu chí nghiệm thu đơn giản gắn hướng {hd_p} và tông {hd_m}.",
+        "Đón {can_chi_nam}, dọn sạch đầu mối kém hiệu quả theo trật tự {hd_p} cùng sắc {hd_m}.",
+    ),
+    "thủy": (
+        "Suốt {can_chi_nam}, giữ nhịp ngủ đủ ở góc thoáng {hd_p} sắc {hd_m} và kiểm số liệu thật trước khi chốt.",
+        "Vào {can_chi_nam}, tạo khoảng lặng tái tạo hướng {hd_p} (tông {hd_m}) giữa các chặng áp lực cao.",
+        "Cả {can_chi_nam}, mở kênh trao đổi hai chiều rõ dữ kiện gắn sắc {hd_m} phía {hd_p}.",
+        "Đón {can_chi_nam}, ưu tiên thư giãn sâu nơi hướng {hd_p} phối màu {hd_m} để đầu óc luôn linh hoạt.",
+    ),
+}
+
+_TUONG_TAC_FRAME_0069: dict[str, str] = {
+    "xuan": "{ref_pair} mang {y_stem} ({y_stem_el}, {y_stem_role}) cùng {y_branch} ({y_branch_el}, {y_branch_role}) chạm {dm_stem} ({dm_el}, {rel_dm}). {dv_bridge}{natal_touch}",
+    "cuoi_xuan": "Khi {ref_pair} vận hành, {y_stem} {y_stem_el} ({y_stem_role}) đi kèm {y_branch} {y_branch_el} ({y_branch_role}) nối tới {dm_stem} ({rel_dm}). {dv_bridge}{natal_touch}",
+    "ha": "Lực năm {ref_pair} gồm {y_stem} ({y_stem_el}, {y_stem_role}) và {y_branch} ({y_branch_el}, {y_branch_role}) soi thẳng {dm_stem} ({rel_dm}). {dv_bridge}{natal_touch}",
+    "cuoi_ha": "Ở {ref_pair}, bộ đôi {y_stem} ({y_stem_el}, {y_stem_role})–{y_branch} ({y_branch_el}, {y_branch_role}) tương tác cùng {dm_stem} ({dm_el}, {rel_dm}). {dv_bridge}{natal_touch}",
+    "thu": "Gió năm {ref_pair} đẩy {y_stem} ({y_stem_el}, {y_stem_role}) lẫn {y_branch} ({y_branch_el}, {y_branch_role}) về phía {dm_stem} ({rel_dm}). {dv_bridge}{natal_touch}",
+    "cuoi_thu": "Chu kỳ {ref_pair} đặt {y_stem} ({y_stem_el}, {y_stem_role}) với {y_branch} ({y_branch_el}, {y_branch_role}) cạnh gốc {dm_stem} ({rel_dm}). {dv_bridge}{natal_touch}",
+    "dong": "Nhịp {ref_pair} đem {y_stem} ({y_stem_el}, {y_stem_role}) và {y_branch} ({y_branch_el}, {y_branch_role}) qua nền {dm_stem} ({dm_el}, {rel_dm}). {dv_bridge}{natal_touch}",
+    "cuoi_dong": "Sang {ref_pair}, khí {y_stem} ({y_stem_el}, {y_stem_role}) hợp lực {y_branch} ({y_branch_el}, {y_branch_role}) đối chiếu {dm_stem} ({rel_dm}). {dv_bridge}{natal_touch}",
+}
+
+_DV_BRIDGE_FRAME_0069: tuple[str, str, str, str] = (
+    "Can {y_stem} nối {dv_stem} ({rel_s}), chi {y_branch} song hành {dv_branch} ({rel_b}) nên nhịp xoay từng bước vừa.",
+    "Trục can {y_stem}–{dv_stem} ({rel_s}) và chi {y_branch}–{dv_branch} ({rel_b}) tạo thế điều chỉnh tuần tự.",
+    "Cặp {y_stem}–{dv_stem} ({rel_s}) đi cùng {y_branch}–{dv_branch} ({rel_b}) nhắc rà tiến độ sát thực tế.",
+    "Quan hệ {y_stem}–{dv_stem} ({rel_s}) bên cạnh {y_branch}–{dv_branch} ({rel_b}) gợi nhịp tích lũy có kiểm soát.",
+)
+
+
+def _can_chi_nam_0069(year: int) -> tuple[str, str, str, str, str]:
+    """Tính Can Chi năm theo chu kỳ 60 Hoa Giáp (0-LLM, không ghi cứng)."""
+    stem = HEAVENLY_STEMS[(year - 4) % 10]
+    branch = EARTHLY_BRANCHES[(year - 4) % 12]
+    return f"{stem} {branch}", stem, branch, STEM_ELEMENT[stem], BRANCH_ELEMENT[branch]
+
+
+def _role_tag_0069(el: str, dung: str, hy: str, ky: str) -> str:
+    if el == dung:
+        return "hợp bổ trợ"
+    if el == hy:
+        return "dạng hỗ trợ"
+    if el == ky:
+        return "cần tiết chế"
+    return "trung hòa"
+
+
+def _build_trich_dan_goc_0069(ctx: dict, ref_pair: str) -> list[dict]:
+    """Chọn đúng 3 đầu sách phạm vi công cộng đã kiểm chứng trên kho, gắn lý do riêng cho lá."""
+    s_grp = ctx["season_group"]
+    has_dh = bool(ctx["dt_raw"].get("dieu_hau"))
+    dm_stem = ctx["dm_stem"]
+    mb = ctx["month_branch"]
+    dung = ctx["dung"]
+    ty_le_str = _so_vn(ctx["ty_le"])
+    candidates: list[tuple[str, str]] = []
+    if has_dh or s_grp in ("ha", "cuoi_ha", "dong", "cuoi_dong"):
+        candidates.append((
+            "cung_thong",
+            f"Cân khí {ctx['season']} của {dm_stem} tháng {mb} theo phép điều tiết {dung}.",
+        ))
+    candidates.append((
+        "trich_thien_tuy",
+        f"Đọc khí thế {dm_stem} ({ty_le_str}%) cùng mạch thông {dung} quanh {ctx['day_pair']}.",
+    ))
+    candidates.append((
+        "uyen_hai",
+        f"Soi {ctx['cach_name']} ở {mb} và sự phối hợp thần lộ {ctx['year_pair'].split()[0]}/{ctx['hour_pair'].split()[0]}.",
+    ))
+    candidates.append((
+        "tam_menh",
+        f"Chiếu vận hạn cùng {ref_pair} trên trục {ctx['year_pair']}–{ctx['hour_pair']}.",
+    ))
+    out: list[dict] = []
+    seen: set[str] = set()
+    for key, reason in candidates:
+        if key in seen:
+            continue
+        seen.add(key)
+        book_id, title_vi = _PD_BOOKS_0069[key]
+        out.append({"book_id": book_id, "title_vi": title_vi, "ly_do_lien_ket": reason})
+        if len(out) == 3:
+            break
+    return out
+
+
+def _build_luan_sau_0069(result: dict, ctx: dict, *, reference_year: int = 2027) -> dict:
+    """Dựng khối `luan_sau_0069` (chiều sâu nhân quả 4 lớp, 0-LLM, thuần tất định)."""
+    dm_stem = ctx["dm_stem"]
+    dm_el = ctx["dm_el"]
+    dung = ctx["dung"]
+    hy = ctx["hy"]
+    ky = ctx["ky"]
+    band = ctx["band"]
+    s_grp = ctx["season_group"]
+    q_idx = _QUARTER_BY_SEASON_0069.get(s_grp, 0)
+    ty_le_str = _so_vn(ctx["ty_le"])
+    sup_str = _so_vn(ctx["support_score"])
+    tong_str = _so_vn(ctx["tong_do"])
+    n_max = ctx["nhom_nhieu"]
+    n_min = ctx["nhom_it"]
+    do_nhieu = _so_vn(ctx["do_nhom"][n_max])
+    do_it = _so_vn(ctx["do_nhom"][n_min])
+    vang_clause = (
+        f", vắng {', '.join(ctx['hanh_vang'])}"
+        if ctx["hanh_vang"]
+        else f", mỏng nhất {ctx['hanh_it']}"
+    )
+
+    # 1. Hình tượng đời sống (tái sử dụng ma trận 120 ô Nhật Chủ × Mùa sinh đã kiểm định)
+    im = get_seasonal_imagery(dm_stem, ctx["month_branch"])
+    mod = get_modern_metaphor(dm_stem, ctx["month_branch"])
+    mod_img = mod["tuong_doi_song_hien_dai"].rstrip(".")
+    mod_bal = mod["co_che_can_bang_vi"]
+    img_frame = _IMAGERY_FRAME_0069.get(s_grp, _IMAGERY_FRAME_0069["xuan"])
+    # Loại ngoặc kép không cần thiết để text sạch & giữ nhất quán kiểu câu.
+    hinh_tuong_doi_song = img_frame.format(
+        dm_stem=dm_stem,
+        dm_el=dm_el,
+        dm_pol=ctx["dm_pol"],
+        month_branch=ctx["month_branch"],
+        mod_img=mod_img,
+        scene_vi=im["scene_vi"],
+        cach_name=ctx["cach_name"],
+        ty_le_str=ty_le_str,
+        mod_bal=mod_bal,
+    ).replace("«", "").replace("»", "")
+
+    # 2. Mạch nhân quả 3 mắt xích
+    rel_lenh = _quan_he_hai_hanh(dm_el, ctx["lenh_hanh"])
+    buoc_1 = _GOC_KHI_MOLD_0069.get(s_grp, _GOC_KHI_MOLD_0069["xuan"]).format(
+        day_pair=ctx["day_pair"],
+        month_pair=ctx["month_pair"],
+        lenh_hanh=ctx["lenh_hanh"],
+        rel_lenh=rel_lenh,
+        ty_le_str=ty_le_str,
+        sup_str=sup_str,
+        tong_str=tong_str,
+        nhom_nhieu_vi=_NHOM_VIET[n_max],
+        nhom_it_vi=_NHOM_VIET[n_min],
+        do_nhieu=do_nhieu,
+        do_it=do_it,
+        vang_clause=vang_clause,
+        band_cue=_BAND_CUE_0069.get(band, _BAND_CUE_0069["sát ranh giữa"]),
+    )
+
+    tt = result.get("thap_than_pattern") or {}
+    dominant = tt.get("dominant") or []
+    favs = result.get("favorable_combinations") or []
+    warns = result.get("warnings") or []
+    if dominant:
+        than_str = ", ".join(dominant[:2]) if len(dominant) > 1 else dominant[0]
+        reflex_pair = _PHAN_XA_THAP_THAN_0069.get(dominant[0])
+        if reflex_pair:
+            base_reflex = reflex_pair[0] if ctx["strength_tag"] == "strong" else reflex_pair[1]
+        else:
+            base_reflex = _PHAN_XA_NHOM_0069.get(n_max, _PHAN_XA_NHOM_0069["tai"])
+        stems_lo = f"{ctx['year_pair'].split()[0]}/{ctx['month_pair'].split()[0]}/{ctx['hour_pair'].split()[0]}"
+        buoc_2_head = _BUOC2_LEAD_0069.get(s_grp, _BUOC2_LEAD_0069["xuan"]).format(
+            stems_lo=stems_lo, than_str=than_str, reflex=base_reflex
+        )
+    else:
+        base_reflex = _PHAN_XA_NHOM_0069.get(n_max, _PHAN_XA_NHOM_0069["tai"])
+        buoc_2_head = f"Bốn trụ {ctx['bon_tru']} ít thần lộ ngoài {dm_stem}: {base_reflex}"
+    if warns:
+        buoc_2_tail = f" Cọ xát chính đến từ {warns[0]['name']}, dễ kéo phản ứng gắt hơn dự kiến."
+    elif favs:
+        buoc_2_tail = f" Mạch {favs[0]['name']} giúp đổi ý tưởng thành kết quả rõ nét."
+    else:
+        buoc_2_tail = f" Cặp {ctx['hanh_nhieu']}–{ctx['hanh_nhi']} ({_quan_he_hai_hanh(ctx['hanh_nhieu'], ctx['hanh_nhi'])}) điều tiết cách ra quyết định."
+    buoc_2 = buoc_2_head + buoc_2_tail
+
+    ky_vap = _DIEM_VAP_KY_0069.get(ky, _DIEM_VAP_KY_0069["thổ"])[q_idx]
+    dung_doi = _CHUYEN_HOA_DUNG_0069.get(dung, _CHUYEN_HOA_DUNG_0069["thủy"])[q_idx]
+    hy_noi = _CAU_NOI_HY_0069.get(hy, _CAU_NOI_HY_0069["kim"])[q_idx]
+    extra = (
+        f" Khuyết {', '.join(ctx['hanh_vang'])} cần bù chậm từng ngày."
+        if ctx["hanh_vang"]
+        else f" Đủ năm hành, ưu tiên khơi {ctx['hanh_it']}."
+    )
+    buoc_3 = _BUOC3_FRAME_0069.get(s_grp, _BUOC3_FRAME_0069["xuan"]).format(
+        ky=ky, vap=ky_vap, dung=dung, doi=dung_doi, hy_noi=hy_noi, extra=extra
+    )
+
+    mach_nhan_qua = [
+        {"buoc": 1, "nhan": "Gốc khí", "noi_dung": buoc_1},
+        {"buoc": 2, "nhan": "Phản xạ hành xử", "noi_dung": buoc_2},
+        {"buoc": 3, "nhan": "Điểm vấp & chuyển hóa", "noi_dung": buoc_3},
+    ]
+
+    # 3. Điểm rơi Lưu niên × Đại vận (tính động theo 60 Hoa Giáp từ reference_year)
+    ref_pair, y_stem, y_branch, y_stem_el, y_branch_el = _can_chi_nam_0069(reference_year)
+    dv_sec = result.get("dai_van_current") or {}
+    cur_dv = dv_sec.get("current_cycle")
+    if cur_dv:
+        dv_stem = cur_dv.get("stem", "")
+        dv_branch = cur_dv.get("branch", "")
+        dv_stem_el = STEM_ELEMENT.get(dv_stem, "")
+        dv_branch_el = BRANCH_ELEMENT.get(dv_branch, "")
+        dai_van_label = f"{dv_stem} {dv_branch} ({cur_dv.get('start_age')}–{cur_dv.get('end_age')} tuổi)"
+        if _LUC_XUNG_0069.get(y_branch) == dv_branch:
+            dv_bridge = f"{y_branch} đối xung đại vận {dv_branch}, nên chủ động sắp lại ưu tiên sớm."
+        elif _LUC_HOP_0069.get(y_branch) == dv_branch:
+            dv_bridge = f"{y_branch} lục hợp đại vận {dv_branch}, thuận gom đồng thuận cho việc đã rõ."
+        else:
+            dv_bridge = _DV_BRIDGE_FRAME_0069[q_idx].format(
+                y_stem=y_stem,
+                dv_stem=dv_stem,
+                rel_s=_quan_he_hai_hanh(y_stem_el, dv_stem_el),
+                y_branch=y_branch,
+                dv_branch=dv_branch,
+                rel_b=_quan_he_hai_hanh(y_branch_el, dv_branch_el),
+            )
+    else:
+        start_age = ctx.get("starting_age")
+        dai_van_label = (
+            f"Chưa vào đại vận chính (khởi vận tuổi {start_age})"
+            if start_age is not None
+            else "Chưa xác định đại vận chính"
+        )
+        dv_bridge = (
+            f"Chưa tới đại vận chính thức, nên {ref_pair} tác động trực tiếp vào {ctx['day_pair']} và {ctx['month_branch']}."
+        )
+
+    natal_touch = ""
+    if _LUC_XUNG_0069.get(y_branch) == ctx["day_branch"]:
+        natal_touch = f" Chi {y_branch} xung ngày {ctx['day_branch']}, hãy tách rõ lịch việc và giờ nghỉ."
+    elif _LUC_HOP_0069.get(y_branch) == ctx["day_branch"]:
+        natal_touch = f" Chi {y_branch} hợp ngày {ctx['day_branch']}, tiện bồi đắp cam kết gần."
+    elif _LUC_XUNG_0069.get(y_branch) == ctx["month_branch"]:
+        natal_touch = f" Chi {y_branch} xung tháng {ctx['month_branch']}, kế hoạch nghề dễ đổi nhịp."
+
+    tuong_tac = _TUONG_TAC_FRAME_0069.get(s_grp, _TUONG_TAC_FRAME_0069["xuan"]).format(
+        ref_pair=ref_pair,
+        y_stem=y_stem,
+        y_stem_el=y_stem_el,
+        y_stem_role=_role_tag_0069(y_stem_el, dung, hy, ky),
+        y_branch=y_branch,
+        y_branch_el=y_branch_el,
+        y_branch_role=_role_tag_0069(y_branch_el, dung, hy, ky),
+        dm_stem=dm_stem,
+        dm_el=dm_el,
+        rel_dm=_quan_he_hai_hanh(y_stem_el, dm_el),
+        dv_bridge=dv_bridge,
+        natal_touch=natal_touch,
+    )
+    hd_p, hd_m, _hd_g = _HANH_GOI_MO.get(dung, ("Đông", "xanh", ""))
+    huong_chuyen_hoa = _HANH_DONG_2027_0069.get(dung, _HANH_DONG_2027_0069["thủy"])[q_idx].format(
+        can_chi_nam=ref_pair, hd_p=hd_p, hd_m=hd_m
+    )
+
+    return {
+        "version": "0069-v1",
+        "hinh_tuong_doi_song": hinh_tuong_doi_song,
+        "mach_nhan_qua": mach_nhan_qua,
+        "diem_roi_2027": {
+            "reference_year": reference_year,
+            "can_chi_nam": ref_pair,
+            "dai_van_label": dai_van_label,
+            "tuong_tac": tuong_tac,
+            "huong_chuyen_hoa": huong_chuyen_hoa,
+        },
+        "trich_dan_goc": _build_trich_dan_goc_0069(ctx, ref_pair),
+    }
+
+
+def _personalize_result(result: dict, state: dict, current_age: int | None, *, reference_year: int = 2027) -> dict:
     ctx = _rut_dac_trung(state, current_age)
     result["paradigm_guard"] = _personalize_guard(ctx)
     result["overview"] = _personalize_overview(ctx)
@@ -968,22 +1519,31 @@ def _personalize_result(result: dict, state: dict, current_age: int | None) -> d
         _personalize_bo_huong(result["bo_huong"], ctx)
     _personalize_tinh_cach_muoi_than(result, ctx)
     result["closing"] = _personalize_closing(ctx)
+    result["luan_sau_0069"] = _build_luan_sau_0069(result, ctx, reference_year=reference_year)
     return result
 
 
-def compose_luan_giai(bat_tu_state: dict, current_age: int | None = None) -> dict:
+def compose_luan_giai(
+    bat_tu_state: dict,
+    current_age: int | None = None,
+    *,
+    reference_year: int = 2027,
+) -> dict:
     """Synthesize a comprehensive Bát Tự interpretation in paradigm tone.
 
     Args:
         bat_tu_state: Output of `cast_bat_tu(...)` — contains pillars, day_master,
             ngu_hanh, cach_cuc, dung_than, truong_sinh, than_sat, dai_van, etc.
         current_age: Optional. If provided, will identify current Đại Vận cycle.
+        reference_year: Target year for `luan_sau_0069.diem_roi_2027` (default 2027).
 
     Returns:
         Dict with structured narrative sections, ready for JSON API response.
     """
     if "tu_tru" not in bat_tu_state:
         raise ValueError("bat_tu_state must contain 'tu_tru' key (from cast_bat_tu)")
+    if isinstance(reference_year, bool) or not isinstance(reference_year, int) or reference_year < 1:
+        raise ValueError("reference_year must be a positive integer")
 
     result = {
         "method_id": METHOD_ID,
@@ -1007,4 +1567,4 @@ def compose_luan_giai(bat_tu_state: dict, current_age: int | None = None) -> dic
         "closing": _compose_closing(bat_tu_state),
     }
     polished = _polish_t1_result(result)
-    return _personalize_result(polished, bat_tu_state, current_age)
+    return _personalize_result(polished, bat_tu_state, current_age, reference_year=reference_year)

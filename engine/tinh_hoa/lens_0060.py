@@ -10,6 +10,7 @@ Mục tiêu:
 """
 from __future__ import annotations
 
+import math
 import re
 import unicodedata
 
@@ -81,8 +82,20 @@ _PHONG_KIEN_CAM = re.compile(
     re.I,
 )
 
-# Khóa lệch lứa tuổi theo 4 nhóm trưởng thành decisions/0060.
+# Khóa lệch lứa tuổi theo trẻ em < 18 và 4 nhóm trưởng thành decisions/0060.
 _LECH_TUOI: dict[str, re.Pattern[str]] = {
+    "tre_em": re.compile(
+        r"\b(?:hôn\s+nhân|kết\s+hôn|ngoại\s+tình|ly\s+hôn|ly\s+dị|cưới\s+muộn|cưới\s+sớm|"
+        r"lấy\s+vợ|lấy\s+chồng|đời\s+vợ|đời\s+chồng|tái\s+giá|tái\s+hôn|bạn\s+đời|"
+        r"t[ìỳ]\s+thiếp|thứ\s+thất|thê\s+thiếp|vợ\s+bé|vợ\s+lẽ|nhân\s+tình|bồ\s+bịch|tiểu\s+tam|"
+        r"dâm\s+dật|dâm\s+loạn|dâm\s+đãng|sắc\s+dục|dục\s+tình|xướng\s+k[ĩỹ]|"
+        r"nghỉ\s+hưu|hưu\s+trí|về\s+già|tuổi\s+già|xế\s+chiều|xế\s+bóng|chăm\s+cháu|"
+        r"con\s+cháu\s+sum\s+vầy|tiền\s+mãn\s+kinh|mãn\s+kinh|bầu\s+bí|sinh\s+nở|sinh\s+con|có\s+con\s+riêng|"
+        r"thai\s+sản|phòng\s+the|tình\s+dục|chuyện\s+giường\s+chiếu|"
+        r"tự\s+tử|tự\s+sát|chết\s+non|"
+        r"vãn\s+niên|văn\s+niên|tuổi\s+trung\s+niên)\b",
+        re.I,
+    ),
     "khoi_lap": re.compile(
         r"(nghỉ\s+hưu|hưu\s+trí|về\s+già|tuổi\s+già|xế\s+chiều|chăm\s+cháu|"
         r"con\s+cháu\s+sum\s+vầy|sống\s+thọ|trường\s+thọ|lục\s+thập|ngũ\s+thập|"
@@ -401,7 +414,7 @@ def _la_menh_de_hop_le(cau: str, g_norm: str, nhom_tuoi: str | None) -> bool:
             return False
 
     if nhom_tuoi and nhom_tuoi in _LECH_TUOI:
-        if _LECH_TUOI[nhom_tuoi].search(clean):
+        if _LECH_TUOI[nhom_tuoi].search(cau):
             return False
     return True
 
@@ -410,9 +423,19 @@ def _chuan_hoa_dau_vao(cau: str, gender: str | None, tuoi_mu: int | None) -> tup
     s = unicodedata.normalize("NFC", str(cau or "")).strip()
     g_norm = norm_gender(gender, default="")
     nhom: str | None = None
-    if tuoi_mu is not None and isinstance(tuoi_mu, (int, float)) and not isinstance(tuoi_mu, bool) and tuoi_mu > 0:
-        n = nhom_tuoi_0060(int(tuoi_mu))
-        nhom = n if n in _LECH_TUOI else None
+    if (
+        tuoi_mu is not None
+        and isinstance(tuoi_mu, (int, float))
+        and not isinstance(tuoi_mu, bool)
+        and math.isfinite(tuoi_mu)
+        and tuoi_mu > 0
+    ):
+        t_int = int(tuoi_mu)
+        if t_int < 18:
+            nhom = "tre_em"
+        else:
+            n = nhom_tuoi_0060(t_int)
+            nhom = n if n in _LECH_TUOI else None
     return s, g_norm, nhom
 
 

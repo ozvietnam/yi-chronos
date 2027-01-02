@@ -566,5 +566,18 @@ export function zeroizeEyeShenInput(input) {
       input[key] = 0;
     }
   }
+  const purkinje = input.purkinjeInput;
+  if (purkinje && typeof purkinje === "object") {
+    for (const ptKey of ["innerCorner", "outerCorner", "irisCenter", "glintPoint"]) {
+      const pt = purkinje[ptKey];
+      if (pt && typeof pt === "object") {
+        if (Object.prototype.hasOwnProperty.call(pt, "x")) pt.x = 0;
+        if (Object.prototype.hasOwnProperty.call(pt, "y")) pt.y = 0;
+      }
+    }
+    if (Object.prototype.hasOwnProperty.call(purkinje, "radius")) {
+      purkinje.radius = 0;
+    }
+  }
   return { zeroized: true };
 }
