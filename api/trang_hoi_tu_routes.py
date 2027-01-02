@@ -32,6 +32,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import Column, Float, MetaData, String, Table, Text, desc, insert, select
 
 from api.service_auth import optional_caller, rate_limit_caller, require_caller
+from engine.cross_paradigm.nhan_tuong_6d import NhanTuong6dPayload
 from engine.cross_paradigm.plain_tiers import (
     _PROMPT_LEAK_RES,  # noqa: F401
     _attach_plain_tiers,
@@ -88,7 +89,12 @@ def _try_read_precomputed_cache(
     """Trả ngay bản đã lưu sẵn đạt `4L_PASS` (<15ms) nếu đúng chủ sở hữu và khớp `input_digest` thống nhất."""
     if not (uid.isascii() and uid.isdigit()):
         return None
-    if (req.query_topic or "").strip() or req.facing_deg is not None or req.nhan_tuong_profile:
+    if (
+        (req.query_topic or "").strip()
+        or req.facing_deg is not None
+        or req.nhan_tuong_profile
+        or req.nhan_tuong_6d is not None
+    ):
         return None
     raw_birth = req.birth_datetime_local.strip().replace(" ", "T")
     if raw_birth.endswith("Z") or ("+" in raw_birth[10:]) or ("-" in raw_birth[10:]):
@@ -280,6 +286,7 @@ class TrangHoiTuRequest(BaseModel):
     as_of_datetime_local: Optional[str] = Field(default=None, max_length=40)
     facing_deg: Optional[float] = Field(default=None, ge=0.0, lt=360.0)
     nhan_tuong_profile: Optional[dict[str, Any]] = None
+    nhan_tuong_6d: Optional[NhanTuong6dPayload] = None
     case_label: str = Field(default="ho_so_tham_chieu", max_length=80)
 
 
@@ -347,6 +354,7 @@ def post_trang_hoi_tu(
             as_of_datetime_local=req.as_of_datetime_local,
             facing_deg=req.facing_deg,
             nhan_tuong_profile=req.nhan_tuong_profile,
+            nhan_tuong_6d=req.nhan_tuong_6d,
             ung_nghiem_saved=saved,
             case_label=req.case_label,
         )

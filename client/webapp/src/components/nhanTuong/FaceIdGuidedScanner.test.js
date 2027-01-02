@@ -116,4 +116,94 @@ describe("FaceIdGuidedScanner (decisions/0064)", () => {
     expect(stopLate).toHaveBeenCalledTimes(1);
     expect(intervalSpy).not.toHaveBeenCalled();
   });
+
+  it("P1-1 + P2-2: mở đúng .frame từ detectImage, chặn SVG, xóa trắng Float32Array và đóng adapter khi unmount", async () => {
+    const landmarksBuffer = new Float32Array(478 * 3);
+    for (let i = 0; i < 478; i += 1) {
+      landmarksBuffer[i * 3] = 0.5 + ((i % 17) - 8) * 0.015;
+      landmarksBuffer[i * 3 + 1] = 0.5 + (Math.floor(i / 17) - 14) * 0.015;
+      landmarksBuffer[i * 3 + 2] = 0.01 * (i % 5);
+    }
+    const matrixBuffer = new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]);
+    const blendshapeNames = ["eyeBlinkLeft", "mouthSmileLeft"];
+    const blendshapeScores = new Float32Array([0.1, 0.35]);
+    const closeSpy = vi.fn();
+    const singleImageAdapterFactory = vi.fn(async () => ({
+      ok: true,
+      adapter: {
+        detectImage: () => ({
+          ok: true,
+          mode: "3d_478_image",
+          frame: {
+            landmarksBuffer,
+            matrixBuffer,
+            euler: { valid: true, yawDeg: 0, pitchDeg: 0, rollDeg: 0 },
+            blendshapeNames,
+            blendshapeScores,
+          },
+        }),
+        close: closeSpy,
+      },
+    }));
+
+    const origImage = globalThis.Image;
+    const origCreateObjectURL = URL.createObjectURL;
+    const origRevokeObjectURL = URL.revokeObjectURL;
+    URL.createObjectURL = vi.fn(() => "blob:mock-local-img");
+    URL.revokeObjectURL = vi.fn();
+    globalThis.Image = class FakeImage {
+      set src(_v) {
+        queueMicrotask(() => this.onload?.());
+      }
+    };
+
+    try {
+      const events = [];
+      const host = document.createElement("div");
+      document.body.appendChild(host);
+      const app = createApp(FaceIdGuidedScanner, {
+        singleImageAdapterFactory,
+        onScanComplete: (p) => events.push(p),
+      });
+      app.mount(host);
+      await nextTick();
+
+      const input = host.querySelector('input[type="file"].fid-sr-file');
+      // 1) Chặn SVG
+      Object.defineProperty(input, "files", {
+        value: [{ type: "image/svg+xml", name: "bad.svg" }],
+        configurable: true,
+      });
+      input.dispatchEvent(new Event("change"));
+      await nextTick();
+      expect(host.textContent).toContain("không nhận tệp SVG");
+      expect(singleImageAdapterFactory).not.toHaveBeenCalled();
+
+      // 2) Nhận PNG hợp lệ -> giải gói .frame, tính metrics18 & zeroize sạch Float32Array
+      Object.defineProperty(input, "files", {
+        value: [{ type: "image/png", name: "face.png" }],
+        configurable: true,
+      });
+      input.dispatchEvent(new Event("change"));
+      for (let i = 0; i < 6; i += 1) {
+        await Promise.resolve();
+        await nextTick();
+      }
+
+      expect(events).toHaveLength(1);
+      expect(events[0].mode).toBe("3d_478");
+      expect(events[0].sourceType).toBe("single_image_static");
+      expect(events[0].eyeShen.confidenceCapPct).toBe(65);
+      expect(landmarksBuffer.every((v) => v === 0)).toBe(true);
+      expect(matrixBuffer.every((v) => v === 0)).toBe(true);
+      expect(closeSpy).toHaveBeenCalledTimes(1);
+
+      app.unmount();
+      host.remove();
+    } finally {
+      globalThis.Image = origImage;
+      URL.createObjectURL = origCreateObjectURL;
+      URL.revokeObjectURL = origRevokeObjectURL;
+    }
+  });
 });

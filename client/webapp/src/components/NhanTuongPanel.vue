@@ -108,6 +108,13 @@ const numericPersonId = computed(() => {
   return /^[1-9]\d*$/.test(s) ? Number(s) : "";
 });
 
+const singleImageRequestTick = ref(0);
+async function openSingleImageFromHero() {
+  inputMode.value = "local";
+  await nextTick();
+  singleImageRequestTick.value += 1;
+}
+
 const soulmateUserId = computed(() => {
   const raw = currentUser.value?.user_id ?? currentUser.value?.id;
   return raw !== null && raw !== undefined ? raw : "";
@@ -884,6 +891,32 @@ onBeforeUnmount(() => {
       </div>
     </div>
 
+    <!-- Cổng mở nhanh Gương 3D & Tải 1 Ảnh ngay mặt tiền (decisions/0069) -->
+    <section class="nt-hero-3d no-print" data-test="nt-hero-3d" aria-label="Gương 3D và soi 1 ảnh tại máy">
+      <div class="nt-hero-3d-copy">
+        <strong>Gương Đầu 3D · 478 điểm tại máy</strong>
+        <span>Quét 3 nhịp (~3 giây) hoặc tải 1 ảnh tĩnh — không gửi ảnh đi, trả Chân Dung Thực Chứng 6 phần.</span>
+      </div>
+      <div class="nt-hero-3d-actions">
+        <button
+          type="button"
+          class="nt-hero-3d-primary"
+          data-test="nt-hero-open-3d-btn"
+          @click="inputMode = 'local'"
+        >
+          Mở Gương 3D · Quét 3 nhịp (~3 giây)
+        </button>
+        <button
+          type="button"
+          class="nt-hero-3d-ghost"
+          data-test="nt-hero-single-img-btn"
+          @click="openSingleImageFromHero"
+        >
+          Chọn 1 Ảnh Dựng Đầu 3D &amp; Soi Nhãn Thần
+        </button>
+      </div>
+    </section>
+
     <div class="nt-mode-bar" role="tablist" aria-label="Chọn cách bắt đầu">
       <button
         type="button"
@@ -908,6 +941,7 @@ onBeforeUnmount(() => {
     <!-- Phòng Tự Soi 100% cục bộ trên trình duyệt khách (ADR-0057) -->
     <LocalSelfMirrorStudio
       v-if="inputMode === 'local'"
+      :single-image-trigger="singleImageRequestTick"
       @open-hoi-tu="emit('open-page', 'hoi-tu')"
     />
 
@@ -1588,6 +1622,65 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
+.nt-hero-3d {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--read-border-strong, rgba(232, 190, 90, 0.34));
+  background: var(--read-bg-soft, #16110d);
+  color: var(--read-text, #f0e6d5);
+}
+.nt-hero-3d-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1 1 240px;
+}
+.nt-hero-3d-copy strong {
+  font-size: calc(0.95rem * var(--reading-scale, 1));
+  color: var(--read-han, #e8be5a);
+}
+.nt-hero-3d-copy span {
+  font-size: calc(0.82rem * var(--reading-scale, 1));
+  line-height: 1.42;
+  color: var(--read-text-soft, #e0d2bc);
+}
+.nt-hero-3d-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.nt-hero-3d-primary,
+.nt-hero-3d-ghost {
+  min-height: 44px;
+  padding: 9px 14px;
+  border-radius: 10px;
+  font-size: calc(0.84rem * var(--reading-scale, 1));
+  font-weight: 600;
+  cursor: pointer;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.nt-hero-3d-primary {
+  background: var(--read-btn-bg, #e5b74c);
+  color: var(--read-btn-fg, #140f0a);
+  border: 1px solid var(--read-btn-bg, #e5b74c);
+}
+.nt-hero-3d-ghost {
+  background: var(--read-surface, #1c1611);
+  color: var(--read-text, #f0e6d5);
+  border: 1px solid var(--read-border-strong, rgba(232, 190, 90, 0.3));
+}
+.nt-hero-3d-primary:focus-visible,
+.nt-hero-3d-ghost:focus-visible {
+  outline: 2px solid var(--read-accent, #e8be5a);
+  outline-offset: 2px;
+}
 .nt-shell {
   background: var(--read-surface, #1c1611);
   color: var(--read-text, #f0e6d5);

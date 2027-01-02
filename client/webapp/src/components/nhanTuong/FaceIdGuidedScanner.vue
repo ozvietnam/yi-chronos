@@ -10,7 +10,7 @@
  *   128×160, xóa trắng toàn bộ pixel mỗi khung hình.
  * - Mọi bộ đệm tọa độ 3D (Float32Array) đều ghi đè 0 ngay khi đóng, quét lại hoặc bấm xóa tượng.
  */
-import { computed, onBeforeUnmount, ref } from "vue";
+import { computed, onBeforeUnmount, ref, watch } from "vue";
 import {
   FACE_SCAN_ANGLES,
   SCAN_HEIGHT,
@@ -23,6 +23,7 @@ import {
   createScanStateMachine,
 } from "../../utils/nhanTuongFaceMultiAngle.js";
 import { createFaceMesh3dAdapter, zeroizeMeshFrame } from "../../utils/faceMesh3dAdapter.js";
+import { createSingleImage3dAdapter, zeroizeSingleImageFrame } from "../../utils/nhanTuongSingleImage3d.js";
 import {
   POSE_ANGLES_5,
   compute18Metrics3d,
@@ -30,6 +31,7 @@ import {
   toAstFacts3d,
   transformToCanonicalSkull,
 } from "../../utils/nhanTuong3dAnthropometry.js";
+import { analyzeEyeShen } from "../../utils/nhanTuongEyeShenAnalyzer.js";
 import { matchLocalStationCards } from "../../utils/nhanTuongAstEval.js";
 import face3dAstPack from "../../data/nhanTuongFace3dCards.json";
 import Face3dBustViewer from "./Face3dBustViewer.vue";
@@ -39,27 +41,33 @@ const props = defineProps({
     type: Function,
     default: null,
   },
+  singleImageAdapterFactory: {
+    type: Function,
+    default: null,
+  },
+  singleImageTrigger: {
+    type: Number,
+    default: 0,
+  },
   minFrames3d: {
     type: Number,
-    default: 40,
+    default: 24,
   },
   maxFrames3d: {
     type: Number,
-    default: 60,
+    default: 36,
   },
 });
 
 const emit = defineEmits(["scan-complete", "fallback-manual"]);
 
 const POSE_STEP_META_LIST = Object.freeze([
-  { matchYaw: 0, matchPitch: 0, shortLabel: "Thẳng 0°", instructionVi: "Nhìn thẳng vào gương", hintVi: "Giữ đầu tự nhiên để khóa trục sọ chuẩn." },
-  { matchYaw: -25, matchPitch: 0, shortLabel: "Trái -25°", instructionVi: "Xoay nhẹ mặt sang trái", hintVi: "Khoảng 25°, vẫn giữ hai mắt thấy rõ." },
-  { matchYaw: 25, matchPitch: 0, shortLabel: "Phải +25°", instructionVi: "Xoay nhẹ mặt sang phải", hintVi: "Khoảng 25°, để đo chiều sâu gò má." },
-  { matchYaw: 0, matchPitch: 15, shortLabel: "Ngẩng +15°", instructionVi: "Ngẩng nhẹ cằm lên", hintVi: "Khoảng 15°, giúp đo rõ vùng cằm và hàm." },
-  { matchYaw: 0, matchPitch: -12, shortLabel: "Cúi -12°", instructionVi: "Cúi nhẹ cằm xuống", hintVi: "Khoảng 12°, hoàn tất độ cong vùng trán." },
+  { matchYaw: 0, matchPitch: 0, shortLabel: "Chính diện", instructionVi: "Nhìn thẳng vào gương", hintVi: "Nhịp 1/3 · giữ đầu tự nhiên ~1 giây." },
+  { matchYaw: -20, matchPitch: 0, shortLabel: "Nghiêng Trái", instructionVi: "Xoay nhẹ sang trái", hintVi: "Nhịp 2/3 · khoảng 20°, vẫn thấy rõ hai mắt." },
+  { matchYaw: 20, matchPitch: 0, shortLabel: "Nghiêng Phải", instructionVi: "Xoay nhẹ sang phải", hintVi: "Nhịp 3/3 · khoảng 20°, hoàn tất khung 3D mượt." },
 ]);
 
-const ANGLE_STEPS_3D = POSE_ANGLES_5.map((p, idx) => {
+const ANGLE_STEPS_3D = POSE_ANGLES_5.slice(0, 3).map((p, idx) => {
   const meta = POSE_STEP_META_LIST[idx];
   return {
     id: p.id,
@@ -95,8 +103,11 @@ const METRIC_ORDER = Object.freeze([
 ]);
 
 const videoRef = ref(null);
+const singleImageInputRef = ref(null);
 const scanning = ref(false);
+const loadingSingleImage = ref(false);
 const completed = ref(false);
+const singleImageMode = ref(false);
 const errorMsg = ref("");
 const mode3dActive = ref(false);
 const fallbackNotice = ref("");
@@ -116,6 +127,10 @@ let collector3d = null;
 let meshAdapter = null;
 let stream = null;
 let timerId = null;
+let rafId = null;
+let frameTick = 0;
+let lastSampleAt = 0;
+let lastLightingSample = null;
 let offCanvas = null;
 let offCtx = null;
 let isUnmounted = false;
@@ -232,10 +247,16 @@ function stopTracks(s) {
 
 function stopCamera() {
   scanSession += 1;
+  if (rafId !== null && typeof cancelAnimationFrame === "function") {
+    cancelAnimationFrame(rafId);
+    rafId = null;
+  }
   if (timerId !== null) {
     clearInterval(timerId);
     timerId = null;
   }
+  frameTick = 0;
+  lastLightingSample = null;
   stopTracks(stream);
   stream = null;
   if (videoRef.value) {
@@ -265,6 +286,7 @@ function clear3dResult() {
   insight.value = null;
   frameCount3d.value = 0;
   completed.value = false;
+  singleImageMode.value = false;
   showMetricsDrawer.value = false;
 }
 
@@ -478,14 +500,18 @@ function sampleFrame3d() {
         asFloat32: true,
       });
       if (canonical) {
-        const lighting = readLightingFromVideo();
+        // Chỉ đo ánh sáng 1 lần mỗi 6 khung hình để giữ nhịp rAF mượt trên điện thoại.
+        if (frameTick % 6 === 0 || !lastLightingSample) {
+          lastLightingSample = readLightingFromVideo();
+        }
+        frameTick += 1;
         collector3d.addFrame({
           canonical478: canonical,
           blendshapes52: rawFrame.blendshapes52,
           yawDeg: rawFrame.yawDeg,
           pitchDeg: rawFrame.pitchDeg,
           rollDeg: rawFrame.rollDeg,
-          lighting,
+          lighting: lastLightingSample,
           zeroizeInput: true,
         });
       }
@@ -621,7 +647,182 @@ async function startScanner() {
     return;
   }
 
-  timerId = setInterval(mode3dActive.value ? sampleFrame3d : sampleFrame2d, SCAN_INTERVAL_MS);
+  frameTick = 0;
+  lastSampleAt = 0;
+  lastLightingSample = null;
+  if (typeof requestAnimationFrame === "function" && mode3dActive.value) {
+    const loop = (ts) => {
+      if (isUnmounted || mySession !== scanSession || !scanning.value) {
+        rafId = null;
+        return;
+      }
+      if (!lastSampleAt || ts - lastSampleAt >= 90) {
+        lastSampleAt = ts;
+        sampleFrame3d();
+      }
+      if (scanning.value) {
+        rafId = requestAnimationFrame(loop);
+      }
+    };
+    rafId = requestAnimationFrame(loop);
+  } else {
+    timerId = setInterval(mode3dActive.value ? sampleFrame3d : sampleFrame2d, SCAN_INTERVAL_MS);
+  }
+}
+
+function openSingleImagePicker() {
+  singleImageInputRef.value?.click?.();
+}
+
+watch(
+  () => props.singleImageTrigger,
+  (next, prev) => {
+    if (next > 0 && next !== prev) {
+      openSingleImagePicker();
+    }
+  },
+);
+
+async function onSingleImageSelected(event) {
+  const file = event?.target?.files?.[0];
+  if (event?.target) event.target.value = "";
+  if (!file || typeof Image === "undefined") return;
+  if (file.type && (!file.type.startsWith("image/") || file.type === "image/svg+xml")) {
+    errorMsg.value = "Chỉ nhận tệp ảnh thông thường (JPG, PNG, WebP) — không nhận tệp SVG hoặc tệp lạ.";
+    return;
+  }
+
+  errorMsg.value = "";
+  fallbackNotice.value = "";
+  stopCamera();
+  clear3dResult();
+  loadingSingleImage.value = true;
+
+  const mySession = ++scanSession;
+  let objectUrl = "";
+  let imgAdapter = null;
+  let rawFrame = null;
+  try {
+    objectUrl = URL.createObjectURL(file);
+    const imgEl = new Image();
+    await new Promise((resolveImg, rejectImg) => {
+      imgEl.onload = () => resolveImg();
+      imgEl.onerror = () => rejectImg(new Error("img_load_failed"));
+      imgEl.src = objectUrl;
+    });
+    if (isUnmounted || mySession !== scanSession) return;
+
+    const factory = typeof props.singleImageAdapterFactory === "function"
+      ? props.singleImageAdapterFactory
+      : createSingleImage3dAdapter;
+    const res = await factory();
+    if (isUnmounted || mySession !== scanSession) {
+      res?.adapter?.close?.();
+      return;
+    }
+    if (!res?.ok || !res.adapter) {
+      fallbackNotice.value = "Chưa mở được bộ dựng 3D trên thiết bị này — chuyển sang chế độ chỉnh thủ công an toàn bên dưới.";
+      emit("fallback-manual");
+      return;
+    }
+    imgAdapter = res.adapter;
+    const det = imgAdapter.detectImage(imgEl);
+    if (!det?.ok || !det.frame) {
+      errorMsg.value = "Chưa nhận diện rõ khuôn mặt trong ảnh — thử chọn ảnh chính diện đủ sáng hơn nhé.";
+      return;
+    }
+    rawFrame = det.frame;
+
+    const matForAlign = rawFrame.euler?.valid !== false && rawFrame.matrixBuffer
+      ? rawFrame.matrixBuffer
+      : [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
+    const canonical = transformToCanonicalSkull(rawFrame.landmarksBuffer || rawFrame.landmarks, matForAlign, {
+      asFloat32: true,
+    });
+    if (!canonical) {
+      errorMsg.value = "Ảnh chưa đủ rõ để dựng khung sọ 3D — thử chọn ảnh nhìn thẳng rõ hai mắt.";
+      return;
+    }
+
+    let blendMap = null;
+    if (
+      Array.isArray(rawFrame.blendshapeNames) &&
+      rawFrame.blendshapeScores &&
+      typeof rawFrame.blendshapeScores.length === "number"
+    ) {
+      blendMap = {};
+      const n = Math.min(rawFrame.blendshapeNames.length, rawFrame.blendshapeScores.length);
+      for (let i = 0; i < n; i += 1) {
+        const key = rawFrame.blendshapeNames[i];
+        const val = Number(rawFrame.blendshapeScores[i]);
+        if (typeof key === "string" && key && Number.isFinite(val)) {
+          blendMap[key] = val;
+        }
+      }
+    }
+
+    const metrics18 = compute18Metrics3d(canonical, blendMap, null);
+    const viewerCopy = new Float32Array(canonical);
+    canonical.fill(0);
+
+    const astFacts3d = toAstFacts3d(metrics18);
+    const matched3d = matchLocalStationCards(FACE_3D_CARDS, { school_active: true, ...astFacts3d }, 6);
+    const clampUnit = (v) => (Number.isFinite(v) ? Math.max(0, Math.min(1, v)) : null);
+    const eyeShen = analyzeEyeShen({
+      mode: "single_image_static",
+      leftEyeOpenness: clampUnit(metrics18?.khe_mat?.leftOpenRatio !== undefined ? metrics18.khe_mat.leftOpenRatio / 0.42 : null),
+      rightEyeOpenness: clampUnit(metrics18?.khe_mat?.rightOpenRatio !== undefined ? metrics18.khe_mat.rightOpenRatio / 0.42 : null),
+      lidTension: metrics18?.co_bieu_cam_52?.available ? clampUnit(metrics18.co_bieu_cam_52.tensionScore / 100) : null,
+    });
+
+    zeroizeViewerBuffer();
+    bustBuffer.value = viewerCopy;
+    metrics18Ref.value = metrics18;
+    astCards3d.value = matched3d;
+    frameCount3d.value = 1;
+    confidence3d.value = "trung_binh";
+    mode3dActive.value = true;
+    singleImageMode.value = true;
+    completed.value = true;
+
+    const symScore = Number(metrics18?.can_xung_3d?.score) || 0;
+    const builtInsight = {
+      headline_vi: "Dựng đầu 3D từ 1 ảnh tĩnh tại máy (0 gửi ảnh · trần Nhãn Thần 65%)",
+      tiers: [
+        { label: "Hình · Cân xứng 3D", text: `Độ cân xứng trái–phải đạt ${symScore}/100 trên trục sọ chuẩn.` },
+        { label: "Nhãn Thần · Ảnh tĩnh", text: `Điểm tổng hợp ${eyeShen.overallScore ?? "—"} (trần trung thực 65% vì ảnh tĩnh chưa có nhịp chớp).` },
+        { label: "Tâm · Gợi ý", text: matched3d[0]?.statement_vi || "Bạn có thể quét 3 nhịp (~3 giây) để đo thêm độ ổn định động." },
+      ],
+    };
+    insight.value = builtInsight;
+
+    emit("scan-complete", {
+      mode: "3d_478",
+      sourceType: "single_image_static",
+      summary: { anglesCaptured: 1, anglesSkipped: 0, frameCount: 1, confidence: "trung_binh", zeroBytesRetained: true },
+      insight: builtInsight,
+      metrics18,
+      eyeShen,
+      astFacts3d,
+      astCards3d: matched3d,
+      frameCount: 1,
+      confidence: "trung_binh",
+      layer8Payload: buildLayer8FromMetrics3d(metrics18, 1, "trung_binh"),
+    });
+  } catch {
+    errorMsg.value = "Chưa đọc được ảnh này tại trình duyệt — thử chọn định dạng JPG hoặc PNG khác nhé.";
+  } finally {
+    if (rawFrame) zeroizeSingleImageFrame(rawFrame);
+    imgAdapter?.close?.();
+    if (objectUrl) {
+      try {
+        URL.revokeObjectURL(objectUrl);
+      } catch {
+        /* bỏ qua */
+      }
+    }
+    loadingSingleImage.value = false;
+  }
 }
 
 function skipCurrent() {
@@ -716,15 +917,33 @@ onBeforeUnmount(() => {
       </div>
 
       <div class="fid-actions">
-        <button
-          v-if="!scanning"
-          type="button"
-          class="fid-btn-primary"
-          data-test="face-id-start-btn"
-          @click="startScanner"
-        >
-          {{ completed ? (mode3dActive ? "Quét lại 5 góc 3D" : "Quét lại 4 góc gương mặt") : "Mở camera trước · Quét xoay góc tự động" }}
-        </button>
+        <template v-if="!scanning">
+          <button
+            type="button"
+            class="fid-btn-primary"
+            data-test="face-id-start-btn"
+            @click="startScanner"
+          >
+            {{ completed ? (mode3dActive ? "Quét lại 3 nhịp 3D (~3 giây)" : "Quét lại 4 góc gương mặt") : "Mở camera trước · Quét xoay góc tự động" }}
+          </button>
+          <button
+            type="button"
+            class="fid-btn-ghost"
+            data-test="face-id-single-img-btn"
+            :disabled="loadingSingleImage"
+            @click="openSingleImagePicker"
+          >
+            {{ loadingSingleImage ? "Đang dựng đầu 3D..." : "Chọn 1 Ảnh Dựng Đầu 3D & Soi Nhãn Thần" }}
+          </button>
+          <input
+            ref="singleImageInputRef"
+            type="file"
+            accept="image/*"
+            class="fid-sr-file"
+            aria-label="Chọn 1 ảnh khuôn mặt dựng đầu 3D tại máy"
+            @change="onSingleImageSelected"
+          />
+        </template>
         <template v-else>
           <button
             v-if="activeSnap.canSkipCurrent"
@@ -1053,6 +1272,13 @@ onBeforeUnmount(() => {
   font-size: calc(0.75rem * var(--reading-scale, 1));
   line-height: 1.4;
   color: var(--read-text-soft, #e0d2bc);
+}
+.fid-sr-file {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
 }
 @media (prefers-reduced-motion: reduce) {
   .fid-video,
