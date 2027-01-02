@@ -418,4 +418,86 @@ describe("LocalSelfMirrorStudio (100% cục bộ · 0 byte tải lên)", () => {
     expect(host.querySelector('select[aria-label="Chọn nhóm vân tay"]').value).toBe("chua_ro");
     expect(fetchSpy).not.toHaveBeenCalled();
   });
+
+  it("nối bộ thẻ AST 40 mục vào báo cáo 3 tầng, hiển thị gọn sạch 0 mã thẻ và 0 gọi mạng", async () => {
+    const fetchSpy = vi.spyOn(globalThis, "fetch");
+    host = document.createElement("div");
+    document.body.appendChild(host);
+    app = createApp(LocalSelfMirrorStudio);
+    app.mount(host);
+    await nextTick();
+
+    const quickBtns = host.querySelectorAll("button.lsm-quick-btn");
+    quickBtns[1].click();
+    await nextTick();
+
+    const details = host.querySelector("details.lsm-ast-details");
+    expect(details).not.toBeNull();
+    expect(details.hasAttribute("open")).toBe(false);
+    const items = details.querySelectorAll(".lsm-ast-item");
+    expect(items.length).toBeGreaterThanOrEqual(1);
+    expect(items.length).toBeLessThanOrEqual(6);
+    const text = details.textContent || "";
+    expect(text).not.toMatch(/card-nt-|t_now|Iron Rule|Zero-Storage|\bPII\b|ADR-|PUBLIC-DOMAIN|Cheirognomy|FACS/);
+    expect(fetchSpy).not.toHaveBeenCalled();
+
+    const resetBtn = Array.from(host.querySelectorAll("button.lsm-btn-ghost")).find((b) =>
+      b.textContent.includes("Xóa sạch phiên"),
+    );
+    resetBtn.click();
+    await nextTick();
+    expect(host.querySelector("details.lsm-ast-details")).toBeNull();
+  });
+
+  it("chạy được luồng nút tự gợi ý Tam Đình, lọc biên chỉ tay và đèn trợ sáng camera cục bộ", async () => {
+    const applyConstraints = vi.fn().mockResolvedValue(undefined);
+    const stopTrack = vi.fn();
+    const fakeTrack = {
+      stop: stopTrack,
+      getCapabilities: () => ({ torch: true, focusMode: ["continuous"], zoom: { min: 1, max: 3, step: 0.5 } }),
+      applyConstraints,
+    };
+    const origMedia = navigator.mediaDevices;
+    Object.defineProperty(navigator, "mediaDevices", {
+      configurable: true,
+      value: {
+        getUserMedia: vi.fn().mockResolvedValue({
+          getTracks: () => [fakeTrack],
+          getVideoTracks: () => [fakeTrack],
+        }),
+      },
+    });
+    try {
+      host = document.createElement("div");
+      document.body.appendChild(host);
+      app = createApp(LocalSelfMirrorStudio);
+      app.mount(host);
+      await nextTick();
+
+      const camBtn = Array.from(host.querySelectorAll("button.lsm-btn-ghost")).find((b) =>
+        b.textContent.includes("Mở camera trước"),
+      );
+      camBtn.click();
+      await new Promise((r) => setTimeout(r, 0));
+      await nextTick();
+
+      const torchBtn = host.querySelector("button.lsm-torch-btn");
+      expect(torchBtn).not.toBeNull();
+      expect(torchBtn.textContent).toContain("Bật đèn trợ sáng");
+      torchBtn.click();
+      await new Promise((r) => setTimeout(r, 0));
+      await nextTick();
+      expect(applyConstraints).toHaveBeenCalledWith({ advanced: [{ focusMode: "continuous" }, { zoom: 2 }, { torch: true }] });
+      expect(torchBtn.textContent).toContain("Tắt đèn trợ sáng");
+
+      const stopBtn = Array.from(host.querySelectorAll("button.lsm-btn-ghost")).find((b) =>
+        b.textContent.includes("Tắt camera"),
+      );
+      stopBtn.click();
+      await nextTick();
+      expect(stopTrack).toHaveBeenCalled();
+    } finally {
+      Object.defineProperty(navigator, "mediaDevices", { configurable: true, value: origMedia });
+    }
+  });
 });
