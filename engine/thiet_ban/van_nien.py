@@ -62,17 +62,23 @@ def _basic_from_birth(birth_dt: str, timezone: str):
 
 _FEMALE_ONLY_VI_RE = re.compile(
     r"(?:\bnữ\s*mệnh\b|\bnữ\s*nhân\b|\bphụ\s*nữ\b|\bngười\s*nữ\b|\bphận\s*gái\b|\bphận\s*nữ\b|"
-    r"\bkhắc\s*chồng\b|\bchồng\s*qua\s*đời\b|\bchồng\s*mất\b)",
+    r"\bkhắc\s*chồng\b|\bchồng\s*qua\s*đời\b|\bchồng\s*mất\b|"
+    r"\bnhờ\s*chồng\b|\btheo\s*chồng\b|\bmệnh\s*chồng\b|\btuổi\s*chồng\b|\bvượng\s*phu\b|"
+    r"\bhưởng\s*lộc\s*chồng\b|\bdạy\s*con\s*hiền\b|\bphòng\s*khuê\b|\bgả\s*chồng\b)",
     re.I,
 )
 _MALE_ONLY_VI_RE = re.compile(
     r"(?:\bnam\s*mệnh\b|\bnam\s*nhân\b|\bđàn\s*ông\b|\bngười\s*nam\b|"
-    r"\bkhắc\s*vợ\b|\bvợ\s*qua\s*đời\b|\bvợ\s*mất\b)",
+    r"\bkhắc\s*vợ\b|\bvợ\s*qua\s*đời\b|\bvợ\s*mất\b|"
+    r"\bmệnh\s*vợ\b|\btuổi\s*vợ\b|\blấy\s*vợ\b)",
     re.I,
 )
-_FEMALE_ONLY_ZH_RE = re.compile(r"(?:女之|女命|女子|夫死|克夫|婦命|妇命)")
-_MALE_ONLY_ZH_RE = re.compile(r"(?:男之|男命|男子|妻死|克妻)")
-_BOTH_GENDER_RE = re.compile(r"(?:\bnam\s*(?:và|hay|hoặc|/)?\s*nữ\b|男女)", re.I)
+_FEMALE_ONLY_ZH_RE = re.compile(
+    r"(?:女之|女命|女子|夫死|克夫|婦命|妇命|"
+    r"从夫贵|從夫貴|夫命|夫当入泮|夫當入泮|教子贤|教子賢|冠帔|绣房|繡房|夫荣|夫榮|贤内助|賢內助|嫁夫)"
+)
+_MALE_ONLY_ZH_RE = re.compile(r"(?:男之|男命|男子|妻死|克妻|妻命|娶妻)")
+_BOTH_GENDER_RE = re.compile(r"(?:\bnam\s*(?:và|hay|hoặc|/)?\s*nữ\b|男女|\bvợ\s*chồng\b|夫妻|夫妇|夫婦)", re.I)
 _BEREAVEMENT_OR_FATAL_RE = re.compile(
     r"(?:mẫu\s*thân\s*qua\s*đời|phụ\s*thân\s*qua\s*đời|cha\s*qua\s*đời|mẹ\s*qua\s*đời|bố\s*qua\s*đời|"
     r"mẹ\s*mất|cha\s*mất|bố\s*mất|tang\s*chế|bất\s*hạnh|mệnh\s*bạc|yểu\s*mệnh|chết\s*yểu|"
@@ -112,8 +118,13 @@ def loc_va_chuyen_khung_dieu_van(
     g_norm = _norm_tb_gender(gender)
     combined = f"{vi_s} {zh_s}"
     has_both = bool(_BOTH_GENDER_RE.search(combined))
-    is_female = (not has_both) and bool(_FEMALE_ONLY_VI_RE.search(vi_s) or _FEMALE_ONLY_ZH_RE.search(zh_s))
-    is_male = (not has_both) and bool(_MALE_ONLY_VI_RE.search(vi_s) or _MALE_ONLY_ZH_RE.search(zh_s))
+    zh_female = bool(_FEMALE_ONLY_ZH_RE.search(zh_s))
+    zh_male = bool(_MALE_ONLY_ZH_RE.search(zh_s))
+    vi_female = bool(_FEMALE_ONLY_VI_RE.search(vi_s))
+    vi_male = bool(_MALE_ONLY_VI_RE.search(vi_s))
+    # Ưu tiên nguyên văn Hán khi rõ nữ mệnh để tránh dịch máy 夫/丈夫 thành "người đàn ông"/"nam nhân" làm lọt lọc.
+    is_female = (not has_both) and (zh_female or vi_female)
+    is_male = (not has_both) and (zh_male or (vi_male and not zh_female))
 
     if g_norm == "nam" and is_female and not is_male:
         return (None, True)
