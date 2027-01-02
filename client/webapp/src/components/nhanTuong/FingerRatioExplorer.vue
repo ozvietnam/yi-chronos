@@ -175,14 +175,14 @@ const verdictVi = computed(() => {
 }
 .fre-title {
   margin: 0;
-  font-size: 0.87rem;
+  font-size: calc(0.87rem * var(--reading-scale, 1));
   font-weight: 700;
   color: var(--read-heading, #f3e6c8);
 }
 .fre-badge {
   padding: 2px 8px;
   border-radius: 999px;
-  font-size: 0.7rem;
+  font-size: calc(0.75rem * var(--reading-scale, 1));
   font-weight: 600;
   color: var(--read-han, #e8be5a);
   border: 1px solid var(--read-han, #e8be5a);
@@ -207,7 +207,7 @@ const verdictVi = computed(() => {
   border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
   background: var(--read-bg-soft, #16110d);
   color: var(--read-text-soft, #e0d2bc);
-  font-size: 0.73rem;
+  font-size: calc(0.75rem * var(--reading-scale, 1));
   cursor: pointer;
 }
 .fre-chip:focus-visible,
@@ -225,7 +225,7 @@ const verdictVi = computed(() => {
   display: flex;
   align-items: center;
   gap: 7px;
-  font-size: 0.76rem;
+  font-size: calc(0.76rem * var(--reading-scale, 1));
   color: var(--read-text-soft, #e0d2bc);
   cursor: pointer;
 }
@@ -279,11 +279,11 @@ const verdictVi = computed(() => {
   gap: 2px;
 }
 .fre-kpi-lbl {
-  font-size: 0.75rem;
+  font-size: calc(0.75rem * var(--reading-scale, 1));
   color: var(--read-text-dim, #bfa98b);
 }
 .fre-kpi-val {
-  font-size: 0.92rem;
+  font-size: calc(0.92rem * var(--reading-scale, 1));
   font-variant-numeric: tabular-nums;
   color: var(--read-heading, #f3e6c8);
 }
@@ -292,13 +292,13 @@ const verdictVi = computed(() => {
 }
 .fre-note {
   margin: 0;
-  font-size: 0.78rem;
+  font-size: calc(0.78rem * var(--reading-scale, 1));
   line-height: 1.44;
   color: var(--read-text, #f0e6d5);
 }
 .fre-foot {
   margin: 0;
-  font-size: 0.71rem;
+  font-size: calc(0.75rem * var(--reading-scale, 1));
   line-height: 1.38;
   color: var(--read-text-dim, #bfa98b);
 }

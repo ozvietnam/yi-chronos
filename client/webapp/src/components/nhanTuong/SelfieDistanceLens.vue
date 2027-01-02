@@ -191,14 +191,14 @@ const activePoint = computed(() => {
 }
 .sdl-title {
   margin: 0;
-  font-size: 0.88rem;
+  font-size: calc(0.88rem * var(--reading-scale, 1));
   font-weight: 700;
   color: var(--read-heading, #f3e6c8);
 }
 .sdl-badge {
   padding: 2px 8px;
   border-radius: 999px;
-  font-size: 0.7rem;
+  font-size: calc(0.75rem * var(--reading-scale, 1));
   font-weight: 600;
   color: var(--read-jade, #6fa388);
   border: 1px solid var(--read-jade, #6fa388);
@@ -221,7 +221,7 @@ const activePoint = computed(() => {
   border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
   background: var(--read-bg-soft, #16110d);
   color: var(--read-text-soft, #e0d2bc);
-  font-size: 0.73rem;
+  font-size: calc(0.75rem * var(--reading-scale, 1));
   cursor: pointer;
 }
 .sdl-chip:focus-visible {
@@ -240,7 +240,7 @@ const activePoint = computed(() => {
   gap: 4px;
 }
 .sdl-slider-label {
-  font-size: 0.78rem;
+  font-size: calc(0.78rem * var(--reading-scale, 1));
   color: var(--read-text-soft, #e0d2bc);
 }
 .sdl-slider-row input[type="range"] {
@@ -325,11 +325,11 @@ const activePoint = computed(() => {
   flex-wrap: wrap;
 }
 .sdl-kpi-label {
-  font-size: 0.74rem;
+  font-size: calc(0.75rem * var(--reading-scale, 1));
   color: var(--read-text-dim, #bfa98b);
 }
 .sdl-kpi-val {
-  font-size: 0.96rem;
+  font-size: calc(0.96rem * var(--reading-scale, 1));
   font-variant-numeric: tabular-nums;
   color: var(--read-jade, #6fa388);
 }
@@ -379,13 +379,13 @@ const activePoint = computed(() => {
 }
 .sdl-note {
   margin: 0;
-  font-size: 0.78rem;
+  font-size: calc(0.78rem * var(--reading-scale, 1));
   line-height: 1.44;
   color: var(--read-text, #f0e6d5);
 }
 .sdl-foot {
   margin: 0;
-  font-size: 0.71rem;
+  font-size: calc(0.75rem * var(--reading-scale, 1));
   line-height: 1.38;
   color: var(--read-text-dim, #bfa98b);
 }

@@ -147,12 +147,12 @@ function barTone(score) {
 }
 .t4n-title {
   margin: 0;
-  font-size: 0.98rem;
+  font-size: calc(0.98rem * var(--reading-scale, 1));
   color: var(--read-heading, #fffaf0);
   font-family: var(--font-display, Georgia, serif);
 }
 .t4n-badge {
-  font-size: 0.78rem;
+  font-size: calc(0.78rem * var(--reading-scale, 1));
   font-weight: 600;
   padding: 2px 8px;
   border-radius: 999px;
@@ -162,13 +162,13 @@ function barTone(score) {
 }
 .t4n-conclusion {
   margin: 0;
-  font-size: 0.9rem;
+  font-size: calc(0.9rem * var(--reading-scale, 1));
   line-height: 1.45;
   color: var(--read-text, #f0e6d5);
 }
 .t4n-bottleneck {
   margin: 0;
-  font-size: 0.84rem;
+  font-size: calc(0.84rem * var(--reading-scale, 1));
   line-height: 1.4;
   color: var(--read-text-dim, #bfa98b);
 }
@@ -176,7 +176,7 @@ function barTone(score) {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 0.84rem;
+  font-size: calc(0.84rem * var(--reading-scale, 1));
   color: var(--read-text-soft, #e0d2bc);
   border-top: 1px dashed var(--read-border, rgba(232, 190, 90, 0.2));
   padding-top: 6px;
@@ -212,7 +212,7 @@ function barTone(score) {
   gap: 6px;
 }
 .t4n-step-name {
-  font-size: 0.88rem;
+  font-size: calc(0.88rem * var(--reading-scale, 1));
   font-weight: 600;
   color: var(--read-heading, #fffaf0);
 }
@@ -221,7 +221,7 @@ function barTone(score) {
   color: var(--read-text-dim, #bfa98b);
 }
 .t4n-level {
-  font-size: 0.78rem;
+  font-size: calc(0.78rem * var(--reading-scale, 1));
   font-weight: 600;
 }
 .t4n-level.tone-bright {
@@ -247,7 +247,7 @@ function barTone(score) {
   gap: 4px;
 }
 .t4n-imagery-head {
-  font-size: 0.78rem;
+  font-size: calc(0.78rem * var(--reading-scale, 1));
   font-weight: 700;
   color: var(--read-han, #e8be5a);
 }
@@ -259,7 +259,7 @@ function barTone(score) {
 .t4n-img-item,
 .t4n-img-drive {
   margin: 0;
-  font-size: 0.82rem;
+  font-size: calc(0.82rem * var(--reading-scale, 1));
   line-height: 1.4;
   color: var(--read-text-soft, #e0d2bc);
 }
@@ -291,13 +291,13 @@ function barTone(score) {
 }
 .t4n-obs {
   margin: 2px 0 0;
-  font-size: 0.82rem;
+  font-size: calc(0.82rem * var(--reading-scale, 1));
   line-height: 1.38;
   color: var(--read-text-soft, #e0d2bc);
 }
 .t4n-action {
   margin: 0;
-  font-size: 0.8rem;
+  font-size: calc(0.8rem * var(--reading-scale, 1));
   line-height: 1.38;
   color: var(--read-text-dim, #bfa98b);
 }
@@ -305,7 +305,7 @@ function barTone(score) {
   margin: 0;
   padding-top: 6px;
   border-top: 1px solid var(--read-border, rgba(232, 190, 90, 0.18));
-  font-size: 0.8rem;
+  font-size: calc(0.8rem * var(--reading-scale, 1));
   color: var(--read-text-dim, #bfa98b);
 }
 </style>

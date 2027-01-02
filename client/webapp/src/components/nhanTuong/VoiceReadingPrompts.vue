@@ -673,7 +673,7 @@ const waveBars = computed(() =>
   flex-wrap: wrap;
 }
 .vrp-title {
-  font-size: 0.78rem;
+  font-size: calc(0.78rem * var(--reading-scale, 1));
   font-weight: 600;
   color: var(--read-heading, #f3e6c8);
 }
@@ -688,7 +688,7 @@ const waveBars = computed(() =>
 .vrp-more-summary {
   cursor: pointer;
   padding: 8px 0;
-  font-size: 0.78rem;
+  font-size: calc(0.78rem * var(--reading-scale, 1));
   font-weight: 600;
   color: var(--read-accent, #e8be5a);
 }
@@ -711,7 +711,7 @@ const waveBars = computed(() =>
   border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
   background: var(--read-surface, #1c1611);
   color: var(--read-text-soft, #e0d2bc);
-  font-size: 0.73rem;
+  font-size: calc(0.75rem * var(--reading-scale, 1));
   cursor: pointer;
 }
 .vrp-chip:focus-visible {
@@ -726,7 +726,7 @@ const waveBars = computed(() =>
 }
 .vrp-quote {
   margin: 0;
-  font-size: 0.85rem;
+  font-size: calc(0.85rem * var(--reading-scale, 1));
   line-height: 1.45;
   color: var(--read-text, #f0e6d5);
   font-style: italic;
@@ -736,7 +736,7 @@ const waveBars = computed(() =>
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.72rem;
+  font-size: calc(0.75rem * var(--reading-scale, 1));
   font-weight: 600;
   color: var(--read-jade, #6fa388);
 }
@@ -749,7 +749,7 @@ const waveBars = computed(() =>
 }
 .vrp-tip {
   margin: 0;
-  font-size: 0.72rem;
+  font-size: calc(0.75rem * var(--reading-scale, 1));
   line-height: 1.38;
   color: var(--read-text-dim, #bfa98b);
 }
@@ -759,7 +759,8 @@ const waveBars = computed(() =>
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 2px;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
+  white-space: normal;
 }
 .vrp-pdf-link:focus-visible {
   outline: 2px solid var(--read-han, #e8be5a);
@@ -792,7 +793,7 @@ const waveBars = computed(() =>
 .vrp-cadence-lbls {
   display: flex;
   justify-content: space-between;
-  font-size: 0.75rem;
+  font-size: calc(0.75rem * var(--reading-scale, 1));
   color: var(--read-text-dim, #bfa98b);
 }
 @media (prefers-reduced-motion: reduce) {

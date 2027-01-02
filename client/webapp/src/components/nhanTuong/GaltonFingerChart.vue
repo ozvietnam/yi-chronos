@@ -173,7 +173,7 @@ const focusSummary = computed(() => {
   border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
   background: var(--read-surface, #1c1611);
   color: var(--read-text-soft, #e0d2bc);
-  font-size: 0.78rem;
+  font-size: calc(0.78rem * var(--reading-scale, 1));
   font-weight: 600;
   cursor: pointer;
 }
@@ -197,7 +197,7 @@ const focusSummary = computed(() => {
   border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
   background: var(--read-surface, #1c1611);
   color: var(--read-text-soft, #e0d2bc);
-  font-size: 0.72rem;
+  font-size: calc(0.75rem * var(--reading-scale, 1));
   cursor: pointer;
 }
 .gf-filter:focus-visible,
@@ -217,7 +217,7 @@ const focusSummary = computed(() => {
   border-radius: 8px;
   background: var(--read-surface, #1c1611);
   border-left: 2px solid var(--read-han, #e8be5a);
-  font-size: 0.75rem;
+  font-size: calc(0.75rem * var(--reading-scale, 1));
   line-height: 1.4;
   color: var(--read-text-soft, #e0d2bc);
 }
@@ -238,11 +238,11 @@ const focusSummary = computed(() => {
   gap: 8px;
   flex-wrap: wrap;
 }
-.gf-finger { font-size: 0.82rem; font-weight: 700; color: var(--read-text, #f0e6d5); }
-.gf-pick { font-size: 0.76rem; font-weight: 600; color: var(--read-han, #e8be5a); }
-.gf-nums { font-size: 0.75rem; color: var(--read-text-dim, #bfa98b); font-variant-numeric: tabular-nums; }
+.gf-finger { font-size: calc(0.82rem * var(--reading-scale, 1)); font-weight: 700; color: var(--read-text, #f0e6d5); }
+.gf-pick { font-size: calc(0.76rem * var(--reading-scale, 1)); font-weight: 600; color: var(--read-han, #e8be5a); }
+.gf-nums { font-size: calc(0.75rem * var(--reading-scale, 1)); color: var(--read-text-dim, #bfa98b); font-variant-numeric: tabular-nums; }
 .gf-bar-svg { width: 100%; height: 10px; display: block; border-radius: 99px; overflow: hidden; }
-.gf-note { margin: 0; font-size: 0.76rem; line-height: 1.45; color: var(--read-text-dim, #bfa98b); }
+.gf-note { margin: 0; font-size: calc(0.76rem * var(--reading-scale, 1)); line-height: 1.45; color: var(--read-text-dim, #bfa98b); }
 .gf-src-link {
   color: var(--read-accent, #e8be5a);
   text-decoration: underline;

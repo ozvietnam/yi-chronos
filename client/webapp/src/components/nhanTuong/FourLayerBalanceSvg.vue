@@ -113,13 +113,13 @@ const rows = computed(() => [
 }
 .fl-label {
   color: var(--read-text, #f0e6d5);
-  font-size: 0.84rem;
+  font-size: calc(0.84rem * var(--reading-scale, 1));
   font-weight: 700;
   line-height: 1.3;
 }
 .fl-status {
   color: var(--read-text-soft, #e0d2bc);
-  font-size: 0.78rem;
+  font-size: calc(0.78rem * var(--reading-scale, 1));
   font-weight: 600;
   line-height: 1.3;
 }
@@ -139,7 +139,7 @@ const rows = computed(() => [
 }
 .fl-caption {
   margin-top: 10px;
-  font-size: 0.8rem;
+  font-size: calc(0.8rem * var(--reading-scale, 1));
   color: var(--read-text-dim, #bfa98b);
   line-height: 1.4;
 }

@@ -228,7 +228,7 @@ const current = computed(
 .tk-detail {
   display: grid;
   gap: 6px;
-  font-size: 0.92rem;
+  font-size: calc(0.92rem * var(--reading-scale, 1));
   color: var(--read-text, #f0e6d5);
 }
 .tk-head,
@@ -239,7 +239,7 @@ const current = computed(
   align-items: center;
 }
 .tk-badge {
-  font-size: 0.8rem;
+  font-size: calc(0.8rem * var(--reading-scale, 1));
   padding: 2px 8px;
   border-radius: 999px;
   border: 1px solid var(--read-border, rgba(232, 190, 90, 0.28));
@@ -252,7 +252,7 @@ const current = computed(
   border: 1px solid var(--read-han, #e8be5a);
   background: var(--read-cite-bg, rgba(232, 190, 90, 0.1));
   color: var(--read-han, #e8be5a);
-  font-size: 0.78rem;
+  font-size: calc(0.78rem * var(--reading-scale, 1));
   font-weight: 600;
   cursor: pointer;
 }
@@ -265,7 +265,7 @@ const current = computed(
   line-height: 1.48;
 }
 .tk-note {
-  font-size: 0.82rem;
+  font-size: calc(0.82rem * var(--reading-scale, 1));
   color: var(--read-text-dim, #bfa98b);
 }
 .tk-controls {
@@ -281,7 +281,7 @@ const current = computed(
   border: 1px solid var(--read-border, rgba(232, 190, 90, 0.28));
   background: var(--read-surface, #1c1611);
   color: var(--read-text, #f0e6d5);
-  font-size: 1.2rem;
+  font-size: calc(1.2rem * var(--reading-scale, 1));
   cursor: pointer;
 }
 .tk-step-btn:hover,
@@ -300,6 +300,6 @@ const current = computed(
   border: 1px solid var(--read-border, rgba(232, 190, 90, 0.28));
   background: var(--read-surface, #1c1611);
   color: var(--read-text, #f0e6d5);
-  font-size: 0.88rem;
+  font-size: calc(0.88rem * var(--reading-scale, 1));
 }
 </style>

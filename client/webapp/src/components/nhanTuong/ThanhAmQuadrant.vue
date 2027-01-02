@@ -290,14 +290,14 @@ function applyPreset(preset) {
 }
 .taq-title {
   margin: 0;
-  font-size: 0.87rem;
+  font-size: calc(0.87rem * var(--reading-scale, 1));
   font-weight: 700;
   color: var(--read-heading, #fffaf0);
 }
 .taq-badge {
   padding: 2px 8px;
   border-radius: 999px;
-  font-size: 0.7rem;
+  font-size: calc(0.75rem * var(--reading-scale, 1));
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   color: var(--read-han, #e8be5a);
@@ -326,7 +326,7 @@ function applyPreset(preset) {
   border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
   background: var(--read-bg-soft, #16110d);
   color: var(--read-text-soft, #e0d2bc);
-  font-size: 0.74rem;
+  font-size: calc(0.75rem * var(--reading-scale, 1));
   cursor: pointer;
 }
 .taq-chip:focus-visible {
@@ -412,7 +412,7 @@ function applyPreset(preset) {
   display: flex;
   flex-direction: column;
   gap: 3px;
-  font-size: 0.74rem;
+  font-size: calc(0.75rem * var(--reading-scale, 1));
   color: var(--read-text-soft, #e0d2bc);
 }
 .taq-slider input[type="range"] {
@@ -440,11 +440,11 @@ function applyPreset(preset) {
   justify-content: space-between;
   gap: 6px;
   flex-wrap: wrap;
-  font-size: 0.82rem;
+  font-size: calc(0.82rem * var(--reading-scale, 1));
   color: var(--read-heading, #fffaf0);
 }
 .taq-sub {
-  font-size: 0.71rem;
+  font-size: calc(0.75rem * var(--reading-scale, 1));
   color: var(--read-han, #e8be5a);
   font-weight: 600;
 }
@@ -452,7 +452,7 @@ function applyPreset(preset) {
 .taq-tip,
 .taq-classic {
   margin: 0;
-  font-size: 0.76rem;
+  font-size: calc(0.76rem * var(--reading-scale, 1));
   line-height: 1.44;
   color: var(--read-text, #f0e6d5);
 }
@@ -474,12 +474,12 @@ function applyPreset(preset) {
   justify-content: space-between;
   gap: 6px;
   flex-wrap: wrap;
-  font-size: 0.75rem;
+  font-size: calc(0.75rem * var(--reading-scale, 1));
   color: var(--read-text-dim, #bfa98b);
 }
 .taq-wave-tag {
   font-weight: 700;
-  font-size: 0.75rem;
+  font-size: calc(0.75rem * var(--reading-scale, 1));
   color: var(--read-jade, #6fa388);
 }
 .taq-wave-tag.is-pulse {
@@ -505,13 +505,13 @@ function applyPreset(preset) {
 }
 .taq-wave-cap {
   margin: 0;
-  font-size: 0.75rem;
+  font-size: calc(0.75rem * var(--reading-scale, 1));
   line-height: 1.35;
   color: var(--read-text-soft, #e0d2bc);
 }
 .taq-foot {
   margin: 0;
-  font-size: 0.71rem;
+  font-size: calc(0.75rem * var(--reading-scale, 1));
   line-height: 1.38;
   color: var(--read-text-dim, #bfa98b);
 }
