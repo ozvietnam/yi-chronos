@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import html as html_lib
 import re
+import unicodedata
 from datetime import datetime
 from pathlib import Path
 from typing import Any
@@ -239,6 +240,101 @@ li { margin: 2px 0; }
   border-top: 1px solid #d4b08a;
   font-size: 8.5pt;
   color: #777;
+}
+.d069-card {
+  margin: 10px 0 12px 0;
+  padding: 9px 11px;
+  background: #fdfaf5;
+  border: 1px solid #d4b08a;
+  border-radius: 3px;
+}
+.d069-eyebrow {
+  margin: 0 0 2px 0;
+  font-size: 7.8pt;
+  font-weight: bold;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: #a87635;
+}
+.d069-heading {
+  margin: 0 0 6px 0;
+  font-size: 11.2pt;
+  color: #6b3410;
+  page-break-after: avoid;
+}
+.d069-metaphor {
+  margin: 5px 0 8px 0;
+  padding: 6px 10px;
+  background: #f5ebd9;
+  border-left: 3px solid #a87635;
+  font-size: 9.3pt;
+  color: #4a3f32;
+  page-break-inside: avoid;
+}
+.d069-label {
+  display: block;
+  font-size: 7.8pt;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  color: #7c3f14;
+  margin-bottom: 2px;
+}
+.d069-chain {
+  margin: 6px 0 8px 0;
+  padding-left: 0;
+  list-style: none;
+}
+.d069-step {
+  margin: 4px 0;
+  padding: 5px 8px;
+  background: #faf3e6;
+  border-left: 2.5px solid #c89c5f;
+  font-size: 9.2pt;
+  page-break-inside: avoid;
+}
+.d069-step-head {
+  font-weight: bold;
+  color: #6b3410;
+  margin-bottom: 1px;
+}
+.d069-year-box {
+  margin: 7px 0 6px 0;
+  padding: 6px 9px;
+  background: #f8f2e7;
+  border: 1px solid #dfd0b8;
+  border-radius: 3px;
+  font-size: 9.1pt;
+  page-break-inside: avoid;
+}
+.d069-year-title {
+  margin: 0 0 4px 0;
+  font-size: 9.6pt;
+  font-weight: bold;
+  color: #6b3410;
+}
+.d069-pills {
+  margin: 0 0 4px 0;
+}
+.d069-turn {
+  margin: 4px 0 0 0;
+  padding-top: 4px;
+  border-top: 1px dashed #d4b08a;
+  color: #4a3f32;
+}
+.d069-sources {
+  margin: 6px 0 0 0;
+  padding-top: 5px;
+  border-top: 1px solid #dfd0b8;
+  font-size: 8.5pt;
+  color: #555;
+  page-break-inside: avoid;
+}
+.d069-sources ul {
+  margin: 3px 0 0 16px;
+}
+.d069-sources li {
+  margin: 2px 0;
 }
 </style>
 </head>
@@ -1225,6 +1321,172 @@ def _build_year_vs_pillars_table(
     return "\n".join(parts)
 
 
+_PUBLIC_DOMAIN_RE = re.compile(r"PUBLIC[-_\s]+DOMAIN", re.IGNORECASE)
+_MARKDOWN_BOLD_0069_RE = re.compile(r"\*{2,}")
+_CJK_0069_RE = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]+")
+_INTERNAL_ID_0069_RE = re.compile(
+    r"(?:\bSP_[A-Z0-9_]+\b|urn:yi:[^\s<>\"',;)\]]*|\b0069-v\d+\b)",
+    re.IGNORECASE,
+)
+_SAFE_BOOK_ID_RE = re.compile(r"[a-z0-9](?:[a-z0-9-]*[a-z0-9])?")
+_MAX_BOOK_ID_LEN = 160
+_DEFAULT_STEP_LABELS_0069 = {
+    1: "Gốc khí",
+    2: "Phản xạ hành xử",
+    3: "Điểm vấp & chuyển hóa",
+}
+
+
+def _clean_0069_raw(raw: Any) -> str:
+    """Làm sạch chuỗi khối luan_sau_0069 (che PUBLIC-DOMAIN, bỏ chữ Hán & mã nội bộ)."""
+    if raw is None:
+        return ""
+    s = str(raw)
+    if not s:
+        return ""
+    s = _PUBLIC_DOMAIN_RE.sub("cổ thư phạm vi công cộng", s)
+    s = _MARKDOWN_BOLD_0069_RE.sub("", s)
+    s = _CJK_0069_RE.sub("", s)
+    s = _INTERNAL_ID_0069_RE.sub("", s)
+    s = re.sub(r"\(\s*\)", "", s)
+    s = _BOILERPLATE_CLEAN_RE.sub(" ", s)
+    s = re.sub(r"\s+([,.;:])", r"\1", s)
+    return s.strip()
+
+
+def _safe_clean_0069(raw: Any) -> str:
+    """Làm sạch chuẩn 0069 + chuẩn công khai Bát Tự + thoát HTML chống XSS."""
+    return _safe_clean(_clean_0069_raw(raw))
+
+
+def _is_valid_book_id_0069(raw: Any) -> bool:
+    if not isinstance(raw, str):
+        return False
+    if not raw or len(raw) > _MAX_BOOK_ID_LEN:
+        return False
+    return bool(_SAFE_BOOK_ID_RE.fullmatch(raw))
+
+
+def _build_luan_sau_0069_html(raw: Any) -> str:
+    """Dựng khối HTML in A4 cho `luan_sau_0069` (không render khung rỗng, ẩn version)."""
+    if not isinstance(raw, dict) or not raw:
+        return ""
+
+    blocks: list[str] = []
+
+    metaphor = _safe_clean_0069(raw.get("hinh_tuong_doi_song"))
+    if metaphor:
+        blocks.append(
+            '<div class="d069-metaphor">'
+            '<span class="d069-label">Hình tượng đời sống</span>'
+            f'{metaphor}'
+            '</div>'
+        )
+
+    raw_chain = raw.get("mach_nhan_qua")
+    if isinstance(raw_chain, list):
+        steps: list[str] = []
+        for idx, item in enumerate(raw_chain):
+            if not isinstance(item, dict):
+                continue
+            noi_dung = _safe_clean_0069(item.get("noi_dung"))
+            if not noi_dung:
+                continue
+            raw_buoc = item.get("buoc")
+            if isinstance(raw_buoc, int) and not isinstance(raw_buoc, bool) and raw_buoc > 0:
+                buoc = raw_buoc
+            else:
+                buoc = idx + 1
+            nhan = _safe_clean_0069(item.get("nhan")) or _safe_text(
+                _DEFAULT_STEP_LABELS_0069.get(buoc, f"Mắt xích {buoc}")
+            )
+            steps.append(
+                '<li class="d069-step">'
+                f'<div class="d069-step-head">{buoc}. {nhan}</div>'
+                f'<div>{noi_dung}</div>'
+                '</li>'
+            )
+        if steps:
+            blocks.append(f'<ol class="d069-chain">{"".join(steps)}</ol>')
+
+    raw_year = raw.get("diem_roi_2027")
+    if isinstance(raw_year, dict):
+        can_chi_nam = _safe_clean_0069(raw_year.get("can_chi_nam"))
+        dv_raw = _clean_0069_raw(raw_year.get("dai_van_label"))
+        dv_escaped = _safe_clean(dv_raw)
+        tuong_tac = _safe_clean_0069(raw_year.get("tuong_tac"))
+        huong_chuyen_hoa = _safe_clean_0069(raw_year.get("huong_chuyen_hoa"))
+        if can_chi_nam or dv_escaped or tuong_tac or huong_chuyen_hoa:
+            raw_ref = raw_year.get("reference_year")
+            if (
+                isinstance(raw_ref, int)
+                and not isinstance(raw_ref, bool)
+                and 1 <= raw_ref <= 9999
+            ):
+                ref_year: int | None = raw_ref
+            else:
+                ref_year = None
+            pills: list[str] = []
+            if can_chi_nam:
+                ln_label = (
+                    f"Lưu niên: {can_chi_nam} · {ref_year}"
+                    if ref_year is not None
+                    else f"Lưu niên: {can_chi_nam}"
+                )
+                pills.append(f'<span class="tag">{ln_label}</span>')
+            if dv_escaped:
+                if unicodedata.normalize("NFC", dv_raw).lower().startswith(("chưa", "đã qua")):
+                    pills.append(f'<span class="tag">{dv_escaped}</span>')
+                else:
+                    pills.append(f'<span class="tag">Đại vận: {dv_escaped}</span>')
+            year_title = (
+                f"Điểm rơi Lưu niên × Đại vận · {ref_year}"
+                if ref_year is not None
+                else "Điểm rơi Lưu niên × Đại vận"
+            )
+            year_parts = [f'<div class="d069-year-title">{year_title}</div>']
+            if pills:
+                year_parts.append(f'<div class="d069-pills">{" ".join(pills)}</div>')
+            if tuong_tac:
+                year_parts.append(f'<p>{tuong_tac}</p>')
+            if huong_chuyen_hoa:
+                year_parts.append(
+                    f'<p class="d069-turn"><b>Hướng chuyển hóa:</b> {huong_chuyen_hoa}</p>'
+                )
+            blocks.append(f'<div class="d069-year-box">{"".join(year_parts)}</div>')
+
+    raw_sources = raw.get("trich_dan_goc")
+    if isinstance(raw_sources, list):
+        src_items: list[str] = []
+        for item in raw_sources:
+            if not isinstance(item, dict) or not _is_valid_book_id_0069(item.get("book_id")):
+                continue
+            title_vi = _safe_clean_0069(item.get("title_vi")) or _safe_text("Cổ thư tham chiếu")
+            ly_do = _safe_clean_0069(item.get("ly_do_lien_ket"))
+            if ly_do:
+                src_items.append(f'<li><b>{title_vi}</b> — {ly_do}</li>')
+            else:
+                src_items.append(f'<li><b>{title_vi}</b></li>')
+        if src_items:
+            blocks.append(
+                '<div class="d069-sources">'
+                f'<span class="d069-label">Nguồn cổ thư phạm vi công cộng ({len(src_items)})</span>'
+                f'<ul>{"".join(src_items)}</ul>'
+                '</div>'
+            )
+
+    if not blocks:
+        return ""
+
+    return (
+        '<div class="d069-card">'
+        '<div class="d069-eyebrow">Đọc sâu nhân quả</div>'
+        '<h3 class="d069-heading">Mạch nhân quả ba mắt xích</h3>'
+        + "\n".join(blocks)
+        + '</div>'
+    )
+
+
 # ─── Sections I – VII ───────────────────────────────────────────────────────
 
 
@@ -1243,6 +1505,10 @@ def _compose_luan_giai_section(luan: dict, *, state: dict | None = None) -> str:
     overview = _strip_boilerplate(luan.get("overview", ""))
     if overview:
         parts.append(f'<p>{_render_md_bold(overview)}</p>')
+
+    causal_html = _build_luan_sau_0069_html(luan.get("luan_sau_0069"))
+    if causal_html:
+        parts.append(causal_html)
 
     if state:
         matrix = _build_pillar_matrix_html(state)
