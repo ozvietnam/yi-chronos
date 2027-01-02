@@ -73,6 +73,10 @@ class BirthInput(_CoPhai):
         None,
         description="Tùy chọn: {role, industry} cho cầu nối nghề nghiệp 6x6 (0-LLM, tự bỏ khóa lạ)",
     )
+    numerology_context: Optional[dict] = Field(
+        None,
+        description="Tùy chọn: {soul_urge, personality} số nguyên 1..9/11/22/33 (0-LLM, Zero-PII, tự bỏ tên/khóa lạ)",
+    )
 
     @field_validator("gender", mode="before")
     @classmethod
@@ -111,6 +115,16 @@ class BirthInput(_CoPhai):
         if ind:
             sach["industry"] = ind
         return sach or None
+
+    @field_validator("numerology_context", mode="before")
+    @classmethod
+    def _chuan_than_so(cls, v):
+        if v is None:
+            return None
+        if not isinstance(v, dict):
+            raise ValueError("numerology_context phải là object {soul_urge, personality}")
+        from engine.tinh_hoa.menh_numerology_resonance import chuan_hoa_numerology_context
+        return chuan_hoa_numerology_context(v)
 
 
 # Index 0-11 → chi canonical
@@ -336,6 +350,8 @@ async def render_from_birth(birth: BirthInput) -> dict:
     }
     if birth.career_context:
         la_so_input["career_context"] = birth.career_context
+    if birth.numerology_context:
+        la_so_input["numerology_context"] = birth.numerology_context
     from engine.tu_vi.cach_cuc_named import cach_theo_sach
     la_so_input["cach_sach"] = cach_theo_sach(ls)
     result = render_3_layer(la_so_input)

@@ -262,6 +262,20 @@ def _loi_mo_dau(la_so: dict, xung: str) -> str:
                 dong += [f"**Một việc nghề tuần này:** {nghe['nuoc_di_nghe_tuan_nay']}"]
     except Exception as exc:
         _log.warning("lỗi dịch cầu nối nghề nghiệp decisions/0062 ở lớp 1 (%s)", type(exc).__name__)
+    try:
+        if la_so.get("numerology_context"):
+            from engine.tinh_hoa.menh_numerology_resonance import giao_thoa_menh_than_so
+            gt = giao_thoa_menh_than_so(
+                la_so.get("numerology_context"),
+                la_so,
+                career_context=la_so.get("career_context"),
+                la_tre_em=la_tre_em_0060,
+            )
+            if gt:
+                dong += ["", f"**Giao thoa Chủ tinh Mệnh × Khát Tâm/Nhân Cách:** {gt['loi_giao_thoa_lop_1']}"]
+                dong += [f"**Điểm cân bằng trong–ngoài tuần này:** {gt['nuoc_di_can_bang']}"]
+    except Exception as exc:
+        _log.warning("lỗi giao thoa Mệnh × Thần Số decisions/0063 ở lớp 1 (%s)", type(exc).__name__)
     menh, than = la_so.get("menh_palace"), la_so.get("than_palace")
     if menh:
         cau = f"**Cung Mệnh** ({_CUNG_LA_GI['menh']}) ở {vi_chi(menh)}: {sao_o(menh)}."
