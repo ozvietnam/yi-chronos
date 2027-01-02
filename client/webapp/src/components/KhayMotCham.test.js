@@ -670,6 +670,64 @@ describe("KhayMotCham.vue — thu thập lũy tiến Bậc 2 & Bậc 3", () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
+  it("P1-Guest-KMC cạnh biên: khách đã trả lời sẵn concern + birth_province rồi bấm kmc-fb-dung → chỉ còn header + thông báo saved_local, 0 nút cũ, F5 ẩn sạch cả hộp", async () => {
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+    localStorage.setItem(
+      "yi_soulmate_layers_v1:guest",
+      JSON.stringify({
+        dilemma: { concern: "suc_khoe" },
+        location: { birth_place: "Hà Nội" },
+      }),
+    );
+
+    mountKhay({
+      isLoggedIn: false,
+      personKey: "p_guest_last_step",
+      activePerson: { birth_datetime_local: "1994-07-08T10:00", gender: "nam" },
+    });
+    await nextTick();
+
+    expect(host.querySelector('[data-test="kmc-step-concern"]')).toBeNull();
+    expect(host.querySelector('[data-test="kmc-step-province"]')).toBeNull();
+    const btnDung = host.querySelector('[data-test="kmc-fb-dung"]');
+    expect(btnDung).not.toBeNull();
+
+    btnDung.click();
+    await flushPromises();
+    await nextTick();
+
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(host.querySelector(".kmc-tray")).not.toBeNull();
+    expect(host.querySelector(".kmc-head")).not.toBeNull();
+    expect(host.querySelector('[data-test="kmc-fb-status"]')?.textContent).toBe(
+      "Đã lưu tạm trên máy này — đăng nhập để đồng bộ xuyên thiết bị.",
+    );
+    expect(host.querySelector('[data-test="kmc-step-concern"]')).toBeNull();
+    expect(host.querySelector('[data-test="kmc-step-province"]')).toBeNull();
+    expect(host.querySelector('[data-test="kmc-step-feedback"]')).toBeNull();
+    expect(host.querySelectorAll("button")).toHaveLength(0);
+    expect(host.querySelectorAll("select")).toHaveLength(0);
+
+    // Mô phỏng F5: unmount + resetModules (giữ nguyên localStorage)
+    app.unmount();
+    host.remove();
+    vi.resetModules();
+    const { default: KhayMotChamFresh } = await import("./KhayMotCham.vue");
+    host = document.createElement("div");
+    document.body.appendChild(host);
+    app = createApp(KhayMotChamFresh, {
+      isLoggedIn: false,
+      personKey: "p_guest_last_step",
+      activePerson: { birth_datetime_local: "1994-07-08T10:00", gender: "nam" },
+    });
+    app.mount(host);
+    await nextTick();
+
+    expect(host.querySelector(".kmc-tray")).toBeNull();
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
   it("xử lý êm HTTP 401, 503 và mất mạng — không lộ JSON thô, không crash", async () => {
     const fetchMock = vi
       .fn()

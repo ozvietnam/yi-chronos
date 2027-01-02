@@ -119,11 +119,22 @@ function isHttp404(err) {
   return err?.status === 404 || (err instanceof Error && /HTTP 404\b/.test(err.message));
 }
 
-async function request(path, options = {}) {
+function isRelativeApiPath(path) {
+  return (
+    typeof path === "string" &&
+    path.startsWith("/") &&
+    !path.startsWith("//") &&
+    !path.startsWith("/\\") &&
+    !/[\x00-\x1f\x7f]/.test(path)
+  );
+}
+
+export async function request(path, options = {}) {
   const url = `${API_BASE}${path}`;
+  const safeRelative = isRelativeApiPath(path);
   const { headers: optionHeaders, credentials, ...restOptions } = options;
   const headers = { "Content-Type": "application/json", ...(optionHeaders || {}) };
-  if (!hasHeaderIgnoreCase(headers, "X-Session-Token")) {
+  if (safeRelative && !hasHeaderIgnoreCase(headers, "X-Session-Token")) {
     const token = readStoredSessionToken();
     if (token) headers["X-Session-Token"] = token;
   }
@@ -131,7 +142,7 @@ async function request(path, options = {}) {
   try {
     response = await fetch(url, {
       ...restOptions,
-      credentials: credentials ?? "include",
+      credentials: credentials ?? (safeRelative ? "include" : "omit"),
       headers,
     });
   } catch (err) {

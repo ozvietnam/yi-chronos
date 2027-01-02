@@ -1,10 +1,11 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { castBatTu, castLucHao, getSkyNow, thanSoCompatibilityPdf, thanSoReportPdf } from "./api.js";
-import { sessionToken } from "../stores/authStore.js";
+import { castBatTu, castLucHao, getSkyNow, request, thanSoCompatibilityPdf, thanSoReportPdf } from "./api.js";
+import { logout, sessionToken } from "../stores/authStore.js";
 
 afterEach(() => {
   sessionToken.value = null;
   if (typeof window !== "undefined") window.localStorage.clear();
+  vi.restoreAllMocks();
   vi.unstubAllGlobals();
 });
 
@@ -249,5 +250,73 @@ describe("lib/api.js loiDeHieu formatting", () => {
     expect(mockFetch).toHaveBeenCalledTimes(3);
     const [, opts3] = mockFetch.mock.calls[2];
     expect(opts3.headers).not.toHaveProperty("X-Session-Token");
+  });
+
+  it("P1-Auth-Cast bảo mật: không rò X-Session-Token/cookie ra URL ngoài, xóa token sau logout, chịu lỗi localStorage và tôn trọng x-session-token chữ thường", async () => {
+    const mockFetch = vi.fn(async () => ({
+      ok: true,
+      status: 200,
+      text: async () => '{"ok":true}',
+    }));
+    vi.stubGlobal("fetch", mockFetch);
+
+    sessionToken.value = "tok-secret-406";
+    window.localStorage.setItem("yi-chronos-auth-v1", JSON.stringify({ token: "tok-secret-406" }));
+
+    // 1. URL ngoài (https://, //, /\) -> không gắn X-Session-Token và mặc định credentials !== "include"
+    await request("https://evil.example/steal");
+    await request("//evil.example/steal");
+    await request("/\\evil.example/steal");
+    await request("/api/ok\nheader");
+    for (let i = 0; i < 4; i += 1) {
+      const [, opts] = mockFetch.mock.calls[i];
+      const headerKeys = Object.keys(opts.headers).map((k) => k.toLowerCase());
+      expect(headerKeys).not.toContain("x-session-token");
+      expect(opts.credentials).not.toBe("include");
+      expect(opts.credentials).toBe("omit");
+    }
+
+    // 1b. URL ngoài khi caller tự truyền credentials vẫn tôn trọng caller (nhưng vẫn không gắn X-Session-Token)
+    await request("https://evil.example/explicit", { credentials: "same-origin" });
+    const [, optsExplicit] = mockFetch.mock.calls[4];
+    expect(optsExplicit.credentials).toBe("same-origin");
+    expect(Object.keys(optsExplicit.headers).map((k) => k.toLowerCase())).not.toContain("x-session-token");
+
+    // 2. Override x-session-token chữ thường không tạo 2 header trùng nhau
+    await request("/api/bat-tu/cast", {
+      method: "POST",
+      headers: { "x-session-token": "tok-custom-lower" },
+      body: JSON.stringify({}),
+    });
+    const [, optsLower] = mockFetch.mock.calls[5];
+    expect(optsLower.credentials).toBe("include");
+    expect(optsLower.headers["Content-Type"]).toBe("application/json");
+    expect(optsLower.headers["x-session-token"]).toBe("tok-custom-lower");
+    expect(optsLower.headers).not.toHaveProperty("X-Session-Token");
+    expect(Object.keys(optsLower.headers).filter((k) => k.toLowerCase() === "x-session-token")).toHaveLength(1);
+
+    // 3. logout() xong không còn gửi token cũ
+    await logout();
+    mockFetch.mockClear();
+    await castBatTu({ birthDatetimeLocal: "1994-07-08T10:00", gender: "nam" });
+    expect(mockFetch).toHaveBeenCalledTimes(1);
+    const [, optsAfterLogout] = mockFetch.mock.calls[0];
+    expect(Object.keys(optsAfterLogout.headers).map((k) => k.toLowerCase())).not.toContain("x-session-token");
+
+    // 4. localStorage JSON hỏng -> không crash, không gửi X-Session-Token
+    window.localStorage.setItem("yi-chronos-auth-v1", "{bad-json");
+    mockFetch.mockClear();
+    await castBatTu({ birthDatetimeLocal: "1994-07-08T10:00", gender: "nam" });
+    const [, optsBadJson] = mockFetch.mock.calls[0];
+    expect(Object.keys(optsBadJson.headers).map((k) => k.toLowerCase())).not.toContain("x-session-token");
+
+    // 5. localStorage throw SecurityError -> không crash, không gửi X-Session-Token
+    vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => {
+      throw new DOMException("blocked", "SecurityError");
+    });
+    mockFetch.mockClear();
+    await castBatTu({ birthDatetimeLocal: "1994-07-08T10:00", gender: "nam" });
+    const [, optsSecErr] = mockFetch.mock.calls[0];
+    expect(Object.keys(optsSecErr.headers).map((k) => k.toLowerCase())).not.toContain("x-session-token");
   });
 });
