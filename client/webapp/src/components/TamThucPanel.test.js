@@ -416,3 +416,292 @@ it("payload reading_3_layers rác hoặc thiếu khóa con không sập và khô
   expect(host.textContent).not.toContain("[object Object]");
   expect(host.textContent).not.toContain("undefined");
 });
+
+it("chế độ Thái Ất Thời Gia gửi đúng /thai-at/thoi-gia kèm múi giờ muiDangNhap, hiện Dương/Âm Độn và 3 tầng", async () => {
+  vi.stubGlobal("fetch", vi.fn((url, opts) => {
+    calls.push([String(url), opts?.body ? JSON.parse(opts.body) : null]);
+    if (String(url).startsWith("/api/gio-sinh/doi-gio")) {
+      return tra({ tru: 0, can_hoi: false, lua_chon: [], khac: [], lap_la: "1970-06-15T07:30" });
+    }
+    if (String(url).includes("/thai-at/thoi-gia")) {
+      return tra({
+        status: "ok",
+        mode: "thoi_gia",
+        don_mode: "duong",
+        don_loai: "Dương Độn (Thời Gia: Đông Chí 270° tới trước Hạ Chí 90°, đi thuận 8 cung ngoại vi)",
+        cuc_72: 18,
+        inputs: {
+          datetime_local: "1970-06-15T07:30",
+          timezone: "Etc/GMT-8",
+          effective_date_vn: "15/06/1970",
+          solar_term_vi: "Mang Chủng",
+          day_ganzhi: "Mậu Thân",
+          hour_ganzhi: "Bính Thìn",
+        },
+        thai_at: { cung: 6, ten: "Đoài (兌)", nam_trong_cung: 3 },
+        toan_so: {
+          chu_toan: 14,
+          khach_toan: 10,
+          dinh_toan: 24,
+          tuong_quan: "Chủ > Khách",
+          ghi_chu_phap: "chỉ số đại số rút gọn (chưa phải trọng số cổ điển Vô Thiên / Vô Địa / Vô Nhân — 無天/無地/無人)",
+        },
+        reading_3_layers: {
+          schema_version: "thai_at_3layer_v1",
+          mode: "thoi_gia",
+          layer_1_doi_thuong: {
+            moc_thoi_gian_vi: "Giờ Bính Thìn, ngày Mậu Thân (15/06/1970)",
+            nhan_dien_nhanh: "Nhịp gọn gàng, hợp rà kỹ chi tiết trước khi gửi.",
+            nhip_hanh_dong: "Giữ lời nói chừng mực và làm theo từng bước.",
+            viec_nen_lam: "Hoàn tất phần rà soát câu chữ.",
+            dieu_nen_giam: "Giảm ôm thêm đầu việc ngoài kế hoạch.",
+            goi_y_2027: "Ưu tiên chốt ngắn gọn bằng văn bản.",
+            tong_ket: "Khung giờ hợp đối thoại rõ ràng.",
+          },
+          layer_2_cau_truc: {
+            che_do: "Thời Gia (theo khung 2 giờ)",
+            cuc_72: 18,
+            don_loai: "Dương Độn (Thời Gia: Đông Chí 270° tới trước Hạ Chí 90°, đi thuận 8 cung ngoại vi)",
+            hanh_khi_tom_tat: "Thái Ất cư cung 6 — Đoài.",
+            ghi_chu_phap: "chỉ số đại số rút gọn",
+          },
+          layer_3_co_truyen: {
+            nguon_co_truyen: "Thái Ất Kim Kính Thức Kinh (Tứ Khố Toàn Thư)",
+            license_spdx: "PUBLIC-DOMAIN",
+            nguyen_tac_chu_ky: "72 cục xoay theo 12 canh giờ mỗi ngày.",
+            ghi_chu_do_phu_mo_hinh: "Chưa cài trọng số cổ điển.",
+            ranh_gioi_nhan_thuc: "Chỉ để khảo cứu lịch pháp.",
+          },
+        },
+      });
+    }
+    return tra({});
+  }));
+
+  await mountPanel();
+  const { nhoMui } = await import("../lib/dongHo.js");
+  nhoMui("1970-06-15T07:30", "Etc/GMT-8");
+  host.querySelectorAll(".tt-tabs button")[1].click();
+  await cho();
+
+  const thoiGiaRadio = host.querySelector('[data-test="thai-at-mode-thoi-gia"]');
+  expect(thoiGiaRadio).toBeTruthy();
+  thoiGiaRadio.checked = true;
+  thoiGiaRadio.dispatchEvent(new Event("change"));
+  await cho();
+
+  expect(host.querySelector('[data-test="thai-at-base-rate-drawer"]')).toBeNull();
+  const dt = host.querySelector(".tt-ta-dt");
+  dt.value = "1970-06-15T07:30";
+  dt.dispatchEvent(new Event("input"));
+  await cho();
+  host.querySelector(".tt-ta-run").click();
+  await cho();
+
+  const tgCall = calls.find(([u]) => u === "/api/tam-thuc-thiet-ban/thai-at/thoi-gia");
+  expect(tgCall?.[1]).toEqual({ datetime_local: "1970-06-15T07:30", timezone: "Etc/GMT-8" });
+  expect(calls.some(([u]) => u.includes("/thai-at/tinh"))).toBe(false);
+
+  const meta = host.querySelector('[data-test="thai-at-thoi-gia-meta"]');
+  expect(meta?.textContent).toContain("thoi_gia");
+  expect(meta?.textContent).toContain("15/06/1970");
+  expect(meta?.textContent).toContain("Mậu Thân");
+  expect(meta?.textContent).toContain("Bính Thìn");
+  expect(meta?.textContent).toContain("Mang Chủng");
+  expect(host.querySelector('[data-test="thai-at-don-loai"]')?.textContent).toContain("Dương Độn");
+  expect(host.textContent).toContain("18 / 72 (Dương Độn)");
+  expect(host.textContent).toContain("6 — Đoài (兌) (bước 3/3)");
+  expect(host.textContent).toContain("14 / 10 (Chủ > Khách)");
+  expect(host.textContent).toContain("Định Toán: 24");
+  expect(host.textContent).not.toContain("Thượng Nguyên Tích Niên");
+  expect(host.querySelector('[data-test="thai-at-dual-imagery"]')?.textContent).toContain("Cung Thái Ất · Quẻ Đoài");
+
+  const t1 = host.querySelector('[data-test="thai-at-3layer-t1"]');
+  const t2 = host.querySelector('[data-test="thai-at-3layer-t2"]');
+  const t3 = host.querySelector('[data-test="thai-at-3layer-t3"]');
+  expect(t1?.tagName).toBe("SECTION");
+  expect(t1?.textContent).toContain("Giờ Bính Thìn, ngày Mậu Thân");
+  expect(t1?.textContent).not.toMatch(/[\u4e00-\u9fff]/);
+  expect(t2?.tagName).toBe("DETAILS");
+  expect(t2?.open).toBe(false);
+  expect(t3?.tagName).toBe("DETAILS");
+  expect(t3?.open).toBe(false);
+  expect(t3?.textContent).toContain("cổ thư phạm vi công cộng");
+  expect(t3?.textContent).not.toContain("PUBLIC-DOMAIN");
+  expect(host.textContent).not.toContain("[object Object]");
+  expect(host.textContent).not.toContain("undefined");
+  expect(host.textContent).not.toContain("null");
+  expect(host.innerHTML.toLowerCase()).not.toMatch(/#6366f1|#8b5cf6|#a855f7|#7c3aed|#c4b5fd/);
+  const src = fs.readFileSync(path.resolve(__dirname, "TamThucPanel.vue"), "utf8");
+  expect(src).not.toMatch(/#[0-9a-fA-F]{3,8}\b|rgb\(|rgba\(/);
+});
+
+it("chuyển đổi Niên Gia ↔ Thời Gia xóa lỗi cũ, cô lập kết quả và hiển thị đúng Âm Độn", async () => {
+  let failNienGia = true;
+  vi.stubGlobal("fetch", vi.fn((url, opts) => {
+    calls.push([String(url), opts?.body ? JSON.parse(opts.body) : null]);
+    if (String(url).startsWith("/api/gio-sinh/doi-gio")) {
+      return tra({ tru: 0, can_hoi: false, lua_chon: [], khac: [], lap_la: "2027-07-15T14:00" });
+    }
+    if (String(url).includes("/thai-at/tinh")) {
+      if (failNienGia) {
+        return tra({ detail: "Năm không hợp lệ." }, false, 400);
+      }
+      return tra({
+        status: "ok",
+        year_ce: 2027,
+        can_chi_nam: "Đinh Mùi",
+        tich_nien: 10155944,
+        cuc_72: 56,
+        nguyen_5: "Nhâm Tý Nguyên",
+        thai_at: { cung: 3, ten: "Cấn (艮)", nam_trong_cung: 2 },
+        toan_so: { chu_toan: 13, khach_toan: 9, tuong_quan: "Chủ > Khách", ghi_chu_phap: "chỉ số đại số rút gọn" },
+      });
+    }
+    if (String(url).includes("/thai-at/thoi-gia")) {
+      return tra({
+        status: "ok",
+        mode: "thoi_gia",
+        don_mode: "am",
+        don_loai: "Âm Độn (Thời Gia: Hạ Chí 90° tới trước Đông Chí 270°, đi nghịch 8 cung ngoại vi)",
+        cuc_72: 41,
+        inputs: {
+          datetime_local: "2027-07-15T14:00",
+          timezone: "Asia/Ho_Chi_Minh",
+          effective_date_vn: "15/07/2027",
+          solar_term_vi: "Tiểu Thử",
+          day_ganzhi: "Ất Sửu",
+          hour_ganzhi: "Quý Mùi",
+        },
+        thai_at: { cung: 8, ten: "Khảm (坎)", nam_trong_cung: 2 },
+        toan_so: { chu_toan: 9, khach_toan: 15, dinh_toan: 24, tuong_quan: "Khách > Chủ", ghi_chu_phap: "chỉ số đại số rút gọn" },
+      });
+    }
+    return tra({});
+  }));
+
+  await mountPanel();
+  host.querySelectorAll(".tt-tabs button")[1].click();
+  await cho();
+
+  host.querySelector(".tt-ta-run").click();
+  await cho();
+  expect(host.querySelector(".tt-error")?.textContent).toContain("Năm không hợp lệ");
+
+  const thoiGiaRadio = host.querySelector('[data-test="thai-at-mode-thoi-gia"]');
+  thoiGiaRadio.checked = true;
+  thoiGiaRadio.dispatchEvent(new Event("change"));
+  await cho();
+  expect(host.querySelector(".tt-error")).toBeNull();
+
+  const nienGiaRadio = host.querySelector('[data-test="thai-at-mode-nien-gia"]');
+  failNienGia = false;
+  nienGiaRadio.checked = true;
+  nienGiaRadio.dispatchEvent(new Event("change"));
+  await cho();
+  host.querySelector(".tt-ta-run").click();
+  await cho();
+  expect(host.textContent).toContain("10155944");
+  expect(host.textContent).toContain("Đinh Mùi");
+
+  thoiGiaRadio.checked = true;
+  thoiGiaRadio.dispatchEvent(new Event("change"));
+  await cho();
+  expect(host.textContent).not.toContain("10155944");
+  expect(host.textContent).not.toContain("Đinh Mùi");
+  expect(host.textContent).not.toContain("Thượng Nguyên Tích Niên");
+
+  host.querySelector(".tt-ta-run").click();
+  await cho();
+  expect(host.textContent).toContain("Âm Độn");
+  expect(host.textContent).toContain("41 / 72 (Âm Độn)");
+  expect(host.textContent).toContain("15/07/2027");
+  expect(host.textContent).toContain("Tiểu Thử");
+  expect(host.textContent).not.toContain("10155944");
+  expect(host.textContent).not.toContain("Đinh Mùi");
+
+  nienGiaRadio.checked = true;
+  nienGiaRadio.dispatchEvent(new Event("change"));
+  await cho();
+  expect(host.querySelector('[data-test="thai-at-thoi-gia-meta"]')).toBeNull();
+  expect(host.textContent).not.toContain("41 / 72 (Âm Độn)");
+});
+
+it("chỉ có layer_2_cau_truc vẫn hiển thị details data-tier=2 đóng mặc định ở cả Đại Lục Nhâm và Thái Ất", async () => {
+  vi.stubGlobal("fetch", vi.fn((url) => {
+    if (String(url).startsWith("/api/gio-sinh/doi-gio")) {
+      return tra({ tru: 0, can_hoi: false, lua_chon: [], khac: [], lap_la: "1970-06-15T07:30" });
+    }
+    if (String(url).includes("/dai-luc-nham/lap")) {
+      return tra({
+        status: "ok",
+        tong_mon: "Tặc Khắc",
+        inputs: { day_ganzhi: "Giáp Tý", nguyet_tuong_name: "Đăng Minh" },
+        tuan_khong: ["Tuất", "Hợi"],
+        tu_khoa: [{ khoa: 1, tren: "Dần", duoi: "Dần", thien_tuong: "Quý Nhân" }],
+        tam_truyen: [{ bac: "Sơ Truyền", chi: "Tỵ", ngu_hanh: "Hỏa", luc_than: "Tử Tôn", thien_tuong: "Thanh Long" }],
+        reading_3_layers: {
+          layer_2_cau_truc: {
+            title_vi: "Cấu trúc chỉ có tầng 2 DLN",
+            tong_mon: { ten: "Tặc Khắc" },
+          },
+        },
+      });
+    }
+    if (String(url).includes("/thai-at/thoi-gia")) {
+      return tra({
+        status: "ok",
+        mode: "thoi_gia",
+        don_mode: "duong",
+        don_loai: "Dương Độn",
+        cuc_72: 12,
+        inputs: {
+          datetime_local: "2027-01-15T09:30",
+          timezone: "Asia/Ho_Chi_Minh",
+          effective_date_vn: "15/01/2027",
+          solar_term_vi: "Tiểu Hàn",
+          day_ganzhi: "Giáp Tý",
+          hour_ganzhi: "Kỷ Tỵ",
+        },
+        thai_at: { cung: 4, ten: "Chấn (震)", nam_trong_cung: 3 },
+        toan_so: { chu_toan: 8, khach_toan: 12, dinh_toan: 20, tuong_quan: "Khách > Chủ", ghi_chu_phap: "chỉ số đại số rút gọn" },
+        reading_3_layers: {
+          layer_2_cau_truc: {
+            che_do: "Thời Gia (theo khung 2 giờ)",
+            cuc_72: 12,
+            don_loai: "Dương Độn",
+            hanh_khi_tom_tat: "Cấu trúc chỉ có tầng 2 Thái Ất",
+          },
+        },
+      });
+    }
+    return tra({});
+  }));
+
+  await mountPanel();
+  host.querySelector(".tt-dln-run").click();
+  await cho();
+  expect(host.querySelector('[data-test="dln-3layer-t1"]')).toBeNull();
+  const dlnT2 = host.querySelector('[data-test="dln-3layer-t2"]');
+  expect(dlnT2?.tagName).toBe("DETAILS");
+  expect(dlnT2?.getAttribute("data-tier")).toBe("2");
+  expect(dlnT2?.open).toBe(false);
+  expect(dlnT2?.textContent).toContain("Cấu trúc chỉ có tầng 2 DLN");
+  expect(host.querySelector('[data-test="dln-3layer-t3"]')).toBeNull();
+
+  host.querySelectorAll(".tt-tabs button")[1].click();
+  await cho();
+  const thoiGiaRadio = host.querySelector('[data-test="thai-at-mode-thoi-gia"]');
+  thoiGiaRadio.checked = true;
+  thoiGiaRadio.dispatchEvent(new Event("change"));
+  await cho();
+  host.querySelector(".tt-ta-run").click();
+  await cho();
+  expect(host.querySelector('[data-test="thai-at-3layer-t1"]')).toBeNull();
+  const taT2 = host.querySelector('[data-test="thai-at-3layer-t2"]');
+  expect(taT2?.tagName).toBe("DETAILS");
+  expect(taT2?.getAttribute("data-tier")).toBe("2");
+  expect(taT2?.open).toBe(false);
+  expect(taT2?.textContent).toContain("Cấu trúc chỉ có tầng 2 Thái Ất");
+  expect(host.querySelector('[data-test="thai-at-3layer-t3"]')).toBeNull();
+});

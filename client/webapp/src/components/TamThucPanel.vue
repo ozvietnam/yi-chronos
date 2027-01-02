@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed } from "vue";
+import { ref, computed, watch } from "vue";
 import { muiDangNhap } from "../lib/dongHo.js";
 import { loiDeHieu } from "../lib/loiDeHieu.js";
 import { layHinhTuongHanh } from "../lib/nguHanhHinhTuong.js";
@@ -11,9 +11,12 @@ const BRANCHES = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "M�
 
 const activeTab = ref("dln");
 const modeDln = ref("datetime");
+const modeThaiAt = ref("nien_gia");
 const now = new Date();
 const hai = (n) => String(n ?? "").padStart(2, "0");
-const dlnDatetime = ref(`${now.getFullYear()}-${hai(now.getMonth() + 1)}-${hai(now.getDate())}T20:00`);
+const defaultDatetime = `${now.getFullYear()}-${hai(now.getMonth() + 1)}-${hai(now.getDate())}T20:00`;
+const dlnDatetime = ref(defaultDatetime);
+const thaiAtDatetime = ref(defaultDatetime);
 const dayStem = ref("Giáp");
 const dayBranch = ref("Tý");
 const hourBranch = ref("Tý");
@@ -253,6 +256,54 @@ const dlnL3 = computed(() => {
   return hasAny ? data : null;
 });
 
+const thaiAtIsThoiGia = computed(() => thaiAtResult.value?.mode === "thoi_gia");
+const thaiAtVisible = computed(() => {
+  if (!thaiAtResult.value) return false;
+  return modeThaiAt.value === "thoi_gia"
+    ? thaiAtIsThoiGia.value
+    : !thaiAtIsThoiGia.value;
+});
+const thaiAtInputs = computed(() => {
+  const o = asPlainObj(thaiAtResult.value?.inputs);
+  if (!o) return null;
+  return {
+    effectiveDateVn: asText(o.effective_date_vn),
+    dayGanzhi: asText(o.day_ganzhi),
+    hourGanzhi: asText(o.hour_ganzhi),
+    solarTermVi: asText(o.solar_term_vi),
+  };
+});
+const thaiAtDonShort = computed(() => {
+  const mode = asText(thaiAtResult.value?.don_mode);
+  if (mode === "duong") return "Dương Độn";
+  if (mode === "am") return "Âm Độn";
+  const loai = asText(thaiAtResult.value?.don_loai);
+  if (loai.startsWith("Dương Độn")) return "Dương Độn";
+  if (loai.startsWith("Âm Độn")) return "Âm Độn";
+  return "";
+});
+const thaiAtDonDetail = computed(() => locNhanNguon(thaiAtResult.value?.don_loai));
+const thaiAtCuc72 = computed(() => asNumText(thaiAtResult.value?.cuc_72));
+const thaiAtInfo = computed(() => {
+  const o = asPlainObj(thaiAtResult.value?.thai_at);
+  if (!o) return null;
+  return {
+    cung: asNumText(o.cung),
+    ten: asText(o.ten),
+    buoc: asNumText(o.nam_trong_cung),
+  };
+});
+const thaiAtToanSo = computed(() => {
+  const o = asPlainObj(thaiAtResult.value?.toan_so);
+  if (!o) return null;
+  return {
+    chuToan: asNumText(o.chu_toan),
+    khachToan: asNumText(o.khach_toan),
+    dinhToan: asNumText(o.dinh_toan),
+    tuongQuan: asText(o.tuong_quan),
+  };
+});
+
 const thaiAtReading = computed(() => asPlainObj(thaiAtResult.value?.reading_3_layers));
 const thaiAtL1 = computed(() => {
   const o = asPlainObj(thaiAtReading.value?.layer_1_doi_thuong);
@@ -360,23 +411,42 @@ function formatGhiChuThaiAt(raw) {
     : text.replace("無天/無地/無人", "Vô Thiên / Vô Địa / Vô Nhân — 無天/無地/無人");
 }
 
+watch(modeThaiAt, () => {
+  reqSeq += 1;
+  loading.value = false;
+  error.value = "";
+  thaiAtResult.value = null;
+});
+
 async function runThaiAt() {
   const seq = ++reqSeq;
   loading.value = true;
   error.value = "";
   thaiAtResult.value = null;
+  const isThoiGia = modeThaiAt.value === "thoi_gia";
   try {
-    const r = await fetch("/api/tam-thuc-thiet-ban/thai-at/tinh", {
+    const url = isThoiGia
+      ? "/api/tam-thuc-thiet-ban/thai-at/thoi-gia"
+      : "/api/tam-thuc-thiet-ban/thai-at/tinh";
+    const body = isThoiGia
+      ? { datetime_local: thaiAtDatetime.value, timezone: muiDangNhap(thaiAtDatetime.value) }
+      : { year_ce: Number(thaiAtYear.value) };
+    const r = await fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ year_ce: Number(thaiAtYear.value) }),
+      body: JSON.stringify(body),
     });
     let raw = null;
     try { raw = await r.json(); } catch { raw = null; }
     if (seq !== reqSeq) return;
     const d = asPlainObj(raw);
     if (!r.ok) throw new Error(loiDeHieu(r.status, typeof d?.detail === "string" ? d.detail : ""));
-    if (!d || !asPlainObj(d.thai_at) || !asPlainObj(d.toan_so)) throw new Error(loiDeHieu(0));
+    if (
+      !d ||
+      !asPlainObj(d.thai_at) ||
+      !asPlainObj(d.toan_so) ||
+      (isThoiGia && (d.mode !== "thoi_gia" || !asPlainObj(d.inputs)))
+    ) throw new Error(loiDeHieu(0));
     thaiAtResult.value = d;
   } catch (e) {
     if (seq === reqSeq) error.value = e instanceof TypeError ? loiDeHieu(0) : e.message;
@@ -393,7 +463,7 @@ async function runThaiAt() {
         <h2 class="tt-title">Tam Thức</h2>
         <p class="tt-subtitle">
           Giải phẫu đại số <strong>720</strong> khóa Đại Lục Nhâm (9 Tông Môn, 12 Thiên Tướng) &
-          chu kỳ <strong>72</strong> cục / <strong>360</strong> năm Thái Ất Niên Gia (kết nối Kỳ Môn).
+          chu kỳ <strong>72</strong> cục / <strong>360</strong> năm Thái Ất Niên Gia &amp; Thời Gia (kết nối Kỳ Môn).
         </p>
       </div>
       <div class="tt-badge">Tứ Khố Toàn Thư · cổ thư phạm vi công cộng</div>
@@ -477,8 +547,8 @@ async function runThaiAt() {
           </div>
           <p class="tt-dual-lai"><strong>Cách giữ nhịp:</strong> {{ dlnDualCard.cam_lai }}</p>
         </div>
-        <div v-if="dlnL1" class="tt-3l-wrap">
-          <section class="tt-3l-card" data-tier="1" data-test="dln-3layer-t1" aria-label="Bản đọc đời thường Đại Lục Nhâm">
+        <div v-if="dlnL1 || dlnL2 || dlnL3" class="tt-3l-wrap">
+          <section v-if="dlnL1" class="tt-3l-card" data-tier="1" data-test="dln-3layer-t1" aria-label="Bản đọc đời thường Đại Lục Nhâm">
             <p v-if="dlnL1.title" class="tt-3l-kicker">{{ dlnL1.title }}</p>
             <p v-if="dlnL1.openingMood" class="tt-3l-mood">{{ dlnL1.openingMood }}</p>
             <p v-if="dlnL1.summary" class="tt-3l-summary">{{ dlnL1.summary }}</p>
@@ -552,13 +622,24 @@ async function runThaiAt() {
     </div>
 
     <div v-else class="tt-card">
-      <div class="tt-grid">
+      <div class="tt-mode-row">
+        <label><input type="radio" value="nien_gia" v-model="modeThaiAt" data-test="thai-at-mode-nien-gia" /> Theo năm Công lịch (Niên Gia)</label>
+        <label><input type="radio" value="thoi_gia" v-model="modeThaiAt" data-test="thai-at-mode-thoi-gia" /> Theo giờ dương lịch (72 cục Dương/Âm Độn)</label>
+      </div>
+      <div v-if="modeThaiAt === 'nien_gia'" class="tt-grid">
         <label class="tt-field">
           <span>Năm Công lịch</span>
           <input v-model="thaiAtYear" type="number" min="-5000" max="5000" class="tt-ta-year" />
         </label>
       </div>
-      <details class="tt-base-rate-drawer" data-tier="3" data-test="thai-at-base-rate-drawer">
+      <div v-else class="tt-grid">
+        <label class="tt-field">
+          <span>Thời điểm chiêm</span>
+          <input v-model="thaiAtDatetime" type="datetime-local" class="tt-ta-dt" />
+        </label>
+        <GioDongHo :sinh="thaiAtDatetime" chi-nho />
+      </div>
+      <details v-if="modeThaiAt === 'nien_gia'" class="tt-base-rate-drawer" data-tier="3" data-test="thai-at-base-rate-drawer">
         <summary>📊 Xem lưu ý tỷ lệ nền (360 năm)</summary>
         <p class="tt-base-rate" data-test="thai-at-base-rate-note">
           <b>Lưu ý tỷ lệ nền (360 năm, 1864–2223):</b> chu kỳ lặp đúng <code>5 × 72</code> cục (<code>45</code> năm mỗi
@@ -569,19 +650,40 @@ async function runThaiAt() {
         </p>
       </details>
       <button type="button" class="btn-primary tt-ta-run" :disabled="loading" @click="runThaiAt">
-        {{ loading ? "Đang tính..." : "Tính Thái Ất Niên Gia" }}
+        {{ loading ? "Đang tính..." : (modeThaiAt === "thoi_gia" ? "Tính Thái Ất Thời Gia" : "Tính Thái Ất Niên Gia") }}
       </button>
 
-      <div v-if="thaiAtResult" class="tt-result">
-        <p>
-          <strong>Năm {{ thaiAtResult.year_ce }} ({{ thaiAtResult.can_chi_nam }})</strong> ·
-          Thượng Nguyên Tích Niên: <strong>{{ thaiAtResult.tich_nien }}</strong>
-        </p>
-        <div class="tt-chip-row">
-          <div class="tt-chip"><strong>Cục 72:</strong> {{ thaiAtResult.cuc_72 }} / 72 ({{ thaiAtResult.nguyen_5 }})</div>
-          <div class="tt-chip"><strong>Cung Thái Ất:</strong> {{ thaiAtResult.thai_at.cung }} — {{ thaiAtResult.thai_at.ten }} (năm {{ thaiAtResult.thai_at.nam_trong_cung }}/3)</div>
-          <div class="tt-chip"><strong>Chủ Toán / Khách Toán:</strong> {{ thaiAtResult.toan_so.chu_toan }} / {{ thaiAtResult.toan_so.khach_toan }} ({{ thaiAtResult.toan_so.tuong_quan }})</div>
-        </div>
+      <div v-if="thaiAtVisible" class="tt-result">
+        <template v-if="thaiAtIsThoiGia">
+          <p data-test="thai-at-thoi-gia-meta">
+            <strong>Thái Ất Thời Gia</strong> · <code>mode: thoi_gia</code><template v-if="thaiAtInputs?.effectiveDateVn"> · Ngày <strong>{{ thaiAtInputs.effectiveDateVn }}</strong></template><template v-if="thaiAtInputs?.dayGanzhi"> · <strong>{{ thaiAtInputs.dayGanzhi }}</strong></template><template v-if="thaiAtInputs?.hourGanzhi"> · Giờ <strong>{{ thaiAtInputs.hourGanzhi }}</strong></template><template v-if="thaiAtInputs?.solarTermVi"> · Tiết khí: <strong>{{ thaiAtInputs.solarTermVi }}</strong></template>
+          </p>
+          <p v-if="thaiAtDonDetail" class="tt-meta" data-test="thai-at-don-loai">
+            <strong>Chế độ độn:</strong> {{ thaiAtDonDetail }}
+          </p>
+          <div class="tt-chip-row">
+            <div v-if="thaiAtCuc72 || thaiAtDonShort" class="tt-chip">
+              <strong>Cục 72:</strong> {{ thaiAtCuc72 ? `${thaiAtCuc72} / 72` : "—" }}<template v-if="thaiAtDonShort"> ({{ thaiAtDonShort }})</template>
+            </div>
+            <div v-if="thaiAtInfo" class="tt-chip">
+              <strong>Cung Thái Ất:</strong> {{ [thaiAtInfo.cung, thaiAtInfo.ten].filter(Boolean).join(" — ") }}<template v-if="thaiAtInfo.buoc"> (bước {{ thaiAtInfo.buoc }}/3)</template>
+            </div>
+            <div v-if="thaiAtToanSo" class="tt-chip">
+              <strong>Chủ Toán / Khách Toán:</strong> {{ thaiAtToanSo.chuToan || "—" }} / {{ thaiAtToanSo.khachToan || "—" }}<template v-if="thaiAtToanSo.tuongQuan"> ({{ thaiAtToanSo.tuongQuan }})</template><template v-if="thaiAtToanSo.dinhToan"> · Định Toán: {{ thaiAtToanSo.dinhToan }}</template>
+            </div>
+          </div>
+        </template>
+        <template v-else>
+          <p>
+            <strong>Năm {{ thaiAtResult.year_ce }} ({{ thaiAtResult.can_chi_nam }})</strong> ·
+            Thượng Nguyên Tích Niên: <strong>{{ thaiAtResult.tich_nien }}</strong>
+          </p>
+          <div class="tt-chip-row">
+            <div class="tt-chip"><strong>Cục 72:</strong> {{ thaiAtResult.cuc_72 }} / 72 ({{ thaiAtResult.nguyen_5 }})</div>
+            <div class="tt-chip"><strong>Cung Thái Ất:</strong> {{ thaiAtResult.thai_at.cung }} — {{ thaiAtResult.thai_at.ten }} (năm {{ thaiAtResult.thai_at.nam_trong_cung }}/3)</div>
+            <div class="tt-chip"><strong>Chủ Toán / Khách Toán:</strong> {{ thaiAtResult.toan_so.chu_toan }} / {{ thaiAtResult.toan_so.khach_toan }} ({{ thaiAtResult.toan_so.tuong_quan }})</div>
+          </div>
+        </template>
         <div v-if="thaiAtDualCard" class="tt-dual-card" data-test="thai-at-dual-imagery">
           <p class="tt-dual-kicker">Cung Thái Ất · Quẻ {{ thaiAtDualCard.ten }} ({{ thaiAtDualCard.nhan }})</p>
           <div class="tt-dual-grid">
@@ -590,8 +692,8 @@ async function runThaiAt() {
           </div>
           <p class="tt-dual-lai"><strong>Cách giữ nhịp:</strong> {{ thaiAtDualCard.cam_lai }}</p>
         </div>
-        <div v-if="thaiAtL1" class="tt-3l-wrap">
-          <section class="tt-3l-card" data-tier="1" data-test="thai-at-3layer-t1" aria-label="Bản đọc đời thường Thái Ất">
+        <div v-if="thaiAtL1 || thaiAtL2 || thaiAtL3" class="tt-3l-wrap">
+          <section v-if="thaiAtL1" class="tt-3l-card" data-tier="1" data-test="thai-at-3layer-t1" aria-label="Bản đọc đời thường Thái Ất">
             <p v-if="thaiAtL1.mocThoiGian" class="tt-3l-kicker">{{ thaiAtL1.mocThoiGian }}</p>
             <p v-if="thaiAtL1.nhanDienNhanh" class="tt-3l-summary">{{ thaiAtL1.nhanDienNhanh }}</p>
             <p v-if="thaiAtL1.nhipHanhDong" class="tt-3l-line"><strong>Nhịp hành động:</strong> {{ thaiAtL1.nhipHanhDong }}</p>
