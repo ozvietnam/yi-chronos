@@ -18,7 +18,15 @@ from bs4 import BeautifulSoup
 from fastapi.testclient import TestClient
 
 from api.main import app
-from engine.bat_tu.bao_menh_pdf import compose_bao_menh_html, generate_bao_menh_pdf
+from engine.bat_tu import analyze_luu_nien, cast_bat_tu
+from engine.bat_tu.bao_menh_pdf import (
+    _build_dai_van_table_html,
+    _build_natal_interactions_html,
+    _compose_luu_nien_section,
+    _domain_anchor_guard_and_closing,
+    compose_bao_menh_html,
+    generate_bao_menh_pdf,
+)
 
 # 8 hồ sơ giả lập đa dạng năm (1984/1990/1995/2001/1978/1988/1992/2003), nam/nữ, 4 mùa — Zero-PII
 PROFILES_P = [
@@ -108,7 +116,7 @@ def test_bee15_bao_menh_html_jaccard4_and_hygiene() -> None:
             "Mạng lưới xung, hợp, hình, hại giữa 4 trụ gốc",
             "Điều hầu mùa sinh",
             "Lộ trình các chặng 10 năm",
-            "Lưu niên 2027 Đinh Mùi (tính từ Lập Xuân 04/02/2027) với từng trụ",
+            "Tương tác năm tiết khí",
             "Mười hai chặng Hà Lạc & chuỗi quẻ theo từng năm",
         ):
             assert required in txt, f"{label} thiếu mục cá nhân hóa: {required}"
@@ -177,5 +185,103 @@ def test_bee15_bao_menh_pdf_http_and_adr0040_timezone() -> None:
         assert resp.content[:5] == b"%PDF-"
         assert len(resp.content) > 5_000, f"{label} PDF nhỏ hơn 5 KB: {len(resp.content)}"
         txt = _extract_pdf_text(resp.content)
-        assert "Lưu niên 2027 Đinh Mùi" in txt
+        assert "Tương tác năm tiết khí" in txt
         assert not FORBIDDEN_TEXT_RE.search(txt)
+
+
+def test_bee15_luu_nien_2026_2027_2028_clock_safe() -> None:
+    """P1: Không phụ thuộc đồng hồ thật — kiểm tường minh 2026, 2027 (trước/sau Lập Xuân) và 2028."""
+    state = cast_bat_tu(
+        birth_datetime_local="1984-03-15T08:30",
+        timezone="Asia/Ho_Chi_Minh",
+        gender="nam",
+    )
+
+    ln_2026 = analyze_luu_nien(state, target_year=2026)
+    html_2026 = _compose_luu_nien_section(ln_2026, state=state)
+    assert "Tương tác năm tiết khí 2026 Bính Ngọ với 4 trụ gốc" in html_2026
+    assert "Lưu niên 2027 Đinh Mùi (tính từ Lập Xuân 04/02/2027) với từng trụ" in html_2026
+    assert "từ Lập Xuân 04/02/2027 chuyển sang Đinh Mùi" in html_2026
+
+    # Giả lập thời điểm trước Lập Xuân 04/02/2027 (year_solar=2027, can chi tiết khí vẫn là Bính Ngọ)
+    ln_2027_pre = {
+        **ln_2026,
+        "target_year": 2027,
+        "luu_nien": {**ln_2026["luu_nien"], "year_solar": 2027},
+    }
+    html_2027_pre = _compose_luu_nien_section(ln_2027_pre, state=state)
+    assert "Tương tác năm tiết khí 2027 Bính Ngọ với 4 trụ gốc" in html_2027_pre
+    assert "Trước Lập Xuân can chi năm còn ở Bính Ngọ; từ 04/02/2027 chuyển sang Đinh Mùi" in html_2027_pre
+
+    # Sau Lập Xuân 2027 (hoặc target_year=2027): bảng chính đã là Đinh Mùi, không lặp bảng 2 lần
+    ln_2027 = analyze_luu_nien(state, target_year=2027)
+    html_2027 = _compose_luu_nien_section(ln_2027, state=state)
+    assert "Tương tác năm tiết khí 2027 Đinh Mùi với 4 trụ gốc" in html_2027
+    assert "Lưu niên 2027 Đinh Mùi (tính từ Lập Xuân 04/02/2027) với từng trụ" not in html_2027
+    assert "chuyển sang Đinh Mùi" not in html_2027
+
+    # 2028 trở đi: tuyệt đối không nhắc chuyển sang Đinh Mùi 2027
+    ln_2028 = analyze_luu_nien(state, target_year=2028)
+    html_2028 = _compose_luu_nien_section(ln_2028, state=state)
+    assert "Tương tác năm tiết khí 2028 Mậu Thân với 4 trụ gốc" in html_2028
+    assert "từ 04/02/2027 chuyển sang Đinh Mùi" not in html_2028
+    assert "Đinh Mùi" not in html_2028
+
+
+def test_bee15_xss_escaping_in_new_helpers() -> None:
+    """P2: Tiêm payload <img src=x onerror=alert(1)> vào 3 helper mới phải được thoát sạch."""
+    xss = '<img src=x onerror=alert(1)>'
+
+    natal_state = {
+        "tu_tru": {
+            "pillars": {
+                "year": {"stem": xss, "branch": "Tý"},
+                "month": {"stem": xss, "branch": "Tý"},
+                "day": {"stem": xss, "branch": f"Ngọ{xss}"},
+                "hour": {"stem": "Bính", "branch": "Mão"},
+            }
+        },
+        "khong_vong": {"chi": [xss]},
+    }
+    nat_html = _build_natal_interactions_html(natal_state)
+    assert "<img" not in nat_html
+    assert "&lt;img src=x onerror=alert(1)&gt;" in nat_html
+
+    dv_state = {
+        "dai_van": {
+            "direction_label": "thuận",
+            "starting_age": xss,
+            "khoi_van_chinh_xac": {"tuoi": xss, "thang": xss, "ngay": xss},
+            "cycles": [{"cycle_index": 1, "stem": "Giáp", "branch": "Tý", "start_age": 1, "end_age": 10}],
+        }
+    }
+    dv_html = _build_dai_van_table_html(dv_state)
+    assert "<img" not in dv_html
+    assert dv_html.count("&lt;img src=x onerror=alert(1)&gt;") >= 3
+
+    dv_state_fallback = {
+        "dai_van": {
+            "direction_label": "thuận",
+            "starting_age": xss,
+            "cycles": [{"cycle_index": 1, "stem": "Giáp", "branch": "Tý", "start_age": 1, "end_age": 10}],
+        }
+    }
+    dv_fb_html = _build_dai_van_table_html(dv_state_fallback)
+    assert "<img" not in dv_fb_html
+    assert "&lt;img src=x onerror=alert(1)&gt;" in dv_fb_html
+
+    _guard, strip, _closing = _domain_anchor_guard_and_closing(
+        "tai_van",
+        {
+            "tai_map": {"hanh_tai": "thủy"},
+            "dm_tai_balance": {
+                "ty_le_phe_minh": xss,
+                "do_tai": xss,
+                "do_ti_kiep": xss,
+                "do_an": xss,
+            },
+        },
+        natal_state,
+    )
+    assert "<img" not in strip
+    assert strip.count("&lt;img src=x onerror=alert(1)&gt;") == 4

@@ -16,6 +16,7 @@ Output: data/user_publications/Bao_Menh_<sanitized_birth>.pdf
 
 from __future__ import annotations
 
+import html as html_lib
 import re
 from datetime import datetime
 from pathlib import Path
@@ -341,7 +342,7 @@ _BOILERPLATE_CLEAN_RE = re.compile(r"\s{2,}")
 def _safe_text(s: Any) -> str:
     if s is None:
         return ""
-    return str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+    return html_lib.escape(str(s), quote=True)
 
 
 def _safe_clean(s: Any) -> str:
@@ -928,12 +929,20 @@ def _build_natal_interactions_html(state: dict) -> str:
 
     for el, trio in TAM_HOP.items():
         if trio.issubset(br_set):
-            pos_list = ", ".join(f"{_PILLAR_LABELS[k]}({branches[k]})" for k in _PILLAR_ORDER if branches[k] in trio)
-            hits.append(f"<b>Tam hợp cục {_EL_LABEL[el]}</b>: {pos_list}.")
+            pos_list = ", ".join(
+                f"{_PILLAR_LABELS[k]}({_safe_text(branches[k])})"
+                for k in _PILLAR_ORDER if branches[k] in trio
+            )
+            hits.append(f"<b>Tam hợp cục {_safe_text(_EL_LABEL[el])}</b>: {pos_list}.")
     for trio, (el, direction, season) in TAM_HOI.items():
         if trio.issubset(br_set):
-            pos_list = ", ".join(f"{_PILLAR_LABELS[k]}({branches[k]})" for k in _PILLAR_ORDER if branches[k] in trio)
-            hits.append(f"<b>Tam hội mùa {season} ({_EL_LABEL[el]}, phương {direction})</b>: {pos_list}.")
+            pos_list = ", ".join(
+                f"{_PILLAR_LABELS[k]}({_safe_text(branches[k])})"
+                for k in _PILLAR_ORDER if branches[k] in trio
+            )
+            hits.append(
+                f"<b>Tam hội mùa {_safe_text(season)} ({_safe_text(_EL_LABEL[el])}, phương {_safe_text(direction)})</b>: {pos_list}."
+            )
 
     for i in range(len(_PILLAR_ORDER)):
         for j in range(i + 1, len(_PILLAR_ORDER)):
@@ -946,11 +955,14 @@ def _build_natal_interactions_html(state: dict) -> str:
             if interesting_stem or br_rels:
                 desc_bits: list[str] = []
                 if interesting_stem:
-                    desc_bits.append(f"can {sa}–{sb}: {sr}")
+                    desc_bits.append(f"can {_safe_text(sa)}–{_safe_text(sb)}: {_safe_text(sr)}")
                 if br_rels:
-                    desc_bits.append(f"chi {ba}–{bb}: {', '.join(br_rels)}")
+                    desc_bits.append(
+                        f"chi {_safe_text(ba)}–{_safe_text(bb)}: {_safe_text(', '.join(br_rels))}"
+                    )
                 hits.append(
-                    f"Trụ {_PILLAR_LABELS[pa]} ({sa} {ba}) ↔ Trụ {_PILLAR_LABELS[pb]} ({sb} {bb}): "
+                    f"Trụ {_PILLAR_LABELS[pa]} ({_safe_text(sa)} {_safe_text(ba)}) ↔ "
+                    f"Trụ {_PILLAR_LABELS[pb]} ({_safe_text(sb)} {_safe_text(bb)}): "
                     + "; ".join(desc_bits) + "."
                 )
 
@@ -966,7 +978,10 @@ def _build_natal_interactions_html(state: dict) -> str:
     if kv_txt:
         in_kv = [f"{_PILLAR_LABELS[k]} ({branches[k]})" for k in _PILLAR_ORDER if branches[k] in kv_txt]
         kv_pos = f" Chạm trực tiếp tại: {', '.join(in_kv)}." if in_kv else " Không trụ nào trùng chi không vong."
-        parts.append(f'<p>Chi không vong tính từ trụ ngày {stems["day"]} {branches["day"]}: <b>{_safe_text(kv_txt)}</b>.{_safe_text(kv_pos)}</p>')
+        parts.append(
+            f'<p>Chi không vong tính từ trụ ngày {_safe_text(stems["day"])} {_safe_text(branches["day"])}: '
+            f'<b>{_safe_text(kv_txt)}</b>.{_safe_text(kv_pos)}</p>'
+        )
     return "\n".join(parts)
 
 
@@ -1101,9 +1116,11 @@ def _build_dai_van_table_html(state: dict) -> str:
     if dv.get("direction_label"):
         intro_bits.append(f"Chiều đi: <b>{_safe_text(dv['direction_label'])}</b>")
     if kv.get("tuoi") is not None:
-        intro_bits.append(f"khởi vận sau {kv['tuoi']} tuổi {kv.get('thang',0)} tháng {kv.get('ngay',0)} ngày")
+        intro_bits.append(
+            f"khởi vận sau {_safe_text(kv['tuoi'])} tuổi {_safe_text(kv.get('thang', 0))} tháng {_safe_text(kv.get('ngay', 0))} ngày"
+        )
     elif dv.get("starting_age") is not None:
-        intro_bits.append(f"khởi vận tuổi {dv['starting_age']}")
+        intro_bits.append(f"khởi vận tuổi {_safe_text(dv['starting_age'])}")
     if dv.get("reference_tiet_khi_name"):
         intro_bits.append(f"mốc tiết khí {_safe_text(dv['reference_tiet_khi_name'])}")
     if kv.get("bat_dau_tu"):
@@ -1391,27 +1408,33 @@ def _compose_luu_nien_section(luu_nien: dict, *, state: dict | None = None) -> s
     )
 
     if state:
+        try:
+            yr_solar = int(ln.get("year_solar")) if ln.get("year_solar") is not None else 0
+        except (TypeError, ValueError):
+            yr_solar = 0
         parts.append(
             _build_year_vs_pillars_table(
-                f"Tương tác {ln['stem']} {ln['branch']} với 4 trụ gốc",
+                f"Tương tác năm tiết khí {yr_solar or ''} {ln['stem']} {ln['branch']} với 4 trụ gốc".replace("  ", " "),
                 str(ln["stem"]),
                 str(ln["branch"]),
                 state,
                 note_line=f"Dụng/Hỷ/Kỵ của lá số: {anchor['dung']} / {anchor['hy']} / {anchor['ky']}",
             )
         )
-        # Trước Lập Xuân 04/02/2027 can chi tiết khí vẫn là Bính Ngọ — luôn kèm bảng Đinh Mùi 2027
-        if (ln.get("stem"), ln.get("branch")) != ("Đinh", "Mùi"):
+        # Chỉ kèm bảng xem trước 2027 Đinh Mùi khi năm tiết khí còn ở Bính Ngọ (2026 hoặc trước Lập Xuân 04/02/2027)
+        if yr_solar in (2026, 2027) and (ln.get("stem"), ln.get("branch")) == ("Bính", "Ngọ"):
+            preview_note = (
+                f"Can chi năm 2026 là {ln['stem']} {ln['branch']}; từ Lập Xuân 04/02/2027 chuyển sang Đinh Mùi (Hỏa–Thổ)"
+                if yr_solar == 2026
+                else f"Trước Lập Xuân can chi năm còn ở {ln['stem']} {ln['branch']}; từ 04/02/2027 chuyển sang Đinh Mùi (Hỏa–Thổ)"
+            )
             parts.append(
                 _build_year_vs_pillars_table(
                     "Lưu niên 2027 Đinh Mùi (tính từ Lập Xuân 04/02/2027) với từng trụ",
                     "Đinh",
                     "Mùi",
                     state,
-                    note_line=(
-                        f"Trước Lập Xuân can chi năm còn ở {ln['stem']} {ln['branch']}; "
-                        f"từ 04/02/2027 chuyển sang Đinh Mùi (Hỏa–Thổ)"
-                    ),
+                    note_line=preview_note,
                 )
             )
             pillars_dm = ((state.get("tu_tru") or {}).get("pillars") or {}) if isinstance(state, dict) else {}
@@ -1552,8 +1575,8 @@ def _domain_anchor_guard_and_closing(domain_key: str, data: dict, state: dict | 
         guard = f"Xem tương quan bản mệnh {anchor['dm_stem']} ({anchor['dm_el']}) với hành tài {tm.get('hanh_tai', '—')}; không dự báo giàu nghèo."
         strip = (
             f"<b>Dữ kiện gốc</b>: hành tài <b>{_safe_text(tm.get('hanh_tai') or '—')}</b> · "
-            f"điểm phe mình {bal.get('ty_le_phe_minh', '—')}% · "
-            f"tài {bal.get('do_tai', '—')}đ / tỷ kiếp {bal.get('do_ti_kiep', '—')}đ / ấn {bal.get('do_an', '—')}đ."
+            f"điểm phe mình {_safe_text(bal.get('ty_le_phe_minh', '—'))}% · "
+            f"tài {_safe_text(bal.get('do_tai', '—'))}đ / tỷ kiếp {_safe_text(bal.get('do_ti_kiep', '—'))}đ / ấn {_safe_text(bal.get('do_an', '—'))}đ."
         )
         closing = f"Khả năng tích lũy của lá {anchor['chain']} gắn chặt với kỷ luật thu chi và cách quản trị rủi ro."
         return guard, strip, closing
