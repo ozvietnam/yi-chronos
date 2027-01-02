@@ -1306,10 +1306,8 @@ const ARC = {
 }
 .ts-hero-glow {
   position: absolute;
-  inset: -40% -20% auto auto;
-  width: 55%;
-  height: 140%;
-  background: radial-gradient(circle, var(--read-note-bg), transparent 70%);
+  inset: 0;
+  background: radial-gradient(circle at 100% 0%, var(--read-note-bg), transparent 65%);
   pointer-events: none;
 }
 .ts-hero-num {

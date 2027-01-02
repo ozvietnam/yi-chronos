@@ -224,7 +224,7 @@ def run_phac_hoa_phoi_ngau(uid: int, person: dict,
         out["refunded_xu"] = out["charged_xu"]
         out["charged_xu"] = 0
         out["image_note"] = ((out.get("image_note") or "")
-                             + " — đã HOÀN xu vì chưa tạo được ảnh (cần key Gemini image hợp lệ).")
+                             + " — chưa tạo được ảnh lúc này (tạm dừng sinh ảnh ở mặt tiền).")
     return out
 
 
