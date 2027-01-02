@@ -118,7 +118,8 @@ describe("TamThucPanel — TruyXuat3LopDrawer (decisions/0059)", () => {
     expect(l2?.hasAttribute("open")).toBe(false);
     l2.open = true;
     await cho(2);
-    expect(l2.textContent).toContain("Đăng Minh");
+    expect(l2.textContent).toContain("Đăng Minh (Vũ Thủy)");
+    expect(l2.textContent).not.toContain("( ·");
     expect(l2.textContent).toContain("Tuất, Hợi");
     expect(l2.textContent).not.toMatch(/[\u4e00-\u9fff]/);
 
@@ -339,5 +340,47 @@ describe("TamThucPanel — TruyXuat3LopDrawer (decisions/0059)", () => {
     expect(taL3.querySelectorAll(".tx3l-open-btn")).toHaveLength(2);
     expect(taL3.textContent).toContain("72 cục xoay theo 12 canh giờ.");
     expect(taL3.textContent).not.toMatch(/PUBLIC[-_\s]+DOMAIN/i);
+  });
+
+  it("Thái Ất Niên Gia giữ giải thích don_loai khi khớp API thật & tab có role='tab'/aria-selected", async () => {
+    const donExplain = "Dương Độn (Niên Gia dùng toàn 72 cục Dương Độn; Dương/Âm 2 nửa năm dành cho Nhật/Thời Gia)";
+    vi.stubGlobal("fetch", vi.fn((url) => {
+      const u = String(url);
+      if (u.includes("/thai-at/tinh")) {
+        return tra({
+          status: "ok",
+          year_ce: 2027,
+          can_chi_nam: "Đinh Mùi",
+          tich_nien: 10155944,
+          don_loai: donExplain,
+          cuc_72: 56,
+          nguyen_5: "Nhâm Tý Nguyên",
+          thai_at: { cung: 3, ten: "Cấn (艮)", nam_trong_cung: 2 },
+          toan_so: { chu_toan: 13, khach_toan: 9, tuong_quan: "Chủ > Khách" },
+          reading_3_layers: {
+            layer_2_cau_truc: { don_loai: donExplain, hanh_khi_tom_tat: "Dương Độn" },
+          },
+        });
+      }
+      return tra({ status: "ok", title: "Cổ thư Tam Thức", public_domain: true, content_md: "Nội dung mẫu." });
+    }));
+
+    await mountPanel();
+    const tabs = host.querySelectorAll('.tt-tabs [role="tab"]');
+    expect(tabs).toHaveLength(2);
+    expect(tabs[0].getAttribute("aria-selected")).toBe("true");
+    expect(tabs[1].getAttribute("aria-selected")).toBe("false");
+
+    tabs[1].click();
+    await cho();
+    expect(tabs[0].getAttribute("aria-selected")).toBe("false");
+    expect(tabs[1].getAttribute("aria-selected")).toBe("true");
+
+    host.querySelector(".tt-ta-run").click();
+    await cho();
+    const l2 = host.querySelector('[data-test="thai-at-tx3l-drawer"] [data-tier="2"]');
+    expect(l2?.textContent).toContain(`Chế độ độn: ${donExplain}.`);
+    // Không lặp dòng Độn thứ hai khi l2.don_loai trùng top-level don_loai
+    expect(l2?.textContent.match(/Niên Gia dùng toàn 72 cục Dương Độn/g)).toHaveLength(1);
   });
 });
