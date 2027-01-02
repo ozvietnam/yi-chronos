@@ -68,6 +68,16 @@ function batDocThu() {
   if (moDocThu.value) ghiBuoc("mo_doc_thu");
 }
 
+const VAN_NAM_FALLBACK_ERR = "Chưa mở được bài Vận năm nay. Xin thử lại.";
+const XU_NOTICE_RE = /(?:^|[^\p{L}\p{N}_])(?:xu(?!\s+hướng)|ví|không đủ xu|đã trừ|hoàn lại)(?:$|[^\p{L}\p{N}_])/iu;
+
+function cleanVanNamErr(detail) {
+  if (typeof detail !== "string") return VAN_NAM_FALLBACK_ERR;
+  const trimmed = detail.trim();
+  if (!trimmed || XU_NOTICE_RE.test(trimmed)) return VAN_NAM_FALLBACK_ERR;
+  return trimmed;
+}
+
 function authHeaders(json = false) {
   const h = json ? { "Content-Type": "application/json" } : {};
   if (sessionToken.value) h["X-Session-Token"] = sessionToken.value;
@@ -96,7 +106,7 @@ async function moVanNam() {
       return;
     }
     if (!r.ok) {
-      loiVan.value = d.detail || "Chưa mở được bài Vận năm nay. Xin thử lại.";
+      loiVan.value = cleanVanNamErr(d.detail);
       return;
     }
     vanNam.value = d;
@@ -518,9 +528,11 @@ function dangKyMienPhi() {
 }
 .pmk-price {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: baseline;
   gap: 8px;
+  min-width: 0;
   font-size: 0.875rem;
   font-weight: 600;
   color: var(--read-text-dim);

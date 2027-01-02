@@ -144,6 +144,75 @@ describe("PheuMoKhoa — ngôn ngữ đời thường Tầng 1 [Ca 394], ẩn ng
     el.remove();
   });
 
+  it("khi API Vận năm nay trả 500 kèm chữ xu/đã trừ/hoàn lại -> lọc sạch, không rò lên DOM", async () => {
+    currentUser.value = { id: "u-0062", username: "test" };
+    sessionToken.value = "tok-0062";
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () =>
+        new Response(
+          JSON.stringify({ detail: "Chưa dựng được bài Vận năm nay. Xu (nếu đã trừ) đã được hoàn lại." }),
+          { status: 500, headers: { "Content-Type": "application/json" } },
+        ),
+      ),
+    );
+
+    const el = document.createElement("div");
+    document.body.appendChild(el);
+    const app = createApp(PheuMoKhoa, { ten: "An", showPricing: true });
+    app.mount(el);
+    await nextTick();
+
+    const btnVanNam = [...el.querySelectorAll("button")].find((b) => b.textContent.includes("Mở Vận năm nay"));
+    expect(btnVanNam).toBeTruthy();
+    btnVanNam.click();
+    await new Promise((r) => setTimeout(r, 0));
+    await nextTick();
+
+    const alertEl = el.querySelector('[role="alert"]');
+    expect(alertEl).toBeTruthy();
+    expect(alertEl.textContent).toBe("Chưa mở được bài Vận năm nay. Xin thử lại.");
+    expect(el.textContent).not.toMatch(/đã trừ|hoàn lại/i);
+    expect(el.textContent).not.toMatch(PRICING_LEAK_RE);
+
+    app.unmount();
+    el.remove();
+  });
+
+  it("khi API Vận năm nay trả 422 dạng mảng detail -> không hiện [object Object]", async () => {
+    currentUser.value = { id: "u-0062", username: "test" };
+    sessionToken.value = "tok-0062";
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () =>
+        new Response(
+          JSON.stringify({ detail: [{ msg: "lỗi" }] }),
+          { status: 422, headers: { "Content-Type": "application/json" } },
+        ),
+      ),
+    );
+
+    const el = document.createElement("div");
+    document.body.appendChild(el);
+    const app = createApp(PheuMoKhoa, { ten: "An", showPricing: true });
+    app.mount(el);
+    await nextTick();
+
+    const btnVanNam = [...el.querySelectorAll("button")].find((b) => b.textContent.includes("Mở Vận năm nay"));
+    expect(btnVanNam).toBeTruthy();
+    btnVanNam.click();
+    await new Promise((r) => setTimeout(r, 0));
+    await nextTick();
+
+    const alertEl = el.querySelector('[role="alert"]');
+    expect(alertEl).toBeTruthy();
+    expect(alertEl.textContent).toBe("Chưa mở được bài Vận năm nay. Xin thử lại.");
+    expect(alertEl.textContent).not.toContain("[object Object]");
+
+    app.unmount();
+    el.remove();
+  });
+
   it("hỗ trợ prop showPricing để mở mặc định và đồng bộ khi đổi prop", async () => {
     const showPricing = ref(true);
     const el = document.createElement("div");
