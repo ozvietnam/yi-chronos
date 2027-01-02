@@ -161,6 +161,150 @@ async function readPersonalChart() {
   }
 }
 
+function cleanText(v) {
+  return typeof v === "string" ? v.trim() : "";
+}
+
+function scalarText(v) {
+  if (typeof v === "string") return v.trim();
+  if (typeof v === "number" && Number.isFinite(v)) return String(v);
+  return "";
+}
+
+function cleanTextList(v) {
+  return Array.isArray(v) ? v.map(cleanText).filter(Boolean) : [];
+}
+
+function maskPublicDomain(v) {
+  const s = cleanText(v);
+  return s ? s.replace(/PUBLIC[-_\s]+DOMAIN/gi, "cổ thư phạm vi công cộng") : "";
+}
+
+const personalHourly3Layer = computed(() =>
+  asPlainObj(personalInsights.value?.insights?.find((i) => asPlainObj(i?.hourly_3layer))?.hourly_3layer)
+);
+
+const hourlyLayer1 = computed(() => {
+  const l1 = asPlainObj(personalHourly3Layer.value?.layer_1_doi_thuong);
+  if (!l1) return null;
+  const huong_tham_khao = Array.isArray(l1.huong_tham_khao)
+    ? l1.huong_tham_khao
+        .map((item) => {
+          const obj = asPlainObj(item);
+          if (!obj) return null;
+          const huong = cleanText(obj.huong);
+          const vai_tro = cleanText(obj.vai_tro);
+          if (!huong && !vai_tro) return null;
+          return { huong, vai_tro, co_khoang_dem: obj.co_khoang_dem === true };
+        })
+        .filter(Boolean)
+    : [];
+  const out = {
+    tieu_de: cleanText(l1.tieu_de),
+    tom_tat_gio: cleanText(l1.tom_tat_gio),
+    nhip_nen: cleanText(l1.nhip_nen),
+    hanh_dong_chinh: cleanText(l1.hanh_dong_chinh),
+    phong_cach_nhin_nhan: cleanText(l1.phong_cach_nhin_nhan),
+    cach_phoi_hop: cleanText(l1.cach_phoi_hop),
+    quan_he_cua_cung: cleanText(l1.quan_he_cua_cung),
+    huong_tham_khao,
+    khoang_dem_kiem_tra: cleanText(l1.khoang_dem_kiem_tra),
+    viec_nen_uu_tien: cleanTextList(l1.viec_nen_uu_tien),
+    viec_nen_de_nhip_cham: cleanTextList(l1.viec_nen_de_nhip_cham),
+    cau_goi_y_mot_cau: cleanText(l1.cau_goi_y_mot_cau),
+    luu_y_su_dung: cleanText(l1.luu_y_su_dung),
+  };
+  const hasContent = Boolean(
+    out.tieu_de ||
+      out.tom_tat_gio ||
+      out.nhip_nen ||
+      out.hanh_dong_chinh ||
+      out.phong_cach_nhin_nhan ||
+      out.cach_phoi_hop ||
+      out.quan_he_cua_cung ||
+      out.khoang_dem_kiem_tra ||
+      out.cau_goi_y_mot_cau ||
+      out.luu_y_su_dung ||
+      out.huong_tham_khao.length ||
+      out.viec_nen_uu_tien.length ||
+      out.viec_nen_de_nhip_cham.length
+  );
+  return hasContent ? out : null;
+});
+
+const hourlyLayer2 = computed(() => {
+  const l2 = asPlainObj(personalHourly3Layer.value?.layer_2_cau_truc);
+  if (!l2) return null;
+
+  const ppObj = asPlainObj(l2.phuong_phap);
+  let phuong_phap = cleanText(l2.phuong_phap);
+  if (!phuong_phap && ppObj) {
+    const ten = cleanText(ppObj.ten_vn) || cleanText(ppObj.ma);
+    const ma = cleanText(ppObj.ma);
+    const base = ten && ma && ten !== ma ? `${ten} (${ma})` : ten;
+    const note = cleanText(ppObj.ghi_chu_da_thanh);
+    phuong_phap = [base, note].filter(Boolean).join(" — ");
+  }
+
+  const bcObj = asPlainObj(l2.bai_cuc);
+  let bai_cuc = cleanText(l2.bai_cuc);
+  if (!bai_cuc && bcObj) {
+    const duongAm = cleanText(bcObj.duong_am);
+    const cucSo = scalarText(bcObj.cuc_so);
+    const nguyen = cleanText(bcObj.nguyen);
+    const cucPart = cucSo
+      ? (duongAm.toLowerCase().includes("cục") ? `số ${cucSo}` : `cục ${cucSo}`)
+      : "";
+    const head = [duongAm, cucPart].filter(Boolean).join(" ");
+    bai_cuc = [head, nguyen].filter(Boolean).join(" — ");
+  }
+
+  const tpObj = asPlainObj(l2.tri_phu_tri_su) || asPlainObj(l2.truc_dieu_hanh);
+  let tri_phu_tri_su = cleanText(l2.tri_phu_tri_su) || cleanText(l2.truc_dieu_hanh);
+  if (!tri_phu_tri_su && tpObj) {
+    const parts = [];
+    const tpCan = cleanText(tpObj.tri_phu_can_vn)
+      || (Array.isArray(tpObj.tri_phu_can) ? formatTriPhuCan(tpObj.tri_phu_can.filter((x) => typeof x === "string")) : "");
+    if (tpCan) parts.push(`Can Trị Phù: ${tpCan}`);
+    const tpTinh = [cleanText(tpObj.tri_phu_tinh_vn), cleanText(tpObj.tri_phu_cung_hien_tai_vn)].filter(Boolean).join(" → ")
+      || (Array.isArray(tpObj.tri_phu_tinh_cung) ? formatTinhCung(tpObj.tri_phu_tinh_cung.filter((x) => typeof x === "string")) : "");
+    if (tpTinh) parts.push(`Trị Phù: ${tpTinh}`);
+    const tsMon = [cleanText(tpObj.tri_su_mon_vn), cleanText(tpObj.tri_su_cung_vn)].filter(Boolean).join(" → ")
+      || (Array.isArray(tpObj.tri_su_mon_cung) ? formatMonCung(tpObj.tri_su_mon_cung.filter((x) => typeof x === "string")) : "");
+    const tsDir = cleanText(tpObj.tri_su_huong);
+    const tsRel = cleanText(tpObj.tri_su_quan_he_ngu_hanh);
+    const tsExtra = [tsDir ? `hướng ${tsDir}` : "", tsRel].filter(Boolean).join(", ");
+    if (tsMon) parts.push(tsExtra ? `Trực Sử: ${tsMon} (${tsExtra})` : `Trực Sử: ${tsMon}`);
+    tri_phu_tri_su = parts.join(" · ");
+  }
+
+  const ghi_chu_ky_thuat = cleanText(l2.ghi_chu_ky_thuat);
+  if (!phuong_phap && !bai_cuc && !tri_phu_tri_su && !ghi_chu_ky_thuat) return null;
+  return { phuong_phap, bai_cuc, tri_phu_tri_su, ghi_chu_ky_thuat };
+});
+
+const hourlyLayer3 = computed(() => {
+  const l3 = asPlainObj(personalHourly3Layer.value?.layer_3_co_truyen);
+  if (!l3) return null;
+  const out = {
+    nguon_co_truyen: maskPublicDomain(l3.nguon_co_truyen),
+    he_quy_chieu: maskPublicDomain(l3.he_quy_chieu),
+    thu_tu_doc_co_dien: Array.isArray(l3.thu_tu_doc_co_dien)
+      ? l3.thu_tu_doc_co_dien.map(maskPublicDomain).filter(Boolean)
+      : [],
+    tom_tat_tu_tuong_goc: maskPublicDomain(l3.tom_tat_tu_tuong_goc),
+    pham_vi_va_gioi_han: maskPublicDomain(l3.pham_vi_va_gioi_han),
+  };
+  const hasContent = Boolean(
+    out.nguon_co_truyen ||
+      out.he_quy_chieu ||
+      out.thu_tu_doc_co_dien.length ||
+      out.tom_tat_tu_tuong_goc ||
+      out.pham_vi_va_gioi_han
+  );
+  return hasContent ? out : null;
+});
+
 function categoryBadge(category) {
   const map = {
     "đại cát": { label: "Đại cát", color: "var(--read-green)", bg: "var(--read-note-bg)" },
@@ -506,6 +650,106 @@ const catHungClass = (label) => {
             {{ personalInsights.state.bai_cuc?.duong_am }} {{ personalInsights.state.bai_cuc?.cuc_so }}
             — {{ personalInsights.state.bai_cuc?.nguyen }}
           </div>
+        </div>
+
+        <div v-if="hourlyLayer1" class="km-3layer-wrap" data-test="km-3layer">
+          <section class="km-3layer-t1" data-tier="1" data-test="km-3layer-t1">
+            <header class="km-3layer-header">
+              <span class="km-3layer-kicker">Tầng 1 · Đời thường</span>
+              <h4 v-if="hourlyLayer1.tieu_de" class="km-3layer-title">{{ hourlyLayer1.tieu_de }}</h4>
+            </header>
+            <p v-if="hourlyLayer1.tom_tat_gio" class="km-3layer-summary">{{ hourlyLayer1.tom_tat_gio }}</p>
+            <dl class="km-3layer-dl">
+              <div v-if="hourlyLayer1.nhip_nen" class="km-3layer-row">
+                <dt>Nhịp nền</dt>
+                <dd>{{ hourlyLayer1.nhip_nen }}</dd>
+              </div>
+              <div v-if="hourlyLayer1.hanh_dong_chinh" class="km-3layer-row">
+                <dt>Hành động chính</dt>
+                <dd>{{ hourlyLayer1.hanh_dong_chinh }}</dd>
+              </div>
+              <div v-if="hourlyLayer1.phong_cach_nhin_nhan" class="km-3layer-row">
+                <dt>Góc nhìn</dt>
+                <dd>{{ hourlyLayer1.phong_cach_nhin_nhan }}</dd>
+              </div>
+              <div v-if="hourlyLayer1.cach_phoi_hop" class="km-3layer-row">
+                <dt>Cách phối hợp</dt>
+                <dd>{{ hourlyLayer1.cach_phoi_hop }}</dd>
+              </div>
+              <div v-if="hourlyLayer1.quan_he_cua_cung" class="km-3layer-row">
+                <dt>Độ khớp cửa và cung</dt>
+                <dd>{{ hourlyLayer1.quan_he_cua_cung }}</dd>
+              </div>
+            </dl>
+            <div v-if="hourlyLayer1.huong_tham_khao.length" class="km-3layer-block">
+              <h5>Hướng tham khảo</h5>
+              <ul class="km-3layer-list">
+                <li v-for="(item, idx) in hourlyLayer1.huong_tham_khao" :key="`${item.huong}-${idx}`">
+                  <strong v-if="item.huong">{{ item.huong }}</strong><span v-if="item.huong && item.vai_tro">: </span><span v-if="item.vai_tro">{{ item.vai_tro }}</span>
+                  <span v-if="item.co_khoang_dem" class="km-3layer-flag">có khoảng đệm — nên rà lại</span>
+                </li>
+              </ul>
+            </div>
+            <p v-if="hourlyLayer1.khoang_dem_kiem_tra" class="km-3layer-buffer">
+              <strong>Khoảng đệm kiểm tra:</strong> {{ hourlyLayer1.khoang_dem_kiem_tra }}
+            </p>
+            <div v-if="hourlyLayer1.viec_nen_uu_tien.length || hourlyLayer1.viec_nen_de_nhip_cham.length" class="km-3layer-cols">
+              <div v-if="hourlyLayer1.viec_nen_uu_tien.length" class="km-3layer-col km-3layer-col-do">
+                <h5>Việc nên ưu tiên</h5>
+                <ul class="km-3layer-list">
+                  <li v-for="(v, idx) in hourlyLayer1.viec_nen_uu_tien" :key="idx">{{ v }}</li>
+                </ul>
+              </div>
+              <div v-if="hourlyLayer1.viec_nen_de_nhip_cham.length" class="km-3layer-col km-3layer-col-slow">
+                <h5>Việc nên để nhịp chậm</h5>
+                <ul class="km-3layer-list">
+                  <li v-for="(v, idx) in hourlyLayer1.viec_nen_de_nhip_cham" :key="idx">{{ v }}</li>
+                </ul>
+              </div>
+            </div>
+            <p v-if="hourlyLayer1.cau_goi_y_mot_cau" class="km-3layer-oneliner">
+              <strong>Gợi ý một câu:</strong> {{ hourlyLayer1.cau_goi_y_mot_cau }}
+            </p>
+            <p v-if="hourlyLayer1.luu_y_su_dung" class="km-3layer-note">{{ hourlyLayer1.luu_y_su_dung }}</p>
+          </section>
+
+          <details v-if="hourlyLayer2" class="km-3layer-details" data-tier="2" data-test="km-3layer-t2">
+            <summary>Tầng 2 · Phân tích cấu trúc</summary>
+            <dl class="km-3layer-dl km-3layer-details-body">
+              <div v-if="hourlyLayer2.phuong_phap" class="km-3layer-row">
+                <dt>Phương pháp</dt>
+                <dd>{{ hourlyLayer2.phuong_phap }}</dd>
+              </div>
+              <div v-if="hourlyLayer2.bai_cuc" class="km-3layer-row">
+                <dt>Bài cục</dt>
+                <dd>{{ hourlyLayer2.bai_cuc }}</dd>
+              </div>
+              <div v-if="hourlyLayer2.tri_phu_tri_su" class="km-3layer-row">
+                <dt>Trục điều hành</dt>
+                <dd>{{ hourlyLayer2.tri_phu_tri_su }}</dd>
+              </div>
+              <div v-if="hourlyLayer2.ghi_chu_ky_thuat" class="km-3layer-row">
+                <dt>Ghi chú kỹ thuật</dt>
+                <dd>{{ hourlyLayer2.ghi_chu_ky_thuat }}</dd>
+              </div>
+            </dl>
+          </details>
+
+          <details v-if="hourlyLayer3" class="km-3layer-details" data-tier="3" data-test="km-3layer-t3">
+            <summary>Tầng 3 · Nguồn cổ truyền tham chiếu</summary>
+            <div class="km-3layer-details-body">
+              <p v-if="hourlyLayer3.nguon_co_truyen"><strong>Nguồn cổ truyền:</strong> {{ hourlyLayer3.nguon_co_truyen }}</p>
+              <p v-if="hourlyLayer3.he_quy_chieu"><strong>Hệ quy chiếu:</strong> {{ hourlyLayer3.he_quy_chieu }}</p>
+              <div v-if="hourlyLayer3.thu_tu_doc_co_dien.length" class="km-3layer-block">
+                <h5>Thứ tự đọc cổ điển</h5>
+                <ol class="km-3layer-list">
+                  <li v-for="(step, idx) in hourlyLayer3.thu_tu_doc_co_dien" :key="idx">{{ step }}</li>
+                </ol>
+              </div>
+              <p v-if="hourlyLayer3.tom_tat_tu_tuong_goc"><strong>Tóm tắt tư tưởng gốc:</strong> {{ hourlyLayer3.tom_tat_tu_tuong_goc }}</p>
+              <p v-if="hourlyLayer3.pham_vi_va_gioi_han" class="km-3layer-note">{{ hourlyLayer3.pham_vi_va_gioi_han }}</p>
+            </div>
+          </details>
         </div>
 
         <p class="km-personal-count">
@@ -1355,6 +1599,102 @@ const catHungClass = (label) => {
 @media (max-width: 768px) {
   .km-modal { padding: 16px; max-height: 92vh; }
   .km-modal-header h3 { font-size: 1.2rem; }
+}
+.km-3layer-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.km-3layer-t1 {
+  background: var(--read-bg-soft);
+  border: 1px solid var(--read-border-strong);
+  border-left: 4px solid var(--read-rule);
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+.km-3layer-header { margin-bottom: 8px; }
+.km-3layer-kicker {
+  display: inline-block;
+  margin-bottom: 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--read-text-dim);
+}
+.km-3layer-title { margin: 0; font-size: 1.05rem; color: var(--read-han); }
+.km-3layer-summary { margin: 0 0 10px; font-size: 0.92rem; line-height: 1.55; color: var(--read-text); }
+.km-3layer-dl { display: flex; flex-direction: column; gap: 6px; margin: 0; }
+.km-3layer-row { display: grid; grid-template-columns: minmax(120px, 165px) 1fr; gap: 4px 12px; font-size: 0.88rem; line-height: 1.5; }
+.km-3layer-row dt { font-weight: 600; color: var(--read-text-dim); }
+.km-3layer-row dd { margin: 0; color: var(--read-text-soft); }
+.km-3layer-block { margin-top: 10px; }
+.km-3layer-block h5, .km-3layer-col h5 { margin: 0 0 6px; font-size: 0.85rem; color: var(--read-heading); }
+.km-3layer-list { margin: 0; padding-left: 18px; font-size: 0.86rem; line-height: 1.5; color: var(--read-text-soft); }
+.km-3layer-list li { margin-bottom: 4px; }
+.km-3layer-flag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 7px;
+  border-radius: 10px;
+  background: var(--read-vermilion-soft);
+  color: var(--read-vermilion-text);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+.km-3layer-buffer {
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: var(--read-cite-bg);
+  border-left: 3px solid var(--read-rule);
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--read-text-soft);
+}
+.km-3layer-cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+.km-3layer-col {
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--read-border);
+  background: var(--read-surface);
+}
+.km-3layer-col-do { border-left: 3px solid var(--read-jade); }
+.km-3layer-col-slow { border-left: 3px solid var(--read-rule); }
+.km-3layer-oneliner {
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: var(--read-note-bg);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--read-text);
+}
+.km-3layer-note { margin: 8px 0 0; font-size: 0.8rem; line-height: 1.5; color: var(--read-text-dim); font-style: italic; }
+.km-3layer-details {
+  background: var(--read-bg-soft);
+  border: 1px solid var(--read-border);
+  border-radius: 8px;
+}
+.km-3layer-details summary {
+  cursor: pointer;
+  padding: 10px 14px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--read-han);
+}
+.km-3layer-details summary:hover { background: var(--read-overlay-hover); }
+.km-3layer-details[open] summary { border-bottom: 1px solid var(--read-border); }
+.km-3layer-details-body { padding: 10px 14px; font-size: 0.86rem; line-height: 1.5; color: var(--read-text-soft); }
+.km-3layer-details-body p { margin: 0 0 6px; }
+@media (max-width: 640px) {
+  .km-3layer-row { grid-template-columns: 1fr; gap: 2px; }
 }
 .km-pdf-box {
   margin-top: 14px;
