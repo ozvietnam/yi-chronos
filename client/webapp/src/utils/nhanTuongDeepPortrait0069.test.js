@@ -65,13 +65,49 @@ describe("nhanTuongDeepPortrait0069 (decisions/0069)", () => {
     expect(portrait.sections[2].paragraphs.join(" ")).toContain("phi y tế");
     expect(portrait.sections[3].paragraphs.join(" ")).toContain("0.962");
     expect(portrait.sections[3].paragraphs.join(" ")).toContain("(Thanh) 82/100");
-    // Trích dẫn cổ thư thật từ #2263 (Băng Giám) & #2264 (36 thẻ đầu 3D), không lộ mã nội bộ
+    // Trích dẫn cổ thư thật từ Băng Giám, 36 thẻ đầu 3D & Cẩm nang Khí sắc (Thái Thanh Thần Giám), không lộ mã nội bộ
     expect(portrait.sections[0].paragraphs.join(" ")).toContain("Đối chiếu cổ học thực chứng:");
     expect(portrait.sections[1].paragraphs.join(" ")).toContain("Thần Tướng Toàn Biên");
     expect(portrait.sections[1].paragraphs.join(" ")).toContain("Ma Y Thần Tướng");
     expect(portrait.sections[1].paragraphs.join(" ")).toContain("Yếu tố dễ gây nhiễu cần loại trừ:");
-    expect(portrait.classicalCitations.length).toBeGreaterThanOrEqual(2);
+    expect(portrait.sections[2].paragraphs.join(" ")).toContain("Thái Thanh Thần Giám");
+    expect(portrait.sections[2].paragraphs.join(" ")).toContain("气似油兮神似灯");
+    expect(portrait.classicalCitations.length).toBeGreaterThanOrEqual(3);
+    expect(portrait.classicalCitations.some((c) => c.bookVi.includes("Thái Thanh Thần Giám"))).toBe(true);
     expect(portrait.plainTextSummary).not.toMatch(/card-nt-|https?:\/\//i);
+  });
+
+  it("chọn đúng nhánh Thái Thanh Thần Giám cho Ấn Đường < 0.16, ánh nhìn < 75 và giữ fail-closed khi thiếu khi_sac_dong", () => {
+    const matched = buildDeepPortrait0069({
+      metrics18: {
+        son_can: { depthRatio: 0.05 },
+        go_ma_z: { prominenceRatio: 0.17 },
+        an_duong: { widthRatio: 0.14 },
+        thien_dinh: { widthRatio: 0.68 },
+        con_nguoi_10: { gazeCenterScore: 68, symmetryScore: 88 },
+        khi_sac_dong: { available: false, evennessScore: 90 },
+      },
+      eyeShen: { mode: "single_image_static", pillars: [] },
+    });
+    expect(matched.sections[0].paragraphs.join(" ")).toContain("Thái Thanh Thần Giám");
+    expect(matched.sections[1].paragraphs.join(" ")).toContain("Thái Thanh Thần Giám");
+    expect(matched.sections[2].paragraphs.join(" ")).not.toContain("Thái Thanh Thần Giám");
+    expect(matched.classicalCitations.some((c) => c.bookVi.includes("Thái Thanh Thần Giám"))).toBe(true);
+
+    // Khi không khớp bất kỳ điều kiện nào của Thái Thanh và khi_sac_dong.available=false -> không bịa nguồn
+    const absent = buildDeepPortrait0069({
+      metrics18: {
+        son_can: { depthRatio: 0.05 },
+        go_ma_z: { prominenceRatio: 0.17 },
+        an_duong: { widthRatio: 0.18 },
+        thien_dinh: { widthRatio: 0.68 },
+        con_nguoi_10: { gazeCenterScore: 85, symmetryScore: 90 },
+        khi_sac_dong: { available: false },
+      },
+      eyeShen: { mode: "single_image_static", pillars: [] },
+    });
+    expect(absent.plainTextSummary).not.toContain("Thái Thanh");
+    expect(absent.classicalCitations.some((c) => c.bookVi.includes("Thái Thanh"))).toBe(false);
   });
 
   it("buildThreeLayer2027Report không còn cắt cụt .slice(0, 210)", () => {
