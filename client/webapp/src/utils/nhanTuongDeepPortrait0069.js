@@ -10,8 +10,58 @@
  *  - Bối cảnh T0 hiện tại (`sleepHours`, `stressLevel`, `postureSteady`, `manualPalmShape`, `manualFpPattern`)
  *
  * Giữ vững thứ bậc cổ học thực chứng: Hình (10%) < Khí (20%) < Thần (30%) < Tâm & Ngôn hành (40%).
+ * Đối chiếu trực tiếp cổ thư phạm vi công cộng (Ma Y Thần Tướng, Băng Giám, Thần Tướng Toàn Biên, Tuân Tử).
  * Không phán mệnh, không dán nhãn miệt thị, không chẩn đoán y tế, không chứa từ khóa kỹ thuật cấm.
  */
+import bangGiamHandbook from "../data/nhanTuongNhanThanBangGiam.json";
+import face3dCardsData from "../data/nhanTuongFace3dCards.json";
+
+const BANG_GIAM_GUIDE = bangGiamHandbook?.cam_nang_bang_giam_quan_nhan || {};
+const BANG_GIAM_PAIRS = Array.isArray(BANG_GIAM_GUIDE.contrast_pairs) ? BANG_GIAM_GUIDE.contrast_pairs : [];
+const FACE_3D_CARDS = Array.isArray(face3dCardsData?.cards) ? face3dCardsData.cards : [];
+
+function findFace3dClassicalNote(fieldToken) {
+  if (!fieldToken) return "";
+  for (const card of FACE_3D_CARDS) {
+    const astText = JSON.stringify(card?.when_ast || "");
+    if (astText.includes(fieldToken) && typeof card?.why_root_vi === "string" && card.why_root_vi.trim()) {
+      return card.why_root_vi.trim();
+    }
+  }
+  return "";
+}
+
+function findBangGiamPair(pillarId) {
+  if (!pillarId) return null;
+  const key = String(pillarId).trim().toLowerCase();
+  return (
+    BANG_GIAM_PAIRS.find((pair) => String(pair?.pillar_id || "").toLowerCase() === key) ||
+    BANG_GIAM_PAIRS.find((pair) => key && String(pair?.pillar_id || "").toLowerCase().includes(key)) ||
+    null
+  );
+}
+
+function collectClassicalCitations(eyeShen) {
+  const seen = new Set();
+  const list = [];
+  const pillars = Array.isArray(eyeShen?.pillars) ? eyeShen.pillars : [];
+  const targetIds = pillars.length > 0
+    ? pillars.map((p) => p?.pillarId || p?.pillar_id || p?.key || p?.id).filter(Boolean)
+    : BANG_GIAM_PAIRS.map((p) => p?.pillar_id).filter(Boolean);
+
+  for (const id of targetIds) {
+    const pair = findBangGiamPair(id);
+    if (!pair || seen.has(pair.pillar_id)) continue;
+    seen.add(pair.pillar_id);
+    list.push({
+      pillarId: pair.pillar_id,
+      bookVi: pair.source_book_vi || "Cổ thư Nhân Tướng",
+      anchorZh: pair.classical_anchor_zh || "",
+      titleVi: pair.title_vi || "",
+    });
+  }
+  return list;
+}
 
 export const DEEP_PORTRAIT_SECTION_IDS = Object.freeze([
   "hinh_khoi_3d",
@@ -134,6 +184,22 @@ function buildSection1HinhKhoi(m18, faceResult, selfieDistorted) {
       upperLowerBits.push(`Cằm Địa Các dài ${fixed3(m18.cam_dia_cac.lengthRatio)} mặt, kết hợp quai hàm tỷ lệ ${fixed3(m18.quai_ham?.widthRatio) || "—"}${isNum(m18.quai_ham?.jawAngleDeg) ? ` (góc hàm ~${Math.round(m18.quai_ham.jawAngleDeg)}°)` : ""}.`);
     }
     if (upperLowerBits.length > 0) paragraphs.push(upperLowerBits.join(" "));
+
+    const classicNotes = [];
+    const tokens = [];
+    if (m18.son_can && isNum(m18.son_can.depthRatio)) tokens.push("son_can_depth_ratio");
+    if (m18.go_ma_z && isNum(m18.go_ma_z.prominenceRatio)) tokens.push("go_ma");
+    if (m18.an_duong && isNum(m18.an_duong.widthRatio)) tokens.push("an_duong");
+    if (m18.thien_dinh && isNum(m18.thien_dinh.widthRatio)) tokens.push("thien_dinh");
+    for (const tok of tokens) {
+      if (classicNotes.length >= 2) break;
+      const note = findFace3dClassicalNote(tok);
+      if (note && !classicNotes.includes(note)) classicNotes.push(note);
+    }
+    if (classicNotes.length > 0) {
+      paragraphs.push(`Đối chiếu cổ học thực chứng: ${classicNotes.join(" ")}`);
+      cues.push(`Dẫn nguồn cổ thư (${classicNotes.length})`);
+    }
   } else if (faceResult?.tamDinh) {
     paragraphs.push(faceResult.tamDinh.noteVi || "Chưa có lưới 3D 478 điểm — hiện dùng ước lượng tỷ lệ khung 2D để tham khảo.");
     cues.push("Chế độ tham khảo 2D");
@@ -174,11 +240,25 @@ function buildSection2NhanThan(eyeShen, m18) {
 
     for (const p of eyeShen.pillars) {
       const scoreText = p.measured && isNum(p.score) ? `${Math.round(p.score)}/100` : p.statusLabelVi || "Chưa đủ dữ kiện";
-      paragraphs.push(`• ${p.titleVi} (${scoreText}): ${p.observationVi} Gợi ý nhẹ: ${p.careTipVi}`);
+      const pillarKey = p.pillarId || p.pillar_id || p.key || p.id || "";
+      const pair = findBangGiamPair(pillarKey);
+      const classicTail = pair
+        ? ` — Cổ thư đối chiếu (${pair.source_book_vi}): “${pair.classical_anchor_zh}”.${
+          Array.isArray(pair.confounders_vi) && pair.confounders_vi.length > 0
+            ? ` Yếu tố dễ gây nhiễu cần loại trừ: ${pair.confounders_vi.slice(0, 3).join(", ")}.`
+            : ""
+        }`
+        : "";
+      paragraphs.push(`• ${p.titleVi} (${scoreText}): ${p.observationVi} Gợi ý nhẹ: ${p.careTipVi}${classicTail}`);
+    }
+    if (BANG_GIAM_GUIDE.anti_stigmatization_pledge_vi) {
+      paragraphs.push(BANG_GIAM_GUIDE.anti_stigmatization_pledge_vi);
     }
   } else if (m18?.con_nguoi_10) {
     const iris = m18.con_nguoi_10;
-    paragraphs.push(`Từ 10 điểm mống mắt 3D, độ cân xứng hai vòng mống mắt đạt ${Math.round(iris.symmetryScore || 0)}% và độ quy tâm hướng nhìn đạt ${Math.round(iris.gazeCenterScore || 0)}%. Chưa có đầy đủ chuỗi nhịp chớp động nên gợi ý soi lại dưới ánh sáng mềm phía trước để đọc sâu hơn 4 trụ Nhãn Thần.`);
+    const pair = findBangGiamPair("tang_than");
+    const anchor = pair ? ` (${pair.source_book_vi}: “${pair.classical_anchor_zh}”).` : ".";
+    paragraphs.push(`Từ 10 điểm mống mắt 3D, độ cân xứng hai vòng mống mắt đạt ${Math.round(iris.symmetryScore || 0)}% và độ quy tâm hướng nhìn đạt ${Math.round(iris.gazeCenterScore || 0)}%. Chưa có đầy đủ chuỗi nhịp chớp động nên gợi ý soi lại dưới ánh sáng mềm phía trước để đọc sâu hơn 4 trụ Nhãn Thần${anchor}`);
     cues.push(`Mống mắt 3D: ${Math.round(iris.symmetryScore || 0)}%`);
   } else {
     paragraphs.push("Chưa có dữ liệu Nhãn Thần trong lượt này. Chỉ cần 1 ảnh rõ hai mắt hoặc 3 nhịp quét ngắn dưới ánh sáng tự nhiên, hệ thống sẽ đối chiếu đủ 4 trụ theo tinh thần Băng Giám mà không giữ lại ảnh.");
@@ -335,7 +415,9 @@ function buildSection5NhipSong({ sleepHours, stressLevel, postureSteady, manualF
 
   paragraphs.push(`${sleepText} ${stressText} ${postureText}`);
 
-  let tamLine = "Trong truyền thống Đông phương lẫn tâm lý học hành vi, Tâm và Ngôn hành luôn chiếm trọng số lớn nhất (40%): giữ trọn lời hứa, lắng nghe hết câu và cư xử ngay thẳng luôn vượt xa mọi đường nét bề ngoài.";
+  let tamLine = BANG_GIAM_GUIDE.hierarchy_rule_vi
+    ? `${BANG_GIAM_GUIDE.hierarchy_rule_vi} Trong truyền thống Đông phương lẫn tâm lý học hành vi, giữ trọn lời hứa, lắng nghe hết câu và cư xử ngay thẳng luôn vượt xa mọi đường nét bề ngoài.`
+    : "Trong truyền thống Đông phương lẫn tâm lý học hành vi, Tâm và Ngôn hành luôn chiếm trọng số lớn nhất (40%): giữ trọn lời hứa, lắng nghe hết câu và cư xử ngay thẳng luôn vượt xa mọi đường nét bề ngoài.";
   if (manualFpPattern === "whorl") {
     tamLine += " Với nét vân xoáy (ẩn dụ tự soi), điểm mạnh là chiều sâu tập trung nhưng đừng ôm đồm mọi việc một mình.";
   } else if (manualFpPattern === "arch") {
@@ -440,12 +522,15 @@ export function buildDeepPortrait0069(input = {}) {
     .map((s) => `## ${s.titleVi} (${s.weightLabel})\n${s.paragraphs.join("\n")}`)
     .join("\n\n");
 
+  const classicalCitations = collectClassicalCitations(eyeShen);
+
   return {
     schema: "nt-deep-portrait-0069",
     generatedAt: new Date().toISOString(),
     modeLabelVi,
     has3dMetrics: has3d,
     sectionCount: sections.length,
+    classicalCitations,
     sections,
     plainTextSummary,
   };
