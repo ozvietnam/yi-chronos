@@ -194,6 +194,7 @@ describe("TrangChu", () => {
   it("hiện dải Cẩm nang Tết Đinh Mùi 2027 với nút mở Phong Thủy và liên kết PDF an toàn", () => {
     const banner = host.querySelector('[data-test="tet-2027-banner"]');
     expect(banner?.textContent).toContain("06/02/2027");
+    expect(banner?.textContent).toContain(".ics");
     const pdf = host.querySelector('[data-test="tet-2027-pdf-link"]');
     expect(pdf?.getAttribute("href")).toBe("/api/library/restored-books/trach-nhat-xong-dat-tet-2027/export-pdf");
     expect(pdf?.getAttribute("target")).toBe("_blank");
@@ -210,5 +211,89 @@ describe("TrangChu", () => {
     expect(goi.filter((g) => g.url.includes("luu-nguyet"))).toHaveLength(0);
     expect(banner.querySelector(".tc-tet-tong-van")).not.toBeNull();
     expect(goi.filter((g) => g.url.includes("tong-van-2027"))).toHaveLength(0);
+  });
+
+  it("0059: ẩn phễu 19/99 xu & '1 xu = 1.000đ' khỏi màn hình đọc chính nhưng vẫn mở được khi bấm", async () => {
+    await dien();
+    const panel = host.querySelector('[data-test="pmk-pricing-panel"]');
+    const toggle = host.querySelector('[data-test="pmk-upgrade-toggle"]');
+    expect(panel).not.toBeNull();
+    expect(panel.style.display).toBe("none");
+    expect(toggle?.getAttribute("aria-expanded")).toBe("false");
+
+    const clone = host.cloneNode(true);
+    clone.querySelectorAll('[data-test="pmk-pricing-panel"]').forEach((n) => n.remove());
+    expect(clone.textContent).not.toMatch(/19 xu|99 xu|1 xu = 1\.000đ/i);
+
+    const pmk = host.querySelector(".pmk");
+    expect(pmk?.textContent).not.toMatch(/đại vận/i);
+
+    toggle.click();
+    await cho();
+    expect(toggle.getAttribute("aria-expanded")).toBe("true");
+    expect(panel.style.display).not.toBe("none");
+    expect(panel.textContent).toContain("19 xu");
+    expect(panel.textContent).toContain("99 xu");
+  });
+
+  it("0059: chỉ có đúng 1 khu Vận năm 2027, chuyển tab Tổng vận / 12 tháng & giữ xuất thẻ ảnh PNG", async () => {
+    const cardPng = await import("../utils/tongVan2027CardPng.js");
+    const spy = vi
+      .spyOn(cardPng, "downloadTongVan2027CardPng")
+      .mockResolvedValueOnce({ ok: true, method: "download", filename: "yi-tong-van-2027.png" });
+    try {
+      await dien();
+      expect(host.querySelectorAll('[data-test="tet-2027-banner"]')).toHaveLength(1);
+      expect(host.querySelectorAll('[data-test="tong-van-2027"]')).toHaveLength(1);
+      expect(host.querySelectorAll('[data-test="luu-nguyet-2027"]')).toHaveLength(1);
+
+      const tabTv = host.querySelector('[data-test="van-2027-tab-tong-van"]');
+      const tabLn = host.querySelector('[data-test="van-2027-tab-luu-nguyet"]');
+      const panelTv = host.querySelector(".tc-tet-tong-van");
+      const panelLn = host.querySelector(".tc-tet-luu-nguyet");
+      expect(tabTv?.getAttribute("aria-selected")).toBe("true");
+      expect(panelTv.style.display).not.toBe("none");
+      expect(panelLn.style.display).toBe("none");
+
+      tabLn.click();
+      await cho();
+      expect(tabLn.getAttribute("aria-selected")).toBe("true");
+      expect(panelLn.style.display).not.toBe("none");
+      expect(panelTv.style.display).toBe("none");
+
+      tabLn.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true, cancelable: true }));
+      await cho();
+      expect(tabTv.getAttribute("aria-selected")).toBe("true");
+      expect(panelTv.style.display).not.toBe("none");
+
+      // Kiểm tra luồng xuất thẻ ảnh Tết 1080×1350 vẫn sống trong khu 2027 hợp nhất
+      const origFetch = globalThis.fetch;
+      vi.stubGlobal("fetch", vi.fn(async (url, opt) => {
+        if (String(url).includes("tong-van-2027")) {
+          return {
+            ok: true,
+            status: 200,
+            json: async () => ({
+              status: "ok",
+              target_year: 2027,
+              bat_tu: { year_can_chi: "Đinh Mùi", verdict_label_vi: "nhịp năm trung hòa" },
+              synthesis: { plain_summary_vi: "Tổng vận năm Đinh Mùi 2027 cân đối." },
+            }),
+          };
+        }
+        return origFetch(url, opt);
+      }));
+      const det = host.querySelector('[data-test="tong-van-2027"]');
+      det.open = true;
+      det.dispatchEvent(new Event("toggle"));
+      await cho();
+      const exportBtn = host.querySelector('[data-test="tv27-export-png"]');
+      expect(exportBtn).not.toBeNull();
+      exportBtn.click();
+      await cho();
+      expect(spy).toHaveBeenCalledTimes(1);
+    } finally {
+      spy.mockRestore();
+    }
   });
 });

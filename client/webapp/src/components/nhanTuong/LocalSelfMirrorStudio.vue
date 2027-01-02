@@ -106,8 +106,13 @@ const distanceCm = ref(150);
 const palmBox = reactive({ ...DEFAULT_PALM_BOX });
 const manualPalmShape = ref("chua_ro");
 const showPalmLines = ref(true);
+const palmHand = ref("");
+const palmLines = reactive({ tam: "", tri: "", sinh: "" });
+const ratio2d4d = ref("");
 
 const manualFpPattern = ref("chua_ro");
+const fpFingerCount = ref(1);
+const breathRatePerMin = ref("");
 const sleepHours = ref(7);
 const stressLevel = ref(3);
 const postureSteady = ref(true);
@@ -172,6 +177,13 @@ const lastStats = reactive({ face: null, palm: null, fp: null });
 
 const NGU_NHAC_KEYS = ["nam", "dong", "trung", "tay", "bac"];
 
+function parseOptionalNumberInRange(raw, min, max) {
+  if (raw === "" || raw === null || raw === undefined || typeof raw === "boolean") return null;
+  const n = Number(raw);
+  if (!Number.isFinite(n) || n < min || n > max) return null;
+  return n;
+}
+
 const stationReady = computed(() => ({
   face:
     hasLocalImage.face ||
@@ -190,9 +202,16 @@ const stationReady = computed(() => ({
     manualPalmShape.value !== "chua_ro" ||
     palmBox.knuckleY !== DEFAULT_PALM_BOX.knuckleY ||
     palmBox.wristY !== DEFAULT_PALM_BOX.wristY ||
-    palmBox.middleTipY !== DEFAULT_PALM_BOX.middleTipY,
-  fp: hasLocalImage.fp || manualFpPattern.value !== "chua_ro",
-  voice: voiceMetrics.value !== null || voiceTone.value !== "chua_ro",
+    palmBox.middleTipY !== DEFAULT_PALM_BOX.middleTipY ||
+    palmHand.value === "left" ||
+    palmHand.value === "right" ||
+    Boolean(palmLines.tam || palmLines.tri || palmLines.sinh) ||
+    parseOptionalNumberInRange(ratio2d4d.value, 0.75, 1.2) !== null,
+  fp: hasLocalImage.fp || manualFpPattern.value !== "chua_ro" || fpFingerCount.value !== 1,
+  voice:
+    voiceMetrics.value !== null ||
+    voiceTone.value !== "chua_ro" ||
+    parseOptionalNumberInRange(breathRatePerMin.value, 8, 30) !== null,
 }));
 
 function resetFaceFrame() {
@@ -280,6 +299,13 @@ const FP_QUICK_PATTERNS = [
   { code: "loop", label: "Móc (~67,5%)" },
   { code: "whorl", label: "Xoáy (~26,0%)" },
 ];
+const PALM_LINE_OPTIONS = [
+  { value: "", label: "Chưa chọn" },
+  { value: "ro", label: "Rõ" },
+  { value: "ngan", label: "Ngắn" },
+  { value: "dut_quang", label: "Đứt quãng" },
+];
+const FP_FINGER_COUNTS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 const previewFpCode = computed(() => {
   if (manualFpPattern.value !== "chua_ro") return manualFpPattern.value;
   const autoCode = lastStats.fp?.patternHint;
@@ -673,7 +699,7 @@ function generateLocalReport() {
   const palmResult = analyzePalmCanvasPixels(memoryBuffers.palm, palmBox, manualPalmShape.value);
   const fpResult = memoryBuffers.fp ? analyzeFingerprintCanvasPixels(memoryBuffers.fp) : lastStats.fp;
   const activeFpSharpness = memoryBuffers.fp ? measureFingerprintSharpness(memoryBuffers.fp) : fpSharpness.value;
-  const localFacts = buildLocalStationFacts({
+  const localFactsInput = {
     faceResult,
     palmResult,
     fpSharpness: activeFpSharpness,
@@ -689,7 +715,31 @@ function generateLocalReport() {
     postureSteady: postureSteady.value,
     voiceTone: voiceTone.value,
     voiceMetrics: voiceMetrics.value,
-  });
+  };
+  if (palmHand.value === "left" || palmHand.value === "right") {
+    localFactsInput.palmHand = palmHand.value;
+  }
+  const cleanedPalmLines = {};
+  if (palmLines.tam) cleanedPalmLines.tam = palmLines.tam;
+  if (palmLines.tri) cleanedPalmLines.tri = palmLines.tri;
+  if (palmLines.sinh) cleanedPalmLines.sinh = palmLines.sinh;
+  if (Object.keys(cleanedPalmLines).length > 0) {
+    localFactsInput.palmLines = cleanedPalmLines;
+  }
+  const parsedRatio2d4d = parseOptionalNumberInRange(ratio2d4d.value, 0.75, 1.2);
+  if (parsedRatio2d4d !== null) {
+    localFactsInput.ratio2d4d = parsedRatio2d4d;
+    localFactsInput.ratio2d4dManual = true;
+  }
+  const parsedFpFingerCount = parseOptionalNumberInRange(fpFingerCount.value, 1, 10);
+  if (parsedFpFingerCount !== null) {
+    localFactsInput.fpFingerCount = Math.round(parsedFpFingerCount);
+  }
+  const parsedBreathRate = parseOptionalNumberInRange(breathRatePerMin.value, 8, 30);
+  if (parsedBreathRate !== null) {
+    localFactsInput.breathRatePerMin = parsedBreathRate;
+  }
+  const localFacts = buildLocalStationFacts(localFactsInput);
   reportAstCards.value = matchLocalStationCards(LOCAL_AST_CARDS, localFacts, 6);
 
   const built = buildThreeLayer2027Report({
@@ -898,7 +948,14 @@ function resetEverything() {
   clearLocalMirrorSummary();
   resetFaceFrame();
   resetPalmFrame();
+  palmHand.value = "";
+  palmLines.tam = "";
+  palmLines.tri = "";
+  palmLines.sinh = "";
+  ratio2d4d.value = "";
   manualFpPattern.value = "chua_ro";
+  fpFingerCount.value = 1;
+  breathRatePerMin.value = "";
   sleepHours.value = 7;
   stressLevel.value = 3;
   postureSteady.value = true;
@@ -1164,6 +1221,52 @@ onBeforeUnmount(() => {
               <option v-for="(lbl, key) in PALM_SHAPE_LABELS" :key="key" :value="key">{{ lbl }}</option>
             </select>
           </label>
+          <details class="lsm-opt-details">
+            <summary>Tùy chọn chi tiết (tay đo, 3 đường chính, 2D:4D)</summary>
+            <div class="lsm-opt-body">
+              <div class="lsm-opt-grid">
+                <label class="lsm-select">
+                  Bàn tay đo
+                  <select v-model="palmHand" aria-label="Chọn bàn tay đo">
+                    <option value="">Chưa chọn</option>
+                    <option value="left">Tay trái</option>
+                    <option value="right">Tay phải</option>
+                  </select>
+                </label>
+                <label class="lsm-select">
+                  Đường Tâm đạo
+                  <select v-model="palmLines.tam" aria-label="Chọn đường Tâm đạo">
+                    <option v-for="opt in PALM_LINE_OPTIONS" :key="`tam-${opt.value}`" :value="opt.value">{{ opt.label }}</option>
+                  </select>
+                </label>
+                <label class="lsm-select">
+                  Đường Trí đạo
+                  <select v-model="palmLines.tri" aria-label="Chọn đường Trí đạo">
+                    <option v-for="opt in PALM_LINE_OPTIONS" :key="`tri-${opt.value}`" :value="opt.value">{{ opt.label }}</option>
+                  </select>
+                </label>
+                <label class="lsm-select">
+                  Đường Sinh đạo
+                  <select v-model="palmLines.sinh" aria-label="Chọn đường Sinh đạo">
+                    <option v-for="opt in PALM_LINE_OPTIONS" :key="`sinh-${opt.value}`" :value="opt.value">{{ opt.label }}</option>
+                  </select>
+                </label>
+              </div>
+              <label class="lsm-field">
+                Tỷ lệ 2D:4D (tùy chọn)
+                <input
+                  v-model.number="ratio2d4d"
+                  type="number"
+                  min="0.75"
+                  max="1.20"
+                  step="0.01"
+                  placeholder="0.75–1.20"
+                  aria-label="Tỷ lệ 2D:4D (tùy chọn)"
+                />
+              </label>
+              <small class="lsm-mini-note">Chỉ tham khảo khoa học, đo tay trái hoặc tự đo dễ sai lệch.</small>
+            </div>
+          </details>
           <div class="lsm-peak-row">
             <button type="button" class="lsm-link-btn lsm-reset-palm-btn" @click="resetPalmFrame">Đặt lại khung chuẩn</button>
           </div>
@@ -1262,6 +1365,18 @@ onBeforeUnmount(() => {
               <option value="whorl">{{ FP_PATTERN_LABELS.whorl }}</option>
             </select>
           </label>
+          <details class="lsm-opt-details">
+            <summary>Tùy chọn số ngón đã tự đối chiếu</summary>
+            <div class="lsm-opt-body">
+              <label class="lsm-select">
+                Số ngón đã tự đối chiếu
+                <select v-model.number="fpFingerCount" aria-label="Số ngón tay đã tự đối chiếu">
+                  <option v-for="cnt in FP_FINGER_COUNTS" :key="cnt" :value="cnt">{{ cnt }} ngón</option>
+                </select>
+              </label>
+              <small class="lsm-mini-note">Đủ 10 ngón mới nên đối chiếu tỷ lệ tham khảo tự nhiên.</small>
+            </div>
+          </details>
         </div>
       </div>
     </div>
@@ -1293,6 +1408,24 @@ onBeforeUnmount(() => {
       </div>
       <VoiceReadingPrompts />
       <VoiceBreathGuide :suggested="voiceMetrics?.suggestedAmDuAm === 'hut_hoi'" />
+      <details class="lsm-opt-details">
+        <summary>Tùy chọn nhịp thở mỗi phút</summary>
+        <div class="lsm-opt-body">
+          <label class="lsm-field">
+            Nhịp thở mỗi phút (8–30)
+            <input
+              v-model.number="breathRatePerMin"
+              type="number"
+              min="8"
+              max="30"
+              step="1"
+              placeholder="Ví dụ: 14"
+              aria-label="Nhịp thở mỗi phút"
+            />
+          </label>
+          <small class="lsm-mini-note">Đếm lúc nghỉ tự nhiên; nếu khó thở kéo dài cần thăm khám bác sĩ.</small>
+        </div>
+      </details>
     </div>
 
     <!-- Nhịp sinh hoạt hôm nay (ưu tiên cao hơn hình tĩnh) -->
@@ -1616,6 +1749,31 @@ onBeforeUnmount(() => {
   font-size: 0.86rem;
   font-weight: 600;
   color: var(--read-accent, #e8be5a);
+}
+.lsm-opt-details {
+  border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
+  border-radius: 10px;
+  background: var(--read-bg-soft, #16110d);
+  padding: 6px 10px;
+}
+.lsm-opt-details summary {
+  display: list-item;
+  cursor: pointer;
+  padding: 4px 0;
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--read-accent, #e8be5a);
+}
+.lsm-opt-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 6px;
+}
+.lsm-opt-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+  gap: 8px;
 }
 .lsm-ast-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
 .lsm-ast-item {

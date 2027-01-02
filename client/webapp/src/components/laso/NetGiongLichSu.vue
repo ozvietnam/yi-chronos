@@ -8,13 +8,13 @@ const POLARITY_LABEL_VI = {
   "cát": "✦ Thuận lợi (tham chiếu)",
   ambiguous_warning: "⚠ Hai chiều cần cân nhắc",
   "cát chí thánh": "✦ Chí thánh (tham chiếu tích cực)",
-  "cát_dũng_mãnh": "✦ Dũng mãnh (tham chiếu)",
+  "cát dũng mãnh": "✦ Dũng mãnh (tham chiếu)",
 };
 const POLARITY_CLASS = {
   "cát": "cát",
   ambiguous_warning: "ambiguous_warning",
   "cát chí thánh": "cat-chi-thanh",
-  "cát_dũng_mãnh": "cát_dũng_mãnh",
+  "cát dũng mãnh": "cat-dung-manh",
 };
 function lopCucTinh(polarity) {
   return POLARITY_CLASS[polarity] || "neutral";
@@ -152,7 +152,7 @@ function nhanNguonDan(k) {
   margin: 10px 0;
   border-left: 4px solid var(--read-rule);
 }
-.cpc-cát, .cpc-cat-chi-thanh, .cpc-cát_dũng_mãnh { border-left-color: var(--read-jade); }
+.cpc-cát, .cpc-cat-chi-thanh, .cpc-cat-dung-manh { border-left-color: var(--read-jade); }
 .cpc-ambiguous_warning { border-left-color: var(--read-rule); }
 .cpc-hung { border-left-color: var(--read-vermilion); }
 
@@ -173,7 +173,7 @@ function nhanNguonDan(k) {
   font-size: 10.5px;
   letter-spacing: 0.03em;
 }
-.badge-cát, .badge-cat-chi-thanh, .badge-cát_dũng_mãnh {
+.badge-cát, .badge-cat-chi-thanh, .badge-cat-dung-manh {
   background: var(--read-note-bg);
   border: 1px solid var(--read-jade);
   color: var(--read-green);

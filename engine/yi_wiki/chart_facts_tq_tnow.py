@@ -37,6 +37,9 @@ _ALLOWED_FLAG_PREFIXES: dict[str, tuple[str, ...]] = {
     "mai_hoa": ("ap_dung_mh_", "ngoai_le_mh_"),
     "luc_hao": ("ap_dung_lh_", "ngoai_le_lh_"),
     "ky_mon": ("ap_dung_km_", "ngoai_le_km_"),
+    "ha_lac": ("ap_dung_hl_", "ngoai_le_hl_"),
+    "hoang_cuc": ("ap_dung_hc_", "ngoai_le_hc_"),
+    "thiet_ban": ("ap_dung_tb_", "ngoai_le_tb_"),
 }
 
 _ALLOWED_EXACT_BOOLS: dict[str, frozenset[str]] = {

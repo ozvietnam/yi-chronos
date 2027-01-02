@@ -5038,7 +5038,7 @@
   "method_id": "bat_tu_luan_giai_v1",
   "source_ref": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ» (NXB Văn hoá Thông tin, Nguyễn Văn Mậu dịch): ngũ hành tr. 24–27, mười thần tr. 83–95, vượng suy tr. 331–355, cách cục tr. 356–376, dụng thần tr. 376–398.",
   "paradigm_guard": "Tứ trụ ở đây dùng để soi lại mình, không dùng để đoán trước việc sẽ xảy ra. Chương mở đầu của sách nêu mục đích: «Biết mệnh là để hiểu rõ và cải thiện hoàn cảnh của mình trong sự biến đổi của vũ trụ, để tìm được sự yên ổn trong thế giới biến đổi này.» (tr. 17). Câu trong ngoặc «» là lời sách, kèm số trang; phần còn lại là phép tính theo cách sách dạy. Lá số không thay cho thầy thuốc hay lời khuyên chuyên môn.",
-  "overview": "Tứ trụ: **Canh Ngọ / Kỷ Mão / Kỷ Mão / Mậu Thìn** (năm / tháng / ngày / giờ). Can ngày **Kỷ**, hành thổ, là nhật chủ, tức chính người có lá số. Sách viết: «Thổ chủ về tín, tính tình đôn hậu.» (tr. 25). Bài này đọc cấu trúc của lá theo sách của Thiệu Vĩ Hoa: vượng hay nhược, thuộc cách nào, lấy hành nào làm dụng thần, mười thần nào lộ ra, đang ở đại vận nào.",
+  "overview": "Tứ trụ: **Canh Ngọ / Kỷ Mão / Kỷ Mão / Mậu Thìn** (năm / tháng / ngày / giờ). Can ngày **Kỷ**, hành thổ, là bản mệnh (can ngày, còn gọi là nhật chủ — đại diện cho chính người có lá số). Sách viết: «Thổ chủ về tín, tính tình đôn hậu.» (tr. 25). Bài này đọc cấu trúc của lá theo sách của Thiệu Vĩ Hoa: khí chất mạnh hay yếu (vượng hay nhược), thuộc bố cục nào (cách cục), hành nào nên bổ trợ (dụng thần), những nét tính cách nào lộ rõ trên bề mặt (mười thần), và đang đi qua chặng 10 năm nào (đại vận).",
   "cuong_do_nhat_chu": {
    "tag": "strong",
    "label": "Vượng (khoảng giữa)",
@@ -5049,7 +5049,7 @@
    "lenh": "mộc",
    "loi_label": "Tháng Mão: mộc nắm lệnh (tr. 346).",
    "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 331–355",
-   "narrative": "Nhật chủ **Kỷ** (thổ): **Vượng (khoảng giữa)**. Nhật chủ hành thổ; phe mình là thổ và hỏa, được 105 trên 209 độ, tức 50.3%. Sách lấy mốc 40%: từ 40% trở lên là vượng, dưới 40% là nhược (tr. 352). Lá này vượng. Tháng Mão: mộc nắm lệnh (tr. 346).\n\nSố độ theo năm nhóm mười thần (tổng 208,8 độ; phe mình là tỉ kiếp và ấn):\n  • Tỉ kiếp (thổ): 84 độ\n  • Ấn (hỏa): 21 độ\n  • Thực thương (kim): 18 độ\n  • Tài (thủy): 3 độ\n  • Quan sát (mộc): 82,8 độ\n\nCách chấm từng can, từng chi: Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 331–355."
+   "narrative": "Bản mệnh (can ngày / nhật chủ) **Kỷ** (thổ): **Vượng (khoảng giữa)**. Nhật chủ hành thổ; phe mình là thổ và hỏa, được 105 trên 209 độ, tức 50.3%. Sách lấy mốc 40%: từ 40% trở lên là vượng, dưới 40% là nhược (tr. 352). Lá này vượng. Tháng Mão: mộc nắm lệnh (tr. 346).\n\nSố độ theo năm nhóm mười thần (tổng 208,8 độ; phe mình là tỉ kiếp và ấn):\n  • Tỉ kiếp (thổ): 84 độ\n  • Ấn (hỏa): 21 độ\n  • Thực thương (kim): 18 độ\n  • Tài (thủy): 3 độ\n  • Quan sát (mộc): 82,8 độ\n\nCách ước lượng độ từng can, từng chi: Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 331–355."
   },
   "ngu_hanh_balance": {
    "counts": {
@@ -5064,18 +5064,18 @@
    ],
    "thieu": [],
    "can_bo": [],
-   "narrative": "Số độ của năm hành theo phép chấm điểm của sách (tr. 331–355):\n  • Thổ: 84 độ (40%)\n  • Mộc: 82,8 độ (40%)\n  • Hỏa: 21 độ (10%)\n  • Kim: 18 độ (9%)\n  • Thủy: 3 độ (1%)\n\nHành nhiều độ nhất là **thổ**. Sách viết về hành này: «Thổ chủ về tín, tính tình đôn hậu.» (tr. 25).\n\nSách: «Những mặt thiếu khuyết trong Tứ trụ có thể được bổ sung tương ứng để hướng tới cái tốt, tránh được cái xấu.» (tr. 24). Bổ hành nào thì theo dụng thần ở mục dưới, không theo hành ít độ nhất."
+   "narrative": "Số độ của năm hành theo cách ước lượng độ của sách (tr. 331–355):\n  • Thổ: 84 độ (40%)\n  • Mộc: 82,8 độ (40%)\n  • Hỏa: 21 độ (10%)\n  • Kim: 18 độ (9%)\n  • Thủy: 3 độ (1%)\n\nHành nhiều độ nhất là **thổ**. Sách viết về hành này: «Thổ chủ về tín, tính tình đôn hậu.» (tr. 25).\n\nSách: «Những mặt thiếu khuyết trong Tứ trụ có thể được bổ sung tương ứng để hướng tới cái tốt, tránh được cái xấu.» (tr. 24). Bổ hành nào thì theo dụng thần ở mục dưới, không theo hành ít độ nhất."
   },
   "cach_cuc_luan": {
    "present": true,
-   "name": "Thất Sát cách (七殺格)",
+   "name": "Thất Sát cách",
    "polarity": "",
    "essence": "Ngày Kỷ sinh tháng Mão: Mão tàng Ất, không can nào lộ lên can năm, tháng, giờ. Sách viết «nếu không thấu thì tùy đó mà chọn», tức để người luận tự chọn. Máy lấy Ất, nhân nguyên nhiều độ nhất không cùng hành với can ngày, là thất sát: thất sát cách.",
    "favorable": "Nhật chủ vượng, cách thất sát là tốt. Nhật chủ vượng mà thất sát mạnh quá, có thực thần chế ngự là tốt.",
    "ky": "Nhật chủ vượng, cách thất sát gặp hình xung thì bị phá hại.",
    "thau": false,
    "trang": 362,
-   "narrative": "Lá thuộc **Thất Sát cách (七殺格)**. Ngày Kỷ sinh tháng Mão: Mão tàng Ất, không can nào lộ lên can năm, tháng, giờ. Sách viết «nếu không thấu thì tùy đó mà chọn», tức để người luận tự chọn. Máy lấy Ất, nhân nguyên nhiều độ nhất không cùng hành với can ngày, là thất sát: thất sát cách. (Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 362)\n\nTrong các trường hợp sách đánh giá cách này (tr. 367), những câu ứng với nhật chủ vượng là:\n  • Sách ghi là tốt: «Nhật chủ vượng, cách thất sát là tốt.» «Nhật chủ vượng mà thất sát mạnh quá, có thực thần chế ngự là tốt.»\n  • Sách ghi là xấu: «Nhật chủ vượng, cách thất sát gặp hình xung thì bị phá hại.»",
+   "narrative": "Lá thuộc **Thất Sát cách**. Ngày Kỷ sinh tháng Mão: Mão tàng Ất, không can nào lộ lên can năm, tháng, giờ. Sách viết «nếu không thấu thì tùy đó mà chọn», tức để người luận tự chọn. Máy lấy Ất, nhân nguyên nhiều độ nhất không cùng hành với can ngày, là thất sát: thất sát cách. (Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 362)\n\nTrong các trường hợp sách đánh giá cách này (tr. 367), những câu ứng với nhật chủ vượng là:\n  • Sách ghi là tốt: «Nhật chủ vượng, cách thất sát là tốt.» «Nhật chủ vượng mà thất sát mạnh quá, có thực thần chế ngự là tốt.»\n  • Sách ghi là xấu: «Nhật chủ vượng, cách thất sát gặp hình xung thì bị phá hại.»",
    "has_extreme_override": false
   },
   "extreme_pattern_luan": null,
@@ -5085,7 +5085,7 @@
    "ky": "kim",
    "role": "Quan sát (khắc nhật chủ)",
    "trang": 380,
-   "narrative": "Lá thuộc cách thất sát, nhật chủ vượng, nhóm nhiều nhất là tỉ kiếp (84 độ). Sách: «Nhật chủ vượng, tỉ kiếp nhiều thì chọn quan sát làm dụng thần. Nếu không có quan sát thì chọn tài tinh.» (tr. 380). Dụng thần: quan sát, hành mộc.\n\n**Dụng thần: mộc** (Quan sát (khắc nhật chủ)). **Hỉ thần: thủy** (Tài (nhật chủ khắc)). **Kỵ thần: kim** (Thực thương (nhật chủ sinh ra)). Cách lấy hỉ, kỵ: sách không kê đủ; hỉ thần và kỵ thần suy từ định nghĩa tr. 382. Sách định nghĩa: «những can chi có thể sinh trợ, giải cứu dụng thần, hoặc khắc chế kị thần là hỷ thần. Những can chi khắc, xung, hợp dụng thần hoặc làm hại hỷ thần thì gọi là kỵ thần.» (tr. 382).\n\n**Cách đọc thứ hai.** Như đã báo ở phần vượng nhược, sách đọc lá kiểu này theo hai cách (40 lá ví dụ, tr. 397–431). Dưới đây là cách đọc khi coi nhật chủ là nhược. Khi ấy dụng thần là **hỏa** (Ấn (sinh nhật chủ)), hỉ thần mộc, kỵ thần thủy. Hai cách đọc ra hai hành dụng thần khác nhau; các đoạn sau của bài dùng cách đọc thứ nhất.\n\nĐối chiếu bảng dụng thần điều hầu (tr. 394): ngày Kỷ sinh tháng Mão, bảng ghi «giáp, quý, bính. Kị giáp kỉ hợp thành thổ cục.» Can bảng ghi trước nhất là Giáp, thuộc hành mộc: trùng với dụng thần phép tính điểm chọn (mộc). Tác giả nói không rõ bảng lấy từ sách nào. Tháng tính theo tiết lệnh, tháng giêng là tháng Dần. Phần nhập môn dặn về vai trò của điều hầu: «Dụng thần điều hầu và dụng thần thông quan là dụng thần có tính bổ trợ, khi đoán mệnh phải lấy dụng thần sinh phù làm chủ.» (tr. 113). Đem 61 lá sách tự luận (tr. 181–198, 397–431 và 583–629) ra so: hành đứng đầu của bảng điều hầu trùng dụng thần sách chọn ở 31 lá; phép tính điểm của trang trùng ở 25 lá, tính cả cách đọc thứ hai là 42 lá. Lấy hai cách đọc cùng hành đầu của bảng thì phủ được 52 lá. Không cách nào hơn hẳn: riêng mười lăm lá của phần nhập môn thì bảng trùng 5 lá, phép tính điểm 6 lá."
+   "narrative": "Lá thuộc cách thất sát, nhật chủ vượng, nhóm nhiều nhất là tỉ kiếp (84 độ). Sách: «Nhật chủ vượng, tỉ kiếp nhiều thì chọn quan sát làm dụng thần. Nếu không có quan sát thì chọn tài tinh.» (tr. 380). Dụng thần: quan sát, hành mộc.\n\n**Dụng thần (hành nên bổ trợ): mộc** (Quan sát (khắc nhật chủ)). **Hỉ thần (hành hỗ trợ): thủy** (Tài (nhật chủ khắc)). **Kỵ thần (hành nên tiết chế): kim** (Thực thương (nhật chủ sinh ra)). Cách lấy hỉ, kỵ: sách không kê đủ; hỉ thần và kỵ thần suy từ định nghĩa tr. 382. Sách định nghĩa: «những can chi có thể sinh trợ, giải cứu dụng thần, hoặc khắc chế kị thần là hỷ thần. Những can chi khắc, xung, hợp dụng thần hoặc làm hại hỷ thần thì gọi là kỵ thần.» (tr. 382).\n\n**Cách đọc thứ hai.** Như đã báo ở phần vượng nhược, sách đọc lá kiểu này theo hai cách (40 lá ví dụ, tr. 397–431). Dưới đây là cách đọc khi coi nhật chủ là nhược. Khi ấy dụng thần là **hỏa** (Ấn (sinh nhật chủ)), hỉ thần mộc, kỵ thần thủy. Hai cách đọc ra hai hành dụng thần khác nhau; các đoạn sau của bài dùng cách đọc thứ nhất.\n\nĐối chiếu bảng dụng thần điều hầu (tr. 394): ngày Kỷ sinh tháng Mão, bảng ghi «giáp, quý, bính. Kị giáp kỉ hợp thành thổ cục.» Can bảng ghi trước nhất là Giáp, thuộc hành mộc: trùng với dụng thần phép tính điểm chọn (mộc). Tác giả nói không rõ bảng lấy từ sách nào. Tháng tính theo tiết lệnh, tháng giêng là tháng Dần. Phần nhập môn dặn về vai trò của điều hầu: «Dụng thần điều hầu và dụng thần thông quan là dụng thần có tính bổ trợ, khi đoán mệnh phải lấy dụng thần sinh phù làm chủ.» (tr. 113). Đem 61 lá sách tự luận (tr. 181–198, 397–431 và 583–629) ra so: hành đứng đầu của bảng điều hầu trùng dụng thần sách chọn ở 31 lá; phép tính điểm của trang trùng ở 25 lá, tính cả cách đọc thứ hai là 42 lá. Lấy hai cách đọc cùng hành đầu của bảng thì phủ được 52 lá. Không cách nào hơn hẳn: riêng mười lăm lá của phần nhập môn thì bảng trùng 5 lá, phép tính điểm 6 lá."
   },
   "thap_than_pattern": {
    "dominant": [
@@ -5155,7 +5155,7 @@
     "day": "Bệnh",
     "hour": "Suy"
    },
-   "narrative": "Can ngày Kỷ đi qua bốn chi của lá: chi năm Ngọ là lâm quan; chi tháng Mão là bệnh; chi ngày Mão là bệnh; chi giờ Thìn là suy. Sách: «Thứ tự của chúng là: trường sinh, mộc dục, quan đái, lâm quan, đế vượng, suy, bệnh, tử, mộ, tuyệt, thai, dưỡng. Mười hai giai đoạn đó biểu thị trạng thái của ngũ hành thể hiện trong mười hai chi.» (tr. 34). Can dương tính thuận, can âm tính ngược (tr. 34–36). Vượng hay nhược của nhật chủ không lấy riêng từ vòng này mà từ phép chấm điểm ở mục trên."
+   "narrative": "Can ngày Kỷ đi qua bốn chi của lá: chi năm Ngọ là lâm quan; chi tháng Mão là bệnh; chi ngày Mão là bệnh; chi giờ Thìn là suy. Sách: «Thứ tự của chúng là: trường sinh, mộc dục, quan đái, lâm quan, đế vượng, suy, bệnh, tử, mộ, tuyệt, thai, dưỡng. Mười hai giai đoạn đó biểu thị trạng thái của ngũ hành thể hiện trong mười hai chi.» (tr. 34). Can dương tính thuận, can âm tính ngược (tr. 34–36). Vượng hay nhược của nhật chủ không lấy riêng từ vòng này mà từ cách ước lượng độ ở mục trên."
   },
   "than_sat_highlights": {
    "present": true,
@@ -5196,7 +5196,7 @@
   },
   "dai_van_current": {
    "current_cycle": null,
-   "narrative": "Chưa có tuổi hiện tại nên chưa xác định lá đang ở đại vận nào. Bảng đại vận đầy đủ ở phần Đại vận phía trên. Sách: «Thiên can, địa chi của đại vận tác dụng trong mười năm» (tr. 284), nên can và chi của vận đều xem cho cả mười năm. Cũng cuốn sách ấy, tr. 281 cho can nặng 70% ở năm năm đầu, chi nặng 70% ở năm năm sau; tr. 382 chia hẳn mỗi chữ năm năm. Trang theo tr. 284 vì ở đó tác giả nói đã kiểm nghiệm nhiều lần (tr. 285)."
+   "narrative": "Chưa có tuổi hiện tại nên chưa xác định lá đang ở chặng 10 năm (đại vận) nào. Bảng đại vận đầy đủ ở phần Đại vận phía trên. Sách: «Thiên can, địa chi của đại vận tác dụng trong mười năm» (tr. 284), nên can và chi của vận đều xem cho cả mười năm. Cũng cuốn sách ấy, tr. 281 cho can nặng 70% ở năm năm đầu, chi nặng 70% ở năm năm sau; tr. 382 chia hẳn mỗi chữ năm năm. Trang theo tr. 284 vì ở đó tác giả nói đã kiểm nghiệm nhiều lần (tr. 285)."
   },
   "bo_huong": {
    "recommend": {
@@ -5264,7 +5264,7 @@
     "trang": 26,
     "trang_mau": 557
    },
-   "narrative": "Sách: «Những mặt thiếu khuyết trong Tứ trụ có thể được bổ sung tương ứng để hướng tới cái tốt, tránh được cái xấu.» (tr. 24). Dụng thần của lá là **mộc**, hỉ thần là **thủy**. Dưới đây là nghề và phương sách xếp vào hai hành ấy (tr. 26), màu theo tr. 557. Kỵ thần là **kim**: nghề và phương của hành này ghi riêng để biết mà cân nhắc, sách không dạy phải tránh hẳn.",
+   "narrative": "Sách: «Những mặt thiếu khuyết trong Tứ trụ có thể được bổ sung tương ứng để hướng tới cái tốt, tránh được cái xấu.» (tr. 24). Hành nên bổ trợ (dụng thần) của lá là **mộc**, hành hỗ trợ (hỉ thần) là **thủy**. Dưới đây là nghề và phương sách xếp vào hai hành ấy (tr. 26), màu theo tr. 557. Hành nên tiết chế (kỵ thần) là **kim**: nghề và phương của hành này ghi riêng để biết mà cân nhắc, sách không dạy phải tránh hẳn.",
    "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 24, 26, 557"
   },
   "tinh_cach": {
@@ -5295,13 +5295,13 @@
      "loai": "ta",
      "cau": "Thổ vượng là người có chữ tín, mộc vượng thì nhân từ.",
      "trang": 574,
-     "vi_sao": "Theo phép chấm điểm (tr. 331–355), thổ là hành nhiều độ nhất của lá (84 độ; kế đó là mộc, 83 độ). Tức vế «thổ vượng» của câu.",
+     "vi_sao": "Theo cách ước lượng độ (tr. 331–355), thổ là hành nhiều độ nhất của lá (84 độ; kế đó là mộc, 83 độ). Tức vế «thổ vượng» của câu.",
      "ty_le": 23.7,
      "chia_nhom": true,
      "rong": false,
      "nguon": "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 574",
      "name": "Sách mô tả (tr. 574)",
-     "narrative": "«Thổ vượng là người có chữ tín, mộc vượng thì nhân từ.» Theo phép chấm điểm (tr. 331–355), thổ là hành nhiều độ nhất của lá (84 độ; kế đó là mộc, 83 độ). Tức vế «thổ vượng» của câu.",
+     "narrative": "«Thổ vượng là người có chữ tín, mộc vượng thì nhân từ.» Theo cách ước lượng độ (tr. 331–355), thổ là hành nhiều độ nhất của lá (84 độ; kế đó là mộc, 83 độ). Tức vế «thổ vượng» của câu.",
      "cung_dieu_kien_voi": [],
      "chi_cach_doc_mot": false
     },
@@ -5394,7 +5394,7 @@
     "so_cau_trong_so": 38,
     "so_nhom_doc_lap": 3,
     "so_cau_trung_dieu_kien": 1,
-    "narrative": "Sổ có 38 câu của chương 22 «Tính cách» mà máy xét được. Lá này khớp 0 câu sách khen, 0 câu sách dặn dè chừng và 4 câu mô tả. (4 câu trên tương ứng 3 điều kiện gốc khác nhau.) Đây là phép đếm, không phải lời kết luận."
+    "narrative": "Sổ có 38 câu của chương 22 «Tính cách» đối chiếu được. Lá này khớp 0 câu sách khen, 0 câu sách dặn dè chừng và 4 câu mô tả. (4 câu trên tương ứng 3 điều kiện gốc khác nhau.) Đây là phép đếm, không phải lời kết luận."
    },
    "loi_mo": {
     "cau": "Tính cách của con người, theo ngũ hành đại thể chia ra: mộc chủ về nhân đức; hỏa chủ về lễ độ; thổ về tín; kim chủ về nghĩa; thuỷ chủ về trí.",
@@ -5404,7 +5404,7 @@
     "cau": "Những điều trên đây chỉ mới nói được một cách đại thể, khái quát về cá tính. Trong thực tiễn cần phải kết hợp với kinh nghiệm mới có thể nói được chính xác, tức là khi vận dụng phải linh hoạt không câu nệ.",
     "trang": 582
    },
-   "chua_chep": "Sổ mới chép những câu máy xét được bằng phép tính. Chưa chép: bảng cá tính theo mức vượng, nhược của hành nhật chủ (tr. 578–581), vì sách không cho mốc của từng mức; mười câu lấy tên dụng thần làm điều kiện (tr. 581), vì dụng thần máy chọn mới trùng 17 trên 40 lá sách tự luận; và các câu chê nặng lời về hạnh kiểm. «Dự báo theo Tử Bình» cũng dặn: đem tám chữ của người thật so với bảng tính tình theo ngũ hành thì «thường không ăn khớp với tính tình tướng mạo ở đây miêu tả» (tr. 214)."
+   "chua_chep": "Phần này tổng hợp các nhận định tính cách có điều kiện rõ ràng để đối chiếu trực tiếp trên lá số. Để giữ cách đọc chừng mực, chưa đưa vào đây: bảng mô tả theo từng mức mạnh–yếu của hành bản mệnh (can ngày) (tr. 578–581) do sách gốc không nêu mốc định lượng cụ thể; nhóm câu gắn trực tiếp với tên hành nên bổ trợ (dụng thần, tr. 581) khi các cách đọc cổ truyền chưa hoàn toàn đồng nhất; và các câu chê nặng lời về hạnh kiểm. Ngoài ra, «Dự báo theo Tử Bình» cũng dặn: đem tám chữ của người thật so với bảng tính tình theo ngũ hành thì «thường không ăn khớp với tính tình tướng mạo ở đây miêu tả» (tr. 214)."
   },
   "muoi_than_tru": {
    "cach_doc_thu_hai": {
@@ -5468,10 +5468,10 @@
     "so_cau_trong_so": 36,
     "so_nhom_doc_lap": 3,
     "so_cau_trung_dieu_kien": 0,
-    "narrative": "Sổ có 36 câu của mục «Vượng, suy của mười thần» (phần nhập môn) mà máy xét được. Lá này khớp 0 câu sách khen, 1 câu sách dặn dè chừng và 2 câu mô tả. Đây là phép đếm, không phải lời kết luận."
+    "narrative": "Sổ có 36 câu của mục «Vượng, suy của mười thần» (phần nhập môn) đối chiếu được. Lá này khớp 0 câu sách khen, 1 câu sách dặn dè chừng và 2 câu mô tả. Đây là phép đếm, không phải lời kết luận."
    },
-   "cach_xet": "Thần ở một trụ khi can của trụ, hoặc bản khí của chi trụ, là thần ấy (tr. 90: «can tháng hoặc chi tháng»). Sách dặn: «Trong mệnh lí học đầu tiên phải làm rõ hỉ và kị» (tr. 90).",
-   "chua_chep": "Chưa chép: thương quan (sách không có mục này); kiêu thần ở trụ năm và chi ngày, kiếp tài ở trụ năm, trụ tháng (câu chê nặng lời về gia đình, vợ chồng, hạnh kiểm); kiếp tài ở trụ giờ (đoán con cái gặp hại); thiên quan ở trụ năm khi là kị thần (đoán nghèo đói) và ở trụ giờ khi là kị thần (đoán con cái không hiền); thiên tài với tỉ kiếp (đoán cha mất, trước giàu sau nghèo), chuyện vợ lẽ; và câu «Ngang vai ở trụ giờ: là con nuôi, ít con cái» (tr. 93), vì dấu hiệu ấy có ở chừng một phần năm số lá, nhiều hơn số người là con nuôi rất xa."
+   "cach_xet": "Một nét khí (thần) được xem là hiện diện ở một trụ khi thiên can của trụ, hoặc khí chính (bản khí) của địa chi trụ đó, mang đúng nét khí ấy («can tháng hoặc chi tháng», tr. 90). Sách dặn: «Trong mệnh lí học đầu tiên phải làm rõ hỉ và kị» (tr. 90) — tức cần phân rõ yếu tố thuận lợi (hỉ) và yếu tố nên tiết chế (kị).",
+   "chua_chep": "Chưa đưa vào: thương quan (sách không có mục này); các câu chê nặng lời về gia đình, mối quan hệ hay hạnh kiểm; các câu phán định cực đoan theo hoàn cảnh xưa về người thân, tài sản hoặc con cái; và những nhận định quá rộng không phản ánh sát thực tế đời sống."
   },
   "closing": "Lá số ghi lại khí lúc sinh. Sách viết: «Những mặt thiếu khuyết trong Tứ trụ có thể được bổ sung tương ứng để hướng tới cái tốt, tránh được cái xấu.» (tr. 24). Đọc để biết mình nghiêng về đâu, rồi chọn nghề, chọn nơi, chọn cách sống cho cân lại; phần ấy là việc của người sống với lá số, không nằm sẵn trong lá."
  },

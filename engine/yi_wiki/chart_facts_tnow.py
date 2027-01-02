@@ -211,7 +211,7 @@ TNOW_PACK_AST_FLAGS: dict[str, frozenset[str]] = {
     }),
 }
 
-# Cờ bổ sung từ `diamond_tnow_nhan_tuong_hoc.json` và `pack_w4_rule_cards_full_12_schools.json`.
+# Cờ bổ sung từ `diamond_tnow_nhan_tuong_hoc.json`, `diamond_seeds_upgrade.json` và `pack_w4_rule_cards_full_12_schools.json`.
 TNOW_DIAMOND_EXTRA_FLAGS: dict[str, frozenset[str]] = {
     "dong_y_van_khi": frozenset({
         "lam_dung_tac_nhan_manh_qua_nguong",
@@ -221,6 +221,9 @@ TNOW_DIAMOND_EXTRA_FLAGS: dict[str, frozenset[str]] = {
         "thoi_tiet_thuc_te_trai_mua_lich",
         "tich_tu_mot_chieu_keo_dai",
         "ap_cung_phan_hoi_khi_co_dinh",
+        "ap_dung_dy_dseed_tiet_che_khi_cuc_thinh",
+        "ap_dung_dy_dseed_giu_hoa_khi_mua",
+        "ngoai_le_dy_dseed_tu_co_lap_che_mat",
     }),
     "nhan_tuong_hoc": frozenset({
         "than_khi_on_dinh",
@@ -240,6 +243,11 @@ TNOW_DIAMOND_EXTRA_FLAGS: dict[str, frozenset[str]] = {
         "do_cung_ngan_tram_thuoc_may_moc",
         "ap_thuoc_cuu_tinh_cung_cho_moi_dia_hinh",
         "am_duong_doi_khang_sai_the",
+        "ap_dung_pt_dseed_tang_phong_tu_khi",
+        "ap_dung_pt_dseed_ngoai_khi_giu_sinh_khi",
+        "ap_dung_pt_dseed_hanh_khi_theo_dia_the",
+        "ngoai_le_pt_dseed_kin_bit_tu_dong_khi",
+        "ngoai_le_pt_dseed_huy_dong_nuoc_mat_tu",
     }),
 }
 
