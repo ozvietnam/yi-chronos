@@ -370,6 +370,7 @@ def post_tam_su_6_the(
 ) -> dict:
     """Giải đáp tất định 0-LLM, Zero-PII cho 1 trong 6 Thẻ Tâm Sự Đời Thực (decisions/0062)."""
     import unicodedata
+    from datetime import datetime as _dt
     from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
     from core import doi_gio
     from engine.cross_paradigm.tam_su_6_the import list_tam_su_cards, resolve_tam_su_card
@@ -384,7 +385,7 @@ def post_tam_su_6_the(
 
     tz_name = str(req.timezone or "Asia/Ho_Chi_Minh").strip() or "Asia/Ho_Chi_Minh"
     try:
-        ZoneInfo(doi_gio.mui_hien_tai(tz_name))
+        local_tz = ZoneInfo(doi_gio.mui_hien_tai(tz_name))
     except (ZoneInfoNotFoundError, ValueError, KeyError) as exc:
         raise HTTPException(code_422, "Múi giờ chưa hợp lệ.") from exc
 
@@ -403,6 +404,16 @@ def post_tam_su_6_the(
     )
     if birth_dt_clean:
         birth_dt_clean = doi_gio.gio_chuan(birth_dt_clean, tz_name)
+        if len(birth_dt_clean) > 10:
+            parsed_birth = _dt.fromisoformat(birth_dt_clean)
+            if parsed_birth.tzinfo is not None and not (
+                doi_gio.o_viet_nam(tz_name)
+                and (
+                    doi_gio.nam_co_doi_gio(parsed_birth.year)
+                    or (parsed_birth.year == 1942 and parsed_birth.month == 12)
+                )
+            ):
+                birth_dt_clean = parsed_birth.astimezone(local_tz).isoformat()
     as_of_clean = _validate_optional_date_or_datetime(
         req.as_of_iso, "thời điểm tham chiếu", code_422
     )
