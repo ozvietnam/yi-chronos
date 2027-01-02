@@ -40,12 +40,22 @@ function runtimeModeLabel(mode) {
   return "Thử nghiệm";
 }
 
+function tomorrow() {
+  const d = new Date();
+  d.setDate(d.getDate() + 1);
+  return d.toISOString().slice(0, 10);
+}
+
 const inputBirth = ref("");
+const inputTargetDate = ref(tomorrow());
 
 // MỘT NGUỒN: ngày sinh lấy từ hồ sơ tài khoản đang chọn; đổi profile → tự cập nhật + chạy lại.
 // Nhập ngày sinh chỉ ở phần quản lý tài khoản (Iron: 2026-07-18).
-useActivePersonBirth(inputBirth, { onReady: () => computePreview() });
-const inputTargetDate = ref("");
+useActivePersonBirth(inputBirth, {
+  onReady: () => {
+    if (inputBirth.value && inputTargetDate.value) computePreview();
+  },
+});
 const minScore = ref(70);
 const gpsDay = ref(null);
 const loading = ref(false);
@@ -55,12 +65,6 @@ const predictions = ref([]);
 const accuracy = ref(null);
 
 const todayStr = computed(() => new Date().toISOString().slice(0, 10));
-
-function tomorrow() {
-  const d = new Date();
-  d.setDate(d.getDate() + 1);
-  return d.toISOString().slice(0, 10);
-}
 
 const familyCount = computed(() => serializableMembers().length);
 const useFamily = ref(true);
