@@ -1,0 +1,26 @@
+{
+  "book_id": "bat-tu-uyen-hai-tu-binh-trung-bien-c19-30-pd",
+  "title_vi": "Uyên Hải Tử Bình · Trung Biên Kế Thiện Hạ, Thần Thú Bát Pháp & Tâm Kính Ca",
+  "title_orig": "Uyen Hai Tu Binh Trung Bien (Tong Minh Tu Tu Binh va Tu Dai Thang)",
+  "author": "Từ Tử Bình · Từ Đại Thăng tập chú (Tống–Minh)",
+  "year": "Tống–Minh (bản hội yếu thời Minh)",
+  "subject": "bat_tu",
+  "school": "bat_tu",
+  "language": "vi",
+  "lang": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "extractor": "lop_chu",
+  "is_reference_stub": false,
+  "source_url": "https://zh.wikisource.org/wiki/%E6%B7%B5%E6%B5%B7%E5%AD%90%E5%B9%B3",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 33474,
+  "notes_vi": "Phục dựng 10 trang chuẩn Trung biên Uyên Hải Tử Bình (861 dòng hiệu đính, 16.374 ký tự toàn văn, 15.513 ký tự không trắng, 12.826 chữ Hán thông dụng, 0 chữ hiếm hay ký tự vùng dùng riêng): từ Kế Thiện hạ, Thần Thú Bát Pháp, Quần Hưng Luận, Bảo Pháp, Thốn Kim Sưu Tủy Luận, Luận Mệnh Tế Pháp, Tâm Kính Ca đến bảy thiên phú mệnh lý."
+}

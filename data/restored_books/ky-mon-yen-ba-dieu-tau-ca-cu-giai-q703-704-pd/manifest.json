@@ -1,0 +1,30 @@
+{
+  "book_id": "ky-mon-yen-ba-dieu-tau-ca-cu-giai-q703-704-pd",
+  "title_vi": "Kỳ Môn Độn Giáp · Yên Ba Điếu Tẩu Ca Cú Giải Thượng Hạ (Đồ Thư Tích Thành · Q.703–704)",
+  "title_orig": "Ky Mon Don Giap Yen Ba Dieu Tau Ca Cu Giai Thuong Ha Q703-704",
+  "author": "Triệu Phổ truyền soạn · Tác giả Cú Giải cổ chú (Cổ Kim Đồ Thư Tập Thành · Thuật Số Bộ)",
+  "author_vi": "Triệu Phổ truyền soạn · Chương Cống Trì Bản Lý chú giải (Cổ Kim Đồ Thư Tập Thành thu lục)",
+  "year": "Ung Chính 4 (1726)",
+  "era_vi": "Minh – Thanh (Ung Chính 4 · 1726 · Cổ Kim Đồ Thư Tập Thành · Thuật Số Bộ Quyển 703–704)",
+  "subject": "ky_mon_thai_at",
+  "subject_id": "ky_mon_thai_at",
+  "school": "ky_mon",
+  "source_edition": "Khâm Định Cổ Kim Đồ Thư Tập Thành · Bác Vật Vựng Biên · Nghệ Thuật Điển · Thuật Số Bộ Hối Khảo 17–18 · Quyển 703–704",
+  "language": "vi",
+  "lang": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "extractor": "lop_chu",
+  "is_reference_stub": false,
+  "source_url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8F%A4%E4%BB%8A%E5%9C%96%E6%9B%B8%E9%9B%86%E6%88%90/%E5%8D%9A%E7%89%A9%E5%BD%99%E7%B7%A8/%E8%97%9D%E8%A1%93%E5%85%B8/%E7%AC%AC703%E5%8D%B7",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 32867,
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có kiểm toán từ Quyển 703 và Quyển 704 Kỳ Môn Độn Giáp · Yên Ba Điếu Tẩu Ca Cú Giải Thượng Hạ: tổng cộng 421 dòng sạch (189 dòng Quyển 703 và 232 dòng Quyển 704), 30.944 ký tự thô, 30.920 ký tự bỏ thẻ, 29.928 ký tự không trắng, 24.336 chữ Hán (24.332 chữ thông dụng và 4 chữ dị thể Tốn mở rộng nhóm A mang mã thập lục phân 0x38b2 tại Quyển 703 dòng 54, 61, 70), 4 vị trí khuyết hình minh họa (3 ở Quyển 703 dòng 18, 42, 166 và 1 ở Quyển 704 dòng 81), 0 ký tự vùng dùng riêng, cùng 1 đoạn ngắt chữ đặc thù ở Quyển 704 dòng 71. Hệ thống hóa trọn vẹn âm dương nghịch thuận, Hà Lạc, bốn tầng cục số, Siêu Thần – Tiếp Khí – Trí Nhuận, Trực Phù – Trực Sử, Tam Kỳ Đắc Sử, Thiên Tam Môn – Địa Tứ Hộ, các đính chính Ngũ Bất Ngộ Thì và Tam Kỳ Nhập Mộ của Trì Bản Lý (1495–1508), Bát Thần, Cửu Độn, cách cục Canh Bính, Cửu Tinh vượng hưu, Môn Bách và Thiên Võng Tứ Trương."
+}
