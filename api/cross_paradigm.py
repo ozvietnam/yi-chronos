@@ -369,7 +369,7 @@ def post_tam_su_6_the(
     req: TamSuSauTheRequest,
     caller: dict = Depends(optional_caller),
 ) -> dict:
-    """Giải đáp thuần tất định, không dùng mô hình ngôn ngữ, Zero-PII cho 1 trong 6 Thẻ Tâm Sự Đời Thực (decisions/0062)."""
+    """Giải đáp thuần tất định, không dùng mô hình ngôn ngữ, không lưu thông tin cá nhân cho 1 trong 6 Thẻ Tâm Sự Đời Thực."""
     import unicodedata
     from datetime import datetime as _dt
     from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
@@ -440,7 +440,7 @@ _TANG_7_MAX_COMPANIONS = 12
 
 
 class BuKhuyetTang7Request(BaseModel):
-    """Yêu cầu công khai 0-LLM, Zero-PII cho Tầng 7 (`decisions/0063`).
+    """Yêu cầu công khai thuần quy tắc tự động, không lưu thông tin cá nhân cho Tầng 7.
 
     Dùng kiểu lỏng ở biên Pydantic để mọi lỗi kiểm định (kể cả trên app độc lập không gắn handler riêng)
     đều đi qua nhánh trả `422` an toàn, không phản chiếu họ tên hay ngày sinh gốc.
@@ -631,7 +631,7 @@ def post_bu_khuyet_tang_7(
     req: BuKhuyetTang7Request,
     caller: dict = Depends(optional_caller),
 ) -> dict:
-    """Tổng hợp thuần tất định, không dùng mô hình ngôn ngữ, Zero-PII bù khuyết Ngũ hành & Thần Số Tầng 7 (`decisions/0063`)."""
+    """Tổng hợp thuần tất định, không dùng mô hình ngôn ngữ, không lưu thông tin cá nhân bù khuyết Ngũ hành & Thần Số Tầng 7."""
     from zoneinfo import ZoneInfoNotFoundError
     from engine.cross_paradigm.bu_khuyet_tang_7 import build_tang_7_companions_summary
 
