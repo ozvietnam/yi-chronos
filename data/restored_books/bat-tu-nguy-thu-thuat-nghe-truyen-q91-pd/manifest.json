@@ -1,0 +1,29 @@
+{
+  "book_id": "bat-tu-nguy-thu-thuat-nghe-truyen-q91-pd",
+  "title_vi": "Ngụy Thư · Liệt Truyện Thuật Nghệ Đệ Thất Thập Cửu (Quyển 91)",
+  "title_orig": "Nguy Thu · Liet Truyen Thuat Nghe De That Thap Cuu Quyen 91 (Tu Kho Toan Thu)",
+  "author": "Ngụy Thu soạn (Bắc Tề 554 · Văn Uyên Các Tứ Khố Toàn Thư)",
+  "author_vi": "Ngụy Thu",
+  "year": 554,
+  "era_vi": "Bắc Tề Thiên Bảo (551–554) · Tứ Khố Toàn Thư",
+  "subject": "Bát Tự · Mệnh Lý & Thuật Số Cổ Sử",
+  "subject_id": "bat_tu",
+  "school": "bat_tu",
+  "source_edition": "Văn bản phạm vi công cộng từ Văn Uyên Các Khâm Định Tứ Khố Toàn Thư (1782)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "source_url": "https://zh.wikisource.org/wiki/%E9%AD%8F%E6%9B%B8_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%8D%B7091",
+  "bytes_utf8": 43032,
+  "language": "vi",
+  "lang": "vi",
+  "notes_vi": "Phục dựng trọn bộ mười trang thuần Việt có kiểm toán từ văn bản phạm vi công cộng Ngụy Thư Quyển 91 (Liệt Truyện Thuật Nghệ Đệ Thất Thập Cửu) bản Văn Uyên Các Tứ Khố Toàn Thư do Ngụy Thu biên soạn: toàn tệp gồm 591 dòng trên 2 phần nguồn (Phần Thượng 280 dòng và Phần Hạ 311 dòng), 14.944 ký tự thô và bỏ thẻ, 14.299 ký tự không khoảng trắng, cùng 13.840 chữ Hán gốc (13.757 chữ thông dụng thuộc 1.915 mặt chữ riêng, 44 lượt chữ cổ mở rộng khối A và 39 lượt chữ cổ mở rộng khối B trở lên). Hệ thống hóa đầy đủ lời Tổng tự, bài Quan Tượng Phú kèm chú giải thiên văn của Trương Uyên, biểu Tứ Tự Kham Dư của Ân Thiệu, biểu Cổ Kim Văn Tự của Giang Thức, hành trạng Triều Sùng, Vương Tảo, Cảnh Nguyên, Lưu Linh Trợ, năm danh y Chu Đạm, Lý Tu, Từ Kiển, Vương Hiển, Thôi Úc, công xảo Tưởng Thiếu Du và Sử Thần luận."
+}
