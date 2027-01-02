@@ -80,6 +80,10 @@ def test_dau_quan_endpoint_defaults_to_lunar_year(monkeypatch):
     assert r_pre.status_code == 200
     assert r_pre.json()["year"] == 2026
     assert r_pre.json()["year_branch"] == "Ngọ"
+    assert r_pre.json()["year_note_vi"] == (
+        "Hiện là năm âm lịch Bính Ngọ 2026 (trước Tết Đinh Mùi 06/02/2027); "
+        "truyền luu_nguyet_year=2027 để xem trước năm Đinh Mùi 2027."
+    )
 
     _pin_vn_now(monkeypatch, "2027-02-07T10:00")
     r_post = client.post(
@@ -89,6 +93,7 @@ def test_dau_quan_endpoint_defaults_to_lunar_year(monkeypatch):
     assert r_post.status_code == 200
     assert r_post.json()["year"] == 2027
     assert r_post.json()["year_branch"] == "Mùi"
+    assert r_post.json()["year_note_vi"] == ""
 
     # Tham số tường minh vẫn được tôn trọng.
     r_exp = client.post(
@@ -101,6 +106,21 @@ def test_dau_quan_endpoint_defaults_to_lunar_year(monkeypatch):
     )
     assert r_exp.status_code == 200
     assert r_exp.json()["year"] == 2030
+    assert r_exp.json()["year_note_vi"] == ""
+
+
+def test_luu_nien_12_thang_year_note_keeps_year_param(monkeypatch):
+    _pin_vn_now(monkeypatch, "2027-01-01T10:00")
+    client = TestClient(app)
+    r = client.get(
+        "/api/tu-vi/luu-nien-12-thang",
+        params={"at": "1990-05-15T10:00", "gender": "nam"},
+    )
+    assert r.status_code == 200
+    assert r.json()["year_note_vi"] == (
+        "Hiện là năm âm lịch Bính Ngọ 2026 (trước Tết Đinh Mùi 06/02/2027); "
+        "truyền year=2027 để xem trước năm Đinh Mùi 2027."
+    )
 
 
 def test_dau_quan_endpoint_clean_labels_tone_and_sources(monkeypatch):
