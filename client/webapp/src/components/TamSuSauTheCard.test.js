@@ -698,6 +698,143 @@ describe("TamSuSauTheCard (Bee 30, decisions/0062)", () => {
     expect(host.querySelector('[data-test="ts6-result-panel"]')?.textContent).toContain("đi từng bước chắc tay");
   });
 
+  it("đổi activePerson sang hồ sơ khác chưa có savedCardId khi POST đang bay → 0 PATCH /layer và 0 ghi localStorage sang hồ sơ mới (Bee 48)", async () => {
+    const layerCalls = [];
+    let resolvePost;
+    const deferredPost = new Promise((resolve) => {
+      resolvePost = resolve;
+    });
+    const personA = { id: 42, person_key: "p42", relationship: "self", layers_json: {} };
+    const personB = { id: 77, person_key: "p77", relationship: "partner", layers_json: {} };
+
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (url, opts) => {
+      const s = String(url);
+      if (s.includes("/api/auth/my/persons/") && s.endsWith("/layer") && opts?.method === "PATCH") {
+        layerCalls.push({ url: s, body: opts.body });
+        return makeResponse({ jsonImpl: async () => ({ status: "ok", layers: {} }) });
+      }
+      if (s.includes("/api/auth/my/persons")) {
+        return makeResponse({ jsonImpl: async () => ({ status: "ok", persons: [personA, personB] }) });
+      }
+      if (s.includes("/tam-su-6-the/cards")) {
+        return makeResponse({ jsonImpl: async () => ({ cards: SAMPLE_CARDS, zero_llm: true }) });
+      }
+      if (s.endsWith("/api/cross-paradigm/tam-su-6-the") && opts?.method === "POST") {
+        return deferredPost;
+      }
+      return makeResponse({ ok: false, status: 404 });
+    });
+
+    currentUser.value = { user_id: 99 };
+    sessionToken.value = "tok-snap";
+    await flush();
+    apiPersons.value = [personA, personB];
+    apiActivePersonKey.value = "p42";
+    await nextTick();
+
+    const { host } = mountCard();
+    await flush();
+
+    host.querySelector('[data-card-id="mo_rong_lam_an"]').click();
+    await flush(2);
+
+    // Đang chờ POST: đổi sang hồ sơ B cũng chưa có savedCardId
+    apiActivePersonKey.value = "p77";
+    await nextTick();
+
+    resolvePost(makeResponse({ jsonImpl: async () => SAMPLE_RESULT }));
+    await flush();
+
+    expect(layerCalls).toEqual([]);
+    const soulmateKeys = Object.keys(localStorage).filter((k) => k.startsWith(STORAGE_PREFIX));
+    expect(soulmateKeys).toEqual([]);
+    expect(sessionStorage.length).toBe(0);
+    expect(host.querySelector('[data-test="ts6-saved-badge"]')).toBeNull();
+    expect(host.querySelector('[data-test="ts6-result-panel"]')).toBeNull();
+    expect(host.querySelector('[data-test="ts6-card-grid"]')).not.toBeNull();
+  });
+
+  it("đã đăng nhập nhưng thiếu personId số (mem: RAM-only) và existing.concern === cleanId → không bật badge Đã lưu giả (Bee 48)", async () => {
+    vi.useFakeTimers();
+    const ramLayerCalls = [];
+    let postCalls = 0;
+    const personDb = { id: 42, person_key: "p42", relationship: "self", layers_json: {} };
+    const personRam = {
+      id: "temp-draft",
+      person_key: "temp-draft",
+      relationship: "partner",
+      layers_json: { dilemma: { concern: "doi_viec" } },
+    };
+
+    const flushMicrotasks = async (times = 8) => {
+      for (let i = 0; i < times; i += 1) {
+        await Promise.resolve();
+        await nextTick();
+      }
+    };
+
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (url, opts) => {
+      const s = String(url);
+      if (s.includes("/api/auth/my/persons/42/layer") && opts?.method === "PATCH") {
+        const parsed = JSON.parse(opts.body || "{}");
+        return makeResponse({ jsonImpl: async () => ({ status: "ok", layers: { dilemma: parsed.data } }) });
+      }
+      if (s.includes("/api/auth/my/persons/") && s.endsWith("/layer")) {
+        ramLayerCalls.push(s);
+        return makeResponse({ ok: false, status: 404 });
+      }
+      if (s.includes("/api/auth/my/persons")) {
+        return makeResponse({ jsonImpl: async () => ({ status: "ok", persons: [personDb, personRam] }) });
+      }
+      if (s.includes("/tam-su-6-the/cards")) {
+        return makeResponse({ jsonImpl: async () => ({ cards: SAMPLE_CARDS, zero_llm: true }) });
+      }
+      if (s.endsWith("/api/cross-paradigm/tam-su-6-the") && opts?.method === "POST") {
+        postCalls += 1;
+        return makeResponse({
+          jsonImpl: async () => ({
+            ...SAMPLE_RESULT,
+            card: SAMPLE_CARDS[1],
+          }),
+        });
+      }
+      return makeResponse({ ok: false, status: 404 });
+    });
+
+    currentUser.value = { user_id: 99 };
+    sessionToken.value = "tok-ram-dup";
+    await flushMicrotasks();
+    apiPersons.value = [personDb, personRam];
+    apiActivePersonKey.value = "p42";
+    await nextTick();
+
+    const { host } = mountCard();
+    await flushMicrotasks();
+
+    // Lưu trên hồ sơ thật p42 để mở cửa sổ grace 1.5s giữ lưới 6 nút còn bấm được
+    host.querySelector('[data-card-id="doi_viec"]').click();
+    await flushMicrotasks();
+    expect(postCalls).toBe(1);
+    expect(host.querySelector('[data-test="ts6-saved-badge"]')?.textContent).toContain("✓ Đã lưu vào hồ sơ");
+    expect(host.querySelector('[data-test="ts6-card-grid"]')).not.toBeNull();
+    const p42Key = `${STORAGE_PREFIX}user:99:42`;
+    const p42RawBefore = localStorage.getItem(p42Key);
+
+    // Chuyển sang hồ sơ RAM-only có sẵn dilemma.concern === "doi_viec" trong lúc cửa sổ grace còn mở
+    apiActivePersonKey.value = "temp-draft";
+    await nextTick();
+    host.querySelector('[data-card-id="doi_viec"]').click();
+    await flushMicrotasks();
+
+    expect(postCalls).toBe(2);
+    expect(ramLayerCalls).toEqual([]);
+    const soulmateKeys = Object.keys(localStorage).filter((k) => k.startsWith(STORAGE_PREFIX));
+    expect(soulmateKeys).toEqual([p42Key]);
+    expect(localStorage.getItem(p42Key)).toBe(p42RawBefore);
+    expect(host.querySelector('[data-test="ts6-saved-badge"]')).toBeNull();
+    expect(host.querySelector('[data-test="ts6-result-panel"]')?.textContent).toContain("đi từng bước chắc tay");
+  });
+
   it("tuân thủ tuyệt đối chuẩn token --read-*, 0 màu thô, 0 tím AI, 0 !important, 0 v-html, 0 new RegExp(, 0 mã thô/CJK", () => {
     const src = fs.readFileSync(path.join(__dirname, "TamSuSauTheCard.vue"), "utf8");
     const srcWithoutSanitizer = src.replace("const RAW_URN_RE = /urn:yi:\\S+/gi;", "");
