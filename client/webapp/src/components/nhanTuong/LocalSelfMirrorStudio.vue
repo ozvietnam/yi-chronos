@@ -30,6 +30,7 @@ import {
 import { buildLocalStationFacts, matchLocalStationCards } from "../../utils/nhanTuongAstEval.js";
 import localAstPack from "../../data/nhanTuongTuSoiCards.json";
 import face3dAstPack from "../../data/nhanTuongFace3dCards.json";
+import khiSacHandbook from "../../data/nhanTuongKhiSacHandbook.json";
 import { clearLocalMirrorSummary, saveLocalMirrorSummary } from "../../utils/localMirrorBridge.js";
 import { buildSevenDayPlanIcs } from "../../utils/nhanTuongCalendar.js";
 import { shareOrDownloadMirrorCardPng } from "../../utils/nhanTuongCardPng.js";
@@ -125,46 +126,127 @@ const eyeShenAnalysis = computed(() => {
   return analyzeEyeShen({ mode: "single_image_static" });
 });
 
+function buildKhiSacAwaitingImageAnalysis(tietKhiIndex) {
+  const handbookSection = khiSacHandbook?.cam_nang_khi_sac_ngu_hanh || {};
+  const pillars = (Array.isArray(khiSacHandbook?.pillars) ? khiSacHandbook.pillars : []).map((p) => ({
+    key: String(p.pillar_id || ""),
+    titleVi: String(p.title_vi || ""),
+    subtitleVi: String(p.classic_axis_vi || ""),
+    measured: false,
+    score: null,
+    status: "pending",
+    statusLabelVi: "Chưa đủ dữ kiện",
+    observationVi: String(p.honest_limit_vi || ""),
+    honestLimitVi: String(p.honest_limit_vi || ""),
+    careTipVi: "",
+    whyRootVi: "",
+    sourceBookVi: "",
+    sourceQuoteZh: "",
+  }));
+  return {
+    mode: "awaiting_image",
+    dynamicQualified: false,
+    tietKhiIndex,
+    confidenceCapPct: 65,
+    confidencePct: 0,
+    overallScore: null,
+    limitationNoteVi:
+      "Chưa có ảnh khuôn mặt hoặc dữ liệu ánh sáng tại máy. Hệ thống giữ độ tin cậy 0% / 65% và không tự sinh điểm sắc diện.",
+    summaryVi:
+      "Chưa đủ dữ kiện ánh sáng để tổng hợp khí sắc vùng mặt; hãy quét khuôn mặt hoặc chọn ảnh dưới ánh sáng ban ngày tự nhiên.",
+    disclaimerVi:
+      "Tham khảo thư giãn phi y tế tại thiết bị; không thay thế bác sĩ, không chẩn đoán bệnh và không gắn định mệnh.",
+    pillars,
+    matchedCards: [],
+    handbookTitleVi: String(handbookSection.title_vi || ""),
+    handbookSummaryVi: String(handbookSection.summary_vi || ""),
+    contrastPairs: Array.isArray(handbookSection.contrast_pairs) ? handbookSection.contrast_pairs : [],
+  };
+}
+
 const khiSacAnalysis = computed(() => {
+  const tietKhiIndex = resolveTermFromDate().index;
   const lighting = lastStats.face?.lighting;
   const rawKs = lastFace3dRawMetrics.value?.khi_sac_dong;
+  const validManualLighting =
+    lighting && lighting.available !== false && Number.isFinite(lighting.brightness)
+      ? lighting
+      : null;
+  const rawKsPresent = Boolean(rawKs && typeof rawKs === "object");
+  const rawKsHasMetric =
+    rawKsPresent &&
+    rawKs.available === true &&
+    (Number.isFinite(rawKs.brightness) ||
+      Number.isFinite(rawKs.evennessScore) ||
+      Number.isFinite(rawKs.shadowDelta));
+  // Đồng bộ điều kiện #2322: khi m18.khi_sac_dong báo available === false (hoặc thiếu số liệu hữu hạn) thì khóa fail-closed, không rơi về faceResult.lighting.
+  const lightingSrc = rawKsPresent
+    ? (rawKsHasMetric ? rawKs : null)
+    : validManualLighting;
+  if (!lightingSrc) {
+    return buildKhiSacAwaitingImageAnalysis(tietKhiIndex);
+  }
+  const isManualLighting = lightingSrc === validManualLighting;
   const ksInput = {
     mode: "single_image_static",
-    tietKhiIndex: resolveTermFromDate().index,
+    tietKhiIndex,
     sleepHours: sleepHours.value,
     stressLevel: stressLevel.value,
     balancedPosture: Boolean(postureSteady.value),
+    // Lóa sáng không phải đèn nhấp nháy; ghi nhận riêng bên dưới nếu isOverExposed.
+    lightingFlicker: false,
   };
-  const lightingSrc = lighting || (rawKs?.available === true ? rawKs : null);
-  if (lightingSrc) {
-    const contrastDenom = lighting ? 72 : 100;
-    const contrastUnit = Number.isFinite(lightingSrc.contrast)
-      ? clampUnit(lightingSrc.contrast / contrastDenom)
-      : null;
-    if (contrastUnit !== null) ksInput.clarityScore = contrastUnit;
-    if (lightingSrc.isUnevenLight) {
-      ksInput.lightingEvenness = 0.35;
-    } else if (Number.isFinite(lightingSrc.evennessScore)) {
-      ksInput.lightingEvenness = clampUnit(lightingSrc.evennessScore / 100);
-    } else if (Number.isFinite(lightingSrc.shadowDelta)) {
-      ksInput.lightingEvenness = clampUnit(1 - lightingSrc.shadowDelta / 80);
-    }
-    ksInput.naturalDaylight = !lightingSrc.isLowLight;
-    ksInput.lightingFlicker = Boolean(lightingSrc.isOverExposed);
+  // rawKs.contrast từ FaceIdGuidedScanner là độ nét ảnh (sharpness), không phải độ lệch sáng.
+  if (isManualLighting && Number.isFinite(lightingSrc.contrast)) {
+    ksInput.clarityScore = clampUnit(lightingSrc.contrast / 72);
   }
-  return analyzeKhiSac24Tiet(ksInput);
+  if (lightingSrc.isUnevenLight) {
+    ksInput.lightingEvenness = 0.35;
+  } else if (Number.isFinite(lightingSrc.evennessScore)) {
+    ksInput.lightingEvenness = clampUnit(lightingSrc.evennessScore / 100);
+  } else if (Number.isFinite(lightingSrc.shadowDelta)) {
+    ksInput.lightingEvenness = clampUnit(1 - lightingSrc.shadowDelta / 80);
+  }
+  ksInput.naturalDaylight = !lightingSrc.isLowLight;
+  const result = analyzeKhiSac24Tiet(ksInput);
+  if (lightingSrc.isOverExposed) {
+    return {
+      ...result,
+      confidencePct: Math.max(0, Math.min(result.confidenceCapPct, Math.round(result.confidencePct - 10))),
+      limitationNoteVi: `${result.limitationNoteVi} Lưu ý: ánh sáng hơi gắt dễ lóa sắc da thật; hãy lùi nhẹ khỏi nguồn đèn chiếu thẳng.`,
+    };
+  }
+  return result;
 });
 
 const banTay3dAnalysis = computed(() => {
   const parsedRatio2d4d = parseOptionalNumberInRange(ratio2d4d.value, 0.75, 1.2);
   const manualRulerUsed = parsedRatio2d4d !== null;
-  const palmBoxMoved =
-    palmBox.knuckleY !== DEFAULT_PALM_BOX.knuckleY ||
-    palmBox.wristY !== DEFAULT_PALM_BOX.wristY ||
-    palmBox.middleTipY !== DEFAULT_PALM_BOX.middleTipY;
-  const palmGeometryReady = Boolean(hasLocalImage.palm || palmBoxMoved);
+  const hasRealHandCapture = Boolean(hasLocalImage.palm);
+  if (!hasRealHandCapture) {
+    const emptyBt = analyzeBanTay3d({
+      mode: "single_image_2d_flat",
+      hasWorldLandmarks: false,
+      manualRulerUsed,
+      sleepHours: sleepHours.value,
+      stressLevel: stressLevel.value,
+      lightingEven: true,
+    });
+    const manualNote = manualRulerUsed
+      ? " Giá trị tự đo bằng thước tay chỉ đạt độ tin cậy lặp lại khoảng 46% nên không được dùng để mở điểm hay suy đoán."
+      : "";
+    return {
+      ...emptyBt,
+      confidencePct: 0,
+      confidenceCapPct: 65,
+      matchedCards: [],
+      limitationNoteVi: `Cần ảnh hoặc quét bàn tay để đo; chưa có ảnh bàn tay và chưa đủ 21 khớp nên giữ độ tin cậy 0% / 65%.${manualNote}`,
+    };
+  }
+  const palmGeometryReady = hasRealHandCapture;
   const livePalmRatio =
-    lastStats.palm?.palmRatio ?? analyzePalmCanvasPixels(null, palmBox, manualPalmShape.value).palmRatio;
+    lastStats.palm?.palmRatio ??
+    analyzePalmCanvasPixels(memoryBuffers.palm, palmBox, manualPalmShape.value).palmRatio;
   const clarity = lastStats.palm?.clarity;
   const btInput = {
     mode: "single_image_2d_flat",
