@@ -321,7 +321,7 @@ def test_post_tam_su_6_the_rejects_bad_location_422_without_pii_echo() -> None:
     secret_prov = "Tỉnh-Bí-Mật-" + ("A" * 80)
     secret_lon_str = "103.02-bi-mat"
 
-    # Các trường biên non-finite/out-of-range trên router độc lập
+    # Các trường biên trên router độc lập (khớp BuKhuyetTang7Request): 422 tuyệt đối không phản chiếu `input`.
     for raw_lon in ("999.0", "-181.0", "NaN", "Infinity", "-Infinity"):
         resp = _client.post(
             "/api/cross-paradigm/tam-su-6-the",
@@ -332,8 +332,26 @@ def test_post_tam_su_6_the_rejects_bad_location_422_without_pii_echo() -> None:
             headers={"Content-Type": "application/json"},
         )
         assert resp.status_code == 422, f"Mong 422 cho birth_longitude={raw_lon}, nhận {resp.status_code}"
+        assert '"input"' not in resp.text
         assert secret_name not in resp.text
         assert "1990-05-17" not in resp.text
+
+    standalone_bad_cases = [
+        {"card_id": "doi_viec", "full_birth_name": secret_name, "birth_datetime_local": "1990-05-17T08:30:00", "birth_longitude": True},
+        {"card_id": "doi_viec", "full_birth_name": secret_name, "birth_datetime_local": "1990-05-17T08:30:00", "birth_longitude": "106.7"},
+        {"card_id": "doi_viec", "full_birth_name": secret_name, "birth_datetime_local": "1990-05-17T08:30:00", "birth_province": "X" * 81},
+        {"card_id": "doi_viec", "full_birth_name": secret_name, "birth_datetime_local": "1990-05-17T08:30:00", "birth_province": 123},
+    ]
+    for bad in standalone_bad_cases:
+        resp = _client.post("/api/cross-paradigm/tam-su-6-the", json=bad)
+        assert resp.status_code == 422, f"Mong 422 trên router độc lập cho {bad}, nhận {resp.status_code}"
+        body_text = resp.text
+        assert '"input"' not in body_text
+        assert secret_name not in body_text
+        assert "1990-05-17" not in body_text
+        assert "106.7" not in body_text
+        assert ("X" * 81) not in body_text
+        assert "123" not in body_text
 
     # Toàn bộ trường bị Pydantic chặn (bool, string, province > 80 ký tự) trên app chính có handler lọc `input`.
     for bad in (
