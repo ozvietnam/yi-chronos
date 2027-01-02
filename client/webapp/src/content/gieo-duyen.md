@@ -68,15 +68,15 @@ Trong Tử Vi, muốn biết đường vợ chồng, xem **cung Phu Thê** — v
 
 Sách cổ khen:
 
-> *"Tử Vi + Tham Lang **có cát tinh phù trợ** ở Phu Thê → hòa thuận."* — Toàn Thư (Trần Đoàn, đời Tống), tr.83
+> *"Tử Vi + Tham Lang **có cát tinh phù trợ** ở Phu Thê → hòa thuận."* — *Tử Vi Đẩu Số Toàn Thư* (tương truyền Trần Đoàn, đời Tống)
 >
-> *"Có cát tinh thì Tử Tham thành **cặp cùng làm ăn, bạn đời đứng vai chính**."* — Trung Châu phái (phạm vi tham chiếu cấu trúc)
+> *"Có cát tinh thì Tử Tham thành **cặp cùng làm ăn, bạn đời đứng vai chính**."* — phép luận Tử Vi truyền thống
 
 Người Chồng có **Hóa Lộc** (một "cát tinh") đóng ngay cung này — ứng đúng lời "có cát tinh phù trợ". Hình ảnh hiện ra: một cặp vợ chồng cùng gánh việc, bạn đời có vai trò chính trong nhà.
 
 Nhưng sách **không giấu mặt trái**, và đây là chỗ một cuốn sách trung thực phải nói thẳng:
 
-> *Tử Vi + Tham Lang tại Mão hoặc Dậu = cách **"Đào hoa phạm chủ"**.* — Trung Châu
+> *Tử Vi + Tham Lang tại Mão hoặc Dậu = cách **"Đào hoa phạm chủ"**.* — quy ước truyền thống
 
 Cung Phu Thê Người Chồng đúng tại Mão, lại thêm sao **Đại Hao đào hoa** đồng cung và **Hàm Trì** (một sao đào hoa) chiếu tới. Nghĩa là: người này có **sức hút, giao tế rộng, duyên với người khác phái lớn**. Sách dạy đây là điều phải *quản trị*, không phải điều để tự hào hay để sợ.
 
@@ -84,16 +84,16 @@ Có một chi tiết làm nhẹ đi: cung này **không có Tứ Sát** (bốn s
 
 ### Cung Phu Thê của Người Vợ — Thái Dương (hãm) + Hóa Lộc
 
-> *"Thái Dương ở Phu Thê → lấy chồng muộn thì tốt, lấy sớm khắc; **nhờ chồng mà sang**."* — Toàn Thư, tr.83
+> *"Thái Dương ở Phu Thê → lấy chồng muộn thì tốt, lấy sớm khắc; **nhờ chồng mà sang**."* — *Tử Vi Đẩu Số Toàn Thư*
 
 Một lời đẹp. Nhưng Thái Dương của Người Vợ đóng tại **Tuất** — là **đất hãm** (mặt trời đã lặn). Sách cảnh báo:
 
-> *"Tuất thì phú quý cũng chỉ còn danh."* — Trung Châu, tr.578 (hữu danh mà khó thực)
+> *"Tuất thì phú quý cũng chỉ còn danh."* — quy ước truyền thống (hữu danh mà khó thực)
 
 May là có **hai lá bùa cứu**, và phải công bằng ghi nhận cả hai:
 
-1. Sách nói *"nữ **sinh đêm**, Thái Dương ở cung chồng mất hết tác dụng tốt"* (tr.579). Người Vợ **sinh giờ Mão — lúc rạng sáng, dương khí đang lên** — không phải sinh đêm. Thoát điều này.
-2. Sách nói *"Thái Dương rất ngại **Hóa Kỵ** ở Phu Thê → sinh ly tử biệt với nguyên phối"* (tr.579). Người Vợ đóng đó là **Hóa Lộc**, không phải Hóa Kỵ. Tránh đúng cái đáng sợ nhất.
+1. Phép luận cổ truyền nhắc rằng *"nữ **sinh đêm**, Thái Dương ở cung chồng mất hết tác dụng tốt"*. Người Vợ **sinh giờ Mão — lúc rạng sáng, dương khí đang lên** — không phải sinh đêm. Thoát điều này.
+2. Phép luận cổ truyền nhắc rằng *"Thái Dương rất ngại **Hóa Kỵ** ở Phu Thê → sinh ly tử biệt với nguyên phối"*. Người Vợ đóng đó là **Hóa Lộc**, không phải Hóa Kỵ. Tránh đúng cái đáng sợ nhất.
 
 Lại thêm **Long Trì** (cát tinh) đồng cung, và **Thái Âm Hóa Khoa** chiếu sang từ đối cung — Nhật (Thái Dương) và Nguyệt (Thái Âm) giao huy, bù sáng cho nhau. Nhưng cũng có **Hỏa Tinh + Quả Tú** chiếu tới — sách dạy Thái Dương kỵ Hỏa, dễ "khó bạc đầu" nếu buông tay.
 
@@ -257,7 +257,7 @@ Không phải gia quy chung chung, mà bám đúng cấu trúc cương–nhu c�
 
 4. **Lời phải có thực chất** (Gia Nhân – Đại Tượng: *"ngôn hữu vật nhi hành hữu hằng"* — lời có vật, làm có phép thường). Trong nhà này, hứa thì giữ, nói thì thật. Chồng Thiên Tướng vốn trọng chữ tín — lấy đó làm gốc cho cả nhà.
 
-5. **Giữ ranh giới giao tế** (đào hoa phạm chủ bên chồng). Không phải nghi kỵ, mà **minh bạch**: hướng cái duyên rộng, sức hút của chồng vào *quan hệ công việc, quý nhân, đối ngoại* — đúng chỗ Thiên Di mạnh — thay vì để nó rối vào tình cảm. Sách Trung Châu nói thẳng: Tử–Tham "nghiêng vật dục thì tốt, nghiêng tình dục thì sóng gió". Chọn ngả nào là việc của người, không của sao.
+5. **Giữ ranh giới giao tế** (đào hoa phạm chủ bên chồng). Không phải nghi kỵ, mà **minh bạch**: hướng cái duyên rộng, sức hút của chồng vào *quan hệ công việc, quý nhân, đối ngoại* — đúng chỗ Thiên Di mạnh — thay vì để nó rối vào tình cảm. Phép luận cổ truyền lưu ý: Tử–Tham nếu hướng về sự nghiệp, tạo lập vật chất thì dễ thuận, còn sa đà tình cảm thì dễ sóng gió. Chọn ngả nào là việc của người, không của sao.
 
 6. **Nâng nhau ở chỗ mỗi người hãm.** Thái Dương vợ hãm ("sáng mà chưa tỏa") — chồng là người *làm bệ* để vợ tỏa, đừng để vợ gánh một mình. Chồng thủy nhược dễ đuối giữa áp lực — vợ là cái rễ cây cho nước có chỗ tụ. Đây là **Nhật – Nguyệt giao huy** sống thành đời thường.
 
@@ -279,4 +279,4 @@ Còn bây giờ, nếu bạn là một trong hai người trong sách, hay là b
 
 ---
 
-*GIEO DUYÊN — đúc kết của nhóm biên soạn sau khi đọc Tử Vi Đẩu Số Toàn Thư (Trần Đoàn), phép luận Trung Châu phái, hệ quy chiếu Tứ Trụ cổ truyền, Kinh Dịch trọn bộ (Ngô Tất Tố), và phép Hà Lạc lý số. Viết theo nguyên tắc đọc đồng dạng — không bói toán, không tiên tri. Mệnh là động từ.*
+*GIEO DUYÊN — đúc kết của nhóm biên soạn sau khi đọc Tử Vi Đẩu Số Toàn Thư (tương truyền Trần Đoàn), Tam Mệnh Thông Hội, Uyên Hải Tử Bình, Chu Dịch, và phép Hà Lạc lý số cổ truyền. Viết theo nguyên tắc đọc đồng dạng — không bói toán, không tiên tri. Mệnh là động từ.*
