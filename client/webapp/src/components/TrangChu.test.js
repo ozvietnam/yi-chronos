@@ -308,4 +308,12 @@ describe("TrangChu", () => {
       spy.mockRestore();
     }
   });
+
+  it("0060: truyền :comfort=effectiveLargeFont xuống MuoiHaiCung (không nhân kép khi đã zoom >= 1.15)", async () => {
+    const fs = await import("node:fs");
+    const path = await import("node:path");
+    const sfc = fs.readFileSync(path.join(process.cwd(), "src/components/TrangChu.vue"), "utf8");
+    expect(sfc).toContain('<MuoiHaiCung :cung="ketQua.muoi_hai_cung" :comfort="effectiveLargeFont" />');
+    expect(sfc).toContain("autoLargeFont.value && readingScale.value < 1.15");
+  });
 });

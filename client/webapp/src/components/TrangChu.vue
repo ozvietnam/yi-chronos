@@ -866,7 +866,7 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
           <div class="tc-hoc-thuat-than">
             <LaSoLuoi :cung="ketQua.muoi_hai_cung" :than="ketQua.la_so_input?.than_palace" :ten="personLabel(activePerson)" :sinh="sinhHien" @chon="docCung" />
             <section class="tc-chuyen" v-html="chuyen"></section>
-            <div @click.capture="bamCung"><MuoiHaiCung :cung="ketQua.muoi_hai_cung" /></div>
+            <div @click.capture="bamCung"><MuoiHaiCung :cung="ketQua.muoi_hai_cung" :comfort="effectiveLargeFont" /></div>
           </div>
         </details>
 
