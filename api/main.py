@@ -2167,11 +2167,19 @@ class BatTuLuanGiaiRequest(BaseModel):
     timezone: str = "Asia/Ho_Chi_Minh"
     gender: str = "nam"
     current_age: int | None = Field(default=None, ge=0, le=150)  # for Đại Vận current cycle detection
+    reference_year: int = Field(default=2027, ge=1, le=9999)
     # Nơi sinh (tuỳ chọn): có thì trụ giờ tính theo giờ mặt trời thật, như cổng /api/bat-tu/cast.
     birth_province: str | None = None
     birth_longitude: float | None = None
 
     _norm_gender = field_validator("gender", mode="before")(normalize_gender_nfc)
+
+    @field_validator("reference_year", mode="before")
+    @classmethod
+    def _validate_reference_year(cls, value: object) -> object:
+        if isinstance(value, bool) or not isinstance(value, int):
+            raise ValueError("reference_year phải là số nguyên trong khoảng 1–9999.")
+        return value
 
 
 class BatTuLuuNienRequest(BaseModel):
@@ -2237,7 +2245,7 @@ def bat_tu_luan_giai(request: BatTuLuanGiaiRequest) -> dict[str, object]:
         age = (state.get("dai_van") or {}).get("current_age")
 
     from engine.bat_tu.public_sanitize import sanitize_bat_tu_public
-    luan = compose_luan_giai(state, current_age=age)
+    luan = compose_luan_giai(state, current_age=age, reference_year=request.reference_year)
     return sanitize_bat_tu_public({
         "algorithm_version": ALGORITHM_VERSION,
         "bat_tu_state": state,

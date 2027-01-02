@@ -51,3 +51,16 @@ def test_bridge_valid_key_unsynced_uid_404(client, monkeypatch):
                     json={"firebase_uid": "fb_never_synced_zzz", "person_key": "self"},
                     headers={"X-API-Key": "secret-correct"})
     assert r.status_code == 404, f"uid chưa sync phải 404, nhận {r.status_code}"
+
+
+def test_trang_hoi_tu_openapi_docstring_clean():
+    """OpenAPI route /api/cross-paradigm/trang-hoi-tu không còn nhãn nội bộ 0-LLM/Zero-PII (Ca 408)."""
+    from api.main import app
+
+    op = app.openapi()["paths"]["/api/cross-paradigm/trang-hoi-tu"]["post"]
+    desc = op.get("description") or ""
+    blob = f"{op.get('summary') or ''} {desc}".lower()
+    assert desc.strip()
+    assert "0-llm" not in blob
+    assert "zero-pii" not in blob
+    assert "thuần tất định, không dùng mô hình ngôn ngữ, không lưu định danh cá nhân" in desc
