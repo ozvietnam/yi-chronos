@@ -1,0 +1,27 @@
+{
+  "book_id": "luc-hao-tang-san-boc-dich-thuong-bien-c1-26-pd",
+  "title_vi": "Tăng San Bốc Dịch · Thượng Biên Căn Bản Lục Hào (Chương 1–26)",
+  "title_orig": "Tang San Boc Dich Thuong Bien Chuong 1-26 (Da Hac Lao Nhan thuat, Ly Nga Binh san)",
+  "author": "Dã Hạc Lão Nhân · Lý Ngã Bình hiệu đính (Thanh, 1690)",
+  "year": "Khang Hy 29 (1690)",
+  "school": "luc_hao",
+  "subject": "mai_hoa_luc_hao",
+  "subject_id": "mai_hoa_luc_hao",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "extractor": "lop_chu",
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "source_url": "https://zh.wikisource.org/wiki/%E5%A2%9E%E5%88%AA%E5%8D%9C%E6%98%93",
+  "bytes_utf8": 39850,
+  "language": "vi",
+  "lang": "vi",
+  "language_orig": "lzh",
+  "notes_vi": "Phục dựng trọn bộ 10 trang công sản thượng biên căn bản Lục Hào của Tăng San Bốc Dịch từ chương 1 đến chương 26 qua bốn phần nguồn: 607 dòng sạch, 21.675 ký tự thô và bỏ thẻ, 20.657 ký tự không trắng, 17.251 chữ Hán thông dụng thuộc 973 mặt chữ riêng cùng 29 lượt chữ dị thể tại mã thập lục phân 0x28ffd trên 22 dòng, 0 chữ mở rộng khối A, 0 chữ tương thích, 0 vùng dùng riêng và 0 cặp Can Chi nghịch cực. Bao quát Bát Quái tượng lệ, phép gieo đồng tiền, Bát Cung 64 quẻ, Hỗn Thiên Giáp Tý Nạp Giáp, Lục Thân, Thế Ứng, Dụng Nguyên Kỵ Cừu Thần, Ngũ Hành sinh khắc, Động Tĩnh Biến, Nguyệt Kiến, Nhật Thần, Lục Thần, Lục Hợp Tam Hợp, Lục Xung, Tam Hình, Ám Động, Xung Tán, Quái Biến, Phản Ngâm Phục Ngâm và Tuần Không Đa Chiếm Pháp, kèm ba chú án Nguyên Kiếm và năm lời bình Lý Ngã Bình."
+}

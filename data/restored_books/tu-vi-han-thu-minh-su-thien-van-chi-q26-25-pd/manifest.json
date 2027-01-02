@@ -1,0 +1,27 @@
+{
+  "book_id": "tu-vi-han-thu-minh-su-thien-van-chi-q26-25-pd",
+  "title_vi": "Hán Thư · Minh Sử Thiên Văn Chí · Tam Viên Ngũ Tinh Tổng Thuyết (Quyển 26 & 25)",
+  "title_orig": "Han Thu Thien Van Chi Quyen 26 va Minh Su Thien Van Chi Quyen 25",
+  "author": "Ban Cố (Đông Hán) · Trương Đình Ngọc tổng tài biên soạn (triều Thanh)",
+  "year": "Đông Hán (Hán Thư Q.26) & Thanh (Minh Sử Q.25)",
+  "subject": "tu_vi",
+  "school": "tu_vi",
+  "subject_id": "tu_vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "language_orig": "lzh",
+  "language": "vi",
+  "lang": "vi",
+  "source_url": "https://zh.wikisource.org/wiki/%E6%BC%A2%E6%9B%B8/%E5%8D%B7026",
+  "notes_vi": "Phục dựng chuẩn 10 trang tiếng Việt từ hai bộ chính sử Thiên Văn Chí gồm Hán Thư Quyển 26 (dòng 1–314) và Minh Sử Quyển 25 (dòng 315–512): 512 dòng sạch, 26.780 ký tự thô và bỏ thẻ, 25.373 ký tự không khoảng trắng, 20.434 chữ Hán thông dụng (0 chữ mở rộng hay vùng riêng) với 1.648 chữ Hán riêng. Bao quát Ngũ Cung 118 danh mục 783 sao, 28 Tú, Ngũ Tinh hợp tụ, 12 Thứ Thái Tuế, Yêu Tinh, Nhật Nguyệt Cửu Hành, Vọng Vân Khí, Hậu Tuế Ngụy Tiên, biên niên Xuân Thu đến Tây Hán, cùng Cửu Trọng Thiên, Địa Viên, Thất Chính, Hằng Tinh, Hoàng Xích Tú Độ Sùng Trinh nguyên niên, Nghi Tượng, Ảnh Phù Mai Văn Đỉnh, Đông Tây Thiên Độ, Trung Tinh và Phân Dã 12 Thứ thời Minh.",
+  "bytes_utf8": 39963
+}
