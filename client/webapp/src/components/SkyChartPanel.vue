@@ -541,6 +541,10 @@ onMounted(() => {
   gap: 14px;
 }
 
+.panel-title small {
+  font-size: 0.75rem;
+}
+
 .sky-toolbar {
   display: flex;
   align-items: center;
@@ -562,7 +566,7 @@ onMounted(() => {
 
 .sky-toolbar p span {
   color: var(--read-text-dim);
-  font-size: 0.74rem;
+  font-size: 0.75rem;
 }
 
 .sky-mode {
@@ -651,7 +655,7 @@ onMounted(() => {
 
 .sky-hint {
   grid-column: 1 / -1;
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   color: var(--read-text-dim);
   margin: 0;
   line-height: 1.4;
@@ -693,7 +697,7 @@ onMounted(() => {
 .chart-stage-head span,
 .aspect-board header span {
   color: var(--read-text-dim);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.55px;
   text-transform: uppercase;
@@ -706,7 +710,7 @@ onMounted(() => {
 
 .chart-stage-head small {
   color: var(--read-text-dim);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   text-align: right;
 }
 
@@ -729,7 +733,7 @@ onMounted(() => {
 }
 
 .summary-cell span {
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   color: var(--read-text-dim);
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -780,12 +784,13 @@ onMounted(() => {
 
 .planet-deg {
   fill: var(--read-text-dim);
-  font-size: 8.5px;
+  /* 10px SVG (= ~12.2px trên bánh xe 440px); nâng 12px sẽ đè số độ lân cận khi hành tinh cụm <15° trong viewBox 360. */
+  font-size: 10px;
 }
 
 .asc-label {
   fill: var(--read-han);
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 600;
 }
 
@@ -837,7 +842,7 @@ onMounted(() => {
 
 .planet-row small {
   color: var(--read-han);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   text-align: right;
 }
 
@@ -884,7 +889,7 @@ onMounted(() => {
 
 .sky-dual-card .sky-dual-kicker {
   margin: 0 0 6px;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.03em;
   text-transform: uppercase;
@@ -959,19 +964,19 @@ onMounted(() => {
   background: var(--read-overlay-hover);
   padding: 1px 7px;
   border-radius: 3px;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.4px;
 }
 
 .aspect-meta {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   color: var(--read-text-dim);
   margin-top: 2px;
 }
 
 .aspect-desc {
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   color: var(--read-text-dim);
   margin-top: 3px;
   line-height: 1.4;
@@ -1013,6 +1018,7 @@ onMounted(() => {
     box-sizing: border-box;
   }
 
+  .mode-btn,
   .preset-btn,
   .apply-btn {
     min-height: 44px;
@@ -1069,7 +1075,7 @@ onMounted(() => {
 }
 
 .sky-footer {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   color: var(--read-text-faint);
   margin: 0;
   text-align: right;

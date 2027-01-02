@@ -1213,7 +1213,7 @@ onBeforeUnmount(() => {
         <span class="ht-tier1-kicker">
           Nhân Tướng vừa tự soi tại máy (0 ảnh gửi máy chủ · chỉ lưu tạm trong tab này)
         </span>
-        <div class="no-print" style="display: flex; gap: 8px;">
+        <div class="no-print" style="display: flex; flex-wrap: wrap; gap: 8px;">
           <button type="button" class="ht-btn-ghost" @click="reopenLocalMirrorStudio">Mở lại Phòng Tự Soi</button>
           <button type="button" class="ht-btn-ghost" @click="clearLocalMirror">Xóa khỏi phiên</button>
         </div>
@@ -1897,7 +1897,7 @@ onBeforeUnmount(() => {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
   color: var(--read-han);
   font-weight: 600;
@@ -2069,7 +2069,7 @@ onBeforeUnmount(() => {
   gap: 5px;
 }
 .ht-imagery-kicker {
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -2127,7 +2127,7 @@ onBeforeUnmount(() => {
   gap: 6px;
 }
 .ht-theorem-card .ht-theorem-kicker {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -2231,7 +2231,7 @@ onBeforeUnmount(() => {
 }
 .ht-bridge-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
 .ht-bridge-chip {
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   font-weight: 600;
   padding: 2px 8px;
   border-radius: 999px;
@@ -2316,7 +2316,7 @@ onBeforeUnmount(() => {
   .ht-bridge-invite-btn { width: 100%; }
 }
 .ht-tier1-tag {
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   font-weight: 600;
   padding: 2px 10px;
   border-radius: 999px;
@@ -2520,11 +2520,11 @@ onBeforeUnmount(() => {
   line-height: 1.05;
 }
 .ht-num { font-size: 0.92rem; font-weight: 700; color: var(--read-heading); }
-.ht-code { font-size: 0.68rem; color: var(--read-text-dim); }
+.ht-code { font-size: 0.75rem; color: var(--read-text-dim); }
 .ht-axis-body { min-width: 0; }
 .ht-axis-title { font-weight: 700; color: var(--read-heading); font-size: 0.94rem; }
 .ht-axis-title small { font-weight: 500; color: var(--read-han); font-size: 0.76rem; margin-left: 4px; }
-.ht-axis-sub { margin: 2px 0 0; font-size: 0.74rem; color: var(--read-text-dim); }
+.ht-axis-sub { margin: 2px 0 0; font-size: 0.75rem; color: var(--read-text-dim); }
 .ht-axis-summary { margin: 4px 0 0; font-size: 0.8rem; color: var(--read-text-soft); line-height: 1.4; }
 .ht-schools-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
 .ht-school-badge {
@@ -2564,9 +2564,9 @@ onBeforeUnmount(() => {
   min-width: 0;
   overflow-wrap: anywhere;
 }
-.ht-facet-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.ht-facet-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 8px; }
 .ht-facet-top h4 { margin: 0; font-size: 0.98rem; color: var(--read-heading); }
-.ht-facet-axis { font-size: 0.74rem; color: var(--read-text-dim); }
+.ht-facet-axis { font-size: 0.75rem; color: var(--read-text-dim); }
 .ht-facet-summary { margin: 0; font-size: 0.86rem; color: var(--read-text); line-height: 1.5; }
 .ht-inline-jump {
   background: none;
@@ -2601,7 +2601,7 @@ onBeforeUnmount(() => {
   border-radius: 0 6px 6px 0;
 }
 .ht-cite-vi { margin: 0; font-size: 0.84rem; color: var(--read-text); line-height: 1.45; }
-.ht-cite-src { margin-top: 3px; font-size: 0.72rem; color: var(--read-text-dim); }
+.ht-cite-src { margin-top: 3px; font-size: 0.75rem; color: var(--read-text-dim); }
 .ht-feedback-bar {
   margin-top: auto;
   padding-top: 8px;
@@ -2611,7 +2611,7 @@ onBeforeUnmount(() => {
   gap: 6px;
   align-items: center;
 }
-.ht-fb-label { font-size: 0.74rem; color: var(--read-text-dim); }
+.ht-fb-label { font-size: 0.75rem; color: var(--read-text-dim); }
 .ht-fb-btn {
   display: inline-flex;
   align-items: center;
@@ -2621,7 +2621,7 @@ onBeforeUnmount(() => {
   border: 1px solid var(--read-border);
   background: var(--read-surface-elevated);
   color: var(--read-text-soft);
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   cursor: pointer;
 }
 .ht-fb-btn.active {
@@ -2631,14 +2631,23 @@ onBeforeUnmount(() => {
   font-weight: 600;
 }
 .ht-fb-btn:disabled { opacity: 0.6; cursor: wait; }
-.ht-fb-status { font-size: 0.72rem; color: var(--read-jade-soft); }
+.ht-fb-status { font-size: 0.75rem; color: var(--read-jade-soft); }
 @media (max-width: 560px) {
   .ht-zi-btn,
   .ht-facet-chip,
   .ht-fb-btn,
-  .ht-school-badge {
+  .ht-school-badge,
+  .ht-btn-ghost,
+  .ht-btn-primary,
+  .ht-cite-toggle,
+  .ht-inline-jump {
     min-height: 44px;
     padding: 8px 12px;
+  }
+  .ht-inline-jump {
+    display: inline-flex;
+    align-items: center;
+    padding-inline: 4px;
   }
 }
 .ht-bottom-grid {
@@ -2714,7 +2723,7 @@ onBeforeUnmount(() => {
   font-size: 0.82rem;
 }
 .ht-history-outcome { color: var(--read-jade-soft); font-weight: 600; }
-.ht-history-row small { color: var(--read-text-dim); font-variant-numeric: tabular-nums; }
+.ht-history-row small { font-size: 0.75rem; color: var(--read-text-dim); font-variant-numeric: tabular-nums; }
 .ht-guard {
   text-align: center;
   font-size: 0.8rem;
@@ -2886,7 +2895,7 @@ onBeforeUnmount(() => {
     gap: 8px;
     color: #1c1611 !important;
     background: #ffffff !important;
-    font-size: 10px;
+    font-size: 12px;
   }
   .ht-shell,
   .ht-title,

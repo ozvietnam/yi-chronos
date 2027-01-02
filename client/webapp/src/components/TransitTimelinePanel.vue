@@ -348,6 +348,8 @@ function rowY(natalPoint) {
 <style scoped>
 .transit-panel { display: flex; flex-direction: column; gap: 12px; }
 
+.panel-title small { font-size: 0.75rem; }
+
 .t-note {
   font-size: 0.82rem; color: var(--read-text-dim);
   border-left: 2px solid var(--read-border-strong); padding-left: 10px;
@@ -362,7 +364,7 @@ function rowY(natalPoint) {
 }
 
 .t-form label { display: flex; flex-direction: column; gap: 4px;
-  font-size: 0.74rem; color: var(--read-text-dim); min-width: 0; }
+  font-size: 0.75rem; color: var(--read-text-dim); min-width: 0; }
 
 .t-form input {
   width: 100%; min-width: 0; box-sizing: border-box;
@@ -376,7 +378,7 @@ function rowY(natalPoint) {
 .preset-btn {
   background: var(--read-overlay-subtle); border: 1px solid var(--read-border);
   color: var(--read-text-soft); padding: 5px 7px; border-radius: 4px;
-  font-size: 0.72rem; cursor: pointer;
+  font-size: 0.75rem; cursor: pointer;
 }
 
 .apply-btn {
@@ -394,14 +396,14 @@ function rowY(natalPoint) {
 .filter-group { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
 
 .lbl {
-  font-size: 0.72rem; color: var(--read-text-dim); width: 70px;
+  font-size: 0.75rem; color: var(--read-text-dim); min-width: 74px;
   text-transform: uppercase; letter-spacing: 0.4px;
 }
 
 .f-btn {
   background: var(--read-overlay-subtle); border: 1px solid var(--read-border);
   color: var(--read-text-soft); padding: 3px 8px; border-radius: 4px;
-  font-size: 0.74rem; cursor: pointer;
+  font-size: 0.75rem; cursor: pointer;
 }
 .f-btn.on {
   background: var(--read-cite-bg);
@@ -412,11 +414,11 @@ function rowY(natalPoint) {
   background: var(--read-overlay-subtle); border-radius: 8px; padding: 4px;
   overflow-x: auto;
 }
-.t-svg { width: 100%; height: auto; min-width: 600px; }
+.t-svg { width: 100%; height: auto; min-width: 720px; }
 
-.ax-tick { fill: var(--read-text-dim); font-size: 9px; }
-.row-label { fill: var(--read-text-soft); font-size: 10px; font-weight: 500; }
-.today-lbl { fill: var(--read-han); font-size: 9px; }
+.ax-tick { fill: var(--read-text-dim); font-size: 12px; }
+.row-label { fill: var(--read-text-soft); font-size: 12px; font-weight: 500; }
+.today-lbl { fill: var(--read-han); font-size: 12px; }
 
 .dot-g { cursor: pointer; }
 .dot-g:hover circle { filter: brightness(1.4); }
@@ -433,9 +435,9 @@ function rowY(natalPoint) {
   flex-wrap: wrap; gap: 6px; font-size: 0.86rem;
 }
 
-.d-date { font-size: 0.74rem; color: var(--read-text-dim); }
+.d-date { font-size: 0.75rem; color: var(--read-text-dim); }
 .d-desc { font-size: 0.78rem; color: var(--read-text-soft); margin: 0; }
-.d-meta { font-size: 0.74rem; color: var(--read-text-dim); margin: 0; }
+.d-meta { font-size: 0.75rem; color: var(--read-text-dim); margin: 0; }
 
 .t-list { display: flex; flex-direction: column; gap: 3px; }
 
@@ -459,7 +461,7 @@ function rowY(natalPoint) {
   display: grid;
   grid-template-columns: 24px 80px 90px 1fr;
   gap: 6px; align-items: center;
-  padding: 3px 6px; font-size: 0.74rem;
+  padding: 3px 6px; font-size: 0.75rem;
   color: var(--read-text-soft); border-radius: 4px; cursor: pointer;
 }
 .t-list li:hover { background: var(--read-overlay-subtle); }
@@ -467,7 +469,7 @@ function rowY(natalPoint) {
 
 .g { font-size: 1rem; text-align: center; }
 .age { color: var(--read-text-soft); font-weight: 600; }
-.dt { color: var(--read-text-dim); font-family: ui-monospace, monospace; font-size: 0.7rem; }
+.dt { color: var(--read-text-dim); font-family: ui-monospace, monospace; font-size: 0.75rem; }
 
 .empty-hint {
   font-size: 0.85rem; color: var(--read-text-dim);
@@ -478,7 +480,9 @@ function rowY(natalPoint) {
   .t-loc { grid-template-columns: 1fr; gap: 8px; }
   .t-form input { width: 100%; min-width: 0; min-height: 44px; box-sizing: border-box; }
   .t-presets { flex-wrap: wrap; }
-  .preset-btn, .apply-btn { min-height: 44px; }
+  .preset-btn, .apply-btn, .f-btn { min-height: 44px; }
+  .t-list li { grid-template-columns: 24px auto auto; }
+  .t-list li .lb { grid-column: 2 / -1; }
 }
 .tt-dual-card {
   margin-top: 8px;
@@ -490,7 +494,7 @@ function rowY(natalPoint) {
 }
 .tt-dual-card .tt-dual-kicker {
   margin: 0 0 5px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.03em;
   text-transform: uppercase;

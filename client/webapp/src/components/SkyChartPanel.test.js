@@ -164,4 +164,31 @@ describe("cungHoangDaoHinhTuong & SkyChartPanel (0054)", () => {
     expect(src).not.toContain('stroke="rgba(255,255,255,0.18)"');
     expect(src).not.toContain('stroke="#e8c95a"');
   });
+
+  it("Ca 410: 0 rule CSS < 12px / 0.75rem (ngoài ngoại lệ SVG .planet-deg 10px chống đè) và ghi đè .panel-title small", () => {
+    const src = fs.readFileSync(path.join(DIR, "SkyChartPanel.vue"), "utf8");
+    const styleIdx = src.indexOf("<style");
+    const style = styleIdx >= 0 ? src.slice(styleIdx) : "";
+    const hits = [];
+    for (const block of style.matchAll(/([^{};]+)\{([^{}]*)\}/gi)) {
+      const sel = block[1].replace(/\/\*[\s\S]*?\*\//g, "").trim();
+      const body = block[2].replace(/\/\*[\s\S]*?\*\//g, "");
+      for (const m of body.matchAll(/font-size\s*:\s*([^;}]+)/gi)) {
+        const raw = m[1].replace(/\s*!important\s*/gi, "").trim();
+        const plain = raw.match(/^([0-9]*\.?[0-9]+)\s*(px|rem|em|pt)$/i);
+        const scaled = raw.match(/^calc\(\s*([0-9]*\.?[0-9]+)\s*(px|rem|em|pt)\s*\*\s*var\([^)]+\)\s*\)$/i);
+        const mm = plain || scaled;
+        if (!mm) continue;
+        const unit = mm[2].toLowerCase();
+        const val = Number(mm[1]);
+        const basePx = unit === "px" ? val : unit === "pt" ? val * (4 / 3) : val * 16;
+        const effPx = scaled ? basePx * 0.9 : basePx;
+        if (effPx < 12) hits.push(`${sel}: ${raw}`);
+      }
+    }
+    expect(hits).toEqual([".planet-deg: 10px"]);
+    expect(style).toMatch(/\.panel-title small\s*\{\s*font-size:\s*0\.75rem\s*;/);
+    expect(style).toMatch(/\.asc-label\s*\{[^}]*font-size:\s*12px\s*;/);
+    expect(style).toMatch(/\.sky-wheel\s*\{[^}]*max-width:\s*440px\s*;/);
+  });
 });

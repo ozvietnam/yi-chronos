@@ -1109,7 +1109,7 @@ function buildNatalScene() {
   // địa bàn 12 cung (ký hiệu, neo tiết khí) — Mệnh tô đậm
   (data.dia_ban?.cung || []).forEach((c) => {
     const css = HANH_CSS[c.hanh] || "#c5f8f1";
-    const label = nhanLaSo(c.is_menh ? `${c.chi} ★ Mệnh` : c.chi, css, c.is_menh ? 14 : 11.5, c.is_menh ? 9 : 4);
+    const label = nhanLaSo(c.is_menh ? `${c.chi} ★ Mệnh` : c.chi, css, c.is_menh ? 14 : 12, c.is_menh ? 9 : 4);
     label.position.copy(eclipticVec(c.lon_center, R_DIA, 0.02));
     natalTuVi.add(label);
     if (c.is_menh) {
@@ -1127,7 +1127,7 @@ function buildNatalScene() {
       const rr = R_DIA - 0.55 - k * 0.36;
       // độ sáng theo VỊ TRÍ (đắc to/sáng · hãm nhỏ/mờ) — sao mạnh-yếu là hàm của cung
       const bright = st.do_sang === "đắc" ? 1.28 : st.do_sang === "hãm" ? 0.76 : 1.0;
-      const slabel = nhanLaSo(st.hoa ? `${st.name} · Hóa ${st.hoa}` : st.name, HANH_CSS[hk] || "#cfe9e4", Math.max(10.5, Math.round(12 * bright * 10) / 10), st.do_sang === "đắc" ? 7 : 5);
+      const slabel = nhanLaSo(st.hoa ? `${st.name} · Hóa ${st.hoa}` : st.name, HANH_CSS[hk] || "#cfe9e4", Math.max(12, Math.round(12 * bright * 10) / 10), st.do_sang === "đắc" ? 7 : 5);
       slabel.position.copy(eclipticVec(c.lon_center, rr, 0.05));
       natalTuVi.add(slabel);
       if (st.hoa) {
@@ -1174,7 +1174,7 @@ function buildNatalScene() {
     dot.position.copy(eclipticVec(b.ecliptic_longitude, R_PLANET, 0));
     natalGroup.add(dot);
     const nm = NATAL_BODY_VI[b.name] || b.name;
-    const label = nhanLaSo(b.is_retrograde && !isSun ? `${nm} (đi lùi)` : nm, isSun ? "#ffd98a" : "#cfe9e4", 11, isSun || b.name === "moon" ? 6 : 3);
+    const label = nhanLaSo(b.is_retrograde && !isSun ? `${nm} (đi lùi)` : nm, isSun ? "#ffd98a" : "#cfe9e4", 12, isSun || b.name === "moon" ? 6 : 3);
     label.position.copy(eclipticVec(b.ecliptic_longitude, R_PLANET, 0.15));
     natalGroup.add(label);
   });
@@ -1567,7 +1567,7 @@ watch(
   align-items: center;
   padding: 0.2rem 0.56rem;
   border-radius: 999px;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 600;
   border: 1px solid var(--read-border-strong);
   color: var(--read-text);
@@ -1634,13 +1634,13 @@ watch(
 }
 
 .universe-core :deep(.nhan-phu) {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
   color: #cbd5de;
 }
 
 .universe-core :deep(.nhan-cung) {
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.13em;
   text-transform: uppercase;
@@ -1652,7 +1652,7 @@ watch(
 
 .universe-core :deep(.nhan-cung small) {
   display: block;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 500;
   letter-spacing: 0;
   text-transform: none;
@@ -1664,7 +1664,7 @@ watch(
   border-radius: 999px;
   background: rgba(3, 11, 18, 0.82);
   color: #ffffff;
-  font-size: 11.5px;
+  font-size: 12px;
   letter-spacing: 0.08em;
 }
 
@@ -1699,16 +1699,18 @@ watch(
     right: 12px;
     bottom: 14px;
     gap: 6px;
+    flex-wrap: wrap;
   }
 
   .view-controls button {
+    min-height: 44px;
     padding: 8px 11px;
-    font-size: 11.5px;
+    font-size: 12px;
     white-space: nowrap;
   }
 
   .ghi-chu-ti-le {
-    font-size: 11px;
+    font-size: 12px;
   }
 
   .core-footer {
@@ -1716,7 +1718,7 @@ watch(
   }
 
   .universe-core :deep(.nhan-3d) {
-    font-size: 10.5px;
+    font-size: 12px;
     padding-bottom: 12px;
   }
 
@@ -1725,7 +1727,7 @@ watch(
   }
 
   .universe-core :deep(.nhan-cung) {
-    font-size: 8.5px;
+    font-size: 12px;
     letter-spacing: 0.06em;
   }
 
@@ -1734,7 +1736,7 @@ watch(
   }
 
   .universe-core :deep(.nhan-cung.dang) {
-    font-size: 10.5px;
+    font-size: 12px;
   }
 
   .bang-phai {
@@ -1742,7 +1744,7 @@ watch(
   }
 
   .hang-nut button {
-    min-height: 40px;
+    min-height: 44px;
   }
 
   .ca-loat {
