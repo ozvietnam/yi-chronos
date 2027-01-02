@@ -200,3 +200,45 @@ def test_post_tam_su_6_the_rolls_back_clock_adr0040() -> None:
     assert saigon == bangkok
     assert saigon != hanoi
 
+    # Năm 1965: giữ đúng quy đổi ADR-0040 (không bị ZoneInfo('Asia/Ho_Chi_Minh') lịch sử +08:00 hoàn tác)
+    sg_1965 = _call("1965-06-15T07:30:00", "Etc/GMT-8")
+    bkk_1965 = _call("1965-06-15T06:30:00", "Asia/Bangkok")
+    hn_1965 = _call("1965-06-15T07:30:00", "Etc/GMT-7")
+    assert sg_1965 == bkk_1965
+    assert sg_1965 != hn_1965
+    utc_1965_z = _call("1965-06-15T01:30:00z", "Asia/Ho_Chi_Minh")
+    utc_1965_p7 = _call("1965-06-15T08:30:00+07:00", "Asia/Ho_Chi_Minh")
+    local_1965_0830 = _call("1965-06-15T08:30:00", "Asia/Ho_Chi_Minh")
+    assert utc_1965_z == utc_1965_p7 == local_1965_0830
+
+
+def test_post_tam_su_6_the_converts_aware_tz_outside_1943_1975() -> None:
+    def _call(bdt: str, tz: str = "Asia/Ho_Chi_Minh") -> dict:
+        resp = _client.post(
+            "/api/cross-paradigm/tam-su-6-the",
+            json={
+                "card_id": "mo_rong_lam_an",
+                "birth_datetime_local": bdt,
+                "gender": "nam",
+                "as_of_iso": "2027-02-10T09:30:00",
+                "timezone": tz,
+            },
+        )
+        assert resp.status_code == 200
+        body = resp.json()
+        body.pop("elapsed_ms", None)
+        return body
+
+    res_z_lower = _call("1990-05-17T01:30:00z")
+    res_z_upper = _call("1990-05-17T01:30:00Z")
+    res_utc_off = _call("1990-05-17T01:30:00+00:00")
+    res_local_0830 = _call("1990-05-17T08:30:00")
+    res_local_0130 = _call("1990-05-17T01:30:00")
+    assert res_z_lower == res_z_upper == res_utc_off == res_local_0830
+    assert res_z_lower != res_local_0130
+
+    # Ngoài Việt Nam: quy đổi theo múi giờ truyền vào (EDT UTC-4 tháng 5/1990)
+    res_ny_utc = _call("1990-05-17T01:30:00z", "America/New_York")
+    res_ny_local = _call("1990-05-16T21:30:00", "America/New_York")
+    assert res_ny_utc == res_ny_local
+
